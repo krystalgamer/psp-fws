@@ -4286,11 +4286,18 @@ extern "C" s32 func_00040DB0(s32 unused, char *path, s32 *out) {
     else *out = 0x80460005;
     return fp;
 }
+#elif FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_00040DB0(s32 unused, char *path, s32 *out) {
+    s32 fp = (s32) sce_paf_private_fopen(path, "r");
+    if (fp != 0) *out = 0;
+    else *out = 0x80460005;
+    return fp;
+}
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040DB0);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" s32 func_00040DF8(s32 unused, void *fp);
 
 extern "C" s32 func_00040E84(s32 unused, void *fp, s32 off);
@@ -4298,7 +4305,7 @@ extern "C" s32 func_00040E84(s32 unused, void *fp, s32 off);
 extern "C" s32 func_00040DF8(s32 unused, void *fp) { return sce_paf_private_fclose((s32) fp) ? 0x80460006 : 0; }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00040DF8);
 #endif
 
@@ -4406,17 +4413,18 @@ void func_0005913C(void) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
 namespace paf { struct PhFont { static s32 GetNumFontList(); }; }
 extern "C" s32 func_0009EE28(s32, s32 *);
 s32 paf::PhFont::GetNumFontList() {
     s32 err;
-    if (D_000E1EBC == 0) return 0;
+    if (D_000E1EBC == 0) {
+        return 0;
+    }
     s32 n = func_0009EE28((s32)D_000E1EBC, &err);
-    if (err == 0) return n;
-    return 0;
+    return (err != 0) ? 0 : n;
 }
-#elif FW_VERSION == 150 || (FW_VERSION >= 200 && FW_VERSION < 282)
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf6PhFont14GetNumFontListEv);
 #endif
 
@@ -8096,7 +8104,11 @@ extern "C" void func_0005F444(void *a0, void *a1, paf::PhHandler **a2) {
     a2[0x80 / 4]->KillTimerCB(0);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005F464);
+extern "C" void func_0005F464(paf::PhWidget *a0, void *a1, void *a2) {
+    paf::PhHandler *h = *(paf::PhHandler **)((u8 *)a2 + 0x80);
+    h->KillTimerCB(0);
+    a0->SetTimeout(1, 0.0f, 0, 0);
+}
 #elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005F444);
 
@@ -10632,7 +10644,54 @@ s32 func_0004BE34(struct Unk_func_0004BE34_0 *arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00048B34);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Elem_4BF08 {
+    u8 pad[0x50];
+};
+struct Vec_4BF08 {
+    u32 count;
+    u32 cap;
+    Elem_4BF08 **chunks;
+    Elem_4BF08 *at(s32 i) { return &chunks[i >> 3][i & 7]; }
+};
+struct Lock_4BF08 {
+    s32 *sema;
+    Lock_4BF08(s32 *s) : sema(s) { sceKernelWaitSema(*s, 1, 0); }
+    ~Lock_4BF08() { sceKernelSignalSema(*sema, 1); }
+};
+struct Obj_64AB4 {
+    u8 pad0[0x170];
+    Vec_4BF08 vec;
+    u8 pad17C[0x14];
+    s32 sema;
+};
+struct Obj_68D38_150;
+extern "C" void func_00068DB4(Obj_68D38_150 *, s32);
+
+extern "C" void func_0004BF08(u8 *obj) {
+    Lock_4BF08 lock((s32 *)(obj + 0x190));
+    if (D_0010FA50 != 0) {
+        func_00050D54(D_0010FA50, obj);
+        *(u32 *)(obj + 0x188) |= 0x8000;
+    }
+    u32 i = 0;
+    Vec_4BF08 *v = (Vec_4BF08 *)(obj + 0x170);
+    while (i < *(u32 *)(obj + 0x170)) {
+        func_00068DB4((Obj_68D38_150 *)v->at(i), 0);
+        i++;
+    }
+}
+
+extern "C" void func_00064AB4(Obj_64AB4 *a0) {
+    Lock_4BF08 lock(&a0->sema);
+    Vec_4BF08 *v = &a0->vec;
+    u32 i = 0;
+    while (i < a0->vec.count) {
+        func_00068DB4((Obj_68D38_150 *)v->at(i), 1);
+        i++;
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004BF08);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00064AB4);
@@ -12311,7 +12370,28 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7D38);
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_00104BB4);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Obj_4D818 {
+    u8 pad0[0xC];
+    float f0C;
+    float f10;
+    float f14;
+    s32 f18;
+    float f1C;
+    float f20;
+};
+extern "C" void func_0004D818(Obj_4D818 *a0, u32 a1, u32 a2, u32 a3, u32 a4, float f12) {
+    u32 x = a1 + ((a3 * 2 + 0x3F) >> 6);
+    u32 y = a2 + ((a4 * 2 + 0x3F) >> 6);
+    a0->f0C = (float)x * f12;
+    a0->f10 = (float)y * f12;
+    a0->f14 = 1.0f;
+    a0->f18 = 0;
+    float inv = 1.0f / (float)(y + 2);
+    a0->f1C = inv;
+    a0->f20 = 1.0f - (inv + inv);
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D818);
 #endif
 
@@ -12521,11 +12601,36 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004E830);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00065898);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000677C0);
-#endif
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Vec4_677C0 {
+    float x, y, z, w;
+};
+struct Obj_677C0 {
+    s32 f0, f4, f8, fc, f10, f14, f18, f1c, f20, f24, f28, f2c;
+    Vec4_677C0 c;
+};
+extern "C" void func_000677C0(Obj_677C0 *a0, s32 a1) {
+    a0->f0 = a1;
+    a0->f4 = 0; a0->f8 = 0; a0->fc = 0; a0->f10 = 0; a0->f14 = 0;
+    a0->f1c = 0; a0->f20 = 0; a0->f24 = 0; a0->f28 = 0; a0->f2c = 0;
+    Vec4_677C0 *v = &a0->c;
+    v->x = 1.0f;
+    v->y = 1.0f;
+    v->z = 1.0f;
+    v->w = 1.0f;
+}
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+extern "C" void func_0006780C(Obj_677C0 *a0, s32 a1) {
+    a0->f0 = a1;
+    a0->f4 = 0; a0->f8 = 0; a0->fc = 0; a0->f10 = 0; a0->f14 = 0;
+    a0->f1c = 0; a0->f20 = 0; a0->f24 = 0; a0->f28 = 0; a0->f2c = 0;
+    Vec4_677C0 *v = &a0->c;
+    v->x = 1.0f;
+    v->y = 1.0f;
+    v->z = 1.0f;
+    v->w = 1.0f;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006780C);
 #endif
 
@@ -12609,7 +12714,42 @@ s32 func_0004F5D4(struct Unk_func_0004F5D4_0 *arg0, u32 arg1, u32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Owner_6824C {
+    u8 pad0[0x54];
+    float scale;
+};
+struct Entry_6824C {
+    s32 x;
+    s32 y;
+};
+extern "C" bool func_0006824C(TextLine100 *t, u32 a1, u32 a2, float *outX, float *outW) {
+    u32 start = *(u32 *)((u8 *)t + 0x28);
+    if (start < a2) {
+        u32 end = *(u32 *)((u8 *)t + 0x2C);
+        if (a1 < end) {
+            float s = (*(Owner_6824C **)t)->scale;
+            if (a1 < start) {
+                a1 = start;
+            }
+            if (a2 > end) {
+                a2 = end;
+            }
+            u32 base = *(u32 *)((u8 *)t + 0x10);
+            Entry_6824C *entries = *(Entry_6824C **)((u8 *)t + 0x1C);
+            s32 off = *(s32 *)((u8 *)t + 0x18);
+            s32 x0 = off + entries[a1 - base].x;
+            s32 x1 = off + entries[a2 - base].x;
+            float fx0 = (float)x0 * 0.015625f * s;
+            float fx1 = (float)x1 * 0.015625f * s;
+            *outX = fx0;
+            *outW = fx1 - fx0;
+            return true;
+        }
+    }
+    return false;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006824C);
 #endif
 

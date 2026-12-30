@@ -10056,7 +10056,7 @@ void func_000C80F8(s16 arg0);
 s32 func_000C811C(s32);
 s32 func_000C8440(s32);
 void func_000C84A4(void);
-s32 func_000C9458(s32);
+void func_000C9458(s32);
 void func_000C95A0(void);
 s32 func_000C9854(s32);
 void func_000CA328(s16 arg0, s16 arg1);
@@ -10559,7 +10559,7 @@ s32 sce_paf_private_fflush(void);
 float sce_paf_private_floorf(float);
 #endif
 #ifndef PAF_STDIO_IMPL
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void *sce_paf_private_fopen(const char *, const char *);
 #else
 M2C_UNK sce_paf_private_fopen(s32);
