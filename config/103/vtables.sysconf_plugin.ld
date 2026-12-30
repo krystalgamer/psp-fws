@@ -35,3 +35,4 @@ sceVshCommonUtil_1815FB1F = vshRegSysconfSetDisplayLanguage;
 D_000130BC = D_00013AFC;
 D_00012714 = D_00013154;
 func_0000EE30 = _ZN3paf12SurfaceRCPtrINS_11SurfaceBaseEEaSEPS1_;
+D_00015348 = D_00015D8C;

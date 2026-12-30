@@ -637,7 +637,29 @@ void func_00008418(paf::PhWidget *w)
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_00008418);
+void func_00008418(paf::PhWidget *w)
+{
+    Str_00000B48 text = Str_00000B48(VAlloc());
+
+    func_00008338(&text);
+    w->vfuncB0(&text, 0xC9);
+    func_000080C8(&D_00015348);
+    text = SysconfFormatString((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgshare_version", -1), (const u16 *) D_00015348.g0.s1.str.buf, 0, 0, 0, 0, 0, 0, 0, 0);
+    w->vfuncB0(&text, 0x100C9);
+
+    char name[0x81];
+    u16 wname[0x81];
+
+    sce_paf_private_memset(name, 0, sizeof(name));
+    sceVshCommonUtil_29278272(name);
+    sceCccUTF8toUTF16(wname, sizeof(wname), name);
+    text = wname;
+    if (text.len == 0) {
+        w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1)), 0x200C9);
+    } else {
+        w->vfuncB0(&text, 0x200C9);
+    }
+}
 #endif
 
 #if FW_VERSION < 201
