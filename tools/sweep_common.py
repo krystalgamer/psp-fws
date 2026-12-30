@@ -268,12 +268,18 @@ def module_has_changes(mod):
 
 
 def git_revert_module(mod):
-    """Revert all modified and untracked files for mod only."""
+    """Revert all modified and untracked files for mod only, and clear stale build/asm."""
     paths = module_paths(mod)
     if not paths:
         return
     subprocess.run(["git", "checkout", "--", *paths], cwd=ROOT, capture_output=True)
     subprocess.run(["git", "clean", "-fd", "--", *paths], cwd=ROOT, capture_output=True)
+    import shutil
+    for p in list((ROOT / "tmp/asm").glob(f"*/{mod}")) + list((ROOT / "tmp/build").glob(f"*/{mod}.elf")):
+        if p.is_dir():
+            shutil.rmtree(p, ignore_errors=True)
+        else:
+            p.unlink(missing_ok=True)
 
 
 def git_commit_module(mod, summary):
