@@ -1307,7 +1307,27 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DD0D4);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION < 200
+extern "C" s32 func_000DD220(void *, s32 year, s32 month) {
+    s32 days = 31;
+    if (month == 2) {
+        if (year % 400 == 0) {
+            days = 29;
+        } else if (year % 100 == 0) {
+            days = 28;
+        } else if (year % 4 == 0) {
+            days = 29;
+        } else {
+            days = 28;
+        }
+    } else if (month == 4 || month == 6 || month == 9 || month == 11) {
+        days = 30;
+    }
+    return days;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DD220);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_00199F84);
 #endif
@@ -1503,7 +1523,26 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDB1C);
 #endif
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct PhClock_SetStyle : paf::PhWidget {
+    u8 pad330[0x354 - 0x330];
+    s32 f354;
+    s32 f358;
+    u8 pad35C[8];
+    s32 f364;
+    s32 SetStyleInt(int style, int val);
+    void SetFormat(int, int);
+};
+
+s32 PhClock_SetStyle::SetStyleInt(int style, int val) {
+    if (style == 0xE) {
+        this->f364 = val;
+        SetFormat(this->f354, this->f358);
+        return 0;
+    }
+    return paf::PhWidget::SetStyle(style, val);
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_0008657C);
 #endif
 
@@ -2371,7 +2410,33 @@ INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_0019A0E0);
 
 INCLUDE_RODATA("nonmatchings/paf_0DA8C4", D_0019A0E4);
 
+#if FW_VERSION < 200
+Class_0019A170::Class_0019A170(paf::PhWidget *parent, paf::PhAppear *appear) : paf::PhWidget(parent, appear) {
+    this->f330 = 0;
+    this->f331 = 0;
+    this->f332 = 0;
+    this->f334 = 20.0f;
+    this->f338 = 0;
+    this->f33C = 0;
+    this->f340 = 0;
+    this->f344 = 0;
+    this->f348 = 0;
+    this->f34C = 0;
+    this->f350 = 0;
+    this->f354 = 0;
+    void *w = operator new(0x330);
+    new (w) paf::PhWidget(this, (paf::PhAppear *) 0);
+    this->f358 = w;
+    this->f35C = 0;
+    Alloc_DE558_1 a1;
+    ((void (*)(void *, void *)) func_000E1510)(this->f360, &a1);
+    Alloc_DE558_2 a2;
+    ((void (*)(void *, void *)) func_00087550)(this->f370, &a2);
+    this->flags |= 0x590;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DE558);
+#endif
 #endif
 
 #if FW_VERSION >= 200
@@ -2379,8 +2444,6 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf10PhInfoListC1EPNS_8PhWidgetEPNS_8
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00084DE8);
-
 Class_0019A170::~Class_0019A170() {
     func_000E1520((s32) ((u8 *) this + 0x370));
     func_00087510((s32) ((u8 *) this + 0x360));
@@ -2901,7 +2964,24 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DFEEC);
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf10PhInfoList15SetShadowRenderEPNS_9PhSRenderE);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct PhInfoList_Pool : paf::PhWidget {
+    u8 f330;
+    u8 pad331[0x3F];
+    PafArr_DFB68<PafArr_DFB68<paf::PhLabelText *> > arr370;
+    void SetPrivateSurfacePool(paf::SurfacePool *pool);
+};
+
+void PhInfoList_Pool::SetPrivateSurfacePool(paf::SurfacePool *pool) {
+    if (this->f330 != 0) {
+        for (u32 i = 0; i < this->arr370.size(); i++) {
+            for (u32 j = 0; j < this->arr370[i].size(); j++) {
+                this->arr370[i][j]->SetPrivateSurfacePool(pool);
+            }
+        }
+    }
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf10PhInfoList21SetPrivateSurfacePoolEPNS_11SurfacePoolE);
 #endif
 
@@ -3259,9 +3339,27 @@ void func_000E1510(struct Unk_func_000E1510_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00087510);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Vec_87510 {
+    void *data;
+    s32 count;
+    s32 capacity;
+    void Clear();
+};
 
+void Vec_87510::Clear() {
+    void *d = this->data;
+    if (d != 0) {
+        for (s32 i = this->count - 1; i >= 0; i--) {
+        }
+        sce_paf_private_free2(d);
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00087510);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_00087550(VecHeader *arg0) {
     arg0->data = 0;
     arg0->count = 0;
@@ -3522,9 +3620,18 @@ const char *paf::PhIPAddr::WidgetType() {
     return (const char *) D_001A47C4;
 }
 
+#if FW_VERSION < 200
+Class_0019A2B0::Class_0019A2B0(paf::PhWidget *parent) : paf::PhWidget(parent, 0) {
+    this->f330 = 1;
+    this->f334 = 0;
+    new (&this->sr) SRender_E1B4C();
+    this->flags |= 0x590;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1B4C);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1BD0);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200

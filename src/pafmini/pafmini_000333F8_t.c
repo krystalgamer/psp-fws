@@ -262,18 +262,24 @@ static inline u16 mk16_3419C(u8 b0, u8 b1) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
+struct Node_3419C {
+    u16 type00;
+    u16 pad02;
+    u32 off04;
+} __attribute__((packed));
+
 extern "C" s32 func_0003419C(u8 *arg0, u8 *arg1, u32 *out) {
     s32 ret;
     if (arg1 == 0) {
         ret = -0x6B;
         goto err;
     }
-    if (mk32_3419C(arg1[4], arg1[5], arg1[6], arg1[7]) == 0xFFFFFFFF) {
+    if (((Node_3419C *)arg1)->off04 == 0xFFFFFFFF) {
         ret = -0x6C;
         goto err;
     }
-    switch (mk16_3419C(arg1[0], arg1[1])) {
+    switch (((Node_3419C *)arg1)->type00) {
     case 0x400:
         ret = -0x6F;
         goto err;
@@ -288,14 +294,9 @@ extern "C" s32 func_0003419C(u8 *arg0, u8 *arg1, u32 *out) {
     case 0x404:
     case 0x407:
     case 0x408:
-    case 0x409: {
-        u8 v0 = arg1[4];
-        u8 v1 = arg1[5];
-        u32 a = ((u32)v1 << 8) | v0;
-        u32 b = ((u32)arg1[6] << 16) | a;
-        *out = *(u32 *)(arg0 + 0xC) + (((u32)arg1[7] << 24) | b);
+    case 0x409:
+        *out = *(u32 *)(arg0 + 0xC) + ((Node_3419C *)arg1)->off04;
         return 0;
-    }
     }
 err:
     *out = 0;
@@ -321,16 +322,6 @@ struct Entry_34270 {
     u8 pad00[0x08];
     u32 off08;
 } __attribute__((packed));
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_0003419C);
-
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/pafmini_000333F8_t", D_000EAEA0);
-#elif FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/pafmini_000333F8_t", D_000ECC60);
-#endif
 #endif
 
 #if FW_VERSION < 201
@@ -649,10 +640,11 @@ struct Node_10084 {
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_0000FF30);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 extern "C" s32 func_00010084(s32 res, u16 id, u8 **out) {
     Node_10084 *node;
     s32 r = PAF_Resource_DOMGetNodeTable(res, 0x300, (s32 *)&node);
+#if FW_VERSION < 151
     s32 n = (s32)node;
     if (r != 0) {
         r = -0x66;
@@ -665,30 +657,46 @@ extern "C" s32 func_00010084(s32 res, u16 id, u8 **out) {
         r = -0x69;
         goto L_err;
     }
-    {
-        Node_10084 *p = node;
-        while (1) {
-            Node_10084 *data = (Node_10084 *)((u8 *)p + p->off08);
-            if (data->id00 == id) {
-                *out = (u8 *)data;
-                return 0;
-            }
-            u32 next = p->next14;
-            if (next == 0) {
-                r = -0x70;
-                goto L_err;
-            }
-            p = (Node_10084 *)((u8 *)p + next);
+    Node_10084 *p = node;
+#else
+    Node_10084 *p = node;
+    if (r != 0) {
+        r = -0x66;
+    L_err:
+        *out = NULL;
+        return r;
+    }
+    r = PAF_Resource_DOMGetNodeFirstChild((s32)p, (s32 *)&node);
+    p = node;
+    if (r != 0) {
+        r = -0x69;
+        goto L_err;
+    }
+#endif
+    while (1) {
+        Node_10084 *data = (Node_10084 *)((u8 *)p + p->off08);
+        if (data->id00 == id) {
+            *out = (u8 *)data;
+            return 0;
         }
+        u32 next = p->next14;
+        if (next == 0) {
+            r = -0x70;
+            goto L_err;
+        }
+        p = (Node_10084 *)((u8 *)p + next);
     }
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00010084);
-#endif
-
 #if FW_VERSION < 201
+struct ResHdr_35268 {
+    u8 pad00[8];
+    u32 f08, f0C, f10, f14, f18, pad1C, f20, f24, f28, pad2C, f30, pad34, f38;
+    u8 pad3C[0x70 - 0x3C];
+    u32 f70, pad74, f78, pad7C, f80;
+} __attribute__((packed));
+
 struct ResObj_35268 {
     u8 pad[0xC];
     u8 *base;
@@ -706,57 +714,58 @@ static inline u8 *SectionAt(u8 *base, u32 off) {
 
 /* address of a section of the resource file; id is a node table (0x300..0x1000) or a data block (0xF001..) */
 /* the odd test below matches the same in any other case; which one had it is not known */
-#endif
-
-#if FW_VERSION < 151
 u8 *ResObj_35268::GetSection(u16 id) {
     u8 *base = this->base;
-    u8 *hdr = base + 0x10;
+    ResHdr_35268 *hdr = (ResHdr_35268 *)(base + 0x10);
     u8 *ret;
 
     switch (id) {
     case 0x300:
+#if FW_VERSION < 151
         if (ret) {      /* uninitialised read: reproduces the original source */
-            ret = SectionAt(base, mk4(hdr[0x8], hdr[0x9], hdr[0xA], hdr[0xB]));
+            ret = SectionAt(base, hdr->f08);
         } else {        /* identical arms: reproduces the original source */
-            ret = SectionAt(base, mk4(hdr[0x8], hdr[0x9], hdr[0xA], hdr[0xB]));
+            ret = SectionAt(base, hdr->f08);
         }
+#else
+        ret = SectionAt(base, hdr->f08);
+#endif
         break;
     case 0x400:
-        ret = SectionAt(base, mk4(hdr[0x14], hdr[0x15], hdr[0x16], hdr[0x17]));
+        ret = SectionAt(base, hdr->f14);
         break;
     case 0x500:
-        ret = SectionAt(base, mk4(hdr[0x10], hdr[0x11], hdr[0x12], hdr[0x13]));
+        ret = SectionAt(base, hdr->f10);
         break;
     case 0x600:
-        ret = SectionAt(base, mk4(hdr[0xC], hdr[0xD], hdr[0xE], hdr[0xF]));
+        ret = SectionAt(base, hdr->f0C);
         break;
     case 0x800:
-        ret = SectionAt(base, mk4(hdr[0x20], hdr[0x21], hdr[0x22], hdr[0x23]));
+        ret = SectionAt(base, hdr->f20);
         break;
     case 0x900:
-        ret = SectionAt(base, mk4(hdr[0x24], hdr[0x25], hdr[0x26], hdr[0x27]));
+        ret = SectionAt(base, hdr->f24);
         break;
     case 0x1000:
-        ret = SectionAt(base, mk4(hdr[0x18], hdr[0x19], hdr[0x1A], hdr[0x1B]));
+        ret = SectionAt(base, hdr->f18);
         break;
     case 0xF001:
-        ret = SectionAt(base, mk4(hdr[0x28], hdr[0x29], hdr[0x2A], hdr[0x2B]));
+        ret = SectionAt(base, hdr->f28);
         break;
     case 0xF002:
-        ret = SectionAt(base, mk4(hdr[0x30], hdr[0x31], hdr[0x32], hdr[0x33]));
+        ret = SectionAt(base, hdr->f30);
         break;
     case 0xF003:
-        ret = SectionAt(base, mk4(hdr[0x38], hdr[0x39], hdr[0x3A], hdr[0x3B]));
+        ret = SectionAt(base, hdr->f38);
         break;
     case 0xF004:
-        ret = SectionAt(base, mk4(hdr[0x70], hdr[0x71], hdr[0x72], hdr[0x73]));
+        ret = SectionAt(base, hdr->f70);
         break;
     case 0xF005:
-        ret = SectionAt(base, mk4(hdr[0x78], hdr[0x79], hdr[0x7A], hdr[0x7B]));
+        ret = SectionAt(base, hdr->f78);
         break;
     case 0xF006:
-        ret = SectionAt(base, mk4(hdr[0x80], hdr[0x81], hdr[0x82], hdr[0x83]));
+        ret = SectionAt(base, hdr->f80);
         break;
     default:
         ret = 0;
@@ -764,10 +773,6 @@ u8 *ResObj_35268::GetSection(u16 id) {
     }
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_0003436C);
 #endif
 
 #if FW_VERSION < 201
@@ -780,36 +785,41 @@ extern "C" u32 func_00010540(char *s, u32 m) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
+struct ResHashHdr_35060 {
+    u8 pad00[0x40];
+    u32 f40, f44, f48, f4C, f50, f54, f58, f5C, f60, f64, f68, f6C;
+} __attribute__((packed));
+
 extern "C" void func_00035060(u8 **o, u32 k, u8 **out2, u32 *out1) {
     u8 *b = o[3];
-    u8 *t = b + 0x10;
-    u32 lo = mk4(t[0x60], t[0x61], t[0x62], t[0x63]);
-    *out1 = mk4(t[0x64], t[0x65], t[0x66], t[0x67]);
+    ResHashHdr_35060 *t = (ResHashHdr_35060 *)(b + 0x10);
+    u32 lo = t->f60;
+    *out1 = t->f64;
     switch (k) {
     case 0x300:
-        lo = mk4(t[64], t[65], t[66], t[67]);
-        *out1 = mk4(t[68], t[69], t[70], t[71]);
+        lo = t->f40;
+        *out1 = t->f44;
         break;
     case 0x400:
-        lo = mk4(t[72], t[73], t[74], t[75]);
-        *out1 = mk4(t[76], t[77], t[78], t[79]);
+        lo = t->f48;
+        *out1 = t->f4C;
         break;
     case 0x500:
-        lo = mk4(t[80], t[81], t[82], t[83]);
-        *out1 = mk4(t[84], t[85], t[86], t[87]);
+        lo = t->f50;
+        *out1 = t->f54;
         break;
     case 0x600:
-        lo = mk4(t[88], t[89], t[90], t[91]);
-        *out1 = mk4(t[92], t[93], t[94], t[95]);
+        lo = t->f58;
+        *out1 = t->f5C;
         break;
     case 0x800:
-        lo = mk4(t[96], t[97], t[98], t[99]);
-        *out1 = mk4(t[100], t[101], t[102], t[103]);
+        lo = t->f60;
+        *out1 = t->f64;
         break;
     case 0x900:
-        lo = mk4(t[104], t[105], t[106], t[107]);
-        *out1 = mk4(t[108], t[109], t[110], t[111]);
+        lo = t->f68;
+        *out1 = t->f6C;
         break;
     }
     *out2 = b + lo;
@@ -935,8 +945,6 @@ INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_0003602C);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00034580);
-
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00035DCC);
 #endif
 
