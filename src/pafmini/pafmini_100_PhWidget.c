@@ -366,7 +366,7 @@ extern const char D_000D7F74[];
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 int paf::PhWidget::ReorderChildren(const paf::PhWidget *child, const paf::PhWidget *before, int flags) {
     if (child == before) {
         return 1;
@@ -461,9 +461,7 @@ struct PhW_Del {
 struct Wdg_69C78 : public paf::PhWidget { s32 Method(); };
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_100_PhWidget", _ZN3paf8PhWidget15ReorderChildrenEPKS0_S2_i);
-#endif
+
 
 #if FW_VERSION < 201
 s32 Wdg_69C78::Method() {

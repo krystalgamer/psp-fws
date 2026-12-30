@@ -101,7 +101,7 @@ static inline __attribute__((always_inline)) bool Intersect_sc(ImageRect_sc &a, 
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 int paf::Image::SetClip(const paf::ImageRect &r) {
     paf::ImageRect_sc clip(0, 0, extent.w, extent.h);
     if (!paf::Intersect_sc(clip, *(const paf::ImageRect_sc *)&r)) {
@@ -110,7 +110,9 @@ int paf::Image::SetClip(const paf::ImageRect &r) {
     *(paf::ImageRect_sc *)&rect = clip;
     return 1;
 }
+#endif
 
+#if FW_VERSION < 151
 int paf::Image::SetSubRect(const paf::ImageRect &r) {
     if (format == 0) goto fail;
     if (format == 4) goto fail;
@@ -132,11 +134,7 @@ fail:
 ok:
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_00042F74", _ZN3paf5Image7SetClipERKNS_9ImageRectE);
-
+#else
 INCLUDE_ASM("nonmatchings/paf_00042F74", _ZN3paf5Image10SetSubRectERKNS_9ImageRectE);
 #endif
 

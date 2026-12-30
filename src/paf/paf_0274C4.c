@@ -189,7 +189,7 @@ struct Vec_278D0 {
 };
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 void Vec_278D0::Resize(s32 new_size) {
     if (new_size < this->size) {
         s32 cap = this->cap;
@@ -937,7 +937,7 @@ static inline const u16 *str_cstr_22D34(const psjsstring &s) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 PSJSValue ArrObj_22D34::DefaultValueArray(int) {
     PSJSValue ret;
     ret.impl = 0;
@@ -975,7 +975,7 @@ PSJSValue ArrObj_22D34::DefaultValueArray(int) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00022D34);
 #endif
 
@@ -1306,7 +1306,7 @@ static inline void assign_str_235fc(psjsstring &dst, const psjsstring &src) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 int PSJSBuiltins::Array_Join(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     bool isArr = false;
     ArrObj_23344 *arr = 0;
@@ -1418,7 +1418,7 @@ int PSJSBuiltins::Array_Pop(const PSJSContext &ctx, const PSJSValue &self, int, 
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000235FC);
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00023AEC);
@@ -1433,7 +1433,7 @@ static inline s32 GetSize_23D2C(Vec_23344 *v) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" int func_00023D2C(const PSJSContext &ctx, const PSJSValue &val, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     if (val.IsClass((const unsigned short *)&D_00170F78)) {
         ArrObj_23344 *arr = (ArrObj_23344 *)GetObj_Arr2(val);
@@ -1465,7 +1465,7 @@ extern "C" int func_00023D2C(const PSJSContext &ctx, const PSJSValue &val, int, 
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00023D2C);
 #endif
 
@@ -1597,7 +1597,7 @@ static inline PSJSObject *GetObj_Arr(const PSJSValue &v) {
 extern "C" PSJSValue func_00034D44(const PSJSValue *, const PSJSContext &);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 int PSJSBuiltins::Array_Shift(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     PSJSObject *obj = 0;
     ArrObj_23344 *arr = 0;
@@ -1668,7 +1668,7 @@ int PSJSBuiltins::Array_Shift(const PSJSContext &ctx, const PSJSValue &self, int
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00024608);
 #endif
 
@@ -1792,7 +1792,7 @@ bool PSJSBuiltins::Array_Slice(const PSJSContext &ctx, PSJSValue &self, int, int
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000249B0);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 int PSJSBuiltins::Array_Sort(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     Class_00126170 *out = new Class_00126170(ctx);
     ret = PSJSValueImpl::NewFromPool(ctx, (PSJSObject *)out);
@@ -1930,7 +1930,7 @@ int PSJSBuiltins::Array_Sort(const PSJSContext &ctx, const PSJSValue &self, int,
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00025078);
 #endif
 
@@ -2841,7 +2841,7 @@ struct IntObj_29B34 {
 };
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 int PSJSBuiltins::String_FromCharCode(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     if (!self.IsClass((const unsigned short *)&D_0016FE80)) {
         ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, "Int.prototype.toString()");
@@ -3206,7 +3206,7 @@ struct PSJSMathBuiltins {
 };
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 s32 PSJSMathBuiltins::Math_Fn1(const PSJSContext &ctx, void *self_v, s32 a2, s32 argc, PSJSValue *argv, PSJSMathVal *ret_v) {
     PSJSMathVal v;
     if (argc > 0) {
@@ -3244,7 +3244,7 @@ s32 PSJSMathBuiltins::Math_Fn1(const PSJSContext &ctx, void *self_v, s32 a2, s32
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_000282B4);
 #endif
 
@@ -3326,7 +3326,7 @@ INCLUDE_RODATA("nonmatchings/paf_0274C4", D_00170248);
 
 INCLUDE_RODATA("nonmatchings/paf_0274C4", D_0017024C);
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 s32 PSJSMathBuiltins::Math_Fn2(const PSJSContext &ctx, void *self_v, s32 a2, s32 argc, PSJSValue *argv, PSJSMathVal *ret_v) {
     PSJSMathVal v;
     if (argc > 0) {
@@ -3404,7 +3404,7 @@ s32 PSJSMathBuiltins::Math_Fn4(const PSJSContext &ctx, void *self_v, s32 a2, s32
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00028408);
 
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00028568);
@@ -3506,7 +3506,7 @@ extern "C" s32 func_00028810(const PSJSContext &ctx, void *arg1, s32 arg2, s32 a
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00028810);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 s32 PSJSMathBuiltins::Math_Fn5(const PSJSContext &ctx, void *self_v, s32 a2, s32 argc, PSJSValue *argv, PSJSMathVal *ret_v) {
     PSJSMathVal v;
     if (argc > 0) {
@@ -3538,7 +3538,7 @@ s32 PSJSMathBuiltins::Math_Fn5(const PSJSContext &ctx, void *self_v, s32 a2, s32
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00028CCC);
 #endif
 
@@ -3933,7 +3933,7 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002C304);
 extern "C" float func_0014DE90(float);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 s32 PSJSMathBuiltins::Math_Fn8(const PSJSContext &ctx, void *self_v, s32 a2, s32 argc, PSJSValue *argv, PSJSMathVal *ret_v) {
     PSJSMathVal v;
     if (argc > 0) {
@@ -3973,7 +3973,7 @@ s32 PSJSMathBuiltins::Math_Fn8(const PSJSContext &ctx, void *self_v, s32 a2, s32
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_00029D6C);
 #endif
 
