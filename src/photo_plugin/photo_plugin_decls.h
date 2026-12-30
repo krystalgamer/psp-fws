@@ -2993,12 +2993,20 @@ public:
 
 #ifdef __cplusplus
 /* owns the objects of its array */
+#if FW_VERSION >= 150 && FW_VERSION < 201
+class Class_00024F30 : public Class_00024FA8_2 {
+public:
+    virtual ~Class_00024F30();
+    Arr_0001E1E4 items;         /* +0x30 */
+};
+#else
 class Class_00024F30 : public Class_00024FA8 {
 public:
     Class_00024F30(Str_0000389C path, s32 x) : Class_00024FA8(path, x) {}
     virtual ~Class_00024F30();
     Arr_0001E1E4 items;         /* +0x3C */
 };
+#endif
 #endif
 
 #ifdef __cplusplus
