@@ -265,11 +265,12 @@ Class_00023FE0_v100::Class_00023FE0_v100(Class_00024FE0 *c, s32 x)
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", _ZN19Class_00023FE0_v100C1EP14Class_00024FE0i);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", _ZN22Class_00023FE0_v100_b2D2Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", _ZN22Class_00023FE0_v100_b2D1Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", _ZN22Class_00023FE0_v100_b2D0Ev);
+Class_00023FE0_v100_b2::~Class_00023FE0_v100_b2() {
+    if (this->child != NULL) {
+        delete this->child;
+    }
+    this->child = NULL;
+}
 #endif
 
 #if FW_VERSION == 100

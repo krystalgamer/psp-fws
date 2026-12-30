@@ -909,11 +909,9 @@ Class_00024FA8_2::~Class_00024FA8_2() {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024FA8D2Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024FA8D1Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", _ZN14Class_00024FA8D0Ev);
+Class_00024FA8::~Class_00024FA8() {
+    Cleanup();
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

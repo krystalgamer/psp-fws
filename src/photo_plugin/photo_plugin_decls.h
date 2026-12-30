@@ -1154,14 +1154,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV16Class_000250E8_2 is data (vptr = label - 8 + 8) */
-class Class_000250E8_2 : public Class_000250D0 {
-public:
-    virtual ~Class_000250E8_2();
-};
-#endif
-
-#ifdef __cplusplus
 /* an object whose vtable slot 2 returns its name (real class unknown) */
 class PhNamed {
 public:
@@ -2925,6 +2917,8 @@ public:
 class Class_00023FE0_v100_b2 : public Class_00026158 {
 public:
     virtual ~Class_00023FE0_v100_b2();
+    class PhOwned *child;       /* +0x50 */
+    Str_0000389C name;          /* +0x54 */
 };
 #endif
 
@@ -3036,6 +3030,14 @@ public:
     s32 unk10;
     PhOwned *child;             /* +0x14 */
     Arr_0001F8C4 items;         /* +0x18 */
+};
+/* vtable _ZTV16Class_000250E8_2 is data (vptr = label - 8 + 8) */
+class Class_000250E8_2 : public Class_000250D0 {
+public:
+    virtual ~Class_000250E8_2();
+    s32 unk08;                  /* +0x08 */
+    PhOwned *child;             /* +0x0C */
+    Arr_0001F8C4 items;         /* +0x10 */
 };
 #endif
 
