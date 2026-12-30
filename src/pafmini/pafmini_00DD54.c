@@ -1741,11 +1741,48 @@ void PSJSExecThread::Run() {
     } while (func_00010AA0((struct PSJSExecTask *)item) == 0);
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Task_10A38 {
+    s32 a, b, c, d;
+    u8 e, f, g;
+};
+static inline void copy_task_10A38(Task_10A38 *dst, const Task_10A38 *src) {
+    dst->a = src->a;
+    dst->b = src->b;
+    dst->c = src->c;
+    dst->d = src->d;
+    dst->e = src->e;
+    dst->f = src->f;
+    dst->g = src->g;
+}
+extern "C" void func_00010A38(S12 *dst_v, S12 *src_v) {
+    copy_task_10A38((Task_10A38 *)dst_v, (const Task_10A38 *)src_v);
+}
+
+extern "C" void func_00010A6C(S10A6C *dst_v, const S10A6C *src_v) {
+    copy_task_10A38((Task_10A38 *)dst_v, (const Task_10A38 *)src_v);
+}
+
+struct Cb_10AA0 {
+    void (*fn)(void *, void *, void *, u8);
+    void *a, *b, *c;
+    u8 d;
+};
+static inline s32 run_cb_10AA0(Cb_10AA0 *cb) {
+    if (cb->fn == 0) return 1;
+    cb->fn(cb->a, cb->b, cb->c, cb->d);
+    return 0;
+}
+extern "C" s32 func_00010AA0(struct PSJSExecTask *cb_v) {
+    return run_cb_10AA0((Cb_10AA0 *)cb_v);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010A38);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010A6C);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010AA0);
+#endif
 
 extern "C" void func_00010AE0(H_00010AE0 *t) {
     t->b = 0;
