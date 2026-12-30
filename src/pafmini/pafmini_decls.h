@@ -8200,7 +8200,11 @@ void func_00064100(void *);
 #endif
 void func_00064084(VecHeader *arg0);
 void func_000645FC(void *);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_00065238(void *arg0, void *arg1);
+#else
 s32 func_00065238(s32, s32);
+#endif
 #if FW_VERSION != 100
 s32 func_00065898(s32, s32, s32, s32, s32, s32);
 #endif
