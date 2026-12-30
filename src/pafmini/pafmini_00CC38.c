@@ -69,17 +69,36 @@ extern "C" s32 func_0000CCDC(u32 arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000CCDC);
 #endif
 
+#if FW_VERSION < 200
 #if FW_VERSION == 100
 extern const char D_000FDA34[44] = "animation tartget widget doesn't exist.\n";
+#define STR_CD50_ERR D_000FDA34
+#define OFF_CD50_RES 0x50
+#else
+extern "C" s32 func_0003419C(s32, s32, s32 *);
+extern const char k_cd50_150[44] = "animation tartget widget doesn't exist.\n";
+#define STR_CD50_ERR k_cd50_150
+#define OFF_CD50_RES 0x54
+#endif
 
 extern "C" int func_0000CD50(int *t, int a1) {
+#if FW_VERSION == 100
     int w;
-    func_0003419C(*(u8 **)(*t + 0x50), (u8 *)a1, (u32 *)&w);
+    func_0003419C(*(u8 **)(*t + OFF_CD50_RES), (u8 *)a1, (u32 *)&w);
     if (w == 0) return t[1];
     int r = func_0000B0CC(*t, w);
     if (r) return r;
-    sce_paf_private_printf(D_000FDA34);
+    sce_paf_private_printf(STR_CD50_ERR);
     return 0;
+#else
+    s32 w;
+    func_0003419C(*(s32 *)(*t + OFF_CD50_RES), a1, &w);
+    if (w == 0) return t[1];
+    paf::PhWidget *r = ((const paf::View *)*t)->GetWidget((void *)w);
+    if (r) return (int)r;
+    sce_paf_private_printf(STR_CD50_ERR);
+    return 0;
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000CD50);

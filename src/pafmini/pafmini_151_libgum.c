@@ -124,9 +124,60 @@ static void __checkUpdate(void)
 	}
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_151_libgum", func_000F7738);
+void func_000F7738(ScePspFMatrix4 *m, int proj, int view, int world, int tex)
+{
+	if (tex) {
+		mat_stack[3].top = &m[proj + view + world];
+		mat_stack[3].cur = &m[proj + view + world];
+		mat_stack[3].bottom = &m[proj + view + world + tex];
+		cur_stack = mat_stack[3].cur;
+		cur_matrix = 3;
+		func_000F7A30();
+		update[3] = 1;
+	} else {
+		update[3] = 0;
+	}
+	if (world) {
+		mat_stack[2].top = &m[proj + view];
+		mat_stack[2].cur = &m[proj + view];
+		mat_stack[2].bottom = &m[proj + view + world];
+		cur_stack = mat_stack[2].cur;
+		cur_matrix = 2;
+		func_000F7A30();
+		update[2] = 1;
+	} else {
+		update[2] = 0;
+	}
+	if (view) {
+		mat_stack[1].top = &m[proj];
+		mat_stack[1].cur = &m[proj];
+		mat_stack[1].bottom = &m[proj + view];
+		cur_stack = mat_stack[1].cur;
+		cur_matrix = 1;
+		func_000F7A30();
+		update[1] = 1;
+	} else {
+		update[1] = 0;
+	}
+	if (proj) {
+		mat_stack[0].top = &m[0];
+		mat_stack[0].cur = &m[0];
+		mat_stack[0].bottom = &m[proj];
+		cur_stack = mat_stack[0].cur;
+		cur_matrix = 0;
+		func_000F7A30();
+		update[0] = 1;
+	} else {
+		update[0] = 1;
+	}
+	cur_matrix = 0;
+	return;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_151_libgum", func_000E30F0);
+void func_000E30F0(void)
+{
+	__setMatrix(cur_matrix);
+}
 
 void sceGumUpdateMatrix(void)
 {
@@ -174,15 +225,99 @@ void func_000F7A30(void)
 	update[cur_matrix] = 1;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_151_libgum", sceGumRotateX);
+void sceGumRotateX(float angle)
+{
+	ScePspFMatrix4 m;
+	float s = sinf(angle);
+	float c = cosf(angle);
 
-INCLUDE_ASM("nonmatchings/pafmini_151_libgum", sceGumRotateY);
+	m.x.x = 1.0f; m.x.y = 0.0f; m.x.z = 0.0f; m.x.w = 0.0f;
+	m.y.x = 0.0f; m.y.y = c; m.y.z = s; m.y.w = 0.0f;
+	m.z.x = 0.0f; m.z.y = -s; m.z.z = c; m.z.w = 0.0f;
+	m.w.x = 0.0f; m.w.y = 0.0f; m.w.z = 0.0f; m.w.w = 1.0f;
+	__mulMatrix(cur_stack, cur_stack, &m);
+	update[cur_matrix] = 1;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_151_libgum", sceGumRotateZ);
+void sceGumRotateY(float angle)
+{
+	ScePspFMatrix4 m;
+	float s = sinf(angle);
+	float c = cosf(angle);
 
-INCLUDE_ASM("nonmatchings/pafmini_151_libgum", sceGumRotateXYZ);
+	m.x.x = c; m.x.y = 0.0f; m.x.z = -s; m.x.w = 0.0f;
+	m.y.x = 0.0f; m.y.y = 1.0f; m.y.z = 0.0f; m.y.w = 0.0f;
+	m.z.x = s; m.z.y = 0.0f; m.z.z = c; m.z.w = 0.0f;
+	m.w.x = 0.0f; m.w.y = 0.0f; m.w.z = 0.0f; m.w.w = 1.0f;
+	__mulMatrix(cur_stack, cur_stack, &m);
+	update[cur_matrix] = 1;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_151_libgum", sceGumRotateZYX);
+void sceGumRotateZ(float angle)
+{
+	ScePspFMatrix4 m;
+	float s = sinf(angle);
+	float c = cosf(angle);
+
+	m.x.x = c; m.x.y = s; m.x.z = 0.0f; m.x.w = 0.0f;
+	m.y.x = -s; m.y.y = c; m.y.z = 0.0f; m.y.w = 0.0f;
+	m.z.x = 0.0f; m.z.y = 0.0f; m.z.z = 1.0f; m.z.w = 0.0f;
+	m.w.x = 0.0f; m.w.y = 0.0f; m.w.z = 0.0f; m.w.w = 1.0f;
+	__mulMatrix(cur_stack, cur_stack, &m);
+	update[cur_matrix] = 1;
+}
+
+void sceGumRotateXYZ(const ScePspFVector3 *v)
+{
+	ScePspFMatrix4 m;
+	ScePspFVector3 s, c;
+
+	s.x = sinf(v->x); c.x = cosf(v->x);
+	s.y = sinf(v->y); c.y = cosf(v->y);
+	s.z = sinf(v->z); c.z = cosf(v->z);
+
+	m.x.x = c.z * c.y;
+	m.x.y = c.z * s.y * s.x + s.z * c.x;
+	m.x.z = -c.z * s.y * c.x + s.z * s.x;
+	m.x.w = 0.0f;
+	m.y.x = -s.z * c.y;
+	m.y.y = -s.z * s.y * s.x + c.z * c.x;
+	m.y.z = s.z * s.y * c.x + c.z * s.x;
+	m.y.w = 0.0f;
+	m.z.x = s.y;
+	m.z.y = -c.y * s.x;
+	m.z.z = c.y * c.x;
+	m.z.w = 0.0f;
+	m.w.x = 0.0f; m.w.y = 0.0f; m.w.z = 0.0f; m.w.w = 1.0f;
+	__mulMatrix(cur_stack, cur_stack, &m);
+	update[cur_matrix] = 1;
+}
+
+void sceGumRotateZYX(const ScePspFVector3 *v)
+{
+	ScePspFMatrix4 m;
+	ScePspFVector3 s, c;
+
+	s.x = sinf(v->x); c.x = cosf(v->x);
+	s.y = sinf(v->y); c.y = cosf(v->y);
+	s.z = sinf(v->z); c.z = cosf(v->z);
+
+	m.x.x = c.y * c.z;
+	m.x.y = c.y * s.z;
+	m.x.z = -s.y;
+	m.x.w = 0.0f;
+	m.y.x = s.x * s.y * c.z - c.x * s.z;
+	m.y.y = c.x * c.z + s.x * s.y * s.z;
+	m.y.z = s.x * c.y;
+	m.y.w = 0.0f;
+	m.z.x = s.x * s.z + c.x * s.y * c.z;
+	m.z.y = c.x * s.y * s.z - s.x * c.z;
+	m.z.z = c.x * c.y;
+	m.z.w = 0.0f;
+	m.w.x = 0.0f; m.w.y = 0.0f; m.w.z = 0.0f; m.w.w = 1.0f;
+	__mulMatrix(cur_stack, cur_stack, &m);
+	update[cur_matrix] = 1;
+}
 
 void sceGumTranslate(const ScePspFVector3 *v)
 {
