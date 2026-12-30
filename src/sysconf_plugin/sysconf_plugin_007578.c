@@ -1234,7 +1234,29 @@ s32 func_0000CE0C(void)
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_000093CC);
+extern "C" s32 sceVshCommonUtil_9DF53F2F(void);
+extern "C" s32 func_000093CC(void)
+{
+    s32 i = 0;
+    s32 prev = ((s32 (**)(void))D_0001F31C.unk10)[0x64 / 4]();
+    s32 r = func_0000CB08();
+    if (r != 0) {
+        return r;
+    }
+    do {
+        sceKernelDelayThread(100000);
+        if (((s32 (**)(void))D_0001F31C.unk10)[0x5C / 4]() == 2 &&
+            prev != ((s32 (**)(void))D_0001F31C.unk10)[0x64 / 4]()) {
+            r = sceVshCommonUtil_9DF53F2F();
+            if (r == 0) {
+                r = func_0000CE0C();
+            }
+            break;
+        }
+        r = (s32) 0x80108324;
+    } while (i++ < 31);
+    return r;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
