@@ -28,7 +28,11 @@ s32 func_00016634(s32 x) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern s32 D_000107F0;
+extern s32 D_000107F4;
+#endif
 SfFile *func_00016678(s32 a, s32 size) {
     SfFile *f;
     u32 total;
@@ -47,7 +51,11 @@ SfFile *func_00016678(s32 a, s32 size) {
         nameSize = size << 5;
         total = total + (entSize + idxSize + nameSize);
     }
+#if FW_VERSION >= 150
+    f = (SfFile *) ((void *(*)(u32)) D_000107F0)(total);
+#else
     f = (SfFile *) func_00013748(total);
+#endif
     if (f != 0) {
         func_0001392C(f, 0, total);
         if (a != 0) {
@@ -66,10 +74,6 @@ SfFile *func_00016678(s32 a, s32 size) {
     }
     return f;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00016678);
 #endif
 
 #if FW_VERSION < 201
@@ -409,7 +413,7 @@ end:
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00019028(SfFile *f) {
     SfFile *h;
     SfFile *g;
@@ -427,15 +431,15 @@ s32 func_00019028(SfFile *f) {
                 func_0001C894(g, g->entries + i);
             }
         }
+#if FW_VERSION >= 150
+        ((void (*)(void *)) D_000107F4)(h);
+#else
         func_00013804(h);
+#endif
         ret = 0;
     }
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_016634", func_00019028);
 #endif
 
 #if FW_VERSION < 201
