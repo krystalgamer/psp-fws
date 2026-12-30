@@ -416,11 +416,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00040AE8);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", _ZN14Class_00049300D2Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", _ZN14Class_00049300D1Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", _ZN14Class_00049300D0Ev);
+Class_00049300::~Class_00049300() {
+    if (this->unkAB8) {
+        delete[] this->unkAB8;
+    }
+    ((Str_000069E4 *) this->pad4)->~Str_000069E4();
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00040C6C);
 #endif
