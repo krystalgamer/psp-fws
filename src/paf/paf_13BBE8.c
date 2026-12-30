@@ -291,7 +291,11 @@ s32 func_000EAF7C(s32, s32, s32, s32, s32);
 s32 func_000EB298(s16, s32, void *, s32);
 void func_000CE998(void *, s16, s32);
 void func_000DD30C(s32);
-void func_000E5C80(void);
+s32 func_000DD4B0(void);
+void func_000E5D5C(void);
+void func_000CEA48(s32, void *, void *);
+extern u8 D_001661B4[];
+extern u8 D_001646F4[];
 s32 func_000F139C(s32, s8 *, s32, s8 *, s32);
 u8 *func_000F314C(u8 *, s32, u32);
 extern u8 D_0016CC8C[];
@@ -400,7 +404,22 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E5AE4);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E5C1C);
 
+#if FW_VERSION < 200
+extern "C" void func_000E5C80(void) {
+    D_00162460.unk24DE = D_00162460.unk3F86;
+    do {
+        D_00162460.unk3D52 = 1;
+        s32 r = func_000DD4B0();
+        D_00162460.unk18FE = r;
+        if (r & 2) {
+            func_000E5D5C();
+        }
+    } while ((D_00162460.unk18FE & 0x20) == 0);
+    func_000DD30C(0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E5C80);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E5CF8);
 
@@ -416,9 +435,21 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E6838);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E6ABC);
 
+#if FW_VERSION < 200
+extern "C" void func_000E6B4C(s16 dst, s16 src, s16 n) {
+    func_000CEA48(n, &D_001661B4[src], &D_001661B4[dst]);
+    func_000CEA48(n * 2, &D_001661B4[0x66 + src * 2], &D_001661B4[0x66 + dst * 2]);
+}
+
+extern "C" void func_000E6BCC(s16 dst, s16 src, s16 n) {
+    func_000CEA48(n, &D_001646F4[src], &D_001646F4[dst]);
+    func_000CEA48(n * 2, &D_001646F4[0x66 + src * 2], &D_001646F4[0x66 + dst * 2]);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E6B4C);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E6BCC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E6C4C);
 
@@ -594,7 +625,21 @@ extern "C" s32 func_000E9880(s16 mode, u8 c1, u8 c2) {
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E9880);
 #endif
 
+#if FW_VERSION < 200
+extern "C" s32 func_000E98DC(u8 a0, u8 a1) {
+    if (a1 == 0xDE) {
+        if (func_000E9958(a0) != 0) {
+            return 1;
+        }
+    }
+    if ((u8)(a1 + 0x22) < 2) {
+        return func_000E9998(a0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E98DC);
+#endif
 
 s32 func_000E9958(s32 arg0) {
     s32 temp_a0;
