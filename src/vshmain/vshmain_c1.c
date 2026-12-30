@@ -1308,12 +1308,20 @@ void func_00007554(s32 arg0, VshMainObj *arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 102
+extern "C" void func_0000EC78(Unk_D_0003089C *);
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 102
 void func_000075C0(paf::PhWidget *w, VmBarEvent *ev) {
     func_00013080(0);
     w->KillTimerCB(0x6F);
     if (func_0000D5F4(D_0003089C) != 0) {
+#if FW_VERSION == 102
+        func_0000EC78(D_0003089C);
+#else
         func_0000D5B0(D_0003089C);
+#endif
         paf::PhXmBar *bar = D_0003089C->xmbar;
         float t = D_00017918;
         bar->CloseOff(ev->unk14, ev->unk18, t, 0.0f);
@@ -1324,7 +1332,7 @@ void func_000075C0(paf::PhWidget *w, VmBarEvent *ev) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_000075C0);
 #endif
 
