@@ -1036,7 +1036,27 @@ Str_00000B48 &Str_00000B48::operator=(const Str_00000B48 &o)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_0000484C);
+extern "C" s32 D_00014488[];
+extern "C" const char *D_000144AC[];
+extern "C" s32 func_0000484C(void)
+{
+    s32 v = 0;
+    s32 idx = -1;
+    if (sceVshCommonUtil_79FF29A4(&v) != 0) {
+        return 0;
+    }
+    for (s32 i = 0; i < 9; i++) {
+        if (D_00014488[i] == v) {
+            idx = i;
+            break;
+        }
+    }
+    if (__builtin_expect((u32) idx >= 9, 0)) {
+        return 0;
+    }
+    const char *key = D_000144AC[idx];
+    return scePaf_BB3CBD19(D_0001F320, key, -1);
+}
 #endif
 
 #if FW_VERSION < 150
