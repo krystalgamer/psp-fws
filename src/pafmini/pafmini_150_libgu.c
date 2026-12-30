@@ -562,7 +562,13 @@ INCLUDE_RODATA("nonmatchings/pafmini_150_libgu", D_000FABF0);
 
 INCLUDE_RODATA("nonmatchings/pafmini_150_libgu", D_000FAC10);
 
-INCLUDE_RODATA("nonmatchings/pafmini_150_libgu", D_000E02D0);
+const GuLightSettings D_000E02D0[4] = {
+	{ 0x18, 0x5F, 0x63, 0x64, 0x65, 0x6F, 0x70, 0x71, 0x8F, 0x90, 0x91, 0x7B, 0x7C, 0x7D, 0x87, 0x8B },
+	{ 0x19, 0x60, 0x66, 0x67, 0x68, 0x72, 0x73, 0x74, 0x92, 0x93, 0x94, 0x7E, 0x7F, 0x80, 0x88, 0x8C },
+	{ 0x1A, 0x61, 0x69, 0x6A, 0x6B, 0x75, 0x76, 0x77, 0x95, 0x96, 0x97, 0x81, 0x82, 0x83, 0x89, 0x8D },
+	{ 0x1B, 0x62, 0x6C, 0x6D, 0x6E, 0x78, 0x79, 0x7A, 0x98, 0x99, 0x9A, 0x84, 0x85, 0x86, 0x8A, 0x8E },
+};
+const unsigned int D_000E0310 = 7;
 
 INCLUDE_RODATA("nonmatchings/pafmini_150_libgu", D_000E0314);
 
@@ -571,8 +577,6 @@ INCLUDE_ASM("nonmatchings/pafmini_150_libgu", sceGuInit);
 INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000F4130);
 
 INCLUDE_RODATA("nonmatchings/pafmini_150_libgu", D_000E0340);
-
-INCLUDE_RODATA("nonmatchings/pafmini_150_libgu", D_0010D510);
 
 extern const GuDitherInit D_000E0340;
 extern const float D_000FADC0;
@@ -641,7 +645,16 @@ void func_000E1404(int mode)
 	call_mode = mode;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E1410);
+void func_000E1410(int behavior, int signal)
+{
+	send_commandi(14, (signal & 0xffff) | ((behavior & 0xff) << 16));
+	send_commandi(12, 0);
+	if (behavior == 3) {
+		send_commandi(15, 0);
+		send_commandi(12, 0);
+	}
+	send_commandi_stall(0, 0);
+}
 
 extern int D_00118DDC[];
 void func_000F465C(int mode)
@@ -674,11 +687,17 @@ int func_000E1654(void)
 	return (int)pList->current - (int)pList->start;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000F47AC);
-
-INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E16B4);
-
-INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E16CC);
+int func_000F47AC(int mode, int what)
+{
+	switch (mode) {
+	case 0: return sceGeDrawSync(what);
+	case 3: return sceGeListSync(queid[0], what);
+	case 4: return sceGeListSync(queid[1], what);
+	case 1:
+	case 2: break;
+	}
+	return 0;
+}
 
 void func_000E16D8(unsigned int signal)
 {
@@ -1281,16 +1300,39 @@ void sceGuShadeModel(int mode)
 	}
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_150_libgu", sceGuLight);
+void sceGuLight(int light, int type, int components, const ScePspFVector3 *position)
+{
+	int kind;
+	send_commandf(D_000E02D0[light].xpos, position->x);
+	send_commandf(D_000E02D0[light].ypos, position->y);
+	send_commandf(D_000E02D0[light].zpos, position->z);
+	if (components == 8)
+		kind = 2;
+	else
+		kind = (components == 6) ? 1 : 0;
+	send_commandi(D_000E02D0[light].type, ((type & 3) << 8) | kind);
+}
 
 void func_000E3970(int mode)
 {
 	send_commandi(94, mode & 1);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E3998);
+void func_000E3998(int light, float atten0, float atten1, float atten2)
+{
+	send_commandf(D_000E02D0[light].constant, atten0);
+	send_commandf(D_000E02D0[light].linear, atten1);
+	send_commandf(D_000E02D0[light].quadratic, atten2);
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E3A0C);
+void func_000E3A0C(int light, float exponent, float cutoff, const ScePspFVector3 *direction)
+{
+	send_commandf(D_000E02D0[light].exponent, exponent);
+	send_commandf(D_000E02D0[light].cutoff, cutoff);
+	send_commandf(D_000E02D0[light].xdir, direction->x);
+	send_commandf(D_000E02D0[light].ydir, direction->y);
+	send_commandf(D_000E02D0[light].zdir, direction->z);
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E3AB0);
 
