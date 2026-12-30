@@ -404,7 +404,13 @@ INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_00016088);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_00016310);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_000163DC);
+extern "C" s32 func_000163DC(s32 arg0, MusicMainObj *arg1) {
+    s32 t = arg1->unk0C;
+    if (t != 0) {
+        arg1 = (MusicMainObj *)func_00013858((ListNodeC *)t);
+    }
+    return *(s32 *)((u8 *)arg1 + 0x84) == 2;
+}
 #endif
 
 #if FW_VERSION < 201
