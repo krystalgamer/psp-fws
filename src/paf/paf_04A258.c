@@ -1231,7 +1231,17 @@ extern "C" float func_0003AC50(float x) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" float func_0003AC50(float x) {
+    if (x < 0.0f) x = -x;
+    if (x < 0.5f) return 0.75f - x * x;
+    if (x < 1.5f) {
+        x -= 1.5f;
+        return x * x * 0.5f;
+    }
+    return 0.0f;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003AC50);
 #endif
 
@@ -1258,7 +1268,21 @@ extern "C" float func_0003ACB8(float x) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" float func_0003ACB8(float x) {
+    float z = 0.0f;
+    if (x < z) x = -x;
+    if (x < 1.0f) {
+        float s = x * x;
+        return s * 0.5f * x - s + (2.0f / 3.0f);
+    }
+    if (x < 2.0f) {
+        x = 2.0f - x;
+        return x * x * x * (1.0f / 6.0f);
+    }
+    return z;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003ACB8);
 #endif
 
@@ -1292,7 +1316,17 @@ extern "C" float func_0003AD94(float x) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" float func_0003AD40(float);
+extern "C" float func_0003AD94(float x) {
+    if (x < 0.0f) x = -x;
+    if (x < 3.0f) {
+        float a = func_0003AD40(x);
+        return a * func_0003AD40(x / 3.0f);
+    }
+    return 0.0f;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003AD94);
 #endif
 
@@ -1323,7 +1357,21 @@ extern "C" float func_0003AE04(float x) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" float func_0003AE04(float x) {
+    float x2 = x * x;
+    if (x < 0.0f) x = -x;
+    if (x < 1.0f) {
+        x = (x * x2) * 7.0f + x2 * (-12.0f) + (16.0f / 3.0f);
+        return x / 6.0f;
+    }
+    if (x < 2.0f) {
+        x = (x * x2) * (-7.0f / 3.0f) + x2 * 12.0f + x * (-20.0f) + (32.0f / 3.0f);
+        return x / 6.0f;
+    }
+    return 0.0f;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_04A258", func_0003AE04);
 #endif
 

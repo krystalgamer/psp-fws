@@ -8722,7 +8722,19 @@ void paf::CriticalSection::Leave() {
     sceKernelSetEventFlag((s32) this->evflag, 1);
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" u8 D_000FD410[];
+extern "C" s32 func_000A88D0(s32 init, s32 prio) {
+    if (prio == 0xFFFF && init == 1) {
+        new (D_000FD410) paf::CriticalSection();
+    }
+    if (prio == 0xFFFF && init == 0) {
+        ((paf::CriticalSection *)D_000FD410)->~CriticalSection();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A88D0);
+#endif
 
 void func_000A894C(void) {
     func_000A88D0(1, 0xFFFF);
@@ -8733,23 +8745,50 @@ void func_000A896C(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_078748", scePaf_E05F3CEF);
-#endif
-
 #if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000F5914);
+extern "C" const char D_000F5914[];
+#define PAFMINI_THREAD_DEFAULT_NAME D_000F5914
 #endif
 
 #if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000F58D4);
+extern "C" const char D_000F58D4[];
+#define PAFMINI_THREAD_DEFAULT_NAME D_000F58D4
 #endif
 
 #if FW_VERSION == 151
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000F3B54_v151);
+extern "C" const char D_000F3B54_v151[];
+#define PAFMINI_THREAD_DEFAULT_NAME D_000F3B54_v151
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct PafThreadOpt_150 {
+    s32 size;
+    s32 stackMpid;
+};
+
+struct PafThread_150 {
+    virtual void key_anchor();
+    s32 thid;
+    PafThread_150(s32 prio, s32 stackSize, const char *name);
+};
+
+PafThread_150::PafThread_150(s32 prio, s32 stackSize, const char *name) {
+    if (name == 0) {
+        name = PAFMINI_THREAD_DEFAULT_NAME;
+    }
+    PafThreadOpt_150 opt;
+    opt.size = 8;
+    opt.stackMpid = ((s32 *(*)(void))func_0000FCF0)()[1];
+    this->thid = sceKernelCreateThread(name, (s32 (*)(int, void ***))func_0008A2E8, prio, stackSize, 0, (ThreadOpt_A4810 *)&opt);
+}
+#endif
+
+#if FW_VERSION == 200
+INCLUDE_ASM("nonmatchings/pafmini_078748", scePaf_E05F3CEF);
+
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A8A24);
 #endif
 
@@ -9335,9 +9374,25 @@ void func_0008D800(void) {
     func_0008D76C(1, 0xFFFF);
 }
 
+#if FW_VERSION < 200
+struct SurfBase_8D820 {
+    virtual void key_anchor();
+    u8 raw[0x74];
+    SurfBase_8D820(s32, s32, s32, s32, s32, s32, s32, s32);
+};
+struct Surf_8D820 : public SurfBase_8D820 {
+    void *f78;
+    s32 f7C;
+    bool f80;
+    Surf_8D820();
+};
+Surf_8D820::Surf_8D820() : SurfBase_8D820(0, 0, -1, 1, 1, 1, 0, 0), f78(0), f7C(0), f80(false) {
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008D820);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008D878);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -11498,7 +11553,20 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000909F8);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION < 200
+void Surf_90A78::Method(PafList<int> *self, int *key) {
+    PafListIter<int> it(self->head->next);
+    while (it != PafListIter<int>(self->head)) {
+        if (*it == *key) {
+            it = ((PafListIter<int>(*)(PafList<int> *, PafListIter<int>))func_00090B04)(self, PafListIter<int>(it));
+        } else {
+            it++;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00090A78);
+#endif
 
 void ***func_00090B04(void ***arg0, struct Unk_func_00090B04_1 *arg1, void **arg2) {
     struct PafDListNode *temp_s0;

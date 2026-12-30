@@ -450,7 +450,10 @@ struct Obj_56764 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+#if FW_VERSION >= 150
+extern "C" void sceGuScissor(s32, s32, s32, s32);
+#endif
 s32 Obj_56764::Update() {
     if (this->surf == 0) return 0;
     if (func_0003EC3C(&this->surf) != 0) {
@@ -459,7 +462,11 @@ s32 Obj_56764::Update() {
         sceGuOffset(this->x + 0x710, this->y + 0x778);
         sceGuViewport(0x800, 0x800, this->w, this->h);
         sceGuDepthRange(0xC350, 0x2710);
+#if FW_VERSION == 100
         func_000F6ED4(this->x, this->y, this->w, this->h);
+#else
+        sceGuScissor(this->x, this->y, this->w, this->h);
+#endif
         ((void (*)(s32))sceGuEnable)(2);
     }
     sceGuClearDepth(0);
@@ -513,7 +520,7 @@ struct PhCamera_Ctor : public paf::PhWidget {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 PhCamera_Ctor::PhCamera_Ctor(paf::PhWidget *parent)
     : paf::PhWidget(parent, 0),
       f330(480.0f), f334(272.0f), f338(500.0f),
@@ -539,7 +546,7 @@ public:
 };
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056764);
 
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_0006D5D4);
@@ -643,7 +650,7 @@ extern const float D_000D82AC;
 struct W_56EE8 { void Method(); };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void W_56EE8::Method() {
     Cam_56EE8 *self = (Cam_56EE8 *)((s32)this);
     float h = self->f334;
@@ -683,7 +690,7 @@ struct W_56FC8 {
 };
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_00051C58", func_00056EE8);
 #endif
 

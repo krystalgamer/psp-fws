@@ -420,6 +420,17 @@ extern "C" void func_00102278(char *p, float f) {
         *(s32 *)(p + 0x24) = (s32)(f * (*(const float*)D_001302A8));
     }
 }
+#elif FW_VERSION >= 150 && FW_VERSION < 200
+struct AudioVol_102278 {
+    u8 pad00[0x24];
+    s32 vol;
+    void SetVol(float f);
+};
+void AudioVol_102278::SetVol(float f) {
+    if (this != 0) {
+        this->vol = (s32)(f * 32768.0f);
+    }
+}
 #else
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00102278);
 #endif
@@ -1564,7 +1575,7 @@ void func_00103DE4(s32 arg0, s32 arg1, M2C_UNK arg2) {
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103DE4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000C24C8(void *, void *);
 
 struct Vec4_A6 {
@@ -1590,13 +1601,12 @@ struct PhAppear_Base_A6 {
     PhAppear_Base_A6(void *a1) : id(a1), r() {}
 };
 
-struct PhSText_A6 {
-    u8 pad[0x3C0];
+struct PhSText_A6 : public paf::PhSPrim {
+    u8 pad[0x3C0 - sizeof(paf::PhSPrim)];
     PhSText_A6(void *r) { func_000C24C8(this, r); }
 };
 
-struct PhSPrim_A6 {
-    u8 pad[0xC0];
+struct PhSPrim_A6 : public paf::PhSPrim {
     PhSPrim_A6(paf::PhSRender &r);
 };
 
@@ -1625,17 +1635,13 @@ Appear_A6::Appear_A6(void *a1)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A6FE0);
-#endif
-
 #if FW_VERSION == 280
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103D18);
 
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103ED4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 280
+#if FW_VERSION >= 200 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A7158);
 #endif
 
@@ -1974,21 +1980,34 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A7A94);
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_00104C7C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 struct K4D9C { float v; };
 struct K4D9Cb { float v, pad[3]; };
+#if FW_VERSION == 100
 extern "C" const K4D9C D_001305FC = {0.5f};
 extern "C" const K4D9Cb D_00130600 = {1.0f, {0.0f, 0.0f, 0.0f}};
+#define K4D9C_HALF D_001305FC.v
+#define K4D9C_ONE  D_00130600.v
+#else
+extern const K4D9C k4D9C_150 = {0.5f};
+extern const K4D9Cb k4D9Cb_150 = {1.0f, {0.0f, 0.0f, 0.0f}};
+#define K4D9C_HALF k4D9C_150.v
+#define K4D9C_ONE  k4D9Cb_150.v
+#endif
 
 s32 Appear_A7A94::UpdateBar() {
     vec4 v;
+#if FW_VERSION == 100
     ((int (*)(void *, int, void *)) func_000694FC)(&prim20, 0x12, &v);
-    vec4 a(v.x * (fB60 * D_001305FC.v - D_001305FC.v), 0.0f, 0.0f, D_00130600.v);
+#else
+    prim20.GetStyle(0x12, v);
+#endif
+    vec4 a(v.x * (fB60 * K4D9C_HALF - K4D9C_HALF), 0.0f, 0.0f, K4D9C_ONE);
     prim7A0.SetStyle(0x10, *(const vec4 *)(&a));
     a.x = v.x * fB60;
     a.y = v.y;
     a.z = v.z;
-    a.w = D_00130600.v;
+    a.w = K4D9C_ONE;
     prim7A0.SetStyle(0x12, *(const vec4 *)(&a));
 }
 #else
@@ -2105,38 +2124,6 @@ s32 func_000CE728(s32, s32, s32);
 void sceGumTranslate(void *);
 void func_000C2990(void *, void *, void *);
 }
-
-struct Vec4_A6 {
-    float x, y, z, w;
-    Vec4_A6() {}
-    Vec4_A6(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
-};
-
-struct PhSRender_A6 {
-    virtual void key_anchor();
-    s32 f4;
-    s32 f8;
-    s32 fC;
-    s32 f10;
-    s32 f14;
-    PhSRender_A6() : f4(1), f8(1), fC(0x1110140), f10(0) {}
-};
-
-struct PhAppear_Base_A6 {
-    void *id;
-    PhSRender_A6 r;
-    virtual void key_anchor();
-    PhAppear_Base_A6(void *a1) : id(a1), r() {}
-};
-
-struct PhSText_A6 : public paf::PhSPrim {
-    u8 pad[0x3C0 - sizeof(paf::PhSPrim)];
-    PhSText_A6(void *r) { func_000C24C8(this, r); }
-};
-
-struct PhSPrim_A6 : public paf::PhSPrim {
-    PhSPrim_A6(paf::PhSRender &r);
-};
 
 struct Appear_104 : public PhAppear_Base_A6 {
     PhSText_A6 t0;

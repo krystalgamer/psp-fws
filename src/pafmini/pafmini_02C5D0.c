@@ -317,10 +317,27 @@ int PSJSBuiltins::Str_Fn3(const PSJSContext &ctx, const PSJSValue &self, int isC
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 150
+extern const char D_000EC7B8[], D_000EC7D4[];
+#define STR_02C5D0_TOSTR D_000EC7B8
+#define STR_02C5D0_VALOF D_000EC7D4
+#elif FW_VERSION == 151
+extern const char D_000EAA38[], D_000EAA54[];
+#define STR_02C5D0_TOSTR D_000EAA38
+#define STR_02C5D0_VALOF D_000EAA54
+#elif FW_VERSION == 152
+extern const char D_000EC7F8[], D_000EC814[];
+#define STR_02C5D0_TOSTR D_000EC7F8
+#define STR_02C5D0_VALOF D_000EC814
+#else
+#define STR_02C5D0_TOSTR "String.prototype.toString()"
+#define STR_02C5D0_VALOF "String.prototype.valueOf()"
+#endif
+
+#if FW_VERSION < 200
 int PSJSBuiltins::Str_Fn4(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
     if (!self.IsClass((const unsigned short *) &D_000FEFE0)) {
-        out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "String.prototype.toString()");
+        out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, STR_02C5D0_TOSTR);
         return 0;
     }
     PSJSObject *o = self.GetObject();
@@ -331,7 +348,7 @@ int PSJSBuiltins::Str_Fn4(const PSJSContext &ctx, const PSJSValue &self, int, in
 
 int PSJSBuiltins::Str_Fn5(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
     if (!self.IsClass((const unsigned short *) &D_000FEFE0)) {
-        out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "String.prototype.valueOf()");
+        out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, STR_02C5D0_VALOF);
         return 0;
     }
     PSJSObject *o = self.GetObject();
@@ -339,7 +356,9 @@ int PSJSBuiltins::Str_Fn5(const PSJSContext &ctx, const PSJSValue &self, int, in
     out = ((PSJSValue (*)(PSJSObject *, int)) func_0002CF08)(p, 0);
     return 1;
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/pafmini_02C5D0", D_000FF028);
 
 INCLUDE_RODATA("nonmatchings/pafmini_02C5D0", D_000FF03C);
@@ -382,7 +401,7 @@ struct ValImpl_2D394 {
 };
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002DBDC);
 
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002DCD8);
