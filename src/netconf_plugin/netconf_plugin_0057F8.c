@@ -23,7 +23,7 @@ void func_00005E70(s32 arg0, NcEvent *arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000091FC(void) {
     func_00003060();
     if (func_00003980() == 0) {
@@ -34,23 +34,6 @@ void func_000091FC(void) {
         func_00008860("msgnetconf_error_set_connecting", 0x80110405, 0, 0);
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000091FC(void) {
-    func_00003060();
-    if (func_00003980() == 0) {
-        func_00000490();
-        vsh::BusyIcon_Inc();
-        func_00018ED0((Unk_func_00018F10_0 *) &D_000130EC, (s32) &func_00009270);
-    } else {
-        func_00009458((s32) "msgnetconf_error_set_connecting", 0x80110405, 0, 0);
-    }
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_000091FC);
 #endif
 
 #if FW_VERSION == 100
@@ -259,7 +242,7 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9D0);
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9D4);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_00009730(s32 job, NetconfJobResult *res, s32 arg, s32 err)
 {
     vsh::BusyIcon_Dec();
@@ -272,10 +255,6 @@ void func_00009730(s32 job, NetconfJobResult *res, s32 arg, s32 err)
         func_00008860(D_0001D920, 0x80110404, res->unk4, 0);
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_00009730);
 #endif
 
 #if FW_VERSION < 150

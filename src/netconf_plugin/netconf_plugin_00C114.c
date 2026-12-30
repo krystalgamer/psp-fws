@@ -343,7 +343,7 @@ extern "C" void func_0000D348(void) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 201
 void func_00018BBC(paf::PhWidget *w)
 {
     s32 err;
@@ -354,16 +354,26 @@ void func_00018BBC(paf::PhWidget *w)
     if (err == 0) {
         func_00000490();
         vsh::BusyIcon_Inc();
+#if FW_VERSION < 103
         w->SetInterval(1, 1000.0f, func_00017EDC, 0);
+#elif FW_VERSION == 103
+        w->SetInterval(1, 1000.0f, func_0000D52C, 0);
+#elif FW_VERSION == 150
+        w->SetInterval(1, 1000.0f, func_0000D838_v150, 0);
+#else
+        w->SetInterval(1, 1000.0f, func_0000D7A4, 0);
+#endif
     } else {
+#if FW_VERSION < 103
         D_000131A0 = err;
+#elif FW_VERSION == 103
+        D_00013ED8 = err;
+#else
+        D_00014420 = err;
+#endif
         func_0000DBB0(D_0001F338, NETCONF_FADE_MS);
     }
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_00018BBC);
 #endif
 
 #if FW_VERSION == 152
