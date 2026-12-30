@@ -655,7 +655,25 @@ INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CAE24);
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CAF5C);
 
+#if FW_VERSION < 200
+extern void func_000CB09C(void);
+extern void func_000C264C(s32);
+void func_000CAFC0(void) {
+    D_00122258.unk24DE = D_00122258.unk3F86;
+    do {
+        s32 r;
+        D_00122258.unk3D52 = 1;
+        r = func_000C27F0();
+        D_00122258.unk18FE = r;
+        if (r & 2) {
+            func_000CB09C();
+        }
+    } while ((D_00122258.unk18FE & 0x20) == 0);
+    func_000C264C(0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CAFC0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CB038);
 
@@ -671,9 +689,24 @@ INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CBB78);
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CBDFC);
 
+#if FW_VERSION < 200
+extern void func_000B3D88(s32, void *, void *);
+extern u8 D_00125FAC[];
+extern u8 D_001244EC[];
+void func_000CBE8C(s16 dst, s16 src, s16 n) {
+    func_000B3D88(n, &D_00125FAC[src], &D_00125FAC[dst]);
+    func_000B3D88(n * 2, &D_00125FAC[0x66 + src * 2], &D_00125FAC[0x66 + dst * 2]);
+}
+
+void func_000CBF0C(s16 dst, s16 src, s16 n) {
+    func_000B3D88(n, &D_001244EC[src], &D_001244EC[dst]);
+    func_000B3D88(n * 2, &D_001244EC[0x66 + src * 2], &D_001244EC[0x66 + dst * 2]);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CBE8C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CBF0C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CBF8C);
 
@@ -857,7 +890,21 @@ s32 func_000CEBC0(s16 mode, u8 c1, u8 c2) {
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CEBC0);
 #endif
 
+#if FW_VERSION < 200
+s32 func_000CEC1C(u8 a0, u8 a1) {
+    if (a1 == 0xDE) {
+        if (func_000CEC98(a0) != 0) {
+            return 1;
+        }
+    }
+    if ((u8)(a1 + 0x22) < 2) {
+        return func_000CECD8(a0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CEC1C);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 s32 func_000CECD8(s32 arg0);

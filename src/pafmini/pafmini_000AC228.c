@@ -2673,6 +2673,13 @@ s32 func_000C683C(void);
 extern u16 D_000DE8B8[];
 extern u16 D_000DE8C0[];
 extern u16 D_000DEB90[];
+s32 func_000BE48C(s16);
+void func_000C3204(void);
+void func_000C1D08(s32);
+void func_000C2310(void);
+void func_000A9C20(void);
+void func_000AA284(void);
+void func_000C685C(void);
 }
 extern "C" s32 func_000B329C(s32 a0, s32 a1) {
     if (a1 < 0) {
@@ -4513,7 +4520,22 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C300C);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C311C);
 
+#if FW_VERSION < 200
+extern "C" void func_000C318C(void) {
+    s32 r = func_000BE48C(D_00122258.unk1598);
+    func_000C27A4();
+    func_000C3204();
+    if (D_00122258.unk296 == -1) {
+        if (D_00122258.unk15A6 > 0) {
+            func_000C2310();
+        }
+    } else {
+        func_000C1D08(r);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C318C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C3204);
 
@@ -4823,7 +4845,24 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C60CC);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C6124);
 
+#if FW_VERSION < 200
+extern "C" void func_000C61B4(void) {
+    func_000A9C20();
+    func_000C62A8();
+    if (D_00122258.unkA950 != 0) {
+        func_000B6274((s32) D_00122258.unkA950);
+    }
+    if (D_00122258.unk41E6 == 1) {
+        D_00122258.unk18D6 = 0;
+        D_00122258.unk41E4 = 1;
+        D_00122258.unk18EE = 1;
+        func_000D1EA4();
+        D_00122258.unk18EE = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C61B4);
+#endif
 
 void func_000C622C(void) {
     D_00122258.unk417E = 0;
@@ -5086,7 +5125,26 @@ void func_000AA284(void) {
     func_000C69CC();
 }
 
+#if FW_VERSION < 200
+extern "C" void func_000C694C(void) {
+    func_000AA284();
+    s16 r = D_00122258.unk1ABC->unk08;
+    if (r != 0) {
+        D_00122258.unk1A8E = 1;
+        func_000C685C();
+        struct PafImeSub *sub = D_00122258.unk1ABC;
+        D_00122258.unk1A8E = 0;
+        sub->unk08 = r;
+        if (r == 4) {
+            sub->unk08 = 3;
+        } else if (r == 5) {
+            sub->unk08 = 2;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C694C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C69CC);
 
