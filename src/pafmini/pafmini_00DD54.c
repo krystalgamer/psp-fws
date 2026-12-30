@@ -1581,28 +1581,71 @@ struct Alloc_00FB08 {
     Alloc_00FB08() {}
 };
 struct H_00010AE0;
+struct L10B1C;
+struct L10B74;
 extern "C" s32 sceKernelCreateSema(const char *, u32, s32, s32, void *);
 extern "C" void func_00010AE0(H_00010AE0 *);
+extern "C" void func_00010B1C(L10B1C *);
+extern "C" void func_00010B74(L10B74 *, void *);
+struct It_11264_150;
+struct Ls_11264_150;
+extern "C" It_11264_150 *func_00011264(It_11264_150 *out, Ls_11264_150 *l, It_11264_150 *pos, void *x);
 extern "C" void func_000A46F8(void *, void *, void *);
 extern "C" const char D_000FDBBC[];
 extern "C" const char D_000FDBC8[];
 extern "C" const char D_000EB2CC[];
+struct Item_103DC_150 {
+    void (*fn)(void *, void *, void *, bool);
+    void *a2, *a3, *a4;
+    bool b10, b11, b12;
+    Item_103DC_150() {}
+    Item_103DC_150(void (*f)(void *, void *, void *, bool), void *p2, void *p3, void *p4, bool x, bool y, bool z)
+        : fn(f), a2(p2), a3(p3), a4(p4), b10(x), b11(y), b12(z) {}
+};
+struct Node_103DC_150 {
+    Node_103DC_150 *prev;
+    Node_103DC_150 *next;
+    Item_103DC_150 item;
+};
+struct Iter_103DC_150 {
+    Node_103DC_150 *node;
+    Iter_103DC_150() {}
+    Iter_103DC_150(Node_103DC_150 *n) : node(n) {}
+    Iter_103DC_150(const Iter_103DC_150 &o) : node(o.node) {}
+    bool operator!=(const Iter_103DC_150 &o) const { return node != o.node; }
+    Iter_103DC_150 &operator++() { node = node->next; return *this; }
+    Iter_103DC_150 &operator--() { node = node->prev; return *this; }
+    Item_103DC_150 &operator*() { return node->item; }
+} __attribute__((aligned(16)));
 struct Q_00FB08 {
-    void *head;
+    Node_103DC_150 *head;
     s32 count;
     s32 f8;
     Q_00FB08(const Alloc_00FB08 &a = Alloc_00FB08()) { ((void (*)(void *, void *)) func_00010AE0)(this, (void *) &a); }
+    ~Q_00FB08() { ((void (*)(void *)) func_00010B1C)(this); }
+    Iter_103DC_150 begin() { return Iter_103DC_150(head->next); }
+    Iter_103DC_150 end() { return Iter_103DC_150(head); }
+    void PushBack(const Item_103DC_150 &it) { ((void (*)(void *, const void *)) func_00010B74)(this, &it); }
+    void PushFront(const Item_103DC_150 &it) { ((void (*)(void *, const void *)) func_00010C00)(this, &it); }
+    Iter_103DC_150 Insert(Iter_103DC_150 pos, const Item_103DC_150 &it) {
+        Iter_103DC_150 r;
+        ((void (*)(Iter_103DC_150 *, void *, Iter_103DC_150 *, const void *)) func_00011264)(&r, this, &pos, &it);
+        return r;
+    }
     s32 Size() const { return count; }
 };
 struct Mutex_00FB08 {
     SceUID id;
     Mutex_00FB08(const char *name) { id = sceKernelCreateSema(name, 0x100, 1, 1, 0); }
+    ~Mutex_00FB08() { sceKernelDeleteSema(id); }
     void Lock() { sceKernelWaitSema(id, 1, 0); }
     void Unlock() { sceKernelSignalSema(id, 1); }
 };
 struct Cond_00FB08 {
     s32 a, b;
     Cond_00FB08(Mutex_00FB08 *m, const char *name) { func_000A46F8(this, m, (void *) name); }
+    ~Cond_00FB08() { ((void (*)(void *)) func_000A4750)(this); }
+    void Signal() { func_000A47CC((struct PafCond *) this); }
 };
 class PSJSExecThread : public paf::Thread {
 public:
@@ -1623,11 +1666,146 @@ PSJSExecThread::PSJSExecThread(s32 prio, s32 stackSize)
       mtx(D_000FDBBC), cond1(&mtx, D_000FDBC8), cond2(&mtx, D_000EB2CC) {
     Start();
 }
+PSJSExecThread::~PSJSExecThread() {
+    mtx.Lock();
+    bool running = !stopped;
+    stopped = true;
+    if (running) {
+        for (Iter_103DC_150 it = q.begin(); it != q.end(); ++it) {
+            if (!(*it).b11) {
+                (*it).b10 = false;
+            }
+        }
+    }
+    if (f1C != 0) {
+        f1C = 0;
+        cond2.Signal();
+    }
+    if (running) {
+        q.PushBack(Item_103DC_150(0, 0, 0, 0, true, true, false));
+        if (q.Size() == 1) {
+            cond1.Signal();
+        }
+    }
+    mtx.Unlock();
+    ((void (*)(void *)) func_000A4A14)(this);
+}
+
+struct Obj_103DC_150 {
+    u8 pad00[8];
+    Q_00FB08 list08;
+    s32 cnt14;
+    bool b18;
+    u8 pad19[3];
+    s32 f1C;
+    void *f20;
+    void *f24;
+    void *f28;
+    s32 sema2C;
+    Cond_00FB08 cond30;
+    Cond_00FB08 cond38;
+    int Post2(void (*a1)(void *, void *, void *, bool), void *a2, void *a3, void *a4, bool b1, bool b2);
+    int Post1(void (*a1)(void *, void *, void *, bool), void *a2, void *a3, void *a4, bool b1);
+    int PostHead(void (*a1)(void *, void *, void *, bool), void *a2, void *a3, void *a4);
+    int PostTail(void (*a1)(void *, void *, void *, bool), void *a2, void *a3, void *a4);
+};
+
+int Obj_103DC_150::Post2(void (*a1)(void *, void *, void *, bool), void *a2, void *a3, void *a4, bool b1, bool b2) {
+    s32 ret = -1;
+    sceKernelWaitSema(sema2C, 1, 0);
+    if (!b18) {
+        Item_103DC_150 item(a1, a2, a3, a4, true, b2, false);
+        if (b1) {
+            if (list08.Size() != 0 && list08.head->prev->item.b12) {
+                Iter_103DC_150 it = list08.end();
+                --it;
+                list08.Insert(it, item);
+            } else {
+                list08.PushFront(item);
+            }
+        } else {
+            list08.PushBack(item);
+        }
+        ret = ++cnt14;
+        if (list08.Size() == 1) {
+            cond30.Signal();
+        }
+    }
+    sceKernelSignalSema(sema2C, 1);
+    return ret;
+}
+
+int Obj_103DC_150::Post1(void (*a1)(void *, void *, void *, bool), void *a2, void *a3, void *a4, bool b1) {
+    s32 ret = -1;
+    sceKernelWaitSema(sema2C, 1, 0);
+    bool wasOff = !b18;
+    b18 = true;
+    if (wasOff && b1) {
+        for (Iter_103DC_150 it = list08.begin(); it != list08.end(); ++it) {
+            if (!(*it).b11) {
+                (*it).b10 = false;
+            }
+        }
+    }
+    if (f1C != 0) {
+        f1C = 0;
+        cond38.Signal();
+    }
+    if (wasOff) {
+        if (a1 != 0) {
+            Item_103DC_150 item(a1, a2, a3, a4, true, true, false);
+            list08.PushBack(item);
+        }
+        Item_103DC_150 item(0, 0, 0, 0, true, true, false);
+        list08.PushBack(item);
+        ret = cnt14;
+        cond30.Signal();
+    }
+    sceKernelSignalSema(sema2C, 1);
+    return ret;
+}
+
+extern "C" void func_00010838(void *, void *, void *, bool);
+
+int Obj_103DC_150::PostHead(void (*a1)(void *, void *, void *, bool), void *a2, void *a3, void *a4) {
+    s32 ret = 0;
+    sceKernelWaitSema(sema2C, 1, 0);
+    if (f1C == 0) {
+        f20 = a2;
+        f24 = a3;
+        f28 = a4;
+        f1C = 1;
+        Item_103DC_150 item(func_00010838, this, (void *) a1, 0, true, true, true);
+        list08.PushFront(item);
+        if (list08.Size() == 1) {
+            cond30.Signal();
+        }
+        ret = 1;
+    }
+    sceKernelSignalSema(sema2C, 1);
+    return ret;
+}
+
+int Obj_103DC_150::PostTail(void (*a1)(void *, void *, void *, bool), void *a2, void *a3, void *a4) {
+    s32 ret = 0;
+    sceKernelWaitSema(sema2C, 1, 0);
+    if (f1C == 2) {
+        f20 = a2;
+        f24 = a3;
+        f28 = a4;
+        f1C = 1;
+        Item_103DC_150 item((void (*)(void *, void *, void *, bool)) func_000108FC, this, (void *) a1, 0, true, true, true);
+        list08.PushFront(item);
+        cond38.Signal();
+        ret = 1;
+    }
+    sceKernelSignalSema(sema2C, 1);
+    return ret;
+}
 #else
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000FF24);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000FFCC);
-#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000105C4);
 
@@ -1642,6 +1820,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_000104F8);
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_00010664);
 
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0001075C);
+#endif
 
 #if FW_VERSION < 150 || FW_VERSION >= 200
 struct Q_00FB08 {
