@@ -1481,7 +1481,27 @@ INCLUDE_ASM("nonmatchings/paf_124B74", func_000D15AC);
 
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D16FC);
 
+#if FW_VERSION < 200
+extern "C" {
+extern s16 D_0016255E;
+extern u8 D_00162562[];
+}
+extern "C" s32 func_000D17F0(s16 a0, s16 a1, u8 *a2) {
+    s32 ret = -1;
+    s16 i;
+    for (i = 0; i < a0; i++) {
+        func_000D18A4(a1 + i);
+        if (func_000CEAE8(D_00162562, a2) > 0) {
+            ret = 0;
+            break;
+        }
+    }
+    D_0016255E = a1 + i - 1;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D17F0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D18A4);
 
@@ -1733,7 +1753,40 @@ INCLUDE_ASM("nonmatchings/paf_124B74", func_000D280C);
 
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D2AC8);
 
+#if FW_VERSION < 200
+extern "C" void func_000D2B98(u8 a0) {
+    u8 v = D_00162460.pad410A[4];
+    switch (a0) {
+    case 0x81:
+        v |= 0x80;
+        break;
+    case 0x82:
+        v |= 0x40;
+        D_00162460.unk15E0[0x13] = 0x10;
+        break;
+    case 0x83:
+        v |= 0x40;
+        D_00162460.unk15E0[0x13] = 0x20;
+        break;
+    case 0x84:
+        v |= 0x10;
+        break;
+    case 0x85:
+        v |= 0x40;
+        D_00162460.unk15E0[0x13] = 0x40;
+        break;
+    case 0x86:
+        v |= 0x20;
+        break;
+    case 0x87:
+        v |= 0x04;
+        break;
+    }
+    D_00162460.pad410A[4] = v;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D2B98);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D2C2C);
 
@@ -4047,7 +4100,22 @@ void func_00139328(void) {
     func_000E27E0();
 }
 
+#if FW_VERSION < 200
+extern "C" s32 func_000E26DC(void);
+extern "C" s32 func_000E201C(void) {
+    D_00162460.unk41F4 = 0;
+    if (D_00162460.unk18CE != -1 && D_00162460.unk18CE != 0x110 && D_00162460.unk18CE != 0x10D) {
+        func_000E0F68();
+        if (D_00162460.unk18CE != 0x108 && D_00162460.unk18CE != 0x102 && D_00162460.unk18CE != 0x103) {
+            func_001454D0((s32)D_00162460.unkA950);
+        }
+    }
+    D_00162460.unk1A9A = D_00162460.unk18D0;
+    return func_000E26DC();
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000E201C);
+#endif
 
 #if FW_VERSION < 200
 void func_000E20C4(void) {
