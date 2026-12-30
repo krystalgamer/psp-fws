@@ -113,7 +113,7 @@ segments:
       - [0x519E4, c, music_plugin_04DA94]
       - [0x526D4, c, music_plugin_0004E784]
       - [0x52C64, c, music_plugin_0004EC64]
-      - [0x537D8, c, music_plugin_0004F60C]
+      - [0x53784, c, music_plugin_0004F60C]
       - [0x537F4, c, music_plugin_0004F644]
       - [0x53EEC, c, music_plugin_0004FD3C]
       - [0x54868, c, music_plugin_000506B4]

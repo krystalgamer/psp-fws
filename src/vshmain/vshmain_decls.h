@@ -283,15 +283,39 @@ typedef struct VshMainVer150_48 {
     s32 unk48;
 } VshMainVer150_48;
 
+struct VmSub338 {
+    u8 pad0[0x10];
+    s32 unk10;
+};
+
+struct VmNode338 {
+    u8 pad0[0xC];
+    struct VmSub338 *unkC;
+    struct VmSub338 *unk10;
+};
+
 typedef struct VshMainVer152 {
-    u8 pad0[0x65 + LAYOUT_152_P4];
+    u8 pad0[0x58];
+    s32 unk58;
+    u8 pad5C[0x9 + LAYOUT_152_P4];
     u8 unk65;
-    u8 pad66[0x2C2];
+    u8 pad66[0x46];
+    u8 unkAC;
+    u8 padAD[3];
+    s32 unkB0;
+    s32 unkB4;
+    s32 unkB8;
+    s32 unkBC;
+    s32 unkC0;
+    s32 unkC4;
+    u8 padC8[0x260];
     void *unk328;
     u8 pad32C[8];
     s32 unk334;
-    void *unk338;
-    u8 pad33C[0x50];
+    struct VmNode338 *unk338;
+    u8 pad33C[0x4E];
+    u8 unk38A;
+    u8 pad38B;
     s32 unk38C;
     s32 unk390;
 } VshMainVer152;
@@ -1801,6 +1825,7 @@ struct Unk_D_0003089C {
 #endif
 #ifdef __cplusplus
 #if FW_VERSION >= 102 && FW_VERSION <= 152
+    ~Unk_D_0003089C();
     VList &CurList() { return lists[xmbar->curList]; }
 #endif
 #endif
@@ -2583,7 +2608,7 @@ extern void *D_0003CF70;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 void func_0000155C(void);
 extern M2C_UNK func_0000436C;
-extern s32 func_00007E94;
+void func_00007E94(void);
 #if FW_VERSION == 100
 void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *);
 #else

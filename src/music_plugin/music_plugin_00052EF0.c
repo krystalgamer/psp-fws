@@ -1397,13 +1397,3 @@ void Self54600::Method_54960(Msg542D4 msg) {
     }
 }
 #endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00054B18(s32 arg0) {
-    ((Class_00060EB8 *) (arg0 - 4))->Class_00060EB8::~Class_00060EB8();
-}
-
-void func_00054B34(s32 arg0) {
-    _ZN14Class_00060EB8D0Ev(arg0 - 4);
-}
-#endif

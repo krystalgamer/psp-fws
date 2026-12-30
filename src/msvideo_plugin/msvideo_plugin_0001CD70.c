@@ -1,4 +1,5 @@
 /* cflags: -O2 -ffunction-sections */
+/* linkonce: last */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
@@ -1780,11 +1781,9 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00020F90);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0001F328);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", _ZN16Class_00064AA0_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", _ZN16Class_00064AA0_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", _ZN16Class_00064AA0_2D0Ev);
+Class_00064AA0_2::~Class_00064AA0_2() {
+    this->f64 = 3;
+}
 
 void func_0001F644(s32 arg0) {
     D_0004E4F8 = arg0;
@@ -2578,14 +2577,6 @@ void MsvAvFilter::Method_213E4(Arg_213E4 *arg) {
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00023518);
-
-void func_00021514(s32 arg0) {
-    ((Class_00064AA0_2 *) (arg0 - PAF_BASE_SIZE))->Class_00064AA0_2::~Class_00064AA0_2();
-}
-
-void func_00021530(s32 arg0) {
-    _ZN16Class_00064AA0_2D0Ev(arg0 - PAF_BASE_SIZE);
-}
 #endif
 
 #if FW_VERSION < 201

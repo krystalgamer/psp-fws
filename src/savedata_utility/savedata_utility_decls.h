@@ -364,6 +364,13 @@ public:
     u8 unk50;
     u8 unk51;
     u8 unk52;
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    u8 unk53;
+    u8 unk54;
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+    u8 unk53;
+    s32 unk54;
+#endif
     Class_0001FD00();
     virtual ~Class_0001FD00();
     virtual int vfunc08(paf::View *view, void *param); /* vtable +0x8: init from the dialog param */
@@ -383,7 +390,11 @@ public:
 /* vtable _ZTV14Class_000243B0 is data (vptr = label - 8 + 8) */
 class Class_000243B0 : public Class_0001FD00 {
 public:
+#if FW_VERSION == 100 || FW_VERSION >= 201
     u8 pad54[0x4];
+#elif FW_VERSION < 150
+    u8 pad55[0x3];
+#endif
     s32 unk58;
     Class_000243B0();
     virtual ~Class_000243B0();

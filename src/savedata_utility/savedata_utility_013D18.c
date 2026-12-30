@@ -1259,7 +1259,7 @@ s32 func_0000E490(SdSaveEntry *obj) {
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000E490);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000E520(SdSaveEntry *arg0) {
     u8 buf[0x504];
 
@@ -1268,11 +1268,9 @@ void func_0000E520(SdSaveEntry *arg0) {
         arg0->state = 2;
     }
     arg0->unkA30 = buf[0x500];
-    func_00015AAC(arg0, buf);
+    ((void (*)(SdSaveEntry *, u8 *)) func_00015AAC)(arg0, buf);
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#elif FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000E520);
 #endif
 

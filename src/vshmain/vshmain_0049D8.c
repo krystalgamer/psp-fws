@@ -1159,7 +1159,12 @@ extern "C" void vsh_2B8B7775(s32 idx, const void *src, s32 len) {
     sce_paf_private_memcpy((u8 *)&D_00020A4C + (idx << 6), src, len);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", vsh_741C9BE1);
+extern "C" s32 vsh_741C9BE1(s32 idx, void *dst, u32 len) {
+    if (len < 0x40) {
+        return sce_paf_private_memcpy(dst, (u8 *)&D_00020A4C + (idx << 6), len);
+    }
+    return sce_paf_private_memcpy(dst, (u8 *)&D_00020A4C + (idx << 6), 0x40);
+}
 
 INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001CDFC);
 

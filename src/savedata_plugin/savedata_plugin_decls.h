@@ -597,8 +597,8 @@ public:
     u8 pad4D[3];
     Class_00022560 *unk50;
     s32 unk54;
-    void Reset(s32 arg1, s32 arg2);
 #endif
+    void Reset(s32 arg1, s32 arg2);
 };
 #endif
 
@@ -3077,7 +3077,7 @@ void func_00010BE0(void **arg0);
 s32 func_00010C38(s32);
 void ***func_00010E54(void ***arg0, SuVec *arg1, void **arg2);
 s32 func_00011004(Class_00022B58 *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00011024(s32 arg0, s32 arg1);
 #else
 s32 func_00011024(void);
@@ -3330,7 +3330,7 @@ void func_00018BAC(...);
 void func_00018C8C(s32 *o, s32 arg1);
 void func_00018D20(SuStateObj *arg0);
 void func_00018D40(struct Unk_func_00018D40_0 *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00018D78(s32 arg0, s32 arg1);
 #else
 M2C_UNK func_00018D78(...);
