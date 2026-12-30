@@ -1908,13 +1908,17 @@ s32 func_00035F38(struct Unk_func_00035F38_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035F40);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00035F40(MsvSampleHdr *arg0) {
+#if FW_VERSION == 100
     return (s32) arg0->unk50;
+#else
+    return *(s32 *)((u8 *)arg0 + 0xA0);
+#endif
 }
 #endif
 
@@ -1926,13 +1930,17 @@ u16 func_00035F48(struct Unk_func_00035F48_0 *arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035F50);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035FA4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00035FA4(MsvSampleHdr *arg0) {
+#if FW_VERSION == 100
     return (s32) arg0->unk4E;
+#else
+    return (s32) *(u16 *)((u8 *)arg0 + 0x9C);
+#endif
 }
 #endif
 

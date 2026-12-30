@@ -5843,7 +5843,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D888);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000EA7C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0000D938(Unk_D_000663E8 *o, s32 mode) {
     s32 text;
 
@@ -5867,14 +5867,18 @@ void func_0000D938(Unk_D_000663E8 *o, s32 mode) {
     if (sys != 0) {
         MvOsdIface *i = (MvOsdIface *) sys->GetInterface(1);
         if (i != 0) {
+#if FW_VERSION == 100
             i->unk18(12);
+#else
+            i->unk18(14);
+#endif
         }
     }
     func_00000C38(text, 0x201, func_0000DA00);
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000D938);
 #endif
 
