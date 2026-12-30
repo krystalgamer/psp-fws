@@ -1740,8 +1740,8 @@ void func_00006E44(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION < 150
-#if FW_VERSION == 103
+#if FW_VERSION < 201
+#if FW_VERSION >= 103
 extern "C" paf::PhClock *D_00015C48;
 extern "C" const f32 D_00012088;
 extern "C" const f32 D_0001208C;
@@ -1754,7 +1754,7 @@ void func_0000AAA0(paf::PhWidget *w)
     vsh::ShowButtonNavigation_Enter(true);
     paf::PhWidget *parent = (paf::PhWidget *) w->GetChild(1);
     parent->SetVisible(1, 0.0f);
-#if FW_VERSION == 103
+#if FW_VERSION >= 103
     f32 fadeTime = D_00012088;
 #else
     f32 fadeTime = D_0001BA14;
@@ -1762,7 +1762,7 @@ void func_0000AAA0(paf::PhWidget *w)
     parent->ShowFade(fadeTime, true, 0);
     sceVshCommonGui_D4353F96(D_0001F31C.view->GetTexture("tex_bar_init_icon"), (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_initsetup", -1), 0);
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103
     D_00015C48 = new paf::PhClock(parent);
 #else
     D_00015208 = new paf::PhClock(parent);
@@ -1774,7 +1774,7 @@ void func_0000AAA0(paf::PhWidget *w)
     dt.hour = 0;
     dt.minute = 0;
     dt.second = 0;
-#if FW_VERSION == 103
+#if FW_VERSION >= 103
     f32 clockTime = D_0001208C;
     scePaf_16033F84(D_00015C48, clockTime, &dt, 2,
                     &Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgshare_am", -1), VAlloc()),
@@ -1786,6 +1786,18 @@ void func_0000AAA0(paf::PhWidget *w)
     D_00015C48->SetCallBack(0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_0000B080, 0);
     D_00015C48->SetCallBack(0x80005, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_0000B0A8, 0);
     D_00015C48->SetCallBack(0x80006, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_0000B0D0, 0);
+#if FW_VERSION >= 150
+    D_00015C48->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgshare_am", -1), VAlloc()), 0xE);
+    D_00015C48->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgshare_pm", -1), VAlloc()), 0xF);
+
+    paf::SurfaceRCPtr<paf::Surface> tex(0);
+    tex = D_0001F31C.unk8->GetTexture("tex_default_text_focus");
+    D_00015C48->SetTexture(tex, 0xD);
+    tex = D_0001F31C.unk8->GetTexture("tex_default_spin_arrow_up");
+    D_00015C48->SetTexture(tex, 0xB);
+    tex = D_0001F31C.unk8->GetTexture("tex_default_spin_arrow_up_shadow");
+    D_00015C48->SetTexture(tex, 0xC);
+#else
     D_00015C48->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgshare_am", -1), VAlloc()), 0x10);
     D_00015C48->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgshare_pm", -1), VAlloc()), 0x11);
 
@@ -1796,6 +1808,7 @@ void func_0000AAA0(paf::PhWidget *w)
     D_00015C48->SetTexture(tex, 0xD);
     tex = D_0001F31C.unk8->GetTexture("tex_default_spin_arrow_up_shadow");
     D_00015C48->SetTexture(tex, 0xE);
+#endif
     func_00016DD4(D_00015C48);
 #else
     f32 clockTime = D_0001BA18;
@@ -1820,10 +1833,6 @@ void func_0000AAA0(paf::PhWidget *w)
     func_00016DD4(D_00015208);
 #endif
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_0000AAA0);
 #endif
 
 #if FW_VERSION < 201

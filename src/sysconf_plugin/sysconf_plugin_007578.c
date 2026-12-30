@@ -1791,7 +1791,61 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000A250);
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000A9D4);
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000AB24);
+struct ScPath24 {
+    char s[0x24];
+} __attribute__((aligned(4)));
+extern "C" {
+extern const ScPath24 D_00012E7C;
+extern paf::SurfaceRCPtr<paf::Surface> D_00016650;
+extern paf::SurfaceRCPtr<paf::Surface> D_00016654[2];
+s32 sceIoRead(s32 fd, void *data, s32 size);
+void *sce_paf_private_malloc(u32 size);
+s32 func_0000A9D4(char *buf, u32 size, s32 idx);
+s32 func_0000F284(paf::SurfaceRCPtr<paf::Surface> *out, void *buf, u32 size);
+}
+
+extern "C" s32 func_0000AB24(void)
+{
+    paf::View *view = D_0001F320;
+    s32 i;
+    for (i = 0; i < 2; i++) {
+        char buf[0x40];
+        func_0000A9D4(buf, sizeof(buf), i);
+        D_00016654[i] = view->GetTexture(buf);
+    }
+    SysconfIoStat st;
+    ScPath24 path = D_00012E7C;
+    s32 ret = sceIoGetstat(path.s, &st);
+    if (ret != 0) {
+        return ret;
+    }
+    if (st.st_size == 0) {
+        return -1;
+    }
+    void *mem = sce_paf_private_malloc((u32)st.st_size);
+    if (mem == 0) {
+        return -2;
+    }
+    s32 fd = sceIoOpen(path.s, 1, 0);
+    if (fd < 0) {
+        sce_paf_private_free(mem);
+        return fd;
+    }
+    if (sceIoRead(fd, mem, (u32)st.st_size) != st.st_size) {
+        sceIoClose(fd);
+        sce_paf_private_free(mem);
+        return -3;
+    }
+    ret = func_0000F284(&D_00016650, mem, (u32)st.st_size);
+    if (ret < 0) {
+        sceIoClose(fd);
+        sce_paf_private_free(mem);
+        return ret;
+    }
+    sceIoClose(fd);
+    sce_paf_private_free(mem);
+    return 0;
+}
 
 extern "C" {
 #if FW_VERSION == 151

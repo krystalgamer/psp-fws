@@ -1249,37 +1249,7 @@ void func_00016F78(paf::PhClock *clock)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000F284);
-
-void func_0000F560(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_0000F5F8((s32) arg0);
-}
-
-template <>
-paf::SurfaceRCPtr<paf::SurfaceBase> &paf::SurfaceRCPtr<paf::SurfaceBase>::operator=(paf::SurfaceBase *src)
-{
-    if (ptr != src) {
-        if (ptr != 0 && --ptr->refCount <= 0) {
-            delete ptr;
-        }
-        ptr = src;
-        func_0000F5F8((s32) this);
-    }
-    return *this;
-}
-
-void func_0000F5F8(void **arg0) {
-    ScRefCount *temp_a0;
-    temp_a0 = (ScRefCount *)(*arg0);
-    if (temp_a0 != NULL) {
-        temp_a0->count = (s32) (temp_a0->count + 1);
-    }
-}
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 namespace paf {
 enum ImageFormat {};
 struct ImageExtent {
@@ -1329,7 +1299,11 @@ public:
 template <> paf::SurfaceRCPtr<paf::SurfaceBase>::SurfaceRCPtr(paf::SurfaceBase *p);
 template <> paf::SurfaceRCPtr<paf::SurfaceBase> &paf::SurfaceRCPtr<paf::SurfaceBase>::operator=(paf::SurfaceBase *p);
 
+#if FW_VERSION >= 150
+extern "C" s32 func_0000F284(paf::SurfaceRCPtr<paf::Surface> *out, void *buf, u32 size)
+#else
 extern "C" s32 func_0000EB34(paf::SurfaceRCPtr<paf::Surface> *out, void *buf, u32 size)
+#endif
 {
     paf::Image *img = paf::Image::Open(buf, size, 0, (paf::ImageFormat) 1);
     if (img == 0) {
@@ -1391,7 +1365,11 @@ extern "C" s32 func_0000EB34(paf::SurfaceRCPtr<paf::Surface> *out, void *buf, u3
 
 template <> paf::SurfaceRCPtr<paf::SurfaceBase>::SurfaceRCPtr(paf::SurfaceBase *p) : ptr(p)
 {
+#if FW_VERSION >= 150
+    func_0000F5F8((s32) this);
+#else
     func_0000EEA8((s32) this);
+#endif
 }
 
 template <>
@@ -1402,12 +1380,20 @@ paf::SurfaceRCPtr<paf::SurfaceBase> &paf::SurfaceRCPtr<paf::SurfaceBase>::operat
             delete ptr;
         }
         ptr = src;
+#if FW_VERSION >= 150
+        func_0000F5F8((s32) this);
+#else
         func_0000EEA8((s32) this);
+#endif
     }
     return *this;
 }
 
+#if FW_VERSION >= 150
+void func_0000F5F8(void **arg0) {
+#else
 void func_0000EEA8(void **arg0) {
+#endif
     ScRefCount *temp_a0;
     temp_a0 = (ScRefCount *)(*arg0);
     if (temp_a0 != NULL) {
