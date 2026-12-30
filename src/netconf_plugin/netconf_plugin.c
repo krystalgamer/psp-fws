@@ -5278,7 +5278,7 @@ void func_00004DA0(s32 arg0) {
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00004D58);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 VMapVal &VMap::Get(const Str_000032BC &key) {
     VMapIter it = Find(key);
 
@@ -5290,7 +5290,7 @@ VMapVal &VMap::Get(const Str_000032BC &key) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00002390);
 #endif
 
@@ -5459,8 +5459,9 @@ static inline bool VMapBothRed(const VMapNode *n) {
 
 
 
-// symbol: func_000027EC
 
+
+// symbol: func_000027EC
 VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
     VMapNode *parent = 0;
     s32 dir = 0;
