@@ -636,7 +636,141 @@ s32 func_000004AC(s32 args, void *argp) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/mediaman", func_000004AC);
+s32 func_000004AC(s32 args, void *argp) {
+    u32 bits;
+    s32 ev = 0;
+    s32 ret;
+    s32 intr;
+
+    while (1) {
+        sceKernelClearEventFlag(D_00002B90, ~1);
+        sceKernelWaitEventFlag(D_00002B90, 0x3330, 1, &bits, NULL);
+        if (bits & 0x100) {
+            ev = 0x100;
+#if FW_VERSION == 103
+            sceKernelClearEventFlag(D_00002B60, 0xFFC8FFFF);
+            sceKernelClearEventFlag(D_00002B90, ~bits);
+#else
+            sceKernelClearEventFlag(D_00002B90, ~0x100);
+#endif
+        } else if (bits & 0x200) {
+            ev = 0x200;
+#if FW_VERSION == 103
+            sceKernelClearEventFlag(D_00002B60, 0xFFC8FFFF);
+#endif
+            sceKernelClearEventFlag(D_00002B90, ~0x200);
+        } else if (bits & 0x1000) {
+            ev = 0x1000;
+            sceKernelClearEventFlag(D_00002B90, ~0x1000);
+        } else if (bits & 0x2000) {
+            ev = 0x2000;
+            sceKernelClearEventFlag(D_00002B90, ~0x2000);
+        } else if (bits & 0x20) {
+            ev = 0x20;
+            sceKernelClearEventFlag(D_00002B90, ~0x20);
+        } else if (bits & 0x10) {
+            ev = 0x10;
+            sceKernelClearEventFlag(D_00002B90, ~0x10);
+        }
+        switch (ev) {
+        case 0:
+            break;
+        case 0x10:
+            sceKernelWaitSema(D_00002B80, 1, NULL);
+            sceKernelClearEventFlag(D_00002B60, 0xFFF8FFFF);
+            ret = sceUmdGetUMDPower(0);
+            if (ret == 1) {
+                ret = func_000008B4();
+            } else {
+                ret = 0;
+            }
+            intr = sceKernelCpuSuspendIntr();
+            D_00002B00 = ret;
+            sceKernelCpuResumeIntr(intr);
+            func_0000198C(-1);
+            sceKernelSignalSema(D_00002B80, 1);
+            break;
+        case 0x20:
+            sceKernelWaitSema(D_00002B80, 1, NULL);
+            sceKernelClearEventFlag(D_00002B60, 0xFFF8FFFF);
+            ret = sceUmdGetUMDPower(0);
+            if (ret == 1) {
+                ret = func_000007C4();
+            } else {
+                ret = 0;
+            }
+            intr = sceKernelCpuSuspendIntr();
+            D_00002B00 = ret;
+            sceKernelCpuResumeIntr(intr);
+            func_0000198C(-1);
+            sceKernelSetEventFlag(D_00002B60, 0x20000);
+            sceKernelSignalSema(D_00002B80, 1);
+            break;
+        case 0x1000:
+            sceKernelClearEventFlag(D_00002B60, 0xFFF8FFFF);
+            ret = sceUmdGetUMDPower(0);
+            if (ret != 1) {
+                func_00000EF8();
+            }
+            ret = func_00000F7C();
+            intr = sceKernelCpuSuspendIntr();
+            D_00002B00 = ret;
+            sceKernelCpuResumeIntr(intr);
+            sceKernelClearEventFlag(D_00002B90, ~0x1000);
+            break;
+        case 0x2000:
+            sceKernelClearEventFlag(D_00002B60, 0xFFF8FFFF);
+#if FW_VERSION == 103
+            sceKernelWaitSema(D_00002B80, 1, NULL);
+#endif
+            ret = func_000011DC();
+            intr = sceKernelCpuSuspendIntr();
+            D_00002B00 = ret;
+            sceKernelCpuResumeIntr(intr);
+#if FW_VERSION == 103
+            sceKernelSetEventFlag(D_00002B60, 0x40000);
+            sceKernelClearEventFlag(D_00002B90, ~0x2000);
+            sceKernelSignalSema(D_00002B80, 1);
+#else
+            sceKernelClearEventFlag(D_00002B90, ~0x2000);
+#endif
+            break;
+        case 0x100:
+            ret = sceUmdGetUMDPower(0);
+            if (ret == 1) {
+                ret = func_000014C4(0);
+            } else {
+                ret = 0xC0210006;
+            }
+            intr = sceKernelCpuSuspendIntr();
+            D_00002B00 = ret;
+            sceKernelCpuResumeIntr(intr);
+#if FW_VERSION == 103
+            func_0000198C(-1);
+            func_00001448(0);
+            sceKernelClearEventFlag(D_00002B90, ~0x3000);
+#else
+            sceKernelClearEventFlag(D_00002B60, ~0x100000);
+            func_0000198C(-1);
+            func_00001448(0);
+#endif
+            break;
+        case 0x200:
+            ret = func_000015CC(0);
+            intr = sceKernelCpuSuspendIntr();
+            D_00002B00 = ret;
+            sceKernelCpuResumeIntr(intr);
+            func_00001524(0);
+            func_0000198C(-1);
+#if FW_VERSION == 103
+            if (sceUmdGetSuspendResumeMode() == 1 && sceUmdCheckMedium() == 1) {
+                sceKernelNotifyCallback(sceUmdGetDetectUMDCallBackId(), 2);
+            }
+#endif
+            break;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 100
