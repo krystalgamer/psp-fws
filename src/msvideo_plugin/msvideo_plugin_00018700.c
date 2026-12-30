@@ -125,9 +125,35 @@ extern "C" s32 sceIoClose(s32 fd);
 extern "C" s32 func_00018954(s32 a0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern "C" s32 func_00015A40(s32, s32 *);
+#elif FW_VERSION >= 103
+extern "C" s32 func_0001518C(s32, s32 *);
+#endif
 s32 func_00018954(s32 a0) {
     s32 *sp = 0;
+#if FW_VERSION >= 103
+#if FW_VERSION >= 150
+    if (__builtin_expect(func_00015A40(a0, (s32 *)&sp) != 0, 0)) {
+#else
+    if (__builtin_expect(func_0001518C(a0, (s32 *)&sp) != 0, 0)) {
+#endif
+        if (sceIoClose(sp[3]) != 0) {
+            return 1;
+        }
+        sp[1] = 0;
+        sp[4] = -1;
+        sp[2] = 0;
+        sp[7] = 0;
+        sp[8] = 0;
+        sp[10] = -1;
+        sp[11] = 0;
+        sp[13] = -1;
+        sp[14] = 0;
+        return 0;
+    }
+#else
     if (__builtin_expect(func_000138E0(a0, (s32)&sp) == 0, 0)) {
         if (sceIoClose(sp[3]) != 0) {
             return 1;
@@ -141,11 +167,12 @@ s32 func_00018954(s32 a0) {
         sce_paf_private_memset((void *)sp[0], 0, 0x4000);
         return 0;
     }
+#endif
     return 1;
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00018954);
 #endif
 
@@ -321,7 +348,10 @@ extern "C" s32 func_00018BB0(u8 *dst, u32 len, s32 id) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00018BB0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 103
+extern "C" s32 func_00018BB0(u8 *, s32, s32);
+#endif
 extern "C" s32 func_00018CC4(u32 *out, s32 b) {
     u8 buf[4];
     s32 r = func_00018BB0(buf, 4, b);
@@ -333,7 +363,7 @@ extern "C" s32 func_00018CC4(u32 *out, s32 b) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00018CC4);
 #endif
 
@@ -349,7 +379,7 @@ void func_00018D38(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00018D54(u16 *out, s32 b) {
     u8 buf[2];
     s32 r = func_00018BB0(buf, 2, b);
@@ -361,7 +391,7 @@ extern "C" s32 func_00018D54(u16 *out, s32 b) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00018D54);
 #endif
 

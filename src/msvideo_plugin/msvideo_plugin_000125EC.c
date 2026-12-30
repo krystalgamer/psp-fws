@@ -21,15 +21,22 @@ struct Blob34 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000125F4(s32 arg0, s32 arg1) {
     s32 r = 1;
     if (arg1 != 0) {
         r = 0x401;
+#if FW_VERSION >= 103
+        if (*(u8 *) (arg0 + 0x84C) != 0) {
+            *(struct Blob34 *) arg1 = *(struct Blob34 *) (arg0 + 0x81C);
+            r = 0;
+        }
+#else
         if (*(u8 *) (arg0 + 0x814) != 0) {
             *(struct Blob34 *) arg1 = *(struct Blob34 *) (arg0 + 0x7E4);
             r = 0;
         }
+#endif
     }
     return r;
 }
@@ -70,8 +77,6 @@ extern "C" s32 func_00016F20(char *a0, s32 *a1) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_000125F4);
-
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00016E78);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00016F20);
