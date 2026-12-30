@@ -945,7 +945,20 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C68EC);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C327C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Pair_6DF68 {
+    s32 first;
+    bool second;
+};
+extern "C" s32 func_0006E0FC(s32, s32 *, bool *);
+extern "C" s32 *func_0006DF68(s32 *arg0, s32 arg1, s32 *arg2) {
+    bool flag[0x20];
+    s32 r = func_0006E0FC(arg1, arg2, flag);
+    ((Pair_6DF68 *)arg0)->first = r;
+    ((Pair_6DF68 *)arg0)->second = flag[0];
+    return arg0;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0006DF68);
 #endif
 
@@ -2121,7 +2134,52 @@ extern "C" s32 func_000C83C0(ObjC83C0 *a0) {
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C83C0);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct TimerVal_C84B4_150 {
+    void *vtbl;
+    float f0, f1, f2, f3, f4, f5;
+    s32 i0, i1;
+    TimerVal_C84B4_150() {}
+    ~TimerVal_C84B4_150() { vtbl = &D_00199AF8; }
+};
+struct TimerEntry_C84B4_150 {
+    s32 id;
+    TimerVal_C84B4_150 val;
+    void *cb;
+    void *arg;
+};
+struct List_71550;
+extern "C" void func_00071550(List_71550 *, s32 *);
+
+extern "C" int func_000C84B4(paf::PhHandler *h, int id, paf::PhTimer *v, void *cb, void *arg) {
+    if (*(u16 *)((char *)h + 0x12) & 1) return -1;
+    if (id == 0x1000007) id = 0x1000006;
+    h->KillTimerCB(id);
+    void *lst = (char *)h + 0x1A0;
+    {
+        TimerEntry_C84B4_150 entry;
+        entry.id = id;
+        entry.cb = cb;
+        entry.arg = arg;
+        const TimerVal_C84B4_150 &src = *(const TimerVal_C84B4_150 *)v;
+        entry.val.f0 = src.f0;
+        entry.val.f1 = src.f1;
+        entry.val.f2 = src.f2;
+        entry.val.f3 = src.f3;
+        entry.val.f4 = src.f4;
+        entry.val.f5 = src.f5;
+        entry.val.i0 = src.i0;
+        entry.val.i1 = src.i1;
+        entry.val.vtbl = &D_00199AF8;
+        ((void (*)(void *, TimerEntry_C84B4_150 *))func_000C8EA0)(lst, &entry);
+    }
+    if (*(s32 *)((char *)lst + 4) == 1) {
+        s32 self = (s32)h;
+        func_00071550((List_71550 *)&D_00127158, &self);
+    }
+    return 0;
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C84B4);
 #endif
 
@@ -2242,13 +2300,50 @@ s32 paf::PhHandler::StartTimerAll() {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 200
+struct DNode_713BC { DNode_713BC *prev; DNode_713BC *next; s32 val; };
+struct DIter_713BC {
+    DNode_713BC *n;
+    DIter_713BC() : n(0) {}
+    DIter_713BC(DNode_713BC *x) : n(x) {}
+    DIter_713BC(const DIter_713BC &o) : n(o.n) {}
+    ~DIter_713BC() {}
+    DIter_713BC operator++(int) { DIter_713BC t(*this); n = n->next; return t; }
+    bool operator!=(const DIter_713BC &o) const { return n != o.n; }
+    s32 operator*() const { return n->val; }
+};
+struct DList_713BC {
+    DNode_713BC *head;
+    DIter_713BC begin() { return DIter_713BC(head->next); }
+    DIter_713BC end() { return DIter_713BC(head); }
+};
+extern "C" {
+extern DIter_713BC D_00127164;
+void func_00071258(s32);
+void func_00071190(s32);
+}
+extern "C" void func_000713BC(void) {
+    DIter_713BC it;
+    D_00127164 = ((DList_713BC *)&D_00127158)->begin();
+    while (D_00127164 != ((DList_713BC *)&D_00127158)->end()) {
+        it = D_00127164++;
+        func_00071258(*it);
+    }
+    D_00127164 = ((DList_713BC *)&D_00127158)->begin();
+    while (D_00127164 != ((DList_713BC *)&D_00127158)->end()) {
+        it = D_00127164++;
+        func_00071190(*it);
+    }
+    D_00127164.n = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000713BC);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 struct ListNode_71C30 { ListNode_71C30 *prev, *next; s32 val; };
 struct List_71C30 { ListNode_71C30 *head; s32 count; };
 extern "C" {
-extern s32 D_00127164;
 void func_00071C30(List_71C30 *);
 void func_00071C6C(List_71C30 *);
 }
@@ -2256,7 +2351,7 @@ void func_0007148C(s32 initialize_p, s32 priority) {
     s32 tmp[4];
     if (priority == 0xFFFF && initialize_p == 1) {
         ((void (*)(void *, void *)) func_00071C30)(&D_00127158, tmp);
-        D_00127164 = 0;
+        D_00127164.n = 0;
     }
     if (priority == 0xFFFF && initialize_p == 0)
         func_00071C6C((List_71C30 *)&D_00127158);
@@ -3149,7 +3244,24 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C8FF4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 200
+extern "C" void func_00071B1C(s32 a0) {
+    DIter_713BC it;
+    for (it = ((DList_713BC *)&D_00127158)->begin(); it != ((DList_713BC *)&D_00127158)->end(); it++) {
+        if (*it == a0) {
+            if (__builtin_expect(D_00127164.n == it.n, 1)) {
+                DIter_713BC out = ((DIter_713BC (*)(void *, DIter_713BC))func_00071BC8)(&D_00127158, it);
+                D_00127164.n = out.n;
+            } else {
+                ((DIter_713BC (*)(void *, DIter_713BC))func_00071BC8)(&D_00127158, it);
+            }
+            return;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00071B1C);
+#endif
 
 void ***func_00071BC8(void ***arg0, void *arg1, void **arg2) {
     struct PafDListNode *temp_s0;
