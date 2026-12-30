@@ -156,7 +156,20 @@ void func_00014B1C(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_d1", func_0001E734);
+extern "C" paf::View *D_0001DEE8;
+void func_0001E734(paf::PhHandler *arg0) {
+    paf::PhList *temp_v0;
+
+    arg0->paf::PhHandler::SetCallBack(0x80003, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) &func_00010174), (void*) (0));
+    if (D_0003089C->xmbar == 0) {
+
+    } else {
+        temp_v0 = (paf::PhList *) D_0001DEE8->FindWidget((char const*) ("mlist_optionmenu"));
+        if (temp_v0 != NULL) {
+            temp_v0->SetItemNum((int) (func_000165C8(D_0003089C)));
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 100

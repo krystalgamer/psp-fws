@@ -44,7 +44,7 @@
     "func_000002DC": "void func_000002DC(void);",
     "func_00000310": "void func_00000310(void);",
     "func_00000374": "void func_00000374(void);",
-    "func_00000458": "void func_00000458(s32 arg0);",
+    "func_00000458": "#if FW_VERSION == 100\nvoid func_00000458(s32 arg0);\n#else\nvoid func_00000458(s32 arg0, s32 arg1);\n#endif",
     "func_00000464": "void func_00000464(void);",
     "func_00000550": "void func_00000550(void);",
     "func_000005BC": "void func_000005BC(Arr_00004098 *calls);",

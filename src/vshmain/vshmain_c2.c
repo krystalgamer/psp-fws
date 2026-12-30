@@ -2953,7 +2953,17 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DEC8);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DF1C);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C9CC);
+s32 func_0000C9CC(void *arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 var_v1;
+
+    var_v1 = 0;
+    temp_v0 = (s32)((Unk_D_0003089C *)arg0)->unkC0;
+    if (temp_v0 != 0) {
+        var_v1 = func_0000E770(temp_v0, arg1);
+    }
+    return var_v1;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DFC0);
 
@@ -2961,13 +2971,33 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CAFC);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000EA34);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0001AC5C);
+void func_0001AC5C(Unk_D_0003089C *m) {
+    VshMainVer150 *content = m->content;
+
+    if (__builtin_expect(content != 0, 0)) {
+        ((vsh::ContentInfo *)content)->~ContentInfo();
+        operator delete(content);
+        m->content = 0;
+    }
+    m->unk11C = 0;
+    func_0000DD94(m);
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000EC28);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000EC78);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D5F4);
+u8 func_0000D5F4(void *arg0) {
+    u8 var_v0;
+    VshMainVer150 *temp_v1;
+
+    temp_v1 = ((Unk_D_0003089C *)arg0)->content;
+    var_v0 = 0;
+    if (temp_v1 != NULL) {
+        var_v0 = temp_v1->unk2C;
+    }
+    return var_v0;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D60C);
 
@@ -3021,7 +3051,16 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F608);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F664);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DD94);
+void func_0000DD94(Unk_D_0003089C *obj) {
+    s32 temp_s0;
+
+    temp_s0 = (s32) obj->unkC0;
+    if (temp_s0 != 0) {
+        func_0001C8D4(temp_s0);
+        operator delete((void *) (temp_s0));
+        obj->unkC0 = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F7C0);
 #endif

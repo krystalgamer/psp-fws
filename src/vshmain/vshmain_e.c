@@ -32,15 +32,36 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 #endif
 
-#if FW_VERSION < 151 || FW_VERSION == 152
+#if FW_VERSION == 151
+extern "C" {
+extern s32 D_00020E70;
+extern paf::Module *D_00020E8C_v151;
+extern paf::Module *D_00020E90_v151;
+extern paf::Module *D_00020E94_v151;
+extern paf::Module *D_00020E98;
+}
+#define VM_NET_CNT D_00020E70
+#define VM_NET_M0 D_00020E8C_v151
+#define VM_NET_M1 D_00020E90_v151
+#define VM_NET_M2 D_00020E94_v151
+#define VM_NET_M3 D_00020E98
+#else
+#define VM_NET_CNT D_0001AA44
+#define VM_NET_M0 D_0001AA60
+#define VM_NET_M1 D_0001AA64
+#define VM_NET_M2 D_0001AA68
+#define VM_NET_M3 D_0001AA6C
+#endif
+
+#if FW_VERSION < 201
 s32 func_00022BC4(void) {
     s32 ret = 0;
 
-    sce_paf_private_printf("_Net_Attach %d\n", ++D_0001AA44);
-    if (D_0001AA44 == 1) {
-        D_0001AA60 = new paf::Module("flash0:/kd/ifhandle.prx", 0, 0);
-        D_0001AA68 = new paf::Module("flash0:/kd/pspnet.prx", 0, 0);
-        D_0001AA6C = new paf::Module("flash0:/kd/pspnet_inet.prx", 0, 0);
+    sce_paf_private_printf("_Net_Attach %d\n", ++VM_NET_CNT);
+    if (VM_NET_CNT == 1) {
+        VM_NET_M0 = new paf::Module("flash0:/kd/ifhandle.prx", 0, 0);
+        VM_NET_M2 = new paf::Module("flash0:/kd/pspnet.prx", 0, 0);
+        VM_NET_M3 = new paf::Module("flash0:/kd/pspnet_inet.prx", 0, 0);
         ret = sceNetInit(0x20000, 0x1E, 0x1000, 0x1E, 0x1000);
         if (ret != 0) {
             sce_paf_private_printf("sceNetInit() failed. ret = 0x%x\n", ret);
@@ -56,19 +77,11 @@ s32 func_00022BC4(void) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/vshmain_e", func_00022BC4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_e", D_00019024);
-#endif
-
-#if FW_VERSION < 151 || FW_VERSION == 152
 s32 func_00022CF8(void) {
     s32 ret = 0;
 
-    if (D_0001AA44 == 1) {
+    if (VM_NET_CNT == 1) {
         ret = sceNetInetTerm();
         if (ret != 0) {
             sce_paf_private_printf("sceNetInetTerm() failed. ret = 0x%x\n", ret);
@@ -81,22 +94,18 @@ s32 func_00022CF8(void) {
             return ret;
         }
         sce_paf_private_printf("sceNetTerm() OK.\n");
-        delete D_0001AA6C;
-        D_0001AA6C = 0;
-        delete D_0001AA68;
-        D_0001AA68 = 0;
-        delete D_0001AA64;
-        D_0001AA64 = 0;
-        delete D_0001AA60;
-        D_0001AA60 = 0;
+        delete VM_NET_M3;
+        VM_NET_M3 = 0;
+        delete VM_NET_M2;
+        VM_NET_M2 = 0;
+        delete VM_NET_M1;
+        VM_NET_M1 = 0;
+        delete VM_NET_M0;
+        VM_NET_M0 = 0;
     }
-    sce_paf_private_printf("_Net_Detach %d\n", --D_0001AA44);
+    sce_paf_private_printf("_Net_Detach %d\n", --VM_NET_CNT);
     return ret;
 }
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/vshmain_e", func_00022CF8);
 #endif
 
 #if FW_VERSION < 201

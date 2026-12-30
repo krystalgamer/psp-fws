@@ -404,7 +404,23 @@ s32 func_000002B4(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain", func_00000310);
+extern "C" paf::View *D_0001D934;
+struct Iface0310 {
+    u8 pad[0x2C];
+    void (*fn2C)(s32);
+};
+void func_00000310(void) {
+    Iface0310 *temp_v0;
+
+    if (__builtin_expect(D_0001D934 == NULL, 1)) {
+
+    } else {
+        temp_v0 = (Iface0310 *) D_0001D934->GetInterface(1);
+        if (temp_v0 != NULL) {
+            temp_v0->fn2C(0);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -452,8 +468,24 @@ void func_00000374(void) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_00000374);
+#endif
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00000458);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" s32 D_0001D97C;
+extern "C" s32 D_0001D980;
+extern "C" void func_00000458(s32 arg0, s32 arg1) {
+    D_0001D97C = arg0;
+    D_0001D980 = arg1;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 D_0002090C;
+extern "C" s32 D_00020910;
+extern "C" void func_00000458(s32 arg0, s32 arg1) {
+    D_0002090C = arg0;
+    D_00020910 = arg1;
+}
 #endif
 
 #if FW_VERSION == 100
