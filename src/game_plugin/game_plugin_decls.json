@@ -470,7 +470,7 @@
     "buf_": "    void *buf;              /* +0x08 */",
     "detail": "    GameItemDetail detail;  /* +0x48 */",
     "func_00005F40": "#if FW_VERSION == 100\nvoid func_00005F40(s32 ev);\n#else",
-    "game_load_job": "/* the job that reads a game entry's PBP data (1.00 func_000014BC) */\ntypedef struct GameLoadJob {\n    s32 unk00;\n    s32 idx;                /* +0x04 */\n    s32 type;               /* +0x08 */\n    s32 unk0C;\n    s32 state;              /* +0x10 */\n    s32 unk14;\n    u8 icon[0x48 - 0x18];   /* +0x18 */\n    GameItemDetail detail;  /* +0x48 */\n    u8 unkA0[4];            /* +0xA0 */\n} GameLoadJob;",
+    "game_load_job": "/* the job that reads a game entry's PBP data (1.00 func_000014BC) */\ntypedef struct GameLoadJob {\n    s32 unk00;\n    s32 idx;                /* +0x04 */\n    s32 type;               /* +0x08 */\n    s32 unk0C;\n    s32 state;              /* +0x10 */\n    s32 unk14;\n    u8 icon[0x48 - 0x18];   /* +0x18 */\n    GameItemDetail detail;  /* +0x48 */\n#if FW_VERSION >= 102\n    u8 padA0[0xF8 - 0xA0];\n#endif\n    u8 unkA0[4];            /* +0xA0 (1.00), +0xF8 (>= 1.02) */\n} GameLoadJob;",
     "hand_func_00000458": "typedef float f32;",
     "hand_func_0001040C": "typedef void (*func_ptr)(void);",
     "heap": "    void *heap;             /* +0x0C */",

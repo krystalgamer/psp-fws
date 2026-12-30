@@ -1740,7 +1740,7 @@ static inline void SetBootPath(GameListEntry *e)
 /* boots the selected entry */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 102
 void func_0000577C(paf::PhWidget *w)
 {
     GameListEntry *e = (GameListEntry *) D_000115B0.Find(D_000115B0.unk0C);
@@ -1752,14 +1752,26 @@ void func_0000577C(paf::PhWidget *w)
         if (e->type == 1 || e->type == 4) {
             func_00006B84(0.0f);
             SetBootPath(e);
+#if FW_VERSION == 100
             func_00005E1C(2);
+#else
+            func_00006BA0(2);
+#endif
         } else if (e->type == 2) {
             func_00006B84(0.0f);
             SetBootPath(e);
+#if FW_VERSION == 100
             func_00005E1C(3);
+#else
+            func_00006BA0(3);
+#endif
         } else {
             vsh::OptionMenu::Show();
+#if FW_VERSION == 100
             func_00006790(w, 0x80108508, func_00005A78, 0, 0);
+#else
+            func_00006790(w, 0x80108507, func_00005A78, 0, 0);
+#endif
         }
     } else {
         vsh::OptionMenu::Show();
@@ -1768,7 +1780,7 @@ void func_0000577C(paf::PhWidget *w)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000577C);
 #endif
 

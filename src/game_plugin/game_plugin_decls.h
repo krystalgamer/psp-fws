@@ -885,7 +885,10 @@ typedef struct GameLoadJob {
     s32 unk14;
     u8 icon[0x48 - 0x18];   /* +0x18 */
     GameItemDetail detail;  /* +0x48 */
-    u8 unkA0[4];            /* +0xA0 */
+#if FW_VERSION >= 102
+    u8 padA0[0xF8 - 0xA0];
+#endif
+    u8 unkA0[4];            /* +0xA0 (1.00), +0xF8 (>= 1.02) */
 } GameLoadJob;
 
 typedef float f32;
