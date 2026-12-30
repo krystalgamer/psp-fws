@@ -10035,7 +10035,11 @@ s32 func_0006FE44(paf::PhHandler *arg0);
 s32 func_0006FE44(void *arg0);
 #endif
 s32 func_00071078(s32);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_0007148C(s32, s32);
+#else
 s32 func_0007148C(s32, s32);
+#endif
 void func_00071510(void);
 void func_00071530(void);
 void ***func_00071BC8(void ***arg0, void *arg1, void **arg2);
@@ -10740,7 +10744,11 @@ s32 func_000CEA28(s32, s32);
 #endif
 s32 func_000CECE4(s32, ...);
 s32 func_000CECF8(s32, s32, s32, s32, s32);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_000CED9C(u8 *a0, void *out, u32 pos, u32 len);
+#else
 s32 func_000CED9C(s32, s32, s32, s32);
+#endif
 #if FW_VERSION <= 152
 s32 func_000CEE18(struct PafDequeOwner *p, s32 idx, s32 a);
 #else
