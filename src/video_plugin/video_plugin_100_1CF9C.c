@@ -2212,7 +2212,11 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0002217C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00022294);
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001FA40);
+extern "C" s32 func_0001FA40(void **a0, s32 a1) {
+    s32 v[4];
+    v[0] = D_0004320C[0]; v[1] = D_0004320C[1]; v[2] = D_0004320C[2]; v[3] = D_0004320C[3];
+    return ((s32 (*)(void **, s32))(*(char ***)a0)[0xB4 / 4])(a0, v[a1]);
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001FA94);
 
@@ -2267,7 +2271,11 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001F784);
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001F890);
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001FA40);
+extern "C" s32 func_0001FA40(void **a0, s32 a1) {
+    s32 v[4];
+    v[0] = D_0004320C[0]; v[1] = D_0004320C[1]; v[2] = D_0004320C[2]; v[3] = D_0004320C[3];
+    return ((s32 (*)(void **, s32))(*(char ***)a0)[0xB4 / 4])(a0, v[a1]);
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001FA94);
 
