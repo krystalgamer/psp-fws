@@ -1129,7 +1129,38 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EA074);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EA124);
 
+#if FW_VERSION < 200
+struct Slot_EA1F8 {
+    u8 pad00[0x1C];
+    s16 unk1C;
+    s16 unk1E;
+    s16 unk20;
+    u8 pad22[0x1A];
+    s32 unk3C;
+    s16 unk40;
+    s16 unk42;
+    u8 pad44[0x30];
+    s32 unk74;
+};
+extern "C" void func_000EA1F8(s32 a0, s32 a1, s32 a2, s16 a3) {
+    D_00162460.unk1118A = a3;
+    *(s16 *)(void *)&D_00162460.unk42BE = 0;
+    s16 i;
+    for (i = 0; i < D_00162460.unk42BC; i++) {
+        struct Slot_EA1F8 *p = (struct Slot_EA1F8 *)&D_00162460.unk42C4[i * 0x78];
+        p->unk1E = 0;
+        p->unk20 = 0;
+        p->unk40 = 0;
+        p->unk42 = -1;
+        p->unk1C = 0;
+        p->unk3C = 0;
+        p->unk74 = 0;
+    }
+    func_000EA124(a0, (s16)a1, a2);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EA1F8);
+#endif
 
 void func_000EA278(s32 arg0, s16 arg1, s32 arg2) {
     func_000EA124(arg0, (s32) arg1, arg2);
@@ -1165,7 +1196,24 @@ extern "C" s16 func_000EA31C(s16 x) {
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EA31C);
 #endif
 
+#if FW_VERSION < 200
+extern "C" s32 func_000EA338(u8 *a0, u8 *a1, s16 a2, s16 a3) {
+    s16 i;
+    for (i = 0; i < a2; i++) {
+        if (i >= a3) {
+            return 1;
+        }
+        if (*a0 != *a1) {
+            return (s16)((u8)*a0 - (u8)*a1);
+        }
+        a0++;
+        a1++;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EA338);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EA39C);
 
