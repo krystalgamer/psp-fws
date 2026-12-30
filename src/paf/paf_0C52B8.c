@@ -8246,9 +8246,30 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D273C);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION < 200
+struct Sub150_D28C8 {
+    u8 data[0x24];
+    Sub150_D28C8(s32 v) { func_000D1B04((Unk_func_000D1B04_0 *)this, v); }
+};
+struct Obj150_D28C8 {
+    s32 &f0;
+    s32 f4;
+    Sub150_D28C8 m08;
+    Sub150_D28C8 m2C;
+    Vec_D28C8 m50;
+    Obj150_D28C8(s32 &a1) : f0(a1), f4(0), m08(0), m2C(1), m50() {}
+};
+extern "C" void func_000D28C8(void *a0, void *a1) {
+    new (a0) Obj150_D28C8(*(s32 *)a1);
+}
+extern "C" void func_000D2918(void *a0, void *a1) {
+    new (a0) Obj150_D28C8(*(s32 *)a1);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D28C8);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D2918);
+#endif
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282

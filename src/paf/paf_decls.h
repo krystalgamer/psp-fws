@@ -6370,8 +6370,13 @@ struct PafImeEngine {
     s16 unk4102;
     u8 pad4104[0x02];
     u8 unk4106[0x02];
-    u8 unk4108;
-    u8 unk4109;
+    union {
+        u16 unk4108_w;
+        struct {
+            u8 unk4108;
+            u8 unk4109;
+        };
+    };
     u8 pad410A[0x02];
     volatile s8 unk410C;
     volatile s8 unk410D;
