@@ -6308,7 +6308,54 @@ extern "C" s32 func_00043CC0(Obj43CC0 *a0) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00043CC0);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct TimerVal_43DB4_150 {
+    void *vtbl;
+    float f0, f1, f2, f3, f4, f5;
+    s32 i0, i1;
+    TimerVal_43DB4_150() {}
+    ~TimerVal_43DB4_150() { vtbl = &D_000D7F58; }
+};
+struct TimerEntry_43DB4_150 {
+    s32 id;
+    TimerVal_43DB4_150 val;
+    void *cb;
+    void *arg;
+};
+extern "C" {
+extern s32 D_000FD234;
+void func_0005D32C(void *, s32 *);
+}
+
+extern "C" int func_00043DB4(paf::PhHandler *h, int id, paf::PhTimer *v, void *cb, void *arg) {
+    if (*(u16 *)((char *)h + 0x12) & 1) return -1;
+    if (id == 0x1000007) id = 0x1000006;
+    h->KillTimerCB(id);
+    void *lst = (char *)h + 0x1A0;
+    {
+        TimerEntry_43DB4_150 entry;
+        entry.id = id;
+        entry.cb = cb;
+        entry.arg = arg;
+        const TimerVal_43DB4_150 &src = *(const TimerVal_43DB4_150 *)v;
+        entry.val.f0 = src.f0;
+        entry.val.f1 = src.f1;
+        entry.val.f2 = src.f2;
+        entry.val.f3 = src.f3;
+        entry.val.f4 = src.f4;
+        entry.val.f5 = src.f5;
+        entry.val.i0 = src.i0;
+        entry.val.i1 = src.i1;
+        entry.val.vtbl = &D_000D7F58;
+        ((void (*)(void *, TimerEntry_43DB4_150 *))func_000447A0)(lst, &entry);
+    }
+    if (*(s32 *)((char *)lst + 4) == 1) {
+        s32 self = (s32)h;
+        func_0005D32C(&D_000FD234, &self);
+    }
+    return 0;
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00043DB4);
 #endif
 
@@ -6329,7 +6376,49 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", scePaf_DDA68BE8);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler11KillTimerCBEi);
 
+#if FW_VERSION == 150
+struct TimerNode_150 {
+    TimerNode_150 *next;
+    TimerNode_150 *prev;
+    s32 id;
+};
+struct TimerIter_150 {
+    TimerNode_150 *p;
+    TimerIter_150() {}
+    TimerIter_150(const TimerIter_150 &o) : p(o.p) {}
+} __attribute__((aligned(16)));
+static inline TimerNode_150 *get_timer_node_150(void *p) {
+    return *(TimerNode_150 **)((u8 *)p + 0x1A0);
+}
+s32 paf::PhHandler::IsTimerCB(s32 id) {
+    int r;
+    TimerNode_150 *head;
+    TimerIter_150 first;
+    if (id == 0x1000007) {
+        id = 0x1000006;
+    }
+    head = get_timer_node_150(this);
+    first.p = head;
+    for (;;) {
+        r = 1;
+        TimerIter_150 cur(first);
+        TimerNode_150 *nx = cur.p->next;
+        first.p = nx;
+        TimerIter_150 last;
+        last.p = head->prev;
+        if (cur.p == last.p) {
+            r = 0;
+            break;
+        }
+        if (id == nx->id) {
+            break;
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler9IsTimerCBEi);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -6373,12 +6462,48 @@ s32 paf::PhHandler::StartTimerAll() {
     return var_a1;
 }
 
+#if FW_VERSION < 200
+struct DNode_5D198 { DNode_5D198 *prev; DNode_5D198 *next; s32 val; };
+struct DIter_5D198 {
+    DNode_5D198 *n;
+    DIter_5D198() : n(0) {}
+    DIter_5D198(DNode_5D198 *x) : n(x) {}
+    DIter_5D198(const DIter_5D198 &o) : n(o.n) {}
+    ~DIter_5D198() {}
+    DIter_5D198 operator++(int) { DIter_5D198 t(*this); n = n->next; return t; }
+    bool operator!=(const DIter_5D198 &o) const { return n != o.n; }
+    s32 operator*() const { return n->val; }
+};
+struct DList_5D198 {
+    DNode_5D198 *head;
+    DIter_5D198 begin() { return DIter_5D198(head->next); }
+    DIter_5D198 end() { return DIter_5D198(head); }
+};
+extern "C" {
+extern DIter_5D198 D_000FD240;
+void func_0005D034(s32);
+void func_0005CF6C(s32);
+}
+extern "C" void func_0005D198(void) {
+    DIter_5D198 it;
+    D_000FD240 = ((DList_5D198 *)&D_000FD234)->begin();
+    while (D_000FD240 != ((DList_5D198 *)&D_000FD234)->end()) {
+        it = D_000FD240++;
+        func_0005D034(*it);
+    }
+    D_000FD240 = ((DList_5D198 *)&D_000FD234)->begin();
+    while (D_000FD240 != ((DList_5D198 *)&D_000FD234)->end()) {
+        it = D_000FD240++;
+        func_0005CF6C(*it);
+    }
+    D_000FD240.n = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005D198);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" {
-extern s32 D_000FD234;
-extern s32 D_000FD240;
 void func_0005DA0C(void **, void *);
 void func_0005DA48(void *);
 }
@@ -6386,7 +6511,7 @@ void func_0005D268(s32 initialize_p, s32 priority) {
     s32 tmp[4];
     if (priority == 0xFFFF && initialize_p == 1) {
         func_0005DA0C((void **)&D_000FD234, tmp);
-        D_000FD240 = 0;
+        D_000FD240.n = 0;
     }
     if (priority == 0xFFFF && initialize_p == 0)
         func_0005DA48(&D_000FD234);
@@ -7339,7 +7464,24 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000448F4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 200
+extern "C" void func_0005D8F8(s32 a0) {
+    DIter_5D198 it;
+    for (it = ((DList_5D198 *)&D_000FD234)->begin(); it != ((DList_5D198 *)&D_000FD234)->end(); it++) {
+        if (*it == a0) {
+            if (__builtin_expect(D_000FD240.n == it.n, 1)) {
+                DIter_5D198 out = ((DIter_5D198 (*)(void *, DIter_5D198))func_0005D9A4)(&D_000FD234, it);
+                D_000FD240.n = out.n;
+            } else {
+                ((DIter_5D198 (*)(void *, DIter_5D198))func_0005D9A4)(&D_000FD234, it);
+            }
+            return;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005D8F8);
+#endif
 
 void ***func_0005D9A4(void ***arg0, struct Unk_func_00071E74_1 *arg1, void **arg2) {
     struct PafDListNode *temp_s0;
