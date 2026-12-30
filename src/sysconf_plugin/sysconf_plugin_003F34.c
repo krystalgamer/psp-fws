@@ -828,7 +828,77 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_0001AEC8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_000046FC);
+extern "C" s32 D_00014444;
+
+void func_000046FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        static const char snd[] = "snd_decide";
+        D_0001F31C.unk8->PlaySound(snd);
+        paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
+
+        switch (D_0001F3FC) {
+        case 3: {
+            s32 sel = e->unkC;
+            SysconfCity *city = func_00016CD0(sel);
+            sceVshCommonUtil_DEB009C6(city->name, sce_paf_private_strlen(city->name));
+            s32 tz = func_00016CFC(sel);
+            sceVshCommonUtil_D9E2759B(&tz);
+            func_00016DD4(0);
+            if (__builtin_expect(D_0001F31C.unk10 != 0, 1)) {
+                ((void (**)(void))D_0001F31C.unk10)[1]();
+            }
+            func_00017A18(&D_0001F31C);
+            break;
+        }
+        case 4: {
+            func_0000D738(list, D_00014444, e->unkC);
+            func_00016DD4(0);
+            if (__builtin_expect(D_0001F31C.unk10 != 0, 1)) {
+                ((void (**)(void))D_0001F31C.unk10)[1]();
+            }
+            func_00017A18(&D_0001F31C);
+            break;
+        }
+        case 2: {
+            s32 v = e->unkC;
+            if ((u32) v < 2) {
+                v = D_00013088[v];
+            } else {
+                func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+            }
+            func_0000D738(list, D_00013060[D_0001F3FC], v);
+            func_00017A18(&D_0001F31C);
+            s32 date = 0;
+            s32 time = 0;
+            sceVshCommonUtil_36BA6A54(&date, &time);
+            vsh::SetDateTimeDisplayType(date, time);
+            break;
+        }
+        case 1: {
+            s32 v = e->unkC;
+            if ((u32) v < 3) {
+                v = D_00013090[v];
+            } else {
+                func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+            }
+            func_0000D738(list, D_00013060[D_0001F3FC], v);
+            func_00017A18(&D_0001F31C);
+            s32 date = 0;
+            s32 time = 0;
+            sceVshCommonUtil_36BA6A54(&date, &time);
+            vsh::SetDateTimeDisplayType(date, time);
+            break;
+        }
+        default: {
+            s32 val = e->unkC;
+            func_0000D738(list, D_00013060[D_0001F3FC], val);
+            func_00017A18(&D_0001F31C);
+            break;
+        }
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 201

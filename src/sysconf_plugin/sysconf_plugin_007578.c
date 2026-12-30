@@ -911,8 +911,6 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_00012F4C);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C5BC);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C5DC);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_00012F84);
 #endif
 
 #if FW_VERSION == 151
@@ -959,8 +957,6 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_00012F4C);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C5BC);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C5DC);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_00012F44);
 #endif
 
 #if FW_VERSION == 150
@@ -1007,8 +1003,6 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_00012F4C);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C5BC);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C5DC);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_00012FB4);
 #endif
 
 #if FW_VERSION == 102
@@ -2329,14 +2323,19 @@ void func_0000AC10(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 #if FW_VERSION == 102
 extern "C" void func_0000A3F8(paf::PhWidget *, paf::PhTimer *, s32, void *);
 #endif
-#if FW_VERSION == 103
+#if FW_VERSION >= 103
 extern "C" paf::PhInfoList *D_00015C54;
 extern "C" s32 D_00015C68;
 extern "C" s32 D_00015C78;
+#endif
+#if FW_VERSION >= 150
+extern "C" s32 sceKernelPowerLock(s32);
+extern "C" const char D_00012F4C[];
+extern "C" s32 func_00009420(void);
 #endif
 void func_0000ACD8(paf::PhWidget *w) {
     w->SetCallBack(0x10001, func_0000A748, 0);
@@ -2405,10 +2404,15 @@ void func_0000ACD8(paf::PhWidget *w) {
         func_0000E098();
         paf::PhScene *scene = paf::WidgetCast<paf::PhScene>(w);
         InputDevice_PspPad_Lock();
+#if FW_VERSION >= 150
+        sceKernelPowerLock(0);
+#endif
         vsh::BusyIcon_Inc();
         Str_00000B48 s((const u16 *)scePaf_BB3CBD19(D_0001F31C.view, D_0001C248, -1), VAlloc());
         D_0001521C = (vsh::MessageDialog *)sceVshCommonGui_1A6F3382(scene, &s, 3, 0, 1, 0, (s32)scene);
-#if FW_VERSION == 103
+#if FW_VERSION >= 150
+        D_00015344 = Job_Start(0, (s32 (*)())func_00009420, scene, -1, -1, (void (*)())func_00008FCC);
+#elif FW_VERSION == 103
         D_00015344 = Job_Start(0, (s32 (*)())func_00009168, scene, -1, -1, (void (*)())func_00008FCC);
 #else
         D_00015344 = Job_Start(0, (s32 (*)())func_00008F64, scene, -1, -1, (void (*)())func_00008FCC);
@@ -2420,20 +2424,34 @@ void func_0000ACD8(paf::PhWidget *w) {
         func_0000E098();
         paf::PhScene *scene = paf::WidgetCast<paf::PhScene>(w);
         InputDevice_PspPad_Lock();
+#if FW_VERSION >= 150
+        sceKernelPowerLock(0);
+#endif
         vsh::BusyIcon_Inc();
         Str_00000B48 s((const u16 *)scePaf_BB3CBD19(D_0001F31C.view, D_0001C54C, -1), VAlloc());
         D_0001521C = (vsh::MessageDialog *)sceVshCommonGui_1A6F3382(scene, &s, 3, 0, 1, 0, (s32)scene);
+#if FW_VERSION >= 150
+        Job_Start(0, (s32 (*)())func_00009974, scene, -1, -1, (void (*)())func_0000DB34);
+#else
         Job_Start(0, (s32 (*)())func_00009458, scene, -1, -1, (void (*)())func_0000DB34);
+#endif
         break;
     }
     case 5:
         D_0001524C = WIDGET_CAST_LIKELY(paf::PhText, (paf::PhWidget *)D_0001F31C.view->FindWidget(D_0001C56C));
         D_0001524C->SetVisible(1, 0.0f);
+#if FW_VERSION >= 150
+        g_sysconfWidget16678 = WIDGET_CAST_LIKELY(paf::PhText, (paf::PhWidget *)D_0001F31C.view->FindWidget(D_00012F4C));
+        g_sysconfWidget16678->SetVisible(1, 0.0f);
+        w->SetCallBack(0x10001, func_0000AFB8, 0);
+        w->SetCallBack(0x10002, func_0000F450, 0);
+#else
         w->SetCallBack(0x10001, func_0000A750, 0);
 #if FW_VERSION >= 102
         w->SetCallBack(0x10002, func_0000A92C, 0);
 #else
         w->SetCallBack(0x10002, func_0000F450, 0);
+#endif
 #endif
         D_00015238[0] = InputDevice_PspPad_SetModifierKey(0x1E, 0);
         D_00015238[1] = InputDevice_PspPad_SetModifierKey(0x1F, 1);
@@ -2445,7 +2463,7 @@ void func_0000ACD8(paf::PhWidget *w) {
         vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale)-1));
         vsh::ShowButtonNavigation_Back(true);
         func_0000E098();
-#if FW_VERSION == 103
+#if FW_VERSION >= 103
         D_00015C54 = (__builtin_expect(D_0001F31C.view->FindWidget(D_0001C5BC) != 0, 1) && __builtin_expect(D_0001F31C.view->FindWidget(D_0001C5BC)->vIsInherit(paf::PhInfoList::WidgetType()), 0) ? (paf::PhInfoList *)D_0001F31C.view->FindWidget(D_0001C5BC) : (paf::PhInfoList *)0);
         D_00015C54->vfunc84(0x65, 0x12, vec4(230.0f, 0.0f, 0.0f, 1.0f));
         func_00008418(D_00015C54);
@@ -2488,21 +2506,24 @@ void func_0000ACD8(paf::PhWidget *w) {
             D_00015220 = 0;
             w->SetTimeout(2, 400.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *))func_0000A3F8, 0);
         }
-#else
+#elif FW_VERSION == 103
         InputDevice_PspPad_Lock();
         D_00015C78 = 0;
         D_00015224 = WIDGET_CAST_LIKELY(paf::PhPlane, (paf::PhWidget *)D_0001F31C.view->FindWidget(D_0001C5DC));
         func_0000E0F8(0.0f);
         vsh::BusyIcon_Inc();
         D_00015C68 = Job_Start(0, (s32 (*)())func_0000A6A8, w, -1, -1, (void (*)())func_0000A898);
+#else
+        InputDevice_PspPad_Lock();
+        D_00015C78 = 0;
+        D_00015224 = WIDGET_CAST_LIKELY(paf::PhPlane, (paf::PhWidget *)D_0001F31C.view->FindWidget(D_0001C5DC));
+        func_0000E0F8(0.0f);
+        vsh::BusyIcon_Inc();
+        D_00015C68 = Job_Start(0, (s32 (*)())func_0000AB24, w, -1, -1, (void (*)())func_0000AD14);
 #endif
         break;
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000ACD8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
