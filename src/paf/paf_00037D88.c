@@ -4,7 +4,7 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_00037D88(u32 arg0) {
     s32 v;
     switch (arg0) {

@@ -6,7 +6,9 @@
 #if FW_VERSION == 100
 extern void func_000E1EBC(s16);
 extern void func_000E1F10(void);
+#endif
 
+#if FW_VERSION < 200
 void func_000E1EBC(s16 a) {
     func_000E13F0();
     if (a == 0) {

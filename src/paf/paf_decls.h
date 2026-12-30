@@ -1295,7 +1295,7 @@ namespace paf {
 #endif
 class PhXmList : public PhWidget {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     PhXmList(PhWidget *parent, PhAppear *appear);
 #endif
     virtual ~PhXmList();
@@ -8427,7 +8427,7 @@ struct psjsstring_impl {
 extern M2C_UNK D_0011F128;
 extern M2C_UNK D_00124FE8;
 extern M2C_UNK D_0012600C;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern M2C_UNK D_00126170;
 #endif
 extern M2C_UNK D_001261A0;
@@ -8447,7 +8447,7 @@ extern s32 D_0012D358;
 extern s32 D_0012EA98;
 extern u8 D_00131BA8[];
 extern u16 D_00135080[];
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern const u8 D_00135372[];
 #endif
 extern M2C_UNK D_001353F2;
@@ -8464,7 +8464,7 @@ extern s32 D_00138F94;
 extern s32 D_00138F9C;
 extern s32 D_00138FA0;
 extern s32 D_001397B0;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s32 D_001397E8;
 #endif
 extern void *D_00139804;
@@ -8526,12 +8526,12 @@ extern M2C_UNK D_0016F090;
 extern M2C_UNK D_0016F0A4;
 extern M2C_UNK D_0016F0BC;
 extern M2C_UNK D_0016F0D4;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern M2C_UNK D_0016F2C0;
 #endif
 extern M2C_UNK D_0016F2F0;
 extern M2C_UNK D_0016F328;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern M2C_UNK D_0016F3B8;
 #endif
 extern M2C_UNK D_0016F3E8;
@@ -8539,11 +8539,11 @@ extern M2C_UNK D_0016F3F8;
 extern M2C_UNK D_0016F404;
 extern M2C_UNK D_0016F410;
 extern M2C_UNK D_0016F41C;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern M2C_UNK D_0016F5D8;
 #endif
 extern M2C_UNK D_0016F610;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern char D_0016F680[];
 #endif
 #if FW_VERSION <= 152
@@ -8559,7 +8559,7 @@ extern M2C_UNK D_001704C0;
 #endif
 extern M2C_UNK D_001704F0;
 extern M2C_UNK D_001705A0;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern M2C_UNK D_00170818;
 #endif
 extern M2C_UNK D_00170D48;
@@ -8616,81 +8616,81 @@ extern u8 D_00175F0E;
 extern M2C_UNK D_00175F10;
 extern u16 D_00175F42;
 extern M2C_UNK D_001760D2;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_0017613A;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_0017613C;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_0017613E;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_00176140;
 #endif
 extern u16 D_00176142;
 extern u8 D_00176144;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_00176146;
 #endif
 extern s16 D_00176148;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u16 D_00176156;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_0017615A;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u16 D_0017615E;
 #endif
 extern s16 D_00176160;
 extern u16 D_00176162;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_00176164;
 #endif
 extern u16 D_00176166;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_00176168;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_0017616A;
 #endif
 extern u16 D_0017616C;
 extern s16 D_00176174;
 extern u16 D_00176178;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u16 D_0017617E;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_00176184;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_0017618A;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_0017618C;
 #endif
 extern s16 D_0017618E;
 extern u16 D_00176190;
 extern u16 D_00176194;
 extern M2C_UNK D_001761FA;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u16 D_001762FC;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_001762FE;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_001762FF;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_00176300;
 #endif
 extern s16 D_00176310;
 extern u16 D_00176312;
 extern s16 D_00176314;
 extern u8 D_00176318;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_0017631C;
 #endif
 extern M2C_UNK D_001763E5;
@@ -8699,7 +8699,7 @@ extern M2C_UNK D_00176514;
 extern M2C_UNK D_001765E3;
 extern M2C_UNK D_001765E4;
 extern u8 D_00176640;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_0017664C;
 #endif
 extern u16 D_0017664E;
@@ -8711,42 +8711,42 @@ extern u8 D_00176C45;
 extern M2C_UNK D_00176C76;
 extern M2C_UNK D_00176C77;
 extern u8 D_00176C78;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_00176CAA;
 #endif
 extern s8 D_00176CE7;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_00176D5A;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_00176D5C;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u16 D_00176D5E;
 #endif
 extern s16 D_00176D60;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_00176D62;
 #endif
 extern M2C_UNK D_00177550;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_0017755A;
 #endif
 extern u8 D_0017755B;
 extern u16 D_0017755C;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_00177564;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_00177C62;
 #endif
 extern M2C_UNK D_00177C6E;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_00177C72;
 #endif
 extern u16 D_00177CDA;
 extern s16 D_00177DA6;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_00177DA8;
 #endif
 extern u8 D_00177DB2;
@@ -8756,51 +8756,51 @@ extern u8 D_00177E32[];
 extern u8 D_00177E52[];
 extern u16 D_00177E96;
 extern s16 D_00177E9E;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_00177EA6;
 #endif
 extern u16 D_00177EA8;
 extern M2C_UNK D_00177F74;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_00178022;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_0017802C;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s8 D_0017802E;
 #endif
 extern u8 D_0017809E;
 extern u8 D_001780E2;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_00178104;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_00178106;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_00178107;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u16 D_0017810E;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u16 D_00178110[];
 #endif
 extern s16 D_00178114;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_00178116;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_00178117;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_00178118;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_00178119;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u16 D_00178192;
 #endif
 extern s16 D_001781DC;
@@ -8808,13 +8808,13 @@ extern s16 D_001781DE;
 extern M2C_UNK D_001781E4;
 extern M2C_UNK D_0017AC3C;
 extern s32 D_0017AC40;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s32 D_0017AC44;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s32 D_0017AC48;
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s32 D_0017AC4C;
 extern s32 D_0017AC50;
 #endif
@@ -8822,7 +8822,7 @@ extern s32 D_0017AC54;
 extern s16 D_0017AC58;
 extern s16 D_0017AC5A;
 extern s16 D_0017AC5C;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_0017ACB8;
 #endif
 extern u16 D_0017ACBA;
@@ -8834,17 +8834,17 @@ extern u16 D_0017ACC4;
 extern u16 D_0017ACC6;
 extern u16 D_0017ACC8;
 extern u16 D_0017ACCA;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_0017ACCC;
 #endif
 extern M2C_UNK D_0017AD98;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s32 D_0017E740;
 #endif
 extern s32 D_0017E744;
 extern s32 D_0017E748;
 extern M2C_UNK D_0017E74C;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern s16 D_0017E84C;
 #endif
 extern s32 D_0017E870;
@@ -8852,7 +8852,7 @@ extern M2C_UNK D_001842A0;
 extern M2C_UNK D_00184FC8;
 extern u16 D_00185026;
 extern u16 D_00185028;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern u8 D_0018502C;
 #endif
 extern M2C_UNK D_001850C8;
@@ -8876,7 +8876,7 @@ extern M2C_UNK D_00191190;
 extern M2C_UNK D_001911A4;
 extern M2C_UNK D_00192C90;
 extern M2C_UNK D_00192EFC;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern M2C_UNK D_001946AC;
 #endif
 extern s32 D_00194F14;
@@ -8935,7 +8935,7 @@ extern M2C_UNK D_0019D390;
 extern M2C_UNK D_0019D43C;
 extern s32 D_0019F294;
 extern s32 D_0019F298;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern const u8 D_001A0DAC[];
 #endif
 extern M2C_UNK D_001A0E34;
@@ -9123,16 +9123,16 @@ extern M2C_UNK func_00083C54;
 extern M2C_UNK func_0008C394;
 s32 func_000B8804(s32 *a, s32 *b);
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 M2C_UNK D_00128D74();
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 M2C_UNK D_00128E40();
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 M2C_UNK D_0012949C();
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 M2C_UNK D_0012A100();
 #endif
 s32 Heap_Alloc(s32, s32, s32);
@@ -9195,11 +9195,11 @@ void _TIFFsetLongArray(s32 arg0, s32 arg1, s32 arg2);
 void _TIFFsetNString(s32 arg0, s32 arg1, s32 arg2);
 void _TIFFsetShortArray(s32 arg0, s32 arg1, s32 arg2);
 void _TIFFsetString(s32 arg0, M2C_UNK arg1);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #endif
 #ifdef __cplusplus
 #endif
@@ -9625,7 +9625,7 @@ void func_000173AC(struct PSJSDomObj *arg0, s32 arg1, s32 arg2);
 void func_00019564(struct PSJSDomObj *arg0);
 void func_000195DC(struct PSJSDomObj *arg0);
 M2C_UNK func_0001B198(s32 *);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0001B1CC(s32 *arg0);
 #endif
 void func_0001B1D4(s32 *arg0);
@@ -9633,7 +9633,7 @@ void func_0001B1FC(s32 **arg0, s32 **arg1);
 void func_0001B2A4(s32 **arg0);
 void func_0001B2F8(s32 **arg0);
 void func_0001BB84(s32 **arg0, s32 **arg1);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 *func_0001BD8C(void);
 #endif
 M2C_UNK *func_0001C91C(void);
@@ -9794,7 +9794,7 @@ M2C_UNK func_0002EB0C(...);
 #endif
 s32 func_0002EB64(M2C_UNK, M2C_UNK);
 void func_0002F270(struct Unk_func_0003191C_0 *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0002F3E4(struct PSJSDomObj *arg0);
 #endif
 s32 func_0002F584(s32 arg0, s32 arg1);
@@ -9804,7 +9804,7 @@ s32 func_0002F598(PSJSObject *arg0, s32 arg1);
 s32 func_0002F598(s32 arg0, s32 arg1);
 #endif
 M2C_UNK *func_0002F5CC(void);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0002FBD0(s32 arg0, s32 *arg1, s32 **arg2);
 #endif
 s32 func_0002FC40(s32 arg0, s32 arg1);
@@ -10127,22 +10127,22 @@ M2C_UNK func_00053500(s32);
 void func_00053690(s32 **arg0);
 void func_000536A0(M2C_UNK **arg0);
 void func_000536B0(M2C_UNK **arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_00053954(s32 arg0, s32 arg1);
 #endif
 s32 func_00053D60(s32, s32);
 s32 func_00053D90(s32 arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0005414C(void *arg0);
 #endif
 s32 func_000544E4(s32, s32);
 s32 func_00054588(struct PafObj408 *arg0);
 s32 func_000549F8(s32);
 s32 func_00054BBC(s32, s32, s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_00054C7C(s32 arg0, void *arg1, s32 *arg2);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000551E4(s32 arg0, void *arg1, s32 *arg2);
 #endif
 u8 func_00055210(struct PafPngStruct *arg0);
@@ -10221,13 +10221,13 @@ M2C_UNK func_0005CB58(...);
 #endif
 s32 func_0005FEFC(s32 arg0);
 s32 func_0005FFE0(s32, s32, s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0006290C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00063158(void *arg0, s32 arg1, s32 arg2);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00063238(s32 arg0, void *arg1, s32 arg2);
 #endif
 void func_000633D0(struct PafPngStruct *arg0);
@@ -10548,7 +10548,7 @@ void func_00091208(struct Unk_func_00091208_0 *arg0);
 void func_00091394(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 void func_0009139C(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
 s32 func_00091BD4(s32 arg0, s32 arg1, s32 arg2);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_00092630(struct PafScrollLayout *arg0, float fparg0);
 #endif
 s32 func_00092C78(s32);
@@ -10614,10 +10614,10 @@ s32 func_0009DEA4(s32 arg0, struct Unk_func_0009DEA4_1 *arg1);
 s32 func_0009DEDC(s32 arg0, struct Unk_func_0009DEDC_1 *arg1);
 u8 func_0009DF14(s32 arg0, struct Unk_func_0009DF14_1 *arg1);
 s32 func_0009DF34(s32 arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0009E0FC(s32 arg0, struct PafPngInfo *arg1, float *arg2);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0009E13C(s32 arg0, void *arg1, s32 *arg2);
 #endif
 #ifdef __cplusplus
@@ -10689,7 +10689,7 @@ void func_000A99B4(s32 arg0, struct Unk_func_000A99B4_1 *arg1);
 s32 func_000AA884(s32);
 void func_000AABD0(s32 arg0, struct Unk_func_000AABD0_1 *arg1, M2C_UNK arg2);
 void func_000AB98C(s32 arg0, struct Unk_func_000AB98C_1 *arg1, M2C_UNK arg2);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000ABC9C(s32, s32, s32, s32);
 #endif
 s32 func_000AC348(struct Unk_func_000AC348_0 *arg0, s32 arg1);
@@ -10710,7 +10710,7 @@ void func_000B2500(struct Unk_func_000B2500_0 *arg0);
 s32 func_000B36D8(s32);
 M2C_UNK func_000B3E20(void *);
 s32 func_000B5D0C(s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #if FW_VERSION == 100
 s32 func_000B6220(struct PafXmAppear *arg0, s32 arg1, s32 *arg2);
 #else
@@ -10957,7 +10957,7 @@ s16 func_000CA0A8(u8 *arg0, u8 *arg1);
 s16 func_000CA0E4(s32 arg0, s32 arg1, u8 arg2);
 void func_000CA158(void);
 void func_000CA168(u8 *arg0, s16 arg1, u8 arg2);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_000CA290(s32 arg0, s16 arg1);
 #endif
 #if FW_VERSION != 100
@@ -11208,7 +11208,7 @@ s32 func_000D31B8(void);
 s32 func_000D324C(s16 arg0);
 void func_000D34C8(void);
 s16 func_000D36F4(u8 *arg0, u8 *arg1);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000D3968(void);
 #endif
 s32 func_000D3A4C(void);
@@ -11326,7 +11326,7 @@ s32 func_000DAC28(s32 arg0, s32 arg1);
 #endif
 s32 func_000DAC54(void);
 s32 func_000DAC60(void);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_000DB45C(struct PafCameraObj *arg0, float *arg1, float *arg2, float *arg3);
 #endif
 #if FW_VERSION <= 152
@@ -11407,7 +11407,7 @@ void func_000E0F68(void);
 #else
 s32 func_000E0F68(void);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #if FW_VERSION != 100
 s32 func_000E126C(s32);
 #else
@@ -11421,7 +11421,7 @@ void func_000E1458(s32, s32);
 #else
 M2C_UNK func_000E1458(M2C_UNK, M2C_UNK);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000E1498(void);
 #endif
 void func_000E14F0(void);
@@ -11698,7 +11698,7 @@ void func_000EBBB8(struct Unk_func_000EBBB8_0 *arg0, s32 arg1, s32 arg2);
 void func_000EBCE8(M2C_UNK **arg0);
 void func_000EBD10(M2C_UNK **arg0);
 void func_000EBDD4(struct Unk_func_000EBDD4_0 *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 #if FW_VERSION == 100
 void func_000EBE00(s32);
 #else
@@ -11738,13 +11738,13 @@ void func_000ED69C(struct PafImeDictObj *arg0);
 void func_000ED8E8(struct Unk_func_000ED8E8_0 *arg0);
 void func_000ED938(struct Unk_func_000ED938_0 *arg0);
 void func_000ED988(struct Unk_func_000ED988_0 *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_000EDA7C(void);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000EDB10(void);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000EDE60(void);
 #endif
 void func_000EDEA4(void);
@@ -11765,10 +11765,10 @@ s32 func_000EE138(s32 arg0, s32 arg1);
 s32 func_000EE164(void);
 void func_000EE370(struct Unk_func_000EE370_0 *arg0);
 void func_000EE3AC(struct Unk_func_000EE3AC_0 *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000EE4B0(void);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000EE510(void);
 #endif
 #ifdef __cplusplus
@@ -11787,13 +11787,13 @@ s32 func_000EE950(s32 arg0, s32 arg1);
 #endif
 s32 func_000EE97C(void);
 s32 func_000EEB64(u16 arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_000EEC88(void);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_000EED0C(void);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_000EEDA8(void);
 #endif
 void func_000EEDD0(struct Unk_vt_func_000EEDD0_arg0 **arg0);
@@ -11813,7 +11813,7 @@ s32 func_000EF4EC(void);
 void func_000EF684(M2C_UNK **arg0);
 void func_000EF684_v100(void);
 void func_000EF6AC(M2C_UNK **arg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000EF9C0(struct PafScrollLayout *arg0, float fparg0);
 #endif
 s32 func_000EFBA8(s32 arg0, s32 arg1);
@@ -11860,7 +11860,7 @@ s32 func_000F0F30(char *o, s32 id, s32 *out);
 M2C_UNK func_000F0F30(...);
 #endif
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_000F0F90(void);
 #endif
 s16 func_000F0FCC(s16 arg0);
@@ -11918,7 +11918,7 @@ s32 func_000F323C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000F32E4(s32, s32, s32);
 s32 func_000F33A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_000F34BC(void);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000F3768(s16);
 #endif
 void func_000F3C08(s16 arg0, s16 arg1);
@@ -11930,10 +11930,10 @@ void func_000F47C0(s16);
 void func_000F4A50(void);
 s32 func_000F4B48(void);
 void func_000F4B54(s32 arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_000F4B78(void);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_000F4BEC(void);
 #endif
 void func_000F4C9C(s32 arg0, s32 arg1, s32 arg2);
@@ -11981,7 +11981,7 @@ void func_000F58C8(void *, vec4 const &, float, float);
 void func_000F5998(paf::PhXmItem *, float, float, float);
 void func_000F59E4(paf::PhXmItem *, float, float, float);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000F5BA4(void);
 #endif
 void func_000F5E18(s32 arg0);
@@ -11990,10 +11990,10 @@ s32 func_000F5F80(void *arg0);
 void func_000F5FF4(void *, float, float);
 void func_000F6018(void *arg0, s16 arg1, s16 arg2, void *arg3, s16 arg4, s16 arg5, s16 arg6);
 void func_000F6050(void *, float, float);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void *func_000F60AC(struct PafIvec4 *arg0, struct PafXmAppear *arg1);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void *func_000F60FC(struct PafIvec4 *arg0, struct PafXmAppear *arg1);
 #endif
 M2C_UNK func_000F6114(s32 arg0, s16 arg1, s32 arg2);
@@ -12027,12 +12027,12 @@ s32 func_000F66A0(s32 arg0);
 void func_000F70A4(s32 arg0, s32 arg1);
 void func_000F70DC(s32 arg0, s32 arg1, s32 arg2);
 void func_000F711C(s32 arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000F738C(void);
 #endif
 s32 func_000F73B0(s32 arg0);
 void func_000F7440(s32 arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000F7908(void);
 #endif
 s32 func_000F7938(s32, s16, s32, s32, s32);
@@ -12055,7 +12055,7 @@ void func_000F9F74(void *, float);
 void func_000FA414(s32 arg0);
 void func_000FA42C(void);
 void func_000FA464(void);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_000FA4F4(void);
 #endif
 #ifdef __cplusplus
@@ -12414,7 +12414,7 @@ s32 func_00104544(s32 arg0, u16 arg1, s32 *arg2);
 s32 func_00104660(void *arg0, u16 arg1, u8 arg2, s32 *arg3);
 s32 func_00104BEC(void *arg0, u32 arg1, u32 arg2);
 void func_00104C54(struct PafGmoAppear *arg0, float fparg0);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_00104D9C(s32);
 #endif
 #if FW_VERSION == 100
@@ -12536,10 +12536,10 @@ void func_0010FB50(void *self, int which);
 M2C_UNK func_0010FB50(s32);
 #endif
 void func_0011126C(s32 arg0, s32 arg1, s32 arg2, void *arg3);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0011140C(struct PafXmAppear *arg0, struct PafAnimParam *arg1, s32 arg2, struct PafAnimState *st);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_00111B94(struct PafXmAppear *arg0, struct PafAnimParam *arg1, s32 arg2, struct PafAnimState *st);
 #endif
 void func_00112AE8(M2C_UNK, M2C_UNK);
@@ -13078,7 +13078,7 @@ void func_0014B9FC(s32);
 s32 func_0014B9FC(s32);
 #endif
 s32 func_0014BB0C(s32, s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_0014BCE0(s32, void *);
 #endif
 void func_0014BCD8(s8 *arg0);
@@ -13360,7 +13360,7 @@ s32 sceCccStrlenUTF16(const u16 *str);
 s32 sceCccStrlenUTF8(const u8 *str);
 s32 sceCtrlReadBufferPositive(void *, s32);
 s32 sceCtrlSetSamplingMode(u32);
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 M2C_UNK sceDisplaySetFrameBuf(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 #endif
 s32 sceDisplayWaitVblankStart(void);

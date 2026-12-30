@@ -17,7 +17,9 @@ void func_0015977C( void ) ;
 void func_0015406C( SceGmoBone *bone, SceGmoModel *model ) ;
 s32 func_0011E438( s32 mode ) ;
 void func_00169128( void ) ;
+#endif
 
+#if FW_VERSION < 200
 void func_00152D54( SceGmoModel *model )
 {
  if ( model == 0 ) return ;
@@ -49,5 +51,6 @@ void func_00152E28( SceGmoModel *model, const mat4 *m )
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_gmo_model_draw", func_00152D54);
+
 INCLUDE_ASM("nonmatchings/paf_gmo_model_draw", func_00152E28);
 #endif

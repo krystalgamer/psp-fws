@@ -33,7 +33,6 @@ void func_000CCC00(void *p) {
     sce_paf_private_free(p);
 }
 
-
 #if FW_VERSION == 100
 extern s32 D_001A5BAC;
 extern void *D_001A5BB0;
@@ -50,6 +49,9 @@ extern "C" void func_000C2B98(void *, s32, s32, s32, s32, s32, s32);
 extern "C" void func_000C3118(void *, RcPtr_CAF88);
 extern "C" void func_000C3250(void *, s32, s32);
 extern "C" s32 func_000CDA98(void *, void *);
+#endif
+
+#if FW_VERSION < 200
 extern "C" void func_000CCC1C(s32 a0, s32 a1, s32 a2, void *a3) {
     func_0015A38C((void *) func_000CCBE0, (void *) func_000CCC00);
     func_0015A3D0((void *) func_000CCBE0, (void *) func_000CCC00);
@@ -120,7 +122,9 @@ extern void *D_001A5BB0;
 extern Dtor_CCF44 *D_001A5BB4;
 extern void *D_001A5BB8;
 extern "C" s32 func_000CDB14(void);
+#endif
 
+#if FW_VERSION < 200
 extern "C" void func_000CCF44(void) {
     ((void (*)(s32)) func_000C31F4)(D_001A5BAC);
     delete (Dtor_CCF44 *) D_001A5BAC;
@@ -206,6 +210,7 @@ struct Obj_CD248 {
 
     s32 Fn_000CD248(paf::PhEvent *out, s32 idx);
 };
+
 s32 Obj_CD248::Fn_000CD248(paf::PhEvent *out, s32 idx) {
     if (idx >= this->vec.size() || idx < 0) {
         return 0;
@@ -280,6 +285,7 @@ struct Obj_73E44 {
 
     bool Push(const paf::PhEvent *val, s32 idx);
 };
+
 bool Obj_73E44::Push(const paf::PhEvent *val, s32 idx) {
     if (val == 0 || idx < 0 || idx >= this->vec.size()) {
         return false;
@@ -301,6 +307,7 @@ extern "C" s32 func_000CD388(s32 a, s32 b) {
 }
 
 extern "C" s32 func_000CD3B8(ObjCD *a0, s32 a1);
+
 extern "C" s32 func_000CD3B8(ObjCD *a0, s32 a1) {
     if (a1 < a0->vec.size()) {
         if (a1 >= 0) {
