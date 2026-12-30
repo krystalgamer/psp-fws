@@ -20,7 +20,7 @@ struct LH132D8 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_000132D8(LH132D8 *arg0) {
     if (arg0->count == 0) return;
     LN132D8 *n = arg0->head->next;
@@ -30,10 +30,6 @@ extern "C" void func_000132D8(LH132D8 *arg0) {
     sce_paf_private_free2(n);
     arg0->count--;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000132D8);
 #endif
 
 #if FW_VERSION < 201
@@ -60,7 +56,7 @@ void func_00013334(MusicMainList *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00013390(LH132D8 *arg0) {
     if (arg0->count == 0) return;
     LN132D8 *n = arg0->head->prev;
@@ -70,10 +66,6 @@ extern "C" void func_00013390(LH132D8 *arg0) {
     sce_paf_private_free2(n);
     arg0->count--;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00013390);
 #endif
 
 #if FW_VERSION < 201
@@ -91,7 +83,7 @@ extern "C" void func_000133EC(LH132D8 *arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_0001346C(LH132D8 *arg0) {
     if (arg0->count == 0) return;
     LN132D8 *n = arg0->head->prev;
@@ -101,10 +93,6 @@ extern "C" void func_0001346C(LH132D8 *arg0) {
     sce_paf_private_free2(n);
     arg0->count--;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_0001346C);
 #endif
 
 #if FW_VERSION < 201

@@ -1273,7 +1273,13 @@ extern "C" s32 func_0001AA9C(Self1AA9C *obj) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001AA9C);
+extern "C" void func_0001C584(void *, s32, s32);
+extern "C" void func_0001C6C8(void *, s32, s32);
+
+extern "C" s32 func_0001AA9C(Self1AA9C *obj) {
+    func_0001C584(obj, 0, obj->arr5C.count - 1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1310,7 +1316,10 @@ extern "C" s32 func_0001AC18(Self1AA9C *obj) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001AC18);
+extern "C" s32 func_0001AC18(Self1AA9C *obj) {
+    func_0001C6C8(obj, 0, obj->arr6C.count - 1);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001C584);
 
@@ -1328,10 +1337,34 @@ s32 func_0001AD94(s32 *arg0, s32 arg1) {
 
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001AA9C);
+#if FW_VERSION == 150
+extern "C" void func_0001B4D8(void *, s32, s32);
+extern "C" void func_0001B61C(void *, s32, s32);
 
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001AC18);
+extern "C" s32 func_0001AA9C(Self1AA9C *obj) {
+    func_0001B4D8(obj, 0, ((s32 *)obj)[0x19] - 1);
+    return 0;
+}
+
+extern "C" s32 func_0001AC18(Self1AA9C *obj) {
+    func_0001B61C(obj, 0, ((s32 *)obj)[0x1D] - 1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" void func_0001B3DC(void *, s32, s32);
+extern "C" void func_0001B518_v152(void *, s32, s32);
+
+extern "C" s32 func_0001AA9C(Self1AA9C *obj) {
+    func_0001B3DC(obj, 0, ((s32 *)obj)[0x19] - 1);
+    return 0;
+}
+
+extern "C" s32 func_0001AC18(Self1AA9C *obj) {
+    func_0001B518_v152(obj, 0, ((s32 *)obj)[0x1D] - 1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 150
