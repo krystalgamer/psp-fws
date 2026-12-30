@@ -958,7 +958,7 @@ void func_000B6274(s32 arg0) {
 #if FW_VERSION < 200
 struct RingBuf_D5A78;
 extern u8 *func_000D6518(struct RingBuf_D5A78 *, u8 *);
-extern void func_000D593C(void *, s32, s32, s32, s32, s32, s32);
+extern s32 func_000D593C(void *, u16, u16, u8 *, u32, void *, u32);
 struct PafImeCtxD2934 {
     u32 unk0;
     struct PafImeDictObj *unk4;
@@ -1213,7 +1213,7 @@ struct RingHdr_D58E0 {
     void *f0C;
 };
 s32 func_000D6644(void *, u32);
-void func_000D593C(void *, s32, s32, s32, s32, s32, s32);
+s32 func_000D593C(void *, u16, u16, u8 *, u32, void *, u32);
 void func_000D58E0(struct RingHdr_D58E0 *p) {
     if (p->f08 != 0) {
         func_000D6644(p->f0C, p->f08);
@@ -1224,7 +1224,37 @@ void func_000D58E0(struct RingHdr_D58E0 *p) {
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D58E0);
 #endif
 
+#if FW_VERSION < 200
+extern s32 func_000D6200(void *, u16, u16, u8 *, u8 *, u8, void *, u8);
+s32 func_000D593C(void *a0, u16 a1, u16 a2, u8 *a3, u32 a4, void *a5, u32 a6) {
+    u8 buf[4];
+    s32 ret;
+    func_000D848C(buf, 0, 4);
+    if (a1 == 0) {
+        ret = func_000D6200(*(void **)((u8 *)a0 + 0xC), 0, a2, buf, buf, 0, buf, 0);
+    } else {
+        u8 *p;
+        if (a4 < 4) {
+            func_000D83C4(buf, a3, a4);
+            a4 = 0;
+            p = (u8 *)&D_000DEDDC;
+        } else {
+            func_000D83C4(buf, a3, 3);
+            a4 -= 3;
+            p = a3 + 3;
+        }
+        ret = func_000D6200(*(void **)((u8 *)a0 + 0xC), a1, a2, buf, p, (u8)a4, a5, (u8)a6);
+    }
+    if (ret != 0) {
+        if (func_000D55EC(a0, 0, 0, 1) == 0) {
+            func_000D5558((s32)a0);
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D593C);
+#endif
 
 #if FW_VERSION < 200
 struct RingBuf_D5A78 {
