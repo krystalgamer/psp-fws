@@ -5,47 +5,7 @@
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FED4", func_0000FED4);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FED4", func_000123C8);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FED4", func_00012418);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FED4", func_00012484);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FED4", func_0000FED4);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FED4", func_000123C8);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FED4", func_00012418);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FED4", func_00012484);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FED4", func_0000FED4);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FED4", func_000123C8);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FED4", func_00012418);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FED4", func_00012484);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FED4", func_0000FED4);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FED4", func_000123C8);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FED4", func_00012418);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FED4", func_00012484);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_000227B8::Class_000227B8() : unk18(0) {
     Reset(0, 0);
     unk4 = -1;
