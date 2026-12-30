@@ -3410,7 +3410,9 @@ void func_00002830(OskWidget *w, s32 idx)
     D_0000F208->SetAnim(0x1000004, 50.0f, 0.0f, 4, D_0000F1F0 * 0.95f);
     D_0000F200->SetTimeout(0xC, 50.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00002EE8, 0);
 }
+#endif
 
+#if FW_VERSION < 150
 void func_00002D00(s32 arg, s32 idx)
 {
     D_0000F200->SetAnim(0x1000001, 50.0f, 0.0f, 4, vec4(D_0000F190.x, D_0000F190.y, D_0000F190.z, 1.0f));
@@ -3419,12 +3421,12 @@ void func_00002D00(s32 arg, s32 idx)
     D_0000F204->SetAnim(0x1000004, 50.0f, 0.0f, 4, D_0000F1D0);
     D_0000F208->SetAnim(0x1000001, 50.0f, 0.0f, 4, vec4(D_0000F1B0.x, D_0000F1B0.y, D_0000F1B0.z, 1.0f));
     D_0000F208->SetAnim(0x1000004, 50.0f, 0.0f, 4, D_0000F1F0);
+#if FW_VERSION == 100
     D_0000F200->SetTimeout(0xD, 50.0f, func_00002F9C, 0);
-}
+#else
+    D_0000F200->SetTimeout(0xD, 70.0f, func_00002F9C, 0);
 #endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00002D00);
+}
 #endif
 
 #if FW_VERSION < 150
