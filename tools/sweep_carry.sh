@@ -90,6 +90,8 @@ for MOD in "${MODS[@]}"; do
 
     BEFORE_JSON=$("$PY" "$COMMON" count-matched "$MOD")
     BEFORE_C=$("$PY" -c 'import json,sys; print(json.loads(sys.argv[1])["total_c"])' "$BEFORE_JSON")
+    BEFORE_GUARDS="$LOGDIR/guards_before_${MOD}.json"
+    [ "$DRY_RUN" -eq 0 ] && "$PY" "$COMMON" measure-guards > "$BEFORE_GUARDS"
 
     MOD_LOG="$LOGDIR/carry_${MOD}.log"
     : > "$MOD_LOG"
@@ -150,7 +152,7 @@ for MOD in "${MODS[@]}"; do
         continue
     fi
 
-    GUARD_OUT=$("$PY" "$COMMON" check-guards 2>&1)
+    GUARD_OUT=$("$PY" "$COMMON" check-guards --before "$BEFORE_GUARDS" 2>&1)
     if [ $? -ne 0 ]; then
         echo "  $MOD: GUARD FAILED — reverting"
         echo "$GUARD_OUT" | grep -E 'FAIL|ERROR' | sed 's/^/    /'
