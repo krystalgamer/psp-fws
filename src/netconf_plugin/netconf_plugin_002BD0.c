@@ -214,7 +214,7 @@ void func_00002F20(void) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00002F20(void) {
     if (D_0002065C.ptr != 0) {
         if (D_00013080 != 0) {
@@ -227,10 +227,6 @@ void func_00002F20(void) {
         D_0002066C.Assign((const u16 *) (s32) &D_0001CF8C);
     }
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/netconf_plugin_002BD0", func_00002F20);
 #endif
 
 #if FW_VERSION < 201

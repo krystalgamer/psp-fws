@@ -546,7 +546,7 @@ public:
     VMapNode *FindNode(const Str_000032BC &key);
     VMapIter Find(const Str_000032BC &key);
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
     /* operator[]: the value of key, inserted (default) if missing */
     VMapVal &Get(const Str_000032BC &key);
 #endif
@@ -1122,16 +1122,16 @@ struct VWStrLocal {
 #endif
 
 extern const char D_00010C90[];
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern const char D_0001102C[];
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern const char D_0001103C[];
 #endif
 extern const float D_00011408;
 extern M2C_UNK D_00011588;
 extern const char D_000116DC[];
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern const char D_000116F8[];
 extern const char D_0001DCCC[];
 #endif
@@ -1142,12 +1142,12 @@ extern const float D_00011994;
 extern const float D_00011998;
 extern const float D_0001199C;
 extern const float D_000119A0;
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern const char D_00011CD0[];
 #endif
 extern const char D_00011CE8[];
 extern const char D_00011CF8[];
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern const char D_00011D08[];
 extern const char D_00011D20[];
 extern const char D_00011D38[];
@@ -1160,7 +1160,7 @@ extern const char D_00011F88[];
 extern const char D_00011F9C[];
 extern const char D_00011FB8[];
 extern const float D_00011FC8;
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern s32 D_00012030;
 #endif
 #if FW_VERSION < 150 && defined(__cplusplus)
@@ -1184,17 +1184,17 @@ extern volatile s32 D_00012C10;
 extern volatile s32 D_00012C14;
 extern SceUtilityNetconfParams *D_00012C18;
 extern s32 D_00012C1C;
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern NetconfPluginIface *D_00012C24;
 #endif
 extern s32 D_00012C28;
 extern s32 D_00012C2C;
 extern s32 D_00012C30;
 extern u8 D_00012C38[0x10];
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern NetconfParams D_00012C48;
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern u32 D_00012CAC;
 extern u8 D_00012CB0[0xD];
 extern u8 D_00012D98[0x80];
@@ -1268,7 +1268,7 @@ extern s32 D_00013180;
 extern s32 D_00013184;
 extern s32 D_00013188;
 extern s32 D_00013194;
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern s32 D_00013198;
 #endif
 extern s32 D_000131A0;
@@ -1287,10 +1287,10 @@ extern paf::View *D_000131C0;
 #endif
 extern NetconfPageStack D_000131C4;
 extern s32 D_000131D4;
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern const char **D_000131D8;
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern s32 D_000131DC;
 #endif
 #ifdef __cplusplus
@@ -1326,12 +1326,12 @@ extern M2C_UNK D_0001437C;
 extern func_ptr D_0001B0D4[];
 extern M2C_UNK D_0001C004;
 extern M2C_UNK D_0001C498;
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern const char D_0001CCC8[];
 #endif
 extern M2C_UNK D_0001CECC;
 extern M2C_UNK D_0001CF8C;
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern const char D_0001CFAC[];
 extern const char D_0001CFC4[];
 extern const char D_0001CFE0[];
@@ -1352,10 +1352,10 @@ extern const char D_0001D288[];
 extern const char D_0001D28C[];
 extern const char D_0001D294[];
 extern const char D_0001D390[];
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern const char D_0001D3A4[];
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern const char D_0001D3BC[];
 #endif
 extern float D_0001D3D4;
@@ -1370,10 +1370,10 @@ extern const s8 D_0001D9C4[];
 extern float D_0001D9C8;
 extern const char D_0001DA48[];
 extern const char D_0001DA68[];
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern const char D_0001DA80[];
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern const char D_0001DA9C[];
 #endif
 extern const char D_0001DAF0[];
@@ -1391,20 +1391,20 @@ extern u8 D_0001DBEC;
 extern s32 D_0001DBF4;
 extern s8 D_0001DC10;
 extern const char D_0001DC6C[];
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern const char D_0001DC80[];
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern const char D_0001DCE0[];
 extern const char D_0001DDE4[];
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern const char D_0001DCF4[];
 extern const char D_0001DD08[];
 extern const char D_0001DD1C[];
 #endif
 extern const char D_0001DD08[];
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern const char D_0001DD30[];
 #endif
 extern const char D_0001DD44[];
@@ -1460,7 +1460,7 @@ extern const char D_0001E488[];
 extern const char D_0001E4AC[];
 extern M2C_UNK D_0001E4C4;
 extern const char D_0001E4E8[];
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern const char D_0001E534[];
 #endif
 extern f32 D_0001E538;
@@ -1481,10 +1481,10 @@ extern const char D_0001F368[];
 extern M2C_UNK D_0001F384;
 extern const char D_0001F42C[];
 extern const char D_0001F438[];
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern const char D_0001F454[];
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 extern const char D_0001F484[];
 #endif
 extern const char D_0001F550[];
@@ -1675,21 +1675,21 @@ s32 PAF_Resource_DOMGetNodeChildByID(s32 res, s32 node, const char *id, s32 *chi
 s32 PAF_Resource_DOMGetNodeChildByPos(s32 res, s32 node, s32 pos, s32 *child);
 s32 PAF_Resource_DOMGetNodeData(s32 node);
 s32 PAF_Resource_ResolveRefString(s32 res, s32 data, s32 lang, u8 *flag, const u16 **text, s32 *len);
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 M2C_UNK D_000110D8();
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 M2C_UNK D_00011B08();
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 M2C_UNK D_00012394();
 #endif
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK InputDevice_PspPad_Unlock(...);
 M2C_UNK Job_Start(M2C_UNK, s32 (*)(void *), void *, M2C_UNK, M2C_UNK, s32);
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 #endif
 M2C_UNK func_00000000(...);
 s32 func_0000015C(void);
@@ -1723,7 +1723,7 @@ s32 func_00000480(void);
 void func_00000490(void);
 void func_000004B4(void);
 s32 func_000004BC(s32 arg0);
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 func_00000540(void);
 #endif
 M2C_UNK func_00000624(s32, M2C_UNK);
@@ -1742,7 +1742,7 @@ s32 func_00000C60(void);
 s32 func_00000C80(void);
 s32 func_00000CE4(s32 arg0);
 s32 func_00000D08(s32 arg0);
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 func_00000D18(void);
 #endif
 void func_00000D34(void);
@@ -1762,7 +1762,7 @@ s32 func_00001088(s32 type, const void *info);
 #else
 M2C_UNK func_00001088(...);
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 func_000010E8(s32 conf, s32 type);
 #endif
 void func_000011F0(s32 arg0, NcVec *arg1, s32 arg2);
@@ -1782,7 +1782,7 @@ M2C_UNK func_000013A8(M2C_UNK, M2C_UNK);
 #endif
 void func_000014D4(s32 arg0, NcVec *arg1, s32 arg2);
 s32 func_0000151C(NcVec *arg0);
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 func_000015CC(const char *s, u8 *info);
 #endif
 s32 func_00001768(s32);
@@ -1816,7 +1816,7 @@ void func_00001D64(void);
 s32 func_00001D6C(void);
 s32 func_00001D78(s32 arg0, s32 *arg1);
 s32 func_00001DB0(void);
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 func_00001DC0(void);
 #endif
 s32 func_00001E44(void);
@@ -2119,7 +2119,7 @@ void func_000067A0(void);
 void func_000067E0_v100(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 void func_00006898(struct Unk_func_00006898_0 *arg0);
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 #ifdef __cplusplus
 void func_000068D0(paf::PhHandler *arg0, s32 arg1, s32 arg2);
 #endif
@@ -2213,7 +2213,7 @@ s32 func_00008A58(void);
 void func_00008A64(s32 a);
 void func_00008AFC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00008B60(void);
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 void func_00008B9C(void);
 #endif
 void func_00008BEC(void);
@@ -2238,7 +2238,7 @@ s32 func_00008E74(s32 a, s32 v);
 void func_00008EA8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 s32 func_00008ECC(s32 a, s32 v);
 s32 func_00008F24(s32 a, s32 v);
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 void func_00008F48(void);
 #endif
 s32 func_00008F7C(s32 a, s32 v);
@@ -2428,7 +2428,7 @@ void func_0000B34C(void);
 #ifdef __cplusplus
 void func_0000B370(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 void func_0000B478(paf::PhHandler *arg0);
 #endif
 #if FW_VERSION < 150 && defined(__cplusplus)
@@ -2529,7 +2529,7 @@ void func_0000CC20(paf::PhWidget *w);
 #endif
 void func_0000CC28(s8 arg0);
 u8 func_0000CC34(void);
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 func_0000CC68(void);
 #endif
 void func_0000CCAC(void);
@@ -2610,7 +2610,7 @@ void func_0000D92C(f32 time);
 void func_0000D9AC(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #endif
 void func_0000D9FC(f32 time);
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 void func_0000DA7C(s32 arg0, s32 arg1, s32 arg2, NcJobArg *arg3);
 #endif
 void func_0000DAD8(s32 arg, f32 time);
@@ -2644,7 +2644,7 @@ s32 func_0000E0BC(s32, s32);
 void func_0000E1E0(s32 arg0);
 void func_0000E1E8(NcVec *arg0);
 void func_0000E1F8(NetconfStrVec *vec);
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 func_0000E274(const char *s, s32 max);
 #endif
 s32 func_0000E2A8_v201(void);
@@ -2772,7 +2772,7 @@ s32 func_000162D4(void *);
 s32 func_00016B70(paf::PhWidget *w, s32 a);
 #endif
 s32 func_00016C30(s32 w, s32 a);
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 func_00016E6C(s32, s32);
 #endif
 s32 func_00016EC0(s32 w, s32 a);
