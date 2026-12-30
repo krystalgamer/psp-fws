@@ -139,3 +139,4 @@ D_0000598C_v151 = 0x0000598C; // rom:0x5A0C
 D_0000602C_v151 = 0x0000602C; // rom:0x60AC
 // shared names (tools/add_version.py) end
 D_00005124 = 0x0000626C;
+modMgrCB = 0x00006510;
