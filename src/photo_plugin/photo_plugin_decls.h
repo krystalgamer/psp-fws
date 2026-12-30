@@ -241,44 +241,12 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV16Class_00024FA8_2 is data (vptr = label - 8 + 8) */
-class Class_00024FA8_2 {
-public:
-    virtual ~Class_00024FA8_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_00024F70_2 is data (vptr = label - 8 + 8) */
-class Class_00024F70_2 : public Class_00024FA8_2 {
-public:
-    virtual ~Class_00024F70_2();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV16Class_00025008_2 is data (vptr = label - 8 + 8) */
 class Class_00025008_2 {
 public:
     virtual ~Class_00025008_2();
     s32 unk04;
     s32 unk08;
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_00024FE0_2 is data (vptr = label - 8 + 8) */
-class Class_00024FE0_2 : public Class_00025008_2 {
-public:
-    virtual ~Class_00024FE0_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_00024EC8_2 is data (vptr = label - 8 + 8) */
-class Class_00024EC8_2 : public Class_00024FE0_2 {
-public:
-    virtual ~Class_00024EC8_2();
 };
 #endif
 
@@ -2907,6 +2875,48 @@ public:
         return ((s32 *) data)[i];
     }
     ~Arr_0000970C();            /* = func_00009658 (C-named) */
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00024FA8_2 is data (vptr = label - 8 + 8) */
+class Class_00024FA8_2 : public Class_00025008_2 {
+public:
+    u8 pad0C[0xC];
+    char *unk18;
+    u8 pad1C[0x14];
+    void Cleanup();
+    virtual ~Class_00024FA8_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00024F70_2 is data (vptr = label - 8 + 8) */
+class Class_00024F70_2 : public Class_00024FA8_2 {
+public:
+    Arr_0000970C items;         /* +0x30 */
+    Arr_0000970C items2;        /* +0x40 */
+    void Cleanup(s32);
+    virtual ~Class_00024F70_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00024FE0_2 is data (vptr = label - 8 + 8) */
+class Class_00024FE0_2 : public Class_00025008_2 {
+public:
+    u8 pad0C[0x30];
+    Arr_0001362C arr;           /* +0x3C */
+    void Cleanup();
+    virtual ~Class_00024FE0_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00024EC8_2 is data (vptr = label - 8 + 8) */
+class Class_00024EC8_2 : public Class_00024FE0_2 {
+public:
+    virtual ~Class_00024EC8_2();
 };
 #endif
 
