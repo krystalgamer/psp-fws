@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cflags: -O2 -ffunction-sections */
+/* cflags: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
@@ -858,9 +858,21 @@ void paf::CriticalSection::Leave() {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" u8 D_00129380[];
+extern "C" s32 func_000C3590(s32 init, s32 prio) {
+    if (prio == 0xFFFF && init == 1) {
+        new (D_00129380) paf::CriticalSection();
+    }
+    if (prio == 0xFFFF && init == 0) {
+        ((paf::CriticalSection *)D_00129380)->~CriticalSection();
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000C3590);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000C360C(void) {
     func_000C3590(1, 0xFFFF);
 }
@@ -910,24 +922,45 @@ INCLUDE_ASM("nonmatchings/paf_1175E0", func_001159B8);
 INCLUDE_ASM("nonmatchings/paf_1175E0", _ZN3paf6ThreadC2EjjPKcj);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_1175E0", scePaf_E05F3CEF);
-#endif
-
 #if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/paf_1175E0", D_0011FABC);
+extern "C" const char D_0011FABC[];
+#define PAF_THREAD_DEFAULT_NAME D_0011FABC
 #endif
 
 #if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/paf_1175E0", D_0011F13C);
+extern "C" const char D_0011F13C[];
+#define PAF_THREAD_DEFAULT_NAME D_0011F13C
 #endif
 
 #if FW_VERSION == 151
 INCLUDE_RODATA("nonmatchings/paf_1175E0", D_0011D2BC);
+extern "C" const char D_0011D2BC[];
+#define PAF_THREAD_DEFAULT_NAME D_0011D2BC
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_1175E0", func_000C36E4);
+struct PafThreadOpt_150 {
+    s32 size;
+    s32 stackMpid;
+};
+
+struct PafThread_150 {
+    virtual void key_anchor();
+    s32 thid;
+    PafThread_150(s32 prio, s32 stackSize, const char *name);
+};
+
+PafThread_150::PafThread_150(s32 prio, s32 stackSize, const char *name) {
+    if (name == 0) {
+        name = PAF_THREAD_DEFAULT_NAME;
+    }
+    PafThreadOpt_150 opt;
+    opt.size = 8;
+    opt.stackMpid = ((s32 *(*)(void))func_000103D4)()[1];
+    this->thid = sceKernelCreateThread(name, (void *)func_0011896C, prio, stackSize, 0, &opt);
+}
 #endif
 
 #if FW_VERSION == 100

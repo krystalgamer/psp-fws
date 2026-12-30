@@ -1,8 +1,8 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
-/* cflags[152]: -O2 -fno-exceptions -fno-rtti -fpermissive */
-/* cflags[151]: -O2 -fno-exceptions -fno-rtti -fpermissive */
-/* cflags[150]: -O2 -fno-exceptions -fno-rtti -fpermissive */
+/* cflags[152]: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
+/* cflags[151]: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
+/* cflags[150]: -O2 -fno-exceptions -fno-rtti -fpermissive -fno-merge-constants */
 /* cflags[100]: -O2 -fno-exceptions -fno-rtti -fpermissive */
 /* cst[100]: unmerged */
 #include "common.h"
@@ -128,7 +128,7 @@ struct Appear_FF070 : public PhAppear_FF070 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 Appear_FF070::Appear_FF070(void *a1) : PhAppear_FF070(a1) {
     f1C = 0;
     f20 = 0;
@@ -850,10 +850,6 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FFD38);
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_0010028C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A72FC);
-#endif
-
 #if FW_VERSION < 200
 extern "C" void sceMpegFreeAvcEsBuf(void *, void *);
 extern "C" void sceMpegUnRegistStream(void *, void *);
@@ -882,8 +878,14 @@ struct Obj_A3AC8 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+#if FW_VERSION >= 150
+extern "C" s32 D_00126A0C;
+#endif
 void Obj_A3AC8::Update() {
+#if FW_VERSION >= 150
+    if (D_00126A0C != 0) D_00126A0C--;
+#endif
     func_0015A5E4((s32) this->unk6C);
     func_00101C14((Unk_func_00101BC4_0 *) this->unk64);
     func_001020E4((Unk_func_00102094_0 *) this->unk68);
@@ -908,8 +910,11 @@ void Obj_A3AC8::Update() {
 struct Mov_100918 { M2C_UNK Method(); };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 M2C_UNK Obj_A3AC8::Method() {
+#if FW_VERSION >= 150
+    if (D_00126A0C != 0) D_00126A0C--;
+#endif
     func_0015A5E4((s32) this->unk6C);
     func_00101C14((Unk_func_00101BC4_0 *) this->unk64);
     func_001020E4((Unk_func_00102094_0 *) this->unk68);
@@ -1207,6 +1212,25 @@ extern "C" float func_00100D54(char *p) {
         u32 a = *(u32 *)(p + 0x8C);
         if (a != 0) {
             u32 d = a - *(u32 *)(p + 0xE0);
+            r = (float)d / 90000.0f;
+        }
+    }
+    return r;
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 200
+struct MovTime_100D54 {
+    u8 pad00[0x8C];
+    u32 f8C;
+    u8 pad90[0xE0 - 0x90];
+    u32 fE0;
+    float GetTime();
+};
+float MovTime_100D54::GetTime() {
+    float r = 0.0f;
+    if (this != 0) {
+        u32 a = this->f8C;
+        if (a != 0) {
+            u32 d = a - this->fE0;
             r = (float)d / 90000.0f;
         }
     }
