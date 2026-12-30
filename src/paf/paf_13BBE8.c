@@ -281,6 +281,18 @@ void func_00141D4C(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 200
+extern "C" {
+void func_000E46C4(s32);
+s32 func_000E4938(u8);
+void func_000E4914(void);
+void func_000F1CD8(void *, u16);
+s32 func_000EAF7C(s32, s32, s32, s32, s32);
+s32 func_000EB298(s16, s32, void *, s32);
+void func_000CE998(void *, s16, s32);
+extern u8 D_0016CC8C[];
+}
+#endif
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E4284);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E43B8);
@@ -291,7 +303,19 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E45F4);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E46C4);
 
+#if FW_VERSION < 200
+extern "C" void func_000E4800(s16 a0) {
+    D_00162460.unk18C8 = 0;
+    D_00162460.unk18BE = D_00162460.unk23C4[1];
+    D_00162460.unk190C = 0;
+    D_00162460.unk190A = 0;
+    func_000E46C4(1);
+    D_00162460.unk18D6 = 8;
+    func_000E2DB8(a0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E4800);
+#endif
 
 #if FW_VERSION < 200
 extern "C" void func_000E485C(s16 i) {
@@ -307,7 +331,18 @@ void func_000E489C(void) {
     func_000E2730();
 }
 
+#if FW_VERSION < 200
+extern "C" s16 func_000E48B8(void) {
+    D_00162460.unk41E4 = func_000E4938(D_00162460.unk41E6);
+    func_000E4914();
+    if (D_00162460.unk41E6 == 1) {
+        func_000ECB64();
+    }
+    return (s16) D_00162460.unk41E4;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E48B8);
+#endif
 
 #if FW_VERSION < 200
 extern "C" void func_000E4914(void) {
@@ -490,9 +525,9 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E9450);
 #endif
 
 void func_000E9498(void) {
-    D_00162460.unk190C = 0;
     D_00162460.unk190A = 0;
     D_00162460.unk18EA = 0;
+    D_00162460.unk190C = 0;
 }
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E94B0);
@@ -593,7 +628,16 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E9A38);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E9A7C);
 
+#if FW_VERSION < 200
+extern "C" void func_000E9AA4(s32 a0, s32 a1) {
+    D_00162460.unkA828 = a1;
+    D_00162460.unkA824 = a0;
+    D_00162460.unkA820 = 0;
+    func_000CEA28(D_0016CC8C, 0x100);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E9AA4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E9AEC);
 
@@ -609,7 +653,16 @@ void func_000E9F04(void) {
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E9F0C);
 
+#if FW_VERSION < 200
+extern "C" s32 func_000EA014(u8 *a0) {
+    if (a0 != 0 && (a0[0x5C] & 0x78) == 8) {
+        func_000F1CD8(D_00162460.unkA950, (u16)((a0[0x5D] << 8) + a0[0x5E]));
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EA014);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EA074);
 
@@ -625,7 +678,17 @@ s32 func_000EA294(s32 arg0, s16 arg1, s32 arg2) {
     return func_000EA39C(arg0, (s32) arg1, (s32) &D_0016917C, arg2) == 1;
 }
 
+#if FW_VERSION < 200
+extern "C" void func_000EA2C4(s32 a0, s16 a1, s32 a2, s16 a3) {
+    D_00162460.unk1118A = a3;
+    D_00162460.unk6D3C = 0;
+    D_00162460.unk6D38 = 0;
+    D_00162460.unk6D3A = 0;
+    func_000EA294(a0, a1, a2);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EA2C4);
+#endif
 
 void func_000EA300(s32 arg0, s16 arg1, s32 arg2) {
     func_000EA294(arg0, arg1, arg2);
@@ -668,7 +731,17 @@ extern "C" s32 func_000EABBC(void) {
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EABBC);
 #endif
 
+#if FW_VERSION < 200
+extern "C" s32 func_000EABC8(s32 a0) {
+    if (D_00162460.unk6D2C == 0 || D_00162460.unk6D20 == 0 || a0 < 0) {
+        return -1;
+    }
+    D_00162460.unk6D34 = 0;
+    return func_000EAF7C(a0, 1, 0, 0, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EABC8);
+#endif
 
 #if FW_VERSION < 200
 extern "C" s32 func_000EAF7C(s32, s32, s32, s32, s32);
@@ -697,7 +770,17 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EB170);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EB194);
 
+#if FW_VERSION < 200
+extern "C" s32 func_000EB250(s16 a0, s32 a1) {
+    s32 ret = -1;
+    if (D_00162460.unk6D20 != 0) {
+        ret = func_000EB298(a0, a1, &D_00162460.unk6D1C, 1);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EB250);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EB298);
 
@@ -739,7 +822,18 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EC5C8);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000ECAEC);
 
+#if FW_VERSION < 200
+extern "C" void func_000ECB08(void) {
+    u8 *p = &D_00162460.unk1852[D_00162460.unk1A94];
+    *p = D_00162460.unk1A98;
+    s16 rem = (D_00162460.unk1A92 - D_00162460.unk1A94) - 1;
+    if (rem > 0) {
+        func_000CE998(p + 1, rem, 0xFF);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000ECB08);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000ECB64);
 
@@ -1449,7 +1543,23 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F251C);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F2550);
 
+#if FW_VERSION < 200
+struct PafImeIoCb {
+    u8 pad0[0x04];
+    s32 fd;
+    u8 pad8[0x0C];
+    s32 (*seek_fn)(s32, s32, s32);
+};
+extern "C" s32 func_000F25E4(struct PafImeIoCb *cb) {
+    s32 ret = 0;
+    if (cb != 0 && cb->fd != -1) {
+        ret = cb->seek_fn(cb->fd, 0, 2);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F25E4);
+#endif
 
 #if FW_VERSION < 200
 extern "C" s32 func_000F2630(void *a, s32 b, s32 len, void *buf) {
