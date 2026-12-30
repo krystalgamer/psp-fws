@@ -12554,9 +12554,30 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004DFFC);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION < 200
+struct Sub150_4E188 {
+    u8 data[0x24];
+    Sub150_4E188(s32 v) { ((void (*)(void *, s32))func_0004D3C4)(this, v); }
+};
+struct Obj150_4E188 {
+    s32 &f0;
+    s32 f4;
+    Sub150_4E188 m08;
+    Sub150_4E188 m2C;
+    Vec_4E188 m50;
+    Obj150_4E188(s32 &a1) : f0(a1), f4(0), m08(0), m2C(1), m50() {}
+};
+extern "C" void func_0004E188(void *a0, void *a1) {
+    new (a0) Obj150_4E188(*(s32 *)a1);
+}
+extern "C" void func_0004E1D8(void *a0, void *a1) {
+    new (a0) Obj150_4E188(*(s32 *)a1);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004E188);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004E1D8);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
