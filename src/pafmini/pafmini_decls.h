@@ -9729,7 +9729,11 @@ void func_000C60B8(void);
 void func_000C61C8(void);
 void func_000C622C(void);
 M2C_UNK func_000C6288(M2C_UNK, s32);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_000C62A8(void);
+#else
 s32 func_000C62A8(void);
+#endif
 #if FW_VERSION != 100
 void func_000C67B8(s32);
 #else
@@ -9756,7 +9760,11 @@ void func_000C7290(s16 arg0);
 s32 func_000C735C(void);
 s32 func_000C7404(void);
 void func_000C7408(s16 arg0);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_000C7448(void);
+#else
 s32 func_000C7448(void);
+#endif
 void func_000C745C(void);
 s32 func_000C7544(s32);
 void func_000C75EC(void);
