@@ -2446,7 +2446,7 @@
     "func_000C2A1C": "s32 func_000C2A1C(void);",
     "func_000C2A24": "s32 func_000C2A24(void);",
     "func_000C2AFC": "#if FW_VERSION <= 152\ns32 func_000C2AFC(void *, void *, const u16 *, __builtin_va_list);\n#endif",
-    "func_000C2B14": "s32 func_000C2B14(s32);",
+    "func_000C2B14": "void func_000C2B14(s32);",
     "func_000C2C1C": "#if (FW_VERSION == 100) && (FW_VERSION == 100)\nvoid func_000C2C1C(struct Q_C3014_S *);\n#endif",
     "func_000C2EA4": "void func_000C2EA4(s16 arg0);",
     "func_000C2EE8": "s32 func_000C2EE8(void);",
