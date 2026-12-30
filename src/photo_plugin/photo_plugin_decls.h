@@ -195,8 +195,10 @@ public:
     virtual void v00();
     virtual void v04();
     virtual void v08();
+#if FW_VERSION < 150
     virtual void v0C();
-    virtual int IsBusy(); /* +0x10 */
+#endif
+    virtual int IsBusy(); /* +0x10 (1.50+: +0x0C) */
 };
 class Class_000245B8 {
 public:
@@ -222,7 +224,19 @@ public:
 /* vtable _ZTV16Class_000245B8_2 is data (vptr = label - 8 + 8) */
 class Class_000245B8_2 {
 public:
+    Class_000245B8_2();
     virtual ~Class_000245B8_2();
+    PhBusyObj *obj;             /* +0x04 */
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    u8 unk1C;
+    u8 unk1D;
+    u8 unk1E;
+    u8 unk1F;
+    char name[0x14];            /* +0x20 */
 };
 #endif
 
@@ -4373,7 +4387,7 @@ void func_000094F8(void);
 void func_00009518(void);
 void func_00009538(struct Unk_func_00009538_0 *arg0);
 void func_00009648(struct Unk_func_00009648_0 *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00009658(Arr_0000970C *a);
 #else
 s32 func_00009658(s32);
