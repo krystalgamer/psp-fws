@@ -2664,33 +2664,21 @@ extern "C" void func_0000C170(paf::PhWidget *w, paf::PhEvent *e) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000B870);
-
-void func_00013C8C(void) {
-    func_0000B870(1, 0xFFFF);
-}
-
-void func_00013D68(void) {
-    func_0000B870(0, 0xFFFF);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-Str_00000B48 &Str_00000B48::Append(const u16 *s, s32 n)
-{
-    u16 *nb = (u16 *) sce_paf_private_malloc2((len + n + 1) << 1);
-    s32 newlen = len + n;
-
-    sce_paf_private_memcpy(nb, buf, len * sizeof(u16));
-    sce_paf_private_memcpy(nb + len, s, n * sizeof(u16));
-    nb[len + n] = 0;
-    if (buf != (char *) &PRX_ZERO) {
-        sce_paf_private_free2(buf);
-    }
-    buf = (char *) nb;
-    len = newlen;
-    return *this;
-}
+/* this TU's globals (.bss 0x16650-0x16804 in 1.50, 0x165E0-0x16794 in 1.51, 0x16620-0x167D4 in 1.52);
+   constructed and destroyed by static initialization (func_0000B870 / func_00013C8C / func_00013D68) */
+paf::SurfaceRCPtr<paf::Surface> D_00016650;
+paf::SurfaceRCPtr<paf::Surface> D_00016654[2];
+s32 D_0001665C;
+s32 D_00016660[3];
+s32 D_0001666C;
+bool D_00016670;
+paf::PhWidget *D_00016674;
+paf::PhWidget *D_00016678;
+u16 D_0001667C[0x40];
+SysconfOskData D_000166FC;
+SceUtilityOskParams D_00016730;
+s32 D_00016770;
+SysconfStrTable D_00016774;
 #endif
 
 #if FW_VERSION == 103
