@@ -487,7 +487,7 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_0001117C);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_00011188);
 #endif
 
-#if FW_VERSION <= 103
+#if FW_VERSION < 201
 static inline Str_00000B48 operator+(const Str_00000B48 &l, const u16 *r)
 {
     Str_00000B48 t = l;
@@ -498,14 +498,37 @@ static inline Str_00000B48 operator+(const Str_00000B48 &l, const Str_00000B48 &
 {
     return Str_00000B48(l).Append((const u16 *) r.buf, r.len);
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_0001110C);
+
+INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_00011128);
+
+INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_00011144);
+
+INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_00011160);
+
+INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_00011188);
+#endif
+
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern const s32 D_00014448[];
+#endif
 void func_00003BD8(paf::PhXmList *list, void *arg, s32 item)
 {
+#if FW_VERSION < 150
     static const u16 newline[] = { '\n', 0 };
+#endif
     Str_00000B48 label = Str_00000B48(VAlloc());
 
     func_0000D89C((s32) arg, item, &label);
+#if FW_VERSION >= 150
+    switch (D_00014448[item]) {
+#else
     switch (D_00013074[item]) {
+#endif
     case 1: {
         s32 v = 0;
         s32 err = func_00000AE8(D_00013060[item], 2, 4, &v);
@@ -517,7 +540,17 @@ void func_00003BD8(paf::PhXmList *list, void *arg, s32 item)
         func_0000DAB0(list, item, &label, &value, 1);
         break;
     }
+#if FW_VERSION >= 150
+    case 0:
+    default:
+        func_0000DAB0(list, item, &label, &Str_00000B48(D_00011188), 0);
+        break;
+#endif
+#if FW_VERSION >= 150
+    case 7: {
+#else
     case 6: {
+#endif
         s32 v = 0;
         s32 err = func_00000AE8(D_00013060[item], 2, 4, &v);
         if (err != 0) {
@@ -539,7 +572,11 @@ void func_00003BD8(paf::PhXmList *list, void *arg, s32 item)
         func_0000DAB0(list, item, &label, &value, 1);
         break;
     }
+#if FW_VERSION >= 150
+    case 8: {
+#else
     case 7: {
+#endif
         s32 v = 0;
         s32 err = func_00000AE8(D_00013060[item], 2, 4, &v);
         if (err != 0) {
@@ -561,7 +598,11 @@ void func_00003BD8(paf::PhXmList *list, void *arg, s32 item)
         func_0000DAB0(list, item, &label, &value, 1);
         break;
     }
+#if FW_VERSION >= 150
+    case 9: {
+#else
     case 8: {
+#endif
         char name[0x31];
         s32 v = 0;
         sce_paf_private_memset(name, 0, sizeof(name));
@@ -575,34 +616,22 @@ void func_00003BD8(paf::PhXmList *list, void *arg, s32 item)
         }
         Str_00000B48 value;
         func_0000D960(list, item, v, &value);
+#if FW_VERSION < 150
         Str_00000B48 a = value.Mid(0, 9);
         Str_00000B48 b = value.Mid(10, -1);
         value = a + newline + b;
+#endif
         func_0000DAB0(list, item, &label, &value, 1);
         break;
     }
+#if FW_VERSION < 150
     case 0:
     default:
         func_0000DAB0(list, item, &label, &Str_00000B48(D_00011188), 0);
         break;
+#endif
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_0001110C);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_00011128);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_00011144);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_00011160);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_00011188);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00003BD8);
 #endif
 
 #if FW_VERSION < 201
