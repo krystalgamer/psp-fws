@@ -1551,7 +1551,15 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031828);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 152
+extern "C" u8 D_0004A714[];
+extern "C" void func_00031E38(u8 arg0) {
+    u32 idx = (arg0 < 2) ? arg0 : 0;
+    sceMpegbase_AC9E717E(0x200, D_0004A714 + idx * 0x16);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031E38);
+#endif
 
 Class_00044830::~Class_00044830() {
 }
@@ -1583,7 +1591,12 @@ void func_00031F9C(PhSRenderWrap *arg0, s32 arg1, s32 arg2) {
     arg0->render.SetStyle((int) (arg1), *(vec4 const *) (arg2));
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031FB8);
+extern "C" s32 func_00031FB8(void **a0, s32 a1, s32 a2, u8 a3) {
+    if (a1 == 0) {
+        return ((s32 (*)(void **, s32, u8))(*(void ***)a0)[3])(a0, a2, a3);
+    }
+    return -1;
+}
 
 s32 func_00031FFC(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg1 != 0) {

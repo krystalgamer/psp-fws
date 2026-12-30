@@ -2395,7 +2395,10 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00022014);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024628);
+extern "C" void func_00024628(u8 *arg0) {
+    s32 idx = *(s32 *)(arg0 + 0xC);
+    func_00025CC4((Mp4DemuxWrap *)(arg0 + idx * 0x5C + 0x24));
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2846,7 +2849,19 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000227C4);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024EB0);
+#if FW_VERSION == 103
+extern "C" s32 func_00027FF4(Mp4PsTag *, u8 *);
+#else
+extern "C" s32 func_00028804(Mp4PsTag *, u8 *);
+#endif
+extern "C" s32 func_00024EB0(u8 *arg0, u8 *arg1) {
+    s32 idx = *(s32 *)(arg0 + 0xC);
+#if FW_VERSION == 103
+    return func_00027FF4((Mp4PsTag *)(arg0 + idx * 0x5C + 0x40), arg1);
+#else
+    return func_00028804((Mp4PsTag *)(arg0 + idx * 0x5C + 0x40), arg1);
+#endif
+}
 #endif
 
 #if FW_VERSION == 100
