@@ -48,28 +48,44 @@ s32 func_0001E5E4(VshDims *info) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/vshmain_d", func_0001E5E4);
-
-INCLUDE_ASM("nonmatchings/vshmain_d", func_00014958);
-
-INCLUDE_ASM("nonmatchings/vshmain_d", func_000149B0);
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/vshmain_d", func_0001E5E4);
-
-INCLUDE_ASM("nonmatchings/vshmain_d", func_00014958);
-
-INCLUDE_ASM("nonmatchings/vshmain_d", func_000149B0);
-#endif
-
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/vshmain_d", func_0001E5E4);
 
 INCLUDE_ASM("nonmatchings/vshmain_d", func_00014958);
 
 INCLUDE_ASM("nonmatchings/vshmain_d", func_000149B0);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/vshmain_d", func_0001E5E4);
+
+extern "C" s32 func_00014958(u32 *info, u32 *out) {
+    if (info == 0) {
+        return -0x425;
+    }
+    u32 clusters = info[0];
+    if (__builtin_expect(clusters < 2, 0)) {
+        clusters = 0;
+    } else {
+        clusters -= 2;
+    }
+    *out = (clusters * (((s32)info[4] * (s32)info[3]) / 128)) >> 3;
+    return 0;
+}
+
+extern "C" s32 func_000149B0(u32 *info, u32 *out) {
+    if (info == 0) {
+        return -0x425;
+    }
+    u32 clusters = info[1];
+    if (__builtin_expect(clusters < 2, 0)) {
+        clusters = 0;
+    } else {
+        clusters -= 2;
+    }
+    *out = (clusters * (((s32)info[4] * (s32)info[3]) / 128)) >> 3;
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103

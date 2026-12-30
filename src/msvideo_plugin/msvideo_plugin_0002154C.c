@@ -205,7 +205,9 @@ extern "C" void func_00021ADC(s32 a0, s32 a1, s32 a2, s32 a3) {
         func_00021F70(a0, a3);
     }
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_00021B08(char *a0) {
     char *p = a0 + 0x44;
     func_000250D4((VideoStateObj *)(p));
@@ -264,7 +266,11 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0002154C", D_00064B10);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_0002194C);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021ADC);
+extern "C" void func_00021ADC(s32 a0, s32 a1, s32 a2, s32 a3) {
+    if (!a2) {
+        func_00021F70(a0, a3);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021B08);
 #endif
@@ -402,6 +408,9 @@ s32 func_00021E2C(MsvQueOwner_18700 *a) {
     a->mutex.Unlock();
     return 0;
 }
+#endif
+
+#if FW_VERSION == 100
 
 // symbol: func_00021E98
 s32 MsvQueOwner_18700::Post_00021E98() {
@@ -562,7 +571,18 @@ s32 func_00021DA8(volatile s32 *a) {
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021DC0);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021E2C);
+s32 func_00021E2C(MsvQueOwner_18700 *a) {
+    a->mutex.Lock();
+    func_00023408(*(void **)((u8 *)a + 0x44));
+    *(s32 *)((u8 *)a + 0x88) = (s32)((u8 *)a + 0x84);
+    *(s32 *)((u8 *)a + 0x68) = 2;
+    *(s32 *)((u8 *)a + 0x70) = -1;
+    *(s32 *)((u8 *)a + 0x84) = 0;
+    *(s32 *)((u8 *)a + 0x80) = 0;
+    *(s32 *)((u8 *)a + 0x64) = 0;
+    a->mutex.Unlock();
+    return 0;
+}
 
 s32 MsvQueOwner_18700::Post_00021E98() {
     CMsg msg;
@@ -622,7 +642,11 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0002154C", D_00064B10);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_0002194C);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021ADC);
+extern "C" void func_00021ADC(s32 a0, s32 a1, s32 a2, s32 a3) {
+    if (!a2) {
+        func_00021F70(a0, a3);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021B08);
 
@@ -664,7 +688,18 @@ s32 func_00021DA8(volatile s32 *a) {
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021DC0);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021E2C);
+s32 func_00021E2C(MsvQueOwner_18700 *a) {
+    ((CMutex *)((u8 *)a + 0x48))->Lock();
+    func_00023408(*(void **)((u8 *)a + 0x44));
+    *(s32 *)((u8 *)a + 0x88) = (s32)((u8 *)a + 0x84);
+    *(s32 *)((u8 *)a + 0x68) = 2;
+    *(s32 *)((u8 *)a + 0x70) = -1;
+    *(s32 *)((u8 *)a + 0x84) = 0;
+    *(s32 *)((u8 *)a + 0x80) = 0;
+    *(s32 *)((u8 *)a + 0x64) = 0;
+    ((CMutex *)((u8 *)a + 0x48))->Unlock();
+    return 0;
+}
 
 s32 MsvQueOwner_18700::Post_00021E98() {
     CMsg msg;

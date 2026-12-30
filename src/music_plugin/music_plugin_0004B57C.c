@@ -303,11 +303,12 @@ Class_00060928::Class_00060928() : unk4(VBR_STATE_UNREAD), unk24(-1), unk28(TAG_
 Class_00060928::Class_00060928(Class_00060948 *arg1, Class_000608F0 *arg2) : unk4(VBR_STATE_UNREAD), unk24(-1), unk28(TAG_STATE_UNREAD), unk2C(0), unk30(arg1), unk34(arg2) {
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004C290);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", _ZN14Class_00060928D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004C328);
+Class_00060928::~Class_00060928() {
+    if (unk2C) {
+        delete[] (s32 *) unk2C;
+    }
+    unk2C = 0;
+}
 
 void *func_0004C37C(void *arg0) {
     return (u8 *) arg0 + 4;
@@ -356,17 +357,40 @@ s32 func_0004CBAC(MusicMainObj *arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004CBB4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004CCBC);
+struct Obj4CBB4;
+extern "C" s32 func_0004CBB4(Obj4CBB4 *o, s32 a1, s32 *outErr);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004CD0C);
+extern "C" s32 func_0004CCBC(MusicTagHdr30 *arg0, s32 arg1) {
+    s32 x;
+    if (arg0->unk30 >= 0) {
+        return (u16) arg0->unk30;
+    }
+    x = -1;
+    if (func_0004CBB4((Obj4CBB4 *)arg0, arg1, &x) == 0) {
+        return 0;
+    }
+    return (u16) arg0->unk30;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004CD5C);
+extern "C" s32 func_0004CD0C(MusicTagHdr30 *arg0, s32 arg1) {
+    s32 x;
+    if (arg0->unk34 >= 0) {
+        return (u16) arg0->unk34;
+    }
+    x = -1;
+    if (func_0004CBB4((Obj4CBB4 *)arg0, arg1, &x) == 0) {
+        return 0;
+    }
+    return (u16) arg0->unk34;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004CD9C);
+Class_00060948::Class_00060948()
+    : f4(0), f4048(-1), f404C(0), unk4050(), f405C(-1), f4060(-1) {}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004CDDC);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004CE58);
+Class_00060948::Class_00060948(const VStr &s)
+    : f4(0), f4048(-1), f404C(-1), unk4050(s), f405C(-1), f4060(-1) {
+    f4 = (void *)(((u32)buf + 0x3F) & ~0x3F);
+}
 
 Class_00060948::~Class_00060948() {
 }

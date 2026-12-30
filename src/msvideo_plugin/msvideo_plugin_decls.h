@@ -1550,6 +1550,7 @@ public:
 #if FW_VERSION >= 103 && FW_VERSION < 201
     s32 pad150;
     Class_000644E8 m154;
+    Class_0004B7F8();
     s32 InitAudio();
 #endif
     virtual ~Class_0004B7F8();
@@ -1876,6 +1877,9 @@ public:
 class Class_00065060_2 : public Class_00064400 {
 public:
     s32 unk3C;
+#if FW_VERSION < 201
+    Class_00065060_2();
+#endif
     virtual ~Class_00065060_2();
 };
 #endif
@@ -7369,7 +7373,7 @@ void func_00014BF8(s32 arg0);
 void func_00014C30(s32 arg0);
 void func_00014C4C(s32 arg0);
 void func_00014C68(s32 arg0);
-void func_00014CA0(s32 arg0);
+void func_00014CA0(s32 arg0, s32 *arg1);
 void func_00014CBC(s32 arg0);
 void func_00014CD8(s32 arg0);
 void func_00014CF4(s32 arg0);
@@ -7435,7 +7439,7 @@ void func_000154E4(s32 arg0);
 void func_00015500(s32 arg0);
 void func_0001551C(s32 arg0);
 void func_00015538(s32 arg0, s32 arg1, s32 arg2);
-void func_00015554(s32 arg0);
+void func_00015554(s32 arg0, s32 *arg1);
 void func_00015570(s32 arg0);
 void func_0001558C(s32 arg0);
 void func_000155A8(s32 arg0);
@@ -7476,7 +7480,7 @@ M2C_UNK func_0001626C(s32);
 s32 func_00016300(s32 arg0);
 s32 func_00016320(s32 arg0);
 s32 func_00016340(struct Unk_func_00016340_0 *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0001636C(s32 a0, u32 a1, s32 a2, s32 a3);
 #else
 M2C_UNK func_0001636C(s32);
@@ -7493,7 +7497,7 @@ void func_00016470(s32 arg0);
 void func_0001648C(s32 arg0);
 M2C_UNK func_000164A8(s32);
 void func_000164D0(s32 *a, s32 b);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00016574(s32 arg0, s32 arg1);
 #else
 M2C_UNK func_00016574(s32);
@@ -7513,7 +7517,7 @@ s32 func_000167BC(void);
 M2C_UNK func_000167C4(s32);
 #endif
 s32 func_00016878(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00016880(struct Q200A4 *ctx_obj, s32 *out);
 #else
 M2C_UNK func_00016880(s32);
@@ -7534,12 +7538,12 @@ void func_00016AE0(s32 *a, s32 b);
 M2C_UNK func_00016AE4(s32);
 M2C_UNK func_00016B7C(s32);
 M2C_UNK func_00016C14(s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00016D1C(s32 a0, void *a1, u32 a2);
 #else
 M2C_UNK func_00016D1C(s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00016D60(s32 a0, void *a1, s32 *a2);
 #else
 M2C_UNK func_00016D60(s32);
@@ -7714,13 +7718,13 @@ s32 func_00018794(void);
 s32 func_000189C8(s32 a);
 void func_000189E4(VideoStateObj *arg0);
 void func_00018A14(VideoStateObj *arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00018CC4(u32 *, s32);
 #else
 M2C_UNK func_00018CC4(...);
 #endif
 void func_00018D38(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00018D54(u16 *, s32);
 #else
 M2C_UNK func_00018D54(...);
@@ -8060,7 +8064,7 @@ s32 func_00021820(s32);
 s32 func_000218A8(s32);
 void func_00021938(s32 arg0);
 void func_00021944(s32 arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00021ADC(s32 a0, s32 a1, s32 a2, s32 a3);
 #else
 s32 func_00021ADC(s32, s32, s32);

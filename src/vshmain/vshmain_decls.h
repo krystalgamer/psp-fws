@@ -2850,7 +2850,7 @@ void func_00009484(s32 *arg0, s32 arg1);
 void func_000074D0(s32 a, s32 b);
 void func_00007CF0(s32 a, s32 b);
 void func_0000F608(struct Unk_D_0003089C *m);
-void func_00011C28(struct Unk_D_0003089C *m);
+s32 func_00011C28(struct Unk_D_0003089C *m);
 void func_00015394(struct Unk_D_0003089C *m);
 #endif
 void func_000094A4(s32 *arg0, s32 arg1);

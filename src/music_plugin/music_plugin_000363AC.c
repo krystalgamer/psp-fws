@@ -99,10 +99,6 @@ s32 Class_0005E798::GetString(s32 which, char *buf, s32 len) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_0003667C);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_000363AC);
 

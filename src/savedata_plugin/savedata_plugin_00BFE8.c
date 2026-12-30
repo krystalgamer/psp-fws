@@ -493,7 +493,12 @@ void func_0000F50C(struct Unk_func_0000F50C_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000F518);
+extern "C" s32 func_0000F518(s32 job) {
+    if (__builtin_expect(job == 0, 0)) {
+        return 1;
+    }
+    return Job_isCanceled(job) != 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000CC00);
 #endif

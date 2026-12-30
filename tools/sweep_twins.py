@@ -137,7 +137,7 @@ def build_donor_index(donor_mods, min_bytes, donor_vers=("100", "150", "152", "1
             except Exception:
                 continue
             for name, (_, b) in funcs.items():
-                if len(b) < min_bytes or name in asms or name in bad:
+                if len(b) < min_bytes or name in asms or name in bad or name.startswith("_Z"):
                     continue
                 key = XP.masked(b)
                 idx[key].append((ver, mod, name, is_cpp))
@@ -199,6 +199,7 @@ def sweep_module(dst_mod, donor_idx, min_bytes=16, batch_size=12, dry_run=False,
         return {"status": "build_failed", "gain": 0}
 
     before_c, _ = SC.count_matched_pre200(dst_mod)
+    before_guards = SC.measure_guards() if not dry_run else None
     total_pairs = 0
 
     for ver in pre200_targets:
@@ -248,7 +249,7 @@ def sweep_module(dst_mod, donor_idx, min_bytes=16, batch_size=12, dry_run=False,
         SC.git_revert_module(dst_mod)
         return {"status": "reverted_regress", "gain": 0}
 
-    ok_g, det_g = SC.check_guards()
+    ok_g, det_g = SC.check_guards(before=before_guards)
     if not ok_g:
         print(f"  {dst_mod}: GUARD FAILED ({'; '.join(d for d in det_g if 'FAIL' in d or 'ERROR' in d)}) — reverting", flush=True)
         SC.git_revert_module(dst_mod)

@@ -11,20 +11,23 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00011C20(MsvCoreState *arg0, s32 arg1) {
     s32 temp_v0;
 
+#if FW_VERSION >= 103
+    temp_v0 = func_0001FFF4((struct O1FFF4 *) ((u8 *)arg0 + 0x44), (s32 *) ((u8 *)arg0 + 0xA18));
+    if (arg1 != 0) {
+        (*(void **)(arg1)) = *(void **)((u8 *)arg0 + 0xA18);
+    }
+#else
     temp_v0 = func_0001FFF4((struct O1FFF4 *) ((u8 *)arg0 + 0x40), (s32 *) &arg0->unk9E0);
     if (arg1 != 0) {
         (*(void **)(arg1)) = (void *) arg0->unk9E0;
     }
+#endif
     return temp_v0;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00011C20);
 #endif
 
 #if FW_VERSION == 100
@@ -124,23 +127,27 @@ s32 func_00011E4C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0001636C(s32 a0, u32 a1, s32 a2, s32 a3) {
     s32 *p = (s32 *)(a1 * 12 + a0);
     s32 r = 1;
     if (a1 < 3) {
         r = 0;
+#if FW_VERSION >= 103
+        p[0x9B8 / 4] = a1;
+        p[0x9B4 / 4] = a2;
+        p[0x9BC / 4] = a3;
+#else
         p[0x980 / 4] = a1;
         p[0x97C / 4] = a2;
         p[0x984 / 4] = a3;
+#endif
     }
     return r;
 }
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_0001636C);
-
 s32 func_00011EA0(MsvCoreState *arg0, s32 arg1) {
     arg0->unk9B0 = arg1;
     func_00020B64((VideoStateObj *)((u8 *)arg0 + 0x44), arg1);
@@ -213,14 +220,17 @@ s32 func_00011F58(O11F58 *o, I11F58 *out) {
     return func_0001FFF4((struct O1FFF4 *)o->x40, (s32 *)out->x24);
 }
 
-s32 func_00016574(s32 arg0, s32 arg1) {
-    if (__builtin_expect(arg1 == 0, 0)) return 1;
-    return func_0001FFF4((struct O1FFF4 *)(arg0 + 0x40), (s32 *)arg1);
-}
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00016574);
+#if FW_VERSION < 201
+extern "C" s32 func_00016574(s32 arg0, s32 arg1) {
+    if (__builtin_expect(arg1 == 0, 0)) return 1;
+#if FW_VERSION >= 103
+    return func_0001FFF4((struct O1FFF4 *)(arg0 + 0x44), (s32 *)arg1);
+#else
+    return func_0001FFF4((struct O1FFF4 *)(arg0 + 0x40), (s32 *)arg1);
+#endif
+}
 #endif
 
 #if FW_VERSION == 152

@@ -1711,7 +1711,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_000610E0 is data (vptr = label - 8 + 8) */
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" VStr *func_0003F9D8(VStr *, const VStr *);
 struct MuStr610E0 {
     MuBuf_00001290 b;
@@ -7483,7 +7483,7 @@ M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, M2C_UNK, s32);
 M2C_UNK sceVshCommonUtil_8584376D(M2C_UNK *, s32);
 void *sce_paf_private_memalign(s32, s32);
 void sce_paf_private_free(void *p);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void sce_paf_private_free2(void *);
 #else
 M2C_UNK sce_paf_private_free2(void *);

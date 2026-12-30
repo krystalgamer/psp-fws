@@ -1992,7 +1992,19 @@ INCLUDE_ASM("nonmatchings/vshmain_c1", func_00009450);
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_00009530);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007554);
+void func_00007554(s32 arg0, VshMainObj *arg1) {
+    if (!(((u32) arg1->unk08 >> 8) & 0x80)) {
+#if FW_VERSION == 152
+        if (*(s32 *)((u8 *)D_0003089C + 0x70) <= 0 && arg1->unk10 >= 0) {
+#else
+        if (D_0003089C->unk6C <= 0 && arg1->unk10 >= 0) {
+#endif
+            if (func_00015A70(D_0003089C) != 0) {
+                func_00007CF0(1, 4);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000961C);
 
@@ -2012,7 +2024,19 @@ void func_00009D4C(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00009DA8);
+extern "C" void func_000110E0(s32, s32);
+extern "C" s32 func_00009DA8(s32 arg0, s32 job) {
+    if (Job_isCanceled(job) == 0) {
+        s32 p = (s32) D_0003089C;
+#if FW_VERSION == 152
+        func_000110E0(p, p + 0xCC);
+#else
+        func_000110E0(p, p + 0xC8);
+#endif
+        Job_isCanceled(job);
+    }
+    return 0;
+}
 
 s32 func_00007BE0(s32 arg0, s32 arg1) {
     if (Job_isCanceled(arg1) == 0 && D_0003089C->flag64 != 0) {
@@ -2106,7 +2130,19 @@ INCLUDE_ASM("nonmatchings/vshmain_c1", func_00009450);
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_00009530);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007554);
+void func_00007554(s32 arg0, VshMainObj *arg1) {
+    if (!(((u32) arg1->unk08 >> 8) & 0x80)) {
+#if FW_VERSION == 152
+        if (*(s32 *)((u8 *)D_0003089C + 0x70) <= 0 && arg1->unk10 >= 0) {
+#else
+        if (D_0003089C->unk6C <= 0 && arg1->unk10 >= 0) {
+#endif
+            if (func_00015A70(D_0003089C) != 0) {
+                func_00007CF0(1, 4);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000961C);
 
@@ -2126,7 +2162,19 @@ void func_00009D4C(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00009DA8);
+extern "C" void func_000110E0(s32, s32);
+extern "C" s32 func_00009DA8(s32 arg0, s32 job) {
+    if (Job_isCanceled(job) == 0) {
+        s32 p = (s32) D_0003089C;
+#if FW_VERSION == 152
+        func_000110E0(p, p + 0xCC);
+#else
+        func_000110E0(p, p + 0xC8);
+#endif
+        Job_isCanceled(job);
+    }
+    return 0;
+}
 
 s32 func_00007BE0(s32 arg0, s32 arg1) {
     if (Job_isCanceled(arg1) == 0 && D_0003089C->flag64 != 0) {

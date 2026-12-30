@@ -2016,7 +2016,7 @@
     "pad48": "    u8 pad48[0x14];",
     "pad5C": "#ifdef __cplusplus\n/* vtable _ZTV14Class_0005CF48 is data (vptr = label - 8 + 8) */\nclass Class_0005CF48 : public Class_0005CF20 {\npublic:\n    u8 pad5C[0x10];\n    MusicNodeList children; /* added by func_0001A66C */",
     "pad6A": "    u16 pad6A;",
-    "sce_paf_private_free2": "#if FW_VERSION == 100\nvoid sce_paf_private_free2(void *);\n#else",
+    "sce_paf_private_free2": "#if FW_VERSION < 201\nvoid sce_paf_private_free2(void *);\n#else",
     "sema148": "    Class_0005E098 sema148;",
     "sema28": "    Class_0005E098 sema28;",
     "str40": "    MuBuf_00001290 str40;",

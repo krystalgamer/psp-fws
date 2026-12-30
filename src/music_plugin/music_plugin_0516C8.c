@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cst[100]: unmerged */
+/* cst[100,103,150,152]: unmerged */
 /* cflags[150]: -O2 */
 /* cflags[152]: -O2 */
 /* cflags[103]: -O2 */
@@ -14,16 +14,10 @@ extern char D_00060CB8[];
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_00060CE8_2::Class_00060CE8_2()
     : f04(0), f08(0), f14(-1), f18(-1), f1C(0), f20(0), f24(0), f28(-1), unk2C(D_00060CB8) {
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_000516C8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_0005172C);
 #endif
 
 #if FW_VERSION == 100
@@ -38,18 +32,29 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0516C8", D_00060C48);
 INCLUDE_RODATA("nonmatchings/music_plugin_0516C8", D_00060CB8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_00060CE8_2::Class_00060CE8_2(s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     : f04(arg1), f08(arg2), f14(-1), f18(-1), f1C(arg3), f20(arg4), f24(0), f28(-1), unk2C(D_00060CB8) {
     f0C = new u8[(arg1 + 0x40) * arg2];
     f10 = new RingEntry51918[arg2];
     if (f0C == NULL || f10 == NULL) {
+#if FW_VERSION < 150
         if (f0C == NULL) {
             delete f0C;
         }
         if (f10 == NULL) {
             delete f10;
         }
+#else
+        if (f0C != NULL) {
+            delete f0C;
+            f0C = NULL;
+        }
+        if (f10 != NULL) {
+            delete f10;
+            f10 = NULL;
+        }
+#endif
         return;
     }
     for (s32 i = 0; i < arg2; i++) {
@@ -65,24 +70,4 @@ Class_00060CE8_2::Class_00060CE8_2(s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     f18 = 0;
     f14 = -1;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_00051790);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0516C8", func_00051918);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/music_plugin_0516C8", D_000656BC);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0516C8", D_00060CE8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0516C8", D_00060D20);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0516C8", D_00060D58);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0516C8", D_00060D70);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0516C8", D_00060D88);
 #endif

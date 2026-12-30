@@ -250,7 +250,7 @@
     "func_00002474": "s32 func_00002474(void);",
     "func_000024EC": "#if FW_VERSION < 201\nvoid func_000024EC(u8 show);\n#endif",
     "func_000025A0": "void func_000025A0(s32 arg0);",
-    "func_0000260C": "#if FW_VERSION == 100\nvoid func_0000260C(void);\n#else\ns32 func_0000260C(void);\n#endif",
+    "func_0000260C": "#if FW_VERSION < 201\nvoid func_0000260C(void);\n#else\ns32 func_0000260C(void);\n#endif",
     "func_00002674": "void func_00002674(void);",
     "func_00002690": "#if FW_VERSION < 201\ns32 func_00002690(void);\n#endif",
     "func_00002A18": "void func_00002A18(void);",

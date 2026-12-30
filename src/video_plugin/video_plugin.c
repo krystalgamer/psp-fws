@@ -92,14 +92,14 @@ s32 module_stop(void) {
 extern "C" void func_0000015C(s32 a0, s32 a1);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000015C(s32 a0, s32 a1) {
     s32 o = (s32)D_00045A3C;
-    if (o != 0) func_00001CD4((VideoStateObj *)((void *)o), a0, a1);
+    if (o != 0) ((void (*)(VideoStateObj *, s32, s32))func_00001CD4)((VideoStateObj *)((void *)o), a0, a1);
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000015C);
 #endif
 
@@ -655,11 +655,15 @@ extern "C" void func_00000854(PageCtl *o) {
 INCLUDE_ASM("nonmatchings/video_plugin", func_00000854);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00000910(VideoStateObj *arg0) {
     s32 temp_v0;
 
+#if FW_VERSION >= 103
+    vsh::Infobar_Close(false);
+#else
     vsh::Infobar_Close();
+#endif
     temp_v0 = arg0->unk14;
     if (temp_v0 != 0) {
         ((paf::PhHandler *) (temp_v0))->paf::PhHandler::KillTimerCB(0x03000007);
@@ -670,7 +674,7 @@ s32 func_00000910(VideoStateObj *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/video_plugin", func_00000910);
 #endif
 
@@ -2441,7 +2445,7 @@ void func_000025A0(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000260C(void) {
     if (D_00045A4C != 0) {
         paf::View *sys = (paf::View *) paf::View::Find((const char *) &D_00040A98);
@@ -2456,7 +2460,7 @@ void func_0000260C(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000260C);
 #endif
 

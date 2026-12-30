@@ -116,7 +116,7 @@
     "func_00001964": "s32 func_00001964(s32, s32);",
     "func_00001A74": "void func_00001A74(void);",
     "func_00001DE4": "void func_00001DE4(s32 arg0, void *arg1);",
-    "func_00001E10": "#if FW_VERSION == 100\nvoid func_00001E10(u8 ok);\n#else\ns32 func_00001E10(s32);\n#endif",
+    "func_00001E10": "#if FW_VERSION < 201\nvoid func_00001E10(u8 ok);\n#else\ns32 func_00001E10(s32);\n#endif",
     "func_00001E88": "void func_00001E88(void);",
     "func_00001E90": "void func_00001E90(s32 arg0, void *arg1);",
     "func_00001ED0": "void func_00001ED0(void *arg0, s32 arg1);",

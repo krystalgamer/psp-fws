@@ -2522,21 +2522,13 @@ Class_0005E528_b2::~Class_0005E528_b2() {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00031F5C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00031FB4);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 Class_0005E538_b2::Class_0005E538_b2(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) : Class_0005E548(arg1, arg2, arg3) {
     this->unk1C = arg4;
     this->unk20 = arg5;
     this->unk4 = 6;
 }
-#endif
 
-#if FW_VERSION < 150
 Class_0005E538_b2::~Class_0005E538_b2() {
 }
 
@@ -2634,26 +2626,58 @@ INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00031E7C);
 Class_0005E528::~Class_0005E528() {
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00031F5C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00031FB4);
+Class_0005E538_b2::Class_0005E538_b2(s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) : Class_0005E548(arg1, arg2, arg3) {
+    this->unk1C = arg4;
+    this->unk20 = arg5;
+    this->unk4 = 6;
+}
 
 Class_0005E538_b2::~Class_0005E538_b2() {
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00032094);
+Class_0005E548::Class_0005E548(s32 arg1, s32 arg2, s32 arg3) {
+    this->unk4 = 2;
+    this->unk14 = 0;
+    this->buf = 0;
+    this->unk10 = 0;
+    this->unk18 = 0;
+    if (__builtin_expect(arg1 != 0, 1)) {
+        this->buf = new char[arg2 + 3];
+        if (this->buf) {
+            sce_paf_private_memset(this->buf, 0, arg2 + 3);
+            sce_paf_private_memcpy(this->buf, (void *)arg1, arg2);
+            this->unk10 = arg2;
+            this->unk18 = arg2 + 3;
+        }
+    }
+    this->unk14 = arg3;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00032158);
+Class_0005E548::Class_0005E548(const Class_0005E548 &o) {
+    this->buf = 0;
+    this->unk4 = 2;
+    this->unk14 = 0;
+    this->unk18 = 0;
+    this->unk10 = 0;
+    if (o.buf != 0) {
+        this->buf = new char[o.unk18];
+        if (this->buf != 0) {
+            sce_paf_private_memcpy(this->buf, o.buf, o.unk18);
+            this->unk10 = o.unk10;
+            this->unk18 = o.unk18;
+        }
+    }
+    this->unk14 = o.unk14;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0003221C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_000322B4);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", _ZN14Class_0005E548D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_000323A4);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_000323FC);
+Class_0005E548::~Class_0005E548() {
+    if (this->buf) {
+        delete[] this->buf;
+        this->buf = 0;
+        this->unk18 = 0;
+        this->unk10 = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0003245C);
 

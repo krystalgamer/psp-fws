@@ -12,7 +12,7 @@ void func_00038E64(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 void func_00038E64(s32 arg0, s32 arg1, s32 arg2) {
-    func_000371C8(arg0 - PAF_BASE_SIZE, arg1, arg2);
+    ((void (*)(s32, s32, s32))func_000371C8)(arg0 - PAF_BASE_SIZE, arg1, arg2);
 }
 #endif
 

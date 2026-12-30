@@ -294,6 +294,7 @@ def sweep_module(mod, dry_run=False, no_commit=False, no_decls=False):
         return {"status": "error", "reason": f"initial build failed: {out_b[-200:]}", "gain": 0}
 
     before_c, before_by_v = SC.count_matched_pre200(mod)
+    before_guards = SC.measure_guards() if not dry_run else None
 
     # Preview / dry-run
     if dry_run:
@@ -335,7 +336,7 @@ def sweep_module(mod, dry_run=False, no_commit=False, no_decls=False):
         SC.git_revert_module(mod)
         return {"status": "reverted_regress", "gain": 0}
 
-    ok_g, det_g = SC.check_guards()
+    ok_g, det_g = SC.check_guards(before=before_guards)
     if not ok_g:
         print(f"  {mod}: GUARD FAILED ({'; '.join(d for d in det_g if 'FAIL' in d or 'ERROR' in d)}) — reverting", flush=True)
         SC.git_revert_module(mod)

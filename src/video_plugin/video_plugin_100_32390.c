@@ -1609,9 +1609,8 @@ s32 func_00034610(s32 arg0) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00036B98);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_000346C4);
+Class_00044DF0_2::Class_00044DF0_2(s32 a1) : Class_00042AE0(a1, (s32)&D_00044D98, 0, 3), unk20(0) {
+}
 #endif
 
 #if FW_VERSION == 103

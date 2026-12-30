@@ -110,7 +110,7 @@ extern "C" {
 #ifdef __cplusplus
 extern "C++" {
 namespace vsh {
-    int Infobar_Close(bool);
+    void Infobar_Close(bool);
     int ShowButtonNavigation_Back(bool);
     int ShowButtonNavigation_Enter(bool);
 }
@@ -4049,7 +4049,7 @@ s32 func_00002474(void);
 void func_000024EC(u8 show);
 #endif
 void func_000025A0(s32 arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000260C(void);
 #else
 s32 func_0000260C(void);
@@ -4577,7 +4577,7 @@ struct Obj1F784;
 s32 func_0001F784(struct Obj1F784 *, u32 *);
 struct Obj1F890;
 s32 func_0001F890(struct Obj1F890 *, u32 *);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0001FA40(void **a0, s32 a1);
 #else
 void func_0001FA40(s32 arg0);
@@ -5612,7 +5612,7 @@ s32 func_00036E1C(s32);
 s32 func_00036EB8(s32);
 void func_00036F5C(s32 arg0);
 void func_00036F68(s32 arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000371C8(s32, s32, s32, struct Args371C8 *a);
 #else
 s32 func_000371C8(s32, s32, s32);
