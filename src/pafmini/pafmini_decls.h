@@ -10056,7 +10056,7 @@ void func_000C80F8(s16 arg0);
 s32 func_000C811C(s32);
 s32 func_000C8440(s32);
 void func_000C84A4(void);
-s32 func_000C9458(s32);
+void func_000C9458(s32);
 void func_000C95A0(void);
 s32 func_000C9854(s32);
 void func_000CA328(s16 arg0, s16 arg1);

@@ -2513,7 +2513,7 @@
     "func_000C811C": "s32 func_000C811C(s32);",
     "func_000C8440": "s32 func_000C8440(s32);",
     "func_000C84A4": "void func_000C84A4(void);",
-    "func_000C9458": "s32 func_000C9458(s32);",
+    "func_000C9458": "void func_000C9458(s32);",
     "func_000C95A0": "void func_000C95A0(void);",
     "func_000C9788": "#if (FW_VERSION == 100) && (FW_VERSION == 100)\ns32 func_000C9788(void);\n#endif",
     "func_000C9854": "s32 func_000C9854(s32);",
