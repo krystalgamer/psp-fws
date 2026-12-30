@@ -95,7 +95,7 @@ void func_000435C8(s32 *p) { void *q = (void *)p[0]; if (q) { for (s32 i = p[1] 
 INCLUDE_ASM("nonmatchings/paf_043468", func_000435C8);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 struct V_000437E4;
 extern "C" void func_000437E4(V_000437E4 *a, int n);
 
@@ -139,7 +139,7 @@ void Vec_43608::Resize(s32 new_size) {
 INCLUDE_ASM("nonmatchings/paf_043468", func_00043608);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 struct V_36F8 { void **d; int n; int cap; };
 struct It_36F8 { void **p; It_36F8(void **q) : p(q) {} It_36F8(const It_36F8 &o) : p(o.p) {}
     int operator-(const It_36F8 &o) const { return p - o.p; }

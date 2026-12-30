@@ -1693,7 +1693,7 @@ struct RInsIt_228C {
 extern "C" void func_00002808(V_21F8 *a, int n);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" void func_0000228C(RInsVec_228C *a, const RInsIt_228C &pos, RInsIt_228C first, RInsIt_228C last) {
     s32 idx;
     if (a->size == 0) {
@@ -5295,7 +5295,7 @@ struct View_A614 {
 } while (0)
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000AA2C(const paf::View *self_v, s32 node) {
     const paf::View *self = self_v;
     if (PAF_Resource_DOMGetNodeType((Unk_scePaf_D6CD39AF_0 *)node) != 0x401) {
@@ -5317,7 +5317,12 @@ extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000AA2C(const paf::View *self_v
     if (self->f1E0 != 0) {
         func_0003FBFC((void *)self->resource, node, &buf, &size);
     } else if (self->res54 != 0) {
+#if FW_VERSION >= 151
+        extern void func_00034608(void *, void *, s32, void *, void **, u32 *);
+        func_00034608((void *)self->resource, (void *)self->res54, node, &tag[0], &buf, &size);
+#else
         func_00034F6C((void *)self->resource, (void *)self->res54, node, &tag[0], &buf, &size);
+#endif
     } else {
         void *handle;
         func_00041A04((s32 *)self->resource, node, (s32)&handle, (s32)&tag[1], (s32)&buf, (s32)&size);
@@ -5377,9 +5382,7 @@ extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000AA2C(const paf::View *self_v
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf", func_0000AA2C);
-#endif
+
 
 #if FW_VERSION < 200
 extern char D_0016ED0C[];

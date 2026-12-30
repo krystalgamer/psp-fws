@@ -428,7 +428,7 @@ extern const char D_00199B14[];
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 int paf::PhWidget::ReorderChildren(const paf::PhWidget *child, const paf::PhWidget *before, int flags) {
     if (child == before) {
         return 1;
