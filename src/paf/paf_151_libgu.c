@@ -611,8 +611,6 @@ void func_00119F0C(void)
 
 INCLUDE_RODATA("nonmatchings/paf_151_libgu", D_001A29C8);
 
-INCLUDE_RODATA("nonmatchings/paf_151_libgu", D_001A2A08);
-
 extern const GuDitherInit D_001A29C8;
 extern const float D_00122B48;
 
@@ -678,7 +676,16 @@ void func_00105508(int mode)
 	D_0016B418 = mode;
 }
 
-INCLUDE_ASM("nonmatchings/paf_151_libgu", func_00107368);
+void func_00107368(int behavior, int signal)
+{
+	send_commandi(14, (signal & 0xffff) | ((behavior & 0xff) << 16));
+	send_commandi(12, 0);
+	if (behavior == 3) {
+		send_commandi(15, 0);
+		send_commandi(12, 0);
+	}
+	send_commandi_stall(0, 0);
+}
 
 extern int D_00158FD8[];
 void func_001055C0(int mode)
@@ -712,11 +719,17 @@ int func_00105758(void)
 	return (int)D_0016B408->current - (int)D_0016B408->start;
 }
 
-INCLUDE_ASM("nonmatchings/paf_151_libgu", func_0011A588);
-
-INCLUDE_ASM("nonmatchings/paf_151_libgu", func_001057B8);
-
-INCLUDE_ASM("nonmatchings/paf_151_libgu", func_001057D0);
+int func_0011A588(int mode, int what)
+{
+	switch (mode) {
+	case 0: return sceGeDrawSync(what);
+	case 3: return sceGeListSync(D_0016B3B8[0], what);
+	case 4: return sceGeListSync(D_0016B3B8[1], what);
+	case 1:
+	case 2: break;
+	}
+	return 0;
+}
 
 void func_001057DC(unsigned int signal)
 {
