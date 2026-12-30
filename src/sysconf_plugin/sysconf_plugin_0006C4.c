@@ -552,14 +552,74 @@ void func_0000283C(void)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00001710);
-
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00001994);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION < 150
+extern "C" const char D_00010B04[];
+extern "C" void func_00001774(s32 result, paf::PhWidget *w, s32 arg2, s32 cancelled)
+#else
+extern "C" const char D_00011B54[];
+extern "C" void func_00001710(s32 result, paf::PhWidget *w, s32 arg2, s32 cancelled)
+#endif
+{
+    D_00014F50 = 0;
+    if (result != 0) {
+    } else if (cancelled == 0) {
+        s32 mode = 4;
+        sceKernelPowerTick(result);
+        vsh::ShowButtonNavigation_Enter(false);
+        vsh::ShowButtonNavigation_Back(false);
+        D_00014F3C->HideFade(500.0f, true, 0);
+        D_00014F40->HideFade(500.0f, true, 0);
+        w->KillTimerCB(4);
+        w->KillTimerCB(7);
+        w->KillTimerCB(5);
+        vsh::Infobar_Close(false);
+        sceUsbDeactivate();
+#if FW_VERSION < 150
+        sceUsbstorBootUnregisterNotify(D_00015004);
+        sceUsbStop(D_0001A690, 0, 0);
+        sceKernelDeleteEventFlag(D_00015004);
+        sceUsbStop(D_00010AE4, 0, 0);
+#else
+        sceUsbstorBootUnregisterNotify(D_00014F44);
+        sceUsbStop(D_0001A690, 0, 0);
+        sceKernelDeleteEventFlag(D_00014F44);
+        sceUsbStop(D_00011B34, 0, 0);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00001774);
+        paf::Module mod(D_00010A0C, 0, 0);
+        SysconfPluginIface *iface = (SysconfPluginIface *) mod.GetInterface(1);
+        paf::View::InitParam param;
+
+#if FW_VERSION < 150
+        param.name.Assign(D_00010B04);
+#else
+        param.name.Assign(D_00011B54);
+#endif
+        param.module.Assign(D_0001A6A0);
+#if FW_VERSION >= 103
+        param.unk18 = iface->unk0;
+        param.unk1C = iface->unk4;
+        param.unk24 = iface->unkC;
+#else
+        param.iface = *iface;
+#endif
+        param.rco.Assign(D_0001A6BC);
+        param.map[Str_0000077C(D_0001A6E4, VAlloc())] = VMapValue(VMapValue::Int, mode);
+        param.unk34 = 0x30;
+        param.unk4C = 0xC;
+#if FW_VERSION < 150
+        paf::View::Load(param, (void (*)(paf::View *)) func_00000BEC);
+#else
+        paf::View::Load(param, (void (*)(paf::View *)) func_00000B64);
+#endif
+    }
+    D_00014F54--;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00001994);
 #endif
 
 #if FW_VERSION == 100

@@ -1597,9 +1597,7 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C5BC);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C5DC);
 
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_00011CAC);
-#elif FW_VERSION == 103
+#if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_00012610);
 #endif
 #endif
@@ -2019,7 +2017,10 @@ void func_0000AC10(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 102
+#if FW_VERSION == 102
+extern "C" void func_0000A3F8(paf::PhWidget *, paf::PhTimer *, s32, void *);
+#endif
 void func_0000ACD8(paf::PhWidget *w) {
     w->SetCallBack(0x10001, func_0000A748, 0);
     switch (D_0001F5D4) {
@@ -2035,7 +2036,9 @@ void func_0000ACD8(paf::PhWidget *w) {
             func_0000D430(w->unk1D0, 0x80108324, (void (*)(s32, s32))func_0000C994, 0);
             break;
         }
+#if FW_VERSION == 100
         w->SetCallBack(0x80004, func_0000A92C, 0);
+#endif
         s32 r = func_0000CBBC();
         if (r > 0) {
             vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale)-1));
@@ -2106,7 +2109,11 @@ void func_0000ACD8(paf::PhWidget *w) {
         D_0001524C = WIDGET_CAST_LIKELY(paf::PhText, (paf::PhWidget *)D_0001F31C.view->FindWidget(D_0001C56C));
         D_0001524C->SetVisible(1, 0.0f);
         w->SetCallBack(0x10001, func_0000A750, 0);
+#if FW_VERSION == 102
+        w->SetCallBack(0x10002, func_0000A92C, 0);
+#else
         w->SetCallBack(0x10002, func_0000F450, 0);
+#endif
         D_00015238[0] = InputDevice_PspPad_SetModifierKey(0x1E, 0);
         D_00015238[1] = InputDevice_PspPad_SetModifierKey(0x1F, 1);
         D_00015238[2] = InputDevice_PspPad_SetModifierKey(0x1D, 2);
@@ -2133,18 +2140,34 @@ void func_0000ACD8(paf::PhWidget *w) {
         w->SetInterval(8, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *))func_0000C970, 0);
         break;
     case 6:
+#if FW_VERSION == 100
         D_00015224 = WIDGET_CAST_LIKELY(paf::PhPlane, (paf::PhWidget *)D_0001F31C.view->FindWidget(D_0001C5DC));
         D_00015224->SetVisible(1, 0.0f);
         func_0000E0F8(0.0f);
         vsh::BusyIcon_Inc();
         Job_Start(0, (s32 (*)())func_0000A548, w, -1, -1, (void (*)())func_0000A658);
         D_00015234++;
+#else
+        {
+            InputDevice_PspPad_Lock();
+            D_00015224 = WIDGET_CAST_LIKELY(paf::PhPlane, (paf::PhWidget *)D_0001F31C.view->FindWidget(D_0001C5DC));
+            func_0000E0F8(0.0f);
+            paf::View *view = D_0001F31C.view;
+            for (s32 i = 0; i < 2; i++) {
+                char buf[0x40];
+                func_0000A360(buf, sizeof(buf), i);
+                D_00015228[i] = view->GetTexture(buf);
+            }
+            D_00015220 = 0;
+            w->SetTimeout(2, 400.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *))func_0000A3F8, 0);
+        }
+#endif
         break;
     }
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000ACD8);
 #endif
 
