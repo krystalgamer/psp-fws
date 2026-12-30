@@ -637,7 +637,29 @@ void func_00008418(paf::PhWidget *w)
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_00008418);
+void func_00008418(paf::PhWidget *w)
+{
+    Str_00000B48 text = Str_00000B48(VAlloc());
+
+    func_00008338(&text);
+    w->vfuncB0(&text, 0xC9);
+    func_000080C8(&D_00015348);
+    text = SysconfFormatString((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgshare_version", -1), (const u16 *) D_00015348.g0.s1.str.buf, 0, 0, 0, 0, 0, 0, 0, 0);
+    w->vfuncB0(&text, 0x100C9);
+
+    char name[0x81];
+    u16 wname[0x81];
+
+    sce_paf_private_memset(name, 0, sizeof(name));
+    sceVshCommonUtil_29278272(name);
+    sceCccUTF8toUTF16(wname, sizeof(wname), name);
+    text = wname;
+    if (text.len == 0) {
+        w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1)), 0x200C9);
+    } else {
+        w->vfuncB0(&text, 0x200C9);
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -722,7 +744,66 @@ void func_0000C49C(paf::PhWidget *w)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000C49C);
+extern "C" s32 scePowerGetBatteryChargingStatus(void);
+void func_0000C49C(paf::PhWidget *w)
+{
+    Str_00000B48 text = Str_00000B48(VAlloc());
+    s32 exist = scePowerIsBatteryExist();
+    s32 online = scePowerIsPowerOnline();
+    s32 status = scePowerGetBatteryChargingStatus();
+
+    if (exist > 0) {
+        func_0000C280(&text);
+        w->vfuncB0(&text, 0xC9);
+#if FW_VERSION == 102
+        func_0000C354(&text);
+        w->vfuncB0(&text, 0x100C9);
+#endif
+        if (online != 0) {
+#if FW_VERSION >= 103
+            w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1)), 0x100C9);
+#endif
+            text = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_console_battery_ac", -1);
+            w->vfuncB0(&text, 0x200C9);
+            switch (status) {
+            case 0:
+                text = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_console_battery_chg_cmpltd", -1);
+                break;
+            case 1:
+                text = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_console_battery_chg", -1);
+                break;
+            case 2:
+                text = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1);
+                break;
+            default:
+                text = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1);
+                break;
+            }
+            w->vfuncB0(&text, 0x300C9);
+        } else {
+#if FW_VERSION >= 103
+            func_0000C354(&text);
+            w->vfuncB0(&text, 0x100C9);
+#endif
+            w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_console_battery_battery", -1)), 0x200C9);
+            w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_console_battery_dischg", -1)), 0x300C9);
+        }
+    } else if (exist == 0) {
+        w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1)), 0xC9);
+        w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1)), 0x100C9);
+        w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_console_battery_ac", -1)), 0x200C9);
+        w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1)), 0x300C9);
+    } else {
+        w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1)), 0xC9);
+        w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1)), 0x100C9);
+        w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1)), 0x300C9);
+        if (online != 0) {
+            w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_console_battery_ac", -1)), 0x200C9);
+        } else {
+            w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1)), 0x200C9);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1098,7 +1179,32 @@ out:
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_00009108);
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_00009168);
+extern "C" s32 func_00009108(void);
+extern "C" s32 sceVshCommonUtil_9DF53F2F(void);
+extern "C" s32 func_00009168(void)
+{
+    vsh::PowerLock lock(0);
+    s32 i = 0;
+    s32 r = func_0000CB08();
+    if (r != 0) {
+        return r;
+    }
+    do {
+        sceKernelDelayThread(100000);
+        if (((s32 (**)(void))D_0001F31C.unk10)[0x5C / 4]() == 2) {
+            r = sceVshCommonUtil_9DF53F2F();
+            if (r != 0) {
+                return r;
+            }
+            r = func_00009108();
+            if (r == 0) {
+                return 0;
+            }
+            return r;
+        }
+    } while (i++ < 31);
+    return (s32) 0x80108324;
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -1733,7 +1839,22 @@ s32 func_0000A360(char *buf, s32 size, s32 n)
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000A6A8);
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000A898);
+extern "C" s32 D_00015C60;
+extern "C" void func_0000A3F8(paf::PhWidget *, paf::PhTimer *, s32, void *);
+extern "C" void func_0000A898(s32 result, paf::PhWidget *w, s32 arg2, s32 cancelled)
+{
+    if (result == 0) {
+        if (cancelled != 0) {
+            D_00015C60 = 0;
+            D_00015C6C = 0;
+        } else {
+            D_00015C60 = -1;
+        }
+    }
+    w->SetTimeout(2, 400.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_0000A3F8, 0);
+    vsh::BusyIcon_Dec();
+    InputDevice_PspPad_Unlock();
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1911,7 +2032,7 @@ void func_0000A92C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION == 102 || FW_VERSION == 103
 void func_0000A92C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     switch ((u8) e->unk8) {
@@ -1932,8 +2053,6 @@ void func_0000A92C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         break;
     }
 }
-#elif FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000A92C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -2261,7 +2380,7 @@ extern "C" void func_0000C170(paf::PhWidget *w, paf::PhEvent *e) {
 }
 #endif
 
-#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000B870);
 
 void func_00013C8C(void) {
@@ -2303,12 +2422,16 @@ void func_00013D68(void) {
 }
 #endif
 
+#if FW_VERSION == 100 || FW_VERSION == 102
+/* this TU's globals (.bss 0x15228-0x153D8 in 1.00, 0x152E8-0x15490 in 1.02, in definition order);
+   the surface pointers and the string table are constructed and destroyed by its static initialization
+   (func_0000B870, called by _GLOBAL__I/_D func_00013C8C/func_00013D68 from .ctors/.dtors) */
 #if FW_VERSION == 100
-/* this TU's globals (.bss 0x15228-0x153D8, in definition order); the surface pointers and the string table are
-   constructed and destroyed by its static initialization (func_0000B870, called by _GLOBAL__I/_D
-   func_00013C8C/func_00013D68 from .ctors/.dtors) */
 paf::SurfaceRCPtr<paf::Surface> D_00015228[3];
 s32 D_00015234;
+#else
+paf::SurfaceRCPtr<paf::Surface> D_00015228[2];
+#endif
 s32 D_00015238[3];
 s32 D_00015244;
 bool D_00015248;

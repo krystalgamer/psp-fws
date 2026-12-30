@@ -6101,7 +6101,7 @@ const char *func_00023864(void);
 s32 func_00023870(s32);
 s32 func_00023A1C(s32 arg0);
 s32 func_00023A24(s32 arg0);
-void func_00023BFC(s32 arg0);
+s32 func_00023BFC(s32 arg0);
 s32 func_00023C28(s32 arg0);
 void func_00023F80(void *arg0);
 void func_00023FA4(void *arg0, void *arg1);

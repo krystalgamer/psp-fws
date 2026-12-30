@@ -134,24 +134,6 @@ s32 func_000476D8(s32 arg0, s32 arg1) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004771C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047784);
-
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000477E0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047858);
-
-void func_000478CC(s32 arg0, s32 arg1, s32 arg2) {
-    func_00047A00((struct Oma47C28 *)arg0, 0, (struct FrameOut47A00 *)arg1, (s32 *)arg2);
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000478F0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047928);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_0005FCC0);
-
-/* read an ID3v2 "syncsafe" integer: four bytes of seven bits each */
 #endif
 
 #if FW_VERSION < 201
@@ -201,9 +183,6 @@ extern "C" s32 func_00047784(void *arg0, s32 status);
 /* decoder status -> error code.
  * The last case pair repeats the default: the compare tree needs a two-value case above 0x10FF whose code is
  * the same as the default's, so the values 0x1100/0x1101 are a guess. */
-#endif
-
-#if FW_VERSION == 100
 s32 func_00047784(void *arg0, s32 status) {
     switch ((u32)status) {
     case 0x1000:
@@ -222,7 +201,27 @@ s32 func_00047784(void *arg0, s32 status) {
         return 0x8300;
     }
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000477E0);
+
+INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047858);
+
+void func_000478CC(s32 arg0, s32 arg1, s32 arg2) {
+    func_00047A00((struct Oma47C28 *)arg0, 0, (struct FrameOut47A00 *)arg1, (s32 *)arg2);
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000478F0);
+
+INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047928);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_0005FCC0);
+
+/* read an ID3v2 "syncsafe" integer: four bytes of seven bits each */
+#endif
+
+#if FW_VERSION == 100
 /* 8-byte header (offset-to-top, RTTI) of the vtable at D_0005FCC0 */
 extern const u32 D_0005FCB8[2] = { 0, 0 };
 

@@ -576,7 +576,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00007B10);
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00007B28);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 /* fill unk490[] (which of the six character sets are selectable) from the allowed-input mask; 0 allows all of them */
 void func_000064E0(OskEdit *edit) {
     for (s32 i = 0; i < 6; i++) {
@@ -618,10 +618,6 @@ void func_000064E0(OskEdit *edit) {
         edit->unk490[5] = 1;
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000064E0);
 #endif
 
 #if FW_VERSION < 201
@@ -1305,7 +1301,12 @@ INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000CAB0);
 INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000CAC4);
 
 INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_00012390);
+#endif
 
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern "C" s32 func_000091B8(OskEdit *, VWStr *);
+#endif
 void func_0000A064(OskEdit *o, VWStr *text)
 {
     s32 len;
@@ -1322,6 +1323,11 @@ void func_0000A064(OskEdit *o, VWStr *text)
     if (o->text418 == 0 || o->text410 == 0) {
         return;
     }
+#if FW_VERSION >= 150
+    o->unk478 = func_000091B8(o, text);
+#elif FW_VERSION >= 102
+    o->unk478 = func_00008668((s32) o, (s32) text);
+#endif
     func_000085E0((OskInputBox *)(o));
     func_0000B0EC(o, 1, 0, text);
     o->text418->SetCurrentPos(o->text418->GetTextLength());
@@ -1332,13 +1338,11 @@ void func_0000A064(OskEdit *o, VWStr *text)
     o->unk470 = 0;
     o->unk468 = 0;
     o->unk454 = 0;
+#if FW_VERSION == 100
     o->unk474 = 0;
+#endif
     func_00008408(o, 0);
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000A064);
 #endif
 
 #if FW_VERSION == 100
@@ -1489,7 +1493,13 @@ extern "C" s32 func_00008990(void *ctx, void *fp) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 152
+#if FW_VERSION < 201
+#if FW_VERSION == 150
+extern "C" OskModeDef D_0001092C[];
+#define OSK_MODE_7C94 D_0001092C
+#else
+#define OSK_MODE_7C94 D_0000E408
+#endif
 s32 func_00007C94(OskEdit *o, const void *src)
 {
     s32 pos;
@@ -1530,7 +1540,7 @@ s32 func_00007C94(OskEdit *o, const void *src)
     if (o->unk454 == 1 && (u32) (o->unk470 + text.len - o->unk468) >= 0x1F) {
         return 0;
     }
-    s32 n = func_00008658(o, o->unk47C == 0 || D_0000E408[o->unk438].unk10 == 0, pos, len, &text);
+    s32 n = func_00008658(o, o->unk47C == 0 || OSK_MODE_7C94[o->unk438].unk10 == 0, pos, len, &text);
     o->unk470 += n - len;
     o->unk468 = n;
     o->unk460 = o->unk464 + n;
@@ -1542,11 +1552,7 @@ s32 func_00007C94(OskEdit *o, const void *src)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00007C94);
-#endif
-
-#if FW_VERSION == 100 || FW_VERSION == 152
+#if FW_VERSION < 201
 s32 func_00007E9C(OskEdit *o, const void *src)
 {
     s32 ret = 1;
@@ -1569,7 +1575,7 @@ s32 func_00007E9C(OskEdit *o, const void *src)
     u16 buf[0x10];
     scePaf_D6CDB3BB(src, buf, 0x10);
     VWStr text(buf);
-    s32 n = func_00008658(o, o->unk47C == 0 || D_0000E408[o->unk438].unk10 == 0, o->unk464, o->unk468, &text);
+    s32 n = func_00008658(o, o->unk47C == 0 || OSK_MODE_7C94[o->unk438].unk10 == 0, o->unk464, o->unk468, &text);
     s32 len = o->unk468;
     o->unk470 += n - len;
     if (o->unk46C + o->unk470 < o->unk460) {
@@ -1585,10 +1591,6 @@ s32 func_00007E9C(OskEdit *o, const void *src)
     func_00008408(o, o->unk454);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00007E9C);
 #endif
 
 #if FW_VERSION == 100
@@ -2046,7 +2048,14 @@ void OskSub::UpdateCandidates() {
     }
     func_000089A4(this);
 }
+#endif
 
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern "C" s32 func_000091F4(OskEdit *, s32);
+#elif FW_VERSION >= 102
+extern "C" s32 func_000086A4(OskEdit *, s32);
+#endif
 s32 func_00008D44(OskEdit *o) {
     if (o->unk468 > 0) {
         o->text418->EraseText(o->unk464, o->unk468);
@@ -2069,6 +2078,15 @@ s32 func_00008D44(OskEdit *o) {
     if (o->unk460 <= 0) {
         return 0;
     }
+#if FW_VERSION >= 150
+    if (func_000091F4(o, o->unk460 - 1) != 0) {
+        o->unk478--;
+    }
+#elif FW_VERSION >= 102
+    if (func_000086A4(o, o->unk460 - 1) != 0) {
+        o->unk478--;
+    }
+#endif
     o->text418->EraseText(o->unk460 - 1, 1);
     if (o->unk460 <= o->unk46C + o->unk470) {
         if (o->unk460 > o->unk46C) {
@@ -2086,11 +2104,7 @@ s32 func_00008D44(OskEdit *o) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008D44);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 static inline bool osk_can_delete(OskEdit *o) {
     return o->unk460 < (s32)o->text418->GetTextLength();
 }
@@ -2114,6 +2128,15 @@ s32 func_00008E68(OskEdit *o) {
     if (!osk_can_delete(o)) {
         return 0;
     }
+#if FW_VERSION >= 150
+    if (func_000091F4(o, o->unk460) != 0) {
+        o->unk478--;
+    }
+#elif FW_VERSION >= 102
+    if (func_000086A4(o, o->unk460) != 0) {
+        o->unk478--;
+    }
+#endif
     o->text418->EraseText(o->unk460, 1);
     if (o->unk460 < o->unk46C + o->unk470) {
         if (o->unk460 >= o->unk46C && o->unk460 < o->unk46C + o->unk470) {
@@ -2125,10 +2148,6 @@ s32 func_00008E68(OskEdit *o) {
     func_00008408(o, o->unk454);
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008E68);
 #endif
 
 #if FW_VERSION < 201

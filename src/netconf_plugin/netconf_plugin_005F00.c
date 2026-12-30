@@ -1487,7 +1487,7 @@ void func_0000D240(NcWidget *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_0000D240(NcWidget *arg0) {
     D_00013DC0 = 1;
     ((paf::PhHandler *) ((s32) arg0))->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000065E0), (void*) (0));
@@ -1495,10 +1495,6 @@ void func_0000D240(NcWidget *arg0) {
     func_00005C24(3);
     func_00002C90(5);
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000D240);
 #endif
 
 #if FW_VERSION < 150

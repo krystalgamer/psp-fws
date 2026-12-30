@@ -87,9 +87,13 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_008810", func_00008914);
 INCLUDE_RODATA("nonmatchings/netconf_plugin_008810", D_0001E43C);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
 void func_000089C0(void) {
+#if FW_VERSION == 103
+    NetconfReq13108 *r = &D_0001402C;
+#else
     NetconfReq13108 *r = &D_00013108;
+#endif
 
     switch (r->unk04) {
     case 2:
@@ -106,7 +110,7 @@ void func_000089C0(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/netconf_plugin_008810", func_000089C0);
 #endif
 

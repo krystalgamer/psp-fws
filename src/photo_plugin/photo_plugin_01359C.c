@@ -768,7 +768,15 @@ extern "C" void func_000214B8(struct Self214B8 *obj) {
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_000214B8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION == 103
+extern "C" s32 D_000268D4;
+#elif FW_VERSION == 150
+extern "C" s32 D_000256E4;
+#elif FW_VERSION == 152
+extern "C" s32 D_00025634;
+extern "C" s32 D_00025638;
+#endif
 extern "C" void func_00021A70(void *s) {
     u8 buf[0x110];
     s32 h;
@@ -804,13 +812,20 @@ extern "C" void func_00021A70(void *s) {
         D_00031AE8 = 9000.0f;
         break;
     }
+#if FW_VERSION == 100
     D_000248B4 = v1;
     D_000256E8 = v2;
-}
+#elif FW_VERSION == 103
+    D_000268D4 = v1;
+    D_000256E8 = v2;
+#elif FW_VERSION == 150
+    D_000256E4 = v1;
+    D_000256E8 = v2;
+#else
+    D_00025634 = v1;
+    D_00025638 = v2;
 #endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00021A70);
+}
 #endif
 
 #if FW_VERSION < 201

@@ -1272,6 +1272,8 @@ extern s32 D_00013194;
 extern s32 D_00013198;
 #endif
 extern s32 D_000131A0;
+extern s32 D_00013ED8;
+extern s32 D_00014420;
 #if FW_VERSION < 150
 /* a countdown polled by a timer callback (volatile: every access is reloaded) */
 extern volatile s32 D_000131A4;
@@ -1306,16 +1308,20 @@ extern u8 D_00013DB4;
 extern s32 D_00013DB8;
 extern u8 D_00013DC0;
 extern NetconfDoneCb D_00013DCC;
-extern M2C_UNK D_0001402C;
+extern NetconfReq13108 D_0001402C;
 extern s32 D_00014290;
 extern M2C_UNK D_0001429C;
-extern s32 D_000142AC;
+#ifdef __cplusplus
+extern NetconfJob D_000142AC;
+#endif
 extern s32 D_000142EC;
 extern s32 D_000142F0;
 extern u8 D_000142F4;
 extern s32 D_00014330;
 extern M2C_UNK D_0001433C;
-extern s32 D_0001434C;
+#ifdef __cplusplus
+extern NetconfJob D_0001434C;
+#endif
 extern M2C_UNK D_0001437C;
 extern func_ptr D_0001B0D4[];
 extern M2C_UNK D_0001C004;
@@ -1978,7 +1984,7 @@ void func_00004754(void);
 s32 func_00004760(s32 arg0);
 s32 func_00004794(void);
 s32 func_000047A0(s32 arg0, s32 arg1, s32 arg2);
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_000047B8(void);
 #endif
 s32 func_00004834(s32 arg0, s32 arg1);
@@ -2805,6 +2811,9 @@ void func_00017DEC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 s32 func_00017E40(void *arg0);
 s32 func_00017E98(s32);
 void func_00017EDC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+void func_0000D52C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+void func_0000D838_v150(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+void func_0000D7A4(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #ifdef __cplusplus
 void func_00017F68(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif

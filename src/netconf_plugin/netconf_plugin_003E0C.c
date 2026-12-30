@@ -11,7 +11,7 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o);
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00003E0C(NetconfPage *page)
 {
     /* a function-local copy: the original does not share this literal with the other users in the file */
@@ -28,11 +28,7 @@ void func_00003E0C(NetconfPage *page)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_00003E0C);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void func_0000691C(s32 job, NetconfJobResult *res, s32 arg, s32 err)
 {
     vsh::BusyIcon_Dec();
@@ -47,7 +43,7 @@ void func_0000691C(s32 job, NetconfJobResult *res, s32 arg, s32 err)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_0000691C);
 #endif
 
@@ -296,11 +292,6 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_0001102C);
 INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_0001103C);
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_0001D1F8);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_0001D1FC);
-#endif
 
 #if FW_VERSION < 103
 void func_00004168(paf::PhWidget *w, paf::PhEvent *e, void *arg)

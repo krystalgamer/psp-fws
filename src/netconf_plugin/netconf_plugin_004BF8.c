@@ -70,7 +70,7 @@ void func_00004BF8(VWStr *out, s32 err)
 INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_00004BF8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00008268(NetconfPage *page)
 {
     /* a function-local copy: the original does not share this literal with the other users in the file */
@@ -79,16 +79,20 @@ void func_00008268(NetconfPage *page)
     if (func_00001D54() == 0) {
         func_00000490();
         vsh::BusyIcon_Inc();
+#if FW_VERSION == 150
+        D_0001434C.root = page->root;
+        func_000193A8(&D_0001434C, func_000082EC);
+#elif FW_VERSION == 152
+        D_000142AC.root = page->root;
+        func_000193A8(&D_000142AC, func_000082EC);
+#else
         D_000130D8.root = page->root;
         func_000193A8(&D_000130D8, func_000082EC);
+#endif
     } else {
         func_00008860("msgnetconf_error_set_connecting", 0x80110405, 0, 0);
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_00008268);
 #endif
 
 #if FW_VERSION == 100

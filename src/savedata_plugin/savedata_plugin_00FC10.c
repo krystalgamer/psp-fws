@@ -1002,19 +1002,19 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000EAD0);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000F778);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern "C" s32 func_00010C74(Obj10C74 *arg0, Param10C74 *arg1, s32 arg2) {
     if (arg1->unk10 != 2) return 0;
     arg0->unk38->v6C((arg2 << 16) | 0x30, true);
     WgtFD8C *w = arg0->unk38;
+#if FW_VERSION < 150
     const u16 *t = (const u16 *)scePaf_BB3CBD19(arg0->unk1C->v24(), (s32)D_00021184, -1);
+#else
+    const u16 *t = (const u16 *)scePaf_BB3CBD19(arg0->unk1C->v24(), (s32)"msgshare_corrupted_data", -1);
+#endif
     w->vB0(WStr20C4(t), (arg2 << 16) | 4);
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_00010C74);
 #endif
 
 #if FW_VERSION < 150

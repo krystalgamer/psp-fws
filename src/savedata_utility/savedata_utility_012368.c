@@ -784,15 +784,15 @@ s32 func_00013970(const char *pDirName, const char *pFileName) {
 INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013970);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00013A48(s32 arg0) {
     char path[0xE0];
 
+#if FW_VERSION == 100
     sce_paf_private_sprintf(path, "%s/%s/%s", D_00025458, arg0, D_000254A4);
+#else
+    sce_paf_private_sprintf(path, (const char *) &D_0001FEF0, D_00025458, arg0, "PARAM.SFO");
+#endif
     return func_000189DC(path) == 1;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013A48);
 #endif

@@ -1812,13 +1812,6 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_00024F60);
 INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_00024F74);
 #endif
 
-#if FW_VERSION < 150
-void func_0000BE34(s32 arg0, paf::PhWidget *arg1) {
-    arg1->KillTimerCB(0x6F);
-    arg1->SetTimeout(0x6F, 300.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000BEC0, (void *) arg0);
-}
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007B24);
 
@@ -1835,7 +1828,14 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000BBB0);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007638);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION < 201
+void func_0000BE34(s32 arg0, paf::PhWidget *arg1) {
+    arg1->KillTimerCB(0x6F);
+    arg1->SetTimeout(0x6F, 300.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000BEC0, (void *) arg0);
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000BE34);
 #endif
 
@@ -1845,7 +1845,7 @@ void func_0000BE8C(void *d, void *a) {
     }
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000BEC0(paf::PhWidget *a, s32 b, s32 c, SuListPage *d) {
     SuPageCtx *x;
     if (d == 0) {
@@ -1865,7 +1865,7 @@ void func_0000BEC0(paf::PhWidget *a, s32 b, s32 c, SuListPage *d) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 250
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000BEC0);
 #endif
 
@@ -1961,9 +1961,11 @@ struct SuC0F8Obj {
 };
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000BEC0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000075A0);
 #endif
 

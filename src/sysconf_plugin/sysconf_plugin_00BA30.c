@@ -1257,7 +1257,18 @@ void func_0000F560(s32 *arg0, s32 arg1) {
     func_0000F5F8((s32) arg0);
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000F580);
+template <>
+paf::SurfaceRCPtr<paf::SurfaceBase> &paf::SurfaceRCPtr<paf::SurfaceBase>::operator=(paf::SurfaceBase *src)
+{
+    if (ptr != src) {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+        ptr = src;
+        func_0000F5F8((s32) this);
+    }
+    return *this;
+}
 
 void func_0000F5F8(void **arg0) {
     ScRefCount *temp_a0;
@@ -1276,7 +1287,18 @@ void func_0000EE10(s32 *arg0, s32 arg1) {
     func_0000EEA8((s32) arg0);
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000EE30);
+template <>
+paf::SurfaceRCPtr<paf::SurfaceBase> &paf::SurfaceRCPtr<paf::SurfaceBase>::operator=(paf::SurfaceBase *src)
+{
+    if (ptr != src) {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+        ptr = src;
+        func_0000EEA8((s32) this);
+    }
+    return *this;
+}
 
 void func_0000EEA8(void **arg0) {
     ScRefCount *temp_a0;

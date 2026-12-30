@@ -242,7 +242,7 @@ void func_00005A9C(void)
 }
 #endif
 
-#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_00003274(void) {
     if (((s32) vsh::Infobar_IsOpened()) == 0) {
 
@@ -275,10 +275,6 @@ void func_00003060(void) {
     func_00002C90(0);
     func_00005C24(0);
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/netconf_plugin_002BD0", func_00003274);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
