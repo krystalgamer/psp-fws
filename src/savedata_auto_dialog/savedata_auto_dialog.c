@@ -3770,11 +3770,9 @@ Class_0001FA18::~Class_0001FA18() {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN16Class_0001FA18_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN16Class_0001FA18_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN16Class_0001FA18_2D0Ev);
+Class_0001FA18_2::~Class_0001FA18_2() {
+    Clear();
+}
 #endif
 
 #if FW_VERSION == 100

@@ -119,7 +119,7 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_0001FBD0);
 INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_000252B8);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D2Ev);
 #endif
 
@@ -138,7 +138,13 @@ public:
 };
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 102 && FW_VERSION < 201
+Class_0001FC80::~Class_0001FC80() {
+    Clear();
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D1Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D0Ev);
