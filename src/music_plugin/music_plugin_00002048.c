@@ -2149,15 +2149,11 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C140);
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C15C);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" void func_00004408(paf::PhWidget *arg0) {
     arg0->SetVisible(1, 0.0f);
     D_00061E40 = arg0->vIsInherit(paf::PhPlane::WidgetType()) ? arg0 : 0;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004408);
 #endif
 
 #if FW_VERSION < 201
@@ -5143,7 +5139,7 @@ extern "C" void func_0000A9BC(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A9BC);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" void func_0000AA40(paf::PhWidget *arg0) {
     paf::PhWidget *w;
     if ((paf::PhWidget *) D_00061E0C != NULL) {
@@ -5190,9 +5186,6 @@ extern "C" void func_0000AA40(paf::PhWidget *arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000AA40);
-#endif
 
 #if FW_VERSION == 100
 extern "C" void func_0000AC70(paf::PhWidget *arg0) {

@@ -5,7 +5,7 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_00042204(MusicMainObj *arg0) {
     s32 r = 0;
     if (arg0->unk14 >= 0 && func_0002DC50((MusicMainObj *)((u8 *)arg0 + 0xC)) != 0) {
@@ -19,9 +19,6 @@ extern "C" s32 func_00042204(MusicMainObj *arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_00042204);
-#endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 func_00042288(s32 arg0, s32 *arg1) {
@@ -300,7 +297,7 @@ extern "C" s32 func_000429A8(s32 a0, s32 a1, s32 a2, s32 a3, s32 dir, s32 cb1, s
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_00042B60(void) {
     if (D_000630D0 == 0) {
         return 0x961D;
@@ -343,9 +340,6 @@ extern "C" s32 func_00042B60(void) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_00042B60);
-#endif
 
 #if FW_VERSION < 201
 extern "C" u32 func_0005349C(s32, s32);
