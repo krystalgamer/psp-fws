@@ -2438,9 +2438,115 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F2738);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F27E4);
 
+#if FW_VERSION < 200
+struct CacheF28DC {
+    u32 key;
+    u32 count;
+    u32 lo;
+    u32 hi;
+    u32 buf[0x50];
+};
+struct ObjF28DC {
+    u8 pad00[0x1CBC];
+    struct CacheF28DC cache;
+};
+extern "C" u32 *func_000F28DC(struct ObjF28DC *a0, u32 a1, u32 a2) {
+    struct CacheF28DC *c = &a0->cache;
+    u32 lo = (u32)-1;
+    u32 hi = 0;
+    u32 count;
+    if (a1 == c->key) {
+        lo = c->lo;
+        hi = c->hi;
+        count = c->count;
+    } else {
+        u16 tmp[8];
+        if (func_000F2690((u8 *)a0, a1, tmp) == 0) {
+            return 0;
+        }
+        count = tmp[1];
+    }
+    if ((a2 < lo) | (a2 > hi)) {
+        if (a2 >= count) {
+            return 0;
+        }
+        u32 n = count - a2;
+        if (n > 0x50) {
+            n = 0x50;
+        }
+        u32 bytes = n * 4;
+        if (func_000F2550((int)a0, (int)(a1 + a2 * 4 + 4), (int)bytes, (int)c->buf) != bytes) {
+            return 0;
+        }
+        lo = a2;
+        hi = a2 + n - 1;
+    }
+    c->key = a1;
+    c->hi = hi;
+    c->count = count;
+    c->lo = lo;
+    return &c->buf[a2 - lo];
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F28DC);
+#endif
 
+#if FW_VERSION < 200
+struct ElemF29F4 {
+    u32 a;
+    u32 b;
+};
+struct CacheF29F4 {
+    u32 key;
+    u32 count;
+    u32 lo;
+    u32 hi;
+    struct ElemF29F4 buf[0x28];
+};
+struct ObjF29F4 {
+    u8 pad00[0x1E0C];
+    struct CacheF29F4 cache;
+};
+extern "C" struct ElemF29F4 *func_000F29F4(struct ObjF29F4 *a0, u32 a1, u32 a2) {
+    struct CacheF29F4 *c = &a0->cache;
+    u32 lo = (u32)-1;
+    u32 hi = 0;
+    u32 count;
+    if (a1 == c->key) {
+        lo = c->lo;
+        hi = c->hi;
+        count = c->count;
+    } else {
+        u32 *hdr = (u32 *)func_000F26B0((u8 *)a0, a1);
+        if (hdr == 0) {
+            return 0;
+        }
+        count = hdr[0];
+    }
+    if ((a2 < lo) | (a2 > hi)) {
+        if (a2 >= count) {
+            return 0;
+        }
+        u32 n = count - a2;
+        if (n > 0x28) {
+            n = 0x28;
+        }
+        u32 bytes = n * 8;
+        if (func_000F2550((int)a0, (int)(a1 + a2 * 8 + 4), (int)bytes, (int)c->buf) != bytes) {
+            return 0;
+        }
+        lo = a2;
+        hi = a2 + n - 1;
+    }
+    c->key = a1;
+    c->hi = hi;
+    c->count = count;
+    c->lo = lo;
+    return &c->buf[a2 - lo];
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F29F4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F2B08);
 
@@ -2645,7 +2751,61 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F34F0);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F38AC);
 
+#if FW_VERSION < 200
+struct ItemF39A8 {
+    u8 pad00;
+    u8 chars[3];
+    u8 f4;
+    u8 f5;
+    u8 pad06[2];
+    u8 extra[1];
+};
+extern "C" s32 func_000F39A8(struct ItemF39A8 **a0, u32 a1, u8 *a2) {
+    u8 zero[2];
+    *(u16 *)zero = 0;
+    u32 out = 0;
+    for (u32 i = 0; i < a1; i++) {
+        struct ItemF39A8 *it = a0[i];
+        if (it == 0) {
+            break;
+        }
+        if (it->f5 == zero[1] && it->f4 == zero[0]) {
+            break;
+        }
+        u32 j;
+        for (j = 0; j < 3; j++) {
+            u8 c = it->chars[j];
+            if (c == 0) {
+                break;
+            }
+            if (a2 != 0) {
+                a2[out] = c;
+            }
+            out++;
+        }
+        if (j < 3) {
+            continue;
+        }
+        u8 *ex = it->extra;
+        if (ex == 0) {
+            return -1;
+        }
+        u32 len = ex[0] & 0xF;
+        if (len != 0) {
+            if (a2 != 0) {
+                func_000F3084(a2 + out, ex + 1, len);
+            }
+            out += len;
+        }
+    }
+    if (a2 != 0) {
+        a2[out] = 0;
+    }
+    return out;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F39A8);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 250
