@@ -521,14 +521,20 @@ extern "C" float func_0010A5A4(float);
 extern const float D_00199E4C;
 #endif
 
+#if FW_VERSION < 200
 #if FW_VERSION == 100
+#define DB628_LOGF func_0010A5A4
+#else
+extern "C" float sce_paf_private_logf(float);
+#define DB628_LOGF sce_paf_private_logf
+#endif
 void Cam_DB628::UpdateProj() {
     float h = this->f334;
     float f = (h * 0.5f) / this->f338;
     this->f33C = f;
     this->mat3D0 = func_0011AF04(f, this->f330 / h, this->f340, this->f344);
-    float a = -func_0010A5A4((this->f330 * 128.0f) / ((this->f33C * 128.0f) + (this->f33C * 128.0f)));
-    float b = func_0010A5A4(2.0f);
+    float a = -DB628_LOGF((this->f330 * 128.0f) / ((this->f33C * 128.0f) + (this->f33C * 128.0f)));
+    float b = DB628_LOGF(2.0f);
     this->i348 = (s32)((a / b) * D_00199E4C);
 }
 #else
@@ -1739,9 +1745,56 @@ s32 func_0008469C(struct PafMenuListObj *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Spin_DDEDC : public paf::PhSpin {
+    u8 pad330[0x14];
+    s32 sel344;
+};
+struct Clock_DDEDC {
+    u8 pad0[0x330];
+    s32 f330;
+    s32 focusIdx334;
+    s32 order338[7];
+    u8 pad354[4];
+    s32 mode358;
+    u8 pad35C[0x84];
+    Spin_DDEDC *a3E0[6];
+    Spin_DDEDC *w3F8;
+    s32 MoveFocus(s32 dir);
+};
+s32 Clock_DDEDC::MoveFocus(s32 dir) {
+    if (this->f330 == 0) {
+        return -1;
+    }
+    if (dir > 0) {
+        if (this->focusIdx334 < 6) {
+            if (this->focusIdx334 == 5 && this->mode358 == 1) {
+                return 5;
+            }
+            s32 next = ++this->focusIdx334;
+            if (next == 6) {
+                this->w3F8->SetFocus(0, false);
+            } else {
+                this->a3E0[this->order338[next]]->SetFocus(0, false);
+            }
+        }
+    } else {
+        if (this->focusIdx334 > 0) {
+            s32 prev = --this->focusIdx334;
+            this->a3E0[this->order338[prev]]->SetFocus(0, false);
+        }
+    }
+    if (this->order338[this->focusIdx334] == 2) {
+        s32 maxD = func_000DD220(this, ((s32 *)this->a3E0[0])[0x344 / 4], ((s32 *)this->a3E0[1])[0x344 / 4]);
+        this->a3E0[2]->SetMaxSelected(maxD);
+    }
+    return this->focusIdx334;
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDEDC);
+#endif
 
+#if FW_VERSION >= 150
 #if FW_VERSION >= 150 && FW_VERSION < 200
 struct W_DDFC8_150 {
     void **vt;
