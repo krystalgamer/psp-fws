@@ -1796,7 +1796,39 @@ void func_0000A250(paf::PhMenuList *list, s32 key, s32 value)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000A250);
+extern "C" const long D_00014554[];
+extern "C" void vsh_A0CBE1FE(s32 lang);
+
+void func_0000A250(paf::PhMenuList *list, s32 key, s32 value)
+{
+    s32 v = value;
+    if (D_0001F5D4 == 1) {
+        if ((u32) value < 9) {
+            v = D_00014554[value];
+        } else {
+            func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+        }
+    }
+    s32 err = func_00000A60(key, 2, 4, &v);
+    if (err != 0) {
+        func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+    }
+    if (D_0001F5D4 == 1) {
+        v = value;
+        if ((u32) v < 9) {
+            vshImposeSetParam(0x80, D_00014554[v]);
+            vsh_A0CBE1FE(D_00014554[v]);
+            paf::Framework::Instance()->unk90 = D_00014554[v];
+            D_0001F31C.callbacks->unk8(D_00014554[v]);
+            D_0001F31C.unk10->unk80(D_00014554[v]);
+        }
+        D_0001F5C0->Redraw(D_0001F5C0->GetFocus());
+        vsh::OptionMenu::UpdateItems();
+        func_00017A18(&D_0001F31C);
+    } else {
+        func_00017A18(&D_0001F31C);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000A9D4);
 
@@ -2110,7 +2142,26 @@ void func_0000A748(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000AFB8);
+extern "C" void func_0000AFB8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if ((e->unk8 & 0xFF) == 3 && ((e->unk8 >> 8) & 7) == 7) {
+        D_00015244++;
+    }
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        if ((e->unk8 & 0xFF) >= 5) if ((e->unk8 & 0xFF) >= 7) if ((e->unk8 & 0xFF) == 7) {
+            if (D_00015248) {
+                Str_00000B48Local s1;
+                Str_00000B48 s2;
+                func_00008508(&s1.str);
+                g_sysconfWidget16678->vfuncB0(&s1.str, 0);
+                s2 = SysconfFormatString(D_0001C228, D_00015354[0].text, D_00015354[1].text, D_00015354[2].text, D_00015354[3].text, 0, 0, 0, 0, 0);
+                D_0001524C->vfuncB0(&s2, 0);
+                g_sysconfWidget16678->ShowFade(200.0f, true, 0);
+                D_0001524C->ShowFade(200.0f, true, 0);
+            }
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 150
@@ -2456,7 +2507,6 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000ACD8);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 D_00014520;
-extern "C" s32 D_00014554[];
 
 extern "C" void func_0000BD98(paf::PhWidget *w)
 {
