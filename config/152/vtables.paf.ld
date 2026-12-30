@@ -1193,3 +1193,7 @@ func_0008FEC4 = _ZN12PhList_8FEC49HideItemsEii;
 func_000900EC = _ZN12PhList_900EC16CalcMaxTextWidthEv;
 func_00090268 = _ZN12PhList_9026818UpdateContainerPosEv;
 func_000E8898 = _ZN12PhList_E88986UpdateEv;
+
+func_0004B090 = _ZN9Dec_4B0906MethodEPiS0_S0_iiS0_;
+func_0003BB20 = _ZN9Obj_3BB205ScaleEPiP9Img_3BB20S0_iiS0_;
+func_0003BA5C = _ZN9Obj_3BA5C11ScaleFilterEiiiii;
