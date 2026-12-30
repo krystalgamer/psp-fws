@@ -1822,7 +1822,7 @@
     "func_000DD424": "#if FW_VERSION >= 150 && FW_VERSION < 200\nvoid func_000DD424(void);\n#else\ns32 func_000DD424(void);\n#endif",
     "func_000DD4B0": "s32 func_000DD4B0(void);",
     "func_000DD4E8": "s32 func_000DD4E8(void);",
-    "func_000DD6E4": "s32 func_000DD6E4(void);",
+    "func_000DD6E4": "void func_000DD6E4(void);",
     "func_000DD7D4": "void func_000DD7D4(s32);",
     "func_000DD9C8": "void func_000DD9C8(struct Unk_func_000DD9C8_0 *arg0);",
     "func_000DDAF0": "void func_000DDAF0(s32 arg0);",

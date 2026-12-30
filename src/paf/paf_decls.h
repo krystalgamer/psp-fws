@@ -11349,7 +11349,7 @@ s32 func_000DD424(void);
 #endif
 s32 func_000DD4B0(void);
 s32 func_000DD4E8(void);
-s32 func_000DD6E4(void);
+void func_000DD6E4(void);
 void func_000DD7D4(s32);
 void func_000DD9C8(struct Unk_func_000DD9C8_0 *arg0);
 void func_000DDAF0(s32 arg0);

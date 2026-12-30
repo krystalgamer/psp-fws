@@ -505,7 +505,7 @@ extern u16 D_001A0B08[];
 extern u16 D_001A0B10[];
 extern u16 D_001A0DE0[];
 extern u8 D_0016B46C[];
-void func_000D16FC(u8 *);
+s32 func_000D16FC(u8 *);
 s32 func_000D914C(s16);
 void func_000DDEC4(void);
 void func_000DC9C8(s32);
@@ -2391,7 +2391,35 @@ INCLUDE_ASM("nonmatchings/paf_124B74", func_000D5C44);
 
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D5CC4);
 
+#if FW_VERSION < 200
+extern "C" s16 func_000D5E5C(void);
+extern "C" s32 func_000D5DAC(void) {
+    s32 saved = -1;
+    s32 r;
+    D_00162460.unk40F4 = D_00162460.unk10EC + D_00162460.unk24DA;
+    D_00162460.unk40F2 = D_00162460.unk40F4;
+    for (;;) {
+        if (D_00162460.unk40F4 + 1 >= D_00162460.unk24DE) {
+            r = -1;
+            break;
+        }
+        r = func_000D5E5C();
+        if (r != 0) {
+            if (r != 0xB) {
+                break;
+            }
+            saved = 0xB;
+        }
+        D_00162460.unk40F4++;
+    }
+    if (r <= 0 && saved != -1) {
+        r = saved;
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D5DAC);
+#endif
 
 #if FW_VERSION < 200
 extern "C" u8 D_0019DB70[][6];

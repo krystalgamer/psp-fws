@@ -1714,7 +1714,58 @@ void func_001454D0(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 200
+struct SubEE1BC {
+    u8 pad00[0x88];
+    u8 unk88;
+    u8 pad89[3];
+    u8 unk8C[0x98];
+    u8 pad124[2];
+    u16 unk126;
+    u16 unk128;
+    u16 unk12A;
+    void *unk12C;
+    u8 unk130[4];
+};
+struct ObjEE1BC {
+    u32 unk00;
+    u8 *unk04;
+    u32 unk08;
+    struct RingBuf_F0738 *unk0C;
+    u32 unk10;
+    SubEE1BC *unk14;
+};
+struct RingHdr_F05A0;
+extern "C" s32 func_000EE484(SubEE1BC *, u8 *);
+extern "C" u8 *func_000F0738(RingHdr_F05A0 *);
+extern "C" u16 *func_000EE1BC(ObjEE1BC *a0) {
+    SubEE1BC *sub = a0->unk14;
+    u8 *p = a0->unk04;
+    if (sub == NULL) {
+        return NULL;
+    }
+    if (func_000F0320((struct PafImeDictObj *)a0) == 0) {
+        return NULL;
+    }
+    sub->unk12C = sub->unk130;
+    func_000EE484(sub, p + 0x3A78);
+    u32 i;
+    for (i = 0; i < sub->unk126; i++) {
+        if (func_000F0738((RingHdr_F05A0 *)a0) == NULL) {
+            break;
+        }
+    }
+    if (func_000F11D8(a0->unk0C, NULL) == NULL) {
+        func_000F05FC(a0, 0, 0, 0, 0, 0, 0);
+    }
+    sub->unk88 = 0;
+    sub->unk126 = 0;
+    func_000F314C(sub->unk8C, 0, 0x98);
+    return &sub->unk128;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EE1BC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EE2B0);
 
@@ -2749,7 +2800,57 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F33DC);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F34F0);
 
+#if FW_VERSION < 200
+struct ItemF38AC {
+    u32 unk00;
+    u8 hdr[3];
+    u8 pad07[0x35];
+    u8 *tail;
+};
+struct ObjF38AC {
+    ItemF38AC items[2];
+    u8 unk80;
+    u8 count;
+};
+extern "C" s32 func_000F38AC(ObjF38AC *a0, u8 *dst) {
+    u32 len = 0;
+    u32 i;
+    for (i = 0; i < a0->count; i++) {
+        ItemF38AC *it = &a0->items[i];
+        u32 j;
+        for (j = 0; j < 3; j++) {
+            u8 c = it->hdr[j];
+            if (c == 0) {
+                break;
+            }
+            if (dst != NULL) {
+                dst[len] = c;
+            }
+            len++;
+        }
+        if (j < 3) {
+            continue;
+        }
+        u8 *t = it->tail;
+        if (t == NULL) {
+            return -1;
+        }
+        u32 tlen = t[0] & 0xF;
+        if (tlen != 0) {
+            if (dst != NULL) {
+                func_000F3084(dst + len, t + 1, tlen);
+            }
+            len += tlen;
+        }
+    }
+    if (dst != NULL) {
+        dst[len] = 0;
+    }
+    return len;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F38AC);
+#endif
 
 #if FW_VERSION < 200
 struct ItemF39A8 {
