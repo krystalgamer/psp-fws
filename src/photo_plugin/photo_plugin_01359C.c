@@ -107,11 +107,12 @@ s32 func_000136B0(void) {
 }
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00022260(s32, s32, M2C_UNK);
 extern "C" void func_000225C8(PhArrOwner *);
 #endif
+
+#if FW_VERSION < 201
 void func_00020EB8(s32 arg0, void *arg1) {
     M2C_UNK var_s4;
     s32 temp_s0;
@@ -780,15 +781,20 @@ extern "C" void func_000214B8(struct Self214B8 *obj) {
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_000214B8);
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION == 103
 extern "C" s32 D_000268D4;
-#elif FW_VERSION == 150
+#endif
+
+#if FW_VERSION == 150
 extern "C" s32 D_000256E4;
-#elif FW_VERSION == 152
+#endif
+
+#if FW_VERSION == 152
 extern "C" s32 D_00025634;
 extern "C" s32 D_00025638;
 #endif
+
+#if FW_VERSION < 201
 extern "C" void func_00021A70(void *s) {
     u8 buf[0x110];
     s32 h;
@@ -838,9 +844,7 @@ extern "C" void func_00021A70(void *s) {
     D_00025638 = v2;
 #endif
 }
-#endif
 
-#if FW_VERSION < 201
 extern const char D_00030D94[];
 extern const char D_00030DBC[];
 
@@ -889,9 +893,7 @@ public:
     s32 unk14;
     PhSlideView1(paf::PhWidget *w_, s32 idx_) : unk4(0), unk8(0), w(w_), idx(idx_), unk14(0) {}
 };
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_00021B78(struct Self21B78 *obj, s32 idx) {
     if (obj->w20 == 0) return;
 
@@ -917,9 +919,7 @@ extern "C" void func_00021B78(struct Self21B78 *obj, s32 idx) {
     }
     view->v0(it);
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00021E58(PhListModel *m, s32 arg1) {
     s32 e;
     PhotoTask *t;
@@ -936,9 +936,7 @@ void func_00021E58(PhListModel *m, s32 arg1) {
     delete t;
     func_0001A2C0((void *) e, 0);
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00021EC4(PhListOwner *obj) {
     if (obj->list != NULL) {
         obj->list->ScrollUp(500.0f, NULL);
@@ -1075,14 +1073,11 @@ void func_000225C8(PhArrOwner *o) {
     o->arr.Clear();
     func_00009658(&o->arr);
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_000225C8);
-#endif
-
-#if FW_VERSION == 100
 // symbol: func_00013350
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_00013350(PhArrOwner *o) {
     o->unk0 = 0;
     o->unk4 = 0;
@@ -1348,9 +1343,7 @@ void func_00022E30(s32 a) {
         w->SetTimeout(0, D_00031AE8, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00024760, NULL);
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00022EB8(PhListModel *o, paf::PhXmList *list) {
     u32 i;
 
@@ -1600,9 +1593,7 @@ extern "C" void func_00023834(paf::PhWidget *w1, paf::PhWidget *w2, float width)
         w2->SetSize(vec4(width + 20.0f, s2.y, s2.z, 1.0f));
     }
 }
-#endif
 
-#if FW_VERSION < 201
 extern char D_00030E94[];
 extern char D_00030F0C[];
 extern char D_00030F18[];
@@ -1759,10 +1750,7 @@ void func_00024208(void *ret, Quad a, Quad b) {
     func_00024004(ret, &b, func_00018CFC((PhotoDateTime *)&a, (PhotoDateTime *)&b) ? -1 : 1);
 #endif
 }
-#endif
 
-
-#if FW_VERSION < 201
 extern const char D_00030E64[];
 extern const char D_0003104C[];
 extern const char D_00031064[];
