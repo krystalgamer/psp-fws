@@ -369,12 +369,4 @@ extern "C" s32 func_00041260(char *a0, s32 a1) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00040640", func_00041260);
-
-void func_00041384(s32 arg0) {
-    ((Class_0005F880 *) (arg0 - 4))->Class_0005F880::~Class_0005F880();
-}
-
-void func_000413A0(s32 arg0) {
-    _ZN14Class_0005F880D0Ev(arg0 - 4);
-}
 #endif

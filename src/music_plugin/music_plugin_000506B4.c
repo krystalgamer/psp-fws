@@ -39,11 +39,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_000506B4", func_000507B0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000506B4", func_000507F4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000506B4", _ZN14Class_00060BC0D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000506B4", _ZN14Class_00060BC0D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000506B4", _ZN14Class_00060BC0D0Ev);
+Class_00060BC0::~Class_00060BC0() {
+}
 #endif
 
 #if FW_VERSION == 150
@@ -55,11 +52,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_000506B4", func_000507B0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000506B4", func_000507F4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000506B4", _ZN14Class_00060BC0D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000506B4", _ZN14Class_00060BC0D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000506B4", _ZN14Class_00060BC0D0Ev);
+Class_00060BC0::~Class_00060BC0() {
+}
 #endif
 
 #if FW_VERSION == 152
@@ -71,11 +65,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_000506B4", func_000507B0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000506B4", func_000507F4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000506B4", _ZN14Class_00060BC0D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000506B4", _ZN14Class_00060BC0D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000506B4", _ZN14Class_00060BC0D0Ev);
+Class_00060BC0::~Class_00060BC0() {
+}
 #endif
 
 #if FW_VERSION < 201
@@ -213,31 +204,16 @@ extern "C" s32 func_000509B4(struct Self509B4 *obj) {
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_000506B4", func_000509B4);
 
-void func_00050C30(s32 arg0) {
-    ((Class_00060BC0 *) (arg0 - 4))->Class_00060BC0::~Class_00060BC0();
-}
 #endif
 
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/music_plugin_000506B4", func_000509B4);
-
-void func_00050C30(s32 arg0) {
-    ((Class_00060BC0 *) (arg0 - 4))->Class_00060BC0::~Class_00060BC0();
-}
 #endif
 
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_000506B4", func_000509B4);
-
-void func_00050C30(s32 arg0) {
-    ((Class_00060BC0 *) (arg0 - 4))->Class_00060BC0::~Class_00060BC0();
-}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00050C4C(s32 arg0) {
-    _ZN14Class_00060BC0D0Ev(arg0 - 4);
-}
-
 INCLUDE_RODATA("nonmatchings/music_plugin_000506B4", D_00060BC0);
 #endif

@@ -1272,7 +1272,7 @@ public:
 /* vtable _ZTV14Class_00060B08 is data (vptr = label - 8 + 8) */
 class Class_00060B08 : public Class_00060B30 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     s32 unk4;
     Class_0005E088 m08;
     Class_0005E098 m10;
@@ -1465,7 +1465,7 @@ public:
 /* vtable _ZTV14Class_00060B50 is data (vptr = label - 8 + 8) */
 class Class_00060B50 : public Class_00060D70, public Class_00060D58, public Class_00060B08 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     s32 unk3C;
     s32 unk40;
     Class_00060B50();
@@ -1487,7 +1487,7 @@ public:
 /* vtable _ZTV14Class_00060BC0 is data (vptr = label - 8 + 8) */
 class Class_00060BC0 : public Class_00060D70, public Class_00060B08 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     s32 unk38;
     Class_00060BC0();
     Class_00060BC0(s32 arg1);
@@ -1561,7 +1561,11 @@ public:
     bool seeked;
     s32 Method_43F6C(struct Mp3FrameOut *out);
 #else
+#if FW_VERSION <= 152
+    u8 pad3C[0x1C];
+#else
     u8 pad8[0x50];
+#endif
     Class_00060D70 *unk58;
     Class_00060D70 *unk5C;
 #endif
@@ -1573,7 +1577,7 @@ public:
 class Class_0005FB00_2 : public Class_00060C48 {
 public:
     virtual ~Class_0005FB00_2();
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     u8 pad3C[0x1C];
 #else
     u8 pad8[0x50];
@@ -1604,7 +1608,7 @@ public:
     Class_0005FCC0(s32 arg);
 #endif
     virtual ~Class_0005FCC0();
-#if FW_VERSION != 100
+#if FW_VERSION > 152
     u8 pad8[0x34];
 #endif
 #if FW_VERSION == 100
@@ -1739,6 +1743,10 @@ public:
     virtual ~Class_00060948();
     u8 pad4[0x404C];
     MuBuf_00001290 unk4050;
+    s32 unk4054;
+    s32 unk4058;
+    s32 unk405C;
+    s32 unk4060;
 };
 class Class_000610E0 {
 public:
@@ -1746,7 +1754,7 @@ public:
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" {
 void func_0004BF4C(s32 *arg0, s32 arg1);
 void func_0004BF5C(s32 arg0);
@@ -1920,7 +1928,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00060968 is data (vptr = label - 8 + 8) */
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 class Class_00060968 : public Class_00061168, public Class_000610F0 {
 public:
     u8 pad0C[0x8];
@@ -1968,7 +1976,7 @@ public:
 class Class_00060EF0 : public Class_00061198 {
 public:
     virtual ~Class_00060EF0();
-#if FW_VERSION != 100
+#if FW_VERSION > 152
     u8 padC[0x38];
 #endif
     s32 unk44;
@@ -1980,7 +1988,7 @@ public:
 class Class_00060FB8 : public Class_00061198 {
 public:
     virtual ~Class_00060FB8();
-#if FW_VERSION != 100
+#if FW_VERSION > 152
     u8 padC[0x38];
 #endif
     s32 unk44;
@@ -1992,7 +2000,7 @@ public:
 class Class_00061028 : public Class_00061198 {
 public:
     virtual ~Class_00061028();
-#if FW_VERSION != 100
+#if FW_VERSION > 152
     u8 padC[0x38];
 #endif
     s32 unk44;
