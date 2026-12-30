@@ -871,24 +871,18 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C090);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_00012D3C);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C0D8);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_00012D8C);
 #endif
 
 #if FW_VERSION == 151
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_00012CFC);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C0D8);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_00012D8C);
 #endif
 
 #if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_00012D6C);
 
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001C0D8);
-
-INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_00012D8C);
 #endif
 
 #if FW_VERSION == 102
@@ -1589,11 +1583,83 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_00009A94);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000A4EC);
+extern "C" const s32 D_00014538[];
+extern "C" const long D_00014554[];
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000A6EC);
+extern "C" void func_0000A4EC(paf::PhXmList *list, s32 arg, s32 item)
+{
+    Str_00000B48Local label;
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000A774);
+    func_0000D89C((s32) arg, item, &label.str);
+    switch (D_00014538[item]) {
+    case 1: {
+        s32 v = 0;
+        s32 err = func_00000AE8(D_00013118[item], 2, 4, &v);
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        Str_00000B48 value;
+        func_0000D960(list, item, v, &value);
+        func_0000DAB0(list, item, &label.str, &value, 1);
+        break;
+    }
+    case 5: {
+        s32 v = 0;
+        s32 idx = -1;
+        s32 err = func_00000AE8(D_00013118[item], 2, 4, &v);
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        for (s32 i = 0; i < 9; i++) {
+            if (D_00014554[i] == v) {
+                idx = i;
+                break;
+            }
+        }
+        if (idx < 0) {
+            func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+        }
+        Str_00000B48 value;
+        func_0000D960(list, item, idx, &value);
+        func_0000DAB0(list, item, &label.str, &value, 1);
+        break;
+    }
+    case 2: {
+        s32 v = 0;
+        s32 err = func_00000AE8(D_00013118[item], 2, 4, &v);
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        u16 num[0x40];
+        Str_00000B48 value;
+        sce_paf_private_swprintf(num, 0x40, D_0001BC3C, v);
+        value = num;
+        func_0000DAB0(list, item, &label.str, &value, 1);
+        break;
+    }
+    case 0:
+    default: {
+        Str_00000B48 value;
+        value = D_0001C0D8;
+        func_0000DAB0(list, item, &label.str, &value, 0);
+        break;
+    }
+    case 4: {
+        char name[0x81];
+        sce_paf_private_memset(name, 0, sizeof(name));
+        s32 err = func_00000AE8(D_00013118[item], 3, 0x80, name);
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        u16 wname[0x81];
+        sceCccUTF8toUTF16(wname, sizeof(wname), name);
+        Str_00000B48 value;
+        value = wname;
+        func_0000DAB0(list, item, &label.str, &value, 1);
+        break;
+    }
+    }
+}
 #endif
 
 #if FW_VERSION <= 103
