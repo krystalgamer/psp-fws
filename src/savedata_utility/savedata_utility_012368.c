@@ -429,20 +429,20 @@ s32 func_00012FE8(const char *dir, const char *tag, char *out, s32 b) {
 INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013CEC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00013098(const char *dir, const char *file) {
     char path[0x100];
 
     if (__builtin_expect(dir == NULL || file == NULL, 0)) {
         return 0x8008400D;
     }
+#if FW_VERSION == 102
+    sce_paf_private_sprintf(path, D_0001FEF0, D_00025458, dir, file);
+#else
     sce_paf_private_sprintf(path, "%s/%s/%s", D_00025458, dir, file);
+#endif
     return sceIoRemove(path);
 }
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013098);
 #endif
 
 #if FW_VERSION < 103
