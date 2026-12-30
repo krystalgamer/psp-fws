@@ -1016,7 +1016,12 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0567A0", D_00049280);
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00040D1C);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00040D6C);
+extern "C" u32 func_00040D6C(void *owner, const char *name) {
+    if (name == NULL) return 0;
+    u32 t = func_0005A1D0(owner, name, "M4V?nnnn.MP4");
+    if (t >= 10000) t = 0;
+    return t;
+}
 #endif
 
 #if FW_VERSION == 201
@@ -1040,7 +1045,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_000413A8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00041454);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_000414B8);
+extern "C" s32 func_000414B8(s32 a0, u32 a1) {
+    s32 r = 0;
+    if (a1 < *(u32 *)(a0 + 0xAC0)) {
+        *(u8 *)(*(s32 *)(a0 + 0xAB8) + a1 * 32) = 2;
+        r = 1;
+        *(s32 *)(a0 + 0xAC4) = *(s32 *)(a0 + 0xAC4) - 1;
+    }
+    return r;
+}
 
 void func_000414F8(u8 *arg0, u32 arg1, s32 arg2) {
     if (arg1 < *(u32 *) (arg0 + 0xAC0)) {
