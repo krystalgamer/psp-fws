@@ -1456,7 +1456,7 @@ struct Ctx_A434 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_0000A434(u8 *w, paf::PhTimer *, int, struct Ctx_A434 *ctx) {
     St_A434 *st = ctx->st;
     Ent_A434 &e = st->arr.back();
@@ -1474,10 +1474,6 @@ extern "C" void func_0000A434(u8 *w, paf::PhTimer *, int, struct Ctx_A434 *ctx) 
         func_0000CB64((SuStateObj *)ctx->f2C, *(s32 *)(w + 0x1D0), (s32)&str, 2, (s32)func_0000A5F0, val, 0, (s32)ctx);
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000A434);
 #endif
 
 #if FW_VERSION == 100

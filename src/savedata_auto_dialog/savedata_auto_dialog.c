@@ -2272,13 +2272,16 @@ void func_00002490(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000024C4);
+#if FW_VERSION < 150
+#if FW_VERSION >= 102
+extern "C" void func_00001BF4(s32);
 #endif
-
-#if FW_VERSION == 100
 void func_000024C4(void) {
+#if FW_VERSION >= 102
+    func_00001BF4((s32) D_00020A20);
+#else
     func_0000187C((s32) D_00020A20);
+#endif
 }
 #endif
 

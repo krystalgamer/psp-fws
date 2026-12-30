@@ -446,7 +446,7 @@ static inline void ListPushBack5854(VList *l, void *p) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 103
 extern "C" s32 func_00005854(Class_00020098Ex *o, s32 pos) {
     VList *l = &o->list;
     if (l->count < o->unk3C) {
@@ -475,7 +475,7 @@ extern "C" s32 func_00005854(Class_00020098Ex *o, s32 pos) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_00005854);
 #endif
 
@@ -484,7 +484,7 @@ struct SuWidgetV : paf::PhWidget { void KillTimerV(int id); };
 extern const float D_0001F9A8;
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00005970(SuListPage *arg0, paf::PhWidget *arg1) {
     paf::PhWidget *x = arg1->parent;
     func_00002EE4(x, arg0->ctx, 0);
@@ -492,10 +492,6 @@ s32 func_00005970(SuListPage *arg0, paf::PhWidget *arg1) {
     ((SuWidgetV *) arg1)->KillTimerV(0x6E);
     arg1->SetTimeout(0x6E, D_0001F9A8, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00005A50, arg0);
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_00005970);
 #endif
 
 #if FW_VERSION == 100
