@@ -59,6 +59,7 @@ _ZNK3paf4View13GetBottomPageEv = 0x0000BC1C; // type:func
 _ZN3paf4View15SetEventHandlerEPKNS_18EventFunctionEntryE = 0x0000BD78; // type:func
 _ZNK3paf4View12GetInterfaceEi = 0x0000BE38; // type:func
 _ZN3paf4View12SetInterfaceEiPv = 0x0000BE94; // type:func
+_ZN3paf6ModuleC2EPKcS2_i = 0x0000F850; // type:func
 _ZN3paf6ModuleC1EPKcS2_i = 0x0000F9B4; // type:func
 _ZN3paf6ModuleD1Ev = 0x0000FBBC; // type:func
 scePaf_78219D10 = 0x0000FC60; // type:func
