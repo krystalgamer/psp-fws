@@ -1035,7 +1035,14 @@ extern "C" float func_0003A4EC(float x) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" float func_0003A4EC(float x) {
+    float r = 0.0f;
+    if (x < 0.0f) x = -x;
+    if (x < 1.0f) r = (x + x - 3.0f) * x * x + 1.0f;
+    return r;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A4EC);
 #endif
 
@@ -1054,7 +1061,14 @@ extern "C" float func_0003A538(float x) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" float func_0003A538(float x) {
+    float r = 0.0f;
+    if (x < 0.0f) x = -x;
+    if (x < 1.0f) r = 1.0f - x;
+    return r;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A538);
 #endif
 
@@ -1075,7 +1089,17 @@ extern "C" float func_0003A56C(float x) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" float func_0003A56C(float x) {
+    if (x < 0.0f) x = -x;
+    if (x < 0.5f) return 0.75f - x * x;
+    if (x < 1.5f) {
+        x -= 1.5f;
+        return x * x * 0.5f;
+    }
+    return 0.0f;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A56C);
 #endif
 
@@ -1101,7 +1125,21 @@ extern "C" float func_0003A5D4(float x) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" float func_0003A5D4(float x) {
+    float z = 0.0f;
+    if (x < z) x = -x;
+    if (x < 1.0f) {
+        float s = x * x;
+        return s * 0.5f * x - s + (2.0f / 3.0f);
+    }
+    if (x < 2.0f) {
+        x = 2.0f - x;
+        return x * x * x * (1.0f / 6.0f);
+    }
+    return z;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A5D4);
 #endif
 
@@ -1135,7 +1173,17 @@ extern "C" float func_0003A6B0(float x) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" float func_0003A65C(float);
+extern "C" float func_0003A6B0(float x) {
+    if (x < 0.0f) x = -x;
+    if (x < 3.0f) {
+        float a = func_0003A65C(x);
+        return a * func_0003A65C(x / 3.0f);
+    }
+    return 0.0f;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A6B0);
 #endif
 
@@ -1166,7 +1214,25 @@ extern "C" float func_0003A720(float x) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+struct Filter_3A720 {
+    static float Eval(float x);
+};
+
+float Filter_3A720::Eval(float x) {
+    float x2 = x * x;
+    if (x < 0.0f) x = -x;
+    if (x < 1.0f) {
+        x = (x * x2) * 7.0f + x2 * (-12.0f) + (16.0f / 3.0f);
+        return x / 6.0f;
+    }
+    if (x < 2.0f) {
+        x = (x * x2) * (-7.0f / 3.0f) + x2 * 12.0f + x * (-20.0f) + (32.0f / 3.0f);
+        return x / 6.0f;
+    }
+    return 0.0f;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A720);
 #endif
 
