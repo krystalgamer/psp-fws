@@ -6162,7 +6162,45 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CEF14);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CF368);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" {
+    void sceGumPushMatrix(void);
+    void sceGumTranslate(const void *);
+    void sceGumScale(const void *);
+    void sceGumPopMatrix(void);
+}
+extern float D_001996F8[];
+struct Obj_CFA94 {
+    u8 pad0[0x158];
+    float f158;
+    u8 pad15C[0xC];
+    u32 f168;
+    float f16C;
+};
+extern "C" void func_000CFA94(void *a0_v, const vec4 *a1, s32 a2) {
+    Obj_CFA94 *a0 = (Obj_CFA94 *)a0_v;
+    if ((u32)D_001397E8 < G_CDB84_A) {
+        struct V3 { float x, y, z; };
+        V3 pos;
+        V3 scale;
+        pos.x = func_0014DE90(a1->x + a0->f16C - 1.0f);
+        pos.y = a1->y;
+        pos.z = a1->z;
+        scale.x = 2.0f;
+        scale.y = a0->f158;
+        scale.z = 1.0f;
+        sceGuColor(a0->f168);
+        sceGuDisable(9);
+        sceGumPushMatrix();
+        sceGumTranslate(&pos);
+        sceGumScale(&scale);
+        sceGumDrawArray(4, 0x1E0, 4, 0, D_001996F8);
+        sceGumPopMatrix();
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CFA94);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" void func_000CFB7C(void *arg0, float fparg0) {
@@ -8691,7 +8729,43 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D3D70);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D3E2C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Sub0_7A654 { u8 pad[0x54]; float f54; };
+struct Sub8_7A654 { u8 pad[0x4]; float f04; };
+struct Pair_7A654 { s32 x; s32 y; };
+struct Obj_7A654 {
+    Sub0_7A654 *f00;
+    s32 f04;
+    Sub8_7A654 *f08;
+    s32 f0C;
+    u32 f10;
+    s32 f14;
+    s32 f18;
+    Pair_7A654 *f1C;
+    u32 f20;
+};
+extern "C" s32 func_0007A654(void *a0_v, void *out_v, float x) {
+    Obj_7A654 *a0 = (Obj_7A654 *)a0_v;
+    u32 *out = (u32 *)out_v;
+    if (a0->f04 >= 3 && a0->f20 != 0 && a0->f08 != NULL && a0->f00->f54 > 0.0f) {
+        s32 target = (s32)(((x - a0->f08->f04) / a0->f00->f54) * 64.0f) - a0->f18;
+        Pair_7A654 *p = a0->f1C;
+        s32 best = (target >= p->x) ? (target - p->x) : (p->x - target);
+        u32 i;
+        for (i = 1; i < a0->f20; i++) {
+            s32 v = a0->f1C[i].x;
+            s32 d = (target >= v) ? (target - v) : (v - target);
+            if (d >= best) {
+                break;
+            }
+            best = d;
+        }
+        *out = a0->f10 + i - 1;
+        return 1;
+    }
+    return 0;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007A654);
 #endif
 

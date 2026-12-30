@@ -2901,7 +2901,42 @@ extern "C" s32 func_000DAE34(u8 *a0) {
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000DAE34);
 #endif
 
+#if FW_VERSION < 200
+extern "C" void func_000DAC90(u8 *);
+extern "C" void func_000DAF08(u8 *a0) {
+    if (a0[0x19] == 0) {
+        func_000D60F4((s32)a0);
+        return;
+    }
+    u8 *p19 = a0 + 0x19;
+    u8 *p08 = a0 + 8;
+    u8 *p0C = a0 + 0xC;
+    if (p19[1] != 0) {
+        a0[2] = p19[1];
+        func_000CEA48(3, a0 + 0x1A, p19);
+        func_000CEA48(3, a0 + 9, p08);
+        p08[3] = 0;
+        p19[3] = 0;
+        func_000DAC90(a0);
+    } else {
+        u8 f1 = a0[1];
+        a0[8] = 0;
+        a0[0x19] = 0;
+        a0[2] = a0[7];
+        if (f1 & 0x20) {
+            a0[8] = p0C[6];
+            func_000DAC90(a0);
+        }
+    }
+    if ((s8)a0[1] < 0) {
+        func_000CEA48(6, p0C + 6, p0C + 4);
+        p0C[0xB] = 0;
+        p0C[0xA] = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000DAF08);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000DAFFC);
 
