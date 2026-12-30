@@ -181,9 +181,9 @@ PYEOF
         -j "$JOBS" --stop-on-zero --best-only --quiet > "$PERM_LOG" 2>&1
     PRC=$?
 
-    # Extract base and best score
+    # Extract base score from log and best score from output-<SCORE>-* dirs (works with --quiet)
     BASE_SCORE=$(grep -m1 -oP 'base score = \K\d+' "$PERM_LOG" 2>/dev/null || echo "unknown")
-    BEST_SCORE=$(grep -oP 'new best score! \(\K\d+' "$PERM_LOG" 2>/dev/null | tail -n1)
+    BEST_SCORE=$(ls -d "$OUT_DIR"/output-*-* 2>/dev/null | sed -n 's|.*/output-\([0-9][0-9]*\)-.*|\1|p' | sort -n | head -n1)
     [ -z "$BEST_SCORE" ] && BEST_SCORE="$BASE_SCORE"
     STATUS="timeout"
     if [ "$BEST_SCORE" = "0" ]; then
