@@ -12445,6 +12445,7 @@ void func_0004D3C4(struct Unk_func_0004D3C4_0 *arg0, s32 arg1) {
     arg0->unk8 = 0;
 }
 
+#if FW_VERSION < 201
 struct Elem_4D3D4 {
     s32 ptr;
     float f4, f8, fC;
@@ -12509,6 +12510,11 @@ extern "C" void func_0004D4D0(Obj_4D3D4 *dst, const Obj_4D3D4 *src) {
         dst->count = 0;
     }
 }
+#else
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D3D4);
+
+INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D4D0);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

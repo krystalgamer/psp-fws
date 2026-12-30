@@ -8135,6 +8135,7 @@ void func_000D1B04(struct Unk_func_000D1B04_0 *arg0, s32 arg1) {
     arg0->unk8 = 0;
 }
 
+#if FW_VERSION < 200
 struct Elem_D1B14 {
     s32 ptr;
     float f4, f8, fC;
@@ -8199,6 +8200,11 @@ extern "C" void func_000D1C10(Obj_D1B14 *dst, const Obj_D1B14 *src) {
         dst->count = 0;
     }
 }
+#else
+INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D1B14);
+
+INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D1C10);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
