@@ -2492,7 +2492,9 @@ extern "C" const char *func_0001C80C(void) {
     return "playStep";
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001AF58);
+extern "C" s32 func_0001AF58(void *arg0, void *arg1) {
+    return func_00017C80(*(s32 *) ((u8 *) arg1 + 0x28), *(Msg28 *) ((u8 *) arg0 + 8));
+}
 
 extern "C" const char *func_0001C884(void) {
     return "changeStream";
