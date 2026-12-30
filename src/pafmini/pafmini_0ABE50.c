@@ -732,7 +732,41 @@ INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CB09C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CB504);
 
+#if FW_VERSION < 200
+s32 func_000CB60C(void) {
+    s16 i;
+    D_00122258.unk24DC = 0;
+    D_00122258.unk24DA = 0;
+    D_00122258.unk18C2 = 0;
+    D_00122258.unk18C0 = 0;
+    D_00122258.unk18EA = 0;
+    D_00122258.unk190A = 0;
+    D_00122258.unk190C = 0;
+    *(s16 *)&D_00122258.pad18DE[0xA] = 0;
+    *(s16 *)&D_00122258.pad18DE[0x6] = 0;
+    *(s16 *)&D_00122258.pad18DE[0x8] = 0;
+    *(s16 *)&D_00122258.pad18DE[0x4] = 0;
+    *(s16 *)&D_00122258.pad18DE[0x2] = 0;
+    D_00122258.unk18BC = 0;
+    D_00122258.unk18BE = 0;
+    D_00122258.unk18BA = 0;
+    D_00122258.unk3F86 = 0;
+    D_00122258.unk3F88 = 0;
+    D_00122258.unk18DA = 0;
+    D_00122258.unk41F8 = 0;
+    D_00122258.pad41F9 = 0;
+    D_00122258.unk18C8 = 0;
+    for (i = 0; i < 4; i++) {
+        D_00122258.unk162E[i] = 0;
+        D_00122258.unk3D46[i] = 0;
+        D_00122258.unk3D4E[i] = 0;
+    }
+    func_000C9B9C(0);
+    D_00122258.unk3E88 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CB60C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CB6BC);
 
@@ -1074,7 +1108,43 @@ INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CF24C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CF354);
 
+#if FW_VERSION < 200
+struct PafImeLearnArg {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    void *unk14;
+    void *unk18;
+};
+extern void func_000D5AD0(void *, struct PafImeLearnArg *);
+void func_000CF3B4(void *a0, s16 a1, s16 a2, void *a3, s16 a4, s16 a5, s16 a6) {
+    struct PafImeLearnArg arg;
+    if ((D_00122258.unk1118C & 1) == 0) {
+        return;
+    }
+    if (a0 == NULL || a3 == NULL) {
+        return;
+    }
+    if (a1 <= 0 || a4 <= 0) {
+        return;
+    }
+    if (a2 <= 0 || a5 <= 0) {
+        return;
+    }
+    arg.unk0 = a1;
+    arg.unk4 = a4;
+    arg.unk8 = a2;
+    arg.unkC = a5;
+    arg.unk10 = a6;
+    arg.unk14 = a0;
+    arg.unk18 = a3;
+    func_000D5AD0(D_00122258.unkA950, &arg);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CF3B4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CF464);
 

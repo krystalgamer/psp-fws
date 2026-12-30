@@ -2822,13 +2822,17 @@ struct PafImeDictObj {
     s32 (*fnC)(s32, M2C_UNK);
     u8 pad10[0x4];
     struct PafImeDictEntry *sub14;
-    u8 pad18[0x1CA0];
+    u8 pad18[0x19D0];
+    s32 unk19E8;
+    u8 pad19EC[0x2CC];
     u16 unk1CB8;
     u8 pad1CBA[0x2C6];
     s32 unk1F80;
     u8 pad1F84[0x1AF0];
     s32 unk3A74;
-    u8 pad3A78[0x1E8];
+    u8 pad3A78[0x81];
+    u8 unk3AF9;
+    u8 pad3AFA[0x166];
     u16 unk3C60;
 };
 
@@ -10019,7 +10023,7 @@ s16 func_000C6A2C(void);
 #if FW_VERSION != 100
 s32 func_000C6D48(void);
 #endif
-s32 func_000C6D70(void);
+void func_000C6D70(void);
 void func_000C6E3C(void);
 void func_000C6EA0(s16 arg0);
 void func_000C6ED8(void);
@@ -10200,7 +10204,7 @@ void func_000D42F4(void);
 void func_000D433C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000D435C(s32, s32, s32);
 void func_000D4BD0(void);
-s32 func_000D5558(s32);
+void func_000D5558(s32);
 s32 func_000D5660(struct PafImeDictObj *arg0);
 #if FW_VERSION != 100
 s32 func_000D5AD4(s32, s32, s32);
