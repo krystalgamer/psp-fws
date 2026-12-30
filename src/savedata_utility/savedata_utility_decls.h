@@ -152,6 +152,7 @@ public:
     virtual ~SuObj();
     virtual void m8();
     virtual void mC();
+    virtual void m10();
 };
 #endif
 
