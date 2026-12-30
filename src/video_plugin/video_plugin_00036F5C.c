@@ -588,21 +588,25 @@ s32 func_00037A34(Class_00043250_Sub *arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00037A4C);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 func_00037A4C(u8 *a) {
+    func_0002C600((VideoStateObj *)(a + 0x5C));
+    a[0x84] = 1;
+    *(s32 *)(a + 0x88) = 0;
+    func_0002C61C((VideoStateObj *)(a + 0x5C));
+    return 0;
+}
+#endif
 
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B950);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00037A4C);
-
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B950);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00037A4C);
-
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003A29C);
 #endif
 

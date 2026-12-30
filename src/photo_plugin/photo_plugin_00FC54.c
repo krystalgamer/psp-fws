@@ -279,7 +279,9 @@ found:
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011910);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_000113AC);
+extern "C" s32 func_000113AC(s32 a, s32 b, s32 c, Quad q, s32 x, bool f) {
+    return func_000118C0(a, b, c, q, (void *) func_000124CC, x, f);
+}
 #endif
 
 #if FW_VERSION == 100

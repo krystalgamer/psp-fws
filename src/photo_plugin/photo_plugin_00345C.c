@@ -206,15 +206,25 @@ VStr &VStr::Assign(const char *s, s32 n) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_000038B0);
+Class_000245B8_2::Class_000245B8_2() {
+    unk1D = 1;
+    obj = 0;
+    unk8 = 0;
+    unkC = 0;
+    unk10 = 0;
+    unk14 = 0;
+    unk18 = 0;
+    unk1C = 0;
+    unk1E = 0;
+    unk1F = 0;
+    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(name, (const char *) &D_0002FCC8);
+}
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", func_00009FD8);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN16Class_000245B8_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN16Class_000245B8_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_00345C", _ZN16Class_000245B8_2D0Ev);
+Class_000245B8_2::~Class_000245B8_2() {
+    if (this->obj != NULL && this->obj->IsBusy() == 0) {
+        this->obj = NULL;
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_00345C", D_0002FCC8);
 #endif

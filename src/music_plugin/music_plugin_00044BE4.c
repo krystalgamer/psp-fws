@@ -96,7 +96,25 @@ extern "C" void func_00044EE4(void) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00044EE4);
+#if FW_VERSION == 103
+extern "C" void func_0001FFE4(s32);
+#elif FW_VERSION == 150
+extern "C" void func_0001FA60(s32);
+#else
+extern "C" void func_0001F920(s32);
+#endif
+extern "C" void func_00044EE4(void) {
+    if (D_0006310C != 0) {
+        ((void (*)(void))D_0006310C)();
+    }
+#if FW_VERSION == 103
+    func_0001FFE4(func_0001E318());
+#elif FW_VERSION == 150
+    func_0001FA60(func_0001E318());
+#else
+    func_0001F920(func_0001E318());
+#endif
+}
 #endif
 
 #if FW_VERSION < 201

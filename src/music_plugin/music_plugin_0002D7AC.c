@@ -4421,7 +4421,9 @@ s32 func_00035B4C(MusicMainObj *arg0, s32 arg1) {
     return var_v1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00035BD0);
+extern "C" s32 func_00035BD0(s32 *a0, s32 off, s32 whence) {
+    return (sceIoLseek(a0[2], off, whence) < 0) ? (s32)0x80004005 : 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00035C14);
 

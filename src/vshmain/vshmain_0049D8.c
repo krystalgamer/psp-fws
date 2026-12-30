@@ -1155,7 +1155,9 @@ s32 vsh_B55DCA45(void) {
     return (s32) &D_00020A4C;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", vsh_2B8B7775);
+extern "C" void vsh_2B8B7775(s32 idx, const void *src, s32 len) {
+    sce_paf_private_memcpy((u8 *)&D_00020A4C + (idx << 6), src, len);
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", vsh_741C9BE1);
 

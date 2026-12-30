@@ -1926,7 +1926,15 @@ s32 func_000009AC(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_000009CC);
+extern "C" {
+extern s32 D_00020918;
+extern s32 D_000208FC;
+void func_00000590(void *);
+}
+extern "C" void func_000009CC(void) {
+    D_00020918 |= 0x200;
+    func_00000590(&D_000208FC);
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_000009FC);
 
@@ -2008,7 +2016,21 @@ void func_000014E0(paf::View *view) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain", func_000014E0);
+#if FW_VERSION < 150
+extern "C" void func_00001458(void);
+#else
+extern "C" void func_0000328C(void);
+#endif
+extern "C" void func_000014E0(paf::View *v) {
+    void *iface = v->GetInterface(1);
+    if (iface != 0) {
+#if FW_VERSION < 150
+        ((void (*)(s32, void *, s32))(*(void **)iface))(1, (void *)func_00001458, 0);
+#else
+        ((void (*)(s32, void *, s32))(*(void **)iface))(1, (void *)func_0000328C, 0);
+#endif
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

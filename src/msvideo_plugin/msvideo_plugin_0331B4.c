@@ -114,7 +114,13 @@ extern "C" s32 func_00033944(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_00033944(u8 *a0) {
+    s32 tmp = *(s32 *)(a0 + 0x2A4);
+    func_000247F4(a0 + 0x2E0, &tmp);
+    return 0;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00033944);
 #endif
 

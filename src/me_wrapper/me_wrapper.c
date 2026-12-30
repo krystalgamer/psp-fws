@@ -464,7 +464,16 @@ s32 func_00000CE4(s32 *arg0, s32 error) {
     return (error == -8) ? -4 : -3;
 }
 
-INCLUDE_ASM("nonmatchings/me_wrapper", func_00000D10);
+s32 func_00000D10(s32 *arg0, s32 error) {
+    s32 ret;
+
+    if (error == (s32)0x80000003) {
+        return -1;
+    }
+    ret = (error < 0) ? -4 : -3;
+    arg0[2] = error;
+    return ret;
+}
 
 s32 func_00000D38(u32 codec, s32 *ctx, s32 err) {
     s32 ret;
@@ -517,7 +526,16 @@ s32 func_00000CE4(s32 *arg0, s32 error) {
     return (error == -8) ? -4 : -3;
 }
 
-INCLUDE_ASM("nonmatchings/me_wrapper", func_00000D10);
+s32 func_00000D10(s32 *arg0, s32 error) {
+    s32 ret;
+
+    if (error == (s32)0x80000003) {
+        return -1;
+    }
+    ret = (error < 0) ? -4 : -3;
+    arg0[2] = error;
+    return ret;
+}
 
 s32 func_00000D38(u32 codec, s32 *ctx, s32 err) {
     s32 ret;
