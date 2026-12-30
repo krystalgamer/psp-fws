@@ -2261,7 +2261,12 @@ INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000837C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000A70C);
+extern "C" float D_0001F66C;
+extern "C" float func_0000A70C(float v) {
+    float prev = D_0001F66C;
+    D_0001F66C = v;
+    return prev;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000A71C);
 #endif
