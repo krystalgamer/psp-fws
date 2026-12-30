@@ -49,12 +49,16 @@ struct VWStrLocal_1A998 {
 };
 
 extern "C" {
+#if FW_VERSION == 152
+    extern const Buf16 D_0004B348;
+#else
     extern const Buf16 D_00047DE0;
+#endif
     s32 func_00004B24(s32);
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" void func_0001A998(struct Ui1A998 *obj, u32 *arg1) {
     if (!obj->unk10 || obj->player == 0) {
         return;
@@ -65,7 +69,11 @@ extern "C" void func_0001A998(struct Ui1A998 *obj, u32 *arg1) {
                 func_0001A888((s32 *)obj, arg1[1]);
             }
             if (obj->text != 0) {
+#if FW_VERSION == 152
+                Buf16 buf = D_0004B348;
+#else
                 Buf16 buf = D_00047DE0;
+#endif
                 VWStrLocal_1A998 s;
                 s.str.Assign(buf.a);
                 obj->text->SetText(s.str, 0);
@@ -138,9 +146,6 @@ extern "C" s32 func_0000EF10(W_1AC04 *);
 extern "C" W_1AC04 *func_0000EFE4(W_1AC04 *);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001A998);
-#endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001AB14);
@@ -451,7 +456,7 @@ extern vec4 D_0004DF90;
 extern vec4 D_0004DFA0;
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000163EC(s32 init, s32 prio) {
     if (prio == 0xFFFF && init == 1) {
         ((Vec4Init163EC *) &D_0004DF90)->init(1.0f, 1.0f, 1.0f, 1.0f);
@@ -462,11 +467,7 @@ void func_000163EC(s32 init, s32 prio) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_000163EC);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* 3 zero words (pad + vtable header before D_00063B68 at 0x47E20, KEY-1) */
 extern const u32 D_00047E14_v100[3] = { 0, 0, 0 };
 #endif
@@ -489,24 +490,6 @@ s32 func_0001B4C4(s32 arg0) {
     }
     return var_v0;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001A998", D_0004A73C);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001A998", D_0004A740);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001A998", D_0004B5A4);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001A998", D_0004B5A8);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001A998", D_0004B374);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001A998", D_0004B378);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -567,7 +550,11 @@ struct VWStrLocal_1B674 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001B5C8);
+#endif
+
+#if FW_VERSION < 201
 extern "C" void func_0001B674(MsgBox1B674 *o, const u16 *text) {
     if (o->enabled == 0) {
         return;
@@ -579,12 +566,6 @@ extern "C" void func_0001B674(MsgBox1B674 *o, const u16 *text) {
 }
 
 /* closes the current dialog, activates the one below it and runs the pending callback */
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001B5C8);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001B674);
 #endif
 
 #if FW_VERSION < 201
