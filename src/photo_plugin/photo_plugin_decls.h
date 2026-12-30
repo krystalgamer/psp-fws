@@ -53,6 +53,7 @@ namespace paf {
 class PhXmList : public PhWidget {
 public:
     int UpdateItems();
+    int BlinkStart(float);
     void DeleteItem(int item, float time);
     static const char *WidgetType();
     int SetItemType(int, int);
@@ -195,8 +196,10 @@ public:
     virtual void v00();
     virtual void v04();
     virtual void v08();
+#if FW_VERSION < 150
     virtual void v0C();
-    virtual int IsBusy(); /* +0x10 */
+#endif
+    virtual int IsBusy(); /* +0x10 (1.50+: +0x0C) */
 };
 class Class_000245B8 {
 public:
@@ -222,23 +225,19 @@ public:
 /* vtable _ZTV16Class_000245B8_2 is data (vptr = label - 8 + 8) */
 class Class_000245B8_2 {
 public:
+    Class_000245B8_2();
     virtual ~Class_000245B8_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_00024FA8_2 is data (vptr = label - 8 + 8) */
-class Class_00024FA8_2 {
-public:
-    virtual ~Class_00024FA8_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_00024F70_2 is data (vptr = label - 8 + 8) */
-class Class_00024F70_2 : public Class_00024FA8_2 {
-public:
-    virtual ~Class_00024F70_2();
+    PhBusyObj *obj;             /* +0x04 */
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+    u8 unk1C;
+    u8 unk1D;
+    u8 unk1E;
+    u8 unk1F;
+    char name[0x14];            /* +0x20 */
 };
 #endif
 
@@ -249,38 +248,6 @@ public:
     virtual ~Class_00025008_2();
     s32 unk04;
     s32 unk08;
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_00024FE0_2 is data (vptr = label - 8 + 8) */
-class Class_00024FE0_2 : public Class_00025008_2 {
-public:
-    virtual ~Class_00024FE0_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_00024EC8_2 is data (vptr = label - 8 + 8) */
-class Class_00024EC8_2 : public Class_00024FE0_2 {
-public:
-    virtual ~Class_00024EC8_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_00026158 is data (vptr = label - 8 + 8) */
-class Class_00026158 {
-public:
-    virtual ~Class_00026158();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV22Class_00023FE0_v100_b2 is data (vptr = label - 8 + 8) */
-class Class_00023FE0_v100_b2 : public Class_00026158 {
-public:
-    virtual ~Class_00023FE0_v100_b2();
 };
 #endif
 
@@ -1041,14 +1008,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_000260E8 is data (vptr = label - 8 + 8) */
-class Class_000260E8 : public Class_00024FA8 {
-public:
-    virtual ~Class_000260E8();
-};
-#endif
-
-#ifdef __cplusplus
 /* a binary search tree keyed by an int (left +0x4, right +0x8, key +0xC; real class unknown) */
 struct PhIntMapNode {
     PhIntMapNode *parent;
@@ -1191,14 +1150,6 @@ public:
 class Class_00025020_3 : public Class_000250D0 {
 public:
     virtual ~Class_00025020_3();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_000250E8_2 is data (vptr = label - 8 + 8) */
-class Class_000250E8_2 : public Class_000250D0 {
-public:
-    virtual ~Class_000250E8_2();
 };
 #endif
 
@@ -2897,6 +2848,81 @@ public:
 #endif
 
 #ifdef __cplusplus
+/* vtable _ZTV16Class_00024FA8_2 is data (vptr = label - 8 + 8) */
+class Class_00024FA8_2 : public Class_00025008_2 {
+public:
+    u8 pad0C[0xC];
+    char *unk18;
+    u8 pad1C[0x14];
+    void Cleanup();
+    virtual ~Class_00024FA8_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00024F70_2 is data (vptr = label - 8 + 8) */
+class Class_00024F70_2 : public Class_00024FA8_2 {
+public:
+    Arr_0000970C items;         /* +0x30 */
+    Arr_0000970C items2;        /* +0x40 */
+    void Cleanup(s32);
+    virtual ~Class_00024F70_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00024FE0_2 is data (vptr = label - 8 + 8) */
+class Class_00024FE0_2 : public Class_00025008_2 {
+public:
+    u8 pad0C[0x30];
+    Arr_0001362C arr;           /* +0x3C */
+    void Cleanup();
+    virtual ~Class_00024FE0_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV16Class_00024EC8_2 is data (vptr = label - 8 + 8) */
+class Class_00024EC8_2 : public Class_00024FE0_2 {
+public:
+    class PhOwned *unk4C;
+    virtual ~Class_00024EC8_2();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_000260E8 is data (vptr = label - 8 + 8) */
+class Class_000260E8 : public Class_00024FA8 {
+public:
+    Arr_0000970C items;         /* +0x3C */
+    Arr_0000970C items2;        /* +0x4C */
+    void Cleanup(s32);
+    virtual ~Class_000260E8();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV14Class_00026158 is data (vptr = label - 8 + 8) */
+class Class_00026158 : public Class_00025008 {
+public:
+    u8 pad1C[0x24];
+    Arr_0001362C arr;           /* +0x40 */
+    void Cleanup();
+    virtual ~Class_00026158();
+};
+#endif
+
+#ifdef __cplusplus
+/* vtable _ZTV22Class_00023FE0_v100_b2 is data (vptr = label - 8 + 8) */
+class Class_00023FE0_v100_b2 : public Class_00026158 {
+public:
+    virtual ~Class_00023FE0_v100_b2();
+    class PhOwned *child;       /* +0x50 */
+    Str_0000389C name;          /* +0x54 */
+};
+#endif
+
+#ifdef __cplusplus
 /* vtable _ZTV14Class_00024F70 is data (vptr = label - 8 + 8) */
 /* a polymorphic object owned through a pointer array (deleted through its virtual dtor) */
 class PhOwned {
@@ -2961,12 +2987,20 @@ public:
 
 #ifdef __cplusplus
 /* owns the objects of its array */
+#if FW_VERSION >= 150 && FW_VERSION < 201
+class Class_00024F30 : public Class_00024FA8_2 {
+public:
+    virtual ~Class_00024F30();
+    Arr_0001E1E4 items;         /* +0x30 */
+};
+#else
 class Class_00024F30 : public Class_00024FA8 {
 public:
     Class_00024F30(Str_0000389C path, s32 x) : Class_00024FA8(path, x) {}
     virtual ~Class_00024F30();
     Arr_0001E1E4 items;         /* +0x3C */
 };
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -2996,6 +3030,14 @@ public:
     s32 unk10;
     PhOwned *child;             /* +0x14 */
     Arr_0001F8C4 items;         /* +0x18 */
+};
+/* vtable _ZTV16Class_000250E8_2 is data (vptr = label - 8 + 8) */
+class Class_000250E8_2 : public Class_000250D0 {
+public:
+    virtual ~Class_000250E8_2();
+    s32 unk08;                  /* +0x08 */
+    PhOwned *child;             /* +0x0C */
+    Arr_0001F8C4 items;         /* +0x10 */
 };
 #endif
 
@@ -4373,7 +4415,7 @@ void func_000094F8(void);
 void func_00009518(void);
 void func_00009538(struct Unk_func_00009538_0 *arg0);
 void func_00009648(struct Unk_func_00009648_0 *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00009658(Arr_0000970C *a);
 #else
 s32 func_00009658(s32);

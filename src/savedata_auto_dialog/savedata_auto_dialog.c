@@ -1811,11 +1811,14 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000143C);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001470);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN19Class_000201C8_v102D2Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN19Class_000201C8_v102D1Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN19Class_000201C8_v102D0Ev);
+Class_000201C8_v102::~Class_000201C8_v102() {
+    delete unk2C;
+    delete unk20;
+    if (unk14 != NULL) {
+        unk14->mC();
+    }
+    delete unk24;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3770,11 +3773,9 @@ Class_0001FA18::~Class_0001FA18() {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN16Class_0001FA18_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN16Class_0001FA18_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN16Class_0001FA18_2D0Ev);
+Class_0001FA18_2::~Class_0001FA18_2() {
+    Clear();
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3879,7 +3880,29 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00005078);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN16Class_0001F9F8_2D2Ev);
+Class_0001F9F8_2::~Class_0001F9F8_2() {
+    if (unk50 != 0) {
+        delete (UnkPolyObj *) unk50;
+        unk50 = 0;
+    }
+    if (unk58 != 0) {
+        delete (UnkPolyObj *) unk58;
+        unk58 = 0;
+    }
+    if (unk5C != 0) {
+        delete (UnkPolyObj *) unk5C;
+        unk5C = 0;
+    }
+    if (unk60 != 0) {
+        delete[] (char *) unk60;
+        unk60 = 0;
+    }
+    if (unk6C != 0) {
+        delete (UnkPolyObj *) unk6C;
+        unk6C = 0;
+    }
+    unk64 = 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3908,16 +3931,8 @@ Class_0001F9F8::~Class_0001F9F8() {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000487C);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN16Class_0001F9F8_2D1Ev);
-#endif
-
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000493C);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", _ZN16Class_0001F9F8_2D0Ev);
 #endif
 
 #if FW_VERSION == 100

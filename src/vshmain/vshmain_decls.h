@@ -2581,7 +2581,7 @@ extern s32 D_0003CF04;
 extern s32 D_0003CF4C;
 extern void *D_0003CF70;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
-extern M2C_UNK func_0000155C;
+void func_0000155C(void);
 extern M2C_UNK func_0000436C;
 extern s32 func_00007E94;
 #if FW_VERSION == 100

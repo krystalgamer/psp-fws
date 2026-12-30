@@ -85,17 +85,14 @@ void func_00008BEC(void)
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
+extern "C" void func_00008B9C(void);
 void func_00008CE8(void)
 {
     if (D_0001315C == 3) {
         func_00008B9C();
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_008A64", func_00008CE8);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

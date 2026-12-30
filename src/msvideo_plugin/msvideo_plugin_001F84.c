@@ -741,11 +741,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000290C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002A14);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", _ZN16Class_00061910_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", _ZN16Class_00061910_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", _ZN16Class_00061910_2D0Ev);
+extern s32 D_0004C018;
+Class_00061910_2::~Class_00061910_2() {
+    Cleanup(1);
+    if (this->unkC) {
+        delete this->unkC;
+        this->unkC = 0;
+    }
+    D_0004C018 = 0;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002B08);
 
@@ -921,11 +925,19 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000290C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002A14);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", _ZN16Class_00061910_3D2Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", _ZN16Class_00061910_3D1Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", _ZN16Class_00061910_3D0Ev);
+extern s32 D_0004CE98;
+Class_00061910_3::~Class_00061910_3() {
+    if (this->unk8) {
+        delete this->unk8;
+        this->unk8 = 0;
+        func_00015A80();
+    }
+    if (this->unkC) {
+        delete this->unkC;
+        this->unkC = 0;
+    }
+    D_0004CE98 = 0;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002CB0);
 

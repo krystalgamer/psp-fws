@@ -475,7 +475,7 @@
     "func_00009428": "void func_00009428(void *arg0);",
     "func_00009458": "s32 func_00009458(s32, s32, s32, s32);",
     "func_00009490": "void func_00009490(s32 job, NetconfJobResult *res, s32 arg, s32 err);",
-    "func_0000952C": "void func_0000952C(void);",
+    "func_0000952C": "#if FW_VERSION < 150\nvoid func_0000952C(void);\n#elif defined(__cplusplus)\nvoid func_0000952C(paf::PhHandler *arg0);\n#endif",
     "func_00009550": "#if FW_VERSION < 150\n#ifdef __cplusplus\nvoid func_00009550(paf::PhWidget *w, paf::PhEvent *e, void *arg);\n#endif\n#else\ns32 func_00009550(s32, s32);\n#endif",
     "func_00009594": "#if FW_VERSION < 150 && defined(__cplusplus)\nvoid func_00009594(paf::PhWidget *w, paf::PhEvent *e, void *arg);\n#endif",
     "func_000095D4": "void func_000095D4(paf::PhWidget *w);",

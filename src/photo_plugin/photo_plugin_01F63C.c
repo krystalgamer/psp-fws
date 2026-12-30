@@ -30,11 +30,14 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_000211E4);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01F63C", D_000250A8);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", _ZN16Class_000250E8_2D2Ev);
+Class_000250E8_2::~Class_000250E8_2() {
+    u32 i;
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", _ZN16Class_000250E8_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", _ZN16Class_000250E8_2D0Ev);
+    delete this->child;
+    for (i = 0; i < this->items.Size(); i++) {
+        delete this->items.At(i);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002149C);
 
@@ -43,11 +46,13 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002153C);
 INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_00021564);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 103
 /* the base dtor is out of line in another TU and inline here */
 inline Class_00024EC8::~Class_00024EC8() {
 }
+#endif
 
+#if FW_VERSION == 100
 Class_000250E8::Class_000250E8(s32 x) : Class_00024EC8(Str_0000389C(D_000250A8)), child(0) {
     unk10 = x;
 }
@@ -79,11 +84,14 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0001F770);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002184C);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", _ZN14Class_000250E8D2Ev);
+Class_000250E8::~Class_000250E8() {
+    u32 i;
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", _ZN14Class_000250E8D1Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", _ZN14Class_000250E8D0Ev);
+    delete this->child;
+    for (i = 0; i < this->items.Size(); i++) {
+        delete this->items.At(i);
+    }
+}
 #endif
 
 #if FW_VERSION < 150
@@ -345,11 +353,17 @@ void func_00021E38(s32 **arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", _ZN14Class_000250D0D2Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", _ZN14Class_000250D0D1Ev);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", _ZN14Class_000250D0D0Ev);
+Class_000250D0::~Class_000250D0() {
+    delete this->map0;
+    if (this->map1 != NULL) {
+        delete this->map1;
+        this->map1 = NULL;
+    }
+    if (this->map2 != NULL) {
+        delete this->map2;
+        this->map2 = NULL;
+    }
+}
 #endif
 
 #if FW_VERSION < 150

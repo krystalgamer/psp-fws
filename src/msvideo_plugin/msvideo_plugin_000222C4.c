@@ -488,9 +488,17 @@ s32 MsvQueOwner_18700::Post_00022B24(s32 a1) {
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000222C4", func_00022B60);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000222C4", func_00022BBC);
+void func_00022BBC(s32 arg0, s32 arg1) {
+    s32 a = arg0 + 0x3C;
+    *(s32 *)(arg0 + 0x44) = arg1;
+    func_0001D340(a, arg1 + 0x164, 1);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000222C4", func_00022BE4);
+void func_00022BE4(s32 arg0, s32 arg1) {
+    s32 a = arg0 + 0x3C;
+    *(s32 *)(arg0 + 0x48) = arg1;
+    func_0001D340(a, arg1 + 0x204, 2);
+}
 
 /* _ZThn60_N14Class_00048C70D1Ev / D0Ev emitted automatically by ~Class_00048C70() */
 

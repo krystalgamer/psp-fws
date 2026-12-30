@@ -453,6 +453,15 @@ public:
 class Class_0001F9F8_2 : public Class_00020098 {
 public:
     virtual ~Class_0001F9F8_2();
+    u8 pad48[0x8];
+    s32 unk50;
+    s32 unk54;
+    s32 unk58;
+    s32 unk5C;
+    s32 unk60;
+    s32 unk64;
+    s32 unk68;
+    s32 unk6C;
 };
 #endif
 
@@ -465,13 +474,21 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_000200B8 is data (vptr = label - 8 + 8) */
+extern "C" void func_000042A8(void *, void *);
 class Class_000200B8 : public Class_0001FEA0 {
 public:
     s32 unk18;
-    s32 unk1C;
+    UnkPolyObj *unk1C;
     s32 unk20;
-    s32 unk24;
+    paf::SurfaceRCPtr<paf::Surface> tex;
     s32 unk28;
+    void Clear() {
+        if (unk1C != 0) {
+            delete unk1C;
+            unk1C = 0;
+        }
+        func_000042A8(&tex, 0);
+    }
     Class_000200B8(s32 arg1, s32 arg2);
     Class_000200B8();
     virtual ~Class_000200B8();

@@ -327,18 +327,22 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00000494);
 INCLUDE_ASM("nonmatchings/savedata_utility", func_000004D8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 Class_000243B0::~Class_000243B0() {
     delete unk2C;
     delete unk20;
     if (unk14 != NULL) {
+#if FW_VERSION < 150
         unk14->mC();
+#else
+        unk14->m10();
+#endif
     }
     delete unk24;
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/savedata_utility", _ZN14Class_000243B0D2Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_utility", _ZN14Class_000243B0D1Ev);

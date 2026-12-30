@@ -446,6 +446,10 @@ public:
 /* vtable _ZTV16Class_00041E10_2 is data (vptr = label - 8 + 8) */
 class Class_00041E10_2 {
 public:
+    s32 unk4;
+    Class_00041E10_2 *unk8;
+    Class_00041E10_2 *unkC;
+    void *unk10;
     virtual ~Class_00041E10_2();
 };
 #endif
@@ -628,6 +632,8 @@ public:
 /* vtable _ZTV16Class_00041F08_2 is data (vptr = label - 8 + 8) */
 class Class_00041F08_2 : public Class_00042AE0 {
 public:
+    u8 pad20[0xC];
+    paf::PhWidget *unk2C;
     virtual ~Class_00041F08_2();
 };
 #endif

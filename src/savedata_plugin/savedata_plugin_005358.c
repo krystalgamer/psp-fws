@@ -141,7 +141,10 @@ void func_0000D7B0(SpDlg103 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00005630);
+void func_00005630(s32 *arg0, s32 *arg1) {
+    *arg0 = *arg1;
+    func_00002144(arg0);
+}
 #endif
 
 #if FW_VERSION == 100

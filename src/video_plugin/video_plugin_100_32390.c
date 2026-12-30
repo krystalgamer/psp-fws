@@ -1615,11 +1615,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_000346C4);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", _ZN16Class_00044DF0_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", _ZN16Class_00044DF0_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", _ZN16Class_00044DF0_2D0Ev);
+Class_00044DF0_2::~Class_00044DF0_2() {
+    D_00046374 = 0;
+}
 
 void func_00034938(VideoThumbCtx *arg0) {
     paf::PhWidget *temp_v0;

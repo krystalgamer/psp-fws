@@ -3975,7 +3975,15 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00043A00);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00043BBC);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003ECCC);
+s32 func_0003ECCC(VideoStateObj *arg0, s32 arg1) {
+    s32 temp_s2;
+
+    temp_s2 = (s32)((u8 *)arg0 + 0x18);
+    func_0002C600((VideoStateObj *)(temp_s2));
+    *(s32 *)((u8 *)arg0 + 0x54) = arg1;
+    func_0002C61C((VideoStateObj *)(temp_s2));
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00043C8C);
 

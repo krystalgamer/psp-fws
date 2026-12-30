@@ -12,7 +12,25 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000AE78);
 
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000AF80);
+extern "C" {
+extern s32 D_00016140;
+extern s32 D_00015E34[];
+extern s32 D_00015DF8[];
+void func_0000EDB8(void *, s32, s32);
+}
+
+extern "C" void func_0000AF80(void) {
+    if (D_00016140 < 0) {
+        return;
+    }
+    if (--D_00016140 > 0) {
+        return;
+    }
+    for (s32 i = 0; i < 15; i++) {
+        func_0000B788(D_00015E34[i], D_00015DF8[i]);
+    }
+    func_0000EDB8(&D_0000F364, 0, 0x24);
+}
 
 void func_0000B01C(s32 arg0) {
     D_0001617C = arg0;
@@ -212,7 +230,25 @@ INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013094);
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000AE78);
 
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000AF80);
+extern "C" {
+extern s32 D_00016140;
+extern s32 D_00015E34[];
+extern s32 D_00015DF8[];
+void func_0000EDB8(void *, s32, s32);
+}
+
+extern "C" void func_0000AF80(void) {
+    if (D_00016140 < 0) {
+        return;
+    }
+    if (--D_00016140 > 0) {
+        return;
+    }
+    for (s32 i = 0; i < 15; i++) {
+        func_0000B788(D_00015E34[i], D_00015DF8[i]);
+    }
+    func_0000EDB8(&D_0000F364, 0, 0x24);
+}
 
 void func_0000B01C(s32 arg0) {
     D_0001617C = arg0;
@@ -1301,7 +1337,16 @@ done:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B37C);
+extern "C" u16 *func_0000B37C(u16 *s) {
+    u16 *p = s;
+    while (*p != 0) {
+        p++;
+        if (*p == 0) {
+            return p + 1;
+        }
+    }
+    return p;
+}
 #endif
 
 #if FW_VERSION < 150

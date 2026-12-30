@@ -446,6 +446,34 @@ void func_000003A8(void)
     D_0000F168->base.result = 2;
     func_00004A18();
 }
+#elif FW_VERSION == 103
+void func_000003A8(void) {
+    if (D_00010450 == 0) {
+        if (D_0000F144 != 0) {
+            u32 i;
+            for (i = 0; i < D_0000F168->dataCount; i++) {
+                func_00004AE8(i, 0);
+            }
+        }
+        D_0000F168->base.result = 2;
+        func_00004A18();
+    }
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+void func_000003A8(void) {
+    if (D_000160F0 == 0) {
+        if (D_0000F144 != 0) {
+            u32 i;
+            for (i = 0; i < D_0000F168->dataCount; i++) {
+                func_00004AE8(i, 0);
+            }
+        }
+        if (D_0000F168 != 0) {
+            D_0000F168->base.result = 2;
+        }
+        func_00004A18();
+    }
+}
 #else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000003A8);
 #endif
@@ -2490,7 +2518,18 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00001F38);
 #if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00001D68);
 
+#if FW_VERSION < 201
+extern "C" void func_00001EA8(paf::PhWidget *w, const char *name, VWStr *str) {
+    if (D_000160F0 == 0) {
+        paf::PhWidget *child = w->FindChild(name, 0);
+        if (child != 0 && str->len != 0) {
+            child->vfuncB0(str, 0);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00001EA8);
+#endif
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00001F14);
 
@@ -3593,7 +3632,22 @@ void func_0000326C(s32 arg0)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000326C(s32 arg0) {
+    if (arg0 == 0) {
+        if (D_0000F144 != 0) {
+            u32 i;
+            for (i = 0; i < D_0000F168->dataCount; i++) {
+                func_00004AE8(i, 0);
+            }
+        }
+        if (D_0000F168 != 0) {
+            D_0000F168->base.result = 1;
+        }
+        func_00004A18();
+    }
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000326C);
 #endif
 

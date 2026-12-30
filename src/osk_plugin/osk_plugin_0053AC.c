@@ -980,7 +980,22 @@ INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000090B0);
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000091B0);
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000091B8);
+extern "C" s32 func_000091B8(OskEdit *unused, VWStr *s) {
+    s32 len = s->len;
+    s32 count = 0;
+    if (len > 0) {
+        const u16 *p = s->buf;
+        s32 i = len;
+        do {
+            if (*p == 0xA) {
+                count++;
+            }
+            p++;
+            i--;
+        } while (i != 0);
+    }
+    return count;
+}
 
 INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000091F4);
 #endif

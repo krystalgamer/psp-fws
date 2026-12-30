@@ -581,11 +581,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002DAF8);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002DB38);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", _ZN14Class_00045238D2Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", _ZN14Class_00045238D1Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", _ZN14Class_00045238D0Ev);
+Class_00045238::~Class_00045238() {
+    func_0002C9E4(this->evfId);
+}
 
 s32 func_0003F0D0(s32 *a0, s32 a1, s32 a2, s32 a3) {
     s32 buf;

@@ -71,6 +71,7 @@ public:
     virtual ~SuObj();
     virtual void m8();
     virtual void mC();
+    virtual void m10();
 };
 #endif
 
@@ -488,7 +489,7 @@ public:
 class Class_000212C0_2 : public Class_00022578 {
 public:
     u8 pad18[0x4];
-    s32 unk1C;
+    UnkPolyObj *unk1C;
 #if FW_VERSION >= 271
     paf::SurfaceRCPtr<paf::Surface> tex;
     s32 unk24;
@@ -1015,6 +1016,10 @@ public:
     u8 unk50;
     u8 unk51;
     u8 unk52;
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    u8 unk53;
+    u8 unk54;
+#endif
 };
 #endif
 

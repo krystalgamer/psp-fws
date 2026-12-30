@@ -1658,11 +1658,29 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000B8AC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN14Class_00020438D2Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN14Class_00020438D1Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN14Class_00020438D0Ev);
+Class_00020438::~Class_00020438() {
+    if (unk50 != 0) {
+        delete (UnkPolyObj *) unk50;
+        unk50 = 0;
+    }
+    if (unk58 != 0) {
+        delete (UnkPolyObj *) unk58;
+        unk58 = 0;
+    }
+    if (unk5C != 0) {
+        delete (UnkPolyObj *) unk5C;
+        unk5C = 0;
+    }
+    if (unk60 != 0) {
+        delete[] (char *) unk60;
+        unk60 = 0;
+    }
+    if (unk6C != 0) {
+        delete (UnkPolyObj *) unk6C;
+        unk6C = 0;
+    }
+    unk64 = 0;
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -1816,13 +1834,41 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_00024F74);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007B24);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000B8AC);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+Class_00020438::~Class_00020438() {
+    if (unk50 != 0) {
+        delete (UnkPolyObj *) unk50;
+        unk50 = 0;
+    }
+    if (unk58 != 0) {
+        delete (UnkPolyObj *) unk58;
+        unk58 = 0;
+    }
+    if (unk5C != 0) {
+        delete (UnkPolyObj *) unk5C;
+        unk5C = 0;
+    }
+    if (unk60 != 0) {
+        delete[] (char *) unk60;
+        unk60 = 0;
+    }
+    if (unk6C != 0) {
+        delete (UnkPolyObj *) unk6C;
+        unk6C = 0;
+    }
+    unk64 = 0;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN14Class_00020438D2Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN14Class_00020438D1Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN14Class_00020438D0Ev);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000BBB0);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007638);

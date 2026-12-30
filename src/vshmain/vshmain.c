@@ -1926,7 +1926,15 @@ s32 func_000009AC(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_000009CC);
+extern "C" {
+extern s32 D_00020918;
+extern s32 D_000208FC;
+void func_00000590(void *);
+}
+extern "C" void func_000009CC(void) {
+    D_00020918 |= 0x200;
+    func_00000590(&D_000208FC);
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_000009FC);
 
@@ -1947,7 +1955,7 @@ void func_000011FC(paf::View *arg0) {
 
     temp_v0 = (VshMainVt *)(((void *) arg0->paf::View::GetInterface(1)));
     if (temp_v0 != NULL) {
-        temp_v0->fn04(&func_0000155C);
+        temp_v0->fn04((M2C_UNK *)&func_0000155C);
     }
     func_00001238();
 }
@@ -2008,7 +2016,21 @@ void func_000014E0(paf::View *view) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain", func_000014E0);
+#if FW_VERSION < 150
+extern "C" void func_00001458(void);
+#else
+extern "C" void func_0000328C(void);
+#endif
+extern "C" void func_000014E0(paf::View *v) {
+    void *iface = v->GetInterface(1);
+    if (iface != 0) {
+#if FW_VERSION < 150
+        ((void (*)(s32, void *, s32))(*(void **)iface))(1, (void *)func_00001458, 0);
+#else
+        ((void (*)(s32, void *, s32))(*(void **)iface))(1, (void *)func_0000328C, 0);
+#endif
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -2128,7 +2150,11 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000328C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain", func_0000155C);
+extern "C" void func_00000BB8(void);
+void func_0000155C(void) {
+    func_00000BB8();
+    func_00000374();
+}
 #endif
 
 #if FW_VERSION < 201

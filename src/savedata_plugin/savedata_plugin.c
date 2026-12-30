@@ -522,7 +522,18 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN16Class_00021CA0_3D2Ev);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00021CA0D2Ev);
+extern "C" void func_000008D0(Class_00021CA0 *);
+extern const char D_00021C80[];
+Class_00021CA0::~Class_00021CA0() {
+    func_000008D0(this);
+    delete unk2C;
+    delete unk20;
+    if (unk14 != NULL) {
+        unk14->m10();
+    }
+    delete unk24;
+    vsh::FixedAlloc::Instance()->Unlock(D_00021C80);
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
@@ -542,10 +553,6 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN16Class_00021CA0_3D0Ev);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00021CA0D1Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin", _ZN14Class_00021CA0D0Ev);
-
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021C80);
 #endif
 

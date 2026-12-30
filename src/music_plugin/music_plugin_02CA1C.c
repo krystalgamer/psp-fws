@@ -315,12 +315,6 @@ Class_0005E058::Class_0005E058() : unk18(0), unk1C(0), unk20(0), unk24(0) {
 #endif
 
 #if FW_VERSION == 100
-Class_0005E058::~Class_0005E058() {
-    if (this->unk24) {
-        delete[] this->unk24;
-        this->unk24 = 0;
-    }
-}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -356,14 +350,16 @@ struct Self2D258 {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_02CA1C", _ZN14Class_0005E058D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_02CA1C", _ZN14Class_0005E058D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_02CA1C", _ZN14Class_0005E058D0Ev);
 #endif
 
 #if FW_VERSION < 201
+Class_0005E058::~Class_0005E058() {
+    if (this->unk24) {
+        delete[] this->unk24;
+        this->unk24 = 0;
+    }
+}
+
 s32 Self2D258::Init() {
     Self2D258 *self = this;
     s32 r = func_0002CE88((s32) self, 0, 0);

@@ -1,6 +1,8 @@
 _ZTV16Class_00024550_2 = 0x00025640;
 _ZTV14Class_00024550 = 0x00025640;
 _ZTV16Class_000245B8_2 = 0x000256A8;
+func_000038B0 = _ZN16Class_000245B8_2C2Ev;
+func_00009FD8 = _ZN16Class_000245B8_2C1Ev;
 _ZTV14Class_00024EC8 = 0x00026008;
 _ZTV22Class_00023FE0_v100_b2 = 0x00026028;
 _ZTV14Class_00024EF0 = 0x00026060;
@@ -57,3 +59,6 @@ _ZN6VWStrCD1Ev = _ZN12Str_000038CCD1Ev;
 sceVshCommonUtil_8727574A = vshRegSysconfOpenRegistry;
 sceVshCommonUtil_53CF01CA = vshRegSysconfGetRegistry;
 sceVshCommonUtil_3E95607D = vshRegSysconfCloseRegistry;
+_ZN12Arr_0000970CD1Ev = func_00009658;
+_ZN14Class_000260E87CleanupEi = func_0001B3F0;
+_ZN14Class_000261587CleanupEv = func_00004460;

@@ -2692,7 +2692,17 @@ void func_00018AE0(VecHeader *arg0) {
     arg0->capacity = 0;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00009658);
+extern "C" void func_00009658(Arr_0000970C *a) {
+    typedef void *T;
+    T *d = (T *) a->data;
+
+    if (d != 0) {
+        for (s32 i = a->count - 1; i >= 0; i--) {
+            d[i].~T();
+        }
+        sce_paf_private_free2(d);
+    }
+}
 
 void PArr_00018B30::PushBack(const s32 &v) {
     s32 *p;

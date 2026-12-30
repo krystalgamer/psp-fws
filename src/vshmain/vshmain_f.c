@@ -164,7 +164,12 @@ s32 func_0001A2A8(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_f", func_0001A2B0);
+extern "C" void func_0001A2B0(s32 arg0, s32 arg1) {
+    if (arg1 >= 2) {
+        func_0001A214(0);
+    }
+    func_0001A214(1);
+}
 
 s32 func_0001A2E8(void) {
     return 0;

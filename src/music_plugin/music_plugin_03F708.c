@@ -59,7 +59,16 @@ extern "C" s32 func_0003F7C0(MusicMainObj *arg0, s32 arg1, s32 arg2) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_03F708", func_0003F804);
+extern "C" void func_00040770(s32, s32, s32, s32, s32 *);
+extern "C" s32 func_0003F804(s32 *a0, s32 a1, s32 a2, s32 a3) {
+    s32 res;
+    if (a0[1] == 0) {
+        return 0x100A;
+    }
+    res = -1;
+    func_00040770(a0[1], a1, a2, a3, &res);
+    return res;
+}
 
 extern "C" s32 func_0003F840(MusicMainObj *arg0, s32 arg1) {
     s32 ret = 0x100A;

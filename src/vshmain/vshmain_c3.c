@@ -785,7 +785,10 @@ extern "C" void func_0001DB84(paf::PhWidget *w) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_00014098);
 
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_000141F4);
+extern "C" void func_000141F4(void) {
+    func_00007CF0(1, 4);
+    D_00020E80->PageClose(D_0002AC20);
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_00014228);
 #endif

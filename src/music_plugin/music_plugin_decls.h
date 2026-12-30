@@ -488,7 +488,7 @@ public:
     s32 unk18;
     s32 unk1C;
     s32 unk20;
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     Elem24 *unk24;
 #else
     s32 unk24;

@@ -1326,12 +1326,10 @@ void func_00007824(SuStateObj *arg0, s32 arg1) {
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000EC00);
 
-Class_000200B8::Class_000200B8(s32 arg1, s32 arg2) : Class_0001FEA0((int) (arg1)) {
-    new ((u8 *) this + 0x24) paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)0);
+Class_000200B8::Class_000200B8(s32 arg1, s32 arg2) : Class_0001FEA0((int) (arg1)), tex(0) {
     this->unk28 = arg2;
     this->unk1C = 0;
     func_0000EE7C((s32) this);
-
 }
 #endif
 
@@ -1358,11 +1356,9 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020010);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_000200B8D2Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_000200B8D1Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", _ZN14Class_000200B8D0Ev);
+Class_000200B8::~Class_000200B8() {
+    Clear();
+}
 #endif
 
 #if FW_VERSION < 150
