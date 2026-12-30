@@ -4139,7 +4139,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000A584);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000A5E4);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000A6C8);
+extern "C" void func_0000A6E4(s32);
+extern "C" void func_0000A6C8(s32 arg0, s32 arg1, s32 arg2) {
+    func_0000A6E4(arg2);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000A6E4);
 #endif
@@ -5887,7 +5890,10 @@ void func_0000E208(paf::PhXmList *list) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000EF5C);
+extern "C" void func_0000EF5C(paf::PhXmList *list) {
+    list->UpdateItems();
+    list->BlinkStart(0.0f);
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

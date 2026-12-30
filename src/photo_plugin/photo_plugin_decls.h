@@ -53,6 +53,7 @@ namespace paf {
 class PhXmList : public PhWidget {
 public:
     int UpdateItems();
+    int BlinkStart(float);
     void DeleteItem(int item, float time);
     static const char *WidgetType();
     int SetItemType(int, int);

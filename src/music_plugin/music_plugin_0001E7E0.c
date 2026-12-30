@@ -1315,7 +1315,26 @@ extern "C" s32 func_0001E3D0(s32 arg0, s32 **arg1) {
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103 || FW_VERSION == 150
+#if FW_VERSION == 103
+extern "C" void func_0001FCF8(MusicThreadCtrl *, s32, s32);
+extern "C" void func_0001FCC0(MusicThreadCtrl *);
+#else
+extern "C" void func_0001F774(MusicThreadCtrl *, s32, s32);
+extern "C" void func_0001F73C(MusicThreadCtrl *);
+#endif
+void func_0001E42C(MusicThreadCtrl *arg0) {
+#if FW_VERSION == 103
+    func_0001FCF8(arg0, 0x80, 0x800);
+    func_0001FCC0(arg0);
+#else
+    func_0001F774(arg0, 0x80, 0x800);
+    func_0001F73C(arg0);
+#endif
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001E42C);
 #endif
 
