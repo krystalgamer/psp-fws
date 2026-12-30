@@ -2579,7 +2579,7 @@ struct RInsIt_26C4 {
 extern "C" void func_00002C40(V_2630 *a, int n);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" void func_000026C4(RInsVec_26C4 *a, const RInsIt_26C4 &pos, RInsIt_26C4 first, RInsIt_26C4 last) {
     s32 idx;
     if (a->size == 0) {
@@ -5520,17 +5520,25 @@ extern "C" PSJSValue func_00008E78(void *, void *);
 extern "C" PSJSValue func_0001ADF8(void *, void *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_00008EC8(char *buf, char *obj, void *a2, bool run) {
     if (run) {
         PSJSValue fn;
         fn.impl = 0;
         {
+#if FW_VERSION < 150
             PafDispatchLock lock;
+#else
+            ViewCsLock_150 lock;
+#endif
             fn = func_00008E78(obj, a2);
         }
         if (fn.impl != 0 && ((s32 *)fn.impl)[1] != 0) {
+#if FW_VERSION < 150
             PSJSContext *ctx = (PSJSContext *)(obj + 0xE8);
+#else
+            PSJSContext *ctx = (PSJSContext *)(obj + 0xEC);
+#endif
             PSJSValue arg = func_0001ADF8(ctx, buf);
             PSJSValue args[1] = { PSJS_BuildValue_TemporaryObject(*ctx) };
             PSJSValue ret;
@@ -6022,7 +6030,10 @@ struct View_A614 {
 } while (0)
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
+#if FW_VERSION >= 151
+extern "C" void func_00033F80(void *, void *, s32, void *, void **, u32 *);
+#endif
 extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000A614(const paf::View *self_v, s32 node) {
     const paf::View *self = self_v;
     if (PAF_Resource_DOMGetNodeType((Unk_scePaf_D6CD39AF_0 *)node) != 0x401) {
@@ -6044,7 +6055,11 @@ extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000A614(const paf::View *self_v
     if (self->f1E0 != 0) {
         func_0000F610((void *)self->resource, node, &buf, &size);
     } else if (self->res54 != 0) {
+#if FW_VERSION >= 151
+        func_00033F80((void *)self->resource, (void *)self->res54, node, &tag[0], &buf, &size);
+#else
         func_00034888((void *)self->resource, (void *)self->res54, node, &tag[0], &buf, &size);
+#endif
     } else {
         void *handle;
         func_00011418((Res_11418 *)self->resource, node, (s32)&handle, (s32)&tag[1], (s32)&buf, (s32)&size);
@@ -6104,9 +6119,7 @@ extern "C" paf::SurfaceRCPtr<paf::Surface> func_0000A614(const paf::View *self_v
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini", func_0000A614);
-#endif
+
 
 #if FW_VERSION < 201
 extern char D_000D1854[];

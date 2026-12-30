@@ -488,7 +488,7 @@ struct Vec_21358 {
 };
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 void Vec_21358::Resize(s32 new_size) {
     if (new_size < this->size) {
         s32 cap = this->cap;
@@ -519,7 +519,7 @@ void Vec_21358::Resize(s32 new_size) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 200 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00021358);
 #endif
 
@@ -1047,7 +1047,7 @@ static inline const u16 *str_cstr_22650(const psjsstring &s) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 PSJSValue ArrObj_22650::DefaultValueArray(int) {
     PSJSValue ret;
     ret.impl = 0;
@@ -1085,7 +1085,7 @@ PSJSValue ArrObj_22650::DefaultValueArray(int) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 200 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00022650);
 #endif
 
@@ -1271,7 +1271,7 @@ static inline void assign_str_22f18(psjsstring &dst, const psjsstring &src) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 int PSJSBuiltins::Array_Join(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     bool isArr = false;
     ArrObj_22C60 *arr = 0;
@@ -1346,7 +1346,7 @@ int PSJSBuiltins::Array_Join(const PSJSContext &ctx, const PSJSValue &self, int,
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 200 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00022F18);
 #endif
 
@@ -1534,7 +1534,7 @@ int PSJSBuiltins::Array_Reverse(const PSJSContext &ctx, const PSJSValue &self, i
 extern "C" PSJSValue func_00031BC4(const PSJSValue *, const PSJSContext &);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 int PSJSBuiltins::Array_Shift(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     PSJSObject *obj = 0;
     ArrObj_22C60 *arr = 0;
@@ -1609,7 +1609,7 @@ int PSJSBuiltins::Array_Shift(const PSJSContext &ctx, const PSJSValue &self, int
 extern "C" int func_0002EED4(psjsstring *, psjsstring *);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 200 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00023F24);
 #endif
 
@@ -1727,7 +1727,7 @@ bool PSJSBuiltins::Array_Slice(const PSJSContext &ctx, PSJSValue &self, int, int
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 int PSJSBuiltins::Array_Sort(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     Class_000FE880 *out = new Class_000FE880(ctx);
     ret = PSJSValueImpl::NewFromPool(ctx, (PSJSObject *)out);
@@ -1865,7 +1865,7 @@ int PSJSBuiltins::Array_Sort(const PSJSContext &ctx, const PSJSValue &self, int,
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 200 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00024994);
 #endif
 
@@ -1926,7 +1926,7 @@ Class_000FE880::~Class_000FE880() {
 extern int D_000FE940;
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 Class_000FE940::Class_000FE940(PSJSContext const &c, u8 flag) : PSJSObject(c) {
     char *rt = *(char **)&c;
     unk1C = flag;
@@ -1947,7 +1947,7 @@ struct PSJSBoolean_255CC : PSJSObject {
 };
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 200 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00025514);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00025570);
@@ -4144,6 +4144,10 @@ int PSJSBuiltins::Func_Apply(const PSJSContext &ctx, const PSJSValue &self, int,
 }
 #endif
 
+#if FW_VERSION == 151
+INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002AA14);
+#endif
+
 #if FW_VERSION < 201
 struct PSJSValInit_2abc4 : PSJSValue {
     PSJSValInit_2abc4() { impl = 0; }
@@ -4153,9 +4157,7 @@ extern "C" int func_00031DD0(const PSJSValue *, const unsigned short *);
 extern "C" int func_00031F28(const PSJSValue *, const PSJSContext &, int, PSJSValue *);
 #endif
 
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002AA14);
-#endif
+
 
 #if FW_VERSION < 201
 int PSJSBuiltins::Func_Call(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
@@ -4674,7 +4676,7 @@ extern "C" void func_0002C278(RbTree_2C278 *tree, RbNode_2C278 *x, RbNode_2C278 
 // symbol: func_0002BEAC_v100
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" void func_0002BEAC_v100(RbTree_2BEAC *tree, RbNode_2BEAC *z) {
     RbNode_2BEAC *y;
     RbNode_2BEAC *p;
@@ -4805,7 +4807,7 @@ extern "C" void *func_0002767C(u32);
 extern "C" void func_0002C45C(void *, void *);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 200 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002C8EC);
 #endif
 

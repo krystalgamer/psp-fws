@@ -194,7 +194,7 @@ extern "C" void func_0000F7B0(RbTree_F7B0 *tree, RbNode_F7B0 *x, RbNode_F7B0 *p)
 // symbol: func_0000F3F0
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 void RbTree_F3F0::Fn_0000F3F0(RbNode_F3F0 *z) {
     RbNode_F3F0 *y;
     RbNode_F3F0 *p;
@@ -266,7 +266,7 @@ void RbTree_F3F0::Fn_0000F3F0(RbNode_F3F0 *z) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_00DD54", func_0000F3F0);
 #endif
 
