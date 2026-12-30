@@ -7299,7 +7299,36 @@ void func_000C80F8(s16 arg0) {
     func_000D1EA4();
 }
 
+#if FW_VERSION < 200
+extern "C" void func_000C811C(s16 a0) {
+    s16 s1 = D_00122258.unk18C0;
+    s16 s0 = D_00122258.unk18C2;
+    func_000CB504(0);
+    u16 c8 = D_00122258.unk18C8;
+    D_00122258.unk18C2 = s0;
+    D_00122258.unk18C0 = s1;
+    D_00122258.unk24DE = D_00122258.unk18BE;
+    D_00122258.unk18CC = 0;
+    D_00122258.unk18CA = 0;
+    if ((s16)c8 < D_00122258.unk3F86) {
+        D_00122258.unk3F86 = c8;
+        D_00122258.unk3F88 = D_00122258.unk3F8A[(s16)c8];
+    }
+    D_00122258.unk3D52 = 3;
+    func_000C27F0();
+    func_000CAFC0();
+    D_00122258.unk18CC = 0;
+    D_00122258.unk18CA = 0;
+    D_00122258.unk24DA = D_00122258.unk24DC = D_00122258.unk3F86 = D_00122258.unk18BE = D_00122258.unk23C4[D_00122258.unk18C0];
+    D_00122258.unk3F88 = D_00122258.unk3F8A[D_00122258.unk3F86];
+    D_00122258.unk18C8 = 0;
+    func_000C264C(0);
+    D_00122258.unk18D6 = 2;
+    func_000C7F60(a0);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C811C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C8218);
 
@@ -7492,7 +7521,36 @@ extern "C" void func_000C8B48(void) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C8B48);
 #endif
 
+#if FW_VERSION < 200
+extern "C" s32 func_000CEC1C(u8, u8);
+extern "C" s32 func_000CEC98(u8);
+extern "C" s32 func_000C8C70(u8 a0, u8 a1, u8 a2, u8 *dst) {
+    if (func_000CEC1C(a1, a2) != 0) {
+        if (a0 == 0xDE && a2 == 0xDE) {
+            return 0;
+        }
+        if (a0 == 0xDF && a2 == 0xDF) {
+            return 0;
+        }
+        dst[0] = a1;
+        dst[1] = a0;
+        return 2;
+    }
+    if ((a0 == 0xDE && func_000CEC98(a1) != 0) || (a0 == 0xDF && func_000CECD8(a1) != 0)) {
+        dst[0] = a1;
+        dst[1] = a0;
+        return 2;
+    }
+    if (a0 == 0xDE && a1 == 0xAF) {
+        dst[0] = 0xC2;
+        dst[1] = 0xDE;
+        return 2;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C8C70);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C8D84);
 

@@ -2510,7 +2510,7 @@
     "func_000C7B6C": "void func_000C7B6C(s16 arg0);",
     "func_000C7B7C": "s32 func_000C7B7C(void);",
     "func_000C80F8": "void func_000C80F8(s16 arg0);",
-    "func_000C811C": "s32 func_000C811C(s32);",
+    "func_000C811C": "#if FW_VERSION < 200\nvoid func_000C811C(s16);\n#else\ns32 func_000C811C(s32);\n#endif",
     "func_000C8440": "s32 func_000C8440(s32);",
     "func_000C84A4": "void func_000C84A4(void);",
     "func_000C9458": "void func_000C9458(s32);",
