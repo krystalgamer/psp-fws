@@ -9460,8 +9460,13 @@ void func_000B36C8(void);
 s32 func_000B3804(s32, s32, s32, s32);
 s16 func_000B3C58(u8 *arg0);
 void func_000B3C80(s32 arg0, s32 arg1);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s16 func_000B3C9C(u8 *dst, const u8 *src, u8 delim);
+void func_000B3D68(u8 *dst, s16 n);
+#else
 s32 func_000B3C9C(s32, s32, s32);
 s32 func_000B3D68(s32, s32);
+#endif
 s32 func_000B4038(s32, s32, s32, s32, s32);
 void func_000B4274(s16 arg0, s16 arg1, s32 arg2, s32 arg3);
 s32 func_000B42AC(s32, s32, s32, s32, s32);
