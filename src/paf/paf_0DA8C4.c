@@ -1291,11 +1291,133 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClock7GetTimeERNS0_10datetime_t
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 200
+struct Spin_8593C {
+    u8 pad0[0x344];
+    s32 f344;
+};
+struct Clock_8593C {
+    u8 pad0[0x330];
+    s32 f330;
+    u8 pad334[0x28];
+    s32 f35C;
+    s32 dirty360;
+    u8 pad364[0x1C];
+    u16 year380;
+    u8 month382;
+    u8 day383;
+    u8 hour384;
+    u8 min385;
+    u8 sec386;
+    u8 pad387[0x71];
+    Spin_8593C *w3F8;
+    s32 SetField(u32 field, s32 val);
+    s32 GetField(u32 field, s32 *out);
+    s32 ClampDateTime();
+};
+s32 Clock_8593C::SetField(u32 field, s32 val) {
+    if (this->f330 == 0) {
+        return -1;
+    }
+    if (this->f35C != 0) {
+        return -1;
+    }
+    switch (field) {
+    case 0:
+        if (this->year380 == val) return 0;
+        this->year380 = (u16)val;
+        break;
+    case 1:
+        if (this->month382 == val) return 0;
+        this->month382 = (u8)val;
+        break;
+    case 2:
+        if (this->day383 == val) return 0;
+        this->day383 = (u8)val;
+        break;
+    case 3:
+        if (this->hour384 == val) return 0;
+        this->hour384 = (u8)val;
+        break;
+    case 4:
+        if (this->min385 == val) return 0;
+        this->min385 = (u8)val;
+        break;
+    case 5:
+        if (this->sec386 == val) return 0;
+        this->sec386 = (u8)val;
+        break;
+    default:
+        return -1;
+    }
+    return this->ClampDateTime();
+}
+s32 Clock_8593C::GetField(u32 field, s32 *out) {
+    if (this->f330 == 0) {
+        return -1;
+    }
+    switch (field) {
+    case 0: *out = this->year380; break;
+    case 1: *out = this->month382; break;
+    case 2: *out = this->day383; break;
+    case 3: *out = this->hour384; break;
+    case 4: *out = this->min385; break;
+    case 5: *out = this->sec386; break;
+    case 6: *out = this->w3F8->f344; break;
+    default: return -1;
+    }
+    return 0;
+}
+extern "C" s32 func_000DD220(void *, s32, s32);
+s32 Clock_8593C::ClampDateTime() {
+    s32 ret = 1;
+    if (this->month382 > 12) {
+        this->month382 = 12;
+        ret = 2;
+    } else if (this->month382 == 0) {
+        this->month382 = 1;
+        ret = 2;
+    }
+    s32 maxDay = func_000DD220(this, this->year380, this->month382);
+    if (this->day383 > maxDay) {
+        this->day383 = (u8)maxDay;
+        ret = 2;
+    }
+    if (this->hour384 > 23) {
+        this->hour384 = 23;
+        ret = 2;
+    }
+    if (this->min385 > 59) {
+        this->min385 = 59;
+        ret = 2;
+    }
+    if (this->sec386 > 59) {
+        this->sec386 = 59;
+        ret = 2;
+    }
+    if ((u16)(this->year380 - 2000) >= 100U) {
+        if (this->year380 < 2000) {
+            this->year380 = 2000;
+        } else if (this->year380 >= 2100) {
+            this->year380 = 2099;
+        }
+        this->month382 = 1;
+        this->day383 = 1;
+        this->hour384 = 0;
+        this->min385 = 0;
+        this->sec386 = 0;
+        ret = 2;
+    }
+    this->dirty360 = 1;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00085868);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_0008593C);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000859C0);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -1456,10 +1578,6 @@ void func_000DD9C8(struct Unk_func_000DD9C8_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDA10);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 200
 struct Obj_841B0_150 : public paf::PhWidget {
     s32 f330;
@@ -1480,14 +1598,49 @@ struct Obj_841B0_150 : public paf::PhWidget {
     paf::PhWidget *a3D0[4];
     paf::PhSpin *a3E0[6];
     paf::PhSpin *w3F8;
+    int ReleaseFocus_150(bool flag);
+    void SetColor_150(const vec4 &c);
+    s32 HandleFocusSwitch(paf::PhEvent *ev);
     s32 SyncSpins();
 };
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000841B0);
+int Obj_841B0_150::ReleaseFocus_150(bool flag) {
+    if (this->f35C != 0) {
+        func_000DDFC8((s32)this, -1);
+    }
+    return paf::PhWidget::ReleaseFocus(flag);
+}
+void Obj_841B0_150::SetColor_150(const vec4 &c) {
+    *(vec4 *)((u8 *)this + 0x210) = clamp4(c, 0.0f, 1.0f);
+    if (this->f330 != 0) {
+        for (s32 i = 0; i < 4; i++) {
+            ((void (*)(void *, const vec4 &))(*(void ***)this->a3D0[i])[0x50 / 4])(this->a3D0[i], c);
+        }
+        for (s32 i = 0; i < 6; i++) {
+            ((void (*)(void *, const vec4 &))(*(void ***)this->a3E0[i])[0x50 / 4])(this->a3E0[i], c);
+        }
+        ((void (*)(void *, const vec4 &))(*(void ***)this->w3F8)[0x50 / 4])(this->w3F8, c);
+    }
+}
+extern const u32 k_pad_841B0[2] = { 0, 0 };
+s32 Obj_841B0_150::HandleFocusSwitch(paf::PhEvent *ev) {
+    u8 key = ((u8 *)ev)[8];
+    if (key == 3) {
+        if (this->focusIdx334 != 0) return 0;
+        goto check_right;
+    }
+    if (key == 4) {
+    check_right:
+        if (this->focusIdx334 != 5 && this->mode358 == 1) return 0;
+        if (this->focusIdx334 != 6 && this->mode358 == 2) return 0;
+    }
+    return paf::PhWidget::HandleFocusSwitchEvent(ev);
+}
+#elif FW_VERSION >= 200
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDA10);
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDA68);
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDA68);
-
 void func_000DDAF0(s32 arg0) {
     func_000DDB1C();
     ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateState();
@@ -3170,7 +3323,28 @@ void Obj_86BC8::HideItem(s32 idx) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086FB8);
+struct Obj_86FB8 {
+    u8 pad0[0x324];
+    float h324;
+    u8 pad328[0x14];
+    float y33C;
+    u8 pad340[0x14];
+    s32 flags354;
+    paf::PhWidget *container358;
+    void UpdatePos();
+};
+void Obj_86FB8::UpdatePos() {
+    float y = this->y33C;
+    switch (this->flags354 & 0xF0) {
+    case 0:
+        y += this->h324 * 0.5f;
+        break;
+    case 0x20:
+        y += this->h324;
+        break;
+    }
+    this->container358->SetPos_ontimer(vec4(0.0f, y, 0.0f, 1.0f), 0);
+}
 #endif
 
 #if FW_VERSION == 282

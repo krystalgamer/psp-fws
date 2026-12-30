@@ -1221,3 +1221,11 @@ func_000C6034 = _ZN10Surf_C60346MethodEP13FreeNodeC6034i;
 func_000C354C = _ZN10Surf_C354C9SetStrideEi;
 func_0011D1FC = _ZN10Surf11D1FC7SetModeEii;
 func_0011DFF8 = _ZN10Surf11DFF86MethodEv;
+
+func_0008593C = _ZN11Clock_8593C8GetFieldEjPi;
+func_000DDA10 = _ZN13Obj_841B0_15016ReleaseFocus_150Eb;
+func_000841B0 = _ZN13Obj_841B0_15012SetColor_150ERK4vec4;
+func_000DDA68 = _ZN13Obj_841B0_15017HandleFocusSwitchEPN3paf7PhEventE;
+func_00086FB8 = _ZN9Obj_86FB89UpdatePosEv;
+func_00085868 = _ZN11Clock_8593C8SetFieldEji;
+func_000859C0 = _ZN11Clock_8593C13ClampDateTimeEv;
