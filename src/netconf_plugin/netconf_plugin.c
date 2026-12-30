@@ -2853,7 +2853,19 @@ void func_000025C8(NetconfCallback cb)
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000025C8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" NetconfCallback func_000008B4(void) {
+    NetconfCallback cb = D_00020404;
+
+    if (cb != 0) {
+        cb(func_000001BC());
+        D_00020404 = 0;
+    }
+    return cb;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000008B4);
 #endif
 

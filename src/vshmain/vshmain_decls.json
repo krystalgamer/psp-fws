@@ -1490,7 +1490,7 @@
     "D_0003CF4C": "extern s32 D_0003CF4C;",
     "D_0003CF70": "extern void *D_0003CF70;",
     "PRX_ZERO": "extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */",
-    "func_0000155C": "extern M2C_UNK func_0000155C;",
+    "func_0000155C": "void func_0000155C(void);",
     "func_0000436C": "extern M2C_UNK func_0000436C;",
     "func_00007E94": "extern s32 func_00007E94;",
     "func_0000FC30": "extern M2C_UNK func_0000FC30;",

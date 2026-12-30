@@ -1955,7 +1955,7 @@ void func_000011FC(paf::View *arg0) {
 
     temp_v0 = (VshMainVt *)(((void *) arg0->paf::View::GetInterface(1)));
     if (temp_v0 != NULL) {
-        temp_v0->fn04(&func_0000155C);
+        temp_v0->fn04((M2C_UNK *)&func_0000155C);
     }
     func_00001238();
 }
@@ -2150,7 +2150,11 @@ INCLUDE_ASM("nonmatchings/vshmain", func_0000328C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain", func_0000155C);
+extern "C" void func_00000BB8(void);
+void func_0000155C(void) {
+    func_00000BB8();
+    func_00000374();
+}
 #endif
 
 #if FW_VERSION < 201

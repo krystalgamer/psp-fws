@@ -1745,11 +1745,12 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F4A4);
 Class_0005F860::Class_0005F860() : unk4(0) {
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", _ZN14Class_0005F860D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", _ZN14Class_0005F860D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", _ZN14Class_0005F860D0Ev);
+Class_0005F860::~Class_0005F860() {
+    if (unk4) {
+        delete (Class_0005D078 *) unk4;
+        unk4 = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041CBC);
 

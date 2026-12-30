@@ -140,7 +140,17 @@ void func_0000F8C4(SuStateObj *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 201) || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION >= 102 && FW_VERSION < 201
+Class_000212C0_2::~Class_000212C0_2() {
+    if (unk1C != 0) {
+        delete unk1C;
+        unk1C = 0;
+    }
+    func_00005A64(&tex, 0);
+}
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN16Class_000212C0_2D2Ev);
 #endif
 
@@ -154,7 +164,7 @@ Class_000212C0::~Class_000212C0() {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 201) || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN16Class_000212C0_2D1Ev);
 #endif
 
@@ -164,7 +174,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00010BA8);
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00010984);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 201) || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", _ZN16Class_000212C0_2D0Ev);
 #endif
 

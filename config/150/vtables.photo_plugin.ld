@@ -47,3 +47,7 @@ _ZTV11PhItemTask0 = 0x00024590;
 _ZTV12PhSlideView1 = D_000314A8 - 8;
 _ZTV12PhSlideView0 = D_000314B8 - 8;
 _ZN13PhAsyncLoader9LoadStageEPFviEi = func_0000529C;
+_ZN12Arr_0000970CD1Ev = func_00009658;
+_ZN16Class_00024FA8_27CleanupEv = func_00005100;
+_ZN16Class_00024F70_27CleanupEi = func_0001BBD4;
+_ZN16Class_00024FE0_27CleanupEv = func_00004460;

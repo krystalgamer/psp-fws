@@ -465,13 +465,21 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_000200B8 is data (vptr = label - 8 + 8) */
+extern "C" void func_000042A8(void *, void *);
 class Class_000200B8 : public Class_0001FEA0 {
 public:
     s32 unk18;
-    s32 unk1C;
+    UnkPolyObj *unk1C;
     s32 unk20;
-    s32 unk24;
+    paf::SurfaceRCPtr<paf::Surface> tex;
     s32 unk28;
+    void Clear() {
+        if (unk1C != 0) {
+            delete unk1C;
+            unk1C = 0;
+        }
+        func_000042A8(&tex, 0);
+    }
     Class_000200B8(s32 arg1, s32 arg2);
     Class_000200B8();
     virtual ~Class_000200B8();

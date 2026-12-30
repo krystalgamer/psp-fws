@@ -331,11 +331,12 @@ Class_00060938::Class_00060938() : unk4(VBR_STATE_UNREAD), unk1C(-1), unk20(TAG_
 Class_00060938::Class_00060938(Class_00060948 *arg1, Class_000608F0 *arg2) : unk4(VBR_STATE_UNREAD), unk1C(-1), unk20(TAG_STATE_UNREAD), unk24(0), unk28(arg1), unk2C(arg2), unk30(-1), unk34(-1) {
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", _ZN14Class_00060938D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", _ZN14Class_00060938D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", _ZN14Class_00060938D0Ev);
+Class_00060938::~Class_00060938() {
+    if (this->unk24) {
+        delete[] this->unk24;
+    }
+    this->unk24 = 0;
+}
 
 void *func_0004C948(void *arg0) {
     return (u8 *) arg0 + 4;

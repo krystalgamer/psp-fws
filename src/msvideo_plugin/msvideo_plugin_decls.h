@@ -616,6 +616,10 @@ public:
 /* vtable _ZTV16Class_00061910_2 is data (vptr = label - 8 + 8) */
 class Class_00061910_2 {
 public:
+    s32 unk4;
+    s32 unk8;
+    Class_00061910_2 *unkC;
+    void Cleanup(s32);
     virtual ~Class_00061910_2();
 };
 #endif
@@ -624,6 +628,9 @@ public:
 /* vtable _ZTV16Class_00061910_3 is data (vptr = label - 8 + 8) */
 class Class_00061910_3 {
 public:
+    s32 unk4;
+    Class_00061910_3 *unk8;
+    Class_00061910_3 *unkC;
     virtual ~Class_00061910_3();
 };
 #endif

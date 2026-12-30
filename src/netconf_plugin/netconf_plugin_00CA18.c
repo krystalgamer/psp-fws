@@ -41,16 +41,17 @@ s32 func_0000CA18(paf::View *a, s32 b, void *c) {
 INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CA18);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0000CAFC(void) {
+#if FW_VERSION >= 102
+    if (D_000131C0 == 0) {
+        return -1;
+    }
+#endif
     D_000131C0->PageCloseAll();
     D_000131C0 = 0;
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CAFC);
 #endif
 
 #if FW_VERSION == 100
