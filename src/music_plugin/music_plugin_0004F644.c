@@ -41,17 +41,11 @@ extern "C" char D_00060A80[];
 extern "C" char D_00060AA8[];
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 103
 Class_00060B08::Class_00060B08()
     : unk4(0), m08((void *)D_00060A38), m10(D_00060A5C), unk18(-1), unk1C(2),
       m20((void *)D_00060A80), m28(D_00060AA8), unk30(0) {
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0004F6EC);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0004F774);
 #endif
 
 #if FW_VERSION < 201
@@ -60,7 +54,7 @@ extern "C" char D_00060AD0[];
 extern "C" void func_0004FD3C(void);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 103
 Class_00060B08::Class_00060B08(s32 arg1)
     : unk4(0), m08((void *)D_00060A38), m10(D_00060A5C), unk18(-1), unk1C(2),
       m20((void *)D_00060A80), m28(D_00060AA8), unk30(0) {
@@ -69,7 +63,7 @@ Class_00060B08::Class_00060B08(s32 arg1)
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 260)
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0004F7FC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0004F8BC);
@@ -84,13 +78,17 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004F644", _ZN14Class_00089D20D0Ev);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0004F6EC);
+Class_00060B08::Class_00060B08()
+    : unk4(0), m08((void *)D_00060A38), m10(D_00060A5C), unk18(-1), unk1C(2),
+      m20((void *)D_00060A80), m28(D_00060AA8), unk30(0) {
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0004F774);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0004F7FC);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_0004F8BC);
+Class_00060B08::Class_00060B08(s32 arg1)
+    : unk4(0), m08((void *)D_00060A38), m10(D_00060A5C), unk18(-1), unk1C(2),
+      m20((void *)D_00060A80), m28(D_00060AA8), unk30(0) {
+    Class_00060B08 *self = this;
+    func_0002DCD4(D_00060AD0, &this->unk18, (void *)func_0004FD3C, 4, &self, (s32)arg1, 0x10000);
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

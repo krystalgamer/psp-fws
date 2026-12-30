@@ -90,7 +90,7 @@ Class_00060B30::~Class_00060B30() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_00060B50::Class_00060B50() {
     this->unk3C = 0;
     this->unk40 = 0;
@@ -100,45 +100,6 @@ Class_00060B50::Class_00060B50(s32 arg1) : Class_00060B08(arg1) {
     this->unk3C = 0;
     this->unk40 = 0;
 }
-
-Class_00060B50::~Class_00060B50() {
-}
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_0004FF48);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_0004FFA0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_0004FFF8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_00050060);
-
-Class_00060B50::~Class_00060B50() {
-}
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_0004FF48);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_0004FFA0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_0004FFF8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_00050060);
-
-Class_00060B50::~Class_00060B50() {
-}
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_0004FF48);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_0004FFA0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_0004FFF8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_00050060);
 
 Class_00060B50::~Class_00060B50() {
 }
