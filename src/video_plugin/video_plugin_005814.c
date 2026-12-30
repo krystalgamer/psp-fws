@@ -2822,11 +2822,21 @@ INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000D4BC);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_005814", _ZN16Class_00041E10_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", _ZN16Class_00041E10_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", _ZN16Class_00041E10_2D0Ev);
+extern "C" void func_00001A80(void *, s32);
+Class_00041E10_2::~Class_00041E10_2() {
+    if (this->unk10) {
+        func_00001A80(this->unk10, 0);
+    }
+    if (this->unk8) {
+        delete this->unk8;
+        this->unk8 = 0;
+    }
+    if (this->unkC) {
+        delete this->unkC;
+        this->unkC = 0;
+    }
+    D_00045A78 = 0;
+}
 #endif
 
 #if FW_VERSION == 100
