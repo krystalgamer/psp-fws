@@ -256,7 +256,37 @@ void func_000E2DB8(s16 arg0) {
     func_000ECB64();
 }
 
+#if FW_VERSION < 200
+extern "C" void func_000E2C20(s16);
+extern "C" void func_000E2DDC(s16 a0) {
+    s16 s1 = D_00162460.unk18C0;
+    s16 s0 = D_00162460.unk18C2;
+    func_000E61C4(0);
+    u16 c8 = D_00162460.unk18C8;
+    D_00162460.unk18C2 = s0;
+    D_00162460.unk18C0 = s1;
+    D_00162460.unk24DE = D_00162460.unk18BE;
+    D_00162460.unk18CC = 0;
+    D_00162460.unk18CA = 0;
+    if ((s16)c8 < D_00162460.unk3F86) {
+        D_00162460.unk3F86 = c8;
+        D_00162460.unk3F88 = D_00162460.unk3F8A[(s16)c8];
+    }
+    D_00162460.unk3D52 = 3;
+    func_000DD4B0();
+    func_000E5C80();
+    D_00162460.unk18CC = 0;
+    D_00162460.unk18CA = 0;
+    D_00162460.unk24DA = D_00162460.unk24DC = D_00162460.unk3F86 = D_00162460.unk18BE = D_00162460.unk23C4[D_00162460.unk18C0];
+    D_00162460.unk3F88 = D_00162460.unk3F8A[D_00162460.unk3F86];
+    D_00162460.unk18C8 = 0;
+    func_000DD30C(0);
+    D_00162460.unk18D6 = 2;
+    func_000E2C20(a0);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13A4D4", func_000E2DDC);
+#endif
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
@@ -461,7 +491,34 @@ extern "C" void func_000E3808(void) {
 INCLUDE_ASM("nonmatchings/paf_13A4D4", func_000E3808);
 #endif
 
+#if FW_VERSION < 200
+extern "C" s32 func_000E3930(u8 a0, u8 a1, u8 a2, u8 *dst) {
+    if (func_000E98DC(a1, a2) != 0) {
+        if (a0 == 0xDE && a2 == 0xDE) {
+            return 0;
+        }
+        if (a0 == 0xDF && a2 == 0xDF) {
+            return 0;
+        }
+        dst[0] = a1;
+        dst[1] = a0;
+        return 2;
+    }
+    if ((a0 == 0xDE && func_000E9958(a1) != 0) || (a0 == 0xDF && func_000E9998(a1) != 0)) {
+        dst[0] = a1;
+        dst[1] = a0;
+        return 2;
+    }
+    if (a0 == 0xDE && a1 == 0xAF) {
+        dst[0] = 0xC2;
+        dst[1] = 0xDE;
+        return 2;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13A4D4", func_000E3930);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282

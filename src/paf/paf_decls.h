@@ -11498,7 +11498,11 @@ void func_000E2DD0(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
 #else
 void func_000E2DD0(s32 arg0, s32 arg1, s32 arg2);
 #endif
+#if FW_VERSION < 200
+void func_000E2DDC(s16);
+#else
 s32 func_000E2DDC(s32);
+#endif
 #ifdef __cplusplus
 void func_000E2DFC(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2);
 #else

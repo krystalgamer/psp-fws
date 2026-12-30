@@ -9171,7 +9171,45 @@ void func_0007B44C(s32 *p) { void *q = (void *)p[0]; if (q) { for (s32 i = p[1] 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007B44C);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Pair8_7D448 {
+    u32 a;
+    u32 b;
+};
+extern "C" void func_0007D448(V_000D4F84 *arr, s32 newSize) {
+    if (newSize < arr->n) {
+        s32 cap = arr->cap;
+        while (arr->n > newSize) {
+            arr->n--;
+            if (arr->n < cap - 20) {
+                cap -= 10;
+            }
+        }
+        if (arr->cap != cap) {
+            func_000D4F84(arr, cap);
+        }
+    } else if (newSize > arr->n) {
+        s32 cap = arr->cap;
+        while (cap < newSize) {
+            cap += 10;
+        }
+        if (arr->cap != cap) {
+            func_000D4F84(arr, cap);
+        }
+        Pair8_7D448 def;
+        s32 i;
+        for (i = arr->n; i < newSize; i++) {
+            Pair8_7D448 *p = &((Pair8_7D448 *)arr->d)[i];
+            if (p != NULL) {
+                *p = def;
+            }
+        }
+        arr->n = newSize;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007D448);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 struct Pair_7B5D8_150 { void *a; void *b; };
