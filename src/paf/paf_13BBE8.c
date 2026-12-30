@@ -383,7 +383,23 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E4AE4);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E4CD0);
 
+#if FW_VERSION < 200
+extern "C" void func_000E4EB4(s16 a0) {
+    if (a0 > 0x1E) {
+        a0 = 0x1E;
+    }
+    s16 saved_da = D_00162460.unk18DA;
+    u8 saved_f8 = D_00162460.unk41F8;
+    func_000E4F38(a0, 0);
+    if (D_00162460.unk41F6 != 0) {
+        func_000E4F38(a0, 1);
+    }
+    D_00162460.unk18DA = saved_da;
+    D_00162460.unk41F8 = saved_f8;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E4EB4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E4F38);
 
@@ -734,7 +750,27 @@ s32 func_000E99A8(s16 arg0) {
     return var_a1;
 }
 
+#if FW_VERSION < 200
+extern "C" u16 func_000E99C8(u16 a0) {
+    if (a0 > 0x9FFF) {
+        a0 += 0x4F00;
+    } else {
+        a0 -= 0x7100;
+    }
+    a0 = ((a0 & 0xFF00) << 1) + (a0 & 0xFF) + 0x100;
+    if ((a0 & 0xFF) >= 0x80) {
+        a0--;
+    }
+    if ((a0 & 0xFF) >= 0x9E) {
+        a0 += 0x83;
+    } else {
+        a0 -= 0x1F;
+    }
+    return a0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E99C8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E9A38);
 
@@ -944,7 +980,14 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EBEEC);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EBF38);
 
+#if FW_VERSION < 200
+extern "C" void func_000EC040(void) {
+    func_000CEA48(4, (u8 *)&D_001A0E34 + D_00162460.unk4102 * 6 - 6, (void *)&D_00162460.unk410C);
+    func_000CEA48(2, (u8 *)&D_001A0E34 + D_00162460.unk4102 * 6 - 2, (void *)&D_00162460.unk4110);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EC040);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EC0C0);
 
@@ -983,7 +1026,46 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000ECDFC);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000ED074);
 
+#if FW_VERSION < 200
+extern "C" s32 func_000ED0DC(u8 a0) {
+    if (a0 < 0x20) {
+        return 0;
+    }
+    if (a0 < 0x30) {
+        return 8;
+    }
+    if (a0 < 0x3A) {
+        return 4;
+    }
+    if (a0 < 0x41) {
+        return 8;
+    }
+    if (a0 < 0x5B) {
+        return 0x42;
+    }
+    if (a0 < 0x61) {
+        return 8;
+    }
+    if (a0 < 0x7B) {
+        return 2;
+    }
+    if (a0 < 0x7F) {
+        return 8;
+    }
+    if (a0 < 0xA1) {
+        return 0;
+    }
+    if (a0 < 0xA6) {
+        return 0x28;
+    }
+    if (a0 < 0xE0) {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000ED0DC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000ED164);
 
