@@ -705,7 +705,17 @@ INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CB6BC);
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CBB78);
 
+#if FW_VERSION < 200
+extern void func_000B3D88(s32, void *, void *);
+void func_000CBDFC(s32 a0, s16 a1, s16 a2, void *a3) {
+    D_00122258.unk1914 += a1;
+    D_00122258.unk1910 += a1;
+    func_000B3D88(a2, &D_00122258.unk1C94[D_00122258.unk190E], &D_00122258.unk1C94[D_00122258.unk1910]);
+    func_000B3D88(a1, a3, &D_00122258.unk1C94[D_00122258.unk190E]);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CBDFC);
+#endif
 
 #if FW_VERSION < 200
 extern void func_000B3D88(s32, void *, void *);

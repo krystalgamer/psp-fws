@@ -3652,7 +3652,28 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B7724);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B77A4);
 
+#if FW_VERSION < 200
+extern u8 D_0012C264[];
+extern "C" s32 func_000B78AC(s32);
+struct PafImeSegEntry {
+    s32 unk0;
+    s16 unk4;
+    s16 unk6;
+};
+extern "C" s32 func_000B781C(u16 a0) {
+    struct PafImeSegEntry *e = (struct PafImeSegEntry *)(D_00122258.unkFE * 8 + D_00122258.unkCC);
+    s16 len = *(u16 *)((u8 *) D_00122258.unk14 + 0x30) + 0x11;
+    s32 off = e->unk0 + e->unk4;
+    s32 r = func_000B5578((s32) &D_00122258, (s32) D_0012C264, off + a0, len);
+    D_00122258.unkD4 = r;
+    if (r == 0) {
+        return -1;
+    }
+    return (func_000B78AC(r) == -1) ? -1 : 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B781C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B78AC);
 
@@ -3989,7 +4010,26 @@ void func_000BF800(s32 arg0) {
     func_000BF81C(arg0, 0);
 }
 
+#if FW_VERSION < 200
+extern "C" s32 func_000BA88C(s16, s16, s16);
+s32 func_000BF81C(s32 arg0, s32 arg1) {
+    s16 a1 = (s16) arg1;
+    D_00122258.unk40FA = 2;
+    D_00122258.unk4176 = 0;
+    D_00122258.unk15B4 = 0;
+    func_000B3D68(D_00122258.unk4106, 4);
+    D_00122258.unk4108 = 4;
+    s16 len = ((u8 *) arg0)[4] - 1;
+    s16 off = 0;
+    if (a1 != 0) {
+        off = ((u8 *) arg0)[5];
+        len += off;
+    }
+    return func_000BA88C(off, len, a1) == 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BF81C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BF8B8);
 
