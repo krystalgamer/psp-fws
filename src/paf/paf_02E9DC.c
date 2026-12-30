@@ -719,12 +719,15 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F3E4);
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F434);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002CDDC);
-#endif
-
 #if FW_VERSION >= 151
+#if FW_VERSION >= 151 && FW_VERSION < 200
+Class_00170570::Class_00170570(PSJSContext const &c, s32 v, u8 f, u16 h) : PSJSObject(c), unk1C(v), unk20(f), unk22(h) {
+    PSJSValue *s = (PSJSValue *)(*(char **)&c + 0xD4);
+    proto = *s;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F508);
+#endif
 
 s32 func_0002F584(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_001704F0;
@@ -744,6 +747,50 @@ M2C_UNK *func_0002F5CC(void) {
     return &D_001704F0;
 }
 
+#if FW_VERSION >= 151 && FW_VERSION < 200
+s32 PSJSObject::GetAttrProp3(psjsname const *n, PSJSValue *out) {
+    PSJSContext const *ctx = *(PSJSContext const **)((char *)this + 0x18);
+    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)this + 0x18) + 0xB4 / 4), 0)) {
+        return PSJSObject::GetAttr(*n, out);
+    }
+    if (out) *out = (PSJSValueImpl *) PSJSValueImpl::NewFromPool(*ctx, *((u8 *)this + 0x20));
+    return 1;
+}
+
+void PSJSObject::SetAttrProp4(psjsname const *n, PSJSValue const *v) {
+    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)this + 0x18) + 0xB4 / 4), 0)) {
+        PSJSObject::SetAttr(*n, *v);
+    }
+}
+
+void PSJSObject::DelAttrProp4(psjsname const *n) {
+    if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)this + 0x18) + 0xB4 / 4), 0)) {
+        PSJSObject::DelAttr(*n);
+    }
+}
+
+extern "C" PSJSValue func_00031F70(const PSJSValue *, const PSJSContext &);
+int PSJSBuiltins::Str_Fn1(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
+    int n = 0;
+    PSJSValue *args = 0;
+    int res = 1;
+    PSJSValue thisVal;
+    thisVal.impl = 0;
+    if (argc > 0 && argv[0].impl != 0 && argv[0].impl->type != 1 && argv[0].impl->type != 0) {
+        thisVal = func_00031F70(&argv[0], ctx);
+    } else {
+        thisVal = PSJSValueImpl::NewFromPool(ctx);
+    }
+    if (argc >= 2) {
+        n = argc - 1;
+        args = &argv[1];
+    }
+    if (PSJS_InternalExecFunc(ctx, self, thisVal, n, args, &ret) != 0) {
+        res = 0;
+    }
+    return res;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F5D8);
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F640);
@@ -751,6 +798,7 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F640);
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F680);
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F6C0);
+#endif
 #endif
 
 #if FW_VERSION >= 150
