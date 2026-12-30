@@ -265,22 +265,13 @@ s32 func_000175D0(void *arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_000175D0);
-
-void func_00012504(SuUtilFlag51_250 *arg0, s8 arg1) {
-    arg0->unk51 = arg1;
+#if FW_VERSION >= 102 && FW_VERSION < 201
+void func_000175D0(void *arg0) {
 }
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_000175D0);
-
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00012504(SuUtilFlag51_250 *arg0, s8 arg1) {
     arg0->unk51 = arg1;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_000175D0);
 #endif

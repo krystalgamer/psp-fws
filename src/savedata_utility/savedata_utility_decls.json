@@ -768,7 +768,7 @@
     "func_000173B0": "void func_000173B0(paf::PhWidget *w, paf::PhEvent *e, void *o);",
     "func_0001740C": "s32 func_0001740C(SfFile *f, SfEntryRef *e, void *out);",
     "func_00017598": "s32 func_00017598(struct Unk_func_00000B08_0 *arg0, struct Unk_func_00000C70_1 *arg1);",
-    "func_000175D0": "s32 func_000175D0(void *arg0);",
+    "func_000175D0": "#if FW_VERSION >= 102 && FW_VERSION < 201\nvoid func_000175D0(void *arg0);\n#else\ns32 func_000175D0(void *arg0);\n#endif",
     "func_000175E0": "s32 func_000175E0(s32, s32);",
     "func_000175FC": "void func_000175FC(void);",
     "func_00017604": "void func_00017604(struct Unk_func_00017604_0 *arg0, s8 arg1);",
