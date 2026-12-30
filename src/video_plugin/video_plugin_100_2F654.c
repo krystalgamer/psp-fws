@@ -208,7 +208,7 @@ extern "C" {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_00030040(VidPrimObj *obj) {
     void *m420 = &obj->surf420;
     void *surf = ::operator new(0x78);
@@ -279,7 +279,7 @@ struct Obj30294 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_00030294(struct Obj30294 *obj, s32 surf_v, s32 mode) {
     paf::Surface **surf = (paf::Surface **)surf_v;
     if (mode == 0) {
@@ -327,7 +327,7 @@ extern "C" {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_00030378(u8 *o) {
     if (*(void **)(o + 4) == 0) {
         return;
@@ -469,7 +469,7 @@ void func_00031740(u8 *);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_0003057C(Obj_3057C *o, Sub_3057C *sub) {
     Frame_3057C *f = sub->frame;
     Widget_3057C *w = o->w;
@@ -603,7 +603,7 @@ struct Yuv_30A50 {
 extern "C" void sceMpegBaseYCrCbCopy(void *, void *, s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_00030A50(Yuv_30A50 *o, u32 *src, bool swap) {
     if (swap) {
         o->d[0] = src[2];
@@ -673,7 +673,7 @@ extern "C" {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_00030BD8(VidPrimObj *obj, s32 a1_in) {
     u8 a1 = (u8)a1_in;
     if (obj->flag410 != 0) {
@@ -733,7 +733,7 @@ struct Frame_30D98 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_00030D98(u8 *o, Frame_30D98 *f) {
     AvcInfo_30D98 *a = f->a;
     if (a == 0 || !(a->flags & 2)) {

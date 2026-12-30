@@ -416,7 +416,7 @@ void FormatFileSizeString(wchar_t *, int, unsigned int);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 103
 extern "C" void func_0000CFE4(paf::PhWidget *w, SdCFE4Obj *o) {
     Class_00020098Ex *l = (Class_00020098Ex *)o->unk20;
     s32 idx = -1;
@@ -502,7 +502,7 @@ extern "C" void func_0000CFE4(paf::PhWidget *w, SdCFE4Obj *o) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000CFE4);
 #endif
 
@@ -914,9 +914,7 @@ extern "C" s32 func_0000E0B4(ObjE0B4 *arg0, ParamE0B4 *arg1, s32 arg2) {
     w->vB0(WStr3AAC(t), (arg2 << 16) | 4);
     return 1;
 }
-#endif
 
-#if FW_VERSION < 150
 extern "C" s32 func_0000E180(ObjE0B4 *arg0, ParamE0B4 *arg1, s32 arg2) {
     if (arg0->unk50 != 0 && arg1->unkA30 != 0 && arg0->unk50 < arg1->unkA30) {
         arg0->unk38->v6C((arg2 << 16) | 0x30, true);
@@ -1108,21 +1106,15 @@ template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef() {
         this->ptr->refCount++;
     }
 }
-#endif
 
-#if FW_VERSION < 150
 Class_00020010::Class_00020010() {
     Init();
 }
-#endif
 
-#if FW_VERSION < 150
 Class_00020010::~Class_00020010() {
     Close();
 }
-#endif
 
-#if FW_VERSION < 150
 void func_0000E7A4(SdSaveParam *arg0) {
     arg0->unkA34 = 0;
     sce_paf_private_memset(&arg0->unkA20, 0, 0x10);
@@ -1145,9 +1137,7 @@ void func_0000E7E0(SdSaveEntry *arg0)
     sce_paf_private_memset(arg0->pad14_102, 0, 0x10);
 #endif
 }
-#endif
 
-#if FW_VERSION < 150
 void func_0000E834(SdSaveEntry *arg0) {
     s32 temp_v0;
 
@@ -1493,9 +1483,7 @@ s32 func_0000F198(SdPreviewLoader *o) {
     func_0000B084((struct SdMgrB084 *)o->owner->jobMgr, o->jobId, 3);
     return 1;
 }
-#endif
 
-#if FW_VERSION < 150
 Class_00020098::Class_00020098() : unk18(0) {
     func_0000F678((SuJobCtx *)this, 0, 0);
     unk4 = -1;
@@ -1666,20 +1654,12 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020030);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020050);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020068);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000FA24);
-#endif
-
-#if FW_VERSION == 100
 void func_0000FA24(s32 arg0, paf::PhWidget *arg1) {
     arg1->KillTimerCB(0x6F);
     arg1->SetTimeout(0x6F, 300.0f, func_0000FEA0, (void *) arg0);
 }
-#endif
 
-#if FW_VERSION < 150
 void func_0000FA7C(s32 arg0, s32 arg1) {
     if (__builtin_expect(arg1 != 0, 1)) {
         func_0000FEA0((paf::PhWidget *) arg1, 0, 0, (void *) arg0);
@@ -1855,6 +1835,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000FDE8);
 
 #if FW_VERSION == 100
 /* poll the list every 16 ms (func_0000FDE8 kills the timer when done) */
+
 void func_0000FEA0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     w->SetInterval(0x70, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000FDE8, arg);
 }

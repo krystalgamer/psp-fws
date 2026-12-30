@@ -24,3 +24,4 @@ _ZN4VMap8FindNodeERK12Str_000032BC = func_0000271C;
 D_000130BC = D_00014290;
 D_000130C8 = D_0001429C;
 sceNetApctlDelHandler = sceNetApctlDelInternalHandler;
+func_00002390 = _ZN4VMap3GetERK12Str_000032BC;

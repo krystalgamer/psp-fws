@@ -74,9 +74,7 @@ Class_00043FA8::~Class_00043FA8() {
 #if FW_VERSION < 201
 void func_0002B754(...) {
 }
-#endif
 
-#if FW_VERSION < 201
 Class_00043FD0::Class_00043FD0(M2C_UNK arg1, M2C_UNK arg2) {
 #if FW_VERSION >= 103
     func_0002B36C((s32 *) &this->que, 0x20, arg1, arg2);
@@ -93,6 +91,7 @@ Class_00043FD0::~Class_00043FD0() {
 extern const char D_00043FB0[];
 
 /* thread entry: handle messages until one of type 0 arrives */
+
 void Class_00043FD0::v0() {
     CMsg msg;
 
@@ -129,9 +128,7 @@ s32 func_0002B96C(s32 arg0) {
 #endif
     return 1;
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0002B9B8(void) {
 
 }
@@ -188,9 +185,7 @@ extern "C" s32 func_0002BBA0(L202 *l, R202 *src) {
     }
     return ++l->count;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void **func_0002BC30(u8 *l, s32 i) { if (i >= 0 && i < *(s32 *)(l + 4)) { void **n = *(void ***)(l + 8); while (i-- > 0) n = (void **)n[2]; return n; } return 0; }
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00043F98);
@@ -202,9 +197,7 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00043FB0);
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00043FD0);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00043FF0);
-#endif
 
-#if FW_VERSION < 201
 struct ObsIf2BF9C { virtual void v0(); virtual void v1(); virtual void v2(void *src, u16 id, s32 arg); };
 struct _OBSERVERREC { ObsIf2BF9C *obs; u32 id; };
 struct ObsNode { _OBSERVERREC r; ObsNode *next; };
@@ -220,9 +213,7 @@ public:
     long count;
     ObsNode *head;
 };
-#endif
 
-#if FW_VERSION < 201
 _OBSERVERREC ObserverList::Remove(int i) {
     if (i < 0 || i >= count) {
         func_0002C76C((M2C_UNK *) __PRETTY_FUNCTION__, (M2C_UNK *) D_00044028, 0x51, 0);
@@ -273,7 +264,9 @@ _OBSERVERREC ObserverList::Set(int i, _OBSERVERREC rec) {
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_000440AC);
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern const u32 s_0002B524_rodata_pad[3] = { 0, 0, 0 };
 #endif
 
@@ -796,9 +789,7 @@ s32 func_0002CA3C(s32 arg0, u32 arg1) {
 
 #if FW_VERSION < 201
 extern "C" s32 sceKernelWaitEventFlag(s32 id, u32 bits, u32 wait, u32 *out, u32 *to);
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_0002CA68(s32 id, s32 bits, s32 mode, s32 *out) {
     s32 r;
     u32 w = (mode << 1) & 0x20;
@@ -815,17 +806,9 @@ extern "C" s32 func_0002CA68(s32 id, s32 bits, s32 mode, s32 *out) {
     if (sceKernelWaitEventFlag(id, bits, w, (u32 *)out, 0) != 0) r = -5;
     return r;
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002CA68);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 sceKernelWaitEventFlag(s32 id, u32 bits, u32 wait, u32 *out, u32 *to);
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0002CAC4(s32 id, s32 bits, s32 mode, s32 timeout, s32 *out) {
     s32 r = 0;
     u32 w = 0;
@@ -846,7 +829,6 @@ extern "C" s32 func_0002CAC4(s32 id, s32 bits, s32 mode, s32 timeout, s32 *out) 
 #endif
 
 #if FW_VERSION == 152
-
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002EBEC);
 #endif
 
@@ -1454,9 +1436,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D768);
 extern "C" s32 sceKernelTerminateDeleteThread(s32);
 extern s32 D_0004432C[];
 extern s32 D_00044388[];
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0002D828(s32 arg0) {
     s32 x;
     s32 obj = func_0002D4DC(arg0, (s32) &x);

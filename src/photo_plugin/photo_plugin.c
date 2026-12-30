@@ -84,6 +84,7 @@ void func_0000015C(paf::Module *arg0) {
 
 #if FW_VERSION == 100
 // symbol: func_00000180
+
 extern "C" void func_00000180(s32 widget, PhotoEvent *event) {
     PhotoMode *t;
 
@@ -720,6 +721,7 @@ void func_000009D0(paf::PhHandler *arg0) {
 #if FW_VERSION == 103
 extern "C" void func_00003E9C(M2C_UNK **);
 #endif
+
 #if FW_VERSION < 201
 void func_000009FC(s32 widget, PhotoObj *event) {
     paf::View *v;
@@ -749,11 +751,11 @@ void func_000009FC(s32 widget, PhotoObj *event) {
         v->PlaySound(D_0002E570);
     }
 }
+#else
+INCLUDE_ASM("nonmatchings/photo_plugin", func_00000A64);
 #endif
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00000A64);
-#else
+#if FW_VERSION < 201
 void func_00000B28(s32 arg0, PhotoObj *arg1) {
     if ((((u32) (u32)arg1->unk08 >> 8) & 0x80) || (D_00031B40 == NULL)) {
 
@@ -761,9 +763,7 @@ void func_00000B28(s32 arg0, PhotoObj *arg1) {
         func_0001D144((s32) D_00031B40);
     }
 }
-#endif
-
-#if FW_VERSION >= 201
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000B28);
 #endif
 
@@ -875,7 +875,9 @@ void func_00000FC0(void) {
 
 #if FW_VERSION == 103
 extern "C" void func_0000D110(s32, s32);
-#elif FW_VERSION >= 150 && FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0000C734(s32, s32);
 #endif
 
@@ -1120,20 +1122,26 @@ void func_00001518(s32 arg0, PhotoObj *arg1) {
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001518);
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION == 100
 #define PH_CUR_X D_00024318
-#elif FW_VERSION == 103
+#endif
+
+#if FW_VERSION == 103
 extern "C" float D_00026358;
 #define PH_CUR_X D_00026358
-#elif FW_VERSION == 150
+#endif
+
+#if FW_VERSION == 150
 extern "C" float D_00025168;
 #define PH_CUR_X D_00025168
-#else
+#endif
+
+#if FW_VERSION == 152
 extern "C" float D_000250B8_v152;
 #define PH_CUR_X D_000250B8_v152
 #endif
 
+#if FW_VERSION < 201
 void func_00001560(void) {
     PH_CUR_X = 480.0f;
     if (D_00031B40 == NULL) {
@@ -1181,9 +1189,7 @@ struct PhWidget1ADC : public paf::PhWidget {
 struct VSlot0_1ADC {
     virtual s32 IsKindOf(const char *);
 };
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_000015A4(paf::PhWidget *cur) {
     vec4 curPos = cur->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
     if (PH_CUR_X == 480.0f) {
@@ -1387,7 +1393,7 @@ static inline Str_0000389C Cat24D4(const Str_0000389C &a, const Str_0000389C &b)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_00001CC4(paf::PhWidget *w) {
     w->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
     func_00001BB0(*(s32 *) ((u8 *) w + 4), 1.0f);
@@ -1408,7 +1414,7 @@ extern "C" void func_00001CC4(paf::PhWidget *w) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001CC4);
 #endif
 
@@ -1549,9 +1555,7 @@ void func_00002444(s32 arg0, PhotoObj *arg1) {
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002490);
 #else
 extern const char D_0002E604[];
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_000024D4(paf::PhWidget *w) {
     w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 1.0f));
     w->KillTimerCB(0x1000002);
@@ -1570,17 +1574,19 @@ extern "C" void func_000024D4(paf::PhWidget *w) {
         ((void (*)(void *, const char *)) func_0001D0BC)(D_00031B40, *(const char **) ((u8 *) w + 4));
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000024D4);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/photo_plugin", func_000024D4);
+#else
 void func_00002704(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 {
     w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.7f));
     w->KillTimerCB(0x1000002);
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002704);
 #endif
 
@@ -1766,9 +1772,7 @@ void func_000029C4(paf::PhWidget *w) {
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000029B8);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002A40);
-#endif
-
-#if FW_VERSION < 201
+#else
 void func_00002B54(void) {
 #if FW_VERSION < 150
     paf::View *view;
@@ -1786,11 +1790,11 @@ void func_00002B54(void) {
     }
 #endif
 }
-#else
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00002B54);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/photo_plugin", func_00002B54);
+#else
 extern const char D_0002E690[];
 extern const char D_0002E6AC[];
 extern const char D_0002E6CC[];
@@ -1937,9 +1941,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00002B70);
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00002FE8);
-#endif
-
-#if FW_VERSION < 201
+#else
 void func_00003384(void) {
     PhotoMode *t;
 
@@ -1960,6 +1962,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00003384);
 
 #if FW_VERSION < 150
 // symbol: func_000033B4
+
 void func_000033B4(paf::View *v) {
     u8 b;
 
