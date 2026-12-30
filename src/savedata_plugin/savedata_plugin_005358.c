@@ -481,16 +481,23 @@ void func_00005EF8(Class_00020CB8 *arg0) {
     }
 }
 
+#if FW_VERSION == 103
+extern "C" void func_00004140(void);
+#endif
 extern "C" void func_00003F78(void);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
 extern "C" s32 func_00005F3C(SuStateObj *arg0, s32 arg1) {
     if (arg0->unk10 < arg0->unk3C) {
         void *o = operator new(0xA44);
         new (o) Class_00022488();
         if (o != 0) {
+#if FW_VERSION == 103
+            return func_0001276C((Class_000227B8Ex *) arg0, arg1, (s32) o, (s32) func_00004140);
+#else
             return func_0001276C((Class_000227B8Ex *) arg0, arg1, (s32) o, (s32) func_00003F78);
+#endif
         }
         return 0;
     }
@@ -595,9 +602,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00006F6C);
 INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00006F7C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00005F3C);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00006254);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022070);
@@ -643,20 +652,27 @@ extern const float D_00020C98 = 400.0f;
 INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021F98);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION == 103
+extern const char D_00021958[];
+#endif
 void func_00006048(SuListPage *arg0) {
     s32 temp_v0;
     SuHost *temp_a0;
 
     temp_a0 = arg0->ctx->host;
+#if FW_VERSION == 103
+    temp_v0 = (s32) temp_a0->GetView24()->PageRoot(D_00021958);
+#else
     temp_v0 = (s32) temp_a0->GetView24()->PageRoot("page_listdata");
+#endif
     if (temp_v0 != 0) {
         func_000060B4((paf::PhWidget *)temp_v0, 0, 0, arg0);
     }
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00006048);
 #endif
 

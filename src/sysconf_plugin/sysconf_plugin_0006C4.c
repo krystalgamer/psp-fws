@@ -619,7 +619,41 @@ extern "C" void func_00001710(s32 result, paf::PhWidget *w, s32 arg2, s32 cancel
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00001994);
+extern "C" s32 D_00016368;
+extern "C" s32 D_0001636C;
+
+s32 func_00001994(paf::PhWidget *w)
+{
+    u32 bits;
+    s32 ret;
+
+    for (;;) {
+        ret = sceKernelWaitEventFlag(D_00014F44, 0x1F, 0x21, &bits, 0);
+        if (ret < 0) {
+            return (ret == (s32) 0x800201A9) ? 1 : -1;
+        }
+        if (bits & 1) {
+            sceUsbstorBootGetDataSize(&D_0001636C);
+            if (D_00016368 == 0) {
+                sceUsbstorBootSetStatus(2);
+                return -1;
+            }
+            sce_paf_private_memset((void *) D_00016368, 0, D_0001636C);
+            sceUsbstorBootSetLoadAddr((void *) D_00016368);
+            sceUsbstorBootSetStatus(1);
+        } else if (!(bits & 2)) {
+            if (bits & 0x10) {
+                return 0;
+            } else if (bits & 4) {
+                continue;
+            } else if (bits & 8) {
+                continue;
+            } else {
+                return -1;
+            }
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 100

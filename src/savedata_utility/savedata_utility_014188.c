@@ -395,7 +395,11 @@ struct SdBufEnt {
 INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00014940);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00014940);
+#endif
+
+#if FW_VERSION < 201
 extern "C" s32 func_00014C34(s32 fd, u8 *dst, u32 size, void *macCtx, void *cipherCtx, s32 (*cb)(void *, f32), void *cbArg) {
     s32 bufId = func_0001538C();
     if (bufId < 0) {
@@ -455,11 +459,6 @@ extern "C" s32 func_00015064(s32 fd, u8 *src, u32 size, void *macCtx, void *ciph
 extern "C" s32 func_0001523C(struct SfoCtx14188 *a0, const char *entry);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00014940);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00014C34);
-#endif
 
 #if FW_VERSION < 150
 s32 SdReadObj::WriteFile(const char *filename, u8 *buf, u32 bufSize, s32 (*cb)(void *, f32), void *cbArg) {

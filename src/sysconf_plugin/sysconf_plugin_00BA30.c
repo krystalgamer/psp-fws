@@ -10,6 +10,24 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+Str_00000B48 &Str_00000B48::Append(const u16 *s, s32 n)
+{
+    u16 *nb = (u16 *) sce_paf_private_malloc2((len + n + 1) << 1);
+    s32 newlen = len + n;
+
+    sce_paf_private_memcpy(nb, buf, len * sizeof(u16));
+    sce_paf_private_memcpy(nb + len, s, n * sizeof(u16));
+    nb[len + n] = 0;
+    if (buf != (char *) &PRX_ZERO) {
+        sce_paf_private_free2(buf);
+    }
+    buf = (char *) nb;
+    len = newlen;
+    return *this;
+}
+#endif
+
 #if FW_VERSION < 201
 SysconfStrTable::SysconfStrTable()
 {
@@ -156,7 +174,17 @@ void func_0000BF88(s32 err, s32 index)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000BF88);
+void func_0000BF88(s32 result, s32 idx)
+{
+    if (result == 0) {
+        func_00016A7C(D_000155E0, 1);
+        if ((u32) idx < 2) {
+            func_0000EAF0(&D_0001F31C, idx, 0, 0);
+        }
+    } else {
+        D_0001F320->PageActivate("page_security_config");
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -833,7 +861,21 @@ void func_0000D738(paf::PhMenuList *list, s32 key, s32 value)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000E410);
+extern "C" void func_0000E410(paf::PhWidget *w, paf::PhEvent *ev, void *arg)
+{
+    s32 v;
+    switch (ev->unk10) {
+    case 2:
+        v = 4;
+        break;
+    case 3:
+        v = 5;
+        break;
+    default:
+        return;
+    }
+    w->vfunc6C((ev->unkC << 16) | 0x30, v);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -925,7 +967,7 @@ paf::PhWidget *func_0000DA94(paf::PhWidget *w)
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000DAB0(paf::PhXmList *w, s32 index, Str_00000B48 *label, Str_00000B48 *value, bool hasValue)
 {
     paf::SurfaceRCPtr<paf::Surface> tex(0);
@@ -944,14 +986,14 @@ void func_0000DAB0(paf::PhXmList *w, s32 index, Str_00000B48 *label, Str_00000B4
         w->SetTexture(tex, (index << 16) | 0xA);
         tex = sub->GetTexture(D_0001D088);
         w->SetTexture(tex, (index << 16) | 0xB);
+#if FW_VERSION >= 150
+    } else {
+        w->vfunc84((index << 16) | 0x4, 0x12, vec4(324.0f, 0.0f, 0.0f, 1.0f));
+#endif
     }
     w->vfuncB0(label, (index << 16) | 0x4);
     w->vfuncB0(value, (index << 16) | 0x6);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000DAB0);
 #endif
 
 #if FW_VERSION < 150
@@ -976,7 +1018,24 @@ void func_00016A7C(paf::PhXmList *list, s32 a)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_00016A7C);
+void func_00016A7C(paf::PhXmList *list, s32 a)
+{
+    switch (a) {
+    case 0:
+        list->SetValueLabelAlpha(1.0f, 200.0f, 0.0f);
+        list->SetOtherLabelAlpha(1.0f, 200.0f, 0.0f);
+        list->UpdateItems();
+        list->FocusIn(200.0f);
+        list->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
+        break;
+    case 1:
+        list->SetValueLabelAlpha(0.0f, 200.0f, 0.0f);
+        list->SetOtherLabelAlpha(0.0f, 200.0f, 0.0f);
+        list->FocusOut(200.0f);
+        list->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -993,7 +1052,25 @@ void func_0000DED0(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000EBEC);
+struct ScCritLock {
+    ScCritLock() { ((paf::CriticalSection *)&PRX_ZERO)->Enter(); }
+    ~ScCritLock() { ((paf::CriticalSection *)&PRX_ZERO)->Leave(); }
+};
+
+void func_0000EBEC(s32 err, SysconfListReq *req, s32 a, s32 code)
+{
+    if (err == 0) {
+        if (code != 0) {
+            func_0000D430(req->list->unk1D0, code, func_0000D3C8, 0);
+        } else {
+            ScCritLock lock;
+            D_0001F31C.ReturnTopmenu(req->mode);
+        }
+    }
+    delete req;
+    vsh::BusyIcon_Dec();
+    InputDevice_PspPad_Unlock();
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1249,42 +1326,127 @@ void func_00016F78(paf::PhClock *clock)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000F284);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+namespace paf {
+enum ImageFormat {};
+struct ImageExtent {
+    s32 w;
+    s32 h;
+};
+struct ImageBufferSize {
+    long w;
+    long h;
+};
+struct ImageBufferRect {
+    s32 x;
+    s32 y;
+    ImageBufferSize size;
+    ImageBufferSize GetSize() const { return size; }
+};
+struct ImageAttr {
+    ImageExtent size;
+    u8 unk08[0x30];
+    ImageMode mode;
+    ImageOrder order;
+    u8 unk40[8];
+    u16 align;
+    ImageExtent GetSize() const { return size; }
+};
+class Image {
+public:
+    struct ImageBuffer { void *ptr; u32 size; };
+    static Image *Open(void *, unsigned int, void *, ImageFormat);
+    int Load(bool);
+    int UnLoad();
+    ~Image();
+    ImageBuffer ToBuffer(bool);
+    ImageBuffer ToCLUTBuffer(bool);
+    ImageExtent GetExtent() const { return attr.GetSize(); }
+    ImageBufferSize GetBufferSize() const { return rect.GetSize(); }
 
-void func_0000F560(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_0000F5F8((s32) arg0);
+    s32 unk00;
+    ImageBufferRect rect;
+    u8 unk14[0x18];
+    ImageAttr attr;
+    u8 unk78[4];
+    ImageMode clutMode;
+};
 }
 
-template <>
-paf::SurfaceRCPtr<paf::SurfaceBase> &paf::SurfaceRCPtr<paf::SurfaceBase>::operator=(paf::SurfaceBase *src)
-{
-    if (ptr != src) {
-        if (ptr != 0 && --ptr->refCount <= 0) {
-            delete ptr;
-        }
-        ptr = src;
-        func_0000F5F8((s32) this);
-    }
-    return *this;
-}
+template <> paf::SurfaceRCPtr<paf::SurfaceBase>::SurfaceRCPtr(paf::SurfaceBase *p);
+template <> paf::SurfaceRCPtr<paf::SurfaceBase> &paf::SurfaceRCPtr<paf::SurfaceBase>::operator=(paf::SurfaceBase *p);
 
-void func_0000F5F8(void **arg0) {
-    ScRefCount *temp_a0;
-    temp_a0 = (ScRefCount *)(*arg0);
-    if (temp_a0 != NULL) {
-        temp_a0->count = (s32) (temp_a0->count + 1);
-    }
-}
+#if FW_VERSION >= 150
+extern "C" s32 func_0000F284(paf::SurfaceRCPtr<paf::Surface> *out, void *buf, u32 size)
+#else
+extern "C" s32 func_0000EB34(paf::SurfaceRCPtr<paf::Surface> *out, void *buf, u32 size)
 #endif
+{
+    paf::Image *img = paf::Image::Open(buf, size, 0, (paf::ImageFormat) 1);
+    if (img == 0) {
+        *out = 0;
+        return -1;
+    }
+    img->Load(true);
+    paf::ImageAttr *attr = &img->attr;
+    paf::ImageExtent ext = img->GetExtent();
+    paf::Image::ImageBuffer image = img->ToBuffer(true);
+    u16 align = attr->align;
+    void *mem = ::operator new(sizeof(paf::Surface));
+    paf::SurfacePool *pool = *(paf::SurfacePool **)((u8 *)D_0001F31C.view + 0x1B8);
+    ImageMode mode = attr->mode;
+    paf::Surface *surf = ::new (mem) paf::Surface(pool, img->GetExtent().w, img->GetExtent().h, mode, (ImageOrder) 2,
+                                                  false, img->GetBufferSize().h);
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000EB34);
+    *out = surf;
+    paf::Surface *s = out->ptr;
+    bool ok = s != 0;
+    if (ok) {
+        ImageOrder order = attr->order;
+        s32 pitch = (s->PixelsToBytes(ext.w) + align - 1) / align * align;
 
-void func_0000EE10(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_0000EEA8((s32) arg0);
+        s->Copy(0, image.ptr, order, pitch);
+    }
+    if ((u32) (attr->mode - 4) < 4) {
+        paf::Image::ImageBuffer clutData = img->ToCLUTBuffer(true);
+
+        if (clutData.ptr != 0) {
+            paf::SurfaceRCPtr<paf::SurfaceBase> clut(0);
+
+            switch (img->clutMode) {
+            case 0:
+            case 1:
+            case 2: {
+                void *mem = ::operator new(sizeof(paf::SurfaceCLUT));
+                clut = (paf::SurfaceBase *)::new (mem) paf::SurfaceCLUT(*(paf::SurfacePool **)((u8 *)D_0001F31C.view + 0x1B8), img->clutMode, clutData.size >> 1);
+                break;
+            }
+            case 3: {
+                void *mem = ::operator new(sizeof(paf::SurfaceCLUT));
+                clut = (paf::SurfaceBase *)::new (mem) paf::SurfaceCLUT(*(paf::SurfacePool **)((u8 *)D_0001F31C.view + 0x1B8), img->clutMode, clutData.size >> 2);
+                break;
+            }
+            }
+            if (clut.ptr != 0) {
+                ((paf::SurfaceCLUT *)clut.ptr)->Copy(clutData.ptr);
+            }
+            out->ptr->AttachCLUT(*(const paf::SurfaceRCPtr<paf::SurfaceCLUT> *)&clut);
+        }
+    }
+    if (img != 0) {
+        img->UnLoad();
+        delete img;
+    }
+    return 0;
+}
+
+template <> paf::SurfaceRCPtr<paf::SurfaceBase>::SurfaceRCPtr(paf::SurfaceBase *p) : ptr(p)
+{
+#if FW_VERSION >= 150
+    func_0000F5F8((s32) this);
+#else
+    func_0000EEA8((s32) this);
+#endif
 }
 
 template <>
@@ -1295,12 +1457,20 @@ paf::SurfaceRCPtr<paf::SurfaceBase> &paf::SurfaceRCPtr<paf::SurfaceBase>::operat
             delete ptr;
         }
         ptr = src;
+#if FW_VERSION >= 150
+        func_0000F5F8((s32) this);
+#else
         func_0000EEA8((s32) this);
+#endif
     }
     return *this;
 }
 
+#if FW_VERSION >= 150
+void func_0000F5F8(void **arg0) {
+#else
 void func_0000EEA8(void **arg0) {
+#endif
     ScRefCount *temp_a0;
     temp_a0 = (ScRefCount *)(*arg0);
     if (temp_a0 != NULL) {
@@ -1501,7 +1671,27 @@ s32 func_0000EAF0(SysconfPageMgr *mgr, s32 index, s32 flags)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000EAF0);
+extern "C" s32 sceVshCommonGui_614630E6(void *view, const char *page, const char *title, s32 flags, const char *list, s32 a5, s32 focus);
+extern "C" s32 func_0000EAF0(s32 arg0, s32 index, s32 flags, s32 focus)
+{
+    u8 f = (u8)focus;
+    const char *page = func_0000E898((SysconfPageMgr *)arg0, index);
+    const char *title = func_0000E938((SysconfPageMgr *)arg0, index);
+    const char *list = func_0000E9EC((SysconfPageMgr *)arg0, index);
+
+    if (list == 0) {
+        sceVshCommonGui_614630E6(((SysconfPageMgr *)arg0)->view, page, title, flags, 0, 0, 0);
+    } else if (sce_paf_private_strstr(list, "mlist") == 0) {
+        sceVshCommonGui_614630E6(((SysconfPageMgr *)arg0)->view, page, title, flags, 0, 0, 0);
+    } else {
+        sceVshCommonGui_614630E6(((SysconfPageMgr *)arg0)->view, page, title, flags, list, 0, f);
+    }
+    ((SysconfPageMgr *)arg0)->menuPage.Assign(page);
+    return 0;
+}
+/* two unreferenced empty strings follow "mlist" in 1.50-1.52 */
+extern const char D_00013510_pad[] __attribute__((aligned(4))) = "";
+extern const char D_00013514_pad[] __attribute__((aligned(4))) = "";
 #endif
 
 #if FW_VERSION < 150

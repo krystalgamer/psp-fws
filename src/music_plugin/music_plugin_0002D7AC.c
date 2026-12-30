@@ -666,7 +666,7 @@ struct Tag4 {
 };
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_0002EB08(void) {
     s32 ret = 0x9609;
     if (D_00062E80 == 0) {
@@ -728,9 +728,6 @@ do_second:
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0002EB08);
-#endif
 
 #if FW_VERSION < 201
 extern "C" s32 func_0002F19C(void);
@@ -854,7 +851,7 @@ extern "C" s32 func_0002ED98(s32 a0, u8 a1, s32 a2) {
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0002ED98);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_0002EF90(s32 a0, s32 a1, void *a2, s32 *a3) {
     s32 ret;
     if (D_00062E80 == 0) {
@@ -889,9 +886,6 @@ extern "C" s32 func_0002EF90(s32 a0, s32 a1, void *a2, s32 *a3) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0002EF90);
-#endif
 
 #if FW_VERSION < 152
 s32 func_0002F074(void) {

@@ -11,7 +11,7 @@ void func_00051C04(MusicMainObj *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_00051C0C(MusicMainObj *arg0) {
     s32 var_v1;
 
@@ -61,9 +61,6 @@ struct AudioBufQueue {
 };
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00051C0C);
-#endif
 
 #if FW_VERSION < 201
 void AudioBufQueue::Method_51C58() {

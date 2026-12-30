@@ -175,11 +175,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020184);
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020424);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_000206C4);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION == 150 || FW_VERSION == 152
 extern "C" s32 func_000206C4(const char *name) {
     s32 i;
     s32 n;

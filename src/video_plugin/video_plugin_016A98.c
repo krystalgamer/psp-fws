@@ -41,11 +41,11 @@ extern "C" void func_00016A98(s32 n) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00016A98);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 extern "C" void func_00016B8C(void) {
     if (D_00045B70 != 0) {
         delete[] (Arr_00017468 *) D_00045B70;
@@ -112,10 +112,6 @@ extern "C" void func_00016CD8(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00016A98);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00016B8C);
-
 INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00016C04);
 
 INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018740);

@@ -927,11 +927,13 @@ void func_00000F5C(void);
 void func_00000FF4(void);
 void func_00001018(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_000010B0(paf::PhWidget *w);
-#if FW_VERSION == 100
+#if FW_VERSION <= 102
 s32 func_00001210(void *arg);
-void func_000006B8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #else
 void func_00001210(paf::PhWidget *w);
+#endif
+#if FW_VERSION == 100
+void func_000006B8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 void func_00001404(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #if FW_VERSION < 201

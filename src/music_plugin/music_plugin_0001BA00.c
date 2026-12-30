@@ -107,6 +107,19 @@ extern "C" void func_0001BB90(char *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001BB90);
 #endif
 
+#if FW_VERSION == 150
+extern s32 D_000618B0;
+void func_0001BC1C(s32 **arg0) {
+    *arg0 = &D_000618B0;
+    func_0001BCE8();
+}
+
+void func_0001BC54(s32 **arg0) {
+    *arg0 = &D_000618B0;
+    func_0001BCE8();
+}
+#endif
+
 #if FW_VERSION == 152
 void func_0001BC1C(s32 **arg0) {
     *arg0 = &D_00061248;
@@ -117,12 +130,6 @@ void func_0001BC54(s32 **arg0) {
     *arg0 = &D_00061248;
     func_0001BCE8();
 }
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001BC1C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001BC54);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

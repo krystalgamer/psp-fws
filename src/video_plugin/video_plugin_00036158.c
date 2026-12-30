@@ -442,7 +442,7 @@ extern "C" s32 func_00036A38(VidAudioCh *a) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_00036AAC(s32 arg0) {
     ((Class_00044F70_2 *) (arg0 - 0x3C))->Class_00044F70_2::~Class_00044F70_2();
 }
@@ -450,12 +450,6 @@ void func_00036AAC(s32 arg0) {
 void func_00036AC8(s32 arg0) {
     _ZN16Class_00044F70_2D0Ev(arg0 - 0x3C);
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00036AAC);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00036AC8);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

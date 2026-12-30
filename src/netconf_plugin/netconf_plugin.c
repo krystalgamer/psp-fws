@@ -4389,24 +4389,27 @@ s32 func_00001C24(void) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
+#if FW_VERSION == 152
+extern s32 D_00013DB8;
+#define NC_APCTL_HID D_00013DB8
+#else
+#define NC_APCTL_HID D_00012B38
+#endif
 s32 func_00001C7C(void)
 {
     s32 ret = 0;
 
-    if (D_00012B38 >= 0) {
-        ret = sceNetApctlDelHandler(D_00012B38);
+    if (NC_APCTL_HID >= 0) {
+        ret = sceNetApctlDelHandler(NC_APCTL_HID);
         if (ret == 0) {
-            D_00012B38 = -1;
+            NC_APCTL_HID = -1;
             D_000204C8 = 0;
         }
     }
     return ret;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001C7C);
+#undef NC_APCTL_HID
 #endif
 
 #if FW_VERSION < 201

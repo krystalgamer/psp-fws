@@ -3333,7 +3333,27 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000074D0);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102 || FW_VERSION == 103
+void Class_00011F38::Dump()
+{
+    VList::iterator it = list.begin();
+
+    sce_paf_private_printf("----- dump [%d] -----------------V--\n", list.count);
+    for (; it != list.end(); it++) {
+        GameListEntry *e = (GameListEntry *) *it;
+        sce_paf_private_printf("id[%d] ; type[%d] ; path=[%s]\n", e->id, *(s32 *)((u8 *)e + 8), e->path);
+    }
+    sce_paf_private_printf("----- dump ----------------------A--\n");
+}
+/* unreferenced empty strings follow the dump strings (2 in 1.02, 3 in 1.03) */
+extern const char D_dump_pad0[] __attribute__((aligned(4))) = "";
+extern const char D_dump_pad1[] __attribute__((aligned(4))) = "";
+#if FW_VERSION == 103
+extern const char D_dump_pad2[] __attribute__((aligned(4))) = "";
+#endif
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006578);
+#endif
 #endif
 
 #if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 201

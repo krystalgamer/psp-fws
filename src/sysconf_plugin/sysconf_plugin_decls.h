@@ -144,6 +144,7 @@ class PhXmList : public PhWidget {
 public:
     static const char *WidgetType();
     int Redraw(int item);
+    void UpdateItems();
     void SetOtherItemAlpha(float alpha, float time, float delay);
     void SetValueLabelAlpha(float alpha, float time, float delay);
     void SetOtherLabelAlpha(float alpha, float time, float delay);
@@ -1226,7 +1227,7 @@ extern M2C_UNK func_00006098;
 extern s32 func_00009750;
 extern M2C_UNK func_00009B00;
 
-M2C_UNK InputDevice_PspPad_Lock(...);
+void InputDevice_PspPad_Lock(void);
 s32 InputDevice_PspPad_SetModifierKey(s32 key, s32 index);
 void InputDevice_PspPad_Unlock(void);
 s32 Job_Cancel(s32 a, s32 job);
@@ -1789,7 +1790,7 @@ s32 func_0000EAB4(SysconfPageMgr *mgr, s32 idx);
 #if FW_VERSION >= 201
 s32 func_0000EAF0(s32, s32, s32, s32);
 #endif
-void func_0000EBEC(...);
+void func_0000EBEC(s32 err, SysconfListReq *req, s32 a, s32 code);
 #ifdef __cplusplus
 void func_0000EC2C(SysconfPageMgr *mgr, f32 a, f32 b);
 #endif

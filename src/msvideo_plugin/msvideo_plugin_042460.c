@@ -5597,7 +5597,7 @@ s32 func_0004B570(TableCursor *stts, u32 row, u32 col) {
 extern "C" s32 func_0004B5A8(u8 *, s32, s32);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_0004B5A8(u8 *a0, s32 a1, s32 a2) {
     s32 sp;
     if (a0 == 0 || *(s32 *)(a0 + 0x24) == 0) return -1;
@@ -5611,7 +5611,7 @@ s32 func_0004B5A8(u8 *a0, s32 a1, s32 a2) {
 extern "C" s32 func_0004B5EC(s32 a0, s32 a1);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_0004B5EC(s32 a0, s32 a1) {
     s32 v;
     if (a0 == 0) return -1;
@@ -5625,7 +5625,7 @@ extern "C" s32 func_0004B5EC(s32 a0, s32 a1) {
 extern "C" s32 func_0004B628(VideoStateObj *obj, s32 a1);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_0004B628(VideoStateObj *obj, s32 a1) {
     s32 sp0;
     if (obj == NULL || obj->unk48 == 0) return -1;
@@ -5635,7 +5635,7 @@ s32 func_0004B628(VideoStateObj *obj, s32 a1) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004B5A8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004B5EC);
@@ -5974,7 +5974,7 @@ static inline bool RangeHas(Base3BB74 *base, u32 time) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_0004BC84(Track3BB74 *track, u32 time, s32 load) {
     /* Rule 13: v holds the range pointer for the NULL test, then the range length (only matching form found) */
     s32 v = (s32) track->base108;
@@ -6028,7 +6028,7 @@ struct Obj4BD80 {
 };
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_0004BD80(struct Obj4BD80 *obj, s32 a1, s32 a2) {
     u32 pos = (u32)a1;
     s32 allowSeek = a2;
@@ -6081,7 +6081,7 @@ struct Obj4BE54 {
 };
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_0004BE54(struct Obj4BE54 *obj, s32 a1, s32 a2) {
     u32 pos = (u32)a1;
     s32 allowSeek = a2;
@@ -6134,7 +6134,7 @@ struct Obj4BF54 {
 extern "C" s32 func_0005CB34(void *, u32, u32, u32, u32 *);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004BC84);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004BD80);

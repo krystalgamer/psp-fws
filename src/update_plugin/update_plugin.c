@@ -731,14 +731,6 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_0000783C);
 
 INCLUDE_RODATA("nonmatchings/update_plugin", D_000077A4);
 
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/update_plugin", D_00005C10);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/update_plugin", D_00005864);
-#endif
-
 #if FW_VERSION >= 300
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00007D48);
 #endif
@@ -755,10 +747,6 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_00006E84);
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00006EC0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/update_plugin", D_00005D84);
-#endif
-
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/update_plugin", D_000077AC);
 #endif
@@ -767,27 +755,13 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_000077AC);
 INCLUDE_RODATA("nonmatchings/update_plugin", D_000077E8);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/update_plugin", D_000077F4);
 
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00007800);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/update_plugin", D_000054F4);
-
-INCLUDE_RODATA("nonmatchings/update_plugin", D_00005500);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/update_plugin", D_000058D8);
-#endif
-
-#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
-INCLUDE_RODATA("nonmatchings/update_plugin", D_0000551C);
-#endif
-
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00007804);
 #endif
 
@@ -795,7 +769,7 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_00007804);
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00007124);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/update_plugin", D_0000555C);
 #endif
 
@@ -813,13 +787,7 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_00006F80);
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00006F90);
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/update_plugin", D_00005584);
-
-INCLUDE_RODATA("nonmatchings/update_plugin", D_00005588);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00005594);
 
 INCLUDE_RODATA("nonmatchings/update_plugin", D_000055B4);
@@ -827,7 +795,7 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_000055B4);
 INCLUDE_RODATA("nonmatchings/update_plugin", D_000055D0);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 201) || FW_VERSION >= 282
+#if FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00007824);
 #endif
 
@@ -851,7 +819,7 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_000078F0);
 INCLUDE_RODATA("nonmatchings/update_plugin", D_0000790C);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00007930);
 
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00007954);
@@ -869,11 +837,7 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_000079E4);
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00007A0C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/update_plugin", D_00005294);
-#endif
-
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/update_plugin", D_00007A34);
 #endif
 
@@ -2307,16 +2271,209 @@ INCLUDE_ASM("nonmatchings/update_plugin", func_00001B10);
 INCLUDE_ASM("nonmatchings/update_plugin", func_00001784);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/update_plugin", func_000014C4);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+extern "C" s32 sceKernelPowerLock(s32);
+extern "C" s32 sceKernelPowerUnlock(s32);
+#if FW_VERSION < 150
+extern "C" void func_00002154(void);
+#else
+extern "C" void func_00002558(void);
 #endif
-
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001210);
+s32 func_00001210(void *arg)
+#elif FW_VERSION == 103
+s32 func_00001398(void *arg)
+#else
+s32 func_000014C4(void *arg)
 #endif
+{
+    s32 info;
+    UpdApp *app = func_00005364();
+    void *buf = sce_paf_private_malloc(0x19000);
+    if (buf == 0) {
+#if FW_VERSION == 102
+        app->unk5C = 1;
+        app->unk64 = 0;
+        app->unk60 = 0;
+#else
+        app->unk60 = 1;
+        app->unk68 = 0;
+        app->unk64 = 0;
+#endif
+        return 1;
+    }
+#if FW_VERSION == 102
+    s32 remain = app->unk44;
+#else
+    s32 remain = app->unk48;
+#endif
+    s32 type = func_000058D8(app);
+    s32 total = remain;
+    if (type != 0) {
+#if FW_VERSION == 102
+        app->unk5C = type;
+        app->unk64 = 0;
+        app->unk60 = 0;
+#else
+        app->unk60 = type;
+        app->unk68 = 0;
+        app->unk64 = 0;
+#endif
+        sce_paf_private_free(buf);
+        return type;
+    }
+    while (remain != 0) {
+        s32 n;
+#if FW_VERSION < 150
+        if (D_00005E74 != 0) {
+#else
+        if (D_00006368 != 0) {
+#endif
+            type = 8;
+#if FW_VERSION == 102
+            app->unk5C = type;
+            app->unk64 = 0;
+            app->unk60 = 0;
+#else
+            app->unk60 = type;
+            app->unk68 = 0;
+            app->unk64 = 0;
+#endif
+            func_00003F14((UpdState *)app);
+#if FW_VERSION < 150
+            func_00002154();
+#else
+            func_00002558();
+#endif
+            sce_paf_private_free(buf);
+            return type;
+        }
+        n = sceUpdateDownloadReadData(buf, 0x19000, &info);
+        if (n < 0) {
+            s32 err = info;
+            switch (n) {
+            case (s32) 0x805F0001: type = 1; break;
+            case (s32) 0x805F0002: type = 2; break;
+            case (s32) 0x805F0003: type = 9; break;
+            case (s32) 0x805F0005: type = 4; break;
+            case (s32) 0x805F0006: type = 5; break;
+            case (s32) 0x805F0007: type = 6; break;
+            case (s32) 0x805F0009: type = 8; break;
+            case (s32) 0x805F000E: type = 0xD; break;
+            case (s32) 0x805F000F: type = 0xC; break;
+            }
+#if FW_VERSION == 102
+            app->unk64 = err;
+            app->unk5C = type;
+            app->unk60 = 0;
+#else
+            app->unk68 = err;
+            app->unk60 = type;
+            app->unk64 = 0;
+#endif
+            func_00003F14((UpdState *)app);
+#if FW_VERSION < 150
+            func_00002154();
+#else
+            func_00002558();
+#endif
+            sce_paf_private_free(buf);
+            return type;
+        }
+        sceKernelPowerLock(0);
+#if FW_VERSION == 102
+        if (((s32 (*)(UpdApp *, void *, s32))func_00003F30)(app, buf, n) != n) {
+            type = 0x10;
+            app->unk5C = type;
+            app->unk64 = 0;
+            app->unk60 = 0;
+            func_00003F14((UpdState *)app);
+            func_00002154();
+            sce_paf_private_free(buf);
+            return type;
+        }
+        sceKernelPowerUnlock(0);
+        remain -= n;
+        app->unk48 = total - remain;
+#else
+        s32 written = ((s32 (*)(UpdApp *, void *, s32))func_00003F30)(app, buf, n);
+        remain -= n;
+        sceKernelPowerUnlock(0);
+        if (written != n) {
+            type = 0x10;
+            app->unk60 = type;
+            app->unk68 = 0;
+            app->unk64 = 0;
+            func_00003F14((UpdState *)app);
+#if FW_VERSION < 150
+            func_00002154();
+#else
+            func_00002558();
+#endif
+            sce_paf_private_free(buf);
+            return type;
+        }
+        app->unk4C = total - remain;
+#endif
+    }
+    func_00003F14((UpdState *)app);
+#if FW_VERSION == 102
+    app->unk64 = 0;
+    app->unk5C = 0;
+    app->unk60 = 0;
+    {
+        VStr path;
+        path = app->unk50;
+        sceIoRename(path.buf, D_000077A4);
+        sce_paf_private_free(buf);
+    }
+#else
+    app->unk68 = 0;
+    app->unk60 = 0;
+    app->unk64 = 0;
+    {
+        VStr path;
+        path = app->unk54;
+        sceIoRename(path.buf, D_000077A4);
+        sce_paf_private_free(buf);
+    }
+#endif
+    return 0;
+}
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/update_plugin", func_00001398);
+INCLUDE_RODATA("nonmatchings/update_plugin", D_000077F4);
+INCLUDE_RODATA("nonmatchings/update_plugin", D_00007800);
+INCLUDE_RODATA("nonmatchings/update_plugin", D_000054F4);
+INCLUDE_RODATA("nonmatchings/update_plugin", D_00005500);
+#if FW_VERSION < 150
+INCLUDE_RODATA("nonmatchings/update_plugin", D_000058D8);
+#endif
+#if FW_VERSION == 102 || FW_VERSION >= 150
+INCLUDE_RODATA("nonmatchings/update_plugin", D_0000551C);
+#endif
+INCLUDE_RODATA("nonmatchings/update_plugin", D_00007804);
+INCLUDE_RODATA("nonmatchings/update_plugin", D_0000555C);
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/update_plugin", D_00005584);
+INCLUDE_RODATA("nonmatchings/update_plugin", D_00005588);
+#endif
+INCLUDE_RODATA("nonmatchings/update_plugin", D_00005594);
+INCLUDE_RODATA("nonmatchings/update_plugin", D_000055B4);
+INCLUDE_RODATA("nonmatchings/update_plugin", D_000055D0);
+INCLUDE_RODATA("nonmatchings/update_plugin", D_00007824);
+INCLUDE_RODATA("nonmatchings/update_plugin", D_00007930);
+INCLUDE_RODATA("nonmatchings/update_plugin", D_00007954);
+INCLUDE_RODATA("nonmatchings/update_plugin", D_00007968);
+INCLUDE_RODATA("nonmatchings/update_plugin", D_00007980);
+INCLUDE_RODATA("nonmatchings/update_plugin", D_000079A0);
+INCLUDE_RODATA("nonmatchings/update_plugin", D_000079C4);
+INCLUDE_RODATA("nonmatchings/update_plugin", D_000079E4);
+INCLUDE_RODATA("nonmatchings/update_plugin", D_00007A0C);
+#if FW_VERSION < 150
+INCLUDE_RODATA("nonmatchings/update_plugin", D_00005294);
+#else
+INCLUDE_RODATA("nonmatchings/update_plugin", D_00007A34);
+#endif
 #endif
 
 #if FW_VERSION < 201

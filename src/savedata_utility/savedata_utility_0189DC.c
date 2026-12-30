@@ -52,19 +52,22 @@ extern "C" s32 func_00012048(void *arg0, const char *arg1, void *arg2) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 250)
+#if FW_VERSION < 250
+#if FW_VERSION == 102
+extern const char D_0002090C[];
+#endif
 s32 func_00018A08(const char *a, const char *b, s32 len) {
     char buf[0xE0];
     if (len < 0xE0) {
         return 0;
     }
+#if FW_VERSION == 102
+    sce_paf_private_sprintf(buf, D_0002090C, a);
+#else
     sce_paf_private_sprintf(buf, "%s/", a);
+#endif
     return func_00018B60(buf, D_0001FDAC, (char *) b);
 }
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_0189DC", func_00018A08);
 #endif
 
 #if FW_VERSION == 103

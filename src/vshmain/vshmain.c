@@ -2134,14 +2134,14 @@ void func_0000166C(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_00001798(void) {
+#if FW_VERSION < 150
+    func_00003E7C();
+#else
     func_00004378();
-}
 #endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain", func_00001798);
+}
 #endif
 
 #if FW_VERSION == 100

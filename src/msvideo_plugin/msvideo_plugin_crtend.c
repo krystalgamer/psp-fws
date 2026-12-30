@@ -34,7 +34,15 @@ s32 func_00043750(VideoStateObj *arg0) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0005D648);
+void func_0005D648(VideoStateObj *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = arg0->unk08;
+    if (temp_v0 != 0) {
+        func_0005D78C((VideoStateObj *)(temp_v0));
+    }
+    func_00041C08(arg0);
+}
 
 void func_0005D78C(VideoStateObj *arg0) {
     s32 temp_v0;

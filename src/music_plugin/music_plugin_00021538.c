@@ -480,7 +480,16 @@ extern "C" s32 func_000220F8(s32 arg0) {
 INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_000220F8);
 #endif
 
+#if FW_VERSION < 152
 #if FW_VERSION == 100
+#define MU_EVT_F0 D_000617F0
+#elif FW_VERSION == 103
+extern "C" s32 D_00064518;
+#define MU_EVT_F0 D_00064518
+#else
+extern "C" s32 D_000661F8;
+#define MU_EVT_F0 D_000661F8
+#endif
 extern "C" void func_00022188(u8 a0, u8 a1, u8 a2) {
     u32 mask = 0;
     if (a0 == 0) {
@@ -496,19 +505,15 @@ extern "C" void func_00022188(u8 a0, u8 a1, u8 a2) {
         }
     }
     if (a2 == 2 || a2 == 3) {
-        if (func_00020528(D_000617F0, ~mask) != 0) {
+        if (func_00020528(MU_EVT_F0, ~mask) != 0) {
             func_00024D58(D_0005D33C, 0x1AA, "agf_buf_evt_chg", "A_BUF06");
         }
     } else {
-        if (func_000204EC(D_000617F0, mask) != 0) {
+        if (func_000204EC(MU_EVT_F0, mask) != 0) {
             func_00024D58(D_0005D33C, 0x1BA, "agf_buf_evt_chg", "A_BUF07");
         }
     }
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00022188);
 #endif
 
 #if FW_VERSION < 201
@@ -518,16 +523,12 @@ s32 func_00020528(s32, s32);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 extern "C" void func_00022280(void) {
-    if (func_00020528(D_000617F0, -0x1F01) != 0) {
+    if (func_00020528(MU_EVT_F0, -0x1F01) != 0) {
         func_00024D58(D_0005D33C, 0x1CD, "agf_buf_evt_allclear", "A_BUF08");
     }
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00022280);
 #endif
 
 #if FW_VERSION < 152
@@ -554,18 +555,23 @@ s32 func_00024D58(const void *, s32, const char *, const char *);
 }
 #endif
 
+#if FW_VERSION < 152
 #if FW_VERSION == 100
+#define MU_EVT_EC D_000617EC
+#elif FW_VERSION == 103
+extern "C" s32 D_00064514;
+#define MU_EVT_EC D_00064514
+#else
+extern "C" s32 D_000661F4;
+#define MU_EVT_EC D_000661F4
+#endif
 extern "C" s32 func_00022308(s32 arg0) {
     s32 b = (arg0 != 0) << 4;
-    if (func_000204EC(D_000617EC, b + 0x10) != 0) {
+    if (func_000204EC(MU_EVT_EC, b + 0x10) != 0) {
         func_00024D58(D_0005D3F0, 0x83, "ms_au_cr_dec_exe_cb", D_0005D408);
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00022308);
 #endif
 
 #if FW_VERSION < 152

@@ -645,7 +645,11 @@ void func_0000BD9C(void)
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000BD9C);
+#endif
+
+#if FW_VERSION < 201
 void func_0000BE2C(paf::PhHandler *arg0) {
 #if FW_VERSION >= 102
     NC_KEY_FLAG = 1;
@@ -656,7 +660,7 @@ void func_0000BE2C(paf::PhHandler *arg0) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 void func_0000BE74(paf::PhWidget *w)
 {
     paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
@@ -758,7 +762,15 @@ void func_0000C0EC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000C0EC);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000BEE8);
+
+INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000C03C);
+
+INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000C0EC);
+#endif
+
+#if FW_VERSION < 201
 void func_0000C214(paf::PhWidget *w)
 {
     paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
@@ -803,21 +815,6 @@ void func_0000C2A8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000BD9C);
-
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000BE2C);
-
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000BE74);
-
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000BEE8);
-
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000C03C);
-
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000C0EC);
-
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000C214);
-#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000C2A8);
