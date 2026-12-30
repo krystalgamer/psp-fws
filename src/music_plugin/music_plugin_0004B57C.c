@@ -181,9 +181,23 @@ void func_0004B928(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004B930);
+#if FW_VERSION < 201
+extern "C" s32 func_0004B930(u8 *a, s32 b) {
+    if (func_0004AD0C((const void *)b)) {
+        sce_paf_private_memcpy(a, (void *)b, 10);
+        a[10] = 1;
+        return 1;
+    }
+    if (!func_0004AD44(b)) {
+        return 0;
+    }
+    sce_paf_private_memcpy(a, (void *)b, 10);
+    a[10] = 1;
+    return 1;
+}
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0004B9C0(MusicFlags *arg0) {
     return func_0004AD6C(arg0);
 }
@@ -358,20 +372,6 @@ Class_00060948::~Class_00060948() {
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0004B930(u8 *a, s32 b) {
-    if (func_0004AD0C((const void *)b)) {
-        sce_paf_private_memcpy(a, (void *)b, 10);
-        a[10] = 1;
-        return 1;
-    }
-    if (!func_0004AD44(b)) {
-        return 0;
-    }
-    sce_paf_private_memcpy(a, (void *)b, 10);
-    a[10] = 1;
-    return 1;
-}
-
 s32 func_0004B9C0(MusicFlags *arg0) {
     return func_0004AD6C(arg0);
 }

@@ -289,8 +289,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00023A2C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00023B40);
 
-void func_00023BFC(s32 arg0) {
-    func_00023870(__builtin_allegrex_min(sceIoClose(arg0), 0));
+s32 func_00023BFC(s32 arg0) {
+    return func_00023870(__builtin_allegrex_min(sceIoClose(arg0), 0));
 }
 
 s32 func_00023C28(s32 arg0) {

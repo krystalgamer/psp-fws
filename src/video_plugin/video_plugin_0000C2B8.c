@@ -5534,7 +5534,7 @@ struct Vec4Init13000 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00013000(s32 init, s32 prio) {
     if (prio == 0xFFFF && init == 1) {
         ((Vec4Init13000 *) &D_00045AC0)->init(1.0f, 1.0f, 1.0f, 1.0f);
@@ -5551,11 +5551,8 @@ s32 func_00013000(s32 init, s32 prio) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00013000);
-#endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* 3 zero words (pad + vtable header before D_000426E8 at 0x426E8, KEY-1) */
 extern const u32 D_000426DC_v100[3] = { 0, 0, 0 };
 #endif

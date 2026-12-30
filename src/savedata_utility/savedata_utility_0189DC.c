@@ -289,7 +289,18 @@ s32 func_00012FB8(s32 a, s32 b) {
     return func_00012FE8(D_00025458, "_OWRITE_", a, b);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_0189DC", func_00012FE8);
+s32 func_00012FE8(const char *dir, const char *tag, char *out, s32 b) {
+    u32 t[2];
+    char path[0xE0];
+
+    do {
+        while (sceKernelGetSystemTime(t) != 0) {
+        }
+        sce_paf_private_sprintf(out, "%s%010d%010d", tag, t[1], t[0]);
+        sce_paf_private_sprintf(path, D_00025464, dir, out);
+    } while (func_000189DC(path) == 1);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_0189DC", func_00014CDC);
 
@@ -379,7 +390,12 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_0189DC", D_0002005C);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_0189DC", func_00013970);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_0189DC", func_00013A48);
+s32 func_00013A48(s32 arg0) {
+    char path[0xE0];
+
+    sce_paf_private_sprintf(path, (const char *) &D_0001FEF0, D_00025458, arg0, "PARAM.SFO");
+    return func_000189DC(path) == 1;
+}
 #endif
 
 #if FW_VERSION == 102

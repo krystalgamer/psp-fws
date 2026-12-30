@@ -1476,7 +1476,7 @@ struct Ctx_DB00 {
 };
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000DB00(u8 *w, paf::PhTimer *, int, struct Ctx_DB00 *ctx) {
     St_DB00 *st = ctx->st;
     Ent_DB00 &e = st->arr.back();
@@ -1491,7 +1491,11 @@ void func_0000DB00(u8 *w, paf::PhTimer *, int, struct Ctx_DB00 *ctx) {
         st->v00(id, e.f08, &str);
         st->v04(e.f08, &val);
         func_00010104(2, 1);
+#if FW_VERSION < 150
         func_0000D7B0((s32)ctx->f2C, *(s32 *)(w + 0x1D0), (s32)&str, 2, (s32)func_0000DD2C, val, 0, (s32)ctx);
+#else
+        func_0000E840((SuStateObj *)ctx->f2C, *(s32 *)(w + 0x1D0), (s32)&str, 2, (s32)func_0000DD2C, val, 0, (s32)ctx);
+#endif
     }
 }
 #else

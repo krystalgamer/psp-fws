@@ -1269,8 +1269,8 @@ extern "C" s32 func_0002363C(s32 arg0, s32 *arg1) {
 extern "C" s32 func_000248FC(s32);
 #endif
 
-#if FW_VERSION == 100
-extern "C" s32 func_000236D4(u8 *arg0) {
+#if FW_VERSION < 152
+s32 func_000236D4(u8 *arg0) {
     sce_paf_private_memset(arg0, 0, 0x4000);
     sce_paf_private_memset(arg0, 0, 0x320);
     sce_paf_private_memset(arg0 + 0x3A0, 0, 0x3C60);
@@ -1285,10 +1285,6 @@ extern "C" s32 func_000236D4(u8 *arg0) {
     *(u16 *)(arg0 + 0x16) = 0x100;
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_000236D4);
 #endif
 
 #if FW_VERSION < 201
@@ -1337,7 +1333,7 @@ const char *func_00023864(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 func_00023870(s32 arg0) {
     switch (arg0) {
     case 0: arg0 = 0; break;
@@ -1367,10 +1363,6 @@ s32 func_00023870(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023870);
-#endif
-
 #if FW_VERSION < 152
 s32 func_00023A1C(s32 arg0) {
     return arg0 & 0x7F;
@@ -1386,8 +1378,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023A2C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023B40);
 
-void func_00023BFC(s32 arg0) {
-    func_00023870(__builtin_allegrex_min(sceIoClose(arg0), 0));
+s32 func_00023BFC(s32 arg0) {
+    return func_00023870(__builtin_allegrex_min(sceIoClose(arg0), 0));
 }
 
 s32 func_00023C28(s32 arg0) {

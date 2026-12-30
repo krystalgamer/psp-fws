@@ -2358,7 +2358,9 @@ s32 func_0001CD70(void) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001CD78);
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001CE1C);
+const char *func_0001CE1C(void) {
+    return "play";
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2378,7 +2380,9 @@ void func_0001AECC(VideoCmdMsg *arg0, VideoStateObj *arg1) {
     func_00019CE0((s32 *) arg1->unk28, arg0->unk8, (s32) arg0->unkC, (s32) arg0->unkD);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001CE54);
+const char *func_0001CE54(void) {
+    return "stop";
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2392,7 +2396,9 @@ void func_0001AEF0(VideoCmdMsg *arg0, VideoStateObj *arg1) {
     func_00017B94(arg1->unk28, (s32) arg0->unk6);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001CE84);
+const char *func_0001CE84(void) {
+    return "resume";
+}
 #endif
 
 #if FW_VERSION == 103
@@ -2420,7 +2426,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001C6DC);
 
 INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001AE4C);
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001C780);
+extern "C" const char *func_0001C780(void) {
+    return "play";
+}
 
 void func_0001AEF0(VideoCmdMsg *arg0, VideoStateObj *arg1) {
     func_00017C44(arg1->unk28, arg0->unk8, (s32) arg0->unkC);
@@ -2440,15 +2448,21 @@ s32 func_0001AF38(s32 arg0, VideoStateObj *arg1) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001AF38);
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001CEB4);
+const char *func_0001CEB4(void) {
+    return "playStep";
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001C7B4);
+extern "C" const char *func_0001C7B4(void) {
+    return "stop";
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001AF18);
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001C7E0);
+extern "C" const char *func_0001C7E0(void) {
+    return "resume";
+}
 
 void func_0001AF38(s32 arg0, VideoStateObj *arg1) {
     func_00017BD0((s32 *) arg1->unk28, 1);
@@ -2466,7 +2480,9 @@ extern "C" s32 func_0001AF58(void *arg0, void *arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001CF2C);
+const char *func_0001CF2C(void) {
+    return "changeStream";
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2476,11 +2492,15 @@ s32 func_0001AFC4(s32 arg0, VideoStateObj *arg1) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001C80C);
+extern "C" const char *func_0001C80C(void) {
+    return "playStep";
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001AF58);
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001C884);
+extern "C" const char *func_0001C884(void) {
+    return "changeStream";
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -2490,7 +2510,9 @@ void func_0001AFC4(s32 arg0, VideoStateObj *arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001CF60);
+const char *func_0001CF60(void) {
+    return "changeResumeInfo";
+}
 #endif
 
 #if FW_VERSION < 201

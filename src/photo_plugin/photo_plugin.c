@@ -1120,9 +1120,22 @@ void func_00001518(s32 arg0, PhotoObj *arg1) {
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001518);
 #endif
 
+#if FW_VERSION < 201
 #if FW_VERSION == 100
+#define PH_CUR_X D_00024318
+#elif FW_VERSION == 103
+extern "C" float D_00026358;
+#define PH_CUR_X D_00026358
+#elif FW_VERSION == 150
+extern "C" float D_00025168;
+#define PH_CUR_X D_00025168
+#else
+extern "C" float D_000250B8_v152;
+#define PH_CUR_X D_000250B8_v152
+#endif
+
 void func_00001560(void) {
-    D_00024318 = 480.0f;
+    PH_CUR_X = 480.0f;
     if (D_00031B40 == NULL) {
         return;
     }
@@ -1170,11 +1183,11 @@ struct VSlot0_1ADC {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_000015A4(paf::PhWidget *cur) {
     vec4 curPos = cur->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-    if (D_00024318 == 480.0f) {
-        D_00024318 = curPos.x;
+    if (PH_CUR_X == 480.0f) {
+        PH_CUR_X = curPos.x;
     }
     paf::PhWidget *parent = cur->parent;
     paf::PhWidget *best = 0;
@@ -1187,7 +1200,7 @@ extern "C" void func_000015A4(paf::PhWidget *cur) {
         paf::PhWidget *c = (paf::PhWidget *)parent->GetChild(i);
         if (c != cur && c->vIsInherit(paf::PhButton::WidgetType())) {
             vec4 pos = c->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-            float dx = (D_00024318 > pos.x) ? (D_00024318 - pos.x) : (pos.x - D_00024318);
+            float dx = (PH_CUR_X > pos.x) ? (PH_CUR_X - pos.x) : (pos.x - PH_CUR_X);
             if (curPos.y < pos.y) {
                 float dy = pos.y - curPos.y;
                 if (dy < bestDy || (dy == bestDy && dx < bestDx)) {
@@ -1214,8 +1227,8 @@ extern "C" void func_000015A4(paf::PhWidget *cur) {
 
 extern "C" void func_00001840(paf::PhWidget *cur) {
     vec4 curPos = cur->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-    if (D_00024318 == 480.0f) {
-        D_00024318 = curPos.x;
+    if (PH_CUR_X == 480.0f) {
+        PH_CUR_X = curPos.x;
     }
     paf::PhWidget *parent = cur->parent;
     paf::PhWidget *best = 0;
@@ -1228,7 +1241,7 @@ extern "C" void func_00001840(paf::PhWidget *cur) {
         paf::PhWidget *c = (paf::PhWidget *)parent->GetChild(i);
         if (c != cur && c->vIsInherit(paf::PhButton::WidgetType())) {
             vec4 pos = c->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-            float dx = (D_00024318 > pos.x) ? (D_00024318 - pos.x) : (pos.x - D_00024318);
+            float dx = (PH_CUR_X > pos.x) ? (PH_CUR_X - pos.x) : (pos.x - PH_CUR_X);
             if (pos.y < curPos.y) {
                 float dy = curPos.y - pos.y;
                 if (dy < bestDy || (dy == bestDy && dx < bestDx)) {
@@ -1285,7 +1298,7 @@ extern "C" void func_00001ADC(paf::PhWidget *cur) {
     if (target != 0) {
         target->SetFocus(0, false);
         vec4 tp = target->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-        D_00024318 = tp.x;
+        PH_CUR_X = tp.x;
     }
 }
 
@@ -1321,12 +1334,12 @@ extern "C" void func_00001CF4(paf::PhWidget *cur) {
     if (target != 0) {
         target->SetFocus(0, false);
         vec4 tp = target->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
-        D_00024318 = tp.x;
+        PH_CUR_X = tp.x;
     }
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000015A4);
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00001840);
@@ -1538,7 +1551,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00002490);
 extern const char D_0002E604[];
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 152
+#if FW_VERSION < 201
 extern "C" void func_000024D4(paf::PhWidget *w) {
     w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 1.0f));
     w->KillTimerCB(0x1000002);

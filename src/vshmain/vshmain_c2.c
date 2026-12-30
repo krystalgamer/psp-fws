@@ -1097,7 +1097,7 @@ extern "C" s32 func_00016AC4(Unk_D_0003089C *m) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 Str_00003E3C func_0000B058(Unk_D_0003089C *m, const char *name) {
     Str_00003E3C path;
 
@@ -1120,8 +1120,6 @@ Str_00003E3C func_0000B058(Unk_D_0003089C *m, const char *name) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B058);
-
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C7D4);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C864);
