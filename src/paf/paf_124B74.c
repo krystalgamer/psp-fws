@@ -4081,7 +4081,23 @@ INCLUDE_ASM("nonmatchings/paf_124B74", func_000E0460);
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000E04D0);
 #endif
 
+#if FW_VERSION < 200
+extern u16 D_00122A28[];
+extern "C" void func_000E0540(void) {
+    s16 idx = D_00162460.unk15B0;
+    u8 b1 = D_00162460.unk3F12[0x1F + idx];
+    u8 b0 = D_00162460.unk3F12[0x1E + idx];
+    if ((b1 != 0xAD || b0 != 0x89) && (b1 != 0x9B || b0 != 0x92)) {
+        s16 diff = D_00162460.unk15B2 - D_00162460.unk15AE - 1;
+        if (diff != 0 && (diff & 3) == 0) {
+            *(u16 *)((u8 *)D_00162460.unk3F32 + idx) = D_00122A28[diff / 4];
+            D_00162460.unk15B0 += 2;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000E0540);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000E05EC);
 
