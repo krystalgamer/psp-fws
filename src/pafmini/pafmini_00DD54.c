@@ -1645,7 +1645,7 @@ struct Cond_00FB08 {
     s32 a, b;
     Cond_00FB08(Mutex_00FB08 *m, const char *name) { func_000A46F8(this, m, (void *) name); }
     ~Cond_00FB08() { ((void (*)(void *)) func_000A4750)(this); }
-    void Signal() { func_000A47CC((struct PafCond *) this); }
+    void Signal() { ((void (*)(void *)) func_000A47CC)(this); }
 };
 class PSJSExecThread : public paf::Thread {
 public:
