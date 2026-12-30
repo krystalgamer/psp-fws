@@ -1327,14 +1327,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV16Class_00064AA0_2 is data (vptr = label - 8 + 8) */
-class Class_00064AA0_2 : public Class_00064400 {
-public:
-    virtual ~Class_00064AA0_2();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV16Class_00064AA0_3 is data (vptr = label - 8 + 8) */
 class Class_00064AA0_3 : public Class_00064400 {
 public:
@@ -1461,10 +1453,29 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV16Class_00064B30_2 is data (vptr = label - 8 + 8) */
+#if FW_VERSION < 201
+class Class_00064B30_2 : public Class_00064400, public Class_00064420 {
+public:
+    u32 m40;
+    MsvQueOwner_18700 *m44;
+    Class_000644E8 m48;
+    Class_000644E8 m50;
+    Class_000493E0 m58;
+    u8 pad60[8];
+    volatile s32 m68;
+    u8 pad6C[0x20];
+    Cx_00064AD8 m8C;
+    s32 Release();
+    virtual ~Class_00064B30_2();
+    virtual void vf4(s32 type, s32 arg0, s32 arg1, s32 arg2);
+    virtual void vf5();
+};
+#else
 class Class_00064B30_2 : public Class_00064400 {
 public:
     virtual ~Class_00064B30_2();
 };
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -1475,7 +1486,10 @@ public:
     struct Slot {
         u8 pad0[0x10];
         s32 f10;
-        u8 pad14[0x14];
+        s32 f14;
+        s32 f18;
+        s32 f1C;
+        u8 pad20[0x8];
     };
     s32 f3C;
     s32 GetErr() const { return f3C; }
@@ -1495,6 +1509,9 @@ public:
     u8 pad5D[3];
     s32 f60;
     s32 *f64;
+#if FW_VERSION >= 103
+    u8 pad68_103[0x10];
+#endif
     Slot m68[4];
     Cp_paf m108;
     Cx_00064AD8 m128;
@@ -1530,6 +1547,11 @@ public:
 /* vtable _ZTV14Class_0004B7F8 is data (vptr = label - 8 + 8) */
 class Class_0004B7F8 : public Class_00064BB8 {
 public:
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    s32 pad150;
+    Class_000644E8 m154;
+    s32 InitAudio();
+#endif
     virtual ~Class_0004B7F8();
 };
 #endif
@@ -1668,6 +1690,22 @@ public:
     Class_00064AA0();
     virtual ~Class_00064AA0();
     virtual void vf5();
+};
+/* vtable _ZTV16Class_00064AA0_2 is data (vptr = label - 8 + 8) */
+class Class_00064AA0_2 : public Class_00064400, public Class_00064420 {
+public:
+    u8 pad40[0x1C];
+    Class_000644E8 m5C;
+    volatile s32 f64;
+    u8 pad68[0xAC];
+    Cx_00064AD8 m114, m128;
+    virtual ~Class_00064AA0_2();
+    virtual void vf5();
+};
+#elif defined(__cplusplus)
+class Class_00064AA0_2 : public Class_00064400 {
+public:
+    virtual ~Class_00064AA0_2();
 };
 #endif
 
