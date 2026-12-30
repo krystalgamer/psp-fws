@@ -2134,7 +2134,49 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", scePaf_DDA68BE8);
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler11KillTimerCBEi);
 
+#if FW_VERSION == 150
+struct TimerNode_150 {
+    TimerNode_150 *next;
+    TimerNode_150 *prev;
+    s32 id;
+};
+struct TimerIter_150 {
+    TimerNode_150 *p;
+    TimerIter_150() {}
+    TimerIter_150(const TimerIter_150 &o) : p(o.p) {}
+} __attribute__((aligned(16)));
+static inline TimerNode_150 *get_timer_node_150(void *p) {
+    return *(TimerNode_150 **)((u8 *)p + 0x1A0);
+}
+s32 paf::PhHandler::IsTimerCB(s32 id) {
+    int r;
+    TimerNode_150 *head;
+    TimerIter_150 first;
+    if (id == 0x1000007) {
+        id = 0x1000006;
+    }
+    head = get_timer_node_150(this);
+    first.p = head;
+    for (;;) {
+        r = 1;
+        TimerIter_150 cur(first);
+        TimerNode_150 *nx = cur.p->next;
+        first.p = nx;
+        TimerIter_150 last;
+        last.p = head->prev;
+        if (cur.p == last.p) {
+            r = 0;
+            break;
+        }
+        if (id == nx->id) {
+            break;
+        }
+    }
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler9IsTimerCBEi);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

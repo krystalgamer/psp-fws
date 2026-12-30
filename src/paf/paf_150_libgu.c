@@ -573,9 +573,15 @@ INCLUDE_RODATA("nonmatchings/paf_150_libgu", D_001247F8);
 
 INCLUDE_RODATA("nonmatchings/paf_150_libgu", D_00124818);
 
-INCLUDE_RODATA("nonmatchings/paf_150_libgu", D_001A2958);
+const GuLightSettings D_001A2958[4] = {
+	{ 0x18, 0x5F, 0x63, 0x64, 0x65, 0x6F, 0x70, 0x71, 0x8F, 0x90, 0x91, 0x7B, 0x7C, 0x7D, 0x87, 0x8B },
+	{ 0x19, 0x60, 0x66, 0x67, 0x68, 0x72, 0x73, 0x74, 0x92, 0x93, 0x94, 0x7E, 0x7F, 0x80, 0x88, 0x8C },
+	{ 0x1A, 0x61, 0x69, 0x6A, 0x6B, 0x75, 0x76, 0x77, 0x95, 0x96, 0x97, 0x81, 0x82, 0x83, 0x89, 0x8D },
+	{ 0x1B, 0x62, 0x6C, 0x6D, 0x6E, 0x78, 0x79, 0x7A, 0x98, 0x99, 0x9A, 0x84, 0x85, 0x86, 0x8A, 0x8E },
+};
+const unsigned int D_001A2998 = 7;
 
-INCLUDE_RODATA("nonmatchings/paf_150_libgu", D_001A299C);
+const GuDrawBuffer D_001A299C = { 1, 480, 0, 0, 0, 0, 480, 272 };
 
 void sceGuInit(void)
 {
@@ -1320,16 +1326,39 @@ void sceGuShadeModel(int mode)
 	}
 }
 
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00109818);
+void func_00109818(int light, int type, int components, const ScePspFVector3 *position)
+{
+	int kind;
+	send_commandf(D_001A2958[light].xpos, position->x);
+	send_commandf(D_001A2958[light].ypos, position->y);
+	send_commandf(D_001A2958[light].zpos, position->z);
+	if (components == 8)
+		kind = 2;
+	else
+		kind = (components == 6) ? 1 : 0;
+	send_commandi(D_001A2958[light].type, ((type & 3) << 8) | kind);
+}
 
 void sceGuLightMode(int mode)
 {
 	send_commandi(94, mode & 1);
 }
 
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_001098F0);
+void func_001098F0(int light, float atten0, float atten1, float atten2)
+{
+	send_commandf(D_001A2958[light].constant, atten0);
+	send_commandf(D_001A2958[light].linear, atten1);
+	send_commandf(D_001A2958[light].quadratic, atten2);
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00109964);
+void func_00109964(int light, float exponent, float cutoff, const ScePspFVector3 *direction)
+{
+	send_commandf(D_001A2958[light].exponent, exponent);
+	send_commandf(D_001A2958[light].cutoff, cutoff);
+	send_commandf(D_001A2958[light].xdir, direction->x);
+	send_commandf(D_001A2958[light].ydir, direction->y);
+	send_commandf(D_001A2958[light].zdir, direction->z);
+}
 
 INCLUDE_ASM("nonmatchings/paf_150_libgu", func_00109A08);
 
