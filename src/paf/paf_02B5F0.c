@@ -6,6 +6,9 @@
 
 #if FW_VERSION == 100
 extern "C" void func_0002DB58(char *p);
+#endif
+
+#if FW_VERSION < 200
 extern "C" void func_0002DB58(char *p) {
     *(s32 *)p = (s32)&D_001704C0;
     char *v = *(char **)(p + 0x14);
@@ -14,10 +17,13 @@ extern "C" void func_0002DB58(char *p) {
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_02B5F0", func_0002DB58);
-
 #endif
+
 #if FW_VERSION == 100
 extern "C" void func_0002DBA8(char *p);
+#endif
+
+#if FW_VERSION < 200
 extern "C" void func_0002DBA8(char *p) {
     *(s32 *)p = (s32)&D_001704C0;
     char *v = *(char **)(p + 0x14);
@@ -27,6 +33,4 @@ extern "C" void func_0002DBA8(char *p) {
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_02B5F0", func_0002DBA8);
-
-
 #endif

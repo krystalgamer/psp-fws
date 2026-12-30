@@ -9,7 +9,9 @@ typedef struct Q88R Q88R; struct Q88R { u8 p[10]; u8 b; u8 q[9]; s16 h14; };
 extern Q88S1 *D_0017633C;
 extern s16 D_0017630C;
 extern u8 D_001763A8[];
+#endif
 
+#if FW_VERSION < 200
 void func_000EC160(s16 a) {
     func_000EBFBC();
     if (D_0017618C == 1 && (s16)D_00176156 != 3) {

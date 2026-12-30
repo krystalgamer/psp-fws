@@ -190,9 +190,7 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_0011FB10);
 
 #if FW_VERSION < 200
 extern u16 D_001A7DE4;
-#endif
 
-#if FW_VERSION < 151
 extern "C" s32 func_000C7064(const u8 **pp) {
     const u8 *p = *pp;
     u8 c = *p++;
@@ -245,7 +243,9 @@ extern "C" s32 func_000C7064(const u8 **pp) {
     *pp = p;
     return ret;
 }
+#endif
 
+#if FW_VERSION < 151
 extern "C" s32 func_000C71E0(const u8 **pp, u16 fb) {
     const u8 *p = *pp;
     u8 c = *p++;
@@ -317,8 +317,6 @@ static inline s32 ccc_entry_cmp(const CccEntry *a, const CccEntry *b) {
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C7064);
-
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C9A84);
 #endif
 
@@ -347,7 +345,7 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00121288);
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_001212D0);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" void func_000C743C(u8 **dstp, u32 code) {
     u16 ch = code;
     s32 ok = func_000C6D28(ch);
@@ -382,9 +380,7 @@ extern "C" void func_000C743C(u8 **dstp, u32 code) {
     }
     *dstp = dst;
 }
-#endif
 
-#if FW_VERSION < 200
 extern "C" {
 extern s32 D_001A7DF8;
 extern u32 D_001A7E04;
@@ -399,7 +395,7 @@ static inline u16 ccc_table_code(const u16 *table, u32 code, u32 *res) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C743C);
 #endif
 
@@ -798,8 +794,7 @@ s32 func_000C7E44(struct Unk_func_00121C68_0 *arg0) {
 struct S_F93D4E1F { u8 pad[0x78 + PAF_P4_150]; struct Unk_func_0012441C_0 *f78; s32 f7C; void (*f80)(s32, S_F93D4E1F *); u8 pad2[0x24]; void *fA8; };
 #endif
 
-#if FW_VERSION < 200
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" s32 scePaf_F93D4E1F(S_F93D4E1F *obj, s32 a1, s32 a2, s32 a3) {
     if (obj->fA8 != 0) {
         sceCccSetCTable(0, 0);
@@ -811,7 +806,9 @@ extern "C" s32 scePaf_F93D4E1F(S_F93D4E1F *obj, s32 a1, s32 a2, s32 a3) {
     obj->f80(0, obj);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 scePaf_F93D4E1F(S_F93D4E1F *obj) {
     if (obj->fA8 != 0) {
         sceCccSetCTable(0, 0);
@@ -824,11 +821,10 @@ extern "C" s32 scePaf_F93D4E1F(S_F93D4E1F *obj) {
     return 0;
 }
 #endif
-#else
-INCLUDE_ASM("nonmatchings/paf_000C6CDC", scePaf_F93D4E1F);
-#endif
 
 #if FW_VERSION >= 200
+INCLUDE_ASM("nonmatchings/paf_000C6CDC", scePaf_F93D4E1F);
+
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000CC554);
 #else
 s32 func_000C7EE0(void) {
@@ -1107,23 +1103,26 @@ s32 AtokCli_100::Dispatch8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a
 }
 #endif
 
-#if FW_VERSION >= 150
 #if FW_VERSION >= 150 && FW_VERSION < 200
 struct AtokCli_150 {
     u8 pad0[0x7C];
     void *ctx7C;
     s32 Dispatch8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
 };
+
 s32 AtokCli_150::Dispatch8(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8) {
     char *o = (char *) this->ctx7C;
     char *r = *(char **)o;
     (*(void (**)(char *, s32, s32, s32, s32, s32, s32, s32, s32))(r + 0xD94))(r, a1, a2, a3, a4, a5, a6, a7, a8);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00121CEC);
 #endif
 
+#if FW_VERSION >= 150
 s32 func_00121D20(struct Unk_func_00121D20_0 *arg0) {
     struct PafJpegDecObj *temp_a0;
 
@@ -2210,6 +2209,7 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_001248A0);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000CD5E0);
+#endif
 
 #if FW_VERSION == 150
 union PtrS16_CD764_150 { u8 *p; s16 h; };
@@ -2242,6 +2242,7 @@ struct Ctx_CD764_150 {
 };
 extern "C" void func_000CE200(void *);
 static inline void set_D_001A7EE0_150(void *p) { D_001A7EE0 = (struct Unk_D_001A7EE0 *)p; }
+
 s32 Ctx_CD764_150::Fn_000CD764() {
     Buf_CD764_150 *p;
     if (D_001A7EE0 == 0) {
@@ -2283,12 +2284,11 @@ ok:
     func_000CE200(this);
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000CD764);
-#endif
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000CD764);
+
 s32 func_000CD848(struct PafJpegDecObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_v0;
 

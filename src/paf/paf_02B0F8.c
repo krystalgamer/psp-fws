@@ -8,7 +8,9 @@
 #if FW_VERSION == 100
 extern "C" PSJSValue func_00031F70(const PSJSValue *, const PSJSContext &);
 extern "C" s32 func_0002D478(PSJSObject *, const PSJSContext &, int, int, int, int, PSJSValue &);
+#endif
 
+#if FW_VERSION < 200
 extern "C" int func_0002D660(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     PSJSObject *o = self.GetObject();
     PSJSObject *nf = (o && o->IsSubClass((const unsigned short *)&D_001702B8)) ? o : 0;
@@ -45,7 +47,9 @@ struct PSJSValInit_2d810 : PSJSValue {
 
 extern "C" int func_000324B4(const PSJSValue *, const unsigned short *);
 extern "C" int func_000351A0(const PSJSValue *, const PSJSContext &, int, PSJSValue *);
+#endif
 
+#if FW_VERSION < 200
 extern "C" int func_0002D810(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     int res = 1;
     PSJSObject *o = self.GetObject();
@@ -97,4 +101,3 @@ extern "C" int func_0002D810(const PSJSContext &ctx, const PSJSValue &self, int,
 #else
 INCLUDE_ASM("nonmatchings/paf_02B0F8", func_0002D810);
 #endif
-

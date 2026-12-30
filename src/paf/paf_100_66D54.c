@@ -340,9 +340,7 @@ struct JobNode_JS {
     void *next;
     JobItem_JS item;
 };
-#endif
 
-#if FW_VERSION < 151
 extern "C" void *Job_Start(s32 id, void *fn, void *arg, s32 a3, s32 a4, void *cb) {
     void *ret = 0;
     if (!((s32 (*)(s32))func_000B77C4)(id)) return ret;
@@ -362,13 +360,7 @@ extern "C" void *Job_Start(s32 id, void *fn, void *arg, s32 a3, s32 a4, void *cb
     if (!((s32 (*)(s32))func_000B7878)(id)) return 0;
     return item;
 }
-#endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_100_66D54", Job_Start);
-#endif
-
-#if FW_VERSION < 200
 s32 func_000B7EB0(void) {
     return D_001A5240;
 }

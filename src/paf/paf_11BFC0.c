@@ -68,6 +68,7 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C2D68);
 
 #if FW_VERSION < 200
 extern "C" s32 sceDisplaySetFrameBuf(s32, s32, s32, s32);
+
 void func_000C2D68(struct PafSurfaceObj *arg0) {
     s32 temp_a4;
     s32 temp_v0;
@@ -92,6 +93,7 @@ void func_000C2D68(struct PafSurfaceObj *arg0) {
 extern "C" s32 sceDisplayWaitVblankStart(void);
 extern "C" s32 sceGuSwapBuffers(...);
 extern "C" s32 sceDmacMemcpy(...);
+
 extern "C" void func_0011C490(struct PafSurfaceObj *arg0) {
     s32 ef = ((s32 *)arg0)[0x7C / 4];
     if (ef > 0 && ((u8 *)arg0)[0x80] != 0) {
@@ -120,7 +122,9 @@ extern "C" void func_000C73D0(s32 unused, s32 *arg0) {
         sceKernelSetEventFlag(arg0[0x7C / 4], 1);
     }
 }
-#elif FW_VERSION >= 200 && FW_VERSION < 270
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011C490);
 
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C73D0);
@@ -225,10 +229,11 @@ struct Surf_C2F38 { u8 pad[0x58]; void *f58; u8 pad5C[0x18]; void *pool; };
 extern s32 D_0013BA30;
 #endif
 
-#if FW_VERSION < 200
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" void func_000C46C8(void *);
 #endif
+
+#if FW_VERSION < 200
 extern "C" void func_000C2F38(void *pool) {
     SemaLk_C2F38 lk(&D_0013BA30);
     for (LinkNode_BA20 *n = D_0013BA20.b; n != &D_0013BA20; n = n->b) {
@@ -322,9 +327,7 @@ struct SurfObj_11C7C0 : public SurfBase_11C7C0, public SurfLink_11C7C0 {
     SurfObj_11C7C0(void *pool_, s32 w_, s32 h_, ImageMode_11C7C0 mode_, ImageOrder_11C7C0 order_, bool swizzled_, s32 numBuf_);
     s32 AllocVram();
 };
-#endif
 
-#if FW_VERSION < 200
 SurfObj_11C7C0::SurfObj_11C7C0(s32 w_, s32 h_, ImageMode_11C7C0 mode_, ImageOrder_11C7C0 order_, bool swizzled_, s32 numBuf_, void *buf_, s32 stride_)
     : SurfBase_11C7C0(mode_),
       SurfLink_11C7C0(),
@@ -346,14 +349,10 @@ SurfObj_11C7C0::SurfObj_11C7C0(s32 w_, s32 h_, ImageMode_11C7C0 mode_, ImageOrde
         AllocVram();
     }
 }
-#endif
 
-#if FW_VERSION < 200
 extern const char D_001317F0[];
 extern "C" void *func_0011ED98(u8 *, s32, s32);
-#endif
 
-#if FW_VERSION < 200
 SurfObj_11C7C0::SurfObj_11C7C0(void *pool_, s32 w_, s32 h_, ImageMode_11C7C0 mode_, ImageOrder_11C7C0 order_, bool swizzled_, s32 numBuf_)
     : SurfBase_11C7C0(mode_),
       SurfLink_11C7C0(),
@@ -438,9 +437,7 @@ struct Surf_C354C {
 extern "C" void func_000C53D8(struct PafSurfaceObj *, s32);
 extern "C" s32 func_0011C614(s32);
 extern "C" s32 func_000C5BE4(void *);
-#endif
 
-#if FW_VERSION < 200
 void Surf_C354C::SetStride(s32 stride) {
     s32 padX = (this->f74 != 0 && (this->w & (this->w - 1)) != 0) ? 1 : 0;
     s32 padY = (this->f74 != 0 && (this->h & (this->h - 1)) != 0) ? 1 : 0;
@@ -1236,9 +1233,7 @@ struct Surf11DFF8 {
     void Method();
 };
 struct Surf_11DFF8 { void Method(); };
-#endif
 
-#if FW_VERSION < 200
 void Surf11DFF8::Method() {
     PafSemaLock lk(&D_0013BA30);
     LinkNode_BA20 *node = &this->node;
@@ -1308,23 +1303,17 @@ struct ClutObj_C48D8 : public SurfBase_11C7C0, public ClutNode_C48D8 {
     ClutObj_C48D8(ImageMode_11C7C0 m, void *b, s32 n);
     ClutObj_C48D8(void *pool_, ImageMode_11C7C0 m, s32 n);
 };
-#endif
 
-#if FW_VERSION < 200
 ClutObj_C48D8::ClutObj_C48D8(ImageMode_11C7C0 m, void *b, s32 n)
     : SurfBase_11C7C0(m), ClutNode_C48D8(), count(n), f1C(0), buf(b) {
     f24 = func_000C5524(this);
     SemaLk_11C7C0 lk(&D_0013BA44);
     LinkBefore((ClutNode_C48D8 *)&D_0013BA3C);
 }
-#endif
 
-#if FW_VERSION < 200
 extern const char D_00131834[];
 extern "C" void *func_0011ED98(u8 *, s32, s32);
-#endif
 
-#if FW_VERSION < 200
 ClutObj_C48D8::ClutObj_C48D8(void *pool_, ImageMode_11C7C0 m, s32 n)
     : SurfBase_11C7C0(m), ClutNode_C48D8(), count(n), f1C(pool_) {
     f24 = func_000C5524(this);
@@ -1424,10 +1413,11 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011E550);
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011E5F4);
 #endif
 
-#if FW_VERSION < 200
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" void func_000CA77C(paf::SurfaceCLUT *, void *, s32);
 #endif
+
+#if FW_VERSION < 200
 int paf::SurfaceCLUT::Copy(void *src) {
     if (data == 0) {
         return 100;
@@ -1454,9 +1444,7 @@ struct Node_11E6FC { s32 pad; Node_11E6FC *next; };
 struct Surf_11E6FC { u8 pad[0x10]; Node_11E6FC node; s32 pad18; void *pool; s32 f20; };
 extern s32 D_0013BA44;
 extern Node_11E6FC D_0013BA3C;
-#endif
 
-#if FW_VERSION < 151
 extern "C" void func_0011E6FC(void *pool) {
     SemaLk_11E6FC lk(&D_0013BA44);
     for (Node_11E6FC *n = D_0013BA3C.next; n != &D_0013BA3C; n = n->next) {
@@ -1469,7 +1457,7 @@ extern "C" void func_0011E6FC(void *pool) {
 }
 #endif
 
-#if (FW_VERSION >= 151 && FW_VERSION < 270) || FW_VERSION == 282
+#if (FW_VERSION >= 200 && FW_VERSION < 270) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011E6FC);
 #endif
 
@@ -1485,9 +1473,7 @@ INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_0019D390);
 
 #if FW_VERSION < 200
 extern const char D_00131874[];
-#endif
 
-#if FW_VERSION < 200
 M2C_UNK func_0011E784(s32 init, s32 prio) {
     if (((prio == 0xFFFF) & (init == 1)) == 0) {
         goto fini;
