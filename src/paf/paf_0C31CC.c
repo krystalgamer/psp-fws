@@ -893,7 +893,7 @@ struct V_000C44C8;
 extern "C" void func_000C44C8(V_000C44C8 *, s32);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" void func_000C4094(RInsVec_C4094 *a, const RInsIt_C4094 &pos, RInsIt_C4094 first, RInsIt_C4094 last) {
     s32 idx;
     if (a->size == 0) {

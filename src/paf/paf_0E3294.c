@@ -410,11 +410,18 @@ struct Lbl_89F00 {
 };
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
+#if FW_VERSION >= 151
+extern "C" void func_0008A730(Vec_8A1D8 *, s32);
+#endif
 s32 Obj_89F00::SetCount(s32 count, bool flag) {
     s32 ret = func_000F1840(this, 0, count - 1, flag);
     if (ret != 0) return ret;
+#if FW_VERSION >= 151
+    func_0008A730((Vec_8A1D8 *)&this->vec, count);
+#else
     func_0008A1D8((Vec_8A1D8 *)&this->vec, count);
+#endif
     for (s32 i = 0; i < count; i++) {
         this->vec[i] = new Lbl_89F00(this, 0);
         ((s32 (*)(void *, s32, u32))(*(void ***)this->vec[i])[0x6C / 4])(this->vec[i], 0xE, (this->f350 & ~0xF0) | 0x30);
@@ -450,7 +457,7 @@ s32 Obj_89F00::SetCount(s32 count, bool flag) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_00089F00);
 #endif
 

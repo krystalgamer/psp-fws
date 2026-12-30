@@ -292,7 +292,14 @@ void func_000B36AC(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_000D1400(void);
+void func_000B36C8(void) {
+    func_000D1400();
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000B36C8);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -313,7 +320,14 @@ void func_000CFD5C(void) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000CFD78);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern s32 D_00128F80;
+s32 func_000CFEFC(void) {
+    return D_00128F80;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000CFEFC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000CFF08);
 
@@ -688,7 +702,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000B6DC4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_000B6E30(void) {
+    ((void (*)(void))func_000D5660)();
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000B6E30);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -958,7 +978,14 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D6C70);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D7018);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_000D58E0(void);
+s32 func_000D71E4(void) {
+    return func_000D58E0();
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D71E4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D7200);
 
@@ -1003,7 +1030,14 @@ s32 func_000D77FC(s32 *arg0, s32 arg1) {
     return (temp_v1 == 0) ? 0 : (temp_v1 + arg1);
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_000D7970(s32, s32, s32, s32);
+s32 func_000D780C(s32 a0, s32 a1, s32 a2) {
+    return func_000D7970(a0, a1, 8, a2);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D780C);
+#endif
 
 s32 func_000D782C(struct PafImeDictObj *arg0) {
     s32 var_v0;
@@ -1025,7 +1059,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D7970);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D79AC);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_000D79D0(s32 a0, s32 a1, s32 a2) {
+    return func_000D7970(a0, a1, 8, a2);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D79D0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D79F0);
 

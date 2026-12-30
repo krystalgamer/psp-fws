@@ -153,7 +153,7 @@ s32 func_0004E948(s32 arg0) {
 extern "C" s32 func_0004E958(u16 a);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 s32 func_0004E958(u16 a) {
     s32 r;
     switch (a) {
@@ -177,9 +177,7 @@ INCLUDE_RODATA("nonmatchings/paf_03E0CC", D_001270D8);
 INCLUDE_RODATA("nonmatchings/paf_03E0CC", D_00171704);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004E958);
-#endif
+
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004E97C);

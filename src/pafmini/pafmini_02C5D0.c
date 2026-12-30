@@ -120,6 +120,8 @@ extern "C" int func_0002C844(char *p, int *n, void *out) {
 extern "C" void func_0002C8AC(int *p, int *n, void *v);
 #endif
 
+
+
 #if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002CD2C);
 
@@ -503,7 +505,7 @@ int PSJSBuiltins::Str_Fn7(const PSJSContext &ctx, const PSJSValue &self, int, in
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 int PSJSBuiltins::Str_Fn8(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     psjsstring s = self.ToString();
     const u16 *str = s.c_str();
@@ -547,9 +549,7 @@ int PSJSBuiltins::Str_Fn8(const PSJSContext &ctx, const PSJSValue &self, int, in
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002D8B4);
-#endif
+
 
 #if FW_VERSION < 201
 int PSJSBuiltins::Str_Fn9(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
@@ -610,7 +610,7 @@ int PSJSBuiltins::Str_Fn10(const PSJSContext &ctx, const PSJSValue &self, int, i
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 int PSJSBuiltins::Str_Fn11(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     psjsstring s = self.ToString();
     const u16 *str = s.c_str();
@@ -718,11 +718,7 @@ int PSJSBuiltins::Str_Fn12(const PSJSContext &ctx, const PSJSValue &self, int, i
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002DEC0);
 
-INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002E130);
-#endif
 
 #if FW_VERSION < 201
 int PSJSBuiltins::Str_Fn13(PSJSContext *ctx, PSJSValue *self, int, int, int, PSJSValue *ret) {
@@ -1514,6 +1510,8 @@ extern "C" PSJSValueImpl *func_0002FEB4(PSJSContext const *ctx, PSJSValueImpl *s
 #if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002FEB4);
 #endif
+
+
 
 #if FW_VERSION < 201
 extern "C" void func_0002FFA8(int *v) {

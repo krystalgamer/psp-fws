@@ -755,7 +755,14 @@ INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CEDE4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CEE2C);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct S_CF08C { u8 pad[0xA820]; s32 unkA820; };
+s32 func_000CF08C(void) {
+    return ((struct S_CF08C *)&D_00122258)->unkA820;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CF08C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CF0A4);
 

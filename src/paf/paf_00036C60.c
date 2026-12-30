@@ -84,7 +84,7 @@ extern "C" void func_000423DC(int *t, int x) {
 extern "C" void func_00042EE4(void *);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 paf::Image::~Image() {
     for (u32 i = 0; i < ops.size(); i++) {
         func_00042EE4(ops[i]);
@@ -98,11 +98,7 @@ paf::Image::~Image() {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_00036C60", func_00042458);
 
-INCLUDE_ASM("nonmatchings/paf_00036C60", _ZN3paf5ImageD1Ev);
-#endif
 
 #if FW_VERSION < 200
 paf::Image *paf::Image::Open(const char *path, void *buf, paf::ImageFormat fmt, unsigned w, unsigned h) {

@@ -926,7 +926,7 @@ static inline bool isFloat_35AB8(const PSJSValue &v) { return v.impl != 0 && v.i
 static inline bool isInt_35AB8(const PSJSValue &v) { return v.impl != 0 && v.impl->type == 3; }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" s32 func_00035AB8(const PSJSContext &ctx, const PSJSValue &a, const PSJSValue &b) {
     if (isObj_35AB8(a)) {
         PSJSValue pa = a.ToStringVal();
@@ -989,9 +989,7 @@ extern "C" s32 func_00035AB8(const PSJSContext &ctx, const PSJSValue &a, const P
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_030CD4", func_00035AB8);
-#endif
+
 
 #if FW_VERSION < 200
 void PSJSValue::Assign(PSJSContext const &ctx, PSJSValueImpl *src) {
