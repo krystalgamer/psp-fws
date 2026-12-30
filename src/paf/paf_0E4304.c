@@ -1,5 +1,7 @@
 /* compiler[100]: 1.5.1 */
 /* lang: c++ */
+/* cst[150]: unmerged */
+/* cflags[150]: -O2 -ffunction-sections */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
@@ -365,28 +367,111 @@ INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0018E96C);
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0018E05C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0011C4E4);
-
-INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0011C500);
-
-INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0011C51C);
-
-INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0011C538);
-
-INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0011C554);
-#endif
-
 #if FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A5FC);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A61C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct PhSPrimC0 : public paf::PhSPrim {
+    u8 pad20[0xC0 - sizeof(paf::PhSPrim)];
+};
+#endif
+
+
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0011C4E4);
+INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0011C500);
+INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0011C51C);
+INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0011C538);
+INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0011C554);
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 200
+INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A61C);
+#endif
+
+#if FW_VERSION >= 150
+#if FW_VERSION < 200
+struct PhSRender_Lst {
+    virtual ~PhSRender_Lst();
+    s32 f4, f8, fC, f10, f14, f18, f1C;
+    PhSRender_Lst() : f4(1), f8(1), fC(0x1110140), f10(0) {}
+};
+struct PhSPrim_Lst {
+    u8 raw[0xC0];
+    PhSPrim_Lst(PhSRender_Lst &r);
+    int SetStyle(int, int);
+    int SetStyle(int, bool);
+    int SetStyle(int, float);
+};
+struct Alloc_Lst { Alloc_Lst() {} ~Alloc_Lst() {} };
+struct Vec_Lst { u8 raw[0x10]; Vec_Lst(const Alloc_Lst &a = Alloc_Lst()); };
+
+struct PhList_Ctor : public paf::PhWidget {
+    bool f330, f331;
+    u8 pad332[2];
+    float f334;
+    float f338;
+    s32 f33C, f340, f344, f348, f34C, f350, f354;
+    float f358, f35C, f360;
+    s32 f364, f368;
+    u8 pad36C[4];
+    vec4 f370;
+    vec4 f380;
+    PhSRender_Lst f390;
+    PhSPrim_Lst f3B0;
+    PhSPrim_Lst f470;
+    PhSPrim_Lst f530;
+    PhSPrim_Lst f5F0;
+    paf::PhWidget *f6B0;
+    s32 f6B4;
+    Vec_Lst f6B8;
+    virtual ~PhList_Ctor();
+    PhList_Ctor(paf::PhWidget *parent, paf::PhAppear *appear);
+};
+
+PhList_Ctor::PhList_Ctor(paf::PhWidget *parent, paf::PhAppear *appear)
+    : paf::PhWidget(parent, appear),
+      f330(false), f331(false),
+      f334(-1.0f), f338(23.0f), f33C(0), f340(1), f344(1),
+      f348(0), f34C(0), f350(0), f354(0),
+      f358(0.0f), f35C(0.0f), f360(0.0f), f364(0), f368(0),
+      f370(0.5f, 0.5f, 0.5f, 1.0f),
+      f380(1.0f, 1.0f, 1.0f, 1.0f),
+      f3B0(f390),
+      f470(*(PhSRender_Lst *)paf::PhAppear::ShadowRender()),
+      f530(f390),
+      f5F0(*(PhSRender_Lst *)paf::PhAppear::ShadowRender()),
+      f6B0(new paf::PhWidget(this, 0)),
+      f6B4(0)
+{
+    this->unk1FD = 0;
+    this->flags |= 0x590;
+    UpdateCameras();
+    f3B0.SetStyle(0xF, 0x70);
+    f3B0.SetStyle(0xD, false);
+    f3B0.SetStyle(0x14, 0.0f);
+    f470.SetStyle(0xF, 0x70);
+    f470.SetStyle(0xD, false);
+    f470.SetStyle(0x14, 0.0f);
+    f530.SetStyle(0xF, 0x70);
+    f530.SetStyle(0x18, 2);
+    f530.SetStyle(0xD, false);
+    f530.SetStyle(0x14, 0.0f);
+    f5F0.SetStyle(0xF, 0x70);
+    f5F0.SetStyle(0x18, 2);
+    f5F0.SetStyle(0xD, false);
+    f5F0.SetStyle(0x14, 0.0f);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E44A0);
 
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E4728);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -562,114 +647,13 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf6PhList11RemoveChildEPKNS_8PhWidge
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-struct PhSPrimC0_Lst150 : public paf::PhSPrim {
-    u8 pad20[0xC0 - sizeof(paf::PhSPrim)];
-};
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008B430);
-
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008B5B0);
-#endif
-
-#if FW_VERSION == 282
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E4F58);
-
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E5014);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-struct PhSRender_Lst {
-    virtual ~PhSRender_Lst();
-    s32 f4, f8, fC, f10, f14, f18, f1C;
-    PhSRender_Lst() : f4(1), f8(1), fC(0x1110140), f10(0) {}
-};
-struct PhSPrim_Lst {
-    u8 raw[0xC0];
-    PhSPrim_Lst(PhSRender_Lst &r);
-    int SetStyle(int, int);
-    int SetStyle(int, bool);
-    int SetStyle(int, float);
-};
-struct Alloc_Lst { Alloc_Lst() {} ~Alloc_Lst() {} };
-struct Vec_Lst { u8 raw[0x10]; Vec_Lst(const Alloc_Lst &a = Alloc_Lst()); };
-
-struct PhList_Ctor : public paf::PhWidget {
-    bool f330, f331;
-    u8 pad332[2];
-    float f334;
-    s32 f338, f33C, f340, f344, f348, f34C, f350;
-    float f354, f358, f35C;
-    s32 f360;
-    u8 pad364[0xC];
-    vec4 f370;
-    vec4 f380;
-    PhSRender_Lst f390;
-    PhSPrim_Lst f3B0;
-    PhSPrim_Lst f470;
-    PhSPrim_Lst f530;
-    PhSPrim_Lst f5F0;
-    paf::PhWidget *f6B0;
-    s32 f6B4;
-    Vec_Lst f6B8;
-    virtual ~PhList_Ctor();
-    PhList_Ctor(paf::PhWidget *parent, paf::PhAppear *appear);
-};
-#if FW_VERSION >= 200
-extern "C" extern M2C_UNK D_0016EE58;
-struct RefObj_19A6C0 {
-    virtual ~RefObj_19A6C0();
-    s32 refCount;
-};
-struct RCPtr_19A6C0 {
-    RefObj_19A6C0 *ptr;
-    inline ~RCPtr_19A6C0() {
-        if (ptr != 0 && --ptr->refCount <= 0) {
-            delete ptr;
-        }
-    }
-};
-struct SPrimBase_19A6C0 {
-    virtual ~SPrimBase_19A6C0() {}
-    virtual void key_anchor();
-};
-struct PhSPrim_19A6C0 : public SPrimBase_19A6C0 {
-    u8 pad4[0x60];
-    RCPtr_19A6C0 tex;
-    u8 pad68[0x58];
-    virtual ~PhSPrim_19A6C0() {}
-    virtual void key_anchor();
-};
-struct SRender_19A6C0 {
-    void *vt;
-    u8 pad[0x1C];
-    inline ~SRender_19A6C0() { vt = &D_0016EE58; }
-};
-struct PafVec { s32 a, b, c, d; };
-struct M_19A6C0_6B8 : public PafVec {
-    ~M_19A6C0_6B8() { func_000E1520(this); }
-};
-class Class_0019A6C0_Dtor : public paf::PhWidget {
-public:
-    u8 pad[0x390 - sizeof(paf::PhWidget)];
-    SRender_19A6C0 sr;
-    PhSPrim_19A6C0 prim0;
-    PhSPrim_19A6C0 prim1;
-    PhSPrim_19A6C0 prim2;
-    PhSPrim_19A6C0 prim3;
-    u8 pad6B0[8];
-    M_19A6C0_6B8 m6B8;
-    virtual ~Class_0019A6C0_Dtor();
-    virtual void key_anchor();
-};
-#endif
 extern "C" void func_000E7C18(void *, s32);
-extern "C" void func_0008D95C(void *, s32, s32);
+extern "C" void func_0008FEC4(void *, s32, s32);
 extern "C" void func_000E8348(void *, s32, float);
-extern "C" void func_000E8714(void *);
+extern "C" float func_000900EC(void *);
+extern "C" void func_00090268(paf::PhList *);
 extern "C" void func_000E8898(void *);
 
-struct PhSPrimC0 : public paf::PhSPrim {
-    u8 pad20[0xC0 - sizeof(paf::PhSPrim)];
-};
 struct PhListView : public paf::PhWidget {
     virtual void vfuncC8();
     virtual int vfuncCC(int item);
@@ -677,16 +661,17 @@ struct PhListView : public paf::PhWidget {
     u8 unk330;
     u8 unk331;
     u8 pad332[2];
-    float itemStep334;
-    s32 itemCount338;
+    float maxTextW334;
+    float itemStep338;
+    s32 itemCount33C;
     s32 numVisible;
-    s32 pageSize340;
+    s32 pageSize344;
     s32 firstVis;
     s32 lastVis;
-    s32 topIdx34C;
-    s32 pad350;
+    s32 topIdx350;
+    s32 pad354;
     float scrollPos;
-    u8 pad358[0x58];
+    u8 pad35C[0x54];
     PhSPrimC0 prim0;
     PhSPrimC0 prim1;
     PhSPrimC0 prim2;
@@ -700,6 +685,49 @@ struct PhListView : public paf::PhWidget {
     void DrawThis();
     int SetStyleFloat(int id, float v);
 };
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void PhListView::HandleFocusOut(paf::PhEvent *ev) {
+    this->prim0.SetStyle(0x14, 0.0f);
+    this->prim1.SetStyle(0x14, 0.0f);
+    this->prim2.SetStyle(0x14, 0.0f);
+    this->prim3.SetStyle(0x14, 0.0f);
+    if (this->unk330 != 0 && this->unk331 == 0) {
+        for (u32 i = 0; i < this->groups.size(); i++) {
+            for (u32 j = 0; j < this->groups[i].items.size(); j++) {
+                paf::PhWidget *w = (paf::PhWidget *) this->groups[i].items[j];
+                w->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.8f));
+            }
+        }
+    }
+    paf::PhHandler::HandleFocusOutEvent(ev);
+}
+
+void PhListView::OnSetFocus(paf::PhEvent *ev, bool flag) {
+    this->prim0.SetStyle(0x14, 1.0f);
+    this->prim1.SetStyle(0x14, 1.0f);
+    this->prim2.SetStyle(0x14, 1.0f);
+    this->prim3.SetStyle(0x14, 1.0f);
+    if (this->unk330 != 0) {
+        for (u32 i = 0; i < this->groups.size(); i++) {
+            for (u32 j = 0; j < this->groups[i].items.size(); j++) {
+                paf::PhWidget *w = (paf::PhWidget *) this->groups[i].items[j];
+                w->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            }
+        }
+    }
+    paf::PhWidget::SetFocus(ev, flag);
+}
+#endif
+
+#if FW_VERSION == 282
+INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E4F58);
+
+INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E5014);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" void func_000E50D4(char *t, s32 ***c);
 extern "C" void func_000E50D4(char *t, s32 ***c) {
     s32 ty = (s32)paf::PhScroll::WidgetType();
@@ -714,7 +742,56 @@ extern "C" void func_000E50D4(char *t, s32 ***c) {
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E50D4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 150
+void PhListView::UpdateVisible() {
+    float pos = this->scrollPos;
+    s32 first = (s32) pos;
+    float frac = pos - (float) first;
+    s32 oldFirst = this->firstVis;
+    s32 oldLast = this->lastVis;
+    s32 n = first + this->numVisible;
+    s32 last = n - 1;
+    if (frac > 0.0f) {
+        last = n;
+    } else if (frac < 0.0f) {
+        first--;
+        frac += 1.0f;
+    }
+    this->firstVis = first;
+    this->lastVis = last;
+    if (oldFirst < first) {
+        s32 end = (oldLast >= first) ? (first - 1) : oldLast;
+        func_0008FEC4(this, oldFirst, end);
+        func_000E8348(this, oldFirst, 1.0f);
+        func_000E8348(this, oldLast, 1.0f);
+    } else if (last < oldLast) {
+        s32 start = (last >= oldFirst) ? (last + 1) : oldFirst;
+        func_0008FEC4(this, start, oldLast);
+        func_000E8348(this, oldFirst, 1.0f);
+        func_000E8348(this, oldLast, 1.0f);
+    }
+    if (first < oldFirst) {
+        s32 end = (last < oldFirst) ? last : (oldFirst - 1);
+        this->vD0(first, end);
+    } else if (oldLast < last) {
+        s32 start = (oldLast < first) ? first : (oldLast + 1);
+        this->vD0(start, last);
+    }
+    if (frac > 0.0f) {
+        func_000E8348(this, first, 1.0f - frac);
+        func_000E8348(this, last, frac);
+    }
+    if (this->maxTextW334 == 0.0f) {
+        float w = func_000900EC(this);
+        this->maxTextW334 = w;
+        if (w > 0.0f) {
+            ((s32 (*)(void *, s32, s32, float))(*(void ***)this)[0x80 / 4])(this, 3, 0x14, 1.0f);
+            ((void (*)(void *))func_00090268)(this);
+        }
+    }
+    paf::PhWidget::UpdateState();
+}
+#elif FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008B784);
 #endif
 
@@ -857,15 +934,275 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000DFB88);
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000DFE5C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
+
+#if FW_VERSION == 150
+struct PhListGrpWrap_150 {
+    PhListGroup *data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    inline u32 size() const { return (u32) count; }
+};
+
+static inline void setPrimTex_8C600_150(char *prim, void **tex) {
+    *(u32 *) (prim + 4) |= 0x8000;
+    ((void (*)(void *, void *)) func_0000C8BC)(prim + 0x64, *tex);
+}
+
+struct PhListStyle_150 : public paf::PhWidget {
+    u8 pad330[0x10];
+    s32 numVis340;
+    u8 pad344[0x6C];
+    PhSPrimC0 prim0;
+    PhSPrimC0 prim1;
+    PhSPrimC0 prim2;
+    PhSPrimC0 prim3;
+    u8 pad6B0[8];
+    PafArray<PhListGroup> groups;
+    s32 SetStyleBool(s32 id, s32 a, bool b);
+    s32 SetStyleInt(s32 id, s32 a, s32 b);
+    s32 SetStyleFloat(s32 id, s32 a, float b);
+    s32 SetStyleVec4(s32 id, s32 a, const vec4 &b);
+    s32 SetTexture(paf::SurfaceRCPtr<paf::Surface> &tex, s32 id);
+};
+
+#define PHL150_GR (this->groups)
+#define PHL150_GW (*(PhListGrpWrap_150 *) (&this->groups))
+
+s32 PhListStyle_150::SetStyleBool(s32 id, s32 a, bool b) {
+    int ret = 0;
+    int idx = id & 0xFFFF;
+    u32 grp = ((u32) id >> 16) % (u32) (this->numVis340 + 1);
+
+    if (idx >= 200) {
+        int k = idx - 200;
+        if ((s32) grp < PHL150_GR.count && k < PHL150_GR[grp].items.count) {
+            u8 *w = PHL150_GR[grp].items[k];
+            return (*(s32 (***)(void *, s32, s32)) w)[0x1A](w, a, b);
+        }
+    } else if (idx >= 100) {
+        PafArray<PhListGroup> *gp = &PHL150_GR;
+        int k = idx - 100;
+        if ((s32) grp < gp->count && k < PHL150_GR[grp].items.count) {
+            for (u32 i = 0; i < (u32) gp->count; i++) {
+                u8 *w = PHL150_GR[i].items[k];
+                ret |= (*(s32 (***)(void *, s32, s32)) w)[0x1A](w, a, b);
+            }
+            return ret;
+        }
+    }
+    switch (idx) {
+    case 3:
+        for (u32 i = 0; i < PHL150_GW.size(); i++) {
+            for (u32 j = 0; j < (u32) PHL150_GR[i].items.count; j++) {
+                u8 *w = PHL150_GR[i].items[j];
+                ret |= (*(s32 (***)(void *, s32, s32)) w)[0x1A](w, a, b);
+            }
+        }
+        return ret;
+    case 4:
+        ret = this->prim0.SetStyle(a, b);
+        return ret | this->prim2.SetStyle(a, b);
+    case 5:
+        ret = this->prim1.SetStyle(a, b);
+        return ret | this->prim3.SetStyle(a, b);
+    case 6: return this->prim0.SetStyle(a, b);
+    case 7: return this->prim1.SetStyle(a, b);
+    case 8: return this->prim2.SetStyle(a, b);
+    case 9: return this->prim3.SetStyle(a, b);
+    default: return paf::PhWidget::SetStyle(id, a, b);
+    }
+}
+
+s32 PhListStyle_150::SetStyleInt(s32 id, s32 a, s32 b) {
+    int ret = 0;
+    int idx = id & 0xFFFF;
+    u32 grp = ((u32) id >> 16) % (u32) (this->numVis340 + 1);
+
+    if (idx >= 200) {
+        int k = idx - 200;
+        if ((s32) grp < PHL150_GR.count && k < PHL150_GR[grp].items.count) {
+            u8 *w = PHL150_GR[grp].items[k];
+            return (*(s32 (***)(void *, s32, s32)) w)[0x1B](w, a, b);
+        }
+    } else if (idx >= 100) {
+        PafArray<PhListGroup> *gp = &PHL150_GR;
+        int k = idx - 100;
+        if ((s32) grp < gp->count && k < PHL150_GR[grp].items.count) {
+            for (u32 i = 0; i < (u32) gp->count; i++) {
+                u8 *w = PHL150_GR[i].items[k];
+                ret |= (*(s32 (***)(void *, s32, s32)) w)[0x1B](w, a, b);
+            }
+            return ret;
+        }
+    }
+    switch (idx) {
+    case 3:
+        for (u32 i = 0; i < PHL150_GW.size(); i++) {
+            for (u32 j = 0; j < (u32) PHL150_GR[i].items.count; j++) {
+                u8 *w = PHL150_GR[i].items[j];
+                ret |= (*(s32 (***)(void *, s32, s32)) w)[0x1B](w, a, b);
+            }
+        }
+        return ret;
+    case 4:
+        ret = this->prim0.SetStyle(a, b);
+        return ret | this->prim2.SetStyle(a, b);
+    case 5:
+        ret = this->prim1.SetStyle(a, b);
+        return ret | this->prim3.SetStyle(a, b);
+    case 6: return this->prim0.SetStyle(a, b);
+    case 7: return this->prim1.SetStyle(a, b);
+    case 8: return this->prim2.SetStyle(a, b);
+    case 9: return this->prim3.SetStyle(a, b);
+    default: return paf::PhWidget::SetStyle(id, a, b);
+    }
+}
+
+s32 PhListStyle_150::SetStyleFloat(s32 id, s32 a, float b) {
+    int ret = 0;
+    int idx = id & 0xFFFF;
+    u32 grp = ((u32) id >> 16) % (u32) (this->numVis340 + 1);
+
+    if (idx >= 200) {
+        int k = idx - 200;
+        if ((s32) grp < PHL150_GR.count && k < PHL150_GR[grp].items.count) {
+            u8 *w = PHL150_GR[grp].items[k];
+            return (*(s32 (***)(void *, s32, float)) w)[0x1C](w, a, b);
+        }
+    } else if (idx >= 100) {
+        PafArray<PhListGroup> *gp = &PHL150_GR;
+        int k = idx - 100;
+        if ((s32) grp < gp->count && k < PHL150_GR[grp].items.count) {
+            for (u32 i = 0; i < (u32) gp->count; i++) {
+                u8 *w = PHL150_GR[i].items[k];
+                ret |= (*(s32 (***)(void *, s32, float)) w)[0x1C](w, a, b);
+            }
+            return ret;
+        }
+    }
+    switch (idx) {
+    case 3:
+        for (u32 i = 0; i < PHL150_GW.size(); i++) {
+            for (u32 j = 0; j < (u32) PHL150_GR[i].items.count; j++) {
+                u8 *w = PHL150_GR[i].items[j];
+                ret |= (*(s32 (***)(void *, s32, float)) w)[0x1C](w, a, b);
+            }
+        }
+        return ret;
+    case 4:
+        ret = this->prim0.SetStyle(a, b);
+        return ret | this->prim2.SetStyle(a, b);
+    case 5:
+        ret = this->prim1.SetStyle(a, b);
+        return ret | this->prim3.SetStyle(a, b);
+    case 6: return this->prim0.SetStyle(a, b);
+    case 7: return this->prim1.SetStyle(a, b);
+    case 8: return this->prim2.SetStyle(a, b);
+    case 9: return this->prim3.SetStyle(a, b);
+    default: return paf::PhWidget::SetStyle(id, a, b);
+    }
+}
+
+s32 PhListStyle_150::SetStyleVec4(s32 id, s32 a, const vec4 &b) {
+    int ret = 0;
+    int idx = id & 0xFFFF;
+    u32 grp = ((u32) id >> 16) % (u32) (this->numVis340 + 1);
+
+    if (idx >= 200) {
+        int k = idx - 200;
+        if ((s32) grp < PHL150_GR.count && k < PHL150_GR[grp].items.count) {
+            u8 *w = PHL150_GR[grp].items[k];
+            return (*(s32 (***)(void *, s32, const vec4 &)) w)[0x1D](w, a, b);
+        }
+    } else if (idx >= 100) {
+        PafArray<PhListGroup> *gp = &PHL150_GR;
+        int k = idx - 100;
+        if ((s32) grp < gp->count && k < PHL150_GR[grp].items.count) {
+            for (u32 i = 0; i < (u32) gp->count; i++) {
+                u8 *w = PHL150_GR[i].items[k];
+                ret |= (*(s32 (***)(void *, s32, const vec4 &)) w)[0x1D](w, a, b);
+            }
+            return ret;
+        }
+    }
+    switch (idx) {
+    case 3:
+        for (u32 i = 0; i < PHL150_GW.size(); i++) {
+            for (u32 j = 0; j < (u32) PHL150_GR[i].items.count; j++) {
+                u8 *w = PHL150_GR[i].items[j];
+                ret |= (*(s32 (***)(void *, s32, const vec4 &)) w)[0x1D](w, a, b);
+            }
+        }
+        return ret;
+    case 4:
+        ret = this->prim0.SetStyle(a, b);
+        return ret | this->prim2.SetStyle(a, b);
+    case 5:
+        ret = this->prim1.SetStyle(a, b);
+        return ret | this->prim3.SetStyle(a, b);
+    case 6: return this->prim0.SetStyle(a, b);
+    case 7: return this->prim1.SetStyle(a, b);
+    case 8: return this->prim2.SetStyle(a, b);
+    case 9: return this->prim3.SetStyle(a, b);
+    default: return paf::PhWidget::SetStyle(id, a, b);
+    }
+}
+
+s32 PhListStyle_150::SetTexture(paf::SurfaceRCPtr<paf::Surface> &tex, s32 id) {
+    int ret = 0;
+    int idx = id & 0xFFFF;
+    u32 grp = ((u32) id >> 16) % (u32) (this->numVis340 + 1);
+
+    if (idx >= 200) {
+        int k = idx - 200;
+        if ((s32) grp < PHL150_GR.count && k < PHL150_GR[grp].items.count) {
+            u8 *w = PHL150_GR[grp].items[k];
+            return (*(s32 (***)(void *, paf::SurfaceRCPtr<paf::Surface> &, s32)) w)[0x2A](w, tex, 0);
+        }
+    } else if (idx >= 100) {
+        PafArray<PhListGroup> *gp = &PHL150_GR;
+        int k = idx - 100;
+        if ((s32) grp < gp->count && k < PHL150_GR[grp].items.count) {
+            for (u32 i = 0; i < (u32) gp->count; i++) {
+                u8 *w = PHL150_GR[i].items[k];
+                ret |= (*(s32 (***)(void *, paf::SurfaceRCPtr<paf::Surface> &, s32)) w)[0x2A](w, tex, 0);
+            }
+            return ret;
+        }
+    }
+    switch (idx) {
+    case 3:
+        for (u32 i = 0; i < PHL150_GW.size(); i++) {
+            for (u32 j = 0; j < (u32) PHL150_GR[i].items.count; j++) {
+                u8 *w = PHL150_GR[i].items[j];
+                ret |= (*(s32 (***)(void *, paf::SurfaceRCPtr<paf::Surface> &, s32)) w)[0x2A](w, tex, 0);
+            }
+        }
+        return ret;
+    case 4:
+        setPrimTex_8C600_150((char *) &this->prim0, (void **) &tex);
+        setPrimTex_8C600_150((char *) &this->prim2, (void **) &tex);
+        return 0;
+    case 5:
+        setPrimTex_8C600_150((char *) &this->prim1, (void **) &tex);
+        setPrimTex_8C600_150((char *) &this->prim3, (void **) &tex);
+        return 0;
+    case 6: setPrimTex_8C600_150((char *) &this->prim0, (void **) &tex); return 0;
+    case 7: setPrimTex_8C600_150((char *) &this->prim1, (void **) &tex); return 0;
+    case 8: setPrimTex_8C600_150((char *) &this->prim2, (void **) &tex); return 0;
+    case 9: setPrimTex_8C600_150((char *) &this->prim3, (void **) &tex); return 0;
+    default: return paf::PhWidget::SetTexture(tex, id);
+    }
+}
+
+#undef PHL150_GR
+#undef PHL150_GW
+#elif FW_VERSION >= 151 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008BB34);
-
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008BDE8);
-
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008C09C);
-
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008C34C);
-
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008C600);
 #endif
 
@@ -1027,7 +1364,106 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", _ZN3paf6PhList12GetShowStateEi);
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E63C0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Widget_8CE10 : public paf::PhWidget {
+    s32 IsInherit(const char *t) { return ((s32 (*)(Widget_8CE10 *, const char *))(*(void ***)this)[0])(this, t); }
+    void Show() { this->unk1FE = 1; this->unk1FF = 1; this->UpdateCameras(); }
+    void Hide() { this->unk1FE = 0; this->unk1FF = 0; this->UpdateCameras(); }
+};
+struct ChildIt_8CE10 {
+    void **p;
+    ChildIt_8CE10(void **p_) : p(p_) {}
+    ~ChildIt_8CE10() {}
+    ChildIt_8CE10 operator++(int) { ChildIt_8CE10 t(*this); p++; return t; }
+    bool operator!=(const ChildIt_8CE10 &o) const { return p != o.p; }
+    void *operator*() const { return *p; }
+};
+struct ChildVec_8CE10 {
+    void **data;
+    u32 count;
+    ChildIt_8CE10 begin() { return ChildIt_8CE10(data); }
+    ChildIt_8CE10 end() { return ChildIt_8CE10(data + count); }
+};
+struct PhList_8CE10 {
+    u8 pad0[0x1D8];
+    ChildVec_8CE10 children;
+    u8 pad1E0[0x150];
+    bool inited;
+    u8 pad331[0xB];
+    s32 totalRows;
+    s32 visRows;
+    s32 maxVis;
+    s32 f348;
+    s32 f34C;
+    s32 firstRow;
+    s32 cols;
+    float scrollPos;
+    u8 pad35C[0x6B4 - 0x35C];
+    Widget_8CE10 *scroll;
+    u8 rows[0x10];
+    s32 SetGrid(s32 totalRows, s32 visRows, s32 firstRow, s32 cols);
+};
+extern "C" {
+#if FW_VERSION == 150
+void func_0008E09C(void *, s32);
+#define PHLIST_ROWS_RESIZE func_0008E09C
+#else
+void func_0008EA90(void *, s32);
+#define PHLIST_ROWS_RESIZE func_0008EA90
+#endif
+void func_0008F9F8(void *, s32);
+void func_00093450(void *, float);
+void func_00093514(void *, float);
+void func_0008DF84(paf::PhList *);
+}
+s32 PhList_8CE10::SetGrid(s32 totalRows, s32 visRows, s32 firstRow, s32 cols) {
+    if (this->inited != 0) {
+        return -1;
+    }
+    if (visRows == 0) {
+        visRows = totalRows;
+    }
+    s32 maxVis = visRows;
+    if (totalRows < visRows) {
+        maxVis = totalRows;
+    }
+    if (totalRows < 0 || visRows < 0 || firstRow < 0 || (totalRows - maxVis) < firstRow || cols < 1) {
+        return -1;
+    }
+    this->f348 = 0x7FFFFFFF;
+    this->totalRows = totalRows;
+    this->visRows = visRows;
+    this->maxVis = maxVis;
+    this->f34C = 0;
+    this->firstRow = firstRow;
+    this->cols = cols;
+    this->inited = true;
+    this->scrollPos = (float)firstRow;
+
+    for (ChildIt_8CE10 it = this->children.begin(); it != this->children.end(); it++) {
+        Widget_8CE10 *w = (Widget_8CE10 *)(*it);
+        if (w->IsInherit((const char *)paf::PhScroll::WidgetType())) {
+            this->scroll = (Widget_8CE10 *)(*it);
+            func_00093450(this->scroll, (float)(totalRows - 1));
+            func_00093514(this->scroll, (float)(maxVis - 1));
+            ((void (*)(void *, float))func_000935D8)(this->scroll, (float)firstRow);
+            if (visRows < totalRows) {
+                this->scroll->Show();
+            } else {
+                this->scroll->Hide();
+            }
+            break;
+        }
+    }
+
+    PHLIST_ROWS_RESIZE(&this->rows, visRows + 1);
+    func_0008F9F8(this, cols);
+    ((void (*)(void *))func_00090268)(this);
+    func_000E8898(this);
+    ((void (*)(void *))func_0008DF84)(this);
+    return 0;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008CE10);
 #endif
 
@@ -1325,8 +1761,44 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E7C00);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008F9F8);
+extern "C" void func_000909C8(void *, void *);
+struct PhList_8F9F8 : public paf::PhWidget {
+    u8 pad330[0x34];
+    u32 f364;
+    u8 pad368[0x18];
+    vec4 color380;
+    u8 pad390[0x6B0 - 0x390];
+    paf::PhWidget *parent6B0;
+    s32 pad6B4;
+    PafArray<PhListGroup> rows;
+    void PushBackLabelText(s32 count);
+};
+void PhList_8F9F8::PushBackLabelText(s32 count) {
+    for (u32 i = 0; i < this->rows.size(); i++) {
+        for (s32 j = 0; j < count; j++) {
+            paf::PhLabelText *lbl = new paf::PhLabelText(this->parent6B0, 0);
+            ((s32 (*)(void *, s32, u32))(*(void ***)lbl)[0x6C / 4])(lbl, 0xE, (this->f364 & ~0xF0) | 0x30);
+            ((s32 (*)(void *, s32, s32))(*(void ***)lbl)[0x6C / 4])(lbl, 0xF, 0x70);
+            ((s32 (*)(void *, s32, bool))(*(void ***)lbl)[0x68 / 4])(lbl, 0xD, false);
+            ((s32 (*)(void *, s32, float))(*(void ***)lbl)[0x70 / 4])(lbl, 0x1B, 7.605f);
+            ((s32 (*)(void *, s32, u32))(*(void ***)lbl)[0x6C / 4])(lbl, 0x24, this->f364 & ~0xFF0);
+            ((s32 (*)(void *, s32, const vec4 &))(*(void ***)lbl)[0x74 / 4])(lbl, 0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            ((s32 (*)(void *, s32, const vec4 &))(*(void ***)lbl)[0x74 / 4])(lbl, 0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            func_0008A8A8(lbl, 0, (s32)&this->color380);
+            lbl->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            {
+                paf::PhWidget *p = lbl;
+                ((void (*)(void *, s32, float))(*(void ***)p)[0x54 / 4])(p, 1, this->metaAlpha);
+                p->KillTimerCB(0x1000003);
+            }
+            ((void (*)(void *, s32))(*(void ***)lbl)[0x64 / 4])(lbl, 2);
+            func_000909C8(&this->rows[i], &lbl);
+        }
+    }
+}
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
 void PhListLayout_8D5B8::PopBackCols(s32 n) {
     for (u32 i = 0; i < this->rows.size(); i++) {
         for (s32 j = 0; j < n; j++) {
@@ -1338,7 +1810,49 @@ void PhListLayout_8D5B8::PopBackCols(s32 n) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 280
+#if FW_VERSION == 150
+struct PhListRow_8D798 {
+    paf::PhWidget **data;
+    u32 count;
+    u32 cap;
+    u32 unkC;
+    paf::PhWidget *&operator[](u32 j) { return data[j]; }
+};
+struct PhListVec_8D798 {
+    PhListRow_8D798 *data;
+    u32 count;
+    u32 cap;
+    u32 unkC;
+    PhListRow_8D798 &operator[](u32 i) { return data[i]; }
+};
+struct PhListLayout_8D798 : public paf::PhWidget {
+    u8 pad330[8];
+    float rowH;
+    s32 itemNum;
+    s32 maxShow;
+    u8 pad344[0x6B8 - 0x344];
+    PhListVec_8D798 rows;
+    void Swap1(s32 from, s32 to);
+};
+void PhListLayout_8D798::Swap1(s32 from, s32 to) {
+    for (s32 i = from; i <= to; i++) {
+        if (i < 0 || i >= this->itemNum) {
+            continue;
+        }
+        s32 row = i % (this->maxShow + 1);
+        float y = -this->rowH * (float)i;
+        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        for (u32 j = 0; j < this->rows[row].count; j++) {
+            paf::PhWidget *w = this->rows[row][j];
+            w->SetPos_ontimer(vec4(0.0f, y, 0.0f, 1.0f), 0);
+            paf::PhWidget *w2 = this->rows[row][j];
+            ((void (*)(void *, s32, s32))(*(void ***)w2)[0x68 / 4])(w2, 0xD, 1);
+        }
+        ev.unkC = i;
+        DoCallBack(0x80001, &ev);
+    }
+}
+#elif FW_VERSION >= 151 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008D798);
 #endif
 
@@ -1347,7 +1861,30 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E1CD0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008FEC4);
+struct PhList_8FEC4 : public paf::PhWidget {
+    u8 pad330[0xC];
+    s32 itemNum;
+    s32 maxShow;
+    u8 pad344[0x6B8 - 0x344];
+    PafArray<PhListGroup> rows;
+    void HideItems(s32 from, s32 to);
+};
+void PhList_8FEC4::HideItems(s32 from, s32 to) {
+    for (s32 i = from; i <= to; i++) {
+        if (i < 0 || i >= this->itemNum) {
+            continue;
+        }
+        s32 row = i % (this->maxShow + 1);
+        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        for (u32 j = 0; j < this->rows[row].items.size(); j++) {
+            paf::PhLabelText *w = (paf::PhLabelText *)this->rows[row].items[j];
+            ((s32 (*)(void *, s32, bool))(*(void ***)w)[0x68 / 4])(w, 0xD, false);
+            ((paf::PhLabelText *)this->rows[row].items[j])->ReleaseSurface();
+        }
+        ev.unkC = i;
+        DoCallBack(0x80002, &ev);
+    }
+}
 #endif
 
 #if FW_VERSION == 282
@@ -1411,11 +1948,177 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E2060);
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E7B58);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A61C);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 sce_paf_private_wcscmp(const u16 *, const u16 *);
+extern "C" u16 D_0019A61C[];
+struct WAlloc_900EC { ~WAlloc_900EC() {} };
+struct WStr_900EC {
+    u16 *ptr;
+    u32 len;
+    WStr_900EC(const WAlloc_900EC & = WAlloc_900EC()) : ptr((u16 *)&D_001ABCF4), len(0) {}
+    ~WStr_900EC() { ((void (*)(void *))func_0000C450)(this); }
+    bool operator!=(const u16 *s) const {
+        bool eq = false;
+        if (*ptr == *s && sce_paf_private_wcscmp(ptr, s) == 0) {
+            eq = true;
+        }
+        return !eq;
+    }
+};
+struct PhList_900EC : public paf::PhWidget {
+    u8 pad330[0x6B8 - 0x330];
+    PafArray<PhListGroup> rows;
+    float CalcMaxTextWidth();
+};
+float PhList_900EC::CalcMaxTextWidth() {
+    float maxW = 0.0f;
+    for (u32 i = 0; i < this->rows.size(); i++) {
+        WStr_900EC ws;
+        paf::PhWidget *w = (paf::PhWidget *)this->rows[i].items[0];
+        ((void (*)(void *, WStr_900EC &, s32))(*(void ***)w)[0xB4 / 4])(w, ws, 0);
+        if (ws != D_0019A61C) {
+            paf::PhWidget *w2 = (paf::PhWidget *)this->rows[i].items[0];
+            if ((*(u32 *)((char *)w2 + 0x10) >> 12) & 1) {
+                return 0.0f;
+            }
+        }
+        vec4 sz;
+        paf::PhWidget *w3 = (paf::PhWidget *)this->rows[i].items[0];
+        ((void (*)(void *, s32, vec4 &))(*(void ***)w3)[0x94 / 4])(w3, 0x12, sz);
+        if (maxW < sz.x) {
+            maxW = sz.x;
+        }
+    }
+    return maxW;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct PhList_90268 : public paf::PhWidget {
+    u8 pad330[4];
+    float maxTextW;
+    float rowH;
+    s32 itemNum;
+    s32 maxShow;
+    u8 pad344[0x14];
+    float scrollPos;
+    u8 pad35C[8];
+    s32 flags364;
+    s32 flags368;
+    u8 pad36C[0x6B0 - 0x36C];
+    paf::PhWidget *container;
+    void UpdateContainerPos();
+};
+void PhList_90268::UpdateContainerPos() {
+    vec4 pos(0.0f, 0.0f, 0.0f, 1.0f);
+    if (this->maxTextW > 0.0f) {
+        switch (this->flags364 & 0xF) {
+        case 0:
+            switch (this->flags368 & 0xF) {
+            case 1: pos.x = this->maxTextW * 0.5f; break;
+            case 2: pos.x = -this->maxTextW * 0.5f; break;
+            }
+            break;
+        case 1:
+            switch (this->flags368 & 0xF) {
+            case 0: pos.x = -this->maxTextW * 0.5f; break;
+            case 2: pos.x = -this->maxTextW; break;
+            }
+            break;
+        case 2:
+            switch (this->flags368 & 0xF) {
+            case 0: pos.x = this->maxTextW * 0.5f; break;
+            case 1: pos.x = this->maxTextW; break;
+            }
+            break;
+        }
+    }
+    switch (this->flags364 & 0xF0) {
+    case 0:
+        pos.y = this->rowH * (this->scrollPos + (float)(this->maxShow - 1) * 0.5f);
+        break;
+    case 0x10:
+        pos.y = this->rowH * this->scrollPos;
+        break;
+    case 0x20:
+        pos.y = this->rowH * (this->scrollPos + (float)this->maxShow - 1.0f);
+        break;
+    }
+    this->container->SetPos_ontimer(pos, 0);
+}
+
+struct PhList_E8898 : public paf::PhWidget {
+    u8 pad330[8];
+    float rowH;
+    s32 itemNum;
+    s32 maxShow;
+    u8 pad344[0x20];
+    u32 flags364;
+    u8 pad368[0x48];
+    PhSPrimC0 arrows[4];
+    paf::PhWidget *container;
+    paf::PhWidget *scroll;
+    void Update();
+};
+void PhList_E8898::Update() {
+    if (this->scroll != 0) {
+        return;
+    }
+    s32 flags = this->flags364;
+    float x = 0.0f;
+    switch (flags & 0xF) {
+    case 1:
+        x = 6.0f;
+        break;
+    case 2:
+        x = -6.0f;
+        break;
+    }
+    float bot = 0.0f;
+    float top = 0.0f;
+    float h = this->rowH * (float)(this->maxShow - 1);
+    switch (flags & 0xF0) {
+    case 0:
+        top = h * 0.5f + 11.0f;
+        bot = -top;
+        break;
+    case 0x10:
+        top = 11.0f;
+        bot = -11.0f - h;
+        break;
+    case 0x20:
+        bot = -11.0f;
+        top = h + 11.0f;
+        break;
+    }
+    {
+        vec4 v0 = vec4(x, top, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f);
+        this->arrows[0].SetStyle(0x10, v0);
+    }
+    {
+        vec4 v1 = vec4(x, top, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f) + vec4(3.0f, -3.0f, 0.0f, 1.0f);
+        this->arrows[1].SetStyle(0x10, v1);
+    }
+    {
+        vec4 v2 = vec4(x, bot, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f);
+        this->arrows[2].SetStyle(0x10, v2);
+    }
+    {
+        vec4 v3 = vec4(x, bot, 0.0f, 1.0f) + vec4(0.0f, 6.0f, 0.0f, 1.0f) + vec4(3.0f, -3.0f, 0.0f, 1.0f);
+        this->arrows[3].SetStyle(0x10, v3);
+    }
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000900EC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_00090268);
 #endif
 
@@ -1427,7 +2130,7 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E8544);
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E8714);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E8898);
 #endif
 
