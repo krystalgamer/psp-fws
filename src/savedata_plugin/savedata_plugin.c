@@ -1664,24 +1664,34 @@ VWStr &VWStr::Assign(const u16 *s, s32 n) {
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002130);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00001E10(u8 ok) {
     paf::View *v = paf::View::Find(D_00021AE8);
     if (v != 0) {
         SuSysIf *i = (SuSysIf *) v->GetInterface(1);
         if (i != 0) {
+#if FW_VERSION == 100
             if (ok) {
                 i->unk18(10);
             } else {
                 i->unk18(11);
             }
+#elif FW_VERSION <= 103
+            if (ok) {
+                i->unk18(0xC);
+            } else {
+                i->unk18(0xD);
+            }
+#else
+            if (ok) {
+                (*(void (**)(s32))((u8 *)i + 0x1C))(0xC);
+            } else {
+                (*(void (**)(s32))((u8 *)i + 0x1C))(0xD);
+            }
+#endif
         }
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001E10);
 #endif
 
 #if FW_VERSION >= 282

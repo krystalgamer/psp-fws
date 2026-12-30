@@ -879,17 +879,7 @@ template <> void paf::MiconRCPtr<Mp_00005BC4>::AddRef() {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00003CE8);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00003D40);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00003DA0);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00003DF8);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_00020A08::~Class_00020A08() {
     s32 temp_v1;
 

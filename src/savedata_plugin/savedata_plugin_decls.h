@@ -2590,7 +2590,7 @@ s32 func_00001478(struct Unk_func_00001478_0 *arg0, s32 arg1);
 s32 func_00001964(s32, s32);
 void func_00001A74(void);
 void func_00001DE4(s32 arg0, SuEventArg *arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00001E10(u8 ok);
 #else
 s32 func_00001E10(s32);
