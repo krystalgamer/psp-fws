@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* linkonce: last */
 /* cflags[152]: -O2 -ffunction-sections */
 /* cflags[150]: -O2 -ffunction-sections */
 /* cflags[100,103]: -O2 -ffunction-sections */
@@ -658,11 +659,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00029E20);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00029ED0);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", _ZN14Class_00043B98D2Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", _ZN14Class_00043B98D1Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", _ZN14Class_00043B98D0Ev);
+Class_00043B98::~Class_00043B98() {
+}
 
 void func_0002A0E4(s32 arg0) {
     D_00048A14 = arg0;
@@ -722,10 +720,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00028FE0);
 INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_0002903C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00029064);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_0002908C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_000290A8);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

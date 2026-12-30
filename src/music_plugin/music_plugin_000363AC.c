@@ -713,5 +713,12 @@ extern "C" s32 func_00037024(Obj37024 *a0, s32 a1, s32 *a2, s32 *a3) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_000370F0);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000363AC", func_00037130);
+extern s32 D_00063078;
+
+s32 func_00037130(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3) {
+    *arg2 = 0;
+    D_00063078 = ((s32 *)arg0)[4];
+    func_00038F5C((s32 *)(arg3), 0);
+    return 0;
+}
 #endif

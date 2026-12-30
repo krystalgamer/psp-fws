@@ -28,11 +28,10 @@ Class_00060CE8_2::~Class_00060CE8_2() {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00051AA0", _ZN16Class_00060CE8_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00051AA0", _ZN16Class_00060CE8_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00051AA0", _ZN16Class_00060CE8_2D0Ev);
+Class_00060CE8_2::~Class_00060CE8_2() {
+    delete[] this->f0C;
+    delete[] this->f10;
+}
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00051AA0", D_00065054);
 

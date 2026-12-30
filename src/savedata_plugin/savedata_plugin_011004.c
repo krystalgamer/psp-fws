@@ -11,16 +11,9 @@ s32 func_00011004(Class_00022B58 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
-s32 func_00011024(s32 arg0, s32 arg1) {
+#if FW_VERSION < 201
+extern "C" s32 func_00011024(s32 arg0, s32 arg1) {
     func_00018D78(arg0, arg1);
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-s32 func_00011024(void) {
-    func_00018D78();
     return 0;
 }
 #endif

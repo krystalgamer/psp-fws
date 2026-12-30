@@ -31,3 +31,4 @@ func_00000974 = func_00010208;
 func_0000F19C = _ZN5VList6InsertE9VListIterRKP9VmBarItem;
 _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv = func_00011194;
 func_00010C4C = _ZN12Str_00003E3C6AppendEPKcj;
+_ZN14Unk_D_0003089CD1Ev = func_00015394;

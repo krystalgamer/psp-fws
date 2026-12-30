@@ -901,7 +901,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00043B98 is data (vptr = label - 8 + 8) */
-#if FW_VERSION != 100
+#if FW_VERSION > 103
 class Class_00043B98 : public Class_000440B8 {
 public:
     virtual ~Class_00043B98();
@@ -1020,6 +1020,19 @@ public:
     virtual ~Cx_00043A98() {}
     virtual void key();
     s32 Method_2BF9C(s32 a1);
+};
+#endif
+
+#if defined(__cplusplus) && FW_VERSION == 103
+class Class_00043B98 : public Class_00043FD0, public Class_00043FF0 {
+public:
+    u8 pad40[0xC];
+    Class_00044158 m4C;
+    u8 pad54[0x24];
+    Cx_00043A98 m78;
+    virtual ~Class_00043B98();
+    virtual void v4(s32 type, s32 arg0, s32 arg1, s32 arg2);
+    virtual void v2();
 };
 #endif
 
@@ -2009,10 +2022,27 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV16Class_00044FE8_2 is data (vptr = label - 8 + 8) */
+#if FW_VERSION >= 103 && FW_VERSION < 201
+class Class_00044FE8_2 : public Class_00043FD0, public Class_00043FF0 {
+public:
+    u8 pad40[0x1C];
+    Class_00044158 m5C;
+    Class_00045238 m64;
+    volatile s32 f6C;
+    u8 pad70[0xB0];
+    Cx_00043A98 m120;
+    u8 pad12C[0x134 - 0x120 - sizeof(Cx_00043A98)];
+    Cx_00043A98 m134;
+    virtual ~Class_00044FE8_2();
+    virtual void v4(s32 type, s32 arg0, s32 arg1, s32 arg2);
+    virtual void v2();
+};
+#else
 class Class_00044FE8_2 : public Class_000440B8 {
 public:
     virtual ~Class_00044FE8_2();
 };
+#endif
 #endif
 
 #ifdef __cplusplus

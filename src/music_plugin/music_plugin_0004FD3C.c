@@ -90,7 +90,7 @@ Class_00060B30::~Class_00060B30() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_00060B50::Class_00060B50() {
     this->unk3C = 0;
     this->unk40 = 0;
@@ -103,54 +103,6 @@ Class_00060B50::Class_00060B50(s32 arg1) : Class_00060B08(arg1) {
 
 Class_00060B50::~Class_00060B50() {
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_0004FF48);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_0004FFA0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_0004FFF8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_00050060);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", _ZN14Class_00060B50D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", _ZN14Class_00060B50D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", _ZN14Class_00060B50D0Ev);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_0004FF48);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_0004FFA0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_0004FFF8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_00050060);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", _ZN14Class_00060B50D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", _ZN14Class_00060B50D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", _ZN14Class_00060B50D0Ev);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_0004FF48);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_0004FFA0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_0004FFF8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_00050060);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", _ZN14Class_00060B50D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", _ZN14Class_00060B50D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", _ZN14Class_00060B50D0Ev);
 #endif
 
 #if FW_VERSION < 201
@@ -362,13 +314,6 @@ extern "C" s32 func_0005031C(struct Self5031C *obj) {
 #endif
 
 #if FW_VERSION == 103
-void func_00050644(s32 arg0) {
-    ((Class_00060B50 *) (arg0 - 8))->Class_00060B50::~Class_00060B50();
-}
-
-void func_00050660(s32 arg0) {
-    ((Class_00060B50 *) (arg0 - 4))->Class_00060B50::~Class_00060B50();
-}
 #endif
 
 #if FW_VERSION == 152
@@ -469,39 +414,10 @@ extern "C" s32 func_0005031C(struct Self5031C *obj) {
     return 0;
 }
 
-void func_00050644(s32 arg0) {
-    ((Class_00060B50 *) (arg0 - 8))->Class_00060B50::~Class_00060B50();
-}
-
-void func_00050660(s32 arg0) {
-    ((Class_00060B50 *) (arg0 - 4))->Class_00060B50::~Class_00060B50();
-}
-#endif
-
-#if FW_VERSION == 150
-void func_00050644(s32 arg0) {
-    ((Class_00060B50 *) (arg0 - 8))->Class_00060B50::~Class_00060B50();
-}
-
-void func_00050660(s32 arg0) {
-    ((Class_00060B50 *) (arg0 - 4))->Class_00060B50::~Class_00060B50();
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-void func_0005067C(s32 arg0) {
-    _ZN14Class_00060B50D0Ev(arg0 - 8);
-}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_0004FD3C", D_00060B50);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00050698(s32 arg0) {
-    _ZN14Class_00060B50D0Ev(arg0 - 4);
-}
 #endif
 
 #if FW_VERSION == 103

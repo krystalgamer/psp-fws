@@ -97,28 +97,10 @@ void func_00010210(Class_000202C8 *arg0, s32 * arg1) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_0001022C);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_00010270);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_0001022C);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_00010270);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_0001022C);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_00010270);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_0001022C);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_00010270);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+Class_0001FD00::Class_0001FD00() : unk14(0), unk18(0), unk1C(0), unk24(0), unk50(0), unk51(0), unk52(0), unk53(0) {
+    unk54 = 0;
+}
 #endif
 
 #if FW_VERSION == 100

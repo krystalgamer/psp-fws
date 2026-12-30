@@ -863,11 +863,20 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F15C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F1A4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", _ZN14Class_00063FF8D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", _ZN14Class_00063FF8D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", _ZN14Class_00063FF8D0Ev);
+Class_00063FF8::~Class_00063FF8() {
+    if (unk8C) {
+        delete[] unk8C;
+        unk8C = 0;
+    }
+    if (unk94) {
+        delete[] unk94;
+        unk94 = 0;
+    }
+    if (unk88) {
+        delete unk88;
+        unk88 = 0;
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_00063948);
 
@@ -1196,11 +1205,20 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F570);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F5B8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", _ZN14Class_00063FF8D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", _ZN14Class_00063FF8D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", _ZN14Class_00063FF8D0Ev);
+Class_00063FF8::~Class_00063FF8() {
+    if (unk8C) {
+        delete[] unk8C;
+        unk8C = 0;
+    }
+    if (unk94) {
+        delete[] unk94;
+        unk94 = 0;
+    }
+    if (unk88) {
+        delete unk88;
+        unk88 = 0;
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_00063FB0);
 
@@ -1839,11 +1857,16 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003C6A4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003C6E0);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", _ZN14Class_00062328D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", _ZN14Class_00062328D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", _ZN14Class_00062328D0Ev);
+Class_00062328::~Class_00062328() {
+    if (unk88) {
+        delete[] unk88;
+        unk88 = 0;
+    }
+    if (unk84) {
+        delete unk84;
+        unk84 = 0;
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_0005F600);
 
@@ -1911,11 +1934,16 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F75C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003D45C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", _ZN16Class_0005F6E8_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", _ZN16Class_0005F6E8_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", _ZN16Class_0005F6E8_2D0Ev);
+Class_0005F6E8_2::~Class_0005F6E8_2() {
+    if (unk80) {
+        delete unk80;
+        unk80 = 0;
+    }
+    if (unk84) {
+        delete unk84;
+        unk84 = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003D5A8);
 

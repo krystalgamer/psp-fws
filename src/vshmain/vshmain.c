@@ -1938,7 +1938,18 @@ extern "C" void func_000009CC(void) {
 
 INCLUDE_ASM("nonmatchings/vshmain", func_000009FC);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00000B68);
+extern "C" void func_00000BB8(void);
+extern s32 D_000208B0;
+extern s32 D_000208B8;
+extern s32 D_000208EC;
+
+extern "C" void func_00000B68(s32 arg0) {
+    D_000208B0 = arg0;
+    func_00000590(&D_000208EC);
+    if (D_000208B8 == 1) {
+        func_00000BB8();
+    }
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00000BB8);
 

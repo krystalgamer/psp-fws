@@ -1,4 +1,5 @@
 /* cflags: -O2 -ffunction-sections */
+/* linkonce: after video_plugin_00036F5C */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -469,11 +470,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00036B00);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00036C40);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00036158", _ZN16Class_00044FE8_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036158", _ZN16Class_00044FE8_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036158", _ZN16Class_00044FE8_2D0Ev);
+Class_00044FE8_2::~Class_00044FE8_2() {
+    this->f6C = 3;
+}
 
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
