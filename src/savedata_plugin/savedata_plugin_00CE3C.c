@@ -1502,11 +1502,15 @@ void func_0000DB00(u8 *w, paf::PhTimer *, int, struct Ctx_DB00 *ctx) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DB00);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DC24);
 #else
 void func_0000DC24(s32 arg0, s32 arg1, s32 *arg2) {
+#if FW_VERSION == 100
     *arg2 = 2;
+#else
+    *arg2 = 8;
+#endif
 }
 #endif
 

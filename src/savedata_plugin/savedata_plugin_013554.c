@@ -794,12 +794,33 @@ s32 func_00014A84(s32 arg0) {
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013554", D_00022908);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013554", D_00022914);
+#endif
 
+#if FW_VERSION < 201
+#if FW_VERSION == 102
+extern const char D_00021B84[], D_00021B98[];
+#elif FW_VERSION == 103
+extern const char D_00022234[], D_00022248[];
+#elif FW_VERSION == 150
+extern const char D_00022B00_v150[], D_00022B14[];
+#elif FW_VERSION == 152
+extern const char D_00022AF0[], D_00022B04[];
+#endif
 s32 func_00014ABC(const char *pDirName) {
     char path[0xE0];
 
     if (pDirName == NULL) {
+#if FW_VERSION == 100
         sce_paf_private___assert(D_0002169C, 0x536, "sceSdIsExistDir", D_00021688);
+#elif FW_VERSION == 102
+        sce_paf_private___assert(D_00021B98, 0x5C7, "sceSdIsExistDir", D_00021B84);
+#elif FW_VERSION == 103
+        sce_paf_private___assert(D_00022248, 0x5DA, "sceSdIsExistDir", D_00022234);
+#elif FW_VERSION == 150
+        sce_paf_private___assert(D_00022B14, 0x5F6, "sceSdIsExistDir", D_00022B00_v150);
+#else
+        sce_paf_private___assert(D_00022B04, 0x5F6, "sceSdIsExistDir", D_00022AF0);
+#endif
     }
     sce_paf_private_sprintf(path, D_000228D4, D_000228C8, pDirName);
     if (func_00015068(path) != 1 || func_000154C8((s32) pDirName) == 0) {
@@ -807,10 +828,6 @@ s32 func_00014ABC(const char *pDirName) {
     }
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00014ABC);
 #endif
 
 #if FW_VERSION == 152

@@ -308,7 +308,7 @@ void func_0000DB5C(s32 arg0, s32 arg1, s32 arg2, NcJobArg *arg3) {
 #endif
 
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000DBB0(const char *page, f32 time) {
     if (D_000131C0 != 0 && page != 0) {
         D_000131E0.time = time;
@@ -318,10 +318,6 @@ void func_0000DBB0(const char *page, f32 time) {
         func_0000D5B4(&D_000131E0, (void *) func_0000DB5C);
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DBB0);
 #endif
 
 #if FW_VERSION < 201
@@ -336,7 +332,7 @@ void func_0000DC48(s32 arg0, s32 arg1, s32 arg2, NetconfFade *arg3) {
 #endif
 
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000DCA0(const char *page, s32 mode, const vec4 &v, float time)
 {
     vec4 c = v;
@@ -358,10 +354,6 @@ void func_0000DCA0(const char *page, s32 mode, const vec4 &v, float time)
         func_0000D5B4(&D_000131E0, (void *) func_0000DC48);
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DCA0);
 #endif
 
 #if FW_VERSION < 201

@@ -481,7 +481,7 @@ void func_00005EF8(Class_00020CB8 *arg0) {
     }
 }
 
-#if FW_VERSION == 103
+#if FW_VERSION == 102 || FW_VERSION == 103
 extern "C" void func_00004140(void);
 #endif
 extern "C" void func_00003F78(void);
@@ -603,7 +603,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00006F7C);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00005F3C);
+extern "C" s32 func_00005F3C(SuStateObj *arg0, s32 arg1) {
+    if (arg0->unk10 < arg0->unk3C) {
+        void *o = operator new(0xA54);
+        new (o) Class_00022488();
+        if (o != 0) {
+            return func_0001276C((Class_000227B8Ex *) arg0, arg1, (s32) o, (s32) func_00004140);
+        }
+        return 0;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

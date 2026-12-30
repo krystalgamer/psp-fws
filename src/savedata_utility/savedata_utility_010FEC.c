@@ -219,11 +219,15 @@ void func_00011CB0(u8 *w, paf::PhTimer *, int, struct Ctx_11CB0 *ctx) {
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011CB0);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00011DD4);
 #else
 void func_00011DD4(s32 arg0, s32 arg1, s32 *arg2) {
+#if FW_VERSION == 100
     *arg2 = 2;
+#else
+    *arg2 = 8;
+#endif
 }
 #endif
 

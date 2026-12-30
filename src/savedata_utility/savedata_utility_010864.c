@@ -363,13 +363,26 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FDAC);
 INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FDB8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION == 103
+extern const char D_00020C1C[];
+#elif FW_VERSION >= 150
+extern const char D_00021EC4[];
+#endif
 s32 func_00017D48(const char *pFilePath, s32 *size) {
     u8 st[0x60];
     s32 r;
 
     if (pFilePath == NULL) {
+#if FW_VERSION == 100
         sce_paf_private___assert(D_000253C8, 0x2CB, "sceSdGetFileSize", "pFilePath != NULL");
+#elif FW_VERSION == 102
+        sce_paf_private___assert(D_000253C8, 0x2CC, "sceSdGetFileSize", "pFilePath != NULL");
+#elif FW_VERSION == 103
+        sce_paf_private___assert(D_00020C1C, 0x2CE, "sceSdGetFileSize", "pFilePath != NULL");
+#else
+        sce_paf_private___assert(D_00021EC4, 0x306, "sceSdGetFileSize", "pFilePath != NULL");
+#endif
     }
     r = sceIoGetstat(pFilePath, st);
     if (r != 0) {
@@ -381,7 +394,7 @@ s32 func_00017D48(const char *pFilePath, s32 *size) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00017D48);
 #endif
 

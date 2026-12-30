@@ -191,9 +191,13 @@ struct Sd_13C30 {
 };
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern "C" s32 func_00013C30(struct Sd_13C30 *obj, s32 id, const char *str) {
+#if FW_VERSION >= 150
+    if (id >= 10) {
+#else
     if (id >= 9) {
+#endif
         return 0;
     }
     for (s32 i = 0; i < obj->arr.size(); i++) {
@@ -209,7 +213,7 @@ extern "C" s32 func_00013C30(struct Sd_13C30 *obj, s32 id, const char *str) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013C30);
 #endif
 
