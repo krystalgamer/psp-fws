@@ -585,9 +585,23 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00024A2C", func_00027B14);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00024A2C", func_00025828);
+#if FW_VERSION == 103
+extern "C" char D_0004B7DC[];
+extern "C" u8 D_0007C340[];
+#else
+extern "C" char D_0004C644[];
+extern "C" u8 D_0007D240[];
+#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00024A2C", func_00025874);
+Class_0004B7F8::Class_0004B7F8()
+#if FW_VERSION == 103
+    : m154(D_0004B7DC) {
+    sce_paf_private_memset(D_0007C340, 0, 0x4000);
+#else
+    : m154(D_0004C644) {
+    sce_paf_private_memset(D_0007D240, 0, 0x4000);
+#endif
+}
 
 extern "C" {
 s32 sceAudiocodecCheckNeedMem(void *, s32);

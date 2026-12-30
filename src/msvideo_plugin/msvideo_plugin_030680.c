@@ -8,7 +8,7 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030680);
 #endif
 
@@ -20,7 +20,27 @@ Class_00065060::Class_00065060() : Class_00064400((s32) &D_00048F28, (s32) &D_00
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
+extern "C" char D_0004B870[];
+extern "C" char D_0004B87C[];
+#else
+extern "C" char D_0004C6D8[];
+extern "C" char D_0004C6E4[];
+#endif
+Class_00065060_2::Class_00065060_2()
+#if FW_VERSION == 103
+    : Class_00064400((s32) D_0004B870, (s32) D_0004B87C) {
+#else
+    : Class_00064400((s32) D_0004C6D8, (s32) D_0004C6E4) {
+#endif
+    if (func_00030A3C((u8 *) this + 0x3C) != 0) {
+        this->unk3C = 0;
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_000306D0);
 #endif
 
@@ -35,7 +55,7 @@ Class_00065060_2::~Class_00065060_2() {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 Class_00065060_2::~Class_00065060_2() {
     s32 temp_v1;
 
@@ -110,18 +130,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_000308F0);
 
 #if FW_VERSION >= 103 && FW_VERSION < 250
 // symbol: func_00030974
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030680);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_000306D0);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030720);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030770);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_000307C0);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

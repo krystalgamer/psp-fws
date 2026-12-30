@@ -1550,6 +1550,7 @@ public:
 #if FW_VERSION >= 103 && FW_VERSION < 201
     s32 pad150;
     Class_000644E8 m154;
+    Class_0004B7F8();
     s32 InitAudio();
 #endif
     virtual ~Class_0004B7F8();
@@ -1876,6 +1877,9 @@ public:
 class Class_00065060_2 : public Class_00064400 {
 public:
     s32 unk3C;
+#if FW_VERSION < 201
+    Class_00065060_2();
+#endif
     virtual ~Class_00065060_2();
 };
 #endif

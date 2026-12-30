@@ -1288,12 +1288,15 @@ template <> void paf::SurfaceRCPtr<Rc_000202B8>::AddRef() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_00063FA0::Class_00063FA0(paf::PhWidget *parent, paf::PhAppear *appear)
     : paf::PhWidget(parent, appear) {
     s32 tmp;
-    func_0001AA28((VecHeader *)&this->unk330, &tmp);
+    ((void (*)(VecHeader *, void *))func_0001AA28)((VecHeader *)&this->unk330, &tmp);
     *(s32 *)((char *)this + 0x340) = 0;
+#if FW_VERSION >= 103
+    *(s32 *)((char *)this + 0x344) = 0;
+#endif
 }
 #endif
 
@@ -1377,10 +1380,6 @@ struct Obj203F4 {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000202D8);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0002031C);
-
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00020360);
 #endif
 

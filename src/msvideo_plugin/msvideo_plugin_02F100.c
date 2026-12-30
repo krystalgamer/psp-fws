@@ -46,7 +46,14 @@ void Class_00048EF0::InitC1() {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION >= 103 && FW_VERSION < 201
+Class_00048EF0::Class_00048EF0() {
+    this->f174 = 2;
+    this->f178 = 2;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F234);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F27C);
