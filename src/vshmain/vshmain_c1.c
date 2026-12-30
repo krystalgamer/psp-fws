@@ -1992,7 +1992,19 @@ INCLUDE_ASM("nonmatchings/vshmain_c1", func_00009450);
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_00009530);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007554);
+void func_00007554(s32 arg0, VshMainObj *arg1) {
+    if (!(((u32) arg1->unk08 >> 8) & 0x80)) {
+#if FW_VERSION == 152
+        if (*(s32 *)((u8 *)D_0003089C + 0x70) <= 0 && arg1->unk10 >= 0) {
+#else
+        if (D_0003089C->unk6C <= 0 && arg1->unk10 >= 0) {
+#endif
+            if (func_00015A70(D_0003089C) != 0) {
+                func_00007CF0(1, 4);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000961C);
 
@@ -2118,7 +2130,19 @@ INCLUDE_ASM("nonmatchings/vshmain_c1", func_00009450);
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_00009530);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007554);
+void func_00007554(s32 arg0, VshMainObj *arg1) {
+    if (!(((u32) arg1->unk08 >> 8) & 0x80)) {
+#if FW_VERSION == 152
+        if (*(s32 *)((u8 *)D_0003089C + 0x70) <= 0 && arg1->unk10 >= 0) {
+#else
+        if (D_0003089C->unk6C <= 0 && arg1->unk10 >= 0) {
+#endif
+            if (func_00015A70(D_0003089C) != 0) {
+                func_00007CF0(1, 4);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000961C);
 

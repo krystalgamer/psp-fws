@@ -1150,7 +1150,19 @@ s32 func_00003A3C(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00003B40);
+extern "C" u8 D_00020A40;
+extern "C" s32 func_00003B40(s32 a0, s32 flags, void *arg) {
+    if (flags & 0x40000) {
+        D_00020A40 = 0;
+        PhiPostSystemEvent(0x403, 0, 0);
+    } else if (flags & 0x20000) {
+        if (D_00020A40 == 0) {
+            D_00020A40 = 1;
+            PhiPostSystemEvent(0x402, 0, 0);
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00003BB4);
 
