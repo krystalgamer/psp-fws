@@ -611,7 +611,29 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C5AB4);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C5BB0);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_000C5D04(s32 **a0, s32 a1, u16 ch, void *out) {
+    if (a1 >= 2) {
+        return 0;
+    }
+    sceKernelWaitSema(D_001A5B48, 1, 0);
+    s32 ret = 0;
+    s32 *slot = (ch < 0x100 || (u32)(ch - 0x400) < 0x100) ? a0[0] : a0[1];
+    if (slot != NULL) {
+        slot[2]++;
+        sceKernelSignalSema(D_001A5B48, 1);
+        if (slot[0] != 0 && ch >= 0x20) {
+            ret = D_001991F0[a1].fn2((void *)slot[0], ch, out) == 0;
+        }
+        sceKernelWaitSema(D_001A5B48, 1, 0);
+        func_000C6198((s32)slot);
+    }
+    sceKernelSignalSema(D_001A5B48, 1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C5D04);
+#endif
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
@@ -8383,11 +8405,77 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D2918);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D0788);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Sub40_79210_150 {
+    u8 pad0[0x14];
+    float f14;
+    u8 pad18[0x08];
+    u32 f20;
+    u32 f24;
+};
+struct Sub_79210_150 {
+    u8 pad0[0x40];
+    Sub40_79210_150 s40;
+    u8 pad68[0x88];
+    vec4 fF0;
+};
+struct SubPtr_79210_150 {
+    Sub_79210_150 *f00;
+};
+struct Obj_79210_150 {
+    SubPtr_79210_150 *f00;
+    float f04;
+    u8 f08[0x24];
+    u8 f2C[1];
+};
+extern "C" void func_0007A65C(void *, void *, s32, s32, void *);
+extern "C" s32 func_00079210(void *a0, void *a1, u32 a2, u32 a3) {
+    struct V3 { float x, y, z; };
+    V3 pos;
+    s32 w;
+    s32 h;
+    void *tex;
+    pos.x = ((const vec4 *)a1)->x + ((Obj_79210_150 *)a0)->f04;
+    pos.y = ((const vec4 *)a1)->y + ((Obj_79210_150 *)a0)->f00->f00->s40.f14 * 4.0f;
+    pos.z = ((const vec4 *)a1)->z;
+    if (a2 == a3) {
+        sceGuColor(a3);
+        tex = D_0012DE74;
+        w = 0x1E3;
+        h = 4;
+    } else {
+        sceGuColor(0xFFFFFFFF);
+        if (D_00139804 == NULL || (tex = func_00078228((VtxPool_78228 *)D_00139804, a2, a3, &w, &h)) == NULL) {
+            return 0;
+        }
+    }
+    sceGumPushMatrix();
+    func_0007A65C(((Obj_79210_150 *)a0)->f08, &pos, w, h, tex);
+    sceGumPopMatrix();
+    return 1;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00079210);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_0007B2B8(void *a0, void *a1, u32 a2) {
+    struct V3 { float x, y, z; };
+    V3 pos;
+    Sub_79210_150 *sub = ((Obj_79210_150 *)a0)->f00->f00;
+    Sub40_79210_150 *s40 = &sub->s40;
+    vec4 *fF0 = &sub->fF0;
+    float scale = s40->f14;
+    pos.x = ((const vec4 *)a1)->x + ((Obj_79210_150 *)a0)->f04 + fF0->x - ((float)s40->f20 * (1.0f / 64.0f)) * scale;
+    pos.y = ((const vec4 *)a1)->y + fF0->y + ((float)s40->f24 * (1.0f / 64.0f) + 4.0f) * scale;
+    pos.z = ((const vec4 *)a1)->z + fF0->z;
+    sceGuColor(a2);
+    sceGumPushMatrix();
+    func_0007A65C(((Obj_79210_150 *)a0)->f2C, &pos, 0x1E3, 4, D_0012DE74);
+    sceGumPopMatrix();
+    return 1;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007B2B8);
 #endif
 
