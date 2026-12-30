@@ -1290,7 +1290,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00060C38 is data (vptr = label - 8 + 8) */
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct RingEntry4E7BC;
 enum FilterMode {
     FILTER_NONE = 0,
@@ -1324,14 +1324,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV16Class_000609C0_3 is data (vptr = label - 8 + 8) */
-class Class_000609C0_3 : public Class_00060C38 {
-public:
-    virtual ~Class_000609C0_3();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00060D20 is data (vptr = label - 8 + 8) */
 class Class_00060D20 {
 public:
@@ -1342,7 +1334,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV16Class_000609C0_2 is data (vptr = label - 8 + 8) */
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct RingEntry4E7BC {
     u8 *buf;
     s32 size;
@@ -1396,6 +1388,40 @@ public:
     virtual ~Class_000609C0_2();
 };
 #endif
+#if FW_VERSION <= 152
+/* vtable _ZTV16Class_000609C0_3 is data (vptr = label - 8 + 8) */
+class Class_000609C0_3 : public Class_00060B30, public Class_00060D20 {
+public:
+    s32 f08;
+    s32 f0C;
+    s32 f10;
+    u8 *f14;
+    RingEntry4E7BC *f18;
+    u8 *f1C;
+    u8 pad20[0x20];
+    Class_0005E098 unk40;
+    Class_00060C38 unk48;
+    virtual ~Class_000609C0_3();
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+};
+#else
+class Class_000609C0_3 : public Class_00060C38 {
+public:
+    virtual ~Class_000609C0_3();
+};
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -1415,7 +1441,7 @@ struct RingEntry51918 {
 };
 #endif
 class Class_00060CE8_2
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     : public Class_00060D20
 #else
     : public Class_0005E098
@@ -1840,8 +1866,13 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV16Class_000610E0_2 is data (vptr = label - 8 + 8) */
-class Class_000610E0_2 : public Class_0005E098 {
+class Class_000610E0_2 {
 public:
+    u8 pad4[0x20008];
+    MuBuf_00001290 name;
+    u8 pad20010[0x20];
+    Class_0005E088 evf;
+    Class_0005E098 sema;
     virtual ~Class_000610E0_2();
 };
 #endif
@@ -2102,6 +2133,8 @@ public:
 /* vtable _ZTV14Class_00062328 is data (vptr = label - 8 + 8) */
 class Class_00062328 : public Class_0005FD70 {
 public:
+    Class_0005E548 *unk84;
+    u8 *unk88;
     virtual ~Class_00062328();
 };
 #endif
@@ -2189,6 +2222,10 @@ public:
 /* vtable _ZTV14Class_00063FF8 is data (vptr = label - 8 + 8) */
 class Class_00063FF8 : public Class_0005FD70 {
 public:
+    Class_0005E548 *unk88;
+    u8 *unk8C;
+    s32 unk90;
+    u8 *unk94;
     virtual ~Class_00063FF8();
 };
 #endif

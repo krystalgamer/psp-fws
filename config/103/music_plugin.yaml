@@ -115,7 +115,7 @@ segments:
       - [0x50E4C, c, music_plugin_0004E784]
       - [0x50E84, c, music_plugin_0004E7BC]
       - [0x5132C, c, music_plugin_0004EC64]
-      - [0x51CD4, c, music_plugin_0004F60C]
+      - [0x51C9C, c, music_plugin_0004F60C]
       - [0x51D0C, c, music_plugin_0004F644]
       - [0x52404, c, music_plugin_0004FD3C]
       - [0x52D7C, c, music_plugin_000506B4]
