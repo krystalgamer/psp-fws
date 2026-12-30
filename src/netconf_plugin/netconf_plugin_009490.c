@@ -69,7 +69,11 @@ void func_0000952C(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_009490", func_0000952C);
+extern "C" void func_0000952C(paf::PhHandler *arg0) {
+    arg0->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_0000A1B0, 0);
+    func_00005C24(0);
+    func_00002C90(3);
+}
 #endif
 
 #if FW_VERSION == 103

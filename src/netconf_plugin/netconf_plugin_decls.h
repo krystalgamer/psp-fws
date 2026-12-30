@@ -2285,7 +2285,11 @@ void func_00009E88(paf::PhWidget *w);
 void func_00009428(NcWidget *arg0);
 s32 func_00009458(s32, s32, s32, s32);
 void func_00009490(s32 job, NetconfJobResult *res, s32 arg, s32 err);
+#if FW_VERSION < 150
 void func_0000952C(void);
+#elif defined(__cplusplus)
+void func_0000952C(paf::PhHandler *arg0);
+#endif
 #if FW_VERSION < 150
 #ifdef __cplusplus
 void func_00009550(paf::PhWidget *w, paf::PhEvent *e, void *arg);
