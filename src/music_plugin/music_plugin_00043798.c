@@ -528,24 +528,31 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00043798", D_0005F9F4);
 INCLUDE_RODATA("nonmatchings/music_plugin_00043798", D_0005FA18);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00043798", D_0005FA38);
+#endif
 
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 150
+extern "C" s32 D_00067C90;
+#define MU_MP3_E0 D_00067C90
+#elif FW_VERSION == 152
+extern "C" s32 D_00067610;
+#define MU_MP3_E0 D_00067610
+#else
+#define MU_MP3_E0 D_000630E0
+#endif
 void func_00042FD0(s32 init, s32 prio) {
     static const char kLock[24] = "MP3AudioApiEventLock";
     static const char kCondVar[32] = "MP3AudioApiEventCondVar";
     if ((prio == 0xFFFF) & (init == 1)) {
         new ((void *) &D_000630E4) Class_0005E098(kLock);
         new ((void *) &D_000630EC) Class_0005E088((void *) kCondVar);
-        D_000630F4 = D_000630E0;
+        D_000630F4 = MU_MP3_E0;
     }
     if ((prio == 0xFFFF) & (init == 0)) {
         D_000630EC.Class_0005E088::~Class_0005E088();
         D_000630E4.Class_0005E098::~Class_0005E098();
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_00042FD0);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
