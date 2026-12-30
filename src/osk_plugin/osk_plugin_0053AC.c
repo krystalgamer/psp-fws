@@ -2104,7 +2104,7 @@ s32 func_00008D44(OskEdit *o) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 static inline bool osk_can_delete(OskEdit *o) {
     return o->unk460 < (s32)o->text418->GetTextLength();
 }
@@ -2128,6 +2128,15 @@ s32 func_00008E68(OskEdit *o) {
     if (!osk_can_delete(o)) {
         return 0;
     }
+#if FW_VERSION >= 150
+    if (func_000091F4(o, o->unk460) != 0) {
+        o->unk478--;
+    }
+#elif FW_VERSION >= 102
+    if (func_000086A4(o, o->unk460) != 0) {
+        o->unk478--;
+    }
+#endif
     o->text418->EraseText(o->unk460, 1);
     if (o->unk460 < o->unk46C + o->unk470) {
         if (o->unk460 >= o->unk46C && o->unk460 < o->unk46C + o->unk470) {
@@ -2139,10 +2148,6 @@ s32 func_00008E68(OskEdit *o) {
     func_00008408(o, o->unk454);
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008E68);
 #endif
 
 #if FW_VERSION < 201
