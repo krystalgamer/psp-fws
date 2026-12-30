@@ -219,7 +219,17 @@ void func_0006D1B8(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 200
+namespace paf { struct PhFont { static s32 GetNumFontList(); }; }
+extern "C" s32 func_000B98DC(s32, s32 *);
+s32 paf::PhFont::GetNumFontList() {
+    s32 err;
+    if (D_001A5B34 == 0) return 0;
+    s32 n = func_000B98DC((s32)D_001A5B34, &err);
+    if (err == 0) return n;
+    return 0;
+}
+#elif FW_VERSION == 150 || (FW_VERSION >= 200 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf6PhFont14GetNumFontListEv);
 #endif
 
@@ -619,7 +629,12 @@ void func_000C5E7C(struct Unk_func_000C5E7C_0 *arg0, struct Unk_func_000C5E7C_1 
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_000C5EAC(u8 *a0, s32 a1) {
+    s32 *p = (a1 == 0) ? ((s32 **)a0)[0] : ((s32 **)a0)[1];
+    return p ? *p : 0;
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C5EAC);
 #endif
 
@@ -3040,9 +3055,34 @@ void ***func_00071BC8(void ***arg0, void *arg1, void **arg2) {
     return arg0;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct ListNode_71C30 { ListNode_71C30 *prev, *next; s32 val; };
+struct List_71C30 { ListNode_71C30 *head; s32 count; };
+
+extern "C" void func_00071C30(List_71C30 *a0) {
+    a0->count = 0;
+    ListNode_71C30 *n = (ListNode_71C30 *)sce_paf_private_malloc2(0xC);
+    a0->head = n;
+    n->prev = n;
+    a0->head->next = a0->head;
+}
+
+extern "C" void func_00071C6C(List_71C30 *a0) {
+    ListNode_71C30 *head = a0->head;
+    ListNode_71C30 *cur = head->next;
+    while (cur != head) {
+        ListNode_71C30 *next = cur->next;
+        sce_paf_private_free2(cur);
+        cur = next;
+        head = a0->head;
+    }
+    sce_paf_private_free2(head);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00071C30);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00071C6C);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -3698,7 +3738,13 @@ extern "C" void func_000CAC78(void *a0, void *a1, ObjCAC78 *a2) {
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CAC78);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00073668(void *a0, void *a1, paf::PhHandler **a2) {
+    a2[0x80 / 4]->KillTimerCB(0);
+}
+
+INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00073688);
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00073668);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00073688);
@@ -4550,7 +4596,27 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CCC1C);
 void func_000CCE8C(float arg0) {
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern s32 D_001A5BAC;
+extern "C" {
+void func_000CDB84(void);
+void func_000D5CFC(float);
+void func_000C36A0(void);
+void func_0006C5BC(s32);
+void func_000C3778(s32);
+void func_0006C964(s32);
+}
+extern "C" void func_000CCE94(float dt) {
+    func_000CDB84();
+    func_000D5CFC(dt);
+    func_000C36A0();
+    func_0006C5BC(D_001A5BAC);
+    func_000C3778(D_001A5BAC);
+    func_0006C964(D_001A5BAC);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CCE94);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
@@ -4758,7 +4824,14 @@ extern "C" void PhiPostSystemEvent(u32 a, s32 b, s32 c) {
 INCLUDE_ASM("nonmatchings/paf_0C52B8", PhiPostSystemEvent);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0006C4B8(paf::PhEvent *, s32);
+extern "C" void func_00075908(u32 a0) {
+    char buf[sizeof(paf::PhEvent)];
+    paf::PhEvent *ev = new (buf) paf::PhEvent(a0, 0x100000, 0, 0, 0, 0, 0);
+    func_0006C4B8(ev, 1);
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00075908);
 #endif
 
@@ -6564,7 +6637,18 @@ s32 Txt_775A8_150::Method() {
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000775A8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0007949C(void *a0, void *a1) {
+    if (a1 == 0) a1 = (void *)((paf::PhAppear *)a0)->ShadowRender();
+    ((void **)a0)[0x30 / 4] = a1;
+}
+
+extern "C" void func_000794D8(struct Unk_func_000D0EE0_0 *arg0) {
+    arg0->unk0 = 0;
+    arg0->unk4 = 0;
+    arg0->unk8 = 0;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007949C);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000794D8);

@@ -10074,7 +10074,11 @@ void func_00078130(VecHeader *arg0);
 void func_00078140(VecHeader *arg0);
 struct Obj_78764;
 void func_000786B8(struct Obj_78764 *arg0);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_0007949C(void *arg0, void *arg1);
+#else
 s32 func_0007949C(s32, s32);
+#endif
 #if FW_VERSION != 100
 s32 func_00079954(s32, s32, s32, s32, s32, s32);
 #endif
@@ -10533,7 +10537,7 @@ void func_000C5E18(void *arg0);
 void func_000C5E5C(void *arg0, float fparg0);
 #endif
 void func_000C5E7C(struct Unk_func_000C5E7C_0 *arg0, struct Unk_func_000C5E7C_1 *arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 func_000C5EAC(u8 *p, s32 a);
 #else
 s32 func_000C5EAC(s32);
