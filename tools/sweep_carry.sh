@@ -97,14 +97,21 @@ for MOD in "${MODS[@]}"; do
     if [ "$DO_CPP" -eq 1 ]; then
         for V in 102 103 150 151 152; do
             [ -f "config/$V/$MOD.yaml" ] || continue
-            if [ "$DRY_RUN" -eq 1 ]; then
-                nice -n 19 "$PY" tools/carry_cpp_tu.py "$MOD" "$V" --all --widen-existing --verify-md5 --dry-run >> "$MOD_LOG" 2>&1 || true
-            else
-                nice -n 19 "$PY" tools/carry_cpp_tu.py "$MOD" "$V" --all --widen-existing --verify-md5 --apply >> "$MOD_LOG" 2>&1 || true
-                if [ "$DO_RECOMPILE" -eq 1 ]; then
-                    nice -n 19 "$PY" tools/carry_cpp_tu.py "$MOD" "$V" --all --widen-existing --recompile --verify-md5 --apply >> "$MOD_LOG" 2>&1 || true
+            SRCS=(100)
+            [ "$V" = "103" ] && [ -f "config/102/$MOD.yaml" ] && SRCS+=(102)
+            [ "$V" = "151" ] && [ -f "config/150/$MOD.yaml" ] && SRCS+=(150)
+            [ "$V" = "152" ] && [ -f "config/150/$MOD.yaml" ] && SRCS+=(150)
+            [ "$V" = "152" ] && [ -f "config/151/$MOD.yaml" ] && SRCS+=(151)
+            for S in "${SRCS[@]}"; do
+                if [ "$DRY_RUN" -eq 1 ]; then
+                    nice -n 19 "$PY" tools/carry_cpp_tu.py "$MOD" "$V" --src "$S" --all --widen-existing --verify-md5 --dry-run >> "$MOD_LOG" 2>&1 || true
+                else
+                    nice -n 19 "$PY" tools/carry_cpp_tu.py "$MOD" "$V" --src "$S" --all --widen-existing --verify-md5 --apply >> "$MOD_LOG" 2>&1 || true
+                    if [ "$DO_RECOMPILE" -eq 1 ]; then
+                        nice -n 19 "$PY" tools/carry_cpp_tu.py "$MOD" "$V" --src "$S" --all --widen-existing --recompile --verify-md5 --apply >> "$MOD_LOG" 2>&1 || true
+                    fi
                 fi
-            fi
+            done
         done
     fi
 
