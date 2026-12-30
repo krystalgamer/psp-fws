@@ -5143,7 +5143,17 @@ extern "C" s32 func_000C7620(s16 a0) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C7620);
 #endif
 
+#if FW_VERSION < 200
+extern "C" void func_000C8744(s32);
+extern "C" void func_000C763C(void) {
+    if (D_00122258.unk18D6 == 7 && func_000C8440(D_00122258.unk1ABC->unk04) == -1) {
+        return;
+    }
+    func_000C8744(1);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C763C);
+#endif
 
 #if FW_VERSION < 200
 extern "C" void func_000C8378(s32);

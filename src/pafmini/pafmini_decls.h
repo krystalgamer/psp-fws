@@ -11718,9 +11718,9 @@ extern void func_000CFFD8(s16, s16);
 #else
 extern void func_000CFFD8(s32, s32);
 #endif
-#if FW_VERSION != 100
+#if FW_VERSION >= 200
 extern s16 func_000D6518(s32);
-#else
+#elif FW_VERSION == 100
 s16 func_000D6518(s16);
 #endif
 #if FW_VERSION != 100
