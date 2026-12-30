@@ -6446,7 +6446,34 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CFC0);
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CFE0);
 
+#if FW_VERSION < 200
+struct K8D0B8 { float v; };
+struct K8D0B8b { float v; float pad[3]; };
+extern const K8D0B8 k8D0B8_150 = {0.5f};
+extern const K8D0B8b k8D0B8b_150 = {1.0f, {0.0f, 0.0f, 0.0f}};
+struct Appear_8D0B8 {
+    u8 pad0[0x20];
+    paf::PhSPrim prim20;
+    u8 pad2[0x7A0 - 0x20 - sizeof(paf::PhSPrim)];
+    paf::PhSPrim prim7A0;
+    u8 pad3[0xB60 - 0x7A0 - sizeof(paf::PhSPrim)];
+    float fB60;
+    void UpdateBar();
+};
+void Appear_8D0B8::UpdateBar() {
+    vec4 v;
+    prim20.GetStyle(0x12, v);
+    vec4 a(v.x * (fB60 * k8D0B8_150.v - k8D0B8_150.v), 0.0f, 0.0f, k8D0B8b_150.v);
+    prim7A0.SetStyle(0x10, *(const vec4 *)(&a));
+    a.x = v.x * fB60;
+    a.y = v.y;
+    a.z = v.z;
+    a.w = k8D0B8b_150.v;
+    prim7A0.SetStyle(0x12, *(const vec4 *)(&a));
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008D0B8);
+#endif
 
 INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_00106F38);
 #endif
