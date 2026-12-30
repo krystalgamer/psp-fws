@@ -411,9 +411,16 @@ int func_00165DC4(unsigned int ch, int samplecount)
 	return sceAudioSetChannelDataLen(D_001E0EBC[ch], samplecount);
 }
 
-INCLUDE_ASM("nonmatchings/paf_150_libwave", func_00165E34);
-
-INCLUDE_ASM("nonmatchings/paf_150_libwave", func_0010C8B0);
+int func_00165E34(unsigned int ch, unsigned int left, unsigned int right)
+{
+	if (ch >= 4)
+		return 0x80440010;
+	if (left > 0x8000)
+		return 0x8044000A;
+	if (right > 0x8000)
+		return 0x8044000A;
+	return sceAudioChangeChannelVolume(D_001E0EBC[ch], left, right);
+}
 
 int func_00165E9C(unsigned int ch, unsigned int left, unsigned int right, void *buf)
 {
@@ -528,7 +535,19 @@ int func_0010CC80(unsigned int ch)
 	return sceAudioGetChannelRestLength(D_001E0EBC[ch]);
 }
 
-INCLUDE_ASM("nonmatchings/paf_150_libwave", func_0010CCBC_v150);
+int func_0010CCBC_v150(int prio)
+{
+	D_001610F8 = 0;
+	D_0017485C.thid = sceKernelCreateThread("SceWaveMain", func_0011F664, prio, 0x1000, 0, NULL);
+	if (D_0017485C.thid < 0)
+		return 0x80440003;
+	D_0017485C.prio = prio;
+	if (sceKernelStartThread(D_0017485C.thid, sizeof(SceWaveMain), &D_0017485C) != 0)
+		return 0x80440003;
+	sceKernelDelayThread(10000);
+	D_00173514 = 3;
+	return 0;
+}
 
 static int func_0011F664(unsigned int args, void *argp)
 {
