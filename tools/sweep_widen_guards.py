@@ -155,25 +155,39 @@ def widen_decls_prep(mod, pre200_vers):
         if all(fast_build_ok(mod, v) for v in pre200_vers):
             sync_json_decls(dj)
             return len(blocks)
-    # Bisect / per-block fallback
+    # Binary-search bisection fallback (O(k log n) instead of O(n))
     dh.write_text(orig_h)
     if orig_j is not None:
         dj.write_text(orig_j)
     kept = set()
     lines = orig_h.splitlines(True)
-    for bi in range(len(blocks)):
-        cand = kept | {bi}
-        nh = apply_decl_blocks(orig_h, blocks, cand)
+
+    def try_blocks(idxs):
+        nh = apply_decl_blocks(orig_h, blocks, kept | set(idxs))
         if not check_if_balanced(nh):
-            continue
+            return False
         dh.write_text(nh)
-        if all(fast_build_ok(mod, v) for v in pre200_vers):
-            kept.add(bi)
-        else:
-            dh.write_text(apply_decl_blocks(orig_h, blocks, kept))
+        return all(fast_build_ok(mod, v) for v in pre200_vers)
+
+    def search(batch):
+        if not batch:
+            return
+        if try_blocks(batch):
+            kept.update(batch)
+            return
+        if len(batch) == 1:
+            return
+        mid = len(batch) // 2
+        search(batch[:mid])
+        search(batch[mid:])
+
+    search(list(range(len(blocks))))
     if kept:
+        dh.write_text(apply_decl_blocks(orig_h, blocks, kept))
         kept_texts = ["".join(lines[blocks[bi][0]:blocks[bi][1] + 1]) for bi in kept]
         sync_json_decls(dj, kept_texts)
+    else:
+        dh.write_text(orig_h)
     return len(kept)
 
 
@@ -261,6 +275,19 @@ def sweep_module(mod, dry_run=False, no_commit=False, no_decls=False):
     pre200_vers = SC.module_pre200_versions(mod)
     if not pre200_targets:
         return {"status": "skip", "reason": "no pre-2.00 targets", "gain": 0}
+
+    # Fast source-only pre-check: skip building if there are zero same-name cfunc/asm candidates
+    has_any_cand = False
+    for cp in sorted((ROOT / "src" / mod).glob("*.c")):
+        for v in pre200_targets:
+            _, cands = find_c_widen_candidates(cp, all_vers_int, int(v))
+            if cands:
+                has_any_cand = True
+                break
+        if has_any_cand:
+            break
+    if not has_any_cand:
+        return {"status": "no_candidates", "gain": 0}
 
     ok_b, out_b = SC.ensure_built(mod, pre200_only=True)
     if not ok_b:
