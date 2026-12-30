@@ -1494,16 +1494,40 @@ void func_00007E28(paf::PhWidget *arg)
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern s32 D_00014488[];
+extern "C" void vsh_A0CBE1FE(s32);
+#endif
 void func_00005D50(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0) {
         D_0001F31C.unk8->PlaySound(D_0001B3C0);
         D_00014F80 = 0;
+#if FW_VERSION < 150
         s32 v = 0;
+#else
+        s32 v;
+#endif
 
         switch (D_0001309C) {
         case 0: {
+#if FW_VERSION >= 150
+            v = paf::WidgetCast<paf::PhMenuList>(w)->unk6D0;
+            s32 lang = D_00014488[v];
+            s32 err = sceVshCommonUtil_1815FB1F(&lang);
+            if (err != 0) {
+                func_0000D430(static_cast<paf::PhXmList *>(w)->unk1D0, err, 0, 0);
+                return;
+            }
+            if ((u32) v < 9) {
+                vshImposeSetParam(0x80, D_00014488[v]);
+                vsh_A0CBE1FE(D_00014488[v]);
+                paf::Framework::Instance()->unk90 = D_00014488[v];
+                D_0001F31C.unk10->unk80(D_00014488[v]);
+                sceVshCommonGui_D4353F96(D_0001F31C.view->GetTexture(D_0001B4C8), (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001B4DC, D_00014488[v]), 0);
+            }
+#else
             v = paf::WidgetCast<paf::PhMenuList>(w)->unk6D0;
             s32 err = sceVshCommonUtil_1815FB1F(&v);
             if (err != 0) {
@@ -1516,6 +1540,7 @@ void func_00005D50(paf::PhWidget *w, paf::PhEvent *e, void *arg)
                 D_0001F31C.unk10->unk80(D_000130BC[v]);
                 sceVshCommonGui_D4353F96(D_0001F31C.view->GetTexture(D_0001B4C8), (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001B4DC, D_000130BC[v]), 0);
             }
+#endif
             break;
         }
         case 1: {
@@ -1531,6 +1556,19 @@ void func_00005D50(paf::PhWidget *w, paf::PhEvent *e, void *arg)
                 func_00016F78(D_0001F550);
                 D_0001F554 = 1;
             }
+#if FW_VERSION >= 150
+            {
+                paf::PhClock::datetime_t now;
+                paf::PhClock::datetime_t clk;
+                if (sceRtcGetCurrentClockLocalTime((ScePspDateTime *) &now) == 0) {
+                    ((paf::PhClock *) D_0001F550)->GetTime(clk);
+                    if (clk.year != now.year) {
+                        func_00016F78(D_0001F550);
+                    }
+                    D_0001F554 = 1;
+                }
+            }
+#endif
             break;
         }
         if (D_0001309C < 5) {
@@ -1545,10 +1583,6 @@ void func_00005D50(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         }
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00005D50);
 #endif
 
 #if FW_VERSION < 201
