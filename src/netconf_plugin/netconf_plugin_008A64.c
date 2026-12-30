@@ -11,7 +11,7 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o);
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_00008A64(s32 a) {
     if (a == D_00013158) {
         return;
@@ -40,10 +40,6 @@ void func_00008A64(s32 a) {
     D_00013150 = 4;
     D_00013158 = a;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_008A64", func_00008A64);
 #endif
 
 #if FW_VERSION < 201

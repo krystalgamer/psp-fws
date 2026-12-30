@@ -254,7 +254,10 @@ INCLUDE_ASM("nonmatchings/vshmain_f", func_00014E90);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_f", func_0001795C);
+extern "C" void func_00017978(void);
+void func_0001795C(s32 arg0) {
+    func_00017978();
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_f", func_00017A64);
 

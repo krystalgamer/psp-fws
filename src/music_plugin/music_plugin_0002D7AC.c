@@ -913,7 +913,7 @@ extern M2C_UNK D_0005E14C;
 extern char D_0005E164[];
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 extern "C" s32 func_0002F08C(void) {
     s32 r = 0;
     func_000208E8(D_00061834, -1);
@@ -940,10 +940,6 @@ extern "C" s32 func_0002F08C(void) {
     func_0002088C(D_00061834);
     return r;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0002F08C);
 #endif
 
 #if FW_VERSION < 201

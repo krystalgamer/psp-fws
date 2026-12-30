@@ -3460,7 +3460,20 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000049C4);
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00004D38);
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00004D78);
+void func_00004D78(void) {
+    paf::View *temp_v0;
+    VideoPluginVt *temp_v0_2;
+
+    func_0000260C();
+    func_0000A3EC();
+    temp_v0 = paf::View::Find((char const*) (&D_0004095C));
+    if (temp_v0 != NULL) {
+        temp_v0_2 = (VideoPluginVt *) temp_v0->GetInterface(1);
+        if (temp_v0_2 != NULL) {
+            ((M2C_UNK (*)(M2C_UNK))(*(void **)((u8 *)temp_v0_2 + 0x34)))(0);
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00003FA4);
 

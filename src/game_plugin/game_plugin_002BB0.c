@@ -850,13 +850,17 @@ void func_000042D8(void)
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000042D8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000043A4(void)
 {
     vsh::ShowButtonNavigation_Back(false);
     D_0001157C.view->PageClose(D_00011AFC);
     D_0001157C.unk8->PlaySound(D_00010C3C);
+#if FW_VERSION == 102 || FW_VERSION == 103
+    func_000074B4(true);
+#else
     func_00006BA0(true);
+#endif
     func_00002BB0(200.0f, 0.0f);
     vsh::OptionMenu::Close(D_0001157C.view, D_00011B0C, D_00011B1C);
     D_00011674_v100->DeleteItem(D_00011674_v100->GetFocus(), 0.0f);
@@ -866,18 +870,34 @@ void func_000043A4(void)
     D_00011674_v100->BlinkStart(0.0f);
     sceVshCommonGui_01B60A5C(D_00011678, 200.0f, 0.0f);
     if (D_000115B8 > 0) {
+#if FW_VERSION >= 150
+        ((GameHostFuncs *) D_0001157C.callbacks)->unk1C(3);
+#else
         D_0001157C.callbacks->unk18(3);
+#endif
     } else if (D_000115B8 == 0) {
         paf::PhXmList *list = D_00011674_v100;
         list->SetPos_ontimer(vec4(-58.0f, 0.0f, 0.0f, 1.0f), 0);
         list->KillTimerCB(0x1000001);
+#if FW_VERSION >= 150
+        ((GameHostFuncs *) D_0001157C.callbacks)->unk1C(1);
+#else
         D_0001157C.callbacks->unk18(1);
+#endif
         D_00011674_v100->SetItemNum(1);
+#if FW_VERSION >= 150
+        D_00011674_v100->vfunc6C(0x30, 6);
+#else
         D_00011674_v100->vfunc6C(0x30, 4);
+#endif
         D_00011674_v100->vfuncB0(&Str_00000E88Local((const u16 *) scePaf_BB3CBD19(D_0001157C.view, D_00011B24, -1)).str, 4);
         D_00011674_v100->SetLabelAlpha(1.0f, 200.0f, 0.0f);
     }
+#if FW_VERSION == 102
+    D_00011DB4 = 0;
+#else
     D_00011684 = 0;
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000043A4);
@@ -983,19 +1003,43 @@ s32 func_0000465C(GameDelReq *req)
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000465C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION == 102
+extern s32 D_00011DC4;
+#endif
+#if FW_VERSION >= 150
+extern "C" void func_000076E0(void *, s32);
+#endif
 void func_000044E4(s32 cancelled, GameDelReq *req, s32 a2, s32 err)
 {
+#if FW_VERSION == 100
     InputDevice_PspPad_Unlock();
+#endif
     if (cancelled == 0) {
+#if FW_VERSION == 100
         ((vsh::MessageDialog *) D_00011684)->HideDelete();
+#elif FW_VERSION == 102
+        if (D_00011DB4 != 0) {
+            ((vsh::MessageDialog *) D_00011DB4)->HideDelete();
+            D_00011DB4 = 0;
+        }
+#else
+        if (D_00011684 != 0) {
+            ((vsh::MessageDialog *) D_00011684)->HideDelete();
+            D_00011684 = 0;
+        }
+#endif
         if (err != 0) {
             D_00011674_v100->ItemScale(D_00011674_v100->GetFocus(), vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
             vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
             vsh::ShowButtonNavigation_Back(true);
             func_00006994(req->scene, err, func_000043D4, 0, 2);
         } else {
+#if FW_VERSION >= 150
+            func_000076E0(&D_000115B0, req->item->id);
+#else
             func_00006330(&D_000115B0, req->item->id);
+#endif
             D_00011674_v100->ItemScale(D_00011674_v100->GetFocus(), vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
             ((vsh::ContentInfo *) D_00011678)->DeleteMotion(200.0f, 0.0f);
             sceVshCommonGui_4016357A(D_00011678, 200.0f, 0.0f);
@@ -1009,12 +1053,19 @@ void func_000044E4(s32 cancelled, GameDelReq *req, s32 a2, s32 err)
         }
     }
     delete req;
+#if FW_VERSION == 102
+    D_00011DC4--;
+#else
     D_00011694--;
+#endif
     vsh::BusyIcon_Dec();
+#if FW_VERSION >= 102
+    InputDevice_PspPad_Unlock();
+#endif
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000044E4);
 #endif
 
@@ -1146,9 +1197,27 @@ void func_00004C54(paf::PhWidget *label, const GameEntry *e)
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004C54);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_00004D08(paf::PhWidget *label, const GameEntry *e)
 {
+#if FW_VERSION == 102
+    if (e->yearD0 != 0) {
+        paf::DateTime dt;
+        u16 buf[0x40];
+
+        dt.year = e->yearD0;
+        dt.month = e->monthD2;
+        dt.day = e->dayD4;
+        dt.hour = e->hourD6;
+        dt.minute = e->minuteD8;
+        dt.second = e->secondDA;
+        dt.microsecond = 0;
+        dt.Format((wchar_t *) buf, 0x80, (const wchar_t *) D_00011B98);
+        GameSetLabelText(label, buf);
+    } else {
+        GameSetLabelText(label, scePaf_BB3CBD19((paf::View *) D_00011580, D_00011B84, -1));
+    }
+#else
     if (e->year != 0) {
         paf::DateTime dt;
         u16 buf[0x40];
@@ -1165,6 +1234,7 @@ void func_00004D08(paf::PhWidget *label, const GameEntry *e)
     } else {
         GameSetLabelText(label, scePaf_BB3CBD19((paf::View *) D_00011580, D_00011B84, -1));
     }
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00004D08);
@@ -1670,7 +1740,7 @@ static inline void SetBootPath(GameListEntry *e)
 /* boots the selected entry */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 102
 void func_0000577C(paf::PhWidget *w)
 {
     GameListEntry *e = (GameListEntry *) D_000115B0.Find(D_000115B0.unk0C);
@@ -1682,14 +1752,26 @@ void func_0000577C(paf::PhWidget *w)
         if (e->type == 1 || e->type == 4) {
             func_00006B84(0.0f);
             SetBootPath(e);
+#if FW_VERSION == 100
             func_00005E1C(2);
+#else
+            func_00006BA0(2);
+#endif
         } else if (e->type == 2) {
             func_00006B84(0.0f);
             SetBootPath(e);
+#if FW_VERSION == 100
             func_00005E1C(3);
+#else
+            func_00006BA0(3);
+#endif
         } else {
             vsh::OptionMenu::Show();
+#if FW_VERSION == 100
             func_00006790(w, 0x80108508, func_00005A78, 0, 0);
+#else
+            func_00006790(w, 0x80108507, func_00005A78, 0, 0);
+#endif
         }
     } else {
         vsh::OptionMenu::Show();
@@ -1698,7 +1780,7 @@ void func_0000577C(paf::PhWidget *w)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000577C);
 #endif
 

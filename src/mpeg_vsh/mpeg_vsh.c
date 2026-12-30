@@ -3344,7 +3344,39 @@ s32 sceMpeg_988E9E12(s32 count, s32 src_arg, s32 dst_arg) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceMpeg_988E9E12(s32 count, s32 src_arg, s32 dst_arg) {
+    s32 i;
+    for (i = 0; i < count; i++) {
+        u8 *s = (u8 *)(i * 4 + src_arg);
+        s32 y = s[0] - D_00008A10[9];
+        s32 u, v, r, g, b;
+        if (y < 0)
+            y = 0;
+        u = s[1] - (D_00008A10[10] << 7);
+        v = s[2] - (D_00008A10[10] << 7);
+        r = (D_00008A10[0] * y + D_00008A10[1] * u + D_00008A10[2] * v) / 128;
+        g = (D_00008A10[3] * y + D_00008A10[4] * u + D_00008A10[5] * v) / 128;
+        b = (D_00008A10[6] * y + D_00008A10[7] * u + D_00008A10[8] * v) / 128;
+        if (r < 0) r = 0;
+        if (r > 0xFF) r = 0xFF;
+        if (g < 0) g = 0;
+        if (g > 0xFF) g = 0xFF;
+        if (b < 0) b = 0;
+        if (b > 0xFF) b = 0xFF;
+        {
+            u8 *d = (u8 *)(i * 4 + dst_arg);
+            d[0] = r;
+            d[1] = g;
+            d[2] = b;
+            d[3] = s[3];
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpeg_988E9E12);
 #endif
 

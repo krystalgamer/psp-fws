@@ -1097,22 +1097,28 @@ s32 func_00009688(Obj_9688 *obj, const char *dir, const char (*names)[0x14]) {
 INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00009688);
 #endif
 
-#if FW_VERSION < 150
-SuEntry34 *func_000098BC(SuTable10 *t, s32 i) {
-    if (t->count < i) {
-        return &D_00024FF8;
-    }
-    return &t->items[i];
-}
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_000093A4);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_0000966C);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00009688);
+#endif
 
+#if FW_VERSION < 201
+SuEntry34 *func_000098BC(SuTable10 *t, s32 i) {
+    if (t->count < i) {
+        return &D_00024FF8;
+    }
+#if FW_VERSION >= 150
+    return &(*(SuEntry34 **)((u8 *)t + 0x14))[i];
+#else
+    return &t->items[i];
+#endif
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_000098BC);
 #endif
 

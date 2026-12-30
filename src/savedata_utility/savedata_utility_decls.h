@@ -3497,7 +3497,11 @@ void func_0001732C(SuStateObj *arg0, paf::PhHandler * arg1);
 void func_000173B0(paf::PhWidget * w, paf::PhEvent * e, SuStateObj *o);
 s32 func_0001740C(SfFile *f, SfEntryRef *e, void *out);
 s32 func_00017598(struct Unk_func_00000B08_0 *arg0, struct Unk_func_00000C70_1 *arg1);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+void func_000175D0(void *arg0);
+#else
 s32 func_000175D0(void *arg0);
+#endif
 s32 func_000175E0(s32, s32);
 void func_000175FC(void);
 void func_00017604(struct Unk_func_00017604_0 *arg0, s8 arg1);

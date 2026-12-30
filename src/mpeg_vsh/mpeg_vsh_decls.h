@@ -149,7 +149,7 @@ extern MvRingBuf *D_00007E40;
 extern u8 D_00007E80[0x6C];
 extern s32 D_00007F04;
 extern s32 D_00007F08;
-extern M2C_UNK D_00008A10;
+extern s32 D_00008A10[];
 extern MvRingBuf *D_00009B80;
 extern M2C_UNK D_00009B98;
 extern s32 D_00009C2C;

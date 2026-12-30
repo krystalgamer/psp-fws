@@ -115,7 +115,18 @@ typedef struct GameEntry {
 #else
     u8 unk84[0xA8 - 0x84];
     u64 size;           /* +0xA8 (>= 1.02) */
+#if FW_VERSION == 102
+    u8 unkB0[0xD0 - 0xB0];
+    u16 yearD0;         /* +0xD0 (1.02 modification time) */
+    u16 monthD2;
+    u16 dayD4;
+    u16 hourD6;
+    u16 minuteD8;
+    u16 secondDA;
+    u8 unkDC[0xF8 - 0xDC];
+#else
     u8 unkB0[0xF8 - 0xB0];
+#endif
 #endif
     u8 title[0x80];     /* +0xA0 (1.00), +0xF8 (>= 1.02): UTF-8 */
 } GameEntry;
@@ -874,7 +885,10 @@ typedef struct GameLoadJob {
     s32 unk14;
     u8 icon[0x48 - 0x18];   /* +0x18 */
     GameItemDetail detail;  /* +0x48 */
-    u8 unkA0[4];            /* +0xA0 */
+#if FW_VERSION >= 102
+    u8 padA0[0xF8 - 0xA0];
+#endif
+    u8 unkA0[4];            /* +0xA0 (1.00), +0xF8 (>= 1.02) */
 } GameLoadJob;
 
 typedef float f32;

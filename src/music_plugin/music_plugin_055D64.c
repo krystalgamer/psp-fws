@@ -77,11 +77,17 @@ INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005620C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005629C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_000562D0);
+u32 func_000562D0(MusicIoBuf8000 *arg0) {
+    return (u32) ~(*(s32 *)((u8 *)arg0 + 0x20018)) >> 0x1F;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_000562E8);
+s32 func_000562E8(MusicIoBuf8000 *arg0) {
+    return *(s32 *)((u8 *)arg0 + 0x2001C);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_000562F8);
+s32 func_000562F8(MusicIoBuf8000 *arg0) {
+    return *(s32 *)((u8 *)arg0 + 0x20004);
+}
 
 s32 func_00056308(s32 arg0) {
     return arg0 + 0x2000C;

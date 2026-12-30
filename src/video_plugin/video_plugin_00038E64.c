@@ -1069,7 +1069,18 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A518);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A6B4);
 
+#if FW_VERSION == 103
+s32 func_0003A8C4(s32 arg0) {
+    s32 temp_s0;
+
+    temp_s0 = arg0 + 0xA0;
+    func_0002C600((VideoStateObj *)(temp_s0));
+    func_0002C61C((VideoStateObj *)(temp_s0));
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A8C4);
+#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A8F8);
 #endif
@@ -3554,7 +3565,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E018);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00041348);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E414);
+void func_0003E414(s32 arg0) {
+    func_00039AE4((char *)(arg0 - 0x90));
+}
 #endif
 
 #if FW_VERSION < 201

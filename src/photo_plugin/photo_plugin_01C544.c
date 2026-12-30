@@ -746,7 +746,20 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001DC34);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F6A8);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001DDE8);
+s32 func_0001DDE8(PhOrientItem2 *o) {
+    Class_000250D0 *l = *(Class_000250D0 **) (*(u8 **) ((u8 *) o + 0x50) + 0x14);
+
+    if (l == NULL) {
+        return -1;
+    }
+    if (__builtin_expect(l->map0 == NULL && l->map1 == 0, 0)) {
+        func_0001FD28(l);
+        if (l->map0 != NULL || l->map1 != 0) {
+            return 1;
+        }
+    }
+    return -1;
+}
 
 void func_0001FCE0(void) {
 

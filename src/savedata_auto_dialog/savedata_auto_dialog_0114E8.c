@@ -656,14 +656,19 @@ struct SdDSF_8DEC {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_00008DEC(SdDSF_8DEC *pDSF, const char *pDirPath) {
     char path[0x100];
     SceIoStat st;
     s32 fd = -1;
     s32 ret;
+#if FW_VERSION >= 150
+    if (!pDSF) sce_paf_private___assert(D_0001ADEC, 0x428, "readSystemFile", "pDSF != NULL");
+    if (!pDirPath) sce_paf_private___assert(D_0001ADEC, 0x429, "readSystemFile", "pDirPath != NULL");
+#else
     if (!pDSF) sce_paf_private___assert(D_0001ADEC, 0x3FE, "readSystemFile", "pDSF != NULL");
     if (!pDirPath) sce_paf_private___assert(D_0001ADEC, 0x3FF, "readSystemFile", "pDirPath != NULL");
+#endif
     if (pDSF == 0) {
         return 0x8008400D;
     }
@@ -717,7 +722,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00008DEC);
 #endif
 

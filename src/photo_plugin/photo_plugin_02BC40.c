@@ -806,9 +806,13 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00018B64);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AC08);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0001ACB0(PhotoObj *obj) {
+#if FW_VERSION == 103
     s32 n = obj->unk3C;
+#else
+    s32 n = obj->unk38;
+#endif
 
     if (n != 0) {
         s32 c = ((PhotoObj *)n)->unk08;
@@ -818,17 +822,22 @@ void func_0001ACB0(PhotoObj *obj) {
             operator delete((void *) c);
         }
         operator delete((void *) n);
+#if FW_VERSION == 103
         obj->unk3C = 0;
+#else
+        obj->unk38 = 0;
+#endif
     }
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001ACB0);
-#endif
-
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AD18);
+void func_0001AD18(PhotoVtVer150M20 ***arg0) {
+    PhotoVt **temp_a0;
+
+    temp_a0 = (PhotoVt **)*arg0;
+    ((M2C_UNK (*)(PhotoVt **))(*temp_a0)->fn28)(temp_a0);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -942,13 +951,8 @@ VStrN Class_00024FA8::PathTailOf(const Str_0000389C *path) {
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B280);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00005100);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AAB8);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150
 void func_00005100(PhotoObj *obj) {
     s32 temp_v0;
 
@@ -960,13 +964,36 @@ void func_00005100(PhotoObj *obj) {
         obj->unk2C = 0;
     }
 }
+#else
+void func_00005100(struct Unk_func_00003DCC_0 *arg0) {
+    s32 temp_v0;
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B3FC);
+    func_0001B4C4((s32) arg0);
+    func_0001B718((s32) arg0);
+    temp_v0 = ((PhotoObj *) arg0)->unk38;
+    if (temp_v0 != 0) {
+        Job_Cancel2(0, temp_v0);
+        ((PhotoObj *) arg0)->unk38 = 0;
+    }
+}
+#endif
 #endif
 
 #if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AAB8);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B3FC);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0001B4C4(PhotoObj *obj_2) {
+#if FW_VERSION == 103
     s32 n = obj_2->unk30;
+#else
+    s32 n = obj_2->unk24;
+#endif
 
     if (n != 0) {
         s32 c = ((PhotoObj *)n)->unk08;
@@ -976,13 +1003,13 @@ void func_0001B4C4(PhotoObj *obj_2) {
             operator delete((void *) c);
         }
         operator delete((void *) n);
+#if FW_VERSION == 103
         obj_2->unk30 = 0;
+#else
+        obj_2->unk24 = 0;
+#endif
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B4C4);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -1001,9 +1028,13 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AD34);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B678);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0001B718(PhotoObj *obj_2) {
+#if FW_VERSION == 103
     s32 n = obj_2->unk34;
+#else
+    s32 n = obj_2->unk28;
+#endif
 
     if (n != 0) {
         s32 c = ((PhotoObj *)n)->unk08;
@@ -1013,13 +1044,13 @@ void func_0001B718(PhotoObj *obj_2) {
             operator delete((void *) c);
         }
         operator delete((void *) n);
+#if FW_VERSION == 103
         obj_2->unk34 = 0;
+#else
+        obj_2->unk28 = 0;
+#endif
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B718);
 #endif
 
 #if FW_VERSION == 103

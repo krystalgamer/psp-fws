@@ -1595,7 +1595,19 @@ Class_00044D80::~Class_00044D80() {
     D_00046370 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00034610);
+s32 func_00034610(s32 arg0) {
+    s32 temp_v0;
+    s32 var_v0;
+
+    var_v0 = (s32) D_00046374;
+    if (var_v0 == 0) {
+        temp_v0 = ((s32) operator new((unsigned int) (0x24)));
+        func_000346C4(temp_v0, arg0);
+        D_00046374 = (PageCtl *) temp_v0;
+        var_v0 = temp_v0;
+    }
+    return var_v0;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00036B98);
 

@@ -2615,7 +2615,11 @@ s32 func_000002B4(void);
 void func_000002DC(void);
 void func_00000310(void);
 void func_00000374(void);
+#if FW_VERSION == 100
 void func_00000458(s32 arg0);
+#else
+void func_00000458(s32 arg0, s32 arg1);
+#endif
 void func_00000464(void);
 void func_00000550(void);
 void func_000005BC(Arr_00004098 *calls);

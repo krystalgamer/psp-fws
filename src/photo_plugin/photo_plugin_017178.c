@@ -2743,9 +2743,13 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001BFDC);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001C394);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_0001C4F4(s32 item) {
+#if FW_VERSION < 150
     PhItemList *l = (PhItemList *)(void *)((PhotoObj *)item)->unk10;
+#else
+    PhItemList *l = (PhItemList *)(void *)((PhotoObj *)item)->unk0C;
+#endif
     u32 i;
 
     if (l != NULL) {
@@ -6311,12 +6315,16 @@ void func_00010BC8(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_00010C00(s32 item) {
     PhItemList *l;
     u32 i;
 
+#if FW_VERSION < 150
     if (item == 0 || (l = (PhItemList *)(void *)((PhotoObj *)item)->unk10) == NULL) {
+#else
+    if (item == 0 || (l = (PhItemList *)(void *)((PhotoObj *)item)->unk0C) == NULL) {
+#endif
         return -1;
     }
     for (i = 0; i < l->Count(); i++) {
@@ -6326,10 +6334,6 @@ s32 func_00010C00(s32 item) {
     }
     return -1;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010C00);
 #endif
 
 #if FW_VERSION == 103

@@ -100,7 +100,21 @@ s32 func_0004EE18(MusicMainObj *arg0) {
     return var_a0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004EC64", func_0004EE64);
+extern "C" s32 func_0004EE64(MusicMainObj *arg0) {
+    s32 t = func_000302B0(arg0->unk34);
+    if (t == 0) {
+        goto ok;
+    }
+    if (t == 0x0A1FAFFD) {
+        return 4;
+    }
+    if (t != 0x0A1FAFFF) {
+        return -1;
+    }
+ok:
+    D_00067664 = (s32) arg0;
+    return 0;
+}
 
 s32 func_0004EEC0(MusicMainObj *arg0) {
     s32 temp_v0;
@@ -143,7 +157,21 @@ s32 func_0004EF10(Class_000609C0_2 *obj) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0004EC64", func_0004EE64);
+extern "C" s32 func_0004EE64(MusicMainObj *arg0) {
+    s32 t = func_000302B0(arg0->unk34);
+    if (t == 0) {
+        goto ok;
+    }
+    if (t == 0x0A1FAFFD) {
+        return 4;
+    }
+    if (t != 0x0A1FAFFF) {
+        return -1;
+    }
+ok:
+    D_00067CE4 = (s32) arg0;
+    return 0;
+}
 
 s32 func_0004EEC0(MusicMainObj *arg0) {
     s32 t = func_00030354(arg0->unk34);

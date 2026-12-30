@@ -497,7 +497,16 @@ void func_0002415C(s32 a, s32 b, s32 c, s32 *d) {
     func_000242AC(a, d[0], d[1], d[2]);
 }
 
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000238A4", func_00024184);
+#else
+s32 func_00024184(MsvQueOwner_18700 *a0) {
+    a0->mutex.Lock();
+    *((u8 *)a0 + 0x50) = 1;
+    a0->mutex.Unlock();
+    return 0;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000238A4", func_000241CC);
 #endif

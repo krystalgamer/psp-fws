@@ -107,7 +107,11 @@ s32 func_000136B0(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern "C" void func_00022260(s32, s32, M2C_UNK);
+extern "C" void func_000225C8(PhArrOwner *);
+#endif
 void func_00020EB8(s32 arg0, void *arg1) {
     M2C_UNK var_s4;
     s32 temp_s0;
@@ -116,12 +120,20 @@ void func_00020EB8(s32 arg0, void *arg1) {
 
     var_s4 = 0;
     if (arg1 == NULL) {
+#if FW_VERSION < 150
         if (((s32 (*)())((PhotoVt *)(*(void **)(arg0)))->fn10)() == 2) {
+#else
+        if (((s32 (*)())((PhotoVt *)(*(void **)(arg0)))->fn0C)() == 2) {
+#endif
             var_s4 = 1;
         }
     }
     temp_v0 = ((s32) operator new((unsigned int) (0x24)));
+#if FW_VERSION < 150
     func_00013074(temp_v0, arg0, var_s4);
+#else
+    func_00022260(temp_v0, arg0, var_s4);
+#endif
     D_00031DE0 = temp_v0;
     var_v0 = func_00022604(temp_v0, arg1);
     if (var_v0 == 0) {
@@ -129,16 +141,16 @@ void func_00020EB8(s32 arg0, void *arg1) {
         if (temp_s0 == 0) {
             D_00031DE0 = 0;
         } else {
+#if FW_VERSION < 150
             func_00013350(temp_s0);
+#else
+            func_000225C8((PhArrOwner *) temp_s0);
+#endif
             ::operator delete((void *)temp_s0);
             D_00031DE0 = 0;
         }
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00020EB8);
 #endif
 
 #if FW_VERSION == 100

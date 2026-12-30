@@ -975,7 +975,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_015374", D_00022B00);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_015374", D_00022B0C);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 201
 void func_00018C8C(s32 *o, s32 arg1) {
 
     o[1] = arg1;
@@ -987,14 +987,14 @@ void func_00018C8C(s32 *o, s32 arg1) {
     if (o[3] != 0) {
         o[5] = (s32) ((paf::View *) o[3])->GetInterface(1);
     }
+#if FW_VERSION >= 103
+    o[6] = (s32) *(void **) (o[1] + 0x54);
+#else
     o[6] = (s32) *(void **) (o[1] + 0x50);
+#endif
     o[7] = 0;
     func_00013680((SuArrM *)((s32) (o + 8)));
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00018C8C);
 #endif
 
 #if FW_VERSION < 201

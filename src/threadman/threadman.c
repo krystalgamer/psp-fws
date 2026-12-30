@@ -6809,7 +6809,7 @@ INCLUDE_RODATA("nonmatchings/threadman", D_00014E78);
 INCLUDE_RODATA("nonmatchings/threadman", D_00014E80);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 150
 SceUID sceKernelCreateVpl(const char *name, s32 part, u32 attr, SceSize size, void *opt) {
     SceSysmemPartitionInfo pinfo;
     SceSysmemUidCB *uid;
@@ -6866,7 +6866,11 @@ SceUID sceKernelCreateVpl(const char *name, s32 part, u32 attr, SceSize size, vo
     vpl = UID_CB_TO_DATA(uid, g_threadmanInfo.uidVplType, SceVpl);
     wq = UID_CB_TO_DATA(uid, g_threadmanInfo.uidWaitQType, SceWaitQ);
     vplId = uid->uid;
+#if FW_VERSION < 150
     heapId = sceKernelCreateHeap(part, size, (attr >> 13) & 2, name);
+#else
+    heapId = sceKernelCreateHeap(part, size, __builtin_allegrex_ext(attr, 14, 1) << 1, name);
+#endif
     vpl->heapId = heapId;
     if (heapId <= 0) {
         s32 ok = sceKernelDeleteUID(vplId) == 0;
@@ -6887,7 +6891,7 @@ SceUID sceKernelCreateVpl(const char *name, s32 part, u32 attr, SceSize size, vo
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", sceKernelCreateVpl);
 #endif
 

@@ -706,7 +706,14 @@ void *Track3ABD8::Method_3ABD8(s32 type) {
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003DB18);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003AB78);
+extern "C" void *func_0003AB78(u8 *arg0, s32 arg1) {
+    void *r = 0;
+    if (arg1 != 1) return r;
+    r = operator new(24);
+    s32 v = *(s32 *)(arg0 + 0x60);
+    func_00031E7C(r, (s64)v);
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003ABD8);
 
@@ -716,7 +723,14 @@ INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003DCEC);
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003D73C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003AB78);
+extern "C" void *func_0003AB78(u8 *arg0, s32 arg1) {
+    void *r = 0;
+    if (arg1 != 1) return r;
+    r = operator new(24);
+    s32 v = *(s32 *)(arg0 + 0x60);
+    func_00031E7C(r, (s64)v);
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003ABD8);
 

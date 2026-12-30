@@ -258,7 +258,28 @@ s32 func_00030CE8(s32 arg0) {
     return func_00030F3C((*(void **)(arg0)));
 }
 
+#if FW_VERSION < 201
+extern "C" s32 func_00030D04(s32 **arg0) {
+    s32 *p = (s32 *)sce_paf_private_malloc(0x10);
+    if (p == NULL) {
+        return 2;
+    }
+    s32 *q = (s32 *)sce_paf_private_malloc(0x50);
+    p[1] = (s32)q;
+    if (q == NULL) {
+        sce_paf_private_free(p);
+        return 2;
+    }
+    func_00026C18((u32)q);
+    p[0] = 0;
+    p[2] = 0;
+    *(u8 *)(p + 3) = 0;
+    *arg0 = p;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030D04);
+#endif
 
 s32 func_00030D84(s32 arg0) {
     sce_paf_private_free((void *)((VideoStateObj *)arg0)->unk04);
