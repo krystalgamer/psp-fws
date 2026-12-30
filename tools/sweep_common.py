@@ -281,9 +281,6 @@ def git_commit_module(mod, summary):
 def list_incomplete_modules(main_fallback=True):
     """Return list of (remaining_func_vers, mod, {ver: rem}) sorted descending by remaining."""
     import progress as PR
-    base_root = ROOT
-    if main_fallback and not (ROOT / "tmp/asm/150").exists() and (MAIN_REPO / "tmp/asm/150").exists():
-        base_root = MAIN_REPO
     mods = sorted({
         Path(p).stem
         for v in PRE200_TARGETS
@@ -296,7 +293,9 @@ def list_incomplete_modules(main_fallback=True):
         for v in PRE200_TARGETS:
             if not (ROOT / f"config/{v}/{m}.yaml").exists():
                 continue
-            asm_dir = base_root / f"tmp/asm/{v}/{m}/nonmatchings"
+            asm_dir = ROOT / f"tmp/asm/{v}/{m}/nonmatchings"
+            if not asm_dir.exists() and main_fallback:
+                asm_dir = MAIN_REPO / f"tmp/asm/{v}/{m}/nonmatchings"
             if not asm_dir.exists():
                 continue
             hw = PR.handwritten(v, m)

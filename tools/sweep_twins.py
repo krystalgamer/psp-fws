@@ -84,51 +84,63 @@ def elf_funcs_from(elf_path):
     return out
 
 
-def clean_100_c_funcs(mod):
-    """Return {func_name: is_cpp_tu} for FW 1.00 C functions in mod with clean bodies (rule 8u)."""
+def module_has_forbidden_asm(mod):
+    """Return set of func names in mod whose C body contains ASM-EXCEPTION / __asm__ / M2C_FIELD."""
     sd = ROOT / "src" / mod
+    bad = set()
     if not sd.exists():
-        return {}
+        return bad
     all_v = sorted({
         int(re.match(r"^\d+", p.parent.name).group(0))
         for p in (ROOT / "config").glob(f"*/{mod}.yaml")
         if re.match(r"^\d+", p.parent.name)
     })
-    if 100 not in all_v:
-        return {}
-    clean = {}
     for cp in sorted(sd.glob("*.c")):
         txt = cp.read_text()
-        is_cpp = "/* lang: c++ */" in txt
+        if not FORBIDDEN_BODY_RE.search(txt):
+            continue
         for e in FM.parse(txt, all_v):
-            if e.kind == "cfunc" and e.name and 100 in e.vers:
-                if FORBIDDEN_BODY_RE.search(e.text):
-                    continue
-                clean[e.name] = is_cpp
-    return clean
+            if e.kind == "cfunc" and e.name and FORBIDDEN_BODY_RE.search(e.text):
+                bad.add(e.name)
+    return bad
 
 
-def build_donor_index(donor_mods, min_bytes):
-    """Return {masked_tuple: [(mod, func_name, is_cpp), ...]} across FW 1.00 donor modules."""
+def module_is_cpp(mod):
+    sd = ROOT / "src" / mod
+    return sd.exists() and any("/* lang: c++ */" in cp.read_text() for cp in sd.glob("*.c"))
+
+
+def build_donor_index(donor_mods, min_bytes, donor_vers=("100", "150", "152", "103", "102", "151")):
+    """Return {masked_tuple: [(ver, mod, func_name, is_cpp), ...]} across pre-2.00 donor C functions."""
     idx = defaultdict(list)
+    bad_cache = {}
+    cpp_cache = {}
     for mod in donor_mods:
-        elf = ROOT / "tmp/build/100" / f"{mod}.elf"
-        if not elf.exists():
-            elf = SC.MAIN_REPO / "tmp/build/100" / f"{mod}.elf"
-        if not elf.exists():
-            continue
-        clean = clean_100_c_funcs(mod)
-        if not clean:
-            continue
-        try:
-            funcs = elf_funcs_from(elf)
-        except Exception:
-            continue
-        for name, (_, b) in funcs.items():
-            if len(b) < min_bytes or name not in clean:
+        bad_cache[mod] = module_has_forbidden_asm(mod)
+        cpp_cache[mod] = module_is_cpp(mod)
+    for ver in donor_vers:
+        for mod in donor_mods:
+            if not (ROOT / f"config/{ver}/{mod}.yaml").exists():
                 continue
-            key = XP.masked(b)
-            idx[key].append((mod, name, clean[name]))
+            elf = ROOT / f"tmp/build/{ver}/{mod}.elf"
+            asm_dir = ROOT / f"tmp/asm/{ver}/{mod}/nonmatchings"
+            if not elf.exists():
+                elf = SC.MAIN_REPO / f"tmp/build/{ver}/{mod}.elf"
+                asm_dir = SC.MAIN_REPO / f"tmp/asm/{ver}/{mod}/nonmatchings"
+            if not elf.exists():
+                continue
+            asms = {q.stem for q in asm_dir.glob("*/*.s")} if asm_dir.exists() else set()
+            bad = bad_cache[mod]
+            is_cpp = cpp_cache[mod]
+            try:
+                funcs = elf_funcs_from(elf)
+            except Exception:
+                continue
+            for name, (_, b) in funcs.items():
+                if len(b) < min_bytes or name in asms or name in bad:
+                    continue
+                key = XP.masked(b)
+                idx[key].append((ver, mod, name, is_cpp))
     return idx
 
 
@@ -155,25 +167,26 @@ def target_asm_funcs(mod, ver, min_bytes):
     return out
 
 
-def pick_best_donor(dst_mod, dst_is_cpp, donors):
-    """Pick the best (src_mod, src_func) from donors != dst_mod."""
-    cands = [d for d in donors if d[0] != dst_mod]
+def pick_best_donor(dst_mod, dst_ver, dst_is_cpp, donors):
+    """Pick the best (src_ver, src_mod, src_func) from donors != dst_mod."""
+    cands = [d for d in donors if d[1] != dst_mod]
     if not cands:
         return None
-    # Prefer: (1) matching language (plain C -> plain C, or C -> C++), (2) same twin family, (3) non-auto name
+    # Prefer: (1) matching language, (2) same version, (3) same twin family, (4) non-auto name
     def score(d):
-        smod, sname, scpp = d
-        lang_ok = (scpp == dst_is_cpp) or (not scpp)  # avoid C++ donor into plain C target
+        sver, smod, sname, scpp = d
+        lang_ok = (scpp == dst_is_cpp) or (not scpp)
         return (
             1 if lang_ok else 0,
+            1 if sver == dst_ver else 0,
             1 if same_family(smod, dst_mod) else 0,
             1 if not sname.startswith("func_") else 0,
         )
     cands.sort(key=score, reverse=True)
     best = cands[0]
-    if best[2] and not dst_is_cpp:
+    if best[3] and not dst_is_cpp:
         return None
-    return best[0], best[1]
+    return best[0], best[1], best[2]
 
 
 def sweep_module(dst_mod, donor_idx, min_bytes=16, batch_size=12, dry_run=False, no_commit=False):
@@ -195,32 +208,32 @@ def sweep_module(dst_mod, donor_idx, min_bytes=16, batch_size=12, dry_run=False,
             donors = donor_idx.get(key)
             if not donors:
                 continue
-            picked = pick_best_donor(dst_mod, dst_is_cpp, donors)
+            picked = pick_best_donor(dst_mod, ver, dst_is_cpp, donors)
             if picked:
-                smod, sfn = picked
-                by_donor[smod].append(f"{sfn}={dst_fn}")
+                sver, smod, sfn = picked
+                by_donor[(smod, sver)].append(f"{sfn}={dst_fn}")
         if not by_donor:
             continue
-        for smod, pairs in sorted(by_donor.items(), key=lambda kv: -len(kv[1])):
+        for (smod, sver), pairs in sorted(by_donor.items(), key=lambda kv: -len(kv[1])):
             total_pairs += len(pairs)
             if dry_run:
-                print(f"  [dry-run] {smod}:100 -> {dst_mod}:{ver}: {len(pairs)} twins ({', '.join(pairs[:5])})")
+                print(f"  [dry-run] {smod}:{sver} -> {dst_mod}:{ver}: {len(pairs)} twins ({', '.join(pairs[:5])})")
                 continue
-            # Ensure donor 100 ELF exists in worktree for xport.py
-            if not (ROOT / "tmp/build/100" / f"{smod}.elf").exists():
-                ok_d, _ = SC.run_regress(smod, vers=["100"])
+            # Ensure donor ELF exists in worktree for xport.py
+            if not (ROOT / f"tmp/build/{sver}" / f"{smod}.elf").exists():
+                ok_d, _ = SC.run_regress(smod, vers=[sver])
                 if not ok_d:
                     continue
             for i in range(0, len(pairs), batch_size):
                 part = pairs[i:i + batch_size]
                 r = subprocess.run(
                     ["nice", "-n", "19", sys.executable, str(ROOT / "tools/xport.py"),
-                     smod, "100", dst_mod, ver, *part, "--apply"],
+                     smod, sver, dst_mod, ver, *part, "--apply"],
                     cwd=ROOT, env=SC.nice_env(2, 2), capture_output=True, text=True,
                 )
                 matched = len(re.findall(r"RESULT: MATCH", r.stdout))
                 if matched:
-                    print(f"  {smod}:100 -> {dst_mod}:{ver}: {matched}/{len(part)} matched", flush=True)
+                    print(f"  {smod}:{sver} -> {dst_mod}:{ver}: {matched}/{len(part)} matched", flush=True)
 
     if dry_run:
         return {"status": "dry-run", "candidates": total_pairs, "gain": 0}
