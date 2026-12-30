@@ -7236,14 +7236,104 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D0EF0);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D0FC4);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Obj_7BA24;
+extern "C" void func_0007BA70(Obj_7BA24 *, s32);
+struct PafDequeOwner_150 {
+    u8 pad0[0x190];
+    s32 sema;
+};
+struct PafDequeElem_D1098 {
+    u8 pad[0x50];
+    PafDequeElem_D1098(PafDequeOwner_150 *owner) { ((void (*)(void *, s32)) func_0007BA70)(this, (s32)owner); }
+    ~PafDequeElem_D1098() { ((void (*)(void *)) func_000D3388)(this); }
+} __attribute__((aligned(16)));
+extern "C" void func_000D1098(void *d, s32 newCount_s, void *owner) {
+    PafSemaLock lock(&((PafDequeOwner_150 *)owner)->sema);
+    u32 newCount = (u32) newCount_s;
+    if (newCount > ((PafDeque_150 *)d)->numBlocks * 8) {
+        u32 newBlocks = (newCount + 7) >> 3;
+        PafDequeElem_D1098 **nb = new PafDequeElem_D1098 *[newBlocks];
+        if (((PafDeque_150 *)d)->numBlocks != 0) {
+            sce_paf_private_memcpy(nb, ((PafDeque_150 *)d)->blocks, ((PafDeque_150 *)d)->numBlocks * 4);
+        }
+        for (u32 i = ((PafDeque_150 *)d)->numBlocks; i < newBlocks; i++) {
+            nb[i] = new PafDequeElem_D1098[8]((PafDequeOwner_150 *)owner);
+        }
+        PafDequeElem_150 **old = ((PafDeque_150 *)d)->blocks;
+        ((PafDeque_150 *)d)->blocks = (PafDequeElem_150 **) nb;
+        delete[] old;
+        ((PafDeque_150 *)d)->numBlocks = newBlocks;
+    }
+    for (u32 i = newCount; i < ((PafDeque_150 *)d)->count; i++) {
+        PafDequeElem_D1098 *e = &((PafDequeElem_D1098 **) ((PafDeque_150 *)d)->blocks)[i >> 3][i & 7];
+        func_0007D018((Obj_7CF9C_150 *)e, 0);
+        func_000D49D0((Unk_func_000D3D14_0 *) e, 0);
+    }
+    ((PafDeque_150 *)d)->count = newCount;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D1098);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00079878);
-#endif
-
-#if FW_VERSION >= 150
+struct Rect_79878 {
+    float l, t, r, b;
+    Rect_79878() {}
+    Rect_79878(float a, float b_, float c, float d) : l(a), t(b_), r(c), b(d) {}
+};
+struct Vec4_79878 {
+    float x, y, z, w;
+    Vec4_79878() {}
+    Vec4_79878(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+};
+struct FontBase_79878 {
+    u8 pad[0x28];
+    FontBase_79878() { ((void (*)(void *)) func_000C5950)(this); }
+};
+struct PhSTextStyle_Ctor150 : FontBase_79878 {
+    Rect_79878 margin;
+    float lineSpace;
+    bool b3C;
+    bool b3D;
+    bool b3E;
+    u8 pad3F;
+    s32 i40;
+    u8 pad44[0xC];
+    Vec4_79878 col50;
+    Vec4_79878 col60;
+    bool b70;
+    u8 pad71[0xF];
+    Vec4_79878 col80;
+    Vec4_79878 col90;
+    bool bA0;
+    u8 padA1[0xF];
+    Vec4_79878 shadowOff;
+    Vec4_79878 shadowCol;
+    s32 iD0;
+    PhSTextStyle_Ctor150(float size);
+};
+PhSTextStyle_Ctor150::PhSTextStyle_Ctor150(float size)
+    : margin(0.0f, 0.0f, 0.0f, 0.0f),
+      lineSpace(0.0f),
+      b3C(false), b3D(false), b3E(true),
+      i40(0),
+      col50(1.0f, 1.0f, 1.0f, 1.0f),
+      col60(1.0f, 1.0f, 1.0f, 1.0f),
+      b70(false),
+      col80(0.0f, 0.5f, 0.7f, 1.0f),
+      col90(1.0f, 1.0f, 1.0f, 1.0f),
+      bA0(true),
+      shadowOff(2.0f, -2.5f, 0.0f, 1.0f),
+      shadowCol(0.45f, 0.45f, 0.45f, 1.0f),
+      iD0(0)
+{
+    func_000C5E5C(this, size);
+}
+/* vtable header (offset, typeinfo) preceding D_001997D8 */
+extern const u32 k_vthdr_D1390[2] = { 0, 0 };
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D1390);
 #endif
 
