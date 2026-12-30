@@ -978,7 +978,7 @@ void regHiveAddRef(SceRegHive *h) {
     h->openCount++;
 }
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 regLoadHive(SceRegParam *param, const char *ireg, const char *dreg, SceRegHive **hiveOut) {
     u32 size;
     s32 iregFd;
@@ -1028,9 +1028,17 @@ s32 regLoadHive(SceRegParam *param, const char *ireg, const char *dreg, SceRegHi
     return 0;
 fail:
     if (iregFd != 0)
+#if FW_VERSION == 103
+        regCloseFile(iregFd);
+#else
         func_00006EF0(iregFd);
+#endif
     if (dregFd != 0)
+#if FW_VERSION == 103
+        regCloseFile(dregFd);
+#else
         func_00006EF0(dregFd);
+#endif
     if (hiveOut != NULL)
         regFree(hiveOut);
     if (buf != NULL)
@@ -1040,9 +1048,6 @@ fail:
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/registry", regLoadHive);
-#endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/registry", func_00000DA8);
