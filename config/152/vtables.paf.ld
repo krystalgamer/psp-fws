@@ -1222,3 +1222,5 @@ func_000DDA68 = _ZN13Obj_841B0_15017HandleFocusSwitchEPN3paf7PhEventE;
 func_00086FB8 = _ZN9Obj_86FB89UpdatePosEv;
 func_00085868 = _ZN11Clock_8593C8SetFieldEji;
 func_000859C0 = _ZN11Clock_8593C13ClampDateTimeEv;
+func_000DB628 = _ZN9Cam_DB62810UpdateProjEv;
+func_000DDEDC = _ZN11Clock_DDEDC9MoveFocusEi;
