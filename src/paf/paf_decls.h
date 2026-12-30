@@ -10722,9 +10722,15 @@ s32 func_000CEC8C(s32);
 #endif
 s32 func_000CE4C4(s32, s32, s32, s32);
 s16 func_000CE918(u8 *arg0);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_000CE940(u8 *arg0, const u8 *arg1);
+s16 func_000CE95C(u8 *dst, const u8 *src, u8 delim);
+void func_000CEA28(u8 *dst, s16 n);
+#else
 void func_000CE940(s32 arg0, s32 arg1);
 s32 func_000CE95C(s32, s32, s32);
 s32 func_000CEA28(s32, s32);
+#endif
 #else
 #if !defined(PAF_000CE480_OWN)
 M2C_UNK func_000CE480(s32);
@@ -10740,9 +10746,15 @@ s32 func_000CEC8C(s32);
 #endif
 s32 func_000CE4C4(s32, s32, s32, s32);
 s16 func_000CE918(u8 *arg0);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_000CE940(u8 *arg0, const u8 *arg1);
+s16 func_000CE95C(u8 *dst, const u8 *src, u8 delim);
+void func_000CEA28(u8 *dst, s16 n);
+#else
 void func_000CE940(s32 arg0, s32 arg1);
 s32 func_000CE95C(s32, s32, s32);
 s32 func_000CEA28(s32, s32);
+#endif
 #endif
 s32 func_000CECE4(s32, ...);
 s32 func_000CECF8(s32, s32, s32, s32, s32);
@@ -11056,7 +11068,11 @@ void func_000E0308(void *, int);
 void func_000E0650(void *, int);
 void func_000E0D78(void);
 void func_000E0EEC(void);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_000E0F68(void);
+#else
 s32 func_000E0F68(void);
+#endif
 #if FW_VERSION == 100
 #if FW_VERSION != 100
 s32 func_000E126C(s32);
