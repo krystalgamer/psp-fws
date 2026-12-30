@@ -554,7 +554,11 @@ s32 func_00021D98(MsvWorkerA *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021DA8);
+s32 func_00021DA8(volatile s32 *a) {
+    a[0x74 / 4] = a[0x7C / 4];
+    a[0x78 / 4] = a[0x7C / 4];
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021DC0);
 
@@ -652,7 +656,11 @@ s32 func_00021D98(MsvWorkerA *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021DA8);
+s32 func_00021DA8(volatile s32 *a) {
+    a[0x74 / 4] = a[0x7C / 4];
+    a[0x78 / 4] = a[0x7C / 4];
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021DC0);
 
@@ -686,7 +694,11 @@ s32 MsvQueOwner_18700::Post_00021F38() {
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021F70);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_0002214C);
+void func_0002214C(s32 arg0, s32 arg1) {
+    s32 a = arg0 + 0x3C;
+    *(s32 *)(arg0 + 0x44) = arg1;
+    func_0001D340(a, arg1 + 0x13C, 0);
+}
 
 void func_00022174(s32 arg0) {
     func_00022190(arg0);

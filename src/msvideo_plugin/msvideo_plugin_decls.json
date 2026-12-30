@@ -1833,7 +1833,7 @@
     "func_0003A288": "s32 func_0003A288(s32, s32, s32);",
     "func_0003A3E4": "s32 func_0003A3E4(void **arg0);",
     "func_0003A404": "s32 func_0003A404(s32);",
-    "func_0003A460": "void func_0003A460(void);",
+    "func_0003A460": "#if FW_VERSION == 100\ns32 func_0003A460(void);\n#elif FW_VERSION < 201\ns32 func_0003A460(s32 a0, s32 a1);\n#else\nvoid func_0003A460(void);\n#endif",
     "func_0003A47C": "s32 func_0003A47C(s32, s32, s32, s32, s32, s32);",
     "func_0003A540": "s32 func_0003A540(s32, s32, s32, s32);",
     "func_0003A5D8": "s32 func_0003A5D8(s32, s32, s32, s32);",

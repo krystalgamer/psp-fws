@@ -8780,8 +8780,10 @@ s32 func_0003A404(void *, s32, s32 *);
 #else
 s32 func_0003A404(s32);
 #endif
-#if FW_VERSION < 201
+#if FW_VERSION == 100
 s32 func_0003A460(void);
+#elif FW_VERSION < 201
+s32 func_0003A460(s32 a0, s32 a1);
 #else
 void func_0003A460(void);
 #endif
