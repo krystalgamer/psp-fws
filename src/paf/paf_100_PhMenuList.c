@@ -118,7 +118,6 @@ PhMenuList_Ctor::PhMenuList_Ctor(paf::PhWidget *parent, paf::PhAppear *appear)
     f6FC->SetAlpha(f208);
 }
 
-
 #if FW_VERSION < 250 || FW_VERSION == 282
 Class_0019AA20::~Class_0019AA20() {
 }
@@ -269,6 +268,7 @@ INCLUDE_ASM("nonmatchings/paf_100_PhMenuList", _ZN3paf10PhMenuList10UpdateItemEi
 
 #if FW_VERSION == 100
 extern "C" void func_0008F7A4(void *, s32);
+
 s32 paf::PhMenuList::HandleKeyEvent(paf::PhEvent *ev) {
     paf::PhHandler::HandleKeycodeEvent(ev);
     if ((u16) ev->type == 0x11) {
@@ -321,9 +321,11 @@ s32 paf::PhMenuList::HandleKeyEvent(paf::PhEvent *ev) {
     }
     return 0;
 }
-/* PhMenuList C2/C1 floats in .rodata.cst4 */
 
-#elif FW_VERSION < 250 || FW_VERSION == 282
+/* PhMenuList C2/C1 floats in .rodata.cst4 */
+#endif
+
+#if (FW_VERSION >= 150 && FW_VERSION < 250) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_100_PhMenuList", func_000E9AF0);
 #endif
 
@@ -409,7 +411,9 @@ void paf::PhMenuList::OnMenuEvent(paf::PhEvent *ev) {
     }
     func_0008B430(this, ev);
 }
-#elif FW_VERSION < 250
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/paf_100_PhMenuList", func_0008EDEC);
 #endif
 
@@ -441,7 +445,9 @@ void paf::PhMenuList::SetMenuState(s32 a1, u8 a2) {
     }
     func_0008B5B0(this, a1, a2);
 }
-#elif FW_VERSION < 250 || FW_VERSION == 282
+#endif
+
+#if (FW_VERSION >= 150 && FW_VERSION < 250) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_100_PhMenuList", func_000E9ED8);
 #endif
 
@@ -511,9 +517,9 @@ s32 func_000EA2D8(struct Unk_func_000EA2D8_0 *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 200 && FW_VERSION < 250) || FW_VERSION == 282
 #if FW_VERSION == 100
 extern "C" s32 h0EA314(void **arg0, s32 arg1, s32 arg2);
+
 extern "C" s32 h0EA314(void **arg0, s32 arg1, s32 arg2) {
     ((s32(*)(...))func_0008B9EC)();
     if (arg1 != 0xE) {
@@ -524,9 +530,10 @@ extern "C" s32 h0EA314(void **arg0, s32 arg1, s32 arg2) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_100_PhMenuList", func_000EA314);
 #endif
+
+#if (FW_VERSION >= 200 && FW_VERSION < 250) || FW_VERSION == 282
+INCLUDE_ASM("nonmatchings/paf_100_PhMenuList", func_000EA314);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
@@ -550,9 +557,9 @@ s32 func_000EA314(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION < 250 || FW_VERSION == 282
 #if FW_VERSION == 100
 extern "C" void func_000E54F4(void *, s32, float);
+
 s32 paf::PhMenuList::SetMenuStyleFloat(s32 arg1, float val) {
     ((void (*)(void *, s32, float))func_000E54F4)(this, arg1, val);
     if (arg1 == 0x30 && val > 0.0f) {
@@ -566,28 +573,32 @@ s32 paf::PhMenuList::SetMenuStyleFloat(s32 arg1, float val) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_100_PhMenuList", func_000EA3B4);
 #endif
+
+#if (FW_VERSION >= 150 && FW_VERSION < 250) || FW_VERSION == 282
+INCLUDE_ASM("nonmatchings/paf_100_PhMenuList", func_000EA3B4);
 #endif
 
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_100_PhMenuList", func_000EA44C);
 #endif
 
-#if FW_VERSION < 250 || FW_VERSION == 282
 #if FW_VERSION == 100
 extern "C" void func_0008BB34(char *, s32, s32, u8);
 extern "C" void func_000EA488(char *p, s32 id, s32 x, u8 y);
+#endif
+
+#if FW_VERSION < 200
 void func_000EA488(char *p, s32 id, s32 x, u8 y) {
     if (__builtin_expect((u16)id == 0xA, 0)) {
         char *t = *(char **)(p + 0x6FC);
         (*(s32 (***)(void *, s32, s32))t)[0x1A](t, x, y);
     } else func_0008BB34(p, id, x, y);
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_100_PhMenuList", func_000EA488);
 #endif
+
+#if (FW_VERSION >= 200 && FW_VERSION < 250) || FW_VERSION == 282
+INCLUDE_ASM("nonmatchings/paf_100_PhMenuList", func_000EA488);
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 250
@@ -719,10 +730,12 @@ void func_000EA570(struct Unk_func_000EA570_0 *arg0, s32 arg1, s32 arg2, s32 arg
 }
 #endif
 
-#if FW_VERSION < 250 || FW_VERSION == 282
 #if FW_VERSION == 100
 extern "C" s32 func_0008C600(void *, s32, s32);
 extern "C" s32 func_000EA5BC(char *p, s32 a, s32 c);
+#endif
+
+#if FW_VERSION < 200
 s32 func_000EA5BC(char *p, s32 a, s32 c) {
     if ((u16)c == 0xA) {
         void *o = *(void **)(p + 0x6FC);
@@ -730,13 +743,18 @@ s32 func_000EA5BC(char *p, s32 a, s32 c) {
     }
     return func_0008C600(p, a, c);
 }
-#else
+#endif
+
+#if (FW_VERSION >= 200 && FW_VERSION < 250) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_100_PhMenuList", func_000EA5BC);
 #endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_0008C8F4(void *, s32, s32);
 extern "C" s32 func_000EA604(char *p, s32 a, s32 c);
+#endif
+
+#if FW_VERSION < 200
 s32 func_000EA604(char *p, s32 a, s32 c) {
     if ((u16)c == 0xA) {
         void *o = *(void **)(p + 0x6FC);
@@ -744,9 +762,10 @@ s32 func_000EA604(char *p, s32 a, s32 c) {
     }
     return func_0008C8F4(p, a, c);
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_100_PhMenuList", func_000EA604);
 #endif
+
+#if (FW_VERSION >= 200 && FW_VERSION < 250) || FW_VERSION == 282
+INCLUDE_ASM("nonmatchings/paf_100_PhMenuList", func_000EA604);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
@@ -799,9 +818,9 @@ s32 paf::PhMenuList::SetMenuItemStyle(s32 a1, s32 a2, s32 a3) {
     return 0;
 }
 
-#if FW_VERSION == 100
 extern "C" s32 func_000E700C(void *, s32);
 extern "C" s32 func_0008F4CC(char *p, s32 v);
+
 s32 func_0008F4CC(char *p, s32 v) {
     s32 r = func_000E700C(p, v);
     if (!r) {
@@ -811,9 +830,6 @@ s32 func_0008F4CC(char *p, s32 v) {
     }
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/paf_100_PhMenuList", func_0008F4CC);
-#endif
 #endif
 
 #if FW_VERSION == 282
@@ -853,7 +869,7 @@ s32 paf::PhMenuList::SetItemNum(int cxxp1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_000EAAE4(u8 *arg0, s32 arg1) {
     s32 r = -1;
     if (arg0[0x330] != 0) {
