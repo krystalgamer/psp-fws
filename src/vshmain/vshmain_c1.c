@@ -2012,7 +2012,19 @@ void func_00009D4C(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00009DA8);
+extern "C" void func_000110E0(s32, s32);
+extern "C" s32 func_00009DA8(s32 arg0, s32 job) {
+    if (Job_isCanceled(job) == 0) {
+        s32 p = (s32) D_0003089C;
+#if FW_VERSION == 152
+        func_000110E0(p, p + 0xCC);
+#else
+        func_000110E0(p, p + 0xC8);
+#endif
+        Job_isCanceled(job);
+    }
+    return 0;
+}
 
 s32 func_00007BE0(s32 arg0, s32 arg1) {
     if (Job_isCanceled(arg1) == 0 && D_0003089C->flag64 != 0) {
@@ -2126,7 +2138,19 @@ void func_00009D4C(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00009DA8);
+extern "C" void func_000110E0(s32, s32);
+extern "C" s32 func_00009DA8(s32 arg0, s32 job) {
+    if (Job_isCanceled(job) == 0) {
+        s32 p = (s32) D_0003089C;
+#if FW_VERSION == 152
+        func_000110E0(p, p + 0xCC);
+#else
+        func_000110E0(p, p + 0xC8);
+#endif
+        Job_isCanceled(job);
+    }
+    return 0;
+}
 
 s32 func_00007BE0(s32 arg0, s32 arg1) {
     if (Job_isCanceled(arg1) == 0 && D_0003089C->flag64 != 0) {

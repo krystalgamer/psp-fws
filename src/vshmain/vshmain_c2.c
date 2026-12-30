@@ -1371,7 +1371,18 @@ s32 func_000165C8(Unk_D_0003089C *m) {
     return n;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CEFC);
+extern "C" void *func_0000CEFC(s32 arg0, s32 *arg1, s32 idx) {
+    u8 *base = (u8 *)arg1[3];
+    if (base == 0) {
+        return 0;
+    }
+    for (s32 i = 0; i <= idx; i++) {
+        if (*(s32 *)(base + i * 0x24 + 0x20) == -1) {
+            return 0;
+        }
+    }
+    return base + idx * 0x24;
+}
 
 s32 func_000166FC(Unk_D_0003089C *m, s32 v) {
     if (m->CurList().count == 0) {
@@ -1507,9 +1518,35 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DB58);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DE90);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000E12C);
+extern "C" void func_0000E1D4(void *, s32, s32, void *);
+struct MgrBEB0;
+extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, MgrBEB0 *);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000E180);
+extern "C" s32 func_0000E12C(Unk_D_0003089C *arg0) {
+#if FW_VERSION == 152
+    if ((*(paf::PhHandler **)((u8 *)arg0 + 0xA8))->KillTimerCB(0x72) != 0) {
+        func_0000E1D4(*(void **)((u8 *)arg0 + 0xA8), 0, 0, arg0);
+#else
+    if (((paf::PhHandler *)arg0->unkA4)->KillTimerCB(0x72) != 0) {
+        func_0000E1D4((void *)arg0->unkA4, 0, 0, arg0);
+#endif
+        return 1;
+    }
+    return 0;
+}
+
+extern "C" s32 func_0000E180(Unk_D_0003089C *arg0) {
+#if FW_VERSION == 152
+    if ((*(paf::PhHandler **)((u8 *)arg0 + 0xA8))->KillTimerCB(0x73) != 0) {
+        func_0000BEB0(*(paf::PhWidget **)((u8 *)arg0 + 0xA8), 0, 0, (MgrBEB0 *)arg0);
+#else
+    if (((paf::PhHandler *)arg0->unkA4)->KillTimerCB(0x73) != 0) {
+        func_0000BEB0((paf::PhWidget *)arg0->unkA4, 0, 0, (MgrBEB0 *)arg0);
+#endif
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000E1D4);
 
@@ -2397,7 +2434,17 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_000109BC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0001AC5C);
+void func_0001AC5C(Unk_D_0003089C *m) {
+    void *content = *(void **)((u8 *)m + 0xA8);
+
+    if (__builtin_expect(content != 0, 0)) {
+        sceVshCommonGui_57F57F40(content);
+        operator delete(content);
+        *(void **)((u8 *)m + 0xA8) = 0;
+    }
+    *((u8 *)m + 0x388) = 0;
+    func_0000DD94((VshMainVer150_C0 *)m);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2405,7 +2452,17 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_00010C40);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0001AC5C);
+void func_0001AC5C(Unk_D_0003089C *m) {
+    void *content = *(void **)((u8 *)m + 0xAC);
+
+    if (__builtin_expect(content != 0, 0)) {
+        sceVshCommonGui_57F57F40(content);
+        operator delete(content);
+        *(void **)((u8 *)m + 0xAC) = 0;
+    }
+    *((u8 *)m + 0x38C) = 0;
+    func_0000DD94((VshMainVer150_C0 *)m);
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00010E34);
 #endif

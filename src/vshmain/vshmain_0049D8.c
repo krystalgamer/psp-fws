@@ -409,7 +409,19 @@ void vsh::RaiseFatalError(unsigned int cxxp1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", _ZN3vsh15RaiseFatalErrorEj);
+namespace vsh {
+void RaiseFatalError(u32 code) {
+    if (code - 0x80080000U <= 0xFFFFU) {
+        s32 state = sceKernelSuspendDispatchThread();
+        D_00020948 = 1;
+        sceKernelResumeDispatchThread(state);
+    } else {
+        s32 state = sceKernelSuspendDispatchThread();
+        D_00020948 = 2;
+        sceKernelResumeDispatchThread(state);
+    }
+}
+}
 
 void func_00002B18(s32 arg0) {
     s32 temp_a0;
@@ -2306,7 +2318,16 @@ s32 func_0000EB4C(void) {
     return D_00020E6C.buttons;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00006728);
+extern "C" s32 func_00006728(s32 *x, s32 *y) {
+    if ((D_00020E7C & 0x20000) != 0) {
+        *x = 0;
+        *y = 0;
+        return 0;
+    }
+    *x = D_00020E6C.lx - 0x80;
+    *y = D_00020E6C.ly - 0x80;
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 150
