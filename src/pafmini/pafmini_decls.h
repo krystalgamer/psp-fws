@@ -9745,7 +9745,11 @@ s16 func_000B48C0(s16 arg0, s16 arg1, s32 arg2);
 #if FW_VERSION != 100
 s32 func_000B4988(s32 arg0);
 #endif
+#if FW_VERSION == 100
 s16 func_000B4B14(u8 *arg0, s32 arg1);
+#else
+void func_000B4B14(void);
+#endif
 s32 func_000B4BB8(s16 arg0, s32 arg1);
 #ifdef __cplusplus
 M2C_UNK func_000B4D6C(...);

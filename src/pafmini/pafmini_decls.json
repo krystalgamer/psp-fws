@@ -2269,7 +2269,7 @@
     "func_000B478C": "void func_000B478C(s32 arg0);",
     "func_000B48C0": "s16 func_000B48C0(s16 arg0, s16 arg1, s32 arg2);",
     "func_000B4988": "s32 func_000B4988(s32 arg0);",
-    "func_000B4B14": "s32 func_000B4B14(s32 arg0, s32 arg1);",
+    "func_000B4B14": "#if FW_VERSION == 100\ns16 func_000B4B14(u8 *arg0, s32 arg1);\n#else\nvoid func_000B4B14(void);\n#endif",
     "func_000B4BB8": "s32 func_000B4BB8(s16 arg0, s32 arg1);",
     "func_000B4D6C": "#ifdef __cplusplus\nM2C_UNK func_000B4D6C(...);\n#endif",
     "func_000B4E0C": "#ifdef __cplusplus\nM2C_UNK func_000B4E0C(...);\n#endif",
