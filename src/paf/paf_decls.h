@@ -11230,7 +11230,11 @@ s32 func_000E1B08(s32 arg0, s32 arg1);
 s32 func_000E1B34(void);
 void func_000E1B98(void);
 void func_000E1BF0(void);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_000E1C24(void);
+#else
 s32 func_000E1C24(void);
+#endif
 s32 func_000E1C9C(void);
 void func_000E1F50(s16 arg0);
 s32 func_000E201C(void);
@@ -11239,7 +11243,11 @@ void func_000E20C4(void);
 #else
 s32 func_000E20C4(void);
 #endif
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_000E2108(void);
+#else
 s32 func_000E2108(void);
+#endif
 s32 func_000E2204(s32);
 void func_000E2354(void);
 s32 func_000E2730(void);
