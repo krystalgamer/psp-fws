@@ -212,9 +212,13 @@ void func_000478CC(s32 arg0, s32 arg1, s32 arg2) {
     func_00047A00((struct Oma47C28 *)arg0, 0, (struct FrameOut47A00 *)arg1, (s32 *)arg2);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000478F0);
+void func_000478F0(MusicDec477E0 *a0, s32 a1, s32 a2) {
+    func_00047A00((Oma47C28 *)a0, *(s32 *)((u8 *)a0 + 0x20074) + 1, (FrameOut47A00 *)a1, (s32 *)a2);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047928);
+void func_00047928(MusicDec477E0 *a0, s32 a1, s32 a2) {
+    func_00047A00((Oma47C28 *)a0, *(s32 *)((u8 *)a0 + 0x20074) - 1, (FrameOut47A00 *)a1, (s32 *)a2);
+}
 
 INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_0005FCC0);
 
