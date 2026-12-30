@@ -609,7 +609,47 @@ extern "C" s32 func_000C5AB4(FontPair_C5AB4 *a0, s32 a1, u16 a2, void *a3) {
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C5AB4);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Glyph_C5BB0 {
+    s32 w;
+    s32 h;
+    s32 left;
+    u8 pad0C[0x24];
+    s32 advance;
+    u8 pad34[0x0C];
+};
+extern "C" s32 func_000C5BB0(FontPair_C5AB4 *a0, s32 a1, u16 a2, s16 *a3, s32 *a4) {
+    if (a1 >= 2) {
+        return 0;
+    }
+    PafSemaLock lock(&D_001A5B48);
+    void **p = (a2 < 0x100 || (u32)(a2 - 0x400) < 0x100) ? a0->f0 : a0->f4;
+    if (p != NULL && *p != NULL && a2 >= 0x20) {
+        Glyph_C5BB0 g;
+        if (D_001991F0[a1].fn(*p, a2, &g) != 0) {
+            return 0;
+        }
+        if (a3 != NULL) {
+            a3[0] = (s16)(g.left << 6);
+            if (g.w != 0) {
+                a3[1] = (g.w + g.left) << 6;
+                if (a3[1] < g.advance) {
+                    a3[1] = g.advance;
+                }
+            } else {
+                a3[1] = g.advance;
+            }
+        }
+        if (a4 != NULL) {
+            *a4 = g.advance;
+        }
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C5BB0);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" s32 func_000C5D04(s32 **a0, s32 a1, u16 ch, void *out) {
@@ -759,7 +799,59 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000BF9A4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0006DAD8);
+struct FontObj_6DAD8 {
+    FontSlot_100 *slot[2];
+    u8 pad08[0x08];
+    float size;
+    float scale;
+    s32 f18;
+    u32 f1C;
+    u32 f20;
+    u32 f24;
+};
+extern "C" void func_0006D800(s32, s32, float);
+extern "C" s32 func_0006DAD8(s32 a0) {
+    FontInfo_6DAD8 info;
+    FontHandleSub_100 *sub;
+    float sz = ((FontObj_6DAD8 *)a0)->size;
+    ((FontObj_6DAD8 *)a0)->f18 = 0;
+    ((FontObj_6DAD8 *)a0)->f1C = 0;
+    ((FontObj_6DAD8 *)a0)->f20 = 0;
+    ((FontObj_6DAD8 *)a0)->f24 = 0;
+    func_0006D800(a0, 1, sz);
+    if (((FontObj_6DAD8 *)a0)->slot[1] != 0 && ((FontObj_6DAD8 *)a0)->slot[1]->h != 0) {
+        if (func_000BA3D0((s32)((FontObj_6DAD8 *)a0)->slot[1]->h, (s32)&info) == 0) {
+            if (info.f5C != ((FontObj_6DAD8 *)a0)->size) {
+                sz = info.f5C;
+            }
+            ((FontObj_6DAD8 *)a0)->f18 = info.f08;
+            ((FontObj_6DAD8 *)a0)->f1C = info.f52;
+            if (((FontObj_6DAD8 *)a0)->slot[1]->h->inner != 0) {
+                sub = &((FontObj_6DAD8 *)a0)->slot[1]->h->inner->sub;
+                ((FontObj_6DAD8 *)a0)->f20 = (sub->f180 - 0x40) >> 1;
+                ((FontObj_6DAD8 *)a0)->f24 = (sub->f184 - 0x40) >> 1;
+            }
+        }
+    }
+    func_0006D800(a0, 0, sz);
+    if (((FontObj_6DAD8 *)a0)->slot[0] != 0 && ((FontObj_6DAD8 *)a0)->slot[0]->h != 0) {
+        if (func_000BA3D0((s32)((FontObj_6DAD8 *)a0)->slot[0]->h, (s32)&info) == 0) {
+            if (((FontObj_6DAD8 *)a0)->f18 < info.f08) ((FontObj_6DAD8 *)a0)->f18 = info.f08;
+            if (((FontObj_6DAD8 *)a0)->f1C < info.f52) ((FontObj_6DAD8 *)a0)->f1C = info.f52;
+            if (((FontObj_6DAD8 *)a0)->slot[0]->h->inner != 0) {
+                sub = &((FontObj_6DAD8 *)a0)->slot[0]->h->inner->sub;
+                u32 v20 = (sub->f180 - 0x40) >> 1;
+                if (((FontObj_6DAD8 *)a0)->f20 < v20) ((FontObj_6DAD8 *)a0)->f20 = v20;
+                u32 v24 = (sub->f184 - 0x40) >> 1;
+                if (((FontObj_6DAD8 *)a0)->f24 < v24) ((FontObj_6DAD8 *)a0)->f24 = v24;
+            }
+        }
+    }
+    if (((FontObj_6DAD8 *)a0)->size == 0.0f) {
+        ((FontObj_6DAD8 *)a0)->size = sz;
+    }
+    ((FontObj_6DAD8 *)a0)->scale = (sz != 0.0f) ? (((FontObj_6DAD8 *)a0)->size / sz) : 0.0f;
+}
 #endif
 
 #if FW_VERSION == 282
@@ -3901,7 +3993,43 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CA850);
 #endif
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000CBAD0(void *);
+extern "C" void func_000732C4(paf::PhHandler *w, Ev_MB150 *ev, Obj_MB150 *ctx) {
+    if (ctx->unkF0 == 0) return;
+    u32 k = ev->unk08;
+    if ((k & 0xFF) == 0x1B) {
+        if (((k >> 8) & 0x80) != 0) return;
+    } else if ((k & 0xFF) == 5) {
+        if (((k >> 8) & 0x80) != 0) return;
+    } else if ((k & 0xFF) == 6) {
+        if (((k >> 8) & 0x80) != 0) return;
+    } else {
+        return;
+    }
+    w->SetCallBack(0x10001, 0, 0);
+    if (ctx->unk90 != 0) {
+        ctx->unk90->SetCallBack(0x100001, 0, 0);
+        ((s32 (*)(void *, s32, s32)) (*(void ***) ctx->unk90)[0xB8 / 4])(ctx->unk90, 0, 1);
+    }
+    if (D_001A5BA8 != 0) ((void (*)(s32)) D_001A5BA8)(2);
+    func_000CBAD0(ctx);
+    func_000C98D8(ctx, ctx);
+    if (ctx->cbDC != 0) {
+        switch ((u32)*((u8 *)ev + 8)) {
+        case 5:
+            ctx->cbDC(2, ctx->unkF8);
+            break;
+        case 6:
+            ctx->cbDC(3, ctx->unkF8);
+            break;
+        case 0x1B:
+            ctx->cbDC(-1, ctx->unkF8);
+            break;
+        }
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000732C4);
 #endif
 
@@ -7108,14 +7236,104 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D0EF0);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D0FC4);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Obj_7BA24;
+extern "C" void func_0007BA70(Obj_7BA24 *, s32);
+struct PafDequeOwner_150 {
+    u8 pad0[0x190];
+    s32 sema;
+};
+struct PafDequeElem_D1098 {
+    u8 pad[0x50];
+    PafDequeElem_D1098(PafDequeOwner_150 *owner) { ((void (*)(void *, s32)) func_0007BA70)(this, (s32)owner); }
+    ~PafDequeElem_D1098() { ((void (*)(void *)) func_000D3388)(this); }
+} __attribute__((aligned(16)));
+extern "C" void func_000D1098(void *d, s32 newCount_s, void *owner) {
+    PafSemaLock lock(&((PafDequeOwner_150 *)owner)->sema);
+    u32 newCount = (u32) newCount_s;
+    if (newCount > ((PafDeque_150 *)d)->numBlocks * 8) {
+        u32 newBlocks = (newCount + 7) >> 3;
+        PafDequeElem_D1098 **nb = new PafDequeElem_D1098 *[newBlocks];
+        if (((PafDeque_150 *)d)->numBlocks != 0) {
+            sce_paf_private_memcpy(nb, ((PafDeque_150 *)d)->blocks, ((PafDeque_150 *)d)->numBlocks * 4);
+        }
+        for (u32 i = ((PafDeque_150 *)d)->numBlocks; i < newBlocks; i++) {
+            nb[i] = new PafDequeElem_D1098[8]((PafDequeOwner_150 *)owner);
+        }
+        PafDequeElem_150 **old = ((PafDeque_150 *)d)->blocks;
+        ((PafDeque_150 *)d)->blocks = (PafDequeElem_150 **) nb;
+        delete[] old;
+        ((PafDeque_150 *)d)->numBlocks = newBlocks;
+    }
+    for (u32 i = newCount; i < ((PafDeque_150 *)d)->count; i++) {
+        PafDequeElem_D1098 *e = &((PafDequeElem_D1098 **) ((PafDeque_150 *)d)->blocks)[i >> 3][i & 7];
+        func_0007D018((Obj_7CF9C_150 *)e, 0);
+        func_000D49D0((Unk_func_000D3D14_0 *) e, 0);
+    }
+    ((PafDeque_150 *)d)->count = newCount;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D1098);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00079878);
-#endif
-
-#if FW_VERSION >= 150
+struct Rect_79878 {
+    float l, t, r, b;
+    Rect_79878() {}
+    Rect_79878(float a, float b_, float c, float d) : l(a), t(b_), r(c), b(d) {}
+};
+struct Vec4_79878 {
+    float x, y, z, w;
+    Vec4_79878() {}
+    Vec4_79878(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+};
+struct FontBase_79878 {
+    u8 pad[0x28];
+    FontBase_79878() { ((void (*)(void *)) func_000C5950)(this); }
+};
+struct PhSTextStyle_Ctor150 : FontBase_79878 {
+    Rect_79878 margin;
+    float lineSpace;
+    bool b3C;
+    bool b3D;
+    bool b3E;
+    u8 pad3F;
+    s32 i40;
+    u8 pad44[0xC];
+    Vec4_79878 col50;
+    Vec4_79878 col60;
+    bool b70;
+    u8 pad71[0xF];
+    Vec4_79878 col80;
+    Vec4_79878 col90;
+    bool bA0;
+    u8 padA1[0xF];
+    Vec4_79878 shadowOff;
+    Vec4_79878 shadowCol;
+    s32 iD0;
+    PhSTextStyle_Ctor150(float size);
+};
+PhSTextStyle_Ctor150::PhSTextStyle_Ctor150(float size)
+    : margin(0.0f, 0.0f, 0.0f, 0.0f),
+      lineSpace(0.0f),
+      b3C(false), b3D(false), b3E(true),
+      i40(0),
+      col50(1.0f, 1.0f, 1.0f, 1.0f),
+      col60(1.0f, 1.0f, 1.0f, 1.0f),
+      b70(false),
+      col80(0.0f, 0.5f, 0.7f, 1.0f),
+      col90(1.0f, 1.0f, 1.0f, 1.0f),
+      bA0(true),
+      shadowOff(2.0f, -2.5f, 0.0f, 1.0f),
+      shadowCol(0.45f, 0.45f, 0.45f, 1.0f),
+      iD0(0)
+{
+    func_000C5E5C(this, size);
+}
+/* vtable header (offset, typeinfo) preceding D_001997D8 */
+extern const u32 k_vthdr_D1390[2] = { 0, 0 };
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D1390);
 #endif
 
