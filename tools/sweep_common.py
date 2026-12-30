@@ -307,6 +307,9 @@ def list_incomplete_modules(main_fallback=True):
         for v in PRE200_TARGETS
         for p in glob.glob(str(ROOT / f"config/{v}/*.yaml"))
     })
+    # SWEEP_EXCLUDE: space/comma-separated modules owned by an active matching lane
+    excl = set(os.environ.get("SWEEP_EXCLUDE", "").replace(",", " ").split())
+    mods = [m for m in mods if m not in excl]
     rows = []
     for m in mods:
         rem = {}
