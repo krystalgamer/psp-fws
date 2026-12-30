@@ -2174,7 +2174,7 @@ void func_0000BD10(M2C_UNK **arg0);
 void func_0000BD20(s32 **arg0);
 void func_0000BD48(SuStateObj *arg0);
 void func_0000BD58(SuStateObj *arg0, s32 arg1);
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 void func_0000BD60(SuStateObj *arg0, s32 arg1, s32 arg2);
 #endif
 #if FW_VERSION < 201
