@@ -2480,7 +2480,7 @@
     "func_000C6854": "void func_000C6854(void);",
     "func_000C693C": "void func_000C693C(void);",
     "func_000C6988": "void func_000C6988(void);",
-    "func_000C69CC": "s32 func_000C69CC(void);",
+    "func_000C69CC": "void func_000C69CC(void);",
     "func_000C69E4": "s32 func_000C69E4(void);",
     "func_000C6A2C": "s32 func_000C6A2C(void);",
     "func_000C6D48": "s32 func_000C6D48(void);",

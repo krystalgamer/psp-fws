@@ -3503,7 +3503,9 @@ struct PafImeEngine {
     struct PafImeSub *unk1ABC;
     u8 pad1AC0[0x1D4];
     u8 unk1C94[0x68];
-    u8 unk1CFC[0x4C9];
+    u8 unk1CFC[0xD2];
+    u16 unk1DCE;
+    u8 pad1DD0[0x3F5];
     u8 unk21C5[0x135];
     s16 unk22FA;
     u8 pad22FC[0xC8];
@@ -10053,7 +10055,7 @@ s32 func_000C683C(void);
 void func_000C6854(void);
 void func_000C693C(void);
 void func_000C6988(void);
-s32 func_000C69CC(void);
+void func_000C69CC(void);
 s32 func_000C69E4(void);
 s16 func_000C6A2C(void);
 #if FW_VERSION != 100
