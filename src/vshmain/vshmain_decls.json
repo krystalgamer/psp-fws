@@ -850,7 +850,8 @@
     "vsh_FD170E9D": "void vsh_FD170E9D(s32 arg0);",
     "vsh_FDEE4109": "void vsh_FDEE4109(void);",
     "func_0000CB1C": "s32 func_0000CB1C(struct Unk_D_0003089C *arg0);",
-    "func_00014A8C": "void func_00014A8C(void);"
+    "func_00014A8C": "void func_00014A8C(void);",
+    "func_00007E94": "void func_00007E94(void);"
   },
   "types": {
     "0_PhModel": "#ifdef __cplusplus\nextern \"C++\" {\nnamespace paf {\nclass PhModel : public PhWidget {\npublic:\n    static const char *WidgetType();\n    int SetPatchDivide(int n);\n    void SetCurrentMotion(int motion, float t);\n};\n/* checked downcast of a widget (NULL if it is not a T) */\ntemplate <class T> inline T *WidgetCast(PhWidget *w) {\n    if (w != 0 && w->vIsInherit(T::WidgetType())) {\n        return (T *) w;\n    }\n    return 0;\n}\n}\n}\n#endif",
@@ -1492,7 +1493,6 @@
     "PRX_ZERO": "extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */",
     "func_0000155C": "void func_0000155C(void);",
     "func_0000436C": "extern M2C_UNK func_0000436C;",
-    "func_00007E94": "extern s32 func_00007E94;",
     "func_0000FC30": "extern M2C_UNK func_0000FC30;",
     "func_00014A8C": "extern M2C_UNK func_00014A8C;",
     "func_0001FC94": "extern M2C_UNK func_0001FC94;",

@@ -47,3 +47,4 @@ func_0001D944 = _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_;
 _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv = func_00013BE8;
 func_000135B0 = _ZN12Str_00003E3C6AppendEPKcj;
 func_0001392C = _ZN12Str_00003E3C6AppendEjc;
+_ZN14Unk_D_0003089CD1Ev = func_00015394;

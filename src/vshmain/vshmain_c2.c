@@ -1312,7 +1312,13 @@ extern "C" s32 func_00016208(Unk_D_0003089C *m, s32 key, s32 col) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CB1C);
+extern "C" s32 func_0000CB64(Unk_D_0003089C *, s32, s32);
+
+s32 func_0000CB1C(Unk_D_0003089C *arg0) {
+    s32 cur = arg0->xmbar->curList;
+
+    return func_0000CB64(arg0, cur, arg0->xmbar->GetFocusedItemIndex(-1));
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CB64);
 
@@ -2819,7 +2825,16 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_000110E0);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00011664);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000117A8);
+extern "C" void func_000117A8(VshMainVer152 *arg0) {
+    arg0->unk38A = 0;
+    arg0->unkAC = 0;
+    arg0->unkB0 = 0;
+    arg0->unkB4 = 0;
+    arg0->unkB8 = 0;
+    arg0->unkBC = 0;
+    arg0->unkC0 = 0;
+    arg0->unkC4 = 0;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_000117CC);
 
@@ -3211,7 +3226,19 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_00012438);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00012244);
+static inline s32 VmSubVal(struct VmSub338 *p) {
+    return p != NULL ? p->unk10 : 0;
+}
+
+extern "C" s32 func_00012244(VshMainVer152 *arg0, s32 arg1) {
+    switch (arg1) {
+    case 4:
+        return VmSubVal(arg0->unk338->unkC);
+    case 5:
+        return VmSubVal(arg0->unk338->unk10);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0001228C);
 
