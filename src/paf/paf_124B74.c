@@ -955,7 +955,21 @@ extern "C" s16 func_000CEB5C(const u8 *a, const u8 *b, s16 n) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_124B74", func_000CEBB0);
+extern "C" s32 func_000CEBB0(u8 *a0, u8 *a1) {
+    while (*a0 != 0) {
+        u8 c = *a0++;
+        if (c != *a1++) {
+            if (c == 0xFD) {
+                return 0;
+            }
+            return -1;
+        }
+    }
+    if (*a1 != 0) {
+        return 0;
+    }
+    return 1;
+}
 
 extern "C" s32 func_000CEC08(u8 *a0, u8 *a1, s16 a2) {
     s16 i = 0;
@@ -1242,7 +1256,42 @@ extern "C" void func_000CF79C(struct PafImeSub *p) {
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000CF79C);
 #endif
 
+#if FW_VERSION < 200
+extern "C" void func_000CF7D4(void) {
+    struct PafImeSub *sub = D_00162460.unk1ABC;
+    if ((*(u16 *)((u8 *)sub + 0x3E) & 0x100) != 0) {
+        s16 len = *(s16 *)((u8 *)sub + 0x18);
+        if (len != 0) {
+            func_000CEA48(len, *(void **)&D_00162460.pad1AA8[0], *(void **)((u8 *)sub + 0x1C));
+        }
+    }
+    if ((s16)D_00162460.unk191C == 0x109) {
+        if ((u16)(*(s16 *)((u8 *)D_00162460.unk1ABC + 8) - 1) < 2) {
+            s16 l1 = *(s16 *)((u8 *)D_00162460.unk1ABC + 0xA);
+            if (l1 != 0) {
+                func_000CEA48(l1, *(void **)((u8 *)&D_00162460 + 0x1AA0), *(void **)((u8 *)D_00162460.unk1ABC + 0xC));
+            }
+            s16 l2 = *(s16 *)((u8 *)D_00162460.unk1ABC + 0x10);
+            if (l2 != 0) {
+                func_000CEA48(l2, *(void **)((u8 *)&D_00162460 + 0x1AA4), *(void **)((u8 *)D_00162460.unk1ABC + 0x14));
+            }
+        }
+    }
+    if ((s16)D_00162460.unk191C == 0x109) {
+        struct PafImeSub *s2 = D_00162460.unk1ABC;
+        if ((u32)((s16)s2->unk2 - 0x104) < 2) {
+            if (*(s16 *)((u8 *)s2 + 8) != -1) {
+                s16 l3 = *(s16 *)((u8 *)s2 + 0x20);
+                if (l3 != 0) {
+                    func_000CEA48(l3, *(void **)&D_00162460.pad1AA8[4], *(void **)((u8 *)s2 + 0x24));
+                }
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000CF7D4);
+#endif
 
 #if FW_VERSION < 200
 extern "C" {
