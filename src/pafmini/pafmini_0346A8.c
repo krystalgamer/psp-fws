@@ -3387,7 +3387,7 @@ struct V_0003FDCC;
 extern "C" void func_0003FDCC(V_0003FDCC *, s32);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" void func_0003F998(RInsVec_3F998 *a, const RInsIt_3F998 &pos, RInsIt_3F998 first, RInsIt_3F998 last) {
     s32 idx;
     if (a->size == 0) {
@@ -3442,7 +3442,7 @@ struct It_FB5C { void **p; It_FB5C(void **q) : p(q) {} It_FB5C(const It_FB5C &o)
 extern "C" It_FB5C func_0003FB5C(V_FB5C *a, const It_FB5C &first, const It_FB5C &last);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" It_FB5C func_0003FB5C(V_FB5C *a, const It_FB5C &first, const It_FB5C &last) {
     typedef void *T;
     It_FB5C b(a->d);
@@ -3472,7 +3472,7 @@ struct V_FC48 { E_FC48 *d; int n; int cap;
 };
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 void V_FC48::Fn_0003FC48(E_FC48 *x) {
     if (__builtin_expect(this->cap < this->n + 1, 1)) func_0003FDCC((V_0003FDCC *) this, this->cap + 10);
     E_FC48 *p = this->d + this->n;
