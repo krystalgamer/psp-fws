@@ -202,7 +202,10 @@ struct SdObj_0F90 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern "C" void func_00001D20(void);
+#endif
 s32 func_00000F90(SdObj_0F90 *obj, s32 mode) {
     SdInner_0F90 *p = obj->unk24;
     s32 r;
@@ -232,38 +235,18 @@ s32 func_00000F90(SdObj_0F90 *obj, s32 mode) {
             r = 0;
             break;
         default:
+#if FW_VERSION < 150
             func_0000A190(obj->unk14, 0x80103008, (s32) func_00001438);
+#else
+            func_0000BE0C(obj->unk14, 0x80103008, (s32) func_00001D20);
+#endif
             r = 0;
             break;
         }
     }
     return r;
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_utility_100_0BEC", func_00000F90);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_100_0BEC", D_0001F304);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_utility_100_0BEC", func_00000F90);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_100_0BEC", D_0001F304);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_utility_100_0BEC", func_00000F90);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_100_0BEC", D_0001F304);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_100_0BEC", func_00000F90);
-#endif
-
-#if FW_VERSION < 103
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_0BEC", D_0001F304);
 #endif
 
