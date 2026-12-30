@@ -6443,8 +6443,45 @@ void func_0008CFC0(struct PafAppearB60 *arg0, float fparg0) {
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CFC0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Appear_8CFE0_150 {
+    void *vt;
+    paf::PhWidget *widget;
+    u8 pad8[0xB64 - 8];
+    s32 flagsB64;
+    u8 padB68[8];
+    float txB70;
+    float tyB74;
+    float tzB78;
+    void UpdatePos();
+};
+void Appear_8CFE0_150::UpdatePos() {
+    paf::PhWidget *p = widget;
+    if (p == 0) return;
+    vec4 *szp = (vec4 *)&p->unk320;
+    vec4 sz = *szp;
+    s32 fl = flagsB64;
+    switch (fl & 0xF) {
+    case 0: txB70 = 0.0f; break;
+    case 1: txB70 = sz.x * 0.5f; break;
+    case 2: txB70 = -sz.x * 0.5f; break;
+    }
+    switch (fl & 0xF0) {
+    case 0: tyB74 = 0.0f; break;
+    case 0x10: tyB74 = -sz.y * 0.5f; break;
+    case 0x20: tyB74 = sz.y * 0.5f; break;
+    }
+    switch (fl & 0xF00) {
+    case 0: tzB78 = 0.0f; break;
+    case 0x100: tzB78 = -sz.z * 0.5f; break;
+    case 0x200: tzB78 = sz.z * 0.5f; break;
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008CFE0);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 
 #if FW_VERSION < 200
 struct K8D0B8 { float v; };
@@ -6990,7 +7027,42 @@ INCLUDE_ASM("nonmatchings/pafmini_06A490", func_00077BAC);
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_000775C0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" const float D_000D9EC8;
+struct Appear_8E568 {
+    void *vt;
+    paf::PhWidget *widget;
+    u8 pad8[0xE68 - 8];
+    s32 flagsE68;
+    u8 padE6C[4];
+    float txE70;
+    float tyE74;
+    float tzE78;
+    void UpdatePos();
+};
+void Appear_8E568::UpdatePos() {
+    paf::PhWidget *p = widget;
+    if (p == 0) return;
+    vec4 *szp = (vec4 *)&p->unk320;
+    vec4 sz = *szp;
+    s32 fl = flagsE68;
+    switch (fl & 0xF) {
+    case 0: txE70 = 0.0f; break;
+    case 1: txE70 = sz.x * D_000D9EC8; break;
+    case 2: txE70 = -sz.x * D_000D9EC8; break;
+    }
+    switch (fl & 0xF0) {
+    case 0: tyE74 = 0.0f; break;
+    case 0x10: tyE74 = -sz.y * D_000D9EC8; break;
+    case 0x20: tyE74 = sz.y * D_000D9EC8; break;
+    }
+    switch (fl & 0xF00) {
+    case 0: tzE78 = 0.0f; break;
+    case 0x100: tzE78 = -sz.z * D_000D9EC8; break;
+    case 0x200: tzE78 = sz.z * D_000D9EC8; break;
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008E568);
 #endif
 

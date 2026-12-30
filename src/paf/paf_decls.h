@@ -10035,7 +10035,11 @@ s32 func_0006FE44(paf::PhHandler *arg0);
 s32 func_0006FE44(void *arg0);
 #endif
 s32 func_00071078(s32);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_0007148C(s32, s32);
+#else
 s32 func_0007148C(s32, s32);
+#endif
 void func_00071510(void);
 void func_00071530(void);
 void ***func_00071BC8(void ***arg0, void *arg1, void **arg2);
@@ -10074,7 +10078,11 @@ void func_00078130(VecHeader *arg0);
 void func_00078140(VecHeader *arg0);
 struct Obj_78764;
 void func_000786B8(struct Obj_78764 *arg0);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_0007949C(void *arg0, void *arg1);
+#else
 s32 func_0007949C(s32, s32);
+#endif
 #if FW_VERSION != 100
 s32 func_00079954(s32, s32, s32, s32, s32, s32);
 #endif
@@ -10150,7 +10158,7 @@ void func_00088810(paf::PhIPAddr *);
 void func_00088810(void *);
 #endif
 s32 func_0008887C(s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_000890E8(s32, s32);
 #else
 s32 func_000890E8(s32, s32);
@@ -10361,7 +10369,9 @@ void func_000AC5E4(struct Unk_func_000AC5E4_0 *arg0, s32 arg1, s32 arg2);
 void func_000AC5F0(struct Unk_func_000AC5F0_0 *arg0);
 void func_000AC600(struct Unk_func_000AC600_0 *arg0);
 M2C_UNK func_000AC6C0(s32);
+#ifndef PAF_OWN_func_000AD534
 s32 func_000AD534(s32);
+#endif
 s32 func_000ADF4C(s32);
 void func_000AE724(struct Unk_func_000AE724_0 *arg0);
 s32 *func_000AEA7C(void);
@@ -10533,7 +10543,7 @@ void func_000C5E18(void *arg0);
 void func_000C5E5C(void *arg0, float fparg0);
 #endif
 void func_000C5E7C(struct Unk_func_000C5E7C_0 *arg0, struct Unk_func_000C5E7C_1 *arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 func_000C5EAC(u8 *p, s32 a);
 #else
 s32 func_000C5EAC(s32);
@@ -10736,7 +10746,11 @@ s32 func_000CEA28(s32, s32);
 #endif
 s32 func_000CECE4(s32, ...);
 s32 func_000CECF8(s32, s32, s32, s32, s32);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_000CED9C(u8 *a0, void *out, u32 pos, u32 len);
+#else
 s32 func_000CED9C(s32, s32, s32, s32);
+#endif
 #if FW_VERSION <= 152
 s32 func_000CEE18(struct PafDequeOwner *p, s32 idx, s32 a);
 #else
@@ -11052,7 +11066,7 @@ void func_000E126C(s16 arg0);
 #endif
 void func_000E13F0(void);
 void func_000E143C(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_000E1458(s32, s32);
 #else
 M2C_UNK func_000E1458(M2C_UNK, M2C_UNK);

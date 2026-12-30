@@ -24,6 +24,7 @@
 #define PAFMINI_LIBFONT_OWN
 #endif
 
+#define PAF_OWN_func_00092874 1
 #include "pafmini_decls.h"
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -196,7 +197,12 @@ M2C_UNK func_00078850(struct PafTimerOwner *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00092874(s32 **a0, s32 a1) {
+    s32 *p = a0[0x1C / 4];
+    if (p != 0) p[0x194 / 4] = a1;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00092874);
 #endif
 
@@ -2198,7 +2204,16 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00097404);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009755C);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_00097B10(s32 *a0) {
+    if (a0[0x1548 / 4] != 2) return 1;
+    s32 p = a0[0x280 / 4];
+    if (p != 0 && ((s32 (*)(s32)) func_0004BE34)(p) != 0) return 1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00097B10);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00097B64);
 
@@ -10101,7 +10116,37 @@ void func_000A82B4(struct PafSurfaceObj *arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A82B4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 sceDisplayWaitVblankStart(void);
+extern "C" void func_0008DE0C(struct PafSurfaceObj *arg0) {
+    s32 ef = ((s32 *)arg0)[0x7C / 4];
+    if (ef > 0 && ((u8 *)arg0)[0x80] != 0) {
+        sceKernelSetEventFlag(ef, 2);
+        sceKernelWaitEventFlag((u32)((s32 *)arg0)[0x7C / 4], 1, 0x10, NULL, NULL);
+    } else {
+        sceDisplayWaitVblankStart();
+    }
+    ((void (*)(...))func_000A9B48)(arg0);
+    if (((s32 *)arg0)[0x78 / 4] == 0) {
+        if (((s32 *)arg0)[0x60 / 4] != 0) {
+            if (((s32 *)arg0)[0x7C / 4] <= 0 || ((u8 *)arg0)[0x80] == 0) {
+                ((void (*)(void))sceGuSwapBuffers)();
+            }
+        }
+    } else {
+        sceDmacMemcpy((void *)((s32 *)arg0)[0x78 / 4], ((void *(*)(void *, s32))func_0008F7F0)(arg0, ((s32 *)arg0)[0x4C / 4]), ((s32 *)arg0)[0x40 / 4]);
+    }
+}
+
+extern "C" void func_000AC710(s32 unused, s32 *arg0) {
+    if (arg0 != NULL && sceKernelPollEventFlag(arg0[0x7C / 4], 2, 0, 0) == 0) {
+        if (arg0[0x60 / 4] != 0) {
+            ((void (*)(void))sceGuSwapBuffers)();
+        }
+        sceKernelSetEventFlag(arg0[0x7C / 4], 1);
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008DE0C);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AC710);
@@ -10173,7 +10218,21 @@ void func_0008E040(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Surf_A8484_150 { u8 pad[0x58]; void *f58; u8 pad5C[0x18]; void *pool; };
+extern "C" void func_000A8484(void *pool) {
+    SemaLock_8A790 lk(&D_0010FC40);
+    for (LinkNode_FC30 *n = D_0010FC30.b; n != &D_0010FC30; n = n->b) {
+        if (n == &D_0010FC38) continue;
+        Surf_A8484_150 *s = n ? (Surf_A8484_150 *) ((u8 *) n - 0x10) : 0;
+        if (s->pool == pool) {
+            ((void (*)(void *))func_000A9C14)(s);
+            s->f58 = 0;
+            s->pool = 0;
+        }
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A8484);
 #endif
 
@@ -10243,7 +10302,65 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AAE84);
 INCLUDE_ASM("nonmatchings/pafmini_078748", _ZN3paf7SurfaceC1EPNS_11SurfacePoolEii9ImageMode10ImageOrderbi);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Node_A8A98_150 { Node_A8A98_150 *next; Node_A8A98_150 *prev; };
+struct Surf_A8A98_150 {
+    u8 pad0[0xC];
+    s32 bppShift;
+    Node_A8A98_150 node;
+    s32 w;
+    s32 h;
+    u8 pad20[0xC];
+    u8 f2C;
+    u8 pad2D[3];
+    s32 texW;
+    s32 texH;
+    float scaleX;
+    float scaleY;
+    u8 pad40[0xC];
+    s32 f4C;
+    s32 f50;
+    u8 f54;
+    u8 pad55[11];
+    s32 f60;
+    s32 f64;
+    s32 f68;
+    s32 f6C;
+    s32 f70;
+    s32 f74;
+    void SetStride(s32 stride);
+};
+void Surf_A8A98_150::SetStride(s32 stride) {
+    s32 padX = (this->f74 != 0 && (this->w & (this->w - 1)) != 0) ? 1 : 0;
+    s32 padY = (this->f74 != 0 && (this->h & (this->h - 1)) != 0) ? 1 : 0;
+    if (stride == 0) {
+        stride = (((this->w + padX) << this->bppShift) + 7) >> 3;
+    }
+    if (this->bppShift == 0) {
+        stride = 0;
+    }
+    ((void (*)(void *, s32))func_000AECC0)(this, stride);
+    ((void (*)(void *, s32))func_000AA988)(this, this->h + padY);
+    this->texW = func_0008DF90(this->w);
+    this->texH = func_0008DF90(this->h);
+    this->scaleX = (float) this->w / (float) this->texW;
+    this->scaleY = (float) this->h / (float) this->texH;
+    this->f54 = 0;
+    this->f2C = 0;
+    this->f4C = 0;
+    this->f50 = 0;
+    func_0000AC60((s32) &this->f6C, 0);
+    func_0000ACD8((s32) &this->f70, 0);
+    this->f60 = 0;
+    this->f68 = ((s32 (*)(void *))func_000AB130)(this);
+    Node_A8A98_150 *head = *(Node_A8A98_150 **) &D_0010FC30;
+    Node_A8A98_150 *n = &this->node;
+    this->node.next = head;
+    n->prev = head->prev;
+    head->prev->next = n;
+    head->prev = n;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A8A98);
 #endif
 
@@ -10285,7 +10402,38 @@ INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DB0C0);
 #if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DB0D8);
 
+#if FW_VERSION < 200
+struct Surf8EB78_150 {
+    u8 pad0[0x48];
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    s32 SetMode(s32 mode, s32 val);
+};
+s32 Surf8EB78_150::SetMode(s32 mode, s32 val) {
+    if (val >= 0 && val < this->unk48) {
+        switch (mode) {
+        case 0:
+            this->unk4C = val;
+            if (this == D_0010FC24) {
+                ((s32 (*)(void *, float, float, float, float))func_0008EC24)(this, 0.0f, 0.0f, 1.0f, 1.0f);
+            }
+            break;
+        case 1:
+            this->unk50 = val;
+            if (this == D_0010FC28) {
+                ((s32 (*)(void *))func_0008ED1C)(this);
+            }
+            break;
+        }
+        return 0;
+    }
+    return 0x66;
+}
+extern const u32 k_pad_0F5A20[3] = { 0, 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008EB78);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -10699,7 +10847,32 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008F880);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008F8DC);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Surf8F974_150 {
+    u8 pad0[0x10];
+    LinkNode_FC30 node;
+    u8 pad18[0x50];
+    s32 unk68;
+    void Method();
+};
+void Surf8F974_150::Method() {
+    SemaLock_8A790 lk(&D_0010FC40);
+    for (LinkNode_FC30 *p = D_0010FC30.b; p != &D_0010FC30; p = p->b) {
+        if (p == &D_0010FC38 || this->unk68 >= (p ? (Surf8F974_150 *) ((u8 *) p - 0x10) : 0)->unk68) {
+            LinkNode_FC30 *node = &this->node;
+            this->node.a->b = node->b;
+            node->b->a = this->node.a;
+            LinkNode_FC30 *prev = p->a;
+            this->node.a = prev;
+            node->b = prev->b;
+            LinkNode_FC30 *old = prev->b;
+            prev->b = node;
+            old->a = node;
+            return;
+        }
+    }
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008F974);
 #endif
 
@@ -10841,7 +11014,31 @@ INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DB140);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION < 200
+extern const char k_90100_mutex[12] = "ScePafMutex";
+M2C_UNK func_00090100(s32 init, s32 prio) {
+    if (((prio == 0xFFFF) & (init == 1)) == 0) {
+        goto fini;
+    }
+    D_0010FC30.a = &D_0010FC30;
+    D_0010FC30.b = &D_0010FC30;
+    D_0010FC38.a = &D_0010FC38;
+    D_0010FC38.b = &D_0010FC38;
+    D_0010FC40 = sceKernelCreateSema((void *)k_90100_mutex, 0x100, 1, 1, NULL);
+    D_0010FC44 = sceKernelCreateSema((void *)k_90100_mutex, 0x100, 1, 1, NULL);
+    D_0010FC4C.pad = (s32)&D_0010FC4C;
+    D_0010FC4C.next = &D_0010FC4C;
+    D_0010FC54 = sceKernelCreateSema((void *)k_90100_mutex, 0x100, 1, 1, NULL);
+fini:
+    if ((prio == 0xFFFF) & (init == 0)) {
+        sceKernelDeleteSema(D_0010FC54);
+        sceKernelDeleteSema(D_0010FC44);
+        sceKernelDeleteSema(D_0010FC40);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00090100);
+#endif
 
 void func_0009021C(void) {
     func_00090100(1, 0xFFFF);
@@ -11255,9 +11452,22 @@ s32 Surf_AAB18::ExtendEdge(u8 *buf) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AADDC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void sceKernelDcacheWritebackAll(void);
+struct Surf_AB080_150 { void Method(void *dst, void *src, int n); };
+void Surf_AB080_150::Method(void *dst, void *src, int n) {
+    if ((((u32) dst | (u32) src | (u32) n) & 0xF) != 0) {
+        sce_paf_private_memcpy(dst, src, n);
+    } else {
+        sceKernelDcacheWritebackAll();
+        sceDmacMemcpy(dst, src, n);
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AB080);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_000AB130(struct PafSurfaceObj *arg0) {
     return arg0->pitch * (3 - arg0->unk20);
 }
@@ -11312,9 +11522,34 @@ void func_000AB280(void) {
     func_000AB14C(0, 0xFFFF);
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" extern const char D_000F5A68[];
+struct Node_AB2A0_150 {
+    s32 pad;
+    Node_AB2A0_150 *next;
+    Node_AB2A0_150 *prev;
+};
+struct Obj_AB2A0_150 {
+    const s32 max_cnt;
+    s32 pad4;
+    s32 f8;
+    Node_AB2A0_150 head;
+    s32 count;
+    void *endPtr;
+    s32 sema;
+    Obj_AB2A0_150(s32 maxCnt);
+};
+Obj_AB2A0_150::Obj_AB2A0_150(s32 maxCnt) : max_cnt(maxCnt), f8(0), endPtr(0) {
+    sema = sceKernelCreateSema((void *)D_000F5A68, 0x100, 1, 1, 0);
+    head.next = &head;
+    head.prev = &head;
+    count = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AB2A0);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AB2F4);
+#endif
 #endif
 
 #if FW_VERSION == 250
@@ -11340,9 +11575,93 @@ void func_000AB364(struct PafSemaPool *arg0) {
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00091848);
 
+#if FW_VERSION == 150
+struct FreeNodeAB40C_150 { u32 pad0; FreeNodeAB40C_150 *prev; FreeNodeAB40C_150 *next; u32 size; };
+struct AllocAB40C_150 { u32 align; u32 pad4; u32 freeBytes; FreeNodeAB40C_150 head; void *endPtr; s32 sema; };
+struct Surf_AB40C_150 { s32 Method(s32 align_, s32 size_); };
+s32 Surf_AB40C_150::Method(s32 align_, s32 size_) {
+    AllocAB40C_150 *self = (AllocAB40C_150 *)((s32)this);
+    SemaLock_8A790 lock(&self->sema);
+    if ((u32)size_ == 0) return 0;
+    u32 minAlign = self->align;
+    FreeNodeAB40C_150 *p = self->head.next;
+    size_ = ((u32)size_ + minAlign - 1) & -minAlign;
+    if ((u32)align_ < minAlign) align_ = minAlign;
+    FreeNodeAB40C_150 *head = &self->head;
+    u32 mask = -(u32)align_;
+    for (; p != head; p = p->next) {
+        if (p->size >= (u32)size_) {
+            FreeNodeAB40C_150 *aligned = (FreeNodeAB40C_150 *)(((u32)p + (u32)align_ - 1) & mask);
+            u32 pad = (u32)(aligned - p);
+            if (p->size >= (u32)size_ + pad) {
+                if (pad == 0) {
+                    if (p->size > (u32)size_) {
+                        FreeNodeAB40C_150 *rem = (FreeNodeAB40C_150 *)((u8 *)p + (u32)size_);
+                        rem->prev = p->prev; rem->next = p->next;
+                        p->prev->next = rem; p->next->prev = rem;
+                        rem->size = p->size - (u32)size_;
+                    } else {
+                        p->prev->next = p->next; p->next->prev = p->prev;
+                    }
+                } else {
+                    if (p->size > (u32)size_ + pad) {
+                        FreeNodeAB40C_150 *rem = (FreeNodeAB40C_150 *)((u8 *)aligned + (u32)size_);
+                        rem->next = p->next; rem->prev = p;
+                        rem->size = p->size - ((u32)size_ + pad);
+                        p->next->prev = rem; p->next = rem;
+                    }
+                    p->size = pad;
+                }
+                self->freeBytes -= (u32)size_;
+                return (s32)aligned;
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AB40C);
+#endif
 
+#if FW_VERSION < 200
+struct FreeNodeAB580_150 { u32 pad0; FreeNodeAB580_150 *prev; FreeNodeAB580_150 *next; u32 size; };
+struct AllocAB580_150 { u32 align; u32 pad4; u32 freeBytes; FreeNodeAB580_150 head; void *endPtr; s32 sema; };
+struct Surf_AB580_150 : AllocAB580_150 { s32 Method(FreeNodeAB580_150 *blk, s32 sz_); };
+s32 Surf_AB580_150::Method(FreeNodeAB580_150 *blk, s32 sz_) {
+    u32 sz = (u32) sz_;
+    SemaLock_8A790 lk(&this->sema);
+    if (sz != 0) {
+        u32 al = this->align;
+        sz = (sz + al - 1) & -al;
+        this->freeBytes += sz;
+        FreeNodeAB580_150 *p = this->head.next;
+        while (p != &this->head) {
+            if (blk < p) break;
+            p = p->next;
+        }
+        blk->next = p;
+        blk->prev = p->prev;
+        FreeNodeAB580_150 *prev = p->prev;
+        p->prev = blk;
+        blk->size = sz;
+        prev->next = blk;
+        FreeNodeAB580_150 *cur = blk->prev;
+        for (s32 i = 1; i >= 0; i--) {
+            FreeNodeAB580_150 *nxt = cur->next;
+            if ((u8 *) cur + cur->size == (u8 *) nxt) {
+                cur->size += nxt->size;
+                FreeNodeAB580_150 *nn = nxt->next;
+                cur->next = nn;
+                nn->prev = cur;
+            } else {
+                cur = nxt;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AB580);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -11382,9 +11701,16 @@ extern "C" s32 func_000AB700(void *arg0) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AB700);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void sceKernelDcacheWritebackRange(void *, s32);
+extern "C" void func_000AFABC(paf::SurfaceCLUT *unused, void *addr, s32 size) {
+    sceKernelDcacheWritebackRange(addr, size);
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AFABC);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000AAA54(void) {
     sceKernelDcacheWritebackAll();
 }
@@ -11478,12 +11804,23 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000907CC);
 #endif
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AE39C);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pafmini_078748", func_000B007C);
+extern "C" s32 func_000B007C(s32 *arg0)
+#else
+extern "C" s32 func_000AE39C(s32 *arg0)
+#endif
+{
+    s32 buf[4];
+    if (((s32 (*)(s32, s32 *))func_000ED940)(arg0[1], buf) != 0) {
+        return buf[0];
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

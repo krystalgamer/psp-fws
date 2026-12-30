@@ -521,14 +521,20 @@ extern "C" float func_0010A5A4(float);
 extern const float D_00199E4C;
 #endif
 
+#if FW_VERSION < 200
 #if FW_VERSION == 100
+#define DB628_LOGF func_0010A5A4
+#else
+extern "C" float sce_paf_private_logf(float);
+#define DB628_LOGF sce_paf_private_logf
+#endif
 void Cam_DB628::UpdateProj() {
     float h = this->f334;
     float f = (h * 0.5f) / this->f338;
     this->f33C = f;
     this->mat3D0 = func_0011AF04(f, this->f330 / h, this->f340, this->f344);
-    float a = -func_0010A5A4((this->f330 * 128.0f) / ((this->f33C * 128.0f) + (this->f33C * 128.0f)));
-    float b = func_0010A5A4(2.0f);
+    float a = -DB628_LOGF((this->f330 * 128.0f) / ((this->f33C * 128.0f) + (this->f33C * 128.0f)));
+    float b = DB628_LOGF(2.0f);
     this->i348 = (s32)((a / b) * D_00199E4C);
 }
 #else
@@ -1291,11 +1297,133 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClock7GetTimeERNS0_10datetime_t
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 200
+struct Spin_8593C {
+    u8 pad0[0x344];
+    s32 f344;
+};
+struct Clock_8593C {
+    u8 pad0[0x330];
+    s32 f330;
+    u8 pad334[0x28];
+    s32 f35C;
+    s32 dirty360;
+    u8 pad364[0x1C];
+    u16 year380;
+    u8 month382;
+    u8 day383;
+    u8 hour384;
+    u8 min385;
+    u8 sec386;
+    u8 pad387[0x71];
+    Spin_8593C *w3F8;
+    s32 SetField(u32 field, s32 val);
+    s32 GetField(u32 field, s32 *out);
+    s32 ClampDateTime();
+};
+s32 Clock_8593C::SetField(u32 field, s32 val) {
+    if (this->f330 == 0) {
+        return -1;
+    }
+    if (this->f35C != 0) {
+        return -1;
+    }
+    switch (field) {
+    case 0:
+        if (this->year380 == val) return 0;
+        this->year380 = (u16)val;
+        break;
+    case 1:
+        if (this->month382 == val) return 0;
+        this->month382 = (u8)val;
+        break;
+    case 2:
+        if (this->day383 == val) return 0;
+        this->day383 = (u8)val;
+        break;
+    case 3:
+        if (this->hour384 == val) return 0;
+        this->hour384 = (u8)val;
+        break;
+    case 4:
+        if (this->min385 == val) return 0;
+        this->min385 = (u8)val;
+        break;
+    case 5:
+        if (this->sec386 == val) return 0;
+        this->sec386 = (u8)val;
+        break;
+    default:
+        return -1;
+    }
+    return this->ClampDateTime();
+}
+s32 Clock_8593C::GetField(u32 field, s32 *out) {
+    if (this->f330 == 0) {
+        return -1;
+    }
+    switch (field) {
+    case 0: *out = this->year380; break;
+    case 1: *out = this->month382; break;
+    case 2: *out = this->day383; break;
+    case 3: *out = this->hour384; break;
+    case 4: *out = this->min385; break;
+    case 5: *out = this->sec386; break;
+    case 6: *out = this->w3F8->f344; break;
+    default: return -1;
+    }
+    return 0;
+}
+extern "C" s32 func_000DD220(void *, s32, s32);
+s32 Clock_8593C::ClampDateTime() {
+    s32 ret = 1;
+    if (this->month382 > 12) {
+        this->month382 = 12;
+        ret = 2;
+    } else if (this->month382 == 0) {
+        this->month382 = 1;
+        ret = 2;
+    }
+    s32 maxDay = func_000DD220(this, this->year380, this->month382);
+    if (this->day383 > maxDay) {
+        this->day383 = (u8)maxDay;
+        ret = 2;
+    }
+    if (this->hour384 > 23) {
+        this->hour384 = 23;
+        ret = 2;
+    }
+    if (this->min385 > 59) {
+        this->min385 = 59;
+        ret = 2;
+    }
+    if (this->sec386 > 59) {
+        this->sec386 = 59;
+        ret = 2;
+    }
+    if ((u16)(this->year380 - 2000) >= 100U) {
+        if (this->year380 < 2000) {
+            this->year380 = 2000;
+        } else if (this->year380 >= 2100) {
+            this->year380 = 2099;
+        }
+        this->month382 = 1;
+        this->day383 = 1;
+        this->hour384 = 0;
+        this->min385 = 0;
+        this->sec386 = 0;
+        ret = 2;
+    }
+    this->dirty360 = 1;
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00085868);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_0008593C);
 
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000859C0);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -1456,10 +1584,6 @@ void func_000DD9C8(struct Unk_func_000DD9C8_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDA10);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 200
 struct Obj_841B0_150 : public paf::PhWidget {
     s32 f330;
@@ -1480,14 +1604,49 @@ struct Obj_841B0_150 : public paf::PhWidget {
     paf::PhWidget *a3D0[4];
     paf::PhSpin *a3E0[6];
     paf::PhSpin *w3F8;
+    int ReleaseFocus_150(bool flag);
+    void SetColor_150(const vec4 &c);
+    s32 HandleFocusSwitch(paf::PhEvent *ev);
     s32 SyncSpins();
 };
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000841B0);
+int Obj_841B0_150::ReleaseFocus_150(bool flag) {
+    if (this->f35C != 0) {
+        func_000DDFC8((s32)this, -1);
+    }
+    return paf::PhWidget::ReleaseFocus(flag);
+}
+void Obj_841B0_150::SetColor_150(const vec4 &c) {
+    *(vec4 *)((u8 *)this + 0x210) = clamp4(c, 0.0f, 1.0f);
+    if (this->f330 != 0) {
+        for (s32 i = 0; i < 4; i++) {
+            ((void (*)(void *, const vec4 &))(*(void ***)this->a3D0[i])[0x50 / 4])(this->a3D0[i], c);
+        }
+        for (s32 i = 0; i < 6; i++) {
+            ((void (*)(void *, const vec4 &))(*(void ***)this->a3E0[i])[0x50 / 4])(this->a3E0[i], c);
+        }
+        ((void (*)(void *, const vec4 &))(*(void ***)this->w3F8)[0x50 / 4])(this->w3F8, c);
+    }
+}
+extern const u32 k_pad_841B0[2] = { 0, 0 };
+s32 Obj_841B0_150::HandleFocusSwitch(paf::PhEvent *ev) {
+    u8 key = ((u8 *)ev)[8];
+    if (key == 3) {
+        if (this->focusIdx334 != 0) return 0;
+        goto check_right;
+    }
+    if (key == 4) {
+    check_right:
+        if (this->focusIdx334 != 5 && this->mode358 == 1) return 0;
+        if (this->focusIdx334 != 6 && this->mode358 == 2) return 0;
+    }
+    return paf::PhWidget::HandleFocusSwitchEvent(ev);
+}
+#elif FW_VERSION >= 200
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDA10);
+INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDA68);
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDA68);
-
 void func_000DDAF0(s32 arg0) {
     func_000DDB1C();
     ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateState();
@@ -1586,9 +1745,56 @@ s32 func_0008469C(struct PafMenuListObj *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Spin_DDEDC : public paf::PhSpin {
+    u8 pad330[0x14];
+    s32 sel344;
+};
+struct Clock_DDEDC {
+    u8 pad0[0x330];
+    s32 f330;
+    s32 focusIdx334;
+    s32 order338[7];
+    u8 pad354[4];
+    s32 mode358;
+    u8 pad35C[0x84];
+    Spin_DDEDC *a3E0[6];
+    Spin_DDEDC *w3F8;
+    s32 MoveFocus(s32 dir);
+};
+s32 Clock_DDEDC::MoveFocus(s32 dir) {
+    if (this->f330 == 0) {
+        return -1;
+    }
+    if (dir > 0) {
+        if (this->focusIdx334 < 6) {
+            if (this->focusIdx334 == 5 && this->mode358 == 1) {
+                return 5;
+            }
+            s32 next = ++this->focusIdx334;
+            if (next == 6) {
+                this->w3F8->SetFocus(0, false);
+            } else {
+                this->a3E0[this->order338[next]]->SetFocus(0, false);
+            }
+        }
+    } else {
+        if (this->focusIdx334 > 0) {
+            s32 prev = --this->focusIdx334;
+            this->a3E0[this->order338[prev]]->SetFocus(0, false);
+        }
+    }
+    if (this->order338[this->focusIdx334] == 2) {
+        s32 maxD = func_000DD220(this, ((s32 *)this->a3E0[0])[0x344 / 4], ((s32 *)this->a3E0[1])[0x344 / 4]);
+        this->a3E0[2]->SetMaxSelected(maxD);
+    }
+    return this->focusIdx334;
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DDEDC);
+#endif
 
+#if FW_VERSION >= 150
 #if FW_VERSION >= 150 && FW_VERSION < 200
 struct W_DDFC8_150 {
     void **vt;
@@ -2890,7 +3096,47 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf10PhInfoList6CreateEif);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086270);
+struct Layout_86270_150 {
+    u8 pad0[0x1D8];
+    ChildVec_86270 children;
+    u8 pad1E0[0x324 - 0x1E0];
+    float f324;
+    u8 pad328[8];
+    u8 b330;
+    u8 pad331[0x33C - 0x331];
+    float f33C;
+    float f340;
+    u8 pad344[0x354 - 0x344];
+    u32 flags;
+    paf::PhWidget *w358;
+    Child_86270 *scroll;
+    s32 SetRows(s32 count, float h);
+};
+extern "C" void func_000E10F8(void *);
+s32 Layout_86270_150::SetRows(s32 count, float h) {
+    if (this->b330 != 0) {
+        return -1;
+    }
+    if (count < 0 || h < 0.0f) {
+        return -1;
+    }
+    this->b330 = 1;
+    this->f33C = h;
+    this->f340 = h;
+    if (this->f324 == 0.0f) {
+        this->f324 = 124.0f;
+    }
+    for (ChildIt_86270 it = this->children.begin(); it < this->children.end(); it++) {
+        if ((*it)->IsType(paf::PhScroll::WidgetType())) {
+            this->scroll = *it;
+            break;
+        }
+    }
+    func_000E0308(this, count);
+    ((void (*)(void *)) func_00086FB8)(this);
+    func_000E10F8(this);
+    return 0;
+}
 
 int paf::PhInfoList::SetItemNum(int n) {
     s32 cur;
@@ -3115,7 +3361,31 @@ void Info_E0308::Method(s32 count) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E0308);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Info_E0650_150 {
+    u8 pad0[0x358];
+    void *w358;
+    u32 pad35C;
+    Items_E0650 items;
+    Rows_E0650 rows;
+    void Method(int count);
+};
+void Info_E0650_150::Method(int count) {
+    for (s32 i = 0; i < count; i++) {
+        Row_E0650 row = this->rows.back();
+        for (s32 j = 0; j < 2; j++) {
+            row[j]->DestroyWidget();
+        }
+        this->rows.pop_back();
+    }
+    ((s32 (*)(s32)) func_0007DD34)((s32)this->w358);
+    while (this->items.size() != 0) {
+        Item_E0650 item = this->items.back();
+        if (item.idx < this->rows.size()) break;
+        this->items.pop_back();
+    }
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E0650);
 #endif
 
@@ -3170,7 +3440,28 @@ void Obj_86BC8::HideItem(s32 idx) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_00086FB8);
+struct Obj_86FB8 {
+    u8 pad0[0x324];
+    float h324;
+    u8 pad328[0x14];
+    float y33C;
+    u8 pad340[0x14];
+    s32 flags354;
+    paf::PhWidget *container358;
+    void UpdatePos();
+};
+void Obj_86FB8::UpdatePos() {
+    float y = this->y33C;
+    switch (this->flags354 & 0xF0) {
+    case 0:
+        y += this->h324 * 0.5f;
+        break;
+    case 0x20:
+        y += this->h324;
+        break;
+    }
+    this->container358->SetPos_ontimer(vec4(0.0f, y, 0.0f, 1.0f), 0);
+}
 #endif
 
 #if FW_VERSION == 282
@@ -3326,7 +3617,33 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E12EC);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct V4_E1458 {
+    float x, y, z, w;
+    inline void set(float _x, float _y, float _z, float _w) { x = _x; y = _y; z = _z; w = _w; }
+};
+#if FW_VERSION == 150
+#define V_E1458_0 ((V4_E1458 *)D_001271D0)
+#define V_E1458_1 ((V4_E1458 *)D_001271F0)
+#elif FW_VERSION == 151
+#define V_E1458_0 ((V4_E1458 *)D_00125350)
+#define V_E1458_1 ((V4_E1458 *)D_00125370)
+#elif FW_VERSION == 152
+#define V_E1458_0 ((V4_E1458 *)D_00127C90)
+#define V_E1458_1 ((V4_E1458 *)D_00127CB0)
+#endif
+void func_000E1458(s32 a0, s32 a1) {
+    if (a1 == 0xFFFF && a0 == 1) {
+        V_E1458_0[0].set(-5.0f, 0.0f, 0.0f, 1.0f);
+        V_E1458_0[1].set(5.0f, 0.0f, 0.0f, 1.0f);
+        V_E1458_1[0].set(0.0f, 0.0f, 0.0f, 1.0f);
+        V_E1458_1[1].set(310.0f, 0.0f, 0.0f, 1.0f);
+    }
+}
+extern const u32 D_0011BFF8_pad[2] = {0, 0};
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E1458);
+#endif
 
 void func_000E14F0(void) {
     func_000E1458(1, 0xFFFF);
@@ -4234,7 +4551,41 @@ void func_000E3164(s32 arg0, s32 arg1, paf::PhHandler *arg2) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION == 150
+extern "C" { extern V4_890E8 D_00127220, D_00127250; }
+#define V890E8_0 (*(V4_E1458 *)&D_00127210)
+#define V890E8_1 (*(V4_E1458 *)&D_00127220)
+#define V890E8_2 (*(V4_E1458 *)&D_00127230)
+#define V890E8_3 (*(V4_E1458 *)&D_00127240)
+#define V890E8_4 (*(V4_E1458 *)&D_00127250)
+#elif FW_VERSION == 151
+extern "C" { extern V4_890E8 D_001253A0, D_001253D0; }
+#define V890E8_0 (*(V4_E1458 *)&D_00125390)
+#define V890E8_1 (*(V4_E1458 *)&D_001253A0)
+#define V890E8_2 (*(V4_E1458 *)&D_001253B0)
+#define V890E8_3 (*(V4_E1458 *)&D_001253C0)
+#define V890E8_4 (*(V4_E1458 *)&D_001253D0)
+#elif FW_VERSION == 152
+extern "C" { extern V4_890E8 D_00127CE0, D_00127D10; }
+#define V890E8_0 (*(V4_E1458 *)&D_00127CD0)
+#define V890E8_1 (*(V4_E1458 *)&D_00127CE0)
+#define V890E8_2 (*(V4_E1458 *)&D_00127CF0)
+#define V890E8_3 (*(V4_E1458 *)&D_00127D00)
+#define V890E8_4 (*(V4_E1458 *)&D_00127D10)
+#endif
+void func_000890E8(s32 a0, s32 a1) {
+    if (a1 == 0xFFFF && a0 == 1) {
+        V890E8_0.set(243.3600159f, 20.28000069f, 0.0f, 0.0f);
+        V890E8_1.set(101.4000015f, 6.0f, 0.0f, 1.0f);
+        V890E8_2.set(81.12000275f, 20.28000069f, 0.0f, 0.0f);
+        V890E8_3.set(-11.0f, 6.0f, 0.0f, 1.0f);
+        V890E8_4.set(D_0019A2A0, 0.0f, 0.0f, 1.0f);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000890E8);
+#endif
 
 void func_00089198(void) {
     func_000890E8(1, 0xFFFF);

@@ -7963,7 +7963,7 @@ void func_0005A694(void *);
 void func_0005A694(void);
 #endif
 PafRbNode *func_0005A71C(PafRbNode **root);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_0005A8BC(s32, s32);
 #else
 M2C_UNK func_0005A8BC(M2C_UNK, M2C_UNK);
@@ -8098,7 +8098,11 @@ s32 func_0005C914(void);
 s32 func_0005C920(void);
 s32 func_0005CE3C(s32);
 void func_0005CFC8(void *arg0, s32 arg1);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_0005D268(s32, s32);
+#else
 s32 func_0005D268(s32, s32);
+#endif
 void func_0005D2D8(void *arg0, s32 arg1);
 void func_0005D2EC(void);
 void func_0005D30C(void);
@@ -8196,7 +8200,11 @@ void func_00064100(void *);
 #endif
 void func_00064084(VecHeader *arg0);
 void func_000645FC(void *);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_00065238(void *arg0, void *arg1);
+#else
 s32 func_00065238(s32, s32);
+#endif
 #if FW_VERSION != 100
 s32 func_00065898(s32, s32, s32, s32, s32, s32);
 #endif
@@ -8575,7 +8583,7 @@ M2C_UNK func_00074FA0(...);
 M2C_UNK func_00074FC8(...);
 #endif
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_0007502C(s32, s32);
 #else
 s32 func_0007502C(s32, s32);
@@ -9061,7 +9069,9 @@ void func_0009273C(s32 arg0);
 void func_00092748(s32 arg0);
 s32 func_00092754(s32);
 M2C_UNK func_0009282C(s32);
+#ifndef PAF_OWN_func_00092874
 s32 func_00092874(s32);
+#endif
 s32 func_00092C7C(s32, s32, s32);
 void func_00092CA0(s32 arg0, s32 arg1);
 s32 func_00092CC4(s32 arg0);
@@ -9721,7 +9731,11 @@ void func_000C60B8(void);
 void func_000C61C8(void);
 void func_000C622C(void);
 M2C_UNK func_000C6288(M2C_UNK, s32);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_000C62A8(void);
+#else
 s32 func_000C62A8(void);
+#endif
 #if FW_VERSION != 100
 void func_000C67B8(s32);
 #else
@@ -9748,7 +9762,11 @@ void func_000C7290(s16 arg0);
 s32 func_000C735C(void);
 s32 func_000C7404(void);
 void func_000C7408(s16 arg0);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_000C7448(void);
+#else
 s32 func_000C7448(void);
+#endif
 void func_000C745C(void);
 s32 func_000C7544(s32);
 void func_000C75EC(void);

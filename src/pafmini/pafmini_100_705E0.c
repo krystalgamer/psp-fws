@@ -478,16 +478,29 @@ struct Obj_57C30 : public paf::PhHandler {
 #endif
 
 #if FW_VERSION == 100
+#define F57C30_12 12.0f
+#elif FW_VERSION == 150
+extern "C" { extern const float D_000F2B44; }
+#define F57C30_12 D_000F2B44
+#elif FW_VERSION == 151
+extern "C" { extern const float D_000F0DC4; }
+#define F57C30_12 D_000F0DC4
+#elif FW_VERSION == 152
+extern "C" { extern const float D_000F2B84; }
+#define F57C30_12 D_000F2B84
+#endif
+
+#if FW_VERSION < 200
 s32 Obj_57C30::OnEv(Ev_57C30 *ev) {
     this->paf::PhHandler::HandleKeycodeEvent((paf::PhEvent *)ev);
     if (ev->type4 == 0x11) {
         u32 key = ev->key8;
         switch (key & 0xFF) {
         case 1:
-            if (this->f340 > 0.0f) func_00059350(this, this->f340 - 12.0f);
+            if (this->f340 > 0.0f) func_00059350(this, this->f340 - F57C30_12);
             break;
         case 2:
-            if (this->f340 < this->f338 - this->f324) func_00059350(this, this->f340 + 12.0f);
+            if (this->f340 < this->f338 - this->f324) func_00059350(this, this->f340 + F57C30_12);
             break;
         case 0x1B:
             if (((key >> 8) & 0x80) == 0) this->DoCallBack(0x80001, (paf::PhEvent *)ev);
@@ -502,7 +515,7 @@ s32 Obj_57C30::OnEv(Ev_57C30 *ev) {
 extern "C" void func_00057D80(char *t, s32 ***c);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_00057C30);
 #endif
 
@@ -564,6 +577,27 @@ extern "C" void func_0005A55C(void *);
 #endif
 
 #if FW_VERSION == 100
+#define F7101C_1 1.0f
+#define F7101C_128 128.0f
+#define F7101C_72 72.0f
+#elif FW_VERSION == 150
+extern "C" { extern const float D_000F2B48, D_000F2B4C, D_000F2B50; }
+#define F7101C_1 D_000F2B48
+#define F7101C_128 D_000F2B4C
+#define F7101C_72 D_000F2B50
+#elif FW_VERSION == 151
+extern "C" { extern const float D_000F0DC8, D_000F0DCC, D_000F0DD0; }
+#define F7101C_1 D_000F0DC8
+#define F7101C_128 D_000F0DCC
+#define F7101C_72 D_000F0DD0
+#elif FW_VERSION == 152
+extern "C" { extern const float D_000F2B88, D_000F2B8C, D_000F2B90; }
+#define F7101C_1 D_000F2B88
+#define F7101C_128 D_000F2B8C
+#define F7101C_72 D_000F2B90
+#endif
+
+#if FW_VERSION == 100
 void Obj_7101C::Update() {
     if (this->b331 != 0 && func_00059600(this) != 0) {
         func_0005AA38((S_0005AA38 *)&this->items);
@@ -573,16 +607,16 @@ void Obj_7101C::Update() {
             float max_h = 0.0f;
             for (u32 j = 0; j < this->arr370[i].size(); j++) {
                 W_7101C *w = this->arr370[i][j];
-                ((paf::PhWidget *)w)->SetPos_ontimer(vec4(0.0f, -y, 0.0f, 1.0f), 0);
+                ((paf::PhWidget *)w)->SetPos_ontimer(vec4(0.0f, -y, 0.0f, F7101C_1), 0);
                 w->KillTimerCB(0x01000001);
                 u32 lines = func_000767DC((struct PafWidgetLayout *)this->arr370[i][j]);
                 if (max_lines < lines) {
                     max_lines = lines;
                 }
-                this->arr370[i][j]->vfunc70(0x14, 1.0f);
+                this->arr370[i][j]->vfunc70(0x14, F7101C_1);
                 float val;
                 this->arr370[i][j]->vfunc90(0x20, val);
-                float h = func_0007682C((struct PafWidgetLayout *)this->arr370[i][j]) + val * 128.0f / 72.0f;
+                float h = func_0007682C((struct PafWidgetLayout *)this->arr370[i][j]) + val * F7101C_128 / F7101C_72;
                 if (max_h < h) {
                     max_h = h;
                 }
@@ -1342,7 +1376,9 @@ struct Items_59AB4 : Unk_func_0005AD50_0 {
     void pop_back() { func_0005AD50(this); }
 };
 struct Obj_59AB4 {
-    u8 pad0[0x360];
+    u8 pad0[0x358];
+    void *w358;
+    u32 pad35C;
     Items_59AB4 items;
     Rows_59AB4 rows;
 };
@@ -1425,7 +1461,81 @@ s32 Obj_59600::Update() {
 INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_00059600);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 150
+extern "C" {
+extern const float D_000F2B64, D_000F2B68, D_000F2B6C;
+extern V4_5A8 D_000FD2A0[2], D_000FD2C0[2];
+}
+#define F5976C_702 D_000F2B64
+#define F5976C_117 D_000F2B68
+#define F5976C_10 D_000F2B6C
+#define V5976C_P0 D_000FD2A0
+#define V5976C_P1 D_000FD2C0
+#elif FW_VERSION == 151
+extern "C" {
+extern const float D_000F0DE4, D_000F0DE8, D_000F0DEC;
+extern V4_5A8 D_000FB520[2], D_000FB540[2];
+}
+#define F5976C_702 D_000F0DE4
+#define F5976C_117 D_000F0DE8
+#define F5976C_10 D_000F0DEC
+#define V5976C_P0 D_000FB520
+#define V5976C_P1 D_000FB540
+#elif FW_VERSION == 152
+extern "C" {
+extern const float D_000F2BA4, D_000F2BA8, D_000F2BAC;
+extern V4_5A8 D_000FD2E0[2], D_000FD300[2];
+}
+#define F5976C_702 D_000F2BA4
+#define F5976C_117 D_000F2BA8
+#define F5976C_10 D_000F2BAC
+#define V5976C_P0 D_000FD2E0
+#define V5976C_P1 D_000FD300
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void Info_5976C::Method(s32 count) {
+    for (s32 i = 0; i < count; i++) {
+        PhLabelText_5976C *zero = 0;
+        RowVec_5976C row(2, zero);
+        for (s32 j = 0; j < 2; j++) {
+            row[j] = (PhLabelText_5976C *)new paf::PhLabelText(this->w358, 0);
+            row[j]->vfunc70(0x1B, F5976C_702);
+            row[j]->vfunc70(0x20, F5976C_117);
+            row[j]->vfunc74(0x25, vec4(F5976C_10, F5976C_10, F5976C_10, F5976C_10));
+            row[j]->vfunc74(0x26, vec4(F5976C_10, F5976C_10, F5976C_10, F5976C_10));
+            row[j]->vfunc74(0x10, ((vec4 *)V5976C_P0)[j]);
+            row[j]->vfunc74(0x12, ((vec4 *)V5976C_P1)[j]);
+            row[j]->vfunc6C(0xE, D_000D83B0[j]);
+            row[j]->vfunc6C(0xF, D_000D83B8[j]);
+            row[j]->vfunc68(0x21, D_000D83C0[j]);
+            row[j]->vfunc6C(0x24, D_000D83C4[j]);
+            row[j]->vfunc70(0x14, 0.0f);
+            row[j]->SetColor(this->color210);
+            row[j]->SetAlpha(1, this->f208);
+        }
+        func_0005ABD4((V_ABD4 *)this->arr370, (E_ABD4 *)&row);
+    }
+}
+
+void Info_59AB4::Method(int count) {
+    for (s32 i = 0; i < count; i++) {
+        Row_59AB4 row = this->rows.back();
+        for (s32 j = 0; j < 2; j++) {
+            row[j]->DestroyWidget();
+        }
+        this->rows.pop_back();
+    }
+    func_00069C78((s32)this->w358);
+    while (this->items.size() != 0) {
+        Item_59AB4 item = this->items.back();
+        if (item.idx < this->rows.size()) break;
+        this->items.pop_back();
+    }
+}
+#endif
+
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_0005976C);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_00059AB4);
@@ -1785,7 +1895,39 @@ INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_00073310);
 INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_0007334C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 150
+extern "C" { extern const float D_000F2B98, D_000F2B9C, D_000F2BA0, D_000F2BA4; }
+void func_0005A8BC(s32 a0, s32 a1) {
+    if (a1 == 0xFFFF && a0 == 1) {
+        V5976C_P0[0].set(D_000F2B98, 0.0f, 0.0f, D_000F2B9C);
+        V5976C_P0[1].set(D_000F2BA0, 0.0f, 0.0f, D_000F2B9C);
+        V5976C_P1[0].set(0.0f, 0.0f, 0.0f, D_000F2B9C);
+        V5976C_P1[1].set(D_000F2BA4, 0.0f, 0.0f, D_000F2B9C);
+    }
+}
+#elif FW_VERSION == 151
+extern "C" { extern const float D_000F0E18, D_000F0E1C, D_000F0E20, D_000F0E24; }
+void func_0005A8BC(s32 a0, s32 a1) {
+    if (a1 == 0xFFFF && a0 == 1) {
+        V5976C_P0[0].set(D_000F0E18, 0.0f, 0.0f, D_000F0E1C);
+        V5976C_P0[1].set(D_000F0E20, 0.0f, 0.0f, D_000F0E1C);
+        V5976C_P1[0].set(0.0f, 0.0f, 0.0f, D_000F0E1C);
+        V5976C_P1[1].set(D_000F0E24, 0.0f, 0.0f, D_000F0E1C);
+    }
+}
+#elif FW_VERSION == 152
+extern "C" { extern const float D_000F2BD8, D_000F2BDC, D_000F2BE0, D_000F2BE4; }
+void func_0005A8BC(s32 a0, s32 a1) {
+    if (a1 == 0xFFFF && a0 == 1) {
+        V5976C_P0[0].set(D_000F2BD8, 0.0f, 0.0f, D_000F2BDC);
+        V5976C_P0[1].set(D_000F2BE0, 0.0f, 0.0f, D_000F2BDC);
+        V5976C_P1[0].set(0.0f, 0.0f, 0.0f, D_000F2BDC);
+        V5976C_P1[1].set(D_000F2BE4, 0.0f, 0.0f, D_000F2BDC);
+    }
+}
+#endif
+
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_0005A8BC);
 #endif
 
@@ -2460,6 +2602,59 @@ struct Info_747C0 { s32 Method(s32 dir); };
 #endif
 
 #if FW_VERSION == 100
+#define F747C0_10 1.0f
+#define F747C0_100 100.0f
+#define V747C0_OFF D_0010FB00
+#define V5BF80_SZ0 D_0010FAD0
+#define V5BF80_SZ1 D_0010FAF0
+#define F5BF80_10 1.0f
+#define F74BF8_10 1.0f
+#define F74BF8_600 600.0f
+#elif FW_VERSION == 150
+struct V4_7502C;
+extern "C" {
+extern const float D_000F2CA4, D_000F2CA8, D_000F2CAC, D_000F2CB0, D_000F2CB4;
+extern V4_7502C D_000FD2E0, D_000FD300, D_000FD310;
+}
+#define F747C0_10 D_000F2CA4
+#define F747C0_100 D_000F2CA8
+#define V747C0_OFF D_000FD310
+#define V5BF80_SZ0 D_000FD2E0
+#define V5BF80_SZ1 D_000FD300
+#define F5BF80_10 D_000F2CAC
+#define F74BF8_10 D_000F2CB0
+#define F74BF8_600 D_000F2CB4
+#elif FW_VERSION == 151
+struct V4_7502C;
+extern "C" {
+extern const float D_000F0F24, D_000F0F28, D_000F0F2C, D_000F0F30, D_000F0F34;
+extern V4_7502C D_000FB560, D_000FB580, D_000FB590;
+}
+#define F747C0_10 D_000F0F24
+#define F747C0_100 D_000F0F28
+#define V747C0_OFF D_000FB590
+#define V5BF80_SZ0 D_000FB560
+#define V5BF80_SZ1 D_000FB580
+#define F5BF80_10 D_000F0F2C
+#define F74BF8_10 D_000F0F30
+#define F74BF8_600 D_000F0F34
+#elif FW_VERSION == 152
+struct V4_7502C;
+extern "C" {
+extern const float D_000F2CE4, D_000F2CE8, D_000F2CEC, D_000F2CF0, D_000F2CF4;
+extern V4_7502C D_000FD320, D_000FD340_v152, D_000FD350;
+}
+#define F747C0_10 D_000F2CE4
+#define F747C0_100 D_000F2CE8
+#define V747C0_OFF D_000FD350
+#define V5BF80_SZ0 D_000FD320
+#define V5BF80_SZ1 D_000FD340_v152
+#define F5BF80_10 D_000F2CEC
+#define F74BF8_10 D_000F2CF0
+#define F74BF8_600 D_000F2CF4
+#endif
+
+#if FW_VERSION == 100
 s32 Info_747C0::Method(s32 dir) {
     Obj_747C0 *self = (Obj_747C0 *)((s32)this);
     s32 ok = 0;
@@ -2476,9 +2671,9 @@ s32 Info_747C0::Method(s32 dir) {
     }
     if (!ok) return 0;
     vec4 pos;
-    pos = self->fields[self->cur334]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)) + *(const vec4 *)&D_0010FB00;
+    pos = self->fields[self->cur334]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, F747C0_10)) + *(const vec4 *)&V747C0_OFF;
     self->fields[self->cur334]->SetFocus(0, false);
-    self->w388->SetAnim(0x1000001, 100.0f, 0.0f, 4, pos);
+    self->w388->SetAnim(0x1000001, F747C0_100, 0.0f, 4, pos);
     return 1;
 }
 #endif
@@ -2510,7 +2705,7 @@ struct Obj_5BF80 {
 struct Info_5BF80 { s32 Method(int mode); };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 Info_5BF80::Method(int mode) {
     Obj_5BF80 *self = (Obj_5BF80 *)((int)this);
     vec4 pos;
@@ -2521,9 +2716,9 @@ s32 Info_5BF80::Method(int mode) {
     case 2:
         if (func_0005BF74((Unk_func_0005BF74_0 *)self) == 0) return -1;
         self->mode330 = mode;
-        pos = self->w38C->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        pos = self->w38C->GetPos(0, vec4(0.0f, 0.0f, 0.0f, F5BF80_10));
         self->w388->SetPos(pos);
-        self->w388->vfunc74(0x12, *(const vec4 *)&D_0010FAD0);
+        self->w388->vfunc74(0x12, *(const vec4 *)&V5BF80_SZ0);
         self->w38C->SetFocus(0, false);
         return self->cur334;
     case 0:
@@ -2531,9 +2726,9 @@ s32 Info_5BF80::Method(int mode) {
         func_00074754((paf::PhIPAddr *)self);
         self->mode330 = 0;
         self->cur334 = 0;
-        pos = self->fields[0]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)) + *(const vec4 *)&D_0010FB00;
+        pos = self->fields[0]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, F5BF80_10)) + *(const vec4 *)&V747C0_OFF;
         self->w388->SetPos(pos);
-        self->w388->vfunc74(0x12, *(const vec4 *)&D_0010FAF0);
+        self->w388->vfunc74(0x12, *(const vec4 *)&V5BF80_SZ1);
         self->fields[self->cur334]->SetFocus(0, false);
         return self->cur334;
     default:
@@ -2542,7 +2737,7 @@ s32 Info_5BF80::Method(int mode) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 200 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_0005BF80);
 #endif
 
@@ -2572,9 +2767,9 @@ struct Info_74BF8 { static void Method(void *a0, paf::PhEvent *ev, paf::PhHandle
 void Info_74BF8::Method(void *a0, paf::PhEvent *ev, paf::PhHandler *self) {
     if (func_0005BF74((Unk_func_0005BF74_0 *)self) != 0) return;
     paf::PhWidget *w = *(paf::PhWidget **)((char *)self + 0x388);
-    w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    w->vfunc50(vec4(F74BF8_10, F74BF8_10, F74BF8_10, 0.0f));
     w->KillTimerCB(0x1000002);
-    (*(paf::PhWidget **)((char *)self + 0x388))->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    (*(paf::PhWidget **)((char *)self + 0x388))->SetAnim(0x1000002, F74BF8_600, 0.0f, 0x400, vec4(F74BF8_10, F74BF8_10, F74BF8_10, F74BF8_10));
     paf::PhWidget *w2 = *(paf::PhWidget **)((char *)self + 0x388);
     *((u8 *)w2 + 0x1FE) = 1;
     *((u8 *)w2 + 0x1FF) = 1;
@@ -2713,7 +2908,51 @@ INCLUDE_RODATA("nonmatchings/pafmini_100_705E0", D_00105508);
 INCLUDE_RODATA("nonmatchings/pafmini_100_705E0", D_001055D0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 150
+extern "C" {
+extern const float D_000F2CC0, D_000F2CC4, D_000F2CC8, D_000F2CCC, D_000F2CD0, D_000F2CD4, D_000F2CD8, D_000F2CDC;
+extern V4_7502C D_000FD2F0, D_000FD320;
+}
+void func_0007502C(s32 a0, s32 a1) {
+    if (a1 == 0xFFFF && a0 == 1) {
+        D_000FD2E0.set(D_000F2CC0, D_000F2CC4, 0.0f, 0.0f);
+        D_000FD2F0.set(D_000F2CC8, D_000F2CCC, 0.0f, D_000F2CD0);
+        D_000FD300.set(D_000F2CD4, D_000F2CC4, 0.0f, 0.0f);
+        D_000FD310.set(D_000F2CD8, D_000F2CCC, 0.0f, D_000F2CD0);
+        D_000FD320.set(D_000F2CDC, 0.0f, 0.0f, D_000F2CD0);
+    }
+}
+#elif FW_VERSION == 151
+extern "C" {
+extern const float D_000F0F40, D_000F0F44, D_000F0F48, D_000F0F4C, D_000F0F50, D_000F0F54, D_000F0F58, D_000F0F5C;
+extern V4_7502C D_000FB570, D_000FB5A0;
+}
+void func_0007502C(s32 a0, s32 a1) {
+    if (a1 == 0xFFFF && a0 == 1) {
+        D_000FB560.set(D_000F0F40, D_000F0F44, 0.0f, 0.0f);
+        D_000FB570.set(D_000F0F48, D_000F0F4C, 0.0f, D_000F0F50);
+        D_000FB580.set(D_000F0F54, D_000F0F44, 0.0f, 0.0f);
+        D_000FB590.set(D_000F0F58, D_000F0F4C, 0.0f, D_000F0F50);
+        D_000FB5A0.set(D_000F0F5C, 0.0f, 0.0f, D_000F0F50);
+    }
+}
+#elif FW_VERSION == 152
+extern "C" {
+extern const float D_000F2D00, D_000F2D04, D_000F2D08, D_000F2D0C, D_000F2D10, D_000F2D14, D_000F2D18, D_000F2D1C;
+extern V4_7502C D_000FD330_v152, D_000FD360;
+}
+void func_0007502C(s32 a0, s32 a1) {
+    if (a1 == 0xFFFF && a0 == 1) {
+        D_000FD320.set(D_000F2D00, D_000F2D04, 0.0f, 0.0f);
+        D_000FD330_v152.set(D_000F2D08, D_000F2D0C, 0.0f, D_000F2D10);
+        D_000FD340_v152.set(D_000F2D14, D_000F2D04, 0.0f, 0.0f);
+        D_000FD350.set(D_000F2D18, D_000F2D0C, 0.0f, D_000F2D10);
+        D_000FD360.set(D_000F2D1C, 0.0f, 0.0f, D_000F2D10);
+    }
+}
+#endif
+
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_0007502C);
 #endif
 
@@ -2825,22 +3064,47 @@ struct Spin_7527C {
 #endif
 
 #if FW_VERSION == 100
+#define F7527C_10 1.0f
+#define F7527C_POS 10.0f
+#define F7527C_NEG -10.0f
+#define F7527C_PAD 34.0f
+#elif FW_VERSION == 150
+extern "C" const float D_000F2DC4, D_000F2DC8, D_000F2DCC, D_000F2DD0;
+#define F7527C_10 D_000F2DC4
+#define F7527C_POS D_000F2DC8
+#define F7527C_NEG D_000F2DCC
+#define F7527C_PAD D_000F2DD0
+#elif FW_VERSION == 151
+extern "C" const float D_000F1044, D_000F1048, D_000F104C, D_000F1050;
+#define F7527C_10 D_000F1044
+#define F7527C_POS D_000F1048
+#define F7527C_NEG D_000F104C
+#define F7527C_PAD D_000F1050
+#elif FW_VERSION == 152
+extern "C" const float D_000F2E04, D_000F2E08, D_000F2E0C, D_000F2E10;
+#define F7527C_10 D_000F2E04
+#define F7527C_POS D_000F2E08
+#define F7527C_NEG D_000F2E0C
+#define F7527C_PAD D_000F2E10
+#endif
+
+#if FW_VERSION < 200
 void Spin_7527C::Update() {
     if (this->f348 != this->f344) {
         s32 prev = (this->f348 == -1) ? this->f338 : this->f348;
         s32 cur = this->f344;
         if (this->f333 != 0) {
-            this->items678[prev]->SetPos(mkv_7527c(0.0f, 0.0f, 0.0f, 1.0f));
-            this->items678[prev]->SetPos(mkv_7527c(0.0f, (float)this->f34C * 10.0f, 0.0f, 1.0f), this->f358);
-            this->items678[cur]->SetPos(mkv_7527c(0.0f, (float)this->f34C * -10.0f, 0.0f, 1.0f));
-            this->items678[cur]->SetPos(mkv_7527c(0.0f, 0.0f, 0.0f, 1.0f), this->f358);
-            this->items678[prev]->SetColor(mkv_7527c(1.0f, 1.0f, 1.0f, 0.0f), this->f358);
-            this->items678[cur]->SetColor(mkv_7527c(1.0f, 1.0f, 1.0f, 0.0f));
-            this->items678[cur]->SetColor(mkv_7527c(1.0f, 1.0f, 1.0f, 1.0f), this->f358);
+            this->items678[prev]->SetPos(mkv_7527c(0.0f, 0.0f, 0.0f, F7527C_10));
+            this->items678[prev]->SetPos(mkv_7527c(0.0f, (float)this->f34C * F7527C_POS, 0.0f, F7527C_10), this->f358);
+            this->items678[cur]->SetPos(mkv_7527c(0.0f, (float)this->f34C * F7527C_NEG, 0.0f, F7527C_10));
+            this->items678[cur]->SetPos(mkv_7527c(0.0f, 0.0f, 0.0f, F7527C_10), this->f358);
+            this->items678[prev]->SetColor(mkv_7527c(F7527C_10, F7527C_10, F7527C_10, 0.0f), this->f358);
+            this->items678[cur]->SetColor(mkv_7527c(F7527C_10, F7527C_10, F7527C_10, 0.0f));
+            this->items678[cur]->SetColor(mkv_7527c(F7527C_10, F7527C_10, F7527C_10, F7527C_10), this->f358);
         } else {
-            this->items678[cur]->SetPos(mkv_7527c(0.0f, 0.0f, 0.0f, 1.0f));
-            this->items678[prev]->SetColor(mkv_7527c(1.0f, 1.0f, 1.0f, 0.0f));
-            this->items678[cur]->SetColor(mkv_7527c(1.0f, 1.0f, 1.0f, 1.0f));
+            this->items678[cur]->SetPos(mkv_7527c(0.0f, 0.0f, 0.0f, F7527C_10));
+            this->items678[prev]->SetColor(mkv_7527c(F7527C_10, F7527C_10, F7527C_10, 0.0f));
+            this->items678[cur]->SetColor(mkv_7527c(F7527C_10, F7527C_10, F7527C_10, F7527C_10));
         }
         this->f674 = 1;
     }
@@ -2851,7 +3115,7 @@ void Spin_7527C::Update() {
             vec4 sz;
             w->GetStyleV(0x12, &sz);
             if (sz.x != 0.0f || sz.y != 0.0f) {
-                vec4 pad = mkv_7527c(34.0f, 0.0f, 0.0f, 1.0f);
+                vec4 pad = mkv_7527c(F7527C_PAD, 0.0f, 0.0f, F7527C_10);
                 func_0008A568(&sz, &pad);
             }
             if (this->f333 != 0) {
@@ -2869,7 +3133,7 @@ void Spin_7527C::Update() {
 extern "C" s32 func_000756E4(void **arg0, s32 arg1, s32 arg2);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 200 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_0007527C);
 #endif
 
@@ -3050,11 +3314,17 @@ struct Lbl_75E44 {
 };
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
+#if FW_VERSION >= 151
+extern "C" void func_00076548(Vec_7611C *, s32);
+#define RESIZE_75E44 func_00076548
+#else
+#define RESIZE_75E44 func_0007611C
+#endif
 s32 Obj_75E44::SetCount(s32 count, bool flag) {
     s32 ret = func_000698E4(this, 0, count - 1, flag);
     if (ret != 0) return ret;
-    func_0007611C((Vec_7611C *)&this->vec, count);
+    RESIZE_75E44((Vec_7611C *)&this->vec, count);
     for (s32 i = 0; i < count; i++) {
         this->vec[i] = new Lbl_75E44(this, 0);
         ((s32 (*)(void *, s32, u32))(*(void ***)this->vec[i])[0x6C / 4])(this->vec[i], 0xE, (this->f350 & ~0xF0) | 0x30);
@@ -3109,7 +3379,7 @@ struct Host_76094 {
 };
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_00075E44);
 #endif
 

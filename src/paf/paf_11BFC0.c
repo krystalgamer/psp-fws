@@ -88,7 +88,39 @@ void func_000C2D68(struct PafSurfaceObj *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 sceDisplayWaitVblankStart(void);
+extern "C" s32 sceGuSwapBuffers(...);
+extern "C" s32 sceDmacMemcpy(...);
+extern "C" void func_0011C490(struct PafSurfaceObj *arg0) {
+    s32 ef = ((s32 *)arg0)[0x7C / 4];
+    if (ef > 0 && ((u8 *)arg0)[0x80] != 0) {
+        sceKernelSetEventFlag(ef, 2);
+        sceKernelWaitEventFlag((u32)((s32 *)arg0)[0x7C / 4], 1, 0x10, NULL, NULL);
+    } else {
+        sceDisplayWaitVblankStart();
+    }
+    ((void (*)(...))func_000C45FC)(arg0);
+    if (arg0->unk78 == 0) {
+        if (arg0->unk60 != 0) {
+            if (((s32 *)arg0)[0x7C / 4] <= 0 || ((u8 *)arg0)[0x80] == 0) {
+                sceGuSwapBuffers();
+            }
+        }
+    } else {
+        sceDmacMemcpy(arg0->unk78, func_0011DE74((Surf11DE74 *) arg0, arg0->unk4C), arg0->unk40);
+    }
+}
+
+extern "C" void func_000C73D0(s32 unused, s32 *arg0) {
+    if (arg0 != NULL && sceKernelPollEventFlag(arg0[0x7C / 4], 2, 0, 0) == 0) {
+        if (arg0[0x60 / 4] != 0) {
+            sceGuSwapBuffers();
+        }
+        sceKernelSetEventFlag(arg0[0x7C / 4], 1);
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011C490);
 
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C73D0);
@@ -193,21 +225,30 @@ struct Surf_C2F38 { u8 pad[0x58]; void *f58; u8 pad5C[0x18]; void *pool; };
 extern s32 D_0013BA30;
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+#if FW_VERSION >= 150
+extern "C" void func_000C46C8(void *);
+#endif
 extern "C" void func_000C2F38(void *pool) {
     SemaLk_C2F38 lk(&D_0013BA30);
     for (LinkNode_BA20 *n = D_0013BA20.b; n != &D_0013BA20; n = n->b) {
         if (n == &D_0013BA28) continue;
         Surf_C2F38 *s = n ? (Surf_C2F38 *) ((u8 *) n - 0x10) : 0;
         if (s->pool == pool) {
+#if FW_VERSION == 100
             s->f58 = 0;
             s->pool = 0;
+#else
+            func_000C46C8(s);
+            s->f58 = 0;
+            s->pool = 0;
+#endif
         }
     }
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C2F38);
 #endif
 
@@ -399,7 +440,7 @@ extern "C" s32 func_0011C614(s32);
 extern "C" s32 func_000C5BE4(void *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void Surf_C354C::SetStride(s32 stride) {
     s32 padX = (this->f74 != 0 && (this->w & (this->w - 1)) != 0) ? 1 : 0;
     s32 padY = (this->f74 != 0 && (this->h & (this->h - 1)) != 0) ? 1 : 0;
@@ -420,6 +461,9 @@ void Surf_C354C::SetStride(s32 stride) {
     this->f4C = 0;
     this->f50 = 0;
     func_0000C8BC((s32) &this->f6C, 0);
+#if FW_VERSION >= 150
+    func_0000C934((s32) &this->f70, 0);
+#endif
     this->f60 = 0;
     this->f68 = func_000C5BE4(this);
     Node_C354C *head = *(Node_C354C **) &D_0013BA20;
@@ -431,7 +475,7 @@ void Surf_C354C::SetStride(s32 stride) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C354C);
 #endif
 
@@ -529,7 +573,9 @@ INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_001317F0);
 INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_00131834);
 
 INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_00131874);
+#endif
 
+#if FW_VERSION < 200
 struct Surf11D1FC {
     u8 pad0[0x48];
     s32 unk48;
@@ -539,7 +585,6 @@ struct Surf11D1FC {
 };
 extern "C" void *D_0013BA14;
 extern "C" void *D_0013BA18;
-extern "C" s32 func_0011D2A8(void *, float, float, float, float);
 struct S_0011D3A0;
 extern "C" s32 func_0011D3A0(void *);
 
@@ -549,7 +594,7 @@ s32 Surf11D1FC::SetMode(s32 mode, s32 val) {
         case 0:
             this->unk4C = val;
             if (this == D_0013BA14) {
-                func_0011D2A8(this, 0.0f, 0.0f, 1.0f, 1.0f);
+                ((s32 (*)(void *, float, float, float, float))func_0011D2A8)(this, 0.0f, 0.0f, 1.0f, 1.0f);
             }
             break;
         case 1:
@@ -1193,10 +1238,11 @@ struct Surf11DFF8 {
 struct Surf_11DFF8 { void Method(); };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void Surf11DFF8::Method() {
     PafSemaLock lk(&D_0013BA30);
     LinkNode_BA20 *node = &this->node;
+#if FW_VERSION == 100
     this->node.a->b = node->b;
     node->b->a = this->node.a;
     for (LinkNode_BA20 *p = D_0013BA20.b; p != &D_0013BA20; p = p->b) {
@@ -1210,10 +1256,26 @@ void Surf11DFF8::Method() {
             return;
         }
     }
+#else
+    for (LinkNode_BA20 *p = D_0013BA20.b; p != &D_0013BA20; p = p->b) {
+        if (p == &D_0013BA28 || this->unk68 >= (p ? (Surf11DFF8 *) ((u8 *) p - 0x10) : 0)->unk68) {
+            LinkNode_BA20 *node = &this->node;
+            this->node.a->b = node->b;
+            node->b->a = this->node.a;
+            LinkNode_BA20 *prev = p->a;
+            this->node.a = prev;
+            node->b = prev->b;
+            LinkNode_BA20 *old = prev->b;
+            prev->b = node;
+            old->a = node;
+            return;
+        }
+    }
+#endif
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 282
+#if (FW_VERSION >= 200 && FW_VERSION < 270) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011DFF8);
 #endif
 
@@ -1425,7 +1487,7 @@ INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_0019D390);
 extern const char D_00131874[];
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 M2C_UNK func_0011E784(s32 init, s32 prio) {
     if (((prio == 0xFFFF) & (init == 1)) == 0) {
         goto fini;
@@ -1434,11 +1496,19 @@ M2C_UNK func_0011E784(s32 init, s32 prio) {
     D_0013BA20.b = &D_0013BA20;
     D_0013BA28.a = &D_0013BA28;
     D_0013BA28.b = &D_0013BA28;
+#if FW_VERSION == 100
     D_0013BA30 = sceKernelCreateSema(D_00131874, 0x100, 1, 1, NULL);
     D_0013BA34 = sceKernelCreateSema(D_00131874, 0x100, 1, 1, NULL);
     D_0013BA3C.pad = (s32)&D_0013BA3C;
     D_0013BA3C.next = &D_0013BA3C;
     D_0013BA44 = sceKernelCreateSema(D_00131874, 0x100, 1, 1, NULL);
+#else
+    D_0013BA30 = sceKernelCreateSema("ScePafMutex", 0x100, 1, 1, NULL);
+    D_0013BA34 = sceKernelCreateSema("ScePafMutex", 0x100, 1, 1, NULL);
+    D_0013BA3C.pad = (s32)&D_0013BA3C;
+    D_0013BA3C.next = &D_0013BA3C;
+    D_0013BA44 = sceKernelCreateSema("ScePafMutex", 0x100, 1, 1, NULL);
+#endif
 fini:
     if ((prio == 0xFFFF) & (init == 0)) {
         sceKernelDeleteSema(D_0013BA44);

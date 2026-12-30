@@ -155,15 +155,20 @@ struct Spin_E32CC {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void Spin_E32CC::Update() {
     if (this->f348 != this->f344) {
         s32 prev = (this->f348 == -1) ? this->f338 : this->f348;
         s32 cur = this->f344;
         if (this->f333 != 0) {
             this->items678[prev]->SetPos(mkv_e32cc(0.0f, 0.0f, 0.0f, 1.0f));
+#if FW_VERSION == 100
             this->items678[prev]->SetPos(mkv_e32cc(0.0f, (float)this->f34C * 10.0f, 0.0f, 1.0f), this->f358);
             this->items678[cur]->SetPos(mkv_e32cc(0.0f, (float)this->f34C * -10.0f, 0.0f, 1.0f));
+#else
+            this->items678[prev]->SetPos(mkv_e32cc(0.0f, (float)this->f34C * 5.0f, 0.0f, 1.0f), this->f358);
+            this->items678[cur]->SetPos(mkv_e32cc(0.0f, (float)this->f34C * -5.0f, 0.0f, 1.0f));
+#endif
             this->items678[cur]->SetPos(mkv_e32cc(0.0f, 0.0f, 0.0f, 1.0f), this->f358);
             this->items678[prev]->SetColor(mkv_e32cc(1.0f, 1.0f, 1.0f, 0.0f), this->f358);
             this->items678[cur]->SetColor(mkv_e32cc(1.0f, 1.0f, 1.0f, 0.0f));
@@ -182,7 +187,11 @@ void Spin_E32CC::Update() {
             vec4 sz;
             w->GetStyleV(0x12, &sz);
             if (sz.x != 0.0f || sz.y != 0.0f) {
+#if FW_VERSION == 100
                 vec4 pad = mkv_e32cc(34.0f, 0.0f, 0.0f, 1.0f);
+#else
+                vec4 pad = mkv_e32cc(40.0f, 0.0f, 0.0f, 1.0f);
+#endif
                 func_00118BEC(&sz, &pad);
             }
             if (this->f333 != 0) {
@@ -486,15 +495,26 @@ struct Host_E40D0 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void Host_E40D0::Update() {
     float x = 0.0f;
+#if FW_VERSION == 100
     u32 f = this->flags;
     if (f & 1) {
         x = -17.0f;
     } else if (f & 2) {
         x = 17.0f;
     }
+#else
+    switch (this->flags & 0xF) {
+    case 1:
+        x = -20.0f;
+        break;
+    case 2:
+        x = 20.0f;
+        break;
+    }
+#endif
     vec4 v;
     v.x = x;
     v.y = 0.0f;
@@ -595,7 +615,12 @@ extern "C" void func_0008A2D0(V_0008A2D0 *a, int n) {
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_0008A2D0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_00097E48(char *, int, bool);
+extern "C" s32 func_000F0E3C(char *a0, int a1, bool a2) {
+    return func_00097E48(a0, a1, a2);
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_000F0E3C);
 #endif
 
