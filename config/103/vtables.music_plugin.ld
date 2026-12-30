@@ -264,3 +264,4 @@ func_000574F4 = func_0002DAB0;
 func_00036448 = _ZN14Class_0005E7989FindEntryEi;
 func_00036598 = _ZN14Class_0005E7989GetStringEiPci;
 _ZN14Class_0005E7184ReadEi = func_00035B4C;
+__divdi3 = func_00058090;

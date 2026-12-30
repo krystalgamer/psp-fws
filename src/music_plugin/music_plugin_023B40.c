@@ -34,8 +34,8 @@ extern "C" s32 func_00023B40(s32 *arg0, s32 arg1, const char *arg2) {
     return r;
 }
 
-void func_00023BFC(s32 arg0) {
-    func_00023870(__builtin_allegrex_min(sceIoClose(arg0), 0));
+s32 func_00023BFC(s32 arg0) {
+    return func_00023870(__builtin_allegrex_min(sceIoClose(arg0), 0));
 }
 
 s32 func_00023C28(s32 arg0) {
