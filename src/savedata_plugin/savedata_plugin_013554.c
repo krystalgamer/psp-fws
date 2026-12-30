@@ -866,15 +866,17 @@ s32 func_00014B5C(const char *pDirName, const char *pFileName) {
     }
     return 1;
 }
+#endif
 
+#if FW_VERSION < 201
 s32 func_00014C34(s32 arg0) {
     char path[0xE0];
 
+#if FW_VERSION == 100
     sce_paf_private_sprintf(path, "%s/%s/%s", &D_000228C8, arg0, D_00022914);
+#else
+    sce_paf_private_sprintf(path, (const char *) &D_00021530, &D_000228C8, arg0, "PARAM.SFO");
+#endif
     return func_00015068(path) == 1;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00014C34);
 #endif

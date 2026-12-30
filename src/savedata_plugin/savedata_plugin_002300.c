@@ -324,29 +324,34 @@ extern "C" void func_00003B70(s32 arg0, s32 arg1) {
 #if FW_VERSION < 201
 extern const char D_000209CC[16];
 extern "C" s32 func_000063BC(void *a, void *b, s32 c);
+extern "C" s32 func_00006DD8(void *a, void *b, s32 c);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern "C" s32 func_00003C08(SuPageCtx *arg0, s32 arg1) {
     SuHost *temp_a0;
     void *page;
     if (arg0 == NULL) return 0;
     temp_a0 =  arg0->host;
+#if FW_VERSION < 150
     page = temp_a0->GetView24()->PageRoot(D_000209CC);
+#else
+    page = temp_a0->GetView24()->PageRoot("page_operate");
+#endif
     if (page == 0) return 0;
     switch (arg0->host->mode30) {
     case 0:
+#if FW_VERSION < 150
         return func_000063BC(page, arg0, arg1);
+#else
+        return func_00006DD8(page, arg0, arg1);
+#endif
     case 1:
         return func_00009F20((s32) page, (SuStateObj *)(arg0), arg1);
     default:
         return 0;
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00003C08);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
