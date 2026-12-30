@@ -1205,7 +1205,37 @@ void func_000D433C(s32 arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D435C);
 
+#if FW_VERSION < 201
+struct Meta_D45E8 {
+    u8 raw[0x84];
+};
+struct Obj_D45E8 {
+    u8 pad0[0x3BFC];
+    u16 idx[52];
+    struct Meta_D45E8 meta[50];
+};
+s32 func_000D46D4(struct Meta_D45E8 *, struct Meta_D45E8 *);
+void func_000D45E8(struct Obj_D45E8 *a0, u32 a1, u32 a2) {
+    struct Meta_D45E8 *meta;
+    u32 i;
+    if (a1 >= 0x33 || a2 >= 0x33) {
+        return;
+    }
+    meta = a0->meta;
+    for (i = a1; i < a2; i++) {
+        u32 j;
+        for (j = a2; j > i; j--) {
+            if (func_000D46D4(&meta[a0->idx[j - 1]], &meta[a0->idx[j]]) > 0) {
+                u16 t = a0->idx[j - 1];
+                a0->idx[j - 1] = a0->idx[j];
+                a0->idx[j] = t;
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D45E8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D46D4);
 
