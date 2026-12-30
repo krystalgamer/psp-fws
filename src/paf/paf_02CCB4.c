@@ -133,19 +133,50 @@ extern "C" void func_0002FB08(struct PSJSDomObj *arg0) {
     PSJSObject::operator delete((void *) arg0);
 }
 
-INCLUDE_ASM("nonmatchings/paf_02CCB4", func_0002D4B8);
+Class_00170818::Class_00170818(PSJSContext const &c, s32 **v) : PSJSObject(c), unk1C(*v) {
+    if (unk1C) {
+        *unk1C = *unk1C + 1;
+    }
+    PSJSValue *s = (PSJSValue *)(*(char **)&c + 0xE4);
+    proto = *s;
+}
 
-INCLUDE_ASM("nonmatchings/paf_02CCB4", func_0002FBD0);
+s32 func_0002FC40(s32 arg0, s32 arg1) {
+    return arg1 == (s32) &D_001705A0;
+}
 
-INCLUDE_ASM("nonmatchings/paf_02CCB4", func_0002FC40);
+s32 func_0002FC54(PSJSObject *arg0, s32 arg1) {
+    s32 var_a2;
 
-INCLUDE_ASM("nonmatchings/paf_02CCB4", func_0002FC54);
+    var_a2 = 1;
+    if ((s32) arg1 != (s32) &D_001705A0) {
+        var_a2 = ((s32) arg0->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
+    }
+    return var_a2;
+}
 
-INCLUDE_ASM("nonmatchings/paf_02CCB4", func_0002FC88);
+M2C_UNK *func_0002FC88(void) {
+    return &D_001705A0;
+}
 
-INCLUDE_ASM("nonmatchings/paf_02CCB4", func_0002FC94);
+extern "C" void *func_0002FC94(void **t, char *s) {
+    void *q = *(void **)(s + 0x18);
+    s32 *x = (s32 *)PSJSValueImpl::NewFromPool(*(PSJSContext const *)q, *(psjsstring const *)(s + 0x1C));
+    *t = x;
+    if (x) *x = *x + 1;
+    return t;
+}
 
-INCLUDE_ASM("nonmatchings/paf_02CCB4", func_0002FCE0);
+extern "C" int func_0002FCE0(int *p, int *n, void *out) {
+    int *ctx = (int *)p[6];
+    int key = n[0];
+    if (__builtin_expect(key != ((int **)ctx)[0][0xB4 / 4], 0)) return (int)(((PSJSObject *)(p))->PSJSObject::GetAttr(*(psjsname const *)(n), (PSJSValue *)(out)));
+    if (out) {
+        int *q = (int *)p[7];
+        ((PSJSValue *)(out))->operator=((PSJSValueImpl *)((void *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(ctx), (int)(q ? q[1] : 0)))));
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 200

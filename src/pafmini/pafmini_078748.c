@@ -24,6 +24,7 @@
 #define PAFMINI_LIBFONT_OWN
 #endif
 
+#define PAF_OWN_func_00092874 1
 #include "pafmini_decls.h"
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -196,7 +197,12 @@ M2C_UNK func_00078850(struct PafTimerOwner *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00092874(s32 **a0, s32 a1) {
+    s32 *p = a0[0x1C / 4];
+    if (p != 0) p[0x194 / 4] = a1;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00092874);
 #endif
 
@@ -2198,7 +2204,16 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00097404);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009755C);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_00097B10(s32 *a0) {
+    if (a0[0x1548 / 4] != 2) return 1;
+    s32 p = a0[0x280 / 4];
+    if (p != 0 && ((s32 (*)(s32)) func_0004BE34)(p) != 0) return 1;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00097B10);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00097B64);
 

@@ -1,5 +1,7 @@
 /* compiler[100]: 1.5.1 */
+/* compiler[150]: 1.7.1 */
 /* cflags[100]: -O0 */
+/* cflags[150,151,152]: -O2 */
 /* cflags: -O1 */
 #include "common.h"
 #include "pafmini_decls.h"
@@ -632,7 +634,17 @@ void func_000CC4EC(void) {
 
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_000CC4F4(void) {
+    u8 *p = (u8 *)&D_00122258;
+    u16 v = *(u16 *)(p + 0x3F86);
+    *(u16 *)(p + 0x18BC) = 0;
+    *(u16 *)(p + 0x18BE) = v;
+    *(u16 *)(p + 0x18BA) = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CC4F4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CC510);
 
@@ -706,13 +718,32 @@ INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CEBC0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CEC1C);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_000CECD8(s32 arg0);
+s32 func_000CEC98(s32 arg0) {
+    s32 temp_a0 = arg0 & 0xFF;
+    s32 var_v1 = 1;
+    if ((u32) ((temp_a0 + 0x4A) & 0xFF) >= 0xFU) {
+        var_v1 = func_000CECD8(temp_a0);
+    }
+    return var_v1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CEC98);
+#endif
 
 s32 func_000CECD8(s32 arg0) {
     return (u32) ((arg0 + 0x36) & 0xFF) < 5U;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_000CECE8(s16 arg0) {
+    if (arg0 == 0xDE) return 1;
+    return arg0 == 0xDF;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CECE8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CED08);
 

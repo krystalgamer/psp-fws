@@ -10,10 +10,18 @@
 #include "paf_decls.h"
 
 #if FW_VERSION < 200
+#if FW_VERSION >= 150
+extern paf::CriticalSection D_00129380;
+#endif
 struct DispatchLock_16744 {
+#if FW_VERSION < 150
     s32 st;
     DispatchLock_16744() { st = sceKernelSuspendDispatchThread(); }
     ~DispatchLock_16744() { sceKernelResumeDispatchThread(st); }
+#else
+    inline DispatchLock_16744() { D_00129380.Enter(); }
+    inline ~DispatchLock_16744() { D_00129380.Leave(); }
+#endif
 };
 
 struct RcObj_16744 {
@@ -39,7 +47,11 @@ struct ValImpl_16744 {
 };
 
 struct Ctx_16744 {
+#if FW_VERSION < 150
     u8 pad00[0x50];
+#else
+    u8 pad00[0x54];
+#endif
     void *res50;
     u8 pad54[0x148 - 0x54];
     psjsname n148;
@@ -84,33 +96,33 @@ void func_00034880(void *, u8 *, void **);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 Node_16744::GetAttr1(const psjsname &name, PSJSValue *out) {
     Ctx_16744 *ctx = ctx20;
     if (name == ctx->n148) {
         if (out != 0) {
-            if (v44.impl != 0 && ((ValImpl_16744 *)v44.impl)->type != 0) {
-                *out = v44;
-                return 1;
-            }
-            DispatchLock_16744 lock;
-            Widget_16744 *w = *(Widget_16744 **)func_0003F340(dom1C);
-            if (w != 0) {
-                RcPtr_16744 surf;
-                w->GetTex(&surf, 0);
-                if (surf.IsValid()) {
-                    ((void (*)(void *))PAF_Resource_DOMGetNodeType)(dom1C);
-                    u8 *data = ((u8 *(*)(void *))PAF_Resource_DOMGetNodeData)(dom1C);
-                    void *found;
-                    if (data != 0) {
-                        ((void (*)(void *, u8 *, void **))func_00034880)(ctx20->res50, data + 0x40, &found);
-                    }
-                    if (found != 0) {
-                        *out = func_000097F8(ctx20, found);
+            if (v44.impl == 0 || ((ValImpl_16744 *)v44.impl)->type == 0) {
+                DispatchLock_16744 lock;
+                Widget_16744 *w = *(Widget_16744 **)func_0003F340(dom1C);
+                if (w != 0) {
+                    RcPtr_16744 surf;
+                    w->GetTex(&surf, 0);
+                    if (surf.IsValid()) {
+                        ((void (*)(void *))PAF_Resource_DOMGetNodeType)(dom1C);
+                        u8 *data = ((u8 *(*)(void *))PAF_Resource_DOMGetNodeData)(dom1C);
+                        void *found;
+                        if (data != 0) {
+                            ((void (*)(void *, u8 *, void **))func_00034880)(ctx20->res50, data + 0x40, &found);
+                        }
+                        if (found != 0) {
+                            *out = func_000097F8(ctx20, found);
+                        }
                     }
                 }
-            }
-            if (out->impl == 0 || ((ValImpl_16744 *)out->impl)->type == 0) {
+                if (out->impl == 0 || ((ValImpl_16744 *)out->impl)->type == 0) {
+                    *out = v44;
+                }
+            } else {
                 *out = v44;
             }
         }
@@ -150,7 +162,7 @@ struct SurfaceObj_16744 : public PSJSObject {      /* script object that owns a 
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 inline void Node_16744::BindCallback(s32 i, s32 id, void (*handler)(paf::PhWidget *, paf::PhEvent *, void *), const PSJSValue &val) {
     this->callbacks[i].Assign(*this->context, val.impl);
     DispatchLock_16744 lock;
@@ -207,7 +219,7 @@ void Node_16744::SetAttr1(const psjsname &name, const PSJSValue &val) {
 INCLUDE_ASM("nonmatchings/paf_016744", func_0001697C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 inline void Node_16744::ResetCallback(s32 i, s32 id) {
     this->callbacks[i] = PSJSValueImpl::NewFromPool(*this->context);
     DispatchLock_16744 lock;
@@ -513,9 +525,14 @@ INCLUDE_RODATA("nonmatchings/paf_016744", D_0016F588);
 
 #if FW_VERSION < 200
 struct PSJSWidgetLock {
+#if FW_VERSION < 150
     s32 state;
     PSJSWidgetLock() { state = sceKernelSuspendDispatchThread(); }
     ~PSJSWidgetLock() { sceKernelResumeDispatchThread(state); }
+#else
+    inline PSJSWidgetLock() { D_00129380.Enter(); }
+    inline ~PSJSWidgetLock() { D_00129380.Leave(); }
+#endif
 };
 struct PSJSWidgetObj {
     u8 pad00[0x1C];
@@ -560,7 +577,7 @@ struct PSJSWidgetVt {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 PSJSWidgetVal::Fn1(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v) {
     float x = 0.0f, y = 0.0f, z = 0.0f;
     if (argc > 0) {
@@ -750,12 +767,11 @@ struct Obj_181F8 {
     s32 f1C;
 };
 static inline Obj_181F8 *cast_181F8(PSJSObject *o) {
-    if (__builtin_expect(o->IsSubClass((const u16 *)&D_0016F3E8) != 0, 1)) return (Obj_181F8 *)o;
-    return 0;
+    return o->IsSubClass((const u16 *)&D_0016F3E8) ? (Obj_181F8 *)o : 0;
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 int PSJSBuiltins::Widget_Fn1(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     if (argc > 0) {
         Obj_181F8 *o1 = (Obj_181F8 *)self.GetObject();
@@ -763,10 +779,15 @@ int PSJSBuiltins::Widget_Fn1(const PSJSContext &ctx, const PSJSValue &self, int,
         if (raw != 0) {
             Obj_181F8 *o2 = cast_181F8(raw);
             if (o2 != 0) {
+#if FW_VERSION < 150
                 s32 t0 = sceKernelSuspendDispatchThread();
                 s32 k = o1->f1C;
                 Lk_181F8 lk(t0);
                 paf::PhWidget *w1 = *(paf::PhWidget **)func_0003F340(k);
+#else
+                PSJSWidgetLock lk;
+                paf::PhWidget *w1 = *(paf::PhWidget **)func_0003F340(o1->f1C);
+#endif
                 paf::PhWidget *w2 = *(paf::PhWidget **)func_0003F340(o2->f1C);
                 if ((w1 != 0) & (w2 != 0)) {
                     vec4 z1, z2;
@@ -792,7 +813,7 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_00017A58);
 struct LkPageActivate { s32 state; LkPageActivate(s32 s) { state = s; } ~LkPageActivate() { sceKernelResumeDispatchThread(state); } };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 PSJSBuiltins::Widget_Fn2(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
     PSJSValueImpl *impl = self->impl;
     s32 o;
@@ -802,9 +823,14 @@ s32 PSJSBuiltins::Widget_Fn2(PSJSContext const *ctx, PSJSValue *self, int ct, in
         o = 0;
     }
     {
+#if FW_VERSION < 150
         s32 t0 = sceKernelSuspendDispatchThread();
         s32 k = *(s32 *) (o + 0x1C);
         LkPageActivate lock(t0);
+#else
+        PSJSWidgetLock lock;
+        s32 k = *(s32 *) (o + 0x1C);
+#endif
         s32 *r = (s32 *) func_0003F340(k);
         paf::PhWidget *w = (paf::PhWidget *) *r;
         if (w != 0) {
@@ -816,15 +842,11 @@ s32 PSJSBuiltins::Widget_Fn2(PSJSContext const *ctx, PSJSValue *self, int ct, in
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_016744", func_00017B24);
-#endif
-
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_016744", func_00018328);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 PSJSBuiltins::Widget_Fn3(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
     float v[4];
     v[0] = 0.0f;
@@ -849,9 +871,14 @@ s32 PSJSBuiltins::Widget_Fn3(PSJSContext const *ctx, PSJSValue *self, int ct, in
         o = (s32) impl->obj;
     }
     {
+#if FW_VERSION < 150
         s32 t0 = sceKernelSuspendDispatchThread();
         s32 k = *(s32 *) (o + 0x1C);
         LkPageActivate lock(t0);
+#else
+        PSJSWidgetLock lock;
+        s32 k = *(s32 *) (o + 0x1C);
+#endif
         s32 *r = (s32 *) func_0003F340(k);
         paf::PhWidget *w = (paf::PhWidget *) *r;
         if (w != 0) {
@@ -865,7 +892,7 @@ s32 PSJSBuiltins::Widget_Fn3(PSJSContext const *ctx, PSJSValue *self, int ct, in
 INCLUDE_ASM("nonmatchings/paf_016744", func_000183FC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 PSJSWidgetVal::Fn7(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v) {
     PSJSWidgetObj *obj = self_v->ToObj();
     vec4 pos;
@@ -912,15 +939,20 @@ struct W_186B4 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 PSJSBuiltins::Widget_Fn4(const PSJSContext &ctx, const PSJSValue &self, s32 arg2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
     PSJSObject *obj = self.GetObject();
     vec4 v;
     W_186B4 *w;
     {
+#if FW_VERSION < 150
         s32 s = sceKernelSuspendDispatchThread();
         s32 key = *(s32 *) ((char *) obj + 0x1C);
         Lk_186B4 lk(s);
+#else
+        PSJSWidgetLock lk;
+        s32 key = *(s32 *) ((char *) obj + 0x1C);
+#endif
         w = *(W_186B4 **) func_0003F340(key);
         if (w != NULL) {
             v = w->Get320();
@@ -944,9 +976,14 @@ s32 PSJSBuiltins::Widget_Fn5(const PSJSContext &ctx, const PSJSValue &self, s32 
     vec4 v;
     W_186B4 *w;
     {
+#if FW_VERSION < 150
         s32 s = sceKernelSuspendDispatchThread();
         s32 key = *(s32 *) ((char *) obj + 0x1C);
         Lk_186B4 lk(s);
+#else
+        PSJSWidgetLock lk;
+        s32 key = *(s32 *) ((char *) obj + 0x1C);
+#endif
         w = *(W_186B4 **) func_0003F340(key);
         if (w != NULL) {
             v = w->Get230();
@@ -970,7 +1007,7 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_000186B4);
 INCLUDE_ASM("nonmatchings/paf_016744", func_00018830);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 PSJSWidgetVal::Fn8(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v) {
     PSJSWidgetObj *obj = self_v->ToObj();
     vec4 col;
@@ -1030,15 +1067,20 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_000189AC);
 INCLUDE_ASM("nonmatchings/paf_016744", func_00018B4C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 PSJSBuiltins::Widget_Fn6(const PSJSContext &ctx, const PSJSValue &self, s32 arg2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
     PSJSObject *obj = self.GetObject();
     vec4 v;
     paf::PhWidget *w;
     {
+#if FW_VERSION < 150
         s32 s = sceKernelSuspendDispatchThread();
         s32 key = *(s32 *) ((char *) obj + 0x1C);
         Lk_186B4 lk(s);
+#else
+        PSJSWidgetLock lk;
+        s32 key = *(s32 *) ((char *) obj + 0x1C);
+#endif
         w = *(paf::PhWidget **) func_0003F340(key);
         if (w != NULL) {
             void (*fn)(void *, s32, vec4 *) = *(void (**)(void *, s32, vec4 *)) (*(char **) w + 0x94);
@@ -1066,7 +1108,7 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_00018CF4);
 struct Lk18E88 { s32 state; Lk18E88(s32 s) { state = s; } ~Lk18E88() { sceKernelResumeDispatchThread(state); } };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 PSJSBuiltins::Widget_Fn7(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
     float a = 0.0f, c = 0.0f, b = 0.0f, d = 0.0f;
     if (argc > 0) {
@@ -1087,9 +1129,14 @@ s32 PSJSBuiltins::Widget_Fn7(PSJSContext const *ctx, PSJSValue *self, int ct, in
         o = (s32) impl->obj;
     }
     {
+#if FW_VERSION < 150
         s32 t0 = sceKernelSuspendDispatchThread();
         s32 k = *(s32 *) (o + 0x1C);
         Lk18E88 lock(t0);
+#else
+        PSJSWidgetLock lock;
+        s32 k = *(s32 *) (o + 0x1C);
+#endif
         void **r = (void **) func_0003F340(k);
         paf::PhWidget *p = (paf::PhWidget *) *r;
         if (p) {
@@ -1112,7 +1159,7 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_00018E88);
 struct Lk18FDC { s32 state; Lk18FDC(s32 s) { state = s; } ~Lk18FDC() { sceKernelResumeDispatchThread(state); } };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 PSJSBuiltins::Widget_Fn8(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
     float a = 0.0f, c = 0.0f, b = 0.0f, d = 0.0f;
     if (argc > 0) {
@@ -1133,9 +1180,14 @@ s32 PSJSBuiltins::Widget_Fn8(PSJSContext const *ctx, PSJSValue *self, int ct, in
         o = (s32) impl->obj;
     }
     {
+#if FW_VERSION < 150
         s32 t0 = sceKernelSuspendDispatchThread();
         s32 k = *(s32 *) (o + 0x1C);
         Lk18FDC lock(t0);
+#else
+        PSJSWidgetLock lock;
+        s32 k = *(s32 *) (o + 0x1C);
+#endif
         void **r = (void **) func_0003F340(k);
         paf::PhWidget *p = (paf::PhWidget *) *r;
         if (p) {
@@ -1154,7 +1206,7 @@ s32 PSJSBuiltins::Widget_Fn8(PSJSContext const *ctx, PSJSValue *self, int ct, in
 INCLUDE_ASM("nonmatchings/paf_016744", func_00018FDC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 PSJSWidgetVal::Fn10(void *ctx, PSJSWidgetVal *self_v, s32 a2, s32 argc, PSJSWidgetVal *argv, void *ret_v) {
     float r = 1.0f, g = 1.0f, b = 1.0f, a = 1.0f, t = 0.0f;
     if (argc > 0) {
@@ -1193,7 +1245,7 @@ INCLUDE_ASM("nonmatchings/paf_016744", func_00019130);
 struct Lk192A0 { s32 state; Lk192A0(s32 s) { state = s; } ~Lk192A0() { sceKernelResumeDispatchThread(state); } };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 PSJSBuiltins::Widget_Fn9(PSJSContext const *ctx, PSJSValue *self, int ct, int argc, PSJSValue *argv, PSJSValue *ret) {
     float a = 0.0f, c = 0.0f, b = 0.0f, d = 0.0f;
     if (argc > 0) {
@@ -1214,9 +1266,14 @@ s32 PSJSBuiltins::Widget_Fn9(PSJSContext const *ctx, PSJSValue *self, int ct, in
         o = (s32) impl->obj;
     }
     {
+#if FW_VERSION < 150
         s32 t0 = sceKernelSuspendDispatchThread();
         s32 k = *(s32 *) (o + 0x1C);
         Lk192A0 lock(t0);
+#else
+        PSJSWidgetLock lock;
+        s32 k = *(s32 *) (o + 0x1C);
+#endif
         void **r = (void **) func_0003F340(k);
         paf::PhWidget *p = (paf::PhWidget *) *r;
         if (p) {
@@ -1246,7 +1303,7 @@ struct Lock_193F4 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 int PSJSBuiltins::Widget_Fn10(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     float f0 = 0.0f;
     float f1 = 0.0f;
@@ -1270,9 +1327,14 @@ int PSJSBuiltins::Widget_Fn10(const PSJSContext &ctx, const PSJSValue &self, int
     }
     Obj_193F4 *o = (Obj_193F4 *)self.GetObject();
     {
+#if FW_VERSION < 150
         s32 t0 = sceKernelSuspendDispatchThread();
         s32 k = o->f1C;
         Lock_193F4 lk(t0);
+#else
+        PSJSWidgetLock lk;
+        s32 k = o->f1C;
+#endif
         paf::PhWidget *w = *(paf::PhWidget **)func_0003F340(k);
         if (w != 0) {
             vec4 v;

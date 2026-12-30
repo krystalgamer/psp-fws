@@ -10158,7 +10158,7 @@ void func_00088810(paf::PhIPAddr *);
 void func_00088810(void *);
 #endif
 s32 func_0008887C(s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_000890E8(s32, s32);
 #else
 s32 func_000890E8(s32, s32);
@@ -10369,7 +10369,9 @@ void func_000AC5E4(struct Unk_func_000AC5E4_0 *arg0, s32 arg1, s32 arg2);
 void func_000AC5F0(struct Unk_func_000AC5F0_0 *arg0);
 void func_000AC600(struct Unk_func_000AC600_0 *arg0);
 M2C_UNK func_000AC6C0(s32);
+#ifndef PAF_OWN_func_000AD534
 s32 func_000AD534(s32);
+#endif
 s32 func_000ADF4C(s32);
 void func_000AE724(struct Unk_func_000AE724_0 *arg0);
 s32 *func_000AEA7C(void);
@@ -11064,7 +11066,7 @@ void func_000E126C(s16 arg0);
 #endif
 void func_000E13F0(void);
 void func_000E143C(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_000E1458(s32, s32);
 #else
 M2C_UNK func_000E1458(M2C_UNK, M2C_UNK);
