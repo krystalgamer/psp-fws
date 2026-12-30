@@ -49,7 +49,7 @@
     "func_00001018": "void func_00001018(paf::PhWidget *w, paf::PhEvent *e, void *arg);",
     "func_000010B0": "void func_000010B0(paf::PhWidget *w);",
     "func_000011A8": "#if FW_VERSION < 201\ns32 func_000011A8(void);\n#else\nextern s32 func_000011A8;\n#endif",
-    "func_00001210": "void func_00001210(paf::PhWidget *w);",
+    "func_00001210": "#if FW_VERSION <= 102\ns32 func_00001210(void *arg);\n#else\nvoid func_00001210(paf::PhWidget *w);\n#endif",
     "func_00001398": "s32 func_00001398(void *);",
     "func_00001404": "void func_00001404(s32 arg0, s32 arg1, s32 arg2, s32 arg3);",
     "func_0000142C": "#if FW_VERSION < 201\nvoid func_0000142C(paf::PhProgress *bar, paf::PhWidget *text);\n#else\ns32 func_0000142C(s32, s32);\n#endif",
