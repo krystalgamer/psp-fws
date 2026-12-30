@@ -278,7 +278,15 @@ void func_000B36AC(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 200
+s16 func_000CF65C(s16 x) {
+    s16 prev = D_00122258.unk1118C;
+    D_00122258.unk1118C = x;
+    return prev;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000CF65C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000CF678);
 
@@ -343,7 +351,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000CFF94);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D0124);
 
+#if FW_VERSION < 200
+u32 func_000D02A4(void) {
+    return D_00122258.unk6D24 - D_00122258.unk6D2C;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D02A4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D02BC);
 
