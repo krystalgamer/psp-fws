@@ -1076,7 +1076,7 @@ extern "C" void func_0001A0DC(struct Obj1A0DC *, float *, float *);
 extern "C" void func_0001A078(char *p);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 extern "C" void func_0001A078(char *p) {
     float a[4], b[4];
     a[0] = 0.1f;
@@ -1092,7 +1092,7 @@ extern "C" void func_0001A078(char *p) {
 }
 #endif
 
-#if FW_VERSION == 103 || FW_VERSION == 201
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A078);
 #endif
 

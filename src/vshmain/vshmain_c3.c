@@ -909,7 +909,11 @@ void func_0000FA0C(void) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000FA0C);
+extern "C" paf::View *D_0001DEE8;
+void func_0000FA0C(void) {
+    func_000074D0(1, 5);
+    D_0001DEE8->PageClose(D_0002AC20);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -932,18 +936,26 @@ struct VInfoFA40 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 102
 extern "C" void func_0000FA40(paf::PhInfoList *list) {
     s32 n = func_0001692C(D_0003089C);
     if (n == 0) return;
     list->SetItemNum(n);
     for (s32 i = 0; i < n; i++) {
         {
+#if FW_VERSION == 102
+            Str_0000F020 s(scePaf_BB3CBD19(D_0001DEE8, (char *)func_00016AC4(D_0003089C) + i * 0x18, -1));
+#else
             Str_0000F020 s(scePaf_BB3CBD19(D_0001A9C0, (char *)func_00016AC4(D_0003089C) + i * 0x24, -1));
+#endif
             list->vfuncB0(&s, (i << 16) | 0xC8);
         }
         {
+#if FW_VERSION == 102
+            Str_0000F020 s(scePaf_BB3CBD19(D_0001DEE8, D_0002AC2C, -1));
+#else
             Str_0000F020 s(scePaf_BB3CBD19(D_0001A9C0, D_0002AC2C, -1));
+#endif
             list->vfuncB0(&s, (i << 16) | 0xC9);
         }
     }
@@ -951,8 +963,6 @@ extern "C" void func_0000FA40(paf::PhInfoList *list) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000FA40);
-
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_00011910);
 #endif
 

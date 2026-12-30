@@ -251,7 +251,7 @@ s32 func_000248FC(s32);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0002444C(const char *path, s32 *outStart, s32 *outLen) {
     u8 hdr[0x10];
     IoReq2444C req;
@@ -317,7 +317,7 @@ struct Obj2461C {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0002461C(Obj2461C *arg0) {
     u32 ret = 0x96A9;
     s32 done = 0;
@@ -343,7 +343,7 @@ extern "C" s32 func_0002461C(Obj2461C *arg0) {
 #endif
 
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_0002444C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_0002461C);
@@ -511,7 +511,13 @@ extern "C" s32 func_00024970(s32 key) {
 extern "C" s32 sce_paf_private_toupper(s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 103 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_000248FC);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_00024970);
+#endif
+
+#if FW_VERSION < 201
 extern "C" s32 func_000249E4(const char *arg0, const char *arg1) {
     s32 a, b;
     do {
@@ -522,11 +528,7 @@ extern "C" s32 func_000249E4(const char *arg0, const char *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_000248FC);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_00024970);
-
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_000249E4);
 #endif
 

@@ -1636,7 +1636,15 @@ extern "C" s32 func_00040068(void *, u32, s32 *);
 extern "C" s32 func_0003DC3C(Mvex3DC3C *, Traf3DC3C *, u32, u32 *);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003D150);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003D464);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00033C60);
+#endif
+
+#if FW_VERSION < 201
 extern "C" s32 func_0003DAF0(Moof3DAF0 *moof, u32 *outMin, u32 *outMax) {
     u32 minVal = 0xFFFFFFFFU;
     u32 maxVal = 0;
@@ -1669,15 +1677,7 @@ extern "C" s32 func_0003DAF0(Moof3DAF0 *moof, u32 *outMin, u32 *outMax) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003D150);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003D464);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00033C60);
-#endif
-
-#if FW_VERSION >= 152 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003DAF0);
 #endif
 

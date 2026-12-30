@@ -828,7 +828,12 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001ACB0);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AD18);
+void func_0001AD18(PhotoVtVer150M20 ***arg0) {
+    PhotoVt **temp_a0;
+
+    temp_a0 = (PhotoVt **)*arg0;
+    ((M2C_UNK (*)(PhotoVt **))(*temp_a0)->fn28)(temp_a0);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

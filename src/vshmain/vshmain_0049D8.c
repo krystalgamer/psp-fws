@@ -176,9 +176,13 @@ s32 func_00002950(void) {
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000027F0);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION == 102 || FW_VERSION == 103
 void func_0000285C(void) {
+#if FW_VERSION == 102
+    vsh::PowerLock sp0;
+#else
     vsh::PowerLock sp0(0);
+#endif
     func_0000286C();
     vshMeRpcLock();
     func_00002750("flash0:/kd/mebooter_umdvideo.prx", 0);
@@ -187,17 +191,15 @@ void func_0000285C(void) {
 }
 
 void func_000028B0(void) {
+#if FW_VERSION == 102
+    vsh::PowerLock sp0;
+#else
     vsh::PowerLock sp0(0);
+#endif
     func_000095F0(D_0001A87C);
     D_0001A87C = 0;
     func_0000286C();
 }
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_0000285C);
-
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000028B0);
 #endif
 
 #if FW_VERSION == 100
@@ -337,11 +339,34 @@ void func_00002AC8(s32 arg0) {
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00002AA0);
 
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00002974);
+extern "C" s32 D_0001D9A4;
+extern "C" s32 D_0001D9A8;
+extern "C" s32 D_0001D9AC;
+extern "C" s32 D_0001D9B0;
+extern "C" s32 D_0001D9B4;
 
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000029F8);
+void func_00002974(void) {
+    vsh::PowerLock sp0;
+    func_000095F0(D_0001D9B0);
+    D_0001D9B0 = 0;
+    func_000095F0(D_0001D9AC);
+    D_0001D9AC = 0;
+    func_000095F0(D_0001D9A8);
+    D_0001D9A8 = 0;
+    func_000095F0(D_0001D9A4);
+    D_0001D9A4 = 0;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00002A34);
+void func_000029F8(void) {
+    vsh::PowerLock sp0;
+    D_0001D9B4 = func_00002750("flash0:/kd/lflash_fatfmt.prx", 0);
+}
+
+void func_00002A34(void) {
+    vsh::PowerLock sp0;
+    func_000095F0(D_0001D9B4);
+    D_0001D9B4 = 0;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00002A70);
 
@@ -706,7 +731,46 @@ extern "C" void vsh_7DA81064(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", vsh_7DA81064);
+extern "C" {
+s32 vsh_B55DCA45(void);
+void func_00002CA4(s32);
+#if FW_VERSION == 150
+extern s32 D_000209F4;
+extern s32 D_000209F8;
+#define VM_USB_CB0 D_000209F8
+#define VM_USB_CB1 D_000209F4
+#elif FW_VERSION == 151
+extern s32 D_00020904;
+extern s32 D_00020908;
+#define VM_USB_CB0 D_00020908
+#define VM_USB_CB1 D_00020904
+#else
+extern s32 D_00020CB4;
+extern s32 D_00020CB8;
+#define VM_USB_CB0 D_00020CB8
+#define VM_USB_CB1 D_00020CB4
+#endif
+}
+extern "C" void vsh_7DA81064(s32 arg0, s32 arg1) {
+    if (arg1 == 0) {
+        vsh_595F8E64();
+    }
+    sce_paf_private_strncpy((char *) &D_00020974, "usb0", 0x80);
+    func_00002C28();
+    sce_paf_private_memset(&D_00020950, 0, sizeof(VmLaunchParam));
+    ((VmLaunchParam *) &D_00020950)->size = sizeof(VmLaunchParam);
+    ((VmLaunchParam *) &D_00020950)->unk4 = D_000209FC;
+    ((VmLaunchParam *) &D_00020950)->unk8 = D_00020A00;
+    ((VmLaunchParam *) &D_00020950)->unk10 = 0x400;
+    ((VmLaunchParam *) &D_00020950)->unkC = D_00028DA8;
+    ((VmLaunchParam *) &D_00020950)->unk14 = vsh_B55DCA45();
+    ((VmLaunchParam *) &D_00020950)->unk18 = 0;
+    ((VmLaunchParam *) &D_00020950)->unk1C = 0;
+    ((VmLaunchParam *) &D_00020950)->unk20 = 0;
+    *(void **) &VM_USB_CB0 = (void *) arg0;
+    *(void **) &VM_USB_CB1 = (void *) arg1;
+    func_00002CA4(6);
+}
 #endif
 
 #if FW_VERSION == 100
