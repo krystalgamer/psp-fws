@@ -10559,7 +10559,7 @@ s32 sce_paf_private_fflush(void);
 float sce_paf_private_floorf(float);
 #endif
 #ifndef PAF_STDIO_IMPL
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void *sce_paf_private_fopen(const char *, const char *);
 #else
 M2C_UNK sce_paf_private_fopen(s32);

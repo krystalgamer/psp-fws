@@ -2970,7 +2970,7 @@
     "sce_paf_private_ferror": "s32 sce_paf_private_ferror(struct Unk_scePaf_0B4C0DB6_0 *arg0);",
     "sce_paf_private_fflush": "s32 sce_paf_private_fflush(void);",
     "sce_paf_private_floorf": "#ifdef __cplusplus\nfloat sce_paf_private_floorf(float);\n#endif",
-    "sce_paf_private_fopen": "#ifndef PAF_STDIO_IMPL\n#if FW_VERSION == 100\nvoid *sce_paf_private_fopen(const char *, const char *);\n#else\nM2C_UNK sce_paf_private_fopen(s32);\n#endif\n#endif",
+    "sce_paf_private_fopen": "#ifndef PAF_STDIO_IMPL\n#if FW_VERSION < 200\nvoid *sce_paf_private_fopen(const char *, const char *);\n#else\nM2C_UNK sce_paf_private_fopen(s32);\n#endif\n#endif",
     "sce_paf_private_fread": "#if FW_VERSION <= 152\nint sce_paf_private_fread(void *b, int sz, int n, void *fp);\n#endif",
     "sce_paf_private_free": "#ifdef __cplusplus\nM2C_UNK sce_paf_private_free(...);\n#endif",
     "sce_paf_private_free2": "void sce_paf_private_free2(void *, ...);",
