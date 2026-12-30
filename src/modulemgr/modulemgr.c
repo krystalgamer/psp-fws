@@ -1782,17 +1782,17 @@ s32 module_bootstart(SceSize argSize, void *argp) {
     SceModuleLink *list;
     SceUID evid;
 
-    D_00006550.threadId = sceKernelCreateThread("SceKernelModmgrWorker", func_000000B8, 0x20, 0x4000, 0, NULL);
-    D_00006550.semaId = sceKernelCreateSema("SceKernelModmgr", 0, 1, 1, NULL);
-    if (D_00006550.semaId < 0) {
-        Kprintf("modulemgr.c:%s:modMgrCB.semid 0x%x\n", "ModuleMgrInit", D_00006550.semaId);
+    modMgrCB.threadId = sceKernelCreateThread("SceKernelModmgrWorker", func_000000B8, 0x20, 0x4000, 0, NULL);
+    modMgrCB.semaId = sceKernelCreateSema("SceKernelModmgr", 0, 1, 1, NULL);
+    if (modMgrCB.semaId < 0) {
+        Kprintf("modulemgr.c:%s:modMgrCB.semid 0x%x\n", "ModuleMgrInit", modMgrCB.semaId);
         Kprintf(D_00006D34, D_00004D48, "ModuleMgrInit", 0x111);
         sceKernelAssert(0, 0);
     }
     evid = sceKernelCreateEventFlag("SceKernelModmgr", 0, 0, NULL);
-    D_00006550.userThreadId = -1;
-    D_00006550.eventId = evid;
-    list = &D_00006550.list;
+    modMgrCB.userThreadId = -1;
+    modMgrCB.eventId = evid;
+    list = &modMgrCB.list;
     list->next = list;
     list->prev = list;
     return 0;
@@ -1804,17 +1804,17 @@ s32 module_bootstart(SceSize argSize, void *argp) {
     SceModuleLink *list;
     SceUID evid;
 
-    D_00006510.threadId = sceKernelCreateThread("SceKernelModmgrWorker", func_000000B8, 0x20, 0x4000, 0, NULL);
-    D_00006510.semaId = sceKernelCreateSema("SceKernelModmgr", 0, 1, 1, NULL);
-    if (D_00006510.semaId < 0) {
-        Kprintf("modulemgr.c:%s:modMgrCB.semid 0x%x\n", "ModuleMgrInit", D_00006510.semaId);
+    modMgrCB.threadId = sceKernelCreateThread("SceKernelModmgrWorker", func_000000B8, 0x20, 0x4000, 0, NULL);
+    modMgrCB.semaId = sceKernelCreateSema("SceKernelModmgr", 0, 1, 1, NULL);
+    if (modMgrCB.semaId < 0) {
+        Kprintf("modulemgr.c:%s:modMgrCB.semid 0x%x\n", "ModuleMgrInit", modMgrCB.semaId);
         Kprintf(D_00006D34, D_00004D48, "ModuleMgrInit", 0x111);
         sceKernelAssert(0, 0);
     }
     evid = sceKernelCreateEventFlag("SceKernelModmgr", 0, 0, NULL);
-    D_00006510.userThreadId = -1;
-    D_00006510.eventId = evid;
-    list = &D_00006510.list;
+    modMgrCB.userThreadId = -1;
+    modMgrCB.eventId = evid;
+    list = &modMgrCB.list;
     list->next = list;
     list->prev = list;
     return 0;
@@ -4851,7 +4851,89 @@ INCLUDE_RODATA("nonmatchings/modulemgr", D_000059CC);
 #if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/modulemgr", func_0000296C);
 
-INCLUDE_ASM("nonmatchings/modulemgr", func_00002D4C);
+#if FW_VERSION == 150
+s32 func_00002D4C(SceModuleMgrParam *modParams, SceModule *mod, SceSize argSize, void *argp, s32 *pStatus) {
+    s32 status;
+
+    if ((mod->status & 0xF) != 3) {
+        Kprintf("modulemgr.c:%s:Illegal parameter: %d\n", "StartModule", mod->status & 0xF);
+        return 0x80020001;
+    }
+    mod->status = (mod->status & ~0xF) | 4;
+    status = func_00000E7C(modParams, mod);
+    if (status < 0) {
+        Kprintf("modulemgr.c:%s:prologue_module failed: 0x%08x\n", "StartModule", status);
+        mod->status = (mod->status & ~0xF) | 3;
+        return status;
+    }
+    sceKernelDcacheWritebackAll();
+    if (mod->userModThid == -1) {
+        Kprintf("modulemgr.c:%s:Warning:There is no start thread\n", "StartModule");
+        status = 0;
+    } else {
+        modMgrCB.userThreadId = mod->userModThid;
+        if (sceKernelStartThread(mod->userModThid, argSize, argp) == 0) {
+            status = sceKernelWaitThreadEnd(mod->userModThid, NULL);
+            if (status < 0) {
+                Kprintf("modulemgr.c:%s:Start failed: 0x%08x\n", "StartModule", status);
+            }
+        }
+        modMgrCB.userThreadId = -1;
+        sceKernelDeleteThread(mod->userModThid);
+        mod->userModThid = -1;
+    }
+    if (status == 0) {
+        mod->status = (mod->status & 0xFFF0) | 5;
+    } else {
+        func_00003DBC(mod);
+        mod->status = (mod->status & ~0xF) | 7;
+        func_00000000(mod);
+        mod->status = (mod->status & ~0xF) | 8;
+    }
+    return status;
+}
+#else
+s32 func_00002D4C(SceModuleMgrParam *modParams, SceModule *mod, SceSize argSize, void *argp, s32 *pStatus) {
+    s32 status;
+
+    if ((mod->status & 0xF) != 3) {
+        Kprintf("modulemgr.c:%s:Illegal parameter: %d\n", "StartModule", mod->status & 0xF);
+        return 0x80020001;
+    }
+    mod->status = (mod->status & ~0xF) | 4;
+    status = func_00000E7C(modParams, mod);
+    if (status < 0) {
+        Kprintf("modulemgr.c:%s:prologue_module failed: 0x%08x\n", "StartModule", status);
+        mod->status = (mod->status & ~0xF) | 3;
+        return status;
+    }
+    sceKernelDcacheWritebackAll();
+    if (mod->userModThid == -1) {
+        Kprintf("modulemgr.c:%s:Warning:There is no start thread\n", "StartModule");
+        status = 0;
+    } else {
+        modMgrCB.userThreadId = mod->userModThid;
+        if (sceKernelStartThread(mod->userModThid, argSize, argp) == 0) {
+            status = sceKernelWaitThreadEnd(mod->userModThid, NULL);
+            if (status < 0) {
+                Kprintf("modulemgr.c:%s:Start failed: 0x%08x\n", "StartModule", status);
+            }
+        }
+        modMgrCB.userThreadId = -1;
+        sceKernelDeleteThread(mod->userModThid);
+        mod->userModThid = -1;
+    }
+    if (status == 0) {
+        mod->status = (mod->status & 0xFFF0) | 5;
+    } else {
+        func_00003DBC(mod);
+        mod->status = (mod->status & ~0xF) | 7;
+        func_00000000(mod);
+        mod->status = (mod->status & ~0xF) | 8;
+    }
+    return status;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/modulemgr", func_00002EFC);
 
