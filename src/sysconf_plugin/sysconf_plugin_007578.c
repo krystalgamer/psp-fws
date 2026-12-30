@@ -582,7 +582,16 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_000080C8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_00008508);
+extern "C" s32 vsh_7B9AA4D4(void);
+extern "C" const u16 D_00012A58[];
+
+extern "C" void func_00008508(Str_00000B48 *out)
+{
+    u16 buf[0x40];
+    *out = (const u16 *) scePaf_BB3CBD19(D_0001F320, D_0001BBBC, -1);
+    sce_paf_private_swprintf(buf, 0x40, D_00012A58, vsh_7B9AA4D4());
+    *out = SysconfFormatString(D_0001BBDC, buf, 0, 0, 0, 0, 0, 0, 0, 0);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -2525,7 +2534,21 @@ void func_00013D68(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000C410);
+Str_00000B48 &Str_00000B48::Append(const u16 *s, s32 n)
+{
+    u16 *nb = (u16 *) sce_paf_private_malloc2((len + n + 1) << 1);
+    s32 newlen = len + n;
+
+    sce_paf_private_memcpy(nb, buf, len * sizeof(u16));
+    sce_paf_private_memcpy(nb + len, s, n * sizeof(u16));
+    nb[len + n] = 0;
+    if (buf != (char *) &PRX_ZERO) {
+        sce_paf_private_free2(buf);
+    }
+    buf = (char *) nb;
+    len = newlen;
+    return *this;
+}
 #endif
 
 #if FW_VERSION == 103

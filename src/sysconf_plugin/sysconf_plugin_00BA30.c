@@ -156,7 +156,17 @@ void func_0000BF88(s32 err, s32 index)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000BF88);
+void func_0000BF88(s32 result, s32 idx)
+{
+    if (result == 0) {
+        func_00016A7C(D_000155E0, 1);
+        if ((u32) idx < 2) {
+            func_0000EAF0(&D_0001F31C, idx, 0, 0);
+        }
+    } else {
+        D_0001F320->PageActivate("page_security_config");
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -976,7 +986,24 @@ void func_00016A7C(paf::PhXmList *list, s32 a)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_00016A7C);
+void func_00016A7C(paf::PhXmList *list, s32 a)
+{
+    switch (a) {
+    case 0:
+        list->SetValueLabelAlpha(1.0f, 200.0f, 0.0f);
+        list->SetOtherLabelAlpha(1.0f, 200.0f, 0.0f);
+        list->UpdateItems();
+        list->FocusIn(200.0f);
+        list->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
+        break;
+    case 1:
+        list->SetValueLabelAlpha(0.0f, 200.0f, 0.0f);
+        list->SetOtherLabelAlpha(0.0f, 200.0f, 0.0f);
+        list->FocusOut(200.0f);
+        list->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -993,7 +1020,25 @@ void func_0000DED0(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000EBEC);
+struct ScCritLock {
+    ScCritLock() { ((paf::CriticalSection *)&PRX_ZERO)->Enter(); }
+    ~ScCritLock() { ((paf::CriticalSection *)&PRX_ZERO)->Leave(); }
+};
+
+void func_0000EBEC(s32 err, SysconfListReq *req, s32 a, s32 code)
+{
+    if (err == 0) {
+        if (code != 0) {
+            func_0000D430(req->list->unk1D0, code, func_0000D3C8, 0);
+        } else {
+            ScCritLock lock;
+            D_0001F31C.ReturnTopmenu(req->mode);
+        }
+    }
+    delete req;
+    vsh::BusyIcon_Dec();
+    InputDevice_PspPad_Unlock();
+}
 #endif
 
 #if FW_VERSION < 150
