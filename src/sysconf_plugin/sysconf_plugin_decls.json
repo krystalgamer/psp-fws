@@ -4,7 +4,7 @@
     "#pragma interface"
   ],
   "funcs": {
-    "InputDevice_PspPad_Lock": "M2C_UNK InputDevice_PspPad_Lock();",
+    "InputDevice_PspPad_Lock": "void InputDevice_PspPad_Lock(void);",
     "InputDevice_PspPad_SetModifierKey": "s32 InputDevice_PspPad_SetModifierKey(s32 key, s32 index);",
     "InputDevice_PspPad_Unlock": "void InputDevice_PspPad_Unlock(void);",
     "Job_Cancel": "s32 Job_Cancel(s32 a, s32 job);",

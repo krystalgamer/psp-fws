@@ -1280,11 +1280,118 @@ void func_0000F5F8(void **arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000EB34);
+namespace paf {
+enum ImageFormat {};
+struct ImageExtent {
+    s32 w;
+    s32 h;
+};
+struct ImageBufferSize {
+    long w;
+    long h;
+};
+struct ImageBufferRect {
+    s32 x;
+    s32 y;
+    ImageBufferSize size;
+    ImageBufferSize GetSize() const { return size; }
+};
+struct ImageAttr {
+    ImageExtent size;
+    u8 unk08[0x30];
+    ImageMode mode;
+    ImageOrder order;
+    u8 unk40[8];
+    u16 align;
+    ImageExtent GetSize() const { return size; }
+};
+class Image {
+public:
+    struct ImageBuffer { void *ptr; u32 size; };
+    static Image *Open(void *, unsigned int, void *, ImageFormat);
+    int Load(bool);
+    int UnLoad();
+    ~Image();
+    ImageBuffer ToBuffer(bool);
+    ImageBuffer ToCLUTBuffer(bool);
+    ImageExtent GetExtent() const { return attr.GetSize(); }
+    ImageBufferSize GetBufferSize() const { return rect.GetSize(); }
 
-void func_0000EE10(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_0000EEA8((s32) arg0);
+    s32 unk00;
+    ImageBufferRect rect;
+    u8 unk14[0x18];
+    ImageAttr attr;
+    u8 unk78[4];
+    ImageMode clutMode;
+};
+}
+
+template <> paf::SurfaceRCPtr<paf::SurfaceBase>::SurfaceRCPtr(paf::SurfaceBase *p);
+template <> paf::SurfaceRCPtr<paf::SurfaceBase> &paf::SurfaceRCPtr<paf::SurfaceBase>::operator=(paf::SurfaceBase *p);
+
+extern "C" s32 func_0000EB34(paf::SurfaceRCPtr<paf::Surface> *out, void *buf, u32 size)
+{
+    paf::Image *img = paf::Image::Open(buf, size, 0, (paf::ImageFormat) 1);
+    if (img == 0) {
+        *out = 0;
+        return -1;
+    }
+    img->Load(true);
+    paf::ImageAttr *attr = &img->attr;
+    paf::ImageExtent ext = img->GetExtent();
+    paf::Image::ImageBuffer image = img->ToBuffer(true);
+    u16 align = attr->align;
+    void *mem = ::operator new(sizeof(paf::Surface));
+    paf::SurfacePool *pool = *(paf::SurfacePool **)((u8 *)D_0001F31C.view + 0x1B8);
+    ImageMode mode = attr->mode;
+    paf::Surface *surf = ::new (mem) paf::Surface(pool, img->GetExtent().w, img->GetExtent().h, mode, (ImageOrder) 2,
+                                                  false, img->GetBufferSize().h);
+
+    *out = surf;
+    paf::Surface *s = out->ptr;
+    bool ok = s != 0;
+    if (ok) {
+        ImageOrder order = attr->order;
+        s32 pitch = (s->PixelsToBytes(ext.w) + align - 1) / align * align;
+
+        s->Copy(0, image.ptr, order, pitch);
+    }
+    if ((u32) (attr->mode - 4) < 4) {
+        paf::Image::ImageBuffer clutData = img->ToCLUTBuffer(true);
+
+        if (clutData.ptr != 0) {
+            paf::SurfaceRCPtr<paf::SurfaceBase> clut(0);
+
+            switch (img->clutMode) {
+            case 0:
+            case 1:
+            case 2: {
+                void *mem = ::operator new(sizeof(paf::SurfaceCLUT));
+                clut = (paf::SurfaceBase *)::new (mem) paf::SurfaceCLUT(*(paf::SurfacePool **)((u8 *)D_0001F31C.view + 0x1B8), img->clutMode, clutData.size >> 1);
+                break;
+            }
+            case 3: {
+                void *mem = ::operator new(sizeof(paf::SurfaceCLUT));
+                clut = (paf::SurfaceBase *)::new (mem) paf::SurfaceCLUT(*(paf::SurfacePool **)((u8 *)D_0001F31C.view + 0x1B8), img->clutMode, clutData.size >> 2);
+                break;
+            }
+            }
+            if (clut.ptr != 0) {
+                ((paf::SurfaceCLUT *)clut.ptr)->Copy(clutData.ptr);
+            }
+            out->ptr->AttachCLUT(*(const paf::SurfaceRCPtr<paf::SurfaceCLUT> *)&clut);
+        }
+    }
+    if (img != 0) {
+        img->UnLoad();
+        delete img;
+    }
+    return 0;
+}
+
+template <> paf::SurfaceRCPtr<paf::SurfaceBase>::SurfaceRCPtr(paf::SurfaceBase *p) : ptr(p)
+{
+    func_0000EEA8((s32) this);
 }
 
 template <>

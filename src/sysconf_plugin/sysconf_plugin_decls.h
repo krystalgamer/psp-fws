@@ -1226,7 +1226,7 @@ extern M2C_UNK func_00006098;
 extern s32 func_00009750;
 extern M2C_UNK func_00009B00;
 
-M2C_UNK InputDevice_PspPad_Lock(...);
+void InputDevice_PspPad_Lock(void);
 s32 InputDevice_PspPad_SetModifierKey(s32 key, s32 index);
 void InputDevice_PspPad_Unlock(void);
 s32 Job_Cancel(s32 a, s32 job);
