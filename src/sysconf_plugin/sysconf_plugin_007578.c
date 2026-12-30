@@ -1883,7 +1883,6 @@ extern "C" void func_0000AD14(s32 a0, paf::PhWidget *w, s32 a2, s32 err) {
     vsh::BusyIcon_Dec();
     InputDevice_PspPad_Unlock();
 }
-#undef SC_AD14_STATE
 #endif
 
 #if FW_VERSION < 150
@@ -2034,7 +2033,31 @@ void func_0000A3F8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000A3F8);
+void func_0000A3F8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    if (SC_AD14_STATE == -1) {
+        D_00015224->SetTexture(D_00016650, 0);
+        D_00015224->ShowFade(400.0f, true, 0);
+        D_00016650 = 0;
+        SC_AD14_STATE++;
+        w->SetTimeout(2, 3400.0f, func_0000F1B8, 0);
+    } else if (SC_AD14_STATE < 2) {
+        if (SC_AD14_STATE == 0) {
+            D_00015224->vfunc74(0x12, vec4(480.0f, 40.0f, 0.0f, 1.0f));
+        } else {
+            D_00015224->vfunc74(0x12, vec4(480.0f, 272.0f, 0.0f, 1.0f));
+        }
+        D_00015224->SetTexture(D_00016654[SC_AD14_STATE], 0);
+        D_00015224->ShowFade(400.0f, true, 0);
+        D_00016654[SC_AD14_STATE] = 0;
+        SC_AD14_STATE++;
+        w->SetTimeout(2, 2400.0f, func_0000F1B8, 0);
+    } else {
+        func_0000E0B4(100.0f);
+        D_0001F31C.Pop();
+    }
+}
+#undef SC_AD14_STATE
 #endif
 
 #if FW_VERSION < 201
@@ -2432,7 +2455,33 @@ INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000ACD8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000BD98);
+extern "C" s32 D_00014520;
+extern "C" s32 D_00014554[];
+
+extern "C" void func_0000BD98(paf::PhWidget *w)
+{
+    paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
+    if (D_0001F5D4 == 1) {
+        s32 val = 0;
+        s32 err = func_00000AE8(D_00014520, 2, 4, &val);
+        s32 idx = -1;
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        for (s32 i = 0; i < 9; i++) {
+            if (D_00014554[i] == val) {
+                idx = i;
+                break;
+            }
+        }
+        if (idx < 0) {
+            func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+        }
+        list->SetSelected(idx);
+    } else {
+        func_000162B8(list, D_00013118[D_0001F5D4]);
+    }
+}
 #endif
 
 #if FW_VERSION < 150
