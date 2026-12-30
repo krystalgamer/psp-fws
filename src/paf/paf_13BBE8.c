@@ -457,7 +457,16 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E637C);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E6838);
 
+#if FW_VERSION < 200
+extern "C" void func_000E6ABC(s32 a0, s16 a1, s16 a2, void *a3) {
+    D_00162460.unk1914 += a1;
+    D_00162460.unk1910 += a1;
+    func_000CEA48(a2, &D_00162460.unk1C94[D_00162460.unk190E], &D_00162460.unk1C94[D_00162460.unk1910]);
+    func_000CEA48(a1, a3, &D_00162460.unk1C94[D_00162460.unk190E]);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E6ABC);
+#endif
 
 #if FW_VERSION < 200
 extern "C" void func_000E6B4C(s16 dst, s16 src, s16 n) {
@@ -918,7 +927,34 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000ED0DC);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000ED164);
 
+#if FW_VERSION < 200
+extern u8 D_00122CC2[];
+extern "C" s32 func_000ED210(u8 *a0, s16 a1, s16 a2) {
+    s32 step = (a2 != 0) ? 2 : 0;
+    u8 *p = D_00122CC2;
+    u8 *start = a0;
+    do {
+        u8 c = *a0++;
+        while (1) {
+            u8 lo = *p++;
+            if (lo == 0xFF) {
+                D_00162460.unkA92C = (s16)(a0 - start - 1);
+                return 1;
+            }
+            if ((c < lo) | (c > *p)) {
+                p++;
+            } else {
+                break;
+            }
+        }
+        p = (D_00122CC2 - 6) + step;
+        a1--;
+    } while (a1 > 0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000ED210);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000ED2A4);
 
@@ -1707,6 +1743,7 @@ struct PafImeIoCb {
     s32 fd;
     u8 pad8[0x0C];
     s32 (*seek_fn)(s32, s32, s32);
+    s32 (*read_fn)(s32, void *, s32);
 };
 extern "C" s32 func_000F25E4(struct PafImeIoCb *cb) {
     s32 ret = 0;
