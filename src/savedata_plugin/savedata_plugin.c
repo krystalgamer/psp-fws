@@ -1509,7 +1509,7 @@ extern const float D_000208B0;
 extern char D_00021A90[], D_00021AA4[], D_00021AB4[];
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_00001F70(s32 arg0, SuEventArg *arg1) {
     SuPageCtx *o;
     void **c;
@@ -1517,17 +1517,24 @@ extern "C" void func_00001F70(s32 arg0, SuEventArg *arg1) {
     o = D_00022EE0;
     if (((SuEntryTable *)o->unk24)->loaded == 0) return;
     if (func_00009FAC((SuStateObj *)(o->table)) == 0) return;
+#if FW_VERSION == 100
     func_000022C8(8);
     (paf::PhWidget *)o->list->SetAnim(0x1000001, D_000208B0, 0.0f, 4, vec4(D_000208A8, 0.0f, 0.0f, D_000208AC));
+#else
+    func_000022C8(9);
+    (paf::PhWidget *)o->list->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-168.0f, 0.0f, 0.0f, 1.0f));
+#endif
     SuHost *h = o->host;
     func_000111A4((SuOptionMenu *)(h), (s32) (void *)h->GetView24(), (s32) D_00021A90, (s32) D_00021AA4, 0, (s32) D_00021AB4, 0);
 }
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000208A8);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000208AC);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000208B0);
+#endif
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001F70);
 #endif
@@ -1667,14 +1674,18 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001E10);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002218);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_000022C8(s32 arg0) {
     paf::View *v = paf::View::Find(D_00021AE8);
 
     if (v != NULL) {
         void **iface = (void **) v->GetInterface(1);
         if (iface != NULL) {
+#if FW_VERSION >= 150
+            ((void (*)(s32)) iface[7])(arg0);
+#else
             ((void (*)(s32)) iface[6])(arg0);
+#endif
         }
     }
 }
