@@ -776,7 +776,7 @@
     "D_0001521C": "#ifdef __cplusplus\nextern vsh::MessageDialog *D_0001521C;\n#endif",
     "D_00015220": "extern s32 D_00015220;",
     "D_00015224": "#ifdef __cplusplus\nextern paf::PhWidget *D_00015224;\n#endif",
-    "D_00015228": "#ifdef __cplusplus\nextern paf::SurfaceRCPtr<paf::Surface> D_00015228[3];\n#endif",
+    "D_00015228": "#ifdef __cplusplus\nextern paf::SurfaceRCPtr<paf::Surface> D_00015228[];\n#endif",
     "D_00015C6C": "#ifdef __cplusplus\nextern paf::SurfaceRCPtr<paf::Surface> D_00015C6C;\n#endif",
     "D_00015234": "extern s32 D_00015234;",
     "D_00015238": "extern s32 D_00015238[3];",

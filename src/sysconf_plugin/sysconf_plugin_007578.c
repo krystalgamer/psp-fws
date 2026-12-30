@@ -721,7 +721,61 @@ void func_0000C49C(paf::PhWidget *w)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 102
+extern "C" s32 scePowerGetBatteryChargingStatus(void);
+void func_0000C49C(paf::PhWidget *w)
+{
+    Str_00000B48 text = Str_00000B48(VAlloc());
+    s32 exist = scePowerIsBatteryExist();
+    s32 online = scePowerIsPowerOnline();
+    s32 status = scePowerGetBatteryChargingStatus();
+
+    if (exist > 0) {
+        func_0000C280(&text);
+        w->vfuncB0(&text, 0xC9);
+        func_0000C354(&text);
+        w->vfuncB0(&text, 0x100C9);
+        if (online != 0) {
+            text = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_console_battery_ac", -1);
+            w->vfuncB0(&text, 0x200C9);
+            switch (status) {
+            case 0:
+                text = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_console_battery_chg_cmpltd", -1);
+                break;
+            case 1:
+                text = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_console_battery_chg", -1);
+                break;
+            case 2:
+                text = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1);
+                break;
+            default:
+                text = (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1);
+                break;
+            }
+            w->vfuncB0(&text, 0x300C9);
+        } else {
+            w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_console_battery_battery", -1)), 0x200C9);
+            w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_console_battery_dischg", -1)), 0x300C9);
+        }
+    } else if (exist == 0) {
+        w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1)), 0xC9);
+        w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1)), 0x100C9);
+        w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_console_battery_ac", -1)), 0x200C9);
+        w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1)), 0x300C9);
+    } else {
+        w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1)), 0xC9);
+        w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1)), 0x100C9);
+        w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1)), 0x300C9);
+        if (online != 0) {
+            w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_console_battery_ac", -1)), 0x200C9);
+        } else {
+            w->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001BBBC, -1)), 0x200C9);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000C49C);
 #endif
 
@@ -2261,7 +2315,7 @@ extern "C" void func_0000C170(paf::PhWidget *w, paf::PhEvent *e) {
 }
 #endif
 
-#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_0000B870);
 
 void func_00013C8C(void) {
@@ -2303,12 +2357,16 @@ void func_00013D68(void) {
 }
 #endif
 
+#if FW_VERSION == 100 || FW_VERSION == 102
+/* this TU's globals (.bss 0x15228-0x153D8 in 1.00, 0x152E8-0x15490 in 1.02, in definition order);
+   the surface pointers and the string table are constructed and destroyed by its static initialization
+   (func_0000B870, called by _GLOBAL__I/_D func_00013C8C/func_00013D68 from .ctors/.dtors) */
 #if FW_VERSION == 100
-/* this TU's globals (.bss 0x15228-0x153D8, in definition order); the surface pointers and the string table are
-   constructed and destroyed by its static initialization (func_0000B870, called by _GLOBAL__I/_D
-   func_00013C8C/func_00013D68 from .ctors/.dtors) */
 paf::SurfaceRCPtr<paf::Surface> D_00015228[3];
 s32 D_00015234;
+#else
+paf::SurfaceRCPtr<paf::Surface> D_00015228[2];
+#endif
 s32 D_00015238[3];
 s32 D_00015244;
 bool D_00015248;

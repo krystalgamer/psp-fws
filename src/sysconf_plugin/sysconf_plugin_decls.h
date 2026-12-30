@@ -1012,7 +1012,7 @@ extern s32 D_00015220;
 extern paf::PhWidget *D_00015224;
 #endif
 #ifdef __cplusplus
-extern paf::SurfaceRCPtr<paf::Surface> D_00015228[3];
+extern paf::SurfaceRCPtr<paf::Surface> D_00015228[];
 extern paf::SurfaceRCPtr<paf::Surface> D_00015C6C;
 #endif
 extern s32 D_00015234;
