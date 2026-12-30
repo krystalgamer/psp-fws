@@ -8391,7 +8391,33 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000605D0);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000605EC);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+static inline void set_v50_47880_150(paf::PhWidget *w, vec4 const &v) {
+    ((s32 (*)(void *, vec4 const &)) (*(void ***) w)[0x50 / 4])(w, v);
+    w->KillTimerCB(0x1000002);
+}
+extern "C" void func_00045F70(paf::PhWidget *, paf::PhEvent *, void *);
+extern "C" void func_00046AC8(void *, void *);
+extern "C" void *func_00047880(paf::PhWidget *parent, void *a1, s32 a2, void *a3, void *a4) {
+    paf::PhWidget *w = (paf::PhWidget *) ::operator new(0x330);
+    new ((void *)w) paf::PhWidget((paf::PhWidget *)parent, (paf::PhAppear *)0);
+    if (w == 0) return 0;
+    func_00002464((s32) ((u8 *) w + 4), (s32) D_000D7724);
+    set_v50_47880_150(w, vec4(0.1f, 0.1f, 0.1f, 0.7f));
+    void *mb = ::operator new(0x100);
+    ((void (*)(void *, void *, void *, void *, s32, void *)) func_00044E40)(mb, w, a3, &D_000E1094, 0, a4);
+    if (__builtin_expect(mb != 0, 0)) {
+        ((void (*)(void *, void *)) func_00047124)(mb, a1);
+        *(u32 *) ((u8 *) w + 0x14) |= 0x90;
+        w->SetCallBack(0x10001, func_00045F70, mb);
+        ((void (*)(void *, s32)) func_00047530)(mb, a2);
+        ((void (*)(void *, void *)) func_00046AC8)(mb, (void *)0);
+        ((void (*)(void *, void *)) func_00046AC8)(mb, (void *)1);
+    }
+    return mb;
+}
+extern const u32 k_pad_47880 = 0;
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00047880);
 #endif
 
@@ -13536,7 +13562,26 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7F00);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION < 200
+extern "C" float func_000517FC(char *p, float u, s32 sel) {
+    switch (sel) {
+    case 1:
+        return func_00051AA8(p, u, ((float *) p)[1]);
+    default:
+    case 0:
+        return func_00051A70(p, u, ((float *) p)[1]);
+    case 2:
+        return func_00051AE8(p, u, ((float *) p)[1]);
+    case 3:
+        return func_00051B20(p, u, ((float *) p)[1]);
+    case 4:
+        return func_00051B94(p, u, ((float *) p)[1]);
+    }
+}
+extern const u32 k_vthdr_517FC[2] = { 0, 0 };
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000517FC);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" float func_00051894(Timer_51894 *timer, float dt) {
