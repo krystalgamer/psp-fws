@@ -783,7 +783,6 @@
     "D_00015244": "extern s32 D_00015244;",
     "D_00015248": "extern bool D_00015248;",
     "D_0001524C": "#ifdef __cplusplus\nextern paf::PhWidget *D_0001524C;\n#endif",
-    "D_00015250": "extern u16 D_00015250[0x40];",
     "D_000152D0": "extern SysconfOskData D_000152D0;",
     "D_00015304": "extern SceUtilityOskParams D_00015304;",
     "D_00015344": "extern s32 D_00015344;",
@@ -963,6 +962,8 @@
     "func_00006098": "extern M2C_UNK func_00006098;",
     "func_00009750": "extern s32 func_00009750;",
     "func_00009B00": "extern M2C_UNK func_00009B00;",
-    "D_0001249C": "extern const char D_0001249C[];"
+    "D_0001249C": "extern const char D_0001249C[];",
+    "D_00015250": "extern u16 D_00015250[0x40];",
+    "g_sysconfWidget16678": "#ifdef __cplusplus\nextern paf::PhWidget *g_sysconfWidget16678;\n#endif"
   }
 }

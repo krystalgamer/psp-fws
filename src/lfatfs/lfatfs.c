@@ -8982,7 +8982,37 @@ s32 test_open(LFlashDev *dev) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/lfatfs", test_open);
+static inline void *lflashAllocAligned(u32 size, u32 *opt) {
+    void *p;
+    opt[0] = 8;
+    opt[1] = 0x40;
+    p = sceKernelAllocHeapMemoryWithOption(D_0000EED0.heapId, size, opt);
+    if (p == NULL) {
+        lflashAssert(0, D_0000C56C, D_0000D18C, FW_VERSION == 152 ? 0x2E6 : 0x2E3);
+    }
+    return p;
+}
+
+static inline void *lflashAlloc150(u32 size) {
+    void *p = sceKernelAllocHeapMemory(D_0000EED0.heapId, size);
+    if (p == NULL) {
+        lflashAssert(0, D_0000C56C, D_0000D8C0, FW_VERSION == 152 ? 0x2D4 : 0x2D1);
+    }
+    return p;
+}
+
+s32 test_open(LFlashDev *dev) {
+    u32 opt0[2], opt1[2], opt2[2], opt3[2];
+
+    dev->cacheLbn = 0xFFFF;
+    dev->cachePbn = 0xFFFF;
+    dev->segments = lflashAllocAligned(dev->nSegments * sizeof(LFlashSegment), opt0);
+    dev->blockBuf = lflashAllocAligned(dev->blockSize, opt1);
+    dev->spareBuf = lflashAllocAligned(dev->pagesPerBlock * 12, opt2);
+    dev->pageBuf = lflashAllocAligned(dev->pageSize, opt3);
+    dev->pageSpareBuf = lflashAlloc150(12);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103

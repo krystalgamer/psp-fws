@@ -1021,6 +1021,7 @@ extern s32 D_00015244;
 extern bool D_00015248;
 #ifdef __cplusplus
 extern paf::PhWidget *D_0001524C;
+extern paf::PhWidget *g_sysconfWidget16678;
 #endif
 extern u16 D_00015250[0x40];
 extern SysconfOskData D_000152D0;

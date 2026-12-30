@@ -70,11 +70,7 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_0006C4", D_00010958);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_0006C4", D_00010974);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00000770);
-#endif
-
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_00000770(void)
 {
     struct RegParam param;
@@ -101,6 +97,12 @@ s32 func_00000770(void)
     for (i = 0; D_00012714[i] != 0; i++) {
         sceIoRemove(D_00012714[i]);
     }
+#if FW_VERSION >= 103
+    err = vshIoDevctl("flashfat1:", 0x5802, 0, 0, 0, 0);
+    if (err != 0) {
+        return err;
+    }
+#endif
     return 0;
 }
 #endif
@@ -294,7 +296,7 @@ extern "C" s32 D_00015004;
 extern "C" s32 D_00015008;
 #elif FW_VERSION >= 150
 extern "C" const char D_00011B34[];
-extern "C" s32 D_00016364;
+extern "C" s32 D_00014F44;
 extern "C" s32 D_00016368;
 #endif
 void func_00001DF0(paf::PhWidget *w, void (*cb)(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg), void *arg)
@@ -324,9 +326,9 @@ void func_00001DF0(paf::PhWidget *w, void (*cb)(paf::PhWidget *w, paf::PhTimer *
         D_00015008 = 0;
     }
 #else
-    sceUsbstorBootUnregisterNotify(D_00016364);
+    sceUsbstorBootUnregisterNotify(D_00014F44);
     sceUsbStop(D_0001A690, 0, 0);
-    sceKernelDeleteEventFlag(D_00016364);
+    sceKernelDeleteEventFlag(D_00014F44);
     sceUsbStop(D_00011B34, 0, 0);
     vsh_2695A5B8(1);
     vsh_3E00F3B4();
@@ -428,10 +430,22 @@ void func_00000C34(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" void func_00001774(s32 result, paf::PhWidget *w, s32 arg2, s32 cancelled);
+#elif FW_VERSION >= 150
+extern "C" s32 func_00001994(paf::PhWidget *w);
+extern "C" void func_00001710(s32 result, paf::PhWidget *w, s32 arg2, s32 cancelled);
+#endif
+#if FW_VERSION >= 102
+extern "C" s32 sceKernelCancelEventFlag(s32, u32, s32 *);
+#endif
 void func_00002214(paf::PhWidget *w)
 {
     s32 state = func_000021C4();
+#if FW_VERSION >= 102
+    s32 dummy = 0;
+#endif
 
     if (state == D_00014F28) {
         return;
@@ -455,17 +469,29 @@ void func_00002214(paf::PhWidget *w)
         w->SetInterval(0x3000001, 16.66f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000C34, 0);
         w->SetInterval(7, 533.3f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000283C, 0);
         w->SetInterval(5, 100.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00002780, 0);
+#if FW_VERSION == 100
         D_00014F50 = Job_Start(0, func_00001AEC, w, -1, -1, (void (*)(void)) func_000016C8);
+#elif FW_VERSION < 150
+        D_00014F50 = Job_Start(0, func_00001AEC, w, -1, -1, (void (*)(void)) func_00001774);
+#else
+        D_00014F50 = Job_Start(0, func_00001994, w, -1, -1, (void (*)(void)) func_00001710);
+#endif
         D_00014F54++;
         break;
     case 2:
         w->KillTimerCB(0x3000001);
         w->KillTimerCB(7);
         w->KillTimerCB(5);
+#if FW_VERSION == 100
         if (D_00014F50 != 0) {
             Job_Cancel(0, D_00014F50);
             D_00014F50 = 0;
         }
+#elif FW_VERSION < 150
+        sceKernelCancelEventFlag(D_00015004, 0, &dummy);
+#else
+        sceKernelCancelEventFlag(D_00014F44, 0, &dummy);
+#endif
         D_00014F3C->HideFade(200.0f, true, 0);
         D_00014F40->ShowFade(200.0f, true, 0);
         D_00014F2C[0]->SetVisible(1, 0.0f);
@@ -479,10 +505,6 @@ void func_00002214(paf::PhWidget *w)
     }
     D_00014F28 = state;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00002214);
 #endif
 
 #if FW_VERSION < 201
@@ -530,14 +552,74 @@ void func_0000283C(void)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00001710);
-
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00001994);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION < 150
+extern "C" const char D_00010B04[];
+extern "C" void func_00001774(s32 result, paf::PhWidget *w, s32 arg2, s32 cancelled)
+#else
+extern "C" const char D_00011B54[];
+extern "C" void func_00001710(s32 result, paf::PhWidget *w, s32 arg2, s32 cancelled)
+#endif
+{
+    D_00014F50 = 0;
+    if (result != 0) {
+    } else if (cancelled == 0) {
+        s32 mode = 4;
+        sceKernelPowerTick(result);
+        vsh::ShowButtonNavigation_Enter(false);
+        vsh::ShowButtonNavigation_Back(false);
+        D_00014F3C->HideFade(500.0f, true, 0);
+        D_00014F40->HideFade(500.0f, true, 0);
+        w->KillTimerCB(4);
+        w->KillTimerCB(7);
+        w->KillTimerCB(5);
+        vsh::Infobar_Close(false);
+        sceUsbDeactivate();
+#if FW_VERSION < 150
+        sceUsbstorBootUnregisterNotify(D_00015004);
+        sceUsbStop(D_0001A690, 0, 0);
+        sceKernelDeleteEventFlag(D_00015004);
+        sceUsbStop(D_00010AE4, 0, 0);
+#else
+        sceUsbstorBootUnregisterNotify(D_00014F44);
+        sceUsbStop(D_0001A690, 0, 0);
+        sceKernelDeleteEventFlag(D_00014F44);
+        sceUsbStop(D_00011B34, 0, 0);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00001774);
+        paf::Module mod(D_00010A0C, 0, 0);
+        SysconfPluginIface *iface = (SysconfPluginIface *) mod.GetInterface(1);
+        paf::View::InitParam param;
+
+#if FW_VERSION < 150
+        param.name.Assign(D_00010B04);
+#else
+        param.name.Assign(D_00011B54);
+#endif
+        param.module.Assign(D_0001A6A0);
+#if FW_VERSION >= 103
+        param.unk18 = iface->unk0;
+        param.unk1C = iface->unk4;
+        param.unk24 = iface->unkC;
+#else
+        param.iface = *iface;
+#endif
+        param.rco.Assign(D_0001A6BC);
+        param.map[Str_0000077C(D_0001A6E4, VAlloc())] = VMapValue(VMapValue::Int, mode);
+        param.unk34 = 0x30;
+        param.unk4C = 0xC;
+#if FW_VERSION < 150
+        paf::View::Load(param, (void (*)(paf::View *)) func_00000BEC);
+#else
+        paf::View::Load(param, (void (*)(paf::View *)) func_00000B64);
+#endif
+    }
+    D_00014F54--;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00001994);
 #endif
 
 #if FW_VERSION == 100
@@ -667,16 +749,33 @@ void func_00002F34(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00001C9C(paf::PhWidget *w)
 {
     D_00014F28 = 0;
     D_00014F50 = 0;
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    D_00015008 = (s32) vsh::FixedAlloc::Instance()->Lock(D_0001A6A0);
+#elif FW_VERSION >= 150
+    D_00016368 = (s32) vsh::FixedAlloc::Instance()->Lock(D_0001A6A0);
+#endif
     vsh_4A619A1D();
     vsh_2695A5B8(0);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    sceUsbStart(D_00010AE4, 0, 0);
+    D_00015004 = sceKernelCreateEventFlag((void *) D_00010ABC, 0, 0, 0);
+    sceUsbStart(D_0001A690, 0, 0);
+    sceUsbstorBootRegisterNotify(D_00015004);
+#elif FW_VERSION >= 150
+    sceUsbStart(D_00011B34, 0, 0);
     D_00014F44 = sceKernelCreateEventFlag((void *) D_00010ABC, 0, 0, 0);
     sceUsbStart(D_0001A690, 0, 0);
     sceUsbstorBootRegisterNotify(D_00014F44);
+#else
+    D_00014F44 = sceKernelCreateEventFlag((void *) D_00010ABC, 0, 0, 0);
+    sceUsbStart(D_0001A690, 0, 0);
+    sceUsbstorBootRegisterNotify(D_00014F44);
+#endif
     sceUsbstorBootSetCapacity(0x800000);
     sceUsbActivate(0x1C8);
     D_00014F3C = WIDGET_CAST_LIKELY(paf::PhPlane, D_0001F31C.view->FindWidget(D_0001A758));
@@ -700,10 +799,6 @@ void func_00001C9C(paf::PhWidget *w)
     w->SetInterval(4, 100.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00002214, 0);
     w->SetCallBack(0x10001, func_00002F34, 0);
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_0006C4", func_00001C9C);
 #endif
 
 #if FW_VERSION < 201
