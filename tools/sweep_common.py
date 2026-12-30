@@ -169,31 +169,23 @@ def count_matched_pre200(mod):
     return tot_c, by_ver
 
 
-def check_guards():
-    """Run all 10 fidelity guards against HT_DIR/*_baseline. Returns (ok: bool, details: list[str])."""
-    ok = True
-    details = []
-    # 1..9: count_*.sh scripts
+def measure_guards():
+    """Measure all 10 fidelity guards in the current worktree.
+    Returns dict {name: (cur_int_or_None, baseline_int_or_None, err_str)}."""
+    out = {}
     for name, script, base_file in GUARDS:
         sp = HT_DIR / script
         bp = HT_DIR / base_file
         if not sp.exists() or not bp.exists():
-            details.append(f"{name}: SKIP (missing {sp} or {bp})")
+            out[name] = (None, None, f"missing {sp} or {bp}")
             continue
         base = int(bp.read_text().strip())
         r = subprocess.run(["sh", str(sp)], cwd=ROOT, capture_output=True, text=True)
         if r.returncode != 0 or not r.stdout.strip().isdigit():
-            ok = False
-            details.append(f"{name}: ERROR ({r.stdout.strip()} {r.stderr.strip()})")
-            continue
-        cur = int(r.stdout.strip())
-        if cur > base:
-            ok = False
-            details.append(f"{name}: FAIL {cur} > {base}")
+            out[name] = (None, base, f"ERROR ({r.stdout.strip()} {r.stderr.strip()})")
         else:
-            details.append(f"{name}: ok {cur}/{base}")
+            out[name] = (int(r.stdout.strip()), base, "")
 
-    # 10: non-original __asm__ minus ASM-EXCEPTION
     bp = HT_DIR / "asm_baseline"
     if bp.exists():
         base = int(bp.read_text().strip())
@@ -211,15 +203,38 @@ def check_guards():
             if re.search(r"__asm__|\basm\b", ln)
         )
         if not m:
-            ok = False
-            details.append("asm: ERROR parsing check_asm_style.py")
+            out["asm"] = (None, base, "ERROR parsing check_asm_style.py")
         else:
-            cur = int(m.group(1)) - asmx
-            if cur > base:
-                ok = False
-                details.append(f"asm: FAIL {cur} > {base}")
+            out["asm"] = (int(m.group(1)) - asmx, base, "")
+    return out
+
+
+def check_guards(before=None):
+    """Run all 10 fidelity guards against HT_DIR/*_baseline (and optional pre-change snapshot).
+    If another lane lowered a shared baseline after this worktree branched, requires delta <= 0
+    against `before` when provided; otherwise strictly enforces cur <= baseline.
+    Returns (ok: bool, details: list[str])."""
+    ok = True
+    details = []
+    cur_map = measure_guards()
+    for name, (cur, base, err) in cur_map.items():
+        if err:
+            if cur is None and base is None:
+                details.append(f"{name}: SKIP ({err})")
             else:
-                details.append(f"asm: ok {cur}/{base}")
+                ok = False
+                details.append(f"{name}: {err}")
+            continue
+        prev = before[name][0] if (before and name in before and before[name][0] is not None) else None
+        limit = base if prev is None else max(base, prev)
+        if cur > limit:
+            ok = False
+            details.append(f"{name}: FAIL {cur} > {limit} (baseline {base}, before {prev})")
+        elif prev is not None and cur > prev:
+            ok = False
+            details.append(f"{name}: FAIL delta +{cur - prev} ({prev} -> {cur})")
+        else:
+            details.append(f"{name}: ok {cur}/{base}")
     return ok, details
 
 
@@ -346,7 +361,10 @@ def main():
     p_rg = sub.add_parser("regress")
     p_rg.add_argument("mod")
 
-    sub.add_parser("check-guards")
+    p_cg = sub.add_parser("check-guards")
+    p_cg.add_argument("--before", help="JSON file from measure-guards")
+
+    sub.add_parser("measure-guards")
 
     p_rv = sub.add_parser("revert")
     p_rv.add_argument("mod")
@@ -388,8 +406,11 @@ def main():
         ok, out = run_regress(a.mod)
         print(out)
         sys.exit(0 if ok else 1)
+    elif a.cmd == "measure-guards":
+        print(json.dumps(measure_guards()))
     elif a.cmd == "check-guards":
-        ok, det = check_guards()
+        bef = json.loads(Path(a.before).read_text()) if a.before and Path(a.before).exists() else None
+        ok, det = check_guards(before=bef)
         for d in det:
             print(d)
         sys.exit(0 if ok else 1)
