@@ -1106,7 +1106,34 @@ static inline vec4 ScaleAlpha_103210(Widget103210 *w) {
 }
 #endif
 
+#if FW_VERSION < 200
+struct GmoColOv { u8 pad[0x10]; float r, g, b, a; };
 #if FW_VERSION == 100
+#define GMO_COLOR_OV D_00138B90
+#define GU_PATCH_DIV(a, b) func_0011C0B0(a, b)
+#define GU_FRONT_FACE(a) sceGuFrontFace(a)
+#define GU_STENCIL_FUNC(a, b, c) func_0011CBF4(a, b, c)
+#define VEC4_MUL(a, b) func_000BF5DC(a, b)
+#else
+extern "C" void func_00109490(s32, s32);
+extern "C" void func_0010975C(s32);
+extern "C" void func_0010A1D4(s32, s32, s32);
+#define GU_PATCH_DIV(a, b) func_00109490(a, b)
+#define GU_FRONT_FACE(a) func_0010975C(a)
+#define GU_STENCIL_FUNC(a, b, c) func_0010A1D4(a, b, c)
+vec4 operator*(const vec4 &, const vec4 &);
+#define VEC4_MUL(a, b) ((a) * (b))
+#if FW_VERSION == 150
+extern "C" GmoColOv D_00126500[1];
+#define GMO_COLOR_OV D_00126500
+#elif FW_VERSION == 151
+extern "C" GmoColOv D_00124680[1];
+#define GMO_COLOR_OV D_00124680
+#elif FW_VERSION == 152
+extern "C" GmoColOv D_00126F20[1];
+#define GMO_COLOR_OV D_00126F20
+#endif
+#endif
 void Model103210::Draw() {
     if (this->w04 == NULL) {
         return;
@@ -1123,11 +1150,11 @@ void Model103210::Draw() {
         }
     }
     s32 d = this->div24;
-    func_0011C0B0(d, d);
+    GU_PATCH_DIV(d, d);
     ((void (*)(s32))sceGuEnable)(5);
-    sceGuFrontFace(1);
+    GU_FRONT_FACE(1);
     sceGuDepthFunc(7);
-    func_0011CBF4(7, 0, 0xFF);
+    GU_STENCIL_FUNC(7, 0, 0xFF);
     float mat[16];
     sceGumStoreMatrix(mat);
     void *gmo = this->gmo1C;
@@ -1135,15 +1162,15 @@ void Model103210::Draw() {
     func_00152C00(gmo, 1.0f / 60.0f);
     func_00152CB8(gmo);
     Widget103210 *w = this->w04;
-    vec4 col = func_000BF5DC(w->col210, ScaleAlpha_103210(w));
+    vec4 col = VEC4_MUL(w->col210, ScaleAlpha_103210(w));
     if (col.w > 0.01f) {
         void *ov = NULL;
         if (col.x < 0.99f || col.y < 0.99f || col.z < 0.99f || col.w < 0.99f) {
-            D_00138B90[0].r = col.x;
-            D_00138B90[0].g = col.y;
-            D_00138B90[0].b = col.z;
-            D_00138B90[0].a = col.w;
-            ov = &D_00138B90[0];
+            GMO_COLOR_OV[0].r = col.x;
+            GMO_COLOR_OV[0].g = col.y;
+            GMO_COLOR_OV[0].b = col.z;
+            GMO_COLOR_OV[0].a = col.w;
+            ov = &GMO_COLOR_OV[0];
         }
         func_00152ED4(gmo, ov);
         func_00152D54(gmo);
@@ -1197,7 +1224,12 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00103440);
 extern "C" void *func_0015AD70(void *, s32, s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+#if FW_VERSION == 152
+#define GIM_GET_PALETTE(p) ((void *)func_00102650(p))
+#else
+#define GIM_GET_PALETTE(p) sceGimPictureGetPalette((struct Unk_func_0015ACD0_0 *)(p))
+#endif
 PalAnim_103494 * PalAnim_103494::Update(PalAnim_103494 *anim, void *pic) {
     float cur = anim->cur - (1.0f / 60.0f);
     float dur = anim->dur;
@@ -1206,7 +1238,7 @@ PalAnim_103494 * PalAnim_103494::Update(PalAnim_103494 *anim, void *pic) {
     s32 ratio = (s32)(cur * 4096.0f / dur);
     u32 *src = anim->src;
     u32 *dst = anim->dst;
-    u16 *pal = (u16 *)sceGimPictureGetPalette((struct Unk_func_0015ACD0_0 *)pic);
+    u16 *pal = (u16 *)GIM_GET_PALETTE(pic);
     u32 *out = (u32 *)func_0015AD70(pic, 0, 0);
     s32 n = pal[4];
     for (s32 i = 0; i < n; i++) {
@@ -1956,12 +1988,13 @@ struct Appear_A7A94 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void Appear_A7A94::UpdatePos() {
     paf::PhWidget *p = widget;
     if (p == 0) return;
     vec4 *szp = (vec4 *)&p->unk320;
     vec4 sz = *szp;
+#if FW_VERSION == 100
     u32 fl = flagsB64;
     if (fl & 1) txB70 = sz.x * 0.5f;
     else if (fl & 2) txB70 = -sz.x * 0.5f;
@@ -1969,10 +2002,28 @@ void Appear_A7A94::UpdatePos() {
     else if (fl & 0x10) tyB74 = -sz.y * 0.5f;
     if (fl & 0x200) tzB78 = sz.z * 0.5f;
     else if (fl & 0x100) tzB78 = -sz.z * 0.5f;
+#else
+    s32 fl = (s32)flagsB64;
+    switch (fl & 0xF) {
+    case 0: txB70 = 0.0f; break;
+    case 1: txB70 = sz.x * 0.5f; break;
+    case 2: txB70 = -sz.x * 0.5f; break;
+    }
+    switch (fl & 0xF0) {
+    case 0: tyB74 = 0.0f; break;
+    case 0x10: tyB74 = -sz.y * 0.5f; break;
+    case 0x20: tyB74 = sz.y * 0.5f; break;
+    }
+    switch (fl & 0xF00) {
+    case 0: tzB78 = 0.0f; break;
+    case 0x100: tzB78 = -sz.z * 0.5f; break;
+    case 0x200: tzB78 = sz.z * 0.5f; break;
+    }
+#endif
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A7A94);
 #endif
 
@@ -2567,7 +2618,41 @@ INCLUDE_ASM("nonmatchings/paf_101AC0", func_00106230);
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_000FEEF8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Appear_A901C {
+    void *vt;
+    paf::PhWidget *widget;
+    u8 pad8[0xE68 - 8];
+    s32 flagsE68;
+    u8 padE6C[4];
+    float txE70;
+    float tyE74;
+    float tzE78;
+    void UpdatePos();
+};
+void Appear_A901C::UpdatePos() {
+    paf::PhWidget *p = widget;
+    if (p == 0) return;
+    vec4 *szp = (vec4 *)&p->unk320;
+    vec4 sz = *szp;
+    s32 fl = flagsE68;
+    switch (fl & 0xF) {
+    case 0: txE70 = 0.0f; break;
+    case 1: txE70 = sz.x * D_0019C118; break;
+    case 2: txE70 = -sz.x * D_0019C118; break;
+    }
+    switch (fl & 0xF0) {
+    case 0: tyE74 = 0.0f; break;
+    case 0x10: tyE74 = -sz.y * D_0019C118; break;
+    case 0x20: tyE74 = sz.y * D_0019C118; break;
+    }
+    switch (fl & 0xF00) {
+    case 0: tzE78 = 0.0f; break;
+    case 0x100: tzE78 = -sz.z * D_0019C118; break;
+    case 0x200: tzE78 = sz.z * D_0019C118; break;
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_101AC0", func_000A901C);
 #endif
 
