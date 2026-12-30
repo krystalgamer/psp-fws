@@ -279,7 +279,21 @@ void Class_00011F38::CancelJobs()
     }
 }
 
-INCLUDE_ASM("nonmatchings/game_plugin_006F7C", func_00006578);
+void Class_00011F38::Dump()
+{
+    VList::iterator it = list.begin();
+
+    sce_paf_private_printf("----- dump [%d] -----------------V--\n", list.count);
+    for (; it != list.end(); it++) {
+        GameListEntry *e = (GameListEntry *) *it;
+        sce_paf_private_printf("id[%d] ; type[%d] ; path=[%s]\n", e->id, *(s32 *)((u8 *)e + 8), e->path);
+    }
+    sce_paf_private_printf("----- dump ----------------------A--\n");
+}
+/* three unreferenced empty strings follow the dump strings in 1.50-1.52 */
+extern const char D_dump_pad0[] __attribute__((aligned(4))) = "";
+extern const char D_dump_pad1[] __attribute__((aligned(4))) = "";
+extern const char D_dump_pad2[] __attribute__((aligned(4))) = "";
 
 VList::VList(const VAlloc &) : count(0) {
     VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
