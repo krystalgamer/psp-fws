@@ -11384,7 +11384,7 @@ M2C_UNK func_000DDB1C(...);
 #endif
 #endif
 void func_000DDB64(s16 arg0);
-s32 func_000DDBA8(void);
+void func_000DDBA8(void);
 s32 func_000DDCCC(void);
 #if FW_VERSION == 100
 s32 func_000DDFC8(void *, s32);

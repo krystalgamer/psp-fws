@@ -1828,7 +1828,7 @@
     "func_000DDAF0": "void func_000DDAF0(s32 arg0);",
     "func_000DDB1C": "#ifdef __cplusplus\nM2C_UNK func_000DDB1C(...);\n#endif",
     "func_000DDB64": "void func_000DDB64(s16 arg0);",
-    "func_000DDBA8": "s32 func_000DDBA8(void);",
+    "func_000DDBA8": "void func_000DDBA8(void);",
     "func_000DDCCC": "s32 func_000DDCCC(void);",
     "func_000DDFC8": "s32 func_000DDFC8(s32, s32);",
     "func_000DE1C0": "s32 func_000DE1C0(s32, s32);",

@@ -304,7 +304,6 @@ void func_000E584C(void);
 s32 func_000ED2A4(u8);
 struct BufObj_F025C;
 s32 func_000F025C(struct BufObj_F025C *, const u8 *, u32);
-void func_000EE338(void *, void *);
 s32 func_000F03C4(u8 *, u32);
 u8 *func_000F314C(u8 *, s32, u32);
 extern u8 D_0016CC8C[];
@@ -1803,7 +1802,76 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EE1BC);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EE2B0);
 
+#if FW_VERSION < 200
+struct SrcItemEE338 {
+    u16 unk00;
+    u16 unk02;
+    u8 hdr[3];
+    u8 len;
+    u8 data[0x34];
+    u8 *tail;
+};
+struct SrcEE338 {
+    SrcItemEE338 items[2];
+    u8 unk80;
+    u8 count;
+};
+struct DstItemEE338 {
+    u16 unk00;
+    u16 unk02;
+    u8 hdr[0x14];
+    u8 str[0x34];
+};
+struct DstEE338 {
+    u8 pad00[0x88];
+    u8 count;
+    u8 pad89[3];
+    DstItemEE338 items[2];
+};
+extern "C" u8 *func_000F3084(u8 *, const u8 *, u32);
+extern "C" s32 func_000EE338(SrcEE338 *src, DstEE338 *dst) {
+    if (dst == NULL || src == NULL) {
+        return 0;
+    }
+    dst->count = src->count;
+    u32 i;
+    for (i = 0; i < dst->count; i++) {
+        SrcItemEE338 *s = &src->items[i];
+        DstItemEE338 *d = &dst->items[i];
+        u16 u0 = s->unk00;
+        d->unk00 = u0;
+        if (s->tail == NULL) {
+            d->hdr[0] = 0;
+            d->str[0] = 0;
+            continue;
+        }
+        if (u0 == 0) {
+            d->hdr[0] = 0;
+            d->str[0] = 0;
+            continue;
+        }
+        func_000F3084(d->hdr, s->hdr, 3);
+        s32 tlen = s->tail[0] & 0xF;
+        if (tlen > 0) {
+            func_000F3084(d->hdr + 3, s->tail + 1, tlen);
+        }
+        d->hdr[3 + tlen] = 0;
+        u8 *t = s->tail;
+        u8 b = t[0];
+        if ((b & 0x10) != 0) {
+            func_000F3084(d->str, s->data, s->len);
+            d->str[s->len] = 0;
+        } else {
+            u32 slen = s->len;
+            func_000F3084(d->str, t + (b & 0xF) + 1, slen);
+            d->str[slen] = 0;
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EE338);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EE484);
 
