@@ -11380,7 +11380,7 @@ struct V_1628;
 void func_000E1930(struct V_1628 *, s32);
 struct V_1770;
 void func_000E1A18(struct V_1770 *, s32);
-s32 func_000E1A30(void);
+void func_000E1A30(void);
 void func_000E1AFC(void);
 #ifdef __cplusplus
 s32 func_000E1B08(paf::PhWidget *arg0, s32 arg1);
@@ -11645,7 +11645,7 @@ void func_000EBF24(struct Unk_func_000EBF24_0 *arg0);
 s32 func_000EBF5C(s32 arg0, s32 arg1);
 s32 func_000EBF88(void);
 void func_000EBFBC(void);
-s32 func_000EC0C0(s32, s32);
+s32 func_000EC0C0(u8 *, s16 *);
 #if FW_VERSION == 100
 void func_000EC160(s16 arg0);
 #else
@@ -11751,7 +11751,7 @@ s32 func_000EF9C0(struct PafScrollLayout *arg0, float fparg0);
 #endif
 s32 func_000EFBA8(s32 arg0, s32 arg1);
 s32 func_000EFBD4(void);
-s32 func_000F0218(s32);
+void func_000F0218(s32);
 s32 func_000F022C(s32);
 s32 func_000F0320(struct PafImeDictObj *arg0);
 void func_000F0420(s16 arg0, u16 arg1, s16 arg2, void *arg3);
