@@ -137,7 +137,7 @@ def build_donor_index(donor_mods, min_bytes, donor_vers=("100", "150", "152", "1
             except Exception:
                 continue
             for name, (_, b) in funcs.items():
-                if len(b) < min_bytes or name in asms or name in bad:
+                if len(b) < min_bytes or name in asms or name in bad or name.startswith("_Z"):
                     continue
                 key = XP.masked(b)
                 idx[key].append((ver, mod, name, is_cpp))
