@@ -128,11 +128,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_00058DB8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002D8BC);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E088D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E088D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E088D0Ev);
+Class_0005E088::~Class_0005E088() {
+    sceKernelDeleteEventFlag(this->id);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_00058ECC);
 
@@ -181,11 +179,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_000590C4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_000590E0);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E098D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E098D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E098D0Ev);
+Class_0005E098::~Class_0005E098() {
+    sceKernelDeleteSema(this->id);
+}
 
 s32 func_00059188(s32 arg0) {
     return arg0;
@@ -244,11 +240,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_000572BC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_0002D8BC);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E088D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E088D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E088D0Ev);
+Class_0005E088::~Class_0005E088() {
+    sceKernelDeleteEventFlag(this->id);
+}
 
 Class_0005E088::Class_0005E088(const Class_0005E088 &o) {
     id = o.id;
@@ -294,11 +288,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_000575C8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_000575E4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E098D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E098D1Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", _ZN14Class_0005E098D0Ev);
+Class_0005E098::~Class_0005E098() {
+    sceKernelDeleteSema(this->id);
+}
 
 s32 func_0005768C(s32 arg0) {
     return arg0;
