@@ -6321,7 +6321,9 @@ struct PafImeEngine {
     struct PafImeSub *unk1ABC;
     u8 pad1AC0[0x1D4];
     u8 unk1C94[0x68];
-    u8 unk1CFC[0x4C9];
+    u8 unk1CFC[0xD2];
+    u16 unk1DCE;
+    u8 pad1DD0[0x3F5];
     u8 unk21C5[0x135];
     s16 unk22FA;
     u8 pad22FC[0xC8];
@@ -11403,7 +11405,7 @@ s32 func_000E1520(struct PafVec *);
 s32 func_000E1520(s32);
 #endif
 void func_000E1584(struct Unk_func_000E1584_0 *arg0);
-s32 func_000E168C(void);
+void func_000E168C(void);
 struct PafPtrArray { void *data; int count; };
 void func_000E1730(struct PafPtrArray *);
 void func_000E1880(struct Unk_func_000E1880_0 *arg0);
