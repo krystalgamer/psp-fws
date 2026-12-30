@@ -979,7 +979,10 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000B18);
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021ABC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
+#if FW_VERSION == 102
+extern "C" void func_00004BD8(void *);
+#endif
 void func_00000F20(s32 a0) {
     SuPageCtx *o = (SuPageCtx *)((void *) a0);
     paf::PhWidget *w = (paf::PhWidget *) o->host->GetView24()->PageRoot((const char *) &D_0002197C);
@@ -994,7 +997,11 @@ void func_00000F20(s32 a0) {
         func_000040D0(o->pageMgr->unk58);
     }
     func_00003234(o->pageMgr->unk58, (s32) w);
+#if FW_VERSION == 100
     func_00004950(o);
+#else
+    func_00004BD8(o);
+#endif
     sceVshCommonGui_01B60A5C(o->pageMgr->unk58->unk1C, 200.0f, 0.0f);
     void *jm = o->jobMgr;
     func_0000E500(jm, Job_Start(0, (M2C_UNK *) func_00000ED0, o, -1, -1, (M2C_UNK *) func_00000F54));
@@ -1954,15 +1961,22 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021B8C);
 
 #if FW_VERSION < 201
 extern "C" void sceVshCommonGui_61A1FA3A(void *gui, float time, float delay);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+namespace vsh { struct ContentInfo { void Menu(float, float); }; }
+#endif
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 extern "C" void func_000026A0(void) {
     D_00022EE0->list->BlinkEnd(10.0f);
     D_00022EE0->list->ShowItems(200.0f, 0.0f);
     D_00022EE0->list->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
     void *g = (void *)D_00022EE0->pageMgr->unk58->unk1C;
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    if (g != 0) ((vsh::ContentInfo *)g)->Menu(200.0f, 0.0f);
+#else
     if (g != 0) sceVshCommonGui_61A1FA3A(g, 200.0f, 0.0f);
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000026A0);
