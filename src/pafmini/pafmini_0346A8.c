@@ -4779,7 +4779,47 @@ extern "C" s32 func_000413B4(void *a0, s32 a1, u16 a2, void *a3) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000413B4);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Glyph_414B0 {
+    s32 w;
+    s32 h;
+    s32 left;
+    u8 pad0C[0x24];
+    s32 advance;
+    u8 pad34[0x0C];
+};
+extern "C" s32 func_000414B0(void *a0, s32 a1, u16 a2, s16 *a3, s32 *a4) {
+    if (a1 >= 2) {
+        return 0;
+    }
+    PafSemaLock lock(&D_000E1ED0);
+    void **p = (a2 < 0x100 || (u32)(a2 - 0x400) < 0x100) ? ((FontPair_413B4 *)a0)->f0 : ((FontPair_413B4 *)a0)->f4;
+    if (p != NULL && *p != NULL && a2 >= 0x20) {
+        Glyph_414B0 g;
+        if (D_000D7650[a1].fn(*p, a2, &g) != 0) {
+            return 0;
+        }
+        if (a3 != NULL) {
+            a3[0] = (s16)(g.left << 6);
+            if (g.w != 0) {
+                a3[1] = (g.w + g.left) << 6;
+                if (a3[1] < g.advance) {
+                    a3[1] = g.advance;
+                }
+            } else {
+                a3[1] = g.advance;
+            }
+        }
+        if (a4 != NULL) {
+            *a4 = g.advance;
+        }
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000414B0);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" s32 func_00041604(void *a0, s32 a1, u16 ch, void *out) {
@@ -4936,7 +4976,59 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0003EBC4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00059A5C);
+struct FontObj_59A5C {
+    FontSlot_100 *slot[2];
+    u8 pad08[0x08];
+    float size;
+    float scale;
+    s32 f18;
+    u32 f1C;
+    u32 f20;
+    u32 f24;
+};
+extern "C" void func_00059784(s32, s32, float);
+extern "C" s32 func_00059A5C(s32 a0) {
+    FontInfo_59A5C info;
+    FontHandleSub_100 *sub;
+    float sz = ((FontObj_59A5C *)a0)->size;
+    ((FontObj_59A5C *)a0)->f18 = 0;
+    ((FontObj_59A5C *)a0)->f1C = 0;
+    ((FontObj_59A5C *)a0)->f20 = 0;
+    ((FontObj_59A5C *)a0)->f24 = 0;
+    func_00059784(a0, 1, sz);
+    if (((FontObj_59A5C *)a0)->slot[1] != 0 && ((FontObj_59A5C *)a0)->slot[1]->h != 0) {
+        if (func_0009F91C((s32)((FontObj_59A5C *)a0)->slot[1]->h, (s32)&info) == 0) {
+            if (info.f5C != ((FontObj_59A5C *)a0)->size) {
+                sz = info.f5C;
+            }
+            ((FontObj_59A5C *)a0)->f18 = info.f08;
+            ((FontObj_59A5C *)a0)->f1C = info.f52;
+            if (((FontObj_59A5C *)a0)->slot[1]->h->inner != 0) {
+                sub = &((FontObj_59A5C *)a0)->slot[1]->h->inner->sub;
+                ((FontObj_59A5C *)a0)->f20 = (sub->f180 - 0x40) >> 1;
+                ((FontObj_59A5C *)a0)->f24 = (sub->f184 - 0x40) >> 1;
+            }
+        }
+    }
+    func_00059784(a0, 0, sz);
+    if (((FontObj_59A5C *)a0)->slot[0] != 0 && ((FontObj_59A5C *)a0)->slot[0]->h != 0) {
+        if (func_0009F91C((s32)((FontObj_59A5C *)a0)->slot[0]->h, (s32)&info) == 0) {
+            if (((FontObj_59A5C *)a0)->f18 < info.f08) ((FontObj_59A5C *)a0)->f18 = info.f08;
+            if (((FontObj_59A5C *)a0)->f1C < info.f52) ((FontObj_59A5C *)a0)->f1C = info.f52;
+            if (((FontObj_59A5C *)a0)->slot[0]->h->inner != 0) {
+                sub = &((FontObj_59A5C *)a0)->slot[0]->h->inner->sub;
+                u32 v20 = (sub->f180 - 0x40) >> 1;
+                if (((FontObj_59A5C *)a0)->f20 < v20) ((FontObj_59A5C *)a0)->f20 = v20;
+                u32 v24 = (sub->f184 - 0x40) >> 1;
+                if (((FontObj_59A5C *)a0)->f24 < v24) ((FontObj_59A5C *)a0)->f24 = v24;
+            }
+        }
+    }
+    if (((FontObj_59A5C *)a0)->size == 0.0f) {
+        ((FontObj_59A5C *)a0)->size = sz;
+    }
+    ((FontObj_59A5C *)a0)->scale = (sz != 0.0f) ? (((FontObj_59A5C *)a0)->size / sz) : 0.0f;
+}
 #endif
 
 #if FW_VERSION == 282
@@ -8181,7 +8273,43 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00046150);
 #endif
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000473D0(void *);
+extern "C" void func_0005F0A0(paf::PhHandler *w, Ev_MB150 *ev, Obj_MB150 *ctx) {
+    if (ctx->unkF0 == 0) return;
+    u32 k = ev->unk08;
+    if ((k & 0xFF) == 0x1B) {
+        if (((k >> 8) & 0x80) != 0) return;
+    } else if ((k & 0xFF) == 5) {
+        if (((k >> 8) & 0x80) != 0) return;
+    } else if ((k & 0xFF) == 6) {
+        if (((k >> 8) & 0x80) != 0) return;
+    } else {
+        return;
+    }
+    w->SetCallBack(0x10001, 0, 0);
+    if (ctx->unk90 != 0) {
+        ctx->unk90->SetCallBack(0x100001, 0, 0);
+        ((s32 (*)(void *, s32, s32)) (*(void ***) ctx->unk90)[0xB8 / 4])(ctx->unk90, 0, 1);
+    }
+    if (D_000E1F30 != 0) ((void (*)(s32)) D_000E1F30)(2);
+    func_000473D0(ctx);
+    func_000451D8(ctx, ctx);
+    if (ctx->cbDC != 0) {
+        switch ((u32)*((u8 *)ev + 8)) {
+        case 5:
+            ctx->cbDC(2, ctx->unkF8);
+            break;
+        case 6:
+            ctx->cbDC(3, ctx->unkF8);
+            break;
+        case 0x1B:
+            ctx->cbDC(-1, ctx->unkF8);
+            break;
+        }
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005F0A0);
 #endif
 
@@ -14050,7 +14178,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000511DC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" s32 func_000414B0(void *, void *, u32, s32, s32 *);
 extern "C" s32 func_000512A8(void *a0, WStr_512A8 *str, u32 start, u32 end, TextFont100 *a4, const float *a5) {
     s32 total = 0;
     u16 cur = *(u16 *)(str->ptr + (start << 1));
@@ -14059,7 +14186,7 @@ extern "C" s32 func_000512A8(void *a0, WStr_512A8 *str, u32 start, u32 end, Text
         u32 next_i = i + 1;
         u16 next = *(u16 *)(str->ptr + (next_i << 1));
         s32 w;
-        if (func_000414B0(a4, a0, cur, 0, &w) != 0) {
+        if (func_000414B0(a4, (s32)a0, cur, 0, &w) != 0) {
             total += w;
             if (i < end - 1) {
                 total += ((TextFont100 *)a4)->GetKern((const float *)a5, cur, next);
