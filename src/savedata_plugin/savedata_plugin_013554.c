@@ -465,20 +465,20 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00015460);
 INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00014D5C_v103);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00014284(const char *dir, const char *file) {
     char path[0x100];
 
     if (__builtin_expect(dir == NULL || file == NULL, 0)) {
         return 0x8008400D;
     }
+#if FW_VERSION == 102
+    sce_paf_private_sprintf(path, (const char *) &D_00021530, D_000228C8, dir, file);
+#else
     sce_paf_private_sprintf(path, "%s/%s/%s", D_000228C8, dir, file);
+#endif
     return sceIoRemove(path);
 }
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00014284);
 #endif
 
 #if FW_VERSION < 103

@@ -254,7 +254,7 @@ extern M2C_UNK D_00022200;
 /* answer of the copy-ask dialog (mode 1 or 2): show the progress text and start the job, or go back */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 102
 extern "C" void func_00007B18(s32 cancel, SuPageCtx *ctx) {
     if (ctx == NULL) {
         return;
@@ -287,9 +287,11 @@ extern "C" void func_00007B18(s32 cancel, SuPageCtx *ctx) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007B18);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007CB4);
 #endif
 
@@ -1037,7 +1039,7 @@ extern M2C_UNK D_000222D4;
 /* answer of the overwrite-ask dialog: check the medium, then show the progress text and start the job */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 102
 void func_00007C24(s32 cancel, SuPageCtx *ctx) {
     if (ctx == NULL) {
         return;
@@ -1091,7 +1093,7 @@ void func_00007C24(s32 cancel, SuPageCtx *ctx) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007C24);
 #endif
 
