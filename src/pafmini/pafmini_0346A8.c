@@ -4759,7 +4759,25 @@ extern "C" void func_0004132C(s32 *p) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004132C);
 #endif
 
+#if FW_VERSION < 201
+struct FontPair_413B4 {
+    void **f0;
+    void **f4;
+};
+extern "C" s32 func_000413B4(void *a0, s32 a1, u16 a2, void *a3) {
+    if (a1 >= 2) {
+        return 0;
+    }
+    PafSemaLock lock(&D_000E1ED0);
+    void **p = (a2 < 0x100 || (u32)(a2 - 0x400) < 0x100) ? ((FontPair_413B4 *)a0)->f0 : ((FontPair_413B4 *)a0)->f4;
+    if (p != NULL && *p != NULL && a2 >= 0x20) {
+        return D_000D7650[a1].fn(*p, a2, a3) == 0;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000413B4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000414B0);
 
@@ -11374,21 +11392,6 @@ struct VtxPool_6416C {
     u32 count;
 };
 extern "C" void *sce_paf_private_calloc(u32, u32);
-struct Elem_4D3D4 {
-    s32 ptr;
-    float f4, f8, fC;
-};
-struct Vec3_4D3D4 { float x, y, z; };
-struct Obj_4D3D4 {
-    s32 unk00;
-    u32 count;
-    Elem_4D3D4 *arr;
-    Vec3_4D3D4 unk0C;
-    float unk18;
-    float unk1C;
-    void Copy1(const Obj_4D3D4 *other);
-    void Copy2(const Obj_4D3D4 *other);
-};
 struct Surf_64A90;
 struct Line_64A90;
 
@@ -12161,7 +12164,9 @@ struct WStr_512A8 {
     u8 *ptr;
 };
 extern "C" {
+#if FW_VERSION >= 201
 s32 func_000413B4(void *, void *, u16, void *);
+#endif
 void func_00041604(void *, void *, u16, void *);
 }
 struct RCPtr_681A8 {
@@ -12440,9 +12445,70 @@ void func_0004D3C4(struct Unk_func_0004D3C4_0 *arg0, s32 arg1) {
     arg0->unk8 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D3D4);
+struct Elem_4D3D4 {
+    s32 ptr;
+    float f4, f8, fC;
+};
+struct Vec3_4D3D4 { float x, y, z; };
+struct Obj_4D3D4 {
+    s32 unk00;
+    u32 count;
+    Elem_4D3D4 *arr;
+    Vec3_4D3D4 unk0C;
+    float unk18;
+    float unk1C;
+    float unk20;
+};
+extern "C" void *func_000DA118(u32, u32);
+extern "C" void func_0004D3D4(Obj_4D3D4 *dst, const Obj_4D3D4 *src) {
+    u32 n = src->count;
+    dst->unk00 = src->unk00;
+    dst->count = n;
+    Elem_4D3D4 *arr = (Elem_4D3D4 *)func_000DA118(n, 0x10);
+    dst->arr = arr;
+    dst->unk0C = src->unk0C;
+    dst->unk18 = src->unk18;
+    dst->unk1C = src->unk1C;
+    dst->unk20 = src->unk20;
+    if (arr != NULL) {
+        u32 i;
+        for (i = 0; i < dst->count; i++) {
+            Elem_4D3D4 *s = &src->arr[i];
+            Elem_4D3D4 *d = &dst->arr[i];
+            func_0000AC60((s32)d, s->ptr);
+            d->f4 = s->f4;
+            d->f8 = s->f8;
+            d->fC = s->fC;
+        }
+    } else {
+        dst->count = 0;
+    }
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D4D0);
+extern "C" void func_0004D4D0(Obj_4D3D4 *dst, const Obj_4D3D4 *src) {
+    u32 n = src->count;
+    dst->unk00 = src->unk00;
+    dst->count = n;
+    Elem_4D3D4 *arr = (Elem_4D3D4 *)func_000DA118(n, 0x10);
+    dst->arr = arr;
+    dst->unk0C = src->unk0C;
+    dst->unk18 = src->unk18;
+    dst->unk1C = src->unk1C;
+    dst->unk20 = src->unk20;
+    if (arr != NULL) {
+        u32 i;
+        for (i = 0; i < dst->count; i++) {
+            Elem_4D3D4 *s = &src->arr[i];
+            Elem_4D3D4 *d = &dst->arr[i];
+            func_0000AC60((s32)d, s->ptr);
+            d->f4 = s->f4;
+            d->f8 = s->f8;
+            d->fC = s->fC;
+        }
+    } else {
+        dst->count = 0;
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
