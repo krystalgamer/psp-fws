@@ -389,7 +389,7 @@ extern char D_00065948[];
 extern "C" void func_00041454(MsvChapterList *arg0, u32 arg1, s16 *arg2, s32 arg3);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 void func_00041454(MsvChapterList *arg0, u32 arg1, s16 *arg2, s32 arg3) {
     MsvChapterEntry *temp_v0;
     if (arg2 != NULL) {
@@ -401,10 +401,6 @@ void func_00041454(MsvChapterList *arg0, u32 arg1, s16 *arg2, s32 arg3) {
         }
     }
 }
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041454);
 #endif
 
 #if FW_VERSION < 201
@@ -534,7 +530,7 @@ struct E5A878 { u8 p0[0xC]; u32 wC; u8 p10[0xC]; u32 w1C; };
 struct O5A878 { u8 p0[0xAB8]; E5A878 *arr; s32 padABC; u32 n; };
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 extern "C" s32 func_0005A878(O5A878 *o, u32 idx, s32 *h, s32 *m, s32 *s, u32 *ts) {
     E5A878 *e;
     u32 secs, hours, rem, mins, sec;
@@ -563,7 +559,9 @@ extern "C" s32 func_0005A878(O5A878 *o, u32 idx, s32 *h, s32 *m, s32 *s, u32 *ts
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION < 150
 s32 DirCtx40F20::Method_41828(u32 idx, u32 *out) {
     if (idx < this->count) {
         DirEntry40F20 *e = (DirEntry40F20 *)((idx << 5) + (u32)this->entries);
@@ -579,8 +577,6 @@ s32 DirCtx40F20::Method_41828(u32 idx, u32 *out) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005A878);
-
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00041828);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00044FDC);

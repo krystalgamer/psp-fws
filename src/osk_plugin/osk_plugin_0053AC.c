@@ -1353,14 +1353,10 @@ void func_000079F0(OskEdit *o, VWStr *out)
 }
 #endif
 
-#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_000079F0(OskInputBox *obj, s32 arg1) {
     scePaf_D1EE972C(obj->text, arg1, 0, ((s32) obj->text->GetTextLength()));
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000079F0);
 #endif
 
 #if FW_VERSION < 201

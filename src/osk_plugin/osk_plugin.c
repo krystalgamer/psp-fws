@@ -2450,11 +2450,34 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000011A4);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000125C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00001244(void)
+{
+    D_0000F290 = 1;
+    paf::PhButton *btn = OSK_WIDGET_CAST(paf::PhButton, D_0000F140->FindWidget(D_0000C02C));
+    if (btn != 0) {
+        btn->SetFocus(0, false);
+    }
+}
+
+void func_000012F4(void)
+{
+    D_0000F290 = 0;
+    D_0000F330 = OSK_WIDGET_CAST(paf::PhButton, D_0000F140->FindWidget(D_0000F158));
+    if (D_0000F330 == 0) {
+        func_00000440();
+    } else {
+        func_000035EC(D_0000F140->FindWidget(D_0000F158));
+        D_0000F330->SetFocus(0, false);
+    }
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00001244);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000012F4);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000014CC);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00001A0C);

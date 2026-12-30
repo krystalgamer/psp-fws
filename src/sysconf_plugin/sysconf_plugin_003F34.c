@@ -811,7 +811,43 @@ void func_00004128(paf::PhHandler *arg0) {
     arg0->paf::PhHandler::SetCallBack(0x10001, func_0000407C, (void*) (0));
 }
 
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00004154);
+extern "C" void func_00004154(paf::PhWidget *w)
+{
+    paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
+
+    switch (D_0001F3FC) {
+    case 2: {
+        s32 v = 0;
+        s32 err = func_00000AE8(D_00013060[2], 2, 4, &v);
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        if (!SysconfValueToIndex(D_00013088, 2, &v)) {
+            func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+        }
+        list->SetSelected(v);
+        break;
+    }
+    case 1: {
+        s32 v = 0;
+        s32 err = func_00000AE8(D_00013060[1], 2, 4, &v);
+        if (err != 0) {
+            func_0000D430(list->unk1D0, err, func_0000D3C8, 0);
+        }
+        if (!SysconfValueToIndex(D_00013090, 3, &v)) {
+            func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+        }
+        list->SetSelected(v);
+        break;
+    }
+    case 3:
+        func_0000E228(list, D_00013060[3]);
+        break;
+    default:
+        func_000162B8(list, D_00013060[D_0001F3FC]);
+        break;
+    }
+}
 
 extern "C" void func_00004360(paf::PhWidget *w, paf::PhEvent *e) {
     if (((*(u32 *) ((u8 *) e + 8) >> 8) & 0x80) == 0) {
@@ -828,7 +864,77 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_0001AEC8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_000046FC);
+extern "C" s32 D_00014444;
+
+void func_000046FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        static const char snd[] = "snd_decide";
+        D_0001F31C.unk8->PlaySound(snd);
+        paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
+
+        switch (D_0001F3FC) {
+        case 3: {
+            s32 sel = e->unkC;
+            SysconfCity *city = func_00016CD0(sel);
+            sceVshCommonUtil_DEB009C6(city->name, sce_paf_private_strlen(city->name));
+            s32 tz = func_00016CFC(sel);
+            sceVshCommonUtil_D9E2759B(&tz);
+            func_00016DD4(0);
+            if (__builtin_expect(D_0001F31C.unk10 != 0, 1)) {
+                ((void (**)(void))D_0001F31C.unk10)[1]();
+            }
+            func_00017A18(&D_0001F31C);
+            break;
+        }
+        case 4: {
+            func_0000D738(list, D_00014444, e->unkC);
+            func_00016DD4(0);
+            if (__builtin_expect(D_0001F31C.unk10 != 0, 1)) {
+                ((void (**)(void))D_0001F31C.unk10)[1]();
+            }
+            func_00017A18(&D_0001F31C);
+            break;
+        }
+        case 2: {
+            s32 v = e->unkC;
+            if ((u32) v < 2) {
+                v = D_00013088[v];
+            } else {
+                func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+            }
+            func_0000D738(list, D_00013060[D_0001F3FC], v);
+            func_00017A18(&D_0001F31C);
+            s32 date = 0;
+            s32 time = 0;
+            sceVshCommonUtil_36BA6A54(&date, &time);
+            vsh::SetDateTimeDisplayType(date, time);
+            break;
+        }
+        case 1: {
+            s32 v = e->unkC;
+            if ((u32) v < 3) {
+                v = D_00013090[v];
+            } else {
+                func_0000D430(list->unk1D0, 0x80108303, func_0000D3C8, 0);
+            }
+            func_0000D738(list, D_00013060[D_0001F3FC], v);
+            func_00017A18(&D_0001F31C);
+            s32 date = 0;
+            s32 time = 0;
+            sceVshCommonUtil_36BA6A54(&date, &time);
+            vsh::SetDateTimeDisplayType(date, time);
+            break;
+        }
+        default: {
+            s32 val = e->unkC;
+            func_0000D738(list, D_00013060[D_0001F3FC], val);
+            func_00017A18(&D_0001F31C);
+            break;
+        }
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1112,7 +1218,50 @@ void func_000052A4(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00004E3C);
+extern "C" {
+extern const u16 D_000124B4[];
+extern const u16 D_000124B8[];
+extern const u16 D_000124DC[];
+extern const u16 D_0001252C[];
+extern const u16 D_00012558[];
+extern const u16 D_0001257C[];
+extern paf::PhWidget *D_0001639C;
+}
+
+extern "C" void func_00004E3C(void)
+{
+    u16 buf[0x40];
+    paf::DateTime now = paf::DateTime::Now();
+    const u16 *fmt = D_000124B4;
+    s32 date = 0;
+    s32 time = 0;
+
+    sceVshCommonUtil_36BA6A54(&date, &time);
+    vsh::SetDateTimeDisplayType(date, time);
+    switch (date) {
+    case 0:
+        switch (time) {
+        case 0: fmt = D_0001B320; break;
+        case 1: fmt = D_0001252C; break;
+        }
+        break;
+    case 1:
+        switch (time) {
+        case 0: fmt = D_00012558; break;
+        case 1: fmt = D_0001257C; break;
+        }
+        break;
+    case 2:
+        switch (time) {
+        case 0: fmt = D_000124B8; break;
+        case 1: fmt = D_000124DC; break;
+        }
+        break;
+    }
+    now.Format((wchar_t *) buf, 0x80, (const wchar_t *) fmt);
+    Str_00000B48Local s((const u16 *) buf);
+    D_0001639C->vfuncB0(&s.str, 0x200C9);
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1460,7 +1609,55 @@ void func_00008430(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00006264);
+extern "C" void vsh_A0CBE1FE(s32 lang);
+extern "C" s32 D_00014488[];
+
+extern "C" void func_00006264(paf::PhMenuList *w)
+{
+    s32 v = 0;
+    paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
+
+    switch (D_0001309C) {
+    case 0: {
+        s32 val = 0;
+        v = -1;
+        s32 err = sceVshCommonUtil_79FF29A4(&val);
+        if (err != 0) {
+            func_0000D430(w->unk1D0, err, 0, 0);
+            return;
+        }
+        for (s32 i = 0; i < 9; i++) {
+            if (D_00014488[i] == val) {
+                v = i;
+                break;
+            }
+        }
+        if ((u32) v < 9) {
+            vshImposeSetParam(0x80, D_00014488[v]);
+            vsh_A0CBE1FE(D_00014488[v]);
+            paf::Framework::Instance()->unk90 = D_00014488[v];
+            D_0001F31C.unk10->unk80(D_00014488[v]);
+            sceVshCommonGui_D4353F96(D_0001F31C.view->GetTexture(D_0001B4C8), (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001B4DC, D_00014488[v]), 0);
+        }
+        break;
+    }
+    case 1: {
+        list->SetStyle(3, 0x2B, false);
+        list->vfunc68(0x32, true);
+        list->vfunc84(3, 0x12, vec4(303.0f, 0.0f, 0.0f, 1.0f));
+        char name[0x31];
+        sce_paf_private_memset(name, 0, sizeof(name));
+        s32 err = sceVshCommonUtil_BA7237F4(name);
+        if (err != 0) {
+            func_0000D430(w->unk1D0, err, 0, 0);
+            return;
+        }
+        func_00016C3C(name, &v);
+        break;
+    }
+    }
+    list->SetSelected(v);
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1509,7 +1706,21 @@ void func_000088C8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_00006544);
+extern "C" s32 D_00014488[];
+extern "C" const char D_000127D0[];
+extern "C" paf::PhWidget *D_000163A0;
+
+extern "C" void func_00006544(paf::PhWidget *w)
+{
+    s32 idx = paf::WidgetCast<paf::PhMenuList>(w)->unk6D0;
+    if ((u32) idx < 9) {
+        paf::Framework::Instance()->unk90 = D_00014488[idx];
+        D_0001F31C.unk10->unk80(D_00014488[idx]);
+        sceVshCommonGui_D4353F96(D_0001F31C.view->GetTexture(D_0001B4C8), (const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001B4DC, D_00014488[idx]), 0);
+        D_00014F74->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_0001249C, -1), VAlloc()), 0);
+        D_000163A0->vfuncB0(&Str_00000B48((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, D_000127D0, -1), VAlloc()), 0);
+    }
+}
 #endif
 
 #if FW_VERSION < 201

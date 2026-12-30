@@ -139,7 +139,7 @@ extern "C" s32 func_00035B88(s32, s32, s32);
 extern "C" s32 func_0003E6F4(s32, s32, s32);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_0003B334(s32 a0, s32 a1) {
     s32 t = func_00035B88(a0, a1, 0);
     if (t == 2) {

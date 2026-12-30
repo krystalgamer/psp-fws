@@ -701,7 +701,11 @@ struct Obj14E68 {
 };
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION == 103 || FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00014D64);
+#endif
+
+#if FW_VERSION < 201
 extern "C" void func_00014E68(void *a0, void *a1, Obj14E68 *self) {
     if (self == 0) return;
     if (self->m40 != 0 && self->m44 != 0 && self->m48 != 0 && !self->m18) {
@@ -726,11 +730,6 @@ extern "C" void func_00014E68(void *a0, void *a1, Obj14E68 *self) {
 }
 #endif
 
-#if FW_VERSION == 103 || FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00014D64);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00014E68);
-#endif
 
 #if FW_VERSION < 201
 void func_00015014(s32 arg0, s32 arg1, s32 arg2) {
@@ -773,7 +772,8 @@ extern "C" void func_00015078(paf::PhWidget *w) {
 }
 #endif
 
-#if FW_VERSION == 150
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00015078);
 #endif
 
@@ -813,10 +813,6 @@ extern "C" void func_0001518C(struct Obj1518C *obj, s32 a1) {
         }
     }
 }
-#endif
-
-#if FW_VERSION == 103 || FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00015078);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
