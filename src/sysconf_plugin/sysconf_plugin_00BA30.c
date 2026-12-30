@@ -967,7 +967,7 @@ paf::PhWidget *func_0000DA94(paf::PhWidget *w)
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000DAB0(paf::PhXmList *w, s32 index, Str_00000B48 *label, Str_00000B48 *value, bool hasValue)
 {
     paf::SurfaceRCPtr<paf::Surface> tex(0);
@@ -986,14 +986,14 @@ void func_0000DAB0(paf::PhXmList *w, s32 index, Str_00000B48 *label, Str_00000B4
         w->SetTexture(tex, (index << 16) | 0xA);
         tex = sub->GetTexture(D_0001D088);
         w->SetTexture(tex, (index << 16) | 0xB);
+#if FW_VERSION >= 150
+    } else {
+        w->vfunc84((index << 16) | 0x4, 0x12, vec4(324.0f, 0.0f, 0.0f, 1.0f));
+#endif
     }
     w->vfuncB0(label, (index << 16) | 0x4);
     w->vfuncB0(value, (index << 16) | 0x6);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_00BA30", func_0000DAB0);
 #endif
 
 #if FW_VERSION < 150

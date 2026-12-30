@@ -1368,11 +1368,11 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_0001B4C8);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_003F34", D_0001B4DC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_003F34", func_000077BC);
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern paf::PhWidget *D_000163A0;
+extern "C" s32 func_0000484C(void);
 #endif
-
-#if FW_VERSION < 150
 void func_000077BC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     paf::PhWidget *child = ((paf::PhWidget *(*)(paf::PhWidget *, s32))func_00004E4C)(paf::WidgetCast<paf::PhScene>(w), D_0001309C);
@@ -1381,6 +1381,11 @@ void func_000077BC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         child->SetPos(vec4(D_0001B654, 0.0f, 0.0f, D_0001B658));
     }
     switch (D_0001309C) {
+#if FW_VERSION >= 150
+    case 0:
+        D_000163A0 = WIDGET_CAST_LIKELY(paf::PhText, D_0001F31C.view->FindWidget("text_first_config_disp_lang"));
+        break;
+#endif
     case 4: {
         Str_00000B48 text = Str_00000B48(VAlloc());
         text = SysconfFormatString((const u16 *) scePaf_BB3CBD19(D_0001F31C.view, "msgsysconf_initsetup_completed", -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
@@ -1392,7 +1397,11 @@ void func_000077BC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         D_00014F7C->vfunc84(0x65, 0x12, vec4(D_0001B668, 0.0f, 0.0f, D_0001B658));
         D_00014F7C->SetCallBack(0x10001, func_00007228, arg);
         D_00014F7C->SetStyle(0x200C9, 0x21, false);
+#if FW_VERSION >= 150
+        const u16 *s = (const u16 *) func_0000484C();
+#else
         const u16 *s = (const u16 *) func_00004D08();
+#endif
         if (s == 0) {
             func_0000D430(static_cast<paf::PhXmList *>(w)->unk1D0, 0x80108303, 0, 0);
             return;
