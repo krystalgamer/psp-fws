@@ -1780,7 +1780,34 @@ INCLUDE_ASM("nonmatchings/pafmini_020444", func_0003350C);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_000335A0(void) {
+    s32 i;
+    for (i = 0; i < D_000E15C8; i++) {
+        void *e = ((void *(*)(void *))func_00033AC8)((void *)func_00033ADC((M2C_UNK **)(D_000E15C4 + i * 8), 0));
+        if (e) {
+            switch (*(u32 *)((u8 *)e + 0x18)) {
+            case 0:
+            case 1:
+            case 3:
+                break;
+            case 2:
+                (*(void (**)(s32, s32, void *, s32))((u8 *)e + 0x14))(0, *(s32 *)((u8 *)e + 4), e, *(s32 *)((u8 *)e + 0x10));
+                sce_paf_private_free((void *)func_00033B18(D_000E15C4 + i * 8, 0));
+                if (!func_0003316C(i)) return 0;
+                break;
+            case 4:
+                func_0003350C(i);
+                if (!func_0003316C(i)) return 0;
+                break;
+            }
+        }
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_000335A0);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 struct JobItem_JS_b8 {

@@ -223,13 +223,33 @@ void func_0011D80C(void)
 	D_00173504[D_001734CC] = 1;
 }
 
-INCLUDE_ASM("nonmatchings/paf_150_libgum", sceGumRotateX);
+void sceGumRotateX(float angle)
+{
+	ScePspFMatrix4 m;
+	float s = sinf(angle);
+	float c = cosf(angle);
 
-INCLUDE_ASM("nonmatchings/paf_150_libgum", func_001690E8);
+	m.x.x = 1.0f; m.x.y = 0.0f; m.x.z = 0.0f; m.x.w = 0.0f;
+	m.y.x = 0.0f; m.y.y = c; m.y.z = s; m.y.w = 0.0f;
+	m.z.x = 0.0f; m.z.y = -s; m.z.z = c; m.z.w = 0.0f;
+	m.w.x = 0.0f; m.w.y = 0.0f; m.w.z = 0.0f; m.w.w = 1.0f;
+	func_0011D0DC(D_001734D0, D_001734D0, &m);
+	D_00173504[D_001734CC] = 1;
+}
 
-INCLUDE_ASM("nonmatchings/paf_150_libgum", func_0010B010);
+void func_0010B010(float angle)
+{
+	ScePspFMatrix4 m;
+	float s = sinf(angle);
+	float c = cosf(angle);
 
-INCLUDE_ASM("nonmatchings/paf_150_libgum", func_00169128);
+	m.x.x = c; m.x.y = 0.0f; m.x.z = -s; m.x.w = 0.0f;
+	m.y.x = 0.0f; m.y.y = 1.0f; m.y.z = 0.0f; m.y.w = 0.0f;
+	m.z.x = s; m.z.y = 0.0f; m.z.z = c; m.z.w = 0.0f;
+	m.w.x = 0.0f; m.w.y = 0.0f; m.w.z = 0.0f; m.w.w = 1.0f;
+	func_0011D0DC(D_001734D0, D_001734D0, &m);
+	D_00173504[D_001734CC] = 1;
+}
 
 void sceGumRotateZ(float angle)
 {

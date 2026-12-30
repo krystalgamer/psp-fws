@@ -99,7 +99,7 @@ extern "C" void func_00019FE4(int, int, int, int, u32 *, u32 *);
 extern "C" void func_0001A1E0(int, int, int, int, u32 *, u32 *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" int func_000198D8(int a0, int *a1, u8 *obj, int *a3, int *t0, int t1, int *t2) {
     int x = t0 ? *t0 : 0;
     switch (*(u32 *) (obj + 0x38)) {
@@ -123,6 +123,10 @@ extern "C" int func_000198D8(int a0, int *a1, u8 *obj, int *a3, int *t0, int t1,
         return 1;
     }
 }
+#if FW_VERSION >= 150
+/* 2-word vtable header (offset_to_top, typeinfo) preceding D_000D1E30 */
+extern const u32 vtable_hdr_0D1E30[2] = {0, 0};
+#endif
 #else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_000198D8);
 #endif
@@ -1035,7 +1039,14 @@ extern "C" float func_0003A4EC(float x) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" float func_0003A4EC(float x) {
+    float r = 0.0f;
+    if (x < 0.0f) x = -x;
+    if (x < 1.0f) r = (x + x - 3.0f) * x * x + 1.0f;
+    return r;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A4EC);
 #endif
 
@@ -1054,7 +1065,14 @@ extern "C" float func_0003A538(float x) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" float func_0003A538(float x) {
+    float r = 0.0f;
+    if (x < 0.0f) x = -x;
+    if (x < 1.0f) r = 1.0f - x;
+    return r;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A538);
 #endif
 
@@ -1075,7 +1093,17 @@ extern "C" float func_0003A56C(float x) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" float func_0003A56C(float x) {
+    if (x < 0.0f) x = -x;
+    if (x < 0.5f) return 0.75f - x * x;
+    if (x < 1.5f) {
+        x -= 1.5f;
+        return x * x * 0.5f;
+    }
+    return 0.0f;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A56C);
 #endif
 
@@ -1101,7 +1129,21 @@ extern "C" float func_0003A5D4(float x) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" float func_0003A5D4(float x) {
+    float z = 0.0f;
+    if (x < z) x = -x;
+    if (x < 1.0f) {
+        float s = x * x;
+        return s * 0.5f * x - s + (2.0f / 3.0f);
+    }
+    if (x < 2.0f) {
+        x = 2.0f - x;
+        return x * x * x * (1.0f / 6.0f);
+    }
+    return z;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A5D4);
 #endif
 
@@ -1135,7 +1177,17 @@ extern "C" float func_0003A6B0(float x) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" float func_0003A65C(float);
+extern "C" float func_0003A6B0(float x) {
+    if (x < 0.0f) x = -x;
+    if (x < 3.0f) {
+        float a = func_0003A65C(x);
+        return a * func_0003A65C(x / 3.0f);
+    }
+    return 0.0f;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A6B0);
 #endif
 
@@ -1166,7 +1218,25 @@ extern "C" float func_0003A720(float x) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+struct Filter_3A720 {
+    static float Eval(float x);
+};
+
+float Filter_3A720::Eval(float x) {
+    float x2 = x * x;
+    if (x < 0.0f) x = -x;
+    if (x < 1.0f) {
+        x = (x * x2) * 7.0f + x2 * (-12.0f) + (16.0f / 3.0f);
+        return x / 6.0f;
+    }
+    if (x < 2.0f) {
+        x = (x * x2) * (-7.0f / 3.0f) + x2 * 12.0f + x * (-20.0f) + (32.0f / 3.0f);
+        return x / 6.0f;
+    }
+    return 0.0f;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A720);
 #endif
 
@@ -1395,7 +1465,11 @@ s32 Dec_3A7E0::Method(s32 srcSurf, s32 dstSurf, s32 mipLevel, u8 *srcBuf, u8 *ds
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A7E0);
 
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003B378);
+struct Kf_3B378 { float v; };
+extern const Kf_3B378 k_3B378_10 = { 1.0f };
+extern const Kf_3B378 k_3B378_15 = { 1.5f };
+extern const Kf_3B378 k_3B378_20 = { 2.0f };
+extern const Kf_3B378 k_3B378_30 = { 3.0f };
 #endif
 
 #if FW_VERSION == 100
@@ -1448,16 +1522,27 @@ INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000CEA70);
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_000178D8);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000ECE80);
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000EB0C0);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/pafmini_0196D0", D_000ECE40);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Obj_3B378 {
+    u8 pad[0x10];
+    u32 f10;
+    s32 ScaleFilter(s32 a1, s32 a2, s32 a3, s32 t0, s32 t1);
+};
+s32 Obj_3B378::ScaleFilter(s32 a1, s32 a2, s32 a3, s32 t0, s32 t1) {
+    void (*fn)(void);
+    float f;
+    switch (this->f10) {
+    case 1: f = k_3B378_10.v; fn = (void (*)(void))func_0003A538; break;
+    case 2: f = k_3B378_15.v; fn = (void (*)(void))func_0003A56C; break;
+    case 3: f = k_3B378_20.v; fn = (void (*)(void))func_0003A5D4; break;
+    case 4: f = k_3B378_10.v; fn = (void (*)(void))func_0003A4EC; break;
+    case 5: f = k_3B378_30.v; fn = (void (*)(void))func_0003A6B0; break;
+    case 6: f = k_3B378_20.v; fn = (void (*)(void))func_0003A720; break;
+    default: return 0;
+    }
+    return ((s32 (*)(Obj_3B378 *, s32, s32, s32, s32, s32, void (*)(void), float))func_0003A7E0)(this, a1, a2, a3, t0, t1, fn, f);
+}
+extern "C" s32 func_0003B378(char *, s32, s32, s32, s32, s32);
 #endif
 
 #if FW_VERSION < 201
@@ -1477,7 +1562,7 @@ extern "C" void func_0003B808(Info_3B548 *, Info_3B548 *, s32, u32 *, u32 *);
 extern "C" void func_0003BAC8(Info_3B548 *, Info_3B548 *, s32, u8 *, u8 *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 Obj_3B43C::Scale(s32 *p1, Img_3B43C *img, s32 *p3, s32 unused, s32 a4, s32 *p5) {
     if (this->f10 == 0) {
         switch (img->fmt) {
@@ -1516,10 +1601,10 @@ s32 Obj_3B43C::Scale(s32 *p1, Img_3B43C *img, s32 *p3, s32 unused, s32 a4, s32 *
     }
     return 0;
 }
+#if FW_VERSION >= 150
+/* 2-word vtable header (offset_to_top, typeinfo) preceding D_000D1EB0 */
+extern const u32 vtable_hdr_0D1EB0[2] = {0, 0};
 #endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003B43C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1792,7 +1877,32 @@ s32 Dec_3C078::Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0003C130(u8 *, u8 *, s32, u16 *, u16 *, s32);
+extern "C" void func_0003C400(u8 *, u8 *, s32, u32 *, u32 *, s32);
+extern "C" void func_0003C6D0(u8 *, u8 *, s32, u8 *, u8 *, s32);
+s32 Dec_3C078::Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
+    switch (obj[14]) {
+    case 0:
+    case 1:
+    case 2:
+    case 6:
+        func_0003C130((u8 *)obj, (u8 *)x, *a, (u16 *)*b, (u16 *)*c, this->unk8);
+        return 1;
+    case 3:
+    case 7:
+        func_0003C400((u8 *)obj, (u8 *)x, *a, (u32 *)*b, (u32 *)*c, this->unk8);
+        return 1;
+    case 5:
+        func_0003C6D0((u8 *)obj, (u8 *)x, *a, (u8 *)*b, (u8 *)*c, this->unk8);
+        return 1;
+    default:
+        return 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003C078);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -1916,71 +2026,11 @@ extern "C" void func_0003C400(u8 *srcImg, u8 *dstImg, s32 page, u32 *srcBuf, u32
     }
 }
 
-extern "C" void func_0003C6D0(u8 *srcImg, u8 *dstImg, s32 page, u8 *srcBuf, u8 *dstBuf, s32 rot) {
-    Size_19A00 sz = func_00019330((s32) dstImg, page);
-    Rect_19A00 r;
-    ((void (*)(Rect_19A00 *, void *, s32)) func_000193E0)(&r, srcImg, page);
-    u8 *dstEnd = dstBuf + sz.w;
-    s32 srcPitch = func_000194EC((s32) srcImg, page) / (func_000192D8(*(s32 *) (srcImg + 0x38)) / 8);
-    s32 dstPitch = func_000194EC((s32) dstImg, page) / (func_000192D8(*(s32 *) (dstImg + 0x38)) / 8);
-    s32 dstStep = dstPitch - sz.w;
-    switch (rot) {
-    case -3:
-    case 1: {
-        u8 *sp = srcBuf + (r.y + r.h - 1) * srcPitch + r.x;
-        for (s32 y = 0; y < sz.h; y++) {
-            u8 *p = sp;
-            sp++;
-            while (dstBuf < dstEnd) {
-                *dstBuf++ = *p;
-                p -= srcPitch;
-            }
-            dstBuf += dstStep;
-            dstEnd += dstPitch;
-        }
-        break;
-    }
-    case -2:
-    case 2: {
-        u8 *sp = srcBuf + (r.y + r.h - 1) * srcPitch + r.x + sz.w - 1;
-        s32 srcStep = srcPitch - sz.w;
-        for (s32 y = 0; y < sz.h; y++) {
-            while (dstBuf < dstEnd) {
-                *dstBuf++ = *sp--;
-            }
-            dstBuf += dstStep;
-            dstEnd += dstPitch;
-            sp -= srcStep;
-        }
-        break;
-    }
-    case -1:
-    case 3: {
-        u8 *sp = srcBuf + r.y * srcPitch + r.x + r.w - 1;
-        for (s32 y = 0; y < sz.h; y++) {
-            u8 *p = sp;
-            sp--;
-            while (dstBuf < dstEnd) {
-                *dstBuf++ = *p;
-                p += srcPitch;
-            }
-            dstBuf += dstStep;
-            dstEnd += dstPitch;
-        }
-        break;
-    }
-    case 0:
-        break;
-    }
-}
+
 #endif
 
 #if FW_VERSION < 201
 /* vtable header (offset, typeinfo) of following vtable */
-#endif
-
-#if FW_VERSION == 100
-extern const u32 k_vthdr_3C6D0[2] = { 0, 0 };
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -2085,7 +2135,69 @@ extern "C" void func_0003C400(u8 *srcImg, u8 *dstImg, s32 page, u32 *srcBuf, u32
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003C400);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 200
+extern "C" void func_0003C6D0(u8 *srcImg, u8 *dstImg, s32 page, u8 *srcBuf, u8 *dstBuf, s32 rot) {
+    Size_19A00 sz = func_00019330((s32) dstImg, page);
+    Rect_19A00 r;
+    ((void (*)(Rect_19A00 *, void *, s32)) func_000193E0)(&r, srcImg, page);
+    u8 *dstEnd = dstBuf + sz.w;
+    s32 srcPitch = func_000194EC((s32) srcImg, page) / (func_000192D8(*(s32 *) (srcImg + 0x38)) / 8);
+    s32 dstPitch = func_000194EC((s32) dstImg, page) / (func_000192D8(*(s32 *) (dstImg + 0x38)) / 8);
+    s32 dstStep = dstPitch - sz.w;
+    switch (rot) {
+    case -3:
+    case 1: {
+        u8 *sp = srcBuf + (r.y + r.h - 1) * srcPitch + r.x;
+        for (s32 y = 0; y < sz.h; y++) {
+            u8 *p = sp;
+            sp++;
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *p;
+                p -= srcPitch;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+        }
+        break;
+    }
+    case -2:
+    case 2: {
+        u8 *sp = srcBuf + (r.y + r.h - 1) * srcPitch + r.x + sz.w - 1;
+        s32 srcStep = srcPitch - sz.w;
+        for (s32 y = 0; y < sz.h; y++) {
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *sp--;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+            sp -= srcStep;
+        }
+        break;
+    }
+    case -1:
+    case 3: {
+        u8 *sp = srcBuf + r.y * srcPitch + r.x + r.w - 1;
+        for (s32 y = 0; y < sz.h; y++) {
+            u8 *p = sp;
+            sp--;
+            while (dstBuf < dstEnd) {
+                *dstBuf++ = *p;
+                p += srcPitch;
+            }
+            dstBuf += dstStep;
+            dstEnd += dstPitch;
+        }
+        break;
+    }
+    case 0:
+        break;
+    }
+}
+/* 2-word vtable header (offset_to_top, typeinfo) */
+extern const u32 k_vthdr_0D1FA0[2] = { 0, 0 };
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003C6D0);
 #endif
 

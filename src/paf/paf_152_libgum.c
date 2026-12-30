@@ -690,5 +690,17 @@ static void func_001653F4(void)
 	}
 }
 
-INCLUDE_ASM("nonmatchings/paf_152_libgum", func_0010BEEC);
+s32 sceKernelRegisterSubIntrHandler(s32 intno, s32 no, void *handler, void *arg);
+s32 sceKernelEnableSubIntr(s32 intno, s32 no);
+s32 sceKernelReleaseSubIntrHandler(s32 intno, s32 no);
+
+s32 func_0010BEEC(s32 no, s32 handler, s32 arg) {
+    if (handler != 0) {
+        if (sceKernelRegisterSubIntrHandler(0x1E, no, (void *)handler, (void *)arg) >= 0) {
+            sceKernelEnableSubIntr(0x1E, no);
+        }
+    } else {
+        sceKernelReleaseSubIntrHandler(0x1E, no);
+    }
+}
 #endif

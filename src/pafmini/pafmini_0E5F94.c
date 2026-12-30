@@ -141,7 +141,23 @@ typedef int (*SceWaveCallback)(int ch, void *buf, int size, int arg);
 
 extern const signed char D_0007FB28[2][5];
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 sceKernelRegisterSubIntrHandler(s32 intno, s32 no, void *handler, void *arg);
+s32 sceKernelEnableSubIntr(s32 intno, s32 no);
+s32 sceKernelReleaseSubIntrHandler(s32 intno, s32 no);
+
+s32 func_000E5F94(s32 no, s32 handler, s32 arg) {
+    if (handler != 0) {
+        if (sceKernelRegisterSubIntrHandler(0x1E, no, (void *)handler, (void *)arg) >= 0) {
+            sceKernelEnableSubIntr(0x1E, no);
+        }
+    } else {
+        sceKernelReleaseSubIntrHandler(0x1E, no);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000E5F94);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000F8F1C);
 

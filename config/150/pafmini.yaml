@@ -206,6 +206,8 @@ segments:
       - [0xF1B04, .rodata, pafmini_0346A8]
       - [0xF2610, .rodata, pafmini_100_PhWidget]
       - [0xF2684, rodata, pafmini_150_after_0346A8_rodata]
+      - [0xF28EC, .rodata, pafmini_00051C58]
+      - [0xF292C, rodata, pafmini_150_after_00051C58_rodata]
       - [0xF3698, .rodata, pafmini_065F80]
       - [0xF3B40, .rodata, pafmini_100_PhSpin]
       - [0xF3CB4, rodata, pafmini_150_PhSpin_tail]
