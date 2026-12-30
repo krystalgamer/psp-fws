@@ -1849,7 +1849,7 @@ extern "C" MallInfo40 func_000EF08C(void) {
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000EF08C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" void func_000EF204(void) {
     MallInfo40 mi = func_000EF08C();
     sce_paf_private_printf("max system bytes = %10lu\n", mi.usmblks);
@@ -1858,7 +1858,7 @@ extern "C" void func_000EF204(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000EF204);
 #endif
 

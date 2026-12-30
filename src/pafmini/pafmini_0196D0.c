@@ -1858,7 +1858,32 @@ s32 Dec_3C078::Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0003C130(u8 *, u8 *, s32, u16 *, u16 *, s32);
+extern "C" void func_0003C400(u8 *, u8 *, s32, u32 *, u32 *, s32);
+extern "C" void func_0003C6D0(u8 *, u8 *, s32, u8 *, u8 *, s32);
+s32 Dec_3C078::Method(s32 *a, s32 *obj, s32 *b, s32 u, s32 x, s32 *c) {
+    switch (obj[14]) {
+    case 0:
+    case 1:
+    case 2:
+    case 6:
+        func_0003C130((u8 *)obj, (u8 *)x, *a, (u16 *)*b, (u16 *)*c, this->unk8);
+        return 1;
+    case 3:
+    case 7:
+        func_0003C400((u8 *)obj, (u8 *)x, *a, (u32 *)*b, (u32 *)*c, this->unk8);
+        return 1;
+    case 5:
+        func_0003C6D0((u8 *)obj, (u8 *)x, *a, (u8 *)*b, (u8 *)*c, this->unk8);
+        return 1;
+    default:
+        return 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003C078);
+#endif
 #endif
 
 #if FW_VERSION < 201
