@@ -6319,7 +6319,25 @@ s32 paf::PhHandler::StartTimerAll() {
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005D198);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" {
+extern s32 D_000FD234;
+extern s32 D_000FD240;
+void func_0005DA0C(void **, void *);
+void func_0005DA48(void *);
+}
+void func_0005D268(s32 initialize_p, s32 priority) {
+    s32 tmp[4];
+    if (priority == 0xFFFF && initialize_p == 1) {
+        func_0005DA0C((void **)&D_000FD234, tmp);
+        D_000FD240 = 0;
+    }
+    if (priority == 0xFFFF && initialize_p == 0)
+        func_0005DA48(&D_000FD234);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005D268);
+#endif
 
 void func_0005D2EC(void) {
     func_0005D268(1, 0xFFFF);
@@ -10830,7 +10848,15 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000634EC);
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00065238);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_00065274(s32 *arg0) {
+    arg0[0] = 0;
+    arg0[1] = 0;
+    arg0[2] = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00065274);
+#endif
 #endif
 
 #if FW_VERSION == 282

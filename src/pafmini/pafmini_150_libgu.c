@@ -656,7 +656,18 @@ void sceGuContinue(void)
 
 INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E14F8);
 
-INCLUDE_ASM("nonmatchings/pafmini_150_libgu", func_000E15E8);
+extern int D_00118DD0;
+void func_000E15E8(int mode, const void *list, void *context)
+{
+	GuListArgs args;
+	D_00118DD0 = 0;
+	args.size = 8;
+	args.context = context;
+	if (mode == 1)
+		queid[1] = sceGeListEnQueueHead(list, 0, D_00118DD8, &args);
+	else
+		queid[1] = sceGeListEnQueue(list, 0, D_00118DD8, &args);
+}
 
 int func_000E1654(void)
 {
