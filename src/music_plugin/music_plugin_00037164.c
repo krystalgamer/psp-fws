@@ -1697,8 +1697,8 @@ void func_0003C1F4(s32 arg0) {
 }
 
 extern "C" void func_0003C224(void) {
-    if (((void (**)(void))D_0006306C)[0x24 / 4] != 0) {
-        ((void (**)(void))D_0006306C)[0x24 / 4]();
+    if (D_0006306C->fn24 != 0) {
+        D_0006306C->fn24();
     }
 }
 #endif
@@ -1709,8 +1709,8 @@ void func_0003C5C4(s32 arg0) {
 }
 
 extern "C" void func_0003C5F4(void) {
-    if (((void (**)(void))D_0006306C)[0x24 / 4] != 0) {
-        ((void (**)(void))D_0006306C)[0x24 / 4]();
+    if (D_0006306C->fn24 != 0) {
+        D_0006306C->fn24();
     }
 }
 #endif
@@ -1723,8 +1723,8 @@ extern "C" void func_0003B544(s32 arg0) {
 }
 
 extern "C" void func_0003B574(void) {
-    if (((void (**)(void))D_0006306C)[0x24 / 4] != 0) {
-        ((void (**)(void))D_0006306C)[0x24 / 4]();
+    if (D_0006306C->fn24 != 0) {
+        D_0006306C->fn24();
     }
 }
 #endif

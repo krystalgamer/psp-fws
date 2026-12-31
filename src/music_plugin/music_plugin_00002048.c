@@ -5725,7 +5725,7 @@ extern "C" void func_0000BC90(void *arg0) {
         paf::SurfaceRCPtr<paf::Surface> tex = func_00016310(D_00061E34, arg0, 1, 0);
         if (tex.ptr != 0) {
             paf::PhWidget *w = D_00061E40;
-            ((void (*)(paf::PhWidget *, const paf::SurfaceRCPtr<paf::Surface> *, s32))((MusicPluginVt *)(*(void **) w))->fnA8)(w, &tex, 0);
+            w->SetTexture(tex, 0);
             if (D_00061E30 == 0) {
                 func_0000BB6C();
             }
@@ -5750,7 +5750,7 @@ extern "C" void func_0000BC90(void *arg0) {
         paf::SurfaceRCPtr<paf::Surface> tex = func_00016310(D_00061E34, arg0, 1, 0);
         if (tex.ptr != 0) {
             paf::PhWidget *w = D_00061E40;
-            ((void (*)(paf::PhWidget *, const paf::SurfaceRCPtr<paf::Surface> *, s32))((MusicPluginVt *)(*(void **) w))->fnA8)(w, &tex, 0);
+            w->SetTexture(tex, 0);
             if (D_00064B1E == 0) {
                 func_0000BB6C();
             }
@@ -7547,8 +7547,8 @@ extern char D_0005CA08[];
 #if FW_VERSION == 100
 extern "C" s32 func_00011FE4(s32 arg0) {
     paf::PhWidget *w = (paf::PhWidget *) D_00061E48->FindChild((const char *) &D_0005C2D8, 0);
-    *((u8 *) w + 0x1FE) = 0;
-    *((u8 *) w + 0x1FF) = 0;
+    w->unk1FE = 0;
+    w->unk1FF = 0;
     w->UpdateCameras();
     const char *tex1 = 0;
     const char *tex2 = 0;
@@ -7565,16 +7565,14 @@ extern "C" s32 func_00011FE4(s32 arg0) {
     w = (paf::PhWidget *) D_00061E48->FindChild((const char *) &D_0005C2F0, 0);
     {
         paf::SurfaceRCPtr<paf::Surface> sp = D_00061DFC->GetTexture(tex1);
-        typedef void (*SetTexFn)(paf::PhWidget *, const paf::SurfaceRCPtr<paf::Surface> &, s32);
-        (*(SetTexFn *)(*(u8 **)w + 0xA8))(w, sp, 1);
+        w->SetTexture(sp, 1);
     }
     {
         paf::SurfaceRCPtr<paf::Surface> sp = D_00061DFC->GetTexture(tex2);
-        typedef void (*SetTexFn)(paf::PhWidget *, const paf::SurfaceRCPtr<paf::Surface> &, s32);
-        (*(SetTexFn *)(*(u8 **)w + 0xA8))(w, sp, 3);
+        w->SetTexture(sp, 3);
     }
-    *((u8 *) w + 0x1FE) = 1;
-    *((u8 *) w + 0x1FF) = 1;
+    w->unk1FE = 1;
+    w->unk1FF = 1;
     w->UpdateCameras();
     D_00061E48->SetTimeout(2, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_00009B40, 0);
     return 0;
@@ -7585,8 +7583,8 @@ extern "C" s32 func_00011FE4(s32 arg0) {
 #if FW_VERSION == 103
 extern "C" s32 func_00011FE4(s32 arg0) {
     paf::PhWidget *w = (paf::PhWidget *) D_00061E48->FindChild((const char *) &D_0005C2D8, 0);
-    *((u8 *) w + 0x1FE) = 0;
-    *((u8 *) w + 0x1FF) = 0;
+    w->unk1FE = 0;
+    w->unk1FF = 0;
     w->UpdateCameras();
     const char *tex1 = 0;
     const char *tex2 = 0;
@@ -7603,16 +7601,14 @@ extern "C" s32 func_00011FE4(s32 arg0) {
     w = (paf::PhWidget *) D_00061E48->FindChild((const char *) &D_0005C2F0, 0);
     {
         paf::SurfaceRCPtr<paf::Surface> sp = D_00061DFC->GetTexture(tex1);
-        typedef void (*SetTexFn)(paf::PhWidget *, const paf::SurfaceRCPtr<paf::Surface> &, s32);
-        (*(SetTexFn *)(*(u8 **)w + 0xA8))(w, sp, 1);
+        w->SetTexture(sp, 1);
     }
     {
         paf::SurfaceRCPtr<paf::Surface> sp = D_00061DFC->GetTexture(tex2);
-        typedef void (*SetTexFn)(paf::PhWidget *, const paf::SurfaceRCPtr<paf::Surface> &, s32);
-        (*(SetTexFn *)(*(u8 **)w + 0xA8))(w, sp, 3);
+        w->SetTexture(sp, 3);
     }
-    *((u8 *) w + 0x1FE) = 1;
-    *((u8 *) w + 0x1FF) = 1;
+    w->unk1FE = 1;
+    w->unk1FF = 1;
     w->UpdateCameras();
     D_00061E48->SetTimeout(2, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_00009B40, 0);
     return 0;

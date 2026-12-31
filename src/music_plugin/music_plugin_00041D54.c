@@ -90,11 +90,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00042204);
 #endif
 
 #if FW_VERSION == 103
-extern "C" s32 func_00042204(MusicMainObj *arg0) {
+extern "C" s32 func_00042204(MusicWorkerLoop *arg0) {
     s32 r = 0;
-    if (arg0->unk14 >= 0 && func_0002DC50((MusicMainObj *)((u8 *)arg0 + 0xC)) != 0) {
-        if (func_0002D9C4((MusicMainObj *)((u8 *)arg0 + 4)) != 0 && func_0002DC50((MusicMainObj *)((u8 *)arg0 + 0x2C)) != 0) {
-            if (func_0002D9C4((MusicMainObj *)((u8 *)arg0 + 0x24)) != 0) {
+    if (arg0->unkC[2] >= 0 && func_0002DC50((MusicMainObj *)arg0->unkC) != 0) {
+        if (func_0002D9C4((MusicMainObj *)arg0->unk4) != 0 && func_0002DC50((MusicMainObj *)arg0->unk2C) != 0) {
+            if (func_0002D9C4((MusicMainObj *)arg0->unk24) != 0) {
                 r = 1;
             }
         }
@@ -170,13 +170,13 @@ extern "C" void func_000423C8(s32 a, s32 b, u32 code) {
 
 #if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 260)
 #if FW_VERSION == 103
-extern "C" void func_00042470(MusicMsgSlot *arg0, s32 arg1, s32 arg2) {
+extern "C" void func_00042470(MusicWorkerLoop *arg0, s32 arg1, s32 arg2) {
     if (D_000630D8 != 0) {
-        func_0002DC5C((volatile s32 *)((u8 *)arg0 + 0xC));
-        arg0->unk1C = (void *)arg2;
-        arg0->unk20 = (void *)arg1;
-        func_0002DA7C((MusicMainObj *)((u8 *)arg0 + 4), D_00061C68);
-        func_0002DC98((s32)((u8 *)arg0 + 0xC));
+        func_0002DC5C(arg0->unkC);
+        arg0->unk1C = arg2;
+        arg0->unk20 = arg1;
+        func_0002DA7C((MusicMainObj *)arg0->unk4, D_00061C68);
+        func_0002DC98((s32)arg0->unkC);
     }
 }
 #else
@@ -280,7 +280,7 @@ extern "C" s32 func_00042758(s32 a0, s32 a1) {
     if (D_000630F8 == 0) {
         return 0x9624;
     }
-    if (func_00042204((MusicMainObj *) D_000630F8) == 0) {
+    if (func_00042204((MusicWorkerLoop *) D_000630F8) == 0) {
         func_00043470(obj, (MusicPluginVt **) D_000630D0);
         if (D_000630F8 != 0) {
             delete D_000630F8;

@@ -213,7 +213,7 @@ extern "C" s32 func_000477E0(MusicDec477E0 *arg0, s32 *arg1, s32 *arg2) {
     var_v1 = 0;
     if (temp_v0 >= 0) {
         var_v1 = 1;
-        *arg1 = *(s32 *)((u8 *)arg0 + 0x20058);
+        *arg1 = arg0->unk804C;
     }
     return var_v1;
 }
@@ -227,7 +227,7 @@ extern "C" s32 func_00047858(MusicDec477E0 *arg0, f32 *arg1, s32 *arg2) {
     var_v0 = 0;
     if (temp_v0 >= 0) {
         var_v0 = 1;
-        *arg1 = *(f32 *)((u8 *)arg0 + 0x2006C);
+        *arg1 = arg0->unk8060;
     }
     return var_v0;
 }
@@ -237,11 +237,11 @@ void func_000478CC(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void func_000478F0(MusicDec477E0 *a0, s32 a1, s32 a2) {
-    func_00047A00((Oma47C28 *)a0, *(s32 *)((u8 *)a0 + 0x20074) + 1, (FrameOut47A00 *)a1, (s32 *)a2);
+    func_00047A00((Oma47C28 *)a0, a0->unk8068 + 1, (FrameOut47A00 *)a1, (s32 *)a2);
 }
 
 void func_00047928(MusicDec477E0 *a0, s32 a1, s32 a2) {
-    func_00047A00((Oma47C28 *)a0, *(s32 *)((u8 *)a0 + 0x20074) - 1, (FrameOut47A00 *)a1, (s32 *)a2);
+    func_00047A00((Oma47C28 *)a0, a0->unk8068 - 1, (FrameOut47A00 *)a1, (s32 *)a2);
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_0005FCC0);
