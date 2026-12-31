@@ -131,3 +131,6 @@ func_0000A9AC = func_0000C698;
 func_0000AB4C = func_0000C6A0;
 func_0000E72C = func_00010360;
 func_00014018 = func_00012368;
+func_00010BE4 = func_000124D0;
+__divdi3 = func_0001E1FC;
+func_00014940 = _ZN9SdReadObj8ReadFileEPKcPvjii;

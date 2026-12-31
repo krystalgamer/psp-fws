@@ -315,7 +315,14 @@ SuMem_00000464::~SuMem_00000464() {
 }
 
 #if FW_VERSION == 100
-Class_000243B0::Class_000243B0() : unk58(0) {
+Class_000243B0::Class_000243B0() {
+#if FW_VERSION >= 102
+    unk5C = 0;
+    unk53 = 0;
+    unk60 = 0;
+#else
+    unk58 = 0;
+#endif
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000494);
@@ -342,8 +349,33 @@ Class_000243B0::~Class_000243B0() {
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000784);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_0001FD08);
+#endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility", func_0000088C);
+#if FW_VERSION == 103
+extern "C" s32 func_00011294(s32 arg0);
+extern "C" void func_00007FC8(struct Sd4AF4Obj *obj, s32 arg1);
+#endif
+
+#if FW_VERSION == 102
+extern "C" s32 func_00011294(s32 arg0);
+extern "C" void func_00007FC8(struct Sd4AF4Obj *obj, s32 arg1);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" s32 func_0000088C(SuStateObj *arg0) {
+    if (arg0->unk20 != 0) {
+        func_00007FC8((struct Sd4AF4Obj *)arg0->unk20, 0);
+    }
+    if (arg0->unk28 != 0) {
+        func_00008E40(arg0->unk28);
+        func_00008E24(arg0->unk28);
+    }
+#if FW_VERSION == 102 || FW_VERSION == 103
+    return func_00011294(arg0) != 0;
+#else
+    return func_00010BE4(arg0) != 0;
+#endif
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
@@ -378,8 +410,47 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00000820);
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000798);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 250 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_utility", func_000008A4);
+#endif
+
+#if FW_VERSION == 152
+extern "C" s32 func_00010BE4(s32 arg0);
+extern "C" void func_00007638(struct Sd4AF4Obj *obj, s32 arg1);
+extern "C" s32 func_000008A4(SuStateObj *arg0) {
+    if (arg0->unk20 != 0) {
+        func_00007638((struct Sd4AF4Obj *)arg0->unk20, 0);
+    }
+    if (arg0->unk28 != 0) {
+        func_00008E40(arg0->unk28);
+        func_00008E24(arg0->unk28);
+    }
+#if FW_VERSION == 102 || FW_VERSION == 103
+    return func_000124D0(arg0) != 0;
+#else
+    return func_00010BE4(arg0) != 0;
+#endif
+}
+#endif
+
+#if FW_VERSION == 150
+extern "C" s32 func_00010BE4(s32 arg0);
+extern "C" void func_00007638(struct Sd4AF4Obj *obj, s32 arg1);
+
+extern "C" s32 func_000008A4(SuStateObj *arg0) {
+    if (arg0->unk20 != 0) {
+        func_00007638((struct Sd4AF4Obj *)arg0->unk20, 0);
+    }
+    if (arg0->unk28 != 0) {
+        func_00008E40(arg0->unk28);
+        func_00008E24(arg0->unk28);
+    }
+#if FW_VERSION == 102 || FW_VERSION == 103
+    return func_000124D0(arg0) != 0;
+#else
+    return func_00010BE4(arg0) != 0;
+#endif
+}
 #endif
 
 #if FW_VERSION == 271

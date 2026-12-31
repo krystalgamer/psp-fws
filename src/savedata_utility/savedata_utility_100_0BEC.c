@@ -282,6 +282,8 @@ extern "C" void sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, co
 
 
 
+
+
 /* info bar: title text for the dialog mode and the info bar icon */
 extern "C" void func_00001040(SuPageCtx *o, u32 mode) {
     paf::View *v = o->host->GetView24();
@@ -557,7 +559,12 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_0BEC", func_00001DE0);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_100_0BEC", func_00001E88);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_100_0BEC", func_00001F04);
+extern "C" s32 func_00001F04(s32 job) {
+    if (__builtin_expect(job == 0, 0)) {
+        return 1;
+    }
+    return Job_isCanceled(job) != 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_100_0BEC", func_00001F30);
 
@@ -1182,6 +1189,8 @@ extern const float D_00024524;
 
 
 
+
+
 /* load mode: fill the list, focus the stored item and ask before loading */
 s32 func_00002248(struct Sd2248 *o, s32 a, s32 b) {
     o->unk38->SetItemType(7, 0xFFFF);
@@ -1273,6 +1282,8 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_100_0BEC", D_000244F0);
 extern "C" u16 D_000244F0[];
 extern const float D_00024548;
 extern const float D_0002456C;
+
+
 
 
 
