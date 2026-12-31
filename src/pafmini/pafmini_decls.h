@@ -9574,7 +9574,7 @@ s32 func_00097C18(s32, s32, s32, s32, s32);
 void func_00097D68(s16 arg0, s32 arg1, s16 arg2, s32 arg3);
 s32 func_00098308(s32 arg0);
 s32 func_00098334(void);
-s32 func_00098A18(s32);
+void func_00098A18(struct PafXmAppear *);
 void func_00098B44(void);
 #ifdef __cplusplus
 M2C_UNK func_00098B94(...);

@@ -3078,7 +3078,38 @@ s32 XmItemV_7E638::SetStyle(s32 style, s32 val) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007E638);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Vec3_98A18 {
+    float x, y, z;
+};
+
+extern "C" void func_00098A18(struct PafXmAppear *arg0) {
+    Vec3_98A18 v;
+    if (arg0->unk280 == NULL) {
+        return;
+    }
+    func_00049EAC((PhSText_788F8 *) arg0->unk280, 0x25, (vec4 *) &v);
+    v.x = D_000E2000.x;
+    v.y = D_000E2000.y;
+    v.z = D_000E2000.z;
+    func_0004A290((s32) arg0->unk280, 0x25, (s32) &v);
+    func_0004A290((s32) arg0->unk280, 0x26, (s32) &v);
+    u8 *base = (u8 *) arg0 + 0xD70;
+    float x = v.x, y = v.y, z = v.z;
+    ((float *)(base + 0x110))[0] = x;
+    ((float *)(base + 0x110))[1] = y;
+    ((float *)(base + 0x110))[2] = z;
+    ((float *)(base + 0x130))[0] = x;
+    ((float *)(base + 0x130))[1] = y;
+    ((float *)(base + 0x130))[2] = z;
+    ((float *)(base + 0x330))[0] = x;
+    ((float *)(base + 0x330))[1] = y;
+    ((float *)(base + 0x330))[2] = z;
+    ((float *)(base + 0x350))[0] = x;
+    ((float *)(base + 0x350))[1] = y;
+    ((float *)(base + 0x350))[2] = z;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00098A18);
 #endif
 
@@ -3687,7 +3718,31 @@ block_7:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Sub_9B04C {
+    u8 pad0[0x148];
+    s32 f148;
+};
+
+extern "C" s32 func_0009B04C(s32 a0, s32 sel) {
+    Sub_9B04C *p;
+    switch (sel) {
+    case 4:
+        p = *(Sub_9B04C **)(a0 + 0x280);
+        if (p != 0) return p->f148;
+        return 0;
+    case 5:
+        p = *(Sub_9B04C **)(a0 + 0x284);
+        if (p != 0) return p->f148;
+        return 0;
+    case 6:
+        p = *(Sub_9B04C **)(a0 + 0x288);
+        if (p != 0) return p->f148;
+        return 0;
+    }
+    return 0;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009B04C);
 #endif
 
@@ -7140,7 +7195,23 @@ extern "C" s32 func_0009F5BC(FontLib *lib, SceFontStyle *req, s32 *err) {
     return 0;
 }
 
+#if FW_VERSION >= 151 && FW_VERSION < 200
+extern "C" s32 func_0009F5E8(FontLib *lib, SceFontStyle *out, s32 index) {
+    s32 err;
+    if (lib == NULL) return SCE_FONT_ERROR_INVALID_LIBID;
+    if (out == NULL) return SCE_FONT_ERROR_ARG;
+    if (index < 0) return SCE_FONT_ERROR_ARG;
+    if (index >= func_0009EE28(lib, &err)) {
+        if (err == 0) err = SCE_FONT_ERROR_ARG;
+        return err;
+    }
+    if (err != 0) return err;
+    *out = lib->fontList[index];
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009F5E8);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
