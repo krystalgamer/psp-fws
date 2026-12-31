@@ -5,6 +5,19 @@
 #include "common.h"
 #include "netconf_plugin_decls.h"
 
+/* 1.00 registers ordinary handlers, later versions internal ones (LinkDiscoverSkip removes an adhocctl one) */
+#if FW_VERSION == 100
+#define ADHOCCTL_ADD_HANDLER(func, arg) sceNetAdhocctlAddHandler(func, arg)
+#define ADHOCCTL_DEL_HANDLER(id) sceNetAdhocctlDelHandler(id)
+#define APCTL_ADD_HANDLER(func, arg) sceNetApctlAddHandler(func, arg)
+#define APCTL_DEL_HANDLER(id) sceNetApctlDelHandler(id)
+#else
+#define ADHOCCTL_ADD_HANDLER(func, arg) sceNetAdhocctlAddInternalHandler(func, arg)
+#define ADHOCCTL_DEL_HANDLER(id) LinkDiscoverSkip(id)
+#define APCTL_ADD_HANDLER(func, arg) sceNetApctlAddInternalHandler(func, arg)
+#define APCTL_DEL_HANDLER(id) sceNetApctlDelInternalHandler(id)
+#endif
+
 /* the module's instance of paf::SurfaceRCPtr<paf::Surface> (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
@@ -4317,7 +4330,7 @@ s32 func_0000354C(void) {
     if (D_0001FFDC >= 0) {
         return 0;
     }
-    id = sceNetAdhocctlAddHandler((void *) func_00000B10, 0);
+    id = ADHOCCTL_ADD_HANDLER((void *) func_00000B10, 0);
     if (id < 0) {
         return id;
     }
@@ -4338,7 +4351,7 @@ s32 func_000035F0(void)
     s32 ret = 0;
 
     if (D_0001FFDC >= 0) {
-        ret = sceNetAdhocctlDelHandler(D_0001FFDC);
+        ret = ADHOCCTL_DEL_HANDLER(D_0001FFDC);
         if (ret == 0) {
             D_0001FFDC = -1;
             D_00012C28 = 0;
@@ -5516,7 +5529,7 @@ s32 func_00001C24(void) {
 
     var_v1 = 0;
     if (D_00012B38 < 0) {
-        temp_v0 = sceNetApctlAddHandler(&func_00001B98, 0);
+        temp_v0 = APCTL_ADD_HANDLER(&func_00001B98, 0);
         var_v1 = temp_v0;
         if (temp_v0 >= 0) {
             D_00012B38 = temp_v0;
@@ -5534,7 +5547,7 @@ s32 func_00001C24(void) {
 
     var_v1 = 0;
     if (D_00013DB8 < 0) {
-        temp_v0 = sceNetApctlAddInternalHandler(&func_00001D9C, 0);
+        temp_v0 = APCTL_ADD_HANDLER(&func_00001D9C, 0);
         var_v1 = temp_v0;
         if (temp_v0 >= 0) {
             D_00013DB8 = temp_v0;
@@ -5560,7 +5573,7 @@ s32 func_00001C7C(void)
     s32 ret = 0;
 
     if (NC_APCTL_HID >= 0) {
-        ret = sceNetApctlDelHandler(NC_APCTL_HID);
+        ret = APCTL_DEL_HANDLER(NC_APCTL_HID);
         if (ret == 0) {
             NC_APCTL_HID = -1;
             D_000204C8 = 0;
