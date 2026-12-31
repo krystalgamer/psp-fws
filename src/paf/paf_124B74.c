@@ -1506,7 +1506,91 @@ extern "C" s32 func_000D02A8(struct ArgD02A8 *a0) {
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D02A8);
 #endif
 
+#if FW_VERSION < 200
+struct DictIo_D0348 {
+    s32 (*open_fn)(s32, s32);
+    void (*close_fn)(s32);
+    s32 (*seek_fn)(s32, s32, s32);
+    s32 (*read_fn)(s32, void *, s32);
+};
+struct DictDesc_D0348 {
+    s32 path;
+    u32 size;
+    u8 *mem;
+    struct DictIo_D0348 *io;
+};
+extern "C" s32 func_000D0348(struct DictDesc_D0348 *desc, s32 tag, u8 *out) {
+    u8 buf[0xD8];
+    u8 *hdr;
+    if (desc == NULL || out == NULL) {
+        return 0;
+    }
+    if (desc->path == -1) {
+        if (desc->size < 0xD8) {
+            return 0;
+        }
+        if (desc->mem == NULL) {
+            return 0;
+        }
+        if (((u32)desc->mem & 3) != 0) {
+            return 0;
+        }
+        hdr = desc->mem;
+    } else {
+        struct DictIo_D0348 *io = desc->io;
+        if (io == NULL || io->open_fn == NULL || io->close_fn == NULL || io->seek_fn == NULL || io->read_fn == NULL) {
+            return 0;
+        }
+        s32 fd = io->open_fn(desc->path, 1);
+        if (fd == -1) {
+            return 0;
+        }
+        if (io->seek_fn(fd, 0, 0) == -1) {
+            io->close_fn(fd);
+            return 0;
+        }
+        if (io->read_fn(fd, buf, 0xD8) != 0xD8) {
+            io->close_fn(fd);
+            return 0;
+        }
+        hdr = buf;
+        io->close_fn(fd);
+    }
+    if (*(u32 *)hdr != 0x41544144) {
+        return 0;
+    }
+    u8 *src;
+    switch (tag) {
+        case 0x40040001:
+            src = hdr + 0x04;
+            break;
+        case 0x40040002:
+            src = hdr + 0x08;
+            break;
+        case (s32)0x90400002:
+            src = hdr + 0x0C;
+            break;
+        case 0x40040003:
+            src = hdr + 0x4C;
+            break;
+        case 0x40040004:
+            src = hdr + 0x50;
+            break;
+        case (s32)0x90400005:
+            src = hdr + 0x54;
+            break;
+        case (s32)0x90180006:
+            src = hdr + 0x94;
+            break;
+        default:
+            return 0;
+    }
+    func_000CEA48(((u32)tag >> 16) & 0xFF, src, out);
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D0348);
+#endif
 
 #if FW_VERSION < 200
 s32 func_000D0550(s32 a0, s32 a1, s32 a2) {
@@ -3791,7 +3875,67 @@ extern "C" void func_000DC9C8(s32 a0_i) {
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000DC9C8);
 #endif
 
+#if FW_VERSION < 200
+extern "C" s32 func_000DCA84(void) {
+    s16 base = D_00162460.unk24DA;
+    u8 c0 = D_00162460.pad3D54[base];
+    u8 c1 = D_00162460.pad3D54[base + 1];
+    u8 c2 = D_00162460.pad3D54[base + 2];
+    if (func_000CE918(&D_00162460.unk128) == 6) {
+        if (func_000CE918(&D_00162460.unk1A2) != 4) {
+            return 1;
+        }
+        if (D_00162460.unk2FC[0x26] != D_00162460.unk2FC[0x2A]) {
+            return 1;
+        }
+    }
+    if ((D_00162460.unk2FC[0x0D] & 0x60) != 0 || (D_00162460.unk2FC[0x31] & 0x60) != 0) {
+        return 1;
+    }
+    if (D_00162460.unk2FC[0x03] != 0) {
+        return 1;
+    }
+    if (D_00162460.unk2FC[0x1B] != 0 && D_00162460.unk2FC[0x3E] != 0) {
+        return 1;
+    }
+    if (D_00162460.unk2FC[0x06] == D_00162460.unk2FC[0x02] - 2) {
+        u8 *eng = (u8 *)&D_00162460 + D_00162460.unk24DA;
+        u8 off = D_00162460.unk2FC[0x06];
+        if (((struct PafImeEngine *)(eng + off))->pad3D54[0] == 0xC6) {
+            if (((struct PafImeEngine *)(eng + off))->pad3D54[1] == 0xC3) {
+                return 1;
+            }
+        }
+    }
+    if (D_00162460.unk2FC[0x2A] == D_00162460.unk2FC[0x26] - 1) {
+        if (D_00162460.unk2FC[0x33] & 8) {
+            return 1;
+        }
+    }
+    if (D_00162460.unk2FC[0x26] >= 4 && c0 == 0xC4 && c1 == 0xDE && c2 == 0xB3) {
+        return 1;
+    }
+    if (D_00162460.unk2FC[0x26] >= 3 && (c1 == 0xB3 || c1 == 0xC9) && (c0 == 0xBA || c0 == 0xBF)) {
+        return 1;
+    }
+    if (D_00162460.unk2FC[0x26] >= 3 && c1 == 0xB3 && c0 == 0xD3) {
+        return 1;
+    }
+    if (D_00162460.unk2FC[0x26] >= 2 && D_00162460.unk2FC[0x2A] == D_00162460.unk2FC[0x26] - 1) {
+        if ((D_00162460.unk2FC[0x32] & 8) != 0) {
+            u8 *r = &D_00162460.pad3D54[D_00162460.unk24DA + D_00162460.unk2FC[0x26]];
+            if (r[-1] == 0xB6) {
+                if (r[0] != 0xD7 && r[0] != 0xBC) {
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000DCA84);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 struct Node_DD1AC;
