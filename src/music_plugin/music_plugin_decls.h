@@ -6146,7 +6146,11 @@ void func_0001F480(void);
 void func_0001F4A0(void);
 s32 func_0001F4A4(MusicRpcRes res, s32 code);
 void func_0001F508(M2C_UNK **arg0);
+#if FW_VERSION == 152
+void func_0001F5C4(struct MusicThreadCtrl *);
+#else
 void func_0001F5C4(void);
+#endif
 s32 func_0001F5CC(u8 *arg0, u32 arg1);
 void func_0001F5FC(void);
 void func_0001F5FC_v152(struct MusicThreadCtrl *);
