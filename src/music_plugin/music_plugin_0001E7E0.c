@@ -1335,7 +1335,16 @@ void func_0001E42C(MusicThreadCtrl *arg0) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001E42C);
+extern "C" void func_0001F634(MusicThreadCtrl *, s32, s32);
+extern "C" void func_0001E42C(MusicThreadCtrl *arg0) {
+#if FW_VERSION == 103
+    func_0001FCF8(arg0, 0x80, 0x800);
+    func_0001FCC0(arg0);
+#else
+    func_0001F634(arg0, 0x80, 0x800);
+    func_0001F5FC_v152(arg0);
+#endif
+}
 #endif
 
 #if FW_VERSION == 103
@@ -1412,7 +1421,7 @@ void func_0001F5C4(void) {
     vshIoDevctl(&D_00061254, 0x01E080D4, 0, 0, 0, 0);
 }
 
-void func_0001F5FC_v152(void) {
+void func_0001F5FC_v152(MusicThreadCtrl *) {
     vshIoDevctl(&D_00061254, 0x01E000D5, 0, 0, 0, 0);
 }
 
@@ -1467,7 +1476,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FF34);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FFD4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FFDC);
+extern "C" MusicPluginVt **func_0001FFDC(MusicMainObj *arg0) {
+    return (MusicPluginVt **)arg0->unk0C;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FFE4);
 
@@ -1481,7 +1492,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F9B0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FA50);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FA58);
+extern "C" MusicPluginVt **func_0001FA58(MusicMainObj *arg0) {
+    return (MusicPluginVt **)arg0->unk0C;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FA60);
 

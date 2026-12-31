@@ -194,11 +194,15 @@ s32 func_0004C3D4(void) {
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/music_plugin_000487A8", func_00048B1C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000487A8", func_0004CA40);
+extern "C" s32 func_0004CA40(void) {
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_000487A8", func_0004B25C);
+extern "C" s32 func_0004B25C(void) {
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201

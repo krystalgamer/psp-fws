@@ -1044,11 +1044,23 @@ extern "C" s32 func_00038B5C(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00037164", func_0003B340);
+extern MusicEngineState D_0006304C;
+extern "C" s32 func_0003B340(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
+    *arg2 = 0;
+    D_0006304C.unk3C = 1;
+    func_00038F5C((s32 *)(arg3), 0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00037164", func_0003B6F8);
+extern MusicEngineState D_0006304C;
+extern "C" s32 func_0003B6F8(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
+    *arg2 = 0;
+    D_0006304C.unk3C = 1;
+    func_00038F5C((s32 *)(arg3), 0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100

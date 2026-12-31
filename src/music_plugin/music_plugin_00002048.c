@@ -1,6 +1,6 @@
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
-/* cst[100]: unmerged */
+/* cst[100,103]: unmerged */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_plugin_decls.h"
@@ -378,7 +378,14 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000212C);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000020A0);
+extern "C" s32 func_00002900(s32);
+extern "C" void func_000020A0() {
+    D_00061DFC->PageOpen("music_page_background", 0, 0);
+    D_00061DFC->PageOpen(D_0005B8AC, 0, 0);
+    paf::View::Argument arg = D_00061DFC->GetArg(D_00002048);
+    func_00002900((int)arg);
+    ((MuBuf_00001290 *)arg.str)->~MuBuf_00001290();
+}
 #endif
 
 #if FW_VERSION == 100
@@ -919,8 +926,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000029B8);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005E450);
-
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B8AC);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_00002048);
@@ -1470,7 +1475,7 @@ extern "C" s32 func_00003000(void) {
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003000);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_00003068(s32 arg0) {
     const float t = 200.0f;
     paf::PhScene *w = D_00061DFC->PageRoot((char const *) arg0);
@@ -1480,11 +1485,7 @@ extern "C" void func_00003068(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003068);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_000030DC(s32 arg0) {
     const float t = 200.0f;
     paf::PhScene *w = D_00061DFC->PageRoot((char const *) arg0);
@@ -1494,11 +1495,11 @@ extern "C" void func_000030DC(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000030DC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_0000314C(s32 arg0, s32 arg1) {
     const float t = 200.0f;
     paf::PhScene *w = D_00061DFC->PageRoot((char const *) arg0);
@@ -1515,11 +1516,7 @@ extern "C" void func_0000314C(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000314C);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_0000321C(s32 arg0, s32 arg1) {
     const float t = 200.0f;
     paf::PhScene *w = D_00061DFC->PageRoot((char const *) arg0);
@@ -1536,11 +1533,7 @@ extern "C" void func_0000321C(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000321C);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_000032EC(s32 arg0, s32 arg1, float arg2) {
     const float t = 200.0f;
     paf::PhScene *w = D_00061DFC->PageRoot((char const *) arg0);
@@ -1557,7 +1550,7 @@ extern "C" void func_000032EC(s32 arg0, s32 arg1, float arg2) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000032EC);
 #endif
 
@@ -5187,7 +5180,7 @@ extern "C" void func_0000AA40(paf::PhWidget *arg0) {
 #endif
 
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_0000AC70(paf::PhWidget *arg0) {
     arg0->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
     const char *name = arg0->name;
@@ -5232,7 +5225,7 @@ extern "C" void func_0000AC70(paf::PhWidget *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000AC70);
 #endif
 
@@ -7097,7 +7090,7 @@ extern char D_0005C890[];
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_000113E8(s32 arg0) {
     paf::PhWidget *w1 = D_00061E48->FindChild(D_0005C874, 0);
     paf::PhWidget *w2 = D_00061E48->FindChild(D_0005C890, 0);
@@ -7133,7 +7126,7 @@ extern "C" void func_000113E8(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000113E8);
 #endif
 
@@ -7456,7 +7449,44 @@ extern "C" s32 func_00011FE4(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
+extern "C" s32 func_00011FE4(s32 arg0) {
+    paf::PhWidget *w = (paf::PhWidget *) D_00061E48->FindChild((const char *) &D_0005C2D8, 0);
+    *((u8 *) w + 0x1FE) = 0;
+    *((u8 *) w + 0x1FF) = 0;
+    w->UpdateCameras();
+    const char *tex1 = 0;
+    const char *tex2 = 0;
+    switch (arg0) {
+    case 0:
+        tex1 = D_0005C9C4;
+        tex2 = D_0005CA08;
+        break;
+    case 1:
+        tex1 = D_0005C9D8;
+        tex2 = D_0005C9EC;
+        break;
+    }
+    w = (paf::PhWidget *) D_00061E48->FindChild((const char *) &D_0005C2F0, 0);
+    {
+        paf::SurfaceRCPtr<paf::Surface> sp = D_00061DFC->GetTexture(tex1);
+        typedef void (*SetTexFn)(paf::PhWidget *, const paf::SurfaceRCPtr<paf::Surface> &, s32);
+        (*(SetTexFn *)(*(u8 **)w + 0xA8))(w, sp, 1);
+    }
+    {
+        paf::SurfaceRCPtr<paf::Surface> sp = D_00061DFC->GetTexture(tex2);
+        typedef void (*SetTexFn)(paf::PhWidget *, const paf::SurfaceRCPtr<paf::Surface> &, s32);
+        (*(SetTexFn *)(*(u8 **)w + 0xA8))(w, sp, 3);
+    }
+    *((u8 *) w + 0x1FE) = 1;
+    *((u8 *) w + 0x1FF) = 1;
+    w->UpdateCameras();
+    D_00061E48->SetTimeout(2, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_00009B40, 0);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011FE4);
+#endif
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000011C4);
 
@@ -7555,24 +7585,6 @@ const char *D_00061F98;
 const char *D_00061F9C;
 const u16 *D_00061FA0;
 const u16 *D_00061FA4;
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005F950);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005F954);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005F958);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005F95C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005F960);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005F964);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005F968);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005F96C);
 #endif
 
 #if FW_VERSION == 150

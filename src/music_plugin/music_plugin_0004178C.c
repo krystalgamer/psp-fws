@@ -5,6 +5,9 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+/* 8-byte alignment of the vtable and its two header words */
+extern "C" const u32 D_0005F880_vtbl_hdr[3] = { 0, 0, 0 };
+
 INCLUDE_RODATA("nonmatchings/music_plugin_0004178C", D_0005F880);
 #endif
 

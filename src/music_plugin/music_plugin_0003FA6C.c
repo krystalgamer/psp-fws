@@ -44,7 +44,6 @@ Class_0005F880::~Class_0005F880() {}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0003FA6C", func_0003FA6C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003FA6C", func_0003FF60);
 
@@ -59,6 +58,7 @@ Class_0005F880::~Class_0005F880() {}
 
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/music_plugin_0003FA6C", func_0003FA6C);
+
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003FA6C", func_0003FF60);
 

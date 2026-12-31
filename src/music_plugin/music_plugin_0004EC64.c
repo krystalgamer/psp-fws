@@ -183,7 +183,18 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004EC64", func_0004EF08);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
+extern "C" s32 func_0004EF10(Class_000609C0_2 *obj) {
+    func_0002DC5C((volatile s32 *)&obj->unk34);
+    obj->f30 = -1;
+    obj->f20 = 0;
+    obj->f1C = -1;
+    func_00030618(obj->f28);
+    func_0002DC98((s32)&obj->unk34);
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0004EC64", func_0004EF10);
+#endif
 #endif
 
 #if FW_VERSION < 201

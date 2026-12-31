@@ -618,7 +618,53 @@ INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003D1BC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003A8FC);
+#if FW_VERSION == 150
+extern "C" void *func_0003AA4C(u8 *, s32);
+extern "C" void *func_0003AAB0(u8 *, s32);
+extern "C" void *func_0003AB14(u8 *, s32);
+extern "C" void *func_0003DB18(u8 *, s32);
+extern "C" void *func_0003ACE8(u8 *, s32);
+extern "C" void *func_0003DCEC(u8 *, s32);
+extern "C" void *func_0003A8FC(u8 *a0, s32 a1, s32 mode) {
+    switch (mode) {
+        case 1: return func_0003AA4C(a0, a1);
+        case 2: return func_0003AAB0(a0, a1);
+        case 3: return func_0003AB14(a0, a1);
+        case 4: return func_0003DB18(a0, a1);
+        case 5: return func_0003AB78(a0, a1);
+        case 8: return func_0003ADC0((s32 *)a0, a1);
+        case 9: return func_0003ACE8(a0, a1);
+        case 10: return func_0003DCEC(a0, a1);
+        case 12: return func_0003AE4C(a0, a1);
+        case 13: return func_0003ABD8(a0, a1);
+        case 14: return func_0003AEB0(a0, a1);
+        default: return 0;
+    }
+}
+#else
+extern "C" void *func_0003AA4C(u8 *, s32);
+extern "C" void *func_0003AAB0(u8 *, s32);
+extern "C" void *func_0003AB14(u8 *, s32);
+extern "C" void *func_0003D73C(u8 *, s32);
+extern "C" void *func_0003ACE8(u8 *, s32);
+extern "C" void *func_0003D910(u8 *, s32);
+extern "C" void *func_0003A8FC(u8 *a0, s32 a1, s32 mode) {
+    switch (mode) {
+        case 1: return func_0003AA4C(a0, a1);
+        case 2: return func_0003AAB0(a0, a1);
+        case 3: return func_0003AB14(a0, a1);
+        case 4: return func_0003D73C(a0, a1);
+        case 5: return func_0003AB78(a0, a1);
+        case 8: return func_0003ADC0((s32 *)a0, a1);
+        case 9: return func_0003ACE8(a0, a1);
+        case 10: return func_0003D910(a0, a1);
+        case 12: return func_0003AE4C(a0, a1);
+        case 13: return func_0003ABD8(a0, a1);
+        case 14: return func_0003AEB0(a0, a1);
+        default: return 0;
+    }
+}
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -912,7 +958,27 @@ INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003AF1C);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003B014);
+extern "C" s32 func_0003B014(Path3B014 *obj) {
+    s32 res = 0;
+    Class_0005F7C8 reader;
+    const char *p = (obj->u10 != NULL) ? obj->u10 : obj->u14;
+    if (reader.Open(p) >= 0) {
+        if (reader.Load() >= 0) {
+            res = reader.GetU16(0x34E);
+        }
+        reader.Close();
+        if (res != 0) {
+            return res;
+        }
+    }
+    const char *p2 = (obj->u10 != NULL) ? obj->u10 : obj->u14;
+    Class_0005CFA0 f((s32) p2);
+    const char *name = f.GetName();
+    if (name != NULL && sce_paf_private_strncmp((s32) name, (s32) "A3D", 3) == 0) {
+        res = sce_paf_private_strtol((s32) (name + 3), 0, 16);
+    }
+    return res;
+}
 #endif
 
 #if FW_VERSION == 152
@@ -974,4 +1040,11 @@ Class_0005F600::~Class_0005F600() {
         this->buf8C = 0;
     }
 }
+#endif
+
+/* the header words of the next object's first vtable (1.03: 8-byte aligned) */
+#if FW_VERSION == 103
+extern "C" const u32 D_0005F580_vtbl_hdr[3] = { 0, 0, 0 };
+#elif FW_VERSION == 150
+extern "C" const u32 D_0005F580_vtbl_hdr[2] = { 0, 0 };
 #endif
