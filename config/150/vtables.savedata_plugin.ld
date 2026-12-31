@@ -144,3 +144,4 @@ func_00004CE0 = func_00005500;
 func_0000559C = func_00004D70;
 _ZN3vsh11ContentInfo4HideEff = sceVshCommonGui_4016357A;
 func_0000DD4C = _ZN15SdPreviewLoader11CalcDirSizeEiii;
+func_00017444 = _ZN9SdReadObj9WriteFileEPKcPhjPFiPvfES3_;
