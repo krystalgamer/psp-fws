@@ -140,7 +140,37 @@ SceGimPicture *func_0015A630( SceGimPicture *picture, int flags )
 	return picture2 ;
 }
 
+#if FW_VERSION == 152
+_Bool func_0015D924( const void *buf, int size ) ;
+const SceGimChunk *func_0015D9B0( const void *buf, int size, int index ) ;
+_Bool func_0015A8AC( SceGimPicture *picture, const SceGimChunk *chunk ) ;
+_Bool func_0015D428( SceGimPicture *picture, const void *buf, int size, int index ) ;
+_Bool func_0015C410( SceGimPicture *picture, const void *buf, int size, int index ) ;
+_Bool func_0015CE68( SceGimPicture *picture, const void *buf, int size, int index ) ;
+
+_Bool func_0015A7B0( SceGimPicture *picture, const void *buf, int size, int index )
+{
+	if ( picture == 0 ) return 0 ;
+	if ( buf == 0 || size < 4 ) return 0 ;
+
+	int signature = *(int *)buf ;
+	if ( signature == 0x2e47494d ) {
+		const SceGimChunk *chunk ;
+		if ( !func_0015D924( buf, size ) ) return 0 ;
+		chunk = func_0015D9B0( buf, size, index ) ;
+		if ( chunk == 0 ) return 0 ;
+		return func_0015A8AC( picture, chunk ) ;
+	} else if ( signature == 0x324d4954 ) {
+		return func_0015D428( picture, buf, size, index ) ;
+	} else if ( ( 0xffff & signature ) == 0x4d42 ) {
+		return func_0015C410( picture, buf, size, index ) ;
+	} else {
+		return func_0015CE68( picture, buf, size, index ) ;
+	}
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_lib_gim_picture", func_0015A7B0);
+#endif
 
 _Bool func_0015A8AC( SceGimPicture *picture, const SceGimChunk *chunk )
 {
@@ -221,9 +251,42 @@ _Bool func_0015A8AC( SceGimPicture *picture, const SceGimChunk *chunk )
 	return 1 ;
 }
 
+#if FW_VERSION == 152
+void func_00103828( SceGimPicture *picture ) ;
+
+void func_0015AB20( SceGimPicture *picture )
+{
+	if ( picture == 0 ) return ;
+	func_00103828( picture ) ;
+	SceGimImageHeader *image = picture->m_image ;
+	if ( image != 0 ) {
+		if ( -- image->reference == 0 ) func_0015A494( image ) ;
+		picture->m_image = 0 ;
+	}
+	SceGimPaletteHeader *palette = picture->m_palette ;
+	if ( palette != 0 ) {
+		if ( -- palette->reference == 0 ) func_0015A494( palette ) ;
+		picture->m_palette = 0 ;
+	}
+	{ int i ; for ( i = 0 ; i < picture->m_n_sequences ; i ++ ) {
+		SceGimSequenceHeader *seq = picture->m_sequences[ i ] ;
+		if ( -- seq->reference == 0 ) func_0015A46C( seq ) ;
+	} }
+	func_0015A46C( picture->m_sequences ) ;
+	picture->m_sequences = 0 ;
+	picture->m_n_sequences = 0 ;
+}
+
+void func_0010258C( SceGimPicture *picture, int mask, int bits )
+{
+	if ( picture == 0 ) return ;
+	picture->m_enable_bits = ( picture->m_enable_bits & ~mask ) | ( mask & bits ) ;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_lib_gim_picture", func_0015AB20);
 
 INCLUDE_ASM("nonmatchings/paf_lib_gim_picture", func_0010258C);
+#endif
 
 int func_001025B0( SceGimPicture *picture )
 {
@@ -589,9 +652,37 @@ SceGimSequenceHeader *func_00102E40( SceGimPicture *picture, int idx )
  return picture->m_sequences[ idx ] ;
 }
 
+#if FW_VERSION == 152
+void func_00102D04( SceGimPicture *picture, int repeat ) ;
+void func_00103480( SceGimPicture *picture, int param, float val ) ;
+
+void func_00102E74( SceGimPicture *picture, int idx )
+{
+	if ( picture == 0 ) return ;
+	picture->m_current_sequence = idx ;
+	picture->m_frame = 0.0f ;
+	if ( idx < 0 || idx >= picture->m_n_sequences ) return ;
+	SceGimSequenceHeader *seq = picture->m_sequences[ idx ] ;
+	func_0015B350( picture, (float)seq->frame_start, (float)seq->frame_end ) ;
+	func_0015B374( picture, (float)seq->frame_rate ) ;
+	func_00102D04( picture, seq->frame_repeat ) ;
+	SceGimConstant *c = (SceGimConstant *)( (char *)seq + seq->constants ) ;
+	int i ;
+	for ( i = 0 ; i < seq->n_constants ; i ++, c ++ ) {
+		func_00103480( picture, c->param, (float)c->value ) ;
+	}
+}
+
+int func_00102F60( SceGimPicture *picture )
+{
+	if ( picture == 0 ) return 0 ;
+	return picture->m_current_sequence ;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_lib_gim_picture", func_00102E74);
 
 INCLUDE_ASM("nonmatchings/paf_lib_gim_picture", func_00102F60);
+#endif
 
 int func_00102F74( SceGimPicture *picture )
 {
@@ -609,9 +700,40 @@ int func_00102F74( SceGimPicture *picture )
 	return mask & 0xff ;
 }
 
+#if FW_VERSION == 152
+void func_0010308C_v152( SceGimPicture *picture, int shift, int mask, int offs ) ;
+
+void func_00102FF4( SceGimPicture *picture, int index )
+{
+	if ( picture == 0 ) return ;
+	picture->m_image_plane = index ;
+	SceGimImageHeader *image = picture->m_image ;
+	if ( image == 0 ) return ;
+	unsigned int mask = image->plane_mask ;
+	if ( mask == 0 ) {
+		func_0010308C_v152( picture, 0, 0xff, 0 ) ;
+		return ;
+	}
+	mask ^= mask >> 1 ;
+	unsigned int bit = 1 ;
+	while ( -- index >= 0 ) {
+		bit += ( mask - bit ) ^ mask ;
+	}
+	bit = ( mask - bit ) ^ mask ;
+	int shift = __builtin_allegrex_clz( __builtin_allegrex_bitrev( bit ) ) ;
+	func_0010308C_v152( picture, shift, bit >> shift, 0 ) ;
+}
+
+int func_00103078( SceGimPicture *picture )
+{
+	if ( picture == 0 ) return 0 ;
+	return picture->m_image_plane ;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_lib_gim_picture", func_00102FF4);
 
 INCLUDE_ASM("nonmatchings/paf_lib_gim_picture", func_00103078);
+#endif
 #endif
 
 #if FW_VERSION == 152

@@ -606,26 +606,23 @@ extern "C" s32 D_00061800, D_00061804, D_00061808, D_0006180C, D_00061810, D_000
 
 #if FW_VERSION < 152
 extern "C" s32 func_000223DC(void) {
-    u8 *p = (u8 *)&D_000620E0;
-    u8 *e = p + 0xAF8;
-    s32 q = (s32)p;
-    s32 end = (s32)e;
-    do {
-        *(u8 *)q = 0;
-        *(u8 *)(q + 0x100) = 0;
-        *(s32 *)(q + 0x104) = 0;
-        *(s32 *)(q + 0x108) = 0;
-        q += 0x138;
-    } while (q < end);
-    *(s32 *)(p + 0x130) = D_00061800;
-    *(s32 *)(p + 0x268) = D_00061804;
-    *(s32 *)(p + 0x3A0) = D_00061808;
-    *(s32 *)(p + 0x4D8) = D_0006180C;
-    *(s32 *)(p + 0x610) = D_00061810;
-    *(s32 *)(p + 0x748) = D_00061814;
-    *(s32 *)(p + 0x880) = D_00061818;
-    *(s32 *)(p + 0x9B8) = D_0006181C;
-    *(s32 *)(p + 0xAF0) = D_00061820;
+    FileSlot22598 *slots = (FileSlot22598 *) &D_000620E0;
+
+    for (s32 i = 0; i < 9; i++) {
+        slots[i].path[0] = 0;
+        slots[i].refcnt = 0;
+        slots[i].buf = 0;
+        slots[i].fd = 0;
+    }
+    slots[0].sema = D_00061800;
+    slots[1].sema = D_00061804;
+    slots[2].sema = D_00061808;
+    slots[3].sema = D_0006180C;
+    slots[4].sema = D_00061810;
+    slots[5].sema = D_00061814;
+    slots[6].sema = D_00061818;
+    slots[7].sema = D_0006181C;
+    slots[8].sema = D_00061820;
     return 0;
 }
 #endif
@@ -662,23 +659,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00021538", D_0005D458);
 #endif
 
 #if FW_VERSION < 201
-struct FileSlot22598 {
-    char path[0x100];
-    u8 refcnt;
-    u8 pad101[3];
-    u8 *buf;
-    s32 fd;
-    s32 unk10C;
-    u8 unk110;
-    u8 pad111[7];
-    s64 size64;
-    s32 unk120;
-    void *unk124;
-    s64 unk128;
-    long sema;
-    s32 pad134;
-};
-
 extern "C" {
     extern const char D_0005D458[];
     extern const char D_0005D470[];
@@ -1378,7 +1358,29 @@ s32 func_00023A24(s32 arg0) {
 #if FW_VERSION >= 103 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023A2C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023B40);
+extern "C" s32 func_0002476C(void);
+extern "C" s32 func_00023B40(s32 *arg0, s32 arg1, const char *arg2) {
+    SceIoStat st;
+    s32 r;
+    s32 fd;
+    *arg0 = 0;
+    fd = sceIoOpen((void *)arg2, 0x602, 0x21B6);
+    if (fd < 0) {
+        r = fd;
+    } else {
+        sceIoClose(fd);
+        st.attr = func_00023A1C(0);
+        sceIoChstat(arg2, &st, 2);
+        fd = sceIoOpen((void *)arg2, 3, 0x21B6);
+        r = fd;
+        if (fd >= 0) {
+            *arg0 = fd;
+            r = 0;
+        }
+    }
+    r = func_0002476C() == 1 ? 0x9229 : func_00023870(r);
+    return r;
+}
 
 s32 func_00023BFC(s32 arg0) {
     return func_00023870(__builtin_allegrex_min(sceIoClose(arg0), 0));
@@ -1399,5 +1401,19 @@ extern "C" s32 func_00023C30(s32 arg0, s32 *arg1) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023CA4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023D18);
+s32 func_00023D18(s32 arg0, s32 *arg1, s32 *arg2) {
+    s32 r;
+    s64 l;
+    if (arg1 == 0 || arg1[1] == 0 || arg0 < 0 || arg2 == 0) {
+        sce_paf_private_printf("rwt:%p rwt->buff->:%p handle:%d n_bytes_read(ptr):%p\r\n", arg1, arg1[1], arg0, arg2);
+    }
+    l = sceIoLseek(arg0, *(s64 *)&arg1[2] << 14, 0);
+    r = (s32)l;
+    if (l >= 0) {
+        s32 t = sceIoRead(arg0, (void *)arg1[1], 0x4000);
+        *arg2 = t;
+        r = __builtin_allegrex_min(t, 0);
+    }
+    return func_00023870(r);
+}
 #endif

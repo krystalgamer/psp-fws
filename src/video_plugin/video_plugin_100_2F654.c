@@ -588,7 +588,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_2F654", func_0003057C);
 
 #if FW_VERSION < 201
 struct Yuv_30A50 {
-    u8 pad0[0x400 + LAYOUT_150_P2096 + LAYOUT_152_M2096];
+    u8 pad0[0x400 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096];
     u32 w;
     u32 h;
     u8 pad408[8];
@@ -737,15 +737,15 @@ struct Frame_30D98 {
 extern "C" void func_00030D98(u8 *o, Frame_30D98 *f) {
     AvcInfo_30D98 *a = f->a;
     if (a == 0 || !(a->flags & 2)) {
-        o[(0x411 + LAYOUT_150_P2096 + LAYOUT_152_M2096)] = 1;
-        o[(0x410 + LAYOUT_150_P2096 + LAYOUT_152_M2096)] = 0;
+        o[(0x411 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096)] = 1;
+        o[(0x410 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096)] = 0;
         return;
     }
     switch (a->type) {
         case 1:
         case 2: {
             AvcInfo_30D98 *b = f->b;
-            o[(0x410 + LAYOUT_150_P2096 + LAYOUT_152_M2096)] = 1;
+            o[(0x410 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096)] = 1;
             if (b != 0 && (b->flags & 2)) {
                 u32 ta = a->f1c;
                 if (!(a->flags & 1)) {
@@ -755,20 +755,20 @@ extern "C" void func_00030D98(u8 *o, Frame_30D98 *f) {
                 if (!(b->flags & 1)) {
                     tb += b->f18;
                 }
-                o[(0x411 + LAYOUT_150_P2096 + LAYOUT_152_M2096)] = (ta < tb);
+                o[(0x411 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096)] = (ta < tb);
             } else {
-                o[(0x411 + LAYOUT_150_P2096 + LAYOUT_152_M2096)] = 1;
+                o[(0x411 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096)] = 1;
             }
             break;
         }
         case 3:
         case 4: {
             u8 eq = (a->f24 == 1);
-            o[(0x410 + LAYOUT_150_P2096 + LAYOUT_152_M2096)] = eq;
+            o[(0x410 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096)] = eq;
             if (eq != 0) {
-                o[(0x411 + LAYOUT_150_P2096 + LAYOUT_152_M2096)] = (a->type == 3);
+                o[(0x411 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096)] = (a->type == 3);
             } else {
-                o[(0x411 + LAYOUT_150_P2096 + LAYOUT_152_M2096)] = 1;
+                o[(0x411 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096)] = 1;
             }
             break;
         }
@@ -776,8 +776,8 @@ extern "C" void func_00030D98(u8 *o, Frame_30D98 *f) {
         case 5:
         case 6:
         default:
-            o[(0x411 + LAYOUT_150_P2096 + LAYOUT_152_M2096)] = 1;
-            o[(0x410 + LAYOUT_150_P2096 + LAYOUT_152_M2096)] = 0;
+            o[(0x411 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096)] = 1;
+            o[(0x410 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096)] = 0;
             break;
     }
 }

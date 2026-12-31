@@ -33,6 +33,9 @@ extern "C" s32 sceDisplayWaitVblankStart(void);
 extern "C" void func_000366F0(s32);
 
 struct V4C_36F70 {
+#if FW_VERSION >= 103
+    virtual void v_103();
+#endif
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9();
@@ -64,13 +67,13 @@ struct Obj36F70 {
     u8 pad48[4];
     V4C_36F70 *f4C;
     V50_36F70 *f50;
-    u8 pad54[0xC + LAYOUT_103_P12];
+    u8 pad54[0xC + LAYOUT_103_P8];
     volatile s32 f60;
     u8 pad64[0x14];
     volatile u8 f78;
     u8 pad79[7];
     volatile u8 f80;
-    u8 pad81[7];
+    u8 pad81[7 + LAYOUT_103_P4];
     Sub88_36F70 *f88;
     u8 pad8C[0xA4 - 0x8C];
     s32 fA4;
@@ -290,7 +293,7 @@ extern "C" s32 func_00037468(VidPlayerThread *o, s32 a1, s32 a2, s32 a3, s32 fl)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_00037524(Class_00043250_Sub *arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3) {
     s32 temp_s0;
     VideoStateObj *temp_s4;
@@ -338,8 +341,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B5E0);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00037524);
-
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00039C2C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00039D34);
@@ -469,7 +470,9 @@ extern "C" s32 func_000378A0(s32 arg0) {
     func_0002C61C((VideoStateObj *)(p));
     return 0;
 }
+#endif
 
+#if FW_VERSION < 201
 s32 func_000378D4(Class_00043250_Sub *arg0) {
     AvPicNode *temp_v0;
 
@@ -479,21 +482,7 @@ s32 func_000378D4(Class_00043250_Sub *arg0) {
     }
     return arg0->m90.unk04;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_000378D4(Class_00043250_Sub *arg0) {
-    Class_00043250_SubSrc *temp_v0;
-
-    temp_v0 = arg0->m88;
-    if (temp_v0 != NULL) {
-        return temp_v0->m04;
-    }
-    return arg0->m94;
-}
-#endif
-
-#if FW_VERSION == 100
 s32 func_000378F0(Class_00043250_Sub *arg0) {
     AvPicNode *temp_v0;
 
@@ -503,21 +492,7 @@ s32 func_000378F0(Class_00043250_Sub *arg0) {
     }
     return arg0->m90.unk08;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_000378F0(Class_00043250_Sub *arg0) {
-    Class_00043250_SubSrc *temp_v0;
-
-    temp_v0 = arg0->m88;
-    if (temp_v0 != NULL) {
-        return temp_v0->m08;
-    }
-    return arg0->m98;
-}
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 func_0003790C(Class_00043250_Sub *o, s32 *out) {
 #if FW_VERSION >= 103
     AvPicNode *pic = *(AvPicNode **)((u8 *)o + 0x98);
@@ -539,13 +514,7 @@ extern "C" s32 func_0003790C(Class_00043250_Sub *o, s32 *out) {
 #endif
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003797C);
-#endif
-
-#if FW_VERSION == 100
 s32 Obj36F70::Method_3797C(s32 *out) {
     s32 ret = 0;
     if (f60 == 3 || out == NULL) {
@@ -565,9 +534,7 @@ s32 Obj36F70::Method_3797C(s32 *out) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_00037A34(Class_00043250_Sub *arg0, s32 *arg1) {
     if (arg1 != NULL) {
         *arg1 = arg0->mDC;
@@ -962,12 +929,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003C864);
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003CB18);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003CC60);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00038BE8);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00038CFC);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B938);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
@@ -987,12 +948,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003C864);
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003CB18);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003CC60);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00038BE8);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00038CFC);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B938);
 #endif
 
 #if FW_VERSION == 103
@@ -1005,12 +960,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B184);
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B438);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B580);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00038BE8);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00038CFC);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B938);
 #endif
 
 #if FW_VERSION == 100
@@ -1208,7 +1157,9 @@ void Class_00043250_Sub::Method_38A9C() {
     this->mDC = 1;
     this->m4C->v60();
 }
+#endif
 
+#if FW_VERSION < 201
 void Class_00043250_Sub::Method_38BE8(Arg_38BE8 *arg) {
     VidCallback *cb = &this->f54[0];
     if (cb->fn == 0) return;
@@ -1230,7 +1181,34 @@ void Class_00043250_Sub::Method_38BE8(Arg_38BE8 *arg) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 103
+struct Arg_38CFC {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    char name[0x18];
+};
+
+
+struct Out_38CFC {
+    long f0;
+    s32 f4;
+    char name[0x18];
+    s32 f20;
+    s32 f24;
+    s32 f28;
+    s32 f2C;
+};
+
+
+extern "C" s32 func_000378D4(Class_00043250_Sub *);
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 struct Arg_38CFC {
     s32 f0;
     s32 f4;
@@ -1253,6 +1231,47 @@ struct Out_38CFC {
 };
 
 extern "C" s32 func_000378D4(Class_00043250_Sub *);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void Class_00043250_Sub::Method_38CFC(Arg_38CFC *arg) {
+    VidCallback *cb = &this->f54[2];
+    if (cb->fn == 0) {
+        return;
+    }
+    Out_38CFC out;
+    out.f0 = arg->f18;
+    this->m4C->v28(arg->f8, arg->f10, &out.f4);
+    sce_paf_private_strncpy((s32)out.name, (s32)arg->name, arg->f4);
+    if (arg->f4 < 0x18) {
+        out.name[arg->f4] = 0;
+    }
+    s32 f14 = arg->f14;
+    out.f20 = ((u8 *)&arg->f14)[1];
+    out.f24 = f14 & 0xFF;
+    out.f28 = (this->m60 == VID_PAUSED_2);
+    switch (this->m60) {
+        case 0:
+            out.f2C = D_000459E8[func_000378D4(this)];
+            break;
+        case 1:
+            out.f2C = 1;
+            break;
+        case 2:
+        case 3:
+            out.f2C = 0;
+            break;
+        default:
+            out.f2C = 2;
+            break;
+    }
+    cb->fn(cb->a4, cb->a8, &out);
+}
+
+INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B938);
+#endif
+
+#if FW_VERSION < 201
 extern "C" s32 D_000459E8[];
 #endif
 

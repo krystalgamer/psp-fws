@@ -2812,6 +2812,9 @@ struct InitParam2BAC {
     StrRaw s0;
     StrRaw sC;
     void *cb18;
+#if FW_VERSION >= 103
+    u8 pad_f1C_103[4];
+#endif
     s32 f1C;
     void *cb20;
     StrRaw s24;
@@ -2823,7 +2826,7 @@ struct InitParam2BAC {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_00002BAC(s32 arg0) {
     InitParam2BAC param;
     param.s0.Assign(D_00002584);
@@ -2838,7 +2841,7 @@ extern "C" void func_00002BAC(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 271)
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin", func_00002BAC);
 #endif
 
@@ -3266,7 +3269,18 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00003554);
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_000036E0);
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00002BAC);
+extern "C" void func_00002BAC(s32 arg0) {
+    InitParam2BAC param;
+    param.s0.Assign(D_00002584);
+    param.sC.Assign(&D_0004095C);
+    param.cb18 = (void *)func_00003FA4;
+    param.cb20 = (void *)func_000043BC;
+    param.s24.Assign(D_00040B74);
+    param.map40.fC = 0xC;
+    ((Val2BAC &(*)(Map2BAC *, const Str2BAC &)) func_00004DF0)(&param.map40, Str2BAC(D_000025EC)) = Val2BAC(arg0);
+    param.f38 = 0x100000;
+    paf::View::Load(*(paf::View::InitParam *)&param, 0);
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00003988);
 

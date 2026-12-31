@@ -205,15 +205,13 @@ extern "C" void func_00021ADC(s32 a0, s32 a1, s32 a2, s32 a3) {
         func_00021F70(a0, a3);
     }
 }
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00021B08(char *a0) {
-    char *p = a0 + 0x44;
+    char *p = a0 + (0x44 + LAYOUT_103_P4);
     func_000250D4((VideoStateObj *)(p));
     register s32 one __asm__("$2") = 1; /* stand-in */
-    register char *o __asm__("$5") = *(char **)(a0 + 0x40); /* stand-in */
-    a0[0x5D] = one;
+    register char *o __asm__("$5") = *(char **)(a0 + (0x40 + LAYOUT_103_P4)); /* stand-in */
+    a0[(0x5D + LAYOUT_103_P4)] = one;
     (*(void (**)(char *))(*(char **)o + 0x18))(o);
     func_000250F0((VideoStateObj *)(p));
     return 0;
@@ -320,6 +318,7 @@ s32 func_00021BF0(MsvWorkerA *arg0) {
 }
 
 // symbol: func_00021C34
+
 s32 Class_00064B30::Method_21C34(s32 count) {
     m44.Lock();
     if (m64 == 3 || m64 == 0) {
@@ -408,11 +407,9 @@ s32 func_00021E2C(MsvQueOwner_18700 *a) {
     a->mutex.Unlock();
     return 0;
 }
-#endif
-
-#if FW_VERSION == 100
 
 // symbol: func_00021E98
+
 s32 MsvQueOwner_18700::Post_00021E98() {
     CMsg msg;
 
@@ -425,6 +422,7 @@ s32 MsvQueOwner_18700::Post_00021E98() {
 }
 
 // symbol: func_00021ED0
+
 s32 MsvQueOwner_18700::Post_00021ED0() {
     CMsg msg;
 
@@ -440,6 +438,7 @@ s32 MsvQueOwner_18700::Post_00021ED0() {
 }
 
 // symbol: func_00021F38
+
 s32 MsvQueOwner_18700::Post_00021F38() {
     CMsg msg;
 
@@ -452,6 +451,7 @@ s32 MsvQueOwner_18700::Post_00021F38() {
 }
 
 // symbol: func_00021F70
+
 s32 Class_00064B30::Method_21F70(AvOutBlock *block) {
     m44.Lock();
     if (m6C > 0) {
@@ -594,20 +594,6 @@ s32 MsvQueOwner_18700::Post_00021E98() {
     que.Push(&msg);
     return 0;
 }
-
-s32 MsvQueOwner_18700::Post_00021ED0() {
-    CMsg msg;
-
-    mutex.Lock();
-    unk64 = 0;
-    msg.type = 9;
-    msg.arg0 = 0;
-    msg.arg1 = 0;
-    msg.arg2 = 0;
-    que.Push(&msg);
-    mutex.Unlock();
-    return 0;
-}
 #endif
 
 #if FW_VERSION == 103
@@ -660,7 +646,12 @@ s32 func_00021B64(MsvWorkerA *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021BA8);
+s32 func_00021BA8(MsvQueOwner_18700 *a0) {
+    a0->mutex.Lock();
+    a0->unk64 = 1;
+    a0->mutex.Unlock();
+    return 0;
+}
 
 s32 func_00021BF0(MsvWorkerA *arg0) {
     void *temp_s1;
@@ -711,11 +702,23 @@ s32 MsvQueOwner_18700::Post_00021E98() {
     que.Push(&msg);
     return 0;
 }
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021ED0);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+s32 MsvQueOwner_18700::Post_00021ED0() {
+    CMsg msg;
+
+    mutex.Lock();
+    unk64 = 0;
+    msg.type = 9;
+    msg.arg0 = 0;
+    msg.arg1 = 0;
+    msg.arg2 = 0;
+    que.Push(&msg);
+    mutex.Unlock();
+    return 0;
+}
+
 s32 MsvQueOwner_18700::Post_00021F38() {
     CMsg msg;
 

@@ -133,7 +133,19 @@ void func_0001BC54(s32 **arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001BC8C);
+#if FW_VERSION == 150
+extern "C" void func_0001BC8C(s32 **arg0) {
+    *arg0 = &D_000618B0;
+    func_0001BCE8();
+    operator delete((void *) ((s32) arg0));
+}
+#else
+extern "C" void func_0001BC8C(s32 **arg0) {
+    *arg0 = &D_00061248;
+    func_0001BCE8();
+    operator delete((void *) ((s32) arg0));
+}
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -318,22 +330,33 @@ s32 Obj1BE08::Method_1BE08(s32 arg1, s32 *arg2, u8 arg3, s32 arg4, u8 arg5) {
 extern "C" s32 func_000165FC(s32, s32);
 #endif
 
+#if FW_VERSION < 201
+struct Obj1BFE4 {
+    s32 unk00;
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
+    s32 unk10;
+    u8 unk14;
+};
+#endif
+
 #if FW_VERSION == 100
-extern "C" s32 func_0001BFE4(s32 *arg0, s32 arg1) {
+extern "C" s32 func_0001BFE4(Obj1BFE4 *arg0, s32 arg1) {
     s32 r;
     s32 t = 0x80040A00;
-    if (__builtin_expect(*(u8 *)((u8 *)arg0 + 0x14) == 0, 0)) return t;
+    if (__builtin_expect(arg0->unk14 == 0, 0)) return t;
     {
         s32 sp[2];
-        s32 v = func_00016774(arg0[1], arg0[2], arg1);
+        s32 v = func_00016774(arg0->unk04, arg0->unk08, arg1);
         sp[0] = 0;
-        r = func_0001C1A0(arg0, &sp[0], arg0[2], v, &sp[1]);
+        r = func_0001C1A0(arg0, &sp[0], arg0->unk08, v, &sp[1]);
         if (r == 0) {
-            s32 a = arg0[1];
-            s32 b = arg0[2];
+            s32 a = arg0->unk04;
+            s32 b = arg0->unk08;
             func_0001EAB0(func_000165FC(a, b), sp[1], sp[0]);
             func_0001D1B0((MusicMainObj *)((s32)arg0));
-            arg0[3] = sp[1];
+            arg0->unk0C = sp[1];
         }
         t = r;
     }
@@ -342,7 +365,25 @@ extern "C" s32 func_0001BFE4(s32 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001BFE4);
+extern "C" s32 func_0001BFE4(Obj1BFE4 *arg0, s32 arg1) {
+    s32 r;
+    s32 t = 0x80040A00;
+    if (__builtin_expect(arg0->unk14 == 0, 0)) return t;
+    {
+        s32 sp[2];
+        s32 v = func_00016774(arg0->unk04, arg0->unk08, arg1);
+        sp[0] = 0;
+        r = func_0001C1A0(arg0, &sp[0], arg0->unk08, v, &sp[1]);
+        if (r == 0) {
+            s32 a = arg0->unk04;
+            s32 b = arg0->unk08;
+            func_0001EAB0(func_000165FC(a, b), sp[1], sp[0]);
+            arg0->unk0C = sp[1];
+        }
+        t = r;
+    }
+    return t;
+}
 #endif
 
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
@@ -637,7 +678,43 @@ s32 func_0001C7B4(MusicPlayerObj *arg0) {
     return arg0->unk10 & ~8;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C7C4);
+struct Obj_1C7C4 {
+    u32 pad[4];
+    u32 flags;
+    u8 f14;
+};
+extern "C" s32 func_0001C8B8(MusicPlayerObj *, s32);
+extern "C" s32 func_0001D510(void *, s32);
+extern "C" s32 func_0001C7C4(struct Obj_1C7C4 *obj, s32 mode_i) {
+    u32 mode = (u32)mode_i;
+    func_0001C8B8((MusicPlayerObj *)obj, (mode >> 1) & 1);
+    obj->flags = mode | (obj->flags & 8);
+    s32 x = func_0001C370((struct Obj1C1A0 *)obj);
+    s32 y = func_0001D510(obj, x);
+    s32 v = 1;
+    switch (mode) {
+        case 0:
+        case 2:
+            v = (y != -1) ? 1 : 3;
+            break;
+        case 1:
+        case 3:
+            v = (y != -1) ? 1 : 2;
+            break;
+        case 4:
+            break;
+        case 5:
+            v = (y != -1) ? 4 : 5;
+            break;
+    }
+    if (obj->f14) {
+        if (y >= 0) {
+            func_0001F0E8(y);
+        }
+        func_0001EE7C(v);
+    }
+    return 0;
+}
 
 s32 func_0001C8A8(MusicPlayerObj *arg0) {
     return (arg0->unk10 >> 1) & 1;
@@ -773,7 +850,43 @@ s32 func_0001C7B4(MusicPlayerObj *arg0) {
     return arg0->unk10 & ~8;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C7C4);
+struct Obj_1C7C4 {
+    u32 pad[4];
+    u32 flags;
+    u8 f14;
+};
+extern "C" s32 func_0001C8B8(MusicPlayerObj *, s32);
+extern "C" s32 func_0001CBE0(void *, s32);
+extern "C" s32 func_0001C7C4(struct Obj_1C7C4 *obj, s32 mode_i) {
+    u32 mode = (u32)mode_i;
+    func_0001C8B8((MusicPlayerObj *)obj, (mode >> 1) & 1);
+    obj->flags = mode | (obj->flags & 8);
+    s32 x = func_0001C370((struct Obj1C1A0 *)obj);
+    s32 y = func_0001CBE0(obj, x);
+    s32 v = 1;
+    switch (mode) {
+        case 0:
+        case 2:
+            v = (y != -1) ? 1 : 3;
+            break;
+        case 1:
+        case 3:
+            v = (y != -1) ? 1 : 2;
+            break;
+        case 4:
+            break;
+        case 5:
+            v = (y != -1) ? 4 : 5;
+            break;
+    }
+    if (obj->f14) {
+        if (y >= 0) {
+            func_0001F0E8(y);
+        }
+        func_0001EE7C(v);
+    }
+    return 0;
+}
 
 s32 func_0001C8A8(MusicPlayerObj *arg0) {
     return (arg0->unk10 >> 1) & 1;
@@ -909,7 +1022,43 @@ s32 func_0001C7B4(MusicPlayerObj *arg0) {
     return arg0->unk10 & ~8;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C7C4);
+struct Obj_1C7C4 {
+    u32 pad[4];
+    u32 flags;
+    u8 f14;
+};
+extern "C" s32 func_0001C8B8(MusicPlayerObj *, s32);
+extern "C" s32 func_0001CBE0(void *, s32);
+extern "C" s32 func_0001C7C4(struct Obj_1C7C4 *obj, s32 mode_i) {
+    u32 mode = (u32)mode_i;
+    func_0001C8B8((MusicPlayerObj *)obj, (mode >> 1) & 1);
+    obj->flags = mode | (obj->flags & 8);
+    s32 x = func_0001C370((struct Obj1C1A0 *)obj);
+    s32 y = func_0001CBE0(obj, x);
+    s32 v = 1;
+    switch (mode) {
+        case 0:
+        case 2:
+            v = (y != -1) ? 1 : 3;
+            break;
+        case 1:
+        case 3:
+            v = (y != -1) ? 1 : 2;
+            break;
+        case 4:
+            break;
+        case 5:
+            v = 4;
+            break;
+    }
+    if (obj->f14) {
+        if (y >= 0) {
+            func_0001F0E8(y);
+        }
+        func_0001EE7C(v);
+    }
+    return 0;
+}
 
 s32 func_0001C8A8(MusicPlayerObj *arg0) {
     return (arg0->unk10 >> 1) & 1;

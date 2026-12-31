@@ -230,7 +230,6 @@ struct MsvFile3BAD0 {
     Meta3BAD0 *meta;
 };
 
-
 /* read the two big-endian words of the type 10 metadata item */
 extern "C" s32 func_0003BAD0(MsvFile3BAD0 *file, u32 *out0, u32 *out1, s32 kind) {
     if (kind == 5) {
@@ -1147,7 +1146,71 @@ s32 func_0004D318(void *, u32, u32 *);
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 280
+#if FW_VERSION == 152
+extern "C" s32 func_0003CB00(Obj2F7CC *moov, u32 track, u32 end, void **out) {
+    u32 last;
+    u32 firstChunk;
+    u32 lastChunk;
+    Traf3CB00 *traf;
+    u32 startTime;
+    u32 duration;
+    u32 endTime;
+    u8 *stbl = ((Trak3CB00 *) func_00042278((s32) moov, track))->stbl;
+    u32 start = ((Trak3CB00 *) func_00042278((s32) moov, track))->nextSample;
+    ChunkInfo3CE2C *chunks;
+    s32 ret;
+    u32 i;
+
+    func_0003E654(stbl, &last, 0);
+    if (last < start || end < start || end == 0) {
+        return 0x101A;
+    }
+    if (last < end) {
+        end = last;
+    }
+    traf = (Traf3CB00 *) func_00041908(sizeof(Traf3CB00));
+    if (traf == NULL) {
+        return 1;
+    }
+    traf->size = 8;
+    traf->type = 0x74726166;
+    func_0004AFE0(stbl, start - 1, &firstChunk, 0);
+    func_0004AFE0(stbl, end - 1, &lastChunk, 0);
+    firstChunk++;
+    lastChunk++;
+    chunks = (ChunkInfo3CE2C *) func_00041908((lastChunk - firstChunk + 1) * sizeof(ChunkInfo3CE2C));
+    if (func_0003CE2C(stbl, start - 1, firstChunk - 1, end - 1, lastChunk - 1, chunks) != 0) {
+        return 0x2003;
+    }
+    ret = func_0003D150((Mp4MoovBox *) moov, start - 1, firstChunk - 1, end - 1, lastChunk - 1, track, &traf->tfhd, chunks);
+    if (ret != 0) {
+        func_00041C08(traf);
+        return ret;
+    }
+    for (i = 0; i < lastChunk - firstChunk + 1; i++) {
+        ret = ((Obj2F36C *) moov)->Method_3D464((Tfhd3D464 *) traf, track, i, chunks);
+        if (ret != 0) {
+            func_00033DBC(&traf, 0x74726166);
+            return ret;
+        }
+    }
+    traf->firstSample = chunks[0].first;
+    traf->sampleCount = chunks[lastChunk - firstChunk].last - chunks[0].first + 1;
+    ret = func_0004BFF4((MsvObj4BFF4 *) stbl, chunks[0].first, (s32) &startTime, (s32) &duration, 0);
+    s32 r2 = func_0004BFF4((MsvObj4BFF4 *) stbl, chunks[lastChunk - firstChunk].last, (s32) &endTime, (s32) &duration, 0);
+    s32 r3 = func_0004B988((s32) stbl, chunks[lastChunk - firstChunk].last, (s32) &duration, 0);
+    if (ret != 0 || r2 != 0 || r3 != 0) {
+        func_00033DBC(&traf, 0x74726166);
+        return 0x101A;
+    }
+    traf->duration = endTime - startTime + duration;
+    func_00041C08(chunks);
+    *out = traf;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003CB00);
 #endif
 
@@ -1641,7 +1704,61 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003D150);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003D464);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00033C60);
+extern "C" s32 func_0003078C(void *arg0, u32 *outMin, u32 *outMax, u32 start, u32 len) {
+    s32 count;
+    u32 val;
+    u32 extra;
+    u32 maxIdx = 0;
+    u32 maxTrack = 0;
+    u32 maxVal = 0;
+    u32 minVal = 0xFFFFFFFF;
+    u32 track = 0;
+    void *stbl;
+    if (*(u32 *)((u8 *)arg0 + 8) != 0) {
+        do {
+            u8 *tr = (u8 *) func_00042278((s32) arg0, (s32) track);
+            if (*(void **)(tr + 0x284) != 0) {
+                stbl = *(void **)(tr + 0x284);
+            } else {
+                stbl = tr + 0x178;
+            }
+            func_0003E788((MsvAtom21C *)stbl, &count);
+            for (u32 i = 0; i < (u32) count; i++) {
+                func_0004D318(stbl, i, &val);
+                if (val >= start && val < start + len) {
+                    continue;
+                }
+                if (val < minVal) {
+                    minVal = val;
+                }
+                if (val >= maxVal) {
+                    maxVal = val;
+                    maxIdx = i;
+                    maxTrack = track;
+                }
+            }
+            track++;
+        } while (track < *(u32 *)((u8 *)arg0 + 8));
+    }
+    if (minVal != 0xFFFFFFFF) {
+        u8 *tr = (u8 *) func_00042278((s32) arg0, (s32) maxTrack);
+        if (*(void **)(tr + 0x284) != 0) {
+            stbl = *(void **)(tr + 0x284);
+        } else {
+            stbl = tr + 0x178;
+        }
+        if (func_0004BB24((s32) stbl, maxIdx, (s32) &extra, 0) != 0) {
+            return 0x101A;
+        }
+        if (0xFFFFFFFF - maxVal < extra) {
+            return 0x1018;
+        }
+        maxVal += extra;
+    }
+    *outMin = minVal;
+    *outMax = maxVal;
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1920,7 +2037,20 @@ extern "C" void func_0003A1CC(s32, u32);
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00030C38);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_000343CC);
+extern "C" s32 func_00030F1C(s32 arg0, s32 *arg1) {
+    arg1[1] = 0;
+    if (func_0003E0FC(arg0, func_00018B7C(arg1[0]), arg1) == 0x5001) {
+        return 0x5001;
+    }
+    u32 v = (u32)arg1[1];
+    if (v & 0xE0000000) {
+        return 0x5001;
+    }
+    if ((v & 0xFF) != 0) {
+        return 0x5005;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1989,9 +2119,6 @@ extern "C" s32 func_0004056C(struct Mp4TrafBox *, struct Mp4MoofCtx *, struct Mp
 
 /* Loads the fragment ('moof') at file offset start and appends it to the list.
    nextPos: offset of the fragment after it, or the file size. */
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 func_000311A4(MoofList *list, Mp4ParseCtx *ctx, u32 start, Moof3DAF0 **out, u32 *nextPos) {
     s32 found = 0;
     Moof3DAF0 *moof = NULL;
@@ -2132,10 +2259,7 @@ extern "C" {
 void func_0003AB98(void *, void *, u32, void *);
 s32 func_0003EC54(Mp4TrafParse *, u32, Mp4ParseCtx *);
 }
-#endif
 
-
-#if FW_VERSION < 201
 extern "C" s32 func_0003E728(Mp4ContainerParse *arg0, u32 arg1, Mp4ParseCtx *arg2) {
     while (arg1 >= 8) {
         u32 sz = (u32)func_000590D0((s32 *)arg2);
@@ -2456,9 +2580,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003F378);
 #if FW_VERSION < 201
 extern "C" void func_0003F55C(s32 *, s32);
 struct Ctx31EC0 { u8 p0[8]; s32 err; };
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_00031EC0(s32 *o, Ctx31EC0 *c) {
     s32 r = 0x500F;
     c->err = 0;
@@ -2477,10 +2599,6 @@ extern "C" s32 func_00031EC0(s32 *o, Ctx31EC0 *c) {
 
 #if FW_VERSION >= 250 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00028288);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003536C);
 #endif
 
 #if FW_VERSION < 201
@@ -2837,9 +2955,7 @@ void func_0003FCE8(struct Unk_func_0003FCE8_0 *arg0) {
 
 #if FW_VERSION < 201
 struct Ob3FDAC { s32 w0; u8 p4[6]; u8 kA; u8 kB; s32 wC; u8 p10[0xC]; s32 w1C; };
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_0003FDAC(Ob3FDAC *o) {
     s32 n = 0;
     o->w0 = 0x10;
@@ -3320,9 +3436,7 @@ typedef struct Mp4MoofCtx {
     void *moov;
     u32 moofOffset;
 } Mp4MoofCtx;
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0004056C(Mp4TrafBox *arg0, Mp4MoofCtx *arg1, Mp4TrafBox *arg2) {
     u32 base[2] = { 0, 0 };
     void *track;
@@ -3408,9 +3522,7 @@ extern "C" s32 func_0004056C(Mp4TrafBox *arg0, Mp4MoofCtx *arg1, Mp4TrafBox *arg
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 struct O407D4 { u8 pad0[0xA]; u8 bA; u8 bB; u32 nC; };
 struct P407D4 { u8 pad0[0xB]; u8 bB; u8 pad[0x14]; s32 w20; };
 struct Q407D4 { u8 pad[0x18]; s32 w18; };
@@ -3858,7 +3970,6 @@ struct Trak337EC {
 extern "C" {
 s32 func_0004D38C(MsvAtom21C *, u32 chunk, u32 offset);
 }
-
 
 /* moves the sample data of a fragment to a new file offset: all tracks (trackId 0) or one run of one track */
 extern "C" s32 func_000337EC(Moof3DAF0 *moof, s32 trackId, u32 index, u32 offset) {

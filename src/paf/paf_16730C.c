@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* compiler[100]: 1.5.1 */
+/* compiler[100,151]: 1.5.1 */
 /* cflags[151]: -O2 -frename-registers */
 /* cflags[150]: -O2 -frename-registers */
 /* cflags[100]: -O2 -frename-registers */
@@ -97,7 +97,7 @@ fail:
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 152
 extern "C" {
 s32 func_00120F20(s32 *, s32 *);
 s32 func_00120F78(s32 *, s32 *);
@@ -121,10 +121,6 @@ extern "C" s32 func_00120B18(s32 *arg0, void *arg1, s32 arg2) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/paf_16730C", func_00120B18);
 #endif
 
 #if FW_VERSION == 282

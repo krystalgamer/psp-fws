@@ -24,9 +24,116 @@ typedef struct {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/libhttp_api", func_0000851C);
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 201
+int func_000086B4(SceHttpReq *req, void *buf, SceSize len, int flags) {
+    SceSize total = 0;
+    int ret = 0;
+    int done = 0;
+    SceHttpConn *con;
+    struct _SceHttpRecvBuf *rb;
+
+    if (req == NULL) {
+        ret = 0x804311FE;
+        goto out;
+    }
+    if (req->status == 5) {
+        goto out;
+    }
+    if (req->status == 6) {
+        ret = 0x80431063;
+        goto out;
+    }
+    if (req->redirect_con != NULL) {
+        con = req->redirect_con;
+    } else if (req->connection != NULL) {
+        con = req->connection;
+    } else {
+        ret = 0x804311FE;
+        goto out;
+    }
+    rb = &con->recv_buf;
+    while (total != len) {
+        SceSize avail;
+        SceSize want;
+        SceSize n;
+        void *src;
+
+        if (done == 1) {
+            ret = total;
+            goto out;
+        }
+        if (req->status == 5) {
+            ret = total;
+            goto out;
+        }
+        if (rb->data_tail == rb->current) {
+            s32 r;
+            if (con->status != 3) {
+                ret = 0x80431070;
+                goto out;
+            }
+            r = func_00008AB8(con, rb->byte_array, rb->size, flags);
+            if (r == (s32)0x80431075) {
+                func_0000B560(con, req);
+                func_0000A64C(con);
+                req->status = 5;
+                goto out;
+            }
+            if (r < 0) {
+                s32 err = sceNetInetGetErrno();
+                req->network_errno = err;
+                con->network_errno = err;
+                ret = (req->network_errno == 11) ? 0x80431068 : 0x80431063;
+                func_0000A64C(con);
+                req->status = 6;
+                goto out;
+            }
+            if (r == 0) {
+                rb->exhaust = 1;
+                func_0000A64C(con);
+                if (req->status == 2 || req->status == 3) {
+                    req->status = 5;
+                }
+            } else {
+                rb->current = 0;
+                rb->data_tail = r;
+                if ((SceSize)r != rb->size) {
+                    done = 1;
+                }
+            }
+        }
+        avail = rb->data_tail - rb->current;
+        want = len - total;
+        if (avail < want) {
+            total += avail;
+            n = avail;
+        } else {
+            total = len;
+            n = want;
+        }
+        src = (u8 *)rb->byte_array + rb->current;
+        memcpy(buf, src, n);
+        if (req->tmpl.cache == 1 && req->cache_entry != NULL) {
+            memcpy((u8 *)req->cache_entry->buf1C + req->cache_entry->unk14, src, n);
+            req->cache_entry->unk14 += n;
+        }
+        buf = (u8 *)buf + n;
+        rb->current += n;
+    }
+    return total;
+out:
+    return ret;
+}
+
+#endif
+
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/libhttp_api", func_000086B4);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/libhttp_api", func_00008944);
 
 s32 func_00008AB8(SceHttpConnObj *arg0, void * arg1, u32 arg2, s32 arg3) {

@@ -135,10 +135,10 @@ void func_00020EB8(s32 arg0, void *arg1) {
 #else
     func_00022260(temp_v0, arg0, var_s4);
 #endif
-    D_00031DE0 = temp_v0;
+    D_00031DE0 = (PhArrOwner *) temp_v0;
     var_v0 = func_00022604(temp_v0, arg1);
     if (var_v0 == 0) {
-        temp_s0 = D_00031DE0;
+        temp_s0 = (s32) D_00031DE0;
         if (temp_s0 == 0) {
             D_00031DE0 = 0;
         } else {
@@ -158,8 +158,8 @@ void func_00020EB8(s32 arg0, void *arg1) {
 void func_00020F80(s32 arg0) {
     s32 temp_s0;
 
-    func_00022734(D_00031DE0, arg0);
-    temp_s0 = D_00031DE0;
+    func_00022734((s32) D_00031DE0, arg0);
+    temp_s0 = (s32) D_00031DE0;
     if (temp_s0 == 0) {
         D_00031DE0 = 0;
     } else {
@@ -945,7 +945,11 @@ void func_00021EC4(PhListOwner *obj) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00021EFC);
+extern "C" void func_00021EFC(PhListOwner *obj) {
+    if (obj->list != NULL) {
+        obj->list->ScrollDown(500.0f, NULL);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00014750);
 
@@ -960,7 +964,11 @@ extern "C" void func_00014DB8(PhArrOwner *o) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00013FEC);
+extern "C" void func_00013FEC(PhListOwner *obj) {
+    if (obj->list != NULL) {
+        obj->list->ScrollDown(500.0f, NULL);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00014024);
 
@@ -2097,7 +2105,7 @@ void func_00016880(void) {
 
 #if FW_VERSION == 100
 void func_00024760(void) {
-    s32 p = D_00031DE0;
+    s32 p = (s32) D_00031DE0;
 
     if (__builtin_expect(p != 0, 1)) {
         func_00013BA8(p);
@@ -2128,7 +2136,7 @@ extern "C" void func_00015358(paf::PhWidget *a0, paf::PhEvent *ev, void *a2) {
     if ((code >> 8) & 0x80) return;
     switch (code & 0xFF) {
     case 0x1A: {
-        s32 p = D_00031DE0;
+        s32 p = (s32) D_00031DE0;
         if (__builtin_expect(p != 0, 1)) {
             if (func_000120D0(p) == 0) {
                 func_00021004(p);
@@ -2143,13 +2151,13 @@ extern "C" void func_00015358(paf::PhWidget *a0, paf::PhEvent *ev, void *a2) {
         }
         break;
     case 0x1D:
-        if (D_00031DE0 != 0) {
-            func_000214B8(D_00031DE0);
+        if (D_00031DE0 != NULL) {
+            func_000214B8((s32) D_00031DE0);
         }
         break;
     case 7:
     case 0x50: {
-        s32 p = D_00031DE0;
+        s32 p = (s32) D_00031DE0;
         if (__builtin_expect(p != 0, 1)) {
             paf::View *v = paf::View::Find(D_00023A38);
             if (v != 0) {
@@ -2165,7 +2173,7 @@ extern "C" void func_00015358(paf::PhWidget *a0, paf::PhEvent *ev, void *a2) {
     }
     case 0x1E:
     case 0x53: {
-        s32 p = D_00031DE0;
+        s32 p = (s32) D_00031DE0;
         if (__builtin_expect(p != 0, 1)) {
             func_00021390(p, -1);
         }
@@ -2173,7 +2181,7 @@ extern "C" void func_00015358(paf::PhWidget *a0, paf::PhEvent *ev, void *a2) {
     }
     case 0x1F:
     case 0x52: {
-        s32 p = D_00031DE0;
+        s32 p = (s32) D_00031DE0;
         if (__builtin_expect(p != 0, 1)) {
             func_00021390(p, 1);
         }
@@ -2365,13 +2373,22 @@ void func_00024CB8(struct Unk_func_00024CB8_0 *arg0) {
 extern char D_000311B8[], D_000311C4[], D_000311EC[], D_00031200[];
 extern vec4 D_00025620[];
 
+/* the item's loader state and the item (1.50 dropped 0xC and 4 bytes before the fields) */
 struct Sub10_24CFC {
+#if FW_VERSION < 150
     u8 pad0[0x28];
-    s32 f28;
+#else
+    u8 pad0[0x1C];
+#endif
+    s32 f28;                    /* +0x28, 1.50: +0x1C */
 };
 struct Item24CFC {
+#if FW_VERSION < 150
     u8 pad0[0x10];
-    Sub10_24CFC *p10;
+#else
+    u8 pad0[0xC];
+#endif
+    Sub10_24CFC *p10;           /* +0x10, 1.50: +0xC */
 };
 struct Obj24CFC {
     u8 pad0[4];
@@ -2399,7 +2416,6 @@ extern "C" void func_00024CFC(Obj24CFC *obj) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-#if FW_VERSION == 103
 void func_00024CFC(Obj24CFC *obj) {
     obj->w->SetStyle((obj->idx << 16) | 3, 0x19, 3);
     obj->w->SetStyle((obj->idx << 16) | 0x10, 0x19, 3);
@@ -2414,9 +2430,6 @@ void func_00024CFC(Obj24CFC *obj) {
         func_0001A8A8((s32) obj->item, (s32) func_00024FA0, (s32) obj);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00024CFC);
-#endif
 #endif
 
 #if FW_VERSION < 201
@@ -2631,17 +2644,31 @@ void func_00025584(struct Unk_func_00025584_0 *arg0) {
 
 #if FW_VERSION < 201
 struct Sub10_255C8 {
+#if FW_VERSION < 150
     u8 pad0[0x28];
-    s32 f28;
+#else
+    u8 pad0[0x1C];
+#endif
+    s32 f28;                    /* +0x28, 1.50: +0x1C */
 };
 struct Item255C8 {
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+#if FW_VERSION < 150
     virtual void v10();
-    virtual s32 v14();
+#endif
+    virtual s32 v14();          /* +0x14, 1.50: +0x10 */
+#if FW_VERSION < 150
     u8 pad4[0xC];
-    Sub10_255C8 *f10;
+#else
+    u8 pad4[8];
+#endif
+    Sub10_255C8 *f10;           /* +0x10, 1.50: +0xC */
+#if FW_VERSION < 150
     u8 pad14[0x14];
-    s32 f28;
+#else
+    u8 pad10[0xC];
+#endif
+    s32 f28;                    /* +0x28, 1.50: +0x1C */
 };
 struct Obj255C8 {
     u8 pad0[0xC];
@@ -2676,7 +2703,6 @@ extern "C" M2C_UNK func_000255C8(Obj255C8 *obj, Item255C8 *item) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-#if FW_VERSION == 103
 M2C_UNK func_000255C8(Obj255C8 *obj, Item255C8 *item) {
     obj->w->SetTexture(D_00031B30->GetTexture(D_00031254), obj->idx << 16);
     obj->w->SetTexture(D_00031B30->GetTexture(D_00031264), (obj->idx << 16) | 0xE);
@@ -2694,9 +2720,6 @@ M2C_UNK func_000255C8(Obj255C8 *obj, Item255C8 *item) {
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_000255C8);
-#endif
 #endif
 
 #if FW_VERSION < 201
