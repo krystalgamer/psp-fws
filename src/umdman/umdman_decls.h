@@ -1188,4 +1188,28 @@ extern s32 D_00018790;
 extern char D_0001024C[]; /* "%sERROR: %s: sceKernelWaitEventFlag(%x)/%x\n" */
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000C184(u32 task);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000D00C(u32 task);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern s32 D_00019C68;
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000DECC(SceSize args, void *argp);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000E748(void);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern UmdQItem D_00019B90[16]; /* task item pool */
+#endif
+
 #endif

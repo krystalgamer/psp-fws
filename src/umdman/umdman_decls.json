@@ -676,9 +676,15 @@
   "D_00010660": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_00010660[]; /* \"umdman: \" */\n#endif",
   "D_00018794": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern s32 D_00018794; /* last disc present state, -1: unknown */\n#endif",
   "D_00018790": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern s32 D_00018790;\n#endif",
-  "D_0001024C": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_0001024C[]; /* \"%sERROR: %s: sceKernelWaitEventFlag(%x)/%x\\n\" */\n#endif"
+  "D_0001024C": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_0001024C[]; /* \"%sERROR: %s: sceKernelWaitEventFlag(%x)/%x\\n\" */\n#endif",
+  "D_00019C68": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern s32 D_00019C68;\n#endif",
+  "D_00019B90": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern UmdQItem D_00019B90[16]; /* task item pool */\n#endif"
  },
  "func": {
-  "func_0000E894": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 func_0000E894(SceSize args, void *argp);\n#endif"
+  "func_0000E894": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 func_0000E894(SceSize args, void *argp);\n#endif",
+  "func_0000C184": "#if FW_VERSION >= 150 && FW_VERSION < 201\nvoid func_0000C184(u32 task);\n#endif",
+  "func_0000D00C": "#if FW_VERSION >= 150 && FW_VERSION < 201\nvoid func_0000D00C(u32 task);\n#endif",
+  "func_0000DECC": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 func_0000DECC(SceSize args, void *argp);\n#endif",
+  "func_0000E748": "#if FW_VERSION >= 150 && FW_VERSION < 201\nvoid func_0000E748(void);\n#endif"
  }
 }
