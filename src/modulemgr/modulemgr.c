@@ -4454,7 +4454,32 @@ s32 sceKernelUnloadModule(SceUID modId) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION == 152
+s32 sceKernelUnloadModule(SceUID modId) {
+    SceModuleMgrParam modParams;
+    s32 oldK1;
+    s32 ret;
+
+    oldK1 = shiftK1Noreorder();
+    if (sceKernelIsIntrContext()) {
+        ret = 0x80020064;
+        goto end;
+    }
+    memset(&modParams, 0, sizeof(modParams));
+    modParams.modeStart = CMD_UNLOAD_MODULE;
+    modParams.modeFinish = CMD_UNLOAD_MODULE;
+    modParams.modId = modId;
+    modParams.argSize = 0;
+    modParams.argp = NULL;
+    modParams.pStatus = NULL;
+    ret = func_00003210(&modParams);
+end:
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/modulemgr", sceKernelUnloadModule);
 #endif
 

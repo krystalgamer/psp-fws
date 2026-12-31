@@ -78,6 +78,11 @@ def fix_unsupported(asm_dir: Path, reloc_roms=frozenset()):
         if "nonmatchings" in path.parts:
             new_text = re.sub(r"^\.section (\.(?:late_)?rodata\S*)$((?:\n(?!\.section ).*)*)\n\.section \.text$",
                               r".pushsection \1\2\n.popsection", new_text, flags=re.M)
+            # INCLUDE_RODATA byte data at a word-aligned address keeps that alignment after a C string literal
+            # (gcc doesn't pad after it; splat only aligns strings)
+            m = re.match(r"\.section \.rodata\n\nnonmatching (D_\w+)\n(?:[^\n]*\n)*?\s+/\* \w+ (\w{8})", new_text)
+            if m and int(m[2], 16) % 4 == 0 and ".byte" in new_text:
+                new_text = new_text.replace(".section .rodata\n", ".section .rodata\n.align 2\n", 1)
         if new_text != text:
             path.write_text(new_text)
         lines = new_text.splitlines(keepends=True)

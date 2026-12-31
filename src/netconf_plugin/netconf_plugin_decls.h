@@ -1756,7 +1756,16 @@ s32 func_00000E90(NcVec *arg0);
 s32 func_00000EC8(void);
 s32 func_00000EE0(struct Unk_func_00000EE0_0 *arg0);
 s32 func_00000F18(s32 code, void *info);
+#if FW_VERSION != 103
+#if FW_VERSION < 103 || FW_VERSION >= 152
+#if FW_VERSION < 103 || FW_VERSION >= 201
 s32 func_00000FD8(s32);
+#endif
+#endif
+#endif
+#if FW_VERSION == 103
+s32 func_00000FD8(s32 conf);
+#endif
 #if FW_VERSION < 150
 s32 func_00001088(s32 type, const void *info);
 #else
@@ -2067,7 +2076,14 @@ M2C_UNK func_00005C24(s32 mode);
 #endif
 void func_00005CB8(s32 arg0, NcEvent *arg1);
 void func_00005D08(s32 arg0, NcEvent *arg1);
+#if FW_VERSION != 150
+#if FW_VERSION < 150 || FW_VERSION >= 201
 s32 func_00005E30(s32, s32);
+#endif
+#endif
+#if FW_VERSION == 150
+void func_00005E30(s32 arg0, NcEvent *arg1);
+#endif
 s32 func_00005E40(s32 v);
 s32 func_00005E58(void);
 void func_00005E64(s32 arg0);
@@ -2106,7 +2122,14 @@ s32 func_000064AC(paf::PhWidget *w, s32 v, s32 a);
 s32 func_00006538(paf::PhWidget *w, s32 v, s32 a);
 void func_0000653C(paf::PhWidget *w);
 void func_00006574(s32 arg0, NcEvent *arg1);
+#if FW_VERSION != 150
+#if FW_VERSION < 150 || FW_VERSION >= 201
 s32 func_000065A0(s32, s32);
+#endif
+#endif
+#if FW_VERSION == 150
+void func_000065A0(s32 arg0, NcEvent *arg1);
+#endif
 #if FW_VERSION < 150 && defined(__cplusplus)
 void func_000065C4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif

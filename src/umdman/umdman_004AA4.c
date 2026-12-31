@@ -579,7 +579,6 @@ end:
 }
 #endif
 
-
 #if FW_VERSION == 102
 s32 sceUmdExecReqSenseCmd(SceUmdDrive *drive, void *buf, u32 size) {
     volatile SceAtaCmdState state;
@@ -709,7 +708,6 @@ release:
 }
 #endif
 
-
 #if FW_VERSION == 102
 s32 sceUmdExecStartStopUnitCmd(SceUmdDrive *drive, void *param) {
     volatile SceAtaCmdState state;
@@ -831,7 +829,6 @@ end:
     return ret;
 }
 #endif
-
 
 #if FW_VERSION == 102
 s32 sceUmdExecInquiryCmd(SceUmdDrive *drive, u8 *param, void *buf) {
@@ -981,7 +978,6 @@ release:
 INCLUDE_ASM("nonmatchings/umdman_004AA4", sceUmdExecRead10Cmd);
 #endif
 
-
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/umdman_004AA4", sceUmdExecRead10Cmd);
 #endif
@@ -1071,7 +1067,6 @@ out:
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/umdman_004AA4", sceUmdExecReadMKICmd);
 #endif
-
 
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/umdman_004AA4", sceUmdExecReadMKICmd);
@@ -1170,7 +1165,6 @@ out:
     return ret;
 }
 #endif
-
 
 #if FW_VERSION == 102
 s32 sceUmdExecTestCmd(s32 cmd, SceUmdDrive *drive, u32 *param, void *buf) {
@@ -1322,7 +1316,6 @@ end:
 }
 #endif
 
-
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/umdman_004AA4", sceUmdExecAllocateFromReadCmd);
 #endif
@@ -1409,7 +1402,6 @@ end:
     return ret;
 }
 #endif
-
 
 #if FW_VERSION == 102
 s32 sceUmdExecReadCapacityCmd(s32 cmd, SceUmdDrive *drive, u32 size, void *buf) {
@@ -1557,7 +1549,6 @@ release:
     return ret;
 }
 #endif
-
 
 #if FW_VERSION == 102
 s32 sceUmdExecModSenseCmd(SceUmdDrive *drive, SceUmdModeParam *param, void *buf) {
@@ -1716,7 +1707,6 @@ release:
 }
 #endif
 
-
 #if FW_VERSION == 102
 s32 sceUmdExecModSelectCmd(SceUmdDrive *drive, SceUmdModeParam *param, void *buf) {
     volatile SceAtaCmdState state;
@@ -1850,7 +1840,6 @@ end:
 }
 #endif
 
-
 #if FW_VERSION == 102
 s32 sceUmdExecGetEventStatusCmd(SceUmdDrive *drive, u16 *param, void *buf) {
     volatile SceAtaCmdState state;
@@ -1975,7 +1964,6 @@ end:
     return ret;
 }
 #endif
-
 
 #if FW_VERSION == 102
 s32 sceUmdExecMechaStatCmd(SceUmdDrive *drive, u32 size, void *buf) {
@@ -2103,7 +2091,6 @@ end:
 }
 #endif
 
-
 #if FW_VERSION == 102
 s32 sceUmdExecPreventAllowMediaCmd(SceUmdDrive *drive, u8 prevent) {
     volatile SceAtaCmdState state;
@@ -2220,7 +2207,6 @@ end:
 }
 #endif
 
-
 #if FW_VERSION == 102
 s32 sceUmdExecPrefetch10Cmd(SceUmdDrive *drive, void *param) {
     volatile SceAtaCmdState state;
@@ -2308,7 +2294,6 @@ end:
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/umdman_004AA4", sceUmdExecReadUMDStructureCmd);
 #endif
-
 
 #if FW_VERSION == 102
 s32 sceUmdExecReadUMDStructureCmd(SceUmdDrive *drive, SceUmdRead10Param *param, void *buf) {
@@ -2450,7 +2435,6 @@ end:
     return ret;
 }
 #endif
-
 
 #if FW_VERSION == 102
 s32 sceUmdExecReportCacheCmd(SceUmdDrive *drive, u16 *param, void *buf) {
@@ -2594,7 +2578,6 @@ end:
 }
 #endif
 
-
 #if FW_VERSION == 102
 s32 sceUmdExecGetMediaInfoCmd(SceUmdDrive *drive, s32 size, void *buf) {
     volatile SceAtaCmdState state;
@@ -2721,7 +2704,6 @@ end:
 }
 #endif
 
-
 #if FW_VERSION == 102
 s32 sceUmdExecSetLockLengthCmd(SceUmdDrive *drive, u32 length) {
     volatile SceAtaCmdState state;
@@ -2842,7 +2824,6 @@ end:
     return ret;
 }
 #endif
-
 
 #if FW_VERSION == 102
 s32 sceUmdExecSetAccessLimitCmd(SceUmdDrive *drive, u8 *param) {
@@ -2971,7 +2952,6 @@ end:
 }
 #endif
 
-
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/umdman_004AA4", sceUmdExecSetAreaLimitCmd);
 #endif
@@ -3053,7 +3033,6 @@ end:
     return ret;
 }
 #endif
-
 
 #if FW_VERSION == 102
 s32 sceUmdExecClearCacheInfoCmd(SceUmdDrive *drive, void *param) {
@@ -3174,7 +3153,6 @@ end:
     return ret;
 }
 #endif
-
 
 #if FW_VERSION == 102
 s32 sceUmdExecSeekCmd(SceUmdDrive *drive, u32 lba, s8 unk) {
@@ -3305,7 +3283,6 @@ end:
     return ret;
 }
 #endif
-
 
 #if FW_VERSION == 102
 s32 sceUmdExecGetErrorLogCmd(SceUmdDrive *drive, u16 *param, void *buf) {
@@ -3485,7 +3462,6 @@ release:
 }
 #endif
 
-
 #if FW_VERSION == 102
 s32 sceUmdExecSetCDSpeedCmd(SceUmdDrive *drive, void *param) {
     volatile SceAtaCmdState state;
@@ -3604,7 +3580,6 @@ release:
 INCLUDE_ASM("nonmatchings/umdman_004AA4", sceUmdExecSetStreamingCmd);
 #endif
 
-
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/umdman_004AA4", sceUmdExecSetStreamingCmd);
 #endif
@@ -3701,11 +3676,9 @@ out:
 }
 #endif
 
-
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/umdman_004AA4", sceUmdExecAdjustDataCmd);
 #endif
-
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_000090CC(SceUmdDrive *drive) {
@@ -3762,7 +3735,6 @@ s32 sceUmdMan_driver_815AA6D3(SceUmdDrive *drive, s32 ret) {
 }
 #endif
 
-
 #if FW_VERSION == 102
 s32 sceUmdMan_driver_815AA6D3(SceUmdDrive *drive) {
     s32 ret = 0x80010016;
@@ -3775,11 +3747,42 @@ s32 sceUmdMan_driver_815AA6D3(SceUmdDrive *drive) {
 }
 #endif
 
-
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/umdman_004AA4", func_00009154);
 
-INCLUDE_ASM("nonmatchings/umdman_004AA4", func_00009784);
+s32 func_00009784(SceUmdDrive *drive, SceUmdRead10Param *param, void *buf) {
+    volatile SceAtaCmdState state;
+    s32 stat = 1;
+    s32 ret;
+
+    if (drive == NULL || drive->ataDrive == NULL || drive->ataDrive->driveId < 0 || param == NULL || buf == NULL)
+        return 0x80010016;
+    ret = func_000090CC(drive);
+    if (ret != 0)
+        return ret;
+    ret = func_00005358(173, drive);
+    if (ret != 0)
+        goto end;
+    drive->ataDrive->byteLimit = sceAtaGetByteLimitCount(param->sectors);
+    ret = 0x80010016;
+    if (drive->ataDrive != NULL) {
+        drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
+        state.unkC = (u32)buf;
+        drive->ataDrive->cmdState->driveStat = stat;
+        ret = sceAtaExecPacketCmdIE(drive->ataDrive, 1, drive->ataDrive->byteLimit, 0, 0, 173, param);
+        if (ret == 0) {
+            ret = sceAtaAccessDataPortIE(drive->ataDrive, drive->ataDrive->protocol, 2, 4);
+            if (ret == 0) {
+                ret = sceAtaAccessDataPortIE(drive->ataDrive, drive->ataDrive->protocol, 2, param->sectors);
+                if (ret == 0)
+                    ret = sceAtaCheckPacketCmdCompleteIE(drive->ataDrive, param->sectors);
+            }
+        }
+    }
+end:
+    sceUmdMan_driver_815AA6D3(drive, ret);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 102
