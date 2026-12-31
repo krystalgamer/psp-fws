@@ -180,3 +180,4 @@ func_00004F74 = 0x00004F7C; // type:func
 func_00003AC8 = 0x00003B0C; // type:func
 isofs_release_blkdev = 0x0000576C; // type:func
 func_000073FC = 0x000074FC; // type:func
+D_00008AC0 = 0x00008EC0; // size:0x1000

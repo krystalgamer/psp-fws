@@ -180,3 +180,4 @@ sceIsofsReadDirent = 0x0000376C; // type:func
 isofs_mount = 0x00005440; // type:func
 func_00005C50 = 0x00005CD4; // type:func
 func_000073FC = 0x0000756C; // type:func
+D_00008AC0 = 0x00008F40; // size:0x1000

@@ -67,6 +67,10 @@ typedef struct {
     u8 unk0[0x858];
 #endif
     u32 maxLbn;
+#if FW_VERSION >= 152
+    u32 unk85C;
+    u32 discMaxLbn; /* 0x860 */
+#endif
 } IsofsBlkDevData;
 
 /* cache entry (0x30), 16 of them */
@@ -410,7 +414,11 @@ extern s32 D_00009C8C;
 extern IsofsDvdInfo D_00009D10;
 extern s32 func_00004614;
 extern M2C_UNK func_000048CC;
+#if FW_VERSION < 150
 s32 func_000073FC(s32 status, IsofsUnit *unit);
+#else
+s32 func_000073FC(s32 status, IsofsUnit *unit, char *umdId);
+#endif
 extern IsofsCacheEntry *g_isofsCache;
 extern IsofsMgr g_isofsMgr;
 extern IsofsUnit *g_isofsUnits;

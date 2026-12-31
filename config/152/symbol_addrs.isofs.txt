@@ -177,3 +177,4 @@ func_000003C8 = 0x000003EC; // type:func
 func_00004F74 = 0x00004F60; // type:func
 func_00003AC8 = 0x00003AF0; // type:func
 isofs_mount = 0x000053C0; // type:func
+D_00008AC0 = 0x00008F80; // size:0x1000
