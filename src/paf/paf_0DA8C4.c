@@ -1115,7 +1115,9 @@ paf::PhClock::PhClock(paf::PhWidget *parent) : paf::PhWidget(parent, 0) {
     }
 }
 #else
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000DC0FC);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" {

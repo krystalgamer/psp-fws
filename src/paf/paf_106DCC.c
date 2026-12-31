@@ -3052,7 +3052,37 @@ s32 XmItemV_10CCBC::SetStyle(s32 style, s32 val) {
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010CCBC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Vec3_B36D8 {
+    float x, y, z;
+};
+extern "C" void func_000B36D8(struct PafXmAppear *arg0) {
+    Vec3_B36D8 v;
+    if (arg0->unk280 == NULL) {
+        return;
+    }
+    func_000CE5EC((s32) arg0->unk280, 0x25, (s32) &v);
+    v.x = D_001A7CC0.x;
+    v.y = D_001A7CC0.y;
+    v.z = D_001A7CC0.z;
+    func_000CE9D0((s32) arg0->unk280, 0x25, (s32) &v);
+    func_000CE9D0((s32) arg0->unk280, 0x26, (s32) &v);
+    u8 *base = (u8 *) arg0 + 0xD70;
+    float x = v.x, y = v.y, z = v.z;
+    ((float *)(base + 0x110))[0] = x;
+    ((float *)(base + 0x110))[1] = y;
+    ((float *)(base + 0x110))[2] = z;
+    ((float *)(base + 0x130))[0] = x;
+    ((float *)(base + 0x130))[1] = y;
+    ((float *)(base + 0x130))[2] = z;
+    ((float *)(base + 0x330))[0] = x;
+    ((float *)(base + 0x330))[1] = y;
+    ((float *)(base + 0x330))[2] = z;
+    ((float *)(base + 0x350))[0] = x;
+    ((float *)(base + 0x350))[1] = y;
+    ((float *)(base + 0x350))[2] = z;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B36D8);
 #endif
 

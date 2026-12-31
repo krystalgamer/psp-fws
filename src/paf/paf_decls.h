@@ -10732,7 +10732,11 @@ void func_000AE724(struct Unk_func_000AE724_0 *arg0);
 s32 *func_000AEA7C(void);
 M2C_UNK func_000B0DCC(void *);
 void func_000B2500(struct Unk_func_000B2500_0 *arg0);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_000B36D8(struct PafXmAppear *);
+#else
 s32 func_000B36D8(s32);
+#endif
 M2C_UNK func_000B3E20(void *);
 s32 func_000B5D0C(s32, s32);
 #if FW_VERSION <= 152

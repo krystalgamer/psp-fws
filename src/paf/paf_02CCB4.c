@@ -418,10 +418,23 @@ INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_0017052C);
 INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_00170570);
 
 INCLUDE_RODATA("nonmatchings/paf_02CCB4", D_001705A0);
+#endif
 
+#if FW_VERSION < 200
 int PSJSBuiltins::Str_Fn4(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
     if (!self.IsClass((const unsigned short *) &D_001705A0)) {
+#if FW_VERSION == 150
+        extern const char D_00114228[];
+        out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, D_00114228);
+#elif FW_VERSION == 151
+        extern const char D_001123A8[];
+        out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, D_001123A8);
+#elif FW_VERSION == 152
+        extern const char D_00114BA8[];
+        out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, D_00114BA8);
+#else
         out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "String.prototype.toString()");
+#endif
         return 0;
     }
     PSJSObject *o = self.GetObject();
@@ -432,7 +445,18 @@ int PSJSBuiltins::Str_Fn4(const PSJSContext &ctx, const PSJSValue &self, int, in
 
 int PSJSBuiltins::Str_Fn5(const PSJSContext &ctx, const PSJSValue &self, int, int, int, PSJSValue &out) {
     if (!self.IsClass((const unsigned short *) &D_001705A0)) {
+#if FW_VERSION == 150
+        extern const char D_00114244[];
+        out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, D_00114244);
+#elif FW_VERSION == 151
+        extern const char D_001123C4[];
+        out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, D_001123C4);
+#elif FW_VERSION == 152
+        extern const char D_00114BC4[];
+        out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, D_00114BC4);
+#else
         out = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE) 5, "String.prototype.valueOf()");
+#endif
         return 0;
     }
     PSJSObject *o = self.GetObject();
@@ -440,21 +464,13 @@ int PSJSBuiltins::Str_Fn5(const PSJSContext &ctx, const PSJSValue &self, int, in
     out = ((PSJSValue (*)(PSJSObject *, int)) func_0002FC94)(p, 0);
     return 1;
 }
-#endif
 
-#if FW_VERSION < 200
 extern "C" PSJSValue func_00034D44(const PSJSValue *, const PSJSContext &);
 struct ValImpl_30128 {
     s32 ref;
     s32 type;
     s32 ival;
 };
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_02CCB4", func_0002FF30);
-
-INCLUDE_ASM("nonmatchings/paf_02CCB4", func_0003002C);
 #endif
 
 #if FW_VERSION < 200

@@ -1838,7 +1838,24 @@ INCLUDE_ASM("nonmatchings/paf_117408", func_000BE2C0);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_000BE334(u8 flag, u8 *out, u32 val) {
+    u8 *b = (u8 *) &val;
+    if (func_000BE2C0(flag)) {
+        out[3] = b[3];
+        out[2] = b[2];
+        out[1] = b[1];
+        out[0] = b[0];
+    } else {
+        out[3] = val >> 24;
+        out[2] = val >> 16;
+        out[1] = val >> 8;
+        out[0] = b[0];
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BE334);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 void func_000BE3A8(u8 flag, u8 *out, u16 val) {
