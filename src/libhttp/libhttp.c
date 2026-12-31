@@ -2313,19 +2313,288 @@ static const SceUChar8 authorizationHeader[] = "Authorization";
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
+extern const SceUChar8 D_0000D730[]; /* "Authorization" */
 INCLUDE_RODATA("nonmatchings/libhttp", D_0000D730);
-
-INCLUDE_RODATA("nonmatchings/libhttp", D_0000DFC0);
-
-INCLUDE_RODATA("nonmatchings/libhttp", D_0000DFC8);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/libhttp", func_000032D4);
+s32 func_000032D4(SceHttpReq *req) {
+    SceHttpAuth100 auth;
+    char userBuf[256];
+    char passBuf[256];
+    void *entityBody;
+    SceSize entitySize;
+    int save;
+    SceSize outLen = 0;
+    char *realm = NULL;
+    char *authVal = NULL;
+    unsigned char *hostname = NULL;
+    SceHttpConn *conn;
+    char *user;
+    char *pass;
+    int ret;
+
+    if (req->status == 2 || req->tmpl.auth == 0 || req->unk5C == 1 || req->res.response_code != 401 ||
+        req->auth_count > req->tmpl.unk2C)
+        return 0;
+    if (req->redirect_con != NULL)
+        conn = req->redirect_con;
+    else
+        conn = req->connection;
+    ret = func_0000786C(&auth, req->res_header_buf, req->res_header_size);
+    if (ret == 0x80431022)
+        goto end;
+    if (ret < 0)
+        return 0;
+    if ((req->tmpl.username == NULL || req->tmpl.username[0] == '\0') &&
+        (req->tmpl.password == NULL || req->tmpl.password[0] == '\0') && req->tmpl.password_cb == NULL)
+        return 0;
+    if (req->tmpl.username != NULL && req->tmpl.username[0] != '\0' && req->tmpl.password != NULL &&
+        req->tmpl.password[0] != '\0') {
+        user = req->tmpl.username;
+        pass = req->tmpl.password;
+    } else {
+        realm = _sceHttpMallocInternal(auth.realmLen + 1);
+        if (realm == NULL) {
+            ret = 0x80431022;
+            goto err;
+        }
+        memcpy(realm, auth.realm, auth.realmLen);
+        realm[auth.realmLen] = '\0';
+        ret = req->tmpl.password_cb(req->id, auth.type, realm, userBuf, passBuf, 0,
+                                     &entityBody, &entitySize, &save);
+        if (ret < 0) {
+            ret = 0;
+            goto err;
+        }
+        user = userBuf;
+        pass = passBuf;
+    }
+    if (auth.type == 0) {
+        ret = func_00007D88(NULL, &outLen, 0, user, pass, auth.proxy);
+        if (ret < 0) {
+            ret = 0;
+            goto err;
+        }
+        authVal = _sceHttpMallocInternal(outLen);
+        if (authVal == NULL) {
+            ret = 0x80431022;
+            goto err;
+        }
+        ret = func_00007D88(authVal, NULL, outLen, user, pass, auth.proxy);
+        if (ret < 0) {
+            ret = 0;
+            goto err;
+        }
+    } else if (auth.type == 1) {
+        ret = func_00007F54(NULL, &outLen, 0, user, pass, req->path, req->unk14, NULL, 0, &auth);
+        if (ret < 0) {
+            ret = 0;
+            goto err;
+        }
+        authVal = _sceHttpMallocInternal(outLen);
+        if (authVal == NULL) {
+            ret = 0x80431022;
+            goto err;
+        }
+        ret = func_00007F54(authVal, NULL, outLen, user, pass, req->path, req->unk14, NULL, 0, &auth);
+        if (ret < 0) {
+            ret = 0;
+            goto err;
+        }
+    }
+    if (auth.proxy == 1) {
+        ret = sceHttpAddExtraHeader(req->id, (const SceUChar8 *)"Proxy-Authorization", (const SceUChar8 *)authVal, 0);
+    } else {
+        ret = sceHttpAddExtraHeader(req->id, D_0000D730, (const SceUChar8 *)authVal, 0);
+    }
+    if (ret == 0x80431022)
+        goto err;
+    if (ret < 0) {
+        ret = 0;
+        goto err;
+    }
+    ret = func_00003AA8(req);
+    if (ret < 0)
+        goto err;
+    req->auth_count++;
+    req->status = 0;
+    req->total_body_recv = 0;
+    if (req->pipeline_next != 0) {
+        hostname = _sceHttpMallocInternal(strlen(conn->hostname) + 1);
+        if (hostname == NULL) {
+            ret = 0x80431022;
+            goto err;
+        }
+        strcpy((char *)hostname, conn->hostname);
+        if (conn->protocol == 1)
+            ret = CreateConnection(0, hostname, (unsigned char *)"https", NULL, NULL, conn->port, conn->tmpl.keep_alive, 0x65, req);
+        else
+            ret = CreateConnection(0, hostname, (unsigned char *)"http", NULL, NULL, conn->port, conn->tmpl.keep_alive, 0x65, req);
+        if (ret < 0)
+            goto err;
+    }
+    ret = func_00006F94(req);
+    if (ret < 0)
+        goto err;
+    ret = func_000031DC(req);
+    if (ret < 0)
+        goto err;
+    if (authVal != NULL)
+        _sceHttpFreeInternal(authVal);
+    if (realm != NULL)
+        _sceHttpFreeInternal(realm);
+end:
+    return ret;
+err:
+    if (authVal != NULL)
+        _sceHttpFreeInternal(authVal);
+    if (realm != NULL)
+        _sceHttpFreeInternal(realm);
+    if (hostname != NULL)
+        _sceHttpFreeInternal(hostname);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/libhttp", func_000032B0);
+s32 func_000032B0(SceHttpReq *req) {
+    SceHttpAuth100 auth;
+    char userBuf[256];
+    char passBuf[256];
+    void *entityBody;
+    SceSize entitySize;
+    int save;
+    SceSize outLen = 0;
+    char *realm = NULL;
+    char *authVal = NULL;
+    unsigned char *hostname = NULL;
+    SceHttpConn *conn;
+    char *user;
+    char *pass;
+    int ret;
+
+    if (req->status == 2 || req->tmpl.auth == 0 || req->res.response_code != 401 ||
+        req->auth_count > req->tmpl.unk2C)
+        return 0;
+    if (req->redirect_con != NULL)
+        conn = req->redirect_con;
+    else
+        conn = req->connection;
+    ret = func_0000786C(&auth, req->res_header_buf, req->res_header_size);
+    if (ret == 0x80431022)
+        goto end;
+    if (ret < 0)
+        return 0;
+    if ((req->tmpl.username == NULL || req->tmpl.username[0] == '\0') &&
+        (req->tmpl.password == NULL || req->tmpl.password[0] == '\0') && req->tmpl.password_cb == NULL)
+        return 0;
+    if (req->tmpl.username != NULL && req->tmpl.username[0] != '\0' && req->tmpl.password != NULL &&
+        req->tmpl.password[0] != '\0') {
+        user = req->tmpl.username;
+        pass = req->tmpl.password;
+    } else {
+        realm = _sceHttpMallocInternal(auth.realmLen + 1);
+        if (realm == NULL) {
+            ret = 0x80431022;
+            goto err;
+        }
+        memcpy(realm, auth.realm, auth.realmLen);
+        realm[auth.realmLen] = '\0';
+        ret = req->tmpl.password_cb(req->id, auth.type, realm, userBuf, passBuf, 0,
+                                     &entityBody, &entitySize, &save);
+        if (ret < 0) {
+            ret = 0;
+            goto err;
+        }
+        user = userBuf;
+        pass = passBuf;
+    }
+    if (auth.type == 0) {
+        ret = func_00007D88(NULL, &outLen, 0, user, pass, auth.proxy);
+        if (ret < 0) {
+            ret = 0;
+            goto err;
+        }
+        authVal = _sceHttpMallocInternal(outLen);
+        if (authVal == NULL) {
+            ret = 0x80431022;
+            goto err;
+        }
+        ret = func_00007D88(authVal, NULL, outLen, user, pass, auth.proxy);
+        if (ret < 0) {
+            ret = 0;
+            goto err;
+        }
+    } else if (auth.type == 1) {
+        ret = func_00007F54(NULL, &outLen, 0, user, pass, req->path, req->unk14, NULL, 0, &auth);
+        if (ret < 0) {
+            ret = 0;
+            goto err;
+        }
+        authVal = _sceHttpMallocInternal(outLen);
+        if (authVal == NULL) {
+            ret = 0x80431022;
+            goto err;
+        }
+        ret = func_00007F54(authVal, NULL, outLen, user, pass, req->path, req->unk14, NULL, 0, &auth);
+        if (ret < 0) {
+            ret = 0;
+            goto err;
+        }
+    }
+    if (auth.proxy == 1) {
+        ret = sceHttpAddExtraHeader(req->id, (const SceUChar8 *)"Proxy-Authorization", (const SceUChar8 *)authVal, 0);
+    } else {
+        ret = sceHttpAddExtraHeader(req->id, D_0000D730, (const SceUChar8 *)authVal, 0);
+    }
+    if (ret == 0x80431022)
+        goto err;
+    if (ret < 0) {
+        ret = 0;
+        goto err;
+    }
+    ret = func_00003AA8(req);
+    if (ret < 0)
+        goto err;
+    req->auth_count++;
+    req->status = 0;
+    req->total_body_recv = 0;
+    if (req->pipeline_next != 0) {
+        hostname = _sceHttpMallocInternal(strlen(conn->hostname) + 1);
+        if (hostname == NULL) {
+            ret = 0x80431022;
+            goto err;
+        }
+        strcpy((char *)hostname, conn->hostname);
+        if (conn->protocol == 1)
+            ret = CreateConnection(0, hostname, (unsigned char *)"https", NULL, NULL, conn->port, conn->tmpl.keep_alive, 0x65, req);
+        else
+            ret = CreateConnection(0, hostname, (unsigned char *)"http", NULL, NULL, conn->port, conn->tmpl.keep_alive, 0x65, req);
+        if (ret < 0)
+            goto err;
+    }
+    ret = func_00006F94(req);
+    if (ret < 0)
+        goto err;
+    ret = func_000031DC(req);
+    if (ret < 0)
+        goto err;
+    if (authVal != NULL)
+        _sceHttpFreeInternal(authVal);
+    if (realm != NULL)
+        _sceHttpFreeInternal(realm);
+end:
+    return ret;
+err:
+    if (authVal != NULL)
+        _sceHttpFreeInternal(authVal);
+    if (realm != NULL)
+        _sceHttpFreeInternal(realm);
+    if (hostname != NULL)
+        _sceHttpFreeInternal(hostname);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2868,7 +3137,67 @@ cleanup:
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/libhttp", func_00003FB0);
+void func_00003FB0(SceHttpReq *req) {
+    SceUriElement100 elem;
+    char schemeHttp[] = "http";
+    char schemeHttps[] = "https";
+    char datebuf[0x30];
+    SceSize required;
+    _SceHttpReqHeaderList *hdr;
+    SceHttpConn *conn;
+    char *url;
+    SceHttpMd5Entry *md5;
+
+    memset(&elem, 0, sizeof(elem));
+    required = 0;
+    conn = req->connection;
+    if (conn->protocol == 1)
+        elem.scheme = schemeHttps;
+    else
+        elem.scheme = schemeHttp;
+    elem.username = req->tmpl.username;
+    elem.password = req->tmpl.password;
+    elem.hostname = conn->hostname;
+    elem.port = conn->port;
+    elem.path = req->path;
+    elem.query = req->query;
+    elem.fragment = req->fragment;
+    if (sceUriBuild(NULL, &required, 0, &elem, 0xFFFF) < 0)
+        return;
+    url = _sceHttpMallocInternal(required);
+    if (url == NULL)
+        return;
+    if (sceUriBuild(url, NULL, required, &elem, 0xFFFF) < 0)
+        goto cleanup;
+    func_00003D28(url, &req->cache_md5);
+    md5 = req->cache_md5;
+    if (md5 != NULL && md5->cache != NULL) {
+        s32 state = sceKernelSuspendDispatchThread();
+        SceHttpCacheEntry *ce = md5->cache;
+        int err = 0;
+        if (ce->status == 1)
+            err = -1;
+        else
+            ce->reference_counter++;
+        sceKernelResumeDispatchThread(state);
+        if (err > 0)
+            goto cleanup;
+        if (sceRtcFormatRFC2822(datebuf, &req->cache_md5->cache->tick, 0) > 0)
+            goto cleanup;
+        if (CreateHttpExtraHeader(&hdr, (const SceUChar8 *)"If-Modified-Since", (const SceUChar8 *)datebuf) < 0)
+            goto cleanup;
+        if (req->tmpl.header_list == NULL) {
+            req->tmpl.header_list = hdr;
+        } else {
+            hdr->next = req->tmpl.header_list;
+            req->tmpl.header_list = hdr;
+        }
+    }
+cleanup:
+    if (url != NULL)
+        _sceHttpFreeInternal(url);
+}
+
 #endif
 
 #if FW_VERSION == 100
@@ -2913,7 +3242,45 @@ char *func_000041A8(SceHttpReq *req) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/libhttp", func_000041A8);
+char *func_000041A8(SceHttpReq *req) {
+    SceUriElement100 elem;
+    char schemeHttp[] = "http";
+    char schemeHttps[] = "https";
+    SceSize required;
+    SceHttpConn *conn;
+    char *url;
+
+    memset(&elem, 0, sizeof(elem));
+    if (req->redirect_con != NULL) {
+        conn = req->redirect_con;
+    } else {
+        conn = req->connection;
+    }
+    if (conn->protocol == 0) {
+        elem.scheme = schemeHttp;
+    } else {
+        elem.scheme = schemeHttps;
+    }
+    elem.hostname = conn->hostname;
+    elem.port = conn->port;
+    elem.path = req->path;
+    elem.query = req->query;
+    elem.fragment = req->fragment;
+    if (sceUriBuild(NULL, &required, 0, &elem, 0xFFFF) < 0) {
+        return NULL;
+    }
+    url = _sceHttpMallocInternal(required);
+    if (url == NULL) {
+        goto fail;
+    }
+    if (sceUriBuild(url, NULL, required, &elem, 0xFFFF) < 0) {
+        _sceHttpFreeInternal(url);
+    fail:
+        return NULL;
+    }
+    return url;
+}
+
 #endif
 
 #if FW_VERSION < 150
@@ -4936,10 +5303,6 @@ SceSize func_00007C90(const u8 *str, SceSize len, const char **out_val, SceSize 
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/libhttp", func_00007D88);
-#endif
-
 #if FW_VERSION >= 102
 INCLUDE_RODATA("nonmatchings/libhttp", D_000173B0);
 
@@ -5006,12 +5369,114 @@ INCLUDE_ASM("nonmatchings/libhttp", func_000026A8);
 INCLUDE_ASM("nonmatchings/libhttp", func_000025C8);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/libhttp", func_00007D88);
+#if FW_VERSION >= 102 && FW_VERSION < 151
+int func_00007D88(char *out, SceSize *out_len, SceSize cap, const char *user, const char *pass) {
+    int write_out = 1;
+    int ret = 0;
+    SceSize len;
+    SceSize plen;
+    SceSize need;
+    char *buf;
+    int enc;
+
+    if (user == NULL || pass == NULL) {
+        ret = 0x804311FE;
+        goto end;
+    }
+    if (out == NULL) {
+        write_out = 0;
+    } else {
+        out[0] = '\0';
+    }
+    len = func_0000BE38(user);
+    plen = func_0000BE38(pass);
+    len = len + 1;
+    len = len + plen;
+    len = len + 1;
+    need = ((len + 1) / 3) * 4 + 7;
+    if (!write_out) {
+        if (out_len != NULL)
+            *out_len = need;
+        return 0;
+    }
+    if (cap < need) {
+        ret = 0x80431022;
+        goto end;
+    }
+    buf = _sceHttpMallocInternal(len);
+    if (buf == NULL) {
+        ret = 0x80431022;
+        goto free_buf;
+    }
+    memset(buf, 0, len);
+    func_0000C0DC(buf, user);
+    func_0000BBF8(buf, D_000173D0);
+    func_0000BBF8(buf, pass);
+    func_0000C0DC(out, "Basic ");
+    enc = sceBase64Encoder(out + 6, buf, func_0000BE38(buf)) + 6;
+    out[enc] = '\0';
+free_buf:
+    if (buf != NULL)
+        _sceHttpFreeInternal(buf);
+end:
+    return ret;
+}
+
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 151
-INCLUDE_RODATA("nonmatchings/libhttp", D_0000D9A0);
+#if FW_VERSION >= 151 && FW_VERSION < 201
+int func_00007D88(char *out, SceSize *out_len, SceSize cap, const char *user, const char *pass) {
+    int write_out = 1;
+    int ret = 0;
+    SceSize len;
+    SceSize plen;
+    SceSize need;
+    char *buf;
+    int enc;
+
+    if (user == NULL || pass == NULL) {
+        ret = 0x804311FE;
+        goto end;
+    }
+    if (out == NULL) {
+        write_out = 0;
+    } else {
+        out[0] = '\0';
+    }
+    len = func_0000BE38(user);
+    plen = func_0000BE38(pass);
+    len = len + 1;
+    len = len + plen;
+    len = len + 1;
+    need = ((len + 1) / 3) * 4 + 7;
+    if (!write_out) {
+        if (out_len != NULL)
+            *out_len = need;
+        return 0;
+    }
+    if (cap < need) {
+        ret = 0x80431022;
+        goto end;
+    }
+    buf = _sceHttpMallocInternal(len);
+    if (buf == NULL) {
+        ret = 0x80431022;
+        goto free_buf;
+    }
+    memset(buf, 0, len);
+    func_0000C0DC(buf, user);
+    func_0000BBF8(buf, D_000173D0);
+    func_0000BBF8(buf, pass);
+    func_0000C0DC(out, "Basic ");
+    enc = sceBase64Encoder(out + 6, buf, func_0000BE38(buf)) + 6;
+    out[enc] = '\0';
+free_buf:
+    if (buf != NULL)
+        _sceHttpFreeInternal(buf);
+end:
+    return ret;
+}
+
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
