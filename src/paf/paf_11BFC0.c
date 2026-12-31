@@ -1187,7 +1187,26 @@ s32 func_0011DEA8(struct Unk_func_0011DEA8_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 270
+#if FW_VERSION >= 151 && FW_VERSION < 200
+struct Surf_C7008 {
+    u8 pad00[0x28];
+    s32 f28;
+};
+extern "C" void func_000C7008(s32 thresh, LinkNode_BA20 *p) {
+    if (p == 0) {
+        p = D_0013BA20.b;
+    }
+    while (p != &D_0013BA20) {
+        if (p != &D_0013BA28) {
+            Surf_C7008 *s = p ? (Surf_C7008 *) ((u8 *) p - 0x10) : 0;
+            if (s->f28 >= thresh) {
+                func_000C46C8(p ? (Surf_C7008 *) ((u8 *) p - 0x10) : 0);
+            }
+        }
+        p = p->b;
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C7008);
 #endif
 

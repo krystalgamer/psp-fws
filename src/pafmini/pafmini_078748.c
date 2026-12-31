@@ -8573,9 +8573,25 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000886A4);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000886CC);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct RegParam_A4078_w {
+    u32 regtype;
+    char name[0x100];
+    u32 namelen;
+    u32 unk2;
+    u32 unk3;
+};
+extern "C" {
+extern const char D_00107E10[];
+extern const char D_00107E64[];
+extern const char D_00107E70[];
+extern const char D_00107E7C[];
+extern const char D_00107E94[];
+extern const char D_00107EA0[];
+extern const char D_00107F84[];
+}
 extern "C" s32 func_000A4078(void) {
-    RegParam_A4078 reg;
+    RegParam_A4078_w reg;
     char cat[0x101];
     char key[0x101];
     s32 hReg;
@@ -8591,7 +8607,7 @@ extern "C" s32 func_000A4078(void) {
     reg.namelen = 0;
     reg.unk2 = 0;
     reg.unk3 = 0;
-    if (((s32 (*)(RegParam_A4078 *, s32, s32 *)) sceRegOpenRegistry)(&reg, 2, &hReg) != 0) {
+    if (((s32 (*)(RegParam_A4078_w *, s32, s32 *)) sceRegOpenRegistry)(&reg, 2, &hReg) != 0) {
         return 0;
     }
     sce_paf_private_memset(cat, 0, sizeof(cat));
@@ -8623,7 +8639,7 @@ extern "C" s32 func_000A4078(void) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A4078);
 #endif
 
@@ -10524,7 +10540,7 @@ void Surf_A8A98_150::SetStride(s32 stride) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A8A98);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 Surface_Dtor::~Surface_Dtor() {
     SemaLock_SurfDtor lk(&D_0010FC40);
     ((void (*)(void *)) func_000A9C14)(this);
@@ -10539,7 +10555,7 @@ Surface_Dtor::~Surface_Dtor() {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A8BE0);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AB394);
@@ -10980,7 +10996,26 @@ s32 func_0008F824(struct Unk_func_0008F824_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 200
+struct Surf_AC3C8 {
+    u8 pad00[0x28];
+    s32 f28;
+};
+extern "C" void func_000AC3C8(s32 thresh, LinkNode_FC30 *p) {
+    if (p == 0) {
+        p = D_0010FC30.b;
+    }
+    while (p != &D_0010FC30) {
+        if (p != &D_0010FC38) {
+            Surf_AC3C8 *s = p ? (Surf_AC3C8 *) ((u8 *) p - 0x10) : 0;
+            if (s->f28 >= thresh) {
+                ((void (*)(void *)) func_000A9C14)(p ? (Surf_AC3C8 *) ((u8 *) p - 0x10) : 0);
+            }
+        }
+        p = p->b;
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000AC3C8);
 #endif
 
@@ -11146,7 +11181,7 @@ int paf::SurfaceCLUT::Copy(void *src) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", _ZN3paf11SurfaceCLUT4CopyEPv);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" void func_00090078(void *pool) {
     SemaLk_90078 lk(&D_0010FC54);
     for (Node_90078 *n = D_0010FC4C.next; n != &D_0010FC4C; n = n->next) {
@@ -11159,7 +11194,7 @@ extern "C" void func_00090078(void *pool) {
 }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00090078);
 #endif
 
