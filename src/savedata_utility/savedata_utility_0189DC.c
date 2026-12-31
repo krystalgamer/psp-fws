@@ -182,12 +182,12 @@ INCLUDE_ASM("nonmatchings/savedata_utility_0189DC", func_000142B8);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_0189DC", func_00014540);
 
-extern "C" s32 func_000146E0(void *p) {
+extern "C" s32 func_000146E0(SuRdr *p) {
     char path[0xE0];
     if (p == 0) {
         return 0x80084002;
     }
-    sce_paf_private_sprintf(path, D_00025464, D_00025458, (const char *) ((u8 *) p + 0xEC));
+    sce_paf_private_sprintf(path, D_00025464, D_00025458, p->name2);
     return (func_000189DC(path) == 1);
 }
 #endif
@@ -245,9 +245,9 @@ extern "C" s32 func_00014738(SuRdr *p) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-s32 func_00012C64(SuPair120 *p) {
+s32 func_00012C64(SuRdr *p) {
     s32 ret = 1;
-    if (p->unk11C != p->unk120 || p->unk124 != p->unk128) {
+    if (p->unk11C != p->unk120 || p->size != p->pos) {
         ret = 0;
     }
     return ret;
@@ -269,14 +269,14 @@ s32 func_00012C98(SuStateObj *arg0, s32 * arg1, s32 * arg2) {
     return var_v0;
 }
 
-s32 func_00012CD0(void *o, char *buf, s32 size) {
+s32 func_00012CD0(SuRdr *o, char *buf, s32 size) {
     char *s;
     s32 n;
     if (__builtin_expect(o == 0, 0)) {
         return 0x8008400D;
     }
     if (__builtin_expect(size >= 0x20, 1)) {
-        s = (char *) o + 0xEC;
+        s = o->name2;
         n = sce_paf_private_strlen(s);
         sce_paf_private_memcpy(buf, s, n);
         buf[n] = 0;

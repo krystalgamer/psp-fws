@@ -95,33 +95,33 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00008BD4);
 #if FW_VERSION == 152
 extern "C" s32 func_00014940(s32 fd, void *key, s32 a, s32 b, s32 c, s32 d);
 
-extern "C" s32 func_00008D7C(SuIoJob *o, s32 fd, s32 c, s32 d, s32 e) {
+extern "C" s32 func_00008D7C(SdSaveParam *o, s32 fd, s32 c, s32 d, s32 e) {
     s32 r;
     s32 ret;
-    ret = func_00014940(fd, (u8 *)o + 0x64, o->unk74, o->unk78, d, e);
+    ret = func_00014940(fd, (u8 *) o->fileName, (s32) o->dataBuf, o->dataBufSize, d, e);
     if (ret < 0) return ret;
-    o->unk7C = ret;
+    o->dataSize = ret;
     o->unk34 = func_0001492C((void *) fd);
-    func_000186CC(fd, (u8 *)o + 0x80);
-    r = func_0001B948(c, (SuStateObj *)((u8 *)o + 0x584), 0);
+    func_000186CC(fd, (u8 *) o->title);
+    r = func_0001B948(c, (SuStateObj *) &o->icon0, 0);
     if (r <= 0) {
         if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
             if (r < 0) return r;
         }
     }
-    r = func_0001B948(c, (SuStateObj *)((u8 *)o + 0x594), 1);
+    r = func_0001B948(c, (SuStateObj *) &o->icon1, 1);
     if (r <= 0) {
         if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
             if (r < 0) return r;
         }
     }
-    r = func_0001B948(c, (SuStateObj *)((u8 *)o + 0x5A4), 2);
+    r = func_0001B948(c, (SuStateObj *) &o->pic1, 2);
     if (r <= 0) {
         if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
             if (r < 0) return r;
         }
     }
-    r = func_0001B948(c, (SuStateObj *)((u8 *)o + 0x5B4), 3);
+    r = func_0001B948(c, (SuStateObj *) &o->snd0, 3);
     if (r <= 0) {
         if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
             if (r < 0) return r;
@@ -134,33 +134,33 @@ extern "C" s32 func_00008D7C(SuIoJob *o, s32 fd, s32 c, s32 d, s32 e) {
 #if FW_VERSION == 150
 extern "C" s32 func_00014940(s32 fd, void *key, s32 a, s32 b, s32 c, s32 d);
 
-extern "C" s32 func_00005E90(SuIoJob *o, s32 fd, s32 c, s32 d, s32 e) {
+extern "C" s32 func_00005E90(SdSaveParam *o, s32 fd, s32 c, s32 d, s32 e) {
     s32 r;
     s32 ret;
-    ret = func_00014940(fd, (u8 *)o + 0x64, o->unk74, o->unk78, d, e);
+    ret = func_00014940(fd, (u8 *) o->fileName, (s32) o->dataBuf, o->dataBufSize, d, e);
     if (ret < 0) return ret;
-    o->unk7C = ret;
+    o->dataSize = ret;
     o->unk34 = func_0001492C((void *) fd);
-    func_000186CC(fd, (u8 *)o + 0x80);
-    r = func_0001B948(c, (SuStateObj *)((u8 *)o + 0x584), 0);
+    func_000186CC(fd, (u8 *) o->title);
+    r = func_0001B948(c, (SuStateObj *) &o->icon0, 0);
     if (r <= 0) {
         if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
             if (r < 0) return r;
         }
     }
-    r = func_0001B948(c, (SuStateObj *)((u8 *)o + 0x594), 1);
+    r = func_0001B948(c, (SuStateObj *) &o->icon1, 1);
     if (r <= 0) {
         if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
             if (r < 0) return r;
         }
     }
-    r = func_0001B948(c, (SuStateObj *)((u8 *)o + 0x5A4), 2);
+    r = func_0001B948(c, (SuStateObj *) &o->pic1, 2);
     if (r <= 0) {
         if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
             if (r < 0) return r;
         }
     }
-    r = func_0001B948(c, (SuStateObj *)((u8 *)o + 0x5B4), 3);
+    r = func_0001B948(c, (SuStateObj *) &o->snd0, 3);
     if (r <= 0) {
         if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
             if (r < 0) return r;
@@ -171,48 +171,48 @@ extern "C" s32 func_00005E90(SuIoJob *o, s32 fd, s32 c, s32 d, s32 e) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-s32 func_0000618C(s32 a, u8 *obj, u32 d, u32 *mask) {
+s32 func_0000618C(s32 a, SdSaveParam *obj, u32 d, u32 *mask) {
     s32 n;
     s32 total = 0;
     n = 0;
     *mask = 0;
-    if (func_0000641C(a, obj + 0x584, 0, d, &n) == 0) {
+    if (func_0000641C(a, &obj->icon0, 0, d, &n) == 0) {
         *mask |= 1;
         total = n;
     }
-    if (func_0000641C(a, obj + 0x594, 1, d, &n) == 0) {
+    if (func_0000641C(a, &obj->icon1, 1, d, &n) == 0) {
         *mask |= 2;
         total += n;
     }
-    if (func_0000641C(a, obj + 0x5A4, 2, d, &n) == 0) {
+    if (func_0000641C(a, &obj->pic1, 2, d, &n) == 0) {
         *mask |= 4;
         total += n;
     }
-    if (func_0000641C(a, obj + 0x5B4, 3, d, &n) == 0) {
+    if (func_0000641C(a, &obj->snd0, 3, d, &n) == 0) {
         *mask |= 8;
         total += n;
     }
     return total;
 }
 
-s32 func_000062B0(s32 a, u8 *obj, u32 d, u32 *mask) {
+s32 func_000062B0(s32 a, SdSaveParam *obj, u32 d, u32 *mask) {
     s32 n;
     s32 total = 0;
     n = 0;
     *mask = 0;
-    if (func_000064D0(a, (SuStateObj *)(obj + 0x584), 0, d, &n) == 0) {
+    if (func_000064D0(a, (SuStateObj *) &obj->icon0, 0, d, &n) == 0) {
         *mask |= 1;
         total = n;
     }
-    if (func_000064D0(a, (SuStateObj *)(obj + 0x594), 1, d, &n) == 0) {
+    if (func_000064D0(a, (SuStateObj *) &obj->icon1, 1, d, &n) == 0) {
         *mask |= 2;
         total += n;
     }
-    if (func_000064D0(a, (SuStateObj *)(obj + 0x5A4), 2, d, &n) == 0) {
+    if (func_000064D0(a, (SuStateObj *) &obj->pic1, 2, d, &n) == 0) {
         *mask |= 4;
         total += n;
     }
-    if (func_000064D0(a, (SuStateObj *)(obj + 0x5B4), 3, d, &n) == 0) {
+    if (func_000064D0(a, (SuStateObj *) &obj->snd0, 3, d, &n) == 0) {
         *mask |= 8;
         total += n;
     }

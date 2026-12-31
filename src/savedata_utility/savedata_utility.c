@@ -683,15 +683,15 @@ void func_00000B14(SuPageCtx *arg0) {
 s32 func_000008EC(SdSaveParam *o, u8 *out) {
     if (o == 0) return -1;
     if (o->mode < 6) {
-        s32 err = func_00013D7C((const u8 *) ((u8 *)o + 0x64));
+        s32 err = func_00013D7C((const u8 *) o->fileName);
         if (err < 0) return err;
     }
     if (o->mode == 2 || o->mode == 0) {
         SuMem_00000464 s;
-        s32 r = ((SuEntryTable *)((u8 *)o + 0x3C))->ReadEntryName((s32) ((u8 *)o + 0x4C), (VStr *) &s);
+        s32 r = ((SuEntryTable *) o->titleId)->ReadEntryName((s32) o->saveName, (VStr *) &s);
         if (r < 0) return r;
         if (func_0000998C((s32) s.buf) == 0) return 0x80102101;
-        r = func_00013970(s.buf, (const char *) ((u8 *)o + 0x64));
+        r = func_00013970(s.buf, o->fileName);
         if (r <= 0) {
             if (r == -1) return 0x80103008;
             return 0x80102005;

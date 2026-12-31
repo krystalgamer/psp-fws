@@ -748,11 +748,7 @@ void func_000109A8(s32, s32) {
     u16 align = attr->align;
     void *s = ::operator new(0x78);
     ImageMode mode = attr->mode;
-#if FW_VERSION >= 103
-    ::new (s) paf::Surface(*(paf::SurfacePool **)((u8 *)D_000308B8 + 0x1B8), sz.w, sz.h, mode, (ImageOrder) 2, false, 1);
-#else
-    ::new (s) paf::Surface(*(paf::SurfacePool **)((u8 *)D_000308B8 + 0x1B4), sz.w, sz.h, mode, (ImageOrder) 2, false, 1);
-#endif
+    ::new (s) paf::Surface(D_000308B8->unk1B4, sz.w, sz.h, mode, (ImageOrder) 2, false, 1);
     surf = (paf::Surface *) s;
     paf::Surface *sp = surf.ptr;
     ImageOrder order = attr->order;
@@ -840,11 +836,7 @@ void func_00010EDC(s32, VshJob *job, s32, s32 err) {
         u16 align = attr->align;
         void *s = ::operator new(0x78);
         ImageMode mode = attr->mode;
-#if FW_VERSION >= 103
-        ::new (s) paf::Surface(*(paf::SurfacePool **)((u8 *)D_000308B8 + 0x1B8), sz.w, sz.h, mode, (ImageOrder) 1, false, 1);
-#else
-        ::new (s) paf::Surface(*(paf::SurfacePool **)((u8 *)D_000308B8 + 0x1B4), sz.w, sz.h, mode, (ImageOrder) 1, false, 1);
-#endif
+        ::new (s) paf::Surface(D_000308B8->unk1B4, sz.w, sz.h, mode, (ImageOrder) 1, false, 1);
         surf = (paf::Surface *) s;
         paf::Surface *sp = surf.ptr;
         ImageOrder order = attr->order;
