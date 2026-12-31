@@ -653,17 +653,16 @@ INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_0001B948);
 #endif
 
 #if FW_VERSION == 100
-extern const char D_00020120[0x14] = "libsavedata_rw.c";
 
 s32 func_0001B948(s32 dir, SuStateObj *obj, s32 idx) {
     char path[0x100];
     s32 ret;
 
     if (dir == 0) {
-        sce_paf_private___assert(D_00020120, 0x313, D_00025580, D_000255A8);
+        sce_paf_private___assert("libsavedata_rw.c", 0x313, D_00025580, D_000255A8);
     }
     if (obj == 0) {
-        sce_paf_private___assert(D_00020120, 0x314, D_00025580, D_00025598);
+        sce_paf_private___assert("libsavedata_rw.c", 0x314, D_00025580, D_00025598);
         return 0x80084002;
     }
     if (obj->unk00 == 0 || obj->unk04 == 0) {

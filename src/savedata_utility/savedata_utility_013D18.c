@@ -163,9 +163,7 @@ void func_0000C784(SuUtilDlg103 *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s3
     obj->unk08 = arg3;
     obj->unk0C = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0000C824(SuStateObj *arg0) {
     s32 var_v0;
 
@@ -183,13 +181,7 @@ void func_0000C824(SuStateObj *arg0) {
     }
 #endif
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000C824);
-#endif
-
-#if FW_VERSION < 250
 void func_0000C860(void *arg0) {
     ((SuUtilDlg103 *)arg0)->unk0C = 0;
 }
@@ -468,7 +460,7 @@ void FormatFileSizeString(wchar_t *, int, unsigned int);
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 250)
 extern "C" void func_0000CC04(paf::PhWidget *w, SuCC04Obj *o) {
     Class_00025348 *l = (Class_00025348 *)o->unk20;
     s32 idx = -1;
@@ -554,7 +546,7 @@ extern "C" void func_0000CC04(paf::PhWidget *w, SuCC04Obj *o) {
 }
 #endif
 
-#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 250)
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000CC04);
 #endif
 
@@ -647,11 +639,24 @@ extern "C" void func_0000D154(paf::PhWidget *w, SuPageCtx *obj, u8 flag) {
         { float t = D_0001FB84; c->SetAnim(0x1000002, t, 0.0f, 0, v); }
     }
 }
+
+void func_00014428(const paf::DateTime *t, s32 unused, VWStr *out) {
+    paf::DateTime dt;
+    u16 buf[0x40];
+
+    dt.year = t->year;
+    dt.month = t->month;
+    dt.day = t->day;
+    dt.hour = t->hour;
+    dt.minute = t->minute;
+    dt.second = t->second;
+    dt.usec = 0;
+    dt.Format((wchar_t *) buf, 0x80, (const wchar_t *) D_00025174);
+    out->Assign(buf);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000F00C);
-
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000F090);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000F1C0);
@@ -676,23 +681,6 @@ extern const u32 D_0001FB88[2] = {0, 0};
 
 #if FW_VERSION == 103
 extern const u32 D_0001FB88[3] = {0, 0, 0};
-#endif
-
-#if FW_VERSION < 150
-void func_00014428(const paf::DateTime *t, s32 unused, VWStr *out) {
-    paf::DateTime dt;
-    u16 buf[0x40];
-
-    dt.year = t->year;
-    dt.month = t->month;
-    dt.day = t->day;
-    dt.hour = t->hour;
-    dt.minute = t->minute;
-    dt.second = t->second;
-    dt.usec = 0;
-    dt.Format((wchar_t *) buf, 0x80, (const wchar_t *) D_00025174);
-    out->Assign(buf);
-}
 #endif
 
 #if FW_VERSION < 250
@@ -736,11 +724,14 @@ struct Ctx_D338 {
 };
 
 struct Ctx_D48C;
+#endif
+
 #if FW_VERSION == 102
 extern "C" void func_0000DF40(s32, Ctx_D48C *, s32);
-#else
-extern "C" void func_0000D48C(s32, Ctx_D48C *, s32);
 #endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 250)
+extern "C" void func_0000D48C(s32, Ctx_D48C *, s32);
 #endif
 
 #if FW_VERSION < 150
@@ -1157,27 +1148,15 @@ template <> void paf::SurfaceRCPtr<Rc_000156E0>::AddRef() {
         this->ptr->refCount++;
     }
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000E29C);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_00015738);
-#endif
-
-#if FW_VERSION < 201
 Class_000252B8::Class_000252B8() {
     Init();
 }
-#endif
 
-#if FW_VERSION < 250
 Class_000252B8::~Class_000252B8() {
     Clear();
 }
-#endif
 
-#if FW_VERSION < 250
 void func_000157FC(SdSaveParam *arg0) {
     arg0->unkA34 = 0;
 #if FW_VERSION == 102
@@ -1187,9 +1166,7 @@ void func_000157FC(SdSaveParam *arg0) {
 #endif
     func_00015834((SdSaveEntry *) arg0);
 }
-#endif
 
-#if FW_VERSION < 250
 void func_00015834(SdSaveEntry *arg0)
 {
     func_0000E618((SdSaveParam *) arg0);
@@ -1206,9 +1183,7 @@ void func_00015834(SdSaveEntry *arg0)
     sce_paf_private_memset(((u8 *) arg0) + 0x14, 0, 0x10);
 #endif
 }
-#endif
 
-#if FW_VERSION < 250
 void func_0000E454(SdSaveParam *arg0) {
     s32 temp_v0;
 
@@ -1259,7 +1234,7 @@ s32 func_0000E490(SdSaveEntry *obj) {
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000E490);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 void func_0000E520(SdSaveEntry *arg0) {
     u8 buf[0x504];
 
@@ -1270,8 +1245,6 @@ void func_0000E520(SdSaveEntry *arg0) {
     arg0->unkA30 = buf[0x500];
     ((void (*)(SdSaveEntry *, u8 *)) func_00015AAC)(arg0, buf);
 }
-#elif FW_VERSION >= 201 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000E520);
 #endif
 
 #if FW_VERSION == 100
@@ -1315,9 +1288,7 @@ void func_0000E618(SdSaveParam *arg0) {
         arg0->unkA28 = 0;
     }
 }
-#endif
 
-#if FW_VERSION < 250
 void func_00015AAC(SdSaveEntry *arg0, char *b) {
     if ((arg0->titleLen = func_0000E794(b, sce_paf_private_strlen((s32) b), arg0->title, 0x80)) <= 0) {
         arg0->title[0] = 0;

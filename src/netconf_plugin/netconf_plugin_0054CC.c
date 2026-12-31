@@ -11,7 +11,7 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o);
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_00008DB8(void)
 {
     func_00002C90(0);
@@ -24,10 +24,6 @@ void func_00008DB8(void)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_0054CC", func_00008DB8);
-#endif
-
 #if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D858);
 
@@ -36,9 +32,7 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D870);
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D884);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0054CC", D_0001D8A0);
-#endif
+
 
 #if FW_VERSION < 201
 void func_00008E18(paf::PhWidget *w)

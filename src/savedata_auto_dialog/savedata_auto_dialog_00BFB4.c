@@ -120,13 +120,7 @@ extern "C" void func_0000C1B0(s32 arg0, SdPreviewLoader *arg1, s32 arg2, s32 arg
     }
     func_0000BD58((SuStateObj *)(arg1), 0x10);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C2A0);
-#endif
-
-#if FW_VERSION == 100
 s32 SdPreviewLoader::ClearSlot(s32 unused) {
     void *p;
     s32 t = this->nextIndex;
@@ -145,7 +139,9 @@ s32 SdPreviewLoader::ClearSlot(s32 unused) {
     func_0000B084((struct SdMgrB084 *)this->owner->jobMgr, this->jobId, 2);
     return 1;
 }
+#endif
 
+#if FW_VERSION == 100
 void func_0000C378(paf::PhWidget *arg0, s32 arg1, s32 arg2, SdPreviewLoader *arg3) {
     if (arg3 == 0) {
         arg0->KillTimerCB(0x65);

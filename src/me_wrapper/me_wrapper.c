@@ -20,23 +20,294 @@ typedef struct {
     void *unk28;
 } MeAuBuf;
 
+/* 1.02 and 1.03 want exactly this version of the codec context, 1.50 any version up to it */
+#if FW_VERSION < 150
+#define ME_BAD_VERSION(ctx) ((ctx)[0] != 0x04090701)
+#else
+#define ME_BAD_VERSION(ctx) ((u32)(ctx)[0] > 0x04090701)
+#endif
+
 #if FW_VERSION >= 102
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeVideo_driver_B655AD4E);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 sceMeVideo_driver_06F0236A(s32 mode, s32 *ctx) {
+    s32 ret = -2;
+    s32 r;
+
+    if (ME_BAD_VERSION(ctx))
+        return ret;
+    ctx[2] = 0;
+    switch (mode) {
+    case 0:
+        r = sceMeWrapper_driver_D1EA3DFD(1, ctx + 3, ctx[5], ctx[7]);
+        if (r < 0)
+            return func_00000CE4(ctx, r);
+        break;
+    case 1:
+        r = sceMeWrapper_driver_D1EA3DFD(0xA5, ctx + 3, ctx[5], ctx[6], 0);
+        if (r < 0)
+            return func_00000D10(ctx, r);
+        break;
+    default:
+        return -1;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeVideo_driver_06F0236A);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceMeVideo_driver_176BBE07(s32 mode, s32 *ctx) {
+    s32 ret = -2;
+    s32 r;
+    s32 *p;
+    s32 a;
+    s32 b;
+    SceMeChBuf *ch;
+    s32 base;
+    s32 i;
+
+    if (ME_BAD_VERSION(ctx))
+        return ret;
+    ctx[2] = 0;
+    switch (mode) {
+    case 0:
+        i = ctx[15] - 1;
+        if ((u32)i >= 4)
+            return -1;
+        ch = (SceMeChBuf *)ctx[11];
+        base = ctx[14];
+        if (base == 0) {
+            do {
+                ch[i].buf0 = 0;
+                ch[i].buf1 = 0;
+            } while (--i >= 0);
+        } else {
+            do {
+                ch[i].buf0 = base + i * 0x148;
+                ch[i].buf1 = base + i * 0x148 + 0xA4;
+            } while (--i >= 0);
+        }
+        sceKernelDcacheWritebackInvalidateRange(ch, ctx[15] * sizeof(SceMeChBuf));
+        r = sceMeWrapper_driver_3D5F109C(2, ctx[3], ctx[9], ctx[10], ctx[4], ctx[11], ctx[12], ctx[13]);
+        if (r < 0)
+            return func_00000CE4(ctx, r);
+        break;
+    case 1:
+        p = (s32 *)ctx[4];
+        a = ctx[10];
+        b = ctx[9];
+        p[1] = a;
+        p[0] = b;
+        p[2] = ctx[14];
+        p[3] = 0x40;
+        p[4] = 0;
+        sceKernelDcacheWritebackInvalidateRange(p, 0x100);
+        r = sceMeWrapper_driver_3D5F109C(0xA0, ctx[3], p, ctx[7], ctx[8]);
+        if (r < 0)
+            return func_00000D10(ctx, r);
+        break;
+    default:
+        return -1;
+    }
+    return 0;
+}
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeVideo_driver_176BBE07);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 sceMeVideo_driver_DE2E7E89(s32 mode, s32 *ctx) {
+    s32 ret = -2;
+    s32 r;
+    SceMeChBuf *ch;
+    s32 base;
+    s32 i;
+
+    if (ME_BAD_VERSION(ctx))
+        return ret;
+    ctx[2] = 0;
+    switch (mode) {
+    case 0:
+        i = ctx[15] - 1;
+        if ((u32)i >= 4)
+            return -1;
+        ch = (SceMeChBuf *)ctx[11];
+        base = ctx[14];
+        if (base == 0) {
+            do {
+                ch[i].buf0 = 0;
+                ch[i].buf1 = 0;
+            } while (--i >= 0);
+        } else {
+            do {
+                ch[i].buf0 = base + i * 0x148;
+                ch[i].buf1 = base + i * 0x148 + 0xA4;
+            } while (--i >= 0);
+        }
+        r = sceMeWrapper_driver_D1EA3DFD(3, ctx[3], ctx[4], ctx[11]);
+        if (r < 0)
+            return func_00000CE4(ctx, r);
+        break;
+    case 1:
+        r = sceMeWrapper_driver_D1EA3DFD(0xA1, ctx[3]);
+        if (r < 0)
+            return func_00000D10(ctx, r);
+        break;
+    default:
+        return -1;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeVideo_driver_DE2E7E89);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 sceMeVideo_driver_E67F4E0A(s32 mode, s32 *ctx) {
+    s32 ret = -2;
+    s32 r;
+
+    if (ME_BAD_VERSION(ctx))
+        return ret;
+    ctx[2] = 0;
+    switch (mode) {
+    case 0:
+        r = sceMeWrapper_driver_D1EA3DFD(4, ctx[3]);
+        if (r < 0)
+            return func_00000CE4(ctx, r);
+        break;
+    case 1:
+        r = sceMeWrapper_driver_D1EA3DFD(0xA2, ctx[3]);
+        if (r < 0)
+            return func_00000D10(ctx, r);
+        break;
+    default:
+        return -1;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeVideo_driver_E67F4E0A);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 280
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 sceMeVideo_driver_1C6A60E1(s32 mode, u32 op, s32 *ctx) {
+    s32 ret = -2;
+    s32 r;
+    s32 *p;
+    s32 a;
+    s32 b;
+    s32 x;
+
+    if (ME_BAD_VERSION(ctx))
+        return ret;
+    switch (op) {
+    case 1:
+        if (mode != 0)
+            return -1;
+        ctx[2] = 0;
+        r = sceMeWrapper_driver_D1EA3DFD(5, ctx[3], ctx[4], ctx[16], ctx[17], ctx[18], ctx[19]);
+        ctx[2] = 0;
+        if (r < 0)
+            return func_00000CE4(ctx, r);
+        break;
+    case 3:
+        if (mode == 0)
+            sceMeWrapper_driver_D1EA3DFD(6, ctx + 1);
+        else if (mode == 1)
+            ctx[1] = sceMeWrapper_driver_3D5F109C(0xA7);
+        else
+            return -1;
+        break;
+    case 2:
+        if (mode != 1)
+            return -1;
+        p = (s32 *)ctx[4];
+        a = ctx[9];
+        b = ctx[10];
+        x = ctx[3];
+        p[0] = a;
+        p[1] = b;
+        r = sceMeWrapper_driver_D1EA3DFD(0xA6, x, p);
+        if (r < 0) {
+            ctx[11] = 0;
+            ctx[12] = 0;
+            ctx[13] = 0;
+            return func_00000D10(ctx, r);
+        }
+        ctx[2] = 0;
+        ctx[11] = p[12];
+        ctx[12] = p[13];
+        ctx[13] = p[14];
+        break;
+    default:
+        return -1;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeVideo_driver_1C6A60E1);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 sceMeAudio_driver_C00D873B(u32 codec, s32 *ctx) {
+    s32 ret = -2;
+    s32 r;
+
+    if (ME_BAD_VERSION(ctx))
+        return ret;
+    ret = 0;
+    switch (codec) {
+    case 0x1000:
+        r = sceMeWrapper_driver_D1EA3DFD(0x23, ctx + 13, ctx + 15, ctx + 16, ctx + 10);
+        if (r < 0) {
+            ret = func_00000D38(0x1000, ctx, r);
+        } else {
+            ctx[2] = 0;
+            ret = sceMeWrapper_driver_D1EA3DFD(0x26, ctx[15], ctx + 4, ctx + 2);
+            if (ret != 0)
+                ret = -3;
+        }
+        break;
+    case 0x1001:
+        ret = sceMeWrapper_driver_D1EA3DFD(0x42, 2, ctx + 4, ctx + 2);
+        if (ret != 0)
+            ret = -3;
+        break;
+    case 0x1002:
+        ret = sceMeWrapper_driver_D1EA3DFD(0x6A, 2, ctx + 4, ctx + 2);
+        if (ret != 0) {
+            ret = -3;
+            return ret;
+        }
+        break;
+    case 0x1003:
+        ctx[4] = sceMeWrapper_driver_3D5F109C(0x82);
+        ctx[2] = 0;
+        break;
+    default:
+        ret = -1;
+        break;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeAudio_driver_C00D873B);
 #endif
 
@@ -420,7 +691,87 @@ INCLUDE_ASM("nonmatchings/me_wrapper", sceMeVideo_driver_1C6A60E1);
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeAudio_driver_C00D873B);
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 sceMeAudio_driver_FEE0A97D(u32 codec, s32 *ctx) {
+    s32 ret = -2;
+    s32 r;
+    s32 ch;
+    s32 idx;
+    s32 b;
+
+    if (ME_BAD_VERSION(ctx))
+        return ret;
+    ctx[2] = 0;
+    switch (codec) {
+    case 0x1000:
+        r = sceMeWrapper_driver_D1EA3DFD(0x23, ctx + 13, ctx + 15, ctx + 16, ctx + 10);
+        if (r < 0)
+            goto fail;
+        ctx[2] = 0;
+        ch = ctx[15];
+        switch ((u32)ch) {
+        case 1:
+            ch = 2;
+            break;
+        case 2:
+        case 3:
+        case 4:
+            break;
+        case 5:
+        case 6:
+        case 7:
+            ch++;
+            break;
+        case 0:
+        default:
+            ctx[2] = 0x202;
+            return -3;
+        }
+        ctx[18] = ch;
+        r = sceMeWrapper_driver_D1EA3DFD(0x27, ctx[13], ctx[15], ctx[16], ch, ctx[3]);
+        if (r < 0)
+            goto fail;
+        r = sceMeWrapper_driver_D1EA3DFD(0x29, ctx + 11, ctx[3]);
+        if (r < 0)
+            goto fail;
+        r = sceMeWrapper_driver_D1EA3DFD(0x24, ctx + 17, ctx[3]);
+        if (r < 0)
+            goto fail;
+        r = sceMeWrapper_driver_3D5F109C(0x28, ctx[5], ctx[3]);
+        break;
+    case 0x1001:
+        idx = ctx[10];
+        b = D_00001F8C[idx].b;
+        ctx[11] = 0xAC44;
+        ctx[12] = b;
+        r = sceMeWrapper_driver_D1EA3DFD(0x43, D_00001F8C[idx].a, 0xAC44, b, ctx[3]);
+        break;
+    case 0x1002:
+        r = sceMeWrapper_driver_D1EA3DFD(0x6B, ctx[3]);
+        break;
+    case 0x1003:
+        switch ((u32)ctx[10]) {
+        case 0x5DC0:
+        case 0x7D00:
+        case 0xAC44:
+        case 0xBB80:
+            r = sceMeWrapper_driver_D1EA3DFD(0x83, ctx[10], ctx[3]);
+            break;
+        default:
+            return -1;
+        }
+        break;
+    default:
+        return -1;
+    }
+    if (r >= 0)
+        return r;
+fail:
+    return func_00000D38(codec, ctx, r);
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeAudio_driver_FEE0A97D);
 #endif
 
@@ -428,9 +779,106 @@ INCLUDE_ASM("nonmatchings/me_wrapper", sceMeAudio_driver_FEE0A97D);
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeAudio_driver_3D6CC0D9);
 #endif
 
-#if FW_VERSION >= 102
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMeAudio_driver_BAC7C2BE);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 sceMeAudio_driver_BAC7C2BE(u32 codec, s32 *ctx) {
+    s32 r;
+    s32 a = ctx[3];
+    s32 b = ctx[6];
+    s32 c = ctx[8];
+    s32 ret = -2;
 
+    if (ME_BAD_VERSION(ctx))
+        return ret;
+    ctx[9] = 0;
+    ctx[2] = 0;
+    sceKernelDcacheWritebackInvalidateRange(ctx, 0x80);
+    switch (codec) {
+    case 0x1000:
+        r = sceMeWrapper_driver_3D5F109C(0x20, c, b, ctx);
+        if (r < 0)
+            goto fail;
+        return 0;
+    case 0x1001:
+        r = sceMeWrapper_driver_3D5F109C(0x40, b, c, ctx + 7, ctx + 9, a);
+        if (r < 0)
+            goto fail;
+        ctx[9] <<= 1;
+        return 0;
+    case 0x1002:
+        r = sceMeWrapper_driver_3D5F109C(0x6D, c, b, ctx);
+        if (r < 0)
+            goto fail;
+        return 0;
+    case 0x1003:
+        r = sceMeWrapper_driver_3D5F109C(0x80, b, ctx + 7, c, ctx + 9, a);
+        if (r < 0)
+            goto fail;
+        return 0;
+    default:
+        return -1;
+    }
+fail:
+    r = func_00000D38(codec, ctx, r);
+    if (codec == 0x1001)
+        ctx[9] <<= 1;
+    return r;
+}
+#endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/me_wrapper", sceMeAudio_driver_BAC7C2BE);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 sceMeAudio_driver_39F06790(u32 codec, u32 op, s32 *ctx) {
+    s32 ret = -2;
+    s32 r;
+    s32 cmd;
+
+    if (ME_BAD_VERSION(ctx))
+        return ret;
+    ctx[2] = 0;
+    switch (op) {
+    case 3:
+        switch (codec) {
+        case 0x1000:
+            cmd = 0x21;
+            break;
+        case 0x1001:
+            cmd = 0x44;
+            break;
+        case 0x1002:
+            cmd = 0x61;
+            break;
+        case 0x1003:
+            cmd = 0x84;
+            break;
+        default:
+            return -1;
+        }
+        r = sceMeWrapper_driver_3D5F109C(cmd);
+        ctx[1] = r;
+        return r;
+    case 4:
+        if (codec != 0x1000)
+            return -1;
+        r = sceMeWrapper_driver_D1EA3DFD(0x23, ctx + 13, ctx + 15, ctx + 16, ctx + 10);
+        break;
+    case 2:
+        if (codec != 0x1002)
+            return -1;
+        r = sceMeWrapper_driver_D1EA3DFD(0x62, ctx[6], ctx + 11, ctx + 14, ctx[3]);
+        break;
+    default:
+        return -1;
+    }
+    if (r < 0)
+        r = func_00000D38(codec, ctx, r);
+    return r;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeAudio_driver_39F06790);
 #endif
 
@@ -820,51 +1268,6 @@ s32 func_000010AC(void) {
 }
 
 INCLUDE_ASM("nonmatchings/me_wrapper", func_0000111C);
-
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMeCore_driver_3D5F109C);
-
-INCLUDE_ASM("nonmatchings/me_wrapper", sceMeCore_driver_D1EA3DFD);
-
-void sceMeCore_driver_04AFF68E(void) {
-    sceKernelWaitSema(D_00001A30, 1, NULL);
-}
-
-void sceMeCore_driver_B97B15D7(void) {
-    sceKernelSignalSema(D_00001A30, 1);
-}
-
-s32 func_00001498(void) {
-    volatile s32 *rpc;
-    s32 addr;
-
-    addr = (s32)sceKernelGetMEeDramSaveAddr();
-    rpc = (volatile s32 *)0xBFC00600;
-    *(volatile s32 *)0xBFC00600 = 0x18F;
-    rpc[2] = addr;
-    rpc[3] = 0;
-    rpc[4] = 0;
-    rpc[5] = 0;
-    rpc[6] = 0;
-    rpc[7] = 0;
-    rpc[8] = 0;
-    rpc[9] = 0;
-    sceDdrFlush(5);
-    sceSysregInterruptToOther();
-    while (*(volatile s32 *)0xBFC00700 != -2)
-        ;
-    sceDdrFlush(8);
-    sceSysregMeResetEnable();
-    sceSysregMeBusClockDisable();
-    *(volatile s32 *)0xBFC00718 = *(volatile s32 *)0xBC100070 & 4;
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-extern SceUID D_00001A34;
-s32 sceKernelWaitEventFlag(SceUID evid, u32 bits, u32 wait, u32 *outBits, u32 *timeout);
-
-/* 1.00 takes nine fixed arguments; callers use the variadic prototype */
 #endif
 
 #if FW_VERSION == 201
@@ -876,12 +1279,12 @@ INCLUDE_ASM("nonmatchings/me_wrapper", func_00001174);
 #endif
 
 #if FW_VERSION >= 201
-void sceMeCore_driver_04AFF68E(void) {
-    sceKernelWaitSema(D_000020A0, 1, NULL);
+s32 sceMeCore_driver_04AFF68E(void) {
+    return sceKernelWaitSema(D_000020A0, 1, NULL);
 }
 
-void sceMeCore_driver_B97B15D7(void) {
-    sceKernelSignalSema(D_000020A0, 1);
+s32 sceMeCore_driver_B97B15D7(void) {
+    return sceKernelSignalSema(D_000020A0, 1);
 }
 
 INCLUDE_ASM("nonmatchings/me_wrapper", func_000012A4);
@@ -897,7 +1300,7 @@ INCLUDE_ASM("nonmatchings/me_wrapper", func_000014E4);
 INCLUDE_ASM("nonmatchings/me_wrapper", func_00001588);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 s32 func_00001624(s32 unused, SceUID *evf) {
     sceKernelSetEventFlag(*evf, 1);
     return -1;
@@ -912,33 +1315,12 @@ INCLUDE_ASM("nonmatchings/me_wrapper", func_00001624);
 INCLUDE_RODATA("nonmatchings/me_wrapper", D_00002A64);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceMeWrapperInit(void) {
-    *(volatile s32 *)0xBFC00710 = (s32)sceSysregPllGetFrequency();
-    func_00001070();
-    sceKernelRegisterSysEventHandler(&D_000019F0);
-    sceMePowerControlAvcPower(0);
-    return 0;
-}
-#endif
-
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapperInit);
 #endif
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeWrapperEnd);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceMeWrapperEnd(void) {
-    sceSysregVmeResetEnable();
-    sceSysregAvcResetEnable();
-    sceSysregMeResetEnable();
-    sceSysregMeBusClockDisable();
-    sceKernelUnregisterSysEventHandler(&D_000019F0);
-    return 0;
-}
 #endif
 
 #if FW_VERSION >= 260
@@ -951,44 +1333,6 @@ INCLUDE_ASM("nonmatchings/me_wrapper", func_000018B4_v250);
 
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/me_wrapper", func_000019C8);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_000015EC(s32 ev_id, char *ev_name, s32 *param) {
-    switch (ev_id) {
-    case 0x400B:
-        return func_00001498();
-    case 0x402:
-        return func_000010AC();
-    case 0x1000B:
-        return func_00001368();
-    case 0x100002:
-        return func_0000145C();
-    case 0x1000002:
-        func_0000111C(param[1] / 2);
-        break;
-    case 0x1000020:
-        sceMeCore_driver_B97B15D7();
-        break;
-    }
-    return 0;
-}
-
-INCLUDE_ASM("nonmatchings/me_wrapper", func_00001368);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
-s32 func_0000145C(void) {
-    while (*(volatile s32 *)0xBFC00700 == -3)
-        ;
-    sceMeCore_driver_B97B15D7();
-    *(volatile s32 *)0xBFC00700 = 0;
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/me_wrapper", func_0000145C);
 #endif
 
 #if FW_VERSION == 201
@@ -1005,7 +1349,7 @@ INCLUDE_ASM("nonmatchings/me_wrapper", func_000018B4);
 INCLUDE_ASM("nonmatchings/me_wrapper", func_00001A44);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/me_wrapper", func_00001918);
 #endif
 
@@ -1021,7 +1365,7 @@ INCLUDE_ASM("nonmatchings/me_wrapper", func_00001C90);
 INCLUDE_ASM("nonmatchings/me_wrapper", func_00001B84);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_RODATA("nonmatchings/me_wrapper", D_00002048);
 #endif
 
