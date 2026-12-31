@@ -673,7 +673,21 @@ void vsh_80FB409B(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", vsh_80FB409B);
+extern "C" void vsh_80FB409B(void) {
+    sce_paf_private_strncpy(D_0001A8C0, "disc0:/PSP_GAME/SYSDIR/UPDATE/EBOOT.BIN", sizeof(D_0001A8C0));
+    func_00002CFC();
+    sce_paf_private_memset(&D_0001A89C, 0, sizeof(D_0001A89C));
+    D_0001A89C.size = sizeof(D_0001A89C);
+    D_0001A89C.unk4 = D_0001A948;
+    D_0001A89C.unk8 = (s32) D_0001A94C;
+    D_0001A89C.unkC = D_00028DD8;
+    D_0001A89C.unk10 = 0;
+    D_0001A89C.unk14 = 0;
+    D_0001A89C.unk18 = 0;
+    D_0001A89C.unk1C = 0;
+    D_0001A89C.unk20 = 0;
+    vsh_7485813E(2);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -714,11 +728,7 @@ extern "C" void func_0000303C(const char *path) {
 INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_00028DD8);
 #endif
 
-#if FW_VERSION == 103
-extern "C" void func_000032AC(void);
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_000032AC(void);
 #endif
 
@@ -788,7 +798,21 @@ void vsh_B55C095C(const char *path) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", vsh_B55C095C);
+extern "C" void vsh_B55C095C(const char *path) {
+    sce_paf_private_strncpy(D_0001A8C0, path, sizeof(D_0001A8C0));
+    func_00002CFC();
+    sce_paf_private_memset(&D_0001A89C, 0, sizeof(D_0001A89C));
+    D_0001A89C.size = sizeof(D_0001A89C);
+    D_0001A89C.unk4 = D_0001A948;
+    D_0001A89C.unk8 = (s32) D_0001A94C;
+    D_0001A89C.unkC = D_00028DD8;
+    D_0001A89C.unk10 = 0;
+    D_0001A89C.unk14 = 0;
+    D_0001A89C.unk18 = 0;
+    D_0001A89C.unk1C = 0;
+    D_0001A89C.unk20 = 0;
+    vsh_7485813E(3);
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -800,11 +824,7 @@ extern "C" void func_000032AC(void);
 #if FW_VERSION == 100
 extern "C" void vsh_7DA81064(s32 arg0, s32 arg1) {
     if (arg1 == 0) {
-#if FW_VERSION >= 102
-        func_000032AC();
-#else
         vsh_7485813E(8);
-#endif
     }
     sce_paf_private_strncpy(D_0001A8C0, "usb0", sizeof(D_0001A8C0));
     func_00002CFC();
@@ -1346,23 +1366,11 @@ INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000039D4);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", sceVshCommonUtil_B55DCA45);
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00003AA0);
-#endif
-
-#if FW_VERSION == 102
 extern "C" void func_00003AA0(s32 idx, const void *src, s32 len) {
     sce_paf_private_memcpy((u8 *)&D_0001DAB4 + (idx << 6), src, len);
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00003AC8);
-#endif
-
-#if FW_VERSION == 102
 extern "C" s32 func_00003AC8(s32 idx, void *dst, u32 len) {
     if (len < 0x40) {
         return sce_paf_private_memcpy(dst, (u8 *)&D_0001DAB4 + (idx << 6), len);
@@ -1863,13 +1871,7 @@ INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001A814);
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00004788);
 
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00004F4C);
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000054E4);
-#endif
-
-#if FW_VERSION == 102
 extern "C" void func_000054E4(void *m) {
     sce_paf_private_free(m);
 }
@@ -2424,23 +2426,7 @@ s32 func_0000E934(u32 argsize, void *argp) {
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_0000E934);
 #endif
 
-#if FW_VERSION == 152
-extern "C" void func_00005CC4(void);
-extern "C" void func_00006470(void);
-extern "C" void func_00002B90(void);
-/* a variable imported from scePaf */
-extern s32 scePaf_A6F1DBDD;
-#endif
-
-#if FW_VERSION == 151
-extern "C" void func_00005CC4(void);
-extern "C" void func_00006470(void);
-extern "C" void func_00002B90(void);
-/* a variable imported from scePaf */
-extern s32 scePaf_A6F1DBDD;
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00005CC4(void);
 extern "C" void func_00006470(void);
 extern "C" void func_00002B90(void);
@@ -2628,9 +2614,7 @@ s32 func_00005C24(char *buf, const char *fmt, ...) {
     __builtin_va_end(ap);
     return ret;
 }
-#endif
 
-#if FW_VERSION < 201
 /* vsh::FixedAlloc, constructed and destroyed by this TU's static initialization (its ctor/dtor are defined elsewhere) */
 class VmFixedAllocG {
 public:

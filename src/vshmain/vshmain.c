@@ -664,11 +664,7 @@ extern "C" void func_00000524(void) {
     if (D_0001A810 != 0) {
         VmIface1A810 *iface = (VmIface1A810 *) D_0001A810->GetInterface(1);
         if (iface != 0) {
-#if FW_VERSION >= 102
             iface->unk2C(1, 100.0f);
-#else
-            iface->unk34(1, 0.0f);
-#endif
         }
     } else {
         D_0003033C.PushBack(VCallback(func_00000524));
@@ -1716,9 +1712,7 @@ void func_00000DE4(s32 arg) {
             iface->unk0(arg);
         }
     } else {
-#if FW_VERSION == 100
         sce_paf_private_printf("opening plugin not found\n");
-#endif
         D_0003030C.PushBack(arg);
     }
 }
@@ -1915,13 +1909,7 @@ void func_000009C4(void) {
 INCLUDE_ASM("nonmatchings/vshmain", func_000009CC);
 #endif
 
-#if FW_VERSION == 103
-extern "C" void func_00000B88(void);
-extern "C" extern s32 D_0001D938;
-extern "C" extern s32 D_0001D930;
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00000B88(void);
 extern "C" extern s32 D_0001D938;
 extern "C" extern s32 D_0001D930;
@@ -1945,9 +1933,6 @@ void func_00000DE4(s32 arg) {
             iface->unk0(arg);
         }
     } else {
-#if FW_VERSION == 100
-        sce_paf_private_printf("opening plugin not found\n");
-#endif
         D_0003030C.PushBack(arg);
     }
 }
@@ -1959,11 +1944,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00000DFC);
 INCLUDE_ASM("nonmatchings/vshmain", func_00000FBC);
 #endif
 
-#if FW_VERSION == 103
-extern "C" s32 func_000011B8(void);
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_000011B8(void);
 #endif
 
@@ -2037,9 +2018,6 @@ void func_00000DE4(s32 arg) {
             iface->unk0(arg);
         }
     } else {
-#if FW_VERSION == 100
-        sce_paf_private_printf("opening plugin not found\n");
-#endif
         D_0003030C.PushBack(arg);
     }
 }
@@ -2276,19 +2254,7 @@ void func_0000328C(void) {
 INCLUDE_ASM("nonmatchings/vshmain", func_0000328C);
 #endif
 
-#if FW_VERSION == 152
-extern "C" void func_00000BB8(void);
-extern "C" void func_00000494(void);
-extern "C" void func_00000524(void);
-#endif
-
-#if FW_VERSION == 151
-extern "C" void func_00000BB8(void);
-extern "C" void func_00000494(void);
-extern "C" void func_00000524(void);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00000BB8(void);
 extern "C" void func_00000494(void);
 extern "C" void func_00000524(void);

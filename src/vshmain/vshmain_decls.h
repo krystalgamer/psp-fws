@@ -1228,7 +1228,11 @@ typedef struct VmBarItem {
     char tex32[0x18];
     char tex4A[0x18];
     char label62[0x18];
+#if FW_VERSION >= 102
+    u8 pad7A[0x0D];
+#else
     u8 pad7A[0x0E];
+#endif
 } VmBarItem;
 
 typedef void (*VmJobDoneFunc)(s32 result, s32 b, s32 c, s32 err);
@@ -3285,7 +3289,7 @@ void func_000121C4(void);
 s32 func_0001228C(s32, s32);
 void func_000122A4(void);
 void func_000122CC(void);
-s32 func_00012304(s32, s32);
+s32 func_00012304(Unk_D_0003089C *m, s32 on);
 void func_00012AA4(void);
 void func_00012B90(s32 kind);
 void func_00012BF0(s32 result, s32 b, s32 c, void *arg);

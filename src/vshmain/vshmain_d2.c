@@ -616,7 +616,10 @@ INCLUDE_ASM("nonmatchings/vshmain_d2", func_0001296C);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_000129AC);
+extern "C" void func_0001296C(VMap *m);
+extern "C" void func_000129AC(VMap *m) {
+    func_0001296C(m);
+}
 #endif
 
 #if FW_VERSION == 102
@@ -1177,75 +1180,41 @@ void func_00012010(void) {
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_0001418C);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_0001418C(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
-
-void func_00020FC4(const paf::SurfaceRCPtr<paf::Surface> &tex, const u16 *s1, const u16 *s2) {
-    paf::PhWidget *icon, *text1, *text2;
-
-    D_000308BC->PageOpen(D_0002AD58, 0, 0);
-    icon = (paf::PhWidget *) D_000308BC->FindWidget((const char *) &D_00018CA0);
-    text1 = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B250);
-    text2 = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B268);
-    text2->SetCallBack(0x2000C, func_0001418C, 0);
-    icon->SetTexture(tex, 0);
-    {
-        Str_0000F020 s;
-        s = s1;
-        text1->vfuncB0(&s, 0);
-    }
-    {
-        Str_0000F020 s;
-        s = s2;
-        text2->vfuncB0(&s, 0);
-    }
-    if (D_0001AA00 == 0) {
-        paf::PhWidget *bg = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B274);
-        float r, g, b;
-        func_000113C8(&r, &g, &b, 0);
-        bg->SetColor(vec4(r, g, b, 1.0f));
-        D_000308BC->PlayAnimSequence(bg, D_0002B27C);
-        func_00020E2C(0, 100.0f);
-    }
-    D_0001AA00 = 1;
-}
-#endif
-
-#if FW_VERSION == 102
-extern "C" void func_0001418C(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
-
-void func_00020FC4(const paf::SurfaceRCPtr<paf::Surface> &tex, const u16 *s1, const u16 *s2) {
-    paf::PhWidget *icon, *text1, *text2;
-
-    D_000308BC->PageOpen(D_0002AD58, 0, 0);
-    icon = (paf::PhWidget *) D_000308BC->FindWidget((const char *) &D_00018CA0);
-    text1 = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B250);
-    text2 = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B268);
-    text2->SetCallBack(0x2000C, func_0001418C, 0);
-    icon->SetTexture(tex, 0);
-    {
-        Str_0000F020 s;
-        s = s1;
-        text1->vfuncB0(&s, 0);
-    }
-    {
-        Str_0000F020 s;
-        s = s2;
-        text2->vfuncB0(&s, 0);
-    }
-    if (D_0001AA00 == 0) {
-        paf::PhWidget *bg = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B274);
-        float r, g, b;
-        func_000113C8(&r, &g, &b, 0);
-        bg->SetColor(vec4(r, g, b, 1.0f));
-        D_000308BC->PlayAnimSequence(bg, D_0002B27C);
-        func_00020E2C(0, 100.0f);
-    }
-    D_0001AA00 = 1;
-}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
+void func_00020FC4(const paf::SurfaceRCPtr<paf::Surface> &tex, const u16 *s1, const u16 *s2) {
+    paf::PhWidget *icon, *text1, *text2;
+
+    D_000308BC->PageOpen(D_0002AD58, 0, 0);
+    icon = (paf::PhWidget *) D_000308BC->FindWidget((const char *) &D_00018CA0);
+    text1 = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B250);
+    text2 = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B268);
+    text2->SetCallBack(0x2000C, func_0001418C, 0);
+    icon->SetTexture(tex, 0);
+    {
+        Str_0000F020 s;
+        s = s1;
+        text1->vfuncB0(&s, 0);
+    }
+    {
+        Str_0000F020 s;
+        s = s2;
+        text2->vfuncB0(&s, 0);
+    }
+    if (D_0001AA00 == 0) {
+        paf::PhWidget *bg = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B274);
+        float r, g, b;
+        func_000113C8(&r, &g, &b, 0);
+        bg->SetColor(vec4(r, g, b, 1.0f));
+        D_000308BC->PlayAnimSequence(bg, D_0002B27C);
+        func_00020E2C(0, 100.0f);
+    }
+    D_0001AA00 = 1;
+}
+
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_00014450);
 #endif
 
@@ -1958,13 +1927,18 @@ void func_0001349C(void) {
 #endif
 
 /* file-scope state of this TU; the date and the strings are constructed (and the strings destroyed) by its static initialization */
+
 #if FW_VERSION >= 102 && FW_VERSION < 150
 paf::DateTime D_0001DF44;
 s32 D_0001DF54;
 s32 D_0001DF58;
+#endif
+
 #if FW_VERSION == 103
 s32 D_0001E20C;
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 D_0001DF5C;
 void **D_0001DF60;
 s32 D_0001DF64;
