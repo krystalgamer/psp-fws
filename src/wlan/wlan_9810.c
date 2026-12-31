@@ -760,7 +760,7 @@ typedef struct __attribute__((packed)) {
 
 void func_0000B328(SceWlanMac *dev, u32 mode) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
-    WlanCmdHdr05 *hdr = (WlanCmdHdr05 *)((u8 *)ctx + 4);
+    WlanCmdHdr05 *hdr = (WlanCmdHdr05 *)ctx->frame;
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     hdr->cmd = 5;
@@ -1102,7 +1102,7 @@ typedef struct __attribute__((packed)) {
 
 s32 func_0000E180(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
-    WlanCmdHdr1C *hdr = (WlanCmdHdr1C *)((u8 *)ctx + 4);
+    WlanCmdHdr1C *hdr = (WlanCmdHdr1C *)ctx->frame;
 
     memset(hdr, 0, 0xC);
     hdr->cmd = 0x1C;
@@ -1599,7 +1599,7 @@ typedef struct __attribute__((packed)) {
 
 s32 func_0000F39C(SceWlanMac *dev) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
-    WlanCmdHdr03 *hdr = (WlanCmdHdr03 *)((u8 *)ctx + 4);
+    WlanCmdHdr03 *hdr = (WlanCmdHdr03 *)ctx->frame;
     char mac[6];
 
     __builtin_memcpy(mac, D_00013604, 6);
@@ -1633,7 +1633,7 @@ typedef struct __attribute__((packed)) {
 
 s32 func_0000F4B8(SceWlanMac *dev, u32 mode) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
-    WlanCmdHdr05 *hdr = (WlanCmdHdr05 *)((u8 *)ctx + 4);
+    WlanCmdHdr05 *hdr = (WlanCmdHdr05 *)ctx->frame;
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     hdr->cmd = 5;
@@ -1717,7 +1717,7 @@ typedef struct __attribute__((packed)) {
 
 s32 func_0000F5A8(SceWlanMac *dev, u16 * arg1) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
-    WlanCmdHdr1E *hdr = (WlanCmdHdr1E *)((u8 *)ctx + 4);
+    WlanCmdHdr1E *hdr = (WlanCmdHdr1E *)ctx->frame;
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     memset(hdr, 0, 0xC);
@@ -1740,7 +1740,7 @@ s32 func_0000F5A8(SceWlanMac *dev, u16 * arg1) {
 
 s32 func_0000F6C8(SceWlanMac *dev, s32 arg1, u32 arg2) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
-    WlanCmdHdr1E *hdr = (WlanCmdHdr1E *)((u8 *)ctx + 4);
+    WlanCmdHdr1E *hdr = (WlanCmdHdr1E *)ctx->frame;
     u16 tbl[4];
     s32 val;
 
@@ -1768,7 +1768,7 @@ s32 func_0000F6C8(SceWlanMac *dev, s32 arg1, u32 arg2) {
 
 s32 func_0000F81C(SceWlanMac *dev, u32 arg1, char * mac, u16 arg3, u16 arg4, u16 arg5) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
-    WlanCmdHdr12 *hdr = (WlanCmdHdr12 *)((u8 *)ctx + 4);
+    WlanCmdHdr12 *hdr = (WlanCmdHdr12 *)ctx->frame;
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     memset(hdr, 0, 0x18);
@@ -1791,7 +1791,7 @@ s32 func_0000F81C(SceWlanMac *dev, u32 arg1, char * mac, u16 arg3, u16 arg4, u16
 
 s32 func_0000F984(SceWlanMac *dev, char * mac, u16 arg2) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
-    WlanCmdHdrMac16 *hdr = (WlanCmdHdrMac16 *)((u8 *)ctx + 4);
+    WlanCmdHdrMac16 *hdr = (WlanCmdHdrMac16 *)ctx->frame;
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     memset(hdr, 0, 0x10);
@@ -1853,7 +1853,7 @@ s32 func_0000FA98(SceWlanMac *dev, WlanMac6 *mac, s32 arg2, u16 arg3)
 
 s32 func_0000FBC4(SceWlanMac *dev, char * mac, u16 arg2) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
-    WlanCmdHdrMac16 *hdr = (WlanCmdHdrMac16 *)((u8 *)ctx + 4);
+    WlanCmdHdrMac16 *hdr = (WlanCmdHdrMac16 *)ctx->frame;
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     memset(hdr, 0, 0x10);
@@ -1879,7 +1879,7 @@ typedef struct __attribute__((packed)) {
 
 s32 func_0000CFD0(SceWlanMac *dev, void *arg1, u32 arg2, u32 arg3, void *arg4) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
-    WlanCmdHdr2C *hdr = (WlanCmdHdr2C *)((u8 *)ctx + 4);
+    WlanCmdHdr2C *hdr = (WlanCmdHdr2C *)ctx->frame;
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     memset(hdr, 0, 0x67);
@@ -1908,7 +1908,7 @@ typedef struct __attribute__((packed)) {
 
 s32 func_0000FF9C(SceWlanMac *dev) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
-    WlanCmdHdr *hdr = (WlanCmdHdr *)((u8 *)ctx + 4);
+    WlanCmdHdr *hdr = (WlanCmdHdr *)ctx->frame;
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     memset(hdr, 0, 8);
@@ -1926,7 +1926,7 @@ s32 func_0000FF9C(SceWlanMac *dev) {
 
 s32 func_00010068(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
-    WlanCmdHdrReg *hdr = (WlanCmdHdrReg *)((u8 *)ctx + 4);
+    WlanCmdHdrReg *hdr = (WlanCmdHdrReg *)ctx->frame;
 
     if (arg2 > 0xFFFF)
         return -1;
@@ -1953,7 +1953,7 @@ s32 func_00010068(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
 
 s32 func_000101BC(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
-    WlanCmdHdrReg *hdr = (WlanCmdHdrReg *)((u8 *)ctx + 4);
+    WlanCmdHdrReg *hdr = (WlanCmdHdrReg *)ctx->frame;
 
     if (arg2 > 0xFFFF)
         return -1;
@@ -1980,7 +1980,7 @@ s32 func_000101BC(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
 
 s32 func_00010310(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
-    WlanCmdHdrReg *hdr = (WlanCmdHdrReg *)((u8 *)ctx + 4);
+    WlanCmdHdrReg *hdr = (WlanCmdHdrReg *)ctx->frame;
 
     if (arg2 > 0xFFFF)
         return -1;
@@ -2007,7 +2007,7 @@ s32 func_00010310(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
 
 s32 func_00010464(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3, void * arg4) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
-    WlanCmdHdrMem *hdr = (WlanCmdHdrMem *)((u8 *)ctx + 4);
+    WlanCmdHdrMem *hdr = (WlanCmdHdrMem *)ctx->frame;
 
     if (arg3 > 0x80)
         return -2;
@@ -2052,7 +2052,7 @@ typedef struct __attribute__((packed)) {
 
 s32 func_000105B0(SceWlanMac *dev, s32 idx) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
-    WlanCmdHdr22 *hdr = (WlanCmdHdr22 *)((u8 *)ctx + 4);
+    WlanCmdHdr22 *hdr = (WlanCmdHdr22 *)ctx->frame;
     WlanTblEntry tbl[5];
 
     __builtin_memcpy(tbl, D_00019090, sizeof(tbl));
@@ -2095,7 +2095,7 @@ typedef struct __attribute__((packed)) {
 
 s32 func_00010778(SceWlanMac *dev) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
-    WlanCmdHdr *hdr = (WlanCmdHdr *)((u8 *)ctx + 4);
+    WlanCmdHdr *hdr = (WlanCmdHdr *)ctx->frame;
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     memset(hdr, 0, 0x14);
@@ -2114,7 +2114,7 @@ s32 func_00010778(SceWlanMac *dev) {
 
 s32 func_00010850(SceWlanMac *dev, u32 arg1, u32 arg2) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
-    WlanCmdHdr2 *hdr = (WlanCmdHdr2 *)((u8 *)ctx + 4);
+    WlanCmdHdr2 *hdr = (WlanCmdHdr2 *)ctx->frame;
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     memset(hdr, 0, 0x30);
@@ -2134,7 +2134,7 @@ s32 func_00010850(SceWlanMac *dev, u32 arg1, u32 arg2) {
 
 s32 func_00010A20(SceWlanMac *dev, u32 arg1) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
-    WlanCmdHdr *hdr = (WlanCmdHdr *)((u8 *)ctx + 4);
+    WlanCmdHdr *hdr = (WlanCmdHdr *)ctx->frame;
 
     sceKernelWaitSema(ctx->sema, 1, NULL);
     memset(hdr, 0, 0xC);
@@ -2154,7 +2154,7 @@ s32 func_00010A20(SceWlanMac *dev, u32 arg1) {
 
 s32 func_00010B08(SceWlanMac *dev) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
-    WlanCmdHdr *hdr = (WlanCmdHdr *)((u8 *)ctx + 4);
+    WlanCmdHdr *hdr = (WlanCmdHdr *)ctx->frame;
 
     memset(hdr, 0, 8);
     hdr->cmd = 0x49;
@@ -2171,7 +2171,7 @@ s32 func_00010B08(SceWlanMac *dev) {
 
 s32 func_00010BC4(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
-    WlanCmdHdr3 *hdr = (WlanCmdHdr3 *)((u8 *)ctx + 4);
+    WlanCmdHdr3 *hdr = (WlanCmdHdr3 *)ctx->frame;
 
     memset(hdr, 0, 0xC);
     hdr->cmd = 0x41;
@@ -2187,7 +2187,7 @@ s32 func_00010BC4(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
 
 s32 func_00010CD0(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
-    WlanCmdHdr3 *hdr = (WlanCmdHdr3 *)((u8 *)ctx + 4);
+    WlanCmdHdr3 *hdr = (WlanCmdHdr3 *)ctx->frame;
 
     memset(hdr, 0, 0xC);
     hdr->cmd = 0x42;
@@ -2203,7 +2203,7 @@ s32 func_00010CD0(SceWlanMac *dev, u32 arg1, u32 arg2, u32 arg3) {
 
 s32 func_00010DCC(SceWlanMac *dev, u32 arg1, u32 arg2) {
     SceWlanMlmeBuf *ctx = dev->sync->buf;
-    WlanCmdHdr2 *hdr = (WlanCmdHdr2 *)((u8 *)ctx + 4);
+    WlanCmdHdr2 *hdr = (WlanCmdHdr2 *)ctx->frame;
 
     memset(hdr, 0, 0xC);
     hdr->cmd = 0x47;
