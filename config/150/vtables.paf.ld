@@ -1354,3 +1354,7 @@ func_00002EBC = _ZN9View_2890C1EPK12ViewArg_2890;
 func_0000ED28 = _ZN11Action_ED283RunEv;
 func_00079878 = _ZN20PhSTextStyle_Ctor150C2Ef;
 func_000D1390 = _ZN20PhSTextStyle_Ctor150C1Ef;
+func_000C786C = _ZN19PhHandler_C786C_1506HandleEPN3paf7PhEventE;
+func_00071190 = _ZN8TH_711909RunTimersEv;
+func_000D3E2C = _ZN13Obj_D3E2C_1509GetOffsetEjPf;
+func_000D527C = _ZN18JobQueue_D527C_1507ProcessEv;

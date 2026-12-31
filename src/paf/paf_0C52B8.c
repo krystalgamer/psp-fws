@@ -1925,7 +1925,36 @@ int paf::PhHandler::HandleFocusOutEvent(paf::PhEvent *e) {
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler19HandleFocusOutEventEPNS_7PhEventE);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct PhEvent_C786C {
+    void *vt;
+    u8 body[0x1C];
+    PhEvent_C786C(u32 a, u32 b, u32 c, s32 d, s32 e, s32 f, s32 g) {
+        new (this) paf::PhEvent(a, b, c, d, e, f, g);
+    }
+    ~PhEvent_C786C() { vt = &D_0016EE68; }
+};
+struct PhHandler_C786C_150 : paf::PhHandler {
+    s32 Handle(paf::PhEvent *ev);
+};
+s32 PhHandler_C786C_150::Handle(paf::PhEvent *ev) {
+    paf::PhHandler *cur = D_001A5400;
+    ev->type = (ev->type & 0xFFF0FFFF) | 0x20000;
+    if (this == cur && (this->unk10 & 0x10)) {
+        return 0;
+    }
+    if (cur != 0) {
+        PhEvent_C786C e(0x82, 0x100000, 0, 0, 0, 0, 0);
+        if (cur->vfunc14((paf::PhEvent *)&e) < 0) return -1;
+    }
+    if (this->vIsInherit((const char *)paf::PhWidget::WidgetType())) {
+        ((void (*)(void *))func_000C3D20)(this);
+    }
+    this->unk10 |= 0x10;
+    this->DoCallBack(0x20001, ev);
+    return 1;
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C786C);
 #endif
 
@@ -2377,7 +2406,63 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler9IsTimerCBEi);
 #endif
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Timer_71190 {
+    u8 pad00[0x1C];
+    s32 state;
+    s32 State() const { return state; }
+};
+struct TimerSlot_71190 {
+    u32 id;
+    Timer_71190 timer;
+    u8 pad24[4];
+    void (*cb)(void *, void *, u32, void *);
+    void *arg;
+};
+struct TNode_71190 {
+    TNode_71190 *prev;
+    TNode_71190 *next;
+    TimerSlot_71190 val;
+};
+struct TIter_71190 {
+    TNode_71190 *n;
+    TIter_71190() : n(0) {}
+    TIter_71190(TNode_71190 *x) : n(x) {}
+    TIter_71190(const TIter_71190 &o) : n(o.n) {}
+    ~TIter_71190() {}
+    TIter_71190 operator--(int) { TIter_71190 t(*this); n = n->prev; return t; }
+    bool operator!=(const TIter_71190 &o) const { return n != o.n; }
+    TimerSlot_71190 &operator*() const { return n->val; }
+};
+struct TList_71190 {
+    TNode_71190 *head;
+    TIter_71190 begin() const { return TIter_71190(head->next); }
+    TIter_71190 end() const { return TIter_71190(head); }
+};
+struct TH_71190 {
+    u8 pad00[0x12];
+    u16 flags12;
+    u8 pad14[0x18C];
+    TList_71190 timers;
+    u8 pad1A4[8];
+    TIter_71190 cur;
+    s32 RunTimers();
+};
+s32 TH_71190::RunTimers() {
+    if (flags12 & 1) {
+        return 1;
+    }
+    cur = timers.end();
+    while (cur-- != timers.begin()) {
+        TimerSlot_71190 &slot = *cur;
+        if (slot.cb != 0 && ((slot.id & 0x1000000) || slot.timer.State() == 2)) {
+            slot.cb(this, &slot.timer, slot.id, slot.arg);
+        }
+    }
+    cur = TIter_71190(0);
+    return 0;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00071190);
 #endif
 
@@ -2452,7 +2537,6 @@ struct DList_713BC {
 extern "C" {
 extern DIter_713BC D_00127164;
 void func_00071258(s32);
-void func_00071190(s32);
 }
 extern "C" void func_000713BC(void) {
     DIter_713BC it;
@@ -2464,7 +2548,7 @@ extern "C" void func_000713BC(void) {
     D_00127164 = ((DList_713BC *)&D_00127158)->begin();
     while (D_00127164 != ((DList_713BC *)&D_00127158)->end()) {
         it = D_00127164++;
-        func_00071190(*it);
+        ((TH_71190 *)*it)->RunTimers();
     }
     D_00127164.n = 0;
 }
@@ -7124,7 +7208,8 @@ struct PhText_D0D3C_150 {
     u8 pad17C[0xC];
     u32 flags188;
 };
-extern "C" void func_000D3E2C(void *, u32, void *);
+struct Obj_D3E2C_150;
+extern "C" s32 func_000D3E2C(Obj_D3E2C_150 *, u32, float *);
 
 static inline __attribute__((always_inline)) void updateCurLine_D0D3C(PhText_D0D3C_150 *text) {
     if ((text->flags188 & 0x20) == 0) {
@@ -7139,7 +7224,7 @@ static inline __attribute__((always_inline)) void updateCurLine_D0D3C(PhText_D0D
             }
         }
         if (text->curLine < n) {
-            func_000D3E2C(&text->chunks[(s32) text->curLine >> 3][text->curLine & 7], text->curPos, &text->unk16C);
+            func_000D3E2C((Obj_D3E2C_150 *)&text->chunks[(s32) text->curLine >> 3][text->curLine & 7], text->curPos, (float *)&text->unk16C);
         }
     }
 }
@@ -9030,7 +9115,55 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007C4B0);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D3D70);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Sub8_D3E2C_150 {
+    s32 f00;
+    float f04;
+};
+struct WStr_D3E2C_150 {
+    u16 *ptr;
+    u16 operator[](u32 i) const { return *(u16 *)((u8 *)ptr + (i << 1)); }
+};
+struct Sub_D3E2C_150 {
+    u8 pad00[0x34];
+    WStr_D3E2C_150 str34;
+    u8 pad38[0x08];
+    u8 f40[0x14];
+    float f54;
+    u8 pad58[0x10];
+    u8 f68[4];
+};
+struct Obj_D3E2C_150 {
+    Sub_D3E2C_150 *sub;
+    s32 state;
+    Sub8_D3E2C_150 *f08;
+    u8 pad0C[0x0C];
+    s32 f18;
+    s32 *arr1C;
+    u8 pad20[0x08];
+    u32 f28;
+    u32 f2C;
+    s32 GetOffset(u32 idx, float *out);
+};
+s32 Obj_D3E2C_150::GetOffset(u32 idx, float *out) {
+    if (f08 == 0 || state < 3) {
+        return 0;
+    }
+    if (idx < f28 || idx > f2C + 1) {
+        return 0;
+    }
+    s32 pos = f18 + arr1C[(idx - f28) * 2];
+    if (idx > f28) {
+        u32 prev = idx - 1;
+        u16 c0 = sub->str34[prev];
+        u16 c1 = sub->str34[idx];
+        s32 k = func_0007C0CC(&sub->f40[0], &sub->f68[0], c0, c1);
+        pos -= k / 2;
+    }
+    *out = (float)pos * 0.015625f * sub->f54 + f08->f04;
+    return 1;
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D3E2C);
 #endif
 
@@ -9815,7 +9948,71 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D51C4);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION < 200
+struct JobNode_D527C_150 {
+    JobNode_D527C_150 *next;
+    JobNode_D527C_150 *prev;
+    void *item;
+};
+struct JobList_D527C_150 {
+    JobNode_D527C_150 *head;
+    s32 count;
+    bool empty() const { return count == 0; }
+    void *back() { return head->prev->item; }
+    void pop_back() { ((void (*)(JobList_D527C_150 *))func_000D5644)(this); }
+};
+struct JobItem_D527C_150 {
+    u8 pad00[0x18C];
+    u8 unk18C;
+};
+struct JobQueue_D527C_150 {
+    u8 pad0[0x8];
+    JobList_D527C_150 queue;
+    u8 pad10[0x4];
+    JobList_D527C_150 doneList;
+    u8 pad1C[0x4];
+    void *current;
+    s32 sema;
+    s32 cond;
+    u8 pad2C[0x4];
+    volatile u8 stop;
+    u8 unk31;
+    void Process();
+};
+extern "C" void func_000CEF14(void *);
+void JobQueue_D527C_150::Process() {
+    void *item;
+    sceKernelWaitSema(sema, 1, 0);
+    while (stop == 0) {
+        while (stop == 0 && queue.empty()) {
+            func_000BF220((paf::Cond *)&cond);
+        }
+        if (stop != 0) {
+            break;
+        }
+        item = queue.back();
+        queue.pop_back();
+        current = item;
+        unk31 = 0;
+        sceKernelSignalSema(sema, 1);
+        if (item != NULL) {
+            func_000CEF14(item);
+        }
+        sceKernelWaitSema(sema, 1, 0);
+        if (item != NULL) {
+            if (unk31 == 0 || ((JobItem_D527C_150 *)item)->unk18C != 0) {
+                func_000D56A0((Hd *)&doneList, (s32 *)&item);
+            } else {
+                func_00078D18((Obj_78D18 *)item);
+            }
+            current = NULL;
+        }
+    }
+    sceKernelSignalSema(sema, 1);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D527C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D53C8);
 

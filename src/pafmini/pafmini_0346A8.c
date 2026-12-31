@@ -6553,7 +6553,63 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler9IsTimerCBEi);
 #endif
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Timer_5CF6C {
+    u8 pad00[0x1C];
+    s32 state;
+    s32 State() const { return state; }
+};
+struct TimerSlot_5CF6C {
+    u32 id;
+    Timer_5CF6C timer;
+    u8 pad24[4];
+    void (*cb)(void *, void *, u32, void *);
+    void *arg;
+};
+struct TNode_5CF6C {
+    TNode_5CF6C *prev;
+    TNode_5CF6C *next;
+    TimerSlot_5CF6C val;
+};
+struct TIter_5CF6C {
+    TNode_5CF6C *n;
+    TIter_5CF6C() : n(0) {}
+    TIter_5CF6C(TNode_5CF6C *x) : n(x) {}
+    TIter_5CF6C(const TIter_5CF6C &o) : n(o.n) {}
+    ~TIter_5CF6C() {}
+    TIter_5CF6C operator--(int) { TIter_5CF6C t(*this); n = n->prev; return t; }
+    bool operator!=(const TIter_5CF6C &o) const { return n != o.n; }
+    TimerSlot_5CF6C &operator*() const { return n->val; }
+};
+struct TList_5CF6C {
+    TNode_5CF6C *head;
+    TIter_5CF6C begin() const { return TIter_5CF6C(head->next); }
+    TIter_5CF6C end() const { return TIter_5CF6C(head); }
+};
+struct TH_5CF6C {
+    u8 pad00[0x12];
+    u16 flags12;
+    u8 pad14[0x18C];
+    TList_5CF6C timers;
+    u8 pad1A4[8];
+    TIter_5CF6C cur;
+    s32 RunTimers();
+};
+s32 TH_5CF6C::RunTimers() {
+    if (flags12 & 1) {
+        return 1;
+    }
+    cur = timers.end();
+    while (cur-- != timers.begin()) {
+        TimerSlot_5CF6C &slot = *cur;
+        if (slot.cb != 0 && ((slot.id & 0x1000000) || slot.timer.State() == 2)) {
+            slot.cb(this, &slot.timer, slot.id, slot.arg);
+        }
+    }
+    cur = TIter_5CF6C(0);
+    return 0;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005CF6C);
 #endif
 
@@ -6614,7 +6670,6 @@ struct DList_5D198 {
 extern "C" {
 extern DIter_5D198 D_000FD240;
 void func_0005D034(s32);
-void func_0005CF6C(s32);
 }
 extern "C" void func_0005D198(void) {
     DIter_5D198 it;
@@ -6626,7 +6681,7 @@ extern "C" void func_0005D198(void) {
     D_000FD240 = ((DList_5D198 *)&D_000FD234)->begin();
     while (D_000FD240 != ((DList_5D198 *)&D_000FD234)->end()) {
         it = D_000FD240++;
-        func_0005CF6C(*it);
+        ((TH_5CF6C *)*it)->RunTimers();
     }
     D_000FD240.n = 0;
 }
@@ -7709,7 +7764,8 @@ struct Txt_4C594 {
     void Method();
 };
 
-extern "C" void func_0004F6EC(void *, u32, void *);
+struct Obj_4F6EC_150;
+extern "C" s32 func_0004F6EC(Obj_4F6EC_150 *, u32, float *);
 
 struct Txt_634EC {
     u8 pad0[0x144];
@@ -11307,7 +11363,8 @@ struct PhText_4C5FC_150 {
     u8 pad17C[0xC];
     u32 flags188;
 };
-extern "C" void func_0004F6EC(void *, u32, void *);
+struct Obj_4F6EC_150;
+extern "C" s32 func_0004F6EC(Obj_4F6EC_150 *, u32, float *);
 
 static inline __attribute__((always_inline)) void updateCurLine_4C5FC(PhText_4C5FC_150 *text) {
     if ((text->flags188 & 0x20) == 0) {
@@ -11322,7 +11379,7 @@ static inline __attribute__((always_inline)) void updateCurLine_4C5FC(PhText_4C5
             }
         }
         if (text->curLine < n) {
-            func_0004F6EC(&text->chunks[(s32) text->curLine >> 3][text->curLine & 7], text->curPos, &text->unk16C);
+            func_0004F6EC((Obj_4F6EC_150 *)&text->chunks[(s32) text->curLine >> 3][text->curLine & 7], text->curPos, (float *)&text->unk16C);
         }
     }
 }
@@ -13329,7 +13386,56 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0006824C);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004F630);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Sub8_4F6EC_150 {
+    s32 f00;
+    float f04;
+};
+struct WStr_4F6EC_150 {
+    u16 *ptr;
+    u16 operator[](u32 i) const { return *(u16 *)((u8 *)ptr + (i << 1)); }
+};
+struct Sub_4F6EC_150 {
+    u8 pad00[0x34];
+    WStr_4F6EC_150 str34;
+    u8 pad38[0x08];
+    u8 f40[0x14];
+    float f54;
+    u8 pad58[0x10];
+    u8 f68[4];
+};
+struct Obj_4F6EC_150 {
+    Sub_4F6EC_150 *sub;
+    s32 state;
+    Sub8_4F6EC_150 *f08;
+    u8 pad0C[0x0C];
+    s32 f18;
+    s32 *arr1C;
+    u8 pad20[0x08];
+    u32 f28;
+    u32 f2C;
+    s32 GetOffset(u32 idx, float *out);
+};
+extern "C" s32 func_00068010(void *, void *, u16, u16);
+s32 Obj_4F6EC_150::GetOffset(u32 idx, float *out) {
+    if (f08 == 0 || state < 3) {
+        return 0;
+    }
+    if (idx < f28 || idx > f2C + 1) {
+        return 0;
+    }
+    s32 pos = f18 + arr1C[(idx - f28) * 2];
+    if (idx > f28) {
+        u32 prev = idx - 1;
+        u16 c0 = sub->str34[prev];
+        u16 c1 = sub->str34[idx];
+        s32 k = func_00068010(&sub->f40[0], &sub->f68[0], c0, c1);
+        pos -= k / 2;
+    }
+    *out = (float)pos * 0.015625f * sub->f54 + f08->f04;
+    return 1;
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004F6EC);
 #endif
 
@@ -13999,7 +14105,71 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050A84);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION < 200
+struct JobNode_50B3C_150 {
+    JobNode_50B3C_150 *next;
+    JobNode_50B3C_150 *prev;
+    void *item;
+};
+struct JobList_50B3C_150 {
+    JobNode_50B3C_150 *head;
+    s32 count;
+    bool empty() const { return count == 0; }
+    void *back() { return head->prev->item; }
+    void pop_back() { ((void (*)(JobList_50B3C_150 *))func_00050F04)(this); }
+};
+struct JobItem_50B3C_150 {
+    u8 pad00[0x18C];
+    u8 unk18C;
+};
+struct JobQueue_50B3C_150 {
+    u8 pad0[0x8];
+    JobList_50B3C_150 queue;
+    u8 pad10[0x4];
+    JobList_50B3C_150 doneList;
+    u8 pad1C[0x4];
+    void *current;
+    s32 sema;
+    s32 cond;
+    u8 pad2C[0x4];
+    volatile u8 stop;
+    u8 unk31;
+    void Process();
+};
+extern "C" void func_0004A7D4(void *);
+void JobQueue_50B3C_150::Process() {
+    void *item;
+    sceKernelWaitSema(sema, 1, 0);
+    while (stop == 0) {
+        while (stop == 0 && queue.empty()) {
+            func_000A476C((void *)&cond);
+        }
+        if (stop != 0) {
+            break;
+        }
+        item = queue.back();
+        queue.pop_back();
+        current = item;
+        unk31 = 0;
+        sceKernelSignalSema(sema, 1);
+        if (item != NULL) {
+            func_0004A7D4(item);
+        }
+        sceKernelWaitSema(sema, 1, 0);
+        if (item != NULL) {
+            if (unk31 == 0 || ((JobItem_50B3C_150 *)item)->unk18C != 0) {
+                func_00050F60((H_00050F60 *)&doneList, (s32 *)&item);
+            } else {
+                func_00064AB4((Obj_64AB4 *)item);
+            }
+            current = NULL;
+        }
+    }
+    sceKernelSignalSema(sema, 1);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050B3C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00050C88);
 
