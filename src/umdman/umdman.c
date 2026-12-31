@@ -2073,9 +2073,36 @@ s32 sceUmdManValidateUMD(s32 unused, s32 *param) {
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION == 102
+s32 func_00001894(SceUmdDrive *drive) {
+    SceAtaCmdState state;
+    s32 ret;
+
+    if (drive == NULL || drive->ataDrive == NULL)
+        return 0x80010016;
+    ret = func_000090CC(drive);
+    if (ret != 0)
+        return ret;
+    drive->ataDrive->protocol = 1;
+    drive->ataDrive->cmdState = &state;
+    state.driveStat = 1;
+    ret = sceAtaExecPacketCmdIE(drive->ataDrive, 1, 0x2000, 0, 0, 0, NULL);
+    if (ret != 0) {
+        sceUmdMan_driver_815AA6D3(drive);
+        return ret;
+    }
+    sceUmdMan_driver_815AA6D3(drive);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/umdman", func_00001894);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 sceUmdManUMDDrivePreStart(void) {
     s32 temp_s0;
 
