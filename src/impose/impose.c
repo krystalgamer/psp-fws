@@ -2076,10 +2076,10 @@ s32 func_0000131C(s32 ev, char *name, void *param, s32 *result) {
         } else {
             G_IMPOSE->unk40 = 0;
         }
-        G_IMPOSE->unk74_102 = 1;
         G_IMPOSE->unk98 = 100;
         G_IMPOSE->unk9C = 1;
         G_IMPOSE->unkB0 = 0;
+        G_IMPOSE->unk74_102 = 1;
         break;
     }
     return 0;
@@ -2212,80 +2212,7 @@ s32 sceImposeEnd(void) {
 INCLUDE_ASM("nonmatchings/impose", func_00001614);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_000015CC(s32 ev, char *name, void *param, s32 *result) {
-    u32 pad[4];
-
-    switch (ev) {
-    case 0x200:
-        if (G_IMPOSE->unk90 == 0) {
-            G_IMPOSE->unk8C = 1;
-            func_00000000(8);
-            do {
-                sceKernelDelayThread(100000);
-            } while (G_IMPOSE->unk8C != 0);
-        }
-        break;
-    case 0x400:
-        sceImposeSuspend();
-        break;
-    case 0x402:
-        if (G_IMPOSE->unk90 != 0) {
-            s32 elapsed = sceKernelGetSystemTimeLow() - G_IMPOSE->unkC0;
-            if (elapsed < 5000000) {
-                return -1;
-            }
-            sceDisplayDisable();
-        }
-        sceKernelDisableSubIntr(0x1E, 0x14);
-        break;
-    case 0x4000:
-        if ((G_IMPOSE->unk58 & 2) && G_IMPOSE->unk58 >= 0) {
-            G_IMPOSE->unk58 = 1;
-            if (G_IMPOSE->unkC8 != 0) {
-                sceDisplay_driver_63E22A26(0, 0, 0x200, 1, 1);
-                G_IMPOSE->unkC8 = 0;
-            }
-            func_00001DAC();
-        }
-        break;
-    case 0x1000F:
-        G_IMPOSE->unk74_150_0 = 1;
-        G_IMPOSE->unk90 = 0;
-        G_IMPOSE->unk70 = 0;
-        sceDisplayEnable();
-        G_IMPOSE->unk94 = 0;
-#if FW_VERSION >= 152
-        G_IMPOSE->unk74 = 0;
-        G_IMPOSE->unk7C = 0;
-#endif
-        if (G_IMPOSE->unk84 != 0) {
-            func_00001DAC();
-            func_00000120(0);
-            func_00002C10(2, 1);
-            G_IMPOSE->unk98 = 0;
-            G_IMPOSE->unk70 |= 0x40000000;
-        }
-        sceKernelEnableSubIntr(0x1E, 0x14);
-        break;
-    case 0x100000:
-        sceCtrlPeekBufferPositive(pad, 1);
-        if (pad[1] & 0x80000) {
-            G_IMPOSE->unk40_150_0 = 1;
-        } else {
-            G_IMPOSE->unk40_150_0 = 0;
-        }
-        G_IMPOSE->unk74_150_0 = 1;
-        G_IMPOSE->unk98_150_0 = 100;
-        G_IMPOSE->unk98_150_1 = 1;
-        G_IMPOSE->unkB0 = 0;
-        break;
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/impose", func_000015CC);
 #endif
 
