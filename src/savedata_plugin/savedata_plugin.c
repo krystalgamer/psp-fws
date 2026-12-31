@@ -335,7 +335,7 @@ extern "C" const paf::EventFunctionEntry D_00021FC8[];
 extern "C" u8 D_00021FB8[];
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_000001D0(paf::View *view) {
     D_00021C9C = view;
     paf::View *sys = (paf::View *) paf::View::Find("system_plugin");
@@ -363,7 +363,7 @@ void func_000001D0(paf::View *view) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 282
+#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000001D0);
 #endif
 

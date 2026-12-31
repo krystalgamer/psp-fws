@@ -36,11 +36,14 @@ typedef struct SdSaveParam {
     s32 mode;
     s32 unk34;
     u32 overwrite;
-    u8 pad3C[0x24];
+    u8 titleId[0x10];           /* 0x3C */
+    char saveName[0x14];        /* 0x4C */
     s32 unk60;
-    u8 pad64[0x18];
+    char fileName[0x10];        /* 0x64 */
+    void *dataBuf;              /* 0x74 */
+    u32 dataBufSize;
     u32 dataSize;
-    u8 pad80[0x80];
+    char title[0x80];           /* 0x80: PARAM.SFO texts */
     s32 unk100;
     u8 pad104[0x480];
     SdFileData icon0;
@@ -220,14 +223,6 @@ typedef struct SuMemBuf {
     u32 unk38;
 } SuMemBuf;
 
-typedef struct SuIoJob {
-    u8 pad0[0x34];
-    s32 unk34;
-    u8 pad38[0x3C];
-    s32 unk74;
-    s32 unk78;
-    s32 unk7C;
-} SuIoJob;
 
 typedef struct SuSfoData {
     void *data;

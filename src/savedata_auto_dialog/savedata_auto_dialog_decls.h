@@ -1141,14 +1141,6 @@ typedef struct SuList {
     s32 count;
 } SuList;
 
-/* two (a, b) pairs compared by func_00012C64 (real type unknown) */
-typedef struct SuPair120 {
-    u8 unk0[0x11C];
-    s32 unk11C;
-    s32 unk120;
-    s32 unk124;
-    s32 unk128;
-} SuPair120;
 
 typedef struct SuRdr {
     u8 unk0[0xC];
@@ -1779,7 +1771,7 @@ s32 Job_isCanceled(s32);
 M2C_UNK func_00000000(...);
 void func_0000010C(void);
 #if FW_VERSION == 100
-s32 func_0000015C(u8 *p);
+s32 func_0000015C(SdSaveParam *p);
 #else
 void func_0000015C(void);
 #endif
@@ -1856,7 +1848,7 @@ s32 func_00000AF4(void *ctx);
 s32 func_00002290(void);
 s32 func_00002298(void);
 s32 func_00002D00(const char *name, void *out);
-s32 func_000044D4(void *p);
+s32 func_000044D4(SuRdr *p);
 s32 func_00004AD0(const char *a, const char *b);
 s32 sceIoChstat(const char *path, void *st, s32 bits);
 s32 sceUmdCheckMedium(void);
@@ -1864,7 +1856,7 @@ s32 sceUmdGetDiscInfo(void *info);
 s32 sce_paf_private_snprintf(char *buf, s32 len, const char *fmt, ...);
 u32 func_00000CE4(s32 arg0, SuStateObj *arg1, u32 arg2);
 #if FW_VERSION < 201
-s32 func_00000FCC(const char *dirName, u8 *param, s32 *outNeeded);
+s32 func_00000FCC(const char *dirName, SdSaveParam *param, s32 *outNeeded);
 #else
 s32 func_00000FCC(s32 arg0);
 #endif
@@ -1889,7 +1881,7 @@ s32 func_00000DB4(SdSaveParam *o, u8 *out);
 s32 func_00001AF8(s32 err);
 s32 func_00001DE4(s32 err, s32 mode);
 s32 sceUtility_private_19461966(void);
-s32 func_000015B0(const char *dirName, u8 *param, s32 *outNeeded);
+s32 func_000015B0(const char *dirName, SdSaveParam *param, s32 *outNeeded);
 s32 func_000026B0(void);
 s32 func_00004AD0(const char *dirName, const char *fileName);
 s32 func_00004E48(const char *oldName, const char *newName);
@@ -2449,7 +2441,7 @@ s32 func_00012FEC(const char *name, s32 chunk);
 s32 func_00013224(SuRdr *p, void *buf, s32 unused2, s32 unused3);
 const char *func_00013290(const char *s, s32 *out);
 const char *func_00013360(const char *s, s32 *out);
-s32 func_0001345C(SuPair120 *arg0);
+s32 func_0001345C(SuRdr *arg0);
 s32 func_000134CC(SuConfig8 *arg0);
 M2C_UNK *func_0001351C(void);
 s32 func_00013528(s32 arg0);
@@ -2460,12 +2452,12 @@ void func_0001370C(s32 vpl);
 void *func_00013748(s32 size);
 s32 func_00013804(void *p);
 void *func_00013898(void *dst, const void *src, u32 n);
-s32 func_000138E8(SuPair120 *p);
+s32 func_000138E8(SuRdr *p);
 #if FW_VERSION < 201
 s32 func_0001391C(SuStateObj *arg0, s32 * arg1, s32 * arg2);
 #endif
 void *func_0001392C(void *dst, s32 c, u32 n);
-s32 func_00013954(void *o, char *buf, s32 size);
+s32 func_00013954(SuRdr *o, char *buf, s32 size);
 s32 func_000139A4(const char *a, const char *b, u32 n);
 s32 func_000139D0(SuRdr *p, const char *dir);
 s32 func_00013A10(void);
@@ -2849,9 +2841,9 @@ extern "C" s32 func_00000D2C(s32 a, void *b, s32 type, u32 d, s32 *out);
 
 extern "C" s32 func_00000DE0(s32 a, SuStateObj *obj, s32 type, u32 d, s32 *out);
 
-extern "C" s32 func_00000A9C(s32 a, u8 *obj, u32 d, u32 *mask);
+extern "C" s32 func_00000A9C(s32 a, SdSaveParam *obj, u32 d, u32 *mask);
 
-extern "C" s32 func_00000BC0(s32 a, u8 *obj, u32 d, u32 *mask);
+extern "C" s32 func_00000BC0(s32 a, SdSaveParam *obj, u32 d, u32 *mask);
 
 /* a key -> value table (16-byte entries; real type unknown) */
 typedef struct SuKeyEntry {
@@ -2902,7 +2894,7 @@ extern "C" s32 func_00002888(SuPageCtx *obj, SdPreviewLoader *obj2);
 
 
 #endif
-extern "C" s32 func_000007A0(SuIoJob *o, s32 fd, s32 c, s32 d, s32 e);
+extern "C" s32 func_000007A0(SdSaveParam *o, s32 fd, s32 c, s32 d, s32 e);
 extern "C" s32 func_0000C5D0(SuKeyTable *t, s32 key);
 extern "C" void func_00002EE4(paf::PhWidget *w, SuPageCtx *obj, bool show);
 #if FW_VERSION < 150
