@@ -1182,9 +1182,89 @@ s32 VideoStateObj::Method_3AB08(s32 *out) {
     ((CMutex *)((u8 *) this + (0x9C + LAYOUT_103_P4 + LAYOUT_150_M40)))->Unlock();
     return 0;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003F088);
+#if FW_VERSION == 150
+struct StreamInfo_3ABF0 {
+    s32 langHi;
+    s32 langLo;
+    s32 cur;
+    s32 total;
+    s32 extra;
+    u8 isFirst;
+};
 
+s32 VideoStateObj::Method_3ABF0(StreamInfo_3ABF0 *out) {
+    s32 ret = 0;
+    if (this->streamLang[1] == 0) {
+        ret = 0x501;
+        out->cur = 1;
+        out->total = 0;
+        out->langHi = 0;
+        out->langLo = 0;
+        out->isFirst = 0;
+    } else {
+#if FW_VERSION >= 103
+        s32 idx = (this->unk3C0 + 1) & 0xF;
+#else
+        s32 idx = this->unk3C0 + 1;
+#endif
+        if (this->streamLang[idx] == 0) {
+            idx = 0;
+        }
+        s32 n = idx + 1;
+        out->cur = n;
+        out->total = n;
+        out->langHi = ((u8 *)&this->streamLang[idx])[1];
+        out->isFirst = (idx == 0);
+        out->langLo = ((u8 *)&this->streamLang[idx])[0];
+    }
+    out->extra = 0x3031;
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 152
+struct StreamInfo_3ABF0 {
+    s32 langHi;
+    s32 langLo;
+    s32 cur;
+    s32 total;
+    s32 extra;
+    u8 isFirst;
+};
+
+s32 VideoStateObj::Method_3ABF0(StreamInfo_3ABF0 *out) {
+    s32 ret = 0;
+    if (this->streamLang[1] == 0) {
+        ret = 0x501;
+        out->cur = 1;
+        out->total = 0;
+        out->langHi = 0;
+        out->langLo = 0;
+        out->isFirst = 0;
+    } else {
+#if FW_VERSION >= 103
+        s32 idx = (this->unk3C0 + 1) & 0xF;
+#else
+        s32 idx = this->unk3C0 + 1;
+#endif
+        if (this->streamLang[idx] == 0) {
+            idx = 0;
+        }
+        s32 n = idx + 1;
+        out->cur = n;
+        out->total = n;
+        out->langHi = ((u8 *)&this->streamLang[idx])[1];
+        out->isFirst = (idx == 0);
+        out->langLo = ((u8 *)&this->streamLang[idx])[0];
+    }
+    out->extra = 0x3031;
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003F11C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003F2B4);
@@ -1668,7 +1748,7 @@ s32 func_0003AA88(VidMtx9C *a0, s32 *a1, s32 *a2) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150
 struct StreamInfo_3ABF0 {
     s32 langHi;
     s32 langLo;
@@ -1723,7 +1803,11 @@ s32 VideoStateObj::Method_3ABF0(StreamInfo_3ABF0 *out) {
         out->langLo = 0;
         out->isFirst = 0;
     } else {
+#if FW_VERSION >= 103
+        s32 idx = (this->unk3C0 + 1) & 0xF;
+#else
         s32 idx = this->unk3C0 + 1;
+#endif
         if (this->streamLang[idx] == 0) {
             idx = 0;
         }
@@ -1948,7 +2032,34 @@ s32 VideoStateObj::Method_3AB08(s32 *out) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003ABF0);
+s32 VideoStateObj::Method_3ABF0(StreamInfo_3ABF0 *out) {
+    s32 ret = 0;
+    if (this->streamLang[1] == 0) {
+        ret = 0x501;
+        out->cur = 1;
+        out->total = 0;
+        out->langHi = 0;
+        out->langLo = 0;
+        out->isFirst = 0;
+    } else {
+#if FW_VERSION >= 103
+        s32 idx = (this->unk3C0 + 1) & 0xF;
+#else
+        s32 idx = this->unk3C0 + 1;
+#endif
+        if (this->streamLang[idx] == 0) {
+            idx = 0;
+        }
+        s32 n = idx + 1;
+        out->cur = n;
+        out->total = n;
+        out->langHi = ((u8 *)&this->streamLang[idx])[1];
+        out->isFirst = (idx == 0);
+        out->langLo = ((u8 *)&this->streamLang[idx])[0];
+    }
+    out->extra = 0x3031;
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003DA40);
 
@@ -4718,7 +4829,253 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00043E88);
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00043EC4);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 150
+extern "C" {
+extern char D_00045018[], D_00045024[], D_00045030[], D_0004503C[], D_00045048[], D_00045054[], D_0004505C[];
+extern u8 *D_00045A6C;
+extern s32 D_000463A8;
+extern u8 *D_000463AC[3];
+void func_0003E79C(CThread *);
+void func_0003EED8(char *);
+s32 sceMpegQueryMemSize(s32);
+s32 sceMpegCreate(void *, void *, s32, void *, s32, s32, s32);
+s32 sceMpegInitAu(void *, s32, Au3C270 *);
+s32 sceMpeg_11CAB459(void *, s32 *, s32 *);
+}
+
+
+struct FixedPoolAvc {
+    AvcBuf38E8C buf[3];
+    Cp_paf pool;
+    FixedPoolAvc() : pool((void *)buf, 3, sizeof(AvcBuf38E8C)) {}
+};
+
+struct FixedPoolAtrac {
+    AtracBuf38E8C buf[4];
+    Cp_paf pool;
+    FixedPoolAtrac() : pool((void *)buf, 4, sizeof(AtracBuf38E8C)) {}
+};
+
+struct FixedPoolPcm {
+    PcmBuf38E8C buf[2];
+    Cp_paf pool;
+    FixedPoolPcm() : pool((void *)buf, 2, sizeof(PcmBuf38E8C)) {}
+};
+
+
+class Class_000450B0 : public Base45158, public Class_00043FD0_NV, public Class_00043FF0_NV {
+public:
+    s32 state90;
+    s32 pad94;
+    s32 pad98;
+    Class_00044158 m9C;
+    u8 bufA4[0x28];
+    Class_00044158 mCC;
+    u8 padD4[0xC];
+    u8 bufE0[0x344];
+    u8 buf424[0x344];
+    s32 pad768;
+    s32 m76C;
+    s32 m770;
+    s32 m774;
+    s32 pad778;
+    s32 m77C;
+    s32 pad780;
+    s32 pad784;
+    s32 idx788[3];
+    u8 pad794[0xC];
+    FixedPoolAvc avcPool;
+    FixedPoolAtrac atracPool;
+    FixedPoolPcm pcmPool;
+    void *mpeg940;
+    u8 *mpegBuf944;
+    s32 mpegMemSize948;
+    u8 *ddrTop94C;
+    s32 pad950;
+    void *ringbuf954;
+    u8 buf958[0x24];
+    u8 buf97C[0x20];
+    u8 buf99C[0x80];
+    Thread38E8C thread;
+    Class_000450B0();
+    virtual ~Class_000450B0();
+};
+
+struct Dev3D364 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual s32 v0C(u8);
+    virtual void v10();
+    virtual void v14();
+    virtual void v18(u32);
+    virtual void v1C(u32 *);
+    virtual void v20();
+    virtual void v24(u32, u32 *, u32 *);
+    virtual void v28(u32, s32, void *);
+    virtual void v2C(s32, void *);
+    virtual void v30();
+    virtual s32 v34(s32, u32 *, u32 *);
+    virtual s32 v38();
+};
+
+struct Obj3D364 {
+    u8 pad0[0x94];
+    Dev3D364 *m94;
+    const char *m98;
+    u8 pad9C[0x768 - 0x9C];
+    u32 m768;
+    s32 Method_3D364(struct Req3D364 *req, struct Out3D364 *out);
+};
+
+struct Req3D364 {
+    union {
+        u8 b0;
+        u32 w0;
+    };
+    u32 w4;
+    u8 pad8[0x1C];
+    bool b24;
+};
+
+struct PrimHolder { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; paf::PhSPrim prim; 
+ void draw(paf::PhWidget *w) {
+    if (__builtin_expect(w != 0, 0)) {
+        vec4 v = *(vec4 *)((char *)w + 0x210);
+        v.w *= *(float *)((char *)w + 0x208);
+        prim.Render(w, v);
+    }
+ }
+ void DrawSelf();
+};
+
+void PrimHolder::DrawSelf() { draw(w); }
+#endif
+
+#if FW_VERSION == 152
+extern "C" {
+extern char D_00045018[], D_00045024[], D_00045030[], D_0004503C[], D_00045048[], D_00045054[], D_0004505C[];
+extern u8 *D_00045A6C;
+extern s32 D_000463A8;
+extern u8 *D_000463AC[3];
+void func_0003E79C(CThread *);
+void func_0003EED8(char *);
+s32 sceMpegQueryMemSize(s32);
+s32 sceMpegCreate(void *, void *, s32, void *, s32, s32, s32);
+s32 sceMpegInitAu(void *, s32, Au3C270 *);
+s32 sceMpeg_11CAB459(void *, s32 *, s32 *);
+}
+
+
+struct FixedPoolAvc {
+    AvcBuf38E8C buf[3];
+    Cp_paf pool;
+    FixedPoolAvc() : pool((void *)buf, 3, sizeof(AvcBuf38E8C)) {}
+};
+
+struct FixedPoolAtrac {
+    AtracBuf38E8C buf[4];
+    Cp_paf pool;
+    FixedPoolAtrac() : pool((void *)buf, 4, sizeof(AtracBuf38E8C)) {}
+};
+
+struct FixedPoolPcm {
+    PcmBuf38E8C buf[2];
+    Cp_paf pool;
+    FixedPoolPcm() : pool((void *)buf, 2, sizeof(PcmBuf38E8C)) {}
+};
+
+
+class Class_000450B0 : public Base45158, public Class_00043FD0_NV, public Class_00043FF0_NV {
+public:
+    s32 state90;
+    s32 pad94;
+    s32 pad98;
+    Class_00044158 m9C;
+    u8 bufA4[0x28];
+    Class_00044158 mCC;
+    u8 padD4[0xC];
+    u8 bufE0[0x344];
+    u8 buf424[0x344];
+    s32 pad768;
+    s32 m76C;
+    s32 m770;
+    s32 m774;
+    s32 pad778;
+    s32 m77C;
+    s32 pad780;
+    s32 pad784;
+    s32 idx788[3];
+    u8 pad794[0xC];
+    FixedPoolAvc avcPool;
+    FixedPoolAtrac atracPool;
+    FixedPoolPcm pcmPool;
+    void *mpeg940;
+    u8 *mpegBuf944;
+    s32 mpegMemSize948;
+    u8 *ddrTop94C;
+    s32 pad950;
+    void *ringbuf954;
+    u8 buf958[0x24];
+    u8 buf97C[0x20];
+    u8 buf99C[0x80];
+    Thread38E8C thread;
+    Class_000450B0();
+    virtual ~Class_000450B0();
+};
+
+struct Dev3D364 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual s32 v0C(u8);
+    virtual void v10();
+    virtual void v14();
+    virtual void v18(u32);
+    virtual void v1C(u32 *);
+    virtual void v20();
+    virtual void v24(u32, u32 *, u32 *);
+    virtual void v28(u32, s32, void *);
+    virtual void v2C(s32, void *);
+    virtual void v30();
+    virtual s32 v34(s32, u32 *, u32 *);
+    virtual s32 v38();
+};
+
+struct Obj3D364 {
+    u8 pad0[0x94];
+    Dev3D364 *m94;
+    const char *m98;
+    u8 pad9C[0x768 - 0x9C];
+    u32 m768;
+    s32 Method_3D364(struct Req3D364 *req, struct Out3D364 *out);
+};
+
+struct Req3D364 {
+    union {
+        u8 b0;
+        u32 w0;
+    };
+    u32 w4;
+    u8 pad8[0x1C];
+    bool b24;
+};
+
+struct PrimHolder { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; paf::PhSPrim prim; 
+ void draw(paf::PhWidget *w) {
+    if (__builtin_expect(w != 0, 0)) {
+        vec4 v = *(vec4 *)((char *)w + 0x210);
+        v.w *= *(float *)((char *)w + 0x208);
+        prim.Render(w, v);
+    }
+ }
+ void DrawSelf();
+};
+
+void PrimHolder::DrawSelf() { draw(w); }
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003F178);
 #endif
 

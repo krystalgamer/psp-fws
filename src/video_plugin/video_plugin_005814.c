@@ -448,7 +448,20 @@ INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000093A0);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008CC4);
+extern "C" s32 func_00019A84(s32, s32);
+
+s32 func_00008CC4(VideoPlayerApp *arg0, s32 arg1) {
+    s32 flag = arg1 & 0xFF;
+    s32 ret = 0;
+
+    if (arg0->unkAC != 0) {
+        if (flag != 0) {
+            arg0->unkAC = 0;
+        }
+        ret = func_00019A84((s32)arg0->unkA0, flag);
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008D04);
 
