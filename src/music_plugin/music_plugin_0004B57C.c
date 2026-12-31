@@ -273,7 +273,6 @@ struct Mp3Sync4BD18 {
     s32 Method_4BF64(s32 start, s32 end, s32 *refHdr, s32 depth, s32 limit, s32 *outPos, void *outHdr, s32 *outCount, s32 *outErr);
 };
 
-#if FW_VERSION == 100
 s32 Mp3Sync4BD18::Method_4BD18(s32 limit, long *outErr) {
     if (this->f14 == 0 || this->f18 == 0 || this->f1C == 0) {
         *outErr = -1;
@@ -336,9 +335,6 @@ s32 Mp3Sync4BD18::Method_4BD18(s32 limit, long *outErr) {
     func_0004B928((s32)id3);
     return 1;
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004BD18);
-#endif
 
 void func_0004BF34(s32 *arg0) {
     *arg0 = 0;
