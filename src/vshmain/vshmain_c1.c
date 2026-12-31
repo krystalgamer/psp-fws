@@ -2,7 +2,17 @@
 /* cflags: -O2 -ffunction-sections */
 /* cflags[100]: -O2 -ffunction-sections */
 /* cst[100]: unmerged */
+/* cst[102]: unmerged */
+/* cst[103]: unmerged */
+/* cst[150]: unmerged */
+/* cst[151]: unmerged */
+/* cst[152]: unmerged */
 /* cst4[100]: first */
+/* cst4[102]: first */
+/* cst4[103]: first */
+/* cst4[150]: first */
+/* cst4[151]: first */
+/* cst4[152]: first */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "vshmain_decls.h"
@@ -167,11 +177,11 @@ extern "C" void func_00005D88(paf::PhWidget *w) {
     func_00009D58(D_0003089C);
     if (D_0003089C->unkB8 != 0) {
         paf::PhEvent ev;
-        *(u32 *)((u8 *)&ev + 4) = (*(u32 *)((u8 *)&ev + 4) & 0xFFFF0000) | 0x400;
+        ev.type = (ev.type & 0xFFFF0000) | 0x400;
         ev.unkC = D_0003089C->unkB8->unk58();
         ev.unk10 = 0;
         func_0000775C(&ev);
-        *(u32 *)((u8 *)&ev + 4) = (*(u32 *)((u8 *)&ev + 4) & 0xFFFF0000) | 0x401;
+        ev.type = (ev.type & 0xFFFF0000) | 0x401;
         ev.unkC = D_0003089C->unkB8->unk5C();
         ev.unk10 = 0;
         func_0000775C(&ev);
@@ -180,9 +190,51 @@ extern "C" void func_00005D88(paf::PhWidget *w) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00005D88);
+#if FW_VERSION == 103
+extern "C" void func_0000B498(Unk_D_0003089C *m);
+extern "C" void func_000065D0(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
 
+extern "C" void func_00005D88(paf::PhWidget *w) {
+    D_0003089C = new Unk_D_0003089C(D_0001A9C0, CastXmBar(w));
+    func_0000B498(D_0003089C);
+    if (D_0003089C->unkB8 != 0) {
+        paf::PhEvent ev;
+        ev.type = (ev.type & 0xFFFF0000) | 0x400;
+        ev.unkC = D_0003089C->unkB8->unk58();
+        ev.unk10 = 0;
+        func_0000775C(&ev);
+        ev.type = (ev.type & 0xFFFF0000) | 0x401;
+        ev.unkC = D_0003089C->unkB8->unk5C();
+        ev.unk10 = 0;
+        func_0000775C(&ev);
+    }
+    D_0003089C->xmbar->SetInterval(0x77, 16.66f, func_000065D0, D_0003089C->xmbar);
+}
+#endif
+
+#if FW_VERSION == 102
+extern "C" void func_0000B498(Unk_D_0003089C *m);
+extern "C" void func_000065D0(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
+
+extern "C" void func_00005D88(paf::PhWidget *w) {
+    D_0003089C = new Unk_D_0003089C(D_0001A9C0, CastXmBar(w));
+    func_0000B498(D_0003089C);
+    if (D_0003089C->unkB8 != 0) {
+        paf::PhEvent ev;
+        ev.type = (ev.type & 0xFFFF0000) | 0x400;
+        ev.unkC = D_0003089C->unkB8->unk58();
+        ev.unk10 = 0;
+        func_0000775C(&ev);
+        ev.type = (ev.type & 0xFFFF0000) | 0x401;
+        ev.unkC = D_0003089C->unkB8->unk5C();
+        ev.unk10 = 0;
+        func_0000775C(&ev);
+    }
+    D_0003089C->xmbar->SetInterval(0x77, 16.66f, func_000065D0, D_0003089C->xmbar);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_000065D0);
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_000067B8);
@@ -2077,7 +2129,36 @@ void func_00012C84(s32 result, s32 b, s32 c, void *arg) {
     func_00013170(3);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007CDC);
+void func_00007CDC(s32 id) {
+    Unk_D_0003089C *m;
+
+    if (id < 0 || id >= 4) {
+        return;
+    }
+    func_00013080(id);
+    m = D_0003089C;
+    if (m->slots[id].unk0 == 0) {
+        switch (id) {
+        case 0:
+            func_0000E204(m, 1);
+            D_0003089C->slots[0].unk0 = Job_Start(0, func_00007880, 0, -1, -1, func_00007A58);
+            break;
+        case 1:
+            func_0000E204(m, 1);
+            D_0003089C->slots[1].unk0 = Job_Start(0, func_00007B00, 0, -1, -1, func_00012BF0);
+            break;
+        case 2:
+            m->slots[2].unk0 = Job_Start(0, func_00007BE0, 0, -1, -1, func_00012C4C);
+            break;
+        case 3:
+            m->slots[3].unk0 = Job_Start(0, func_00007BE0, 0, -1, -1, func_00012C84);
+            break;
+        default:
+            return;
+        }
+    }
+    D_0003089C->slotCount++;
+}
 
 void func_00013080(u32 id) {
     if (id < 4 && D_0003089C->slots[id].unk0 != 0) {
@@ -2269,7 +2350,36 @@ void func_00012C84(s32 result, s32 b, s32 c, void *arg) {
     func_00013170(3);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007CDC);
+void func_00007CDC(s32 id) {
+    Unk_D_0003089C *m;
+
+    if (id < 0 || id >= 4) {
+        return;
+    }
+    func_00013080(id);
+    m = D_0003089C;
+    if (m->slots[id].unk0 == 0) {
+        switch (id) {
+        case 0:
+            func_0000E204(m, 1);
+            D_0003089C->slots[0].unk0 = Job_Start(0, func_00007880, 0, -1, -1, func_00007A58);
+            break;
+        case 1:
+            func_0000E204(m, 1);
+            D_0003089C->slots[1].unk0 = Job_Start(0, func_00007B00, 0, -1, -1, func_00012BF0);
+            break;
+        case 2:
+            m->slots[2].unk0 = Job_Start(0, func_00007BE0, 0, -1, -1, func_00012C4C);
+            break;
+        case 3:
+            m->slots[3].unk0 = Job_Start(0, func_00007BE0, 0, -1, -1, func_00012C84);
+            break;
+        default:
+            return;
+        }
+    }
+    D_0003089C->slotCount++;
+}
 
 void func_00013080(u32 id) {
     if (id < 4 && D_0003089C->slots[id].unk0 != 0) {
@@ -2570,7 +2680,31 @@ vec4 func_00014154(s32 kind) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00014154);
+vec4 func_00014154(s32 kind) {
+    vec4 pos(0.0f, 0.0f, 0.0f, D_00029C98);
+
+    switch (kind) {
+    case 0:
+        pos.x = D_00029C9C;
+        break;
+    case 1:
+    case 3:
+        pos.x = D_00029CA0;
+        break;
+    case 2:
+        pos.x = D_00029CA4;
+        break;
+    case 4:
+        pos.x = D_00029CA8;
+        break;
+    case 5:
+        break;
+    case 6:
+        pos = D_0003089C->xmbar->GetPos(0, vec4(0.0f, 0.0f, 0.0f, D_00029C98));
+        break;
+    }
+    return pos;
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
@@ -2726,7 +2860,9 @@ VStr &VStr::Append(const char *s, s32 n) {
     this->len = newLen;
     return *this;
 }
+#endif
 
+#if FW_VERSION < 201
 VWStr &VWStr::Assign(const u16 *s) {
     s32 n;
 
@@ -2736,7 +2872,9 @@ VWStr &VWStr::Assign(const u16 *s) {
     }
     return Assign(s, n);
 }
+#endif
 
+#if FW_VERSION == 100
 VWStr &VWStr::operator=(const VWStr &o) {
     if (this->buf != (u16 *) &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -2750,18 +2888,6 @@ VWStr &VWStr::operator=(const VWStr &o) {
         sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(u16));
     }
     return *this;
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-void VWStr::Assign(const u16 *s) {
-    s32 n;
-
-    n = 0;
-    if (s != NULL) {
-        n = sce_paf_private_wcslen((s32) s);
-    }
-    Assign(s, n);
 }
 #endif
 
@@ -2781,21 +2907,12 @@ VWStr &VWStr::Assign(const u16 *s, s32 n) {
     this->len = 0;
     return *this;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000A9F8);
-
-void func_00009100(M2C_UNK **arg0) {
-    *arg0 = &D_0002A540;
-    operator delete((void *) ((s32) arg0));
+Class_0002A540::~Class_0002A540() {
 }
 #endif
 
 #if FW_VERSION == 100
-Class_0002A540::~Class_0002A540() {
-}
-
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00018114);
 #endif
 
