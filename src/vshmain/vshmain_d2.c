@@ -597,7 +597,9 @@ void func_00010714(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
         }
     }
 }
+#endif
 
+#if FW_VERSION < 201
 // symbol: func_0001F5B0
 #endif
 
@@ -611,11 +613,18 @@ INCLUDE_ASM("nonmatchings/vshmain_d2", func_000127E0);
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_000128C0);
 
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_0001296C);
+#endif
 
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_000129AC);
 #endif
 
 #if FW_VERSION == 102
+extern "C" void func_0001296C(VMap *m);
+extern "C" void func_000129AC(VMap *m) {
+    func_0001296C(m);
+}
+
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_000129C8);
 #endif
 
@@ -696,12 +705,12 @@ extern "C" VmMode func_000108E4(const VmMode *m, void (*cb)(s32, s32), s32 arg) 
     }
     return prev;
 }
+
+static inline int vm_screen_w() { return 480; }
+static inline int vm_screen_h() { return 272; }
 #endif
 
 #if FW_VERSION == 100
-static inline int vm_screen_w() { return 480; }
-static inline int vm_screen_h() { return 272; }
-
 void func_000109A8(s32, s32) {
     VmMode *m = (VmMode *)&D_0001A9F0;
     m->mode = 0;

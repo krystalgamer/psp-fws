@@ -75,7 +75,19 @@ INCLUDE_ASM("nonmatchings/regio", regOpenFile);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/regio", func_00006EF0);
+s32 func_00006EF0(s32 arg0) {
+    s32 ret = -1;
+
+    if (sceIoClose(arg0) >= 0) {
+        ret = sceIoDevctl(&D_00006F8C, 0x5802, NULL, 0U, NULL, 0U);
+        if (ret < 0) {
+            ret = 0x80084E2B;
+        } else {
+            ret = 0;
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282

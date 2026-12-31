@@ -658,9 +658,7 @@ struct Info199A0 {
     u32 res;
     u32 pad[3];
 };
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_000199A0(s32 ctx) {
     Info199A0 info;
     s32 ret = -1;
@@ -683,9 +681,7 @@ extern "C" s32 func_000199A0(s32 ctx) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION < 201
 /* audio track parameters returned by func_0002CA5C */
 struct AudioInfo19AAC {
     u32 w0;
@@ -697,10 +693,8 @@ struct AudioInfo19AAC {
     u32 rate;
     u32 channels;
 };
-/* 0: exactly one playable AAC track, 1: unsupported parameters, -1: error */
-#endif
 
-#if FW_VERSION < 201
+/* 0: exactly one playable AAC track, 1: unsupported parameters, -1: error */
 extern "C" s32 func_00019AAC(s32 mp4) {
     AudioInfo19AAC info;
     if (((s32 (*)(s32, s32, AudioInfo19AAC *)) func_0002CA5C)(mp4, 1, &info) != 0) return -1;
@@ -715,9 +709,7 @@ extern "C" s32 func_00019AAC(s32 mp4) {
 unsupported:
     return 1;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_000399F0(s32, s32, s32, s32, s32, s32 *, u16 *);
 
 /* big-endian UTF-16 to host order */
@@ -732,13 +724,7 @@ static inline void SwapUtf16Bytes(u8 *p, u32 count) {
         }
     }
 }
-#endif
 
-#if FW_VERSION == 152
-
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 func_00019B70(s32 a0) {
     u16 len;
     s32 id;
@@ -898,8 +884,162 @@ struct Obj_1FB04 {
 };
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001F9F8);
+#if FW_VERSION == 103
+struct KO1F9F8 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    u32 flags;
+    paf::PhWidget *w;
+    s32 Method_1F9F8(paf::PhEvent *ev);
+};
+
+struct K1F9F8 {
+    float v;
+    s32 pad[3];
+};
+
+extern "C" const K1F9F8 D_000481C0 = {500.0f, {0, 0, 0}};
+
+s32 KO1F9F8::Method_1F9F8(paf::PhEvent *ev) {
+    s32 r = 1;
+    s32 ret = 0;
+    u32 k = ev->unk8;
+    if (!((k >> 8) & 0x80)) {
+        u32 f = this->flags;
+        ret = 1;
+        if (!(f & 0xF)) {
+            switch (k & 0xFF) {
+            case 0x50:
+                this->v2();
+                break;
+            case 0x51:
+                this->v3();
+                break;
+            case 0x52:
+                this->flags = f | 1;
+                if (this->w != 0) this->w->SetTimeout(0x300000A, D_000481C0.v, func_00019E38, this);
+                break;
+            case 0x53:
+                this->flags = f | 4;
+                if (this->w != 0) this->w->SetTimeout(0x300000B, D_000481C0.v, func_00019E38, this);
+                break;
+            default:
+                r = 0;
+                break;
+            }
+            ret = r;
+        }
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 150
+struct KO1F9F8 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    u32 flags;
+    paf::PhWidget *w;
+    s32 Method_1F9F8(paf::PhEvent *ev);
+};
+
+struct K1F9F8 {
+    float v;
+    s32 pad[3];
+};
+
+extern "C" const K1F9F8 D_000481C0 = {500.0f, {0, 0, 0}};
+
+s32 KO1F9F8::Method_1F9F8(paf::PhEvent *ev) {
+    s32 r = 1;
+    s32 ret = 0;
+    u32 k = ev->unk8;
+    if (!((k >> 8) & 0x80)) {
+        u32 f = this->flags;
+        ret = 1;
+        if (!(f & 0xF)) {
+            switch (k & 0xFF) {
+            case 0x50:
+                this->v2();
+                break;
+            case 0x51:
+                this->v3();
+                break;
+            case 0x52:
+                this->flags = f | 1;
+                if (this->w != 0) this->w->SetTimeout(0x300000A, D_000481C0.v, func_00019E38, this);
+                break;
+            case 0x53:
+                this->flags = f | 4;
+                if (this->w != 0) this->w->SetTimeout(0x300000B, D_000481C0.v, func_00019E38, this);
+                break;
+            default:
+                r = 0;
+                break;
+            }
+            ret = r;
+        }
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 152
+struct KO1F9F8 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    u32 flags;
+    paf::PhWidget *w;
+    s32 Method_1F9F8(paf::PhEvent *ev);
+};
+
+struct K1F9F8 {
+    float v;
+    s32 pad[3];
+};
+
+extern "C" const K1F9F8 D_000481C0;
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_0004B728);
+
+s32 KO1F9F8::Method_1F9F8(paf::PhEvent *ev) {
+    s32 r = 1;
+    s32 ret = 0;
+    u32 k = ev->unk8;
+    if (!((k >> 8) & 0x80)) {
+        u32 f = this->flags;
+        ret = 1;
+        if (!(f & 0xF)) {
+            switch (k & 0xFF) {
+            case 0x50:
+                this->v2();
+                break;
+            case 0x51:
+                this->v3();
+                break;
+            case 0x52:
+                this->flags = f | 1;
+                if (this->w != 0) this->w->SetTimeout(0x300000A, D_000481C0.v, func_00019E38, this);
+                break;
+            case 0x53:
+                this->flags = f | 4;
+                if (this->w != 0) this->w->SetTimeout(0x300000B, D_000481C0.v, func_00019E38, this);
+                break;
+            default:
+                r = 0;
+                break;
+            }
+            ret = r;
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -940,14 +1080,17 @@ s32 Obj_1FB04::Method_1FB04(Ev_1FB04 *ev) {
 }
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00003AA0(s32);
 extern "C" void func_0000399C(s32, s32);
-#elif FW_VERSION >= 103
+#endif
+
+#if FW_VERSION == 103
 extern "C" void func_000039B4(s32);
 extern "C" void func_000038B0(s32, s32);
 #endif
+
+#if FW_VERSION < 201
 void func_0001FC14(VideoStateObj *arg0) {
     s32 temp_v0;
 
@@ -973,9 +1116,7 @@ void func_0001FC14(VideoStateObj *arg0) {
 #endif
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0001FC74(VideoStateObj *arg0) {
     s32 temp_v0;
 
@@ -1019,9 +1160,7 @@ void func_0001A1C4(VideoStateObj *arg0) {
         func_00003684(temp_v0);
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0001FCF4(VideoStateObj *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
@@ -1051,9 +1190,7 @@ void func_0001FCF4(VideoStateObj *arg0) {
         }
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0001FD64(VideoStateObj *arg0) {
     s32 temp_v0;
 
@@ -1165,7 +1302,7 @@ extern "C" void func_000200C0(void *, void **, Img200C0 *);
 extern "C" SurfRC1A384 func_0001A384(void *view, Image1A384 *img) {
     SurfRC1A384 res(0);
     if (view != 0 && img != 0) {
-        void *pool = *(void **) ((u8 *) view + 0x1B4);
+        void *pool = *(void **) ((u8 *) view + (0x1B4 + LAYOUT_103_P4));
         Surf1A384 *surf = (Surf1A384 *) ::operator new(0x78);
         const Info1A384 *info = &img->info2C;
         Ext1A384 ext = info->ext;
@@ -1227,7 +1364,38 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001C6B0);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001A384);
+extern "C" SurfRC1A384 func_0001A384(void *view, Image1A384 *img) {
+    SurfRC1A384 res(0);
+    if (view != 0 && img != 0) {
+        void *pool = *(void **) ((u8 *) view + (0x1B4 + LAYOUT_103_P4));
+        Surf1A384 *surf = (Surf1A384 *) ::operator new(0x78);
+        const Info1A384 *info = &img->info2C;
+        Ext1A384 ext = info->ext;
+        new (surf) paf::Surface(
+            (paf::SurfacePool *)pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 1, false, 1);
+        res = surf;
+
+        Surf1A384 *s = res.ptr;
+        if (s == 0) {
+            return res;
+        }
+        if (s->mem58 == 0 && s->mem60 == 0) {
+            ((void (*)(const char *)) sce_paf_private_printf)("Failed to allocate surface.\n");
+            return res;
+        }
+        paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
+        ImageOrder order = info->order;
+        s32 pitch = ((paf::SurfaceBase *)res.ptr)->PixelsToBytes(img->GetSize().w);
+        ((paf::Surface *)s)->Copy(0, ibuf.ptr, order, pitch);
+
+        if (__builtin_expect(info->mode >= 4 && info->mode <= 7, 0)) {
+            SurfRC1A384 copy(res);
+            func_000200C0(pool, (void **)&copy, (Img200C0 *)img);
+        }
+    }
+
+    return res;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1286,9 +1454,7 @@ template <> void paf::SurfaceRCPtr<Rc_000202B8>::AddRef() {
         this->ptr->refCount++;
     }
 }
-#endif
 
-#if FW_VERSION < 201
 Class_00063FA0::Class_00063FA0(paf::PhWidget *parent, paf::PhAppear *appear)
     : paf::PhWidget(parent, appear) {
     s32 tmp;
@@ -1298,9 +1464,7 @@ Class_00063FA0::Class_00063FA0(paf::PhWidget *parent, paf::PhAppear *appear)
     *(s32 *)((char *)this + 0x344) = 0;
 #endif
 }
-#endif
 
-#if FW_VERSION < 201
 struct Pair20360 { s32 a, b; };
 struct Iter20360 {
     Pair20360 *p;
@@ -1420,6 +1584,9 @@ struct Obj204D0 {
     u8 pad0[0x330];
     Vec204D0 vec;
     void (*cb340)(s32);
+#if FW_VERSION >= 103
+    u8 pad_f344_103[4];
+#endif
     s32 f344;
     void Method_204D0();
 };
@@ -2291,7 +2458,9 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00064080);
 
 #if FW_VERSION == 100
 extern const char D_00048538[0x20] = "CMsgQue : Queue Full\n";
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern const char D_00048538[0x28] = "CMsgQue : Queue Full[%s]\n";
 #endif
 
@@ -2317,14 +2486,10 @@ s32 CMsgQue::Push(CMsg *msg) {
     this->mtx.Unlock();
     return ret;
 }
-#endif
 
-#if FW_VERSION < 201
 struct Item23FAC { long a, b, c, d; };
 struct Q23FAC { u8 p0[4]; s32 head; u8 p8[8]; Item23FAC *buf; s32 tail; s32 cap; CMutex mtx; };
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00023FAC(Q23FAC *q, Item23FAC *out) {
     q->mtx.Lock();
     s32 r = 0;

@@ -85,7 +85,7 @@ void Class_000252B8::Print() {
 /* 2.50-2.60: the class is built -O2 but this splat TU is -Os (the real TU starts at the
    C2 ctor), so it stays asm/m2c there */
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION == 102 || FW_VERSION == 103 || (FW_VERSION >= 150 && FW_VERSION < 250)
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_000252B85PrintEv);
 #endif
 
@@ -119,10 +119,6 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_0001FBD0);
 INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_000252B8);
 #endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D2Ev);
-#endif
-
 #if FW_VERSION < 250
 class SuViewHost {
 public:
@@ -138,16 +134,10 @@ public:
 };
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 250
 Class_0001FC80::~Class_0001FC80() {
     Clear();
 }
-#endif
-
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D1Ev);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D0Ev);
 #endif
 
 #if FW_VERSION < 250

@@ -425,7 +425,12 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_00006674);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_00007064);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_000070CC);
+extern "C" s32 func_000070CC(s32 job) {
+    if (__builtin_expect(job == 0, 0)) {
+        return 1;
+    }
+    return Job_isCanceled(job) != 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_000070F8);
 #endif
@@ -544,6 +549,12 @@ extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, struct 
 
 struct Sd6A1C { u8 pad0[0x1C]; SdView642C *unk1C; SuListPage *unk20; u8 pad24[4]; void *unk28; s32 unk2C; u8 pad30[8]; paf::PhXmList *unk38; };
 
+
+
+
+
+
+
 /* load mode: fill the list, focus the stored item and ask before loading */
 s32 func_00006A1C(struct Sd6A1C *o, s32 a, s32 b) {
     o->unk38->SetItemType(7, 0xFFFF);
@@ -623,6 +634,12 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_5C50", D_0001FBD0);
 extern "C" u16 D_0001FBD0[];
 extern const float D_0001FC18;
 extern const float D_0001FC1C;
+
+
+
+
+
+
 
 
 

@@ -262,9 +262,7 @@ extern "C" s32 func_0002BF44(ObjA_2BD00 **pA, ObjB_2BD00 *pB, u32 id) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_0002C154(s32 *arg0) {
     if (arg0 == NULL) {
         return 4;
@@ -276,7 +274,6 @@ s32 func_0002C154(s32 *arg0) {
 }
 #endif
 
-#if FW_VERSION < 152
 #if FW_VERSION == 100
 s32 func_0002C18C(s32 *arg0, s32 arg1, s32 *arg2) {
     if (arg0 == NULL) {
@@ -287,7 +284,9 @@ s32 func_0002C18C(s32 *arg0, s32 arg1, s32 *arg2) {
     }
     return func_0003A404((void *) arg0, arg1, arg2);
 }
-#else
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0002C18C(s32 *arg0) {
     if (arg0 == NULL) {
         return 4;
@@ -297,9 +296,4 @@ s32 func_0002C18C(s32 *arg0) {
     }
     return func_0003A404((s32) arg0);
 }
-#endif
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_038A70", func_0002C18C);
 #endif

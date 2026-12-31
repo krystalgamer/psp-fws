@@ -277,6 +277,14 @@ extern M2C_UNK D_00022200;
 
 
 
+
+
+
+
+
+
+
+
 /* answer of the copy-ask dialog (mode 1 or 2): show the progress text and start the job, or go back */
 extern "C" void func_00007B18(s32 cancel, SuPageCtx *ctx) {
     if (ctx == NULL) {
@@ -1087,7 +1095,15 @@ s32 func_00008DC4(SuWidget *arg0, SuPageCtx *arg1) {
 extern s32 D_000222B4;
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 150
+extern "C" void func_00007050(s32 arg0, Obj72F0 *arg1);
+#endif
+
+#if FW_VERSION == 152
+extern "C" void func_00007050(s32 arg0, Obj72F0 *arg1);
+#endif
+
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 func_00008E98(SuWidget *arg0, SuPageCtx *arg1) {
     M133S sp;
     s32 w;
@@ -1113,8 +1129,30 @@ s32 func_00008E98(SuWidget *arg0, SuPageCtx *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008E98);
+#if FW_VERSION == 103
+extern "C" s32 func_00008E98(SuWidget *arg0, SuPageCtx *arg1) {
+    M133S sp;
+    s32 w;
+    s32 h;
+    SuHost *temp_a0;
+    SuListItem *p;
+    s32 idx;
+    void *l;
+    sp.s.buf = (u16 *) &PRX_ZERO;
+    sp.s.len = 0;
+    func_00010104(3, 1);
+    func_000065FC(3);
+    l = arg1->pageMgr;
+    idx = -1;
+    if (((SpXmList *)((SuListPage *)((void *) arg1))->ctx)->itemCount != 0) {
+        idx = ((SpXmList *)((SuListPage *)((void *) arg1))->ctx)->curIndex;
+    }
+    p = (SuListItem *) func_00012CB4((Class_000227B8Ex *) l, idx);
+    func_0000978C(p->entry, &w, &h);
+    temp_a0 = arg1->host;
+    func_00009868(scePaf_BB3CBD19((s32)temp_a0->GetView24(), &D_000222B4, -1), &sp.s, h, w);
+    func_0000D7B0((s32)arg1->unk2C, arg0->unk1D0, (s32) &sp, 5, (s32) &func_00007050, 5, 0, (s32) arg1);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1554,7 +1592,39 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009528);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009E30);
+extern "C" extern char D_000223C8[];
+extern "C" extern const float D_000225B8;
+extern "C" extern const float D_000225B4;
+extern "C" extern const float D_000225B0;
+extern "C" extern char D_000223B4[];
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_000225B0);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_000225B4);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_000225B8);
+
+extern "C" void func_00009E30(SuPageCtx *obj, u8 flag) {
+    void **v;
+    void *pg;
+    func_00010104(3, 0);
+    func_00010260(obj->unk2C);
+    obj->host->vslot1C();
+    func_000111EC((s32)obj->host);
+        obj->host->GetView24()->PageActivate(D_000223B4);
+    if (flag != 0) {
+        paf::PhXmList *l = obj->list;
+        l->SetOtherItemAlpha(D_000225B0, D_000225B4, D_000225B4);
+    } else {
+        paf::PhXmList *l = obj->list;
+        l->SetOtherItemAlpha(D_000225B8, D_000225B4, 0.0f);
+    }
+        pg = obj->host->GetView24()->PageRoot(D_000223C8);
+    if (__builtin_expect(pg != 0, 0)) {
+        func_00004670(pg, obj, 0);
+    }
+    func_00001E10(1);
+}
 #endif
 
 #if FW_VERSION == 150
@@ -1837,9 +1907,86 @@ s32 func_00009F20(s32 arg0, SuStateObj *arg1, s32 arg2) {
     }
     return var_v1;
 }
+#endif
 
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009FA8);
+#endif
 
+#if FW_VERSION == 102
+extern "C" const float D_000215FC;
+
+extern "C" s32 func_00008C80(u8 *ctx, s32 job);
+
+extern "C" void func_00008E44(s32 err, u8 *ctx, s32 job, s32 result);
+
+extern const float D_00020FAC;
+
+extern const float D_00020FB0;
+
+extern "C" const char D_000223D8[];
+
+extern "C" const char D_000223E8[];
+
+extern "C" void sceVshCommonGui_61A1FA3A(void *gui, float time, float delay);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_000215F4);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_000215F8);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_000215FC);
+
+extern "C" void func_00009FA8(s32 cancel, u8 *ctx) {
+    if (ctx == 0) {
+        return;
+    }
+    func_00010260(*(void **) (ctx + 0x2C));
+    if (cancel == 0) {
+        func_00010104(3, 0);
+        InputDevice_PspPad_Lock();
+        paf::PhXmList *l = *(paf::PhXmList **) (ctx + 0x38);
+        s32 idx = l->GetFocus();
+        vec4 scale(D_00020FAC, D_00020FAC, D_00020FB0, D_00020FB0);
+#if FW_VERSION == 102
+        float t = D_000215FC;
+#else
+        float t = D_00020FB4;
+#endif
+        l->ItemScale(idx, scale, t, 0.0f);
+        void *obj = *(void **) (ctx + 0x1C);
+        paf::View *v = (paf::View *) ((void *(*)(void *))(*(void ***) obj)[0x24 / 4])(obj);
+        paf::PhWidget *root = v->PageRoot(D_000223D8);
+        obj = *(void **) (ctx + 0x1C);
+        v = (paf::View *) ((void *(*)(void *))(*(void ***) obj)[0x24 / 4])(obj);
+        const u16 *msg = (const u16 *) scePaf_BB3CBD19((s32) v, (M2C_UNK *) D_000223E8, -1);
+        Str_000020C4 str;
+        s32 pad[4];
+        str.buf = (u16 *) &PRX_ZERO;
+        str.len = 0;
+        str.Assign(msg);
+        func_0000D7B0(*(s32 *) (ctx + 0x2C), *(s32 *) ((u8 *) root + 0x1D0), (s32) &str, 3, 0, 2, 0, (s32) ctx);
+        void *w = *(void **) (ctx + 0x18);
+        s32 job = Job_Start(0, (M2C_UNK *) func_00008C80, ctx, -1, -1, (M2C_UNK *) func_00008E44);
+        func_0000E500(w, job);
+        func_0000E554(*(struct SdMgrE554 **) (ctx + 0x18), job, 2);
+        vsh::BusyIcon_Inc();
+    } else {
+        paf::PhXmList *l = *(paf::PhXmList **) (ctx + 0x38);
+        l->SetOtherItemAlpha(D_00020FAC, 0.0f, 0.0f);
+        void *gui = *(void **) (*(u8 **) (*(u8 **) (ctx + 0x20) + 0x58) + 0x1C);
+        if (gui != 0) {
+#if FW_VERSION == 102
+            sceVshCommonGui_61A1FA3A(gui, D_000215FC, 0.0f);
+#else
+            sceVshCommonGui_61A1FA3A(gui, D_00020FB4, 0.0f);
+#endif
+        }
+        func_00009E30((SuPageCtx *)ctx, 1);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009278);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009414);

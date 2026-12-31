@@ -278,11 +278,13 @@ INCLUDE_ASM("nonmatchings/vshmain_d1", func_00014D54_v150);
 INCLUDE_ASM("nonmatchings/vshmain_d1", func_00014DF8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 // symbol: func_00010328
 /* the selected option-menu item of the event */
 static inline s32 VmEventItem(paf::PhEvent *ev) { return ev->unkC; }
+#endif
 
+#if FW_VERSION == 100
 void func_00010328(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
     sce_paf_private_printf(D_0002ACD4, ev->unkC);
     s32 r = func_000166FC(D_0003089C, VmEventItem(ev));

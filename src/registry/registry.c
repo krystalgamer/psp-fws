@@ -552,7 +552,42 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION == 152
+s32 sceRegRemoveRegistry(SceRegParam *param) {
+    const char *ireg = NULL;
+    const char *dreg = NULL;
+    s32 res;
+    s32 ret;
+    u32 oldK1;
+
+    oldK1 = shiftK1();
+    res = sceKernelWaitSema(g_semaId, 1, NULL);
+    if (res != 0) {
+        ret = 0x80082733;
+        goto end;
+    }
+    sceKernelPowerLock(0);
+    if (k1IsUserMode() && (s32)param < 0) {
+        ret = 0x8008273B;
+        goto end;
+    }
+    regGetFileNames(param->regType, &ireg, &dreg);
+    ret = 0;
+    regRemoveFile(ireg);
+    regRemoveFile(dreg);
+end:
+    sceKernelPowerUnlock(0);
+    if (res == 0) {
+        res = sceKernelSignalSema(g_semaId, 1);
+        if (res != 0)
+            ret = 0x80082734;
+    }
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/registry", sceRegRemoveRegistry);
 #endif
 
@@ -1047,7 +1082,6 @@ fail:
     return ret;
 }
 #endif
-
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/registry", func_00000DA8);
@@ -3616,7 +3650,36 @@ out:
 }
 #endif
 
-#if FW_VERSION == 150 || FW_VERSION >= 310
+#if FW_VERSION == 150
+s32 sceRegRemoveKey(s32 hd, const char *name) {
+    s32 res;
+    s32 ret;
+    u32 oldK1;
+
+    oldK1 = shiftK1();
+    res = sceKernelWaitSema(g_semaId, 1, NULL);
+    if (res != 0) {
+        ret = 0x80082733;
+        goto out;
+    }
+    ret = k1IsUserMode() && IS_USER_ADDR(name) == 0;
+    if (ret != 0) {
+        ret = 0x8008273B;
+        goto out;
+    }
+    ret = func_000046A8((SceRegIndexEntry *)hd, name);
+    if (res == 0) {
+        res = sceKernelSignalSema(g_semaId, 1);
+        if (res != 0)
+            ret = 0x80082734;
+    }
+out:
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 310
 INCLUDE_ASM("nonmatchings/registry", sceRegRemoveKey);
 #endif
 
@@ -3918,7 +3981,59 @@ void *func_000059A0(SceRegCatData *d, s32 size, s32 *pos, s32 *num)
     *num = 0;
     return NULL;
 }
-#else
+#endif
+
+#if FW_VERSION == 150
+void *func_000059A0(SceRegCatData *d, s32 size, s32 *pos, s32 *num)
+{
+    s32 n = (size + 31) / 32;
+    s32 k = 0;
+    s32 j;
+    s32 bit;
+
+    if (d->unk6 >= n + 1) {
+        for (j = 0; j < n; j++) {
+            k = d->unkA - j;
+            bit = 7 - k % 8;
+            d->bitmap[k / 8] |= 1 << bit;
+        }
+        d->unkA -= n;
+        *pos = k;
+        *num = n;
+        return (u8 *)d + *pos * 32;
+    }
+    *pos = -1;
+    *num = 0;
+    return NULL;
+}
+#endif
+
+#if FW_VERSION == 152
+void *func_000059A0(SceRegCatData *d, s32 size, s32 *pos, s32 *num)
+{
+    s32 n = (size + 31) / 32;
+    s32 k = 0;
+    s32 j;
+    s32 bit;
+
+    if (d->unk6 >= n + 1) {
+        for (j = 0; j < n; j++) {
+            k = d->unkA - j;
+            bit = 7 - k % 8;
+            d->bitmap[k / 8] |= 1 << bit;
+        }
+        d->unkA -= n;
+        *pos = k;
+        *num = n;
+        return (u8 *)d + *pos * 32;
+    }
+    *pos = -1;
+    *num = 0;
+    return NULL;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/registry", func_000059A0);
 #endif
 

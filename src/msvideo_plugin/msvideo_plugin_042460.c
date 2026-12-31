@@ -680,7 +680,57 @@ struct Entry4351C {
 };
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 280
+#if FW_VERSION == 152
+s32 Moov42FEC::Method_42FEC(s32 a1, s32 a2, u32 startTs, u32 endTs) {
+    Moov42FEC *self = this;
+    if (func_0004351C(a1, a2, startTs, 1) != 0) {
+        return 0x5001;
+    }
+    for (u32 i = 0; i < self->numTracks; i++) {
+        if (func_00042278((s32)self, i) != 0) {
+            if (func_00042AF8((s32)self, 0x656C7374, i) == 0x5001 ||
+                (func_00042AF8((s32)self, 0x656C7374, i) != 0x5001 &&
+                 func_00042278((s32)self, i)->elstCount == 0)) {
+                if (startTs < func_00042278((s32)self, i)->duration &&
+                    func_00042278((s32)self, i)->duration <= endTs) {
+                    if (func_0004351C(a1, a2, func_00042278((s32)self, i)->duration, 1) != 0) {
+                        return 0x5001;
+                    }
+                }
+            }
+            if (func_00042AF8((s32)self, 0x656C7374, i) != 0x5001) {
+                u32 acc = 0;
+                if (func_00042278((s32)self, i)->elstCount != 0) {
+                    for (u32 j = 0; j < func_00042278((s32)self, i)->elstCount; j++) {
+                        u32 mediaTime, segDur;
+                        func_00042410((struct Unk_func_00042410_0 *)&func_00042278((s32)self, i)->elst, j, 1, (s32)&mediaTime);
+                        func_00042410((struct Unk_func_00042410_0 *)&func_00042278((s32)self, i)->elst, j, 0, (s32)&segDur);
+                        if ((s32)mediaTime != -1) {
+                            if (startTs < acc && acc < endTs) {
+                                if (func_0004351C(a1, a2, acc, 1) != 0) {
+                                    return 0x5001;
+                                }
+                            }
+                            if (startTs < acc + segDur && acc + segDur <= endTs) {
+                                if (func_0004351C(a1, a2, acc + segDur, 1) != 0) {
+                                    return 0x5001;
+                                }
+                            }
+                        }
+                        acc += segDur;
+                    }
+                }
+            }
+        }
+    }
+    if (func_0004351C(a1, a2, endTs, 1) != 0) {
+        return 0x5001;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00042FEC);
 #endif
 
@@ -921,9 +971,7 @@ typedef struct Ctx43A14 {
     u8 pad28[0x84 - 0x28];
     Sub84_43A14 *f84;
 } Ctx43A14;
-#endif
 
-#if FW_VERSION < 201
 s32 func_00043A14(Ctx43A14 *ctx, u32 *outDur, s32 waitFlag) {
     s32 t[4];
     s32 dur;
@@ -1027,9 +1075,7 @@ s32 func_00043A14(Ctx43A14 *ctx, u32 *outDur, s32 waitFlag) {
     func_00041C08(pending);
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 /* 32 x 32 -> 64 bit unsigned multiply out of 16-bit halves */
 #endif
 
@@ -2521,10 +2567,6 @@ struct Usmt46090 {
     List444B4 mtdt;
     s32 Method_46090(u32 rem, Stream45D44 *st);
 };
-
-
-
-
 
 /* reads the user metadata box: the text list (MTDF) and the data list (MTDT) */
 s32 Usmt46090::Method_46090(u32 rem, Stream45D44 *st) {
@@ -5174,7 +5216,124 @@ extern "C" s32 func_0005CCA4(s32, s32, s32, s32 *);
 extern "C" s32 func_0004AC04(struct Stbl498A4 *, u32, s32 *, s32 *, s32 *);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 152
+extern "C" s32 func_00035204(MsvAtom21C *arg0, s32 *arg1);
+
+extern "C" s32 func_0003BB74(struct Track3BB74 *obj) {
+    SampleInfo3BB74 fragSample;
+    u32 endChunkVal[4];
+    SampleInfo3BB74 moovSample;
+    Track3BB74 *srcTrack;
+    u32 sampleCount;
+    void *moof;
+    void *nextFrag;
+    u32 trackId;
+    void *traf;
+    void *stream;
+    u32 sampleOff;
+    u32 idx;
+
+    if (obj == 0 || obj->base108 == 0) {
+        return 7;
+    }
+    Base3BB74 *base = obj->base108;
+    if (base->cfg30->enabled10 == 0) {
+        return 0x5010;
+    }
+    if (base->curFrag18 == 0) {
+        func_00035204((MsvAtom21C *)obj->parent104, (s32 *)&srcTrack);
+        if (srcTrack == 0 || srcTrack->stts24 == 0 || srcTrack->stsc6C == 0 || srcTrack->stsz90 == 0 || srcTrack->stcoB4 == 0) {
+            return 0x2003;
+        }
+        if (func_0003E654(srcTrack, &sampleCount, 0) != 0) {
+            return 0x2003;
+        }
+        idx = 0;
+        while (idx < sampleCount) {
+            if (func_0003DF58((Obj3DF58 *)srcTrack, idx, 1, (Out3DF58 *)&moovSample, 0) != 0) {
+                return 0x2003;
+            }
+            u32 runLen = moovSample.w1C;
+            for (u32 k = 0; k < runLen; k++) {
+                u32 curIdx = idx++;
+                if (k != 0) {
+                    if (func_0003DF58((Obj3DF58 *)srcTrack, curIdx, 0, (Out3DF58 *)&moovSample, 0) != 0) {
+                        return 0x2003;
+                    }
+                }
+                s32 flag; if (moovSample.wC == 1) flag = 0; else flag = 1;
+                s32 r = func_000498A4((s32)obj, 1, moovSample.w8, moovSample.w4, moovSample.w0, flag, moovSample.w10, moovSample.w20);
+                if (r != 0) {
+                    return r;
+                }
+            }
+            ((Obj49F08 *)obj)->Method_49F08(0);
+        }
+        obj->base108->curFrag18 = obj->parent104->sub294->firstFrag88;
+    } else {
+        s32 r;
+        r = func_00040B88((s32)obj->parent104->sub294->fragList8C, (s32)base->curFrag18, (s32 *)&moof, (s32 *)&nextFrag);
+        if (r == 0x2002) {
+            r = func_000311A4(obj->parent104->sub294->fragList8C, obj->base108->cfg30, obj->base108->curFrag18, &moof, &nextFrag);
+            if (r != 0) {
+                if (r == 0x5010) {
+                    Base3BB74 *b = obj->base108;
+                    b->endSample28 = b->startSample0 + obj->totalSamplesA0;
+                    b->endTime2C = b->startTime8 + b->totalTimeC;
+                    b->eof24 = 1;
+                }
+                if (r == 0x5010 || r == 1) {
+                    return r;
+                }
+                return 2;
+            }
+        }
+        if (obj->base108->count20 == obj->base108->cfg30->maxChunksC) {
+            func_0004A75C((Track4A75C *)obj, 1);
+        }
+        func_00034724((VideoStateObj *)(obj->parent104), (s32 *)&trackId);
+        if (func_00030BF0(moof, trackId, &traf) != 0) {
+            obj->base108->curFrag18 = nextFrag;
+            return 0;
+        }
+        func_000422D4(obj->parent104, &stream);
+        func_00033CE8((VideoStateObj *)(traf), (s32)(obj->base108->startSample0 + obj->totalSamplesA0));
+        u32 runIdx = 0;
+        idx = 0;
+        while (func_00040B3C(traf, runIdx, &sampleCount) == 0) {
+            for (u32 k = 0; k < sampleCount; k++) {
+                r = func_00040898(traf, stream, idx, &fragSample, &sampleOff);
+                idx++;
+                if (r != 0) {
+                    func_0003AF68((Obj3AF68 *)obj);
+                    if (r == 8) return 0x1018;
+                    else if (r != 0x100D) return 0x2003;
+                    return r;
+                }
+                s32 flag; if (fragSample.wC == 1) flag = 0; else flag = 1;
+                r = func_000498A4((s32)obj, 1, fragSample.w8, fragSample.w4, fragSample.w0, flag, fragSample.w10, sampleOff);
+                if (r != 0) {
+                    func_0003AF68((Obj3AF68 *)obj);
+                    return r;
+                }
+            }
+            ((Obj49F08 *)obj)->Method_49F08(0);
+            runIdx++;
+        }
+        obj->base108->curFrag18 = nextFrag;
+    }
+
+    Base3BB74 *b = obj->base108;
+    b->ready10 = 1;
+    obj->flagFC = 1;
+    b->count20++;
+    endChunkVal[0] = obj->chunkCountC4 + b->startChunk4 - 1;
+    func_0005CD48((s32)&b->tbl1C, 1, (s32)endChunkVal, 2);
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 201
 s32 Track4A75C::AdvanceChunks(s32 count_raw) {
     Track4A75C *self = this;
     u32 count = (u32)count_raw;
@@ -5292,11 +5451,7 @@ s32 Track4A75C::AdvanceChunks(s32 count_raw) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003BB74);
-#endif
-
-#if FW_VERSION >= 152 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004A75C);
 #endif
 
@@ -5595,9 +5750,7 @@ s32 func_0004B570(TableCursor *stts, u32 row, u32 col) {
 
 #if FW_VERSION < 201
 extern "C" s32 func_0004B5A8(u8 *, s32, s32);
-#endif
 
-#if FW_VERSION < 201
 s32 func_0004B5A8(u8 *a0, s32 a1, s32 a2) {
     s32 sp;
     if (a0 == 0 || *(s32 *)(a0 + 0x24) == 0) return -1;
@@ -5605,13 +5758,9 @@ s32 func_0004B5A8(u8 *a0, s32 a1, s32 a2) {
     if (t != 0) return -1;
     return sp;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0004B5EC(s32 a0, s32 a1);
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0004B5EC(s32 a0, s32 a1) {
     s32 v;
     if (a0 == 0) return -1;
@@ -5619,13 +5768,9 @@ extern "C" s32 func_0004B5EC(s32 a0, s32 a1) {
     if (t != 0) return -1;
     return v;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0004B628(VideoStateObj *obj, s32 a1);
-#endif
 
-#if FW_VERSION < 201
 s32 func_0004B628(VideoStateObj *obj, s32 a1) {
     s32 sp0;
     if (obj == NULL || obj->unk48 == 0) return -1;
@@ -5658,9 +5803,7 @@ s32 func_0004B670(TableCursor *ctts, u32 row, u32 col) {
 
 #if FW_VERSION < 201
 extern "C" s32 func_0004B6A8(void *arg0, s32 a1, s32 a2);
-#endif
 
-#if FW_VERSION < 201
 s32 func_0004B6A8(MsvAtom21C *arg0, s32 a1, s32 a2) {
     s32 sp0;
     if (arg0 == NULL || arg0->unkD8 == 0) return -1;
@@ -5668,9 +5811,7 @@ s32 func_0004B6A8(MsvAtom21C *arg0, s32 a1, s32 a2) {
     if (t != 0) return -1;
     return sp0;
 }
-#endif
 
-#if FW_VERSION < 201
 struct S4B6EC { u8 p0[0xC]; s32 w0C; u32 n10; s32 w14; };
 extern "C" s32 func_0005DF48(S4B6EC *, s32);
 extern "C" s32 func_0005DFFC(S4B6EC *);
@@ -5972,9 +6113,7 @@ static inline bool RangeHas(Base3BB74 *base, u32 time) {
     t = t + len;
     return after && time < t;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0004BC84(Track3BB74 *track, u32 time, s32 load) {
     /* Rule 13: v holds the range pointer for the NULL test, then the range length (only matching form found) */
     s32 v = (s32) track->base108;
@@ -6012,9 +6151,7 @@ extern "C" s32 func_0004BC84(Track3BB74 *track, u32 time, s32 load) {
         }
     }
 }
-#endif
 
-#if FW_VERSION < 201
 struct Sub108_4BD80 {
     u32 f00;
     u32 f04;
@@ -6026,9 +6163,7 @@ struct Obj4BD80 {
     u8 padC8[0x40];
     Sub108_4BD80 *f108;
 };
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0004BD80(struct Obj4BD80 *obj, s32 a1, s32 a2) {
     u32 pos = (u32)a1;
     s32 allowSeek = a2;
@@ -6063,9 +6198,7 @@ extern "C" s32 func_0004BD80(struct Obj4BD80 *obj, s32 a1, s32 a2) {
         }
     }
 }
-#endif
 
-#if FW_VERSION < 201
 struct Sub108_4BE54 {
     u32 f00;
     u8 pad04[0x20];
@@ -6079,9 +6212,7 @@ struct Obj4BE54 {
     u8 padA4[0x64];
     Sub108_4BE54 *f108;
 };
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0004BE54(struct Obj4BE54 *obj, s32 a1, s32 a2) {
     u32 pos = (u32)a1;
     s32 allowSeek = a2;
@@ -6120,9 +6251,7 @@ extern "C" s32 func_0004BE54(struct Obj4BE54 *obj, s32 a1, s32 a2) {
         }
     }
 }
-#endif
 
-#if FW_VERSION < 201
 struct Obj4BF54 {
     u8 pad00[0x9C];
     u32 m9C;
@@ -6458,7 +6587,28 @@ extern "C" s32 func_0004BF54(struct Obj4BF54 *obj, u32, u32, u32 *);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003DE90);
+s32 S_3DE90::Method_3DE90(u32 a1, s32 *a2, s32 a3, s32 a4, s32 a5) {
+    S_3DE90 *self = this;
+    if (self->p108 == 0) {
+        return 7;
+    }
+    if (a1 < self->p108->w38) {
+        return 0x2005;
+    }
+    s32 r = func_0004BC84((Track3BB74 *)self, a1, a5);
+    if (r != 0) {
+        return r;
+    }
+    r = func_0004C3B4((s32) self, a1, (s32) a2, a4);
+    if (r != 0) {
+        return r;
+    }
+    r = func_0004CB20((s32) self, *a2, a3);
+    if (r == 0x100D) {
+        return 0x2003;
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 201

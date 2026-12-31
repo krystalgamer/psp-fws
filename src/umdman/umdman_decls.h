@@ -97,7 +97,8 @@ typedef struct {
 #if FW_VERSION < 150
     u8 pad24[0x4];
 #else
-    u8 pad20[0x8];
+    u32 unk20b;               /* 1.50+: 0x20 */
+    u32 unk24b;               /* 1.50+: 0x24 */
 #endif
     u8 sense[0x12];           /* 0x28 */
 #if FW_VERSION < 150
@@ -503,7 +504,7 @@ void func_0000279C(void);
 s32 func_000027F4(void);
 s32 func_00002800(SceUmdDrive *drive, u16 *param);
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00002848(void);
+s32 func_00002848(s32 cmd, SceUmdDrive *drive, void *param);
 #else
 void func_00002848(void);
 #endif
@@ -613,7 +614,11 @@ s32 func_00008324(void);
 s32 func_0000834C(void);
 s32 func_00008374(void *p, s32 n, s32 a, s32 b);
 struct UmdManBuf8410;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00008410(s32 cmd, SceUmdSpkParam *spk);
+#else
 s32 func_00008410(s32 n, struct UmdManBuf8410 *buf);
+#endif
 #if FW_VERSION < 150
 s32 func_000084A0(); /* (UmdLbaKey, UmdLbaKey), but func_00008374 passes the second key as two ints: the old-style declaration hides the mismatch, reproduces the original source */
 #else
@@ -647,6 +652,8 @@ typedef struct {
 #if FW_VERSION < 150
 s32 func_00008F0C(s32 *p);
 s32 func_00006250(s32 *p);
+#endif
+#if FW_VERSION < 201
 s32 func_00009970(void *param);
 s32 func_00009978(s32 a1, void *param);
 #else
@@ -692,7 +699,11 @@ void func_0000A64C(void);
 s32 func_0000A654(void);
 s32 func_0000A6CC(void);
 void func_0000A6E4(s32 arg0);
+#if FW_VERSION < 201
+void func_0000A760(u32 flag);
+#else
 void func_0000A760(void);
+#endif
 s32 func_0000A7AC(void);
 s32 func_0000A7EC(void);
 void func_0000A800(s32 arg0);
@@ -731,18 +742,17 @@ s32 func_0000B344(void);
 s32 func_0000B378(s32, s32, s32);
 s32 func_0000B3F4(SceUmdDrive *drive, SceUmdCmdParam4 *param);
 s32 func_0000B5A4(const SceUmdBlock256 *src);
-s32 func_0000B620(void);
+s32 func_0000B620(s32 unused);
 M2C_UNK *func_0000B634(void);
 void func_0000BA08(s32 arg0);
 s32 func_0000BA3C(void);
 void func_0000BA48(s32 arg0);
+#if FW_VERSION < 201
+s32 func_0000BBC8(void);
+#else
 void func_0000BBC8(void);
-#if FW_VERSION < 150
-extern s32 D_0000D880;
-extern s32 D_0000EA40;
-extern s32 D_0000EA50;
-s32 func_00001D04(u32, s32);
-
+#endif
+#if FW_VERSION < 201
 typedef struct {
     u16 len;
     u8 unk2;
@@ -758,6 +768,13 @@ typedef struct {
     u8 unk6;
     u8 pad7[9];
 } SceUmdMkiParam;
+#endif
+#if FW_VERSION < 150
+extern s32 D_0000D880;
+extern s32 D_0000EA40;
+extern s32 D_0000EA50;
+s32 func_00001D04(u32, s32);
+
 s32 func_00001E70(s32);
 s32 sceUmdManGetDiscInfo(s32 *);
 s32 sceUmdManInsertEjectMedia(s32);
@@ -1013,7 +1030,11 @@ s32 sceUmdManUMDDrivePreStart(void);
 s32 sceUmdManUMDDriveStart(void);
 s32 sceUmdManUnRegisterImposeCallBack(void);
 s32 sceUmdManValidateUMD(s32 unused, s32 *param);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceUmdManWaitSema(void);
+#else
 void sceUmdManWaitSema(void);
+#endif
 s32 sceUmdMan_driver_0BDD5754(void);
 s32 sceUmdMan_driver_1CB85F05(void);
 void sceUmdMan_driver_1DA9276A(void);
@@ -1106,6 +1127,114 @@ extern char D_0000FC98[]; /* "%sERROR: %s: cmd=%x\n" */
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern char D_0000FCB0[]; /* "umdman: " */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern UmdQueue D_00019B7C; /* free task items */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern UmdQueue D_00019B68; /* queued task items */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern u32 D_00018740[3];
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000E894(SceSize args, void *argp);
+#endif
+
+#if FW_VERSION == 152
+extern s32 D_0001A344;
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_000105AC[]; /* "%sERROR: %s: Fatal error: no more free task item\n" */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_00010414[]; /* "umdman: " */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_0000FDBC[]; /* "_sceUmdManIntrInit" */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_0000FDD0[]; /* "%sERROR: %s: sceKernelRegisterIntrHandler(%x)\n" */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_0000FE28[]; /* "%sERROR: %s: _sceUmdManGpioIntrInit(%x)\n" */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_0001066C[]; /* "%sERROR: %s: sceKernelCreateEventFlag(SceUmdManMount): 0x%x\n" */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_00010660[]; /* "umdman: " */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern s32 D_00018794; /* last disc present state, -1: unknown */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern s32 D_00018790;
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_0001024C[]; /* "%sERROR: %s: sceKernelWaitEventFlag(%x)/%x\n" */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000C184(u32 task);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000D00C(u32 task);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern s32 D_00019C68;
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000DECC(SceSize args, void *argp);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000E748(void);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern UmdQItem D_00019B90[16]; /* task item pool */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000B500(s32 arg);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceUmdManMediaPresent(s32 unused);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000B39C(s32 arg0);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceUmdManGetDiscInfo(s32 *info);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern M2C_UNK D_0001884C;
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_000102BC[]; /* "datain_atapicmd" */
 #endif
 
 #endif

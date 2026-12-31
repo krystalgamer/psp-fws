@@ -132,3 +132,5 @@ D_000208A4 = D_00021E18;
 func_0000B22C = func_0000C374;
 func_00007900 = func_00008550;
 func_0000FA70 = _ZN7Sd_FA703AddEiPKc;
+__divdi3 = func_00020568;
+func_00015B2C = _ZN9SdReadObj8ReadFileEPKcPvjii;

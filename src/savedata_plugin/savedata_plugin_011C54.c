@@ -92,8 +92,36 @@ void Class_000226D0::Print() {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000F84C);
+#if FW_VERSION == 152
+extern "C" extern M2C_UNK D_00022820;
+#endif
+
+#if FW_VERSION == 150
+extern "C" extern M2C_UNK D_00022820;
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_00022820);
+
+extern "C" void func_0000F84C(void) {
+    sce_paf_private_printf(&D_00022820);
+}
+#endif
+
+#if FW_VERSION == 103
+extern "C" extern M2C_UNK D_00021838;
+#endif
+
+#if FW_VERSION == 102
+extern "C" extern M2C_UNK D_00021838;
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_00021838);
+
+extern "C" void func_0000F84C(void) {
+    sce_paf_private_printf(&D_00021838);
+}
 #endif
 
 #if FW_VERSION == 271

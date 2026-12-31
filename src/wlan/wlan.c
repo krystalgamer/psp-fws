@@ -917,7 +917,28 @@ s32 func_000011AC(SceWlanSoftc *sc) {
     }
     return ret;
 }
+#endif
+
+#if FW_VERSION == 152
+s32 func_000011AC(SceWlanSoftc *sc) {
+    s32 ret = -1;
+
+#if FW_VERSION < 150
+    sc->thread = sceKernelCreateThread(D_0001387C, func_00001118, 0x27, 0x800, 0x200001, NULL);
 #else
+    sc->thread = sceKernelCreateThread(D_0001387C, func_000010E0, 0x27, 0x800, 0x200001, NULL);
+#endif
+    if (sc->thread >= 0) {
+        ret = 0;
+        if (sceKernelStartThread(sc->thread, 4, &sc) != 0) {
+            ret = -1;
+        }
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/wlan", func_000011AC);
 #endif
 

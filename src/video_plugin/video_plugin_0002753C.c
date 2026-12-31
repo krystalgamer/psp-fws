@@ -37,6 +37,9 @@ extern char D_00043AD0[];
 Class_00043B00::Class_00043B00()
     : Class_00043FD0((M2C_UNK) D_00043AB0, (M2C_UNK) D_00043AA0),
       m44(D_00043AC0),
+#if FW_VERSION >= 150
+      mListLock(D_00048918),
+#endif
       m140((char *) m108, 1, 0x38),
       m160(D_00043AD0) {
     f78 = 0xBBB;
@@ -55,7 +58,7 @@ Class_00043B00::Class_00043B00()
     f70 = 0;
     f100 = 0;
     *(s32 *) pad3C = 0;
-    sce_paf_private_memset(m80, 0, 0x38);
-    sce_paf_private_memset(mB8, 0, 0x38);
+    sce_paf_private_memset(m80, 0, sizeof(m80));
+    sce_paf_private_memset(mB8, 0, sizeof(mB8));
 }
 #endif

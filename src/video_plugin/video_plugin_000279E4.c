@@ -140,9 +140,12 @@ public:
     virtual s32 Accept(MsvItem *it);
     virtual VidPicture *Next();
     virtual s32 Start(s32 *out);
-    u8 pad4[0x3C + LAYOUT_103_P4 + LAYOUT_150_M4];
+    u8 pad4[0x3C + LAYOUT_103_P4];
     MsvSink *sink;
     CMutex m44;
+#if FW_VERSION >= 150
+    CMutex mListLock;
+#endif
     u8 pad4C[4];
     s32 m50;
     s32 m54;

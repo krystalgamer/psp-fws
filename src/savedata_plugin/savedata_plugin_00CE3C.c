@@ -133,8 +133,19 @@ s32 Obj9838::Run() {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009838);
+#if FW_VERSION == 103
+extern "C" s32 func_000141C0(SuPair120 *p);
+extern "C" s32 func_00009838(SdSaveParam *arg0) {
+    return func_000141C0(arg0->unkA38) != 0;
+}
+#endif
+
+#if FW_VERSION == 102
+extern "C" s32 func_000141C0(SuPair120 *p);
+
+extern "C" s32 func_00009838(SdSaveParam *arg0) {
+    return func_000141C0(arg0->unkA38) != 0;
+}
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
@@ -329,6 +340,9 @@ Class_00022508::Class_00022508(s32 arg1, bool arg2, bool arg3) {
     unk14 = 0;
     unk18 = 0;
     unk20 = 0;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    unk150_28 = 0;
+#endif
     unk24 = 0;
     unk28 = 0;
     unk29 = 0;
@@ -1547,16 +1561,26 @@ void func_0000B22C(void *arg0, s32 arg1, s32 arg2) {
     e->unk8 = arg1;
     e->unkC = arg2;
 }
+#endif
 
+#if FW_VERSION < 201
 void func_0000B258(SuStateObj *arg0, s32 arg1) {
+#if FW_VERSION >= 150
+    if (arg0->unk18 != 0 && ((SuPageCtx *)arg0->unk38)->unk53 == 0) {
+#else
     if (arg0->unk18 != 0) {
+#endif
         func_0000B55C((SuVec *)((u8 *) arg0 + 4), &arg1);
+#if FW_VERSION >= 150
+        ((void (*)(void *))((SuVt *)(*(void ***) arg0))->fn14)(arg0);
+#else
         ((void (*)(void *))((SuVt *)(*(void ***) arg0))->fn10)(arg0);
+#endif
     }
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B258);
 #endif
 
@@ -2029,7 +2053,32 @@ extern "C" void func_0000BB78(s32 a, struct SuAB4C *p, s32 b, s32 flag) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000BB78);
+extern "C" void func_0000BB78(s32 a, struct SuAB4C *p, s32 b, s32 flag) {
+    if (p) {
+        SuAB4CVec *v = &p->vec;
+        if (flag == 0) {
+            s32 n = v->count - 1;
+            if (n >= 0) {
+                SuAB4CEnt *e = &v->data[n];
+                if (e->fn) {
+                    e->fn(e->a, e->b);
+                }
+                func_0000C3F4((SuStateObj *)(v));
+                p->unk38 = 0;
+            }
+        }
+        ((void (*)(void)) InputDevice_PspPad_Unlock)();
+#if FW_VERSION >= 102
+        SuPageCtx *ctx = (SuPageCtx *)p->unk4;
+        ctx->unk51 = 0;
+        if (ctx->unk102_54 != 0) {
+            ((void (*)(SuPageCtx *))ctx->vptr->fn10)(ctx);
+        }
+#else
+        p->unk4->unk51 = 0;
+#endif
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -2120,7 +2169,11 @@ void func_0000BDF0(SuJobCtx *o, void (*fn)(void *, void *), void *a, void *b) {
         return;
     }
     if (o->unk04->unk51 == 0) {
+#if FW_VERSION >= 150
+        func_00012504((SuUtilFlag51_250 *)o->unk04, 1);
+#else
         o->unk04->unk51 = 1;
+#endif
     }
     InputDevice_PspPad_Lock();
     if (last < 0) {
