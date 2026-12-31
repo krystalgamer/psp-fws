@@ -73,7 +73,42 @@ s32 func_0000BE7C(s32 driveNo) {
     sceUmdManCancelAlarm(alarm);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+s32 func_0000BE7C(s32 driveNo, s32 arg1) {
+    SceUmdDrive *drive;
+    s32 alarm;
+    s32 ret;
+
+    if (driveNo != 0)
+        return 0x80010013;
+    if (func_00002714() == 0) {
+        drive = sceUmdManStart(0);
+        sceAtaScanDevice(drive->ataDrive);
+        sceAtaSelectDevice(0);
+        drive->ataDrive->driveId = 0;
+        sceAta_driver_C144826E(func_00001CAC);
+        func_00001BD8(1);
+    }
+    drive = sceUmdManGetUmdDrive(0);
+    if (drive == NULL)
+        return 0x80010016;
+    alarm = sceUmdManSetAlarm(60000000);
+    do {
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            ret = 0x8001006E;
+            break;
+        }
+        ret = func_0000C5D4(drive, arg1);
+    } while (ret != 0);
+    sceUmdManCancelAlarm(alarm);
+    D_0001A344 = 1;
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/fordvd", func_0000BE7C);
 #endif
 
