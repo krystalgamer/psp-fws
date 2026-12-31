@@ -353,7 +353,58 @@ void func_000CFD5C(void) {
     func_000D15B0();
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern s32 func_000CFF08(s32);
+extern s32 func_000CFF68(s32, s32);
+extern s32 func_000D0DD0(u8 *, u8 *, s32, s32 *);
+extern s32 func_000D0124(s32);
+s32 func_000CFD78(s32 a0, u8 *a1, u8 *a2) {
+    u8 buf0[0x20];
+    u8 buf20[0x20];
+    u8 buf40[0x40];
+    s32 idx;
+    s16 r;
+    s16 cur;
+    s16 need;
+    if (func_000CFF08(a0) != 1) {
+        return -1;
+    }
+    if (func_000CFF68((s32)buf0, (s32)buf40) != 1) {
+        return -1;
+    }
+    r = ((s32 (*)(u8 *, s32, u8 *))func_000CFD40)(a1, 0, buf20);
+    if (r != 0) {
+        return r;
+    }
+    r = ((s32 (*)(u8 *, s32))func_000B36C8)(a2, 0);
+    if (r != 0) {
+        return r;
+    }
+    if (func_000D0DD0(buf20, a2, 6, &idx) != 0) {
+        if (idx == a0) {
+            return a0;
+        }
+        if (func_000D0124(a0) != 1) {
+            return -1;
+        }
+        if (idx > a0) {
+            return idx - 1;
+        }
+        return idx;
+    }
+    cur = ((u8 *)D_00122258.unk6D20)[D_00122258.unk6D34] + 1;
+    need = func_000B3C58(buf20) + func_000B3C58(a2) + 3;
+    if ((s16)(cur + (D_00122258.unk6D24 - D_00122258.unk6D2C)) < need) {
+        return -1;
+    }
+    if (func_000D0124(a0) != 1) {
+        return -1;
+    }
+    return ((s32 (*)(u8 *, u8 *))func_000D15B0)(buf20, a2);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000CFD78);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern s32 D_00128F80;

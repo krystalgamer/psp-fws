@@ -725,7 +725,51 @@ INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000C9C54);
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000C9C78);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_000C9C9C(u8 *a0) {
+    u8 b0 = a0[0];
+    u8 b1 = a0[1];
+    u8 b2 = a0[2];
+    u8 b3 = a0[3];
+    if (b0 & 0x8) {
+        if (!(b3 & 0x10)) return 1;
+        if (b3 & 0x8) return 2;
+        if (b3 & 0x4) return 3;
+        if (b3 & 0x2) return 4;
+        return 5;
+    }
+    if (b0 & 0x1) return 0xF;
+    if (b0 & 0x2) return 0x21;
+    if (b0 & 0x4) return 0x10;
+    if (b0 & 0x10) return 0xE;
+    if (b0 & 0x20) return 0xA;
+    if (b0 & 0x40) return 0x9;
+    if ((s8)b0 < 0) return 0xB;
+    if (b1 & 0x1) return 0x20;
+    if (b1 & 0x2) return 0x1F;
+    if (b1 & 0x4) return 0x1E;
+    if (b1 & 0x88) return 0x1D;
+    if (b1 & 0x10) return 0x1C;
+    if (b1 & 0x20) return 0x1B;
+    if (b1 & 0x40) {
+        if ((b2 & 0x1) == 0) {
+            if (b2 & 0x8) return 0x13;
+            else if (b2 & 0x2) return 0x14;
+            else if (b2 & 0x10) return 0x12;
+            else if (b2 & 0x20) return 0x11;
+            else if (b2 & 0x40) return 0x1A;
+            else if (b3 & 0x84) return 0x19;
+            else if (b3 & 0x8) return 0x18;
+            else if (b3 & 0x10) return 0x17;
+            else if (b3 & 0x20) return 0x16;
+            else if (b3 & 0x40) return 0x15;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000C9C9C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000C9E24);
 
