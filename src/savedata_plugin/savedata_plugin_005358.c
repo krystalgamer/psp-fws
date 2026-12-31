@@ -477,9 +477,7 @@ void func_00005DEC(SuStateObj *arg0, s32 arg1, s32 arg2) {
 
 #if FW_VERSION < 201
 extern "C" void func_000126DC(void *, s32);
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_00005E68(SuJobCtx *arg0, s32 arg1) {
     void **temp_v0 = (void **)arg0->unk50;
     if (__builtin_expect(temp_v0 != NULL, 0)) {
@@ -491,13 +489,14 @@ extern "C" void func_00005E68(SuJobCtx *arg0, s32 arg1) {
         ((void (*)(void **))((SuVt *)(*temp_v0))->fn04)(temp_v0);
         arg0->unk58 = NULL;
     }
+#if FW_VERSION >= 102
+    func_000126DC(arg0, arg1);
+    func_00005DEC((SuStateObj *)((s32) arg0), arg0->unk38, arg1);
+#else
     func_00005DEC((SuStateObj *)((s32) arg0), arg0->unk38, arg1);
     func_000126DC(arg0, arg1);
-}
 #endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00005E68);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -764,6 +763,9 @@ void func_0000625C(s32 arg0, s32 arg1, SuPageCtx *arg2) {
     func_0000FA70((Sd_FA70 *)arg2->keyTable, 5, str1);
     func_0000FA70((Sd_FA70 *)arg2->keyTable, 6, str2);
     func_0000FA70((Sd_FA70 *)arg2->keyTable, 7, str3);
+#if FW_VERSION >= 150
+    func_0000A9D4(arg2->unk24, 0);
+#endif
 }
 #endif
 

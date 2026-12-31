@@ -65,7 +65,10 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00018A6C);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00018AB4);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00018AFC);
+extern "C" s32 func_00019210(PhotoObj *obj, s32 arg1);
+extern "C" void func_00018AFC(s32 arg0, M2C_UNK arg1) {
+    func_00019210((PhotoObj *)arg1, arg0);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00018B20);
 
@@ -169,7 +172,13 @@ s32 func_0002CAB4(struct Unk_func_0002CAB4_0 *arg0) {
     return *arg0->unk4;
 }
 
+#if FW_VERSION < 201
+Str_0000389C func_0002CAC0(const PhMapVal *v) {
+    return Str_0000389C((const char *) v->data);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CAC0);
+#endif
 
 s32 func_0002CAFC(struct Unk_func_0002CAFC_0 *arg0) {
     return arg0->unk4;
@@ -241,7 +250,20 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002C1E8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION < 201
+extern "C" PhMapVal *&func_0002CC78(PhIntMap *m, const s32 &key) {
+    PhMapIt it = PhMapFind(m, key);
+
+    if (it != PhMapIt(NULL)) {
+        return it.Value();
+    }
+    PhIntMapPair kv;
+    kv.key = key;
+    return func_000179C8(m, &kv).it.Value();
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CC78);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 260

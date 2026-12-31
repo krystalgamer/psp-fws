@@ -168,7 +168,7 @@ sceClkcSetBusFrequency = 0x00004444; // type:func
 sceClkcGetBusFrequency = 0x0000444C; // type:func
 // shared names (tools/add_version.py) begin
 D_00005D60 = 0x00004CD4; // rom:0x4D54
-D_00004CF0 = 0x00004CE0; // rom:0x4D60
+g_PowerHandler = 0x00004CE0; // rom:0x4D60
 D_00004DA0 = 0x00004D90; // rom:0x4E10
 D_00004DAC = 0x00004D9C; // rom:0x4E1C
 D_00004DBC = 0x00004DAC; // rom:0x4E2C
@@ -184,7 +184,7 @@ D_00004FC9 = 0x00004F89;
 g_PowerSwitch = 0x00004FC0;
 D_00003E08 = 0x00004FCC;
 D_00003E20 = 0x00004FEC;
-D_00005040 = 0x00005000;
+g_Resume = 0x00005000;
 D_0000A050 = 0x0000A010;
 g_PowerIdle = 0x0000A080;
 g_PowerFreq = 0x0000A184; // size:0x50

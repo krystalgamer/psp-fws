@@ -57,7 +57,9 @@ segments:
       - [0xA4, c, game_plugin_crtbegin]
       - [0x18C, c, game_plugin]
       - [0x5D8, c, game_plugin_0005CC]
+      - [0xB04, c, game_plugin_000D0C]
       - [0x2BA8, c, game_plugin_002BB0]
+      - [0x6E58, c, game_plugin_00612C]
       - [0x74C8, c, game_plugin_0075DC]
       - [0x7F84, c, game_plugin_0081A4]
       - [0x83FC, c, game_plugin_00856C]
@@ -78,11 +80,18 @@ segments:
       - { start: 0x10E40, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x110F0, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x111F8, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x111FC, type: .rodata, name: game_plugin_0005CC, linker_section: .ctors }
+      - { start: 0x11200, type: .rodata, name: game_plugin_002BB0, linker_section: .ctors }
+      - { start: 0x11204, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0x11208, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x1120C, type: .rodata, name: game_plugin_0005CC, linker_section: .dtors }
+      - { start: 0x11210, type: .rodata, name: game_plugin_002BB0, linker_section: .dtors }
+      - { start: 0x11214, type: rodata, name: dtors_end, linker_section: .dtors }
       - { start: 0x11218, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x1121C, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x11220, .rodata, game_plugin]
       - [0x11238, .rodata, game_plugin_0005CC]
+      - [0x11450, .rodata, game_plugin_000D0C]
       - [0x1165C, .rodata, game_plugin_002BB0]
       - [0x11BD0, .rodata, game_plugin_0075DC]
       - [0x11D48, .rodata, game_plugin_0081A4]
@@ -98,6 +107,10 @@ segments:
     bss_size: 0x19C
     subsegments:
       - [0x11F70, data, game_plugin_data]
-      - { start: 0x120E8, type: bss, vram: 0x12070 }
+      - { start: 0x120E8, type: bss, vram: 0x12070, name: bss_12070 }
+      - { start: 0x120E8, type: .bss, vram: 0x1208C, name: game_plugin_0005CC }
+      - { start: 0x120E8, type: bss, vram: 0x120DC, name: bss_120DC }
+      - { start: 0x120E8, type: .bss, vram: 0x121DC, name: game_plugin_002BB0 }
+      - { start: 0x120E8, type: bss, vram: 0x121EC, name: bss_121EC }
   - [0x120E8, bin, elf_trailer]
   - [0x19238]

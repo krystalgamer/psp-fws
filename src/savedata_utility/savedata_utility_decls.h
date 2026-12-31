@@ -164,7 +164,24 @@ struct VListNode {
     Class_00025160 *value;
 };
 /* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
-struct VListSpliceIter;
+struct VListSpliceIter {
+    VListNode *node;
+    VListSpliceIter(const VListSpliceIter &o) : node(o.node) {}
+    ~VListSpliceIter() {}
+    VListSpliceIter operator++(int) {
+        VListSpliceIter tmp(*this);
+        node = node->next;
+        return tmp;
+    }
+    VListSpliceIter operator--(int) {
+        VListSpliceIter tmp(*this);
+        node = node->prev;
+        return tmp;
+    }
+    bool operator!=(const VListSpliceIter &o) const {
+        return node != o.node;
+    }
+};
 class VList {
 public:
     class iterator;
@@ -259,6 +276,7 @@ public:
     int SetItemNum(int);
     void SetOtherItemAlpha(float, float, float);
     void FocusIn(float);
+    void Redraw(int);
     void BlinkStart(float);
     void BlinkEnd(float);
     void DeleteItem(int, float);
@@ -527,6 +545,9 @@ public:
     s32 unk8;
     s32 unkC;
     s32 unk10;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    s32 unk150_14;
+#endif
     u8 *unk14;
 };
 #endif
@@ -552,8 +573,14 @@ public:
     s32 unk14;
     s32 unk18;
     u8 unk1C;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    s32 unk20;
+    u8 unk1D;
+    s32 unk150_28;
+#else
     u8 unk1D;
     s32 unk20;
+#endif
     s32 unk24;
     u8 unk28;
     u8 unk29;
@@ -742,7 +769,11 @@ public:
     Class_0001F908();
     virtual ~Class_0001F908();
     virtual void Print();       /* "CFileSdUtil" */
+#if FW_VERSION == 102
+    u8 pad10[0xA38];
+#else
     u8 pad10[0xA28];            /* the object is 0xA38 bytes (operator new size) */
+#endif
 };
 #endif
 
@@ -812,6 +843,9 @@ public:
     s32 unk64;
     s32 unk68;
     s32 unk6C;
+#if FW_VERSION < 201
+    Class_00020438(s32 owner, s32 arg2);
+#endif
 };
 #endif
 
@@ -1348,6 +1382,10 @@ typedef struct SuRdr {
     s32 chunk;
     s32 unk134;
     s32 count;
+#if FW_VERSION >= 150
+    u8 pad13C[0x5C];
+    u8 stat[0x58];
+#endif
 } SuRdr;
 
 typedef struct SuSfo {
@@ -2744,7 +2782,7 @@ s32 func_00000D58(struct Unk_func_00000D58_0 *arg0);
 s32 func_00000D74(SuUtil1C_271 *arg0);
 void func_00000D7C(void);
 s32 func_00000E3C(SuPageCtx *arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Su0EA4;
 void func_00000EA4(s32, struct Su0EA4 *, s32, s32);
 #else
@@ -2756,6 +2794,11 @@ s32 func_00000F90(struct SdObj_0F90 *, s32);
 void func_00001040(SuPageCtx *o, u32 mode);
 void func_00001290(struct Unk_func_00001290_0 *arg0, struct Unk_func_00001290_1 *arg1);
 void func_00001438(SuPageCtx *arg0, u32 err);
+void func_0000233C(s32 a);
+extern void *(*D_00022580)(s32 size);
+extern void (*D_00022584)(void *p);
+void func_000046F0(s32 a, s32 b, s32 c, SuPageCtx *o);
+extern const float D_0001F654;
 void func_00001470(void);
 void func_00001478(SuWidget * arg0, SuEventArg *arg1);
 void func_000014E8(struct Unk_vt_func_000014E8_arg0 **arg0, M2C_UNK arg1);
@@ -2803,16 +2846,16 @@ void func_000023E4(s32 arg0, SuPageCtx *arg1);
 s32 func_000024F0(struct Sd2248 *o, s32 a, s32 b);
 s32 func_000026C0(SuPageCtx *arg0);
 void func_000026EC(struct Unk_func_00001DF0_0 *arg0, s32 arg1);
-s32 func_00002738(struct Sd2738 *o);
+s32 func_00002738(struct Sd2738 *o, s32 a, s32 ret);
 void func_00002854(M2C_UNK **arg0, s32 arg1);
 s32 func_00002910(struct Sd2738 *o, s32 a, s32 b);
 void func_00002A50(paf::PhWidget * w, s32 a, s32 b, SuPageCtx *o);
-void func_00002AD8(SuPageCtx *arg0);
-void func_00002AF4(s32 arg0);
+void func_00002AD8(SuPageCtx *arg0, s32 job);
+void func_00002AF4(struct Sd2738 *o, s32 a, s32 ret);
 s32 func_00002B10(SuStateObj *arg0, s32 arg1);
 s32 func_00002B34(struct Sd2738 *o, s32 a, s32 b);
 s32 func_00002C84(SuPageCtx *arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Su2CD0;
 void func_00002CD0(s32 a, struct Su2CD0 *o, s32 job, s32 result);
 #else
@@ -2839,7 +2882,7 @@ void func_0000391C(M2C_UNK **arg0, s32 arg1);
 void func_000039A8(struct Sd39A8 *o);
 void func_00003AA0(SuPageCtx *arg0);
 void func_00003B24(void *g, u32 a);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00003C60(SuPageCtx *);
 #else
 s32 func_00003C60(s32);
@@ -2894,7 +2937,7 @@ s32 func_000064D0(s32 a, SuStateObj *obj, s32 type, u32 d, s32 *out);
 void func_0000644C(s32 arg0, s32 arg1);
 void func_00006484(M2C_UNK **arg0);
 s32 func_00006650(void *a, s32 *b, s32 c);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000066BC(const char *dirName, u8 *param, s32 *outNeeded);
 #else
 s32 func_000066BC(s32 arg0);
@@ -2968,7 +3011,7 @@ s32 func_00007758(s32);
 void func_000078B8(struct Unk_func_00000B08_0 *arg0, s32 arg1);
 s32 func_00007A34(SuListPage *);
 s32 func_00007A68(s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Su7B20Obj;
 s32 func_00007B20(struct Su7B20Obj *obj, s32 arg1);
 #else
@@ -2989,7 +3032,7 @@ s32 func_000082A4(s32 arg0);
 s32 func_000082C4(SuUtilBitset *arg0, s32 arg1);
 s32 func_000084B0(s32, s32);
 s32 func_00008754(SuUtilBitset *arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00008974(u8 *arg0, paf::PhWidget *arg1, s32 c);
 #else
 void func_00008974(u8 *arg0, paf::PhWidget *arg1, s32 c);
@@ -3024,7 +3067,11 @@ void func_00009480(M2C_UNK **arg0);
 void func_000094A8(M2C_UNK **arg0);
 void func_000094D0(M2C_UNK **arg0);
 struct Obj_9688;
+#if FW_VERSION >= 102
+s32 func_00009688(struct Obj_9688 *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job);
+#else
 s32 func_00009688(struct Obj_9688 *obj, const char *dir, const char (*names)[0x14]);
+#endif
 s32 func_000097B0(SuWidget *arg0, u32 arg1);
 SuEntry34 *func_000098BC(SuTable10 *t, s32 i);
 s32 func_000098EC(SuEntryTable *o, s32 i);
@@ -3105,11 +3152,16 @@ s32 func_0000B9D8(SuStateObj *arg0, s32 arg1);
 #endif
 s32 func_0000BA00(SuStateObj *arg0);
 s32 func_0000BA10(SuStateObj *arg0);
+void func_00004C88(paf::PhWidget *w, SuPageCtx *o);
 s32 func_0000BA20(SuFlagEntry *arg0, s32 arg1);
 s32 func_0000BA4C(SuStateObj *arg0);
 void func_0000BA5C(SuStateObj *arg0);
 void func_0000BAD8(Class_00025160 *arg0);
+#if FW_VERSION == 100
 void func_0000BBB0(Class_00024FA8 *o, s32 owner, s32 c);
+#else
+void func_0000BBB0(Class_00020438 *o, s32 owner, s32 c);
+#endif
 void func_0000BBD4(SdPreviewLoader *obj, SuPageCtx *owner, void *b, s32 c);
 struct SuC7B0Self;
 struct SuC7B0Item;
@@ -3175,6 +3227,12 @@ struct C10654 {
 };
 extern "C" s32 func_00004318(SuPageCtx *, SdPreviewLoader *);
 #endif
+#if FW_VERSION != 100
+s32 func_0000C868(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size, s32 unused);
+#else
+s32 func_0000C868(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size);
+#endif
+s32 func_0000E8C0(SuStateObj *o, s32 a);
 void func_0000C784(SuUtilDlg103 *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 void func_0000C824(SuStateObj *arg0);
 void func_0000C860(void *arg0);
@@ -3413,7 +3471,7 @@ s32 func_00013CDC(SuKeyTable *t, s32 key);
 s32 func_00013D18(s32 arg0, s32 arg1);
 void func_00013D44(struct Unk_func_00013D44_0 *arg0, s32 arg1);
 s32 func_00013D70(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00013D7C(const u8 *path);
 #else
 s32 func_00013D7C(void);
@@ -3421,7 +3479,7 @@ s32 func_00013D7C(void);
 void func_00013D80(M2C_UNK **arg0);
 void func_00013D90(M2C_UNK **arg0);
 s32 func_00013DB8(SuStateObj *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00013DD0(struct Obj13F4C *arg0, paf::PhWidget *arg1);
 #else
 s32 func_00013DD0(struct Obj13F4C *arg0, paf::PhWidget *arg1);
@@ -3531,7 +3589,7 @@ void func_00017678(s32 arg);
 s32 func_000176EC(struct Unk_func_000176EC_0 *arg0);
 s32 func_00017760(void);
 s32 func_00017930(SfFile *f, SfEntryRef *e, void *data, u32 size);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000179AC(s32, s32, u8 *data, u16, s8);
 #else
 s32 func_000179AC(s32, s32, u8 *data, s32, s32);
@@ -3726,6 +3784,7 @@ s32 sceSdSetIndex(void *ctx, s32 mode);
 vsh::MessageDialog *sceVshCommonGui_10906D79(s32, s32, s32, s32, s32, s32, s32);
 s32 sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
 s32 sceVshCommonGui_7B52F0E6(s32, s32, s32, s32, s32, s32);
+s32 sceVshCommonGui_614630E6(s32, s32, s32, s32, s32, s32, s32);
 M2C_UNK sceVshCommonGui_F4D1E387(s32, s32, s32, s32, s32, s32, M2C_UNK);
 void sce_paf_private___assert(const char *file, s32 line, const char *func, const char *expr);
 M2C_UNK sce_paf_private_free(...);

@@ -274,16 +274,26 @@ void func_0000A190(SuJobCtx *arg0, s32 arg1, s32 arg2) {
     e->unk8 = arg1;
     e->unkC = arg2;
 }
+#endif
 
+#if FW_VERSION < 250
 void func_0000A1BC(SuStateObj *arg0, s32 arg1) {
+#if FW_VERSION >= 150
+    if (arg0->unk18 != 0 && ((SuPageCtx *)arg0->unk38)->unk53 == 0) {
+#else
     if (arg0->unk18 != 0) {
+#endif
         func_0000A46C((SuVec *)((u8 *) arg0 + 4), &arg1);
+#if FW_VERSION >= 150
+        ((void (*)(void *))((SuVt *)(*(void ***) arg0))->fn14)(arg0);
+#else
         ((void (*)(void *))((SuVt *)(*(void ***) arg0))->fn10)(arg0);
+#endif
     }
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 250 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000A1BC);
 #endif
 
@@ -737,7 +747,7 @@ struct SuAB4CIn { u8 pad[0x51]; u8 unk51; };
 struct SuAB4C { u8 pad[4]; SuAB4CIn *unk4; u8 pad8[0x20]; SuAB4CVec vec; u8 pad34[4]; s32 unk38; };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0000AB4C(s32 a, struct SuAB4C *p, s32 b, s32 flag) {
     if (p) {
         SuAB4CVec *v = &p->vec;
@@ -753,13 +763,17 @@ void func_0000AB4C(s32 a, struct SuAB4C *p, s32 b, s32 flag) {
             }
         }
         ((void (*)(void)) InputDevice_PspPad_Unlock)();
+#if FW_VERSION >= 102
+        SuPageCtx *ctx = (SuPageCtx *)p->unk4;
+        ctx->unk51 = 0;
+        if (ctx->unk102_54 != 0) {
+            ((void (*)(SuPageCtx *))ctx->vptr->fn10)(ctx);
+        }
+#else
         p->unk4->unk51 = 0;
+#endif
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000AB4C);
 #endif
 
 #if FW_VERSION < 250
@@ -832,7 +846,7 @@ void func_00012ED4(SuStateObj *arg0) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 250
 void func_0000ADC4(SuJobCtx *o, void (*fn)(void *, void *), void *a, void *b) {
     Vec12 *v = (Vec12 *) ((u8 *) o + 0x28);
     s32 last = o->unk0C - 1;
@@ -842,7 +856,11 @@ void func_0000ADC4(SuJobCtx *o, void (*fn)(void *, void *), void *a, void *b) {
         return;
     }
     if (o->unk04->unk51 == 0) {
+#if FW_VERSION >= 150
+        func_00012504((SuUtilFlag51_250 *)o->unk04, 1);
+#else
         o->unk04->unk51 = 1;
+#endif
     }
     InputDevice_PspPad_Lock();
     if (last < 0) {
@@ -865,13 +883,7 @@ void func_0000ADC4(SuJobCtx *o, void (*fn)(void *, void *), void *a, void *b) {
     }
     o->unk38 = Job_Start(0, (s32 *) func_0000A9AC, o, -1, -1, (s32 *) &func_0000AB4C);
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000ADC4);
-#endif
-
-#if FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_0001F9F8);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_00025138);

@@ -14,10 +14,33 @@ template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p);
 #if FW_VERSION == 100
 void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
     func_00013458((SuStateObj *)(this), idx, 1);
+#if FW_VERSION >= 103
+    if (p != 0) {
+        if (p->unk53 == 0) {
+            if (p->unk51 == 0 && func_0000BA4C((SuStateObj *)(this)) == 0 && q != 0) {
+                void *w;
+                this->owner = p;
+                this->item = q;
+                func_0000B978((SuStateObj *)(this), 2);
+                w = p->jobMgr;
+                this->jobId = Job_Start(0, (M2C_UNK *) func_0000BD50, this, -1, -1, (M2C_UNK *) func_0000BDD0);
+                func_000126C0(w, this->jobId);
+                func_00012714((struct SdMgr12714 *)this->owner->jobMgr, this->jobId, 2);
+            }
+        }
+    }
+#else
     if (func_0000BA4C((SuStateObj *)(this)) != 0) {
+#if FW_VERSION == 100
         sce_paf_private_printf("ignore job.\n");
+#endif
         return;
     }
+#if FW_VERSION == 102
+    if (p->unk51 != 0) {
+        return;
+    }
+#endif
     if (p == 0) {
         return;
     }
@@ -31,6 +54,7 @@ void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
         func_000126C0(w, this->jobId);
         func_00012714((struct SdMgr12714 *)this->owner->jobMgr, this->jobId, 2);
     }
+#endif
 }
 
 s32 SdPreviewLoader::CalcDirSize(s32 b, s32 x, s32 c) {
@@ -43,7 +67,9 @@ s32 SdPreviewLoader::CalcDirSize(s32 b, s32 x, s32 c) {
         func_0000B978((SuStateObj *)(this), 0x10);
         return -1;
     }
+#if FW_VERSION == 100
     sce_paf_private_printf("DIRSIZE : %d\n", r);
+#endif
     this->unk18 = r;
     func_0000B978((SuStateObj *)(this), 8);
     return 0;
@@ -52,7 +78,7 @@ s32 SdPreviewLoader::CalcDirSize(s32 b, s32 x, s32 c) {
 extern const u32 D_0001FA4C[3] = {0, 0, 0};
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 250
 s32 func_0000BD50(SdPreviewLoader *o, s32 job) {
     s32 *p;
     s32 r;
@@ -64,20 +90,18 @@ s32 func_0000BD50(SdPreviewLoader *o, s32 job) {
         return -1;
     }
     p = (s32 *) o->owner->unk24;
+#if FW_VERSION >= 103
+    r = func_000114A8((const char *) o->item, 0, o->jobId, p[6] * p[3], 1);
+#else
     r = func_000114A8((const char *) o->item, func_000136D8, o->jobId, p[6] * p[3], 1);
+#endif
     if (r < 0) {
         return -1;
     }
     o->unk18 = r;
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BD50);
-#endif
-
-#if FW_VERSION < 250
 void func_0000BDD0(s32 arg0, Class_00025160 *arg1, s32 arg2, s32 arg3) {
     if (arg1 == NULL) {
         return;
@@ -133,28 +157,32 @@ s32 func_00013960(SdPreviewLoader *obj, s32 arg1) {
     func_00012714((struct SdMgr12714 *)obj->owner->jobMgr, obj->jobId, 2);
     return 1;
 }
-#endif
 
-#if FW_VERSION == 100
 void func_0000BF98(paf::PhWidget * w, paf::PhTimer * t, int id, SdPreviewLoader *arg3) {
     if (arg3 == 0) {
         w->KillTimerCB(0x65);
         return;
     }
+#if FW_VERSION >= 102
+    if (arg3->owner->unk51 != 0) {
+        w->KillTimerCB(0x65);
+        return;
+    }
+#endif
     if (func_0000ABD8((SuStateObj *)(arg3->owner->jobMgr)) != 0) {
         w->KillTimerCB(0x65);
         return;
     }
+#if FW_VERSION >= 102
+    if (arg3->owner->unk53 != 0) {
+        w->KillTimerCB(0x65);
+        return;
+    }
+#endif
     func_00013960(arg3, 0x65);
     w->KillTimerCB(0x65);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BF98);
-#endif
-
-#if FW_VERSION < 250
 Class_000252A0::Class_000252A0() {
     unk4.Clear();
 }
@@ -189,9 +217,7 @@ struct Sd_13C30 {
     u8 pad0[4];
     Vec_13C30 arr;
 };
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00013C30(struct Sd_13C30 *obj, s32 id, const char *str) {
 #if FW_VERSION >= 150
     if (id >= 10) {
@@ -211,10 +237,6 @@ extern "C" s32 func_00013C30(struct Sd_13C30 *obj, s32 id, const char *str) {
     obj->arr.push_back(&e);
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013C30);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 250

@@ -92,9 +92,7 @@ struct DbgVtbl13D7C {
     void *f0, *f4, *f8;
     s32 (*log)(const char *, ...);
 };
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00013D7C(const u8 *fileName) {
     if ((u32)(sce_paf_private_strlen((s32)fileName) + 1) >= 14) {
         goto err;
@@ -160,10 +158,6 @@ err:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_013A90", func_00013D7C);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_013A90", func_00015CEC);
 
@@ -178,9 +172,7 @@ extern const char D_000254E4[];
 extern const char D_000254EC[];
 s32 func_00018498(struct SdDSF_18498 *pDSF, const char *path);
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_00013F5C(const char *name, u16 mode) {
     char path[0xE0];
     void *sfo;
@@ -229,19 +221,11 @@ s32 func_00013F5C(const char *name, u16 mode) {
     }
     return (s32)0x80083014;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_013A90", func_00013F5C);
-#endif
-
-#if FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/savedata_utility_013A90", D_000254E4);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_013A90", D_000254EC);
-#endif
 
-#if FW_VERSION < 201
 s32 func_00019DE0(SuBufHdr *arg0) {
 #if FW_VERSION >= 102
     static const char kParamSfo[] = "PARAM.SFO";
@@ -290,8 +274,4 @@ fail:
     func_000145FC((SuStateObj *)arg0);
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_013A90", func_00019DE0);
 #endif

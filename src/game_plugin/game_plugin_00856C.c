@@ -3,6 +3,19 @@
 #include "common.h"
 #include "game_plugin_decls.h"
 
+extern "C" {
+s32 sce_paf_private_strncmp(const char *, const char *, u32);
+u32 func_00009A8C(const char *s, u32 max);
+u32 func_0000A698(const char *s, u32 max);
+}
+
+/* strnlen */
+#if FW_VERSION < 150
+#define GP_STRNLEN func_00009A8C
+#else
+#define GP_STRNLEN func_0000A698
+#endif
+
 #if FW_VERSION >= 282
 s32 func_0000856C(s32 arg0) {
     s32 var_v0;
@@ -36,11 +49,199 @@ s32 func_000085FC(void *p) {
 INCLUDE_RODATA("nonmatchings/game_plugin_00856C", D_00012158);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_0000799C);
+s32 func_0000799C(void *sfo, GameSfoInfo *out)
+{
+    void *entry;
+    s32 ret;
+
+    sce_paf_private_memset(out, 0, sizeof(*out));
+    ret = func_0000DFC8(sfo, "TITLE", &entry);
+    if (ret != 0 && ret != 0x80120005) {
+        ret = 0x801085F9;
+        goto err;
+    }
+    if (ret == 0) {
+        ret = func_0000A614(sfo, entry, out->title);
+        if (ret != 0) {
+            ret = 0x801085F7;
+            goto err;
+        }
+    }
+    ret = func_0000DFC8(sfo, "PARENTAL_LEVEL", &entry);
+    if (ret != 0 && ret != 0x80120005) {
+        ret = 0x801085F9;
+        goto err;
+    }
+    if (ret == 0) {
+        ret = func_0000A614(sfo, entry, &out->parentalLevel);
+        if (ret != 0) {
+            ret = 0x801085F7;
+            goto err;
+        }
+    }
+    ret = func_0000DFC8(sfo, "REGION", &entry);
+    if (ret != 0 && ret != 0x80120005) {
+        ret = 0x801085F9;
+        goto err;
+    }
+    if (ret == 0) {
+        ret = func_0000A614(sfo, entry, &out->region);
+        if (ret != 0) {
+            ret = 0x801085F7;
+            goto err;
+        }
+    }
+    ret = func_0000DFC8(sfo, "BOOTABLE", &entry);
+    if (ret != 0 && ret != 0x80120005) {
+        ret = 0x801085F9;
+        goto err;
+    }
+    if (ret == 0) {
+        ret = func_0000A614(sfo, entry, &out->bootable);
+        if (ret != 0) {
+            ret = 0x801085F7;
+            goto err;
+        }
+    }
+    ret = func_0000DFC8(sfo, "PSP_SYSTEM_VER", &entry);
+    if (ret != 0 && ret != 0x80120005) {
+        ret = 0x801085F9;
+        goto err;
+    }
+    if (ret == 0) {
+        ret = func_0000A614(sfo, entry, out->pspSystemVer);
+        if (ret != 0) {
+            ret = 0x801085F7;
+            goto err;
+        }
+    }
+    ret = func_0000DFC8(sfo, "CATEGORY", &entry);
+    if (ret != 0 && ret != 0x80120005) {
+        ret = 0x801085F9;
+        goto err;
+    }
+    if (ret == 0) {
+        ret = func_0000A614(sfo, entry, out->category);
+        if (ret != 0) {
+            ret = 0x801085F7;
+            goto err;
+        }
+    }
+    return 0;
+err:
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 201
+s32 func_00008AB0(void *sfo, s32 type, GameSfoInfo *out)
+{
+    char name[0x20];
+    void *entry;
+    s32 ret;
+
+    sce_paf_private_memset(out, 0, sizeof(*out));
+    if (type == 2) {
+        ret = func_0000DFC8(sfo, "UPDATER_VER", &entry);
+        if (ret != 0) {
+            ret = 0x801085F9;
+            goto err;
+        }
+        ret = func_0000A614(sfo, entry, out->updaterVer);
+        if (ret != 0) {
+            ret = 0x801085F7;
+            goto err;
+        }
+    }
+    ret = func_0000DFC8(sfo, "TITLE", &entry);
+    if (ret != 0 && ret != 0x80120005) {
+        ret = 0x801085F9;
+        goto err;
+    }
+    if (ret == 0) {
+        ret = func_0000A614(sfo, entry, out->title);
+        if (ret != 0) {
+            ret = 0x801085F7;
+            goto err;
+        }
+    }
+    if (type == 2) {
+        sce_paf_private_sprintf(name, "%s_%d", "TITLE", D_00012AEC);
+        ret = func_0000DFC8(sfo, name, &entry);
+        if (ret != 0x80120005) {
+            if (ret == 0) {
+                func_0000A614(sfo, entry, out->title);
+            }
+        }
+    }
+    ret = func_0000DFC8(sfo, "PARENTAL_LEVEL", &entry);
+    if (ret != 0 && ret != 0x80120005) {
+        ret = 0x801085F9;
+        goto err;
+    }
+    if (ret == 0) {
+        ret = func_0000A614(sfo, entry, &out->parentalLevel);
+        if (ret != 0) {
+            ret = 0x801085F7;
+            goto err;
+        }
+    }
+    ret = func_0000DFC8(sfo, "REGION", &entry);
+    if (ret != 0 && ret != 0x80120005) {
+        ret = 0x801085F9;
+        goto err;
+    }
+    if (ret == 0) {
+        ret = func_0000A614(sfo, entry, &out->region);
+        if (ret != 0) {
+            ret = 0x801085F7;
+            goto err;
+        }
+    }
+    ret = func_0000DFC8(sfo, "BOOTABLE", &entry);
+    if (ret != 0 && ret != 0x80120005) {
+        ret = 0x801085F9;
+        goto err;
+    }
+    if (ret == 0) {
+        ret = func_0000A614(sfo, entry, &out->bootable);
+        if (ret != 0) {
+            ret = 0x801085F7;
+            goto err;
+        }
+    }
+    ret = func_0000DFC8(sfo, "PSP_SYSTEM_VER", &entry);
+    if (ret != 0 && ret != 0x80120005) {
+        ret = 0x801085F9;
+        goto err;
+    }
+    if (ret == 0) {
+        ret = func_0000A614(sfo, entry, out->pspSystemVer);
+        if (ret != 0) {
+            ret = 0x801085F7;
+            goto err;
+        }
+    }
+    ret = func_0000DFC8(sfo, "CATEGORY", &entry);
+    if (ret != 0 && ret != 0x80120005) {
+        ret = 0x801085F9;
+        goto err;
+    }
+    if (ret == 0) {
+        ret = func_0000A614(sfo, entry, out->category);
+        if (ret != 0) {
+            ret = 0x801085F7;
+            goto err;
+        }
+    }
+    return 0;
+err:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00008AB0);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -221,7 +422,6 @@ s32 func_000089DC(void) {
 #define GP_ITEM_TABLE D_000116D4
 #endif
 #if FW_VERSION >= 150
-extern "C" { extern s32 D_00012AEC; }
 s32 func_000089E4(s32 arg0)
 #else
 s32 func_000089E4(void)
@@ -358,14 +558,126 @@ INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00008E14);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION == 150
+extern "C" s32 func_00008FDC(s32 *outCount) {
+    SceIoDirent dir;
+    s32 ret = (s32)0x801085FE;
+    s32 dfd;
+    s32 cnt;
+
+    if (D_000116CC != 2) {
+        goto fail;
+    }
+    dfd = sceIoDopen(D_0001222C);
+    if (dfd < 0) {
+        ret = (s32)0x801085EC;
+        goto fail;
+    }
+    sce_paf_private_memset(&dir, 0, sizeof(dir));
+    cnt = 0;
+    while (sceIoDread(dfd, &dir) > 0) {
+        if ((dir.d_stat.st_mode & 0x1000) != 0 &&
+            sce_paf_private_strcmp(dir.d_name, D_0001223C) != 0 &&
+            sce_paf_private_strcmp(dir.d_name, D_00012240) != 0 &&
+#if FW_VERSION == 100
+            sce_paf_private_strncmp(dir.d_name, "__SCE", 5) != 0) {
+#else
+            sce_paf_private_strncmp(dir.d_name, "__SCE", 5) != 0 && GP_STRNLEN(dir.d_name, 0x20) < 0x20) {
+#endif
+            if (cnt == 0x800) {
+                cnt = 0x7FF;
+                break;
+            }
+            GameItemInfo *ent = (GameItemInfo *)sce_paf_private_malloc(sizeof(GameItemInfo));
+            if (ent == 0) {
+                ret = (s32)0x801085DB;
+                goto fail;
+            }
+            sce_paf_private_memset(ent, 0, sizeof(GameItemInfo));
+            ((GameItemInfo **)D_000116D4)[cnt] = ent;
+#if FW_VERSION == 100
+            sce_paf_private_strcpy(ent->name, dir.d_name);
+            s32 type;
+            if (sce_paf_private_strcmp("UPDATE", dir.d_name) == 0) {
+                sce_paf_private_sprintf(((GameItemInfo **)D_000116D4)[cnt]->unk20, D_00012258, D_0001222C, dir.d_name, D_00012264);
+                type = 2;
+            } else if (dir.d_name[0] == '_') {
+                sce_paf_private_sprintf(((GameItemInfo **)D_000116D4)[cnt]->unk20, D_00012258, D_0001222C, dir.d_name, D_00012264);
+                type = 3;
+            } else {
+                sce_paf_private_sprintf(((GameItemInfo **)D_000116D4)[cnt]->unk20, D_00012258, D_0001222C, dir.d_name, D_00012264);
+                type = 1;
+            }
+            GameItemInfo *e = ((GameItemInfo **)D_000116D4)[cnt];
+            e->unk60 = type;
+            func_00008F5C(e);
+#else
+            sce_paf_private_snprintf(ent->name, sizeof(ent->name), D_0001271C, dir.d_name);
+            s32 type;
+            if (sce_paf_private_strcmp(D_00012720, dir.d_name) == 0) {
+                sce_paf_private_snprintf(((GameItemInfo **)D_000116D4)[cnt]->unk20, 0x40, D_00012258, D_0001222C, dir.d_name, D_00012728);
+                type = 2;
+            } else if (dir.d_name[0] == '_') {
+                sce_paf_private_snprintf(((GameItemInfo **)D_000116D4)[cnt]->unk20, 0x40, D_00012258, D_0001222C, dir.d_name, D_00012728);
+                type = 3;
+            } else {
+                sce_paf_private_snprintf(((GameItemInfo **)D_000116D4)[cnt]->unk20, 0x40, D_00012258, D_0001222C, dir.d_name, D_00012728);
+                type = 1;
+            }
+            GameItemInfo *e = ((GameItemInfo **)D_000116D4)[cnt];
+            e->unk60 = type;
+            e->detail = dir.d_stat;
+#endif
+            cnt++;
+        }
+    }
+    D_000116D0 = cnt;
+    *outCount = cnt;
+    ret = sceIoDclose(dfd);
+    if (ret != 0) {
+        ret = (s32)0x801085E1;
+        goto fail;
+    }
+    D_000116D8_v100 = (GameItem **)sce_paf_private_malloc(D_000116D0 * 4);
+    if (D_000116D8_v100 == 0) {
+        ret = (s32)0x801085EB;
+        goto fail;
+    }
+    sce_paf_private_memset(D_000116D8_v100, 0, D_000116D0 * 4);
+    for (cnt = 0; cnt < D_000116D0; cnt++) {
+        GameItem *item = (GameItem *)sce_paf_private_malloc(sizeof(GameItem));
+        if (item == 0) {
+            ret = (s32)0x801085EB;
+            goto fail;
+        }
+        sce_paf_private_memset(item, 0, sizeof(GameItem));
+        item->info = ((GameItemInfo **)D_000116D4)[cnt];
+        D_000116D8_v100[cnt] = item;
+    }
+    return 0;
+
+fail:
+    *outCount = -1;
+    if (D_000116D8_v100 != 0) {
+        for (s32 i = 0; i < D_000116D0; i++) {
+            sce_paf_private_free(((GameItemInfo **)D_000116D4)[i]);
+            sce_paf_private_free(D_000116D8_v100[i]);
+        }
+    }
+    if (D_000116D8_v100 != 0) {
+        sce_paf_private_free(D_000116D8_v100);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00008FDC);
+#endif
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 sce_paf_private_strncmp(const char *, const char *, s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" s32 func_00007EE4(s32 *outCount) {
     SceIoDirent dir;
     s32 ret = (s32)0x801085FE;
@@ -386,7 +698,11 @@ extern "C" s32 func_00007EE4(s32 *outCount) {
         if ((dir.d_stat.st_mode & 0x1000) != 0 &&
             sce_paf_private_strcmp(dir.d_name, D_0001223C) != 0 &&
             sce_paf_private_strcmp(dir.d_name, D_00012240) != 0 &&
+#if FW_VERSION == 100
             sce_paf_private_strncmp(dir.d_name, "__SCE", 5) != 0) {
+#else
+            sce_paf_private_strncmp(dir.d_name, "__SCE", 5) != 0 && GP_STRNLEN(dir.d_name, 0x20) < 0x20) {
+#endif
             if (cnt == 0x800) {
                 cnt = 0x7FF;
                 break;
@@ -398,6 +714,7 @@ extern "C" s32 func_00007EE4(s32 *outCount) {
             }
             sce_paf_private_memset(ent, 0, sizeof(GameItemInfo));
             ((GameItemInfo **)D_000116D4)[cnt] = ent;
+#if FW_VERSION == 100
             sce_paf_private_strcpy(ent->name, dir.d_name);
             s32 type;
             if (sce_paf_private_strcmp("UPDATE", dir.d_name) == 0) {
@@ -413,6 +730,23 @@ extern "C" s32 func_00007EE4(s32 *outCount) {
             GameItemInfo *e = ((GameItemInfo **)D_000116D4)[cnt];
             e->unk60 = type;
             func_00008F5C(e);
+#else
+            sce_paf_private_snprintf(ent->name, sizeof(ent->name), D_00011A28_v102, dir.d_name);
+            s32 type;
+            if (sce_paf_private_strcmp(D_00011A2C, dir.d_name) == 0) {
+                sce_paf_private_snprintf(((GameItemInfo **)D_000116D4)[cnt]->unk20, 0x40, D_00012258, D_0001222C, dir.d_name, D_00011A34);
+                type = 2;
+            } else if (dir.d_name[0] == '_') {
+                sce_paf_private_snprintf(((GameItemInfo **)D_000116D4)[cnt]->unk20, 0x40, D_00012258, D_0001222C, dir.d_name, D_00011A34);
+                type = 3;
+            } else {
+                sce_paf_private_snprintf(((GameItemInfo **)D_000116D4)[cnt]->unk20, 0x40, D_00012258, D_0001222C, dir.d_name, D_00011A34);
+                type = 1;
+            }
+            GameItemInfo *e = ((GameItemInfo **)D_000116D4)[cnt];
+            e->unk60 = type;
+            e->detail = dir.d_stat;
+#endif
             cnt++;
         }
     }
@@ -457,10 +791,6 @@ fail:
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00007EE4);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/game_plugin_00856C", D_00011A28_v102);
 
 INCLUDE_RODATA("nonmatchings/game_plugin_00856C", D_00011A2C);
@@ -474,7 +804,6 @@ extern "C" s32 func_0000968C(s32, u32, u32, s32 *, s32 *);
 
 #if FW_VERSION < 201
 #if FW_VERSION >= 150
-extern "C" s32 func_00008AB0(s32, s32, GameSfoInfo *);
 #endif
 extern "C" s32 func_00008284(s32 idx, GameSfoInfo *out) {
     SceIoStat st;
@@ -515,7 +844,7 @@ extern "C" s32 func_00008284(s32 idx, GameSfoInfo *out) {
             }
         }
 #if FW_VERSION >= 150
-        ret = func_00008AB0(sfoHandle, D_000116D8_v100[idx]->info->unk60, &D_000116D8_v100[idx]->sfo);
+        ret = func_00008AB0((void *)sfoHandle, D_000116D8_v100[idx]->info->unk60, &D_000116D8_v100[idx]->sfo);
 #else
         ret = func_0000799C(sfoHandle, &D_000116D8_v100[idx]->sfo);
 #endif
