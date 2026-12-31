@@ -6,6 +6,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_auto_dialog_decls.h"
 
 template <> paf::SurfaceRCPtr<Rc_0000E65C> &paf::SurfaceRCPtr<Rc_0000E65C>::operator=(Rc_0000E65C *p);
@@ -57,7 +58,7 @@ struct ObjC82C {
 
 #if FW_VERSION < 150
 void func_0000C6BC(struct ObjC82C *arg0, paf::PhWidget *arg1) {
-    if (__builtin_expect(arg1 == 0, 0)) return;
+    if (arg1 == 0) return;
     const char *n;
     WgtC82C *w;
     n = (const char *)func_0000C5D0(arg0->unk4->unk30, 5);
@@ -528,19 +529,19 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000CFE4);
 
 #if FW_VERSION < 150
 void func_0000D468(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj) {
-    s32 r;
+    const char *r;
     paf::PhWidget *c;
     SuKeyTable *tb = obj->keyTable;
-    r = func_0000C5D0(tb, 5);
-    if (__builtin_expect(r != 0, 1)) {
-        c = w->FindChild((const char *) r, 0);
+    r = (const char *) func_0000C5D0(tb, 5);
+    if (r != 0) {
+        c = w->FindChild(r, 0);
         if (c != 0 && ((c->unk10 >> 12) & 1)) {
             return;
         }
     }
-    r = func_0000C5D0(obj->keyTable, 7);
-    if (__builtin_expect(r != 0, 1)) {
-        c = w->FindChild((const char *) r, 0);
+    r = (const char *) func_0000C5D0(obj->keyTable, 7);
+    if (r != 0) {
+        c = w->FindChild(r, 0);
         if (c != 0 && ((c->unk10 >> 12) & 1)) {
             return;
         }
@@ -589,7 +590,7 @@ extern "C" void func_0000D534(paf::PhWidget *w, SuPageCtx *obj, u8 flag) {
     vec4 v;
     void *r;
     paf::PhWidget *c;
-    if (__builtin_expect(w->parent == NULL, 0)) return;
+    if (unlikely(w->parent == NULL)) return;
     if (flag == 1) {
         v.x = 1.0f; v.y = 1.0f; v.z = 1.0f; v.w = 1.0f;
     } else {
@@ -1434,7 +1435,7 @@ s32 func_0000EFD4(Class_000200B8_2 *obj, s32 job) {
     if (r != 0) {
         return r;
     }
-    if (__builtin_expect(func_0000E95C((SdSaveEntry *)obj->unk1C) == 0, 0)) {
+    if (unlikely(func_0000E95C((SdSaveEntry *)obj->unk1C) == 0)) {
         ((paf::SurfaceRCPtr<Rc_00003B4C> *) &obj->tex)->operator=(0);
         return 0;
     }
@@ -1683,7 +1684,7 @@ void func_0000FA24(s32 arg0, paf::PhWidget *arg1) {
 }
 
 void func_0000FA7C(s32 arg0, s32 arg1) {
-    if (__builtin_expect(arg1 != 0, 1)) {
+    if (likely(arg1 != 0)) {
         func_0000FEA0((paf::PhWidget *) arg1, 0, 0, (void *) arg0);
     }
 }
@@ -1697,7 +1698,7 @@ s32 func_0000FAB0(Class_00020098Ex *o, s32 idx) {
     for (; it != o->list.end(); it++) {
         SuStateObj *item = (SuStateObj *) *it;
         if (item->unk10 == idx) {
-            if (__builtin_expect(item != NULL, 0)) {
+            if (unlikely(item != NULL)) {
                 delete (UnkPolyObj *) item;
             }
             it = o->list.erase(it);
