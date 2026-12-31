@@ -1361,7 +1361,329 @@ INCLUDE_RODATA("nonmatchings/impose", D_00004D00);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/impose", func_00000BFC);
+#if FW_VERSION == 102
+extern SceImposeState D_0001A070;
+void func_00002B0C(void);
+s32 scePowerGetBacklightMaximum(void);
+void func_00001650(void);
+void func_00002010(u32 cur, u32 prev);
+void func_00002160(s32 arg0);
+void func_00002890(void);
+void func_0000234C(void);
+s32 func_00000BFC(void) {
+    u32 padBuf[4];
+    s32 val;
+    s32 tz;
+    s32 dst;
+    s32 ret;
+    s32 i;
+
+    memset(&D_0001A070, 0, sizeof(SceImposeState));
+    D_0001A070.unk58 = 1;
+    D_0001A070.stride = 0x200;
+    D_0001A070.unk14 = 0x110;
+    D_0001A070.unk1C = 0x14;
+    D_0001A070.unk50 = 0x258;
+    D_0001A070.unk54 = 0x12C;
+    D_0001A070.unk18 = 0;
+    D_0001A070.unk20 = 0;
+    D_0001A070.unk28 = 0;
+    D_0001A070.unk2C = 0;
+    D_0001A070.unk38 = 0;
+    D_0001A070.unk3C = 0;
+    D_00018648 = (u32 *)&D_0001A070;
+
+    D_0001A070.unk4C = scePowerIsBatteryExist();
+    if (G_IMPOSE->unk4C != 0) {
+        val = scePowerGetBatteryLifePercent();
+        if (val < 0) {
+            G_IMPOSE->unk34 = 100;
+        } else {
+            G_IMPOSE->unk34 = val;
+        }
+    }
+    G_IMPOSE->unk44 = scePowerIsPowerOnline();
+    G_IMPOSE->unk48 = scePowerIsBatteryCharging();
+    G_IMPOSE->maxBrightness = func_000000C8(scePowerGetBacklightMaximum());
+
+    val = func_00002378(0);
+    if (val != -1) G_IMPOSE->stride = val;
+    val = func_00002378(1);
+    if (val != -1) G_IMPOSE->unk14 = val;
+    val = func_00002378(2);
+    if (val != -1) G_IMPOSE->unk18 = val;
+    val = func_00002378(3);
+    if (val != -1) G_IMPOSE->unk1C = val;
+    val = func_00002378(4);
+    if (val != -1) G_IMPOSE->unk20 = val;
+    val = func_00002378(5);
+    if (val != -1) G_IMPOSE->unk28 = val;
+    val = func_00002378(6);
+    if (val != -1) G_IMPOSE->unk2C = val;
+    val = func_00002378(8);
+    if (val != -1) G_IMPOSE->unk38 = val;
+    val = func_00002378(9);
+    if (val != -1) G_IMPOSE->unk3C = val;
+    val = func_00002378(12);
+    if (val != -1) G_IMPOSE->unk50 = val;
+    val = func_00002378(13);
+    if (val != -1) G_IMPOSE->unk54 = val;
+
+    val = func_00002378(7);
+    if ((u32)val < 4) {
+        G_IMPOSE->brightLevel = val;
+    } else if (G_IMPOSE->unk44 != 0) {
+        G_IMPOSE->brightLevel = 3;
+        G_IMPOSE->brightness = 100;
+    } else {
+        G_IMPOSE->brightLevel = 2;
+        G_IMPOSE->brightness = 72;
+    }
+
+    G_IMPOSE->unk84 = 1;
+    func_00000120(0);
+
+    tz = func_00002378(11);
+    if (tz == -1) {
+        tz = 0x21C;
+    }
+    dst = func_00002378(10);
+    if (dst == -1) {
+        dst = 0;
+    }
+    sceRtcSetConf(G_IMPOSE->unk3C, G_IMPOSE->unk38, tz, dst);
+    sceRtcGetCurrentClockLocalTime(&G_IMPOSE->clock);
+
+    sceCtrlPeekBufferPositive(padBuf, 1);
+    if (padBuf[1] & 0x80000) {
+        G_IMPOSE->unk40 = 1;
+    } else {
+        G_IMPOSE->unk40 = 0;
+    }
+
+    ret = sceKernelCreateFpl("SceImpose_FrameBuffer", 1, 0x100, G_IMPOSE->stride * G_IMPOSE->unk14 * 2 + 0x10, 1, NULL);
+    if (ret < 0) {
+        return 0x8001000C;
+    }
+    G_IMPOSE->fplId = ret;
+    ret = sceKernelAllocateFpl(ret, &G_IMPOSE->fplMem, NULL);
+    if (ret < 0) {
+        return 0x8001000C;
+    }
+    {
+        u32 align = (u32)G_IMPOSE->fplMem & 0xF;
+        u32 off = (align != 0) ? (0x10 - align) : 0;
+        G_IMPOSE->vram = (u16 *)((u8 *)G_IMPOSE->fplMem + off + 0x20000000);
+        G_IMPOSE->unkF0[0] = (s32)func_00001650;
+        G_IMPOSE->unkF0[1] = (s32)func_00002B0C;
+    }
+
+    ret = sceKernelCreateEventFlag(D_0000F2CC, 1, 0, NULL);
+    if (ret < 0) {
+        return 0x80000042;
+    }
+    G_IMPOSE->evfId = ret;
+
+    sceCtrlSetSpecialButtonCallback(0, 0x1C10000, func_00002010, NULL);
+    sceCtrlSetSpecialButtonCallback(1, 0x300000, func_00002160, NULL);
+    sceCtrlSetSpecialButtonCallback(2, 0x80000, func_00001E78, NULL);
+
+    ret = sceKernelCreateThread(D_0000F2CC, func_00002890, 0x14, 0x800, 0x200000, NULL);
+    if (ret < 0) {
+        return 0x80000040;
+    }
+    G_IMPOSE->thid = ret;
+    ret = sceKernelStartThread(ret, 0, NULL);
+    if (ret != 0) {
+        sceKernelDeleteThread(G_IMPOSE->thid);
+        return 0x80000040;
+    }
+
+    func_00001EC0(2, 1);
+    sceKernelRegisterSysEventHandler(&D_0001864C);
+
+    for (i = 0; i < (G_IMPOSE->stride * G_IMPOSE->unk14) / 2; i++) {
+        ((u32 *)G_IMPOSE->vram)[i] = 0x9CE79CE7;
+    }
+
+    sceKernelRegisterSubIntrHandler(30, 20, func_0000234C, NULL);
+    sceKernelEnableSubIntr(30, 20);
+    G_IMPOSE->unk98 = 100;
+    G_IMPOSE->unk9C = 5;
+    G_IMPOSE->unkB0 = 0;
+    G_IMPOSE->unk74_102 = 0;
+    return 0;
+}
+#else
+extern SceImposeState D_0001A070;
+void func_00002B0C(void);
+s32 scePowerGetBacklightMaximum(void);
+void func_00001650(void);
+void func_00002010(u32 cur, u32 prev);
+void func_00002160(s32 arg0);
+void func_00002890(void);
+void func_00002428(void);
+s32 func_00000BFC(void) {
+    u32 padBuf[4];
+    s32 val;
+    s32 tz;
+    s32 dst;
+    s32 ret;
+    s32 i;
+
+    memset(&D_0001A070, 0, sizeof(SceImposeState));
+    D_0001A070.unk58 = 1;
+    D_0001A070.stride = 0x200;
+    D_0001A070.unk14 = 0x110;
+    D_0001A070.unk1C = 0x14;
+    D_0001A070.unk50 = 0x258;
+    D_0001A070.unk54 = 0x12C;
+    D_0001A070.unk18 = 0;
+    D_0001A070.unk20 = 0;
+    D_0001A070.unk28 = 0;
+    D_0001A070.unk2C = 0;
+    D_0001A070.unk38 = 0;
+    D_0001A070.unk3C = 0;
+    D_00018648 = (u32 *)&D_0001A070;
+
+    D_0001A070.unk4C = scePowerIsBatteryExist();
+    if (G_IMPOSE->unk4C != 0) {
+        val = scePowerGetBatteryLifePercent();
+        if (val < 0) {
+            G_IMPOSE->unk34 = 100;
+        } else {
+            G_IMPOSE->unk34 = val;
+        }
+    }
+    G_IMPOSE->unk44 = scePowerIsPowerOnline();
+    G_IMPOSE->unk48 = scePowerIsBatteryCharging();
+    G_IMPOSE->maxBrightness = func_000000C8(scePowerGetBacklightMaximum());
+
+    val = func_00002378(0);
+    if (val != -1) G_IMPOSE->stride = val;
+    val = func_00002378(1);
+    if (val != -1) G_IMPOSE->unk14 = val;
+    val = func_00002378(2);
+    if (val != -1) G_IMPOSE->unk18 = val;
+    val = func_00002378(3);
+    if (val != -1) G_IMPOSE->unk1C = val;
+    val = func_00002378(4);
+    if (val != -1) G_IMPOSE->unk20 = val;
+    val = func_00002378(5);
+    if (val != -1) G_IMPOSE->unk28 = val;
+    val = func_00002378(6);
+    if (val != -1) G_IMPOSE->unk2C = val;
+    val = func_00002378(8);
+    if (val != -1) G_IMPOSE->unk38 = val;
+    val = func_00002378(9);
+    if (val != -1) G_IMPOSE->unk3C = val;
+    val = func_00002378(12);
+    if (val != -1) G_IMPOSE->unk50 = val;
+    val = func_00002378(13);
+    if (val != -1) G_IMPOSE->unk54 = val;
+
+    val = func_00002378(7);
+    if ((u32)val < 4) {
+        G_IMPOSE->brightLevel = val;
+    } else if (G_IMPOSE->unk44 != 0) {
+        G_IMPOSE->brightLevel = 3;
+        G_IMPOSE->brightness = 100;
+    } else {
+        G_IMPOSE->brightLevel = 2;
+        G_IMPOSE->brightness = 72;
+    }
+
+    G_IMPOSE->unk84 = 1;
+    func_00000120(0);
+
+    tz = func_00002378(11);
+    if (tz == -1) {
+        tz = 0x21C;
+    }
+    dst = func_00002378(10);
+    if (dst == -1) {
+        dst = 0;
+    }
+    sceRtcSetConf(G_IMPOSE->unk3C, G_IMPOSE->unk38, tz, dst * 60);
+    sceRtcGetCurrentClockLocalTime(&G_IMPOSE->clock);
+
+    sceCtrlPeekBufferPositive(padBuf, 1);
+    if (padBuf[1] & 0x80000) {
+        G_IMPOSE->unk40 = 1;
+    } else {
+        G_IMPOSE->unk40 = 0;
+    }
+
+    switch ((u32) sceKernelBootFrom()) {
+    case 0x20:
+        break;
+    case 0:
+    case 0x30:
+    default: {
+        s32 oldK1 = shiftK1Noreorder();
+        s32 intr = sceKernelCpuSuspendIntr();
+
+        G_IMPOSE->unk58_102 |= 2;
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        break;
+    }
+    }
+
+    ret = sceKernelCreateFpl("SceImpose_FrameBuffer", 1, 0x100, G_IMPOSE->stride * G_IMPOSE->unk14 * 2 + 0x10, 1, NULL);
+    if (ret < 0) {
+        return 0x8001000C;
+    }
+    G_IMPOSE->fplId = ret;
+    ret = sceKernelAllocateFpl(ret, &G_IMPOSE->fplMem, NULL);
+    if (ret < 0) {
+        return 0x8001000C;
+    }
+    {
+        u32 align = (u32)G_IMPOSE->fplMem & 0xF;
+        u32 off = (align != 0) ? (0x10 - align) : 0;
+        G_IMPOSE->vram = (u16 *)((u8 *)G_IMPOSE->fplMem + off + 0x20000000);
+        G_IMPOSE->unkF0[0] = (s32)func_00001650;
+        G_IMPOSE->unkF0[1] = (s32)func_00002B0C;
+    }
+
+    ret = sceKernelCreateEventFlag(D_0000F2CC, 1, 0, NULL);
+    if (ret < 0) {
+        return 0x80000042;
+    }
+    G_IMPOSE->evfId = ret;
+
+    sceCtrlSetSpecialButtonCallback(0, 0x1C10000, func_00002010, NULL);
+    sceCtrlSetSpecialButtonCallback(1, 0x300000, func_00002160, NULL);
+    sceCtrlSetSpecialButtonCallback(2, 0x80000, func_00001E78, NULL);
+
+    ret = sceKernelCreateThread(D_0000F2CC, func_00002890, 0x14, 0x800, 0x200000, NULL);
+    if (ret < 0) {
+        return 0x80000040;
+    }
+    G_IMPOSE->thid = ret;
+    ret = sceKernelStartThread(ret, 0, NULL);
+    if (ret != 0) {
+        sceKernelDeleteThread(G_IMPOSE->thid);
+        return 0x80000040;
+    }
+
+    func_00001EC0(2, 1);
+    sceKernelRegisterSysEventHandler(&D_0001864C);
+
+    for (i = 0; i < (G_IMPOSE->stride * G_IMPOSE->unk14) / 2; i++) {
+        ((u32 *)G_IMPOSE->vram)[i] = 0x9CE79CE7;
+    }
+
+    sceKernelRegisterSubIntrHandler(30, 20, func_00002428, NULL);
+    sceKernelEnableSubIntr(30, 20);
+    G_IMPOSE->unk98 = 100;
+    G_IMPOSE->unk9C = 5;
+    G_IMPOSE->unkB0 = 0;
+    G_IMPOSE->unk74_102 = 0;
+    return 0;
+}
+#endif
 #endif
 
 #if FW_VERSION >= 282
@@ -3048,7 +3370,146 @@ void func_00001650(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/impose", func_00001650);
+extern u8 D_000062F8[];
+extern u8 D_000064F8[];
+extern u8 D_0000D668[];
+extern u8 D_0000FB38[];
+extern u8 D_0000FD78[];
+extern u8 D_0000FF98[];
+extern u8 D_000110F8[];
+extern u8 D_00011578[];
+extern u8 D_000119F8[];
+extern u8 D_00011E78[];
+extern u8 D_000122F8[];
+extern u8 D_000126E8[];
+extern u8 D_00012AD8[];
+extern u8 D_00012EC8[];
+extern u8 D_000132B8[];
+extern u8 D_000148A8[];
+extern u8 D_00014BA8[];
+extern u8 D_00014EA8[];
+extern u8 D_000167A8[];
+extern u8 D_00016C68[];
+extern u8 D_00017128[];
+extern u8 D_000175E8[];
+extern u8 D_00017AA8[];
+extern u8 D_000180D8[];
+extern u8 D_00018708[];
+extern u8 D_00018D38[];
+void func_00001650(void) {
+    s32 ret;
+    s32 frame;
+    const void *imgs[2];
+
+    if (G_IMPOSE->unk58 & 0x80000000) {
+        if (G_IMPOSE->unk6C & 0x80000000) {
+            return;
+        }
+        func_00000298(0xFF);
+        if (G_IMPOSE->unk18 == 0) {
+            func_00003A90(0xA0, 0x7E, 0xA0, 0x14, D_00014EA8);
+        } else {
+            func_00003A90(0xBC, 0x80, 0x68, 0x10, D_0000FD78);
+        }
+        G_IMPOSE->unk6C |= 0x80000000;
+        return;
+    }
+
+    ret = func_000040DC();
+    if (!(G_IMPOSE->unk6C & 0x10)) {
+        if (func_000042F0() == 0) {
+            return;
+        }
+    }
+    if (ret != 0) {
+        return;
+    }
+    if (G_IMPOSE->unk58 & 0x2000) {
+        ret = func_00003BE8();
+    }
+    if (ret != 0) {
+        return;
+    }
+
+    frame = G_IMPOSE->unkA8 % 60;
+    if (G_IMPOSE->unk18 == 0) {
+        if (!(G_IMPOSE->unk6C & 8)) {
+            impBlit(0xA6, 0x6F, 0x9C, 0x12, D_000132B8);
+            func_00003A90(0xB8, 0xFE, 0x10, 0x10, D_000064F8);
+            func_00003A90(0xC8, 0xFE, 0x18, 0x10, D_00014BA8);
+            func_00003A90(0x104, 0xFE, 0x10, 0x10, D_000062F8);
+            func_00003A90(0x114, 0xFE, 0x18, 0x10, D_000148A8);
+            G_IMPOSE->unk6C |= 8;
+        } else {
+            if (G_IMPOSE->unkA0 != 0) {
+                imgs[0] = D_000167A8;
+                imgs[1] = D_000180D8;
+            } else if (G_IMPOSE->unk5C != 0) {
+                if (frame < 32) {
+                    imgs[0] = D_00016C68;
+                } else if (frame < 36) {
+                    imgs[0] = D_00017128;
+                } else if (frame < 56) {
+                    imgs[0] = D_000175E8;
+                } else {
+                    imgs[0] = D_00017128;
+                }
+                imgs[1] = D_00017AA8;
+            } else {
+                if (frame < 32) {
+                    imgs[1] = D_000180D8;
+                } else if (frame < 36) {
+                    imgs[1] = D_00018708;
+                } else if (frame < 56) {
+                    imgs[1] = D_00018D38;
+                } else {
+                    imgs[1] = D_00018708;
+                }
+                imgs[0] = D_000167A8;
+            }
+            func_00003A90(0xC0, 0x92, 0x20, 0x12, imgs[0]);
+            impBlit(0x102, 0x92, 0x2C, 0x12, imgs[1]);
+        }
+    } else {
+        if (!(G_IMPOSE->unk6C & 8)) {
+            func_00003A90(0x76, 0x70, 0xF8, 0x13, D_0000D668);
+            func_00003A90(0xBC, 0xFE, 0x10, 0x10, D_000064F8);
+            func_00003A90(0xCC, 0xFE, 0x28, 0xE, D_0000FF98);
+            func_00003A90(0x10A, 0xFE, 0x10, 0x10, D_000062F8);
+            func_00003A90(0x11A, 0xFE, 0x28, 0xE, D_0000FB38);
+            G_IMPOSE->unk6C |= 8;
+        } else {
+            if (G_IMPOSE->unkA0 != 0) {
+                imgs[0] = D_000110F8;
+                imgs[1] = D_000126E8;
+            } else if (G_IMPOSE->unk5C != 0) {
+                if (frame < 32) {
+                    imgs[0] = D_00011578;
+                } else if (frame < 36) {
+                    imgs[0] = D_000119F8;
+                } else if (frame < 56) {
+                    imgs[0] = D_00011E78;
+                } else {
+                    imgs[0] = D_000119F8;
+                }
+                imgs[1] = D_000122F8;
+            } else {
+                if (frame < 32) {
+                    imgs[1] = D_000126E8;
+                } else if (frame < 36) {
+                    imgs[1] = D_00012AD8;
+                } else if (frame < 56) {
+                    imgs[1] = D_00012EC8;
+                } else {
+                    imgs[1] = D_00012AD8;
+                }
+                imgs[0] = D_000110F8;
+            }
+            func_00003A90(0xBE, 0x92, 0x20, 0x12, imgs[0]);
+            impBlit(0x102, 0x92, 0x1C, 0x12, imgs[1]);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
