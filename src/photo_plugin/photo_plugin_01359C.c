@@ -2373,13 +2373,22 @@ void func_00024CB8(struct Unk_func_00024CB8_0 *arg0) {
 extern char D_000311B8[], D_000311C4[], D_000311EC[], D_00031200[];
 extern vec4 D_00025620[];
 
+/* the item's loader state and the item (1.50 dropped 0xC and 4 bytes before the fields) */
 struct Sub10_24CFC {
+#if FW_VERSION < 150
     u8 pad0[0x28];
-    s32 f28;
+#else
+    u8 pad0[0x1C];
+#endif
+    s32 f28;                    /* +0x28, 1.50: +0x1C */
 };
 struct Item24CFC {
+#if FW_VERSION < 150
     u8 pad0[0x10];
-    Sub10_24CFC *p10;
+#else
+    u8 pad0[0xC];
+#endif
+    Sub10_24CFC *p10;           /* +0x10, 1.50: +0xC */
 };
 struct Obj24CFC {
     u8 pad0[4];
@@ -2407,7 +2416,6 @@ extern "C" void func_00024CFC(Obj24CFC *obj) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-#if FW_VERSION == 103
 void func_00024CFC(Obj24CFC *obj) {
     obj->w->SetStyle((obj->idx << 16) | 3, 0x19, 3);
     obj->w->SetStyle((obj->idx << 16) | 0x10, 0x19, 3);
@@ -2422,22 +2430,6 @@ void func_00024CFC(Obj24CFC *obj) {
         func_0001A8A8((s32) obj->item, (s32) func_00024FA0, (s32) obj);
     }
 }
-#else
-void func_00024CFC(Obj24CFC *obj) {
-    obj->w->SetStyle((obj->idx << 16) | 3, 0x19, 3);
-    obj->w->SetStyle((obj->idx << 16) | 0x10, 0x19, 3);
-    obj->w->SetTexture(D_00031B30->GetTexture(D_000311B8), (obj->idx << 16) | 3);
-    obj->w->SetTexture(D_00031B30->GetTexture(D_000311C4), (obj->idx << 16) | 0x10);
-    Quad dt = func_0001A6C8(obj->item);
-    obj->w->vfunc84((obj->idx << 16) | 0xC, 0x13, D_00025620[((PhDateTime *) &dt)->month - 1]);
-    obj->w->SetTexture(D_00031B30->GetTexture(D_000311EC), obj->idx << 16);
-    obj->w->SetStyle((obj->idx << 16) | 0xE, 0x19, 0);
-    obj->w->SetTexture(D_00031B30->GetTexture(D_00031200), (obj->idx << 16) | 0xE);
-    if (*(s32 *)(*(s32 *)((u8 *) obj->item + 0xC) + 0x1C) >= 4) {
-        func_0001A8A8((s32) obj->item, (s32) func_00024FA0, (s32) obj);
-    }
-}
-#endif
 #endif
 
 #if FW_VERSION < 201
@@ -2652,17 +2644,31 @@ void func_00025584(struct Unk_func_00025584_0 *arg0) {
 
 #if FW_VERSION < 201
 struct Sub10_255C8 {
+#if FW_VERSION < 150
     u8 pad0[0x28];
-    s32 f28;
+#else
+    u8 pad0[0x1C];
+#endif
+    s32 f28;                    /* +0x28, 1.50: +0x1C */
 };
 struct Item255C8 {
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+#if FW_VERSION < 150
     virtual void v10();
-    virtual s32 v14();
+#endif
+    virtual s32 v14();          /* +0x14, 1.50: +0x10 */
+#if FW_VERSION < 150
     u8 pad4[0xC];
-    Sub10_255C8 *f10;
+#else
+    u8 pad4[8];
+#endif
+    Sub10_255C8 *f10;           /* +0x10, 1.50: +0xC */
+#if FW_VERSION < 150
     u8 pad14[0x14];
-    s32 f28;
+#else
+    u8 pad10[0xC];
+#endif
+    s32 f28;                    /* +0x28, 1.50: +0x1C */
 };
 struct Obj255C8 {
     u8 pad0[0xC];
@@ -2697,7 +2703,6 @@ extern "C" M2C_UNK func_000255C8(Obj255C8 *obj, Item255C8 *item) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-#if FW_VERSION == 103
 M2C_UNK func_000255C8(Obj255C8 *obj, Item255C8 *item) {
     obj->w->SetTexture(D_00031B30->GetTexture(D_00031254), obj->idx << 16);
     obj->w->SetTexture(D_00031B30->GetTexture(D_00031264), (obj->idx << 16) | 0xE);
@@ -2715,25 +2720,6 @@ M2C_UNK func_000255C8(Obj255C8 *obj, Item255C8 *item) {
         }
     }
 }
-#else
-M2C_UNK func_000255C8(Obj255C8 *obj, Item255C8 *item) {
-    obj->w->SetTexture(D_00031B30->GetTexture(D_00031254), obj->idx << 16);
-    obj->w->SetTexture(D_00031B30->GetTexture(D_00031264), (obj->idx << 16) | 0xE);
-    obj->w->IconMove(obj->idx, vec4(-5.0f, 0.0f, 0.0f, 1.0f), 0.0f, 0.0f, false);
-    obj->w->ItemScale(obj->idx, vec4(0.8f, 0.8f, 0.0f, 1.0f), 0.0f, 0.0f);
-    obj->w->SetTexture(D_00031B30->GetTexture(D_0003128C), (obj->idx << 16) | 3);
-    obj->w->SetTexture(D_00031B30->GetTexture(D_000312B0), (obj->idx << 16) | 0x10);
-    obj->w->vfunc84((obj->idx << 16) | 3, 0x10, vec4(28.0f, 0.0f, 0.0f, 1.0f));
-    obj->w->vfunc84((obj->idx << 16) | 0x10, 0x10, vec4(31.0f, -1.0f, 0.0f, 1.0f));
-    if (*(s32 *)(*(s32 *)((u8 *) item + 0xC) + 0x1C) >= 4) {
-        if (*(s32 *)((u8 *) item + 0x1C) < 2) {
-            func_0001B280(item, func_00025900, obj);
-        } else {
-            func_0002591C((Unk_func_0002591C_0 *) obj, ((s32 (*)(Item255C8 *))(*(s32 **) item)[0x10 / 4])(item));
-        }
-    }
-}
-#endif
 #endif
 
 #if FW_VERSION < 201

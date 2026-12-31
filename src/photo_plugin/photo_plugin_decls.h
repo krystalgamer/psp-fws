@@ -1172,11 +1172,17 @@ public:
     virtual void v08();
     virtual void v0C();
     virtual void v10();
+#if FW_VERSION < 150
     virtual void v14();
+#endif
     virtual void v18();
+#if FW_VERSION < 150
     virtual void v1C();
+#endif
+#if FW_VERSION < 103
     virtual void v20();
-    virtual PhNamed *Entry(); /* +0x24 */
+#endif
+    virtual PhNamed *Entry(); /* +0x24, 1.03: +0x20, 1.50: +0x18 */
 };
 #endif
 
@@ -1240,10 +1246,15 @@ struct Unk_D_00031B40 {
     s32 unk10;
     s32 unk14;
     s32 unk18;
+#if FW_VERSION >= 103
+    u8 unk1C_103;               /* new in 1.03: the flags below moved up by one */
+#endif
     u8 unk1C;
     u8 unk1D;
-    u8 unk1E;
+    u8 unk1E;                   /* zoom page open */
+#if FW_VERSION < 103
     u8 pad1F;
+#endif
     const char *unk20;
     void *unk24;
     s32 unk28;
@@ -2660,8 +2671,10 @@ public:
     virtual void v14();
     virtual void v18();
     virtual void v1C();
+#if FW_VERSION < 103
     virtual void v20();
-    virtual PhNamed *Parent();      /* +0x24 */
+#endif
+    virtual PhNamed *Parent();      /* +0x24, 1.03: +0x20 */
 };
 /* PhSize with a ctor (returned by value through it) */
 struct PhSizeC : PhSize {
@@ -2772,7 +2785,10 @@ public:
     virtual void v20();
     virtual void v24();
     virtual void v28();
-    virtual int HasFile();          /* +0x2C */
+#if FW_VERSION >= 103
+    virtual void v2C();
+#endif
+    virtual int HasFile();          /* +0x2C, 1.03: +0x30 */
 };
 #endif
 
@@ -3162,18 +3178,24 @@ struct PhListView : public PhotoListener {
 #endif
 
 #ifdef __cplusplus
-/* an object indexing two pointer arrays as one (first +0x3C/+0x40, second +0x4C; real class unknown) */
+/* an object indexing two pointer arrays as one (real class unknown) */
 class PhTwoLists {
 public:
     virtual void v00();
     virtual void v04();
     virtual void v08();
     virtual void v0C();
+#if FW_VERSION < 150
     virtual void v10();
-    virtual u32 Count(); /* +0x14 */
+#endif
+    virtual u32 Count(); /* +0x14, 1.50: +0x10 */
+#if FW_VERSION < 150
     u8 unk4[0x38];
-    Arr_0000970C first;         /* +0x3C */
-    Arr_0000970C second;        /* +0x4C */
+#else
+    u8 unk4[0x2C];
+#endif
+    Arr_0000970C first;         /* +0x3C, 1.50: +0x30 */
+    Arr_0000970C second;        /* +0x4C, 1.50: +0x40 */
 };
 #endif
 
@@ -3196,10 +3218,18 @@ extern "C" void func_0001D1F4(PhSortOwner *o);
 #endif
 
 #ifdef __cplusplus
-/* an object totalling a count over its entry's files (+0x54: the entry; real class unknown) */
+/* an object totalling a count over its entry's files (real class unknown) */
 struct PhEntryUser {
+#if FW_VERSION < 103
     u8 unk0[0x54];
     Class_000250E8 *entry;      /* +0x54 */
+#elif FW_VERSION < 150
+    u8 unk0[0x50];
+    Class_000250E8 *entry;      /* +0x50 */
+#else
+    u8 unk0[0x4C];
+    Class_000250E8_2 *entry;    /* +0x4C */
+#endif
     s32 GetFileSize(const char **path);
 };
 extern "C" s32 func_0001D9C8(PhEntryUser *u);

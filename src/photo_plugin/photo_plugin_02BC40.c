@@ -885,7 +885,7 @@ extern "C" void func_0001AD40(s32 cancelled, PhJobRec *rec, s32 x, s32 status) {
 #if FW_VERSION == 103
 extern "C" s32 func_0001ADD0(PhNamedHolder *o, s32 arg1) {
     PhIoStat st;
-    s32 r = sceIoGetstat(((*(PhNamedEntry *(*)(PhNamedHolder *))(*(s32 **)o)[0x20 / 4])(o))->GetName().buf, &st);
+    s32 r = sceIoGetstat(o->Entry()->GetName().buf, &st);
 
     if (r == 0) {
         PhDateTime t;
@@ -904,7 +904,7 @@ extern "C" s32 func_0001ADD0(PhNamedHolder *o, s32 arg1) {
 #else
 extern "C" s32 func_0001ADD0(PhNamedHolder *o, s32 arg1) {
     PhIoStat st;
-    s32 r = sceIoGetstat(((*(PhNamedEntry *(*)(PhNamedHolder *))(*(s32 **)o)[0x18 / 4])(o))->GetName().buf, &st);
+    s32 r = sceIoGetstat(o->Entry()->GetName().buf, &st);
 
     if (r == 0) {
         PhDateTime t;
@@ -1185,11 +1185,11 @@ s32 func_0001C51C(PhTwoLists *o, u32 i) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_0001C51C(PhTwoLists *o, u32 i) {
-    if (i < ((u32 (*)(PhTwoLists *))(*(s32 **) o)[0x10 / 4])(o)) {
-        if (i < ((PhTwoLists *) ((u8 *) o - 0xC))->first.Size()) {
-            return ((PhTwoLists *) ((u8 *) o - 0xC))->first.Word(i);
+    if (i < o->Count()) {
+        if (i < o->first.Size()) {
+            return o->first.Word(i);
         }
-        return ((PhTwoLists *) ((u8 *) o - 0xC))->second.Word(i - ((PhTwoLists *) ((u8 *) o - 0xC))->first.Size());
+        return o->second.Word(i - o->first.Size());
     }
     return 0;
 }

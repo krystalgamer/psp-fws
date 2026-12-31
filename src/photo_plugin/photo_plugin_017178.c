@@ -1300,7 +1300,7 @@ extern "C" void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on,
             wp->SetTimeout(1, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00008CA8, (void *) b);
         }
     }
-    if (*((u8 *) p + 0x1E) != 0) {
+    if (p->unk1E != 0) {
         func_0001D564(p);
     }
 }
@@ -1327,7 +1327,7 @@ extern "C" void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on,
             wp->SetTimeout(1, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00008F2C, (void *) b);
         }
     }
-    if (*((u8 *) p + 0x1F) != 0) {
+    if (p->unk1E != 0) {
         func_0001D564(p);
     }
 }
@@ -1354,7 +1354,7 @@ extern "C" void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on,
             wp->SetTimeout(1, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0001F314, (void *) b);
         }
     }
-    if (*((u8 *) p + 0x1F) != 0) {
+    if (p->unk1E != 0) {
         func_0001D564(p);
     }
 }
@@ -3828,7 +3828,7 @@ void func_0001FC40(void) {
     }
     D_0002672C = 0;
 #else
-    if (D_00031B40 != NULL && D_00031B40->unk1D != 0) {
+    if (D_00031B40 != NULL && D_00031B40->unk1C != 0) {
         if (D_00031C5D != 0) {
             func_00017B5C(D_00031B40, 2);
         } else {
@@ -6187,7 +6187,7 @@ extern const char D_00030A70[];
 extern const char D_00030A94[];
 extern "C" Str_000038CC func_0000F110(PhNamedFile *f) {
     VWAlloc a;
-    if (((s32 (*)(PhNamedFile *))(*(s32 **) f)[0x30 / 4])(f) == 0) {
+    if (f->HasFile() == 0) {
         const u16 *s = scePaf_BB3CBD19(D_00031B30, D_00030A70, -1);
         if (s != NULL) {
             return Str_000038CC(s, a);
