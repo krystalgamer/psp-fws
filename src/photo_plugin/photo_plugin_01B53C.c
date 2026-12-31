@@ -285,11 +285,9 @@ extern "C" void func_0001B53C(Obj1B53C *o) {
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001B53C);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001D228);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 Str_0000389C PhBaseName(Class_00024FE0 *o);
 
 Class_00023FE0_v100::Class_00023FE0_v100(Class_00024FE0 *c, s32 x)
@@ -297,18 +295,7 @@ Class_00023FE0_v100::Class_00023FE0_v100(Class_00024FE0 *c, s32 x)
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", _ZN19Class_00023FE0_v100C1EP14Class_00024FE0i);
-
-Class_00023FE0_v100_b2::~Class_00023FE0_v100_b2() {
-    if (this->child != NULL) {
-        delete this->child;
-    }
-    this->child = NULL;
-}
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 Class_00023FE0_v100::~Class_00023FE0_v100() {
     if (this->child != NULL) {
         delete this->child;
@@ -325,16 +312,12 @@ VStrC func_0001BA0C(PhStrObj *o) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001BA0C);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001BA7C);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01B53C", D_00024E98);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001BD2C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 // symbol: func_0001BA7C
 /* the image object of a file entry, created on first use by the file's extension */
 Class_00024FE0 *Class_00023FE0_v100::GetEntry() {
@@ -356,7 +339,9 @@ Class_00024FE0 *Class_00023FE0_v100::GetEntry() {
     }
     return self->child;
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/photo_plugin_01B53C", D_00024E98);
 #endif
 
@@ -364,7 +349,11 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01B53C", D_00024E98);
 struct Item1BD2C {
     u8 pad0[0x24];
     s32 kind;
+#if FW_VERSION == 100
     u8 pad28[0x2C];
+#else
+    u8 pad28[0x28];
+#endif
     Class_000250D0 *child;
     Str_0000389C GetTag(s32 tag);
 };
@@ -378,7 +367,7 @@ static inline PhMapVal *find_tag_1bd2c(PhOwnedMap *m, s32 tag) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 Str_0000389C Item1BD2C::GetTag(s32 tag) {
     Item1BD2C *self = this;
     if (self->kind == 2 || self->kind == 3) {

@@ -6176,7 +6176,7 @@ void func_00023F80(void *arg0);
 void func_00023FA4(void *arg0, void *arg1);
 s32 func_000240C4(void);
 s32 func_000240CC(const char *path, u32 *outType, u32 *outFlags);
-#if FW_VERSION == 100
+#if FW_VERSION < 260
 s32 func_00024250(s32 arg0, s32 arg1);
 #else
 void func_00024250(s32 arg0, s32 arg1);
@@ -6631,7 +6631,7 @@ void func_0003DF54(void *arg0);
 s32 func_0003E1A8(s32, s32);
 s32 func_0003E3C0(s32, s32);
 s32 func_0003E61C(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0003E844(MusicMainObj *arg0, s32 arg1, s32 arg2);
 #else
 void func_0003E844(MusicMainObj *arg0, s32 arg1, s32 arg2);
@@ -6847,7 +6847,7 @@ void func_00047320(s32 arg0);
 void func_00047514(M2C_UNK **arg0);
 void func_0004753C(M2C_UNK **arg0);
 void func_00047564(s32 **arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000475A0(s32 arg0);
 #else
 void func_000475A0(s32 arg0);
@@ -7068,12 +7068,12 @@ u8 func_0004B9DC(MusicFlags *arg0);
 s32 func_0004BA80(MusicFlags *arg0);
 s32 func_0004BAA4(void *arg0);
 s32 func_0004BAC8(void *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0004B9F8(s32 arg0);
 #else
 void func_0004B9F8(s32 arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0004BA14(MusicFlags *arg0);
 #else
 void func_0004BA14(MusicFlags *arg0);

@@ -32,27 +32,7 @@ Str_000012C0::~Str_000012C0() {
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) : ptr(p) {
     AddRef();
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_000012F0", func_00012EB8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000012F0", func_00014338);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_000012F0", func_00012EB8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000012F0", func_00014414);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_000012F0", func_00012EB8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000012F0", func_000144DC);
-#endif
-
-#if FW_VERSION == 100
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
     if (ptr != p) {
         if (ptr != 0 && --ptr->refCount <= 0) {
@@ -64,6 +44,24 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
     return *this;
 }
 
+#if FW_VERSION >= 152
+INCLUDE_ASM("nonmatchings/music_plugin_000012F0", func_00014338);
+#endif
+#endif
+
+#if FW_VERSION < 152
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/music_plugin_000012F0", func_00014414);
+#endif
+#endif
+
+#if FW_VERSION < 150
+#if FW_VERSION >= 103
+INCLUDE_ASM("nonmatchings/music_plugin_000012F0", func_000144DC);
+#endif
+#endif
+
+#if FW_VERSION == 100
 void func_000012F0(void *arg0, const u16 *arg1) {
     s32 var_v0;
 

@@ -202,9 +202,7 @@ struct Obj493F8 {
 };
 extern "C" s32 func_000499F4(struct Obj499F4 *obj, u8, s32 *);
 extern "C" s32 func_00049B30(struct Obj49B30 *obj, s32 *);
-#endif
 
-#if FW_VERSION == 100
 s32 Obj493F8::ParseHeader(s32 *err) {
     Obj493F8 *self = this;
     if (self->f14 == 0 || self->f18 == 0) {
@@ -236,6 +234,14 @@ s32 Obj493F8::ParseHeader(s32 *err) {
     }
     return 1;
 }
+
+#if FW_VERSION >= 152
+INCLUDE_ASM("nonmatchings/music_plugin_00049000", func_0004CCA4);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/music_plugin_00049000", func_00049504);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -248,10 +254,6 @@ struct S_49504 {
 };
 extern "C" s32 func_000493F8(Obj493F8 *, s32 *);
 extern "C" s32 func_000495C4(struct Self495C4 *, const char *, s32 *);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00049000", func_000493F8);
 #endif
 
 #if FW_VERSION < 150
@@ -289,9 +291,7 @@ s32 func_000499D4(s32);
 void *func_0004D020(void *, s32, s32, s32, s32 *);
 s32 func_0004B244(void *, s32, s32 *);
 }
-#endif
 
-#if FW_VERSION == 100
 s32 Self495C4::FindTag(const char *tag, s32 *outErr) {
     Self495C4 *self = this;
     if (self->unk14 == 0 || self->unk18 == 0) {
@@ -336,25 +336,7 @@ s32 Self495C4::FindTag(const char *tag, s32 *outErr) {
     *outErr = 0x1000;
     return 1;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00049000", func_000493F8);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00049000", func_00049504);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00049000", func_0004CCA4);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00049000", func_000495C4);
-#endif
-
-#if FW_VERSION < 201
 Class_00060540_2::Class_00060540_2() {
     this->unk1C = -1;
     this->unk10 = TAG_STATE_UNREAD;
@@ -405,6 +387,10 @@ s32 func_000499E4(s32 arg0) {
 s32 func_000499EC(s32 arg0) {
     return arg0 + 0x10;
 }
+
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/music_plugin_00049000", func_000499F4);
+#endif
 
 extern "C" s32 func_0004B930(void *, void *);
 struct Obj499F4 {
@@ -495,9 +481,7 @@ struct Obj49B30 {
     s32 unk24;
     s32 unk28;
 };
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00049B30(struct Obj49B30 *obj, s32 *out) {
     s32 h = obj->unk28;
     if (h == 0) {
@@ -545,17 +529,7 @@ err:
     *out = 0x1000;
     return 1;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00049000", func_000499F4);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00049000", func_00049B30);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 func_00049C90(struct Obj49B30 *obj, s32 flag_, s32 *out) {
     u8 flag = (u8) flag_;
     if (obj->unk28 == 0) {

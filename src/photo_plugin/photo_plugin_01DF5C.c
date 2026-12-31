@@ -133,13 +133,13 @@ s32 func_0001FBF4(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001FBFC);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001FC58);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 Class_00025040::~Class_00025040() {
     delete child;
     child = NULL;
