@@ -272,7 +272,18 @@ def cst4_asm_floats(asm_dir: Path, src_dir: Path):
     for c in Path(src_dir).glob("*.c"):
         if not cc_of.cst_unmerged(c.read_text(), m[1] if m else None):
             continue
-        for f in (Path(asm_dir) / "nonmatchings" / c.stem).glob("func_*.s"):
+        unit = Path(asm_dir) / "nonmatchings" / c.stem
+        # `/* cst-include: pool */` (opt-in): INCLUDE_RODATA files too, when they hold a float pool entry (splat gives
+        # them a bare `.section .rodata`). Needed once some of the unit's float users are C: every float is then in
+        # .rodata.cst4, in source order, so each INCLUDE_RODATA must stand right before the first function using it.
+        for f in unit.glob("D_*.s") if "/* cst-include: pool */" in c.read_text() else ():
+            text = f.read_text()
+            data = re.findall(r"\*/\s*(\.\w+)", text)
+            if text.lstrip().startswith(".section .rodata\n") and data and set(data) in ({".float"}, {".double"}):
+                size = 8 if data[0] == ".double" else 4
+                f.write_text(text.replace(".section .rodata\n", f'.pushsection .rodata.cst{size},"aM",@progbits,{size}\n', 1)
+                             + ".popsection\n")
+        for f in unit.glob("func_*.s"):
             text = f.read_text()
 
             def blk(m):
