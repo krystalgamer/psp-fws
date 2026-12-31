@@ -400,7 +400,7 @@
   "unk2B8": "    void *unk2B8;               /* 0x2B8 */",
   "unk2BC": "    u32 unk2BC;                 /* 0x2BC */",
   "unk2C": "    u32 unk2C;                  /* 0x2C */",
-  "unk2CC": "#if FW_VERSION >= 150\n    u32 unk2CC;                 /* 0x2CC (1.50+) */\n#endif",
+  "unk2CC": "#if FW_VERSION == 103\n    s32 loweredPriority;        /* 0x2C8 (1.03) the driver thread runs below priority 0x27 */\n#endif\n#if FW_VERSION >= 103\n    u32 unk2CC;                 /* 0x2CC (1.03+) */\n#endif",
   "unk30": "    s32 unk30;                  /* 0x30 */",
   "unk30_": "    u32 unk30;                  /* 0x30 */",
   "unk34": "    u8 unk34[8];",

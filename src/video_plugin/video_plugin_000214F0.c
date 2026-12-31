@@ -5976,7 +5976,7 @@ s32 func_00026738(VideoStateObj *arg0, u32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void *func_00026750(s32 **arg0, s32 arg1) {
     void **temp_v0;
     void *var_v0;
@@ -5985,14 +5985,18 @@ void *func_00026750(s32 **arg0, s32 arg1) {
     if (temp_v0 != NULL) {
         var_v0 = *temp_v0;
     } else {
+#if FW_VERSION == 100
         func_0002C76C((s32 *) "T CItemList<T>::Get(int) [with T = TPlayItem*]", (s32 *) "VideoCore/Shell/lib/CItemList.cpp", 0x7E, (s32 *) "0\0\0\0T CItemList<T>::Get(int) [with T = sceUmdvPlayListMark*]");
+#else
+        func_0002C76C((s32 *) "T CItemList<T>::Get(int) [with T = TPlayItem*]", (s32 *) "VideoCore/Shell/lib/CItemList.cpp", 0x7E, (s32 *) "0");
+#endif
         var_v0 = NULL;
     }
     return var_v0;
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00026750);
 #endif
 

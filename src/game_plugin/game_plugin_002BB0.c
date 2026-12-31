@@ -116,7 +116,15 @@ extern "C" {
 extern char D_00011990[];
 extern char D_000119A0[];
 void sceVshCommonGui_35D57A35(void *, void *, s32, s32);
+void sceVshCommonGui_DE027583(void *, void *, s32, s32, paf::PhXmList *);
 }
+
+/* the text item of the "no game" message */
+#if FW_VERSION < 150
+#define GP_NO_GAME_ITEM 4
+#else
+#define GP_NO_GAME_ITEM 6
+#endif
 
 struct Sub115B0_2E24 {
     s32 unk0;
@@ -175,6 +183,98 @@ L_le0:
         D_00011674_v100->FocusIn(200.0f);
         D_00011674_v100->BlinkStart(0.0f);
         D_00011674_v100->vfunc6C(0x30, 4);
+        D_00011674_v100->vfuncB0(&Str_00000E88Local((const u16 *)scePaf_BB3CBD19(D_0001157C.view, D_000119A0, -1)).str, 4);
+    }
+}
+#elif FW_VERSION < 201
+extern "C" void func_00002E24(paf::PhWidget *handler) {
+#if FW_VERSION >= 150
+    if (D_0001157C.unk10->unk5C(handler) == 0) {
+        func_00002A60(handler, func_00002918, 0);
+        return;
+    }
+#endif
+    handler->SetCallBack(0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00002A98, 0);
+#if FW_VERSION < 150
+    D_00011680 = 0;
+#else
+    D_00012A98 = 0;
+    D_0001153C = 1;
+#endif
+#if FW_VERSION == 103
+    D_000121A9 = 1;
+#elif FW_VERSION >= 150
+    D_00012A99 = 1;
+#endif
+    D_00011674_v100 = WCAST_2E24(paf::PhXmList, D_0001157C.view->FindWidget(D_00011990));
+#if FW_VERSION < 150
+    void *obj = ::operator new(0x60);
+#else
+    void *obj = ::operator new(0x70);
+#endif
+#if FW_VERSION < 150
+    sceVshCommonGui_35D57A35(obj, handler, 0, 0x10);
+#else
+    sceVshCommonGui_DE027583(obj, handler, 0, 0x10, D_00011674_v100);
+#endif
+    D_00011678 = (s32)obj;
+    ((paf::PhXmList *)(D_00011674_v100))->SetItemType(7, 0xFFFF);
+    D_00011674_v100->HideFade(0.0f, true, 0);
+    Sub115B0_2E24 *m = (Sub115B0_2E24 *)&D_000115B0;
+    s32 cnt = m->cnt;
+    vec4 start;
+    vec4 end;
+    if (cnt > 0) {
+        start = end = D_00011674_v100->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        start.x -= 20.0f;
+        paf::PhXmList *list = D_00011674_v100;
+        list->SetPos_ontimer(start, 0);
+        list->KillTimerCB(0x1000001);
+        D_00011674_v100->SetAnim(0x1000001, 200.0f, 0.0f, 4, end);
+#if FW_VERSION < 150
+        D_0001157C.callbacks->unk18(3);
+#else
+        ((GameHostFuncs *) D_0001157C.callbacks)->unk1C(3);
+#endif
+        D_00011674_v100->ShowFade(200.0f, true, 0);
+        D_00011674_v100->SetItemNum(cnt);
+        D_00011674_v100->SetFocus(0, false);
+        D_00011674_v100->FocusIn(200.0f);
+#if FW_VERSION < 150
+        if (m->cur >= 0) {
+            ((paf::PhXmList *)(D_00011674_v100))->Redraw(m->cur);
+        }
+        D_00011674_v100->BlinkStart(0.0f);
+        D_00011674_v100->SetTimeout(0x10000000, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))GP_LOAD_TIMER, 0);
+#else
+        s32 cur = D_000115B0.unk0C;
+        if (cur >= 0) {
+            ((paf::PhXmList *)(D_00011674_v100))->Redraw(cur);
+            D_00011674_v100->BlinkStart(0.0f);
+            D_00011674_v100->SetTimeout(cur + 0x10000000, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))GP_LOAD_TIMER, 0);
+        } else {
+            D_00011674_v100->BlinkStart(0.0f);
+            D_00011674_v100->SetTimeout(0x10000000, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))GP_LOAD_TIMER, 0);
+        }
+#endif
+    } else if (cnt == 0) {
+        start = end = vec4(-58.0f, 0.0f, 0.0f, 1.0f);
+        start.x -= 20.0f;
+        paf::PhXmList *list = D_00011674_v100;
+        list->SetPos_ontimer(start, 0);
+        list->KillTimerCB(0x1000001);
+        D_00011674_v100->SetAnim(0x1000001, 200.0f, 0.0f, 4, end);
+#if FW_VERSION < 150
+        D_0001157C.callbacks->unk18(1);
+#else
+        ((GameHostFuncs *) D_0001157C.callbacks)->unk1C(1);
+#endif
+        D_00011674_v100->ShowFade(200.0f, true, 0);
+        D_00011674_v100->SetItemNum(1);
+        D_00011674_v100->SetFocus(0, false);
+        D_00011674_v100->FocusIn(200.0f);
+        D_00011674_v100->BlinkStart(0.0f);
+        D_00011674_v100->vfunc6C(0x30, GP_NO_GAME_ITEM);
         D_00011674_v100->vfuncB0(&Str_00000E88Local((const u16 *)scePaf_BB3CBD19(D_0001157C.view, D_000119A0, -1)).str, 4);
     }
 }
@@ -1373,8 +1473,6 @@ extern "C" void func_000051CC(paf::PhHandler *h)
         }
     }
 }
-
-#undef GP_IS_READY
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -1383,7 +1481,21 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000051CC);
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005298);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00005264(paf::PhMenuList *w)
+{
+    if (D_0001157C.unk10->unk5C(w) == 0) {
+        func_00002ADC(w, 1);
+        return;
+    }
+    w->SetCallBack(0x80004, func_00004C10, 0);
+    D_00011688_v100 = WCAST_2E24(paf::PhText, D_0001157C.view->FindWidget(D_00011BA0));
+    D_0001168C = WCAST_2E24(paf::PhText, D_0001157C.view->FindWidget(D_00011BBC));
+    D_00011690 = WCAST_2E24(paf::PhText, D_0001157C.view->FindWidget(D_00011BD8));
+    func_00004EB0(w->unk1D0);
+    w->SetInterval(2, 100.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000051CC, 0);
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005264);
 #endif
 
@@ -1633,7 +1745,90 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005008);
 INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011C58);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 152
+#define GP_MS_INFO_LIST D_00012A98_v152
+#else
+#define GP_MS_INFO_LIST D_00012AB8
+#endif
+extern "C" paf::PhInfoList *GP_MS_INFO_LIST;
+
+extern "C" void func_00005490(paf::PhWidget *w)
+{
+    if (func_00002B38() != 0) {
+        return;
+    }
+    if (GP_IS_READY() == 0) {
+        return;
+    }
+    w->KillTimerCB(2);
+    Entry4FE8 *e = (Entry4FE8 *) func_00007400(&D_000115B0, D_000115B0.unk0C);
+    if (e == 0) {
+        return;
+    }
+    {
+        if (e->type == 4) {
+            const u16 *t = scePaf_BB3CBD19(((paf::View *) D_00011580), "msgshare_info_none", -1);
+            Str_00000E88 tmp;
+            tmp = t;
+            GP_MS_INFO_LIST->vfuncB0(&tmp, 0xC9);
+        } else if (e->type == 3) {
+            const u16 *t = scePaf_BB3CBD19(((paf::View *) D_00011580), "msgshare_info_none", -1);
+            Str_00000E88 tmp;
+            tmp = t;
+            GP_MS_INFO_LIST->vfuncB0(&tmp, 0xC9);
+        } else {
+            VAlloc4FE8 va;
+            u16 titleBuf[0x81];
+            sceCccUTF8toUTF16(titleBuf, 0x102, e->title);
+            Str_00000E88 tmp;
+            tmp = titleBuf;
+            GP_MS_INFO_LIST->vfuncB0(&tmp, 0xC9);
+        }
+    }
+    u16 buf[0x40];
+    if (e->unk120 > 0) {
+        if (e->type == 1 || e->type == 2 || e->type == 4) {
+            Str_00000E88 s;
+            sce_paf_private_swprintf(buf, 0x80, D_00011C74, e->unk120);
+            s = paf::FormatString((const wchar_t *) scePaf_BB3CBD19(((paf::View *) D_00011580), D_00011C7C, -1), (const wchar_t *) buf, 0, 0, 0, 0, 0, 0, 0, 0);
+            {
+                Str_00000E88 tmp;
+                tmp = (const u16 *) s.buf;
+                GP_MS_INFO_LIST->vfuncB0(&tmp, 0x100C9);
+            }
+        }
+    } else if (e->unk120 == 0) {
+        const u16 *t = scePaf_BB3CBD19(((paf::View *) D_00011580), "msgshare_info_none", -1);
+        Str_00000E88 tmp;
+        tmp = t;
+        GP_MS_INFO_LIST->vfuncB0(&tmp, 0x100C9);
+    }
+    if (e->year != 0) {
+        DateTime4FE8 dt(e->year, e->month, e->day, e->hour, e->minute, e->second);
+        dt.Format((wchar_t *) buf, 0x80, D_00011C58);
+        Str_00000E88 tmp;
+        tmp = buf;
+        GP_MS_INFO_LIST->vfuncB0(&tmp, 0x200C9);
+    } else {
+        const u16 *t = scePaf_BB3CBD19(((paf::View *) D_00011580), "msgshare_info_none", -1);
+        Str_00000E88 tmp;
+        tmp = t;
+        GP_MS_INFO_LIST->vfuncB0(&tmp, 0x200C9);
+    }
+    if (e->size != 0) {
+        vsh::FormatFileSizeString((wchar_t *) buf, 0x80, e->size);
+        Str_00000E88 tmp;
+        tmp = buf;
+        GP_MS_INFO_LIST->vfuncB0(&tmp, 0x300C9);
+    } else {
+        const u16 *t = scePaf_BB3CBD19(((paf::View *) D_00011580), "msgshare_info_none", -1);
+        Str_00000E88 tmp;
+        tmp = t;
+        GP_MS_INFO_LIST->vfuncB0(&tmp, 0x300C9);
+    }
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005490);
 #endif
 
@@ -1652,25 +1847,37 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000588C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_0000584C);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-/* the strings of func_00005580, in the pool before the object's float constants */
+/* the strings of func_0000584C and func_00005580, in the pool before the object's float constants */
+extern const char D_IconMsInfo_584C[] = "iicon_ms_info_icon";
+extern const char D_ListMsInfo_584C[] = "ilist_ms_info";
 extern const char D_SndCancel_5580[] = "snd_cancel";
 extern const char D_PageMsInfo_5580[] = "page_ms_info";
 extern const char D_PageMsOption_5580[] = "page_ms_option";
 
-INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011CCC);
-
-INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011CD0);
-
-INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011CD4);
-
-INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011CD8);
-
-INCLUDE_RODATA("nonmatchings/game_plugin_002BB0", D_00011CDC);
+extern "C" void func_0000584C(paf::PhWidget *w)
+{
+    if (D_0001157C.unk10->unk5C(w) == 0) {
+        func_00002ADC(w, true);
+        return;
+    }
+    w->SetCallBack(0x80004, func_00004FAC, 0);
+    D_0001169C_v100 = WCAST_4FE8(paf::PhXmItem, D_0001157C.view->FindWidget(D_IconMsInfo_584C));
+    GP_MS_INFO_LIST = WCAST_4FE8(paf::PhInfoList, D_0001157C.view->FindWidget(D_ListMsInfo_584C));
+    vsh::OptionMenu::Hide();
+    GameSetBackString8(vsh::GetString_Back((Locale) -1));
+    vsh::ShowButtonNavigation_Back(true);
+    D_0001169C_v100->vfunc6C(0x2F, 7);
+    ((paf::PhXmList *) (D_00011674_v100))->BlinkEnd(200.0f);
+    D_00011674_v100->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
+    {
+        float z = 0.0f;
+        D_00011674_v100->IconMove(D_00011674_v100->GetFocus(), vec4(-80.0f, 85.0f, z, 1.0f), 200.0f, z, true);
+    }
+    D_00011674_v100->InfoEnter(200.0f, 0.0f);
+    w->SetInterval(2, 100.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00005490, 0);
+}
 #endif
+
 
 #if FW_VERSION < 201
 void func_00005580(paf::PhWidget *w, paf::PhEvent *e, void *arg)
@@ -1833,10 +2040,65 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005C54);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005C68);
-
 extern "C" {
+extern char D_000129D8[];
 extern vsh::MessageDialog *D_00012AC0;
+void func_00005E54(void *w, paf::PhEvent *ev);
+void func_000071AC(s32 arg0);
+#if FW_VERSION == 152
+void func_00006028(void);
+#define GP_ERROR_CB func_00006028
+#else
+void func_00006030_v150(void);
+#define GP_ERROR_CB func_00006030_v150
+#endif
+}
+
+/* name inferred: tells the host to fade the screen out at once */
+static inline void GameFadeOut(void)
+{
+    GameFadeIface *f = D_0001158C;
+
+    if (f != 0) {
+        f->unk34(false, 0.0f);
+    }
+}
+
+/* boots the selected entry */
+extern "C" void func_00005C68(paf::PhWidget *w)
+{
+    GameListEntry *e = (GameListEntry *) func_00007400(&D_000115B0, D_000115B0.unk0C);
+
+    if (e != 0) {
+        vsh::OptionMenu::SetAlpha(0.0f);
+        func_00006BE4();
+        func_00002C88(200.0f);
+        if (e->type == 1 || e->type == 4) {
+            GameFadeOut();
+            sce_paf_private_snprintf(D_000129D8, 0x80, e->path);
+            func_000071AC(2);
+        } else if (e->type == 2) {
+            GameFadeOut();
+            sce_paf_private_snprintf(D_000129D8, 0x80, e->path);
+            func_000071AC(3);
+        } else {
+            w->SetCallBack(0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_00005E54, 0);
+            D_00012A80 = 0;
+            vsh::OptionMenu::Show();
+            GameSetBackString8(vsh::GetString_Back((Locale) -1));
+            vsh::ShowButtonNavigation_Enter(false);
+            vsh::ShowButtonNavigation_Back(true);
+            D_00012AC0 = (vsh::MessageDialog *) func_00006790(w, 0x80108507, GP_ERROR_CB, 0, 0);
+        }
+    } else {
+        w->SetCallBack(0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_00005E54, 0);
+        D_00012A80 = 0;
+        vsh::OptionMenu::Show();
+        GameSetBackString8(vsh::GetString_Back((Locale) -1));
+        vsh::ShowButtonNavigation_Enter(false);
+        vsh::ShowButtonNavigation_Back(true);
+        D_00012AC0 = (vsh::MessageDialog *) func_00006790(w, 0x80108501, GP_ERROR_CB, 0, 0);
+    }
 }
 
 extern "C" void func_00005E54(void *w, paf::PhEvent *ev)
@@ -2329,7 +2591,74 @@ INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006198);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006128);
+/* shows a boot error; its dialog is kept in D_00012AC0 (name inferred) */
+static inline void ShowBootError(paf::PhScene *scene, s32 err)
+{
+    GameSetBackString8(vsh::GetString_Back((Locale) -1));
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(true);
+    D_00012AC0 = (vsh::MessageDialog *) func_00006790(scene, err, GP_ERROR_CB, 0, 0);
+}
+
+/* each of the auth_plugin loaders has its own copies of the strings */
+extern const char D_AuthPrx_6128[] = "flash0:/vsh/module/auth_plugin.prx";
+extern const char D_GamePlugin_6128[] = "game_plugin";
+extern const char D_AuthRco_6128[] = "flash0:/vsh/resource/auth_plugin.rco";
+
+extern "C" void func_00006128(paf::PhWidget *w)
+{
+    D_00012A80 = 0;
+    D_00012AC0 = 0;
+    if (D_0001157C.unk10->unk5C(w) == 0) {
+        return;
+    }
+    w->SetCallBack(0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_00005E54, 0);
+    paf::PhScene *scene = WCAST_2E24(paf::PhScene, w);
+    GameListEntry *e = (GameListEntry *) func_00007400(&D_000115B0, D_000115B0.unk0C);
+    if (e != 0) {
+        s32 r;
+        if (e->type == 2) {
+            r = vsh_71C15234(e->path, 1);
+        } else {
+            r = vsh_71C15234(e->path, 0);
+        }
+        if (e->type == 3 || r == 2) {
+            ShowBootError(scene, 0x80108502);
+        } else if (r == 6) {
+            ShowBootError(scene, 0x80108508);
+        } else if (r == 3) {
+            ShowBootError(scene, 0x80108509);
+        } else if (r == 7) {
+            ShowBootError(scene, 0x8010850A);
+        } else if (r == 8) {
+            ShowBootError(scene, 0x8010850B);
+        } else if (r == 4) {
+            ShowBootError(scene, 0x80108507);
+        } else if (r == 5) {
+            InputDevice_PspPad_Lock();
+            paf::Module mod(D_AuthPrx_6128, 0, 0);
+            void (**iface)(void) = (void (**)(void)) mod.GetInterface(1);
+            paf::View::InitParam param;
+    
+            param.name.Assign(D_00011CFC);
+            param.module.Assign(D_GamePlugin_6128);
+            param.iface.unk0 = iface[0];
+            param.iface.unk4 = iface[1];
+            param.iface.unkC = iface[3];
+            param.rco.Assign(D_AuthRco_6128);
+            param.unk34 = 0x30;
+            param.unk4C = 0xC;
+            paf::View::Load(param, (void (*)(paf::View *)) func_00005978);
+        } else {
+            w->SetCallBack(0x80004, 0, 0);
+            D_00012A80 = 1;
+            ((GameHostFuncs *) D_0001157C.callbacks)->unk1C(10);
+            func_00005C68(scene);
+        }
+    } else {
+        ShowBootError(scene, 0x80108501);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
@@ -2565,7 +2894,73 @@ extern "C" void func_00006768_v150(s32 a0, s32 a1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000067E8);
+#if FW_VERSION == 152
+#define GP_PATH_ERROR_CB func_00006760
+#else
+#define GP_PATH_ERROR_CB func_00006768_v150
+#endif
+
+/* shows a boot error over the scene (name inferred) */
+static inline void ShowPathError(paf::PhScene *scene, s32 err)
+{
+    GameSetBackString8(vsh::GetString_Back((Locale) -1));
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(true);
+    func_00006790(scene, err, (void (*)(void)) GP_PATH_ERROR_CB, 0, 0);
+}
+
+extern const char D_AuthPrx_67E8[] = "flash0:/vsh/module/auth_plugin.prx";
+extern const char D_GamePlugin_67E8[] = "game_plugin";
+extern const char D_AuthRco_67E8[] = "flash0:/vsh/resource/auth_plugin.rco";
+
+extern "C" void func_000067E8(paf::PhWidget *w)
+{
+    paf::PhScene *scene = paf::WidgetCast<paf::PhScene>(w);
+
+    if (D_0001158C->unk5C() == 0) {
+        ShowPathError(scene, 0x80108507);
+        return;
+    }
+    SceIoStat st;
+    if (sceIoGetstat(D_000129D8, &st) != 0) {
+        ShowPathError(scene, 0x80108507);
+        return;
+    }
+    s32 r = vsh_71C15234(D_000129D8, 1);
+    if (r == 2) {
+        ShowPathError(scene, 0x80108502);
+    } else if (r == 6) {
+        ShowPathError(scene, 0x80108508);
+    } else if (r == 3) {
+        ShowPathError(scene, 0x80108509);
+    } else if (r == 7) {
+        ShowPathError(scene, 0x8010850A);
+    } else if (r == 8) {
+        ShowPathError(scene, 0x8010850B);
+    } else if (r == 4) {
+        ShowPathError(scene, 0x80108507);
+    } else if (r == 5) {
+        InputDevice_PspPad_Lock();
+        paf::Module mod(D_AuthPrx_67E8, 0, 0);
+        void (**iface)(void) = (void (**)(void)) mod.GetInterface(1);
+        paf::View::InitParam param;
+
+        param.name.Assign((const char *) &D_00011DEC);
+        param.module.Assign(D_GamePlugin_67E8);
+        param.iface.unk0 = iface[0];
+        param.iface.unk4 = iface[1];
+        param.iface.unkC = iface[3];
+        param.rco.Assign(D_AuthRco_67E8);
+        param.unk34 = 0x30;
+        param.unk4C = 0xC;
+        paf::View::Load(param, (void (*)(paf::View *)) func_0000670C);
+    } else {
+        if (D_00012A70 != 0) {
+            ((void (*)(s32, s32)) D_00012A70)(0, D_00012A74);
+        }
+        func_000071AC(3);
+    }
+}
 #endif
 
 #if FW_VERSION == 152
@@ -3196,7 +3591,58 @@ extern "C" void func_000060B4(s32 a0, s32 a1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006108);
+extern "C" void func_00006108(paf::PhWidget *w) {
+    sce_paf_private_printf("PBP(%d, %08x), SFO(%d, %08x), CB(%08x)\n", D_00011D78, D_00011D7C, D_00011660, D_00011664_v100, D_00012A70);
+    paf::PhScene *scene = (w != 0 && w->vIsInherit(paf::PhScene::WidgetType())) ? (paf::PhScene *) w : 0;
+    PbpHdr6568 hdr;
+    sce_paf_private_memcpy(&hdr, (void *) D_00011D7C, 0x28);
+    s32 err;
+    if (hdr.magic[0] != 0) {
+        goto bad;
+    }
+    if (hdr.magic[1] != 'P') {
+        goto bad;
+    }
+    if (hdr.magic[2] != 'B') {
+        goto bad;
+    }
+    if (hdr.magic[3] != 'P') {
+        err = 0x80108502;
+        goto error;
+    }
+    D_00011668 = hdr.offsets[7] - hdr.offsets[6];
+    D_0001166C = D_00011D7C + hdr.offsets[6];
+    switch (((s32 (*)(const void *, const char *)) vsh_EF3DAF7D)((const void *) (D_00011D7C + hdr.offsets[0]), "SG")) {
+    case 1:
+    bad:
+        err = 0x80108502;
+        break;
+    case 2:
+        err = 0x80108509;
+        break;
+    case 3:
+        err = 0x80108507;
+        break;
+    case 4:
+        func_00005FB0();
+        return;
+    case 5:
+        err = 0x80108508;
+        break;
+    case 0:
+    default:
+        sce_paf_private_snprintf(D_000115D8, 0x80, D_00011510);
+        if (D_00012A70 != 0) {
+            ((void (*)(s32, s32)) D_00012A70)(0, D_00012A74);
+        }
+        func_00006BA0(4);
+        return;
+    }
+error:
+    GameSetBackString8(vsh::GetString_Back((Locale) -1));
+    vsh::ShowButtonNavigation_Back(true);
+    func_00006790(scene, err, (void (*)(void)) func_000060B4, 0, 0);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -3369,11 +3815,7 @@ extern "C" void func_00006568(paf::PhWidget *w) {
 }
 
 void func_00006BA0(s32 flag) {
-#if FW_VERSION == 103
-    func_00010660(0);
-#else
     sceKernelPowerLock(0);
-#endif
     D_000116C4 = flag;
     func_00006F48();
 }

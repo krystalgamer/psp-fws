@@ -141,7 +141,9 @@ typedef struct GameFadeIface {
     u8 unk0[0x2C];
     void (*unk2C)(bool on, float t);    /* +0x2C */
     void *unk30;
-    void (*unk34)(bool on);             /* +0x34 */
+    void (*unk34)(bool on, float t);    /* +0x34 */
+    u8 unk38[0x5C - 0x38];
+    s32 (*unk5C)(void);                 /* +0x5C */
 } GameFadeIface;
 
 /* D_00011590: callbacks supplied by the host (1.00) */
@@ -1586,7 +1588,6 @@ s32 func_000065B8(void);
 #endif
 void func_00006F48(void);
 void func_00006B84_v150(s32);
-s32 func_00010660(s32);
 s32 sceKernelPowerLock(s32);
 void func_00007024(paf::View *arg0);
 #ifdef __cplusplus
@@ -1850,6 +1851,7 @@ s32 vsh_7DA81064(s32 a, s32 b);
 s32 vsh_80FB409B(void);
 s32 vsh_A3C7DF11(s32 a, s32 b, s32 c, s32 d);
 void vsh_B55C095C(const char *path);
+s32 vsh_71C15234(const char *path, s32 arg1);
 s32 vsh_C0CCA5B1(const char *path);
 s32 vsh_EF3DAF7D(const void *sfo, s32 *out, s32 size, const void *data);
 s32 vsh_F1A72B42(const char *path);

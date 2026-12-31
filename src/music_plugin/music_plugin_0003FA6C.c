@@ -43,44 +43,38 @@ Class_0005F880::Class_0005F880(const void *arg1)
 Class_0005F880::~Class_0005F880() {}
 #endif
 
-#if FW_VERSION == 103
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003FA6C", func_0003FF60);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003FA6C", func_00040088);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003FA6C", func_000401B0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003FA6C", func_000402E0);
-
-Class_0005F880::~Class_0005F880() {}
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_0003FA6C", func_0003FA6C);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0003FA6C", func_0003FA6C);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+Class_0005F880::Class_0005F880()
+    : m08(),
+      m406C(&m08),
+      m4078(&m08, &m406C),
+      m4084(&m08),
+      m40B0(&m08, &m4084),
+      m40CC(&m08, &m4084, &m40B0),
+      m40DC(&m08, &m4084, &m40B0),
+      m40EC(&m08),
+      m40F0(&m08, &m4084, &m40EC),
+      m4110(&m08, &m40F0),
+      m4148(&m08, &m40F0),
+      m4180(-1) {}
 
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003FA6C", func_0003FF60);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003FA6C", func_00040088);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003FA6C", func_000401B0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003FA6C", func_000402E0);
-
-Class_0005F880::~Class_0005F880() {}
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0003FA6C", func_0003FA6C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003FA6C", func_00043688);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003FA6C", func_00040088);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003FA6C", func_000401B0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003FA6C", func_000402E0);
+Class_0005F880::Class_0005F880(const void *arg1)
+    : m08(*(const VStr *) arg1),
+      m406C(&m08),
+      m4078(&m08, &m406C),
+      m4084(&m08),
+      m40B0(&m08, &m4084),
+      m40CC(&m08, &m4084, &m40B0),
+      m40DC(&m08, &m4084, &m40B0),
+      m40EC(&m08),
+      m40F0(&m08, &m4084, &m40EC),
+      m4110(&m08, &m40F0),
+      m4148(&m08, &m40F0),
+      m4180(-1) {}
 
 Class_0005F880::~Class_0005F880() {}
 #endif

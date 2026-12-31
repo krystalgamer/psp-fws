@@ -797,8 +797,11 @@ struct SceWlanSoftc {
     u32 unk2BC;                 /* 0x2BC */
     s32 gpCallback;             /* 0x2C0 */
     s32 switchState;            /* 0x2C4 */
-#if FW_VERSION >= 150
-    u32 unk2CC;                 /* 0x2CC (1.50+) */
+#if FW_VERSION == 103
+    s32 loweredPriority;        /* 0x2C8 (1.03) the driver thread runs below priority 0x27 */
+#endif
+#if FW_VERSION >= 103
+    u32 unk2CC;                 /* 0x2CC (1.03+) */
 #endif
 };
 #if FW_VERSION < 150

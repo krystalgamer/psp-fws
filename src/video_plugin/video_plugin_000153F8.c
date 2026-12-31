@@ -80,8 +80,8 @@ extern "C" void func_000153F8(struct Obj153F8 *obj, struct Info153F8 *info) {
 #if FW_VERSION < 201
 struct W155BC : paf::PhWidget {
     void SetVis(bool v) {
-        *((bool *)this + 0x1FE) = v;
-        *((bool *)this + 0x1FF) = v;
+        this->unk1FE = v;
+        this->unk1FF = v;
         UpdateCameras();
     }
 };
@@ -455,8 +455,8 @@ extern "C" void func_00015B90(Self15B90 *obj, Arg15B90 *arg1, M2C_UNK, M2C_UNK) 
 #if FW_VERSION < 201
 struct W15D6C : paf::PhWidget {
     void Hide() {
-        *((u8 *)this + 0x1FE) = 0;
-        *((u8 *)this + 0x1FF) = 0;
+        this->unk1FE = 0;
+        this->unk1FF = 0;
         UpdateCameras();
     }
 };
@@ -569,8 +569,8 @@ extern "C" void func_00015E88(struct T15 *t, s32 b, M2C_UNK c, M2C_UNK d) {
     if (t->m3C != 0) t->m3C->SetFocus(0, 0);
     paf::PhWidget *w = t->m88;
     if (__builtin_expect(w != 0, 0)) {
-        *((u8 *)w + 0x1FE) = 0;
-        *((u8 *)w + 0x1FF) = 0;
+        w->unk1FE = 0;
+        w->unk1FF = 0;
         w->UpdateCameras();
         t->m88->KillTimerCB(0x1000003);
     }
@@ -620,13 +620,13 @@ extern "C" s32 func_00015F14(struct Obj15F14 *obj) {
 
 struct Wid15FE8 : paf::PhWidget {
     inline void Show1() {
-        *((u8 *) this + 0x1FE) = 1;
-        *((u8 *) this + 0x1FF) = 1;
+        this->unk1FE = 1;
+        this->unk1FF = 1;
         UpdateCameras();
     }
     inline void Hide1() {
-        *((u8 *) this + 0x1FE) = 0;
-        *((u8 *) this + 0x1FF) = 0;
+        this->unk1FE = 0;
+        this->unk1FF = 0;
         UpdateCameras();
     }
 };

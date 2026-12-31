@@ -63,19 +63,13 @@ void func_0001C9D0(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001C9EC);
-#endif
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001CBE0);
-#endif
 #endif
 
 #if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001CBE0);
+
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D718);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D84C);
@@ -211,10 +205,10 @@ s32 Obj1CCB0::Method_1CBE0(void *node) {
 done:
     return ret;
 }
-
-#if FW_VERSION >= 103
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001CCB0);
 #endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001CCB0);
 #endif
 
 #if FW_VERSION < 201
@@ -283,9 +277,7 @@ extern "C" s32 func_0001CFA0(MusicMainObj *, s32);
 extern "C" s32 func_00016660(s32, s32);
 extern "C" s32 func_0001D07C(s32 *, s32);
 #define F1D038 ((s32 (*)(s32 *, s32 *, s32))func_0001D038)
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0001CE3C(s32 *arg0, s32 *arg1) {
     s32 x;
     s32 y;
@@ -334,9 +326,7 @@ extern "C" s32 func_0001CEF0(s32 *arg0, s32 *arg1) {
     }
     return (s32)arg1;
 }
-#endif
 
-#if FW_VERSION < 201
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
 extern "C" s32 func_00016660(s32, s32);
@@ -408,10 +398,8 @@ extern "C" s32 func_0001D144(s32 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D1F4);
-#endif
 #endif
 
 #if FW_VERSION == 100
@@ -622,9 +610,9 @@ extern "C" s32 func_0001D56C(void *arg0, void *arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 #if FW_VERSION == 150
 extern "C" s32 func_0001C518(void *, void *, s32 *, s32, s32, s32, s32);
+
 extern "C" s32 func_0001D56C(void *arg0, void *arg1, s32 arg2) {
     s32 sp[4];
     s32 temp_s0;
@@ -641,8 +629,11 @@ extern "C" s32 func_0001D56C(void *arg0, void *arg1, s32 arg2) {
     }
     return temp_s0;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
 extern "C" s32 func_0001C408(void *, void *, s32 *, s32, s32, s32, s32);
+
 extern "C" s32 func_0001D56C(void *arg0, void *arg1, s32 arg2) {
     s32 sp[4];
     s32 temp_s0;
@@ -659,7 +650,6 @@ extern "C" s32 func_0001D56C(void *arg0, void *arg1, s32 arg2) {
     }
     return temp_s0;
 }
-#endif
 #endif
 
 #if FW_VERSION == 103
@@ -1352,14 +1342,17 @@ extern "C" s32 func_0001E3D0(s32 arg0, s32 **arg1) {
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 #endif
 
-#if FW_VERSION == 103 || FW_VERSION == 150
 #if FW_VERSION == 103
 extern "C" void func_0001FCF8(MusicThreadCtrl *, s32, s32);
 extern "C" void func_0001FCC0(MusicThreadCtrl *);
-#else
+#endif
+
+#if FW_VERSION == 150
 extern "C" void func_0001F774(MusicThreadCtrl *, s32, s32);
 extern "C" void func_0001F73C(MusicThreadCtrl *);
 #endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 152
 void func_0001E42C(MusicThreadCtrl *arg0) {
 #if FW_VERSION == 103
     func_0001FCF8(arg0, 0x80, 0x800);
@@ -1373,6 +1366,7 @@ void func_0001E42C(MusicThreadCtrl *arg0) {
 
 #if FW_VERSION == 152
 extern "C" void func_0001F634(MusicThreadCtrl *, s32, s32);
+
 extern "C" void func_0001E42C(MusicThreadCtrl *arg0) {
 #if FW_VERSION == 103
     func_0001FCF8(arg0, 0x80, 0x800);
@@ -1385,7 +1379,12 @@ extern "C" void func_0001E42C(MusicThreadCtrl *arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FC54);
+extern "C" void func_0001FC88(MusicThreadCtrl *);
+
+extern "C" void func_0001FC54(MusicThreadCtrl *arg0) {
+    func_0001FCF8(arg0, 0x80, 0x3F0);
+    func_0001FC88(arg0);
+}
 
 void func_00056128(s32 arg0) {
     vshIoDevctl(&D_00061090, 0x01E080D4, 0, 0, 0, 0);
@@ -1408,12 +1407,15 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FE40);
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FEA8);
 
 extern "C" void func_0001FF20(MusicFlagObj *);
+
 extern "C" void func_0001FEE4(MusicFlagObj *arg0) {
     arg0->pad05[0] = 0;
     func_0001FF20(arg0);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FF04);
+void func_0001FF04(void) {
+
+}
 
 void func_0001FF0C(void) {
 
@@ -1423,6 +1425,7 @@ void func_0001FF0C(void) {
 #if FW_VERSION == 150
 extern "C" void func_0001F774(MusicThreadCtrl *, s32, s32);
 extern "C" void func_0001F704(MusicThreadCtrl *);
+
 extern "C" void func_0001F6D0(MusicThreadCtrl *arg0) {
     func_0001F774(arg0, 0x80, 0x3F0);
     func_0001F704(arg0);
@@ -1453,7 +1456,9 @@ void func_0001F960(MusicThreadCtrl *arg0) {
     func_0001F99C((s32) arg0);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F980);
+void func_0001F980(void) {
+
+}
 
 void func_0001F988(void) {
 
@@ -1714,6 +1719,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D138);
 
 #if FW_VERSION == 103
 extern "C" s32 sceKernelCreateThread(void *, void *, s32, s32, u32, void *);
+
 extern "C" s32 func_0001E6FC(void) {
     s32 ret = 0;
     D_00062088 = sceKernelCreateMbx((void *)"SCE_VWM_MAILBOX", 0x100, 0);
@@ -1740,7 +1746,8 @@ extern "C" s32 sceKernelCreateThread(void *, void *, s32, s32, u32, void *);
 #endif
 
 /* priority of the VWM main thread */
-#if FW_VERSION < 103
+
+#if FW_VERSION == 100
 #define VWM_MAIN_PRIO 0x3F
 #else
 #define VWM_MAIN_PRIO 0x1F
@@ -3059,7 +3066,26 @@ s32 func_0002067C(s32 *bits, s32 evf, s32 pattern, s32 mode) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 260
+#if FW_VERSION == 152
+s32 func_00021CA0(MusicEvfStatus *st, s32 evf) {
+    SceKernelEventFlagInfo info;
+    s32 ret;
+
+    ret = sceKernelReferEventFlagStatus(evf, &info);
+    st->pattern = info.currPattern;
+    switch (ret) {
+    case 0:
+        ret = 0;
+        break;
+    case 0x8002019A:
+        ret = 0x80020198;
+        break;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00021CA0);
 #endif
 
@@ -3228,7 +3254,27 @@ s32 func_00020A98(MusicSemaStatus *st, s32 sema) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 260
+#if FW_VERSION == 152
+s32 func_00021FBC(MusicSemaStatus *st, s32 sema) {
+    SceKernelSemaInfo info;
+    s32 ret;
+
+    ret = sceKernelReferSemaStatus(sema, &info);
+    st->count = info.currentCount;
+    st->max = info.maxCount;
+    switch (ret) {
+    case 0:
+        ret = 0;
+        break;
+    case 0x80020199:
+        ret = 0x80020198;
+        break;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00021FBC);
 #endif
 

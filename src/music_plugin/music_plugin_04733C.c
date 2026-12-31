@@ -26,36 +26,20 @@ Class_0005FD60::Class_0005FD60() : base4() {
     Class_0005FD60((const VStr &)VStrTmp5FD60(0));
     s32 unused[2];
 }
+#elif FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004733C);
 
+INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000473C0);
+#endif
+
+#if FW_VERSION < 201
 Class_0005FD60::Class_0005FD60(const VStr &s)
     : base4(s), unk8038(0), unk803C(0), unk8040(0xF0000000), unk8044(0), unk8048(0), unk804C(0),
       unk8054(0), unk8058(0), unk8060(0), unk8064(0) {}
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004733C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000473C0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047444);
-
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000474AC);
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION < 201
 Class_0005FD60::~Class_0005FD60() {
-    ((Class_000610E0_2 *) ((s32) ((u8 *) this + 4)))->Class_000610E0_2::~Class_000610E0_2();
-}
-#endif
-
-#if FW_VERSION == 100
-Class_0005FD60::~Class_0005FD60() {
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
-Class_0005FD60::~Class_0005FD60() {
-    func_00055FF4((s32) ((u8 *) this + 4));
 }
 #endif
 

@@ -392,13 +392,7 @@ Class_00060EF0::~Class_00060EF0() {
 void func_00054D84(void) {
 
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00054B50", func_00054D8C);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 sceAudiocodecCheckNeedMem(u32 *, s32);
 extern "C" s32 sceAudiocodecGetEDRAM(u32 *, s32);
 extern "C" s32 sceAudiocodecInit(u32 *, s32);
@@ -410,9 +404,7 @@ struct Obj_54D8C {
     u8 used_edram;
     s32 Method_54D8C();
 };
-#endif
 
-#if FW_VERSION < 152
 s32 Obj_54D8C::Method_54D8C() {
     s32 r;
     if (this->buf == 0) return 4;

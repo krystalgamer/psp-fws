@@ -37,7 +37,6 @@ func_00001298 = _ZN14Class_00011870D0Ev;
 _ZN14Class_00011890D1Ev = _Z17Class_00011890_D1P14Class_00011890;
 _ZN14Class_00011890D0Ev = _Z17Class_00011890_D0P14Class_00011890;
 func_00000D9C = _ZN5VList8PushBackERKPv;
-sceIoChstat = func_00010308;
 sceVshCommonGui_566AA22F = _ZN3vsh11ContentInfo10SetTextureERKN3paf12SurfaceRCPtrINS1_7SurfaceEEEi;
 sceVshCommonGui_C4D809CB = _ZN3vsh11ContentInfo8SetMovieERKN3paf10MiconRCPtrINS1_13MovieResourceEEEb;
 sceVshCommonGui_72C75A14 = _ZN3vsh11ContentInfo8SetMusicERKN3paf10MiconRCPtrINS1_13MusicResourceEEE;
