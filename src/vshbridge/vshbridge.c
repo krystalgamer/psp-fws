@@ -389,29 +389,6 @@ s32 _vshVshBridgeStop(void) {
 }
 #endif
 
-#if FW_VERSION == 102
-void func_00000028(void) {
-    u32 oldK1 = shiftK1Noreorder();
-
-    func_00000C54();
-    setK1(oldK1);
-}
-#endif
-
-#if FW_VERSION == 103
-s32 func_00000028(const char *file, void *param) {
-    return func_00000B6C(file, param);
-}
-
-s32 func_0000004C(const char *file, void *param) {
-    return func_00000B64(file, param);
-}
-
-s32 func_00000068(const char *file, void *param) {
-    return func_00000B74(file, param);
-}
-#endif
-
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/vshbridge", vshChkregGetPsCode);
 
@@ -543,13 +520,13 @@ s32 vshKernelLoadModuleVSH(const char *path, s32 flags, void *opt) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 152
 s32 vshKernelLoadModuleVSH(const char *path, s32 flags, void *opt) {
     return sceKernelLoadModuleVSH(path, flags, opt);
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 103
 s32 vshKernelLoadModuleVSHByID(SceUID fid, s32 flags, void *opt) {
     u32 oldK1 = shiftK1Noreorder();
     s32 ret = sceKernelLoadModuleVSHByID(fid, flags, opt);
@@ -569,13 +546,13 @@ s32 vshKernelLoadModuleVSHByID(SceUID fid, s32 flags, void *opt) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 152
 s32 vshKernelLoadModuleVSHByID(SceUID fid, s32 flags, void *opt) {
     return sceKernelLoadModuleVSHByID(fid, flags, opt);
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 103
 s32 vshKernelLoadModuleBufferVSH(s32 size, void *buf, s32 flags, void *opt) {
     u32 oldK1 = shiftK1Noreorder();
     s32 ret = sceKernelLoadModuleBufferVSH(size, buf, flags, opt);
@@ -605,7 +582,7 @@ s32 sceVshBridge_A77FD0D9(s32 a0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 152
 s32 vshKernelLoadModuleBufferVSH(s32 size, void *buf, s32 flags, void *opt) {
     return sceKernelLoadModuleBufferVSH(size, buf, flags, opt);
 }
@@ -661,7 +638,7 @@ s32 vshPowerSetWakeupCondition(s32 a0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION < 152
 s32 vshPowerSetWakeupCondition(s32 a0) {
     u32 oldK1 = shiftK1Noreorder();
     s32 ret = scePowerSetWakeupCondition(a0);
@@ -955,7 +932,7 @@ s32 vshDisplaySetHoldMode(s32 a0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 152
 s32 vshDisplaySetHoldMode(s32 a0) {
     u32 oldK1 = shiftK1Noreorder();
     s32 ret = sceDisplaySetHoldMode(a0);
@@ -3666,7 +3643,7 @@ s32 vshKernelLoadExecBufferVSHFromHost(s32 size, void *buf, void *param) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
 s32 vshSircsSend(s32 a0, s32 a1, s32 a2, s32 a3) {
     u32 oldK1 = shiftK1Noreorder();
     s32 ret = sceSircsSend(a0, a1, a2, a3);
@@ -3676,14 +3653,7 @@ s32 vshSircsSend(s32 a0, s32 a1, s32 a2, s32 a3) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-/* empty function at the end of .text, as sceLflashFatfmtStartFatfmt is in the other versions */
-s32 sceSircsSend(s32 a0, s32 a1, s32 a2, s32 a3) {
-
-}
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 152)
+#if FW_VERSION < 152
 void vshLflashFatfmtStartFatfmt(void) {
     u32 oldK1 = shiftK1Noreorder();
 
@@ -3696,7 +3666,7 @@ void vshLflashFatfmtStartFatfmt(void) {
 s32 sceLflashFatfmtStartFatfmt(s32 argc, char **argv) {
 
 }
-#elif FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 201
+#elif FW_VERSION <= 201
 void sceLflashFatfmtStartFatfmt(void) {
 
 }
