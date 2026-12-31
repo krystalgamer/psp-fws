@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the names of import stubs in config/<ver>/symbol_addrs.<mod>.txt against the stubs' NIDs.
+"""Check the names of import stubs (and exports) in config/<ver>/symbol_addrs.<mod>.txt against the stubs' NIDs.
 
     tools/check_import_names.py [--versions=100,102,...] [--fix] [-v] [MODULE ...]
 
@@ -9,6 +9,8 @@ and from all config files. Reported for each module-version:
 
   WRONG     the name belongs to another NID: it is <library>_<NID> with another NID, or SHA-1 gives the NID of a
             different import, or a verified name for the stub's own NID is known, or it is func_<another address> (the name to use follows the arrow)
+  EXPORT    a named function whose export NIDs belong to other names (tools/add_version.py can carry a name to the
+            neighbour when functions were inserted); report only, the function's C must move with the name
   DIFFERS   an unverifiable name, and other versions call the same (library, NID) something else
   UNNAMED   (-v only) still func_XXXXXXXX although the name is known
 
@@ -51,6 +53,26 @@ def stubs(ver, mod):
         lib = data[o:data.index(b"\0", o)].decode("latin-1") if name else "?"
         for i in range(count):
             out[code + 8 * i] = (lib, struct.unpack_from("<I", data, base + nids + 4 * i)[0])
+        if not words:
+            break
+        a += 4 * words
+    return out
+
+
+def exports(ver, mod):
+    """function address -> set of its export NIDs"""
+    path = ROOT / f"tmp/baserom/{ver}/{mod}.prx"
+    data = path.read_bytes()
+    with open(path, "rb") as f:
+        seg = next(p for p in ELFFile(f).iter_segments() if p["p_type"] == "PT_LOAD")
+        base, info = seg["p_offset"] - seg["p_vaddr"], seg["p_paddr"] & 0x7FFFFFFF
+    a, end = struct.unpack_from("<II", data, info + 0x24)
+    out = collections.defaultdict(set)
+    while a < end:
+        _, _, _, words, nvar, nfunc, table = struct.unpack_from("<IHHBBHI", data, base + a)
+        for i in range(nfunc):
+            h, = struct.unpack_from("<I", data, base + table + 4 * i)
+            out[struct.unpack_from("<I", data, base + table + 4 * (nfunc + nvar + i))[0]].add(h)
         if not words:
             break
         a += 4 * words
@@ -105,7 +127,7 @@ def main():
             if n and not AUTO.match(n):
                 used[key][n] += 1
     imported = {n for t in tables.values() for _, n in t.values()}
-    wrong = 0
+    wrong = bad_exports = 0
     for (v, m), t in sorted(tables.items(), key=lambda x: (x[0][1], x[0][0])):
         fixes = {}
         for a, (lib, h) in sorted(t.items()):
@@ -138,10 +160,16 @@ def main():
             others = [x for x in used[lib, h] if x != n]
             if others:
                 print(f"{v}:{m}: DIFFERS {n} 0x{a:X} {lib} {h:08X}, elsewhere {', '.join(others)}")
+        for a, hs in sorted(exports(v, m).items()):
+            n = names[v, m].get(a)
+            real = [known[h] for h in sorted(hs) if h in known]
+            if n and real and not AUTO.match(n) and not NIDNAME.match(n) and nid(n) not in hs:
+                print(f"{v}:{m}: EXPORT {n} 0x{a:X} -> {', '.join(real)}")
+                bad_exports += 1
         wrong += len(fixes)
         if fixes and "--fix" in opts:
             fix(v, m, fixes, names[v, m])
-    print(f"{len(tables)} module-versions checked, {wrong} wrong names")
+    print(f"{len(tables)} module-versions checked, {wrong} wrong import names, {bad_exports} wrong export names")
     sys.exit(bool(wrong) and "--fix" not in opts)
 
 
