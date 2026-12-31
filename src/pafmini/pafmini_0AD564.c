@@ -578,7 +578,28 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D1EA4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D213C);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s16 func_000D23B4(const u8 *a0, const u8 *a1, s16 a2) {
+    s16 best = a1 - a0;
+    s16 i = best;
+    while (1) {
+        u16 v = D_00122258.unk3F8A[best];
+        if (v != 0xFFFF) {
+            if (!(D_00122258.unk41EE & 8)) {
+                v <<= 1;
+            }
+            if (a2 < (s16)v) {
+                break;
+            }
+            best = i;
+        }
+        i++;
+    }
+    return best;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D23B4);
+#endif
 
 #if FW_VERSION < 200
 s32 func_000D241C(u8 a0) {

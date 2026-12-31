@@ -3257,6 +3257,8 @@ struct PafImeDict {
     s16 unk26;
     u8 pad28[0x04];
     s16 unk2C;
+    u8 pad2E[0x06];
+    u8 unk34;
 };
 
 struct PafImeSub {
@@ -3337,7 +3339,10 @@ struct PafImeEngine {
     s16 unkFA;
     s16 unkFC;
     s16 unkFE;
-    volatile s16 unk100;
+    union {
+        volatile s16 unk100;
+        s16 unk100_nv;
+    };
     u8 unk102[0x0A];
     s32 unk10C;
     s16 unk110;
@@ -3631,7 +3636,10 @@ struct PafImeEngine {
     };
     u16 unk4176;
     u8 pad4178[0x04];
-    volatile s16 unk417C;
+    union {
+        volatile s16 unk417C;
+        s16 unk417C_nv;
+    };
     volatile s8 unk417E;
     u8 pad417F[0x43];
     volatile s8 unk41C2;

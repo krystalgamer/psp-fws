@@ -2437,5 +2437,7 @@ paf::PhMicon::PhMicon(paf::PhWidget *parent, paf::PhAppear *appear)
     flags = 0x100;
 }
 
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008E3F8);
+#endif
 #endif

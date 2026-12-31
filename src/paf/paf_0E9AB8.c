@@ -1339,6 +1339,6 @@ paf::PhModel::PhModel(paf::PhWidget *parent, paf::PhAppear *appear)
     flags = 0x100;
 }
 
-#if FW_VERSION != 100
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_0009013C);
 #endif

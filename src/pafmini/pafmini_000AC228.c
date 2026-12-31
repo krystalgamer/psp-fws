@@ -4099,7 +4099,32 @@ extern "C" s16 func_000B840C(void) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B840C);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_000B8484(void) {
+    u8 v = D_00122258.pad15F4[0];
+    s32 ret = 0;
+    s32 off = 1;
+    switch (v & 3) {
+    case 0:
+        break;
+    case 1:
+    case 2:
+    case 3:
+        off = 2;
+        break;
+    }
+    if (v & 8) {
+        if ((v & 7) == 4) {
+            ret = D_00122258.unk14->unk34;
+        } else {
+            ret = D_00122258.pad15F4[off];
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B8484);
+#endif
 
 #if FW_VERSION < 200
 extern "C" s32 func_000B8780(void);

@@ -1951,7 +1951,32 @@ extern "C" s16 func_000D30CC(void) {
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D30CC);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_000D3144(void) {
+    u8 v = D_00162460.pad15F4[0];
+    s32 ret = 0;
+    s32 off = 1;
+    switch (v & 3) {
+    case 0:
+        break;
+    case 1:
+    case 2:
+    case 3:
+        off = 2;
+        break;
+    }
+    if (v & 8) {
+        if ((v & 7) == 4) {
+            ret = D_00162460.unk14->unk34;
+        } else {
+            ret = D_00162460.pad15F4[off];
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D3144);
+#endif
 
 #if FW_VERSION < 200
 extern "C" s32 func_000D3440(void);

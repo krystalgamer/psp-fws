@@ -1071,7 +1071,24 @@ s32 func_000CC510(s16 a0) {
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CC510);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s16 func_000CC568(s16 idx) {
+    if (idx < D_00122258.unk3F86) {
+        idx++;
+        while (idx < D_00122258.unk3F86) {
+            if ((s16)D_00122258.unk3F8A[idx] != -1) {
+                break;
+            }
+            idx++;
+        }
+    } else {
+        idx = D_00122258.unk3F86;
+    }
+    return idx;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CC568);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CC5D4);
 
@@ -1079,7 +1096,23 @@ INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CC754);
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CCDB4);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_000CD2C4(s16 len, const u8 *buf) {
+    if (len < 3) {
+        goto ret0;
+    }
+    if (func_000C0C84(buf[len - 1]) == 0) {
+        goto ret0;
+    }
+    if (func_000C0C84(buf[len - 2]) == 0) {
+        return 1;
+    }
+ret0:
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CD2C4);
+#endif
 
 #if FW_VERSION < 200
 void func_000CD318(void) {
