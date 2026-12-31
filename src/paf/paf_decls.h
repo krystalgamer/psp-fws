@@ -6149,12 +6149,12 @@ struct PafImeEngine {
     s32 unkCC;
     M2C_UNK (*free_fn)(s32, s32);
     s32 unkD4;
-    volatile s16 unkD8;
+    union { volatile s16 unkD8; u16 unkD8_u16; };
     s16 unkDA;
     volatile s16 unkDC;
     volatile s16 unkDE;
     u16 unkE0;
-    volatile s16 unkE2;
+    union { volatile s16 unkE2; s16 unkE2_nv; };
     u8 *unkE4;
     u8 padE8[0x12];
     s16 unkFA;
