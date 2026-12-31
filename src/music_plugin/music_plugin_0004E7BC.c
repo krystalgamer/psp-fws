@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* cst[100]: unmerged */
+/* cst[100,103,150,152]: unmerged */
 /* cflags[103]: -O2 */
 /* cflags: -O2 */
 /* cflags[100]: -O2 */

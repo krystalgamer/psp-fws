@@ -3,8 +3,8 @@
 /* cflags[152]: -O2 */
 /* cflags[103]: -O2 */
 /* cflags[100]: -O2 */
-/* cst[100]: unmerged */
-/* cst8[100]: first */
+/* cst[100,103,150,152]: unmerged */
+/* cst8[100,103,150,152]: first */
 /* cflags: -O2 */
 #include "common.h"
 #include "music_plugin_decls.h"

@@ -1,5 +1,5 @@
 /* cflags: -O2 */
-/* cst[100]: unmerged */
+/* cst[100,103,150,152]: unmerged */
 /* lang: c++ */
 #include "common.h"
 #include "music_plugin_decls.h"
