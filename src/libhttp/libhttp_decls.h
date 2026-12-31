@@ -1023,7 +1023,14 @@ s32 func_0000A370(s32);
 s32 func_0000A4B4(s32);
 int func_0000A584(int target_id, SceHttpConn **dst);
 void func_0000A73C(void);
+#if FW_VERSION != 150
+#if FW_VERSION < 150 || FW_VERSION >= 152
 s32 func_0000A774(s32, s32, s32);
+#endif
+#endif
+#if FW_VERSION == 150
+int func_0000A774(const unsigned char *user_agent, int http_ver, int netcnf);
+#endif
 s32 func_0000A9B0(s32);
 M2C_UNK func_0000AA9C(s32);
 void func_0000AAAC(SceHttpConnObj *arg0);

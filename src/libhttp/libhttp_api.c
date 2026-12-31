@@ -827,9 +827,104 @@ void func_0000A73C(void) {
     memset(&D_0000F3A8, 0, 0x164); /* sizeof(SceHttpConn) here is 8 more: a 1.50 field is misplaced */
     D_0000F3A8.id = 0x1000000;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 152
+int func_0000A774(const unsigned char *user_agent, int http_ver, int netcnf) {
+    _SceHttpReqHeaderList *h = NULL;
+    _SceHttpReqHeaderList *last = NULL;
+    SceHttpTmpl *tmpl;
+    int ret = 0x80431001;
+
+    if (HTTP_STATE() != 1) {
+        goto out;
+    }
+    tmpl = _sceHttpMallocInternal(sizeof(SceHttpTmpl));
+    if (tmpl == NULL) {
+        ret = 0x80431022;
+        goto fail;
+    }
+    func_0000BBCC(tmpl, 0, sizeof(SceHttpTmpl));
+    if (user_agent != NULL) {
+        ret = CreateHttpExtraHeader(&h, (const SceUChar8 *)"User-Agent", user_agent);
+        if (ret < 0) {
+            goto fail;
+        }
+        if (tmpl->header_list == NULL) {
+            tmpl->header_list = h;
+            last = h;
+        } else {
+            last->next = h;
+            last = h;
+        }
+    }
+    ret = CreateHttpExtraHeader(&h, (const SceUChar8 *)"Accept", (const SceUChar8 *)"*/*;q=0.01");
+    if (ret < 0) {
+        goto fail;
+    }
+    if (tmpl->header_list == NULL) {
+        tmpl->header_list = h;
+        last = h;
+    } else {
+        last->next = h;
+        last = h;
+    }
+    ret = CreateHttpExtraHeader(&h, (const SceUChar8 *)"Accept-Encoding", (const SceUChar8 *)"");
+    if (ret < 0) {
+        goto fail;
+    }
+    if (tmpl->header_list == NULL) {
+        tmpl->header_list = h;
+        last = h;
+    } else {
+        last->next = h;
+        last = h;
+    }
+    ret = CreateHttpExtraHeader(&h, (const SceUChar8 *)"Accept-Charset", (const SceUChar8 *)"iso-8859-1;q=0.01");
+    if (ret < 0) {
+        goto fail;
+    }
+    if (tmpl->header_list == NULL) {
+        tmpl->header_list = h;
+        last = h;
+    } else {
+        last->next = h;
+        last = h;
+    }
+    for (last = tmpl->header_list; last != NULL; last = last->next) {
+    }
+    ret = 0x8043106A;
+    if ((u32)http_ver >= 2) {
+        goto fail;
+    }
+    tmpl->http_ver = http_ver;
+    tmpl->use_netcnf = netcnf;
+    tmpl->resolver_timeo = 3000000;
+    tmpl->resolver_retry = 10;
+    tmpl->unk24 = 1500;
+    tmpl->unk28 = 6;
+    tmpl->unk2C = 6;
+    tmpl->redirect = 1;
+    tmpl->cache = 0;
+    tmpl->cookie = 1;
+    tmpl->auth = 1;
+    return func_0000AC04(tmpl);
+
+fail:
+    if (tmpl != NULL) {
+        FreeHttpHederList(tmpl->header_list);
+        _sceHttpFreeInternal(tmpl);
+    }
+out:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/libhttp_api", func_0000A774);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 int func_0000A9B0(int tmpl_id) {
     SceHttpTmpl *tmpl;
     int ret;
@@ -1039,13 +1134,18 @@ void func_0000AF34(void) {
 }
 
 INCLUDE_ASM("nonmatchings/libhttp_api", func_0000AF68);
+#endif
 
+#if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/libhttp_api", D_0000EDF0);
 
 INCLUDE_RODATA("nonmatchings/libhttp_api", D_0000EDF4);
 
 INCLUDE_RODATA("nonmatchings/libhttp_api", D_0000EE04);
+#endif
 
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 int func_0000B068(const unsigned char *scheme) {
     int ret = 0;
     if (scheme == NULL) {
@@ -1595,6 +1695,7 @@ end:
 
 INCLUDE_ASM("nonmatchings/libhttp_api", func_0000C9A0);
 #endif
+
 
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/libhttp_api", func_0000D3BC);
