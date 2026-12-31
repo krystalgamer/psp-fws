@@ -773,7 +773,71 @@ INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000C9C9C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000C9E24);
 
+#if FW_VERSION < 200
+s32 func_000B92C8(s16);
+s32 func_000CA010(void) {
+    s16 len;
+    s16 flags;
+    D_00122258.pad41F9 = 0;
+    D_00122258.unk41F8 = 0;
+    if (D_00122258.unk41F6 == 0 || !(D_00122258.unk41F7 & 2) || D_00122258.unk18DA != 0) {
+        goto out;
+    }
+    if (D_00122258.unk18D6 < 2 || D_00122258.unk18D6 == 8 || D_00122258.unk18D6 == 3) {
+        goto out;
+    }
+    if (D_00122258.unk2F30[D_00122258.unk190A].flags & 0x200) {
+        D_00122258.pad41F9 = 3;
+        goto out;
+    }
+    if (D_00122258.unk190A != 0 && (D_00122258.unk2F34 & 0x1000)) {
+        D_00122258.unk41F8 = 1;
+        goto out;
+    }
+    if (D_00122258.unk190A != 0) {
+        flags = (s16)D_00122258.unk2F30[D_00122258.unk190A].flags;
+        len = D_00122258.unk2F30[D_00122258.unk190A].b3;
+    } else {
+        flags = (s16)D_00122258.unk1DCE;
+        len = D_00122258.unk1CFC[0xD1];
+    }
+    if (flags & 0x1000) {
+        D_00122258.pad41F9 = 8;
+        goto out;
+    }
+    if (((((u16)flags >> 10) & 1) | (len != 0)) != 0) {
+        goto out;
+    }
+    len = D_00122258.unk23C4[1];
+    if (len >= 0x11) {
+        goto out;
+    }
+    D_00122258.unk3F76 = flags;
+    func_000B3D88(len, D_00122258.pad3D54, D_00122258.unk417E_buf);
+    D_00122258.unk417E_buf[len] = 0;
+    if (func_000B92C8(3) == 0) {
+        D_00122258.pad41F9 = 4;
+        goto out;
+    }
+    if (func_000B92C8(0) == 0) {
+        D_00122258.pad41F9 |= 1;
+        if (D_00122258.unk190A != 0) {
+            D_00122258.pad41F9 |= 2;
+        }
+    }
+    if (D_00122258.unk190A != 0 && D_00122258.unk2F30[0].b3 == 0) {
+        D_00122258.unk3F76 = D_00122258.unk2F34;
+        if (func_000B92C8(3) == 0) {
+            D_00122258.unk41F8 = 1;
+            D_00122258.pad41F9 = 0;
+        }
+    }
+out:
+    return D_00122258.unk41F8;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CA010);
+#endif
 
 #if FW_VERSION < 200
 extern void func_000CA278(s16, s32);

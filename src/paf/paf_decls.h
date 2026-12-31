@@ -6436,7 +6436,8 @@ struct PafImeEngine {
             u8 _pad1CFC[0x68];
             s8 unk1D64[0x5C];
             struct {
-                u16 unk0;
+                u8 unk0;
+                u8 b1;
                 u16 flags;
                 u8 pad4[0x8];
             } unk1DC0[0x55];
@@ -6464,7 +6465,8 @@ struct PafImeEngine {
             s16 unk24E0;
             u8 _pad24E2[0xA4E];
             struct {
-                u16 unk0[2];
+                u8 unk0[3];
+                u8 b3;
                 u16 flags;
                 u8 pad6[0x6];
             } unk2F30[0x120];
