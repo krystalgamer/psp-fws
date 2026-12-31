@@ -348,7 +348,11 @@ extern "C" void func_0001B0D4(void *widget, paf::PhEvent *ev) {
         if (func_00004B24(p20) == 0) {
             func_00003238(p20);
         } else {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            ((void (*)(s32, s32))func_00003194)(p20, 0);
+#else
             func_00003194(p20);
+#endif
         }
         break;
     case 0x1E:
@@ -736,9 +740,7 @@ struct Obj_1BBE8 {
     paf::PhWidget *w24;
     void Method_1BBE8();
 };
-#endif
 
-#if FW_VERSION == 100
 void Obj_1BBE8::Method_1BBE8() {
     {
         RetByValue tmp = vsh::SetButtonNavigationString_Enter((const wchar_t *) vsh::GetString_Enter((Locale)-1));
@@ -752,12 +754,22 @@ void Obj_1BBE8::Method_1BBE8() {
         this->w24 = this->w14->FindChild("msvideo_model_msgbox_plane", 0);
     }
 }
-
-extern const u32 k_vthdr_47EE8[2] = { 0, 0 };
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001BBE8);
+#if FW_VERSION == 152
+extern "C" const u32 D_0004B450_pad[2] = { 0, 0 };
+#endif
+
+#if FW_VERSION == 150
+extern "C" const u32 D_0004B680_pad[2] = { 0, 0 };
+#endif
+
+#if FW_VERSION == 103
+extern "C" const u32 D_0004A818_pad[2] = { 0, 0 };
+#endif
+
+#if FW_VERSION == 100
+extern const u32 k_vthdr_47EE8[2] = { 0, 0 };
 #endif
 
 #if FW_VERSION < 201
@@ -816,7 +828,14 @@ void Dlg1BCA0::Method_1BCA0(const u16 *text, u32 flags, s32 cb) {
         type = ((flags & 1) != 0) ? 2 : 3;
         break;
     }
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    s32 opt1 = ((flags & 0x400) != 0) ? 0 : 4;
+    if ((flags & 8) != 0) {
+        opt1 = ((flags & 0x400) != 0) ? 2 : 5;
+    }
+#else
     s32 opt1 = ((flags & 8) != 0) ? 5 : 4;
+#endif
     s32 opt2 = 0;
     if ((flags & 0x100) != 0) {
         opt2 = 1;

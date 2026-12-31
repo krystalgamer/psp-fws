@@ -216,11 +216,43 @@ void func_000292CC(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B4A4);
+extern "C" s32 func_000308E8(ClipTable *, s32, ClipRecord **);
+extern "C" s32 func_0002B4A4(ClipSource *obj, s32 idx, ClipInfo *out) {
+    ClipRecord *rec;
+    s32 err = func_000308E8(&obj->clips, idx, &rec);
+    if (err != 0) {
+        return err;
+    }
+    out->kind = rec->kind;
+    out->nameLen = rec->nameLen;
+    sce_paf_private_memcpy(out->name, rec->name, out->nameLen);
+    out->name[out->nameLen] = 0;
+    out->pts = func_0002F2C8((s32) rec->pts);
+    func_0002B2CC((VideoStateObj *) out->time, (s32) rec->time);
+    out->flag = rec->flag;
+    out->pos = func_0002F2E0((s32) rec->pos);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A9E4);
+extern "C" s32 func_0002FDD4(ClipTable *, s32, ClipRecord **);
+extern "C" s32 func_0002A9E4(ClipSource *obj, s32 idx, ClipInfo *out) {
+    ClipRecord *rec;
+    s32 err = func_0002FDD4(&obj->clips, idx, &rec);
+    if (err != 0) {
+        return err;
+    }
+    out->kind = rec->kind;
+    out->nameLen = rec->nameLen;
+    sce_paf_private_memcpy(out->name, rec->name, out->nameLen);
+    out->name[out->nameLen] = 0;
+    out->pts = func_0002F2C8((s32) rec->pts);
+    func_0002A80C((VideoStateObj *) out->time, (s32) rec->time);
+    out->flag = rec->flag;
+    out->pos = func_0002F2E0((s32) rec->pos);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -886,11 +918,47 @@ void func_00029E9C(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029EAC);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00029EAC(s32 arg0, s32 *tag) {
+    s8 info1B[0x10];
+    s8 info10[0x10];
+    s8 infoB1[0x10];
+
+    switch (tag[1]) {
+    case 0x1B:
+        func_00030DE8((VideoTagBuf *) tag, info1B);
+        break;
+    case 0x10:
+    case 0xA0:
+        func_00030E24((VideoTagBuf *) tag, info10);
+        break;
+    case 0xB1:
+        func_00030E90((VideoTagBuf *) tag, infoB1);
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION == 103
+extern "C" void func_00029EAC(s32 arg0, s32 *tag) {
+    s8 info1B[0x10];
+    s8 info10[0x10];
+    s8 infoB1[0x10];
+
+    switch (tag[1]) {
+    case 0x1B:
+        func_000302D4((VideoTagBuf *) tag, info1B);
+        break;
+    case 0x10:
+    case 0xA0:
+        func_00030310((VideoTagBuf *) tag, info10);
+        break;
+    case 0xB1:
+        func_0003037C((VideoTagBuf *) tag, infoB1);
+        break;
+    }
+}
+
 struct R2F23C_29EAC {
     s32 lo;
     s32 hi;

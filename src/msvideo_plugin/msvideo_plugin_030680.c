@@ -94,13 +94,23 @@ struct Msg30818 {
 struct Thread30818 {
     void (**vtable)(void);
     u8 pad04[0x10];
-    u8 queue14[0x24];
+    u8 queue14[0x24 + LAYOUT_103_P4];
     s32 f38;
     void Method_30818();
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030818);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_000308F0);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 250
+// symbol: func_00030974
+#endif
+
+#if FW_VERSION < 201
 void Thread30818::Method_30818() {
     Msg30818 msg;
     s32 ev;
@@ -118,25 +128,17 @@ void Thread30818::Method_30818() {
         }
         ((void (*)(Thread30818 *, s32, s32, s32, s32)) this->vtable[4])(this, msg.cmd, msg.a1, msg.a2, msg.a3);
     }
+#if FW_VERSION < 103
     func_0001D0D4("CMsgThread : Termination\n");
+#endif
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" const u32 D_00048F5C_pad[3] = { 0, 0, 0 };
 #endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030818);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_000308F0);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 250
-// symbol: func_00030974
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030818);
-
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_000308F0);
 #endif
 
@@ -547,14 +549,287 @@ s32 func_00030DB8(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
     return 0;
 }
+#endif
 
+#if FW_VERSION == 103
+extern "C" {
+s32 func_00030D04(s32 **);
+struct O30DC4;
+s32 func_00030DC4(O30DC4 *, s32, s32, s32, s32);
+}
+
+struct S30DC4 { s32 a, b, c, d; };
+
+struct O30DC4 { u8 pad[4]; S30DC4 *slots; s32 st; };
+
+extern "C" s32 func_00030DC4(O30DC4 *o, s32 a, s32 b, s32 c, s32 d) {
+    S30DC4 *p = o->slots;
+#if FW_VERSION >= 103
+    S30DC4 *end = p + 5;
+#else
+    S30DC4 *end = p + 8;
+#endif
+    for (; p < end; p++) {
+        if (p->d == 0) {
+            p->b = b;
+            p->c = c;
+            p->d = d;
+            p->a = a;
+            o->st = 2;
+            return 0;
+        }
+    }
+    o->st = 1;
+    return 1;
+}
+#endif
+
+#if FW_VERSION == 150
+extern "C" {
+s32 func_00030D04(s32 **);
+struct O30DC4;
+s32 func_00030DC4(O30DC4 *, s32, s32, s32, s32);
+}
+
+struct S30DC4 { s32 a, b, c, d; };
+
+struct O30DC4 { u8 pad[4]; S30DC4 *slots; s32 st; };
+
+extern "C" s32 func_00030DC4(O30DC4 *o, s32 a, s32 b, s32 c, s32 d) {
+    S30DC4 *p = o->slots;
+#if FW_VERSION >= 103
+    S30DC4 *end = p + 5;
+#else
+    S30DC4 *end = p + 8;
+#endif
+    for (; p < end; p++) {
+        if (p->d == 0) {
+            p->b = b;
+            p->c = c;
+            p->d = d;
+            p->a = a;
+            o->st = 2;
+            return 0;
+        }
+    }
+    o->st = 1;
+    return 1;
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" {
+s32 func_00030D04(s32 **);
+struct O30DC4;
+s32 func_00030DC4(O30DC4 *, s32, s32, s32, s32);
+}
+
+struct S30DC4 { s32 a, b, c, d; };
+
+struct O30DC4 { u8 pad[4]; S30DC4 *slots; s32 st; };
+
+extern "C" s32 func_00030DC4(O30DC4 *o, s32 a, s32 b, s32 c, s32 d) {
+    S30DC4 *p = o->slots;
+#if FW_VERSION >= 103
+    S30DC4 *end = p + 5;
+#else
+    S30DC4 *end = p + 8;
+#endif
+    for (; p < end; p++) {
+        if (p->d == 0) {
+            p->b = b;
+            p->c = c;
+            p->d = d;
+            p->a = a;
+            o->st = 2;
+            return 0;
+        }
+    }
+    o->st = 1;
+    return 1;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030DC4);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 250
 s32 func_00030E24(struct Unk_func_00030E24_0 *arg0, s32 *arg1) {
     *arg1 = arg0->unk8;
     return 0;
 }
+#endif
 
+#if FW_VERSION == 103
+struct Ent30E34 {
+    s32 f00;
+    s32 f04;
+    s32 f08;
+    s32 f0C;
+};
+
+
+struct Self30E34 {
+    s32 f00;
+    Ent30E34 *f04;
+    s32 f08;
+    u8 f0C;
+};
+
+
+struct Item30FE8;
+
+extern "C" void func_00030FE8(Item30FE8 *);
+
+extern "C" s32 func_00013AF0(s32, s32, s32);
+
+extern "C" s32 func_00018BB0(s32, s32, s32);
+
+extern "C" s32 func_00030E34(struct Self30E34 *obj) {
+    Ent30E34 *p = obj->f04;
+#if FW_VERSION >= 103
+    Ent30E34 *end = p + 5;
+#else
+    Ent30E34 *end = p + 8;
+#endif
+    if (!obj->f0C) {
+        func_00030FE8((Item30FE8 *)p);
+    }
+    while ((p->f0C != 0) & (p < end)) {
+        s32 st = 1;
+        if (!obj->f0C) {
+            st = 3;
+            if (func_00013AF0(p->f00, p->f04, 0) == 0) {
+                st = 0;
+                if (func_00018BB0(p->f0C, p->f08, p->f00) != p->f08) {
+                    st = 3;
+                }
+            }
+        }
+        s32 id = p->f0C;
+        p->f0C = 0;
+        ((s32 (*)(s32, s32, s32))func_00026E18)(obj->f00, id, st);
+        p++;
+    }
+    obj->f08 = 0;
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 150
+struct Ent30E34 {
+    s32 f00;
+    s32 f04;
+    s32 f08;
+    s32 f0C;
+};
+
+
+struct Self30E34 {
+    s32 f00;
+    Ent30E34 *f04;
+    s32 f08;
+    u8 f0C;
+};
+
+
+struct Item30FE8;
+
+extern "C" void func_00030FE8(Item30FE8 *);
+
+extern "C" s32 func_00013AF0(s32, s32, s32);
+
+extern "C" s32 func_00018BB0(s32, s32, s32);
+
+extern "C" s32 func_00030E34(struct Self30E34 *obj) {
+    Ent30E34 *p = obj->f04;
+#if FW_VERSION >= 103
+    Ent30E34 *end = p + 5;
+#else
+    Ent30E34 *end = p + 8;
+#endif
+    if (!obj->f0C) {
+        func_00030FE8((Item30FE8 *)p);
+    }
+    while ((p->f0C != 0) & (p < end)) {
+        s32 st = 1;
+        if (!obj->f0C) {
+            st = 3;
+            if (func_00013AF0(p->f00, p->f04, 0) == 0) {
+                st = 0;
+                if (func_00018BB0(p->f0C, p->f08, p->f00) != p->f08) {
+                    st = 3;
+                }
+            }
+        }
+        s32 id = p->f0C;
+        p->f0C = 0;
+        ((s32 (*)(s32, s32, s32))func_00026E18)(obj->f00, id, st);
+        p++;
+    }
+    obj->f08 = 0;
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+struct Ent30E34 {
+    s32 f00;
+    s32 f04;
+    s32 f08;
+    s32 f0C;
+};
+
+
+struct Self30E34 {
+    s32 f00;
+    Ent30E34 *f04;
+    s32 f08;
+    u8 f0C;
+};
+
+
+struct Item30FE8;
+
+extern "C" void func_00030FE8(Item30FE8 *);
+
+extern "C" s32 func_00013AF0(s32, s32, s32);
+
+extern "C" s32 func_00018BB0(s32, s32, s32);
+
+extern "C" s32 func_00030E34(struct Self30E34 *obj) {
+    Ent30E34 *p = obj->f04;
+#if FW_VERSION >= 103
+    Ent30E34 *end = p + 5;
+#else
+    Ent30E34 *end = p + 8;
+#endif
+    if (!obj->f0C) {
+        func_00030FE8((Item30FE8 *)p);
+    }
+    while ((p->f0C != 0) & (p < end)) {
+        s32 st = 1;
+        if (!obj->f0C) {
+            st = 3;
+            if (func_00013AF0(p->f00, p->f04, 0) == 0) {
+                st = 0;
+                if (func_00018BB0(p->f0C, p->f08, p->f00) != p->f08) {
+                    st = 3;
+                }
+            }
+        }
+        s32 id = p->f0C;
+        p->f0C = 0;
+        ((s32 (*)(s32, s32, s32))func_00026E18)(obj->f00, id, st);
+        p++;
+    }
+    obj->f08 = 0;
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030E34);
 #endif
 
@@ -960,17 +1235,17 @@ s32 func_00030DB8(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 struct S30DC4 { s32 a, b, c, d; };
 struct O30DC4 { u8 pad[4]; S30DC4 *slots; s32 st; };
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00030DC4(O30DC4 *o, s32 a, s32 b, s32 c, s32 d) {
     S30DC4 *p = o->slots;
+#if FW_VERSION >= 103
+    S30DC4 *end = p + 5;
+#else
     S30DC4 *end = p + 8;
+#endif
     for (; p < end; p++) {
         if (p->d == 0) {
             p->b = b;
@@ -989,9 +1264,7 @@ s32 func_00030E24(struct Unk_func_00030E24_0 *arg0, s32 *arg1) {
     *arg1 = arg0->unk8;
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 struct Ent30E34 {
     s32 f00;
     s32 f04;
@@ -1010,12 +1283,14 @@ struct Item30FE8;
 extern "C" void func_00030FE8(Item30FE8 *);
 extern "C" s32 func_00013AF0(s32, s32, s32);
 extern "C" s32 func_00018BB0(s32, s32, s32);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00030E34(struct Self30E34 *obj) {
     Ent30E34 *p = obj->f04;
+#if FW_VERSION >= 103
+    Ent30E34 *end = p + 5;
+#else
     Ent30E34 *end = p + 8;
+#endif
     if (!obj->f0C) {
         func_00030FE8((Item30FE8 *)p);
     }

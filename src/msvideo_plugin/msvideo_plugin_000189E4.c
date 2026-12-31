@@ -1583,9 +1583,11 @@ struct Vec204D0 {
 struct Obj204D0 {
     u8 pad0[0x330];
     Vec204D0 vec;
-    void (*cb340)(s32);
 #if FW_VERSION >= 103
-    u8 pad_f344_103[4];
+    void (*cb340)(s32, s32);
+    s32 user344;
+#else
+    void (*cb340)(s32);
 #endif
     s32 f344;
     void Method_204D0();
@@ -1609,7 +1611,11 @@ void Obj204D0::Method_204D0() {
             }
         }
         if (st != 0 && this->cb340 != 0) {
+#if FW_VERSION >= 103
+            this->cb340(st, this->user344);
+#else
             this->cb340(st == 2);
+#endif
         }
     }
 }
@@ -1625,9 +1631,88 @@ void func_0001AA28(VecHeader *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000204D0);
+#if FW_VERSION == 103
+extern "C" s32 func_00002DA8(s32);
 
+void Obj204D0::Method_204D0() {
+    if (this->f344 != 0) {
+        s32 st = func_00002DA8(this->f344);
+        if (this->vec.size() != 0) {
+            s32 buf[4];
+            if (func_000036E8(this->f344, buf) != 0) {
+                for (Iter204D0 it = this->vec.begin(); it != this->vec.end(); it++) {
+                    if (it->fn != 0) {
+                        it->fn(buf, it->user);
+                    }
+                }
+            }
+        }
+        if (st != 0 && this->cb340 != 0) {
+#if FW_VERSION >= 103
+            this->cb340(st, this->user344);
+#else
+            this->cb340(st == 2);
+#endif
+        }
+    }
+}
+#endif
+
+#if FW_VERSION == 150
+extern "C" s32 func_00002DD4(s32);
+
+void Obj204D0::Method_204D0() {
+    if (this->f344 != 0) {
+        s32 st = func_00002DD4(this->f344);
+        if (this->vec.size() != 0) {
+            s32 buf[4];
+            if (func_000036E8(this->f344, buf) != 0) {
+                for (Iter204D0 it = this->vec.begin(); it != this->vec.end(); it++) {
+                    if (it->fn != 0) {
+                        it->fn(buf, it->user);
+                    }
+                }
+            }
+        }
+        if (st != 0 && this->cb340 != 0) {
+#if FW_VERSION >= 103
+            this->cb340(st, this->user344);
+#else
+            this->cb340(st == 2);
+#endif
+        }
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" s32 func_00002DD4(s32);
+
+void Obj204D0::Method_204D0() {
+    if (this->f344 != 0) {
+        s32 st = func_00002DD4(this->f344);
+        if (this->vec.size() != 0) {
+            s32 buf[4];
+            if (func_000036E8(this->f344, buf) != 0) {
+                for (Iter204D0 it = this->vec.begin(); it != this->vec.end(); it++) {
+                    if (it->fn != 0) {
+                        it->fn(buf, it->user);
+                    }
+                }
+            }
+        }
+        if (st != 0 && this->cb340 != 0) {
+#if FW_VERSION >= 103
+            this->cb340(st, this->user344);
+#else
+            this->cb340(st == 2);
+#endif
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0001AA28(VecHeader *arg0) {
     arg0->data = 0;
     arg0->count = 0;
@@ -1771,8 +1856,12 @@ public:
     u32 height;
     s32 unk4C8;
     Rc2888_E7B0 *frame;
+#if FW_VERSION >= 103
+    u8 pad4D0_103[0xC4];
+#endif
     paf::SurfaceRCPtr<paf::Surface> back;
     bool backValid;
+    bool backStale;
     inline void DrawSprite(s32 n) {
         paf::PhWidget *w = widget;
         vec4 col = w->color;
@@ -2144,11 +2233,22 @@ void MsvMovieRenderer::Method_1C260() {
     paf::SurfaceRCPtr<paf::Surface> rc(cam->surface);
     if (rc.ptr != 0) {
         paf::Surface *dst = back.ptr;
+#if FW_VERSION >= 103
+        if (dst != 0) {
+            if (widget->metaAlpha == 1.0f) {
+                s32 page = rc.ptr->GetActivePage((paf::Surface::PageMode)1);
+                dst->Copy(0, rc, page);
+                backStale = 0;
+            }
+            backValid = 1;
+        }
+#else
         if (dst != 0 && widget->metaAlpha == 1.0f) {
             s32 page = rc.ptr->GetActivePage((paf::Surface::PageMode)1);
             dst->Copy(0, rc, page);
             backValid = 1;
         }
+#endif
     }
 }
 #endif
@@ -2173,19 +2273,40 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001B858);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001E094);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001E618);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001E85C);
 #endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001D570);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001DAF0);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001DD38);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+/* keep a copy of the page on screen, to be shown while the next movie is opened */
+void MsvMovieRenderer::Method_1C260() {
+    MsvCamera *cam = (MsvCamera *) ((paf::PhScene *) widget->unk1D0)->GetCamera(0);
+    paf::SurfaceRCPtr<paf::Surface> rc(cam->surface);
+    if (rc.ptr != 0) {
+        paf::Surface *dst = back.ptr;
+#if FW_VERSION >= 103
+        if (dst != 0) {
+            if (widget->metaAlpha == 1.0f) {
+                s32 page = rc.ptr->GetActivePage((paf::Surface::PageMode)1);
+                dst->Copy(0, rc, page);
+                backStale = 0;
+            }
+            backValid = 1;
+        }
+#else
+        if (dst != 0 && widget->metaAlpha == 1.0f) {
+            s32 page = rc.ptr->GetActivePage((paf::Surface::PageMode)1);
+            dst->Copy(0, rc, page);
+            backValid = 1;
+        }
+#endif
+    }
+}
+
 s32 func_0001C340(s32 arg0, s32 *arg1, s32 arg2) {
     if (arg2 != 0) {
 
@@ -2518,6 +2639,9 @@ extern "C" void func_00024054(s32 *a0, s32 a1, s32 a2, s32 a3) {
     func_00025184(a0 + 7, a2);
     a0[6] = a1;
     a0[4] = (s32)operator new[](a1 * 16);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    a0[9] = a3;
+#endif
     a0[5] = 0;
     a0[1] = 0;
 }
@@ -2536,6 +2660,9 @@ extern "C" s32 func_000240E8(s32 *a0, s32 a1, s32 a2, s32 a3) {
     func_00025184(a0 + 7, a2);
     a0[6] = a1;
     a0[4] = (s32)operator new[](a1 * 16);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    a0[9] = a3;
+#endif
     a0[5] = 0;
     a0[1] = 0;
 }
