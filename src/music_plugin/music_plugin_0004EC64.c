@@ -177,9 +177,13 @@ s32 func_0004EEC0(MusicMainObj *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004EC64", func_0004EF00);
+void func_0004EF00(MusicMainObj *arg0, s32 arg1) {
+    *(s32 *)((u8 *)arg0 + 0x38) = arg1;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004EC64", func_0004EF08);
+MusicPluginVt **func_0004EF08(MusicMainObj *arg0) {
+    return (MusicPluginVt **)*(s32 *)((u8 *)arg0 + 0x3C);
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

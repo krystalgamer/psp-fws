@@ -629,7 +629,43 @@ extern "C" s32 func_0001D56C(void *arg0, void *arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D56C);
+#if FW_VERSION == 150
+extern "C" s32 func_0001C518(void *, void *, s32 *, s32, s32, s32, s32);
+extern "C" s32 func_0001D56C(void *arg0, void *arg1, s32 arg2) {
+    s32 sp[4];
+    s32 temp_s0;
+
+    sp[0] = 0;
+    sp[1] = 0;
+    sp[2] = 4;
+    temp_s0 = func_0001C518(arg0, arg1, sp, arg2 & 0xFF, 0, 1, 0);
+    if (D_00061FC8 != 0) {
+        ((void (*)(s32))D_00061FC8)(4);
+    }
+    if (D_00061FC4 != 0) {
+        ((void (*)(void *))D_00061FC4)(sp);
+    }
+    return temp_s0;
+}
+#else
+extern "C" s32 func_0001C408(void *, void *, s32 *, s32, s32, s32, s32);
+extern "C" s32 func_0001D56C(void *arg0, void *arg1, s32 arg2) {
+    s32 sp[4];
+    s32 temp_s0;
+
+    sp[0] = 0;
+    sp[1] = 0;
+    sp[2] = 4;
+    temp_s0 = func_0001C408(arg0, arg1, sp, arg2 & 0xFF, 0, 1, 0);
+    if (D_00061FC8 != 0) {
+        ((void (*)(s32))D_00061FC8)(4);
+    }
+    if (D_00061FC4 != 0) {
+        ((void (*)(void *))D_00061FC4)(sp);
+    }
+    return temp_s0;
+}
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -941,7 +977,9 @@ void func_0001EC38(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001EC84);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001ED5C);
+extern "C" MusicPluginVt **func_0001ED5C(MusicMainObj *arg0) {
+    return (MusicPluginVt **)arg0->unk04;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001ED64);
 
@@ -957,7 +995,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F11C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F17C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F2E8_v150);
+extern "C" s32 func_0001F2E8_v150(s32 arg0, s32 *arg1) {
+    *(s32 *)((u8 *)arg0 + 4) = (s32)arg1;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F2F4);
 
@@ -1370,7 +1411,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FE40);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FEA8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FEE4);
+extern "C" void func_0001FF20(MusicFlagObj *);
+extern "C" void func_0001FEE4(MusicFlagObj *arg0) {
+    arg0->pad05[0] = 0;
+    func_0001FF20(arg0);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FF04);
 
@@ -1474,7 +1519,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FF20);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FF34);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FFD4);
+extern "C" MusicPluginVt **func_0001FFD4(MusicMainObj *arg0) {
+    return (MusicPluginVt **)arg0->unk08;
+}
 
 extern "C" MusicPluginVt **func_0001FFDC(MusicMainObj *arg0) {
     return (MusicPluginVt **)arg0->unk0C;
@@ -1490,7 +1537,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F99C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F9B0);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001FA50);
+extern "C" MusicPluginVt **func_0001FA50(MusicMainObj *arg0) {
+    return (MusicPluginVt **)arg0->unk08;
+}
 
 extern "C" MusicPluginVt **func_0001FA58(MusicMainObj *arg0) {
     return (MusicPluginVt **)arg0->unk0C;
@@ -1661,23 +1710,45 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D138);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001E6FC);
+extern "C" s32 sceKernelCreateThread(void *, void *, s32, s32, u32, void *);
+extern "C" s32 func_0001E6FC(void) {
+    s32 ret = 0;
+    D_00062088 = sceKernelCreateMbx((void *)"SCE_VWM_MAILBOX", 0x100, 0);
+    if (D_00062088 <= 0) goto fail;
+    D_0006208C = sceKernelCreateThread((void *)"SCE_VWM_MAIN_THREAD", (void *)func_0001E610, 0x1F, 0x4000, 0x200000, 0);
+    if (D_0006208C <= 0) goto cleanup;
+    if (sceKernelStartThread(D_0006208C, 0, 0) != 0) goto cleanup;
+    D_00062090 = sceKernelCreateEventFlag((void *)"FLG_VWM_CB_CTRL", 0x200, 0, 0);
+    if (D_00062090 <= 0) goto cleanup;
+    func_000204EC(D_00062090, 1);
+    D_00062094 = 1;
+    goto done;
+cleanup:
+    func_0001E680();
+fail:
+    ret = 0x500C;
+done:
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201
 extern "C" s32 sceKernelCreateThread(void *, void *, s32, s32, u32, void *);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001E6FC);
+/* priority of the VWM main thread */
+#if FW_VERSION < 103
+#define VWM_MAIN_PRIO 0x3F
+#else
+#define VWM_MAIN_PRIO 0x1F
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_0001E6FC(void) {
     s32 ret = 0;
     D_00062088 = sceKernelCreateMbx((void *)"SCE_VWM_MAILBOX", 0x100, 0);
     if (D_00062088 <= 0) goto fail;
-    D_0006208C = sceKernelCreateThread((void *)"SCE_VWM_MAIN_THREAD", (void *)func_0001E610, 0x3F, 0x4000, 0x200000, 0);
+    D_0006208C = sceKernelCreateThread((void *)"SCE_VWM_MAIN_THREAD", (void *)func_0001E610, VWM_MAIN_PRIO, 0x4000, 0x200000, 0);
     if (D_0006208C <= 0) goto cleanup;
     if (sceKernelStartThread(D_0006208C, 0, 0) != 0) goto cleanup;
     D_00062090 = sceKernelCreateEventFlag((void *)"FLG_VWM_CB_CTRL", 0x200, 0, 0);

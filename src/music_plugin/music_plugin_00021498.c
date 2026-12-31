@@ -174,7 +174,15 @@ s32 func_00021AD0(void) {
     return (func_00021BC8() == 0) ? 0 : 0x8300;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00021B00);
+extern char D_0005D2E4[];
+extern char D_0005D2FC[];
+extern "C" s32 func_00021D3C(void);
+extern "C" s32 func_00021B00(void) {
+    if (func_00021D3C() != 0) {
+        func_00024D58(D_0005D2E4, 0x7F, "ba_table_disable", D_0005D2FC);
+    }
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00021498", D_0005D2E4);
 
@@ -195,7 +203,38 @@ extern "C" s32 func_00021B50(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00021BC8);
+extern const char D_0005D33C[];
+extern M2C_UNK D_0005D354;
+extern s32 D_00065BC4;
+extern s32 D_00061830;
+extern "C" void func_00022280(void);
+extern "C" s32 func_00021BC8(void) {
+    s32 ptr;
+    s8 i = 0;
+    s32 ret = 0;
+    func_000208E8(D_00065BC4, -1);
+    func_000208E8(D_00061830, -1);
+    while (i < 5 && ret == 0) {
+        if (func_0002A5E4(&ptr, 0x4000, D_0005D33C, 0x4E) == 0) {
+            D_000620A8[i].unk4 = 0xFF;
+            D_000620A8[i].unk0 = ptr;
+        } else {
+            for (s8 j = 0; j <= i; j++) {
+                if (func_0002A6A8((void *)(D_000620A8[j].unk0), (M2C_UNK *)D_0005D33C, 0x59) != 0) {
+                    func_00024D58(D_0005D33C, 0x5A, "ms_au_buf_reserve", (const char *) &D_0005D354);
+                }
+                D_000620A8[j].unk0 = 0;
+                D_000620A8[j].unk4 = 0xFF;
+            }
+            ret = 0xFF;
+        }
+        i++;
+    }
+    func_00022280();
+    func_0002088C(D_00061830);
+    func_0002088C(D_00065BC4);
+    return ret;
+}
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00021498", D_0005D33C);
 
@@ -349,7 +388,11 @@ extern "C" void func_00022188(u8 a0, u8 a1, u8 a2) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00022280);
+extern "C" void func_00022280(void) {
+    if (func_00020528(MU_EVT_F0, -0x1F01) != 0) {
+        func_00024D58(D_0005D33C, 0x1CD, "agf_buf_evt_allclear", "A_BUF08");
+    }
+}
 
 s32 func_000222D4(s32 arg0) {
     if (D_000620D4.active == 0) {

@@ -277,15 +277,39 @@ struct MssReader1934C {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00019A8C_v150);
+extern "C" s32 func_00019A8C_v150(MusicMainObj *arg0) {
+    void *p = (void *)arg0->unk10;
+    if (__builtin_expect(p != 0, 0)) {
+        operator delete[](p);
+    }
+    return func_00019308(arg0);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00019AD0);
+extern "C" s32 func_00019AD0(MusicMainObj *arg0) {
+    void *p = (void *)arg0->unk10;
+    if (__builtin_expect(p != 0, 0)) {
+        operator delete[](p);
+    }
+    return func_00019308(arg0);
+}
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00019990);
+extern "C" s32 func_00019990(MusicMainObj *arg0) {
+    void *p = (void *)arg0->unk10;
+    if (__builtin_expect(p != 0, 0)) {
+        operator delete[](p);
+    }
+    return func_00019308(arg0);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_000199D4);
+extern "C" s32 func_000199D4(MusicMainObj *arg0) {
+    void *p = (void *)arg0->unk10;
+    if (__builtin_expect(p != 0, 0)) {
+        operator delete[](p);
+    }
+    return func_00019308(arg0);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1186,7 +1210,9 @@ u32 func_0001AA60(MusicMainObj *arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001B44C);
+extern "C" u32 func_0001B44C(MusicMainObj *arg0) {
+    return arg0->unk80 != 0;
+}
 #endif
 
 #if FW_VERSION < 201

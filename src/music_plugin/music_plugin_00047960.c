@@ -18,7 +18,13 @@ extern "C" s32 func_00047960(s32 arg0, u32 arg1, s32 arg2, s32 *arg3) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00047960);
+extern "C" s32 func_00047960(s32 arg0, u32 arg1, s32 arg2, s32 *arg3) {
+    if (M2C_VFIELD(arg0, f32, 0x2006C) <= 0.0f) {
+        *arg3 = 0xF1;
+        return 0;
+    }
+    return func_00047A00((struct Oma47C28 *)arg0, __builtin_allegrex_max((s32)((f32)arg1 / M2C_VFIELD(arg0, f32, 0x2006C)) - 1, 0), (struct FrameOut47A00 *)arg2, (s32 *)arg3);
+}
 #endif
 
 #if FW_VERSION < 201

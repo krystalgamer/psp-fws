@@ -183,7 +183,19 @@ s32 func_00041800(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0004178C", func_00041800);
+extern "C" s32 func_00041800(s32 arg0) {
+    s32 temp_s0_2;
+    s32 var_s2;
+    u32 temp_s0;
+
+    var_s2 = 0;
+    if (((u32)arg0 >> 8) & 2) {
+        var_s2 = 1;
+    }
+    temp_s0_2 = func_0004178C(arg0);
+    temp_s0 = temp_s0_2 * func_00041634(arg0);
+    return ((u32) (temp_s0 / func_000416E0(arg0)) >> 3) + var_s2;
+}
 #endif
 
 #if FW_VERSION < 201

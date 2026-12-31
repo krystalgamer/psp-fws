@@ -2561,7 +2561,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005EF8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00006060);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00006118);
+extern "C" void func_0000CF0C(s32);
+extern "C" void func_00006118(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_0000CF0C(arg3);
+}
 #endif
 
 #if FW_VERSION == 150
@@ -2573,7 +2576,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005F04);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000606C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00006124);
+extern "C" void func_0000CF44(s32);
+extern "C" void func_00006124(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_0000CF44(arg3);
+}
 #endif
 
 #if FW_VERSION == 103
@@ -2585,7 +2591,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000060D4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000623C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000062F4);
+extern "C" void func_0000BC90(void *);
+extern "C" void func_000062F4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_0000BC90((void *)arg3);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -2633,7 +2642,7 @@ extern "C" void func_00005824(paf::PhWidget * arg0, MusicMainObj *arg1) {
 
 extern "C" void func_00005894(paf::PhWidget * arg0, paf::PhTimer * arg1, int arg2, MusicMainObj *arg3) {
     if (((arg3->unk04 ^ 1) == 0) && arg3->unk58 == 5) {
-        func_0000BC90(arg3);
+        func_0000BC90((void *)arg3);
     }
 }
 #endif
@@ -4281,7 +4290,27 @@ extern "C" void func_00009180(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009180);
+#if FW_VERSION == 150
+extern s32 D_000667E8;
+extern "C" void InputDevice_PspPad_Unlock(void);
+extern "C" void func_00009180(void) {
+    if (D_000667E8 != 0) {
+        Job_Cancel2(0, D_000667E8);
+        D_000667E8 = 0;
+        InputDevice_PspPad_Unlock();
+    }
+}
+#else
+extern s32 D_00066168;
+extern "C" void InputDevice_PspPad_Unlock(void);
+extern "C" void func_00009180(void) {
+    if (D_00066168 != 0) {
+        Job_Cancel2(0, D_00066168);
+        D_00066168 = 0;
+        InputDevice_PspPad_Unlock();
+    }
+}
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -4394,15 +4423,21 @@ extern "C" void func_000097B4(paf::PhWidget *arg0) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A520);
+extern "C" void func_0000A520(paf::PhWidget *arg0) {
+    arg0->KillTimerCB(0x3000000);
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A55C);
+extern "C" void func_0000A55C(paf::PhWidget *arg0) {
+    arg0->KillTimerCB(0x3000000);
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A6A4);
+extern "C" void func_0000A6A4(paf::PhWidget *arg0) {
+    arg0->KillTimerCB(0x3000000);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -5237,7 +5272,22 @@ extern "C" void func_0000AFB4(paf::PhWidget *arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
+extern "C" u8 D_00064B31;
+extern "C" void func_0000AFB4(paf::PhWidget *arg0) {
+    arg0->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.7f));
+    arg0->KillTimerCB(0x1000002);
+    D_00064B31 = 0;
+}
+#else
+#if FW_VERSION == 150
+extern "C" u8 D_00066835;
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000AFB4);
+#else
+extern "C" u8 D_000661B5;
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000AFB4);
+#endif
+#endif
 #endif
 
 #if FW_VERSION == 152

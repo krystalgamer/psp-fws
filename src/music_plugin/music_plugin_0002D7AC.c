@@ -1682,7 +1682,31 @@ extern "C" s32 func_000301C4(s32 a0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
+extern s32 D_00065D34;
+extern "C" s32 func_000301C4(s32 a0) {
+    if ((D_00063044[0] != 1) | (a0 != 1)) {
+        return 0xA1FAFFC;
+    }
+    sce_paf_private_free(D_00063040);
+    sce_paf_private_free(((void **)&D_00063058)[0]);
+    sce_paf_private_free(((void **)&D_00063058)[1]);
+    sce_paf_private_free(((void **)&D_00063058)[2]);
+    s32 r = sceKernelTerminateDeleteThread(D_00065D34);
+    if (r != 0) return func_00030DE4(r);
+    r = sceKernelDeleteSema(D_00063038);
+    if (r != 0) return func_00030DE4(r);
+    r = sceKernelDeleteEventFlag(D_0006303C);
+    if (r != 0) return func_00030DE4(r);
+    if (D_00063044[2] != -1) {
+        vshVaudioChRelease();
+    }
+    D_00063044[0] = 0;
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_000301C4);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -2803,7 +2827,20 @@ INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00032538);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00032594);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00034DB8);
+extern "C" void func_00034DB8(char *arg0) {
+    s32 *p;
+    s32 v;
+    func_0003245C((MusicMainObj *)(arg0));
+    *(char **)arg0 = (char *)&D_0005E618;
+    *(s32 *)(arg0 + 0x84) = 1;
+    *(s32 *)(arg0 + 0x8C) = 0;
+    p = (s32 *)operator new(4u);
+    v = sceKernelCreateSema((char *)&D_0005E5A8, 0x100, 1, 1, 0);
+    if (v > 0) {
+        *p = v;
+    }
+    *(s32 **)(arg0 + 0x88) = p;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -2813,7 +2850,20 @@ INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00032538);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00032594);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00033E14);
+extern "C" void func_00033E14(char *arg0) {
+    s32 *p;
+    s32 v;
+    func_0003245C((MusicMainObj *)(arg0));
+    *(char **)arg0 = (char *)&D_0005E618;
+    *(s32 *)(arg0 + 0x80) = 1;
+    *(s32 *)(arg0 + 0x88) = 0;
+    p = (s32 *)operator new(4u);
+    v = sceKernelCreateSema((char *)&D_0005E5A8, 0x100, 1, 1, 0);
+    if (v > 0) {
+        *p = v;
+    }
+    *(s32 **)(arg0 + 0x84) = p;
+}
 #endif
 
 extern "C" s32 func_000363AC(void *arg0);
@@ -2853,7 +2903,37 @@ void func_0003266C(char *arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0003266C);
+#if FW_VERSION == 103
+extern "C" void func_0003266C(char *arg0) {
+    s32 *p;
+    s32 v;
+    func_0003245C((MusicMainObj *)(arg0));
+    *(char **)arg0 = (char *)&D_0005E618;
+    *(s32 *)(arg0 + 0x80) = 1;
+    *(s32 *)(arg0 + 0x88) = 0;
+    p = (s32 *)operator new(4u);
+    v = sceKernelCreateSema((char *)&D_0005E5A8, 0x100, 1, 1, 0);
+    if (v > 0) {
+        *p = v;
+    }
+    *(s32 **)(arg0 + 0x84) = p;
+}
+#else
+extern "C" void func_0003266C(char *arg0) {
+    s32 *p;
+    s32 v;
+    func_0003245C((MusicMainObj *)(arg0));
+    *(char **)arg0 = (char *)&D_0005E618;
+    *(s32 *)(arg0 + 0x84) = 1;
+    *(s32 *)(arg0 + 0x8C) = 0;
+    p = (s32 *)operator new(4u);
+    v = sceKernelCreateSema((char *)&D_0005E5A8, 0x100, 1, 1, 0);
+    if (v > 0) {
+        *p = v;
+    }
+    *(s32 **)(arg0 + 0x88) = p;
+}
+#endif
 #endif
 
 #if FW_VERSION == 152
@@ -4224,7 +4304,221 @@ extern "C" s32 func_000348C8(const char *arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_000348C8);
+#if FW_VERSION < 152
+extern "C" s32 func_000348C8(const char *arg0) {
+    Arr348C8 arr0;
+    s32 ret = func_00033988((void *)arg0, &arr0);
+    if (ret < 0) {
+        return ret;
+    }
+    if (ret != 0) {
+        return 0x8000FFFF;
+    }
+
+    PathObj348C8 po1(arg0);
+    const char *fmt = po1.get(D_0005E6B8);
+    if (fmt == NULL) {
+        return 0x8000FFFF;
+    }
+
+    s32 flag = 0;
+    Arr348C8 arr1;
+    char path[0x410];
+    Stat348C8 st;
+    if (func_00033AA8((void *)arg0, (Arr33AA8 *)&arr1, &flag) == 0 && arr1.size() < 400) {
+        s32 slot = 0;
+        s32 ok = 1;
+        for (s32 i = 1; i <= 400; i++) {
+            s32 found = 0;
+            for (u32 j = 0; j < arr1.size(); j++) {
+                if (arr1[j] == i) {
+                    found = 1;
+                    break;
+                }
+            }
+            u32 s0 = (slot == 0);
+            u32 nf = (found == 0);
+            if (s0 & nf) {
+                slot = i;
+            }
+            sce_paf_private_sprintf(path, fmt, i);
+            s32 sr = sceIoGetstat(path, &st);
+            u32 z = (sr == 0);
+            if (z & nf) {
+                ok = 0;
+                break;
+            }
+            u32 nz = (sr != 0);
+            if (nz & (u32)found) {
+                ok = 0;
+                break;
+            }
+        }
+        if (ok) {
+            sce_paf_private_sprintf(path, fmt, slot);
+            ret = func_00034CA8(path, (List34CA8 *)&arr0);
+            if (ret < 0) {
+                return ret;
+            }
+            PathObj348C8 po2(arg0);
+            const char *p2 = po2.get(D_0005E6A4);
+            if (p2 != NULL) {
+                ret = func_000353B8(p2, (u32)slot);
+                if (ret < 0) {
+                    return ret;
+                }
+            } else {
+                return 0x8000FFFF;
+            }
+            for (u32 i = 0; i < arr1.size(); i++) {
+                char path2[0x410];
+                sce_paf_private_sprintf(path2, fmt, arr1[i]);
+                ret = func_00033DB0(path2, 0, -1);
+                if (ret < 0) {
+                    return ret;
+                }
+            }
+            return 0;
+        }
+    }
+
+    char path1[0x410];
+    sce_paf_private_sprintf(path1, fmt, 1);
+    ret = func_00034CA8(path1, (List34CA8 *)&arr0);
+    if (ret < 0) {
+        return ret;
+    }
+    for (s32 i = 2; i <= 400; i++) {
+        sce_paf_private_sprintf(path, fmt, i);
+        if (sceIoGetstat(path, &st) == 0) {
+            func_00033D30(path);
+            sceIoRemove(path);
+        }
+    }
+    {
+        PathObj348C8 po2(arg0);
+        const char *p2 = po2.get(D_0005E6A4);
+        if (p2 == NULL) {
+            return 0x8000FFFF;
+        }
+        Arr348C8 arr2;
+        ((void (*)(Arr348C8 *, const s32 &))func_00013598)(&arr2, 1);
+        ret = func_00035030(p2, (List34CA8 *)&arr2);
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    return 0;
+}
+#else
+extern "C" s32 func_00037348(const char *, List34CA8 *);
+extern "C" s32 func_00037690_v152(const char *, List34CA8 *);
+extern "C" s32 func_000348C8(const char *arg0) {
+    Arr348C8 arr0;
+    s32 ret = func_00033988((void *)arg0, &arr0);
+    if (ret < 0) {
+        return ret;
+    }
+    if (ret != 0) {
+        return 0x8000FFFF;
+    }
+
+    PathObj348C8 po1(arg0);
+    const char *fmt = po1.get(D_0005E6B8);
+    if (fmt == NULL) {
+        return 0x8000FFFF;
+    }
+
+    s32 flag = 0;
+    Arr348C8 arr1;
+    char path[0x410];
+    Stat348C8 st;
+    if (func_00033AA8((void *)arg0, (Arr33AA8 *)&arr1, &flag) == 0 && arr1.size() < 400) {
+        s32 slot = 0;
+        s32 ok = 1;
+        for (s32 i = 1; i <= 400; i++) {
+            s32 found = 0;
+            for (u32 j = 0; j < arr1.size(); j++) {
+                if (arr1[j] == i) {
+                    found = 1;
+                    break;
+                }
+            }
+            u32 s0 = (slot == 0);
+            u32 nf = (found == 0);
+            if (s0 & nf) {
+                slot = i;
+            }
+            sce_paf_private_sprintf(path, fmt, i);
+            s32 sr = sceIoGetstat(path, &st);
+            u32 z = (sr == 0);
+            if (z & nf) {
+                ok = 0;
+                break;
+            }
+            u32 nz = (sr != 0);
+            if (nz & (u32)found) {
+                ok = 0;
+                break;
+            }
+        }
+        if (ok) {
+            sce_paf_private_sprintf(path, fmt, slot);
+            ret = func_00037348(path, (List34CA8 *)&arr0);
+            if (ret < 0) {
+                return ret;
+            }
+            PathObj348C8 po2(arg0);
+            const char *p2 = po2.get(D_0005E6A4);
+            if (p2 != NULL) {
+                ret = func_000353B8(p2, (u32)slot);
+                if (ret < 0) {
+                    return ret;
+                }
+            } else {
+                return 0x8000FFFF;
+            }
+            for (u32 i = 0; i < arr1.size(); i++) {
+                char path2[0x410];
+                sce_paf_private_sprintf(path2, fmt, arr1[i]);
+                ret = func_00033DB0(path2, 0, -1);
+                if (ret < 0) {
+                    return ret;
+                }
+            }
+            return 0;
+        }
+    }
+
+    char path1[0x410];
+    sce_paf_private_sprintf(path1, fmt, 1);
+    ret = func_00037348(path1, (List34CA8 *)&arr0);
+    if (ret < 0) {
+        return ret;
+    }
+    for (s32 i = 2; i <= 400; i++) {
+        sce_paf_private_sprintf(path, fmt, i);
+        if (sceIoGetstat(path, &st) == 0) {
+            func_00033D30(path);
+            sceIoRemove(path);
+        }
+    }
+    {
+        PathObj348C8 po2(arg0);
+        const char *p2 = po2.get(D_0005E6A4);
+        if (p2 == NULL) {
+            return 0x8000FFFF;
+        }
+        Arr348C8 arr2;
+        ((void (*)(Arr348C8 *, const s32 &))func_00013598)(&arr2, 1);
+        ret = func_00037690_v152(p2, (List34CA8 *)&arr2);
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    return 0;
+}
+#endif
 #endif
 
 #if FW_VERSION == 152
@@ -4552,7 +4846,109 @@ extern "C" s32 func_000357DC(const char *path, s32 depth) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
+extern const char *D_00064884[2];
+extern "C" s32 func_000357DC(const char *path, s32 depth) {
+    if (path == 0) {
+        return 0x80070057;
+    }
+    s32 dfd = sceIoDopen(path);
+    if (dfd < 0) {
+        return 0x80070005;
+    }
+    Dirent357DC ent;
+    while (true) {
+        ent.priv = 0;
+        s32 r = sceIoDread(dfd, &ent);
+        if (r == 0) break;
+        if (r < 0) break;
+        bool skip = false;
+        for (u32 i = 0; i < 2; i++) {
+            if (sce_paf_private_strcmp(ent.name, D_00064884[i]) == 0) {
+                skip = true;
+                break;
+            }
+        }
+        if (skip) {
+            continue;
+        }
+        if (ent.attr & 0x1000) {
+            if (depth > 0) {
+                Class_0005CFA0 *sub = new Class_0005CFA0((s32) path);
+                if (sub != 0) {
+                    const char *subpath = func_0001B66C(sub, ent.name);
+                    if (subpath != 0) {
+                        func_000357DC(subpath, depth - 1);
+                    }
+                    delete sub;
+                }
+            }
+        } else if (ent.attr & 0x2000) {
+            Class_0005CFA0 sub((s32) path);
+            const char *subpath = func_0001B66C(&sub, ent.name);
+            if (subpath != 0 && func_00033D30(subpath) >= 0) {
+                sceIoRemove((void *) subpath);
+            }
+        }
+    }
+    sceIoDclose(dfd);
+    func_00033D30(path);
+    return sceIoRmdir(path) == 0 ? 0 : 0x80070005;
+}
+#else
+#if FW_VERSION == 150
+extern const char *D_00066568[2];
+extern "C" s32 func_000357DC(const char *path, s32 depth) {
+    if (path == 0) {
+        return 0x80070057;
+    }
+    s32 dfd = sceIoDopen(path);
+    if (dfd < 0) {
+        return 0x80070005;
+    }
+    Dirent357DC ent;
+    while (true) {
+        ent.priv = 0;
+        s32 r = sceIoDread(dfd, &ent);
+        if (r == 0) break;
+        if (r < 0) break;
+        bool skip = false;
+        for (u32 i = 0; i < 2; i++) {
+            if (sce_paf_private_strcmp(ent.name, D_00066568[i]) == 0) {
+                skip = true;
+                break;
+            }
+        }
+        if (skip) {
+            continue;
+        }
+        if (ent.attr & 0x1000) {
+            if (depth > 0) {
+                Class_0005CFA0 *sub = new Class_0005CFA0((s32) path);
+                if (sub != 0) {
+                    const char *subpath = func_0001B66C(sub, ent.name);
+                    if (subpath != 0) {
+                        func_000357DC(subpath, depth - 1);
+                    }
+                    delete sub;
+                }
+            }
+        } else if (ent.attr & 0x2000) {
+            Class_0005CFA0 sub((s32) path);
+            const char *subpath = func_0001B66C(&sub, ent.name);
+            if (subpath != 0 && func_00033D30(subpath) >= 0) {
+                sceIoRemove((void *) subpath);
+            }
+        }
+    }
+    sceIoDclose(dfd);
+    func_00033D30(path);
+    return sceIoRmdir(path) == 0 ? 0 : 0x80070005;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_000357DC);
+#endif
+#endif
 #endif
 
 #if FW_VERSION < 201
