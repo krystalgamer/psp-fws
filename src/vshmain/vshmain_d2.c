@@ -682,7 +682,11 @@ struct VshJob {
     s32 c;
 };
 struct VmRegDir {
+#if FW_VERSION >= 150
+    s32 unk0[8];
+#else
     s32 unk0[4];
+#endif
 };
 extern "C" {
 extern const char D_0002AEBC[], D_0002AED4[];
@@ -762,7 +766,7 @@ void func_000109A8(s32, s32) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00010CE8(VshJob *job, s32) {
     if (job->unk0) {
         job->a = (s32) paf::Image::Open(D_0002AEE8, 0, (paf::ImageFormat) 0, 0, 0);
@@ -813,10 +817,6 @@ s32 func_00010CE8(VshJob *job, s32) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00010CE8);
 #endif
 
 #if FW_VERSION < 201

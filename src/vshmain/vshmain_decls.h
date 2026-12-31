@@ -2967,7 +2967,7 @@ void func_000065EC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00006654(s32, s32);
 void func_00006764(s32 a, s32 b);
 #if FW_VERSION < 201
-M2C_UNK func_0000FC50(Unk_D_0003089C *m, s32 a);
+s32 func_0000FC50(Unk_D_0003089C *m, s32 a);
 #endif
 void func_0000722C(void);
 void func_0000726C(s32 arg);

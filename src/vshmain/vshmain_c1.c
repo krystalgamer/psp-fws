@@ -2415,7 +2415,17 @@ s32 func_00008304(s32 kind) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00008304);
+s32 func_00008304(s32 kind) {
+    switch (kind) {
+    case 2:
+        return func_0000A620(D_0003089C, D_0003089C->unk4C == 7 ? 3 : 1);
+    case 3:
+        return func_0000A620(D_0003089C, D_0003089C->disc.unk102_50 == 8 ? 4 : 5);
+    case 4:
+        return func_0000A620(D_0003089C, 9);
+    }
+    return -1;
+}
 #endif
 
 #if FW_VERSION < 152
@@ -2435,7 +2445,19 @@ s32 func_0000837C(s32 kind) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000837C);
+s32 func_0000837C(s32 kind) {
+    switch (kind) {
+    case 1:
+        return func_0000A620(D_0003089C, 0);
+    case 2:
+        return func_0000A620(D_0003089C, 2);
+    case 3:
+        return func_0000A620(D_0003089C, 6);
+    case 4:
+        return func_0000A620(D_0003089C, 10);
+    }
+    return -1;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
