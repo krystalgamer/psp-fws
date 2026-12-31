@@ -613,7 +613,7 @@ def main():
         for v in vs:
             for u in (100, 103, 150, 152):
                 if u != v: pass
-        with Pool(8) as p:
+        with Pool(3) as p:
             p.starmap(align, [(mod, u, v) for v in vs for u in (100, 103, 150, 152) if u != v])
             J = [(mod, v, f) for v in vs for f in tus(v, mod) if not fl or any(x in f for x in fl)]
             r = [y for x in p.map(work, J, chunksize=1) for y in x]

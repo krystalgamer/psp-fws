@@ -206,43 +206,79 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00037238);
 #if FW_VERSION < 201
 extern "C" s32 func_0003664C(u8 *);
 struct Obj372F0 {
-    u8 pad0[0x40];
+    u8 pad0[0x40 + LAYOUT_103_P4];
     s32 p40;
     s32 p44;
     u8 pad48[0x10];
     CMutex mtx58;
+#if FW_VERSION >= 103
+    s32 evf64_103[2];
+#endif
     volatile s32 st60;
-    u8 pad64[0x14];
+    u8 pad64[0x14 + PER_FW(0, 0, -0x10, -0x10)];
+#if FW_VERSION >= 150
+    s32 w74_150;
+    s32 w78_150;
+    s32 w7C_150;
+    s32 w80_150;
+#endif
     volatile u8 b78;
     u8 pad79[3];
     s32 w7C;
+#if FW_VERSION >= 103
+    u8 pad8C_103;
+    volatile u8 b8D_103;
+    u8 pad8E_103;
+    u8 b82;
+    u8 pad83[8];
+#else
     u8 pad80[2];
     u8 b82;
     u8 pad83[5];
+#endif
     u8 z88[8];
     u8 z90[0x38];
     volatile s32 wC8;
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" s32 func_000372F0(Obj372F0 *o, u8 flag) {
     o->mtx58.Lock();
     o->st60 = 3;
+#if FW_VERSION == 100 || FW_VERSION == 103
     o->b82 = flag;
     o->b78 = 0;
+#endif
+#if FW_VERSION == 103
+    o->b8D_103 = 0;
+#elif FW_VERSION >= 150
+    o->b78 = 0;
+    o->b8D_103 = 0;
+    o->b82 = flag;
+#endif
     o->w7C = 0;
     o->wC8 = 0;
+#if FW_VERSION >= 150
+    o->w74_150 = 0;
+    o->w7C_150 = 0;
+#else
     func_0003664C(o->p44);
     ((VidQueOwner_14 *)o->p40)->Post_00028C9C();
+#endif
     sce_paf_private_memset(o->z88, 0, 8);
     sce_paf_private_memset(o->z90, 0, 0x38);
+#if FW_VERSION == 103
+    func_0002DC44((VideoStateObj *)o->evf64_103, 1);
+#elif FW_VERSION >= 150
+    func_0002E758((VideoStateObj *)o->evf64_103, 1);
+#endif
     o->mtx58.Unlock();
     return 0;
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_000372F0);
 #endif
 

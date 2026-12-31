@@ -394,9 +394,19 @@ struct Obj14684_M : Obj14684 {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00013B44);
+s32 func_00013B44(s32 arg0) {
+    s32 temp_v0;
+    s32 var_v0;
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00015CE0);
+    var_v0 = D_00045B60;
+    if (var_v0 == 0) {
+        temp_v0 = ((s32) operator new((unsigned int) (0xC0)));
+        new ((void *) (temp_v0)) Class_00042AC0((s32) (arg0));
+        D_00045B60 = temp_v0;
+        var_v0 = temp_v0;
+    }
+    return var_v0;
+}
 #endif
 
 #if FW_VERSION == 103

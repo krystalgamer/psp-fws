@@ -2782,7 +2782,21 @@ s32 func_000228E8(s32 a0, s32 *a1) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_000220EC);
+s32 func_000220EC(s32 a0, s32 *a1) {
+    s32 r = 1;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
+    if (func_0002DC04((s32 *)&((Class_00043250 *)a0)->evf_103, 1, 1, 0) == 0) return 8;
+#else
+    if (func_0002E6C4((s32 *)&((Class_00043250 *)a0)->evf_103, 1, 1, 0) == 0) return 8;
+#endif
+#endif
+    if (a1 != 0) {
+        r = func_0003797C((void *)(a0 + (0x40 + LAYOUT_103_P4)), a1);
+        if (*a1 == 0) r = 6;
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

@@ -11,9 +11,6 @@ extern char D_000446E8[];
 struct VidPrimObj;
 extern "C" s32 func_00030040(VidPrimObj *);
 
-struct Vec4_2F654 {
-    f32 x, y, z, w;
-};
 struct Render2F654 {
     void *vt;
     s32 unk4;
@@ -170,23 +167,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_2F654", _ZN14Class_000446E8D1Ev);
 INCLUDE_ASM("nonmatchings/video_plugin_100_2F654", _ZN14Class_000446E8D0Ev);
 #endif
 
-struct VidPrimObj {
-    u8 pad0[4];
-    paf::PhWidget *widget4;
-    u8 pad8[0x278 + LAYOUT_150_P2096 + LAYOUT_152_M2096];
-    paf::PhSPrim prim280;
-    paf::PhSPrim prim340;
-    u8 pad400[0x10];
-    u8 flag410;
-    u8 pad411[3];
-    u8 flag414;
-    u8 pad415[0xB];
-    paf::Surface *surf420;
-    u8 pad424[4];
-    bool flag428;
-    u8 pad429[0x107];
-    s32 count530;
-};
 
 extern "C" void func_0002FFE0(VidPrimObj *a0) {
     s32 *p = (s32 *)a0->surf420->Lock();
@@ -211,9 +191,21 @@ extern "C" {
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_00030040(VidPrimObj *obj) {
     void *m420 = &obj->surf420;
+#if FW_VERSION == 103
+    void *m424 = &obj->frame424_103;
+    void *frame = ::operator new(0x78);
+    new (frame) paf::Surface(0x1E0, 0x110, (ImageMode)3, (ImageOrder)1, true, 1, 0, 0);
+    func_00004FD4((s32)m424, (s32)frame);
+    void *pixels = obj->frame424_103->Lock();
+    void *surf = ::operator new(0x78);
+    new (surf) paf::Surface(0x100, 0x1E1, (ImageMode)3, (ImageOrder)1, false, 1, pixels, 0);
+    func_00004FD4((s32)m420, (s32)surf);
+    obj->frame424_103->Unlock();
+#else
     void *surf = ::operator new(0x78);
     new (surf) paf::Surface(0x100, 0x1E1, (ImageMode)3, (ImageOrder)1, false, 1, 0, 0);
     func_00004FD4((s32)m420, (s32)surf);
+#endif
     func_0002FFE0(obj);
     sceMpegBaseCscInit(0x100);
     obj->flag428 = false;
@@ -263,9 +255,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_2F654", func_000301A4);
 
 #if FW_VERSION < 201
 struct Obj30294 {
-    u8 pad0[0xF0 + LAYOUT_150_P2096 + LAYOUT_152_M2096];
-    u8 sF0[0x334];
-    u8 s424[0x1A0];
+    u8 pad0[0xF0 + PER_FW(0, 0x3C0, 0x3C0, 0x3C0)];
+    u8 sF0[0x334 + PER_FW(0, 0x314, 0x474, 0x474)];
+    u8 s424[0x1A0 - LAYOUT_103_P4];
     s32 f5C4;
     s32 f5C8;
     void *f5CC;
@@ -359,7 +351,7 @@ extern "C" void func_00030378(u8 *o) {
 INCLUDE_ASM("nonmatchings/video_plugin_100_2F654", func_00030378);
 #endif
 
-struct C3049C { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; vec4 color; u8 pad30[0xD0 + LAYOUT_150_P960 + LAYOUT_152_M960]; paf::PhSPrim prim; };
+struct C3049C { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; vec4 color; u8 pad30[0xD0 + PER_FW(0, 0x3C0, 0x3C0, 0x3C0)]; paf::PhSPrim prim; };
 extern "C" void func_0003050C(s32 *a0);
 
 extern "C" void func_0003049C(C3049C *a) {
@@ -1075,12 +1067,24 @@ typedef paf::SurfaceRCPtr<paf::Surface> (*GetSurfFn_31740)(void *);
 #endif
 
 #if FW_VERSION == 100
-void VideoStateObj::Method_31740() {
-    paf::PhScene *scene = *(paf::PhScene **)(*(u8 **)((u8 *) this + 4) + 0x1D0);
+struct SnapObj31740 {
+    u8 pad0[4];
+    paf::PhWidget *widget4;
+    u8 pad8[0x41C + PER_FW(0, 0x6D0, 0x830, 0x830)];
+    paf::Surface *surf424;
+#if FW_VERSION >= 103
+    s32 unk428_103;
+#endif
+    u8 taken428;
+    void Method_31740();
+};
+
+void SnapObj31740::Method_31740() {
+    paf::PhScene *scene = (paf::PhScene *) this->widget4->unk1D0;
     u8 *cam = (u8 *)scene->GetCamera(0);
     paf::SurfaceRCPtr<paf::Surface> surf = ((GetSurfFn_31740)func_00004B8C)(cam + 0x454);
     if (surf.ptr != 0) {
-        paf::Surface *dst = (paf::Surface *) this->unk424;
+        paf::Surface *dst = this->surf424;
         if (__builtin_expect(dst != 0, 0)) {
             s32 page = surf.ptr->GetActivePage((paf::Surface::PageMode)1);
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -1091,7 +1095,7 @@ void VideoStateObj::Method_31740() {
 #else
             dst->Copy(0, surf, page);
 #endif
-            this->unk428 = 1;
+            this->taken428 = 1;
         }
     }
 }

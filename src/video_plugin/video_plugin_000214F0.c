@@ -17,7 +17,6 @@ void func_00021438(s32);
 void func_00021D90(s32);
 void func_00021DF0(s32);
 void func_00021ED4(s32);
-void func_000220EC(s32);
 void func_00022894(s32);
 void func_000286FC(s32);
 }
@@ -49,7 +48,13 @@ extern "C" void func_0002157C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" void func_0002157C(s32 arg0, u32 arg1) {
+    func_0002087C((Class_00043250 *)(arg0 - 0x3C), arg1);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 void func_0002157C(s32 arg0, s32 arg1, s32 arg2) {
     func_0002087C(arg0 - 0x3C, arg1, arg2);
 }
@@ -516,8 +521,8 @@ extern "C" void func_0002377C(s32 arg0, s32 arg1) {
     func_0001FD4C(arg0 - PAF_BASE_SIZE, arg1);
 }
 
-extern "C" void func_00023798(s32 arg0) {
-    func_000220EC(arg0 - PAF_BASE_SIZE);
+extern "C" void func_00023798(s32 arg0, s32 arg1) {
+    func_000220EC(arg0 - PAF_BASE_SIZE, (s32 *)arg1);
 }
 
 extern "C" void func_000237B4(s32 arg0, s32 arg1) {
@@ -1046,7 +1051,11 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021678);
 
 #if FW_VERSION == 100
 void func_00021678(s32 arg0) {
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    func_00024364((VideoCoreStatus *)(arg0 - PAF_BASE_SIZE));
+#else
     func_00021670(arg0 - 0x38);
+#endif
 }
 #endif
 
@@ -2912,7 +2921,11 @@ extern "C" s32 func_00022570(u8 *a, s32 b, s32 c) {
     if (r) return r;
     if (args[1] != 0x1B) return 6;
     func_00025A74(a + *(s32 *)(a + 0xC) * sizeof(Mp4TrackSlot) + 0x24, (s32)tmp, args[0], 0x1B);
+#if FW_VERSION == 152
+    r = func_00026880(tmp, (u8 *)c);
+#else
     r = func_00026880((Mp4PsTag *)tmp, (u8 *)c);
+#endif
     *(s32 *)(a + 4) = r;
     if (r) return r;
     return 0;
@@ -2933,7 +2946,7 @@ struct Buf_22610 {
 #endif
 
 #if FW_VERSION == 103
-extern "C" s32 func_00027E04(Mp4PsTag *, u8 *);
+extern "C" s32 func_00027E04(s32 *, u8 *);
 #endif
 
 #if FW_VERSION < 201
@@ -2961,7 +2974,7 @@ extern "C" s32 func_00022610(u8 *a, s32 b, s32 c, s32 d) {
 #if FW_VERSION == 100
     return func_00026880((Mp4PsTag *)buf.f0C, (u8 *)d);
 #elif FW_VERSION == 103
-    return func_00027E04((Mp4PsTag *)buf.f0C, (u8 *)d);
+    return func_00027E04((s32 *)buf.f0C, (u8 *)d);
 #else
     return func_00028614((s32)buf.f0C, d);
 #endif
@@ -5659,7 +5672,7 @@ extern "C" s32 func_00026070(VideoStateObj *, s32, s32);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" void func_00027D30(VideoStateObj *);
+extern "C" s32 func_00027D30(s32 *);
 #endif
 
 #if FW_VERSION < 201
@@ -5675,7 +5688,7 @@ s32 func_00026070(VideoStateObj *obj, s32 arg1, s32 arg2) {
         func_000261A0((s32 *) obj, 0);
         func_00026250((T26 *)obj);
 #if FW_VERSION >= 103
-        func_00027D30(obj);
+        func_00027D30((s32 *) obj);
 #endif
         return 0;
     }
@@ -6435,7 +6448,15 @@ s32 func_00026878(s32 *arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00027E04);
+extern "C" s32 func_00027E04(s32 *obj, u8 *out) {
+    u8 b[4];
+    func_000302D4((VideoTagBuf *) obj[1], (s8 *) b);
+    out[0] = b[0];
+    out[1] = b[1];
+    out[2] = b[2];
+    out[3] = b[3];
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -6505,21 +6526,84 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000268E8);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00027EFC);
+s32 func_00027EFC(Mp4PsTag *arg0, u8 *arg1) {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u8 b[8];
+#if FW_VERSION == 103
+    func_00030310((VideoTagBuf *) arg0->data, (s8 *) b);
+#else
+    func_00030E24((VideoTagBuf *) arg0->data, (s8 *) b);
 #endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002870C);
-#endif
-
-#if FW_VERSION == 100
-s32 func_00026960(Mp4PsTag *arg0, u8 *arg1) {
+    arg1[0] = b[0];
+    sce_paf_private_memcpy((s32)(arg1 + 1), (s32)(b + 1), 2);
+    arg1[3] = b[3];
+    arg1[4] = b[4];
+    arg1[5] = b[5];
+    return 0;
+#else
     arg1[0] = arg0->data[8];
     sce_paf_private_memcpy((s32)(arg1 + 1), (s32)(arg0->data + 9), 2);
     arg1[3] = arg0->data[0xB];
     arg1[4] = arg0->data[0xC];
     arg1[5] = arg0->data[0xD];
     return 0;
+#endif
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0002870C(Mp4PsTag *arg0, u8 *arg1) {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u8 b[8];
+#if FW_VERSION == 103
+    func_00030310((VideoTagBuf *) arg0->data, (s8 *) b);
+#else
+    func_00030E24((VideoTagBuf *) arg0->data, (s8 *) b);
+#endif
+    arg1[0] = b[0];
+    sce_paf_private_memcpy((s32)(arg1 + 1), (s32)(b + 1), 2);
+    arg1[3] = b[3];
+    arg1[4] = b[4];
+    arg1[5] = b[5];
+    return 0;
+#else
+    arg1[0] = arg0->data[8];
+    sce_paf_private_memcpy((s32)(arg1 + 1), (s32)(arg0->data + 9), 2);
+    arg1[3] = arg0->data[0xB];
+    arg1[4] = arg0->data[0xC];
+    arg1[5] = arg0->data[0xD];
+    return 0;
+#endif
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_0002870C);
+#endif
+
+#if FW_VERSION == 100
+s32 func_00026960(Mp4PsTag *arg0, u8 *arg1) {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u8 b[8];
+#if FW_VERSION == 103
+    func_00030310((VideoTagBuf *) arg0->data, (s8 *) b);
+#else
+    func_00030E24((VideoTagBuf *) arg0->data, (s8 *) b);
+#endif
+    arg1[0] = b[0];
+    sce_paf_private_memcpy((s32)(arg1 + 1), (s32)(b + 1), 2);
+    arg1[3] = b[3];
+    arg1[4] = b[4];
+    arg1[5] = b[5];
+    return 0;
+#else
+    arg1[0] = arg0->data[8];
+    sce_paf_private_memcpy((s32)(arg1 + 1), (s32)(arg0->data + 9), 2);
+    arg1[3] = arg0->data[0xB];
+    arg1[4] = arg0->data[0xC];
+    arg1[5] = arg0->data[0xD];
+    return 0;
+#endif
 }
 #endif
 
@@ -6554,20 +6638,78 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00026A04);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00027FF4);
+s32 func_00027FF4(Mp4PsTag *arg0, u8 *arg1) {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u8 b[8];
+#if FW_VERSION == 103
+    func_0003037C((VideoTagBuf *) arg0->data, (s8 *) b);
+#else
+    func_00030E90((VideoTagBuf *) arg0->data, (s8 *) b);
 #endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 271
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00028804);
-#endif
-
-#if FW_VERSION == 100
-s32 func_00026A6C(Mp4PsTag *arg0, u8 *arg1) {
+    arg1[0] = b[0];
+    sce_paf_private_memcpy((s32)(arg1 + 1), (s32)(b + 1), 2);
+    arg1[3] = b[3];
+    arg1[4] = b[4];
+    return 0;
+#else
     arg1[0] = arg0->data[8];
     sce_paf_private_memcpy((s32)(arg1 + 1), (s32)(arg0->data + 9), 2);
     arg1[3] = arg0->data[0xB];
     arg1[4] = arg0->data[0xC];
     return 0;
+#endif
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00028804(Mp4PsTag *arg0, u8 *arg1) {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u8 b[8];
+#if FW_VERSION == 103
+    func_0003037C((VideoTagBuf *) arg0->data, (s8 *) b);
+#else
+    func_00030E90((VideoTagBuf *) arg0->data, (s8 *) b);
+#endif
+    arg1[0] = b[0];
+    sce_paf_private_memcpy((s32)(arg1 + 1), (s32)(b + 1), 2);
+    arg1[3] = b[3];
+    arg1[4] = b[4];
+    return 0;
+#else
+    arg1[0] = arg0->data[8];
+    sce_paf_private_memcpy((s32)(arg1 + 1), (s32)(arg0->data + 9), 2);
+    arg1[3] = arg0->data[0xB];
+    arg1[4] = arg0->data[0xC];
+    return 0;
+#endif
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
+INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00028804);
+#endif
+
+#if FW_VERSION == 100
+s32 func_00026A6C(Mp4PsTag *arg0, u8 *arg1) {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u8 b[8];
+#if FW_VERSION == 103
+    func_0003037C((VideoTagBuf *) arg0->data, (s8 *) b);
+#else
+    func_00030E90((VideoTagBuf *) arg0->data, (s8 *) b);
+#endif
+    arg1[0] = b[0];
+    sce_paf_private_memcpy((s32)(arg1 + 1), (s32)(b + 1), 2);
+    arg1[3] = b[3];
+    arg1[4] = b[4];
+    return 0;
+#else
+    arg1[0] = arg0->data[8];
+    sce_paf_private_memcpy((s32)(arg1 + 1), (s32)(arg0->data + 9), 2);
+    arg1[3] = arg0->data[0xB];
+    arg1[4] = arg0->data[0xC];
+    return 0;
+#endif
 }
 #endif
 
