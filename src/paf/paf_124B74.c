@@ -3357,7 +3357,41 @@ INCLUDE_ASM("nonmatchings/paf_124B74", func_000DC9C8);
 
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000DCA84);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Node_DD1AC;
+extern "C" void func_000DD040(u8 *);
+extern "C" void func_000DD1AC(Node_DD1AC *);
+extern "C" void func_000DCD0C(s32 idx_i) {
+    s16 idx = (s16)idx_i;
+    u8 *p = 0;
+    switch (idx) {
+    case 0:
+        D_00162460.unk10EA = D_00162460.unk296;
+        D_00162460.unk110 = D_00162460.unk112;
+        p = D_00162460.unk11C;
+        func_000CE940(&D_00162460.unk128, D_00162460.unk165);
+        break;
+    case 1:
+        D_00162460.unk10EA = D_00162460.unk10F0;
+        D_00162460.unk114 = D_00162460.unk4176;
+        p = D_00162460.unk10F4;
+        func_000CE940(&D_00162460.unk1A2, D_00162460.unk4138_arr);
+        break;
+    case 2:
+        D_00162460.unk10EA = D_00162460.unk10F0;
+        D_00162460.unk118 = D_00162460.unk4176;
+        p = D_00162460.unk10F4;
+        func_000CE940(&D_00162460.unk21C, D_00162460.unk4138_arr);
+        break;
+    }
+    func_000CEA48(0x24, D_00162460.unk368 + D_00162460.unk10EA * 0x24, D_00162460.unk2FC + idx * 0x24);
+    func_000CEAC4(p, D_00162460.pad308 + idx * 0x24);
+    func_000DD040(D_00162460.unk2FC + idx * 0x24);
+    func_000DD1AC((Node_DD1AC *)(D_00162460.unk2FC + idx * 0x24));
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000DCD0C);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000DCE50);
 

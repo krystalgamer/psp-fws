@@ -803,7 +803,39 @@ extern "C" void func_000E8720(void) {
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E8720);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" u8 func_000CF418(u8);
+extern "C" s32 func_000ED0DC(u8);
+extern "C" s32 func_000CF154(s32, u8, u8);
+extern "C" s16 func_000E8754(u8 *src, s16 len, u16 *attr, u8 *dst) {
+    u8 *start = dst;
+    if (dst != 0) {
+        while (len-- > 0) {
+            if (attr != 0 && (*attr & 0x30) != 0) {
+                *dst++ = *src++;
+            } else if ((s8)D_00162460.unk1A7A < 0 && (func_000ED0DC(*src) & 0x21) != 0) {
+                if (len > 0 && (func_000ED0DC(src[1]) & 0x21) != 0 && func_000CF154(0, *src, src[1]) != 0) {
+                    func_000CF0BC(0, (s32)src, 2, (s32)dst);
+                    if (attr != 0) attr++;
+                    len--;
+                    src++;
+                } else {
+                    func_000CF0BC(0, (s32)src, 1, (s32)dst);
+                }
+                src++;
+                dst += 2;
+            } else {
+                *dst++ = func_000CF418(*src++);
+            }
+            if (attr != 0) attr++;
+        }
+    }
+    *dst = 0;
+    return dst - start;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E8754);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E88BC);
 
@@ -909,7 +941,38 @@ void func_000E9498(void) {
     D_00162460.unk190C = 0;
 }
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000E94B0(s16 a0, s16 a1) {
+    s16 outLen;
+    while (a0 < a1 && D_00162460.unk18F4 < 0x32) {
+        s16 c0 = 0;
+        s16 c1 = 0;
+        s16 start = a0;
+        while (a0 < a1) {
+            if ((D_00162460.unk3DBA[a0] & 0x80) != 0) {
+                if (c0 != 0) break;
+                c1++;
+            } else {
+                if (c1 != 0) break;
+                c0++;
+            }
+            a0++;
+        }
+        if (c0 != 0 || c1 != 0) {
+            s16 cnt = (c0 != 0) ? c0 : c1;
+            D_00162460.unk18C6 += cnt;
+            D_00162460.unk18F4++;
+            D_00162460.unk168D[D_00162460.unk18F4] = D_00162460.unk18C6;
+            D_00162460.unk16C0[D_00162460.unk18F4] = D_00162460.unk3DBA[start];
+            func_000CECF8(0, start, cnt, (s32)(D_00162460.unk1CFC + D_00162460.unk18C4), (s32)&outLen);
+            D_00162460.unk18C4 += outLen;
+            D_00162460.unk165A[D_00162460.unk18F4] = D_00162460.unk18C4;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E94B0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E961C);
 
@@ -2557,7 +2620,60 @@ extern "C" void func_000F1EA4(RingHdr_F05A0 *p) {
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F1EA4);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_000F1EC0(s32 a0, u8 *a1, s32 a2, u8 *a3, u8 *a4) {
+    s32 ret = a2;
+    if (a0 > 0) {
+        u8 c0 = 0;
+        u8 c1 = 0;
+        if (a2 > 0) {
+            c0 = a1[0];
+            if (a2 >= 2) {
+                c1 = a1[1];
+            }
+        }
+        if (c0 >= 0xCA && c0 <= 0xCE && c1 == 0xDE && a3[a0 - 1] == 0xB3) {
+            if (c0 == 0xCC) {
+                func_000F3084(a4, a1, a2);
+                a4[1] = c1;
+            } else {
+                s8 rep;
+                switch (c0) {
+                case 0xCA:
+                    rep = (s8)0xA7;
+                    break;
+                case 0xCB:
+                    rep = (s8)0xA8;
+                    break;
+                case 0xCD:
+                    rep = (s8)0xAA;
+                    break;
+                case 0xCE:
+                    rep = (s8)0xAB;
+                    break;
+                default:
+                    return -1;
+                }
+                a4[2] = rep;
+                func_000F3084(a4 + 3, a1 + 2, a2 - 2);
+                ret = a2 + 1;
+                a4[1] = c1;
+            }
+        } else {
+            func_000F3084(a4, a1, a2);
+        }
+        a4[0] = a3[a0 - 1];
+        a4[ret] = 0;
+        return ret;
+    } else {
+        func_000F3084(a4, a1, a2);
+        a4[a2] = 0;
+        return a2;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F1EC0);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F2020);
 

@@ -2149,6 +2149,85 @@ s32 AtokEvPump_100::Pump() {
     (*(void (**)(u8 *))(p + 0xD48))(p);
     return r;
 }
+#elif FW_VERSION < 200
+s32 AtokEvPump_100::Pump() {
+    s32 i, r;
+    X24658Ev raw, ev;
+    u8 *p = this->raw;
+    for (i = 0; i < 100; i++) {
+        r = this->queue.Pop((s32 *)&raw);
+        if (r != 0) break;
+        ev = raw;
+        switch (ev.type) {
+        case 0:
+            break;
+        case 1:
+            (*(void (**)(u8 *))(p + 0xD40))(p);
+            break;
+        case 2:
+            (*(void (**)(u8 *))(p + 0xD44))(p);
+            break;
+        case 3:
+            (*(void (**)(u8 *, u32))(p + 0xD4C))(p, ev.s);
+            break;
+        case 4:
+            (*(void (**)(u8 *, s32))(p + 0xD50))(p, ev.b);
+            (*(void (**)(u8 *, s32))(p + 0xD0))(0, ev.b);
+            ev.b = 0;
+            break;
+        case 5:
+            (*(void (**)(u8 *))(p + 0xD54))(p);
+            break;
+        case 6:
+            (*(void (**)(u8 *))(p + 0xD58))(p);
+            break;
+        case 7:
+            (*(void (**)(u8 *))(p + 0xD68))(p);
+            break;
+        case 8:
+            (*(void (**)(u8 *, u32))(p + 0xD8C))(p, (u16)ev.a);
+            break;
+        case 9:
+            (*(void (**)(u8 *))(p + 0xD64))(p);
+            break;
+        case 10:
+            (*(void (**)(u8 *))(p + 0xD6C))(p);
+            break;
+        case 11:
+            (*(void (**)(u8 *))(p + 0xD9C))(p);
+            break;
+        case 12:
+            (*(void (**)(u8 *))(p + 0xDA0))(p);
+            break;
+        case 13:
+            (*(void (**)(u8 *))(p + 0xD70))(p);
+            break;
+        case 14:
+            (*(void (**)(u8 *))(p + 0xD74))(p);
+            break;
+        case 15:
+            (*(void (**)(u8 *))(p + 0xD5C))(p);
+            break;
+        case 16:
+            (*(void (**)(u8 *))(p + 0xD60))(p);
+            break;
+        case 17:
+            (*(void (**)(u8 *))(p + 0xD80))(p);
+            break;
+        case 18:
+            (*(void (**)(u8 *))(p + 0xD84))(p);
+            break;
+        case 19:
+            (*(void (**)(u8 *))(p + 0xD78))(p);
+            break;
+        case 20:
+            (*(void (**)(u8 *))(p + 0xD7C))(p);
+            break;
+        }
+    }
+    (*(void (**)(u8 *))(p + 0xD48))(p);
+    return r;
+}
 #else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_00124658);
 #endif

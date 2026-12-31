@@ -1777,7 +1777,60 @@ void func_000D71E4(struct RingHdr_D58E0 *p) {
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D71E4);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_000D7200(s32 a0, u8 *a1, s32 a2, u8 *a3, u8 *a4) {
+    s32 ret = a2;
+    if (a0 > 0) {
+        u8 c0 = 0;
+        u8 c1 = 0;
+        if (a2 > 0) {
+            c0 = a1[0];
+            if (a2 >= 2) {
+                c1 = a1[1];
+            }
+        }
+        if (c0 >= 0xCA && c0 <= 0xCE && c1 == 0xDE && a3[a0 - 1] == 0xB3) {
+            if (c0 == 0xCC) {
+                func_000D83C4(a4, a1, a2);
+                a4[1] = c1;
+            } else {
+                s8 rep;
+                switch (c0) {
+                case 0xCA:
+                    rep = (s8)0xA7;
+                    break;
+                case 0xCB:
+                    rep = (s8)0xA8;
+                    break;
+                case 0xCD:
+                    rep = (s8)0xAA;
+                    break;
+                case 0xCE:
+                    rep = (s8)0xAB;
+                    break;
+                default:
+                    return -1;
+                }
+                a4[2] = rep;
+                func_000D83C4(a4 + 3, a1 + 2, a2 - 2);
+                ret = a2 + 1;
+                a4[1] = c1;
+            }
+        } else {
+            func_000D83C4(a4, a1, a2);
+        }
+        a4[0] = a3[a0 - 1];
+        a4[ret] = 0;
+        return ret;
+    } else {
+        func_000D83C4(a4, a1, a2);
+        a4[a2] = 0;
+        return a2;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D7200);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D7360);
 

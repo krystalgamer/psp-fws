@@ -6158,9 +6158,16 @@ struct PafImeEngine {
     volatile s16 unk100;
     u8 unk102[0x0A];
     s32 unk10C;
-    u8 pad110[0x18];
+    s16 unk110;
+    s16 unk112;
+    s16 unk114;
+    s16 unk116;
+    s16 unk118;
+    s16 unk11A;
+    u8 unk11C[0x0C];
     u8 unk128;
-    u8 pad129[0x79];
+    u8 pad129[0x3C];
+    u8 unk165[0x3D];
     u8 unk1A2;
     u8 pad1A3[0x79];
     u8 unk21C;
@@ -6267,10 +6274,20 @@ struct PafImeEngine {
     volatile s8 unk15F3;
     u8 pad15F4[0x07];
     u8 unk15FB[0x33];
-    u8 unk162E[0x2D];
-    u8 unk165B[0x33];
-    u8 unk168E[0x34];
-    u8 unk16C2[0x190];
+    union {
+        struct {
+            u8 unk162E[0x2D];
+            u8 unk165B[0x33];
+            u8 unk168E[0x34];
+            u8 unk16C2[0x190];
+        };
+        struct {
+            u8 pad162E_u[0x2C];
+            u8 unk165A[0x33];
+            u8 unk168D[0x33];
+            u16 unk16C0[0xC9];
+        };
+    };
     u8 unk1852[0x68];
     s16 unk18BA;
     s16 unk18BC;
@@ -11111,7 +11128,7 @@ s32 func_000CEA28(s32, s32);
 #endif
 #endif
 s32 func_000CECE4(s32, ...);
-s32 func_000CECF8(s32, s32, s32, s32, s32);
+void func_000CECF8(s32, s32, s32, s32, s32);
 #if FW_VERSION >= 150 && FW_VERSION < 200
 s32 func_000CED9C(u8 *a0, void *out, u32 pos, u32 len);
 #else
@@ -11652,7 +11669,13 @@ void func_000E7FD0(void);
 void func_000E80F8(void);
 void func_000E81E0(void);
 void func_000E8254(void);
+#if FW_VERSION == 100
 void func_000E8754(u16 arg0);
+#elif FW_VERSION < 200
+s16 func_000E8754(u8 *src, s16 len, u16 *attr, u8 *dst);
+#else
+void func_000E8754(u16 arg0);
+#endif
 void func_000E8784(u16 arg0);
 s32 func_000E88BC(s32);
 void func_000E8C68(struct Unk_func_000E8C68_0 *arg0);
