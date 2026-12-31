@@ -47,9 +47,18 @@ extern "C" char D_0005B8AC[];
 extern "C" const char D_00002048[];
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_00060030_v150);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_000029B8(s32);
+extern "C" void func_0000212C() {
+    D_00061DFC->PageOpen("music_page_background", 0, 0);
+    D_00061DFC->PageOpen(D_0005B8AC, 0, 0);
+    paf::View::Argument arg = D_00061DFC->GetArg(D_00002048);
+    func_000029B8((int)arg);
+    ((MuBuf_00001290 *)arg.str)->~MuBuf_00001290();
+}
+#endif
 
+#if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B8AC);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_00002048);
@@ -373,10 +382,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C9EC);
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005CA08);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000212C);
-#endif
-
 #if FW_VERSION == 103
 extern "C" s32 func_00002900(s32);
 extern "C" void func_000020A0() {
@@ -594,8 +599,6 @@ extern "C" void func_000020C4(void) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005F9C8);
-
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B8AC);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_00002048);
@@ -5734,7 +5737,28 @@ extern "C" void func_0000BC90(void *arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000BC90);
+extern u8 D_00064B1E;
+extern "C" void func_0000BC90(void *arg0) {
+    if (func_00015BAC(D_00061E34, (s32) arg0, 1) == 0) {
+        JobArgBC90 *j = new JobArgBC90(arg0);
+        if (D_00061DE8 != 0) {
+            Job_Cancel2(0, D_00061DE8);
+        }
+        func_00017BC4(D_00061E34, (s32) j->a0, 0x80);
+        D_00061DE8 = Job_Start(0, (void *) func_00004478, j, 0xFFFD8A96, -1, (void *) func_000044DC);
+    } else {
+        paf::SurfaceRCPtr<paf::Surface> tex = func_00016310(D_00061E34, arg0, 1, 0);
+        if (tex.ptr != 0) {
+            paf::PhWidget *w = D_00061E40;
+            ((void (*)(paf::PhWidget *, const paf::SurfaceRCPtr<paf::Surface> *, s32))((MusicPluginVt *)(*(void **) w))->fnA8)(w, &tex, 0);
+            if (D_00064B1E == 0) {
+                func_0000BB6C();
+            }
+        } else {
+            func_0000BBE4();
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000D180);
 #endif
