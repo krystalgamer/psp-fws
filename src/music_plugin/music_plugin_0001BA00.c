@@ -109,6 +109,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001BB90);
 
 #if FW_VERSION == 150
 extern s32 D_000618B0;
+
 void func_0001BC1C(s32 **arg0) {
     *arg0 = &D_000618B0;
     func_0001BCE8();
@@ -132,24 +133,29 @@ void func_0001BC54(s32 **arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 #if FW_VERSION == 150
 extern "C" void func_0001BC8C(s32 **arg0) {
     *arg0 = &D_000618B0;
     func_0001BCE8();
     operator delete((void *) ((s32) arg0));
 }
-#else
+#endif
+
+#if FW_VERSION == 152
 extern "C" void func_0001BC8C(s32 **arg0) {
     *arg0 = &D_00061248;
     func_0001BCE8();
     operator delete((void *) ((s32) arg0));
 }
 #endif
-#endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001D3A8);
+extern s32 D_0005D078;
+
+void func_0001D3A8(s32 **arg0) {
+    *arg0 = &D_0005D078;
+    func_0001BCE8();
+}
 
 void func_0001D3D0(s32 **arg0) {
     *arg0 = &D_0005D078;
@@ -677,6 +683,7 @@ struct Obj_1C7C4 {
 };
 extern "C" s32 func_0001C8B8(MusicPlayerObj *, s32);
 extern "C" s32 func_0001D510(void *, s32);
+
 extern "C" s32 func_0001C7C4(struct Obj_1C7C4 *obj, s32 mode_i) {
     u32 mode = (u32)mode_i;
     func_0001C8B8((MusicPlayerObj *)obj, (mode >> 1) & 1);
@@ -849,6 +856,7 @@ struct Obj_1C7C4 {
 };
 extern "C" s32 func_0001C8B8(MusicPlayerObj *, s32);
 extern "C" s32 func_0001CBE0(void *, s32);
+
 extern "C" s32 func_0001C7C4(struct Obj_1C7C4 *obj, s32 mode_i) {
     u32 mode = (u32)mode_i;
     func_0001C8B8((MusicPlayerObj *)obj, (mode >> 1) & 1);
@@ -1021,6 +1029,7 @@ struct Obj_1C7C4 {
 };
 extern "C" s32 func_0001C8B8(MusicPlayerObj *, s32);
 extern "C" s32 func_0001CBE0(void *, s32);
+
 extern "C" s32 func_0001C7C4(struct Obj_1C7C4 *obj, s32 mode_i) {
     u32 mode = (u32)mode_i;
     func_0001C8B8((MusicPlayerObj *)obj, (mode >> 1) & 1);

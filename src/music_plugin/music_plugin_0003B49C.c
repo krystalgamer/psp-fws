@@ -417,11 +417,11 @@ extern "C" void *func_0003BC8C(u8 *a0, s32 a1, s32 mode) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 #if FW_VERSION == 150
 extern "C" void *func_0003F3E4_v150(u8 *, s32);
 extern "C" void *func_0003C194(u8 *, s32);
 extern "C" void *func_0003C200(u8 *, s32);
+
 extern "C" void *func_0003BC8C(u8 *a0, s32 a1, s32 mode) {
     switch (mode) {
         case 1: return func_0003BDF4((Node3B588 *)a0, a1);
@@ -438,11 +438,14 @@ extern "C" void *func_0003BC8C(u8 *a0, s32 a1, s32 mode) {
         default: return 0;
     }
 }
-#else
+#endif
+
+#if FW_VERSION == 152
 extern "C" void *func_0003F050(u8 *, s32);
 extern "C" void *func_0003C194(u8 *, s32);
 extern "C" Class_0005F638 *func_0003F0E4(s32, s32);
 extern "C" void *func_0003C200(u8 *, s32);
+
 extern "C" void *func_0003BC8C(u8 *a0, s32 a1, s32 mode) {
     switch (mode) {
         case 1: return func_0003BDF4((Node3B588 *)a0, a1);
@@ -459,10 +462,7 @@ extern "C" void *func_0003BC8C(u8 *a0, s32 a1, s32 mode) {
         default: return 0;
     }
 }
-#endif
-#endif
 
-#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003EA5C);
 #endif
 
@@ -543,7 +543,7 @@ extern "C" void *func_0003BFA4(Node3B588 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003C010);
 #endif
 
@@ -567,7 +567,7 @@ struct Obj_3C010 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void *Obj_3C010::Method_3C010(s32 mode) {
     if (this->sec < 0) return 0;
     void *r;
@@ -592,6 +592,10 @@ void *Obj_3C010::Method_3C010(s32 mode) {
     }
     return r;
 }
+#endif
+
+#if FW_VERSION == 103
+extern "C" const u32 D_000622C8_pad[2] = { 0, 0 };
 #endif
 
 #if FW_VERSION < 150
@@ -652,7 +656,7 @@ struct S3C26C {
 };
 #endif
 
-#if FW_VERSION <= 150
+#if FW_VERSION < 152
 void *S3C26C::Method_3C26C(s32 arg1) {
     if (this->fB8 < 0) {
         return 0;
@@ -687,7 +691,8 @@ extern "C" Class_0005F638 *func_0003C314(s32 arg0, s32 arg1) {
 #endif
     return r;
 }
-#else
+#endif
+
 #if FW_VERSION == 152
 void *func_0003C314(u8 *arg0, s32 arg1) {
     void *r = 0;
@@ -697,9 +702,10 @@ void *func_0003C314(u8 *arg0, s32 arg1) {
     func_00031E7C(r, (s64)*(s32 *)(arg0 + 0xA8));
     return r;
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003C314);
 #endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003C314);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -996,6 +1002,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0004062C);
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00040A20);
 
 extern "C" void func_000322B4(void *, s32);
+
 extern "C" void *func_00040A90(u8 *arg0, s32 arg1) {
     void *r = 0;
     if (arg1 != 2) return r;
@@ -1011,7 +1018,119 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00040C08);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00040D04);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00040DEC);
+extern "C" void func_00033734(void *, void *, const void *, const void *);
+
+struct Item3D2C8 {
+    virtual void v0();
+    virtual void release();
+    virtual void v2();
+    virtual void v3();
+    virtual s32 close();
+};
+
+struct Iter3D2C8 {
+    Item3D2C8 **p;
+    Iter3D2C8(Item3D2C8 **q) : p(q) {}
+    ~Iter3D2C8() {}
+    Iter3D2C8 operator++(int) { Iter3D2C8 t = *this; p++; return t; }
+    Iter3D2C8 &operator+=(s32 n) { p += n; return *this; }
+    Iter3D2C8 operator+(s32 n) const { Iter3D2C8 t = *this; return t += n; }
+    bool operator!=(const Iter3D2C8 &o) const { return p != o.p; }
+    Item3D2C8 *&operator*() const { return *p; }
+};
+
+typedef Iter3D2C8 (*Erase3D2C8Fn)(void *, Iter3D2C8, Iter3D2C8);
+
+struct Vec3D2C8 {
+    Item3D2C8 **data;
+    s32 count;
+    Iter3D2C8 begin() { return Iter3D2C8(data); }
+    Iter3D2C8 end() { return Iter3D2C8(data + count); }
+    Iter3D2C8 erase(Iter3D2C8 pos) {
+        return ((Erase3D2C8Fn)func_00033734)(this, pos, pos + 1);
+    }
+};
+
+struct Obj3D2C8 {
+    u8 pad[0x6C];
+    Vec3D2C8 vec;
+    u8 pad74[0x10];
+    const char *path84;
+    void *Method_3D094(s32 mode);
+    s32 Method_3D2C8(Item3D2C8 *target);
+};
+
+struct Obj3DA10;
+
+struct Stat3DA10 {
+    u8 pad0[8];
+    u64 st_size;
+    u8 pad10[0x50];
+};
+
+struct Item3DA10 {
+    u8 pad0[0x10];
+    const char *path10;
+    char path14[1];
+};
+
+struct Iter3DA10 {
+    Item3DA10 **p;
+    s32 pad[2];
+    Iter3DA10(Item3DA10 **q) : p(q) {}
+    Iter3DA10(const Iter3DA10 &o) : p(o.p) {}
+    bool operator!=(const Iter3DA10 &o) const { return p != o.p; }
+    Iter3DA10 operator++(int) { Iter3DA10 t(*this); p++; return t; }
+    Item3DA10 *operator*() const { return *p; }
+};
+
+struct Vec3DA10 {
+    Item3DA10 **data;
+    s32 count;
+    Iter3DA10 begin() { return Iter3DA10(data); }
+    Iter3DA10 end() { return Iter3DA10(data + count); }
+};
+
+struct Obj3DA10 {
+    u8 pad0[0x6C];
+    Vec3DA10 vec;
+};
+
+/* a list item that owns either a path pointer or a short path stored in place */
+struct PathItem_3DB2C {
+    u8 pad0[0x10];
+    char *longPath;  /* 0x10 */
+    char path[1];    /* 0x14 */
+    inline char *GetPath() {
+        return longPath != 0 ? longPath : path;
+    }
+};
+
+extern "C" {
+s32 func_0003E870(const char *);
+s32 func_00033D30(const char *);
+}
+
+extern "C" s32 func_00040DEC(PathItem_3DB2C *item) {
+    char *path = item->GetPath();
+    s32 ret;
+
+    if (path == 0) {
+        return 0x8000FFFF;
+    }
+    ret = func_0003E870(path);
+    if (ret == 0) {
+        return 0;
+    }
+    if (func_00033D30(path) < 0) {
+        return 0x80070005;
+    }
+    ret = sceIoRemove(path);
+    if (ret < 0) {
+        return 0x80004005;
+    }
+    return 0;
+}
 
 extern "C" s32 func_00040E78(struct Obj3DBC0_150 *obj, struct Item3DBC0_150 *target) {
     s32 ret;
@@ -1128,6 +1247,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_000413CC);
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041784);
 
 extern "C" void func_000322B4(void *, s32);
+
 extern "C" void *func_000417D0(u8 *arg0, s32 arg1) {
     void *r = 0;
     if (arg1 != 2) return r;
@@ -1246,6 +1366,7 @@ struct MuDirEnt {
     u32 pad;
 };
 extern const char *D_00065FE4[2];
+
 extern "C" s32 func_00041BA4(const char *path) {
     s32 empty = 1;
     s32 dfd = sceIoDopen(path);
@@ -1316,6 +1437,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041D94);
 
 extern "C" u16 *func_000420D8(u16 *, s32);
 u16 *func_00041E78(void);
+
 extern "C" s32 func_00041E28(void) {
     u16 *s = func_00041E78();
     u16 *p;
@@ -1340,6 +1462,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041ED4);
 
 u16 *func_00041E78(void);
 extern "C" u16 *func_000420D8(u16 *, s32);
+
 extern "C" u16 *func_00041F54(void) {
     u16 *s = func_00041E78();
     u16 *r = 0;
@@ -1447,6 +1570,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00040A80);
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00040E78);
 
 extern "C" void func_000322B4(void *, s32);
+
 extern "C" void *func_00040EE8(u8 *arg0, s32 arg1) {
     void *r = 0;
     if (arg1 != 2) return r;
@@ -1462,7 +1586,119 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041068);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041164);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0004125C);
+extern "C" void func_00033734(void *, void *, const void *, const void *);
+
+struct Item3D2C8 {
+    virtual void v0();
+    virtual void release();
+    virtual void v2();
+    virtual void v3();
+    virtual s32 close();
+};
+
+struct Iter3D2C8 {
+    Item3D2C8 **p;
+    Iter3D2C8(Item3D2C8 **q) : p(q) {}
+    ~Iter3D2C8() {}
+    Iter3D2C8 operator++(int) { Iter3D2C8 t = *this; p++; return t; }
+    Iter3D2C8 &operator+=(s32 n) { p += n; return *this; }
+    Iter3D2C8 operator+(s32 n) const { Iter3D2C8 t = *this; return t += n; }
+    bool operator!=(const Iter3D2C8 &o) const { return p != o.p; }
+    Item3D2C8 *&operator*() const { return *p; }
+};
+
+typedef Iter3D2C8 (*Erase3D2C8Fn)(void *, Iter3D2C8, Iter3D2C8);
+
+struct Vec3D2C8 {
+    Item3D2C8 **data;
+    s32 count;
+    Iter3D2C8 begin() { return Iter3D2C8(data); }
+    Iter3D2C8 end() { return Iter3D2C8(data + count); }
+    Iter3D2C8 erase(Iter3D2C8 pos) {
+        return ((Erase3D2C8Fn)func_00033734)(this, pos, pos + 1);
+    }
+};
+
+struct Obj3D2C8 {
+    u8 pad[0x6C];
+    Vec3D2C8 vec;
+    u8 pad74[0x10];
+    const char *path84;
+    void *Method_3D094(s32 mode);
+    s32 Method_3D2C8(Item3D2C8 *target);
+};
+
+struct Obj3DA10;
+
+struct Stat3DA10 {
+    u8 pad0[8];
+    u64 st_size;
+    u8 pad10[0x50];
+};
+
+struct Item3DA10 {
+    u8 pad0[0x10];
+    const char *path10;
+    char path14[1];
+};
+
+struct Iter3DA10 {
+    Item3DA10 **p;
+    s32 pad[2];
+    Iter3DA10(Item3DA10 **q) : p(q) {}
+    Iter3DA10(const Iter3DA10 &o) : p(o.p) {}
+    bool operator!=(const Iter3DA10 &o) const { return p != o.p; }
+    Iter3DA10 operator++(int) { Iter3DA10 t(*this); p++; return t; }
+    Item3DA10 *operator*() const { return *p; }
+};
+
+struct Vec3DA10 {
+    Item3DA10 **data;
+    s32 count;
+    Iter3DA10 begin() { return Iter3DA10(data); }
+    Iter3DA10 end() { return Iter3DA10(data + count); }
+};
+
+struct Obj3DA10 {
+    u8 pad0[0x6C];
+    Vec3DA10 vec;
+};
+
+/* a list item that owns either a path pointer or a short path stored in place */
+struct PathItem_3DB2C {
+    u8 pad0[0x10];
+    char *longPath;  /* 0x10 */
+    char path[1];    /* 0x14 */
+    inline char *GetPath() {
+        return longPath != 0 ? longPath : path;
+    }
+};
+
+extern "C" {
+s32 func_0003E870(const char *);
+s32 func_00033D30(const char *);
+}
+
+extern "C" s32 func_0004125C(PathItem_3DB2C *item) {
+    char *path = item->GetPath();
+    s32 ret;
+
+    if (path == 0) {
+        return 0x8000FFFF;
+    }
+    ret = func_0003E870(path);
+    if (ret == 0) {
+        return 0;
+    }
+    if (func_00033D30(path) < 0) {
+        return 0x80070005;
+    }
+    ret = sceIoRemove(path);
+    if (ret < 0) {
+        return 0x80004005;
+    }
+    return 0;
+}
 
 extern "C" s32 func_000412F0(struct Obj3DBC0_150 *obj, struct Item3DBC0_150 *target) {
     s32 ret;
@@ -1582,6 +1818,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041860);
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041C1C);
 
 extern "C" void func_000322B4(void *, s32);
+
 extern "C" void *func_00041C68(u8 *arg0, s32 arg1) {
     void *r = 0;
     if (arg1 != 2) return r;
@@ -1703,6 +1940,7 @@ struct MuDirEnt {
     u32 pad;
 };
 extern const char *D_00066654[2];
+
 extern "C" s32 func_0004205C(const char *path) {
     s32 empty = 1;
     s32 dfd = sceIoDopen(path);
@@ -1773,6 +2011,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0004224C);
 
 extern "C" u16 *func_00042590(u16 *, s32);
 u16 *func_00042330(void);
+
 extern "C" s32 func_000422E0(void) {
     u16 *s = func_00042330();
     u16 *p;
@@ -1797,6 +2036,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0004238C);
 
 u16 *func_00042330(void);
 extern "C" u16 *func_00042590(u16 *, s32);
+
 extern "C" u16 *func_0004240C(void) {
     u16 *s = func_00042330();
     u16 *r = 0;
@@ -2014,15 +2254,27 @@ Class_0005F848::Class_0005F848() : unk4(0xFF) {
 Class_0005F848::~Class_0005F848() {
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F1E8);
+Class_0005F838::Class_0005F838() {
+    s32 unused[2]; /* dead local: the original ctor has an empty 16-byte frame */
+    unused[0] = 0;
+    unused[1] = 0;
+    unk4 = 0;
+    unk8 = 0xFF;
+    unkC.buf = (char *)&PRX_ZERO;
+    unk10 = 0;
+    unk18 = 0xFF;
+    unk1C.buf = (char *)&PRX_ZERO;
+    unk20 = 0;
+    unk28 = 0;
+    unk2C = 0;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F230);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F278);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F2D0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F328);
+Class_0005F838::~Class_0005F838() {
+    if (unk28) {
+        delete unk28;
+        unk28 = 0;
+    }
+}
 
 Class_0005F860::Class_0005F860(s32 arg1) {
     s32 temp_v0;
@@ -2097,19 +2349,7 @@ Class_0005F628::Class_0005F628() {
 
 Class_0005F628::~Class_0005F628() {
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003C404);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003C49C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003C534);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003C5A8);
-#endif
-
-#if FW_VERSION == 100
 Class_0005F638::Class_0005F638(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
     unk4 = 4;
     unkC = a;
@@ -2129,9 +2369,7 @@ Class_0005F638::Class_0005F638(Class_0005F638 &o) {
     unk1C = o.unk1C;
     unk20 = o.unk20;
 }
-#endif
 
-#if FW_VERSION < 150
 Class_0005F638::~Class_0005F638() {
 }
 #endif
@@ -2208,15 +2446,160 @@ extern "C" const char *func_0003D164(const char *path) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003D234);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003D2C8);
+extern "C" void func_00033734(void *, void *, const void *, const void *);
+
+struct Item3D2C8 {
+    virtual void v0();
+    virtual void release();
+    virtual void v2();
+    virtual void v3();
+    virtual s32 close();
+};
+
+struct Iter3D2C8 {
+    Item3D2C8 **p;
+    Iter3D2C8(Item3D2C8 **q) : p(q) {}
+    ~Iter3D2C8() {}
+    Iter3D2C8 operator++(int) { Iter3D2C8 t = *this; p++; return t; }
+    Iter3D2C8 &operator+=(s32 n) { p += n; return *this; }
+    Iter3D2C8 operator+(s32 n) const { Iter3D2C8 t = *this; return t += n; }
+    bool operator!=(const Iter3D2C8 &o) const { return p != o.p; }
+    Item3D2C8 *&operator*() const { return *p; }
+};
+
+typedef Iter3D2C8 (*Erase3D2C8Fn)(void *, Iter3D2C8, Iter3D2C8);
+
+struct Vec3D2C8 {
+    Item3D2C8 **data;
+    s32 count;
+    Iter3D2C8 begin() { return Iter3D2C8(data); }
+    Iter3D2C8 end() { return Iter3D2C8(data + count); }
+    Iter3D2C8 erase(Iter3D2C8 pos) {
+        return ((Erase3D2C8Fn)func_00033734)(this, pos, pos + 1);
+    }
+};
+
+struct Obj3D2C8 {
+    u8 pad[0x6C];
+    Vec3D2C8 vec;
+    u8 pad74[0x10];
+    const char *path84;
+    void *Method_3D094(s32 mode);
+    s32 Method_3D2C8(Item3D2C8 *target);
+};
+
+s32 Obj3D2C8::Method_3D2C8(Item3D2C8 *target) {
+    if (target == 0) return (s32)0x80070057;
+    for (Iter3D2C8 it = this->vec.begin(); it != this->vec.end(); it++) {
+        Item3D2C8 *cur = *it;
+        if (cur == target) {
+            s32 r = cur->close();
+            if (r >= 0) {
+                this->vec.erase(it);
+                cur->release();
+            }
+            return r;
+        }
+    }
+    return (s32)0x80004005;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F5FC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F680);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F75C);
+extern "C" {
+    void func_00033734(void *, void *, const void *, const void *);
+    void *func_00013858(void *);
+    s32 func_000347F0(const char *);
+    s32 func_0002185C(void *);
+    s32 func_00034608(const char *);
+    s32 func_000348C8(const char *);
+#if FW_VERSION == 150
+    s32 func_0003B014(void *);
+    void func_0003DD94(MusicMainObj *, s32, s32);
+    s32 func_0003DDC0(void *, s32, s32);
+    void func_0001AFE4(void *, void *);
+    void func_0003E844(MusicMainObj *, s32, s32);
+#elif FW_VERSION == 152
+    s32 func_0003DC28(void *);
+    void func_00041044(MusicMainObj *, s32, s32);
+    s32 func_0004106C(void *, s32, s32);
+    void func_000411B4(void *, void *);
+    void func_00041B5C(MusicMainObj *, s32, s32);
+#endif
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003D45C);
+
+struct Item3D2C8_150 {
+    virtual void v0();
+    virtual void release();
+    virtual void v2();
+    virtual void v3();
+    virtual s32 close();
+};
+
+struct Iter3D2C8_150 {
+    Item3D2C8_150 **p;
+    Iter3D2C8_150(Item3D2C8_150 **q) : p(q) {}
+    ~Iter3D2C8_150() {}
+    Iter3D2C8_150 operator++(int) { Iter3D2C8_150 t = *this; p++; return t; }
+    Iter3D2C8_150 &operator+=(s32 n) { p += n; return *this; }
+    Iter3D2C8_150 operator+(s32 n) const { Iter3D2C8_150 t = *this; return t += n; }
+    bool operator!=(const Iter3D2C8_150 &o) const { return p != o.p; }
+    Item3D2C8_150 *&operator*() const { return *p; }
+};
+
+typedef Iter3D2C8_150 (*Erase3D2C8Fn_150)(void *, Iter3D2C8_150, Iter3D2C8_150);
+
+struct Vec3D2C8_150 {
+    Item3D2C8_150 **data;
+    s32 count;
+    Iter3D2C8_150 begin() { return Iter3D2C8_150(data); }
+    Iter3D2C8_150 end() { return Iter3D2C8_150(data + count); }
+    Iter3D2C8_150 erase(Iter3D2C8_150 pos) {
+        return ((Erase3D2C8Fn_150)func_00033734)(this, pos, pos + 1);
+    }
+};
+
+struct Obj3D2C8_150 {
+    u8 pad[0x70];
+    Vec3D2C8_150 vec;
+    s32 Method_3D2C8(Item3D2C8_150 *target);
+};
+
+
+struct Item3DBC0_150 {
+    void **vt;
+    s32 type4;
+    s32 f8;
+    void *fC;
+    const char *path10;
+    char path14[1];
+    const char *GetPath() const { return path10 != 0 ? path10 : path14; }
+    void Release() { ((void (*)(Item3DBC0_150 *)) vt[1])(this); }
+    s32 V10() { return ((s32 (*)(Item3DBC0_150 *)) vt[4])(this); }
+};
+
+struct Iter3DBC0_150 {
+    Item3DBC0_150 **p;
+    s32 pad[3];
+    Iter3DBC0_150() {}
+    Iter3DBC0_150(Item3DBC0_150 **q) : p(q) {}
+    Iter3DBC0_150(const Iter3DBC0_150 &o) : p(o.p) {}
+    bool operator!=(const Iter3DBC0_150 &o) const { return p != o.p; }
+    Iter3DBC0_150 &operator+=(s32 n) { p += n; return *this; }
+    Iter3DBC0_150 operator+(s32 n) const { Iter3DBC0_150 t(*this); return t += n; }
+    Iter3DBC0_150 operator++(int) { Iter3DBC0_150 t(*this); p++; return t; }
+    Item3DBC0_150 *operator*() const { return *p; }
+};
+
+Class_0005F6E8_2::Class_0005F6E8_2() {
+    this->unk80 = 0;
+    this->unk84 = 0;
+    this->unk88 = 0;
+    this->unk58 = 2;
+}
 
 Class_0005F6E8_2::~Class_0005F6E8_2() {
     if (unk80) {
@@ -2234,6 +2617,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003D5A8);
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003FD4C);
 
 extern "C" void func_000322B4(void *, s32);
+
 extern "C" void *func_0003D9AC(u8 *arg0, s32 arg1) {
     void *r = 0;
     if (arg1 != 2) return r;

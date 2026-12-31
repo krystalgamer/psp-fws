@@ -426,9 +426,11 @@ extern "C" s32 func_00017768(s32, s32, s32);
 INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_00015C1C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_00016088);
+#endif
 
 #if FW_VERSION == 150
 extern "C" s32 func_000162DC(s32, s32, s32);
+
 extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
     if (func_000162DC(arg1, arg2, arg3) == 0) {
         V16_15C1C obj = func_00015C1C(arg1, arg2, arg3, 0, arg4);
@@ -443,8 +445,11 @@ extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) 
     func_00012F80(arg0, src);
     return arg0;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
 extern "C" s32 func_000161EC(s32, s32, s32);
+
 extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
     if (func_000161EC(arg1, arg2, arg3) == 0) {
         V16_15C1C obj = func_00015C1C(arg1, arg2, arg3, 0, arg4);
@@ -461,6 +466,7 @@ extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) 
 }
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_000163DC(s32 arg0, MusicMainObj *arg1) {
     s32 t = arg1->unk0C;
     if (t != 0) {
@@ -519,7 +525,11 @@ extern "C" s32 func_000164F0(s32 arg0, Node34 *x) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 152
+extern "C" s32 func_000163DC(s32 arg0, MusicMainObj *arg1);
+#endif
+
+#if FW_VERSION < 201
 s32 func_00016580(s32 arg0, s32 *arg1) {
     s32 n, i;
     s32 *p;
@@ -536,13 +546,7 @@ s32 func_00016580(s32 arg0, s32 *arg1) {
     }
     return n;
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_00016C50);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 func_000165FC(s32 *arg0) {
     s32 *r = ((s32 *(*)(s32 *))func_00016418)(arg0);
     s32 res = 0;

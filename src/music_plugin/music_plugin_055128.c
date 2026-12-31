@@ -133,7 +133,15 @@ INCLUDE_RODATA("nonmatchings/music_plugin_055128", D_00060EF0);
 
 #if FW_VERSION == 100
 extern const char D_00060F80[0x38] = "T_MagicGateA   \0T_SDMI         \0T_SDMI_PD      ";
+#endif
 
+#if FW_VERSION == 103
+extern const char D_00060F80[0x38];
+
+INCLUDE_RODATA("nonmatchings/music_plugin_055128", D_00060F80);
+#endif
+
+#if FW_VERSION < 150
 extern "C" s32 func_000553B4(s32 arg0, s32 arg1) {
     s32 i;
     for (i = 0; i < 3; i++) {
@@ -143,8 +151,18 @@ extern "C" s32 func_000553B4(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_055128", func_000553B4);
+#if FW_VERSION == 150
+extern const char D_00065980[0x38];
+
+INCLUDE_RODATA("nonmatchings/music_plugin_055128", D_00065980);
+
+extern "C" s32 func_000553B4(s32 arg0, s32 arg1) {
+    s32 i;
+    for (i = 0; i < 3; i++) {
+        if (sce_paf_private_memcmp(arg1, (s32)D_00065980 + i * 16, 15) == 0) return 1;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -160,7 +178,17 @@ INCLUDE_RODATA("nonmatchings/music_plugin_055128", D_00063DD0);
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_055128", func_0005526C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_055128", func_000553B4);
+extern const char D_00065318[0x38];
+
+INCLUDE_RODATA("nonmatchings/music_plugin_055128", D_00065318);
+
+extern "C" s32 func_000553B4(s32 arg0, s32 arg1) {
+    s32 i;
+    for (i = 0; i < 3; i++) {
+        if (sce_paf_private_memcmp(arg1, (s32)D_00065318 + i * 16, 15) == 0) return 1;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -299,7 +327,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00059EF4);
 #endif
 
 #if FW_VERSION == 152
-
 INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00059898);
 #endif
 
