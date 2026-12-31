@@ -409,6 +409,7 @@ struct Iface0310 {
     u8 pad[0x2C];
     void (*fn2C)(s32);
 };
+
 void func_00000310(void) {
     Iface0310 *temp_v0;
 
@@ -473,6 +474,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00000374);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 D_0001D97C;
 extern "C" s32 D_0001D980;
+
 extern "C" void func_00000458(s32 arg0, s32 arg1) {
     D_0001D97C = arg0;
     D_0001D980 = arg1;
@@ -482,6 +484,7 @@ extern "C" void func_00000458(s32 arg0, s32 arg1) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 D_0002090C;
 extern "C" s32 D_00020910;
+
 extern "C" void func_00000458(s32 arg0, s32 arg1) {
     D_0002090C = arg0;
     D_00020910 = arg1;
@@ -519,17 +522,6 @@ extern "C" void func_00000464(void) {
         }
     } else {
         D_0003032C.PushBack(VCallback(func_00000464));
-    }
-}
-
-void func_00000550(void) {
-    if (D_0001A810 != 0) {
-        VmIface1A810 *iface = (VmIface1A810 *) D_0001A810->GetInterface(1);
-        if (iface != 0) {
-            iface->unk34(1, 0.0f);
-        }
-    } else {
-        D_0003033C.PushBack(VCallback(func_00000550));
     }
 }
 #endif
@@ -596,8 +588,23 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_00019A3C);
 INCLUDE_RODATA("nonmatchings/vshmain", D_00019A48);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_000004C4);
+#endif
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00000554);
+#if FW_VERSION < 150
+void func_00000550(void) {
+    if (D_0001A810 != 0) {
+        VmIface1A810 *iface = (VmIface1A810 *) D_0001A810->GetInterface(1);
+        if (iface != 0) {
+#if FW_VERSION >= 102
+            iface->unk2C(1, 100.0f);
+#else
+            iface->unk34(1, 0.0f);
+#endif
+        }
+    } else {
+        D_0003033C.PushBack(VCallback(func_00000550));
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -653,7 +660,20 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_0001C7A8);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00000494);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00000524);
+extern "C" void func_00000524(void) {
+    if (D_0001A810 != 0) {
+        VmIface1A810 *iface = (VmIface1A810 *) D_0001A810->GetInterface(1);
+        if (iface != 0) {
+#if FW_VERSION >= 102
+            iface->unk2C(1, 100.0f);
+#else
+            iface->unk34(1, 0.0f);
+#endif
+        }
+    } else {
+        D_0003033C.PushBack(VCallback(func_00000524));
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1881,8 +1901,28 @@ void func_000009C4(void) {
 }
 
 INCLUDE_ASM("nonmatchings/vshmain", func_000009CC);
+#endif
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00000B38);
+#if FW_VERSION == 103
+extern "C" void func_00000B88(void);
+extern "C" extern s32 D_0001D938;
+extern "C" extern s32 D_0001D930;
+#endif
+
+#if FW_VERSION == 102
+extern "C" void func_00000B88(void);
+extern "C" extern s32 D_0001D938;
+extern "C" extern s32 D_0001D930;
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" void func_00000B38(s32 arg0) {
+    D_0001D930 = arg0;
+    func_000005BC(&D_0003033C);
+    if (D_0001D938 == 1) {
+        func_00000B88();
+    }
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00000B88);
 
@@ -1893,8 +1933,26 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00000D7C);
 INCLUDE_ASM("nonmatchings/vshmain", func_00000DFC);
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00000FBC);
+#endif
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0000117C);
+#if FW_VERSION == 103
+extern "C" s32 func_000011B8(void);
+#endif
+
+#if FW_VERSION == 102
+extern "C" s32 func_000011B8(void);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" void func_0000117C(paf::View *arg0) {
+    VshMainVt *temp_v0;
+
+    temp_v0 = (VshMainVt *)(((void *) arg0->paf::View::GetInterface(1)));
+    if (temp_v0 != NULL) {
+        temp_v0->fn04((M2C_UNK *)&func_0000328C);
+    }
+    func_000011B8();
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_000011B8);
 
@@ -1931,6 +1989,7 @@ extern s32 D_00020918;
 extern s32 D_000208FC;
 void func_00000590(void *);
 }
+
 extern "C" void func_000009CC(void) {
     D_00020918 |= 0x200;
     func_00000590(&D_000208FC);
@@ -2026,12 +2085,15 @@ void func_000014E0(paf::View *view) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00001458(void);
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0000328C(void);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 extern "C" void func_000014E0(paf::View *v) {
     void *iface = v->GetInterface(1);
     if (iface != 0) {
@@ -2156,12 +2218,22 @@ void func_0000328C(void) {
         func_00000C64();
     }
 }
-#else
+#endif
+
+#if FW_VERSION == 102 || FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/vshmain", func_0000328C);
+#endif
+
+#if FW_VERSION == 103
+extern "C" void func_0000328C(void) {
+    func_00000B88();
+    func_00000374();
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00000BB8(void);
+
 void func_0000155C(void) {
     func_00000BB8();
     func_00000374();

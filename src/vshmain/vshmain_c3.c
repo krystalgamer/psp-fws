@@ -38,8 +38,6 @@ extern "C" void *func_0000EEE0(Str_00003E3C path, s32 *outSize, s32 maxSize);
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000E85C);
-
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000ECAC);
 #endif
 
 #if FW_VERSION == 100
@@ -174,9 +172,7 @@ struct MpObjECAC {
         }
     }
 };
-#endif
 
-#if FW_VERSION == 100
 s32 VmMainC0::LoadMicon(s32 kind, const char **pathPtr, s32 maxSize) {
     SceIoStat st;
     switch (kind) {
@@ -381,7 +377,7 @@ void func_00010D9C(s32 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 // symbol: func_0001D86C
 #endif
 
@@ -507,13 +503,8 @@ template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator
     }
     return *this;
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: func_0001D8C8
-#endif
-
-#if FW_VERSION < 201
 template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator=(Mp_00009514 *p) {
     if (this->ptr != p) {
         if (this->ptr != 0) {
@@ -944,15 +935,19 @@ extern "C" void func_0000FA40(paf::PhInfoList *list) {
     list->SetItemNum(n);
     for (s32 i = 0; i < n; i++) {
         {
-#if FW_VERSION == 102
+#if FW_VERSION >= 102
             Str_0000F020 s(scePaf_BB3CBD19(D_0001DEE8, (char *)func_00016AC4(D_0003089C) + i * 0x18, -1));
 #else
+#if FW_VERSION >= 103
+            Str_0000F020 s(scePaf_BB3CBD19(D_0001A9C0, (char *)func_00016AC4(D_0003089C) + i * 0x18, -1));
+#else
             Str_0000F020 s(scePaf_BB3CBD19(D_0001A9C0, (char *)func_00016AC4(D_0003089C) + i * 0x24, -1));
+#endif
 #endif
             list->vfuncB0(&s, (i << 16) | 0xC8);
         }
         {
-#if FW_VERSION == 102
+#if FW_VERSION >= 102
             Str_0000F020 s(scePaf_BB3CBD19(D_0001DEE8, D_0002AC2C, -1));
 #else
             Str_0000F020 s(scePaf_BB3CBD19(D_0001A9C0, D_0002AC2C, -1));
