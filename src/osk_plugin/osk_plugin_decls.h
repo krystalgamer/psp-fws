@@ -79,6 +79,14 @@ typedef struct OskInputBox {
     s32 unk488;
 } OskInputBox;
 
+/* the analog stick state (1.02+; func_000061FC / func_00006A74 update it): last position and direction */
+typedef struct OskAnalog {
+    float unk0;
+    float x;
+    float y;
+    s32 dir;
+} OskAnalog;
+
 
 #ifdef __cplusplus
 #include "paf.h"
@@ -854,7 +862,7 @@ extern s32 D_0000F394;
 extern s32 D_0000F398;
 extern s32 D_0000F3A0[6];
 extern OskKeyChars *D_0000F3B8;
-extern OskInputBox *D_000102E0;
+extern OskAnalog *D_000102E0;
 extern s32 D_0001044C;
 extern float D_00010434;
 extern float D_00010438;
@@ -890,22 +898,22 @@ extern const char D_000118D8[];
 extern const char D_000120F4[];
 #endif
 extern const char D_000118E8[];
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern s32 D_000118F4;
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern s32 D_00011908;
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern s32 D_00011914;
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern s32 D_00011920;
 #endif
 extern M2C_UNK D_00011ABC;
 extern M2C_UNK D_00011AC4;
 extern M2C_UNK D_00011AD0;
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern M2C_UNK D_00011F64;
 #endif
 extern const char D_000120FC[];
@@ -916,7 +924,7 @@ extern const char D_00012230[];
 extern const u16 D_00012238[];
 extern const u16 D_0001223C[];
 extern const u16 D_00012390[];
-extern OskInputBox *D_00015F80;
+extern OskAnalog *D_00015F80;
 extern s32 D_00015F9C;
 #ifdef __cplusplus
 extern bool D_00015FA8;
@@ -1490,7 +1498,7 @@ struct Wid0500 {
 
 #if FW_VERSION >= 102
 extern "C" const u16 D_00010458[];
-extern "C" s32 D_0001030C;
+extern "C" paf::PhWidget *D_0001030C;
 extern "C" paf::PhWidget *D_00010454;
 #endif
 struct OskCountWStr {
@@ -1504,11 +1512,11 @@ static inline u16 *osk_wstr_alloc(u32 n) {
 
 /* the first byte of a two-byte Shift-JIS character */
 #define SJIS_LEAD(c) (((u8) ((c) + 0x7F) < 0x1F) | ((u8) ((c) + 0x20) < 0x1D))
-extern "C" void func_000061FC(OskInputBox *box, float x, float y);
+extern "C" void func_000061FC(OskAnalog *o, float x, float y);
 extern "C" void func_0000BC30(s32 key);
 extern "C" s32 func_0000BE88(s32 key, s32 prev);
 extern "C" void func_00001EA8(paf::PhWidget *w, const char *name, VWStr *str);
-extern "C" void func_00006A74(OskInputBox *box, float x, float y);
+extern "C" void func_00006A74(OskAnalog *o, float x, float y);
 #endif
 
 #ifdef __cplusplus

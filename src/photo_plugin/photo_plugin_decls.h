@@ -45,7 +45,7 @@ namespace vsh {
 extern "C++" {
 namespace vsh {
     int BusyIcon_Dec();
-    int BusyIcon_Inc();
+    void BusyIcon_Inc();
     int Infobar_Close();
 }
 }
@@ -78,6 +78,7 @@ public:
     s32 count;
     u8 pad334[8];
     s32 focused;
+    s32 GetFocused() const { return count != 0 ? focused : -1; }
 };
 }
 /* checked downcast of a widget expression (NULL if it is not a T); a macro in the original */
@@ -237,7 +238,7 @@ public:
     u8 unk1D;
     u8 unk1E;
     u8 unk1F;
-    char name[0x14];            /* +0x20 */
+    char name[0x18];            /* +0x20 */
 };
 #endif
 
@@ -1172,11 +1173,17 @@ public:
     virtual void v08();
     virtual void v0C();
     virtual void v10();
+#if FW_VERSION < 150
     virtual void v14();
+#endif
     virtual void v18();
+#if FW_VERSION < 150
     virtual void v1C();
+#endif
+#if FW_VERSION < 103
     virtual void v20();
-    virtual PhNamed *Entry(); /* +0x24 */
+#endif
+    virtual PhNamed *Entry(); /* +0x24, 1.03: +0x20, 1.50: +0x18 */
 };
 #endif
 
@@ -1240,10 +1247,15 @@ struct Unk_D_00031B40 {
     s32 unk10;
     s32 unk14;
     s32 unk18;
+#if FW_VERSION >= 103
+    u8 unk1C_103;               /* new in 1.03: the flags below moved up by one */
+#endif
     u8 unk1C;
     u8 unk1D;
-    u8 unk1E;
+    u8 unk1E;                   /* zoom page open */
+#if FW_VERSION < 103
     u8 pad1F;
+#endif
     const char *unk20;
     void *unk24;
     s32 unk28;
@@ -2660,8 +2672,10 @@ public:
     virtual void v14();
     virtual void v18();
     virtual void v1C();
+#if FW_VERSION < 103
     virtual void v20();
-    virtual PhNamed *Parent();      /* +0x24 */
+#endif
+    virtual PhNamed *Parent();      /* +0x24, 1.03: +0x20 */
 };
 /* PhSize with a ctor (returned by value through it) */
 struct PhSizeC : PhSize {
@@ -2772,7 +2786,10 @@ public:
     virtual void v20();
     virtual void v24();
     virtual void v28();
-    virtual int HasFile();          /* +0x2C */
+#if FW_VERSION >= 103
+    virtual void v2C();
+#endif
+    virtual int HasFile();          /* +0x2C, 1.03: +0x30 */
 };
 #endif
 
@@ -3061,6 +3078,16 @@ public:
 #endif
     virtual int IsBusy(); /* +0x10 (1.00) / +0x0C (1.50+) */
     virtual int v14();    /* +0x14 (1.00) / +0x10 (1.50+) */
+#if FW_VERSION == 103
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void LoadInfo(s32 a);   /* +0x24 (this and the next two: names guessed from the state each needs) */
+    virtual void LoadData(s32 a);   /* +0x28 */
+    virtual void WaitInfo(s32 a);   /* +0x2C */
+    /* run the remaining load stages now */
+    inline void LoadNow();
+#endif
 #if FW_VERSION >= 150
     u8 unk4[0x8];
 #else
@@ -3068,9 +3095,28 @@ public:
 #endif
     void *data;                 /* +0x10 (1.00) / +0x0C (1.50+) */
     PhOwned *owned;             /* +0x14 (1.00) / +0x10 (1.50+) */
+#if FW_VERSION >= 150
+    u8 unk14[0x8];
+#else
+    u8 unk18[0x10];
+#endif
+    s32 state;                  /* +0x28 (1.00) / +0x1C (1.50+): loader state, < 4 = still loading */
     PhItem *GetPrev();
     PhItem *GetNext();
 };
+#if FW_VERSION == 103
+inline void PhItem::LoadNow() {
+    if (state < 4) {
+        if (state < 2) {
+            if (state == 1) {
+                WaitInfo(1);
+            }
+            LoadInfo(0);
+        }
+        LoadData(0);
+    }
+}
+#endif
 /* a list whose vtable slot 7 (1.00) / 6 (1.50+) returns an item by index (real class unknown) */
 class PhItemList {
 public:
@@ -3084,6 +3130,12 @@ public:
     virtual u32 Count(); /* +0x14 (1.00) / +0x10 (1.50+) */
     virtual u32 Count2(); /* +0x18 (1.00) / +0x14 (1.50+) */
     virtual PhItem *GetItem(s32 i); /* +0x1C (1.00) / +0x18 (1.50+) */
+#if FW_VERSION >= 150
+    u8 unk4[0x18];
+#else
+    u8 unk4[0x24];
+#endif
+    s32 state;                      /* +0x28 (1.00) / +0x1C (1.50+): loader state, < 4 = still loading */
 };
 #endif
 
@@ -3148,6 +3200,10 @@ struct PhListOwner2 {
     paf::PhXmList *list;
     PhItemList *items;
     u8 unk0C;
+#if FW_VERSION >= 150
+    u8 unk0D[7];
+    bool busy;                  /* +0x14: input locked while the items load */
+#endif
     s32 Method_D0F8(PhItem *item);
 };
 #endif
@@ -3162,18 +3218,24 @@ struct PhListView : public PhotoListener {
 #endif
 
 #ifdef __cplusplus
-/* an object indexing two pointer arrays as one (first +0x3C/+0x40, second +0x4C; real class unknown) */
+/* an object indexing two pointer arrays as one (real class unknown) */
 class PhTwoLists {
 public:
     virtual void v00();
     virtual void v04();
     virtual void v08();
     virtual void v0C();
+#if FW_VERSION < 150
     virtual void v10();
-    virtual u32 Count(); /* +0x14 */
+#endif
+    virtual u32 Count(); /* +0x14, 1.50: +0x10 */
+#if FW_VERSION < 150
     u8 unk4[0x38];
-    Arr_0000970C first;         /* +0x3C */
-    Arr_0000970C second;        /* +0x4C */
+#else
+    u8 unk4[0x2C];
+#endif
+    Arr_0000970C first;         /* +0x3C, 1.50: +0x30 */
+    Arr_0000970C second;        /* +0x4C, 1.50: +0x40 */
 };
 #endif
 
@@ -3196,10 +3258,18 @@ extern "C" void func_0001D1F4(PhSortOwner *o);
 #endif
 
 #ifdef __cplusplus
-/* an object totalling a count over its entry's files (+0x54: the entry; real class unknown) */
+/* an object totalling a count over its entry's files (real class unknown) */
 struct PhEntryUser {
+#if FW_VERSION < 103
     u8 unk0[0x54];
     Class_000250E8 *entry;      /* +0x54 */
+#elif FW_VERSION < 150
+    u8 unk0[0x50];
+    Class_000250E8 *entry;      /* +0x50 */
+#else
+    u8 unk0[0x4C];
+    Class_000250E8_2 *entry;    /* +0x4C */
+#endif
     s32 GetFileSize(const char **path);
 };
 extern "C" s32 func_0001D9C8(PhEntryUser *u);
@@ -4187,7 +4257,11 @@ extern vsh::MessageDialog *D_00031C48;
 extern void *D_00031C48;
 #endif
 extern s8 D_00031C5F;
-extern s32 D_00031DE0;
+extern struct PhArrOwner *D_00031DE0;       /* the running slide show */
+#ifdef __cplusplus
+/* inline accessor (name is ours) */
+static inline struct PhArrOwner *PhGetSlideShow(void) { return D_00031DE0; }
+#endif
 #ifdef __cplusplus
 extern vsh::MessageDialog *D_00031DEC;
 #else
@@ -4584,12 +4658,12 @@ void func_0000D1D4(struct PhListPage *pg);
 void func_0000D3BC(struct Unk_func_0000D3BC_0 *arg0);
 M2C_UNK func_0000D3F4(void *);
 void func_0000D75C(void);
-void func_0000D990(PhotoFlags *arg0);
+void func_0000D990(struct PhListOwner2 *o);
 void func_0000D9C8(struct PhListOwner2 *o);
 void func_0000DA8C(struct ArgDA8C *arg);
 void func_0000DB60(s32 arg0, s32 arg1);
-void func_0000DB98(PhotoFlags *arg0);
-#if FW_VERSION == 100
+void func_0000DB98(struct PhListOwner2 *o);
+#if FW_VERSION < 201
 void func_0000DBD0(PhListOwner2 *o);
 #else
 s32 func_0000DBD0(s32);

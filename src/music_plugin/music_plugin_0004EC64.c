@@ -178,11 +178,11 @@ s32 func_0004EEC0(MusicMainObj *arg0) {
 }
 
 void func_0004EF00(MusicMainObj *arg0, s32 arg1) {
-    *(s32 *)((u8 *)arg0 + 0x38) = arg1;
+    arg0->unk38 = arg1;
 }
 
 MusicPluginVt **func_0004EF08(MusicMainObj *arg0) {
-    return (MusicPluginVt **)*(s32 *)((u8 *)arg0 + 0x3C);
+    return (MusicPluginVt **)arg0->unk3C;
 }
 #endif
 

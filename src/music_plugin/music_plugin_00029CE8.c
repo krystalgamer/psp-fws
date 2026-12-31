@@ -751,9 +751,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002C8A8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002C910);
 
-extern "C" void func_0002CCC8(u8 *arg0, s32 arg1) {
-    (*(paf::PhLabelText **)(arg0 + 0x338))->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
-    (*(paf::PhLabelText **)(arg0 + 0x33C))->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
+extern "C" void func_0002CCC8(Class_00062628 *arg0, s32 arg1) {
+    arg0->label338->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
+    arg0->label33C->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002CD08);
@@ -819,9 +819,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002CB1C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002CB84);
 
-extern "C" void func_0002CF70(u8 *arg0, s32 arg1) {
-    (*(paf::PhLabelText **)(arg0 + 0x338))->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
-    (*(paf::PhLabelText **)(arg0 + 0x33C))->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
+extern "C" void func_0002CF70(Class_00062628 *arg0, s32 arg1) {
+    arg0->label338->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
+    arg0->label33C->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002CFB0);

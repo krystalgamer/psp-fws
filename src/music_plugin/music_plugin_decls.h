@@ -16,7 +16,11 @@ typedef struct MusicFlagObj {
 } MusicFlagObj;
 
 typedef struct MusicDec477E0 {
+#if FW_VERSION < 103
     u8 pad0[0x804C];
+#else
+    u8 pad0[0x20058];           /* the read buffer grew by 0x18000, a member by 0xC */
+#endif
     s32 unk804C;
     u8 pad8050[0x10];
     float unk8060;
@@ -97,12 +101,6 @@ typedef struct MusicOpt41A60 {
     s32 unk00;
     s8 unk04;
 } MusicOpt41A60;
-
-typedef struct MusicMsgSlot {
-    u8 pad0[0x1C];
-    void *unk1C;
-    void *unk20;
-} MusicMsgSlot;
 
 typedef struct MusicDecCtx {
     u8 pad0[0x48];
@@ -2144,6 +2142,9 @@ public:
 class Class_00062628 : public paf::PhWidget {
 public:
     virtual ~Class_00062628();
+    u8 unk330[8];
+    paf::PhLabelText *label338;     /* +0x338 */
+    paf::PhLabelText *label33C;     /* +0x33C */
 };
 #endif
 
@@ -5126,6 +5127,25 @@ extern s32 D_00060D58;
 extern s32 D_00060D70;
 extern s32 D_00060D88;
 extern M2C_UNK D_00060EB8;
+/* a cached file: 9 slots at D_000620E0 */
+#ifdef __cplusplus
+struct FileSlot22598 {
+    char path[0x100];
+    u8 refcnt;
+    u8 pad101[3];
+    u8 *buf;
+    s32 fd;
+    s32 unk10C;
+    u8 unk110;
+    u8 pad111[7];
+    s64 size64;
+    s32 unk120;
+    void *unk124;
+    s64 unk128;
+    long sema;
+    s32 pad134;
+};
+#endif
 extern s32 D_000620E0;
 struct FileEnt22F24 {
     u8 pad0[0x104];
@@ -5422,6 +5442,9 @@ typedef struct MusicCodecOps {
     s32 (*term)(void);
     s32 (*getCur)(s32 *);
     s32 (*seek)(s32, s32 *);
+#if FW_VERSION >= 103
+    void (*fn24)(void);
+#endif
 } MusicCodecOps;
 extern MusicCodecOps *D_0006306C;
 #endif
@@ -5433,6 +5456,8 @@ struct MusicWorkerLoop {
     volatile u8 unk18;
     s32 unk1C;
     volatile s32 unk20;
+    s32 unk24[2];
+    s32 unk2C[2];
 };
 extern MusicEngineState D_00063070;
 extern s32 D_000630C8;

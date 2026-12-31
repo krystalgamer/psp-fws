@@ -138,7 +138,7 @@ extern "C" s32 func_0001E028(const char *);
 extern "C" s32 func_0001DCB8(PhNamedHolder *o) {
     s32 e;
 
-    if (func_0001E028(((*(PhNamedEntry *(*)(PhNamedHolder *))(*(s32 **)o)[0x18 / 4])(o))->GetName().buf) == 0) {
+    if (func_0001E028(o->Entry()->GetName().buf) == 0) {
         return 0;
     }
     e = func_0001CB00();
@@ -491,7 +491,7 @@ s32 func_0001C0A4(PhNamedHolder *o) {
     s32 e;
 
 #if FW_VERSION == 103
-    if (func_0001DF9C(((*(PhNamedEntry *(*)(PhNamedHolder *))(*(s32 **)o)[0x20 / 4])(o))->GetName().buf) == 0) {
+    if (func_0001DF9C(o->Entry()->GetName().buf) == 0) {
 #else
     if (sceIoRemove(o->Entry()->GetName().buf) == 0) {
 #endif

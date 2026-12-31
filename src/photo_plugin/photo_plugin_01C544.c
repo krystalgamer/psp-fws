@@ -377,8 +377,8 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F178);
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F25C);
 
 extern "C" s32 func_0001F340(PhEntryUser *u) {
-    s32 total = u->GetFileSize((const char **) &(*(PhNamed **)(*(s32 *)((u8 *) u + 0x4C) + 0xC))->GetName());
-    Arr_0001F8C4 list(*(Arr_0001F8C4 *)(*(s32 *)((u8 *) u + 0x4C) + 0x10));
+    s32 total = u->GetFileSize((const char **) &u->entry->child->GetName());
+    Arr_0001F8C4 list(u->entry->items);
 
     for (u32 i = 0; i < list.Size(); i++) {
         total += u->GetFileSize((const char **) &list.At(i)->GetName());
@@ -392,11 +392,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F570);
 
 extern "C" s32 func_0001F570(void *arg0);
 extern "C" bool func_0001F5AC(PhEntryUser *u) {
-    if (*(s32 *)((u8 *) u + 0x4C) != 0) {
-        if (func_0001F570((*(PhNamed **)(*(s32 *)((u8 *) u + 0x4C) + 0xC))->GetName().buf) != 0) {
+    if (u->entry != 0) {
+        if (func_0001F570(u->entry->child->GetName().buf) != 0) {
             return true;
         }
-        Arr_0001F8C4 list(*(Arr_0001F8C4 *)(*(s32 *)((u8 *) u + 0x4C) + 0x10));
+        Arr_0001F8C4 list(u->entry->items);
 
         for (u32 i = 0; i < list.Size(); i++) {
             if (func_0001F570(list.At(i)->GetName().buf) != 0) {
@@ -582,7 +582,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EB30);
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F038);
 
 extern "C" PhSortKey func_0001EF68(struct PhSortItem *it) {
-    Str_0000389C dir = ((PhNamed *(*)(struct PhSortItem *))(*(s32 **) it)[0x20 / 4])(it)->GetName();
+    Str_0000389C dir = it->Parent()->GetName();
     Str_0000389C a = PhSub(&dir, dir.len - 0x15, 3);
     Str_0000389C b = PhSub(&it->GetName(), 4, 4);
 
@@ -772,8 +772,8 @@ s32 func_0001DDE8(PhOrientItem2 *o) {
 
 #if FW_VERSION == 103
 extern "C" s32 func_0001D9C8(PhEntryUser *u) {
-    s32 total = u->GetFileSize((const char **) &(*(PhNamed **)(*(s32 *)((u8 *) u + 0x50) + 0x14))->GetName());
-    Arr_0001F8C4 list(*(Arr_0001F8C4 *)(*(s32 *)((u8 *) u + 0x50) + 0x18));
+    s32 total = u->GetFileSize((const char **) &u->entry->child->GetName());
+    Arr_0001F8C4 list(u->entry->items);
 
     for (u32 i = 0; i < list.Size(); i++) {
         total += u->GetFileSize((const char **) &list.At(i)->GetName());
@@ -787,11 +787,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001FA80);
 
 extern "C" s32 func_0001FA80(void *arg0);
 extern "C" bool func_0001DC34(PhEntryUser *u) {
-    if (*(s32 *)((u8 *) u + 0x50) != 0) {
-        if (func_0001FA80((*(PhNamed **)(*(s32 *)((u8 *) u + 0x50) + 0x14))->GetName().buf) != 0) {
+    if (u->entry != 0) {
+        if (func_0001FA80(u->entry->child->GetName().buf) != 0) {
             return true;
         }
-        Arr_0001F8C4 list(*(Arr_0001F8C4 *)(*(s32 *)((u8 *) u + 0x50) + 0x18));
+        Arr_0001F8C4 list(u->entry->items);
 
         for (u32 i = 0; i < list.Size(); i++) {
             if (func_0001FA80(list.At(i)->GetName().buf) != 0) {
@@ -853,15 +853,16 @@ void func_0001DE58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
    _GLOBAL__I/_D func_0001F7F4/func_0001F814 from .ctors/.dtors) */
 Str_0000389C D_0002571C(D_00025030);
 
-/* zero words after the "." literal (func_0001F6A8) at this TU's rodata end */
+/* the alignment word and 8-byte header (offset-to-top, RTTI) of the vtable that starts the next object's rodata */
 __asm__(".section .rodata\n.space 12\n.previous");
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-/* the same zero words at the TU's rodata end: three in 1.00/1.03, two in 1.50+ */
+/* 8-byte header (offset-to-top, RTTI) of the vtable that starts the next object's rodata, after its
+   alignment word in 1.00/1.03 */
 #if FW_VERSION < 150
-extern const s32 D_000261D4[3] = { 0, 0, 0 };
+extern const u32 D_000261E0_vtbl_hdr[3] = { 0, 0, 0 };
 #else
-extern const s32 D_00025038[2] = { 0, 0 };
+extern const u32 D_00025040_vtbl_hdr[2] = { 0, 0 };
 #endif
 #endif

@@ -31,3 +31,6 @@ D_0000F1F0 = D_00010390;
 D_0000F200 = D_000103A0;
 D_0000F204 = D_000103A4;
 D_0000F208 = D_000103A8;
+InputDevice_PspPad_IsAnalogMode = func_0000C998;
+InputDevice_PspPad_EnableAnalog = func_0000C9A0;
+InputDevice_PspPad_EnableAnalogThreshold = func_0000C9A8;

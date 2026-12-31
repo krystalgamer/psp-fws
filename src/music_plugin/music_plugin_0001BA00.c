@@ -330,22 +330,33 @@ s32 Obj1BE08::Method_1BE08(s32 arg1, s32 *arg2, u8 arg3, s32 arg4, u8 arg5) {
 extern "C" s32 func_000165FC(s32, s32);
 #endif
 
+#if FW_VERSION < 201
+struct Obj1BFE4 {
+    s32 unk00;
+    s32 unk04;
+    s32 unk08;
+    s32 unk0C;
+    s32 unk10;
+    u8 unk14;
+};
+#endif
+
 #if FW_VERSION == 100
-extern "C" s32 func_0001BFE4(s32 *arg0, s32 arg1) {
+extern "C" s32 func_0001BFE4(Obj1BFE4 *arg0, s32 arg1) {
     s32 r;
     s32 t = 0x80040A00;
-    if (__builtin_expect(*(u8 *)((u8 *)arg0 + 0x14) == 0, 0)) return t;
+    if (__builtin_expect(arg0->unk14 == 0, 0)) return t;
     {
         s32 sp[2];
-        s32 v = func_00016774(arg0[1], arg0[2], arg1);
+        s32 v = func_00016774(arg0->unk04, arg0->unk08, arg1);
         sp[0] = 0;
-        r = func_0001C1A0(arg0, &sp[0], arg0[2], v, &sp[1]);
+        r = func_0001C1A0(arg0, &sp[0], arg0->unk08, v, &sp[1]);
         if (r == 0) {
-            s32 a = arg0[1];
-            s32 b = arg0[2];
+            s32 a = arg0->unk04;
+            s32 b = arg0->unk08;
             func_0001EAB0(func_000165FC(a, b), sp[1], sp[0]);
             func_0001D1B0((MusicMainObj *)((s32)arg0));
-            arg0[3] = sp[1];
+            arg0->unk0C = sp[1];
         }
         t = r;
     }
@@ -354,20 +365,20 @@ extern "C" s32 func_0001BFE4(s32 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" s32 func_0001BFE4(s32 *arg0, s32 arg1) {
+extern "C" s32 func_0001BFE4(Obj1BFE4 *arg0, s32 arg1) {
     s32 r;
     s32 t = 0x80040A00;
-    if (__builtin_expect(*(u8 *)((u8 *)arg0 + 0x14) == 0, 0)) return t;
+    if (__builtin_expect(arg0->unk14 == 0, 0)) return t;
     {
         s32 sp[2];
-        s32 v = func_00016774(arg0[1], arg0[2], arg1);
+        s32 v = func_00016774(arg0->unk04, arg0->unk08, arg1);
         sp[0] = 0;
-        r = func_0001C1A0(arg0, &sp[0], arg0[2], v, &sp[1]);
+        r = func_0001C1A0(arg0, &sp[0], arg0->unk08, v, &sp[1]);
         if (r == 0) {
-            s32 a = arg0[1];
-            s32 b = arg0[2];
+            s32 a = arg0->unk04;
+            s32 b = arg0->unk08;
             func_0001EAB0(func_000165FC(a, b), sp[1], sp[0]);
-            arg0[3] = sp[1];
+            arg0->unk0C = sp[1];
         }
         t = r;
     }
