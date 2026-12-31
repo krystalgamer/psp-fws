@@ -83,3 +83,5 @@ func_00019518 = _ZN8PhMapValC2EiiPKhS1_ih;
 func_0002C8B4 = _ZN8PhMapValC1EiiPKhS1_ih;
 _ZN12PhOrientItem9GetOrientEv = func_0001A534;
 _ZN13PhAsyncLoader9LoadStageEPFviEi = func_0000529C;
+func_0000C758 = _ZN16Class_00024550_2C2Ei;
+func_0000C77C = _ZN16Class_00024550_2C1Ei;

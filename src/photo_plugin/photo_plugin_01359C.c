@@ -188,7 +188,23 @@ void func_00021004(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00021004);
+struct PhState21004 {
+    u8 unk0[0x18];
+    u8 unk18;           /* shown */
+    u8 unk19;
+};
+void func_00021004(s32 arg0) {
+    if (((PhState21004 *) arg0)->unk18 != 0) {
+        return;
+    }
+    func_00022E30(arg0);
+    Unk_D_00031B40 *v = D_00031B40;
+    ((PhState21004 *) arg0)->unk18 = 1;
+    if (v == NULL) {
+        return;
+    }
+    func_000183B8(v, D_00030C68, ((PhState21004 *) arg0)->unk19, 1, 0);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1140,8 +1156,75 @@ s32 func_00022604(s32 s_, void *item_) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00022604);
+#if FW_VERSION == 103
+extern "C" void func_00003A80(Class_000245B8_2 *v, PhItem *it);
+extern "C" void func_000167E4(void *s, s32 item);
+extern "C" void func_00016930(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+s32 func_00022604(s32 s_, void *item_) {
+    PhotoObj *s = (PhotoObj *)((void *) s_);
+    s32 item = (s32) item_;
+    if (__builtin_expect(item == 0, 0)) {
+        if (s->unk0C == 0) {
+            return 0;
+        }
+        item = *(s32 *)s->unk08;
+    }
+    if (__builtin_expect(D_00031B40 != NULL, 0)) {
+        func_00003F04((s32) D_00031B40, item, 1);
+    } else {
+        Class_000245B8_2 *v = new Class_000245B8_2();
+        D_00031B40 = (struct Unk_D_00031B40 *) v;
+        func_00003A80(v, (PhItem *) item);
+    }
+    func_00021004((s32) s);
+    func_000167E4(s, item);
+    func_00021A70(s);
+    paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030C74);
+    if (w != NULL) {
+        w->SetCallBack(0x10001, func_00016930, 0);
+    }
+    func_0001DABC((s32) D_00031B40, 0);
+    if (w != NULL) {
+        w->SetInterval(2, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00024C30, 0);
+    }
+    return 1;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_000178E0(struct Unk_D_00031B40 *v, PhItem *it, s32 dir);
+extern "C" void func_000039A8_v150(Class_000245B8_2 *v, PhItem *it);
+extern "C" void func_0002468C(void *s, s32 item);
+extern "C" void func_000247D4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+s32 func_00022604(s32 s_, void *item_) {
+    PhotoObj *s = (PhotoObj *)((void *) s_);
+    s32 item = (s32) item_;
+    if (__builtin_expect(item == 0, 0)) {
+        if (s->unk0C == 0) {
+            return 0;
+        }
+        item = *(s32 *)s->unk08;
+    }
+    func_00021A70(s);
+    if (__builtin_expect(D_00031B40 != NULL, 0)) {
+        func_000178E0(D_00031B40, (PhItem *) item, 1);
+    } else {
+        Class_000245B8_2 *v = new Class_000245B8_2();
+        D_00031B40 = (struct Unk_D_00031B40 *) v;
+        func_000039A8_v150(v, (PhItem *) item);
+    }
+    func_00021004((s32) s);
+    func_0002468C(s, item);
+    paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030C74);
+    if (w != NULL) {
+        w->SetCallBack(0x10001, func_000247D4, 0);
+    }
+    func_0001DABC((s32) D_00031B40, 0);
+    if (w != NULL) {
+        w->SetInterval(2, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00024C30, 0);
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 201

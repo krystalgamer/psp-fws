@@ -183,6 +183,9 @@ public:
     s8 unkC;
     u8 padD[0x3];
     s32 unk10;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    s8 unk14;
+#endif
     Class_00024550_2();
     Class_00024550_2(s32 arg1);
     virtual ~Class_00024550_2();
@@ -3135,7 +3138,11 @@ public:
 #ifdef __cplusplus
 /* an object with a word array at +0x10 (real class unknown) */
 struct PhArrAt10 {
+#if FW_VERSION < 150
     u8 unk0[0x10];
+#else
+    u8 unk0[0x4];
+#endif
     Arr_0000970C arr;
 };
 #endif
@@ -4502,6 +4509,9 @@ s32 func_000038CC(s32);
 VStrN func_0000394C(const VStr *s, s32 pos, s32 n);
 #endif
 s32 func_00003A1C(s32);
+#if FW_VERSION == 103
+void func_00003AF4(PhViewer3C40 *viewer);
+#endif
 void func_00003BA4(s32 arg0, s32 arg1);
 s32 func_00003C90(PhotoObj *arg0);
 void func_00003D94(struct Unk_func_00003D94_0 *arg0, s32 arg1);
@@ -4510,6 +4520,9 @@ void func_00003DCC(struct Unk_func_00003DCC_0 *arg0);
 void func_00003E14(struct Unk_func_00003E14_0 *arg0);
 void func_00003E38(void);
 void func_00003E5C(struct Unk_func_00003E5C_0 *arg0);
+#if FW_VERSION == 103
+void func_00003E9C(M2C_UNK **v_);
+#endif
 #if FW_VERSION < 201
 void func_00003F04(struct Unk_D_00031B40 *v, PhItem *it, s32 dir);
 #else
@@ -4700,7 +4713,7 @@ void func_0000BB6C(struct ObjB73C *obj, s32 count);
 s32 func_0000BB98(s32, s32, s32, s32, s32, s32);
 void func_0000BCCC(s32 arg0, s32 arg1, s32 arg2);
 void func_0000BCE8(s32 arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000BD04(PhBrowse *b);
 #else
 s32 func_0000BD04(s32);
