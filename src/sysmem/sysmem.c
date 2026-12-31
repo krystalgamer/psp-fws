@@ -2058,7 +2058,62 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_0000E098);
 
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelResizeMemoryBlock);
 
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelQueryMemoryBlockInfo);
+static inline u32 blockAddr(SceUID id) {
+    SceSysmemUidCB *uid;
+    SceSysmemMemoryBlock *blk;
+    if (sceKernelGetUIDcontrolBlockWithType(id, g_MemBlockType, &uid) != 0) {
+        return 0;
+    }
+    blk = UID_CB_TO_DATA(uid, g_MemBlockType, SceSysmemMemoryBlock);
+    return (u32)blk->addr;
+}
+static inline u32 blockSize(SceUID id) {
+    SceSysmemUidCB *uid;
+    SceSysmemMemoryBlock *blk;
+    if (sceKernelGetUIDcontrolBlockWithType(id, g_MemBlockType, &uid) != 0) {
+        return -1;
+    }
+    blk = UID_CB_TO_DATA(uid, g_MemBlockType, SceSysmemMemoryBlock);
+    return blk->size;
+}
+s32 sceKernelQueryMemoryBlockInfo(SceUID id, SceSysmemMemoryBlockInfo *info) {
+    SceSysmemMemoryBlockInfo tmp;
+    SceSysmemUidCB *uid;
+    SceSysmemMemoryBlock *blk;
+    SceSysmemSeg *seg;
+    s32 oldIntr;
+    s32 ret;
+    u32 size;
+    if (info == NULL) {
+        Kprintf(D_0000B174, D_0000B194, "sceKernelQueryMemoryBlockInfo", 681);
+        sceKernelAssert(0, 0);
+        return 0x800200D2;
+    }
+    size = info->size;
+    if (size != sizeof(SceSysmemMemoryBlockInfo)) {
+        return 0x800200D2;
+    }
+    oldIntr = suspendIntr();
+    ret = sceKernelGetUIDcontrolBlockWithType(id, g_MemBlockType, &uid);
+    if (ret != 0) {
+        resumeIntr(oldIntr);
+        return ret;
+    }
+    blk = UID_CB_TO_DATA(uid, g_MemBlockType, SceSysmemMemoryBlock);
+    seg = findSeg(blk->part, (u32)blk->addr);
+    {
+        u32 used = seg->used;
+        u32 locked = __builtin_allegrex_ext(seg->word8, 1, 1);
+        tmp.size = sizeof(tmp);
+        tmp.used = used;
+        tmp.sizeLocked = locked;
+    }
+    tmp.addr = blockAddr(id);
+    tmp.memSize = blockSize(id);
+    __builtin_memcpy(info, &tmp, sizeof(tmp));
+    resumeIntr(oldIntr);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/sysmem", SysMemForKernel_2F3B7611);
 
@@ -2873,7 +2928,111 @@ u32 sceKernelGetBlockHeadAddrUser(SceUID id) {
 void func_00003CA0(SceSysmemMemoryPartition *part, u32 addr) {
     findSeg(part, addr)->isProtected = 1;
 }
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 201
+static inline SceUID addrToUid(u32 addr) {
+    SceSysmemUidCB *cur;
+    for (cur = UID_LINK_TO_CB(g_MemBlockType->link.next); cur != g_MemBlockType; cur = UID_LINK_TO_CB(cur->link.next)) {
+        SceSysmemMemoryBlock *blk = UID_CB_TO_DATA(cur, g_MemBlockType, SceSysmemMemoryBlock);
+        if (addr >= (u32)blk->addr && addr < (u32)blk->addr + blk->size) {
+            return cur->uid;
+        }
+    }
+    return -1;
+}
+s32 func_00003D28(SceSysmemMemoryPartition *part, void *addr) {
+    char name[32];
+    s32 offset;
+    SceSysmemSeg *seg;
+    SceSysmemSeg *prev;
+    SceSysmemSeg *next;
+    SceSysmemSeg *dst;
+    s32 shift;
+
+    memoryAssert(part != NULL, D_0000B194, "_freeSysMemory", 0x438);
+    memoryAssert(addr != NULL, D_0000B194, "_freeSysMemory", 0x439);
+    offset = (s32)(((u32)addr & 0x1FFFFFFF) - (part->addr & 0x1FFFFFFF));
+    if (((u32)addr & 0xFF) != 0) {
+        Kprintf("block.c:%s:illegal addr 0x%08x\n", "_freeSysMemory", addr);
+        return -1;
+    }
+    offset /= 256;
+    seg = part->firstCtlBlk->segs;
+    prev = NULL;
+    while (seg != NULL) {
+        if (seg->size != 0 && seg->offset == (u32)offset) {
+            if (seg->isProtected != 0) {
+                SceSysmemSeg *s;
+                sceKernelGetUIDname(addrToUid((u32)addr), 32, name);
+                Kprintf("block.c:%s:Deleting Protected Block: name[%s] addr 0x%08x\n", "_freeSysMemory", name, addr);
+                s = findSeg(MpidToCB(1), (u32)addr);
+                Kprintf("block.c:%s:                        : pos      0x%x\n", "_freeSysMemory", s->offset);
+                Kprintf("block.c:%s:                        : nblocks  %d\n", "_freeSysMemory", s->size);
+                Kprintf("block.c:%s:                        : useflag  %d\n", "_freeSysMemory", s->used);
+                Kprintf("block.c:%s:                        : delflag  %d\n", "_freeSysMemory", s->isProtected);
+                Kprintf("block.c:%s:                        : sizelock %d\n", "_freeSysMemory", s->sizeLocked);
+                Kprintf("block.c:%s:                        : next     0x%08x\n", "_freeSysMemory", s->next);
+                Kprintf(D_0000B174, D_0000B194, "_freeSysMemory", 0x457);
+                sceKernelAssert(0, 0);
+                return 0x80020001;
+            }
+            break;
+        }
+        prev = seg;
+        seg = seg->next;
+    }
+    if (seg == NULL) {
+        Kprintf("block.c:%s:can not find memory segment 0x%p\n", "_freeSysMemory", addr);
+        Kprintf(D_0000B174, D_0000B194, "_freeSysMemory", 0x460);
+        sceKernelAssert(0, 0);
+        return 0x80020001;
+    }
+    if (!seg->used) {
+        Kprintf("block.c:%s:memory segment %x,%x already free \n", "_freeSysMemory", seg->offset << 8, seg->size << 8);
+        Kprintf(D_0000B174, D_0000B194, "_freeSysMemory", 0x466);
+        sceKernelAssert(0, 0);
+        return 0x80020001;
+    }
+    seg->used = 0;
+    seg->isProtected = 0;
+    seg->sizeLocked = 0;
+    shift = 0;
+    dst = NULL;
+    next = seg->next;
+    if (next != NULL && next->size != 0 && !next->used) {
+        part->ctlBlkCount--;
+        seg->size += next->size;
+        dst = next;
+        shift = 1;
+    }
+    if (prev != NULL && !prev->used) {
+        part->ctlBlkCount--;
+        prev->size += seg->size;
+        shift++;
+        dst = seg;
+    }
+    if (shift != 0) {
+        seg = dst;
+        while (shift-- != 0) {
+            seg = seg->next;
+        }
+        for (;;) {
+            if (seg == NULL) {
+                break;
+            }
+            prev = dst->next;
+            *dst = *seg;
+            dst->next = prev;
+            dst = prev;
+            seg = seg->next;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/sysmem", func_00003D28);
 #endif
 
