@@ -1328,7 +1328,7 @@ s32 Obj29B9C::Method_29B9C(u32 ts) {
         s48.h34 = 4;
     }
     s48.w[12] = 0;
-    func_0002B158((s32 *)&s18, (s32 *)&s48);
+    ((void (*)(void *, void *)) func_0002B158)(&s18, &s48);
     sce_paf_private_memcpy(&s48.w[4], &s48.w[7], 0xC);
     sce_paf_private_memcpy(&s30.w[3], &s30.w[6], 0xC);
     sce_paf_private_memcpy(&this->b18, &s18, sizeof(s18));
@@ -1461,7 +1461,7 @@ extern "C" s32 func_00029D80(struct Obj29B9C *obj, s32 mode, s32 arg2_) {
         }
         break;
     }
-    func_0002B158((s32 *)&s18, (s32 *)&s48);
+    ((void (*)(void *, void *)) func_0002B158)(&s18, &s48);
     sce_paf_private_memcpy(&obj->b18, &s18, sizeof(s18));
     sce_paf_private_memcpy(&obj->b48, &s48, sizeof(s48));
     sce_paf_private_memcpy(&obj->b30, &s30, sizeof(s30));
