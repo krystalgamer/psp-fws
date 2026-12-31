@@ -369,5 +369,41 @@ s32 func_00010F10(Class_000201C8 *obj) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00010FD4);
+/* close the page on top of the stack and open `page` in its place */
+s32 func_00010FD4(Class_000201C8 *obj, const char *page) {
+    VStrArray *a = &obj->unk20;
+    s32 root;
+
+    if (!a->empty()) {
+        VStr *top = obj->unk20.data + a->count;
+        obj->unk4->PageClose(top[-1].buf);
+        func_00011294((SuStateObj *)(a));
+    }
+
+    if (a->empty()) {
+        Str_0000053C s;
+        s.Assign(page);
+        a->PushBack(*(VStr *) &s);
+    } else {
+        VStr *top = obj->unk20.data + a->count;
+        if (sce_paf_private_strcmp(top[-1].buf, page) != 0) {
+            Str_0000053C s;
+            s.Assign(page);
+            a->PushBack(*(VStr *) &s);
+        }
+    }
+    obj->unk4->PageOpen(page, 0, 0);
+    root = obj->unk4->PageRoot(page);
+    if (__builtin_expect(root != 0, 1)) {
+        obj->unk1C = root;
+        obj->unk4->PageActivate(page);
+    } else {
+        VStr *top = obj->unk20.data + a->count;
+        if (sce_paf_private_strcmp(top[-1].buf, page) == 0) {
+            func_00011294((SuStateObj *)(a));
+        }
+    }
+    return 0;
+}
 #endif
+

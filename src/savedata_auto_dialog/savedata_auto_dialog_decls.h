@@ -991,6 +991,7 @@ public:
     VStr *data;
     s32 count;
     s32 capacity;
+    bool empty() const { return count == 0; }
     VStrArray(const VAlloc &a = VAlloc());
     void Reserve(s32 n);
     void ReserveAtLeast(s32 n);
@@ -1836,7 +1837,7 @@ void func_0000099C(SdSaveEntry *o, SdSaveParam *x, u16 *src);
 s32 func_00000A10(void);
 void func_00000A5C(void);
 void func_00000A64(void);
-s32 func_000001B0(void *);
+s32 func_000001B0(SdSaveParam *p);
 s32 func_00000AD8(void);
 extern const char D_00010184[]; /* "mscmhc0:" */
 void func_0000067C(void);
@@ -2188,6 +2189,7 @@ void func_0000AEF0(SuSfoData *arg0);
 void func_0000AF14(struct Unk_func_0000AF14_0 *arg0);
 s32 func_0000AF6C(u8 *out, const void *data, u32 size, u32 asize, u8 mode);
 s32 func_0000AFB8(SuStateObj *arg0);
+s32 func_0000BA3C(SuStateObj *arg0);
 void func_0000AFC4(void *arg0, s32 arg1);
 void func_0000B014(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_0000B134(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
@@ -2852,11 +2854,16 @@ typedef struct SuKeyEntry {
     s32 unk8;
     s32 unkC;
 } SuKeyEntry;
-typedef struct SuKeyTable {
-    s32 unk0;
-    SuKeyEntry *items;
+struct SuKeyArray {
+    SuKeyEntry *data;
     s32 count;
-} SuKeyTable;
+    s32 size() const { return count; }
+    const SuKeyEntry &operator[](s32 i) const { return data[i]; }
+};
+struct SuKeyTable {
+    s32 unk0;
+    SuKeyArray items;
+};
 
 #include "savedata_common.h"
 

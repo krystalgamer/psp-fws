@@ -218,7 +218,18 @@ extern "C" s32 func_0000C524(struct Sd_C524 *obj, s32 id, const char *str) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C5D0);
+/* the value stored for `key` (0: none) */
+extern "C" s32 func_0000C5D0(SuKeyTable *t, s32 key) {
+    for (s32 i = 0; i < t->items.size(); i++) {
+        if (t->items[i].key == key) {
+            return t->items[i].value;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 
 Class_0001FFC8::Class_0001FFC8(s32 arg1) {
     this->unk4 = arg1;

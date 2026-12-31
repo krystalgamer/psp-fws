@@ -1728,7 +1728,9 @@ void func_0000AD18(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000BA3C);
+s32 func_0000BA3C(SuStateObj *arg0) {
+    return arg0->unk0C != 0;
+}
 #endif
 
 #if FW_VERSION < 150

@@ -187,7 +187,18 @@ s32 Sd_FA70::Add(s32 id, const char *str) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000FB1C);
+/* the value stored for `key` (0: none) */
+extern "C" s32 func_0000FB1C(SuKeyTable *t, s32 key) {
+    for (s32 i = 0; i < t->items.size(); i++) {
+        if (t->items[i].key == key) {
+            return t->items[i].value;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 
 Class_000226A0::Class_000226A0(s32 arg1) {
     this->unk4 = arg1;
