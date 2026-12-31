@@ -27,6 +27,8 @@ extern s32 D_000020A0;
 #if FW_VERSION >= 150
 #define sceMeWrapper_driver_3D5F109C sceMeCore_driver_3D5F109C
 #define sceMeWrapper_driver_D1EA3DFD sceMeCore_driver_D1EA3DFD
+#define sceMeWrapper_driver_04AFF68E sceMeCore_driver_04AFF68E
+#define sceMeWrapper_driver_B97B15D7 sceMeCore_driver_B97B15D7
 #endif
 #ifndef ME_WRAPPER_RPC_IMPL
 s32 sceMeWrapper_driver_D1EA3DFD(s32 cmd, ...);
@@ -41,10 +43,10 @@ s32 func_00001368(void);
 s32 func_0000145C(void);
 s32 sceMePowerControlAvcPower(s32 on);
 void sceMePowerControlDmacplusClock(s32 enable);
-s32 sceKernelDcacheWritebackInvalidateRange(const void *p, u32 size);
+void sceKernelDcacheWritebackInvalidateRange(const void *p, u32 size);
 s32 sceKernelPollSema(SceUID id, s32 count);
 s32 sceKernelWaitEventFlag(SceUID evid, u32 bits, u32 wait, u32 *outBits, u32 *timeout);
-void *sceKernelGetMEeDramSaveAddr(void);
+u32 sceKernelGetMEeDramSaveAddr(void);
 s32 sceSysregInterruptToOther(void);
 float sceSysregPllGetFrequency(void);
 #endif
@@ -56,20 +58,22 @@ s32 sceKernelSetEventFlag(SceUID evf, u32 bits);
 s32 sceKernelSignalSema(s32, s32);
 M2C_UNK sceKernelUnregisterSysEventHandler(M2C_UNK *);
 s32 sceKernelWaitSema(s32, s32, void *);
-void sceMeCore_driver_04AFF68E(void);
+s32 sceMeCore_driver_04AFF68E(void);
+#ifndef ME_WRAPPER_RPC_IMPL
 s32 sceMeCore_driver_3D5F109C(s32 cmd, ...);
-void sceMeCore_driver_B97B15D7(void);
+#endif
+s32 sceMeCore_driver_B97B15D7(void);
 void sceMeEnableFunctions(s32 arg0);
 void sceMeMemory_driver_5AD660FA(s32 arg0);
 void sceMeMemory_driver_A177798D(s32 arg0);
 void sceMePowerSelectAvcClock(s32 arg0);
 s32 sceMeWrapperEnd(void);
 s32 sceMeWrapperInit(void);
-void sceMeWrapper_driver_04AFF68E(void);
+s32 sceMeWrapper_driver_04AFF68E(void);
 #ifndef ME_WRAPPER_RPC_IMPL
 s32 sceMeWrapper_driver_3D5F109C(s32 cmd, ...);
 #endif
-void sceMeWrapper_driver_B97B15D7(void);
+s32 sceMeWrapper_driver_B97B15D7(void);
 M2C_UNK sceSysregAvcResetEnable();
 M2C_UNK sceSysregMeBusClockDisable();
 M2C_UNK sceSysregMeResetEnable();
