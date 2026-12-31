@@ -87,7 +87,7 @@ done:
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 /* 1.00-1.03 PRX header decrypt (KIRK cmd 7/0xB/1), uOFW sub_00E0's ancestor */
 extern u8 D_000024D4[];
 extern u8 D_00002580[];
@@ -97,6 +97,7 @@ extern u8 D_00002600[];
 extern u8 D_00002630[];
 extern u8 D_00002650[];
 extern u8 D_00002384[];
+
 s32 func_0000006C(const void *tagp, const void *keyp, s32 keyId, void *outp, u32 cbIn, void *cbOutp, s32 poll)
 {
     const s8 *tag = tagp;
@@ -259,7 +260,190 @@ end:
         D_00002580[u16] = 0;
     return ret;
 }
-#elif FW_VERSION < 260 || FW_VERSION >= 303
+#endif
+
+#if FW_VERSION == 152
+extern u8 D_000025F4[];
+extern u8 D_00002744[];
+extern u8 D_00002800[];
+extern u8 D_00002814[];
+extern u8 D_00002880[];
+extern u8 D_000028B0[];
+extern u8 D_000028D0[];
+s32 func_0000006C(const void *tagp, const void *keyp, s32 keyId, void *outp, u32 cbIn, void *cbOutp, s32 poll, const u8 *revoked, u32 revokedSize)
+{
+    const s8 *tag = tagp;
+    const u8 *key = keyp;
+    u8 *pOut = outp;
+    u32 *cbOut = cbOutp;
+    s32 ret;
+    s32 r;
+    s32 s1;
+    u32 u2;
+    u32 u3;
+    u32 u4;
+    u32 u5;
+    u32 u6;
+    u32 u7;
+    u32 x8;
+    s32 s9;
+    s32 s12;
+    u32 u13;
+    u32 u14;
+    u32 u15;
+    u32 u16;
+    const s8 *p;
+    const s8 *q;
+    const s8 *p2;
+    const s8 *q2;
+    u32 cb;
+    u32 u0;
+    u32 u17;
+
+    if (pOut == NULL || cbOut == NULL) {
+        ret = -201;
+        goto end;
+    }
+    if (cbIn < 0x160) {
+        ret = -202;
+        goto end;
+    }
+    if (((u32)pOut & 0x3F) != 0) {
+        ret = -203;
+        goto end;
+    }
+    if (!(__builtin_allegrex_ext((u32)pOut, 27, 2) == 1 && ((0x35 >> __builtin_allegrex_ext((u32)pOut, 29, 3)) & 1))) {
+        ret = -204;
+        goto end;
+    }
+    for (u0 = 0; u0 < 0x150; u0++)
+        D_000025F4[u0] = pOut[u0];
+    p = tag;
+    q = (const s8 *)D_000025F4 + 0xD0;
+    ret = 0;
+    for (s1 = 0; s1 < 4; s1++) {
+        if (*p != *q) {
+            ret = *p - *q;
+            break;
+        }
+        p++;
+        q++;
+    }
+    if (ret != 0) {
+        ret = -301;
+        goto end;
+    }
+    if (revoked != NULL && revokedSize != 0) {
+        if (func_0000006C_v152((const s8 *)D_000025F4, (const s8 *)revoked, revokedSize) == 1) {
+            ret = -305;
+            goto end;
+        }
+    }
+    cb = (D_000025F4[0xB3] << 24) | (D_000025F4[0xB2] << 16) | (D_000025F4[0xB1] << 8) | D_000025F4[0xB0];
+    *cbOut = cb;
+    if (cbIn - 0x150 < cb) {
+        ret = -206;
+        goto end;
+    }
+    for (u2 = 0; u2 < 0x90; u2++)
+        D_00002814[u2] = key[u2];
+    r = func_00000000((s32 *)D_00002800, 0x90, keyId, poll);
+    if (__builtin_expect(r == 0, 0))
+        goto ok1;
+    if (r < 0)
+        ret = -101;
+    else
+        ret = (r == 0xC) ? -107 : -104;
+reset:
+    for (u3 = 0; u3 < 0x150; u3++)
+        pOut[u3] = D_000025F4[u3];
+    *cbOut = 0;
+    goto end;
+ok1:
+    for (u4 = 0; u4 < 0x90; u4++)
+        D_00002744[u4] = D_00002800[u4];
+    for (u5 = 0; u5 < 0x80; u5++)
+        D_00002800[u5] = (D_000025F4 + 0xD0)[u5];
+    for (u6 = 0; u6 < 0x50; u6++)
+        D_00002880[u6] = (D_000025F4 + 0x80)[u6];
+    for (u7 = 0; u7 < 0x80; u7++)
+        D_000028D0[u7] = D_000025F4[u7];
+    D_00006A40 = (s32 *)D_00002800;
+    *(s32 *)D_00002800 = 0x14C;
+    for (x8 = 0; x8 < 0x14; x8++)
+        (D_00002800 + 4)[x8] = D_00002744[x8];
+    if (poll)
+        ret = sceUtilsBufferCopyByPollingWithRange(D_00002800, 0x150, D_00002800, 0x150, 0xB);
+    else
+        ret = sceUtilsBufferCopyWithRange(D_00002800, 0x150, D_00002800, 0x150, 0xB);
+    if (ret == 0)
+        goto ok2;
+    if (ret < 0)
+        ret = -102;
+    else if (ret == 0xC)
+        ret = -107;
+    else
+        ret = -105;
+    goto reset;
+ok2:
+    p2 = (const s8 *)D_00002800;
+    q2 = (const s8 *)D_000025F4 + 0xD4;
+    for (s9 = 0; s9 < 0x14; s9++) {
+        if (*p2 != *q2) {
+            ret = *p2 - *q2;
+            break;
+        }
+        p2++;
+        q2++;
+    }
+    if (ret != 0) {
+        ret = -302;
+        goto reset;
+    }
+    for (s12 = 0; s12 < 0x70; s12++)
+        D_00002800[0x40 + s12] ^= D_00002744[0x14 + s12];
+    ret = func_00000000((s32 *)(D_00002800 + 0x2C), 0x70, keyId, poll);
+    if (ret == 0)
+        goto ok3;
+    if (ret < 0)
+        ret = -103;
+    else
+        ret = (ret == 0xC) ? -107 : -106;
+    goto reset;
+ok3:
+    for (s12 = 0; s12 < 0x70; s12++)
+        pOut[0x40 + s12] = D_00002800[0x2C + s12] ^ D_00002744[0x20 + s12];
+    for (u13 = 0; u13 < 0xA0; u13++)
+        pOut[0xB0 + u13] = D_000028B0[u13];
+    if (poll)
+        r = sceUtilsBufferCopyByPollingWithRange(pOut, cbIn, pOut + 0x40, cbIn - 0x40, 1);
+    else
+        r = sceUtilsBufferCopyWithRange(pOut, cbIn, pOut + 0x40, cbIn - 0x40, 1);
+    if (r == 0)
+        goto ok4;
+    if (r < 0)
+        ret = -303;
+    else
+        ret = (r == 0xC) ? -107 : -304;
+    goto reset;
+ok4:
+    if (*cbOut < 0x150) {
+        for (u14 = 0; u14 < 0x150 - *cbOut; u14++)
+            (pOut + *cbOut)[u14] = 0;
+    }
+    ret = 0;
+end:
+    for (u15 = 0; u15 < 0x90; u15++)
+        D_00002744[u15] = 0;
+    for (u16 = 0; u16 < 0x150; u16++)
+        D_00002800[u16] = 0;
+    for (u17 = 0; u17 < 0x150; u17++)
+        D_000025F4[u17] = 0;
+    return ret;
+}
+#endif
+
+#if (FW_VERSION >= 201 && FW_VERSION < 260) || FW_VERSION >= 303
 INCLUDE_ASM("nonmatchings/mesg_led", func_0000006C);
 #endif
 
@@ -385,7 +569,21 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+s32 sceUtilsGetLoadModuleCLength(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelWaitSema(D_00002994, 1, NULL) != 0)
+        goto end;
+    ret = func_0000006C(D_00004E38, D_00004E3C, 0x45, buf, size, newSize, 0, D_00001DBC, sizeof(D_00001DBC));
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceUtilsGetLoadModuleCLength);
 #endif
 
@@ -403,7 +601,21 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+s32 sceUtilsGetLoadModuleCLengthByPolling(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelPollSema(D_00002994, 1) != 0)
+        goto end;
+    ret = func_0000006C(D_00004E38, D_00004E3C, 0x45, buf, size, newSize, 1, D_00001DBC, sizeof(D_00001DBC));
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceUtilsGetLoadModuleCLengthByPolling);
 #endif
 
@@ -421,7 +633,21 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+s32 sceUtilsGetLoadModuleDLength(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelWaitSema(D_00002994, 1, NULL) != 0)
+        goto end;
+    ret = func_0000006C(D_00005AD0, D_00005AD4, 0x46, buf, size, newSize, 0, D_000025C4, 0);
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceUtilsGetLoadModuleDLength);
 #endif
 
@@ -439,7 +665,21 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+s32 sceUtilsGetLoadModuleDLengthByPolling(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelPollSema(D_00002994, 1) != 0)
+        goto end;
+    ret = func_0000006C(D_00005AD0, D_00005AD4, 0x46, buf, size, newSize, 1, D_000025C4, 0);
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceUtilsGetLoadModuleDLengthByPolling);
 #endif
 
@@ -491,7 +731,23 @@ end:
         ret = -0x6D;
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+s32 sceResmapPrepare(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelWaitSema(D_00002994, 1, NULL) != 0)
+        goto end;
+    ret = func_0000006C(D_00005C48, D_00005C4C, 0x47, buf, size, newSize, 0, D_000025C8, 0);
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceResmapPrepare);
 #endif
 
@@ -507,7 +763,23 @@ end:
         ret = -0x6D;
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+s32 sceResmapPrepareByPolling(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelPollSema(D_00002994, 1) != 0)
+        goto end;
+    ret = func_0000006C(D_00005C48, D_00005C4C, 0x47, buf, size, newSize, 1, D_000025C8, 0);
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceResmapPrepareByPolling);
 #endif
 
@@ -523,7 +795,23 @@ end:
         ret = -0x6D;
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+s32 sceDbmanSelect(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelWaitSema(D_00002994, 1, NULL) != 0)
+        goto end;
+    ret = func_0000006C(D_00005CF8, D_00005CFC, 0x48, buf, size, newSize, 0, D_000025CC, 0);
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceDbmanSelect);
 #endif
 
@@ -539,7 +827,23 @@ end:
         ret = -0x6D;
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+s32 sceDbmanSelectByPolling(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelPollSema(D_00002994, 1) != 0)
+        goto end;
+    ret = func_0000006C(D_00005CF8, D_00005CFC, 0x48, buf, size, newSize, 1, D_000025CC, 0);
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceDbmanSelectByPolling);
 #endif
 
@@ -555,7 +859,23 @@ end:
         ret = -0x6D;
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+s32 sceNwman_driver_9555D68D(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelWaitSema(D_00002994, 1, NULL) != 0)
+        goto end;
+    ret = func_0000006C(D_00005DA8, D_00005DAC, 0x49, buf, size, newSize, 0, D_000025D0, 0);
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceNwman_driver_9555D68D);
 #endif
 
@@ -581,7 +901,32 @@ end:
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+s32 sceResmgr_9DC14891(void *buf, s32 size, s32 *newSize) {
+    u32 oldK1;
+    s32 ret;
+
+    oldK1 = shiftK1();
+    if ((k1IsUserMode() && ((((u32)buf | size | ((u32)buf + size)) >> 31) ^ 1) == 0)
+        || (k1IsUserMode() && ((((u32)newSize | ((u32)newSize + 4)) >> 31) ^ 1) == 0)) {
+        ret = -0x6E;
+        goto end;
+    }
+    ret = -0x6C;
+    if (sceKernelWaitSema(D_00002994, 1, NULL) != 0)
+        goto end;
+    ret = func_0000006C(D_00005E40, D_00001E20, 0x4A, buf, size, newSize, 0, D_000025D4, 0);
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceResmgr_9DC14891);
 #endif
 
@@ -625,7 +970,21 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+s32 sceUtilsGetLoadModuleILength(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelWaitSema(D_00002994, 1, NULL) != 0)
+        goto end;
+    ret = func_0000006C(D_00005E70, D_00005E74, 0x4B, buf, size, newSize, 0, D_000025D8, 0);
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceUtilsGetLoadModuleILength);
 #endif
 
@@ -643,7 +1002,21 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+s32 sceUtilsGetLoadModuleILengthByPolling(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelPollSema(D_00002994, 1) != 0)
+        goto end;
+    ret = func_0000006C(D_00005E70, D_00005E74, 0x4B, buf, size, newSize, 1, D_000025D8, 0);
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceUtilsGetLoadModuleILengthByPolling);
 #endif
 
@@ -661,7 +1034,21 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+s32 sceUtilsGetLoadModuleJLength(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelWaitSema(D_00002994, 1, NULL) != 0)
+        goto end;
+    ret = func_0000006C(D_00005FE8, D_00005FEC, 0x4C, buf, size, newSize, 0, D_000025DC, 0);
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceUtilsGetLoadModuleJLength);
 #endif
 
@@ -679,7 +1066,21 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+s32 sceUtilsGetLoadModuleJLengthByPolling(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelPollSema(D_00002994, 1) != 0)
+        goto end;
+    ret = func_0000006C(D_00005FE8, D_00005FEC, 0x4C, buf, size, newSize, 1, D_000025DC, 0);
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceUtilsGetLoadModuleJLengthByPolling);
 #endif
 
@@ -697,7 +1098,21 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+s32 sceUtilsGetLoadModuleKLength(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelWaitSema(D_00002994, 1, NULL) != 0)
+        goto end;
+    ret = func_0000006C(D_00006160, D_00006164, 0x4D, buf, size, newSize, 0, D_000025E0, 0);
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceUtilsGetLoadModuleKLength);
 #endif
 
@@ -715,7 +1130,21 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+s32 sceUtilsGetLoadModuleKLengthByPolling(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelPollSema(D_00002994, 1) != 0)
+        goto end;
+    ret = func_0000006C(D_00006160, D_00006164, 0x4D, buf, size, newSize, 1, D_000025E0, 0);
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceUtilsGetLoadModuleKLengthByPolling);
 #endif
 
@@ -733,7 +1162,21 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+s32 sceUtilsGetLoadModuleLLength(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelWaitSema(D_00002994, 1, NULL) != 0)
+        goto end;
+    ret = func_0000006C(D_00006210, D_00006214, 0x4E, buf, size, newSize, 0, D_00002334, sizeof(D_00002334));
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceUtilsGetLoadModuleLLength);
 #endif
 
@@ -751,7 +1194,21 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+s32 sceUtilsGetLoadModuleLLengthByPolling(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelPollSema(D_00002994, 1) != 0)
+        goto end;
+    ret = func_0000006C(D_00006210, D_00006214, 0x4E, buf, size, newSize, 1, D_00002334, sizeof(D_00002334));
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceUtilsGetLoadModuleLLengthByPolling);
 #endif
 
@@ -769,7 +1226,21 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+s32 sceUtilsGetLoadModuleMLength(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelWaitSema(D_00002994, 1, NULL) != 0)
+        goto end;
+    ret = func_0000006C(D_00006408, D_0000640C, 0x4F, buf, size, newSize, 0, D_000025E4, 0);
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceUtilsGetLoadModuleMLength);
 #endif
 
@@ -787,7 +1258,21 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+s32 sceUtilsGetLoadModuleMLengthByPolling(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelPollSema(D_00002994, 1) != 0)
+        goto end;
+    ret = func_0000006C(D_00006408, D_0000640C, 0x4F, buf, size, newSize, 1, D_000025E4, 0);
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceUtilsGetLoadModuleMLengthByPolling);
 #endif
 
@@ -805,7 +1290,21 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+s32 sceUtilsGetLoadModuleNLength(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelWaitSema(D_00002994, 1, NULL) != 0)
+        goto end;
+    ret = func_0000006C(D_00006580, D_00006584, 0x50, buf, size, newSize, 0, D_000025E8, 0);
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceUtilsGetLoadModuleNLength);
 #endif
 
@@ -823,7 +1322,21 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+s32 sceUtilsGetLoadModuleNLengthByPolling(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelPollSema(D_00002994, 1) != 0)
+        goto end;
+    ret = func_0000006C(D_00006580, D_00006584, 0x50, buf, size, newSize, 1, D_000025E8, 0);
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceUtilsGetLoadModuleNLengthByPolling);
 #endif
 
@@ -839,7 +1352,23 @@ end:
         ret = -0x6D;
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+s32 sceMesgd_driver_102DC8AF(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelWaitSema(D_00002994, 1, NULL) != 0)
+        goto end;
+    ret = func_0000006C(D_000066F8, D_000066FC, 0x51, buf, size, newSize, 0, D_000025EC, 0);
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceMesgd_driver_102DC8AF);
 #endif
 
@@ -855,7 +1384,23 @@ end:
         ret = -0x6D;
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+s32 sceMesgd_driver_ADD0CB66(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelPollSema(D_00002994, 1) != 0)
+        goto end;
+    ret = func_0000006C(D_000066F8, D_000066FC, 0x51, buf, size, newSize, 1, D_000025EC, 0);
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceMesgd_driver_ADD0CB66);
 #endif
 
@@ -871,7 +1416,23 @@ end:
         ret = -0x6D;
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+s32 sceWmd_driver_7A0E484C(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelWaitSema(D_00002994, 1, NULL) != 0)
+        goto end;
+    ret = func_0000006C(D_000067A8, D_000067AC, 0x52, buf, size, newSize, 0, D_000025F0, 0);
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceWmd_driver_7A0E484C);
 #endif
 
@@ -887,7 +1448,23 @@ end:
         ret = -0x6D;
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+s32 sceWmd_driver_B7CE9041(void *buf, s32 size, s32 *newSize) {
+    s32 ret = -0x6C;
+
+    if (sceKernelPollSema(D_00002994, 1) != 0)
+        goto end;
+    ret = func_0000006C(D_000067A8, D_000067AC, 0x52, buf, size, newSize, 1, D_000025F0, 0);
+    if (sceKernelSignalSema(D_00002994, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceWmd_driver_B7CE9041);
 #endif
 
@@ -939,7 +1516,37 @@ end:
         ret = -0x6D;
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+s32 sceDbsvrGetData(u8 *out) {
+    s32 ret;
+    u32 i;
+
+    ret = -0x6C;
+    if (sceKernelWaitSema(D_00002998, 1, NULL) != 0)
+        goto end;
+    ret = sceUtilsBufferCopyWithRange(D_00002980, 0x14, NULL, 0, 0xE);
+    if (ret != 0) {
+        if (ret < 0)
+            ret = -0x65;
+        else if (ret == 0xC)
+            ret = -0x6B;
+        else
+            ret = -0x68;
+    } else {
+        for (i = 0; i < 0x14; i++)
+            out[i] = D_00002980[i];
+        ret = 0;
+    }
+    if (sceKernelSignalSema(D_00002998, 1) != 0)
+        ret = -0x6D;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mesg_led", sceDbsvrGetData);
 #endif
 

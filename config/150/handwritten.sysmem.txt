@@ -4,3 +4,6 @@ suspendIntr  # mfie/mtie .word + nop padding
 resumeIntr  # mtie .word + nop padding
 resumeIntrWithSync  # sync;nop;sync + mtie .word
 func_0000C99C  # mfie .word; jr
+# 1.50 sysmem: same words as the functions tagged in config/100/handwritten.sysmem.txt (relocated fields aside)
+sceSuspendForKernel_67B59042  # loads a0 and `j` into the middle of another function
+sceSuspendForKernel_B2C9640B  # moves a0->a1, loads a0 and `j` into another function
