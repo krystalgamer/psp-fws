@@ -224,11 +224,7 @@ s32 func_0000EBF4(Class_0001FC80 *obj, s32 job) {
         obj->tex = 0;
         return 0;
     }
-#if FW_VERSION >= 102
-    if (func_0000C868(obj->owner, &obj->tex, (void *)obj->unk1C->unkA20, obj->unk1C->unkA28, 0) == 0) {
-#else
     if (func_0000C868(obj->owner, &obj->tex, (void *)obj->unk1C->unkA20, obj->unk1C->unkA28) == 0) {
-#endif
         obj->tex = 0;
     }
     func_0000E618((SdSaveParam *)(obj->unk1C));

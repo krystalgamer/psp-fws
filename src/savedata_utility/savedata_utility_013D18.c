@@ -266,11 +266,7 @@ public:
 #endif
 
 #if FW_VERSION == 100
-#if FW_VERSION == 100
 s32 func_0000C868(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size_v) {
-#else
-s32 func_0000C868(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size_v, s32 unused) {
-#endif
     u32 size = (u32)size_v;
     if (buf == NULL || size == 0) {
         *out = (paf::Surface *)0;
