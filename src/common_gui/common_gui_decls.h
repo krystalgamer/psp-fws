@@ -517,7 +517,9 @@ extern void *D_00006228[];
 extern void *D_00006294[];
 extern s32 D_00006300;
 extern void *D_00007FD8[];
+#if FW_VERSION < 150 || FW_VERSION >= 200
 extern void *D_00008044[];
+#endif
 extern s32 D_000080B0;
 extern void *D_00007FF8[];
 extern void *D_00008064[];

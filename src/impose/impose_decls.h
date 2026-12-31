@@ -73,6 +73,41 @@ typedef struct {
     u32 microsecond;
 } ScePspDateTime;
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* a picture's place on the screen */
+typedef struct {
+    s32 x;
+    s32 y;
+    s32 w;
+    s32 h;
+} ImposeRect;
+
+/* flash0:/kd/resource/impose.rsc: palettes first, then one picture set per language */
+typedef struct {
+    s32 paletteNum;
+    s32 setNum;
+    s32 offsets[1]; /* from the file start: [paletteNum] palettes, [setNum] sets */
+} ImposeRscHeader;
+
+typedef struct {
+    s32 palette; /* palette index, bit 31: 8-bit pixels (else 4-bit) */
+    s32 unk4;
+    s32 x;
+    s32 y;
+    s32 w;
+    s32 h;
+    s32 offset; /* pixels, from the first entry */
+} ImposeRscPicture;
+
+typedef struct {
+    s32 pictureNum;
+    s32 pos1[2];
+    s32 pos2[2];
+    s32 unk14[12];
+    ImposeRscPicture pictures[1];
+} ImposeRscSet;
+#endif
+
 typedef struct {
     s32 evfId;
     s32 thid;
@@ -176,9 +211,10 @@ typedef struct {
     s32 unk124_150; /* fpl block */
     s32 unk128_150;
     s32 unk12C_150;
-    s32 unk130_150[52];
-    s32 unk200_150;
-    s32 unk204_150;
+    u16 *pics[10]; /* 0x130: the pictures of impose.rsc for the current language, decoded */
+    ImposeRect rects[10]; /* 0x158: where each picture goes */
+    s32 unk1F8_150[2]; /* x/y of the first button icon */
+    s32 unk200_150[2]; /* x/y of the second button icon */
     s32 unk208_150; /* language change pending */
     s32 unk20C_150; /* pending language */
     s32 unk210_150;

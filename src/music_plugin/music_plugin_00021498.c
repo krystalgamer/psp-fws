@@ -31,6 +31,7 @@ zero:
 
 #if FW_VERSION == 152
 extern "C" const double D_0005D278;
+
 extern "C" s32 func_00022A24(s32 *out, s32 ms) {
     s32 ret;
     if (ms == 0) {
@@ -54,7 +55,15 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00021498", D_0005D27C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_000215D0);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00021720);
+extern "C" s32 func_000268E4(s32 a, s32 b, s32 c, s32 d);
+
+extern "C" s32 func_00021720(void) {
+    s32 r = func_000219FC();
+    if (r == 0) {
+        r = func_000268E4(0xC02D, D_000617D0, 1, 0);
+    }
+    return r;
+}
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00021498", D_0005D294);
 
@@ -69,6 +78,7 @@ extern "C" s32 func_000266EC(s32, s32, s32, s32, void *);
 extern "C" s32 func_00024D58(const void *, s32, const char *, const char *);
 extern "C" s32 func_0002A5E4(void *, s32, const void *, s32);
 extern char D_0005D294[];
+
 extern "C" s32 func_00021760(s32 arg0, s32 arg1) {
     Msg21760 *m;
     s32 r = func_000219FC();
@@ -84,6 +94,7 @@ extern "C" s32 func_00021760(s32 arg0, s32 arg1) {
 }
 
 extern "C" void func_000297C0(s32);
+
 extern "C" void func_00021820(s32 arg0) {
     if (func_000219FC() == 0) {
         func_000297C0(arg0);
@@ -115,6 +126,7 @@ extern "C" s32 func_000218CC(void) {
 }
 
 extern "C" s32 func_0002444C(s32, s32, s32);
+
 extern "C" s32 func_00021928(s32 a, s32 b, s32 c) {
     if (a != 0 && b != 0) {
         if (c == 0) {
@@ -171,6 +183,7 @@ s32 func_00021A64(void) {
 }
 
 extern "C" void func_00026E68(void);
+
 extern "C" s32 func_00021A8C(void) {
     s32 r;
     func_00026E68();
@@ -189,6 +202,7 @@ s32 func_00021AD0(void) {
 extern char D_0005D2E4[];
 extern char D_0005D2FC[];
 extern "C" s32 func_00021D3C(void);
+
 extern "C" s32 func_00021B00(void) {
     if (func_00021D3C() != 0) {
         func_00024D58(D_0005D2E4, 0x7F, "ba_table_disable", D_0005D2FC);
@@ -202,8 +216,9 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00021498", D_0005D2FC);
 
 extern "C" s32 func_00022480(void);
 extern "C" s32 func_00024D58(const void *, s32, const char *, const char *);
-extern "C" s32 func_000268E4(s32 a, s32 b, s32 c, s32 d);
+
 extern char D_0005D2E4[];
+
 extern "C" s32 func_00021B50(void) {
     MusicThreadStatus st[4];
     if (func_00020300(st, D_000617D0) == 0) {
@@ -220,6 +235,7 @@ extern M2C_UNK D_0005D354;
 extern s32 D_00065BC4;
 extern s32 D_00061830;
 extern "C" void func_00022280(void);
+
 extern "C" s32 func_00021BC8(void) {
     s32 ptr;
     s8 i = 0;
@@ -257,6 +273,7 @@ extern const char D_0005D33C[];
 extern s32 D_00065BC4;
 extern s32 D_00061830;
 extern "C" void func_00022280(void);
+
 extern "C" s32 func_00021D3C(void) {
     func_000208E8(D_00065BC4, -1);
     func_000208E8(D_00061830, -1);
@@ -276,6 +293,7 @@ extern "C" s32 func_00021D3C(void) {
 
 extern "C" s32 func_00021E7C(u8, u8);
 extern "C" s32 func_00021F3C(u8, u8 *);
+
 extern "C" s32 func_00021E34(s32 arg0) {
     u8 sp;
     u8 c = arg0;
@@ -288,6 +306,7 @@ extern "C" s32 func_00021E34(s32 arg0) {
 
 extern u8 D_000620D0[][2];
 extern "C" void func_00022188(u8, u8, u8);
+
 extern "C" s32 func_00021E7C(u8 arg0, u8 arg1) {
     u8 *q;
     func_000208E8(D_00061830, -1);
@@ -308,6 +327,7 @@ extern "C" s32 func_00021E7C(u8 arg0, u8 arg1) {
 }
 
 extern "C" void func_00022188(u8, u8, u8);
+
 extern "C" s32 func_00021F3C(u8 arg0, u8 *arg1) {
     u8 *q;
     s32 ret;
@@ -335,7 +355,9 @@ extern "C" s32 func_00021F3C(u8 arg0, u8 *arg1) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00023500);
+s32 func_00022028(u8 arg0) {
+    return (D_000620D0[arg0][0] == 0xFF) << 1;
+}
 
 s32 func_00022050(u8 arg0) {
     return D_000620A8[arg0].unk0;
@@ -359,6 +381,7 @@ extern "C" void func_00022094(void) {
 
 extern "C" s32 func_00024D58(const void *, s32, const char *, const char *);
 extern "C" s32 func_00026B20(s32, s32 *, s32 *);
+
 extern "C" s32 func_000220F8(s32 arg0) {
     static const char fn[] = "ms_au_wait_buffer";
     s32 x;
@@ -375,6 +398,7 @@ extern "C" s32 func_000220F8(s32 arg0) {
 
 #define MU_EVT_F0 D_000617F0
 extern "C" s32 func_00024D58(const void *, s32, const char *, const char *);
+
 extern "C" void func_00022188(u8 a0, u8 a1, u8 a2) {
     u32 mask = 0;
     if (a0 == 0) {
@@ -428,6 +452,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00021498", D_0005D408);
 INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00022368);
 
 extern "C" s32 D_00061800, D_00061804, D_00061808, D_0006180C, D_00061810, D_00061814, D_00061818, D_0006181C, D_00061820;
+
 extern "C" s32 func_000223DC(void) {
     FileSlot22598 *slots = (FileSlot22598 *) &D_000620E0;
 
@@ -451,6 +476,7 @@ extern "C" s32 func_000223DC(void) {
 
 extern const char D_0005D458[];
 extern "C" s32 func_00024D58(const void *, s32, const char *, const char *);
+
 extern "C" s32 func_00022480(void) {
     u8 i;
     for (i = 0; i < 9; i++) {
@@ -508,6 +534,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00021498", D_0005D564);
 extern "C" s32 func_00023778(const char *, s8 *);
 extern "C" s32 func_000248FC(s32);
 extern "C" s32 func_00024D58(const void *, s32, const char *, const char *);
+
 extern "C" s32 func_00022B40(const char *arg0) {
     static const char fn[] = "ms_au_file_close";
     s8 idx;
@@ -536,6 +563,7 @@ extern "C" s32 func_00022B40(const char *arg0) {
 extern "C" s32 func_00023778(const char *, s8 *);
 extern "C" s32 func_000248FC(s32);
 extern "C" s32 func_00024D58(const void *, s32, const char *, const char *);
+
 extern "C" s32 func_00022C84(s32 arg0) {
     static const char fn[] = "ms_au_file_del_close";
     s8 idx;
@@ -569,6 +597,7 @@ extern "C" s32 func_00022C84(s32 arg0) {
 extern "C" s32 func_00023778(const char *, s8 *);
 extern "C" s32 func_00023DE4(s32, void *);
 extern "C" s32 func_000248FC(s32);
+
 extern "C" s32 func_00022DF8(s32 arg0, u8 arg1) {
     s8 idx;
     s32 r = func_00023778(arg0, &idx);
@@ -591,6 +620,7 @@ extern "C" s32 func_00022DF8(s32 arg0, u8 arg1) {
 
 extern "C" s32 func_00023778(const char *, s8 *);
 extern "C" s32 func_000248FC(s32);
+
 extern "C" s32 func_00022EC0(s32 arg0, s32 *arg1) {
     s8 idx;
     s32 r = func_00023778(arg0, &idx);
@@ -606,6 +636,7 @@ extern "C" s32 func_00022EC0(s32 arg0, s32 *arg1) {
 extern "C" s32 func_00023778(const char *, s8 *);
 extern "C" s32 func_00023DE4(s32, void *);
 extern "C" s32 func_000248FC(s32);
+
 extern "C" s32 func_00022F24(s32 arg0, u32 arg1, s32 arg2, u8 arg3) {
     s8 idx;
     s32 r = func_00023778(arg0, &idx);
@@ -631,6 +662,7 @@ extern "C" s32 func_00022F24(s32 arg0, u32 arg1, s32 arg2, u8 arg3) {
 extern "C" s32 func_00023778(const char *, s8 *);
 extern "C" s32 func_00023ED0(s32, void *, s32);
 extern "C" s32 func_000248FC(s32);
+
 extern "C" s32 func_00023030(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     s8 idx;
     s32 r = func_00023778(arg0, &idx);
@@ -654,6 +686,7 @@ extern "C" s32 func_00023030(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
 extern "C" s32 func_00023778(const char *, s8 *);
 extern "C" s32 func_00023D18(s32, void *, s32 *);
 extern "C" s32 func_000248FC(s32);
+
 extern "C" s32 func_0002310C(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     s8 idx;
     s32 r = func_00023778(arg0, &idx);
@@ -671,6 +704,7 @@ extern "C" s32 func_0002310C(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
 extern "C" s32 func_00023778(const char *, s8 *);
 extern "C" s32 func_00023E58(s32, void *, s32);
 extern "C" s32 func_000248FC(s32);
+
 extern "C" s32 func_000231CC(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     s8 idx;
     s32 r = func_00023778(arg0, &idx);
@@ -689,6 +723,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00023290);
 
 extern "C" s32 func_00023778(const char *, s8 *);
 extern "C" s32 func_000248FC(s32);
+
 extern "C" s32 func_00023430(s32 arg0, s32 *arg1) {
     s8 idx;
     s32 r = func_00023778(arg0, &idx);
@@ -704,6 +739,7 @@ extern "C" s32 func_00023430(s32 arg0, s32 *arg1) {
 
 extern "C" s32 func_00023778(const char *, s8 *);
 extern "C" s32 func_000248FC(s32);
+
 extern "C" s32 func_000234A4(s32 arg0, s32 *arg1) {
     s8 idx;
     s32 r = func_00023778(arg0, &idx);
@@ -741,6 +777,7 @@ extern char D_000621F0[];
 extern "C" s32 func_00023778(const char *, s8 *);
 extern "C" s32 func_00024044(s32 *, s32);
 extern "C" s32 func_000248FC(s32);
+
 extern "C" s32 func_0002363C(s32 arg0, s32 *arg1) {
     s8 idx;
     s32 r = func_00023778(arg0, &idx);
@@ -773,6 +810,7 @@ extern "C" s32 func_000236D4(u8 *arg0) {
 }
 
 extern "C" s32 func_000249E4(void *, s32);
+
 extern "C" s32 func_00023778(const char *arg0, s8 *arg1) {
     s32 r = 0x9278;
     s32 i = 0;
@@ -852,6 +890,7 @@ s32 func_00023A24(s32 arg0) {
 INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00023A2C);
 
 extern "C" s32 func_0002476C(void);
+
 extern "C" s32 func_00023B40(s32 *arg0, s32 arg1, const char *arg2) {
     SceIoStat st;
     s32 r;
@@ -892,7 +931,68 @@ extern "C" s32 func_00023C30(s32 arg0, s32 *arg1) {
     return func_00023870(r);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00023CA4);
+extern "C" s32 sceIoWrite(s32, const void *, s32);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00023D18);
+extern "C" s32 func_00023CA4(s32 arg0, s32 *arg1) {
+    s64 l = sceIoLseek(arg0, *(s64 *)&arg1[2] << 9, 0);
+    s32 r = (s32)l;
+    if (l >= 0) {
+        r = __builtin_allegrex_min(sceIoWrite(arg0, (void *)arg1[1], 0x200), 0);
+    }
+    return func_00023870(r);
+}
+
+extern "C" {
+s32 func_00028D78(s32, s32, s32, s32, s32, s32, s32, s32);
+s32 func_0002A5E4(void *, s32, const void *, s32);
+s32 func_00024D58(const void *, s32, const char *, const char *);
+s32 func_000266EC(s32, s32, s32, s32, void *);
+}
+
+extern "C" {
+s32 func_00024D58(const void *, s32, const char *, const char *);
+s32 func_00021D3C(void);
+}
+
+extern "C" s32 D_00065B84;
+
+extern "C" {
+s32 func_00024D58(const void *, s32, const char *, const char *);
+}
+
+extern "C" {
+extern s32 D_00065B84;
+s32 func_00024D58(const void *, s32, const char *, const char *);
+}
+
+extern "C" {
+s32 func_00023778(const char *, s8 *);
+s32 func_00023804(s8 *);
+s32 func_00023A2C(s32 *, void *, const char *, s32);
+s32 func_00023B40(s32 *, s32, const char *);
+s32 func_00023D18(s32, void *, s32 *);
+s32 func_0002A5E4(void *, s32, const void *, s32);
+s32 sce_paf_private_printf(const char *, ...);
+s32 func_000236D4(u8 *);
+s32 func_00024D58(const void *, s32, const char *, const char *);
+s32 func_000248FC(s32);
+}
+
+extern "C" s32 func_00023870(s32 arg0);
+
+s32 func_00023D18(s32 arg0, s32 *arg1, s32 *arg2) {
+    s32 r;
+    s64 l;
+    if (arg1 == 0 || arg1[1] == 0 || arg0 < 0 || arg2 == 0) {
+        sce_paf_private_printf("rwt:%p rwt->buff->:%p handle:%d n_bytes_read(ptr):%p\r\n", arg1, arg1[1], arg0, arg2);
+    }
+    l = sceIoLseek(arg0, *(s64 *)&arg1[2] << 14, 0);
+    r = (s32)l;
+    if (l >= 0) {
+        s32 t = sceIoRead(arg0, (void *)arg1[1], 0x4000);
+        *arg2 = t;
+        r = __builtin_allegrex_min(t, 0);
+    }
+    return func_00023870(r);
+}
 #endif

@@ -139,14 +139,12 @@ extern const float D_00007C18;
 #if FW_VERSION == 103
 extern const char D_00007C50[];
 #define CI_SYS_STR D_00007C50
-void func_00007480(paf::PhXmItem *, const paf::SurfaceRCPtr<paf::Surface> &, const paf::SurfaceRCPtr<paf::Surface> &, const vec4 &, const vec4 &, int, int);
-#define CI_SET_ANIM_ICON func_00007480
 #else
 extern const char D_00007C40[];
 #define CI_SYS_STR D_00007C40
+#endif
 void scePaf_515EE222(paf::PhXmItem *, const paf::SurfaceRCPtr<paf::Surface> &, const paf::SurfaceRCPtr<paf::Surface> &, const vec4 &, const vec4 &, int, int);
 #define CI_SET_ANIM_ICON scePaf_515EE222
-#endif
 }
 #define CI_F0 D_00007C04
 #define CI_F1 D_00007C08

@@ -5735,7 +5735,15 @@ struct VWStr178;
 void *func_000015C0(struct VStr178 *obj, const char *s, s32 n);
 #else
 M2C_UNK func_0000150C(s32, s32, s32);
+#if FW_VERSION >= 103 && FW_VERSION < 152
+void *func_000015C0(struct VStr178 *obj, const char *s, s32 n);
+#endif
+#if FW_VERSION == 152
+void *func_000015C0(struct VStr178 *obj, const char *s, s32 n);
+#endif
+#if FW_VERSION >= 201
 M2C_UNK func_000015C0(struct VStr178 *obj, s32, s32);
+#endif
 #endif
 void func_0000166C(MusicPlayerObj *arg0);
 void func_00001B64(void);
@@ -5988,6 +5996,9 @@ void func_0001D038(MusicMainObj *arg0, s32 arg1, s32 arg2);
 s32 func_0001D114(s32, s32);
 s32 func_0001D1B0(MusicMainObj *s32);
 s32 func_0001D230(s32, s32);
+#if FW_VERSION == 103
+void func_0001D3A8(s32 **arg0);
+#endif
 void func_0001D3D0(s32 **arg0);
 s32 func_0001D6A8(MusicPlayerObj *arg0, s32 arg1);
 s32 func_0001DC88(MusicVer201 *arg0);
@@ -6082,6 +6093,9 @@ s32 func_0001F910(MusicMainObj *arg0);
 s32 func_0001F918(MusicMainObj *arg0);
 s32 func_0001F92C(void);
 void func_0001F960(MusicThreadCtrl *arg0);
+#if FW_VERSION == 150
+void func_0001F980(void);
+#endif
 void func_0001F988(void);
 s32 func_0001F99C(s32);
 void func_0001F9F8(s32 msg);
@@ -6092,14 +6106,26 @@ void func_0001FB6C(s32 msg);
 void func_0001FBC0(s32 msg);
 void func_0001FBF8(s32 msg);
 void func_0001FC30(s32 msg);
+#if FW_VERSION == 103
+void func_0001FC54(MusicThreadCtrl *arg0);
+#endif
 void func_0001FC68(s32 msg);
+#if FW_VERSION == 103
+void func_0001FC88(MusicThreadCtrl *);
+#endif
 s32 func_0001FCBC(s32 arg0);
 s32 func_0001FCE8(s32 msg);
+#if FW_VERSION == 103
+void func_0001FCF8(MusicThreadCtrl *, s32, s32);
+#endif
 void func_0001FD60(s32 msg);
 void func_0001FDF4(s32 msg);
 void func_0001FE6C(s32 msg);
 void func_0001FEA4(s32 msg);
 void func_0001FEF8(void);
+#if FW_VERSION == 103
+void func_0001FF04(void);
+#endif
 void func_0001FF0C(void);
 s32 func_0001FF14(s32 msg);
 void func_0001FF84(s32 msg);
@@ -6157,7 +6183,13 @@ s32 func_00021AD0(void);
 s32 func_00021B00(void);
 s32 func_00021B50(void);
 s32 func_00021BC8(void);
+#if FW_VERSION == 152
+s32 func_00021CA0(MusicEvfStatus *st, s32 evf);
+#endif
 M2C_UNK func_00021E34(M2C_UNK);
+#if FW_VERSION == 152
+s32 func_00021FBC(MusicSemaStatus *st, s32 sema);
+#endif
 s32 func_00022050(u8 arg0);
 s32 func_000222D4(s32 arg0);
 s32 func_000222F8(void);
@@ -6693,9 +6725,15 @@ s32 func_00040804(s32, s32 *, s32 *);
 s32 func_00040878(struct Obj40878 *obj, u32 *out, s32 *err);
 s32 func_00040B88(struct Obj_40B88 *obj, u16 *out, s32 *err);
 s32 func_00040C64(struct Obj40C64 *obj, u32 *out, s32 *err);
+#if FW_VERSION == 152
+s32 func_00040DEC(PathItem_3DB2C *item);
+#endif
 s32 func_00040F30(struct Self40F30 *obj, u32 *outVal, s32 *outErr);
 void func_00041044(MusicMainObj *arg0, s32 arg1, s32 arg2);
 s32 func_000410C8(struct Self40F30 *obj, u32 *outVal, s32 *outErr);
+#if FW_VERSION == 150
+s32 func_0004125C(PathItem_3DB2C *item);
+#endif
 void func_00041384(s32 arg0);
 void func_000413A0(s32 arg0);
 void func_000413BC(s32 arg0, s32 *arg1, s32 *arg2);
@@ -7398,6 +7436,9 @@ void func_00058CA4(u32 arg0);
 s32 func_00058CC0(void);
 void func_00058CC8(void);
 void func_00058EE4(MusicMainObj *arg0, MusicMainObj *arg1);
+#if FW_VERSION == 103
+u8 *func_000590E4(void *, u32, u32, u32, s32 *);
+#endif
 s32 func_00059188(s32 arg0);
 void func_00059320(u32 arg0);
 s32 func_0005933C(void);
