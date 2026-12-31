@@ -164,9 +164,7 @@ s32 func_00012368(const char *name, s32 chunk) {
     }
     sce_paf_private_memset((s32) p, 0, sizeof(SuRdr));
     sce_paf_private_sprintf(p->dir, D_0002546C, name);
-#if FW_VERSION >= 150
     sceIoGetstat(path, (SceIoStat *)p->stat);
-#endif
     p->chunk = chunk;
     r = func_00012D4C(p, path);
     if (r < 0) {
@@ -392,11 +390,7 @@ s32 func_00012FE8(const char *dir, const char *tag, char *out, s32 b) {
 }
 #endif
 
-#if FW_VERSION == 152
-extern "C" s32 sceIoChstat(const char *path, void *st, s32 bits);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION == 150 || FW_VERSION == 152
 extern "C" s32 sceIoChstat(const char *path, void *st, s32 bits);
 #endif
 
@@ -415,11 +409,7 @@ extern "C" s32 func_00014CDC(const char *a, const char *b) {
 }
 #endif
 
-#if FW_VERSION == 152
-extern "C" s32 func_00014E38(const char *path, s32 depth);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION == 150 || FW_VERSION == 152
 extern "C" s32 func_00014E38(const char *path, s32 depth);
 #endif
 
@@ -428,19 +418,15 @@ extern "C" s32 func_000130FC(const char *name) {
     char src[0xE0];
     char dst[0xE0];
     char tmp[0x20];
-#if FW_VERSION >= 150
     SceIoStat st;
-#endif
     s32 r;
 
     sce_paf_private_sprintf(src, D_00025464, D_00025458, name);
     r = 0x80082106;
     if (__builtin_expect(func_00012FE8(D_00025458, "_DELETE_", (s32) tmp, 0x20) == 0, 1)) {
         sce_paf_private_sprintf(dst, D_00025464, D_00025458, tmp);
-#if FW_VERSION >= 150
         st.st_mode = 0x11FF;
         sceIoChstat(src, &st, 1);
-#endif
         r = sceIoRename(src, dst);
         if (r == 0) {
             r = func_00014E38(dst, 0);
@@ -507,18 +493,8 @@ fail:
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION == 150 || FW_VERSION == 152
 extern "C" s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
-#endif
-
-#if FW_VERSION == 150
-extern "C" s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
-
-
-
-
-
-
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
@@ -552,14 +528,10 @@ s32 func_00018E3C(const char *name) {
     if (sce_paf_private_memcmp("__SCE", name, 6) == 0) {
         return 0;
     }
-#if FW_VERSION >= 102
     if (name[0] == '_') {
         return 2;
     }
     return func_00018BF4(name, 0x20) != -1;
-#else
-    return name[0] == '_' ? 2 : 1;
-#endif
 }
 
 s32 func_00013480(void) {
@@ -681,15 +653,7 @@ s32 func_000138D0(const char *pDirName) {
     char path[0xE0];
 
     if (pDirName == NULL) {
-#if FW_VERSION == 100
-        sce_paf_private___assert(D_0002005C, 0x536, "sceSdIsExistDir", D_000254C4);
-#elif FW_VERSION == 102
-        sce_paf_private___assert(D_0002005C, 0x5C7, "sceSdIsExistDir", D_000254C4);
-#elif FW_VERSION == 103
-        sce_paf_private___assert(D_0002005C, 0x5DA, "sceSdIsExistDir", D_000254C4);
-#else
         sce_paf_private___assert(D_0002005C, 0x5F6, "sceSdIsExistDir", D_000254C4);
-#endif
     }
     sce_paf_private_sprintf(path, D_00025464, D_00025458, pDirName);
     if (func_000189DC(path) != 1 || func_00018E3C((s32) pDirName) == 0) {
@@ -712,32 +676,12 @@ s32 func_00013970(const char *pDirName, const char *pFileName) {
     char path[0x100];
 
     if (pDirName == NULL) {
-#if FW_VERSION == 100
-        sce_paf_private___assert(D_0002005C, 0x54F, "sceSdIsExistFile", D_000254C4);
-#elif FW_VERSION == 102
-        sce_paf_private___assert(D_0002005C, 0x5E0, "sceSdIsExistFile", D_000254C4);
-#elif FW_VERSION >= 150
         sce_paf_private___assert(D_0002005C, 0x60F, "sceSdIsExistFile", D_000254C4);
-#else
-        sce_paf_private___assert(D_0002005C, 0x5F3, "sceSdIsExistFile", D_000254C4);
-#endif
     }
     if (pFileName == NULL) {
-#if FW_VERSION == 100
-        sce_paf_private___assert(D_0002005C, 0x550, "sceSdIsExistFile", "pFileName != NULL");
-#elif FW_VERSION == 102
-        sce_paf_private___assert(D_0002005C, 0x5E1, "sceSdIsExistFile", "pFileName != NULL");
-#elif FW_VERSION >= 150
         sce_paf_private___assert(D_0002005C, 0x610, "sceSdIsExistFile", "pFileName != NULL");
-#else
-        sce_paf_private___assert(D_0002005C, 0x5F4, "sceSdIsExistFile", "pFileName != NULL");
-#endif
     }
-#if FW_VERSION == 100
-    sce_paf_private_sprintf(path, "%s/%s/%s", D_00025458, pDirName, pFileName);
-#else
     sce_paf_private_sprintf(path, (const char *) &D_0001FEF0, D_00025458, pDirName, pFileName);
-#endif
     if (func_000189DC(path) != 1) {
         if (((s32 (*)(const char *)) func_00013D7C)(pFileName) < 0) return -1;
         return 0;

@@ -190,35 +190,13 @@ extern "C" void func_00005D88(paf::PhWidget *w) {
 }
 #endif
 
-#if FW_VERSION == 103
-extern "C" void func_0000B498(Unk_D_0003089C *m);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" void func_00009D58(Unk_D_0003089C *m);
 extern "C" void func_000065D0(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
 
 extern "C" void func_00005D88(paf::PhWidget *w) {
     D_0003089C = new Unk_D_0003089C(D_0001A9C0, CastXmBar(w));
-    func_0000B498(D_0003089C);
-    if (D_0003089C->unkB8 != 0) {
-        paf::PhEvent ev;
-        ev.type = (ev.type & 0xFFFF0000) | 0x400;
-        ev.unkC = D_0003089C->unkB8->unk58();
-        ev.unk10 = 0;
-        func_0000775C(&ev);
-        ev.type = (ev.type & 0xFFFF0000) | 0x401;
-        ev.unkC = D_0003089C->unkB8->unk5C();
-        ev.unk10 = 0;
-        func_0000775C(&ev);
-    }
-    D_0003089C->xmbar->SetInterval(0x77, 16.66f, func_000065D0, D_0003089C->xmbar);
-}
-#endif
-
-#if FW_VERSION == 102
-extern "C" void func_0000B498(Unk_D_0003089C *m);
-extern "C" void func_000065D0(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
-
-extern "C" void func_00005D88(paf::PhWidget *w) {
-    D_0003089C = new Unk_D_0003089C(D_0001A9C0, CastXmBar(w));
-    func_0000B498(D_0003089C);
+    func_00009D58(D_0003089C);
     if (D_0003089C->unkB8 != 0) {
         paf::PhEvent ev;
         ev.type = (ev.type & 0xFFFF0000) | 0x400;
@@ -2035,37 +2013,19 @@ s32 func_000120FC(s32 mode) {
             view = paf::View::Find(D_00029F50);
             break;
         case 7:
-#if FW_VERSION >= 102
         case 8:
-#endif
             view = paf::View::Find(D_00029F88);
             break;
-#if FW_VERSION >= 102
         case 9:
-#else
-        case 8:
-#endif
             view = paf::View::Find(D_00029FE4);
             break;
-#if FW_VERSION >= 102
         case 10:
-#else
-        case 9:
-#endif
             view = paf::View::Find(D_0002A01C);
             break;
-#if FW_VERSION >= 102
         case 11:
-#else
-        case 10:
-#endif
             view = paf::View::Find(D_0002A058);
             break;
-#if FW_VERSION >= 102
         case 14:
-#else
-        case 13:
-#endif
             view = paf::View::Find(D_0002A098);
             break;
         }
@@ -2256,37 +2216,19 @@ s32 func_000120FC(s32 mode) {
             view = paf::View::Find(D_00029F50);
             break;
         case 7:
-#if FW_VERSION >= 102
         case 8:
-#endif
             view = paf::View::Find(D_00029F88);
             break;
-#if FW_VERSION >= 102
         case 9:
-#else
-        case 8:
-#endif
             view = paf::View::Find(D_00029FE4);
             break;
-#if FW_VERSION >= 102
         case 10:
-#else
-        case 9:
-#endif
             view = paf::View::Find(D_0002A01C);
             break;
-#if FW_VERSION >= 102
         case 11:
-#else
-        case 10:
-#endif
             view = paf::View::Find(D_0002A058);
             break;
-#if FW_VERSION >= 102
         case 14:
-#else
-        case 13:
-#endif
             view = paf::View::Find(D_0002A098);
             break;
         }
@@ -2313,11 +2255,7 @@ extern "C" void func_000110E0(s32, s32);
 extern "C" s32 func_00009DA8(s32 arg0, s32 job) {
     if (Job_isCanceled(job) == 0) {
         s32 p = (s32) D_0003089C;
-#if FW_VERSION == 152
-        func_000110E0(p, p + 0xCC);
-#else
         func_000110E0(p, p + 0xC8);
-#endif
         Job_isCanceled(job);
     }
     return 0;
@@ -2477,7 +2415,17 @@ s32 func_00008304(s32 kind) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00008304);
+s32 func_00008304(s32 kind) {
+    switch (kind) {
+    case 2:
+        return func_0000A620(D_0003089C, D_0003089C->unk4C == 7 ? 3 : 1);
+    case 3:
+        return func_0000A620(D_0003089C, D_0003089C->disc.unk102_50 == 8 ? 4 : 5);
+    case 4:
+        return func_0000A620(D_0003089C, 9);
+    }
+    return -1;
+}
 #endif
 
 #if FW_VERSION < 152
@@ -2497,7 +2445,19 @@ s32 func_0000837C(s32 kind) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000837C);
+s32 func_0000837C(s32 kind) {
+    switch (kind) {
+    case 1:
+        return func_0000A620(D_0003089C, 0);
+    case 2:
+        return func_0000A620(D_0003089C, 2);
+    case 3:
+        return func_0000A620(D_0003089C, 6);
+    case 4:
+        return func_0000A620(D_0003089C, 10);
+    }
+    return -1;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2742,7 +2702,7 @@ void func_0000B1BC(s32 arg0) {
     if (temp_a0 == 0) {
         D_0003089C->unk24 = (s32) (D_0003089C->unk24 | 2);
     }
-    func_00012304((s32) D_0003089C, temp_a0);
+    func_00012304(D_0003089C, temp_a0);
 }
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000B1F8);
@@ -2810,9 +2770,6 @@ void func_00014348(paf::View *view) {
         }
     }
     D_0001A9C0->unkBC = 0;
-#if FW_VERSION == 102
-    D_0001A9C0->unkA0 = 0;
-#endif
     D_0001A9C0->SetEventHandler(D_0001966C);
     D_0001A9C0->SetInterface(1, D_00019714);
 }

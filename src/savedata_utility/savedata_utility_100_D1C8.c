@@ -332,9 +332,7 @@ extern "C" s32 func_00009918(s32 err) {
         case (s32)0x8008400B:
             return 0x80102005;
         case (s32)0x8000021C:
-#if FW_VERSION >= 150
         case (s32)0x8001001C:
-#endif
             return 0x80101002;
         case (s32)0x80020321:
         case (s32)0x80020328:
@@ -352,23 +350,19 @@ extern "C" s32 func_00009918(s32 err) {
         case (s32)0x80082002:
         case (s32)0x8008200B:
         case (s32)0x80082101:
-#if FW_VERSION >= 150
         case (s32)0x80010005:
         case (s32)0x8001000D:
         case (s32)0x8008200D:
         case (s32)0x8008200E:
-#endif
             return 0x80102000;
         case (s32)0x80083001:
         case (s32)0x80083002:
         case (s32)0x80083003:
         case (s32)0x80083004:
         case (s32)0x8008300B:
-#if FW_VERSION >= 150
         case (s32)0x80083006:
         case (s32)0x80083007:
         case (s32)0x80083009:
-#endif
             return 0x80102006;
         case (s32)0x80083014:
         case (s32)0x80083015:
@@ -402,10 +396,8 @@ extern "C" s32 func_00009C04(u32 err, s32 mode) {
             case 0x80101005: ret = 0x80110384; break;
             case 0x80101008:
             case 0x80101009: ret = 0x80110385; break;
-#if FW_VERSION >= 150
             case 0x80102000:
             case 0x80102003: ret = 0x80110385; break;
-#endif
             case 0x80103008: ret = 0x80110388; break;
             case 0x80101081:
             case 0x80101083:
@@ -419,9 +411,7 @@ extern "C" s32 func_00009C04(u32 err, s32 mode) {
             case 0x80101001: ret = 0x80110301; break;
             case 0x80101003: ret = 0x80110302; break;
             case 0x80082101: ret = 0x80110305; break;
-#if FW_VERSION >= 150
             case 0x80102000: ret = 0x80110305; break;
-#endif
             case 0x80102006: ret = 0x80110306; break;
             case 0x80102005:
             case 0x80102101: ret = 0x80110307; break;
@@ -434,21 +424,16 @@ extern "C" s32 func_00009C04(u32 err, s32 mode) {
             case 0x80101001: ret = 0x80110341; break;
             case 0x80101003: ret = 0x80110342; break;
             case 0x80082101: ret = 0x80110345; break;
-#if FW_VERSION >= 150
             case 0x80102000: ret = 0x80110345; break;
-#endif
             case 0x80101008:
             case 0x80101009: ret = 0x80110345; break;
             case 0x80102005:
             case 0x80102101: ret = 0x80110347; break;
             case 0x80103008: ret = 0x80110348; break;
             case 0x80103009: ret = 1; break;
-#if FW_VERSION >= 150
             case 0x80102006:
-#endif
             default: return 0x8011034B;
         }
-#if FW_VERSION >= 150
     } else if (mode == 8) {
         switch (err) {
             case 0x80101001: ret = 0x801103C1; break;
@@ -465,7 +450,6 @@ extern "C" s32 func_00009C04(u32 err, s32 mode) {
             case 0x80102006:
             default: return 0x801103CB;
         }
-#endif
     }
     return ret;
 }

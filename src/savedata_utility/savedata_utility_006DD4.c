@@ -526,16 +526,7 @@ void func_0000A720(paf::PhWidget *w, paf::PhTimer *t, int id, struct SuA720 *o) 
     }
     s32 id1 = item->unk10;
     if (id1 == o->unk38->GetFocus()) {
-#if FW_VERSION >= 102
-        SuA720_Item *item2;
-        if (item->unk1C->state == 3) {
-            item2 = o->unk20->unk6C;
-        } else {
-            item2 = o->unk20->unk50;
-        }
-#else
         SuA720_Item *item2 = o->unk20->unk50;
-#endif
         if (item2 == 0) {
             w->KillTimerCB(0xCA);
             return;
@@ -769,16 +760,7 @@ void Class_00024F10::vfunc_last() {
     }
 #if FW_VERSION >= 102
     SuPageCtx *ctx;
-#if FW_VERSION >= 150
     if (func_0000A260((SuUtil1C_271 *)((SuPageCtx *)unk38)->unk24) == 1 && (ctx = (SuPageCtx *)unk38)->unk102_54 != 0) {
-#else
-    if (unk14 == (s32) 0x80101084) {
-        return;
-    }
-    ctx = (SuPageCtx *)unk38;
-    if (ctx->unk102_54 != 0) {
-        ctx->unk102_54 = 0;
-#endif
         func_0000ADC4((void *) unk34, (void (*)(void *, void *)) func_00001438, ctx, (void *) 0x8010300B);
     } else {
         func_0000ADC4((void *) unk34, (void (*)(void *, void *)) unk18, (void *) unk1C, &unk14);
@@ -2671,27 +2653,15 @@ void func_0000827C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     }
     SuEntry34 *e = func_000098BC(s->table, idx);
     func_0000BBD4((SdPreviewLoader *) ((SuJobCtx *)arg)->unk50, s, e, idx);
-#if FW_VERSION >= 150
-    w->SetInterval(0x65, 16.0f, func_0000BF98, ((SuJobCtx *)arg)->unk50);
-#else
     float f = D_0001F924;
     w->SetInterval(0x65, f, func_0000BF98, ((SuJobCtx *)arg)->unk50);
-#endif
     paf::View *v = ((paf::View *(*)(void *)) (*(void ***) s->host)[9])(s->host);
     paf::PhWidget *pg = (paf::PhWidget *) v->PageRoot((char const *) &D_0001F958);
     if (pg != 0) {
         pg->KillTimerCB(0xDC);
-#if FW_VERSION >= 150
-        pg->SetInterval(0xDC, 16.67f, func_00004498, s);
-#else
         pg->SetInterval(0xDC, f, func_00004498, s);
-#endif
         pg->KillTimerCB(0xCC);
-#if FW_VERSION >= 150
-        pg->SetInterval(0xCC, 16.67f, func_0000D338, s);
-#else
         pg->SetInterval(0xCC, f, func_0000D338, s);
-#endif
     }
 }
 #endif
@@ -2700,11 +2670,7 @@ void func_0000827C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009104);
 #endif
 
-#if FW_VERSION >= 250 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_);
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION == 103 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 270 || FW_VERSION == 271 || FW_VERSION == 280 || FW_VERSION == 281
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_);
 #endif
 

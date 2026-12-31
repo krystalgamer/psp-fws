@@ -136,12 +136,6 @@ extern const char D_0001ADA0[];
 extern const char D_0001ADB4[];
 extern "C" s32 func_000119C8(const char *);
 
-
-
-
-
-
-
 /* create ms0:/PSP and ms0:/PSP/SAVEDATA when they do not exist */
 extern "C" s32 func_000026B0(void) {
     s32 r;
@@ -422,9 +416,7 @@ extern "C" extern u16 D_00021808[];
 extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 alloc) {
     char tmp[0x40];
     SfFile *sfo = NULL;
-#if FW_VERSION >= 103
     s32 level;
-#endif
     void *entry;
     u32 sfoSize = 0;
     u8 *p;
@@ -446,12 +438,8 @@ extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
         }
         p += D_0002095C[i];
     }
-#if FW_VERSION >= 103
     level = data[0x500];
     if (func_0001C328(sfo, D_0002097C[i], &level, D_00021808[i], sizeof(level), D_0002095C[i]) != 0) {
-#else
-    if (func_0001C328(sfo, D_0002097C[i], data + 0x500, D_00021808[i], 1, D_0002095C[i]) != 0) {
-#endif
         goto fail;
     }
     func_0001C328(sfo, D_0002097C[4], D_000217A8[0], D_00021808[4], D_000217B8[0], D_0002095C[4]);
@@ -508,9 +496,7 @@ extern "C" extern u16 D_00021430[];
 extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 alloc) {
     char tmp[0x40];
     SfFile *sfo = NULL;
-#if FW_VERSION >= 102
     s32 level;
-#endif
     void *entry;
     u32 sfoSize = 0;
     u8 *p;
@@ -532,12 +518,8 @@ extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
         }
         p += D_0002095C[i];
     }
-#if FW_VERSION >= 102
     level = data[0x500];
     if (func_0001C328(sfo, D_0002097C[i], &level, D_00021430[i], sizeof(level), D_0002095C[i]) != 0) {
-#else
-    if (func_0001C328(sfo, D_0002097C[i], data + 0x500, D_00021430[i], 1, D_0002095C[i]) != 0) {
-#endif
         goto fail;
     }
     func_0001C328(sfo, D_0002097C[4], D_000213D0[0], D_00021430[4], D_000213E0[0], D_0002095C[4]);

@@ -147,3 +147,4 @@ sceVshCommonGui_5D36BCE6 = _ZN3vsh11ContentInfo4InfoEff;
 func_00012EA8 = func_00012894;
 __divdi3 = func_00020568;
 func_00004C6C = func_000049E4;
+func_0000D36C = _ZN15SdPreviewLoader11CalcDirSizeEiii;

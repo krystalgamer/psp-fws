@@ -58,8 +58,8 @@ segments:
       - [0x56AC, c, savedata_auto_dialog_100_4D74]
       - [0x6608, c, savedata_auto_dialog_100_5C50]
       - [0x8BF8, c, savedata_auto_dialog_100_809C]
-      - [0xC07C, c, savedata_auto_dialog_00B39C]
-      - [0xCD58, c, savedata_auto_dialog_00BFB4]
+      - [0xBFE0, c, savedata_auto_dialog_00B39C]
+      - [0xCCC4, c, savedata_auto_dialog_00BFB4]
       - [0xD300, c, savedata_auto_dialog_00C6BC]
       - [0x10DBC, c, savedata_auto_dialog_0101B4]
       - [0x10E00, c, savedata_auto_dialog_0101F8]
@@ -88,7 +88,11 @@ segments:
       - { start: 0x1FD8C, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x1FFBC, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x2017C, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x20180, type: .rodata, name: savedata_auto_dialog_100_809C, linker_section: .ctors }
+      - { start: 0x20184, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0x20188, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x2018C, type: .rodata, name: savedata_auto_dialog_100_809C, linker_section: .dtors }
+      - { start: 0x20190, type: rodata, name: dtors_end, linker_section: .dtors }
       - { start: 0x20194, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x20198, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x201CC, type: prxpad, order: .rodata }
@@ -96,7 +100,7 @@ segments:
       - [0x205F0, .rodata, savedata_auto_dialog_100_4D74]
       - [0x20628, .rodata, savedata_auto_dialog_100_5C50]
       - [0x2099C, .rodata, savedata_auto_dialog_100_809C]
-      - [0x20AD0, .rodata, savedata_auto_dialog_00C6BC]
+      - [0x20AC8, .rodata, savedata_auto_dialog_00C6BC]
       - [0x20CD0, .rodata, savedata_auto_dialog_0103E0]
       - [0x20DA8, .rodata, savedata_auto_dialog_011118]
       - [0x20E08, .rodata, savedata_auto_dialog_0114E8]
@@ -112,6 +116,8 @@ segments:
     bss_size: 0x74
     subsegments:
       - [0x213A0, data, savedata_auto_dialog_data]
-      - { start: 0x214E8, type: bss, vram: 0x21470 }
+      - { start: 0x214E8, type: bss, vram: 0x21470, name: bss_21470 }
+      - { start: 0x214E8, type: .bss, vram: 0x214BC, name: savedata_auto_dialog_100_809C }
+      - { start: 0x214E8, type: bss, vram: 0x214C0, name: bss_214C0 }
   - [0x214E8, bin, elf_trailer]
   - [0x2B8E0]

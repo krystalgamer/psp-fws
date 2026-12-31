@@ -61,7 +61,7 @@ segments:
       - [0x7000, c, savedata_plugin_0062DC]
       - [0xA55C, c, savedata_plugin_00CE3C]
       - [0xD0D4, c, savedata_plugin_00BFE8]
-      - [0xDE50, c, savedata_plugin_00CC00]
+      - [0xDDBC, c, savedata_plugin_00CC00]
       - [0xE408, c, savedata_plugin_00FC10]
       - [0x10994, c, savedata_plugin_011C54]
       - [0x11170, c, savedata_plugin_00FED4]
@@ -91,7 +91,11 @@ segments:
       - { start: 0x21624, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x218B4, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x21ADC, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x21AE0, type: .rodata, name: savedata_plugin_00CE3C, linker_section: .ctors }
+      - { start: 0x21AE4, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0x21AE8, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x21AEC, type: .rodata, name: savedata_plugin_00CE3C, linker_section: .dtors }
+      - { start: 0x21AF0, type: rodata, name: dtors_end, linker_section: .dtors }
       - { start: 0x21AF4, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x21AF8, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x21B2C, type: prxpad, order: .rodata }
@@ -99,8 +103,8 @@ segments:
       - [0x21F54, .rodata, savedata_plugin_002300]
       - [0x220D4, .rodata, savedata_plugin_005358]
       - [0x22550, .rodata, savedata_plugin_0062DC]
-      - [0x22668, .rodata, savedata_plugin_00CE3C]
-      - [0x22718, .rodata, savedata_plugin_00FC10]
+      - [0x22660, .rodata, savedata_plugin_00CE3C]
+      - [0x22710, .rodata, savedata_plugin_00FC10]
       - [0x22868, .rodata, savedata_plugin_011C54]
       - [0x228C8, .rodata, savedata_plugin_0126DC]
       - [0x228D8, .rodata, savedata_plugin_013D04]
@@ -118,6 +122,8 @@ segments:
     bss_size: 0x60
     subsegments:
       - [0x22FA0, data, savedata_plugin_data]
-      - { start: 0x23190, type: bss, vram: 0x23110 }
+      - { start: 0x23190, type: bss, vram: 0x23110, name: bss_23110 }
+      - { start: 0x23190, type: .bss, vram: 0x23150, name: savedata_plugin_00CE3C }
+      - { start: 0x23190, type: bss, vram: 0x23154, name: bss_23154 }
   - [0x23190, bin, elf_trailer]
   - [0x2E518]

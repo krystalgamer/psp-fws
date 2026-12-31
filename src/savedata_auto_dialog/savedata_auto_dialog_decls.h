@@ -2204,8 +2204,6 @@ s32 func_0000B2C4(s32, s32, s32, s32);
 s32 func_0000B2D0(s32, s32);
 void func_0000B35C(void);
 void func_0000B37C(void);
-void func_0000B39C(SuVec *arg0);
-void func_0000B428(SuVec *arg0);
 s32 func_0000B4A4(s32, s32, s32, s32);
 void func_0000B554(SuList *l);
 void func_0000B590(void **arg0);

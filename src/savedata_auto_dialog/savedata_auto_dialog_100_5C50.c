@@ -302,7 +302,6 @@ struct Sd642C { u8 pad0[0x1C]; SdView642C *unk1C; void *unk20; u8 pad24[4]; void
 #if FW_VERSION < 150
 extern "C" u16 D_0001FAB4[];
 
-
 extern "C" void sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *title, const u16 *text);
 
 extern "C" void func_0000623C(SuPageCtx *o, u32 mode) {
@@ -463,11 +462,7 @@ go:
     func_000082F8((Obj82F8 *)g, func_00001870(g));
 }
 
-#if FW_VERSION >= 102
-s32 SuPageCtx::DispatchMode(s32 job) {
-#else
 s32 SuPageCtx::DispatchMode() {
-#endif
     u8 b = 0;
     s32 r = func_0000189C((SdSaveParam *) unk54, &b);
     if (r < 0) {
@@ -482,11 +477,7 @@ s32 SuPageCtx::DispatchMode() {
     case 3:
         return UpdateList();
     case 4:
-#if FW_VERSION >= 102
-        return SetupList(job);
-#else
         return SetupList();
-#endif
     case 5:
         return PopulateList();
     case 6:
@@ -540,20 +531,11 @@ extern M2C_UNK D_0001ACB8;
 
 extern const float D_0001FC10;
 
-
 extern const float D_0001FC14;
-
 
 extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, struct SdAuto372C *o);
 
-
 struct Sd6A1C { u8 pad0[0x1C]; SdView642C *unk1C; SuListPage *unk20; u8 pad24[4]; void *unk28; s32 unk2C; u8 pad30[8]; paf::PhXmList *unk38; };
-
-
-
-
-
-
 
 /* load mode: fill the list, focus the stored item and ask before loading */
 s32 func_00006A1C(struct Sd6A1C *o, s32 a, s32 b) {
@@ -635,38 +617,6 @@ extern "C" u16 D_0001FBD0[];
 extern const float D_0001FC18;
 extern const float D_0001FC1C;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* save mode: one new-data item, then ask to save (mode 2) or to overwrite (mode 1) */
 s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b) {
     o->unk38->SetItemType(7, 0xFFFF);
@@ -693,11 +643,7 @@ s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b) {
     }
     if (page != 0) {
         func_0000CAE4(3, 1);
-#if FW_VERSION >= 102
-        func_0000CB64((SuStateObj *)o->unk2C, (s32)page->unk1D0, (s32) &sp, 0, (s32) func_0000898C, 5, 0, (s32) o);
-#else
         func_0000CB64((SuStateObj *)o->unk2C, (s32)page->unk1D0, (s32) &sp, 0, (s32) func_0000898C, 2, 0, (s32) o);
-#endif
     }
     return 0;
 }
@@ -710,20 +656,12 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_00006E94);
 #endif
 
 #if FW_VERSION == 100
-#if FW_VERSION >= 102
-s32 SuPageCtx::SetupList(s32 job) {
-#else
 s32 SuPageCtx::SetupList() {
-#endif
     s32 n;
     s32 lim;
     SdSaveParam *p = this->unk54;
 
-#if FW_VERSION >= 102
-    n = func_00009A68((struct Obj_9A68 *)this->table, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])p->unk60, func_0000BF88, job);
-#else
     n = func_00009A68((struct Obj_9A68 *)this->table, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])p->unk60);
-#endif
     if (n == 0) {
         return 0x80102101;
     }

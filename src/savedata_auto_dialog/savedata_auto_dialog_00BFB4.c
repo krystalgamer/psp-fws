@@ -40,6 +40,9 @@ void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
     }
 }
 
+#endif
+
+#if FW_VERSION < 150
 s32 SdPreviewLoader::CalcDirSize(s32 b, s32 x, s32 c) {
     SdPreviewLoader *self = this;
     s32 r;
@@ -51,12 +54,17 @@ s32 SdPreviewLoader::CalcDirSize(s32 b, s32 x, s32 c) {
         func_0000BD58((SuStateObj *)(self), 0x10);
         return -1;
     }
+#if FW_VERSION == 100
     sce_paf_private_printf("DIRSIZE : %d\n", r);
+#endif
     self->unk18 = r;
     func_0000BD58((SuStateObj *)(self), 8);
     return 0;
 }
 
+#endif
+
+#if FW_VERSION == 100
 extern const u32 D_0001FE84[3] = {0, 0, 0};
 #endif
 
@@ -139,23 +147,31 @@ s32 SdPreviewLoader::ClearSlot(s32 unused) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0000C378(paf::PhWidget *arg0, s32 arg1, s32 arg2, SdPreviewLoader *arg3) {
     if (arg3 == 0) {
         arg0->KillTimerCB(0x65);
         return;
     }
+#if FW_VERSION >= 102
+    if (arg3->owner->unk51 != 0) {
+        arg0->KillTimerCB(0x65);
+        return;
+    }
+#endif
     if (func_0000AFB8((SuStateObj *)(arg3->owner->jobMgr)) != 0) {
         arg0->KillTimerCB(0x65);
         return;
     }
+#if FW_VERSION >= 102
+    if (arg3->owner->unk53 != 0) {
+        arg0->KillTimerCB(0x65);
+        return;
+    }
+#endif
     func_0000C2A0(arg3, 0x65);
     arg0->KillTimerCB(0x65);
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C378);
 #endif
 
 #if FW_VERSION < 150
