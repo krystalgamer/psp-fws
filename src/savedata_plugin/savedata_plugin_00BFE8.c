@@ -485,10 +485,3 @@ extern "C" s32 func_0000F518(s32 job) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000CC00);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000DD4C);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000D36C);
-#endif

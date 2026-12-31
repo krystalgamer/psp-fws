@@ -2031,44 +2031,6 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FE30);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FE50);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000B2D0);
-
-void func_0000B35C(void) {
-    func_0000B2D0(1, 0xFFFF);
-}
-
-void func_0000B37C(void) {
-    func_0000B2D0(0, 0xFFFF);
-}
-
-void func_0000B39C(SuVec *arg0) {
-    arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
-}
-
-Arr_0000B39C::~Arr_0000B39C() {
-    if (this->data != 0) {
-        s32 i = this->count - 1;
-        if (i < 0) {
-            sce_paf_private_free2(this->data);
-        } else {
-            for (i = this->count - 1; i >= 0; i--) {
-                ((ListElem12 *) this->data)[i].~ListElem12();
-            }
-            sce_paf_private_free2(this->data);
-        }
-    }
-}
-
-void func_0000B428(SuVec *arg0) {
-    arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
-}
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 PafMutex D_00020A28("ScePafMutex");
 #endif

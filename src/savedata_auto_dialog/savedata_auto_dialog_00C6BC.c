@@ -1,3 +1,4 @@
+/* data-align: 8 */
 /* cflags[103]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[102]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
@@ -284,6 +285,13 @@ s32 func_0000CC48(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out_v, void *bu
     }
     return 1;
 }
+#endif
+
+/* header words of the vtable at D_0001FE90 */
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020A48);
+#elif FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020E10);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

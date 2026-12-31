@@ -322,6 +322,15 @@ s32 func_000098B8(SdSaveParam *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000098B8);
 #endif
 
+/* header words of the vtable at D_00022488 */
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_000225F0);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_000225E0);
+#endif
+
 #if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022488);
 
@@ -2208,11 +2217,11 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00021038);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022550);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 PafMutex D_00021CB4("ScePafMutex");
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000BF1C);
 
 void func_0000BFA8(void) {

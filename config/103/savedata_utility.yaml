@@ -63,7 +63,7 @@ segments:
       - [0xAE18, c, savedata_utility_010FEC]
       - [0xBD04, c, savedata_utility_00AFBC]
       - [0xC8F0, c, savedata_utility_00BBA8]
-      - [0xCA88, c, savedata_utility_00BBD4]
+      - [0xC9F4, c, savedata_utility_00BBD4]
       - [0xCF7C, c, savedata_utility_013D18]
       - [0xF410, c, savedata_utility_015C1C]
       - [0xFFE4, c, savedata_utility_0F298]
@@ -96,7 +96,11 @@ segments:
       - { start: 0x1FC18, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x1FE44, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x20004, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x20008, type: .rodata, name: savedata_utility_010FEC, linker_section: .ctors }
+      - { start: 0x2000C, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0x20010, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x20014, type: .rodata, name: savedata_utility_010FEC, linker_section: .dtors }
+      - { start: 0x20018, type: rodata, name: dtors_end, linker_section: .dtors }
       - { start: 0x2001C, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x20020, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x20054, type: prxpad, order: .rodata }
@@ -107,7 +111,7 @@ segments:
       - [0x20568, .rodata, savedata_utility_006DD4]
       - [0x20868, .rodata, savedata_utility_100_D1C8]
       - [0x208D8, .rodata, savedata_utility_010FEC]
-      - [0x20950, .rodata, savedata_utility_013D18]
+      - [0x20948, .rodata, savedata_utility_013D18]
       - [0x20A90, .rodata, savedata_utility_015C1C]
       - [0x20AF0, .rodata, savedata_utility_0F298]
       - [0x20B4C, .rodata, savedata_utility_016E94]
@@ -127,6 +131,8 @@ segments:
     bss_size: 0x54
     subsegments:
       - [0x21230, data, savedata_utility_data]
-      - { start: 0x21360, type: bss, vram: 0x212E0 }
+      - { start: 0x21360, type: bss, vram: 0x212E0, name: bss_212E0 }
+      - { start: 0x21360, type: .bss, vram: 0x21314, name: savedata_utility_010FEC }
+      - { start: 0x21360, type: bss, vram: 0x21318, name: bss_21318 }
   - [0x21360, bin, elf_trailer]
   - [0x2B46C]

@@ -57,6 +57,9 @@ void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
 #endif
 }
 
+#endif
+
+#if FW_VERSION < 250
 s32 SdPreviewLoader::CalcDirSize(s32 b, s32 x, s32 c) {
     s32 r;
     func_0000B978((SuStateObj *)(this), 4);
@@ -75,6 +78,9 @@ s32 SdPreviewLoader::CalcDirSize(s32 b, s32 x, s32 c) {
     return 0;
 }
 
+#endif
+
+#if FW_VERSION == 100
 extern const u32 D_0001FA4C[3] = {0, 0, 0};
 #endif
 

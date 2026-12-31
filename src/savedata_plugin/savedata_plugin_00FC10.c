@@ -1,3 +1,4 @@
+/* data-align: 8 */
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -151,6 +152,17 @@ s32 func_0000D850(SpDlg103 *arg0) {
 void func_00010260(void *arg0) {
     ((SpDlg103 *)arg0)->unk0C = 0;
 }
+#endif
+
+/* header words of the vtable at D_00022560 */
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000216D0);
+#elif FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00021D78);
+#elif FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00022560_hdr);
+#elif FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00022690);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

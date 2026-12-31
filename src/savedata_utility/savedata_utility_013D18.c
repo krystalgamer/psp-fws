@@ -1,3 +1,4 @@
+/* data-align: 8 */
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -175,6 +176,17 @@ void func_0000C824(SuStateObj *arg0) {
 void func_0000C860(void *arg0) {
     ((SuUtilDlg103 *)arg0)->unk0C = 0;
 }
+#endif
+
+/* header words of the vtable at D_00025148 */
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00020500);
+#elif FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_000208C8);
+#elif FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021BB8);
+#elif FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021BA8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250

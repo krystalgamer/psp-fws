@@ -71,6 +71,3 @@ void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBA8", func_0000BCA8);
-#endif

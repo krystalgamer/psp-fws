@@ -257,35 +257,6 @@ extern "C" void func_00009868(s32 arg0, VWStr *arg1, s32 arg2, s32 arg3);
 extern "C" void func_00006A64(s32, struct Obj6A64 *, s32, u32);
 extern M2C_UNK D_00022200;
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* answer of the copy-ask dialog (mode 1 or 2): show the progress text and start the job, or go back */
 extern "C" void func_00007B18(s32 cancel, SuPageCtx *ctx) {
     if (ctx == NULL) {
@@ -1690,7 +1661,86 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009B08);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008E44);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000091A4);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00006A08(SuListPage *);
+extern "C" void sceVshCommonGui_01B60A5C(void *, float, float);
+namespace vsh {
+class ContentInfo {
+public:
+    void Hide(float time, float delay);
+    void ShowMotion(float time, float delay) { sceVshCommonGui_01B60A5C(this, time, delay); }
+};
+}
+extern "C" extern char D_000223B4[];
+extern "C" extern char D_000223C8[];
+struct Sd91A4Host {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual void v1C();
+    virtual void v20();
+    virtual paf::View *GetView();
+    inline void ClosePage(paf::View *v, const char *a, const char *b) {
+        func_00011224((SuOptionMenu *)(this), (s32)v, (s32)a, (s32)b);
+    }
+};
+
+struct Sd91A4Sub58 {
+    u8 pad0[0x1C];
+    vsh::ContentInfo *f1C;
+};
+
+struct Sd91A4Sub20 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v10(void *);
+    u8 pad4[0x50];
+    s32 f54;
+    Sd91A4Sub58 *Item() { return f58; }
+    Sd91A4Sub58 *f58;
+};
+
+struct Sd91A4 {
+    u8 pad0[0x1C];
+    Sd91A4Host *f1C;
+    Sd91A4Sub20 *f20;
+    u8 pad24[4];
+    void *f28;
+    void *f2C;
+    u8 pad30[8];
+    paf::PhXmList *f38;
+};
+/* close the option menu after its item was deleted: drop the list entry, bring the list and the info pane back */
+extern "C" void func_000091A4(s32, struct Sd91A4 *o) {
+    if (o == 0) return;
+    paf::PhXmList *l = o->f38;
+    l->DeleteItem(l->GetFocus(), 0.0f);
+    o->f38->ShowItems(200.0f, 0.0f);
+    if (__builtin_expect(o->f20->f58->f1C != 0, 1)) {
+        o->f20->f58->f1C->Hide(0.0f, 0.0f);
+        o->f20->f58->f1C->ShowMotion(200.0f, 0.0f);
+    }
+    func_00010260(o->f2C);
+    func_00010104(2, false);
+    o->f1C->v1C();
+    Sd91A4Host *h = o->f1C;
+    h->ClosePage(h->GetView(), D_000223B4, D_000223C8);
+    if (__builtin_expect(func_00009FAC((SuStateObj *)(o->f28)) != 0, 1)) {
+        o->f38->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
+        o->f38->SetPos(vec4(-148.0f, 0.0f, 0.0f, 1.0f));
+        func_000022C8(3);
+        void *root = o->f1C->GetView()->PageRoot(D_000223C8);
+        if (__builtin_expect(root != 0, 0)) {
+            o->f20->f54 = -1;
+            o->f20->v10(root);
+            func_00006A08((SuListPage *)o->f20);
+        }
+    }
+    func_00001E10(1);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_0000A144);
 
@@ -1994,5 +2044,81 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009414);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008E44);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000091A4);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" void sceVshCommonGui_01B60A5C(void *, float, float);
+namespace vsh {
+class ContentInfo {
+public:
+    void Hide(float time, float delay);
+    void ShowMotion(float time, float delay) { sceVshCommonGui_01B60A5C(this, time, delay); }
+};
+}
+extern "C" extern char D_000223B4[];
+extern "C" extern char D_000223C8[];
+struct Sd91A4Host {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual void v1C();
+    virtual void v20();
+    virtual paf::View *GetView();
+    inline void ClosePage(paf::View *v, const char *a, const char *b) {
+        func_00011224((SuOptionMenu *)(this), (s32)v, (s32)a, (s32)b);
+    }
+};
+
+struct Sd91A4Sub58 {
+    u8 pad0[0x1C];
+    vsh::ContentInfo *f1C;
+};
+
+struct Sd91A4Sub20 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v10(void *);
+    u8 pad4[0x50];
+    s32 f54;
+    Sd91A4Sub58 *Item() { return f58; }
+    Sd91A4Sub58 *f58;
+};
+
+struct Sd91A4 {
+    u8 pad0[0x1C];
+    Sd91A4Host *f1C;
+    Sd91A4Sub20 *f20;
+    u8 pad24[4];
+    void *f28;
+    void *f2C;
+    u8 pad30[8];
+    paf::PhXmList *f38;
+};
+/* close the option menu after its item was deleted: drop the list entry, bring the list and the info pane back */
+extern "C" void func_000091A4(s32, struct Sd91A4 *o) {
+    if (o == 0) return;
+    paf::PhXmList *l = o->f38;
+    l->DeleteItem(l->GetFocus(), 0.0f);
+    o->f38->ShowItems(200.0f, 0.0f);
+    if (__builtin_expect(o->f20->f58->f1C != 0, 1)) {
+        o->f20->f58->f1C->Hide(0.0f, 0.0f);
+        o->f20->f58->f1C->ShowMotion(200.0f, 0.0f);
+    }
+    func_00010260(o->f2C);
+    func_00010104(2, false);
+    o->f1C->v1C();
+    Sd91A4Host *h = o->f1C;
+    h->ClosePage(h->GetView(), D_000223B4, D_000223C8);
+    if (__builtin_expect(func_00009FAC((SuStateObj *)(o->f28)) != 0, 1)) {
+        o->f38->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
+        o->f38->SetPos(vec4(-148.0f, 0.0f, 0.0f, 1.0f));
+        func_000022C8(3);
+        void *root = o->f1C->GetView()->PageRoot(D_000223C8);
+        if (__builtin_expect(root != 0, 0)) {
+            o->f20->f54 = -1;
+            o->f20->v10(root);
+            func_00006048((SuListPage *)o->f20);
+        }
+    }
+    func_00001E10(1);
+}
+#endif
+

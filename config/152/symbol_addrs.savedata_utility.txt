@@ -897,7 +897,6 @@ D_000214E8_v152 = 0x000214E8; // rom:0x21568
 D_00021770_v152 = 0x00021770; // rom:0x217F0
 D_00021BE4_v152 = 0x00021BE4; // rom:0x21C64
 D_00021EC4_v152 = 0x00021EC4; // rom:0x21F44
-D_000225BC_v152 = 0x000225BC;
 // shared names (tools/add_version.py) end
 _ZN14Class_000252B8D2Ev = 0x0000FF10; // type:func
 _ZN14Class_000252B8D1Ev = 0x0000FF4C; // type:func
@@ -961,3 +960,4 @@ _ZN14Class_000250F0C1Eibb = 0x0000A168; // type:func
 _ZN14Class_000243B0C2Ev = 0x000004CC; // type:func
 _ZN14Class_000243B0C1Ev = 0x00000508; // type:func
 D_000212DC = 0x000212DC;
+D_000205B8 = 0x000225BC; // size:0x4

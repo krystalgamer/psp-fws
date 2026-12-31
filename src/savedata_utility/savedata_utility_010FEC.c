@@ -889,11 +889,11 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_0001F9F8);
 INCLUDE_RODATA("nonmatchings/savedata_utility_010FEC", D_00025138);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 PafMutex D_000205B8("ScePafMutex");
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000AEF0);
 
 void func_0000AF7C(void) {
