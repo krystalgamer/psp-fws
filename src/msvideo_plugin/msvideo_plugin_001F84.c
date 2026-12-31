@@ -270,9 +270,28 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002188);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000021FC);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002254);
+#if FW_VERSION == 103
+void func_00002254(paf::View *view) {
+    D_00065DDC = (s32) view;
+    paf::View *sys = (paf::View *) paf::View::Find(D_000615DC);
+    if (sys != 0) {
+        MvViewHooks *hooks = (MvViewHooks *) sys->GetInterface(1);
+        if (hooks != 0) {
+            hooks->unk1C(view);
+            hooks->unk20(view);
+        }
+    }
+    view->unkBC = 0;
+    view->SetEventHandler(D_000493F8);
+    view->SetInterface(1, D_0004959C);
+}
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002254);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000230C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000024A8);
@@ -300,14 +319,17 @@ extern s32 D_000496D4;
 void *operator new(unsigned int);
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern s32 D_0004CE98;
 extern "C" void func_00002A14(void *, s32);
-#elif FW_VERSION >= 103
+#endif
+
+#if FW_VERSION == 103
 extern s32 D_0004C018;
 extern "C" void func_00002A14(void *, s32);
 #endif
+
+#if FW_VERSION < 201
 extern "C" s32 func_000028A8(s32 arg0) {
 #if FW_VERSION >= 150
     if (D_0004CE98 == 0 && __builtin_expect(arg0 != 0, 1)) {
@@ -742,6 +764,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000290C);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002A14);
 
 extern s32 D_0004C018;
+
 Class_00061910_2::~Class_00061910_2() {
     Cleanup(1);
     if (this->unkC) {
@@ -926,6 +949,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000290C);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002A14);
 
 extern s32 D_0004CE98;
+
 Class_00061910_3::~Class_00061910_3() {
     if (this->unk8) {
         delete this->unk8;
@@ -1208,15 +1232,17 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000043D4);
 extern "C" void func_0001C8A4(s32, s32);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0000399C(s32, s32);
 extern "C" void func_00003AA0(s32);
-#else
+#endif
+
+#if FW_VERSION == 103
 extern "C" void func_000038B0(s32, s32);
 extern "C" void func_000039B4(s32);
 #endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_00003E9C(VideoStateObj *arg0) {
 #if FW_VERSION >= 150
     if (*((u8 *) arg0 + 0x88) == 0) {

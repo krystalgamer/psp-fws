@@ -25,7 +25,32 @@ Class_000643C8::~Class_000643C8() {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_000242B0);
+inline void CEvent::Clear(s32 pattern) { func_00025324(id, pattern); }
+
+inline void CEvent::Wait(s32 pattern, s32 mode, u32 *out) { func_0002534C(id, pattern, mode, out); }
+
+s32 CMsgQue::Pop(CMsg *msg) {
+    s32 got = 0;
+    CEvent *ev = &this->ev;
+    while (!got) {
+        this->mtx.Lock();
+        ev->Clear(-4);
+        s32 h = this->head;
+        if (h != this->tail) {
+            s32 next = h + 1;
+            this->head = next;
+            *msg = this->buf[h];
+            got = 1;
+            if (next >= this->cap) this->head = 0;
+        }
+        this->mtx.Unlock();
+        if (!got) {
+            u32 dummy = 0;
+            ev->Wait(3, 0x11, &dummy);
+        }
+    }
+    return got;
+}
 #endif
 
 /* compiler[280-352]: 1.9.2 */
@@ -110,9 +135,7 @@ Class_000643D8::~Class_000643D8() {
 #if FW_VERSION < 201
 void func_0001D0D4(...) {
 }
-#endif
 
-#if FW_VERSION < 201
 Class_00064400::Class_00064400(s32 arg1, s32 arg2) {
 #if FW_VERSION == 100
     func_000240E8((s32) (((char *)this + 0x14)), 0x10, arg1, arg2);
@@ -339,9 +362,7 @@ bool CThread::Start(const char *name, int stack) {
 
 #if FW_VERSION < 201
 extern "C" s32 func_000260B8(s32);
-#endif
 
-#if FW_VERSION < 201
 s32 func_00024B68(s32 *a0) {
     s32 r = 0;
 #if FW_VERSION < 150
@@ -740,9 +761,7 @@ s32 func_00025324(s32 arg0, s32 arg1) {
 }
 
 extern "C" s32 sceKernelWaitEventFlag(s32 id, u32 bits, u32 wait, u32 *out, u32 *to);
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_0002534C(s32 id, s32 bits, s32 mode, s32 *out) {
     s32 r;
     u32 w = (mode << 1) & 0x20;
@@ -762,11 +781,43 @@ extern "C" s32 func_0002534C(s32 id, s32 bits, s32 mode, s32 *out) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0002534C);
+extern "C" s32 func_0001DD20(s32 id, s32 bits, s32 mode, s32 timeout, s32 *out) {
+    s32 r = 0;
+    u32 w = 0;
+    if (mode & 0x10) w = 0x20;
+    switch (mode & 1) {
+    case 0:
+        break;
+    case 1:
+        w |= 1;
+        break;
+    default:
+        return -0x11;
+    }
+    s32 e = sceKernelWaitEventFlag(id, bits, w, (u32 *)out, (u32 *)&timeout);
+    if (e != 0) r = (e == (s32)0x800201A8) ? -0x32 : -5;
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_000205C8);
+extern "C" s32 sceKernelPollEventFlag(s32 id, u32 bits, u32 wait, u32 *out);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00020640);
+extern "C" s32 func_0001DDA4(s32 id, s32 bits, s32 mode, s32 *out) {
+    s32 r;
+    u32 w = 0;
+    if (mode & 0x10) w = 0x20;
+    switch (mode & 1) {
+    case 0:
+        break;
+    case 1:
+        w |= 1;
+        break;
+    default:
+        return -0x11;
+    }
+    r = 0;
+    if (sceKernelPollEventFlag(id, bits, w, (u32 *)out) != 0) r = -5;
+    return r;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -791,13 +842,9 @@ extern "C" s32 func_0001DD20(s32 id, s32 bits, s32 mode, s32 timeout, s32 *out) 
     if (e != 0) r = (e == (s32)0x800201A8) ? -0x32 : -5;
     return r;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 sceKernelPollEventFlag(s32 id, u32 bits, u32 wait, u32 *out);
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_0001DDA4(s32 id, s32 bits, s32 mode, s32 *out) {
     s32 r;
     u32 w = 0;
@@ -934,7 +981,11 @@ extern "C" void *func_00025BF4(struct List_25BF4 *obj, s32);
 extern "C" s32 func_00025708(s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_000254FC(s32 arg0, s32 *arg1);
+#endif
+
+#if FW_VERSION < 201
 extern "C" s32 func_00025708(s32 arg0) {
     s32 x;
     s32 *obj = (s32 *) func_000254FC(arg0, &x);
@@ -949,18 +1000,10 @@ extern "C" s32 func_00025708(s32 arg0) {
     func_000267E4((s32) "OSW_ER osw_mutex_destroy(long unsigned int)", (s32) "../video_plugin/VideoCore/Shell/OsWrap/psp/OsWrapApi_Mtx.cpp", 0x8B, (s32) "pItem != NULL");
     return -5;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00025708);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 sceKernelGetThreadId(void);
 struct Mtx_257A0 { s32 sema; s32 evf; s32 owner; };
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_000257A0(s32 id) {
     u32 tmp;
     u32 out;
@@ -988,17 +1031,9 @@ extern "C" s32 func_000257A0(s32 id) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_000257A0);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 sceKernelGetThreadId(void);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0001E23C(s32 arg0) {
     s32 x;
     s32 r = 0;
@@ -1018,19 +1053,11 @@ extern "C" s32 func_0001E23C(s32 arg0) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0001E23C);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 sceKernelWaitSema(s32 id, s32 n, void *t);
 extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
 extern "C" s32 sceKernelGetThreadId(void);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00025940(s32 a) {
     s32 sp[4];
     s32 r = 0;
@@ -1049,18 +1076,10 @@ extern "C" s32 func_00025940(s32 a) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00025940);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 sceKernelWaitSema(s32 id, s32 n, void *t);
 extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0001E38C(void *a) {
     s32 sp[4];
     s32 r = 0;
@@ -1075,13 +1094,7 @@ extern "C" s32 func_0001E38C(void *a) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0001E38C);
-#endif
-
-#if FW_VERSION < 201
 s32 func_0001E408(void) {
     return -9;
 }
@@ -1641,9 +1654,7 @@ extern "C" s32 func_000264EC(s32 arg0, s32 arg1) {
         ((Class_00064930 *)&D_000CD70C)->Class_00064930::~Class_00064930();
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0001EF04(void) {
     func_000264EC(1, 0xFFFF);
 }

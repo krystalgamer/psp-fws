@@ -125,9 +125,7 @@ s32 func_00011E4C(s32 arg0) {
     func_000250F0(arg0 + (0x7B0 + LAYOUT_103_P56));
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_0001636C(s32 a0, u32 a1, s32 a2, s32 a3) {
     s32 *p = (s32 *)(a1 * 12 + a0);
     s32 r = 1;
@@ -163,11 +161,7 @@ s32 func_00011EA0(MsvCoreState *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00013570);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 103 && FW_VERSION < 152
 void func_00013E04(MsvCoreState *arg0, s32 arg1) {
     func_00022B20((s32) ((u8 *)arg0 + 0x44), arg1);
     arg0->unkA2C = arg0->unkA2C + 1;
@@ -189,9 +183,7 @@ void func_000163A0(s32 a) { func_00020180(a + 0x40); }
 void func_00011EE0(s32 arg0) {
     func_00020A6C(arg0 + (PAF_BASE_SIZE + 0x8));
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_00011EFC(s32 a) {
     return ((s32 (*)(s32, s32))func_00022190)(a + (0x200 + LAYOUT_103_P12), 0x800);
 }
@@ -219,7 +211,6 @@ s32 func_00011F58(O11F58 *o, I11F58 *out) {
     *(B28 *)out = o->x7BC;
     return func_0001FFF4((struct O1FFF4 *)o->x40, (s32 *)out->x24);
 }
-
 #endif
 
 #if FW_VERSION < 201

@@ -48,14 +48,16 @@ s32 func_00039020(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0002F860(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0 == 0) {
         return 4;
     }
     return func_0003A540(arg0, arg1, arg2, arg3);
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0002F88C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0 == 0) {
         return 4;
@@ -81,9 +83,12 @@ s32 func_00036EF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0002ECE8);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0002ED14);
+extern "C" s32 func_0002ED14(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    if (arg0 == 0) {
+        return 4;
+    }
+    return func_0003A5D8(arg0, arg1, arg2, arg3);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -919,9 +924,6 @@ static inline bool IsLeapYear(u16 year) {
 }
 
 /* converts a date to seconds since 1904-01-01, the time base of MP4 files */
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 func_00039CC4(MsvDate *date, u32 *out) {
     MsvMonthDays month = D_00065454;
     u16 i;                          /* the year, then the month */
@@ -970,9 +972,106 @@ extern "C" s32 func_00039CC4(MsvDate *date, u32 *out) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_00039CC4);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_00039FE8);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* compiler[280-352]: 1.9.2 */
+/* cflags[100]: -O2 */
+#include "common.h"
+#include "msvideo_plugin_decls.h"
+struct Days12_39FE8 {
+    u8 d[12];
+};
+extern const Days12_39FE8 D_0006546C;
+struct DateTime39FE8 {
+    u16 sec;
+    u16 min;
+    u16 hour;
+    u16 day;
+    u16 month;
+    u16 year;
+};
 
+extern "C" s32 func_00039FE8(u32 secs, DateTime39FE8 *out) {
+    Days12_39FE8 days = D_0006546C;
+    u16 year = 1904;
+    s32 done = 0;
+    s32 leap;
+    while (!done) {
+        u32 yrSecs;
+        if ((year % 4) == 0 && (year % 400) != 100 && (year % 400) != 200 && (year % 400) != 300) {
+            yrSecs = 0x1E28500;
+            leap = 1;
+        } else {
+            yrSecs = 0x1E13380;
+            leap = 0;
+        }
+        if (secs >= yrSecs) {
+            secs -= yrSecs;
+            year++;
+        } else {
+            out->year = year;
+            done = 1;
+        }
+    }
+    for (u16 m = 0; m < 12; m++) {
+        u32 monSecs;
+        if (m == 1 && leap == 1) {
+            monSecs = 0x263B80;
+        } else {
+            monSecs = days.d[m] * 0x15180;
+        }
+        if (secs >= monSecs) {
+            secs -= monSecs;
+        } else {
+            out->month = m + 1;
+            m = 12;
+        }
+    }
+    out->day = (secs / 0x15180) + 1;
+    secs -= (out->day - 1) * 0x15180;
+    out->hour = secs / 0xE10;
+    secs -= out->hour * 0xE10;
+    out->min = secs / 60;
+    secs -= out->min * 60;
+    out->sec = secs;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_00039FE8);
+#endif
+
+#if FW_VERSION == 103
+extern "C" s32 func_00013AF0(void *, u32, s32);
+#endif
+
+#if FW_VERSION == 150
+extern "C" s32 func_00013AF0(void *, u32, s32);
+#endif
+
+#if FW_VERSION == 152
+
+extern "C" s32 func_00013AF0(void *, u32, s32);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 VideoStateObj::SeekStream(u32 off) {
+    s32 r;
+    if (off == 0xFFFFFFFF) {
+        r = func_00013AF0(this, 0x7FFFFFFF, 0);
+        r += func_00013AF0(this, 0x7FFFFFFF, 1);
+        r += func_00013AF0(this, 1, 1);
+    } else if ((s32) off < 0) {
+        r = func_00013AF0(this, 0x7FFFFFFF, 0);
+        r += func_00013AF0(this, off - 0x7FFFFFFF, 1);
+    } else {
+        r = func_00013AF0(this, off, 0);
+    }
+    return (r != 0) ? 2 : 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0003A1CC);
 #endif
 
@@ -1019,11 +1118,15 @@ extern "C" void func_0003A288(u8 *dst, u8 *src, s32 len_) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+extern "C" s32 func_0002D220(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4);
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0003073C);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0002D220(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4) {
     u32 s = a0;
     if (~a1 < s) return 0x1018;
@@ -1042,7 +1145,207 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_000229AC);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0002D26C);
+struct S290_2D26C {
+    s32 f0;
+    s32 f4, f8, fC;
+};
+#endif
+
+#if FW_VERSION == 103 || FW_VERSION == 152
+struct S2A4_2D26C {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+};
+#endif
+
+#if FW_VERSION == 103
+struct Sub2D26C {
+    u8 pad0[0x290];
+    S290_2D26C *f290;
+    u8 pad294[0x10];
+    S2A4_2D26C *f2A4;
+};
+
+struct SFC_2D26C {
+    long f0;
+    long f4;
+    s32 f8;
+};
+
+struct Inner2D26C {
+    s32 f0;
+    s32 f4;
+    u32 count;
+    u8 padC[0x18];
+    s32 f24;
+    u8 pad28[0xBC];
+    void *fE4;
+    u8 padE8[0x14];
+    SFC_2D26C *fFC;
+};
+
+struct Outer2D26C {
+    Inner2D26C *p;
+};
+
+struct Obj_2D800;
+
+extern "C" s32 func_0002D800(Obj_2D800 **);
+
+extern "C" void func_0002D8C0(Outer2D26C *);
+
+extern "C" void *func_00041908(s32);
+
+struct Obj2D440;
+
+extern "C" s32 func_0002D440(Obj2D440 **, u32, u32, u16 *);
+#endif
+
+#if FW_VERSION == 150
+struct S2A4_2D26C {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+};
+
+struct Sub2D26C {
+    u8 pad0[0x290];
+    S290_2D26C *f290;
+    u8 pad294[0x10];
+    S2A4_2D26C *f2A4;
+};
+
+struct SFC_2D26C {
+    long f0;
+    long f4;
+    s32 f8;
+};
+
+struct Inner2D26C {
+    s32 f0;
+    s32 f4;
+    u32 count;
+    u8 padC[0x18];
+    s32 f24;
+    u8 pad28[0xBC];
+    void *fE4;
+    u8 padE8[0x14];
+    SFC_2D26C *fFC;
+};
+
+struct Outer2D26C {
+    Inner2D26C *p;
+};
+
+struct Obj_2D800;
+
+extern "C" s32 func_0002D800(Obj_2D800 **);
+
+extern "C" void func_0002D8C0(Outer2D26C *);
+
+extern "C" void *func_00041908(s32);
+
+struct Obj2D440;
+
+extern "C" s32 func_0002D440(Obj2D440 **, u32, u32, u16 *);
+#endif
+
+#if FW_VERSION == 152
+struct Sub2D26C {
+    u8 pad0[0x290];
+    S290_2D26C *f290;
+    u8 pad294[0x10];
+    S2A4_2D26C *f2A4;
+};
+
+struct SFC_2D26C {
+    long f0;
+    long f4;
+    s32 f8;
+};
+
+struct Inner2D26C {
+    s32 f0;
+    s32 f4;
+    u32 count;
+    u8 padC[0x18];
+    s32 f24;
+    u8 pad28[0xBC];
+    void *fE4;
+    u8 padE8[0x14];
+    SFC_2D26C *fFC;
+};
+
+struct Outer2D26C {
+    Inner2D26C *p;
+};
+
+struct Obj_2D800;
+
+extern "C" s32 func_0002D800(Obj_2D800 **);
+
+extern "C" void func_0002D8C0(Outer2D26C *);
+
+extern "C" void *func_00041908(s32);
+
+struct Obj2D440;
+
+extern "C" s32 func_0002D440(Obj2D440 **, u32, u32, u16 *);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_0002D26C(Outer2D26C *obj) {
+    if (obj->p->f0 == 0) {
+        return 0x2003;
+    }
+    if (obj->p->fE4 != 0) {
+        func_0002D800((Obj_2D800 **)obj);
+    }
+    obj->p->fE4 = func_00041908(8);
+    if (obj->p->fE4 == 0) {
+        return 1;
+    }
+    if (obj->p->fFC != 0) {
+        func_0002D8C0(obj);
+    }
+    obj->p->fFC = (SFC_2D26C *) func_00041908(0xC);
+    if (obj->p->fFC == 0) {
+        return 1;
+    }
+    obj->p->fFC->f8 = 0;
+    obj->p->fFC->f0 = 1;
+    obj->p->fFC->f4 = 0;
+    for (u32 i = 0; i < obj->p->count; i++) {
+        Sub2D26C *sub = (Sub2D26C *) func_00042278((s32) obj->p, i);
+        if (sub != 0) {
+            sub->f290 = (S290_2D26C *) func_00041908(0x10);
+            if (sub->f290 == 0) {
+                return 1;
+            }
+            sub->f290->f0 = 1;
+            sub->f2A4 = (S2A4_2D26C *) func_00041908(0x14);
+            if (sub->f2A4 == 0) {
+                return 1;
+            }
+            sub->f2A4->f0 = 0;
+            sub->f2A4->f4 = 0;
+            sub->f2A4->fC = 0;
+            sub->f2A4->f8 = 2;
+            sub->f2A4->f10 = 0;
+        }
+    }
+    s32 tmp[4];
+    s32 r = func_0002D440((Obj2D440 **)obj, 0, obj->p->f24, (u16 *)tmp);
+    if (r != 0) {
+        return r;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
@@ -1063,10 +1366,295 @@ s32 func_0003A3E4(void **arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0003A404);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0002D440);
+#if FW_VERSION == 103
+struct Sub3A404 {
+    u8 pad0[0xCC];
+    s32 unkCC;
+    u8 padD0[0xC];
+    u16 unkDC;
+    u16 padDE;
+    s32 *unkE0;
+};
 
+
+struct Entry2D440 {
+    s32 f0;
+    s32 f4;
+};
+
+
+struct SubE4_2D440 {
+    Entry2D440 *arr;
+    u16 count;
+};
+
+
+struct Trk2D440 {
+    u8 pad0[0x90];
+    u32 f90;
+    u8 pad94[0x1FC];
+    s32 *f290;
+};
+
+
+struct Obj2D440 {
+    s32 f0;
+    s32 f4;
+    u32 f8;
+    s32 fC;
+    u8 pad10[0x14];
+    u32 f24;
+    u8 pad28[0xBC];
+    SubE4_2D440 *fE4;
+};
+
+
+extern "C" void *func_00041908(s32);
+
+extern "C" s32 func_0002D440(Obj2D440 **arg0, u32 arg1, u32 arg2, u16 *arg3) {
+    u32 total = 1;
+    u32 i;
+    Obj2D440 *o = *arg0;
+    if (o->fC == 0) {
+        return 0x2003;
+    }
+    if (arg2 < arg1 || arg2 > o->f24) {
+        return 0x2004;
+    }
+    SubE4_2D440 *e4 = o->fE4;
+    if (e4 == 0) {
+        return 7;
+    }
+    for (i = 0; i < o->f8; i++) {
+        Trk2D440 *t = (Trk2D440 *) func_00042278((s32) *arg0, i);
+        if (t != 0) {
+            if (t->f290 == 0) {
+                return 7;
+            }
+            if (t->f90 == 0) {
+                total++;
+            } else {
+                total += t->f90;
+            }
+        }
+        o = *arg0;
+    }
+    total++;
+    if (e4->arr != 0) {
+        func_00041C08(e4->arr);
+    }
+    e4->arr = (Entry2D440 *) func_00041908(total * 8);
+    if (e4->arr == 0) {
+        return 1;
+    }
+    if (func_00042FEC(*arg0, e4->arr, total, arg1, arg2) != 0) {
+        return 0x2003;
+    }
+    for (i = 0; i < total; i++) {
+        if (e4->arr[i].f4 == 0) {
+            *arg3 = i;
+            e4->count = i;
+            return 0;
+        }
+    }
+    return 0x2003;
+}
+#endif
+
+#if FW_VERSION == 150
+struct Sub3A404 {
+    u8 pad0[0xCC];
+    s32 unkCC;
+    u8 padD0[0xC];
+    u16 unkDC;
+    u16 padDE;
+    s32 *unkE0;
+};
+
+
+struct Entry2D440 {
+    s32 f0;
+    s32 f4;
+};
+
+
+struct SubE4_2D440 {
+    Entry2D440 *arr;
+    u16 count;
+};
+
+
+struct Trk2D440 {
+    u8 pad0[0x90];
+    u32 f90;
+    u8 pad94[0x1FC];
+    s32 *f290;
+};
+
+
+struct Obj2D440 {
+    s32 f0;
+    s32 f4;
+    u32 f8;
+    s32 fC;
+    u8 pad10[0x14];
+    u32 f24;
+    u8 pad28[0xBC];
+    SubE4_2D440 *fE4;
+};
+
+
+extern "C" void *func_00041908(s32);
+
+extern "C" s32 func_0002D440(Obj2D440 **arg0, u32 arg1, u32 arg2, u16 *arg3) {
+    u32 total = 1;
+    u32 i;
+    Obj2D440 *o = *arg0;
+    if (o->fC == 0) {
+        return 0x2003;
+    }
+    if (arg2 < arg1 || arg2 > o->f24) {
+        return 0x2004;
+    }
+    SubE4_2D440 *e4 = o->fE4;
+    if (e4 == 0) {
+        return 7;
+    }
+    for (i = 0; i < o->f8; i++) {
+        Trk2D440 *t = (Trk2D440 *) func_00042278((s32) *arg0, i);
+        if (t != 0) {
+            if (t->f290 == 0) {
+                return 7;
+            }
+            if (t->f90 == 0) {
+                total++;
+            } else {
+                total += t->f90;
+            }
+        }
+        o = *arg0;
+    }
+    total++;
+    if (e4->arr != 0) {
+        func_00041C08(e4->arr);
+    }
+    e4->arr = (Entry2D440 *) func_00041908(total * 8);
+    if (e4->arr == 0) {
+        return 1;
+    }
+    if (func_00042FEC(*arg0, e4->arr, total, arg1, arg2) != 0) {
+        return 0x2003;
+    }
+    for (i = 0; i < total; i++) {
+        if (e4->arr[i].f4 == 0) {
+            *arg3 = i;
+            e4->count = i;
+            return 0;
+        }
+    }
+    return 0x2003;
+}
+#endif
+
+#if FW_VERSION == 152
+
+struct Sub3A404 {
+    u8 pad0[0xCC];
+    s32 unkCC;
+    u8 padD0[0xC];
+    u16 unkDC;
+    u16 padDE;
+    s32 *unkE0;
+};
+
+
+struct Entry2D440 {
+    s32 f0;
+    s32 f4;
+};
+
+
+struct SubE4_2D440 {
+    Entry2D440 *arr;
+    u16 count;
+};
+
+
+struct Trk2D440 {
+    u8 pad0[0x90];
+    u32 f90;
+    u8 pad94[0x1FC];
+    s32 *f290;
+};
+
+
+struct Obj2D440 {
+    s32 f0;
+    s32 f4;
+    u32 f8;
+    s32 fC;
+    u8 pad10[0x14];
+    u32 f24;
+    u8 pad28[0xBC];
+    SubE4_2D440 *fE4;
+};
+
+
+extern "C" void *func_00041908(s32);
+
+extern "C" s32 func_0002D440(Obj2D440 **arg0, u32 arg1, u32 arg2, u16 *arg3) {
+    u32 total = 1;
+    u32 i;
+    Obj2D440 *o = *arg0;
+    if (o->fC == 0) {
+        return 0x2003;
+    }
+    if (arg2 < arg1 || arg2 > o->f24) {
+        return 0x2004;
+    }
+    SubE4_2D440 *e4 = o->fE4;
+    if (e4 == 0) {
+        return 7;
+    }
+    for (i = 0; i < o->f8; i++) {
+        Trk2D440 *t = (Trk2D440 *) func_00042278((s32) *arg0, i);
+        if (t != 0) {
+            if (t->f290 == 0) {
+                return 7;
+            }
+            if (t->f90 == 0) {
+                total++;
+            } else {
+                total += t->f90;
+            }
+        }
+        o = *arg0;
+    }
+    total++;
+    if (e4->arr != 0) {
+        func_00041C08(e4->arr);
+    }
+    e4->arr = (Entry2D440 *) func_00041908(total * 8);
+    if (e4->arr == 0) {
+        return 1;
+    }
+    if (func_00042FEC(*arg0, e4->arr, total, arg1, arg2) != 0) {
+        return 0x2003;
+    }
+    for (i = 0; i < total; i++) {
+        if (e4->arr[i].f4 == 0) {
+            *arg3 = i;
+            e4->count = i;
+            return 0;
+        }
+    }
+    return 0x2003;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0003528C(s32, s32);
+
 extern "C" s32 func_0003A460(s32 a0, s32 a1) {
     s32 r = func_0003528C(a0, a1);
     if (r != 0) {
