@@ -3,8 +3,6 @@
 #include "paf_decls.h"
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/paf_150_tail", func_001201F0);
-
 void sceRegExit(void) {
 }
 

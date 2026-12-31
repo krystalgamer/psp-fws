@@ -1678,13 +1678,62 @@ extern "C" s32 func_000330E0(s32 argc, T_330E0 **argv) {
 INCLUDE_ASM("nonmatchings/pafmini_020444", func_000330E0);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_020444", func_0003316C);
-
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern const char D_000D6B8C[];
 extern char *D_000E15C4;
 extern "C" s32 sceKernelCreateSema(const char *, s32, s32, s32, s32);
+extern "C" s32 sceKernelCreateThread(const char *, void *, s32, s32, s32, void *);
+extern "C" s32 sceKernelStartThread(s32, s32, void *);
+extern "C" s32 sceKernelTerminateDeleteThread(s32);
+
+extern "C" s32 func_0003316C(s32 queueIdx) {
+    s32 ret = 1;
+    if (func_000337B0(queueIdx) > 0) {
+        void *node = func_00033ADC((M2C_UNK **)(D_000E15C4 + queueIdx * 8), 0);
+        JobEntry_3316C *job = (JobEntry_3316C *)func_00033AC8((Unk_func_00033AC8_0 *)node);
+        sceKernelWaitSema(D_000E15C0, 1, 0);
+        if (job->started == 0) {
+            s32 prio;
+            if (job->prio < (s32)0xFFFD8AA7) {
+                prio = ((s32 *(*)(void))func_0000FCF0)()[3] + job->prio + 0x27559;
+            } else if (job->prio < 0) {
+                prio = ((s32 *(*)(void))func_0000FCF0)()[3];
+            } else {
+                prio = ((s32 *(*)(void))func_0000FCF0)()[3] + job->prio;
+            }
+            s32 stackSize;
+            if (job->stackSize < 0) {
+                stackSize = ((s32 *(*)(void))func_0000FCF0)()[2];
+            } else {
+                stackSize = job->stackSize;
+            }
+            ThOpt_3316C opt;
+            opt.size = 8;
+            opt.attr = ((s32 *(*)(void))func_0000FCF0)()[1];
+            job->thid = sceKernelCreateThread(D_000D6B8C, (void *)func_000330E0, prio, stackSize, 0, &opt);
+            if (job->thid <= 0) {
+                ret = 0;
+            } else {
+                if (sceKernelStartThread(job->thid, 4, &job) != 0) {
+                    sceKernelTerminateDeleteThread(job->thid);
+                    ret = 0;
+                } else {
+                    job->started = 1;
+                }
+            }
+        }
+        sceKernelSignalSema(D_000E15C0, 1);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/pafmini_020444", func_0003316C);
+#endif
+
+#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" s32 func_00033320(s32 n);
 extern "C" s32 func_00033320(s32 n) {
     if (n < 0) {

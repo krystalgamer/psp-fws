@@ -1,4 +1,4 @@
-/* compiler[150]: 1.6.1 */
+/* compiler[150]: 1.5.1 */
 /* cflags[150]: -O2 -frename-registers -fno-merge-constants */
 /* SDK libwave.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/spaceinvaders/libwave.c */
 #include "common.h"
@@ -96,7 +96,6 @@ int sceWavePlayEx(unsigned int ch, unsigned int left, unsigned int right);
 int sceWaveAudioSetVolume(unsigned int ch, unsigned int left, unsigned int right);
 int func_0010CCBC_v150(int prio);
 int func_0011F8F8(short *dst, unsigned char *vag, int *hist1, int *hist2);
-void func_001201F0(int ch, char *out_, void *src_);
 
 
 
@@ -127,7 +126,7 @@ static int func_0010CE7C(char *buf);
 int func_0011F8F8(short *dst, unsigned char *vag, int *hist1, int *hist2);
 static void func_0011FA3C(int ch, void *buf);
 static void func_0011FCD8(int ch, void *buf);
-void func_001201F0(int ch, char *dst, void *src);
+static void func_001201F0(int ch, short *out, short *src);
 typedef int (*SceWaveCallback)(int ch, void *buf, int size, int arg);
 
 
@@ -601,12 +600,50 @@ static int func_0010CE7C(char *buf)
 				}
 			}
 		}
-		func_001201F0(ch, buf, D_0017486C);
+		func_001201F0(ch, (short *)buf, (short *)D_0017486C);
 	}
 	return n;
 }
 
-INCLUDE_ASM("nonmatchings/paf_150_libwave", func_0011F8F8);
+extern const signed char D_001370B4[2][5];
+
+int func_0011F8F8(short *dst, unsigned char *vag, int *hist1, int *hist2)
+{
+	short *out;
+	int predict, shift, flags;
+	int s1, s2, f0, f1, i, k;
+	int d0, d1;
+
+	k = 2;
+	flags = vag[0];
+	predict = flags >> 4;
+	shift = flags & 0xF;
+	flags = vag[1];
+	s1 = *hist1;
+	s2 = *hist2;
+	f0 = D_001370B4[0][predict];
+	f1 = D_001370B4[1][predict];
+	if (flags == 7)
+		return flags;
+	out = dst;
+	for (i = 0; i < 14; i++) {
+		signed char b = vag[k++];
+
+		d0 = (((b << 28) >> (shift + 10)) + (s1 * f0 + s2 * f1)) >> 6;
+		if (d0 > 32767) d0 = 32767;
+		if (d0 < -32768) d0 = -32768;
+		d1 = (((b & ~0xF) << (14 - shift)) + (d0 * f0 + s1 * f1)) >> 6;
+		if (d1 > 32767) d1 = 32767;
+		if (d1 < -32768) d1 = -32768;
+		*out++ = d0;
+		*out++ = d1;
+		s2 = d0;
+		s1 = d1;
+	}
+	*hist1 = s1;
+	*hist2 = s2;
+	return flags;
+}
 
 static void func_0011FA3C(int ch, void *dst)
 {
@@ -775,6 +812,79 @@ static void func_0011FCD8(int ch, void *dst)
 				}
 			}
 		}
+	}
+}
+
+static void func_001201F0(int ch, short *out, short *src)
+{
+	int i;
+	int l, r, x;
+
+	for (i = 0; i < 28; i++) {
+		if (D_001E09E8[ch].flags & 0x100000) {
+			D_001E09E8[ch].unk38 = (D_001E09E8[ch].unk3C - D_001E09E8[ch].unk40) * 127 / D_001E09E8[ch].unk3C;
+			if (D_001E09E8[ch].unk38 < 0)
+				D_001E09E8[ch].unk38 = 0;
+			D_001E09E8[ch].unk40++;
+			if (D_001E09E8[ch].unk40 >= D_001E09E8[ch].unk3C) {
+				D_001E09E8[ch].flags &= ~0x100000;
+				D_001E09E8[ch].unk40 = 0;
+				if (D_001E09E8[ch].flags & 0x10000) {
+					D_001E09E8[ch].flags &= ~0x10000;
+					D_001E09E8[ch].stat = D_001745FC[ch].stat;
+					D_001E09E8[ch].pos = D_001745FC[ch].pos;
+					D_001E09E8[ch].vol_l = D_001745FC[ch].vol_l;
+					D_001E09E8[ch].vol_r = D_001745FC[ch].vol_r;
+					D_001E09E8[ch].unk30 = D_001745FC[ch].unk30;
+					D_001E09E8[ch].unk34 = D_001745FC[ch].unk34;
+					D_001E09E8[ch].unk28 = D_001745FC[ch].unk28;
+					D_001E09E8[ch].unk2C = D_001745FC[ch].unk2C;
+				} else if (D_001E09E8[ch].flags & 0x20000) {
+					D_001E09E8[ch].flags &= ~0x20000;
+					D_001E09E8[ch].stat = D_001745FC[ch].stat;
+					D_001E09E8[ch].pos = D_001745FC[ch].pos;
+					D_001E09E8[ch].unk30 = D_001745FC[ch].unk30;
+					D_001E09E8[ch].unk34 = D_001745FC[ch].unk34;
+					D_001E09E8[ch].unk28 = D_001745FC[ch].unk28;
+					D_001E09E8[ch].unk2C = D_001745FC[ch].unk2C;
+				} else if (D_001E09E8[ch].flags & 0x40000) {
+					D_001E09E8[ch].flags &= ~0x40000;
+					D_001E09E8[ch].stat = D_001745FC[ch].stat;
+				}
+			}
+		} else {
+			D_001E09E8[ch].unk38 = 127;
+		}
+		if (!(D_001E09E8[ch].flags & 0x100)) {
+			l = D_001E09E8[ch].vol_l * D_001E09E8[ch].unk38 / 127;
+			r = D_001E09E8[ch].vol_r * D_001E09E8[ch].unk38 / 127;
+			l = l * src[i] / 4096;
+			r = r * src[i] / 4096;
+		} else if (!(D_001E09E8[ch].flags & 0x200)) {
+			l = D_001E09E8[ch].vol_l * D_001E09E8[ch].unk38 / 127;
+			r = D_001E09E8[ch].vol_r * D_001E09E8[ch].unk38 / 127;
+			l = l * src[i] / 4096;
+			r = r * src[i] / 4096;
+		} else {
+			l = D_001E09E8[ch].vol_l * D_001E09E8[ch].unk38 / 127;
+			r = D_001E09E8[ch].vol_r * D_001E09E8[ch].unk38 / 127;
+			l = l * src[i * 2] / 4096;
+			r = r * src[i * 2 + 1] / 4096;
+		}
+		x = out[i * 2];
+		x += l;
+		if (x > 32767)
+			x = 32767;
+		if (x < -32768)
+			x = -32768;
+		out[i * 2] = x;
+		x = out[i * 2 + 1];
+		x += r;
+		if (x > 32767)
+			x = 32767;
+		if (x < -32768)
+			x = -32768;
+		out[i * 2 + 1] = x;
 	}
 }
 #endif

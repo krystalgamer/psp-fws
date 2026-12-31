@@ -158,7 +158,13 @@ struct ThOpt_B7878 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+extern char *D_001A523C;
+extern s32 D_001A5240;
+extern s32 D_001A5238;
+extern char D_0019872C[];
+extern "C" s32 func_000B7A2C(s32 n);
+
 extern "C" s32 func_000B7878(s32 queueIdx) {
     s32 ret = 1;
     if (func_000B7EBC(queueIdx) > 0) {
@@ -167,6 +173,11 @@ extern "C" s32 func_000B7878(s32 queueIdx) {
         sceKernelWaitSema(D_001A5238, 1, 0);
         if (job->started == 0) {
             s32 prio;
+#if FW_VERSION >= 150
+            if (job->prio < (s32)0xFFFD8AA7) {
+                prio = ((s32 *(*)(void))func_000103D4)()[3] + job->prio + 0x27559;
+            } else
+#endif
             if (job->prio < 0) {
                 prio = ((s32 *(*)(void))func_000103D4)()[3];
             } else {
@@ -181,7 +192,11 @@ extern "C" s32 func_000B7878(s32 queueIdx) {
             ThOpt_B7878 opt;
             opt.size = 8;
             opt.attr = ((s32 *(*)(void))func_000103D4)()[1];
+#if FW_VERSION == 100
             job->thid = sceKernelCreateThread(D_0019872C, (void *)func_000B77EC, prio, stackSize, 8, &opt);
+#else
+            job->thid = sceKernelCreateThread(D_0019872C, (void *)func_000B77EC, prio, stackSize, 0, &opt);
+#endif
             if (job->thid <= 0) {
                 ret = 0;
             } else {
@@ -197,18 +212,6 @@ extern "C" s32 func_000B7878(s32 queueIdx) {
     }
     return ret;
 }
-#endif
-
-#if FW_VERSION < 200
-extern char *D_001A523C;
-extern s32 D_001A5240;
-extern s32 D_001A5238;
-extern char D_0019872C[];
-extern "C" s32 func_000B7A2C(s32 n);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_100_66D54", func_000B7878);
 #endif
 
 #if FW_VERSION < 200

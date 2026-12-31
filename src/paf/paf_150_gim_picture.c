@@ -33,6 +33,7 @@ enum {
 SceGimPicture *func_0015A4BC( SceGimChunk *chunk );
 _Bool func_0015A7B0( SceGimPicture *picture, const void *buf, int size, int index );
 _Bool func_0015A8AC( SceGimPicture *picture, SceGimChunk *chunk );
+void func_0015AB20( SceGimPicture *picture );
 void sceGimPictureActivate( SceGimPicture *picture );
 void sceGimPictureSetEnableBits( SceGimPicture *picture, int bits, int value );
 
@@ -155,7 +156,66 @@ _Bool func_0015A7B0( SceGimPicture *picture, const void *buf, int size, int inde
  }
 }
 
-INCLUDE_ASM("nonmatchings/paf_150_gim_picture", func_0015A8AC);
+_Bool func_0015A8AC( SceGimPicture *picture, SceGimChunk *chunk )
+{
+ if ( picture == 0 ) return 0 ;
+ if ( chunk == 0 ) return 0 ;
+ func_0015AB20( picture ) ;
+
+ {
+  SceGimChunk *end = SCEGIM_CHUNK_NEXT( chunk ) ;
+  chunk = SCEGIM_CHUNK_CHILD( chunk ) ;
+  while ( chunk < end ) {
+   int type = SCEGIM_CHUNK_TYPE( chunk ) ;
+   void *data = SCEGIM_CHUNK_DATA( chunk ) ;
+   int size = SCEGIM_CHUNK_DATA_SIZE( chunk ) ;
+   switch ( type ) {
+   case SCEGIM_IMAGE :
+    if ( picture->m_image == 0 ) {
+     SceGimImageHeader *image = (SceGimImageHeader *)func_0015A438( size ) ;
+     if ( image == 0 ) return 0 ;
+     picture->m_image = image ;
+     memcpy( image, data, size ) ;
+     image->reference = 1 ;
+     {
+      int count = image->level_count * image->frame_count ;
+      unsigned int *offsets = (unsigned int *)( (char *)image + image->offsets ) ;
+      while ( count > 0 ) {
+       *( offsets ++ ) += (unsigned int)image ;
+       count -- ;
+      }
+     }
+     if ( image->width > 512 || image->height > 512 ) return 0 ;
+    }
+    break ;
+   case SCEGIM_PALETTE :
+    if ( picture->m_palette == 0 ) {
+     SceGimPaletteHeader *palette = (SceGimPaletteHeader *)func_0015A438( size ) ;
+     if ( palette == 0 ) return 0 ;
+     picture->m_palette = palette ;
+     memcpy( palette, data, size ) ;
+     palette->reference = 1 ;
+     {
+      int count = palette->level_count * palette->frame_count ;
+      unsigned int *offsets = (unsigned int *)( (char *)palette + palette->offsets ) ;
+      while ( count > 0 ) {
+       *( offsets ++ ) += (unsigned int)palette ;
+       count -- ;
+      }
+     }
+     if ( palette->width > 256 ) return 0 ;
+    }
+    break ;
+   case SCEGIM_SEQUENCE :
+    break ;
+   }
+   chunk = SCEGIM_CHUNK_NEXT( chunk ) ;
+  }
+ }
+ func_00118054( picture ) ;
+ sceKernelDcacheWritebackAll() ;
+ return 1 ;
+}
 
 void func_0015AB20( SceGimPicture *picture )
 {
