@@ -1378,7 +1378,7 @@ void func_0000EAD8(s32 a);
 s32 func_0000EB68(s32);
 void func_0000EBB8(void);
 void *func_0000ED64(void *a, s32 b, s32 c);
-void func_0000EDB8(void *dst, s32 c, s32 n);
+void func_0000EDB8(u8 *dst, s32 c, s32 n);
 s32 func_0000F16C(void);
 s32 func_0000F4E8(void);
 void func_0000F664(void);

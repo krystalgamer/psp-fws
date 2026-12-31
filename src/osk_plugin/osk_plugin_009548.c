@@ -16,7 +16,7 @@ extern "C" {
 extern s32 D_00016140;
 extern s32 D_00015E34[];
 extern s32 D_00015DF8[];
-void func_0000EDB8(void *, s32, s32);
+void func_0000EDB8(u8 *, s32, s32);
 }
 
 extern "C" void func_0000AF80(void) {
@@ -29,7 +29,7 @@ extern "C" void func_0000AF80(void) {
     for (s32 i = 0; i < 15; i++) {
         func_0000B788(D_00015E34[i], D_00015DF8[i]);
     }
-    func_0000EDB8(&D_0000F364, 0, 0x24);
+    func_0000EDB8((u8 *) &D_0000F364, 0, 0x24);
 }
 
 void func_0000B01C(s32 arg0) {
@@ -234,7 +234,7 @@ extern "C" {
 extern s32 D_00016140;
 extern s32 D_00015E34[];
 extern s32 D_00015DF8[];
-void func_0000EDB8(void *, s32, s32);
+void func_0000EDB8(u8 *, s32, s32);
 }
 
 extern "C" void func_0000AF80(void) {
@@ -247,7 +247,7 @@ extern "C" void func_0000AF80(void) {
     for (s32 i = 0; i < 15; i++) {
         func_0000B788(D_00015E34[i], D_00015DF8[i]);
     }
-    func_0000EDB8(&D_0000F364, 0, 0x24);
+    func_0000EDB8((u8 *) &D_0000F364, 0, 0x24);
 }
 
 void func_0000B01C(s32 arg0) {
@@ -482,7 +482,7 @@ void func_0000967C(void) {
     func_0000E7F0(D_0000EA74, 0x15);
     func_0000E7F0(D_0000EC6C, 0x15);
     func_0000E7F0(D_0000EE64, 0x15);
-    func_0000EDB8(&D_0000F364, 0, sizeof(D_0000F364));
+    func_0000EDB8((u8 *) &D_0000F364, 0, sizeof(D_0000F364));
 }
 #endif
 
@@ -1646,12 +1646,10 @@ void *func_0000ED64(void *a, s32 b, s32 c)
 #endif
 
 #if FW_VERSION < 201
-void func_0000EDB8(void *dst, s32 c, s32 n)
+void func_0000EDB8(u8 *dst, s32 c, s32 n)
 {
-    u8 *p = (u8 *) dst;
-
     while (n-- != 0) {
-        *p++ = c;
+        *dst++ = c;
     }
 }
 #endif
