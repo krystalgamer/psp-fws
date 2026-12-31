@@ -17,7 +17,7 @@ sceAudioSetFrequency = 0x00000708; // type:func rom:0x788
 sceAudioSetVolumeOffset = 0x00000710; // type:func rom:0x790
 sceAudioSRCChReserve = 0x00000718; // type:func rom:0x798
 sceAudioSRCChRelease = 0x00000720; // type:func rom:0x7A0
-scePEQ_ED13C3B5 = 0x00000738; // type:func rom:0x7B8
+scePeqInit = 0x00000738; // type:func rom:0x7B8
 // shared names (tools/add_version.py) end
 
 // NID-derived names

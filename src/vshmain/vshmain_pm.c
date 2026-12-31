@@ -1,6 +1,5 @@
 /* lang: c++ */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
-/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants -fno-thread-jumps */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "vshmain_decls.h"
@@ -148,25 +147,19 @@ int PageManager::Pop() {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_pm", vsh_1A62E6EA);
-
-INCLUDE_ASM("nonmatchings/vshmain_pm", vsh_D0A3A365);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 // symbol: vsh_1A62E6EA
 int PageManager::ReplacePage(const char *page) {
     PmPageArray *a = &pages;
     s32 root;
 
-    if (__builtin_expect(a->count != 0, 0)) {
+    if (!((VStrArray *) a)->empty()) {
         Str_00003E3C *top = (Str_00003E3C *) pages.items + a->count;
         view->PageClose(top[-1].buf);
         ((VStrArray *) a)->PopBack();
     }
 
-    if (a->count == 0) {
+    if (((VStrArray *) a)->empty()) {
         Str_00003E3CLocal s(page);
         ((VStrArray *) a)->PushBack(s.str);
     } else {
@@ -332,7 +325,7 @@ void func_00014AD0(VshPageMgr *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* a zero word before the vtable (its offset-to-top word follows) */
 __asm__(".pushsection .rodata\n.word 0\n.popsection");
 #endif

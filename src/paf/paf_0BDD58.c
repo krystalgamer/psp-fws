@@ -342,7 +342,37 @@ INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrim8SetStyleEiRK4vec4);
 
 #if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZNK3paf7PhSPrim8GetStyleEiRi);
+#endif
 
+#if FW_VERSION == 152
+int paf::PhSPrim::GetStyle(int id, bool &out) const {
+    int r;
+    if (id < 13) {
+        r = render->GetStyle(id, out);
+    } else {
+        r = -1;
+        if (id == 13) {
+            *(u8 *)&out = visible;
+            r = 0;
+        }
+    }
+    return r;
+}
+
+int paf::PhSPrim::GetStyle(int id, float &out) const {
+    int r;
+    if (id < 13) {
+        r = render->GetStyle(id, out);
+    } else {
+        r = -1;
+        if (id == 20) {
+            out = alpha;
+            r = 0;
+        }
+    }
+    return r;
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZNK3paf7PhSPrim8GetStyleEiRb);
 
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZNK3paf7PhSPrim8GetStyleEiRf);

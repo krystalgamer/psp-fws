@@ -71,14 +71,12 @@ struct Msg_338E8 {
 
 struct Self_338E8 {
     u8 pad0[0x2C];
-    u8 m2C[0x210 + LAYOUT_103_M200];
-    u8 m23C[0x155];
+    u8 m2C[0x210 + LAYOUT_103_P4];
+    u8 m23C[0x155 + LAYOUT_103_M200 + LAYOUT_103_M4];
     bool flag;
     s32 Method_338E8(s32 a1, s32 a2, s32 a3);
 };
-#endif
 
-#if FW_VERSION == 100
 s32 Self_338E8::Method_338E8(s32 a1, s32 a2, s32 a3) {
     Msg_338E8 msg;
     msg.a = a2;
@@ -94,7 +92,7 @@ s32 Self_338E8::Method_338E8(s32 a1, s32 a2, s32 a3) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_000338E8);
 #endif
 

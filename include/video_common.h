@@ -190,21 +190,48 @@ typedef struct VideoStateObj {
     s32 unkE8;
     u8 padEC[0x10];
     s32 unkFC;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    u8 pad100[0x1C];
+    s32 streamLang[16];
+    u8 pad15C[0x1C];
+#elif FW_VERSION == 103
+    u8 pad100[0x2C];
+    s32 streamLang[16];
+    u8 pad16C[0xC];
+#else
     u8 pad100[0x28];
     s32 streamLang[16];
     u8 pad168[0x10];
+#endif
     s32 unk178;
     u8 pad17C[0x58];
     s32 unk1D4;
     u8 pad1D8[0x14];
     s32 unk1EC;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    u8 pad1F0[0x1C4];
+    s32 unk3C0;
+    u8 pad3B8[0x6C];
+#elif FW_VERSION == 103
+    u8 pad1F0[0x1D4];
+    s32 unk3C0;
+    u8 pad3C8[0x5C];
+#else
     u8 pad1F0[0x1D0];
     s32 unk3C0;
     u8 pad3C4[0x4E];
     u8 unk412;
     u8 pad413[0x11];
+#endif
     void *unk424;
     u8 unk428;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    u8 pad429[0x819];
+    u8 unk412;
+#elif FW_VERSION == 103
+    u8 pad429[0x6B9];
+    u8 unk412;
+#endif
 #ifdef __cplusplus
     void SetTimeSpins(u32 secs, paf::PhSpin *hSpin, paf::PhSpin *mSpin, paf::PhSpin *sSpin);
     void ShowTrickSpeed(s32 code);
@@ -923,6 +950,9 @@ public:
     virtual void v4C(); virtual void v50();
     virtual s32 v54(s32, s32, void **);
     virtual void v58();
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    virtual void v5C_103();
+#endif
     virtual s32 v5C();
     virtual s32 v60();
 };

@@ -22,7 +22,7 @@ typedef struct {
 #define HTTP_G_CACHE (*(SceHttpCacheState *)&D_0000F590)
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 int sceHttpInit(SceSize pool_size) {
     int ret = 0x80431020;
     int i;
@@ -79,41 +79,6 @@ int sceHttpInit(SceSize pool_size) {
     func_0000BBCC(&D_0000E7D8, 0, sizeof(SceHttpReq));
     D_0000DDB0.id = 0x1000000;
     D_0000E7D8.id = 0x2000000;
-    D_0000DCCC.inited = 1;
-    D_0000DD2C.id = 0;
-    return 0;
-
-fail:
-    if (D_0000DCCC.vpl != 0) {
-        sceKernelDeleteVpl(D_0000DCCC.vpl);
-        D_0000DCCC.vpl = 0;
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 102
-int sceHttpInit(SceSize pool_size) {
-    int ret = 0x80431020;
-    int i;
-
-    if (HTTP_INITED()) {
-        goto fail;
-    }
-    if (pool_size != 0) {
-        ret = sceKernelCreateVpl("libhttp_pool", 2, 0, pool_size, NULL);
-        if (ret < 0) {
-            goto fail;
-        }
-        D_0000DCCC.vpl = ret;
-        for (i = 0; i < 16; i++) {
-        }
-    }
-    func_0000BBCC(&D_0000DD2C, 0, sizeof(SceHttpTmpl));
-    func_0000BBCC(&D_0000DDB0, 0, sizeof(SceHttpConn));
-    func_0000BBCC(&D_0000DF18, 0, sizeof(SceHttpReq));
-    D_0000DDB0.id = 0x1000000;
-    D_0000DF18.id = 0x2000000;
     D_0000DCCC.inited = 1;
     D_0000DD2C.id = 0;
     return 0;
@@ -2314,6 +2279,7 @@ static const SceUChar8 authorizationHeader[] = "Authorization";
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern const SceUChar8 D_0000D730[]; /* "Authorization" */
+
 INCLUDE_RODATA("nonmatchings/libhttp", D_0000D730);
 #endif
 
@@ -2599,7 +2565,6 @@ err:
 
 #if FW_VERSION == 100
 /* answers a 401 with the credentials of the template or of the password callback, then sends the request again */
-
 s32 func_000032B0(SceHttpReq *req) {
     SceHttpAuth100 auth;
     char userBuf[256];
@@ -3071,72 +3036,7 @@ void func_00003EEC(SceHttpMd5Entry *entry) {
     }
     sceKernelResumeDispatchThread(intr);
 }
-#endif
 
-#if FW_VERSION == 100
-void func_00003FB0(SceHttpReq *req) {
-    SceUriElement100 elem;
-    char schemeHttp[] = "http";
-    char schemeHttps[] = "https";
-    char datebuf[0x30];
-    SceSize required;
-    _SceHttpReqHeaderList *hdr;
-    SceHttpConn *conn;
-    char *url;
-    SceHttpMd5Entry *md5;
-
-    memset(&elem, 0, sizeof(elem));
-    required = 0;
-    conn = req->connection;
-    if (conn->protocol == 1)
-        elem.scheme = schemeHttps;
-    else
-        elem.scheme = schemeHttp;
-    elem.username = req->tmpl.username;
-    elem.password = req->tmpl.password;
-    elem.hostname = conn->hostname;
-    elem.port = conn->port;
-    elem.path = req->path;
-    elem.query = req->query;
-    elem.fragment = req->fragment;
-    if (sceUriBuild(NULL, &required, 0, &elem, 0xFFFF) < 0)
-        return;
-    url = _sceHttpMallocInternal(required);
-    if (url == NULL)
-        return;
-    if (sceUriBuild(url, NULL, required, &elem, 0xFFFF) < 0)
-        goto cleanup;
-    func_00003D28(url, &req->cache_md5);
-    md5 = req->cache_md5;
-    if (md5 != NULL && md5->cache != NULL) {
-        s32 state = sceKernelSuspendDispatchThread();
-        SceHttpCacheEntry *ce = md5->cache;
-        int err = 0;
-        if (ce->status == 1)
-            err = -1;
-        else
-            ce->reference_counter++;
-        sceKernelResumeDispatchThread(state);
-        if (err > 0)
-            goto cleanup;
-        if (sceRtcFormatRFC2822(datebuf, &req->cache_md5->cache->tick, 0) > 0)
-            goto cleanup;
-        if (CreateHttpExtraHeader(&hdr, (const SceUChar8 *)"If-Modified-Since", (const SceUChar8 *)datebuf) < 0)
-            goto cleanup;
-        if (req->tmpl.header_list == NULL) {
-            req->tmpl.header_list = hdr;
-        } else {
-            hdr->next = req->tmpl.header_list;
-            req->tmpl.header_list = hdr;
-        }
-    }
-cleanup:
-    if (url != NULL)
-        _sceHttpFreeInternal(url);
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00003FB0(SceHttpReq *req) {
     SceUriElement100 elem;
     char schemeHttp[] = "http";
@@ -3198,50 +3098,6 @@ cleanup:
         _sceHttpFreeInternal(url);
 }
 
-#endif
-
-#if FW_VERSION == 100
-char *func_000041A8(SceHttpReq *req) {
-    SceUriElement100 elem;
-    char schemeHttp[] = "http";
-    char schemeHttps[] = "https";
-    SceSize required;
-    SceHttpConn *conn;
-    char *url;
-
-    memset(&elem, 0, sizeof(elem));
-    if (req->redirect_con != NULL) {
-        conn = req->redirect_con;
-    } else {
-        conn = req->connection;
-    }
-    if (conn->protocol == 0) {
-        elem.scheme = schemeHttp;
-    } else {
-        elem.scheme = schemeHttps;
-    }
-    elem.hostname = conn->hostname;
-    elem.port = conn->port;
-    elem.path = req->path;
-    elem.query = req->query;
-    elem.fragment = req->fragment;
-    if (sceUriBuild(NULL, &required, 0, &elem, 0xFFFF) < 0) {
-        return NULL;
-    }
-    url = _sceHttpMallocInternal(required);
-    if (url == NULL) {
-        goto fail;
-    }
-    if (sceUriBuild(url, NULL, required, &elem, 0xFFFF) < 0) {
-        _sceHttpFreeInternal(url);
-    fail:
-        return NULL;
-    }
-    return url;
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 char *func_000041A8(SceHttpReq *req) {
     SceUriElement100 elem;
     char schemeHttp[] = "http";
@@ -3281,9 +3137,6 @@ char *func_000041A8(SceHttpReq *req) {
     return url;
 }
 
-#endif
-
-#if FW_VERSION < 150
 void func_000042D4(void) {
     SceHttpMd5Entry *e;
     SceHttpMd5Entry *next;
@@ -3315,7 +3168,6 @@ void func_000042D4(void) {
 
 #if FW_VERSION == 100
 /* follows a redirect: takes over the Location URL (or the proxy of a 305) and sends the request again */
-
 s32 func_000043A0(SceHttpReq *req) {
     SceUriElement100 elem;
     SceSize size = 0;
@@ -3461,7 +3313,6 @@ INCLUDE_ASM("nonmatchings/libhttp", RecvResponseHeader);
 
 #if FW_VERSION == 100
 /* reads the response header byte by byte up to the empty line, then parses the status line and the known fields */
-
 int RecvResponseHeader(SceHttpReq *req) {
     char numbuf[32];
     const unsigned char *value;
@@ -3760,7 +3611,7 @@ int InsertNewHttpConnection(SceHttpConn *new_connection) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 int InsertNewHttpReq(SceHttpReq *new_request) {
     SceHttpReq *p = &D_0000DF18;
     SceHttpReq *q;
@@ -3793,36 +3644,6 @@ int InsertNewHttpReq(SceHttpReq *new_request) {
 #if FW_VERSION == 103
 int InsertNewHttpReq(SceHttpReq *new_request) {
     SceHttpReq *p = &D_0000E7D8;
-    SceHttpReq *q;
-    int ret;
-    int intr;
-
-    intr = sceKernelSuspendDispatchThread();
-    while (p->next != NULL) {
-        if (p->next->id != p->id + 1) {
-            break;
-        }
-        p = p->next;
-    }
-    ret = 0x80431060;
-    if (p->id <= 0x2FFFFFF) {
-        ret = p->id + 1;
-        new_request->id = ret;
-        new_request->next = p->next;
-        new_request->pre = p;
-        if (p->next != NULL) {
-            p->next->pre = new_request;
-        }
-        p->next = new_request;
-    }
-    sceKernelResumeDispatchThread(intr);
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 102
-int InsertNewHttpReq(SceHttpReq *new_request) {
-    SceHttpReq *p = &D_0000DF18;
     SceHttpReq *q;
     int ret;
     int intr;
@@ -4774,9 +4595,7 @@ end:
         _sceHttpFreeInternal(buf);
     return ret;
 }
-#endif
 
-#if FW_VERSION < 150
 int CreateRequest(int connection_id, int method, const unsigned char *path,
                   const unsigned char *query, const unsigned char *fragment,
                   SceULong64 content_length, const unsigned char *username,
@@ -4951,9 +4770,7 @@ err_strs:
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION < 150
 int CreateConnectionWithUrl(int template_id, const unsigned char *uri, int keepalive, int option, SceHttpReq *req) {
     SceSize size = 0;
     SceUriElement100 elem = {0};
@@ -5278,7 +5095,73 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00001E9C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/libhttp", func_00007918);
+static inline int compareKeyword(const char *str, const char *keyword) {
+    return func_0000BF6C(str, keyword, func_0000BE38(keyword));
+}
+
+int func_00007918(SceHttpAuth100 *auth, unsigned char *value, SceSize len) {
+    int ret = 0; /* also "separator skipped" while parsing, so trailing separators make it return 1 */
+    SceSize pos;
+    SceSize staleLen = 0;
+    const char *stale = NULL;
+
+    if (auth == NULL) {
+        ret = 0x804311FE;
+        goto end;
+    }
+    memset(auth, 0, sizeof(SceHttpAuth100));
+    if (value == NULL || value[0] == '\0') {
+        ret = 0x80431064;
+    }
+    if (compareKeyword((const char *)value, "Basic") == 0) {
+        auth->type = 0;
+        pos = 5;
+    } else if (compareKeyword((const char *)value, "Digest") == 0) {
+        auth->type = 1;
+        pos = 6;
+    } else {
+        ret = 0x80431069;
+        goto end;
+    }
+    while (pos < len) {
+        if (compareKeyword((const char *)&value[pos], "realm") == 0) {
+            pos += func_00007C90(&value[pos], len - pos, &auth->realm, &auth->realmLen);
+        } else if (compareKeyword((const char *)&value[pos], "nonce") == 0) {
+            pos += func_00007C90(&value[pos], len - pos, &auth->nonce, &auth->nonceLen);
+        } else if (compareKeyword((const char *)&value[pos], "opaque") == 0) {
+            pos += func_00007C90(&value[pos], len - pos, &auth->opaque, &auth->opaqueLen);
+        } else if (compareKeyword((const char *)&value[pos], "stale") == 0) {
+            pos += func_00007C90(&value[pos], len - pos, &stale, &staleLen);
+            if (compareKeyword(stale, "true") == 0) {
+                auth->stale = 1;
+            } else if (compareKeyword(stale, "false") == 0) {
+                auth->stale = 0;
+            }
+        } else if (compareKeyword((const char *)&value[pos], "algorithm") == 0) {
+            pos += func_00007C90(&value[pos], len - pos, &auth->algorithm, &auth->algorithmLen);
+        } else if (compareKeyword((const char *)&value[pos], "qop") == 0) {
+            pos += func_00007C90(&value[pos], len - pos, &auth->qop, &auth->qopLen);
+        } else if (compareKeyword((const char *)&value[pos], "domain") == 0) {
+            pos += func_00007C90(&value[pos], len - pos, &auth->domain, &auth->domainLen);
+        }
+        while (1) {
+            if (pos >= len)
+                break;
+            ret = 0;
+            if ((D_0000DC35[value[pos]] & 8) || value[pos] == ',') {
+                pos++;
+                ret = 1;
+            }
+            if (ret == 0)
+                goto next;
+        }
+        pos = len; /* never read again; needed to reproduce the original code */
+        break;
+next:;
+    }
+end:
+    return ret;
+}
 
 SceSize func_00007C90(const u8 *str, SceSize len, const char **out_val, SceSize *out_len) {
     SceSize i = 0;
@@ -5303,7 +5186,7 @@ SceSize func_00007C90(const u8 *str, SceSize len, const char **out_val, SceSize 
 }
 #endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/libhttp", D_000173B0);
 
 INCLUDE_RODATA("nonmatchings/libhttp", D_000173B8);
@@ -5311,7 +5194,7 @@ INCLUDE_RODATA("nonmatchings/libhttp", D_000173B8);
 INCLUDE_RODATA("nonmatchings/libhttp", D_000173C0);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 271) || FW_VERSION >= 282
+#if (FW_VERSION >= 201 && FW_VERSION < 271) || FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/libhttp", D_000173C8);
 #endif
 
@@ -5319,7 +5202,7 @@ INCLUDE_RODATA("nonmatchings/libhttp", D_000173C8);
 INCLUDE_RODATA("nonmatchings/libhttp", D_00017CB4);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/libhttp", D_0000D96C);
 
 INCLUDE_RODATA("nonmatchings/libhttp", D_0000D974);
@@ -5333,15 +5216,11 @@ INCLUDE_RODATA("nonmatchings/libhttp", D_0000D988);
 INCLUDE_RODATA("nonmatchings/libhttp", D_00016F58);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/libhttp", D_0000D98C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/libhttp", D_0000D994);
-#endif
-
-#if FW_VERSION >= 102
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/libhttp", D_000173D0);
 #endif
 
@@ -5369,118 +5248,762 @@ INCLUDE_ASM("nonmatchings/libhttp", func_000026A8);
 INCLUDE_ASM("nonmatchings/libhttp", func_000025C8);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 151
-int func_00007D88(char *out, SceSize *out_len, SceSize cap, const char *user, const char *pass) {
-    int write_out = 1;
-    int ret = 0;
-    SceSize len;
-    SceSize plen;
-    SceSize need;
-    char *buf;
-    int enc;
-
-    if (user == NULL || pass == NULL) {
-        ret = 0x804311FE;
-        goto end;
-    }
-    if (out == NULL) {
-        write_out = 0;
-    } else {
-        out[0] = '\0';
-    }
-    len = func_0000BE38(user);
-    plen = func_0000BE38(pass);
-    len = len + 1;
-    len = len + plen;
-    len = len + 1;
-    need = ((len + 1) / 3) * 4 + 7;
-    if (!write_out) {
-        if (out_len != NULL)
-            *out_len = need;
-        return 0;
-    }
-    if (cap < need) {
-        ret = 0x80431022;
-        goto end;
-    }
-    buf = _sceHttpMallocInternal(len);
-    if (buf == NULL) {
-        ret = 0x80431022;
-        goto free_buf;
-    }
-    memset(buf, 0, len);
-    func_0000C0DC(buf, user);
-    func_0000BBF8(buf, D_000173D0);
-    func_0000BBF8(buf, pass);
-    func_0000C0DC(out, "Basic ");
-    enc = sceBase64Encoder(out + 6, buf, func_0000BE38(buf)) + 6;
-    out[enc] = '\0';
-free_buf:
-    if (buf != NULL)
-        _sceHttpFreeInternal(buf);
-end:
-    return ret;
-}
-
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
-int func_00007D88(char *out, SceSize *out_len, SceSize cap, const char *user, const char *pass) {
-    int write_out = 1;
-    int ret = 0;
-    SceSize len;
-    SceSize plen;
-    SceSize need;
-    char *buf;
-    int enc;
-
-    if (user == NULL || pass == NULL) {
-        ret = 0x804311FE;
-        goto end;
-    }
-    if (out == NULL) {
-        write_out = 0;
-    } else {
-        out[0] = '\0';
-    }
-    len = func_0000BE38(user);
-    plen = func_0000BE38(pass);
-    len = len + 1;
-    len = len + plen;
-    len = len + 1;
-    need = ((len + 1) / 3) * 4 + 7;
-    if (!write_out) {
-        if (out_len != NULL)
-            *out_len = need;
-        return 0;
-    }
-    if (cap < need) {
-        ret = 0x80431022;
-        goto end;
-    }
-    buf = _sceHttpMallocInternal(len);
-    if (buf == NULL) {
-        ret = 0x80431022;
-        goto free_buf;
-    }
-    memset(buf, 0, len);
-    func_0000C0DC(buf, user);
-    func_0000BBF8(buf, D_000173D0);
-    func_0000BBF8(buf, pass);
-    func_0000C0DC(out, "Basic ");
-    enc = sceBase64Encoder(out + 6, buf, func_0000BE38(buf)) + 6;
-    out[enc] = '\0';
-free_buf:
-    if (buf != NULL)
-        _sceHttpFreeInternal(buf);
-end:
-    return ret;
-}
-
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/libhttp", func_00007F54);
+int func_00007D88(char *out, SceSize *out_len, SceSize cap, const char *user, const char *pass) {
+    int write_out = 1;
+    int ret = 0;
+    SceSize len;
+    SceSize plen;
+    SceSize need;
+    char *buf;
+    int enc;
+
+    if (user == NULL || pass == NULL) {
+        ret = 0x804311FE;
+        goto end;
+    }
+    if (out == NULL) {
+        write_out = 0;
+    } else {
+        out[0] = '\0';
+    }
+    len = func_0000BE38(user);
+    plen = func_0000BE38(pass);
+    len = len + 1;
+    len = len + plen;
+    len = len + 1;
+    need = ((len + 1) / 3) * 4 + 7;
+    if (!write_out) {
+        if (out_len != NULL)
+            *out_len = need;
+        return 0;
+    }
+    if (cap < need) {
+        ret = 0x80431022;
+        goto end;
+    }
+    buf = _sceHttpMallocInternal(len);
+    if (buf == NULL) {
+        ret = 0x80431022;
+        goto free_buf;
+    }
+    memset(buf, 0, len);
+    func_0000C0DC(buf, user);
+    func_0000BBF8(buf, ":");
+    func_0000BBF8(buf, pass);
+    func_0000C0DC(out, "Basic ");
+    enc = sceBase64Encoder(out + 6, buf, func_0000BE38(buf)) + 6;
+    out[enc] = '\0';
+free_buf:
+    if (buf != NULL)
+        _sceHttpFreeInternal(buf);
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 150
+void func_000088E8(const char *alg, const char *user, const char *realm, const char *pass, const char *nonce, const char *cnonce, char *out);
+
+void func_00008A80(const char *ha1, const char *nonce, const char *nc, const char *cnonce, const char *qop, const char *method, const char *uri, const char *hentity, char *out);
+
+typedef struct {
+    const char *realm;   /* 0x00 */
+    const char *qop;     /* 0x04 */
+    const char *nonce;   /* 0x08 */
+    const char *unk0C;   /* 0x0C */
+    const char *opaque;  /* 0x10 */
+    const char *alg;     /* 0x14 */
+    const char *unk18;   /* 0x18 */
+    const char *unk1C;   /* 0x1C */
+    void *buf;           /* 0x20 */
+} SceHttpDigest100;
+
+int func_000083B0(SceHttpDigest100 *digest, SceHttpAuth100 *auth);
+
+int func_00007F54(char *out, SceSize *out_len, SceSize cap,
+                  const char *user, const char *pass, const char *uri,
+                  int method, u8 *entity, u32 entity_len, SceHttpAuth100 *auth) {
+    char ha1[0x20];
+    char hentity[0x20];
+    char resp[0x30];
+    char cnonce[0x30];
+    SceSize needed = 0;
+    SceHttpDigest100 digest = {0};
+    SceSize pos = 0;
+    int write = (out != NULL);
+    const char *method_str;
+    int ret;
+
+    ret = func_000083B0(&digest, auth);
+    if (ret < 0) {
+        goto out_free;
+    }
+    if (user == NULL || pass == NULL || digest.realm == NULL || digest.qop == NULL || digest.nonce == NULL) {
+        ret = 0x804311FE;
+        goto out_free;
+    }
+    switch (method) {
+    case 0:
+        method_str = "GET";
+        break;
+    case 2:
+        method_str = "HEAD";
+        break;
+    case 1:
+        method_str = "POST";
+        break;
+    case 7:
+        method_str = "CONNECT";
+        break;
+    case 3:
+        method_str = "OPTIONS";
+        break;
+    case 5:
+        method_str = "DELETE";
+        break;
+    case 4:
+        method_str = "PUT";
+        break;
+    case 6:
+        method_str = "TRACE";
+        break;
+    default:
+        ret = 0x8043106B;
+        goto out_free;
+    }
+
+    if (entity != NULL) {
+        func_00008D10(entity, entity_len, hentity);
+    }
+    func_00008CB0(sceKernelGetSystemTimeLow(), cnonce);
+    func_000088E8(digest.alg, user, digest.realm, pass, digest.nonce, cnonce, ha1);
+    func_00008A80(ha1, digest.nonce, "00000001", cnonce, digest.qop, method_str, uri, hentity, resp);
+
+    if (auth->proxy == 1) {
+        pos = 6;
+    }
+    pos += 7;
+    if (write == 1) {
+        func_0000C030(out, "Digest ", cap);
+    }
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "username", user, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "realm", digest.realm, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "nonce", digest.nonce, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "uri", uri, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "qop", digest.qop, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "nc", "00000001", write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "cnonce", cnonce, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "response", resp, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    if (digest.opaque != NULL && digest.opaque[0] != '\0') {
+        ret = func_00008DA4(out + pos, cap - pos, &needed, "opaque", digest.opaque, write);
+        if (ret < 0) goto out_free;
+        pos += needed;
+    }
+
+    if (write == 1) {
+        out[pos] = '\0';
+    }
+    pos++;
+    if (out_len != NULL) {
+        *out_len = pos;
+    }
+
+out_free:
+    if (digest.buf != NULL) {
+        _sceHttpFreeInternal(digest.buf);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 102
+void func_000088E8(const char *alg, const char *user, const char *realm, const char *pass, const char *nonce, const char *cnonce, char *out);
+
+void func_00008A80(const char *ha1, const char *nonce, const char *nc, const char *cnonce, const char *qop, const char *method, const char *uri, const char *hentity, char *out);
+
+typedef struct {
+    const char *realm;   /* 0x00 */
+    const char *qop;     /* 0x04 */
+    const char *nonce;   /* 0x08 */
+    const char *unk0C;   /* 0x0C */
+    const char *opaque;  /* 0x10 */
+    const char *alg;     /* 0x14 */
+    const char *unk18;   /* 0x18 */
+    const char *unk1C;   /* 0x1C */
+    void *buf;           /* 0x20 */
+} SceHttpDigest100;
+
+int func_000083B0(SceHttpDigest100 *digest, SceHttpAuth100 *auth);
+
+int func_00007F54(char *out, SceSize *out_len, SceSize cap,
+                  const char *user, const char *pass, const char *uri,
+                  int method, u8 *entity, u32 entity_len, SceHttpAuth100 *auth) {
+    char ha1[0x20];
+    char hentity[0x20];
+    char resp[0x30];
+    char cnonce[0x30];
+    SceSize needed = 0;
+    SceHttpDigest100 digest = {0};
+    SceSize pos = 0;
+    int write = (out != NULL);
+    const char *method_str;
+    int ret;
+
+    ret = func_000083B0(&digest, auth);
+    if (ret < 0) {
+        goto out_free;
+    }
+    if (user == NULL || pass == NULL || digest.realm == NULL || digest.qop == NULL || digest.nonce == NULL) {
+        ret = 0x804311FE;
+        goto out_free;
+    }
+    switch (method) {
+    case 0:
+        method_str = "GET";
+        break;
+    case 2:
+        method_str = "HEAD";
+        break;
+    case 1:
+        method_str = "POST";
+        break;
+    case 7:
+        method_str = "CONNECT";
+        break;
+    case 3:
+        method_str = "OPTIONS";
+        break;
+    case 5:
+        method_str = "DELETE";
+        break;
+    case 4:
+        method_str = "PUT";
+        break;
+    case 6:
+        method_str = "TRACE";
+        break;
+    default:
+        ret = 0x8043106B;
+        goto out_free;
+    }
+
+    if (entity != NULL) {
+        func_00008D10(entity, entity_len, hentity);
+    }
+    func_00008CB0(sceKernelGetSystemTimeLow(), cnonce);
+    func_000088E8(digest.alg, user, digest.realm, pass, digest.nonce, cnonce, ha1);
+    func_00008A80(ha1, digest.nonce, "00000001", cnonce, digest.qop, method_str, uri, hentity, resp);
+
+    if (auth->proxy == 1) {
+        pos = 6;
+    }
+    pos += 7;
+    if (write == 1) {
+        func_0000C030(out, "Digest ", cap);
+    }
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "username", user, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "realm", digest.realm, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "nonce", digest.nonce, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "uri", uri, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "qop", digest.qop, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "nc", "00000001", write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "cnonce", cnonce, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "response", resp, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    if (digest.opaque != NULL && digest.opaque[0] != '\0') {
+        ret = func_00008DA4(out + pos, cap - pos, &needed, "opaque", digest.opaque, write);
+        if (ret < 0) goto out_free;
+        pos += needed;
+    }
+
+    if (write == 1) {
+        out[pos] = '\0';
+    }
+    pos++;
+    if (out_len != NULL) {
+        *out_len = pos;
+    }
+
+out_free:
+    if (digest.buf != NULL) {
+        _sceHttpFreeInternal(digest.buf);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
+void func_000088E8(const char *alg, const char *user, const char *realm, const char *pass, const char *nonce, const char *cnonce, char *out);
+
+void func_00008A80(const char *ha1, const char *nonce, const char *nc, const char *cnonce, const char *qop, const char *method, const char *uri, const char *hentity, char *out);
+
+typedef struct {
+    const char *realm;   /* 0x00 */
+    const char *qop;     /* 0x04 */
+    const char *nonce;   /* 0x08 */
+    const char *unk0C;   /* 0x0C */
+    const char *opaque;  /* 0x10 */
+    const char *alg;     /* 0x14 */
+    const char *unk18;   /* 0x18 */
+    const char *unk1C;   /* 0x1C */
+    void *buf;           /* 0x20 */
+} SceHttpDigest100;
+
+int func_000083B0(SceHttpDigest100 *digest, SceHttpAuth100 *auth);
+
+int func_00007F54(char *out, SceSize *out_len, SceSize cap,
+                  const char *user, const char *pass, const char *uri,
+                  int method, u8 *entity, u32 entity_len, SceHttpAuth100 *auth) {
+    char ha1[0x20];
+    char hentity[0x20];
+    char resp[0x30];
+    char cnonce[0x30];
+    SceSize needed = 0;
+    SceHttpDigest100 digest = {0};
+    SceSize pos = 0;
+    int write = (out != NULL);
+    const char *method_str;
+    int ret;
+
+    ret = func_000083B0(&digest, auth);
+    if (ret < 0) {
+        goto out_free;
+    }
+    if (user == NULL || pass == NULL || digest.realm == NULL || digest.qop == NULL || digest.nonce == NULL) {
+        ret = 0x804311FE;
+        goto out_free;
+    }
+    switch (method) {
+    case 0:
+        method_str = "GET";
+        break;
+    case 2:
+        method_str = "HEAD";
+        break;
+    case 1:
+        method_str = "POST";
+        break;
+    case 7:
+        method_str = "CONNECT";
+        break;
+    case 3:
+        method_str = "OPTIONS";
+        break;
+    case 5:
+        method_str = "DELETE";
+        break;
+    case 4:
+        method_str = "PUT";
+        break;
+    case 6:
+        method_str = "TRACE";
+        break;
+    default:
+        ret = 0x8043106B;
+        goto out_free;
+    }
+
+    if (entity != NULL) {
+        func_00008D10(entity, entity_len, hentity);
+    }
+    func_00008CB0(sceKernelGetSystemTimeLow(), cnonce);
+    func_000088E8(digest.alg, user, digest.realm, pass, digest.nonce, cnonce, ha1);
+    func_00008A80(ha1, digest.nonce, "00000001", cnonce, digest.qop, method_str, uri, hentity, resp);
+
+    if (auth->proxy == 1) {
+        pos = 6;
+    }
+    pos += 7;
+    if (write == 1) {
+        func_0000C030(out, "Digest ", cap);
+    }
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "username", user, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "realm", digest.realm, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "nonce", digest.nonce, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "uri", uri, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "qop", digest.qop, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "nc", "00000001", write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "cnonce", cnonce, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "response", resp, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    if (digest.opaque != NULL && digest.opaque[0] != '\0') {
+        ret = func_00008DA4(out + pos, cap - pos, &needed, "opaque", digest.opaque, write);
+        if (ret < 0) goto out_free;
+        pos += needed;
+    }
+
+    if (write == 1) {
+        out[pos] = '\0';
+    }
+    pos++;
+    if (out_len != NULL) {
+        *out_len = pos;
+    }
+
+out_free:
+    if (digest.buf != NULL) {
+        _sceHttpFreeInternal(digest.buf);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 151
+void func_000088E8(const char *alg, const char *user, const char *realm, const char *pass, const char *nonce, const char *cnonce, char *out);
+
+void func_00008A80(const char *ha1, const char *nonce, const char *nc, const char *cnonce, const char *qop, const char *method, const char *uri, const char *hentity, char *out);
+
+typedef struct {
+    const char *realm;   /* 0x00 */
+    const char *qop;     /* 0x04 */
+    const char *nonce;   /* 0x08 */
+    const char *unk0C;   /* 0x0C */
+    const char *opaque;  /* 0x10 */
+    const char *alg;     /* 0x14 */
+    const char *unk18;   /* 0x18 */
+    const char *unk1C;   /* 0x1C */
+    void *buf;           /* 0x20 */
+} SceHttpDigest100;
+
+int func_00001AC0(SceHttpDigest100 *digest, SceHttpAuth100 *auth);
+
+int func_000083B0(SceHttpDigest100 *digest, SceHttpAuth100 *auth);
+
+int func_00007F54(char *out, SceSize *out_len, SceSize cap,
+                  const char *user, const char *pass, const char *uri,
+                  int method, u8 *entity, u32 entity_len, SceHttpAuth100 *auth) {
+    char ha1[0x20];
+    char hentity[0x20];
+    char resp[0x30];
+    char cnonce[0x30];
+    SceSize needed = 0;
+    SceHttpDigest100 digest = {0};
+    SceSize pos = 0;
+    int write = (out != NULL);
+    const char *method_str;
+    int ret;
+
+    ret = func_00001AC0(&digest, auth);
+    if (ret < 0) {
+        goto out_free;
+    }
+    if (user == NULL || pass == NULL || digest.realm == NULL || digest.qop == NULL || digest.nonce == NULL) {
+        ret = 0x804311FE;
+        goto out_free;
+    }
+    switch (method) {
+    case 0:
+        method_str = "GET";
+        break;
+    case 2:
+        method_str = "HEAD";
+        break;
+    case 1:
+        method_str = "POST";
+        break;
+    case 7:
+        method_str = "CONNECT";
+        break;
+    case 3:
+        method_str = "OPTIONS";
+        break;
+    case 5:
+        method_str = "DELETE";
+        break;
+    case 4:
+        method_str = "PUT";
+        break;
+    case 6:
+        method_str = "TRACE";
+        break;
+    default:
+        ret = 0x8043106B;
+        goto out_free;
+    }
+
+    if (entity != NULL) {
+        func_00008D10(entity, entity_len, hentity);
+    }
+    func_00008CB0(sceKernelGetSystemTimeLow(), cnonce);
+    func_000088E8(digest.alg, user, digest.realm, pass, digest.nonce, cnonce, ha1);
+    func_00008A80(ha1, digest.nonce, "00000001", cnonce, digest.qop, method_str, uri, hentity, resp);
+
+    if (auth->proxy == 1) {
+        pos = 6;
+    }
+    pos += 7;
+    if (write == 1) {
+        func_0000C030(out, "Digest ", cap);
+    }
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "username", user, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "realm", digest.realm, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "nonce", digest.nonce, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "uri", uri, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "qop", digest.qop, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "nc", "00000001", write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "cnonce", cnonce, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "response", resp, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    if (digest.opaque != NULL && digest.opaque[0] != '\0') {
+        ret = func_00008DA4(out + pos, cap - pos, &needed, "opaque", digest.opaque, write);
+        if (ret < 0) goto out_free;
+        pos += needed;
+    }
+
+    if (write == 1) {
+        out[pos] = '\0';
+    }
+    pos++;
+    if (out_len != NULL) {
+        *out_len = pos;
+    }
+
+out_free:
+    if (digest.buf != NULL) {
+        _sceHttpFreeInternal(digest.buf);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 152
+void func_000088E8(const char *alg, const char *user, const char *realm, const char *pass, const char *nonce, const char *cnonce, char *out);
+
+void func_00008A80(const char *ha1, const char *nonce, const char *nc, const char *cnonce, const char *qop, const char *method, const char *uri, const char *hentity, char *out);
+
+typedef struct {
+    const char *realm;   /* 0x00 */
+    const char *qop;     /* 0x04 */
+    const char *nonce;   /* 0x08 */
+    const char *unk0C;   /* 0x0C */
+    const char *opaque;  /* 0x10 */
+    const char *alg;     /* 0x14 */
+    const char *unk18;   /* 0x18 */
+    const char *unk1C;   /* 0x1C */
+    void *buf;           /* 0x20 */
+} SceHttpDigest100;
+
+int func_00001AC0(SceHttpDigest100 *digest, SceHttpAuth100 *auth);
+
+int func_000083B0(SceHttpDigest100 *digest, SceHttpAuth100 *auth);
+
+int func_00007F54(char *out, SceSize *out_len, SceSize cap,
+                  const char *user, const char *pass, const char *uri,
+                  int method, u8 *entity, u32 entity_len, SceHttpAuth100 *auth) {
+    char ha1[0x20];
+    char hentity[0x20];
+    char resp[0x30];
+    char cnonce[0x30];
+    SceSize needed = 0;
+    SceHttpDigest100 digest = {0};
+    SceSize pos = 0;
+    int write = (out != NULL);
+    const char *method_str;
+    int ret;
+
+    ret = func_00001AC0(&digest, auth);
+    if (ret < 0) {
+        goto out_free;
+    }
+    if (user == NULL || pass == NULL || digest.realm == NULL || digest.qop == NULL || digest.nonce == NULL) {
+        ret = 0x804311FE;
+        goto out_free;
+    }
+    switch (method) {
+    case 0:
+        method_str = "GET";
+        break;
+    case 2:
+        method_str = "HEAD";
+        break;
+    case 1:
+        method_str = "POST";
+        break;
+    case 7:
+        method_str = "CONNECT";
+        break;
+    case 3:
+        method_str = "OPTIONS";
+        break;
+    case 5:
+        method_str = "DELETE";
+        break;
+    case 4:
+        method_str = "PUT";
+        break;
+    case 6:
+        method_str = "TRACE";
+        break;
+    default:
+        ret = 0x8043106B;
+        goto out_free;
+    }
+
+    if (entity != NULL) {
+        func_00008D10(entity, entity_len, hentity);
+    }
+    func_00008CB0(sceKernelGetSystemTimeLow(), cnonce);
+    func_000088E8(digest.alg, user, digest.realm, pass, digest.nonce, cnonce, ha1);
+    func_00008A80(ha1, digest.nonce, "00000001", cnonce, digest.qop, method_str, uri, hentity, resp);
+
+    if (auth->proxy == 1) {
+        pos = 6;
+    }
+    pos += 7;
+    if (write == 1) {
+        func_0000C030(out, "Digest ", cap);
+    }
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "username", user, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "realm", digest.realm, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "nonce", digest.nonce, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "uri", uri, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "qop", digest.qop, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "nc", "00000001", write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "cnonce", cnonce, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    ret = func_00008DA4(out + pos, cap - pos, &needed, "response", resp, write);
+    if (ret < 0) goto out_free;
+    pos += needed;
+
+    if (digest.opaque != NULL && digest.opaque[0] != '\0') {
+        ret = func_00008DA4(out + pos, cap - pos, &needed, "opaque", digest.opaque, write);
+        if (ret < 0) goto out_free;
+        pos += needed;
+    }
+
+    if (write == 1) {
+        out[pos] = '\0';
+    }
+    pos++;
+    if (out_len != NULL) {
+        *out_len = pos;
+    }
+
+out_free:
+    if (digest.buf != NULL) {
+        _sceHttpFreeInternal(digest.buf);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
@@ -5491,19 +6014,21 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00001AC0);
 INCLUDE_ASM("nonmatchings/libhttp", func_000083B0);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 200
-extern const char D_000173D0[];
+#if FW_VERSION >= 102 && FW_VERSION < 201
 extern const char D_0001746C[];
 extern const char D_0000DA48[];
+#endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0000CD9C(SceKernelUtilsMd5Context *ctx);
 s32 func_0000CDB8(SceKernelUtilsMd5Context *ctx, u8 *data, u32 size);
 s32 func_0000CDD4(SceKernelUtilsMd5Context *ctx, u8 *digest);
 #define HTTP_MD5_INIT   func_0000CD9C
 #define HTTP_MD5_UPDATE func_0000CDB8
 #define HTTP_MD5_RESULT func_0000CDD4
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 #define HTTP_MD5_INIT   sceKernelUtilsMd5BlockInit
 #define HTTP_MD5_UPDATE sceKernelUtilsMd5BlockUpdate
 #define HTTP_MD5_RESULT sceKernelUtilsMd5BlockResult
@@ -5511,10 +6036,13 @@ s32 func_0000CDD4(SceKernelUtilsMd5Context *ctx, u8 *digest);
 
 #if FW_VERSION == 102
 #define HTTP_DIGEST_CMP strcmp
-#else
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 #define HTTP_DIGEST_CMP func_0000BD18
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_000088E8(const char *alg, const char *user, const char *realm, const char *pass,
                    const char *nonce, const char *cnonce, char *ha1_hex) {
     SceKernelUtilsMd5Context ctx;
@@ -5522,17 +6050,17 @@ void func_000088E8(const char *alg, const char *user, const char *realm, const c
 
     HTTP_MD5_INIT(&ctx);
     HTTP_MD5_UPDATE(&ctx, (u8 *)user, strlen(user));
-    HTTP_MD5_UPDATE(&ctx, (u8 *)D_000173D0, 1);
+    HTTP_MD5_UPDATE(&ctx, (u8 *)":", 1);
     HTTP_MD5_UPDATE(&ctx, (u8 *)realm, strlen(realm));
-    HTTP_MD5_UPDATE(&ctx, (u8 *)D_000173D0, 1);
+    HTTP_MD5_UPDATE(&ctx, (u8 *)":", 1);
     HTTP_MD5_UPDATE(&ctx, (u8 *)pass, strlen(pass));
     HTTP_MD5_RESULT(&ctx, ha1);
     if (HTTP_DIGEST_CMP(alg, D_0001746C) == 0) {
         HTTP_MD5_INIT(&ctx);
         HTTP_MD5_UPDATE(&ctx, ha1, 16);
-        HTTP_MD5_UPDATE(&ctx, (u8 *)D_000173D0, 1);
+        HTTP_MD5_UPDATE(&ctx, (u8 *)":", 1);
         HTTP_MD5_UPDATE(&ctx, (u8 *)nonce, strlen(nonce));
-        HTTP_MD5_UPDATE(&ctx, (u8 *)D_000173D0, 1);
+        HTTP_MD5_UPDATE(&ctx, (u8 *)":", 1);
         HTTP_MD5_UPDATE(&ctx, (u8 *)cnonce, strlen(cnonce));
         HTTP_MD5_RESULT(&ctx, ha1);
     }
@@ -5549,10 +6077,10 @@ void func_00008A80(const char *ha1, const char *nonce, const char *nonce_count, 
 
     HTTP_MD5_INIT(&ctx);
     HTTP_MD5_UPDATE(&ctx, (u8 *)method, strlen(method));
-    HTTP_MD5_UPDATE(&ctx, (u8 *)D_000173D0, 1);
+    HTTP_MD5_UPDATE(&ctx, (u8 *)":", 1);
     HTTP_MD5_UPDATE(&ctx, (u8 *)digest_uri, strlen(digest_uri));
     if (HTTP_DIGEST_CMP(qop, D_0000DA48) == 0) {
-        HTTP_MD5_UPDATE(&ctx, (u8 *)D_000173D0, 1);
+        HTTP_MD5_UPDATE(&ctx, (u8 *)":", 1);
         HTTP_MD5_UPDATE(&ctx, (u8 *)hentity, 32);
     }
     HTTP_MD5_RESULT(&ctx, ha2);
@@ -5560,26 +6088,29 @@ void func_00008A80(const char *ha1, const char *nonce, const char *nonce_count, 
 
     HTTP_MD5_INIT(&ctx);
     HTTP_MD5_UPDATE(&ctx, (u8 *)ha1, 32);
-    HTTP_MD5_UPDATE(&ctx, (u8 *)D_000173D0, 1);
+    HTTP_MD5_UPDATE(&ctx, (u8 *)":", 1);
     HTTP_MD5_UPDATE(&ctx, (u8 *)nonce, strlen(nonce));
-    HTTP_MD5_UPDATE(&ctx, (u8 *)D_000173D0, 1);
+    HTTP_MD5_UPDATE(&ctx, (u8 *)":", 1);
     if (*qop != '\0') {
         HTTP_MD5_UPDATE(&ctx, (u8 *)nonce_count, strlen(nonce_count));
-        HTTP_MD5_UPDATE(&ctx, (u8 *)D_000173D0, 1);
+        HTTP_MD5_UPDATE(&ctx, (u8 *)":", 1);
         HTTP_MD5_UPDATE(&ctx, (u8 *)cnonce, strlen(cnonce));
-        HTTP_MD5_UPDATE(&ctx, (u8 *)D_000173D0, 1);
+        HTTP_MD5_UPDATE(&ctx, (u8 *)":", 1);
         HTTP_MD5_UPDATE(&ctx, (u8 *)qop, strlen(qop));
-        HTTP_MD5_UPDATE(&ctx, (u8 *)D_000173D0, 1);
+        HTTP_MD5_UPDATE(&ctx, (u8 *)":", 1);
         HTTP_MD5_UPDATE(&ctx, (u8 *)ha2_hex, 32);
         HTTP_MD5_RESULT(&ctx, resp_hash);
     }
     func_00008EBC(resp_hash, response);
 }
+
 #undef HTTP_MD5_INIT
 #undef HTTP_MD5_UPDATE
 #undef HTTP_MD5_RESULT
 #undef HTTP_DIGEST_CMP
-#elif FW_VERSION >= 200 && FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", func_000088E8);
 
 INCLUDE_ASM("nonmatchings/libhttp", func_00008A80);
@@ -6211,7 +6742,80 @@ end:
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/libhttp", func_0000907C);
+int func_0000907C(char *buf, SceHttpCookieEntry *list, unsigned char *path, SceSize *size, SceSize capacity) {
+    static const char k_eq_quote[] = "=\"";
+    static const char k_space[] = " ";
+    static const char k_quote[] = "\"";
+    u64 tick;
+    SceSize path_len = 0;
+    SceSize total = 0;
+    SceSize len = 0;
+    int write_out = 0;
+    int ret;
+
+    if (path != NULL)
+        path_len = func_0000BE38((const char *)path);
+    if (buf != NULL) {
+        write_out = 1;
+        total = 1;
+        buf[0] = '\0';
+    } else if (size == NULL) {
+        ret = 0x804311FE;
+        goto end;
+    }
+    ret = sceRtcGetCurrentTick(&tick);
+    if (ret < 0)
+        goto end;
+    while (list != NULL) {
+        if (path_len != 0 && list->path != NULL) {
+            SceSize lp = func_0000BE38(list->path);
+            if (path_len >= lp && func_0000BED4(list->path, (const char *)path, lp) != 0) {
+                list = list->next;
+                continue;
+            }
+        }
+        if (list->expires < tick) {
+            list = list->next;
+            continue;
+        }
+        len += func_0000BE38(list->name);
+        if (list->value != NULL) {
+            len += 2;
+            len += func_0000BE38(list->value);
+            len += 1;
+        }
+        len += 1;
+        if (write_out == 1) {
+            if (len < capacity - total) {
+                ret = 0x80431022;
+                goto end;
+            }
+            if (capacity < total + len) {
+                ret = 0x80431104;
+                goto end;
+            }
+            func_0000BBF8(buf, list->name);
+            if (list->value != NULL) {
+                func_0000BBF8(buf, k_eq_quote);
+                func_0000BBF8(buf, list->value);
+                func_0000BBF8(buf, k_quote);
+            }
+            func_0000BBF8(buf, k_space);
+        }
+        total += len;
+        list = list->next;
+    }
+    if (write_out && total > 1)
+        buf[total - 1] = '\0';
+    if (size != NULL)
+        *size = total;
+    if (total == 0) {
+        ret = 0x80431025;
+        goto end;
+    }
+end:
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -6476,9 +7080,7 @@ void func_00009A38(void) {
     func_00009E68(D_0000E0A0);
     D_0000E0A0 = NULL;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
 int func_00009A68(const u8 *str, SceSize len, _SceHttpReqHeaderList **out, int *secure, int *discard) {
     _SceHttpReqHeaderList *head;
     _SceHttpReqHeaderList *prev;
@@ -6562,9 +7164,7 @@ err:
         func_000050F4(head);
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00009DA0(SceHttpCookieEntry *cookie) {
     if (cookie->comment != NULL) {
         _sceHttpFreeInternal(cookie->comment);
@@ -6591,38 +7191,7 @@ void func_00009DA0(SceHttpCookieEntry *cookie) {
         cookie->value = NULL;
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00009DA0(SceHttpCookieEntry *cookie) {
-    if (cookie->comment != NULL) {
-        _sceHttpFreeInternal(cookie->comment);
-        cookie->comment = NULL;
-    }
-    if (cookie->comment_url != NULL) {
-        _sceHttpFreeInternal(cookie->comment_url);
-        cookie->comment_url = NULL;
-    }
-    if (cookie->domain != NULL) {
-        _sceHttpFreeInternal(cookie->domain);
-        cookie->domain = NULL;
-    }
-    if (cookie->name != NULL) {
-        _sceHttpFreeInternal(cookie->name);
-        cookie->name = NULL;
-    }
-    if (cookie->path != NULL) {
-        _sceHttpFreeInternal(cookie->path);
-        cookie->path = NULL;
-    }
-    if (cookie->value != NULL) {
-        _sceHttpFreeInternal(cookie->value);
-        cookie->value = NULL;
-    }
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00009E68(SceHttpCookieDomain *g) {
     SceHttpCookieDomain *gnext;
     SceHttpCookieEntry *item;
@@ -6642,31 +7211,7 @@ void func_00009E68(SceHttpCookieDomain *g) {
         g = gnext;
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00009E68(SceHttpCookieDomain *g) {
-    SceHttpCookieDomain *gnext;
-    SceHttpCookieEntry *item;
-    SceHttpCookieEntry *next;
-
-    while (g != NULL) {
-        item = g->cookies;
-        while (item != NULL) {
-            func_00009DA0(item);
-            next = item->next;
-            _sceHttpFreeInternal(item);
-            item = next;
-        }
-        _sceHttpFreeInternal(g->domain);
-        gnext = g->next;
-        _sceHttpFreeInternal(g);
-        g = gnext;
-    }
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
 int func_00009EE0(SceHttpCookieEntry *cookie) {
     SceHttpCookieDomain *cur = D_0000E0A0;
     SceHttpCookieDomain *prev = NULL;
@@ -6995,7 +7540,7 @@ int sceHttpsInit(int ca_count, SceHttpsData **ca_list, SceHttpsData *client_cert
         for (i = 0; (SceSize)i < client_key->size; i++) {
             BIO_printf(bio, "%c", client_key->ptr[i]);
         }
-        D_0000E0B4 = PEM_ASN1_read_bio(d2i_PrivateKey, D_0000DAEC, bio, NULL, NULL);
+        D_0000E0B4 = PEM_ASN1_read_bio(d2i_PrivateKey, "PRIVATE KEY", bio, NULL, NULL);
         if (D_0000E0B4 == NULL) {
             ret = 0x80431075;
             goto err_bio;
@@ -7020,7 +7565,7 @@ err_end:
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpsInit);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_RODATA("nonmatchings/libhttp", D_0000DAEC);
 #endif
 
@@ -7148,7 +7693,7 @@ int sceHttpsInitWithPath(const char **ca_list, const char *client_cert, const ch
             goto err_bio;
         }
         BIO_printf(bio, "%s", pem);
-        D_0000E0B4 = PEM_ASN1_read_bio(d2i_PrivateKey, D_0000DAEC, bio, NULL, NULL);
+        D_0000E0B4 = PEM_ASN1_read_bio(d2i_PrivateKey, "PRIVATE KEY", bio, NULL, NULL);
         if (D_0000E0B4 == NULL) {
             ret = 0x80431075;
             goto err_bio;
@@ -7684,7 +8229,7 @@ void func_000097A4(SceHttpConnObj *obj) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 sceHttpsGetSslError(s32 reqid, s32 *err, s32 *detail) {
     SceHttpReq *req;
     s32 ret;
@@ -7705,11 +8250,11 @@ s32 sceHttpsGetSslError(s32 reqid, s32 *err, s32 *detail) {
     }
     return ret;
 }
-#elif FW_VERSION >= 200
-INCLUDE_ASM("nonmatchings/libhttp", sceHttpsGetSslError);
 #endif
 
 #if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/libhttp", sceHttpsGetSslError);
+
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpsSetSslCallback);
 
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpsGetCaList);
@@ -7855,10 +8400,11 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00009CA4);
 INCLUDE_ASM("nonmatchings/libhttp", func_0000A02C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 200
-#if FW_VERSION >= 151
+#if FW_VERSION >= 151 && FW_VERSION < 201
 int func_0000D1A8(const char *s1, const char *s2, int n);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 int func_00009D54(void *name, const char *host) {
     int count;
     int i;
@@ -7905,7 +8451,7 @@ int func_00009D54(void *name, const char *host) {
 }
 #endif
 
-#if FW_VERSION >= 200
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/libhttp", func_00009D54);
 #endif
 

@@ -48,23 +48,6 @@ s32 sceNetApctlTerm(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_000000B0(s32 arg0, s32 arg1) {
-    void *sp0;
-    s32 var_v0;
-
-    var_v0 = func_00000D60(arg0, arg1, &sp0, 0);
-    if (var_v0 >= 0) {
-        var_v0 = sp0;
-    }
-    return var_v0;
-}
-
-void func_000000D8(s32 arg0) {
-    func_00000F00(arg0, 0);
-}
-#endif
-
 #if FW_VERSION >= 282
 s32 func_00001A3C(void);
 
@@ -141,7 +124,7 @@ s32 sceNetApctlAddHandler(void *handler, void *arg) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 102 && FW_VERSION < 151
 s32 sceNetApctlAddHandler(void *arg0, void *arg1) {
     void *sp0;
     s32 var_v0;
@@ -205,9 +188,15 @@ s32 sceNetApctlDelHandler(s32 id) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
+#define APCTL_DEL_HANDLER func_00000F00
+#else
+#define APCTL_DEL_HANDLER func_00000F18
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceNetApctlDelHandler(s32 arg0) {
-    return func_00000F18(arg0, 0);
+    return APCTL_DEL_HANDLER(arg0, 0);
 }
 #endif
 
@@ -267,7 +256,7 @@ s32 sceNetApctlDisconnect(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
 s32 sceNetApctlDelHandler(s32 id) {
     return func_00000E28(id);
 }
@@ -526,35 +515,6 @@ s32 sceNetApctlGetInfo(s32 code, void *info) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_000001B8(s32 arg0, s32 arg1) {
-    void *sp0;
-    s32 var_v0;
-
-    var_v0 = func_00000D60(arg0, arg1, &sp0, 1);
-    if (var_v0 >= 0) {
-        var_v0 = sp0;
-    }
-    return var_v0;
-}
-
-void func_000001E0(s32 arg0) {
-    func_00000F00(arg0, 1);
-}
-
-void func_000001FC(void) {
-    func_00000FD0();
-}
-
-void func_00000218(void) {
-    func_00000FF8();
-}
-
-void func_00000234(u32 *arg0, void *arg1) {
-    func_00001038(arg0, arg1);
-}
-#endif
-
 #if FW_VERSION == 201
 s32 sceNetApctlGetState(s32 *state) {
     if (sceKernelCheckThreadStack() < 0x13F0) {
@@ -603,7 +563,7 @@ s32 sceNetApctlGetState(s32 *state) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 s32 sceNetApctlGetState(s32 *state) {
     return func_000010EC(state);
 }
@@ -645,7 +605,7 @@ s32 sceNetApctlAddInternalHandler(void *handler, void *arg) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 102 && FW_VERSION < 151
 s32 sceNetApctlAddInternalHandler(void *arg0, void *arg1) {
     void *sp0;
     s32 var_v0;
@@ -696,9 +656,9 @@ s32 sceNetApctlDelInternalHandler(s32 id) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceNetApctlDelInternalHandler(s32 arg0) {
-    return func_00000F18(arg0, 1);
+    return APCTL_DEL_HANDLER(arg0, 1);
 }
 #endif
 
@@ -736,7 +696,7 @@ s32 sceNetApctlScanUser(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceNetApctlScanUser(void) {
     return func_00000FF8();
 }
@@ -763,7 +723,7 @@ s32 sceNetApctlGetBSSDescIDListUser(u32 *buflen, void *buf) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceNetApctlGetBSSDescIDListUser(u32 *buflen, void *buf) {
     return func_00001038(buflen, buf);
 }
@@ -826,7 +786,7 @@ s32 sceNetApctlGetBSSDescEntryUser(s32 index, s32 code, void *info) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceNetApctlGetBSSDescEntryUser(s32 index, s32 code, void *info) {
     return func_00002388(index, code, info);
 }
@@ -1725,73 +1685,6 @@ s32 func_00001098_h(SceNetApctlCtx *ctx, s32 a1, s32 a2, s32 a3, s32 a4) {
         D_00008BA4.func(a1, a2, a3, a4, D_00008BA4.arg);
     }
     sceKernelSignalSema(ctx->sema, 1);
-    return 0;
-}
-
-s32 func_00000E28(s32 connIndex) {
-    SceNetApctlCtx *ctx = &D_00011DD4;
-    s32 ret;
-    if (ctx->idle == 0) {
-        return 0x80410A80;
-    }
-    ctx->idle = 0;
-    ret = sceUtilityCheckNetParam(connIndex);
-    if (ret < 0) {
-        goto end;
-    }
-    ctx->connIndex = connIndex;
-    sceKernelSetEventFlag(ctx->evf, 1);
-end:
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 103
-s32 func_00002204(s32 connIndex) {
-    sceKernelSetEventFlag((u32) D_00011DD4.evf, 2U);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 102
-s32 func_00002204(s32 connIndex) {
-    sceKernelSetEventFlag(D_000082B0, 2U);
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_00000FD0(void) {
-    SceNetApctlCtx *ctx = &D_00011DD4;
-
-    if (ctx->idle == 0) {
-        return 0x80410A80;
-    }
-    ctx->idle = 0;
-    sceKernelSetEventFlag(ctx->evf, 4);
-    return 0;
-}
-
-s32 func_00000FF8(u32 *buflen, void *buf) {
-    return func_0000038C(&D_00011DD4, buflen, buf);
-}
-
-s32 func_00001038(s32 index, s32 code, union SceNetApctlBSSDescEntry *info) {
-    return func_00000C38(&D_00011DD4, index, code, info);
-}
-
-s32 func_00002388(s32 index, s32 code, void *info) {
-    s32 var_a4;
-
-    var_a4 = 0x80410A05;
-    if (D_00011DD4.state == 4) {
-        var_a4 = func_0000050C(&D_00011DD4, index, (union SceNetApctlInfo *) code);
-    }
-    return var_a4;
-}
-
-s32 func_00001098(s32 *state) {
-    *state = D_00011DD4.state;
     return 0;
 }
 #endif

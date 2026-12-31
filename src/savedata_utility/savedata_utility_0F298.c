@@ -234,6 +234,15 @@ SuListItem *func_00016C7C(Class_00025348 *o, s32 idx)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016CE0);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+/* the focused list item */
+void *func_00016CE0(Class_00024FA8 *o)
+{
+    VList::iterator it = o->list.begin();
+    s32 idx = o->owner->list->GetFocus();
+    s32 first = (*it)->unk10;
+    it.advance(idx - first);
+    return *it;
+}
 #endif
+

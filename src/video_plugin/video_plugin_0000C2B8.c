@@ -841,15 +841,43 @@ s32 func_0000D348(s32 *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000EC44);
+extern "C" s32 func_0000EC44(s32 *arg0) {
+    s32 r = 2;
+    s32 p = arg0[2];
+    if (p) {
+        r = ((s32 (*)(s32)) (*(s32 **) p)[0xD0 / 4])(p);
+    }
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000EC80);
+extern "C" s32 func_0000EC80(s32 *arg0) {
+    s32 r = 2;
+    s32 p = arg0[2];
+    if (p) {
+        r = ((s32 (*)(s32)) (*(s32 **) p)[0xC4 / 4])(p);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000E890);
+extern "C" s32 func_0000E890(s32 *arg0) {
+    s32 r = 2;
+    s32 p = arg0[2];
+    if (p) {
+        r = ((s32 (*)(s32)) (*(s32 **) p)[0xD0 / 4])(p);
+    }
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000E8CC);
+extern "C" s32 func_0000E8CC(s32 *arg0) {
+    s32 r = 2;
+    s32 p = arg0[2];
+    if (p) {
+        r = ((s32 (*)(s32)) (*(s32 **) p)[0xC4 / 4])(p);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1258,13 +1286,25 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D9F8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000F4C8);
+extern "C" s32 func_0000F4C8(PlayerHolder *holder) {
+    s32 r = 2;
+    if (holder->player) {
+        r = holder->player->vt->fnB4(holder->player);
+    }
+    return r;
+}
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041910);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000F0CC);
+extern "C" s32 func_0000F0CC(PlayerHolder *holder) {
+    s32 r = 2;
+    if (holder->player) {
+        r = holder->player->vt->fnB4(holder->player);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -2115,7 +2155,13 @@ extern "C" void func_0000EB68(u8 *a) { a[0x20] = 0; }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010568);
+extern "C" s32 func_00010568(PlayerHolder *holder, s32 arg1) {
+    s32 ret = 0;
+    if (holder->player != 0 && arg1 != 0) {
+        holder->player->vt->fn118(holder->player, arg1, &ret);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -2661,7 +2707,13 @@ void func_0000F420(s32 arg0) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010E0C);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010F34);
+extern "C" void func_00010F9C(PlayerHolder *);
+extern "C" void func_00010F34(PlayerHolder *holder) {
+    if (holder->player != 0 && holder->player->vt->fnAC(holder->player) == 0) {
+        func_00010F9C(holder);
+        holder->player->vt->fnB0(holder->player);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010F9C);
 #endif
@@ -3361,7 +3413,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00011BD4);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00011C70);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00011D04);
+extern "C" bool func_00011D04(void) {
+    return D_00045A94 <= 0;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -3371,7 +3425,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00011780);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001181C);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000118A8_h);
+extern "C" bool func_000118A8_h(void) {
+    return D_00045A94 <= 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3457,7 +3513,11 @@ void func_00010128(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010128);
+void func_00010128(void) {
+    if (D_00045A88 != 0 && (D_00045A84 == NULL || ((VideoPlayerApp *)D_00045A84)->unk90 == 0)) {
+        func_0000D980((void **)D_00045A88, 0, 1, 1);
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3763,7 +3823,49 @@ extern "C" s32 func_00010608(paf::View *view) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern const char kFailed10608[0x24];
+
+extern "C" s32 func_00010608(paf::View *view) {
+    D_00045A7C = view;
+    if (view->resource != 0) {
+        view->unk1D4 = (void *)func_000103C8;
+#if FW_VERSION < 150
+        view->pageActivated = (void (*)(paf::View *, void *))func_00010550;
+#endif
+        view->pageClosed = (void (*)(paf::View *, void *))func_000105D0;
+        D_00045A80 = (PageCtl *)func_0000FE78((s32) view);
+        s32 v;
+        {
+            paf::View::Argument a = view->GetArg("video_player");
+            v = a;
+            ((Str_00001834 *)a.str)->~Str_00001834();
+        }
+        D_00045A84 = (void *)v;
+        s32 core;
+        {
+            paf::View::Argument a = view->GetArg("video_core");
+            v = a;
+            ((Str_00001834 *)a.str)->~Str_00001834();
+        }
+        core = v;
+        {
+            paf::View::Argument a = view->GetArg("video_plane");
+            v = a;
+            ((Str_00001834 *)a.str)->~Str_00001834();
+        }
+        D_00045A8C = (s32)new Obj6AD4(view, D_00045A84, v, core);
+        D_00045A88 = D_00045A78;
+        D_00045A94 = 0;
+    } else {
+        sce_paf_private_printf(kFailed10608);
+    }
+}
+
+extern const char kFailed10608[0x24] = "Failed to load resource!!\n";
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010608);
 #endif
 
@@ -4315,6 +4417,19 @@ extern "C" void func_00011AB4(MsgBox11AB4 *o, const u16 *text, u8 flag, s32 unus
 
 #if FW_VERSION == 100
 extern "C" void func_00011350(void) {
+#if FW_VERSION == 103
+    D_000488A0 = 0;
+    D_000488A1 = 0;
+    func_0000A3EC();
+#endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    D_0004A9FC = 0;
+    D_0004A9FD = 0;
+    if (D_0004A9E3 != 0) {
+        return;
+    }
+    func_0000A3EC();
+#endif
     PageCtl *o = D_00045AA8;
     if (o != 0) {
         if (!o->opened) {
@@ -4397,7 +4512,14 @@ void func_000114F0(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00013398);
+extern "C" void func_00013398(u8 close) {
+    if (D_00045AB8 != 0) {
+        func_0000AF6C(D_00045AB8);
+        if (close) {
+            func_0000B240(D_00045AB8);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 103
@@ -5642,7 +5764,7 @@ void func_00012CF4(VideoPluginVt **arg0) {
 
 #if FW_VERSION == 103
 extern "C" const paf::EventFunctionEntry D_00048564[];
-extern "C" PageCtl *D_000489FC;
+
 #endif
 
 #if FW_VERSION == 150

@@ -345,6 +345,13 @@ namespace vsh {
 #define LAYOUT_250_P12 0
 #endif
 
+/* one entry of the OSW task table */
+typedef struct OswTask {
+    u8 pad0[0x30];
+    s32 task;
+    s32 threadId;
+    u8 running;
+} OswTask;
 typedef struct CMsg {
     long type;
     long arg0;
@@ -461,6 +468,11 @@ public:
     s32 unk338;
     bool unk33C;
     s32 unk340;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    s32 unk344;
+    s32 unk348;
+    s32 unk34C;
+#endif
     Class_00047050(paf::PhWidget *parent, paf::PhAppear *appear);
     virtual ~Class_00047050();
 };
@@ -922,7 +934,9 @@ struct Mixin_00062748 {
     s32 unk24;
     s32 unk28;
     s32 unk2C;
+#if FW_VERSION < 103 || FW_VERSION >= 201
     s32 unk30;
+#endif
     u8 unk34;
     u8 unk35;
     u8 unk36;
@@ -1681,11 +1695,11 @@ public:
     s32 pad58;
     bool f5C;
     u8 pad5D[3];
+#if FW_VERSION >= 103
+    u8 pad60_103[0x10];
+#endif
     s32 f60;
     s32 *f64;
-#if FW_VERSION >= 103
-    u8 pad68_103[0x10];
-#endif
     Slot m68[4];
     Cp_paf m108;
     Cx_00064AD8 m128;
@@ -1851,8 +1865,7 @@ public:
     volatile s32 fD4;
     u8 padD8[4];
     volatile s32 fDC, fE0;
-    u8 padE4;
-    volatile bool fE5;
+    volatile bool fE4, fE5;
     u8 padE6[2];
     volatile s32 fE8;
     u8 padEC[0xC];
@@ -1900,7 +1913,7 @@ public:
         W8(const char *s) : b(s) {}
     };
     W8 m44;
-    u8 f4C;
+    u8 f4C, f4D;
     s32 f50;
     s32 *f54;
     u8 m58[0x188];
@@ -2003,6 +2016,9 @@ public:
     Class_00064B30 m200;
     Class_00048EF0 m29C;
     Class_00048EB0 m418;
+#if FW_VERSION >= 103
+    u8 pad580_103[8];
+#endif
     Class_00064D88 m558;
     V76C_F7D4 *f76C;
     Class_00065060 m770;
@@ -2787,9 +2803,15 @@ typedef struct MsvTrackItem {
 } MsvTrackItem;
 
 typedef struct MsvCoreEngine {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u8 pad0[0x7A0];
+    void **unk76C;
+    u8 pad7A4[0x40];
+#else
     u8 pad0[0x76C];
     void **unk76C;
     u8 pad770[0x3C + LAYOUT_103_P56];
+#endif
     void **unk7AC;
     u8 pad7B0[0x64];
     u8 unk814;
@@ -2798,16 +2820,29 @@ typedef struct MsvCoreEngine {
 } MsvCoreEngine;
 
 typedef struct MsvCoreState {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u8 pad0[0x7A0];
+    void **unk76C;
+    u8 pad7A4[0x978 - 0x7A4];
+#else
     u8 pad0[0x76C];
     void **unk76C;
     u8 pad770[0x978 - 0x770];
+#endif
     s32 unk978;
     u8 pad97C[0x34];
     s32 unk9B0;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u8 pad9B4[0x64];
+    u32 unk9E0;
+    u32 unk9E4;
+    u8 padA20[0xC];
+#else
     u8 pad9B4[0x2C];
     u32 unk9E0;
     u32 unk9E4;
     u8 pad9E8[0x44];
+#endif
     s32 unkA2C;
 } MsvCoreState;
 
@@ -2970,7 +3005,8 @@ typedef struct MsvPlayerCtrl {
     u8 unk4D;
     u8 unk4E;
 #if FW_VERSION >= 150 && FW_VERSION < 201
-    u8 pad4F[0x39];
+    u8 unk4F;
+    u8 pad50[0x38];
     u8 unk88;
     u8 pad89[0x401 + LAYOUT_103_P8 - 0x3A];
 #else
@@ -2990,6 +3026,11 @@ typedef struct MsvPlayerCtrl {
     void Method_3798();
 #endif
 } MsvPlayerCtrl;
+#if FW_VERSION == 103
+#define MSV_PLAYER_BUSY(p) (((MsvPlayerCtrl *) (p))->unk48C)
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+#define MSV_PLAYER_BUSY(p) (((MsvPlayerCtrl *) (p))->unk88)
+#endif
 
 typedef struct MsvDimPair {
     s32 unk00;
@@ -6528,6 +6569,9 @@ extern s32 D_00049F24;
 extern M2C_UNK D_00049F40;
 extern M2C_UNK D_00049F80;
 extern s32 D_0004CBC0;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern MsvPageCtl *D_0004CE68;
+#endif
 extern M2C_UNK D_0004CE9C;
 extern s32 D_0004CF24;
 extern s32 D_0004E4D8;
@@ -6896,7 +6940,17 @@ void func_00002844(s32 arg0);
 void func_00002868(s32 *arg0, s32 arg1);
 M2C_UNK func_00002888(...);
 s32 func_000028A8(s32);
+#if FW_VERSION == 152
+s32 func_00002DD4(s32);
+#endif
+#if FW_VERSION == 103
+s32 func_00002DA8(s32);
+#endif
+#if FW_VERSION == 103
+void func_00002DE0(struct C2D *t, u8 reset);
+#else
 void func_00002DE0(struct C2D *t);
+#endif
 void func_00002F58(VideoStateObj *arg0);
 void func_00002F8C(MsvPlayerCtrl *arg0);
 s32 func_000030BC(MsvPlayerCtrl *arg0, s32 *arg1);
@@ -6912,7 +6966,9 @@ s32 func_00003684(struct S_3684 *obj);
 void func_00003868(void);
 void func_00003928(void);
 void func_00003A6C(void);
-#if FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void func_00003AB0(struct S3AB0 *obj, u8 arg1);
+#elif FW_VERSION < 201
 void func_00003AB0(struct S3AB0 *obj);
 #else
 s32 func_00003AB0(struct S3AB0 *obj);
@@ -6943,6 +6999,9 @@ s32 func_0000480C(struct Obj464C *obj, s32, s32);
 void func_00004858(MsvPlayerCtrl *arg0);
 void func_000048DC(s32 a);
 void func_0000497C(s32 *a, s32 b);
+#if FW_VERSION == 152
+float func_000049EC(s32 a0);
+#endif
 s32 func_00004B24(s32);
 #if FW_VERSION == 100
 void func_00004C04(s32 arg0, s32 arg1);
@@ -8317,7 +8376,7 @@ s32 func_00025240(s32 *arg0);
 void func_00025280(MsvList68 *arg0);
 s32 func_0002528C(s32 *arg0, M2C_UNK arg1);
 s32 func_000252D4(s32 arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000252FC(s32 arg0, s32 arg1);
 #else
 s32 func_000252FC(s32 arg0);
@@ -8340,7 +8399,7 @@ s32 func_00025978(s32);
 M2C_UNK func_00025A64(M2C_UNK, M2C_UNK);
 void func_00025AE0(void);
 void func_00025B00(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00025B20(s32, s32);
 #else
 s32 func_00025B20(void);
@@ -8371,7 +8430,7 @@ M2C_UNK func_000263E8(s32);
 M2C_UNK func_000264EC(M2C_UNK, M2C_UNK);
 void func_00026568(void);
 void func_00026588(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000265A8(s32, s32);
 #else
 s32 func_000265A8(void);
@@ -9171,7 +9230,15 @@ s32 func_0004912C(s32 arg0, s32 arg1, VideoStateObj *arg2);
 struct Obj49388;
 s32 func_00049388(struct Obj49388 *);
 #else
+#if FW_VERSION >= 103 && FW_VERSION < 152
+s32 func_00049388(struct Obj49388 *);
+#endif
+#if FW_VERSION == 152
+s32 func_00049388(struct Obj49388 *);
+#endif
+#if FW_VERSION >= 201
 M2C_UNK func_00049388(...);
+#endif
 #endif
 s32 func_000495C8(s32 *arg0, s32 *arg1);
 s32 func_000495D8(struct Unk_func_000495D8_0 *arg0, s32 *arg1);
@@ -9582,6 +9649,9 @@ struct VObj1FF50 {
     virtual s32 v20(s32, s32);
     virtual s32 v21(s32, s32);
     virtual s32 v22(s32, s32);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    virtual void v23_103();
+#endif
     virtual s32 v23();
     virtual s32 v24();
 };

@@ -10,6 +10,15 @@
 #include "msstor_decls.h"
 #include "k1.h"
 
+/* 1.00 imports the user library's pair, later versions the kernel library's */
+#if FW_VERSION == 100
+#define POWER_LOCK(t) sceKernelPowerLockForUser(t)
+#define POWER_UNLOCK(t) sceKernelPowerUnlockForUser(t)
+#else
+#define POWER_LOCK(t) sceKernelPowerLock(t)
+#define POWER_UNLOCK(t) sceKernelPowerUnlock(t)
+#endif
+
 #if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msstor_0015A0", func_000015A0);
 
@@ -2119,7 +2128,7 @@ s32 func_00004588(SceMScmHC *hc, s32 cmd, unsigned long *result, s32 arg3, SceMS
     MSSTOR_ASSERT(dev == &D_00008AA4, 0xF9);
     switch (cmd) {
     case 0:
-        MSSTOR_POWER_LOCK(0);
+        sceKernelPowerLock(0);
         sceLedSetMode(0, 2, &D_00008954);
         dev->hc = hc;
         if (func_00000548(dev) == 0) {
@@ -2128,11 +2137,11 @@ s32 func_00004588(SceMScmHC *hc, s32 cmd, unsigned long *result, s32 arg3, SceMS
             *result = 1;
         }
         sceLedSetMode(0, 2, &D_00008968);
-        MSSTOR_POWER_UNLOCK(0);
+        sceKernelPowerUnlock(0);
         break;
     case 1:
         MSSTOR_ASSERT(dev->hc != NULL, 0x10D);
-        MSSTOR_POWER_LOCK(0);
+        sceKernelPowerLock(0);
         sceLedSetMode(0, 2, &D_00008954);
         D_00008934.sema = sceKernelCreateSema("SceMSstorIolock", 1, 1, 1, NULL);
         sceKernelWaitSema(D_00008934.sema, 1, NULL);
@@ -2142,14 +2151,14 @@ s32 func_00004588(SceMScmHC *hc, s32 cmd, unsigned long *result, s32 arg3, SceMS
             sceKernelDeleteSema(D_00008934.sema);
             D_00008934.sema = 0;
             sceLedSetMode(0, 2, &D_00008968);
-            MSSTOR_POWER_UNLOCK(0);
+            sceKernelPowerUnlock(0);
             break;
         }
         sceKernelSignalSema(D_00008934.sema, 1);
         sceKernelDeleteSema(D_00008934.sema);
         D_00008934.sema = 0;
         sceLedSetMode(0, 2, &D_00008968);
-        MSSTOR_POWER_UNLOCK(0);
+        sceKernelPowerUnlock(0);
         if (sceIoAddDrv(&D_0000890C) < 0) {
             *result = 1;
         } else if (sceIoAddDrv(&D_00008920) < 0) {
@@ -2439,7 +2448,7 @@ s32 func_00004B2C(SceIoIob *iob, void *buf, SceSize size, s32 write, s32 (*io)(s
     if (timeout == 0) {
         pt = NULL;
     }
-    sceKernelPowerLockForUser(0);
+    POWER_LOCK(0);
     if (sceKernelWaitSema(ctx->sema, 1, pt) == 0) {
         sceLedSetMode(0, 2, &D_00008954);
         retry = ctx->retry;
@@ -2472,7 +2481,7 @@ s32 func_00004B2C(SceIoIob *iob, void *buf, SceSize size, s32 write, s32 (*io)(s
     } else {
         size = 0x80220184;
     }
-    sceKernelPowerUnlockForUser(0);
+    POWER_UNLOCK(0);
     return size;
 }
 #endif
@@ -2888,7 +2897,7 @@ s32 func_00005AD4(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, Sc
     case 0x0210D017:
         return sceKernelSignalSema(ctx->sema, 1);
     }
-    sceKernelPowerLockForUser(0);
+    POWER_LOCK(0);
     if (cmd == 0x02125006) {
         ret = sceKernelWaitSema(ctx->sema, 1, pt);
         if (ret == 0) {
@@ -2903,7 +2912,7 @@ s32 func_00005AD4(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, Sc
     } else {
         ret = func_00005738(iob, cmd, in, inlen, out, outlen);
     }
-    sceKernelPowerUnlockForUser(0);
+    POWER_UNLOCK(0);
     return ret;
 }
 #endif
@@ -2984,7 +2993,7 @@ s32 func_00005D18(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, Sc
     if (timeout == 0) {
         pt = NULL;
     }
-    sceKernelPowerLockForUser(0);
+    POWER_LOCK(0);
     if (cmd == 0x02125006) {
         ret = sceKernelWaitSema(ctx->sema, 1, pt);
         if (ret == 0) {
@@ -2998,7 +3007,7 @@ s32 func_00005D18(SceIoIob *iob, s32 cmd, void *in, SceSize inlen, void *out, Sc
     } else {
         ret = func_00005738(iob, cmd, in, inlen, out, outlen);
     }
-    sceKernelPowerUnlockForUser(0);
+    POWER_UNLOCK(0);
     return ret;
 }
 #endif
@@ -3183,7 +3192,7 @@ s32 func_00005D0C(SceIoIob *iob, char *name, s32 cmd, void *in, SceSize inlen, v
     }
     sceKernelSetEventFlag(ctx->evf, 1);
     dev = iob->i_private->dev;
-    sceKernelPowerLockForUser(0);
+    POWER_LOCK(0);
     switch (cmd) {
     case 0x02125801:
         ret = func_00007234(iob, 0x02125801, in, inlen, out, outlen);
@@ -3231,7 +3240,7 @@ s32 func_00005D0C(SceIoIob *iob, char *name, s32 cmd, void *in, SceSize inlen, v
         ret = 0x80220183;
         break;
     }
-    sceKernelPowerUnlockForUser(0);
+    POWER_UNLOCK(0);
     return func_00007850(ret);
 }
 #else
@@ -3266,7 +3275,7 @@ s32 func_00005D0C(SceIoIob *iob, char *name, s32 cmd, void *in, SceSize inlen, v
     sceKernelSetEventFlag(ctx->evf, 1);
     dev = iob->i_private->dev;
 #if FW_VERSION < 150
-    sceKernelPowerLockForUser(0);
+    POWER_LOCK(0);
 #else
     sceKernelPowerLock(0);
 #endif
@@ -3324,7 +3333,7 @@ s32 func_00005D0C(SceIoIob *iob, char *name, s32 cmd, void *in, SceSize inlen, v
         break;
     }
 #if FW_VERSION < 150
-    sceKernelPowerUnlockForUser(0);
+    POWER_UNLOCK(0);
 #else
     sceKernelPowerUnlock(0);
 #endif

@@ -5,6 +5,15 @@
 #include "fatmsmod_decls.h"
 #include "k1.h"
 
+/* 1.00 imports the user library's pair, later versions the kernel library's */
+#if FW_VERSION == 100
+#define POWER_LOCK(t) sceKernelPowerLockForUser(t)
+#define POWER_UNLOCK(t) sceKernelPowerUnlockForUser(t)
+#else
+#define POWER_LOCK(t) sceKernelPowerLock(t)
+#define POWER_UNLOCK(t) sceKernelPowerUnlock(t)
+#endif
+
 s32 func_00004B88(s32 a0, s32 a1) {
     SceMsStubMsg msg;
 
@@ -2254,9 +2263,9 @@ s32 func_00006A54(SceSize args, void *argp)
             if ((u32)(msg->prio - 1) < 0x7E)
                 sceKernelChangeThreadPriority(0, msg->prio);
 #if FW_VERSION < 150
-            sceKernelPowerLockForUser(0);
+            POWER_LOCK(0);
             func_000048B8(msg);
-            sceKernelPowerUnlockForUser(0);
+            POWER_UNLOCK(0);
 #else
             sceKernelPowerLock(0);
             func_00005868(msg);

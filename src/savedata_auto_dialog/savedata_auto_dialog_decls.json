@@ -85,7 +85,7 @@
     "func_00000194": "void func_00000194(void);",
     "func_00000194_v201": "s32 func_00000194_v201(void);",
     "func_000001A4": "M2C_UNK func_000001A4();",
-    "func_000001B0": "s32 func_000001B0(void *);",
+    "func_000001B0": "s32 func_000001B0(SdSaveParam *p);",
     "func_00000228": "s32 func_00000228(void);",
     "func_00000238": "M2C_UNK func_00000238();",
     "func_000002A4": "s32 func_000002A4(s32 arg0);",

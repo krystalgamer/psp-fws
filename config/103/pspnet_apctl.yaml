@@ -54,7 +54,7 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, pspnet_apctl]
-      - [0x134C, c, pspnet_apctl_0016E0]
+      - [0x11B0, c, pspnet_apctl_0016E0]
       - [0x4520, c, pspnet_apctl_006340]
       - [0x75F8, c, pspnet_apctl_009850]
       - { start: 0x78EC, type: asm, name: sceStub, linker_section: .sceStub.text }

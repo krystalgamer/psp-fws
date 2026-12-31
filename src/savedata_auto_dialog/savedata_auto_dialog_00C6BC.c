@@ -1814,16 +1814,11 @@ struct ListFDE8 {
     IterFDE8 end() { return IterFDE8(head); }
 };
 
-struct Sub38_FDE8 {
-    u8 pad0[0x18];
-    void *unk18;
-};
-
 struct ObjFDE8 {
     u8 pad0[0xC];
     ListFDE8 list;
     u8 pad14[0x24];
-    Sub38_FDE8 *unk38;
+    struct SuPageCtx *unk38;
 };
 #endif
 
@@ -1833,7 +1828,7 @@ extern "C" void func_0000FDE8(paf::PhWidget *a0, paf::PhTimer *, s32, struct Obj
         a0->KillTimerCB(0x70);
         return;
     }
-    if (func_0000AFB8((SuStateObj *)(a3->unk38->unk18)) != 0) {
+    if (func_0000AFB8((SuStateObj *)(a3->unk38->jobMgr)) != 0) {
         a0->KillTimerCB(0x70);
         return;
     }
@@ -1849,7 +1844,37 @@ extern "C" void func_0000FDE8(paf::PhWidget *a0, paf::PhTimer *, s32, struct Obj
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000FDE8);
+/* 16 ms timer: stops itself once the page is busy or no list item needs another update */
+extern "C" void func_0000FDE8(paf::PhWidget *w, paf::PhTimer *, s32, struct ObjFDE8 *o) {
+    if (o == 0) {
+        w->KillTimerCB(0x70);
+        return;
+    }
+    if (o->unk38->unk51) {
+        w->KillTimerCB(0x70);
+        return;
+    }
+    if (func_0000AFB8((SuStateObj *) o->unk38->jobMgr) != 0) {
+        w->KillTimerCB(0x70);
+        return;
+    }
+    if (func_0000BA3C((SuStateObj *) o->unk38->jobMgr) == 0) {
+        w->KillTimerCB(0x70);
+        return;
+    }
+    if (o->unk38->unk53) {
+        w->KillTimerCB(0x70);
+        return;
+    }
+    s32 cnt = 0;
+    IterFDE8 it = o->list.begin();
+    for (it = o->list.begin(); it != o->list.end(); it++) {
+        if ((*it)->vC() != 0) cnt++;
+    }
+    if (cnt == 0) {
+        w->KillTimerCB(0x70);
+    }
+}
 #endif
 
 #if FW_VERSION == 102

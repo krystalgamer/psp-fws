@@ -1823,6 +1823,7 @@ public:
     VStr *data;
     s32 count;
     s32 capacity;
+    bool empty() const { return count == 0; }
     VStrArray(const VAlloc &a = VAlloc());
     void Reserve(s32 n);
     void ReserveAtLeast(s32 n);
@@ -3524,11 +3525,16 @@ typedef struct SuKeyEntry {
     s32 unk8;
     s32 unkC;
 } SuKeyEntry;
-typedef struct SuKeyTable {
-    s32 unk0;
-    SuKeyEntry *items;
+struct SuKeyArray {
+    SuKeyEntry *data;
     s32 count;
-} SuKeyTable;
+    s32 size() const { return count; }
+    const SuKeyEntry &operator[](s32 i) const { return data[i]; }
+};
+struct SuKeyTable {
+    s32 unk0;
+    SuKeyArray items;
+};
 
 #include "savedata_common.h"
 

@@ -197,8 +197,8 @@ sceMScmIconStartUcode = 0x00007E98; // type:func rom:0x7F18
 sceMScmHCSetBusyCount = 0x00007EA0; // type:func rom:0x7F20
 sceMScmClearALEvents = 0x00007EA8; // type:func rom:0x7F28
 sceMScmWaitAndEndDMA = 0x00007EB0; // type:func rom:0x7F30
-sceKernelPowerLockForUser = 0x00007EB8; // type:func rom:0x7F38
-sceKernelPowerUnlockForUser = 0x00007EC0; // type:func rom:0x7F40
+sceKernelPowerLock = 0x00007EB8; // type:func rom:0x7F38
+sceKernelPowerUnlock = 0x00007EC0; // type:func rom:0x7F40
 // shared names (tools/add_version.py) end
 
 // NID-derived names

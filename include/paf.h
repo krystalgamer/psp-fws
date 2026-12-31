@@ -1032,15 +1032,18 @@ public:
     const EventFunctionEntry *eventEntries; /* 0x28 (1.00) */
     u8 eventMap[0x38 + 8 - 0x2C];
 #else
-    u8 unk14[0x28 + PAF_P4_150 - 0x14];
+    u8 unk14[0x28 - 0x14];
+#if FW_VERSION >= 150
+    u32 unk28_150;                          /* 0x28 (1.50+; copied from InitParam+0x24 in paf::View::View, shifts +4 from here) */
+#endif
     const EventFunctionEntry *eventEntries; /* 0x28 (1.00), 0x2C (1.50+) */
     u8 eventMap[0x38 - 0x2C];               /* 0x2C (1.00), 0x30 (1.50+) */
 #endif
     u8 interfaces[0x50 - 0x38];     /* map<int, void *> (paf.prx func_0000CA4C = operator[] in 1.00) */
-    s32 resource;                   /* 0x50 (1.00): PAF_Resource handle */
-    s32 res54;                      /* 0x54 (1.00); 1.03: msgdialog_plugin reads resource here */
+    s32 resource;                   /* 0x50 (1.00), 0x54 (1.50+): PAF_Resource handle */
+    s32 res54;                      /* 0x54 (1.00), 0x58 (1.50+); 1.03: msgdialog_plugin/netplay/sysconf read resource here */
 #if FW_VERSION == 103
-    u8 pad58_103[4];                /* 1.03 View shifted +4 like 1.50; kept after res54 for msgdialog_plugin */
+    u8 pad58_103[4];                /* 1.03 View shifted +4 like 1.50 (new field at +0x28); kept after res54 for 1.03 callers of res54 */
 #endif
 #if defined(PAF_INTERNAL) && FW_VERSION <= 152
     s32 unk58;
@@ -1072,7 +1075,7 @@ public:
 #else
     u8 unkF0[0x1B4 - 0xF0];
 #endif
-    SurfacePool *unk1B4;            /* 0x1B4 (1.00; vshmain: handed to the main object's texture holder) */
+    SurfacePool *unk1B4;            /* 0x1B4 (1.00-1.02), 0x1B8 (1.03-1.52): SurfacePool *pool */
     u8 unk1B8;                      /* 0x1B8 (1.00), 0x1C0 (2.82) */
     u8 unk1B9[0x1C4 - 0x1B9];
     u32 flags1C4;                   /* 0x1C4 (1.00) */

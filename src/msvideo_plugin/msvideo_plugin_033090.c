@@ -413,31 +413,11 @@ s32 func_00028B6C(MsvPoolPair *arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_00028784(VideoStateObj *arg0) {
     func_000309A8(arg0->unk94);
     return 0;
 }
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_00028C5C);
-#endif
-
-#if FW_VERSION == 150
-s32 func_00028784(VideoStateObj *arg0) {
-    func_000309A8(arg0->unk94);
-    return 0;
-}
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_00028C5C);
-#endif
-
-#if FW_VERSION == 103
-s32 func_00028784(VideoStateObj *arg0) {
-    func_000309A8(arg0->unk94);
-    return 0;
-}
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_00028C5C);
 #endif
 
 #if FW_VERSION == 100
@@ -464,14 +444,12 @@ struct Msg_28C5C {
 
 struct Self_28C5C {
     u8 pad0[0x18];
-    u8 m18[0x84];
-    u8 m9C[0x2F5 + LAYOUT_103_M200];
+    u8 m18[0x84 + LAYOUT_103_P4];
+    u8 m9C[0x2F5 + LAYOUT_103_M200 + LAYOUT_103_M4];
     bool flag;
     s32 Method_28C5C(s32 a1, s32 a2, s32 a3);
 };
-#endif
 
-#if FW_VERSION == 100
 s32 Self_28C5C::Method_28C5C(s32 a1, s32 a2, s32 a3) {
     Msg_28C5C msg;
     msg.a = a2;

@@ -27,12 +27,7 @@ void func_00003E0C(NetconfPage *page)
         func_00008860("msgnetconf_error_set_connecting", 0x80110405, 0, 0);
     }
 }
-#endif
 
-
-
-
-#if FW_VERSION < 201
 void func_0000691C(s32 job, NetconfJobResult *res, s32 arg, s32 err)
 {
     vsh::BusyIcon_Dec();
@@ -142,10 +137,6 @@ extern "C" void func_00006BA4(paf::PhWidget *root)
 }
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_00011C5C);
-#endif
-
 #if FW_VERSION < 150
 void func_00007258(void) {
     func_00005C24(0);
@@ -158,21 +149,75 @@ void func_00007258(paf::PhHandler *arg0) {
     func_00005C24(0);
 }
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_000121C4);
-
 INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_000045E8);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_00004640);
+void func_00004640(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    paf::PhWidget *c = (paf::PhWidget *) w->FindChild(D_0001D11C, 0);
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_000121C8);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_000121CC);
+    if (((e->unk8 >> 8) & 0x80) != 0) {
+        return;
+    }
+    if (c == 0) {
+        return;
+    }
+    if (((c->unk10 >> 4) & 1) == 0) {
+        return;
+    }
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(c);
+    if (l->unk6D0 != 0) {
+        s32 id = func_00019488(l->unk6D0 - 1);
+        D_0001FFE4 = id;
+        if (id > 0) {
+            func_00008A40(id);
+            func_00008B9C();
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_00004710);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_00004828);
+void func_00004828(paf::PhWidget *w)
+{
+    paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
+    s32 mode;
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_000048A8);
+    mode = 2;
+    if (list->unk6D0 != 0) {
+        mode = 0xB;
+    } else if (func_00019610() < 10) {
+        mode = 3;
+    }
+    func_00002C90(mode);
+}
+
+extern const char D_000121A4[];
+
+extern const char D_00012104[];
+
+extern "C" void func_000048A8(paf::PhWidget *w, paf::PhEvent *ev) {
+    u16 buf[0x10];
+    s32 idx = ev->unkC;
+    s32 id = (idx << 16) | 0xC8;
+    paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
+    s32 count = func_00019610();
+    if (idx == 0) {
+        if (count < 10) {
+            list->SetShowState(id, 2);
+        } else {
+            list->SetShowState(id, 1);
+        }
+        VWStr s((const u16 *) func_0000D230("msgnetconf_newconnect", -1));
+        w->vfuncB0(&s, id);
+    } else {
+        s32 ok = func_0000E884(buf, 0x20, idx - 1);
+        list->SetShowState(id, 2);
+        if (ok != 0) {
+            VWStr s(buf);
+            w->vfuncB0(&s, id);
+        }
+    }
+}
 
 void func_000049D8(s32 arg0, NcEvent *arg1) {
     if ((u32) (arg1->key - 5) >= 2U) {
@@ -184,28 +229,90 @@ void func_000049D8(s32 arg0, NcEvent *arg1) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_00011E68);
+void func_000044AC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_0000D284("snd_cancel");
+        func_00001C4C(1);
+        func_00005BBC();
+        func_0000D92C(NETCONF_FADE_MS);
+    }
+}
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_000044AC);
+void func_00004504(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    paf::PhWidget *c = (paf::PhWidget *) w->FindChild(D_0001D11C, 0);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_00004504);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_00011E6C);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_00011E70);
+    if (((e->unk8 >> 8) & 0x80) != 0) {
+        return;
+    }
+    if (c == 0) {
+        return;
+    }
+    if (((c->unk10 >> 4) & 1) == 0) {
+        return;
+    }
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(c);
+    if (l->unk6D0 != 0) {
+        s32 id = func_00019488(l->unk6D0 - 1);
+        D_0001FFE4 = id;
+        if (id > 0) {
+            func_00008A40(id);
+            func_00008B9C();
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_000045D4);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_000046EC);
+void func_000046EC(paf::PhWidget *w)
+{
+    paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
+    s32 mode;
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_0000476C);
+    mode = 2;
+    if (list->unk6D0 != 0) {
+        mode = 0xB;
+    } else if (func_00019610() < 10) {
+        mode = 3;
+    }
+    func_00002C90(mode);
+}
+
+extern const char D_00011E48[];
+
+extern "C" void func_0000476C(paf::PhWidget *w, paf::PhEvent *ev) {
+    u16 buf[0x10];
+    s32 idx = ev->unkC;
+    s32 id = (idx << 16) | 0xC8;
+    paf::PhMenuList *list = paf::WidgetCast<paf::PhMenuList>(w);
+    s32 count = func_00019610();
+    if (idx == 0) {
+        if (count < 10) {
+            list->SetShowState(id, 2);
+        } else {
+            list->SetShowState(id, 1);
+        }
+        VWStr s((const u16 *) func_0000D230("msgnetconf_newconnect", -1));
+        w->vfuncB0(&s, id);
+    } else {
+        s32 ok = func_0000E884(buf, 0x20, idx - 1);
+        list->SetShowState(id, 2);
+        if (ok != 0) {
+            VWStr s(buf);
+            w->vfuncB0(&s, id);
+        }
+    }
+}
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_0001102C);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_0001103C);
+#endif
 
+#if FW_VERSION < 103
 void func_00004168(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0) {
@@ -308,4 +415,34 @@ extern "C" void func_00004410(paf::PhWidget *w, paf::PhEvent *ev) {
         }
     }
 }
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_00011C5C);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_0001102C);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_0001103C);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_00011E6C);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_00011E70);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_000121C4);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_000121C8);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_000121CC);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_000121C4);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_000121C8);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_000121CC);
 #endif
