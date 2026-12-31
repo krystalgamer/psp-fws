@@ -135,7 +135,7 @@ void func_00017D6C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 #endif
 
 #if FW_VERSION == 103
-extern "C" s32 func_00009138(void);
+extern "C" void func_00009138(void);
 
 void func_00017D6C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
@@ -151,7 +151,7 @@ void func_00017D6C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" s32 func_000093C0(void);
+extern "C" void func_000093C0(void);
 
 void func_00017D6C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
