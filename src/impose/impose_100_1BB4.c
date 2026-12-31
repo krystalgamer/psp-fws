@@ -1062,9 +1062,272 @@ void func_00002C10(u32 flags, s32 reset)
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/impose_100_1BB4", func_00002D54);
+s32 func_00002D54(void) {
+    u32 pad[4];
+    s32 bright;
+    s32 bright2;
+    u32 prev = 0;
+    u32 pressed = 0;
+    u32 buttons;
+    u32 now;
+    s32 old;
+    u32 key;
+    s32 last;
+    s32 level;
 
-INCLUDE_ASM("nonmatchings/impose_100_1BB4", func_00003224);
+    if (G_IMPOSE->unk58 == 0) {
+        return -1;
+    }
+    G_IMPOSE->unkA4 = (G_IMPOSE->unkA4 + 1) & 0x7FFFFFFF;
+    G_IMPOSE->unkA8 = (G_IMPOSE->unkA8 + 1) & 0x7FFFFFFF;
+    now = sceKernelGetSystemTimeLow();
+    if ((G_IMPOSE->unk74 != 0 || G_IMPOSE->unk98 != 0 || (G_IMPOSE->unk58 & 2)) && G_IMPOSE->unk90 == 0) {
+        G_IMPOSE->unkB4 = (G_IMPOSE->unkB4 + 1) & 0x7FFFFFFF;
+        G_IMPOSE->unkB8 = (G_IMPOSE->unkB8 + 1) & 0x7FFFFFFF;
+        G_IMPOSE->unkBC = (G_IMPOSE->unkBC + 1) & 0x7FFFFFFF;
+        prev = G_IMPOSE->unk60;
+        sceCtrlPeekBufferPositive(pad, 1);
+        buttons = pad[1];
+        G_IMPOSE->unk60 = buttons;
+        pressed = buttons & (buttons ^ prev);
+        func_000046A4(pressed, buttons, prev);
+    } else {
+        G_IMPOSE->unk60 = 0;
+    }
+    if (G_IMPOSE->unk28 != 0 && G_IMPOSE->unk1C > 0x14) {
+        G_IMPOSE->unk1C = 0x14;
+        func_00000000(4);
+    }
+    if (sceHprmIsRemoteExist() != 0) {
+        last = G_IMPOSE->unk64;
+        sceHprmPeekCurrentKey(&G_IMPOSE->unk64);
+        key = G_IMPOSE->unk64 & (G_IMPOSE->unk64 ^ last);
+        if (key & 0x10) {
+            G_IMPOSE->unk74 |= 0x100000;
+            G_IMPOSE->unkB4 = 0;
+        }
+        if (key & 0x20) {
+            G_IMPOSE->unk74 |= 0x200000;
+            G_IMPOSE->unk7C = 0;
+            G_IMPOSE->unkB4 = 0;
+        }
+    }
+    if ((G_IMPOSE->unkA4 & 3) == 0 && G_IMPOSE->unk90 == 0) {
+        if (scePowerIsSuspendRequired() != 0) {
+            G_IMPOSE->unk90 = 1;
+            scePowerRequestSuspend();
+        }
+        old = G_IMPOSE->unk4C;
+        G_IMPOSE->unk4C = scePowerIsBatteryExist();
+        if (old != G_IMPOSE->unk4C) {
+            G_IMPOSE->unk6C &= ~1;
+        }
+        if (G_IMPOSE->unk4C != 0) {
+            s32 percent;
+
+            old = G_IMPOSE->unk34;
+            percent = scePowerGetBatteryLifePercent();
+            if (percent >= 0) {
+                G_IMPOSE->unk34 = percent;
+            }
+            if (old != G_IMPOSE->unk34) {
+                G_IMPOSE->unk6C &= ~0x80;
+            }
+        }
+        G_IMPOSE->unk44 = scePowerIsPowerOnline();
+        old = G_IMPOSE->unk48;
+        G_IMPOSE->unk48 = scePowerIsBatteryCharging();
+        if (old != G_IMPOSE->unk48) {
+            G_IMPOSE->unk6C &= ~0x80;
+        }
+    }
+    if (G_IMPOSE->unk94 != 0) {
+        if (now - G_IMPOSE->unkC4 >= 10000000) {
+            sceDisplayDisable();
+        }
+    }
+    old = G_IMPOSE->maxBrightness;
+    G_IMPOSE->maxBrightness = func_000000C8(scePowerGetBacklightMaximum());
+    if (old != G_IMPOSE->maxBrightness) {
+        level = func_00000070(G_IMPOSE->brightLevel);
+        sceDisplayGetBrightness(&bright, &bright2);
+        if (G_IMPOSE->unk84 != 0) {
+            G_IMPOSE->unk88 = 1;
+        } else if (G_IMPOSE->maxBrightness < level) {
+            sceDisplaySetBrightness(G_IMPOSE->maxBrightness, 0);
+        } else if (bright < level) {
+            sceDisplaySetBrightness(level, 0);
+        }
+    }
+    if (G_IMPOSE->unk98_150_0 != 0) {
+        G_IMPOSE->unkB0++;
+        if (G_IMPOSE->unk98_150_1 < G_IMPOSE->unkB0) {
+            func_00000000(G_IMPOSE->unk98_150_0);
+            G_IMPOSE->unk98_150_0 = 0;
+            G_IMPOSE->unkB0 = 0;
+        }
+    }
+    if (!(G_IMPOSE->unk58 & 2)) {
+        return -1;
+    }
+#if FW_VERSION == 150
+    func_00000590();
+#else
+    func_00000594();
+#endif
+    if (G_IMPOSE->unkA4 >= 120 && !(G_IMPOSE->unk58 & 4)) {
+        if (!(G_IMPOSE->unk58 & 0x8000)) {
+            sceImposeSetStatus(1);
+        } else if (G_IMPOSE->unk58 & 0x4000) {
+            G_IMPOSE->unk58 &= ~0x4000;
+            func_00000298(0x10);
+        }
+    }
+    if (G_IMPOSE->unk58 & 0x10) {
+#if FW_VERSION == 150
+        func_00000298_v150(pressed, G_IMPOSE->unk60, prev);
+#else
+        func_0000029C(pressed, G_IMPOSE->unk60, prev);
+#endif
+    }
+    old = G_IMPOSE->clock.minute;
+    sceRtcGetCurrentClockLocalTime(&G_IMPOSE->clock);
+    if (old != G_IMPOSE->clock.minute) {
+        G_IMPOSE->unk6C &= ~1;
+    }
+    old = G_IMPOSE->unk24;
+    G_IMPOSE->unk24 = (G_IMPOSE->unk60 >> 17) & 1;
+    if (old != G_IMPOSE->unk24) {
+        G_IMPOSE->unk6C &= ~1;
+    }
+    return -1;
+}
+#endif
+
+#if FW_VERSION >= 150
+s32 func_00003224(void) {
+    u32 bits;
+    s32 intr;
+
+    while (1) {
+        sceKernelWaitEventFlag(G_IMPOSE->evfId, 0x800003FF, 0x21, &bits, NULL);
+        if (bits & 0x100) {
+            intr = sceKernelCpuSuspendIntr();
+#if FW_VERSION < 152
+            func_00001CD8();
+#else
+            func_00001CB8(1);
+#endif
+            sceKernelCpuResumeIntr(intr);
+        }
+        if (bits & 0x200) {
+            G_IMPOSE->unkA0 = 1;
+            func_00001C30();
+            G_IMPOSE->unkA0 = 0;
+        }
+        if (bits & 1) {
+            intr = sceKernelCpuSuspendIntr();
+            if (G_IMPOSE->unkC8 == 0) {
+                func_00000298(0xFF);
+                sceDisplay_driver_63E22A26(0, G_IMPOSE->vram, 0x200, 1, 1);
+                G_IMPOSE->unkC8 = 1;
+                G_IMPOSE->unk6C = 0;
+                G_IMPOSE->unk5C = 0;
+                G_IMPOSE->unk78 = 0;
+                G_IMPOSE->unkA4 = 0;
+                G_IMPOSE->unkAC = 0;
+                G_IMPOSE->unk60 = 0;
+                G_IMPOSE->unk98_150_2 = 1;
+            }
+            sceKernelCpuResumeIntr(intr);
+        }
+        if (bits & 2) {
+            intr = sceKernelCpuSuspendIntr();
+            if (G_IMPOSE->unkC8 != 0) {
+                sceDisplay_driver_63E22A26(0, NULL, 0x200, 1, 1);
+                G_IMPOSE->unkC8 = 0;
+            }
+            func_00001DAC();
+            sceKernelCpuResumeIntr(intr);
+        }
+        if (bits & 0x20) {
+            if (G_IMPOSE->unk58 & 4) {
+                s32 eff = (G_IMPOSE->unk40_150_0 == 1) ? G_IMPOSE->unk2C : 0;
+                s32 vol = sceVaudioSetEffectType(eff, G_IMPOSE->unk1C);
+                if (G_IMPOSE->unk20 == 0) {
+                    sceCodecSetOutputVolume(vol);
+                } else {
+                    sceCodecSetOutputVolume(0);
+                }
+                if (G_IMPOSE->unk74_150_0 == 0 && G_IMPOSE->unk2C != 0) {
+                    G_IMPOSE->unk70 |= 4;
+                }
+            }
+            if (G_IMPOSE->unk40 != 0) {
+                sceCodecOutputEnable(G_IMPOSE->unk40_150_0, 1);
+            } else {
+                sceCodecOutputEnable(G_IMPOSE->unk40_150_0, G_IMPOSE->unk40_150_0 == 0);
+            }
+        }
+        if (bits & 0x44) {
+            SceImposeState *st = G_IMPOSE;
+            s32 vol;
+            if (st->unk58 & 4) {
+                s32 eff = (st->unk40_150_0 == 1) ? st->unk2C : 0;
+                vol = sceVaudioSetEffectType(eff, G_IMPOSE->unk1C);
+            } else {
+                vol = st->unk1C;
+            }
+            if (G_IMPOSE->unk20 == 0) {
+                sceCodecSetOutputVolume(vol);
+            } else {
+                sceCodecSetOutputVolume(0);
+            }
+            if (bits & 4) {
+                G_IMPOSE->unk6C &= ~6;
+                if (G_IMPOSE->unk74_150_0 == 0) {
+                    G_IMPOSE->unk70 |= 1;
+                }
+            }
+            if (bits & 0x40) {
+                G_IMPOSE->unk6C &= ~1;
+                if (G_IMPOSE->unk74_150_0 == 0) {
+                    G_IMPOSE->unk70 |= 4;
+                }
+            }
+        }
+        if (bits & 8) {
+            func_000004C4();
+            G_IMPOSE->unk8C = 0;
+        }
+        if (bits & 0x80) {
+            if (G_IMPOSE->fplMem == NULL) {
+                return 0;
+            }
+            if (sceKernelFreeFpl(G_IMPOSE->fplId, G_IMPOSE->fplMem) < 0) {
+                return 0x8001000C;
+            }
+            if (sceKernelDeleteFpl(G_IMPOSE->fplId) < 0) {
+                return 0x8001000C;
+            }
+            if (func_00001BB0() < 0) {
+                return 0x8001000C;
+            }
+            G_IMPOSE->fplId = 0;
+            G_IMPOSE->fplMem = NULL;
+            G_IMPOSE->vram = NULL;
+        }
+        if (bits & 0x10) {
+            if (sceKernelInvokeExitCallback() >= 0) {
+                G_IMPOSE->unk58 |= 0x80000000;
+            }
+        }
+        if (bits & 0x80000000) {
+            sceKernelExitThread(0);
+        }
+        G_IMPOSE->unk74_150_0 = 0;
+    }
+}
 #endif
 
 #if FW_VERSION == 102
@@ -2155,7 +2418,172 @@ void func_00004604(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/impose_100_1BB4", func_000046A4);
+void func_000046A4(u32 arg0, u32 arg1, u32 arg2) {
+    s32 closed = 0;
+
+    if (G_IMPOSE->unk98 != 0) {
+        if (!(arg1 & 0xF1FFFF)) {
+            if (G_IMPOSE->unk98 == 1) {
+                func_00001DAC();
+                closed = 1;
+                G_IMPOSE->unk98 = 0;
+            } else if (G_IMPOSE->unk98 == 2) {
+                G_IMPOSE->unk98 = 3;
+            }
+        } else if (G_IMPOSE->unk98 == 3) {
+            func_00000120(0);
+            func_00002C10(2, 1);
+            G_IMPOSE->unk98 = 1;
+            G_IMPOSE->unk70 |= 0x40000000;
+        }
+    }
+    if (G_IMPOSE->unk64 & 0x10) {
+        arg1 |= 0x100000;
+    }
+    if (G_IMPOSE->unk64 & 0x20) {
+        arg1 |= 0x200000;
+    }
+
+    if ((G_IMPOSE->unk74 & 0x300000) == 0x300000) {
+        if (G_IMPOSE->unk20 != 0) {
+            G_IMPOSE->unk20 = 0;
+            G_IMPOSE->unk70 |= 8;
+            G_IMPOSE->unk6C &= ~0x21;
+            func_00000000(4);
+        }
+        G_IMPOSE->unk74 &= ~0x300000;
+    }
+
+    if (G_IMPOSE->unk74 & 0x200000) {
+        if (G_IMPOSE->unk20 != 0) {
+            G_IMPOSE->unk20 = 0;
+            G_IMPOSE->unk74 &= ~0x200000;
+            G_IMPOSE->unk70 |= 8;
+            G_IMPOSE->unk6C &= ~0x21;
+            func_00000000(4);
+        } else if (!(arg1 & 0x200000)) {
+            if ((arg1 & 0x20000) && (arg2 & 0x200000)) {
+                G_IMPOSE->unk74 &= ~0x200000;
+            } else {
+                G_IMPOSE->unk1C--;
+                if (G_IMPOSE->unk1C < 0) {
+                    G_IMPOSE->unk1C = 0;
+                }
+                G_IMPOSE->unk74 &= ~0x200000;
+                func_00000000(4);
+            }
+        } else if (G_IMPOSE->unkB4 >= 61) {
+            G_IMPOSE->unk1C--;
+            if (G_IMPOSE->unk1C < 0) {
+                G_IMPOSE->unk1C = 0;
+            }
+            G_IMPOSE->unkB4 = 55;
+            G_IMPOSE->unkA4 = 0;
+            func_00000000(4);
+        }
+    }
+
+    if (G_IMPOSE->unk74 & 0x100000) {
+        s32 maxVol = (G_IMPOSE->unk28 != 0) ? 20 : 30;
+        if (G_IMPOSE->unk20 != 0) {
+            G_IMPOSE->unk20 = 0;
+            G_IMPOSE->unk74 &= ~0x100000;
+            G_IMPOSE->unk70 |= 8;
+            G_IMPOSE->unk6C &= ~0x21;
+            func_00000000(4);
+        } else if (!(arg1 & 0x100000)) {
+            if ((arg1 & 0x20000) && (arg2 & 0x100000)) {
+                G_IMPOSE->unk74 &= ~0x100000;
+            } else {
+                G_IMPOSE->unk1C++;
+                if (G_IMPOSE->unk1C > maxVol) {
+                    G_IMPOSE->unk1C = maxVol;
+                    if (G_IMPOSE->unk7C == 0) {
+                        G_IMPOSE->unk7C = 1;
+                    }
+                    if (G_IMPOSE->unk28 != 0) {
+                        G_IMPOSE->unk70 |= 0x80000000;
+                        G_IMPOSE->unk6C &= ~0x40;
+                    }
+                }
+                G_IMPOSE->unk74 &= ~0x100000;
+                func_00000000(4);
+            }
+        } else if (G_IMPOSE->unkB4 >= 61) {
+            G_IMPOSE->unk1C++;
+            if (G_IMPOSE->unk1C > maxVol) {
+                G_IMPOSE->unk1C = maxVol;
+                if (G_IMPOSE->unk7C == 0) {
+                    G_IMPOSE->unk7C = 1;
+                }
+                if (G_IMPOSE->unk28 != 0) {
+                    G_IMPOSE->unk70 |= 0x80000000;
+                    G_IMPOSE->unk6C &= ~0x40;
+                }
+            }
+            G_IMPOSE->unkB4 = 55;
+            G_IMPOSE->unkA4 = 0;
+            func_00000000(4);
+        }
+    }
+
+    if (G_IMPOSE->unk74 & 0x800000) {
+        if (G_IMPOSE->unk20 != 0) {
+            G_IMPOSE->unk20 = 0;
+            G_IMPOSE->unk70 |= 8;
+            G_IMPOSE->unk6C &= ~0x21;
+            G_IMPOSE->unk74 &= ~0x800000;
+            func_00000000(4);
+        } else if (!(arg1 & 0x800000)) {
+            if (arg1 & 0x20000) {
+                G_IMPOSE->unk74 &= ~0x800000;
+            } else {
+                if ((G_IMPOSE->unk58 & 4) && G_IMPOSE->unk40_150_0 != 0) {
+                    G_IMPOSE->unk2C++;
+                    if (G_IMPOSE->unk2C >= 5) {
+                        G_IMPOSE->unk2C = 0;
+                    }
+                    G_IMPOSE->unk6C &= ~1;
+                    func_00000000(0x40);
+                }
+                G_IMPOSE->unk74 &= ~0x800000;
+            }
+        } else if (G_IMPOSE->unkBC >= 61) {
+            G_IMPOSE->unk20 = 1;
+            G_IMPOSE->unk70 |= 8;
+            G_IMPOSE->unk6C &= ~0x21;
+            G_IMPOSE->unk74 &= ~0x800000;
+            func_00000000(4);
+        }
+    }
+
+    if ((G_IMPOSE->unk74 & 0x400000) && G_IMPOSE->unk98 == 0) {
+        if (closed) {
+            G_IMPOSE->unk74 &= ~0x400000;
+        } else if (!(arg1 & 0x400000)) {
+            if (arg1 & 0x20000) {
+                G_IMPOSE->unk74 &= ~0x400000;
+            } else {
+                if (func_00000028(G_IMPOSE->maxBrightness) > 0) {
+                    G_IMPOSE->unk94 = 1;
+                    func_00000120(0);
+                }
+                G_IMPOSE->unk74 &= ~0x400000;
+            }
+        } else if (G_IMPOSE->unkB8 >= 61) {
+#if FW_VERSION < 152
+            func_00001CD8();
+#else
+            func_00001CB8(0);
+#endif
+            func_00000120(2);
+            func_00002C10(2, 0);
+            G_IMPOSE->unk74 &= ~0x400000;
+            G_IMPOSE->unk70 |= 0x40000000;
+            G_IMPOSE->unk98 = 2;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 150
