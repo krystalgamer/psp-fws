@@ -60,15 +60,7 @@ struct ApicOut49E98 {
     u8 *data;
     s32 size;
 };
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_049E98", func_00049E98);
-
-INCLUDE_ASM("nonmatchings/music_plugin_049E98", func_0004A3A8);
-#endif
-
-#if FW_VERSION < 152
 s32 Class_00060578::Method_49E98(s32 arg1, ApicOut49E98 *out, s32 *outErr) {
     if (this->unk4 == 0 || this->unk8 == 0 || this->unkC == 0) {
         *outErr = -1;
@@ -390,9 +382,7 @@ s32 Class_00060578::Method_4A3A8(s32 arg1, s32 *outOff, s32 *outSize, s32 *outEr
         return 1;
     }
 }
-#endif
 
-#if FW_VERSION < 201
 VStr &VStr::Append(const char *s, s32 n) {
     char *p = (char *) sce_paf_private_malloc2(this->len + n + 1);
     s32 newLen = this->len + n;
@@ -471,7 +461,6 @@ Class_00060588::~Class_00060588() {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_049E98", func_0004A9E0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_049E98", D_00060548);
 
@@ -520,7 +509,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_049E98", D_00060578);
 INCLUDE_RODATA("nonmatchings/music_plugin_049E98", D_00060588);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 Class_00060578::Method_4A9E0(s32 id, TextOut4A9E0 *out, s32 *outErr) {
     if (this->unk4 == 0 || this->unk8 == 0 || this->unkC == 0) {
         *outErr = -1;

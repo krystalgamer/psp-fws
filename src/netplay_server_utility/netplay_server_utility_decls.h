@@ -68,8 +68,8 @@ typedef struct {
 /* the 12-byte job args of func_00001D30 */
 typedef struct NsuSendJob {
     s32 size;
-    s32 arg;
-    s32 (*read)(s32 arg, s32 size, s32 *out);
+    void *arg;
+    s32 (*read)(void *arg, s32 size, s32 *out);
 } NsuSendJob;
 
 typedef struct NsuSysIface {

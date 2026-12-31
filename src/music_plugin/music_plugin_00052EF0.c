@@ -7,9 +7,7 @@
 void func_00052EF0(MusicMainObj *arg0, s32 arg1) {
     arg0->unk1C = arg1;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00052EF8(char *arg0) {
     s32 r = 0;
     if (*(s32 *)(arg0 + 0x24) >= 0 && func_0002DC50((MusicMainObj *)(arg0 + 0x28)) != 0) {
@@ -21,10 +19,7 @@ extern "C" s32 func_00052EF8(char *arg0) {
     }
     return r;
 }
-#endif
 
-
-#if FW_VERSION < 201
 MusicPluginVt **func_00052F7C(MusicMainObj *arg0) {
     return (MusicPluginVt **)arg0->unk08;
 }
@@ -673,6 +668,12 @@ void Self538AC::Method_538AC(s32 cmd) {
     }
 }
 
+#if FW_VERSION >= 152
+INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00053B24);
+
+INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00053C04);
+#endif
+
 struct VSub53B24 {
     virtual void v0();
     virtual void v1();
@@ -822,9 +823,7 @@ struct Obj53CB8 {
     s32 q12C;
     void Method_53CB8(u32 type, Iface53CB8 *src, s32 param);
 };
-#endif
 
-#if FW_VERSION < 152
 void Obj53CB8::Method_53CB8(u32 type, Iface53CB8 *src, s32 param) {
     if (type == 5) {
         return;
@@ -934,17 +933,7 @@ void Obj53CB8::Method_53CB8(u32 type, Iface53CB8 *src, s32 param) {
     }
     func_0002DC98((s32)&this->lock28);
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00053B24);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00053C04);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00053CB8);
-#endif
-
-#if FW_VERSION < 201
 extern "C" void func_00054154(Obj532B4 *task, TaskEvent532B4 *ev) {
     s32 unused[2];
 }

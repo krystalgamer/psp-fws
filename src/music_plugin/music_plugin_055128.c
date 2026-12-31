@@ -8,6 +8,21 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
+#if FW_VERSION == 152
+/* 8-byte header (offset-to-top, RTTI) of the vtable at D_00065288 */
+extern "C" const u32 D_00065288_vtbl_hdr[2] = { 0, 0 };
+#endif
+
+#if FW_VERSION == 150
+/* 8-byte header (offset-to-top, RTTI) of the vtable at D_000658F0 */
+extern "C" const u32 D_000658F0_vtbl_hdr[2] = { 0, 0 };
+#endif
+
+#if FW_VERSION == 103
+/* 8-byte header (offset-to-top, RTTI) of the vtable at D_00063C10 */
+extern "C" const u32 D_00063C10_vtbl_hdr[2] = { 0, 0 };
+#endif
+
 #if FW_VERSION < 201
 void func_00055128(MusicMainObj *arg0, s32 arg1, s32 arg2) {
     arg0->unk00 = arg1;
@@ -217,9 +232,7 @@ s32 sceAudiocodecCheckNeedMem(void *, s32);
 s32 sceAudiocodecGetEDRAM(void *, s32);
 s32 sceAudiocodecInit(void *, s32);
 }
-#endif
 
-#if FW_VERSION < 152
 s32 Self5563C::Method_5563C() {
     Cb5563C *cb = this->cb44;
     if (cb == 0) {
@@ -286,7 +299,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00059EF4);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_055128", func_0005563C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00059898);
 #endif

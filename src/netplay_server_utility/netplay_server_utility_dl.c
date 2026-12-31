@@ -14,7 +14,21 @@ void func_00002C18(s32 arg0, const void *mac, const void *data) {
 }
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/netplay_server_utility_dl", func_00002C88);
+s32 func_00002C88(NsuSendJob *job, s32 arg1, s32 *out) {
+    s32 ret;
+    s32 err = D_00004600;
+
+    if (err < 0) {
+        return err;
+    }
+    D_000046A0.unk0 = 2;
+    ret = job->read(job->arg, arg1, out);
+    if (ret < 0) {
+        return ret;
+    }
+    D_000046A0.unkC += *out;
+    return 0;
+}
 #else
 s32 func_00002C88(NsuSendJob *job, s32 arg1, s32 *out) {
     s32 ret;

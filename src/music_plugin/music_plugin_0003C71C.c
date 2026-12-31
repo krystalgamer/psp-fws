@@ -36,7 +36,7 @@ u32 sce_paf_private_look_ctype_table(s32);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 inline void Class_0005F658::SetM3uPath(const char *path) {
     if (m3uPath != 0) {
         delete[] m3uPath;
@@ -58,7 +58,9 @@ inline void Class_0005F658::AddTrack(const char *path) {
         func_0001A66C(this, track);
     }
 }
+#endif
 
+#if FW_VERSION == 100
 /* list a music folder: the entries of its m3u file, or all its mp3 files; flags & 1 only looks for the m3u file */
 
 s32 Class_0005F658::Method_3C814(s32 flags) {

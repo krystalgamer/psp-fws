@@ -352,33 +352,17 @@ INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00048124);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004BB1C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004BCB8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004870C);
-
 INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FD60);
 #endif
 
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00048124);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004839C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004AB6C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004870C);
-
 INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FD60);
 #endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00048124);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004839C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004AB6C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004870C);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FD60);
 
@@ -387,7 +371,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FD70);
 INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FDD0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 Oma47C28::Method_4839C(const u8 *buf, s32 maxLen, const char *str, s32 enc) {
     s32 matched = 1;
     s32 pos = 0;
@@ -444,7 +428,9 @@ s32 Oma47C28::Method_4839C(const u8 *buf, s32 maxLen, const char *str, s32 enc) 
     }
     return matched ? pos : -1;
 }
+#endif
 
+#if FW_VERSION < 201
 s32 Oma47C28::Method_48568(const u8 *buf, s32 maxLen, s32 enc) {
     s32 matched = 1;
     s32 pos = 0;
@@ -509,6 +495,20 @@ s32 Oma47C28::Method_48568(const u8 *buf, s32 maxLen, s32 enc) {
     return matched ? val : -1;
 }
 
+#if FW_VERSION >= 152
+INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004870C);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004870C);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004870C);
+#endif
+#endif
+
+#if FW_VERSION == 100
 s32 Oma47C28::Method_4870C(s32 *out) {
     *out = 0;
     if (unk8040 == 0xF0000000U) {
