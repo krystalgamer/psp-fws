@@ -430,6 +430,10 @@ func_0005975C ( fp_number_type * src)
 INCLUDE_ASM("nonmatchings/music_plugin___pack_f", func_0005975C);
 #endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" const u32 D_00061148_vtbl_hdr[2] = { 0, 0 };
+#endif
+
 #if FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/music_plugin___pack_f", D_00061148);
 

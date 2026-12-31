@@ -376,13 +376,36 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F178);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F25C);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F340);
+extern "C" s32 func_0001F340(PhEntryUser *u) {
+    s32 total = u->GetFileSize((const char **) &(*(PhNamed **)(*(s32 *)((u8 *) u + 0x4C) + 0xC))->GetName());
+    Arr_0001F8C4 list(*(Arr_0001F8C4 *)(*(s32 *)((u8 *) u + 0x4C) + 0x10));
+
+    for (u32 i = 0; i < list.Size(); i++) {
+        total += u->GetFileSize((const char **) &list.At(i)->GetName());
+    }
+    return total;
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F428);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F570);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F5AC);
+extern "C" s32 func_0001F570(void *arg0);
+extern "C" bool func_0001F5AC(PhEntryUser *u) {
+    if (*(s32 *)((u8 *) u + 0x4C) != 0) {
+        if (func_0001F570((*(PhNamed **)(*(s32 *)((u8 *) u + 0x4C) + 0xC))->GetName().buf) != 0) {
+            return true;
+        }
+        Arr_0001F8C4 list(*(Arr_0001F8C4 *)(*(s32 *)((u8 *) u + 0x4C) + 0x10));
+
+        for (u32 i = 0; i < list.Size(); i++) {
+            if (func_0001F570(list.At(i)->GetName().buf) != 0) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -558,7 +581,13 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EB30);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F038);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EF68);
+extern "C" PhSortKey func_0001EF68(struct PhSortItem *it) {
+    Str_0000389C dir = ((PhNamed *(*)(struct PhSortItem *))(*(s32 **) it)[0x20 / 4])(it)->GetName();
+    Str_0000389C a = PhSub(&dir, dir.len - 0x15, 3);
+    Str_0000389C b = PhSub(&it->GetName(), 4, 4);
+
+    return PhSortKey(sce_paf_private_atoi(a.buf), sce_paf_private_atoi(b.buf));
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F2A4);
 
@@ -742,13 +771,36 @@ s32 func_0001DDE8(PhOrientItem2 *o) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001D9C8);
+extern "C" s32 func_0001D9C8(PhEntryUser *u) {
+    s32 total = u->GetFileSize((const char **) &(*(PhNamed **)(*(s32 *)((u8 *) u + 0x50) + 0x14))->GetName());
+    Arr_0001F8C4 list(*(Arr_0001F8C4 *)(*(s32 *)((u8 *) u + 0x50) + 0x18));
+
+    for (u32 i = 0; i < list.Size(); i++) {
+        total += u->GetFileSize((const char **) &list.At(i)->GetName());
+    }
+    return total;
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001DAB0);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001FA80);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001DC34);
+extern "C" s32 func_0001FA80(void *arg0);
+extern "C" bool func_0001DC34(PhEntryUser *u) {
+    if (*(s32 *)((u8 *) u + 0x50) != 0) {
+        if (func_0001FA80((*(PhNamed **)(*(s32 *)((u8 *) u + 0x50) + 0x14))->GetName().buf) != 0) {
+            return true;
+        }
+        Arr_0001F8C4 list(*(Arr_0001F8C4 *)(*(s32 *)((u8 *) u + 0x50) + 0x18));
+
+        for (u32 i = 0; i < list.Size(); i++) {
+            if (func_0001FA80(list.At(i)->GetName().buf) != 0) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
 
 extern "C" VStrN func_0001F6A8(PhNamed *o) {
     Str_0000389C name = o->GetName();

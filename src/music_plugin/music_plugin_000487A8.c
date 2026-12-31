@@ -127,7 +127,15 @@ extern "C" Class_0005E548 *func_00048A6C(s32 *a0, s32 mode) {
 #endif
 
 #if FW_VERSION < 201
-extern "C" void func_0001B184(void *, void *);
+/* copy constructor of the pointer array (another object's instance in 1.50+) */
+#if FW_VERSION < 150
+#define VEC_COPY_48B1C func_0001B184
+#elif FW_VERSION < 152
+#define VEC_COPY_48B1C func_00041648
+#else
+#define VEC_COPY_48B1C func_000411B4
+#endif
+extern "C" void VEC_COPY_48B1C(void *, void *);
 extern "C" void *func_00031E7C(void *, u64);
 struct Item48B1C {
     u8 pad0[0x10];
@@ -151,7 +159,7 @@ struct Vec48B1C {
 };
 struct Guard48B1C {
     u8 buf[0x10];
-    Guard48B1C(void *p) { func_0001B184(this, p); }
+    Guard48B1C(void *p) { VEC_COPY_48B1C(this, p); }
     ~Guard48B1C() { func_0001AE14((s32)this); }
 };
 struct Obj48B1C {
@@ -184,7 +192,31 @@ extern "C" void *func_00048B1C(Obj48B1C *a0, s32 a1) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_000487A8", func_00048B1C);
+extern "C" void func_000411B4(void *, void *);
+struct Obj48B1C_150 {
+    u8 pad0[0x70];
+    Vec48B1C vec;
+};
+extern "C" void *func_00048B1C(Obj48B1C_150 *a0, s32 a1) {
+    void *res = 0;
+    switch (a1) {
+        case 1: {
+            Guard48B1C g(&a0->vec);
+            u64 total = 0;
+            for (Iter48B1C it = a0->vec.begin(); it != a0->vec.end(); it++) {
+                Item48B1C *item = *it;
+                const char *p = item->path10 != 0 ? item->path10 : item->path14;
+                SceIoStat st;
+                if (sceIoGetstat(p, &st) == 0) {
+                    total += st.size;
+                }
+            }
+            res = operator new(0x18);
+            func_00031E7C(res, total);
+        } break;
+    }
+    return res;
+}
 
 s32 func_0004C3D4(void) {
     return 0;
@@ -192,13 +224,41 @@ s32 func_0004C3D4(void) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_000487A8", func_00048B1C);
+extern "C" void func_00041648(void *, void *);
+struct Obj48B1C_150 {
+    u8 pad0[0x70];
+    Vec48B1C vec;
+};
+extern "C" void *func_00048B1C(Obj48B1C_150 *a0, s32 a1) {
+    void *res = 0;
+    switch (a1) {
+        case 1: {
+            Guard48B1C g(&a0->vec);
+            u64 total = 0;
+            for (Iter48B1C it = a0->vec.begin(); it != a0->vec.end(); it++) {
+                Item48B1C *item = *it;
+                const char *p = item->path10 != 0 ? item->path10 : item->path14;
+                SceIoStat st;
+                if (sceIoGetstat(p, &st) == 0) {
+                    total += st.size;
+                }
+            }
+            res = operator new(0x18);
+            func_00031E7C(res, total);
+        } break;
+    }
+    return res;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_000487A8", func_0004CA40);
+extern "C" s32 func_0004CA40(void) {
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_000487A8", func_0004B25C);
+extern "C" s32 func_0004B25C(void) {
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201

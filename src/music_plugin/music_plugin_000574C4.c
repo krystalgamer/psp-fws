@@ -1,5 +1,5 @@
 /* cflags: -O2 */
-/* cst[100]: unmerged */
+/* cst[100,103,150,152]: unmerged */
 /* lang: c++ */
 #include "common.h"
 #include "music_plugin_decls.h"
@@ -78,7 +78,7 @@ s32 func_0004BF64(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0005757C(struct Obj5757C *obj, s32 ms_, s32 a2, s32 *a3, s32 *a4, s32 *err) {
     u32 ms = (u32) ms_;
     if (obj->f04 == 0 || obj->f08 == 0 || obj->f0C == 0) {
@@ -126,10 +126,6 @@ extern "C" s32 func_0005757C(struct Obj5757C *obj, s32 ms_, s32 a2, s32 *a3, s32
     *err = 0x1000;
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_000574C4", func_0005757C);
 #endif
 
 #if FW_VERSION == 100

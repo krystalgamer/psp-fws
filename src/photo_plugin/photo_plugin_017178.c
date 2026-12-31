@@ -1305,7 +1305,63 @@ extern "C" void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on,
     }
 }
 #else
+#if FW_VERSION == 103
+extern "C" void func_00008F2C(PhotoObj *obj, s32 a1, s32 a2, const char * name);
+extern "C" void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on, u8 setTimer, s32 b) {
+    D_00031B30->PageOpen(D_000301D4, 0, 0);
+    func_00010A38(D_00030244, 1);
+    paf::PhWidget *w1 = (paf::PhWidget *) D_00031B30->FindWidget(D_0003025C);
+    paf::PhWidget *w2 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030274);
+    paf::PhWidget *w3 = (paf::PhWidget *) D_00031B30->FindWidget(D_0003028C);
+    if (w1 != 0 && w2 != 0 && w3 != 0) {
+        w1->SetTexture(D_00031B30->GetTexture(name), 0);
+        VStr183B8 s = VStr183B8(name) + D_000302C0;
+        w2->SetTexture(D_00031B30->GetTexture(s.s.buf), 0);
+        w3->SetTexture(D_00031B30->GetTexture(s.s.buf), 0);
+    }
+    ((paf::PhWidget *(*)(const char *, s32)) func_00010A38)(D_000302A8, on);
+    paf::PhWidget *wp = (paf::PhWidget *) D_00031B30->FindWidget(D_000301D4);
+    if (wp != 0) {
+        wp->KillTimerCB(1);
+        if (setTimer != 0) {
+            wp->SetTimeout(1, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00008F2C, (void *) b);
+        }
+    }
+    if (*((u8 *) p + 0x1F) != 0) {
+        func_0001D564(p);
+    }
+}
+#else
+#if FW_VERSION < 201
+extern "C" void func_0001F314(PhotoObj *obj, s32 a1, s32 a2, const char * name);
+extern "C" void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on, u8 setTimer, s32 b) {
+    D_00031B30->PageOpen(D_000301D4, 0, 0);
+    func_00010A38(D_00030244, 1);
+    paf::PhWidget *w1 = (paf::PhWidget *) D_00031B30->FindWidget(D_0003025C);
+    paf::PhWidget *w2 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030274);
+    paf::PhWidget *w3 = (paf::PhWidget *) D_00031B30->FindWidget(D_0003028C);
+    if (w1 != 0 && w2 != 0 && w3 != 0) {
+        w1->SetTexture(D_00031B30->GetTexture(name), 0);
+        VStr183B8 s = VStr183B8(name) + D_000302C0;
+        w2->SetTexture(D_00031B30->GetTexture(s.s.buf), 0);
+        w3->SetTexture(D_00031B30->GetTexture(s.s.buf), 0);
+    }
+    ((paf::PhWidget *(*)(const char *, s32)) func_00010A38)(D_000302A8, on);
+    paf::PhWidget *wp = (paf::PhWidget *) D_00031B30->FindWidget(D_000301D4);
+    if (wp != 0) {
+        wp->KillTimerCB(1);
+        if (setTimer != 0) {
+            wp->SetTimeout(1, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0001F314, (void *) b);
+        }
+    }
+    if (*((u8 *) p + 0x1F) != 0) {
+        func_0001D564(p);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000183B8);
+#endif
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -4891,7 +4947,31 @@ void func_0000C548(bool f) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C548);
+void func_0000C548(bool f) {
+    if (D_00031B3C != NULL) {
+        func_0000E904((PhListOwner2 *) D_00031B3C, f);
+        if (D_00031B3C != NULL) {
+            delete D_00031B3C;
+        }
+        D_00031B3C = NULL;
+    }
+    if (D_00031B38 != NULL) {
+        func_0000F680(D_00031B38, f);
+        if (D_00031B38 != NULL) {
+            delete D_00031B38;
+        }
+        D_00031B38 = NULL;
+    }
+    func_00010BC8(0xD);
+    paf::View *v = (paf::View *) paf::View::Find((const char *) &D_000301E8);
+    if (v != NULL) {
+        PhHostFade *i = (PhHostFade *) v->GetInterface(1);
+        if (i != NULL) {
+            i->FadeB(0, 200.0f);
+            i->FadeA(0, 200.0f);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -5162,7 +5242,11 @@ void func_0000CE48(PhotoObj *arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CED4);
+extern "C" void func_0000CED4(struct PhC488Ctx *arg0) {
+    vsh::BusyIcon_Dec();
+    InputDevice_PspPad_Unlock();
+    func_0000C488(arg0);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -5338,11 +5422,19 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CF88);
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000D870);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000D994);
+extern "C" void func_0000D994(struct PhListOwner2 *arg0) {
+    vsh::BusyIcon_Dec();
+    InputDevice_PspPad_Unlock();
+    func_0000D9C8(arg0);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000D9C8);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000DBCC);
+extern "C" void func_0000DBCC(PhListOwner2 *arg0) {
+    vsh::BusyIcon_Dec();
+    InputDevice_PspPad_Unlock();
+    func_0000DBD0(arg0);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -5937,7 +6029,17 @@ void func_0000F3EC(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F3EC);
+extern char D_00023ED4[];
+extern "C" void func_0000F3EC(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) {
+    if (o->items->Count() == 0) {
+        o->list->vfunc6C(0x30, 6);
+        Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00023ED4, -1));
+
+        o->list->vfuncB0(&msg, 4);
+    } else {
+        ((void (*)(PhListOwner2 *, s32, const PhItemPos *, s32))func_0000D2F4)(o, a, ip, d);
+    }
+}
 #endif
 
 #if FW_VERSION == 103
@@ -6081,7 +6183,21 @@ Str_000038CC func_000101C4(const char *const *s) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F110);
+extern const char D_00030A70[];
+extern const char D_00030A94[];
+extern "C" Str_000038CC func_0000F110(PhNamedFile *f) {
+    VWAlloc a;
+    if (((s32 (*)(PhNamedFile *))(*(s32 **) f)[0x30 / 4])(f) == 0) {
+        const u16 *s = scePaf_BB3CBD19(D_00031B30, D_00030A70, -1);
+        if (s != NULL) {
+            return Str_000038CC(s, a);
+        }
+        Str_0000389C n(D_00030A94);
+        return func_000101C4((const char *const *) &n.buf);
+    }
+    Str_0000389C n = f->GetName();
+    return func_000101C4((const char *const *) &n.buf);
+}
 #endif
 
 #if FW_VERSION >= 150

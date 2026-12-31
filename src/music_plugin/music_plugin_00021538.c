@@ -1378,7 +1378,29 @@ s32 func_00023A24(s32 arg0) {
 #if FW_VERSION >= 103 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023A2C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023B40);
+extern "C" s32 func_0002476C(void);
+extern "C" s32 func_00023B40(s32 *arg0, s32 arg1, const char *arg2) {
+    SceIoStat st;
+    s32 r;
+    s32 fd;
+    *arg0 = 0;
+    fd = sceIoOpen((void *)arg2, 0x602, 0x21B6);
+    if (fd < 0) {
+        r = fd;
+    } else {
+        sceIoClose(fd);
+        st.attr = func_00023A1C(0);
+        sceIoChstat(arg2, &st, 2);
+        fd = sceIoOpen((void *)arg2, 3, 0x21B6);
+        r = fd;
+        if (fd >= 0) {
+            *arg0 = fd;
+            r = 0;
+        }
+    }
+    r = func_0002476C() == 1 ? 0x9229 : func_00023870(r);
+    return r;
+}
 
 s32 func_00023BFC(s32 arg0) {
     return func_00023870(__builtin_allegrex_min(sceIoClose(arg0), 0));
@@ -1399,5 +1421,19 @@ extern "C" s32 func_00023C30(s32 arg0, s32 *arg1) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023CA4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023D18);
+s32 func_00023D18(s32 arg0, s32 *arg1, s32 *arg2) {
+    s32 r;
+    s64 l;
+    if (arg1 == 0 || arg1[1] == 0 || arg0 < 0 || arg2 == 0) {
+        sce_paf_private_printf("rwt:%p rwt->buff->:%p handle:%d n_bytes_read(ptr):%p\r\n", arg1, arg1[1], arg0, arg2);
+    }
+    l = sceIoLseek(arg0, *(s64 *)&arg1[2] << 14, 0);
+    r = (s32)l;
+    if (l >= 0) {
+        s32 t = sceIoRead(arg0, (void *)arg1[1], 0x4000);
+        *arg2 = t;
+        r = __builtin_allegrex_min(t, 0);
+    }
+    return func_00023870(r);
+}
 #endif
