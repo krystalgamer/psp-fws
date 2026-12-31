@@ -236,17 +236,17 @@ Class_00011F38::~Class_00011F38()
     Reset();
 }
 
-#if FW_VERSION >= 103
-INCLUDE_ASM("nonmatchings/game_plugin_00612C", func_00006330);
-#endif
-
-#if FW_VERSION == 102
 void func_00006330(Class_00011F38 *mgr, s32 id)
 {
     mgr->Dump();
     VList::iterator it = mgr->list.begin();
     for (; it != mgr->list.end(); it++) {
+#if FW_VERSION >= 103
+        if (((VListItem *) ((VListIterU_744C *) &it)->p->value)->id == id) {
+            delete (Poly744C *) *it;
+#else
         if (((VListItem *) *it)->id == id) {
+#endif
             mgr->list.Erase(it);
             break;
         }
@@ -268,7 +268,6 @@ void func_00006330(Class_00011F38 *mgr, s32 id)
         mgr->unk0C = id;
     }
 }
-#endif
 
 union VListIterU_744C_2bb0 {
     VListNode *p;
@@ -426,7 +425,34 @@ Class_00011F38::~Class_00011F38()
     Reset();
 }
 
-INCLUDE_ASM("nonmatchings/game_plugin_00612C", func_000076E0);
+extern "C" void func_000076E0(Class_00011F38 *mgr, s32 id)
+{
+    mgr->Dump();
+    VList::iterator it = mgr->list.begin();
+    for (; it != mgr->list.end(); it++) {
+        if (((VListItem *) ((VListIterU_744C *) &it)->p->value)->id == id) {
+            delete (Poly744C *) *it;
+            mgr->list.Erase(it);
+            break;
+        }
+    }
+    mgr->Dump();
+    s32 i = 0;
+    for (it = mgr->list.begin(); it != mgr->list.end(); it++) {
+        ((VListItem *) *it)->id = i++;
+    }
+    mgr->Dump();
+    VList *L = &mgr->list;
+    s32 n = L->count;
+    mgr->unk08 = n;
+    if (n == 0) {
+        mgr->unk0C = -1;
+    } else if (id >= n) {
+        mgr->unk0C = n - 1;
+    } else {
+        mgr->unk0C = id;
+    }
+}
 
 union VListIterU_744C_2bb0 {
     VListNode *p;

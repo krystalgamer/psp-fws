@@ -290,7 +290,7 @@ void func_00006B24(bool on, float t)
     GameFadeIface *f = D_0001158C;
 
     if (f != 0) {
-        f->unk34(on);
+        f->unk34(on, t);
         f->unk2C(on, t);
     }
 }
