@@ -3,6 +3,7 @@
 
 #include "common.h"
 #include "m2c_macros.h"
+#include "paf_ime.h"
 
 typedef struct PafRbNode {
     struct PafRbNode *parent;
@@ -6145,7 +6146,7 @@ struct PafImeEngine {
     };
     struct PafImeDict *unk14;
     s32 unk18;
-    u8 pad1C[0xB0];
+    u8 unk1C[0xB0];
     s32 unkCC;
     M2C_UNK (*free_fn)(s32, s32);
     s32 unkD4;
@@ -6234,7 +6235,9 @@ struct PafImeEngine {
     s16 unk1128;
     u8 pad112A;
     u8 unk112B;
-    u8 pad112C[0x04];
+    u8 pad112C[0x02];
+    u8 unk112E;
+    u8 pad112F[0x01];
     u16 unk1130;
     s16 unk1132;
     u8 pad1134[0x02];
@@ -6316,7 +6319,7 @@ struct PafImeEngine {
     s32 unk15DC;
     u8 unk15E0[0x13];
     volatile s8 unk15F3;
-    u8 pad15F4[0x07];
+    u8 unk15F4[0x7];
     u8 unk15FB[0x33];
     union {
         struct {
@@ -6414,7 +6417,8 @@ struct PafImeEngine {
     u8 unk1A98;
     u8 pad1A99[0x01];
     u16 unk1A9A;
-    u8 pad1A9C[0x02];
+    u8 unk1A9C;
+    u8 pad1A9D[0x01];
     s16 unk1A9E;
     void *unk1AA0;
     void *unk1AA4;
@@ -6490,7 +6494,7 @@ struct PafImeEngine {
     };
     u8 unk3D4E[0x04];
     s16 unk3D52;
-    u8 pad3D54[0x66];
+    u8 unk3D54[0x66];
     s16 unk3DBA[0x65];
     u16 unk3E84;
     union { volatile s16 unk3E86; s16 unk3E86_nv; };
@@ -11279,11 +11283,11 @@ s32 func_000CEC8C(s32);
 s32 func_000CE4C4(s32, s32, s32, s32);
 s16 func_000CE918(u8 *arg0);
 #if FW_VERSION >= 150 && FW_VERSION < 200
-void func_000CE940(u8 *arg0, const u8 *arg1);
+s16 func_000CE940(u8 *arg0, const u8 *arg1);
 s16 func_000CE95C(u8 *dst, const u8 *src, u8 delim);
 void func_000CEA28(u8 *dst, s16 n);
 #else
-void func_000CE940(s32 arg0, s32 arg1);
+s16 func_000CE940(u8 *arg0, const u8 *arg1);
 s32 func_000CE95C(s32, s32, s32);
 s32 func_000CEA28(s32, s32);
 #endif
@@ -11303,11 +11307,11 @@ s32 func_000CEC8C(s32);
 s32 func_000CE4C4(s32, s32, s32, s32);
 s16 func_000CE918(u8 *arg0);
 #if FW_VERSION >= 150 && FW_VERSION < 200
-void func_000CE940(u8 *arg0, const u8 *arg1);
+s16 func_000CE940(u8 *arg0, const u8 *arg1);
 s16 func_000CE95C(u8 *dst, const u8 *src, u8 delim);
 void func_000CEA28(u8 *dst, s16 n);
 #else
-void func_000CE940(s32 arg0, s32 arg1);
+s16 func_000CE940(u8 *arg0, const u8 *arg1);
 s32 func_000CE95C(s32, s32, s32);
 s32 func_000CEA28(s32, s32);
 #endif
@@ -11331,8 +11335,59 @@ void func_0007B020(char *elem, s32 arg1);
 #endif
 s32 func_000CEEAC(s32, s32, s32);
 void func_000CEF34(s16 arg0, s16 arg1, s32 arg2, s32 arg3);
-s32 func_000CEF6C(s32, s32, s32, s32, s32);
-void func_000CF0BC(s16 arg0, s32 arg1, s16 arg2, s32 arg3);
+s16 func_000CEF6C(s16 mode, u8 *src, s16 len, s32 unused, u8 *dst);
+s16 func_000CF0BC(s16 arg0, s32 arg1, s16 arg2, s32 arg3);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+/* ATOK/IME prototypes (1.50-1.52) */
+s32 func_000D2464(void);
+s32 func_000D23E4(void);
+void func_000DF9B0(s16 len, s16 flag);
+s32 func_000E5C1C(u16 code);
+s16 func_000ED448(u8 *a0, s32 a1, s16 a2);
+s32 func_000ED210(u8 *a0, s16 a1, s16 a2);
+s16 func_000CF448(u8 *src, s16 n, u8 *dst, s16 max, s16 mode);
+s32 func_000EBA90(u8 *reading, u8 *word, s32 pos, s32 *index);
+s32 func_000EBD94(u8 *, u8 *, s32, s32);
+s32 func_000EABC8(s32 a0);
+s32 func_000CEAE8(u8 *a0, u8 *a1);
+s32 func_000EAC54(u8 *reading, u8 *word);
+s16 func_000D703C(u8 arg0, u8 arg1);
+void func_000DD040(struct ImeMorph *m);
+s16 func_000EBE10(u8 *a0, s16 a1, u8 a2, u8 *a3, s16 a4, u8 *a5);
+s16 func_000D280C(void);
+s16 func_000D2730(u8 *src);
+s16 func_000D19AC(u8 *arg0, s32 arg1);
+s32 func_000D6394(u8 *arg0, u8 *arg1);
+s32 func_000D1A1C(s16 a0, u8 *a1);
+s16 func_000D1AA8(u8 *arg0, u8 *arg1);
+s32 func_000CF154(s16 mode, u8 c1, u8 c2);
+u16 func_000CF0E4(u16 a0);
+s32 func_000CF200(u16 arg0);
+s16 func_000CEC94(u8 *dst, u8 *src);
+s32 func_000F23EC(struct ImeDictFile *dict, u16 no, s32 pos);
+s16 func_000D15AC(s32 unused, u8 *src, s16 len, s16 max, u8 *code, u8 *dst);
+s32 func_000EB194(void);
+s32 func_000E3100(s16 arg0);
+extern u16 D_0019DA56[];
+s16 func_000D3044(void);
+void func_000CEAC4(const u8 *src, u8 *dst);
+s32 func_000D213C(u8 ch);
+s16 func_000ED0DC(u8 a0);
+s16 func_000E3A44(s16 mode, u8 c1, u8 c2, s16 attr);
+void func_000CEA48(s32 n, const u8 *src, u8 *dst);
+s32 func_000ED4CC(u8 a0);
+s32 func_000E9A7C(u8 a0);
+s32 func_000F0EC0(struct ImeRing *ring, u16 tag, u16 flags, u8 *key, u8 *ext, u8 extLen, void *val, u8 valLen);
+s32 func_000F1304(void *, u32);
+u8 *func_000F1234(struct ImeRing *, u8 *);
+s32 func_000ED370(u8 *str, s16 len, s16 *pos);
+s32 func_000F3000(u8 c1, u8 c2, u8 *dst, s32 max);
+u8 func_000F2B08(struct ImeDictFile *dict, u32 base, u32 pos);
+s32 func_000F2738(struct ImeDictFile *dict, u16 no, u32 *offset);
+s32 func_000F2344(struct ImeDictFile *dict, u16 no, u8 key, s32 **out);
+s32 func_000F2254(struct ImeDictFile *dict, u16 no);
+s32 func_000F2690(void *, s32, void *);
+#endif
 s16 func_000CF374(s16 arg0, s16 arg1, s32 arg2);
 s32 func_000CF66C(s16 arg0, s32 arg1);
 #if FW_VERSION <= 152
@@ -11911,7 +11966,7 @@ void func_000EA528(struct Unk_func_000EA528_0 *arg0, s32 arg1, s32 arg2);
 void func_000EA570(struct Unk_func_000EA570_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_000EA9E4(s32 arg0, s32 arg1);
 void func_000EAA00(s32 arg0, s32 arg1, s32 arg2);
-void func_000EAA1C(void);
+void func_000EAA1C(u8 *arg0, u8 *arg1);
 s32 func_000EAE60(s32, s32);
 #if FW_VERSION == 100
 void func_000EB508(s32);
@@ -11948,7 +12003,7 @@ s32 func_000EC0C0(u8 *, s16 *);
 #if FW_VERSION == 100
 void func_000EC160(s16 arg0);
 #else
-s32 func_000EC160(s32, s32, s32);
+s32 func_000EC160(u8 *str, s16 *pos, u8 *out);
 #endif
 s32 func_000EC270(u8 *, u8 *);
 void func_000EC3B8(s16 arg0);
@@ -12125,7 +12180,7 @@ u16 func_000F2224(struct PafImeDictObj *arg0);
 s32 func_000F24AC(s32 arg0, s32 arg1);
 s32 func_000F24BC(s32 *arg0, s32 arg1);
 s32 func_000F24EC(struct PafImeDictObj *arg0);
-s32 func_000F2550(s32, s32, s32, s32);
+s32 func_000F2550(void *arg0, s32 pos, s32 len, void *buf);
 s32 func_000F2714(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000F2800(s16 arg0, u8 *arg1);
 void func_000F289C(void);
@@ -12137,9 +12192,9 @@ s32 func_000F2A18(paf::PhWidget *arg0, s32 arg1);
 s32 func_000F2A18(s32 arg0, s32 arg1);
 #endif
 s32 func_000F2A44(void);
-s32 func_000F2BE0(s32, s32, s32);
-void func_000F2CD0(struct PafImeDictObj *arg0, s32 arg1);
-void func_000F2CF0(struct PafImeDictObj *arg0, s32 arg1);
+u32 *func_000F2BE0(struct ImeDictFile *dict, u32 base, u32 pos);
+void func_000F2CD0(struct ImeDictFile *dict, s32 base);
+void func_000F2CF0(struct ImeDictFile *dict, s32 base);
 void func_000F2D08(M2C_UNK **arg0);
 void func_000F2D44(M2C_UNK **arg0);
 s32 func_000F305C(s8 *arg0);
