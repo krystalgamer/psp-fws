@@ -455,8 +455,8 @@ void func_00014CD8(s32 arg0) {
     func_000168FC(arg0 - PAF_BASE_SIZE);
 }
 
-void func_00014CF4(s32 arg0) {
-    func_000169B8(arg0 - PAF_BASE_SIZE);
+void func_00014CF4(s32 arg0, s32 arg1, s32 arg2) {
+    func_000169B8((struct Obj169B8 *) (arg0 - PAF_BASE_SIZE), arg1, (s32 *) arg2);
 }
 
 void func_00014D10(s32 arg0) {
@@ -599,8 +599,8 @@ void func_0001558C(s32 arg0) {
     func_000168FC(arg0 - 0x3C);
 }
 
-void func_000155A8(s32 arg0) {
-    func_000169B8(arg0 - 0x3C);
+void func_000155A8(s32 arg0, s32 arg1, s32 arg2) {
+    func_000169B8((struct Obj169B8 *) (arg0 - 0x3C), arg1, (s32 *) arg2);
 }
 
 void func_000155C4(s32 arg0) {
@@ -687,7 +687,10 @@ extern "C" void func_00014E64(s32 arg0, s32 arg1) {
     func_000179EC(arg0 - PAF_BASE_SIZE, arg1);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00014E80);
+extern "C" void func_00014060(s32);
+extern "C" void func_00014E80(s32 arg0) {
+    func_00014060(arg0 - 0x40);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -707,7 +710,10 @@ void func_00015718(s32 arg0, s32 arg1) {
     func_000179EC(arg0 - 0x3C, arg1);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00013558", func_00015734);
+extern "C" void func_00014914(s32);
+extern "C" void func_00015734(s32 arg0) {
+    func_00014914(arg0 - 0x40);
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271

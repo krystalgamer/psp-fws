@@ -107,27 +107,22 @@ extern "C" s32 func_0002DB58(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002F2A0);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION == 150
 struct SceKernelThreadInfo_2D {
     u32 pad0[0x10];
     u32 currentPriority;
     u32 pad1[0xB];
 };
 
-extern "C" s32 sceKernelReferThreadStatus(s32, void *);
-#endif
 
-#if FW_VERSION < 150
-extern "C" s32 func_0002DBE4(u32 taskId, u32 *out) {
+extern "C" s32 sceKernelReferThreadStatus(s32, void *);
+
+extern "C" s32 func_0002F2A0(u32 taskId, u32 *out) {
     SceKernelThreadInfo_2D info;
     u32 tmp;
-    s32 *e = (s32 *)func_0002D4DC(taskId, (s32)&tmp);
+    OswTask *e = (OswTask *) func_0002D4DC(taskId, (s32) &tmp);
     if (e != 0) {
-        if (sceKernelReferThreadStatus(e[0x34 / 4], &info) == 0) {
+        if (sceKernelReferThreadStatus(e->threadId, &info) == 0) {
             return -5;
         }
         *out = info.currentPriority;
@@ -135,7 +130,66 @@ extern "C" s32 func_0002DBE4(u32 taskId, u32 *out) {
 #if FW_VERSION == 103
         func_0002C76C((s32 *)"OSW_ER osw_task_get_priority(long unsigned int, OSW_DWORD*)", D_0004432C, 0x17D, D_00044388);
 #else
-        func_0002C76C((s32 *)"OSW_ER osw_task_get_priority(long unsigned int, OSW_DWORD*)", D_0004432C, 0x17B, D_00044388);
+        func_0002C76C((s32 *)"OSW_ER osw_task_get_priority(long unsigned int, OSW_DWORD*)", D_0004432C, (0x17B + LAYOUT_103_P2), D_00044388);
+#endif
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+struct SceKernelThreadInfo_2D {
+    u32 pad0[0x10];
+    u32 currentPriority;
+    u32 pad1[0xB];
+};
+
+
+extern "C" s32 sceKernelReferThreadStatus(s32, void *);
+
+extern "C" s32 func_0002F2A0(u32 taskId, u32 *out) {
+    SceKernelThreadInfo_2D info;
+    u32 tmp;
+    OswTask *e = (OswTask *) func_0002D4DC(taskId, (s32) &tmp);
+    if (e != 0) {
+        if (sceKernelReferThreadStatus(e->threadId, &info) == 0) {
+            return -5;
+        }
+        *out = info.currentPriority;
+    } else {
+#if FW_VERSION == 103
+        func_0002C76C((s32 *)"OSW_ER osw_task_get_priority(long unsigned int, OSW_DWORD*)", D_0004432C, 0x17D, D_00044388);
+#else
+        func_0002C76C((s32 *)"OSW_ER osw_task_get_priority(long unsigned int, OSW_DWORD*)", D_0004432C, (0x17B + LAYOUT_103_P2), D_00044388);
+#endif
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 150
+struct SceKernelThreadInfo_2D {
+    u32 pad0[0x10];
+    u32 currentPriority;
+    u32 pad1[0xB];
+};
+
+extern "C" s32 sceKernelReferThreadStatus(s32, void *);
+
+extern "C" s32 func_0002DBE4(u32 taskId, u32 *out) {
+    SceKernelThreadInfo_2D info;
+    u32 tmp;
+    OswTask *e = (OswTask *) func_0002D4DC(taskId, (s32) &tmp);
+    if (e != 0) {
+        if (sceKernelReferThreadStatus(e->threadId, &info) == 0) {
+            return -5;
+        }
+        *out = info.currentPriority;
+    } else {
+#if FW_VERSION == 103
+        func_0002C76C((s32 *)"OSW_ER osw_task_get_priority(long unsigned int, OSW_DWORD*)", D_0004432C, 0x17D, D_00044388);
+#else
+        func_0002C76C((s32 *)"OSW_ER osw_task_get_priority(long unsigned int, OSW_DWORD*)", D_0004432C, (0x17B + LAYOUT_103_P2), D_00044388);
 #endif
     }
     return 0;
@@ -1951,9 +2005,15 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030378);
 
 #if FW_VERSION == 150
 struct Obj30294 {
-    u8 pad0[0xF0 + LAYOUT_150_P2096 + LAYOUT_152_M2096];
+#if FW_VERSION == 150
+    u8 pad0[0x4B0];
+    u8 sF0[0x7A8];
+    u8 s424[0x19C];
+#else
+    u8 pad0[0xF0];
     u8 sF0[0x334];
     u8 s424[0x1A0];
+#endif
     s32 f5C4;
     s32 f5C8;
     void *f5CC;

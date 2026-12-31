@@ -134,6 +134,9 @@ void func_000021FC(void) {
             i->unk20(3, 1, 99.9f);
         }
     }
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    D_0004CE95 = 0;
+#endif
 }
 #endif
 
@@ -818,7 +821,7 @@ s32 Obj299C::Method_299C() {
                 }
                 if (this->unk14->unk10 != 0 && this->unk14->unk70 == 6) {
                     if ((u32)(evType - 0x10) >= 3 && (u32)(evType - 0x20) >= 3) {
-                        func_0001CBB4((s32)this->unk14);
+                        func_0001CBB4((struct WidgetSet1CBB4 *) this->unk14);
                     }
                 }
                 if (needUpdate != 0) {
