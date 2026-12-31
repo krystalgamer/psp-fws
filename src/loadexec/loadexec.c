@@ -2079,13 +2079,45 @@ s32 func_000017D8(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExecFromHost);
+s32 sceKernelLoadExecFromHost(const char *file, s32 unk1, s32 unk2, s32 unk3, LoadExecOpt *param)
+{
+    s32 useDefaultKey;
+    LoadExecOpt opt;
+
+    opt.size = sizeof(opt);
+    opt.key = NULL;
+    opt.path = NULL;
+    opt.unk10 = 0;
+    opt.unk14 = 0;
+    opt.unk1C = 0;
+    if (param != NULL) {
+        opt.args = param->args;
+        opt.argp = param->argp;
+        opt.key = param->key;
+    } else {
+        opt.args = 0;
+        opt.argp = NULL;
+    }
+    useDefaultKey = opt.key == NULL && opt.path == NULL;
+    if (useDefaultKey)
+        opt.key = D_00002E40;
+    if (opt.path == NULL)
+        opt.path = D_00002FD4;
+#if FW_VERSION == 150
+    return func_00001B64(0x100, (s32)file, unk1, (s32)&opt, 0);
+#else
+    return func_00001D6C(0x100, (s32)file, unk1, (s32)&opt, 0);
+#endif
+}
 
 extern char D_00002DC4[];
+#endif
+
 #if FW_VERSION == 151
 extern char D_00002DC8[];
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 152
 s32 LoadExecForKernel_2AC9954B(s32 unused) {
     u32 oldK1 = shiftK1Noreorder();
     LoadExecOpt opt;

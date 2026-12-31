@@ -3905,7 +3905,84 @@ s32 sceKernelDeleteSema(SceUID semaid) {
 INCLUDE_ASM("nonmatchings/threadman", sceKernelDeleteSema);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceKernelSignalSema(SceUID semaid, s32 signal) {
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *uid;
+    SceSema *sema;
+    SceWaitQ *wq;
+    SceThread *thread;
+    SceThread *next;
+    SceThread *last = NULL;
+    s32 count;
+    s32 n;
+    s32 isIntr;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+    s32 intr = sceKernelCpuSuspendIntr();
+
+    isIntr = sceKernelIsIntrContext();
+    if (sceKernelGetUIDcontrolBlockWithType(semaid, g_threadmanInfo.uidSemaType, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020199;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 2)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    sema = UID_CB_TO_DATA(cb, g_threadmanInfo.uidSemaType, SceSema);
+    wq = UID_CB_TO_DATA(cb, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x38, ra, 2, semaid, signal);
+    }
+    count = sema->currentCount + signal;
+    next = wq->waitQueue.next;
+    while (next != (SceThread *)&wq->waitQueue) {
+        thread = next;
+        next = thread->next;
+        count -= thread->wait.sema.signal;
+    }
+    if (sema->maxCount < count) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201AE;
+    }
+    sema->currentCount += signal;
+    n = 0;
+    next = wq->waitQueue.next;
+    while (next != (SceThread *)&wq->waitQueue) {
+        thread = next;
+        next = thread->next;
+        if (sema->currentCount < thread->wait.sema.signal) {
+            break;
+        }
+        sema->currentCount -= thread->wait.sema.signal;
+        if (func_00000268(thread) > 0) {
+            last = thread;
+            n++;
+        }
+    }
+    if (!isIntr) {
+        if (n == 1) {
+            func_0000F0E4(last, last->currentPriority);
+            func_0000F13C(last, intr);
+        } else if (n > 0) {
+            g_threadmanInfo.nextThread = NULL;
+            func_000007F4(0, intr);
+        }
+    } else if (n > 0) {
+        g_threadmanInfo.nextThread = NULL;
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/threadman", sceKernelSignalSema);
 #endif
 
@@ -8052,7 +8129,57 @@ s32 sceKernelTryAllocateFpl(SceUID fplid, void **data) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceKernelTryAllocateFpl(SceUID fplid, void **data) {
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *uid;
+    SceFpl *fpl;
+    s32 block;
+    s32 ret;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+    s32 intr = sceKernelCpuSuspendIntr();
+
+    sceKernelIsIntrContext();
+    block = k1IsUserMode() && (s32)((u32)data | ((u32)data + 4)) < 0;
+    if (block) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelGetUIDcontrolBlockWithType(fplid, g_threadmanInfo.uidFplType, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x8002019D;
+    }
+    cb = uid;
+    ret = 0x800200D1;
+    if (k1IsUserMode() && !(cb->attr & 2)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return ret;
+    }
+    fpl = UID_CB_TO_DATA(cb, g_threadmanInfo.uidFplType, SceFpl);
+    if (fpl->freeList != NULL) {
+        block = func_0000BBD0((s32 *)fpl);
+        *data = fpl->pool + fpl->blockStride * block;
+        if (g_threadmanInfo.logHandler != NULL) {
+            g_threadmanInfo.logHandler(0x65, ra, 2, fplid, block);
+        }
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x65, ra, 2, fplid, 0);
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0x80020190;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/threadman", sceKernelTryAllocateFpl);
 #endif
 
@@ -8733,7 +8860,33 @@ void timerUpdate(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void timerUpdate(void) {
+    SceTimer *head = (SceTimer *)&g_threadmanInfo.timers;
+    SceTimer *first = head->next;
+    u64 target = ((u64)first->time.hi << 32) + first->time.low;
+    u64 limit = target + g_threadmanInfo.timerMargin;
+    SceTimer *t;
+    u64 now;
+
+    for (t = first; t != head; t = t->next) {
+        u64 next = ((u64)t->time.hi << 32) + t->time.low;
+        if ((s64)(limit - next) <= 0) {
+            break;
+        }
+        target = next;
+    }
+    now = func_0000B634();
+    if ((s64)(target - now) < (s64)g_threadmanInfo.timerMargin) {
+        target = now + g_threadmanInfo.timerMargin;
+    }
+    u64ToSysClock(&g_threadmanInfo.nextTimerEvent, target);
+    *(volatile u32 *)0xBC600004 = (u32)target;
+    __asm__ volatile("sync");
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", timerUpdate);
 #endif
 
@@ -13116,7 +13269,66 @@ s32 sceKernelResumeDispatchThread(s32 state) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceKernelResumeDispatchThread(s32 state) {
+    SceThread *cur = g_threadmanInfo.currentThread;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+    s32 intr;
+    s32 prev;
+
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (intr == 0) {
+        sceKernelCpuResumeIntr(0);
+        setK1(oldK1);
+        return 0x80020066;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x18, ra, 1, state);
+    }
+    if (state == 0) {
+        if (g_threadmanInfo.dispatchDisabled == 0) {
+            g_threadmanInfo.dispatchDisabled = 1;
+        }
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0;
+    } else {
+        prev = g_threadmanInfo.dispatchDisabled;
+        g_threadmanInfo.dispatchDisabled = 0;
+        switch (prev) {
+        case 2:
+            cur->status = THREAD_SUSPEND;
+            {
+                SceThreadQueue *q = &g_threadmanInfo.suspendedThreads;
+                cur->prev = q->prev;
+                q->prev = cur;
+                cur->next = (SceThread *)q;
+                cur->prev->next = cur;
+            }
+            g_threadmanInfo.nextThread = NULL;
+            func_000007F4(1, 1);
+            break;
+        case 1:
+            g_threadmanInfo.nextThread = NULL;
+            func_000007F4(0, intr);
+            break;
+        case 3:
+            func_000106E4(0, 0x800201AC);
+            break;
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", sceKernelResumeDispatchThread);
 #endif
 
@@ -17724,15 +17936,11 @@ s32 func_00013A4C(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap
 INCLUDE_ASM("nonmatchings/threadman", func_00013A4C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/threadman", func_00013AC4);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", func_000144B4);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00013AC4(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcid, void *args)
 {
     s32 intr = sceKernelCpuSuspendIntr();

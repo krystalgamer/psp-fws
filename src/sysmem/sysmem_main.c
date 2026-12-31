@@ -24,7 +24,54 @@ INCLUDE_ASM("nonmatchings/sysmem_main", func_00009B8C);
 
 INCLUDE_ASM("nonmatchings/sysmem_main", func_0000BFA8);
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void sceKernelGetSysMemoryInfo(s32 mpid, u32 needsInit, SceSysMemoryInfo *info) {
+    SceSysmemMemoryPartition *part;
+    s32 oldIntr;
+
+    part = MpidToCB(mpid);
+    oldIntr = suspendIntr();
+    if (needsInit != 0) {
+        info->info = part->ctlBlkCount;
+        info->size = part->size;
+        info->gen = part->unk18;
+        info->curSeg = &part->firstCtlBlk->segs[0];
+    } else if (info->gen != part->unk18) {
+        info->info = -1;
+        info->size = -1;
+        info->curSeg = NULL;
+    } else if (info->curSeg == NULL) {
+        info->info = part->size;
+        info->size = 1;
+    } else {
+        SceSysmemSeg *seg = info->curSeg;
+        u32 addr = part->addr + (seg->offset << 8);
+        u32 sz = seg->size << 8;
+        u32 used = seg->used;
+        info->info = addr;
+        info->size = sz;
+        if (!used) {
+            info->size = sz | 1;
+        } else {
+            SceSysmemCtlBlk *cb = part->firstCtlBlk;
+            while (cb != NULL) {
+                if ((u32)cb == addr) {
+                    info->size |= 2;
+                    break;
+                }
+                cb = cb->next;
+            }
+        }
+        info->curSeg = seg->next;
+        if (info->curSeg->size == 0) {
+            info->curSeg = NULL;
+        }
+    }
+    resumeIntr(oldIntr);
+}
+#else
 INCLUDE_ASM("nonmatchings/sysmem_main", sceKernelGetSysMemoryInfo);
+#endif
 
 s32 func_0000C524(SceSysmemPtrPair *arg0) {
     arg0->first = &D_0000D484;
