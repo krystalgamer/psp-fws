@@ -1040,7 +1040,6 @@ struct Obj_9784 {
     DirEnt_9784 *f10;
     bool *f14;
 };
-extern "C" s32 sce_paf_private_strncmp(const char *, const char *, s32);
 #endif
 
 #if FW_VERSION == 100
@@ -1134,7 +1133,6 @@ struct Obj_9A68 {
     DirEnt_9A68 *fC;
     DirEnt_9A68 *f10;
 };
-extern "C" s32 sce_paf_private_strncmp(const char *, const char *, s32);
 #endif
 
 #if FW_VERSION == 100
@@ -1877,8 +1875,63 @@ extern "C" void func_0000AF2C(s32 a, struct SuAB4C *p, s32 b, s32 flag) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000AF2C);
+#if FW_VERSION == 103
+extern "C" s32 func_0001FA5C(void);
+extern "C" void func_0000AF2C(s32 a, struct SuAB4C *p, s32 b, s32 flag) {
+    if (p) {
+        SuAB4CVec *v = &p->vec;
+        if (flag == 0) {
+            s32 n = v->count - 1;
+            if (n >= 0) {
+                SuAB4CEnt *e = &v->data[n];
+                if (e->fn) {
+                    e->fn(e->a, e->b);
+                }
+                func_0000B7A8((SuStateObj *)(v));
+                p->unk38 = 0;
+            }
+        }
+        ((void (*)(void)) func_0001FA5C)();
+#if FW_VERSION >= 102
+        SuPageCtx *ctx = (SuPageCtx *)p->unk4;
+        ctx->unk51 = 0;
+        if (ctx->unk102_54 != 0) {
+            ((void (*)(SuPageCtx *))ctx->vptr->fn10)(ctx);
+        }
+#else
+        p->unk4->unk51 = 0;
+#endif
+    }
+}
+#endif
+
+#if FW_VERSION == 102
+extern "C" void func_0000AF2C(s32 a, struct SuAB4C *p, s32 b, s32 flag) {
+    if (p) {
+        SuAB4CVec *v = &p->vec;
+        if (flag == 0) {
+            s32 n = v->count - 1;
+            if (n >= 0) {
+                SuAB4CEnt *e = &v->data[n];
+                if (e->fn) {
+                    e->fn(e->a, e->b);
+                }
+                func_0000B7A8((SuStateObj *)(v));
+                p->unk38 = 0;
+            }
+        }
+        ((void (*)(void)) InputDevice_PspPad_Unlock)();
+#if FW_VERSION >= 102
+        SuPageCtx *ctx = (SuPageCtx *)p->unk4;
+        ctx->unk51 = 0;
+        if (ctx->unk102_54 != 0) {
+            ((void (*)(SuPageCtx *))ctx->vptr->fn10)(ctx);
+        }
+#else
+        p->unk4->unk51 = 0;
+#endif
+    }
+}
 #endif
 
 #if FW_VERSION < 150

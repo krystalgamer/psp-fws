@@ -17,9 +17,7 @@ template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 #if FW_VERSION == 100
 Arr_0000B39C::Arr_0000B39C(const VAlloc_0000B39C &) : data(NULL), count(0), capacity(0) {
 }
-#endif
 
-#if FW_VERSION == 100
 Arr_0000B39C::~Arr_0000B39C() {
     if (this->data != 0) {
         s32 i = this->count - 1;
@@ -468,7 +466,12 @@ void func_0000BF7C(SuStateObj *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000BF88);
+extern "C" s32 func_0000BF88(s32 job) {
+    if (__builtin_expect(job == 0, 0)) {
+        return 1;
+    }
+    return Job_isCanceled(job) != 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000BFB4);
 

@@ -159,9 +159,41 @@ extern "C" void func_00014A1C(void *);
 typedef s32 (*Fab0Fn)(s32, s32, s32);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000153F8);
+#if FW_VERSION == 103
+extern "C" void func_000153F8(struct Obj153F8 *obj, struct Info153F8 *info) {
+    if (obj->b10 == 0 || obj->p20 == 0) return;
+    if ((info->flags & 8) && obj->wB0 != info->w10) {
+        ((Fn144B8)func_000144B8)(obj);
+        if (obj->b18 != 0) {
+            func_00011CA8();
+            func_00005884((s32)obj);
+            return;
+        }
+    }
+    if (obj->b8C == 0) {
+        if (obj->p4C != 0) {
+            obj->p4C->SetSelected(info->sel);
+        }
+        if (obj->p40 != 0 || obj->p44 != 0 || obj->p48 != 0) {
+            func_000152E8((VideoStateObj *)(obj), info->time);
+        }
+        if (obj->p78 != 0) {
+            U16_8 buf = D_00042A38;
+            VWStrLocal_153F8 s(buf.c);
+            ((s32 (*)(void *, VWStr *, s32))(*(void ***)obj->p78)[0xB0 / 4])(obj->p78, &s.str, 0);
+        }
+    }
+    if (obj->p7C != 0) {
+        obj->p7C->SetValue((float)info->time);
+    }
+}
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000153F8);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_000155BC(struct Obj155BC *obj, s32 a1, void *a2, M2C_UNK a3) {
     obj->b8C = true;
     if (obj->p30 != 0) obj->p30->SetVis(true);

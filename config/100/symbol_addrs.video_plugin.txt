@@ -547,3 +547,4 @@ D_0004459C = 0x0004459C; // size:0x8
 D_00044D78 = 0x00044D78; // size:0x8
 
 D_00043D00 = 0x00043D00; // force_not_migration:True
+D_00043AF8 = 0x00043AF8; // size:0x40

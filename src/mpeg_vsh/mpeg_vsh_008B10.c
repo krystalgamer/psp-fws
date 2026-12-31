@@ -717,18 +717,7 @@ u32 func_00007118(const char *s, const char **endptr, u32 base) {
         s++;
         base = 8;
     }
-    for (;;) {
-        c = *s++;
-        if (func_00007398(c) & 4) {
-            d = c - '0';
-        } else if (func_00007398(c) & 3) {
-            d = func_0000736C(c) - 'W';
-        } else {
-            d = 9999999;
-        }
-        if (d >= base) {
-            break;
-        }
+    while ((c = *s++, d = (func_00007398(c) & 4) ? c - '0' : (func_00007398(c) & 3) ? func_0000736C(c) - 'W' : 9999999) < base) {
         acc *= base;
         acc += d;
     }
@@ -763,7 +752,54 @@ char *func_000072A0(char *arg0, const char *arg1) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 271
+#if FW_VERSION < 201
+u32 func_00007D58(const char *s, const char **endptr, u32 base) {
+    u32 acc = 0;
+    char c;
+    u32 d;
+
+    if (s == NULL) {
+        return 0;
+    }
+    while (func_00007398(*s) & 8) {
+        s++;
+    }
+    if (base - 2 >= 35) {
+        base = 0;
+    }
+    if (base == 0) {
+        base = 10;
+    }
+    if (*s == '0') {
+        s++;
+        switch (*s) {
+            case 'X':
+            case 'x':
+                s++;
+                base = 16;
+                break;
+            case 'B':
+            case 'b':
+                s++;
+                base = 2;
+                break;
+        }
+    } else if (func_00007340(*s) == 'O') {
+        s++;
+        base = 8;
+    }
+    while ((c = *s++, d = (func_00007398(c) & 4) ? c - '0' : (func_00007398(c) & 3) ? func_0000736C(c) - 'W' : 9999999) < base) {
+        acc *= base;
+        acc += d;
+    }
+    if (endptr != NULL) {
+        *endptr = s - 1;
+    }
+    return acc;
+}
+#else
 INCLUDE_ASM("nonmatchings/mpeg_vsh_008B10", func_00007D58);
+#endif
 
 char *func_00007EDC(char *arg0, const char *arg1) {
     u8 *var_a1;

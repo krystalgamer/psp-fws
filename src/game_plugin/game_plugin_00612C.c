@@ -316,15 +316,15 @@ void Class_00011F38::Dump()
     sce_paf_private_printf("----- dump [%d] -----------------V--\n", list.count);
     for (; it != list.end(); it++) {
         GameListEntry *e = (GameListEntry *) *it;
-        sce_paf_private_printf("id[%d] ; type[%d] ; path=[%s]\n", e->id, *(s32 *)((u8 *)e + 8), e->path);
+        sce_paf_private_printf("id[%d] ; type[%d] ; path=[%s]\n", e->id, e->type, e->path);
     }
     sce_paf_private_printf("----- dump ----------------------A--\n");
 }
-/* unreferenced empty strings follow the dump strings (2 in 1.02, 3 in 1.03) */
-extern const char D_dump_pad0[] __attribute__((aligned(4))) = "";
-extern const char D_dump_pad1[] __attribute__((aligned(4))) = "";
-#if FW_VERSION >= 103
-extern const char D_dump_pad2[] __attribute__((aligned(4))) = "";
+/* 8-byte header (offset-to-top, RTTI) of the vtable at D_00011F38, after its alignment word in 1.03 */
+#if FW_VERSION < 103
+extern const u32 D_00011F38_vtbl_hdr[2] = { 0, 0 };
+#else
+extern const u32 D_00011F38_vtbl_hdr[3] = { 0, 0, 0 };
 #endif
 
 VList::VList(const VAlloc &) : count(0) {
@@ -474,14 +474,12 @@ void Class_00011F38::Dump()
     sce_paf_private_printf("----- dump [%d] -----------------V--\n", list.count);
     for (; it != list.end(); it++) {
         GameListEntry *e = (GameListEntry *) *it;
-        sce_paf_private_printf("id[%d] ; type[%d] ; path=[%s]\n", e->id, *(s32 *)((u8 *)e + 8), e->path);
+        sce_paf_private_printf("id[%d] ; type[%d] ; path=[%s]\n", e->id, e->type, e->path);
     }
     sce_paf_private_printf("----- dump ----------------------A--\n");
 }
-/* three unreferenced empty strings follow the dump strings in 1.50-1.52 */
-extern const char D_dump_pad0[] __attribute__((aligned(4))) = "";
-extern const char D_dump_pad1[] __attribute__((aligned(4))) = "";
-extern const char D_dump_pad2[] __attribute__((aligned(4))) = "";
+/* the alignment word and 8-byte header (offset-to-top, RTTI) of the vtable at D_00011F38 */
+extern const u32 D_00011F38_vtbl_hdr[3] = { 0, 0, 0 };
 
 VList::VList(const VAlloc &) : count(0) {
     VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));

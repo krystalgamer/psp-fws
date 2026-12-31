@@ -1065,7 +1065,7 @@ s32 func_00005DAC(s32 x, s32 y) {
         func_00019DE0(fd);
         return r;
     }
-    r = func_00005E90((SuIoJob *) y, fd, x, 0, 0);
+    r = func_00005E90((SdSaveParam *) y, fd, x, 0, 0);
     if (r < 0) {
         func_00019DE0(fd);
         return r;
@@ -1084,33 +1084,33 @@ extern "C" s32 func_00014940(s32 fd, void *key, s32 a, s32 b, s32 c, s32 d);
 #endif
 
 #if FW_VERSION < 150
-extern "C" s32 func_00005E90(SuIoJob *o, s32 fd, s32 c, s32 d, s32 e) {
+extern "C" s32 func_00005E90(SdSaveParam *o, s32 fd, s32 c, s32 d, s32 e) {
     s32 r;
     s32 ret;
-    ret = func_00014940(fd, (u8 *)o + 0x64, o->unk74, o->unk78, d, e);
+    ret = func_00014940(fd, (u8 *) o->fileName, (s32) o->dataBuf, o->dataBufSize, d, e);
     if (ret < 0) return ret;
-    o->unk7C = ret;
+    o->dataSize = ret;
     o->unk34 = func_0001492C((void *) fd);
-    func_000186CC(fd, (u8 *)o + 0x80);
-    r = func_0001B948(c, (SuStateObj *)((u8 *)o + 0x584), 0);
+    func_000186CC(fd, (u8 *) o->title);
+    r = func_0001B948(c, (SuStateObj *) &o->icon0, 0);
     if (r <= 0) {
         if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
             if (r < 0) return r;
         }
     }
-    r = func_0001B948(c, (SuStateObj *)((u8 *)o + 0x594), 1);
+    r = func_0001B948(c, (SuStateObj *) &o->icon1, 1);
     if (r <= 0) {
         if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
             if (r < 0) return r;
         }
     }
-    r = func_0001B948(c, (SuStateObj *)((u8 *)o + 0x5A4), 2);
+    r = func_0001B948(c, (SuStateObj *) &o->pic1, 2);
     if (r <= 0) {
         if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
             if (r < 0) return r;
         }
     }
-    r = func_0001B948(c, (SuStateObj *)((u8 *)o + 0x5B4), 3);
+    r = func_0001B948(c, (SuStateObj *) &o->snd0, 3);
     if (r <= 0) {
         if (r != (s32) 0x80010002 && r != (s32) 0x8008400D) {
             if (r < 0) return r;
@@ -1183,48 +1183,48 @@ err:
 #endif
 
 #if FW_VERSION < 150
-s32 func_0000618C(s32 a, u8 *obj, u32 d, u32 *mask) {
+s32 func_0000618C(s32 a, SdSaveParam *obj, u32 d, u32 *mask) {
     s32 n;
     s32 total = 0;
     n = 0;
     *mask = 0;
-    if (func_0000641C(a, obj + 0x584, 0, d, &n) == 0) {
+    if (func_0000641C(a, &obj->icon0, 0, d, &n) == 0) {
         *mask |= 1;
         total = n;
     }
-    if (func_0000641C(a, obj + 0x594, 1, d, &n) == 0) {
+    if (func_0000641C(a, &obj->icon1, 1, d, &n) == 0) {
         *mask |= 2;
         total += n;
     }
-    if (func_0000641C(a, obj + 0x5A4, 2, d, &n) == 0) {
+    if (func_0000641C(a, &obj->pic1, 2, d, &n) == 0) {
         *mask |= 4;
         total += n;
     }
-    if (func_0000641C(a, obj + 0x5B4, 3, d, &n) == 0) {
+    if (func_0000641C(a, &obj->snd0, 3, d, &n) == 0) {
         *mask |= 8;
         total += n;
     }
     return total;
 }
 
-s32 func_000062B0(s32 a, u8 *obj, u32 d, u32 *mask) {
+s32 func_000062B0(s32 a, SdSaveParam *obj, u32 d, u32 *mask) {
     s32 n;
     s32 total = 0;
     n = 0;
     *mask = 0;
-    if (func_000064D0(a, (SuStateObj *)(obj + 0x584), 0, d, &n) == 0) {
+    if (func_000064D0(a, (SuStateObj *) &obj->icon0, 0, d, &n) == 0) {
         *mask |= 1;
         total = n;
     }
-    if (func_000064D0(a, (SuStateObj *)(obj + 0x594), 1, d, &n) == 0) {
+    if (func_000064D0(a, (SuStateObj *) &obj->icon1, 1, d, &n) == 0) {
         *mask |= 2;
         total += n;
     }
-    if (func_000064D0(a, (SuStateObj *)(obj + 0x5A4), 2, d, &n) == 0) {
+    if (func_000064D0(a, (SuStateObj *) &obj->pic1, 2, d, &n) == 0) {
         *mask |= 4;
         total += n;
     }
-    if (func_000064D0(a, (SuStateObj *)(obj + 0x5B4), 3, d, &n) == 0) {
+    if (func_000064D0(a, (SuStateObj *) &obj->snd0, 3, d, &n) == 0) {
         *mask |= 8;
         total += n;
     }
@@ -1338,7 +1338,7 @@ extern "C" s32 func_00014E0C(s32, const char *, void *, u32, s32, s32);
 #endif
 
 #if FW_VERSION == 100
-s32 func_000066BC(const char *dirName, u8 *param, s32 *outNeeded) {
+s32 func_000066BC(const char *dirName, SdSaveParam *param, s32 *outNeeded) {
     char tmpDir[0x20];
     u32 secSize;
     u32 secPerClust;
@@ -1363,14 +1363,14 @@ s32 func_000066BC(const char *dirName, u8 *param, s32 *outNeeded) {
     if (func_000138D0((s32) dirName) != 0) {
         s32 need;
         mask = 0;
-        if (*(s32 *) (param + 0x38) == 0) {
+        if (param->overwrite == 0) {
             need = func_0000618C((s32) dirName, param, clustSize, &mask);
         } else {
             need = func_000062B0((s32) dirName, param, clustSize, &mask);
         }
         sfoSz = func_0001233C();
         need += (sfoSz + clustSize - 1) / clustSize;
-        need += (*(u32 *) (param + 0x7C) + clustSize - 1) / clustSize;
+        need += (param->dataSize + clustSize - 1) / clustSize;
         if (need > 0 && freeClust < (u32) need) {
             if (outNeeded != NULL) {
                 *outNeeded = need - freeClust;
@@ -1386,20 +1386,20 @@ s32 func_000066BC(const char *dirName, u8 *param, s32 *outNeeded) {
                 goto err;
             }
             func_00013098(tmpDir, "PARAM.SFO");
-            func_00013098(tmpDir, (const char *) (param + 0x64));
+            func_00013098(tmpDir, param->fileName);
             if (mask & 1) {
-                func_00006650(tmpDir, (s32 *) (param + 0x584), 0);
+                func_00006650(tmpDir, (s32 *) &param->icon0, 0);
             }
             if (mask & 2) {
-                func_00006650(tmpDir, (s32 *) (param + 0x594), 1);
+                func_00006650(tmpDir, (s32 *) &param->icon1, 1);
             }
             if (mask & 4) {
-                func_00006650(tmpDir, (s32 *) (param + 0x5A4), 2);
+                func_00006650(tmpDir, (s32 *) &param->pic1, 2);
             }
             if (mask & 8) {
-                func_00006650(tmpDir, (s32 *) (param + 0x5B4), 3);
+                func_00006650(tmpDir, (s32 *) &param->snd0, 3);
             }
-            r = func_00010BB0(tmpDir, (s32) dirName, (const char *) (param + 0x80), 0x200);
+            r = func_00010BB0(tmpDir, (s32) dirName, param->title, 0x200);
             fd = r;
             if (r < 0) {
                 return r;
@@ -1407,7 +1407,7 @@ s32 func_000066BC(const char *dirName, u8 *param, s32 *outNeeded) {
             if (r == 0) {
                 return -1;
             }
-            s32 w = func_00014E0C(r, (const char *) (param + 0x64), *(void **) (param + 0x74), *(u32 *) (param + 0x7C), 0, 0);
+            s32 w = func_00014E0C(r, param->fileName, param->dataBuf, param->dataSize, 0, 0);
             if (w < 0) {
                 r = w;
                 goto err;
@@ -1421,7 +1421,7 @@ s32 func_000066BC(const char *dirName, u8 *param, s32 *outNeeded) {
             return 0;
         }
     } else {
-        r = func_000116A8((SdSaveParam *) param, clustSize, 1);
+        r = func_000116A8(param, clustSize, 1);
         if (r < 0) {
             return -1;
         }
@@ -1438,7 +1438,7 @@ s32 func_000066BC(const char *dirName, u8 *param, s32 *outNeeded) {
             if (r != 0) {
                 return -1;
             }
-            r = func_00010BB0(tmpDir, (s32) dirName, (const char *) (param + 0x80), 0x200);
+            r = func_00010BB0(tmpDir, (s32) dirName, param->title, 0x200);
             fd = r;
             if (r < 0) {
                 return r;
@@ -1446,11 +1446,11 @@ s32 func_000066BC(const char *dirName, u8 *param, s32 *outNeeded) {
             if (r == 0) {
                 return -1;
             }
-            func_00006650(tmpDir, (s32 *) (param + 0x584), 0);
-            func_00006650(tmpDir, (s32 *) (param + 0x594), 1);
-            func_00006650(tmpDir, (s32 *) (param + 0x5A4), 2);
-            func_00006650(tmpDir, (s32 *) (param + 0x5B4), 3);
-            r = func_00014E0C(r, (const char *) (param + 0x64), *(void **) (param + 0x74), *(u32 *) (param + 0x7C), 0, 0);
+            func_00006650(tmpDir, (s32 *) &param->icon0, 0);
+            func_00006650(tmpDir, (s32 *) &param->icon1, 1);
+            func_00006650(tmpDir, (s32 *) &param->pic1, 2);
+            func_00006650(tmpDir, (s32 *) &param->snd0, 3);
+            r = func_00014E0C(r, param->fileName, param->dataBuf, param->dataSize, 0, 0);
             if (r < 0) {
                 goto err;
             }
@@ -2700,7 +2700,11 @@ void func_0000827C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009104);
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION >= 250 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_);
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_);
 #endif
 

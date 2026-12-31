@@ -335,7 +335,7 @@ extern "C" const paf::EventFunctionEntry D_00021FC8[];
 extern "C" u8 D_00021FB8[];
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_000001D0(paf::View *view) {
     D_00021C9C = view;
     paf::View *sys = (paf::View *) paf::View::Find("system_plugin");
@@ -363,7 +363,7 @@ void func_000001D0(paf::View *view) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 282
+#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000001D0);
 #endif
 
@@ -1080,11 +1080,25 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000EC0);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000F3C);
+extern "C" s32 func_00000F3C(s32 job) {
+    if (__builtin_expect(job == 0, 0)) {
+        return 1;
+    }
+    return Job_isCanceled(job) != 0;
+}
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000010A0);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_000010A0(s32 job) {
+    if (__builtin_expect(job == 0, 0)) {
+        return 1;
+    }
+    return Job_isCanceled(job) != 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -2051,8 +2065,15 @@ extern "C" void func_000026A0(void) {
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000026A0);
 #endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000273C);
+#endif
+
+#if FW_VERSION == 103
+extern "C" extern const float D_00020978;
+extern "C" extern const float D_00020974;
+extern "C" extern const float D_00020970;
+extern "C" extern char D_00021B70[];
 #endif
 
 #if FW_VERSION == 102
@@ -2063,7 +2084,9 @@ extern const float D_00020970;
 extern const float D_00020974;
 
 extern const float D_00020978;
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020970);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020974);

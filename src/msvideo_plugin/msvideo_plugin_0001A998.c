@@ -56,9 +56,7 @@ extern "C" {
 #endif
     s32 func_00004B24(s32);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_0001A998(struct Ui1A998 *obj, u32 *arg1) {
     if (!obj->unk10 || obj->player == 0) {
         return;
@@ -84,9 +82,7 @@ extern "C" void func_0001A998(struct Ui1A998 *obj, u32 *arg1) {
         obj->progress->SetValue((float) arg1[1]);
     }
 }
-#endif
 
-#if FW_VERSION < 201
 struct Spin_1AB14 { u8 pad0[0x344]; u32 w344; };
 struct W14_1AB14 {
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
@@ -145,7 +141,6 @@ void func_0001AB14(struct S_1AB14 *obj, s32 a1, void *a2, M2C_UNK a3) {
 extern "C" s32 func_0000EF10(W_1AC04 *);
 extern "C" W_1AC04 *func_0000EFE4(W_1AC04 *);
 #endif
-
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001AB14);
@@ -454,9 +449,7 @@ struct Vec4Init163EC {
 
 extern vec4 D_0004DF90;
 extern vec4 D_0004DFA0;
-#endif
 
-#if FW_VERSION < 201
 void func_000163EC(s32 init, s32 prio) {
     if (prio == 0xFFFF && init == 1) {
         ((Vec4Init163EC *) &D_0004DF90)->init(1.0f, 1.0f, 1.0f, 1.0f);
@@ -465,14 +458,10 @@ void func_000163EC(s32 init, s32 prio) {
         ((Vec4Init163EC *) &D_0004DFA0)->init(0.5f, 0.5f, 0.5f, 1.0f);
     }
 }
-#endif
 
-#if FW_VERSION < 201
 /* 3 zero words (pad + vtable header before D_00063B68 at 0x47E20, KEY-1) */
 extern const u32 D_00047E14_v100[3] = { 0, 0, 0 };
-#endif
 
-#if FW_VERSION < 201
 void func_0001644C(void) {
     func_000163EC(1, 0xFFFF);
 }
@@ -566,9 +555,6 @@ extern "C" void func_0001B674(MsgBox1B674 *o, const u16 *text) {
 }
 
 /* closes the current dialog, activates the one below it and runs the pending callback */
-#endif
-
-#if FW_VERSION < 201
 extern "C" void func_0001B730(W_1B830 *obj) {
     s8 active;
     if (!(active = obj->b10)) {
@@ -656,7 +642,30 @@ extern "C" void func_000168B0(void *a0, Ev168B0 *ev) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_000168B0);
+inline void Page1BF00::Close() {
+    if (b10 && v24() != 0) {
+        vC();
+        Page1BF00 *prev = 0;
+        if (b18 && func_0000EF10(this) == 0) {
+            prev = (Page1BF00 *)func_0000EFE4(this);
+        }
+        b10 = false;
+        w14 = 0;
+        if (prev != 0 && func_0000EF10(prev) == 0) {
+            prev->v28();
+            prev->v18();
+        }
+    }
+}
+
+extern "C" void func_000168B0(void *a0, Ev168B0 *ev) {
+    if (ev->type != 2) return;
+    Page1BF00 *p = D_0007E590;
+    if (p == 0) return;
+    void (*cb)(void) = p->cb28;
+    p->Close();
+    if (cb != 0) cb();
+}
 #endif
 
 #if FW_VERSION < 201
@@ -850,13 +859,7 @@ void func_00016E14(MsvCtrl10 *arg0) {
         func_0001BF00((Page1BF00 *) arg0);
     }
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001BF00);
-#endif
-
-#if FW_VERSION == 100
 void Page1BF00::ClosePage() {
     Page1BF00 *self = this;
     self->Close();
@@ -869,9 +872,7 @@ void Page1BF00::ClosePage() {
     }
     self->cb28 = 0;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_0001BFF8(void) {
     vsh::ShowButtonNavigation_Enter((bool) 0);
     vsh::ShowButtonNavigation_Back((bool) 0);

@@ -10,6 +10,22 @@ typedef struct SdFileData {
     const char *path;
 } SdFileData;
 
+/* SDK SceUtilitySavedataUsedDataSize */
+typedef struct SdUsedSize {
+    s32 clusters;
+    s32 kb;
+    char str[8];
+    s32 kb32;       /* for a 32 KiB cluster */
+    char str32[8];
+} SdUsedSize;
+
+/* SDK SceUtilitySavedataMsDataInfo */
+typedef struct SdMsData {
+    char titleId[0x10];
+    char userId[0x14];
+    SdUsedSize used;
+} SdMsData;
+
 struct SdNewData;
 typedef struct SdSaveParam {
     u8 pad0[0x10];
@@ -20,11 +36,14 @@ typedef struct SdSaveParam {
     s32 mode;
     s32 unk34;
     u32 overwrite;
-    u8 pad3C[0x24];
+    u8 titleId[0x10];           /* 0x3C */
+    char saveName[0x14];        /* 0x4C */
     s32 unk60;
-    u8 pad64[0x18];
+    char fileName[0x10];        /* 0x64 */
+    void *dataBuf;              /* 0x74 */
+    u32 dataBufSize;
     u32 dataSize;
-    u8 pad80[0x80];
+    char title[0x80];           /* 0x80: PARAM.SFO texts */
     s32 unk100;
     u8 pad104[0x480];
     SdFileData icon0;
@@ -32,7 +51,11 @@ typedef struct SdSaveParam {
     SdFileData pic1;
     SdFileData snd0;
     struct SdNewData *newData;
-    u8 pad5C8[0x24];
+    u8 pad5C8[8];
+    void *msFree;
+    SdMsData *msData;
+    SdUsedSize *dataUsed;
+    u8 pad5DC[0x10];
     u32 unk5EC;
     s32 unk5F0;
     u32 *unk5F4;
@@ -200,14 +223,6 @@ typedef struct SuMemBuf {
     u32 unk38;
 } SuMemBuf;
 
-typedef struct SuIoJob {
-    u8 pad0[0x34];
-    s32 unk34;
-    u8 pad38[0x3C];
-    s32 unk74;
-    s32 unk78;
-    s32 unk7C;
-} SuIoJob;
 
 typedef struct SuSfoData {
     void *data;
@@ -230,7 +245,8 @@ typedef struct SuStat {
 } SuStat;
 
 typedef struct SuEntry34 {
-    u8 unk0[0x30];
+    char name[0x20];
+    u8 mtime[0x10]; /* ScePspDateTime */
     s32 unk30;
 } SuEntry34;
 

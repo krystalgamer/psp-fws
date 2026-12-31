@@ -94,7 +94,7 @@ extern "C" void func_00000180(s32 widget, PhotoEvent *event) {
     if (event->unk0C != 0) {
         return;
     }
-    if (__builtin_expect(D_00031DE0 != 0, 1)) {
+    if (PhGetSlideShow() != NULL) {
         func_00020F80(0);
     } else if (D_00031B40 != NULL) {
         func_00004028((M2C_UNK **) D_00031B40);
@@ -729,7 +729,7 @@ void func_000009FC(s32 widget, PhotoObj *event) {
     if (((u32) (u32)event->unk08 >> 8) & 0x80) {
         return;
     }
-    if (__builtin_expect(D_00031DE0 != 0, 1)) {
+    if (PhGetSlideShow() != NULL) {
 #if FW_VERSION >= 103
         func_00020F80(0, 0);
 #else
@@ -783,11 +783,11 @@ extern "C" void func_00000B78(paf::PhWidget *w) {
     }
     paf::PhWidget *icon = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E57C);
     if (icon != NULL) {
-        float iw = ((u8 *) icon)[0x1FE] != 0 ? 42.0f : 0.0f;
+        float iw = icon->unk1FE != 0 ? 42.0f : 0.0f;
         float x = ((iw + 12.0f) - tw) * 0.5f;
         vec4 p = w->GetPos(NULL, vec4(0.0f, 0.0f, 0.0f, 1.0f));
         w->SetPos(vec4(x, p.y, 0.0f, 1.0f));
-        if (((u8 *) icon)[0x1FE] != 0) {
+        if (icon->unk1FE != 0) {
             icon->SetPos(vec4(x - (iw * 0.5f + 12.0f), 0.0f, 0.0f, 1.0f));
         }
     }
@@ -807,11 +807,11 @@ extern "C" void func_00000B78(paf::PhWidget *w) {
     }
     paf::PhWidget *icon = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E57C);
     if (icon != NULL) {
-        float iw = ((u8 *) icon)[0x1FE] != 0 ? 42.0f : 0.0f;
+        float iw = icon->unk1FE != 0 ? 42.0f : 0.0f;
         float x = ((iw + 12.0f) - tw) * 0.5f;
         vec4 p = w->GetPos(NULL, vec4(0.0f, 0.0f, 0.0f, 1.0f));
         w->SetPos(vec4(x, p.y, 0.0f, 1.0f));
-        if (((u8 *) icon)[0x1FE] != 0) {
+        if (icon->unk1FE != 0) {
             icon->SetPos(vec4(x - (iw * 0.5f + 12.0f), 0.0f, 0.0f, 1.0f));
         }
     }
@@ -848,8 +848,8 @@ extern "C" void func_00000D80(paf::PhWidget *w) {
     paf::PhWidget *a = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E594);
     paf::PhWidget *b = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E5A8);
     if ((a != NULL) & (b != NULL)) {
-        const vec4 *sz = (const vec4 *) ((u8 *) a + 0x320);
-        u8 f = ((u8 *) b)[0x1FE];
+        const vec4 *sz = (const vec4 *) &a->unk320;
+        u8 f = b->unk1FE;
         vec4 s = *sz;
         float x = 0.0f;
         if (f != 0) {
@@ -872,8 +872,8 @@ extern "C" void func_00000D80(paf::PhWidget *w) {
     paf::PhWidget *a = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E594);
     paf::PhWidget *b = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E5A8);
     if ((a != NULL) & (b != NULL)) {
-        const vec4 *sz = (const vec4 *) ((u8 *) a + 0x320);
-        u8 f = ((u8 *) b)[0x1FE];
+        const vec4 *sz = (const vec4 *) &a->unk320;
+        u8 f = b->unk1FE;
         vec4 s = *sz;
         float x = 0.0f;
         if (f != 0) {
@@ -896,8 +896,8 @@ extern "C" void func_00000D80(paf::PhWidget *w) {
     paf::PhWidget *a = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E594);
     paf::PhWidget *b = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E5A8);
     if ((a != NULL) & (b != NULL)) {
-        const vec4 *sz = (const vec4 *) ((u8 *) a + 0x320);
-        u8 f = ((u8 *) b)[0x1FE];
+        const vec4 *sz = (const vec4 *) &a->unk320;
+        u8 f = b->unk1FE;
         vec4 s = *sz;
         float x = 0.0f;
         if (f != 0) {
@@ -1476,7 +1476,7 @@ extern "C" void func_00001CC4(paf::PhWidget *w) {
     paf::PhWidget *fw = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E5DC);
     paf::PhText *t = PHOTO_WIDGET_CAST(paf::PhText, fw);
     if (t != 0) {
-        Str_0000389C name(*(const char **) ((u8 *) w + 4));
+        Str_0000389C name(w->name);
         s32 pos = func_0000372C((const VStr *) &name, D_0002E5FC, 0, sce_paf_private_strlen((s32) D_0002E5FC));
         Str_0000389C key = Cat24D4(Str_0000389C(D_00022D20), PhSub(&name, 0, pos));
         WStr24D4 text(scePaf_BB3CBD19(D_00031B30, key.buf, -1));
@@ -1484,13 +1484,31 @@ extern "C" void func_00001CC4(paf::PhWidget *w) {
     }
 
     if (D_00031B40 != 0) {
-        ((void (*)(void *, const char *)) func_0001D0BC)(D_00031B40, *(const char **) ((u8 *) w + 4));
+        ((void (*)(void *, const char *)) func_0001D0BC)(D_00031B40, w->name);
     }
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00001CC4);
+extern const char D_0002E5DC[];
+extern "C" void func_00001CC4(paf::PhWidget *w) {
+    w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    w->KillTimerCB(0x1000002);
+
+    paf::PhWidget *fw = D_00031B30->FindWidget(D_0002E5DC);
+    paf::PhText *t = PHOTO_WIDGET_CAST(paf::PhText, fw);
+    if (t != 0) {
+        Str_0000389C name(w->name);
+        s32 pos = func_0000372C((const VStr *) &name, D_0002E5FC, 0, sce_paf_private_strlen((s32) D_0002E5FC));
+        Str_0000389C key = Cat24D4(Str_0000389C(D_00022D20), PhSub(&name, 0, pos));
+        WStr24D4 text(scePaf_BB3CBD19(D_00031B30, key.buf, -1));
+        t->vfuncB0(&text, 0);
+    }
+
+    if (D_00031B40 != 0) {
+        ((void (*)(void *, const char *)) func_0001D0BC)(D_00031B40, w->name);
+    }
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -1646,7 +1664,7 @@ extern "C" void func_000024D4(paf::PhWidget *w) {
     paf::PhWidget *fw = D_00031B30->FindWidget(D_0002E604);
     paf::PhText *t = PHOTO_WIDGET_CAST(paf::PhText, fw);
     if (t != 0) {
-        Str_0000389C name(*(const char **) ((u8 *) w + 4));
+        Str_0000389C name(w->name);
         s32 pos = func_0000372C((const VStr *) &name, D_0002E5FC, 0, sce_paf_private_strlen((s32) D_0002E5FC));
         Str_0000389C key = Cat24D4(Str_0000389C(D_00022D20), PhSub(&name, 0, pos));
         WStr24D4 text(scePaf_BB3CBD19(D_00031B30, key.buf, -1));
@@ -1654,7 +1672,7 @@ extern "C" void func_000024D4(paf::PhWidget *w) {
     }
 
     if (D_00031B40 != 0) {
-        ((void (*)(void *, const char *)) func_0001D0BC)(D_00031B40, *(const char **) ((u8 *) w + 4));
+        ((void (*)(void *, const char *)) func_0001D0BC)(D_00031B40, w->name);
     }
 }
 #endif
@@ -1764,7 +1782,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_000028B0);
 #endif
 
 void func_00002914(void * arg0, PhotoObj *arg1) {
-    s32 p = D_00031DE0;
+    s32 p = (s32) D_00031DE0;
 
     if (__builtin_expect(p != 0, 1)) {
         func_00021B78(p, arg1->unk0C);
@@ -1772,7 +1790,7 @@ void func_00002914(void * arg0, PhotoObj *arg1) {
 }
 
 void func_00002940(void * arg0, PhotoObj *arg1) {
-    s32 p = D_00031DE0;
+    s32 p = (s32) D_00031DE0;
 
     if (__builtin_expect(p != 0, 1)) {
         func_00021E58((PhListModel *)p, arg1->unk0C);
@@ -2001,7 +2019,7 @@ extern "C" s32 func_00002B70(s32 mode) {
             }
             ((void (*)(PhotoTask *, s32))func_00020EB8)(D_000248E8, 0);
         }
-        if (D_00031DE0 != 0) {
+        if (D_00031DE0 != NULL) {
             func_0000C548(0);
         } else {
             Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_0002EDC0, -1));

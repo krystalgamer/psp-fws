@@ -712,7 +712,14 @@ extern "C" Class_0005F860 *func_00041CBC(Class_0005F860 *arg0, Class_0005F860 *a
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_00041CBC);
+extern "C" Class_0005F860 *func_00041CBC(Class_0005F860 *arg0, Class_0005F860 *arg1) {
+    if (arg0->unk4) {
+        delete (Class_0005D078 *) arg0->unk4;
+        arg0->unk4 = 0;
+    }
+    arg0->unk4 = (s32) new Class_0005F880(*(const Class_0005F880 *) arg1->unk4);
+    return arg0;
+}
 
 s32 func_0003F6A0(MusicMainObj *arg0) {
     s32 temp_v0;
@@ -742,5 +749,12 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0003DF18", D_0005F838);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0003DF18", D_0005F848);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003F6D4);
+extern "C" s32 func_0003F6D4(s32 arg0) {
+    s32 r = -1;
+    s32 p = M2C_VFIELD(arg0, s32, 4);
+    if (__builtin_expect(p != 0, 1)) {
+        r = ((s32 (*)(s32))func_00040624)(p);
+    }
+    return r;
+}
 #endif

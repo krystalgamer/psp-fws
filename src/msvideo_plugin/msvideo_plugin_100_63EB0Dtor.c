@@ -17,17 +17,12 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_100_63EB0Dtor", D_00063C38);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_100_63EB0Dtor", D_00063C68);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_0001C5D0);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_0001C8A4);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION == 103
 struct WidC5D0 : public paf::PhWidget {
     const vec4 &getPos320() const { return *(const vec4 *)&unk320; }
     void ClearCamFlags() { *(bool *)&unk1FE = false; *(bool *)&unk1FF = false; }
 };
+
 struct ObjC5D0 {
     u8 pad0[0x14];
     WidC5D0 *m14;
@@ -43,29 +38,25 @@ struct ObjC5D0 {
     s32 m70;
     void Method_1C5D0();
 };
-struct RcCE9C {
-    virtual void v0();
-    virtual void v4();
-    s32 ref;
-};
-struct RCPtrCE9C {
-    RcCE9C *p;
-    ~RCPtrCE9C() {
-        if (p != 0 && --p->ref <= 0) {
-            p->v4();
-        }
-    }
-};
+
 struct ObjCE9C : public MsvOsdPanel {
     void Method_1CE9C(WidC5D0 *parent);
 };
+
 struct Wid_1CCA0;
+
 struct S_1CCA0;
+
 extern "C" void func_0001CCA0(Wid_1CCA0 *, s32, S_1CCA0 *);
+
 extern "C" void func_0001CE9C(ObjCE9C *, WidC5D0 *);
+
 struct Obj1D61C;
+
 extern "C" void func_0001D61C(struct Obj1D61C *, WidC5D0 *);
+
 extern "C" const f32 D_00063E7C;
+
 
 #define FIND_TYPE_C5D0(field, name, typefn) do { \
     const char *_nm = name; \
@@ -73,9 +64,7 @@ extern "C" const f32 D_00063E7C;
                    this->m14->FindChild(_nm, 0)->vIsInherit(typefn()) != 0) \
                   ? (WidC5D0 *)this->m14->FindChild(_nm, 0) : 0; \
 } while (0)
-#endif
 
-#if FW_VERSION == 100
 void ObjC5D0::Method_1C5D0() {
     FIND_TYPE_C5D0(m24, "msvideo_mode_info_base", paf::PhPlane::WidgetType);
     FIND_TYPE_C5D0(m28, "msvideo_mode_info_text", paf::PhText::WidgetType);
@@ -102,11 +91,528 @@ void ObjC5D0::Method_1C5D0() {
 }
 #endif
 
+#if FW_VERSION == 150
+struct WidC5D0 : public paf::PhWidget {
+    const vec4 &getPos320() const { return *(const vec4 *)&unk320; }
+    void ClearCamFlags() { *(bool *)&unk1FE = false; *(bool *)&unk1FF = false; }
+};
+
+struct ObjC5D0 {
+    u8 pad0[0x14];
+    WidC5D0 *m14;
+    u8 pad18[0xC];
+    WidC5D0 *m24;
+    WidC5D0 *m28;
+    u8 pad2C[4];
+    vec4 pos30;
+    vec4 pos40;
+    WidC5D0 *m50;
+    u8 pad54[0xC];
+    vec4 pos60;
+    s32 m70;
+    void Method_1C5D0();
+};
+
+struct ObjCE9C : public MsvOsdPanel {
+    void Method_1CE9C(WidC5D0 *parent);
+};
+
+struct Wid_1CCA0;
+
+struct S_1CCA0;
+
+extern "C" void func_0001CCA0(Wid_1CCA0 *, s32, S_1CCA0 *);
+
+extern "C" void func_0001CE9C(ObjCE9C *, WidC5D0 *);
+
+struct Obj1D61C;
+
+extern "C" void func_0001D61C(struct Obj1D61C *, WidC5D0 *);
+
+extern "C" const f32 D_00063E7C;
+
+
+#define FIND_TYPE_C5D0(field, name, typefn) do { \
+    const char *_nm = name; \
+    this->field = (this->m14->FindChild(_nm, 0) != 0 && \
+                   this->m14->FindChild(_nm, 0)->vIsInherit(typefn()) != 0) \
+                  ? (WidC5D0 *)this->m14->FindChild(_nm, 0) : 0; \
+} while (0)
+
+void ObjC5D0::Method_1C5D0() {
+    FIND_TYPE_C5D0(m24, "msvideo_mode_info_base", paf::PhPlane::WidgetType);
+    FIND_TYPE_C5D0(m28, "msvideo_mode_info_text", paf::PhText::WidgetType);
+    FIND_TYPE_C5D0(m50, "msvideo_mode_info_icon", paf::PhPlane::WidgetType);
+    this->m70 = 0;
+    if (__builtin_expect(this->m28 != 0, 0)) {
+        this->m28->SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001CCA0, (void *)this);
+        this->pos40 = this->m28->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_00063E7C));
+        this->m28->ClearCamFlags();
+        this->m28->UpdateCameras();
+    }
+    if (__builtin_expect(this->m24 != 0, 0)) {
+        this->pos30 = this->m24->getPos320();
+        this->m24->ClearCamFlags();
+        this->m24->UpdateCameras();
+    }
+    if (__builtin_expect(this->m50 != 0, 0)) {
+        this->pos60 = this->m50->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_00063E7C));
+        this->m50->ClearCamFlags();
+        this->m50->UpdateCameras();
+    }
+    func_0001CE9C((ObjCE9C *)this, this->m14);
+    func_0001D61C((struct Obj1D61C *)this, this->m14);
+}
+#endif
+
+#if FW_VERSION == 152
+struct WidC5D0 : public paf::PhWidget {
+    const vec4 &getPos320() const { return *(const vec4 *)&unk320; }
+    void ClearCamFlags() { *(bool *)&unk1FE = false; *(bool *)&unk1FF = false; }
+};
+
+struct ObjC5D0 {
+    u8 pad0[0x14];
+    WidC5D0 *m14;
+    u8 pad18[0xC];
+    WidC5D0 *m24;
+    WidC5D0 *m28;
+    u8 pad2C[4];
+    vec4 pos30;
+    vec4 pos40;
+    WidC5D0 *m50;
+    u8 pad54[0xC];
+    vec4 pos60;
+    s32 m70;
+    void Method_1C5D0();
+};
+
+struct ObjCE9C : public MsvOsdPanel {
+    void Method_1CE9C(WidC5D0 *parent);
+};
+
+struct Wid_1CCA0;
+
+struct S_1CCA0;
+
+extern "C" void func_0001CCA0(Wid_1CCA0 *, s32, S_1CCA0 *);
+
+extern "C" void func_0001CE9C(ObjCE9C *, WidC5D0 *);
+
+struct Obj1D61C;
+
+extern "C" void func_0001D61C(struct Obj1D61C *, WidC5D0 *);
+
+extern "C" const f32 D_00063E7C;
+
+
+#define FIND_TYPE_C5D0(field, name, typefn) do { \
+    const char *_nm = name; \
+    this->field = (this->m14->FindChild(_nm, 0) != 0 && \
+                   this->m14->FindChild(_nm, 0)->vIsInherit(typefn()) != 0) \
+                  ? (WidC5D0 *)this->m14->FindChild(_nm, 0) : 0; \
+} while (0)
+
+void ObjC5D0::Method_1C5D0() {
+    FIND_TYPE_C5D0(m24, "msvideo_mode_info_base", paf::PhPlane::WidgetType);
+    FIND_TYPE_C5D0(m28, "msvideo_mode_info_text", paf::PhText::WidgetType);
+    FIND_TYPE_C5D0(m50, "msvideo_mode_info_icon", paf::PhPlane::WidgetType);
+    this->m70 = 0;
+    if (__builtin_expect(this->m28 != 0, 0)) {
+        this->m28->SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001CCA0, (void *)this);
+        this->pos40 = this->m28->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_00063E7C));
+        this->m28->ClearCamFlags();
+        this->m28->UpdateCameras();
+    }
+    if (__builtin_expect(this->m24 != 0, 0)) {
+        this->pos30 = this->m24->getPos320();
+        this->m24->ClearCamFlags();
+        this->m24->UpdateCameras();
+    }
+    if (__builtin_expect(this->m50 != 0, 0)) {
+        this->pos60 = this->m50->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_00063E7C));
+        this->m50->ClearCamFlags();
+        this->m50->UpdateCameras();
+    }
+    func_0001CE9C((ObjCE9C *)this, this->m14);
+    func_0001D61C((struct Obj1D61C *)this, this->m14);
+}
+#endif
+
+#if FW_VERSION == 103
+extern const float D_00063E80;
+
+extern const float D_00063E84;
+
+extern const float D_00063E88;
+
+struct AllocC8A4 { AllocC8A4() {} ~AllocC8A4() {} };
+
+struct WStrC8A4 {
+    VWStr s;
+    s32 cap;
+    WStrC8A4(const u16 *src, const AllocC8A4 &a = AllocC8A4()) { s.Assign(src); }
+};
+
+struct WidgetC8A4 : public paf::PhWidget {
+    void SetText(const WStrC8A4 &s, s32 a) {
+        ((void (*)(void *, const WStrC8A4 &, s32))(*(void ***)this)[0xB0 / 4])(this, s, a);
+    }
+    void SetTex(const paf::SurfaceRCPtr<paf::Surface> &t, s32 a) {
+        ((void (*)(void *, const paf::SurfaceRCPtr<paf::Surface> &, s32))(*(void ***)this)[0xA8 / 4])(this, t, a);
+    }
+    void SetPosNow(const vec4 &p) {
+        SetPos_ontimer(p, 0);
+        KillTimerCB(0x1000001);
+    }
+};
+
+struct ObjC8A4 {
+    void *vt;
+    paf::View *view4;
+    u8 pad8[8];
+    bool f10;
+    u8 pad11[3];
+    WidgetC8A4 *w14;
+    u8 pad18[0xC];
+    WidgetC8A4 *w24;
+    WidgetC8A4 *w28;
+    u8 pad2C[0x14];
+    vec4 v40;
+    WidgetC8A4 *w50;
+    u8 pad54[0xC];
+    vec4 v60;
+    s32 f70;
+    void Method_1C8A4(s32 mode, const u16 *text);
+};
+
+
+static inline void SetVisOn(paf::PhWidget *w) {
+    w->unk1FE = 1;
+    w->unk1FF = 1;
+    w->UpdateCameras();
+}
+
+static inline void SetVisOff(paf::PhWidget *w) {
+    w->unk1FE = 0;
+    w->unk1FF = 0;
+    w->UpdateCameras();
+}
+
+void ObjC8A4::Method_1C8A4(s32 mode, const u16 *text) {
+    if (!this->f10) return;
+    this->f70 = mode;
+    if (this->w24 != 0) {
+        SetVisOff(this->w24);
+    }
+    if (this->w28 != 0) {
+        { WStrC8A4 s(0); this->w28->SetText(s, 0); }
+        SetVisOn(this->w28);
+        { WStrC8A4 s(text); this->w28->SetText(s, 0); }
+    }
+    if (this->w14 != 0) {
+        this->w14->SetTimeout(0x3000002, D_00063E80, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0001CC60, 0);
+    }
+    if (this->w50 != 0) {
+        paf::SurfaceRCPtr<paf::Surface> tex;
+        if (mode == 5) {
+            paf::SurfaceRCPtr<paf::Surface> tmp = this->view4->GetTexture("change_screen_mode");
+            func_0000E7B0((s32)&tex, (s32)tmp.ptr);
+        }
+        float z = 0.0f;
+        if (tex.ptr != 0) {
+            SetVisOn(this->w50);
+            this->w50->SetTex(tex, 0);
+            this->w50->SetPosNow(this->v60 + vec4(-z, z, z, D_00063E88));
+            this->w28->SetPosNow(this->v40 + vec4(this->w50->unk320.x + D_00063E84, z, z, D_00063E88));
+        } else {
+            SetVisOff(this->w50);
+            this->w28->SetPosNow(this->v40);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION == 150
+extern const float D_00063E80;
+
+extern const float D_00063E84;
+
+extern const float D_00063E88;
+
+struct AllocC8A4 { AllocC8A4() {} ~AllocC8A4() {} };
+
+struct WStrC8A4 {
+    VWStr s;
+    s32 cap;
+    WStrC8A4(const u16 *src, const AllocC8A4 &a = AllocC8A4()) { s.Assign(src); }
+};
+
+struct WidgetC8A4 : public paf::PhWidget {
+    void SetText(const WStrC8A4 &s, s32 a) {
+        ((void (*)(void *, const WStrC8A4 &, s32))(*(void ***)this)[0xB0 / 4])(this, s, a);
+    }
+    void SetTex(const paf::SurfaceRCPtr<paf::Surface> &t, s32 a) {
+        ((void (*)(void *, const paf::SurfaceRCPtr<paf::Surface> &, s32))(*(void ***)this)[0xA8 / 4])(this, t, a);
+    }
+    void SetPosNow(const vec4 &p) {
+        SetPos_ontimer(p, 0);
+        KillTimerCB(0x1000001);
+    }
+};
+
+struct ObjC8A4 {
+    void *vt;
+    paf::View *view4;
+    u8 pad8[8];
+    bool f10;
+    u8 pad11[3];
+    WidgetC8A4 *w14;
+    u8 pad18[0xC];
+    WidgetC8A4 *w24;
+    WidgetC8A4 *w28;
+    u8 pad2C[0x14];
+    vec4 v40;
+    WidgetC8A4 *w50;
+    u8 pad54[0xC];
+    vec4 v60;
+    s32 f70;
+    void Method_1C8A4(s32 mode, const u16 *text);
+};
+
+
+static inline void SetVisOn(paf::PhWidget *w) {
+    w->unk1FE = 1;
+    w->unk1FF = 1;
+    w->UpdateCameras();
+}
+
+static inline void SetVisOff(paf::PhWidget *w) {
+    w->unk1FE = 0;
+    w->unk1FF = 0;
+    w->UpdateCameras();
+}
+
+void ObjC8A4::Method_1C8A4(s32 mode, const u16 *text) {
+    if (!this->f10) return;
+    this->f70 = mode;
+    if (this->w24 != 0) {
+        SetVisOff(this->w24);
+    }
+    if (this->w28 != 0) {
+        { WStrC8A4 s(0); this->w28->SetText(s, 0); }
+        SetVisOn(this->w28);
+        { WStrC8A4 s(text); this->w28->SetText(s, 0); }
+    }
+    if (this->w14 != 0) {
+        this->w14->SetTimeout(0x3000002, D_00063E80, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0001CC60, 0);
+    }
+    if (this->w50 != 0) {
+        paf::SurfaceRCPtr<paf::Surface> tex;
+        if (mode == 5) {
+            paf::SurfaceRCPtr<paf::Surface> tmp = this->view4->GetTexture("change_screen_mode");
+            func_0000E7B0((s32)&tex, (s32)tmp.ptr);
+        }
+        float z = 0.0f;
+        if (tex.ptr != 0) {
+            SetVisOn(this->w50);
+            this->w50->SetTex(tex, 0);
+            this->w50->SetPosNow(this->v60 + vec4(-z, z, z, D_00063E88));
+            this->w28->SetPosNow(this->v40 + vec4(this->w50->unk320.x + D_00063E84, z, z, D_00063E88));
+        } else {
+            SetVisOff(this->w50);
+            this->w28->SetPosNow(this->v40);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+extern const float D_00063E80;
+
+extern const float D_00063E84;
+
+extern const float D_00063E88;
+
+struct AllocC8A4 { AllocC8A4() {} ~AllocC8A4() {} };
+
+struct WStrC8A4 {
+    VWStr s;
+    s32 cap;
+    WStrC8A4(const u16 *src, const AllocC8A4 &a = AllocC8A4()) { s.Assign(src); }
+};
+
+struct WidgetC8A4 : public paf::PhWidget {
+    void SetText(const WStrC8A4 &s, s32 a) {
+        ((void (*)(void *, const WStrC8A4 &, s32))(*(void ***)this)[0xB0 / 4])(this, s, a);
+    }
+    void SetTex(const paf::SurfaceRCPtr<paf::Surface> &t, s32 a) {
+        ((void (*)(void *, const paf::SurfaceRCPtr<paf::Surface> &, s32))(*(void ***)this)[0xA8 / 4])(this, t, a);
+    }
+    void SetPosNow(const vec4 &p) {
+        SetPos_ontimer(p, 0);
+        KillTimerCB(0x1000001);
+    }
+};
+
+struct ObjC8A4 {
+    void *vt;
+    paf::View *view4;
+    u8 pad8[8];
+    bool f10;
+    u8 pad11[3];
+    WidgetC8A4 *w14;
+    u8 pad18[0xC];
+    WidgetC8A4 *w24;
+    WidgetC8A4 *w28;
+    u8 pad2C[0x14];
+    vec4 v40;
+    WidgetC8A4 *w50;
+    u8 pad54[0xC];
+    vec4 v60;
+    s32 f70;
+    void Method_1C8A4(s32 mode, const u16 *text);
+};
+
+
+static inline void SetVisOn(paf::PhWidget *w) {
+    w->unk1FE = 1;
+    w->unk1FF = 1;
+    w->UpdateCameras();
+}
+
+static inline void SetVisOff(paf::PhWidget *w) {
+    w->unk1FE = 0;
+    w->unk1FF = 0;
+    w->UpdateCameras();
+}
+
+void ObjC8A4::Method_1C8A4(s32 mode, const u16 *text) {
+    if (!this->f10) return;
+    this->f70 = mode;
+    if (this->w24 != 0) {
+        SetVisOff(this->w24);
+    }
+    if (this->w28 != 0) {
+        { WStrC8A4 s(0); this->w28->SetText(s, 0); }
+        SetVisOn(this->w28);
+        { WStrC8A4 s(text); this->w28->SetText(s, 0); }
+    }
+    if (this->w14 != 0) {
+        this->w14->SetTimeout(0x3000002, D_00063E80, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0001CC60, 0);
+    }
+    if (this->w50 != 0) {
+        paf::SurfaceRCPtr<paf::Surface> tex;
+        if (mode == 5) {
+            paf::SurfaceRCPtr<paf::Surface> tmp = this->view4->GetTexture("change_screen_mode");
+            func_0000E7B0((s32)&tex, (s32)tmp.ptr);
+        }
+        float z = 0.0f;
+        if (tex.ptr != 0) {
+            SetVisOn(this->w50);
+            this->w50->SetTex(tex, 0);
+            this->w50->SetPosNow(this->v60 + vec4(-z, z, z, D_00063E88));
+            this->w28->SetPosNow(this->v40 + vec4(this->w50->unk320.x + D_00063E84, z, z, D_00063E88));
+        } else {
+            SetVisOff(this->w50);
+            this->w28->SetPosNow(this->v40);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION == 100
+struct WidC5D0 : public paf::PhWidget {
+    const vec4 &getPos320() const { return *(const vec4 *)&unk320; }
+    void ClearCamFlags() { *(bool *)&unk1FE = false; *(bool *)&unk1FF = false; }
+};
+struct ObjC5D0 {
+    u8 pad0[0x14];
+    WidC5D0 *m14;
+    u8 pad18[0xC];
+    WidC5D0 *m24;
+    WidC5D0 *m28;
+    u8 pad2C[4];
+    vec4 pos30;
+    vec4 pos40;
+    WidC5D0 *m50;
+    u8 pad54[0xC];
+    vec4 pos60;
+    s32 m70;
+    void Method_1C5D0();
+};
+#endif
+
 #if FW_VERSION < 201
+struct RcCE9C {
+    virtual void v0();
+    virtual void v4();
+    s32 ref;
+};
+struct RCPtrCE9C {
+    RcCE9C *p;
+    ~RCPtrCE9C() {
+        if (p != 0 && --p->ref <= 0) {
+            p->v4();
+        }
+    }
+};
+#endif
+
+#if FW_VERSION == 100
+struct ObjCE9C : public MsvOsdPanel {
+    void Method_1CE9C(WidC5D0 *parent);
+};
+struct Wid_1CCA0;
+struct S_1CCA0;
+extern "C" void func_0001CCA0(Wid_1CCA0 *, s32, S_1CCA0 *);
+extern "C" void func_0001CE9C(ObjCE9C *, WidC5D0 *);
+struct Obj1D61C;
+extern "C" void func_0001D61C(struct Obj1D61C *, WidC5D0 *);
+extern "C" const f32 D_00063E7C;
+
+#define FIND_TYPE_C5D0(field, name, typefn) do { \
+    const char *_nm = name; \
+    this->field = (this->m14->FindChild(_nm, 0) != 0 && \
+                   this->m14->FindChild(_nm, 0)->vIsInherit(typefn()) != 0) \
+                  ? (WidC5D0 *)this->m14->FindChild(_nm, 0) : 0; \
+} while (0)
+
+void ObjC5D0::Method_1C5D0() {
+    FIND_TYPE_C5D0(m24, "msvideo_mode_info_base", paf::PhPlane::WidgetType);
+    FIND_TYPE_C5D0(m28, "msvideo_mode_info_text", paf::PhText::WidgetType);
+    FIND_TYPE_C5D0(m50, "msvideo_mode_info_icon", paf::PhPlane::WidgetType);
+    this->m70 = 0;
+    if (__builtin_expect(this->m28 != 0, 0)) {
+        this->m28->SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001CCA0, (void *)this);
+        this->pos40 = this->m28->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_00063E7C));
+        this->m28->ClearCamFlags();
+        this->m28->UpdateCameras();
+    }
+    if (__builtin_expect(this->m24 != 0, 0)) {
+        this->pos30 = this->m24->getPos320();
+        this->m24->ClearCamFlags();
+        this->m24->UpdateCameras();
+    }
+    if (__builtin_expect(this->m50 != 0, 0)) {
+        this->pos60 = this->m50->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_00063E7C));
+        this->m50->ClearCamFlags();
+        this->m50->UpdateCameras();
+    }
+    func_0001CE9C((ObjCE9C *)this, this->m14);
+    func_0001D61C((struct Obj1D61C *)this, this->m14);
+}
+
 extern const float D_00063E80;
 extern const float D_00063E84;
 extern const float D_00063E88;
+#endif
+
+#if FW_VERSION < 201
 extern char PRX_ZERO;
+#endif
+
+#if FW_VERSION == 100
 struct AllocC8A4 { AllocC8A4() {} ~AllocC8A4() {} };
 struct WStrC8A4 {
     VWStr s;
@@ -154,9 +660,7 @@ static inline void SetVisOff(paf::PhWidget *w) {
     w->unk1FF = 0;
     w->UpdateCameras();
 }
-#endif
 
-#if FW_VERSION == 100
 void ObjC8A4::Method_1C8A4(s32 mode, const u16 *text) {
     if (!this->f10) return;
     this->f70 = mode;
@@ -387,7 +891,11 @@ struct MsvPlayMarks {
 extern "C" s32 func_000182E4(MsvPlayMarks *);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_100_63EB0Dtor", D_0004B6A8);
+#endif
+
+#if FW_VERSION < 201
 extern "C" s32 func_0001CDA0(MsvPlayMarks *a, s32 mode) {
     if (mode == -1) {
         if (a->player != 0) {
@@ -407,10 +915,6 @@ extern "C" s32 func_0001CDA0(MsvPlayMarks *a, s32 mode) {
         ((void (*)(void *, s32))func_00018054)(a, mode);
     }
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_0001CDA0);
 #endif
 
 #if FW_VERSION == 100

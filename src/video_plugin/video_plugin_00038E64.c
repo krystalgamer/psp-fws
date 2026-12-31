@@ -635,9 +635,449 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E83C);
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E9DC);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EBEC);
+#endif
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EC68);
+#if FW_VERSION == 150
+struct Au3C270;
 
+extern "C" {
+extern char D_00045018[], D_00045024[], D_00045030[], D_0004503C[], D_00045048[], D_00045054[], D_0004505C[];
+extern u8 *D_00045A6C;
+extern s32 D_000463A8;
+extern u8 *D_000463AC[3];
+void func_0003E79C(CThread *);
+void func_0003EED8(char *);
+s32 sceMpegQueryMemSize(s32);
+s32 sceMpegCreate(void *, void *, s32, void *, s32, s32, s32);
+s32 sceMpegInitAu(void *, s32, Au3C270 *);
+s32 sceMpeg_11CAB459(void *, s32 *, s32 *);
+}
+
+
+struct Base45158 {
+    Cx_00043A98 m04; u8 pad10[8];
+    Cx_00043A98 m18; u8 pad24[8];
+    Cx_00043A98 m2C; u8 pad38[8];
+    Cx_00043A98 m40; u8 pad4C[8];
+    Base45158() : m04(D_00045018), m18(D_00045018), m2C(D_00045018), m40(D_00045018) {}
+    virtual ~Base45158() {}
+    virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B();
+};
+
+
+class Class_00043FD0_NV {
+public:
+    virtual void w0(); virtual void w1(); virtual void w2();
+    virtual void w3(); virtual void w4();
+    Class_00043FD0_NV(M2C_UNK, M2C_UNK);
+    ~Class_00043FD0_NV();
+    u8 pad04[0x34];
+};
+
+
+class Class_00043FF0_NV {
+public:
+    virtual void z0(); virtual void z1(); virtual void z2();
+    ~Class_00043FF0_NV();
+};
+
+
+struct AvcBuf38E8C {
+    u8 pad0[0x14];
+    s32 f14;
+    u8 pad18[0xC];
+    void *au;
+    s32 mpeg;
+    u8 pad2C[0xC];
+};
+
+
+struct AtracBuf38E8C {
+    u8 pad0[0xC];
+    s32 fC;
+    void *au;
+    u8 pad14[8];
+};
+
+
+struct PcmBuf38E8C {
+    u8 pad0[0xC];
+    void *au;
+    s32 pad10;
+};
+
+
+struct Thread38E8C : public CThread {
+    u8 pad_t[0x54 - sizeof(CThread)];
+    void *ringbuf54;
+    u8 pad58[4];
+    u8 obj5C[0x10];
+    Thread38E8C() { func_0003E79C(this); }
+    void *GetRingBuf() { return ringbuf54; }
+};
+
+struct Obj3A400 {
+    u8 pad0[0x68];
+    u8 q68[0x34];
+    u8 lock9C[0x6D8];
+    volatile s32 m774;
+    volatile u32 m778;
+    s32 m77C;
+    s32 m780;
+    volatile u8 m784;
+    void Method_3A400(s32 a1, s32 a2, u32 cmd);
+};
+
+struct Sub3A518 {
+    virtual void v0();
+    virtual void v1();
+    virtual s32 v2(); /* +0x08 */
+    virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
+    virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10();
+    virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
+    virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
+    virtual s32 v23(); /* +0x5C */
+    virtual s32 v24(); /* +0x60 */
+};
+
+struct Obj3A518 {
+    u8 pad0[0x68];
+    u8 m68[0x2C];
+    Sub3A518 *m94;
+    u8 pad98[0xC];
+    s32 mA4;
+    s32 mA8;
+    s32 mAC;
+    s32 mB0;
+    s32 mB4;
+    s32 mB8;
+    s32 mBC;
+    s32 mC0;
+    s32 mC4;
+    u8 mC8;
+    u8 padC9[3];
+    u8 mCC[4];
+    s32 Method_3A518(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
+};
+
+struct Sub3A6B4 {
+    virtual void v0();
+    virtual void v1();
+    virtual s32 v8();       /* +0x8 (2) */
+    virtual void vC(s32);   /* +0xC (3) */
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8_(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual s32 v30(s32, s32 *); /* +0x30 (12) */
+    virtual void v13();
+    virtual s32 v38();      /* +0x38 (14) */
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
+    virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
+    virtual s32 v5C();      /* +0x5C (23) */
+    virtual void v60();     /* +0x60 (24) */
+};
+
+struct Obj3A6B4 {
+    u8 pad0[0x68];
+    u8 m68[0x2C];
+    Sub3A6B4 *m94;
+    u8 pad98[0xC];
+    s32 mA4;
+    s32 mA8;
+    s32 mAC;
+    s32 mB0;
+    s32 mB4;
+    s32 mB8;
+    s32 mBC;
+    s32 mC0;
+    s32 mC4;
+    bool mC8;
+    u8 padC9[3];
+    u8 mCC[0x10];
+    u8 padDC[0x788 - 0xDC];
+    s32 m788;
+    s32 m78C;
+    s32 m790;
+    s32 Method_3A6B4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, bool a9);
+};
+
+extern "C" s32 func_00022C18(s32, s32, s32);
+
+struct Obj3A8F8 {
+    u8 pad0[0x94 + LAYOUT_103_P4 + LAYOUT_150_M40];
+    void *p94;
+    u8 pad98[4];
+    u8 m9C[0x70 + LAYOUT_150_P24];
+    s32 w10C;
+    s32 w110;
+    bool b114;
+    u8 pad115[3];
+    s32 w118;
+    s32 w11C;
+    bool b120;
+    s32 Method_3A8F8(s32 idx, s32 a2);
+};
+
+s32 Obj3A8F8::Method_3A8F8(s32 idx, s32 a2) {
+    Obj3A8F8 *self = this;
+    s32 ret = 0;
+    s32 tmp[4];
+    func_0002C600((VideoStateObj *)((s32)&self->m9C));
+    switch (idx) {
+    case 0: {
+        ((s32 (*)(void *))(*(void ***)self->p94)[(0x5C + LAYOUT_103_P4) / 4])(self->p94);
+        ((s32 (*)(void *, s32, s32 *, s32 *))(*(void ***)self->p94)[0x24 / 4])(self->p94, a2, tmp, &self->w110);
+        s32 w = self->w110;
+        func_00022C18((s32)self->p94, w, (s32)&self->w10C);
+        self->b114 = true;
+        ((s32 (*)(void *))(*(void ***)self->p94)[(0x60 + LAYOUT_103_P4) / 4])(self->p94);
+        break;
+    }
+    case 1: {
+        ((s32 (*)(void *))(*(void ***)self->p94)[(0x5C + LAYOUT_103_P4) / 4])(self->p94);
+        ((s32 (*)(void *, s32, s32 *, s32 *))(*(void ***)self->p94)[0x24 / 4])(self->p94, a2, tmp, &self->w11C);
+        s32 w = self->w11C;
+        func_00022C18((s32)self->p94, w, (s32)&self->w118);
+        self->b120 = true;
+        ((s32 (*)(void *))(*(void ***)self->p94)[(0x60 + LAYOUT_103_P4) / 4])(self->p94);
+        break;
+    }
+    default:
+        ret = 1;
+        break;
+    }
+    func_0002C61C((VideoStateObj *)((s32)&self->m9C));
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 152
+struct Au3C270;
+
+extern "C" {
+extern char D_00045018[], D_00045024[], D_00045030[], D_0004503C[], D_00045048[], D_00045054[], D_0004505C[];
+extern u8 *D_00045A6C;
+extern s32 D_000463A8;
+extern u8 *D_000463AC[3];
+void func_0003E79C(CThread *);
+void func_0003EED8(char *);
+s32 sceMpegQueryMemSize(s32);
+s32 sceMpegCreate(void *, void *, s32, void *, s32, s32, s32);
+s32 sceMpegInitAu(void *, s32, Au3C270 *);
+s32 sceMpeg_11CAB459(void *, s32 *, s32 *);
+}
+
+
+struct Base45158 {
+    Cx_00043A98 m04; u8 pad10[8];
+    Cx_00043A98 m18; u8 pad24[8];
+    Cx_00043A98 m2C; u8 pad38[8];
+    Cx_00043A98 m40; u8 pad4C[8];
+    Base45158() : m04(D_00045018), m18(D_00045018), m2C(D_00045018), m40(D_00045018) {}
+    virtual ~Base45158() {}
+    virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B();
+};
+
+
+class Class_00043FD0_NV {
+public:
+    virtual void w0(); virtual void w1(); virtual void w2();
+    virtual void w3(); virtual void w4();
+    Class_00043FD0_NV(M2C_UNK, M2C_UNK);
+    ~Class_00043FD0_NV();
+    u8 pad04[0x34];
+};
+
+
+class Class_00043FF0_NV {
+public:
+    virtual void z0(); virtual void z1(); virtual void z2();
+    ~Class_00043FF0_NV();
+};
+
+
+struct AvcBuf38E8C {
+    u8 pad0[0x14];
+    s32 f14;
+    u8 pad18[0xC];
+    void *au;
+    s32 mpeg;
+    u8 pad2C[0xC];
+};
+
+
+struct AtracBuf38E8C {
+    u8 pad0[0xC];
+    s32 fC;
+    void *au;
+    u8 pad14[8];
+};
+
+
+struct PcmBuf38E8C {
+    u8 pad0[0xC];
+    void *au;
+    s32 pad10;
+};
+
+
+struct Thread38E8C : public CThread {
+    u8 pad_t[0x54 - sizeof(CThread)];
+    void *ringbuf54;
+    u8 pad58[4];
+    u8 obj5C[0x10];
+    Thread38E8C() { func_0003E79C(this); }
+    void *GetRingBuf() { return ringbuf54; }
+};
+
+struct Obj3A400 {
+    u8 pad0[0x68];
+    u8 q68[0x34];
+    u8 lock9C[0x6D8];
+    volatile s32 m774;
+    volatile u32 m778;
+    s32 m77C;
+    s32 m780;
+    volatile u8 m784;
+    void Method_3A400(s32 a1, s32 a2, u32 cmd);
+};
+
+struct Sub3A518 {
+    virtual void v0();
+    virtual void v1();
+    virtual s32 v2(); /* +0x08 */
+    virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
+    virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10();
+    virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
+    virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
+    virtual s32 v23(); /* +0x5C */
+    virtual s32 v24(); /* +0x60 */
+};
+
+struct Obj3A518 {
+    u8 pad0[0x68];
+    u8 m68[0x2C];
+    Sub3A518 *m94;
+    u8 pad98[0xC];
+    s32 mA4;
+    s32 mA8;
+    s32 mAC;
+    s32 mB0;
+    s32 mB4;
+    s32 mB8;
+    s32 mBC;
+    s32 mC0;
+    s32 mC4;
+    u8 mC8;
+    u8 padC9[3];
+    u8 mCC[4];
+    s32 Method_3A518(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
+};
+
+struct Sub3A6B4 {
+    virtual void v0();
+    virtual void v1();
+    virtual s32 v8();       /* +0x8 (2) */
+    virtual void vC(s32);   /* +0xC (3) */
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8_(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual s32 v30(s32, s32 *); /* +0x30 (12) */
+    virtual void v13();
+    virtual s32 v38();      /* +0x38 (14) */
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
+    virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
+    virtual s32 v5C();      /* +0x5C (23) */
+    virtual void v60();     /* +0x60 (24) */
+};
+
+struct Obj3A6B4 {
+    u8 pad0[0x68];
+    u8 m68[0x2C];
+    Sub3A6B4 *m94;
+    u8 pad98[0xC];
+    s32 mA4;
+    s32 mA8;
+    s32 mAC;
+    s32 mB0;
+    s32 mB4;
+    s32 mB8;
+    s32 mBC;
+    s32 mC0;
+    s32 mC4;
+    bool mC8;
+    u8 padC9[3];
+    u8 mCC[0x10];
+    u8 padDC[0x788 - 0xDC];
+    s32 m788;
+    s32 m78C;
+    s32 m790;
+    s32 Method_3A6B4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, bool a9);
+};
+
+extern "C" s32 func_00022C18(s32, s32, s32);
+
+struct Obj3A8F8 {
+    u8 pad0[0x94 + LAYOUT_103_P4 + LAYOUT_150_M40];
+    void *p94;
+    u8 pad98[4];
+    u8 m9C[0x70 + LAYOUT_150_P24];
+    s32 w10C;
+    s32 w110;
+    bool b114;
+    u8 pad115[3];
+    s32 w118;
+    s32 w11C;
+    bool b120;
+    s32 Method_3A8F8(s32 idx, s32 a2);
+};
+
+s32 Obj3A8F8::Method_3A8F8(s32 idx, s32 a2) {
+    Obj3A8F8 *self = this;
+    s32 ret = 0;
+    s32 tmp[4];
+    func_0002C600((VideoStateObj *)((s32)&self->m9C));
+    switch (idx) {
+    case 0: {
+        ((s32 (*)(void *))(*(void ***)self->p94)[(0x5C + LAYOUT_103_P4) / 4])(self->p94);
+        ((s32 (*)(void *, s32, s32 *, s32 *))(*(void ***)self->p94)[0x24 / 4])(self->p94, a2, tmp, &self->w110);
+        s32 w = self->w110;
+        func_00022C18((s32)self->p94, w, (s32)&self->w10C);
+        self->b114 = true;
+        ((s32 (*)(void *))(*(void ***)self->p94)[(0x60 + LAYOUT_103_P4) / 4])(self->p94);
+        break;
+    }
+    case 1: {
+        ((s32 (*)(void *))(*(void ***)self->p94)[(0x5C + LAYOUT_103_P4) / 4])(self->p94);
+        ((s32 (*)(void *, s32, s32 *, s32 *))(*(void ***)self->p94)[0x24 / 4])(self->p94, a2, tmp, &self->w11C);
+        s32 w = self->w11C;
+        func_00022C18((s32)self->p94, w, (s32)&self->w118);
+        self->b120 = true;
+        ((s32 (*)(void *))(*(void ***)self->p94)[(0x60 + LAYOUT_103_P4) / 4])(self->p94);
+        break;
+    }
+    default:
+        ret = 1;
+        break;
+    }
+    func_0002C61C((VideoStateObj *)((s32)&self->m9C));
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0003ED94(VideoWorkerCtrl *arg0, s32 arg1) {
     s32 var_v1;
 
@@ -657,9 +1097,57 @@ s32 func_0003ED94(VideoWorkerCtrl *arg0, s32 arg1) {
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EDBC);
+#endif
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EE28);
+#if FW_VERSION == 150
+struct VidMtx9C {
+    u8 pad0[0x9C + LAYOUT_103_P4 + LAYOUT_150_M40];
+    CMutex mutex;
+};
 
+
+extern "C" s32 func_0003AA88(VidMtx9C *a0, s32 *a1, s32 *a2);
+
+s32 func_0003AA88(VidMtx9C *a0, s32 *a1, s32 *a2) {
+    a0->mutex.Lock();
+    if (*((u8 *)a0 + (0x420 + LAYOUT_103_P4 + LAYOUT_150_M16)) != 0) {
+        s32 y = *(s32 *)((u8 *)a0 + (0xE8 + LAYOUT_103_P4 + LAYOUT_150_M16));
+        *a2 = *(s32 *)((u8 *)a0 + (0xEC + LAYOUT_103_P4 + LAYOUT_150_M16));
+        *a1 = y;
+    } else {
+        *a2 = 1;
+        *a1 = 0;
+    }
+    a0->mutex.Unlock();
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+struct VidMtx9C {
+    u8 pad0[0x9C + LAYOUT_103_P4 + LAYOUT_150_M40];
+    CMutex mutex;
+};
+
+
+extern "C" s32 func_0003AA88(VidMtx9C *a0, s32 *a1, s32 *a2);
+
+s32 func_0003AA88(VidMtx9C *a0, s32 *a1, s32 *a2) {
+    a0->mutex.Lock();
+    if (*((u8 *)a0 + (0x420 + LAYOUT_103_P4 + LAYOUT_150_M16)) != 0) {
+        s32 y = *(s32 *)((u8 *)a0 + (0xE8 + LAYOUT_103_P4 + LAYOUT_150_M16));
+        *a2 = *(s32 *)((u8 *)a0 + (0xEC + LAYOUT_103_P4 + LAYOUT_150_M16));
+        *a1 = y;
+    } else {
+        *a2 = 1;
+        *a1 = 0;
+    }
+    a0->mutex.Unlock();
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EEA8);
 
 s32 VideoStateObj::Method_3AB08(s32 *out) {
@@ -812,6 +1300,9 @@ INCLUDE_RODATA("nonmatchings/video_plugin_00038E64", D_00049FB8);
 
 #if FW_VERSION < 201
 struct Msg3A400 { s32 a, b, c, d; };
+#endif
+
+#if FW_VERSION < 150
 struct Obj3A400 {
     u8 pad0[0x68];
     u8 q68[0x34];
@@ -876,7 +1367,7 @@ void Obj3A400::Method_3A400(s32 a1, s32 a2, u32 cmd) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150
 struct Sub3A518 {
     virtual void v0();
     virtual void v1();
@@ -908,6 +1399,9 @@ struct Obj3A518 {
     u8 mCC[4];
     s32 Method_3A518(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
 };
+#endif
+
+#if FW_VERSION < 201
 struct Msg3A518 {
     s32 m0, m4, m8, mC;
     Msg3A518(s32 a, s32 b, s32 c, s32 d) : m0(a), m4(b), m8(c), mC(d) {}
@@ -942,7 +1436,7 @@ s32 Obj3A518::Method_3A518(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150
 struct Sub3A6B4 {
     virtual void v0();
     virtual void v1();
@@ -958,7 +1452,13 @@ struct Sub3A6B4 {
     virtual s32 v5C();      /* +0x5C (23) */
     virtual void v60();     /* +0x60 (24) */
 };
+#endif
+
+#if FW_VERSION < 201
 struct Msg3A6B4 { s32 m0, m4, m8, mC; };
+#endif
+
+#if FW_VERSION < 150
 struct Obj3A6B4 {
     u8 pad0[0x68];
     u8 m68[0x2C];
@@ -1037,13 +1537,13 @@ s32 func_0003A8C4(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150
 extern "C" s32 func_00022C18(s32, s32, s32);
 struct Obj3A8F8 {
-    u8 pad0[0x94 + LAYOUT_103_P4 + LAYOUT_150_M4];
+    u8 pad0[0x94 + LAYOUT_103_P4 + LAYOUT_150_M40];
     void *p94;
     u8 pad98[4];
-    u8 m9C[0x70];
+    u8 m9C[0x70 + LAYOUT_150_P24];
     s32 w10C;
     s32 w110;
     bool b114;
@@ -1084,21 +1584,21 @@ s32 Obj3A8F8::Method_3A8F8(s32 idx, s32 a2) {
     func_0002C600((VideoStateObj *)((s32)&self->m9C));
     switch (idx) {
     case 0: {
-        ((s32 (*)(void *))(*(void ***)self->p94)[(0x5C + LAYOUT_103_P4 + LAYOUT_150_M4) / 4])(self->p94);
+        ((s32 (*)(void *))(*(void ***)self->p94)[(0x5C + LAYOUT_103_P4) / 4])(self->p94);
         ((s32 (*)(void *, s32, s32 *, s32 *))(*(void ***)self->p94)[0x24 / 4])(self->p94, a2, tmp, &self->w110);
         s32 w = self->w110;
         func_00022C18((s32)self->p94, w, (s32)&self->w10C);
         self->b114 = true;
-        ((s32 (*)(void *))(*(void ***)self->p94)[(0x60 + LAYOUT_103_P4 + LAYOUT_150_M4) / 4])(self->p94);
+        ((s32 (*)(void *))(*(void ***)self->p94)[(0x60 + LAYOUT_103_P4) / 4])(self->p94);
         break;
     }
     case 1: {
-        ((s32 (*)(void *))(*(void ***)self->p94)[(0x5C + LAYOUT_103_P4 + LAYOUT_150_M4) / 4])(self->p94);
+        ((s32 (*)(void *))(*(void ***)self->p94)[(0x5C + LAYOUT_103_P4) / 4])(self->p94);
         ((s32 (*)(void *, s32, s32 *, s32 *))(*(void ***)self->p94)[0x24 / 4])(self->p94, a2, tmp, &self->w11C);
         s32 w = self->w11C;
         func_00022C18((s32)self->p94, w, (s32)&self->w118);
         self->b120 = true;
-        ((s32 (*)(void *))(*(void ***)self->p94)[(0x60 + LAYOUT_103_P4 + LAYOUT_150_M4) / 4])(self->p94);
+        ((s32 (*)(void *))(*(void ***)self->p94)[(0x60 + LAYOUT_103_P4) / 4])(self->p94);
         break;
     }
     default:
@@ -1143,11 +1643,9 @@ s32 VidQueOwner_68::Post_0003AA4C(s32 a1, s32 a2) {
     que.Push(&msg);
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 struct VidMtx9C {
-    u8 pad0[0x9C + LAYOUT_103_P4 + LAYOUT_150_M4];
+    u8 pad0[0x9C + LAYOUT_103_P4 + LAYOUT_150_M40];
     CMutex mutex;
 };
 
@@ -1157,9 +1655,9 @@ extern "C" s32 func_0003AA88(VidMtx9C *a0, s32 *a1, s32 *a2);
 #if FW_VERSION == 100
 s32 func_0003AA88(VidMtx9C *a0, s32 *a1, s32 *a2) {
     a0->mutex.Lock();
-    if (*((u8 *)a0 + (0x420 + LAYOUT_103_P4 + LAYOUT_150_M4)) != 0) {
-        s32 y = *(s32 *)((u8 *)a0 + (0xE8 + LAYOUT_103_P4 + LAYOUT_150_M4));
-        *a2 = *(s32 *)((u8 *)a0 + (0xEC + LAYOUT_103_P4 + LAYOUT_150_M4));
+    if (*((u8 *)a0 + (0x420 + LAYOUT_103_P4 + LAYOUT_150_M16)) != 0) {
+        s32 y = *(s32 *)((u8 *)a0 + (0xE8 + LAYOUT_103_P4 + LAYOUT_150_M16));
+        *a2 = *(s32 *)((u8 *)a0 + (0xEC + LAYOUT_103_P4 + LAYOUT_150_M16));
         *a1 = y;
     } else {
         *a2 = 1;
@@ -3849,11 +4347,14 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E6DC);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E79C);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E85C);
+extern "C" s32 sceMpegRingbufferDestruct(...);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E8F4);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E98C);
+Class_00045218::~Class_00045218() {
+    sceMpegRingbufferDestruct(m54);
+    if (m54 != 0) {
+        operator delete(m54);
+    }
+}
 
 void func_00035630(s32 arg0) {
     D_00046380 = arg0;
@@ -3866,6 +4367,9 @@ void func_00041B1C(s32 arg0) {
 
 #if FW_VERSION < 201
 extern char D_000451C0[], D_000451CC[], D_000451D8[], D_000451E4[], D_000451F4[], D_00045204[];
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 sceMpegRingbufferDestruct(...);
 #endif
 

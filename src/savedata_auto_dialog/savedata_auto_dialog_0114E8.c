@@ -131,9 +131,82 @@ void func_00011814(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_000026B0);
+extern const char D_0001020C[]; /* "ms0:/PSP" */
+extern const char D_0001ADA0[];
+extern const char D_0001ADB4[];
+extern "C" s32 func_000119C8(const char *);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00002794);
+
+
+
+
+
+
+/* create ms0:/PSP and ms0:/PSP/SAVEDATA when they do not exist */
+extern "C" s32 func_000026B0(void) {
+    s32 r;
+
+    r = func_00009330(D_0001020C);
+    if (r != 1) {
+        if (r == (s32) 0x80010002 || r == (s32) 0x80000202) {
+            r = sceIoMkdir(D_0001020C, 0x1FF);
+            if (r != 0) {
+                return r;
+            }
+        } else {
+            return r;
+        }
+    }
+    r = func_00009330(D_0001ADA0);
+    if (r != 1) {
+        if (r == (s32) 0x80010002 || r == (s32) 0x80000202) {
+            r = sceIoMkdir(D_0001ADA0, 0x1FF);
+            if (r != 0) {
+                return r;
+            }
+        } else {
+            return r;
+        }
+    }
+    return 0;
+}
+
+extern "C" s32 func_00011834(const char *dirName, s32 title, const char *data, u16 flag) {
+    char path[0xE0];
+    s32 r;
+
+    if (func_00009448(dirName) != 0) {
+        return 0x80083014;
+    }
+    r = func_00009330(D_0001020C);
+    if (r != 1) {
+        if (r == (s32) 0x80010002 || r == (s32) 0x80000202) {
+            r = sceIoMkdir(D_0001020C, 0x1FF);
+            if (r != 0) {
+                return r;
+            }
+        } else {
+            return r;
+        }
+    }
+    sce_paf_private_sprintf(path, D_0001ADB4, D_0001ADA0, dirName);
+    r = func_00009330(path);
+    if (r != 1) {
+        r = sceIoMkdir(path, 0x1FF);
+        if (r != 0) {
+            return r;
+        }
+    }
+    r = func_000026B0();
+    if (r < 0) {
+        return r;
+    }
+    r = func_000119C8(data);
+    if (r != 0) {
+        return r;
+    }
+    return func_00011AB8((s32) path, title, (s32) data, flag, 1);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -259,10 +332,13 @@ extern u16 D_0002099C[];
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 alloc) {
     char tmp[0x40];
     SfFile *sfo = NULL;
+#if FW_VERSION >= 150
+    s32 level;
+#endif
     void *entry;
     u32 sfoSize = 0;
     u8 *p;
@@ -284,7 +360,12 @@ extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
         }
         p += D_0002095C[i];
     }
+#if FW_VERSION >= 150
+    level = data[0x500];
+    if (func_0001C328(sfo, D_0002097C[i], &level, D_0002099C[i], sizeof(level), D_0002095C[i]) != 0) {
+#else
     if (func_0001C328(sfo, D_0002097C[i], data + 0x500, D_0002099C[i], 1, D_0002095C[i]) != 0) {
+#endif
         goto fail;
     }
     func_0001C328(sfo, D_0002097C[4], D_0002093C[0], D_0002099C[4], D_0002094C[0], D_0002095C[4]);
@@ -333,8 +414,176 @@ fail:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00011AB8);
+#if FW_VERSION == 103
+extern "C" extern u32 D_000217B8[];
+extern "C" extern void *D_000217A8[];
+extern "C" extern u16 D_00021808[];
+
+extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 alloc) {
+    char tmp[0x40];
+    SfFile *sfo = NULL;
+#if FW_VERSION >= 103
+    s32 level;
+#endif
+    void *entry;
+    u32 sfoSize = 0;
+    u8 *p;
+    s32 i;
+    s32 tlen;
+    SfoObj11AB8 *obj = (SfoObj11AB8 *)func_00007F74(0x104);
+    if (obj == NULL) {
+        return 0;
+    }
+    func_0000AEF0((SuSfoData *)obj);
+    if (func_00019168(&sfo) < 0) {
+        goto fail;
+    }
+    p = data;
+    for (i = 0; i < 3; i++) {
+        s32 len = func_00009548((const char *)p, D_0002095C[i]);
+        if (func_0001C328(sfo, D_0002097C[i], p, D_00021808[i], len, D_0002095C[i]) != 0) {
+            goto fail;
+        }
+        p += D_0002095C[i];
+    }
+#if FW_VERSION >= 103
+    level = data[0x500];
+    if (func_0001C328(sfo, D_0002097C[i], &level, D_00021808[i], sizeof(level), D_0002095C[i]) != 0) {
+#else
+    if (func_0001C328(sfo, D_0002097C[i], data + 0x500, D_00021808[i], 1, D_0002095C[i]) != 0) {
+#endif
+        goto fail;
+    }
+    func_0001C328(sfo, D_0002097C[4], D_000217A8[0], D_00021808[4], D_000217B8[0], D_0002095C[4]);
+    if (func_0001BC10(sfo, D_0002097C[4], &entry) == 0) {
+        func_0001B818(sfo, entry, D_0002095C[4]);
+    }
+    func_0001C328(sfo, D_0002097C[5], NULL, D_00021808[5], D_000217B8[1], D_0002095C[5]);
+    if (func_0001BC10(sfo, D_0002097C[5], &entry) == 0) {
+        func_0001B818(sfo, entry, D_0002095C[5]);
+    }
+    sce_paf_private_sprintf(tmp, "%s", title_v);
+    tlen = sce_paf_private_strlen((s32)tmp) + 1;
+    if (func_0001C328(sfo, D_0002097C[6], tmp, D_00021808[6], tlen, D_0002095C[6]) != 0) {
+        goto fail;
+    }
+    if (func_0001C328(sfo, D_0002097C[7], NULL, D_00021808[7], D_000217B8[3], D_0002095C[7]) != 0) {
+        goto fail;
+    }
+    if (func_0001A81C(sfo, &sfoSize) != 0) {
+        goto fail;
+    }
+    if (alloc == 0) {
+        func_00019028(sfo);
+        func_00015280((SuStateObj *)(obj));
+        return sfoSize;
+    }
+    obj->buf = (u8 *)func_00007F74(((sfoSize + 15) >> 4) << 4);
+    if (obj->buf == NULL) {
+        goto fail;
+    }
+    obj->size = sfoSize;
+    sce_paf_private_memset(obj->buf + sfoSize, 0, (((sfoSize + 15) >> 4) << 4) - sfoSize);
+    if (func_0001A75C((char *)obj->buf, obj->size, (s32)sfo) != 0) {
+        goto fail;
+    }
+    func_00019028(sfo);
+    obj->sfo = NULL;
+    func_00018578(obj->buf, &obj->sfo);
+    sce_paf_private_sprintf(obj->path, "%s", path_v);
+    obj->flagFA = func_000125E8(flag);
+    return (s32)obj;
+fail:
+    func_00019028(sfo);
+    func_00015280((SuStateObj *)(obj));
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 102
+extern "C" extern u32 D_000213E0[];
+extern "C" extern void *D_000213D0[];
+extern "C" extern u16 D_00021430[];
+
+extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 alloc) {
+    char tmp[0x40];
+    SfFile *sfo = NULL;
+#if FW_VERSION >= 102
+    s32 level;
+#endif
+    void *entry;
+    u32 sfoSize = 0;
+    u8 *p;
+    s32 i;
+    s32 tlen;
+    SfoObj11AB8 *obj = (SfoObj11AB8 *)func_00007F74(0x104);
+    if (obj == NULL) {
+        return 0;
+    }
+    func_0000AEF0((SuSfoData *)obj);
+    if (func_00019168(&sfo) < 0) {
+        goto fail;
+    }
+    p = data;
+    for (i = 0; i < 3; i++) {
+        s32 len = func_00009548((const char *)p, D_0002095C[i]);
+        if (func_0001C328(sfo, D_0002097C[i], p, D_00021430[i], len, D_0002095C[i]) != 0) {
+            goto fail;
+        }
+        p += D_0002095C[i];
+    }
+#if FW_VERSION >= 102
+    level = data[0x500];
+    if (func_0001C328(sfo, D_0002097C[i], &level, D_00021430[i], sizeof(level), D_0002095C[i]) != 0) {
+#else
+    if (func_0001C328(sfo, D_0002097C[i], data + 0x500, D_00021430[i], 1, D_0002095C[i]) != 0) {
+#endif
+        goto fail;
+    }
+    func_0001C328(sfo, D_0002097C[4], D_000213D0[0], D_00021430[4], D_000213E0[0], D_0002095C[4]);
+    if (func_0001BC10(sfo, D_0002097C[4], &entry) == 0) {
+        func_0001B818(sfo, entry, D_0002095C[4]);
+    }
+    func_0001C328(sfo, D_0002097C[5], NULL, D_00021430[5], D_000213E0[1], D_0002095C[5]);
+    if (func_0001BC10(sfo, D_0002097C[5], &entry) == 0) {
+        func_0001B818(sfo, entry, D_0002095C[5]);
+    }
+    sce_paf_private_sprintf(tmp, "%s", title_v);
+    tlen = sce_paf_private_strlen((s32)tmp) + 1;
+    if (func_0001C328(sfo, D_0002097C[6], tmp, D_00021430[6], tlen, D_0002095C[6]) != 0) {
+        goto fail;
+    }
+    if (func_0001C328(sfo, D_0002097C[7], NULL, D_00021430[7], D_000213E0[3], D_0002095C[7]) != 0) {
+        goto fail;
+    }
+    if (func_0001A81C(sfo, &sfoSize) != 0) {
+        goto fail;
+    }
+    if (alloc == 0) {
+        func_00019028(sfo);
+        func_00015280((SuStateObj *)(obj));
+        return sfoSize;
+    }
+    obj->buf = (u8 *)func_00007F74(((sfoSize + 15) >> 4) << 4);
+    if (obj->buf == NULL) {
+        goto fail;
+    }
+    obj->size = sfoSize;
+    sce_paf_private_memset(obj->buf + sfoSize, 0, (((sfoSize + 15) >> 4) << 4) - sfoSize);
+    if (func_0001A75C((char *)obj->buf, obj->size, (s32)sfo) != 0) {
+        goto fail;
+    }
+    func_00019028(sfo);
+    obj->sfo = NULL;
+    func_00018578(obj->buf, &obj->sfo);
+    sce_paf_private_sprintf(obj->path, "%s", path_v);
+    obj->flagFA = func_000125E8(flag);
+    return (s32)obj;
+fail:
+    func_00019028(sfo);
+    func_00015280((SuStateObj *)(obj));
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -370,7 +619,19 @@ s32 func_00011E08(const char *name, void *out) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00011E08);
+extern "C" s32 func_00011E08(const char *name, void *out) {
+    u8 st[0x60];
+    char path[0x100];
+    s32 r;
+
+    sce_paf_private_sprintf(path, D_0001ADB4, D_0001ADA0, name);
+    r = sceIoGetstat(path, st);
+    if (r != 0) {
+        return r;
+    }
+    sce_paf_private_memcpy(out, st + 0x30, 0x10);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 103
@@ -494,7 +755,40 @@ s32 func_00002FAC(s32 arg0, u32 arg1) {
     return (((s32) (arg0 + 1) / (s32) (arg1 >> 5)) + 1) * arg1;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00002FD4);
+s32 func_0001212C(const char *dirName, s32 (*isCanceled)(s32), s32 job, u32 blk, u8 withEntries) {
+    SceIoDirent ent;
+    char path[0xE0];
+    s32 fd;
+    s32 r;
+    s32 count = 0;
+    u32 blocks = 0;
+
+    sce_paf_private_memset((s32) &ent, 0, sizeof(ent));
+    sce_paf_private_sprintf(path, D_0001ADB4, D_0001ADA0, dirName);
+    fd = sceIoDopen(path);
+    if (fd < 0) {
+        return fd;
+    }
+    while ((r = sceIoDread(fd, &ent)) != 0) {
+        if (r < 0) {
+            sceIoDclose(fd);
+            return fd;
+        }
+        if (isCanceled != 0 && isCanceled(job) != 0) {
+            sceIoDclose(fd);
+            return 0x80084001;
+        }
+        if ((ent.d_stat.st_mode & 0xF000) == 0x2000 || (ent.d_stat.st_mode & 0xF000) == 0x4000) {
+            count++;
+            blocks += ((u32) ent.d_stat.st_size + blk - 1) / blk;
+        }
+    }
+    sceIoDclose(fd);
+    if (withEntries) {
+        return blocks * blk + func_00002FAC(count, blk);
+    }
+    return blocks * blk;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -583,10 +877,11 @@ s32 func_0001212C(const char *dirName, s32 (*isCanceled)(s32), s32 job, u32 blk,
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* size of a save in blocks of `blk` bytes: PARAM.SFO, the data file and the four optional files */
 s32 func_0001232C(SdSaveParam *p, u32 blk, u8 withEntries) {
 #if FW_VERSION >= 150
+    SceIoStat st;
     s32 ret;
     s32 count = 2;
     u32 blocks = (0x1330 + blk - 1) / blk + (p->dataSize + 0x10 + blk - 1) / blk;
@@ -595,19 +890,18 @@ s32 func_0001232C(SdSaveParam *p, u32 blk, u8 withEntries) {
         count++;
         blocks += (p->icon0.size + blk - 1) / blk;
     } else if (p->icon0.path != 0) {
-        SceIoStat st;
-        ret = sceIoGetstat(p->icon0.path, &st);
+        SceIoStat st0;
+        ret = sceIoGetstat(p->icon0.path, &st0);
         if (ret != 0) {
             return ret;
         }
         count++;
-        blocks += (st.st_size + (blk - 1)) / blk;
+        blocks += (st0.st_size + (blk - 1)) / blk;
     }
     if (p->icon1.buf != 0 && p->icon1.size != 0) {
         count++;
         blocks += (p->icon1.size + blk - 1) / blk;
     } else if (p->icon1.path != 0) {
-        SceIoStat st;
         ret = sceIoGetstat(p->icon1.path, &st);
         if (ret != 0) {
             return ret;
@@ -619,7 +913,6 @@ s32 func_0001232C(SdSaveParam *p, u32 blk, u8 withEntries) {
         count++;
         blocks += (p->pic1.size + blk - 1) / blk;
     } else if (p->pic1.path != 0) {
-        SceIoStat st;
         ret = sceIoGetstat(p->pic1.path, &st);
         if (ret != 0) {
             return ret;
@@ -631,7 +924,6 @@ s32 func_0001232C(SdSaveParam *p, u32 blk, u8 withEntries) {
         count++;
         blocks += (p->snd0.size + blk - 1) / blk;
     } else if (p->snd0.path != 0) {
-        SceIoStat st;
         ret = sceIoGetstat(p->snd0.path, &st);
         if (ret != 0) {
             return ret;
@@ -639,11 +931,10 @@ s32 func_0001232C(SdSaveParam *p, u32 blk, u8 withEntries) {
         count++;
         blocks += (st.st_size + (blk - 1)) / blk;
     }
-    ret = blocks * blk;
     if (withEntries) {
-        ret += func_000120BC(count, blk);
+        return blocks * blk + func_00002FAC(count, blk);
     }
-    return ret;
+    return blocks * blk;
 #else
     SceIoStat st;
     s32 count = 2;
@@ -685,18 +976,16 @@ s32 func_0001232C(SdSaveParam *p, u32 blk, u8 withEntries) {
         blocks += (st.st_size + (blk - 1)) / blk;
     }
     if (withEntries) {
+#if FW_VERSION >= 102
+        return blocks * blk + func_00012C44(count, blk);
+#else
         return blocks * blk + func_000120BC(count, blk);
+#endif
     }
     return blocks * blk;
 #endif
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_0001232C);
-#endif
-
-#if FW_VERSION < 201
 u32 func_000125E8(u16 mode) {
     if (mode & 0x10) {
         return (mode & 0xE00) | 0x100;

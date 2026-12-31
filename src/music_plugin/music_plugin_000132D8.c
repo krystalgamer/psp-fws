@@ -4,6 +4,25 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
+/* the double pool of the previous object (func_0000D180, func_0001023C) */
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005F950);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005F954);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005F958);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005F95C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005F960);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005F964);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005F968);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005F96C);
+#endif
+
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
@@ -749,7 +768,9 @@ void func_00014540(void) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015AA8);
+extern "C" s32 func_00015AA8(void) {
+    return D_00061FBC;
+}
 #endif
 
 #if FW_VERSION < 152
@@ -821,7 +842,9 @@ s32 func_00015C0C(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015CB8);
+extern "C" s32 func_00015CB8(void) {
+    return D_00061FB8;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1383,7 +1406,19 @@ INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00016154);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000161A0);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000161EC);
+extern "C" s32 func_000161EC(s32 arg0, s32 arg1, u8 arg2) {
+    s32 k = arg1;
+    s32 r;
+    if (func_00016CEC(arg0, arg1) != 0) {
+        return -4;
+    }
+    if (arg2) {
+        r = *(s32 *)(func_000183F0((u8 *)arg0 + 0xC, &k) + 0x10);
+    } else {
+        r = *(s32 *)(func_000183F0((u8 *)arg0 + 0xC, &k) + 0xC);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION == 150
@@ -1393,7 +1428,19 @@ INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00016244);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00016290);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000162DC);
+extern "C" s32 func_000162DC(s32 arg0, s32 arg1, u8 arg2) {
+    s32 k = arg1;
+    s32 r;
+    if (func_00016CEC(arg0, arg1) != 0) {
+        return -4;
+    }
+    if (arg2) {
+        r = *(s32 *)(func_000183F0((u8 *)arg0 + 0xC, &k) + 0x10);
+    } else {
+        r = *(s32 *)(func_000183F0((u8 *)arg0 + 0xC, &k) + 0xC);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

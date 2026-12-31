@@ -1457,10 +1457,24 @@ extern "C" s32 func_00022AE8(const char *arg0) {
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00022AE8);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001F664);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001F664);
+#if FW_VERSION >= 150 && FW_VERSION < 250
+extern "C" s32 func_0001F664(s32 a0, s32 a1) {
+    s32 ret;
+
+    if (a0 == 0 || a1 == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else {
+        D_00022580 = a0;
+        D_00022584 = a1;
+        ret = 0;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 282

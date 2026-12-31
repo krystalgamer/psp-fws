@@ -203,7 +203,7 @@ s32 func_0004C38C(void *, s32, s32 *);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00040C64(struct Obj40C64 *obj, u32 *out, s32 *err) {
     if (!func_0004CFF8((MusicIoBuf4000 *)obj->f08)) {
         *err = 0x1005;
@@ -249,10 +249,6 @@ extern "C" s32 func_00040C64(struct Obj40C64 *obj, u32 *out, s32 *err) {
     *err = 0x1000;
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00040640", func_00040C64);
 #endif
 
 #if FW_VERSION < 201

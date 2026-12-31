@@ -1048,6 +1048,9 @@ public:
     virtual ~Class_00020768();
     s32 unk54;
     void *unk58;
+#if FW_VERSION >= 103
+    s32 unk103_5C[3];
+#endif
 };
 #endif
 
@@ -1902,14 +1905,6 @@ typedef struct SuList {
     s32 count;
 } SuList;
 
-/* two (a, b) pairs compared by func_00012C64 (real type unknown) */
-typedef struct SuPair120 {
-    u8 unk0[0x11C];
-    s32 unk11C;
-    s32 unk120;
-    s32 unk124;
-    s32 unk128;
-} SuPair120;
 
 #ifndef __cplusplus
 typedef struct Arr_0000DDFC Arr_0000DDFC;
@@ -3213,7 +3208,7 @@ s32 func_0001378C(SuRdr *p, void *buf, s32 unused2, s32 unused3);
 void func_0001379C(struct Unk_func_0001379C_0 *arg0, s32 arg1);
 s32 func_0001393C(s32 arg0, u32 arg1);
 void func_000139B8(SuStateObj *arg0, M2C_UNK arg1, void * arg2);
-s32 func_000139C4(SuPair120 *arg0);
+s32 func_000139C4(SuRdr *arg0);
 void func_00013A3C(paf::PhWidget * w, paf::PhEvent * e, SuStateObj *o);
 s32 func_00013B3C(SuRdr *p);
 s32 func_00013C44(SuRdr *p, void *buf, s32 c, s32 d);
@@ -3231,9 +3226,9 @@ void func_00013D04(s32 arg);
 s32 func_00013D74(void);
 s32 func_00013D78(struct Unk_func_00013D78_0 *arg0);
 s32 func_00013DEC(void);
-s32 func_00013E50(SuPair120 *p);
+s32 func_00013E50(SuRdr *p);
 s32 func_00013E84(SuStateObj *arg0, s32 * arg1, s32 * arg2);
-s32 func_00013EBC(void *o, char *buf, s32 size);
+s32 func_00013EBC(SuRdr *o, char *buf, s32 size);
 s32 func_00013F38(SuRdr *p, const char *dir);
 #if FW_VERSION < 201
 s32 func_00014038(s32, s32, u8 *data, u16, s8);
