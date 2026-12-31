@@ -854,9 +854,23 @@ s32 func_001259CC(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_00125A04(s32 fd, s32 offset, s32 whence) {
+    s32 w;
+    switch (whence) {
+        case 0:
+        default: w = 0; break;
+        case 1: w = 1; break;
+        case 2: w = 2; break;
+    }
+    if (D_001A7EE0->seek(D_001A7EE0, fd, offset, w) != 0) return -1;
+    return D_001A7EE0->unkEC(D_001A7EE0, fd);
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_124B74", func_00125A04);
+#endif
 
+#if FW_VERSION >= 150
 s32 func_00125A9C(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_s4;
 

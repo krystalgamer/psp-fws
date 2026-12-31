@@ -1117,3 +1117,7 @@ D_00106C98 = D_000F2768;
 
 func_0002EC34 = _ZN10psjsstringC2EPKt;
 func_00011E6C = _ZN3paf5ImageD2Ev;
+
+func_0000CDBC = _ZN11Action_CDBC3RunEv;
+func_0000E8B4 = _ZN15ModuleImpl_CtorC2EPKc;
+func_0000D438 = _ZN15ModuleImpl_CtorC1EPKc;
