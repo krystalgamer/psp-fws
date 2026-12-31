@@ -486,6 +486,9 @@ extern char D_00042AF8[];
 
 struct Class_00017430 {
     s32 unk0;
+#if FW_VERSION >= 150
+    s32 unk04_150;
+#endif
     u8 pad4[0x40];
     char unk44[4];
     char unk48[4];
@@ -503,6 +506,9 @@ struct Class_00017430 {
 void Class_00017430::InitC2(s32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     Class_00017430 *self = this;
     self->unk0 = arg1;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    self->unk04_150 = 0;
+#endif
     sce_paf_private_sprintf(self->unk44, D_00042AF8, (arg2 >> 8) & 0xFF, arg2 & 0xFF);
     sce_paf_private_sprintf(self->unk48, D_00042AF8, (arg3 >> 8) & 0xFF, arg3 & 0xFF);
     sce_paf_private_sprintf(self->unk4C, D_00042AF8, (arg4 >> 8) & 0xFF, arg4 & 0xFF);
@@ -522,15 +528,18 @@ void Class_00017430::InitC2(s32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     self->unk50[13] = 0;
     self->unk50[14] = 0;
     self->unk50[15] = 0;
-    D_00045B84 = (s32) self;
 #if FW_VERSION >= 103 && FW_VERSION < 201
     self->unk90 = 0;
 #endif
+    D_00045B84 = (s32) self;
 }
 
 void Class_00017430::InitC1(s32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     Class_00017430 *self = this;
     self->unk0 = arg1;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    self->unk04_150 = 0;
+#endif
     sce_paf_private_sprintf(self->unk44, D_00042AF8, (arg2 >> 8) & 0xFF, arg2 & 0xFF);
     sce_paf_private_sprintf(self->unk48, D_00042AF8, (arg3 >> 8) & 0xFF, arg3 & 0xFF);
     sce_paf_private_sprintf(self->unk4C, D_00042AF8, (arg4 >> 8) & 0xFF, arg4 & 0xFF);
@@ -550,10 +559,10 @@ void Class_00017430::InitC1(s32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     self->unk50[13] = 0;
     self->unk50[14] = 0;
     self->unk50[15] = 0;
-    D_00045B84 = (s32) self;
 #if FW_VERSION >= 103 && FW_VERSION < 201
     self->unk90 = 0;
 #endif
+    D_00045B84 = (s32) self;
 }
 
 void func_00017914(void) {
@@ -909,7 +918,7 @@ s32 func_00017F58(void) {
 extern "C" s32 sceKernelSuspendDispatchThread(void);
 extern "C" s32 sceKernelResumeDispatchThread(s32);
 extern "C" void func_000180A8(const char *);
-struct DispLock { s32 saved; DispLock() { saved = sceKernelSuspendDispatchThread(); } ~DispLock() { sceKernelResumeDispatchThread(saved); } };
+typedef DispatchLock DispLock;
 #endif
 
 #if FW_VERSION == 100
@@ -3417,18 +3426,14 @@ INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001C268);
 #endif
 
 #if FW_VERSION < 201
-struct DispatchLock1C468 {
-    s32 st;
-    DispatchLock1C468() { st = sceKernelSuspendDispatchThread(); }
-    ~DispatchLock1C468() { sceKernelResumeDispatchThread(st); }
-};
+typedef DispatchLock DispatchLock1C468;
 
 struct Obj1C468 { u8 pad[0x20]; void *w20; };
 struct Impl1C468 { s32 w0; s32 type; Obj1C468 *obj; };
 struct Val1C468 { Impl1C468 *impl; };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_0001C468(const PSJSContext &ctx, const PSJSValue &thisVal, s32 a2, s32 argc, PSJSValue *argv, void *retVal) {
     if (!thisVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.setPos()")));
@@ -3447,10 +3452,6 @@ extern "C" s32 func_0001C468(const PSJSContext &ctx, const PSJSValue &thisVal, s
     func_0000A254(obj->w20, x, y, 0.0f);
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001C468);
 #endif
 
 #if FW_VERSION < 201
@@ -3475,12 +3476,6 @@ struct Widget1C8C8 {
 struct Obj1C5A4 { u8 pad[0x20]; paf::PhWidget *w20; };
 struct Impl1C5A4 { s32 w0; s32 type; Obj1C5A4 *obj; };
 struct Val1C5A4 { Impl1C5A4 *impl; };
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001C5A4);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001E85C);
 #endif
 
 #if FW_VERSION == 103
@@ -3658,7 +3653,7 @@ extern "C" s32 func_0001C468(const PSJSContext &ctx, const PSJSValue &thisVal, s
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern "C" s32 func_0001C5A4(const PSJSContext &ctx, const PSJSValue &thisVal, s32 a2, s32 argc, PSJSValue *argv, void *retVal) {
     if (!thisVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.getPos()")));
@@ -3677,6 +3672,10 @@ extern "C" s32 func_0001C5A4(const PSJSContext &ctx, const PSJSValue &thisVal, s
     (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Array(ctx, 2, (PSJSValue *)(arr))));
     return 1;
 }
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001E85C);
 #endif
 
 #if FW_VERSION == 100
@@ -3704,7 +3703,9 @@ extern "C" s32 func_0001C760(const PSJSContext &ctx, const PSJSValue &thisVal, s
     w->SetSize(v);
     return 1;
 }
+#endif
 
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_0001C8C8(const PSJSContext &ctx, const PSJSValue &thisVal, s32 a2, s32 argc, PSJSValue *argv, void *retVal) {
     if (!thisVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.getSize()")));
@@ -3748,10 +3749,6 @@ extern "C" s32 func_0001C8C8(const PSJSContext &ctx, const PSJSValue &thisVal, s
     (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Array(ctx, 2, (PSJSValue *)(arr))));
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001C8C8);
 #endif
 
 #if FW_VERSION < 201
@@ -3894,8 +3891,14 @@ extern s32 D_000430C8;
 
 #if FW_VERSION == 100
 extern "C" void func_0001CCC8(VideoPsjsObj *arg0) {
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    arg0->vptr = &D_000430C8;
+    func_0001F164((VideoStateObj *) &arg0->m4C);
+    PSJSValueImpl *temp_a0 = arg0->val44;
+#else
     PSJSValueImpl *temp_a0 = arg0->val44;
     arg0->vptr = &D_000430C8;
+#endif
     if (__builtin_expect(temp_a0 != 0, 0)) {
         temp_a0->DecRef();
     }
@@ -3928,8 +3931,14 @@ INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001CCC8);
 
 #if FW_VERSION == 100
 extern "C" void func_0001CDC4(VideoPsjsObj *arg0) {
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    arg0->vptr = &D_000430C8;
+    func_0001F164((VideoStateObj *) &arg0->m4C);
+    PSJSValueImpl *temp_a0 = arg0->val44;
+#else
     PSJSValueImpl *temp_a0 = arg0->val44;
     arg0->vptr = &D_000430C8;
+#endif
     if (__builtin_expect(temp_a0 != 0, 0)) {
         temp_a0->DecRef();
     }

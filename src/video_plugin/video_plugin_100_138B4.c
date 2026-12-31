@@ -5,6 +5,7 @@
 /* cflags[100]: -O2 -ffunction-sections */
 /* cst[100,103,150,152]: unmerged */
 /* cst4[100,103,150,152]: first */
+/* cst-include: pool */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "video_plugin_decls.h"
@@ -70,39 +71,7 @@ s32 func_00013B44(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_00042784);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_00042788);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_0004278C);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_00042790);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_00042794);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_00042798);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_0004279C);
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427A0);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427A4);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427A8);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427AC);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427B0);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427B4);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427B8);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427BC);
-
 INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427C0);
 #endif
 
@@ -390,6 +359,10 @@ extern "C" void func_000144B8(struct Ui144B8 *obj) {
 #endif
 
 #if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_00042784);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_00042788);
+
 INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_000144B8);
 #endif
 
@@ -573,6 +546,10 @@ extern "C" void func_000144B8(struct Ui144B8 *obj) {
 #endif
 
 #if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_00042784);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_00042788);
+
 INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_000144B8);
 #endif
 
@@ -621,11 +598,71 @@ extern "C" void func_00014948(struct PageCtl94 *o) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00014A1C);
+struct W14A1C {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32();
+    virtual s32 v33(s32, s32, const vec4 &); /* +0x84 */
+};
+
+struct Obj14A1C {
+    u8 pad0[0x4C];
+    W14A1C *m4C;
+    paf::PhWidget *m50;
+    u8 pad54[0x30];
+    paf::PhWidget *m84;
+    paf::PhWidget *m88;
+    u8 m8C;
+    void Method_14A1C();
+};
+
+void Obj14A1C::Method_14A1C() {
+    this->m8C = 0;
+    float f = 1.0f;
+    vec4 v;
+    v.x = f; v.y = f; v.z = f; v.w = f;
+    func_00014684(this, &D_00045B50, (float *)&v);
+    W14A1C *w4c = this->m4C;
+    v.x = f; v.y = f; v.z = f; v.w = f;
+    if (w4c != 0) {
+        w4c->v33(10, 0x25, v);
+        w4c->v33(10, 0x26, v);
+    }
+    paf::PhWidget *w50 = this->m50;
+    if (__builtin_expect(w50 != 0, 0)) {
+        v.x = f; v.y = f; v.z = f; v.w = f;
+        w50->SetColor(v);
+    }
+    if (this->m88 != 0) {
+        *(bool *)&this->m88->unk1FE = false;
+        *(bool *)&this->m88->unk1FF = false;
+        this->m88->UpdateCameras();
+        if ((u8)this->m88->IsTimerCB(0x1000003) != 0) {
+            this->m88->KillTimerCB(0x1000003);
+        }
+    }
+    if (this->m84 != 0) {
+        *(bool *)&this->m84->unk1FE = false;
+        *(bool *)&this->m84->unk1FF = false;
+        this->m84->UpdateCameras();
+        if ((u8)this->m84->IsTimerCB(0x1000003) != 0) {
+            this->m84->KillTimerCB(0x1000003);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 201
 extern "C" const float D_0004278C;
+#endif
+
+#if FW_VERSION < 150 || FW_VERSION == 152
 struct W14A1C {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -648,9 +685,7 @@ struct Obj14A1C {
     u8 m8C;
     void Method_14A1C();
 };
-#endif
 
-#if FW_VERSION < 150
 void Obj14A1C::Method_14A1C() {
     this->m8C = 0;
     float f = 1.0f;
@@ -669,26 +704,22 @@ void Obj14A1C::Method_14A1C() {
         w50->SetColor(v);
     }
     if (this->m88 != 0) {
-        *(bool *)((u8 *)this->m88 + 0x1FE) = false;
-        *(bool *)((u8 *)this->m88 + 0x1FF) = false;
+        *(bool *)&this->m88->unk1FE = false;
+        *(bool *)&this->m88->unk1FF = false;
         this->m88->UpdateCameras();
         if ((u8)this->m88->IsTimerCB(0x1000003) != 0) {
             this->m88->KillTimerCB(0x1000003);
         }
     }
     if (this->m84 != 0) {
-        *(bool *)((u8 *)this->m84 + 0x1FE) = false;
-        *(bool *)((u8 *)this->m84 + 0x1FF) = false;
+        *(bool *)&this->m84->unk1FE = false;
+        *(bool *)&this->m84->unk1FF = false;
         this->m84->UpdateCameras();
         if ((u8)this->m84->IsTimerCB(0x1000003) != 0) {
             this->m84->KillTimerCB(0x1000003);
         }
     }
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00014A1C);
 #endif
 
 #if FW_VERSION < 201
@@ -918,9 +949,7 @@ void func_00015014(s32 arg0, s32 arg1, s32 arg2) {
         }
     }
 }
-#endif
 
-#if FW_VERSION < 150
 extern "C" void func_00015078(paf::PhWidget *w) {
     vec4 v;
     if (D_00045B60 == 0) return;
@@ -940,13 +969,7 @@ extern "C" void func_00015078(paf::PhWidget *w) {
         D_00045B60->w84->vfunc74(0x12, v);
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00015078);
-#endif
-
-#if FW_VERSION < 201
 struct Widget1518C {
     u8 pad[0x320];
     vec4 size320;
@@ -1000,7 +1023,27 @@ extern "C" void func_0001518C(struct Obj1518C *obj, s32 a1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_0001518C);
+extern "C" void func_0001518C(struct Obj1518C *obj, s32 a1) {
+    u32 cur = (u32)a1;
+    if (obj->m20 == 0) return;
+#if FW_VERSION >= 150
+    float fTotal = (float)(u32)func_00010568(obj->m20, obj->mB0);
+#else
+    float fTotal = (float)(u32)func_00010568(obj->m20);
+#endif
+    float fCur = (float)cur;
+    if (fTotal > 0.0f) {
+        float one = 1.0f;
+        float ratio = fCur / fTotal;
+        if (ratio > one) ratio = one;
+        if (obj->m7C != 0 && obj->m80 != 0) {
+            vec4 pos = obj->m80->GetPos(0, mkvec4_1518C(0.0f, 0.0f, 0.0f, one));
+            vec4 sz = obj->m7C->GetSize();
+            pos.x = sz.x * ratio;
+            obj->m80->SetPos(pos);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1133,4 +1176,58 @@ void VideoStateObj::SetTimeSpins(u32 secs, paf::PhSpin *hSpin, paf::PhSpin *mSpi
     if (mSpin != NULL) mSpin->SetSelected(m);
     if (sSpin != NULL) sSpin->SetSelected(secs);
 }
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427A0);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427A4);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427A8);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427AC);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427B0);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427B4);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427B8);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427BC);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427A0);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427A4);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427A8);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427AC);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427B0);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427B4);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427B8);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427BC);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427A0);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427A4);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427A8);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427AC);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427B0);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427B4);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427B8);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427BC);
 #endif

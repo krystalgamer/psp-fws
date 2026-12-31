@@ -2,7 +2,7 @@
 Functions that break the link are remembered in tmp/carry/apbad_MOD.txt (delete it to retry them).
 usage: tools/carry_apply.py MOD VER[,VER] [--files=a,b] [--only=f,g]
 """
-import bisect, sys, re, os, pickle, heapq, subprocess, copy
+import bisect, sys, re, os, pickle, heapq, struct, subprocess, copy
 sys.path.insert(0, 'tools')
 import carry_lab as L, fwmodel as FM
 from pathlib import Path
@@ -154,7 +154,8 @@ def apply(mod, v, items, allv):
                     ln = g['len'].get(ad, 4) or (4 if ad in g['len'] and ad not in defd else None); z = size(ad)
                     if ln and z >= ((ln + 3) & ~3) + 4:
                         r = V.mem(ad + ((ln + 3) & ~3), z - ((ln + 3) & ~3))
-                        if not any(r): post.append(FM.Entry(frozenset({v}), 'other', None, f'extern "C" const u32 D_{ad:08X}_pad[{len(r) // 4}] = {{ {", ".join(["0"] * (len(r) // 4))} }};\n'))
+                        words = struct.unpack(f'<{len(r) // 4}I', r)
+                        if not any(r) or len(words) <= 4: post.append(FM.Entry(frozenset({v}), 'other', None, f'extern "C" const u32 D_{ad:08X}_pad[{len(words)}] = {{ {", ".join(hex(w).upper().replace("0X", "0x") if w else "0" for w in words)} }};\n'))
                     break
                 for n in nm: ld.append((n, hex(ad)))
             unit = path.split('/')[-1][:-2]
@@ -171,7 +172,7 @@ def apply(mod, v, items, allv):
                 if not f.exists() or '.pushsection .rodata' not in f.read_text(): continue
                 t = f.read_text(); t = t[t.index('.pushsection .rodata'):t.index('.popsection')]
                 own = sorted(int(m[1], 16) for m in re.finditer(r'^[dj]label \w+\n(?:.*\n)*?    /\* [0-9A-F]+ ([0-9A-F]{8})', t, re.M))
-                if not own or 'jlabel' in t: continue
+                if not own or 'jlabel' in t and not any((g['len'].get(a) or 0) > 8 for a in emitted if own[0] <= a <= own[-1]): continue
                 last = own[-1]; q_ = [(int(m[1], 16), m[2]) for m in re.finditer(r'    /\* [0-9A-F]+ ([0-9A-F]{8})[^*]*\*/ (\.\w+)', t)]; end = q_[-1][0]
                 if q_[-1][1] == '.asciz': end += (V.mem(end, 0x200).index(b'\0') + 4) & ~3
                 else: end += 4
@@ -189,7 +190,11 @@ def apply(mod, v, items, allv):
                         st_ = r[o:q].decode().replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n').replace('\t', '\\t')
                         tx += f'extern const char D_{cov + o:08X}_unused[{n_ - o}] = "{st_}";\n'; o = n_
                     post.append(FM.Entry(frozenset({v}), 'other', None, '/* strings of code which was compiled out */\n' + tx))
+            if g['dsyms'][0] in PADFIX:
+                ad, ws = PADFIX[g['dsyms'][0]]; post.append(FM.Entry(frozenset({v}), 'other', None, f'extern "C" const u32 D_{ad:08X}_pad[{len(ws)}] = {{ {", ".join(f"0x{w:X}" if w else "0" for w in ws)} }};\n'))
             k = E.index(C); E[k:k + 1] = pre + [C] + post
+            own = {a for a in emitted if a not in g['pool']}
+            if own: later_rodata(E, V, v, C, post, max(own))
             E = [e for e in E if e.vers]
             defs |= set(g['csyms']); 
             for d, c in zip(g['dsyms'], g['csyms']):
@@ -198,6 +203,34 @@ def apply(mod, v, items, allv):
         Path(path).write_text(L.emit(E, allv))
     ld_edit(mod, v, defs, ld, H)
     return dict(st)
+
+def later_rodata(E, V, v, C, post, top):
+    """INCLUDE_RODATA lines of v in front of C which are addressed behind C's own rodata go behind it"""
+    mv = []
+    for e in E[:E.index(C)]:
+        if v not in e.vers or e.kind not in ('rodata', 'other') or 'INCLUDE_RODATA' not in e.text: continue
+        ls = e.text.splitlines(True); hit = [l for l in ls if (m := re.search(r'INCLUDE_RODATA.*?\b(\w+)\);', l)) and V.sym.get(m[1], 0) > top]
+        if not hit: continue
+        mv += [(V.sym[re.search(r'\b(\w+)\);', l)[1]], l) for l in hit]
+        rest = ''.join(l for l in ls if l not in hit); k = E.index(e)
+        if rest.strip(): E.insert(k + 1, FM.Entry(frozenset({v}), e.kind, e.name, rest))
+        e.vers = e.vers - {v}
+    k = E.index(C) + 1 + len(post)
+    E[k:k] = [FM.Entry(frozenset({v}), 'rodata', re.search(r'\b(\w+)\);', l)[1], l) for _, l in sorted(mv)]
+
+PADFIX = {}
+def lost_words(mod, v):
+    """(address, words) of up to 8 data words the build lost: where the first symbol behind the text moved down"""
+    from elftools.elf.elffile import ELFFile
+    V = L.ver(mod, v); p = Path(f'tmp/build/{v}/{mod}.elf')
+    if not p.exists(): return None
+    new = {y.name: y['st_value'] for y in ELFFile(open(p, 'rb')).get_section_by_name('.symtab').iter_symbols() if isinstance(y['st_shndx'], int)}
+    end = max(a + f[1] for a, f in V.func.items())
+    for n, a in sorted(V.sym.items(), key=lambda q: q[1]):
+        if a < end or n not in new or n.endswith('NON_MATCHING') or new[n] == a: continue
+        z = a - new[n]
+        if not 0 < z <= 32 or z & 3: return None
+        return new[n], struct.unpack(f'<{z // 4}I', V.mem(new[n], z))
 
 def PARSE(path, mod):
     L.ents.cache_clear(); return L.ents(path, mod, os.path.getmtime(path))
@@ -208,7 +241,7 @@ def groups(mod, v, only=None, files=None, maxd=0):
         _, _, path, name, addr, sz, d, u, n, sp, si, iss = x[:12]
         if d != 0 or (only and name not in only) or (files and not any(f in path for f in files)): continue
         if any(i[0] == 'LIT' or i[0] == 'BAD' and (not i[3] or not re.match(r'(func|D)_', i[1]) or i[3].startswith('_Z')) for i in iss): continue
-        SE = L.E_(sp, mod); g = G.setdefault((path, sp, si), dict(path=path, sp=sp, si=si, u=u, text=SE[si].text, name=SE[si].name, oth=list(x[12]), sub={}, names=set(), dsyms=[], csyms=[], lits=[], new=[], len={}))
+        SE = L.E_(sp, mod); g = G.setdefault((path, sp, si), dict(path=path, sp=sp, si=si, u=u, text=SE[si].text, name=SE[si].name, oth=list(x[12]), sub={}, names=set(), dsyms=[], csyms=[], lits=[], pool=set(), new=[], len={}))
         cs = x[13]
         if V.sym.get(cs) not in (None, addr) and re.match(r'(func|D)_[0-9A-F]{8}(_v\d+)?$', cs) and (cs in V.cn or cs in V.asm) and V.func.get(V.sym[cs], (0,))[0] == cs: g['sub'][cs] = name; x = list(x); x[13] = name
         for i in iss:
@@ -216,6 +249,7 @@ def groups(mod, v, only=None, files=None, maxd=0):
         if len(x) > 15: g['sub0'] = x[15]; g['hdr'] = x[16]
         g['names'].add(name); g['dsyms'].append(name); g['csyms'].append(x[13])
         for i in iss:
+            if i[0] == 'lit' and 'cst' in i[1]: g['pool'].add(i[3])
             if i[0] == 'lit': g['lits'].append(i[3]); g['len'][i[3]] = i[4]
             if i[0] == 'NEW': g['new'].append(i[1:4])
     # all clones the entry emits must be placed
@@ -264,6 +298,10 @@ def main():
             try: st = apply(mod, v, b, allv); ok, o = make(mod, v)
             except Exception as ex:
                 import traceback; st = {}; ok = False; o = traceback.format_exc()
+            if not ok and len(b) == 1 and 'MISMATCH' in o and (z := lost_words(mod, v)):
+                for p, t in s.items():
+                    if p.read_bytes() != t: p.write_bytes(t)
+                PADFIX[b[0]['dsyms'][0]] = z; apply(mod, v, b, allv); ok, o = make(mod, v)
             if ok: SPLITDONE.pop(v, 0); kept += len(b); return
             for p, t in s.items():
                 if p.read_bytes() != t: p.write_bytes(t)
