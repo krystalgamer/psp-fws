@@ -143,11 +143,19 @@ void func_0000CB64(SuStateObj *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 void func_0000CC04(SuStateObj *arg0) {
     s32 var_v0;
 
+#if FW_VERSION >= 103
+    var_v0 = ((SuUtilDlg103 *)arg0)->unk0C;
+    if (var_v0 != 0) {
+        ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete();
+        ((SuUtilDlg103 *)arg0)->unk0C = 0;
+    }
+#else
     var_v0 = arg0->unk0C;
     if (var_v0 != 0) {
         ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete();
         arg0->unk0C = 0;
     }
+#endif
 }
 
 void func_0000CC40(SuStateObj *arg0) {
@@ -293,7 +301,11 @@ extern "C" void func_0000CFE4(paf::PhWidget *, struct SdCFE4Obj *);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000CB64);
+extern "C" void func_0000CB64(SuStateObj *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    func_0000CC04((s32)obj);
+    obj->unk0C = arg3;
+    obj->unk10 = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000CC04);
 
@@ -672,7 +684,11 @@ void func_0000D718(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_D718 *ctx) 
     {
         s32 cur2 = ctx->f20->f50->f10;
         if (cur2 == ctx->f38->getIdx() && w != 0) {
+#if FW_VERSION == 102
+            func_0000DF40((s32)w, (Ctx_D86C *)ctx, ctx->f20->f50->f18);
+#else
             func_0000D86C((s32)w, (Ctx_D86C *)ctx, ctx->f20->f50->f18);
+#endif
         }
     }
 kill:

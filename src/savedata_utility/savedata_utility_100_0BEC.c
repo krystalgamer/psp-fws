@@ -278,6 +278,10 @@ extern "C" void sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, co
 
 
 
+
+
+
+
 /* info bar: title text for the dialog mode and the info bar icon */
 extern "C" void func_00001040(SuPageCtx *o, u32 mode) {
     paf::View *v = o->host->GetView24();
@@ -748,14 +752,153 @@ void func_00001438(SuPageCtx *arg0, u32 err) {
 INCLUDE_ASM("nonmatchings/savedata_utility_100_0BEC", func_00001438);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_100_0BEC", func_00001C0C);
+#endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility_100_0BEC", func_00001CC4);
+#if FW_VERSION == 103
+extern "C" s32 func_00001CC4(s32 err) {
+    if ((err & 0x80100000) == 0x80100000) {
+        return err;
+    }
+    switch (err) {
+        case (s32)0x80000202:
+        case (s32)0x80010002:
+        case (s32)0x80082009:
+        case (s32)0x8008400B:
+            return 0x80102005;
+        case (s32)0x8000021C:
+#if FW_VERSION >= 103
+        case (s32)0x8001001C:
+#endif
+            return 0x80101002;
+        case (s32)0x80020321:
+        case (s32)0x80020328:
+            return 0x80101001;
+        case 0:
+        case (s32)0x80081001:
+            return err;
+        case (s32)0x80081002:
+            return 0x80101002;
+        case (s32)0x80081003:
+            return 0x80101003;
+        case (s32)0x80081005:
+            return 0x80101005;
+        case (s32)0x80082001:
+        case (s32)0x80082002:
+        case (s32)0x8008200B:
+        case (s32)0x80082101:
+#if FW_VERSION >= 103
+        case (s32)0x80010005:
+        case (s32)0x8001000D:
+        case (s32)0x8008200D:
+        case (s32)0x8008200E:
+#endif
+            return 0x80102000;
+        case (s32)0x80083001:
+        case (s32)0x80083002:
+        case (s32)0x80083003:
+        case (s32)0x80083004:
+        case (s32)0x8008300B:
+#if FW_VERSION >= 103
+        case (s32)0x80083006:
+        case (s32)0x80083007:
+        case (s32)0x80083009:
+#endif
+            return 0x80102006;
+        case (s32)0x80083014:
+        case (s32)0x80083015:
+        case (s32)0x8008400D:
+            return 0x80103008;
+        case (s32)0x800002FF:
+            return 0x8010300A;
+        case (s32)0x80000209:
+        case (s32)0x8000020D:
+        case (s32)0x80000211:
+        case (s32)0x80000216:
+        case (s32)0x80000218:
+        default:
+            return 0x8010300A;
+    }
+}
+#endif
 
+#if FW_VERSION == 102
+extern "C" s32 func_00001CC4(s32 err) {
+    if ((err & 0x80100000) == 0x80100000) {
+        return err;
+    }
+    switch (err) {
+        case (s32)0x80000202:
+        case (s32)0x80010002:
+        case (s32)0x80082009:
+        case (s32)0x8008400B:
+            return 0x80102005;
+        case (s32)0x8000021C:
+#if FW_VERSION >= 102
+        case (s32)0x8001001C:
+#endif
+            return 0x80101002;
+        case (s32)0x80020321:
+        case (s32)0x80020328:
+            return 0x80101001;
+        case 0:
+        case (s32)0x80081001:
+            return err;
+        case (s32)0x80081002:
+            return 0x80101002;
+        case (s32)0x80081003:
+            return 0x80101003;
+        case (s32)0x80081005:
+            return 0x80101005;
+        case (s32)0x80082001:
+        case (s32)0x80082002:
+        case (s32)0x8008200B:
+        case (s32)0x80082101:
+#if FW_VERSION >= 102
+        case (s32)0x80010005:
+        case (s32)0x8001000D:
+        case (s32)0x8008200D:
+        case (s32)0x8008200E:
+#endif
+            return 0x80102000;
+        case (s32)0x80083001:
+        case (s32)0x80083002:
+        case (s32)0x80083003:
+        case (s32)0x80083004:
+        case (s32)0x8008300B:
+#if FW_VERSION >= 102
+        case (s32)0x80083006:
+        case (s32)0x80083007:
+        case (s32)0x80083009:
+#endif
+            return 0x80102006;
+        case (s32)0x80083014:
+        case (s32)0x80083015:
+        case (s32)0x8008400D:
+            return 0x80103008;
+        case (s32)0x800002FF:
+            return 0x8010300A;
+        case (s32)0x80000209:
+        case (s32)0x8000020D:
+        case (s32)0x80000211:
+        case (s32)0x80000216:
+        case (s32)0x80000218:
+        default:
+            return 0x8010300A;
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility_100_0BEC", func_00001FB0);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_100_0BEC", func_0000233C);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_100_0BEC", func_000023B8);
+extern "C" s32 func_000023B8(s32 job) {
+    if (__builtin_expect(job == 0, 0)) {
+        return 1;
+    }
+    return Job_isCanceled(job) != 0;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_100_0BEC", func_000023E4_v102);
 
@@ -1035,6 +1178,10 @@ extern const float D_00024524;
 
 
 
+
+
+
+
 /* load mode: fill the list, focus the stored item and ask before loading */
 s32 func_00002248(struct Sd2248 *o, s32 a, s32 b) {
     o->unk38->SetItemType(7, 0xFFFF);
@@ -1126,6 +1273,10 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_100_0BEC", D_000244F0);
 extern "C" u16 D_000244F0[];
 extern const float D_00024548;
 extern const float D_0002456C;
+
+
+
+
 
 
 

@@ -37,7 +37,11 @@ SfFile *func_000192AC(s32 a, s32 size) {
         nameSize = size << 5;
         total = total + (entSize + idxSize + nameSize);
     }
+#if FW_VERSION >= 150
+    f = (SfFile *) D_00022580(total);
+#else
     f = (SfFile *) func_0001FB3C(total);
+#endif
     if (f != 0) {
         func_0001FD20(f, 0, total);
         if (a != 0) {
@@ -417,7 +421,11 @@ s32 func_0001C2A0(SfFile *f) {
                 func_0001EB3C(g, g->entries + i);
             }
         }
+#if FW_VERSION >= 150
+        D_00022584(h);
+#else
         func_0001FBF8(h);
+#endif
         ret = 0;
     }
     return ret;

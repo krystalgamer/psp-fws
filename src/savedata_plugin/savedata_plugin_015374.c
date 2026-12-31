@@ -32,7 +32,11 @@ extern "C" s32 func_00015374(SfoCtx15374 *sfo) {
 
     r = func_00013118(sfo->sf, D_00021C24[7], &ptr, &sz);
     if (r < 0) {
+#if FW_VERSION >= 102
+        ret = r == (s32)0x80083006 ? 0x80083004 : 0x80083007;
+#else
         ret = 0x80083007;
+#endif
         goto out;
     }
     if (__builtin_expect(sz != 0x80, 0)) {
@@ -653,14 +657,18 @@ s32 func_00017FD4(s32 dir, SuStateObj *obj, s32 idx) {
     s32 ret;
 
     if (dir == 0) {
-#if FW_VERSION >= 102
+#if FW_VERSION >= 150
+        sce_paf_private___assert("libsavedata_rw.c", 0x31C, D_000229F0, D_00022A18);
+#elif FW_VERSION >= 102
         sce_paf_private___assert("libsavedata_rw.c", 0x314, D_000229F0, D_00022A18);
 #else
         sce_paf_private___assert("libsavedata_rw.c", 0x313, D_000229F0, D_00022A18);
 #endif
     }
     if (obj == 0) {
-#if FW_VERSION >= 102
+#if FW_VERSION >= 150
+        sce_paf_private___assert("libsavedata_rw.c", 0x31D, D_000229F0, D_00022A08);
+#elif FW_VERSION >= 102
         sce_paf_private___assert("libsavedata_rw.c", 0x315, D_000229F0, D_00022A08);
 #else
         sce_paf_private___assert("libsavedata_rw.c", 0x314, D_000229F0, D_00022A08);

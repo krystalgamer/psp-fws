@@ -41,6 +41,7 @@ struct SdPoolBuf {
 
 
 
+
 /* allocate the buffer pool: count buffers of size bytes (rounded up to 16) */
 extern "C" s32 func_00011AD4(u8 count, u16 reqSize) {
     D_00021CB8 = 0;
@@ -353,8 +354,24 @@ s32 func_00014358(const char *name, void *out) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00014358);
+#endif
+
+#if FW_VERSION == 103
+extern "C" s32 func_00014358(const char *name, void *out) {
+    u8 st[0x60];
+    char path[0x100];
+    s32 r;
+
+    sce_paf_private_sprintf(path, D_00022800, D_000227EC, name);
+    r = sceIoGetstat(path, st);
+    if (r != 0) {
+        return r;
+    }
+    sce_paf_private_memcpy(out, st + 0x30, 0x10);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 103

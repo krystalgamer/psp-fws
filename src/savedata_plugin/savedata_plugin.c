@@ -1080,7 +1080,12 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000EC0);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000F3C);
+extern "C" s32 func_00000F3C(s32 job) {
+    if (__builtin_expect(job == 0, 0)) {
+        return 1;
+    }
+    return Job_isCanceled(job) != 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
