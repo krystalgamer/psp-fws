@@ -9844,8 +9844,13 @@ void func_000B2F24(s32 arg0, s16 arg1, s32 arg2);
 s32 func_000B2F40(s32 arg0, s16 arg1, s32 arg2);
 void func_000B2FAC(s32 arg0, s16 arg1, s32 arg2);
 s32 func_000B3048(s32, s32, s32, s32);
+#if FW_VERSION == 100 || FW_VERSION == 282
 void func_000B3690(void);
 void func_000B36AC(void);
+#else
+void func_000B3690(s32 arg0, s16 arg1, s32 arg2);
+void func_000B36AC(s32 arg0, s16 arg1, s32 arg2);
+#endif
 void func_000B36C8(void);
 s32 func_000B3804(s32, s32, s32, s32);
 s16 func_000B3C58(u8 *arg0);
