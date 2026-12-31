@@ -148,7 +148,8 @@ struct ImeResultPart {
 
 /* search result handed back to the engine */
 struct ImeResult {
-    u8 unk000[0x88];
+    u8 entry[2][0x42]; /* length byte + reading + text */
+    u8 unk084[4];
     u8 partCount;
     u8 unk089[3];
     struct ImeResultPart part[2]; /* 0x8C */
@@ -169,6 +170,25 @@ struct ImeSearch {
     struct ImeRing *ring;
     u32 resultSize;
     struct ImeResult *result;
+};
+
+/* one segment (bunsetsu) of the converted text */
+struct ImeSegment {
+    u8 len;
+    u8 rest;
+    u16 flags;
+    u16 attr;
+    u8 form[4];
+    s16 textPos; /* into segText */
+};
+
+/* one entry of the candidate list given to the caller */
+struct ImeCandText {
+    u8 reading[0x1F];
+    u8 word[0x3D];
+    u8 attr;
+    u8 no[2]; /* big endian */
+    u8 unk5F[5];
 };
 
 #endif

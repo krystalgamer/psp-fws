@@ -3539,7 +3539,8 @@ struct PafImeEngine {
     s16 unk18F0;
     s16 unk18F2;
     s16 unk18F4;
-    u8 pad18F6[0x04];
+    u8 pad18F6[0x02];
+    u16 unk18F8;
     s16 unk18FA;
     u8 unk18FC;
     u8 pad18FD;
@@ -3576,7 +3577,7 @@ struct PafImeEngine {
         };
     };
     s16 unk1A8A;
-    u8 pad1A8C[0x02];
+    s16 unk1A8C;
     s16 unk1A8E;
     s16 unk1A90;
     s16 unk1A92;
@@ -3595,7 +3596,10 @@ struct PafImeEngine {
     u8 *unk1AB4;
     u8 *unk1AB8;
     struct PafImeSub *unk1ABC;
-    u8 pad1AC0[0x1D4];
+    u8 pad1AC0[0x68];
+    u8 unk1B28[0x3D];
+    u8 unk1B65[0x65];
+    u8 unk1BCA[0xCA];
     u8 unk1C94[0x68];
     union {
         struct {
@@ -3634,19 +3638,9 @@ struct PafImeEngine {
     union {
         u8 pad24E0[0x1862];
         struct {
-            s16 unk24E0;
-            u8 _pad24E2[0xA4E];
-            struct {
-                u8 unk0[3];
-                u8 b3;
-                u16 flags;
-                u8 pad6[0x6];
-            } unk2F30[0x120];
-        };
-        struct {
-            s16 _unk24E0;
-            u8 __pad24E2[0xA52];
-            u16 unk2F34;
+            s16 unk24E0; /* number of segments */
+            u8 segText[0xA50];
+            struct ImeSegment segs[300]; /* 0x2F32 */
         };
     };
     s16 unk3D42;
@@ -3667,7 +3661,11 @@ struct PafImeEngine {
     u16 unk3E84;
     union { volatile s16 unk3E86; s16 unk3E86_nv; };
     union { volatile s16 unk3E88; s16 unk3E88_nv; };
-    u8 pad3E8A[0x88];
+    u8 pad3E8A[0x08];
+    u8 unk3E92;
+    u8 unk3E93[0x15];
+    u8 unk3EA8[0x28];
+    u8 unk3ED0[0x42];
     u8 unk3F12[0x20];
     u16 unk3F32[0x1F];
     u16 unk3F70;
@@ -10021,6 +10019,30 @@ s16 func_000B42AC(s16 mode, u8 *src, s16 len, s32 unused, u8 *dst);
 s16 func_000B43FC(s16 arg0, s32 arg1, s16 arg2, s32 arg3);
 #if FW_VERSION >= 150 && FW_VERSION < 200
 /* ATOK/IME prototypes (1.50-1.52) */
+void func_000CF3B4(void *a0, s16 a1, s16 a2, void *a3, s16 a4, s16 a5, s16 a6);
+void func_000CE790(void);
+void func_000CE58C(s16 a0);
+void func_000CC5D4(s16 len);
+void func_000C4494(void);
+s16 func_000C2B74(void);
+void func_000C1380(void);
+void func_000C1268(s16 a0);
+s16 func_000BF0CC(void);
+void func_000C318C(void);
+s32 func_000C13E4(void);
+s16 func_000C2D50(s16 flags);
+s32 func_000BE48C(s16 no);
+s32 func_000C1098(s16 rest);
+u8 *func_000D848C(u8 *dst, s32 val, u32 n);
+s32 func_000D37C4(struct ImeResult *src, struct ImeWord *word);
+void func_000C96F8(s16 back);
+void func_000CD318(void);
+s32 func_000CC290(void);
+void func_000CB038(void);
+void func_000C264C(s32 a0_i);
+void func_000C8744(s16 arg0);
+s32 func_000C0A84(s16 mode, s16 len, u8 *str);
+void func_000D122C(void);
 u32 *func_000D7C1C(struct ImeDictFile *a0, u32 a1, u32 a2);
 u16 func_000D7648(u8 **a0, u16 a1, u8 **a2);
 s32 func_000CF538(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -10056,7 +10078,7 @@ extern u8 D_000DF104[];
 s32 func_000D8054(u8 *s1, u8 *s2, s32 prefixMode, s32 *outScore);
 s32 func_000D871C(struct ImeWord *word, u8 *str, u32 len);
 s32 func_000D02BC(s32, s32, s32, s32, s32);
-s32 func_000D0124(s32);
+s32 func_000D0124(s32 no);
 s32 func_000B77A4(void);
 s32 func_000B7724(void);
 void func_000C4CF0(s16 len, s16 flag);
@@ -10242,7 +10264,11 @@ s32 func_000BB2DC(s32, s32, s32, s32);
 void func_000BB318(s32 arg0, s32 arg1);
 void func_000BB33C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000BB3C0(s32 arg0, s32 arg1, s32 arg2);
+#if FW_VERSION < 150
 s32 func_000BB3D4(s16 arg0);
+#else
+s32 func_000BB3D4(s16 no);
+#endif
 void func_000BB434(s32 arg0);
 s16 func_000BB5D0(void);
 #if FW_VERSION != 100
@@ -10343,7 +10369,7 @@ void func_000C20A4(s32 arg0);
 s16 func_000C20D8(s32 arg0, s16 arg1);
 void func_000C2764(void);
 s32 func_000C27F0(void);
-s32 func_000C2828(void);
+s16 func_000C2828(void);
 s32 func_000C29D8(s32 *arg0);
 void func_000C2A0C(s32 arg0);
 s32 func_000C2A1C(void);
@@ -10409,7 +10435,7 @@ void func_000C7448(void);
 s32 func_000C7448(void);
 #endif
 void func_000C745C(void);
-s32 func_000C7544(s32);
+void func_000C7544(s16 a0);
 void func_000C75EC(void);
 void func_000C76FC(void);
 void func_000C7718(void);

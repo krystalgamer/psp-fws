@@ -145,7 +145,6 @@ void func_000CF244(void) {
 }
 
 extern void func_000D3188(void *, u16);
-extern void func_000CF3B4(void *, s16, s16, void *, s16, s16, s16);
 void func_000CF24C(u8 *a0) {
     if (a0 == NULL) {
         return;
@@ -573,7 +572,6 @@ void func_000CFD5C(u8 *a0, u8 *a1) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern s32 func_000CFF68(s32, s32);
-extern s32 func_000D0124(s32);
 s32 func_000CFD78(s32 a0, u8 *a1, u8 *a2) {
     u8 buf0[0x20];
     u8 buf20[0x20];
@@ -707,7 +705,58 @@ s32 func_000CFF94(u8 *reading, u8 *word) {
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000CFF94);
 #endif
 
+#if FW_VERSION < 200
+s32 func_000D0124(s32 no) {
+    u16 off = 0;
+    s32 idx = 0;
+    s16 recLen;
+    s16 keyLen;
+    s16 valLen;
+    u16 flag;
+    u8 *base;
+    u8 hdr;
+
+    if (no == -1) {
+        D_00122258.unk6D2C = 0;
+        D_00122258.unk6D28 = 0;
+        func_000D1278();
+        func_000D122C();
+        func_000B85F8();
+        return 1;
+    }
+    base = (u8 *)D_00122258.unk6D20;
+    while (off < D_00122258.unk6D2C) {
+        recLen = base[off++];
+        flag = (((u16)recLen >> 7) ^ 1) & 1;
+        recLen &= ~0x80;
+        if (base[off] == 0) {
+            off += recLen;
+            continue;
+        }
+        if (idx++ == no) {
+            hdr = base[off];
+            keyLen = hdr & 0x1F;
+            func_000B3D88(keyLen, base + off + 1, D_00122258.unk417E_buf);
+            D_00122258.unk417E_buf[keyLen] = 0;
+            valLen = recLen - keyLen - flag - 1;
+            valLen = func_000D1150(base + off + 1, keyLen, hdr, base + (off + keyLen) + 1, valLen, D_00122258.unk418F_buf);
+            D_00122258.unk418F_buf[valLen] = 0;
+            func_000B9D88();
+            base[off] = 0;
+            func_000D1278();
+            func_000D04D4();
+            func_000D1278();
+            func_000D122C();
+            func_000B85F8();
+            return 1;
+        }
+        off += recLen;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D0124);
+#endif
 
 #if FW_VERSION < 200
 u32 func_000D02A4(void) {
@@ -1004,7 +1053,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D14A0);
 #if FW_VERSION < 200
 extern u8 *func_000D0F80(u8 *, s16, s16 *);
 extern void func_000D1278(void);
-extern void func_000D122C(void);
 extern void func_000D1380(void);
 extern void func_000B7A34(const u8 *, u8 *);
 extern void func_000B763C(void);
@@ -1331,7 +1379,6 @@ struct PafImeCtxD5820 {
 };
 extern void func_000D5820(struct PafImeCtxD5820 *);
 extern s32 func_000D7360(s32, void *);
-extern u8 *func_000D848C(u8 *, s32, u32);
 struct PafImeInitD2874 {
     u32 unk0;
     struct PafImeDictObj *unk4;
@@ -1759,7 +1806,6 @@ struct ObjD34FC {
     struct SubD34FC *unk14;
 };
 struct RingHdr_D58E0;
-extern s32 func_000D37C4(struct SubD34FC *, u8 *);
 extern u8 *func_000D5A78(struct RingHdr_D58E0 *);
 extern s32 func_000D5660(struct PafImeDictObj *);
 u16 *func_000D34FC(struct ObjD34FC *a0) {
@@ -1773,7 +1819,7 @@ u16 *func_000D34FC(struct ObjD34FC *a0) {
         return NULL;
     }
     sub->unk12C = sub->unk130;
-    func_000D37C4(sub, p + 0x3A78);
+    func_000D37C4((struct ImeResult *)sub, (struct ImeWord *)(p + 0x3A78));
     for (i = 0; i < sub->unk126; i++) {
         if (func_000D5A78((struct RingHdr_D58E0 *)a0) == NULL) {
             break;
@@ -1861,7 +1907,41 @@ s32 func_000D3678(struct ImeWord *word, struct ImeResult *dst) {
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D3678);
 #endif
 
+#if FW_VERSION < 200
+s32 func_000D37C4(struct ImeResult *src, struct ImeWord *word) {
+    struct ImeWordPart *d;
+    struct ImeResultPart *s;
+    u8 *entry;
+    s32 n;
+    u32 i;
+    word->partCount = src->partCount;
+    for (i = 0; i < word->partCount; i++) {
+        s = &src->part[i];
+        d = &word->part[i];
+        func_000D848C((u8 *)&word->part[i], 0, 0x40);
+        d->score = s->score;
+        d->len = func_000D839C((s8 *)s->text);
+        d->unk02 = 0xFF;
+        d->unk04[0] = s->reading[0];
+        d->unk04[1] = s->reading[1];
+        d->unk04[2] = s->reading[2];
+        entry = src->entry[i];
+        d->entry = entry;
+        n = func_000D839C((s8 *)s->reading) - 3;
+        if (n < 0) {
+            n = 0;
+        }
+        *entry = n;
+        if (n > 0) {
+            func_000D83C4(entry + 1, &s->reading[3], n);
+        }
+        func_000D846C(entry + n + 1, s->text);
+    }
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D37C4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D38E4);
 
@@ -2870,7 +2950,6 @@ s32 func_000D662C(struct PafImeDictEntry *arg0) {
 }
 
 #if FW_VERSION < 200
-extern u8 *func_000D848C(u8 *, s32, u32);
 s32 func_000D6644(void *arg0, u32 arg1) {
     if (arg0 == NULL) {
         return 0;

@@ -67,14 +67,12 @@ void func_0013B574(void) {
 #if FW_VERSION < 200
 s16 func_000E2428(s32, s16);
 void func_00141D4C(void);
-void func_000DD30C(s32);
 void func_000E6BCC(s16, s16, s16);
 void func_000E7A74(void);
 void func_00139328(void);
 s32 func_000ECDFC(s32, s16, u16);
 s32 func_000E6C4C(void);
 void func_000E61C4(s16);
-void func_000E43B8(s16);
 void func_000E71A4(void);
 void func_000E5C80(void);
 s32 func_000DD4B0(void);
@@ -496,7 +494,51 @@ void func_000E32FC(void) {
 INCLUDE_ASM("nonmatchings/paf_13A4D4", func_000E32FC);
 #endif
 
+#if FW_VERSION < 200
+void func_000E3404(s16 arg0) {
+    if (D_00162460.unk18D6 == 8) {
+        func_000E7294(D_00162460.unk18BE);
+        D_00162460.unk18C2 = 0;
+        D_00162460.unk18C0 = 0;
+        D_00162460.unk18CC = 0;
+        D_00162460.unk18CA = 0;
+        D_00162460.unk18C8 = 0;
+        func_000E6F50();
+        func_000E5CF8();
+        D_00162460.unk18E0 = D_00162460.unk23C4[1];
+        D_00162460.unk18E2 = (D_00162460.unk23C4[0xA3] & 0xF) + 1;
+        D_00162460.unk18E6 = ((D_00162460.unk23C4[0xA3] >> 4) & 0xF) + 1;
+        func_000E7FD8();
+    } else if (D_00162460.unk18D6 >= 2) {
+        func_000E7414(arg0, 0);
+        if (func_000E6F50()) {
+            func_000DD30C(0);
+            func_000CEAC4(&D_00162460.unk162E[4], D_00162460.unk3D4E);
+            func_000DD30C(1);
+            func_000E5CF8();
+        }
+        if (D_00162460.unk3F86 == 0 && D_00162460.unk18BA == 0) goto end;
+        D_00162460.unk18D6 = D_00162460.unk18C0 != 0 ? 2 : 1;
+        if (D_00162460.unk18D8 != 0) {
+            func_000E43B8(0);
+            if (D_00162460.unk190C != 0) {
+                D_00162460.unk1ABC->unk36 = D_00162460.unk190A = 0;
+                D_00162460.unk18D6 = 7;
+                func_000E3100(1);
+                if (D_00162460.unk190C == 1) {
+                    D_00162460.unk18D6 = 2;
+                }
+            }
+        }
+    } else {
+        func_000E7A74();
+    }
+end:
+    func_000ECB64();
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13A4D4", func_000E3404);
+#endif
 
 #if FW_VERSION < 200
 void func_000E7A74(void);
