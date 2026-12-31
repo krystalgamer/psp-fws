@@ -727,7 +727,12 @@ s32 func_0000E7B0(void);
 s32 func_0000F3D8(LFlashDev *dev);
 s64 func_0000FAE0(void *iob, SceOff off, s32 whence);
 #if FW_VERSION < 151
+#if FW_VERSION == 100
 M2C_UNK func_0000FC60();
+#endif
+#if FW_VERSION == 150
+s32 func_0000FC60(void);
+#endif
 #endif
 #if FW_VERSION == 151
 s32 func_0000FC60(void);
