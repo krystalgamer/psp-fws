@@ -42,7 +42,48 @@ end:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_exec", sceUmdExecSetStreamingCmd);
+static inline s32 umdSetCmdState(SceAtaDrive *ata, volatile SceAtaCmdState *state, void *buf, s32 st) {
+    if (__builtin_expect(ata == NULL, 1))
+        return 0x80010016;
+    ata->cmdState = (SceAtaCmdState *)state;
+    state->unkC = (u32)buf;
+    ata->cmdState->driveStat = st;
+    return 0;
+}
+
+s32 sceUmdExecSetStreamingCmd(SceUmdDrive *drive, u16 *param, void *buf) {
+    volatile SceAtaCmdState state;
+    s32 stat;
+    s32 ret;
+    SceAtaDrive *ata;
+
+    if (drive == NULL || drive->ataDrive == NULL || param == NULL || buf == NULL)
+        return 0x80010016;
+    ret = func_0000530C(drive);
+    if (ret != 0)
+        return ret;
+    func_00004EC8(drive->ataDrive->driveId, &stat);
+    ret = func_00004EFC(drive->ataDrive->driveId, stat);
+    if (ret != 0)
+        goto end;
+    ata = drive->ataDrive;
+    if (ata->unk8 == 0xB0)
+        goto end;
+    ata->protocol = 4;
+    ret = umdSetCmdState(ata, &state, buf, stat);
+    if (ret != 0)
+        goto end;
+    ret = sceAtaExecPacketCmd(ata, 1, 0x8000, 0, 0, 0xB6, param);
+    if (ret != 0)
+        goto end;
+    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param[3]);
+    if (ret != 0)
+        goto end;
+    ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param[3]);
+end:
+    func_00005338(drive, ret);
+    return ret;
+}
 
 s32 sceUmdExecAdjustDataCmd(s32 cmd, SceUmdDrive *drive, u16 *param, void *buf) {
     volatile SceAtaCmdState state;
@@ -114,11 +155,70 @@ done:
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_000053F4);
+s32 func_000053F4(SceUmdDrive *drive, void *buf, u32 size) {
+    volatile SceAtaCmdState state;
+    s32 ret;
+
+    if (drive == NULL || drive->ataDrive == NULL || buf == NULL)
+        return 0x80010016;
+    ret = func_0000530C(drive);
+    if (ret != 0)
+        return ret;
+    ret = func_00004EFC(drive->ataDrive->driveId, 1);
+    if (ret != 0)
+        goto end;
+    ret = func_00005358(3, drive);
+    if (ret != 0)
+        goto end;
+    ret = 0x80010016;
+    if (drive->ataDrive != NULL) {
+        drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
+        state.unkC = (u32)buf;
+        drive->ataDrive->cmdState->driveStat = 1;
+        ret = sceAtaExecPacketCmdIE(drive->ataDrive, 1, 0x2000, 0, 0, 3, &size);
+        if (ret == 0) {
+            ret = sceAtaAccessDataPortIE(drive->ataDrive, drive->ataDrive->protocol, 2, size);
+            if (ret == 0)
+                ret = sceAtaCheckPacketCmdCompleteIE(drive->ataDrive, size);
+        }
+    }
+end:
+    func_00005338(drive, ret);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/umdman_exec", func_0000551C);
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_00005358);
+s32 func_00005358(s32 cmd, SceUmdDrive *drive) {
+    const SceUmdCmdInfo *p;
+    const SceUmdCmdInfo *e;
+
+    if (drive == NULL) {
+        return 0x80010016;
+found: /* shared exit inside the first if: reproduces the original source */
+        drive->ataDrive->protocol = e->protocol;
+        return 0;
+    }
+    if (cmd >= 0xF0) {
+        u32 i;
+
+        p = D_00010D68;
+        for (i = 0, e = p; i < UMD_VCMD_TABLE_NUM; i++, p++, e++) {
+            if (p->cmd == cmd)
+                goto found;
+        }
+    } else {
+        u32 i;
+
+        /* indexed here, stepped above: reproduces the original source */
+        p = D_00010C90;
+        for (i = 0, e = p; i < UMD_CMD_TABLE_NUM; e++, i++) {
+            if (p[i].cmd == cmd)
+                goto found;
+        }
+    }
+    return 0x8021101D;
+}
 
 INCLUDE_ASM("nonmatchings/umdman_exec", func_000053F0);
 
@@ -200,7 +300,36 @@ ok:
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_00005CE4);
+#define UMDMAN_LPN_BADCMD 0x80211006
+#define UMDMAN_LPN_TIMEOUT 0x80211007
+
+s32 func_00005CE4(s32 cmd) {
+    s32 mode = cmd & 0xF;
+    s32 alarm;
+    s32 ret;
+
+    if (mode == 0 || mode > 12)
+        return UMDMAN_LPN_BADCMD;
+    if ((sceAtaGetIntrFlag() & 2) != 0 && mode == 10)
+        return UMDMAN_LPN_BADCMD;
+    func_0000763C(0xE0073);
+    alarm = func_0000C174(120000000);
+    while ((ret = func_00005BD0()) == 1) {
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            sceKernelClearEventFlag(D_00012C00, ~0x7F0);
+            func_0000C118(alarm);
+            return UMDMAN_LPN_TIMEOUT;
+        }
+        sceKernelDelayThread(80);
+    }
+    func_0000C118(alarm);
+    sceKernelClearEventFlag(D_00012C00, ~0x7F0);
+    __asm__ volatile ("sync");
+    *(s32 *)&D_00012C20 = mode;
+    *(volatile u32 *)0xBDF00010 = mode | 0x100;
+    __asm__ volatile ("sync");
+    return 0;
+}
 
 s32 func_00005E08(void) {
     u32 busy;
@@ -607,7 +736,46 @@ void func_00007328(s32 arg0) {
     sceKernelCpuResumeIntr(temp_a0);
 }
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_00007184);
+s32 func_00007184(void) {
+    s32 ret;
+
+    ret = sceKernelRegisterSubIntrHandler(6, 1, func_00008284, &D_00012C20);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceKernelRegisterSubIntrHandler(6, 2, func_000082AC, &D_00012C20);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceKernelRegisterSubIntrHandler(6, 3, func_000082D4, &D_00012C20);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceKernelRegisterSubIntrHandler(6, 4, func_000082FC, &D_00012C20);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceKernelRegisterSubIntrHandler(6, 5, func_00008324, &D_00012C20);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceKernelRegisterSubIntrHandler(6, 6, func_0000834C, &D_00012C20);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceKernelRegisterSubIntrHandler(6, 7, func_000073D4, &D_00012C20);
+    if (ret < 0) {
+        return ret;
+    }
+    sceKernelEnableSubIntr(6, 1);
+    sceKernelEnableSubIntr(6, 2);
+    sceKernelEnableSubIntr(6, 3);
+    sceKernelEnableSubIntr(6, 4);
+    sceKernelEnableSubIntr(6, 5);
+    sceKernelEnableSubIntr(6, 6);
+    sceKernelEnableSubIntr(6, 7);
+    return 0;
+}
 
 s32 func_00009D24(void) {
     s32 var_v0;
@@ -985,7 +1153,66 @@ INCLUDE_RODATA("nonmatchings/umdman_exec", D_0000FC98);
 
 INCLUDE_RODATA("nonmatchings/umdman_exec", D_0000FCB0);
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_00008304);
+s32 func_00008304(s32 cmd, SceUmdDrive *drive, void *param) {
+    s32 ret;
+
+    switch (cmd) {
+    case 0xF0:
+        ret = func_00008A3C(drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xF1:
+        ret = func_0000B308(drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xF2:
+        ret = func_0000879C(drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xF3:
+        ret = func_0000AFF0(drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xF4:
+        ret = func_0000AF24(drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xF5:
+    case 0xFA:
+    case 0xFB:
+        ret = func_000085D8(cmd, drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xF6:
+    case 0xF7:
+    case 0xF8:
+        ret = func_0000896C(cmd, drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xF9:
+        ret = func_0000B3F4(drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xFC:
+    case 0xFD:
+        ret = func_000086D0(cmd, drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    default:
+        Kprintf(D_0000FC98, D_0000FCB0, "_sceUmdManLPNCreateCmd", cmd);
+        return 0x8021101D;
+    }
+    return 0;
+}
 
 s32 func_000085D8(s32 op, SceUmdDrive *drive, u32 *param)
 {
