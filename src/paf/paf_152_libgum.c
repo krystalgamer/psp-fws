@@ -537,11 +537,32 @@ void func_0010B578(float angle)
  return;
 }
 
-INCLUDE_ASM("nonmatchings/paf_152_libgum", func_0010B8A8);
-
-INCLUDE_ASM("nonmatchings/paf_152_libgum", func_001690E8);
-
-INCLUDE_ASM("nonmatchings/paf_152_libgum", func_00169128);
+void func_0010B8A8(float angle)
+{
+ ScePspFMatrix4 m;
+ float s, c;
+ s = (float)sinf(angle);
+ c = (float)cosf(angle);
+ m.x.x = c;
+ m.x.y = 0.0f;
+ m.x.z = -1.0f*s;
+ m.x.w = 0.0f;
+ m.y.x = 0.0f;
+ m.y.y = 1.0f;
+ m.y.z = 0.0f;
+ m.y.w = 0.0f;
+ m.z.x = s;
+ m.z.y = 0.0f;
+ m.z.z = c;
+ m.z.w = 0.0f;
+ m.w.x = 0.0f;
+ m.w.y = 0.0f;
+ m.w.z = 0.0f;
+ m.w.w = 1.0f;
+ _sceGumMulMatrix(D_00161B70, D_00161B70, &m);
+ D_00161BA4[D_00161B6C] = 1;
+ return;
+}
 
 void sceGumRotateZ(float angle)
 {
