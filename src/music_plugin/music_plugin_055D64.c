@@ -10,38 +10,31 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* the strings are with the vtables: "UMDFileParserBaseEventCondVar" and "UMDFileParserBaseEventLock" */
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_00058AB8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_00058B68);
-
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_00058C18);
-
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_00058CDC);
+#define UMD_PARSER_COND_NAME D_00063DB0
+#define UMD_PARSER_LOCK_NAME D_00063DD0
+#elif FW_VERSION == 150
+#define UMD_PARSER_COND_NAME D_00065A90
+#define UMD_PARSER_LOCK_NAME D_00065AB0
+#else
+#define UMD_PARSER_COND_NAME D_00065428
+#define UMD_PARSER_LOCK_NAME D_00065448
 #endif
+extern "C" char UMD_PARSER_COND_NAME[];
+extern "C" const char UMD_PARSER_LOCK_NAME[];
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005A5D0);
+Class_000610E0::Class_000610E0()
+    : unk8004(-1), unk8008(0), unk8018(-1), unk801C(-1), unk8020(0), unk8024(0), unk8028(0), unk802C(0x400000), evf(UMD_PARSER_COND_NAME), sema(UMD_PARSER_LOCK_NAME) {}
 
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005A680);
-
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005A730);
-
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005A7F4);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_00059F78);
-
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005A028);
-
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005A0D8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005A19C);
+Class_000610E0::Class_000610E0(const VStr &s)
+    : unk8004(-1), unk8008(-1), name(s), unk8018(-1), unk801C(-1), unk8020(0), unk8024(0), unk8028(0), unk802C(0x400000), evf(UMD_PARSER_COND_NAME), sema(UMD_PARSER_LOCK_NAME) {
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-Class_000610E0_2::~Class_000610E0_2() {
+Class_000610E0::~Class_000610E0() {
 }
 #endif
 

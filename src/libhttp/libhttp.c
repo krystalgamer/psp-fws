@@ -6358,9 +6358,6 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00003F48);
 INCLUDE_ASM("nonmatchings/libhttp", func_00004034);
 #endif
 
-
-
-
 #if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/libhttp", D_0000DA48);
 #endif
@@ -9917,7 +9914,64 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 201
+int sceHttpGetProxy(int id, int *activate_flag, int *mode, char *proxy_host, SceSize len, unsigned short *proxy_port) {
+    SceHttpTmpl *tmpl = NULL;
+    SceHttpConn *conn = NULL;
+    int proxyStatus;
+    int ret = 0x80431001;
+
+    if (func_00008510() != 1)
+        goto end;
+    {
+        if (activate_flag == NULL || mode == NULL || proxy_host == NULL || proxy_port == NULL) {
+            ret = 0x804311FE;
+            goto end;
+        }
+        ret = HttpWhichId(id);
+        if (ret < 0)
+            goto end;
+        if (ret == 0) {
+            ret = func_0000AB3C(id, &tmpl);
+            if (ret < 0)
+                goto end;
+        } else if (ret == 0x1000000) {
+            ret = GetHttpConnection(id, &conn);
+            if (ret < 0)
+                goto end;
+            tmpl = &conn->tmpl;
+        } else {
+            ret = 0x80431100;
+            goto end;
+        }
+        proxyStatus = tmpl->proxy_status;
+        if (proxyStatus == 1)
+            *activate_flag = 1;
+        else
+            *activate_flag = 0;
+        if (tmpl->use_netcnf == 1)
+            *mode = 0;
+        else
+            *mode = 1;
+        if (proxyStatus == 0)
+            return 0;
+        if (len < strlen(tmpl->proxy_host) + 1) {
+            ret = 0x80431104;
+            goto end;
+        }
+        strcpy(proxy_host, tmpl->proxy_host);
+        *proxy_port = tmpl->proxy_port;
+    }
+end:
+    if (conn != NULL)
+        conn->reference_counter--;
+    else
+        tmpl->reference_counter--;
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/libhttp", sceHttpGetProxy);
 #endif
 

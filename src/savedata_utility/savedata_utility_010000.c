@@ -177,7 +177,20 @@ s32 func_000124D0(SuUtilFlags *arg0) {
     return 1;
 }
 
+#endif
+
+#if (FW_VERSION >= 150 && FW_VERSION < 250) && !(FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_000124E0);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_000124E0(SuStateObj *arg0, s32 flags) {
+    if (flags == 0) {
+        arg0->unk54 = 0;
+    } else {
+        arg0->unk54 |= flags;
+    }
+}
 #endif
 
 #if FW_VERSION < 250

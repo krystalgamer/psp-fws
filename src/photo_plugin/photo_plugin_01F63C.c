@@ -46,7 +46,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002153C);
 INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_00021564);
 #endif
 
-#if FW_VERSION <= 103
+#if FW_VERSION < 150
 /* the base dtor is out of line in another TU and inline here */
 inline Class_00024EC8::~Class_00024EC8() {
 }
@@ -501,9 +501,7 @@ PhPair2010C Class_000250D0::GetPair() {
     }
     return MakePair2010C(0, 0);
 }
-#endif
 
-#if FW_VERSION == 100
 static inline paf::Image *OpenImage20378(const char *path, u32 off, u32 size) {
     return paf::Image::Open(path, NULL, (paf::ImageFormat) 0, off, size);
 }
@@ -551,8 +549,6 @@ extern "C" paf::Image *func_00020378(Class_000250D0 *self, s32 w, s32 h) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_00020378);
-
 INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_00020620);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_000206AC);

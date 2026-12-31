@@ -463,7 +463,7 @@ static inline void ListPushBack5854(VList *l, void *p) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION < 150
 extern "C" s32 func_00005854(Class_00020098Ex *o, s32 pos) {
     VList *l = &o->list;
     if (l->count < o->unk3C) {
@@ -490,10 +490,6 @@ extern "C" s32 func_00005854(Class_00020098Ex *o, s32 pos) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_00005854);
 #endif
 
 #if FW_VERSION < 201

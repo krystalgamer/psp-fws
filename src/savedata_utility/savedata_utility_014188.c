@@ -390,7 +390,78 @@ struct SdBufEnt {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00014940);
+s32 SdReadObj::ReadFile(const char *filename, void *buf, u32 bufSize, s32 a4, s32 a5) {
+    SdReadObj *self = this;
+    s32 fd = -1;
+    if (self == 0) return (s32)0x80082002;
+    if (self->m0 == 0 || self->m8 == 0) return (s32)0x8008200E;
+    if (buf == 0 || bufSize == 0) return 0;
+    if (((s32 (*)(const char *))func_00013D7C)(filename) < 0) return (s32)0x80083015;
+    char path[0x100];
+    u8 mac[0x10];
+    u8 key[0x20];
+    u8 sdCtx[0x30];
+    u8 listCtx[0x20];
+    u8 hdr[0x10];
+    SdIoStat st;
+    sce_paf_private_sprintf(path, (void *)D_00025530, self->dir, filename);
+    s32 r = sceIoGetstat(path, &st);
+    if (r != 0) return r;
+    if (st.size - 0x10 > (s64)bufSize) return (s32)0x8008400D;
+    if ((s32)st.size - 0x10 < 0) return (s32)0x80083004;
+    sce_paf_private_memset(key, 0, 0x20);
+    r = func_00012048(self, filename, key);
+    if (r != 0) return r;
+    r = sceSdSetIndex(sdCtx, 1);
+    if (r >= 0) {
+        fd = sceIoOpen(path, self->openFlags | 1, 0x124);
+        if (fd < 0) return fd;
+        sce_paf_private_memcpy(self->name, filename, 0xD);
+        r = sceIoRead(fd, hdr, 0x10);
+        if (r >= 0) {
+            r = sceSdCreateList(listCtx, 1, 2, hdr, 0);
+            if (r >= 0) {
+                r = sceSdRemoveValue(sdCtx, hdr, 0x10);
+                if (r < 0) {
+                    r = (s32)0x80082002;
+                    goto close;
+                }
+                s32 readBytes = func_00014C34(fd, (u8 *)buf, (u32)((s32)st.size - 0x10), sdCtx, listCtx, (s32 (*)(void *, f32))a4, (void *)a5);
+                if (readBytes >= 0) {
+                    r = sceSdCleanList(listCtx);
+                    if (r >= 0) {
+                        sce_paf_private_memset(mac, 0, 0x10);
+                        r = sceSdGetLastIndex(sdCtx, mac, 0);
+                        if (r >= 0) {
+                            if (sce_paf_private_memcmp(mac, key + 0xD, 0x10) == 0) {
+                                s32 c = sceIoClose(fd);
+                                if (c < 0) return c;
+                                return readBytes;
+                            } else {
+                                sce_paf_private_memset(buf, 0, bufSize);
+                                r = (s32)0x80083003;
+                            }
+                        } else {
+                            r = (s32)0x80082002;
+                        }
+                    } else {
+                        r = (s32)0x80082002;
+                    }
+                } else {
+                    sce_paf_private_memset(buf, 0, bufSize);
+                    r = (s32)0x80082002;
+                }
+            } else {
+                r = (s32)0x80082002;
+            }
+        }
+    } else {
+        r = (s32)0x80082002;
+    }
+close:
+    sceIoClose(fd);
+    return r;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250

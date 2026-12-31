@@ -1085,6 +1085,7 @@ PhSlideshowList::PhSlideshowList(PhEntryNode *r, bool rec) : root(r), unk4(0) {
 }
 
 // symbol: func_000225C8
+
 void func_000225C8(PhArrOwner *o) {
     o->unk0 = 0;
     o->unk4 = 0;
@@ -1095,20 +1096,14 @@ void func_000225C8(PhArrOwner *o) {
 // symbol: func_00013350
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void func_00013350(PhArrOwner *o) {
     o->unk0 = 0;
     o->unk4 = 0;
     o->arr.Clear();
     func_00009658(&o->arr);
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00013350);
-#endif
-
-#if FW_VERSION < 201
 // symbol: func_00022604
 extern "C" void func_00015358(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 extern "C" void func_00021A70(void *s);
@@ -1690,6 +1685,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00023A5C);
 
 #if FW_VERSION < 201
 // symbol: func_00023E24
+
 void func_00023E24(void) {
     paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030CD8);
 
@@ -1702,6 +1698,7 @@ void func_00023E24(void) {
 }
 
 // symbol: func_00023F14
+
 void func_00023F14(void) {
     paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(D_00030CD8);
 
@@ -1843,10 +1840,10 @@ extern "C" void func_00024298(void *unused_) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 #if FW_VERSION == 103
 extern s32 D_000268D4;
 extern vec4 D_000267A0;
+
 extern "C" void func_00024298(void *unused_) {
     paf::PhWidget *w1 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030F18);
     paf::PhWidget *w2 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030F2C);
@@ -1917,10 +1914,12 @@ extern "C" void func_00024298(void *unused_) {
         }
     }
 }
-#else
+#endif
+
 #if FW_VERSION == 150
 extern s32 D_000256E4;
 extern vec4 D_000255B0;
+
 extern "C" void func_00024298(void *unused_) {
     paf::PhWidget *w1 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030F18);
     paf::PhWidget *w2 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030F2C);
@@ -1991,10 +1990,13 @@ extern "C" void func_00024298(void *unused_) {
         }
     }
 }
-#else
+#endif
+
+#if FW_VERSION == 152
 extern s32 D_00025634;
 extern s32 D_00025638;
 extern vec4 D_00025500_v152;
+
 extern "C" void func_00024298(void *unused_) {
     paf::PhWidget *w1 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030F18);
     paf::PhWidget *w2 = (paf::PhWidget *) D_00031B30->FindWidget(D_00030F2C);
@@ -2065,8 +2067,6 @@ extern "C" void func_00024298(void *unused_) {
         }
     }
 }
-#endif
-#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2740,6 +2740,7 @@ void func_00025968(void) {
 
 #if FW_VERSION == 100
 // symbol: func_00025984
+
 void func_00025984(PhPlaneList *o) {
     o->plane = func_00007000(o->unk4, 0);
     o->list = func_00027600((Holder27600 *)o->plane, 0x34, 0x34, 0, (void *) func_00016250, o, 1);

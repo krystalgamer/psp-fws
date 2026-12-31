@@ -1,11 +1,13 @@
 // hidden functions split out of their predecessors (tools/split_func.py)
 func_0000083C = 0x00000860; // type:func
 func_00000934 = 0x00000958; // type:func
-func_00002FD8 = 0x00002FBC; // type:func
-func_00004728 = 0x0000470C; // type:func
+func_00002FC0 = 0x00002FBC; // type:func
+func_00004714 = 0x0000470C; // type:func
 func_000050B8 = 0x000050B8; // type:func
 func_00000BD0 = 0x00000BD0; // type:func
 D_000088EC = 0x000088EC; // force_not_migration:True
 D_000088F4 = 0x000088F4; // force_not_migration:True
 D_0000890C = 0x0000890C; // force_not_migration:True
 D_0000892C = 0x0000892C; // force_not_migration:True
+func_00004788 = 0x00004780; // type:func
+func_000048C8 = 0x000048B8; // type:func

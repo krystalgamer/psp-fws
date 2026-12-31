@@ -756,7 +756,48 @@ void func_00003E38(void) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00003E9C);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00017AD4);
+struct Sub4_17B5C {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual s32 vfunc10();
+};
+
+struct Obj17B5C {
+    s32 unk0;
+    Sub4_17B5C *unk4;
+    s32 unk8;
+    s32 unkC;
+    u8 pad10[8];
+    s32 unk18;
+    u8 pad1C[4];
+    const char *unk20;
+};
+
+void func_00017AD4(struct Unk_D_00031B40 *arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 temp_v1;
+
+    switch (arg1) {                                 /* irregular */
+    case 1:
+        temp_v1 = arg0->unk18;
+        if (temp_v1 != 3) {
+            arg0->unk18 = (s32) (temp_v1 + 1);
+        } else {
+            arg0->unk18 = 0;
+        }
+        break;
+    case 0:
+        temp_v0 = arg0->unk18;
+        if (temp_v0 == 0) {
+            arg0->unk18 = 3;
+        } else {
+            arg0->unk18 = (s32) (temp_v0 - 1);
+        }
+        break;
+    }
+    func_000045D4(arg0);
+    func_00005608(arg0);
+    func_00004AB0(arg0, 0);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00017B5C);
 
@@ -840,6 +881,9 @@ paf::ImageExtent func_0001A430(void *);
 void func_00005534(Unk_D_00031B40 *);
 void func_00004B2C(Unk_D_00031B40 *, const char *);
 }
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 struct Sub4_17B5C {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual s32 vfunc10();
@@ -1017,6 +1061,7 @@ vec4 func_000045F4(const PhNamedGroup *o) {
 }
 
 // symbol: func_00004690
+
 /* keep the image widget "<name>..." inside half of the view on both axes */
 void func_00004690(Unk_D_00031B40 *o) {
     vec4 lim = func_000086F0(o);
@@ -1236,6 +1281,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001BE10);
 
 #if FW_VERSION == 100
 // symbol: func_000182F8
+
 void func_000182F8(struct Unk_D_00031B40 *obj) {
     obj->unk18 = 2;
     *(bool *) &D_000246FC = !*(bool *) &D_000246FC;
@@ -1304,9 +1350,11 @@ extern "C" void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on,
         func_0001D564(p);
     }
 }
-#else
+#endif
+
 #if FW_VERSION == 103
 extern "C" void func_00008F2C(PhotoObj *obj, s32 a1, s32 a2, const char * name);
+
 extern "C" void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on, u8 setTimer, s32 b) {
     D_00031B30->PageOpen(D_000301D4, 0, 0);
     func_00010A38(D_00030244, 1);
@@ -1331,9 +1379,11 @@ extern "C" void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on,
         func_0001D564(p);
     }
 }
-#else
-#if FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0001F314(PhotoObj *obj, s32 a1, s32 a2, const char * name);
+
 extern "C" void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on, u8 setTimer, s32 b) {
     D_00031B30->PageOpen(D_000301D4, 0, 0);
     func_00010A38(D_00030244, 1);
@@ -1358,10 +1408,10 @@ extern "C" void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on,
         func_0001D564(p);
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000183B8);
-#endif
-#endif
 #endif
 
 #if FW_VERSION == 103
@@ -2168,17 +2218,15 @@ void func_0001B1CC(void *v) {
         w->UpdateCameras();
     }
 }
-#endif
-
-#if FW_VERSION >= 201
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B1CC);
 #endif
 
 #if FW_VERSION < 201
 // symbol: func_0001B2F8
 extern "C" PhSizeC func_0001B2F8(void *obj);
-/* the screen size for an orientation (bit 0 of +0x14 set: portrait) */
 
+/* the screen size for an orientation (bit 0 of +0x14 set: portrait) */
 extern "C" PhSizeC func_0001B2F8(void *obj) {
 #if FW_VERSION >= 103
     if ((*(s32 *) ((u8 *) obj + 0x18) & 1) == 0)
@@ -2492,7 +2540,9 @@ void func_0001B74C(struct Unk_func_0001B74C_0 *arg0, f32 time) {
 
 #if FW_VERSION == 103
 extern "C" s32 func_000073E8(struct Unk_D_00031B40 *, float);
-#elif FW_VERSION >= 150 && FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_0001B6D0(struct Unk_D_00031B40 *, float);
 #endif
 
@@ -2795,9 +2845,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001BFDC);
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001C394);
-#endif
-
-#if FW_VERSION < 201
+#else
 s32 func_0001C4F4(s32 item) {
 #if FW_VERSION < 150
     PhItemList *l = (PhItemList *)(void *)((PhotoObj *)item)->unk10;
@@ -2815,7 +2863,9 @@ s32 func_0001C4F4(s32 item) {
     }
     return -1;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001C4F4);
 #endif
 
@@ -2940,6 +2990,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00007E50);
 
 #if FW_VERSION == 100
 // symbol: func_00007EA8
+
 void func_00007EA8(struct Unk_D_00031B40 *v) {
     if (PhGetSlideShow() != NULL) {
         func_00012108((s32) D_00031DE0, 0);
@@ -3206,6 +3257,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001D144);
 
 #if FW_VERSION == 100
 // symbol: func_0001D298
+
 void PhViewer::CloseZoom() {
     if (zoomOpen == 0) {
         return;
@@ -3319,6 +3371,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001DA04);
 
 #if FW_VERSION < 271
 // symbol: func_0001DABC
+
 void func_0001DABC(s32 unused, bool on) {
     paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget((const char *) &D_000301C4);
 
@@ -3511,7 +3564,7 @@ f32 func_0001F3A8(const f32 *v) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001F3A8);
 #endif
 
@@ -3772,6 +3825,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001F444);
 
 #if FW_VERSION < 201
 // symbol: func_0001FBB0
+
 extern "C" void func_0001FBB0(paf::PhWidget *w) {
 #if FW_VERSION == 100
     char buf[0x20];
@@ -3803,7 +3857,7 @@ extern "C" void func_0001FBB0(paf::PhWidget *w) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FBB0);
 #endif
 
@@ -3838,7 +3892,7 @@ void func_0001FC40(void) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FC40);
 #endif
 
@@ -3894,12 +3948,15 @@ void func_0001FF2C(paf::PhWidget *w) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FF2C);
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION == 103
 extern "C" void func_00010810(const char *page, float time);
-#elif FW_VERSION >= 150
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00020678(const char *page, float time);
 #endif
+
+#if FW_VERSION < 201
 void func_00009B50(s32 arg0, const char *page) {
     s32 p;
 
@@ -3922,10 +3979,9 @@ void func_00009B50(s32 arg0, const char *page) {
 #endif
     vsh::ShowButtonNavigation_Back(true);
 }
-#endif
 
-#if FW_VERSION < 201
 // symbol: func_00009BCC
+
 void func_00009BCC(void **x) {
     if (x[1] != 0) {
 #if FW_VERSION >= 103
@@ -3940,9 +3996,7 @@ void func_00009BCC(void **x) {
         func_0000CD38((PhListPage *) p, 1);
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00009C28(PhotoVer150M4 *arg0, PhotoVtVer150M4 **arg1) {
     if (((s32 (*)(PhotoVtVer150M4 **))(*arg1)->fn10)(arg1) != 0) {
 
@@ -3955,9 +4009,7 @@ void func_00009C28(PhotoVer150M4 *arg0, PhotoVtVer150M4 **arg1) {
         func_0001A8A8((s32) arg1, (s32) &func_00009CB8, (s32) arg0);
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00009C88(void) {
     ((void (*)(void))func_00009BCC)();
     D_00031B30->paf::View::PageActivate((char const*) (&D_0003075C));
@@ -4092,10 +4144,11 @@ paf::PhInfoList *func_0000A49C(PhInfoOwner *o) {
 }
 #endif
 
-#if FW_VERSION < 150
 #if FW_VERSION == 103
 extern "C" void func_0000A648(PhotoObj *);
 #endif
+
+#if FW_VERSION < 150
 void func_0000A550(PhotoObj *arg0, PhotoVt **arg1) {
     func_00009B50(arg0, (s32) &D_00023A1C);
     if (((s32 (*)(PhotoVt **))(*arg1)->fn10)(arg1) != 1) {
@@ -4196,6 +4249,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000A584);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000A5E4);
 
 extern "C" void func_0000A6E4(s32);
+
 extern "C" void func_0000A6C8(s32 arg0, s32 arg1, s32 arg2) {
     func_0000A6E4(arg2);
 }
@@ -4590,7 +4644,6 @@ extern const char D_00023C68[];
 extern const char D_00023C84[];
 
 /* show the number of pictures of a folder ("1 picture" / "%s pictures") and, if there are any, load the first */
-
 extern "C" void func_0000BB6C(ObjB73C *obj, s32 count) {
     if (count >= 0) {
         char buf[16];
@@ -4622,6 +4675,7 @@ void func_0000BCE8(s32 arg0) {
 
 #if FW_VERSION == 100
 // symbol: func_0000BD04
+
 void func_0000BD04(PhBrowse *b) {
     u32 i;
 
@@ -4915,6 +4969,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C2A8);
 
 #if FW_VERSION == 100
 // symbol: func_0000C548
+
 void func_0000C548(bool f) {
     if (D_00031B3C != NULL) {
         func_0000E904((PhListOwner2 *) D_00031B3C, f);
@@ -5066,6 +5121,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C7A0);
 
 #if FW_VERSION == 100
 // symbol: func_0000C974
+
 void func_0000C974(PhListOwner2 *o) {
     func_00005100((struct Unk_func_00003DCC_0 *) o->items);
     o->list->KillTimerCB(2);
@@ -5087,7 +5143,9 @@ void func_0000C974(PhListOwner2 *o) {
     paf::PhXmList *l = o->list;
     ((s32 *) o->items)[0x2C / 4] = ((s32 *) l)[0x330 / 4] != 0 ? ((s32 *) l)[0x33C / 4] : -1;
 }
-#elif FW_VERSION == 103
+#endif
+
+#if FW_VERSION == 103
 extern "C" void func_0000D110(s32, s32);
 
 extern "C" void func_0000C974(PhListOwner2 *o) {
@@ -5110,7 +5168,9 @@ extern "C" void func_0000C974(PhListOwner2 *o) {
     paf::PhXmList *l = o->list;
     ((s32 *) o->items)[0x2C / 4] = ((s32 *) l)[0x330 / 4] != 0 ? ((s32 *) l)[0x33C / 4] : -1;
 }
-#elif FW_VERSION == 150 || FW_VERSION == 152
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0000C734(s32, s32);
 
 extern "C" void func_0000C974(PhListOwner2 *o) {
@@ -5138,8 +5198,6 @@ extern "C" void func_0000C974(PhListOwner2 *o) {
     paf::PhXmList *l = o->list;
     ((s32 *) o->items)[0x20 / 4] = ((s32 *) l)[0x330 / 4] != 0 ? ((s32 *) l)[0x33C / 4] : -1;
 }
-#elif FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C974);
 #endif
 
 #if FW_VERSION < 201
@@ -5174,6 +5232,7 @@ void func_0000CBD8(PhWidgetHolder *h) {
 }
 
 // symbol: func_0000CC30
+
 void func_0000CC30(PhListPage *pg, bool anim, vec4 pos) {
     pg->list->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
     pg->list->SetLabelAlpha(0.0f, 200.0f, 0.0f);
@@ -5354,6 +5413,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000D1D4);
 
 #if FW_VERSION == 100
 // symbol: func_0000D2F4
+
 extern "C" void func_0000D2F4(PhListOwner2 *o, s32 unused, const PhItemPos *ip) {
     PhItem *it = o->items->GetItem(ip->item);
 
@@ -5520,6 +5580,7 @@ extern "C" void func_0000D990(PhListOwner2 *o) {
 #endif
     func_0000D9C8(o);
 }
+#endif
 
 #if FW_VERSION == 103
 void func_0000D9C8(PhListOwner2 *o) {
@@ -5575,10 +5636,13 @@ void func_0000D9C8(PhListOwner2 *o) {
         func_00010424((s32) &msg, 0);
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000D9C8);
 #endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_0000DB98(PhListOwner2 *o) {
     vsh::BusyIcon_Dec();
     InputDevice_PspPad_Unlock();
@@ -5625,14 +5689,16 @@ void func_0000DBD0(PhListOwner2 *o) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_000178E0(struct Unk_D_00031B40 *v, PhItem *it, s32 dir);
 extern "C" void func_000039A8_v150(Class_000245B8_2 *v, PhItem *it);
-#else
+#endif
+
+#if FW_VERSION == 103
 extern "C" void func_00003A80(Class_000245B8_2 *v, PhItem *it);
 #endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_0000DBD0(PhListOwner2 *o) {
     if (o->items->state < 4) {
         InputDevice_PspPad_Lock();
@@ -5697,6 +5763,7 @@ extern "C" void func_0000DBD0(PhListOwner2 *o) {
 
 #if FW_VERSION < 201
 // symbol: func_0000DDC0
+
 void func_0000DDC0(PhListOwner2 *o) {
     PhItem *it = func_0000EE48(o);
 
@@ -5719,9 +5786,7 @@ void func_0000DDC0(PhListOwner2 *o) {
         ((PhItemTask *) D_00031B48)->Start(it);
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0000DE8C(s32 close) {
     s32 p;
 
@@ -6021,6 +6086,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000E974);
 
 #if FW_VERSION == 100
 // symbol: func_0000ED4C
+
 void func_0000ED4C(s32 r, PhDelReq *q) {
     if (r != -1) {
         return;
@@ -6127,6 +6193,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000E904);
 
 #if FW_VERSION == 103
 // symbol: func_0000F3EC
+
 void func_0000F3EC(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) {
     if (o->items->Count() == 0) {
         o->list->vfunc6C(0x30, 4);
@@ -6141,6 +6208,7 @@ void func_0000F3EC(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern char D_00023ED4[];
+
 extern "C" void func_0000F3EC(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) {
     if (o->items->Count() == 0) {
         o->list->vfunc6C(0x30, 6);
@@ -6172,9 +6240,7 @@ extern "C" void func_0000F680(void *p, bool a) {
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F6C0);
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0000F7C0(PhWidgetHolder *h, float x) {
     vec4 p = h->widget->GetPos(NULL, vec4(0.0f, 0.0f, 0.0f, 1.0f));
 
@@ -6268,6 +6334,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000100B8);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 // symbol: func_00012D5C
+
 s32 func_00012D5C(void) {
     if (D_00031B3C != 0) {
         return (s32) D_00031B3C;
@@ -6295,6 +6362,7 @@ Str_000038CC func_000101C4(const char *const *s) {
 #if FW_VERSION == 103
 extern const char D_00030A70[];
 extern const char D_00030A94[];
+
 extern "C" Str_000038CC func_0000F110(PhNamedFile *f) {
     VWAlloc a;
     if (f->HasFile() == 0) {
@@ -6327,7 +6395,6 @@ void *func_00012DE4(void) {
     return NULL;
 }
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 vsh::MessageDialog *func_00010424(s32 code, void *arg) {
     vsh::MessageDialog *dlg;
 
@@ -6341,9 +6408,6 @@ vsh::MessageDialog *func_00010424(s32 code, void *arg) {
     vsh::ShowButtonNavigation_Back(true);
     return dlg;
 }
-#else
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010424);
-#endif
 
 // symbol: func_000104AC
 extern "C" paf::ImageExtent func_000104AC(s32 w, s32 h, s32 W, s32 H, bool fill);
@@ -6403,6 +6467,7 @@ Str_000038CC func_00010548(const Str_0000389C *s) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 250
 // symbol: func_000205C0
+
 Str_000038CC func_000205C0(const PhDateTime *p) {
     PhDateTime t = *p;
     paf::DateTime d(t.year, t.month, t.day, t.hour, t.minute, t.second, 0);
@@ -6419,6 +6484,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000205C0);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 // symbol: func_000107EC
+
 PhItem *PhItem::GetPrev() {
     PhItem *self = this;
 #if FW_VERSION < 150
@@ -6456,6 +6522,7 @@ fail:
 }
 
 // symbol: func_000108FC
+
 PhItem *PhItem::GetNext() {
     PhItem *self = this;
 #if FW_VERSION < 150
@@ -7661,6 +7728,7 @@ void func_0000E904(struct PhListOwner2 *o, bool anim) {
 }
 
 // symbol: func_0000F3EC
+
 void func_0000F3EC(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d) {
     if (o->items->Count() == 0) {
         o->list->vfunc6C(0x30, 4);
@@ -7760,6 +7828,7 @@ void func_0000F8C8(PhListOwner2 *o, s32 a, s32 b, s32 c) {
 }
 
 // symbol: func_0001FFA8
+
 void func_0001FFA8(void) {
     if (D_00031B40 != NULL) {
         func_000072C0(D_00031B40, 0.0f);
@@ -7790,6 +7859,7 @@ void func_00020250(void *p) {
 }
 
 // symbol: func_000202C0
+
 void func_000202C0(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     u32 type = e->unk8;
 
@@ -7900,6 +7970,7 @@ void func_0000EFBC(s32 widget, PhotoObj *event) {
 }
 
 // symbol: func_00012D5C
+
 s32 func_00012D5C(void) {
     if (D_00031B3C != 0) {
         return (s32) D_00031B3C;
@@ -8025,6 +8096,7 @@ Str_000038CC func_00010548(const Str_0000389C *s) {
 }
 
 // symbol: func_000205C0
+
 Str_000038CC func_000205C0(const PhDateTime *p) {
     PhDateTime t = *p;
     paf::DateTime d(t.year, t.month, t.day, t.hour, t.minute, t.second, 0);
@@ -8035,6 +8107,7 @@ Str_000038CC func_000205C0(const PhDateTime *p) {
 }
 
 // symbol: func_000107EC
+
 PhItem *PhItem::GetPrev() {
     PhItem *self = this;
     PhItemList *l = ((PhItemList **) self)[0x10 / 4];
@@ -8068,6 +8141,7 @@ fail:
 }
 
 // symbol: func_000108FC
+
 PhItem *PhItem::GetNext() {
     PhItem *self = this;
     PhItemList *l = ((PhItemList **) self)[0x10 / 4];

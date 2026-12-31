@@ -225,8 +225,17 @@ Class_000226A0::~Class_000226A0() {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if (FW_VERSION >= 103 && FW_VERSION < 201) && !(FW_VERSION == 103)
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000FBF8);
+#endif
+
+#if FW_VERSION == 103
+s32 func_0000FBF8(SuStateObj *arg0) {
+    *(u8 *) &arg0->unk08 = 0;
+    arg0->unk0C = -1;
+    arg0->unk10 = 0;
+    return -1;
+}
 #endif
 
 #if FW_VERSION == 102

@@ -283,6 +283,7 @@ extern "C" s32 func_000113AC(s32 a, s32 b, s32 c, Quad q, s32 x, bool f) {
 
 #if FW_VERSION == 100
 // symbol: func_0001036C
+
 s32 func_0001036C(s32 a, s32 b, s32 c, Quad q, s32 x, bool f) {
     return func_000118C0(a, b, c, q, (void *) func_000124CC, x, f);
 }
@@ -311,9 +312,7 @@ static inline Quad ZeroQuad2() {
     Quad q = {{0, 0, 0, 0}};
     return q;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00027600(Holder27600 *o, s32 w, s32 h, bool a3, void *cb, void *x_, bool f) {
     paf::ImageExtent sz = func_0001A430(o);
     if (sz.w <= 0) {
@@ -350,9 +349,7 @@ extern "C" s32 func_00027600(Holder27600 *o, s32 w, s32 h, bool a3, void *cb, vo
     paf::ImageExtent res = func_00012168(sz, dst, false);
     return func_00011910(o->Entry()->GetName().buf, res.w, res.h, ZeroQuad2(), a3, cb, x_, f);
 }
-#endif
 
-#if FW_VERSION < 201
 // symbol: func_00011C94
 static inline Quad ZeroQuad() {
     Quad q = {{0, 0, 0, 0}};
@@ -408,15 +405,11 @@ struct PhMapIter11E20 {
     inline PhMapIter11E20(VMapNode *n) : node(n) {}
     inline PhMapIter11E20(const PhMapIter11E20 &o) : node(o.node) {}
 };
-#endif
 
-#if FW_VERSION < 201
 inline VMapPair::~VMapPair() {
     func_000127FC((s32 *)&entry);
 }
-#endif
 
-#if FW_VERSION < 201
 struct PhEntry11E20 {
     const char *name;
     s32 w0, w1, w2, w3;
@@ -581,6 +574,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011B44);
 
 #if FW_VERSION == 100
 // symbol: func_00010C18
+
 void func_00010C18(s32 r, PhJobReq *q, s32 job, s32 arg) {
     func_00011848(job);
     if (r == 0 && q->cb != 0) {
@@ -660,8 +654,9 @@ PhFileEntry::PhFileEntry(const PhFileEntry &o) : info(o.info), unk14(o.unk14), u
     name = new char[sce_paf_private_strlen((s32) o.name) + 1];
     ((char *(*)(char *, const char *))sce_paf_private_strcpy)(name, o.name);
 }
+#endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_000127C0(s32 *arg0) {
     s32 temp_v0;
 
@@ -683,7 +678,6 @@ void func_00012094(s32 *arg0) {
         *arg0 = 0;
     }
 }
-#endif
 #endif
 
 #if FW_VERSION == 100
@@ -926,13 +920,228 @@ s32 func_00012E9C(s32 arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00012F24);
+extern "C" PhIntMapNode *func_00012BAC(PhIntMapNode *x);
+#endif
+
+#if FW_VERSION == 103 || FW_VERSION == 152
+struct RbNode_12F24 {
+    RbNode_12F24 *parent;
+    RbNode_12F24 *left;
+    RbNode_12F24 *right;
+    u8 kv[0x24];
+    s8 color;
+    inline bool isRoot() const { return parent == 0; }
+    inline void setColor(s32 c) { color = c; }
+};
+#endif
+
+#if FW_VERSION == 103
+struct RbTree_12F24 {
+    RbNode_12F24 *root;
+    s32 count;
+};
+
+
+extern "C" void func_00013244(RbTree_12F24 *tree, RbNode_12F24 *x, RbNode_12F24 *p);
+#endif
+
+#if FW_VERSION == 150
+struct RbNode_12F24 {
+    RbNode_12F24 *parent;
+    RbNode_12F24 *left;
+    RbNode_12F24 *right;
+    u8 kv[0x24];
+    s8 color;
+    inline bool isRoot() const { return parent == 0; }
+    inline void setColor(s32 c) { color = c; }
+};
+
+
+struct RbTree_12F24 {
+    RbNode_12F24 *root;
+    s32 count;
+};
+
+
+extern "C" void func_00013244(RbTree_12F24 *tree, RbNode_12F24 *x, RbNode_12F24 *p);
+#endif
+
+#if FW_VERSION == 152
+
+struct RbTree_12F24 {
+    RbNode_12F24 *root;
+    s32 count;
+};
+
+
+extern "C" void func_00013244(RbTree_12F24 *tree, RbNode_12F24 *x, RbNode_12F24 *p);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" void func_00012F24(struct RbTree_12F24 *tree, struct RbNode_12F24 *z) {
+    RbNode_12F24 *y;
+    RbNode_12F24 *p;
+    bool needFixup = false;
+
+    if (z->left == 0 || z->right == 0) {
+        y = z;
+        p = y->parent;
+    } else {
+        if (z->right->left == 0) {
+            y = z->right;
+            p = y;
+        } else {
+            y = (RbNode_12F24 *) func_00012BAC((PhIntMapNode *) z);
+            p = y->parent;
+        }
+    }
+
+    if (y->color == 0) {
+        needFixup = true;
+    }
+
+    RbNode_12F24 *x;
+    if (y->left != 0) {
+        x = y->left;
+    } else {
+        x = y->right;
+    }
+    if (x != 0) {
+        x->parent = y->parent;
+    }
+    if (!y->isRoot()) {
+        if (y->parent->left == y) {
+            y->parent->left = x;
+        } else {
+            y->parent->right = x;
+        }
+    } else {
+        tree->root = x;
+    }
+
+    if (y != z) {
+        y->parent = z->parent;
+        if (z->parent == 0) {
+            tree->root = y;
+        } else if (z->parent->left == z) {
+            z->parent->left = y;
+        } else {
+            z->parent->right = y;
+        }
+        y->left = z->left;
+        if (z->left != 0) {
+            z->left->parent = y;
+        }
+        y->right = z->right;
+        if (z->right != 0) {
+            z->right->parent = y;
+        }
+        y->color = z->color;
+    }
+
+    if (needFixup) {
+        func_00013244(tree, x, p);
+    }
+
+    func_000127FC((s32 *) z->kv);
+    sce_paf_private_free2(z);
+    tree->count--;
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_0001307C);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00013244);
+extern "C" void func_0001359C(M2C_UNK **arg0, M2C_UNK *arg1);
+#endif
+
+#if FW_VERSION == 103
+static inline bool rbIsBlack_13244(const RbNode_12F24 *n) {
+    if (n == 0) return true;
+    return n->color == 0;
+}
+#endif
+
+#if FW_VERSION == 150
+static inline bool rbIsBlack_13244(const RbNode_12F24 *n) {
+    if (n == 0) return true;
+    return n->color == 0;
+}
+#endif
+
+#if FW_VERSION == 152
+
+static inline bool rbIsBlack_13244(const RbNode_12F24 *n) {
+    if (n == 0) return true;
+    return n->color == 0;
+}
+#endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" void func_00013244(RbTree_12F24 *tree, RbNode_12F24 *x, RbNode_12F24 *p) {
+    while (p != 0 && rbIsBlack_13244(x)) {
+        RbNode_12F24 *w;
+        if (p->left == x) {
+            w = p->right;
+            if (w->color != 0) {
+                w->color = 0;
+                p->color = 1;
+                func_0001359C((M2C_UNK **) tree, (M2C_UNK *) p);
+                continue;
+            }
+            RbNode_12F24 *wl = w->left;
+            RbNode_12F24 *wr = w->right;
+            if ((wl == 0 || wl->color == 0) && (wr == 0 || wr->color == 0)) {
+                goto recolor;
+            } else {
+                if (wr == 0 || wr->color == 0) {
+                    if (wl != 0) wl->color = 0;
+                    w->color = 1;
+                    func_000135DC((PhRbNode **) tree, (PhRbNode *) w);
+                    w = wl;
+                    wr = w->right;
+                }
+                w->color = p->color;
+                p->color = 0;
+                if (wr != 0) wr->color = 0;
+                func_0001359C((M2C_UNK **) tree, (M2C_UNK *) p);
+                x = tree->root;
+                break;
+            }
+        } else {
+            w = p->left;
+            if (w->color != 0) {
+                w->color = 0;
+                p->color = 1;
+                func_000135DC((PhRbNode **) tree, (PhRbNode *) p);
+                continue;
+            }
+            RbNode_12F24 *wr2;
+            wr2 = w->right;
+            if ((wr2 == 0 || wr2->color == 0) && (w->left == 0 || w->left->color == 0)) {
+            recolor:
+                x = p;
+                p = p->parent;
+                w->setColor(1);
+            } else {
+                if (w->left == 0 || w->left->color == 0) {
+                    if (wr2 != 0) wr2->color = 0;
+                    w->color = 1;
+                    func_0001359C((M2C_UNK **) tree, (M2C_UNK *) w);
+                    w = wr2;
+                }
+                w->color = p->color;
+                p->color = 0;
+                if (w->left != 0) w->left->color = 0;
+                func_000135DC((PhRbNode **) tree, (PhRbNode *) p);
+                x = tree->root;
+                p = 0;
+            }
+        }
+    }
+    if (x != 0) {
+        x->color = 0;
+    }
+}
+
 struct PhRbNode30 {
     PhRbNode30 *parent;
     PhRbNode30 *left;
@@ -1050,9 +1259,6 @@ extern "C" void func_00013428(PhRbTree30 *tree, PhRbNode30 *x) {
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00013428);
-#endif
 #endif
 
 #if FW_VERSION == 100
@@ -1060,9 +1266,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00013428);
    func_00012A48/func_00012A68 from .ctors/.dtors) constructs the string and the two containers (the tree's
    ctor/dtor are C-named functions) */
 Str_0000389C D_00025540(D_000245D0);
-#endif
 
-#if FW_VERSION == 100
 PhTree D_0002554C;
 
 Arr_0001362C D_00025558;
