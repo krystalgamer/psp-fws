@@ -536,7 +536,7 @@ struct SuPageCtx {
     u8 unk50;
     u8 unk51;
     bool unk52;
-    u8 unk53;
+    bool unk53;
 #if FW_VERSION >= 102 && FW_VERSION < 250
 #if FW_VERSION < 150
     u8 unk102_54;
