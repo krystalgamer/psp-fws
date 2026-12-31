@@ -6,6 +6,15 @@
 #include "common.h"
 #include "sysconf_plugin_decls.h"
 
+/* the system plugin's interface table (GetInterface(1)), as far as this unit calls it */
+struct SysconfSystemIface {
+    void *unk0[0x5C / 4];
+    s32 (*unk5C)(void);     /* memory stick state (0: none, 2: ready) */
+    void *unk60;
+    s32 (*unk64)(void);     /* memory stick insertion count? */
+};
+static inline SysconfSystemIface *SysIface() { return (SysconfSystemIface *) D_0001F31C.unk10; }
+
 /* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
@@ -1083,7 +1092,7 @@ extern "C" s32 func_00009168(void)
     }
     do {
         sceKernelDelayThread(100000);
-        if (((s32 (**)(void))D_0001F31C.unk10)[0x5C / 4]() == 2) {
+        if (SysIface()->unk5C() == 2) {
             r = sceVshCommonUtil_9DF53F2F();
             if (r != 0) {
                 return r;
@@ -1118,15 +1127,15 @@ extern "C" s32 sceVshCommonUtil_9DF53F2F(void);
 extern "C" s32 func_000093CC(void)
 {
     s32 i = 0;
-    s32 prev = ((s32 (**)(void))D_0001F31C.unk10)[0x64 / 4]();
+    s32 prev = SysIface()->unk64();
     s32 r = func_0000CB08();
     if (r != 0) {
         return r;
     }
     do {
         sceKernelDelayThread(100000);
-        if (((s32 (**)(void))D_0001F31C.unk10)[0x5C / 4]() == 2 &&
-            prev != ((s32 (**)(void))D_0001F31C.unk10)[0x64 / 4]()) {
+        if (SysIface()->unk5C() == 2 &&
+            prev != SysIface()->unk64()) {
             r = sceVshCommonUtil_9DF53F2F();
             if (r == 0) {
                 r = func_0000CE0C();
@@ -1140,7 +1149,33 @@ extern "C" s32 func_000093CC(void)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_00009420);
+extern "C" s32 sceVshCommonUtil_9DF53F2F(void);
+extern "C" s32 func_00009420(void)
+{
+    s32 i = 0;
+    s32 r = func_0000CB08();
+    if (r != 0) {
+        return r;
+    }
+    while (1) {
+        sceKernelDelayThread(100000);
+        if (SysIface()->unk5C() == 2) {
+            break;
+        }
+        if (i++ >= 31) {
+            return (s32) 0x80108324;
+        }
+    }
+    r = sceVshCommonUtil_9DF53F2F();
+    if (r != 0) {
+        return r;
+    }
+    r = func_0000CE0C();
+    if (r != 0) {
+        return r;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 102
@@ -1159,7 +1194,7 @@ s32 func_0000CE0C(void)
         s32 i = 0;
         do {
             sceKernelDelayThread(100000);
-            if (((s32 (**)(void)) D_0001F31C.unk10)[0x5C / 4]() == 2) {
+            if (SysIface()->unk5C() == 2) {
                 sce_paf_private_printf(g_str_trace_fmt, g_str_psp_config, 0x32C);
                 if (((s32 (*)(void)) vshMSAudioFormatICV)() != 0) {
                     return 0x80108322;
@@ -2361,7 +2396,7 @@ void func_0000ACD8(paf::PhWidget *w) {
         break;
     case 3: {
         D_00015344 = 0;
-        if (((s32 (**)(void))D_0001F31C.unk10)[0x5C / 4]() == 0) {
+        if (SysIface()->unk5C() == 0) {
             vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale)-1));
             vsh::ShowButtonNavigation_Enter(false);
             vsh::ShowButtonNavigation_Back(true);
