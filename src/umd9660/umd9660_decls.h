@@ -84,7 +84,14 @@ typedef struct {
     s32 unk830; /* 0x830 */
     s32 unk834; /* 0x834 */
     s32 openCount; /* 0x838: BLK open count */
+#if FW_VERSION < 150
     SceUmd9660DiscInfo disc; /* 0x83C */
+#else
+    union { /* 0x83C */
+        SceUmd9660DiscInfo disc;
+        u32 discWords[10];
+    };
+#endif
     struct SceUmdDrive *umdDrive; /* 0x860 (1.02+: 0x864) */
 } SceUmd9660Drive;
 typedef char chk_SceUmd9660Drive[(sizeof(SceUmd9660Drive) == ((FW_VERSION == 100) ? 0x864 : (FW_VERSION < 201) ? 0x868 : 0x68)) ? 1 : -1];
@@ -603,5 +610,48 @@ SceOff umd9660_lseek(SceIoIob *iob, SceOff ofs, s32 whence);
 s32 umd9660_read(SceIoIob *iob, void *buf, SceSize cnt);
 s32 umd9660_release_devfd(SceIoIob *iob);
 SceOff umd9660_set_lseek(SceUmd9660File *file, SceOff ofs, s32 whence);
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000023E0(s32 *arg0, void *arg1, s32 *unit, s32 arg3);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_000022EC(void);
+#endif
+
+/* MODE SENSE / MODE SELECT parameter */
+typedef struct {
+    u8 unk0; /* 0x0 */
+    u8 unk1; /* 0x1 */
+    u16 unk2; /* 0x2 */
+    u16 unk4; /* 0x4 */
+} SceUmdModeCmd;
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern u8 *D_00008300; /* DVD structure buffer (0x800 bytes) */
+extern u8 *D_00008BC0; /* UMD_AUTH.DAT buffer (0x800 bytes) */
+#if FW_VERSION == 150
+extern SceUmd9660DvdInfo D_00008900;
+#elif FW_VERSION == 151
+extern SceUmd9660DvdInfo D_00008880;
+#define D_00008900 D_00008880
+#else
+extern SceUmd9660DvdInfo D_00008C00;
+#define D_00008900 D_00008C00
+#endif
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00005908(const char *name);
+s32 sceAtaWaitBusBusyIE(void);
+s32 sceKernelDcacheWritebackInvalidateRange(const void *p, SceSize size);
+s32 sceKernelDelayThread(u32 usec);
+s32 sceUmdExecModSelectCmd(SceUmdDrive *umd, SceUmdModeCmd *cmd, void *buf);
+s32 sceUmdExecModSenseCmd(SceUmdDrive *umd, SceUmdModeCmd *cmd, void *buf);
+s32 sceUmdExecRead10Cmd(SceUmdDrive *umd, void *cmd, void *first, u32 size, void *buf, void *last, s32 mode);
+s32 sceUmdGetDriveStatus(void);
+s32 sceUmdManActivate(s32 mode);
+s32 sceUmdManMediaPresent(s32 unit);
+#endif
 
 #endif
