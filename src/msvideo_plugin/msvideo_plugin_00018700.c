@@ -898,9 +898,7 @@ void func_00019E54(struct Ui19E54 *);
 
 #define CAST_TYPE_195FC(fn, expr) \
     ((expr) != 0 && ((paf::PhWidget *)(expr))->vIsInherit(fn()) ? (paf::PhWidget *)(expr) : (paf::PhWidget *)0)
-#endif
 
-#if FW_VERSION == 100
 void Self195FC::Method_195FC() {
     if (this->f20 == 0) {
         return;
@@ -990,7 +988,7 @@ void Self195FC::Method_195FC() {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000195FC);
 #endif
 

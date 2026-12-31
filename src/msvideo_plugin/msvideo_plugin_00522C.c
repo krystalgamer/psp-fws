@@ -574,9 +574,7 @@ struct Obj5A70 {
     TextWidget5A70 *f24;
     TextWidget5A70 *f28;
 };
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_00005A70(Obj5A70 *obj) {
     u16 buf[0x100];
     Info5A70 info;
@@ -619,7 +617,7 @@ extern "C" void func_00005A70(Obj5A70 *obj) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 271)
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005A70);
 #endif
 
@@ -895,7 +893,7 @@ struct Glob6080 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_00006080(MsvPageCtl *obj) {
     vsh::BusyIcon_Inc();
     s32 w = scePaf_BB3CBD19((s32)obj->view, (s32)D_000619EC, -1);
@@ -918,7 +916,7 @@ extern "C" void func_00006080(MsvPageCtl *obj) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 280
+#if FW_VERSION >= 150 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006080);
 #endif
 
@@ -2868,7 +2866,7 @@ struct Obj8898 {
 typedef void (*PhCb8898)(paf::PhWidget *, paf::PhEvent *, void *);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION < 152
 void Obj8898::Method_8898() {
     BtnTbl8898 tbl = D_00061F5C;
     this->m14->SetCallBack(0x10001, (PhCb8898)func_00008F8C, this);
@@ -2923,7 +2921,7 @@ void Obj8898::Method_8898() {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 152 && FW_VERSION < 280)
+#if FW_VERSION >= 152 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00008898);
 #endif
 
@@ -7660,7 +7658,63 @@ struct PhAppear1028C : public paf::PhAppear {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000DB20);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 280
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062854);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062858);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_0006285C);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062860);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062864);
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0001028C);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000FAD8);
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN14Class_000628C0D1Ev);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN14Class_000628C0D0Ev);
+#endif
+
+#if FW_VERSION == 103
+struct SurfObjF630 {
+    virtual void v00();
+    virtual void v04();
+    s32 refcnt;
+    s32 mode08;
+    u8 pad0C[0xC];
+    s32 w18;
+    s32 h1C;
+    s32 order20;
+};
+#endif
+
+#if FW_VERSION == 150
+struct SurfObjF630 {
+    virtual void v00();
+    virtual void v04();
+    s32 refcnt;
+    s32 mode08;
+    u8 pad0C[0xC];
+    s32 w18;
+    s32 h1C;
+    s32 order20;
+};
+#endif
+
+#if FW_VERSION < 152
 Class_000628C0::Class_000628C0(paf::PhWidget *parent, paf::PhAppear *appear)
     : PhWidget(parent, appear ? appear : new PhAppear1028C(this)) {
     flags |= 0x590;
@@ -7689,38 +7743,8 @@ Class_000628C0::Class_000628C0(paf::PhWidget *parent, paf::PhAppear *appear)
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000DB20);
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 280
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062854);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062858);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_0006285C);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062860);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00522C", D_00062864);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0001028C);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000FAD8);
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000E200);
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN14Class_000628C0D1Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", _ZN14Class_000628C0D0Ev);
 #endif
 
 #if FW_VERSION < 250
@@ -8194,17 +8218,6 @@ void Obj110C8::OnPress(s32 idx, void *arg2) {
 #endif
 
 #if FW_VERSION == 103
-struct SurfObjF630 {
-    virtual void v00();
-    virtual void v04();
-    s32 refcnt;
-    s32 mode08;
-    u8 pad0C[0xC];
-    s32 w18;
-    s32 h1C;
-    s32 order20;
-};
-
 struct RCPtrF630 {
     bool ok() const { return p != 0; }
     SurfObjF630 *p;
@@ -8249,17 +8262,6 @@ void Obj110C8::OnPress(s32 idx, void *arg2) {
 #endif
 
 #if FW_VERSION == 150
-struct SurfObjF630 {
-    virtual void v00();
-    virtual void v04();
-    s32 refcnt;
-    s32 mode08;
-    u8 pad0C[0xC];
-    s32 w18;
-    s32 h1C;
-    s32 order20;
-};
-
 struct RCPtrF630 {
     bool ok() const { return p != 0; }
     SurfObjF630 *p;
