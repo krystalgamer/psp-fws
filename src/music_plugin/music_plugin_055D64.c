@@ -3,7 +3,7 @@
 /* lang: c++ */
 /* cflags: -O2 */
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #endif
 
@@ -151,18 +151,6 @@ void func_00056BE4(s32 arg0) {
 
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_00056BEC);
-
-Class_00061108::Class_00061108() : unk4(0), unk8(0) {
-}
-
-Class_00061108::Class_00061108(s32 arg1, s32 arg2) {
-    this->unk4 = arg1;
-    this->unk8 = arg2;
-}
-
-Class_00061108::~Class_00061108() {
-}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -187,8 +175,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_055D64", D_00065448);
 INCLUDE_RODATA("nonmatchings/music_plugin_055D64", D_000610E0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_055D64", D_000610F0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_00056E08);
 
 extern "C" void func_0004FFF8(void *);
 #endif
@@ -629,9 +615,7 @@ struct Obj56BEC {
     Class_00061128 *unk8;
     s32 Method_56BEC(s32 a1, s32 a2, s32 *a3, s32 *a4, u8 *outFlag, s32 *outErr);
 };
-#endif
 
-#if FW_VERSION == 100
 s32 Obj56BEC::Method_56BEC(s32 a1, s32 a2, s32 *a3, s32 *a4, u8 *outFlag, s32 *outErr) {
     if (this->unk0 == 0 || this->unk4 == 0 || this->unk8 == 0) {
         *outErr = -1;
@@ -673,6 +657,21 @@ s32 Obj56BEC::Method_56BEC(s32 a1, s32 a2, s32 *a3, s32 *a4, u8 *outFlag, s32 *o
     return 1;
 }
 
+#if FW_VERSION >= 103
+Class_00061108::Class_00061108() : unk4(0), unk8(0) {
+}
+
+Class_00061108::Class_00061108(s32 arg1, s32 arg2) {
+    this->unk4 = arg1;
+    this->unk8 = arg2;
+}
+
+Class_00061108::~Class_00061108() {
+}
+#endif
+#endif
+
+#if FW_VERSION == 100
 Class_00061108::Class_00061108() : unk4(0), unk8(0) {
 }
 
@@ -700,9 +699,7 @@ extern "C" {
 s32 func_0004BD18(s32, s32, s32);
 s32 func_0004BF64(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 }
-#endif
 
-#if FW_VERSION == 100
 s32 Obj56E08::SeekMs(s32 ms_, s32 a2, s32 *a3, s32 *a4, s32 *err) {
     Obj56E08 *self = this;
     u32 ms = (u32) ms_;

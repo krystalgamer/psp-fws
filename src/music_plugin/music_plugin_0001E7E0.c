@@ -1315,9 +1315,14 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D0C0);
 INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D0E8);
 
 extern "C" const char D_0005D10C[0x2C] = "UMDAudioPowerSaverTimerThread";
+#endif
+
+#if FW_VERSION < 201
 extern "C" s32 func_0002DCD4(const char *, void *, void *, s32, void *, s32, s32);
 extern "C" s32 func_0001E3D0(s32 arg0, s32 **arg1);
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0001E324(s32 *arg0) {
     s32 *self = arg0;
     return func_0002DCD4(D_0005D10C, arg0 + 2, (void *) func_0001E3D0, 4, &self, 0x64, 0x1000);
@@ -1614,7 +1619,9 @@ again:
 out:
     func_0002DC98((s32) timer->mutex);
 }
+#endif
 
+#if FW_VERSION < 201
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #endif
 

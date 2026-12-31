@@ -4,7 +4,7 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern char D_0005F850[];
 struct VAlloc3F708 { u8 dummy; };
 struct VStr3F708 {
@@ -33,7 +33,6 @@ extern "C" VStr3F708 func_0003F708(Obj3F708 *a0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_03F708", func_0003F708);
 
 extern "C" s32 func_0003F77C(MusicMainObj *arg0, s32 arg1, s32 arg2) {
     s32 ret = 0x100A;

@@ -7,28 +7,6 @@
 #include "k1.h"
 #include "impose_decls.h"
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-static inline void impFillLine(s32 x, s32 y, s32 width, u64 fill) {
-    u64 *dst = (u64 *)&G_IMPOSE->vram[G_IMPOSE->stride * y + x];
-    s32 i;
-    for (i = 0; i < width / 4; i++) {
-        *dst++ = fill;
-    }
-}
-
-static inline void impBlit12(s32 x, s32 y, u64 *src) {
-    u64 *dst = (u64 *)&G_IMPOSE->vram[G_IMPOSE->stride * y + x];
-    s32 i;
-    s32 j;
-    for (j = 0; j < 15; j++) {
-        for (i = 0; i < 3; i++) {
-            *dst++ = *src++;
-        }
-        dst += (G_IMPOSE->stride - 12) / 4;
-    }
-}
-#endif
-
 #if FW_VERSION < 282
 s32 func_00000000(u32 arg0) {
     return sceKernelSetEventFlag(*D_00018648, arg0);
@@ -1015,12 +993,7 @@ s32 sceImposeGetBatteryIconStatus(s32 *isCharging, s32 *iconStatus) {
         status = 0;
     } else {
         s32 i;
-#if FW_VERSION == 150
         s32 *tbl = D_0000F07C;
-#else
-        extern s32 D_0000F01C[];
-        s32 *tbl = D_0000F01C;
-#endif
         for (i = 0; i < 3; i++) {
             if (G_IMPOSE->unk34 >= tbl[i])
                 break;
@@ -2067,7 +2040,50 @@ s32 sceImposeResume(void)
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/impose", func_0000131C);
+s32 func_0000131C(s32 ev, char *name, void *param, s32 *result) {
+    u32 pad[4];
+
+    switch (ev) {
+    case 0x200:
+        if (G_IMPOSE->unk90 == 0) {
+            G_IMPOSE->unk8C = 1;
+            func_00000000(8);
+            do {
+                sceKernelDelayThread(100000);
+            } while (G_IMPOSE->unk8C != 0);
+        }
+        break;
+    case 0x400:
+        sceImposeSuspend();
+        break;
+    case 0x402:
+        if (G_IMPOSE->unk90 != 0) {
+            s32 elapsed = sceKernelGetSystemTimeLow() - G_IMPOSE->unkC0;
+            if (elapsed < 5000000) {
+                return -1;
+            }
+            sceDisplayDisable();
+        }
+        sceKernelDisableSubIntr(0x1E, 0x14);
+        break;
+    case 0x1000F:
+        sceImposeResume();
+        break;
+    case 0x100000:
+        sceCtrlPeekBufferPositive(pad, 1);
+        if (pad[1] & 0x80000) {
+            G_IMPOSE->unk40 = 1;
+        } else {
+            G_IMPOSE->unk40 = 0;
+        }
+        G_IMPOSE->unk98 = 100;
+        G_IMPOSE->unk9C = 1;
+        G_IMPOSE->unkB0 = 0;
+        G_IMPOSE->unk74_102 = 1;
+        break;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 102
@@ -2257,7 +2273,38 @@ void func_00001C30(void) {
 INCLUDE_ASM("nonmatchings/impose", func_00001C30);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION == 152
+void func_00001CB8(s32 arg0) {
+    s32 i;
+
+    if (G_IMPOSE->unkE0 != 0) {
+        if (G_IMPOSE->unkE0 == 1 && arg0 != 0) {
+            sceCtrlSetButtonIntercept(0x10000, 2);
+            G_IMPOSE->unkE0 = 2;
+        }
+        return;
+    }
+    G_IMPOSE->unkE4 = 0;
+    G_IMPOSE->unkE8 = 0;
+    for (i = 0; i < 32; i++) {
+        s32 ret = sceCtrlGetButtonIntercept(1 << i);
+        if (ret == 1) {
+            G_IMPOSE->unkE4 |= (1 << i);
+        } else if (ret == 2) {
+            G_IMPOSE->unkE8 |= (1 << i);
+        }
+    }
+    sceCtrlSetButtonIntercept(0xFFFF, 1);
+    if (arg0 != 0) {
+        sceCtrlSetButtonIntercept(0x10000, 2);
+        G_IMPOSE->unkE0 = 2;
+    } else {
+        G_IMPOSE->unkE0 = 1;
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", func_00001CB8);
 #endif
 
@@ -3520,109 +3567,8 @@ INCLUDE_ASM("nonmatchings/impose", func_000027AC);
 INCLUDE_ASM("nonmatchings/impose", func_00002D08);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-void func_00002B0C(void)
-{
-    if (G_IMPOSE->unkA8 % 20 < 12) {
-#if FW_VERSION < 150
-        impBlit(226, 123, 28, 25, D_00005D80);
-#elif FW_VERSION == 150
-        impBlit(226, 123, 28, 25, D_00007110);
-#else
-        impBlit(226, 123, 28, 25, D_000070B0);
-#endif
-    } else {
-        impFill(226, 123, 28, 25);
-    }
-}
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/impose", func_00002B0C);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-void func_00002010(u32 cur, u32 prev)
-{
-    if (G_IMPOSE->unk58 == 0)
-        return;
-    if (cur & 0x20000)
-        return;
-    if ((cur & 0x10000) && !(G_IMPOSE->unk58_102 & 1) && !(G_IMPOSE->unk60 & 0x10000)) {
-        if (G_IMPOSE->unk58 & 0x10) {
-            if (G_IMPOSE->unk78 < 4)
-                return;
-            func_00000B5C(0);
-        } else {
-            func_00000B5C(1);
-        }
-    }
-    if ((prev & 0x1000000) && !(cur & 0x1000000) && !(G_IMPOSE->unk58_102 & 2))
-        func_00000B5C(1);
-    if ((cur & 0x400000) && !(G_IMPOSE->unk60 & 0x400000)) {
-        G_IMPOSE->unkB8 = 0;
-        G_IMPOSE->unk74 |= 0x400000;
-    }
-    if ((cur & 0x800000) && !(G_IMPOSE->unk60 & 0x800000)) {
-        G_IMPOSE->unkBC = 0;
-        G_IMPOSE->unk74 |= 0x800000;
-    }
-}
-
-void func_00002160(s32 arg0) {
-    if ((G_IMPOSE->unk58 != 0) && !(arg0 & 0x20000)) {
-        if (arg0 & 0x100000) {
-            G_IMPOSE->unk74 = (s32) (G_IMPOSE->unk74 | 0x100000);
-        }
-        if (arg0 & 0x200000) {
-            G_IMPOSE->unk7C = 0;
-            G_IMPOSE->unk74 = (s32) (G_IMPOSE->unk74 | 0x200000);
-        }
-        G_IMPOSE->unkB4 = 0;
-    }
-}
-#endif
-
-#if FW_VERSION == 103
-void func_00001E78(s32 arg0) {
-    if (arg0 & 0x80000) {
-        G_IMPOSE->unk40 = 1;
-    } else {
-        G_IMPOSE->unk40 = 0;
-    }
-    if (G_IMPOSE->unk74_102 == 0) {
-        func_00000000(0x20U);
-    }
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00002A08(u32 cur, u32 prev)
-{
-    if (G_IMPOSE->unk58 == 0)
-        return;
-    if ((prev & 0x1000000) && !(cur & 0x1000000) && !(G_IMPOSE->unk58_150_0 & 2))
-        func_00000DFC(1);
-    if (cur & 0x20000)
-        return;
-    if ((cur & 0x10000) && !(G_IMPOSE->unk58_150_0 & 1) && !(G_IMPOSE->unk60 & 0x10000)) {
-        if (G_IMPOSE->unk58 & 0x10) {
-            if (G_IMPOSE->unk78 < 4)
-                return;
-            func_00000DFC(0);
-        } else {
-            func_00000DFC(1);
-        }
-    }
-    if ((cur & 0x400000) && !(G_IMPOSE->unk60 & 0x400000)) {
-        G_IMPOSE->unkB8 = 0;
-        G_IMPOSE->unk74 |= 0x400000;
-    }
-    if ((cur & 0x800000) && !(G_IMPOSE->unk60 & 0x800000)) {
-        G_IMPOSE->unkBC = 0;
-        G_IMPOSE->unk74 |= 0x800000;
-    }
-}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -3659,21 +3605,6 @@ void func_00002B54(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00002B54(s32 arg0) {
-    if ((G_IMPOSE->unk58 != 0) && !(arg0 & 0x20000)) {
-        if (arg0 & 0x100000) {
-            G_IMPOSE->unk74 = (s32) (G_IMPOSE->unk74 | 0x100000);
-        }
-        if (arg0 & 0x200000) {
-            G_IMPOSE->unk7C = 0;
-            G_IMPOSE->unk74 = (s32) (G_IMPOSE->unk74 | 0x200000);
-        }
-        G_IMPOSE->unkB4 = 0;
-    }
-}
-#endif
-
 #if FW_VERSION >= 270 && FW_VERSION < 282
 void func_00002BB4(s32 arg0) {
     if (arg0 & 0x80000) {
@@ -3704,40 +3635,6 @@ void func_00002BB4(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00002BB4(s32 arg0) {
-    if (arg0 & 0x80000) {
-        G_IMPOSE->unk40_150_0 = 1;
-    } else {
-        G_IMPOSE->unk40_150_0 = 0;
-    }
-    if (G_IMPOSE->unk74_150_0 != 0) {
-
-    } else {
-        func_00000000(0x20U);
-    }
-}
-
-void func_00002C10(u32 flags, s32 reset)
-{
-    if (flags & 1) {
-        scePowerSetIdleCallback(0, 0, 0, NULL, NULL);
-        if (reset == 0)
-            return;
-        if (G_IMPOSE->unk50 != 0)
-            scePowerSetIdleCallback(0, 0, G_IMPOSE->unk50 * 1000000, func_00004A08, NULL);
-    }
-    if (flags & 2) {
-        scePowerSetIdleCallback(1, 0, 0, NULL, NULL);
-        scePowerSetIdleCallback(2, 0, 0, NULL, NULL);
-        if (reset != 0 && G_IMPOSE->unk54 != 0) {
-            scePowerSetIdleCallback(1, 0x100, 60000000, func_00004590, NULL);
-            scePowerSetIdleCallback(2, 0x100, G_IMPOSE->unk54 * 1000000, func_00004604, NULL);
-        }
-    }
-}
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", func_00002C10);
 #endif
@@ -3748,54 +3645,10 @@ INCLUDE_ASM("nonmatchings/impose", func_00002F3C);
 INCLUDE_ASM("nonmatchings/impose", func_0000341C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 201 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/impose", func_00002D54);
 
 INCLUDE_ASM("nonmatchings/impose", func_00003224);
-#endif
-
-#if FW_VERSION == 102
-void func_00001E78(s32 arg0) {
-    if (arg0 & 0x80000) {
-        G_IMPOSE->unk40 = 1;
-    } else {
-        G_IMPOSE->unk40 = 0;
-    }
-    func_00000000(0x20U);
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-void func_00001EC0(u32 flags, s32 reset)
-{
-    if (flags & 1) {
-        scePowerSetIdleCallback(0, 0, 0, NULL, NULL);
-        if (reset == 0)
-            return;
-        if (G_IMPOSE->unk50 != 0)
-            scePowerSetIdleCallback(0, 0, G_IMPOSE->unk50 * 1000000, func_00004A08, NULL);
-    }
-    if (flags & 2) {
-        scePowerSetIdleCallback(1, 0, 0, NULL, NULL);
-        scePowerSetIdleCallback(2, 0, 0, NULL, NULL);
-        if (reset != 0 && G_IMPOSE->unk54 != 0) {
-            scePowerSetIdleCallback(1, 0x100, 60000000, func_00003B48, NULL);
-            scePowerSetIdleCallback(2, 0x100, G_IMPOSE->unk54 * 1000000, func_00003BB0, NULL);
-        }
-    }
-}
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/impose", func_00002428);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/impose", func_0000234C);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/impose", func_00002890);
 #endif
 
 #if FW_VERSION >= 282 && FW_VERSION < 330
@@ -3865,254 +3718,16 @@ INCLUDE_ASM("nonmatchings/impose", func_00003DA4);
 INCLUDE_ASM("nonmatchings/impose", func_00004280);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-void func_00003A90(s32 x, s32 y, s32 width, s32 height, u64 *src)
-{
-    u64 *dst = (u64 *)&G_IMPOSE->vram[G_IMPOSE->stride * y + x];
-    s32 i;
-    s32 j;
-    for (j = 0; j < height; j++) {
-        for (i = 0; i < width / 4; i += 2) {
-            dst[0] = src[0];
-            dst[1] = src[1];
-            dst += 2;
-            src += 2;
-        }
-        dst += (G_IMPOSE->stride - width) / 4;
-    }
-}
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/impose", func_00003A90);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-void func_00003B40(s32 x, s32 y, s32 width, s32 height)
-{
-    u64 *dst = (u64 *)&G_IMPOSE->vram[G_IMPOSE->stride * y + x];
-    s32 i;
-    s32 j;
-#if FW_VERSION == 100
-    u64 fill = 0xEDC6EDC6EDC6EDC6ULL;
-#else
-    u64 fill = 0x9CE79CE79CE79CE7ULL;
-#endif
-    for (j = 0; j < height; j++) {
-        for (i = 0; i < width / 4; i += 2) {
-            dst[0] = fill;
-            dst[1] = fill;
-            dst += 2;
-        }
-        dst += (G_IMPOSE->stride - width) / 4;
-    }
-}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/impose", func_00003B40);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_00003BE8(void) {
-    s32 i;
-
-    if (G_IMPOSE->unk28 != 0 && !(G_IMPOSE->unk6C & 0x40)) {
-        if (G_IMPOSE->unk7C != 0) {
-            if (G_IMPOSE->unk7C % 60 < 36) {
-                impBlit(0x1AA, 0xE0, 0x34, 0x18, D_00017C88);
-            } else {
-                impFill(0x1AA, 0xE0, 0x34, 0x18);
-            }
-            G_IMPOSE->unk7C++;
-            if (G_IMPOSE->unk7C >= 120) {
-                G_IMPOSE->unk7C = 0;
-            }
-        } else {
-            impBlit(0x1AA, 0xE0, 0x34, 0x18, D_00017C88);
-            G_IMPOSE->unk6C |= 0x40;
-        }
-    }
-
-    if (!(G_IMPOSE->unk6C & 0x20)) {
-        if (G_IMPOSE->unk20 == 0) {
-            func_00003A90(0x1C, 0xDF, 0x20, 0x1C, D_0000C1E8);
-        } else {
-            func_00003A90(0x1C, 0xDF, 0x20, 0x1C, D_0000C8E8);
-        }
-        G_IMPOSE->unk6C |= 0x20;
-    }
-
-    if (G_IMPOSE->unk20 == 0) {
-        if (!(G_IMPOSE->unk6C & 2)) {
-            for (i = 0; i < 15; i++) {
-                if (i < G_IMPOSE->unk1C) {
-                    func_00003A90(0x3E + i * 12, 0xDF, 8, 24, D_00017988);
-                } else {
-                    func_00003A90(0x3E + i * 12, 0xDF, 8, 24, D_00017B08);
-                }
-            }
-            G_IMPOSE->unk6C |= 2;
-            return 1;
-        } else if (!(G_IMPOSE->unk6C & 4)) {
-            for (i = 15; i < 30; i++) {
-                if (i < G_IMPOSE->unk1C) {
-                    func_00003A90(0x3E + i * 12, 0xDF, 8, 24, D_00017988);
-                } else {
-                    func_00003A90(0x3E + i * 12, 0xDF, 8, 24, D_00017B08);
-                }
-            }
-            G_IMPOSE->unk6C |= 4;
-            return 1;
-        }
-    } else {
-        if (!(G_IMPOSE->unk6C & 2)) {
-            impFill(0x3E, 0xDF, 0xB4, 0x18);
-            G_IMPOSE->unk6C |= 2;
-            return 1;
-        } else if (!(G_IMPOSE->unk6C & 4)) {
-            impFill(0xF2, 0xDF, 0xB4, 0x18);
-            G_IMPOSE->unk6C |= 4;
-            return 1;
-        }
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 102 || (FW_VERSION >= 201 && FW_VERSION < 310)
-#if FW_VERSION == 102
-extern u8 D_00019668[];
-extern u8 D_0000C868[];
-extern u8 D_0000CF68[];
-extern u8 D_00019368[];
-extern u8 D_000194E8[];
-s32 func_00003BE8(void) {
-    s32 i;
-
-    if (G_IMPOSE->unk28 != 0 && !(G_IMPOSE->unk6C & 0x40)) {
-        if (G_IMPOSE->unk7C != 0) {
-            if (G_IMPOSE->unk7C % 60 < 36) {
-                impBlit(0x1AA, 0xE0, 0x34, 0x18, D_00019668);
-            } else {
-                impFill(0x1AA, 0xE0, 0x34, 0x18);
-            }
-            G_IMPOSE->unk7C++;
-            if (G_IMPOSE->unk7C >= 120) {
-                G_IMPOSE->unk7C = 0;
-            }
-        } else {
-            impBlit(0x1AA, 0xE0, 0x34, 0x18, D_00019668);
-            G_IMPOSE->unk6C |= 0x40;
-        }
-    }
-
-    if (!(G_IMPOSE->unk6C & 0x20)) {
-        if (G_IMPOSE->unk20 == 0) {
-            func_00003A90(0x1C, 0xDF, 0x20, 0x1C, D_0000C868);
-        } else {
-            func_00003A90(0x1C, 0xDF, 0x20, 0x1C, D_0000CF68);
-        }
-        G_IMPOSE->unk6C |= 0x20;
-    }
-
-    if (G_IMPOSE->unk20 == 0) {
-        if (!(G_IMPOSE->unk6C & 2)) {
-            for (i = 0; i < 15; i++) {
-                if (i < G_IMPOSE->unk1C) {
-                    func_00003A90(0x3E + i * 12, 0xDF, 8, 24, D_00019368);
-                } else {
-                    func_00003A90(0x3E + i * 12, 0xDF, 8, 24, D_000194E8);
-                }
-            }
-            G_IMPOSE->unk6C |= 2;
-            return 1;
-        } else if (!(G_IMPOSE->unk6C & 4)) {
-            for (i = 15; i < 30; i++) {
-                if (i < G_IMPOSE->unk1C) {
-                    func_00003A90(0x3E + i * 12, 0xDF, 8, 24, D_00019368);
-                } else {
-                    func_00003A90(0x3E + i * 12, 0xDF, 8, 24, D_000194E8);
-                }
-            }
-            G_IMPOSE->unk6C |= 4;
-            return 1;
-        }
-    } else {
-        if (!(G_IMPOSE->unk6C & 2)) {
-            impFill(0x3E, 0xDF, 0xB4, 0x18);
-            G_IMPOSE->unk6C |= 2;
-            return 1;
-        } else if (!(G_IMPOSE->unk6C & 4)) {
-            impFill(0xF2, 0xDF, 0xB4, 0x18);
-            G_IMPOSE->unk6C |= 4;
-            return 1;
-        }
-    }
-    return 0;
-}
-#else
+#if FW_VERSION >= 201 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/impose", func_00003BE8);
-#endif
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-s32 func_000040DC(void)
-{
-    s32 ret = 0;
-
-    if (!(G_IMPOSE->unk6C & 1)) {
-        func_00000298(1);
-        func_00003C58();
-        if (G_IMPOSE->unk20 != 0) {
-            G_IMPOSE->unk80 -= 21;
-            if (G_IMPOSE->unk80 & 1) {
-#if FW_VERSION < 150
-                impBlit(G_IMPOSE->unk80 - 1, 5, 16, 17, D_00006D98);
-#else
-                impBlit(G_IMPOSE->unk80 - 1, 5, 16, 17, D_00008128);
-#endif
-            } else {
-#if FW_VERSION == 102
-                impBlit(G_IMPOSE->unk80, 5, 16, 17, D_00006B78);
-#elif FW_VERSION == 103
-                impBlit(G_IMPOSE->unk80, 5, 16, 17, D_000071F8);
-#else
-                impBlit(G_IMPOSE->unk80, 5, 16, 17, D_00007F08);
-#endif
-            }
-        }
-        if (G_IMPOSE->unk24 != 0) {
-            G_IMPOSE->unk80 -= 29;
-            if (G_IMPOSE->unk80 & 1) {
-#if FW_VERSION < 150
-                func_00003A90(G_IMPOSE->unk80 - 1, 7, 24, 12, (u64 *)D_00006938);
-#else
-                func_00003A90(G_IMPOSE->unk80 - 1, 7, 24, 12, (u64 *)D_00007CC8);
-#endif
-            } else {
-#if FW_VERSION < 150
-                func_00003A90(G_IMPOSE->unk80, 7, 24, 12, (u64 *)D_000066F8);
-#else
-                func_00003A90(G_IMPOSE->unk80, 7, 24, 12, (u64 *)D_00007A88);
-#endif
-            }
-        }
-        G_IMPOSE->unk6C |= 1;
-        if (G_IMPOSE->unk4C != 0) {
-            G_IMPOSE->unk6C &= ~0x80;
-        }
-        ret = 1;
-    }
-    if (G_IMPOSE->unk4C != 0) {
-#if FW_VERSION < 150
-        func_000044CC();
-#else
-        func_0000553C();
-#endif
-    }
-    return ret;
-}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 310
@@ -4328,271 +3943,16 @@ INCLUDE_RODATA("nonmatchings/impose", D_0000F68C);
 INCLUDE_RODATA("nonmatchings/impose", D_0000F4BC);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 310
-#if FW_VERSION < 150
-extern u8 D_00007638[];
-s32 func_000042F0(void) {
-    switch (G_IMPOSE->unk78) {
-    case 0:
-        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
-        G_IMPOSE->unkAC += 4;
-        G_IMPOSE->unk78++;
-        break;
-    case 1:
-        impFillLine(0x50, 0x8B - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x84, 0x140, 0x9CE79CE79CE79CE7ULL);
-        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
-        G_IMPOSE->unkAC += 5;
-        G_IMPOSE->unk78++;
-        break;
-    case 2:
-        impFillLine(0x50, 0x8C - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x83, 0x140, 0x9CE79CE79CE79CE7ULL);
-        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
-        G_IMPOSE->unkAC += 5;
-        if (G_IMPOSE->unkAC >= 0x27) {
-            G_IMPOSE->unk78++;
-        }
-        break;
-    case 3:
-        impFillLine(0x50, 0x8C - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x83, 0x140, 0x9CE79CE79CE79CE7ULL);
-        G_IMPOSE->unkAC = 0;
-        G_IMPOSE->unk78++;
-        if (!(G_IMPOSE->unk6C & 0x10)) {
-            func_00003A90(0x50, 0x60, 0x148, 9, D_00007638);
-            func_00003A90(0x50, 0xAF, 0x148, 9, D_00007638);
-            G_IMPOSE->unk6C |= 0x10;
-        }
-        break;
-    case 4:
-    default:
-        if (!(G_IMPOSE->unk6C & 0x10)) {
-            func_00003A90(0x50, 0x60, 0x148, 9, D_00007638);
-            func_00003A90(0x50, 0xAF, 0x148, 9, D_00007638);
-            G_IMPOSE->unk6C |= 0x10;
-        }
-        return 1;
-    }
-    return 0;
-}
-#else
-#if FW_VERSION == 150
-extern u8 D_00008348[];
-s32 func_000042F0(void) {
-    switch (G_IMPOSE->unk78) {
-    case 0:
-        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
-        G_IMPOSE->unkAC += 4;
-        G_IMPOSE->unk78++;
-        break;
-    case 1:
-        impFillLine(0x50, 0x8B - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x84, 0x140, 0x9CE79CE79CE79CE7ULL);
-        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
-        G_IMPOSE->unkAC += 5;
-        G_IMPOSE->unk78++;
-        break;
-    case 2:
-        impFillLine(0x50, 0x8C - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x83, 0x140, 0x9CE79CE79CE79CE7ULL);
-        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
-        G_IMPOSE->unkAC += 5;
-        if (G_IMPOSE->unkAC >= 0x27) {
-            G_IMPOSE->unk78++;
-        }
-        break;
-    case 3:
-        impFillLine(0x50, 0x8C - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x83, 0x140, 0x9CE79CE79CE79CE7ULL);
-        G_IMPOSE->unkAC = 0;
-        G_IMPOSE->unk78++;
-        if (!(G_IMPOSE->unk6C & 0x10)) {
-            func_00003A90(0x50, 0x60, 0x148, 9, D_00008348);
-            func_00003A90(0x50, 0xAF, 0x148, 9, D_00008348);
-            G_IMPOSE->unk6C |= 0x10;
-        }
-        break;
-    case 4:
-    default:
-        if (!(G_IMPOSE->unk6C & 0x10)) {
-            func_00003A90(0x50, 0x60, 0x148, 9, D_00008348);
-            func_00003A90(0x50, 0xAF, 0x148, 9, D_00008348);
-            G_IMPOSE->unk6C |= 0x10;
-        }
-        return 1;
-    }
-    return 0;
-}
-#else
-#if FW_VERSION == 151
-extern u8 D_000082E8[];
-s32 func_000042F0(void) {
-    switch (G_IMPOSE->unk78) {
-    case 0:
-        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
-        G_IMPOSE->unkAC += 4;
-        G_IMPOSE->unk78++;
-        break;
-    case 1:
-        impFillLine(0x50, 0x8B - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x84, 0x140, 0x9CE79CE79CE79CE7ULL);
-        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
-        G_IMPOSE->unkAC += 5;
-        G_IMPOSE->unk78++;
-        break;
-    case 2:
-        impFillLine(0x50, 0x8C - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x83, 0x140, 0x9CE79CE79CE79CE7ULL);
-        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
-        G_IMPOSE->unkAC += 5;
-        if (G_IMPOSE->unkAC >= 0x27) {
-            G_IMPOSE->unk78++;
-        }
-        break;
-    case 3:
-        impFillLine(0x50, 0x8C - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x83, 0x140, 0x9CE79CE79CE79CE7ULL);
-        G_IMPOSE->unkAC = 0;
-        G_IMPOSE->unk78++;
-        if (!(G_IMPOSE->unk6C & 0x10)) {
-            func_00003A90(0x50, 0x60, 0x148, 9, D_000082E8);
-            func_00003A90(0x50, 0xAF, 0x148, 9, D_000082E8);
-            G_IMPOSE->unk6C |= 0x10;
-        }
-        break;
-    case 4:
-    default:
-        if (!(G_IMPOSE->unk6C & 0x10)) {
-            func_00003A90(0x50, 0x60, 0x148, 9, D_000082E8);
-            func_00003A90(0x50, 0xAF, 0x148, 9, D_000082E8);
-            G_IMPOSE->unk6C |= 0x10;
-        }
-        return 1;
-    }
-    return 0;
-}
-#else
-#if FW_VERSION == 152
-extern u8 D_00008328[];
-s32 func_000042F0(void) {
-    switch (G_IMPOSE->unk78) {
-    case 0:
-        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
-        G_IMPOSE->unkAC += 4;
-        G_IMPOSE->unk78++;
-        break;
-    case 1:
-        impFillLine(0x50, 0x8B - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x84, 0x140, 0x9CE79CE79CE79CE7ULL);
-        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
-        G_IMPOSE->unkAC += 5;
-        G_IMPOSE->unk78++;
-        break;
-    case 2:
-        impFillLine(0x50, 0x8C - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x83, 0x140, 0x9CE79CE79CE79CE7ULL);
-        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
-        G_IMPOSE->unkAC += 5;
-        if (G_IMPOSE->unkAC >= 0x27) {
-            G_IMPOSE->unk78++;
-        }
-        break;
-    case 3:
-        impFillLine(0x50, 0x8C - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
-        impFillLine(0x50, G_IMPOSE->unkAC + 0x83, 0x140, 0x9CE79CE79CE79CE7ULL);
-        G_IMPOSE->unkAC = 0;
-        G_IMPOSE->unk78++;
-        if (!(G_IMPOSE->unk6C & 0x10)) {
-            func_00003A90(0x50, 0x60, 0x148, 9, D_00008328);
-            func_00003A90(0x50, 0xAF, 0x148, 9, D_00008328);
-            G_IMPOSE->unk6C |= 0x10;
-        }
-        break;
-    case 4:
-    default:
-        if (!(G_IMPOSE->unk6C & 0x10)) {
-            func_00003A90(0x50, 0x60, 0x148, 9, D_00008328);
-            func_00003A90(0x50, 0xAF, 0x148, 9, D_00008328);
-            G_IMPOSE->unk6C |= 0x10;
-        }
-        return 1;
-    }
-    return 0;
-}
-#else
+#if FW_VERSION >= 201 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/impose", func_000042F0);
-#endif
-#endif
-#endif
-#endif
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000043F8(s32 set, u32 mask) {
-    u32 oldK1 = shiftK1Noreorder();
-    s32 intr;
-
-    intr = sceKernelCpuSuspendIntr();
-    if (set == 0) {
-        G_IMPOSE->unk58_150_0 &= ~mask;
-    } else {
-        G_IMPOSE->unk58_150_0 |= mask;
-    }
-    sceKernelCpuResumeIntr(intr);
-    setK1(oldK1);
-}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", func_000043F8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0000447C(s32 arg0, s32 arg1) {
-    if (!(G_IMPOSE->unk58_150_0 & 2)) {
-        func_00000DFC(1);
-    }
-}
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", func_0000447C);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_000044B8(s32 arg0) {
-    u32 oldK1;
-    s32 intr;
-    s32 prev;
-
-    if ((u32)arg0 >= 2U) {
-        return 0x802C01FE;
-    }
-    if (G_IMPOSE->unk40 == arg0) {
-        return arg0;
-    }
-    oldK1 = shiftK1Noreorder();
-    intr = sceKernelCpuSuspendIntr();
-    prev = G_IMPOSE->unk40;
-    G_IMPOSE->unk40 = arg0;
-    func_00000000(0x20U);
-    sceKernelCpuResumeIntr(intr);
-    setK1(oldK1);
-    return prev;
-}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -4625,72 +3985,12 @@ INCLUDE_ASM("nonmatchings/impose", func_000048AC);
 INCLUDE_ASM("nonmatchings/impose", func_00004954);
 #endif
 
-#if FW_VERSION == 102 || FW_VERSION >= 150
+#if FW_VERSION >= 201
 void func_00004A08(s32 arg0, s32 arg1) {
     if (arg1 == 0) {
 
     } else if (scePowerIsPowerOnline() == 0) {
         scePowerRequestSuspend();
-    }
-}
-#endif
-
-#if FW_VERSION == 102
-void func_00003B48(s32 a0, s32 a1) {
-    if (a1 != 0) {
-        func_00000120(1);
-        return;
-    }
-    if (G_IMPOSE->unk84 != 0) {
-        func_00000120(0);
-        G_IMPOSE->unk70 |= 0x40000000;
-    }
-}
-
-void func_00003BB0(s32 a0, s32 a1) {
-    if (a1 == 0) {
-        if (G_IMPOSE->unk84 != 0) {
-            func_00000120(0);
-            G_IMPOSE->unk70 |= 0x40000000;
-        }
-    } else {
-        func_00000120(2);
-        G_IMPOSE->unk70 |= 0x40000000;
-    }
-}
-
-INCLUDE_ASM("nonmatchings/impose", func_00003C2C);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00004590(s32 arg0, s32 arg1) {
-    if (arg1 == 0) {
-        if (G_IMPOSE->unk84 != 0 && G_IMPOSE->brightness != 0) {
-            func_00000120(0);
-            G_IMPOSE->unk70 |= 0x40000000;
-        }
-    } else {
-        func_00000120(1);
-    }
-}
-
-void func_00004604(s32 arg0, s32 arg1) {
-    if (arg1 == 0) {
-        if (G_IMPOSE->unk84 != 0) {
-            if (func_00001E30() == 0) {
-                func_00001DAC();
-            }
-            func_00000120(0);
-            G_IMPOSE->unk70 |= 0x40000000;
-        }
-    } else {
-#if FW_VERSION == 152
-        func_00001CB8(0);
-#else
-        func_00001CD8();
-#endif
-        func_00000120(2);
-        G_IMPOSE->unk70 |= 0x40000000;
     }
 }
 #endif
@@ -4707,508 +4007,16 @@ INCLUDE_ASM("nonmatchings/impose", func_0000498C);
 INCLUDE_ASM("nonmatchings/impose", func_00004F38);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 201 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/impose", func_000046A4);
 #endif
 
-#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 270)
-#if FW_VERSION == 102
-extern u64 D_000086C8[][60];
-extern u64 D_00009988[][60];
-extern u64 D_0000B2C8[];
-extern u64 D_0000B430[];
-extern u64 D_0000B598[];
-extern u64 D_0000B700[];
-extern u64 D_0000B868[];
-extern u64 D_0000BC68[];
-extern u64 D_0000B9E8[];
-extern u64 D_0000C468[];
-void func_00003C58(void) {
-    s32 glyphs[16];
-    s32 n = 0;
-    s32 x;
-    s32 i;
-
-    if (G_IMPOSE->unk3C == 2) {
-        if (G_IMPOSE->clock.day / 10 != 0) {
-            glyphs[n++] = G_IMPOSE->clock.day / 10;
-        }
-        glyphs[n++] = G_IMPOSE->clock.day % 10;
-        glyphs[n++] = '/';
-        if (G_IMPOSE->clock.month / 10 != 0) {
-            glyphs[n++] = G_IMPOSE->clock.month / 10;
-        }
-        glyphs[n++] = G_IMPOSE->clock.month % 10;
-    } else {
-        if (G_IMPOSE->clock.month / 10 != 0) {
-            glyphs[n++] = G_IMPOSE->clock.month / 10;
-        }
-        glyphs[n++] = G_IMPOSE->clock.month % 10;
-        glyphs[n++] = '/';
-        if (G_IMPOSE->clock.day / 10 != 0) {
-            glyphs[n++] = G_IMPOSE->clock.day / 10;
-        }
-        glyphs[n++] = G_IMPOSE->clock.day % 10;
-    }
-    glyphs[n++] = ' ';
-
-    if (G_IMPOSE->unk38 == 1) {
-        s32 pm = 0;
-        if (G_IMPOSE->clock.hour >= 12) {
-            G_IMPOSE->clock.hour -= 12;
-            pm = 1;
-        }
-        if (G_IMPOSE->clock.hour / 10 != 0) {
-            glyphs[n++] = G_IMPOSE->clock.hour / 10;
-        }
-        glyphs[n++] = G_IMPOSE->clock.hour % 10;
-        glyphs[n++] = ':';
-        glyphs[n++] = G_IMPOSE->clock.minute / 10;
-        glyphs[n++] = G_IMPOSE->clock.minute % 10;
-        glyphs[n++] = '!';
-        glyphs[n++] = pm + 'A';
-    } else {
-        if (G_IMPOSE->clock.hour / 10 != 0) {
-            glyphs[n++] = G_IMPOSE->clock.hour / 10;
-        }
-        glyphs[n++] = G_IMPOSE->clock.hour % 10;
-        glyphs[n++] = ':';
-        glyphs[n++] = G_IMPOSE->clock.minute / 10;
-        glyphs[n++] = G_IMPOSE->clock.minute % 10;
-    }
-
-    glyphs[n++] = ' ';
-    glyphs[n++] = 0xFF;
-
-    x = 0;
-    for (i = 0; i < 16; i++) {
-        s32 g = glyphs[i];
-        if (g == 0 || (g >= 3 && g <= 9)) {
-            x += 12;
-        } else if (g == 1) {
-            x += 10;
-        } else if (g == 2) {
-            x += 11;
-        } else if (g == '/') {
-            x += 7;
-        } else if (g == ':') {
-            x += 6;
-        } else if (g == 'A' || g == 'B') {
-            x += 29;
-        } else if (g == ' ') {
-            x += 5;
-        } else if (g == '!') {
-            x += 1;
-        } else if (g == 0xFF) {
-            break;
-        }
-    }
-
-    if (G_IMPOSE->unk4C != 0) {
-        x = 0x1C2 - x;
-    } else {
-        x = 0x1E0 - x;
-    }
-    G_IMPOSE->unk80 = x;
-    for (i = 0; i < n; i++) {
-        s32 g = glyphs[i];
-        if (g >= 0 && g <= 9) {
-            if (x & 1) {
-                func_00003A90(x - 1, 5, 16, 15, D_00009988[g]);
-            } else {
-                func_00003A90(x, 5, 16, 15, D_000086C8[g]);
-            }
-            if (glyphs[i] == 1) {
-                x += 10;
-            } else if (glyphs[i] == 2) {
-                x += 11;
-            } else {
-                x += 12;
-            }
-        } else if (g == '/') {
-            if (x & 1) {
-                impBlit12(x - 1, 5, D_0000B598);
-            } else {
-                impBlit12(x, 5, D_0000B2C8);
-            }
-            x += 7;
-        } else if (g == ':') {
-            if (x & 1) {
-                impBlit12(x - 1, 5, D_0000B700);
-            } else {
-                impBlit12(x, 5, D_0000B430);
-            }
-            x += 6;
-        } else if (g == 'A') {
-            if (x & 1) {
-                func_00003A90(x - 1, 5, 32, 16, D_0000B9E8);
-            } else {
-                func_00003A90(x, 5, 32, 16, D_0000B868);
-            }
-            x += 29;
-        } else if (g == 'B') {
-            if (x & 1) {
-                func_00003A90(x - 1, 5, 32, 16, D_0000C468);
-            } else {
-                func_00003A90(x, 5, 32, 16, D_0000BC68);
-            }
-            x += 29;
-        } else if (g == ' ') {
-            x += 5;
-        } else if (g == '!') {
-            x += 1;
-        } else if (g == 0xFF) {
-            return;
-        }
-    }
-}
-#else
-#if FW_VERSION == 150
-extern u64 D_00009A58[][60];
-extern u64 D_0000AD18[][60];
-extern u64 D_0000BFD8[];
-extern u64 D_0000C140[];
-extern u64 D_0000C2A8[];
-extern u64 D_0000C410[];
-extern u64 D_0000C578[];
-extern u64 D_0000C978[];
-extern u64 D_0000CD78[];
-extern u64 D_0000D178[];
-void func_00003C58(void) {
-    s32 glyphs[16];
-    s32 n = 0;
-    s32 x;
-    s32 i;
-
-    if (G_IMPOSE->unk3C == 2) {
-        if (G_IMPOSE->clock.day / 10 != 0) {
-            glyphs[n++] = G_IMPOSE->clock.day / 10;
-        }
-        glyphs[n++] = G_IMPOSE->clock.day % 10;
-        glyphs[n++] = '/';
-        if (G_IMPOSE->clock.month / 10 != 0) {
-            glyphs[n++] = G_IMPOSE->clock.month / 10;
-        }
-        glyphs[n++] = G_IMPOSE->clock.month % 10;
-    } else {
-        if (G_IMPOSE->clock.month / 10 != 0) {
-            glyphs[n++] = G_IMPOSE->clock.month / 10;
-        }
-        glyphs[n++] = G_IMPOSE->clock.month % 10;
-        glyphs[n++] = '/';
-        if (G_IMPOSE->clock.day / 10 != 0) {
-            glyphs[n++] = G_IMPOSE->clock.day / 10;
-        }
-        glyphs[n++] = G_IMPOSE->clock.day % 10;
-    }
-    glyphs[n++] = ' ';
-
-    if (G_IMPOSE->unk38 == 1) {
-        s32 pm = 0;
-        if (G_IMPOSE->clock.hour >= 12) {
-            G_IMPOSE->clock.hour -= 12;
-            pm = 1;
-        }
-        if (G_IMPOSE->clock.hour / 10 != 0) {
-            glyphs[n++] = G_IMPOSE->clock.hour / 10;
-        }
-        glyphs[n++] = G_IMPOSE->clock.hour % 10;
-        glyphs[n++] = ':';
-        glyphs[n++] = G_IMPOSE->clock.minute / 10;
-        glyphs[n++] = G_IMPOSE->clock.minute % 10;
-        glyphs[n++] = '!';
-        glyphs[n++] = pm + 'A';
-    } else {
-        if (G_IMPOSE->clock.hour / 10 != 0) {
-            glyphs[n++] = G_IMPOSE->clock.hour / 10;
-        }
-        glyphs[n++] = G_IMPOSE->clock.hour % 10;
-        glyphs[n++] = ':';
-        glyphs[n++] = G_IMPOSE->clock.minute / 10;
-        glyphs[n++] = G_IMPOSE->clock.minute % 10;
-    }
-
-    glyphs[n++] = ' ';
-    glyphs[n++] = 0xFF;
-
-    x = 0;
-    for (i = 0; i < 16; i++) {
-        s32 g = glyphs[i];
-        if (g == 0 || (g >= 3 && g <= 9)) {
-            x += 12;
-        } else if (g == 1) {
-            x += 10;
-        } else if (g == 2) {
-            x += 11;
-        } else if (g == '/') {
-            x += 7;
-        } else if (g == ':') {
-            x += 6;
-        } else if (g == 'A' || g == 'B') {
-            x += 29;
-        } else if (g == ' ') {
-            x += 5;
-        } else if (g == '!') {
-            x += 1;
-        } else if (g == 0xFF) {
-            break;
-        }
-    }
-
-    if (G_IMPOSE->unk4C != 0) {
-        x = 0x1C2 - x;
-    } else {
-        x = 0x1E0 - x;
-    }
-    G_IMPOSE->unk80 = x;
-    for (i = 0; i < n; i++) {
-        s32 g = glyphs[i];
-        if (g >= 0 && g <= 9) {
-            if (x & 1) {
-                func_00003A90(x - 1, 5, 16, 15, D_0000AD18[g]);
-            } else {
-                func_00003A90(x, 5, 16, 15, D_00009A58[g]);
-            }
-            if (glyphs[i] == 1) {
-                x += 10;
-            } else if (glyphs[i] == 2) {
-                x += 11;
-            } else {
-                x += 12;
-            }
-        } else if (g == '/') {
-            if (x & 1) {
-                impBlit12(x - 1, 5, D_0000C2A8);
-            } else {
-                impBlit12(x, 5, D_0000BFD8);
-            }
-            x += 7;
-        } else if (g == ':') {
-            if (x & 1) {
-                impBlit12(x - 1, 5, D_0000C410);
-            } else {
-                impBlit12(x, 5, D_0000C140);
-            }
-            x += 6;
-        } else if (g == 'A') {
-            if (x & 1) {
-                func_00003A90(x - 1, 5, 32, 16, D_0000CD78);
-            } else {
-                func_00003A90(x, 5, 32, 16, D_0000C578);
-            }
-            x += 29;
-        } else if (g == 'B') {
-            if (x & 1) {
-                func_00003A90(x - 1, 5, 32, 16, D_0000D178);
-            } else {
-                func_00003A90(x, 5, 32, 16, D_0000C978);
-            }
-            x += 29;
-        } else if (g == ' ') {
-            x += 5;
-        } else if (g == '!') {
-            x += 1;
-        } else if (g == 0xFF) {
-            return;
-        }
-    }
-}
-#else
-#if FW_VERSION < 201
-extern u64 D_000099F8[][60];
-extern u64 D_0000ACB8[][60];
-extern u64 D_0000BF78[];
-extern u64 D_0000C0E0[];
-extern u64 D_0000C248[];
-extern u64 D_0000C3B0[];
-extern u64 D_0000C518[];
-extern u64 D_0000C918[];
-extern u64 D_0000CD18[];
-extern u64 D_0000D118[];
-void func_00003C58(void) {
-    s32 glyphs[16];
-    s32 n = 0;
-    s32 x;
-    s32 i;
-
-    if (G_IMPOSE->unk3C == 2) {
-        if (G_IMPOSE->clock.day / 10 != 0) {
-            glyphs[n++] = G_IMPOSE->clock.day / 10;
-        }
-        glyphs[n++] = G_IMPOSE->clock.day % 10;
-        glyphs[n++] = '/';
-        if (G_IMPOSE->clock.month / 10 != 0) {
-            glyphs[n++] = G_IMPOSE->clock.month / 10;
-        }
-        glyphs[n++] = G_IMPOSE->clock.month % 10;
-    } else {
-        if (G_IMPOSE->clock.month / 10 != 0) {
-            glyphs[n++] = G_IMPOSE->clock.month / 10;
-        }
-        glyphs[n++] = G_IMPOSE->clock.month % 10;
-        glyphs[n++] = '/';
-        if (G_IMPOSE->clock.day / 10 != 0) {
-            glyphs[n++] = G_IMPOSE->clock.day / 10;
-        }
-        glyphs[n++] = G_IMPOSE->clock.day % 10;
-    }
-    glyphs[n++] = ' ';
-
-    if (G_IMPOSE->unk38 == 1) {
-        s32 pm = 0;
-        if (G_IMPOSE->clock.hour >= 12) {
-            G_IMPOSE->clock.hour -= 12;
-            pm = 1;
-        }
-        if (G_IMPOSE->clock.hour / 10 != 0) {
-            glyphs[n++] = G_IMPOSE->clock.hour / 10;
-        }
-        glyphs[n++] = G_IMPOSE->clock.hour % 10;
-        glyphs[n++] = ':';
-        glyphs[n++] = G_IMPOSE->clock.minute / 10;
-        glyphs[n++] = G_IMPOSE->clock.minute % 10;
-        glyphs[n++] = '!';
-        glyphs[n++] = pm + 'A';
-    } else {
-        if (G_IMPOSE->clock.hour / 10 != 0) {
-            glyphs[n++] = G_IMPOSE->clock.hour / 10;
-        }
-        glyphs[n++] = G_IMPOSE->clock.hour % 10;
-        glyphs[n++] = ':';
-        glyphs[n++] = G_IMPOSE->clock.minute / 10;
-        glyphs[n++] = G_IMPOSE->clock.minute % 10;
-    }
-
-    glyphs[n++] = ' ';
-    glyphs[n++] = 0xFF;
-
-    x = 0;
-    for (i = 0; i < 16; i++) {
-        s32 g = glyphs[i];
-        if (g == 0 || (g >= 3 && g <= 9)) {
-            x += 12;
-        } else if (g == 1) {
-            x += 10;
-        } else if (g == 2) {
-            x += 11;
-        } else if (g == '/') {
-            x += 7;
-        } else if (g == ':') {
-            x += 6;
-        } else if (g == 'A' || g == 'B') {
-            x += 29;
-        } else if (g == ' ') {
-            x += 5;
-        } else if (g == '!') {
-            x += 1;
-        } else if (g == 0xFF) {
-            break;
-        }
-    }
-
-    if (G_IMPOSE->unk4C != 0) {
-        x = 0x1C2 - x;
-    } else {
-        x = 0x1E0 - x;
-    }
-    G_IMPOSE->unk80 = x;
-    for (i = 0; i < n; i++) {
-        s32 g = glyphs[i];
-        if (g >= 0 && g <= 9) {
-            if (x & 1) {
-                func_00003A90(x - 1, 5, 16, 15, D_0000ACB8[g]);
-            } else {
-                func_00003A90(x, 5, 16, 15, D_000099F8[g]);
-            }
-            if (glyphs[i] == 1) {
-                x += 10;
-            } else if (glyphs[i] == 2) {
-                x += 11;
-            } else {
-                x += 12;
-            }
-        } else if (g == '/') {
-            if (x & 1) {
-                impBlit12(x - 1, 5, D_0000C248);
-            } else {
-                impBlit12(x, 5, D_0000BF78);
-            }
-            x += 7;
-        } else if (g == ':') {
-            if (x & 1) {
-                impBlit12(x - 1, 5, D_0000C3B0);
-            } else {
-                impBlit12(x, 5, D_0000C0E0);
-            }
-            x += 6;
-        } else if (g == 'A') {
-            if (x & 1) {
-                func_00003A90(x - 1, 5, 32, 16, D_0000CD18);
-            } else {
-                func_00003A90(x, 5, 32, 16, D_0000C518);
-            }
-            x += 29;
-        } else if (g == 'B') {
-            if (x & 1) {
-                func_00003A90(x - 1, 5, 32, 16, D_0000D118);
-            } else {
-                func_00003A90(x, 5, 32, 16, D_0000C918);
-            }
-            x += 29;
-        } else if (g == ' ') {
-            x += 5;
-        } else if (g == '!') {
-            x += 1;
-        } else if (g == 0xFF) {
-            return;
-        }
-    }
-}
-#else
+#if FW_VERSION >= 201 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/impose", func_00003C58);
-#endif
-#endif
-#endif
-#endif
-
-#if FW_VERSION == 102
-extern const s32 D_00004D00[4];
-extern u8 D_00004EA0[];
-void func_000044CC(void) {
-    s32 tbl[4];
-    s32 i;
-
-    __builtin_memcpy(tbl, D_00004D00, sizeof(tbl));
-    if (G_IMPOSE->unk6C & 0x80) {
-        return;
-    }
-    for (i = 0; i < 4; i++) {
-        if (tbl[i] < G_IMPOSE->unk34) {
-            break;
-        }
-    }
-    if (i == 4) {
-        return;
-    }
-    if (G_IMPOSE->unk48 != 0) {
-        if (G_IMPOSE->unkA8 % 60 < 36) {
-            impBlit(450, 5, 28, 17, D_00004EA0 + i * 0x3B8);
-        } else {
-            impFill(450, 5, 28, 17);
-        }
-    } else {
-        impBlit(450, 5, 28, 17, D_00004EA0 + i * 0x3B8);
-        G_IMPOSE->unk6C |= 0x80;
-    }
-}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", func_000055FC);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/impose", func_0000553C);
 #endif
 
 #if FW_VERSION >= 350
