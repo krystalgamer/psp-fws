@@ -472,7 +472,16 @@
   "sceUmdNegateLeptonWakeup": "M2C_UNK sceUmdNegateLeptonWakeup();",
   "sceUmdRegisterReplaceCallBack": "M2C_UNK sceUmdRegisterReplaceCallBack(void (*)(s32));",
   "sceUmd_0F7E578A": "s32 sceUmd_0F7E578A();",
-  "sceUmd_3CE40626": "s32 sceUmd_3CE40626(void);"
+  "sceUmd_3CE40626": "s32 sceUmd_3CE40626(void);",
+  "func_0000E894": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 func_0000E894(SceSize args, void *argp);\n#endif",
+  "func_0000C184": "#if FW_VERSION >= 150 && FW_VERSION < 201\nvoid func_0000C184(u32 task);\n#endif",
+  "func_0000D00C": "#if FW_VERSION >= 150 && FW_VERSION < 201\nvoid func_0000D00C(u32 task);\n#endif",
+  "func_0000DECC": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 func_0000DECC(SceSize args, void *argp);\n#endif",
+  "func_0000E748": "#if FW_VERSION >= 150 && FW_VERSION < 201\nvoid func_0000E748(void);\n#endif",
+  "func_0000B500": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 func_0000B500(s32 arg);\n#endif",
+  "sceUmdManMediaPresent": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 sceUmdManMediaPresent(s32 unused);\n#endif",
+  "func_0000B39C": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 func_0000B39C(s32 arg0);\n#endif",
+  "sceUmdManGetDiscInfo_150": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 sceUmdManGetDiscInfo(s32 *info);\n#endif"
  },
  "types": {
   "D_0000D880": "#if FW_VERSION < 150\n/* argument of command 0xBB (SET CD SPEED) */\ntypedef struct {\n    u8 rotation; /* bit 0 */\n    u8 control; /* 2 bits */\n    u16 readSpeed;\n    u16 writeSpeed;\n} SceUmdSetSpeedParam;\n#if FW_VERSION == 100\nextern s32 D_0000D880;\nextern s32 D_0000EA40;\nextern s32 D_0000EA50;\ns32 func_00001D04(u32, s32);\n\ntypedef struct {\n    u16 len;\n    u8 unk2;\n    u8 unk3;\n    u8 pad4[12];\n} SceUmdEventCmd;\n\ntypedef struct {\n    u16 unk0;\n    u16 unk2;\n    u8 unk4;\n    u8 unk5;\n    u8 unk6;\n    u8 pad7[9];\n} SceUmdMkiParam;\ns32 func_00001E70(s32);\ns32 sceUmdManGetDiscInfo(s32 *);\ns32 sceUmdManInsertEjectMedia(s32);\ns32 sceUmdManRandTranslationReply(SceUmdDrive *drive, s32 a1, void *a2);\n#endif",
@@ -658,9 +667,7 @@
   "D_0001C048": "extern s32 D_0001C048;",
   "D_0001C050": "extern s32 D_0001C050;",
   "D_0001C058": "extern s32 D_0001C058;",
-  "D_0001C05C": "extern s32 D_0001C05C;"
- },
- "var": {
+  "D_0001C05C": "extern s32 D_0001C05C;",
   "D_0000FC98": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_0000FC98[]; /* \"%sERROR: %s: cmd=%x\\n\" */\n#endif",
   "D_0000FCB0": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_0000FCB0[]; /* \"umdman: \" */\n#endif",
   "D_00019B7C": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern UmdQueue D_00019B7C; /* free task items */\n#endif",
@@ -681,16 +688,5 @@
   "D_00019B90": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern UmdQItem D_00019B90[16]; /* task item pool */\n#endif",
   "D_0001884C": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern M2C_UNK D_0001884C;\n#endif",
   "D_000102BC": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_000102BC[]; /* \"datain_atapicmd\" */\n#endif"
- },
- "func": {
-  "func_0000E894": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 func_0000E894(SceSize args, void *argp);\n#endif",
-  "func_0000C184": "#if FW_VERSION >= 150 && FW_VERSION < 201\nvoid func_0000C184(u32 task);\n#endif",
-  "func_0000D00C": "#if FW_VERSION >= 150 && FW_VERSION < 201\nvoid func_0000D00C(u32 task);\n#endif",
-  "func_0000DECC": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 func_0000DECC(SceSize args, void *argp);\n#endif",
-  "func_0000E748": "#if FW_VERSION >= 150 && FW_VERSION < 201\nvoid func_0000E748(void);\n#endif",
-  "func_0000B500": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 func_0000B500(s32 arg);\n#endif",
-  "sceUmdManMediaPresent": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 sceUmdManMediaPresent(s32 unused);\n#endif",
-  "func_0000B39C": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 func_0000B39C(s32 arg0);\n#endif",
-  "sceUmdManGetDiscInfo_150": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 sceUmdManGetDiscInfo(s32 *info);\n#endif"
  }
 }

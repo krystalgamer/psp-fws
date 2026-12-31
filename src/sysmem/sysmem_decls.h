@@ -746,4 +746,12 @@ void uidStrncpy(u8 *arg0, u8 *arg1, u32 arg2);
 s32 uidStrnlen(const char *s, s32 max);
 void wmemclear(void *dst, u32 size);
 
+u32 sceKernelGetBlockHeadAddrUser(SceUID id);
+
+void *func_00002D28(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr);
+
+extern char D_0000E95C[]; /* 1.50: "protection.c" */
+
+extern char D_0000E96C[]; /* 1.50: "Assertion failed at %s:%s:%04d\n" */
+
 #endif
