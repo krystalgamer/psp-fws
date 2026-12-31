@@ -7990,9 +7990,26 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7690);
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D76D8);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_00044B78(s32 mode, u8 *obj) {
+    switch (mode) {
+    case 0:
+        ((void (*)(void *, const char *))func_000340C4)(obj, "o0D0");
+        ((void (*)(void *, s32))func_0000AC60)(obj + 0xC, 0);
+        return 1;
+    case 1:
+        ((void (*)(void *, const char *))func_000340C4)(obj, "D0D0H0");
+        ((void (*)(void *, s32))func_0000AC60)(obj + 0xC, 0);
+        return 1;
+    default:
+        return 0;
+    }
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00044B78);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D76F0);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7700);
@@ -8029,6 +8046,78 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7758);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D775C);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0005F444(void *, void *, paf::PhHandler **);
+extern "C" void func_0005F464(paf::PhWidget *, void *, void *);
+struct MsgDlg_44E40_150 {
+    Box_44E40 box[4];
+    paf::PhWidget *parent;
+    paf::PhWidget *w84;
+    paf::PhPlane *w88;
+    paf::PhText *w8C;
+    s32 f90;
+    s32 f94;
+    s32 f98;
+    s32 pad9C;
+    Str_44E40 sA0;
+    Str_44E40 sAC;
+    Vec_44E40 vB8;
+    Vec_44E40 vC8;
+    s32 fD8;
+    s32 fDC;
+    void *fE0;
+    s32 fE4;
+    float fE8;
+    Cfg_44E40 *fEC;
+    s32 padF0;
+    s32 fF4;
+    s32 fF8;
+    MsgDlg_44E40_150(paf::PhWidget *parent, s32 a2, M2C_UNK *a3, void *a4, s32 a5);
+};
+MsgDlg_44E40_150::MsgDlg_44E40_150(paf::PhWidget *parent, s32 a2, M2C_UNK *a3, void *a4, s32 a5) {
+    Alloc_44E40 strAlloc, vec1Alloc, vec2Alloc;
+    this->parent = parent;
+    this->f90 = 0;
+    this->f94 = 0;
+    this->sA0.Init(strAlloc);
+    this->sAC.Init(strAlloc);
+    ((void (*)(Vec_44E40 *, const Alloc_44E40 &))func_00047FC0)(&this->vB8, vec1Alloc);
+    ((void (*)(Vec_44E40 *, const Alloc_44E40 &))func_00048010)(&this->vC8, vec2Alloc);
+    this->fD8 = 0;
+    this->fDC = a2;
+    this->fF8 = a5;
+    func_00047BD8((Unk_func_00047BD8_0 *)this, a3);
+    Cfg_44E40 *c = this->fEC;
+    this->box[0].Set(c->f0, c->f4, 0.0f, 1.0f);
+    this->box[3].Set(c->f8, c->fC, 0.0f, 1.0f);
+    this->box[0].dirty = true;
+    this->box[1].dirty = true;
+    this->box[2].dirty = true;
+    this->box[3].dirty = true;
+    this->fE0 = a4;
+    this->fE8 = 0.0f;
+    this->f98 = 0;
+    this->fE4 = 0;
+    this->fF4 = 0;
+    if (parent != 0) {
+        parent->SetCallBack(0x100001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00046578, this);
+        paf::PhPlane *plane = (paf::PhPlane *)::operator new(0x330);
+        new (plane) paf::PhPlane(parent, 0);
+        this->w88 = plane;
+        plane->SetCallBack(0x100001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0005F444, this);
+        set_v58_44E40(this->w88, vec4(480.0f, 272.0f, 0.0f, 1.0f));
+        paf::PhWidget *w = new paf::PhWidget(parent, 0);
+        this->w84 = w;
+        w->SetCallBack(0x100001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0005F464, this);
+        paf::PhText *t = (paf::PhText *)::operator new(0x340);
+        new (t) paf::PhText(this->w84, 0);
+        this->w8C = t;
+        *((u8 *)parent + 0x1FE) = 0;
+        *((u8 *)parent + 0x1FF) = 0;
+        parent->UpdateCameras();
+    }
+}
+#else
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7764);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7768);
@@ -8036,6 +8125,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7768);
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D776C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00044E40);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" void func_00045088(char *p) {
@@ -8309,7 +8399,62 @@ extern "C" s32 func_0005D0C4(char *p) { return (u32) (s32)(((paf::PhText *)(*(vo
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000428FC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Obj_5D0E4_150 {
+    u8 pad0[0x24];
+    float unk24;
+    u8 pad28[0x58];
+    paf::PhWidget *unk80;
+    paf::PhWidget *unk84;
+    paf::PhWidget *unk88;
+    paf::PhWidget *unk8C;
+    u8 pad90[0x28];
+    Vec_5D0E4 vecB8;
+    u8 padC0[8];
+    Vec_5D0E4 vecC8;
+    u8 padD0[0x14];
+    void (*cbE4)(void *);
+    u8 padE8[4];
+    Cfg_5D0E4 *unkEC;
+    u8 padF0[4];
+    s32 unkF4;
+    void *unkF8;
+};
+struct Dlg_5D0E4_150 {
+    static void Method(paf::PhWidget *w, paf::PhTimer *t, int id, Obj_5D0E4_150 *self);
+};
+void Dlg_5D0E4_150::Method(paf::PhWidget *w, paf::PhTimer *t, int id, Obj_5D0E4_150 *self) {
+    if ((*(u32 *) ((u8 *) self->unk8C + 0x10) >> 12) & 1) return;
+    s32 i;
+    for (i = 0; i < self->vecB8.size; i++) {
+        if ((*(u32 *) ((u8 *) self->vecB8.data[i] + 0x10) >> 12) & 1) return;
+    }
+    w->KillTimerCB(0);
+    func_00045560(self);
+    if (self->unkF4 == 1) {
+        self->unk80->ShowFade(self->unkEC->unk64, true, 0);
+        return;
+    }
+    if (self->cbE4 != 0) self->cbE4(self->unkF8);
+    self->unk88->ShowFade(self->unkEC->unk64, true, 0);
+    self->unk84->SetTimeout(1, self->unkEC->unk64, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00045D94, self);
+    Vec_5D0E4 *v = &self->vecC8;
+    for (i = 0; i < v->size; i++) {
+        vec4 pos;
+        float y = 0.0f;
+        paf::PhWidget *p = *(paf::PhWidget **) ((u8 *) self->vecC8.data + (i << 2));
+        p->SetPos(vec4(y, y, y, 1.0f));
+        anim_rot_5D0E4(*(paf::PhWidget **) ((u8 *) self->vecC8.data + (i << 2)), self->unkEC->unk68, self->unkEC->unk64, y);
+        if (i == 0) {
+            y = self->unk24 * 0.5f - self->unkEC->unk20;
+        } else {
+            y = self->unkEC->unk24 - self->unk24 * 0.5f;
+        }
+        pos.x = 0.0f; pos.y = y; pos.z = 0.0f;
+        (*(paf::PhWidget **) ((u8 *) self->vecC8.data + (i << 2)))->SetAnim(0x1000001, self->unkEC->unk64, 0.0f, 3, pos);
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005D0E4);
 #endif
 
@@ -13683,7 +13828,140 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004EC48);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000679B0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Cfg_65F6C_150 {
+    u8 pad[0x14];
+    float f14;
+    u8 pad18[0x28 - 0x18];
+    float f28[5];
+    bool b3C;
+    bool b3D;
+    bool b3E;
+    u8 pad3F;
+    s32 align;
+    u8 pad44[0xD0 - 0x44];
+    s32 fD0;
+};
+struct VecU16_65F6C_150 {
+    u16 *data;
+    u32 count;
+};
+struct Owner_65F6C_150 {
+    u8 pad[0x34];
+    VecU16_65F6C_150 f34;
+    u8 pad3C[4];
+    Cfg_65F6C_150 cfg;
+    u8 pad114[0x14C - 0x114];
+    float f14C;
+    u8 pad150[0x190 - 0x150];
+    s32 sema;
+};
+struct Pos_65F6C_150 {
+    s32 x;
+    s32 y;
+};
+struct Vec_65F6C_150 {
+    Pos_65F6C_150 *data;
+    u32 count;
+};
+struct Glyph_65F6C_150 {
+    s16 f0;
+    s16 f2;
+};
+struct Obj_65F6C_150 {
+    Owner_65F6C_150 *owner;
+    u8 pad04[0x10 - 0x04];
+    u32 f1C;
+    u32 f20;
+    s32 f24;
+    Vec_65F6C_150 arr28;
+    s32 f38;
+    s32 GetRange(s32 arg1, u32 *outStart, u32 *outEnd);
+};
+struct WStr_512A8;
+struct TextFont100;
+extern "C" {
+s32 func_000512A8(void *a0, WStr_512A8 *str, u32 start, u32 end, TextFont100 *a4, const float *a5);
+extern s32 D_000E1F58[];
+}
+s32 Obj_65F6C_150::GetRange(s32 arg1, u32 *outStart, u32 *outEnd) {
+    Owner_65F6C_150 *owner = this->owner;
+    Cfg_65F6C_150 *cfg = &owner->cfg;
+    s32 total = f38;
+    s32 orig = total;
+    s32 ofs = (s32)((owner->f14C / cfg->f14) * 64.0f);
+    if (cfg->b3C || cfg->b3D) {
+        arg1 <<= 6;
+        switch (owner->cfg.align) {
+        case 0:
+            ofs += (total - arg1) / 2;
+            break;
+        case 2:
+            ofs += total - arg1;
+            break;
+        }
+        if (arg1 < total - ofs) {
+            total = arg1 + ofs;
+        }
+        if (ofs > 0) {
+            total -= ofs;
+            f24 = -ofs;
+        } else {
+            f24 = 0;
+        }
+        if (total < 0) {
+            total = 0;
+        }
+    } else {
+        f24 = 0;
+    }
+
+    u32 i = 1;
+    while (i < arr28.count) {
+        if (f24 + arr28.data[i].x >= 0) {
+            break;
+        }
+        i++;
+    }
+    *outStart = f1C + i - 1;
+
+    i = arr28.count;
+    while (i-- > 1) {
+        if (f24 + arr28.data[i - 1].x <= total) {
+            break;
+        }
+    }
+
+    if (!cfg->b3C && cfg->b3D && cfg->align == 1 && orig - ofs >= arg1) {
+        s32 ew = ((s32 (*)(s32, const void *, s32, s32, Cfg_65F6C_150 *, s32))func_000512A8)(0, D_000E1F58, 0, D_000E1F58[1], cfg, 0);
+        while (i != 0) {
+            if (f24 + arr28.data[i].x + ew <= total) {
+                break;
+            }
+            i--;
+        }
+    }
+
+    *outEnd = f1C + i;
+    if (cfg->fD0 != 0) {
+        u32 ch = 0;
+        if (*outEnd > f1C && ((u16 (*)(void *, u32, s32 *))func_0004D22C)(&this->owner->f34, *outEnd - 1, &this->owner->sema) == 0xA) {
+            ch = 0x21E9;
+        } else if (((u16 (*)(void *, u32, s32 *))func_0004D22C)(&this->owner->f34, *outEnd, &this->owner->sema) == 0) {
+            ch = 0x25C1;
+        }
+        if (ch != 0) {
+            Glyph_65F6C_150 g;
+            if (((s32 (*)(Cfg_65F6C_150 *, s32, u32, Glyph_65F6C_150 *, s32))func_000414B0)(cfg, 0, ch, &g, 0) != 0) {
+                total = f24 + arr28.data[i].x + g.f2;
+            }
+        }
+    }
+    return (total + 0x3F) >> 6;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00065F6C);
 #endif
 
