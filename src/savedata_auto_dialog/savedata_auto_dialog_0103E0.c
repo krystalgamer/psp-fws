@@ -217,7 +217,11 @@ extern "C" s32 func_00010A34(struct C10A34 *obj, s32 arg1) {
     if (func_0001156C(5, 0x800) < 0) return 0;
     if (obj->v3() == 0) return 0;
     u8 *p = ((C10A34_1C *)obj->f1C)->v9();
+#if FW_VERSION >= 103
+    obj->f4C = *(void **)(p + 0x1B8);
+#else
     obj->f4C = *(void **)(p + 0x1B4);
+#endif
     s32 level = 0;
     vshRegSysconfGetParentalLockLevel(&level);
     obj->f50 = (u8)level;
@@ -265,7 +269,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0103E0", D_00020128);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0103E0", D_00020138);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 void func_00010CCC(s32 *o, s32 arg1) {
 
     o[1] = arg1;
@@ -277,17 +281,15 @@ void func_00010CCC(s32 *o, s32 arg1) {
     if (o[3] != 0) {
         o[5] = (s32) ((paf::View *) o[3])->GetInterface(1);
     }
+#if FW_VERSION >= 103
+    o[6] = (s32) *(void **) (o[1] + 0x54);
+#else
     o[6] = (s32) *(void **) (o[1] + 0x50);
+#endif
     o[7] = 0;
     func_000104D4((SuArrM *)((s32) (o + 8)));
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00010CCC);
-#endif
-
-#if FW_VERSION < 150
 void func_00010D60(SuStateObj *arg0) {
     arg0->unk04 = 0;
     arg0->unk08 = 0;

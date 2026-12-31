@@ -4,7 +4,7 @@
 #include "common.h"
 #include "savedata_utility_decls.h"
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 extern const char D_000218A8_v100[8];
 extern const char D_000218B0[0x28];
 extern const char D_000218D8[0x30];
@@ -27,7 +27,7 @@ extern "C" void func_00015EDC(Class_000202C8 *s) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 250
 void func_00015F80(SuVec *arg0) {
     arg0->data = 0;
     arg0->count = 0;
@@ -35,7 +35,7 @@ void func_00015F80(SuVec *arg0) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 extern const char D_000218A8_v100[8] = "\t%s\n";
 extern const char D_000218B0[0x28] = "----- dump [%d] -----------------V--\n";
 extern const char D_000218D8[0x30] = "----- dump ----------------------A--\n";
@@ -46,7 +46,7 @@ VStrArray::VStrArray(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 void func_00015F90(SuStateObj *arg0, s32 arg1) {
     if (arg0->unk08 >= arg1) {
 
@@ -84,13 +84,8 @@ void func_00016058(SuStateObj *arg0) {
         func_000160CC((s32) arg0, temp_v0 - 0xA);
     }
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: func_000160CC
-#endif
-
-#if FW_VERSION < 201
 void VStrArray::Reserve(s32 n) {
     if (this->data == 0) {
         this->data = (VStr *) sce_paf_private_malloc2(n * sizeof(SuMem_00000464));

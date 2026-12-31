@@ -270,6 +270,9 @@ struct Item_32DE0 {
 struct Obj_32DE0 {
     u8 pad[0x460];
     Item_32DE0 *items[0x2B];
+#if FW_VERSION >= 150
+    u8 pad_f50C_150[4];
+#endif
     float f50C;
     s32 Method_32DE0(u32 idx);
 };
@@ -328,7 +331,7 @@ struct Panel32EAC : public paf::PhHandler {
     u8 pad458[8];
     Btn32EAC *m460[0x14];
     s32 m4B0;
-    u8 pad4B4[0x50C - 0x4B4];
+    u8 pad4B4[0x50C - 0x4B4 + LAYOUT_150_P4];
     float m50C;
     s32 m510;
     s32 Method_32EAC(struct Ev32EAC *ev);
@@ -462,9 +465,7 @@ void Class_000449D8::Method_33178() {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00032DE0);
-#endif
 
-#if FW_VERSION == 103
 s32 Panel32EAC::Method_32EAC(Ev32EAC *ev) {
     Panel32EAC *self = this;
     self->HandleKeycodeEvent((paf::PhEvent *)ev);
@@ -524,13 +525,7 @@ s32 Panel32EAC::Method_32EAC(Ev32EAC *ev) {
     }
     return 1;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00032EAC);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_00033114(paf::PhWidget *w) {
     w->SetSize(vec4(0.0f, 0.0f, 0.0f, 1.0f));
     func_00033178(w);
@@ -833,7 +828,7 @@ struct Obj_339C4 {
     paf::PhWidget *items[19];
     u32 pad4AC;
     s32 f4B0;
-    u8 pad4B4[0x58];
+    u8 pad4B4[0x58 + LAYOUT_150_P4];
     float f50C;
     s32 f510;
     void Method_339C4(u32 idx);
@@ -976,20 +971,12 @@ void func_00033AA0(VideoDispRect *arg0, VideoQuad4 *arg1_, VideoQuad4 *arg2_, Vi
     arg0->rect[3].w[3] = arg4_->w[3];
     func_00033DA4(arg0);
 }
-#endif
 
-#if FW_VERSION == 103
 void Q33B38::SetScale(float f) {
     VObj33B38 *o = this->obj;
     if (__builtin_expect(o != 0, 0)) o->Set(0x1B, f * 0.585f);
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00033B38);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_00033B80(VideoDispRect *arg0, u32 arg1) {
     if (arg1 >= 3U) {
 
@@ -2159,20 +2146,12 @@ s32 VidQueOwner_14::Post_00035A34(s32 a1) {
     que.Push(&msg);
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00035A70(VideoWorker13C *arg0, s32 arg1) {
     arg0->unk13C = arg1;
     return 0;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00035A70);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_00035A7C(VideoPafBase *arg0, s32 arg1) {
     arg0->unkBase8 = arg1;
     func_0002B9C0((s32) ((u8 *)arg0 + PAF_BASE_SIZE), arg1 + 0x2C, (s32) arg0);

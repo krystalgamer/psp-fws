@@ -121,6 +121,9 @@ struct VidInfo_28068 {
     u8 b2;
     u8 b3;
     s32 w[8];
+#if FW_VERSION >= 150
+    u8 pad_m24_150[8];
+#endif
     s32 m24;
     s32 m28;
     s32 w2c[3];
@@ -137,7 +140,7 @@ public:
     virtual s32 Accept(MsvItem *it);
     virtual VidPicture *Next();
     virtual s32 Start(s32 *out);
-    u8 pad4[0x3C];
+    u8 pad4[0x3C + LAYOUT_103_P4 + LAYOUT_150_M4];
     MsvSink *sink;
     CMutex m44;
     u8 pad4C[4];
@@ -164,7 +167,7 @@ public:
     s32 mFC;
     MsvItem *head;
     MsvItem **tail;
-    u8 pad108[0x38];
+    u8 pad108[0x38 + LAYOUT_150_M16];
     MsvQueue q;
     void Method_279F8(u32 cmd, s32 a2, s32 a3, MsvItem *item);
     s32 Method_27EE4();
@@ -321,9 +324,9 @@ extern "C" s32 func_00027E9C(s32 a0);
 
 #if FW_VERSION == 100
 s32 func_00027E9C(s32 a0) {
-    s32 o = a0 + 0x44;
+    s32 o = a0 + (0x44 + LAYOUT_103_P4);
     func_0002C600((VideoStateObj *)(o));
-    *(u8 *)(a0 + 0x4C) = 1;
+    *(u8 *)(a0 + (0x4C + LAYOUT_103_P4 + LAYOUT_150_P8)) = 1;
     func_0002C61C((VideoStateObj *)(o));
     return 0;
 }
@@ -352,7 +355,7 @@ s32 MsvPlayer::Method_27EE4() {
 s32 func_00027F80(VideoWorkerCtrl *arg0) {
     s32 temp_s1;
 
-    temp_s1 = (s32)((u8 *)arg0 + 0x44);
+    temp_s1 = (s32)((u8 *)arg0 + (0x44 + LAYOUT_103_P4));
     func_0002C600((VideoStateObj *)(temp_s1));
     arg0->unk4C = 0;
     func_0002C61C((VideoStateObj *)(temp_s1));
@@ -553,8 +556,8 @@ extern "C" s32 sceMpegAvcDecodeStop(s32, s32, s32, s32 *);
 extern "C" s32 func_00028528(char *a0, s32 *a1) {
     s32 r = 0;
     s32 out = 0;
-    if (*(u8 *)(a0 + 0x4C)) {
-        s32 h = *(s32 *)(a0 + 0xE0);
+    if (*(u8 *)(a0 + (0x4C + LAYOUT_103_P4 + LAYOUT_150_P8))) {
+        s32 h = *(s32 *)(a0 + (0xE0 + LAYOUT_103_P4 + LAYOUT_150_P24));
         if (__builtin_expect(h != 0, 1)) {
             r = sceMpegAvcDecodeStop(h, 0, 0, &out);
             if (r) r = 0x302;

@@ -54,7 +54,7 @@ struct ObjC82C {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0000C6BC(struct ObjC82C *arg0, paf::PhWidget *arg1) {
     if (__builtin_expect(arg1 == 0, 0)) return;
     const char *n;
@@ -79,10 +79,6 @@ void func_0000C6BC(struct ObjC82C *arg0, paf::PhWidget *arg1) {
 
 #if FW_VERSION < 201
 extern "C" s32 func_0000C904(struct ObjC82C *arg0, paf::PhWidget *arg1);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000C6BC);
 #endif
 
 #if FW_VERSION < 150
@@ -172,19 +168,10 @@ struct CC48Buf {
 
 struct CC48View {
     u8 pad0[0x1B4];
+#if FW_VERSION >= 103
+    s32 unk103_1B4;
+#endif
     paf::SurfacePool *pool;
-};
-
-struct CC48Host {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8();
-    virtual CC48View *GetView();
-};
-
-struct CC48Obj {
-    u8 pad0[0x1C];
-    CC48Host *m1C;
 };
 
 namespace paf {
@@ -219,7 +206,11 @@ public:
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0000CC48(CC48Obj *o, paf::SurfaceRCPtr<paf::Surface> *out_v, void *buf, s32 size_v) {
+#if FW_VERSION == 100
+s32 func_0000CC48(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out_v, void *buf, s32 size_v) {
+#else
+s32 func_0000CC48(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out_v, void *buf, s32 size_v, s32 unused) {
+#endif
     paf::SurfaceRCPtr<Rc_00003B4C> *out = (paf::SurfaceRCPtr<Rc_00003B4C> *)out_v;
     u32 size = (u32)size_v;
     if (buf == NULL || size == 0) {
@@ -239,12 +230,12 @@ extern "C" s32 func_0000CC48(CC48Obj *o, paf::SurfaceRCPtr<paf::Surface> *out_v,
     if (out->ptr != NULL) {
         *out = (Rc_00003B4C *)0;
     }
-    paf::SurfacePool *pool = o->m1C->GetView()->pool;
+    paf::SurfacePool *pool = ((CC48View *)o->host->GetView24())->pool;
     if (pool == NULL) {
         return 0;
     }
     void *mem = operator new(0x78);
-    paf::SurfacePool *pool2 = o->m1C->GetView()->pool;
+    paf::SurfacePool *pool2 = ((CC48View *)o->host->GetView24())->pool;
     ImageMode mode2 = info->mode;
     paf::Surface *surf = ::new (mem) paf::Surface(
         pool2,
@@ -268,10 +259,10 @@ extern "C" s32 func_0000CC48(CC48Obj *o, paf::SurfaceRCPtr<paf::Surface> *out_v,
                 case 0:
                 case 1:
                 case 2:
-                    clut = (Rc_0000E65C *)new paf::SurfaceCLUT(o->m1C->GetView()->pool, img->clutMode7C, cbuf.size >> 1);
+                    clut = (Rc_0000E65C *)new paf::SurfaceCLUT(((CC48View *)o->host->GetView24())->pool, img->clutMode7C, cbuf.size >> 1);
                     break;
                 case 3:
-                    clut = (Rc_0000E65C *)new paf::SurfaceCLUT(o->m1C->GetView()->pool, img->clutMode7C, cbuf.size >> 2);
+                    clut = (Rc_0000E65C *)new paf::SurfaceCLUT(((CC48View *)o->host->GetView24())->pool, img->clutMode7C, cbuf.size >> 2);
                     break;
             }
             if (clut.ptr != NULL) {
@@ -564,9 +555,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FF7C);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FF94);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FFB4);
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_0000D534(paf::PhWidget *w, SuPageCtx *obj, u8 flag) {
     vec4 v;
     void *r;
@@ -592,8 +581,12 @@ extern "C" void func_0000D534(paf::PhWidget *w, SuPageCtx *obj, u8 flag) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000D534);
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020F4C);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020B80);
 #endif
 
 #if FW_VERSION == 100
@@ -954,7 +947,7 @@ M2C_UNK func_0000E264(SuArrS *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 // symbol: func_0000E2CC
 #endif
 
@@ -1197,14 +1190,17 @@ void func_0000E900(SdSaveEntry *arg0) {
     arg0->unkA30 = buf[0x500];
     func_0000EA3C(arg0, buf);
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_0000E95C(SdSaveEntry *obj) {
     s32 sz;
     if (func_00012000(obj->name, 0, &sz) < 0) {
         goto clr;
     }
+#if FW_VERSION >= 102
+    if ((u32)sz > 0xFA000) {
+        goto clr;
+    }
+#endif
     func_0000E9F8(obj);
     obj->iconSize = sz;
     obj->iconBuf = new char[sz];
@@ -1222,13 +1218,7 @@ clr:
     obj->iconSize = 0;
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000E95C);
-#endif
-
-#if FW_VERSION < 150
 void func_0000E9F8(SdSaveEntry *arg0) {
     s32 temp_v0;
 
@@ -1242,7 +1232,15 @@ void func_0000E9F8(SdSaveEntry *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FFC8);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FFD8);
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FFE0);
+#endif
+
+#if FW_VERSION < 150
 extern "C" void func_0000EA3C(SdSaveEntry *arg0, char *b) {
     if ((arg0->titleLen = func_0000EB74(b, sce_paf_private_strlen((s32) b), arg0->title, 0x80)) <= 0) {
         arg0->title[0] = 0;
@@ -1256,19 +1254,13 @@ extern "C" void func_0000EA3C(SdSaveEntry *arg0, char *b) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FFC8);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FFD8);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_0001FFE0);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000EA3C);
-#endif
-
-#if FW_VERSION == 100
 s32 func_0000EB0C(SuStateObj *arg0) {
     s32 r;
     if (arg0->unk08 == 0) {
@@ -1391,7 +1383,6 @@ public:
     s32 unkA24;
     s32 unkA28;
 };
-extern "C" s32 func_0000CC48(CC48Obj *a, paf::SurfaceRCPtr<paf::Surface> *tex, void *b, s32 c);
 #endif
 
 #if FW_VERSION == 100
@@ -1412,7 +1403,11 @@ s32 func_0000EFD4(Class_000200B8_2 *obj, s32 job) {
         ((paf::SurfaceRCPtr<Rc_00003B4C> *) &obj->tex)->operator=(0);
         return 0;
     }
-    if (func_0000CC48((CC48Obj *)obj->owner, &obj->tex, (void *)obj->unk1C->unkA20, obj->unk1C->unkA28) == 0) {
+#if FW_VERSION >= 102
+    if (func_0000CC48(obj->owner, &obj->tex, (void *)obj->unk1C->unkA20, obj->unk1C->unkA28, 0) == 0) {
+#else
+    if (func_0000CC48(obj->owner, &obj->tex, (void *)obj->unk1C->unkA20, obj->unk1C->unkA28) == 0) {
+#endif
         ((paf::SurfaceRCPtr<Rc_00003B4C> *) &obj->tex)->operator=(0);
     }
     func_0000E9F8((SdSaveEntry *)(obj->unk1C));
@@ -1829,20 +1824,34 @@ extern "C" void func_0000FDE8(paf::PhWidget *a0, paf::PhTimer *, s32, struct Obj
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000FDE8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 102
+extern "C" void func_0000FDE8(paf::PhWidget *a0, paf::PhTimer *, s32, struct ObjFDE8 *a3);
+#endif
+
+#if FW_VERSION == 103
+extern "C" void func_0000FDE8(paf::PhWidget *a0, paf::PhTimer *, s32, struct ObjFDE8 *a3);
+#endif
+
+#if FW_VERSION < 150
 /* poll the list every 16 ms (func_0000FDE8 kills the timer when done) */
 void func_0000FEA0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     w->SetInterval(0x70, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000FDE8, arg);
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000FEA0);
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00021018);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020C48);
+#endif
+
+#if FW_VERSION < 201
+/* the 8-byte header (offset-to-top, RTTI) of the next vtable (D_00020098) */
 #endif
 
 #if FW_VERSION == 100
-/* the 8-byte header (offset-to-top, RTTI) of the next vtable (D_00020098) */
-
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020090);
 #endif
 

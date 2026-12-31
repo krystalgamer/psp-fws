@@ -1,6 +1,7 @@
 /* compiler[100,102,103,150]: 1.5.1 */
 /* compiler[152]: 1.6.1 */
 /* cflags: -O2 */
+/* data-align: 8 */
 /* libgcc fp-bit _pack_sf.o for 1.00-1.52 (psp-compiler-ground UCJS90007 unit) */
 #include "include_asm.h"
 
@@ -429,4 +430,14 @@ INCLUDE_ASM("nonmatchings/osk_plugin_x010D44", func_00010D44);
 INCLUDE_ASM("nonmatchings/osk_plugin_x010D44", func_00010E74);
 #endif
 
+#if FW_VERSION < 201
+/* __thenan_df (upstream: libgcc fp-bit.c, _thenan_df.o) */
+const struct {
+  int class;
+  unsigned int sign;
+  int normal_exp;
+  unsigned long long fraction;
+} D_00013378 = { CLASS_SNAN, 0, 0, 0 };
+#else
 INCLUDE_RODATA("nonmatchings/osk_plugin_x010D44", D_00013378);
+#endif

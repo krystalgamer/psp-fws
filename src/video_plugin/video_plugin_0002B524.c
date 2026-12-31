@@ -486,10 +486,12 @@ Class_00044140::~Class_00044140() {
     }
     ((Class_00044158 *) ((s32) ((u8 *) this + 0xC)))->Class_00044158::~Class_00044158();
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002E514);
+extern const char D_00044120[0x20] = "Thread ID = %x : \n";
+
+extern "C" void func_0002C5DC(s32 arg0) {
+    func_0002B754(D_00044120, *(s32 *)(arg0 + (4 + LAYOUT_150_P4)));
+}
 #endif
 
 #if FW_VERSION == 152
@@ -516,14 +518,6 @@ s32 func_0003F0D0(s32 *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002E624);
-#endif
-
-#if FW_VERSION < 150
-extern const char D_00044120[0x20] = "Thread ID = %x : \n";
-
-extern "C" void func_0002C5DC(s32 arg0) {
-    func_0002B754(D_00044120, *(s32 *)(arg0 + 4));
-}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
@@ -985,7 +979,11 @@ extern "C" s32 func_0002D374(PsLL *, s32);
 extern "C" s32 func_0002CE88(s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_0002CC7C(s32 obj, s32 *out);
+#endif
+
+#if FW_VERSION < 201
 extern "C" s32 func_0002CE88(s32 arg0) {
     s32 x;
     s32 *obj = (s32 *) func_0002CC7C(arg0, &x);
@@ -1000,19 +998,11 @@ extern "C" s32 func_0002CE88(s32 arg0) {
     func_0002C76C((s32 *) "OSW_ER osw_mutex_destroy(long unsigned int)", (s32 *) "VideoCore/Shell/OsWrap/psp/OsWrapApi_Mtx.cpp", 0x8B, (s32 *) "pItem != NULL");
     return -5;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002CE88);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
 extern "C" s32 sceKernelGetThreadId(void);
 struct Mtx_2CF20 { s32 sema; s32 evf; s32 owner; };
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002CF20(s32 id) {
     u32 tmp;
     u32 out;
@@ -1040,18 +1030,10 @@ extern "C" s32 func_0002CF20(s32 id) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002CF20);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
 extern "C" s32 sceKernelGetThreadId(void);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002D010(s32 arg0) {
     s32 x;
     s32 r = 0;
@@ -1071,18 +1053,10 @@ extern "C" s32 func_0002D010(s32 arg0) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D010);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
 extern "C" s32 sceKernelGetThreadId(void);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002D0C0(s32 a) {
     s32 sp[4];
     s32 r = 0;
@@ -1101,17 +1075,9 @@ extern "C" s32 func_0002D0C0(s32 a) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D0C0);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 sceKernelSignalSema(s32 id, s32 n);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002D160(void *a) {
     s32 sp[4];
     s32 r = 0;
@@ -1126,13 +1092,7 @@ extern "C" s32 func_0002D160(void *a) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D160);
-#endif
-
-#if FW_VERSION < 201
 s32 func_0002D1DC(void) {
     return -9;
 }
@@ -1204,9 +1164,7 @@ extern "C" s32 func_0002D2F0(PsLL *l, s32 v) {
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00044288);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_000442AC);
-#endif
 
-#if FW_VERSION < 150
 extern const char D_000442B0[64] = "T CItemList<T>::Remove(int) [with T = MutexParam*]";
 
 extern "C" s32 func_0002D374(PsLL *l, s32 i) {
@@ -1238,13 +1196,7 @@ extern "C" s32 func_0002D374(PsLL *l, s32 i) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D374);
-#endif
-
-#if FW_VERSION < 201
 s32 func_0002D444(s32 arg0, s32 arg1) {
     s32 p;
     if (arg1 >= 0 && arg1 < *(s32 *) (arg0 + 4)) {
@@ -1320,9 +1272,7 @@ struct OswTaskParam {
 extern "C" s32 sceKernelCreateThread(const char *, s32 (*)(s32, s32 **), s32, s32, s32, void *);
 extern "C" char *sce_paf_private_strcpy(char *, const char *);
 extern "C" s32 func_0002DD68(void *, void *);
-#endif
 
-#if FW_VERSION < 150
 extern "C" s32 func_0002D5D0(OswTaskParam *p) {
     OswTaskObj *obj = new OswTaskObj;
     obj->running = 0;
@@ -1347,13 +1297,7 @@ extern "C" s32 func_0002D5D0(OswTaskParam *p) {
     func_0002DD68(&D_00045BA8, obj);
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D5D0);
-#endif
-
-#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_0004432C);
 
 extern "C" s32 sceKernelWaitThreadEnd(s32, s32);

@@ -400,7 +400,7 @@ struct T15 { u8 pad[0x3C]; paf::PhWidget *m3C; u8 pad2[0x48]; paf::PhWidget *m88
 extern "C" void func_00014684(void *, void *, float *);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_00015B90(Self15B90 *obj, Arg15B90 *arg1, M2C_UNK, M2C_UNK) {
     const char *name = arg1->name;
     if (sce_paf_private_strcmp(name, D_00042828) == 0) {
@@ -442,13 +442,7 @@ extern "C" void func_00015B90(Self15B90 *obj, Arg15B90 *arg1, M2C_UNK, M2C_UNK) 
         }
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00015B90);
-#endif
-
-#if FW_VERSION == 103
 extern "C" void func_00015D6C(struct Obj15D6C *obj, s32 a1, M2C_UNK a2, M2C_UNK a3) {
     W15D6C *w = obj->p4C;
     if (__builtin_expect(w != 0, 0)) {
@@ -468,10 +462,6 @@ extern "C" void func_00015D6C(struct Obj15D6C *obj, s32 a1, M2C_UNK a2, M2C_UNK 
         obj->p84->KillTimerCB(0x1000003);
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00015D6C);
 #endif
 
 #if FW_VERSION < 201

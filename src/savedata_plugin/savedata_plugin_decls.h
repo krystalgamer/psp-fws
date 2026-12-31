@@ -103,7 +103,24 @@ public:
     ~VAlloc() {}
 };
 /* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
-struct VListSpliceIter;
+struct VListSpliceIter {
+    VListNode *node;
+    VListSpliceIter(const VListSpliceIter &o) : node(o.node) {}
+    ~VListSpliceIter() {}
+    VListSpliceIter operator++(int) {
+        VListSpliceIter tmp(*this);
+        node = node->next;
+        return tmp;
+    }
+    VListSpliceIter operator--(int) {
+        VListSpliceIter tmp(*this);
+        node = node->prev;
+        return tmp;
+    }
+    bool operator!=(const VListSpliceIter &o) const {
+        return node != o.node;
+    }
+};
 class VList {
 public:
     class iterator;
@@ -2461,7 +2478,7 @@ extern struct D_00023028_s D_00023028;
 extern M2C_UNK D_00023078;
 extern M2C_UNK D_00023634;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
-extern M2C_UNK func_000010A0;
+s32 func_000010A0(s32 job);
 extern M2C_UNK func_000011A8;
 #if FW_VERSION < 201
 #if FW_VERSION < 201
@@ -2473,7 +2490,7 @@ extern M2C_UNK func_00001F34;
 extern s32 func_00004A40;
 extern M2C_UNK func_00004AC4;
 extern s32 func_000051A0;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000077F8(SuPageCtx *arg0);
 #else
 extern M2C_UNK func_000077F8;
@@ -2606,7 +2623,7 @@ void func_000022C8(s32 arg0);
 M2C_UNK func_0000231C(void *, M2C_UNK);
 void func_000025D8(s32 arg0);
 void func_00002600(s32 arg0, SuEventArg *arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000273C(SuPageCtx *);
 #else
 s32 func_0000273C(SuPageCtx *);
@@ -2748,7 +2765,7 @@ void func_00008804(void);
 #endif
 void func_00008C2C(void *arg0, void *arg1);
 void func_00008D14(struct Unk_func_00008D14_0 *arg0, struct Unk_func_00008D14_1 *arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00008DC4(SuWidget *, SuPageCtx *);
 s32 func_00008E98(SuWidget *, SuPageCtx *);
 #else
@@ -2805,7 +2822,7 @@ s32 func_00009D4C(s32, s32, s32);
 void func_00009DE8(s32 **arg0);
 #endif
 void func_00009E10(M2C_UNK **arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00009E30(SuPageCtx *, u8);
 #else
 s32 func_00009E30(s32, s32);
@@ -2813,7 +2830,7 @@ s32 func_00009E30(s32, s32);
 void func_00009E38(M2C_UNK **arg0);
 s32 func_00009EC0(s32);
 s32 func_00009F20(s32 arg0, SuStateObj *arg1, s32 arg2);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00009F38(SuEntryTable *arg0);
 #else
 s32 func_00009F38(s32 a0, s32 arg1);
@@ -2897,7 +2914,7 @@ void func_0000C50C(struct Unk_func_0000C50C_0 *arg0, s32 arg1);
 void func_0000C528(M2C_UNK **arg0);
 void func_0000C538(M2C_UNK **arg0);
 void func_0000C548(M2C_UNK **arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000C760(struct Vec12Ptr *a, s32);
 #else
 s32 func_0000C760(struct Vec12Ptr *a, s32);
@@ -2982,7 +2999,7 @@ void func_0000DF38(struct Vec20Full *obj, s32);
 #else
 s32 func_0000DF38(struct Vec20Full *obj, s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000E180(paf::PhWidget *, SuPageCtx *, u8);
 #else
 s32 func_0000E180(s32, s32, s32);
@@ -3060,6 +3077,7 @@ struct ObjFD8C;
 s32 func_0000FD8C(struct ObjFD8C *, s32, s32);
 void func_0001009C(void);
 void func_00010104(u8 mask, bool on);
+s32 func_0000F778(void *dlg, s32 a);
 void func_00010184(struct Unk_func_00010184_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 void func_00010224(struct Unk_func_00010184_0 *arg0);
 void func_00010260(void *arg0);
@@ -3217,7 +3235,7 @@ s32 func_00013E50(SuPair120 *p);
 s32 func_00013E84(SuStateObj *arg0, s32 * arg1, s32 * arg2);
 s32 func_00013EBC(void *o, char *buf, s32 size);
 s32 func_00013F38(SuRdr *p, const char *dir);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00014038(s32, s32, u8 *data, u16, s8);
 #else
 s32 func_00014038(s32, s32, u8 *data, s32, s32);
@@ -3265,7 +3283,7 @@ void func_000155D8(s32 *arg0, s32 arg1, s32 arg2);
 s32 func_000155F4(void);
 void func_000155FC(s32 *arg0, s32 arg1);
 s32 func_00015650(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000156D4(s32 arg0);
 #else
 s32 func_000156D4(s32 arg0, s32 arg1);
@@ -3278,7 +3296,7 @@ s32 func_00015B18(s32, s32, s32);
 s32 func_00015B9C(s32, s32, s32);
 void func_00015CB8(s32 arg0, s32 arg1);
 void func_00015D3C(s32 arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00015EAC(const u8 *path);
 #else
 s32 func_00015EAC(void);
@@ -3293,7 +3311,7 @@ void func_00016560(s32 arg0, s8 arg1);
 s32 func_00016578(void);
 s32 func_00016800(u8 *arg0, s32 arg1);
 void func_00016828(s32 *arg0, s32 arg1, s32 arg2);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00016944(const char *dir, struct Param16944 *param, s32 arg2);
 #else
 void func_00016944(s32 *arg0, s32 arg1, s32 arg2);
@@ -3315,7 +3333,7 @@ s32 func_00016FFC(s32, s32, s32, s32);
 void func_0001716C(SuVec *arg0);
 void func_0001717C(SuStateObj *arg0, s32 arg1);
 s32 func_000171DC(s32, s32, s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00017FD4(s32, SuStateObj *, s32);
 #else
 s32 func_00017FD4(s32, s32, s32);
@@ -3469,6 +3487,8 @@ vsh::MessageDialog *sceVshCommonGui_10906D79(s32, s32, s32, s32, s32, s32, s32);
 vsh::MessageDialog *sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
 M2C_UNK sceVshCommonGui_35D57A35(s32, s32, M2C_UNK, M2C_UNK);
 s32 sceVshCommonGui_7B52F0E6(s32, s32, s32, s32, s32, s32);
+s32 sceVshCommonGui_614630E6(s32, s32, s32, s32, s32, s32, s32);
+void func_0000A9D4(SuDialogFlag *o, s32 a);
 M2C_UNK sceVshCommonGui_DE027583(s32, s32, M2C_UNK, M2C_UNK, s32);
 M2C_UNK sceVshCommonGui_F4D1E387(s32, s32, s32, s32, s32, s32, M2C_UNK);
 M2C_UNK sceVshCommonGui_FA1DE461(s32, M2C_UNK *, void *);
@@ -3552,6 +3572,27 @@ extern "C" void func_0000CDFC(void);
 struct SdMgrE554;
 extern "C" void func_0000E554(struct SdMgrE554 *mgr, s32 job, s32 state);
 extern "C" void InputDevice_PspPad_Lock(void);
+#if defined(__cplusplus) && FW_VERSION < 201
+extern "C" void func_00011274(EntArr *, Ent16 *);
+struct Ent16_FA70 {
+    s32 id;
+    Str_00011150 s;
+};
+
+struct Vec_FA70 {
+    Ent16 *data;
+    s32 count;
+    s32 size() const { return count; }
+    Ent16 &operator[](s32 i) { return data[i]; }
+    void push_back(Ent16 *e) { func_00011274((EntArr *)this, e); }
+};
+
+struct Sd_FA70 {
+    u8 pad0[4];
+    Vec_FA70 arr;
+    s32 Add(s32 id, const char *str);
+};
+#endif
 #ifdef __cplusplus
 struct Sd0B124 {
     u8 pad[4];

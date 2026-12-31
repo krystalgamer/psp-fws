@@ -34,7 +34,7 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 /* (the callers' prototype differs: its callbacks are other types) */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 s32 func_00023EF0(u32 flags, void (*a)(s32), void (*b)(void), void (*c)(void)) {
     s32 ret;
 
@@ -79,7 +79,7 @@ s32 func_00023EF0(u32 flags, void (*a)(s32), void (*b)(void), void (*c)(void)) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain_f", func_00023EF0);
 #endif
 
@@ -260,6 +260,7 @@ INCLUDE_ASM("nonmatchings/vshmain_f", func_00014E90);
 
 #if FW_VERSION == 103
 extern "C" void func_00017978(void);
+
 void func_0001795C(s32 arg0) {
     func_00017978();
 }

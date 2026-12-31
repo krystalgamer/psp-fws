@@ -68,9 +68,15 @@ struct Obj13F4C {
     s32 unk0;
     Sub13F4C *unk4;
 };
+
+extern "C" s32 func_00014034(struct Obj13F4C *arg0, paf::PhWidget *arg1);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_00013DB8);
+#endif
+
+#if FW_VERSION < 250
 void func_00013DD0(struct Obj13F4C *arg0, paf::PhWidget *arg1) {
     if (__builtin_expect(arg1 == 0, 0)) return;
     const char *n;
@@ -91,23 +97,7 @@ void func_00013DD0(struct Obj13F4C *arg0, paf::PhWidget *arg1) {
         if (w != 0) w->vB0(WStr15CC(0), 0);
     }
 }
-#endif
 
-#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 250)
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_00013DD0);
-#endif
-
-#if FW_VERSION < 250
-extern "C" s32 func_00014034(struct Obj13F4C *arg0, paf::PhWidget *arg1);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_00013DB8);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_00013DD0);
-#endif
-
-#if FW_VERSION < 250
 s32 func_00013F4C(Obj13F4C *arg0, s32 a1, s32 arg2) {
     {
         Wgt13F4C *w = arg0->unk4->unk38;
@@ -226,19 +216,10 @@ struct C868Buf {
 
 struct C868View {
     u8 pad0[0x1B4];
+#if FW_VERSION >= 103
+    s32 unk103_1B4;
+#endif
     paf::SurfacePool *pool;
-};
-
-struct C868Host {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8();
-    virtual C868View *GetView();
-};
-
-struct C868Obj {
-    u8 pad0[0x1C];
-    C868Host *m1C;
 };
 
 namespace paf {
@@ -273,7 +254,11 @@ public:
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0000C868(C868Obj *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size_v) {
+#if FW_VERSION == 100
+s32 func_0000C868(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size_v) {
+#else
+s32 func_0000C868(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size_v, s32 unused) {
+#endif
     u32 size = (u32)size_v;
     if (buf == NULL || size == 0) {
         *out = (paf::Surface *)0;
@@ -292,12 +277,12 @@ extern "C" s32 func_0000C868(C868Obj *o, paf::SurfaceRCPtr<paf::Surface> *out, v
     if (out->ptr != NULL) {
         *out = (paf::Surface *)0;
     }
-    paf::SurfacePool *pool = o->m1C->GetView()->pool;
+    paf::SurfacePool *pool = ((C868View *)o->host->GetView24())->pool;
     if (pool == NULL) {
         return 0;
     }
     void *mem = operator new(0x78);
-    paf::SurfacePool *pool2 = o->m1C->GetView()->pool;
+    paf::SurfacePool *pool2 = ((C868View *)o->host->GetView24())->pool;
     ImageMode mode2 = info->mode;
     paf::Surface *surf = ::new (mem) paf::Surface(
         pool2,
@@ -321,10 +306,10 @@ extern "C" s32 func_0000C868(C868Obj *o, paf::SurfaceRCPtr<paf::Surface> *out, v
                 case 0:
                 case 1:
                 case 2:
-                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(o->m1C->GetView()->pool, img->clutMode7C, cbuf.size >> 1);
+                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(((C868View *)o->host->GetView24())->pool, img->clutMode7C, cbuf.size >> 1);
                     break;
                 case 3:
-                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(o->m1C->GetView()->pool, img->clutMode7C, cbuf.size >> 2);
+                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(((C868View *)o->host->GetView24())->pool, img->clutMode7C, cbuf.size >> 2);
                     break;
             }
             if (clut.ptr != NULL) {
@@ -945,6 +930,9 @@ struct Obj14E34 {
 struct Param14E34 {
     u8 pad0[0x10];
     s32 unk10;
+#if FW_VERSION == 102
+    u8 pad14_102[0x10];
+#endif
     u8 pad14[0xA1C];
     u8 unkA30;
 };
@@ -975,9 +963,7 @@ extern "C" s32 func_00014E34(Obj14E34 *arg0, Param14E34 *arg1, s32 arg2) {
     w->vB0(WStr15CC(t), (arg2 << 16) | 4);
     return 1;
 }
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 250)
 extern "C" s32 func_0000DDA0(Obj14E34 *arg0, Param14E34 *arg1, s32 arg2) {
     if (arg0->unk50 != 0 && arg1->unkA30 != 0 && arg0->unk50 < arg1->unkA30) {
         arg0->unk38->v6C((arg2 << 16) | 0x30, true);
@@ -992,10 +978,6 @@ extern "C" s32 func_0000DDA0(Obj14E34 *arg0, Param14E34 *arg1, s32 arg2) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000DDA0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
@@ -1245,14 +1227,17 @@ void func_0000E520(SdSaveEntry *arg0) {
     arg0->unkA30 = buf[0x500];
     ((void (*)(SdSaveEntry *, u8 *)) func_00015AAC)(arg0, buf);
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_000159B8(SdSaveEntry *obj) {
     s32 sz;
     if (func_0001137C(obj->name, 0, &sz) < 0) {
         goto clr;
     }
+#if FW_VERSION >= 102
+    if ((u32)sz > 0xFA000) {
+        goto clr;
+    }
+#endif
     func_0000E618((SdSaveParam *)(obj));
     obj->iconSize = sz;
     obj->iconBuf = new char[sz];
@@ -1270,13 +1255,7 @@ clr:
     obj->iconSize = 0;
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_000159B8);
-#endif
-
-#if FW_VERSION < 250
 void func_0000E618(SdSaveParam *arg0) {
     s32 temp_v0;
 

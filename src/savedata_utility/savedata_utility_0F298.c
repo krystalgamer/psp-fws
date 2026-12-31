@@ -184,9 +184,7 @@ s32 func_00016A78(Class_00025348 *o, s32 idx) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_0000F7E8(Class_00025348 *o, s32 idx)
 {
     VList *l = &o->list;
@@ -196,24 +194,26 @@ s32 func_0000F7E8(Class_00025348 *o, s32 idx)
         n = l->count;
     }
     it.advance(n);
+#if FW_VERSION >= 102
+    s32 r = func_0000E72C((SuStateObj *)(((Class_0001FC80 *) *it)->unk1C));
+#else
     UnkPolyObj *v = ((Class_0001FC80 *) *it)->unk1C;
     s32 r = func_0000E72C((SuStateObj *)(v));
+#endif
     if (r < 0) {
         return r;
     }
+#if FW_VERSION >= 102
+    delete *it;
+#else
     if (v != 0) {
         delete v;
     }
+#endif
     l->erase(it);
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_0000F7E8);
-#endif
-
-#if FW_VERSION < 150
 SuListItem *func_00016C7C(Class_00025348 *o, s32 idx)
 {
     SuListItem *r = 0;
@@ -221,17 +221,17 @@ SuListItem *func_00016C7C(Class_00025348 *o, s32 idx)
     if (o->list.count != 0) {
         VList::iterator it = o->list.begin();
         s32 n = idx - (*it)->unk10;
+#if FW_VERSION >= 150
+        if (n < o->list.count) {
+#else
         if (!(o->list.count < n)) {
+#endif
             it.advance(n);
             r = (SuListItem *)*it;
         }
     }
     return r;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_0F298", func_00016C7C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
