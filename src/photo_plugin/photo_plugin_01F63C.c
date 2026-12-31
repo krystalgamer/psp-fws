@@ -52,11 +52,20 @@ inline Class_00024EC8::~Class_00024EC8() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_00021768);
+#endif
+
+#if FW_VERSION < 150
 Class_000250E8::Class_000250E8(s32 x) : Class_00024EC8(Str_0000389C(D_000250A8)), child(0) {
     unk10 = x;
+#if FW_VERSION >= 103
+    unk28 = 1;
+#endif
 }
+#endif
 
+#if FW_VERSION == 100
 Class_000250E8::~Class_000250E8() {
     u32 i;
 
@@ -78,12 +87,6 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01F63C", D_000250A8);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_00021768);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0001F770);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002184C);
-
 Class_000250E8::~Class_000250E8() {
     u32 i;
 

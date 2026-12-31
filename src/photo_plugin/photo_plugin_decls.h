@@ -1037,7 +1037,11 @@ struct PhIntMap {
 /* the map's values (deleted with their out-of-line dtor func_0002CA60) */
 class PhMapVal {
 public:
+#if FW_VERSION < 150
     PhMapVal(s32 type, s32 count, const u8 *p, const u8 *base, u8 big);
+#else
+    PhMapVal(s32 type, s32 count, const u8 *p, const u8 *base, s32 len, u8 big);
+#endif
     ~PhMapVal();
     s32 type;   /* the EXIF tag type */
     u8 *data;   /* a new[]'d copy of the value (NULL when empty or unknown) */
@@ -1998,7 +2002,11 @@ struct PhQuadS16 {
 /* vtable _ZTV14Class_00024FE0 is data (vptr = label - 8 + 8) */
 class Class_00024FE0 : public Class_00025008 {
 public:
-    Class_00024FE0(const Str_0000389C &n, s32 x) : Class_00025008(n, x), unk1C(0), unk20(0), unk24(0), unk28(0), unk3C(0), unk50(0) {}
+    Class_00024FE0(const Str_0000389C &n, s32 x) : Class_00025008(n, x), unk1C(0), unk20(0), unk24(0), unk28(0), unk3C(0)
+#if FW_VERSION == 100
+        , unk50(0)
+#endif
+    {}
     virtual ~Class_00024FE0();
     void Cleanup();
     void Cleanup2();
@@ -2009,9 +2017,13 @@ public:
     PhQuadS16 unk2C;            /* +0x2C */
     s32 unk3C;
     Arr_0001362C arr;           /* +0x40 */
+#if FW_VERSION == 100
     s32 unk50;
+#endif
 };
+#if FW_VERSION == 100
 typedef char chk_Class_00024FE0[(sizeof(Class_00024FE0) == 0x54) ? 1 : -1];
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -2197,11 +2209,17 @@ public:
     virtual void v14();
     virtual void v18();
     virtual void v1C();
+#if FW_VERSION == 100
     virtual void v20();
-    virtual int Load(); /* +0x24 */
+#endif
+    virtual int Load(); /* +0x24 (+0x20 in 1.03) */
     VStr str;
+#if FW_VERSION == 100
     u8 unkC[0x48];
-    s32 loaded;             /* +0x54 */
+#else
+    u8 unkC[0x44];
+#endif
+    s32 loaded;             /* +0x54 (+0x50 in 1.03) */
 };
 #endif
 
@@ -2298,6 +2316,7 @@ struct PhIntMapPair {
     PhMapVal *val;
 };
 extern "C" PhMapVal *&func_000177B4(PhIntMap *m, const s32 &key);
+extern "C" PhMapVal *&func_0002CC78(PhIntMap *m, const s32 &key);
 #endif
 
 #ifdef __cplusplus
@@ -2343,21 +2362,38 @@ extern "C" void func_0001820C(PhImageHolder *o, paf::Image *img);
 
 #ifdef __cplusplus
 /* the EXIF reader: the tag map, the byte order and the TIFF header's file offset (real class unknown) */
+#if FW_VERSION >= 103
+/* from 1.03: a plain tag map (the reader deletes the values itself) */
+struct PhTagMap : public PhIntMap {
+    PhTagMap(const VAlloc &a = VAlloc()) : PhIntMap(a) {}
+    s32 unk4;
+    s32 unk8;
+};
+#endif
 class PhExif {
 public:
+#if FW_VERSION < 150
     PhExif(s32 pos, const u8 *data);
+#else
+    PhExif(s32 pos, const u8 *data, s32 len);
+#endif
     ~PhExif();
+#if FW_VERSION == 100
     u32 ReadIfd(u32 off, const u8 *base);
-#if FW_VERSION >= 103
+    PhOwnedMap map;     /* +0x0 */
+#else
+#if FW_VERSION == 103
+    u32 ReadIfd(u32 off, const u8 *base, PhTagMap *m);
+#else
+    u32 ReadIfd(u32 off, const u8 *base, s32 len, PhTagMap *m);
+#endif
     PhMapVal *Find(s32 key);
     PhMapVal *Find2(s32 key);
+    PhTagMap map;       /* +0x0: the main and EXIF directories */
+    PhTagMap map2;      /* +0xC: the thumbnail's directory */
 #endif
-    PhOwnedMap map;     /* +0x0 */
-#if FW_VERSION >= 103
-    PhOwnedMap map2;    /* +0xC */
-#endif
-    u8 big;             /* +0xC: Motorola ("MM") byte order */
-    s32 tiffPos;        /* +0x10 */
+    u8 big;             /* +0xC (+0x18 from 1.03): Motorola ("MM") byte order */
+    s32 tiffPos;        /* +0x10 (+0x1C from 1.03) */
 };
 /* a JPEG file's EXIF data (NULL without an APP1 segment) */
 extern "C" PhExif *func_0002BF84(const char *path);
@@ -2428,11 +2464,30 @@ public:
     virtual void v00();
     virtual void v04();
     virtual void v08();
+#if FW_VERSION < 150
     virtual void v0C();
+#endif
     virtual int IsValid();         /* +0x10 */
     virtual s32 Result();           /* +0x14 */
+#if FW_VERSION >= 103
+#if FW_VERSION == 103
+    virtual void v18();
+#endif
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+#if FW_VERSION >= 150
+    virtual void v24_150();
+#endif
+    virtual void Reset(s32 x);      /* +0x2C (+0x28 from 1.50) */
+#endif
+#if FW_VERSION < 150
     u8 unk4[0x24];
-    s32 state;                      /* +0x28: 1 loading, 2+ done */
+#else
+    u8 unk4[0x18];
+#endif
+    s32 state;                      /* +0x28 (+0x1C from 1.50): 1 loading, 2+ done */
     s32 unk2C;
     PhLoaderWaiter *waiters;        /* +0x30 */
     PhStageWaiter *stageWaiters;   /* +0x34 */
@@ -2440,6 +2495,20 @@ public:
     void LoadStage(void (*cb)(s32 arg), s32 arg);
     void When(void (*cb)(PhAsyncLoader *l, s32 result, s32 arg), s32 arg);
 };
+#if FW_VERSION == 103
+extern "C" void func_0001AE3C(void ***);
+extern "C" void func_0001AEF0(void ***);
+extern "C" void func_0001AAB8(s32 arg0);
+extern "C" void func_0001AD34(s32 arg0);
+extern "C" void func_0001AF3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_0001B780(void ***);
+extern "C" void func_0001B834(void ***);
+extern "C" void func_0001B3FC(s32 arg0);
+extern "C" void func_0001B678(s32 arg0);
+extern "C" void func_0001B7F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern "C" void func_0001B880(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -2528,7 +2597,7 @@ extern "C" void func_0001FBB0(paf::PhWidget *w);
 #endif
 
 #ifdef __cplusplus
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Holder27600;
 extern "C" s32 func_00027600(struct Holder27600 *plane, s32 w, s32 h, bool d, void *cb, void *arg, bool f);
 #else
@@ -2942,27 +3011,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV14Class_00026158 is data (vptr = label - 8 + 8) */
-class Class_00026158 : public Class_00025008 {
-public:
-    u8 pad1C[0x24];
-    Arr_0001362C arr;           /* +0x40 */
-    void Cleanup();
-    virtual ~Class_00026158();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV22Class_00023FE0_v100_b2 is data (vptr = label - 8 + 8) */
-class Class_00023FE0_v100_b2 : public Class_00026158 {
-public:
-    virtual ~Class_00023FE0_v100_b2();
-    class PhOwned *child;       /* +0x50 */
-    Str_0000389C name;          /* +0x54 */
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00024F70 is data (vptr = label - 8 + 8) */
 /* a polymorphic object owned through a pointer array (deleted through its virtual dtor) */
 class PhOwned {
@@ -3070,6 +3118,9 @@ public:
     s32 unk10;
     PhOwned *child;             /* +0x14 */
     Arr_0001F8C4 items;         /* +0x18 */
+#if FW_VERSION >= 103
+    u8 unk28;
+#endif
 };
 /* vtable _ZTV16Class_000250E8_2 is data (vptr = label - 8 + 8) */
 class Class_000250E8_2 : public Class_000250D0 {
@@ -3456,7 +3507,6 @@ typedef struct Arr_0001FAA4Alloc Arr_0001FAA4Alloc;
 typedef struct Arr_0001FAE4 Arr_0001FAE4;
 typedef struct Class_ Class_;
 typedef struct Class_00023FE0_v100 Class_00023FE0_v100;
-typedef struct Class_00023FE0_v100_b2 Class_00023FE0_v100_b2;
 typedef struct Class_00024550 Class_00024550;
 typedef struct Class_00024550_2 Class_00024550_2;
 typedef struct Class_000245B8 Class_000245B8;
@@ -3485,7 +3535,6 @@ typedef struct Class_00025100 Class_00025100;
 typedef struct Class_00025118 Class_00025118;
 typedef struct Class_00025130 Class_00025130;
 typedef struct Class_000260E8 Class_000260E8;
-typedef struct Class_00026158 Class_00026158;
 typedef struct Class_0002F050 Class_0002F050;
 typedef struct Class_0002F0E0 Class_0002F0E0;
 typedef struct Class_0002F120 Class_0002F120;
@@ -3634,9 +3683,6 @@ struct Class_00023FE0_v100 {
     s32 unk3C;
     u8 pad40[0x10];
     s32 unk50;
-};
-struct Class_00023FE0_v100_b2 {
-    void *vptr;
 };
 struct Class_00024550 {
     void *vptr;
@@ -3851,9 +3897,6 @@ struct Class_000260E8 {
     s32 unk30;
     s32 unk34;
     s32 unk38;
-};
-struct Class_00026158 {
-    void *vptr;
 };
 struct Class_0002F050 {
     void *vptr;
@@ -5370,7 +5413,7 @@ u16 func_0002CA9C(struct Unk_func_0002CA9C_0 *arg0);
 s32 func_0002CAA8(struct Unk_func_0002CAA8_0 *arg0);
 s32 func_0002CAB4(struct Unk_func_0002CAB4_0 *arg0);
 #ifdef __cplusplus
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Str_0000389C func_0002CAC0(const PhMapVal *v);
 #else
 VStrC func_0002CAC0(const PhCStrHolder *h);
