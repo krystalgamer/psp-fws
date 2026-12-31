@@ -512,7 +512,26 @@ struct Trk_2D800 {
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A47C);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A540);
+extern "C" s32 func_0003A540(struct Obj3A540 *a0, s32 a1_, s32 a2, s32 *a3, s32 a4) {
+    u32 a1 = (u32)a1_;
+    if (a1 == 0) {
+        return 0x2009;
+    }
+    if (a1 == 1 && a2 == 0) {
+        return 0x2008;
+    }
+    s32 r = func_0004CD8C((s32)&a0->unk178, a1 - 1, a2, (s32)a3, a4, 1);
+    if (r == 7) {
+        return 0x2003;
+    }
+    if (r == 0x1018 || r == 0x1019 || r == 0x101B) {
+        return 8;
+    }
+    if (r == 0) {
+        (*a3)++;
+    }
+    return r;
+}
 
 extern "C" s32 func_0003A5D8(struct Obj3A47C *a0, s32 a1_, s32 a2, struct Sub3A5D8 *a3) {
     u32 a1 = (u32)a1_;
@@ -592,7 +611,26 @@ void Obj2D8C0::Method_2D8C0() {
 #if FW_VERSION >= 103 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A47C);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A540);
+extern "C" s32 func_0003A540(struct Obj3A540 *a0, s32 a1_, s32 a2, s32 *a3, s32 a4) {
+    u32 a1 = (u32)a1_;
+    if (a1 == 0) {
+        return 0x2009;
+    }
+    if (a1 == 1 && a2 == 0) {
+        return 0x2008;
+    }
+    s32 r = func_0004CD8C((s32)&a0->unk178, a1 - 1, a2, (s32)a3, a4, 1);
+    if (r == 7) {
+        return 0x2003;
+    }
+    if (r == 0x1018 || r == 0x1019 || r == 0x101B) {
+        return 8;
+    }
+    if (r == 0) {
+        (*a3)++;
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A5D8);
 
@@ -760,7 +798,6 @@ s32 func_0002DA04(struct S_3AC0C *arg0, u32 *outFlags, s32 mode) {
 #endif
 
 #if FW_VERSION == 152
-
 extern "C" s32 func_00013AF0(void *, u32, s32);
 
 extern "C" void *func_00041908(s32);
@@ -1008,7 +1045,6 @@ struct O3AE64 { T3AE64 *t; };
 #endif
 
 #if FW_VERSION == 152
-
 extern "C" s32 func_00039FE8(s32, s32);
 
 struct T3AE64 { u8 pad[0xC]; s32 f0C; u8 pad2[8]; s32 f18; s32 f1C; };

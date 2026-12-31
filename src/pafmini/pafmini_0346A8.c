@@ -1352,7 +1352,46 @@ s32 paf::PhSPrim::SetStyle(int style, vec4 const& v) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSPrim8SetStyleEiRK4vec4);
 #endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION == 152
+int paf::PhSPrim::GetStyle(int id, int &out) const {
+    if (id < 13) return render->GetStyle(id, out);
+    switch (id) {
+    case 14: out = (u16)unk60; break;
+    case 15: out = (u8)(unk60 >> 16); break;
+    case 24: out = unkB0; break;
+    default: return -1;
+    }
+    return 0;
+}
+
+int paf::PhSPrim::GetStyle(int id, bool &out) const {
+    int r;
+    if (id < 13) {
+        r = render->GetStyle(id, out);
+    } else {
+        r = -1;
+        if (id == 13) {
+            *(u8 *)&out = visible;
+            r = 0;
+        }
+    }
+    return r;
+}
+
+int paf::PhSPrim::GetStyle(int id, float &out) const {
+    int r;
+    if (id < 13) {
+        r = render->GetStyle(id, out);
+    } else {
+        r = -1;
+        if (id == 20) {
+            out = alpha;
+            r = 0;
+        }
+    }
+    return r;
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf7PhSPrim8GetStyleEiRi);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZNK3paf7PhSPrim8GetStyleEiRb);

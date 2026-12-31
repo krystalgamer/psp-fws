@@ -1540,16 +1540,25 @@ INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041338);
 
 typedef void (*ExecCb_896C)(void *, void *, void *, bool);
 extern "C" void func_00008A34(char *, s32, s32, u8);
-#if FW_VERSION >= 150
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00008B1C(struct PSJSObj8534 *, s32, s32, u8);
-#else
+#endif
+
+#if FW_VERSION < 150
 extern "C" void func_00008B1C(char *, s32, s32, u8);
 #endif
-#if FW_VERSION >= 150
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00008C04(struct PSJSObj8534 *, s32, s32, u8);
-#else
+#endif
+
+#if FW_VERSION < 150
 extern "C" void func_00008C04(char *, s32, s32, u8);
 #endif
+
+#if FW_VERSION < 201
 extern "C" void func_00008CEC(char *, s32, s32, u8);
 extern "C" void func_00008DD4(struct PSJSObj8534 *arg0, s32, s32, u8);
 
@@ -1692,7 +1701,15 @@ extern "C" void func_0000A478(s32 a0, s32 a1, s32 a2, u8 released) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000A36C);
+extern "C" s32 func_00008D34(VideoPlayerApp *arg0, s32 arg1);
+
+extern "C" void func_0000A36C(s32 a0, s32 a1, s32 a2, u8 released) {
+    if (released) {
+        func_00008D34(((VideoPlayerApp **) a0)[8], 0);
+    } else {
+        func_00008D34(((VideoPlayerApp **) a0)[8], 1);
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -2163,11 +2180,15 @@ INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B124);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION >= 103
+struct Appear9AD4 { u8 pad[0xCC0]; };
+#else
 struct Appear9AD4 { u8 pad[0x5F0]; };
+#endif
 extern "C" void func_0002F7A4(Appear9AD4 *, void *);
 static inline paf::PhAppear *makeAppear9AD4(void *self, paf::PhAppear *appear) {
     if (appear == 0) {
-        Appear9AD4 *a = (Appear9AD4 *)::operator new(0x5F0);
+        Appear9AD4 *a = (Appear9AD4 *)::operator new(sizeof(Appear9AD4));
         func_0002F7A4(a, self);
         appear = (paf::PhAppear *)a;
     }
@@ -2181,6 +2202,9 @@ Class_00041598::Class_00041598(paf::PhWidget *parent, paf::PhAppear *appear)
     this->unk334 = 0.0f;
     this->unk330 = 0;
     this->unk338 = 0;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    this->unk339 = 0;
+#endif
     this->unk33C = 0;
     this->unk340 = 1;
     this->unk344 = 0;
@@ -2503,13 +2527,17 @@ Class_00041910::Class_00041910(s32 arg1)
 Class_00041910::~Class_00041910() {
     D_00045A74 = 0;
 }
+#endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" const u32 D_00041584_pool[3] = {0x3F800000, 0, 0};
-#else
+#endif
+
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041584);
 #endif
 
+#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041598);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041668);

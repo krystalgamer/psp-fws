@@ -176,7 +176,12 @@ void func_000279E4(s32 arg0) {
     D_00045B94 = arg0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00028510);
+struct ListNodefunc_00028510 { u8 pad0[0x14]; ListNodefunc_00028510 *next; };
+struct ListOwnerfunc_00028510 { u8 pad0[0x54]; ListNodefunc_00028510 *head; };
+extern "C" void func_00028510(ListOwnerfunc_00028510 *owner) {
+    for (ListNodefunc_00028510 *node = owner->head; node != 0; node = node->next) {
+    }
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00028530);
 
@@ -594,6 +599,7 @@ struct Queue28F50 {
     Node28F50 *head;
     Node28F50 **tail;
 };
+
 extern "C" s32 func_00028F50(Queue28F50 *q) {
     func_0002C600((VideoStateObj *) q->mtx48);
     func_0002C600((VideoStateObj *) q->mtx50);

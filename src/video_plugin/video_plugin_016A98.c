@@ -143,7 +143,25 @@ extern "C" void func_00016CD8(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018740);
+extern "C" void func_00018740(bool all) {
+    Iter16CD8 it;
+    for (s32 i = 0; i < D_00045B74 + 1; i++) {
+        for (it = ((PArrIter *)D_00045B70)[i].begin();
+             it != ((PArrIter *)D_00045B70)[i].end();
+             it++) {
+            s32 v = *it;
+            if (all) {
+                if (v != 0 && v != (s32) D_00045B78 && v != (s32) D_000489FC) {
+                    func_00005884((struct Obj5884 *) v);
+                }
+            } else {
+                if (v != 0 && v != (s32) D_00045B78) {
+                    func_00005884((struct Obj5884 *) v);
+                }
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018858);
 #endif
@@ -504,10 +522,10 @@ void Class_00017430::InitC2(s32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     self->unk50[13] = 0;
     self->unk50[14] = 0;
     self->unk50[15] = 0;
+    D_00045B84 = (s32) self;
 #if FW_VERSION >= 103 && FW_VERSION < 201
     self->unk90 = 0;
 #endif
-    D_00045B84 = (s32) self;
 }
 
 void Class_00017430::InitC1(s32 arg1, u32 arg2, u32 arg3, u32 arg4) {
@@ -532,10 +550,10 @@ void Class_00017430::InitC1(s32 arg1, u32 arg2, u32 arg3, u32 arg4) {
     self->unk50[13] = 0;
     self->unk50[14] = 0;
     self->unk50[15] = 0;
+    D_00045B84 = (s32) self;
 #if FW_VERSION >= 103 && FW_VERSION < 201
     self->unk90 = 0;
 #endif
-    D_00045B84 = (s32) self;
 }
 
 void func_00017914(void) {
@@ -2159,6 +2177,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001BD4C);
 extern "C" void func_0001BD4C(JobOwner *, VideoJob *, void *, bool);
 extern "C" void func_0001ED44(PsjsList *, s32 *);
 extern "C" void func_0001ECE8(PsjsList *);
+
 extern "C" void func_0001BE28(JobOwner *owner, VideoJob *job) {
     PsjsList *jobs = &owner->jobs;
     if (job->replaceable && jobs->count != 0) {
@@ -2380,6 +2399,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001B6B8);
 extern "C" void func_0001B6B8(JobOwner *, VideoJob *, void *, bool);
 extern "C" void func_0001E634(PsjsList *, s32 *);
 extern "C" void func_0001E5D8(PsjsList *);
+
 extern "C" void func_0001B794(JobOwner *owner, VideoJob *job) {
     PsjsList *jobs = &owner->jobs;
     if (job->replaceable && jobs->count != 0) {

@@ -114,10 +114,11 @@ def main():
     CALL_CLOBBERED = set(range(1, 16)) | {24, 25, 31}
 
     def writes(w, reg):
-        """May instruction w write reg? (conservative: unknown encodings that name reg count)"""
+        """May instruction w write reg? (conservative: unknown encodings that name reg count)
+        A call only counts for its link register: the callee runs after the delay slot (see base_lui)."""
         op, rs, rt, rd = w >> 26, (w >> 21) & 0x1F, (w >> 16) & 0x1F, (w >> 11) & 0x1F
-        if op == 3 or (op == 0 and w & 0x3F == 9):  # jal/jalr: the callee clobbers these
-            return reg in CALL_CLOBBERED or (op == 0 and rd == reg)
+        if op == 3:
+            return reg == 31
         if op == 0:
             return rd == reg
         if op in (0x1C, 0x1F):
@@ -127,6 +128,11 @@ def main():
         if op in (0x11, 0x12):
             return rs in (0, 2, 3) and rt == reg
         return (8 <= op <= 0x0F or 0x20 <= op <= 0x27 or op == 0x30) and rt == reg
+
+    def is_call(w):
+        """jal, jalr, bltzal/bgezal(l)"""
+        op = w >> 26
+        return op == 3 or (op == 0 and w & 0x3F == 9) or (op == 1 and (w >> 16) & 0x1C == 0x10)
 
     def branch_target(a, w):
         """(target, likely) of a branch/j at a, None for anything else"""
@@ -165,6 +171,8 @@ def main():
             preds = list(branch_preds.get(a, []))
             prev = text_words.get(a - 8)
             if a - 4 in text_words and not (prev is not None and unconditional(prev)):
+                if prev is not None and is_call(prev) and reg in CALL_CLOBBERED:
+                    return None  # a call returns here; its own delay slot still sees the caller's registers
                 preds.append(a - 4)
             if prev is not None and (bt := branch_target(a - 8, prev)) and bt[1]:
                 preds.append(a - 8)  # a not-taken branch-likely skips its delay slot

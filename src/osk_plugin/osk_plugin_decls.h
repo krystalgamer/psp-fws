@@ -1123,7 +1123,7 @@ void func_000040E8(s32 arg0, s32 arg1);
 void func_00004118(s32 arg0, s32 page, s32 a, s32 b, s32 c);
 s32 func_000047B8(void);
 s32 func_00004880(s32, s32, s32);
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_000048D8(void);
 #else
 s32 func_000048D8(void);

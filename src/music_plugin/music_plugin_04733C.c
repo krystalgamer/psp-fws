@@ -66,8 +66,8 @@ s32 func_000475A0(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_000475A0(s32 arg0) {
-    func_0005620C((Self56128 *)(arg0 + 4));
+s32 func_000475A0(s32 arg0) {
+    return func_0005620C((Self56128 *)(arg0 + 4));
 }
 #endif
 

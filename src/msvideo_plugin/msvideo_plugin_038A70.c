@@ -274,7 +274,7 @@ s32 func_0002C154(s32 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0002C18C(s32 *arg0, s32 arg1, s32 *arg2) {
     if (arg0 == NULL) {
         return 4;
@@ -286,14 +286,3 @@ s32 func_0002C18C(s32 *arg0, s32 arg1, s32 *arg2) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_0002C18C(s32 *arg0) {
-    if (arg0 == NULL) {
-        return 4;
-    }
-    if (*arg0 == 0) {
-        return 4;
-    }
-    return func_0003A404((s32) arg0);
-}
-#endif

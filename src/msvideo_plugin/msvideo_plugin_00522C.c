@@ -1971,7 +1971,11 @@ void func_0000788C(struct Unk_func_0000788C_0 *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000788C);
+void func_0000788C(struct Unk_func_0000788C_0 *arg0) {
+    static const char str1[] = "msvideo_option_back_plane";
+    static const char str2[] = "msvideo_option_list";
+    sceVshCommonGui_614630E6(arg0->unk4, arg0->unk8, (s32 *) str1, 0, (s32 *) str2, 0, 0);
+}
 #endif
 
 #if FW_VERSION < 280
@@ -3261,13 +3265,13 @@ extern "C" void func_00008CD8(s32 arg0, s32 *arg1) {
         func_00000AD0();
         func_00000480();
         if (func_00004B24(p) == 2) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
-            ((void (*)(s32, s32))func_00003194)(p, 0);
-#else
             func_00003194(p);
-#endif
         } else {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            ((void (*)(s32, s32)) func_00003238)(p, 0);
+#else
             func_00003238(p);
+#endif
         }
         break;
     case 11:
@@ -3343,13 +3347,13 @@ extern "C" void func_00008F8C(void *a0, Ev8F8C *ev) {
         func_00000AD0();
         func_00000480();
         if (func_00004B24(m20) == 0) {
-            func_00003238(m20);
-        } else {
-#if FW_VERSION == 103
-            ((void (*)(s32, s32))func_00003194)(m20, 0);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            ((void (*)(s32, s32)) func_00003238)(m20, 0);
 #else
-            func_00003194(m20);
+            func_00003238(m20);
 #endif
+        } else {
+            func_00003194(m20);
         }
         break;
     case 0x1E:
@@ -3445,16 +3449,16 @@ extern "C" void func_00009228(void *a0, Ev9228 *ev, Obj9228 *self) {
         if (t == 4) {
             if (self->m30 != 0) {
                 self->m30 = 0;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-                ((void (*)(s32, s32))func_00003194)(self->m20, 0);
-#else
                 func_00003194(self->m20);
-#endif
             }
         } else if (t == 5) {
             if (self->m32 != 0) {
                 self->m32 = 0;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+                ((void (*)(s32, s32)) func_00003238)(self->m20, 0);
+#else
                 func_00003238(self->m20);
+#endif
             }
         }
         D_00065FC0->flags34 &= ~1;
@@ -4031,14 +4035,14 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B608);
 #endif
 
 #if FW_VERSION == 103
-void func_0000B6AC(MsvHostCtrl *arg0) {
+void func_0000B6AC(MsvHostCtrl *arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
 
     temp_v0 = arg0->unk2C;
     if (temp_v0 == 0) {
 
     } else {
-        func_00020360(temp_v0);
+        func_00020360((struct Obj20360 *) temp_v0, arg1, arg2);
     }
 }
 #endif
@@ -4065,20 +4069,25 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000B6DC);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000A670);
+struct DispOwnerfunc_0000A670 { u8 pad0[0x1A8]; struct Dispfunc_0000A670 { u8 pad0[0x340]; s32 mode; } *disp; };
+extern "C" void func_0000A670(DispOwnerfunc_0000A670 *owner, s32 mode) {
+    if (owner->disp != 0) {
+        owner->disp->mode = mode;
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_0000A8AC);
 
-void func_0000B6AC(MsvHostCtrl *arg0) {
+void func_0000B6AC(MsvHostCtrl *arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
 
     temp_v0 = arg0->unk2C;
     if (temp_v0 == 0) {
 
     } else {
-        func_00020360(temp_v0);
+        func_00020360((struct Obj20360 *) temp_v0, arg1, arg2);
     }
 }
 
@@ -7203,7 +7212,11 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
     case 7:
         func_00000480();
         if (playing == 0) {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            ((void (*)(s32, s32)) func_00003238)(m20, 0);
+#else
             func_00003238(m20);
+#endif
         } else {
             func_00003194(m20);
         }
@@ -7285,7 +7298,11 @@ extern "C" void func_0000F9D4(void *a0, EvF9D4 *ev) {
             }
         } else if (t == 5) {
             if (D_000663F8->flag38 != 0) {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+                ((void (*)(s32, s32)) func_00003238)(m20, 0);
+#else
                 func_00003238(m20);
+#endif
             }
         }
         D_000663F8->flag36 = 0;
@@ -10817,8 +10834,8 @@ extern "C" s32 func_00020064(s32, s32);
 extern "C" s32 func_0001121C(struct ChapterSelf1121C *obj) {
     s32 ret = 0x101;
 #if FW_VERSION >= 103 && FW_VERSION < 201
-    obj->bA28 = 1;
     obj->wA2C = 0;
+    obj->bA28 = 1;
 #endif
     ChapterSub1121C *sub = &obj->f40;
     if (sub->f60 != 3) {
