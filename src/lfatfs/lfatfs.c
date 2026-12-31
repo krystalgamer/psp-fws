@@ -9676,7 +9676,66 @@ s32 df_open(SceIoIob *iob, char *file, s32 flags, SceMode mode) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION == 152
+/* func_00009514(), Malloc() and the matching free, inlined into df_open() */
+static inline s32 check_user_level_inline(SceIoIob *iob) {
+    if (k1IsUserMode()) {
+        if (sceIoGetIobUserLevel(iob) < 4) {
+            return 0x8001000D;
+        }
+    }
+    return 0;
+}
+
+static inline void *malloc_inline(u32 size) {
+    LFlashDev *dev = &D_0000EED0;
+    void *buf = sceKernelAllocHeapMemory(dev->heapId, size);
+
+    if (buf == NULL) {
+        Kprintf(D_0000D874, D_0000C56C, D_0000D8C0, 0x2D4);
+        sceKernelAssert(0, 0);
+    }
+    return buf;
+}
+
+static inline void free_inline(void *buf) {
+    LFlashDev *dev = &D_0000EED0;
+
+    sceKernelFreeHeapMemory(dev->heapId, buf);
+}
+
+s32 df_open(SceIoIob *iob, char *file, s32 flags, SceMode mode) {
+    LFlashDev *dev = &D_0000EED0;
+    void *buf;
+    s32 ret;
+    s32 res;
+
+    ret = check_user_level_inline(iob);
+    if (ret != 0) {
+        return ret;
+    }
+    buf = malloc_inline(0x1000);
+    if (buf == NULL) {
+        Kprintf("lflash.c:%s:Mallocfailed: 0x%08x\n", "df_open", 0);
+        return 0x8001000C;
+    }
+    ret = sceKernelWaitSema(dev->semaId, 1, NULL);
+    if (ret < 0) {
+        Kprintf("lflash.c:%s:sceKernelWaitSema, failed 0x%08x\n", "df_open", ret);
+        return ret;
+    }
+    res = func_0000A314(iob, file, flags, mode, buf);
+    ret = sceKernelSignalSema(dev->semaId, 1);
+    if (ret < 0) {
+        Kprintf("lflash.c:%s:sceKernelSignalSema, failed 0x%08x\n", "df_open", ret);
+        return ret;
+    }
+    free_inline(buf);
+    return res;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", df_open);
 #endif
 
