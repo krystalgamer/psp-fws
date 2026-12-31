@@ -1012,12 +1012,12 @@ INCLUDE_RODATA("nonmatchings/vshmain_c3", D_000186C8);
 void func_0000FD5C(paf::PhWidget *w) {
     u16 text[8];
 
-    vsh::FormatFileSizeString(reinterpret_cast<wchar_t *>(text), 8, func_0000D8EC(D_0003089C));
+    vsh::FormatFreeSize_KB(reinterpret_cast<wchar_t *>(text), 8, func_0000D8EC(D_0003089C));
     {
         Str_0000F020 s(text);
         w->vfuncB0(&s, 0xC9);
     }
-    vsh::FormatFileSizeString(reinterpret_cast<wchar_t *>(text), 8, func_0000D914(D_0003089C));
+    vsh::FormatFreeSize_KB(reinterpret_cast<wchar_t *>(text), 8, func_0000D914(D_0003089C));
     {
         Str_0000F020 s(text);
         w->vfuncB0(&s, 0x100C9);
@@ -1154,12 +1154,20 @@ extern "C" void func_0000FB94(paf::PhWidget *list) {
 void func_0000FD5C(paf::PhWidget *w) {
     u16 text[8];
 
+#if FW_VERSION == 100
     vsh::FormatFileSizeString(reinterpret_cast<wchar_t *>(text), 8, func_0000D8EC(D_0003089C));
+#else
+    vsh::FormatFreeSize_KB(reinterpret_cast<wchar_t *>(text), 8, func_0000D8EC(D_0003089C));
+#endif
     {
         Str_0000F020 s(text);
         w->vfuncB0(&s, 0xC9);
     }
+#if FW_VERSION == 100
     vsh::FormatFileSizeString(reinterpret_cast<wchar_t *>(text), 8, func_0000D914(D_0003089C));
+#else
+    vsh::FormatFreeSize_KB(reinterpret_cast<wchar_t *>(text), 8, func_0000D914(D_0003089C));
+#endif
     {
         Str_0000F020 s(text);
         w->vfuncB0(&s, 0x100C9);

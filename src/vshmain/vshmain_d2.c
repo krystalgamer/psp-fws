@@ -502,8 +502,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002B558);
 
 INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002B584);
 
-extern s32 D_0001AA08;
-
 #ifdef __cplusplus
 extern paf::View *D_000308BC;
 #endif
@@ -528,7 +526,22 @@ void func_0001EE94(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_0001EE94);
+void func_0001EE94(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    s32 frame = D_0001AA08;
+    float x = (frame / 30) * 0.5f;
+    float y = (frame % 30) * 0.033333335f;
+
+    w->vfunc74(0x17, vec4(x, y, 0.5f, 0.033333335f));
+    if (D_00020F1C != 0) {
+        ((paf::PhWidget *) D_00020F1C)->vfunc74(0x17, vec4(x, y, 0.5f, 0.033333335f));
+    }
+    if (++D_0001AA08 >= 60) {
+        D_0001AA08 = 0;
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_000151CC);
 
@@ -604,7 +617,22 @@ void func_00010714(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_0001EE94);
+void func_0001EE94(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    s32 frame = D_0001AA08;
+    float x = (frame / 30) * 0.5f;
+    float y = (frame % 30) * 0.033333335f;
+
+    w->vfunc74(0x17, vec4(x, y, 0.5f, 0.033333335f));
+    if (D_0001DF7C != 0) {
+        ((paf::PhWidget *) D_0001DF7C)->vfunc74(0x17, vec4(x, y, 0.5f, 0.033333335f));
+    }
+    if (++D_0001AA08 >= 60) {
+        D_0001AA08 = 0;
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_0001270C);
 
@@ -1221,7 +1249,45 @@ INCLUDE_ASM("nonmatchings/vshmain_d2", func_00014450);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_00016D5C);
 
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00020FC4);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00016D5C(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
+void func_00020FC4(const paf::SurfaceRCPtr<paf::Surface> &tex, const u16 *s1, const u16 *s2) {
+    paf::PhWidget *icon, *text1, *text2;
+
+    D_000308BC->PageOpen(D_0002AD58, 0, 0);
+    icon = (paf::PhWidget *) D_000308BC->FindWidget((const char *) &D_00018CA0);
+    text1 = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B250);
+    text2 = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B268);
+    text2->SetCallBack(0x2000C, func_00016D5C, 0);
+    icon->SetTexture(tex, 0);
+    {
+        Str_0000F020 s(s1);
+        text1->vfuncB0(&s, 0);
+    }
+    {
+        Str_0000F020 s(s2);
+        text2->vfuncB0(&s, 0);
+    }
+    if ((text2->unk10 >> 12) & 1) {
+        text1->unk1FE = 0;
+        text1->unk1FF = 0;
+        text1->UpdateCameras();
+    }
+    if (D_0001AA00 == 0) {
+        paf::PhWidget *bg = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B274);
+        float r, g, b;
+        func_000113C8(&r, &g, &b, 0);
+        bg->SetColor(vec4(r, g, b, 1.0f));
+        D_000308BC->PlayAnimSequence(bg, D_0002B27C);
+        func_00020E2C(0, 100.0f);
+    }
+    D_0001AA00 = 1;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_00017058);
 #endif
@@ -1855,7 +1921,86 @@ void func_000131FC(paf::View *view) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_000131FC);
+extern VmSelection D_0001E20C, D_00020EF4;
+#if FW_VERSION == 103
+extern VmSelection D_0001E1E4, D_0001E1EC, D_0001E1F0;
+extern "C" void func_000155B8(void);
+#else
+extern VmSelection D_00020ECC, D_00020ED4, D_00020ED8;
+extern "C" void func_000180C8(void);
+extern "C" void func_000181D8(void);
+#endif
+
+void func_000131FC(paf::View *view) {
+    D_000308B4 = view;
+    view->SetEventHandler(D_0001AA38);
+    view->SetInterface(1, D_0001A740);
+    {
+        paf::View::Argument a = view->GetArg(D_0002B528);
+        D_0001A9EC = (int) a;
+        ((Str_00003E3C *) a.str)->~Str_00003E3C();
+    }
+    paf::SetFormatStringCallback((const wchar_t *(*)(wchar_t)) func_00021E30);
+    if (D_0001A9EC == 0) {
+        paf::View::InitParam param;
+        param.name = D_00018E7C;
+        param.module = D_0002B534;
+        param.callbacks.unk0 = (void *) func_000220D0;
+#if FW_VERSION == 103
+        param.callbacks.unk4 = (void *) func_00012E3C;
+#else
+        param.callbacks.unk4 = (void *) func_000180C8;
+#endif
+        param.callbacks.unk8 = (void *) func_00012E88;
+        param.rco = D_00018EA0;
+        param.unk34 = 0xFD;
+        param.unk3C = (s32) D_000308B4->unk1B4;
+        param.unk4C = 0xC;
+        paf::View::Load(param, 0);
+    } else {
+        paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+    }
+    {
+        paf::View::InitParam param;
+        param.name = D_0002B544;
+        param.module = D_0002B534;
+        param.callbacks.unk0 = (void *) func_0002216C;
+#if FW_VERSION == 103
+        param.callbacks.unk4 = (void *) func_000155B8;
+#else
+        param.callbacks.unk4 = (void *) func_000181D8;
+#endif
+        param.callbacks.unk8 = (void *) func_000131F4;
+        param.rco = D_0002B558;
+        param.unk34 = 2;
+        param.unk3C = (s32) D_000308B4->unk1B4;
+        if (D_0001A9EC == 0) {
+            param.unk4C = 0xC;
+        } else {
+            param.unk4C = 4;
+        }
+        paf::View::Load(param, 0);
+    }
+    VmMode *m = (VmMode *)&D_0001A9F0;
+    {
+        paf::View::Argument a = view->GetArg(D_0002B584);
+        m->mode = (int) a;
+        ((Str_00003E3C *) a.str)->~Str_00003E3C();
+    }
+    func_0001F5B0();
+    m->sub = 0;
+#if FW_VERSION == 103
+    D_0001E1E4 = VM_SEL_0;
+    D_0001E1EC = VM_SEL_NONE;
+    D_0001E1F0 = VM_SEL_NONE;
+    D_0001E20C = VM_SEL_NONE;
+#else
+    D_00020ECC = VM_SEL_0;
+    D_00020ED4 = VM_SEL_NONE;
+    D_00020ED8 = VM_SEL_NONE;
+    D_00020EF4 = VM_SEL_NONE;
+#endif
+}
 #endif
 
 #if FW_VERSION == 102
@@ -1935,7 +2080,7 @@ s32 D_0001DF58;
 #endif
 
 #if FW_VERSION == 103
-s32 D_0001E20C;
+VmSelection D_0001E20C;
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1958,7 +2103,7 @@ VmBarFlags D_00030958;
 paf::DateTime D_00020EDC;
 s32 D_00020EEC;
 s32 D_00020EF0;
-s32 D_00020EF4;
+VmSelection D_00020EF4;
 u8 D_00020EF8;
 u8 D_00020EF9;
 u8 D_00020EFA;

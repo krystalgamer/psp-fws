@@ -1142,7 +1142,6 @@ typedef struct SuList {
     s32 count;
 } SuList;
 
-
 typedef struct SuRdr {
     u8 unk0[0xC];
     char dir[0xE0];
@@ -2395,11 +2394,7 @@ int func_0001151C(SuStateObj *obj);
 void func_0001151C(SuStateObj *obj);
 #endif
 #if FW_VERSION == 100
-#if FW_VERSION < 150
 s32 func_0001156C(u8 count, u16 size);
-#else
-void func_0001156C(s32 a, s32 b);
-#endif
 #endif
 s32 func_00011710(void);
 s32 func_000117A0(void);
@@ -2496,10 +2491,10 @@ void func_00014200(s32 *arg0);
 s32 func_00014224(void);
 void func_0001425C(s32 arg0, s32 arg1);
 M2C_UNK func_00014270(...);
-#if FW_VERSION >= 150
-s32 func_000142A8(s32 (*isCanceled)(s32), s32 job);
-#else
+#if FW_VERSION == 100
 s32 func_000142A8(s32 arg0, s32 arg1);
+#else
+s32 func_000142A8(s32 (*isCanceled)(s32), s32 job);
 #endif
 M2C_UNK func_000142AC(...);
 M2C_UNK func_000142CC(...);
@@ -2895,8 +2890,6 @@ extern "C" void func_000052F4(void);
 extern "C" s32 func_00005148(SuListPage *o, u8 flag);
 
 extern "C" s32 func_00002888(SuPageCtx *obj, SdPreviewLoader *obj2);
-
-
 
 #endif
 extern "C" s32 func_000007A0(SdSaveParam *o, s32 fd, s32 c, s32 d, s32 e);

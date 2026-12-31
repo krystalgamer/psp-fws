@@ -121,11 +121,9 @@ void func_00010B90(void) {
 }
 #endif
 
-#if FW_VERSION == 150 || FW_VERSION == 152
-extern "C" extern const char D_00021E54[];
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 250
+extern "C" extern const char D_00021E54[];
+
 /* create ms0:/PSP and ms0:/PSP/SAVEDATA when they do not exist */
 extern "C" s32 func_000128BC(void) {
     s32 r;
@@ -154,15 +152,11 @@ extern "C" s32 func_000128BC(void) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION == 150 || FW_VERSION == 152
 extern "C" s32 func_00010D44(const char *arg0);
 
 extern "C" extern const char D_00025390[];
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
 extern "C" s32 func_000129A0(const char *dirName, s32 title, const char *data, u16 flag) {
     char path[0xE0];
     s32 r;
@@ -1233,7 +1227,69 @@ end:
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00018498);
+struct SdDSF_8DEC {
+    void *buf;
+    s32 size;
+    SfFile *sf;
+};
+extern "C" s32 func_00018498(SdDSF_8DEC *pDSF, const char *pDirPath) {
+    char path[0x100];
+    SceIoStat st;
+    s32 fd = -1;
+    s32 ret;
+    if (!pDSF) sce_paf_private___assert(D_000253C8, 0x404, "readSystemFile", "pDSF != NULL");
+    if (!pDirPath) sce_paf_private___assert(D_000253C8, 0x405, "readSystemFile", "pDirPath != NULL");
+    if (pDSF == 0) {
+        return 0x8008400D;
+    }
+    if (func_00018A08(pDirPath, path, 0xF3) == 0) {
+        ret = 0x80083015;
+        goto end;
+    }
+    ret = func_00011FF4(path, 0x1330);
+    if (ret == 0) {
+        return 0x80082009;
+    }
+    if (ret == -1) {
+        return 0x8008200E;
+    }
+    ret = sceIoGetstat(path, &st);
+    if (ret != 0) {
+        goto end;
+    }
+    fd = sceIoOpen(path, 1, 0x1FF);
+    if (fd < 0) {
+        return fd;
+    }
+    if (pDSF->buf != 0) {
+        func_00017678((s32) pDSF->buf);
+    }
+    pDSF->buf = func_0001764C(0x10, (u32) (((st.st_size + 0xF) / 0x10) * 0x10));
+    if (pDSF->buf == 0) {
+        ret = 0x80084003;
+        goto end;
+    }
+    ret = sceIoRead(fd, pDSF->buf, (s32) st.st_size);
+    if (ret != (s32) st.st_size) {
+        if (pDSF->buf != 0) {
+            func_00017678((s32) pDSF->buf);
+            pDSF->buf = 0;
+        }
+        sceIoClose(fd);
+        goto end;
+    }
+    pDSF->size = ret;
+    ret = func_00018198(pDSF->buf, &pDSF->sf);
+    if (ret != 0) {
+        if (ret == (s32) 0x80120004) ret = 0x8008300B; else ret = 0x80082002;
+        sceIoClose(fd);
+        goto end;
+    }
+    ret = sceIoClose(fd);
+    return (ret < 0) ? ret : 0;
+end:
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 250

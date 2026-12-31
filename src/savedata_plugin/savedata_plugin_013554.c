@@ -225,7 +225,14 @@ out:
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_000139C4);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00014E64);
+extern "C" s32 func_00014E64(SuRdr *p) {
+    char path[0xE0];
+    if (p == 0) {
+        return 0x80084002;
+    }
+    sce_paf_private_sprintf(path, D_000228D4, D_000228C8, p->name2);
+    return (func_00015068(path) == 1);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -556,11 +563,9 @@ s32 func_000141D4(const char *dir, const char *tag, char *out, s32 b) {
 }
 #endif
 
-#if FW_VERSION == 150 || FW_VERSION == 152
-extern "C" s32 sceIoChstat(const char *path, void *st, s32 bits);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 sceIoChstat(const char *path, void *st, s32 bits);
+
 extern "C" s32 func_00015460(const char *a, const char *b) {
     char path[0x100];
     u8 st[0x60];
@@ -626,11 +631,9 @@ s32 func_000142E8(const char *name) {
 }
 #endif
 
-#if FW_VERSION == 150 || FW_VERSION == 152
-extern "C" s32 func_000155BC(const char *path, s32 depth);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_000155BC(const char *path, s32 depth);
+
 extern "C" s32 func_000142E8(const char *name) {
     char src[0xE0];
     char dst[0xE0];
@@ -678,134 +681,71 @@ extern "C" s32 func_000142E8(const char *name) {
 }
 #endif
 
-#if FW_VERSION == 152
-extern "C" s32 sceIoRmdir(const char *path);
-extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
-extern "C" s32 func_000155BC(const char *path, s32 depth) {
-    char sub[0x100];
-    SceIoDirent ent;
-    s32 dfd;
-    s32 r;
-
-    sce_paf_private_memset(sub, 0, 0xF3);
-    sce_paf_private_memset(&ent, 0, sizeof(ent));
-    if (__builtin_expect(depth >= 3, 0)) {
-        return 0x8008300A;
-    }
-    dfd = sceIoDopen(path);
-    if (dfd < 0) {
-        return dfd;
-    }
-    while ((r = sceIoDread(dfd, &ent)) != 0) {
-        if (r < 0) {
-fail:
-            sceIoDclose(dfd);
-            return r;
-        }
-        if ((u32) (sce_paf_private_strlen(path) + sce_paf_private_strlen(ent.d_name) + 1) >= 0xF4) {
-            return 0x8008300A;
-        }
-        sce_paf_private_sprintf(sub, D_000228D4, path, ent.d_name);
-        if (ent.d_stat.st_mode & 0x1000) {
-            if (sce_paf_private_strncmp(ent.d_name, ".", 2) != 0 &&
-                sce_paf_private_strncmp(ent.d_name, "..", 3) != 0) {
-                r = func_000155BC(sub, depth + 1);
-                if (r != 0) {
-                    goto fail;
-                }
-            }
-        }
-        if (ent.d_stat.st_mode & 0x2000) {
-            SceIoStat st;
-            sce_paf_private_memset(&st, 0, sizeof(st));
-            st.st_mode = 0x1FF;
-            sceIoChstat(sub, &st, 1);
-            r = sceIoRemove(sub);
-            if (r != 0) {
-                goto fail;
-            }
-        }
-    }
-    r = sceIoDclose(dfd);
-    if (r < 0) {
-        return r;
-    }
-    SceIoStat st;
-    sce_paf_private_memset(&st, 0, sizeof(st));
-    st.st_mode = 0x11FF;
-    sceIoChstat(path, &st, 1);
-    r = sceIoRmdir(path);
-    return r < 0 ? r : 0;
-}
-#endif
-
-#if FW_VERSION == 150
-extern "C" s32 sceIoRmdir(const char *path);
-extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
-
-extern "C" s32 func_000155BC(const char *path, s32 depth) {
-    char sub[0x100];
-    SceIoDirent ent;
-    s32 dfd;
-    s32 r;
-
-    sce_paf_private_memset(sub, 0, 0xF3);
-    sce_paf_private_memset(&ent, 0, sizeof(ent));
-    if (__builtin_expect(depth >= 3, 0)) {
-        return 0x8008300A;
-    }
-    dfd = sceIoDopen(path);
-    if (dfd < 0) {
-        return dfd;
-    }
-    while ((r = sceIoDread(dfd, &ent)) != 0) {
-        if (r < 0) {
-fail:
-            sceIoDclose(dfd);
-            return r;
-        }
-        if ((u32) (sce_paf_private_strlen(path) + sce_paf_private_strlen(ent.d_name) + 1) >= 0xF4) {
-            return 0x8008300A;
-        }
-        sce_paf_private_sprintf(sub, D_000228D4, path, ent.d_name);
-        if (ent.d_stat.st_mode & 0x1000) {
-            if (sce_paf_private_strncmp(ent.d_name, ".", 2) != 0 &&
-                sce_paf_private_strncmp(ent.d_name, "..", 3) != 0) {
-                r = func_000155BC(sub, depth + 1);
-                if (r != 0) {
-                    goto fail;
-                }
-            }
-        }
-        if (ent.d_stat.st_mode & 0x2000) {
-            SceIoStat st;
-            sce_paf_private_memset(&st, 0, sizeof(st));
-            st.st_mode = 0x1FF;
-            sceIoChstat(sub, &st, 1);
-            r = sceIoRemove(sub);
-            if (r != 0) {
-                goto fail;
-            }
-        }
-    }
-    r = sceIoDclose(dfd);
-    if (r < 0) {
-        return r;
-    }
-    SceIoStat st;
-    sce_paf_private_memset(&st, 0, sizeof(st));
-    st.st_mode = 0x11FF;
-    sceIoChstat(path, &st, 1);
-    r = sceIoRmdir(path);
-    return r < 0 ? r : 0;
-}
-#endif
-
 #if FW_VERSION == 150 || FW_VERSION == 152
-extern "C" s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
+extern "C" s32 sceIoRmdir(const char *path);
+extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_000155BC(const char *path, s32 depth) {
+    char sub[0x100];
+    SceIoDirent ent;
+    s32 dfd;
+    s32 r;
+
+    sce_paf_private_memset(sub, 0, 0xF3);
+    sce_paf_private_memset(&ent, 0, sizeof(ent));
+    if (__builtin_expect(depth >= 3, 0)) {
+        return 0x8008300A;
+    }
+    dfd = sceIoDopen(path);
+    if (dfd < 0) {
+        return dfd;
+    }
+    while ((r = sceIoDread(dfd, &ent)) != 0) {
+        if (r < 0) {
+fail:
+            sceIoDclose(dfd);
+            return r;
+        }
+        if ((u32) (sce_paf_private_strlen(path) + sce_paf_private_strlen(ent.d_name) + 1) >= 0xF4) {
+            return 0x8008300A;
+        }
+        sce_paf_private_sprintf(sub, D_000228D4, path, ent.d_name);
+        if (ent.d_stat.st_mode & 0x1000) {
+            if (sce_paf_private_strncmp(ent.d_name, ".", 2) != 0 &&
+                sce_paf_private_strncmp(ent.d_name, "..", 3) != 0) {
+                r = func_000155BC(sub, depth + 1);
+                if (r != 0) {
+                    goto fail;
+                }
+            }
+        }
+        if (ent.d_stat.st_mode & 0x2000) {
+            SceIoStat st;
+            sce_paf_private_memset(&st, 0, sizeof(st));
+            st.st_mode = 0x1FF;
+            sceIoChstat(sub, &st, 1);
+            r = sceIoRemove(sub);
+            if (r != 0) {
+                goto fail;
+            }
+        }
+    }
+    r = sceIoDclose(dfd);
+    if (r < 0) {
+        return r;
+    }
+    SceIoStat st;
+    sce_paf_private_memset(&st, 0, sizeof(st));
+    st.st_mode = 0x11FF;
+    sceIoChstat(path, &st, 1);
+    r = sceIoRmdir(path);
+    return r < 0 ? r : 0;
+}
+
+extern "C" s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
+
 /* rename a save data directory and stamp the new one with the current time */
 extern "C" s32 func_000157D8(const char *oldName, const char *newName) {
     char src[0xE0];
@@ -1113,7 +1053,41 @@ s32 func_000156D4(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_000156D4);
+extern "C" s32 func_000156D4(s32 (*isCanceled)(s32), s32 job) {
+    SceIoDirent ent;
+    s32 fd;
+    s32 r;
+    s32 n;
+
+    sce_paf_private_memset((s32) &ent, 0, sizeof(ent));
+    r = func_00015068(D_000228C8);
+    if (r != 1) {
+        return r;
+    }
+    fd = sceIoDopen(D_000228C8);
+    if (fd < 0) {
+        return fd;
+    }
+    n = 0;
+    while ((r = sceIoDread(fd, &ent)) != 0) {
+        if (r < 0) {
+            sceIoDclose(fd);
+            return r;
+        }
+        if ((ent.d_stat.st_mode & 0xF000) == 0x1000) {
+            n += func_000154C8(ent.d_name) > 0;
+        }
+        if (isCanceled != 0 && isCanceled(job) != 0) {
+            sceIoDclose(fd);
+            return 0x80084004;
+        }
+    }
+    r = sceIoDclose(fd);
+    if (r < 0) {
+        return r;
+    }
+    return n;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

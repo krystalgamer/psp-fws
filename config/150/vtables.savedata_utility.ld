@@ -144,3 +144,4 @@ func_00000798 = _ZN9SuPageCtx8StartJobEii;
 _ZN9SuPageCtx4InitEii = func_00010654;
 func_000041B8 = func_00004758;
 func_0000BCA8 = _ZN15SdPreviewLoader11CalcDirSizeEiii;
+func_00016CC0 = _ZN9SdReadObj9WriteFileEPKcPhjPFiPvfES3_;

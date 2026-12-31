@@ -325,9 +325,6 @@ static inline s32 IsMsInserted(const char *dev) {
     return out == 1;
 }
 
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 /* job: check the target media and run the auto load (mode 0), save (mode 1) or size query (mode 8) */
 s32 func_000001B0(SdSaveParam *p) {
     if (p == 0) {
@@ -402,9 +399,6 @@ s32 func_000001B0(SdSaveParam *p) {
     }
     ret = func_000015B0(key, p, 0); return ret;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 
 extern "C" {
 s32 func_00001AF8(s32);
@@ -644,11 +638,9 @@ void func_0000037C(paf::View *view) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000037C);
 #endif
 
-#if FW_VERSION == 150 || FW_VERSION == 152
-extern "C" s32 func_0001156C(u8 count, u16 size);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_0001156C(u8 count, u16 size);
+
 void func_0000037C(paf::View *view) {
     D_000209FC = (paf::View *) view;
     paf::View *sys = (paf::View *) paf::View::Find("system_plugin");
@@ -2643,9 +2635,7 @@ void func_00001EC8(void *arg0, u32 err) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001EC8);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_00002458(s32 err) {
     if ((err & 0x80100000) == 0x80100000) {
         return err;
@@ -2704,9 +2694,7 @@ extern "C" s32 func_00002458(s32 err) {
             return 0x8010300A;
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002744);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002AD0);
@@ -3375,7 +3363,32 @@ s32 SuPageCtx::RefreshPreview(u8 flag)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002988);
+extern "C" s32 func_00002988(SuPageCtx *obj, u8 flag)
+{
+    s32 idx;
+    void *r;
+    Class_00020098Ex *l;
+    if (obj != 0 && obj->unk51 == 0) {
+        if (flag != 0) {
+            idx = -1;
+            l = ((Class_00020098Ex *)obj->pageMgr);
+            if (obj->list->itemCount != 0) {
+                idx = obj->list->curIndex;
+            }
+            SuListItem *item = func_0000FC80(l, idx);
+            if (item == 0) {
+                return 0;
+            }
+            r = item;
+        } else {
+            r = obj->pageMgr->unk5C;
+        }
+        if (r != 0) {
+            obj->QueuePreview((SdPreviewLoader *)r);
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100

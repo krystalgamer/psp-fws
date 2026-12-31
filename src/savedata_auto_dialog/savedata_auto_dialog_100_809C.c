@@ -425,7 +425,26 @@ s32 func_000087CC(SuPageCtx *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_000087CC);
+extern "C" s32 func_000087CC(SuPageCtx *arg0) {
+    if (arg0 == 0) {
+        return -1;
+    }
+    s32 idx = -1;
+    paf::PhXmList *q = arg0->list;
+    Class_00020098Ex *l = (Class_00020098Ex *)arg0->pageMgr;
+    if (q->itemCount != 0) {
+        idx = q->curIndex;
+    }
+    SuListItem *r = func_0000FC80(l, idx);
+    if (r == 0) {
+        return -1;
+    }
+    SdSaveEntry *e = r->entry;
+    if (e == 0) {
+        return -1;
+    }
+    return func_00009D6C((s32)e->name) ? 1 : 2;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1900,7 +1919,7 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000AD8C);
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 InputDevice_PspPad_Unlock(void);
+extern "C" void InputDevice_PspPad_Unlock(void);
 struct SuAB4CEnt { void (*fn)(s32, s32); s32 a; s32 b; };
 struct SuAB4CVec { SuAB4CEnt *data; s32 count; s32 cap; };
 struct SuAB4CIn { u8 pad[0x51]; u8 unk51; };
@@ -1922,14 +1941,14 @@ extern "C" void func_0000AF2C(s32 a, struct SuAB4C *p, s32 b, s32 flag) {
                 p->unk38 = 0;
             }
         }
-        ((void (*)(void)) InputDevice_PspPad_Unlock)();
+        InputDevice_PspPad_Unlock();
         p->unk4->unk51 = 0;
     }
 }
 #endif
 
 #if FW_VERSION == 103
-extern "C" s32 func_0001FA5C(void);
+extern "C" void InputDevice_PspPad_Unlock(void);
 
 extern "C" void func_0000AF2C(s32 a, struct SuAB4C *p, s32 b, s32 flag) {
     if (p) {
@@ -1945,7 +1964,7 @@ extern "C" void func_0000AF2C(s32 a, struct SuAB4C *p, s32 b, s32 flag) {
                 p->unk38 = 0;
             }
         }
-        ((void (*)(void)) func_0001FA5C)();
+        InputDevice_PspPad_Unlock();
         SuPageCtx *ctx = (SuPageCtx *)p->unk4;
         ctx->unk51 = 0;
         if (ctx->unk102_54 != 0) {
@@ -1970,7 +1989,7 @@ extern "C" void func_0000AF2C(s32 a, struct SuAB4C *p, s32 b, s32 flag) {
                 p->unk38 = 0;
             }
         }
-        ((void (*)(void)) InputDevice_PspPad_Unlock)();
+        InputDevice_PspPad_Unlock();
         SuPageCtx *ctx = (SuPageCtx *)p->unk4;
         ctx->unk51 = 0;
         if (ctx->unk102_54 != 0) {
@@ -2026,9 +2045,7 @@ extern "C" void func_0000B084(SdMgrB084 *mgr, s32 job, s32 state) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000B084);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_0000AF2C(s32 a, struct SuAB4C *p, s32 b, s32 flag);
 #endif
 

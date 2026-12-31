@@ -643,11 +643,7 @@ s32 func_00024910(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_f", func_00024910);
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_00024910(void) {
     s32 fd;
     s32 ret;
@@ -661,7 +657,13 @@ s32 func_00024910(void) {
     if (fd < 0) {
         return fd;
     }
+#if FW_VERSION == 102
     VGuard g1(func_0001795C, fd);
+#elif FW_VERSION == 103
+    VGuard g1(func_00017C3C, fd);
+#else
+    VGuard g1(func_0001A594, fd);
+#endif
     ret = sceSystemFileLoadIndex(fd, &h);
     if (ret != 0) {
         sce_paf_private_printf("sceSystemFileLoadIndex failed : 0x%x\n", ret);
@@ -678,6 +680,12 @@ s32 func_00024910(void) {
         sce_paf_private_printf("sceSystemFileGetIndexInfo failed : 0x%x\n", ret);
         return ret;
     }
+#if FW_VERSION >= 103
+    if (b != 4 || c != 4) {
+        sce_paf_private_printf("value size check failed (value_size = %d, value_area_size=%d)\n", b, c);
+        return -1;
+    }
+#endif
     ret = sceSystemFileGetValue(h, idx, &value);
     if (ret != 0) {
         sce_paf_private_printf("sceSystemFileGetValue failed : 0x%x\n", ret);
