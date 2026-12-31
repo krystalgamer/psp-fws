@@ -518,11 +518,23 @@ extern UFatBuf *D_0000D620; /* buffer array: start */
 extern UFatBuf *D_0000D624; /* buffer array: end */
 #endif
 #if FW_VERSION < 151
-extern UFatUnit *D_0000D600; /* pool block of the driver tables */
-extern SceUID D_0000D350; /* VPL of the driver tables */
-extern const char D_0000CA1C[];
-extern SceIoDeviceTable D_0000D5BC;
 void func_0000A39C(LFlashDev *dev, MbrSector *mbr, s32 single);
+#endif
+
+#if FW_VERSION < 201
+extern SceIoDeviceTable D_0000D5BC;
+#endif
+
+#if FW_VERSION < 201
+extern const char D_0000CA1C[];
+#endif
+
+#if FW_VERSION < 201
+extern SceUID D_0000D350; /* VPL of the driver tables */
+#endif
+
+#if FW_VERSION < 201
+extern UFatUnit *D_0000D600; /* pool block of the driver tables */
 #endif
 #if FW_VERSION < 150
 void assign_thread(void);
