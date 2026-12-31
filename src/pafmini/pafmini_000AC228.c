@@ -4551,7 +4551,45 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B9DCC);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B9E80);
 
+#if FW_VERSION < 200
+extern "C" s32 func_000BA130(u8 *, u8 *);
+extern "C" void func_000BA290(s16);
+extern "C" s32 func_000B9FB4(s16 a0, s16 a1, s16 a2, u8 *a3) {
+    u8 buf[0x20];
+    s32 ret = -1;
+    while (a2 < a1) {
+        u8 *base = D_00122258.unk42B0;
+        u8 *p = base + a1;
+        s16 sz = *p - 1;
+        if (a1 < sz || (u32)(sz - 3) >= 0x10 || p[-1] >= 0x20) {
+            func_000BA290(a1);
+            return -1;
+        }
+        a1 -= sz;
+        if (*a3 == base[a1]) {
+            s32 r = func_000BA130(base + a1, buf);
+            if (r == -1) {
+                return -1;
+            }
+            if (r != 0) {
+                if (a0 == 0 && func_000B3E28(buf, a3) == 0) {
+                    D_00122258.unk42B0[a1] = 0;
+                    ret = 0;
+                    break;
+                }
+                if (a0 == 4 && func_000B3E28(buf, a3) == 0) {
+                    ret = D_00122258.unk42B0[a1 + r];
+                    break;
+                }
+            }
+        }
+        a1--;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B9FB4);
+#endif
 
 #if FW_VERSION < 200
 extern "C" s32 func_000BA130(u8 *src, u8 *dst) {
@@ -5113,7 +5151,44 @@ void func_000BE084(s16 arg0, s16 arg1, s16 arg2) {
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BE0C8);
 
+#if FW_VERSION < 200
+extern "C" s32 func_000BDE3C(s16, u8 *, s16);
+extern "C" void func_000BDFB8(void);
+extern "C" s32 func_000BE2F4(s16 a0, s16 a1, s16 a2) {
+    s16 i;
+    for (i = 0; i < D_00122258.unk1154; i++) {
+        D_00122258.unk10EA = D_00122258.pad10F8[i];
+        u8 *slot = &D_00122258.unk368[D_00122258.unk10EA * 0x24];
+        s16 sum = slot[5] + slot[4];
+        if (a0 == 0 && D_00122258.unk3D52 != 2) {
+            if ((slot[6] != a2) | (sum != a1)) {
+                continue;
+            }
+        }
+        if ((slot[3] & 0xF0) != 0) {
+            if (slot[4] != 0 && D_00122258.unk1154 >= 2) {
+                continue;
+            }
+        }
+        if (D_00122258.unk417A != slot[6] - sum) {
+            continue;
+        }
+        if (func_000BDE3C(0, &D_00122258.unk368[D_00122258.unk10EA * 0x24], 0) == 0) {
+            continue;
+        }
+        if (func_000BAC94() <= 0) {
+            continue;
+        }
+        if (D_00122258.unk3D52 != 2) {
+            func_000BDFB8();
+        }
+        return 1;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BE2F4);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BE48C);
 
@@ -5224,7 +5299,49 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BF81C);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BF8B8);
 
+#if FW_VERSION < 200
+extern "C" s32 func_000BFFD0(u8 *a0) {
+    s32 ret = 0;
+    u8 *p19 = a0 + 0x19;
+    u8 *p08 = a0 + 8;
+    u8 *p0C = a0 + 0xC;
+    if (*p19 != 0) {
+        s16 i, j;
+        for (i = 0; i < 4; i++) {
+            if ((p19[i] & 0x40) == 0) {
+                break;
+            }
+            p08[i] = 0;
+        }
+        if (i > 0) {
+            s32 rem = 4 - i;
+            func_000B3D88(rem, p19 + i, p19);
+            func_000B3D88(rem, p08 + i, p08);
+            for (j = 0; j < i; j++) {
+                p19[3 - j] = 0;
+                p08[3 - j] = 0;
+            }
+        }
+        a0[2] = (*p19 != 0) ? (*p19 & 0x3F) : a0[7];
+        if ((s8)a0[1] < 0) {
+            for (j = 0; j < i; j++) {
+                func_000B3D88(6, p0C + 6, p0C + 4);
+                p0C[0xB] = 0;
+                p0C[0xA] = 0;
+            }
+        }
+    }
+    if (*p19 == 0 && (a0[1] & 0x20) != 0) {
+        if ((p0C[6] & 0xFC) == 0x80 || (p0C[3] != 0 && (p0C[6] & 2) != 0)) {
+            func_000BB434((s32)a0);
+            ret = 1;
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000BFFD0);
+#endif
 
 #if FW_VERSION < 200
 extern "C" {
@@ -5252,7 +5369,9 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C0174);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION >= 200
 extern "C" void func_000BFFD0(u8 *);
+#endif
 extern "C" void func_000C0248(u8 *a0) {
     if (a0[0x19] == 0) {
         func_000BB434((s32)a0);
