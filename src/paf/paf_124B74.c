@@ -2064,7 +2064,26 @@ extern "C" s32 func_000D37E4(void) {
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D37E4);
 #endif
 
+#if FW_VERSION < 200
+extern "C" s32 func_000D3840(u16 a0, s16 a1, s16 a2) {
+    s32 ret = -1;
+    if ((a0 & 0x800) != 0) {
+        ret = 0;
+    } else if ((a0 & 0x3FF) == a2) {
+        s16 *tbl = D_00162530;
+        if (a1 > tbl[0]) {
+            ret = 0;
+        } else if (tbl[a1 * 2] == 0) {
+            ret = 0;
+        }
+    } else {
+        ret = 0;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D3840);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D389C);
 
@@ -2612,7 +2631,29 @@ extern "C" s32 func_000D62AC(s16 a0) {
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D62AC);
 #endif
 
+#if FW_VERSION < 200
+extern "C" s32 func_000D6328(const u8 *a0, const u8 *a1, s16 *a2) {
+    s16 i = 0;
+    while (1) {
+        u8 b = a1[i];
+        u8 c0 = a0[i];
+        u8 c1 = ((b & 0xF0) == 0x80) ? 0 : b;
+        if (c0 > c1) {
+            return 1;
+        }
+        if (c0 < c1) {
+            return -1;
+        }
+        if (c1 == 0) {
+            *a2 = i;
+            return 0;
+        }
+        i++;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D6328);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D6394);
 

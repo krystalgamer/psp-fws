@@ -726,7 +726,63 @@ extern "C" s32 func_000C5EAC(u8 *a0, s32 a1) {
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C5EAC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void FontObj_100::LoadSlot(s32 idx, float sz) {
+    FontSlot_100 **slotPtr = &this->slot[idx != 0];
+    PafSemaLock lock(&D_001A5B48);
+    u32 key = (u32) this->GetKey(idx, sz);
+    if (*slotPtr != 0) {
+        if ((*slotPtr)->key == key) return;
+        func_000C6198((s32) *slotPtr);
+        *slotPtr = 0;
+    }
+    u32 k1 = key;
+    MapIter_6D800 it, end;
+    func_000C6840((s32 *) &it, (s32) &D_001A5B38, (s32) &k1);
+    end.node = 0;
+    if (it.node == end.node) {
+        FontSlot_100 *ns = (FontSlot_100 *) sce_paf_private_malloc(sizeof(FontSlot_100));
+        *slotPtr = ns;
+        if (ns == 0) return;
+        ns->ref = 1;
+        ns->key = key;
+        ns->h = 0;
+        s32 err;
+        if (*(bool *) &D_00138868) {
+            if (D_00127134 > 0) {
+                if ((s32) key > 0) {
+                    ns->h = (FontHandle_100 *) func_000BA18C(D_001A5B34, key, 1, &err);
+                    if (err != 0) {
+                        D_00127134 = 0;
+                        (*slotPtr)->h = 0;
+                    } else {
+                        D_00127134--;
+                    }
+                }
+            }
+            if ((*slotPtr)->h == 0) {
+                (*slotPtr)->h = (FontHandle_100 *) func_000BA18C(D_001A5B34, key, 0, &err);
+                if ((*slotPtr)->h == 0) {
+                    D_00127148 |= 2;
+                }
+            }
+        } else {
+            u32 *p = (idx == 0) ? D_001397A8 : D_001397A0;
+            (*slotPtr)->h = (FontHandle_100 *) func_000BA300(D_001A5B34, p[0], p[1], &err);
+        }
+        if (err != 0) {
+            (*slotPtr)->h = 0;
+        }
+        s32 k2 = (s32) key;
+        *(FontSlot_100 **) func_0006DE6C((s32) &D_001A5B38, &k2) = *slotPtr;
+    } else {
+        s32 k3 = (s32) key;
+        FontSlot_100 *found = *(FontSlot_100 **) func_0006DE6C((s32) &D_001A5B38, &k3);
+        *slotPtr = found;
+        found->ref++;
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0006D800);
 #endif
 
@@ -9221,7 +9277,63 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D2F70);
 #endif
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Vec3_79954_150 {
+    float x, y, z;
+};
+struct Pos3_79954_150 {
+    float x, y, z;
+};
+struct Entry_79954_150 {
+    s32 key;
+    float x;
+    float sx;
+};
+struct Vec_79954_150 {
+    Entry_79954_150 *data;
+    u32 count;
+    u32 size() const { return count; }
+};
+struct Sub_79954_150 {
+    u8 pad0[0x54];
+    float f54;
+};
+struct Owner_79954_150 {
+    Sub_79954_150 *sub;
+};
+struct Obj_79954_150 {
+    Owner_79954_150 *owner;
+    float x;
+    s32 pad8[3];
+    Vec3_79954_150 scale;
+    u8 pad20[0x30];
+    Vec_79954_150 vec;
+    void Render(s32 key, const Pos3_79954_150 *pos, s32 prim, s32 count, void *verts);
+};
+static inline void copy_vec3_79954_150(Vec3_79954_150 *dst, const Vec3_79954_150 *src) {
+    *dst = *src;
+}
+void Obj_79954_150::Render(s32 key, const Pos3_79954_150 *pos, s32 prim, s32 count, void *verts) {
+    Vec3_79954_150 scale;
+    copy_vec3_79954_150(&scale, &this->scale);
+    scale.y -= owner->sub->f54 * 4.0f;
+    Vec3_79954_150 trans;
+    trans.y = pos->y;
+    trans.z = pos->z;
+    for (u32 i = 0; i < vec.size(); i++) {
+        Entry_79954_150 *e = &vec.data[i];
+        if (e->key == key) {
+            trans.x = (this->x + pos->x) + e->x;
+            scale.x = e->sx;
+            sceGumPushMatrix();
+            sceGumTranslate(&trans);
+            sceGumScale(&scale);
+            sceGumDrawArray(prim, 0x1E0, count, 0, verts);
+            sceGumPopMatrix();
+        }
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00079954);
 #endif
 
