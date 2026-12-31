@@ -2630,19 +2630,7 @@ s32 func_00005C24(char *buf, const char *fmt, ...) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_0000EBE4);
-
-void func_00005CD8(void) {
-    func_0000EBE4(1, 0xFFFF);
-}
-
-void func_00005CF8(void) {
-    func_0000EBE4(0, 0xFFFF);
-}
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* vsh::FixedAlloc, constructed and destroyed by this TU's static initialization (its ctor/dtor are defined elsewhere) */
 class VmFixedAllocG {
 public:

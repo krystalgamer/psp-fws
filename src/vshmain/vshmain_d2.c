@@ -1957,20 +1957,53 @@ void func_0001349C(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_000134A4);
-
-void func_0001354C(void) {
-    func_000134A4(1, 0xFFFF);
-}
-
-void func_0001356C(void) {
-    func_000134A4(0, 0xFFFF);
-}
+/* file-scope state of this TU; the date and the strings are constructed (and the strings destroyed) by its static initialization */
+#if FW_VERSION >= 102 && FW_VERSION < 150
+paf::DateTime D_0001DF44;
+s32 D_0001DF54;
+s32 D_0001DF58;
+#if FW_VERSION == 103
+s32 D_0001E20C;
+#endif
+s32 D_0001DF5C;
+void **D_0001DF60;
+s32 D_0001DF64;
+s32 D_0001DF68;
+void **D_0001DF6C;
+s32 D_0001DF70;
+void **D_0001DF74;
+s32 D_0001DF78;
+void **D_0001DF7C;
+void **D_0001DF80;
+void **D_0001DF84;
+void **D_0001DF88;
+VmBarFlags D_00030958;
 #endif
 
-#if FW_VERSION == 100
-/* constructed and destroyed by this TU's static initialization */
+#if FW_VERSION >= 150 && FW_VERSION < 201
+paf::DateTime D_00020EDC;
+s32 D_00020EEC;
+s32 D_00020EF0;
+s32 D_00020EF4;
+u8 D_00020EF8;
+u8 D_00020EF9;
+u8 D_00020EFA;
+u8 D_00020EFB;
+s32 D_00020EFC;
+void **D_00020F00;
+s32 D_00020F04;
+s32 D_00020F08;
+void **D_00020F0C;
+s32 D_00020F10;
+void **D_00020F14;
+s32 D_00020F18;
+void **D_00020F1C;
+void **D_00020F20;
+void **D_00020F24;
+void **D_00020F28;
+VmBarFlags D_00030958;
+#endif
 
+#if FW_VERSION < 201
 VStrSlot D_0001AA14[3];
 #endif
