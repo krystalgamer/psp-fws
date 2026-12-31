@@ -166,7 +166,7 @@ segments:
       - { start: 0x5F4FC, type: prxpad, order: .rodata }
       - [0x5F500, .rodata, music_plugin]
       - [0x600B0, .rodata, music_plugin_00002048]
-      - [0x61688, .rodata, music_plugin_000132D8]
+      - [0x61668, .rodata, music_plugin_000132D8]
       - [0x6171C, .rodata, music_plugin_00015BAC]
       - [0x61728, .rodata, music_plugin_018F50]
       - [0x617B8, .rodata, music_plugin_0001B4A4]

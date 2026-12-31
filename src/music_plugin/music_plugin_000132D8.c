@@ -4,7 +4,44 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-/* the double pool of the previous object (func_0000D180, func_0001023C) */
+/* the double pool of the previous object (func_0000D180, func_0001023C; 1.50: func_0000D09C, func_000100AC;
+   1.52: func_0000D064, func_0000FFD0) */
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_000615E8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_000615EC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_000615F0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_000615F4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_000615F8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_000615FC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_00061600);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_00061604);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_00060F80);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_00060F84);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_00060F88);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_00060F8C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_00060F90);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_00060F94);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_00060F98);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_00060F9C);
+#endif
+
 #if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005F950);
 
