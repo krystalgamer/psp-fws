@@ -6201,7 +6201,16 @@ struct PafImeEngine {
             u8 pad09[0x1B];
         } slots2FC[3];
     };
-    u8 unk368[0x2A0];
+    union {
+        u8 unk368[0x2A0];
+        struct {
+            u8 unk0[4];
+            u8 unk4;
+            u8 unk5;
+            u8 unk6;
+            u8 pad7[0x1D];
+        } slots368[0x12];
+    };
     s32 unk608;
     u8 pad60C[0x65C];
     u8 unkC68;
@@ -6242,7 +6251,14 @@ struct PafImeEngine {
     s16 unk1154;
     s16 unk1156;
     s16 unk1158;
-    u8 pad115A[0x08];
+    union {
+        u8 pad115A[0x08];
+        struct {
+            s16 unk115A;
+            s16 unk115C;
+            u8 unk115E[0x04];
+        };
+    };
     s16 unk1162;
     u8 pad1164[0x30];
     s32 unk1194;
@@ -6506,8 +6522,14 @@ struct PafImeEngine {
     u16 unk40F6;
     u8 unk40F8;
     u8 pad40F9;
-    volatile s16 unk40FA;
-    u8 pad40FC[0x06];
+    union { volatile s16 unk40FA; s16 unk40FA_nv; };
+    union {
+        u8 pad40FC[0x06];
+        struct {
+            s16 unk40FC;
+            u8 unk40FE[0x04];
+        };
+    };
     s16 unk4102;
     u8 pad4104[0x02];
     u8 unk4106[0x02];
