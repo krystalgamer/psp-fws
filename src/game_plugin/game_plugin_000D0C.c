@@ -1233,71 +1233,44 @@ void func_00002640(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 }
 #endif
 
+/* starts the load jobs of the visible entries, the focused one first */
 #if FW_VERSION < 150
 void func_00002434(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+#else
+void func_00002800(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+#endif
 {
-#if FW_VERSION >= 103
+#if FW_VERSION == 103
     if (D_000121A9 == 0) {
         return;
     }
-#endif
-    paf::PhXmList *list = D_00011674_v100;
-    s32 focus = list->GetFocus();
-    s32 start = D_00011674_v100->unk33C - D_00011674_v100->unk338;
-    s32 last = D_00011674_v100->unk33C + (D_00011674_v100->unk334 - D_00011674_v100->unk338) - 1;
-    s32 i;
-
-    if (D_000115B0.unk08 < last + 1 - start) {
-        last = start + D_000115B0.unk08 - 1;
-    }
-    GameListEntry *e = (GameListEntry *) D_000115B0.Find(focus);
-    if (e != 0) {
-        e->jobA.state = 1;
-        e->jobA.job = Job_Start(0, (s32 (*)(void *)) GP_JOB_A, e, -1, -1, (void (*)(s32, void *, s32, s32)) func_00001614);
-        D_0001167C++;
-        vsh::BusyIcon_Inc();
-        e->jobB.state = 1;
-        e->jobB.job = Job_Start(0, (s32 (*)(void *)) GP_JOB_B, e, -1, -1, (void (*)(s32, void *, s32, s32)) GP_JOB_B_DONE);
-        D_0001167C++;
-        vsh::BusyIcon_Inc();
-    }
-    for (i = start; i < last + 1; i++) {
-        if (i == focus) {
-            continue;
-        }
-        GameListEntry *entry = (GameListEntry *) D_000115B0.Find(i);
-        if (entry == 0) {
-            break;
-        }
-        entry->jobA.state = 1;
-        entry->jobA.job = Job_Start(0, (s32 (*)(void *)) GP_JOB_A, entry, -1, -1, (void (*)(s32, void *, s32, s32)) func_00001614);
-        D_0001167C++;
-        vsh::BusyIcon_Inc();
-    }
-    D_00011680 = true;
-}
-#endif
-
-#if FW_VERSION >= 150
-void func_00002800(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
-{
+#elif FW_VERSION >= 150
     if (D_00012A99 == 0) {
         return;
     }
+#endif
     paf::PhXmList *list = D_00011674_v100;
     s32 focus = list->GetFocus();
     s32 start = D_00011674_v100->unk33C - D_00011674_v100->unk338;
     s32 last = D_00011674_v100->unk33C + (D_00011674_v100->unk334 - D_00011674_v100->unk338) - 1;
     s32 i;
 
+#if FW_VERSION < 150
+    if (D_000115B0.unk08 < last + 1 - start) {
+        last = start + D_000115B0.unk08 - 1;
+    }
+#else
     if (start < 0) {
         start = 0;
     }
     if (last >= D_000115B0.unk08) {
         last = D_000115B0.unk08 - 1;
     }
-    GameListEntry *e = (GameListEntry *) D_000115B0.Find(focus);
-    if (e != 0) {
+#endif
+    VListItem *item = D_000115B0.Find(focus);
+    if (item != 0) {
+        GameListEntry *e = (GameListEntry *) item;
+
         e->jobA.state = 1;
         e->jobA.job = Job_Start(0, (s32 (*)(void *)) GP_JOB_A, e, -1, -1, (void (*)(s32, void *, s32, s32)) func_00001614);
         D_0001167C++;
@@ -1311,18 +1284,21 @@ void func_00002800(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
         if (i == focus) {
             continue;
         }
-        GameListEntry *entry = (GameListEntry *) D_000115B0.Find(i);
-        if (entry == 0) {
+        GameListEntry *e = (GameListEntry *) D_000115B0.Find(i);
+        if (e == 0) {
             break;
         }
-        entry->jobA.state = 1;
-        entry->jobA.job = Job_Start(0, (s32 (*)(void *)) GP_JOB_A, entry, -1, -1, (void (*)(s32, void *, s32, s32)) func_00001614);
+        e->jobA.state = 1;
+        e->jobA.job = Job_Start(0, (s32 (*)(void *)) GP_JOB_A, e, -1, -1, (void (*)(s32, void *, s32, s32)) func_00001614);
         D_0001167C++;
         vsh::BusyIcon_Inc();
     }
+#if FW_VERSION < 150
+    D_00011680 = true;
+#else
     D_00012A98 = true;
-}
 #endif
+}
 
 void func_00002880(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     s32 temp_s0;
