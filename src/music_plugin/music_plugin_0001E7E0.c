@@ -333,7 +333,22 @@ extern "C" s32 func_00016660(s32, s32);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001CFA0);
+extern "C" s32 func_00015580(s32 arg0);
+extern "C" s32 func_0001CFA0(MusicMainObj *arg0, s32 arg1) {
+    s32 i = 0;
+    s32 a = func_0001689C(arg0->unk04, arg1);
+    s32 n = func_00016660(arg0->unk04, a);
+    if (func_00015580(func_00017BA8(arg0->unk04, arg1)) == 3) {
+        return -2;
+    }
+    if (n > 0) {
+        do {
+            if (arg1 == func_00016728(arg0->unk04, a, i)) return i;
+            i++;
+        } while (i < n);
+    }
+    return -1;
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)

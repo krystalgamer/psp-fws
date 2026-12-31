@@ -407,7 +407,11 @@ s32 Obj39DD0::Method_39DD0() {
                     Tag39DD0 *t71 = (Tag39DD0 *)((Class_0005F800 *)&parser)->Class_0005F800::StartEx(0x71, &off);
                     if (t71 != 0) {
                         s32 size = t71->size;
+#if FW_VERSION == 100
                         if (size >= 0x10 && t71->data[0xA] == 0) {
+#else
+                        if (size >= 0x10 && t71->data[9] == 0) {
+#endif
                             const char *p = this->getPath();
                             if (p != 0) {
                                 void *obj = operator new(0x24);
@@ -565,7 +569,308 @@ extern "C" void *func_0003AEB0(u8 *, s32);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_00039DD0);
+s32 Obj39DD0::Method_39DD0() {
+    Root39DD0 *root = CastRoot39DD0(this);
+    if (root == 0) {
+        return 0x8000FFFF;
+    }
+    SemaLock39DD0 lock(root->sema);
+
+    if (this->f60 != 0) { this->f60->v4(); this->f60 = 0; }
+    if (this->f64 != 0) { this->f64->v4(); this->f64 = 0; }
+    if (this->f68 != 0) { this->f68->v4(); this->f68 = 0; }
+    if (this->f6C != 0) { this->f6C->v4(); this->f6C = 0; }
+    if (this->f70 != 0) { this->f70->v4(); this->f70 = 0; }
+    if (this->f74 != 0) { this->f74->v4(); this->f74 = 0; }
+    if (this->f78 != 0) { this->f78->v4(); this->f78 = 0; }
+
+    this->f5C = -1;
+    this->f84 = -1;
+    this->f80 = -1;
+    this->f7C = -1;
+    this->f8C = 0;
+
+    Class_0005F7C8 parser;
+    s32 ret = parser.Open(this->getPath());
+    if (ret >= 0) {
+        ret = parser.Load();
+        if (ret >= 0) {
+            parser.GetU16(0x34E);
+
+            char titleBuf[0x202];
+            s32 titleEnc = 0;
+            s32 titleLen = -1;
+            s32 e2 = parser.unk1C;
+            if ((e2 >> 8) != 0) {
+                sce_paf_private_memset(titleBuf, 0, 0x202);
+                ret = parser_read_at(parser, 0x120, titleBuf, 0x200);
+                if (ret >= 0) {
+                    titleEnc = e2;
+                    for (titleLen = 0; titleLen < 0x200; titleLen += 2) {
+                        if (titleBuf[titleLen] == 0 && titleBuf[titleLen + 1] == 0) {
+                            break;
+                        }
+                    }
+                }
+            }
+            if (titleLen < 0) {
+                s32 e1 = parser.unk18;
+                if ((e1 >> 8) != 0) {
+                    sce_paf_private_memset(titleBuf, 0, 0x202);
+                    ret = parser_read_at(parser, 0x20, titleBuf, 0x100);
+                    if (ret >= 0) {
+                        titleEnc = e1;
+                        for (titleLen = 0; titleLen < 0x100; titleLen++) {
+                            if (titleBuf[titleLen] == 0) {
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            if (titleLen > 0) {
+                void *obj = operator new(0x1C);
+                new (obj) Class_0005E548((s32)titleBuf, titleLen, titleEnc >> 8);
+                this->f60 = (DelObj39DD0 *)obj;
+            }
+
+            {
+                Tag39DD0 *t1 = (Tag39DD0 *)parser.Start(1);
+                if (t1 != 0) {
+                    s32 enc = t1->enc >> 8;
+                    if (enc != 0) {
+                        s32 size = t1->size;
+                        if (size >= 0x10) {
+                            char *str = (char *)(t1->data + 0xC);
+                            if (str != 0 && (str[0] != 0 || str[1] != 0)) {
+                                void *obj = operator new(0x1C);
+                                new (obj) Class_0005E548((s32)str, size - 0xC, enc);
+                                this->f64 = (DelObj39DD0 *)obj;
+                            }
+                        }
+                    }
+                    if (t1 != 0) t1->Destroy();
+                }
+            }
+
+            {
+                Tag39DD0 *t3 = (Tag39DD0 *)parser.Start(3);
+                if (t3 != 0) {
+                    s32 enc = t3->enc >> 8;
+                    if (enc != 0) {
+                        s32 size = t3->size;
+                        if (size >= 0x10) {
+                            char *str = (char *)(t3->data + 0xC);
+                            if (str != 0) {
+                                void *obj = operator new(0x1C);
+                                new (obj) Class_0005E548((s32)str, size - 0xC, enc);
+                                this->f68 = (DelObj39DD0 *)obj;
+                            }
+                        }
+                    }
+                    if (t3 != 0) t3->Destroy();
+                }
+            }
+
+            {
+                Tag39DD0 *t17 = (Tag39DD0 *)parser.Start(0x17);
+                if (t17 != 0) {
+                    s32 enc = t17->enc >> 8;
+                    if (enc != 0) {
+                        s32 size = t17->size;
+                        if (size >= 0x10) {
+                            char *str = (char *)(t17->data + 0xC);
+                            if (str != 0 && (str[0] != 0 || str[1] != 0)) {
+                                void *obj = operator new(0x1C);
+                                new (obj) Class_0005E548((s32)str, size - 0xC, enc);
+                                this->f6C = (DelObj39DD0 *)obj;
+                            }
+                        }
+                    }
+                    if (t17 != 0) t17->Destroy();
+                }
+            }
+
+            u8 dirBuf[0x402];
+            sce_paf_private_memset(dirBuf, 0, 0x402);
+            {
+                Tag39DD0 *t4b = (Tag39DD0 *)parser.Start(0x4B);
+                if (t4b != 0) {
+                    if (t4b->size >= 0x10) {
+                        char *str = (char *)(t4b->data + 0xC);
+                        if (str != 0 && (str[0] != 0 || str[1] != 0)) {
+                            sce_paf_private_strncpy((char *)dirBuf, str, 0x400);
+                            u8 *p = dirBuf;
+                            while (*p != 0) {
+                                u8 c = *p;
+                                if (c == '\\') {
+                                    if (p[1] == 0) {
+                                        *p = 0;
+                                        break;
+                                    }
+                                    *p = '/';
+                                    p++;
+                                } else if ((u8)(c + 0x7F) < 0x1F || (u8)(c + 0x20) < 0x10) {
+                                    p += 2;
+                                } else {
+                                    p++;
+                                }
+                            }
+                            if (root != 0) {
+                                const char *bp = root->getPath();
+                                Path39DD0 path(bp);
+                                const char *full = path.append((const char *)dirBuf);
+                                void *obj = operator new(0x24);
+                                s32 len = sce_paf_private_strlen(full);
+                                new (obj) Class_0005E538_b2((s32)full, len, 0x90, 0, -1);
+                                this->f78 = (DelObj39DD0 *)obj;
+                            }
+                        }
+                    }
+                    if (t4b != 0) t4b->Destroy();
+                }
+            }
+
+            u8 coverBuf[0x402];
+            sce_paf_private_memset(coverBuf, 0, 0x402);
+            {
+                Tag39DD0 *t41 = (Tag39DD0 *)parser.Start(0x41);
+                if (t41 != 0) {
+                    if ((t41->enc >> 8) != 0 && t41->size >= 0x10) {
+                        char *str = (char *)(t41->data + 0xC);
+                        if (str != 0 && (str[0] != 0 || str[1] != 0)) {
+                            sce_paf_private_strncpy((char *)coverBuf, str, 0x400);
+                            s32 hasSlash = 0;
+                            u8 *p = coverBuf;
+                            while (*p != 0) {
+                                u8 c = *p;
+                                if (c == '\\') {
+                                    hasSlash = 1;
+                                    *p = '/';
+                                    p++;
+                                } else if ((u8)(c + 0x7F) < 0x1F || (u8)(c + 0x20) < 0x10) {
+                                    p += 2;
+                                } else {
+                                    p++;
+                                }
+                            }
+                            if (root != 0) {
+                                const char *bp = root->getPath();
+                                Path39DD0 path(bp);
+                                if (hasSlash == 0) {
+                                    path.append((const char *)dirBuf);
+                                }
+                                const char *full = path.append((const char *)coverBuf);
+                                void *obj = operator new(0x24);
+                                s32 len = sce_paf_private_strlen(full);
+                                new (obj) Class_0005E538_b2((s32)full, len, 0x90, 0, -1);
+                                this->f70 = (DelObj39DD0 *)obj;
+                            }
+                        }
+                    }
+                    if (t41 != 0) t41->Destroy();
+                } else {
+                    s32 off = 0;
+                    Tag39DD0 *t71 = (Tag39DD0 *)((Class_0005F800 *)&parser)->Class_0005F800::StartEx(0x71, &off);
+                    if (t71 != 0) {
+                        s32 size = t71->size;
+#if FW_VERSION == 100
+                        if (size >= 0x10 && t71->data[0xA] == 0) {
+#else
+                        if (size >= 0x10 && t71->data[9] == 0) {
+#endif
+                            const char *p = this->getPath();
+                            if (p != 0) {
+                                void *obj = operator new(0x24);
+                                s32 len = sce_paf_private_strlen(p);
+                                new (obj) Class_0005E538_b2((s32)p, len, 0x90, off + 0xC, size - 0xC);
+                                this->f70 = (DelObj39DD0 *)obj;
+                            }
+                        }
+                        if (t71 != 0) t71->Destroy();
+                    }
+                }
+            }
+
+            s32 codec = parser.unk2C;
+            this->f8C = parser.unk30;
+            s32 mode = (codec >> 1) & 7;
+            switch (mode) {
+            case 0:
+                this->f80 = D_0005F4FC[(codec >> 4) & 7];
+                this->f5C = 0;
+                break;
+            case 1: {
+                Tag39DD0 *t52 = (Tag39DD0 *)parser.Start(0x52);
+                s32 err = 0;
+                if (t52 != 0) {
+                    if (t52->size >= 0x10 && t52->data != 0) {
+                        u8 fmt = t52->data[0xC];
+                        switch (fmt) {
+                        case 0: {
+                            this->f5C = 0;
+                            s32 v = ((t52->data[0xE] << 8) | t52->data[0xF]) & 0x3FF;
+                            switch (v) {
+                            case 0xC0:  this->f80 = 0x101D0; break;
+                            case 0x130: this->f80 = 0x19A28; break;
+                            case 0x180: this->f80 = 0x203A0; break;
+                            default:    this->f80 = -1; break;
+                            }
+                            break;
+                        }
+                        case 1: {
+                            this->f5C = 1;
+                            s32 bytes = ((((t52->data[0xE] << 8) | t52->data[0xF]) & 0x3FF) + 1) * 8;
+                            if (bytes == 0xC0) {
+                                this->f80 = 0x7D00;
+                            } else {
+                                this->f80 = ((bytes * 352800) / 2048000) * 1000;
+                            }
+                            break;
+                        }
+                        default:
+                            err = 0x8000FFFF;
+                            break;
+                        }
+                    } else {
+                        err = 0x8000FFFF;
+                    }
+                    if (t52 != 0) t52->Destroy();
+                } else {
+                    err = 0x8000FFFF;
+                }
+                if (err < 0) {
+                    return err;
+                }
+                break;
+            }
+            default:
+                return 0x8000FFFF;
+            }
+        }
+        switch (this->f5C) {
+        case 0:
+            this->f84 = (parser.unk28 * 1024) / 44100;
+            break;
+        case 1:
+            this->f84 = (parser.unk28 * 2048) / 44100;
+            break;
+        default:
+            this->f84 = -1;
+            break;
+        }
+        parser.Close();
+    }
+
+    IoStat39DD0 st;
+    if (sceIoGetstat(this->getPath(), &st) >= 0) {
+        this->f7C = st.st_size_lo;
+        void *obj = operator new(0x24);
+        new (obj) Class_0005F638(st.mtime[0], st.mtime[1], st.mtime[2], st.mtime[3], st.mtime[4], st.mtime[5]);
+        this->f74 = (DelObj39DD0 *)obj;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003C528);
 #endif

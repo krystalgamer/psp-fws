@@ -139,19 +139,64 @@ s32 func_00016CEC(s32 arg0, s32 arg1) {
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_00017364);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_00017444);
+extern "C" s32 func_00017530(s32 arg0, s32 *arg1, u8 arg2, s32 arg3);
+extern "C" s32 func_00017444(s32 arg0, s32 *arg1, u8 arg2) {
+    s32 r = 0;
+    if (arg1 == 0) {
+        return 0x80070057;
+    }
+    s32 t = arg1[1];
+    if (t == 1) {
+        r = func_00017530(arg0, arg1, arg2, 1);
+    } else if (t >= 2) {
+        if (t == 2) {
+            r = func_00016DC8(arg0, (s32) arg1, arg2);
+        }
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_00017464);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_00017544);
+extern "C" s32 func_00017630(s32 arg0, s32 *arg1, u8 arg2, s32 arg3);
+extern "C" s32 func_00017544(s32 arg0, s32 *arg1, u8 arg2) {
+    s32 r = 0;
+    if (arg1 == 0) {
+        return 0x80070057;
+    }
+    s32 t = arg1[1];
+    if (t == 1) {
+        r = func_00017630(arg0, arg1, arg2, 1);
+    } else if (t >= 2) {
+        if (t == 2) {
+            r = func_00016DC8(arg0, (s32) arg1, arg2);
+        }
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_000186B4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_00018794);
+extern "C" s32 func_00018880(s32 arg0, s32 *arg1, u8 arg2, s32 arg3);
+extern "C" s32 func_00018794(s32 arg0, s32 *arg1, u8 arg2) {
+    s32 r = 0;
+    if (arg1 == 0) {
+        return 0x80070057;
+    }
+    s32 t = arg1[1];
+    if (t == 1) {
+        r = func_00018880(arg0, arg1, arg2, 1);
+    } else if (t >= 2) {
+        if (t == 2) {
+            r = func_00016DC8(arg0, (s32) arg1, arg2);
+        }
+    }
+    return r;
+}
 #endif
 
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
@@ -200,6 +245,7 @@ s32 func_00016DC8(s32 arg0, s32 arg1) {
 #if FW_VERSION == 152
 extern "C" s32 func_00017BCC(void *, s32, s32);
 extern "C" s32 func_00017C64(s32, void *);
+
 extern "C" s32 func_00016DC8(s32 arg0, s32 arg1, u8 arg2) {
     void *sp0;
     s32 ret = 0;
@@ -215,6 +261,7 @@ extern "C" s32 func_00016DC8(s32 arg0, s32 arg1, u8 arg2) {
 #if FW_VERSION == 150
 extern "C" s32 func_0001744C(void *, s32, s32);
 extern "C" s32 func_00017D60(s32, void *);
+
 extern "C" s32 func_00016DC8(s32 arg0, s32 arg1, u8 arg2) {
     void *sp0;
     s32 ret = 0;
@@ -230,6 +277,7 @@ extern "C" s32 func_00016DC8(s32 arg0, s32 arg1, u8 arg2) {
 #if FW_VERSION == 103
 extern "C" s32 func_0001744C(void *, s32, s32);
 extern "C" s32 func_00018FB0(s32, void *);
+
 extern "C" s32 func_00016DC8(s32 arg0, s32 arg1, u8 arg2) {
     void *sp0;
     s32 ret = 0;

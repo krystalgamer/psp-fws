@@ -10,7 +10,7 @@
 #if FW_VERSION == 100
 #define MU_CODEC_TYPE 0x1001
 #define MU_SEEK_MODE(m) (m)         /* the seek modes start at 1 from 1.03 */
-#define MU_46AB4_READER 0x6C
+#define MU_46AB4_READER2 unk6C
 /* thread priorities and buffers of the OMA player (names inferred) */
 #define MU_READER_PRIORITY 0x28
 #define MU_DECODER_PRIORITY 0x1E
@@ -21,7 +21,7 @@
 #else
 #define MU_CODEC_TYPE 0x1000
 #define MU_SEEK_MODE(m) ((m) + 1)
-#define MU_46AB4_READER 0x68
+#define MU_46AB4_READER2 reader
 #define MU_READER_PRIORITY 0x19
 #define MU_DECODER_PRIORITY 0x14
 #define MU_PIPE_PRIORITY 0x1E
@@ -36,9 +36,11 @@
 #endif
 #if FW_VERSION < 150
 #define MU_SUB19E44_SIZE 0xA0
+#define MU_46AB4_READER unk6C
 #define MU_BOX_3C010 3
 #else
 #define MU_SUB19E44_SIZE 0xA4
+#define MU_46AB4_READER reader
 #define MU_BOX_3C010 0xF0
 #endif
 
@@ -5536,6 +5538,15 @@ extern s32 D_0006312C;
 #endif
 extern s32 D_00063134;
 extern s32 D_00063BE8;
+#if FW_VERSION == 103
+extern s32 D_00064B14;
+#endif
+#if FW_VERSION == 103
+extern s32 D_00064B18;
+#endif
+#if FW_VERSION == 103
+extern s32 D_00064B28;
+#endif
 extern s32 D_00064CFC;
 extern M2C_UNK D_00065260;
 extern M2C_UNK D_00065270;
@@ -5670,6 +5681,9 @@ extern M2C_UNK func_00000FC8;
 extern M2C_UNK func_00000FF8;
 extern "C" void func_00005894(paf::PhWidget *, paf::PhTimer *,  int, MusicMainObj *);
 extern "C" void func_0000A9BC(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2);
+#if FW_VERSION == 103
+void func_0000AA1C(void);
+#endif
 
 s32 Job_isCanceled(...);
 #if FW_VERSION <= 152
@@ -5758,6 +5772,9 @@ M2C_UNK func_000011C4(M2C_UNK, M2C_UNK);
 void func_00001250(void);
 void func_00001270(void);
 void func_000012F0(void *arg0, const u16 *arg1);
+#if FW_VERSION < 201 && defined(__cplusplus)
+void func_00003600(paf::PhXmList *arg0);
+#endif
 void func_00001310(s32 arg0, s32 arg1);
 #if FW_VERSION < 201
 s32 func_00001340(s32 arg0, s32 arg1);
@@ -7139,6 +7156,9 @@ extern "C" void func_0000B29C(paf::PhWidget *arg0);
 extern "C" void func_000110CC(void);
 extern "C" void func_0000F150(s32 arg0);
 extern u8 D_00061E2D;
+#if FW_VERSION == 103
+extern u8 D_00064B32;
+#endif
 void func_00026E30(s32 *arg0);
 void func_00051580(s32 *arg0);
 #if FW_VERSION == 100
@@ -7227,7 +7247,7 @@ s32 func_0004D010(MusicIoBuf4000 *arg0);
 s32 func_0004D018(s32 arg0);
 s32 func_0004D8FC(s32);
 s32 func_0004D9A8(s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0004DA5C(s32 arg0);
 void func_0004DA78(s32 arg0);
 void func_0004DA94(s32 arg0);

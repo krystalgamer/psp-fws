@@ -887,7 +887,7 @@ struct Self43B24 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" s32 func_00043B24(struct Self43B24 *obj, const char *path) {
     if (path == 0) {
         return 0xF1;
@@ -930,7 +930,7 @@ extern "C" s32 func_00043B24(struct Self43B24 *obj, const char *path) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_00043B24);
 #endif
 
@@ -979,9 +979,7 @@ s32 func_00043DC4(MusicMainObj *arg0) {
 s32 func_00043DCC(MusicMainObj *arg0) {
     return arg0->unk44;
 }
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00043DD4(char *arg0) {
     func_0002DC5C((volatile s32 *)(arg0 + 0x14));
     if (*(s32 *)(arg0 + 0x48) >= 0) {
@@ -1006,13 +1004,7 @@ extern "C" s32 func_00043DD4(char *arg0) {
     func_0002DC98((s32)(arg0 + 0x14));
     return *(s32 *)(arg0 + 0x48);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00043798", func_00043DD4);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 func_00043E88(char *arg0) {
     func_0002DC5C((volatile s32 *)(arg0 + 0x14));
     if (*(s32 *)(arg0 + 0x20) != 2) {
