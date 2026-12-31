@@ -2774,10 +2774,73 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00001244);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000012F4);
 #endif
 
+#if FW_VERSION < 201
+/* show or hide a named widget of the keyboard view */
+static inline void ShowWidget(const char *name, bool show) {
+    paf::PhWidget *w = D_0000F140->FindWidget(name);
+    if (w != NULL) {
+        w->unk1FE = show ? 1 : 0;
+        w->unk1FF = show ? 1 : 0;
+        w->UpdateCameras();
+    }
+}
+#endif
+
 #if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000014CC);
 
+#if FW_VERSION < 201
+extern const char D_0000C03C[];
+extern const char D_0000C118[];
+extern const char D_0000C050[];
+extern const char D_0000C0D8[];
+extern const char D_0000C110[];
+extern const char D_0000C0F4[];
+extern const char D_0000C0E4[];
+extern const char D_0000C0CC[];
+extern const char D_0000C0B8[];
+extern const char D_0000C100[];
+extern const char D_0000C064[];
+extern const char D_0000DC90[];
+extern const char D_0000DCC8[];
+extern const char D_0000C070[];
+extern const char D_0000C0AC[];
+extern const char D_0000C07C[];
+extern const char D_0000DC64[];
+extern const char D_0000DC84[];
+extern const char D_0000DCE4[];
+extern const char D_0000DD08[];
+extern const char D_0000DCC0[];
+extern const char D_0000DCD4[];
+extern const char D_0000C128[];
+extern "C" void func_00001A0C(void) {
+    ShowWidget(D_0000C03C, false);
+    ShowWidget(D_0000C118, false);
+    ShowWidget(D_0000C050, false);
+    ShowWidget(D_0000C0D8, false);
+    ShowWidget(D_0000C110, false);
+    ShowWidget(D_0000C0F4, false);
+    ShowWidget(D_0000C0E4, false);
+    ShowWidget(D_0000C0CC, false);
+    ShowWidget(D_0000C0B8, false);
+    ShowWidget(D_0000C100, false);
+    ShowWidget(D_0000C064, false);
+    ShowWidget(D_0000DC90, false);
+    ShowWidget(D_0000DCC8, false);
+    ShowWidget(D_0000C070, false);
+    ShowWidget(D_0000C0AC, false);
+    ShowWidget(D_0000C07C, false);
+    ShowWidget(D_0000DC64, false);
+    ShowWidget(D_0000DC84, false);
+    ShowWidget(D_0000DCE4, false);
+    ShowWidget(D_0000DD08, false);
+    ShowWidget(D_0000DCC0, false);
+    ShowWidget(D_0000DCD4, false);
+    ShowWidget(D_0000C128, false);
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00001A0C);
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
@@ -3370,15 +3433,6 @@ extern const char D_0000C110[];
 extern const char D_0000C118[];
 extern const char D_0000C128[];
 
-/* show or hide a named widget of the keyboard view */
-static inline void ShowWidget(const char *name, bool show) {
-    paf::PhWidget *w = D_0000F140->FindWidget(name);
-    if (w != NULL) {
-        w->unk1FE = show ? 1 : 0;
-        w->unk1FF = show ? 1 : 0;
-        w->UpdateCameras();
-    }
-}
 
 extern "C" void func_000015B0(void) {
     ShowWidget(D_0000C03C, false);
@@ -5099,6 +5153,40 @@ extern "C" void func_000048D8(void)
     w->flags |= 0x20;
     w->SetCallBack(0x10006, func_000037C4, 0);
     D_0001030C->SetCallBack(0x10007, func_0000382C, 0);
+}
+#elif FW_VERSION < 201
+extern "C" s32 D_00015FB8;
+extern "C" s32 D_00015FBC;
+extern "C" s32 D_00015FC0;
+extern "C" u8 D_00015F7C;
+extern "C" u8 D_000160D0;
+extern "C" s32 InputDevice_PspPad_IsAnalogMode(void);
+extern "C" void InputDevice_PspPad_EnableAnalog(void);
+extern "C" void InputDevice_PspPad_EnableAnalogThreshold(s32);
+extern "C" void func_000048D8(void)
+{
+    D_0000F140->PageOpen(D_000120FC, 1, 0);
+    func_00001244();
+    func_00000440();
+    func_00000A98(0);
+    D_0000F140->PageActivate(D_000120FC);
+    D_000160D0 = 0;
+    paf::PhAppear::ShadowRender()->GetStyle(6, D_000160EC);
+    func_0000503C();
+    D_00015FB8 = vsh::ShowButtonNavigation_Enter(false);
+    D_00015FBC = vsh::ShowButtonNavigation_Back(false);
+    D_00015FC0 = vsh::ShowButtonNavigation_Option(false);
+    s32 analog = InputDevice_PspPad_IsAnalogMode();
+    D_00015F7C = analog == 0;
+    if (analog < 0) {
+        D_00015F7C = 0;
+    }
+    InputDevice_PspPad_EnableAnalog();
+    InputDevice_PspPad_EnableAnalogThreshold(0x50);
+    paf::PhWidget *w = D_00015FAC;
+    w->flags |= 0x20;
+    w->SetCallBack(0x10006, func_00003FDC, 0);
+    D_00015FAC->SetCallBack(0x10007, func_00004044, 0);
 }
 #else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000048D8);

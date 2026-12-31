@@ -1496,7 +1496,6 @@ void *func_00013BE4(const void *key, const void *base0, s32 nmemb, s32 size, s32
     s32 cmp;
     const void *p;
 
-
     lim = (s32)base0;
     base = (const char *)lim;
     for (lim = nmemb; lim != 0; lim >>= 1) {

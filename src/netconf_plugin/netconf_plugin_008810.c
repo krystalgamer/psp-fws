@@ -27,16 +27,107 @@ void func_00011718(const char *msg, NetconfDoneCb cb)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_008810", func_00011718);
+#if FW_VERSION == 102
+void func_00011718(const char *msg, NetconfDoneCb cb)
+{
+    D_00013E3C.msg = msg;
+    D_00013E3C.unk10 = 7;
+    D_00013E3C.unk08 = 0;
+    D_00013E3C.unk04 = 0;
+    if (cb != 0) {
+        D_00013E3C.done = cb;
+    } else {
+        D_00013E3C.done = func_000089C0;
+    }
+    func_0000D024(D_0001E43C, 0);
+}
+#endif
+
+#if FW_VERSION == 103
+void func_00011718(const char *msg, NetconfDoneCb cb)
+{
+    D_0001402C.msg = msg;
+    D_0001402C.unk10 = 7;
+    D_0001402C.unk0C = 0;
+    D_0001402C.unk08 = 0;
+    D_0001402C.unk04 = 0;
+    if (cb != 0) {
+        D_0001402C.done = cb;
+    } else {
+        D_0001402C.done = func_000089C0;
+    }
+    D_0001402C.unk1C = 0;
+    func_0000D024(D_0001E43C, 0);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_008810", func_00009458);
+void func_00011718(const char *msg, NetconfDoneCb cb)
+{
+    D_0001437C.msg = msg;
+    D_0001437C.unk10 = 7;
+    D_0001437C.unk0C = 0;
+    D_0001437C.unk08 = 0;
+    D_0001437C.unk04 = 0;
+    if (cb != 0) {
+        D_0001437C.done = cb;
+    } else {
+        D_0001437C.done = func_000089C0;
+    }
+    D_0001437C.unk1C = 0;
+    func_0000D024(D_0001E43C, 0);
+}
+
+void func_00009458(const char *msg, s32 b, s32 c, NetconfDoneCb cb)
+{
+    D_0001437C.msg = msg;
+    D_0001437C.unk0C = b;
+    D_0001437C.unk08 = c;
+    D_0001437C.unk04 = 2;
+    D_0001437C.unk10 = 7;
+    if (cb != 0) {
+        D_0001437C.done = cb;
+    } else {
+        D_0001437C.done = func_000089C0;
+    }
+    D_0001437C.unk1C = 0;
+    func_0000D024(D_0001E43C, 0);
+}
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netconf_plugin_008810", func_00009058);
+#if FW_VERSION == 102
+void func_00009058(const char *msg, s32 b, s32 c, NetconfDoneCb cb)
+{
+    D_00013E3C.msg = msg;
+    D_00013E3C.unk08 = c;
+    D_00013E3C.unk04 = 2;
+    D_00013E3C.unk10 = 7;
+    if (cb != 0) {
+        D_00013E3C.done = cb;
+    } else {
+        D_00013E3C.done = func_000089C0;
+    }
+    D_00013E3C.unk0C = b;
+    func_0000D024(D_0001E43C, 0);
+}
+#endif
+
+#if FW_VERSION == 103
+void func_00009058(const char *msg, s32 b, s32 c, NetconfDoneCb cb)
+{
+    D_0001402C.msg = msg;
+    D_0001402C.unk0C = b;
+    D_0001402C.unk08 = c;
+    D_0001402C.unk04 = 2;
+    D_0001402C.unk10 = 7;
+    if (cb != 0) {
+        D_0001402C.done = cb;
+    } else {
+        D_0001402C.done = func_000089C0;
+    }
+    D_0001402C.unk1C = 0;
+    func_0000D024(D_0001E43C, 0);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -112,7 +203,21 @@ void func_000089C0(void) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/netconf_plugin_008810", func_000089C0);
+void func_000089C0(void) {
+    func_0000D284("snd_cancel");
+    switch (D_00013E3C.unk04) {
+    case 2:
+        func_00001C4C(D_00013E3C.unk0C);
+        func_0000D92C(NETCONF_FADE_MS);
+        break;
+    case 3:
+        break;
+    default:
+    case 1:
+        func_0000DDA8(vec4(0.0f, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION < 201

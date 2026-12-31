@@ -17,8 +17,8 @@ void func_0002154C(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0002154C(s32 arg0) {
-    func_0002701C(arg0 - PAF_BASE_SIZE);
+void func_0002154C(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+    func_0002701C(arg0 - PAF_BASE_SIZE, arg1, arg2, (struct P2701C *) arg3);
 }
 #endif
 
@@ -42,8 +42,8 @@ extern u8 D_00064B10[];
 #endif
 
 #if FW_VERSION == 103
-void func_0002154C(s32 arg0) {
-    func_0002701C(arg0 - PAF_BASE_SIZE);
+void func_0002154C(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
+    func_0002701C(arg0 - PAF_BASE_SIZE, arg1, arg2, (struct P2701C *) arg3);
 }
 
 Class_00064AD8::~Class_00064AD8() {
@@ -513,10 +513,10 @@ extern "C" s32 vshVaudioChReserve(s32, s32, s32);
 extern "C" s32 func_00022190(MsvQueOwner_18700 *a0, s32 b1) {
     s32 r = 0;
     a0->mutex.Lock();
-    if (*((u8 *)a0 + 0x5C) == 0) {
+    if (a0->reserved == 0) {
         r = vshVaudioChReserve(b1, 0xBB80, 2);
         if (r == 0) {
-            *((u8 *)a0 + 0x5C) = 1;
+            a0->reserved = 1;
         } else {
             r = 1;
         }
@@ -738,11 +738,24 @@ void func_0002214C(s32 arg0, s32 arg1) {
     func_0001D340(a, arg1 + 0x13C, 0);
 }
 
-void func_00022174(s32 arg0) {
-    func_00022190(arg0);
+void func_00022174(s32 arg0, s32 arg1) {
+    func_00022190((MsvQueOwner_18700 *) arg0, arg1);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00022190);
+extern "C" s32 func_00022190(MsvQueOwner_18700 *a0, s32 b1) {
+    s32 r = 0;
+    a0->mutex.Lock();
+    if (a0->reserved == 0) {
+        r = vshVaudioChReserve(b1, 0xBB80, 2);
+        if (r == 0) {
+            a0->reserved = 1;
+        } else {
+            r = 1;
+        }
+    }
+    a0->mutex.Unlock();
+    return r;
+}
 #endif
 
 #if FW_VERSION < 201

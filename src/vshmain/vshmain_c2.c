@@ -50,12 +50,446 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A558);
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A564);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018158);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A578);
 #endif
 
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B378);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A590);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A5D4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A5EC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A600);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A66C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A678);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A688);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A694);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6A4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6B8);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6F0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A718);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A728);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000182A8);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A738);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000182EC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A754);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A77C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A848);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A864);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B58C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A91C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A930);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A950);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A960);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A970);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A980);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A990);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018430);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018444);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018458);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B490);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018498);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9B0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B4E8);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000184BC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA00);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA0C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA1C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA2C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA3C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA48);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA4C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B730);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAD4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAEC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AB04);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000AA30);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000AE98);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B450);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B190);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A590);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A5D4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A5EC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A600);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A66C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A678);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A688);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A694);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6A4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6B8);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6F0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A718);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A728);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000182A8);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A738);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000182EC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A754);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A77C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A848);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A864);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B3A4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A91C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A930);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A950);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A960);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A970);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A980);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A990);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018430);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018444);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018458);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B490);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000AA30);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000AE98);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B300);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015394);
+
+#endif
+
+#if FW_VERSION < 201
+extern "C" {
+extern const char D_0002A548[];
+extern const char D_0002A558[];
+extern const char D_0002A564[];
+void sceVshCommonUtil_741C9BE1(s32, void *, s32);
+void scePaf_04EF78CD(paf::PhXmBar *, s32, const paf::SurfaceRCPtr<paf::Surface> &, const paf::SurfaceRCPtr<paf::Surface> &, const vec4 &, const vec4 &, s32, s32);
+}
+#endif
+
+#if FW_VERSION == 100
+Unk_D_0003089C::Unk_D_0003089C(paf::View *v, paf::PhXmBar *bar)
+    : slotCount(0),
+      unk48(0),
+      unk4C(1),
+      unk50(1),
+      unk54(0),
+      unk55(0),
+      unk56(0),
+      unk57(false),
+      unk58(0),
+      unk5C(0),
+      xmbar(bar),
+      unk68(0),
+      unk6C(0),
+      unk70(0),
+      unkB8(0),
+      unkBC(0),
+      unkC0(0),
+      view(v),
+      unk11C(0),
+      unk11D(0),
+      unk11E(0),
+      unk120(1),
+      unk124(0)
+{
+    sce_paf_private_memset(&unk24, 0, 0x24);
+    sceVshCommonUtil_741C9BE1(9, &resume, sizeof(resume));
+    unk5C = paf::View::Find(D_0002A548);
+    if (unk5C != 0) {
+        scePaf_04EF78CD(xmbar, 1, unk5C->GetTexture(D_0002A558), unk5C->GetTexture(D_0002A564), vec4(-1.0f, -1.0f, -1.0f, -1.0f), vec4(-1.0f, -1.0f, -1.0f, -1.0f), 60, 30);
+        scePaf_04EF78CD(xmbar, 2, unk5C->GetTexture(D_0002A558), unk5C->GetTexture(D_0002A564), vec4(-1.0f, -1.0f, -1.0f, -1.0f), vec4(-1.0f, -1.0f, -1.0f, -1.0f), 60, 30);
+        scePaf_04EF78CD(xmbar, 3, unk5C->GetTexture(D_0002A558), unk5C->GetTexture(D_0002A564), vec4(-1.0f, -1.0f, -1.0f, -1.0f), vec4(-1.0f, -1.0f, -1.0f, -1.0f), 60, 30);
+        scePaf_04EF78CD(xmbar, 4, unk5C->GetTexture(D_0002A558), unk5C->GetTexture(D_0002A564), vec4(-1.0f, -1.0f, -1.0f, -1.0f), vec4(60.0f, 60.0f, 0.0f, 1.0f), 30, 30);
+    }
+    unkB8 = (VmMainIfaceB8 *)unk5C->GetInterface(1);
+    unkBC = (VmMainIfaceBC *)view->GetInterface(1);
+    func_0000CA04(this);
+    func_0000DC28(this, &disc);
+    func_0000DC08(this);
+    for (s32 i = 0; i < 4; i++) {
+        slots[i].unk0 = 0;
+        slots[i].state = 0;
+    }
+}
+
+Unk_D_0003089C::~Unk_D_0003089C() {
+    this->unk68 = 0;
+    this->unk6C = 0;
+    delete this->unk70;
+    func_0000DD94(this);
+    this->resume.valid = 1;
+    this->resume.column = this->unk30 >> 16;
+    this->resume.item = this->unk30 & 0xFFFF;
+    sceVshCommonUtil_2B8B7775(9, &this->resume, sizeof(this->resume));
+}
+#endif
+
+#if FW_VERSION < 201
+/* per bar column (0x40 bytes): texture name, shadow texture name (+0x10), label name (+0x20) */
+#if FW_VERSION == 100
+extern char D_00019758[], D_00019768[], D_00019778[];
+#else
+extern char colTexTable[];
+#endif
+extern VmBarItem D_00019BE0[];
+#if FW_VERSION == 100
+extern VmBarItem D_0001A4E8[];
+#elif FW_VERSION >= 150
+extern VmBarItem D_0001A460[];
+#endif
+extern char D_00018158[], D_0002A578[];
+#endif
+
+#if FW_VERSION == 100
+/* fill the bar: its fixed items, the textures and labels of the columns, the initial focus */
+extern "C" void func_00009D58(Unk_D_0003089C *m) {
+    s32 i;
+    s32 j;
+    m->xmbar->vfunc6C(0xFF0043, 1);
+    VmBarItem *p = D_00019BE0;
+    for (i = 0; i < 10; i++) {
+        func_000174C0(m, 0, i, p);
+        p++;
+    }
+    func_000174C0(m, 4, 0, D_0001A4E8);
+    func_000174C0(m, 4, 0, D_0001A4E8 - 1);
+    for (j = 0; j < m->xmbar->numColumns; j++) {
+        m->xmbar->SetTexture(m->view->GetTexture(D_00019758 + j * 64), (j << 24) | 0x1E);
+        {
+            Str_0000F020 s(scePaf_BB3CBD19(m->view, D_00019778 + j * 64, -1));
+            m->xmbar->vfuncB0(&s, (j << 24) | 0x27);
+        }
+        m->xmbar->SetTexture(m->unk5C->GetTexture("tex_arrow_left"), (j << 24) | 0x1C);
+        m->xmbar->SetTexture(m->unk5C->GetTexture("tex_arrow_left_shadow"), (j << 24) | 0x1D);
+        m->xmbar->SetTexture(m->view->GetTexture(D_00019768 + j * 64), (j << 24) | 0x1F);
+    }
+    m->xmbar->SetFocusIndex(0, 2);
+    m->xmbar->SetFocusIndex(1, 0);
+    m->xmbar->SetFocusIndex(2, 0);
+    m->xmbar->SetFocusIndex(3, 0);
+    m->xmbar->SetFocusIndex(4, 1);
+    m->xmbar->HideFade(0.0f, 0.0f);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009D58);
+#endif
+
+#if FW_VERSION < 201
+struct XmBarA0A8 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v44(); virtual void v45();
+    virtual void vfuncB8(s32, s32);
+};
+struct MgrA0A8 {
+    u8 pad0[0x60];
+    paf::PhXmBar *xmbar;
+    u8 pad64[0x2C];
+    u32 unk90;
+    u8 pad94[0x30];
+    u8 unkC4;
+    u8 padC5[3];
+    s32 unkC8;
+    s32 unkCC;
+};
+#endif
+
+#if FW_VERSION == 100
+void func_0000A0A8(MgrA0A8 *m) {
+    s32 col;
+    s32 item;
+    if (m->unkC4 != 0) {
+        col = m->unkC8;
+        item = func_00016208((Unk_D_0003089C *)m, m->unkCC, col);
+        if (item == -0x3F2) {
+            item = func_0000A620((Unk_D_0003089C *)m, 0xB);
+            col = 4;
+        }
+    } else if (m->unk90 & 0x100) {
+        item = func_0000A620((Unk_D_0003089C *)m, 8);
+        col = 4;
+    } else if (m->unk90 & 0x400) {
+        item = func_0000A620((Unk_D_0003089C *)m, 4);
+        col = 3;
+    } else if (m->unk90 & 0x200) {
+        item = func_0000A620((Unk_D_0003089C *)m, 1);
+        col = 2;
+    } else {
+        item = func_0000A620((Unk_D_0003089C *)m, 0xB);
+        col = 4;
+    }
+    m->xmbar->Redraw(col, item);
+    ((XmBarA0A8 *)m->xmbar)->vfuncB8(0, 0);
+    if (m->unkC4 != 0) {
+        if (func_00015B4C((Unk_D_0003089C *)m) != 0) {
+            m->xmbar->SetTimeout(0x6F, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00007AE4, 0);
+        }
+    } else if (m->unk90 & 0x400) {
+    } else if (m->unk90 & 0x200) {
+    } else {
+        if (func_00015B4C((Unk_D_0003089C *)m) != 0) {
+            m->xmbar->SetTimeout(0x6F, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00007AE4, 0);
+        }
+    }
+    m->unkC4 = 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B520);
+
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B9D4);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000BE88);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000BF5C);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015394);
+
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* fill the bar: its fixed items, the textures and labels of the columns, the initial focus */
+extern "C" void func_00009D58(Unk_D_0003089C *m) {
+    s32 i;
+    s32 j;
+    m->xmbar->vfunc6C(0xFF0043, 1);
+    VmBarItem *p = D_00019BE0;
+    for (i = 0; i < 10; i++) {
+        func_000174C0(m, 0, i, p);
+        p++;
+    }
+    func_000174C0(m, 4, 0, &D_0001A460[0]);
+    func_000174C0(m, 4, 1, &D_0001A460[1]);
+    for (j = 0; j < m->xmbar->numColumns; j++) {
+        m->xmbar->SetTexture(m->view->GetTexture(colTexTable + j * 64), (j << 24) | 0x1E);
+        {
+            Str_0000F020 s(scePaf_BB3CBD19(m->view, colTexTable + j * 64 + 0x20, -1));
+            m->xmbar->vfuncB0(&s, (j << 24) | 0x27);
+        }
+        m->xmbar->SetTexture(m->unk5C->GetTexture("tex_arrow_left"), (j << 24) | 0x1C);
+        m->xmbar->SetTexture(m->unk5C->GetTexture("tex_arrow_left_shadow"), (j << 24) | 0x1D);
+        m->xmbar->SetTexture(m->view->GetTexture(colTexTable + j * 64 + 0x10), (j << 24) | 0x1F);
+    }
+    m->xmbar->SetFocusIndex(0, 2);
+    m->xmbar->SetFocusIndex(1, 0);
+    m->xmbar->SetFocusIndex(2, 0);
+    m->xmbar->SetFocusIndex(3, 0);
+    m->xmbar->SetFocusIndex(4, 1);
+    m->xmbar->HideFade(0.0f, 0.0f);
+    if (!m->resume.valid) {
+        m->resume.column = 4;
+        m->resume.item = 0x11;
+    }
+    func_00012304(m, 1);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 #if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E158);
 
@@ -185,7 +619,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAEC);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AB04);
 
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E6C8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -309,403 +742,18 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAEC);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AB04);
 
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E408);
 #endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B378);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A590);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A5D4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A5EC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A600);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A66C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A678);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A688);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A694);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6A4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6B8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6F0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A718);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A728);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000182A8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A738);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000182EC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A754);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A77C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A848);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A864);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B58C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A91C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A930);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A950);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A960);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A970);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A980);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A990);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018430);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018444);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018458);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B490);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018498);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9B0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B4E8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000184BC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA00);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA0C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA1C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA2C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA3C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA48);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA4C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B730);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAD4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAEC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AB04);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B790);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000AA30);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000AE98);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B450);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B190);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A590);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A5D4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A5EC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A600);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A66C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A678);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A688);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A694);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6A4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6B8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6F0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A718);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A728);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000182A8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A738);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000182EC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A754);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A77C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A848);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A864);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B3A4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A91C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A930);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A950);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A960);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A970);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A980);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A990);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018430);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018444);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018458);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B490);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000AA30);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000AE98);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B300);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015394);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B498);
-#endif
-
-#if FW_VERSION < 201
-extern "C" {
-extern const char D_0002A548[];
-extern const char D_0002A558[];
-extern const char D_0002A564[];
-void sceVshCommonUtil_741C9BE1(s32, void *, s32);
-void scePaf_04EF78CD(paf::PhXmBar *, s32, const paf::SurfaceRCPtr<paf::Surface> &, const paf::SurfaceRCPtr<paf::Surface> &, const vec4 &, const vec4 &, s32, s32);
-}
-#endif
-
-#if FW_VERSION == 100
-Unk_D_0003089C::Unk_D_0003089C(paf::View *v, paf::PhXmBar *bar)
-    : slotCount(0),
-      unk48(0),
-      unk4C(1),
-      unk50(1),
-      unk54(0),
-      unk55(0),
-      unk56(0),
-      unk57(false),
-      unk58(0),
-      unk5C(0),
-      xmbar(bar),
-      unk68(0),
-      unk6C(0),
-      unk70(0),
-      unkB8(0),
-      unkBC(0),
-      unkC0(0),
-      view(v),
-      unk11C(0),
-      unk11D(0),
-      unk11E(0),
-      unk120(1),
-      unk124(0)
-{
-    sce_paf_private_memset(&unk24, 0, 0x24);
-    sceVshCommonUtil_741C9BE1(9, &resume, sizeof(resume));
-    unk5C = paf::View::Find(D_0002A548);
-    if (unk5C != 0) {
-        scePaf_04EF78CD(xmbar, 1, unk5C->GetTexture(D_0002A558), unk5C->GetTexture(D_0002A564), vec4(-1.0f, -1.0f, -1.0f, -1.0f), vec4(-1.0f, -1.0f, -1.0f, -1.0f), 60, 30);
-        scePaf_04EF78CD(xmbar, 2, unk5C->GetTexture(D_0002A558), unk5C->GetTexture(D_0002A564), vec4(-1.0f, -1.0f, -1.0f, -1.0f), vec4(-1.0f, -1.0f, -1.0f, -1.0f), 60, 30);
-        scePaf_04EF78CD(xmbar, 3, unk5C->GetTexture(D_0002A558), unk5C->GetTexture(D_0002A564), vec4(-1.0f, -1.0f, -1.0f, -1.0f), vec4(-1.0f, -1.0f, -1.0f, -1.0f), 60, 30);
-        scePaf_04EF78CD(xmbar, 4, unk5C->GetTexture(D_0002A558), unk5C->GetTexture(D_0002A564), vec4(-1.0f, -1.0f, -1.0f, -1.0f), vec4(60.0f, 60.0f, 0.0f, 1.0f), 30, 30);
-    }
-    unkB8 = (VmMainIfaceB8 *)unk5C->GetInterface(1);
-    unkBC = (VmMainIfaceBC *)view->GetInterface(1);
-    func_0000CA04(this);
-    func_0000DC28(this, &disc);
-    func_0000DC08(this);
-    for (s32 i = 0; i < 4; i++) {
-        slots[i].unk0 = 0;
-        slots[i].state = 0;
-    }
-}
-
-Unk_D_0003089C::~Unk_D_0003089C() {
-    this->unk68 = 0;
-    this->unk6C = 0;
-    delete this->unk70;
-    func_0000DD94(this);
-    this->resume.valid = 1;
-    this->resume.column = this->unk30 >> 16;
-    this->resume.item = this->unk30 & 0xFFFF;
-    sceVshCommonUtil_2B8B7775(9, &this->resume, sizeof(this->resume));
-}
-#endif
-
-#if FW_VERSION < 201
-extern VmBarItem D_00019BE0[];
-extern VmBarItem D_0001A4E8[];
-extern char D_00019758[], D_00019778[], D_00019768[], D_00018158[], D_0002A578[];
-#endif
-
-#if FW_VERSION == 100
-extern "C" void func_00009D58(Unk_D_0003089C *m) {
-    s32 i;
-    s32 j;
-    m->xmbar->vfunc6C(0xFF0043, 1);
-    VmBarItem *p = D_00019BE0;
-    for (i = 0; i < 10; i++) {
-        func_000174C0(m, 0, i, p);
-        p++;
-    }
-    func_000174C0(m, 4, 0, D_0001A4E8);
-    func_000174C0(m, 4, 0, D_0001A4E8 - 1);
-    for (j = 0; j < m->xmbar->numColumns; j++) {
-        m->xmbar->SetTexture(m->view->GetTexture(D_00019758 + j * 64), (j << 24) | 0x1E);
-        {
-            Str_0000F020 s(scePaf_BB3CBD19(m->view, D_00019778 + j * 64, -1));
-            m->xmbar->vfuncB0(&s, (j << 24) | 0x27);
-        }
-        m->xmbar->SetTexture(m->unk5C->GetTexture("tex_arrow_left"), (j << 24) | 0x1C);
-        m->xmbar->SetTexture(m->unk5C->GetTexture("tex_arrow_left_shadow"), (j << 24) | 0x1D);
-        m->xmbar->SetTexture(m->view->GetTexture(D_00019768 + j * 64), (j << 24) | 0x1F);
-    }
-    m->xmbar->SetFocusIndex(0, 2);
-    m->xmbar->SetFocusIndex(1, 0);
-    m->xmbar->SetFocusIndex(2, 0);
-    m->xmbar->SetFocusIndex(3, 0);
-    m->xmbar->SetFocusIndex(4, 1);
-    m->xmbar->HideFade(0.0f, 0.0f);
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009D58);
-#endif
-
-#if FW_VERSION < 201
-struct XmBarA0A8 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual void v44(); virtual void v45();
-    virtual void vfuncB8(s32, s32);
-};
-struct MgrA0A8 {
-    u8 pad0[0x60];
-    paf::PhXmBar *xmbar;
-    u8 pad64[0x2C];
-    u32 unk90;
-    u8 pad94[0x30];
-    u8 unkC4;
-    u8 padC5[3];
-    s32 unkC8;
-    s32 unkCC;
-};
-#endif
-
-#if FW_VERSION == 100
-void func_0000A0A8(MgrA0A8 *m) {
-    s32 col;
-    s32 item;
-    if (m->unkC4 != 0) {
-        col = m->unkC8;
-        item = func_00016208((Unk_D_0003089C *)m, m->unkCC, col);
-        if (item == -0x3F2) {
-            item = func_0000A620((Unk_D_0003089C *)m, 0xB);
-            col = 4;
-        }
-    } else if (m->unk90 & 0x100) {
-        item = func_0000A620((Unk_D_0003089C *)m, 8);
-        col = 4;
-    } else if (m->unk90 & 0x400) {
-        item = func_0000A620((Unk_D_0003089C *)m, 4);
-        col = 3;
-    } else if (m->unk90 & 0x200) {
-        item = func_0000A620((Unk_D_0003089C *)m, 1);
-        col = 2;
-    } else {
-        item = func_0000A620((Unk_D_0003089C *)m, 0xB);
-        col = 4;
-    }
-    m->xmbar->Redraw(col, item);
-    ((XmBarA0A8 *)m->xmbar)->vfuncB8(0, 0);
-    if (m->unkC4 != 0) {
-        if (func_00015B4C((Unk_D_0003089C *)m) != 0) {
-            m->xmbar->SetTimeout(0x6F, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00007AE4, 0);
-        }
-    } else if (m->unk90 & 0x400) {
-    } else if (m->unk90 & 0x200) {
-    } else {
-        if (func_00015B4C((Unk_D_0003089C *)m) != 0) {
-            m->xmbar->SetTimeout(0x6F, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00007AE4, 0);
-        }
-    }
-    m->unkC4 = 0;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B520);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000B9D4);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000BE88);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000BF5C);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00015394);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009D58);
 #endif
 
 #if FW_VERSION < 201
 void func_00015950(Unk_D_0003089C *m) {
     for (s32 i = 0; i < m->xmbar->numColumns; i++) {
         {
+#if FW_VERSION == 100
             Str_0000F020 s(scePaf_BB3CBD19(m->view, D_00019778 + i * 64, -1));
+#else
+            Str_0000F020 s(scePaf_BB3CBD19(m->view, colTexTable + i * 64 + 0x20, -1));
+#endif
             m->xmbar->vfuncB0(&s, (i << 24) | 0x27);
         }
         {
@@ -979,11 +1027,7 @@ s32 func_000165C8(Unk_D_0003089C *m) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C208);
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void *func_0000C208(s32 arg0, s32 *arg1, s32 idx) {
     u8 *base = (u8 *)arg1[3];
     if (base == 0) {
@@ -1434,7 +1478,15 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D5E0);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000172DC);
+extern "C" void func_0000C864(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
+void func_000172DC(Unk_D_0003089C *m, s32 a, s32 b) {
+    if (a < 0 || b < 0) {
+        return;
+    }
+    m->unk102_34 = (a << 16) | b;
+    func_0000FC50(m, 1);
+    m->xmbar->SetInterval(0x70, 66.0f, func_0000C864, m);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1935,12 +1987,110 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_000184DC);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000EB60);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000BEB0);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *m) {
+    VListIter it(0);
+    m->xmbar->DeleteItem(1, func_00016208(m, 0xA, 1), 0.0f);
+    it = m->lists[1].begin();
+    while (it != m->lists[1].end()) {
+        if (*(s32 *)(*it) == 0xA) {
+            ((VListEraseFn)func_0000F22C)(&m->lists[1], it);
+            break;
+        }
+        it++;
+    }
+    m->xmbar->DeleteItem(2, func_00016208(m, 0xC, 2), 0.0f);
+    it = m->lists[2].begin();
+    while (it != m->lists[2].end()) {
+        if (*(s32 *)(*it) == 0xC) {
+            ((VListEraseFn)func_0000F22C)(&m->lists[2], it);
+            break;
+        }
+        it++;
+    }
+    m->xmbar->DeleteItem(3, func_00016208(m, 0xF, 3), 0.0f);
+    it = m->lists[3].begin();
+    while (it != m->lists[3].end()) {
+        if (*(s32 *)(*it) == 0xF) {
+            ((VListEraseFn)func_0000F22C)(&m->lists[3], it);
+            break;
+        }
+        it++;
+    }
+    m->xmbar->DeleteItem(4, func_00016208(m, 0x13, 4), 0.0f);
+    it = m->lists[4].begin();
+    while (it != m->lists[4].end()) {
+        if (*(s32 *)(*it) == 0x13) {
+            ((VListEraseFn)func_0000F22C)(&m->lists[4], it);
+            break;
+        }
+        it++;
+    }
+    if (vsh::OptionMenu::IsOpen()) {
+        ((paf::PhXmList *) ColAt(m->xmbar->columns, m->xmbar->curList))->BlinkEnd(0.0f);
+    }
+    func_00012304(m, 0);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000EFBC);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_0000C4DC(Unk_D_0003089C *m) {
+    if (m->unkB8->unk5C() != 2) return;
+    u16 sizeStr[8];
+    vsh::FormatFileSizeString((wchar_t *)sizeStr, 8, func_0000D914(m));
+    Str_0000F020 s(scePaf_BB3CBD19(m->view, D_0002A6A4, -1));
+    s.Append(D_0002A6B8, sce_paf_private_wcslen((s32)D_0002A6B8));
+    s.Append(sizeStr, sce_paf_private_wcslen((s32)sizeStr));
+    {
+        Str_0000F020 t(s.buf);
+        m->xmbar->vfuncB0(&t, (func_0000A620(m, 0) << 16) | 0x1000005);
+    }
+    {
+        Str_0000F020 t(s.buf);
+        m->xmbar->vfuncB0(&t, (func_0000A620(m, 2) << 16) | 0x2000005);
+    }
+    {
+        Str_0000F020 t(s.buf);
+        m->xmbar->vfuncB0(&t, (func_0000A620(m, 5) << 16) | 0x3000005);
+    }
+    {
+        Str_0000F020 t(s.buf);
+        m->xmbar->vfuncB0(&t, (func_0000A620(m, 9) << 16) | 0x4000005);
+    }
+}
+#endif
+
+#if FW_VERSION == 150
+/* refresh the free-space label of the memory stick item in every bar column */
+void func_0000C4DC(Unk_D_0003089C *m) {
+    if (m->unkB8->unk5C() != 2) return;
+    u16 sizeStr[8];
+    vsh::FormatFileSizeString((wchar_t *)sizeStr, 8, func_0000D914(m));
+    Str_0000F020 s(scePaf_BB3CBD19(m->view, D_0002A6A4, -1));
+    s.Append(D_0002A6B8, sce_paf_private_wcslen((s32)D_0002A6B8));
+    s.Append(sizeStr, sce_paf_private_wcslen((s32)sizeStr));
+    VListIter it(0);
+    for (s32 col = 1; col < 5; col++) {
+        s32 pos = 0;
+        for (it = m->lists[col].begin(); it != m->lists[col].end(); it++) {
+            if (*(s32 *)(*it) == 0xA || *(s32 *)(*it) == 0xC || *(s32 *)(*it) == 0xF || *(s32 *)(*it) == 0x13) {
+                Str_0000F020 t(s.buf);
+                m->xmbar->vfuncB0(&t, (col << 24) | (pos << 16) | 5);
+            }
+            pos++;
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C4DC);
 #endif
 
@@ -2639,13 +2789,7 @@ extern "C" s32 func_00010EF0(Unk_D_0003089C *arg0) {
 
     var_v1 = 0;
     if (arg0->unk54 != 0) {
-#if FW_VERSION >= 150
         var_v1 = ((s32 (*)(void)) arg0->unkBC->unk20[0])() != 0xE;
-#elif FW_VERSION >= 102
-        var_v1 = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xE;
-#else
-        var_v1 = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xC;
-#endif
     }
     return var_v1;
 }
@@ -2657,13 +2801,7 @@ extern "C" s32 func_0000F190(Unk_D_0003089C *arg0) {
 
     var_v1 = 0;
     if (arg0->unk54 != 0) {
-#if FW_VERSION >= 150
-        var_v1 = ((s32 (*)(void)) arg0->unkBC->unk20[0])() != 0xE;
-#elif FW_VERSION >= 102
         var_v1 = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xE;
-#else
-        var_v1 = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xC;
-#endif
     }
     return var_v1;
 }
@@ -2703,13 +2841,7 @@ extern "C" s32 func_000110E4(Unk_D_0003089C *arg0) {
 
     var_v1 = 0;
     if (arg0->unk54 != 0) {
-#if FW_VERSION >= 150
         var_v1 = ((s32 (*)(void)) arg0->unkBC->unk20[0])() != 0xE;
-#elif FW_VERSION >= 102
-        var_v1 = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xE;
-#else
-        var_v1 = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xC;
-#endif
     }
     return var_v1;
 }
@@ -3262,11 +3394,7 @@ s32 func_0000D7C4(Unk_D_0003089C *arg0) {
 
     var_v1 = 0;
     if (arg0->unk54 != 0) {
-#if FW_VERSION >= 102
         var_v1 = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xE;
-#else
-        var_v1 = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xC;
-#endif
     }
     return var_v1;
 }
@@ -3276,13 +3404,7 @@ extern "C" s32 func_0000EF58(Unk_D_0003089C *arg0) {
 
     var_v1 = 0;
     if (arg0->unk54 != 0) {
-#if FW_VERSION >= 150
-        var_v1 = ((s32 (*)(void)) arg0->unkBC->unk20[0])() != 0xE;
-#elif FW_VERSION >= 102
         var_v1 = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xE;
-#else
-        var_v1 = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xC;
-#endif
     }
     return var_v1;
 }
@@ -3312,9 +3434,7 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F100);
 void func_0000DC08(Unk_D_0003089C *obj) {
     obj->unk11E = 0;
     obj->unk74 = 0;
-#if FW_VERSION >= 102
     obj->unk102_84 = 0;
-#endif
     obj->dims.unk0 = 0;
     obj->dims.unk4 = 0;
     obj->dims.unk8 = 0;
@@ -3397,10 +3517,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAEC);
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AB04);
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B5BC);
-#endif
-
 #if FW_VERSION < 201
 extern char D_0002AAD4[];
 extern char D_0002AAEC[];
@@ -3457,28 +3573,50 @@ extern "C" s32 func_0000DFEC(MgrDFEC *m, s32 slot) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DFEC);
+extern "C" s32 func_0000DFEC(Unk_D_0003089C *m, s32 slot) {
+    if (!m->unk54) return -1;
+    switch (slot) {
+    case 0:
+        m->unkC0->unk18 = 0;
+        break;
+    case 1:
+        m->unkC0->unk1C = 0;
+        break;
+    case 2: {
+        paf::SurfaceRCPtr<paf::Surface> tex(0);
+        switch (m->xmbar->curList) {
+        case 2:
+            tex = m->unk5C->GetTexture(D_0002AAD4);
+            break;
+        case 3:
+            tex = m->unk5C->GetTexture(D_0002AB04);
+            break;
+        case 4:
+            tex = m->unk5C->GetTexture(D_0002AAEC);
+            break;
+        default:
+            tex = 0;
+            break;
+        }
+        m->unkC0->unk20 = tex;
+        break;
+    }
+    case 4:
+        m->unkC0->unk24 = 0;
+        break;
+    case 5:
+        m->unkC0->unk28 = 0;
+        break;
+    default:
+        return -1;
+    }
+    m->unkC0->flags[slot] = 1;
+    return 0;
+}
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FDA0);
+#if FW_VERSION >= 102 && FW_VERSION < 150
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FDA8);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FDC0);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FB78);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FB80);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FB98);
-
-extern "C" s32 func_0000FC08(Unk_D_0003089C *m, s32 kind);
-#endif
-
-#if FW_VERSION == 103
 extern "C" s32 func_0000FC08(Unk_D_0003089C *m, s32 kind);
 #endif
 
@@ -3532,32 +3670,52 @@ s32 func_0000E204(Unk_D_0003089C *m, s32 kind) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00011DFC);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DFEC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000121B4);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000121BC);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000121D4);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_0000DFEC(Unk_D_0003089C *m, s32 slot) {
+    if (!m->unk54) return -1;
+    switch (slot) {
+    case 0:
+        m->unkC0->unk18 = 0;
+        break;
+    case 1:
+        m->unkC0->unk1C = 0;
+        break;
+    case 2: {
+        paf::SurfaceRCPtr<paf::Surface> tex(0);
+        switch (m->xmbar->curList) {
+        case 2:
+            tex = m->unk5C->GetTexture(D_0002AAD4);
+            break;
+        case 3:
+            tex = m->unk5C->GetTexture(D_0002AB04);
+            break;
+        case 4:
+            tex = m->unk5C->GetTexture(D_0002AAEC);
+            break;
+        default:
+            tex = 0;
+            break;
+        }
+        m->unkC0->unk20 = tex;
+        break;
+    }
+    case 4:
+        m->unkC0->unk24 = 0;
+        break;
+    case 5:
+        m->unkC0->unk28 = 0;
+        break;
+    default:
+        return -1;
+    }
+    m->unkC0->flags[slot] = 1;
+    return 0;
+}
 #endif
 
-#if FW_VERSION == 151
-extern "C" s32 func_00012244(VshMainVer152 *arg0, s32 arg1);
-#endif
-
-#if FW_VERSION == 150
-extern "C" s32 func_00012244(VshMainVer152 *arg0, s32 arg1);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00012400);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00012408);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00012420);
-
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00012244(VshMainVer152 *arg0, s32 arg1);
 #endif
 

@@ -217,11 +217,7 @@ extern "C" s32 func_00010A34(struct C10A34 *obj, s32 arg1) {
     if (func_0001156C(5, 0x800) < 0) return 0;
     if (obj->v3() == 0) return 0;
     u8 *p = ((C10A34_1C *)obj->f1C)->v9();
-#if FW_VERSION >= 103
-    obj->f4C = *(void **)(p + 0x1B8);
-#else
     obj->f4C = *(void **)(p + 0x1B4);
-#endif
     s32 level = 0;
     vshRegSysconfGetParentalLockLevel(&level);
     obj->f50 = (u8)level;

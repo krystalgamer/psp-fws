@@ -1,3 +1,4 @@
+/* data-align: 8 */
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -177,6 +178,17 @@ void func_0000C860(void *arg0) {
 }
 #endif
 
+/* header words of the vtable at D_00025148 */
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00020500);
+#elif FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_000208C8);
+#elif FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021BB8);
+#elif FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021BA8);
+#endif
+
 #if FW_VERSION >= 150 && FW_VERSION < 250
 void func_0000E42C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     ((SuStateObj *)arg0)->unk18 = arg4;
@@ -254,11 +266,7 @@ public:
 #endif
 
 #if FW_VERSION == 100
-#if FW_VERSION == 100
 s32 func_0000C868(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size_v) {
-#else
-s32 func_0000C868(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size_v, s32 unused) {
-#endif
     u32 size = (u32)size_v;
     if (buf == NULL || size == 0) {
         *out = (paf::Surface *)0;

@@ -285,6 +285,22 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EDF8);
 #if FW_VERSION < 150
 Class_00025068::Class_00025068(Str_0000389C path, s32 x) : Class_00024F30(path, x) {
 }
+
+#if FW_VERSION >= 103
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EB30);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F038);
+
+extern "C" PhSortKey func_0001EF68(struct PhSortItem *it) {
+    Str_0000389C dir = it->Parent()->GetName();
+    Str_0000389C a = PhSub(&dir, dir.len - 0x15, 3);
+    Str_0000389C b = PhSub(&it->GetName(), 4, 4);
+
+    return PhSortKey(sce_paf_private_atoi(a.buf), sce_paf_private_atoi(b.buf));
+}
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F2A4);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -463,12 +479,17 @@ s32 func_0001D3F8(void **a, void **b) {
     return y.lo < x.lo;
 }
 
+#endif
+
+#if FW_VERSION < 150
 Str_0000389C PhTitleOf(Class_00024FE0 *o);
 
 Class_00025040::Class_00025040(Class_00024FE0 *c, s32 x)
     : Class_00024FE0(PhTitleOf(c), x), child(c) {
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00024EC8);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00023FE0_v100);
@@ -497,7 +518,13 @@ extern char D_00024168[];
 s32 func_0001DDE8(PhOrientItem2 *);
 }
 struct Item1D690 {
+#if FW_VERSION == 100
     u8 pad0[0x54];
+#elif FW_VERSION == 103
+    u8 pad0[0x50];
+#else
+    u8 pad0[0x4C];
+#endif
     Class_000250D0 **ptr;
     Str_0000389C GetTag(u32 tag);
 };
@@ -511,7 +538,7 @@ static inline PhMapVal *find_tag_1d690(PhOwnedMap *m, s32 tag) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 Str_0000389C Item1D690::GetTag(u32 tag) {
     Item1D690 *self = this;
     Class_000250D0 *exif = *(Class_000250D0 **)((char *)self->ptr + 0x14);
@@ -577,25 +604,12 @@ Str_0000389C Item1D690::GetTag(u32 tag) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EB30);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F038);
 
-extern "C" PhSortKey func_0001EF68(struct PhSortItem *it) {
-    Str_0000389C dir = it->Parent()->GetName();
-    Str_0000389C a = PhSub(&dir, dir.len - 0x15, 3);
-    Str_0000389C b = PhSub(&it->GetName(), 4, 4);
 
-    return PhSortKey(sce_paf_private_atoi(a.buf), sce_paf_private_atoi(b.buf));
-}
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F2A4);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F3A4);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F25C);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001D690);
 #endif
 
 #if FW_VERSION < 150

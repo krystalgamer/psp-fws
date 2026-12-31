@@ -2554,9 +2554,7 @@ struct Self28484 {
     u8 unk15E;
     s32 Method_28484(void *buf);
 };
-#endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
 s32 Self28484::Method_28484(void *buf) {
     s32 ret = 2;
     s32 err = 0;
@@ -2591,17 +2589,7 @@ s32 Self28484::Method_28484(void *buf) {
     this->unk15E &= ~2;
     return ret;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00028484);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00029924);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 func_000285F8(s32 *a, s32 *b, s32 c) {
     s32 ret = func_0002A5E4((s32)a, c + 0x40, (s32)D_0005D9C8, 0x429);
     if (ret == 0) {

@@ -392,9 +392,6 @@ public:
 class CThread {
 public:
     bool Start(const char *name, int stack);
-#if FW_VERSION >= 150
-    u8 pad_vptr_pad_150[4];
-#endif
     s32 vptr_pad;
     s32 task;
     s32 unk8;
@@ -426,8 +423,14 @@ public:
     u8 unk38[0xC + LAYOUT_103_P4 + LAYOUT_150_M4];
 #endif
     CMutex mutex;
-    u8 pad4C[0x18];
+    u8 pad4C[0x10];
+    u8 reserved;
+    u8 pad5D[0x7];
     s32 unk64;
+#if FW_VERSION >= 103
+    u8 pad6C[0xC];
+    s32 unk78;
+#endif
 };
 
 class MsvQueOwner_30680 {
@@ -6571,6 +6574,7 @@ extern M2C_UNK D_00049F80;
 extern s32 D_0004CBC0;
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern MsvPageCtl *D_0004CE68;
+extern u8 D_0004CE95;
 #endif
 extern M2C_UNK D_0004CE9C;
 extern s32 D_0004CF24;
@@ -7143,10 +7147,8 @@ void func_0000B178(struct ObjB178 *);
 struct ObjB178;
 s32 func_0000B178(struct ObjB178 *);
 #endif
-#if FW_VERSION == 100
-void func_0000B6AC(MsvHostCtrl *arg0, s32 a1, s32 a2);
-#elif FW_VERSION < 201
-void func_0000B6AC(MsvHostCtrl *arg0);
+#if FW_VERSION < 201
+void func_0000B6AC(MsvHostCtrl *arg0, s32 arg1, s32 arg2);
 #else
 void func_0000B6AC(struct Unk_func_0000B6AC_0 *arg0);
 #endif
@@ -7535,7 +7537,7 @@ void func_00014C68(s32 arg0);
 void func_00014CA0(s32 arg0, s32 *arg1);
 void func_00014CBC(s32 arg0);
 void func_00014CD8(s32 arg0);
-void func_00014CF4(s32 arg0);
+void func_00014CF4(s32 arg0, s32 arg1, s32 arg2);
 void func_00014D10(s32 arg0);
 void func_00014D4C(s32 arg0);
 void func_00014D68(s32 arg0);
@@ -7601,7 +7603,7 @@ void func_00015538(s32 arg0, s32 arg1, s32 arg2);
 void func_00015554(s32 arg0, s32 *arg1);
 void func_00015570(s32 arg0);
 void func_0001558C(s32 arg0);
-void func_000155A8(s32 arg0);
+void func_000155A8(s32 arg0, s32 arg1, s32 arg2);
 void func_000155C4(s32 arg0);
 M2C_UNK func_000155D4(s32);
 void func_00015600(s32 arg0);
@@ -7685,7 +7687,7 @@ s32 func_000168F4(void);
 #if FW_VERSION != 100
 M2C_UNK func_000168FC(s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000169B8(struct Obj169B8 *obj, s32, s32 *out);
 #else
 M2C_UNK func_000169B8(s32);
@@ -7905,7 +7907,7 @@ void func_00019100(struct Unk_func_00019100_0 *arg0);
 void func_0001932C(s32 **arg0);
 void func_00019358(s32 **arg0);
 M2C_UNK func_00019370(struct O19370 *o, s32, M2C_UNK);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00019404(VecHeader *arg0, void *arg1);
 #else
 void func_00019404(VecHeader *arg0);
@@ -7938,6 +7940,9 @@ void func_0001A1C4(VideoStateObj *arg0);
 void func_0001A3A0(struct S1A3A0 *obj);
 void func_0001A454(struct S1A454 *obj);
 void func_0001A504(struct Unk_func_0001A504_0 *arg0);
+#if FW_VERSION == 152
+void func_0001AAA4(s32 *a0, s32 a1);
+#endif
 #if FW_VERSION < 201
 void func_0001A888(s32 *a0, u32 a1);
 #else
@@ -8033,7 +8038,8 @@ s32 func_0001C8E4(void);
 void func_0001C8EC(void);
 s32 func_0001C95C(s32 arg0, s32 *arg1);
 void func_0001CAC0(VideoStateObj *arg0, VideoQuad4 *arg1);
-void func_0001CBB4(char *);
+struct WidgetSet1CBB4;
+void func_0001CBB4(struct WidgetSet1CBB4 *);
 void func_0001CC60(s32 arg0, VideoStateObj *arg1);
 s32 func_0001CD74(VideoStateObj *arg0);
 struct MsvPlayMarks;
@@ -8062,7 +8068,7 @@ M2C_UNK func_0001D38C(...);
 void func_0001D38C_v100(M2C_UNK **arg0);
 s32 func_0001D790(s32 a);
 s32 func_0001D7C8(s32 a);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0001D800(VideoStateObj *arg0, s32 arg1);
 #else
 s32 func_0001D800(VideoStateObj *arg0);
@@ -8115,7 +8121,7 @@ s32 func_0002011C(MsvAvFilter *arg0, s32 *arg1);
 void func_00020220(s32 *arg0, s32 arg1);
 M2C_UNK func_000202B8(...);
 s32 func_00020300(VideoStateObj *arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct Obj20360;
 void func_00020360(struct Obj20360 *, s32, s32);
 #else
@@ -8214,7 +8220,7 @@ s32 func_00020FBC(void);
 void func_00020FC4(void);
 void func_00021514(s32 arg0);
 void func_00021530(s32 arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0002154C(s32 arg0, s32 arg1, s32 arg2, void *arg3);
 #else
 void func_0002154C(s32 arg0);
@@ -8240,7 +8246,7 @@ void func_00022174(s32 arg0, s32 arg1);
 #else
 void func_00022174(s32 arg0);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00022190(MsvQueOwner_18700 *a0, s32);
 s32 func_00022218(Class_00064B30 *);
 #else
@@ -8287,7 +8293,11 @@ s32 func_00023C40(s32);
 void func_00023CCC(s32 arg0);
 void func_00023CD8(s32 arg0);
 void func_00023EAC(void);
+#if FW_VERSION == 100 || FW_VERSION >= 201
 s32 func_000240E8(s32 *a0, M2C_UNK, s32, s32);
+#else
+s32 func_000240E8(s32 *a0, s32 a1, s32 a2, s32 a3);
+#endif
 void func_0002415C(s32 a, s32 b, s32 c, s32 *d);
 s32 func_00024268(MsvWorkerC *arg0);
 void func_000242AC(s32, s32, s32, s32);
@@ -8386,7 +8396,7 @@ void func_00025478(s32 arg0);
 void func_00025494(s32 arg0);
 void func_000254B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0002558C(s32 *);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0002564C(s32 *, void *);
 #else
 s32 func_0002564C(s32);
@@ -8422,7 +8432,7 @@ void func_00026348(s32 arg0);
 void func_00026364(s32 arg0);
 s32 func_00026384(s32 arg0);
 s32 *func_000263B0(s32 arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000263E8(s32, s32);
 #else
 M2C_UNK func_000263E8(s32);
@@ -8456,7 +8466,7 @@ M2C_UNK func_00026D1C(s32);
 void func_00026DF4(s32 arg0);
 void func_00026E00(void);
 s32 func_00026E18(s32 *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0002701C(s32, s32, s32, struct P2701C *p);
 #else
 M2C_UNK func_0002701C(s32);
@@ -8602,7 +8612,7 @@ M2C_UNK func_0002BFD8(s32);
 M2C_UNK func_0002C0CC(s32);
 s32 func_0002C10C(void);
 s32 func_0002C154(s32 *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0002C18C(s32 *arg0, s32 arg1, s32 *arg2);
 #else
 s32 func_0002C18C(s32 *arg0);
@@ -8622,7 +8632,7 @@ s32 func_0002C41C(s32 *arg0, s32 arg1);
 s32 func_0002C454(void **arg0, u16 *arg1);
 #endif
 s32 func_0002C4C8(s32 *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0002C500(struct Track3B020 *track, TrackInfo *out);
 #else
 s32 func_0002C500(s32 arg0);
@@ -8758,7 +8768,7 @@ void func_0002F1FC(s32 arg0);
 void func_0002F218(s32 arg0);
 M2C_UNK func_0002F2F4(s32);
 M2C_UNK func_0002F324(s32);
-s32 func_0002F860(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_0002F860(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 s32 func_0002F88C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0002F954(MsvPafWorker *arg0, s32 *arg1);
 void func_0002F994(s32 arg0);
@@ -8983,7 +8993,7 @@ s32 func_00039C6C(s32 arg0, s32 arg1);
 s32 func_00039C98(s32 arg0, s32 arg1);
 void func_0003A288(u8 *, u8 *, s32);
 s32 func_0003A3E4(void **arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0003A404(void *, s32, s32 *);
 #else
 s32 func_0003A404(s32);
@@ -8996,7 +9006,7 @@ s32 func_0003A460(s32 a0, s32 a1);
 void func_0003A460(void);
 #endif
 s32 func_0003A47C(struct Obj3A47C *a0, s32, s32 *a2, s32, s32, s32 *a5);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0003A540(struct Obj3A540 *a0, s32, s32, s32 *a3, s32);
 #else
 s32 func_0003A540(s32, s32, s32, s32);
@@ -9017,7 +9027,7 @@ s32 func_0003AFC4(void **a0, s32 a1, s32 *a2);
 #else
 s32 func_0003AFC4(s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0003B020(struct Track3B020 *track, TrackInfo *out);
 #else
 s32 func_0003B020(s32);
@@ -9555,6 +9565,7 @@ s32 sceVideocodecReleaseEDRAM(s32);
 s32 sceVideocodecStop(s32, s32);
 M2C_UNK sceVshCommonGui_614630E6(s32, s32, M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sceVshCommonGui_7B52F0E6(s32, s32, M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK);
+M2C_UNK sceVshCommonGui_614630E6(s32, s32, M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK);
 M2C_UNK sceVshCommonGui_F4D1E387(s32, s32, const char *, M2C_UNK, const char *, M2C_UNK, M2C_UNK);
 M2C_UNK sce_paf_private_calloc(M2C_UNK, s32);
 void sce_paf_private_free(void *);

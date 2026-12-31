@@ -2190,6 +2190,7 @@ s32 func_0001E520(s32 arg0, s32 arg1) {
 struct Posfunc_00020938 { s32 w[10]; };
 extern "C" s32 func_0002E6C4(s32 *, s32, s32, s32);
 extern "C" s32 func_00020B48(PlayerEngineEvents *, s32, s32, s32, s32, Posfunc_00020938);
+
 extern "C" s32 func_00020938(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s32 a4, Posfunc_00020938 pos) {
     if (a1 == 0) {
         return 1;
@@ -2206,13 +2207,34 @@ extern "C" s32 func_00020938(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s3
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00020938);
+struct Posfunc_00020938 { s32 w[10]; };
+
+
+extern "C" s32 func_0002E6C4(s32 *, s32, s32, s32);
+
+
+extern "C" s32 func_00020B48(PlayerEngineEvents *, s32, s32, s32, s32, Posfunc_00020938);
+
+extern "C" s32 func_00020938(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s32 a4, Posfunc_00020938 pos) {
+    if (a1 == 0) {
+        return 1;
+    }
+    if (func_0002E6C4(obj->events, 1, 0x11, 0) == 0) {
+        return 8;
+    }
+    s32 ret = func_00020B48(obj, a1, a2, a3, a4, pos);
+    if (ret != 0) {
+        func_0002DC44((VideoStateObj *) obj->events, 1);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 150
 struct Posfunc_00020A40 { s32 w[10]; };
 extern "C" s32 func_0002E6C4(s32 *, s32, s32, s32);
 extern "C" s32 func_00021068(PlayerEngineEvents *, s32, s32, s32, s32, Posfunc_00020A40);
+
 extern "C" s32 func_00020A40(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s32 a4, Posfunc_00020A40 pos) {
     if (a1 == 0) {
         return 1;
@@ -2229,7 +2251,27 @@ extern "C" s32 func_00020A40(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s3
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00020A40);
+
+extern "C" s32 func_0002E6C4(s32 *, s32, s32, s32);
+
+struct Posfunc_00020A40 { s32 w[10]; };
+
+
+extern "C" s32 func_00021068(PlayerEngineEvents *, s32, s32, s32, s32, Posfunc_00020A40);
+
+extern "C" s32 func_00020A40(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s32 a4, Posfunc_00020A40 pos) {
+    if (a1 == 0) {
+        return 1;
+    }
+    if (func_0002E6C4(obj->events, 1, 0x11, 0) == 0) {
+        return 8;
+    }
+    s32 ret = func_00021068(obj, a1, a2, a3, a4, pos);
+    if (ret != 0) {
+        func_0002DC44((VideoStateObj *) obj->events, 1);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2261,9 +2303,43 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00021BFC);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00020220);
+struct Posfunc_00020938 { s32 w[10]; };
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00020328);
+extern "C" s32 func_0002DC04(s32 *, s32, s32, s32);
+
+extern "C" s32 func_00020430(PlayerEngineEvents *, s32, s32, s32, s32, Posfunc_00020938);
+
+extern "C" s32 func_00020220(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s32 a4, Posfunc_00020938 pos) {
+    if (a1 == 0) {
+        return 1;
+    }
+    if (func_0002DC04(obj->events, 1, 0x11, 0) == 0) {
+        return 8;
+    }
+    s32 ret = func_00020430(obj, a1, a2, a3, a4, pos);
+    if (ret != 0) {
+        func_0002DC44((VideoStateObj *) obj->events, 1);
+    }
+    return ret;
+}
+
+struct Posfunc_00020A40 { s32 w[10]; };
+
+extern "C" s32 func_00020924(PlayerEngineEvents *, s32, s32, s32, s32, Posfunc_00020A40);
+
+extern "C" s32 func_00020328(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s32 a4, Posfunc_00020A40 pos) {
+    if (a1 == 0) {
+        return 1;
+    }
+    if (func_0002DC04(obj->events, 1, 0x11, 0) == 0) {
+        return 8;
+    }
+    s32 ret = func_00020924(obj, a1, a2, a3, a4, pos);
+    if (ret != 0) {
+        func_0002DC44((VideoStateObj *) obj->events, 1);
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00020430);
 
@@ -2530,7 +2606,12 @@ s32 func_000225EC(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00021DF0);
+extern "C" s32 func_00021DF0(Engine21DF0 *engine, s32 mode) {
+    engine->mode = mode;
+    func_0003847C((VideoStateObj *) engine->stream, mode);
+    engine->dev->vt->fn68(engine->dev, mode);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

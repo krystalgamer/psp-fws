@@ -158,11 +158,7 @@ err:
 }
 #endif
 
-#if FW_VERSION == 152
-extern "C" const char D_000220C8[];
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION == 150 || FW_VERSION == 152
 extern "C" const char D_000220C8[];
 #endif
 

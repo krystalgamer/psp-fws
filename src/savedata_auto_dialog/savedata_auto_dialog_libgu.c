@@ -162,9 +162,6 @@ void sceGuSpecular(float power);
 void sceGuTexScale(float u, float v);
 extern const float D_00195264;
 
-
-
-
 typedef struct {
 	int x;
 	int y;
@@ -177,16 +174,7 @@ extern GuDebugChar D_0007AB40[2][1024];
 
 extern const unsigned int D_0004C644[];
 
-
-
-
-
-
-
-
 extern const unsigned int D_0004CCB8[8];
-
-
 
 void sceGuInit(void);
 
@@ -195,83 +183,17 @@ typedef struct __attribute__((packed)) {
 	short x, y, z;
 } GuSpriteVertex;
 
-
-
-
-
-
-
 typedef struct {
 	unsigned int color;
 	unsigned short x, y, z;
 	unsigned short pad;
 } GuClearVertex;
 
-
-
-
 void sceGuDepthBuffer(void *zbp, int frame_width);
-
-
-
-
-
-
-
-
 
 void sceGuPatchPrim(int prim);
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 extern const float D_00195264;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 int func_000418A0(int val)
 {

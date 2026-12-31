@@ -295,8 +295,13 @@ s32 func_00011B28(void) {
 
 struct Holder27600 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v4(); virtual void v5();
+#if FW_VERSION < 150
+    virtual void v6(); virtual void v7();
+#endif
+#if FW_VERSION == 100
     virtual s32 vfunc20();
+#endif
     virtual PhNamedEntry *Entry();
 };
 extern "C" paf::ImageExtent func_0001A430(Holder27600 *);
@@ -308,7 +313,7 @@ static inline Quad ZeroQuad2() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00027600(Holder27600 *o, s32 w, s32 h, bool a3, void *cb, void *x_, bool f) {
     paf::ImageExtent sz = func_0001A430(o);
     if (sz.w <= 0) {
@@ -317,7 +322,11 @@ extern "C" s32 func_00027600(Holder27600 *o, s32 w, s32 h, bool a3, void *cb, vo
     if (sz.h <= 0) {
         return 0;
     }
+#if FW_VERSION == 100
     s32 rot = o->vfunc20();
+#else
+    s32 rot = ((PhOrientItem *) o)->GetOrient();
+#endif
     paf::ImageExtent dst(0, 0);
     switch (rot) {
     case 1:
@@ -343,18 +352,16 @@ extern "C" s32 func_00027600(Holder27600 *o, s32 w, s32 h, bool a3, void *cb, vo
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00027600);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 // symbol: func_00011C94
 static inline Quad ZeroQuad() {
     Quad q = {{0, 0, 0, 0}};
     return q;
 }
 extern "C" s32 func_00011C94(PhNamedHolder *o, void *cb, s32 x, bool f);
+#endif
 
+#if FW_VERSION == 100
 s32 func_00011C94(PhNamedHolder *o, void *cb, s32 x, bool f) {
     if (o == NULL) {
         return 0;
@@ -403,7 +410,7 @@ struct PhMapIter11E20 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 inline VMapPair::~VMapPair() {
     func_000127FC((s32 *)&entry);
 }
@@ -1053,7 +1060,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00013428);
    func_00012A48/func_00012A68 from .ctors/.dtors) constructs the string and the two containers (the tree's
    ctor/dtor are C-named functions) */
 Str_0000389C D_00025540(D_000245D0);
+#endif
 
+#if FW_VERSION == 100
 PhTree D_0002554C;
 
 Arr_0001362C D_00025558;

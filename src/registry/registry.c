@@ -4262,7 +4262,19 @@ s32 regCloseFile(s32 arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/registry", regCloseFile);
+s32 regCloseFile(s32 arg0) {
+    s32 ret = -1;
+
+    if (sceIoClose(arg0) >= 0) {
+        ret = sceIoDevctl(&D_00006890, 0x5802, NULL, 0U, NULL, 0U);
+        if (ret < 0) {
+            ret = 0x80084E2B;
+        } else {
+            ret = 0;
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

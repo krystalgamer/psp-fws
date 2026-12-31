@@ -1650,7 +1650,7 @@ void func_0001CC60(s32 arg0, VideoStateObj *arg1) {
     if (arg1->unk1C != 2) {
 
     } else if (D_0007E598 != 0) {
-        func_0001CBB4(D_0007E598);
+        func_0001CBB4((struct WidgetSet1CBB4 *) D_0007E598);
     }
 }
 
