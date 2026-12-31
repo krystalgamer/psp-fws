@@ -1644,7 +1644,8 @@ public:
     volatile s32 f50, f54;
     Class_00044158 m58;
 #if FW_VERSION >= 103
-    u8 pad_103[8];
+    Class_00045238 m60_103;
+    u8 pad_103[8 - sizeof(Class_00045238)];
 #endif
     volatile s32 f60, f64, f68, f6C, f70, f74;
     volatile bool f78;
@@ -2437,27 +2438,10 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV16Class_00044FE8_2 is data (vptr = label - 8 + 8) */
-#if FW_VERSION >= 103 && FW_VERSION < 201
-class Class_00044FE8_2 : public Class_00043FD0, public Class_00043FF0 {
-public:
-    u8 pad40[0x1C];
-    Class_00044158 m5C;
-    Class_00045238 m64;
-    volatile s32 f6C;
-    u8 pad70[0xB0];
-    Cx_00043A98 m120;
-    u8 pad12C[0x134 - 0x120 - sizeof(Cx_00043A98)];
-    Cx_00043A98 m134;
-    virtual ~Class_00044FE8_2();
-    virtual void v4(s32 type, s32 arg0, s32 arg1, s32 arg2);
-    virtual void v2();
-};
-#else
 class Class_00044FE8_2 : public Class_000440B8 {
 public:
     virtual ~Class_00044FE8_2();
 };
-#endif
 #endif
 
 #ifdef __cplusplus
@@ -4178,21 +4162,12 @@ M2C_UNK D_000444E0(...);
 M2C_UNK InputDevice_PspHprm_Lock(...);
 M2C_UNK InputDevice_PspPad_Lock(...);
 M2C_UNK Job_Start(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, void (*)());
-s32 _ZN14Class_00043A60D0Ev(s32);
 void func_0002BA54(IntrusiveListHead *arg0);
 void func_0002BA6C(IntrusiveListHead *arg0);
 void func_0002BA84(IntrusiveListHead *arg0);
 void func_0002BB34(void *arg0);
 void _ZN14Class_000440B8D1Ev(IntrusiveListHead *arg0);
 s32 _ZN14Class_00044158D2Ev(s32 arg0);
-s32 _ZN14Class_00044EB8D0Ev(s32);
-s32 _ZN16Class_00043250_2D0Ev(s32);
-s32 _ZN16Class_00043A60_2D0Ev(s32);
-s32 _ZN16Class_00043B00_2D0Ev(s32);
-s32 _ZN16Class_00043B98_2D0Ev(s32);
-s32 _ZN16Class_00044EB8_2D0Ev(s32);
-s32 _ZN16Class_00044F70_2D0Ev(s32);
-s32 _ZN16Class_00044FE8_2D0Ev(s32);
 s32 _ZN16Class_00044FE8_3D0Ev(s32);
 s32 _ZN16Class_00044FE8_4D0Ev(s32);
 M2C_UNK func_00000000(...);

@@ -131,11 +131,10 @@ Class_00043250::Class_00043250() : Class_00043FD0((M2C_UNK) D_0004312C, (M2C_UNK
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", _ZN16Class_00043250_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", _ZN16Class_00043250_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", _ZN16Class_00043250_2D0Ev);
+Class_00043250::~Class_00043250() {
+    if (m764 != 0) delete m764;
+    if (m768 != 0) delete m768;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001F680);
 
@@ -143,11 +142,10 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001FABC);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001D0B4);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001D18C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001D264);
+Class_00043250::~Class_00043250() {
+    if (m764 != 0) delete m764;
+    if (m768 != 0) delete m768;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001EF70);
 
@@ -2760,40 +2758,6 @@ s32 func_00020A60(void) {
 
 s32 func_00020A68(void) {
     return 0;
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00023740(s32 arg0) {
-    ((Class_00043250_2 *) (arg0 - 0x40))->Class_00043250_2::~Class_00043250_2();
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00020A70(s32 arg0) {
-    ((Class_00043250_2 *) (arg0 - 0x3C))->Class_00043250_2::~Class_00043250_2();
-}
-
-void func_00020A8C(s32 arg0) {
-    _ZN16Class_00043250_2D0Ev(arg0 - 0x40);
-}
-
-void func_00020AA8(s32 arg0) {
-    _ZN16Class_00043250_2D0Ev(arg0 - 0x3C);
-}
-#endif
-
-#if FW_VERSION == 103
-void func_00020A70(s32 arg0) {
-    func_0001D18C(arg0 - 0x3C);
-}
-
-void func_00020A8C(s32 arg0) {
-    func_0001D264(arg0 - 0x40);
-}
-
-void func_00020AA8(s32 arg0) {
-    func_0001D264(arg0 - 0x3C);
 }
 #endif
 
