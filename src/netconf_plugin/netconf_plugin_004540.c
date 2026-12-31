@@ -104,7 +104,7 @@ void func_00004A10(paf::PhWidget *arg0) {
 }
 
 void func_00004A90(paf::PhHandler *arg0) {
-    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000049D8), (void*) (0));
+    arg0->paf::PhHandler::SetCallBack(0x10001, func_000049D8, (void*) (0));
     func_00005C24(0);
     func_00002C90(3);
 }
@@ -117,7 +117,15 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_004540", D_0001D228);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_004540", func_00004ACC);
+void func_00004ACC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_0000D284("snd_cancel");
+        func_00001C4C(1);
+        func_00005BBC();
+        func_0000D92C(NETCONF_FADE_MS);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_004540", func_00004B24);
 #endif
@@ -202,8 +210,6 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_004540", D_00011EF4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/netconf_plugin_004540", D_0001D288);
-
 INCLUDE_RODATA("nonmatchings/netconf_plugin_004540", D_0001D28C);
 #endif
 
