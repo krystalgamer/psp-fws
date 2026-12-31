@@ -746,4 +746,18 @@ void uidStrncpy(u8 *arg0, u8 *arg1, u32 arg2);
 s32 uidStrnlen(const char *s, s32 max);
 void wmemclear(void *dst, u32 size);
 
+u32 sceKernelGetBlockHeadAddrUser(SceUID id);
+
+void *func_00002D28(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr);
+
+extern SceSysmemUidLookupFunc D_0000F3E0[];
+
+extern SceSysmemUidLookupFunc D_0000F438[];
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_0000E098[]; /* "block.c:%s:%04d:type arg illegal: type=%d \n" */
+#endif
+
+extern char D_0000E98C[]; /* "sceKernelSetDdrMemoryProtection" */
+
 #endif

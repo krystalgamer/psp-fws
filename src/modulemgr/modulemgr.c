@@ -4993,9 +4993,219 @@ s32 func_000036B0(u32 ra, SceSize argSize, void *argp, s32 *pStatus, SceKernelSM
 }
 
 INCLUDE_ASM("nonmatchings/modulemgr", func_000037C8);
+#endif
 
-INCLUDE_ASM("nonmatchings/modulemgr", func_00000E7C);
+#if FW_VERSION == 150
+s32 func_00000E7C(SceModuleMgrParam *param, SceModule *mod) {
+    SceKernelThreadOptParam opt;
+    s32 ret;
+    void *entry;
+    s32 prio;
+    SceSize stack;
+    u32 attr;
+    const char *name;
+    u32 gp;
 
+    __asm__ volatile("move %0, $28" : "=r"(gp));
+    ret = func_00000C4C(mod);
+    if (ret < 0) {
+        Kprintf("modulemgr.c:%s:ModuleRegisterLibraries failed: 0x%08x\n", "PrologueModule", ret);
+    } else if ((s32)mod->stubTop != -1) {
+        if (mod->status & 0x100) {
+            ret = sceKernelLinkLibraryEntriesForUser(mod->stubTop, mod->stubSize);
+        } else {
+            ret = sceKernelLinkLibraryEntries(mod->stubTop, mod->stubSize);
+        }
+        if (ret < 0) {
+            Kprintf("modulemgr.c:%s:sceKernelLinkLibraryEntries, res=0x%08x\n", "PrologueModule", ret);
+            ModuleReleaseLibraries(mod);
+        }
+    }
+    if (ret < 0) {
+        Kprintf("modulemgr.c:%s:res=0x%08x\n", "PrologueModule", ret);
+        return ret;
+    }
+
+    if ((s32)mod->moduleStart != -1) {
+        entry = mod->moduleStart;
+    } else if ((s32)mod->moduleBootstart != -1) {
+        entry = mod->moduleBootstart;
+    } else {
+        entry = (void *)mod->entryAddr;
+    }
+
+    if (entry == NULL || (s32)entry == -1) {
+        Kprintf("modulemgr.c:%s:There is no start entry. Cannot create start thread.\n", "PrologueModule");
+        mod->userModThid = -1;
+        return 0;
+    }
+
+    if (param->threadPriority != 0) {
+        prio = param->threadPriority;
+    } else if (mod->moduleStartThreadPriority != -1) {
+        prio = mod->moduleStartThreadPriority;
+    } else {
+        prio = 0x20;
+    }
+    if (param->stackSize != 0) {
+        stack = param->stackSize;
+    } else if (mod->moduleStartThreadStacksize != (SceSize)-1) {
+        stack = mod->moduleStartThreadStacksize;
+    } else {
+        stack = 0;
+    }
+    if (param->threadAttr != 0) {
+        attr = param->threadAttr;
+    } else if (mod->moduleStartThreadAttr != (u32)-1) {
+        attr = mod->moduleStartThreadAttr;
+    } else {
+        attr = 0;
+    }
+
+    if (mod->status & 0x100) {
+        if (stack == 0)
+            stack = 0x40000;
+        if (mod->attribute & 0x800) {
+            name = "SceModmgrStartVSH";
+            attr |= 0xC0000000;
+        } else if (mod->attribute & 0x400) {
+            name = "SceModmgrStartUsbWlan";
+            attr |= 0xA0000000;
+        } else {
+            name = "SceModmgrStartUser";
+            attr |= 0x80000000;
+        }
+    } else {
+        name = "SceModmgrStartKernel";
+        if (stack == 0)
+            stack = 0x1000;
+    }
+
+    opt.size = sizeof(SceKernelThreadOptParam);
+    if (param->threadMpIdStack == 0) {
+        opt.stackMpid = mod->mpIdData;
+    } else {
+        opt.stackMpid = param->threadMpIdStack;
+    }
+
+    __asm__ volatile("move $28, %0" : : "r"(mod->gpValue));
+    mod->userModThid = sceKernelCreateThread(name, entry, prio, stack, attr, &opt);
+    __asm__ volatile("move $28, %0" : : "r"(gp));
+
+    if (mod->userModThid < 0) {
+        Kprintf(D_00005C3C, "PrologueModule", mod->userModThid);
+        return mod->userModThid;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 151
+s32 func_00000E7C(SceModuleMgrParam *param, SceModule *mod) {
+    SceKernelThreadOptParam opt;
+    s32 ret;
+    void *entry;
+    s32 prio;
+    SceSize stack;
+    u32 attr;
+    const char *name;
+    u32 gp;
+
+    __asm__ volatile("move %0, $28" : "=r"(gp));
+    ret = func_00000C4C(mod);
+    if (ret < 0) {
+        Kprintf("modulemgr.c:%s:ModuleRegisterLibraries failed: 0x%08x\n", "PrologueModule", ret);
+    } else if ((s32)mod->stubTop != -1) {
+        if (mod->status & 0x100) {
+            ret = sceKernelLinkLibraryEntriesForUser(mod->stubTop, mod->stubSize);
+        } else {
+            ret = sceKernelLinkLibraryEntries(mod->stubTop, mod->stubSize);
+        }
+        if (ret < 0) {
+            Kprintf("modulemgr.c:%s:sceKernelLinkLibraryEntries, res=0x%08x\n", "PrologueModule", ret);
+            ModuleReleaseLibraries(mod);
+        }
+    }
+    if (ret < 0) {
+        Kprintf("modulemgr.c:%s:res=0x%08x\n", "PrologueModule", ret);
+        return ret;
+    }
+
+    if ((s32)mod->moduleStart != -1) {
+        entry = mod->moduleStart;
+    } else if ((s32)mod->moduleBootstart != -1) {
+        entry = mod->moduleBootstart;
+    } else {
+        entry = (void *)mod->entryAddr;
+    }
+
+    if (entry == NULL || (s32)entry == -1) {
+        Kprintf("modulemgr.c:%s:There is no start entry. Cannot create start thread.\n", "PrologueModule");
+        mod->userModThid = -1;
+        return 0;
+    }
+
+    if (param->threadPriority != 0) {
+        prio = param->threadPriority;
+    } else if (mod->moduleStartThreadPriority != -1) {
+        prio = mod->moduleStartThreadPriority;
+    } else {
+        prio = 0x20;
+    }
+    if (param->stackSize != 0) {
+        stack = param->stackSize;
+    } else if (mod->moduleStartThreadStacksize != (SceSize)-1) {
+        stack = mod->moduleStartThreadStacksize;
+    } else {
+        stack = 0;
+    }
+    if (param->threadAttr != 0) {
+        attr = param->threadAttr;
+    } else if (mod->moduleStartThreadAttr != (u32)-1) {
+        attr = mod->moduleStartThreadAttr;
+    } else {
+        attr = 0;
+    }
+
+    if (mod->status & 0x100) {
+        if (stack == 0)
+            stack = 0x40000;
+        if (mod->attribute & 0x800) {
+            name = "SceModmgrStartVSH";
+            attr |= 0xC0000000;
+        } else if (mod->attribute & 0x400) {
+            name = "SceModmgrStartUsbWlan";
+            attr |= 0xA0000000;
+        } else {
+            name = "SceModmgrStartUser";
+            attr |= 0x80000000;
+        }
+    } else {
+        name = "SceModmgrStartKernel";
+        if (stack == 0)
+            stack = 0x1000;
+    }
+
+    opt.size = sizeof(SceKernelThreadOptParam);
+    if (param->threadMpIdStack == 0) {
+        opt.stackMpid = mod->mpIdData;
+    } else {
+        opt.stackMpid = param->threadMpIdStack;
+    }
+
+    __asm__ volatile("move $28, %0" : : "r"(mod->gpValue));
+    mod->userModThid = sceKernelCreateThread(name, entry, prio, stack, attr, &opt);
+    __asm__ volatile("move $28, %0" : : "r"(gp));
+
+    if (mod->userModThid < 0) {
+        Kprintf(D_00005C3C, "PrologueModule", mod->userModThid);
+        return mod->userModThid;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
 s32 func_00003DBC(SceModule *mod) {
     SceResidentLibraryEntryTable *ent;
     SceSize size;
@@ -5030,7 +5240,34 @@ end:
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/modulemgr", func_00003DBC);
+s32 func_00003DBC(SceModule *mod) {
+    SceResidentLibraryEntryTable *ent;
+    SceSize size;
+    s32 ret;
+
+    ret = 0;
+    if (mod->entSize != 0) {
+        ent = mod->entTop;
+        size = mod->entSize;
+        do {
+            if (ent->attribute >= 0) {
+                ret = sceKernelCanReleaseLibrary(ent);
+                if (ret != 0) {
+                    Kprintf("modulemgr.c:%s:sceKernelCanReleaseLibrary failed 0x%x\n", "EpilogueModule", ret);
+                    goto end;
+                }
+            }
+            size -= sizeof(*ent);
+            ent++;
+        } while (size != 0);
+    }
+    if ((s32)mod->stubTop != -1) {
+        sceKernelUnLinkLibraryEntries(mod->stubTop, mod->stubSize);
+    }
+    ModuleReleaseLibraries(mod);
+end:
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/modulemgr", func_00004708);
 #endif

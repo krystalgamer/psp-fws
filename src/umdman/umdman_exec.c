@@ -187,7 +187,39 @@ end:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_0000551C);
+s32 func_0000551C(SceUmdDrive *drive, SceUmdRead10Param *param, void *buf) {
+    volatile SceAtaCmdState state;
+    s32 stat = 1;
+    s32 ret;
+
+    if (drive == NULL || drive->ataDrive == NULL || drive->ataDrive->driveId < 0 || param == NULL || buf == NULL)
+        return 0x80010016;
+    ret = func_0000530C(drive);
+    if (ret != 0)
+        return ret;
+    ret = func_00005358(173, drive);
+    if (ret != 0)
+        goto end;
+    drive->ataDrive->byteLimit = sceAtaGetByteLimitCount(param->sectors);
+    ret = 0x80010016;
+    if (drive->ataDrive != NULL) {
+        drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
+        state.unkC = (u32)buf;
+        drive->ataDrive->cmdState->driveStat = stat;
+        ret = sceAtaExecPacketCmdIE(drive->ataDrive, 1, (u16)drive->ataDrive->byteLimit, 0, 0, 173, param);
+        if (ret == 0) {
+            ret = sceAtaAccessDataPortIE(drive->ataDrive, drive->ataDrive->protocol, 2, 4);
+            if (ret == 0) {
+                ret = sceAtaAccessDataPortIE(drive->ataDrive, drive->ataDrive->protocol, 2, param->sectors);
+                if (ret == 0)
+                    ret = sceAtaCheckPacketCmdCompleteIE(drive->ataDrive, param->sectors);
+            }
+        }
+    }
+end:
+    func_00005338(drive, ret);
+    return ret;
+}
 
 s32 func_00005358(s32 cmd, SceUmdDrive *drive) {
     const SceUmdCmdInfo *p;
@@ -220,7 +252,114 @@ found: /* shared exit inside the first if: reproduces the original source */
     return 0x8021101D;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_000053F0);
+void func_000053F0(s32 cmd, SceUmdSpkParam *spk, u8 *a, s32 size, u8 *b, u8 *c, s32 mode) {
+    u8 *p;
+
+    if (cmd == 10) {
+        switch (mode) {
+        case 1:
+            spk->addr[0] = a;
+            spk->len[0] = 0x800;
+            p = a + 4;
+            spk->addr[1] = p;
+            spk->len[1] = 0;
+            p += 4;
+            spk->addr[2] = p;
+            spk->len[2] = 0;
+            p += 4;
+            spk->addr[3] = p;
+            spk->len[3] = 0;
+            break;
+        case 2:
+            spk->addr[0] = b;
+            spk->len[0] = size;
+            p = b + 4;
+            spk->addr[1] = p;
+            spk->len[1] = 0;
+            p += 4;
+            spk->addr[2] = p;
+            spk->len[2] = 0;
+            p += 4;
+            spk->addr[3] = p;
+            spk->len[3] = 0;
+            break;
+        case 3:
+            spk->addr[0] = a;
+            spk->len[0] = 0x800;
+            spk->addr[1] = b;
+            spk->len[1] = size;
+            p = b + 4;
+            spk->addr[2] = p;
+            spk->len[2] = 0;
+            p += 4;
+            spk->addr[3] = p;
+            spk->len[3] = 0;
+            break;
+        case 4:
+            spk->addr[0] = c;
+            spk->len[0] = 0x800;
+            p = c + 4;
+            spk->addr[1] = p;
+            spk->len[1] = 0;
+            p += 4;
+            spk->addr[2] = p;
+            spk->len[2] = 0;
+            p += 4;
+            spk->addr[3] = p;
+            spk->len[3] = 0;
+            break;
+        case 5:
+            spk->addr[0] = a;
+            spk->len[0] = 0x800;
+            spk->addr[1] = c;
+            spk->len[1] = 0x800;
+            p = c + 4;
+            spk->addr[2] = p;
+            spk->len[2] = 0;
+            p += 4;
+            spk->addr[3] = p;
+            spk->len[3] = 0;
+            break;
+        case 6:
+            spk->addr[0] = b;
+            spk->len[0] = size;
+            spk->addr[1] = c;
+            spk->len[1] = 0x800;
+            spk->addr[2] = c;   /* not c + 4 as in the other modes: reproduces the original source */
+            spk->len[2] = 0;
+            p = c + 4;
+            spk->addr[3] = p;
+            spk->len[3] = 0;
+            break;
+        case 7:
+            spk->addr[0] = a;
+            spk->len[0] = 0x800;
+            spk->addr[1] = b;
+            spk->len[1] = size;
+            spk->addr[2] = c;
+            spk->len[2] = 0x800;
+            p = c + 4;
+            spk->addr[3] = p;
+            spk->len[3] = 0;
+            break;
+        default:
+            Kprintf("%sERROR: %s: NO ADDRESS!!\n", D_0000FB28, "set_mki_sect_dec_addr");
+            break;
+        }
+    } else if (cmd == 8) {
+        s32 *mki = sceUmdManSPKGetMKI();
+
+        sceKernelDcacheWritebackInvalidateRange(mki, size);
+        spk->addr[0] = (u8 *)mki++;
+        spk->len[0] = size;
+        spk->addr[1] = (u8 *)mki++;
+        spk->len[1] = 0;
+        spk->addr[2] = (u8 *)mki++;
+        spk->len[2] = 0;
+        spk->addr[3] = (u8 *)mki;
+        spk->len[3] = 0;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/umdman_exec", func_000055F4);
 
@@ -484,7 +623,51 @@ void func_00005F0C(u32 *out) {
     __asm__ volatile("sync");
 }
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_0000625C);
+s32 func_0000625C(s32 n, s32 a1, void *param) {
+    s32 ret = 0;
+
+    if ((sceAtaGetIntrFlag() & 2) != 0 && n == 10)
+        return 0x80211006;
+    switch (n) {
+    case 1:
+        ret = func_00008F0C(param);
+        break;
+    case 0:
+    default:
+        func_00009968();
+        func_00009970(param);
+        func_00009978(a1, param);
+        break;
+    case 4:
+    case 5:
+        ret = func_000091F8(param);
+        break;
+    case 8:
+        ret = func_00009138(a1, param);
+        break;
+    case 9:
+        if (&D_00012D00 == NULL)
+            return 0xC021A006;
+        if (&D_0001AD8C == NULL)
+            return 0x80211020;
+        ret = func_000092A4(&D_00012D00, &D_0001AD8C, param);
+        if (ret != 0)
+            return ret;
+        ret = func_00006250(param);
+        break;
+    case 10:
+        ret = func_00009018(a1, param);
+        break;
+    case 2:
+    case 3:
+    case 6:
+    case 7:
+    case 11:
+    case 12:
+        break;
+    }
+    return ret;
+}
 
 s32 func_00008F0C(s32 *p) {
     u32 a0, s0, a1, s1, a2, s2, a3, s3;
@@ -667,7 +850,53 @@ s32 func_00006BB8(void) {
     return func_00005EAC(5, reply, 0);
 }
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_00006C68);
+s32 func_00006C68(SceUmdDrive *drive, s32 a1, s32 size, s32 a3, s32 a4, s32 a5) {
+    SceUmdMkiParam param;
+    u8 sense[0x12];
+    void *buf = &D_00012D00;
+    s32 alarm;
+    s32 ret;
+
+    if (drive == NULL || buf == NULL)
+        return 0x80010016;
+    param.unk0 = a1;
+    param.unk2 = size;
+    param.unk4 = a3;
+    param.unk5 = a4;
+    param.unk6 = a5;
+    sceSysregAtaBusClockEnable();
+    func_0000763C(0xF0013);
+    if (sceUmdManGetIntrStateFlag() & 4)
+        return 0x80211017;
+    D_0000EC40 = 0;
+    alarm = func_0000C174(10000000);
+    for (;;) {
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            func_00005E08();
+            sceAtaDoSoftResetBit();
+            alarm = func_0000C174(10000000);
+        }
+        if (sceUmdManMediaPresent(0) == 0)
+            return 0x80210003;
+        ret = sceUmdExecReadMKICmd(drive, &param, param.unk2, buf);
+        if (ret == 0)
+            break;
+        sceUmdExecReqSenseCmd(drive, sense, 0x12);
+        if ((sense[2] & 0xF) == 9 && sense[0xC] == 5) {
+            ret = 0xC0210004;
+            break;
+        }
+        if ((sense[2] & 0xF) == 2 && sense[0xC] == 0x3A) {
+            drive->unk10 = 0x20;
+            drive->unkC = 0x10;
+            ret = 0x802110A0;
+            break;
+        }
+        sceKernelDelayThread(1000);
+    }
+    func_0000C118(alarm);
+    return ret;
+}
 
 s32 func_00006E30(void) {
     u8 buf[0x30];
@@ -710,11 +939,11 @@ s32 func_00009968(void) {
     return 0;
 }
 
-s32 func_00009970(void) {
+s32 func_00009970(void *param) {
     return 0;
 }
 
-s32 func_00009978(void) {
+s32 func_00009978(s32 a1, void *param) {
     return 0;
 }
 
@@ -1140,7 +1369,31 @@ s32 func_00008374(void *p, s32 n, s32 a, s32 b) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_00008410);
+s32 func_00008410(s32 cmd, SceUmdSpkParam *spk) {
+    u8 *p;
+
+    if (cmd == 4) {
+        p = (u8 *)func_00009980();
+        spk->len[0] = 8;
+    } else if (cmd == 5) {
+        p = (u8 *)func_0000998C();
+        spk->len[0] = 0x10;
+    } else {
+#if FW_VERSION < 152
+        return 0x8021101D;
+#else
+        return 0x101D;
+#endif
+    }
+    spk->addr[0] = p;
+    spk->addr[1] = p + 4;
+    spk->len[1] = 0;
+    spk->addr[2] = p + 8;
+    spk->len[2] = 0;
+    spk->addr[3] = p + 12;
+    spk->len[3] = 0;
+    return 0;
+}
 
 s32 func_000084A0(UmdLbaKey entry, s32 arg2, s32 arg3) {
     if (entry.w.hi >= 0) {
@@ -1355,7 +1608,34 @@ s32 func_00008A3C(SceUmdDrive *drive, u32 *param)
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_0000896C);
+s32 func_0000896C(s32 cmd, SceUmdDrive *drive, void *param) {
+    if (drive == NULL || drive->cmd == NULL || drive->cmd->buf == NULL || param == NULL)
+        return 0x80010016;
+    drive->cmd->buf[0] = cmd;
+    if (cmd == 0xF6) {
+        drive->cmd->buf[1] = ((u8 *)param)[6];
+        drive->cmd->buf[2] = *(u32 *)param >> 24;
+        drive->cmd->buf[3] = *(u32 *)param >> 16;
+        drive->cmd->buf[4] = *(u32 *)param >> 8;
+        drive->cmd->buf[5] = *(u32 *)param;
+    } else if (cmd == 0xF7 || cmd == 0xF8) {
+        drive->cmd->buf[1] = *(u16 *)param >> 8;
+        drive->cmd->buf[2] = *(u16 *)param;
+        drive->cmd->buf[3] = 0;
+        drive->cmd->buf[4] = 0;
+        drive->cmd->buf[5] = 0;
+    } else {
+        Kprintf(D_0000FC98, D_0000FCB0, "lepton_create_setupcmd", cmd);
+        return 0x8021101D;
+    }
+    drive->cmd->buf[6] = 0;
+    drive->cmd->buf[7] = 0;
+    drive->cmd->buf[8] = 0;
+    drive->cmd->buf[9] = 0;
+    drive->cmd->buf[10] = 0;
+    drive->cmd->buf[11] = 0;
+    return 0;
+}
 
 s32 func_0000B308(SceUmdDrive *drive, SceUmdCmdParam7 *param) {
     s32 ret = 0x80010016;
