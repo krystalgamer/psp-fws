@@ -1351,9 +1351,18 @@ typedef struct VmThemeJob {
 
 typedef s32 (*VmUmdInfoFunc)(s32 *a, s32 *b);
 
+/* a selected entry of this module's menus; the variables of this type start at "none" (name inferred) */
+typedef enum VmSelection {
+    VM_SEL_NONE = -1,
+    VM_SEL_0
+} VmSelection;
+
 typedef struct VmViewCallbacks {
     void *unk0;
     void *unk4;
+#if FW_VERSION >= 103
+    void *unk103_8;
+#endif
     void *unk8;
 } VmViewCallbacks;
 
@@ -1446,6 +1455,7 @@ namespace vsh {
     int DeallocateCccBuffer();
     void SetDateTimeDisplayType(int, int);
     void FormatFileSizeString(wchar_t *buf, int len, unsigned int size);
+    void FormatFreeSize_KB(wchar_t *buf, int len, unsigned int size);
 }
 }
 namespace paf {
@@ -1672,6 +1682,8 @@ struct Unk_D_0003089C {
 #if FW_VERSION >= 102
     s32 unk102_30;
     s32 unk102_34;
+#endif
+#if FW_VERSION >= 102 && FW_VERSION < 150
     s32 unk102_38;
 #endif
     union {
@@ -1686,7 +1698,7 @@ struct Unk_D_0003089C {
     s32 unk3C;
     s32 unk40;
     s32 unk44;
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102
     s32 unk102_54;
 #endif
     s32 unk48;

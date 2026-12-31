@@ -147,14 +147,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA48);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA4C);
 
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B730);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAD4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAEC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AB04);
-
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000AA30);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000AE98);
@@ -611,14 +603,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA48);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA4C);
 
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E668);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAD4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAEC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AB04);
-
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -733,14 +717,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA3C);
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA48);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA4C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E3A8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAD4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAEC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AB04);
 
 #endif
 #endif
@@ -2044,7 +2020,7 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000EFBC);
 void func_0000C4DC(Unk_D_0003089C *m) {
     if (m->unkB8->unk5C() != 2) return;
     u16 sizeStr[8];
-    vsh::FormatFileSizeString((wchar_t *)sizeStr, 8, func_0000D914(m));
+    vsh::FormatFreeSize_KB((wchar_t *)sizeStr, 8, func_0000D914(m));
     Str_0000F020 s(scePaf_BB3CBD19(m->view, D_0002A6A4, -1));
     s.Append(D_0002A6B8, sce_paf_private_wcslen((s32)D_0002A6B8));
     s.Append(sizeStr, sce_paf_private_wcslen((s32)sizeStr));
@@ -2072,7 +2048,7 @@ void func_0000C4DC(Unk_D_0003089C *m) {
 void func_0000C4DC(Unk_D_0003089C *m) {
     if (m->unkB8->unk5C() != 2) return;
     u16 sizeStr[8];
-    vsh::FormatFileSizeString((wchar_t *)sizeStr, 8, func_0000D914(m));
+    vsh::FormatFreeSize_KB((wchar_t *)sizeStr, 8, func_0000D914(m));
     Str_0000F020 s(scePaf_BB3CBD19(m->view, D_0002A6A4, -1));
     s.Append(D_0002A6B8, sce_paf_private_wcslen((s32)D_0002A6B8));
     s.Append(sizeStr, sce_paf_private_wcslen((s32)sizeStr));
@@ -3194,7 +3170,61 @@ void func_00011DE4(VshMainVer152 *arg0) {
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F9D0);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F7C0);
+#endif
+
+#if FW_VERSION == 103
+extern const char D_0002AA1C[], D_0002AA2C[], D_0002AA3C[], D_0002AA48[], D_0002AA4C[];
+extern "C" Str_00003E3C func_0000B058(Unk_D_0003089C *, const char *);
+extern "C" s32 func_0000ECAC(void *, s32, Str_00003E3C, s32);
+
+extern "C" s32 func_0000F7C0(Unk_D_0003089C *m, s32 slot, s32 maxSize) {
+    if (m->unk54 == 0) {
+        return -1;
+    }
+    if (m->unk34 == 4) {
+        m->unkC0->flags[slot] = 0;
+        return -1;
+    }
+    Str_00003E3C path;
+    switch (slot) {
+    case 0: path = func_0000B058(m, D_0002AA1C); break;
+    case 1: path = func_0000B058(m, D_0002AA2C); break;
+    case 2: path = func_0000B058(m, D_0002AA3C); break;
+    case 4: path = func_0000B058(m, D_0002AA48); break;
+    case 5: path = func_0000B058(m, D_0002AA4C); break;
+    default: return -1;
+    }
+    switch (slot) {
+    case 0:
+    case 1:
+    case 2:
+        return m->unkC0->LoadTexture(slot, path, maxSize);
+    case 4:
+    case 5:
+        if (m->unk34 == 1) {
+            m->unkC0->flags[slot] = 0;
+            return -1;
+        } else {
+            s32 r = func_0000ECAC(m->unkC0, slot, path, maxSize);
+            if (r != -0x3F4 && slot == 5) {
+                if (m->unk34 == 0) {
+                    m->unk34 = 3;
+                }
+            }
+            return r;
+        }
+    default:
+        return -1;
+    }
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAD4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAEC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AB04);
 #endif
 
 #if FW_VERSION < 201
@@ -3668,8 +3698,54 @@ s32 func_0000E204(Unk_D_0003089C *m, s32 kind) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00011DFC);
+extern "C" s32 func_00011DFC(Unk_D_0003089C *m, s32 slot, s32 maxSize) {
+    if (m->unk54 == 0) {
+        return -1;
+    }
+    if (m->unk34 == 4) {
+        m->unkC0->flags[slot] = 0;
+        return -1;
+    }
+    Str_00003E3C path;
+    switch (slot) {
+    case 0: path = func_0000B058(m, D_0002AA1C); break;
+    case 1: path = func_0000B058(m, D_0002AA2C); break;
+    case 2: path = func_0000B058(m, D_0002AA3C); break;
+    case 4: path = func_0000B058(m, D_0002AA48); break;
+    case 5: path = func_0000B058(m, D_0002AA4C); break;
+    default: return -1;
+    }
+    switch (slot) {
+    case 0:
+    case 1:
+    case 2:
+        return m->unkC0->LoadTexture(slot, path, maxSize);
+    case 4:
+    case 5:
+        if (m->unk34 == 1) {
+            m->unkC0->flags[slot] = 0;
+            return -1;
+        } else {
+            s32 r = func_0000ECAC(m->unkC0, slot, path, maxSize);
+            if (r != -0x3F4 && slot == 5) {
+                if (m->unk34 == 0) {
+                    m->unk34 = 3;
+                }
+            }
+            return r;
+        }
+    default:
+        return -1;
+    }
+}
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAD4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AAEC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AB04);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
