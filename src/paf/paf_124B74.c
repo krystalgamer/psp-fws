@@ -854,9 +854,23 @@ s32 func_001259CC(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_00125A04(s32 fd, s32 offset, s32 whence) {
+    s32 w;
+    switch (whence) {
+        case 0:
+        default: w = 0; break;
+        case 1: w = 1; break;
+        case 2: w = 2; break;
+    }
+    if (D_001A7EE0->seek(D_001A7EE0, fd, offset, w) != 0) return -1;
+    return D_001A7EE0->unkEC(D_001A7EE0, fd);
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_124B74", func_00125A04);
+#endif
 
+#if FW_VERSION >= 150
 s32 func_00125A9C(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_s4;
 
@@ -885,7 +899,20 @@ s32 func_00125B30(void *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 200
+extern "C" s32 func_000C9FC0(char *arg0, char *arg1, int arg2) {
+    s32 temp_v0;
+    s32 var_s0;
+
+    temp_v0 = sceIoOpen(arg0, 0x602, 0x180);
+    var_s0 = 0;
+    if (temp_v0 >= 0) {
+        var_s0 = sceIoWrite((u32) temp_v0, arg1, arg2);
+        sceIoClose(temp_v0);
+    }
+    return (var_s0 >= arg2) ? 0 : -1;
+}
+#elif FW_VERSION == 150 || (FW_VERSION >= 200 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000C9FC0);
 #endif
 

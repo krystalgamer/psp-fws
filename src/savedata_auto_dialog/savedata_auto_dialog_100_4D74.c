@@ -186,7 +186,6 @@ s32 func_00005148(SuListPage *o, u8 flag) {
 }
 #endif
 
-
 #if FW_VERSION < 201
 struct Sd8ADC;
 extern "C" s32 func_00008ADC(struct Sd8ADC *, s32);
@@ -286,36 +285,20 @@ extern "C" s32 func_000052F4(Sd52F4Obj *obj, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_000052F4);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_4D74", D_0001F9A8);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_4D74", D_0001F9AC);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_4D74", D_0001F9B0);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_00005438);
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_000052F4);
-
+#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_4D74", D_0001F9A8);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_4D74", D_0001F9AC);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_4D74", D_0001F9B0);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_00005438);
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_4D74", D_0001F9A8);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_4D74", D_0001F9AC);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_4D74", D_0001F9B0);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_00005438);
 #endif
 
 #if FW_VERSION < 201
@@ -554,18 +537,25 @@ extern "C" void func_00005A50(paf::PhWidget *w, paf::PhTimer *t, int id, SuListP
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_00005A50);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_000064F0);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_000042A8);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_00005B90);
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_00005A50);
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_000064F0);
 
+template <> paf::SurfaceRCPtr<Rc_00003B4C> &paf::SurfaceRCPtr<Rc_00003B4C>::operator=(Rc_00003B4C *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0 && --this->ptr->refCount <= 0) {
+            delete this->ptr;
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_00005B90);
 #endif

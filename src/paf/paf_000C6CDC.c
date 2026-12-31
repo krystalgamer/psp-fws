@@ -247,6 +247,10 @@ extern "C" s32 func_000C7064(const u8 **pp) {
 
 #if FW_VERSION < 151
 extern "C" s32 func_000C71E0(const u8 **pp, u16 fb) {
+#elif FW_VERSION >= 151 && FW_VERSION < 200
+extern "C" s32 func_000C9A84(const u8 **pp, u16 fb) {
+#endif
+#if FW_VERSION < 200
     const u8 *p = *pp;
     u8 c = *p++;
     u16 ret;
@@ -314,10 +318,6 @@ static inline s32 ccc_entry_cmp(const CccEntry *a, const CccEntry *b) {
     if (b->start >= a->start && b->start <= a->end) return 0;
     return a->start - b->start;
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000C9A84);
 #endif
 
 #if FW_VERSION < 200

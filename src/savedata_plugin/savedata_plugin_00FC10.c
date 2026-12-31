@@ -422,7 +422,7 @@ void FormatFileSizeString(wchar_t *, int, unsigned int);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
 extern "C" void func_0000DC30(paf::PhWidget *w, SpDC30Obj *o) {
     Class_000227B8Ex *l = (Class_000227B8Ex *)o->unk20;
     s32 idx = -1;
@@ -506,10 +506,6 @@ extern "C" void func_0000DC30(paf::PhWidget *w, SpDC30Obj *o) {
     float dt = D_000211BC;
     w->SetInterval(0xC9, dt, func_0000E0B4, o);
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000DC30);
 #endif
 
 #if FW_VERSION < 201
@@ -642,7 +638,20 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000E180);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000F504);
+void func_00010268(const paf::DateTime *t, s32 unused, VWStr *out) {
+    paf::DateTime dt;
+    u16 buf[0x40];
+
+    dt.year = t->year;
+    dt.month = t->month;
+    dt.day = t->day;
+    dt.hour = t->hour;
+    dt.minute = t->minute;
+    dt.second = t->second;
+    dt.usec = 0;
+    dt.Format((wchar_t *) buf, 0x80, (const wchar_t *) D_0002258C);
+    out->Assign(buf);
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000F588);
 
@@ -725,11 +734,14 @@ struct Ctx_E364 {
 };
 
 struct Ctx_E4B8;
+#endif
+
 #if FW_VERSION == 102
 extern "C" void func_0000EB50(s32, Ctx_E4B8 *, s32);
-#else
-extern "C" void func_0000E4B8(s32, Ctx_E4B8 *, s32);
 #endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
+extern "C" void func_0000E4B8(s32, Ctx_E4B8 *, s32);
 #endif
 
 #if FW_VERSION < 150
@@ -985,9 +997,6 @@ struct Param10C74 {
 };
 #endif
 
-#if FW_VERSION == 102
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000EB50);
 
@@ -1017,7 +1026,11 @@ extern "C" s32 func_00010C74(Obj10C74 *arg0, Param10C74 *arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000227CC);
+#endif
+
+#if FW_VERSION < 201
 extern "C" s32 func_0000EDCC(Obj10C74 *arg0, Param10C74 *arg1, s32 arg2) {
     if (arg0->unk50 != 0 && arg1->unkA30 != 0 && arg0->unk50 < arg1->unkA30) {
         arg0->unk38->v6C((arg2 << 16) | 0x30, true);
@@ -1028,13 +1041,7 @@ extern "C" s32 func_0000EDCC(Obj10C74 *arg0, Param10C74 *arg1, s32 arg2) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000EDCC);
-#endif
-
-#if FW_VERSION < 201
 Arr_00011180::Arr_00011180(const VAlloc &) : data(NULL), count(0), capacity(0) {
 }
 
@@ -1184,33 +1191,23 @@ template <> void paf::SurfaceRCPtr<Rc_00011718>::AddRef() {
         this->ptr->refCount++;
     }
 }
-#endif
 
-#if FW_VERSION < 201
 Class_000226D0::Class_000226D0() {
     Init();
 }
-#endif
 
-#if FW_VERSION < 201
 Class_000226D0::~Class_000226D0() {
     func_0000F480((SdSaveParam *)(this));
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00011834(SdSaveParam *arg0) {
     arg0->unkA34 = 0;
     sce_paf_private_memset(&arg0->unkA20, 0, 0x10);
     func_0001186C((SdSaveEntry *) arg0);
 }
-#endif
 
-#if FW_VERSION < 201
 extern const char D_000226C0[];
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_0001186C(SdSaveEntry *arg0) {
     func_0000F644((SdSaveParam *) arg0);
     ((VStr *) &arg0->name)->Assign(D_000226C0);
@@ -1226,9 +1223,7 @@ extern "C" void func_0001186C(SdSaveEntry *arg0) {
     sce_paf_private_memset(arg0->pad14_102, 0, 0x10);
 #endif
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0000F480(SdSaveParam *arg0) {
     s32 temp_v0;
 
@@ -1331,9 +1326,7 @@ void func_0000F644(SdSaveParam *arg0) {
         arg0->unkA28 = 0;
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00011AE4(SdSaveEntry *arg0, char *b) {
     if ((arg0->titleLen = func_0000F7C0(b, sce_paf_private_strlen((s32) b), arg0->title, 0x80)) <= 0) {
         arg0->title[0] = 0;

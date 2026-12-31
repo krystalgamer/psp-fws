@@ -629,7 +629,7 @@ void Obj14C78::Method_14C78() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 150
 extern "C" s32 func_00014D64(Class_00042AC0 *o) {
     if (o->unk88 != 0)
         o->unk88->KillTimerCB(0x01000003);
@@ -670,10 +670,6 @@ extern "C" s32 func_00014D64(Class_00042AC0 *o) {
 }
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00014D64);
-#endif
-
 #if FW_VERSION < 201
 struct Spin14E68 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -702,7 +698,44 @@ struct Obj14E68 {
 #endif
 
 #if FW_VERSION == 103 || FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00014D64);
+extern "C" s32 func_00014D64(Class_00042AC0 *o) {
+    if (o->unk88 != 0)
+        o->unk88->KillTimerCB(0x01000003);
+    if (o->unk84 != 0)
+        o->unk84->KillTimerCB(0x01000003);
+    if (o->unk94 != 0) {
+        func_000159E0((s32)o);
+        func_00014948((s32)o);
+        return 0;
+    }
+    func_0000019C((s32)&func_00016890, (s32)o);
+    o->unk24 = 0;
+    o->unk28 = 0;
+    o->unk2C = 0;
+    o->unk30 = 0;
+    o->unk34 = 0;
+    o->unk38 = 0;
+    o->unk3C = 0;
+    o->unk40 = 0;
+    o->unk44 = 0;
+    o->unk48 = 0;
+    o->unk4C = 0;
+    o->unk50 = 0;
+    o->unk54 = 0;
+    o->unk58 = 0;
+    o->unk5C = 0;
+    o->unk60 = 0;
+    o->unk64 = 0;
+    o->unk68 = 0;
+    o->unk6C = 0;
+    o->unk70 = 0;
+    o->unk74 = 0;
+    o->unk78 = 0;
+    o->unk7C = 0;
+    o->unk80 = 0;
+    o->unkB4 = 0;
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -728,10 +761,7 @@ extern "C" void func_00014E68(void *a0, void *a1, Obj14E68 *self) {
         func_0001518C((s32)self, t);
     }
 }
-#endif
 
-
-#if FW_VERSION < 201
 void func_00015014(s32 arg0, s32 arg1, s32 arg2) {
     s32 a;
     s32 p;
@@ -771,7 +801,6 @@ extern "C" void func_00015078(paf::PhWidget *w) {
     }
 }
 #endif
-
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00015078);

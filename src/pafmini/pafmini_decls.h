@@ -9574,7 +9574,7 @@ s32 func_00097C18(s32, s32, s32, s32, s32);
 void func_00097D68(s16 arg0, s32 arg1, s16 arg2, s32 arg3);
 s32 func_00098308(s32 arg0);
 s32 func_00098334(void);
-s32 func_00098A18(s32);
+void func_00098A18(struct PafXmAppear *);
 void func_00098B44(void);
 #ifdef __cplusplus
 M2C_UNK func_00098B94(...);
@@ -9844,8 +9844,13 @@ void func_000B2F24(s32 arg0, s16 arg1, s32 arg2);
 s32 func_000B2F40(s32 arg0, s16 arg1, s32 arg2);
 void func_000B2FAC(s32 arg0, s16 arg1, s32 arg2);
 s32 func_000B3048(s32, s32, s32, s32);
+#if FW_VERSION == 100 || FW_VERSION == 282
 void func_000B3690(void);
 void func_000B36AC(void);
+#else
+void func_000B3690(s32 arg0, s16 arg1, s32 arg2);
+void func_000B36AC(s32 arg0, s16 arg1, s32 arg2);
+#endif
 void func_000B36C8(void);
 s32 func_000B3804(s32, s32, s32, s32);
 s16 func_000B3C58(u8 *arg0);

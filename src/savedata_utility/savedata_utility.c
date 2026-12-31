@@ -226,14 +226,12 @@ INCLUDE_RODATA("nonmatchings/savedata_utility", D_000242E8);
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_000242FC);
 
 #if FW_VERSION == 100
-extern "C" const char D_0001F230[16] = "system_plugin";
-extern "C" const char D_0001F240[20] = "common_dialog_param";
 
 /* module start: hook the system plugin, read the dialog parameters and create the dialog */
 
 void func_000001E4(paf::View *view) {
     D_000205AC = (paf::View *) view;
-    paf::View *sys = (paf::View *) paf::View::Find(D_0001F230);
+    paf::View *sys = (paf::View *) paf::View::Find("system_plugin");
     if (sys != 0) {
         SuViewHooks *hooks = (SuViewHooks *) sys->GetInterface(1);
         if (hooks != 0) {
@@ -243,7 +241,7 @@ void func_000001E4(paf::View *view) {
     }
     SuDlgParam *param;
     {
-        paf::View::Argument arg = D_000205AC->GetArg(D_0001F240);
+        paf::View::Argument arg = D_000205AC->GetArg("common_dialog_param");
         param = (SuDlgParam *) (s32) arg;
         SuMem_00000464 &s = *(SuMem_00000464 *) arg.str;
         s.~SuMem_00000464();

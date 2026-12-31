@@ -254,12 +254,16 @@ extern "C" s32 func_000AC5B0(const u8 **pp) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AC5B0);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AEE44);
 #endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_000AC72C(const u8 **pp, u16 fb) {
+#elif FW_VERSION >= 151 && FW_VERSION < 200
+extern "C" s32 func_000AEE44(const u8 **pp, u16 fb) {
+#endif
+#if FW_VERSION == 100 || (FW_VERSION >= 151 && FW_VERSION < 200)
     const u8 *p = *pp;
     u8 c = *p++;
     u16 ret;
@@ -356,7 +360,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00092C04);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00092C4C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 151 && FW_VERSION < 200)
 extern "C" void func_000AC988(u8 **dstp, u32 code) {
     u16 ch = code;
     s32 ok = func_000AC274(ch);
@@ -393,7 +397,7 @@ extern "C" void func_000AC988(u8 **dstp, u32 code) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 150 || (FW_VERSION >= 200 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AC988);
 #endif
 
@@ -479,9 +483,30 @@ extern "C" u32 func_000ACB44(u32 code, u32 fb) {
     }
     return 0;
 }
-#endif
+#elif FW_VERSION >= 151 && FW_VERSION < 200
+static inline u32 lookup_acb44_v151(u16 code, u32 fb) {
+    u32 res = func_00092C4C(D_000E2134, D_000E212C, D_000E2130, code);
+    if (res == 0) {
+        res = fb;
+    }
+    return res;
+}
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" u32 func_000ACB44(u32 code, u32 fb) {
+    u16 c = (u16)code;
+    if (D_000E2128 != 0) {
+        return lookup_acb44_v151(c, fb);
+    }
+    if (D_000E211C != 0) {
+        u32 res = ((const u16 *)D_000E211C)[c];
+        if (res == 0) {
+            res = fb;
+        }
+        return res;
+    }
+    return 0;
+}
+#elif FW_VERSION == 150 || FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000ACB44);
 #endif
 
@@ -1988,7 +2013,7 @@ struct EvQueue_95FD4 {
     void (*cbD54)(EvQueue_95FD4 *);
     void (*cbD58)(EvQueue_95FD4 *);
     void (*cbD5C)(EvQueue_95FD4 *);
-    u8 padD60[4];
+    void (*cbD60)(EvQueue_95FD4 *);
     void (*cbD64)(EvQueue_95FD4 *);
     void (*cbD68)(EvQueue_95FD4 *);
     void (*cbD6C)(EvQueue_95FD4 *);
@@ -1997,9 +2022,14 @@ struct EvQueue_95FD4 {
     void (*cbD78)(EvQueue_95FD4 *);
     void (*cbD7C)(EvQueue_95FD4 *);
     void (*cbD80)(EvQueue_95FD4 *);
-    u8 padD84[0x10];
+    void (*cbD84)(EvQueue_95FD4 *);
+    u8 padD88[0x4];
+    void (*cbD8C)(EvQueue_95FD4 *, u32);
+    u8 padD90[0x4];
     void (*cbD94)(EvQueue_95FD4 *);
     void (*cbD98)(EvQueue_95FD4 *);
+    void (*cbD9C)(EvQueue_95FD4 *);
+    void (*cbDA0)(EvQueue_95FD4 *);
     s32 Process();
 };
 #endif
@@ -2071,6 +2101,84 @@ s32 EvQueue_95FD4::Process() {
             break;
         case 19:
             this->cbD78(this);
+            break;
+        }
+    }
+    this->cbD48(this);
+    return r;
+}
+#elif FW_VERSION < 200
+s32 EvQueue_95FD4::Process() {
+    s32 i, r;
+    X95FD4Ev raw, ev;
+    for (i = 0; i < 100; i++) {
+        r = func_0009621C(&this->queue100, (s32 *)&raw);
+        if (r != 0) break;
+        ev = raw;
+        switch (ev.type) {
+        case 0:
+            break;
+        case 1:
+            this->cbD40(this);
+            break;
+        case 2:
+            this->cbD44(this);
+            break;
+        case 3:
+            this->cbD4C(this, ev.s);
+            break;
+        case 4:
+            this->cbD50(this, ev.b);
+            this->cbD0(0, ev.b);
+            ev.b = 0;
+            break;
+        case 5:
+            this->cbD54(this);
+            break;
+        case 6:
+            this->cbD58(this);
+            break;
+        case 7:
+            this->cbD68(this);
+            break;
+        case 8:
+            this->cbD8C(this, (u16)ev.a);
+            break;
+        case 9:
+            this->cbD64(this);
+            break;
+        case 10:
+            this->cbD6C(this);
+            break;
+        case 11:
+            this->cbD9C(this);
+            break;
+        case 12:
+            this->cbDA0(this);
+            break;
+        case 13:
+            this->cbD70(this);
+            break;
+        case 14:
+            this->cbD74(this);
+            break;
+        case 15:
+            this->cbD5C(this);
+            break;
+        case 16:
+            this->cbD60(this);
+            break;
+        case 17:
+            this->cbD80(this);
+            break;
+        case 18:
+            this->cbD84(this);
+            break;
+        case 19:
+            this->cbD78(this);
+            break;
+        case 20:
+            this->cbD7C(this);
             break;
         }
     }

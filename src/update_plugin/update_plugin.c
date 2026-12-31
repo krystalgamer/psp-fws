@@ -909,7 +909,7 @@ INCLUDE_RODATA("nonmatchings/update_plugin", D_00007248);
 INCLUDE_ASM("nonmatchings/update_plugin", func_000005AC);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 201
 // symbol: func_000003D4
 void func_000003D4(s32 arg) {
     UpdApp *app = func_00005364();
@@ -927,15 +927,20 @@ void func_000003D4(s32 arg) {
 #if FW_VERSION == 100
         vsh::ShowButtonNavigation_Enter(D_00005AAC);
         vsh::ShowButtonNavigation_Back(D_00005AAD);
-#else
+#elif FW_VERSION < 150
         vsh::ShowButtonNavigation_Enter(D_00005E5C);
         vsh::ShowButtonNavigation_Back(D_00005E5D);
+#else
+        vsh::ShowButtonNavigation_Enter(D_0000634C);
+        vsh::ShowButtonNavigation_Back(D_0000634D);
 #endif
     } else {
 #if FW_VERSION == 100
         D_00005AC4 = 1;
-#else
+#elif FW_VERSION < 150
         D_00005E74 = 1;
+#else
+        D_00006368 = 1;
 #endif
         sceUpdateDownloadAbort();
         const char *page = 0;
@@ -945,12 +950,34 @@ void func_000003D4(s32 arg) {
         }
         paf::PhWidget *w = (paf::PhWidget *) app->unk0->PageRoot(page);
         func_00004714(app, w);
+#if FW_VERSION < 103
         w->SetTimeout(0, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000008A4, 0);
+#else
+#if FW_VERSION == 103
+        if (sce_paf_private_strcmp(page, D_0000598C) != 0) {
+#else
+        if (sce_paf_private_strcmp(page, D_0000742C) != 0) {
+#endif
+        timeout:
+#if FW_VERSION == 103
+            w->SetTimeout(0, 300.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000958, 0);
+#else
+            w->SetTimeout(0, 300.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00000984, 0);
+#endif
+        } else {
+            w->KillTimerCB(1);
+            vsh::ShowButtonNavigation_Enter(false);
+            vsh::ShowButtonNavigation_Back(false);
+            goto timeout;
+        }
+#endif
     }
+#if FW_VERSION < 103
     app->unk6C = 0;
+#else
+    app->unk70 = 0;
+#endif
 }
-#elif FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/update_plugin", func_000003D4);
 #endif
 
 #if FW_VERSION >= 282
