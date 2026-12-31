@@ -2700,7 +2700,11 @@ void func_0000827C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009104);
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION >= 250 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_);
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_);
 #endif
 

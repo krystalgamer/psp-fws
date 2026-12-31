@@ -90,9 +90,24 @@ out:
     }
     return r;
 }
+#endif
 
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_000133F8);
+#endif
 
+#if FW_VERSION == 102
+extern "C" s32 func_000133F8(void *p) {
+    char path[0xE0];
+    if (p == 0) {
+        return 0x80084002;
+    }
+    sce_paf_private_sprintf(path, D_00025464, D_00025458, (const char *) ((u8 *) p + 0xEC));
+    return (func_000189DC(path) == 1);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013450);
 #endif
 
@@ -701,9 +716,62 @@ s32 func_00019048(s32 arg0, s32 arg1) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00019048);
+#endif
 
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00014124);
+#endif
 
+#if FW_VERSION == 102
+/* names and modification times of up to `max` save data directories, starting with number `first` */
+extern "C" s32 func_00014124(SuEntry34 *out, s32 max, s32 first, s32 (*isCanceled)(s32), s32 job) {
+    SceIoDirent ent;
+    s32 fd;
+    s32 r;
+    s32 idx;
+    s32 count;
+
+    sce_paf_private_memset(&ent, 0, sizeof(ent));
+    fd = sceIoDopen(D_00025458);
+    if (fd < 0) {
+        return fd;
+    }
+    idx = 0;
+    count = 0;
+    while ((r = sceIoDread(fd, &ent)) != 0) {
+        if (r < 0) {
+            sceIoDclose(fd);
+            return r;
+        }
+        if ((ent.d_stat.st_mode & 0xF000) == 0x1000) {
+            if (func_00018E3C(ent.d_name) > 0) {
+                if (idx < first) {
+                    idx++;
+                    continue;
+                }
+                idx++;
+                if (count > max - 1) {
+                    break;
+                }
+                sce_paf_private_memcpy(out[count].name, ent.d_name, 0x20);
+                sce_paf_private_memcpy(out[count].mtime, &ent.d_stat.st_mtime, 0x10);
+                count++;
+            }
+        }
+        if (isCanceled != 0 && isCanceled(job) != 0) {
+            sceIoDclose(fd);
+            return 0x80084004;
+        }
+    }
+    r = sceIoDclose(fd);
+    if (r < 0) {
+        return r;
+    }
+    return count;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_00025498);
 #endif
 

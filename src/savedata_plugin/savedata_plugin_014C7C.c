@@ -170,15 +170,59 @@ err:
 
 #if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/savedata_plugin_014C7C", D_00022BA0);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_014C7C", func_00016470);
+extern "C" const char D_00022BA0[];
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_014C7C", func_000164BC);
+extern "C" s32 func_00016470(void) {
+    s32 val = 0;
+    s32 ret = sceIoDevctl(D_00022BA0, 0x2015807, 0, 0, &val, 4);
+    if (ret < 0) {
+        return ret;
+    }
+    return val;
+}
 #endif
 
 #if FW_VERSION == 150
+extern "C" const char D_00022BB0_v150[];
+
+extern "C" s32 func_00016470(void) {
+    s32 val = 0;
+    s32 ret = sceIoDevctl(D_00022BB0_v150, 0x2015807, 0, 0, &val, 4);
+    if (ret < 0) {
+        return ret;
+    }
+    return val;
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" s32 func_000164BC(s32 mode) {
+    if (__builtin_expect((u32) (mode - 1) >= 2U, 0)) {
+        return 0x8008400D;
+    }
+    s32 val = mode;
+    s32 ret = sceIoDevctl(D_00022BA0, 0x2025808, &val, 4, 0, 0);
+    if (ret != 0) {
+        return ret;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 150
+extern "C" s32 func_000164BC(s32 mode) {
+    if (__builtin_expect((u32) (mode - 1) >= 2U, 0)) {
+        return 0x8008400D;
+    }
+    s32 val = mode;
+    s32 ret = sceIoDevctl(D_00022BB0_v150, 0x2025808, &val, 4, 0, 0);
+    if (ret != 0) {
+        return ret;
+    }
+    return 0;
+}
+
 INCLUDE_RODATA("nonmatchings/savedata_plugin_014C7C", D_00022BB0_v150);
 #endif
 

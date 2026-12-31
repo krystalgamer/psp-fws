@@ -43,9 +43,7 @@ PageManager::PageManager(int n) {
     func_0000E06C(&this->pages, VAlloc());
     func_00023AF4(&this->pages, n);
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: _ZN11PageManager4InitEPN3paf4ViewE
 #endif
 
@@ -93,13 +91,8 @@ int PageManager::ReturnTopmenu(int a) {
     this->callbacks->onReturnTop(a);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: _ZN11PageManager4PushEPKc
-#endif
-
-#if FW_VERSION < 201
 int PageManager::Push(const char *page) {
     PmPageArray *a = &pages;
     s32 root;
@@ -127,13 +120,8 @@ int PageManager::Push(const char *page) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: _ZN11PageManager3PopEv
-#endif
-
-#if FW_VERSION < 201
 int PageManager::Pop() {
     PmPageArray *a = &pages;
 
@@ -228,13 +216,8 @@ void func_00023AF4(PmPageArray *pages, s32 n) {
         func_00023CB8((s32) pages, n);
     }
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: func_00023B28
-#endif
-
-#if FW_VERSION < 201
 void func_00023B28(PmPageArray *a) {
     if (a->items != NULL) {
         if (a->count <= 0) {
@@ -274,13 +257,8 @@ void VStrArray::PopBack() {
         Reserve(capacity - 10);
     }
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: func_00023CB8
-#endif
-
-#if FW_VERSION < 201
 void VStrArray::Reserve(s32 n) {
     if (data == 0) {
         data = (Str_00003E3C *) sce_paf_private_malloc2(n * sizeof(Str_00003E3C));

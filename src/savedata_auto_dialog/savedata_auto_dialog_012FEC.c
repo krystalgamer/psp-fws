@@ -21,9 +21,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_012FEC", D_0001AE90);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_012FEC", D_0001AF08);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_012FEC", D_0001AF10);
-#endif
 
-#if FW_VERSION < 150
 s32 func_00012FEC(const char *name, s32 chunk) {
     char path[0xE0];
     SuRdr *p;
@@ -34,12 +32,23 @@ s32 func_00012FEC(const char *name, s32 chunk) {
     if (r != 1) {
         return 0x80082009;
     }
+#if FW_VERSION >= 150
+    p = (SuRdr *) ((void *(*)(s32)) func_00007F74)(sizeof(SuRdr));
+#else
     p = (SuRdr *) ((void *(*)(s32)) func_00007F74)(0x13C);
+#endif
     if (p == NULL) {
         return 0x80084003;
     }
+#if FW_VERSION >= 150
+    sce_paf_private_memset((s32) p, 0, sizeof(SuRdr));
+#else
     sce_paf_private_memset((s32) p, 0, 0x13C);
+#endif
     sce_paf_private_sprintf(p->dir, D_0001AF10, name);
+#if FW_VERSION >= 150
+    sceIoGetstat(path, p->dirStat);
+#endif
     p->chunk = chunk;
     r = func_000139D0(p, path);
     if (r < 0) {
@@ -163,9 +172,7 @@ s32 func_00013224(SuRdr *p, void *buf, s32 unused2, s32 unused3) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_00013C08);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_00013DA4);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_012FEC", D_00020400);
 #endif
 
@@ -174,6 +181,9 @@ s32 func_0001345C(SuPair120 *arg0) {
     char src[0xE0];
     char dst[0xE0];
     char tmp[0x20];
+#if FW_VERSION >= 150
+    SceIoStat st;
+#endif
     const char *name;
     s32 renamed;
     s32 r;
@@ -189,6 +199,10 @@ s32 func_0001345C(SuPair120 *arg0) {
             func_00013C0C((s32) tmp, 0x20);
             sce_paf_private_sprintf(src, D_0001AF08, D_0001AE90, name);
             sce_paf_private_sprintf(dst, D_0001AF08, D_0001AE90, tmp);
+#if FW_VERSION >= 150
+            st.st_mode = 0x11FF;
+            sceIoChstat(src, &st, 1);
+#endif
             r = sceIoRename(src, dst);
             renamed = 1;
             if (r != 0) {
@@ -284,10 +298,71 @@ s32 func_000135D4(SuRdr *p) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_00014184);
+#endif
 
+#if FW_VERSION == 102
+extern "C" s32 func_00014184(void *p) {
+    char path[0xE0];
+    if (p == 0) {
+        return 0x80084002;
+    }
+    sce_paf_private_sprintf(path, D_0001AF08, D_0001AE90, (const char *) ((u8 *) p + 0xEC));
+    return (func_00009330(path) == 1);
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_000141DC);
+#endif
+
+#if FW_VERSION == 102
+extern "C" s32 func_000141DC(SuRdr *p) {
+    char dir[0xE0];
+    char path[0x100];
+    const char *name;
+    s32 r;
+
+    if (p == NULL) {
+        return 0x80084002;
+    }
+    if (p->count & 1) {
+        name = p->name2;
+    } else {
+        name = p->dir;
+    }
+    if (p->unk120 == 1 && p->pos == 0 && (p->count & 1)) {
+    } else {
+        if (p->count & 1) {
+            sce_paf_private_sprintf(dir, D_0001AF08, D_0001AE90, name);
+            r = func_00009330(dir);
+            if (r != 1) {
+                return -2;
+            }
+            return 1;
+        }
+    }
+    if (p->count & 1) {
+        if (p->unk120 == 1 && p->pos > 0) {
+            sce_paf_private_sprintf(path, D_00020400, D_0001AE90, p->name2, p->file);
+            r = func_00012C78(path, p->pos);
+            if (r != 1) {
+                return 0;
+            }
+        }
+    } else {
+        if (p->unk120 == 0 || p->pos == 0) {
+            return 1;
+        }
+        sce_paf_private_sprintf(path, D_00020400, D_0001AE90, p->dir, p->file);
+        r = func_00009330(path);
+        if (r != 1) {
+            return 0;
+        }
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -455,12 +530,19 @@ s32 func_00013D80(const char *name) {
     char src[0xE0];
     char dst[0xE0];
     char tmp[0x20];
+#if FW_VERSION >= 150
+    SceIoStat st;
+#endif
     s32 r;
 
     sce_paf_private_sprintf(src, D_0001AF08, D_0001AE90, name);
     r = 0x80082106;
     if (__builtin_expect(func_00013C6C(D_0001AE90, "_DELETE_", (s32) tmp, 0x20) == 0, 1)) {
         sce_paf_private_sprintf(dst, D_0001AF08, D_0001AE90, tmp);
+#if FW_VERSION >= 150
+        st.st_mode = 0x11FF;
+        sceIoChstat(src, &st, 1);
+#endif
         r = sceIoRename(src, dst);
         if (r == 0) {
             r = func_00013E4C(dst, 0);
@@ -468,11 +550,6 @@ s32 func_00013D80(const char *name) {
     }
     return r;
 }
-#endif
-
-#if FW_VERSION < 201
-extern "C" s32 sceIoRmdir(const char *path);
-extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 #endif
 
 #if FW_VERSION == 100
@@ -576,9 +653,7 @@ s32 func_0001409C(const char *name) {
     return func_00009548(name, 0x20) != -1;
 #endif
 }
-#endif
 
-#if FW_VERSION < 150
 s32 func_00014104(void) {
     s32 temp_v0;
     s32 var_v1;
@@ -728,17 +803,66 @@ err:
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_000142A8);
+#endif
 
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_00014EB0);
+#endif
+
+#if FW_VERSION == 102
+/* names and modification times of up to `max` save data directories, starting with number `first` */
+extern "C" s32 func_00014EB0(SuEntry34 *out, s32 max, s32 first, s32 (*isCanceled)(s32), s32 job) {
+    SceIoDirent ent;
+    s32 fd;
+    s32 r;
+    s32 idx;
+    s32 count;
+
+    sce_paf_private_memset(&ent, 0, sizeof(ent));
+    fd = sceIoDopen(D_0001AE90);
+    if (fd < 0) {
+        return fd;
+    }
+    idx = 0;
+    count = 0;
+    while ((r = sceIoDread(fd, &ent)) != 0) {
+        if (r < 0) {
+            sceIoDclose(fd);
+            return r;
+        }
+        if ((ent.d_stat.st_mode & 0xF000) == 0x1000) {
+            if (func_0001409C(ent.d_name) > 0) {
+                if (idx < first) {
+                    idx++;
+                    continue;
+                }
+                idx++;
+                if (count > max - 1) {
+                    break;
+                }
+                sce_paf_private_memcpy(out[count].name, ent.d_name, 0x20);
+                sce_paf_private_memcpy(out[count].mtime, &ent.d_stat.st_mtime, 0x10);
+                count++;
+            }
+        }
+        if (isCanceled != 0 && isCanceled(job) != 0) {
+            sceIoDclose(fd);
+            return 0x80084004;
+        }
+    }
+    r = sceIoDclose(fd);
+    if (r < 0) {
+        return r;
+    }
+    return count;
+}
 #endif
 
 #if FW_VERSION < 150
 s32 func_0001451C(s32 arg0) {
     return (-(func_0001409C(arg0) == 1) & 0x7FF7CFEC) - 0x7FF7CFEC;
 }
-#endif
 
-#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_012FEC", D_00020530);
 #endif
 
@@ -749,7 +873,15 @@ s32 func_00014554(const char *pDirName) {
     char path[0xE0];
 
     if (pDirName == NULL) {
+#if FW_VERSION == 100
         sce_paf_private___assert(D_0002056C, 0x536, "sceSdIsExistDir", D_00020558);
+#elif FW_VERSION == 102
+        sce_paf_private___assert(D_0002056C, 0x5C7, "sceSdIsExistDir", D_00020558);
+#elif FW_VERSION == 103
+        sce_paf_private___assert(D_0002056C, 0x5DA, "sceSdIsExistDir", D_00020558);
+#else
+        sce_paf_private___assert(D_0002056C, 0x5F6, "sceSdIsExistDir", D_00020558);
+#endif
     }
     sce_paf_private_sprintf(path, D_0001AF08, D_0001AE90, pDirName);
     if (func_00009330(path) != 1 || func_0001409C((s32) pDirName) == 0) {
@@ -757,9 +889,7 @@ s32 func_00014554(const char *pDirName) {
     }
     return 1;
 }
-#endif
 
-#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_012FEC", D_00020558);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_012FEC", D_0002056C);

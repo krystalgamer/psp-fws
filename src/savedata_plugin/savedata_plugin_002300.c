@@ -296,8 +296,41 @@ void func_00002F7C(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002C0C);
+#if FW_VERSION == 103
+extern "C" s32 func_000065CC(s32, s32, s32);
+extern "C" s32 func_00008E70(s32, s32, s32);
+extern "C" void func_00002C0C(s32 arg0, s32 arg1) {
+    s32 temp_v1;
+
+    temp_v1 = ((SuOptionMenu *)((SpPage1C_201Only *)D_00022EE0)->unk1C)->unk30;
+    switch (temp_v1) {                              /* irregular */
+    case 1:
+        func_00008E70(arg0, arg1, (s32) D_00022EE0);
+        break;
+    case 0:
+        func_000065CC(arg0, arg1, (s32) D_00022EE0);
+        break;
+    }
+}
+#endif
+
+#if FW_VERSION == 102
+extern "C" s32 func_000065CC(s32, s32, s32);
+extern "C" s32 func_00008E70(s32, s32, s32);
+
+extern "C" void func_00002C0C(s32 arg0, s32 arg1) {
+    s32 temp_v1;
+
+    temp_v1 = ((SuOptionMenu *)((SpPage1C_201Only *)D_00022EE0)->unk1C)->unk30;
+    switch (temp_v1) {                              /* irregular */
+    case 1:
+        func_00008E70(arg0, arg1, (s32) D_00022EE0);
+        break;
+    case 0:
+        func_000065CC(arg0, arg1, (s32) D_00022EE0);
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -801,9 +834,15 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00003C14);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00021DD0);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00003CA0);
+extern "C" s32 func_00003C14(s32, s32);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00003CC0);
+extern "C" void func_00003CA0(void) {
+    func_00003C14(1, 0xFFFF);
+}
+
+extern "C" void func_00003CC0(void) {
+    func_00003C14(0, 0xFFFF);
+}
 #endif
 
 #if FW_VERSION < 201
