@@ -1160,7 +1160,15 @@ extern "C" float func_0003A65C(float x) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" float func_0003A65C(float x) {
+    float y = x * 3.141592741f;
+    if (y != 0.0f) {
+        return sce_paf_private_sinf(y) / y;
+    }
+    return 1.0f;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A65C);
 #endif
 

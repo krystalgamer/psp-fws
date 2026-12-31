@@ -1114,3 +1114,6 @@ func_000AB4D8 = _ZN12Surface_DtorD0Ev;
 _ZTV12Surface_Dtor = D_001081C8 - 0x8;
 _ZTV17SurfBase_SurfDtor = D_000DB140 - 0x8;
 D_00106C98 = D_000F2768;
+
+func_0002EC34 = _ZN10psjsstringC2EPKt;
+func_00011E6C = _ZN3paf5ImageD2Ev;

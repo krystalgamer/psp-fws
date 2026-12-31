@@ -978,10 +978,6 @@ void psjsstring_impl::DecRef() {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_02CCB4", func_0002F318);
-#endif
-
 #if FW_VERSION < 200
 psjsstring::psjsstring(unsigned short const *s) {
     s32 len = 0;

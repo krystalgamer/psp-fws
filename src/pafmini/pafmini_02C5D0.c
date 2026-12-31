@@ -122,7 +122,24 @@ extern "C" void func_0002C8AC(int *p, int *n, void *v);
 
 
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 200
+extern "C" void func_0002CD2C(PSJSObject *obj) {
+    *(void **) obj = (void *) &D_000FEF30;
+    if (obj->proto.impl != 0) {
+        obj->proto.impl->DecRef();
+    }
+    obj->attrs.~PSJSAttrMap();
+}
+
+extern "C" void func_0002D7BC(PSJSObject *obj) {
+    *(void **) obj = (void *) &D_000FEF30;
+    if (obj->proto.impl != 0) {
+        obj->proto.impl->DecRef();
+    }
+    obj->attrs.~PSJSAttrMap();
+    PSJSObject::operator delete(obj);
+}
+#elif FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002CD2C);
 
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002D7BC);
@@ -908,7 +925,7 @@ void psjsstring_impl::DecRef() {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002EC34);
 #endif
 

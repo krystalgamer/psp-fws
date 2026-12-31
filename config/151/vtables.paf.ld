@@ -1355,3 +1355,5 @@ func_000978C0 = _ZN16PhXmBar_StyleGet12GetStyleVec4Ejii;
 func_00097924 = _ZN16PhXmBar_StyleGet11GetStyleIntEjii;
 func_00097988 = _ZN16PhXmBar_StyleGet13GetStyleFloatEji;
 
+
+func_0002F318 = _ZN10psjsstringC2EPKt;
