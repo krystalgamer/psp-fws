@@ -5070,7 +5070,35 @@ s32 buf_read(UFatUnit *unit, s32 offset, u8 *buf, s32 size) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 201
+s32 buf_read(UFatUnit *unit, s32 offset, u8 *buf, s32 size) {
+    UFatBuf *b;
+    s32 sector = offset >> 9;
+    s32 off = offset & 0x1FF;
+    s32 n;
+
+    while (size > 0) {
+        n = size;
+        if (0x200 - off < size) {
+            n = 0x200 - off;
+        }
+        /* offset is reused for the result: reproduces the original source */
+        offset = func_00003A84(&b, unit, sector, 1);
+        if (offset < 0) {
+            Kprintf("lfatfs.c:%s:buf_lookup(%d) -> %d\n", "buf_read", sector, offset);
+            return offset;
+        }
+        bcopy(b->data + off, buf, n);
+        size -= n;
+        buf += n;
+        sector++;
+        off = 0;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/lfatfs", buf_read);
 #endif
 
