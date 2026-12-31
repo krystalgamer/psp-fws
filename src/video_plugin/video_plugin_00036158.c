@@ -186,6 +186,7 @@ s32 func_00036410(Class_00044F70 *arg0) {
 
 #if FW_VERSION == 100
 // symbol: func_00036454
+
 s32 Class_00044F70::Method_36454(s32 count) {
     m44.Lock();
     if (m64 == 3 || m64 == 0) {
@@ -264,7 +265,7 @@ extern "C" s32 func_00035950(void *);
 extern "C" s32 func_0003664C(Class_00044F70 *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_0003664C(Class_00044F70 *a) {
     a->m44.Lock();
     func_00035950(a->m40);
@@ -286,13 +287,12 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_0003A2E4);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_0003664C);
-
 INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00038BE0);
 #endif
 
 #if FW_VERSION < 201
 // symbol: func_000366B8
+
 s32 VidQueOwner_14::Post_000366B8() {
     CMsg msg;
 
@@ -307,6 +307,9 @@ s32 VidQueOwner_14::Post_000366B8() {
 
 #if FW_VERSION == 100
 // symbol: func_000366F0
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 VidQueOwner_14::Post_000366F0() {
     CMsg msg;
 
@@ -322,12 +325,13 @@ s32 VidQueOwner_14::Post_000366F0() {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_000366F0);
 #endif
 
 #if FW_VERSION < 201
 // symbol: func_00036758
+
 s32 VidQueOwner_14::Post_00036758() {
     CMsg msg;
 
@@ -342,6 +346,7 @@ s32 VidQueOwner_14::Post_00036758() {
 
 #if FW_VERSION == 100
 // symbol: func_00036790
+
 s32 Class_00044F70::Method_36790(AvOutBlock *block) {
     m44.Lock();
     if (m6C > 0) {
@@ -459,9 +464,7 @@ void func_00036AAC(s32 arg0) {
 void func_00036AC8(s32 arg0) {
     _ZN16Class_00044F70_2D0Ev(arg0 - 0x3C);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_00036AE4(s32 arg0, s32 arg1, s32 arg2) {
     ((void (*)(s32, s32, s32))func_000362FC)(arg0 - PAF_BASE_SIZE, arg1, arg2);
 }

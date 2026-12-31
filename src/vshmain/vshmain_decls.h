@@ -1141,14 +1141,53 @@ struct VmDiscInfo {
     bool unk1;
     u8 pad2[2];
     s32 unk4;
-    Str_0000F020 title;     /* +0x08 */
+#if FW_VERSION >= 102
+    s32 unk102_8;
+#endif
+    Str_0000F020 title;     /* 1.00: +0x08, 1.02+: +0x0C */
     s32 unk10;
     s32 unk14;
     s32 unk18;
-    Str_0000F020 unk1C;
+#if FW_VERSION >= 102
+    /* 1.02+: two more titles of the same form (1.50 adds a level, 100 by default) */
+    s32 unk102_20;
+    Str_0000F020 title2;    /* +0x24 */
+    s32 unk102_2C;
+    s32 unk102_30;
+    s32 unk102_34;
+#if FW_VERSION >= 150
+    s32 unk150_38;
+#endif
+    s32 unk102_38;
+    Str_0000F020 title3;    /* 1.02: +0x3C, 1.50: +0x40 */
+    s32 unk102_44;
+    s32 unk102_48;
+    s32 unk102_4C;
+#if FW_VERSION >= 150
+    s32 unk150_54;
+#endif
+    s32 unk102_50;
+#endif
+    Str_0000F020 unk1C;     /* 1.02: +0x54, 1.50: +0x5C */
     s32 unk24;
     bool unk28;
+#if FW_VERSION >= 150
+    s32 unk150_6C;
+    struct {
+        bool unk0;
+        Str_0000F020 str;
+        s32 unkC;
+    } lines[11];            /* +0x70 */
+    u8 unk150_120[0x10];
+#endif
 };
+#if FW_VERSION == 100
+typedef char chk_VmDiscInfo[(sizeof(VmDiscInfo) == 0x2C) ? 1 : -1];
+#elif FW_VERSION < 150
+typedef char chk_VmDiscInfo[(sizeof(VmDiscInfo) == 0x64) ? 1 : -1];
+#else
+typedef char chk_VmDiscInfo[(sizeof(VmDiscInfo) == 0x130) ? 1 : -1];
+#endif
 #endif
 
 /* interface 1 of the plugin view D_0001A814 */
@@ -1474,6 +1513,9 @@ public:
     void *onplayArg;
     s32 unk24;
     s32 unk28;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    s32 unk150_2C;
+#endif
     u8 unk2C[0x60 - 0x2C];
     void InitPos();
     void DeleteMotion(float, float);
@@ -1570,6 +1612,7 @@ typedef char chk_VmMainC0[(sizeof(VmMainC0) == 0x2C) ? 1 : -1];
 
 #ifdef __cplusplus
 /* the main object's unk70 (0x60 bytes, set up by sceVshCommonGui_35D57A35; real type unknown) */
+#if FW_VERSION == 100
 struct VmMainContent;
 void sceVshCommonGui_57F57F40(VmMainContent *c);
 struct VmMainContent : public vsh::ContentInfo {
@@ -1577,17 +1620,26 @@ struct VmMainContent : public vsh::ContentInfo {
         sceVshCommonGui_57F57F40(this);
     }
 };
+#else
+typedef vsh::ContentInfo VmMainContent;
+#endif
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #ifdef __cplusplus
-/* the VSH main object (1.00 layout: 0x128 bytes, constructed by func_00009630) */
+/* the VSH main object (constructed by func_00009630; 0x128 bytes in 1.00, 0x178 in 1.02, 0x17C in 1.03,
+   0x394 in 1.50/1.51 and 0x398 in 1.52). Fields keep their 1.00 offset names; unk<ver>_XX are fields added later. */
 struct Unk_D_0003089C {
     s32 slotCount;
     VmSlot slots[4];
-    u8 unk24[4];
+    s32 unk24;
     s32 unk28;
-    u8 unk2C[4];
+    s32 unk2C;
+#if FW_VERSION >= 102
+    s32 unk102_30;
+    s32 unk102_34;
+    s32 unk102_38;
+#endif
     union {
         s32 unk30;              /* (column << 16) | item id of the focused bar item */
         struct {
@@ -1600,30 +1652,70 @@ struct Unk_D_0003089C {
     s32 unk3C;
     s32 unk40;
     s32 unk44;
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    s32 unk102_54;
+#endif
     s32 unk48;
     s32 unk4C;
     s32 unk50;
+#if FW_VERSION >= 150
+    s32 unk150_60;
+#endif
+#if FW_VERSION == 152
+    s32 unk152_64;
+#endif
     u8 unk54;
     u8 unk55;
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    s32 unk102_68;
+#endif
     u8 unk56;
     bool unk57;
+#if FW_VERSION >= 150
+    u8 unk150_68;
+#endif
     s32 unk58;
+#if FW_VERSION == 103
+    u8 unk103_74;
+#elif FW_VERSION >= 150
+    u8 unk150_70;
+    u8 unk150_71;
+    s32 unk150_74[5];
+    s32 unk150_88[5];
+    u8 unk150_9C;
+    u8 unk150_9D;
+#endif
     paf::View *unk5C;
-    paf::PhXmBar *xmbar;    /* 0x60 */
+    paf::PhXmBar *xmbar;    /* 1.00: 0x60 */
+#if FW_VERSION == 100
     s32 unk64;
     paf::MiconRCPtr<Mp_000094E4> unk68;
     paf::MiconRCPtr<Mp_00009514> unk6C;
+#endif
     VmMainContent *unk70;
     u8 unk74;
-    u8 pad75[3];
-    VshDims dims;           /* 0x78 */
-    VmDiscInfo disc;        /* 0x8C */
+#if FW_VERSION >= 102
+    s32 unk102_84;
+#endif
+    VshDims dims;           /* 1.00: 0x78 */
+    VmDiscInfo disc;        /* 1.00: 0x8C */
+#if FW_VERSION >= 150
+    VmDiscInfo unk150_1F8;
+#endif
     VmMainIfaceB8 *unkB8;   /* interface 1 of unk5C */
     VmMainIfaceBC *unkBC;   /* interface 1 of view */
+#if FW_VERSION >= 102
+    paf::MiconRCPtr<Mp_000094E4> unk68;
+    paf::MiconRCPtr<Mp_00009514> unk6C;
+#endif
     VmMainC0 *unkC0;
-    VmResumeInfo resume;    /* 0xC4: saved for sceVshCommonUtil_2B8B7775(9) */
-    paf::View *view;        /* 0xD0 */
-    VList lists[6];         /* 0xD4: the item lists of the bar columns */
+    VmResumeInfo resume;    /* 1.00: 0xC4, saved for sceVshCommonUtil_2B8B7775(9) */
+    paf::View *view;        /* 1.00: 0xD0 */
+#if FW_VERSION < 150
+    VList lists[6];         /* 1.00: 0xD4, the item lists of the bar columns */
+#else
+    VList lists[5];
+#endif
     u8 unk11C;
     bool unk11D;
     u8 unk11E;
@@ -1634,6 +1726,17 @@ struct Unk_D_0003089C {
     /* the item list of the focused bar column */
     VList &CurList() { return lists[xmbar->curList]; }
 };
+#if FW_VERSION == 100
+typedef char chk_Unk_D_0003089C[(sizeof(Unk_D_0003089C) == 0x128) ? 1 : -1];
+#elif FW_VERSION == 102
+typedef char chk_Unk_D_0003089C[(sizeof(Unk_D_0003089C) == 0x178) ? 1 : -1];
+#elif FW_VERSION == 103
+typedef char chk_Unk_D_0003089C[(sizeof(Unk_D_0003089C) == 0x17C) ? 1 : -1];
+#elif FW_VERSION == 152
+typedef char chk_Unk_D_0003089C[(sizeof(Unk_D_0003089C) == 0x398) ? 1 : -1];
+#else
+typedef char chk_Unk_D_0003089C[(sizeof(Unk_D_0003089C) == 0x394) ? 1 : -1];
+#endif
 #endif
 #else
 struct Unk_D_0003089C {
@@ -2949,7 +3052,7 @@ s32 func_0000CD88(void);
 s32 func_0000D094(void);
 void func_0000D560(Unk_D_0003089C *m);
 void func_0000D5B0(Unk_D_0003089C *m);
-u8 func_0000D5F4(void *arg0);
+u8 func_0000D5F4(struct Unk_D_0003089C *m);
 s32 func_0000CB1C(struct Unk_D_0003089C *arg0);
 s32 func_0000D6C0(struct Unk_D_0003089C *arg0);
 s32 func_0000D738(struct Unk_D_0003089C *m);

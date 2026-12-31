@@ -662,7 +662,38 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EE28);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EEA8);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EFA0);
+s32 VideoStateObj::Method_3AB08(s32 *out) {
+    ((CMutex *)((u8 *) this + (0x9C + LAYOUT_103_P4 + LAYOUT_150_M40)))->Lock();
+    s32 i0 = *(s32 *)((u8 *) this + (0x3C0 + LAYOUT_103_P4 + LAYOUT_150_M16));
+    if (i0 != -1) {
+        u32 v = ((u32 *)((u8 *) this + (0x128 + LAYOUT_103_P4 + LAYOUT_150_M16)))[i0];
+        out[0] = (v >> 8) & 0xFF;
+        out[1] = v & 0xFF;
+    } else {
+        out[0] = 0;
+        out[1] = 0;
+    }
+    s32 i1 = *(s32 *)((u8 *) this + (0x3CC + LAYOUT_103_P4 + LAYOUT_150_M16));
+    if (i1 != -1) {
+        u32 v = ((u32 *)((u8 *) this + (0x14C + LAYOUT_103_P4 + LAYOUT_150_M16)))[i1];
+        out[2] = (v >> 8) & 0xFF;
+        out[3] = v & 0xFF;
+    } else {
+        out[2] = 0;
+        out[3] = 0;
+    }
+    s32 i2 = *(s32 *)((u8 *) this + (0x3D8 + LAYOUT_103_P4 + LAYOUT_150_M16));
+    if (i2 != -1) {
+        u32 v = ((u32 *)((u8 *) this + (0x16C + LAYOUT_103_P4 + LAYOUT_150_M16)))[i2];
+        out[4] = (v >> 8) & 0xFF;
+        out[5] = v & 0xFF;
+    } else {
+        out[4] = 0;
+        out[5] = 0;
+    }
+    ((CMutex *)((u8 *) this + (0x9C + LAYOUT_103_P4 + LAYOUT_150_M40)))->Unlock();
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003F088);
 
@@ -1009,7 +1040,7 @@ s32 func_0003A8C4(s32 arg0) {
 #if FW_VERSION < 201
 extern "C" s32 func_00022C18(s32, s32, s32);
 struct Obj3A8F8 {
-    u8 pad0[0x94];
+    u8 pad0[0x94 + LAYOUT_103_P4 + LAYOUT_150_M4];
     void *p94;
     u8 pad98[4];
     u8 m9C[0x70];
@@ -1022,40 +1053,6 @@ struct Obj3A8F8 {
     bool b120;
     s32 Method_3A8F8(s32 idx, s32 a2);
 };
-#endif
-
-#if FW_VERSION == 100
-s32 Obj3A8F8::Method_3A8F8(s32 idx, s32 a2) {
-    Obj3A8F8 *self = this;
-    s32 ret = 0;
-    s32 tmp[4];
-    func_0002C600((VideoStateObj *)((s32)&self->m9C));
-    switch (idx) {
-    case 0: {
-        ((s32 (*)(void *))(*(void ***)self->p94)[0x5C / 4])(self->p94);
-        ((s32 (*)(void *, s32, s32 *, s32 *))(*(void ***)self->p94)[0x24 / 4])(self->p94, a2, tmp, &self->w110);
-        s32 w = self->w110;
-        func_00022C18((s32)self->p94, w, (s32)&self->w10C);
-        self->b114 = true;
-        ((s32 (*)(void *))(*(void ***)self->p94)[0x60 / 4])(self->p94);
-        break;
-    }
-    case 1: {
-        ((s32 (*)(void *))(*(void ***)self->p94)[0x5C / 4])(self->p94);
-        ((s32 (*)(void *, s32, s32 *, s32 *))(*(void ***)self->p94)[0x24 / 4])(self->p94, a2, tmp, &self->w11C);
-        s32 w = self->w11C;
-        func_00022C18((s32)self->p94, w, (s32)&self->w118);
-        self->b120 = true;
-        ((s32 (*)(void *))(*(void ***)self->p94)[0x60 / 4])(self->p94);
-        break;
-    }
-    default:
-        ret = 1;
-        break;
-    }
-    func_0002C61C((VideoStateObj *)((s32)&self->m9C));
-    return ret;
-}
 #endif
 
 #if FW_VERSION == 103
@@ -1077,11 +1074,41 @@ s32 func_0003A8C4(s32 arg0) {
     func_0002C61C((VideoStateObj *)(temp_s0));
     return 0;
 }
-
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A8F8);
 #endif
 
 #if FW_VERSION < 150
+s32 Obj3A8F8::Method_3A8F8(s32 idx, s32 a2) {
+    Obj3A8F8 *self = this;
+    s32 ret = 0;
+    s32 tmp[4];
+    func_0002C600((VideoStateObj *)((s32)&self->m9C));
+    switch (idx) {
+    case 0: {
+        ((s32 (*)(void *))(*(void ***)self->p94)[(0x5C + LAYOUT_103_P4 + LAYOUT_150_M4) / 4])(self->p94);
+        ((s32 (*)(void *, s32, s32 *, s32 *))(*(void ***)self->p94)[0x24 / 4])(self->p94, a2, tmp, &self->w110);
+        s32 w = self->w110;
+        func_00022C18((s32)self->p94, w, (s32)&self->w10C);
+        self->b114 = true;
+        ((s32 (*)(void *))(*(void ***)self->p94)[(0x60 + LAYOUT_103_P4 + LAYOUT_150_M4) / 4])(self->p94);
+        break;
+    }
+    case 1: {
+        ((s32 (*)(void *))(*(void ***)self->p94)[(0x5C + LAYOUT_103_P4 + LAYOUT_150_M4) / 4])(self->p94);
+        ((s32 (*)(void *, s32, s32 *, s32 *))(*(void ***)self->p94)[0x24 / 4])(self->p94, a2, tmp, &self->w11C);
+        s32 w = self->w11C;
+        func_00022C18((s32)self->p94, w, (s32)&self->w118);
+        self->b120 = true;
+        ((s32 (*)(void *))(*(void ***)self->p94)[(0x60 + LAYOUT_103_P4 + LAYOUT_150_M4) / 4])(self->p94);
+        break;
+    }
+    default:
+        ret = 1;
+        break;
+    }
+    func_0002C61C((VideoStateObj *)((s32)&self->m9C));
+    return ret;
+}
+
 s32 func_0003AA24(VideoWorker103 *arg0, s32 arg1) {
     s32 var_v1;
 
@@ -1120,7 +1147,7 @@ s32 VidQueOwner_68::Post_0003AA4C(s32 a1, s32 a2) {
 
 #if FW_VERSION < 201
 struct VidMtx9C {
-    u8 pad0[0x9C];
+    u8 pad0[0x9C + LAYOUT_103_P4 + LAYOUT_150_M4];
     CMutex mutex;
 };
 
@@ -1130,9 +1157,9 @@ extern "C" s32 func_0003AA88(VidMtx9C *a0, s32 *a1, s32 *a2);
 #if FW_VERSION == 100
 s32 func_0003AA88(VidMtx9C *a0, s32 *a1, s32 *a2) {
     a0->mutex.Lock();
-    if (*((u8 *)a0 + 0x420) != 0) {
-        s32 y = *(s32 *)((u8 *)a0 + 0xE8);
-        *a2 = *(s32 *)((u8 *)a0 + 0xEC);
+    if (*((u8 *)a0 + (0x420 + LAYOUT_103_P4 + LAYOUT_150_M4)) != 0) {
+        s32 y = *(s32 *)((u8 *)a0 + (0xE8 + LAYOUT_103_P4 + LAYOUT_150_M4));
+        *a2 = *(s32 *)((u8 *)a0 + (0xEC + LAYOUT_103_P4 + LAYOUT_150_M4));
         *a1 = y;
     } else {
         *a2 = 1;
@@ -1156,35 +1183,35 @@ struct StreamInfo_3ABF0 {
 
 #if FW_VERSION == 100
 s32 VideoStateObj::Method_3AB08(s32 *out) {
-    ((CMutex *)((u8 *) this + 0x9C))->Lock();
-    s32 i0 = *(s32 *)((u8 *) this + 0x3C0);
+    ((CMutex *)((u8 *) this + (0x9C + LAYOUT_103_P4 + LAYOUT_150_M40)))->Lock();
+    s32 i0 = *(s32 *)((u8 *) this + (0x3C0 + LAYOUT_103_P4 + LAYOUT_150_M16));
     if (i0 != -1) {
-        u32 v = ((u32 *)((u8 *) this + 0x128))[i0];
+        u32 v = ((u32 *)((u8 *) this + (0x128 + LAYOUT_103_P4 + LAYOUT_150_M16)))[i0];
         out[0] = (v >> 8) & 0xFF;
         out[1] = v & 0xFF;
     } else {
         out[0] = 0;
         out[1] = 0;
     }
-    s32 i1 = *(s32 *)((u8 *) this + 0x3CC);
+    s32 i1 = *(s32 *)((u8 *) this + (0x3CC + LAYOUT_103_P4 + LAYOUT_150_M16));
     if (i1 != -1) {
-        u32 v = ((u32 *)((u8 *) this + 0x14C))[i1];
+        u32 v = ((u32 *)((u8 *) this + (0x14C + LAYOUT_103_P4 + LAYOUT_150_M16)))[i1];
         out[2] = (v >> 8) & 0xFF;
         out[3] = v & 0xFF;
     } else {
         out[2] = 0;
         out[3] = 0;
     }
-    s32 i2 = *(s32 *)((u8 *) this + 0x3D8);
+    s32 i2 = *(s32 *)((u8 *) this + (0x3D8 + LAYOUT_103_P4 + LAYOUT_150_M16));
     if (i2 != -1) {
-        u32 v = ((u32 *)((u8 *) this + 0x16C))[i2];
+        u32 v = ((u32 *)((u8 *) this + (0x16C + LAYOUT_103_P4 + LAYOUT_150_M16)))[i2];
         out[4] = (v >> 8) & 0xFF;
         out[5] = v & 0xFF;
     } else {
         out[4] = 0;
         out[5] = 0;
     }
-    ((CMutex *)((u8 *) this + 0x9C))->Unlock();
+    ((CMutex *)((u8 *) this + (0x9C + LAYOUT_103_P4 + LAYOUT_150_M40)))->Unlock();
     return 0;
 }
 
@@ -1374,11 +1401,54 @@ s32 Obj3AE08::Method_3AEB0(Out3AC80 *out) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003AA88);
+s32 func_0003AA88(VidMtx9C *a0, s32 *a1, s32 *a2) {
+    a0->mutex.Lock();
+    if (*((u8 *)a0 + (0x420 + LAYOUT_103_P4 + LAYOUT_150_M4)) != 0) {
+        s32 y = *(s32 *)((u8 *)a0 + (0xE8 + LAYOUT_103_P4 + LAYOUT_150_M4));
+        *a2 = *(s32 *)((u8 *)a0 + (0xEC + LAYOUT_103_P4 + LAYOUT_150_M4));
+        *a1 = y;
+    } else {
+        *a2 = 1;
+        *a1 = 0;
+    }
+    a0->mutex.Unlock();
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003D7E4);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003AB08);
+s32 VideoStateObj::Method_3AB08(s32 *out) {
+    ((CMutex *)((u8 *) this + (0x9C + LAYOUT_103_P4 + LAYOUT_150_M40)))->Lock();
+    s32 i0 = *(s32 *)((u8 *) this + (0x3C0 + LAYOUT_103_P4 + LAYOUT_150_M16));
+    if (i0 != -1) {
+        u32 v = ((u32 *)((u8 *) this + (0x128 + LAYOUT_103_P4 + LAYOUT_150_M16)))[i0];
+        out[0] = (v >> 8) & 0xFF;
+        out[1] = v & 0xFF;
+    } else {
+        out[0] = 0;
+        out[1] = 0;
+    }
+    s32 i1 = *(s32 *)((u8 *) this + (0x3CC + LAYOUT_103_P4 + LAYOUT_150_M16));
+    if (i1 != -1) {
+        u32 v = ((u32 *)((u8 *) this + (0x14C + LAYOUT_103_P4 + LAYOUT_150_M16)))[i1];
+        out[2] = (v >> 8) & 0xFF;
+        out[3] = v & 0xFF;
+    } else {
+        out[2] = 0;
+        out[3] = 0;
+    }
+    s32 i2 = *(s32 *)((u8 *) this + (0x3D8 + LAYOUT_103_P4 + LAYOUT_150_M16));
+    if (i2 != -1) {
+        u32 v = ((u32 *)((u8 *) this + (0x16C + LAYOUT_103_P4 + LAYOUT_150_M16)))[i2];
+        out[4] = (v >> 8) & 0xFF;
+        out[5] = v & 0xFF;
+    } else {
+        out[4] = 0;
+        out[5] = 0;
+    }
+    ((CMutex *)((u8 *) this + (0x9C + LAYOUT_103_P4 + LAYOUT_150_M40)))->Unlock();
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003ABF0);
 
@@ -1774,7 +1844,10 @@ s32 Obj3B394::Method_3B624() {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E1BC);
+s32 func_0003F7E0(VideoCoreState *arg0, s32 arg1) {
+    arg0->unkB88 = arg1;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E1C8);
 
@@ -1847,7 +1920,7 @@ struct P94_3CB64 {
 };
 
 struct Obj3CB64 {
-    u8 pad0[0x18];
+    u8 pad0[0x18 + LAYOUT_103_P4 + LAYOUT_150_M4];
     u8 que18[0x7C];
     P94_3CB64 *p94;
     u8 pad98[0x4];
@@ -1892,6 +1965,9 @@ struct Obj3CB64 {
     volatile s32 w774;
     volatile u32 w778;
     s32 w77C;
+#if FW_VERSION >= 103
+    u8 pad_w780_103[4];
+#endif
     volatile s32 w780;
     volatile u8 b784;
     u8 pad785[0xF];
@@ -1902,7 +1978,7 @@ struct Obj3CB64 {
     Pool3C270 pool848;
     u8 pad868[0x70];
     Pool3C270 pool8D8;
-    u8 pad8F8[0x28];
+    u8 pad8F8[0x28 + LAYOUT_103_P8 + LAYOUT_150_M8];
     Pool3C270 pool920;
     void *mpeg940;
     u8 pad944[0x14];
@@ -3590,14 +3666,10 @@ void func_0003E4A0(VideoStateObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0003E4A0(VideoStateObj *arg0, s32 arg1) {
-    return func_0003E798((s32) (((u8 *)arg0) - 0x68));
+    return func_0003E798((s32) (((u8 *)arg0) - (0x68 + LAYOUT_103_P40 + LAYOUT_150_M40)));
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E4A0);
 #endif
 
 #if FW_VERSION < 201
@@ -3622,17 +3694,7 @@ void Obj_00045158::DestroyD1() {
     self->m18.Cx_00043A98::~Cx_00043A98();
     self->m04.Cx_00043A98::~Cx_00043A98();
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E568);
-
-void func_0004350C(void) {
-
-}
-#endif
-
-#if FW_VERSION < 150
 void Obj_00045158::DestroyD0() {
     Obj_00045158 *self = this;
     self->vt = &D_00045158;
@@ -3641,6 +3703,12 @@ void Obj_00045158::DestroyD0() {
     self->m18.Cx_00043A98::~Cx_00043A98();
     self->m04.Cx_00043A98::~Cx_00043A98();
     ::operator delete(self);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0004350C(void) {
+
 }
 #endif
 
@@ -3919,7 +3987,7 @@ void Obj3EA38::Method_3EA38(s32 cmd, u32 a2, u32 a3, s32 a4) {
 
 #if FW_VERSION < 201
 struct VidIoWorker {
-    u8 pad0[0x14];
+    u8 pad0[0x14 + LAYOUT_103_P4 + LAYOUT_150_M4];
     CMsgQue que;
     u8 pad38[0x4];
     CMutex mutex;
@@ -3935,7 +4003,7 @@ extern "C" s32 func_0003EC28(u8 *buf, s32 blocks, VidIoWorker *s) {
     s32 n = blocks << 11;
     s->mutex.Lock();
     while (n > 0) {
-        s32 r = sceIoRead(*(s32 *)((u8 *)s + 0x78), buf, n);
+        s32 r = sceIoRead(*(s32 *)((u8 *)s + (0x78 + LAYOUT_103_P4 + LAYOUT_150_M4)), buf, n);
         if (r <= 0) break;
         buf += r;
         n -= r;
@@ -3948,7 +4016,7 @@ extern "C" s32 func_0003EC28(u8 *buf, s32 blocks, VidIoWorker *s) {
 s32 func_0003ECCC(VideoStateObj *arg0, s32 arg1) {
     s32 temp_s2;
 
-    temp_s2 = ((u8 *)arg0) + 0x3C;
+    temp_s2 = ((u8 *)arg0) + (0x3C + LAYOUT_103_P4 + LAYOUT_150_M4);
     func_0002C600((VideoStateObj *)(temp_s2));
     arg0->unk78 = arg1;
     func_0002C61C((VideoStateObj *)(temp_s2));
@@ -4016,7 +4084,7 @@ extern "C" s32 func_0003EDB8(VidIoWorker *a0, s32 a1) {
 #if FW_VERSION < 201
 struct S3EE18 {
     u8 p0[0x14];
-    u8 f14[0x28];
+    u8 f14[0x28 + LAYOUT_103_P4 + LAYOUT_150_M4];
     u8 f3C[8];
     u8 f44[8];
     u8 f4C[0x24];
@@ -4060,14 +4128,34 @@ extern "C" s32 func_00009920(s32);
 extern "C" void func_0003EED8(char *a0);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EA38);
+
+INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EC28);
+
+INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003ECCC);
+
+INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00041E40);
+
+INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00041F0C);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EE18);
+
+extern "C" s32 func_0003EC28(u8 *buf, s32 blocks, VidIoWorker *s);
+#endif
+
+#if FW_VERSION < 201
 extern "C" void func_0003EED8(char *a0) {
     s32 sz = sceMpegRingbufferQueryMemSize(0x400);
-    *(void **)(a0 + 0x54) = operator new(0x2C);
-    *(s32 *)(a0 + 0x58) = func_00009920(sz);
-    sceMpegRingbufferConstruct(*(void **)(a0 + 0x54), 0x400, *(s32 *)(a0 + 0x58), sz, (void *)func_0003EC28, a0);
+    *(void **)(a0 + (0x54 + LAYOUT_103_P4 + LAYOUT_150_M40)) = operator new(0x2C);
+    *(s32 *)(a0 + (0x58 + LAYOUT_103_P4 + LAYOUT_150_M40)) = func_00009920(sz);
+    sceMpegRingbufferConstruct(*(void **)(a0 + (0x54 + LAYOUT_103_P4 + LAYOUT_150_M40)), 0x400, *(s32 *)(a0 + (0x58 + LAYOUT_103_P4 + LAYOUT_150_M40)), sz, (void *)func_0003EC28, a0);
 }
+#endif
 
+#if FW_VERSION == 100
 Class_00045238::Class_00045238() {
     func_0002C948(&this->evfId);
     func_0002CA10(this->evfId, 0U);
@@ -4118,24 +4206,6 @@ struct PrimHolder { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; paf::PhSPrim pr
 };
 
 void PrimHolder::DrawSelf() { draw(w); }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EA38);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EC28);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003ECCC);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00041E40);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00041F0C);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EE18);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EED8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

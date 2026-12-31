@@ -106,9 +106,7 @@ s32 func_00022CF8(void) {
     sce_paf_private_printf("_Net_Detach %d\n", --VM_NET_CNT);
     return ret;
 }
-#endif
 
-#if FW_VERSION < 201
 struct VmAdhocctlProduct {
     s32 type;
     char name[9];
@@ -116,9 +114,7 @@ struct VmAdhocctlProduct {
 };
 extern "C" VmAdhocctlProduct D_0001AA50;
 extern "C" s32 sceNetAdhocctlInit(s32, s32, void *);
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_00022E48(const char *product) {
     s32 ret = 0;
 
@@ -141,10 +137,6 @@ extern "C" s32 func_00022E48(const char *product) {
     }
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_e", func_00022E48);
 #endif
 
 #if FW_VERSION == 100

@@ -158,9 +158,18 @@ typedef struct {
     s32 size;
     u32 unk4[4];
     void (*func)(s32);
-    u8 pad18[4];
+    u32 wakeupFactor; /* 0x18, 1.50: 0x01 = AC supplied, 0x20 = low battery */
     u32 suspendClock; /* 0x1C: syscon clock when going to sleep */
+#if FW_VERSION < 150
     u8 pad20[0x14];
+#else
+    u32 unk20;
+    u32 powerSupplyStatus; /* 0x24 */
+    u32 batteryStatus; /* 0x28 */
+    s32 batteryRemainingCapacity; /* 0x2C */
+    s32 batteryFullCapacity; /* 0x30 */
+    u32 unk34;
+#endif
 } ScePowerResumeInfo;
 
 /* sceKernelSysEventDispatch() argument of the suspend events (0x100-0x400F) */
@@ -189,6 +198,9 @@ typedef struct {
     s32 powerDownCounter; /* 0x5004 */
 #if FW_VERSION < 150
     ScePowerResumeInfo resumeInfo; /* 0x5008 */
+#elif FW_VERSION <= 152
+    u32 savedCode[2]; /* 0x5008, instructions in front of _scePowerResumePoint's return address */
+    ScePowerResumeInfo resumeInfo; /* 0x5010 */
 #elif FW_VERSION == 102 || FW_VERSION == 103
     u8 resumeInfo[0x78]; /* 0x5008, ScePowerResumeInfo (size word first) */
 #else
@@ -497,7 +509,7 @@ void scePower_driver_A4E93389(s32 arg0, s32 arg1, s32 arg2);
 extern const float D_000040A0;
 extern const float D_000040A4;
 s32 scePower_driver_CA3D34C1(s32 arg0);
-#if FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION <= 152
 s32 scePower_driver_D6D016EF(s32 arg0);
 #else
 void scePower_driver_D6D016EF(s32 arg0);

@@ -200,7 +200,7 @@ s32 func_00010814(Class_000227B8Ex *o, s32 idx)
 INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00010814);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 SuListItem *func_00012CB4(Class_000227B8Ex *o, s32 idx)
 {
     SuListItem *r = 0;
@@ -208,20 +208,18 @@ SuListItem *func_00012CB4(Class_000227B8Ex *o, s32 idx)
     if (o->list.count != 0) {
         VList::iterator it = o->list.begin();
         s32 n = idx - (*it)->unk10;
+#if FW_VERSION >= 150
+        if (n < o->list.count) {
+#else
         if (!(o->list.count < n)) {
+#endif
             it.advance(n);
             r = (SuListItem *)*it;
         }
     }
     return r;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00012CB4);
-#endif
-
-#if FW_VERSION < 201
 extern "C" void *func_00012D18(Class_000227B8Ex *o) {
     VList::iterator it = o->list.begin();
     paf::PhXmList *w = o->owner->list;

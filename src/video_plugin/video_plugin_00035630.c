@@ -174,7 +174,7 @@ struct Slot35888 {
     u8 pad[0x18];
 };
 struct Obj35888 {
-    u8 pad0[0x44];
+    u8 pad0[0x44 + LAYOUT_103_P20 + LAYOUT_150_M8];
     s32 lock;
     u8 pad48[4];
     bool inited;
@@ -222,12 +222,12 @@ extern "C" s32 func_00035950(VidQueOwner_14 *);
 #if FW_VERSION == 100
 s32 func_00035950(VidQueOwner_14 *a) {
     a->mutex.Lock();
-    volatile s32 *q = (volatile s32 *)((u8 *)a + 0x108);
-    a->unk64 = (s32)((u8 *)a + 0x60);
-    *((u8 *)a + 0x5C) = 1;
-    *(s32 *)((u8 *)a + 0x54) = 0;
-    *(s32 *)((u8 *)a + 0x60) = 0;
-    *(s32 *)((u8 *)a + 0x50) = 0;
+    volatile s32 *q = (volatile s32 *)((u8 *)a + (0x108 + LAYOUT_103_P20 + LAYOUT_150_M20));
+    a->unk64 = (s32)((u8 *)a + (0x60 + LAYOUT_103_P20 + LAYOUT_150_M20));
+    *((u8 *)a + (0x5C + LAYOUT_103_P4 + LAYOUT_150_M4)) = 1;
+    *(s32 *)((u8 *)a + (0x54 + LAYOUT_103_P4 + LAYOUT_150_M4)) = 0;
+    *(s32 *)((u8 *)a + (0x60 + LAYOUT_103_P20 + LAYOUT_150_M20)) = 0;
+    *(s32 *)((u8 *)a + (0x50 + LAYOUT_103_P4 + LAYOUT_150_M4)) = 0;
     q[2] = 0;
     a->mutex.Unlock();
     return 0;
@@ -236,7 +236,7 @@ s32 func_00035950(VidQueOwner_14 *a) {
 s32 func_000359B4(VideoWorkerCtrl *arg0) {
     s32 temp_s1;
 
-    temp_s1 = (s32)((u8 *)arg0 + 0x44);
+    temp_s1 = (s32)((u8 *)arg0 + (0x44 + LAYOUT_103_P4));
     func_0002C600((VideoStateObj *)(temp_s1));
     arg0->unk4C = 0;
     func_0002C61C((VideoStateObj *)(temp_s1));

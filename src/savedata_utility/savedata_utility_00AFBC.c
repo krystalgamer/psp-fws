@@ -477,13 +477,7 @@ void func_0000BA5C(SuStateObj *arg0) {
         arg0->unk0C = 0;
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_0000C560);
-#endif
-
-#if FW_VERSION < 250
 Class_00025148::Class_00025148(s32 owner) : Class_00025160(owner) {
     Init();
 }

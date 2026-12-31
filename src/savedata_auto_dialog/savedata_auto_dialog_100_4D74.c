@@ -134,7 +134,6 @@ s32 func_00004EB0(Sd4EB0Obj *obj, M2C_UNK arg1, s32 arg2) {
 
 #if FW_VERSION < 201
 extern const char D_0001F9B0[];
-extern "C" s32 func_0000CC48(void *, void *, s32, s32);
 struct SdAuto501C_1C { void **vt; paf::View *v24() { return ((paf::View *(*)(SdAuto501C_1C *)) vt[0x24/4])(this); } };
 struct SdAuto501C_20 { u8 pad[0x60]; u8 *unk60; s32 unk64; };
 struct SdAuto501C { u8 pad[0x1C]; SdAuto501C_1C *unk1C; SdAuto501C_20 *unk20; };
@@ -142,12 +141,16 @@ struct SdAuto501C_5 { u8 pad[0x24]; paf::SurfaceRCPtr<Rc_00003B4C> tex; };
 struct SdAuto501C_6 { s32 unk0; s32 unk4; s32 unk8; };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" s32 func_0000501C(SdAuto501C *o, SdAuto501C_5 *dst, SdAuto501C_6 *info) {
     if (o == 0) return 0;
     paf::View *v = o->unk1C->v24();
     if (info != 0 && info->unk0 != 0 && info->unk4 != 0) {
-        if (func_0000CC48(o, &dst->tex, info->unk0, info->unk8) != 0) {
+#if FW_VERSION >= 102
+        if (func_0000CC48((SuPageCtx *)o, (paf::SurfaceRCPtr<paf::Surface> *)&dst->tex, (void *)info->unk0, info->unk8, 0) != 0) {
+#else
+        if (func_0000CC48((SuPageCtx *)o, (paf::SurfaceRCPtr<paf::Surface> *)&dst->tex, (void *)info->unk0, info->unk8) != 0) {
+#endif
             return 1;
         }
     }
@@ -159,13 +162,7 @@ extern "C" s32 func_0000501C(SdAuto501C *o, SdAuto501C_5 *dst, SdAuto501C_6 *inf
     dst->tex = (Rc_00003B4C *) v->GetTexture(D_0001F9B0).ptr;
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_0000501C);
-#endif
-
-#if FW_VERSION < 150
 s32 func_00005148(SuListPage *o, u8 flag) {
     SuPageCtx *q = o->ctx;
     paf::PhXmList *p = q->list;
@@ -297,10 +294,6 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_4D74", D_0001F9AC);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_4D74", D_0001F9B0);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_00005438);
-#endif
-
 #if FW_VERSION < 201
 struct Sd5438Sub {
     s32 data;
@@ -310,6 +303,9 @@ struct Sd5438Sub {
 
 struct Sd5438Buf {
     u8 pad0[0xA20];
+#if FW_VERSION == 102
+    u8 padA20_102[0x10];
+#endif
     Sd5438Sub sub;
 };
 
@@ -327,7 +323,7 @@ struct Sd5438Self {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void Sd5438Self::LoadIcon(Sd5438Item *item) {
     Sd5438Self *self = this;
     Sd5438Buf *p = item->unk1C;
@@ -335,7 +331,11 @@ void Sd5438Self::LoadIcon(Sd5438Item *item) {
         Sd5438Buf *buf = item->unk1C;
         Sd5438Sub *sub = &buf->sub;
         paf::SurfaceRCPtr<paf::Surface> surf((paf::Surface *)0);
-        if (func_0000CC48(self, &surf, buf->sub.data, sub->size) == 0) {
+#if FW_VERSION >= 102
+        if (func_0000CC48((SuPageCtx *)self, (paf::SurfaceRCPtr<paf::Surface> *)&surf, (void *)buf->sub.data, sub->size, 0) == 0) {
+#else
+        if (func_0000CC48((SuPageCtx *)self, (paf::SurfaceRCPtr<paf::Surface> *)&surf, (void *)buf->sub.data, sub->size) == 0) {
+#endif
             ((paf::SurfaceRCPtr<Rc_00003B4C> *)&surf)->operator=((Rc_00003B4C *)self->unk1C->v24()->GetTexture("tex_default_icon").ptr);
         }
         item->tex24 = (Rc_00003B4C *)((paf::SurfaceRCPtr<paf::Surface> (*)(void *))func_00005C50)(&surf).ptr;
@@ -344,9 +344,7 @@ void Sd5438Self::LoadIcon(Sd5438Item *item) {
         item->tex24 = (Rc_00003B4C *)self->unk1C->v24()->GetTexture("tex_default_icon").ptr;
     }
 }
-#endif
 
-#if FW_VERSION < 150
 void func_000055E0(s32 a, SuListPage *self, s32 job, s32 flag) {
     SuPageCtx *q;
     paf::PhXmList *p;
@@ -376,13 +374,7 @@ void func_000055E0(s32 a, SuListPage *self, s32 job, s32 flag) {
     }
     func_00002888((SuPageCtx *)self->ctx, (SdPreviewLoader *) obj);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_000056A8);
-#endif
-
-#if FW_VERSION == 100
 s32 SuListPage::InitNewEntry() {
     SuPageCtx *q;
     if (this->unk58 == 0 || this->unk5C == 0) {
@@ -412,7 +404,11 @@ s32 SuListPage::InitNewEntry() {
         func_0000BD58(this->unk5C, 4);
         func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *)this->unk5C, info);
         s32 d = (s32)q->unk54;
+#if FW_VERSION >= 102
+        func_00008ADC((struct Sd8ADC *)this->unk6C, d);
+#else
         func_00008ADC((struct Sd8ADC *)this->unk50, d);
+#endif
         func_00000974((SdSaveEntry *) u, (SuSfoData *) ((u8 *) q->unk54 + 0x80));
         func_0000BD58(this->unk5C, 8);
     }
@@ -507,9 +503,19 @@ void func_000059E4(SuListPage *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_00005A50(paf::PhWidget *w, paf::PhTimer *t, int id, SuListPage *arg) {
+#if FW_VERSION >= 102
+    if (arg == 0) {
+        return;
+    }
+#endif
     SuPageCtx *s = arg->ctx;
+#if FW_VERSION >= 102
+    if (s == 0) {
+        return;
+    }
+#endif
     if (s->unk51 != 0) {
         return;
     }
@@ -517,6 +523,11 @@ extern "C" void func_00005A50(paf::PhWidget *w, paf::PhTimer *t, int id, SuListP
     if (func_0000AFB8((SuStateObj *)s->jobMgr) != 0) {
         return;
     }
+#if FW_VERSION >= 103
+    if (s->unk53 != 0) {
+        return;
+    }
+#endif
     idx = -1;
     paf::PhXmList *l = s->list;
     if (l->itemCount != 0) {
@@ -535,10 +546,6 @@ extern "C" void func_00005A50(paf::PhWidget *w, paf::PhTimer *t, int id, SuListP
         pg->SetInterval(0xCC, f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000D718, s);
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_00005A50);
 #endif
 
 #if FW_VERSION == 103

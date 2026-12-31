@@ -263,7 +263,8 @@ extern M2C_UNK D_0000EC20;
 extern M2C_UNK D_0000EC30;
 extern s32 D_0000EC40;
 extern u8 D_0000EC80[];
-#if FW_VERSION == 150
+extern char D_0000F554[]; /* "umdman: " */
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern char D_0000FB10[]; /* "%sERROR: %s: cmd=%x\n" */
 extern char D_0000FB28[]; /* "umdman: " */
 #endif
@@ -438,7 +439,7 @@ M2C_UNK D_00010174();
 #endif
 s32 Kprintf(const char *fmt, ...);
 M2C_UNK LoadExecForKernel_11412288(s32 (*)());
-void func_000008D0(s32 arg0, s32 arg1);
+s32 func_000008D0(void);
 void func_00000968(s32 arg0, s32 arg1);
 s32 func_000016C0(SceUmdDrive *drive);
 s32 func_00001968(void);
@@ -767,7 +768,7 @@ s32 func_0000BCF4(void);
 s32 func_0000BF5C(void);
 void func_0000BFD0(s32 arg0);
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_0000BFF0(u32 flag);
+void func_0000BFF0(u32 flag);
 #else
 s32 func_0000BFF0(void);
 #endif
@@ -1099,4 +1100,12 @@ typedef struct {
     u32 *addr1[4];              /* 0x30 */
     u32 len1[4];                /* 0x40 */
 } SceUmdManSpkInit;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_0000FC98[]; /* "%sERROR: %s: cmd=%x\n" */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_0000FCB0[]; /* "umdman: " */
+#endif
+
 #endif

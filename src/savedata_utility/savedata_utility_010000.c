@@ -4,7 +4,7 @@
 #include "common.h"
 #include "savedata_utility_decls.h"
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 void func_00010000(void) {
     vsh::OptionMenu::Show();
 }
@@ -97,7 +97,7 @@ void func_00010210(Class_000202C8 *arg0, s32 * arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 250
 Class_0001FD00::Class_0001FD00() : unk14(0), unk18(0), unk1C(0), unk24(0), unk50(0), unk51(0), unk52(0), unk53(0) {
     unk54 = 0;
 }
@@ -108,7 +108,7 @@ Class_0001FD00::Class_0001FD00() : unk14(0), unk18(0), unk1C(0), unk24(0), unk50
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 Class_0001FD00::~Class_0001FD00() {
     Release();
     delete unk28;
@@ -138,7 +138,7 @@ void func_0001732C(SuStateObj *arg0, paf::PhHandler * arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 250
 void func_0001732C(SuStateObj *arg0, paf::PhHandler * arg1) {
     s32 temp_v0;
 
@@ -157,7 +157,7 @@ void func_0001732C(SuStateObj *arg0, paf::PhHandler * arg1) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 void func_000173B0(paf::PhWidget * w, paf::PhEvent * e, SuStateObj *o) {
     if (o->unk18 != 0) {
         ((void (*)(s32, void *, void *)) func_0000A990)(o->unk18, w, e);
@@ -168,7 +168,7 @@ void func_000173B0(paf::PhWidget * w, paf::PhEvent * e, SuStateObj *o) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_00010654);
 
 s32 func_000124D0(SuUtilFlags *arg0) {
@@ -180,37 +180,13 @@ s32 func_000124D0(SuUtilFlags *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_000124E0);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_00010654);
-
-s32 func_000124D0(SuUtilFlags *arg0) {
-    arg0->unk51 = 0;
-    arg0->unk53 = 0;
-    return 1;
-}
-
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_000124E0);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_00010654);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_00011294);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_00010654);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_00011294);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 extern const char D_0001FCF0[];
 extern "C" s32 func_000108E8(u8 count, u16 reqSize);
 extern "C" s32 vshRegSysconfGetParentalLockLevel(s32 *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 C10654::Init(s32 arg1, s32 arg2) {
     C10654 *self = this;
     self->f04.Assign(D_0001FCF0);
@@ -235,24 +211,34 @@ s32 C10654::Init(s32 arg1, s32 arg2) {
     if (func_000108E8(5, 0x800) < 0) return 0;
     if (self->v3() == 0) return 0;
     u8 *p = ((C10654_1C *)self->f1C)->v9();
+#if FW_VERSION >= 103
+    self->f4C = *(void **)(p + 0x1B8);
+#else
     self->f4C = *(void **)(p + 0x1B4);
+#endif
     s32 level = 0;
     vshRegSysconfGetParentalLockLevel(&level);
     self->f50 = (u8)level;
     return 1;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/savedata_utility_010000", func_00011294);
+#endif
+
+#if FW_VERSION == 100
 s32 func_000175D0(void *arg0) {
     return 1;
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 250
 void func_000175D0(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 250
 void func_00012504(SuUtilFlag51_250 *arg0, s8 arg1) {
     arg0->unk51 = arg1;
 }
