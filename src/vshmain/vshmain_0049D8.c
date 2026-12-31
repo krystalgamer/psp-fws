@@ -637,7 +637,21 @@ INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_00028DA8);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00002EF0);
+extern "C" void func_00002EF0(void) {
+    sce_paf_private_strncpy(D_0001A8C0, "disc0:/PSP_GAME/SYSDIR/UPDATE/EBOOT.BIN", sizeof(D_0001A8C0));
+    func_00002CFC();
+    sce_paf_private_memset(&D_0001A89C, 0, sizeof(D_0001A89C));
+    D_0001A89C.size = sizeof(D_0001A89C);
+    D_0001A89C.unk4 = D_0001A948;
+    D_0001A89C.unk8 = (s32) D_0001A94C;
+    D_0001A89C.unkC = D_00028DD8;
+    D_0001A89C.unk10 = 0;
+    D_0001A89C.unk14 = 0;
+    D_0001A89C.unk18 = 0;
+    D_0001A89C.unk1C = 0;
+    D_0001A89C.unk20 = 0;
+    vsh_7485813E(2);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -681,7 +695,21 @@ void vsh_F1A72B42(const char *path) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_0000303C);
+extern "C" void func_0000303C(const char *path) {
+    sce_paf_private_strncpy(D_0001A8C0, path, sizeof(D_0001A8C0));
+    func_00002CFC();
+    sce_paf_private_memset(&D_0001A89C, 0, sizeof(D_0001A89C));
+    D_0001A89C.size = sizeof(D_0001A89C);
+    D_0001A89C.unk4 = D_0001A948;
+    D_0001A89C.unk8 = (s32) D_0001A94C;
+    D_0001A89C.unkC = D_00028DD8;
+    D_0001A89C.unk10 = 0;
+    D_0001A89C.unk14 = 0;
+    D_0001A89C.unk18 = 0;
+    D_0001A89C.unk1C = 0;
+    D_0001A89C.unk20 = 0;
+    vsh_7485813E(3);
+}
 
 INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_00028DD8);
 #endif
@@ -1490,9 +1518,7 @@ INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000041C4);
 extern "C" void func_00003E94(void) {
     sce_paf_private_free();
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00003EB0);
 #endif
 
@@ -2404,38 +2430,6 @@ extern "C" void func_00006470(void);
 extern "C" void func_00002B90(void);
 /* a variable imported from scePaf */
 extern s32 scePaf_A6F1DBDD;
-
-s32 func_0000E934(u32 argsize, void *argp) {
-    s32 last = 0;
-    s32 cur;
-
-    func_00005CC4();
-    func_00006470();
-    D_0003087C = 1;
-    do {
-        D_0001A98C->Begin(1);
-        sce_paf_private_mtrim();
-        sce_paf_private_mtrim2();
-        D_0001A98C->Run(1);
-        cur = scePaf_A6F1DBDD;
-        if (cur != last) {
-            last = cur;
-            func_00002B18(1);
-        }
-        func_00002B90();
-        sceKernelCheckCallback();
-        D_0001A98C->End(1);
-    } while (D_0003087C != 0);
-    func_00005864();
-    func_00005504();
-    func_00009D74();
-    func_0000377C();
-    func_00015838();
-    sceVshCommonUtil_107EDCD9();
-    sceVshCommonGui_68778E5A();
-    paf_fini();
-    return 0;
-}
 #endif
 
 #if FW_VERSION == 151
@@ -2454,7 +2448,7 @@ extern "C" void func_00002B90(void);
 extern s32 scePaf_A6F1DBDD;
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0000E934(u32 argsize, void *argp) {
     s32 last = 0;
     s32 cur;

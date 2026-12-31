@@ -1527,6 +1527,7 @@ public:
     void DeleteMotion(float, float);
     void SetOnplayFunc(void (*)(void *), void *);
 #if FW_VERSION >= 102 && FW_VERSION < 201
+    void SetType(int type, void *arg);
     ~ContentInfo();
 #endif
 };
@@ -1594,6 +1595,11 @@ typedef struct VmIface2BC4 {
 #endif
 
 #ifdef __cplusplus
+/* element access of the bar's column array (the original goes through an inline operator[]) */
+static inline paf::PhXmBar *&ColAt(paf::PhXmBar **c, s32 i) {
+    return c[i];
+}
+
 /* the main object's unkC0 (1.00): three textures and two micon resources (ctor func_0000E30C) */
 struct VmMainC0 {
 #if FW_VERSION >= 102
@@ -1692,7 +1698,11 @@ struct Unk_D_0003089C {
 #if FW_VERSION >= 102 && FW_VERSION < 150
     s32 unk102_68;
 #endif
+#if FW_VERSION >= 102
+    bool unk56;
+#else
     u8 unk56;
+#endif
     bool unk57;
 #if FW_VERSION >= 150
     u8 unk150_68;
@@ -3193,7 +3203,11 @@ void func_0000FA0C(void);
 void func_0000FBA8(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
 #endif
 void func_0000FC8C(s32 arg0);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_0000FCC8(Unk_D_0003089C *m, s32 mode);
+#else
 s32 func_0000FCC8(s32);
+#endif
 s32 func_0000FD24(s32);
 #ifdef __cplusplus
 void func_0000FD5C(paf::PhWidget *w);

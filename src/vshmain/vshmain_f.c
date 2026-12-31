@@ -577,9 +577,7 @@ s32 func_00015078(void) {
 void func_00015254(VmUmdInfoFunc arg0) {
     D_0001AAC0 = arg0;
 }
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_00015260(s32 arg0) {
     sceSystemFileFree(arg0);
 }
@@ -598,14 +596,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_f", D_0001F4A0);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_00015260(s32 arg0) {
-    sceSystemFileFree(arg0);
-}
-
-INCLUDE_RODATA("nonmatchings/vshmain_f", D_0002BA80);
-
-INCLUDE_RODATA("nonmatchings/vshmain_f", D_0002BA9C);
-
 INCLUDE_RODATA("nonmatchings/vshmain_f", D_0001C520);
 
 INCLUDE_RODATA("nonmatchings/vshmain_f", D_0001C558);
@@ -622,14 +612,15 @@ extern const char D_0002BA80[];
 class VGuard {
 public:
     VGuard() : fn(0), arg(0) {}
+    VGuard(void (*f)(s32), s32 a) : fn(f), arg(a) {}
     ~VGuard() {
         if (fn != 0) {
             fn(arg);
         }
     }
 
-    void (*fn)(void *arg);
-    void *arg;
+    void (*fn)(s32 arg);
+    s32 arg;
 };
 #endif
 
@@ -673,8 +664,48 @@ s32 func_00024910(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain_f", func_00024910);
+#endif
+
+#if FW_VERSION == 102
+s32 func_00024910(void) {
+    s32 fd;
+    s32 ret;
+    void *h;
+    s32 idx;
+    s32 a, c;
+    u32 b;
+    s32 value;
+
+    fd = sceIoOpen(D_0002BA80, 1, 0);
+    if (fd < 0) {
+        return fd;
+    }
+    VGuard g1(func_0001795C, fd);
+    ret = sceSystemFileLoadIndex(fd, &h);
+    if (ret != 0) {
+        sce_paf_private_printf("sceSystemFileLoadIndex failed : 0x%x\n", ret);
+        return ret;
+    }
+    VGuard g2(func_00015260, (s32) h);
+    ret = sceSystemFileGetIndex(h, "AB_FLAG", &idx);
+    if (ret != 0) {
+        sce_paf_private_printf("sceSystemFileLoadIndex failed : 0x%x\n", ret);
+        return ret;
+    }
+    ret = sceSystemFileGetIndexInfo(h, idx, &a, &b, &c);
+    if (ret != 0) {
+        sce_paf_private_printf("sceSystemFileGetIndexInfo failed : 0x%x\n", ret);
+        return ret;
+    }
+    ret = sceSystemFileGetValue(h, idx, &value);
+    if (ret != 0) {
+        sce_paf_private_printf("sceSystemFileGetValue failed : 0x%x\n", ret);
+        return ret;
+    }
+    return value;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
