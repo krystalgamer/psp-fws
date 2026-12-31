@@ -1326,3 +1326,5 @@ func_00071258 = _ZN8TH_7125812UpdateTimersEv;
 func_0007A65C = _ZN9Obj_7A65C9DrawVertsEPK10Vec3_7A65CiiPv;
 func_0007AF84 = _ZN9Obj_7AF847MeasureEffff;
 func_0007C294 = _ZN9Obj_7C2949FindRangeEiiijPjS0_;
+func_0007B554 = _ZN9Obj_7B5545SetupEP9Cfg_7B554jf;
+func_0007C764 = _ZN13Obj_7C764_1507SetFlagEjb;

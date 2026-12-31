@@ -9057,7 +9057,65 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CC374);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007B554);
+struct Cfg_7B554 {
+    u8 pad[0x14];
+    float f14;
+    u8 pad18[0x20 - 0x18];
+    u32 f20;
+    u8 pad24[0x3C - 0x24];
+    bool b3C;
+    bool b3D;
+    u8 pad3E[2];
+    s32 align;
+    u8 pad44[0xA0 - 0x44];
+    u8 bA0;
+};
+struct Obj_7B554 {
+    s32 f00;
+    float x;
+    u8 f08[0x0C];
+    float f14;
+    u8 pad18[0x14];
+    u8 f2C[0x14];
+    s32 Setup(Cfg_7B554 *cfg, u32 width, float ofs);
+};
+s32 Obj_7B554::Setup(Cfg_7B554 *cfg, u32 width, float ofs) {
+    float f14v = cfg->f14;
+    float w = (float)width * f14v;
+    switch (cfg->align) {
+    case 1:
+        if ((!cfg->b3C && !cfg->b3D) || !(0.0f <= ofs)) {
+            x = -ofs;
+        } else {
+            x = 0.0f;
+        }
+        break;
+    case 0:
+        x = (w - f14) * 0.5f - ofs;
+        if (cfg->b3C || cfg->b3D) {
+            if (x < 0.0f) {
+                x = 0.0f;
+            } else if (w < x + f14) {
+                x = w - f14;
+            }
+        }
+        break;
+    case 2:
+        x = w - f14;
+        if ((!cfg->b3C && !cfg->b3D) || 0.0f < ofs) {
+            x -= ofs;
+        }
+        break;
+    }
+    if (!cfg->b3C && !cfg->b3D) {
+        if (cfg->bA0 != 0) {
+            float d = (float)cfg->f20 * 0.015625f * f14v;
+            ((Obj_7AF84 *)f2C)->Measure(w + (d + d), d, x, f14v);
+        }
+        x = ((Obj_7AF84 *)f08)->Measure(w, 0.0f, x, f14v);
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION == 282
@@ -9479,7 +9537,77 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000CD5F4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007C764);
+extern "C" void func_000D2918(void *, void *);
+extern "C" void func_000D2BB0(void *, s32, s32);
+extern "C" void func_000D2C4C(void *, s32, s32, s32, s32);
+extern "C" void func_000D2F70(void *, void *);
+extern "C" s32 func_0007A028(void *, u32, u32 *, u32 *);
+struct SubCacheA_7C764 {
+    u8 data[0x24];
+    SubCacheA_7C764() {}
+    SubCacheA_7C764(const SubCacheA_7C764 &o) { ((void (*)(void *, const void *))func_000D1C10)(this, &o); }
+};
+struct SubCacheB_7C764 {
+    u8 data[0x10];
+    SubCacheB_7C764() {}
+    SubCacheB_7C764(const SubCacheB_7C764 &o) { ((void (*)(void *, const void *))func_0007B64C)(this, &o); }
+};
+struct CacheObj_7C764_150 {
+    s32 f00;
+    float f04;
+    SubCacheA_7C764 f08;
+    SubCacheA_7C764 f2C;
+    SubCacheB_7C764 f50;
+    CacheObj_7C764_150(void *p) { func_000D2918(this, p); }
+    CacheObj_7C764_150(const CacheObj_7C764_150 &o) : f00(o.f00), f04(o.f04), f08(o.f08), f2C(o.f2C), f50(o.f50) {}
+};
+struct Owner_7C764_150 {
+    u8 pad[0x40];
+    u8 f40[0x1C];
+    s32 f5C;
+    u8 pad60[0x14C - 0x60];
+    float f14C;
+    u8 pad150[0x190 - 0x150];
+    s32 sema;
+};
+struct Obj_7C764_150 {
+    Owner_7C764_150 *owner;
+    s32 state;
+    CacheObj_7C764_150 *f08;
+    CacheObj_7C764_150 *f0C;
+    u8 pad10[0x28 - 0x10];
+    s32 f28;
+    s32 f2C;
+    s32 GetRange(u32 a, u32 *b, u32 *c) { return func_0007A028(this, a, b, c); }
+    void SetFlag(u32 arg1, bool flag);
+};
+void Obj_7C764_150::SetFlag(u32 arg1, bool flag) {
+    s32 res = GetRange(arg1, (u32 *)&f28, (u32 *)&f2C);
+    s32 f5C = owner->f5C + 4;
+    if (flag) {
+        sceKernelWaitSema(owner->sema, 1, 0);
+        if (state < 4 && f0C == 0) {
+            if (f08 != 0 && state >= 2) {
+                f0C = new CacheObj_7C764_150(*f08);
+            } else {
+                f0C = new CacheObj_7C764_150(this);
+            }
+        }
+        sceKernelSignalSema(owner->sema, 1);
+        if (f0C != 0) {
+            func_000D2BB0(f0C, res, f5C);
+            if (state < 2) {
+                func_000D2C4C(f0C, res, f5C, f28, f2C);
+            }
+            if (state < 3) {
+                ((Obj_7B554 *)f0C)->Setup((Cfg_7B554 *)owner->f40, arg1, owner->f14C);
+            }
+            if (state < 4) {
+                func_000D2F70(f0C, owner);
+            }
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 282
