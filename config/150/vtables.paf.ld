@@ -1358,3 +1358,7 @@ func_000C786C = _ZN19PhHandler_C786C_1506HandleEPN3paf7PhEventE;
 func_00071190 = _ZN8TH_711909RunTimersEv;
 func_000D3E2C = _ZN13Obj_D3E2C_1509GetOffsetEjPf;
 func_000D527C = _ZN18JobQueue_D527C_1507ProcessEv;
+func_00071258 = _ZN8TH_7125812UpdateTimersEv;
+func_0007A65C = _ZN9Obj_7A65C9DrawVertsEPK10Vec3_7A65CiiPv;
+func_0007AF84 = _ZN9Obj_7AF847MeasureEffff;
+func_0007C294 = _ZN9Obj_7C2949FindRangeEiiijPjS0_;

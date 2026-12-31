@@ -6621,9 +6621,89 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000440BC);
 INCLUDE_RODATA("nonmatchings/pafmini_0346A8", D_000D7678);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_0005D8F8(s32);
+struct Timer_5D034 {
+    u8 pad00[0x1C];
+    s32 unk1C;
+    s32 unk20;
+    bool IsStopped() const { return unk1C == 2; }
+    bool IsExpired() const {
+        int expired = 0;
+        if (IsStopped() && (unk20 & 0xFF00) == 0) {
+            expired = 1;
+        }
+        return expired;
+    }
+    void Update(float dt) { ((void (*)(void *, float))func_00051894)(this, dt); }
+};
+struct TimerSlot_5D034 {
+    u32 id;
+    Timer_5D034 timer;
+    void (*cb)(void *, void *, u32, void *);
+    void *arg;
+};
+struct TNode_5D034 {
+    TNode_5D034 *prev;
+    TNode_5D034 *next;
+    TimerSlot_5D034 val;
+};
+struct TIter_5D034 {
+    TNode_5D034 *n;
+    TIter_5D034() {}
+    TIter_5D034(TNode_5D034 *x) : n(x) {}
+    TIter_5D034(const TIter_5D034 &o) : n(o.n) {}
+    ~TIter_5D034() {}
+    TIter_5D034 operator--(int) { TIter_5D034 t(*this); n = n->prev; return t; }
+    bool operator!=(const TIter_5D034 &o) const { return n != o.n; }
+    TimerSlot_5D034 &operator*() const { return n->val; }
+};
+extern "C" void ***func_00044880(void ***, void *, void **);
+struct TList_5D034 {
+    TNode_5D034 *head;
+    s32 count;
+    TIter_5D034 begin() const { return TIter_5D034(head->next); }
+    TIter_5D034 end() const { return TIter_5D034(head); }
+    bool empty() const { return count == 0; }
+};
+struct TH_5D034 {
+    u8 pad00[0x12];
+    u16 flags12;
+    u8 pad14[0x18C];
+    TList_5D034 timers;
+    s32 unk1A8;
+    TIter_5D034 cur;
+    s32 UpdateTimers();
+};
+s32 TH_5D034::UpdateTimers() {
+    if (flags12 & 1) {
+        return 1;
+    }
+    cur = timers.end();
+    while (cur-- != timers.begin()) {
+        if ((*cur).timer.IsExpired()) {
+            TIter_5D034 out;
+            TIter_5D034 arg(cur);
+            TList_5D034 *tl = &timers;
+            ((void (*)(TIter_5D034 *, void *, TIter_5D034 *))func_00044880)(&out, tl, &arg);
+            cur = out;
+            if (tl->empty()) {
+                ((void (*)(void *))func_0005D8F8)(this);
+            }
+        } else {
+            (*cur).timer.Update(1.0f);
+        }
+    }
+    cur = TIter_5D034(0);
+    return 0;
+}
+/* two zero words after the literal: the empty offset/typeinfo header of the vtable that follows */
+extern "C" const u32 D_000F1CE0_pad[2] = {0, 0};
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005D034);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 paf::PhHandler::PauseTimerAll() {
     s32 temp_v0;
     s32 var_a1;
@@ -12884,7 +12964,62 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D604);
 #endif
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Vec3_663F8 {
+    float x, y, z;
+};
+struct Item_663F8 {
+    void *tex;
+    float w;
+    float u;
+    float v;
+};
+struct Obj_663F8 {
+    s32 f00;
+    u32 count;
+    Item_663F8 *arr;
+    float f0C;
+    float sy;
+    float sz;
+    float f18;
+    float f1C;
+    float f20;
+    s32 DrawVerts(const Vec3_663F8 *pos, s32 vtype, s32 vcount, void *verts);
+};
+s32 Obj_663F8::DrawVerts(const Vec3_663F8 *pos, s32 vtype, s32 vcount, void *verts) {
+    Vec3_663F8 tr;
+    tr.x = pos->x + f18;
+    tr.y = pos->y;
+    tr.z = pos->z;
+    sceGumTranslate(&tr);
+    ((void (*)(s32))sceGuEnable)(9);
+    for (u32 i = 0; i < count; i++) {
+        Item_663F8 *it = &arr[i];
+        if (it->w > 0.0f) {
+            if (it->tex == 0 || ((s32 (*)(void *, float, float, float, float))func_0008EC24)(it->tex, it->u, f1C, it->v, f20) != 0) {
+                return 0;
+            }
+            Vec3_663F8 sc;
+            Vec3_663F8 tr2;
+            sceGumPushMatrix();
+            tr2.x = it->w;
+            tr2.y = sy;
+            tr2.z = sz;
+            sc = tr2;
+            sceGumScale(&sc);
+            sceGumDrawArray(4, vtype, vcount, 0, verts);
+            sceGumPopMatrix();
+            if (i + 1 < count) {
+                tr2.x = it->w;
+                tr2.y = 0.0f;
+                tr2.z = 0.0f;
+                sceGumTranslate(&tr2);
+            }
+        }
+    }
+    return 1;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000663F8);
 #endif
 
@@ -12941,7 +13076,81 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004D818);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000648F8);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00066800);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Entry_66D20 {
+    struct {
+        u8 pad0[0x18];
+        s32 f18;
+    } *p;
+    float f04;
+    float f08;
+    float f0C;
+};
+struct Obj_66D20 {
+    s32 f00;
+    u32 count;
+    Entry_66D20 *entries;
+    u8 pad0C[0x0C];
+    float f18;
+    float Measure(float arg1, float arg2, float arg3, float arg4);
+};
+float Obj_66D20::Measure(float arg1, float arg2, float arg3, float arg4) {
+    if (arg2 > 0.0f && arg3 < 0.0f) {
+        float d = (arg2 < -arg3) ? arg2 : -arg3;
+        arg1 -= d;
+        arg3 -= d;
+        f18 = d;
+    }
+    u32 i;
+    float cur = arg3;
+    for (i = 0; i < count; i++) {
+        Entry_66D20 *e = &entries[i];
+        if (e->p == 0) {
+            continue;
+        }
+        s32 n = e->p->f18;
+        float w = (float)(n - 2) * arg4;
+        float next;
+        if (cur < -w) {
+            next = w + cur;
+            arg3 += w;
+            e->f04 = 0.0f;
+        } else if (arg1 - arg2 < cur) {
+            next = w + cur;
+            e->f04 = 0.0f;
+        } else {
+            float inv = 1.0f / (float)n;
+            float span = 1.0f - (inv + inv);
+            float u0;
+            float u1;
+            e->f04 = w;
+            if (cur < 0.0f) {
+                next = w + cur;
+                arg3 -= cur;
+                e->f04 = next;
+                u0 = span * (-cur / w);
+            } else {
+                next = w + cur;
+                u0 = 0.0f;
+            }
+            if (arg1 < next) {
+                float d = (arg1 + arg2 < next) ? arg2 : (next - arg1);
+                float over = (next - arg1) + d;
+                e->f04 -= over;
+                u1 = 1.0f - (span * over) / w;
+            } else {
+                u1 = 1.0f;
+            }
+            e->f08 = u0 + inv;
+            e->f0C = (u1 - inv) - (u0 + inv);
+        }
+        cur = next;
+    }
+    return arg3;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00066D20);
 #endif
 
@@ -13306,7 +13515,67 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0004EC48);
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000679B0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00065F6C);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Glyph_68030 {
+    s32 x;
+    s16 l;
+    s16 r;
+};
+struct Sub_68030 {
+    u8 pad00[0x38];
+    u32 f38;
+    u8 pad3C[0x24];
+    s32 f60;
+};
+struct Obj_68030 {
+    Sub_68030 *sub;
+    u8 pad04[0x0C];
+    u32 f10;
+    u32 f14;
+    s32 f18;
+    Glyph_68030 *arr;
+    u32 f20;
+    s32 FindRange(s32 mode, s32 x0, s32 w, u32 startIdx, u32 *outFirst, u32 *outLast);
+};
+s32 Obj_68030::FindRange(s32 mode, s32 x0, s32 w, u32 startIdx, u32 *outFirst, u32 *outLast) {
+    s32 pad = 0;
+    if (mode == 1) {
+        pad = sub->f60;
+    }
+    if (startIdx < f10 || startIdx > f14) {
+        return 0;
+    }
+    u32 idx = startIdx - f10;
+    while (idx != 0) {
+        if (idx < f20 - 1 && x0 + arr[idx].x + arr[idx].r + pad < 0) {
+            break;
+        }
+        idx--;
+    }
+    while (idx < f20 - 1) {
+        if (x0 + arr[idx].x + arr[idx].r + pad >= 0) {
+            break;
+        }
+        idx++;
+    }
+    *outFirst = f10 + idx;
+    x0 -= w;
+    while (idx < f20 - 1) {
+        if (x0 + arr[idx].x + arr[idx].l - pad > 0) {
+            break;
+        }
+        idx++;
+    }
+    *outLast = f10 + idx;
+    s32 ret = 0;
+    if (*outFirst < *outLast || sub->f38 == *outLast) {
+        ret = 1;
+    }
+    return ret;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00068030);
 #endif
 

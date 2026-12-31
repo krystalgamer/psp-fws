@@ -2474,7 +2474,86 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C87BC);
 INCLUDE_RODATA("nonmatchings/paf_0C52B8", D_00199218);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000D5FD4(void *, float);
+extern "C" void func_00071B1C(s32);
+struct Timer_71258 {
+    u8 pad00[0x1C];
+    s32 unk1C;
+    s32 unk20;
+    bool IsStopped() const { return unk1C == 2; }
+    bool IsExpired() const {
+        int expired = 0;
+        if (IsStopped() && (unk20 & 0xFF00) == 0) {
+            expired = 1;
+        }
+        return expired;
+    }
+    void Update(float dt) { func_000D5FD4(this, dt); }
+};
+struct TimerSlot_71258 {
+    u32 id;
+    Timer_71258 timer;
+    void (*cb)(void *, void *, u32, void *);
+    void *arg;
+};
+struct TNode_71258 {
+    TNode_71258 *prev;
+    TNode_71258 *next;
+    TimerSlot_71258 val;
+};
+struct TIter_71258 {
+    TNode_71258 *n;
+    TIter_71258() {}
+    TIter_71258(TNode_71258 *x) : n(x) {}
+    TIter_71258(const TIter_71258 &o) : n(o.n) {}
+    ~TIter_71258() {}
+    TIter_71258 operator--(int) { TIter_71258 t(*this); n = n->prev; return t; }
+    bool operator!=(const TIter_71258 &o) const { return n != o.n; }
+    TimerSlot_71258 &operator*() const { return n->val; }
+};
+extern "C" void ***func_000C8F80(void ***, void *, void **);
+struct TList_71258 {
+    TNode_71258 *head;
+    s32 count;
+    TIter_71258 begin() const { return TIter_71258(head->next); }
+    TIter_71258 end() const { return TIter_71258(head); }
+    bool empty() const { return count == 0; }
+};
+struct TH_71258 {
+    u8 pad00[0x12];
+    u16 flags12;
+    u8 pad14[0x18C];
+    TList_71258 timers;
+    s32 unk1A8;
+    TIter_71258 cur;
+    s32 UpdateTimers();
+};
+s32 TH_71258::UpdateTimers() {
+    if (flags12 & 1) {
+        return 1;
+    }
+    cur = timers.end();
+    while (cur-- != timers.begin()) {
+        if ((*cur).timer.IsExpired()) {
+            TIter_71258 out;
+            TIter_71258 arg(cur);
+            TList_71258 *tl = &timers;
+            ((void (*)(TIter_71258 *, void *, TIter_71258 *))func_000C8F80)(&out, tl, &arg);
+            cur = out;
+            if (tl->empty()) {
+                ((void (*)(void *))func_00071B1C)(this);
+            }
+        } else {
+            (*cur).timer.Update(1.0f);
+        }
+    }
+    cur = TIter_71258(0);
+    return 0;
+}
+/* two zero words after the literal: the empty offset/typeinfo header of the vtable that follows */
+extern "C" const u32 D_0011B128_pad[2] = {0, 0};
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_00071258);
 #endif
 
@@ -8608,7 +8687,62 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D1D44);
 #endif
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Vec3_7A65C {
+    float x, y, z;
+};
+struct Item_7A65C {
+    void *tex;
+    float w;
+    float u;
+    float v;
+};
+struct Obj_7A65C {
+    s32 f00;
+    u32 count;
+    Item_7A65C *arr;
+    float f0C;
+    float sy;
+    float sz;
+    float f18;
+    float f1C;
+    float f20;
+    s32 DrawVerts(const Vec3_7A65C *pos, s32 vtype, s32 count, void *verts);
+};
+s32 Obj_7A65C::DrawVerts(const Vec3_7A65C *pos, s32 vtype, s32 vcount, void *verts) {
+    Vec3_7A65C tr;
+    tr.x = pos->x + f18;
+    tr.y = pos->y;
+    tr.z = pos->z;
+    sceGumTranslate(&tr);
+    ((void (*)(s32))sceGuEnable)(9);
+    for (u32 i = 0; i < count; i++) {
+        Item_7A65C *it = &arr[i];
+        if (it->w > 0.0f) {
+            if (it->tex == 0 || ((s32 (*)(void *, float, float, float, float))func_0011D2A8)(it->tex, it->u, f1C, it->v, f20) != 0) {
+                return 0;
+            }
+            Vec3_7A65C sc;
+            Vec3_7A65C tr2;
+            sceGumPushMatrix();
+            tr2.x = it->w;
+            tr2.y = sy;
+            tr2.z = sz;
+            sc = tr2;
+            sceGumScale(&sc);
+            sceGumDrawArray(4, vtype, vcount, 0, verts);
+            sceGumPopMatrix();
+            if (i + 1 < count) {
+                tr2.x = it->w;
+                tr2.y = 0.0f;
+                tr2.z = 0.0f;
+                sceGumTranslate(&tr2);
+            }
+        }
+    }
+    return 1;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007A65C);
 #endif
 
@@ -8665,7 +8799,81 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D1F58);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000789B4);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007AA64);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Entry_7AF84 {
+    struct {
+        u8 pad0[0x18];
+        s32 f18;
+    } *p;
+    float f04;
+    float f08;
+    float f0C;
+};
+struct Obj_7AF84 {
+    s32 f00;
+    u32 count;
+    Entry_7AF84 *entries;
+    u8 pad0C[0x0C];
+    float f18;
+    float Measure(float arg1, float arg2, float arg3, float arg4);
+};
+float Obj_7AF84::Measure(float arg1, float arg2, float arg3, float arg4) {
+    if (arg2 > 0.0f && arg3 < 0.0f) {
+        float d = (arg2 < -arg3) ? arg2 : -arg3;
+        arg1 -= d;
+        arg3 -= d;
+        f18 = d;
+    }
+    u32 i;
+    float cur = arg3;
+    for (i = 0; i < count; i++) {
+        Entry_7AF84 *e = &entries[i];
+        if (e->p == 0) {
+            continue;
+        }
+        s32 n = e->p->f18;
+        float w = (float)(n - 2) * arg4;
+        float next;
+        if (cur < -w) {
+            next = w + cur;
+            arg3 += w;
+            e->f04 = 0.0f;
+        } else if (arg1 - arg2 < cur) {
+            next = w + cur;
+            e->f04 = 0.0f;
+        } else {
+            float inv = 1.0f / (float)n;
+            float span = 1.0f - (inv + inv);
+            float u0;
+            float u1;
+            e->f04 = w;
+            if (cur < 0.0f) {
+                next = w + cur;
+                arg3 -= cur;
+                e->f04 = next;
+                u0 = span * (-cur / w);
+            } else {
+                next = w + cur;
+                u0 = 0.0f;
+            }
+            if (arg1 < next) {
+                float d = (arg1 + arg2 < next) ? arg2 : (next - arg1);
+                float over = (next - arg1) + d;
+                e->f04 -= over;
+                u1 = 1.0f - (span * over) / w;
+            } else {
+                u1 = 1.0f;
+            }
+            e->f08 = u0 + inv;
+            e->f0C = (u1 - inv) - (u0 + inv);
+        }
+        cur = next;
+    }
+    return arg3;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007AF84);
 #endif
 
@@ -9035,7 +9243,67 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000D3388);
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007BC14);
 
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007A028);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Glyph_7C294 {
+    s32 x;
+    s16 l;
+    s16 r;
+};
+struct Sub_7C294 {
+    u8 pad00[0x38];
+    u32 f38;
+    u8 pad3C[0x24];
+    s32 f60;
+};
+struct Obj_7C294 {
+    Sub_7C294 *sub;
+    u8 pad04[0x0C];
+    u32 f10;
+    u32 f14;
+    s32 f18;
+    Glyph_7C294 *arr;
+    u32 f20;
+    s32 FindRange(s32 mode, s32 x0, s32 w, u32 startIdx, u32 *outFirst, u32 *outLast);
+};
+s32 Obj_7C294::FindRange(s32 mode, s32 x0, s32 w, u32 startIdx, u32 *outFirst, u32 *outLast) {
+    s32 pad = 0;
+    if (mode == 1) {
+        pad = sub->f60;
+    }
+    if (startIdx < f10 || startIdx > f14) {
+        return 0;
+    }
+    u32 idx = startIdx - f10;
+    while (idx != 0) {
+        if (idx < f20 - 1 && x0 + arr[idx].x + arr[idx].r + pad < 0) {
+            break;
+        }
+        idx--;
+    }
+    while (idx < f20 - 1) {
+        if (x0 + arr[idx].x + arr[idx].r + pad >= 0) {
+            break;
+        }
+        idx++;
+    }
+    *outFirst = f10 + idx;
+    x0 -= w;
+    while (idx < f20 - 1) {
+        if (x0 + arr[idx].x + arr[idx].l - pad > 0) {
+            break;
+        }
+        idx++;
+    }
+    *outLast = f10 + idx;
+    s32 ret = 0;
+    if (*outFirst < *outLast || sub->f38 == *outLast) {
+        ret = 1;
+    }
+    return ret;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0007C294);
 #endif
 

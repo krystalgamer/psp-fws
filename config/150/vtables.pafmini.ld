@@ -1101,3 +1101,7 @@ func_0004CC50 = _ZN20PhSTextStyle_Ctor150C1Ef;
 func_0005CF6C = _ZN8TH_5CF6C9RunTimersEv;
 func_0004F6EC = _ZN13Obj_4F6EC_1509GetOffsetEjPf;
 func_00050B3C = _ZN18JobQueue_50B3C_1507ProcessEv;
+func_0005D034 = _ZN8TH_5D03412UpdateTimersEv;
+func_000663F8 = _ZN9Obj_663F89DrawVertsEPK10Vec3_663F8iiPv;
+func_00066D20 = _ZN9Obj_66D207MeasureEffff;
+func_00068030 = _ZN9Obj_680309FindRangeEiiijPjS0_;
