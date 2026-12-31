@@ -2608,7 +2608,37 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001B9C);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_00020210);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002234);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_000205CC);
+
+extern "C" const float D_000205CC; /* 100.0f */
+extern "C" void func_000022EC(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+extern "C" void func_00002234(SuPageCtx *arg0) {
+    if (arg0 == 0) {
+        return;
+    }
+    paf::PhWidget *page = arg0->host->GetView24()->PageRoot((const char *) &D_0001F618);
+    if (__builtin_expect(page != NULL, 0)) {
+        page->SetTimeout(0x1F9, D_000205CC, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000022EC, (void *) arg0);
+    }
+}
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0002021C);
+
+extern "C" const float D_0002021C; /* 100.0f */
+extern "C" void func_00002234(SuPageCtx *arg0) {
+    if (arg0 == 0) {
+        return;
+    }
+    paf::PhWidget *page = arg0->host->GetView24()->PageRoot((const char *) &D_0001F618);
+    if (__builtin_expect(page != NULL, 0)) {
+        page->SetTimeout(0x1F9, D_0002021C, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00001EA4, (void *) arg0);
+    }
+}
 #endif
 
 #if FW_VERSION == 103
@@ -3434,7 +3464,29 @@ void func_00002A08(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00002A08);
+void func_00002A08(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
+    s32 idx;
+    Class_00020098 *l;
+
+    if (o == 0) {
+        w->KillTimerCB(0xDC);
+        return;
+    }
+    if (o->unk51 != 0) {
+        w->KillTimerCB(0xDC);
+        return;
+    }
+    l = (Class_00020098 *)o->pageMgr;
+    idx = -1;
+    if (o->list->itemCount != 0) {
+        idx = o->list->curIndex;
+    }
+    SuStateObj *e = (SuStateObj *) func_0000FC80(l, idx);
+    if (e != 0 && func_0000BDF0(e) != 0) {
+        func_00002A98(w, (SdCtx2A98 *)o);
+        w->KillTimerCB(0xDC);
+    }
+}
 #endif
 
 #if FW_VERSION < 103

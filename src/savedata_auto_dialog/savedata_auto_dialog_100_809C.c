@@ -251,7 +251,41 @@ run:
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_00008434);
+extern "C" void func_00002AD0(s32 a);
+void func_00008434(SuPageCtx *arg0) {
+    if ((s32)arg0->unk58 >= 3) {
+        goto run;
+    }
+    return;
+run:
+    switch (func_00001870((void *)arg0)) {
+    case 5: {
+        void *w18 = arg0->jobMgr;
+        s32 job = Job_Start(0, (void (*)())&func_000087CC, (void *)arg0, -1, -1, (void (*)())&func_00008814);
+        func_0000AFC4(w18, job);
+        func_0000B084((struct SdMgrB084 *)arg0->jobMgr, job, 2);
+        return;
+    }
+    case 6:
+    case 7: {
+        func_00002AD0(0);
+        paf::PhScene *root = arg0->host->GetView24()->PageRoot(D_0001FD5C);
+        if (root != NULL) {
+            SuHost *v1c = arg0->host;
+            s32 txt = scePaf_BB3CBD19((s32)v1c->GetView24(), &D_0001FD6C, -1);
+            struct { Str_00003AAC s; s32 pad[6]; } sp;
+            sp.s.buf = (u16 *)&PRX_ZERO;
+            sp.s.len = 0;
+            sp.s.Assign((const u16 *)txt);
+            func_0000CB64((SuStateObj *)arg0->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_000086F8, 5, 1, (s32)arg0);
+        }
+        return;
+    }
+    default:
+        func_0000757C((s32)arg0);
+        return;
+    }
+}
 #endif
 
 #if FW_VERSION < 150

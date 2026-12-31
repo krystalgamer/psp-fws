@@ -2059,8 +2059,10 @@ void func_0000817C(struct Sd817C *o);
 void func_00008274(SuPageCtx *arg0);
 struct Obj82F8;
 void func_000082F8(struct Obj82F8 *g, s32 a);
-#if FW_VERSION < 201
+#if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
 void func_00008434(SuPageCtx *);
+#elif FW_VERSION >= 102 && FW_VERSION < 150
+void func_00008434(SuPageCtx *arg0);
 #else
 s32 func_00008434(s32);
 #endif
