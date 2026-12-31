@@ -601,7 +601,7 @@ end:
 INCLUDE_ASM("nonmatchings/mgr_seed2", sceMgrMSInvalidateICV);
 #endif
 
-#if FW_VERSION <= 151
+#if FW_VERSION < 201
 s32 sceMgrMSWriteSeqPage(s32 fd, u8 *buf) {
     s32 *seqBlk = g_mgrMsCtrl.info.map.seqBlk;
     s32 idx;
@@ -726,7 +726,6 @@ loop_top:
                 if (ret != (s32)0x80505003) {
                     goto unlock;
                 }
-bad_blk:
                 seqBlk[idx] = -1;
                 pos = 0;
                 idx ^= 1;
@@ -744,7 +743,11 @@ bad_blk:
                     goto unlock;
                 }
                 if (ret == (s32)0x80505003) {
-                    goto bad_blk;
+                    seqBlk[idx] = -1;
+                    pos = 0;
+                    idx ^= 1;
+                    eraseBlk = seqBlk[idx];
+                    goto loop_top;
                 }
             }
         }
@@ -759,7 +762,9 @@ unlock:
     func_0000608C();
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/mgr_seed2", sceMgrMSWriteSeqPage);
 #endif
 
