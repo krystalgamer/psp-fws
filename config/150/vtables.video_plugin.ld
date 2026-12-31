@@ -126,6 +126,7 @@ func_0000F5F8 = _ZN7ObjF5F811Method_F5F8Ev;
 func_00011418_h = _ZN7ObjF94411Method_F944Ev;
 func_0001A7E8 = func_00018550;
 func_0003A1B0 = func_000365B8;
+func_00013BA8 = _ZN9Self13BA812Method_13BA8Ev;
 func_00015334 = _ZN13VideoStateObj12SetTimeSpinsEjPN3paf6PhSpinES2_S2_;
 func_00028F68 = func_0002B0C4_v150;
 func_00028FA4 = func_0002B148;
