@@ -5,6 +5,8 @@
 /* cflags[151,152]: -O2 -frename-registers -mext */
 /* cflags[100,102,103,150]: -O2 -frename-registers -mulsw */
 /* cflags: -O2 -frename-registers */
+/* -mext in 1.51/1.52: scePowerRegisterCallback tests a bit field with a compiler-made `ext` (0x358 in 1.51,
+   0x378 in 1.52) where 1.50, built without the flag, has a shift and mask; as in threadman 1.51/1.52 */
 #include "common.h"
 #include "k1.h"
 #include "power_decls.h"
