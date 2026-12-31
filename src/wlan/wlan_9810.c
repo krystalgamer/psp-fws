@@ -881,7 +881,7 @@ s32 func_0000D2F4(SceWlanMac *dev, s32 flag, WlanScanParam06 *param) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/wlan_9810", func_0000B85C);
+INCLUDE_ASM("nonmatchings/wlan_9810", func_0000B174);
 #endif
 
 #if FW_VERSION < 152
