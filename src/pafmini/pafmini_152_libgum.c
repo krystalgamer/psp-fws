@@ -451,7 +451,28 @@ void func_000E3C9C(const ScePspFVector3 *eye, const ScePspFVector3 *center,
 	return;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgum", func_000E434C);
+ScePspFVector4 *func_000E434C(ScePspFVector4 *xyzq, const ScePspFVector3 *pos)
+{
+	ScePspFMatrix4 tm;
+	ScePspFVector4 tv;
+	float q;
+
+	if (D_00120EF8_v152[SCEGU_MATRIX_VIEW].cur!=NULL) {
+		{_sceGumMulMatrix(&tm, D_00120EF8_v152[SCEGU_MATRIX_PROJECTION].cur, D_00120EF8_v152[SCEGU_MATRIX_VIEW].cur);}
+	} else {
+		memcpy(&tm, D_00120EF8_v152[SCEGU_MATRIX_PROJECTION].cur, sizeof(ScePspFMatrix4));
+	}
+	if (D_00120EF8_v152[SCEGU_MATRIX_WORLD].cur!=NULL) {
+		{_sceGumMulMatrix(&tm, &tm, D_00120EF8_v152[SCEGU_MATRIX_WORLD].cur);}
+	}
+	_sceGumHomogeneousTransform(&tv, &tm, pos);
+	q = 1.0f / tv.w;
+	xyzq->x = tv.x * q;
+	xyzq->y = tv.y * q;
+	xyzq->z = tv.z * q;
+	xyzq->w = q;
+	return (xyzq);
+}
 
 void sceGuSetMatrix(int type, const ScePspFMatrix4 *matrix);
 
