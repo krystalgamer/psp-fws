@@ -464,7 +464,41 @@ void Class_000449D8::Method_33178() {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00032DE0);
+/* the rows of the control panel */
+extern "C" const PanelRow D_00044848[3];
+
+s32 Obj_32DE0::Method_32DE0(u32 idx) {
+    Obj_32DE0 *self = this;
+    if (idx >= 3) {
+        return -1;
+    }
+    s32 lo = D_00044848[idx].lo;
+    s32 hi = D_00044848[idx].hi;
+    s32 res = -1;
+    while (le_32DE0(lo, hi)) {
+        s32 mid = lo + ((hi - lo) >> 1);
+        float target = self->f50C;
+        s32 next = mid + 1;
+        if (self->items[mid]->getX() < target) {
+            if (mid == D_00044848[idx].hi) {
+                res = mid;
+                break;
+            }
+            if (target <= self->items[next]->getX()) {
+                res = mid;
+                break;
+            }
+            lo = next;
+        } else {
+            if (mid == D_00044848[idx].lo) {
+                res = mid;
+                break;
+            }
+            hi = mid - 1;
+        }
+    }
+    return res;
+}
 
 s32 Panel32EAC::Method_32EAC(Ev32EAC *ev) {
     Panel32EAC *self = this;
@@ -950,7 +984,23 @@ extern "C" {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_000339C4);
+void Obj_339C4::Method_339C4(u32 idx) {
+    Obj_339C4 *self = this;
+    if (idx >= 19) return;
+    self->f4B0 = idx;
+    paf::PhWidget *w = self->items[idx];
+    if (__builtin_expect(w != 0, 0)) {
+        ((Widget_339C4 *)w)->vB8(0, 0);
+        for (u32 i = 0; i < 3; i++) {
+            if ((s32)idx >= D_00044848[i].lo && (s32)idx <= D_00044848[i].hi) {
+                self->f510 = i;
+                break;
+            }
+        }
+        vec4 pos = self->items[idx]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        self->f50C = pos.x;
+    }
+}
 
 void func_00033AA0(VideoDispRect *arg0, VideoQuad4 *arg1_, VideoQuad4 *arg2_, VideoQuad4 *arg3_, VideoQuad4 *arg4_) {
     arg0->rect[0].w[0] = arg1_->w[0];

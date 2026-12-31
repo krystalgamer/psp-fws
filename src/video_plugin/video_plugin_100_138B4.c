@@ -3,8 +3,8 @@
 /* cflags[150]: -O2 -ffunction-sections */
 /* cflags[103]: -O2 -ffunction-sections */
 /* cflags[100]: -O2 -ffunction-sections */
-/* cst[100]: unmerged */
-/* cst4[100]: first */
+/* cst[100,103,150,152]: unmerged */
+/* cst4[100,103,150,152]: first */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "video_plugin_decls.h"
@@ -17,7 +17,7 @@ typedef struct { u8 pad[0x10]; u8 x10; } W5;
 extern W4 D_00045B50;
 extern "C" void func_00014684(void *, void *, float *);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_000138B4(W4 *s) {
     float v[4];
     D_00045B50 = *s;
@@ -29,13 +29,7 @@ extern "C" void func_000138B4(W4 *s) {
         func_00014684((W5 *) D_00045B40, &D_00045B50, v);
     }
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_000138B4);
-#endif
-
-#if FW_VERSION < 201
 Class_00042AC0::Class_00042AC0(s32 arg1) : Class_00042AE0(arg1, (s32) &D_000427C0, 1, 3), unk20(0), unk24(0), unk28(0), unk2C(0), unk30(0), unk34(0), unk38(0), unk3C(0), unk40(0), unk44(0), unk48(0), unk4C(0), unk50(0), unk54(0), unk58(0), unk5C(0), unk60(0), unk64(0), unk68(0), unk6C(0), unk70(0), unk74(0), unk78(0), unk7C(0), unk80(0), unk84(0), unk88(0), unk8C(0), unk94(0), unkB0(0), unkB4(0) {
 }
 
@@ -76,7 +70,7 @@ s32 func_00013B44(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_00042784);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_00042788);
@@ -90,7 +84,9 @@ INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_00042794);
 INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_00042798);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_0004279C);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427A0);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000427A4);
@@ -432,7 +428,38 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00015CE0);
 
 #if FW_VERSION == 103 || FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00013BA8);
+#endif
 
+#if FW_VERSION == 103
+extern "C" void func_000144B8(struct Ui144B8 *obj) {
+    if (obj->player == 0 || obj->unk14 == 0) {
+        return;
+    }
+    obj->unkB0 = func_0000ED38((s32) obj->player);
+    float total = (float) (u32) func_0000EB70((Obj0E84C *) obj->player);
+    if (obj->unk40 != 0 || obj->unk44 != 0 || obj->unk48 != 0) {
+        func_000152E8((VideoStateObj *)(obj), func_0000EC0C((s32) obj->player));
+        func_00015334((s32) obj, (u32) (total / 90000.0f), obj->unk5C, obj->unk60, obj->unk64);
+    }
+    if (obj->spin != 0) {
+        paf::PhSpin *spin = obj->spin;
+        spin->SetMaxSelected(func_0000ED7C((s32) obj->player));
+        spin = obj->spin;
+        spin->SetSelected(func_0000E8E8((s32) obj->player));
+    }
+    if (obj->progress != 0) {
+        float cur = (float) (u32) func_0000EC0C((s32) obj->player);
+        obj->progress->SetValue(0.0f);
+        obj->progress->SetMaxValue(total);
+        if (cur > total) {
+            cur = total;
+        }
+        obj->progress->SetValue(cur);
+    }
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_000144B8);
 #endif
 
@@ -510,7 +537,7 @@ struct Obj14A1C {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void Obj14A1C::Method_14A1C() {
     this->m8C = 0;
     float f = 1.0f;
@@ -547,7 +574,7 @@ void Obj14A1C::Method_14A1C() {
 }
 #endif
 
-#if FW_VERSION == 103 || FW_VERSION == 152
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00014A1C);
 #endif
 
@@ -780,7 +807,7 @@ void func_00015014(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_00015078(paf::PhWidget *w) {
     vec4 v;
     if (D_00045B60 == 0) return;
@@ -802,7 +829,7 @@ extern "C" void func_00015078(paf::PhWidget *w) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00015078);
 #endif
 
@@ -824,7 +851,7 @@ static inline vec4 mkvec4_1518C(float x, float y, float z, float w) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_0001518C(struct Obj1518C *obj, s32 a1) {
     u32 cur = (u32)a1;
     if (obj->m20 == 0) return;
@@ -844,7 +871,7 @@ extern "C" void func_0001518C(struct Obj1518C *obj, s32 a1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_0001518C);
 #endif
 

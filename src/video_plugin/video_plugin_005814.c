@@ -20,14 +20,18 @@ extern "C++" { vec4 clamp4(vec4 const &, float, float); }
 extern "C" const float D_00040E88[4];
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00043F1C);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00045EF4);
+#endif
+
+#if FW_VERSION < 201
 extern "C" void func_0000581C(void *arg0, vec4 const &v) {
     *(vec4 *)((u8 *)arg0 + 0x210) = clamp4(v, 0.0f, D_00040E88[0]);
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000581C);
 #endif
 
 #if FW_VERSION == 100
@@ -2012,13 +2016,126 @@ INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041668);
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041670);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000A934);
+#if FW_VERSION == 103
+struct WidA934 : paf::PhWidget {
+    const vec4 &getPos320() const { return *(const vec4 *)&unk320; }
+};
 
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000AC14);
+struct ObjA934 {
+    u8 pad0[0x14];
+    WidA934 *m14;
+    u8 pad18[8];
+    s32 m20;
+    WidA934 *m24;
+    WidA934 *m28;
+    u8 pad2C[4];
+    vec4 pos30;
+    vec4 pos40;
+    WidA934 *m50;
+    u8 pad54[0xC];
+    vec4 pos60;
+    s32 m70;
+    void Method_A934();
+};
+
+struct ObjB26C;
+
+struct ObjBA7C;
+
+struct ObjB050;
+
+extern "C" void func_0000B050(void *, s32, ObjB050 *);
+
+extern "C" void func_0000B26C(ObjB26C *, WidA934 *);
+
+extern "C" void func_0000BA7C(ObjBA7C *, WidA934 *);
+
+extern "C" const f32 D_000418D8;
+
+
+#define FIND_TYPE_A934(field, name, typefn) do { \
+    const char *_nm = name; \
+    this->field = (this->m14->FindChild(_nm, 0) != 0 && \
+                   this->m14->FindChild(_nm, 0)->vIsInherit((const char *)typefn()) != 0) \
+                  ? ((WidA934 *)this->m14->FindChild(_nm, 0)) : 0; \
+} while (0)
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 150
+struct WidA934 : paf::PhWidget {
+    const vec4 &getPos320() const { return *(const vec4 *)&unk320; }
+};
+
+struct ObjA934 {
+    u8 pad0[0x14];
+    WidA934 *m14;
+    u8 pad18[8];
+    s32 m20;
+    WidA934 *m24;
+    WidA934 *m28;
+    u8 pad2C[4];
+    vec4 pos30;
+    vec4 pos40;
+    WidA934 *m50;
+    u8 pad54[0xC];
+    vec4 pos60;
+    s32 m70;
+    void Method_A934();
+};
+
+struct ObjB26C;
+
+struct ObjBA7C;
+
+struct ObjB050;
+
+extern "C" void func_0000B050(void *, s32, ObjB050 *);
+
+extern "C" void func_0000B26C(ObjB26C *, WidA934 *);
+
+extern "C" void func_0000BA7C(ObjBA7C *, WidA934 *);
+
+extern "C" const f32 D_000418D8;
+
+
+#define FIND_TYPE_A934(field, name, typefn) do { \
+    const char *_nm = name; \
+    this->field = (this->m14->FindChild(_nm, 0) != 0 && \
+                   this->m14->FindChild(_nm, 0)->vIsInherit((const char *)typefn()) != 0) \
+                  ? ((WidA934 *)this->m14->FindChild(_nm, 0)) : 0; \
+} while (0)
+
+void ObjA934::Method_A934() {
+    this->m20 = D_00045A78;
+    FIND_TYPE_A934(m24, "ModeInfoBase", paf::PhPlane::WidgetType);
+    FIND_TYPE_A934(m28, "ModeInfoLabel", paf::PhText::WidgetType);
+    FIND_TYPE_A934(m50, "ModeInfoIcon", paf::PhPlane::WidgetType);
+    this->m70 = 0;
+    if (__builtin_expect(this->m28 != 0, 0)) {
+        this->m28->SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000B050, (void *)this);
+        this->pos40 = this->m28->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_000418D8));
+        *(bool *)&this->m28->unk1FE = false;
+        *(bool *)&this->m28->unk1FF = false;
+        this->m28->UpdateCameras();
+    }
+    if (__builtin_expect(this->m24 != 0, 0)) {
+        this->pos30 = this->m24->getPos320();
+        *(bool *)&this->m24->unk1FE = false;
+        *(bool *)&this->m24->unk1FF = false;
+        this->m24->UpdateCameras();
+    }
+    if (__builtin_expect(this->m50 != 0, 0)) {
+        this->pos60 = this->m50->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_000418D8));
+        *(bool *)&this->m50->unk1FE = false;
+        *(bool *)&this->m50->unk1FF = false;
+        this->m50->UpdateCameras();
+    }
+    func_0000B26C((ObjB26C *)this, this->m14);
+    func_0000BA7C((ObjBA7C *)this, this->m14);
+}
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 152
 struct WidA934 : paf::PhWidget {
     const vec4 &getPos320() const { return *(const vec4 *)&unk320; }
 };
@@ -2052,6 +2169,41 @@ extern "C" const f32 D_000418D8;
                    this->m14->FindChild(_nm, 0)->vIsInherit((const char *)typefn()) != 0) \
                   ? ((WidA934 *)this->m14->FindChild(_nm, 0)) : 0; \
 } while (0)
+#endif
+
+#if FW_VERSION == 103 || FW_VERSION == 152
+void ObjA934::Method_A934() {
+    this->m20 = D_00045A78;
+    FIND_TYPE_A934(m24, "ModeInfoBase", paf::PhPlane::WidgetType);
+    FIND_TYPE_A934(m28, "ModeInfoLabel", paf::PhText::WidgetType);
+    FIND_TYPE_A934(m50, "ModeInfoIcon", paf::PhPlane::WidgetType);
+    this->m70 = 0;
+    if (__builtin_expect(this->m28 != 0, 0)) {
+        this->m28->SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000B050, (void *)this);
+        this->pos40 = this->m28->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_000418D8));
+        *(bool *)&this->m28->unk1FE = false;
+        *(bool *)&this->m28->unk1FF = false;
+        this->m28->UpdateCameras();
+    }
+    if (__builtin_expect(this->m24 != 0, 0)) {
+        this->pos30 = this->m24->getPos320();
+        *(bool *)&this->m24->unk1FE = false;
+        *(bool *)&this->m24->unk1FF = false;
+        this->m24->UpdateCameras();
+    }
+    if (__builtin_expect(this->m50 != 0, 0)) {
+        this->pos60 = this->m50->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_000418D8));
+        *(bool *)&this->m50->unk1FE = false;
+        *(bool *)&this->m50->unk1FF = false;
+        this->m50->UpdateCameras();
+    }
+    func_0000B26C((ObjB26C *)this, this->m14);
+    func_0000BA7C((ObjBA7C *)this, this->m14);
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000AC14);
 #endif
 
 #if FW_VERSION == 100
@@ -2400,7 +2552,9 @@ INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418E4);
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418E8);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_000418EC);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B160);
 #endif
 
@@ -2416,7 +2570,11 @@ struct O_B160 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00044990);
+#endif
+
+#if FW_VERSION < 150
 s32 O_B160::Method_B160(s32 id) {
     O_B160 *o = this;
     if (id == -1) {
@@ -2449,16 +2607,220 @@ void func_0000B240(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B26C);
-#endif
+#if FW_VERSION == 103
+struct ObjB26C;
 
-#if FW_VERSION < 201
 struct RcB26C {
     virtual void v0();
     virtual void v4();
     s32 ref;
 };
+
+struct ObjB26C {
+    s32 w0;
+    paf::View *view;
+    u8 pad8[0x74 - 8];
+    WidA934 *m74;
+    u8 pad78[0x8C - 0x78];
+    RcB26C *texA[14];
+    RcB26C *texB[14];
+    u8 padFC[4];
+    vec4 pos100;
+    void Method_B26C(WidA934 *parent);
+};
+
+extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
+
+extern "C" const char D_000417F4[];
+
+extern "C" const char D_00041800[];
+
+extern "C" const char D_0004180C[];
+
+extern "C" const char *D_000417BC[14];
+
+extern "C" const f32 D_000418F4;
+
+
+struct NamesB26C { const char *n[14]; };
+
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00044994);
+
+void ObjB26C::Method_B26C(WidA934 *parent) {
+    WidA934 *w = (WidA934 *)parent->FindChild(D_000417F4, 0);
+    if (w == 0) return;
+    WidA934 *btn = (w->FindChild(D_00041800, 0) != 0 &&
+                    w->FindChild(D_00041800, 0)->vIsInherit((const char *)paf::PhButton::WidgetType()) != 0)
+                   ? ((WidA934 *)w->FindChild(D_00041800, 0)) : 0;
+    this->m74 = btn;
+    if (__builtin_expect(btn != 0, 0)) {
+        btn->flags &= 0xFFFF000F;
+        this->pos100 = btn->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_000418F4));
+    }
+    func_0000B744((s32)this);
+    w->parent->ReorderChildren((const paf::PhWidget *)w, (const paf::PhWidget *)0, 0x20);
+    NamesB26C names = *(const NamesB26C *)D_000417BC;
+    if (this->view == 0) return;
+    for (int i = 0; i < 14; i++) {
+        {
+            paf::SurfaceRCPtr<paf::Surface> t = this->view->GetTexture(names.n[i]);
+            func_00004FD4((s32)&this->texA[i], (s32)t.ptr);
+        }
+        char buf[32];
+        sce_paf_private_sprintf(buf, D_0004180C, names.n[i]);
+        {
+            paf::SurfaceRCPtr<paf::Surface> t = this->view->GetTexture(buf);
+            func_00004FD4((s32)&this->texB[i], (s32)t.ptr);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION == 150
+struct ObjB26C;
+
+struct RcB26C {
+    virtual void v0();
+    virtual void v4();
+    s32 ref;
+};
+
+struct ObjB26C {
+    s32 w0;
+    paf::View *view;
+    u8 pad8[0x74 - 8];
+    WidA934 *m74;
+    u8 pad78[0x8C - 0x78];
+    RcB26C *texA[14];
+    RcB26C *texB[14];
+    u8 padFC[4];
+    vec4 pos100;
+    void Method_B26C(WidA934 *parent);
+};
+
+extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
+
+extern "C" const char D_000417F4[];
+
+extern "C" const char D_00041800[];
+
+extern "C" const char D_0004180C[];
+
+extern "C" const char *D_000417BC[14];
+
+extern "C" const f32 D_000418F4;
+
+
+struct NamesB26C { const char *n[14]; };
+
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004695C);
+
+void ObjB26C::Method_B26C(WidA934 *parent) {
+    WidA934 *w = (WidA934 *)parent->FindChild(D_000417F4, 0);
+    if (w == 0) return;
+    WidA934 *btn = (w->FindChild(D_00041800, 0) != 0 &&
+                    w->FindChild(D_00041800, 0)->vIsInherit((const char *)paf::PhButton::WidgetType()) != 0)
+                   ? ((WidA934 *)w->FindChild(D_00041800, 0)) : 0;
+    this->m74 = btn;
+    if (__builtin_expect(btn != 0, 0)) {
+        btn->flags &= 0xFFFF000F;
+        this->pos100 = btn->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_000418F4));
+    }
+    func_0000B744((s32)this);
+    w->parent->ReorderChildren((const paf::PhWidget *)w, (const paf::PhWidget *)0, 0x20);
+    NamesB26C names = *(const NamesB26C *)D_000417BC;
+    if (this->view == 0) return;
+    for (int i = 0; i < 14; i++) {
+        {
+            paf::SurfaceRCPtr<paf::Surface> t = this->view->GetTexture(names.n[i]);
+            func_00004FD4((s32)&this->texA[i], (s32)t.ptr);
+        }
+        char buf[32];
+        sce_paf_private_sprintf(buf, D_0004180C, names.n[i]);
+        {
+            paf::SurfaceRCPtr<paf::Surface> t = this->view->GetTexture(buf);
+            func_00004FD4((s32)&this->texB[i], (s32)t.ptr);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+struct RcB26C {
+    virtual void v0();
+    virtual void v4();
+    s32 ref;
+};
+
+struct ObjB26C {
+    s32 w0;
+    paf::View *view;
+    u8 pad8[0x74 - 8];
+    WidA934 *m74;
+    u8 pad78[0x8C - 0x78];
+    RcB26C *texA[14];
+    RcB26C *texB[14];
+    u8 padFC[4];
+    vec4 pos100;
+    void Method_B26C(WidA934 *parent);
+};
+
+extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
+
+extern "C" const char D_000417F4[];
+
+extern "C" const char D_00041800[];
+
+extern "C" const char D_0004180C[];
+
+extern "C" const char *D_000417BC[14];
+
+extern "C" const f32 D_000418F4;
+
+
+struct NamesB26C { const char *n[14]; };
+
+INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004677C);
+
+void ObjB26C::Method_B26C(WidA934 *parent) {
+    WidA934 *w = (WidA934 *)parent->FindChild(D_000417F4, 0);
+    if (w == 0) return;
+    WidA934 *btn = (w->FindChild(D_00041800, 0) != 0 &&
+                    w->FindChild(D_00041800, 0)->vIsInherit((const char *)paf::PhButton::WidgetType()) != 0)
+                   ? ((WidA934 *)w->FindChild(D_00041800, 0)) : 0;
+    this->m74 = btn;
+    if (__builtin_expect(btn != 0, 0)) {
+        btn->flags &= 0xFFFF000F;
+        this->pos100 = btn->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, D_000418F4));
+    }
+    func_0000B744((s32)this);
+    w->parent->ReorderChildren((const paf::PhWidget *)w, (const paf::PhWidget *)0, 0x20);
+    NamesB26C names = *(const NamesB26C *)D_000417BC;
+    if (this->view == 0) return;
+    for (int i = 0; i < 14; i++) {
+        {
+            paf::SurfaceRCPtr<paf::Surface> t = this->view->GetTexture(names.n[i]);
+            func_00004FD4((s32)&this->texA[i], (s32)t.ptr);
+        }
+        char buf[32];
+        sce_paf_private_sprintf(buf, D_0004180C, names.n[i]);
+        {
+            paf::SurfaceRCPtr<paf::Surface> t = this->view->GetTexture(buf);
+            func_00004FD4((s32)&this->texB[i], (s32)t.ptr);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION == 100
+struct RcB26C {
+    virtual void v0();
+    virtual void v4();
+    s32 ref;
+};
+#endif
+
+#if FW_VERSION < 201
 struct RCPtrB26C {
     RcB26C *p;
     ~RCPtrB26C() {
@@ -2467,6 +2829,9 @@ struct RCPtrB26C {
         }
     }
 };
+#endif
+
+#if FW_VERSION == 100
 struct ObjB26C {
     s32 w0;
     paf::View *view;
@@ -2487,9 +2852,7 @@ extern "C" const char *D_000417BC[14];
 extern "C" const f32 D_000418F4;
 
 struct NamesB26C { const char *n[14]; };
-#endif
 
-#if FW_VERSION == 100
 void ObjB26C::Method_B26C(WidA934 *parent) {
     WidA934 *w = (WidA934 *)parent->FindChild(D_000417F4, 0);
     if (w == 0) return;

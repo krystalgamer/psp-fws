@@ -1319,10 +1319,6 @@ s32 *func_00018C08(void) {
 INCLUDE_RODATA("nonmatchings/video_plugin_016A98", D_00042D2C);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018C14);
-#endif
-
 #if FW_VERSION < 201
 struct Names19200 {
 #if FW_VERSION >= 150
@@ -1357,7 +1353,7 @@ static inline void SetWStr18C14(void *out, PSJSContext *ctx, const unsigned shor
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 Obj19200::GetProp(const s32 *name, void *out) {
     Obj19200 *self = this;
     Names19200 *n = self->names;

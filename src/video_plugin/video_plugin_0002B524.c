@@ -381,11 +381,9 @@ void func_0002C22C(void) {
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_000440B8);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002C234);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002C234);
+
 s32 func_0002C310(s32 *a) { s32 r = 0; s32 o = a[2]; if (o) { func_0002D828(o); a[2] = 0; r = 1; } return r; }
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002E290);
@@ -393,16 +391,12 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002E290);
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002E2C8);
 #endif
 
-#if FW_VERSION == 103
-s32 func_0002C310(s32 *a) { s32 r = 0; s32 o = a[1]; if (o) { func_0002D828(o); a[1] = 0; r = 1; } return r; }
-#endif
-
 #if FW_VERSION < 201
 struct TaskParam2C234 { s32 w0; s32 name; s32 entry; s32 prio; s32 stack; s32 *out; };
 extern "C" s32 func_0002D5D0(struct OswTaskParam *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 bool CThread::Start(const char *name, int stack) {
     mutex.Lock();
     if (task == 0) {
@@ -422,7 +416,13 @@ bool CThread::Start(const char *name, int stack) {
     mutex.Unlock();
     return 0;
 }
+#endif
 
+#if FW_VERSION == 103
+s32 func_0002C310(s32 *a) { s32 r = 0; s32 o = a[1]; if (o) { func_0002D828(o); a[1] = 0; r = 1; } return r; }
+#endif
+
+#if FW_VERSION == 100
 s32 func_0002C310(s32 *a) { s32 r = 0; s32 o = a[1]; if (o) { func_0002D828(o); a[1] = 0; r = 1; } return r; }
 #endif
 
@@ -813,17 +813,9 @@ extern "C" s32 func_0002CAC4(s32 id, s32 bits, s32 mode, s32 timeout, s32 *out) 
     if (e != 0) r = (e == (s32)0x800201A8) ? -0x32 : -5;
     return r;
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002EBEC);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 sceKernelPollEventFlag(s32 id, u32 bits, u32 wait, u32 *out);
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_0002CB48(s32 id, s32 bits, s32 mode, s32 *out) {
     s32 r;
     u32 w = 0;
@@ -841,9 +833,7 @@ extern "C" s32 func_0002CB48(s32 id, s32 bits, s32 mode, s32 *out) {
     if (sceKernelPollEventFlag(id, bits, w, (u32 *)out) != 0) r = -5;
     return r;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0002CBA8(s32 a0, s32 *a1);
 
 s32 func_0002CBA8(s32 a0, s32 *a1) {

@@ -3849,11 +3849,14 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E6DC);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E79C);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E85C);
+extern "C" s32 sceMpegRingbufferDestruct(...);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E8F4);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E98C);
+Class_00045218::~Class_00045218() {
+    sceMpegRingbufferDestruct(m54);
+    if (m54 != 0) {
+        operator delete(m54);
+    }
+}
 
 void func_00035630(s32 arg0) {
     D_00046380 = arg0;
@@ -3866,6 +3869,9 @@ void func_00041B1C(s32 arg0) {
 
 #if FW_VERSION < 201
 extern char D_000451C0[], D_000451CC[], D_000451D8[], D_000451E4[], D_000451F4[], D_00045204[];
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 sceMpegRingbufferDestruct(...);
 #endif
 
