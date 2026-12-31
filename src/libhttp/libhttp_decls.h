@@ -64,7 +64,6 @@ typedef struct SceHttpGlobal {
     struct SceHttpCacheEntry *head;
 } SceHttpGlobal;
 
-
 /* devkit 0.6.0 DWARF (tools/dwarf_types.py) */
 struct SceNetInetFdSet;
 struct SceNetInetInAddr;
@@ -984,7 +983,7 @@ int func_00006658(SceHttpReq *req);
 void func_000073F4(SceHttpMd5Entry *entry, const char *value);
 int func_0000761C(_SceHttpReqHeaderList **header_list, const SceUChar8 *name);
 int func_0000786C(SceHttpAuth100 *auth, unsigned char *header, SceSize size);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 SceSize func_00007C90(const u8 *str, SceSize len, const char **out_val, SceSize *out_len);
 #endif
 int func_00007918(SceHttpAuth100 *auth, unsigned char *value, SceSize len);
@@ -1000,7 +999,12 @@ void func_00008EBC(const u8 *digest, char *out);
 void func_00008F68(SceHttpConnObj *arg0, void * arg1, u32 arg2, s32 arg3);
 int func_00008FB4(void **list, unsigned char *host);
 struct SceHttpCookieEntry;
+#if FW_VERSION != 103
 int func_0000907C(char *buf, struct SceHttpCookieEntry *list, unsigned char *path, SceSize *size, SceSize capacity);
+#endif
+#if FW_VERSION == 103
+int func_0000907C(char *buf, SceHttpCookieEntry *list, unsigned char *path, SceSize *size, SceSize capacity);
+#endif
 int func_000091B0(int connection_id, int method, const unsigned char *url, SceULong64 content_length);
 int func_000092D4(unsigned char *buf, u32 size, unsigned char *hostname, unsigned char *path);
 s32 func_00009300(s32);
