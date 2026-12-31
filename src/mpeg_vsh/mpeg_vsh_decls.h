@@ -8,6 +8,7 @@ struct SceMpeg;
 struct MpegStream;
 struct SceMpegAu;
 struct SceMpegRingbuffer;
+struct SceMpegYCbCrBuf;
 
 typedef struct MvRingBuf {
     s32 cap;
@@ -380,7 +381,7 @@ s32 sceMpegAvcDecode(struct SceMpeg *mp, struct SceMpegAu *au, s32 iFrameWidth, 
 #else
 s32 sceMpegAvcDecode(void *arg0, void *arg1, s32 arg2, void *arg3, void *arg4);
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION < 271
 s32 sceMpegAvcDecodeDetail(struct SceMpeg *mp, int *detail);
 #else
 s32 sceMpegAvcDecodeDetail(void *arg0, void *arg1);
@@ -390,7 +391,11 @@ s32 sceMpegAvcDecodeDetail2(struct SceMpeg *mp, s32 _p1);
 #else
 s32 sceMpegAvcDecodeDetail2(s32 arg0, s32 arg1);
 #endif
+#if FW_VERSION < 201
+s32 sceMpegAvcDecodeDetailIndex(struct SceMpeg *mp, s32 iIndex, int *detail);
+#else
 s32 sceMpegAvcDecodeDetailIndex(void *arg0, s32 arg1, void *arg2);
+#endif
 s32 sceMpegAvcDecodeGetDecodeSEI(s32 arg0, s32 arg1);
 #if FW_VERSION < 201
 s32 sceMpegAvcDecodeMode(struct SceMpeg *mp, int *mode);
@@ -402,8 +407,17 @@ s32 sceMpegAvcDecodeStop(struct SceMpeg *mp, s32 width, void *_bufs, int *num);
 #else
 s32 sceMpegAvcDecodeStop(void *arg0, s32 arg1, void *arg2, void *arg3);
 #endif
+#if FW_VERSION < 201
+s32 sceMpegAvcDecodeStopYCbCr(struct SceMpeg *mp, struct SceMpegYCbCrBuf **ppBuf, s32 *piInit);
+#else
 s32 sceMpegAvcDecodeStopYCbCr(void *arg0, void *arg1, void *arg2);
+#endif
+#if FW_VERSION < 201
+s32 sceMpegAvcDecodeYCbCr(struct SceMpeg *mp, struct SceMpegAu *au, struct SceMpegYCbCrBuf **ppBuf, s32 *piInit);
+s32 func_00001874(struct SceMpeg *mp, struct SceMpegYCbCrBuf **ppBuf, s32 *piInit);
+#else
 s32 sceMpegAvcDecodeYCbCr(void *arg0, void *arg1, void *arg2, void *arg3);
+#endif
 s32 sceMpegAvcQueryYCbCrSize(void *arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4);
 #if FW_VERSION < 201
 s32 sceMpegChangeGetAuMode(struct SceMpeg *mp, struct MpegStream *stream, s32 _p2);
