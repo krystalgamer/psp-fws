@@ -1249,10 +1249,12 @@ s32 func_00015560(MusicMainObj *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 vec4 clamp4(const vec4 &, float, float);
 extern const float D_0005CD94[];
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00015568(u8 *arg0, const vec4 &arg1) {
     *(vec4 *)(arg0 + 0x210) = clamp4(arg1, 0.0f, D_0005CD94[0]);
 }

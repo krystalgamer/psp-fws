@@ -3,7 +3,7 @@
 /* lang: c++ */
 /* cflags: -O2 */
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #endif
 

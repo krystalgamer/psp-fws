@@ -7473,7 +7473,7 @@ extern "C" s32 func_00011D40(s32 arg0) {
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011D40);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #undef FIND_WIDGET_11D40
 #endif
 

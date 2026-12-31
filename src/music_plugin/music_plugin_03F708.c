@@ -4,7 +4,7 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern char D_0005F850[];
 struct VAlloc3F708 { u8 dummy; };
 struct VStr3F708 {
@@ -22,7 +22,9 @@ struct VStr3F708 {
     }
 };
 struct Obj3F708 { s32 unk0; s32 unk4; };
+#endif
 
+#if FW_VERSION == 100
 extern "C" VStr3F708 func_0003F708(Obj3F708 *a0) {
     s32 unused[2];
     if (a0->unk4 == 0) {
