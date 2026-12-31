@@ -688,7 +688,68 @@ s16 func_000CEC94(u8 *dst, u8 *src) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/paf_124B74", func_000CECF8);
+void func_000CECF8(s16 mode, s16 start, s16 len, u8 *dst, s16 *outLen) {
+    s16 attr;
+    s16 kind;
+    u8 *src;
+    s16 cur;
+    s16 span;
+    s16 srcLen;
+    s16 out;
+    s16 i;
+    s16 run;
+    s16 *attrs;
+    u8 *text;
+
+    srcLen = 0;
+    span = 0;
+    attrs = &D_00162460.unk3DBA[start];
+    text = &D_00162460.unk3D54[start];
+    out = 0;
+    i = 0;
+    while (i < len) {
+        attr = attrs[i];
+        run = 0;
+        do {
+            if (++run + i >= len) {
+                break;
+            }
+        } while (attr == attrs[i + run]);
+        cur = attr;
+        if (!(cur & 0x80) && mode == 2) {
+            attr = 1;
+        }
+        if ((attr & 4) || (attr & 0x30)) {
+            src = &D_00162460.unk4054[(s16)D_00162460.unk3F8A[start + i]];
+            span = run;
+            if (start + i + run != D_00162460.unk3F86) {
+                srcLen = D_00162460.unk3F8A[start + i + run] - D_00162460.unk3F8A[start + i];
+            } else {
+                srcLen = D_00162460.unk3F88 - D_00162460.unk3F8A[start + i];
+            }
+        } else {
+            src = text + i;
+        }
+        if (!(cur & 0x80) && (cur & 4) && mode == 0) {
+            i += span;
+            run = srcLen;
+        } else {
+            i += run;
+        }
+        if (((attr & 8) || (attr & 0x30)) && (!(attr & 2) || (attr & 0x80) || mode != 2)) {
+            func_000CF3A8(src, run, dst + out);
+            out += run;
+        } else {
+            if (!((attr & 4) || (attr & 2)) || (mode == 2 && (!(attr & 0x80) || !(attr & 2)))) {
+                kind = 1;
+            } else {
+                kind = 0;
+            }
+            out += func_000CF0BC(kind, (s32)src, run, (s32)(dst + out));
+        }
+    }
+    *outLen = out;
+}
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
@@ -2851,7 +2912,7 @@ s32 func_000D512C(s16 a0) {
             }
             len = (s16)D_00162460.unk3F8A[len];
         }
-        src = (u8 *)&D_00162460.unk3F8A[0x65];
+        src = D_00162460.unk4054;
     } else {
         len = orig;
         src = D_00162460.unk3D54;
@@ -6538,7 +6599,44 @@ INCLUDE_ASM("nonmatchings/paf_124B74", func_00138FA8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 200
+s32 func_000E1C9C(void) {
+    void (*fn)(void);
+    if ((D_00162460.unk18CE & 0xFF) >= 0x19) return 0;
+    if (((D_001A0DEC[D_00162460.unk18CE & 0xFF] >> D_00162460.unk18D6) & 1) == 0) {
+        func_000E282C(-2);
+        return 0;
+    }
+    switch ((s16)D_00162460.unk18CE - 0x100) {
+    case 24: fn = func_000E37C4; break;
+    case 17: fn = func_000E3780; break;
+    case 0: fn = func_000E3FF4; break;
+    case 1: fn = func_00141D14; break;
+    case 23: fn = func_00141D30; break;
+    case 2: fn = func_000E31CC; break;
+    case 3: fn = func_000E32FC; break;
+    case 4: fn = func_001396EC; break;
+    case 5: fn = func_00139708; break;
+    case 6: fn = func_000E22FC; break;
+    case 7: fn = func_000E3164_v150; break;
+    case 8: fn = func_000E31A4; break;
+    case 9: fn = func_000E234C; break;
+    case 10: fn = func_000E2384; break;
+    case 11: fn = func_0013B558; break;
+    case 12: fn = func_0013B574; break;
+    case 13: fn = func_000E23F4; break;
+    case 14: fn = func_000E2678; break;
+    case 16: fn = func_000E844C; break;
+    case 21: fn = func_000E3C6C; break;
+    case 22: fn = func_000E3808; break;
+    default: return 0;
+    }
+    fn();
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000E1C9C);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -6546,7 +6644,6 @@ INCLUDE_ASM("nonmatchings/paf_124B74", func_00138FCC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-s32 func_000E1C9C(void);
 s32 func_00139170(void) {
     return func_000E1C9C();
 }
@@ -6667,7 +6764,6 @@ INCLUDE_ASM("nonmatchings/paf_124B74", func_000E20C4);
 
 #if FW_VERSION < 200
 void func_000E215C(void);
-void func_000E282C(s16);
 void func_000E2108(void) {
     if (D_00163D36 == 0) {
         func_000E215C();

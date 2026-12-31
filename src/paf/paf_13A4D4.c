@@ -319,13 +319,7 @@ INCLUDE_ASM("nonmatchings/paf_13A4D4", func_000E1158);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-void
-#if FW_VERSION == 150
-func_000E2ED8_v150
-#else
-func_000E1158
-#endif
-(s16 mode, u8 *s, s16 n) {
+void func_000E2ED8_v150(s16 mode, u8 *s, s16 n) {
     s16 i;
     s16 len;
     u8 ch;
@@ -421,18 +415,11 @@ INCLUDE_ASM("nonmatchings/paf_13A4D4", func_000E3100);
 #endif
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 200
-void func_000E13E4(void) {
-    if (func_000E3100(D_00163F1C->unk04) != -1) {
-        func_000E7A74();
-        func_000ECB64();
-    }
-}
-#elif FW_VERSION >= 200 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_13A4D4", func_000E13E4);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 void func_000E3164_v150(void) {
     if (func_000E3100(D_00163F1C->unk04) != -1) {
         func_000E7A74();

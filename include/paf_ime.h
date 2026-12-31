@@ -27,6 +27,14 @@ struct ImeDictNode {
     u32 key : 8;
 };
 
+struct ImeDictRowCache {
+    u32 key;
+    u32 count;
+    u32 lo;
+    u32 hi;
+    u32 row[0x50];
+};
+
 struct ImeDictByteCache {
     u32 base;
     u32 lo;
@@ -54,7 +62,9 @@ struct ImeDictFile {
     u32 size;
     struct ImeDictIndex index[0x262];
     u16 indexCount;
-    u8 unk1CBA[0x2A2];
+    u16 unk1CBA;
+    struct ImeDictRowCache rowCache; /* 0x1CBC */
+    u8 unk1E0C[0x150];
     struct ImeDictByteCache byteCache; /* 0x1F5C */
     struct ImeDictWordCache wordCache; /* 0x1F7C */
     u32 headKey; /* 0x207C */
@@ -88,6 +98,77 @@ struct ImeMorph {
     s8 unk0D;
     u8 unk0E;
     u8 unk0F;
+};
+
+/* one part (stem or ending) of a candidate word */
+struct ImeWordPart {
+    u16 score;
+    u16 unk02;
+    u8 unk04[3];
+    u8 len;
+    u8 text[0x34];
+    u8 *entry; /* length byte + reading in the dictionary buffer */
+};
+
+struct ImeWord {
+    struct ImeWordPart part[2];
+    u8 readingLen;
+    u8 partCount;
+    u16 key;
+};
+
+/* conversion work area */
+struct ImeWork {
+    u8 entry[2 * 0x32][0x41]; /* [part * 50 + word]: buffers behind ImeWordPart::entry */
+    u8 unk1964[0x2110];
+    struct ImeDictFile *dict; /* 0x3A74 */
+    struct ImeWord match; /* 0x3A78 */
+    u8 unk3AFC[0x100];
+    u16 order[0x32]; /* 0x3BFC */
+    u16 count;
+    u16 unk3C62;
+    struct ImeWord words[0x32]; /* 0x3C64 */
+};
+
+/* fuzzy-match rule: allowed preceding rows, replacement character, penalty */
+struct ImeFuzzyRule {
+    u32 mask;
+    u8 ch;
+    u8 unk05;
+    s16 cost;
+};
+
+/* one part of the search result, as strings */
+struct ImeResultPart {
+    u16 score;
+    u16 unk02;
+    u8 reading[0x14];
+    u8 text[0x34];
+};
+
+/* search result handed back to the engine */
+struct ImeResult {
+    u8 unk000[0x88];
+    u8 partCount;
+    u8 unk089[3];
+    struct ImeResultPart part[2]; /* 0x8C */
+    u8 unk124;
+    u8 unk125;
+    s16 unk126;
+    s16 unk128;
+    s16 unk12A;
+    u8 unk12C[4];
+    u8 reading[1]; /* 0x130, NUL-terminated */
+};
+
+/* dictionary search context */
+struct ImeSearch {
+    u32 workSize;
+    struct ImeWork *work;
+    u32 ringSize;
+    struct ImeRing *ring;
+    u32 resultSize;
+    struct ImeResult *result;
 };
 
 #endif

@@ -6,18 +6,12 @@
 #include "paf_decls.h"
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-typedef struct BufObj_F025C BufObj_F025C;
 typedef struct ObjEE1BC ObjEE1BC;
 typedef struct SubEE1BC SubEE1BC;
 typedef struct RingHdr_F05A0 RingHdr_F05A0;
-typedef struct SrcItemEE338 SrcItemEE338;
-typedef struct SrcEE338 SrcEE338;
-typedef struct DstItemEE338 DstItemEE338;
-typedef struct DstEE338 DstEE338;
 typedef struct Obj_EF2A8 Obj_EF2A8;
 typedef struct Seg_EF2A8 Seg_EF2A8;
 typedef struct Meta_EF2A8 Meta_EF2A8;
-typedef struct BufData_F025C BufData_F025C;
 typedef struct ObjF38AC ObjF38AC;
 typedef struct FileObj_F21CC FileObj_F21CC;
 typedef struct ItemF38AC ItemF38AC;
@@ -319,8 +313,6 @@ void func_000E520C(void);
 void func_000E5438(void);
 void func_000E584C(void);
 s32 func_000ED2A4(u8);
-struct BufObj_F025C;
-s32 func_000F025C(struct BufObj_F025C *, const u8 *, u32);
 s32 func_000F03C4(u8 *, u32);
 u8 *func_000F314C(u8 *, s32, u32);
 extern u8 D_0016CC8C[];
@@ -823,7 +815,7 @@ void func_000E6838(void) {
         s16 pos = D_00162460.unk18BE;
         s16 dst_off = D_00162460.unk3F8A[pos];
         s16 src_off = D_00162460.unk3F8A[pos + delta];
-        u8 *buf = (u8 *)&D_00162460.unk3F8A[0x65];
+        u8 *buf = D_00162460.unk4054;
         func_000CEA48((D_00162460.unk3F88 - dst_off) - byte_delta, buf + src_off, buf + dst_off);
     } else {
         byte_delta = D_00162460.unk3F88 - D_00162460.unk3F8A[D_00162460.unk18BE];
@@ -1274,7 +1266,7 @@ void func_000E924C(s16 a0) {
         }
     }
     func_000E9394();
-    func_000CEA48(D_00162460.unk3F88, (u8 *)&D_00162460.unk3F8A[0x65] + *(s16 *)&D_00162460.pad18F6[2], (u8 *)&D_00162460.unk3F8A[0x65]);
+    func_000CEA48(D_00162460.unk3F88, D_00162460.unk4054 + *(s16 *)&D_00162460.pad18F6[2], D_00162460.unk4054);
     func_000E6B4C(0, a0, D_00162460.unk3F86);
 }
 #else
@@ -1284,7 +1276,7 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E924C);
 #if FW_VERSION < 200
 void func_000E9394(void) {
     if (D_00162460.unk3F86 != 0) {
-        func_000CEA48(*(s16 *)&D_00162460.pad18F6[2], (u8 *)&D_00162460.unk3F8A[0x65], &D_00162460.pad6DAE[0xCA]);
+        func_000CEA48(*(s16 *)&D_00162460.pad18F6[2], D_00162460.unk4054, &D_00162460.pad6DAE[0xCA]);
         func_000CEA48(D_00162460.unk18C6 * 2, (u8 *)D_00162460.unk3DBA, &D_00162460.pad1AC0[0x10A]);
     } else {
         *(s16 *)&D_00162460.pad6D9A[2] = D_00162460.unk3F88;
@@ -1525,7 +1517,6 @@ void func_000E9F04(void) {
 
 #if FW_VERSION < 200
 void func_000E0EEC(void);
-void func_000EE2B0(void *, void *, s32);
 void func_000EDE48(void *, u16);
 void func_000EA074(void *, s16, s16, void *, s16, s16, s16);
 extern u8 D_00172864[];
@@ -1614,7 +1605,7 @@ struct Slot_EA1F8 {
     u8 pad44[0x30];
     s32 unk74;
 };
-void func_000EA1F8(s32 a0, s32 a1, s32 a2, s16 a3) {
+s32 func_000EA1F8(s32 a0, s32 a1, s32 a2, s32 a3) {
     D_00162460.unk1118A = a3;
     *(s16 *)(void *)&D_00162460.unk42BE = 0;
     s16 i;
@@ -1628,14 +1619,14 @@ void func_000EA1F8(s32 a0, s32 a1, s32 a2, s16 a3) {
         p->unk3C = 0;
         p->unk74 = 0;
     }
-    func_000EA124(a0, (s16)a1, a2);
+    return func_000EA124(a0, (s16)a1, a2);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EA1F8);
 #endif
 
-void func_000EA278(s32 arg0, s16 arg1, s32 arg2) {
-    func_000EA124(arg0, (s32) arg1, arg2);
+s32 func_000EA278(s32 arg0, s32 arg1, s32 arg2) {
+    return func_000EA124(arg0, (s16) arg1, arg2);
 }
 
 s32 func_000EA294(s32 arg0, s16 arg1, s32 arg2) {
@@ -1643,19 +1634,19 @@ s32 func_000EA294(s32 arg0, s16 arg1, s32 arg2) {
 }
 
 #if FW_VERSION < 200
-void func_000EA2C4(s32 a0, s16 a1, s32 a2, s16 a3) {
+s32 func_000EA2C4(s32 a0, s32 a1, s32 a2, s32 a3) {
     D_00162460.unk1118A = a3;
     D_00162460.unk6D3C = 0;
     D_00162460.unk6D38 = 0;
     D_00162460.unk6D3A = 0;
-    func_000EA294(a0, a1, a2);
+    return func_000EA294(a0, a1, a2);
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EA2C4);
 #endif
 
-void func_000EA300(s32 arg0, s16 arg1, s32 arg2) {
-    func_000EA294(arg0, arg1, arg2);
+s32 func_000EA300(s32 arg0, s32 arg1, s32 arg2) {
+    return func_000EA294(arg0, arg1, arg2);
 }
 
 #if FW_VERSION < 200
@@ -2634,7 +2625,32 @@ void func_000ED69C(struct PafImeDictObj *arg0) {
     ((struct PafImeDictObj *) temp_s0)->unk3A74 = 0;
 }
 
+#if FW_VERSION < 200
+void func_000ED6C8(struct ImeWork *work, s32 a, s32 b) {
+    struct ImeWord *words;
+    struct ImeWordPart *pb;
+    struct ImeWordPart *pa;
+    u8 *eb;
+    u8 *ea;
+    u8 tmp[0x41];
+    u32 i;
+
+    words = work->words;
+    pa = words[a].part;
+    pb = words[b].part;
+    for (i = 0; i < 2; i++) {
+        eb = work->entry[i * 0x32 + b];
+        ea = work->entry[i * 0x32 + a];
+        func_000F3084(tmp, ea, 0x41);
+        func_000F3084(ea, eb, 0x41);
+        func_000F3084(eb, tmp, 0x41);
+        pb[i].entry = eb;
+        pa[i].entry = ea;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000ED6C8);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000ED79C);
 
@@ -2756,71 +2772,68 @@ u16 *func_000EE1BC(ObjEE1BC *a0) {
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EE1BC);
 #endif
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EE2B0);
-
 #if FW_VERSION < 200
-struct SrcItemEE338 {
-    u16 unk00;
-    u16 unk02;
-    u8 hdr[3];
-    u8 len;
-    u8 data[0x34];
-    u8 *tail;
-};
-struct SrcEE338 {
-    SrcItemEE338 items[2];
-    u8 unk80;
-    u8 count;
-};
-struct DstItemEE338 {
-    u16 unk00;
-    u16 unk02;
-    u8 hdr[0x14];
-    u8 str[0x34];
-};
-struct DstEE338 {
-    u8 pad00[0x88];
-    u8 count;
-    u8 pad89[3];
-    DstItemEE338 items[2];
-};
-u8 *func_000F3084(u8 *, const u8 *, u32);
-s32 func_000EE338(SrcEE338 *src, DstEE338 *dst) {
-    if (dst == NULL || src == NULL) {
+s32 func_000EE2B0(struct ImeSearch *search, u8 *reading, u32 len) {
+    struct ImeResult *result = search->result;
+    struct ImeWork *work = search->work;
+    struct ImeWord *match;
+
+    if (result == NULL || work == NULL || reading == NULL || len >= 0x65) {
         return 0;
     }
-    dst->count = src->count;
+    match = &work->match;
+    result->unk128 = 0;
+    result->unk12A = 0;
+    result->unk126 = 0;
+    func_000F025C(search, reading, len);
+    result->unk124 = 1;
+    func_000EE338(match, result);
+    return 1;
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EE2B0);
+#endif
+
+#if FW_VERSION < 200
+s32 func_000EE338(struct ImeWord *word, struct ImeResult *dst) {
     u32 i;
-    for (i = 0; i < dst->count; i++) {
-        SrcItemEE338 *s = &src->items[i];
-        DstItemEE338 *d = &dst->items[i];
-        u16 u0 = s->unk00;
-        d->unk00 = u0;
-        if (s->tail == NULL) {
-            d->hdr[0] = 0;
-            d->str[0] = 0;
+    if (dst == NULL || word == NULL) {
+        return 0;
+    }
+    dst->partCount = word->partCount;
+    for (i = 0; i < dst->partCount; i++) {
+        struct ImeWordPart *s = &word->part[i];
+        struct ImeResultPart *d = &dst->part[i];
+        u16 score = s->score;
+        s32 n;
+        u8 *t;
+        u8 b;
+        d->score = score;
+        if (s->entry == NULL) {
+            d->reading[0] = 0;
+            d->text[0] = 0;
             continue;
         }
-        if (u0 == 0) {
-            d->hdr[0] = 0;
-            d->str[0] = 0;
+        if (score == 0) {
+            d->reading[0] = 0;
+            d->text[0] = 0;
             continue;
         }
-        func_000F3084(d->hdr, s->hdr, 3);
-        s32 tlen = s->tail[0] & 0xF;
-        if (tlen > 0) {
-            func_000F3084(d->hdr + 3, s->tail + 1, tlen);
+        func_000F3084(d->reading, s->unk04, 3);
+        n = s->entry[0] & 0xF;
+        if (n > 0) {
+            func_000F3084(d->reading + 3, s->entry + 1, n);
         }
-        d->hdr[3 + tlen] = 0;
-        u8 *t = s->tail;
-        u8 b = t[0];
+        d->reading[3 + n] = 0;
+        t = s->entry;
+        b = t[0];
         if ((b & 0x10) != 0) {
-            func_000F3084(d->str, s->data, s->len);
-            d->str[s->len] = 0;
+            func_000F3084(d->text, s->text, s->len);
+            d->text[s->len] = 0;
         } else {
-            u32 slen = s->len;
-            func_000F3084(d->str, t + (b & 0xF) + 1, slen);
-            d->str[slen] = 0;
+            u32 len = s->len;
+            func_000F3084(d->text, t + (b & 0xF) + 1, len);
+            d->text[len] = 0;
         }
     }
     return 1;
@@ -2892,20 +2905,65 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EEECC);
 #endif
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 void func_000ED27C(s32 arg0, s32 arg1, s32 arg2) {
     func_000EF01C(arg0, arg1 & 0xFFFF, arg2 & 0xFFFF);
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 void func_000EEFFC_v150(s32 arg0, s32 arg1, s32 arg2) {
     func_000EF01C(arg0, arg1 & 0xFFFF, arg2 & 0xFFFF);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 200
+void func_000EF01C(struct ImeWork *work, u16 left, u16 right) {
+    struct ImeWord *words;
+    s32 i;
+    s32 j;
+    u32 pivot;
+    s16 tmp;
+
+    i = left;
+    j = right;
+    words = work->words;
+    if (left >= 51 || right >= 51) {
+        return;
+    }
+    if (right - left >= 3) {
+        pivot = (words[work->order[i]].key + words[work->order[(i + j) / 2]].key + words[work->order[j]].key) / 3;
+    } else {
+        pivot = (words[work->order[i]].key + words[work->order[j]].key) / 2;
+    }
+    while (i < j) {
+        while (words[work->order[i]].key < pivot) {
+            i++;
+        }
+        while (words[work->order[j]].key > pivot) {
+            j--;
+        }
+        if (i < j) {
+            tmp = work->order[i];
+            work->order[i] = work->order[j];
+            work->order[j] = tmp;
+            i++;
+            if (i != j - 1) {
+                j--;
+            }
+        }
+    }
+    if (left < i - 1) {
+        func_000EEFFC_v150((s32)work, left, (u16)(i - 1));
+    }
+    if (right > j + 1) {
+        func_000EEFFC_v150((s32)work, (u16)(j + 1), right);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EF01C);
+#endif
 
 #if FW_VERSION < 200
 struct Seg_EF2A8 {
@@ -3145,18 +3203,9 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EF6F0);
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000EF810);
 
 #if FW_VERSION < 200
-struct BufData_F025C {
-    u8 pad0[0x130];
-    u8 str[1];
-};
-struct BufObj_F025C {
-    u8 pad0[0x10];
-    u32 size;
-    BufData_F025C *buf;
-};
 void func_000F0218(s32 arg0) {
-    if (arg0 != 0 && ((BufObj_F025C *)arg0)->size != 0 && ((BufObj_F025C *)arg0)->buf != NULL) {
-        func_000F314C((u8 *)((BufObj_F025C *)arg0)->buf, 0, ((BufObj_F025C *)arg0)->size);
+    if (arg0 != 0 && ((struct ImeSearch *)arg0)->resultSize != 0 && ((struct ImeSearch *)arg0)->result != NULL) {
+        func_000F314C((u8 *)((struct ImeSearch *)arg0)->result, 0, ((struct ImeSearch *)arg0)->resultSize);
     }
 }
 #else
@@ -3164,14 +3213,13 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F0218);
 #endif
 
 #if FW_VERSION < 200
-u8 *func_000F3084(u8 *, const u8 *, u32);
-s32 func_000F025C(BufObj_F025C *p, const u8 *src, u32 len) {
-    BufData_F025C *buf = p->buf;
-    if (buf == NULL) {
+s32 func_000F025C(struct ImeSearch *search, const u8 *src, u32 len) {
+    struct ImeResult *result = search->result;
+    if (result == NULL) {
         return 0;
     }
-    func_000F3084(buf->str, src, len);
-    buf->str[len] = 0;
+    func_000F3084(result->reading, src, len);
+    result->reading[len] = 0;
     return 1;
 }
 #else
@@ -3480,6 +3528,120 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_00147FF0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 200
+u16 func_000F0CC0(u32 group) {
+    u16 id;
+
+    switch (group) {
+    default:
+        id = 0;
+        break;
+    case 1:
+        id = 0x2;
+        break;
+    case 2:
+        id = 0x12;
+        break;
+    case 3:
+        id = 0x10;
+        break;
+    case 4:
+        id = 0xF;
+        break;
+    case 5:
+        id = 0xD;
+        break;
+    case 6:
+        id = 0x1C;
+        break;
+    case 7:
+        id = 0x25;
+        break;
+    case 8:
+        id = 0x26;
+        break;
+    case 9:
+        id = 0x37;
+        break;
+    case 10:
+        id = 0x2;
+        break;
+    case 11:
+        id = 0x33;
+        break;
+    case 12:
+        id = 0x35;
+        break;
+    case 13:
+        id = 0x36;
+        break;
+    case 14:
+        id = 0x3A;
+        break;
+    case 15:
+        id = 0x47;
+        break;
+    case 16:
+        id = 0x28;
+        break;
+    case 17:
+        id = 0x5B;
+        break;
+    case 18:
+        id = 0x5D;
+        break;
+    case 19:
+        id = 0x5E;
+        break;
+    case 20:
+        id = 0x5F;
+        break;
+    case 21:
+        id = 0x61;
+        break;
+    case 22:
+        id = 0;
+        break;
+    case 23:
+        id = 0x62;
+        break;
+    case 24:
+        id = 0x63;
+        break;
+    case 25:
+        id = 0x64;
+        break;
+    case 26:
+        id = 0x5A;
+        break;
+    case 27:
+        id = 0x67;
+        break;
+    case 28:
+        id = 0x6E;
+        break;
+    case 29:
+        id = 0x72;
+        break;
+    case 30:
+        id = 0x73;
+        break;
+    case 31:
+        id = 0x80;
+        break;
+    case 32:
+        id = 0x87;
+        break;
+    case 33:
+        id = 0x2F;
+        break;
+    case 200:
+        id = 0x187;
+        break;
+    }
+    return id;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F0CC0);
 
 s32 func_000F0D8C(void) {
@@ -3529,6 +3691,7 @@ s32 func_000F0DDC(void) {
 s32 func_000F0DE4(void) {
     return 0x187;
 }
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F0DEC);
 
@@ -3722,9 +3885,202 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F136C);
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F139C);
 
-INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F16DC);
+#if FW_VERSION < 200
+s32 func_000F16DC(struct ImeSearch *search, u8 *src, u32 len, u32 maxCnt, s32 limit) {
+    u16 score;
+    s32 found;
+    struct ImeWork *work = search->work;
+    struct ImeWord *word;
+    s32 nFound = 0;
+    u16 idx;
+    struct ImeWordPart *part;
+    s32 i;
+    s32 nVar;
+    u8 outBuf[0x20];
+    s32 outLen;
+    u8 c0;
+    u8 c1;
+    u8 prevBuf[0x10];
 
+    score = 0;
+    if (work->count < maxCnt) {
+        idx = work->count;
+    } else {
+        idx = func_000F31B8(work);
+    }
+    word = &work->words[idx];
+    word->partCount = 0;
+    word->readingLen = len;
+    part = &word->part[word->partCount];
+    part->entry = work->entry[idx + word->partCount * 50];
+    nVar = 1;
+    c0 = 0;
+    c1 = 0;
+    if (len != 0) {
+        c0 = src[0];
+        if (len >= 2) {
+            c1 = src[1];
+        }
+    }
+    nVar += func_000F3000(c0, c1, prevBuf, 3);
+    for (i = 0; i < nVar; i++) {
+        outLen = func_000F1EC0(i, src, len, prevBuf, outBuf);
+        if (outLen <= 0) continue;
+        found = func_000EA2C4((s32)outBuf, outLen, (s32)part, (i < 2) ? i : 2);
+        while (found != 0) {
+            score = func_000F0CC0(part->score);
+            part->len = func_000F305C((s8 *)&part->entry[part->entry[0] + 1]);
+            part->text[0] = 0;
+            part->score = score;
+            part->unk02 = 0xFF;
+            word->key = nFound + 0x60C;
+            word->partCount = 1;
+            if (work->count < maxCnt) {
+                work->order[work->count] = idx;
+                work->count++;
+            }
+            nFound++;
+            if (nFound >= limit) {
+                return work->count;
+            }
+            if (work->count < maxCnt) {
+                idx = work->count;
+            } else {
+                idx = func_000F31B8(work);
+            }
+            word = &work->words[idx];
+            word->partCount = 0;
+            part = &word->part[word->partCount];
+            part->entry = work->entry[idx + word->partCount * 50];
+            word->readingLen = outLen;
+            found = func_000EA300((s32)outBuf, outLen, (s32)part);
+        }
+    }
+    return work->count;
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F16DC);
+#endif
+
+#if FW_VERSION < 200
+s32 func_000F1930(struct ImeSearch *search, u8 *src, u32 len, u32 maxCnt, s32 limit) {
+    u16 score;
+    struct ImeWord *match;
+    s32 found;
+    struct ImeWork *work;
+    u8 *tblBase;
+    u8 *tblPtr;
+    u32 j;
+    u32 tblCnt;
+    struct ImeWord *word;
+    s32 nFound;
+    u16 idx;
+    struct ImeWordPart *part;
+    s32 i;
+    s32 nVar;
+    u8 outBuf[0x20];
+    s32 outLen;
+    u8 c0;
+    u8 c1;
+    u8 prevBuf[0x10];
+    u32 dictOff = 0;
+
+    work = search->work;
+    tblBase = 0;
+    tblPtr = 0;
+    nFound = 0;
+    score = 0;
+    if (work->count < maxCnt) {
+        idx = work->count;
+    } else {
+        idx = func_000F31B8(work);
+    }
+    word = &work->words[idx];
+    match = &work->match;
+    if (work->dict->fd != -1) {
+        tblCnt = func_000F2738(work->dict, match->part[match->partCount - 1].score, &dictOff);
+        if (dictOff == 0) {
+            work->count = 0;
+            return 0;
+        }
+    } else {
+        tblCnt = func_000F2308((u8 **)work->dict, match->part[match->partCount - 1].score, &tblBase);
+        if (tblBase != 0) {
+            tblPtr = tblBase + 4;
+        }
+    }
+    word->partCount = 0;
+    word->readingLen = len;
+    part = &word->part[word->partCount];
+    part->entry = work->entry[idx + word->partCount * 50];
+    nVar = 1;
+    c0 = 0;
+    c1 = 0;
+    if (len != 0) {
+        c0 = src[0];
+        if (len >= 2) {
+            c1 = src[1];
+        }
+    }
+    nVar += func_000F3000(c0, c1, prevBuf, 3);
+    for (i = 0; i < nVar; i++) {
+        outLen = func_000F1EC0(i, src, len, prevBuf, outBuf);
+        if (outLen <= 0) continue;
+        found = func_000EA1F8((s32)outBuf, outLen, (s32)part, (i < 2) ? i : 2);
+        while (found != 0) {
+            score = func_000F0CC0(part->score);
+            for (j = 0; j < tblCnt; j++) {
+                if (work->dict->fd != -1) {
+                    tblPtr = (u8 *)func_000F28DC(work->dict, dictOff, j);
+                    if (tblPtr == 0) {
+                        work->count = 0;
+                        return 0;
+                    }
+                    if (((u8 *)&score)[1] == tblPtr[3] && ((u8 *)&score)[0] == tblPtr[2]) {
+                        break;
+                    }
+                } else {
+                    if (((u8 *)&score)[1] == tblPtr[j * 4 + 3] && ((u8 *)&score)[0] == tblPtr[j * 4 + 2]) {
+                        break;
+                    }
+                }
+            }
+            if (j >= tblCnt) {
+                found = func_000EA278((s32)outBuf, outLen, (s32)part);
+                continue;
+            }
+            part->len = func_000F305C((s8 *)&part->entry[part->entry[0] + 1]);
+            part->text[0] = 0;
+            part->score = score;
+            part->unk02 = 0xFF;
+            word->key = nFound + 0xB3E;
+            word->partCount = 1;
+            if (work->count < maxCnt) {
+                work->order[work->count] = idx;
+                work->count++;
+            }
+            nFound++;
+            if (nFound >= limit) {
+                return work->count;
+            }
+            if (work->count < maxCnt) {
+                idx = work->count;
+            } else {
+                idx = func_000F31B8(work);
+            }
+            word = &work->words[idx];
+            word->partCount = 0;
+            part = &word->part[word->partCount];
+            part->entry = work->entry[idx + word->partCount * 50];
+            word->readingLen = outLen;
+            found = func_000EA278((s32)outBuf, outLen, (s32)part);
+        }
+    }
+    return work->count;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F1930);
+#endif
 
 #if FW_VERSION < 200
 struct SubF1CD8 {
@@ -4202,19 +4558,8 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F2738);
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F27E4);
 
 #if FW_VERSION < 200
-struct CacheF28DC {
-    u32 key;
-    u32 count;
-    u32 lo;
-    u32 hi;
-    u32 buf[0x50];
-};
-struct ObjF28DC {
-    u8 pad00[0x1CBC];
-    struct CacheF28DC cache;
-};
-u32 *func_000F28DC(struct ObjF28DC *a0, u32 a1, u32 a2) {
-    struct CacheF28DC *c = &a0->cache;
+u32 *func_000F28DC(struct ImeDictFile *a0, u32 a1, u32 a2) {
+    struct ImeDictRowCache *c = &a0->rowCache;
     u32 lo = (u32)-1;
     u32 hi = 0;
     u32 count;
@@ -4238,7 +4583,7 @@ u32 *func_000F28DC(struct ObjF28DC *a0, u32 a1, u32 a2) {
             n = 0x50;
         }
         u32 bytes = n * 4;
-        if (func_000F2550((int)a0, (int)(a1 + a2 * 4 + 4), (int)bytes, (int)c->buf) != bytes) {
+        if (func_000F2550((int)a0, (int)(a1 + a2 * 4 + 4), (int)bytes, (int)c->row) != bytes) {
             return 0;
         }
         lo = a2;
@@ -4248,7 +4593,7 @@ u32 *func_000F28DC(struct ObjF28DC *a0, u32 a1, u32 a2) {
     c->hi = hi;
     c->count = count;
     c->lo = lo;
-    return &c->buf[a2 - lo];
+    return &c->row[a2 - lo];
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F28DC);
@@ -4394,7 +4739,89 @@ void func_000F2CF0(struct ImeDictFile *dict, s32 base) {
     func_000F2BE0(dict, base, ++dict->wordCache.pos);
 }
 
+#if FW_VERSION < 200
+s32 func_000F2D14(u8 *s1, u8 *s2, s32 prefixMode, s32 *outScore) {
+    s32 inMulti;
+    s32 score;
+    u8 *start;
+    s32 rule;
+    u8 prev;
+
+    start = s1;
+    inMulti = 0;
+    score = 0;
+    while (*s1 != 0) {
+        rule = 0;
+        if (*s1 != *s2) {
+            if (prefixMode != 0 && *s2 == 0) {
+                break;
+            }
+            if (inMulti == 0 && (rule = D_001A1354[*s1]) != 0) {
+                if (D_00123364[rule].ch != *s2) {
+                    if (*s1 == 0xC1 && *s2 == 0xC3 && s2[1] == 0xA8) {
+                        rule = 0x11;
+                        s2++;
+                    } else if ((D_001A15E4[*s1] & 0x10) && (D_001A15E4[s1[1]] & 4) && *s2 == 0xB3 && s1[1] == s2[1]) {
+                        if (*s1 == 0xCC) {
+                            s2++;
+                        } else if (s2[1] != 0) {
+                            switch (*s1) {
+                            case 0xCA:
+                                if (s2[2] != 0xA7) return -1;
+                                break;
+                            case 0xCB:
+                                if (s2[2] != 0xA8) return -1;
+                                break;
+                            case 0xCD:
+                                if (s2[2] != 0xAA) return -1;
+                                break;
+                            case 0xCE:
+                                if (s2[2] != 0xAB) return -1;
+                                break;
+                            default:
+                                return -1;
+                            }
+                            s2 += 2;
+                        }
+                        s1++;
+                        rule = 0x11;
+                    } else {
+                        return -1;
+                    }
+                } else {
+                    if (s1 > start) {
+                        if (D_001A15E4[s1[-1]] & 0xC) {
+                            prev = (s1 - start >= 2) ? s1[-2] : 0;
+                        } else {
+                            prev = s1[-1];
+                        }
+                        if (!(D_001A15E4[prev] & 2) || !(D_001A14E4[prev - 0xA0] & D_00123364[rule].mask)) {
+                            return -1;
+                        }
+                    }
+                }
+            } else {
+                return -1;
+            }
+        } else {
+            if (inMulti == 0 && D_001A1354[*s1] == 0xB && s1[1] != 0 && (D_001A15E4[s2[1]] & 0xC) && !(D_001A15E4[s1[1]] & 0xC)) {
+                rule = 0xB;
+                s2++;
+            }
+        }
+        inMulti = (inMulti == 0) ? (D_001A15E4[*s1] & 1) : 0;
+        if (rule > 0) {
+            score += D_00123364[rule].cost;
+        }
+        s1++;
+        s2++;
+    }
+    *outScore = score;
+    return s1 - start;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F2D14);
+#endif
 
 #if FW_VERSION < 200
 s32 func_000F3000(u8 c1, u8 c2, u8 *dst, s32 max) {
@@ -4519,31 +4946,26 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F314C);
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F3174);
 #endif
 
-u32 func_000F31B8(struct PafImeDictObj *arg0) {
-    u16 temp_a3;
-    u16 temp_v1;
-    u16 var_a4;
-    u32 var_a1;
-    u32 var_a5;
-    void *var_a0;
+u16 func_000F31B8(struct ImeWork *work) {
+    u16 i;
+    u16 best;
+    u16 idx;
+    u16 n;
+    struct ImeWord *word = work->words;
 
-    temp_a3 = arg0->unk3C60;
-    var_a4 = 0;
-    var_a0 = (u8 *) arg0 + 0x3C64;
-    var_a5 = 0;
-    var_a1 = 0;
-    if (temp_a3 != 0) {
-        do {
-            temp_v1 = ((struct PafImeDictEntry *) var_a0)->unk82;
-            var_a0 += 0x84;
-            if (var_a4 < temp_v1) {
-                var_a4 = temp_v1;
-                var_a5 = var_a1;
-            }
-            var_a1 = (var_a1 + 1) & 0xFFFF;
-        } while (var_a1 < temp_a3);
+    best = 0;
+    idx = 0;
+    n = work->count;
+    i = 0;
+    while (i < n) {
+        if (best < word->key) {
+            best = word->key;
+            idx = i;
+        }
+        word++;
+        i += 1;
     }
-    return var_a5;
+    return idx;
 }
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
@@ -4660,7 +5082,49 @@ s32 func_000F33A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     return var_v1;
 }
 
+#if FW_VERSION < 200
+s32 func_000F33DC(struct ImeWord *word, u8 *str, u32 len) {
+    struct ImeWordPart *part;
+    u8 *entry;
+    u32 i;
+    u32 off;
+    u8 n;
+    s32 r;
+    off = 0;
+    for (i = 0; i < word->partCount; i++) {
+        part = &word->part[i];
+        entry = part->entry;
+        if (entry == 0) break;
+        if (*entry & 0x10) {
+            if (len - off < part->len) {
+                r = 0;
+                goto end;
+            }
+            if (func_000F30B8((s32)(str + off), (s32)part->text, part->len) != 0) {
+                r = 0;
+                goto end;
+            }
+            off = off + part->len;
+        } else {
+            n = part->len;
+            if (len - off < n) {
+                r = 0;
+                goto end;
+            }
+            if (func_000F30B8((s32)(str + off), (s32)(entry + (*entry & 0xF) + 1), n) != 0) {
+                r = 0;
+                goto end;
+            }
+            off = off + n;
+        }
+    }
+    r = off == len;
+end:
+    return r;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F33DC);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F34F0);
 

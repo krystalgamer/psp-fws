@@ -7641,7 +7641,72 @@ s16 func_000B3FD4(u8 *dst, u8 *src) {
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B3FD4);
 #endif
 
+#if FW_VERSION < 200
+void func_000B4038(s16 mode, s16 start, s16 len, u8 *dst, s16 *outLen) {
+    s16 attr;
+    s16 kind;
+    u8 *src;
+    s16 cur;
+    s16 span;
+    s16 srcLen;
+    s16 out;
+    s16 i;
+    s16 run;
+    s16 *attrs;
+    u8 *text;
+
+    srcLen = 0;
+    span = 0;
+    attrs = &D_00122258.unk3DBA[start];
+    text = &D_00122258.unk3D54[start];
+    out = 0;
+    i = 0;
+    while (i < len) {
+        attr = attrs[i];
+        run = 0;
+        do {
+            if (++run + i >= len) {
+                break;
+            }
+        } while (attr == attrs[i + run]);
+        cur = attr;
+        if (!(cur & 0x80) && mode == 2) {
+            attr = 1;
+        }
+        if ((attr & 4) || (attr & 0x30)) {
+            src = &D_00122258.unk4054[(s16)D_00122258.unk3F8A[start + i]];
+            span = run;
+            if (start + i + run != D_00122258.unk3F86) {
+                srcLen = D_00122258.unk3F8A[start + i + run] - D_00122258.unk3F8A[start + i];
+            } else {
+                srcLen = D_00122258.unk3F88 - D_00122258.unk3F8A[start + i];
+            }
+        } else {
+            src = text + i;
+        }
+        if (!(cur & 0x80) && (cur & 4) && mode == 0) {
+            i += span;
+            run = srcLen;
+        } else {
+            i += run;
+        }
+        if (((attr & 8) || (attr & 0x30)) && (!(attr & 2) || (attr & 0x80) || mode != 2)) {
+            func_000B46E8(src, run, dst + out);
+            out += run;
+        } else {
+            if (!((attr & 4) || (attr & 2)) || (mode == 2 && (!(attr & 0x80) || !(attr & 2)))) {
+                kind = 1;
+            } else {
+                kind = 0;
+            }
+            out += func_000B43FC(kind, (s32)src, run, (s32)(dst + out));
+        }
+    }
+    *outLen = out;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B4038);
+#endif
 
 void func_000B4274(s16 arg0, s16 arg1, s32 arg2, s32 arg3) {
     func_000B4038(2, (s32) arg0, (s32) arg1, arg2, arg3);
@@ -9567,7 +9632,7 @@ s32 func_000BA46C(s16 a0) {
             }
             len = (s16)D_00122258.unk3F8A[len];
         }
-        src = (u8 *)&D_00122258.unk3F8A[0x65];
+        src = D_00122258.unk4054;
     } else {
         len = orig;
         src = D_00122258.unk3D54;
@@ -12478,10 +12543,46 @@ void func_000AA924(void) {
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000AA924);
 #endif
 
+#if FW_VERSION < 200
+s32 func_000C6FDC(void) {
+    void (*fn)(void);
+    if ((D_00122258.unk18CE & 0xFF) >= 0x19) return 0;
+    if (((D_000DEB9C[D_00122258.unk18CE & 0xFF] >> D_00122258.unk18D6) & 1) == 0) {
+        func_000C7B6C(-2);
+        return 0;
+    }
+    switch ((s16)D_00122258.unk18CE - 0x100) {
+    case 24: fn = func_000C8B04; break;
+    case 17: fn = func_000C8AC0; break;
+    case 0: fn = func_000C9334; break;
+    case 1: fn = func_000ACED4; break;
+    case 23: fn = func_000ACEF0; break;
+    case 2: fn = func_000C850C; break;
+    case 3: fn = func_000C863C; break;
+    case 4: fn = func_000AB068; break;
+    case 5: fn = func_000AB084; break;
+    case 6: fn = func_000C763C; break;
+    case 7: fn = func_000C84A4; break;
+    case 8: fn = func_000C84E4; break;
+    case 9: fn = func_000C768C; break;
+    case 10: fn = func_000C76C4; break;
+    case 11: fn = func_000C76FC; break;
+    case 12: fn = func_000C7718; break;
+    case 13: fn = func_000CE2F4; break;
+    case 14: fn = func_000C79B8; break;
+    case 16: fn = func_000CD78C; break;
+    case 21: fn = func_000C8FAC; break;
+    case 22: fn = func_000C8B48; break;
+    default: return 0;
+    }
+    fn();
+    return 1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C6FDC);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-s32 func_000C6FDC(void);
 s32 func_000AAAEC(void) {
     return func_000C6FDC();
 }
