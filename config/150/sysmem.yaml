@@ -54,6 +54,17 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, sysmem]
+      - [0x103C, c, sysmem_partition]
+      - [0x1E3C, c, sysmem_block]
+      - [0x4980, c, sysmem_utils]
+      - [0x5790, c, sysmem_protection]
+      - [0x5C78, c, sysmem_uidmemory]
+      - [0x6384, c, sysmem_uid]
+      - [0x7BB8, c, sysmem_sysevent]
+      - [0x8BF4, c, sysmem_assert]
+      - [0xA604, c, sysmem_memtest]
+      - [0xAAC0, c, sysmem_kdebug]
+      - [0xB728, c, sysmem_main]
       - { start: 0xD4E8, type: prxpad, order: .text }
       - { start: 0xD4F0, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
       - { start: 0xD4F4, type: rodata, name: lib_ent, linker_section: .lib.ent }
@@ -64,6 +75,17 @@ segments:
       - { start: 0xD5A4, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0xD9F8, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0xDA58, .rodata, sysmem]
+      - [0xDDD4, .rodata, sysmem_partition]
+      - [0xE084, .rodata, sysmem_block]
+      - [0xE940, .rodata, sysmem_utils]
+      - [0xE9C4, .rodata, sysmem_protection]
+      - [0xEA2C, .rodata, sysmem_uidmemory]
+      - [0xEA78, .rodata, sysmem_uid]
+      - [0xEB64, .rodata, sysmem_sysevent]
+      - [0xEB78, .rodata, sysmem_assert]
+      - [0xEBC0, .rodata, sysmem_memtest]
+      - [0xECFC, .rodata, sysmem_kdebug]
+      - [0xEF10, .rodata, sysmem_main]
   - name: sysmem_seg1
     type: code
     start: 0xF3C0
