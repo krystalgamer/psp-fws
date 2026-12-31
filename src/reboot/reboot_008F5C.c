@@ -4630,9 +4630,91 @@ s32 func_0000FBBC(SceIoIob *iob, u32 cmd, void *indata, s32 inlen, void *outdata
     info->unk1C = dev->pageShift;
     return 0;
 }
+#endif
 
+#if FW_VERSION == 151
+s32 func_00010E20(s32 arg0, s32 arg1, s32 arg2);
+
+extern char D_000142F0[];
+
+extern char D_000165EC[];
+
+extern char D_0001610C[];
+
+extern char D_0001855C[];
+
+typedef struct {
+    void *init, *exit, *open, *close, *read, *write, *lseek, *ioctl;
+    void *remove, *mkdir, *rmdir, *dopen, *dclose, *dread, *getstat, *chstat;
+    void *rename, *chdir, *mount, *umount, *devctl, *unk21;
+} FatDrvFuncs;
+
+typedef struct {
+    char *name;
+    u32 dev_type;
+    u32 unk2;
+    char *name2;
+    FatDrvFuncs *funcs;
+} FatIoDrv;
+
+extern FatIoDrv D_000160A0;
+
+extern FatIoDrv D_000184F0;
+
+extern FatDrvFuncs D_000160B4;
+
+extern FatDrvFuncs D_00018504;
+
+s32 func_0000DC9C();
+
+s32 func_0000F990();
+
+s32 func_00010AC0();
+
+s32 func_0000FBBC();
+
+s32 func_0000FC60(void) {
+    FatIoDrv *drv = &D_000184F0;
+    FatDrvFuncs *f = &D_00018504;
+
+    bzero(drv, sizeof(FatIoDrv));
+    bzero(D_0001855C, 0x20);
+    __builtin_memcpy(D_0001855C, "lflash", 7);
+    drv->name = D_0001855C;
+    drv->dev_type = 4;
+    drv->unk2 = 0x200;
+    drv->funcs = f;
+    f->init = func_0000DBB8;
+    f->exit = func_00010960;
+    f->open = func_0000DC4C;
+    f->close = func_0000DC9C;
+    f->read = func_0000F990;
+    f->write = func_00010AC0;
+    f->lseek = func_0000FAE0;
+    f->ioctl = func_0000FBBC;
+    f->remove = df_remove;
+    f->mkdir = df_mkdir;
+    f->rmdir = df_rmdir;
+    f->dopen = df_dopen;
+    f->dclose = df_dclose;
+    f->dread = df_dread;
+    f->getstat = df_getstat;
+    f->chstat = df_chstat;
+    f->rename = df_rename;
+    f->chdir = df_chdir;
+    f->mount = func_00010E08;
+    f->umount = func_00010E14;
+    f->devctl = func_00010E20;
+    f->unk21 = func_00010EBC;
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000FC60);
+#endif
 
+#if FW_VERSION >= 150
 s32 func_0000FE18(LFlashSegment *seg, u32 lbn, u32 pbn) {
     static const char fmtNull[] = "lflash.c:%s:pSeg is NULL\n";
     static const char fn[] = "SegmentSetLPEntry";
