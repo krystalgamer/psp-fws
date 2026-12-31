@@ -3327,30 +3327,26 @@ s32 func_0000FE78(s32 arg0) {
     }
     return var_v0;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000115B0);
+Class_00041F08::Class_00041F08(s32 arg1) : Class_00042AE0(arg1, (s32) &D_00041E30, 1, 1) {
+#if FW_VERSION >= 103
+    this->unk24 = 0;
+    this->unk28 = 0;
+    this->unk2C = 0;
 #endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000119FC);
+#if FW_VERSION >= 150
+    this->unk30 = 0;
+#endif
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000FF1C);
-
 Class_00041F08_2::~Class_00041F08_2() {
     D_00045A90 = 0;
     if (this->unk2C) {
         this->unk2C->DestroyWidget();
         this->unk2C = 0;
     }
-}
-#endif
-
-#if FW_VERSION == 100
-Class_00041F08::Class_00041F08(s32 arg1) : Class_00042AE0(arg1, (s32) &D_00041E30, 1, 1) {
 }
 #endif
 
@@ -3734,7 +3730,9 @@ extern "C" s32 func_00010608(paf::View *view) {
     D_00045A7C = view;
     if (view->resource != 0) {
         view->unk1D4 = (void *)func_000103C8;
+#if FW_VERSION < 150
         view->pageActivated = (void (*)(paf::View *, void *))func_00010550;
+#endif
         view->pageClosed = (void (*)(paf::View *, void *))func_000105D0;
         D_00045A80 = (PageCtl *)func_0000FE78((s32) view);
         s32 v;

@@ -26,13 +26,6 @@
 #define LAYOUT_103_M4 0
 #endif
 
-/* class layouts: fields moved by -8 bytes from FW 103 on */
-#if FW_VERSION >= 103
-#define LAYOUT_103_M8 (-8)
-#else
-#define LAYOUT_103_M8 (0)
-#endif
-
 /* class layouts: fields moved by 12 bytes from FW 103 on */
 #if FW_VERSION >= 103
 #define LAYOUT_103_P12 (12)
@@ -320,20 +313,6 @@
 #define LAYOUT_201_P4 0
 #endif
 
-/* class layouts: fields moved by 48 bytes from FW 201 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 201
-#define LAYOUT_201_P48 (48)
-#else
-#define LAYOUT_201_P48 0
-#endif
-
-/* class layouts: fields moved by 8 bytes from FW 201 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 201
-#define LAYOUT_201_P8 (8)
-#else
-#define LAYOUT_201_P8 0
-#endif
-
 /* class layouts: fields moved by 592 bytes from FW 250 on (per-function offsets; classes not identified) */
 #if FW_VERSION >= 250
 #define LAYOUT_250_P592 (592)
@@ -348,25 +327,11 @@
 #define LAYOUT_250_P608 0
 #endif
 
-/* class layouts: fields moved by -4 bytes from FW 260 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 260
-#define LAYOUT_260_M4 (-4)
-#else
-#define LAYOUT_260_M4 0
-#endif
-
 /* class layouts: fields moved by 40 bytes from FW 260 on (per-function offsets; classes not identified) */
 #if FW_VERSION >= 260
 #define LAYOUT_260_P40 (40)
 #else
 #define LAYOUT_260_P40 0
-#endif
-
-/* class layouts: fields moved by 48 bytes from FW 260 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 260
-#define LAYOUT_260_P48 (48)
-#else
-#define LAYOUT_260_P48 0
 #endif
 
 /* class layouts: fields moved by 608 bytes from FW 260 on (per-function offsets; classes not identified) */
@@ -381,13 +346,6 @@
 #define LAYOUT_260_P612 (612)
 #else
 #define LAYOUT_260_P612 0
-#endif
-
-/* class layouts: fields moved by 8 bytes from FW 260 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 260
-#define LAYOUT_260_P8 (8)
-#else
-#define LAYOUT_260_P8 0
 #endif
 
 typedef struct Mp4TrackSlot {
@@ -742,6 +700,9 @@ public:
 class CThread {
 public:
     bool Start(const char *name, int stack);
+#if FW_VERSION >= 150
+    u8 pad_vptr_pad_150[4];
+#endif
     s32 vptr_pad;
     s32 task;
     s32 unk8;
@@ -769,7 +730,7 @@ public:
     CMsgQue que;
     u8 unk38[0xC + LAYOUT_103_P4];
     CMutex mutex;
-    u8 pad4C[0x18 + LAYOUT_103_P12 + LAYOUT_150_M12];
+    u8 pad4C[0x18];
     s32 unk64;
 };
 
@@ -1008,6 +969,15 @@ public:
 /* vtable _ZTV14Class_00041F08 is data (vptr = label - 8 + 8) */
 class Class_00041F08 : public Class_00042AE0 {
 public:
+#if FW_VERSION >= 103
+    s32 unk20;
+    s32 unk24;
+    s32 unk28;
+    s32 unk2C;
+#endif
+#if FW_VERSION >= 150
+    u8 unk30;
+#endif
     Class_00041F08(s32 arg1);
     virtual ~Class_00041F08();
 };
@@ -2706,7 +2676,7 @@ typedef struct VideoItem190 {
 } VideoItem190;
 
 typedef struct VideoWorkerCtrl {
-    u8 pad0[0x4C];
+    u8 pad0[0x4C + LAYOUT_103_P4 + LAYOUT_150_M4];
     s8 unk4C;
     u8 pad4D[3];
     s8 unk50;
@@ -2736,7 +2706,7 @@ typedef struct VideoWorker13C {
 } VideoWorker13C;
 
 typedef struct VideoListHead {
-    u8 pad0[0x5C + LAYOUT_103_P4 + LAYOUT_150_M4];
+    u8 pad0[0x5C + LAYOUT_103_P8 + LAYOUT_150_M8];
     void *h5C;
     void *h60;
     u8 pad64[4];
@@ -2754,7 +2724,7 @@ typedef struct VideoListHead {
 } VideoListHead;
 
 typedef struct VideoNodeNext {
-    u8 pad0[0x14 + LAYOUT_103_M8 + LAYOUT_150_P8];
+    u8 pad0[0x14];
     struct VideoNodeNext *n14;
     struct VideoNodeNext *n18;
     u8 pad1C[4];
@@ -4059,6 +4029,9 @@ extern VideoCtrlB60 *D_00045B60;
 extern s32 D_00045B60;
 #endif
 extern void *D_00045B78;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern PageCtl *D_0004AB5C;
+#endif
 extern s8 D_00045B80;
 extern s32 D_00045B84;
 extern s32 D_00045B88;

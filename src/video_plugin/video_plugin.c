@@ -2812,6 +2812,9 @@ struct InitParam2BAC {
     StrRaw s0;
     StrRaw sC;
     void *cb18;
+#if FW_VERSION >= 103
+    u8 pad_f1C_103[4];
+#endif
     s32 f1C;
     void *cb20;
     StrRaw s24;

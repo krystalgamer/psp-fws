@@ -24,9 +24,7 @@ struct Arr_16A98 {
         ((void (*)(void *, const void *))func_000174A8)(this, &al);
     }
 };
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_00016A98(s32 n) {
     if (D_00045B70 != 0) {
         delete[] (Arr_16A98 *) D_00045B70;
@@ -38,14 +36,11 @@ extern "C" void func_00016A98(s32 n) {
         D_00045B74 = n;
     }
     D_00045B78 = 0;
+#if FW_VERSION >= 103
+    D_0004AB5C = 0;
+#endif
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00016A98);
-#endif
-
-#if FW_VERSION < 201
 extern "C" void func_00016B8C(void) {
     if (D_00045B70 != 0) {
         delete[] (Arr_00017468 *) D_00045B70;
@@ -652,7 +647,11 @@ s32 func_00017B94(s32 arg0, s32 arg1) {
     var_v1 = 0;
     temp_v0 = (*(void **)(arg0));
     if (temp_v0 != 0) {
+#if FW_VERSION >= 150
+        var_v1 = ((s32 (*)(s32, s32, u8))func_0000CE60)(temp_v0, 1, arg1);
+#else
         var_v1 = func_0000CE60(temp_v0, 1);
+#endif
     }
     return var_v1;
 }
@@ -925,6 +924,9 @@ struct paf::View::InitParam {
     void (*fn18)(s32);
     void (*fn1C)(void *);
     void (*fn20)();
+#if FW_VERSION >= 103
+    u8 pad_rco_103[4];
+#endif
     StrWrap180A8 rco;
     s32 f30;
     s32 f34;
@@ -2511,16 +2513,92 @@ extern "C" void func_0001A770(u8 *p, PSJSContext const &ctx, NamesPSJS *n, PSJSV
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A770);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001C8B8);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 150
+struct DevInfoA { s32 w0, w4, w8, wC; };
+
+struct DevInfoB { s32 w0; u8 b4; u8 p5[3]; s32 w8; u8 bC; u8 pD[3]; s32 w10, w14, w18; u8 b1C; u8 p1D[3]; s32 w20; };
+
+struct DevInfoOut { s32 w0, w4, w8, wC, w10, w14, w18; };
+
+struct DevInfoVt { u8 p[0xAC]; s32 (*f0AC)(DevInfoDev *); s32 (*f0B0)(DevInfoDev *); u8 pB4[0x3C + LAYOUT_103_P4]; s32 (*f0F0)(DevInfoDev *, DevInfoB *); u8 pF4[4]; s32 (*f0F8)(DevInfoDev *, DevInfoA *); };
+
+struct DevInfoDev { DevInfoVt *vt; };
+
+extern "C" void func_0001A99C(DevInfoOut *out, DevInfoDev *d) {
+    DevInfoA a;
+    DevInfoB b;
+    d->vt->f0AC(d);
+    d->vt->f0F8(d, &a);
+    d->vt->f0F0(d, &b);
+    d->vt->f0B0(d);
+    out->w0 = a.w8;
+    out->w4 = a.wC;
+    out->w8 = ((b.w0 << 8) & 0xFF00) | b.b4;
+    out->wC = ((b.w8 << 8) & 0xFF00) | b.bC;
+    out->w10 = 0;
+    if (b.w10 == 1) {
+        switch (b.w14) {
+        case 0: out->w10 = 2; break;
+        case 1: out->w10 = 3; break;
+        case 2: out->w10 = b.w10; break;
+        }
+    }
+    out->w14 = ((b.w18 << 8) & 0xFF00) | b.b1C;
+    out->w18 = 0;
+    if (b.w20 == 1) out->w18 = b.w20;
+}
+#endif
+
+#if FW_VERSION == 152
+struct DevInfoA { s32 w0, w4, w8, wC; };
+
+struct DevInfoB { s32 w0; u8 b4; u8 p5[3]; s32 w8; u8 bC; u8 pD[3]; s32 w10, w14, w18; u8 b1C; u8 p1D[3]; s32 w20; };
+
+struct DevInfoOut { s32 w0, w4, w8, wC, w10, w14, w18; };
+
+struct DevInfoVt { u8 p[0xAC]; s32 (*f0AC)(DevInfoDev *); s32 (*f0B0)(DevInfoDev *); u8 pB4[0x3C + LAYOUT_103_P4]; s32 (*f0F0)(DevInfoDev *, DevInfoB *); u8 pF4[4]; s32 (*f0F8)(DevInfoDev *, DevInfoA *); };
+
+struct DevInfoDev { DevInfoVt *vt; };
+
+extern "C" void func_0001A99C(DevInfoOut *out, DevInfoDev *d) {
+    DevInfoA a;
+    DevInfoB b;
+    d->vt->f0AC(d);
+    d->vt->f0F8(d, &a);
+    d->vt->f0F0(d, &b);
+    d->vt->f0B0(d);
+    out->w0 = a.w8;
+    out->w4 = a.wC;
+    out->w8 = ((b.w0 << 8) & 0xFF00) | b.b4;
+    out->wC = ((b.w8 << 8) & 0xFF00) | b.bC;
+    out->w10 = 0;
+    if (b.w10 == 1) {
+        switch (b.w14) {
+        case 0: out->w10 = 2; break;
+        case 1: out->w10 = 3; break;
+        case 2: out->w10 = b.w10; break;
+        }
+    }
+    out->w14 = ((b.w18 << 8) & 0xFF00) | b.b1C;
+    out->w18 = 0;
+    if (b.w20 == 1) out->w18 = b.w20;
+}
+#endif
+
+#if FW_VERSION < 150
 struct DevInfoA { s32 w0, w4, w8, wC; };
 struct DevInfoB { s32 w0; u8 b4; u8 p5[3]; s32 w8; u8 bC; u8 pD[3]; s32 w10, w14, w18; u8 b1C; u8 p1D[3]; s32 w20; };
 struct DevInfoOut { s32 w0, w4, w8, wC, w10, w14, w18; };
+#endif
+
+#if FW_VERSION < 201
 struct DevInfoDev;
-struct DevInfoVt { u8 p[0xAC]; s32 (*f0AC)(DevInfoDev *); s32 (*f0B0)(DevInfoDev *); u8 pB4[0x3C + LAYOUT_103_P4 + LAYOUT_150_M4]; s32 (*f0F0)(DevInfoDev *, DevInfoB *); u8 pF4[4]; s32 (*f0F8)(DevInfoDev *, DevInfoA *); };
+#endif
+
+#if FW_VERSION < 150
+struct DevInfoVt { u8 p[0xAC]; s32 (*f0AC)(DevInfoDev *); s32 (*f0B0)(DevInfoDev *); u8 pB4[0x3C + LAYOUT_103_P4]; s32 (*f0F0)(DevInfoDev *, DevInfoB *); u8 pF4[4]; s32 (*f0F8)(DevInfoDev *, DevInfoA *); };
 struct DevInfoDev { DevInfoVt *vt; };
 #endif
 
@@ -2696,14 +2774,6 @@ s32 func_0001AF38(s32 arg0, VideoStateObj *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001AF38);
-
-const char *func_0001CEB4(void) {
-    return "playStep";
-}
-#endif
-
 #if FW_VERSION == 103
 extern "C" const char *func_0001C7B4(void) {
     return "stop";
@@ -2714,9 +2784,21 @@ INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001AF18);
 extern "C" const char *func_0001C7E0(void) {
     return "resume";
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0001AF38(s32 arg0, VideoStateObj *arg1) {
+#if FW_VERSION >= 150
+    ((s32 (*)(s32 *, s32, s32))func_00017BD0)((s32 *) arg1->unk28, 1, *((u8 *)arg0 + 6));
+#else
     func_00017BD0((s32 *) arg1->unk28, 1);
+#endif
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+const char *func_0001CEB4(void) {
+    return "playStep";
 }
 #endif
 

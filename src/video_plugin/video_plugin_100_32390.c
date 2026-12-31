@@ -2171,7 +2171,15 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00039450);
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00035950);
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_000359B4);
+s32 func_000359B4(VideoWorkerCtrl *arg0) {
+    s32 temp_s1;
+
+    temp_s1 = (s32)((u8 *)arg0 + (0x44 + LAYOUT_103_P4));
+    func_0002C600((VideoStateObj *)(temp_s1));
+    arg0->unk4C = 0;
+    func_0002C61C((VideoStateObj *)(temp_s1));
+    return 0;
+}
 
 s32 VidQueOwner_14::Post_000359F8(s32 a1, s32 a2, s32 a3) {
     CMsg msg;

@@ -699,7 +699,15 @@ s32 MsvPlayer::Method_27EE4() {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00029624);
+s32 func_00027F80(VideoWorkerCtrl *arg0) {
+    s32 temp_s1;
+
+    temp_s1 = (s32)((u8 *)arg0 + (0x44 + LAYOUT_103_P4));
+    func_0002C600((VideoStateObj *)(temp_s1));
+    arg0->unk4C = 0;
+    func_0002C61C((VideoStateObj *)(temp_s1));
+    return 0;
+}
 
 s32 VidQueOwner_14::Post_00027FC4(s32 a1, s32 a2, s32 a3) {
     CMsg msg;
@@ -923,7 +931,15 @@ INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_0002AE04);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00028D1C);
+s32 func_00028D1C(VideoWorkerCtrl *arg0) {
+    s32 temp_s1;
+
+    temp_s1 = (s32)((u8 *)arg0 + (0x48 + LAYOUT_103_P4));
+    func_0002C600((VideoStateObj *)(temp_s1));
+    arg0->unk50 = 0;
+    func_0002C61C((VideoStateObj *)(temp_s1));
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

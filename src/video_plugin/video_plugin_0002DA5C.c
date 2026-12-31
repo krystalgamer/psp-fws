@@ -113,7 +113,7 @@ extern "C" s32 func_0002DB58(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002F2A0);
 #endif
 
@@ -127,7 +127,7 @@ struct SceKernelThreadInfo_2D {
 extern "C" s32 sceKernelReferThreadStatus(s32, void *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" s32 func_0002DBE4(u32 taskId, u32 *out) {
     SceKernelThreadInfo_2D info;
     u32 tmp;
@@ -138,7 +138,11 @@ extern "C" s32 func_0002DBE4(u32 taskId, u32 *out) {
         }
         *out = info.currentPriority;
     } else {
+#if FW_VERSION == 103
+        func_0002C76C((s32 *)"OSW_ER osw_task_get_priority(long unsigned int, OSW_DWORD*)", D_0004432C, 0x17D, D_00044388);
+#else
         func_0002C76C((s32 *)"OSW_ER osw_task_get_priority(long unsigned int, OSW_DWORD*)", D_0004432C, 0x17B, D_00044388);
+#endif
     }
     return 0;
 }
@@ -2137,9 +2141,43 @@ struct Yuv_30A50 {
     u32 dst[12];
     u32 size[2];
 };
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030A50);
+#endif
+
+#if FW_VERSION == 103
+struct Yuv_30A50;
+struct Frame_30D98;
+extern "C" {
+s32 func_00031E38(u8);
+void func_00030D98(u8 *, Frame_30D98 *);
+void func_00030A50(Yuv_30A50 *, u32 *, bool);
+void func_00031740(u8 *);
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 152
 extern "C" void sceMpegBaseYCrCbCopy(void *, void *, s32);
+#endif
 
+#if FW_VERSION == 103
+struct Yuv_30A50 {
+    u8 pad0[0x400 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096];
+    u32 w;
+    u32 h;
+    u8 pad408[8];
+    u8 flag;
+    u8 pad411[0x153];
+    u32 d[8];
+    u32 pad584[2];
+    u32 dst[12];
+    u32 size[2];
+};
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 152
 extern "C" void func_00030A50(Yuv_30A50 *o, u32 *src, bool swap) {
     if (swap) {
         o->d[0] = src[2];
@@ -2177,10 +2215,6 @@ extern "C" void func_00030A50(Yuv_30A50 *o, u32 *src, bool swap) {
     }
     func_00030BD8((s32)o, (s32)swap);
 }
-#endif
-
-#if FW_VERSION == 103 || FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030A50);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2717,15 +2751,6 @@ struct Obj_3057C {
 
     void Method_30E7C();
 };
-
-struct Yuv_30A50;
-struct Frame_30D98;
-extern "C" {
-s32 func_00031E38(u8);
-void func_00030D98(u8 *, Frame_30D98 *);
-void func_00030A50(Yuv_30A50 *, u32 *, bool);
-void func_00031740(u8 *);
-}
 
 extern "C" s32 func_00031E38(u8 a0);
 #endif

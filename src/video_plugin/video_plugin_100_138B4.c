@@ -839,12 +839,19 @@ struct Widget1518C {
     vec4 size320;
     inline const vec4 &GetSize() const { return size320; }
 };
+#if FW_VERSION >= 150
+extern "C" s32 func_00010568(Obj0E84C *obj, s32 arg1);
+#endif
 struct Obj1518C {
     u8 pad0[0x20];
     Obj0E84C *m20;
     u8 pad24[0x58];
     Widget1518C *m7C;
     paf::PhWidget *m80;
+#if FW_VERSION >= 150
+    u8 pad84[0x2C];
+    s32 mB0;
+#endif
 };
 static inline vec4 mkvec4_1518C(float x, float y, float z, float w) {
     vec4 v; v.x = x; v.y = y; v.z = z; v.w = w; return v;
@@ -855,7 +862,11 @@ static inline vec4 mkvec4_1518C(float x, float y, float z, float w) {
 extern "C" void func_0001518C(struct Obj1518C *obj, s32 a1) {
     u32 cur = (u32)a1;
     if (obj->m20 == 0) return;
+#if FW_VERSION >= 150
+    float fTotal = (float)(u32)func_00010568(obj->m20, obj->mB0);
+#else
     float fTotal = (float)(u32)func_0000EB70(obj->m20);
+#endif
     float fCur = (float)cur;
     if (fTotal > 0.0f) {
         float one = 1.0f;
