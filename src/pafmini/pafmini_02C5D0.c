@@ -1338,14 +1338,6 @@ const char s_fmt_2F294[] = "%s";
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002F294);
 #endif
 
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/pafmini_02C5D0", D_000EABFC);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/pafmini_02C5D0", D_000EC9BC);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002F2D0);
 #endif
@@ -1465,7 +1457,7 @@ PSJSValueImpl *PSJSValueImpl::NewFromPool(PSJSContext const &ctx, PSJSObject *ob
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" PSJSValueImpl *func_0002FEB4(PSJSContext const *ctx, PSJSValueImpl *src) {
     PSJSValueImpl *dst = 0;
     if (ctx->impl != 0) {
@@ -1507,7 +1499,7 @@ extern "C" PSJSValueImpl *func_0002FEB4(PSJSContext const *ctx, PSJSValueImpl *s
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002FEB4);
 #endif
 
