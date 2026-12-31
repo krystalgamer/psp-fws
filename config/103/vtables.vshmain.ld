@@ -65,3 +65,6 @@ func_00002E44 = vsh_FDEE4109;
 func_0001CA20 = _ZN8VmMainC05ResetEv;
 func_0000ECAC = _ZN8VmMainC09LoadMiconEiPPKci;
 func_00017AB0 = func_00014EF0;
+func_00000D1C = func_00000DE4;
+D_0001A80C = D_0001D92C;
+vvvGetVersion = func_00018170;

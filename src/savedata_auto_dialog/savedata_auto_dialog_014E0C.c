@@ -28,7 +28,7 @@ struct SfoCtx14E0C {
 extern "C" s32 func_00012BB0(SfFile *f, const char *key, void **out, u32 *size);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
 extern "C" s32 func_00014E0C(SfoCtx14E0C *sfo) {
     u8 buf0[0x80];
     u8 buf1[0x80];
@@ -109,10 +109,6 @@ extern "C" s32 func_00014E0C(SfoCtx14E0C *sfo) {
 out:
     return ret;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00014E0C);
 #endif
 
 #if FW_VERSION == 102

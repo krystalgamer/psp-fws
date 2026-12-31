@@ -2762,6 +2762,9 @@ s32 func_000002B4(void);
 void func_000002DC(void);
 void func_00000310(void);
 void func_00000374(void);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+extern s32 D_0001D988;
+#endif
 #if FW_VERSION == 100
 void func_00000458(s32 arg0);
 #else

@@ -2640,7 +2640,21 @@ s32 func_0000D7C4(Unk_D_0003089C *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00010EF0);
+extern "C" s32 func_00010EF0(Unk_D_0003089C *arg0) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (arg0->unk54 != 0) {
+#if FW_VERSION >= 150
+        var_v1 = ((s32 (*)(void)) arg0->unkBC->unk20[0])() != 0xE;
+#elif FW_VERSION >= 102
+        var_v1 = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xE;
+#else
+        var_v1 = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xC;
+#endif
+    }
+    return var_v1;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -2690,7 +2704,21 @@ void func_0000D844(Unk_D_0003089C *m) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000110E4);
+extern "C" s32 func_000110E4(Unk_D_0003089C *arg0) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (arg0->unk54 != 0) {
+#if FW_VERSION >= 150
+        var_v1 = ((s32 (*)(void)) arg0->unkBC->unk20[0])() != 0xE;
+#elif FW_VERSION >= 102
+        var_v1 = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xE;
+#else
+        var_v1 = ((VshMainVt *)arg0->unkBC)->fn1C() != 0xC;
+#endif
+    }
+    return var_v1;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

@@ -352,8 +352,56 @@ s32 func_00013B3C(SuRdr *p) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00013B3C);
+#endif
+
+#if FW_VERSION == 150
+extern "C" s32 func_00013B3C(SuRdr *p) {
+    char dir[0xE0];
+    char path[0x100];
+    const char *name;
+    s32 r;
+
+    if (p == NULL) {
+        return 0x80084002;
+    }
+    if (p->count & 1) {
+        name = p->name2;
+    } else {
+        name = p->dir;
+    }
+    if (p->unk120 == 1 && p->pos == 0 && (p->count & 1)) {
+    } else {
+        if (p->count & 1) {
+            sce_paf_private_sprintf(dir, D_000228D4, D_000228C8, name);
+            r = func_00015068(dir);
+            if (r != 1) {
+                return -2;
+            }
+            return 1;
+        }
+    }
+    if (p->count & 1) {
+        if (p->unk120 == 1 && p->pos > 0) {
+            sce_paf_private_sprintf(path, D_00021530, D_000228C8, p->name2, p->file);
+            r = func_000131E0(path, p->pos);
+            if (r != 1) {
+                return 0;
+            }
+        }
+    } else {
+        if (p->unk120 == 0 || p->pos == 0) {
+            return 1;
+        }
+        sce_paf_private_sprintf(path, D_00021530, D_000228C8, p->dir, p->file);
+        r = func_00015068(path);
+        if (r != 1) {
+            return 0;
+        }
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -508,12 +556,44 @@ s32 func_000141D4(const char *dir, const char *tag, char *out, s32 b) {
 }
 #endif
 
+#if FW_VERSION == 152
+extern "C" s32 sceIoChstat(const char *path, void *st, s32 bits);
+#endif
+
+#if FW_VERSION == 150
+extern "C" s32 sceIoChstat(const char *path, void *st, s32 bits);
+#endif
+
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00015460);
+extern "C" s32 func_00015460(const char *a, const char *b) {
+    char path[0x100];
+    u8 st[0x60];
+
+    if (__builtin_expect(a == 0 || b == 0, 0)) {
+        return 0x8008400D;
+    }
+    sce_paf_private_sprintf(path, D_00021530, D_000228C8, a, b);
+    *(s32 *) st = 0x1FF;
+    sceIoChstat(path, st, 1);
+    return sceIoRemove(path);
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00014D5C_v103);
+extern "C" s32 sceIoChstat(const char *path, void *st, s32 bits);
+
+extern "C" s32 func_00014D5C_v103(const char *a, const char *b) {
+    char path[0x100];
+    u8 st[0x60];
+
+    if (__builtin_expect(a == 0 || b == 0, 0)) {
+        return 0x8008400D;
+    }
+    sce_paf_private_sprintf(path, D_00021530, D_000228C8, a, b);
+    *(s32 *) st = 0x1FF;
+    sceIoChstat(path, st, 1);
+    return sceIoRemove(path);
+}
 #endif
 
 #if FW_VERSION < 103
@@ -550,14 +630,105 @@ s32 func_000142E8(const char *name) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_000142E8);
+#if FW_VERSION == 152
+extern "C" s32 func_000155BC(const char *path, s32 depth);
+#endif
+
+#if FW_VERSION == 150
+extern "C" s32 func_000155BC(const char *path, s32 depth);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_000142E8(const char *name) {
+    char src[0xE0];
+    char dst[0xE0];
+    char tmp[0x20];
+#if FW_VERSION >= 150
+    SceIoStat st;
+#endif
+    s32 r;
+
+    sce_paf_private_sprintf(src, D_000228D4, D_000228C8, name);
+    r = 0x80082106;
+    if (__builtin_expect(func_000141D4(D_000228C8, "_DELETE_", (s32) tmp, 0x20) == 0, 1)) {
+        sce_paf_private_sprintf(dst, D_000228D4, D_000228C8, tmp);
+#if FW_VERSION >= 150
+        st.st_mode = 0x11FF;
+        sceIoChstat(src, &st, 1);
+#endif
+        r = sceIoRename(src, dst);
+        if (r == 0) {
+            r = func_000155BC(dst, 0);
+        }
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION == 103
+extern "C" s32 func_000148EC(const char *path, s32 depth);
+
+extern "C" s32 func_000142E8(const char *name) {
+    char src[0xE0];
+    char dst[0xE0];
+    char tmp[0x20];
+#if FW_VERSION >= 103
+    SceIoStat st;
+#endif
+    s32 r;
+
+    sce_paf_private_sprintf(src, D_000228D4, D_000228C8, name);
+    r = 0x80082106;
+    if (__builtin_expect(func_000141D4(D_000228C8, "_DELETE_", (s32) tmp, 0x20) == 0, 1)) {
+        sce_paf_private_sprintf(dst, D_000228D4, D_000228C8, tmp);
+#if FW_VERSION >= 103
+        st.st_mode = 0x11FF;
+        sceIoChstat(src, &st, 1);
+#endif
+        r = sceIoRename(src, dst);
+        if (r == 0) {
+            r = func_000148EC(dst, 0);
+        }
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_000155BC);
+#endif
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_000157D8);
+#if FW_VERSION == 152
+extern "C" s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
+#endif
+
+#if FW_VERSION == 150
+extern "C" s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* rename a save data directory and stamp the new one with the current time */
+extern "C" s32 func_000157D8(const char *oldName, const char *newName) {
+    char src[0xE0];
+    char dst[0xE0];
+    SceIoStat st;
+    ScePspDateTime now;
+    s32 r;
+
+    sce_paf_private_sprintf(src, D_000228D4, D_000228C8, oldName);
+    sce_paf_private_sprintf(dst, D_000228D4, D_000228C8, newName);
+    st.st_mode = 0x11FF;
+    sceIoChstat(src, &st, 1);
+    r = sceIoRename(src, dst);
+    if (r != 0) {
+        return r;
+    }
+    if (sceRtcGetCurrentClockLocalTime(&now) == 0) {
+        sce_paf_private_memcpy(&st.st_mtime, &now, sizeof(now));
+        sceIoChstat(dst, &st, 0x20);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -565,7 +736,41 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_000148EC);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_000150D4);
+extern "C" s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
+
+
+
+
+
+
+
+
+
+
+
+
+/* rename a save data directory and stamp the new one with the current time */
+extern "C" s32 func_000150D4(const char *oldName, const char *newName) {
+    char src[0xE0];
+    char dst[0xE0];
+    SceIoStat st;
+    ScePspDateTime now;
+    s32 r;
+
+    sce_paf_private_sprintf(src, D_000228D4, D_000228C8, oldName);
+    sce_paf_private_sprintf(dst, D_000228D4, D_000228C8, newName);
+    st.st_mode = 0x11FF;
+    sceIoChstat(src, &st, 1);
+    r = sceIoRename(src, dst);
+    if (r != 0) {
+        return r;
+    }
+    if (sceRtcGetCurrentClockLocalTime(&now) == 0) {
+        sce_paf_private_memcpy(&st.st_mtime, &now, sizeof(now));
+        sceIoChstat(dst, &st, 0x20);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -662,11 +867,7 @@ s32 func_000154C8(const char *name) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_000154C8);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 extern "C" s32 func_000154C8(const char *name) {
     if (name[0] == '.') {
         return 0;
@@ -779,7 +980,52 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_000156D4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00015C1C);
+/* names and modification times of up to `max` save data directories, starting with number `first` */
+extern "C" s32 func_00015C1C(SuEntry34 *out, s32 max, s32 first, s32 (*isCanceled)(s32), s32 job) {
+    SceIoDirent ent;
+    s32 fd;
+    s32 r;
+    s32 idx;
+    s32 count;
+
+    sce_paf_private_memset(&ent, 0, sizeof(ent));
+    fd = sceIoDopen(D_000228C8);
+    if (fd < 0) {
+        return fd;
+    }
+    idx = 0;
+    count = 0;
+    while ((r = sceIoDread(fd, &ent)) != 0) {
+        if (r < 0) {
+            sceIoDclose(fd);
+            return r;
+        }
+        if ((ent.d_stat.st_mode & 0xF000) == 0x1000) {
+            if (func_000154C8(ent.d_name) > 0) {
+                if (idx < first) {
+                    idx++;
+                    continue;
+                }
+                idx++;
+                if (count > max - 1) {
+                    break;
+                }
+                sce_paf_private_memcpy(out[count].name, ent.d_name, 0x20);
+                sce_paf_private_memcpy(out[count].mtime, &ent.d_stat.st_mtime, 0x10);
+                count++;
+            }
+        }
+        if (isCanceled != 0 && isCanceled(job) != 0) {
+            sceIoDclose(fd);
+            return 0x80084004;
+        }
+    }
+    r = sceIoDclose(fd);
+    if (r < 0) {
+        return r;
+    }
+    return count;
+}
 #endif
 
 #if FW_VERSION == 152
@@ -965,8 +1211,29 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_013554", D_00022B00_v150);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013554", D_00022B14);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00015E84);
+#endif
+
+#if FW_VERSION == 150
+extern "C" s32 func_00015E84(const char *pDirName, const char *pFileName) {
+    char path[0x100];
+
+    if (pDirName == NULL) {
+        sce_paf_private___assert(D_00022B14, 0x60F, "sceSdIsExistFile", D_00022B00_v150);
+    }
+    if (pFileName == NULL) {
+        sce_paf_private___assert(D_00022B14, 0x610, "sceSdIsExistFile", "pFileName != NULL");
+    }
+    sce_paf_private_sprintf(path, D_00021530, D_000228C8, pDirName, pFileName);
+    if (func_00015068(path) != 1) {
+        if (func_00015EAC((const u8 *) pFileName) < 0) {
+            return -1;
+        }
+        return 0;
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION == 103

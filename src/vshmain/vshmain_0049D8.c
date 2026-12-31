@@ -1797,7 +1797,7 @@ INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000054E4);
 #endif
 
 #if FW_VERSION == 102
-extern "C" void func_000054E4(VMap *m) {
+extern "C" void func_000054E4(void *m) {
     func_00018428(m);
 }
 #endif
@@ -2048,10 +2048,12 @@ extern "C" {
 s32 vvvGetVersion(const char *path, void *buf, u32 size, s32 *outSize);
 void scePaf_8D3B3587(void *outArr, const Str_00003E3C *text, const Str_00003E3C *delim, s32 maxParts);
 }
+extern "C" void func_000054E4(void *p);
 struct AutoFree5094 {
     void (*fn)(void *);
     void *ptr;
     AutoFree5094() : fn(0), ptr(0) {}
+    AutoFree5094(void (*f)(void *), void *p) : fn(f), ptr(p) {}
     ~AutoFree5094() {
         if (fn != 0) {
             fn(ptr);
@@ -2069,9 +2071,7 @@ struct StrArr5094 {
     inline u32 count() const { return a.count; }
     inline Str_00003E3C &operator[](u32 i) { return ((Str_00003E3C *) a.items)[i]; }
 };
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00005094(VerLine5094 *out) {
     SceIoStat st;
     s32 outSize = 0;
@@ -2090,7 +2090,11 @@ extern "C" s32 func_00005094(VerLine5094 *out) {
         sce_paf_private_printf("cannot alloc memory\n");
         return -1;
     }
+#if FW_VERSION >= 102
+    AutoFree5094 af(func_000054E4, buf);
+#else
     AutoFree5094 af;
+#endif
     r = vvvGetVersion(path, buf, (u32)st.st_size, &outSize);
     if (r < 0) {
         sce_paf_private_printf("error : vvvGetVersion : %x\n", r);
@@ -2121,13 +2125,7 @@ extern "C" s32 func_00005094(VerLine5094 *out) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00005094);
-#endif
-
-#if FW_VERSION < 201
 void func_0000E06C(PmPageArray *pages, const VAlloc &a) {
     pages->items = 0;
     pages->count = 0;

@@ -133,8 +133,19 @@ s32 Obj9838::Run() {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009838);
+#if FW_VERSION == 103
+extern "C" s32 func_000141C0(SuPair120 *p);
+extern "C" s32 func_00009838(SdSaveParam *arg0) {
+    return func_000141C0(arg0->unkA38) != 0;
+}
+#endif
+
+#if FW_VERSION == 102
+extern "C" s32 func_000141C0(SuPair120 *p);
+
+extern "C" s32 func_00009838(SdSaveParam *arg0) {
+    return func_000141C0(arg0->unkA38) != 0;
+}
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
@@ -1550,7 +1561,9 @@ void func_0000B22C(void *arg0, s32 arg1, s32 arg2) {
     e->unk8 = arg1;
     e->unkC = arg2;
 }
+#endif
 
+#if FW_VERSION < 201
 void func_0000B258(SuStateObj *arg0, s32 arg1) {
 #if FW_VERSION >= 150
     if (arg0->unk18 != 0 && ((SuPageCtx *)arg0->unk38)->unk53 == 0) {
@@ -1567,7 +1580,7 @@ void func_0000B258(SuStateObj *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B258);
 #endif
 

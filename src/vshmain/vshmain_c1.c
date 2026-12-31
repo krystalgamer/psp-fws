@@ -1640,7 +1640,7 @@ void func_00012BF0(s32 result, s32 b, s32 c, void *arg) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION < 150
 void func_00012C4C(s32 result, s32 b, s32 c, void *arg) {
     if (result == 0) {
         if (arg == NULL) {
@@ -1648,11 +1648,10 @@ void func_00012C4C(s32 result, s32 b, s32 c, void *arg) {
         }
     }
     func_00013170(2);
-}
-#endif
-
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00012C4C);
+    sce_paf_private_printf("JobEnd TM_JOB_MS_DETECT\n");
+#endif
+}
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 103

@@ -1708,7 +1708,9 @@ void func_00000DE4(s32 arg) {
             iface->unk0(arg);
         }
     } else {
+#if FW_VERSION == 100
         sce_paf_private_printf("opening plugin not found\n");
+#endif
         D_0003030C.PushBack(arg);
     }
 }
@@ -1926,7 +1928,19 @@ extern "C" void func_00000B38(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00000B88);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00000D1C);
+void func_00000DE4(s32 arg) {
+    if (D_0001A80C != 0) {
+        VmOpeningIface *iface = (VmOpeningIface *) D_0001A80C->GetInterface(1);
+        if (iface != 0) {
+            iface->unk0(arg);
+        }
+    } else {
+#if FW_VERSION == 100
+        sce_paf_private_printf("opening plugin not found\n");
+#endif
+        D_0003030C.PushBack(arg);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00000D7C);
 
@@ -2012,7 +2026,19 @@ extern "C" void func_00000B68(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00000BB8);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00000D4C);
+void func_00000DE4(s32 arg) {
+    if (D_0001A80C != 0) {
+        VmOpeningIface *iface = (VmOpeningIface *) D_0001A80C->GetInterface(1);
+        if (iface != 0) {
+            iface->unk0(arg);
+        }
+    } else {
+#if FW_VERSION == 100
+        sce_paf_private_printf("opening plugin not found\n");
+#endif
+        D_0003030C.PushBack(arg);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00000DAC);
 
@@ -2210,17 +2236,31 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00003090);
 INCLUDE_ASM("nonmatchings/vshmain", func_0000322C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 102
+extern "C" s32 D_0001D98C;
+#endif
+
+#if FW_VERSION < 103
 void func_0000328C(void) {
+#if FW_VERSION == 102
+    if (D_0001D98C == func_00014D78() && (func_00014D54() & 0x100)) {
+#else
     if (D_0001A868 == func_00014D78() && (func_00014D54() & 0x100)) {
+#endif
+#if FW_VERSION >= 102
+        D_0001D988 &= ~4;
+#endif
         func_0000010C(1);
     } else {
         func_00000C64();
+#if FW_VERSION >= 102
+        func_00000374();
+#endif
     }
 }
 #endif
 
-#if FW_VERSION == 102 || FW_VERSION >= 150
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/vshmain", func_0000328C);
 #endif
 

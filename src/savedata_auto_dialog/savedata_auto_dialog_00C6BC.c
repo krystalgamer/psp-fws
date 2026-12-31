@@ -1321,9 +1321,21 @@ void func_00007824(SuStateObj *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000EC00);
+#endif
 
+#if FW_VERSION == 102
+extern "C" extern M2C_UNK D_00020BB0;
+
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020BB0);
+
+extern "C" void func_0000EC00(void) {
+    sce_paf_private_printf(&D_00020BB0);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 Class_000200B8::Class_000200B8(s32 arg1, s32 arg2) : Class_0001FEA0((int) (arg1)), tex(0) {
     this->unk28 = arg2;
     this->unk1C = 0;
