@@ -4725,9 +4725,34 @@ s32 func_00041798(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E6DC);
+extern char D_000451C0[];
+extern char D_000451CC[];
+extern char D_000451D8[];
+extern char D_000451E4[];
+extern char D_000451F4[];
+extern char D_00045204[];
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E79C);
+Class_00045218::Class_00045218()
+    : Class_00043FD0((M2C_UNK) D_000451CC, (M2C_UNK) D_000451C0),
+      m3C(D_000451D8),
+      m44(D_000451E4),
+      m4C(D_000451F4),
+      m5C(D_00045204) {
+    m74 = 0;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    m88 = 0;
+    m8C = 0;
+#else
+    m75 = 0;
+#endif
+    m70 = 0;
+    func_0003F130((VideoStateObj *)&m4C, 1);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    func_0003F130((VideoStateObj *)&m4C, 2);
+#endif
+    m54 = 0;
+    m58 = 0;
+}
 
 extern "C" s32 sceMpegRingbufferDestruct(...);
 
@@ -4763,9 +4788,17 @@ Class_00045218::Class_00045218()
       m4C(D_000451F4),
       m5C(D_00045204) {
     m74 = 0;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    m88 = 0;
+    m8C = 0;
+#else
     m75 = 0;
+#endif
     m70 = 0;
     func_0003F130((VideoStateObj *)&m4C, 1);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    func_0003F130((VideoStateObj *)&m4C, 2);
+#endif
     m54 = 0;
     m58 = 0;
 }

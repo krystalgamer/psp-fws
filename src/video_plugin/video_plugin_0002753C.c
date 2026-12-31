@@ -197,7 +197,9 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002753C", D_00043AC0);
 INCLUDE_RODATA("nonmatchings/video_plugin_0002753C", D_00048918);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002753C", D_00043AD0);
+#endif
 
+#if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/video_plugin_0002753C", D_00043ADC);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002753C", D_00043B00);
@@ -274,10 +276,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002753C", D_00043AB0);
 INCLUDE_RODATA("nonmatchings/video_plugin_0002753C", D_00043AC0);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002753C", D_00043AD0);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_0002753C", D_00043ADC);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_0002753C", D_00043B00);
 
 struct Node50_26F90 {
     u8 pad0[0x10];
@@ -448,6 +446,7 @@ void func_00029910_v150(VideoListHead *arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_0002753C", func_00029930);
 
 extern "C" s32 func_00029F44(AvOwner29F44 *, s32, s32, AvItem29F44 *);
+
 extern "C" s32 func_00029DB0(AvOwner29F44 *owner, s32 a1, s32 a2, AvItem29F44 **item) {
     return func_00029F44(owner, (*item)->pts, (*item)->size, *item);
 }
@@ -676,6 +675,7 @@ s32 VidQueOwner_14::Post_00028000(s32 a1) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_0002B164(s32 *, s32 *);
+
 extern "C" s32 func_00029F44(AvOwner29F44 *owner, s32 pts, s32 size, AvItem29F44 *item) {
     s32 msg[4];
     item->flags &= ~1;
@@ -922,14 +922,244 @@ s32 MsvPlayer::Method_28068(VidInfo_28068 *info) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0002753C", func_000298C4);
+/* one decoded picture, handed to the output side (0x34 bytes) */
+struct VidPicture {
+    u8 b0;
+    u8 b1;
+    long unk04;
+    long unk08;
+    s32 unk0C;
+    s32 unk10;
+    s32 unk14;
+    long unk18;
+    s32 time;
+    s32 unk20;
+    s32 fields;                 /* display time, in fields */
+    u16 width;
+    u16 height;
+    s32 detail;                 /* AvcDetail2 */
+    long idx;
+};
+
+/* results of sceMpegAvcDecodeDetail and sceMpegAvcDecodeDetail2 */
+struct AvcDetail {
+    s32 unk00;
+    s32 unk04;
+    s32 width;
+    s32 height;
+    s32 unk10[8];
+};
+
+struct AvcPicInfo {
+    s32 unk00[8];
+    u32 structure : 8;          /* pic_struct */
+    s32 GetStructure() const { return structure; }
+};
+
+struct AvcPic {
+    s32 unk00[9];
+    AvcPicInfo *info;
+    s32 unk28;
+};
+
+struct AvcSeqInfo {
+    s32 unk00[8];
+    s32 unk20;
+};
+
+struct AvcDetail2 {
+    s32 unk00[11];
+    s32 pics;                   /* AvcPic[] */
+    AvcSeqInfo *seq;
+};
+
+extern "C" s32 sceMpegAvcDecodeDetail(s32, AvcDetail *);
+
+VidPicture *MsvPlayer::Next() {
+    AvcDetail detail;
+    AvcDetail2 *detail2;
+    s32 idx = m6C - m70;
+    s32 mpeg = info.m28;
+    m70--;
+    if (b7C) {
+        b64 = true;
+        m54 = cur.w[7];
+        b7C = false;
+    } else {
+        u32 sum = m78 + m58;
+        m54 += sum >> 1;
+        m58 = sum & 1;
+    }
+    VidPicture *pic = (VidPicture *)q.Acquire();
+    if (pic == NULL) {
+        return NULL;
+    }
+    if (sceMpegAvcDecodeDetail(mpeg, &detail) != 0) {
+        q.Release(pic);
+        return NULL;
+    }
+    if (sceMpegAvcDecodeDetail2(mpeg, &detail2) != 0) {
+        q.Release(pic);
+        return NULL;
+    }
+    /* fields shown per pic_struct */
+    const s32 fields[7] = { 2, 2, 2, 2, 2, 3, 3 };
+    pic->detail = (s32)detail2;
+    AvcPic *entry = (AvcPic *)detail2->pics;
+    entry += idx;
+    AvcPicInfo *picInfo = entry->info;
+    s32 rate = detail2->seq->unk20;
+    pic->fields = fields[picInfo->structure];
+    if (rate == 5005 && picInfo->GetStructure() == 0) {
+        pic->fields += m5C++ & 1;
+        pic->unk20 = 2;
+    } else if (picInfo->structure == 0) {
+        pic->unk20 = 0;
+    }
+    pic->time = m54;
+    pic->width = detail.width;
+    pic->height = detail.height;
+    pic->idx = idx;
+    pic->unk10 = info.w[3];
+    pic->unk04 = info.w[0];
+    pic->unk08 = info.w[1];
+    pic->unk14 = info.w[5];
+    m78 = pic->fields * 0xBBB;
+    pic->unk18 = info.w[6];
+    pic->b0 = 0;
+    pic->b1 = 0;
+    return pic;
+}
+
+extern "C" const u32 D_00046908_pad[2] = { 0, 0 };
+
+INCLUDE_RODATA("nonmatchings/video_plugin_0002753C", D_00043B00);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002753C", func_0002A1D8);
+#if FW_VERSION == 150
+struct VidPicture;
+
+struct AvcDetail2;
+
+extern "C" s32 sceMpegAvcDecodeDetail2(s32, AvcDetail2 **);
+
+/* one decoded picture, handed to the output side (0x34 bytes) */
+struct VidPicture {
+    u8 b0;
+    u8 b1;
+    long unk04;
+    long unk08;
+    s32 unk0C;
+    s32 unk10;
+    s32 unk14;
+    long unk18;
+    s32 time;
+    s32 unk20;
+    s32 fields;                 /* display time, in fields */
+    u16 width;
+    u16 height;
+    s32 detail;                 /* AvcDetail2 */
+    long idx;
+};
+
+/* results of sceMpegAvcDecodeDetail and sceMpegAvcDecodeDetail2 */
+struct AvcDetail {
+    s32 unk00;
+    s32 unk04;
+    s32 width;
+    s32 height;
+    s32 unk10[8];
+};
+
+struct AvcPicInfo {
+    s32 unk00[8];
+    u32 structure : 8;          /* pic_struct */
+    s32 GetStructure() const { return structure; }
+};
+
+struct AvcPic {
+    s32 unk00[9];
+    AvcPicInfo *info;
+    s32 unk28;
+};
+
+struct AvcSeqInfo {
+    s32 unk00[8];
+    s32 unk20;
+};
+
+struct AvcDetail2 {
+    s32 unk00[11];
+    s32 pics;                   /* AvcPic[] */
+    AvcSeqInfo *seq;
+};
+
+extern "C" s32 sceMpegAvcDecodeDetail(s32, AvcDetail *);
+
+VidPicture *MsvPlayer::Next() {
+    AvcDetail detail;
+    AvcDetail2 *detail2;
+    s32 idx = m6C - m70;
+    s32 mpeg = info.m28;
+    m70--;
+    if (b7C) {
+        b64 = true;
+        m54 = cur.w[7];
+        b7C = false;
+    } else {
+        u32 sum = m78 + m58;
+        m54 += sum >> 1;
+        m58 = sum & 1;
+    }
+    VidPicture *pic = (VidPicture *)q.Acquire();
+    if (pic == NULL) {
+        return NULL;
+    }
+    if (sceMpegAvcDecodeDetail(mpeg, &detail) != 0) {
+        q.Release(pic);
+        return NULL;
+    }
+    if (sceMpegAvcDecodeDetail2(mpeg, &detail2) != 0) {
+        q.Release(pic);
+        return NULL;
+    }
+    /* fields shown per pic_struct */
+    const s32 fields[7] = { 2, 2, 2, 2, 2, 3, 3 };
+    pic->detail = (s32)detail2;
+    AvcPic *entry = (AvcPic *)detail2->pics;
+    entry += idx;
+    AvcPicInfo *picInfo = entry->info;
+    s32 rate = detail2->seq->unk20;
+    pic->fields = fields[picInfo->structure];
+    if (rate == 5005 && picInfo->GetStructure() == 0) {
+        pic->fields += m5C++ & 1;
+        pic->unk20 = 2;
+    } else if (picInfo->structure == 0) {
+        pic->unk20 = 0;
+    }
+    pic->time = m54;
+    pic->width = detail.width;
+    pic->height = detail.height;
+    pic->idx = idx;
+    pic->unk10 = info.w[3];
+    pic->unk04 = info.w[0];
+    pic->unk08 = info.w[1];
+    pic->unk14 = info.w[5];
+    m78 = pic->fields * 0xBBB;
+    pic->unk18 = info.w[6];
+    pic->b0 = 0;
+    pic->b1 = 0;
+    return pic;
+}
+
+extern "C" const u32 D_00048950_pad[2] = { 0, 0 };
+
+INCLUDE_RODATA("nonmatchings/video_plugin_0002753C", D_00043B00);
 #endif
 
 #if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/video_plugin_0002753C", func_0002A1D8);
+
 INCLUDE_ASM("nonmatchings/video_plugin_0002753C", func_0002A4E0);
 #endif
 

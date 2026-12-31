@@ -1254,7 +1254,25 @@ extern "C" {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00033EE0);
+extern "C" extern vec4 D_000734C0;
+
+extern "C" extern vec4 D_000734D0;
+
+extern "C" extern vec4 D_000734E0;
+
+s32 func_00033EE0(s32 init, s32 prio) {
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init33EE0 *) &D_000734C0)->init(288.0f, 100.0f, 0.0f, 1.0f);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init33EE0 *) &D_000734D0)->init(1.0f, 1.0f, 1.0f, 1.0f);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init33EE0 *) &D_000734E0)->init(0.5f, 0.5f, 0.5f, 1.0f);
+    }
+}
+
+extern "C" const u32 D_000477F0_pad[3] = { 0x3F800000, 0, 0 };
 
 void func_00033F68(void) {
     func_00033EE0(1, 0xFFFF);
@@ -1479,9 +1497,51 @@ extern "C" void func_000002D0(void);
 extern "C" void func_000344FC(void);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00033EE0);
+#if FW_VERSION == 150
+extern "C" extern vec4 D_00075620;
 
+extern "C" extern vec4 D_00075640;
+
+extern "C" extern vec4 D_00075630;
+
+s32 func_00033EE0(s32 init, s32 prio) {
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init33EE0 *) &D_00075620)->init(288.0f, 100.0f, 0.0f, 1.0f);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init33EE0 *) &D_00075630)->init(1.0f, 1.0f, 1.0f, 1.0f);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init33EE0 *) &D_00075640)->init(0.5f, 0.5f, 0.5f, 1.0f);
+    }
+}
+
+extern "C" const u32 D_000498B4_pad[4] = { 0x3F800000, 0, 0, 0 };
+#endif
+
+#if FW_VERSION == 152
+extern "C" extern vec4 D_00075450;
+
+extern "C" extern vec4 D_00075460;
+
+extern "C" extern vec4 D_00075440;
+
+s32 func_00033EE0(s32 init, s32 prio) {
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init33EE0 *) &D_00075440)->init(288.0f, 100.0f, 0.0f, 1.0f);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init33EE0 *) &D_00075450)->init(1.0f, 1.0f, 1.0f, 1.0f);
+    }
+    if (prio == 0xFFFF && init == 1) {
+        ((Vec4Init33EE0 *) &D_00075460)->init(0.5f, 0.5f, 0.5f, 1.0f);
+    }
+}
+
+extern "C" const u32 D_000496D4_pad[4] = { 0x3F800000, 0, 0, 0 };
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00033F68(void) {
     func_00033EE0(1, 0xFFFF);
 }
@@ -1539,8 +1599,6 @@ Class_00044D80::Class_00044D80(s32 b) : Class_00042AE0(b, (s32)&D_00044D30, 1, 3
 }
 
 extern "C" void func_0003425C(u8 *a) { s32 v = D_00045A78; *(s32 *)(a + 0x20) = v; func_00034080((s32)a, v); }
-
-INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_000449C8);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_000449D8);
 

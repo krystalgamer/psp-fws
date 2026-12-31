@@ -3189,8 +3189,21 @@ extern "C" s32 func_0000808C(void);
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION == 103
+extern "C" u8 D_00048882;
+extern "C" u8 D_0004889F;
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" u8 D_0004A9FB;
+#endif
 extern "C" void func_0000363C(paf::View *v) {
-    if (*(s32 *)((char *)v + 0xE8) != 0 && func_0000808C() != 0) {
+#if FW_VERSION == 103
+    D_0004889F = 0;
+    if (D_00048882 != 0) return;
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+    D_0004A9FB = 0;
+    if (D_0004A9E2 != 0) return;
+#endif
+    if (*(s32 *)((char *)v + (0xE8 + LAYOUT_103_P4)) != 0 && func_0000808C() != 0) {
         D_00045A1C = 1;
         paf::View::Argument a = v->GetArg(D_000025EC);
         s32 r = a;
@@ -3198,7 +3211,11 @@ extern "C" void func_0000363C(paf::View *v) {
         func_00002CFC(r);
         return;
     }
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    func_00002EC0(0x80108701, 0);
+#else
     func_00002690();
+#endif
 }
 #endif
 
