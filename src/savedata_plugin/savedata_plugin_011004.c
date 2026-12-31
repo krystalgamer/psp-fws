@@ -14,15 +14,7 @@ extern "C" s32 func_00011024(s32 arg0, s32 arg1) {
     func_00018D78(arg0, arg1);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_00011044);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_000110B0);
-#endif
-
-#if FW_VERSION < 201
 struct CStr_11044 {
     const char *p;
     bool operator==(const CStr_11044 &o) const {
@@ -50,9 +42,7 @@ struct Obj_11044 {
     s32 count;
     s32 Find(const CStr_11044 &name);
 };
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
 s32 Obj_11044::Find(const CStr_11044 &name) {
     Obj_11044 *self = this;
     s32 n = self->count;
@@ -64,9 +54,7 @@ s32 Obj_11044::Find(const CStr_11044 &name) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00011110(Class_00022B58 *arg0) {
     VStrArray *temp_s1;
 

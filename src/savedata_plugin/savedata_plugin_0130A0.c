@@ -42,7 +42,6 @@ extern "C" void func_000130FC(VList *a0, Class_000212C0 *const *a1) {
     a0->head->next = n;
 }
 
-#if FW_VERSION != 103
 void func_0001317C(VList *l, Class_000212C0 *const *v) {
     VListNode *n = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
     Class_000212C0 **slot = &n->value;
@@ -56,11 +55,6 @@ void func_0001317C(VList *l, Class_000212C0 *const *v) {
     l->head->prev->next = n;
     l->head->prev = n;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001317C);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001196C);
-#endif
 
 #if FW_VERSION == 100
 void VList::Splice(VListSpliceIter pos, VList &other, VListSpliceIter first, VListSpliceIter last, u32 count) {
@@ -159,7 +153,7 @@ Class_00022B58::~Class_00022B58() {
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00012210);
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION >= 282
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00013428);
 #endif
 

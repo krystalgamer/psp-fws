@@ -65,9 +65,8 @@ void func_0000D268(VList *l, Class_00025160 *const *v) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_0000923C);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_0000926C);
+Class_00020470::Class_00020470(s32 owner) : Class_00025148(owner) {
+}
 
 Class_00020470::~Class_00020470() {
 }
@@ -637,7 +636,17 @@ s32 func_0000A260(SuUtil1C_271 *arg0) {
     return arg0->unk20;
 }
 
+#endif
+
+#if (FW_VERSION >= 150 && FW_VERSION < 250) && !(FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_0000A268);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_00015D38(s32 mode);
+extern "C" void func_0000A268(s32 a, s32 b) {
+    func_00015D38(b);
+}
 #endif
 
 #if FW_VERSION < 250
@@ -847,14 +856,52 @@ void func_00008BE8(paf::PhWidget *, paf::PhEvent *evt, void *userData) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if (FW_VERSION >= 150 && FW_VERSION < 250) && !(FW_VERSION >= 150 && FW_VERSION < 152)
 INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_0000A3B8);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+extern "C" s32 func_0000A3B8(SuStateObj *arg0) {
+    s32 r;
+
+    switch (arg0->unk28) {
+    case 0:
+        r = 0x80101081;
+        break;
+    case 1:
+        goto check;
+    case 2:
+        r = 0x80101081;
+        break;
+    default:
+    check:
+        r = (arg0->unk2C & 0x10) ? 0 : 0x80101088;
+        break;
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
 
 INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_0000A41C);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_0000A46C_v150);
+/* free space, sector and cluster figures of the memory stick */
+extern "C" s32 func_00013A90(long *a, long *b, SuDevCount *c, s32 *d);
+struct SdDevSpace {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+    long unkC;
+    SuDevCount unk10;
+    s32 unk14;
+    long unk18;
+};
+extern "C" s32 func_0000A46C_v150(SdDevSpace *o) {
+    return func_00013A90(&o->unkC, &o->unk18, &o->unk10, &o->unk14);
+}
 #endif
 
 #if FW_VERSION == 152

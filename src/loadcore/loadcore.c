@@ -15,9 +15,12 @@
 
 #if FW_VERSION == 152
 extern char D_00006A40[];
+extern char D_00006A60[];
+extern char D_00006A6C[];
 #define LC_ASSERT_FMT D_00006A40
 #else
 #define LC_ASSERT_FMT D_000065E4
+extern char D_000068A0[];
 #endif
 
 static inline void loadcoreAssert(s32 ok, const char *file, const char *func, s32 line) {
@@ -666,7 +669,21 @@ INCLUDE_ASM("nonmatchings/loadcore", module_bootstart);
 INCLUDE_ASM("nonmatchings/loadcore", func_00000E00);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 260
+#if FW_VERSION == 152
+SceUID func_00000B4C(void) {
+    if (g_loadCore.linkedLoadCoreStubs == 1) {
+        if (g_loadCore.loadCoreHeapId <= 0) {
+            g_loadCore.loadCoreHeapId = sceKernelCreateHeap(1, 0x1000, 1, D_00006A6C);
+        }
+    } else {
+        Kprintf("loadcore.c:%s:Cannot allocate heap\n", "LoadCoreHeap");
+        loadcoreAssert(0, D_00006A60, "LoadCoreHeap", 0x134);
+    }
+    return g_loadCore.loadCoreHeapId;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/loadcore", func_00000B4C);
 #endif
 
@@ -1840,11 +1857,31 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00002A04);
 #endif
 
 #if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/loadcore", func_000020A0);
+SceUID func_000020A0(void) {
+    if (g_loadCore.linkedLoadCoreStubs == 1) {
+        if (g_loadCore.loadCoreHeapId <= 0) {
+            g_loadCore.loadCoreHeapId = sceKernelCreateHeap(1, 0x1000, 1, "loadcoreheap");
+        }
+    } else {
+        Kprintf("loadcore.c:%s:Cannot allocate heap\n", "LoadCoreHeap");
+        loadcoreAssert(0, D_000068A0, "LoadCoreHeap", 0x101);
+    }
+    return g_loadCore.loadCoreHeapId;
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/loadcore", func_00000C08);
+SceUID func_00000C08(void) {
+    if (g_loadCore.linkedLoadCoreStubs == 1) {
+        if (g_loadCore.loadCoreHeapId <= 0) {
+            g_loadCore.loadCoreHeapId = sceKernelCreateHeap(1, 0x1000, 1, "loadcoreheap");
+        }
+    } else {
+        Kprintf("loadcore.c:%s:Cannot allocate heap\n", "LoadCoreHeap");
+        loadcoreAssert(0, D_00006604, "LoadCoreHeap", 0x101);
+    }
+    return g_loadCore.loadCoreHeapId;
+}
 #endif
 
 #if FW_VERSION < 282

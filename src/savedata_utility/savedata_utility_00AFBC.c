@@ -421,8 +421,27 @@ void func_00013458(SuStateObj *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if (FW_VERSION >= 150 && FW_VERSION < 250) && !(FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00013458);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00013458(SuStateObj *arg0, s32 arg1, s32 arg2) {
+    if (arg0->unk08 & 0x19) {
+        arg0->unk10 = arg1;
+        arg0->unk14 = -1;
+        if ((arg2 & 0xFF) != 1) {
+
+        } else {
+            ((Class_00025160 *) (arg0))->Class_00025160::Reset();
+        }
+    } else {
+        arg0->unk14 = arg1;
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
 
 s32 func_0000D580(SuStateObj *arg0, s32 arg1) {
     s32 var_v1;

@@ -124,7 +124,7 @@ struct Sd39A8 {
     u8 *unk20;
     u8 pad24[4];
     void *unk28;
-    u8 *unk2C;
+    Class_0001F6D0 *unk2C;
     u8 pad30[8];
     paf::PhXmList *unk38;
 #if FW_VERSION >= 102
@@ -141,7 +141,13 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_100_38C8", D_00020090);
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_38C8", D_00020094);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_utility_100_38C8", D_00020448);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_100_38C8", D_0002044C);
+#endif
+
+#if FW_VERSION < 150
 void func_000039A8(struct Sd39A8 *o) {
 #if FW_VERSION >= 102
     func_0000233C(0);
@@ -165,7 +171,7 @@ void func_000039A8(struct Sd39A8 *o) {
     o->unk38->SetFocus((paf::PhEvent *) 0, false);
     o->unk38->BlinkStart(0.0f);
     SuListPage *w5 = (SuListPage *)o->unk20;
-    o->unk2C[0x10] = 1;
+    o->unk2C->unk10 = 1;
     w5->unk54 = -1;
     func_00008210(w5);
     o->unk58 = 4;
@@ -173,10 +179,6 @@ void func_000039A8(struct Sd39A8 *o) {
     ((SuPageCtx *)o)->unk102_60 = 0;
 #endif
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_000039A8);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -299,7 +301,7 @@ struct ViewHost {
 };
 #endif
 
-#if FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 250
 extern "C" void func_000043C4(s32 a0, SuPageCtx *arg1);
 #endif
 
@@ -484,11 +486,27 @@ void func_00003F24(s32 a0, SuPageCtx *arg1) {
 #if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00003F24);
 
+#endif
+
+#if (FW_VERSION >= 150 && FW_VERSION < 250) && !(FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00004530);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00003CCC(struct Sd39A8 *o);
+extern "C" void func_00004530(s32 a, s32 b, s32 c, SuPageCtx *o) {
+    func_0000D154((s32) a, o, 0);
+    func_0000233C(0);
+    func_00003CCC((struct Sd39A8 *) o);
+}
+#endif
+
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_000046F0);
+void func_000046F0(s32 a, s32 b, s32 c, SuPageCtx *o) {
+    func_0000D154((s32) a, o, 0);
+    func_0000233C(0);
+    func_000039A8((struct Sd39A8 *) o);
+}
 #endif
 
 #if FW_VERSION == 100
