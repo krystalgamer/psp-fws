@@ -4303,9 +4303,184 @@ s32 func_0000F0FC(LFlashDev *dev) {
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000F2F0);
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000F3D8);
+s32 func_000128FC(u32 ppn);
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", df_open_locked);
+static inline s32 DetectChipMakersBBM(LFlashDev *dev, u16 pbn) {
+    s32 ret;
+
+    func_00011A80(0);
+    ret = func_000128FC(pbn * dev->pagesPerBlock + (dev->pagesPerBlock << 6));
+    func_00011AB0();
+    return ret;
+}
+
+s32 func_0000DBB8();
+
+s32 func_0000F3D8(LFlashDev *dev) {
+    u8 dummy[0x10];
+    u16 pbn;
+    u16 lbn = 0;
+    u32 written = 0;
+    s32 badInSeg = 0;
+    s32 ret;
+    
+
+    Kprintf("Physical Formatting (Version E): pbn 0x%x .. 0x%x\n", 0, dev->totalBlocks);
+    func_0000DBB8(dummy);
+    func_0000DA70(dev);
+    func_0000E7B0();
+
+    for (pbn = 0; pbn < dev->totalBlocks; pbn++) {
+        u16 seg = pbn / 0x1F0;
+        u16 off = pbn % 0x1F0;
+        u8 *spare;
+        u32 ppn;
+
+        if (off == 0) {
+            lbn = seg * 0x1E0;
+            badInSeg = 0;
+            if (written != lbn) {
+                Kprintf(D_00015E7C, "LFlashFormatBase", seg, pbn, lbn, written);
+            }
+        } else {
+            if ((u32)(off - badInSeg) >= 0x1E0) {
+                lbn = 0xFFFF;
+            }
+        }
+        if ((pbn & 0xFF) == 0) {
+            Kprintf(D_00015EC0);
+        }
+        ret = DetectChipMakersBBM(dev, pbn);
+        if (ret != 0) {
+            Kprintf("lflash.c:%s:DetectChipMakersBBM, pbn=0x%04x\n", "LFlashFormatBase", pbn);
+            badInSeg++;
+            continue;
+        }
+        ret = func_0000E668(dev, pbn);
+        switch (ret) {
+        case 0:
+        case 0x80230009:
+        case 0x80230003:
+            break;
+        default:
+            Kprintf(D_00015EC4, "LFlashFormatBase", ret);
+            break;
+        }
+        ((u8 *)dev->unk1BC)[1] = 0xFF;
+        ret = ErasePhysicalBlock(dev, pbn);
+        if (ret < 0) {
+            Kprintf("lflash.c:%s:ErasePhysicalBlock failed 0x%08x\n", "LFlashFormatBase", ret);
+            DoMarkAsBadBlock(dev, pbn);
+            badInSeg++;
+            continue;
+        }
+        ppn = pbn * dev->pagesPerBlock;
+        ((u8 *)dev->unk1BC)[0xA] |= 0x80;
+        ((u8 *)dev->unk1BC)[0xA] |= 0x60;
+        ((u8 *)dev->unk1BC)[0xA] |= 0x10;
+        ((u8 *)dev->unk1BC)[0xB] = 0xFF;
+        spare = dev->unk1BC;
+        spare[2] = lbn >> 8;
+        spare[3] = lbn;
+        ret = WritePhysicalBlock(dev, ppn);
+        if (ret < 0) {
+            Kprintf(D_00015F30, "LFlashFormatBase", ret);
+            DoMarkAsBadBlock(dev, pbn);
+            badInSeg++;
+            continue;
+        }
+        ret = IsBadBlock(dev, pbn);
+        if (ret != 0) {
+            Kprintf(D_00015F60, "LFlashFormatBase", ret);
+            Kprintf(D_00015F8C, "LFlashFormatBase", ((u8 *)dev->unk1BC)[1]);
+        }
+        if (lbn != 0xFFFF) {
+            written++;
+        }
+        lbn++;
+    }
+    func_0000DAC0();
+    Kprintf(D_00015F88);
+    return 0;
+}
+
+static inline s32 check_part(LFlashDev *dev, s32 part) {
+    if (dev->parts[part].dev == NULL) {
+        return 0x80010013;
+    }
+    return 0;
+}
+
+s32 func_0001034C(LFlashDev *dev);
+
+s32 func_00010968(const char *s, s32 *unit, s32 *part, s32 *single);
+
+s32 df_open_locked(SceIoIob *iob, const char *file, s32 flags, SceMode mode, void *buf) {
+    LFlashDev *dev = &D_0001D890;
+    LFlashPart *p;
+    s32 unit;
+    s32 part;
+    s32 single;
+    s32 ret;
+
+    ret = func_0001034C(dev);
+    if (ret < 0) {
+        Kprintf("lflash.c:%s:BootSequence failed, res=0x%x\n", "df_open_locked", ret);
+        return ret;
+    }
+    if (file == NULL) {
+        return 0x80010016;
+    }
+    if (func_00010968(file, &unit, &part, &single) < 0) {
+        return 0x80010016;
+    }
+    if (part >= 16) {
+        return 0x80010013;
+    }
+    if (dev->state & 1) {
+        if ((flags & 0x800) || (dev->state & 0x10)) {
+            return 0x80010010;
+        }
+        if (part >= 0) {
+            if (dev->state & 8) {
+                return 0x80010016;
+            }
+        } else {
+            if (!(dev->state & 8)) {
+                return 0x80010016;
+            }
+            part = 0;
+        }
+        ret = check_part(dev, part);
+        if (ret != 0) {
+            return ret;
+        }
+        dev->refCount++;
+        iob->i_private = &dev->parts[part];
+        return 0;
+    }
+    if (part < 0) {
+        p = &dev->parts[0];
+        dev->state |= 8;
+        part = 0;
+        p->type = 0;
+        p->dev = dev;
+        p->start = 0;
+        p->size = dev->totalLogicalPages;
+    } else {
+        func_00010550(dev, buf, single);
+    }
+    if (dev->parts[part].dev == NULL) {
+        return 0x80010013;
+    }
+    dev->state |= 1;
+    if (flags & 0x800) {
+        dev->state |= 0x10;
+    }
+    dev->refCount++;
+    iob->i_private = &dev->parts[part];
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000F990);
 #endif
@@ -4423,7 +4598,68 @@ u16 func_0000FEC8(LFlashSegment *seg) {
 #if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00016674);
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000FFF8);
+extern const char D_00016674[];
+
+extern const char D_000167A4[];
+
+u16 func_0000D6A8(LFlashDev *dev, u32 lbn);
+
+static inline u16 LpnToLbn(LFlashDev *dev, u32 lpn) {
+    if (lpn < dev->totalPages) {
+        return lpn / dev->pagesPerBlock;
+    }
+    Kprintf(D_00016674, D_000167A4, lpn, dev->pagesPerBlock);
+    return 0xFFFF;
+}
+
+static inline u16 LpnToPbn(LFlashDev *dev, u32 lpn) {
+    u16 lbn = LpnToLbn(dev, lpn);
+    if (lbn == 0xFFFF) {
+        Kprintf("lflash.c:%s:INVALID_LBN, page=0x%08x\n", "LpnToPbn", lpn);
+        return 0xFFFF;
+    }
+    return func_0000D6A8(dev, lbn);
+}
+
+s32 func_0000FFF8(LFlashDev *dev, u32 lpn, u8 *buf) {
+    u8 spare[0x10];
+    u32 pageOff;
+    u16 pbn;
+    u32 ppn;
+    s32 ret;
+
+    pageOff = lpn % dev->pagesPerBlock;
+    pbn = LpnToPbn(dev, lpn);
+    if (pbn == 0xFFFF) {
+        ppn = 0x80270001;
+    } else {
+        ppn = pbn * dev->pagesPerBlock + pageOff;
+    }
+    func_00011A80(0);
+    ret = sceNandReadPagesRawExtra(ppn + (dev->pagesPerBlock << 6), buf, spare, 1);
+    func_00011AB0();
+    switch (ret) {
+    case 0:
+        return 0;
+    case (s32)0x80230003: {
+        s32 lbn = func_0000D694((struct Unk_func_0000D694_0 *)spare);
+        if (lbn != 0xFFFF) {
+            Kprintf("lflash.c:%s:SCE_NAND_ERROR_READ_ECCFAILED: lpn 0x%04x, lbn 0x%04x\n", "ReadLogicalPage", lpn, lbn);
+        }
+        return 0x80230003;
+    }
+    case (s32)0x80230009: {
+        s32 lbn = func_0000D694((struct Unk_func_0000D694_0 *)spare);
+        if (lbn != 0xFFFF) {
+            Kprintf("lflash.c:%s:SCE_NAND_ERROR_READEXTRA_ECCFAILED: lpn 0x%04x, lbn 0x%04x\n", "ReadLogicalPage", lpn, lbn);
+        }
+        return 0x80230009;
+    }
+    default:
+        Kprintf("lflash.c:%s:ReadPhysicalPageDataAndExtra failed 0x%x, lpn 0x%x\n", "ReadLogicalPage", ret, lpn);
+        return ret;
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_000167A4);
 #endif
@@ -4537,7 +4773,124 @@ s32 func_00010468(LFlashSegment *seg, u32 idx) {
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00010550);
+s32 func_0000FFF8(LFlashDev *dev, u32 lpn, u8 *buf);
+
+static inline u16 readLe16(const u8 *p) {
+    return (p[1] << 8) | p[0];
+}
+
+static inline u32 readLe32(const u8 *p) {
+    return (p[3] << 24) | (p[2] << 16) | (p[1] << 8) | p[0];
+}
+
+void func_00010550(LFlashDev *dev, MbrSector *mbr, s32 single) {
+    MbrPartEntry table[4];
+    u8 name[9];
+    MbrPartEntry *entry = table;
+    LFlashPart *part = dev->parts;
+    MbrPartEntry *logical;
+    FatExtBoot *fat16;
+    FatExtBoot *fat32;
+    s32 n = 0;
+    s32 i;
+    u32 ext;
+    u32 page;
+
+    if (single != 0) {
+        goto whole;
+    }
+    if (func_0000FFF8(dev, 0, (u8 *)mbr) < 0) {
+    whole:
+        part->type = 0;
+        part->start = 0;
+        part->size = dev->totalLogicalPages - 1;
+        part->dev = dev;
+        return;
+    }
+    if (readLe16(mbr->sig) != 0xAA55) {
+        goto whole;
+    }
+    fat16 = (FatExtBoot *)(mbr->boot + 0x24);
+    fat32 = (FatExtBoot *)(mbr->boot + 0x40);
+    if (fat16->signature == 0x29) {
+        name[8] = 0;
+        bcopy(fat16->fsType, name, 8);
+        for (i = 0; i < 8; i++) {
+            if (name[i] == 0) {
+                name[i] = ' ';
+            }
+        }
+        if (likely(strcmp("FAT12   ", (char *)name) == 0)) {
+            goto whole;
+        }
+        if (strcmp("FAT16   ", (char *)name) == 0) {
+            goto whole;
+        }
+    } else if (fat32->signature == 0x29) {
+        name[8] = 0;
+        bcopy(fat32->fsType, name, 8);
+        for (i = 0; i < 8; i++) {
+            if (name[i] == 0) {
+                name[i] = ' ';
+            }
+        }
+        if (strcmp("FAT32   ", (char *)name) == 0) {
+            goto whole;
+        }
+    }
+    bcopy(mbr->part, table, sizeof(table));
+    for (i = 0; i < 4 && n < 16; i++, entry++) {
+        if (entry->type == 0) {
+            continue;
+        }
+        if (entry->type != 5 && entry->type != 0xF) {
+            part->dev = dev;
+            part->type = entry->type;
+            part->start = readLe32(entry->firstLba);
+            part->size = readLe32(entry->nSectors);
+            part++;
+            n++;
+            continue;
+        }
+        /* extended partition: a chain of boot records with one logical partition each */
+        logical = mbr->part;
+        ext = readLe32(entry->firstLba);
+        if (func_0000FFF8(dev, ext, (u8 *)mbr) < 0) {
+            continue;
+        }
+        page = ext;
+    next:
+        if (readLe16(mbr->sig) != 0xAA55) {
+            continue;
+        }
+        if (unlikely(logical->type == 0 || logical->type == 5)) {
+            continue;
+        }
+        if (logical->type == 0xF) {
+            continue;
+        }
+        part->dev = dev;
+        part->type = logical->type;
+        part->start = page + readLe32(mbr->part[0].firstLba);
+        part->size = readLe32(mbr->part[0].nSectors);
+        part++;
+        n++;
+        if (n >= 16) {
+            break;
+        }
+        if (mbr->part[1].type != 5 && mbr->part[1].type != 0xF) {
+            continue;
+        }
+        page = ext + readLe32(mbr->part[1].firstLba);
+        if (func_0000FFF8(dev, page, (u8 *)mbr) >= 0) {
+            goto next;
+        }
+    }
+    if (n > 0) {
+        return;
+    }
+    goto whole;
+}
 
 s32 func_00010960(void) {
     return 0;
