@@ -1,6 +1,7 @@
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 /* cst: unmerged */
+/* cst-include: pool */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "netconf_plugin_decls.h"
@@ -39,6 +40,10 @@ void func_0000C114(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F5C0);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F5C4);
+
 INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_0000C114);
 #endif
 
@@ -77,6 +82,8 @@ void func_0000C21C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F5C8);
+
 INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_0000C21C);
 #endif
 
@@ -102,14 +109,6 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_00013574);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_00013034);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F5C0);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F5C4);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F5C8);
 #endif
 
 #if FW_VERSION == 100
@@ -185,7 +184,7 @@ void func_00017EDC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_00017EDC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void func_00017F68(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     s32 r;
 
@@ -204,7 +203,7 @@ void func_00017F68(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_00017F68);
 #endif
 
@@ -388,12 +387,15 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_0000D838_v150);
 INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_0000D52C);
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern s32 D_00014420;
-#elif FW_VERSION >= 103
+#endif
+
+#if FW_VERSION == 103
 extern s32 D_00013ED8;
 #endif
+
+#if FW_VERSION < 201
 void func_0000C97C(NetconfPage *page)
 {
     VWStrLocal msg;

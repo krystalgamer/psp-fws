@@ -1164,7 +1164,6 @@ s32 func_00000EB0(void *arg0, LoadExecParam100 *param, LoadExecOpt *opt) {
 #if FW_VERSION >= 102 && FW_VERSION < 151
 void func_00001148(LoadExecCtx *ctx, LoadExecArgs *a);
 
-
 /* 1.02: LoadExecBody only copies its strings; everything else happens here */
 #endif
 
@@ -3176,8 +3175,140 @@ s32 func_0000162C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/loadexec", func_00001934);
+#if FW_VERSION == 150
+s32 func_00001934(s32 apiType, const char *file, void *param, s32 flags)
+{
+    LoadExecOpt *opt = param;
+    LoadExecOpt local;
+    s32 ret;
+    u32 k1;
+
+    if (file == NULL)
+        return 0x800200D3;
+    k1 = shiftK1();
+    if (k1IsUserMode() && sceKernelGetUserLevel() != 4) {
+        Kprintf(D_00002FB0, "LoadExecVSHByFileName", apiType);
+        setK1(k1);
+        return 0x80020149;
+    }
+    if (opt != NULL) {
+        if (k1IsUserMode() && (s32)((u32)opt | ((u32)opt + 0x10)) < 0) {
+            setK1(k1);
+            Kprintf(D_00002F20, "LoadExecVSHByFileName", opt);
+            return 0x800200D3;
+        }
+        if (opt->key != NULL && k1IsUserMode() && (s32)opt->key < 0) {
+            Kprintf(D_00002E78, "LoadExecVSHByFileName", opt->key);
+            return 0x800200D3;
+        }
+        if (opt->path != NULL && k1IsUserMode() && (s32)opt->path < 0) {
+            Kprintf(D_00002EA4, "LoadExecVSHByFileName", opt->path);
+            return 0x800200D3;
+        }
+        if (opt->unk1C != 0 && k1IsUserMode() && opt->unk1C < 0) {
+            Kprintf(D_00002ED4, "LoadExecVSHByFileName", opt->unk1C);
+            return 0x800200D3;
+        }
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(k1);
+        return 0x80020064;
+    }
+    local.size = sizeof(local);
+    local.unk20 = flags;
+    if (opt != NULL) {
+        local.args = opt->args;
+        local.argp = opt->argp;
+        local.key = opt->key;
+        local.unk10 = opt->unk10;
+        local.unk14 = opt->unk14;
+        local.path = opt->path;
+        local.unk1C = opt->unk1C;
+    } else {
+        local.args = 0;
+        local.argp = NULL;
+        local.key = NULL;
+        local.unk10 = 0;
+        local.unk14 = 0;
+        local.path = NULL;
+        local.unk1C = 0;
+    }
+    if (local.key == NULL && local.path == NULL)
+        local.key = D_00002E40;
+    if (local.path == NULL)
+        local.path = D_00002E94;
+    ret = func_0000162C(apiType, 0, (s32)file, (s32)&local, 0);
+    setK1(k1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 151
+s32 func_00001934(s32 apiType, const char *file, void *param, s32 flags)
+{
+    LoadExecOpt *opt = param;
+    LoadExecOpt local;
+    s32 ret;
+    u32 k1;
+
+    if (file == NULL)
+        return 0x800200D3;
+    k1 = shiftK1();
+    if (k1IsUserMode() && sceKernelGetUserLevel() != 4) {
+        Kprintf(D_00002FB0, "LoadExecVSHByFileName", apiType);
+        setK1(k1);
+        return 0x80020149;
+    }
+    if (opt != NULL) {
+        if (k1IsUserMode() && (s32)((u32)opt | ((u32)opt + 0x10)) < 0) {
+            setK1(k1);
+            Kprintf(D_00002E24, "LoadExecVSHByFileName", opt);
+            return 0x800200D3;
+        }
+        if (opt->key != NULL && k1IsUserMode() && (s32)opt->key < 0) {
+            Kprintf(D_00002E78, "LoadExecVSHByFileName", opt->key);
+            return 0x800200D3;
+        }
+        if (opt->path != NULL && k1IsUserMode() && (s32)opt->path < 0) {
+            Kprintf(D_00002EA4, "LoadExecVSHByFileName", opt->path);
+            return 0x800200D3;
+        }
+        if (opt->unk1C != 0 && k1IsUserMode() && opt->unk1C < 0) {
+            Kprintf(D_00002ED4, "LoadExecVSHByFileName", opt->unk1C);
+            return 0x800200D3;
+        }
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(k1);
+        return 0x80020064;
+    }
+    local.size = sizeof(local);
+    local.unk20 = flags;
+    if (opt != NULL) {
+        local.args = opt->args;
+        local.argp = opt->argp;
+        local.key = opt->key;
+        local.unk10 = opt->unk10;
+        local.unk14 = opt->unk14;
+        local.path = opt->path;
+        local.unk1C = opt->unk1C;
+    } else {
+        local.args = 0;
+        local.argp = NULL;
+        local.key = NULL;
+        local.unk10 = 0;
+        local.unk14 = 0;
+        local.path = NULL;
+        local.unk1C = 0;
+    }
+    if (local.key == NULL && local.path == NULL)
+        local.key = D_00002E40;
+    if (local.path == NULL)
+        local.path = D_00002E94;
+    ret = func_00001A1C(apiType, 0, (s32)file, (s32)&local, 0);
+    setK1(k1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

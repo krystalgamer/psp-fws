@@ -1,6 +1,7 @@
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 /* cst: unmerged */
+/* cst-include: pool */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "netconf_plugin_decls.h"
@@ -56,13 +57,89 @@ void func_000045B8(void) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION == 103
+void func_0000489C(paf::PhWidget *arg0) {
+    paf::PhWidget *temp_s0;
+    paf::PhWidget *temp_s1;
+
+    temp_s1 = arg0->paf::PhWidget::FindChild((char const*) (&D_0001D20C), 0);
+    temp_s0 = arg0->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0);
+    func_00003060();
+    if (temp_s1 != NULL) {
+        temp_s1->unk1FE = 0;
+        temp_s1->unk1FF = 0;
+        temp_s1->UpdateCameras();
+    }
+    if (temp_s0 != NULL) {
+        temp_s0->unk1FE = 0;
+        temp_s0->unk1FF = 0;
+        temp_s0->UpdateCameras();
+    }
+}
+
+void func_0000491C(void) {
+    func_00005C24(0);
+    func_00002C90(3);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00004A10(paf::PhWidget *arg0) {
+    paf::PhWidget *temp_s0;
+    paf::PhWidget *temp_s1;
+
+    temp_s1 = arg0->paf::PhWidget::FindChild((char const*) (&D_0001D20C), 0);
+    temp_s0 = arg0->paf::PhWidget::FindChild((char const*) (&D_0001D228), 0);
+    func_00003060();
+    if (temp_s1 != NULL) {
+        temp_s1->unk1FE = 0;
+        temp_s1->unk1FF = 0;
+        temp_s1->UpdateCameras();
+    }
+    if (temp_s0 != NULL) {
+        temp_s0->unk1FE = 0;
+        temp_s0->unk1FF = 0;
+        temp_s0->UpdateCameras();
+    }
+}
+
+void func_00004A90(paf::PhHandler *arg0) {
+    arg0->paf::PhHandler::SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) ((s32) func_000049D8), (void*) (0));
+    func_00005C24(0);
+    func_00002C90(3);
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+#endif
+
+#if FW_VERSION == 103
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/netconf_plugin_004540", D_0001D20C);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_004540", D_0001D228);
+#endif
 
+#if FW_VERSION == 102
 INCLUDE_RODATA("nonmatchings/netconf_plugin_004540", D_00011CDC);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/netconf_plugin_004540", D_0001D288);
+
+INCLUDE_ASM("nonmatchings/netconf_plugin_004540", func_00004ACC);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_004540", D_0001D28C);
+
+INCLUDE_ASM("nonmatchings/netconf_plugin_004540", func_00004B24);
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_RODATA("nonmatchings/netconf_plugin_004540", D_0001D288);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_004540", D_0001D28C);
@@ -89,6 +166,12 @@ void func_000045DC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/netconf_plugin_004540", D_00011EF0);
+
+INCLUDE_ASM("nonmatchings/netconf_plugin_004540", func_000045DC);
+#endif
+
 #if FW_VERSION == 100
 void func_00004628(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
@@ -104,7 +187,11 @@ void func_00004628(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/netconf_plugin_004540", D_00011EF4);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/netconf_plugin_004540", func_00004628);
 #endif
 
@@ -127,6 +214,6 @@ void func_000073F0(paf::PhWidget *w)
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin_004540", func_000073F0);
 #endif

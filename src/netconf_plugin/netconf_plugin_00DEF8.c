@@ -1,6 +1,7 @@
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 /* cst: unmerged */
+/* cst-include: pool */
 /* netconf 1.00: the page stack's methods (a container template instance) and the transition's constructor */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"

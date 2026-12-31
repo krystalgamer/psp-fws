@@ -1,6 +1,7 @@
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 /* cst: unmerged */
+/* cst-include: pool */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "netconf_plugin_decls.h"
@@ -32,7 +33,7 @@ extern "C" s32 func_0000E274(const char *s, s32 max) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_0000E2A8(s32 v, u16 *out, s32 size) {
     char buf[16];
 
@@ -41,11 +42,7 @@ void func_0000E2A8(s32 v, u16 *out, s32 size) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_0000E2A8);
-#endif
-
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 /* an unreferenced empty string literal follows "%ld" */
 __asm__(".section .rodata\n.space 4\n.previous");
 #endif

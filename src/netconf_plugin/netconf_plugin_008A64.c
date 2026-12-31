@@ -1,5 +1,6 @@
 /* cflags: -O2 -ffunction-sections */
 /* cst: unmerged */
+/* cst-include: pool */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -40,9 +41,7 @@ void func_00008A64(s32 a) {
     D_00013150 = 4;
     D_00013158 = a;
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00008B60(void) {
     func_00008BEC();
     D_00013150 = 0;
@@ -83,10 +82,9 @@ void func_00008BEC(void)
         D_0001315C = 2;
     }
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_00008B9C(void);
+
 void func_00008CE8(void)
 {
     if (D_0001315C == 3) {
@@ -144,6 +142,10 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_00012CF8);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E50C);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E510);
+
 INCLUDE_ASM("nonmatchings/netconf_plugin_008A64", func_00008E1C);
 #endif
 
@@ -164,6 +166,10 @@ s32 func_00008E74(s32 a, s32 v)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E514);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E518);
+
 INCLUDE_ASM("nonmatchings/netconf_plugin_008A64", func_00008E74);
 #endif
 
@@ -177,6 +183,10 @@ s32 func_00008ECC(s32 a, s32 v)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E51C);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E520);
+
 INCLUDE_ASM("nonmatchings/netconf_plugin_008A64", func_00008ECC);
 #endif
 
@@ -190,6 +200,10 @@ s32 func_00008F24(s32 a, s32 v)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E524);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E528);
+
 INCLUDE_ASM("nonmatchings/netconf_plugin_008A64", func_00008F24);
 #endif
 
@@ -257,25 +271,7 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E4C4);
 INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_00012DB8);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E4E8);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E50C);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E510);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E514);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E518);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E51C);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E520);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E524);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E528);
 #endif
-
-
 
 #if FW_VERSION < 103
 INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E4AC);
@@ -295,24 +291,6 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_000128C0);
 
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E4E8);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E50C);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E510);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E514);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E518);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E51C);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E520);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E524);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E528);
 #endif
 
 #if FW_VERSION < 201
@@ -386,6 +364,7 @@ void func_000091FC_v100(NetconfPage *page)
 }
 
 // symbol: func_00009280
+
 void func_00009280(s32 a0, s32 a1, s32 a2, s32 a3) {
     vsh::BusyIcon_Dec();
     func_000004B4();
@@ -449,10 +428,11 @@ extern "C" s32 func_00009FDC(s32 v) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 #if FW_VERSION == 102
 extern const char D_00012860[];
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00009334(void) {
 #if FW_VERSION == 102
     func_0000D284(D_00012860);
