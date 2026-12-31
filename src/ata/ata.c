@@ -1022,7 +1022,111 @@ s32 sceAtaAccessDataPort(SceAtaDrive *drive, s32 mode, s32 a2, u32 size)
 	sceAtaWaitBusBusy2();
 	return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceAtaAccessDataPort(SceAtaDrive *drive, s32 mode, s32 a2, u32 size) {
+    s32 (*access)(SceAtaDrive *, s32, s32);
+    s32 ret;
+    s32 n = 0;
+    s32 done;
+    s32 left = size;
+    s32 intr;
+    u8 stat;
+
+    if (drive == NULL)
+        return 0x80010016;
+    switch (mode) {
+    case 4:
+    case 2:
+        if (mode == 2)
+            access = func_00000D24;
+        else if (mode == 4)
+            access = func_00000E3C;
+        else
+            return 0x80211006;
+        for (done = 0; done < (s32)size; done += n) {
+            ret = sceAtaCheckXferReady(drive->driveId, a2, mode);
+            left -= n;
+            if (ret != 0)
+                return ret;
+            n = (left < (s32)drive->byteLimit) ? left : (s32)drive->byteLimit;
+            ret = access(drive, a2, n);
+            if (ret != 0)
+                return ret;
+        }
+        break;
+    case 0x80:
+        intr = sceKernelCpuSuspendIntr();
+        ret = func_00000E3C(drive, a2, size);
+        if (ret != 0) {
+            sceKernelCpuResumeIntr(intr);
+            return ret;
+        }
+        sceKernelCpuResumeIntr(intr);
+        break;
+    default:
+        return 0x80211006;
+    }
+    for (done = 0; done < 200; done++) {
+        stat = ATA_ALTSTATUS;
+        if (!(stat & 0x80))
+            break;
+        switch (done / 15) {
+        case 0:
+            sceKernelDelayThread(10);
+            break;
+        case 1:
+            sceKernelDelayThread(10);
+            break;
+        case 2:
+            sceKernelDelayThread(50);
+            break;
+        case 3:
+        case 5:
+            sceKernelDelayThread(10000);
+            break;
+        case 4:
+            sceKernelDelayThread(30000);
+            break;
+        case 6:
+            sceKernelDelayThread(20000);
+            break;
+        case 7:
+            sceKernelDelayThread(50000);
+            break;
+        case 8:
+            sceKernelDelayThread(80000);
+            break;
+        case 9:
+        case 10:
+            sceKernelDelayThread(100000);
+            break;
+        case 11:
+            sceKernelDelayThread(200000);
+            break;
+        case 12:
+            sceKernelDelayThread(500000);
+            break;
+        case 13:
+            sceKernelDelayThread(800000);
+            break;
+        default:
+            sceKernelDelayThread(100000);
+            break;
+        }
+    }
+    if (done >= 200)
+        return ATA_ETIMEDOUT;
+    ATA_ALTSTATUS;
+    if (ATA_STATUS & 1)
+        return 0x8021100F;
+    sceAtaWaitBusBusy2();
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/ata", sceAtaAccessDataPort);
 #endif
 
