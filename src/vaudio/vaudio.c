@@ -185,7 +185,7 @@ s32 sceVaudioChReserve(s32 samples, s32 freq, s32 channels) {
     D_00000990.rateIdx = func_000005DC(freq);
     D_00000990.changed = 1;
     D_00000990.unk11 = 0;
-#if FW_VERSION == 102
+#if FW_VERSION == 102 || FW_VERSION == 103
     scePeqInit((u8 *)D_00000990.work + 0x4000, channels * 8, 0x10);
 #else
     scePEQ_ED13C3B5((u8 *)D_00000990.work + 0x4000, channels * 8, 0x10);
