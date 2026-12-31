@@ -651,6 +651,8 @@ typedef struct {
 #if FW_VERSION < 150
 s32 func_00008F0C(s32 *p);
 s32 func_00006250(s32 *p);
+#endif
+#if FW_VERSION < 201
 s32 func_00009970(void *param);
 s32 func_00009978(s32 a1, void *param);
 #else
@@ -696,7 +698,11 @@ void func_0000A64C(void);
 s32 func_0000A654(void);
 s32 func_0000A6CC(void);
 void func_0000A6E4(s32 arg0);
+#if FW_VERSION < 201
+void func_0000A760(u32 flag);
+#else
 void func_0000A760(void);
+#endif
 s32 func_0000A7AC(void);
 s32 func_0000A7EC(void);
 void func_0000A800(s32 arg0);
@@ -735,18 +741,17 @@ s32 func_0000B344(void);
 s32 func_0000B378(s32, s32, s32);
 s32 func_0000B3F4(SceUmdDrive *drive, SceUmdCmdParam4 *param);
 s32 func_0000B5A4(const SceUmdBlock256 *src);
-s32 func_0000B620(void);
+s32 func_0000B620(s32 unused);
 M2C_UNK *func_0000B634(void);
 void func_0000BA08(s32 arg0);
 s32 func_0000BA3C(void);
 void func_0000BA48(s32 arg0);
+#if FW_VERSION < 201
+s32 func_0000BBC8(void);
+#else
 void func_0000BBC8(void);
-#if FW_VERSION < 150
-extern s32 D_0000D880;
-extern s32 D_0000EA40;
-extern s32 D_0000EA50;
-s32 func_00001D04(u32, s32);
-
+#endif
+#if FW_VERSION < 201
 typedef struct {
     u16 len;
     u8 unk2;
@@ -762,6 +767,13 @@ typedef struct {
     u8 unk6;
     u8 pad7[9];
 } SceUmdMkiParam;
+#endif
+#if FW_VERSION < 150
+extern s32 D_0000D880;
+extern s32 D_0000EA40;
+extern s32 D_0000EA50;
+s32 func_00001D04(u32, s32);
+
 s32 func_00001E70(s32);
 s32 sceUmdManGetDiscInfo(s32 *);
 s32 sceUmdManInsertEjectMedia(s32);
@@ -1162,6 +1174,18 @@ extern char D_0001066C[]; /* "%sERROR: %s: sceKernelCreateEventFlag(SceUmdManMou
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern char D_00010660[]; /* "umdman: " */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern s32 D_00018794; /* last disc present state, -1: unknown */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern s32 D_00018790;
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_0001024C[]; /* "%sERROR: %s: sceKernelWaitEventFlag(%x)/%x\n" */
 #endif
 
 #endif

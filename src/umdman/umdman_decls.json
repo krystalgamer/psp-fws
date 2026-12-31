@@ -197,7 +197,7 @@
   "func_0000A654": "s32 func_0000A654(void);",
   "func_0000A6CC": "s32 func_0000A6CC(void);",
   "func_0000A6E4": "void func_0000A6E4(s32 arg0);",
-  "func_0000A760": "void func_0000A760(void);",
+  "func_0000A760": "#if FW_VERSION < 201\nvoid func_0000A760(u32 flag);\n#else\nvoid func_0000A760(void);\n#endif",
   "func_0000A7AC": "s32 func_0000A7AC(void);",
   "func_0000A7EC": "s32 func_0000A7EC(void);",
   "func_0000A800": "void func_0000A800(s32 arg0);",
@@ -234,12 +234,12 @@
   "func_0000B378": "s32 func_0000B378(s32, s32, s32);",
   "func_0000B3F4": "s32 func_0000B3F4(SceUmdDrive *drive, SceUmdCmdParam4 *param);",
   "func_0000B5A4": "s32 func_0000B5A4(const SceUmdBlock256 *src);",
-  "func_0000B620": "s32 func_0000B620(void);",
+  "func_0000B620": "s32 func_0000B620(s32 unused);",
   "func_0000B634": "M2C_UNK *func_0000B634(void);",
   "func_0000BA08": "void func_0000BA08(s32 arg0);",
   "func_0000BA3C": "s32 func_0000BA3C(void);",
   "func_0000BA48": "void func_0000BA48(s32 arg0);",
-  "func_0000BBC8": "void func_0000BBC8(void);",
+  "func_0000BBC8": "#if FW_VERSION < 201\ns32 func_0000BBC8(void);\n#else\nvoid func_0000BBC8(void);\n#endif",
   "func_0000BCE8": "void func_0000BCE8(s32 arg0);",
   "func_0000BCF4": "s32 func_0000BCF4(void);",
   "func_0000BF5C": "s32 func_0000BF5C(void);",
@@ -673,7 +673,10 @@
   "D_0000FDD0": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_0000FDD0[]; /* \"%sERROR: %s: sceKernelRegisterIntrHandler(%x)\\n\" */\n#endif",
   "D_0000FE28": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_0000FE28[]; /* \"%sERROR: %s: _sceUmdManGpioIntrInit(%x)\\n\" */\n#endif",
   "D_0001066C": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_0001066C[]; /* \"%sERROR: %s: sceKernelCreateEventFlag(SceUmdManMount): 0x%x\\n\" */\n#endif",
-  "D_00010660": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_00010660[]; /* \"umdman: \" */\n#endif"
+  "D_00010660": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_00010660[]; /* \"umdman: \" */\n#endif",
+  "D_00018794": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern s32 D_00018794; /* last disc present state, -1: unknown */\n#endif",
+  "D_00018790": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern s32 D_00018790;\n#endif",
+  "D_0001024C": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_0001024C[]; /* \"%sERROR: %s: sceKernelWaitEventFlag(%x)/%x\\n\" */\n#endif"
  },
  "func": {
   "func_0000E894": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 func_0000E894(SceSize args, void *argp);\n#endif"

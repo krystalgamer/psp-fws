@@ -60,7 +60,86 @@ M2C_UNK *func_0000B634(void) {
 
 INCLUDE_ASM("nonmatchings/umdman_lpn", func_00008F04);
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", sceUmdManGetPowerStat);
+s32 sceUmdManGetPowerStat(s32 driveNo) {
+    SceUmdDrive *drive;
+    SceUmdEventCmd param;
+    u8 buf[0x10];
+    s32 alarm;
+    s32 ret;
+    s32 stat;
+
+    if (driveNo != 0)
+        return 0x80010013;
+    drive = sceUmdManGetUmdDrive(0);
+    if (drive == NULL)
+        return 0x80010016;
+    param.unk3 = 1;
+    param.unk2 = 4;
+    param.len = 8;
+    alarm = sceUmdManSetAlarm(10000000);
+    for (;;) {
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            sceAtaDoSoftResetBit();
+            alarm = sceUmdManSetAlarm(8000000);
+        }
+        ret = sceUmdExecGetEventStatusCmd(drive, (u16 *)&param, buf);
+        if (ret == 0)
+            break;
+        if (ret == 0x8021100F)
+            sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        sceKernelDelayThread(8000);
+    }
+    sceUmdManCancelAlarm(alarm);
+    stat = buf[5];
+    if (sceAtaIsDvdDrive() != 0) {
+        switch (stat) {
+        case 1:
+            drive->unk4 = 1;
+            break;
+        case 2:
+            drive->unk4 = 8;
+            break;
+        case 3:
+            drive->unk4 = 0x40;
+            break;
+        case 4:
+            drive->unk4 = 0x100;
+            break;
+        default:
+            return 0x80010016;
+        }
+    } else {
+        switch (stat) {
+        case 1:
+            drive->unk4 = 1;
+            break;
+        case 5:
+            drive->unk4 = 2;
+            break;
+        case 2:
+        case 6:
+            drive->unk4 = 8;
+            break;
+        case 7:
+            drive->unk4 = 0x10;
+            break;
+        case 8:
+            drive->unk4 = 0x20;
+            break;
+        case 3:
+        case 9:
+        case 10:
+            drive->unk4 = 0x40;
+            break;
+        case 4:
+            drive->unk4 = 0x100;
+            break;
+        default:
+            return 0x80010016;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/umdman_lpn", sceUmdManChangePowerMode);
 
@@ -207,7 +286,7 @@ s32 func_0000A024(void) {
         func_0000A364_v150();
         return 0;
     }
-    if (__builtin_expect(likely(func_0000B620() != 0), 1)) {
+    if (likely(func_0000B620(0) != 0)) {
         sceAtaSetIntrStateFlag(2);
         func_0000DBC0(2, -1);
     } else {
@@ -377,8 +456,8 @@ void func_0000BFF0(u32 flag) {
     sceAtaSetIntrStateFlag(flag);
 }
 
-void func_0000A760(void) {
-    sceAtaClearIntrStateFlag();
+void func_0000A760(u32 flag) {
+    sceAtaClearIntrStateFlag(flag);
 }
 
 static inline s32 enableLeptonAliveIntr(void) {
@@ -602,9 +681,84 @@ s32 func_0000ADBC(void) {
 
 INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000ADF0);
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", module_reboot_before);
+s32 module_reboot_before(void) {
+    u32 bits;
+    SceUID evf;
+    s32 intr;
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000B39C);
+    evf = func_00001B54();
+    intr = sceKernelCpuSuspendIntr();
+    if (sceAtaIsUmdDrive() != 0) {
+        func_0000A364_v150();
+        sceUmdManLPNNegateWakeup();
+    }
+    func_0000BFF0(8);
+    func_0000BA48(0);
+    func_0000EAA0();
+    func_0000DBC0(8, -1);
+    sceKernelCpuResumeIntr(intr);
+    sceKernelWaitEventFlag(evf, 4, 0x21, &bits, NULL);
+    if (unlikely(func_00002714() != 0)) {
+        if (func_00009CAC() == 1) {
+            func_0000B954(0);
+            func_00005E08();
+            sceAtaDoSoftResetBit();
+        } else if (sceAtaIsUmdDrive() != 0) {
+            func_00008F04(1, 0);
+        }
+    }
+    if (sceAtaIsUmdDrive() != 0) {
+        if (func_0000B620(0) != 0)
+            sceUmdManLPNAssertWakeup();
+    }
+    return 0;
+}
+
+s32 func_0000B39C(s32 arg0) {
+    s32 active;
+    s32 intr;
+
+    active = func_0000BA3C();
+    func_0000BA08(1);
+    intr = sceKernelCpuSuspendIntr();
+    if (func_00009CAC() == 1) {
+        if (active == 0) {
+            if (sceUmdManGetReadyFlag() == 1) {
+                func_0000FB38();
+            } else if (func_0000B620(0) != 0) {
+                if ((sceUmdManGetIntrStateFlag() & 0x52) == 0) {
+                    sceUmdClearDriveStatus(0x34);
+                    func_000002AC(8);
+                }
+            } else {
+                sceUmdClearDriveStatus(0x36);
+                func_000002AC(1);
+            }
+        } else if (func_0000B620(0) != 0) {
+            if (sceUmdManGetReadyFlag() == 1) {
+                sceUmdClearDriveStatus(9);
+                if (sceUmdGetDriveStatus() & 0x20)
+                    func_000002AC(0x22);
+                else if ((sceUmdManGetIntrStateFlag() & 0x20) == 0)
+                    func_0000FB38();
+            } else if ((sceUmdManGetIntrStateFlag() & 0x52) == 0) {
+                sceUmdClearDriveStatus(0x34);
+                func_000002AC(8);
+            }
+        } else {
+            sceUmdClearDriveStatus(0x36);
+            func_000002AC(1);
+        }
+    } else if (arg0 == 1) {
+        func_0000DBC0(0x100, -1);
+    } else if (func_0000B620(0) == 1) {
+        func_000002AC(2);
+    } else {
+        func_000002AC(1);
+    }
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
 
 s32 func_0000B500(s32 arg) {
     func_0000BA08(0);
@@ -639,7 +793,7 @@ s32 sceUmdManMediaPresent(s32 unused) {
     return func_0000D2E8();
 }
 
-s32 func_0000B620(void) {
+s32 func_0000B620(s32 unused) {
     if (sceAtaIsDvdDrive() != 0)
         return func_0000C478();
     return func_0000D2E8();
@@ -767,9 +921,44 @@ s32 func_0000BA94(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000BB74);
+s32 func_0000BB74(s32 arg0) {
+    if (likely(arg0 != 0)) {
+        func_0000DBC0(0x100, -1);
+    } else if (func_0000B620(0) == 1) {
+        func_0000BFF0(2);
+        func_0000DBC0(2, -1);
+    }
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000BBC8);
+s32 func_0000BBC8(void) {
+    u32 bits;
+    SceUID evf;
+    s32 stat;
+    s32 ret;
+
+    evf = func_00001B54();
+    func_00005E08();
+    stat = func_00009CAC();
+    if (stat == 1)
+        func_0000BA94();
+    if (sceAtaIsDvdDrive() != 0)
+        func_00009C78(0);
+    D_00019B40 = 0;
+    ret = sceKernelWaitEventFlag(evf, 2, 0x21, &bits, NULL);
+    if (ret < 0)
+        Kprintf("%sERROR: %s: sceKernelWaitEventFlag(%x)/%x\n", "umdman: ", "_sceUmdManSuspendResumeTask", ret, bits);
+    func_00005E08();
+    func_0000BB74(stat);
+    if (sceAtaIsDvdDrive() != 0) {
+        func_00008F04(1, 0);
+        func_0000C0F8(0);
+        func_0000BE7C(0);
+    }
+    func_0000A760(4);
+    D_00019B40 = 0;
+    return 0;
+}
 
 void func_0000BCE8(s32 arg0) {
     D_00019B40 = arg0;
@@ -1177,7 +1366,37 @@ s32 func_0000E53C(s32 arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000E630);
+s32 func_0000E630(s32 mask) {
+    UmdQItem *item;
+    UmdQItem *prev;
+    UmdQItem *cur;
+
+    if (D_00019C50 & mask) {
+        prev = NULL;
+        item = D_00019B68.head;
+        while (item != NULL) {
+            if (item->unk0 & mask) {
+                cur = item;
+                if (prev == NULL)
+                    D_00019B68.head = item->next;
+                else
+                    prev->next = item->next;
+                if (item->next == NULL)
+                    D_00019B68.tail = prev;
+                D_00019B68.count--;
+                item = item->next;
+                func_0000E430(&D_00019B7C, cur);
+            } else {
+                prev = item;
+                item = item->next;
+            }
+        }
+        D_00019C50 &= ~mask;
+        if (D_00019B68.head == NULL)
+            sceKernelClearEventFlag(D_00019C60, ~1);
+    }
+    return 0;
+}
 
 void func_0000E748(void) {
     if (func_00009CAC() == 1) {
