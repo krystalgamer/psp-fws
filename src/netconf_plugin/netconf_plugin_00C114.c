@@ -184,7 +184,7 @@ void func_00017EDC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_00017EDC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void func_00017F68(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     s32 r;
 
@@ -203,7 +203,7 @@ void func_00017F68(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_00017F68);
 #endif
 

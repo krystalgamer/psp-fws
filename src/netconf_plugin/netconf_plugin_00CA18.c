@@ -12,7 +12,7 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o);
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_0000CA18(paf::View *a, s32 b, void *c) {
     if (D_000131C0 != 0) {
         func_0000CAFC();
@@ -36,10 +36,6 @@ s32 func_0000CA18(paf::View *a, s32 b, void *c) {
     func_0000DF2C((NetconfStrVec *) &D_000131C4);
     return 0;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CA18);
 #endif
 
 #if FW_VERSION < 201
