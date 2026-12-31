@@ -549,7 +549,6 @@ func_00013428 = 0x00011624; // type:func rom:0x116A4
 func_00011004 = 0x00011668; // type:func rom:0x116E8
 func_00011024 = 0x00011688; // type:func rom:0x11708
 func_00011044 = 0x000116A8; // type:func rom:0x11728
-func_000110B0 = 0x000116F0; // type:func rom:0x11770
 func_00011110 = 0x00011774; // type:func rom:0x117F4
 func_00011160 = 0x000117C4; // type:func rom:0x11844
 func_0001351C = 0x000117E4; // type:func rom:0x11864

@@ -612,9 +612,13 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00006CF8);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00006DD8);
 
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 151 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 270 || FW_VERSION == 271 || FW_VERSION == 280 || FW_VERSION == 281 || FW_VERSION == 282 || FW_VERSION == 300 || FW_VERSION == 301 || FW_VERSION == 302 || FW_VERSION == 303 || FW_VERSION == 310 || FW_VERSION == 311 || FW_VERSION == 330 || FW_VERSION == 340 || FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352 || FW_VERSION == 360
 INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00006F6C);
+#endif
 
+#if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 151 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 270 || FW_VERSION == 271 || FW_VERSION == 280 || FW_VERSION == 281 || FW_VERSION == 282 || FW_VERSION == 300 || FW_VERSION == 301 || FW_VERSION == 302 || FW_VERSION == 303 || FW_VERSION == 310 || FW_VERSION == 311 || FW_VERSION == 330 || FW_VERSION == 340 || FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352 || FW_VERSION == 360
 INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00006F7C);
+#endif
 #endif
 
 #if FW_VERSION == 102
@@ -632,7 +636,13 @@ extern "C" s32 func_00005F3C(SuStateObj *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00006254);
+extern "C" void func_00006254(paf::PhWidget *w) {
+    w->KillTimerCB(0x64);
+    w->KillTimerCB(0x6E);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022070);
 #endif
@@ -785,9 +795,6 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000065CC);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000063BC);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00006B9C);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00006BAC);
 #endif
 
 #if FW_VERSION == 102
@@ -831,7 +838,4 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000065CC);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000063BC);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000067EC);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000067FC);
 #endif

@@ -339,7 +339,7 @@ void func_000098E8(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 Class_00022508::Class_00022508(s32 arg1, bool arg2, bool arg3) {
     unk8 = arg1;
     unk4 = 0;
@@ -349,6 +349,9 @@ Class_00022508::Class_00022508(s32 arg1, bool arg2, bool arg3) {
     unk14 = 0;
     unk18 = 0;
     unk20 = 0;
+#if FW_VERSION >= 150
+    unk150_28 = 0;
+#endif
     unk24 = 0;
     unk28 = 0;
     unk29 = 0;
@@ -356,7 +359,7 @@ Class_00022508::Class_00022508(s32 arg1, bool arg2, bool arg3) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009908);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009968);
@@ -388,7 +391,17 @@ s32 func_0000A7C8(SpPage1C_271 *arg0) {
     return arg0->unk20;
 }
 
+#endif
+
+#if (FW_VERSION >= 150 && FW_VERSION < 282) && !(FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A7D0);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_000164BC(s32 mode);
+extern "C" void func_0000A7D0(s32 a, s32 b) {
+    func_000164BC(b);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -455,8 +468,30 @@ s32 func_00009B04(SuStateObj *arg0, u32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if (FW_VERSION >= 150 && FW_VERSION < 201) && !(FW_VERSION >= 150 && FW_VERSION < 152)
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A920);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+extern "C" s32 func_0000A920(SuStateObj *arg0) {
+    s32 r;
+
+    switch (arg0->unk28) {
+    case 0:
+        r = 0x80101081;
+        break;
+    case 1:
+        goto check;
+    case 2:
+        r = 0x80101081;
+        break;
+    default:
+    check:
+        r = (arg0->unk2C & 0x10) ? 0 : 0x80101088;
+        break;
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -630,7 +665,7 @@ Class_000224F8::~Class_000224F8() {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 // symbol: func_00009EC0
 void Class_000224F8::Init() {
     unk4 = 0;
@@ -638,11 +673,14 @@ void Class_000224F8::Init() {
     unk8 = 0;
     unkC = 0;
     unk10 = 0;
+#if FW_VERSION >= 150
+    unk150_14 = 0;
+#endif
     unk14 = 0;
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_00009EC0);
 #endif
 

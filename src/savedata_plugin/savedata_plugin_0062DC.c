@@ -85,7 +85,16 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006AA0);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006B30);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006D70);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" void func_000080E0(SuPageCtx *, s32);
+extern "C" void func_00006D70(s32 arg0, SuPageCtx *ctx) {
+    if (ctx != 0) {
+        func_00010260(ctx->unk2C);
+        func_000080E0(ctx, 0);
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -218,7 +227,16 @@ extern "C" void func_00006688(s32 a0, Obj6688 *self, s32 a2, u32 code) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006688);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007510);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_000080E0(SuPageCtx *, s32);
+extern "C" void func_00007510(s32 arg0, SuPageCtx *ctx) {
+    if (ctx != 0) {
+        func_00010260(ctx->unk2C);
+        func_000080E0(ctx, 0);
+    }
+}
 #endif
 
 #if FW_VERSION < 201

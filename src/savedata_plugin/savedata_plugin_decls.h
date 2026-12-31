@@ -431,6 +431,9 @@ public:
     s32 unk8;
     s32 unkC;
     s32 unk10;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    s32 unk150_14;
+#endif
     s32 unk14;
 };
 #endif
@@ -448,8 +451,14 @@ public:
     s32 unk14;
     s32 unk18;
     u8 unk1C;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    s32 unk20;
+    u8 unk1D;
+    s32 unk150_28;
+#else
     u8 unk1D;
     s32 unk20;
+#endif
     s32 unk24;
     u8 unk28;
     u8 unk29;
@@ -1033,9 +1042,13 @@ public:
     u8 unk50;
     u8 unk51;
     u8 unk52;
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
     u8 unk53;
+#endif
+#if FW_VERSION >= 102 && FW_VERSION < 150
     u8 unk54;
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+    s32 unk54;
 #endif
 };
 #endif
@@ -1048,8 +1061,8 @@ public:
     virtual ~Class_00020768();
     s32 unk54;
     void *unk58;
-#if FW_VERSION >= 103
-    s32 unk103_5C[3];
+#if FW_VERSION == 103
+    s32 unk103_60;
 #endif
 };
 #endif
@@ -1058,6 +1071,13 @@ public:
 /* vtable _ZTV14Class_00021CA0 is data (vptr = label - 8 + 8) */
 class Class_00021CA0 : public Class_00021340 {
 public:
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    Class_00021CA0();
+    s32 unk58;
+    void *unk5C;                /* the module's lock on the fixed heap */
+    bool unk60;
+    Class_00021DA8 *unk64;
+#endif
     virtual ~Class_00021CA0();
 };
 #endif
@@ -2706,7 +2726,7 @@ void func_000061E0(SpPageFlags *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s3
 #if FW_VERSION < 201
 void func_0000625C(s32 arg0, s32 arg1, SuPageCtx *arg2);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_000062B8(void *arg0, void *arg1, s32 arg2);
 #else
 void func_000062B8(void);
