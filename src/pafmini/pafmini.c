@@ -7655,7 +7655,94 @@ void * RbTree_C7F8::Fn_0000C7F8(void *kv_, bool *inserted) {
 INCLUDE_ASM("nonmatchings/pafmini", func_0000C7F8);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 200
+struct RbNode_00C964 {
+    RbNode_00C964 *parent;
+    RbNode_00C964 *left;
+    RbNode_00C964 *right;
+    u8 kv[8];
+    s8 color;
+    inline bool isRoot() const { return parent == 0; }
+};
+
+struct RbTree_00C964 {
+    RbNode_00C964 *root;
+    s32 count;
+
+    void Fn_0000C964(RbNode_00C964 *z);
+};
+
+extern "C" void func_0000D3CC(void *, void *, void *);
+
+void RbTree_00C964::Fn_0000C964(RbNode_00C964 *z) {
+    RbNode_00C964 *y;
+    RbNode_00C964 *p;
+    bool needFixup = false;
+
+    if (z->left == 0 || z->right == 0) {
+        y = z;
+        p = y->parent;
+    } else {
+        if (z->right->left == 0) {
+            y = z->right;
+            p = y;
+        } else {
+            y = (RbNode_00C964 *) func_0000D35C((PafRbNode *) z);
+            p = y->parent;
+        }
+    }
+
+    if (y->color == 0) {
+        needFixup = true;
+    }
+
+    RbNode_00C964 *x;
+    if (y->left != 0) {
+        x = y->left;
+    } else {
+        x = y->right;
+    }
+    if (x != 0) {
+        x->parent = y->parent;
+    }
+    if (!y->isRoot()) {
+        if (y->parent->left == y) {
+            y->parent->left = x;
+        } else {
+            y->parent->right = x;
+        }
+    } else {
+        this->root = x;
+    }
+
+    if (y != z) {
+        y->parent = z->parent;
+        if (z->parent == 0) {
+            this->root = y;
+        } else if (z->parent->left == z) {
+            z->parent->left = y;
+        } else {
+            z->parent->right = y;
+        }
+        y->left = z->left;
+        if (z->left != 0) {
+            z->left->parent = y;
+        }
+        y->right = z->right;
+        if (z->right != 0) {
+            z->right->parent = y;
+        }
+        y->color = z->color;
+    }
+
+    if (needFixup) {
+        func_0000D3CC(this, x, p);
+    }
+
+    sce_paf_private_free2(z);
+    this->count--;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_0000C964);
 #endif
 

@@ -176,8 +176,12 @@ struct BmpInfo_58760 {
     u8 pad02[0x12];
     s32 dataOffs;
     u8 pad18[0x0E];
+#if FW_VERSION >= 151
+    u32 bfOffBits __attribute__((packed));
+#else
     u16 offLo;
     u16 offHi;
+#endif
     u16 pad2A;
     u32 biSize;
     s32 biWidth;
@@ -236,7 +240,7 @@ s32 Bmp_585F0::Parse() {
 INCLUDE_ASM("nonmatchings/paf_058100", func_000584E4);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 void * Bmp_585F0::GetBuf() {
     if (this->biCompression == 0 && this->biBitCount <= 8) {
         u16 bytes = (this->palCount = this->biClrUsed ? this->biClrUsed : (1 << this->biBitCount)) * 4;
@@ -245,7 +249,11 @@ void * Bmp_585F0::GetBuf() {
         if (func_00058B68(this, (struct PafCallback10 *)this, p, bytes) != bytes) {
             return 0;
         }
+#if FW_VERSION >= 151
+        u32 off = this->bfOffBits;
+#else
         u32 off = (this->offHi << 16) | this->offLo;
+#endif
         if (off != 0) {
             func_00058B90((s32)this, (struct PafCallback10 *)this, off + this->dataOffs, 0);
         }
@@ -278,7 +286,7 @@ extern "C" u32 func_00058B08(void *);
 extern "C" s32 func_000589D4(s32, u32);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 s32 BmpInfo_58760::Read1() {
     if (this->biCompression != 3) {
         return 0;
@@ -298,7 +306,11 @@ s32 BmpInfo_58760::Read1() {
     this->r.scale = func_00058A38((s32)this, this->r.bits);
     this->g.scale = func_00058A38((s32)this, this->g.bits);
     this->b.scale = func_00058A38((s32)this, this->b.bits);
+#if FW_VERSION >= 151
+    u32 off = this->bfOffBits;
+#else
     u32 off = (this->offHi << 16) | this->offLo;
+#endif
     if (off != 0) {
         func_00058B90((s32)this, (struct PafCallback10 *)this, off + this->dataOffs, 0);
     } else {
