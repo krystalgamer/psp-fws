@@ -17724,15 +17724,11 @@ s32 func_00013A4C(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap
 INCLUDE_ASM("nonmatchings/threadman", func_00013A4C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/threadman", func_00013AC4);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", func_000144B4);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00013AC4(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcid, void *args)
 {
     s32 intr = sceKernelCpuSuspendIntr();
