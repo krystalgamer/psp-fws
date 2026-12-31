@@ -264,6 +264,26 @@ static inline u16 mk16_34880(u8 b0, u8 b1) {
 }
 #endif
 
+#if FW_VERSION < 200
+struct Res_34954 {
+    u8 pad00[0x0C];
+    u8 *base0C;
+};
+struct ResHdr_34954 {
+    u8 pad00[0x38];
+    u32 dataOff38;
+} __attribute__((packed));
+struct Node_34954 {
+    u16 type00;
+    u16 pad02;
+    u32 off04;
+} __attribute__((packed));
+struct Entry_34954 {
+    u8 pad00[0x08];
+    u32 off08;
+} __attribute__((packed));
+#endif
+
 #if FW_VERSION < 151
 extern "C" s32 func_00034880(u8 *arg0, u8 *arg1, u32 *out) {
     s32 ret;
@@ -303,29 +323,43 @@ err:
     *out = 0;
     return ret;
 }
+#elif FW_VERSION < 200
+extern "C" s32 func_00034880(Res_34954 *res, Node_34954 *node, void **out) {
+    s32 ret;
+    if (node == 0) {
+        ret = -0x6B;
+        goto err;
+    }
+    if (node->off04 == 0xFFFFFFFF) {
+        ret = -0x6C;
+        goto err;
+    }
+    switch (node->type00) {
+    case 0x400:
+        ret = -0x6F;
+        goto err;
+    case 0x405:
+    case 0x406:
+    default:
+        ret = -0x3E7;
+        goto err;
+    case 0x401:
+    case 0x402:
+    case 0x403:
+    case 0x404:
+    case 0x407:
+    case 0x408:
+    case 0x409:
+        *out = res->base0C + node->off04;
+        return 0;
+    }
+err:
+    *out = 0;
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 200
-struct Res_34954 {
-    u8 pad00[0x0C];
-    u8 *base0C;
-};
-struct ResHdr_34954 {
-    u8 pad00[0x38];
-    u32 dataOff38;
-} __attribute__((packed));
-struct Node_34954 {
-    u16 type00;
-    u16 pad02;
-    u32 off04;
-} __attribute__((packed));
-struct Entry_34954 {
-    u8 pad00[0x08];
-    u32 off08;
-} __attribute__((packed));
-#endif
-
-#if FW_VERSION < 151
 extern "C" s32 func_00034954(Res_34954 *res, Node_34954 *node, void **out) {
     u8 *base = res->base0C;
     u8 *hdr = base + 0x10;
@@ -365,12 +399,6 @@ err:
     *out = NULL;
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00034880);
-
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00034954);
 #endif
 
 #if FW_VERSION < 200

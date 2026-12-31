@@ -713,7 +713,24 @@ INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F33C);
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F390);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 151 && FW_VERSION < 200
+extern "C" void func_0002F3E4(PSJSDomObj *obj) {
+    obj->vtable = (M2C_UNK *) &D_001704C0;
+    if (obj->val14 != 0) {
+        obj->val14->DecRef();
+    }
+    obj->attrMap.~PSJSAttrMap();
+}
+
+extern "C" void func_0002F434(PSJSObject *obj) {
+    *(void **) obj = (void *) &D_001704C0;
+    if (obj->proto.impl != 0) {
+        obj->proto.impl->DecRef();
+    }
+    obj->attrs.~PSJSAttrMap();
+    PSJSObject::operator delete(obj);
+}
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F3E4);
 
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F434);

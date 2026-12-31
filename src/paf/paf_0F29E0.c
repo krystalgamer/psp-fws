@@ -683,7 +683,7 @@ INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000977A8);
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00097834);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 struct PhXmBar_StyleGet : paf::PhXmBar {
     s32 GetStyleVec4(u32 style, s32 a2, s32 a3);
     s32 GetStyleInt(u32 style, s32 a2, s32 a3);
@@ -695,48 +695,51 @@ struct PhXmChild_978C0 {
 
 s32 PhXmBar_StyleGet::GetStyleVec4(u32 style, s32 a2, s32 a3) {
     u32 lo = style & 0xFFFF;
-    if ((s32) lo >= 0x26) {
-        return -1;
+    s32 ret = -1;
+    if ((s32) lo < 0x26) {
+        u32 hi = style >> 24;
+        u32 mid = (style >> 16) & 0xFF;
+        if (mid == 0xFF) {
+            mid = 0xFFFF;
+        }
+        PhXmChild_978C0 *c = *(PhXmChild_978C0 **)((u8 *) columns + (hi << 2));
+        ret = ((s32 (*)(PhXmChild_978C0 *, u32, s32, s32)) c->vt[0x84 / 4])(c, (mid << 16) | lo, a2, a3);
     }
-    u32 hi = style >> 24;
-    u32 mid = (style >> 16) & 0xFF;
-    if (mid == 0xFF) {
-        mid = 0xFFFF;
-    }
-    PhXmChild_978C0 *c = *(PhXmChild_978C0 **)((u8 *) columns + (hi << 2));
-    return ((s32 (*)(PhXmChild_978C0 *, u32, s32, s32)) c->vt[0x84 / 4])(c, (mid << 16) | lo, a2, a3);
+    return ret;
 }
 
 s32 PhXmBar_StyleGet::GetStyleInt(u32 style, s32 a2, s32 a3) {
     u32 lo = style & 0xFFFF;
-    if ((s32) lo >= 0x26) {
-        return -1;
+    s32 ret = -1;
+    if ((s32) lo < 0x26) {
+        u32 hi = style >> 24;
+        u32 mid = (style >> 16) & 0xFF;
+        if (mid == 0xFF) {
+            mid = 0xFFFF;
+        }
+        PhXmChild_978C0 *c = *(PhXmChild_978C0 **)((u8 *) columns + (hi << 2));
+        ret = ((s32 (*)(PhXmChild_978C0 *, u32, s32, s32)) c->vt[0x7C / 4])(c, (mid << 16) | lo, a2, a3);
     }
-    u32 hi = style >> 24;
-    u32 mid = (style >> 16) & 0xFF;
-    if (mid == 0xFF) {
-        mid = 0xFFFF;
-    }
-    PhXmChild_978C0 *c = *(PhXmChild_978C0 **)((u8 *) columns + (hi << 2));
-    return ((s32 (*)(PhXmChild_978C0 *, u32, s32, s32)) c->vt[0x7C / 4])(c, (mid << 16) | lo, a2, a3);
+    return ret;
 }
 
 s32 PhXmBar_StyleGet::GetStyleFloat(u32 style, s32 a2) {
     u32 lo = style & 0xFFFF;
-    if ((s32) lo >= 0x26) {
-        return -1;
+    s32 ret = -1;
+    if ((s32) lo < 0x26) {
+        u32 hi = style >> 24;
+        u32 mid = (style >> 16) & 0xFF;
+        if (mid == 0xFF) {
+            mid = 0xFFFF;
+        }
+        PhXmChild_978C0 *c = *(PhXmChild_978C0 **)((u8 *) columns + (hi << 2));
+        ret = ((s32 (*)(PhXmChild_978C0 *, u32, s32)) c->vt[0x80 / 4])(c, (mid << 16) | lo, a2);
     }
-    u32 hi = style >> 24;
-    u32 mid = (style >> 16) & 0xFF;
-    if (mid == 0xFF) {
-        mid = 0xFFFF;
-    }
-    PhXmChild_978C0 *c = *(PhXmChild_978C0 **)((u8 *) columns + (hi << 2));
-    return ((s32 (*)(PhXmChild_978C0 *, u32, s32)) c->vt[0x80 / 4])(c, (mid << 16) | lo, a2);
+    return ret;
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000978C0);
 
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_00097924);

@@ -285,9 +285,17 @@ INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BE4C0);
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BE5A0);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct RegParam_BE828_w {
+    s32 regtype;
+    char name[0x100];
+    s32 namelen;
+    s32 unk108;
+    s32 unk10C;
+};
+extern "C" const char D_001314E8[];
 extern "C" s32 func_000BE828(void *out) {
-    RegParam_BE828 param;
+    RegParam_BE828_w param;
     sce_paf_private_memset(&param, 0, sizeof(param));
     param.regtype = 1;
     sce_paf_private_strcpy(param.name, D_001314E8);
@@ -298,7 +306,7 @@ extern "C" s32 func_000BE828(void *out) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 151 && FW_VERSION < 200)
+#if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/paf_1175E0", func_000BE828);
 #endif
 

@@ -10112,7 +10112,13 @@ INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00049444);
 #endif
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 200
+extern "C" { extern s32 D_000FA854; extern s32 D_000FA858; }
+extern "C" void func_00060518(s32 a0, s32 a1) {
+    D_000FA854 = a0;
+    D_000FA858 = a1;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00060518);
 #endif
 

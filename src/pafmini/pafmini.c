@@ -3666,6 +3666,18 @@ s32 paf::View::GetPage(char const *name) const {
     }
     return r;
 }
+#elif FW_VERSION < 200
+s32 paf::View::GetPage(char const *name) const {
+    s32 sp;
+    s32 res = resource;
+    s32 r = 0;
+    if (__builtin_expect(res != 0, 1)) {
+        if (PAF_Resource_GetPageNodeByID(res, (s32)name, (s32)&sp) == 0) {
+            r = sp;
+        }
+    }
+    return r;
+}
 #else
 INCLUDE_ASM("nonmatchings/pafmini", _ZNK3paf4View7GetPageEPKc);
 #endif

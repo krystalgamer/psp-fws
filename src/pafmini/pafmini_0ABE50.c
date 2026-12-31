@@ -1179,7 +1179,26 @@ INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CDA94);
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CDBFC);
 
+#if FW_VERSION < 200
+void func_000CDEAC(s16 a0, s16 a1) {
+    for (;;) {
+        s16 idx;
+        if (D_00122258.unk18C0 == 0) {
+            break;
+        }
+        if (D_00122258.unk18C0 + a0 < 0x32 && D_00122258.unk18C2 + a1 <= 0x64) {
+            break;
+        }
+        idx = D_00122258.unk18C0;
+        D_00122258.unk18C2 -= D_00122258.unk23C4[idx + 0x33] - D_00122258.unk23C4[idx + 0x32];
+        D_00122258.unk3F86 -= D_00122258.unk23C4[idx] - D_00122258.unk23C4[idx - 1];
+        D_00122258.unk3F88 = D_00122258.unk3F8A[D_00122258.unk3F86];
+        D_00122258.unk18C0--;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CDEAC);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CDF44);
 

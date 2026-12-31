@@ -6114,7 +6114,7 @@ s32 Alloc87FF4::Fn_00087FF4(s32 count) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087FF4);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" s32 func_0009E02C(s32 a0) {
     if (a0 == 0) {
         return 0;
@@ -6123,7 +6123,7 @@ extern "C" s32 func_0009E02C(s32 a0) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009E02C);
 #endif
 
@@ -8440,8 +8440,19 @@ extern "C" s32 sceKernelCreateThread(const char *, s32 (*)(s32, void ***), s32, 
 static inline void v4set(float *r, float x, float y, float z, float w) { r[0] = x; r[1] = y; r[2] = z; r[3] = w; }
 extern "C" float func_0008A758(float *v);
 
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct RegParam_A3D74_w {
+    s32 regtype;
+    char name[0x100];
+    s32 namelen;
+    s32 unk108;
+    s32 unk10C;
+};
+extern "C" const char D_00107E10[];
 extern "C" s32 func_000A3D74(void *out) {
-    RegParam_A3D74 param;
+    RegParam_A3D74_w param;
     sce_paf_private_memset(&param, 0, sizeof(param));
     param.regtype = 1;
     sce_paf_private_strcpy(param.name, D_00107E10);
@@ -8452,7 +8463,7 @@ extern "C" s32 func_000A3D74(void *out) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 200 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3D74);
 #endif
 
