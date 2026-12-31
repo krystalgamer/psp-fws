@@ -3181,6 +3181,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00004140);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+/* helper name is ours: an inlined two-value test (a plain || chain is folded into range tests) */
 static inline bool OskIsMode(s32 mode, s32 a, s32 b)
 {
     return mode == a || mode == b;
@@ -3234,8 +3235,8 @@ extern "C" void func_00003FDC(OskWidget *w, paf::PhEvent *e, void *arg) {
     if (D_000160F0 != 0) {
         return;
     }
-    func_00006A74(D_00015F80, (float) *(s32 *) ((u8 *) e + 0xC), (float) *(s32 *) ((u8 *) e + 0x10));
-    func_000086C8(D_0000F144, D_00015F80->unkC, *(float *) ((u8 *) D_00015F80 + 4), *(float *) ((u8 *) D_00015F80 + 8));
+    func_00006A74(D_00015F80, (float) e->unkC, (float) e->unk10);
+    func_000086C8(D_0000F144, D_00015F80->dir, D_00015F80->x, D_00015F80->y);
 }
 #else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003FDC);
@@ -3243,9 +3244,9 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00003FDC);
 
 void func_00004044(void) {
     if (D_000160F0 == 0) {
-        D_00015F80->unk8 = 0;
-        D_00015F80->unk4 = 0;
-        D_00015F80->unkC = 0;
+        D_00015F80->y = 0;
+        D_00015F80->x = 0;
+        D_00015F80->dir = 0;
     }
 }
 #endif
@@ -4263,15 +4264,15 @@ extern "C" void func_000037C4(OskWidget *w, paf::PhEvent *e, void *arg) {
     if (D_00010450 != 0) {
         return;
     }
-    func_000061FC(D_000102E0, (float) *(s32 *) ((u8 *) e + 0xC), (float) *(s32 *) ((u8 *) e + 0x10));
-    func_00007B78(D_0000F144, D_000102E0->unkC, *(float *) ((u8 *) D_000102E0 + 4), *(float *) ((u8 *) D_000102E0 + 8));
+    func_000061FC(D_000102E0, (float) e->unkC, (float) e->unk10);
+    func_00007B78(D_0000F144, D_000102E0->dir, D_000102E0->x, D_000102E0->y);
 }
 
 void func_0000382C(void) {
     if (D_00010450 == 0) {
-        D_000102E0->unk8 = 0;
-        D_000102E0->unk4 = 0;
-        D_000102E0->unkC = 0;
+        D_000102E0->y = 0;
+        D_000102E0->x = 0;
+        D_000102E0->dir = 0;
     }
 }
 #endif
@@ -5095,7 +5096,7 @@ extern "C" void func_000048D8(void)
     InputDevice_PspPad_EnableAnalog();
     InputDevice_PspPad_EnableAnalogThreshold(0x50);
     paf::PhWidget *w = D_0001030C;
-    *(s32 *)((u8 *) w + 0x14) |= 0x20;
+    w->flags |= 0x20;
     w->SetCallBack(0x10006, func_000037C4, 0);
     D_0001030C->SetCallBack(0x10007, func_0000382C, 0);
 }
