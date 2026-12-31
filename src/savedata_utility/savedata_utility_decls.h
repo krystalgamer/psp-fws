@@ -6,6 +6,11 @@
 
 #ifdef __cplusplus
 #include "paf.h"
+
+#if defined(__cplusplus) && FW_VERSION >= 102 && FW_VERSION < 201
+/* the module's own instance, defined in savedata_utility_006DD4.c */
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
+#endif
 #include "vsh.h"
 namespace vsh {
 void BusyIcon_Inc();
@@ -681,7 +686,7 @@ public:
     Class_00024FC8(s32 owner, s32 arg2);
     virtual ~Class_00024FC8();
 
-#if FW_VERSION != 100
+#if FW_VERSION >= 201
     s32 unk2C;  /* 0x2C (2.71+: 0x28) */
 #endif
 };
@@ -704,6 +709,7 @@ public:
 /* vtable _ZTV14Class_00020470 is data (vptr = label - 8 + 8) */
 class Class_00020470 : public Class_00025148 {
 public:
+    Class_00020470(s32 owner);
     virtual ~Class_00020470();
 };
 #endif
@@ -741,7 +747,10 @@ public:
 /* vtable _ZTV14Class_0001F6D0 is data (vptr = label - 8 + 8) */
 class Class_0001F6D0 : public Class_00025288 {
 public:
-#if FW_VERSION < 103
+#if FW_VERSION < 150
+#if FW_VERSION == 103
+    s32 unk103_8;
+#endif
     u8 pad8[8];
     s8 unk10;
 #else
@@ -3115,9 +3124,9 @@ void func_0000A990(s32 arg0);
 s32 func_0000AAC8(s32, s32, s32);
 void func_0000AB4C(s32 a, struct SuAB4C *p, s32 b, s32 flag);
 s32 func_0000ABD8(SuStateObj *arg0);
-#if FW_VERSION < 201
+#if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
 s32 func_0000A9AC(struct SdMgr12714 *mgr, s32 job);
-#else
+#elif FW_VERSION >= 201
 s32 func_0000A9AC(void);
 #endif
 void InputDevice_PspPad_Lock(void);
@@ -3392,7 +3401,11 @@ void func_00012434(SuStateObj *arg0, s32 arg1, s32 arg2);
 void func_0001244C(void *o, s32 x);
 void func_0001249C(s32 arg0);
 s32 func_000124D0(SuUtilFlags *arg0);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_000124E0(SuStateObj *arg0, s32 flags);
+#else
 s32 func_000124E0(s32, s32);
+#endif
 void func_00012504(SuUtilFlag51_250 *arg0, s8 arg1);
 s32 func_000125A0(SuRdr *p, void *buf, s32 unused2, s32 unused3);
 void func_000126C0(void *arg0, s32 arg1);

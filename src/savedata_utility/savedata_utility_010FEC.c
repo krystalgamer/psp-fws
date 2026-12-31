@@ -596,7 +596,9 @@ void func_0000A938(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000B554);
+extern "C" s32 func_0000B554(SuStateObj *arg0) {
+    return arg0->unk0C != 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
@@ -719,7 +721,9 @@ s32 func_0000A9AC(SdMgr12714 *mgr, s32 job) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000A9AC);
+s32 func_0000A9AC(SdMgr12714 *mgr, s32 job) {
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282

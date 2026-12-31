@@ -349,7 +349,7 @@ Class_000243B0::~Class_000243B0() {
 extern const char D_0001F254[0x14] = "dialog";
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 250)
+#if FW_VERSION < 250
 s32 SuPageCtx::StartJob(s32 arg1, s32 arg2) {
     void *o;
     if (Init(arg1, arg2) == 0) {
@@ -359,9 +359,9 @@ s32 SuPageCtx::StartJob(s32 arg1, s32 arg2) {
     this->unk150_64 = -1;
 #endif
 #if FW_VERSION >= 102
-    ((VStr *) ((u8 *) this + 4))->Assign("dialog");
+    ((VStr *) &this->unk04)->Assign("dialog");
 #else
-    ((VStr *) ((u8 *) this + 4))->Assign(D_0001F254);
+    ((VStr *) &this->unk04)->Assign(D_0001F254);
 #endif
     this->unk54 = (void *) arg2;
     o = new Class_000250F0((s32) this, true, true);
@@ -390,6 +390,10 @@ s32 SuPageCtx::StartJob(s32 arg1, s32 arg2) {
 }
 #endif
 
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_utility", D_000200A4);
+#endif
+
 #if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_000212DC);
 #endif
@@ -402,20 +406,12 @@ INCLUDE_RODATA("nonmatchings/savedata_utility", D_000212EC);
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_0001FCFC);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_utility", func_00000784);
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_0001FD08);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_00011294(s32 arg0);
 extern "C" void func_00007FC8(struct Sd4AF4Obj *obj, s32 arg1);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_0000088C(SuStateObj *arg0) {
     if (arg0->unk20 != 0) {
         func_00007FC8((struct Sd4AF4Obj *)arg0->unk20, 0);
@@ -460,12 +456,10 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00000820);
 INCLUDE_ASM("nonmatchings/savedata_utility", func_000008A4);
 #endif
 
-#if FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 250
 extern "C" s32 func_00010BE4(s32 arg0);
 extern "C" void func_00007638(struct Sd4AF4Obj *obj, s32 arg1);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
 extern "C" s32 func_000008A4(SuStateObj *arg0) {
     if (arg0->unk20 != 0) {
         func_00007638((struct Sd4AF4Obj *)arg0->unk20, 0);
@@ -502,7 +496,6 @@ s32 func_000008A4(SuStateObj *arg0) {
 #endif
 
 #if FW_VERSION == 100
-
 s32 func_00000850(SuStateObj *arg0) {
     if (arg0->unk20 != 0) {
         func_00007320((struct Su7320Obj *)arg0->unk20, 0);
@@ -529,9 +522,7 @@ s32 func_000008C0(void *arg0) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000B14);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00001C0C(SuPageCtx *arg0, u32 err);
 
 extern "C" void func_00000914(SuPageCtx *arg0) {

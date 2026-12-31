@@ -651,7 +651,16 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000A940);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_);
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
+    if (ptr != p) {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+        ptr = p;
+        AddRef();
+    }
+    return *this;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
@@ -2441,9 +2450,7 @@ static inline void ListPushFront(VList *l, Class_00025160 *v) {
 static inline void ListPushBack(VList *l, Class_00025160 *v) {
     func_0000D268(l, &v);
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_0000CBFC(Class_00025348 *o, s32 pos)
 {
     VList *l = &o->list;
@@ -2472,6 +2479,10 @@ s32 func_0000CBFC(Class_00025348 *o, s32 pos)
     return 0;
 }
 #else
+INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000CBFC);
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000CBFC);
 #endif
 
@@ -2670,7 +2681,20 @@ void func_0000827C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00009104);
 #endif
 
-#if FW_VERSION == 103 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 270 || FW_VERSION == 271 || FW_VERSION == 280 || FW_VERSION == 281
+#if FW_VERSION == 103
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
+    if (ptr != p) {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+        ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+#endif
+
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_);
 #endif
 
@@ -3496,7 +3520,26 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000827C);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008724);
 
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
+    if (ptr != p) {
+        if (ptr != 0 && --ptr->refCount <= 0) {
+            delete ptr;
+        }
+        ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000D108);
 #endif

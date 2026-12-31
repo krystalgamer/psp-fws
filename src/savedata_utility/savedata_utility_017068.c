@@ -169,11 +169,7 @@ s32 Obj_FE58::Find(const CStr_FE58 &name) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FF24);
-#endif
-
-#if FW_VERSION < 150 || (FW_VERSION >= 250 && FW_VERSION < 271)
+#if FW_VERSION < 271
 void func_0000FF24(Class_000202C8 *arg0) {
     VStrArray *temp_s1;
 
@@ -186,17 +182,7 @@ void func_0000FF24(Class_000202C8 *arg0) {
     }
     func_000100F4((SuArrM *)((s32) temp_s1));
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00011BE4);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_00011BF4);
-#endif
-
-#if FW_VERSION < 271
 void func_0000FF74(SuStateObj *arg0, s32 arg1, s32 arg2) {
     arg0->unk30 = arg2;
     func_00015BC8((s32) arg0, arg1);
@@ -205,6 +191,10 @@ void func_0000FF74(SuStateObj *arg0, s32 arg1, s32 arg2) {
 s32 func_0000FF94(s32 arg0) {
     return ((Vec12 *) (arg0 + 0x20))->back().unk0;
 }
+#endif
+
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/savedata_utility_017068", func_0000FF24);
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
