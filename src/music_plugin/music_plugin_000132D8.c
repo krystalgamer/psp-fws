@@ -74,9 +74,7 @@ struct LH132D8 {
     LN132D8 *head;
     s32 count;
 };
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_000132D8(LH132D8 *arg0) {
     if (arg0->count == 0) return;
     LN132D8 *n = arg0->head->next;
@@ -86,9 +84,7 @@ extern "C" void func_000132D8(LH132D8 *arg0) {
     sce_paf_private_free2(n);
     arg0->count--;
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00013334(MusicMainList *arg0) {
     MusicMainListNode *temp_v0;
     MusicMainListNode *var_v1;
@@ -110,9 +106,7 @@ void func_00013334(MusicMainList *arg0) {
     temp_v0 = (MusicMainListNode *)arg0->head;
     temp_v0->prev = temp_v0;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_00013390(LH132D8 *arg0) {
     if (arg0->count == 0) return;
     LN132D8 *n = arg0->head->prev;
@@ -122,9 +116,7 @@ extern "C" void func_00013390(LH132D8 *arg0) {
     sce_paf_private_free2(n);
     arg0->count--;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_000133EC(LH132D8 *arg0, s32 *arg1) {
     LN132D8 *n = (LN132D8 *)sce_paf_private_malloc2(12);
     s32 *q = (s32 *)((u8 *)n + 8);
@@ -137,9 +129,7 @@ extern "C" void func_000133EC(LH132D8 *arg0, s32 *arg1) {
     arg0->head->next->prev = n;
     arg0->head->next = n;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_0001346C(LH132D8 *arg0) {
     if (arg0->count == 0) return;
     LN132D8 *n = arg0->head->prev;
@@ -149,9 +139,7 @@ extern "C" void func_0001346C(LH132D8 *arg0) {
     sce_paf_private_free2(n);
     arg0->count--;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_000134C8(LH132D8 *arg0, s32 *arg1) {
     LN132D8 *n = (LN132D8 *)sce_paf_private_malloc2(12);
     s32 *q = (s32 *)((u8 *)n + 8);
@@ -385,9 +373,7 @@ extern "C" {
 s32 func_00013BB0(s32, s32);
 s32 func_00013D08(s32, s32);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00013A50(u8 *arg0) {
     s32 r = 0x14;
     if (arg0 == 0) {
@@ -743,13 +729,7 @@ extern "C" s32 func_00014300(void) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015984);
-#endif
-
-#if FW_VERSION < 201
 struct LMOpt14448 {
     s32 size;
     s32 mpidtext;
@@ -766,9 +746,7 @@ s32 vshMeRpcUnlock(void);
 s32 sceKernelLoadModuleByID(s32, s32, LMOpt14448 *);
 s32 sceKernelStartModule(s32, s32, void *, s32 *, void *);
 }
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_00014448(void) {
     s32 ret = (s32) 0x80004005;
     s32 fd = sceIoOpen("flash0:/kd/mebooter_audio.prx", 1, 0);
@@ -792,9 +770,7 @@ extern "C" s32 func_00014448(void) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0001450C(void) {
     D_00061FBC = ((s32) vsh::FixedAlloc::Instance()->Lock((char const*) (D_00061588)));
 }
@@ -1254,21 +1230,13 @@ vec4 clamp4(const vec4 &, float, float);
 extern const float D_0005CD94[];
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_00015568(u8 *arg0, const vec4 &arg1) {
     *(vec4 *)(arg0 + 0x210) = clamp4(arg1, 0.0f, D_0005CD94[0]);
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015568);
-#endif
-
-#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005CD94);
-#endif
 
-#if FW_VERSION < 150
 s32 func_000155BC(MusicMainObj *arg0, s32 arg1) {
     arg0->unk1EC = arg1;
     return 0;
