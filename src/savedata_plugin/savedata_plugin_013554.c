@@ -175,7 +175,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_0001378C);
 #endif
 
 #if FW_VERSION < 150
-s32 func_000139C4(SuPair120 *arg0) {
+s32 func_000139C4(SuRdr *arg0) {
     char src[0xE0];
     char dst[0xE0];
     char tmp[0x20];
@@ -187,7 +187,7 @@ s32 func_000139C4(SuPair120 *arg0) {
         return 0x8008400D;
     }
     if (func_00013E50(arg0) != 0) {
-        name = (const char *) arg0 + 0xC;
+        name = arg0->dir;
         renamed = 0;
         r = func_00014ABC((s32) name);
         if (r == 1) {
@@ -200,7 +200,7 @@ s32 func_000139C4(SuPair120 *arg0) {
                 goto out;
             }
         }
-        sce_paf_private_sprintf(src, D_000228D4, D_000228C8, (const char *) arg0 + 0xEC);
+        sce_paf_private_sprintf(src, D_000228D4, D_000228C8, arg0->name2);
         sce_paf_private_sprintf(dst, D_000228D4, D_000228C8, name);
         r = sceIoRename(src, dst);
         if (r != 0) {
@@ -229,12 +229,12 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00014E64);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" s32 func_000141C0(void *p) {
+extern "C" s32 func_000141C0(SuRdr *p) {
     char path[0xE0];
     if (p == 0) {
         return 0x80084002;
     }
-    sce_paf_private_sprintf(path, D_000228D4, D_000228C8, (const char *) ((u8 *) p + 0xEC));
+    sce_paf_private_sprintf(path, D_000228D4, D_000228C8, p->name2);
     return (func_00015068(path) == 1);
 }
 
@@ -405,9 +405,9 @@ extern "C" s32 func_00013B3C(SuRdr *p) {
 #endif
 
 #if FW_VERSION < 201
-s32 func_00013E50(SuPair120 *p) {
+s32 func_00013E50(SuRdr *p) {
     s32 ret = 1;
-    if (p->unk11C != p->unk120 || p->unk124 != p->unk128) {
+    if (p->unk11C != p->unk120 || p->size != p->pos) {
         ret = 0;
     }
     return ret;
@@ -429,14 +429,14 @@ s32 func_00013E84(SuStateObj *arg0, s32 * arg1, s32 * arg2) {
     return var_v0;
 }
 
-s32 func_00013EBC(void *o, char *buf, s32 size) {
+s32 func_00013EBC(SuRdr *o, char *buf, s32 size) {
     char *s;
     s32 n;
     if (__builtin_expect(o == 0, 0)) {
         return 0x8008400D;
     }
     if (__builtin_expect(size >= 0x20, 1)) {
-        s = (char *) o + 0xEC;
+        s = o->name2;
         n = sce_paf_private_strlen(s);
         sce_paf_private_memcpy(buf, s, n);
         buf[n] = 0;

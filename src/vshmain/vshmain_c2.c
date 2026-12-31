@@ -13,6 +13,10 @@ template <> void paf::MiconRCPtr<Mp_00009514>::AddRef();
 template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p);
 
 #if FW_VERSION < 201
+template <class T> static inline s32 MiconVal(T *p) {
+    return p != 0 ? ((VshMainObj *)p)->unk10 : 0;
+}
+
 template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator=(Mp_00009514 *p);
 #endif
 
@@ -3363,8 +3367,6 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FDA0);
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FDA8);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FDC0);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FDD8);
 #endif
 
 #if FW_VERSION == 102
@@ -3374,11 +3376,41 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FB80);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FB98);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FBB0);
+extern "C" s32 func_0000FC08(Unk_D_0003089C *m, s32 kind);
+#endif
+
+#if FW_VERSION == 103
+extern "C" s32 func_0000FC08(Unk_D_0003089C *m, s32 kind);
+#endif
+
+#if FW_VERSION < 150
+s32 func_0000E1AC(s32 arg0) {
+    s32 temp_s0;
+
+#if FW_VERSION == 102 || FW_VERSION == 103
+    temp_s0 = func_0000FC08(arg0, 4);
+#else
+    temp_s0 = func_0000E204(arg0, 4);
+#endif
+#if FW_VERSION == 102 || FW_VERSION == 103
+    return (temp_s0 + func_0000FC08(arg0, 5)) <= 0x7D000;
+#else
+    return (temp_s0 + func_0000E204(arg0, 5)) <= 0x7D000;
+#endif
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FC08);
+// symbol: func_0000FC08
+extern "C" s32 func_0000FC08(Unk_D_0003089C *m, s32 kind) {
+    switch (kind) {
+    case 4:
+        return MiconVal(m->unkC0->unk24.ptr);
+    case 5:
+        return MiconVal(m->unkC0->unk28.ptr);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FC50);
 
@@ -3386,18 +3418,7 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FCC8);
 #endif
 
 #if FW_VERSION == 100
-s32 func_0000E1AC(s32 arg0) {
-    s32 temp_s0;
-
-    temp_s0 = func_0000E204(arg0, 4);
-    return (temp_s0 + func_0000E204(arg0, 5)) <= 0x7D000;
-}
-
 // symbol: func_0000E204
-template <class T> static inline s32 MiconVal(T *p) {
-    return p != 0 ? ((VshMainObj *)p)->unk10 : 0;
-}
-
 s32 func_0000E204(Unk_D_0003089C *m, s32 kind) {
     switch (kind) {
     case 4:

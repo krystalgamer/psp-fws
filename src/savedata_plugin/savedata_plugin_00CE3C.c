@@ -134,14 +134,14 @@ s32 Obj9838::Run() {
 #endif
 
 #if FW_VERSION == 103
-extern "C" s32 func_000141C0(SuPair120 *p);
+extern "C" s32 func_000141C0(SuRdr *p);
 extern "C" s32 func_00009838(SdSaveParam *arg0) {
     return func_000141C0(arg0->unkA38) != 0;
 }
 #endif
 
 #if FW_VERSION == 102
-extern "C" s32 func_000141C0(SuPair120 *p);
+extern "C" s32 func_000141C0(SuRdr *p);
 
 extern "C" s32 func_00009838(SdSaveParam *arg0) {
     return func_000141C0(arg0->unkA38) != 0;

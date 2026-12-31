@@ -54,6 +54,15 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, umdman]
+      - [0x1FEC, c, umdman_exec]
+      - [0x5BD8, c, umdman_spk]
+      - [0x90F4, c, umdman_lpn]
+      - [0xA214, c, umdman_gpio]
+      - [0xC15C, c, umdman_suspend]
+      - [0xC240, c, fordvd]
+      - [0xCE6C, c, umdman_ioctl]
+      - [0xE0B0, c, umdman_task]
+      - [0xEEEC, c, umdman_mount]
       - { start: 0xF288, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0xF610, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
       - { start: 0xF614, type: rodata, name: lib_ent, linker_section: .lib.ent }
@@ -65,6 +74,15 @@ segments:
       - { start: 0xF78C, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0xFB4C, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0xFD10, .rodata, umdman]
+      - [0xFF88, .rodata, umdman_exec]
+      - [0x103F8, .rodata, umdman_spk]
+      - [0x104FC, .rodata, umdman_lpn]
+      - [0x10528, .rodata, umdman_gpio]
+      - [0x10A5C, .rodata, umdman_suspend]
+      - [0x10AB0, .rodata, fordvd]
+      - [0x10B9C, .rodata, umdman_ioctl]
+      - [0x10BEC, .rodata, umdman_task]
+      - [0x10E30, .rodata, umdman_mount]
       - { start: 0x10F28, type: prxpad, order: .rodata }
   - name: umdman_seg1
     type: code

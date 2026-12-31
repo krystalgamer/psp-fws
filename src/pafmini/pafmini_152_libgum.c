@@ -453,9 +453,19 @@ void func_000E3C9C(const ScePspFVector3 *eye, const ScePspFVector3 *center,
 
 INCLUDE_ASM("nonmatchings/pafmini_152_libgum", func_000E434C);
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgum", func_000E4B2C);
+void sceGuSetMatrix(int type, const ScePspFMatrix4 *matrix);
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libgum", func_000E4B84);
+void func_000E4B2C(void)
+{
+ D_00120EF8_v152[D_00120EF0].cur = D_00120EF4;
+ if (D_00120EF4 != NULL)
+  sceGuSetMatrix(D_00120EF0, D_00120EF4);
+}
+
+void func_000E4B84(void)
+{
+ __checkUpdate();
+}
 
 void func_000E4BA0(SceGumContext *ctx)
 {

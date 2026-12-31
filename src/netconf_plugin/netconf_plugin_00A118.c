@@ -1,6 +1,7 @@
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 /* cst: unmerged */
+/* cst-include: pool */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "netconf_plugin_decls.h"
@@ -11,7 +12,11 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o);
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
-#if FW_VERSION == 100
+
+
+
+
+#if FW_VERSION < 201
 void func_0000A118(s32 job, NetconfJobResult *res, s32 arg, s32 err)
 {
     vsh::BusyIcon_Dec();
@@ -24,10 +29,6 @@ void func_0000A118(s32 job, NetconfJobResult *res, s32 arg, s32 err)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000A118);
-#endif
-
 #if FW_VERSION < 201
 void func_0000A19C(void) {
     func_00005C24(0);
@@ -36,6 +37,10 @@ void func_0000A19C(void) {
 #endif
 
 #if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00013218);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_0001321C);
+
 INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000AF08);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_0001E62C);
@@ -48,6 +53,10 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_0001ECF8);
 #endif
 
 #if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00013218);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_0001321C);
+
 INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000AF08);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_0001E62C);
@@ -60,6 +69,10 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_0001ECF8);
 #endif
 
 #if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00012EB4);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00012EB8);
+
 INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000AC0C);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_0001E62C);
@@ -109,8 +122,6 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011F88);
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011F9C);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011FB8);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00011FC8);
 #endif
 
 #if FW_VERSION < 103
@@ -198,6 +209,38 @@ void func_0000A228(paf::PhWidget *w)
         }
     }
 }
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00012EBC);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00012EC0);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00012EC4);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00012EC8);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00013180);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00013220_v150);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00013224_v150);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00013228);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_0001322C);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00013184_v152);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00013228);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_0001322C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -557,22 +600,6 @@ s32 func_0000B018(paf::PhWidget *w, s32 a)
 INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000B018);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00012EB0);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00012EB4);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00012EB8);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00012EBC);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00012EC0);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00012EC4);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00012EC8);
-#endif
-
 #if FW_VERSION < 201
 s32 func_0000B0FC(paf::PhWidget *w, s32 a)
 {
@@ -639,20 +666,6 @@ void func_0000C038(NetconfDoneCb arg0) {
 NetconfDoneCb func_0000C05C(void) {
     return D_00013DCC;
 }
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00013214);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00013218);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_0001321C);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00013180);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00013184_v152);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00013228);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_0001322C);
 #endif
 
 #if FW_VERSION == 150
@@ -667,23 +680,9 @@ void func_0000C038(NetconfDoneCb arg0) {
 NetconfDoneCb func_0000C05C(void) {
     return D_00013DCC;
 }
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00013214);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00013218);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_0001321C);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00013220_v150);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00013224_v150);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_00013228);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00A118", D_0001322C);
 #endif
 
-#if FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_0000BC0C(NetconfDoneCb arg0) {
     if (arg0 != NULL) {
         D_00013888 = arg0;

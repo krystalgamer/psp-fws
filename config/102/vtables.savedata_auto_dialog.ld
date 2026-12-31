@@ -124,3 +124,4 @@ _ZN9SuTable104LoadEiiii = func_000093F0;
 func_00001B78 = func_00001800;
 func_00004AF4 = func_00005434;
 func_0000B3AC = _ZN12Arr_0000B39CD1Ev;
+__divdi3 = func_0001E5DC;

@@ -1,9 +1,35 @@
 /* cflags: -O2 -ffunction-sections */
-/* linkonce: after video_plugin_00036F5C */
 /* lang: c++ */
+/* linkonce: last */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "video_plugin_decls.h"
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_00035860(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
+
+void func_00035DEC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    func_00035860(arg0 - PAF_BASE_SIZE, arg1, arg2, arg3);
+}
+
+INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00035E08);
+
+INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00035EE0);
+
+Class_00044F70::~Class_00044F70() {
+    m64 = 2;
+    sceKernelDelayThread(47000);
+    func_00036A38((s32) this);
+}
+
+INCLUDE_RODATA("nonmatchings/video_plugin_00036158", D_00044EF0);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_00036158", D_00044F00);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_00036158", D_00044F10);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_00036158", D_00044F20);
+#endif
 
 #if FW_VERSION < 201
 void func_00036158(s32 arg0) {
@@ -450,30 +476,3 @@ extern "C" s32 func_00036A38(VidAudioCh *a) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00036AAC(s32 arg0) {
-    ((Class_00044F70_2 *) (arg0 - 0x3C))->Class_00044F70_2::~Class_00044F70_2();
-}
-
-void func_00036AC8(s32 arg0) {
-    _ZN16Class_00044F70_2D0Ev(arg0 - 0x3C);
-}
-
-void func_00036AE4(s32 arg0, s32 arg1, s32 arg2) {
-    ((void (*)(s32, s32, s32))func_000362FC)(arg0 - PAF_BASE_SIZE, arg1, arg2);
-}
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00036B00);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00036C40);
-
-Class_00044FE8_2::~Class_00044FE8_2() {
-    this->f6C = 3;
-}
-
-/* cflags: -O2 -ffunction-sections */
-/* lang: c++ */
-#define INCLUDE_ASM_FUNCTION_SECTIONS 1
-#include "common.h"
-#include "video_plugin_decls.h"
-#endif

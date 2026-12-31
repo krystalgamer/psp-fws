@@ -2778,10 +2778,18 @@ void func_00000640(s32 arg0, s32 arg1);
 void func_00000700(paf::View *view);
 #endif
 s32 func_000007B4(s32 a, s32 job);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_0000097C(void);
+#else
 void func_0000097C(void);
+#endif
 s32 func_00000984(void);
 void func_0000099C(void);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_000009A4(void);
+#else
 void func_000009A4(void);
+#endif
 s32 func_000009AC(void);
 void func_000009C4(void);
 s32 func_000009C8(void);

@@ -9,7 +9,7 @@ extern "C" {
     extern f32 D_00022434;
     extern f32 D_00020F9C;
     void func_0000DB9C(paf::PhWidget *, paf::PhTimer *, s32, void *);
-    void func_00009FA8(s32 cancel, u8 *ctx);
+    void func_00009FA8(s32 cancel, SuPageCtx *ctx);
 }
 #endif
 
@@ -117,23 +117,23 @@ namespace vsh { void BusyIcon_Inc(); }
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00009FA8(s32 cancel, u8 *ctx) {
+extern "C" void func_00009FA8(s32 cancel, SuPageCtx *ctx) {
     if (ctx == 0) {
         return;
     }
-    func_00010260(*(void **) (ctx + 0x2C));
+    func_00010260(ctx->unk2C);
     if (cancel == 0) {
         func_00010104(3, 0);
         InputDevice_PspPad_Lock();
-        paf::PhXmList *l = *(paf::PhXmList **) (ctx + 0x38);
+        paf::PhXmList *l = ctx->list;
         s32 idx = l->GetFocus();
         vec4 scale(D_00020FAC, D_00020FAC, D_00020FB0, D_00020FB0);
         float t = D_00020FB4;
         l->ItemScale(idx, scale, t, 0.0f);
-        void *obj = *(void **) (ctx + 0x1C);
+        void *obj = ctx->host;
         paf::View *v = (paf::View *) ((void *(*)(void *))(*(void ***) obj)[0x24 / 4])(obj);
         paf::PhWidget *root = v->PageRoot(D_000223D8);
-        obj = *(void **) (ctx + 0x1C);
+        obj = ctx->host;
         v = (paf::View *) ((void *(*)(void *))(*(void ***) obj)[0x24 / 4])(obj);
         const u16 *msg = (const u16 *) scePaf_BB3CBD19((s32) v, (M2C_UNK *) D_000223E8, -1);
         Str_000020C4 str;
@@ -141,20 +141,20 @@ extern "C" void func_00009FA8(s32 cancel, u8 *ctx) {
         str.buf = (u16 *) &PRX_ZERO;
         str.len = 0;
         str.Assign(msg);
-        func_0000D7B0(*(s32 *) (ctx + 0x2C), *(s32 *) ((u8 *) root + 0x1D0), (s32) &str, 3, 0, 2, 0, (s32) ctx);
-        void *w = *(void **) (ctx + 0x18);
+        func_0000D7B0((s32) ctx->unk2C, (s32) root->unk1D0, (s32) &str, 3, 0, 2, 0, (s32) ctx);
+        void *w = ctx->jobMgr;
         s32 job = Job_Start(0, (M2C_UNK *) func_00008C80, ctx, -1, -1, (M2C_UNK *) func_00008E44);
         func_0000E500(w, job);
-        func_0000E554(*(struct SdMgrE554 **) (ctx + 0x18), job, 2);
+        func_0000E554((struct SdMgrE554 *) ctx->jobMgr, job, 2);
         vsh::BusyIcon_Inc();
     } else {
-        paf::PhXmList *l = *(paf::PhXmList **) (ctx + 0x38);
+        paf::PhXmList *l = ctx->list;
         l->SetOtherItemAlpha(D_00020FAC, 0.0f, 0.0f);
-        void *gui = *(void **) (*(u8 **) (*(u8 **) (ctx + 0x20) + 0x58) + 0x1C);
+        void *gui = (void *) ctx->pageMgr->unk58->unk1C;
         if (gui != 0) {
             sceVshCommonGui_61A1FA3A(gui, D_00020FB4, 0.0f);
         }
-        func_00009E30((SuPageCtx *)ctx, 1);
+        func_00009E30(ctx, 1);
     }
 }
 

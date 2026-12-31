@@ -50,6 +50,9 @@
     "D_00003060": "extern s32 D_00003060;",
     "D_00003264": "extern char D_00003264[];",
     "D_000101E0": "extern s32 D_000101E0[];",
-    "D_000101E4": "extern s32 D_000101E4;"
+    "D_000101E4": "extern s32 D_000101E4;",
+    "D_00002FB0": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_00002FB0[]; /* \"loadexec.c:%s:This API for VSH only: 0x%08x\\n\" */\n#endif",
+    "D_00002E94": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_00002E94[]; /* \"/kd/pspbtcnf_game.txt\" */\n#endif",
+    "D_00002E24": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_00002E24[]; /* \"loadexec.c:%s:illegal address pParam 0x%08x\\n\" */\n#endif"
   }
 }

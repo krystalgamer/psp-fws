@@ -239,8 +239,286 @@ void ObjC5D0::Method_1C5D0() {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_0001C8A4);
+#if FW_VERSION == 103
+extern const float D_00063E80;
+
+extern const float D_00063E84;
+
+extern const float D_00063E88;
+
+struct AllocC8A4 { AllocC8A4() {} ~AllocC8A4() {} };
+
+struct WStrC8A4 {
+    VWStr s;
+    s32 cap;
+    WStrC8A4(const u16 *src, const AllocC8A4 &a = AllocC8A4()) { s.Assign(src); }
+};
+
+struct WidgetC8A4 : public paf::PhWidget {
+    void SetText(const WStrC8A4 &s, s32 a) {
+        ((void (*)(void *, const WStrC8A4 &, s32))(*(void ***)this)[0xB0 / 4])(this, s, a);
+    }
+    void SetTex(const paf::SurfaceRCPtr<paf::Surface> &t, s32 a) {
+        ((void (*)(void *, const paf::SurfaceRCPtr<paf::Surface> &, s32))(*(void ***)this)[0xA8 / 4])(this, t, a);
+    }
+    void SetPosNow(const vec4 &p) {
+        SetPos_ontimer(p, 0);
+        KillTimerCB(0x1000001);
+    }
+};
+
+struct ObjC8A4 {
+    void *vt;
+    paf::View *view4;
+    u8 pad8[8];
+    bool f10;
+    u8 pad11[3];
+    WidgetC8A4 *w14;
+    u8 pad18[0xC];
+    WidgetC8A4 *w24;
+    WidgetC8A4 *w28;
+    u8 pad2C[0x14];
+    vec4 v40;
+    WidgetC8A4 *w50;
+    u8 pad54[0xC];
+    vec4 v60;
+    s32 f70;
+    void Method_1C8A4(s32 mode, const u16 *text);
+};
+
+
+static inline void SetVisOn(paf::PhWidget *w) {
+    w->unk1FE = 1;
+    w->unk1FF = 1;
+    w->UpdateCameras();
+}
+
+static inline void SetVisOff(paf::PhWidget *w) {
+    w->unk1FE = 0;
+    w->unk1FF = 0;
+    w->UpdateCameras();
+}
+
+void ObjC8A4::Method_1C8A4(s32 mode, const u16 *text) {
+    if (!this->f10) return;
+    this->f70 = mode;
+    if (this->w24 != 0) {
+        SetVisOff(this->w24);
+    }
+    if (this->w28 != 0) {
+        { WStrC8A4 s(0); this->w28->SetText(s, 0); }
+        SetVisOn(this->w28);
+        { WStrC8A4 s(text); this->w28->SetText(s, 0); }
+    }
+    if (this->w14 != 0) {
+        this->w14->SetTimeout(0x3000002, D_00063E80, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0001CC60, 0);
+    }
+    if (this->w50 != 0) {
+        paf::SurfaceRCPtr<paf::Surface> tex;
+        if (mode == 5) {
+            paf::SurfaceRCPtr<paf::Surface> tmp = this->view4->GetTexture("change_screen_mode");
+            func_0000E7B0((s32)&tex, (s32)tmp.ptr);
+        }
+        float z = 0.0f;
+        if (tex.ptr != 0) {
+            SetVisOn(this->w50);
+            this->w50->SetTex(tex, 0);
+            this->w50->SetPosNow(this->v60 + vec4(-z, z, z, D_00063E88));
+            this->w28->SetPosNow(this->v40 + vec4(this->w50->unk320.x + D_00063E84, z, z, D_00063E88));
+        } else {
+            SetVisOff(this->w50);
+            this->w28->SetPosNow(this->v40);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION == 150
+extern const float D_00063E80;
+
+extern const float D_00063E84;
+
+extern const float D_00063E88;
+
+struct AllocC8A4 { AllocC8A4() {} ~AllocC8A4() {} };
+
+struct WStrC8A4 {
+    VWStr s;
+    s32 cap;
+    WStrC8A4(const u16 *src, const AllocC8A4 &a = AllocC8A4()) { s.Assign(src); }
+};
+
+struct WidgetC8A4 : public paf::PhWidget {
+    void SetText(const WStrC8A4 &s, s32 a) {
+        ((void (*)(void *, const WStrC8A4 &, s32))(*(void ***)this)[0xB0 / 4])(this, s, a);
+    }
+    void SetTex(const paf::SurfaceRCPtr<paf::Surface> &t, s32 a) {
+        ((void (*)(void *, const paf::SurfaceRCPtr<paf::Surface> &, s32))(*(void ***)this)[0xA8 / 4])(this, t, a);
+    }
+    void SetPosNow(const vec4 &p) {
+        SetPos_ontimer(p, 0);
+        KillTimerCB(0x1000001);
+    }
+};
+
+struct ObjC8A4 {
+    void *vt;
+    paf::View *view4;
+    u8 pad8[8];
+    bool f10;
+    u8 pad11[3];
+    WidgetC8A4 *w14;
+    u8 pad18[0xC];
+    WidgetC8A4 *w24;
+    WidgetC8A4 *w28;
+    u8 pad2C[0x14];
+    vec4 v40;
+    WidgetC8A4 *w50;
+    u8 pad54[0xC];
+    vec4 v60;
+    s32 f70;
+    void Method_1C8A4(s32 mode, const u16 *text);
+};
+
+
+static inline void SetVisOn(paf::PhWidget *w) {
+    w->unk1FE = 1;
+    w->unk1FF = 1;
+    w->UpdateCameras();
+}
+
+static inline void SetVisOff(paf::PhWidget *w) {
+    w->unk1FE = 0;
+    w->unk1FF = 0;
+    w->UpdateCameras();
+}
+
+void ObjC8A4::Method_1C8A4(s32 mode, const u16 *text) {
+    if (!this->f10) return;
+    this->f70 = mode;
+    if (this->w24 != 0) {
+        SetVisOff(this->w24);
+    }
+    if (this->w28 != 0) {
+        { WStrC8A4 s(0); this->w28->SetText(s, 0); }
+        SetVisOn(this->w28);
+        { WStrC8A4 s(text); this->w28->SetText(s, 0); }
+    }
+    if (this->w14 != 0) {
+        this->w14->SetTimeout(0x3000002, D_00063E80, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0001CC60, 0);
+    }
+    if (this->w50 != 0) {
+        paf::SurfaceRCPtr<paf::Surface> tex;
+        if (mode == 5) {
+            paf::SurfaceRCPtr<paf::Surface> tmp = this->view4->GetTexture("change_screen_mode");
+            func_0000E7B0((s32)&tex, (s32)tmp.ptr);
+        }
+        float z = 0.0f;
+        if (tex.ptr != 0) {
+            SetVisOn(this->w50);
+            this->w50->SetTex(tex, 0);
+            this->w50->SetPosNow(this->v60 + vec4(-z, z, z, D_00063E88));
+            this->w28->SetPosNow(this->v40 + vec4(this->w50->unk320.x + D_00063E84, z, z, D_00063E88));
+        } else {
+            SetVisOff(this->w50);
+            this->w28->SetPosNow(this->v40);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+extern const float D_00063E80;
+
+extern const float D_00063E84;
+
+extern const float D_00063E88;
+
+struct AllocC8A4 { AllocC8A4() {} ~AllocC8A4() {} };
+
+struct WStrC8A4 {
+    VWStr s;
+    s32 cap;
+    WStrC8A4(const u16 *src, const AllocC8A4 &a = AllocC8A4()) { s.Assign(src); }
+};
+
+struct WidgetC8A4 : public paf::PhWidget {
+    void SetText(const WStrC8A4 &s, s32 a) {
+        ((void (*)(void *, const WStrC8A4 &, s32))(*(void ***)this)[0xB0 / 4])(this, s, a);
+    }
+    void SetTex(const paf::SurfaceRCPtr<paf::Surface> &t, s32 a) {
+        ((void (*)(void *, const paf::SurfaceRCPtr<paf::Surface> &, s32))(*(void ***)this)[0xA8 / 4])(this, t, a);
+    }
+    void SetPosNow(const vec4 &p) {
+        SetPos_ontimer(p, 0);
+        KillTimerCB(0x1000001);
+    }
+};
+
+struct ObjC8A4 {
+    void *vt;
+    paf::View *view4;
+    u8 pad8[8];
+    bool f10;
+    u8 pad11[3];
+    WidgetC8A4 *w14;
+    u8 pad18[0xC];
+    WidgetC8A4 *w24;
+    WidgetC8A4 *w28;
+    u8 pad2C[0x14];
+    vec4 v40;
+    WidgetC8A4 *w50;
+    u8 pad54[0xC];
+    vec4 v60;
+    s32 f70;
+    void Method_1C8A4(s32 mode, const u16 *text);
+};
+
+
+static inline void SetVisOn(paf::PhWidget *w) {
+    w->unk1FE = 1;
+    w->unk1FF = 1;
+    w->UpdateCameras();
+}
+
+static inline void SetVisOff(paf::PhWidget *w) {
+    w->unk1FE = 0;
+    w->unk1FF = 0;
+    w->UpdateCameras();
+}
+
+void ObjC8A4::Method_1C8A4(s32 mode, const u16 *text) {
+    if (!this->f10) return;
+    this->f70 = mode;
+    if (this->w24 != 0) {
+        SetVisOff(this->w24);
+    }
+    if (this->w28 != 0) {
+        { WStrC8A4 s(0); this->w28->SetText(s, 0); }
+        SetVisOn(this->w28);
+        { WStrC8A4 s(text); this->w28->SetText(s, 0); }
+    }
+    if (this->w14 != 0) {
+        this->w14->SetTimeout(0x3000002, D_00063E80, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0001CC60, 0);
+    }
+    if (this->w50 != 0) {
+        paf::SurfaceRCPtr<paf::Surface> tex;
+        if (mode == 5) {
+            paf::SurfaceRCPtr<paf::Surface> tmp = this->view4->GetTexture("change_screen_mode");
+            func_0000E7B0((s32)&tex, (s32)tmp.ptr);
+        }
+        float z = 0.0f;
+        if (tex.ptr != 0) {
+            SetVisOn(this->w50);
+            this->w50->SetTex(tex, 0);
+            this->w50->SetPosNow(this->v60 + vec4(-z, z, z, D_00063E88));
+            this->w28->SetPosNow(this->v40 + vec4(this->w50->unk320.x + D_00063E84, z, z, D_00063E88));
+        } else {
+            SetVisOff(this->w50);
+            this->w28->SetPosNow(this->v40);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -324,13 +602,17 @@ void ObjC5D0::Method_1C5D0() {
     func_0001CE9C((ObjCE9C *)this, this->m14);
     func_0001D61C((struct Obj1D61C *)this, this->m14);
 }
-#endif
 
-#if FW_VERSION < 201
 extern const float D_00063E80;
 extern const float D_00063E84;
 extern const float D_00063E88;
+#endif
+
+#if FW_VERSION < 201
 extern char PRX_ZERO;
+#endif
+
+#if FW_VERSION == 100
 struct AllocC8A4 { AllocC8A4() {} ~AllocC8A4() {} };
 struct WStrC8A4 {
     VWStr s;
@@ -378,9 +660,7 @@ static inline void SetVisOff(paf::PhWidget *w) {
     w->unk1FF = 0;
     w->UpdateCameras();
 }
-#endif
 
-#if FW_VERSION == 100
 void ObjC8A4::Method_1C8A4(s32 mode, const u16 *text) {
     if (!this->f10) return;
     this->f70 = mode;

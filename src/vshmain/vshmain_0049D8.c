@@ -684,10 +684,57 @@ void vsh_F1A72B42(const char *path) {
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_0000303C);
 
 INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_00028DD8);
+#endif
 
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000030DC);
+#if FW_VERSION == 103
+extern "C" void func_000032AC(void);
+#endif
 
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000031C4);
+#if FW_VERSION == 102
+extern "C" void func_000032AC(void);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" void func_000030DC(s32 arg0, s32 arg1) {
+    if (arg1 == 0) {
+        func_000032AC();
+    }
+    sce_paf_private_strncpy(D_0001A8C0, "usb0", sizeof(D_0001A8C0));
+    func_00002CFC();
+    sce_paf_private_memset(&D_0001A89C, 0, sizeof(D_0001A89C));
+    D_0001A89C.size = sizeof(D_0001A89C);
+    D_0001A89C.unk4 = D_0001A948;
+    D_0001A89C.unk8 = (s32) D_0001A94C;
+    D_0001A89C.unk10 = 0x400;
+    D_0001A89C.unkC = D_00028DA8;
+    D_0001A89C.unk14 = sceVshCommonUtil_B55DCA45();
+    D_0001A89C.unk18 = 0;
+    D_0001A89C.unk1C = 0;
+    D_0001A89C.unk20 = 0;
+    *(void **) &D_0001A944 = (void *) arg0;
+    *(void **) &D_0001A940 = (void *) arg1;
+    vsh_7485813E(6);
+}
+
+extern "C" void func_000031C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    if (arg1 == 0) {
+        func_000032AC();
+    }
+    sce_paf_private_strncpy(D_0001A8C0, "wlan0", sizeof(D_0001A8C0));
+    sce_paf_private_memset(&D_0001A89C, 0, sizeof(D_0001A89C));
+    D_0001A89C.size = sizeof(D_0001A89C);
+    D_0001A89C.unk4 = arg2;
+    D_0001A89C.unk8 = arg3;
+    D_0001A89C.unk10 = 0x400;
+    D_0001A89C.unkC = D_00028DA8;
+    D_0001A89C.unk14 = sceVshCommonUtil_B55DCA45();
+    D_0001A89C.unk18 = 0;
+    D_0001A89C.unk1C = 0;
+    D_0001A89C.unk20 = 0;
+    *(void **) &D_0001A944 = (void *) arg0;
+    *(void **) &D_0001A940 = (void *) arg1;
+    vsh_7485813E(7);
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000032AC);
 

@@ -3607,7 +3607,13 @@ struct PafImeEngine {
     u16 unk3F70;
     u8 pad3F72[0x04];
     volatile s16 unk3F76;
-    u8 pad3F78[0x04];
+    union {
+        u8 pad3F78[0x04];
+        struct {
+            s16 unk3F78;
+            s16 unk3F7A;
+        };
+    };
     s16 unk3F7C;
     s16 unk3F7E;
     s16 unk3F80;
@@ -3637,10 +3643,20 @@ struct PafImeEngine {
         };
     };
     u8 pad410A[0x02];
-    volatile s8 unk410C;
-    volatile s8 unk410D;
-    volatile s8 unk410E;
-    volatile s8 unk410F;
+    union {
+        struct {
+            volatile s8 unk410C;
+            volatile s8 unk410D;
+            volatile s8 unk410E;
+            volatile s8 unk410F;
+        };
+        struct {
+            u8 unk410C_nv;
+            u8 unk410D_nv;
+            u8 unk410E_nv;
+            u8 unk410F_nv;
+        };
+    };
     union {
         u8 unk4110_arr[0x22];
         struct {
@@ -3671,10 +3687,26 @@ struct PafImeEngine {
         volatile s16 unk417C;
         s16 unk417C_nv;
     };
-    volatile s8 unk417E;
-    u8 pad417F[0x43];
-    volatile s8 unk41C2;
-    u8 pad41C3[0x21];
+    union {
+        struct {
+            volatile s8 unk417E;
+            u8 pad417F[0x43];
+        };
+        struct {
+            u8 unk417E_buf[0x11];
+            u8 unk418F_buf[0x33];
+        };
+    };
+    union {
+        struct {
+            volatile s8 unk41C2;
+            u8 pad41C3[0x21];
+        };
+        struct {
+            u8 unk41C2_buf[0x11];
+            u8 unk41D3_buf[0x11];
+        };
+    };
     s16 unk41E4;
     u8 unk41E6;
     u8 unk41E7;
@@ -3695,7 +3727,18 @@ struct PafImeEngine {
     s16 unk41FA[0x1E];
     u8 pad4236[0x3C];
     u16 unk4272;
-    u8 pad4274[0x28];
+    union {
+        u8 pad4274[0x28];
+        struct {
+            s16 unk4274;
+            s16 unk4276;
+            s16 unk4278;
+            s16 unk427A;
+            u8 *unk427C;
+            u8 *unk4280;
+            void *unk4284;
+        };
+    };
     u8 *unk429C;
     u8 pad42A0[0x02];
     u16 unk42A2;

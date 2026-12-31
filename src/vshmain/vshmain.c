@@ -1892,11 +1892,17 @@ void func_00010208(void) {
 
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0000097C);
+s32 func_0000097C(void) {
+    vsh_58925420();
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_0000099C);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_000009A4);
+s32 func_000009A4(void) {
+    func_000034D4();
+    return 0;
+}
 
 void func_000009C4(void) {
 

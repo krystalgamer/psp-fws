@@ -88,4 +88,16 @@ void sceKernelReboot(void);
 s32 sceKernelRegisterExitCallback(s32 arg0);
 s32 sceKernelSetRebootKernel(void *func);
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_00002FB0[]; /* "loadexec.c:%s:This API for VSH only: 0x%08x\n" */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_00002E94[]; /* "/kd/pspbtcnf_game.txt" */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_00002E24[]; /* "loadexec.c:%s:illegal address pParam 0x%08x\n" */
+#endif
+
 #endif
