@@ -3666,14 +3666,12 @@ struct RCPtr46D0 {
 };
 
 struct Obj46D0 {
-    u8 pad0[0x1B4];
+    u8 pad0[0x1B4 + LAYOUT_103_P4];
     paf::SurfacePool *pool;
     void Method_46D0(paf::Surface **surfPtr, paf::Image *img);
     paf::SurfaceRCPtr<paf::Surface> LoadGIM(const char *path);
 };
-#endif
 
-#if FW_VERSION == 100
 void Obj46D0::Method_46D0(paf::Surface **surfPtr, paf::Image *img) {
     paf::Image::ImageBuffer buf = img->ToCLUTBuffer(true);
     if (buf.ptr == 0) return;
@@ -3701,15 +3699,11 @@ void Obj46D0::Method_46D0(paf::Surface **surfPtr, paf::Image *img) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin", func_000046D0);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin", func_000055A4);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #include "likely.h"
 extern const char D_00040DAC[];
 extern "C" {

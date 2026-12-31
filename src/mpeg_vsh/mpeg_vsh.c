@@ -330,7 +330,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegQueryMemSize);
 #endif
 
 #if FW_VERSION < 271
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 static const char mpegSemaName[] = "SceMpegMpegData";
 static const char mpegMagic[8] = "LIBMPEG";
 
@@ -406,8 +406,13 @@ s32 sceMpegCreate(SceMpeg *mp, u8 *pData, s32 iSize, SceMpegRingbuffer *rb, s32 
     }
     sys->edram = (s32)pData;
     ret = func_00006050(&size1);
+#if FW_VERSION < 152
     if (ret != 0)
         goto end;
+    {
+#else
+    if (ret == 0) {
+#endif
     pData += ALIGN64(size1);
     if (iMode != 3) {
         /* identical arms: reproduces the original source */
@@ -441,15 +446,6 @@ s32 sceMpegCreate(SceMpeg *mp, u8 *pData, s32 iSize, SceMpegRingbuffer *rb, s32 
         sys->ddr = (s32)pDdrTop;
         sys->unk6B8 = 0;
         break;
-    case 1:
-    case 2:
-        sys->unk6A4 = 1;
-        sys->unk6AC = 480;
-        sys->unk6B0 = 272;
-        sys->unk6B4 = 1;
-        sys->ddr = (s32)pDdrTop;
-        sys->unk6B8 = 0;
-        break;
     case 3:
         sys->unk6A4 = 1;
         sys->unk6AC = 720;
@@ -458,16 +454,23 @@ s32 sceMpegCreate(SceMpeg *mp, u8 *pData, s32 iSize, SceMpegRingbuffer *rb, s32 
         sys->unk6B8 = 1;
         sys->ddr = (s32)pDdrTop;
         break;
+    case 1:
+    case 2:
     default:
         sys->unk6A4 = 1;
         sys->unk6AC = 480;
         sys->unk6B0 = 272;
+#if FW_VERSION < 150
         sys->unk6B4 = 1;
+#else
+        sys->unk6B4 = 2;
+#endif
         sys->ddr = (s32)pDdrTop;
         sys->unk6B8 = 0;
         break;
     }
     ret = func_00007BF0(sys->video, sys->info, sys->buf694, sys->buf698, sys->unk69C, &sys->edram, sys->ddr, sys->unk6AC, sys->unk6B0, sys->unk6B4, sys->unk6B8);
+    }
     if (ret != 0) {
         func_00007A68(D_00007F0C);
         return ret;
@@ -593,6 +596,70 @@ s32 func_00000BD0(SceMpeg *mp, s32 type, s32 ch, s32 esBuf, MpegStream *stream) 
     stream->unk10 = 0x7FFF;
     stream->unk18 = 1;
     stream->unk28 = a;
+    stream->unk14 = b;
+    stream->unk2C = 0;
+    stream->unk20 = 0;
+    stream->unk34 = 0;
+    stream->unk38 = 0;
+    stream->unk30 = 0;
+    e = func_00001310(stream->id, sys, 1);
+    if (e == (StreamEntry *)-1) {
+        return SCE_MPEG_ERROR_INVALID_VALUE;
+    }
+    if (e->stream != (MpegStream *)-1) {
+        return 0x80618005;
+    }
+    e->stream = stream;
+    e->num = 0;
+    e->tail = (AuNode2 *)-1;
+    e->head = (AuNode2 *)-1;
+    if (type == 0) {
+        e = func_00001310(func_00009224(6, ch), sys, 1);
+        if (e == (StreamEntry *)-1) {
+            return SCE_MPEG_ERROR_INVALID_VALUE;
+        }
+        if (e->stream != (MpegStream *)-1) {
+            return 0x80618005;
+        }
+        e->stream = stream;
+        stream->pair = e;
+        e->num = 0;
+        e->tail = (AuNode2 *)-1;
+        e->head = (AuNode2 *)-1;
+    } else {
+        stream->pair = (StreamEntry *)-1;
+    }
+    return 0;
+}
+#elif FW_VERSION == 152
+s32 func_00000BD0(SceMpeg *mp, s32 type, s32 ch, s32 esBuf, MpegStream *stream) {
+    MpegSys *sys;
+    StreamEntry *e;
+    s32 ret;
+    s32 a, b;
+    s32 m;
+    void *pes;
+
+    ret = func_00001FC8(mp);
+    if (ret != 0) {
+        return ret;
+    }
+    if (type >= 7) {
+        return SCE_MPEG_ERROR_INVALID_VALUE;
+    }
+    sys = mp->sys;
+    stream->id = func_00009224(type, ch);
+    m = func_00009504(type);
+    pes = NULL;
+    if (type == 0)
+        pes = (void *)esBuf;
+    a = D_00007A30[type].unk0;
+    b = D_00007A30[type].unk4;
+    stream->mask = m;
+    stream->unkC = pes;
+    stream->unk10 = 0x7FFF;
+    stream->unk28 = a;
+    stream->unk18 = 1;
     stream->unk14 = b;
     stream->unk2C = 0;
     stream->unk20 = 0;
@@ -1270,7 +1337,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00001D60);
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00001E54);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/mpeg_vsh", D_00009B68);
 #endif
 
