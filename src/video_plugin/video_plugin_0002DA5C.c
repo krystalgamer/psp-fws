@@ -1385,9 +1385,150 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", _ZN16Class_000446E8_2D1Ev);
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", _ZN16Class_000446E8_2D0Ev);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002FFE0);
+#if FW_VERSION == 150
+extern char D_000446E8[];
+struct VidPrimObj;
+extern "C" s32 func_00030040(VidPrimObj *);
 
+struct Vec4_2F654 {
+    f32 x, y, z, w;
+};
+struct Render2F654 {
+    void *vt;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+};
+
+struct Obj2F654 {
+    void *vt0;
+    void *unk4;
+    Render2F654 render;
+    u8 pad1C[4];
+    Vec4_2F654 col;
+    u8 prim0[0xC0];
+    s32 rcF0;
+    u8 padF4[0xC];
+    u8 prim[4][0xC0];
+    s32 unk400;
+    s32 unk404;
+    s32 unk408;
+    s32 unk40C;
+    u8 unk410;
+    u8 unk411;
+    u8 unk412;
+    u8 unk413;
+    u8 unk414;
+    u8 pad415[3];
+    s32 unk418;
+    s32 unk41C;
+    s32 rc420;
+    s32 rc424;
+    u8 unk428;
+    u8 pad429[0x107];
+    s32 unk530;
+    u8 pad534[0x30];
+    s32 unk564;
+    s32 unk568;
+    s32 unk56C;
+    s32 unk570;
+    s32 unk574;
+    s32 unk578;
+    s32 unk57C;
+    s32 unk580;
+    s32 unk584;
+    s32 unk588;
+    void InitC2(void *arg1);
+    void InitC1(void *arg1);
+};
+
+static inline __attribute__((always_inline)) void init_2F654(Obj2F654 *self, void *arg1) {
+    self->unk4 = arg1;
+    Render2F654 *r = &self->render;
+    r->vt = &D_00044830;
+    r->unkC = 0x1110140;
+    r->unk4 = 1;
+    r->unk8 = 1;
+    r->unk10 = 0;
+    Vec4_2F654 *c = &self->col;
+    c->x = 1.0f;
+    c->y = 1.0f;
+    c->z = 1.0f;
+    c->w = 1.0f;
+    self->vt0 = &D_000446E8;
+    new ((void *)(&self->prim0)) paf::PhSPrim(*(paf::PhSRender *)(r));
+    func_00004D64(&self->rcF0, 0);
+    new ((void *)(&self->prim[0])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[1])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[2])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[3])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    self->unk400 = 0;
+    self->unk404 = 0;
+    self->unk408 = 0;
+    self->unk40C = -1;
+    self->unk410 = 0;
+    self->unk411 = 0;
+    self->unk412 = 0;
+    self->unk413 = 0;
+    self->unk414 = 1;
+    self->unk418 = 0;
+    self->unk41C = 0;
+    func_00004D64(&self->rc420, 0);
+    func_00004D64(&self->rc424, 0);
+    self->unk428 = 0;
+    self->unk530 = 0;
+    self->unk564 = 0;
+    self->unk568 = 0;
+    self->unk56C = 0;
+    self->unk570 = 0;
+    self->unk574 = 0;
+    self->unk578 = 0;
+    self->unk57C = 0;
+    self->unk580 = 0;
+    self->unk584 = 0;
+    self->unk588 = 0;
+    func_00030040((VidPrimObj *) self);
+}
+
+struct VidPrimObj {
+    u8 pad0[4];
+    paf::PhWidget *widget4;
+    u8 pad8[0x278 + LAYOUT_150_P2096 + LAYOUT_152_M2096];
+    paf::PhSPrim prim280;
+    paf::PhSPrim prim340;
+    u8 pad400[0x10];
+    u8 flag410;
+    u8 pad411[3];
+    u8 flag414;
+    u8 pad415[0xB];
+    paf::Surface *surf420;
+    u8 pad424[4];
+    bool flag428;
+    u8 pad429[0x107];
+    s32 count530;
+};
+
+extern "C" void func_0002FFE0(VidPrimObj *a0) {
+    s32 *p = (s32 *)a0->surf420->Lock();
+    if (p != 0) {
+        s32 i = 0xBF;
+        p += 0xF000;
+        do {
+            i--;
+            *p++ = 0;
+        } while (i != -1);
+    }
+    a0->surf420->Unlock();
+    a0->flag414 = 0;
+}
+#endif
+
+#if FW_VERSION == 103 || FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002FFE0);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030040);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000301A4);
@@ -1439,7 +1580,45 @@ extern "C" void func_00030378(u8 *o) {
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030378);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 150
+struct Obj30294 {
+    u8 pad0[0xF0 + LAYOUT_150_P2096 + LAYOUT_152_M2096];
+    u8 sF0[0x334];
+    u8 s424[0x1A0];
+    s32 f5C4;
+    s32 f5C8;
+    void *f5CC;
+    void *f5D0;
+    void *f5D4;
+    void *f5D8;
+    void *f5DC;
+    void *f5E0;
+    void *f5E4;
+    void *f5E8;
+};
+
+struct C3049C;
+extern "C" {
+    extern s32 D_000453A8;
+    s32 sceKernelGetThreadCurrentPriority(void);
+    s32 sceKernelChangeThreadPriority(s32, s32);
+    void func_0003057C(struct Obj_3057C *, struct Sub_3057C *);
+    void func_00031828(struct Render31828 *, struct SubWrap31828 *);
+    void func_0003049C(C3049C *);
+}
+
+struct C3049C { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; vec4 color; u8 pad30[0xD0 + LAYOUT_150_P960 + LAYOUT_152_M960]; paf::PhSPrim prim; };
+extern "C" void func_0003050C(s32 *a0);
+
+extern "C" void func_0003049C(C3049C *a) {
+    a->prim.SetStyle(0x12, a->color);
+    vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
+    a->prim.Render(a->w, v);
+    func_0003050C((s32 *)a);
+}
+#endif
+
+#if FW_VERSION == 103 || FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0003049C);
 #endif
 
@@ -1761,7 +1940,164 @@ extern "C" void func_0003050C(s32 *a0) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0003057C);
+#endif
 
+#if FW_VERSION == 150
+struct C3049C;
+extern "C" {
+    extern s32 D_000453A8;
+    s32 sceKernelGetThreadCurrentPriority(void);
+    s32 sceKernelChangeThreadPriority(s32, s32);
+    void func_0003057C(struct Obj_3057C *, struct Sub_3057C *);
+    void func_00031828(struct Render31828 *, struct SubWrap31828 *);
+    void func_0003049C(C3049C *);
+}
+
+struct Item2C_3057C {
+    u8 data[0x2C];
+};
+
+struct Info_3057C {
+    u32 unk00;
+    u32 unk04;
+    u32 w;
+    u32 h;
+};
+
+struct Meta_3057C {
+    u8 unk00;
+    u8 unk01;
+    u8 pad02[0x0E];
+    u8 unk10;
+};
+
+struct Frame_3057C {
+    u8 pad00[0x10];
+    Info_3057C *info;
+    u8 pad14[0x18];
+    Item2C_3057C *arr2C;
+    Meta_3057C *meta30;
+};
+
+struct Sub_3057C {
+    Frame_3057C *frame;
+    s32 unk04;
+    s32 idx;
+    u32 state;
+};
+
+struct Widget_3057C {
+    u8 pad00[0x1D0];
+    paf::PhScene *scene;
+    u8 pad1D4[0x168];
+    s32 mode33C;
+    bool unk340;
+    u8 pad341[7];
+    bool unk348;
+};
+
+struct Obj_3057C {
+    u32 unk00;
+    Widget_3057C *w;
+    u8 pad08[0x18];
+    f32 viewW;          /* +0x20 */
+    f32 viewH;          /* +0x24 */
+    u8 pad28[8];
+    paf::PhSPrim prim;  /* +0x30 */
+    u8 padF0[0x310];
+    u32 width;          /* +0x400 */
+    u32 height;         /* +0x404 */
+    s32 ar;             /* +0x408 */
+    s32 unk40C;         /* +0x40C */
+    bool unk410;        /* +0x410 */
+    bool unk411;        /* +0x411 */
+    bool unk412;        /* +0x412 */
+    bool unk413;        /* +0x413 */
+    u32 unk414;         /* +0x414 */
+    float fw;           /* +0x418 */
+    float fh;           /* +0x41C */
+    s32 unk420;         /* +0x420 */
+    paf::SurfaceRCPtr<paf::Surface> surf424; /* +0x424 */
+    bool unk428;        /* +0x428 */
+    u8 pad429[7];
+    vec4 stripPos[8];   /* +0x430 */
+    vec4 stripPos2[8];  /* +0x4B0, one line higher (second field) */
+    s32 stripCount;     /* +0x530 */
+    u32 unk534;         /* +0x534 */
+    s32 unk538;         /* +0x538 */
+    s32 unk53C;         /* +0x53C */
+    s32 unk540;         /* +0x540 */
+    u8 pad544[0x40];
+    u32 lumaRows;       /* +0x584 */
+    u32 chromaRows;     /* +0x588 */
+
+    void Method_30E7C();
+};
+
+struct Yuv_30A50;
+struct Frame_30D98;
+extern "C" {
+s32 func_00031E38(u8);
+void func_00030D98(u8 *, Frame_30D98 *);
+void func_00030A50(Yuv_30A50 *, u32 *, bool);
+void func_00031740(u8 *);
+}
+
+struct Yuv_30A50 {
+    u8 pad0[0x400 + LAYOUT_150_P2096 + LAYOUT_152_M2096];
+    u32 w;
+    u32 h;
+    u8 pad408[8];
+    u8 flag;
+    u8 pad411[0x153];
+    u32 d[8];
+    u32 pad584[2];
+    u32 dst[12];
+    u32 size[2];
+};
+
+extern "C" void sceMpegBaseYCrCbCopy(void *, void *, s32);
+
+extern "C" void func_00030A50(Yuv_30A50 *o, u32 *src, bool swap) {
+    if (swap) {
+        o->d[0] = src[2];
+        o->d[1] = src[0];
+        o->d[2] = src[6];
+        o->d[3] = src[4];
+        o->d[4] = src[3];
+        o->d[5] = src[1];
+        o->d[6] = src[7];
+        o->d[7] = src[5];
+    } else {
+        o->d[0] = src[0];
+        o->d[1] = src[2];
+        o->d[2] = src[4];
+        o->d[3] = src[6];
+        o->d[4] = src[1];
+        o->d[5] = src[3];
+        o->d[6] = src[5];
+        o->d[7] = src[7];
+    }
+    if (o->flag != 0) {
+        o->dst[1] = o->w;
+        o->dst[0] = o->h;
+        o->dst[4] = o->d[1];
+        o->dst[5] = o->d[5];
+        o->dst[6] = 0;
+        o->dst[7] = 0;
+        o->dst[8] = o->d[3];
+        o->dst[9] = o->d[7];
+        o->dst[10] = 0;
+        o->dst[11] = 0;
+        o->size[1] = o->w >> 4;
+        o->size[0] = o->h >> 4;
+        sceMpegBaseYCrCbCopy(o->size, o->dst, 1);
+    }
+    func_00030BD8((s32)o, (s32)swap);
+}
+#endif
+
+#if FW_VERSION == 103 || FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030A50);
 #endif
 
@@ -1780,7 +2116,26 @@ void func_000343FC(VideoDispState150 *arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00032F64);
+typedef struct VideoDispState100 {
+    u8 pad0[0x411 + LAYOUT_103_P1744 + LAYOUT_150_M1744];
+    u8 unk411;
+    u8 pad412[0x152];
+    s32 dst[8];
+    u8 pad584[0x48];
+    s32 src[8];
+} VideoDispState100;
+
+void func_00030B7C(VideoDispState100 *arg0) {
+    arg0->dst[0] = arg0->src[0];
+    arg0->dst[4] = arg0->src[1];
+    arg0->dst[2] = arg0->src[4];
+    arg0->dst[6] = arg0->src[5];
+    arg0->dst[1] = arg0->src[2];
+    arg0->dst[3] = arg0->src[6];
+    arg0->dst[5] = arg0->src[3];
+    arg0->dst[7] = arg0->src[7];
+    func_00030BD8((s32) arg0, (s32) arg0->unk411);
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -1871,7 +2226,293 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00034720);
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00033284);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 152
+typedef struct VideoDispState100 {
+    u8 pad0[0x411 + LAYOUT_103_P1744 + LAYOUT_150_M1744];
+    u8 unk411;
+    u8 pad412[0x152];
+    s32 dst[8];
+    u8 pad584[0x48];
+    s32 src[8];
+} VideoDispState100;
+
+extern "C" {
+    void func_00031094(struct Obj31094 *, s32, bool);
+    void func_000312EC(struct Obj312EC *, s32, s32, s32);
+}
+
+extern "C" s32 sceMpegBaseCscAvc(void *, void *, s32, void *);
+
+struct Obj31094 {
+    u8 pad0[0x94];
+    paf::Surface *surf94;
+    u8 pad98[0x36C + LAYOUT_103_P1744 + LAYOUT_150_P352];
+    u32 h404;
+    u8 pad408[8];
+    u8 b410;
+    u8 pad411[0x11F];
+    s32 count530;
+    u32 avc534[4];
+    u32 dst544[8];
+    u32 src564[8];
+    u32 w584;
+    u32 w588;
+    void Method_31094(s32 idx, bool odd);
+};
+
+void Obj31094::Method_31094(s32 idx, bool odd) {
+    Obj31094 *self = this;
+    if (self->count530 == 2) {
+        u32 d0 = self->w584;
+        u32 d1 = self->w588;
+        u32 a0, a1, a2, a3, b0, b1, b2, b3;
+        a0 = self->src564[0];
+        a1 = self->src564[1];
+        a2 = self->src564[2];
+        a3 = self->src564[3];
+        b0 = self->src564[4];
+        b1 = self->src564[5];
+        b2 = self->src564[6];
+        b3 = self->src564[7];
+        self->src564[0] = a0 + d0 * 5;
+        self->src564[1] = a1 + d0 * 5;
+        self->src564[2] = a2 + d1 * 5;
+        self->src564[3] = a3 + d1 * 5;
+        self->src564[4] = b0 + d0 * 5;
+        self->src564[5] = b1 + d0 * 5;
+        self->src564[6] = b2 + d1 * 5;
+        self->src564[7] = b3 + d1 * 5;
+        self->dst544[0] = a0;
+        self->dst544[2] = a1;
+        self->dst544[4] = a2;
+        self->dst544[6] = a3;
+        self->dst544[1] = b0;
+        self->dst544[3] = b1;
+        self->dst544[5] = b2;
+        self->dst544[7] = b3;
+    } else if (idx & 1) {
+        u32 d0 = self->w584;
+        u32 d1 = self->w588;
+        u32 a0, a1, a2, a3, b0, b1, b2, b3;
+        b0 = self->src564[0];
+        b1 = self->src564[1];
+        b2 = self->src564[2];
+        b3 = self->src564[3];
+        a0 = self->src564[4];
+        a1 = self->src564[5];
+        a2 = self->src564[6];
+        a3 = self->src564[7];
+        self->src564[0] = b0 + d0 * 5;
+        self->src564[1] = b1 + d0 * 5;
+        self->src564[2] = b2 + d1 * 5;
+        self->src564[3] = b3 + d1 * 5;
+        self->src564[4] = a0 + d0 * 6;
+        self->src564[5] = a1 + d0 * 6;
+        self->src564[6] = a2 + d1 * 6;
+        self->src564[7] = a3 + d1 * 6;
+        self->dst544[0] = a0;
+        self->dst544[2] = a1;
+        self->dst544[4] = a2;
+        self->dst544[6] = a3;
+        self->dst544[1] = b0;
+        self->dst544[3] = b1;
+        self->dst544[5] = b2;
+        self->dst544[7] = b3;
+    } else {
+        u32 d0 = self->w584;
+        u32 d1 = self->w588;
+        u32 a0, a1, a2, a3, b0, b1, b2, b3;
+        a0 = self->src564[0];
+        a1 = self->src564[1];
+        a2 = self->src564[2];
+        a3 = self->src564[3];
+        b0 = self->src564[4];
+        b1 = self->src564[5];
+        b2 = self->src564[6];
+        b3 = self->src564[7];
+        self->src564[0] = a0 + d0 * 6;
+        self->src564[1] = a1 + d0 * 6;
+        self->src564[2] = a2 + d1 * 6;
+        self->src564[3] = a3 + d1 * 6;
+        self->src564[4] = b0 + d0 * 5;
+        self->src564[5] = b1 + d0 * 5;
+        self->src564[6] = b2 + d1 * 5;
+        self->src564[7] = b3 + d1 * 5;
+        self->dst544[0] = a0;
+        self->dst544[2] = a1;
+        self->dst544[4] = a2;
+        self->dst544[6] = a3;
+        self->dst544[1] = b0;
+        self->dst544[3] = b1;
+        self->dst544[5] = b2;
+        self->dst544[7] = b3;
+    }
+    u8 *buf = (u8 *)self->surf94->Lock();
+    if (odd != 0) {
+        buf = buf + ((self->h404 >> 1) << 10) + 0x400;
+    }
+    u8 *buf2 = self->b410 ? buf : 0;
+    s32 r = sceMpegBaseCscAvc(buf, buf2, 0x100, self->avc534);
+    if (r != 0) {
+        static const char kEmFmt[16] = "em:%d\n";
+        sce_paf_private_printf(kEmFmt, r);
+    }
+    self->surf94->Unlock();
+}
+#endif
+
+#if FW_VERSION == 150
+typedef struct VideoDispState100 {
+    u8 pad0[0x411 + LAYOUT_103_P1744 + LAYOUT_150_M1744];
+    u8 unk411;
+    u8 pad412[0x152];
+    s32 dst[8];
+    u8 pad584[0x48];
+    s32 src[8];
+} VideoDispState100;
+
+extern "C" {
+    void func_00031094(struct Obj31094 *, s32, bool);
+    void func_000312EC(struct Obj312EC *, s32, s32, s32);
+}
+
+struct AvcInfo_30D98 {
+    u8 flags;
+    u8 pad1[0x17];
+    u32 f18;
+    u32 f1c;
+    u8 type;
+    u8 pad21[3];
+    u8 f24;
+};
+
+struct Frame_30D98 {
+    u8 pad0[0x24];
+    AvcInfo_30D98 *a;
+    AvcInfo_30D98 *b;
+};
+
+extern "C" s32 sceMpegBaseCscAvc(void *, void *, s32, void *);
+
+struct Obj31094 {
+    u8 pad0[0x94];
+    paf::Surface *surf94;
+    u8 pad98[0x36C + LAYOUT_103_P1744 + LAYOUT_150_P352];
+    u32 h404;
+    u8 pad408[8];
+    u8 b410;
+    u8 pad411[0x11F];
+    s32 count530;
+    u32 avc534[4];
+    u32 dst544[8];
+    u32 src564[8];
+    u32 w584;
+    u32 w588;
+    void Method_31094(s32 idx, bool odd);
+};
+
+void Obj31094::Method_31094(s32 idx, bool odd) {
+    Obj31094 *self = this;
+    if (self->count530 == 2) {
+        u32 d0 = self->w584;
+        u32 d1 = self->w588;
+        u32 a0, a1, a2, a3, b0, b1, b2, b3;
+        a0 = self->src564[0];
+        a1 = self->src564[1];
+        a2 = self->src564[2];
+        a3 = self->src564[3];
+        b0 = self->src564[4];
+        b1 = self->src564[5];
+        b2 = self->src564[6];
+        b3 = self->src564[7];
+        self->src564[0] = a0 + d0 * 5;
+        self->src564[1] = a1 + d0 * 5;
+        self->src564[2] = a2 + d1 * 5;
+        self->src564[3] = a3 + d1 * 5;
+        self->src564[4] = b0 + d0 * 5;
+        self->src564[5] = b1 + d0 * 5;
+        self->src564[6] = b2 + d1 * 5;
+        self->src564[7] = b3 + d1 * 5;
+        self->dst544[0] = a0;
+        self->dst544[2] = a1;
+        self->dst544[4] = a2;
+        self->dst544[6] = a3;
+        self->dst544[1] = b0;
+        self->dst544[3] = b1;
+        self->dst544[5] = b2;
+        self->dst544[7] = b3;
+    } else if (idx & 1) {
+        u32 d0 = self->w584;
+        u32 d1 = self->w588;
+        u32 a0, a1, a2, a3, b0, b1, b2, b3;
+        b0 = self->src564[0];
+        b1 = self->src564[1];
+        b2 = self->src564[2];
+        b3 = self->src564[3];
+        a0 = self->src564[4];
+        a1 = self->src564[5];
+        a2 = self->src564[6];
+        a3 = self->src564[7];
+        self->src564[0] = b0 + d0 * 5;
+        self->src564[1] = b1 + d0 * 5;
+        self->src564[2] = b2 + d1 * 5;
+        self->src564[3] = b3 + d1 * 5;
+        self->src564[4] = a0 + d0 * 6;
+        self->src564[5] = a1 + d0 * 6;
+        self->src564[6] = a2 + d1 * 6;
+        self->src564[7] = a3 + d1 * 6;
+        self->dst544[0] = a0;
+        self->dst544[2] = a1;
+        self->dst544[4] = a2;
+        self->dst544[6] = a3;
+        self->dst544[1] = b0;
+        self->dst544[3] = b1;
+        self->dst544[5] = b2;
+        self->dst544[7] = b3;
+    } else {
+        u32 d0 = self->w584;
+        u32 d1 = self->w588;
+        u32 a0, a1, a2, a3, b0, b1, b2, b3;
+        a0 = self->src564[0];
+        a1 = self->src564[1];
+        a2 = self->src564[2];
+        a3 = self->src564[3];
+        b0 = self->src564[4];
+        b1 = self->src564[5];
+        b2 = self->src564[6];
+        b3 = self->src564[7];
+        self->src564[0] = a0 + d0 * 6;
+        self->src564[1] = a1 + d0 * 6;
+        self->src564[2] = a2 + d1 * 6;
+        self->src564[3] = a3 + d1 * 6;
+        self->src564[4] = b0 + d0 * 5;
+        self->src564[5] = b1 + d0 * 5;
+        self->src564[6] = b2 + d1 * 5;
+        self->src564[7] = b3 + d1 * 5;
+        self->dst544[0] = a0;
+        self->dst544[2] = a1;
+        self->dst544[4] = a2;
+        self->dst544[6] = a3;
+        self->dst544[1] = b0;
+        self->dst544[3] = b1;
+        self->dst544[5] = b2;
+        self->dst544[7] = b3;
+    }
+    u8 *buf = (u8 *)self->surf94->Lock();
+    if (odd != 0) {
+        buf = buf + ((self->h404 >> 1) << 10) + 0x400;
+    }
+    u8 *buf2 = self->b410 ? buf : 0;
+    s32 r = sceMpegBaseCscAvc(buf, buf2, 0x100, self->avc534);
+    if (r != 0) {
+        static const char kEmFmt[16] = "em:%d\n";
+        sce_paf_private_printf(kEmFmt, r);
+    }
+    self->surf94->Unlock();
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031094);
 #endif
 

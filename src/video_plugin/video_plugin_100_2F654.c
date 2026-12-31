@@ -173,7 +173,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_2F654", _ZN14Class_000446E8D0Ev);
 struct VidPrimObj {
     u8 pad0[4];
     paf::PhWidget *widget4;
-    u8 pad8[0x278];
+    u8 pad8[0x278 + LAYOUT_150_P2096 + LAYOUT_152_M2096];
     paf::PhSPrim prim280;
     paf::PhSPrim prim340;
     u8 pad400[0x10];
@@ -263,7 +263,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_2F654", func_000301A4);
 
 #if FW_VERSION < 201
 struct Obj30294 {
-    u8 pad0[0xF0];
+    u8 pad0[0xF0 + LAYOUT_150_P2096 + LAYOUT_152_M2096];
     u8 sF0[0x334];
     u8 s424[0x1A0];
     s32 f5C4;
@@ -359,7 +359,7 @@ extern "C" void func_00030378(u8 *o) {
 INCLUDE_ASM("nonmatchings/video_plugin_100_2F654", func_00030378);
 #endif
 
-struct C3049C { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; vec4 color; u8 pad30[0xD0]; paf::PhSPrim prim; };
+struct C3049C { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; vec4 color; u8 pad30[0xD0 + LAYOUT_150_P960 + LAYOUT_152_M960]; paf::PhSPrim prim; };
 extern "C" void func_0003050C(s32 *a0);
 
 extern "C" void func_0003049C(C3049C *a) {
@@ -588,7 +588,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_2F654", func_0003057C);
 
 #if FW_VERSION < 201
 struct Yuv_30A50 {
-    u8 pad0[0x400];
+    u8 pad0[0x400 + LAYOUT_150_P2096 + LAYOUT_152_M2096];
     u32 w;
     u32 h;
     u8 pad408[8];
@@ -646,7 +646,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_2F654", func_00030A50);
 #endif
 
 typedef struct VideoDispState100 {
-    u8 pad0[0x411];
+    u8 pad0[0x411 + LAYOUT_103_P1744 + LAYOUT_150_M1744];
     u8 unk411;
     u8 pad412[0x152];
     s32 dst[8];
@@ -737,15 +737,15 @@ struct Frame_30D98 {
 extern "C" void func_00030D98(u8 *o, Frame_30D98 *f) {
     AvcInfo_30D98 *a = f->a;
     if (a == 0 || !(a->flags & 2)) {
-        o[0x411] = 1;
-        o[0x410] = 0;
+        o[(0x411 + LAYOUT_150_P2096 + LAYOUT_152_M2096)] = 1;
+        o[(0x410 + LAYOUT_150_P2096 + LAYOUT_152_M2096)] = 0;
         return;
     }
     switch (a->type) {
         case 1:
         case 2: {
             AvcInfo_30D98 *b = f->b;
-            o[0x410] = 1;
+            o[(0x410 + LAYOUT_150_P2096 + LAYOUT_152_M2096)] = 1;
             if (b != 0 && (b->flags & 2)) {
                 u32 ta = a->f1c;
                 if (!(a->flags & 1)) {
@@ -755,20 +755,20 @@ extern "C" void func_00030D98(u8 *o, Frame_30D98 *f) {
                 if (!(b->flags & 1)) {
                     tb += b->f18;
                 }
-                o[0x411] = (ta < tb);
+                o[(0x411 + LAYOUT_150_P2096 + LAYOUT_152_M2096)] = (ta < tb);
             } else {
-                o[0x411] = 1;
+                o[(0x411 + LAYOUT_150_P2096 + LAYOUT_152_M2096)] = 1;
             }
             break;
         }
         case 3:
         case 4: {
             u8 eq = (a->f24 == 1);
-            o[0x410] = eq;
+            o[(0x410 + LAYOUT_150_P2096 + LAYOUT_152_M2096)] = eq;
             if (eq != 0) {
-                o[0x411] = (a->type == 3);
+                o[(0x411 + LAYOUT_150_P2096 + LAYOUT_152_M2096)] = (a->type == 3);
             } else {
-                o[0x411] = 1;
+                o[(0x411 + LAYOUT_150_P2096 + LAYOUT_152_M2096)] = 1;
             }
             break;
         }
@@ -776,8 +776,8 @@ extern "C" void func_00030D98(u8 *o, Frame_30D98 *f) {
         case 5:
         case 6:
         default:
-            o[0x411] = 1;
-            o[0x410] = 0;
+            o[(0x411 + LAYOUT_150_P2096 + LAYOUT_152_M2096)] = 1;
+            o[(0x410 + LAYOUT_150_P2096 + LAYOUT_152_M2096)] = 0;
             break;
     }
 }
@@ -847,7 +847,7 @@ extern "C" s32 sceMpegBaseCscAvc(void *, void *, s32, void *);
 struct Obj31094 {
     u8 pad0[0x94];
     paf::Surface *surf94;
-    u8 pad98[0x36C];
+    u8 pad98[0x36C + LAYOUT_103_P1744 + LAYOUT_150_P352];
     u32 h404;
     u8 pad408[8];
     u8 b410;
