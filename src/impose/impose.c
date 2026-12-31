@@ -7,6 +7,28 @@
 #include "k1.h"
 #include "impose_decls.h"
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+static inline void impFillLine(s32 x, s32 y, s32 width, u64 fill) {
+    u64 *dst = (u64 *)&G_IMPOSE->vram[G_IMPOSE->stride * y + x];
+    s32 i;
+    for (i = 0; i < width / 4; i++) {
+        *dst++ = fill;
+    }
+}
+
+static inline void impBlit12(s32 x, s32 y, u64 *src) {
+    u64 *dst = (u64 *)&G_IMPOSE->vram[G_IMPOSE->stride * y + x];
+    s32 i;
+    s32 j;
+    for (j = 0; j < 15; j++) {
+        for (i = 0; i < 3; i++) {
+            *dst++ = *src++;
+        }
+        dst += (G_IMPOSE->stride - 12) / 4;
+    }
+}
+#endif
+
 #if FW_VERSION < 282
 s32 func_00000000(u32 arg0) {
     return sceKernelSetEventFlag(*D_00018648, arg0);
@@ -3498,7 +3520,79 @@ s32 func_00003BE8(void) {
 #endif
 
 #if FW_VERSION == 102 || (FW_VERSION >= 201 && FW_VERSION < 310)
+#if FW_VERSION == 102
+extern u8 D_00019668[];
+extern u8 D_0000C868[];
+extern u8 D_0000CF68[];
+extern u8 D_00019368[];
+extern u8 D_000194E8[];
+s32 func_00003BE8(void) {
+    s32 i;
+
+    if (G_IMPOSE->unk28 != 0 && !(G_IMPOSE->unk6C & 0x40)) {
+        if (G_IMPOSE->unk7C != 0) {
+            if (G_IMPOSE->unk7C % 60 < 36) {
+                impBlit(0x1AA, 0xE0, 0x34, 0x18, D_00019668);
+            } else {
+                impFill(0x1AA, 0xE0, 0x34, 0x18);
+            }
+            G_IMPOSE->unk7C++;
+            if (G_IMPOSE->unk7C >= 120) {
+                G_IMPOSE->unk7C = 0;
+            }
+        } else {
+            impBlit(0x1AA, 0xE0, 0x34, 0x18, D_00019668);
+            G_IMPOSE->unk6C |= 0x40;
+        }
+    }
+
+    if (!(G_IMPOSE->unk6C & 0x20)) {
+        if (G_IMPOSE->unk20 == 0) {
+            func_00003A90(0x1C, 0xDF, 0x20, 0x1C, D_0000C868);
+        } else {
+            func_00003A90(0x1C, 0xDF, 0x20, 0x1C, D_0000CF68);
+        }
+        G_IMPOSE->unk6C |= 0x20;
+    }
+
+    if (G_IMPOSE->unk20 == 0) {
+        if (!(G_IMPOSE->unk6C & 2)) {
+            for (i = 0; i < 15; i++) {
+                if (i < G_IMPOSE->unk1C) {
+                    func_00003A90(0x3E + i * 12, 0xDF, 8, 24, D_00019368);
+                } else {
+                    func_00003A90(0x3E + i * 12, 0xDF, 8, 24, D_000194E8);
+                }
+            }
+            G_IMPOSE->unk6C |= 2;
+            return 1;
+        } else if (!(G_IMPOSE->unk6C & 4)) {
+            for (i = 15; i < 30; i++) {
+                if (i < G_IMPOSE->unk1C) {
+                    func_00003A90(0x3E + i * 12, 0xDF, 8, 24, D_00019368);
+                } else {
+                    func_00003A90(0x3E + i * 12, 0xDF, 8, 24, D_000194E8);
+                }
+            }
+            G_IMPOSE->unk6C |= 4;
+            return 1;
+        }
+    } else {
+        if (!(G_IMPOSE->unk6C & 2)) {
+            impFill(0x3E, 0xDF, 0xB4, 0x18);
+            G_IMPOSE->unk6C |= 2;
+            return 1;
+        } else if (!(G_IMPOSE->unk6C & 4)) {
+            impFill(0xF2, 0xDF, 0xB4, 0x18);
+            G_IMPOSE->unk6C |= 4;
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/impose", func_00003BE8);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -3774,7 +3868,215 @@ INCLUDE_RODATA("nonmatchings/impose", D_0000F4BC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 310
+#if FW_VERSION < 150
+extern u8 D_00007638[];
+s32 func_000042F0(void) {
+    switch (G_IMPOSE->unk78) {
+    case 0:
+        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
+        G_IMPOSE->unkAC += 4;
+        G_IMPOSE->unk78++;
+        break;
+    case 1:
+        impFillLine(0x50, 0x8B - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x84, 0x140, 0x9CE79CE79CE79CE7ULL);
+        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
+        G_IMPOSE->unkAC += 5;
+        G_IMPOSE->unk78++;
+        break;
+    case 2:
+        impFillLine(0x50, 0x8C - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x83, 0x140, 0x9CE79CE79CE79CE7ULL);
+        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
+        G_IMPOSE->unkAC += 5;
+        if (G_IMPOSE->unkAC >= 0x27) {
+            G_IMPOSE->unk78++;
+        }
+        break;
+    case 3:
+        impFillLine(0x50, 0x8C - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x83, 0x140, 0x9CE79CE79CE79CE7ULL);
+        G_IMPOSE->unkAC = 0;
+        G_IMPOSE->unk78++;
+        if (!(G_IMPOSE->unk6C & 0x10)) {
+            func_00003A90(0x50, 0x60, 0x148, 9, D_00007638);
+            func_00003A90(0x50, 0xAF, 0x148, 9, D_00007638);
+            G_IMPOSE->unk6C |= 0x10;
+        }
+        break;
+    case 4:
+    default:
+        if (!(G_IMPOSE->unk6C & 0x10)) {
+            func_00003A90(0x50, 0x60, 0x148, 9, D_00007638);
+            func_00003A90(0x50, 0xAF, 0x148, 9, D_00007638);
+            G_IMPOSE->unk6C |= 0x10;
+        }
+        return 1;
+    }
+    return 0;
+}
+#else
+#if FW_VERSION == 150
+extern u8 D_00008348[];
+s32 func_000042F0(void) {
+    switch (G_IMPOSE->unk78) {
+    case 0:
+        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
+        G_IMPOSE->unkAC += 4;
+        G_IMPOSE->unk78++;
+        break;
+    case 1:
+        impFillLine(0x50, 0x8B - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x84, 0x140, 0x9CE79CE79CE79CE7ULL);
+        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
+        G_IMPOSE->unkAC += 5;
+        G_IMPOSE->unk78++;
+        break;
+    case 2:
+        impFillLine(0x50, 0x8C - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x83, 0x140, 0x9CE79CE79CE79CE7ULL);
+        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
+        G_IMPOSE->unkAC += 5;
+        if (G_IMPOSE->unkAC >= 0x27) {
+            G_IMPOSE->unk78++;
+        }
+        break;
+    case 3:
+        impFillLine(0x50, 0x8C - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x83, 0x140, 0x9CE79CE79CE79CE7ULL);
+        G_IMPOSE->unkAC = 0;
+        G_IMPOSE->unk78++;
+        if (!(G_IMPOSE->unk6C & 0x10)) {
+            func_00003A90(0x50, 0x60, 0x148, 9, D_00008348);
+            func_00003A90(0x50, 0xAF, 0x148, 9, D_00008348);
+            G_IMPOSE->unk6C |= 0x10;
+        }
+        break;
+    case 4:
+    default:
+        if (!(G_IMPOSE->unk6C & 0x10)) {
+            func_00003A90(0x50, 0x60, 0x148, 9, D_00008348);
+            func_00003A90(0x50, 0xAF, 0x148, 9, D_00008348);
+            G_IMPOSE->unk6C |= 0x10;
+        }
+        return 1;
+    }
+    return 0;
+}
+#else
+#if FW_VERSION == 151
+extern u8 D_000082E8[];
+s32 func_000042F0(void) {
+    switch (G_IMPOSE->unk78) {
+    case 0:
+        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
+        G_IMPOSE->unkAC += 4;
+        G_IMPOSE->unk78++;
+        break;
+    case 1:
+        impFillLine(0x50, 0x8B - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x84, 0x140, 0x9CE79CE79CE79CE7ULL);
+        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
+        G_IMPOSE->unkAC += 5;
+        G_IMPOSE->unk78++;
+        break;
+    case 2:
+        impFillLine(0x50, 0x8C - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x83, 0x140, 0x9CE79CE79CE79CE7ULL);
+        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
+        G_IMPOSE->unkAC += 5;
+        if (G_IMPOSE->unkAC >= 0x27) {
+            G_IMPOSE->unk78++;
+        }
+        break;
+    case 3:
+        impFillLine(0x50, 0x8C - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x83, 0x140, 0x9CE79CE79CE79CE7ULL);
+        G_IMPOSE->unkAC = 0;
+        G_IMPOSE->unk78++;
+        if (!(G_IMPOSE->unk6C & 0x10)) {
+            func_00003A90(0x50, 0x60, 0x148, 9, D_000082E8);
+            func_00003A90(0x50, 0xAF, 0x148, 9, D_000082E8);
+            G_IMPOSE->unk6C |= 0x10;
+        }
+        break;
+    case 4:
+    default:
+        if (!(G_IMPOSE->unk6C & 0x10)) {
+            func_00003A90(0x50, 0x60, 0x148, 9, D_000082E8);
+            func_00003A90(0x50, 0xAF, 0x148, 9, D_000082E8);
+            G_IMPOSE->unk6C |= 0x10;
+        }
+        return 1;
+    }
+    return 0;
+}
+#else
+#if FW_VERSION == 152
+extern u8 D_00008328[];
+s32 func_000042F0(void) {
+    switch (G_IMPOSE->unk78) {
+    case 0:
+        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
+        G_IMPOSE->unkAC += 4;
+        G_IMPOSE->unk78++;
+        break;
+    case 1:
+        impFillLine(0x50, 0x8B - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x84, 0x140, 0x9CE79CE79CE79CE7ULL);
+        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
+        G_IMPOSE->unkAC += 5;
+        G_IMPOSE->unk78++;
+        break;
+    case 2:
+        impFillLine(0x50, 0x8C - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x83, 0x140, 0x9CE79CE79CE79CE7ULL);
+        impFillLine(0x50, 0x87 - G_IMPOSE->unkAC, 0x140, 0xCE73CE73CE73CE73ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x88, 0x140, 0xCE73CE73CE73CE73ULL);
+        G_IMPOSE->unkAC += 5;
+        if (G_IMPOSE->unkAC >= 0x27) {
+            G_IMPOSE->unk78++;
+        }
+        break;
+    case 3:
+        impFillLine(0x50, 0x8C - G_IMPOSE->unkAC, 0x140, 0x9CE79CE79CE79CE7ULL);
+        impFillLine(0x50, G_IMPOSE->unkAC + 0x83, 0x140, 0x9CE79CE79CE79CE7ULL);
+        G_IMPOSE->unkAC = 0;
+        G_IMPOSE->unk78++;
+        if (!(G_IMPOSE->unk6C & 0x10)) {
+            func_00003A90(0x50, 0x60, 0x148, 9, D_00008328);
+            func_00003A90(0x50, 0xAF, 0x148, 9, D_00008328);
+            G_IMPOSE->unk6C |= 0x10;
+        }
+        break;
+    case 4:
+    default:
+        if (!(G_IMPOSE->unk6C & 0x10)) {
+            func_00003A90(0x50, 0x60, 0x148, 9, D_00008328);
+            func_00003A90(0x50, 0xAF, 0x148, 9, D_00008328);
+            G_IMPOSE->unk6C |= 0x10;
+        }
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/impose", func_000042F0);
+#endif
+#endif
+#endif
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -3949,11 +4251,495 @@ INCLUDE_ASM("nonmatchings/impose", func_000046A4);
 #endif
 
 #if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 270)
+#if FW_VERSION == 102
+extern u64 D_000086C8[][60];
+extern u64 D_00009988[][60];
+extern u64 D_0000B2C8[];
+extern u64 D_0000B430[];
+extern u64 D_0000B598[];
+extern u64 D_0000B700[];
+extern u64 D_0000B868[];
+extern u64 D_0000BC68[];
+extern u64 D_0000B9E8[];
+extern u64 D_0000C468[];
+void func_00003C58(void) {
+    s32 glyphs[16];
+    s32 n = 0;
+    s32 x;
+    s32 i;
+
+    if (G_IMPOSE->unk3C == 2) {
+        if (G_IMPOSE->clock.day / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.day / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.day % 10;
+        glyphs[n++] = '/';
+        if (G_IMPOSE->clock.month / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.month / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.month % 10;
+    } else {
+        if (G_IMPOSE->clock.month / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.month / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.month % 10;
+        glyphs[n++] = '/';
+        if (G_IMPOSE->clock.day / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.day / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.day % 10;
+    }
+    glyphs[n++] = ' ';
+
+    if (G_IMPOSE->unk38 == 1) {
+        s32 pm = 0;
+        if (G_IMPOSE->clock.hour >= 12) {
+            G_IMPOSE->clock.hour -= 12;
+            pm = 1;
+        }
+        if (G_IMPOSE->clock.hour / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.hour / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.hour % 10;
+        glyphs[n++] = ':';
+        glyphs[n++] = G_IMPOSE->clock.minute / 10;
+        glyphs[n++] = G_IMPOSE->clock.minute % 10;
+        glyphs[n++] = '!';
+        glyphs[n++] = pm + 'A';
+    } else {
+        if (G_IMPOSE->clock.hour / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.hour / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.hour % 10;
+        glyphs[n++] = ':';
+        glyphs[n++] = G_IMPOSE->clock.minute / 10;
+        glyphs[n++] = G_IMPOSE->clock.minute % 10;
+    }
+
+    glyphs[n++] = ' ';
+    glyphs[n++] = 0xFF;
+
+    x = 0;
+    for (i = 0; i < 16; i++) {
+        s32 g = glyphs[i];
+        if (g == 0 || (g >= 3 && g <= 9)) {
+            x += 12;
+        } else if (g == 1) {
+            x += 10;
+        } else if (g == 2) {
+            x += 11;
+        } else if (g == '/') {
+            x += 7;
+        } else if (g == ':') {
+            x += 6;
+        } else if (g == 'A' || g == 'B') {
+            x += 29;
+        } else if (g == ' ') {
+            x += 5;
+        } else if (g == '!') {
+            x += 1;
+        } else if (g == 0xFF) {
+            break;
+        }
+    }
+
+    if (G_IMPOSE->unk4C != 0) {
+        x = 0x1C2 - x;
+    } else {
+        x = 0x1E0 - x;
+    }
+    G_IMPOSE->unk80 = x;
+    for (i = 0; i < n; i++) {
+        s32 g = glyphs[i];
+        if (g >= 0 && g <= 9) {
+            if (x & 1) {
+                func_00003A90(x - 1, 5, 16, 15, D_00009988[g]);
+            } else {
+                func_00003A90(x, 5, 16, 15, D_000086C8[g]);
+            }
+            if (glyphs[i] == 1) {
+                x += 10;
+            } else if (glyphs[i] == 2) {
+                x += 11;
+            } else {
+                x += 12;
+            }
+        } else if (g == '/') {
+            if (x & 1) {
+                impBlit12(x - 1, 5, D_0000B598);
+            } else {
+                impBlit12(x, 5, D_0000B2C8);
+            }
+            x += 7;
+        } else if (g == ':') {
+            if (x & 1) {
+                impBlit12(x - 1, 5, D_0000B700);
+            } else {
+                impBlit12(x, 5, D_0000B430);
+            }
+            x += 6;
+        } else if (g == 'A') {
+            if (x & 1) {
+                func_00003A90(x - 1, 5, 32, 16, D_0000B9E8);
+            } else {
+                func_00003A90(x, 5, 32, 16, D_0000B868);
+            }
+            x += 29;
+        } else if (g == 'B') {
+            if (x & 1) {
+                func_00003A90(x - 1, 5, 32, 16, D_0000C468);
+            } else {
+                func_00003A90(x, 5, 32, 16, D_0000BC68);
+            }
+            x += 29;
+        } else if (g == ' ') {
+            x += 5;
+        } else if (g == '!') {
+            x += 1;
+        } else if (g == 0xFF) {
+            return;
+        }
+    }
+}
+#else
+#if FW_VERSION == 150
+extern u64 D_00009A58[][60];
+extern u64 D_0000AD18[][60];
+extern u64 D_0000BFD8[];
+extern u64 D_0000C140[];
+extern u64 D_0000C2A8[];
+extern u64 D_0000C410[];
+extern u64 D_0000C578[];
+extern u64 D_0000C978[];
+extern u64 D_0000CD78[];
+extern u64 D_0000D178[];
+void func_00003C58(void) {
+    s32 glyphs[16];
+    s32 n = 0;
+    s32 x;
+    s32 i;
+
+    if (G_IMPOSE->unk3C == 2) {
+        if (G_IMPOSE->clock.day / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.day / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.day % 10;
+        glyphs[n++] = '/';
+        if (G_IMPOSE->clock.month / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.month / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.month % 10;
+    } else {
+        if (G_IMPOSE->clock.month / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.month / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.month % 10;
+        glyphs[n++] = '/';
+        if (G_IMPOSE->clock.day / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.day / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.day % 10;
+    }
+    glyphs[n++] = ' ';
+
+    if (G_IMPOSE->unk38 == 1) {
+        s32 pm = 0;
+        if (G_IMPOSE->clock.hour >= 12) {
+            G_IMPOSE->clock.hour -= 12;
+            pm = 1;
+        }
+        if (G_IMPOSE->clock.hour / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.hour / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.hour % 10;
+        glyphs[n++] = ':';
+        glyphs[n++] = G_IMPOSE->clock.minute / 10;
+        glyphs[n++] = G_IMPOSE->clock.minute % 10;
+        glyphs[n++] = '!';
+        glyphs[n++] = pm + 'A';
+    } else {
+        if (G_IMPOSE->clock.hour / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.hour / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.hour % 10;
+        glyphs[n++] = ':';
+        glyphs[n++] = G_IMPOSE->clock.minute / 10;
+        glyphs[n++] = G_IMPOSE->clock.minute % 10;
+    }
+
+    glyphs[n++] = ' ';
+    glyphs[n++] = 0xFF;
+
+    x = 0;
+    for (i = 0; i < 16; i++) {
+        s32 g = glyphs[i];
+        if (g == 0 || (g >= 3 && g <= 9)) {
+            x += 12;
+        } else if (g == 1) {
+            x += 10;
+        } else if (g == 2) {
+            x += 11;
+        } else if (g == '/') {
+            x += 7;
+        } else if (g == ':') {
+            x += 6;
+        } else if (g == 'A' || g == 'B') {
+            x += 29;
+        } else if (g == ' ') {
+            x += 5;
+        } else if (g == '!') {
+            x += 1;
+        } else if (g == 0xFF) {
+            break;
+        }
+    }
+
+    if (G_IMPOSE->unk4C != 0) {
+        x = 0x1C2 - x;
+    } else {
+        x = 0x1E0 - x;
+    }
+    G_IMPOSE->unk80 = x;
+    for (i = 0; i < n; i++) {
+        s32 g = glyphs[i];
+        if (g >= 0 && g <= 9) {
+            if (x & 1) {
+                func_00003A90(x - 1, 5, 16, 15, D_0000AD18[g]);
+            } else {
+                func_00003A90(x, 5, 16, 15, D_00009A58[g]);
+            }
+            if (glyphs[i] == 1) {
+                x += 10;
+            } else if (glyphs[i] == 2) {
+                x += 11;
+            } else {
+                x += 12;
+            }
+        } else if (g == '/') {
+            if (x & 1) {
+                impBlit12(x - 1, 5, D_0000C2A8);
+            } else {
+                impBlit12(x, 5, D_0000BFD8);
+            }
+            x += 7;
+        } else if (g == ':') {
+            if (x & 1) {
+                impBlit12(x - 1, 5, D_0000C410);
+            } else {
+                impBlit12(x, 5, D_0000C140);
+            }
+            x += 6;
+        } else if (g == 'A') {
+            if (x & 1) {
+                func_00003A90(x - 1, 5, 32, 16, D_0000CD78);
+            } else {
+                func_00003A90(x, 5, 32, 16, D_0000C578);
+            }
+            x += 29;
+        } else if (g == 'B') {
+            if (x & 1) {
+                func_00003A90(x - 1, 5, 32, 16, D_0000D178);
+            } else {
+                func_00003A90(x, 5, 32, 16, D_0000C978);
+            }
+            x += 29;
+        } else if (g == ' ') {
+            x += 5;
+        } else if (g == '!') {
+            x += 1;
+        } else if (g == 0xFF) {
+            return;
+        }
+    }
+}
+#else
+#if FW_VERSION < 201
+extern u64 D_000099F8[][60];
+extern u64 D_0000ACB8[][60];
+extern u64 D_0000BF78[];
+extern u64 D_0000C0E0[];
+extern u64 D_0000C248[];
+extern u64 D_0000C3B0[];
+extern u64 D_0000C518[];
+extern u64 D_0000C918[];
+extern u64 D_0000CD18[];
+extern u64 D_0000D118[];
+void func_00003C58(void) {
+    s32 glyphs[16];
+    s32 n = 0;
+    s32 x;
+    s32 i;
+
+    if (G_IMPOSE->unk3C == 2) {
+        if (G_IMPOSE->clock.day / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.day / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.day % 10;
+        glyphs[n++] = '/';
+        if (G_IMPOSE->clock.month / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.month / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.month % 10;
+    } else {
+        if (G_IMPOSE->clock.month / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.month / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.month % 10;
+        glyphs[n++] = '/';
+        if (G_IMPOSE->clock.day / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.day / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.day % 10;
+    }
+    glyphs[n++] = ' ';
+
+    if (G_IMPOSE->unk38 == 1) {
+        s32 pm = 0;
+        if (G_IMPOSE->clock.hour >= 12) {
+            G_IMPOSE->clock.hour -= 12;
+            pm = 1;
+        }
+        if (G_IMPOSE->clock.hour / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.hour / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.hour % 10;
+        glyphs[n++] = ':';
+        glyphs[n++] = G_IMPOSE->clock.minute / 10;
+        glyphs[n++] = G_IMPOSE->clock.minute % 10;
+        glyphs[n++] = '!';
+        glyphs[n++] = pm + 'A';
+    } else {
+        if (G_IMPOSE->clock.hour / 10 != 0) {
+            glyphs[n++] = G_IMPOSE->clock.hour / 10;
+        }
+        glyphs[n++] = G_IMPOSE->clock.hour % 10;
+        glyphs[n++] = ':';
+        glyphs[n++] = G_IMPOSE->clock.minute / 10;
+        glyphs[n++] = G_IMPOSE->clock.minute % 10;
+    }
+
+    glyphs[n++] = ' ';
+    glyphs[n++] = 0xFF;
+
+    x = 0;
+    for (i = 0; i < 16; i++) {
+        s32 g = glyphs[i];
+        if (g == 0 || (g >= 3 && g <= 9)) {
+            x += 12;
+        } else if (g == 1) {
+            x += 10;
+        } else if (g == 2) {
+            x += 11;
+        } else if (g == '/') {
+            x += 7;
+        } else if (g == ':') {
+            x += 6;
+        } else if (g == 'A' || g == 'B') {
+            x += 29;
+        } else if (g == ' ') {
+            x += 5;
+        } else if (g == '!') {
+            x += 1;
+        } else if (g == 0xFF) {
+            break;
+        }
+    }
+
+    if (G_IMPOSE->unk4C != 0) {
+        x = 0x1C2 - x;
+    } else {
+        x = 0x1E0 - x;
+    }
+    G_IMPOSE->unk80 = x;
+    for (i = 0; i < n; i++) {
+        s32 g = glyphs[i];
+        if (g >= 0 && g <= 9) {
+            if (x & 1) {
+                func_00003A90(x - 1, 5, 16, 15, D_0000ACB8[g]);
+            } else {
+                func_00003A90(x, 5, 16, 15, D_000099F8[g]);
+            }
+            if (glyphs[i] == 1) {
+                x += 10;
+            } else if (glyphs[i] == 2) {
+                x += 11;
+            } else {
+                x += 12;
+            }
+        } else if (g == '/') {
+            if (x & 1) {
+                impBlit12(x - 1, 5, D_0000C248);
+            } else {
+                impBlit12(x, 5, D_0000BF78);
+            }
+            x += 7;
+        } else if (g == ':') {
+            if (x & 1) {
+                impBlit12(x - 1, 5, D_0000C3B0);
+            } else {
+                impBlit12(x, 5, D_0000C0E0);
+            }
+            x += 6;
+        } else if (g == 'A') {
+            if (x & 1) {
+                func_00003A90(x - 1, 5, 32, 16, D_0000CD18);
+            } else {
+                func_00003A90(x, 5, 32, 16, D_0000C518);
+            }
+            x += 29;
+        } else if (g == 'B') {
+            if (x & 1) {
+                func_00003A90(x - 1, 5, 32, 16, D_0000D118);
+            } else {
+                func_00003A90(x, 5, 32, 16, D_0000C918);
+            }
+            x += 29;
+        } else if (g == ' ') {
+            x += 5;
+        } else if (g == '!') {
+            x += 1;
+        } else if (g == 0xFF) {
+            return;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/impose", func_00003C58);
+#endif
+#endif
+#endif
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/impose", func_000044CC);
+extern const s32 D_00004D00[4];
+extern u8 D_00004EA0[];
+void func_000044CC(void) {
+    s32 tbl[4];
+    s32 i;
+
+    __builtin_memcpy(tbl, D_00004D00, sizeof(tbl));
+    if (G_IMPOSE->unk6C & 0x80) {
+        return;
+    }
+    for (i = 0; i < 4; i++) {
+        if (tbl[i] < G_IMPOSE->unk34) {
+            break;
+        }
+    }
+    if (i == 4) {
+        return;
+    }
+    if (G_IMPOSE->unk48 != 0) {
+        if (G_IMPOSE->unkA8 % 60 < 36) {
+            impBlit(450, 5, 28, 17, D_00004EA0 + i * 0x3B8);
+        } else {
+            impFill(450, 5, 28, 17);
+        }
+    } else {
+        impBlit(450, 5, 28, 17, D_00004EA0 + i * 0x3B8);
+        G_IMPOSE->unk6C |= 0x80;
+    }
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
