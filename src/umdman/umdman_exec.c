@@ -1140,7 +1140,31 @@ s32 func_00008374(void *p, s32 n, s32 a, s32 b) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_exec", func_00008410);
+s32 func_00008410(s32 cmd, SceUmdSpkParam *spk) {
+    u8 *p;
+
+    if (cmd == 4) {
+        p = (u8 *)func_00009980();
+        spk->len[0] = 8;
+    } else if (cmd == 5) {
+        p = (u8 *)func_0000998C();
+        spk->len[0] = 0x10;
+    } else {
+#if FW_VERSION < 152
+        return 0x8021101D;
+#else
+        return 0x101D;
+#endif
+    }
+    spk->addr[0] = p;
+    spk->addr[1] = p + 4;
+    spk->len[1] = 0;
+    spk->addr[2] = p + 8;
+    spk->len[2] = 0;
+    spk->addr[3] = p + 12;
+    spk->len[3] = 0;
+    return 0;
+}
 
 s32 func_000084A0(UmdLbaKey entry, s32 arg2, s32 arg3) {
     if (entry.w.hi >= 0) {

@@ -142,7 +142,7 @@
   "func_00008324": "s32 func_00008324(void);",
   "func_0000834C": "s32 func_0000834C(void);",
   "func_00008374": "s32 func_00008374(void *p, s32 n, s32 a, s32 b);",
-  "func_00008410": "s32 func_00008410(s32 n, struct UmdManBuf8410 *buf);",
+  "func_00008410": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 func_00008410(s32 cmd, SceUmdSpkParam *spk);\n#else\ns32 func_00008410(s32 n, struct UmdManBuf8410 *buf);\n#endif",
   "func_000084A0": "#if FW_VERSION == 100\ns32 func_000084A0(); /* (UmdLbaKey, UmdLbaKey), but func_00008374 passes the second key as two ints: the old-style declaration hides the mismatch, reproduces the original source */\n#else\ns32 func_000084A0(UmdLbaKey entry, s32 arg2, s32 arg3);\n#endif",
   "func_000087C4": "s32 func_000087C4(u32 *out);",
   "func_0000888C": "s32 func_0000888C(SceUmdDrive *drive, u8 *param);",
@@ -455,7 +455,7 @@
   "sceUmdManUMDDriveStart": "s32 sceUmdManUMDDriveStart(void);",
   "sceUmdManUnRegisterImposeCallBack": "s32 sceUmdManUnRegisterImposeCallBack(void);",
   "sceUmdManValidateUMD": "s32 sceUmdManValidateUMD(s32 unused, s32 *param);",
-  "sceUmdManWaitSema": "void sceUmdManWaitSema(void);",
+  "sceUmdManWaitSema": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 sceUmdManWaitSema(void);\n#else\nvoid sceUmdManWaitSema(void);\n#endif",
   "sceUmdMan_driver_0BDD5754": "s32 sceUmdMan_driver_0BDD5754(void);",
   "sceUmdMan_driver_1CB85F05": "s32 sceUmdMan_driver_1CB85F05(void);",
   "sceUmdMan_driver_1DA9276A": "void sceUmdMan_driver_1DA9276A(void);",
@@ -662,6 +662,20 @@
  },
  "var": {
   "D_0000FC98": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_0000FC98[]; /* \"%sERROR: %s: cmd=%x\\n\" */\n#endif",
-  "D_0000FCB0": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_0000FCB0[]; /* \"umdman: \" */\n#endif"
+  "D_0000FCB0": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_0000FCB0[]; /* \"umdman: \" */\n#endif",
+  "D_00019B7C": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern UmdQueue D_00019B7C; /* free task items */\n#endif",
+  "D_00019B68": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern UmdQueue D_00019B68; /* queued task items */\n#endif",
+  "D_00018740": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern u32 D_00018740[3];\n#endif",
+  "D_0001A344": "#if FW_VERSION == 152\nextern s32 D_0001A344;\n#endif",
+  "D_000105AC": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_000105AC[]; /* \"%sERROR: %s: Fatal error: no more free task item\\n\" */\n#endif",
+  "D_00010414": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_00010414[]; /* \"umdman: \" */\n#endif",
+  "D_0000FDBC": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_0000FDBC[]; /* \"_sceUmdManIntrInit\" */\n#endif",
+  "D_0000FDD0": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_0000FDD0[]; /* \"%sERROR: %s: sceKernelRegisterIntrHandler(%x)\\n\" */\n#endif",
+  "D_0000FE28": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_0000FE28[]; /* \"%sERROR: %s: _sceUmdManGpioIntrInit(%x)\\n\" */\n#endif",
+  "D_0001066C": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_0001066C[]; /* \"%sERROR: %s: sceKernelCreateEventFlag(SceUmdManMount): 0x%x\\n\" */\n#endif",
+  "D_00010660": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_00010660[]; /* \"umdman: \" */\n#endif"
+ },
+ "func": {
+  "func_0000E894": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 func_0000E894(SceSize args, void *argp);\n#endif"
  }
 }

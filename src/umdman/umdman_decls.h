@@ -613,7 +613,11 @@ s32 func_00008324(void);
 s32 func_0000834C(void);
 s32 func_00008374(void *p, s32 n, s32 a, s32 b);
 struct UmdManBuf8410;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00008410(s32 cmd, SceUmdSpkParam *spk);
+#else
 s32 func_00008410(s32 n, struct UmdManBuf8410 *buf);
+#endif
 #if FW_VERSION < 150
 s32 func_000084A0(); /* (UmdLbaKey, UmdLbaKey), but func_00008374 passes the second key as two ints: the old-style declaration hides the mismatch, reproduces the original source */
 #else
@@ -1013,7 +1017,11 @@ s32 sceUmdManUMDDrivePreStart(void);
 s32 sceUmdManUMDDriveStart(void);
 s32 sceUmdManUnRegisterImposeCallBack(void);
 s32 sceUmdManValidateUMD(s32 unused, s32 *param);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceUmdManWaitSema(void);
+#else
 void sceUmdManWaitSema(void);
+#endif
 s32 sceUmdMan_driver_0BDD5754(void);
 s32 sceUmdMan_driver_1CB85F05(void);
 void sceUmdMan_driver_1DA9276A(void);
@@ -1106,6 +1114,54 @@ extern char D_0000FC98[]; /* "%sERROR: %s: cmd=%x\n" */
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern char D_0000FCB0[]; /* "umdman: " */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern UmdQueue D_00019B7C; /* free task items */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern UmdQueue D_00019B68; /* queued task items */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern u32 D_00018740[3];
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000E894(SceSize args, void *argp);
+#endif
+
+#if FW_VERSION == 152
+extern s32 D_0001A344;
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_000105AC[]; /* "%sERROR: %s: Fatal error: no more free task item\n" */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_00010414[]; /* "umdman: " */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_0000FDBC[]; /* "_sceUmdManIntrInit" */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_0000FDD0[]; /* "%sERROR: %s: sceKernelRegisterIntrHandler(%x)\n" */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_0000FE28[]; /* "%sERROR: %s: _sceUmdManGpioIntrInit(%x)\n" */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_0001066C[]; /* "%sERROR: %s: sceKernelCreateEventFlag(SceUmdManMount): 0x%x\n" */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_00010660[]; /* "umdman: " */
 #endif
 
 #endif
