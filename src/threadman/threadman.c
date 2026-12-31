@@ -12900,7 +12900,7 @@ s32 sceKernelTerminateThread(SceUID thid)
     }
     if (g_threadmanInfo.logHandler != NULL)
         g_threadmanInfo.logHandler(0x15, ra, 1, cb->uid);
-    ret = func_00013C70(uid, 0, intr);
+    ret = func_000109C4(uid, 0, intr);
     sceKernelCpuResumeIntr(intr);
     setK1(oldK1);
     return ret;
@@ -12972,7 +12972,7 @@ s32 sceKernelTerminateDeleteThread(SceUID thid)
     }
     if (g_threadmanInfo.logHandler != NULL)
         g_threadmanInfo.logHandler(0x16, ra, 1, cb->uid);
-    ret = func_00013C70(uid, 1, intr);
+    ret = func_000109C4(uid, 1, intr);
     sceKernelCpuResumeIntr(intr);
     setK1(oldK1);
     return ret;
@@ -13740,7 +13740,7 @@ void func_00012478(SceThread *th, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00011C0C(SceThread *thread) {
+void func_000123E0(SceThread *thread) {
     SceExtStack *ext;
     s32 partId;
     SceUID blockId;
@@ -15196,7 +15196,13 @@ INCLUDE_ASM("nonmatchings/threadman", func_0000F378);
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", func_000106E4);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/threadman", func_000109C4);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", func_00013C70);
 #endif
 
