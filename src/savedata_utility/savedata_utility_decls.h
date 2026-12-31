@@ -737,9 +737,23 @@ public:
 class Class_00025288 {
 public:
     s32 unk4;
+#if FW_VERSION < 103
+    s32 unk8;
+    s32 unkC;
+#elif FW_VERSION < 201
+    u8 unk8;
+    s32 unkC;
+    s32 unk10;
+#if FW_VERSION >= 150
+    s32 unk14;
+    s32 unk18;
+    u8 unk1C;
+#endif
+#endif
     Class_00025288();
     Class_00025288(s32 arg1);
     virtual ~Class_00025288();
+    void Reset(); /* name inferred */
 };
 #endif
 
@@ -747,12 +761,8 @@ public:
 /* vtable _ZTV14Class_0001F6D0 is data (vptr = label - 8 + 8) */
 class Class_0001F6D0 : public Class_00025288 {
 public:
-#if FW_VERSION < 150
-#if FW_VERSION == 103
-    s32 unk103_8;
-#endif
-    u8 pad8[8];
-    s8 unk10;
+#if FW_VERSION < 201
+    s8 enabled; /* name inferred */
 #else
     u8 pad8[0x10];
     s8 unk18;
@@ -2064,7 +2074,7 @@ public:
     s32 unk10;
     s32 unk14;
     s32 unk18;
-    s32 unk1C;
+    paf::PhScene *unk1C;
     VStrArray unk20;
 };
 #endif
@@ -3499,7 +3509,6 @@ s32 func_00013D7C(void);
 #endif
 void func_00013D80(M2C_UNK **arg0);
 void func_00013D90(M2C_UNK **arg0);
-s32 func_00013DB8(SuStateObj *arg0);
 #if FW_VERSION < 201
 void func_00013DD0(struct Obj13F4C *arg0, paf::PhWidget *arg1);
 #else

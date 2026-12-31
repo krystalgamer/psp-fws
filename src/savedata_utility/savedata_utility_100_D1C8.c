@@ -2,6 +2,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_utility_decls.h"
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -939,12 +940,12 @@ void func_00008E40(SuEntryTable *arg0) {
     void *var_v0;
 
     temp_v0 = arg0->entries;
-    if (__builtin_expect(temp_v0 != NULL, 0)) {
+    if (unlikely(temp_v0 != NULL)) {
         operator delete[]((void *) (temp_v0));
         arg0->entries = NULL;
     }
     var_v0 = arg0->unk14;
-    if (__builtin_expect(var_v0 != NULL, 0)) {
+    if (unlikely(var_v0 != NULL)) {
         ::operator delete[](var_v0);
         arg0->unk14 = NULL;
     }

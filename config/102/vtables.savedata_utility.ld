@@ -133,3 +133,4 @@ func_00003FDC = func_000046F0;
 __divdi3 = func_0001E1FC;
 func_0000BCA8 = _ZN15SdPreviewLoader11CalcDirSizeEiii;
 func_00014940 = _ZN9SdReadObj8ReadFileEPKcPvjii;
+func_00013DB8 = _ZN14Class_000252885ResetEv;

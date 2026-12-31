@@ -3,6 +3,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_utility_decls.h"
 
 #if FW_VERSION < 250
@@ -1343,16 +1344,16 @@ extern "C" s32 func_00011DB0(struct SuSfoWrap *obj, u32 idx, const void *val, s3
     s32 max;
     s32 r;
 
-    if (__builtin_expect(idx >= 4, 0)) {
+    if (unlikely(idx >= 4)) {
         return 0x8008400D;
     }
-    if (__builtin_expect(func_0001B830(obj->file, D_00020530[idx], &entry) != 0, 0)) {
+    if (unlikely(func_0001B830(obj->file, D_00020530[idx], &entry) != 0)) {
         return 0x80083016;
     }
-    if (__builtin_expect(func_0001CACC(obj->file, entry, &name, &cur, (u32 *) &max) != 0, 0)) {
+    if (func_0001CACC(obj->file, entry, &name, &cur, (u32 *) &max) != 0) {
         return 0x80083007;
     }
-    if (__builtin_expect(max >= len, 1)) {
+    if (likely(max >= len)) {
         r = func_000187B0(obj->file, (SfEntryRef *) entry, val, len);
         r = r == 0;
         r = -r;
@@ -1368,10 +1369,10 @@ extern "C" s32 func_00018924(struct SuSfoWrap *obj, const char *key, void **out,
     u32 max;
     s32 r;
 
-    if (__builtin_expect(func_0001B830(obj->file, key, &entry) != 0, 0)) {
+    if (func_0001B830(obj->file, key, &entry) != 0) {
         return (s32) 0x80083006;
     }
-    if (__builtin_expect(func_0001B688(obj->file, (SfEntryRef *) entry, out) != 0, 0)) {
+    if (func_0001B688(obj->file, (SfEntryRef *) entry, out) != 0) {
         return (s32) 0x80083007;
     }
     r = func_0001CACC(obj->file, (SfEntryRef *) entry, &name, (u32 *) size, &max);
@@ -1387,10 +1388,10 @@ extern "C" s32 func_00011F2C(SfFile *f, const char *key, void **out, s32 *size) 
     u32 max;
     s32 r;
 
-    if (__builtin_expect(func_0001B830(f, key, &entry) != 0, 0)) {
+    if (func_0001B830(f, key, &entry) != 0) {
         return (s32) 0x80083006;
     }
-    if (__builtin_expect(func_0001B688(f, (SfEntryRef *) entry, out) != 0, 0)) {
+    if (func_0001B688(f, (SfEntryRef *) entry, out) != 0) {
         return (s32) 0x80083007;
     }
     r = func_0001CACC(f, (SfEntryRef *) entry, &name, (u32 *) size, &max);
@@ -1437,12 +1438,12 @@ s32 Obj11DB0::Read(u32 idx, void *buf, s32 size) {
     Obj11DB0 *self = this;
     s32 r;
     s32 key, a, b, len;
-    if (__builtin_expect(idx >= 4, 0)) return 0x8008400D;
+    if (unlikely(idx >= 4)) return 0x8008400D;
     r = func_0001B830(self->m08, D_00020530[idx], (s32)&key);
-    if (__builtin_expect(r != 0, 0)) return 0x80083016;
+    if (unlikely(r != 0)) return 0x80083016;
     r = func_0001CACC(self->m08, key, (s32)&a, (s32)&b, (s32)&len);
-    if (__builtin_expect(r != 0, 0)) return 0x80083007;
-    if (__builtin_expect(len < size, 1)) return 0x8008400D;
+    if (r != 0) return 0x80083007;
+    if (likely(len < size)) return 0x8008400D;
     r = func_000187B0(self->m08, key, (s32)buf, size);
     if (r != 0) return 0x80083016;
     return 0;

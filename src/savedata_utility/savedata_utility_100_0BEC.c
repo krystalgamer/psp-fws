@@ -2,6 +2,7 @@
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_utility_decls.h"
 
 #if FW_VERSION < 150
@@ -546,7 +547,7 @@ extern "C" void func_00001BD8(SuPageCtx *arg0) {
         return;
     }
     paf::PhWidget *page = arg0->host->GetView24()->PageRoot((const char *) &D_00024494);
-    if (__builtin_expect(page != NULL, 0)) {
+    if (page != NULL) {
         page->SetTimeout(0x1F9, D_000214A0, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00001C4C, (void *) arg0);
     }
 }
@@ -582,7 +583,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_0BEC", func_00001DE0);
 INCLUDE_ASM("nonmatchings/savedata_utility_100_0BEC", func_00001E88);
 
 extern "C" s32 func_00001F04(s32 job) {
-    if (__builtin_expect(job == 0, 0)) {
+    if (unlikely(job == 0)) {
         return 1;
     }
     return Job_isCanceled(job) != 0;
@@ -680,7 +681,7 @@ extern "C" void func_00001700(Obj1700 *obj, s32 *ev) {
                     ((u8 *)list)[0x1FF] = 0;
                     list->UpdateCameras();
                     paf::PhWidget *root = (paf::PhWidget *)obj->m1C->v24()->PageRoot(kPageListData);
-                    if (__builtin_expect(root != 0, 0)) {
+                    if (root != 0) {
                         func_00004974(root, (SuPageCtx *)obj, false);
                         func_0000A940(root, (SuPageCtx *)obj, (u8)0);
                     }
@@ -698,7 +699,7 @@ extern "C" void func_00001700(Obj1700 *obj, s32 *ev) {
                             func_000142C4(2, false);
                             vsh::Infobar_Close();
                             paf::PhWidget *root = (paf::PhWidget *)obj->m1C->v24()->PageRoot(kPageListData);
-                            if (__builtin_expect(root != 0, 0)) {
+                            if (root != 0) {
                                 func_00004974(root, (SuPageCtx *)obj, false);
                                 func_0000A940(root, (SuPageCtx *)obj, (u8)0);
                             }
@@ -762,7 +763,7 @@ extern "C" void func_00001AA0(SuPageCtx *arg0) {
         return;
     }
     paf::PhWidget *page = arg0->host->GetView24()->PageRoot((const char *) &D_00024494);
-    if (__builtin_expect(page != NULL, 0)) {
+    if (page != NULL) {
         page->SetTimeout(0x1F9, D_0002024C, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00001B88, (void *) arg0);
     }
 }
@@ -778,7 +779,7 @@ extern "C" void func_00001AA0(SuPageCtx *arg0) {
         return;
     }
     paf::PhWidget *page = arg0->host->GetView24()->PageRoot((const char *) &D_00024494);
-    if (__builtin_expect(page != NULL, 0)) {
+    if (page != NULL) {
         page->SetTimeout(0x1F9, D_0001FE98, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00001B14, (void *) arg0);
     }
 }
@@ -895,7 +896,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_0BEC", func_00001FB0);
 INCLUDE_ASM("nonmatchings/savedata_utility_100_0BEC", func_0000233C);
 
 extern "C" s32 func_000023B8(s32 job) {
-    if (__builtin_expect(job == 0, 0)) {
+    if (unlikely(job == 0)) {
         return 1;
     }
     return Job_isCanceled(job) != 0;
@@ -1489,7 +1490,7 @@ s32 func_00002910(struct Sd2738 *o, s32 a, s32 b) {
 #else
     paf::PhWidget *pg = (paf::PhWidget *) v->PageRoot((char const *) &D_00024494);
 #endif
-    if (__builtin_expect(pg != 0, 0)) {
+    if (pg != 0) {
         pg->KillTimerCB(0x32);
         pg->SetInterval(0x32, D_0001F4A8, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00002A50, o);
     }
