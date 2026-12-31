@@ -668,6 +668,7 @@ _ZN3paf7PhXmBar9OnListCb4EPNS_8PhWidgetEPNS_7PhEventEPS0_ = func_000F4BD4;
 _ZN3paf7PhXmBar9OnListCb5EPNS_8PhWidgetEPNS_7PhEventEPS0_ = func_000F4C38;
 _ZN3paf9PhSpinVecIhE6ResizeEi = func_00093294;
 _ZN3paf9PhSpinVecIfE6ResizeEi = func_0009337C;
+func_0008A730 = _ZN9Vec_8A1D86ResizeEi;
 _ZN3paf9PhSpinVecIPNS_8PhWidgetEE6ResizeEi = func_0008A730;
 _ZN3paf7PhSTextC1EPNS_9PhSRenderEi = func_000765C0;
 _ZN3paf7PhSText8SetStyleEii = func_000CE7E4;
@@ -1343,3 +1344,4 @@ func_0002C590 = _ZN12RbTree_2C59011Fn_0002C590EP12RbNode_2C590;
 func_0006DFAC = _ZN12RbTree_6DFAC11Fn_0006DFACEP12RbNode_6DFAC;
 func_000FED10 = _ZN9Obj_FED104DrawEv;
 func_00116584 = _ZN11PhApp1165844DrawEv;
+

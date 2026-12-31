@@ -544,7 +544,7 @@ void func_0008A1C8(VecHeader *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_0E3294", func_0008A730);
 #endif
 
@@ -557,7 +557,7 @@ struct Vec_8A1D8 {
 };
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 void Vec_8A1D8::Resize(s32 new_size) {
     if (new_size < this->size) {
         s32 cap = this->cap;

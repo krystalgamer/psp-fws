@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* compiler[100]: 1.5.1 */
+/* compiler[100,151,152]: 1.5.1 */
 /* cflags[100]: -O2 -frename-registers */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
@@ -203,7 +203,7 @@ extern "C" s32 func_00121674(struct PafCmapObj *arg0, u32 lim, s32 *out) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" s32 func_0012172C(s32 a0, s32 a1) {
     if ((u32) (a0 - 0xE0) < 0x10) {
         return 0;
@@ -213,10 +213,6 @@ extern "C" s32 func_0012172C(s32 a0, s32 a1) {
     }
     return 0x80000100;
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_168A04", func_0012172C);
 #endif
 
 #if FW_VERSION < 200

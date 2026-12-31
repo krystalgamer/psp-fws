@@ -54,6 +54,7 @@ FontMemStream *func_000BECB0(FontLib *lib, s32 mode, const char *path, void *add
 s32 func_000BEEE4(FontLib *lib, s32 mode, FontMemStream *stream);
 u32 func_000BEF7C(FontLib *lib, s32 mode, FontMemStream *stream, void *buf, u32 size, u32 count, s32 *err);
 s32 func_000BF0B4(FontLib *lib, s32 mode, FontMemStream *stream, u32 offset);
+void *func_000C3244(s32 mode, FontMemStream *stream);
 s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 s32 func_000BE2C0(u8);
 #ifdef __cplusplus
@@ -164,9 +165,38 @@ INCLUDE_ASM("nonmatchings/paf_117408", func_000B9D98);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_117408", func_000BC228);
+s32 func_000BC228(FontLib *lib, SceFontStyle *req, s32 *err) {
+    *err = 0;
+    if (lib == NULL) {
+        *err = SCE_FONT_ERROR_INVALID_LIBID;
+    } else if (req == NULL) {
+        *err = SCE_FONT_ERROR_ARG;
+    }
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/paf_117408", func_000BC254);
+s32 func_000BC254(FontLib *lib, SceFontStyle *out, s32 index) {
+    s32 err;
+    s32 count;
+    if (lib == NULL) {
+        return SCE_FONT_ERROR_INVALID_LIBID;
+    }
+    if (out == NULL) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    if (index < 0) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    count = func_000B98DC(lib, &err);
+    if (index >= count) {
+        return err != 0 ? err : SCE_FONT_ERROR_ARG;
+    }
+    if (err != 0) {
+        return err;
+    }
+    *out = lib->fontList[index];
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -666,43 +696,6 @@ s32 func_000BAC4C(FontHandle *font, u16 charCode, SceFontGlyphImage *img, s32 cl
     }
     return 0;
 }
-
-INCLUDE_RODATA("nonmatchings/paf_117408", D_0011EEE0);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_001314E8);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131500);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_0011EF0C);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131528);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_0011EF34);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_0011EF48);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_0011EF5C);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_0013153C);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131548);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131554);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_0013156C);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131578);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131584);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_0013158C);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131594);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_001315A4);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_001315B4);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_001315BC);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_001315C8);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_001315D0);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_001315DC);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_001315EC);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_001315F8);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131608);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131614);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131620);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131634);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131640);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_0013165C);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131668);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_0013167C);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131690);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_0011F0D8);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_0011F0EC);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_001316B8);
 #else
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BA8C0);
 
@@ -899,7 +892,76 @@ block_4:
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION >= 150
+s32 func_000BB0D0(FontFile *file) {
+    if (file->used == 0) {
+        return 0;
+    }
+    if (--file->refCount != 0) {
+        return 0;
+    }
+    switch (file->openMode) {
+    case 1:
+    case 3:
+    case 4:
+        func_000BBF04(file);
+        file->charPointers = NULL;
+        file->charMap = NULL;
+        file->shadowMap = NULL;
+        file->dimTable = NULL;
+        file->xAdjustTable = NULL;
+        file->yAdjustTable = NULL;
+        file->advanceTable = NULL;
+        break;
+    case 0:
+    case 2:
+    default:
+        if (file->charPointers != NULL) {
+            file->lib->free(file->lib->userData, file->charPointers);
+            file->charPointers = NULL;
+        }
+        if (file->charMap != NULL) {
+            file->lib->free(file->lib->userData, file->charMap);
+            file->charMap = NULL;
+        }
+        if (file->shadowMap != NULL) {
+            file->lib->free(file->lib->userData, file->shadowMap);
+            file->shadowMap = NULL;
+        }
+        if (file->dimTable != NULL) {
+            file->lib->free(file->lib->userData, file->dimTable);
+            file->dimTable = NULL;
+        }
+        if (file->xAdjustTable != NULL) {
+            file->lib->free(file->lib->userData, file->xAdjustTable);
+            file->xAdjustTable = NULL;
+        }
+        if (file->yAdjustTable != NULL) {
+            file->lib->free(file->lib->userData, file->yAdjustTable);
+            file->yAdjustTable = NULL;
+        }
+        if (file->advanceTable != NULL) {
+            file->lib->free(file->lib->userData, file->advanceTable);
+            file->advanceTable = NULL;
+        }
+        break;
+    }
+    if (func_000BEEE4(file->lib, file->openMode, file->stream) != 0) {
+        return SCE_FONT_ERROR_FILECLOSE;
+    }
+    file->used = 0;
+    file->lib->numOpenFiles--;
+    return 0;
+}
+
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001314E8);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131500);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_0011EF0C);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131528);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_0011EF34);
+#else
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BB0D0);
+#endif
 
 s32 func_000BB228(struct PafFontSlotBuf *arg0) {
     s32 temp_v0;
@@ -1241,7 +1303,68 @@ INCLUDE_ASM("nonmatchings/paf_117408", func_000BB8B8);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION >= 150
+s32 func_000BBD04(FontFile *file) {
+    s32 err;
+    if (func_000BF0B4(file->lib, file->openMode, file->stream, sizeof(PgfHeader)) != 0) {
+        return SCE_FONT_ERROR_FILESEEK;
+    }
+    switch (file->openMode) {
+    case 1:
+    case 3:
+    case 4: {
+        u8 *p = (u8 *)func_000C3244(file->openMode, file->stream);
+        file->dimTable = (PgfMetric *)p;
+        p += file->header.dimTableLength * sizeof(PgfMetric);
+        file->xAdjustTable = (PgfMetric *)p;
+        p += file->header.xAdjustTableLength * sizeof(PgfMetric);
+        file->yAdjustTable = (PgfMetric *)p;
+        p += file->header.yAdjustTableLength * sizeof(PgfMetric);
+        file->advanceTable = (PgfMetric *)p;
+        break;
+    }
+    case 0:
+    case 2:
+    default:
+        file->dimTable = file->lib->alloc(file->lib->userData, file->header.dimTableLength * sizeof(PgfMetric));
+        file->xAdjustTable = file->lib->alloc(file->lib->userData, file->header.xAdjustTableLength * sizeof(PgfMetric));
+        file->yAdjustTable = file->lib->alloc(file->lib->userData, file->header.yAdjustTableLength * sizeof(PgfMetric));
+        file->advanceTable = file->lib->alloc(file->lib->userData, file->header.advanceTableLength * sizeof(PgfMetric));
+        if (file->dimTable == NULL || file->xAdjustTable == NULL || file->yAdjustTable == NULL || file->advanceTable == NULL) {
+            return SCE_FONT_ERROR_OUT_OF_MEMORY;
+        }
+        if (func_000BEF7C(file->lib, file->openMode, file->stream, file->dimTable, sizeof(PgfMetric), file->header.dimTableLength, &err) < file->header.dimTableLength) {
+            return SCE_FONT_ERROR_FILEREAD;
+        }
+        if (err != 0) {
+            return SCE_FONT_ERROR_FILEREAD;
+        }
+        if (func_000BEF7C(file->lib, file->openMode, file->stream, file->xAdjustTable, sizeof(PgfMetric), file->header.xAdjustTableLength, &err) < file->header.xAdjustTableLength) {
+            return SCE_FONT_ERROR_FILEREAD;
+        }
+        if (err != 0) {
+            return SCE_FONT_ERROR_FILEREAD;
+        }
+        if (func_000BEF7C(file->lib, file->openMode, file->stream, file->yAdjustTable, sizeof(PgfMetric), file->header.yAdjustTableLength, &err) < file->header.yAdjustTableLength) {
+            return SCE_FONT_ERROR_FILEREAD;
+        }
+        if (err != 0) {
+            return SCE_FONT_ERROR_FILEREAD;
+        }
+        if (func_000BEF7C(file->lib, file->openMode, file->stream, file->advanceTable, sizeof(PgfMetric), file->header.advanceTableLength, &err) < file->header.advanceTableLength) {
+            return SCE_FONT_ERROR_FILEREAD;
+        }
+        if (err != 0) {
+            return SCE_FONT_ERROR_FILEREAD;
+        }
+        break;
+    }
+    func_000BBF04(file);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BBD04);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
@@ -1274,7 +1397,133 @@ INCLUDE_ASM("nonmatchings/paf_117408", func_000BBF04);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_117408", func_000C00AC);
+s32 func_000C00AC(FontFile *file) {
+    s32 err;
+    s32 ret;
+    s32 shadowSize;
+    s32 mapSize;
+    s32 pointerSize;
+    file->shadowMap = NULL;
+    file->charMap = NULL;
+    file->charPointers = NULL;
+    if (func_000BF0B4(file->lib, file->openMode, file->stream,
+                      sizeof(PgfHeader) + (file->header.dimTableLength + file->header.xAdjustTableLength + file->header.yAdjustTableLength + file->header.advanceTableLength) * sizeof(PgfMetric)) != 0) {
+        return SCE_FONT_ERROR_FILESEEK;
+    }
+    if (file->revision >= 2) {
+        shadowSize = (file->header.shadowMapLength * file->header.shadowMapBpe + 7) >> 3;
+        shadowSize = ((shadowSize + file->header.shadowMapAlign - 1) / file->header.shadowMapAlign) * file->header.shadowMapAlign;
+    } else {
+        file->header.shadowMapLength = 0;
+        shadowSize = 0;
+    }
+    mapSize = (file->header.charMapLength * file->header.charMapBpe + 7) >> 3;
+    mapSize = ((mapSize + file->header.charMapAlign - 1) / file->header.charMapAlign) * file->header.charMapAlign;
+    pointerSize = (file->header.charPointerLength * file->header.charPointerBpe + 7) >> 3;
+    pointerSize = ((pointerSize + file->header.charPointerAlign - 1) / file->header.charPointerAlign) * file->header.charPointerAlign;
+    switch (file->openMode) {
+    case 1:
+    case 3:
+    case 4: {
+        u8 *p = (u8 *)func_000C3244(file->openMode, file->stream);
+        file->shadowMap = p;
+        p += shadowSize;
+        file->charMap = p;
+        p += mapSize;
+        file->charPointers = p;
+        break;
+    }
+    case 0:
+    case 2:
+    default:
+        file->shadowMap = file->lib->alloc(file->lib->userData, shadowSize);
+        if (file->shadowMap == NULL) {
+            return SCE_FONT_ERROR_OUT_OF_MEMORY;
+        }
+        if (shadowSize > 0) {
+            if (func_000BEF7C(file->lib, file->openMode, file->stream, file->shadowMap, shadowSize, 1, &err) == 0) {
+                ret = SCE_FONT_ERROR_FILEREAD;
+                goto cleanup;
+            }
+        }
+        if (err != 0) {
+            ret = SCE_FONT_ERROR_FILEREAD;
+            goto cleanup;
+        }
+        file->charMap = file->lib->alloc(file->lib->userData, mapSize);
+        if (file->charMap == NULL) {
+            ret = SCE_FONT_ERROR_OUT_OF_MEMORY;
+            goto cleanup;
+        }
+        if (func_000BEF7C(file->lib, file->openMode, file->stream, file->charMap, mapSize, 1, &err) == 0) {
+            ret = SCE_FONT_ERROR_FILEREAD;
+            goto cleanup;
+        }
+        if (err != 0) {
+            ret = SCE_FONT_ERROR_FILEREAD;
+            goto cleanup;
+        }
+        file->charPointers = file->lib->alloc(file->lib->userData, pointerSize);
+        if (file->charPointers == NULL) {
+            ret = SCE_FONT_ERROR_OUT_OF_MEMORY;
+            goto cleanup;
+        }
+        if (func_000BEF7C(file->lib, file->openMode, file->stream, file->charPointers, pointerSize, 1, &err) == 0) {
+            ret = SCE_FONT_ERROR_FILEREAD;
+            goto cleanup;
+        }
+        if (err != 0) {
+            ret = SCE_FONT_ERROR_FILEREAD;
+            goto cleanup;
+        }
+        break;
+    }
+    file->glyphDataOffset = (file->header.dimTableLength + file->header.xAdjustTableLength + file->header.yAdjustTableLength + file->header.advanceTableLength) * sizeof(PgfMetric) + mapSize + pointerSize + shadowSize + sizeof(PgfHeader);
+    return 0;
+cleanup:
+    if (file->shadowMap != NULL) {
+        file->lib->free(file->lib->userData, file->shadowMap);
+        file->shadowMap = NULL;
+    }
+    if (file->charMap != NULL) {
+        file->lib->free(file->lib->userData, file->charMap);
+        file->charMap = NULL;
+    }
+    if (file->charPointers != NULL) {
+        file->lib->free(file->lib->userData, file->charPointers);
+        file->charPointers = NULL;
+    }
+    return ret;
+}
+
+INCLUDE_RODATA("nonmatchings/paf_117408", D_0013153C);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131548);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131554);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_0013156C);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131578);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131584);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_0013158C);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131594);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315A4);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315B4);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315BC);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315C8);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315D0);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315DC);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315EC);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315F8);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131608);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131614);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131620);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131634);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131640);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_0013165C);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131668);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_0013167C);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131690);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_0011F0D8);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_0011F0EC);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001316B8);
 #endif
 
 #if FW_VERSION == 100

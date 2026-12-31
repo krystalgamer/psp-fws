@@ -1,5 +1,5 @@
 /* lang: c++ */
-/* compiler[100]: 1.5.1 */
+/* compiler[100,151,152]: 1.5.1 */
 /* cflags[100]: -O2 -frename-registers */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
@@ -81,7 +81,7 @@ INCLUDE_ASM("nonmatchings/paf_16990C", func_00121B48);
 #endif
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" s32 func_00169970(struct PafPsmf *arg0) {
     s32 r = 0x80615025;
     if (func_0016B084(arg0->avc + 8) != 0) {

@@ -1,4 +1,4 @@
-/* compiler[100]: 1.5.1 */
+/* compiler[100,151,152]: 1.5.1 */
 /* lang: c++ */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
@@ -167,7 +167,7 @@ INCLUDE_RODATA("nonmatchings/paf_168290", D_001A2B84);
 
 INCLUDE_RODATA("nonmatchings/paf_168290", D_001A2BC4);
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" s32 memcmp(const void *, const void *, u32);
 
 extern "C" s32 func_001687AC(const void *p) {
@@ -190,7 +190,7 @@ extern "C" s32 func_001687E0(const char *p) {
     }
     return 0x80615004;
 }
-#elif FW_VERSION >= 151
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_168290", func_001687AC);
 
 INCLUDE_ASM("nonmatchings/paf_168290", func_001687E0);
