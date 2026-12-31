@@ -3444,7 +3444,7 @@ struct Vec_7611C {
 };
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 void Vec_7611C::Resize(s32 new_size) {
     if (new_size < this->size) {
         s32 cap = this->cap;
@@ -3479,7 +3479,7 @@ void Vec_7611C::Resize(s32 new_size) {
 struct V_00076214 { void **d; int n; int cap; };
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_00076548);
 #endif
 

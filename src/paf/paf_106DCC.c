@@ -3695,7 +3695,30 @@ block_7:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Sub_B5D0C {
+    u8 pad00[0x148];
+    s32 f148;
+};
+extern "C" s32 func_000B5D0C(s32 a0, s32 sel) {
+    Sub_B5D0C *p;
+    switch (sel) {
+    case 4:
+        p = *(Sub_B5D0C **)(a0 + 0x280);
+        if (p != 0) return p->f148;
+        return 0;
+    case 5:
+        p = *(Sub_B5D0C **)(a0 + 0x284);
+        if (p != 0) return p->f148;
+        return 0;
+    case 6:
+        p = *(Sub_B5D0C **)(a0 + 0x288);
+        if (p != 0) return p->f148;
+        return 0;
+    }
+    return 0;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B5D0C);
 #endif
 

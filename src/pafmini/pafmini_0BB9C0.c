@@ -914,7 +914,7 @@ extern "C" void func_000BD82C(MState102 *m) {
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BD82C);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" void *func_000BD890(u32 nb, PafMallocState *av) {
     PafMallocChunk *old_top;
     u32 old_size;
@@ -1043,7 +1043,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BD890);
 #define MA_MARK_BIN(av, i) ((av)->binmap[(i) >> 5] |= (1U << ((i) & 31)))
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" void *func_000BDB9C(u32 bytes) {
     PafMallocState *av = D_000E6040;
     u32 nb;
@@ -1262,7 +1262,7 @@ use_top:
 #undef MA_MARK_BIN
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BDB9C);
 #endif
 
@@ -1507,7 +1507,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000EE838);
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE29C);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" void *func_000BE4FC(u32 alignment, u32 bytes) {
     if (alignment <= 8) {
         return func_000BDB9C(bytes);
@@ -1557,11 +1557,11 @@ extern "C" void *func_000BE4FC(u32 alignment, u32 bytes) {
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE4FC);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000D9C68);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" void *func_000EEC10(u32 n_elements, u32 elem_size) {
     u32 *mem = (u32 *)func_000BDB9C(n_elements * elem_size);
     if (mem != 0) {
@@ -1626,7 +1626,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE764);
 #define req2sz_ia(req) (((u32)((req) + 11) < 16) ? 16U : (((u32)((req) + 11)) & ~7U))
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" s32 func_000BE784(s32 n_elements_s, u32 *sizes, s32 opts, s32 chunks_s) {
     u32 n_elements = (u32)n_elements_s;
     void **chunks = (void **)chunks_s;
@@ -1719,7 +1719,7 @@ extern "C" s32 func_000BE784(s32 n_elements_s, u32 *sizes, s32 opts, s32 chunks_
 #undef req2sz_ia
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BE784);
 #endif
 

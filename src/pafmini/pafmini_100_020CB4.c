@@ -2618,7 +2618,24 @@ void func_000275D4(void) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 151 && FW_VERSION < 200
+extern "C" void func_00027C50(PSJSObject *obj) {
+    *(void **) obj = (void *) &D_000FEF30;
+    if (obj->proto.impl != 0) {
+        obj->proto.impl->DecRef();
+    }
+    obj->attrs.~PSJSAttrMap();
+}
+
+extern "C" void func_000273E8(PSJSObject *obj) {
+    *(void **) obj = (void *) &D_000FEF30;
+    if (obj->proto.impl != 0) {
+        obj->proto.impl->DecRef();
+    }
+    obj->attrs.~PSJSAttrMap();
+    PSJSObject::operator delete(obj);
+}
+#elif FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00027C50);
 
 INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_000273E8);
