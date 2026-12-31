@@ -1,6 +1,7 @@
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 /* cst: unmerged */
+/* cst-include: pool */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "netconf_plugin_decls.h"

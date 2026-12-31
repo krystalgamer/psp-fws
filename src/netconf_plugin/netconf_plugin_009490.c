@@ -1,6 +1,7 @@
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 /* cst: unmerged */
+/* cst-include: pool */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "netconf_plugin_decls.h"
@@ -30,6 +31,8 @@ void func_00009490(s32 job, NetconfJobResult *res, s32 arg, s32 err)
 #endif
 
 #if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_00012E78);
+
 INCLUDE_ASM("nonmatchings/netconf_plugin_009490", func_00009490);
 
 void func_0000A1B0(s32 arg0, NcEvent *arg1) {
@@ -42,6 +45,8 @@ void func_0000A1B0(s32 arg0, NcEvent *arg1) {
 #endif
 
 #if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_00012E78);
+
 INCLUDE_ASM("nonmatchings/netconf_plugin_009490", func_00009490);
 
 void func_0000A1B0(s32 arg0, NcEvent *arg1) {
@@ -54,6 +59,8 @@ void func_0000A1B0(s32 arg0, NcEvent *arg1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_0001E538);
+
 INCLUDE_ASM("nonmatchings/netconf_plugin_009490", func_00009490);
 #endif
 
@@ -77,32 +84,22 @@ extern "C" void func_0000952C(paf::PhHandler *arg0) {
 #endif
 
 #if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_00012B20);
+
 INCLUDE_ASM("nonmatchings/netconf_plugin_009490", func_00009F20);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_00012B24);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_009490", func_00009F70);
 
 void func_0000A028(void) {
     func_0000608C();
 }
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_0001E538);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_00012B20);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_00012B24);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_0001E534);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_0001E538);
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_0001E534);
 #endif
 
 #if FW_VERSION < 103
+INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_0001E534);
+
 void func_00009550(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0) {
@@ -113,6 +110,8 @@ void func_00009550(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_00012E7C);
+
 INCLUDE_ASM("nonmatchings/netconf_plugin_009490", func_00009550);
 #endif
 
@@ -133,6 +132,10 @@ void func_00009594(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_00012E80);
+#endif
+
 #if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/netconf_plugin_009490", func_00009594);
 #endif
@@ -141,20 +144,4 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_009490", func_00009594);
 void func_00009640(void) {
     func_0000608C();
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_00012E78);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_00012E7C);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_00012E80);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_00012E78);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_00012E7C);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_00012E80);
 #endif
