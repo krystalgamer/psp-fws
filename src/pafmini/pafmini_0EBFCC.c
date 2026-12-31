@@ -1,4 +1,4 @@
-/* compiler[100,150,151,152]: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
 /* cflags[100,150,151,152]: -O2 -mext */
 /* cflags: -O2 -mext */
 #include "common.h"
@@ -40,16 +40,23 @@ s32 func_000EBFCC(u32 *dst, s32 a1, s32 width, s32 rows, s32 pitch, s32 lines) {
     return r;
 }
 
+#if FW_VERSION >= 151
+struct UnalignedU32 { u32 v; } __attribute__((packed));
+static inline u32 ReadLE32(const u8 *p, int i) {
+    return ((const struct UnalignedU32 *)(p + i))->v;
+}
+#else
 static inline u32 ReadLE32(const u8 *p, int i) {
     u32 lo = (p[i + 1] << 8) | p[i];
     return (p[i + 3] << 24) | ((p[i + 2] << 16) | lo);
 }
+#endif
 
 
 /* 4bpp PNG rows straight into a swizzled texture; w, size and src are reused as locals */
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 s32 func_000EC124(u32 *dst, u8 *src, s32 w, s32 h) {
     u32 *d = dst;
     u8 buf[((w + 1) / 2 + 1) * h + 15];
@@ -64,6 +71,28 @@ s32 func_000EC124(u32 *dst, u8 *src, s32 w, s32 h) {
     size = 1;
     do {
         src = buf + size;
+#if FW_VERSION >= 151
+        do {
+            u32 v0 = ((const struct UnalignedU32 *)src)[0].v;
+            u32 v1 = ((const struct UnalignedU32 *)src)[1].v;
+            u32 v2 = ((const struct UnalignedU32 *)src)[2].v;
+            u32 v3 = ((const struct UnalignedU32 *)src)[3].v;
+            v0 = __builtin_allegrex_bitrev(v0);
+            v1 = __builtin_allegrex_bitrev(v1);
+            v2 = __builtin_allegrex_bitrev(v2);
+            v3 = __builtin_allegrex_bitrev(v3);
+            src += w;
+            v0 = __builtin_allegrex_wsbw(v0);
+            v1 = __builtin_allegrex_wsbw(v1);
+            v2 = __builtin_allegrex_wsbw(v2);
+            v3 = __builtin_allegrex_wsbw(v3);
+            d[0] = v0;
+            d[1] = v1;
+            d[2] = v2;
+            d[3] = v3;
+            d += 4;
+        } while (src < end);
+#else
         do {
             u32 v0 = ReadLE32(src, 0);
             u32 v1 = ReadLE32(src, 4);
@@ -84,6 +113,7 @@ s32 func_000EC124(u32 *dst, u8 *src, s32 w, s32 h) {
             d[3] = v3;
             d += 4;
         } while (src < end);
+#endif
         size += 16;
     } while (size < w);
     return 0;
@@ -125,7 +155,7 @@ s32 func_000EC578(u8 *, u8 *, u8 *, u32 *, u8 **);
 s32 func_000EC670(u8 *, s32, u8 *, u8 **);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_0EBFCC", func_000EC124);
 
 INCLUDE_ASM("nonmatchings/pafmini_0EBFCC", func_000EC304);

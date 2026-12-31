@@ -13,7 +13,7 @@ typedef struct {
     void *unk28;
 } MeAuBuf;
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern SceUID D_00001A34;
 s32 sceKernelWaitEventFlag(SceUID evid, u32 bits, u32 wait, u32 *outBits, u32 *timeout);
 
@@ -64,16 +64,16 @@ s32 sceMeWrapper_driver_D1EA3DFD(s32 cmd, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5
     return ret;
 }
 
-void sceMeWrapper_driver_04AFF68E(void) {
-    sceKernelWaitSema(D_00001A30, 1, NULL);
+s32 sceMeWrapper_driver_04AFF68E(void) {
+    return sceKernelWaitSema(D_00001A30, 1, NULL);
 }
 
-void sceMeWrapper_driver_B97B15D7(void) {
-    sceKernelSignalSema(D_00001A30, 1);
+s32 sceMeWrapper_driver_B97B15D7(void) {
+    return sceKernelSignalSema(D_00001A30, 1);
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_00001498(void) {
     volatile s32 *rpc;
     s32 addr;
@@ -112,14 +112,14 @@ s32 func_00001200(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00001624(s32 unused, SceUID *evf) {
     sceKernelSetEventFlag(*evf, 1);
     return -1;
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 sceMeWrapperInit(void) {
     *(volatile s32 *)0xBFC00710 = (s32)sceSysregPllGetFrequency();
     func_00001070();
@@ -137,7 +137,7 @@ s32 sceMeWrapperInit(void) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 sceMeWrapperEnd(void) {
     sceSysregVmeResetEnable();
     sceSysregAvcResetEnable();
@@ -148,7 +148,7 @@ s32 sceMeWrapperEnd(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_000015EC(s32 ev_id, char *ev_name, s32 *param) {
     switch (ev_id) {
     case 0x400B:
@@ -191,7 +191,14 @@ s32 func_000012D8(s32 ev_id) {
 }
 #endif
 
+#if FW_VERSION < 201
+/* the import stub that follows the boot code */
 #if FW_VERSION == 100
+#define ME_BOOT_END sceKernelRegisterIntrHandler
+#else
+#define ME_BOOT_END sceKernelCpuSuspendIntr
+extern s32 sceKernelCpuSuspendIntr(void);
+#endif
 extern char meBootPatchHw[];
 extern char meBootPatchHi[];
 extern void func_00001918(void);
@@ -206,7 +213,7 @@ extern s32 sceKernelRegisterIntrHandler(s32, s32, void *, void *, void *);
 s32 func_00001368(void) {
     u32 hi, lo;
     u32 image = __builtin_allegrex_ins(0x80000000, sceKernelGetMEeDramSaveAddr(), 0, 29);
-    memcpy((void *)0xBFC00040, func_00001918, (u32)sceKernelRegisterIntrHandler - (u32)func_00001918);
+    memcpy((void *)0xBFC00040, func_00001918, (u32)ME_BOOT_END - (u32)func_00001918);
     *(volatile u32 *)((u32)meBootPatchHw - (u32)func_00001918) |= *(volatile u32 *)0xBC100040 & 3;
     hi = (u32)meBootPatchHi;
     lo = hi + 4;
@@ -219,20 +226,26 @@ s32 func_00001368(void) {
     sceSysregMeResetDisable();
     sceSysregVmeResetDisable();
     sceSysregAvcResetDisable();
+#if FW_VERSION > 100
+    sceMePowerControlAvcPower(*(volatile s32 *)0xBFC00718);
+#endif
+#if FW_VERSION >= 152
+    while (*(volatile s32 *)0xBFC00700 == -3)
+        ;
+    sceDdrFlush(8);
+#endif
     return 0;
 }
 
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/me_wrapper_b", func_00001368);
-#endif
-
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 
 s32 func_0000145C(void) {
+#if FW_VERSION < 152
     while (*(volatile s32 *)0xBFC00700 == -3)
         ;
+#endif
     sceMeWrapper_driver_B97B15D7();
     *(volatile s32 *)0xBFC00700 = 0;
     return 0;
