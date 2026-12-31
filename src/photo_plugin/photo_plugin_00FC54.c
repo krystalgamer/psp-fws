@@ -934,7 +934,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_0001307C);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00013244);
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 struct PhRbNode30 {
     PhRbNode30 *parent;
     PhRbNode30 *left;
@@ -1055,14 +1055,6 @@ extern "C" void func_00013428(PhRbTree30 *tree, PhRbNode30 *x) {
 #else
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00013428);
 #endif
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00013444);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_000134F4);
 #endif
 
 #if FW_VERSION == 100

@@ -871,9 +871,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00014E64);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00013B3C);
 
-s32 func_00013E50(SuPair120 *p) {
+s32 func_00013E50(SuRdr *p) {
     s32 ret = 1;
-    if (p->unk11C != p->unk120 || p->unk124 != p->unk128) {
+    if (p->unk11C != p->unk120 || p->size != p->pos) {
         ret = 0;
     }
     return ret;

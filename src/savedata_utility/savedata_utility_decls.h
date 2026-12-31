@@ -414,6 +414,10 @@ public:
     u8 pad55[0x3];
 #endif
     s32 unk58;
+#if FW_VERSION >= 102 && FW_VERSION < 201
+    s32 unk5C;
+    u8 unk60;
+#endif
     Class_000243B0();
     virtual ~Class_000243B0();
 };
@@ -1360,14 +1364,6 @@ typedef struct SuLog {
     s32 (*printf)(const char *fmt, ...);
 } SuLog;
 
-/* two (a, b) pairs compared by func_00012C64 (real type unknown) */
-typedef struct SuPair120 {
-    u8 unk0[0x11C];
-    s32 unk11C;
-    s32 unk120;
-    s32 unk124;
-    s32 unk128;
-} SuPair120;
 
 typedef struct SuRdr {
     u8 unk0[0xC];
@@ -2719,8 +2715,8 @@ extern M2C_UNK D_00028288;
 extern s32 D_00028394;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
 extern M2C_UNK func_00001DE0;
-extern M2C_UNK func_00001F04;
-extern M2C_UNK func_000023B8;
+s32 func_00001F04(s32 job);
+s32 func_000023B8(s32 job);
 extern M2C_UNK func_0000E458;
 extern M2C_UNK func_000124B8;
 extern M2C_UNK func_0001250C;
@@ -2922,7 +2918,7 @@ s32 func_00005D44(SdSaveParam *arg0);
 s32 func_00005DAC(s32, s32);
 void func_00005E30(SuPageWrap *arg0);
 void func_00005E74(SuStateObj *arg0, s32 arg1);
-s32 func_00005E90(SuIoJob *o, s32 fd, s32 c, s32 d, s32 e);
+s32 func_00005E90(SdSaveParam *o, s32 fd, s32 c, s32 d, s32 e);
 void func_00005E9C(SuPageWrap *arg0);
 void func_00005F08(SuPageWrap *arg0);
 s32 func_00005F30(s32, s32, s32);
@@ -2931,14 +2927,14 @@ void func_0000608C(SdSaveEntry *o, SdSaveParam *x, u16 *src);
 void func_000063C0(SuUtil38_271 *arg0, s32 arg1);
 u32 func_000063D4(s32 arg0, SuStateObj *arg1, u32 arg2);
 s32 func_0000641C(s32 a, void *b, s32 type, u32 d, s32 *out);
-s32 func_0000618C(s32 a, u8 *obj, u32 d, u32 *mask);
-s32 func_000062B0(s32 a, u8 *obj, u32 d, u32 *mask);
+s32 func_0000618C(s32 a, SdSaveParam *obj, u32 d, u32 *mask);
+s32 func_000062B0(s32 a, SdSaveParam *obj, u32 d, u32 *mask);
 s32 func_000064D0(s32 a, SuStateObj *obj, s32 type, u32 d, s32 *out);
 void func_0000644C(s32 arg0, s32 arg1);
 void func_00006484(M2C_UNK **arg0);
 s32 func_00006650(void *a, s32 *b, s32 c);
 #if FW_VERSION < 201
-s32 func_000066BC(const char *dirName, u8 *param, s32 *outNeeded);
+s32 func_000066BC(const char *dirName, SdSaveParam *param, s32 *outNeeded);
 #else
 s32 func_000066BC(s32 arg0);
 #endif
@@ -3395,19 +3391,19 @@ s32 func_000125A0(SuRdr *p, void *buf, s32 unused2, s32 unused3);
 void func_000126C0(void *arg0, s32 arg1);
 struct SdMgr12714;
 void func_00012714(struct SdMgr12714 *mgr, s32 job, s32 state);
-s32 func_000127D8(SuPair120 *arg0);
+s32 func_000127D8(SuRdr *arg0);
 s32 func_00012848(s32, s32, s32, s32, s32);
 void func_00012928(struct Unk_func_00012928_0 *arg0);
 s32 func_00012950(SuRdr *p);
 void func_00012B78(SuList *l);
 void func_00012BB4(void **arg0);
 void func_00012C0C(VList *list);
-s32 func_00012C64(SuPair120 *p);
+s32 func_00012C64(SuRdr *p);
 void func_00012C68(Vec12 *arg0, const void * e);
 #if FW_VERSION < 201
 s32 func_00012C98(SuStateObj *arg0, s32 * arg1, s32 * arg2);
 #endif
-s32 func_00012CD0(void *o, char *buf, s32 size);
+s32 func_00012CD0(SuRdr *o, char *buf, s32 size);
 s32 func_00012CF0(SuStateObj *obj);
 s32 func_00012D4C(SuRdr *p, const char *dir);
 s32 func_00012E04(s32, s32, s32, s32);

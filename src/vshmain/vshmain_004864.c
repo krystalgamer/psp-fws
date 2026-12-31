@@ -10,7 +10,7 @@ template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::oper
 template <> void paf::MiconRCPtr<Mp_00009514>::AddRef();
 template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct RbNode_00004864 {
     RbNode_00004864 *parent;
     RbNode_00004864 *left;
@@ -28,7 +28,9 @@ struct RbNode_00004864 {
 struct RbTree_00004864 {
     RbNode_00004864 *root;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00004864(RbTree_00004864 *tree, RbNode_00004864 *x) {
     x->color = 1;
     if (x->left != 0) {

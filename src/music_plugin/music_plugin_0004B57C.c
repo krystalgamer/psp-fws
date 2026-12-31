@@ -82,7 +82,7 @@ static inline s32 setText(char *out, u32 *outLen, const char *text) {
 /* text of an ID3v2 frame; the genre frame (0x30) may hold a number or an abbreviation */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0004B650(const u8 *src, u32 len, s32 frame, u16 version, u32 *outLen, char *out) {
     char num[16];
     u32 i;
@@ -157,10 +157,6 @@ plain:
     sce_paf_private_memcpy(out, src, len);
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004B650);
 #endif
 
 #if FW_VERSION < 201
@@ -1066,4 +1062,9 @@ Class_00060948::Class_00060948(const VStr &s)
 
 Class_00060948::~Class_00060948() {
 }
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* the header words of the next object's first vtable */
+extern "C" const u32 D_000608F0_vtbl_hdr[2] = { 0, 0 };
 #endif

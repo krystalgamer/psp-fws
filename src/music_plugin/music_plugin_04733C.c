@@ -204,20 +204,44 @@ s32 func_00047784(void *arg0, s32 status) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000477E0);
+extern "C" s32 func_000477E0(MusicDec477E0 *arg0, s32 *arg1, s32 *arg2) {
+    s32 temp_v0;
+    s32 var_v1;
 
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_00047858);
+    temp_v0 = func_00047C28((struct Oma47C28 *) arg0);
+    *arg2 = func_000476D8((s32) arg0, temp_v0);
+    var_v1 = 0;
+    if (temp_v0 >= 0) {
+        var_v1 = 1;
+        *arg1 = arg0->unk804C;
+    }
+    return var_v1;
+}
+
+extern "C" s32 func_00047858(MusicDec477E0 *arg0, f32 *arg1, s32 *arg2) {
+    s32 temp_v0;
+    s32 var_v0;
+
+    temp_v0 = func_00047C28((struct Oma47C28 *) arg0);
+    *arg2 = func_000476D8((s32) arg0, temp_v0);
+    var_v0 = 0;
+    if (temp_v0 >= 0) {
+        var_v0 = 1;
+        *arg1 = arg0->unk8060;
+    }
+    return var_v0;
+}
 
 void func_000478CC(s32 arg0, s32 arg1, s32 arg2) {
     func_00047A00((struct Oma47C28 *)arg0, 0, (struct FrameOut47A00 *)arg1, (s32 *)arg2);
 }
 
 void func_000478F0(MusicDec477E0 *a0, s32 a1, s32 a2) {
-    func_00047A00((Oma47C28 *)a0, *(s32 *)((u8 *)a0 + 0x20074) + 1, (FrameOut47A00 *)a1, (s32 *)a2);
+    func_00047A00((Oma47C28 *)a0, a0->unk8068 + 1, (FrameOut47A00 *)a1, (s32 *)a2);
 }
 
 void func_00047928(MusicDec477E0 *a0, s32 a1, s32 a2) {
-    func_00047A00((Oma47C28 *)a0, *(s32 *)((u8 *)a0 + 0x20074) - 1, (FrameOut47A00 *)a1, (s32 *)a2);
+    func_00047A00((Oma47C28 *)a0, a0->unk8068 - 1, (FrameOut47A00 *)a1, (s32 *)a2);
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_0005FCC0);

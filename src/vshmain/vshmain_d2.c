@@ -597,7 +597,9 @@ void func_00010714(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
         }
     }
 }
+#endif
 
+#if FW_VERSION < 201
 // symbol: func_0001F5B0
 #endif
 
@@ -611,11 +613,18 @@ INCLUDE_ASM("nonmatchings/vshmain_d2", func_000127E0);
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_000128C0);
 
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_0001296C);
+#endif
 
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_000129AC);
 #endif
 
 #if FW_VERSION == 102
+extern "C" void func_0001296C(VMap *m);
+extern "C" void func_000129AC(VMap *m) {
+    func_0001296C(m);
+}
+
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_000129C8);
 #endif
 
@@ -644,7 +653,13 @@ struct VmMode {
 };
 struct VmSurfPtr {
     paf::Surface *ptr;
+#if FW_VERSION == 102 || FW_VERSION == 103
+    VmSurfPtr(paf::Surface *p = 0) { func_00010D9C((s32 *)this, (s32)p); }
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+    VmSurfPtr(paf::Surface *p = 0) { func_00013700((s32 *)this, (s32)p); }
+#else
     VmSurfPtr(paf::Surface *p = 0) { func_0000F360((s32 *)this, (s32)p); }
+#endif
     ~VmSurfPtr() {
         if (ptr != 0 && --ptr->refCount <= 0) {
             delete ptr;
@@ -696,12 +711,12 @@ extern "C" VmMode func_000108E4(const VmMode *m, void (*cb)(s32, s32), s32 arg) 
     }
     return prev;
 }
+
+static inline int vm_screen_w() { return 480; }
+static inline int vm_screen_h() { return 272; }
 #endif
 
 #if FW_VERSION == 100
-static inline int vm_screen_w() { return 480; }
-static inline int vm_screen_h() { return 272; }
-
 void func_000109A8(s32, s32) {
     VmMode *m = (VmMode *)&D_0001A9F0;
     m->mode = 0;
@@ -733,7 +748,7 @@ void func_000109A8(s32, s32) {
     u16 align = attr->align;
     void *s = ::operator new(0x78);
     ImageMode mode = attr->mode;
-    ::new (s) paf::Surface(*(paf::SurfacePool **)((u8 *)D_000308B8 + 0x1B4), sz.w, sz.h, mode, (ImageOrder) 2, false, 1);
+    ::new (s) paf::Surface(D_000308B8->unk1B4, sz.w, sz.h, mode, (ImageOrder) 2, false, 1);
     surf = (paf::Surface *) s;
     paf::Surface *sp = surf.ptr;
     ImageOrder order = attr->order;
@@ -821,7 +836,7 @@ void func_00010EDC(s32, VshJob *job, s32, s32 err) {
         u16 align = attr->align;
         void *s = ::operator new(0x78);
         ImageMode mode = attr->mode;
-        ::new (s) paf::Surface(*(paf::SurfacePool **)((u8 *)D_000308B8 + 0x1B4), sz.w, sz.h, mode, (ImageOrder) 1, false, 1);
+        ::new (s) paf::Surface(D_000308B8->unk1B4, sz.w, sz.h, mode, (ImageOrder) 1, false, 1);
         surf = (paf::Surface *) s;
         paf::Surface *sp = surf.ptr;
         ImageOrder order = attr->order;

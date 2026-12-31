@@ -259,7 +259,9 @@ INCLUDE_ASM("nonmatchings/paf_lib_gim_animate", func_0010362C);
 
 #if FW_VERSION == 152
 
-INCLUDE_ASM("nonmatchings/paf_lib_gim_animate", func_00103820_v152);
+int func_00103820_v152(void) {
+    return 1;
+}
 
 #endif
 #if FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260
@@ -268,7 +270,20 @@ INCLUDE_ASM("nonmatchings/paf_lib_gim_animate", func_001536C4);
 
 #endif
 
+#if FW_VERSION == 152
+void func_00103828(void) {
+}
+
+void func_0010385C(SceGimPicture *picture);
+void func_00103C3C(SceGimPicture *picture);
+
+void sceGimPictureActivate(SceGimPicture *picture) {
+    func_0010385C(picture);
+    func_00103C3C(picture);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_lib_gim_animate", func_00103828);
 
 INCLUDE_ASM("nonmatchings/paf_lib_gim_animate", sceGimPictureActivate);
+#endif
 #endif

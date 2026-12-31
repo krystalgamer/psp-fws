@@ -620,7 +620,9 @@ typedef struct SceHttpReq {
     s32 unk48;              /* 0x48 */
     u8 unk4C[HTTP_REQ_V(0x58, 0x5C, 0x5C) - 0x4C];
     s32 from_cache;         /* 0x58 (1.02/1.03: 0x5C) */
-    u8 unk5C[HTTP_REQ_V(0x5C, 0x60, 0x64) - HTTP_REQ_V(0x5C, 0x60, 0x60)];
+#if FW_VERSION >= 103
+    s32 unk5C;              /* 1.03: 0x60 */
+#endif
     char *cache_key;        /* 0x5C (1.02: 0x60, 1.03: 0x64) */
     u8 unk60[HTTP_REQ_V(0x68, 0x6C, 0x70) - HTTP_REQ_V(0x60, 0x64, 0x68)];
     char *path;             /* 0x68 (1.02: 0x6C, 1.03: 0x70) */
