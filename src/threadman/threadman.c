@@ -11200,10 +11200,6 @@ s32 sceKernelSetThreadmanLogHandler(SceThreadmanLogHandler handler, SceThreadman
 INCLUDE_ASM("nonmatchings/threadman", func_0000FCC4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/threadman", func_0000EE44);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/threadman", func_0000EFD8);
 #endif
@@ -11271,6 +11267,57 @@ void func_0000EE3C(void)
 }
 #endif
 
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/threadman", deleteUIDDeferred);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_0000ED74(s32 id, s32 nargs, s32 a0, s32 a1, s32 a2, s32 a3) {
+    s32 intr = sceKernelCpuSuspendIntr();
+
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0, NULL, nargs + 1, id, a0, a1, a2, a3);
+    }
+    sceKernelCpuResumeIntr(intr);
+}
+
+INCLUDE_ASM("nonmatchings/threadman", func_0000EE28);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+void func_0000EE44(void)
+{
+    SceDeferredDelete *node;
+    SceDeferredDelete *done;
+    s32 i;
+    s32 intr;
+
+    while (1) {
+        intr = sceKernelCpuSuspendIntr();
+        node = &g_threadmanInfo.deferredDelete;
+        do {
+            for (i = 0; i < node->count; i++) {
+                SceSysmemUidCB *cb;
+                if (sceKernelGetUIDcontrolBlockWithType(node->uids[i], g_threadmanInfo.uidThreadType, &cb) == 0) {
+                    SceThread *th = UID_CB_TO_DATA(cb, g_threadmanInfo.uidThreadType, SceThread);
+                    func_00012478(th, intr);
+                }
+                sceKernelDeleteUID(node->uids[i]);
+            }
+            done = node;
+            done->count = 0;
+            node = node->next;
+            done->next = NULL;
+            if (done != &g_threadmanInfo.deferredDelete)
+                sceKernelFreeHeapMemory(g_threadmanInfo.heapId, done);
+        } while (node != NULL);
+        g_threadmanInfo.currentThread->status = 4;
+        g_threadmanInfo.nextThread = NULL;
+        func_000007F4(1, 1);
+    }
+}
+#endif
+
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 deleteUIDDeferred(SceUID uid)
 {
@@ -11303,10 +11350,6 @@ s32 deleteUIDDeferred(SceUID uid)
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/threadman", deleteUIDDeferred);
-#endif
-
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 282)
 void func_0000F034(SceThread *thread) {
     u32 prio = thread->currentPriority;
@@ -11336,49 +11379,6 @@ INCLUDE_ASM("nonmatchings/threadman", func_0000F5B4);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_0000ED74(s32 id, s32 nargs, s32 a0, s32 a1, s32 a2, s32 a3) {
-    s32 intr = sceKernelCpuSuspendIntr();
-
-    if (g_threadmanInfo.logHandler != NULL) {
-        g_threadmanInfo.logHandler(0, NULL, nargs + 1, id, a0, a1, a2, a3);
-    }
-    sceKernelCpuResumeIntr(intr);
-}
-
-INCLUDE_ASM("nonmatchings/threadman", func_0000EE28);
-
-void func_0000EE44(void)
-{
-    SceDeferredDelete *node;
-    SceDeferredDelete *done;
-    s32 i;
-    s32 intr;
-
-    while (1) {
-        intr = sceKernelCpuSuspendIntr();
-        node = &g_threadmanInfo.deferredDelete;
-        do {
-            for (i = 0; i < node->count; i++) {
-                SceSysmemUidCB *cb;
-                if (sceKernelGetUIDcontrolBlockWithType(node->uids[i], g_threadmanInfo.uidThreadType, &cb) == 0) {
-                    SceThread *th = UID_CB_TO_DATA(cb, g_threadmanInfo.uidThreadType, SceThread);
-                    func_00012478(th, intr);
-                }
-                sceKernelDeleteUID(node->uids[i]);
-            }
-            done = node;
-            done->count = 0;
-            node = node->next;
-            done->next = NULL;
-            if (done != &g_threadmanInfo.deferredDelete)
-                sceKernelFreeHeapMemory(g_threadmanInfo.heapId, done);
-        } while (node != NULL);
-        g_threadmanInfo.currentThread->status = 4;
-        g_threadmanInfo.nextThread = NULL;
-        func_000007F4(1, 1);
-    }
-}
-
 s32 deleteUIDDeferred(SceUID uid)
 {
     SceDeferredDelete *node = &g_threadmanInfo.deferredDelete;
@@ -12058,9 +12058,203 @@ s32 sceKernelDeleteThread(SceUID thid) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/threadman", sceKernelDeleteThread);
+#if FW_VERSION == 150
+s32 sceKernelDeleteThread(SceUID thid) {
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *uid;
+    SceThread *thread;
+    s32 intr;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
 
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (g_threadmanInfo.currentThread->unk44 != 0) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (thid == 0) {
+        setK1(oldK1);
+        return 0x800201A4;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (sceKernelGetUIDcontrolBlockWithType(thid, g_threadmanInfo.uidThreadType, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020198;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 0x10)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    thread = UID_CB_TO_DATA(cb, g_threadmanInfo.uidThreadType, SceThread);
+    if (thread == g_threadmanInfo.idleThread || thread == g_threadmanInfo.cleanerThread) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020198;
+    }
+    if (thread->status != 0x10 && thread->status != 0x20) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201A4;
+    }
+    if (thread->unk44 != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x11, ra, 1, thid);
+    }
+    func_00001220(8, thread, intr);
+    thread->status = 0;
+    thread->next->prev = thread->prev;
+    thread->prev->next = thread->next;
+    func_00012478(thread, intr);
+    threadmanAssert(sceKernelDeleteUID(thread->uid) == 0, D_000150BC, "sceKernelDeleteThread", FW_VERSION < 150 ? 0x428 : 0x431);
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 151
+s32 sceKernelDeleteThread(SceUID thid) {
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *uid;
+    SceThread *thread;
+    s32 intr;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (g_threadmanInfo.currentThread->unk44 != 0) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (thid == 0) {
+        setK1(oldK1);
+        return 0x800201A4;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (sceKernelGetUIDcontrolBlockWithType(thid, g_threadmanInfo.uidThreadType, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020198;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 0x10)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    thread = UID_CB_TO_DATA(cb, g_threadmanInfo.uidThreadType, SceThread);
+    if (thread == g_threadmanInfo.idleThread || thread == g_threadmanInfo.cleanerThread) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020198;
+    }
+    if (thread->status != 0x10 && thread->status != 0x20) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201A4;
+    }
+    if (thread->unk44 != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x11, ra, 1, thid);
+    }
+    func_00001220(8, thread, intr);
+    thread->status = 0;
+    thread->next->prev = thread->prev;
+    thread->prev->next = thread->next;
+    func_00012478(thread, intr);
+    threadmanAssert(sceKernelDeleteUID(thread->uid) == 0, D_000150BC, "sceKernelDeleteThread", FW_VERSION < 150 ? 0x428 : 0x431);
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+s32 sceKernelDeleteThread(SceUID thid) {
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *uid;
+    SceThread *thread;
+    s32 intr;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (g_threadmanInfo.currentThread->unk44 != 0) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (thid == 0) {
+        setK1(oldK1);
+        return 0x800201A4;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (sceKernelGetUIDcontrolBlockWithType(thid, g_threadmanInfo.uidThreadType, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020198;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 0x10)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    thread = UID_CB_TO_DATA(cb, g_threadmanInfo.uidThreadType, SceThread);
+    if (thread == g_threadmanInfo.idleThread || thread == g_threadmanInfo.cleanerThread) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020198;
+    }
+    if (thread->status != 0x10 && thread->status != 0x20) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201A4;
+    }
+    if (thread->unk44 != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x11, ra, 1, thid);
+    }
+    func_00001220(8, thread, intr);
+    thread->status = 0;
+    thread->next->prev = thread->prev;
+    thread->prev->next = thread->next;
+    func_00012478(thread, intr);
+    threadmanAssert(sceKernelDeleteUID(thread->uid) == 0, D_000150BC, "sceKernelDeleteThread", FW_VERSION < 150 ? 0x428 : 0x431);
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/threadman", sceKernelDeleteThread);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 void func_0000FFA4(u32 *ctx) {
     s32 i;
 
@@ -15061,7 +15255,7 @@ s32 sceKernelDeleteThread(SceUID thid) {
     thread->next->prev = thread->prev;
     thread->prev->next = thread->next;
     func_00012478(thread, intr);
-    threadmanAssert(sceKernelDeleteUID(thread->uid) == 0, D_000150BC, "sceKernelDeleteThread", 0x428);
+    threadmanAssert(sceKernelDeleteUID(thread->uid) == 0, D_000150BC, "sceKernelDeleteThread", FW_VERSION < 150 ? 0x428 : 0x431);
     sceKernelCpuResumeIntr(intr);
     setK1(oldK1);
     return 0;
