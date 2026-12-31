@@ -1718,7 +1718,13 @@ extern "C" void func_0001B7F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B834);
+extern "C" s32 func_0001B834(PhVObj *o, void *job) {
+    o->v28();
+    if (job != NULL && Job_isCanceled(job)) {
+        return 0;
+    }
+    return 1;
+}
 
 extern "C" void func_0001B880(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0 == 0 && arg3 == 1) {
@@ -1728,7 +1734,13 @@ extern "C" void func_0001B880(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AEF0);
+extern "C" s32 func_0001AEF0(PhVObj *o, void *job) {
+    o->v28();
+    if (job != NULL && Job_isCanceled(job)) {
+        return 0;
+    }
+    return 1;
+}
 
 extern "C" void func_0001AF3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0 == 0 && arg3 == 1) {
