@@ -133,7 +133,22 @@ void func_00005EB4(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_00005EB4);
+extern const char D_000205F0[]; /* "page_listdata" */
+void func_00005EB4(void) {
+    SuStateObj *temp_s0;
+    temp_s0 = (SuStateObj *)(D_00020A20);
+    func_0000C524(temp_s0->unk30, 0, (s32) D_000205F0);
+    func_0000C524(temp_s0->unk30, 2, (s32) "savedata_title_text");
+    func_0000C524(temp_s0->unk30, 3, (s32) "detail_text");
+    func_0000C524(temp_s0->unk30, 4, (s32) "detail_sub_text");
+    func_0000C524(temp_s0->unk30, 5, (s32) "mini_title_name");
+    func_0000C524(temp_s0->unk30, 6, (s32) "mini_size");
+    func_0000C524(temp_s0->unk30, 7, (s32) "mini_makedate");
+    func_0000623C((void *) temp_s0, func_00001870((void *) temp_s0));
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_00006838);
 #endif
@@ -959,11 +974,6 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_000075EC);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_00008290);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_000085C0);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_000085C8);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_00008618);
 #endif
 
 #if FW_VERSION == 102
@@ -992,11 +1002,6 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_000075EC);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_00008290);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_000083E4);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_000083EC);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_0000843C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

@@ -108,9 +108,9 @@ void func_000105F0(Class_000201C8 *arg0, s32 * arg1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_0001060C);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00010650);
+Class_00020138::Class_00020138() : unk14(0), unk18(0), unk1C(0), unk24(0), unk50(0), unk51(0), unk52(0), unk53(0) {
+    unk54 = 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -244,7 +244,15 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00010A34);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_0001177C);
 
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 150) && !(FW_VERSION == 103)
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00010BE4);
+#endif
+
+#if FW_VERSION == 103
+void func_00010BE4(void) {
+}
 #endif
 
 #if FW_VERSION < 150

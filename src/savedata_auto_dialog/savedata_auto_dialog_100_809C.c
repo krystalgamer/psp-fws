@@ -342,7 +342,7 @@ void func_000086F8(s32 a0, SuPageCtx *arg1) {
 #endif
 
 #if FW_VERSION == 103
-extern "C" void func_00009404(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern "C" void func_00009404(s32 a, s32 b, s32 c, SuPageCtx *o);
 extern "C" const float D_000204CC;
 extern "C" void func_00002AD0(s32 a);
 
@@ -372,7 +372,7 @@ extern "C" void func_000086F8(s32 a0, SuPageCtx *arg1) {
 #endif
 
 #if FW_VERSION == 102
-extern "C" void func_00009404(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+extern "C" void func_00009404(s32 a, s32 b, s32 c, SuPageCtx *o);
 extern "C" const float D_000209A4;
 extern "C" void func_00002AD0(s32 a);
 
@@ -402,7 +402,11 @@ extern "C" void func_000086F8(s32 a0, SuPageCtx *arg1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_00009404);
+extern "C" void func_00009404(s32 a, s32 b, s32 c, SuPageCtx *o) {
+    func_0000D534(a, o, 0);
+    func_00002AD0(0);
+    func_0000817C((struct Sd817C *) o);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1915,7 +1919,9 @@ s32 func_0000AD8C(SdMgrB084 *mgr, s32 job) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000AD8C);
+s32 func_0000AD8C(SdMgrB084 *mgr, s32 job) {
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201

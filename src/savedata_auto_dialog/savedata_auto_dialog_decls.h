@@ -423,6 +423,9 @@ public:
 /* vtable _ZTV14Class_0001F790 is data (vptr = label - 8 + 8) */
 class Class_0001F790 : public Class_0001FFC8 {
 public:
+#if FW_VERSION == 103
+    s32 unk103_8;
+#endif
     u8 pad8[0x8];
     s8 unk10;
     Class_0001F790(s32 arg1);
@@ -466,6 +469,9 @@ public:
     s32 unk60;
     s32 unk64;
     s32 unk68;
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    s32 unk102_6C;
+#endif
 };
 #endif
 
@@ -672,7 +678,11 @@ public:
     Class_0001F5F8_2();
     virtual ~Class_0001F5F8_2();
     virtual void Print();       /* slot 2: prints the class name ("CFileSdUtil") */
+#if FW_VERSION == 102
+    u8 pad10[0xA38];
+#else
     u8 pad10[0xA28];            /* the object is 0xA38 bytes (operator new size) */
+#endif
 };
 #endif
 
@@ -698,6 +708,10 @@ public:
     u8 unk50;
     u8 unk51;
     u8 unk52;
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    u8 unk53;
+    u8 unk54;
+#endif
 };
 #endif
 
@@ -705,8 +719,14 @@ public:
 /* vtable _ZTV19Class_000201C8_v102 is data (vptr = label - 8 + 8) */
 class Class_000201C8_v102 : public Class_00020138 {
 public:
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    s32 unk58;
+    s32 unk102_5C;
+    u8 unk102_60;
+#else
     u8 pad54[0x4];
     s32 unk58;
+#endif
     Class_000201C8_v102();
     virtual ~Class_000201C8_v102();
 };
@@ -2373,7 +2393,11 @@ void func_000105F0(Class_000201C8 *arg0, s32 * arg1);
 void func_0001060C(...);
 void func_00010930(SuStateObj *arg0, paf::PhHandler * arg1, s32 arg2);
 void func_000109B4(paf::PhWidget * w, paf::PhEvent * e, SuStateObj *o);
+#if FW_VERSION == 103
+void func_00010BE4(void);
+#else
 s32 func_00010BE4(s32 arg0);
+#endif
 void func_00010BEC(...);
 void func_00010CCC(s32 *o, s32 arg1);
 void func_00010D60(SuStateObj *arg0);
@@ -2903,8 +2927,10 @@ extern "C" void func_0000C1B0();
 struct SdMgrB084;
 extern "C" void func_0000B084(struct SdMgrB084 *mgr, s32 job, s32 state);
 extern "C" void InputDevice_PspPad_Lock(void);
-#if FW_VERSION < 201
+#if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
 extern "C" s32 func_0000AD8C(struct SdMgrB084 *mgr, s32 job);
+#elif FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_0000AD8C(SdMgrB084 *mgr, s32 job);
 #else
 s32 func_0000AD8C(void);
 #endif
