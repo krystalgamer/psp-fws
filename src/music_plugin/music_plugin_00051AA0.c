@@ -4,23 +4,7 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00051AA0", func_00055BF0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00051AA0", func_00055C64);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00051AA0", func_00055CD8_h);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00051AA0", func_00051AA0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00051AA0", func_00051B14);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00051AA0", func_00051B88);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 Class_00060CE8_2::~Class_00060CE8_2() {
     delete[] this->f0C;
     delete[] this->f10;

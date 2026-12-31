@@ -1106,8 +1106,6 @@ void func_00013350(PhArrOwner *o) {
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00013350);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_000146DC);
 #endif
 
 #if FW_VERSION < 201

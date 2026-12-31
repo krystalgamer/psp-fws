@@ -39,9 +39,7 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 
 extern "C" void *func_0000EEE0(Str_00003E3C path, s32 *outSize, s32 maxSize);
-#endif
 
-#if FW_VERSION < 201
 s32 VmMainC0::LoadTexture(s32 kind, Str_00003E3C path, s32 maxSize) {
     flags[kind] = 1;
     paf::SurfaceRCPtr<paf::Surface> surf(0);
@@ -175,9 +173,7 @@ store:
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION < 201
 struct MpObjECAC {
     void *vtable;
     s32 refCount;
@@ -312,11 +308,7 @@ Str_0000F020::~Str_0000F020() {
     }
 }
 
-#if FW_VERSION == 100
 VList::VList(const VAlloc &) : count(0) {
-#else
-VList::VList() : count(0) {
-#endif
     VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
 
     this->head = node;
@@ -711,22 +703,16 @@ void func_0000F640(VshMainObj *arg0) {
     arg0->unk00 = (s32)&D_0002ABF0;
     operator delete((void *) ((s32) arg0));
 }
-#endif
 
-#if FW_VERSION < 201
 Class_0002ABF0::~Class_0002ABF0() {
 }
-#endif
 
-#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002ABD0);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002ABE0);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002ABF0);
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_0000FA40(paf::PhInfoList *list);
 #endif
 
@@ -819,7 +805,6 @@ struct VInfoFA40;
 extern "C" void func_0000FA40(paf::PhInfoList *);
 extern "C" void func_0000FB94(paf::PhWidget *list);
 extern "C" void sceVshCommonGui_5D36BCE6(void *, float, float);
-
 #endif
 
 #if FW_VERSION == 100
@@ -884,16 +869,56 @@ extern "C" void func_00014098(paf::PhWidget *w) {
     vsh::ShowButtonNavigation_Back(false);
     vsh::SetButtonNavigationString_Back((const wchar_t *) D_0001A9D4.buf);
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 
 extern "C" void func_000141F4(void) {
     func_00007CF0(1, 4);
     D_00020E80->PageClose(D_0002AC20);
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_00014228);
+#if FW_VERSION == 152
+extern "C" extern char D_0002AC2C[];
+extern "C" s32 func_00016AC4(void *);
+extern "C" s32 func_0001692C(void *);
+extern "C" void func_00014228(paf::PhInfoList *list) {
+    s32 n = func_0001692C(D_0003089C);
+    if (n == 0) return;
+    list->SetItemNum(n);
+    for (s32 i = 0; i < n; i++) {
+        {
+            Str_0000F020 s(scePaf_BB3CBD19(D_0001A9C0, (char *)func_00016AC4(D_0003089C) + i * 0x18, -1));
+            list->vfuncB0(&s, (i << 16) | 0xC8);
+        }
+        {
+            Str_0000F020 s(scePaf_BB3CBD19(D_0001A9C0, D_0002AC2C, -1));
+            list->vfuncB0(&s, (i << 16) | 0xC9);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+extern "C" extern char D_0002AC2C[];
+extern "C" s32 func_00016AC4(void *);
+extern "C" s32 func_0001692C(void *);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+extern "C" void func_00014228(paf::PhInfoList *list) {
+    s32 n = func_0001692C(D_0003089C);
+    if (n == 0) return;
+    list->SetItemNum(n);
+    for (s32 i = 0; i < n; i++) {
+        {
+            Str_0000F020 s(scePaf_BB3CBD19(D_0001A9C0, (char *)func_00016AC4(D_0003089C) + i * 0x18, -1));
+            list->vfuncB0(&s, (i << 16) | 0xC8);
+        }
+        {
+            Str_0000F020 s(scePaf_BB3CBD19(D_0001A9C0, D_0002AC2C, -1));
+            list->vfuncB0(&s, (i << 16) | 0xC9);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -912,7 +937,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC54);
 
 #if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_RODATA("nonmatchings/vshmain_c3", D_000186C8);
-
 #endif
 
 #if FW_VERSION == 102
@@ -948,16 +972,32 @@ extern "C" void func_00011868(paf::PhWidget *w) {
     vsh::ShowButtonNavigation_Back(false);
     vsh::SetButtonNavigationString_Back((const wchar_t *) D_0001A9D4.buf);
 }
-#endif
-
-#if FW_VERSION == 103
 
 extern "C" void func_000119C4(void) {
     func_000074D0(1, 5);
     D_0001A9C0->PageClose(D_0002AC20);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_000119F8);
+extern "C" extern char D_0002AC2C[];
+extern "C" s32 func_00016AC4(void *);
+extern "C" paf::View *D_0001DEE8;
+extern "C" s32 func_0001692C(void *);
+
+extern "C" void func_000119F8(paf::PhInfoList *list) {
+    s32 n = func_0001692C(D_0003089C);
+    if (n == 0) return;
+    list->SetItemNum(n);
+    for (s32 i = 0; i < n; i++) {
+        {
+            Str_0000F020 s(scePaf_BB3CBD19(D_0001DEE8, (char *)func_00016AC4(D_0003089C) + i * 0x18, -1));
+            list->vfuncB0(&s, (i << 16) | 0xC8);
+        }
+        {
+            Str_0000F020 s(scePaf_BB3CBD19(D_0001DEE8, D_0002AC2C, -1));
+            list->vfuncB0(&s, (i << 16) | 0xC9);
+        }
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC20);
 
@@ -966,19 +1006,18 @@ INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC2C);
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_00011B4C);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c3", D_000186C8);
-
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0000FD5C(paf::PhWidget *w) {
     u16 text[8];
 
-    vsh::FormatFileSizeString(reinterpret_cast<wchar_t *>(text), 8, func_0000D8EC(D_0003089C));
+    vsh::FormatFreeSize_KB(reinterpret_cast<wchar_t *>(text), 8, func_0000D8EC(D_0003089C));
     {
         Str_0000F020 s(text);
         w->vfuncB0(&s, 0xC9);
     }
-    vsh::FormatFileSizeString(reinterpret_cast<wchar_t *>(text), 8, func_0000D914(D_0003089C));
+    vsh::FormatFreeSize_KB(reinterpret_cast<wchar_t *>(text), 8, func_0000D914(D_0003089C));
     {
         Str_0000F020 s(text);
         w->vfuncB0(&s, 0x100C9);
@@ -1052,11 +1091,7 @@ extern "C" void func_0000FA40(paf::PhInfoList *list) {
 #if FW_VERSION >= 102
             Str_0000F020 s(scePaf_BB3CBD19(D_0001DEE8, (char *)func_00016AC4(D_0003089C) + i * 0x18, -1));
 #else
-#if FW_VERSION >= 103
-            Str_0000F020 s(scePaf_BB3CBD19(D_0001A9C0, (char *)func_00016AC4(D_0003089C) + i * 0x18, -1));
-#else
             Str_0000F020 s(scePaf_BB3CBD19(D_0001A9C0, (char *)func_00016AC4(D_0003089C) + i * 0x24, -1));
-#endif
 #endif
             list->vfuncB0(&s, (i << 16) | 0xC8);
         }
@@ -1119,12 +1154,20 @@ extern "C" void func_0000FB94(paf::PhWidget *list) {
 void func_0000FD5C(paf::PhWidget *w) {
     u16 text[8];
 
+#if FW_VERSION == 100
     vsh::FormatFileSizeString(reinterpret_cast<wchar_t *>(text), 8, func_0000D8EC(D_0003089C));
+#else
+    vsh::FormatFreeSize_KB(reinterpret_cast<wchar_t *>(text), 8, func_0000D8EC(D_0003089C));
+#endif
     {
         Str_0000F020 s(text);
         w->vfuncB0(&s, 0xC9);
     }
+#if FW_VERSION == 100
     vsh::FormatFileSizeString(reinterpret_cast<wchar_t *>(text), 8, func_0000D914(D_0003089C));
+#else
+    vsh::FormatFreeSize_KB(reinterpret_cast<wchar_t *>(text), 8, func_0000D914(D_0003089C));
+#endif
     {
         Str_0000F020 s(text);
         w->vfuncB0(&s, 0x100C9);
@@ -1162,9 +1205,11 @@ void func_0000FEF8(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) {
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000FEF8);
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00014D54_v150(paf::PhWidget *page, s32, s32);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_0000FEF8(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) {
     if (D_0003089C->unk70 != 0) {
         sceVshCommonGui_61A1FA3A(D_0003089C->unk70, 0.0f, 0.0f);
@@ -1175,38 +1220,7 @@ void func_0000FEF8(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) {
 }
 #endif
 
-#if FW_VERSION == 151
-extern "C" s32 func_00014D54_v150(paf::PhWidget *page, s32, s32);
-#endif
-
-#if FW_VERSION == 150
-extern "C" s32 func_00014D54_v150(paf::PhWidget *page, s32, s32);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
-void func_0000FEF8(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) {
-    if (D_0003089C->unk70 != 0) {
-        sceVshCommonGui_61A1FA3A(D_0003089C->unk70, 0.0f, 0.0f);
-    }
-    D_0001A9C0->PageClose(D_0002AC20);
-    func_00014D54_v150((paf::PhWidget *) D_0001A9C0->PageRoot(D_000186C8), 0, 0);
-    func_0001228C((s32) D_0003089C, 0);
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000FF64);
-
-void func_0000FFCC(void) {
-    func_0000FF64(1, 0xFFFF);
-}
-
-void func_0000FFEC(void) {
-    func_0000FF64(0, 0xFFFF);
-}
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* constructed and destroyed by this TU's static initialization (the back-button label) */
 
 Str_0000F020 D_0001A9D4;

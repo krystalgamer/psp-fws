@@ -109,13 +109,53 @@ extern "C" s32 func_00047A00(Oma47C28 *obj, s32 frameIdx, FrameOut47A00 *out, s3
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
+extern "C" u8 *func_000590E4(void *, u32, u32, u32, s32 *);
+
+extern "C" s32 func_00047A00(Oma47C28 *obj, s32 frameIdx, FrameOut47A00 *out, s32 *outErr) {
+    s32 r = func_00047C28(obj);
+    *outErr = func_000476D8((s32)obj, r);
+    if (r < 0) {
+        return 0;
+    }
+    if (frameIdx < 0 || frameIdx >= (s32)obj->unk8054) {
+        *outErr = 5;
+        return 0;
+    }
+    u32 off = frameIdx * obj->unk8048 + obj->unk8038 + obj->unk803C;
+    obj->unk8068 = frameIdx;
+    s32 status;
+    u8 *src = func_000590E4(obj->base4, off, obj->unk8048, 0, &status);
+    if (status != 0x1000) {
+        *outErr = func_0004771C(obj, status);
+        return 0;
+    }
+    if (obj->unk8040 == 0x4002900) {
+        u8 *dst = out->buf;
+        for (u32 i = 0; i < obj->unk8048; ) {
+            dst[i] = src[i + 1];
+            i++;
+            dst[i] = src[i - 1];
+            i++;
+        }
+    } else {
+        sce_paf_private_memcpy(out->buf, src, obj->unk8048);
+    }
+    out->size = obj->unk8048;
+    out->sampleRate = obj->unk8044;
+    out->samplesPerFrame = obj->unk8050;
+    out->msPerFrame = obj->unk8060;
+    out->unk14 = 0;
+    return 1;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00047A00);
 #endif
 
 #if FW_VERSION == 100
 /* codec information (2 bytes) of an ATRAC3+ / 0x10028B9 stream, NULL for the others */
-
 extern "C" u8 *func_00047B98(Oma47C28 *obj, s32 *outLen) {
     if (func_00047C28(obj) < 0) {
         *outLen = 0;
@@ -494,21 +534,13 @@ s32 Oma47C28::Method_48568(const u8 *buf, s32 maxLen, s32 enc) {
     }
     return matched ? val : -1;
 }
-
-#if FW_VERSION >= 152
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004870C);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004870C);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_00047C28(Oma47C28 *obj);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004870C);
-#endif
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 Oma47C28::Method_4870C(s32 *out) {
     *out = 0;
     if (unk8040 == 0xF0000000U) {

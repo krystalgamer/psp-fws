@@ -410,12 +410,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00000784);
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_0001FD08);
 #endif
 
-#if FW_VERSION == 103
-extern "C" s32 func_00011294(s32 arg0);
-extern "C" void func_00007FC8(struct Sd4AF4Obj *obj, s32 arg1);
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_00011294(s32 arg0);
 extern "C" void func_00007FC8(struct Sd4AF4Obj *obj, s32 arg1);
 #endif
@@ -429,11 +424,7 @@ extern "C" s32 func_0000088C(SuStateObj *arg0) {
         func_00008E40(arg0->unk28);
         func_00008E24(arg0->unk28);
     }
-#if FW_VERSION == 102 || FW_VERSION == 103
     return func_00011294(arg0) != 0;
-#else
-    return func_00010BE4(arg0) != 0;
-#endif
 }
 #endif
 
@@ -469,12 +460,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_00000820);
 INCLUDE_ASM("nonmatchings/savedata_utility", func_000008A4);
 #endif
 
-#if FW_VERSION == 152
-extern "C" s32 func_00010BE4(s32 arg0);
-extern "C" void func_00007638(struct Sd4AF4Obj *obj, s32 arg1);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION == 150 || FW_VERSION == 152
 extern "C" s32 func_00010BE4(s32 arg0);
 extern "C" void func_00007638(struct Sd4AF4Obj *obj, s32 arg1);
 #endif
@@ -488,11 +474,7 @@ extern "C" s32 func_000008A4(SuStateObj *arg0) {
         func_00008E40(arg0->unk28);
         func_00008E24(arg0->unk28);
     }
-#if FW_VERSION == 102 || FW_VERSION == 103
-    return func_000124D0(arg0) != 0;
-#else
     return func_00010BE4(arg0) != 0;
-#endif
 }
 #endif
 
@@ -549,27 +531,11 @@ s32 func_000008C0(void *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000B14);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00001C0C(SuPageCtx *arg0, u32 err);
 
 extern "C" void func_00000914(SuPageCtx *arg0) {
-#if FW_VERSION == 102 || FW_VERSION == 103
     func_00001C0C(arg0, 0x8010300B);
-#else
-    func_00001438(arg0, 0x8010300B);
-#endif
-}
-#endif
-
-#if FW_VERSION == 102
-extern "C" void func_00001C0C(SuPageCtx *arg0, u32 err);
-
-extern "C" void func_00000914(SuPageCtx *arg0) {
-#if FW_VERSION == 102
-    func_00001C0C(arg0, 0x8010300B);
-#else
-    func_00001438(arg0, 0x8010300B);
-#endif
 }
 #endif
 
@@ -678,11 +644,7 @@ s32 func_00000B08(struct Unk_func_00000B08_0 *arg0) {
 
 #if FW_VERSION == 100 || FW_VERSION >= 282
 void func_00000B14(SuPageCtx *arg0) {
-#if FW_VERSION == 102 || FW_VERSION == 103
-    func_00001C0C(arg0, 0x8010300B);
-#else
     func_00001438(arg0, 0x8010300B);
-#endif
 }
 #endif
 

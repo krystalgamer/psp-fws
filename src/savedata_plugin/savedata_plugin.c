@@ -499,9 +499,7 @@ s32 Sd064C::Method_64C() {
     new (p) Class_00020CB8((s32)this, 0);
     this->f20 = p;
     if (p == 0) return 0;
-#if FW_VERSION >= 150
-    p = ::operator new(0x20);
-#elif FW_VERSION == 103
+#if FW_VERSION == 103
     p = ::operator new(0x14);
 #else
     p = ::operator new(0x10);

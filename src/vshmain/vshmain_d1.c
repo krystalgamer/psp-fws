@@ -52,7 +52,7 @@ INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0002ACC4);
 INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0002ACD4);
 
 void func_00014A8C(void) {
-    s32 cur;
+    VmBarItem *cur;
 
     D_0003089C->unk57 = 1;
     if (D_0003089C->unk70 != 0) {
@@ -81,7 +81,7 @@ INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0002ACC4);
 INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0002ACD4);
 
 void func_00014A8C(void) {
-    s32 cur;
+    VmBarItem *cur;
 
     D_0003089C->unk57 = 1;
     if (D_0003089C->unk70 != 0) {
@@ -106,7 +106,7 @@ INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0002ACC4);
 INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0002ACD4);
 
 void func_00014A8C(void) {
-    s32 cur;
+    VmBarItem *cur;
 
     D_0003089C->unk57 = 1;
     if (D_0003089C->unk70 != 0) {

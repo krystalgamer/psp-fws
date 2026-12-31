@@ -36,27 +36,6 @@ struct SdPoolBuf {
     u8 used;
 };
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* allocate the buffer pool: count buffers of size bytes (rounded up to 16) */
 extern "C" s32 func_00011AD4(u8 count, u16 reqSize) {
     D_00021CB8 = 0;
@@ -149,12 +128,6 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_00021364);
 #if FW_VERSION == 152
 extern "C" extern const char D_0002292C[];
 
-
-
-
-
-
-
 /* create ms0:/PSP and ms0:/PSP/SAVEDATA when they do not exist */
 extern "C" s32 func_00013040(void) {
     s32 r;
@@ -187,18 +160,6 @@ extern "C" s32 func_00013040(void) {
 
 #if FW_VERSION == 150
 extern "C" extern const char D_0002293C[];
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* create ms0:/PSP and ms0:/PSP/SAVEDATA when they do not exist */
 extern "C" s32 func_00013040(void) {
@@ -514,7 +475,90 @@ fail:
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00014038);
+extern "C" extern u32 D_00022104[];
+extern "C" extern u32 D_000220F4[];
+extern "C" extern u16 D_00022154[];
+struct SfoObj11AB8 {
+    u8 *buf;
+    u32 size;
+    SfFile *sfo;
+    char path[0xEE];
+    u16 flagFA;
+    u8 padFC[8];
+};
+extern "C" s32 func_00014038(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 alloc) {
+    char tmp[0x40];
+    SfFile *sfo = NULL;
+    s32 level;
+    void *entry;
+    u32 sfoSize = 0;
+    u8 *p;
+    s32 i;
+    s32 tlen;
+    SfoObj11AB8 *obj = (SfoObj11AB8 *)func_00013CAC(0x104);
+    if (obj == NULL) {
+        return 0;
+    }
+    func_00016C28((SuSfoData *)obj);
+    if (func_0001C38C(&sfo) < 0) {
+        goto fail;
+    }
+    p = data;
+    for (i = 0; i < 3; i++) {
+        s32 len = func_00015280((const char *)p, D_00021C04[i]);
+        if (func_0001E6A4(sfo, D_00021C24[i], p, D_00022154[i], len, D_00021C04[i]) != 0) {
+            goto fail;
+        }
+        p += D_00021C04[i];
+    }
+    level = data[0x500];
+    if (func_0001E6A4(sfo, D_00021C24[i], &level, D_00022154[i], sizeof(level), D_00021C04[i]) != 0) {
+        goto fail;
+    }
+    func_0001E6A4(sfo, D_00021C24[4], D_000220F4[0], D_00022154[4], D_00022104[0], D_00021C04[4]);
+    if (func_0001E0CC(sfo, D_00021C24[4], &entry) == 0) {
+        func_0001DDBC(sfo, entry, D_00021C04[4]);
+    }
+    func_0001E6A4(sfo, D_00021C24[5], NULL, D_00022154[5], D_00022104[1], D_00021C04[5]);
+    if (func_0001E0CC(sfo, D_00021C24[5], &entry) == 0) {
+        func_0001DDBC(sfo, entry, D_00021C04[5]);
+    }
+    sce_paf_private_sprintf(tmp, "%s", title_v);
+    tlen = sce_paf_private_strlen((s32)tmp) + 1;
+    if (func_0001E6A4(sfo, D_00021C24[6], tmp, D_00022154[6], tlen, D_00021C04[6]) != 0) {
+        goto fail;
+    }
+    if (func_0001E6A4(sfo, D_00021C24[7], NULL, D_00022154[7], D_00022104[3], D_00021C04[7]) != 0) {
+        goto fail;
+    }
+    if (func_0001B628(sfo, &sfoSize) != 0) {
+        goto fail;
+    }
+    if (alloc == 0) {
+        func_0001C2A0(sfo);
+        func_000157E8((SuStateObj *)(obj));
+        return sfoSize;
+    }
+    obj->buf = (u8 *)func_00013CAC(((sfoSize + 15) >> 4) << 4);
+    if (obj->buf == NULL) {
+        goto fail;
+    }
+    obj->size = sfoSize;
+    sce_paf_private_memset(obj->buf + sfoSize, 0, (((sfoSize + 15) >> 4) << 4) - sfoSize);
+    if (func_0001D2A4((char *)obj->buf, obj->size, (s32)sfo) != 0) {
+        goto fail;
+    }
+    func_0001C2A0(sfo);
+    obj->sfo = NULL;
+    func_0001B984(obj->buf, &obj->sfo);
+    sce_paf_private_sprintf(obj->path, "%s", path_v);
+    obj->flagFA = func_00012B50(flag);
+    return (s32)obj;
+fail:
+    func_0001C2A0(sfo);
+    func_000157E8((SuStateObj *)(obj));
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 152
@@ -533,9 +577,7 @@ struct SfoObj11AB8 {
 extern "C" s32 func_00014038(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 alloc) {
     char tmp[0x40];
     SfFile *sfo = NULL;
-#if FW_VERSION >= 103
     s32 level;
-#endif
     void *entry;
     u32 sfoSize = 0;
     u8 *p;
@@ -557,12 +599,8 @@ extern "C" s32 func_00014038(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
         }
         p += D_00021C04[i];
     }
-#if FW_VERSION >= 103
     level = data[0x500];
     if (func_0001E6A4(sfo, D_00021C24[i], &level, D_000230D0[i], sizeof(level), D_00021C04[i]) != 0) {
-#else
-    if (func_0001E6A4(sfo, D_00021C24[i], data + 0x500, D_000230D0[i], 1, D_00021C04[i]) != 0) {
-#endif
         goto fail;
     }
     func_0001E6A4(sfo, D_00021C24[4], D_00023070[0], D_000230D0[4], D_00023080[0], D_00021C04[4]);
@@ -627,9 +665,7 @@ struct SfoObj11AB8 {
 extern "C" s32 func_00014038(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 alloc) {
     char tmp[0x40];
     SfFile *sfo = NULL;
-#if FW_VERSION >= 103
     s32 level;
-#endif
     void *entry;
     u32 sfoSize = 0;
     u8 *p;
@@ -651,12 +687,8 @@ extern "C" s32 func_00014038(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
         }
         p += D_00021C04[i];
     }
-#if FW_VERSION >= 103
     level = data[0x500];
     if (func_0001E6A4(sfo, D_00021C24[i], &level, D_000230E0[i], sizeof(level), D_00021C04[i]) != 0) {
-#else
-    if (func_0001E6A4(sfo, D_00021C24[i], data + 0x500, D_000230E0[i], 1, D_00021C04[i]) != 0) {
-#endif
         goto fail;
     }
     func_0001E6A4(sfo, D_00021C24[4], D_00023080[0], D_000230E0[4], D_00023090[0], D_00021C04[4]);
@@ -721,9 +753,7 @@ struct SfoObj11AB8 {
 extern "C" s32 func_00014038(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 alloc) {
     char tmp[0x40];
     SfFile *sfo = NULL;
-#if FW_VERSION >= 103
     s32 level;
-#endif
     void *entry;
     u32 sfoSize = 0;
     u8 *p;
@@ -745,12 +775,8 @@ extern "C" s32 func_00014038(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
         }
         p += D_00021C04[i];
     }
-#if FW_VERSION >= 103
     level = data[0x500];
     if (func_0001E6A4(sfo, D_00021C24[i], &level, D_00022808[i], sizeof(level), D_00021C04[i]) != 0) {
-#else
-    if (func_0001E6A4(sfo, D_00021C24[i], data + 0x500, D_00022808[i], 1, D_00021C04[i]) != 0) {
-#endif
         goto fail;
     }
     func_0001E6A4(sfo, D_00021C24[4], D_000227A8[0], D_00022808[4], D_000227B8_v103[0], D_00021C04[4]);
@@ -1032,13 +1058,6 @@ s32 func_00012694(const char *dirName, s32 (*isCanceled)(s32), s32 job, u32 blk,
         }
     }
     sceIoDclose(fd);
-#if FW_VERSION >= 150
-    s32 size = blocks * blk;
-    if (withEntries) {
-        size += func_00012624(count, blk);
-    }
-    return size;
-#endif
     if (withEntries) {
         return blocks * blk + func_00012624(count, blk);
     }
@@ -1084,7 +1103,6 @@ extern "C" s32 func_00012694(const char *dirName, s32 (*isCanceled)(s32), s32 jo
 
 /* size of a save in blocks of `blk` bytes: PARAM.SFO, the data file and the four optional files */
 extern "C" s32 func_00013AD8(SdSaveParam *p, u32 blk, u8 withEntries) {
-#if FW_VERSION >= 150
     SceIoStat st;
     s32 ret;
     s32 count = 2;
@@ -1139,51 +1157,6 @@ extern "C" s32 func_00013AD8(SdSaveParam *p, u32 blk, u8 withEntries) {
         return blocks * blk + func_0001393C(count, blk);
     }
     return blocks * blk;
-#else
-    SceIoStat st;
-    s32 count = 2;
-#if FW_VERSION >= 102
-    u32 blocks = (0x1330 + blk - 1) / blk + (p->dataSize + 0x10 + blk - 1) / blk;
-#else
-    u32 blocks = (0x1330 + blk - 1) / blk + (p->dataSize + blk - 1) / blk;
-#endif
-
-    if (p->icon0.buf != 0 && p->icon0.size != 0) {
-        count++;
-        blocks += (p->icon0.size + blk - 1) / blk;
-    } else if (p->icon0.path != 0) {
-        SceIoStat st0;
-        if (sceIoGetstat(p->icon0.path, &st0) == 0) {
-            count++;
-            blocks += (st0.st_size + (blk - 1)) / blk;
-        }
-    }
-    if (p->icon1.buf != 0 && p->icon1.size != 0) {
-        count++;
-        blocks += (p->icon1.size + blk - 1) / blk;
-    } else if (p->icon1.path != 0 && sceIoGetstat(p->icon1.path, &st) == 0) {
-        count++;
-        blocks += (st.st_size + (blk - 1)) / blk;
-    }
-    if (p->pic1.buf != 0 && p->pic1.size != 0) {
-        count++;
-        blocks += (p->pic1.size + blk - 1) / blk;
-    } else if (p->pic1.path != 0 && sceIoGetstat(p->pic1.path, &st) == 0) {
-        count++;
-        blocks += (st.st_size + (blk - 1)) / blk;
-    }
-    if (p->snd0.buf != 0 && p->snd0.size != 0) {
-        count++;
-        blocks += (p->snd0.size + blk - 1) / blk;
-    } else if (p->snd0.path != 0 && sceIoGetstat(p->snd0.path, &st) == 0) {
-        count++;
-        blocks += (st.st_size + (blk - 1)) / blk;
-    }
-    if (withEntries) {
-        return blocks * blk + func_000120BC(count, blk);
-    }
-    return blocks * blk;
-#endif
 }
 #endif
 

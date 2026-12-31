@@ -49,11 +49,11 @@ s32 func_00039020(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_0002F860(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+extern "C" s32 func_0002F860(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (arg0 == 0) {
         return 4;
     }
-    return func_0003A540(arg0, arg1, arg2, arg3);
+    return func_0003A540((struct Obj3A540 *) arg0, arg1, arg2, (s32 *) arg3, arg4);
 }
 #endif
 
@@ -327,21 +327,12 @@ s32 func_0002C4C8(s32 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0002C500(struct Track3B020 *track, TrackInfo *out) {
     if (track == NULL) {
         return 4;
     }
     return func_0003B020(track, out);
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_0002C500(s32 arg0) {
-    if (arg0 == 0) {
-        return 4;
-    }
-    return func_0003B020(arg0);
 }
 #endif
 

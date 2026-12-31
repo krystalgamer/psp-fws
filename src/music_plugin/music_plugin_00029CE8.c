@@ -11,9 +11,7 @@ extern char D_0005DA70[];
 extern char D_0005DA64[];
 extern s32 D_00061828;
 extern "C" void func_00024D58(const char *, s32, const char *, const char *);
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_00029CE8(void) {
     if (func_000208E8(D_00061828, -1) != 0) {
         func_00024D58(D_0005D9C8, 0x9FB, "ms_au_init_play_inf", D_0005DA70);
@@ -54,9 +52,7 @@ extern "C" void func_00029D90(void) {
         func_00024D58(D_0005D9C8, 0xA29, "ms_au_clr_play_inf", D_0005DA64);
     }
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_00029ED4(s32 arg0) {
     return 0;
 }
@@ -545,9 +541,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_0005DD78);
 
 extern s32 D_00061824;
 extern "C" s32 sce_paf_private_printf(const char *, ...);
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0002A5E4(void **arg0, s32 arg1, void *arg2, s32 arg3) {
     s32 r;
     if (D_00061824 > 0) func_000208E8(D_00061824, -1);
@@ -561,9 +555,7 @@ extern "C" s32 func_0002A5E4(void **arg0, s32 arg1, void *arg2, s32 arg3) {
     if (D_00061824 > 0) func_0002088C(D_00061824);
     return r;
 }
-#endif
 
-#if FW_VERSION < 201
 extern s32 D_00061824;
 extern "C" s32 sce_paf_private_printf(const char *, ...);
 
@@ -639,9 +631,9 @@ extern "C" s32 func_0002A748(s32 unused) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 #if FW_VERSION == 150
 extern EventHandler2A748 D_00062578[];
+
 extern "C" s32 func_0002A748(s32 unused) {
     static const char s_fn[] = "ms_au_sub_main";
     static const char s_file[] = "msau/msau_sub_thread.cpp";
@@ -670,8 +662,11 @@ extern "C" s32 func_0002A748(s32 unused) {
     func_000204EC(D_000617F4, 0x100);
     func_000201D0();
 }
-#else
+#endif
+
+#if FW_VERSION == 152
 extern EventHandler2A748 D_00061F10[];
+
 extern "C" s32 func_0002A748(s32 unused) {
     static const char s_fn[] = "ms_au_sub_main";
     static const char s_file[] = "msau/msau_sub_thread.cpp";
@@ -700,7 +695,6 @@ extern "C" s32 func_0002A748(s32 unused) {
     func_000204EC(D_000617F4, 0x100);
     func_000201D0();
 }
-#endif
 #endif
 
 #if FW_VERSION < 201
@@ -848,13 +842,18 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002D2CC);
 
 #if FW_VERSION < 201
 extern "C" char D_0005DDF8[];
+#endif
+
 #if FW_VERSION < 150
 #define D_VT ((char *)&D_0005DE90)
-#elif FW_VERSION == 150
-#define D_VT ((char *)&D_00062798)
-#else
-#define D_VT ((char *)&D_00062130)
 #endif
+
+#if FW_VERSION == 150
+#define D_VT ((char *)&D_00062798)
+#endif
+
+#if FW_VERSION == 152
+#define D_VT ((char *)&D_00062130)
 #endif
 
 #if FW_VERSION < 150
@@ -1279,8 +1278,46 @@ extern "C" Class_0005E548 *func_0002B37C(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002B37C);
+#if FW_VERSION == 103
+extern const char D_00060AE0[16];
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_00060AE0);
+
+extern "C" Class_0005E548 *func_0002B37C(s32 arg0, s32 arg1) {
+    Class_0005E548 *r = 0;
+    if (arg1 == 2) {
+        r = new (operator new(0x1C)) Class_0005E548((s32)D_00060AE0, 1, 1);
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION == 150
+extern const char D_00062788[16];
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_00062788);
+
+extern "C" Class_0005E548 *func_0002B37C(s32 arg0, s32 arg1) {
+    Class_0005E548 *r = 0;
+    if (arg1 == 2) {
+        r = new (operator new(0x1C)) Class_0005E548((s32)D_00062788, 1, 1);
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION == 152
+extern const char D_00062120[16];
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_00062120);
+
+extern "C" Class_0005E548 *func_0002B37C(s32 arg0, s32 arg1) {
+    Class_0005E548 *r = 0;
+    if (arg1 == 2) {
+        r = new (operator new(0x1C)) Class_0005E548((s32)D_00062120, 1, 1);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1326,9 +1363,7 @@ Class_0005DFA0::~Class_0005DFA0() {
         this->unk8C = 0;
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 struct VItem2C38C_150 {
     virtual void v0();
     virtual ~VItem2C38C_150();

@@ -426,25 +426,11 @@ void func_00005DEC(SuStateObj *arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 temp_v0_2;
 
-#if FW_VERSION == 100
     ((Class_000227B8 *) arg0)->Reset(arg1, arg2);
-#else
-    ((SuJobCtx *) arg0)->Reset(arg1, arg2);
-#endif
-#if FW_VERSION == 100
     temp_v0 = (s32) new Class_00021DA8(arg1);
-#else
-    temp_v0 = ((s32) operator new((unsigned int) (0x34)));
-    func_00003D14(temp_v0, arg1);
-#endif
     arg0->unk58 = temp_v0;
     if (temp_v0 != 0) {
-#if FW_VERSION == 100
         temp_v0_2 = (s32) new Class_00022560(arg1);
-#else
-        temp_v0_2 = ((s32) operator new((unsigned int) (0x20)));
-        func_0000F44C(temp_v0_2, arg1);
-#endif
         arg0->unk50 = temp_v0_2;
     }
 }
@@ -456,20 +442,12 @@ void func_00005DEC(SuStateObj *arg0, s32 arg1, s32 arg2) {
     s32 temp_v0_2;
 
     func_000102C4((SuJobCtx *) arg0, arg1, arg2);
-#if FW_VERSION == 100
-    temp_v0 = (s32) new Class_00021DA8(arg1);
-#else
     temp_v0 = ((s32) operator new((unsigned int) (0x34)));
     func_00003D14(temp_v0, arg1);
-#endif
     arg0->unk58 = temp_v0;
     if (temp_v0 != 0) {
-#if FW_VERSION == 100
-        temp_v0_2 = (s32) new Class_00022560(arg1);
-#else
         temp_v0_2 = ((s32) operator new((unsigned int) (0x20)));
         func_0000F44C(temp_v0_2, arg1);
-#endif
         arg0->unk50 = temp_v0_2;
     }
 }
@@ -763,9 +741,6 @@ void func_0000625C(s32 arg0, s32 arg1, SuPageCtx *arg2) {
     func_0000FA70((Sd_FA70 *)arg2->keyTable, 5, str1);
     func_0000FA70((Sd_FA70 *)arg2->keyTable, 6, str2);
     func_0000FA70((Sd_FA70 *)arg2->keyTable, 7, str3);
-#if FW_VERSION >= 150
-    func_0000A9D4(arg2->unk24, 0);
-#endif
 }
 #endif
 

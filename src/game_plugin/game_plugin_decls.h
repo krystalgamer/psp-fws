@@ -1586,7 +1586,6 @@ s32 func_000065B8(void);
 #endif
 void func_00006F48(void);
 void func_00006B84_v150(s32);
-s32 func_00010660(s32);
 s32 sceKernelPowerLock(s32);
 void func_00007024(paf::View *arg0);
 #ifdef __cplusplus

@@ -1371,7 +1371,6 @@ typedef struct SuLog {
     s32 (*printf)(const char *fmt, ...);
 } SuLog;
 
-
 typedef struct SuRdr {
     u8 unk0[0xC];
     char dir[0xE0];
@@ -3437,7 +3436,11 @@ void func_0001330C(void);
 void func_00013328(void);
 void func_00013344(void);
 s32 func_00013388(const char *a, const char *b);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_00013450(SuRdr *p);
+#else
 void func_00013450(struct Unk_func_00013450_0 *arg0, s32 arg1);
+#endif
 #if FW_VERSION < 201
 void func_00013458(SuStateObj *arg0, s32 arg1, s32 arg2);
 #endif
@@ -3604,7 +3607,9 @@ s32 func_00017DD0(const char *pDirName, const char *pFileName, s32 *size);
 s32 func_00017DD8(SfFile *f);
 s32 func_00017F54(s32 arg0, u32 arg1);
 s32 func_00018198(void *buf, SfFile **out);
+#if FW_VERSION != 103
 s32 func_00018498(struct SdDSF_18498 *pDSF, const char *path);
+#endif
 s32 func_000186CC(s32 h, u8 *buf);
 s32 func_000187B0(SfFile *f, SfEntryRef *e, const void *data, u32 size);
 s32 func_00018924(struct SuSfoWrap *obj, const char *key, void **val, s32 *len);
@@ -3629,7 +3634,11 @@ s32 func_00018EE8(void);
 void func_00018F24(SfFile *f, u32 *keySize);
 s32 func_00018F68(void);
 s32 func_00018FC4(void);
+#if FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152
+s32 func_00019048(s32 (*isCanceled)(s32), s32 job);
+#else
 s32 func_00019048(s32 arg0, s32 arg1);
+#endif
 M2C_UNK func_00019318(s32, s32, s32, s32);
 s32 func_0001948C(s32, s32, s32);
 s32 func_00019514(void *fd, void *data, u32 size);

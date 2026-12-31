@@ -6,6 +6,7 @@
 
 /* the double pool of the previous object (func_0000D180, func_0001023C; 1.50: func_0000D09C, func_000100AC;
    1.52: func_0000D064, func_0000FFD0) */
+
 #if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_000615E8);
 
@@ -207,9 +208,7 @@ void *VWStr178::Assign(const u16 *s, s32 n) {
 }
 
 struct VStr178 { char *buf; s32 len; };
-#endif
 
-#if FW_VERSION == 100
 extern "C" void *func_000015C0(struct VStr178 *obj, const char *s, s32 n) {
     if (obj->buf != &PRX_ZERO) {
         sce_paf_private_free2(obj->buf);
@@ -225,13 +224,7 @@ extern "C" void *func_000015C0(struct VStr178 *obj, const char *s, s32 n) {
     obj->len = 0;
     return obj;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000015C0);
-#endif
-
-#if FW_VERSION < 201
 struct VArrE13794 { s32 v; ~VArrE13794() {} };
 struct VArr13794 { VArrE13794 *data; s32 count; s32 capacity; };
 
@@ -418,9 +411,7 @@ extern "C" s32 func_00013A50(u8 *arg0) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00013BB0(s32 arg0, s32 arg1) {
     s32 r;
     switch (arg0) {

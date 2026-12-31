@@ -8,16 +8,7 @@
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0001B58C", func_0001B58C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001B58C", func_0001B5D4);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001B58C", func_0001B61C_h);
-
-#endif
-
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 Class_0005CFA0::~Class_0005CFA0() {
     if (unk408) {
         delete[] unk408;
@@ -67,8 +58,9 @@ rel_path:
     sce_paf_private_strcat(this->buf, p);
     return this->buf;
 }
+#endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_0001B58C", func_0001BD54);
 
 s32 func_0001B800(void) {
@@ -132,7 +124,6 @@ s32 func_0001B9C4(void) {
 void func_0001B9E4(s32 arg0) {
     func_0001BA00(arg0, arg0 + 4);
 }
-#endif
 #endif
 
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */

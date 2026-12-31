@@ -397,9 +397,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00014940);
 s32 SdReadObj::ReadFile(const char *filename, void *buf, u32 bufSize, s32 a4, s32 a5) {
     SdReadObj *self = this;
     s32 fd = -1;
-#if FW_VERSION >= 150
     if ((buf == 0 && bufSize != 0) || (buf != 0 && bufSize == 0)) return (s32)0x8008400D;
-#endif
     if (self == 0) return (s32)0x80082002;
     if (self->m0 == 0 || self->m8 == 0) return (s32)0x8008200E;
     if (buf == 0 || bufSize == 0) return 0;
@@ -429,14 +427,10 @@ s32 SdReadObj::ReadFile(const char *filename, void *buf, u32 bufSize, s32 a4, s3
             r = sceSdCreateList(listCtx, 1, 2, hdr, 0);
             if (r >= 0) {
                 r = sceSdRemoveValue(sdCtx, hdr, 0x10);
-#if FW_VERSION >= 150
                 if (r < 0) {
                     r = (s32)0x80082002;
                     goto close;
                 }
-#else
-                if (r < 0) return (s32)0x80082002;
-#endif
                 s32 readBytes = func_00014C34(fd, (u8 *)buf, (u32)((s32)st.size - 0x10), sdCtx, listCtx, (s32 (*)(void *, f32))a4, (void *)a5);
                 if (readBytes >= 0) {
                     r = sceSdCleanList(listCtx);
@@ -469,9 +463,7 @@ s32 SdReadObj::ReadFile(const char *filename, void *buf, u32 bufSize, s32 a4, s3
     } else {
         r = (s32)0x80082002;
     }
-#if FW_VERSION >= 150
 close:
-#endif
     sceIoClose(fd);
     return r;
 }
@@ -614,7 +606,84 @@ close_ret:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_014188", func_00016CC0);
+s32 SdReadObj::WriteFile(const char *filename, u8 *buf, u32 bufSize, s32 (*cb)(void *, f32), void *cbArg) {
+    SdReadObj *self = this;
+    char path[0x100];
+    u8 mac[0x10];
+    u8 entry[0x20];
+    u8 sdCtx[0x30];
+    u8 listCtx[0x20];
+    u8 hdr[0x10];
+    s32 fd;
+    s32 r;
+    s32 written;
+    s32 len;
+
+    if (self == 0) {
+        return (s32) 0x80082003;
+    }
+    if ((buf == 0 && bufSize != 0) || (buf != 0 && bufSize == 0)) {
+        return (s32) 0x8008400D;
+    }
+    r = ((s32 (*)(const char *)) func_00013D7C)(filename);
+    if (r < 0) {
+        return (s32) 0x80083015;
+    }
+    sce_paf_private_sprintf(path, (void *) D_00025530, self->dir, filename);
+    fd = sceIoOpen(path, self->openFlags | 0x202, 0x1FF);
+    if (fd < 0) {
+        return fd;
+    }
+    sce_paf_private_memcpy(self->name, filename, 0xD);
+    sce_paf_private_memset(hdr, 0, 0x10);
+    r = sceSdCreateList(listCtx, 1, 1, hdr, 0);
+    if (r < 0) {
+        goto err_2003;
+    }
+    r = sceSdSetIndex(sdCtx, 1);
+    if (r < 0) {
+        goto err_2003;
+    }
+    if (sceSdRemoveValue(sdCtx, hdr, 0x10) < 0) {
+        return (s32) 0x80082003;
+    }
+    r = sceIoWrite(fd, hdr, 0x10);
+    if (r != 0x10) {
+        goto close_ret;
+    }
+    written = func_00015064(fd, buf, bufSize, sdCtx, listCtx, cb, cbArg);
+    if (written < 0) {
+        r = written;
+        goto close_ret;
+    }
+    r = sceSdCleanList(listCtx);
+    if (r < 0) {
+        goto err_2003;
+    }
+    sce_paf_private_memset(mac, 0, 0x10);
+    r = sceSdGetLastIndex(sdCtx, mac, 0);
+    if (r < 0) {
+        goto err_2003;
+    }
+    if (sceIoClose(fd) < 0) {
+        return fd;
+    }
+    len = sce_paf_private_strlen(self->name);
+    sce_paf_private_memset(entry, 0, 0x20);
+    sce_paf_private_memcpy(entry, self->name, len);
+    entry[len] = 0;
+    sce_paf_private_memcpy(entry + 0xD, mac, 0x10);
+    r = func_0001523C((SfoCtx14188 *)self, (const char *) entry);
+    if (r != 0) {
+        return (s32) 0x80082003;
+    }
+    return written;
+err_2003:
+    r = (s32) 0x80082003;
+close_ret:
+    sceIoClose(fd);
+    return r;
+}
 #endif
 
 #if FW_VERSION < 250
@@ -843,9 +912,7 @@ extern "C" s32 sceIoChstat(const char *path, void *st, s32 bits);
 
 extern "C" s32 func_00017538(const char *name, s32 *b, s32 slot) {
     char path[0x100];
-#if FW_VERSION >= 150
     SceIoStat st;
-#endif
     s32 fd;
     s32 r;
 
@@ -862,10 +929,8 @@ extern "C" s32 func_00017538(const char *name, s32 *b, s32 slot) {
         return 0x8008400D;
     }
     sce_paf_private_sprintf(path, D_00025560, D_0002556C, name, D_00020560[slot]);
-#if FW_VERSION >= 150
     st.st_mode = 0x11FF;
     sceIoChstat(path, &st, 1);
-#endif
     fd = sceIoOpen(path, 0x202, 0x1FF);
     if (fd < 0) {
         return fd;
@@ -1038,9 +1103,7 @@ extern "C" s32 sceIoChstat(const char *path, void *st, s32 bits);
 
 extern "C" s32 func_00017538(const char *name, s32 *b, s32 slot) {
     char path[0x100];
-#if FW_VERSION >= 150
     SceIoStat st;
-#endif
     s32 fd;
     s32 r;
 
@@ -1057,10 +1120,8 @@ extern "C" s32 func_00017538(const char *name, s32 *b, s32 slot) {
         return 0x8008400D;
     }
     sce_paf_private_sprintf(path, D_00025560, D_0002556C, name, D_00020560[slot]);
-#if FW_VERSION >= 150
     st.st_mode = 0x11FF;
     sceIoChstat(path, &st, 1);
-#endif
     fd = sceIoOpen(path, 0x202, 0x1FF);
     if (fd < 0) {
         return fd;
@@ -1092,70 +1153,6 @@ struct Param163DC {
     s32 w0, w4, w8;
     const char *path;
 };
-extern "C" s32 func_00017654(const char *dir, Param163DC *param, s32 idx, s32 *status) {
-    *status = 2;
-    if (param == 0) return (s32)0x80084002;
-    if (param->path == 0) return (s32)0x8008400D;
-    if (sce_paf_private_memcmp((void *)D_000255C8, (void *)param->path, sce_paf_private_strlen((void *)D_000255C8)) != 0) {
-        return (s32)0x8008400D;
-    }
-    IoStat163DC st;
-    char dstPath[0x100];
-    SceIoStat dstStat;
-    sce_paf_private_snprintf(dstPath, 0xF3, (void *)D_00025560, D_0002556C, dir, D_00020560[idx]);
-    dstStat.st_mode = 0x11FF;
-    sceIoChstat(dstPath, &dstStat, 1);
-    s32 r = sceIoGetstat((void *)param->path, &st);
-    if (r != 0) {
-        *status = 1;
-        return r;
-    }
-    s32 fdIn = sceIoOpen((void *)param->path, 1, 0x124);
-    if (fdIn < 0) {
-        *status = 1;
-        return fdIn;
-    }
-    s32 fdOut = sceIoOpen(dstPath, 0x202, 0x1FF);
-    if (fdOut < 0) {
-        sceIoClose(fdIn);
-        *status = 0;
-        return fdOut;
-    }
-    s32 bufId = func_0001538C();
-    if (bufId < 0) {
-        *status = 2;
-        return bufId;
-    }
-    func_00015374(bufId, 1);
-    s32 chunk = ((BufEnt163DC *)D_000205BC)[bufId].size;
-    s32 fileSize = st.size;
-    if (chunk > fileSize) chunk = fileSize;
-    s32 written = 0;
-    while (written < fileSize) {
-        s32 rd = sceIoRead(fdIn, ((BufEnt163DC *)D_000205BC)[bufId].ptr, chunk);
-        if (rd < 0) {
-            r = rd;
-            *status = 1;
-            goto done;
-        }
-        s32 wr = sceIoWrite(fdOut, ((BufEnt163DC *)D_000205BC)[bufId].ptr, rd);
-        written += wr;
-        if (wr < 0) {
-            r = wr;
-            *status = 0;
-            goto done;
-        }
-        if (written + chunk > fileSize) {
-            chunk = fileSize - written;
-        }
-    }
-    r = 0;
-done:
-    sceIoClose(fdIn);
-    sceIoClose(fdOut);
-    func_00015374(bufId, 0);
-    return r;
-}
 #endif
 
 #if FW_VERSION == 150
@@ -1174,7 +1171,9 @@ struct Param163DC {
     s32 w0, w4, w8;
     const char *path;
 };
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 250
 extern "C" s32 func_00017654(const char *dir, Param163DC *param, s32 idx, s32 *status) {
     *status = 2;
     if (param == 0) return (s32)0x80084002;
@@ -1386,7 +1385,7 @@ s32 func_00015CD4(Class_000202C8 *obj) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 250
 /* close the page on top of the stack and open `page` in its place */
 s32 func_00015D98(Class_000202C8 *obj, const char *page) {
     VStrArray *a = &obj->unk20;
@@ -1424,4 +1423,3 @@ s32 func_00015D98(Class_000202C8 *obj, const char *page) {
     return 0;
 }
 #endif
-

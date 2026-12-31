@@ -37,11 +37,7 @@ SfFile *func_000192AC(s32 a, s32 size) {
         nameSize = size << 5;
         total = total + (entSize + idxSize + nameSize);
     }
-#if FW_VERSION >= 150
-    f = (SfFile *) D_00022580(total);
-#else
     f = (SfFile *) func_0001FB3C(total);
-#endif
     if (f != 0) {
         func_0001FD20(f, 0, total);
         if (a != 0) {
@@ -62,11 +58,7 @@ SfFile *func_000192AC(s32 a, s32 size) {
 }
 #endif
 
-#if FW_VERSION == 152
-extern "C" extern s32 D_00023118;
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION == 150 || FW_VERSION == 152
 extern "C" extern s32 D_00023118;
 #endif
 
@@ -89,11 +81,7 @@ extern "C" SfFile *func_000192AC(s32 a, s32 size) {
         nameSize = size << 5;
         total = total + (entSize + idxSize + nameSize);
     }
-#if FW_VERSION >= 150
     f = (SfFile *) ((void *(*)(u32)) D_00023118)(total);
-#else
-    f = (SfFile *) func_00013748(total);
-#endif
     if (f != 0) {
         func_0001FD20(f, 0, total);
         if (a != 0) {
@@ -469,22 +457,14 @@ s32 func_0001C2A0(SfFile *f) {
                 func_0001EB3C(g, g->entries + i);
             }
         }
-#if FW_VERSION >= 150
-        D_00022584(h);
-#else
         func_0001FBF8(h);
-#endif
         ret = 0;
     }
     return ret;
 }
 #endif
 
-#if FW_VERSION == 152
-extern "C" extern s32 D_0002311C;
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION == 150 || FW_VERSION == 152
 extern "C" extern s32 D_0002311C;
 #endif
 
@@ -506,11 +486,7 @@ extern "C" s32 func_0001C2A0(SfFile *f) {
                 func_0001EB3C(g, g->entries + i);
             }
         }
-#if FW_VERSION >= 150
         ((void (*)(void *)) D_0002311C)(h);
-#else
-        func_00013804(h);
-#endif
         ret = 0;
     }
     return ret;
@@ -1531,7 +1507,6 @@ void *func_0001FFD8(const void *key, const void *base0, s32 nmemb, s32 size, s32
     s32 lim;
     s32 cmp;
     const void *p;
-
 
     lim = (s32)base0;
     base = (const char *)lim;

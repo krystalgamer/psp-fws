@@ -199,7 +199,7 @@
     "D_00006300": "extern s32 D_00006300;",
     "D_00007FD8": "extern void *D_00007FD8[];",
     "D_00007FF8": "extern void *D_00007FF8[];",
-    "D_00008044": "extern void *D_00008044[];",
+    "D_00008044": "#if FW_VERSION < 150 || FW_VERSION >= 200\nextern void *D_00008044[];\n#endif",
     "D_00008064": "extern void *D_00008064[];",
     "D_000080B0": "extern s32 D_000080B0;",
     "D_000080D0": "extern s32 D_000080D0;",

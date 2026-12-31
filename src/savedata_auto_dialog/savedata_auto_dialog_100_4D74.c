@@ -274,23 +274,54 @@ s32 func_000052F4(Sd52F4Obj *obj, s32 arg1) {
             return 0;
         }
     }
-#if FW_VERSION >= 102
-    s32 id = item->unk10;
-    func_00013458((SuStateObj *)obj->unk50, id, 1);
-    obj->unk50->CalcDirSize((s32)obj->unk38, (s32) ((SdSaveEntry *)item->unk1C)->name, id);
-    func_0000BD58((SuStateObj *)obj->unk50, 8);
-#else
     SdSaveEntry *p1c2 = item->unk1C;
     s32 id = item->unk10;
     SdPreviewLoader *w50 = obj->unk50;
     w50->CalcDirSize((s32)obj->unk38, (s32) p1c2->name, id);
-#endif
     return r;
 }
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_000052F4);
+extern "C" s32 func_000052F4(Sd52F4Obj *obj, s32 arg1) {
+    SuPageCtx *o = (SuPageCtx *)(obj->unk38);
+    paf::PhXmList *xm = o->list;
+    void *w20 = o->pageMgr;
+    s32 idx = -1;
+    if (xm->itemCount != 0) {
+        idx = xm->curIndex;
+    }
+    Sd52F4Item *item = (Sd52F4Item *)func_0000FC80((Class_00020098Ex *)w20, idx);
+    if (item == NULL) {
+        return -1;
+    }
+    func_0000E7E0((SdSaveEntry *)item->unk1C);
+    void *p1c = item->unk1C;
+    const char *s = (const char *)func_00009C9C((SuTable10 *)o->table, item->unk10);
+    ((VStr *)((u8 *)p1c + 4))->Assign(s);
+    if (Job_isCanceled(arg1) != 0) {
+        return 0;
+    }
+    func_0000BD58((SuStateObj *)(item), 4);
+    s32 r = ((Sd52F4Vtable *)item->unk1C)->vC();
+    if (r < 0) {
+        func_0000BD58((SuStateObj *)(item), 0x10);
+    } else {
+        if (Job_isCanceled(arg1) != 0) {
+            return 0;
+        }
+        func_00005438((Sd5438Self *)obj->unk38, (Sd5438Item *)item);
+        func_0000BD58((SuStateObj *)(item), 8);
+        if (Job_isCanceled(arg1) != 0) {
+            return 0;
+        }
+    }
+    s32 id = item->unk10;
+    func_0000BD60((SuStateObj *)obj->unk50, id, 1);
+    obj->unk50->CalcDirSize((s32)obj->unk38, (s32) ((SdSaveEntry *)item->unk1C)->name, id);
+    func_0000BD58((SuStateObj *)obj->unk50, 8);
+    return r;
+}
 #endif
 
 #if FW_VERSION < 150

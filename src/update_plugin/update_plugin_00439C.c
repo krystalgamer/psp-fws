@@ -124,13 +124,22 @@ void func_00004714(UpdApp *app, paf::PhWidget *w) {
     w->HideFade(200.0f, 1, 0);
 }
 
+#if FW_VERSION < 201
+void func_00004740(UpdApp *app, void (*cb)(s32, s32, s32, void *), vec4 pos, float t, void *arg) {
 #if FW_VERSION < 150
-void func_00004740(UpdApp *app, void (*cb)(s32, s32, s32, void *), vec4 pos, void *arg, float t) {
     if (app->unk4.count == 0) {
         return;
     }
     VStr *top = app->unk4.data + app->unk4.count;
     paf::PhWidget *w = (paf::PhWidget *) func_00004A80((s32) app, (paf::PhWidget *) app->unk0->PageRoot(top[-1].buf));
+#else
+    VStrArray *stack = &app->unk4;
+    if (stack->count == 0) {
+        return;
+    }
+    app->unk0->PageInactivate(app->unk4.Back().buf);
+    paf::PhWidget *w = (paf::PhWidget *) func_00004A80((s32) app, (paf::PhWidget *) app->unk0->PageRoot(app->unk4.Back().buf));
+#endif
     if ((u8) w->IsTimerCB(1)) {
         return;
     }
@@ -212,7 +221,7 @@ void func_00004BF0(s32 arg0, s32 arg1, s32 arg2, UpdApp *arg3) {
 
 void func_00004C24(UpdApp *app, const char *page, vec4 v, float f) {
     app->unk14.Assign(page);
-    func_00004740(app, func_00004BF0, v, app, f);
+    func_00004740(app, func_00004BF0, v, f, app);
 }
 
 void func_00004C94(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
@@ -221,7 +230,7 @@ void func_00004C94(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 }
 
 void func_00004CC4(UpdApp *p, vec4 v, float f) {
-    func_00004740(p, func_00004C94, v, p, f);
+    func_00004740(p, func_00004C94, v, f, p);
 }
 
 void func_00004D40(UpdApp *app) {

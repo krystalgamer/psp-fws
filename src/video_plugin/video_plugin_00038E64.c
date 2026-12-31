@@ -1373,6 +1373,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003F59C);
 
 #if FW_VERSION == 150
 extern "C" s32 func_0002E6C4(s32 *, s32, s32, s32);
+
 extern "C" s32 func_0003F6C0(EngineState *st, s32 *item) {
     func_0002C600((VideoStateObj *) st->cmdLock);
     EngineItemQueue *queue = &st->queue;
@@ -1400,6 +1401,7 @@ extern "C" s32 func_0003F6C0(EngineState *st, s32 *item) {
 
 #if FW_VERSION == 152
 extern "C" s32 func_0002E6C4(s32 *, s32, s32, s32);
+
 extern "C" s32 func_0003F6C0(EngineState *st, s32 *item) {
     func_0002C600((VideoStateObj *) st->cmdLock);
     EngineItemQueue *queue = &st->queue;
@@ -2320,9 +2322,25 @@ s32 func_0003B37C(VideoStateObj *arg0, s32 arg1) {
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003DDE4);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003B00C);
+extern "C" s32 func_0003B00C(VidQueOwner_68 *owner, s32 arg) {
+    CMsg msg;
+    msg.type = 8;
+    msg.arg0 = arg;
+    msg.arg1 = 0;
+    msg.arg2 = 0;
+    owner->que.Push(&msg);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003B044);
+extern "C" s32 func_0003B044(VidQueOwner_68 *owner, s32 arg) {
+    CMsg msg;
+    msg.type = 9;
+    msg.arg0 = arg;
+    msg.arg1 = 0;
+    msg.arg2 = 0;
+    owner->que.Push(&msg);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003B07C);
 
@@ -4367,7 +4385,6 @@ extern "C" s32 func_0003FB18(EngineState *st, u32 events) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003FBD0);
 
-
 extern "C" bool func_0003FD80(EngineState *st) {
     bool ret = false;
     if (st->seq == st->seqA) {
@@ -4381,7 +4398,6 @@ extern "C" bool func_0003FD80(EngineState *st) {
     }
     return false;
 }
-
 
 extern "C" bool func_0003FDF0(EngineState *st) {
     bool ret = false;
@@ -4709,9 +4725,34 @@ s32 func_00041798(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E6DC);
+extern char D_000451C0[];
+extern char D_000451CC[];
+extern char D_000451D8[];
+extern char D_000451E4[];
+extern char D_000451F4[];
+extern char D_00045204[];
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E79C);
+Class_00045218::Class_00045218()
+    : Class_00043FD0((M2C_UNK) D_000451CC, (M2C_UNK) D_000451C0),
+      m3C(D_000451D8),
+      m44(D_000451E4),
+      m4C(D_000451F4),
+      m5C(D_00045204) {
+    m74 = 0;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    m88 = 0;
+    m8C = 0;
+#else
+    m75 = 0;
+#endif
+    m70 = 0;
+    func_0003F130((VideoStateObj *)&m4C, 1);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    func_0003F130((VideoStateObj *)&m4C, 2);
+#endif
+    m54 = 0;
+    m58 = 0;
+}
 
 extern "C" s32 sceMpegRingbufferDestruct(...);
 
@@ -4747,9 +4788,17 @@ Class_00045218::Class_00045218()
       m4C(D_000451F4),
       m5C(D_00045204) {
     m74 = 0;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    m88 = 0;
+    m8C = 0;
+#else
     m75 = 0;
+#endif
     m70 = 0;
     func_0003F130((VideoStateObj *)&m4C, 1);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    func_0003F130((VideoStateObj *)&m4C, 2);
+#endif
     m54 = 0;
     m58 = 0;
 }
@@ -5003,7 +5052,13 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EA38);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EC28);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003ECCC);
+extern "C" s32 func_0003ECCC(IoWorker3ECCC *worker, s32 fd) {
+    s32 *lock = worker->lock;
+    func_0002C600((VideoStateObj *) lock);
+    worker->fd = fd;
+    func_0002C61C((VideoStateObj *) lock);
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00041E40);
 

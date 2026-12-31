@@ -209,13 +209,37 @@ Class_00060968::~Class_00060968() {}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0004CF60", func_0004D2A0);
+Class_00060968::Class_00060968()
+    : m14(),
+      m4078(&m14),
+      m4084(&m14),
+      m40B0(&m14),
+      m40B4(&m14, &m4084, &m40B0),
+      m40D4((s32) &m40B0),
+      m40DC((s32) &m40B4, (s32) &m40B0),
+      m40E8(&m14, &m40B4),
+      m4120((s32) &m40B4, (s32) &m40E8, (s32) &m40B0),
+      m4130(&m14, &m40B4),
+      m4168((s32) &m40B4, (s32) &m4130, (s32) &m40B0),
+      m4178((s32) &m40DC, (s32) &m4120, (s32) &m4168),
+      m4184((s32) &m14),
+      m418C(-1) {}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004CF60", func_0004D408);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004CF60", func_0004D570);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0004CF60", func_0004D6E0);
+Class_00060968::Class_00060968(s32 arg1)
+    : m14(*(const VStr *) arg1),
+      m4078(&m14),
+      m4084(&m14),
+      m40B0(&m14),
+      m40B4(&m14, &m4084, &m40B0),
+      m40D4((s32) &m40B0),
+      m40DC((s32) &m40B4, (s32) &m40B0),
+      m40E8(&m14, &m40B4),
+      m4120((s32) &m40B4, (s32) &m40E8, (s32) &m40B0),
+      m4130(&m14, &m40B4),
+      m4168((s32) &m40B4, (s32) &m4130, (s32) &m40B0),
+      m4178((s32) &m40DC, (s32) &m4120, (s32) &m4168),
+      m4184((s32) &m14),
+      m418C(-1) {}
 
 Class_00060968::~Class_00060968() {}
 #endif

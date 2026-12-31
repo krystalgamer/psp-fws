@@ -299,11 +299,7 @@ struct ViewHost {
 };
 #endif
 
-#if FW_VERSION == 150
-extern "C" void func_000043C4(s32 a0, SuPageCtx *arg1);
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION == 150 || FW_VERSION == 152
 extern "C" void func_000043C4(s32 a0, SuPageCtx *arg1);
 #endif
 
@@ -335,18 +331,12 @@ run:
             sp.s.buf = (u16 *)&PRX_ZERO;
             sp.s.len = 0;
             sp.s.Assign((const u16 *)txt);
-#if FW_VERSION >= 102
-#if FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION == 100
+            func_0000C784((SuUtilDlg103 *)arg0->unk2C, root->unk1D0, (s32)&sp, 0, (s32)&func_00003F24, 2, 1, (s32)arg0);
+#elif FW_VERSION == 150 || FW_VERSION == 152
             func_0000C784((SuUtilDlg103 *)arg0->unk2C, root->unk1D0, (s32)&sp, 0, (s32)&func_000043C4, 5, 1, (s32)arg0);
 #else
             func_0000C784((SuUtilDlg103 *)arg0->unk2C, root->unk1D0, (s32)&sp, 0, (s32)&func_00003F24, 5, 1, (s32)arg0);
-#endif
-#else
-#if FW_VERSION == 150 || FW_VERSION == 152
-            func_0000C784((SuUtilDlg103 *)arg0->unk2C, root->unk1D0, (s32)&sp, 0, (s32)&func_000043C4, 2, 1, (s32)arg0);
-#else
-            func_0000C784((SuUtilDlg103 *)arg0->unk2C, root->unk1D0, (s32)&sp, 0, (s32)&func_00003F24, 2, 1, (s32)arg0);
-#endif
 #endif
         }
         return;
@@ -776,13 +766,8 @@ void func_00004898(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
             return;
         }
     }
-#if FW_VERSION >= 150
     w->KillTimerCB(0xC8);
-#endif
     func_00004974(w, o, 1);
-#if FW_VERSION < 150
-    w->KillTimerCB(0xC8);
-#endif
 }
 
 INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00005168);
@@ -1035,12 +1020,7 @@ void func_00004898(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
             return;
         }
     }
-#if FW_VERSION >= 150
-    w->KillTimerCB(0xC8);
-#endif
     func_00004974(w, o, 1);
-#if FW_VERSION < 150
     w->KillTimerCB(0xC8);
-#endif
 }
 #endif

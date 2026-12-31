@@ -9,7 +9,11 @@ extern "C" void func_00023ED0(s32, s32);
 struct Obj33030 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    virtual void v20(s32 *, s32 *);
+#else
     virtual s32 v20(s32 *, s32 *);
+#endif
     u8 pad4[0x64];
     s32 queue;
     u8 pad6C[0x300 + LAYOUT_103_M200];

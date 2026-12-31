@@ -62,7 +62,7 @@ segments:
       - [0x9B24, c, savedata_plugin_00932C]
       - [0x9F28, c, savedata_plugin_00CE3C]
       - [0xC708, c, savedata_plugin_00BFE8]
-      - [0xD480, c, savedata_plugin_00CC00]
+      - [0xD3EC, c, savedata_plugin_00CC00]
       - [0xDA28, c, savedata_plugin_00FC10]
       - [0xFDA8, c, savedata_plugin_011C54]
       - [0x1058C, c, savedata_plugin_00FED4]
@@ -95,7 +95,13 @@ segments:
       - { start: 0x20738, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x209D0, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x20C00, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x20C04, type: rodata, name: ctors_a, linker_section: .ctors }
+      - { start: 0x20C08, type: .rodata, name: savedata_plugin_00CE3C, linker_section: .ctors }
+      - { start: 0x20C0C, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0x20C10, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x20C14, type: rodata, name: dtors_a, linker_section: .dtors }
+      - { start: 0x20C18, type: .rodata, name: savedata_plugin_00CE3C, linker_section: .dtors }
+      - { start: 0x20C1C, type: rodata, name: dtors_end, linker_section: .dtors }
       - { start: 0x20C20, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x20C24, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x20C58, .rodata, savedata_plugin]
@@ -104,7 +110,7 @@ segments:
       - [0x21590, .rodata, savedata_plugin_0062DC]
       - [0x21698, .rodata, savedata_plugin_00932C]
       - [0x216A8, .rodata, savedata_plugin_00CE3C]
-      - [0x21758, .rodata, savedata_plugin_00FC10]
+      - [0x21750, .rodata, savedata_plugin_00FC10]
       - [0x21890, .rodata, savedata_plugin_011C54]
       - [0x218F0, .rodata, savedata_plugin_0126DC]
       - [0x21958, .rodata, savedata_plugin_013D04]
@@ -123,6 +129,8 @@ segments:
     bss_size: 0x64
     subsegments:
       - [0x22030, data, savedata_plugin_data]
-      - { start: 0x2220C, type: bss, vram: 0x22190 }
+      - { start: 0x2220C, type: bss, vram: 0x22190, name: bss_22190 }
+      - { start: 0x2220C, type: .bss, vram: 0x221D0, name: savedata_plugin_00CE3C }
+      - { start: 0x2220C, type: bss, vram: 0x221D4, name: bss_221D4 }
   - [0x2220C, bin, elf_trailer]
   - [0x2CFD4]

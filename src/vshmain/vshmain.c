@@ -467,8 +467,35 @@ void func_00000374(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain", func_00000374);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00000374(void) {
+    if (D_000208B4 != 0) {
+        VmIface1A814 *iface = (VmIface1A814 *) D_000208B4->GetInterface(1);
+        if (iface != 0) {
+            iface->unk4();
+            Job_Start(0, (VmJobFunc) func_000002B4, 0, -1, -1, (VmJobDoneFunc) func_00000310);
+        }
+    } else {
+        D_0003032C.PushBack(VCallback(func_00000374));
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" void func_000004C4(void);
+void func_00000374(void) {
+    if (D_0001D934 != 0) {
+        VmIface1A814 *iface = (VmIface1A814 *) D_0001D934->GetInterface(1);
+        if (iface != 0) {
+            func_00000550();
+            func_000004C4();
+            iface->unk4();
+            Job_Start(0, (VmJobFunc) func_000002B4, 0, -1, -1, (VmJobDoneFunc) func_00000310);
+        }
+    } else {
+        D_0003032C.PushBack(VCallback(func_00000374));
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -497,16 +524,34 @@ void func_00000458(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain", func_00000414);
-#endif
-
 #if FW_VERSION < 201
 struct Iface0464 {
     u8 pad[0x2C];
     void (*fn2C)(s32);
+#if FW_VERSION >= 150
+    void *unk30[2];
+    void (*fn38)(s32, s32);
+#else
     void (*fn30)(s32, s32);
+#endif
 };
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" void func_000004C4(void);
+extern "C" void func_00000414(void) {
+    if (D_0001D934 != 0) {
+        Iface0464 *iface = (Iface0464 *) D_0001D934->GetInterface(1);
+        if (iface != 0) {
+            func_00000550();
+            func_000004C4();
+            iface->fn30(D_0001D97C, D_0001D980);
+            Job_Start(0, (VmJobFunc) func_000002B4, 0, -1, -1, (VmJobDoneFunc) func_00000310);
+        }
+    } else {
+        D_0003032C.PushBack(VCallback(func_00000414));
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -527,7 +572,21 @@ extern "C" void func_00000464(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain", func_00000550);
+struct Iface0550 {
+    void *unk0[14];
+    void (*unk38)(s32, s32);
+};
+void func_00000550(void) {
+    if (D_000208B4 != 0) {
+        Iface0550 *iface = (Iface0550 *) D_000208B4->GetInterface(1);
+        if (iface != 0) {
+            iface->unk38(D_0002090C, D_00020910);
+            Job_Start(0, (VmJobFunc) func_000002B4, 0, -1, -1, (VmJobDoneFunc) func_00000310);
+        }
+    } else {
+        D_0003032C.PushBack(VCallback(func_00000550));
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -587,7 +646,22 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_00019A3C);
 
 INCLUDE_RODATA("nonmatchings/vshmain", D_00019A48);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_000004C4);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_000004C4(void) {
+    if (D_0001A810 != 0) {
+        VmIface1A810 *iface = (VmIface1A810 *) D_0001A810->GetInterface(1);
+        if (iface != 0) {
+            if (!(D_0001D988 & 0x100)) {
+                D_0001D988 |= 0x100;
+                iface->unk34(1, 100.0f);
+            }
+        }
+    } else {
+        D_0003033C.PushBack(VCallback(func_000004C4));
+    }
+}
 #endif
 
 #if FW_VERSION < 150
@@ -658,17 +732,31 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_0001C780);
 
 INCLUDE_RODATA("nonmatchings/vshmain", D_0001C7A8);
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00000494);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00000494(void) {
+    if (D_0001A810 != 0) {
+        VmIface1A810 *iface = (VmIface1A810 *) D_0001A810->GetInterface(1);
+        if (iface != 0) {
+            if (!(D_0001D988 & 0x100)) {
+                D_0001D988 |= 0x100;
+                iface->unk34(1, 100.0f);
+            }
+        }
+    } else {
+        D_000208EC.PushBack(VCallback(func_00000494));
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 extern "C" void func_00000524(void) {
     if (D_0001A810 != 0) {
         VmIface1A810 *iface = (VmIface1A810 *) D_0001A810->GetInterface(1);
         if (iface != 0) {
-#if FW_VERSION >= 102
             iface->unk2C(1, 100.0f);
-#else
-            iface->unk34(1, 0.0f);
-#endif
         }
     } else {
         D_0003033C.PushBack(VCallback(func_00000524));
@@ -1716,9 +1804,7 @@ void func_00000DE4(s32 arg) {
             iface->unk0(arg);
         }
     } else {
-#if FW_VERSION == 100
         sce_paf_private_printf("opening plugin not found\n");
-#endif
         D_0003030C.PushBack(arg);
     }
 }
@@ -1912,16 +1998,38 @@ void func_000009C4(void) {
 
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_000009CC);
 #endif
 
-#if FW_VERSION == 103
-extern "C" void func_00000B88(void);
-extern "C" extern s32 D_0001D938;
-extern "C" extern s32 D_0001D930;
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" void func_00000B38(s32 arg0);
+extern const char D_000198CC[]; /* "system_plugin" */
+extern const char D_000198DC[]; /* "flash0:/vsh/resource/system_plugin.rco" */
+extern const char D_00019904[]; /* "main_module" */
+extern const char D_00019910[]; /* "topmenu_plugin" */
+extern const char D_00019920[]; /* "flash0:/vsh/resource/topmenu_plugin.rco" */
+extern const char D_00019948[]; /* "action" */
+extern "C" void func_000009CC(void) {
+    if (D_0001D988 & 8) {
+        return;
+    }
+    paf::View::InitParam param;
+
+    param.name = D_000198CC;
+    param.module = D_000285E4;
+    param.callbacks.unk0 = (void *) func_000131FC;
+    param.callbacks.unk8 = (void *) func_0001349C;
+    param.rco = D_000198DC;
+    {
+        Str_00003E3CLocal key(D_00019904);
+        param.map[key.str] = VMapVal((VMapVal::Type) 0, 0);
+    }
+    param.unk4C = 0xC;
+    paf::View::Load(param, func_00000B38);
+    D_0001D988 |= 8;
+}
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00000B88(void);
 extern "C" extern s32 D_0001D938;
 extern "C" extern s32 D_0001D930;
@@ -1936,7 +2044,35 @@ extern "C" void func_00000B38(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00000B88);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" void func_00000D7C(paf::View *view);
+extern "C" void func_0000A800(void);
+extern "C" void func_00000B88(void) {
+    if (!(D_0001D988 & 1) && !(D_0001D988 & 0x10)) {
+        paf::View::InitParam param;
+
+        param.name = D_00019910;
+        param.module = D_000285E4;
+        param.callbacks.unk0 = (void *) func_00014348;
+        param.callbacks.unk4 = (void *) func_0000A800;
+        param.callbacks.unk8 = (void *) func_00014488;
+        param.rco = D_00019920;
+        param.unk34 = 0x32;
+        param.unk4C = 0xC;
+        {
+            Str_00003E3CLocal key(D_00019948);
+            param.map[key.str] = VMapVal((VMapVal::Type) 0, 1);
+        }
+        paf::View::Load(param, func_00000D7C);
+        D_0001D988 |= 0x10;
+    }
+}
+
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 
 void func_00000DE4(s32 arg) {
     if (D_0001A80C != 0) {
@@ -1945,9 +2081,6 @@ void func_00000DE4(s32 arg) {
             iface->unk0(arg);
         }
     } else {
-#if FW_VERSION == 100
-        sce_paf_private_printf("opening plugin not found\n");
-#endif
         D_0003030C.PushBack(arg);
     }
 }
@@ -1959,11 +2092,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00000DFC);
 INCLUDE_ASM("nonmatchings/vshmain", func_00000FBC);
 #endif
 
-#if FW_VERSION == 103
-extern "C" s32 func_000011B8(void);
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_000011B8(void);
 #endif
 
@@ -2004,31 +2133,88 @@ s32 func_000009AC(void) {
 
 extern "C" {
 extern s32 D_00020918;
-extern s32 D_000208FC;
-void func_00000590(void *);
+extern Arr_00004098 D_000208FC;
 }
 
 extern "C" void func_000009CC(void) {
     D_00020918 |= 0x200;
-    func_00000590(&D_000208FC);
+    func_000005BC(&D_000208FC);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_000009FC);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00000B68(s32 arg0);
+extern const char D_0001C604[]; /* "system_plugin" */
+extern const char D_0001C614[]; /* "flash0:/vsh/resource/system_plugin.rco" */
+extern const char D_0001C63C[]; /* "main_module" */
+extern const char D_0001C648[]; /* "topmenu_plugin" */
+extern const char D_0001C658[]; /* "flash0:/vsh/resource/topmenu_plugin.rco" */
+extern const char D_0001C680[]; /* "action" */
+extern "C" void func_000009FC(void) {
+    if (D_0001D988 & 8) {
+        return;
+    }
+    paf::View::InitParam param;
+
+    param.name = D_0001C604;
+    param.module = D_000285E4;
+    param.callbacks.unk0 = (void *) func_000131FC;
+    param.callbacks.unk8 = (void *) func_0001349C;
+    param.rco = D_0001C614;
+    {
+        Str_00003E3CLocal key(D_0001C63C);
+        param.map[key.str] = VMapVal((VMapVal::Type) 0, 0);
+    }
+    param.unk4C = 0xC;
+    paf::View::Load(param, func_00000B68);
+    D_0001D988 |= 8;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 extern "C" void func_00000BB8(void);
 extern s32 D_000208B0;
 extern s32 D_000208B8;
-extern s32 D_000208EC;
 
 extern "C" void func_00000B68(s32 arg0) {
     D_000208B0 = arg0;
-    func_00000590(&D_000208EC);
+    func_000005BC(&D_000208EC);
     if (D_000208B8 == 1) {
         func_00000BB8();
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00000BB8);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00000DAC(paf::View *view);
+extern "C" void func_0000B2F0(void);
+extern "C" void func_00000BB8(void) {
+    if (!(D_0001D988 & 1) && !(D_0001D988 & 0x10)) {
+        paf::View::InitParam param;
+
+        param.name = D_0001C648;
+        param.module = D_000285E4;
+        param.callbacks.unk0 = (void *) func_00014348;
+        param.callbacks.unk4 = (void *) func_0000B2F0;
+        param.callbacks.unk8 = (void *) func_00014488;
+        param.rco = D_0001C658;
+        param.unk34 = 0x32;
+        param.unk4C = 0xC;
+        {
+            Str_00003E3CLocal key(D_0001C680);
+            param.map[key.str] = VMapVal((VMapVal::Type) 0, 1);
+        }
+        paf::View::Load(param, func_00000DAC);
+        D_0001D988 |= 0x10;
+    }
+}
+
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 void func_00000DE4(s32 arg) {
     if (D_0001A80C != 0) {
@@ -2037,9 +2223,6 @@ void func_00000DE4(s32 arg) {
             iface->unk0(arg);
         }
     } else {
-#if FW_VERSION == 100
-        sce_paf_private_printf("opening plugin not found\n");
-#endif
         D_0003030C.PushBack(arg);
     }
 }
@@ -2276,19 +2459,7 @@ void func_0000328C(void) {
 INCLUDE_ASM("nonmatchings/vshmain", func_0000328C);
 #endif
 
-#if FW_VERSION == 152
-extern "C" void func_00000BB8(void);
-extern "C" void func_00000494(void);
-extern "C" void func_00000524(void);
-#endif
-
-#if FW_VERSION == 151
-extern "C" void func_00000BB8(void);
-extern "C" void func_00000494(void);
-extern "C" void func_00000524(void);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00000BB8(void);
 extern "C" void func_00000494(void);
 extern "C" void func_00000524(void);
@@ -2404,8 +2575,25 @@ void func_000017C4(s32 mode) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain", func_000017C4);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" s32 func_000007EC(s32, s32);
+extern "C" s32 func_0000097C(void);
+extern "C" s32 func_000009A4(void);
+extern "C" void func_000009CC(void);
+void func_000017C4(s32 mode) {
+    D_0001D938 = mode;
+    D_0001D988 = 0;
+    func_00003488();
+    func_0000010C(0);
+    Job_Start(0, func_000007EC, 0, -1, -1, (VmJobDoneFunc) func_00010208);
+    Job_Start(0, (VmJobFunc) func_0000097C, 0, -1, -1, (VmJobDoneFunc) func_0000099C);
+    Job_Start(0, (VmJobFunc) func_000009A4, 0, -1, -1, (VmJobDoneFunc) func_000009C4);
+    func_000009CC();
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

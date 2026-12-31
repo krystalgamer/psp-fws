@@ -49,7 +49,13 @@ s32 func_0001E5E4(VshDims *info) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_d", func_0001E5E4);
+extern "C" s32 func_0001E5E4(VshDims *info) {
+    VshDims *arg;
+
+    sce_paf_private_memset(info, 0, 0x14);
+    arg = info;
+    return sceIoDevctl("ms0:", 0x2425818, &arg, 4, 0, 0) < 0 ? -0x424 : 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

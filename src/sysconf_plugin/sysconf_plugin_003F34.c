@@ -1335,11 +1335,7 @@ void func_00007228(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         if (__builtin_expect(D_0001F31C.unk10 != 0, 1)) {
             D_0001F31C.unk10->unk4();
         }
-#if FW_VERSION == 103
-        func_0000F4A4(false);
-#else
         vsh::Infobar_Close(false);
-#endif
 #else
         vsh::Infobar_Close();
 #endif
@@ -2147,11 +2143,7 @@ void func_0000731C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         if (__builtin_expect(D_0001F31C.unk10 != 0, 1)) {
             D_0001F31C.unk10->unk4();
         }
-#if FW_VERSION == 103
-        func_0000F4A4(false);
-#else
         vsh::Infobar_Close(false);
-#endif
 #else
         vsh::Infobar_Close();
 #endif
