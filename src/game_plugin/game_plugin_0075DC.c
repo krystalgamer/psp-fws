@@ -468,7 +468,21 @@ INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_0000CF20);
 /* loads the image in `buf` into a new surface */
 #endif
 
+#if FW_VERSION < 201
+/* the pools the icons are allocated from: 1.02 and later have one of their own for the surfaces */
 #if FW_VERSION == 100
+#define GP_CLUT_POOL D_0001157C.view->unk1B4
+#else
+#define GP_CLUT_POOL D_00011580->unk1B4
+#endif
+#if FW_VERSION == 102
+#define GP_SURFACE_POOL D_00011D9C
+#elif FW_VERSION == 103
+#define GP_SURFACE_POOL D_0001218C
+#elif FW_VERSION >= 150
+#define GP_SURFACE_POOL D_00012A7C
+#endif
+
 s32 func_00007AF4(paf::SurfaceRCPtr<paf::Surface> *out, void *buf, u32 size)
 {
     paf::Image *img = paf::Image::Open(buf, size, 0, (paf::ImageFormat) 1);
@@ -481,6 +495,7 @@ s32 func_00007AF4(paf::SurfaceRCPtr<paf::Surface> *out, void *buf, u32 size)
     paf::ImageExtent ext = img->GetExtent();
     paf::Image::ImageBuffer image = img->ToBuffer(true);
     u16 align = attr->align;
+#if FW_VERSION == 100
     void *mem = ::operator new(sizeof(paf::Surface));
     paf::SurfacePool *pool = D_0001157C.view->unk1B4;
     ImageMode mode = attr->mode;
@@ -488,6 +503,22 @@ s32 func_00007AF4(paf::SurfaceRCPtr<paf::Surface> *out, void *buf, u32 size)
                                                   false, img->GetBufferSize().h);
 
     *out = surf;
+#else
+    if (GP_SURFACE_POOL != 0) {
+        void *mem = ::operator new(sizeof(paf::Surface));
+        ImageMode mode = attr->mode;
+        paf::Surface *surf = ::new (mem) paf::Surface(GP_SURFACE_POOL, img->GetExtent().w, img->GetExtent().h, mode, (ImageOrder) 2,
+                                        false, img->GetBufferSize().h);
+        *out = surf;
+    } else {
+        void *mem = ::operator new(sizeof(paf::Surface));
+        paf::SurfacePool *pool = D_00011580->unk1B4;
+        ImageMode mode = attr->mode;
+        paf::Surface *surf = ::new (mem) paf::Surface(pool, img->GetExtent().w, img->GetExtent().h, mode, (ImageOrder) 2,
+                                        false, img->GetBufferSize().h);
+        *out = surf;
+    }
+#endif
     paf::Surface *s = out->ptr;
     bool ok = s != 0;
     if (ok) {
@@ -507,12 +538,12 @@ s32 func_00007AF4(paf::SurfaceRCPtr<paf::Surface> *out, void *buf, u32 size)
             case 1:
             case 2: {
                 void *mem = ::operator new(sizeof(paf::SurfaceCLUT));
-                clut = ::new (mem) paf::SurfaceCLUT(D_0001157C.view->unk1B4, img->clutMode, clutData.size >> 1);
+                clut = ::new (mem) paf::SurfaceCLUT(GP_CLUT_POOL, img->clutMode, clutData.size >> 1);
                 break;
             }
             case 3: {
                 void *mem = ::operator new(sizeof(paf::SurfaceCLUT));
-                clut = ::new (mem) paf::SurfaceCLUT(D_0001157C.view->unk1B4, img->clutMode, clutData.size >> 2);
+                clut = ::new (mem) paf::SurfaceCLUT(GP_CLUT_POOL, img->clutMode, clutData.size >> 2);
                 break;
             }
             }
@@ -530,7 +561,7 @@ s32 func_00007AF4(paf::SurfaceRCPtr<paf::Surface> *out, void *buf, u32 size)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 350
+#if FW_VERSION >= 201 && FW_VERSION < 350
 INCLUDE_ASM("nonmatchings/game_plugin_0075DC", func_00007AF4);
 #endif
 

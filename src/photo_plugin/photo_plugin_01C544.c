@@ -699,7 +699,13 @@ VStrN func_0001F6A8(PhNamed *o) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F6A8);
+extern "C" VStrN func_0001F6A8(PhNamed *o) {
+    Str_0000389C name = o->GetName();
+    s32 a = func_00011334(&name, D_00025030, -1, sce_paf_private_strlen((s32) D_00025030));
+    s32 b = func_00011334(&name, ".", -1, sce_paf_private_strlen((s32) "."));
+
+    return func_0000394C((const VStr *) &name, a + 1, b - a - 1);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F760);
 
@@ -744,7 +750,13 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001FA80);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001DC34);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F6A8);
+extern "C" VStrN func_0001F6A8(PhNamed *o) {
+    Str_0000389C name = o->GetName();
+    s32 a = func_00011334(&name, D_00025030, -1, sce_paf_private_strlen((s32) D_00025030));
+    s32 b = func_00011334(&name, ".", -1, sce_paf_private_strlen((s32) "."));
+
+    return func_0000394C((const VStr *) &name, a + 1, b - a - 1);
+}
 
 s32 func_0001DDE8(PhOrientItem2 *o) {
     Class_000250D0 *l = *(Class_000250D0 **) (*(u8 **) ((u8 *) o + 0x50) + 0x14);
@@ -791,4 +803,13 @@ Str_0000389C D_0002571C(D_00025030);
 
 /* zero words after the "." literal (func_0001F6A8) at this TU's rodata end */
 __asm__(".section .rodata\n.space 12\n.previous");
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* the same zero words at the TU's rodata end: three in 1.00/1.03, two in 1.50+ */
+#if FW_VERSION < 150
+extern const s32 D_000261D4[3] = { 0, 0, 0 };
+#else
+extern const s32 D_00025038[2] = { 0, 0 };
+#endif
 #endif

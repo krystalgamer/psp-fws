@@ -136,7 +136,13 @@ s32 func_0001DC68(PhotoObj *arg0) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001DCB8);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001DD68);
+extern "C" VStrN func_0001DD68(PhNamed *o) {
+    Str_0000389C name = o->GetName();
+    s32 a = func_00011334(&name, D_00024E80, -1, sce_paf_private_strlen((s32) D_00024E80));
+    s32 b = func_00011334(&name, D_00024E84, -1, sce_paf_private_strlen((s32) D_00024E84));
+
+    return func_0000394C((const VStr *) &name, a + 1, b - a - 1);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001DE20);
 
