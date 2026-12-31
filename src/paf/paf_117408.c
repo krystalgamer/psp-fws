@@ -1571,9 +1571,247 @@ s32 func_000BC3B8(FontHandle *font, void *slot, s32 found) {
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BC3B8);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION == 150
+extern u8 D_001292D0[];
+extern u8 D_001292D4[];
+#define PAF_FONT_DUMMY_BC530 D_001292D0
+#define PAF_FONT_DUMMY_BC96C D_001292D4
+#else
+extern u8 D_00127450[];
+extern u8 D_00127454[];
+#define PAF_FONT_DUMMY_BC530 D_00127450
+#define PAF_FONT_DUMMY_BC96C D_00127454
+#endif
+#if FW_VERSION == 150
+s32 func_000BC530(FontHandle *font, u16 charCode, s32 shadow) {
+    void *slot = NULL;
+    s32 found = 0;
+    s32 offset, headerSize, err;
+    s32 hasDim, hasXAdjust, hasYAdjust, hasAdvance, packing, size, bitPos;
+    SceFontCacheKey key;
+
+    font->charCode = charCode;
+    if (font->file->revision < 2) headerSize = 6; else headerSize = 8;
+    offset = func_000BD364(font);
+    if (offset == 0) {
+        if (charCode >= 0x20) {
+            font->charCode = font->file->lib->altCharCode;
+            offset = func_000BD364(font);
+        }
+        if (offset == 0) {
+            func_000BD418(font);
+            return 0;
+        }
+    }
+    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
+        s32 hash;
+        font->file->lib->cache->lock(font->file->lib->cache->instance);
+        key.font = (void *)font->file->fontIndex;
+        key.hSize = font->file->header.hSize;
+        key.charCode = font->charCode;
+        key.shadow = shadow;
+        hash = func_000BEC68(&key);
+        slot = font->file->lib->cache->find(font->file->lib->cache->instance, hash, &key, &found);
+        if (found == 0) {
+            if (font->file->lib->cache->writeKey(font->file->lib->cache->instance, slot, &key) < 0) {
+                slot = NULL;
+            }
+        }
+    }
+    if (slot == NULL || found == 0) {
+        if (func_000BF0B4(font->file->lib, font->file->openMode, font->file->stream, offset) != 0) {
+            goto seek_error;
+        }
+    }
+    err = func_000BD4D4(font, &hasDim, &hasXAdjust, &hasYAdjust, &hasAdvance, &packing, &size, slot, found);
+    if (err != 0) {
+        goto error;
+    }
+    if (font->packed != NULL) {
+        font->file->lib->free(font->file->lib->userData, font->packed);
+        font->packed = NULL;
+    }
+    if (font->image != NULL) {
+        font->file->lib->free(font->file->lib->userData, font->image);
+        font->image = NULL;
+    }
+    if (shadow == 0) goto character;
+    if (slot == NULL || found == 0) {
+        if (func_000BF0B4(font->file->lib, font->file->openMode, font->file->stream, offset + size) != 0) {
+            goto seek_error;
+        }
+    }
+    err = func_000BC3B8(font, slot, found);
+    if (err == 0) {
+        goto done;
+    }
+error:
+    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
+        font->file->lib->cache->unlock(font->file->lib->cache->instance);
+    }
+    return err;
+done:
+    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
+        font->file->lib->cache->unlock(font->file->lib->cache->instance);
+    }
+    return 0;
+seek_error:
+    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
+        font->file->lib->cache->unlock(font->file->lib->cache->instance);
+    }
+    return SCE_FONT_ERROR_FILESEEK;
+character:
+    font->packed = font->file->lib->alloc(font->file->lib->userData, size - headerSize);
+    if (font->packed == NULL) {
+        goto memory_error;
+    }
+    font->image = font->file->lib->alloc(font->file->lib->userData, font->glyph.bitmapWidth * font->glyph.bitmapHeight);
+    if (font->image == NULL) {
+        goto memory_error;
+    }
+    bitPos = 0;
+    err = func_000BDB34(font, size - headerSize, hasDim, hasXAdjust, hasYAdjust, hasAdvance, &bitPos, slot, found);
+    if (err != 0) {
+        goto error;
+    }
+    err = func_000BDE34(font->packed, font->image, font->glyph.bitmapWidth, font->glyph.bitmapHeight, packing, bitPos);
+    if (err != 0) {
+        goto error;
+    }
+    if (slot != NULL && found == 0) {
+        font->file->lib->cache->writeShadowHeader(font->file->lib->cache->instance, slot, PAF_FONT_DUMMY_BC530, 0);
+        font->file->lib->cache->writeShadowBody(font->file->lib->cache->instance, slot, PAF_FONT_DUMMY_BC530, 0);
+    }
+    goto done;
+memory_error:
+    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
+        font->file->lib->cache->unlock(font->file->lib->cache->instance);
+    }
+    return SCE_FONT_ERROR_OUT_OF_MEMORY;
+}
+#else
+INCLUDE_ASM("nonmatchings/paf_117408", func_000BC530);
+#endif
+
+s32 func_000BC96C(FontHandle *font, u16 charCode) {
+    void *slot = NULL;
+    s32 found = 0;
+    s32 offset, err;
+    s32 hasDim, hasXAdjust, hasYAdjust, hasAdvance, packing, size, bitPos;
+    FontFile *file;
+    u16 shadow, shadowId;
+    SceFontCacheKey key;
+    SceFontMetrics26 metrics;
+    u8 flags[2];
+
+    if (font->file->revision < 2) {
+        return 0;
+    }
+    font->charCode = charCode;
+    offset = func_000BD364(font);
+    if (offset == 0) {
+        if (charCode >= 0x20) {
+            u32 altCharCode = font->file->lib->altCharCode;
+            font->charCode = altCharCode;
+            charCode = altCharCode;
+            offset = func_000BD364(font);
+        }
+        if (offset == 0) {
+            func_000BD418(font);
+            return 0;
+        }
+    }
+    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
+        s32 hash;
+        font->file->lib->cache->lock(font->file->lib->cache->instance);
+        key.font = (void *)font->file->fontIndex;
+        key.hSize = font->file->header.hSize;
+        key.charCode = font->charCode;
+        key.shadow = 1;
+        hash = func_000BEC68(&key);
+        slot = font->file->lib->cache->find(font->file->lib->cache->instance, hash, &key, &found);
+        if (found == 0) {
+            if (font->file->lib->cache->writeKey(font->file->lib->cache->instance, slot, &key) < 0) {
+                slot = NULL;
+            }
+        }
+    }
+    if (slot == NULL || found == 0) {
+        if (func_000BF0B4(font->file->lib, font->file->openMode, font->file->stream, offset) != 0) {
+            goto seek_error;
+        }
+    }
+    err = func_000BD4D4(font, &hasDim, &hasXAdjust, &hasYAdjust, &hasAdvance, &packing, &size, slot, found);
+    if (err != 0) {
+        if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
+            font->file->lib->cache->unlock(font->file->lib->cache->instance);
+        }
+        return err;
+    }
+    if (font->packed != NULL) {
+        font->file->lib->free(font->file->lib->userData, font->packed);
+    }
+    font->packed = font->file->lib->alloc(font->file->lib->userData, size - 8);
+    if (font->packed == NULL) {
+        if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
+            font->file->lib->cache->unlock(font->file->lib->cache->instance);
+        }
+        return SCE_FONT_ERROR_OUT_OF_MEMORY;
+    }
+    bitPos = 0;
+    err = func_000BDB34(font, size - 8, hasDim, hasXAdjust, hasYAdjust, hasAdvance, &bitPos, slot, found);
+    if (err != 0) {
+        if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
+            font->file->lib->cache->unlock(font->file->lib->cache->instance);
+        }
+        return err;
+    }
+    file = font->file;
+    shadow = font->glyph.shadowId;
+    if (shadow >= file->header.shadowMapLength) {
+        return SCE_FONT_ERROR_INVALID_FONT_DATA;
+    }
+    shadow = func_000BE248(file->shadowMap, shadow * file->header.shadowMapBpe, file->header.shadowMapBpe);
+    if (shadow == charCode) {
+        err = func_000BC3B8(font, slot, found);
+        if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
+            font->file->lib->cache->unlock(font->file->lib->cache->instance);
+        }
+        return err;
+    }
+    metrics = font->glyph.metrics;
+    flags[0] = font->glyph.shadowFlags;
+    flags[1] = font->glyph.pad39;
+    shadowId = font->glyph.shadowId;
+    if (slot != NULL && found == 0) {
+        font->file->lib->cache->writeShadowHeader(font->file->lib->cache->instance, slot, PAF_FONT_DUMMY_BC96C, 0);
+        font->file->lib->cache->writeShadowBody(font->file->lib->cache->instance, slot, PAF_FONT_DUMMY_BC96C, 0);
+    }
+    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
+        font->file->lib->cache->unlock(font->file->lib->cache->instance);
+    }
+    func_000BC530(font, shadow, 1);
+    font->glyph.metrics = metrics;
+    font->glyph.shadowFlags = flags[0];
+    font->glyph.pad39 = flags[1];
+    font->glyph.shadowId = shadowId;
+    goto done;
+seek_error:
+    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
+        font->file->lib->cache->unlock(font->file->lib->cache->instance);
+    }
+    return SCE_FONT_ERROR_FILESEEK;
+done:
+    return 0;
+}
+#undef PAF_FONT_DUMMY_BC530
+#undef PAF_FONT_DUMMY_BC96C
+#else
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BC530);
 
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BC96C);
+#endif
 
 #if FW_VERSION == 150
 s32 func_000BCE0C(u8 *src, s32 srcW, s32 srcH, SceFontGlyphImage *img, s32 clipX, s32 clipY, u32 clipW, u32 clipH) {

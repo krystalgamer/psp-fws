@@ -53,6 +53,7 @@ s32 func_000A0E04(PgfHeader *header);
 s32 func_000A1250(FontFile *file);
 s32 func_000A1450(FontFile *file);
 s32 func_000A15E4(FontFile *file);
+s32 func_000A1904(FontHandle *font, void *slot, s32 found);
 s32 func_000A1A7C(FontHandle *font, u16 charCode, s32 shadow);
 s32 func_000A1EB8(FontHandle *font, u16 charCode);
 s32 func_000A2358(u8 *src, s32 srcW, s32 srcH, SceFontGlyphImage *img, s32 clipX, s32 clipY, u32 clipW, u32 clipH);
@@ -7105,7 +7106,28 @@ s32 func_0009F5BC(FontLib *lib, SceFontStyle *req, s32 *err) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A1614);
+extern "C" s32 func_000A1614(FontLib *lib, SceFontStyle *out, s32 index) {
+    s32 err;
+    s32 count;
+    if (lib == NULL) {
+        return SCE_FONT_ERROR_INVALID_LIBID;
+    }
+    if (out == NULL) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    if (index < 0) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    count = func_0009EE28(lib, &err);
+    if (index >= count) {
+        return err != 0 ? err : SCE_FONT_ERROR_ARG;
+    }
+    if (err != 0) {
+        return err;
+    }
+    *out = lib->fontList[index];
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 150
@@ -7641,7 +7663,118 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A53EC);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A1904);
 
+#if FW_VERSION == 150
+extern u8 D_000FD360[];
+#define PM_FONT_DUMMY_A1A7C D_000FD360
+extern "C" s32 func_000A1A7C(FontHandle *font, u16 charCode, s32 shadow) {
+    void *slot = NULL;
+    s32 found = 0;
+    s32 offset, headerSize, err;
+    s32 hasDim, hasXAdjust, hasYAdjust, hasAdvance, packing, size, bitPos;
+    SceFontCacheKey key;
+
+    font->charCode = charCode;
+    if (font->file->revision < 2) headerSize = 6; else headerSize = 8;
+    offset = func_000A28B0(font);
+    if (offset == 0) {
+        if (charCode >= 0x20) {
+            font->charCode = font->file->lib->altCharCode;
+            offset = func_000A28B0(font);
+        }
+        if (offset == 0) {
+            func_000A2964(font);
+            return 0;
+        }
+    }
+    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
+        s32 hash;
+        font->file->lib->cache->lock(font->file->lib->cache->instance);
+        key.font = (void *)font->file->fontIndex;
+        key.hSize = font->file->header.hSize;
+        key.charCode = font->charCode;
+        key.shadow = shadow;
+        hash = func_000A41B4(&key);
+        slot = font->file->lib->cache->find(font->file->lib->cache->instance, hash, &key, &found);
+        if (found == 0) {
+            if (font->file->lib->cache->writeKey(font->file->lib->cache->instance, slot, &key) < 0) {
+                slot = NULL;
+            }
+        }
+    }
+    if (slot == NULL || found == 0) {
+        if (func_000A4600(font->file->lib, font->file->openMode, font->file->stream, offset) != 0) {
+            goto seek_error;
+        }
+    }
+    err = func_000A2A20(font, &hasDim, &hasXAdjust, &hasYAdjust, &hasAdvance, &packing, &size, slot, found);
+    if (err != 0) {
+        goto error;
+    }
+    if (font->packed != NULL) {
+        font->file->lib->free(font->file->lib->userData, font->packed);
+        font->packed = NULL;
+    }
+    if (font->image != NULL) {
+        font->file->lib->free(font->file->lib->userData, font->image);
+        font->image = NULL;
+    }
+    if (shadow == 0) goto character;
+    if (slot == NULL || found == 0) {
+        if (func_000A4600(font->file->lib, font->file->openMode, font->file->stream, offset + size) != 0) {
+            goto seek_error;
+        }
+    }
+    err = func_000A1904(font, slot, found);
+    if (err == 0) {
+        goto done;
+    }
+error:
+    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
+        font->file->lib->cache->unlock(font->file->lib->cache->instance);
+    }
+    return err;
+done:
+    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
+        font->file->lib->cache->unlock(font->file->lib->cache->instance);
+    }
+    return 0;
+seek_error:
+    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
+        font->file->lib->cache->unlock(font->file->lib->cache->instance);
+    }
+    return SCE_FONT_ERROR_FILESEEK;
+character:
+    font->packed = (u8 *)font->file->lib->alloc(font->file->lib->userData, size - headerSize);
+    if (font->packed == NULL) {
+        goto memory_error;
+    }
+    font->image = (u8 *)font->file->lib->alloc(font->file->lib->userData, font->glyph.bitmapWidth * font->glyph.bitmapHeight);
+    if (font->image == NULL) {
+        goto memory_error;
+    }
+    bitPos = 0;
+    err = func_000A3080(font, size - headerSize, hasDim, hasXAdjust, hasYAdjust, hasAdvance, &bitPos, slot, found);
+    if (err != 0) {
+        goto error;
+    }
+    err = func_000A3380(font->packed, font->image, font->glyph.bitmapWidth, font->glyph.bitmapHeight, packing, bitPos);
+    if (err != 0) {
+        goto error;
+    }
+    if (slot != NULL && found == 0) {
+        font->file->lib->cache->writeShadowHeader(font->file->lib->cache->instance, slot, PM_FONT_DUMMY_A1A7C, 0);
+        font->file->lib->cache->writeShadowBody(font->file->lib->cache->instance, slot, PM_FONT_DUMMY_A1A7C, 0);
+    }
+    goto done;
+memory_error:
+    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
+        font->file->lib->cache->unlock(font->file->lib->cache->instance);
+    }
+    return SCE_FONT_ERROR_OUT_OF_MEMORY;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A1A7C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A1EB8);
 
@@ -8061,9 +8194,25 @@ extern "C" s32 func_000A380C(u8 bigEndian) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3880);
-
 extern "C" s32 func_000A380C(u8);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" void func_000A3880(u8 flag, u8 *out, u32 val) {
+    u8 *b = (u8 *) &val;
+    if (func_000A380C(flag)) {
+        out[3] = b[3];
+        out[2] = b[2];
+        out[1] = b[1];
+        out[0] = b[0];
+    } else {
+        out[3] = val >> 24;
+        out[2] = val >> 16;
+        out[1] = val >> 8;
+        out[0] = b[0];
+    }
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_078748", func_000A3880);
+#endif
 
 extern const u32 D_00108000[1];
 

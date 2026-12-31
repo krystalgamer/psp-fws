@@ -235,6 +235,9 @@ typedef struct FontFile {
     u8 *charMap;
     u8 *charPointers;
     s32 glyphDataOffset;
+#if defined(PAF_LIBFONT_OWN) || defined(PAFMINI_LIBFONT_OWN)
+    s32 cacheEnabled;
+#endif
 } FontFile;
 
 typedef struct FontHandle {
@@ -284,7 +287,11 @@ typedef char chk_SceFontStyle[sizeof(SceFontStyle) == 0xA8 ? 1 : -1];
 typedef char chk_SceFontInfo[sizeof(SceFontInfo) == 0x108 ? 1 : -1];
 typedef char chk_SceFontCharInfo[sizeof(SceFontCharInfo) == 0x3C ? 1 : -1];
 typedef char chk_PgfHeader[sizeof(PgfHeader) == 0x188 ? 1 : -1];
+#if defined(PAF_LIBFONT_OWN) || defined(PAFMINI_LIBFONT_OWN)
+typedef char chk_FontFile[sizeof(FontFile) == 0x204 ? 1 : -1];
+#else
 typedef char chk_FontFile[sizeof(FontFile) == 0x200 ? 1 : -1];
+#endif
 typedef char chk_FontHandle[sizeof(FontHandle) == 0x4C ? 1 : -1];
 typedef char chk_FontLib[sizeof(FontLib) == 0x4C ? 1 : -1];
 
