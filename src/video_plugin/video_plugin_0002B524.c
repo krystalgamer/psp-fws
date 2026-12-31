@@ -1224,12 +1224,12 @@ Class_000442F0::~Class_000442F0() {
 }
 
 extern "C" s32 func_0002D4DC(s32 obj, s32 outp) {
-    s32 *r = 0;
+    OswTask *r = 0;
     s32 n = D_00045BA8.count;
     s32 i;
     for (i = 0; i < n; i++) {
         r = func_0002DD18(&D_00045BA8, i);
-        if (r[12] == obj) break;
+        if (r->task == obj) break;
         r = 0;
     }
     *(s32 *)outp = i;
@@ -1342,22 +1342,22 @@ extern "C" void func_0002D768(void) {
     s32 i = 0;
     s32 tid = sceKernelGetThreadId();
     s32 n = D_00045BA8.count;
-    s32 *e = 0;
+    OswTask *e = 0;
     if (n > 0) {
         do {
             e = func_0002DD18(&D_00045BA8, i);
             i++;
-            if (e[13] == tid) goto found;
+            if (e->threadId == tid) goto found;
         } while (__builtin_expect(i < n, 0));
         e = 0;
     }
 found:
     if (e != 0) {
 #if FW_VERSION >= 103 && FW_VERSION < 201
-        *(u8 *)(e + 14) = 0;
-        if (sceKernelExitThread(0) != 0) *(u8 *)(e + 14) = 1;
+        e->running = 0;
+        if (sceKernelExitThread(0) != 0) e->running = 1;
 #else
-        if (sceKernelExitThread(0) == 0) *(u8 *)(e + 14) = 0;
+        if (sceKernelExitThread(0) == 0) e->running = 0;
 #endif
     } else {
 #if FW_VERSION >= 103 && FW_VERSION < 201

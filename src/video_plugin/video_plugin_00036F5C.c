@@ -156,7 +156,8 @@ struct VidPlayerThread {
     s32 *p40;
     u8 pad44[0x14];
     CMutex mutex;
-    u8 pad60[0x21];
+    u8 pad60[0x20];
+    volatile u8 flag80;
     u8 flag81;
 };
 extern "C" s32 func_00037388(VidPlayerThread *o, s32, s32, s32, s32, s32);
@@ -186,14 +187,7 @@ extern "C" s32 func_00037238(VidPlayerThread *th, s32 a1) {
     *(volatile u8 *)((u8 *)th + (0x78 + LAYOUT_103_P12)) = 1;
     *(volatile s32 *)((u8 *)th + (0xDC + LAYOUT_103_P16)) = -1;
     *(volatile u8 *)((u8 *)th + (0xE5 + LAYOUT_103_P16)) = 0;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    if (a1 == 2) {
-        *(volatile u8 *)((u8 *)th + 0x8C) = 0;
-        *(volatile u8 *)((u8 *)th + 0x8D) = 0;
-    }
-#else
-    if (a1 == 2) *(volatile u8 *)((u8 *)th + 0x80) = 0;
-#endif
+    if (a1 == 2) th->flag80 = 0;
     *(volatile s32 *)((u8 *)th + (0x7C + LAYOUT_103_P12)) = 0;
     th->mutex.Unlock();
     m.type = 1;

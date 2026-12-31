@@ -20,10 +20,10 @@ extern "C" s32 func_0002DA5C(s32 *out) {
     *out = 0;
     if (n > 0) {
         do {
-            s32 *e = func_0002DD18(&D_00045BA8, i);
+            OswTask *e = func_0002DD18(&D_00045BA8, i);
             i++;
-            if (e[0x34 / 4] == tid) {
-                *out = e[0x30 / 4];
+            if (e->threadId == tid) {
+                *out = e->task;
                 break;
             }
         } while (i < n);
@@ -156,7 +156,7 @@ void func_0002DCF8(void) {
     func_0002DC5C(0, 0xFFFF);
 }
 
-s32 *func_0002DD18(void *arg0, s32 arg1) {
+OswTask *func_0002DD18(void *arg0, s32 arg1) {
     s32 *temp_v0;
     s32 var_v0;
 
@@ -167,7 +167,7 @@ s32 *func_0002DD18(void *arg0, s32 arg1) {
         func_0002C76C((s32 *) "T CItemList<T>::Get(int) [with T = taskManagementItem*]", &D_00044518, 0x7E, &D_0004453C);
         var_v0 = 0;
     }
-    return (s32 *) var_v0;
+    return (OswTask *) var_v0;
 }
 
 extern "C" s32 func_0002DD68(PsLL *l, s32 v) {
@@ -554,13 +554,35 @@ extern "C" s32 func_0002E5FC(s32 *arg0, s32 idx, Out2E5FC *item) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0003089C);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000308E8);
+extern "C" s32 func_000308E8(ClipTable *t, s32 idx, ClipRecord **out) {
+    if (idx < 0 || idx >= t->count) {
+        return 6;
+    }
+    *out = t->items;
+    if (idx > 0) {
+        do {
+            ++*out;
+        } while (--idx != 0);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002FD88);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002FDD4);
+extern "C" s32 func_0002FDD4(ClipTable *t, s32 idx, ClipRecord **out) {
+    if (idx < 0 || idx >= t->count) {
+        return 6;
+    }
+    *out = t->items;
+    if (idx > 0) {
+        do {
+            ++*out;
+        } while (--idx != 0);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1717,10 +1739,10 @@ void func_00033284(void *);
 }
 
 void VideoStateObj::Method_301A4(vec4 *v) {
-    *(vec4 *)((u8 *) this + 0x20) = *v;
+    *(vec4 *) &this->unk20 = *v;
     bool full = (v->x == 480.0f && v->y == 272.0f);
     this->unk412 = full;
-    paf::PhHandler *h = *(paf::PhHandler **)((u8 *) this + 4);
+    paf::PhHandler *h = (paf::PhHandler *) this->unk04;
     if (__builtin_expect(h != 0, 0)) {
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
         ev.unkC = (this->unk412 != 0);
@@ -1736,10 +1758,10 @@ void func_00034720(void *);
 }
 
 void VideoStateObj::Method_301A4(vec4 *v) {
-    *(vec4 *)((u8 *) this + 0x20) = *v;
+    *(vec4 *) &this->unk20 = *v;
     bool full = (v->x == 480.0f && v->y == 272.0f);
     this->unk412 = full;
-    paf::PhHandler *h = *(paf::PhHandler **)((u8 *) this + 4);
+    paf::PhHandler *h = (paf::PhHandler *) this->unk04;
     if (__builtin_expect(h != 0, 0)) {
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
         ev.unkC = (this->unk412 != 0);
@@ -1866,10 +1888,10 @@ void func_00034720(void *);
 }
 
 void VideoStateObj::Method_301A4(vec4 *v) {
-    *(vec4 *)((u8 *) this + 0x20) = *v;
+    *(vec4 *) &this->unk20 = *v;
     bool full = (v->x == 480.0f && v->y == 272.0f);
     this->unk412 = full;
-    paf::PhHandler *h = *(paf::PhHandler **)((u8 *) this + 4);
+    paf::PhHandler *h = (paf::PhHandler *) this->unk04;
     if (__builtin_expect(h != 0, 0)) {
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
         ev.unkC = (this->unk412 != 0);
