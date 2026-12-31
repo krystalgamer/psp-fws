@@ -3064,7 +3064,28 @@ extern "C" void func_00005F54(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00006338);
+/* loads the auth plugin (each of these loaders has its own copies of the strings) */
+extern const char D_AuthPrx_6338[] = "flash0:/vsh/module/auth_plugin.prx";
+extern const char D_GamePlugin_6338[] = "game_plugin";
+extern const char D_AuthRco_6338[] = "flash0:/vsh/resource/auth_plugin.rco";
+
+extern "C" void func_00006338(void)
+{
+    InputDevice_PspPad_Lock();
+    paf::Module mod(D_AuthPrx_6338, 0, 0);
+    void (**iface)(void) = (void (**)(void)) mod.GetInterface(1);
+    paf::View::InitParam param;
+
+    param.name.Assign((const char *) &D_00011518);
+    param.module.Assign(D_GamePlugin_6338);
+    param.iface.unk0 = iface[0];
+    param.iface.unk4 = iface[1];
+    param.iface.unkC = iface[3];
+    param.rco.Assign(D_AuthRco_6338);
+    param.unk34 = 0x30;
+    param.unk4C = 0xC;
+    paf::View::Load(param, (void (*)(paf::View *)) func_00005F54);
+}
 
 extern "C" void func_0000643C(s32 a0, s32 a1) {
     func_00006768();
@@ -3137,8 +3158,35 @@ extern "C" void func_000064AC(paf::PhWidget *w) {
 }
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+struct PbpHdr6568 {
+    char magic[4];
+    s32 ver;
+    u32 offsets[8];
+};
+#endif
+
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_00005FB0);
+/* loads the auth plugin (each of these loaders has its own copies of the strings) */
+extern const char D_AuthPrx_5FB0[] = "flash0:/vsh/module/auth_plugin.prx";
+extern const char D_GamePlugin_5FB0[] = "game_plugin";
+extern const char D_AuthRco_5FB0[] = "flash0:/vsh/resource/auth_plugin.rco";
+
+extern "C" void func_00005FB0(void)
+{
+    InputDevice_PspPad_Lock();
+    paf::Module mod(D_AuthPrx_5FB0, 0, 0);
+    GamePluginIface *iface = (GamePluginIface *) mod.GetInterface(1);
+    paf::View::InitParam param;
+
+    param.name.Assign((const char *) &D_00011518);
+    param.module.Assign(D_GamePlugin_5FB0);
+    param.iface = *iface;
+    param.rco.Assign(D_AuthRco_5FB0);
+    param.unk34 = 0x30;
+    param.unk4C = 0xC;
+    paf::View::Load(param, (void (*)(paf::View *)) func_00005F54);
+}
 
 extern "C" void func_000060B4(s32 a0, s32 a1) {
     func_00006768();
@@ -3212,7 +3260,26 @@ extern "C" void func_00006C50(void)
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/game_plugin_002BB0", func_000063F8);
+/* loads the auth plugin (each of these loaders has its own copies of the strings) */
+extern const char D_AuthPrx_63F8[] = "flash0:/vsh/module/auth_plugin.prx";
+extern const char D_GamePlugin_63F8[] = "game_plugin";
+extern const char D_AuthRco_63F8[] = "flash0:/vsh/resource/auth_plugin.rco";
+
+extern "C" void func_000063F8(void)
+{
+    InputDevice_PspPad_Lock();
+    paf::Module mod(D_AuthPrx_63F8, 0, 0);
+    GamePluginIface *iface = (GamePluginIface *) mod.GetInterface(1);
+    paf::View::InitParam param;
+
+    param.name.Assign((const char *) &D_000115C0);
+    param.module.Assign(D_GamePlugin_63F8);
+    param.iface = *iface;
+    param.rco.Assign(D_AuthRco_63F8);
+    param.unk34 = 0x30;
+    param.unk4C = 0xC;
+    paf::View::Load(param, (void (*)(paf::View *)) func_00006BF4);
+}
 #endif
 
 #if FW_VERSION == 103
@@ -3241,14 +3308,6 @@ extern "C" void func_000064FC(s32 a0, s32 a1) {
         ((void (*)(s32, s32))D_00012A70)(a1, D_00012A74);
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-struct PbpHdr6568 {
-    char magic[4];
-    s32 ver;
-    u32 offsets[8];
-};
 #endif
 
 #if FW_VERSION == 103
