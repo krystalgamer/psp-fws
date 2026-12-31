@@ -352,14 +352,14 @@ s32 func_0003E844(MusicMainObj *arg0, s32 arg1, s32 arg2) {
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003E628);
 
-void func_0003E844(MusicMainObj *arg0, s32 arg1, s32 arg2) {
+s32 func_0003E844(MusicMainObj *arg0, s32 arg1, s32 arg2) {
     void *var_a0;
 
     var_a0 = (void *)arg0->unk10;
     if (var_a0 == NULL) {
         var_a0 = (u8 *)arg0 + 0x14;
     }
-    func_00033DB0((const char *) var_a0, (const u32 *) arg1, arg2);
+    return func_00033DB0((const char *) var_a0, (const u32 *) arg1, arg2);
 }
 #endif
 

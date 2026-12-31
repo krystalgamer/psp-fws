@@ -172,8 +172,8 @@ s32 func_00024250(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
-void func_00024250(s32 arg0, s32 arg1) {
-    func_000240CC(func_00023864(), arg0, arg1);
+s32 func_00024250(s32 arg0, s32 arg1) {
+    return func_000240CC(func_00023864(), arg0, arg1);
 }
 #endif
 
