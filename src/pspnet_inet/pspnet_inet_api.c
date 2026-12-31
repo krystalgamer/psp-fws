@@ -1043,13 +1043,13 @@ retry:
     if (tv != NULL) {
         u64 now;
         if (start == 0) {
-#if FW_VERSION < 150
+#if FW_VERSION == 100
             start = sceNetGetSystemClockUsec();
 #else
             start = sceKernelGetSystemTimeWide();
 #endif
         }
-#if FW_VERSION < 150
+#if FW_VERSION == 100
         now = sceNetGetSystemClockUsec();
 #else
         now = sceKernelGetSystemTimeWide();
@@ -1202,13 +1202,13 @@ retry:
     if (timeout != -1) {
         u64 now;
         if (start == 0) {
-#if FW_VERSION < 150
+#if FW_VERSION == 100
             start = sceNetGetSystemClockUsec();
 #else
             start = sceKernelGetSystemTimeWide();
 #endif
         }
-#if FW_VERSION < 150
+#if FW_VERSION == 100
         now = sceNetGetSystemClockUsec();
 #else
         now = sceKernelGetSystemTimeWide();

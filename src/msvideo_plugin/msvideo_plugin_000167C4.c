@@ -11,7 +11,7 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 Q1FF50::Method_167C4(s32 a1, s32 a2) {
     Q1FF50 *self = this;
     s32 r = 0;
@@ -25,13 +25,7 @@ s32 Q1FF50::Method_167C4(s32 a1, s32 a2) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000167C4", func_000167C4);
-#endif
-
-#if FW_VERSION < 201
 s32 func_00012288(s32 arg0, s32 arg1, s32 arg2) {
     if (__builtin_expect(arg2 != 0, 1)) {
 #if FW_VERSION >= 103
@@ -48,9 +42,7 @@ s32 func_00012288(s32 arg0, s32 arg1, s32 arg2) {
     }
     return 1;
 }
-#endif
 
-#if FW_VERSION < 201
 struct VObj200A4 {
     virtual s32 v0();
     virtual s32 v1();
@@ -81,11 +73,14 @@ struct VObj200A4 {
     virtual s32 v23();
     virtual s32 v24();
 };
-#if FW_VERSION >= 103
-struct Q200A4 { u8 pad0[0x7E4]; VObj200A4 *obj; };
-#else
-struct Q200A4 { u8 pad0[0x7AC]; VObj200A4 *obj; };
 #endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+struct Q200A4 { u8 pad0[0x7E4]; VObj200A4 *obj; };
+#endif
+
+#if FW_VERSION == 100
+struct Q200A4 { u8 pad0[0x7AC]; VObj200A4 *obj; };
 #endif
 
 #if FW_VERSION < 201

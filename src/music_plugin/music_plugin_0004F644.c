@@ -9,6 +9,11 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
+#if FW_VERSION == 103
+/* 8-byte header (offset-to-top, RTTI) of the vtable at D_000636C0 */
+extern "C" const u32 D_000636C0_vtbl_hdr[2] = { 0, 0 };
+#endif
+
 #if FW_VERSION < 201
 void func_0004F644(s32 arg0) {
     func_0004EF64((MusicRingCtx *)(arg0 - 4));

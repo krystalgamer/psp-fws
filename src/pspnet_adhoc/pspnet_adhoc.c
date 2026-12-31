@@ -1484,7 +1484,7 @@ s32 pdpRecvWait(SceNetAdhocDesc *d, SceNetEtherAddr *addr, u16 *port, void *buf,
         if (timeout != 0) {
             u64 now;
             if (start == 0)
-#if FW_VERSION < 150
+#if FW_VERSION == 100
                 start = sceNetGetSystemClockUsec();
             now = sceNetGetSystemClockUsec();
 #else
@@ -3945,9 +3945,9 @@ s32 ptpConnectWait(SceNetAdhocDesc *d, u32 timeout, s32 nonblock) {
         if (timeout != 0) {
             u64 now;
             if (start == 0) {
-                start = sceNetGetSystemClockUsec();
+                start = ADHOC_CLOCK();
             }
-            now = sceNetGetSystemClockUsec();
+            now = ADHOC_CLOCK();
             if (now - start >= (u64)timeout) {
                 return 0x80410715;
             }
@@ -4120,7 +4120,7 @@ s32 ptpAcceptWait(SceNetAdhocDesc *d, SceNetEtherAddr *addr, u16 *port, u32 time
         if (timeout != 0) {
             u64 now;
             if (start == 0)
-#if FW_VERSION < 150
+#if FW_VERSION == 100
                 start = sceNetGetSystemClockUsec();
             now = sceNetGetSystemClockUsec();
 #else
@@ -4215,7 +4215,7 @@ s32 ptpSendData(SceNetAdhocDesc *d, const void *data, s32 *len, u32 timeout, s32
             if (timeout != 0) {
                 u64 now;
                 if (start == 0)
-#if FW_VERSION < 150
+#if FW_VERSION == 100
                     start = sceNetGetSystemClockUsec();
                 now = sceNetGetSystemClockUsec();
 #else

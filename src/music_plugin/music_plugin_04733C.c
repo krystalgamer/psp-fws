@@ -130,19 +130,11 @@ s32 func_000476D8(s32 arg0, s32 arg1) {
     }
     return -1;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004771C);
-#endif
-
-#if FW_VERSION < 201
 struct Oma47C28 {
     s32 Method_4771C(u32 code);
 };
-#endif
 
-#if FW_VERSION == 100
 s32 Oma47C28::Method_4771C(u32 code) {
     s32 r = -1;
     if (code == 0x1005) {
@@ -175,9 +167,7 @@ s32 Oma47C28::Method_4771C(u32 code) {
 fail:
     return -1;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00047784(void *arg0, s32 status);
 
 /* decoder status -> error code.

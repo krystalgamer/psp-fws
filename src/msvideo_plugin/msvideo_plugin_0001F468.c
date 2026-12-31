@@ -182,9 +182,9 @@ extern "C" s32 func_00027090(MsvPlayerThread *th, s32 a1) {
     th->mutex.Lock();
     *(s32 *)((u8 *)th + (0x60 + LAYOUT_103_P4)) = a1;
     sce_paf_private_memset((u8 *)th + (0x88 + LAYOUT_103_P4), 0, 8);
-    *(s32 *)((u8 *)th + 0xE0) = 0x7FFFFFFF;
-    *(volatile u8 *)((u8 *)th + 0x78) = 1;
-    *(volatile s32 *)((u8 *)th + 0xDC) = -1;
+    *(s32 *)((u8 *)th + (0xE0 + LAYOUT_103_P4)) = 0x7FFFFFFF;
+    *(volatile u8 *)((u8 *)th + (0x78 + LAYOUT_103_P4)) = 1;
+    *(volatile s32 *)((u8 *)th + (0xDC + LAYOUT_103_P4)) = -1;
     *(volatile u8 *)((u8 *)th + (0xE5 + LAYOUT_103_P4)) = 0;
     if (a1 == 2) *(volatile u8 *)((u8 *)th + (0x80 + LAYOUT_103_P4)) = 0;
     *(volatile s32 *)((u8 *)th + (0x7C + LAYOUT_103_P4)) = 0;

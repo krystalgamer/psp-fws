@@ -1973,6 +1973,14 @@ public:
     s32 capacity;
     void Clear();
 };
+/* the same for a second element type from 1.03 on */
+class Arr_0001FB38 {
+public:
+    VArrElem *data;
+    s32 count;
+    s32 capacity;
+    void Clear();
+};
 #endif
 
 #ifdef __cplusplus
@@ -2340,7 +2348,14 @@ public:
     PhExif(s32 pos, const u8 *data);
     ~PhExif();
     u32 ReadIfd(u32 off, const u8 *base);
+#if FW_VERSION >= 103
+    PhMapVal *Find(s32 key);
+    PhMapVal *Find2(s32 key);
+#endif
     PhOwnedMap map;     /* +0x0 */
+#if FW_VERSION >= 103
+    PhOwnedMap map2;    /* +0xC */
+#endif
     u8 big;             /* +0xC: Motorola ("MM") byte order */
     s32 tiffPos;        /* +0x10 */
 };
@@ -2355,14 +2370,22 @@ public:
     virtual void v0C();
     virtual void v10();
     virtual void v14();
+#if FW_VERSION < 150
     virtual void v18();
     virtual void v1C();
+#endif
+#if FW_VERSION == 100
     virtual s32 Orientation();      /* +0x20 */
-    virtual PhNamed *GetEntry();    /* +0x24 */
+#endif
+    virtual PhNamed *GetEntry();    /* +0x24 (+0x20 in 1.03, +0x18 from 1.50) */
+#if FW_VERSION < 150
     u8 unk4[0x18];
-    paf::ImageExtent size;          /* +0x1C */
+#else
+    u8 unk4[0x14];
+#endif
+    paf::ImageExtent size;          /* +0x1C (+0x18 from 1.50) */
     s32 unk24;
-    u16 orient;                     /* +0x28 */
+    u16 orient;                     /* +0x28 (+0x24 from 1.50) */
     u16 GetOrient();
     paf::ImageExtent GetSize();
 };
@@ -3294,16 +3317,40 @@ public:
     virtual void v08();
     virtual void v0C();
     virtual void v10();
+#if FW_VERSION < 150
     virtual void v14();
-    virtual u32 Count();        /* +0x18 */
+#endif
+    virtual u32 Count();        /* +0x18 (+0x14 from 1.50) */
+#if FW_VERSION == 100
     virtual void v1C();
     virtual void v20();
     virtual void v24();
     virtual void v28();
     virtual void v2C();
     virtual s32 Status();       /* +0x30 */
+#elif FW_VERSION == 103
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual s32 ItemStatus();   /* +0x28 */
+    virtual void v2C();
+    virtual s32 HasListener();  /* +0x30 */
+    virtual s32 Status();       /* +0x34 */
+#else
+    virtual void v18();
+    virtual s32 ItemStatus();   /* +0x1C */
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual s32 HasListener();  /* +0x2C */
+    virtual s32 Status();       /* +0x30 */
+#endif
+#if FW_VERSION < 150
     u8 unk4[0x38];
-    Arr_0001E1E4 items;         /* +0x3C */
+#else
+    u8 unk4[0x2C];
+#endif
+    Arr_0001E1E4 items;         /* +0x3C (+0x30 from 1.50) */
     PhNodeList *At(u32 i);
 };
 extern "C" s32 func_0001CF54(PhNodeList **job);
@@ -4554,7 +4601,7 @@ void func_0000A550(PhotoObj *arg0, PhotoVt **arg1);
 #if FW_VERSION == 100
 void func_0000A584(PhotoObj *obj);
 #else
-s32 func_0000A584(PhotoObj *obj);
+s32 func_0000A584(PhotoObj *obj, s32 arg1);
 #endif
 void func_0000A5B4(void);
 s32 func_0000A5E4(s32);
@@ -5312,7 +5359,9 @@ void func_0002BD00(M2C_UNK **arg0);
 void func_0002BD38(M2C_UNK **arg0);
 void func_0002BD60(M2C_UNK **arg0);
 void func_0002BD88(M2C_UNK **arg0);
+#if FW_VERSION >= 201
 void func_0002C44C(s32 arg0, M2C_UNK arg1);
+#endif
 void func_0002C470(s32 arg0, s32 arg1);
 #if FW_VERSION < 201
 void func_0002CA60(PhotoObj *arg0);
@@ -5329,7 +5378,9 @@ VStrC func_0002CAC0(const PhCStrHolder *h);
 #endif
 s32 func_0002CAFC(struct Unk_func_0002CAFC_0 *arg0);
 u32 func_0002CB04(const u8 *p, s32 n, u8 big);
+#if FW_VERSION >= 201
 M2C_UNK func_0002CC08(M2C_UNK, s32);
+#endif
 void func_0002CC40(s32 arg0);
 void func_0002CC5C(s32 arg0);
 void *func_0002CCEC(void **arg0);

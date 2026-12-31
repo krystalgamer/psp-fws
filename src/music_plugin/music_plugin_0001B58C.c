@@ -15,8 +15,60 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B58C", func_0001B5D4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001B58C", func_0001B61C_h);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001B58C", func_0001B66C);
+#endif
 
+#if FW_VERSION < 152
+Class_0005CFA0::~Class_0005CFA0() {
+    if (unk408) {
+        delete[] unk408;
+        unk408 = 0;
+    }
+}
+#endif
+
+/* this module's instance of the paf smart pointer (explicit specializations, defined below) */
+
+#if FW_VERSION < 201
+struct Path1B66C {
+    u32 vptr;
+    char buf[0x401];
+    char *Method_1B66C(const char *sub);
+};
+
+char *Path1B66C::Method_1B66C(const char *sub) {
+    if (sub == 0) {
+        return 0;
+    }
+    if (sce_paf_private_strrchr((s32)sub, ':') == 0) {
+        goto rel_path;
+    }
+    func_0001BAB8((s32)this, (s32)this->buf, 0x401, (s32)sub);
+    return this->buf;
+
+rel_path:
+    const char *p = sub;
+    if (*sub == '/') {
+        p = sub + 1;
+    }
+    u32 curLen = sce_paf_private_strlen((s32)this->buf);
+    u32 subLen = sce_paf_private_strlen((s32)p);
+    s8 *slash = sce_paf_private_strrchr((s32)this->buf, '/');
+    if (slash == 0 || slash[1] != '\0') {
+        if (curLen + subLen + 1 >= 0x401) {
+            return 0;
+        }
+        this->buf[curLen] = '/';
+        this->buf[curLen + 1] = '\0';
+    } else {
+        if (curLen + subLen >= 0x401) {
+            return 0;
+        }
+    }
+    sce_paf_private_strcat(this->buf, p);
+    return this->buf;
+}
+
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/music_plugin_0001B58C", func_0001BD54);
 
 s32 func_0001B800(void) {
@@ -81,59 +133,6 @@ void func_0001B9E4(s32 arg0) {
     func_0001BA00(arg0, arg0 + 4);
 }
 #endif
-
-#if FW_VERSION < 152
-Class_0005CFA0::~Class_0005CFA0() {
-    if (unk408) {
-        delete[] unk408;
-        unk408 = 0;
-    }
-}
-#endif
-
-/* this module's instance of the paf smart pointer (explicit specializations, defined below) */
-
-#if FW_VERSION < 201
-struct Path1B66C {
-    u32 vptr;
-    char buf[0x401];
-    char *Method_1B66C(const char *sub);
-};
-#endif
-
-#if FW_VERSION < 152
-char *Path1B66C::Method_1B66C(const char *sub) {
-    if (sub == 0) {
-        return 0;
-    }
-    if (sce_paf_private_strrchr((s32)sub, ':') == 0) {
-        goto rel_path;
-    }
-    func_0001BAB8((s32)this, (s32)this->buf, 0x401, (s32)sub);
-    return this->buf;
-
-rel_path:
-    const char *p = sub;
-    if (*sub == '/') {
-        p = sub + 1;
-    }
-    u32 curLen = sce_paf_private_strlen((s32)this->buf);
-    u32 subLen = sce_paf_private_strlen((s32)p);
-    s8 *slash = sce_paf_private_strrchr((s32)this->buf, '/');
-    if (slash == 0 || slash[1] != '\0') {
-        if (curLen + subLen + 1 >= 0x401) {
-            return 0;
-        }
-        this->buf[curLen] = '/';
-        this->buf[curLen + 1] = '\0';
-    } else {
-        if (curLen + subLen >= 0x401) {
-            return 0;
-        }
-    }
-    sce_paf_private_strcat(this->buf, p);
-    return this->buf;
-}
 #endif
 
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */

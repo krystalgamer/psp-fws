@@ -11,7 +11,7 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 Q1FF50::Method_168FC(s32 a1, s32 a2) {
     Q1FF50 *self = this;
     s32 r = 1;
@@ -22,13 +22,7 @@ s32 Q1FF50::Method_168FC(s32 a1, s32 a2) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000168FC", func_000168FC);
-#endif
-
-#if FW_VERSION < 201
 struct VObj169B8 {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
@@ -39,12 +33,15 @@ struct VObj169B8 {
     virtual s32 v38();
     virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48();
     virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58();
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    virtual void v5C_103();
+#endif
     virtual void v5C();
     virtual void v60();
 };
 
 struct Obj169B8 {
-    u8 pad0[0x7AC];
+    u8 pad0[0x7AC + LAYOUT_103_P56];
     VObj169B8 *obj7AC;
 };
 #endif

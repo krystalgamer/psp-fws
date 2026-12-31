@@ -8,6 +8,16 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
+#if FW_VERSION == 150
+/* the alignment word and 8-byte header (offset-to-top, RTTI) of the vtable at D_00065618 */
+extern "C" const u32 D_00065618_vtbl_hdr[3] = { 0, 0, 0 };
+#endif
+
+#if FW_VERSION == 103
+/* the alignment word and 8-byte header (offset-to-top, RTTI) of the vtable at D_00063938 */
+extern "C" const u32 D_00063938_vtbl_hdr[3] = { 0, 0, 0 };
+#endif
+
 #if FW_VERSION < 201
 extern "C" {
 extern char D_00060CB8[];

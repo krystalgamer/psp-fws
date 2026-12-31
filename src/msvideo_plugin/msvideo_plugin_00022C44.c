@@ -25,7 +25,13 @@ extern const char D_00064BA0[];
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00022C44(s32 arg0, s32 arg1, s32 arg2) {
+    func_00022760(arg0 - PAF_BASE_SIZE, arg1, arg2);
+}
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 Class_00064BB8::Class_00064BB8()
     : Class_00064400((M2C_UNK)D_00048CB0, (M2C_UNK)D_00048CA0),
       m44(D_00048CC0), m108((char *)m68, 4, 0x28), m128(D_00064BA0) {
@@ -40,7 +46,9 @@ Class_00064BB8::Class_00064BB8()
         m68[i].f10 = 0;
     }
 }
+#endif
 
+#if FW_VERSION == 100
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
@@ -66,14 +74,6 @@ Class_00064BB8::~Class_00064BB8() {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00022C44(s32 arg0, s32 arg1, s32 arg2) {
-    func_00022760(arg0 - PAF_BASE_SIZE, arg1, arg2);
-}
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_00022C60);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_00022D80);
-
 Class_00064BB8::~Class_00064BB8() {
     u8 *q = (u8 *) this + 0x8C;
     for (s32 i = 3; i >= 0; i--) {
@@ -379,9 +379,20 @@ void func_00022C44(s32 arg0, s32 arg1, s32 arg2) {
     func_00022760(arg0 - PAF_BASE_SIZE, arg1, arg2);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_00022C60);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_00022D80);
+Class_00064BB8::Class_00064BB8()
+    : Class_00064400((M2C_UNK)D_00048CB0, (M2C_UNK)D_00048CA0),
+      m44(D_00048CC0), m108((char *)m68, 4, 0x28), m128(D_00064BA0) {
+    f5C = 1;
+    f64 = &f60;
+    f4C = 0;
+    f50 = 0;
+    f54 = 0;
+    f3C = 0;
+    f60 = 0;
+    for (s32 i = 0; i < 4; i++) {
+        m68[i].f10 = 0;
+    }
+}
 
 Class_00064BB8::~Class_00064BB8() {
     u8 *q = (u8 *) this + 0x8C;

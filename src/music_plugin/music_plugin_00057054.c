@@ -1,8 +1,23 @@
 /* cflags: -O2 */
-/* cst[100]: unmerged */
+/* cst[100,103,150,152]: unmerged */
 /* lang: c++ */
 #include "common.h"
 #include "music_plugin_decls.h"
+
+#if FW_VERSION == 152
+/* 8-byte header (offset-to-top, RTTI) of the vtable at D_00065498 */
+extern "C" const u32 D_00065498_vtbl_hdr[2] = { 0, 0 };
+#endif
+
+#if FW_VERSION == 150
+/* 8-byte header (offset-to-top, RTTI) of the vtable at D_00065B00 */
+extern "C" const u32 D_00065B00_vtbl_hdr[2] = { 0, 0 };
+#endif
+
+#if FW_VERSION == 103
+/* 8-byte header (offset-to-top, RTTI) of the vtable at D_00063E20 */
+extern "C" const u32 D_00063E20_vtbl_hdr[2] = { 0, 0 };
+#endif
 
 #if FW_VERSION == 100
 Class_00061128::Class_00061128() : unk4(0), unk8(0), unkC(0) {
@@ -56,19 +71,16 @@ Class_00061128::~Class_00061128() {
 #if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/music_plugin_00057054", D_00061108);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00057054", func_0005710C);
 #endif
 
 #if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/music_plugin_00057054", D_00061108);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00057054", func_0005710C);
 #endif
 
 #if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/music_plugin_00057054", D_00061108);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00057054", func_0005710C);
 #endif
 
 #if FW_VERSION == 100
@@ -82,9 +94,7 @@ s32 func_0004BF64(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 }
 
 /* seek by the VBRI table: add up the entries until posMs is reached, then interpolate inside the last one */
-#endif
 
-#if FW_VERSION == 100
 s32 Class_00061128::Method_5710C(s32 posMs, s32 limit, s32 *outPos, s32 *outHdr, s32 *outErr) {
     u32 ms = posMs;
     if (unk4 == 0 || unk8 == 0 || unkC == 0) {

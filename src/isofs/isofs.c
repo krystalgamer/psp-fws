@@ -6552,13 +6552,13 @@ SceOff isofs_set_lseek(IsofsFile *file, SceOff ofs, s32 whence) {
 #if FW_VERSION >= 102 && FW_VERSION < 151
 extern s32 D_00009CC0;
 extern s32 D_00009CB0;
-s32 func_0000812C(void *cb, s32 arg, s32 flags);
+s32 sceUmdRegisterSuspendResumeUMDCallBack(void *cb, s32 arg, s32 flags);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00007FC0(s32 arg0) {
     D_00009CC0 = sceUmdRegisterInsertEjectUMDCallBack(&func_000073FC, arg0);
-    D_00009CB0 = func_0000812C(&func_000073FC, arg0, 0x20000);
+    D_00009CB0 = sceUmdRegisterSuspendResumeUMDCallBack(&func_000073FC, arg0, 0x20000);
     return 0;
 }
 #endif
@@ -6600,13 +6600,13 @@ s32 func_00007FF0(void) {
 #if FW_VERSION >= 102 && FW_VERSION < 151
 extern s32 D_00009CC0;
 extern s32 D_00009CB0;
-s32 func_0000813C(s32 arg0);
+s32 sceUmdUnRegisterSuspendResumeUMDCallBack(s32 arg0);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00007FF0(void) {
     sceUmdUnRegisterInsertEjectUMDCallBack(D_00009CC0);
-    func_0000813C(D_00009CB0);
+    sceUmdUnRegisterSuspendResumeUMDCallBack(D_00009CB0);
     return 0;
 }
 #endif

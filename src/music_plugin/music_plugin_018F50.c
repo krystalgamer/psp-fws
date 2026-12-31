@@ -746,7 +746,7 @@ extern "C" s32 func_0001A128(Obj1A128 *, const char *);
 extern "C" s32 func_00019F0C(u8 *, s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 Obj19E44::Scan() {
     Obj19E44 *self = this;
     static const char s_umd_audio[] = "/UMD_AUDIO";
@@ -780,13 +780,7 @@ struct DirBuf34 {
     s32 priv;
     DirBuf34(s32 a) : path(a) {}
 };
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00019E44);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 func_00019F0C(u8 *arg0, s32 arg1) {
     DirBuf34 b((s32)(arg0 + 0xC));
     s32 fd;
@@ -930,9 +924,7 @@ Class_0005CF48::~Class_0005CF48() {
 s32 func_0001A3CC(s32 arg0) {
     return ((s32 (*)())((MusicPluginVt *)(*(void **)(arg0)))->fn2C)();
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_0001A3F0(MusicBoxCounts *m, s32 arg1) {
     s32 r;
     if (arg1 >= m->countA || arg1 < 0) {
@@ -981,9 +973,7 @@ extern "C" s32 func_0001A470(MusicBoxCounts *arg0, s32 arg1) {
 s32 func_0001A4CC(MusicBoxCounts *arg0) {
     return arg0->countA + arg0->countB;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_0001A4DC(void **arg0) {
     ((M2C_UNK (*)())((MusicPluginVt *)(*(void **)(arg0)))->fn4C)();
     ((M2C_UNK (*)(void **))((MusicPluginVt *)(*(void **)(arg0)))->fn48)(arg0);
@@ -1167,9 +1157,7 @@ extern "C" s32 func_0001A80C(struct Self1A80C *obj, s32 enable_) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 struct Obj1A970 {
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();

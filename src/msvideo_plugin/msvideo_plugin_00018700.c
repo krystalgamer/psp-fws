@@ -675,12 +675,14 @@ namespace vsh { void Infobar_Close(); }
 extern "C" s32 D_0007E598;
 extern "C" const char D_00047B88[];
 extern "C" void func_000004F8(void);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00019258(void) {
     vsh::ShowButtonNavigation_Back(false);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    vsh::Infobar_Close(false);
+#else
     vsh::Infobar_Close();
+#endif
     if (__builtin_expect(D_000663F8 != 0, 1)) {
         paf::PhWidget *w = D_000663F8->w24;
         if (__builtin_expect(w != 0, 0)) {
@@ -697,12 +699,15 @@ extern "C" s32 func_00019258(void) {
             ((void (*)(s32, float)) iface[0x2C / 4])(0, 0.0f);
         }
     }
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+#endif
     func_000004F8();
     return 1;
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00019258);
 #endif
 
