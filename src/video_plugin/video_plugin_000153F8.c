@@ -159,7 +159,46 @@ extern "C" void func_00014A1C(void *);
 typedef s32 (*Fab0Fn)(s32, s32, s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000153F8);
+
+extern "C" void func_000155BC(struct Obj155BC *obj, s32 a1, void *a2, M2C_UNK a3) {
+    obj->b8C = true;
+    if (obj->p30 != 0) obj->p30->SetVis(true);
+    if (obj->p88 != 0) {
+        obj->p88->SetVis(false);
+        obj->p88->KillTimerCB(0x1000003);
+    }
+    if (obj->p28 != 0) obj->p28->SetVis(false);
+    if (obj->p74 != 0) obj->p74->SetVis(false);
+    if (obj->p80 != 0) obj->p80->SetVis(true);
+    if (obj->p40 != 0) {
+        ((void (*)(void *, s32, s32))(*(void ***)obj->p40)[0xB8 / 4])(obj->p40, 0, 0);
+        paf::PhEvent ev;
+        func_00014E68(obj->p40, &ev, obj);
+    }
+}
+
+extern "C" void func_000156E0(struct Obj155BC *obj, s32 a1, void *a2, M2C_UNK a3) {
+    obj->b8C = true;
+    if (obj->p34 != 0) obj->p34->SetVis(true);
+    if (obj->p84 != 0) {
+        obj->p84->SetVis(false);
+        obj->p84->KillTimerCB(0x1000003);
+    }
+    if (obj->p24 != 0) obj->p24->SetVis(false);
+    if (obj->p2C != 0) obj->p2C->SetVis(false);
+    if (obj->p74 != 0) obj->p74->SetVis(false);
+    if (obj->p80 != 0) obj->p80->SetVis(true);
+    if (obj->p4C != 0) {
+        ((void (*)(void *, s32, s32))(*(void ***)obj->p4C)[0xB8 / 4])(obj->p4C, 0, 0);
+        paf::PhEvent ev;
+        func_00015014((s32)obj->p4C, (s32)&ev, (s32)obj);
+    }
+}
+#endif
+
+#if FW_VERSION < 152
 extern "C" void func_00015824(struct Obj15824 *obj, s32 a1, void *a2, M2C_UNK a3) {
     if (obj->p20 == 0) return;
     if (obj->p40 == 0 || obj->p44 == 0 || obj->p48 == 0) {
@@ -183,13 +222,7 @@ extern "C" void func_00015824(struct Obj15824 *obj, s32 a1, void *a2, M2C_UNK a3
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000153F8);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000155BC);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000156E0);
-
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00015824);
 #endif
 
@@ -200,9 +233,7 @@ void func_00015934(s32 arg0) {
 
 extern "C" void func_00016348(void);
 extern "C" void func_00014A1C(void *);
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00015950(VideoCtrlHost *arg0, s32 arg1, VideoStateObj *arg2, s32 arg3) {
     void *o = (void *)arg0->unk20;
     if (__builtin_expect(o != 0, 0)) {
@@ -231,9 +262,7 @@ struct Obj159E0 {
     W155BC *p84;
     W155BC *p88;
 };
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_000159E0(struct Obj159E0 *obj) {
     if (obj->p28 != 0) obj->p28->SetVis(true);
     if (obj->p84 != 0) {
@@ -371,9 +400,77 @@ struct T15 { u8 pad[0x3C]; paf::PhWidget *m3C; u8 pad2[0x48]; paf::PhWidget *m88
 extern "C" void func_00014684(void *, void *, float *);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00015B90);
+#if FW_VERSION == 103
+extern "C" void func_00015B90(Self15B90 *obj, Arg15B90 *arg1, M2C_UNK, M2C_UNK) {
+    const char *name = arg1->name;
+    if (sce_paf_private_strcmp(name, D_00042828) == 0) {
+        func_00014684(obj, (void *)&D_00045B10, (float *)&D_00045B10);
+        if (obj->f88 != 0) {
+            paf::PhWidget *w88 = obj->f88;
+            w88->unk1FE = 1;
+            w88->unk1FF = 1;
+            w88->UpdateCameras();
+            w88 = obj->f88;
+            float a = D_000427A0;
+            w88->vfunc54(1, a);
+            w88->KillTimerCB(0x1000003);
+            float dur = D_000427A4;
+            obj->f88->SetAnim(0x1000003, dur, 0.0f, 0x403, vec4(0.0f, 0.0f, 0.0f, a));
+        }
+    } else {
+        paf::PhWidget *w = obj->f4C;
+        if (__builtin_expect(w != 0, 0)) {
+            w->vfunc84(0xA, 0x25, D_00045B10);
+            w->vfunc84(0xA, 0x26, D_00045B10);
+        }
+        if (__builtin_expect(obj->f50 != 0, 0)) {
+            paf::PhWidget *w50 = obj->f50;
+            w50->vfunc50(D_00045B10);
+            w50->KillTimerCB(0x1000002);
+        }
+        if (__builtin_expect(obj->f84 != 0, 0)) {
+            paf::PhWidget *w84 = obj->f84;
+            w84->unk1FE = 1;
+            w84->unk1FF = 1;
+            w84->UpdateCameras();
+            w84 = obj->f84;
+            float a = D_000427A0;
+            w84->vfunc54(1, a);
+            w84->KillTimerCB(0x1000003);
+            float dur = D_000427A4;
+            obj->f84->SetAnim(0x1000003, dur, 0.0f, 0x403, vec4(0.0f, 0.0f, 0.0f, a));
+        }
+    }
+}
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00015B90);
+#endif
+
+#if FW_VERSION == 103
+extern "C" void func_00015D6C(struct Obj15D6C *obj, s32 a1, M2C_UNK a2, M2C_UNK a3) {
+    W15D6C *w = obj->p4C;
+    if (__builtin_expect(w != 0, 0)) {
+        ((s32 (*)(void *, s32, s32, void *))(*(void ***)w)[0x84 / 4])(w, 10, 0x25, &D_00045B20);
+        ((s32 (*)(void *, s32, s32, void *))(*(void ***)w)[0x84 / 4])(w, 10, 0x26, &D_00045B20);
+    }
+    w = obj->p50;
+    if (__builtin_expect(w != 0, 0)) {
+        ((void (*)(void *, void *))(*(void ***)w)[0x50 / 4])(w, &D_00045B20);
+        w->KillTimerCB(0x1000002);
+    }
+    if (obj->p38 != 0) {
+        ((s32 (*)(void *, s32, s32))(*(void ***)obj->p38)[0xB8 / 4])(obj->p38, 0, 0);
+    }
+    if (obj->p84 != 0) {
+        obj->p84->Hide();
+        obj->p84->KillTimerCB(0x1000003);
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_00015D6C);
 #endif
 
@@ -756,9 +853,7 @@ struct Wgt_165BC {
     virtual s32 SetStyle(s32, s32, const vec4&);
 };
 extern "C" const float D_000427A8;
-#endif
 
-#if FW_VERSION < 201
 s32 func_000165BC(Wgt_165BC *w) {
     if (__builtin_expect(w != 0, 1)) {
         w->SetStyle(2, 0xF, 0xFF);
@@ -768,9 +863,7 @@ s32 func_000165BC(Wgt_165BC *w) {
         w->SetStyle(0xA, 0x2B, false);
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00016680(s32 arg0, paf::PhEvent *arg1, M2C_UNK arg2) {
     if ((((u32) arg1->unk8 >> 8) & 0x80) || (D_00045B40 == 0)) {
 
@@ -893,6 +986,8 @@ extern vec4 D_00045B30;
 vec4 D_00045B10(D_000427AC, D_000427AC, D_000427AC, D_000427AC);
 vec4 D_00045B20(D_000427B0, D_000427B0, D_000427B0, D_000427AC);
 vec4 D_00045B30(D_000427B4, D_000427B8, D_000427BC, D_000427AC);
+
 s32 D_00045B40;
+
 vec4 D_00045B50 __attribute__((aligned(16))) = D_00045B30; /* 12 unused bytes before it */
 #endif

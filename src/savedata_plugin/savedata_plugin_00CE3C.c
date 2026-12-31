@@ -480,15 +480,7 @@ s32 func_00009B3C(SuStateObj *o) {
 end:
     return r;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A360);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A3C4);
-#endif
-
-#if FW_VERSION == 100
 s32 func_00009C20(SuStateObj *arg0) {
     s32 r;
 
@@ -508,6 +500,10 @@ s32 func_00009C20(SuStateObj *arg0) {
     }
     return r;
 }
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A3C4);
 #endif
 
 #if FW_VERSION < 201
@@ -1243,9 +1239,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000D718);
 struct SaveDirEntry {
     char name[0x34];
 };
-#endif
 
-#if FW_VERSION < 201
 s32 func_0000ABAC(struct SaveDirEntry *arr, s32 b, const char *name) {
     u32 i;
     for (i = 0; i < (u32)b; i++) {
@@ -1265,9 +1259,7 @@ s32 func_0000ABAC(struct SaveDirEntry *arr, s32 b, const char *name) {
     arr[b].name[0] = '\0';
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 VStr &VStr::operator=(const VStr &o) {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -1388,7 +1380,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022508);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00022518);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void SuListPage::AddTimerWidget(paf::PhWidget *w, s32 a3) {
     SuElem20 e;
     void *arr;
@@ -1399,9 +1391,29 @@ void SuListPage::AddTimerWidget(paf::PhWidget *w, s32 a3) {
     func_0000DE50(arr, &e);
     w->SetInterval(e.unk4, 16.0f, func_0000DB00, ctx);
 }
+#endif
 
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_0002264C);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_0002265C);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_00021D34);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00CE3C", D_0002168C);
+#endif
+
+#if FW_VERSION == 100
 extern const u32 D_0002102C[3] = {0, 0, 0};
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DA2C);
 #endif
 
@@ -1474,9 +1486,7 @@ struct Ctx_DB00 {
     u8 pad20[0xC];
     void *f2C;
 };
-#endif
 
-#if FW_VERSION < 201
 void func_0000DB00(u8 *w, paf::PhTimer *, int, struct Ctx_DB00 *ctx) {
     St_DB00 *st = ctx->st;
     Ent_DB00 &e = st->arr.back();
@@ -1500,11 +1510,11 @@ void func_0000DB00(u8 *w, paf::PhTimer *, int, struct Ctx_DB00 *ctx) {
 }
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DB00);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DC24);
 #endif
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000DC24);
-#else
+#if FW_VERSION < 201
 void func_0000DC24(s32 arg0, s32 arg1, s32 *arg2) {
 #if FW_VERSION == 100
     *arg2 = 2;

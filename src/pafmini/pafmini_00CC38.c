@@ -104,7 +104,7 @@ extern "C" int func_0000CD50(int *t, int a1) {
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000CD50);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" {
 void *PAF_Resource_DOMGetNodeData(s32);
 void func_00009234(void *, paf::PhWidget *, void *);
@@ -207,8 +207,15 @@ void Action_CDBC::Run() {
             break;
         }
         case 0x909:
+#if FW_VERSION >= 150
+            if (this->paused == 0) {
+                InputDevice_PspPad_Lock();
+                this->count++;
+            }
+#else
             InputDevice_PspPad_Lock();
             this->count++;
+#endif
             break;
         case 0x90A:
             if (this->count > 0) {
@@ -254,7 +261,7 @@ void Action_CDBC::Run() {
 const float kOne_CDBC = 1.0f;
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000CDBC);
 #endif
 
@@ -302,7 +309,7 @@ struct ModuleImpl_Ctor {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 ModuleImpl_Ctor::ModuleImpl_Ctor(const char *path) : name(path), modid(0), map(), refCount(1) {
     SceKernelLMOption_D438 opt;
     opt.size = sizeof(opt);
@@ -314,7 +321,17 @@ ModuleImpl_Ctor::ModuleImpl_Ctor(const char *path) : name(path), modid(0), map()
     if (loader == 0) {
         loader = sceKernelLoadModule;
     }
+#if FW_VERSION >= 150
+    if (((void (**(*)(void))(void)) func_0000FCF0)()[5] != 0) {
+        ((void (**(*)(void))(void)) func_0000FCF0)()[5]();
+    }
+#endif
     modid = loader(path, 0, &opt);
+#if FW_VERSION >= 150
+    if (((void (**(*)(void))(void)) func_0000FCF0)()[6] != 0) {
+        ((void (**(*)(void))(void)) func_0000FCF0)()[6]();
+    }
+#endif
     if (modid < 0) {
         sce_paf_private_printf(D_000D19F4, path, modid);
         modid = 0;
@@ -322,7 +339,7 @@ ModuleImpl_Ctor::ModuleImpl_Ctor(const char *path) : name(path), modid(0), map()
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000E8B4);
 #endif
 
@@ -330,7 +347,7 @@ INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000E8B4);
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000D2EC);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_00CC38", func_0000D438);
 #endif
 

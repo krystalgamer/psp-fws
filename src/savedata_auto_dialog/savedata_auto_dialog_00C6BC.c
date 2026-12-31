@@ -1363,9 +1363,7 @@ void Class_000200B8_2::LoadTexture() {
 void func_0000EF10(SuStateObj *arg0, s32 arg1) {
     arg0->unk1C = arg1;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 SdPreviewLoader::LoadEntries2(SuTable10 * t) {
     VStr *name;
     void *w;
@@ -1451,8 +1449,6 @@ bad:
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000EF18);
-
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000EFD4);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000F0B0);
@@ -1835,7 +1831,6 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000FDE8);
 
 #if FW_VERSION == 100
 /* poll the list every 16 ms (func_0000FDE8 kills the timer when done) */
-
 void func_0000FEA0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     w->SetInterval(0x70, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000FDE8, arg);
 }

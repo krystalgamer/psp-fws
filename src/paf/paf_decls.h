@@ -2108,7 +2108,7 @@ struct Unk_D_001A7EE0 {
     s32 (*unkDC)(void *, const char *, const char *);
     s32 (*unkE0)(void *, s32);
     M2C_UNK (*unkE4)(void *, s32, s32, s32, M2C_UNK);
-    u8 padE8[0x4];
+    s32 (*seek)(void *, s32, s32, s32);
     s32 (*unkEC)(void *, s32);
 };
 
