@@ -166,7 +166,7 @@ segments:
       - { start: 0x5F4FC, type: prxpad, order: .rodata }
       - [0x5F500, .rodata, music_plugin]
       - [0x600B0, .rodata, music_plugin_00002048]
-      - [0x61688, .rodata, music_plugin_000132D8]
+      - [0x61668, .rodata, music_plugin_000132D8]
       - [0x6171C, .rodata, music_plugin_00015BAC]
       - [0x61728, .rodata, music_plugin_018F50]
       - [0x617B8, .rodata, music_plugin_0001B4A4]
@@ -209,8 +209,7 @@ segments:
       - [0x65620, .rodata, music_plugin_000506B4]
       - [0x65668, .rodata, music_plugin_00050C68]
       - [0x65698, .rodata, music_plugin_0516C8]
-      - [0x6573C, .rodata, music_plugin_00051AA0]
-      - [0x65810, .rodata, music_plugin_00051C04]
+      - [0x6573C, .rodata, music_plugin_00051C04]
       - [0x658D0, .rodata, music_plugin_00052EF0]
       - [0x65918, .rodata, music_plugin_00054E44]
       - [0x65970, .rodata, music_plugin_055128]

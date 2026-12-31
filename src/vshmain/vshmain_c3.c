@@ -2,6 +2,11 @@
 /* cflags: -O2 -ffunction-sections */
 /* cflags[100]: -O2 -ffunction-sections */
 /* cst[100]: unmerged */
+/* cst[102]: unmerged */
+/* cst[103]: unmerged */
+/* cst[150]: unmerged */
+/* cst[151]: unmerged */
+/* cst[152]: unmerged */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "vshmain_decls.h"
@@ -36,22 +41,29 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 extern "C" void *func_0000EEE0(Str_00003E3C path, s32 *outSize, s32 maxSize);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000E85C);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 VmMainC0::LoadTexture(s32 kind, Str_00003E3C path, s32 maxSize) {
     flags[kind] = 1;
     paf::SurfaceRCPtr<paf::Surface> surf(0);
     paf::ImageExtent size;
-    paf::ImageBuffer image = { 0, 0 };
+    paf::ImageBuffer image;
     SceIoStat st;
+    image.pixels = 0;
+    image.unk4 = 0;
     s32 fileSize = 0;
-    s32 ret = 0;
+    s32 ret;
     void *data = 0;
     paf::Image *img = 0;
 
+    ret = 0;
+#if FW_VERSION >= 102
+    if (pixels[kind] == 0) {
+        surf = 0;
+        flags[kind] = 0;
+        ret = -0x3F6;
+        goto store;
+    }
+#endif
     if (sceIoGetstat(path.buf, &st) != 0) {
         surf = 0;
         flags[kind] = 0;
@@ -83,6 +95,14 @@ s32 VmMainC0::LoadTexture(s32 kind, Str_00003E3C path, s32 maxSize) {
         size = img->GetExtent();
         image = img->ToBuffer(true);
         u16 align = attr->align;
+#if FW_VERSION >= 102
+        if (pixels[kind] == 0) {
+            surf = 0;
+            flags[kind] = 0;
+            ret = -0x3F6;
+            goto freeImage;
+        }
+#endif
         paf::SurfaceRCPtr<paf::Surface> &tex = surf;
         void *mem = ::operator new(0x78);
         ImageMode mode = attr->mode;
@@ -225,13 +245,7 @@ s32 VmMainC0::LoadMicon(s32 kind, const char **pathPtr, s32 maxSize) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" void func_00018428(void *);
-#endif
-
-#if FW_VERSION < 201
 extern "C" void *func_0000EEE0(Str_00003E3C path, s32 *outSize, s32 maxSize) {
     SceIoStat st;
     void *buf;
@@ -252,11 +266,7 @@ extern "C" void *func_0000EEE0(Str_00003E3C path, s32 *outSize, s32 maxSize) {
             return buf;
         }
     }
-#if FW_VERSION >= 102 && FW_VERSION < 150
-    func_00018428(buf);
-#else
     sce_paf_private_free(buf);
-#endif
     return 0;
 }
 #endif
@@ -703,16 +713,7 @@ void func_0000F640(VshMainObj *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000F6A0);
-
-void func_0000F6B0(M2C_UNK **arg0) {
-    *arg0 = &D_0002ABF0;
-    operator delete((void *) ((s32) arg0));
-}
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_0002ABF0::~Class_0002ABF0() {
 }
 #endif
@@ -725,8 +726,92 @@ INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002ABE0);
 INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002ABF0);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0001DB84);
+#if FW_VERSION < 201
+extern "C" void func_0000FA40(paf::PhInfoList *list);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void sceVshCommonGui_5D36BCE6(void *, float, float);
+extern "C" s32 func_0000F448(Unk_D_0003089C *m);
+extern "C" s32 func_0000F3AC(Unk_D_0003089C *m, s32 id);
+extern "C" void func_0001437C(paf::PhWidget *list);
+
+extern "C" void func_0001DB84(paf::PhWidget *w) {
+    const float t = 200.0f;
+
+    w->vfunc54(1, 0.0f);
+    w->KillTimerCB(0x1000003);
+    ((paf::PhXmList *) ColAt(D_0003089C->xmbar->columns, D_0003089C->xmbar->curList))->BlinkEnd(10.0f);
+    D_0003089C->xmbar->SetTopAlpha(0.0f, t, 0.0f);
+    D_0003089C->xmbar->SetOtherItemAlpha(0.0f, t, 0.0f);
+    D_0003089C->xmbar->HideLabel(D_0003089C->xmbar->curList, 0.0f, 0.0f);
+    {
+        vec4 v(-80.0f, 85.0f, 0.0f, 1.0f);
+        D_0003089C->xmbar->IconMove(v, t, 0.0f, true);
+    }
+    paf::PhWidget *list = (paf::PhWidget *)D_0001A9C0->FindWidget("info_list");
+    func_0000FA40((paf::PhInfoList *)list);
+    s32 r = func_0000F448(D_0003089C);
+    if (D_0003089C->unk70 != 0) {
+        ((vsh::ContentInfo *) D_0003089C->unk70)->SetType(func_0000F3AC(D_0003089C, r) ? 0x100 : 0x1000, 0);
+    }
+    if (D_0003089C->unk70 != 0) {
+        sceVshCommonGui_5D36BCE6(D_0003089C->unk70, t, 0.0f);
+    }
+    if (D_0003089C->unk102_30 != 1) {
+        func_0000FD5C(list);
+    } else {
+        func_0001437C(list);
+    }
+    {
+        vec4 v(1.0f, 0.0f, 0.0f, 1.0f);
+        w->SetAnim(0x1000003, 400.0f, 400.0f, 4, v);
+    }
+    D_0001A9D4 = vsh::SetButtonNavigationString_Back((const wchar_t *)scePaf_BB3CBD19(D_0003089C->unk5C, "msgsystem_back", -1));
+    vsh::ShowButtonNavigation_Back(true);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" void sceVshCommonGui_5D36BCE6(void *, float, float);
+extern "C" s32 func_0000F448(Unk_D_0003089C *m);
+extern "C" s32 func_0000F3AC(Unk_D_0003089C *m, s32 id);
+extern "C" void func_00011910(paf::PhWidget *list);
+
+extern "C" void func_0001DB84(paf::PhWidget *w) {
+    const float t = 200.0f;
+
+    w->vfunc54(1, 0.0f);
+    w->KillTimerCB(0x1000003);
+    ((paf::PhXmList *) ColAt(D_0003089C->xmbar->columns, D_0003089C->xmbar->curList))->BlinkEnd(10.0f);
+    D_0003089C->xmbar->SetTopAlpha(0.0f, t, 0.0f);
+    D_0003089C->xmbar->SetOtherItemAlpha(0.0f, t, 0.0f);
+    D_0003089C->xmbar->HideLabel(D_0003089C->xmbar->curList, 0.0f, 0.0f);
+    {
+        vec4 v(-80.0f, 85.0f, 0.0f, 1.0f);
+        D_0003089C->xmbar->IconMove(v, t, 0.0f, true);
+    }
+    paf::PhWidget *list = (paf::PhWidget *)D_0001A9C0->FindWidget("info_list");
+    func_0000FA40((paf::PhInfoList *)list);
+    s32 r = func_0000F448(D_0003089C);
+    if (D_0003089C->unk70 != 0) {
+        ((vsh::ContentInfo *) D_0003089C->unk70)->SetType(func_0000F3AC(D_0003089C, r) ? 0x100 : 0x1000, 0);
+    }
+    if (D_0003089C->unk70 != 0) {
+        sceVshCommonGui_5D36BCE6(D_0003089C->unk70, t, 0.0f);
+    }
+    if (D_0003089C->unk102_30 == 0) {
+        func_00011910(list);
+    } else {
+        func_0000FD5C(list);
+    }
+    {
+        vec4 v(1.0f, 0.0f, 0.0f, 1.0f);
+        w->SetAnim(0x1000003, 400.0f, 400.0f, 4, v);
+    }
+    D_0001A9D4 = vsh::SetButtonNavigationString_Back((const wchar_t *)scePaf_BB3CBD19(D_0003089C->unk5C, "msgsystem_back", -1));
+    vsh::ShowButtonNavigation_Back(true);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -735,15 +820,15 @@ extern "C" void func_0000FA40(paf::PhInfoList *);
 extern "C" void func_0000FB94(paf::PhWidget *list);
 extern "C" void sceVshCommonGui_5D36BCE6(void *, float, float);
 
-extern const float D_0002AC64;
 #endif
 
 #if FW_VERSION == 100
 extern "C" void func_0001DB84(paf::PhWidget *w) {
+    const float t = 200.0f;
+
     w->vfunc54(1, 0.0f);
     w->KillTimerCB(0x1000003);
-    (*(paf::PhXmList **)((u8 *)D_0003089C->xmbar->columns + (D_0003089C->xmbar->curList << 2)))->BlinkEnd(10.0f);
-    float t = D_0002AC64;
+    ((paf::PhXmList *) ColAt(D_0003089C->xmbar->columns, D_0003089C->xmbar->curList))->BlinkEnd(10.0f);
     D_0003089C->xmbar->SetTopAlpha(0.0f, t, 0.0f);
     D_0003089C->xmbar->SetOtherItemAlpha(0.0f, t, 0.0f);
     D_0003089C->xmbar->HideLabel(D_0003089C->xmbar->curList, 0.0f, 0.0f);
@@ -771,7 +856,37 @@ extern "C" void func_0001DB84(paf::PhWidget *w) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_00014098);
+extern "C" void func_000141F4(void);
+
+extern "C" void func_00014098(paf::PhWidget *w) {
+    float time;
+
+    if (D_0003089C->unk70 != 0 && D_0003089C->unk70->unk150_2C == 1) {
+        return;
+    }
+    if (D_0003089C->unk58 > 0) {
+        return;
+    }
+    D_0003089C->unk5C->PlaySound("snd_cancel");
+    {
+        vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
+        time = 200.0f;
+        D_0003089C->xmbar->IconMove(v, time, 0.0f, false);
+    }
+    if (D_0003089C->unk70 != 0) {
+        sceVshCommonGui_61A1FA3A(D_0003089C->unk70, time, 0.0f);
+    }
+    {
+        vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
+        w->SetAnim(0x1000003, time, 0.0f, 4, v);
+    }
+    w->SetTimeout(0x378, time, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000141F4, 0);
+    vsh::ShowButtonNavigation_Back(false);
+    vsh::SetButtonNavigationString_Back((const wchar_t *) D_0001A9D4.buf);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 extern "C" void func_000141F4(void) {
     func_00007CF0(1, 4);
@@ -798,25 +913,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC54);
 #if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_RODATA("nonmatchings/vshmain_c3", D_000186C8);
 
-INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC64);
-#endif
-
-#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
-INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC68);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC6C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC70);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC74);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC78);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0001E54C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0001E550);
 #endif
 
 #if FW_VERSION == 102
@@ -824,9 +920,42 @@ INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000F8EC);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_00011868);
+extern "C" void func_000119C4(void);
 
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_000119C4);
+extern "C" void func_00011868(paf::PhWidget *w) {
+    float time;
+
+    if (D_0003089C->unk70 != 0 && D_0003089C->unk70->unk28 == 1) {
+        return;
+    }
+    if (D_0003089C->unk58 > 0) {
+        return;
+    }
+    D_0003089C->unk5C->PlaySound("snd_cancel");
+    {
+        vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
+        time = 200.0f;
+        D_0003089C->xmbar->IconMove(v, time, 0.0f, false);
+    }
+    if (D_0003089C->unk70 != 0) {
+        sceVshCommonGui_61A1FA3A(D_0003089C->unk70, time, 0.0f);
+    }
+    {
+        vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
+        w->SetAnim(0x1000003, time, 0.0f, 4, v);
+    }
+    w->SetTimeout(0x378, time, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000119C4, 0);
+    vsh::ShowButtonNavigation_Back(false);
+    vsh::SetButtonNavigationString_Back((const wchar_t *) D_0001A9D4.buf);
+}
+#endif
+
+#if FW_VERSION == 103
+
+extern "C" void func_000119C4(void) {
+    func_000074D0(1, 5);
+    D_0001A9C0->PageClose(D_0002AC20);
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_000119F8);
 
@@ -838,21 +967,6 @@ INCLUDE_ASM("nonmatchings/vshmain_c3", func_00011B4C);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c3", D_000186C8);
 
-INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC64);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC68);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC6C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC70);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC74);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC78);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0001B8CC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0001B8D0);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -1044,9 +1158,43 @@ void func_0000FEF8(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000FEF8);
+#endif
 
+#if FW_VERSION == 152
+extern "C" s32 func_00014D54_v150(paf::PhWidget *page, s32, s32);
+
+void func_0000FEF8(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) {
+    if (D_0003089C->unk70 != 0) {
+        sceVshCommonGui_61A1FA3A(D_0003089C->unk70, 0.0f, 0.0f);
+    }
+    D_0001A9C0->PageClose(D_0002AC20);
+    func_00014D54_v150((paf::PhWidget *) D_0001A9C0->PageRoot(D_000186C8), 0, 0);
+    func_0001228C((s32) D_0003089C, 0);
+}
+#endif
+
+#if FW_VERSION == 151
+extern "C" s32 func_00014D54_v150(paf::PhWidget *page, s32, s32);
+#endif
+
+#if FW_VERSION == 150
+extern "C" s32 func_00014D54_v150(paf::PhWidget *page, s32, s32);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+void func_0000FEF8(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) {
+    if (D_0003089C->unk70 != 0) {
+        sceVshCommonGui_61A1FA3A(D_0003089C->unk70, 0.0f, 0.0f);
+    }
+    D_0001A9C0->PageClose(D_0002AC20);
+    func_00014D54_v150((paf::PhWidget *) D_0001A9C0->PageRoot(D_000186C8), 0, 0);
+    func_0001228C((s32) D_0003089C, 0);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000FF64);
 
 void func_0000FFCC(void) {

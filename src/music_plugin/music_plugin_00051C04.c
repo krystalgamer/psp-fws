@@ -9,9 +9,7 @@
 void func_00051C04(MusicMainObj *arg0, s32 arg1) {
     arg0->unk24 = arg1;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_00051C0C(MusicMainObj *arg0) {
     s32 var_v1;
 
@@ -25,9 +23,7 @@ s32 func_00051C0C(MusicMainObj *arg0) {
     }
     return var_v1;
 }
-#endif
 
-#if FW_VERSION < 201
 struct AudioBufVObj {
     virtual void v0();
     virtual void v1();
@@ -59,10 +55,7 @@ struct AudioBufQueue {
     s32 Method_51FE4(void **out);
     s32 Method_520D8(AudioBufElem *ptr);
 };
-#endif
 
-
-#if FW_VERSION < 201
 void AudioBufQueue::Method_51C58() {
     func_0002DC5C(&this->lock2C);
     *(volatile s32 *) &this->f28 = -1;
@@ -107,9 +100,7 @@ s32 AudioBufQueue::Method_51CCC(void **out) {
     func_0002DC98((s32) &this->lock2C);
     goto fail;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 AudioBufQueue::Method_51DC4(AudioBufElem *ptr) {
     if (ptr == 0) {
         return 0xF1;
@@ -165,12 +156,10 @@ s32 AudioBufQueue::Method_51DC4(AudioBufElem *ptr) {
     this->f28 = (s32) ptr->ts;
     return 0;
 }
-
-extern const u32 D_00060CE0[2] = { 0, 0 };
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00051DC4);
+#if FW_VERSION == 100
+extern const u32 D_00060CE0[2] = { 0, 0 };
 #endif
 
 #if FW_VERSION < 201
@@ -290,7 +279,10 @@ void func_00052428(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* 8-byte header (offset-to-top, RTTI) of the vtable at D_00060CE8 */
+extern "C" const u32 D_00060CE8_vtbl_hdr[2] = { 0, 0 };
+
 INCLUDE_RODATA("nonmatchings/music_plugin_00051C04", D_00060CE8);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00051C04", D_00060D20);
@@ -300,9 +292,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00051C04", D_00060D58);
 INCLUDE_RODATA("nonmatchings/music_plugin_00051C04", D_00060D70);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00051C04", D_00060D88);
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_00051C04", D_00060DB0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00051C04", D_00060DD4);
@@ -413,9 +403,7 @@ struct VObj52868 {
     virtual void v5();
     virtual void v6(Class_00061220 *);
 };
-#endif
 
-#if FW_VERSION == 100
 Class_00060EB8::Class_00060EB8(s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5)
     : unk8(a2), unkC(a3), unk10(a4), unk14(a5), unk18((s32) a5), unk1C(0), unk20(1),
       sema28(D_00060DB0), evf30(D_00060DD4),
@@ -438,8 +426,3 @@ Class_00060EB8::Class_00060EB8(s32 prio, s32 a2, s32 a3, s32 a4, VObj52868 *a5)
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052868);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00051C04", func_00052A40);
-#endif

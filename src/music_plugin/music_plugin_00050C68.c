@@ -3,49 +3,13 @@
 /* cflags[152]: -O2 */
 /* cflags[103]: -O2 */
 /* cflags[100]: -O2 */
-/* cst[100]: unmerged */
-/* cst8[100]: first */
+/* cst[100,103,150,152]: unmerged */
+/* cst8[100,103,150,152]: first */
 /* cflags: -O2 */
 #include "common.h"
 #include "music_plugin_decls.h"
 
 #if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C08);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C0C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C10);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C14);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C18);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C1C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C20);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C24);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C08);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C0C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C10);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C14);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C18);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C1C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C20);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C24);
-#endif
-
-#if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C08);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C0C);
@@ -77,9 +41,7 @@ Class_00060C38::Class_00060C38() {
     b1 = 0;
     a1 = 0;
 }
-#endif
 
-#if FW_VERSION < 201
 Class_00060C38::~Class_00060C38() {
 }
 
@@ -97,7 +59,11 @@ extern "C" void func_00050D8C(Obj50D8C *arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/music_plugin_00050C68", func_00050DA8);
+#endif
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -134,7 +100,7 @@ extern float D_00061CB8;
 /* returns 0xF1 for bad arguments, 0x45 when the output is too small */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 Class_00060C38::Method_50DA8(RingEntry4E7BC *in, RingEntry4E7BC *out) {
     if (in == NULL || out == NULL) {
         return 0xF1;

@@ -162,7 +162,20 @@ void func_00010174(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_d1", func_00010174);
+void func_00010174(void) {
+    s32 col;
+    s32 item;
+
+    D_0003089C->unk56 = 1;
+    D_0003089C->unkBC->unk18(6);
+    col = D_0003089C->xmbar->curList;
+    item = D_0003089C->xmbar->GetFocusedItemIndex(-1);
+    if (D_0001A708 != col || D_0001A70C != item) {
+        D_0001A708 = col;
+        D_0001A70C = item;
+        vsh::OptionMenu::SetItemNum(func_000165C8(D_0003089C));
+    }
+}
 #endif
 
 #if FW_VERSION == 103

@@ -2720,7 +2720,95 @@ s32 func_00000540(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
+Str_000032BC::~Str_000032BC();
+
+VMapIter VMap::Find(const Str_000032BC &key);
+
+extern NetconfPluginIface *D_00013954;
+
+s32 func_00000540(void) {
+    s32 ret = 0;
+
+    if (func_0000015C() != 0) {
+        switch (func_0000D2BC()) {
+        case 0:
+        case 1:
+            if (func_00001C24() != 0) {
+                ret = (s32) 0x80110402;
+            }
+            if (ret == 0) {
+                if (func_00000D18() != 0) {
+                    ret = (s32) 0x80110400;
+                }
+            }
+            break;
+        case 2:
+            if (func_0000354C() != 0) {
+                ret = (s32) 0x80110403;
+            } else {
+                NetconfName8 name;
+                if (func_00000254(&name) == 0) {
+                    ret = (s32) 0x80110401;
+                }
+            }
+            break;
+        default:
+            break;
+        }
+    } else {
+        paf::View *v = paf::View::Find(D_0001CCC8);
+        if (v != 0) {
+            s32 (**iface)(void) = (s32 (**)(void)) v->GetInterface(1);
+            if (iface != 0) {
+                if (iface[0x84 / 4]() != 0) {
+                    ret = (s32) 0x80110480;
+                } else if (iface[0x94 / 4]() != 0) {
+                    ret = (s32) 0x80110402;
+                }
+            }
+        } else {
+            ret = (s32) 0x80110400;
+        }
+        switch (func_0000D2BC()) {
+        case 3: {
+            paf::View *tv = paf::View::Find("topmenu_plugin");
+            if (tv != 0) {
+                D_00013954 = (NetconfPluginIface *) tv->GetInterface(1);
+                if (D_00013954 != 0) {
+                    D_00013954->unk18(0xd);
+                }
+            } else {
+                ret = (s32) 0x80110400;
+            }
+        }
+        case 0:
+        case 1:
+        case 2:
+            if (ret == 0) {
+                if (func_00000D18() != 0) {
+                    ret = (s32) 0x80110400;
+                }
+                if (ret == 0) {
+                    if (func_00001C24() != 0) {
+                        ret = (s32) 0x80110402;
+                    }
+                }
+            }
+            break;
+        default:
+            break;
+        }
+    }
+    if (ret == 0) {
+        func_00002BD0();
+        func_00001EB8();
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000540);
 #endif
 
@@ -3574,7 +3662,39 @@ s32 func_00000FD8(s32 conf)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 func_00000FD8(s32 conf)
+{
+    s32 r;
+
+    if (conf == 0) {
+        r = func_00000EC8();
+    } else {
+        r = sceUtilityCheckNetParam(conf);
+        if (r == 0) {
+            func_000010E8(conf, 0);
+            func_000010E8(conf, 1);
+            func_000010E8(conf, 2);
+            func_000010E8(conf, 3);
+            func_000010E8(conf, 4);
+            func_000010E8(conf, 5);
+            func_000010E8(conf, 6);
+            func_000010E8(conf, 7);
+            func_000010E8(conf, 8);
+            func_000010E8(conf, 9);
+            func_000010E8(conf, 10);
+            func_000010E8(conf, 11);
+            func_000010E8(conf, 12);
+            func_000010E8(conf, 13);
+            func_000010E8(conf, 14);
+            func_000010E8(conf, 15);
+        }
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION == 102 || FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000FD8);
 #endif
 
@@ -4146,7 +4266,43 @@ s32 func_000015CC(const char *s, u8 *info)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000015CC(const char *s, u8 *info)
+{
+    s32 len = func_0000E274(s, 0x1A);
+    const char *p = s;
+    u8 *q = info;
+    s32 n;
+
+    if (len == 10 || len == 26) {
+        len >>= 1;
+        n = len;
+        while (n-- != 0) {
+            s32 hi = func_00001A24(*p++);
+            s32 lo = func_00001A24(*p++);
+
+            if ((lo | hi) < 0) {
+                return -1;
+            }
+            *q++ = (hi << 4) | lo;
+        }
+        return len;
+    }
+    if (len == 5 || len == 13) {
+        n = len;
+        while (n-- != 0) {
+            if ((sce_paf_private_look_ctype_table(*p) & 151) == 0) {
+                return -1;
+            }
+            *q++ = *p++;
+        }
+        return len;
+    }
+    return -1;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000015CC);
 #endif
 
@@ -5452,14 +5608,6 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000271C);
 static inline bool VMapBothRed(const VMapNode *n) {
     return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
 }
-
-
-
-
-
-
-
-
 
 // symbol: func_000027EC
 VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {

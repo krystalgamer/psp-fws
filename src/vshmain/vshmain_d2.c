@@ -621,6 +621,7 @@ INCLUDE_ASM("nonmatchings/vshmain_d2", func_000129AC);
 
 #if FW_VERSION == 102
 extern "C" void func_0001296C(VMap *m);
+
 extern "C" void func_000129AC(VMap *m) {
     func_0001296C(m);
 }
@@ -714,9 +715,7 @@ extern "C" VmMode func_000108E4(const VmMode *m, void (*cb)(s32, s32), s32 arg) 
 
 static inline int vm_screen_w() { return 480; }
 static inline int vm_screen_h() { return 272; }
-#endif
 
-#if FW_VERSION == 100
 void func_000109A8(s32, s32) {
     VmMode *m = (VmMode *)&D_0001A9F0;
     m->mode = 0;
@@ -758,10 +757,6 @@ void func_000109A8(s32, s32) {
     pw->SetTexture(*(paf::SurfaceRCPtr<paf::Surface> *)&surf, 0);
     delete img;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_000109A8);
 #endif
 
 #if FW_VERSION < 150
@@ -821,7 +816,7 @@ s32 func_00010CE8(VshJob *job, s32) {
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_00010CE8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00010EDC(s32, VshJob *job, s32, s32 err) {
     paf::Image *img = (paf::Image *) job->a;
     VmSurfPtr surf(0);
@@ -876,13 +871,7 @@ void func_00010EDC(s32, VshJob *job, s32, s32 err) {
     }
     delete job;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00010EDC);
-#endif
-
-#if FW_VERSION < 201
 /* its callers pass no arguments (the caller leaves a0/a1 as they were) */
 void func_000111F4(s32 b, s32 c) {
     VshJob *job;
@@ -1186,9 +1175,77 @@ void func_00012010(void) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_0001418C);
+#endif
 
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00020FC4);
+#if FW_VERSION == 103
+extern "C" void func_0001418C(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
 
+void func_00020FC4(const paf::SurfaceRCPtr<paf::Surface> &tex, const u16 *s1, const u16 *s2) {
+    paf::PhWidget *icon, *text1, *text2;
+
+    D_000308BC->PageOpen(D_0002AD58, 0, 0);
+    icon = (paf::PhWidget *) D_000308BC->FindWidget((const char *) &D_00018CA0);
+    text1 = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B250);
+    text2 = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B268);
+    text2->SetCallBack(0x2000C, func_0001418C, 0);
+    icon->SetTexture(tex, 0);
+    {
+        Str_0000F020 s;
+        s = s1;
+        text1->vfuncB0(&s, 0);
+    }
+    {
+        Str_0000F020 s;
+        s = s2;
+        text2->vfuncB0(&s, 0);
+    }
+    if (D_0001AA00 == 0) {
+        paf::PhWidget *bg = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B274);
+        float r, g, b;
+        func_000113C8(&r, &g, &b, 0);
+        bg->SetColor(vec4(r, g, b, 1.0f));
+        D_000308BC->PlayAnimSequence(bg, D_0002B27C);
+        func_00020E2C(0, 100.0f);
+    }
+    D_0001AA00 = 1;
+}
+#endif
+
+#if FW_VERSION == 102
+extern "C" void func_0001418C(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
+
+void func_00020FC4(const paf::SurfaceRCPtr<paf::Surface> &tex, const u16 *s1, const u16 *s2) {
+    paf::PhWidget *icon, *text1, *text2;
+
+    D_000308BC->PageOpen(D_0002AD58, 0, 0);
+    icon = (paf::PhWidget *) D_000308BC->FindWidget((const char *) &D_00018CA0);
+    text1 = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B250);
+    text2 = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B268);
+    text2->SetCallBack(0x2000C, func_0001418C, 0);
+    icon->SetTexture(tex, 0);
+    {
+        Str_0000F020 s;
+        s = s1;
+        text1->vfuncB0(&s, 0);
+    }
+    {
+        Str_0000F020 s;
+        s = s2;
+        text2->vfuncB0(&s, 0);
+    }
+    if (D_0001AA00 == 0) {
+        paf::PhWidget *bg = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B274);
+        float r, g, b;
+        func_000113C8(&r, &g, &b, 0);
+        bg->SetColor(vec4(r, g, b, 1.0f));
+        D_000308BC->PlayAnimSequence(bg, D_0002B27C);
+        func_00020E2C(0, 100.0f);
+    }
+    D_0001AA00 = 1;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_00014450);
 #endif
 
@@ -1781,7 +1838,7 @@ void func_000131FC(paf::View *view) {
     {
         paf::View::Argument a = view->GetArg(D_0002B528);
         D_0001A9EC = (int) a;
-        ((Str_00003E3C *) ((u8 *) &a + 8))->~Str_00003E3C();
+        ((Str_00003E3C *) a.str)->~Str_00003E3C();
     }
     paf::SetFormatStringCallback((const wchar_t *(*)(wchar_t)) func_00021E30);
     if (D_0001A9EC == 0) {
@@ -1793,7 +1850,7 @@ void func_000131FC(paf::View *view) {
         param.callbacks.unk8 = (void *) func_00012E88;
         param.rco = D_00018EA0;
         param.unk34 = 0xFD;
-        *(void **) &param.unk3C = *(void **) ((u8 *) D_000308B4 + 0x1B4);
+        param.unk3C = (s32) D_000308B4->unk1B4;
         param.unk4C = 0xC;
         paf::View::Load(param, 0);
     } else {
@@ -1808,7 +1865,7 @@ void func_000131FC(paf::View *view) {
         param.callbacks.unk8 = (void *) func_000131F4;
         param.rco = D_0002B558;
         param.unk34 = 2;
-        *(void **) &param.unk3C = *(void **) ((u8 *) D_000308B4 + 0x1B4);
+        param.unk3C = (s32) D_000308B4->unk1B4;
         if (D_0001A9EC == 0) {
             param.unk4C = 0xC;
         } else {
@@ -1820,7 +1877,7 @@ void func_000131FC(paf::View *view) {
     {
         paf::View::Argument a = view->GetArg(D_0002B584);
         m->mode = (int) a;
-        ((Str_00003E3C *) ((u8 *) &a + 8))->~Str_00003E3C();
+        ((Str_00003E3C *) a.str)->~Str_00003E3C();
     }
     func_0001F5B0();
     m->sub = 0;
@@ -1828,8 +1885,70 @@ void func_000131FC(paf::View *view) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_000131FC);
+#endif
+
+#if FW_VERSION == 102
+void func_00012EB8(void);
+
+extern bool D_0001DF40;
+extern bool D_0001DF41;
+
+void func_000131FC(paf::View *view) {
+    D_000308B4 = view;
+    view->SetEventHandler(D_0001AA38);
+    view->SetInterface(1, D_0001A740);
+    {
+        paf::View::Argument a = view->GetArg(D_0002B528);
+        D_0001A9EC = (int) a;
+        ((Str_00003E3C *) a.str)->~Str_00003E3C();
+    }
+    paf::SetFormatStringCallback((const wchar_t *(*)(wchar_t)) func_00021E30);
+    if (D_0001A9EC == 0) {
+        paf::View::InitParam param;
+        param.name = D_00018E7C;
+        param.module = D_0002B534;
+        param.callbacks.unk0 = (void *) func_000220D0;
+        param.callbacks.unk4 = (void *) func_00012E3C;
+        param.callbacks.unk8 = (void *) func_00012E88;
+        param.rco = D_00018EA0;
+        param.unk34 = 0xFD;
+        param.unk3C = (s32) D_000308B4->unk1B4;
+        param.unk4C = 0xC;
+        paf::View::Load(param, 0);
+    } else {
+        paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+    }
+    {
+        paf::View::InitParam param;
+        param.name = D_0002B544;
+        param.module = D_0002B534;
+        param.callbacks.unk0 = (void *) func_0002216C;
+        param.callbacks.unk4 = (void *) func_00012EB8;
+        param.callbacks.unk8 = (void *) func_000131F4;
+        param.rco = D_0002B558;
+        param.unk34 = 2;
+        param.unk3C = (s32) D_000308B4->unk1B4;
+        if (D_0001A9EC == 0) {
+            param.unk4C = 0xC;
+        } else {
+            param.unk4C = 4;
+        }
+        paf::View::Load(param, 0);
+    }
+    VmMode *m = (VmMode *)&D_0001A9F0;
+    {
+        paf::View::Argument a = view->GetArg(D_0002B584);
+        m->mode = (int) a;
+        ((Str_00003E3C *) a.str)->~Str_00003E3C();
+    }
+    func_0001F5B0();
+    m->sub = 0;
+    D_0001AA04 = 0;
+    D_0001DF40 = true;
+    D_0001DF41 = true;
+}
 #endif
 
 #if FW_VERSION < 201

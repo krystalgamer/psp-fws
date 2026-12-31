@@ -1534,7 +1534,17 @@ void func_00000640(s32 arg0, s32 arg1) {
         break;
     }
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/vshmain", func_00000644);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/vshmain", func_00000614);
+#endif
+
+#if FW_VERSION < 201
 void func_00000700(paf::View *view) {
     D_0001A80C = view;
     VmOpeningIface *iface = (VmOpeningIface *) view->GetInterface(1);
@@ -1555,9 +1565,7 @@ void func_00000700(paf::View *view) {
         it++;
     }
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" {
 void sceVshCommonUtil_2ACAD845(void *reg, const char *path);
 s32 sceVshCommonUtil_63FFE887(void *reg, const char *key, s32 *out);
@@ -1879,15 +1887,11 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_0002881C);
 INCLUDE_RODATA("nonmatchings/vshmain", D_0002882C);
 
 INCLUDE_RODATA("nonmatchings/vshmain", D_00028854);
+#else
+INCLUDE_ASM("nonmatchings/vshmain", func_000007EC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain", func_00000644);
-
-INCLUDE_ASM("nonmatchings/vshmain", func_00000738);
-
-INCLUDE_ASM("nonmatchings/vshmain", func_000007EC);
-
 void func_00010208(void) {
 
 }
@@ -1980,12 +1984,6 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000012EC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain", func_00000614);
-
-INCLUDE_ASM("nonmatchings/vshmain", func_00000738);
-
-INCLUDE_ASM("nonmatchings/vshmain", func_000007EC);
-
 void func_0000097C(void) {
 
 }
@@ -2118,11 +2116,7 @@ void func_000014E0(paf::View *view) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" void func_00001458(void);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_0000328C(void);
+extern "C" void func_00001458(s32 arg0);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -2139,7 +2133,19 @@ extern "C" void func_000014E0(paf::View *v) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain", func_00001458);
+extern "C" void func_000004C4(void);
+extern "C" s32 D_0001D98C;
+
+extern "C" void func_00001458(s32 arg0) {
+    if (arg0 == 0 && D_0001D98C == func_00014D78() && (func_00014D54() & 0x100)) {
+        D_0001D988 &= ~4;
+        func_0000010C(1);
+    } else {
+        func_00000B88();
+        func_00000374();
+        func_000004C4();
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2266,8 +2272,40 @@ void func_0000328C(void) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/vshmain", func_0000328C);
+#endif
+
+#if FW_VERSION == 152
+extern "C" void func_00000BB8(void);
+extern "C" void func_00000494(void);
+extern "C" void func_00000524(void);
+#endif
+
+#if FW_VERSION == 151
+extern "C" void func_00000BB8(void);
+extern "C" void func_00000494(void);
+extern "C" void func_00000524(void);
+#endif
+
+#if FW_VERSION == 150
+extern "C" void func_00000BB8(void);
+extern "C" void func_00000494(void);
+extern "C" void func_00000524(void);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000328C(s32 arg0) {
+    if (arg0 == 0 && D_0001A868 == func_00014D78() && (func_00014D54() & 0x100)) {
+        D_0001D988 &= ~4;
+        func_0000010C(1);
+    } else {
+        func_00000BB8();
+        func_00000494();
+        func_00000524();
+        func_00000374();
+    }
+}
 #endif
 
 #if FW_VERSION == 103
@@ -2578,8 +2616,31 @@ extern "C" void func_00003D18(s32 init, s32 prio) {
         ((Arr_00004A38 *) &D_0003030C)->~Arr_00004A38();
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/vshmain", func_00003D18);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00003D18(s32 init, s32 prio) {
+    s32 t0[4];
+    s32 t1[4];
+    if (prio == 0xFFFF && init == 1) {
+        ((void (*)(void *, void *)) func_000049D8)(&D_0003030C, t0);
+        ((void (*)(void *, void *)) func_000049E8)(&D_0003031C, t1);
+        ((void (*)(void *, void *)) func_000049E8)(&D_0003032C, t1);
+        ((void (*)(void *, void *)) func_000049E8)(&D_0003033C, t1);
+        ((void (*)(void *, void *)) func_000049E8)(&D_000208FC, t1);
+    }
+    if (prio == 0xFFFF && init == 0) {
+        ((Arr_000049F8 *) &D_000208FC)->~Arr_000049F8();
+        ((Arr_000049F8 *) &D_0003033C)->~Arr_000049F8();
+        ((Arr_000049F8 *) &D_0003032C)->~Arr_000049F8();
+        ((Arr_000049F8 *) &D_0003031C)->~Arr_000049F8();
+        ((Arr_00004A38 *) &D_0003030C)->~Arr_00004A38();
+    }
+}
 #endif
 
 #if FW_VERSION < 201

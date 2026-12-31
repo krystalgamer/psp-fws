@@ -328,9 +328,7 @@ s32 Obj1BE08::Method_1BE08(s32 arg1, s32 *arg2, u8 arg3, s32 arg4, u8 arg5) {
 
 #if FW_VERSION < 201
 extern "C" s32 func_000165FC(s32, s32);
-#endif
 
-#if FW_VERSION < 201
 struct Obj1BFE4 {
     s32 unk00;
     s32 unk04;
@@ -422,10 +420,6 @@ extern "C" s32 func_0001C088(void *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C1A0);
-#endif
-
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
 #if FW_VERSION < 201
@@ -450,9 +444,7 @@ struct Obj1C1A0 {
 
 extern "C" s32 func_000165FC(s32, s32);
 extern "C" s32 func_0001D1F4(s32, s32);
-#endif
 
-#if FW_VERSION < 152
 s32 Obj1C1A0::Method_0001C1A0(s32 *a1, s32 a2, void *a3, Entry1C1A0 **a4) {
     s32 n = func_000165FC(f04, a2);
     if (__builtin_expect(n == 0, 0)) {

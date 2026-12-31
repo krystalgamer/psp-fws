@@ -40,10 +40,6 @@ extern "C" s32 func_00054E44(u8 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00054E44", func_00054E84);
-#endif
-
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_00060EB8);
 #endif
@@ -71,9 +67,7 @@ struct Decoder_54E84 {
     u32 codec; /* 64-byte aligned sceAudiocodec context */
     s32 Method_54E84(AudioBuf_54E84 *inBuf, AudioBuf_54E84 *outBuf);
 };
-#endif
 
-#if FW_VERSION == 100
 s32 Decoder_54E84::Method_54E84(AudioBuf_54E84 *inBuf, AudioBuf_54E84 *outBuf) {
     u16 n;
     u32 *ctx;
@@ -141,6 +135,8 @@ s32 Decoder_54E84::Method_54E84(AudioBuf_54E84 *inBuf, AudioBuf_54E84 *outBuf) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/music_plugin_00054E44", D_00060EE8);
 #endif

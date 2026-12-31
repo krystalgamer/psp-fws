@@ -8,7 +8,7 @@
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct RbNode_00018DDC {
     RbNode_00018DDC *parent;
     RbNode_00018DDC *left;
@@ -26,7 +26,9 @@ struct RbNode_00018DDC {
 struct RbTree_00018DDC {
     RbNode_00018DDC *root;
 };
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00018DDC(RbTree_00018DDC *tree, RbNode_00018DDC *x) {
     x->color = 1;
     if (x->left != 0) {

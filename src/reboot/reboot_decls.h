@@ -202,7 +202,6 @@ struct LFlashDev {
     u16 unk1D2; /* 0x1D2 */
 };
 
-
 typedef struct LFlashDevInfo LFlashDevInfo;
 /* ioctl 0x3D001 output (0x44 bytes); fields 0x10..0x20 copied to UFatUnit.devInfo */
 struct LFlashDevInfo {
@@ -393,7 +392,6 @@ struct Unk_func_0000D694_0 {
 };
 
 static inline s32 rb_imin(s32 a, s32 b) { return (a < b) ? a : b; }
-
 
 typedef struct {
     u8 blockFmt;    
@@ -723,7 +721,7 @@ void func_0000E108(void);
 s64 func_0000E230(SceOff off, s32 whence);
 s32 func_0000E2E4(const void *buf, s32 size);
 s32 func_0000E2F0(LFlashDev *dev);
-#if FW_VERSION == 100
+#if 1
 s32 func_0000E7B0(void);
 #endif
 s32 func_0000F3D8(LFlashDev *dev);

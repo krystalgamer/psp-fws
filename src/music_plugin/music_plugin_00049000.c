@@ -23,9 +23,7 @@ void *func_0004D020(void *, s32, s32, s32, s32 *);
 struct Src491E8; struct StrBuf491E8;
 s32 func_000491E8(Src491E8 *, StrBuf491E8 *, s32 *);
 }
-#endif
 
-#if FW_VERSION < 152
 s32 Id3Obj49000::Method_49000(s32 tag, Id3Out49000 *out, s32 *outErr) {
     if (this->f04 == 0 || this->f08 == 0) {
         *outErr = -1;
@@ -93,9 +91,7 @@ s32 Id3Obj49000::Method_49000(s32 tag, Id3Out49000 *out, s32 *outErr) {
     out->f04 = 0;
     return 1;
 }
-#endif
 
-#if FW_VERSION < 201
 struct StrBuf491E8 {
     s32 unk0;
     s32 unk4;
@@ -142,7 +138,6 @@ extern "C" s32 func_000491E8(Src491E8 *arg0, StrBuf491E8 *arg1, s32 *arg2) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00049000", func_00049000);
 
 extern "C" s32 func_000491E8(Src491E8 *arg0, StrBuf491E8 *arg1, s32 *arg2) {
     s32 len;
