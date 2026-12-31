@@ -3512,21 +3512,8 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelDelayThread);
 
 INCLUDE_ASM("nonmatchings/threadman", sceKernelDelayThreadCB);
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/threadman", func_0000357C);
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/threadman", func_0000357C);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/threadman", func_0000357C);
-#endif
-
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 /* body shared by sceKernelDelayThread and sceKernelDelayThreadCB (two asm entry stubs) */
-
 s32 func_0000357C(u32 usec) {
     SceKernelSysClock clock;
     SceThread *thread;
@@ -3584,21 +3571,8 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelDelaySysClockThread);
 
 INCLUDE_ASM("nonmatchings/threadman", sceKernelDelaySysClockThreadCB);
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/threadman", func_00003784);
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/threadman", func_00003784);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/threadman", func_00003784);
-#endif
-
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 /* body shared by sceKernelDelaySysClockThread and sceKernelDelaySysClockThreadCB (two asm entry stubs) */
-
 s32 func_00003784(SceKernelSysClock *delay) {
     SceKernelSysClock clock;
     SceThread *thread;
@@ -11514,7 +11488,30 @@ INCLUDE_RODATA("nonmatchings/threadman", D_000169B4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/threadman", func_0000F880);
+void func_0000F880(SceThread *thread) {
+    u32 mode;
+
+    if (g_threadmanInfo.vfpuContext == thread->vfpuContext) {
+        return;
+    }
+    mode = thread->attr >> 31;
+    if (g_threadmanInfo.vfpuKernelMode != mode) {
+        func_00000C98();
+        if (mode != 0) {
+            *(volatile u32 *)0xBC000044 &= ~0x20;
+        } else {
+            *(volatile u32 *)0xBC000044 |= 0x20;
+        }
+        __asm__ __volatile__("sync");
+        g_threadmanInfo.vfpuKernelMode = mode;
+    }
+    if (g_threadmanInfo.vfpuContext != NULL) {
+        func_00000A74(g_threadmanInfo.vfpuContext);
+    }
+    g_threadmanInfo.vfpuContext = thread->vfpuContext;
+    func_00000B88(g_threadmanInfo.vfpuContext);
+    g_threadmanInfo.vfpuSwitchCount++;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 270
