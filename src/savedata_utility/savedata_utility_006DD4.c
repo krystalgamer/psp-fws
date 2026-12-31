@@ -3515,8 +3515,52 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00010EF8);
 /* vtable of Class_00024FE8 (data; every version includes D_00024FE8 above) */
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if (FW_VERSION >= 150 && FW_VERSION < 250) && !(FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000827C);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" const float D_00021A88;
+extern "C" void func_0000F090(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+void func_0000827C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    if (arg == 0) {
+        return;
+    }
+    SuPageCtx *s = (SuPageCtx *)((SuListPage *)(arg))->ctx;
+    if (s == 0) {
+        return;
+    }
+    if (s->unk51 != 0) {
+        return;
+    }
+    s32 idx;
+    if (func_0000ABD8((SuStateObj *)(s->jobMgr)) != 0) {
+        return;
+    }
+    if (s->unk53 != 0) {
+        return;
+    }
+    idx = -1;
+    paf::PhXmList *l = s->list;
+    if (l->itemCount != 0) {
+        idx = l->curIndex;
+    }
+    SuEntry34 *e = func_000098BC(s->table, idx);
+    func_0000BBD4((SdPreviewLoader *) ((SuJobCtx *)arg)->unk50, s, e, idx);
+    w->SetInterval(0x65, D_0001F924, func_0000BF98, ((SuJobCtx *)arg)->unk50);
+    paf::View *v = ((paf::View *(*)(void *)) (*(void ***) s->host)[9])(s->host);
+    paf::PhWidget *pg = (paf::PhWidget *) v->PageRoot((char const *) &D_00021ABC);
+    if (pg != 0) {
+        pg->KillTimerCB(0xDC);
+        float f = D_00021A88;
+        pg->SetInterval(0xDC, f, func_00004498, s);
+        pg->KillTimerCB(0xCC);
+        pg->SetInterval(0xCC, f, func_0000F090, s);
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
 
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00008724);
 

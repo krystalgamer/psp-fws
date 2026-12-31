@@ -132,3 +132,4 @@ _ZN9SuPageCtx4InitEii = func_00010654;
 func_00003FDC = func_000046F0;
 __divdi3 = func_0001E1FC;
 func_0000BCA8 = _ZN15SdPreviewLoader11CalcDirSizeEiii;
+func_00014940 = _ZN9SdReadObj8ReadFileEPKcPvjii;

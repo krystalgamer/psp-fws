@@ -888,7 +888,20 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_0000A41C);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_0000A46C_v150);
+/* free space, sector and cluster figures of the memory stick */
+extern "C" s32 func_00013A90(long *a, long *b, SuDevCount *c, s32 *d);
+struct SdDevSpace {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+    long unkC;
+    SuDevCount unk10;
+    s32 unk14;
+    long unk18;
+};
+extern "C" s32 func_0000A46C_v150(SdDevSpace *o) {
+    return func_00013A90(&o->unkC, &o->unk18, &o->unk10, &o->unk14);
+}
 #endif
 
 #if FW_VERSION == 152

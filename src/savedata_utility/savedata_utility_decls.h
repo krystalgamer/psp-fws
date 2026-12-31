@@ -1394,8 +1394,9 @@ typedef struct SuRdr {
     s32 unk134;
     s32 count;
 #if FW_VERSION >= 150
-    u8 pad13C[0x5C];
-    u8 stat[0x58];
+    s32 unk13C;
+    u8 fileStat[0x58]; /* SceIoStat of the file being copied */
+    u8 dirStat[0x58]; /* SceIoStat of the source directory */
 #endif
 } SuRdr;
 

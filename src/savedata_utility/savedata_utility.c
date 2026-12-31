@@ -268,8 +268,56 @@ void func_000001E4(paf::View *view) {
     }
     D_000205B5 = 1;
 }
-#else
+#endif
+
+#if FW_VERSION != 100 && FW_VERSION != 103
 INCLUDE_ASM("nonmatchings/savedata_utility", func_000001E4);
+#endif
+
+#if FW_VERSION == 103
+/* module start: hook the system plugin, read the dialog parameters and create the dialog */
+void func_000001E4(paf::View *view) {
+    D_000205AC = (paf::View *) view;
+    paf::View *sys = (paf::View *) paf::View::Find("system_plugin");
+    if (sys != 0) {
+        SuViewHooks *hooks = (SuViewHooks *) sys->GetInterface(1);
+        if (hooks != 0) {
+            hooks->unk1C(view);
+            hooks->unk20(view);
+        }
+    }
+    SuDlgParam *param;
+    {
+        paf::View::Argument arg = D_000205AC->GetArg("common_dialog_param");
+        param = (SuDlgParam *) (s32) arg;
+        SuMem_00000464 &s = *(SuMem_00000464 *) arg.str;
+        s.~SuMem_00000464();
+    }
+    if (param != 0 && param->mode >= 8) {
+        param->result = 0x80110300;
+    } else {
+        paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+        Class_000243B0 *dlg = new Class_000243B0();
+        D_000205B0 = (SuPageCtx *) dlg;
+        if (__builtin_expect(dlg != 0, 1)) {
+            if (dlg->vfunc08(view, param) == 0) goto fail;
+            view->SetEventHandler(D_00020478);
+            view->SetInterface(1, D_00020468);
+            view->unkA8 = 0;
+            return;
+        }
+    fail:
+        s32 mode = param->mode;
+        if (mode == 2 || mode == 4) {
+            param->result = 0x8011030B;
+        } else if (mode == 3 || mode == 5) {
+            param->result = 0x8011038B;
+        } else if ((u32) (mode - 6) < 2) {
+            param->result = 0x8011034B;
+        }
+    }
+    D_000205B5 = 1;
+}
 #endif
 
 #if FW_VERSION < 282
