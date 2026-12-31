@@ -45,9 +45,7 @@ void func_000091FC(void) {
         func_00008860("msgnetconf_error_set_connecting", 0x80110405, 0, 0);
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00009270(s32 job, NetconfJobResult *res, s32 arg, s32 err)
 {
     vsh::BusyIcon_Dec();
@@ -137,14 +135,40 @@ void func_000093E8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9CC);
+#if FW_VERSION == 102
+void func_000093E8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    s32 param[2];
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
+    u32 flags = e->unk8;
+    s32 sel = l->unk6D0;
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9D0);
+    if ((flags >> 8) & 0x80) {
+        return;
+    }
+    func_0000D284(D_0001216C);
+    param[0] = D_0001D9C4[sel];
+    func_00019090(1, param);
+    func_0000DCA0("page_edit_adhoccnf_save", 2, vec4(-280.0f, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
+}
+#endif
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9D4);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void func_000093E8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    s32 param[2];
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
+    u32 flags = e->unk8;
+    s32 sel = l->unk6D0;
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_000093E8);
+    if ((flags >> 8) & 0x80) {
+        return;
+    }
+    func_0000D284("snd_decide");
+    param[0] = D_0001D9C4[sel];
+    func_00019090(1, param);
+    func_0000DCA0("page_edit_adhoccnf_save", 2, vec4(-280.0f, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -203,11 +227,16 @@ void func_000095D4(paf::PhWidget *arg0) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_000095D4);
-#endif
+void func_000095D4(paf::PhWidget *w)
+{
+    VWStr text = paf::FormatString((const wchar_t *) func_0000D230("msgnetconf_set", -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    paf::PhWidget *label = (paf::PhWidget *) w->FindChild("text_edit_adhoccnf_save_msg", 0);
 
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_000121E8);
+    if (label != 0) {
+        label->vfuncB0(&text, 0);
+    }
+    func_0000D284(D_000121E8);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -243,21 +272,15 @@ void func_000096C4(s32 arg0, NcEvent *arg1) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_00011588);
-#endif
 
-#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9A8);
-#endif
 
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_00012230);
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9C4);
 #endif
 
 #if FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9C4);
-
 void func_00009730(s32 job, NetconfJobResult *res, s32 arg, s32 err)
 {
     vsh::BusyIcon_Dec();
@@ -426,4 +449,36 @@ void func_00005E9C(NcWidget *arg0) {
     D_000130F8 = (s32)arg0->sub1D0;
     func_000011F0(D_000206E4, (NcVec *)(&D_000130F8), (s32) &func_00005F00);
 }
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_000121E8);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_00011588);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9A8);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_00012230);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9C4);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_00011588);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9A8);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9C4);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9A8);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9C4);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9A8);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_0057F8", D_0001D9C4);
 #endif

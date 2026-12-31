@@ -1982,7 +1982,12 @@ s32 func_00004388(void);
 void func_00004390(paf::PhWidget *w);
 s32 func_000043F0(void);
 s32 func_00004484(s32 mask);
+#if FW_VERSION != 103
 s32 func_000044AC(void);
+#endif
+#if FW_VERSION == 103
+void func_000044AC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 s32 func_000044BC(void);
 void func_00004540(paf::PhWidget *arg0);
 void func_000045B8(void);
@@ -1999,7 +2004,17 @@ void func_000047B8(void);
 s32 func_00004834(s32 arg0, s32 arg1);
 void func_0000489C(paf::PhWidget *arg0);
 #ifdef __cplusplus
+#if FW_VERSION != 103
+#if FW_VERSION < 103 || FW_VERSION >= 152
 void func_000048A0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
+#if FW_VERSION == 150
+void func_000048A0(paf::PhWidget *w);
+#endif
+#endif
+#if FW_VERSION == 103
+void func_000048A0(paf::PhWidget *w);
+#endif
 #endif
 void func_000048B8(void);
 void func_000048C4(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
@@ -2196,7 +2211,12 @@ void func_00007704(s32 arg0);
 void func_0000777C(void);
 void func_00007794(s32 arg0);
 #if FW_VERSION < 201
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_000078A4(s32 arg0);
+#endif
+#if FW_VERSION == 103
+void func_000078A4(void);
+#endif
 #endif
 void func_00007940(s32 arg0);
 void func_000079D0(s32 arg0);
@@ -2267,7 +2287,22 @@ void func_00008F48(void);
 s32 func_00008F7C(s32 a, s32 v);
 void func_00008FA8(paf::PhWidget *w);
 void func_00008FD4(void);
+#if FW_VERSION != 103
+#if FW_VERSION < 103 || FW_VERSION >= 152
+#if FW_VERSION < 103 || FW_VERSION >= 201
 void func_00008FDC(s32 arg0, NcEvent *arg1);
+#endif
+#if FW_VERSION == 152
+void func_00008FDC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
+#endif
+#if FW_VERSION == 150
+void func_00008FDC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
+#endif
+#if FW_VERSION == 103
+void func_00008FDC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+#endif
 void func_00009010(paf::PhWidget *w);
 void func_00009038(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_00009070(void);
@@ -2282,7 +2317,27 @@ void func_00009194(s32 back);
 void func_000091FC(void);
 void func_000091FC_v100(NetconfPage *page);
 void func_00009270(s32 job, NetconfJobResult *res, s32 arg, s32 err);
+#if FW_VERSION != 102
+#if FW_VERSION == 100 || FW_VERSION >= 150
+#if FW_VERSION == 100 || FW_VERSION >= 152
+#if FW_VERSION == 100 || FW_VERSION >= 201
 void func_00009280(s32 a0, s32 a1, s32 a2, s32 a3);
+#endif
+#if FW_VERSION == 152
+void func_00009280(s32 job, NetconfJobResult *res, s32 arg, s32 err);
+#endif
+#endif
+#if FW_VERSION == 150
+void func_00009280(s32 job, NetconfJobResult *res, s32 arg, s32 err);
+#endif
+#endif
+#if FW_VERSION == 103
+void func_00009280(s32 job, NetconfJobResult *res, s32 arg, s32 err);
+#endif
+#endif
+#if FW_VERSION == 102
+void func_00009280(s32 job, NetconfJobResult *res, s32 arg, s32 err);
+#endif
 void func_000092D8(NcWidget *arg0);
 #if FW_VERSION == 100
 void func_000092E8(void);
@@ -2992,4 +3047,32 @@ s32 sce_paf_private_wcslen(s32);
 #else
 #define NETCONF_FADE_MS 220.0f
 #define NETCONF_SLIDE_X 280.0f
+#if FW_VERSION == 102
+extern const char D_000127F0[]; /* "snd_decide" */
+#endif
+
+#if FW_VERSION == 103
+extern const char D_000127F0[]; /* "snd_decide" */
+#endif
+
+#if FW_VERSION == 150
+extern const char D_00012CF8[]; /* "snd_decide" */
+#endif
+
+#if FW_VERSION == 152
+extern const char D_00012CF8[]; /* "snd_decide" */
+#endif
+
+#if FW_VERSION == 102
+extern const char D_0001216C[]; /* "snd_decide" */
+#endif
+
+#if FW_VERSION == 102
+extern const char D_000121E8[]; /* "snd_system_ok" */
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern const char D_000129E8[]; /* "snd_decide" */
+#endif
+
 #endif
