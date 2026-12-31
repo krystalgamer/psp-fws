@@ -276,6 +276,7 @@ namespace vsh {
 namespace paf {
 class PhXmList : public PhWidget {
 public:
+    s32 SetKeyMask(int);
     static const char *WidgetType();
     int SetItemType(int, int);
     int SetItemNum(int);
@@ -2741,7 +2742,11 @@ extern s32 D_00028268;
 extern M2C_UNK D_00028288;
 extern s32 D_00028394;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00001DE0(SuPageCtx *arg0, u32 err);
+#else
 extern M2C_UNK func_00001DE0;
+#endif
 s32 func_00001F04(s32 job);
 s32 func_000023B8(s32 job);
 extern M2C_UNK func_0000E458;
@@ -2837,7 +2842,11 @@ void func_00001674(void);
 s32 func_00001680(s32);
 void func_000016F0(s32 arg0);
 struct Obj1700;
+#if FW_VERSION < 102
 void func_00001700(struct Obj1700 *obj, s32 *arg1);
+#else
+void func_00001700(struct SuPageCtx *obj, s32 *ev);
+#endif
 void func_00001718(struct Unk_func_00001718_0 *arg0, s32 arg1);
 void func_000017BC(struct Unk_func_000017BC_0 *arg0, M2C_UNK arg1);
 M2C_UNK func_0000181C(void *, M2C_UNK);
