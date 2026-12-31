@@ -1714,13 +1714,7 @@ void func_00023F14(void) {
     w->SetAnim(0x1000001, 150.0f, 0.0f, 0, vec4(200.0f, p.y, p.z, 1.0f));
     w->SetTimeout(0x80010, 150.0f, func_00023A5C, (void *) 0);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00024004);
-#endif
-
-#if FW_VERSION < 201
 extern "C" {
 extern char D_00030FC8[];
 extern char D_00030FE4[];
@@ -1730,9 +1724,7 @@ extern char D_00031034[];
 extern char D_00030F6C[];
 extern s32 D_000256E8;
 }
-#endif
 
-#if FW_VERSION == 100
 void Self13D8C::SetDateTime(Quad q, s32 dir) {
     u16 *dt = (u16 *)&q;
     paf::PhSpin *sYear = (paf::PhSpin *)func_00024B1C(D_00030FC8);
@@ -1758,9 +1750,7 @@ void Self13D8C::SetDateTime(Quad q, s32 dir) {
         sMin->ChangeSelected(dt[4], dir);
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00024208(void *ret, Quad a, Quad b) {
 #if FW_VERSION == 100
     ((Self13D8C *)ret)->SetDateTime(b, func_00018CFC((PhotoDateTime *)&a, (PhotoDateTime *)&b) ? -1 : 1);
