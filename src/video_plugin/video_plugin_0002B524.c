@@ -91,7 +91,6 @@ Class_00043FD0::~Class_00043FD0() {
 extern const char D_00043FB0[];
 
 /* thread entry: handle messages until one of type 0 arrives */
-
 void Class_00043FD0::v0() {
     CMsg msg;
 
@@ -519,7 +518,15 @@ s32 func_0003F0D0(s32 *a0, s32 a1, s32 a2, s32 a3) {
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002E624);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION < 150
+extern const char D_00044120[0x20] = "Thread ID = %x : \n";
+
+extern "C" void func_0002C5DC(s32 arg0) {
+    func_0002B754(D_00044120, *(s32 *)(arg0 + 4));
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 152
 Class_00045238::Class_00045238() {
     func_0002C948(&this->evfId);
     func_0002CA10(this->evfId, 0U);
@@ -531,7 +538,9 @@ Class_00045238::Class_00045238(void *arg1) {
     func_0002CA10(this->evfId, 0U);
 
 }
+#endif
 
+#if FW_VERSION == 150
 Class_00045238::~Class_00045238() {
     func_0002C9E4(this->evfId);
 }
@@ -557,23 +566,7 @@ s32 func_0002E778(VideoStateObj *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 150
-extern const char D_00044120[0x20] = "Thread ID = %x : \n";
-
-extern "C" void func_0002C5DC(s32 arg0) {
-    func_0002B754(D_00044120, *(s32 *)(arg0 + 4));
-}
-#endif
-
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002DA78);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002DAB8);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002DAF8);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002DB38);
-
 Class_00045238::~Class_00045238() {
     func_0002C9E4(this->evfId);
 }
@@ -1213,7 +1206,7 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00044288);
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_000442AC);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern const char D_000442B0[64] = "T CItemList<T>::Remove(int) [with T = MutexParam*]";
 
 extern "C" s32 func_0002D374(PsLL *l, s32 i) {
@@ -1247,7 +1240,7 @@ extern "C" s32 func_0002D374(PsLL *l, s32 i) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D374);
 #endif
 
@@ -1292,9 +1285,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D4DC);
 
 #if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_000442F0);
-#endif
 
-#if FW_VERSION == 100
 extern s32 D_0004432C[];
 extern const char D_000442F8[0x28] = "int osw_task_entry(unsigned int, void*)";
 extern const char D_00044320[0xC] = "size == 4";
@@ -1305,13 +1296,7 @@ extern "C" s32 func_0002D56C(s32 arg0, s32 **arg1) {
     }
     return ((s32 (*)(s32))(*arg1)[9])(**arg1) , 0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D56C);
-#endif
-
-#if FW_VERSION < 201
 struct OswTaskObj {
     s32 f0;
     char name[0x20];
@@ -1337,7 +1322,7 @@ extern "C" char *sce_paf_private_strcpy(char *, const char *);
 extern "C" s32 func_0002DD68(void *, void *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" s32 func_0002D5D0(OswTaskParam *p) {
     OswTaskObj *obj = new OswTaskObj;
     obj->running = 0;
@@ -1364,7 +1349,7 @@ extern "C" s32 func_0002D5D0(OswTaskParam *p) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D5D0);
 #endif
 

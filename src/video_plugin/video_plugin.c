@@ -90,9 +90,7 @@ s32 module_stop(void) {
 
 #if FW_VERSION < 201
 extern "C" void func_0000015C(s32 a0, s32 a1);
-#endif
 
-#if FW_VERSION < 201
 void func_0000015C(s32 a0, s32 a1) {
     s32 o = (s32)D_00045A3C;
     if (o != 0) ((void (*)(VideoStateObj *, s32, s32))func_00001CD4)((VideoStateObj *)((void *)o), a0, a1);
@@ -593,7 +591,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000063C);
 extern "C" void func_000006E0(s32 a, s32 *b) { if (b[7] == 2) { s32 o = D_00045A44; if (o) { func_00005884(o); *(s32 *)(D_00045A44 + 0x20) = 1; } } }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00000730(PageCtl *o) {
     s32 s = o->w20;
     if (s == 0) {
@@ -624,7 +622,7 @@ extern "C" void func_00000730(PageCtl *o) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/video_plugin", func_00000730);
 #endif
 
@@ -674,7 +672,7 @@ s32 func_00000910(VideoStateObj *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/video_plugin", func_00000910);
 #endif
 
@@ -827,8 +825,6 @@ struct Obj_CEC {
 };
 
 // symbol: func_00000B40
-
-
 
 /* unregisters a callback; while the callbacks run (flag350) it is only marked */
 void Obj_CEC::Method_B40(s32 cb, s32 arg) {
@@ -1612,7 +1608,7 @@ public:
 };
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION < 150
 extern "C" void func_00001D88(Obj1D88 *p, s32 flag_arg) {
     u8 flag = flag_arg;
     if (flag != 0) {
@@ -2143,7 +2139,36 @@ s32 func_000020C0(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00002124);
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00002270);
+void func_00002084(paf::PhAppear *arg0) {
+    s32 temp_s0;
+
+    if (D_00045A24 >= 0) {
+        arg0->paf::PhAppear::ShadowRender()->SetStyle(6, (int) (D_00045A24));
+        D_00045A24 = -1;
+    }
+    func_00016C04();
+    func_00016B8C();
+    if (D_00045A40 != NULL) {
+        ((M2C_UNK (*)(void *))((VideoPluginVt *)(*(void **)(D_00045A40)))->fn04)(D_00045A40);
+        D_00045A40 = NULL;
+    }
+    if (D_00045A3C != NULL) {
+        ((M2C_UNK (*)(void *))((VideoPluginVt *)(*(void **)(D_00045A3C)))->fn04)(D_00045A3C);
+        D_00045A3C = NULL;
+    }
+    if (D_00045A38 != NULL) {
+        ((M2C_UNK (*)(void **))((VideoPluginVt *)(*(void **)(D_00045A38)))->fn04)(D_00045A38);
+        D_00045A38 = NULL;
+    }
+    temp_s0 = D_00045A34;
+    if (temp_s0 != 0) {
+        func_00017928(temp_s0);
+        operator delete((void *) ((void *) temp_s0));
+        D_00045A34 = 0;
+    }
+    func_00007EFC();
+    func_000098C8();
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00002188);
 
@@ -2443,9 +2468,7 @@ void func_000025A0(s32 arg0) {
         }
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0000260C(void) {
     if (D_00045A4C != 0) {
         paf::View *sys = (paf::View *) paf::View::Find((const char *) &D_00040A98);
@@ -3693,10 +3716,6 @@ extern "C" {
 void *sce_paf_private_fopen(const char *, const char *);
 }
 
-
-
-
-
 /* read a GIM file into a new surface */
 paf::SurfaceRCPtr<paf::Surface> Obj46D0::LoadGIM(const char *path) {
     paf::SurfaceRCPtr<paf::Surface> ret(0);
@@ -4521,6 +4540,7 @@ static inline bool VMapBothRed(const VMapNode *n) {
 
 
 // symbol: func_00005430
+
 VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
     VMapNode *parent = 0;
     s32 dir = 0;
@@ -4710,7 +4730,9 @@ extern "C" void func_000056A0(RbTree_000056A0 *tree, RbNode_000056A0 *x) {
         }
     }
 }
-#elif FW_VERSION == 201
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/video_plugin", func_000056A0);
 #endif
 

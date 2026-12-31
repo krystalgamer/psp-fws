@@ -1069,7 +1069,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A518);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A6B4);
 
-#if FW_VERSION == 103
 s32 func_0003A8C4(s32 arg0) {
     s32 temp_s0;
 
@@ -1078,9 +1077,6 @@ s32 func_0003A8C4(s32 arg0) {
     func_0002C61C((VideoStateObj *)(temp_s0));
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A8C4);
-#endif
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A8F8);
 #endif
@@ -1461,6 +1457,7 @@ s32 func_0003B000(VideoStateObj *arg0, s32 arg1) {
 
 #if FW_VERSION == 100
 // symbol: func_0003B00C
+
 s32 VidQueOwner_68::Post_0003B00C() {
     CMsg msg;
 
@@ -1473,6 +1470,7 @@ s32 VidQueOwner_68::Post_0003B00C() {
 }
 
 // symbol: func_0003B044
+
 s32 VidQueOwner_68::Post_0003B044() {
     CMsg msg;
 
@@ -2592,12 +2590,6 @@ extern "C" s32 func_0003CB64(struct Obj3CB64 *obj, s32 a1, s32 a2) {
 
 // symbol: func_0003CF20
 
-
-
-
-
-
-
 /* fast forward: moves on by wEC * 2 + 2 key pictures (func_0003D0D8 is the rewind) */
 s32 Obj3CB64::Method_3CF20() {
     s32 ret = sceMpegFlushAllStream((s32) mpeg940);
@@ -3574,9 +3566,7 @@ void func_0003E414(s32 arg0) {
 void func_0003E430(s32 arg0) {
     func_00039AE4((char *)(arg0 - 0x54));
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0003E44C(s32 arg0) {
 #if FW_VERSION == 103
     func_00039D7C((char *)(arg0 - 0x90));
@@ -3584,9 +3574,7 @@ void func_0003E44C(s32 arg0) {
     func_00039D7C((char *)(arg0 - (0x8C + LAYOUT_150_M36)));
 #endif
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0003E468(s32 arg0) {
     func_00039D7C((char *)(arg0 - 0x54));
 }
@@ -3606,17 +3594,13 @@ void func_0003E4A0(VideoStateObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
 s32 func_0003E4A0(VideoStateObj *arg0, s32 arg1) {
     return func_0003E798((s32) (((u8 *)arg0) - 0x68));
 }
-
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E4BC);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E568);
-
-void func_0004350C(void) {
-
-}
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E4A0);
+#endif
+
+#if FW_VERSION < 201
 struct Obj_00045158 {
     void *vt;
     Cx_00043A98 m04;
@@ -3638,7 +3622,17 @@ void Obj_00045158::DestroyD1() {
     self->m18.Cx_00043A98::~Cx_00043A98();
     self->m04.Cx_00043A98::~Cx_00043A98();
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E568);
+
+void func_0004350C(void) {
+
+}
+#endif
+
+#if FW_VERSION < 150
 void Obj_00045158::DestroyD0() {
     Obj_00045158 *self = this;
     self->vt = &D_00045158;
@@ -3648,14 +3642,6 @@ void Obj_00045158::DestroyD0() {
     self->m04.Cx_00043A98::~Cx_00043A98();
     ::operator delete(self);
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E4A0);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E4BC);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E568);
 #endif
 
 #if FW_VERSION < 201
@@ -3756,11 +3742,13 @@ s32 func_0003E6D4(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_000435D4(void) {
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_000435DC(void) {
     return 0;
 }
@@ -3785,8 +3773,6 @@ void func_000439F8(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00041790);
-
 s32 func_00041798(void) {
     return 0;
 }

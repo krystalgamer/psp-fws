@@ -158,9 +158,7 @@ struct VidPlayerThread {
 };
 extern "C" s32 func_00037388(VidPlayerThread *o, s32, s32, s32, s32, s32);
 extern "C" s32 func_00037468(VidPlayerThread *o, s32, s32, s32, s32);
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_000371C8(s32 a0, s32 a1, s32 mode, struct Args371C8 *a) {
     switch (mode) {
     case 0:
@@ -546,15 +544,7 @@ extern "C" s32 func_0003790C(Class_00043250_Sub *o, s32 *out) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003797C);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003797C);
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003797C);
 #endif
 
@@ -599,11 +589,7 @@ s32 func_00037A4C(u8 *a) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B950);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B950);
 #endif
 
@@ -618,7 +604,6 @@ s32 func_00037A4C(u8 *a) { u8 *p = a + 0x58; ((void (*)(u8 *))func_0002C600)(p);
 
 /* choose the picture to show at this vblank; called once per frame by the owner */
 /* The order of the out->... stores differs between otherwise equal blocks: it was found by a search, it is not evidence of the original order. */
-
 s32 Class_00043250_Sub::Method_37A98(VidFrame *out) {
     mtx58.Lock();
     if (m60 == VID_STOPPED) {
@@ -856,11 +841,11 @@ s32 Class_00043250_Sub::Method_37A98(VidFrame *out) {
 extern "C" s32 func_00028FE0(s32 *);
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_0002B1A8(s32 *);
 #endif
-#if FW_VERSION >= 103
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 struct VidPlayerThread_103 {
     u8 pad0[0x44];
     s32 *p44;
@@ -870,6 +855,8 @@ struct VidPlayerThread_103 {
     u8 flag8E;
 };
 #endif
+
+#if FW_VERSION < 201
 extern "C" s32 func_00038384(VidPlayerThread *a0) {
 #if FW_VERSION >= 103
     ((VidPlayerThread_103 *)a0)->mutex.Lock();
@@ -892,9 +879,7 @@ extern "C" s32 func_00038384(VidPlayerThread *a0) {
 #endif
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_000383E0(s32 arg0, s32 arg1) {
     s32 b;
 #if FW_VERSION >= 103
@@ -988,12 +973,14 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00038CFC);
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B938);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 103 && FW_VERSION < 152
 s32 func_0003C52C(VideoStateObj *arg0, s32 arg1) {
     arg0->unk58 = arg1;
     return 0;
 }
+#endif
 
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00038488);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003C70C);
@@ -1012,8 +999,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B938);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003AE4C);
-
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00038488);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B02C);
