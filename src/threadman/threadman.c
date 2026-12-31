@@ -11513,7 +11513,11 @@ INCLUDE_ASM("nonmatchings/threadman", func_000103C4);
 INCLUDE_RODATA("nonmatchings/threadman", D_000169B4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/threadman", func_0000F880);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/threadman", func_0000F5B4);
 #endif
 
@@ -17717,7 +17721,11 @@ s32 func_00013A4C(SceSysmemUidCB *cb, SceSysmemUidCB *type, s32 funcId, void *ap
 INCLUDE_ASM("nonmatchings/threadman", func_00013A4C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/threadman", func_00013AC4);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", func_000144B4);
 #endif
 
