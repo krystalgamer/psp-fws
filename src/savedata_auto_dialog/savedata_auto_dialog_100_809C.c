@@ -648,15 +648,7 @@ s32 func_00008E80(SuStateObj *obj) {
 end:
     return r;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_00009BC8);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_00009C2C);
-#endif
-
-#if FW_VERSION == 100
 s32 func_00008F64(SuStateObj *arg0) {
     s32 r;
 
@@ -676,6 +668,10 @@ s32 func_00008F64(SuStateObj *arg0) {
     }
     return r;
 }
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_00009C2C);
 #endif
 
 #if FW_VERSION < 201
@@ -781,9 +777,7 @@ void Class_0001FDF8::Init() {
     unk10 = 0;
     unk14 = 0;
 }
-#endif
 
-#if FW_VERSION < 150
 void func_00009220(SuEntryTable *arg0) {
     s32 temp_v0;
     s32 var_v0;
@@ -1384,7 +1378,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FE18);
 extern "C" void func_0000A434(u8 *w, paf::PhTimer *t, int id, struct Ctx_A434 *ctx);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0000A358(void *o, paf::PhWidget *w, s32 c) {
     SuElem20 e;
     void *p;
@@ -1397,8 +1391,12 @@ void func_0000A358(void *o, paf::PhWidget *w, s32 c) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000A358);
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_00020DCC);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_00020A04_v102);
 #endif
 
 #if FW_VERSION == 100
@@ -1539,9 +1537,7 @@ Arr_0000A670::~Arr_0000A670() {
         sce_paf_private_free2(d);
     }
 }
-#endif
 
-#if FW_VERSION < 150
 void func_0000A6C0(SuVec *arg0) {
     arg0->data = 0;
     arg0->count = 0;

@@ -10,23 +10,7 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_00025458);
 INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_00025464);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_0002546C);
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00012DA0);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00012E7C);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013018);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013280);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_000133F8);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013450);
-#endif
-
-#if FW_VERSION == 100
 s32 func_00012368(const char *name, s32 chunk) {
     char path[0xE0];
     SuRdr *p;
@@ -51,6 +35,62 @@ s32 func_00012368(const char *name, s32 chunk) {
     p->unk11C = r;
     return (s32) p;
 }
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00012E7C);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013018);
+
+s32 func_000127D8(SuPair120 *arg0) {
+    char src[0xE0];
+    char dst[0xE0];
+    char tmp[0x20];
+    const char *name;
+    s32 renamed;
+    s32 r;
+
+    if (arg0 == NULL) {
+        return 0x8008400D;
+    }
+    if (func_00012C64(arg0) != 0) {
+        name = (const char *) arg0 + 0xC;
+        renamed = 0;
+        r = func_000138D0((s32) name);
+        if (r == 1) {
+            func_00012F88((s32) tmp, 0x20);
+            sce_paf_private_sprintf(src, D_00025464, D_00025458, name);
+            sce_paf_private_sprintf(dst, D_00025464, D_00025458, tmp);
+            r = sceIoRename(src, dst);
+            renamed = 1;
+            if (r != 0) {
+                goto out;
+            }
+        }
+        sce_paf_private_sprintf(src, D_00025464, D_00025458, (const char *) arg0 + 0xEC);
+        sce_paf_private_sprintf(dst, D_00025464, D_00025458, name);
+        r = sceIoRename(src, dst);
+        if (r != 0) {
+            goto out;
+        }
+        if (renamed) {
+            r = func_000130FC((s32) tmp);
+            if (r != 0) {
+                goto out;
+            }
+        }
+    }
+    r = 0;
+out:
+    if (arg0 != NULL) {
+        func_00017678((s32) arg0);
+    }
+    return r;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_000133F8);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013450);
 #endif
 
 #if FW_VERSION < 250
@@ -443,9 +483,7 @@ s32 func_00013098(const char *dir, const char *file) {
 #endif
     return sceIoRemove(path);
 }
-#endif
 
-#if FW_VERSION < 103
 s32 func_000130FC(const char *name) {
     char src[0xE0];
     char dst[0xE0];
@@ -757,15 +795,11 @@ s32 func_000138D0(const char *pDirName) {
     }
     return 1;
 }
-#endif
 
-#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_000254C4);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_012368", D_0002005C);
-#endif
 
-#if FW_VERSION < 150
 s32 func_00013970(const char *pDirName, const char *pFileName) {
     char path[0x100];
 
@@ -798,9 +832,7 @@ s32 func_00013970(const char *pDirName, const char *pFileName) {
     }
     return 1;
 }
-#endif
 
-#if FW_VERSION < 150
 s32 func_00013A48(s32 arg0) {
     char path[0xE0];
 

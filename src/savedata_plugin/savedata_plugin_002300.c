@@ -52,7 +52,7 @@ extern "C" char D_00021B70[], D_00021B80[], D_00021B8C[];
 extern "C" void func_00004670(paf::PhWidget *w, struct Obj4670 *o, s32 x);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_000023EC(paf::PhWidget *w, paf::PhEvent *ev) {
     void **host;
     if ((ev->unk8 >> 8) & 0x80) return;
@@ -82,8 +82,6 @@ extern "C" void func_000023EC(paf::PhWidget *w, paf::PhEvent *ev) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000023EC);
-
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000025F0);
 #endif
 
@@ -174,7 +172,7 @@ extern "C" const char D_000209B0[16];
 extern "C" void func_000040B0(paf::PhWidget *w, paf::PhTimer *t, s32 b, SuPageCtx *obj);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00002D74(s32 a0) {
     SuPageCtx *o = (SuPageCtx *)((void *) a0);
     func_00010104(2, 0);
@@ -195,32 +193,36 @@ void func_00002D74(s32 a0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00021664);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00021678);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020FB4);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020FC8);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002D74);
 #endif
 
 #if FW_VERSION == 100
 extern "C" const char D_0002099C[20] = "page_context_menu";
 extern "C" const char D_000209B0[16] = "page_listdata";
+#endif
 
-extern const char D_000209C0[12];
-
+#if FW_VERSION < 201
 extern "C" void func_00002EB0(SuPageCtx *arg0, s32 arg1) {
     SuHost *temp_a0;
     if (arg0 == NULL) return;
     temp_a0 = arg0->host;
-    if (temp_a0->GetView24()->PageRoot(D_000209C0) == 0) return;
+    if (temp_a0->GetView24()->PageRoot("page_info") == 0) return;
     if (arg1 == 0x80101001) { func_00002D74((s32) arg0); return; }
     if (arg1 == 0x80101003) { func_00002D74((s32) arg0); return; }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002EB0);
-#endif
-
-#if FW_VERSION == 100
-extern const char D_000209C0[12] = "page_info";
 #endif
 
 #if FW_VERSION < 150
@@ -237,7 +239,7 @@ extern "C" void func_00003934(paf::PhWidget *w) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00003934);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_000039E4(s32 a, s32 b) {
     SuPageCtx *d = D_00022EE0;
     s32 m;
@@ -253,10 +255,6 @@ extern "C" void func_000039E4(s32 a, s32 b) {
         break;
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000039E4);
 #endif
 
 #if FW_VERSION == 100
@@ -322,19 +320,16 @@ extern "C" void func_00003B70(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 201
-extern const char D_000209CC[16];
 extern "C" s32 func_000063BC(void *a, void *b, s32 c);
 extern "C" s32 func_00006DD8(void *a, void *b, s32 c);
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00003C08(SuPageCtx *arg0, s32 arg1) {
     SuHost *temp_a0;
     void *page;
     if (arg0 == NULL) return 0;
     temp_a0 =  arg0->host;
 #if FW_VERSION < 150
-    page = temp_a0->GetView24()->PageRoot(D_000209CC);
+    page = temp_a0->GetView24()->PageRoot("page_operate");
 #else
     page = temp_a0->GetView24()->PageRoot("page_operate");
 #endif
@@ -364,10 +359,6 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002DB8);
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00003108);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000031F8);
-#endif
-
-#if FW_VERSION < 150
-extern const char D_000209CC[16] = "page_operate";
 #endif
 
 #if FW_VERSION < 103
@@ -877,9 +868,7 @@ template <> void paf::MiconRCPtr<Mp_00005BC4>::AddRef() {
         this->ptr->AddRef();
     }
 }
-#endif
 
-#if FW_VERSION < 201
 Class_00020A08::~Class_00020A08() {
     s32 temp_v1;
 
@@ -901,9 +890,7 @@ Class_00021DC0::~Class_00021DC0() {
         Heap_Free(this->unkC, 0, temp_v1);
     }
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_00003E58(s32 **arg0) {
     *arg0 = &D_00021DD0;
 }
@@ -1398,7 +1385,14 @@ void func_00005170(SuPageCtx *arg0) {
     sceVshCommonGui_FA1DE461(arg0->pageMgr->unk58->unk1C, &func_000051A0, arg0);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000051A0);
+void func_00004980(SuPageCtx *arg0) {
+    SuHost *o = arg0->host;
+    s32 page = (s32) o->GetView24()->PageRoot(D_00020A4C);
+
+    if (page != 0) {
+        func_000049E4((paf::PhWidget *) page, (Ctx49E4 *)arg0, 1);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00005204);
 
@@ -1421,14 +1415,30 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A40);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00022004);
 #endif
 
+#if FW_VERSION < 150
+void func_00004950(SuPageCtx *arg0) {
+    sceVshCommonGui_FA1DE461(arg0->pageMgr->unk58->unk1C, (M2C_UNK *) &func_00004980, arg0);
+}
+
+void func_00004980(SuPageCtx *arg0) {
+    SuHost *o = arg0->host;
+    s32 page = (s32) o->GetView24()->PageRoot(D_00020A4C);
+
+    if (page != 0) {
+        func_000049E4((paf::PhWidget *) page, (Ctx49E4 *)arg0, 1);
+    }
+}
+#endif
+
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004BD8);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004C08);
-
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004C6C);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004F20);
+void func_00004C98(paf::PhWidget *w, void *arg) {
+    if (w == NULL || arg == NULL) {
+        return;
+    }
+    w->SetInterval(0xD4, 16.0f, func_00004CE0, arg);
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004F68);
 
@@ -1459,21 +1469,6 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A70);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A84);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A98);
-#endif
-
-#if FW_VERSION == 100
-void func_00004950(SuPageCtx *arg0) {
-    sceVshCommonGui_FA1DE461(arg0->pageMgr->unk58->unk1C, (M2C_UNK *) &func_00004980, arg0);
-}
-
-void func_00004980(SuPageCtx *arg0) {
-    SuHost *o = arg0->host;
-    s32 page = (s32) o->GetView24()->PageRoot(D_00020A4C);
-
-    if (page != 0) {
-        func_000049E4((paf::PhWidget *) page, (Ctx49E4 *)arg0, 1);
-    }
-}
 #endif
 
 #if FW_VERSION < 201
