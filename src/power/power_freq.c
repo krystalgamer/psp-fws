@@ -2,7 +2,7 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[152]: -O2 -frename-registers -mext */
+/* cflags[151,152]: -O2 -frename-registers -mext */
 /* cflags[100]: -O2 -frename-registers -mulsw */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
@@ -211,7 +211,9 @@ INCLUDE_RODATA("nonmatchings/power_freq", D_00006244);
 
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/power_freq", func_000032EC);
-#elif FW_VERSION < 150
+#endif
+
+#if FW_VERSION < 150
 s32 scePowerSetClockFrequency(s32 pllFreq, s32 cpuFreq, s32 busFreq) {
     u32 pllSelect;
     u32 oldK1;
@@ -376,7 +378,185 @@ s32 scePowerSetClockFrequency(s32 pllFreq, s32 cpuFreq, s32 busFreq) {
     setK1(oldK1);
     return 0;
 }
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 scePowerSetClockFrequency(s32 pllFreq, s32 cpuFreq, s32 busFreq) {
+    u32 pllSelect;
+    u32 oldK1;
+    s32 ret;
+    s32 intr;
+    s32 param[2];
+    s32 result;
+    void *breakHandler;
+    s32 (**ops)(void);
+
+    if (pllFreq == -1) {
+        pllFreq = g_PowerFreq.pllClockFrequencyInt;
+    }
+    if (cpuFreq == -1) {
+        cpuFreq = g_PowerFreq.cpuClockFrequencyInt;
+    }
+    if (busFreq == -1) {
+        busFreq = g_PowerFreq.busClockFrequencyInt;
+    }
+    if (pllFreq < 19 || pllFreq > 333 || cpuFreq < 1 || cpuFreq > 333 ||
+        busFreq < 1 || busFreq > 167) {
+        return 0x800001FE;
+    }
+    if (pllFreq < cpuFreq || pllFreq < busFreq * 2) {
+        return 0x800001FE;
+    }
+    if (pllFreq < g_PowerFreq.pllClockLowerLimit) {
+        pllFreq = g_PowerFreq.pllClockLowerLimit;
+    } else if (pllFreq > g_PowerFreq.pllClockUpperLimit) {
+        pllFreq = g_PowerFreq.pllClockUpperLimit;
+    }
+    if (cpuFreq < g_PowerFreq.scCpuClockLowerLimit) {
+        cpuFreq = g_PowerFreq.scCpuClockLowerLimit;
+    } else if (cpuFreq > g_PowerFreq.scCpuClockUpperLimit) {
+        cpuFreq = g_PowerFreq.scCpuClockUpperLimit;
+    }
+    if (pllFreq < cpuFreq) {
+        pllFreq = cpuFreq;
+    }
+    if (busFreq < g_PowerFreq.scBusClockLowerLimit) {
+        busFreq = g_PowerFreq.scBusClockLowerLimit;
+    } else if (busFreq > g_PowerFreq.scBusClockUpperLimit) {
+        busFreq = g_PowerFreq.scBusClockUpperLimit;
+    }
+    if (pllFreq < busFreq * 2) {
+        pllFreq = busFreq * 2;
+    }
+    if (pllFreq < 20) {
+        pllFreq = 19;
+        pllSelect = 8;
+    } else if (pllFreq < 38) {
+        pllFreq = 37;
+        pllSelect = 0;
+    } else if (pllFreq < 75) {
+        pllFreq = 74;
+        pllSelect = 9;
+    } else if (pllFreq < 96) {
+        pllFreq = 95;
+        pllSelect = 10;
+    } else if (pllFreq < 112) {
+        pllFreq = 111;
+        pllSelect = 11;
+#if FW_VERSION < 150
+    } else if (pllFreq < 149) {
+        pllFreq = 148;
+        pllSelect = 1;
+    } else if (pllFreq < 134) {
+        pllFreq = 133;
+        pllSelect = 12;
 #else
+    } else if (pllFreq < 134) {
+        pllFreq = 133;
+        pllSelect = 12;
+    } else if (pllFreq < 149) {
+        pllFreq = 148;
+        pllSelect = 1;
+#endif
+    } else if (pllFreq < 167) {
+        pllFreq = 166;
+        pllSelect = 13;
+    } else if (pllFreq < 191) {
+        pllFreq = 190;
+        pllSelect = 2;
+    } else if (pllFreq < 223) {
+        pllFreq = 222;
+        pllSelect = 3;
+    } else if (pllFreq < 267) {
+        pllFreq = 266;
+        pllSelect = 4;
+    } else {
+        pllFreq = 333;
+        pllSelect = 5;
+    }
+
+    oldK1 = shiftK1Noreorder();
+    ret = sceKernelWaitSema(g_PowerFreq.semaId, 1, NULL);
+    if (ret < 0) {
+        setK1(oldK1);
+        return ret;
+    }
+#if FW_VERSION == 100
+    scePower_driver_CA3D34C1(0);
+#else
+    scePower_driver_D6D016EF(0);
+#endif
+    if ((u32)g_PowerFreq.pllOutSelect != pllSelect) {
+        param[0] = 8;
+        param[1] = pllFreq;
+        breakHandler = NULL;
+        result = 0;
+        ret = sceKernelSysEventDispatch(0x1000000, 0x1000000, "query", param, &result, 1, &breakHandler);
+        if (ret < 0) {
+            sceKernelSysEventDispatch(0x1000000, 0x1000001, "cancel", param, NULL, 0, NULL);
+#if FW_VERSION == 100
+            scePowerUnlockForKernel(0);
+#else
+            scePower_driver_CA3D34C1(0);
+#endif
+            sceKernelSignalSema(g_PowerFreq.semaId, 1);
+            setK1(oldK1);
+            return ret;
+        }
+        if ((pllSelect == 4 || pllSelect == 5) && g_PowerFreq.isTachyonMaxVoltage == 0) {
+            sceSysconCtrlTachyonVoltage((u16)g_PowerFreq.tachyonMaxVoltage);
+            g_PowerFreq.isTachyonMaxVoltage = 1;
+        }
+        sceKernelSysEventDispatch(0x1000000, 0x1000002, "start", param, NULL, 0, NULL);
+        intr = sceKernelCpuSuspendIntr();
+        sceClkcSetCpuGear(511, 511);
+        sceClkcSetBusGear(511, 511);
+        sceKernelSysEventDispatch(0x1000000, 0x1000010, "phase0", param, NULL, 0, NULL);
+        sceDdrChangePllClock(pllSelect);
+        g_PowerFreq.pllOutSelect = pllSelect;
+#if FW_VERSION == 100
+        g_PowerFreq.pllClockFrequencyInt = sceSysregPllGetFrequency();
+#else
+        g_PowerFreq.pllClockFrequencyFloat = sceSysregPllGetFrequency();
+        g_PowerFreq.pllClockFrequencyInt = g_PowerFreq.pllClockFrequencyFloat;
+#endif
+        sceKernelSysEventDispatch(0x1000000, 0x1000011, "phase1", param, NULL, 0, NULL);
+        sceKernelCpuResumeIntr(intr);
+        sceKernelSysEventDispatch(0x1000000, 0x1000020, "end", param, NULL, 0, NULL);
+        if ((pllSelect != 4 && pllSelect != 5) && g_PowerFreq.isTachyonMaxVoltage == 1) {
+            sceSysconCtrlTachyonVoltage((u16)g_PowerFreq.tachyonDefaultVoltage);
+            g_PowerFreq.isTachyonMaxVoltage = 0;
+        }
+    }
+    if ((s32)(pllSelect / 2) == busFreq) {
+        sceClkcSetBusGear(511, 511);
+#if FW_VERSION == 100
+        g_PowerFreq.busClockFrequencyInt = sceClkcGetBusFrequency();
+#else
+        g_PowerFreq.busClockFrequencyFloat = sceClkcGetBusFrequency();
+        g_PowerFreq.busClockFrequencyInt = g_PowerFreq.busClockFrequencyFloat;
+#endif
+        scePowerSetGeEdramRefreshMode(scePowerGetGeEdramRefreshMode());
+        ops = (s32 (**)(void))sceKernelSm1ReferOperations();
+        if (ops != NULL) {
+            ops[11]();
+        }
+    } else {
+        scePowerSetBusClockFrequency(busFreq);
+    }
+    scePowerSetCpuClockFrequency(cpuFreq);
+#if FW_VERSION == 100
+    scePowerUnlockForKernel(0);
+#else
+    scePower_driver_CA3D34C1(0);
+#endif
+    sceKernelSignalSema(g_PowerFreq.semaId, 1);
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/power_freq", scePowerSetClockFrequency);
 #endif
 
@@ -814,7 +994,38 @@ float scePowerGetPllClockFrequencyFloat(void) {
 INCLUDE_ASM("nonmatchings/power_freq", scePowerGetPllClockFrequencyFloat);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00003140(ScePowerResumeInfo *info, u32 *state) {
+    u32 status = info->powerSupplyStatus;
+
+    g_Battery.powerSupplyStatus = status;
+    if (status & 2) {
+        g_Battery.batteryAvailabilityStatus = 1;
+        g_Battery.batteryStatus = info->batteryStatus;
+        g_Battery.batteryRemainingCapacity = info->batteryRemainingCapacity;
+        g_Battery.minimumFullCapacity = info->batteryRemainingCapacity;
+        g_Battery.batteryFullCapacity = info->batteryFullCapacity;
+        g_Battery.batteryLifePercentage = func_00003814();
+        *state &= ~0x7F;
+        *state |= g_Battery.batteryLifePercentage | 0x80;
+    } else {
+        g_Battery.batteryAvailabilityStatus = 0;
+        g_Battery.batteryStatus = 0;
+        g_Battery.batteryRemainingCapacity = -1;
+        g_Battery.batteryLifePercentage = -1;
+        g_Battery.batteryFullCapacity = -1;
+        g_Battery.minimumFullCapacity = -1;
+        *state &= ~0xFF;
+    }
+    g_Battery.limitTime = -1;
+    g_Battery.batteryTemp = -1;
+    g_Battery.batteryElec = -1;
+    g_Battery.batteryVoltage = -1;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/power_freq", func_00003140);
 #endif
 
