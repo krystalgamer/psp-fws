@@ -619,7 +619,31 @@ s32 *func_000187D8(s32 *arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018810);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018A84);
+struct RbNode {
+    s32 pad0;
+    RbNode *left;
+    RbNode *right;
+    u32 key;
+};
+extern "C" s32 func_00018A84(s32 arg0, s32 arg1) {
+    RbNode *n = *(RbNode **)arg0;
+    RbNode *r;
+    s32 unused[2];
+    if (n != 0) {
+        u32 k = *(u32 *)arg1;
+        while (n) {
+            r = n;
+            if (k < n->key) {
+                n = n->left;
+            } else if (n->key < k) {
+                n = n->right;
+            } else {
+                return (s32)r;
+            }
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_000191C8);
 
@@ -699,7 +723,31 @@ s32 *func_000187D8(s32 *arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018810);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018A84);
+struct RbNode {
+    s32 pad0;
+    RbNode *left;
+    RbNode *right;
+    u32 key;
+};
+extern "C" s32 func_00018A84(s32 arg0, s32 arg1) {
+    RbNode *n = *(RbNode **)arg0;
+    RbNode *r;
+    s32 unused[2];
+    if (n != 0) {
+        u32 k = *(u32 *)arg1;
+        while (n) {
+            r = n;
+            if (k < n->key) {
+                n = n->left;
+            } else if (n->key < k) {
+                n = n->right;
+            } else {
+                return (s32)r;
+            }
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_000192C4);
 
@@ -779,7 +827,31 @@ s32 *func_000187D8(s32 *arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018810);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018A84);
+struct RbNode {
+    s32 pad0;
+    RbNode *left;
+    RbNode *right;
+    u32 key;
+};
+extern "C" s32 func_00018A84(s32 arg0, s32 arg1) {
+    RbNode *n = *(RbNode **)arg0;
+    RbNode *r;
+    s32 unused[2];
+    if (n != 0) {
+        u32 k = *(u32 *)arg1;
+        while (n) {
+            r = n;
+            if (k < n->key) {
+                n = n->left;
+            } else if (n->key < k) {
+                n = n->right;
+            } else {
+                return (s32)r;
+            }
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_0001A4E4);
 

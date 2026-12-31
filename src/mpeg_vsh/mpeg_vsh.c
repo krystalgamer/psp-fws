@@ -758,7 +758,36 @@ s32 sceMpegAvcDecodeMode(SceMpeg *mp, int *mode){
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecodeMode);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION == 150 || FW_VERSION == 152
+s32 sceMpegAvcDecodeDetailIndex(SceMpeg *mp, s32 iIndex, int *detail) {
+    MpegSys *sys;
+    VideoCtx *video;
+    VideoInfo *info;
+    Buf694 *buf;
+    int ret;
+
+    ret = func_00001FC8(mp);
+    if (ret != 0)
+        return ret;
+    sys = mp->sys;
+    video = sys->video;
+    buf = sys->buf694;
+    info = sys->info;
+    if (iIndex < 0 || iIndex >= info->unk20)
+        return 0x806101FE;
+    buf += iIndex;
+    detail[0] = video->unk8;
+    detail[1] = buf->unk20;
+    detail[2] = info->unk8;
+    detail[3] = info->unkC;
+    detail[4] = info->unk10;
+    detail[5] = info->unk14;
+    detail[6] = info->unk18;
+    detail[7] = info->unk1C;
+    detail[8] = info->unk20;
+    return 0;
+}
+#elif FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecodeDetailIndex);
 #endif
 
@@ -986,8 +1015,8 @@ s32 sceMpegAvcDecodeFlush(void **mpeg) {
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecodeFlush);
 #endif
 
-s32 sceMpegAvcDecodeDetail(void *arg0, void *arg1) {
-    return sceMpegAvcDecodeDetailIndex(arg0, 0, arg1);
+s32 sceMpegAvcDecodeDetail(struct SceMpeg *mp, int *detail) {
+    return sceMpegAvcDecodeDetailIndex(mp, 0, detail);
 }
 #endif
 
@@ -1044,7 +1073,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00001AF4);
 #endif
 
 #if FW_VERSION == 150 || FW_VERSION == 152
-typedef struct {
+typedef struct SceMpegYCbCrBuf {
     u32 unk00[4];
     u32 p10;
     u32 p14;
@@ -1055,17 +1084,17 @@ typedef struct {
     u32 p28;
     u32 p2C;
     u32 unk30[20];
-} MpegYCbCrBuf;
+} SceMpegYCbCrBuf;
 
 s32 func_000017D0(u32, u32, u32 *, u32 *);
 
 s32 sceMpegAvcInitYCbCr(void *arg0, s32 mode, s32 w, s32 h, void *arg4) {
-    MpegYCbCrBuf *buf = arg4;
+    SceMpegYCbCrBuf *buf = arg4;
     u32 s0, s1;
     s32 ret = func_00001FC8((s32 *)arg0);
     if (ret != 0)
         return ret;
-    memset(buf, 0, sizeof(MpegYCbCrBuf));
+    memset(buf, 0, sizeof(SceMpegYCbCrBuf));
     if (mode == 2) {
         buf->p10 = mode;
         buf->p18 = mode;
@@ -1138,53 +1167,48 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcCsc);
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcCopyYCbCr);
 #endif
 
-#if FW_VERSION == 152
-s32 func_00001874(void *, void *, void *);
+#if FW_VERSION == 150 || FW_VERSION == 152
+s32 sceMpegAvcDecodeYCbCr(SceMpeg *mp, SceMpegAu *au, SceMpegYCbCrBuf **ppBuf, s32 *piInit) {
+    MpegSys *sys;
+    s32 ret;
+    s32 esBuf;
+    VideoCtx *vctx;
 
-s32 sceMpegAvcDecodeYCbCr(void *arg0, void *arg1, void *a2, void *a3) {
-    s32 ret = func_00001FC8((s32 *)arg0);
+    ret = func_00001FC8(mp);
     if (ret != 0)
         return ret;
-    {
-        u8 *m = *(u8 **)arg0;
-        s32 *ctx = *(s32 **)(m + 0x68C);
-        s32 buf = func_00005A28((s32)arg0, ((s32 *)arg1)[4]);
-        if (*(s32 *)(m + 0x6A4) == 0) {
-            s32 sz = ((s32 *)arg1)[5];
-            s32 pad = 16 - (sz % 16);
-            if (pad == 16)
-                pad = 0;
-            func_000060D0(buf, sz + pad);
-            ((s32 *)arg1)[5] += pad;
-        }
-        {
-            s32 sz2 = ((s32 *)arg1)[5];
-            ctx[0x24 / 4] = buf & 0x0FFFFFFF;
-            ctx[0x28 / 4] = sz2;
-        }
-        ret = func_00006124((s32)ctx);
-        ((s32 *)arg1)[5] = 0;
-        if (ret != 0)
-            return ret;
-        return func_00001874(arg0, a2, a3);
+    sys = mp->sys;
+    vctx = sys->video;
+    esBuf = func_00005A28(mp, au->pEsBuf);
+    if (sys->unk6A4 == 0) {
+        s32 pad = 16 - (au->iEsSize % 16);
+        if (pad == 16)
+            pad = 0;
+        func_000060D0(esBuf, au->iEsSize + pad);
+        au->iEsSize += pad;
     }
+    vctx->unk24 = esBuf & 0x0FFFFFFF;
+    vctx->unk28 = au->iEsSize;
+    ret = func_00006124(vctx);
+    au->iEsSize = 0;
+    if (ret != 0)
+        return ret;
+    return func_00001874(mp, ppBuf, piInit);
 }
 #elif FW_VERSION >= 150 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecodeYCbCr);
 #endif
 
 #if FW_VERSION == 152
-s32 sceMpegAvcDecodeYCbCr(void *, void *, void *, void *);
-
-s32 func_000016E0(void *arg0, void *a1, void *a2) {
-    s32 dummy[4];
-    s32 *ctx = *(s32 **)(*(u8 **)arg0 + 0x68C);
-    s32 ret = func_00001FC8((s32 *)arg0);
+s32 func_000016E0(SceMpeg *mp, SceMpegAu *au, SceMpegYCbCrBuf **ppBuf) {
+    s32 iInit[4];
+    VideoCtx *vctx = mp->sys->video;
+    s32 ret = func_00001FC8(mp);
     if (ret == 0) {
-        s32 saved = ctx[0x34 / 4];
-        ctx[0x34 / 4] = 1;
-        ret = sceMpegAvcDecodeYCbCr(arg0, a1, a2, dummy);
-        ctx[0x34 / 4] = saved;
+        s32 saved = vctx->unk34;
+        vctx->unk34 = 1;
+        ret = sceMpegAvcDecodeYCbCr(mp, au, ppBuf, iInit);
+        vctx->unk34 = saved;
     }
     return ret;
 }
@@ -1193,17 +1217,15 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000016E0);
 #endif
 
 #if FW_VERSION == 150
-s32 sceMpegAvcDecodeYCbCr(void *, void *, void *, void *);
-
-s32 func_000016F4(void *arg0, void *a1, void *a2) {
-    s32 dummy[4];
-    s32 *ctx = *(s32 **)(*(u8 **)arg0 + 0x68C);
-    s32 ret = func_00001FC8((s32 *)arg0);
+s32 func_000016F4(SceMpeg *mp, SceMpegAu *au, SceMpegYCbCrBuf **ppBuf) {
+    s32 iInit[4];
+    VideoCtx *vctx = mp->sys->video;
+    s32 ret = func_00001FC8(mp);
     if (ret == 0) {
-        s32 saved = ctx[0x34 / 4];
-        ctx[0x34 / 4] = 1;
-        ret = sceMpegAvcDecodeYCbCr(arg0, a1, a2, dummy);
-        ctx[0x34 / 4] = saved;
+        s32 saved = vctx->unk34;
+        vctx->unk34 = 1;
+        ret = sceMpegAvcDecodeYCbCr(mp, au, ppBuf, iInit);
+        vctx->unk34 = saved;
     }
     return ret;
 }
@@ -1211,13 +1233,11 @@ s32 func_000016F4(void *arg0, void *a1, void *a2) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
 #if FW_VERSION <= 152
-s32 func_00001874(void *, void *, void *);
-
-s32 sceMpegAvcDecodeStopYCbCr(void *arg0, void *arg1, void *arg2) {
-    s32 ret = sceMpegAvcDecodeFlush(arg0);
+s32 sceMpegAvcDecodeStopYCbCr(SceMpeg *mp, SceMpegYCbCrBuf **ppBuf, s32 *piInit) {
+    s32 ret = sceMpegAvcDecodeFlush((void **)mp);
     if (ret != 0)
         return ret;
-    return func_00001874(arg0, arg1, arg2);
+    return func_00001874(mp, ppBuf, piInit);
 }
 #else
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegAvcDecodeStopYCbCr);
@@ -2704,7 +2724,7 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00004EF8);
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00004FD8);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 sceMpegGetAvcAu(void *arg0, void *arg1, void *arg2, void *arg3) {
     SceMpeg *mp = arg0;
     MpegStream *stream = arg1;
@@ -2753,9 +2773,13 @@ s32 sceMpegGetAvcAu(void *arg0, void *arg1, void *arg2, void *arg3) {
                     func_00007A68(sys->sema);
                     ret = sceMpegNextAvcRpAu(mp, stream);
                     if (unlikely(ret != 0)) {
+#if FW_VERSION < 152
                         if (ret != 0x80618004)
                             return ret;
                         return 0x80618001;
+#else
+                        return ret == 0x80618004 ? 0x80618001 : ret;
+#endif
                     }
                     func_000079D8(sys->sema);
                     continue;
@@ -2802,7 +2826,7 @@ s32 sceMpegGetAvcAu(void *arg0, void *arg1, void *arg2, void *arg3) {
     func_00007A68(sys->sema);
     return ret;
 }
-#elif FW_VERSION >= 152 && FW_VERSION < 271
+#elif FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/mpeg_vsh", sceMpegGetAvcAu);
 #endif
 
@@ -2906,13 +2930,13 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_0000657C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00005C08(void *, s32, s32, s32, s32);
+s32 func_00005C08(SceMpeg *mp, u8 *src, s32 size, s32 kind, SceMpegAu *au);
 
-s32 func_000057A4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 ret = func_00001FC8((s32 *)arg0);
+s32 func_000057A4(SceMpeg *mp, u8 *src, s32 size, SceMpegAu *au) {
+    s32 ret = func_00001FC8(mp);
     if (ret != 0)
         return ret;
-    return func_00005C08(arg0, arg1, arg2, 0, arg3);
+    return func_00005C08(mp, src, size, 0, au);
 }
 #endif
 
@@ -3211,7 +3235,59 @@ INCLUDE_ASM("nonmatchings/mpeg_vsh", func_000063F0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00005C08);
+s32 func_00005C08(SceMpeg *mp, u8 *src, s32 size, s32 kind, SceMpegAu *au) {
+    AuNode *nodes;
+    AuNode *cur;
+    u8 *from;
+    s32 to;
+    s32 ret;
+    s32 esBuf;
+    s32 chunk;
+    s32 rem = size;
+    s32 off;
+    s32 i;
+
+    nodes = ((AuList *)func_00005704((void **)mp))->nodes;
+    ret = func_000051E4(mp, size, kind);
+    if (ret != 0)
+        goto end;
+    esBuf = func_00005A28(mp, (int)au->pEsBuf);
+    chunk = 0xFF0;
+    i = 0;
+    while (i < 99 && rem > 0) {
+        off = chunk * i;
+        from = src + off;
+        to = esBuf + off;
+        rem -= chunk;
+        if (rem <= 0)
+            chunk -= abs(rem);
+        cur = &nodes[i];
+        cur->addr = (int)from;
+        cur->unk4 = to;
+        cur->next = &nodes[i + 1];
+        if ((u32)chunk >= 0x1000) {
+            cur->size = 0;
+            ret = 0x80618007;
+            goto end;
+        }
+        cur->size = chunk;
+        i++;
+    }
+    cur = &nodes[i];
+    cur[-1].next = NULL;
+    sceKernelDcacheWritebackInvalidateRange(src, size);
+    {
+        s32 ok = __builtin_allegrex_ext((u32)esBuf, 0, 29) <= 0x1FFFFF;
+        if (!ok)
+            sceKernelDcacheWritebackInvalidateRange((void *)esBuf, size);
+    }
+    ret = sceMpegBasePESpacketCopy(nodes);
+    if (ret == 0)
+        au->iEsSize = size;
+end:
+    ((s32 (*)(SceMpeg *))func_00005724)(mp);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

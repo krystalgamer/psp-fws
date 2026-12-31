@@ -7,7 +7,7 @@
 
 #if FW_VERSION == 100
 Class_00044EB8::~Class_00044EB8() {
-    u8 *q = (u8 *) this + 0x78;
+    u8 *q = (u8 *) m68 + 0x10;
     for (s32 i = 3; i >= 0; i--) {
         void *p = *(void **) q;
         q += 0x28;

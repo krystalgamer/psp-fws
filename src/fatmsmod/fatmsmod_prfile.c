@@ -5824,7 +5824,35 @@ u32 func_0000C03C(u32 x) {
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000C03C);
+u32 func_0000C03C(u32 x) {
+    u32 lim;
+    PfGeometry *g = &D_0002790C;
+    u32 a = g->unk20;
+    u32 b = g->unk18;
+
+    if (a >= 2) {
+        if (x % a != 0)
+            x += a - x % a;
+        lim = g->unk24;
+        if (x < lim) {
+            if (x < a)
+                x = a;
+        } else {
+            x = a;
+        }
+    } else {
+        if (x % b != 0)
+            x += b - x % b;
+        lim = D_0001BCD0 / b * b;
+        if (x < lim) {
+            if (x < b)
+                x = b;
+        } else {
+            x = b;
+        }
+    }
+    return x;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271

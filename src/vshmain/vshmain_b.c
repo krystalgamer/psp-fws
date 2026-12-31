@@ -40,13 +40,8 @@ Str_00003E3C::~Str_00003E3C() {
 void func_00001B44(VMap *m) {
     func_000041B4(m);
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: func_00003E88
-#endif
-
-#if FW_VERSION < 201
 VMapVal &VMap::operator[](const Str_00003E3C &key) {
     VMapIter it = Find(key);
     if (it == End()) {
@@ -55,13 +50,8 @@ VMapVal &VMap::operator[](const Str_00003E3C &key) {
     }
     return it.node->kv.val;
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: func_00003F40
-#endif
-
-#if FW_VERSION < 201
 Str_00003E3C &Str_00003E3C::operator=(const char *s) {
     s32 n;
 
@@ -86,13 +76,8 @@ VStr &VStr::operator=(const VStr &o) {
     }
     return *this;
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: func_00004024
-#endif
-
-#if FW_VERSION < 201
 void Arr_00004098::PushBack(const VCallback &v) {
     if (this->capacity < this->count + 1) {
         Reserve(this->capacity + 10);
@@ -132,13 +117,8 @@ void Arr_000040EC::Clear() {
         this->capacity = 0;
     }
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: func_00004140
-#endif
-
-#if FW_VERSION < 201
 void Arr_000040EC::PushBack(const VOpenArg &v) {
     if (this->capacity < this->count + 1) {
         Reserve(this->capacity + 10);
@@ -166,13 +146,8 @@ VMapInsertResult VMap::Insert(const VMapPair &kv) {
 
     return VMapInsertResult(it, inserted);
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: func_0000424C
-#endif
-
-#if FW_VERSION < 201
 Str_00003E3C &Str_00003E3C::Assign(const char *s, s32 n) {
     if (buf != &PRX_ZERO) {
         sce_paf_private_free2(buf);
@@ -188,13 +163,8 @@ Str_00003E3C &Str_00003E3C::Assign(const char *s, s32 n) {
     }
     return *this;
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: func_000042F8
-#endif
-
-#if FW_VERSION < 201
 void Arr_00004098::Reserve(s32 n) {
     if (data == 0) {
         data = (VCallback *) sce_paf_private_malloc2(n * sizeof(VCallback));
@@ -219,13 +189,8 @@ void Arr_00004098::Reserve(s32 n) {
     data = nd;
     capacity = n;
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: func_000043B8
-#endif
-
-#if FW_VERSION < 201
 void Arr_000040EC::Reserve(s32 n) {
     typedef void *T;
 
@@ -278,13 +243,8 @@ void VMap::Clear() {
     this->root = NULL;
     this->count = 0;
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: func_00004524
-#endif
-
-#if FW_VERSION < 201
 VMapNode *VMap::FindNode(const Str_00003E3C &key) {
     VStrLessCmp less;
     VMapNode *node = this->root;
@@ -305,8 +265,9 @@ static inline bool VMapBothRed(const VMapNode *n) {
     return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
 }
 
-// symbol: func_000045F4
 
+
+// symbol: func_000045F4
 VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
     VMapNode *parent = 0;
     s32 dir = 0;

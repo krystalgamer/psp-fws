@@ -37,7 +37,11 @@ SfFile *func_000192AC(s32 a, s32 size) {
         nameSize = size << 5;
         total = total + (entSize + idxSize + nameSize);
     }
+#if FW_VERSION >= 150
+    f = (SfFile *) D_00022580(total);
+#else
     f = (SfFile *) func_0001FB3C(total);
+#endif
     if (f != 0) {
         func_0001FD20(f, 0, total);
         if (a != 0) {
@@ -58,8 +62,56 @@ SfFile *func_000192AC(s32 a, s32 size) {
 }
 #endif
 
+#if FW_VERSION == 152
+extern "C" extern s32 D_00023118;
+#endif
+
+#if FW_VERSION == 150
+extern "C" extern s32 D_00023118;
+#endif
+
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_019268", func_000192AC);
+extern "C" SfFile *func_000192AC(s32 a, s32 size) {
+    SfFile *f;
+    u32 total;
+    u32 entSize;
+    u32 idxSize;
+    u32 nameSize;
+    SfFile *g;
+    u32 i;
+
+    if (a != 0) {
+        total = 0x14;
+    } else {
+        total = 0x3C;
+        entSize = size << 4;
+        idxSize = size << 4;
+        nameSize = size << 5;
+        total = total + (entSize + idxSize + nameSize);
+    }
+#if FW_VERSION >= 150
+    f = (SfFile *) ((void *(*)(u32)) D_00023118)(total);
+#else
+    f = (SfFile *) func_00013748(total);
+#endif
+    if (f != 0) {
+        func_0001FD20(f, 0, total);
+        if (a != 0) {
+            f->flags |= 2;
+        } else {
+            g = f;
+            f->table = (SfTable *)((u32) f + 0x20);
+            g->count = size;
+            g->entries = (SfEntry *)((u32) f + 0x3C);
+            f->index = (u32)g->entries + entSize;
+            for (i = 0; i < (u32) size; i++) {
+                ((SfIndexEntry *) f->index)[i].keyOffset = 0xFFFF;
+            }
+            g->names = f->index + idxSize;
+        }
+    }
+    return f;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -417,15 +469,52 @@ s32 func_0001C2A0(SfFile *f) {
                 func_0001EB3C(g, g->entries + i);
             }
         }
+#if FW_VERSION >= 150
+        D_00022584(h);
+#else
         func_0001FBF8(h);
+#endif
         ret = 0;
     }
     return ret;
 }
 #endif
 
+#if FW_VERSION == 152
+extern "C" extern s32 D_0002311C;
+#endif
+
+#if FW_VERSION == 150
+extern "C" extern s32 D_0002311C;
+#endif
+
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_019268", func_0001C2A0);
+extern "C" s32 func_0001C2A0(SfFile *f) {
+    SfFile *h;
+    SfFile *g;
+    u32 i;
+    s32 ret;
+
+    h = f;
+    if (f == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else {
+        if (!(h->flags & 2)) {
+            g = f;
+            for (i = 0; i < g->count; i++) {
+                func_0001EB3C(g, g->entries + i);
+            }
+        }
+#if FW_VERSION >= 150
+        ((void (*)(void *)) D_0002311C)(h);
+#else
+        func_00013804(h);
+#endif
+        ret = 0;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1288,7 +1377,19 @@ extern "C" s32 func_0001F830(const char *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_019268", func_0001FDE8);
+extern "C" s32 func_0001FDE8(s32 a0, s32 a1) {
+    s32 ret;
+
+    if (a0 == 0 || a1 == 0) {
+        ret = 0x80120000;
+        ret |= 3;
+    } else {
+        D_00023118 = a0;
+        D_0002311C = a1;
+        ret = 0;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201

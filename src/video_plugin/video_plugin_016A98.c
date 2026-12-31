@@ -24,9 +24,7 @@ struct Arr_16A98 {
         ((void (*)(void *, const void *))func_000174A8)(this, &al);
     }
 };
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_00016A98(s32 n) {
     if (D_00045B70 != 0) {
         delete[] (Arr_16A98 *) D_00045B70;
@@ -38,14 +36,11 @@ extern "C" void func_00016A98(s32 n) {
         D_00045B74 = n;
     }
     D_00045B78 = 0;
+#if FW_VERSION >= 103
+    D_0004AB5C = 0;
+#endif
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00016A98);
-#endif
-
-#if FW_VERSION < 201
 extern "C" void func_00016B8C(void) {
     if (D_00045B70 != 0) {
         delete[] (Arr_00017468 *) D_00045B70;
@@ -652,7 +647,11 @@ s32 func_00017B94(s32 arg0, s32 arg1) {
     var_v1 = 0;
     temp_v0 = (*(void **)(arg0));
     if (temp_v0 != 0) {
+#if FW_VERSION >= 150
+        var_v1 = ((s32 (*)(s32, s32, u8))func_0000CE60)(temp_v0, 1, arg1);
+#else
         var_v1 = func_0000CE60(temp_v0, 1);
+#endif
     }
     return var_v1;
 }
@@ -925,6 +924,9 @@ struct paf::View::InitParam {
     void (*fn18)(s32);
     void (*fn1C)(void *);
     void (*fn20)();
+#if FW_VERSION >= 103
+    u8 pad_rco_103[4];
+#endif
     StrWrap180A8 rco;
     s32 f30;
     s32 f34;
@@ -1319,10 +1321,6 @@ s32 *func_00018C08(void) {
 INCLUDE_RODATA("nonmatchings/video_plugin_016A98", D_00042D2C);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018C14);
-#endif
-
 #if FW_VERSION < 201
 struct Names19200 {
 #if FW_VERSION >= 150
@@ -1357,7 +1355,7 @@ static inline void SetWStr18C14(void *out, PSJSContext *ctx, const unsigned shor
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 Obj19200::GetProp(const s32 *name, void *out) {
     Obj19200 *self = this;
     Names19200 *n = self->names;
@@ -2367,12 +2365,17 @@ extern "C" void func_0001A1F4(Dst_1A100 *dst, const Src_1A100 *src) {
 
 struct NamesPSJS {
     u8 pad0[0x30];
+#if FW_VERSION >= 103
+    psjsname f2C;
+#endif
     psjsname f30;
     psjsname f34;
     psjsname f38;
     psjsname f3C;
     psjsname f40;
+#if FW_VERSION < 150
     psjsname f44;
+#endif
     psjsname f48;
     psjsname f4C;
     psjsname f50;
@@ -2393,19 +2396,11 @@ static inline void SetStrPSJS(PSJSValue *obj, psjsname const &name, PSJSContext 
 }
 
 extern "C" void func_0001A2E8(u8 *p, PSJSContext const &ctx, NamesPSJS *n, PSJSValue *obj, s32 *out) {
-#if FW_VERSION == 103
-    SetIntPSJS(obj, n->f64, ctx, *(s32 *)(p + 0x0));
-    SetStrPSJS(obj, n->f68, ctx, (const unsigned short *)(p + 0x8));
-    SetIntPSJS(obj, n->f6C, ctx, *(s32 *)(p + 0x3C));
-    SetIntPSJS(obj, n->f54, ctx, *(s32 *)(p + 0x40));
-    SetIntPSJS(obj, n->f58, ctx, *(s32 *)(p + 0x44));
-#else
     SetIntPSJS(obj, n->f60, ctx, *(s32 *)(p + 0x0));
     SetStrPSJS(obj, n->f64, ctx, (const unsigned short *)(p + 0x8));
     SetIntPSJS(obj, n->f68, ctx, *(s32 *)(p + 0x3C));
     SetIntPSJS(obj, n->f50, ctx, *(s32 *)(p + 0x40));
     SetIntPSJS(obj, n->f54, ctx, *(s32 *)(p + 0x44));
-#endif
     *out = *(s32 *)(p + 0x4);
 }
 
@@ -2502,7 +2497,7 @@ extern "C" void func_0001A690(Dst_1A5B0 *dst, const Src_1A5B0 *src) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_0001A770(u8 *p, PSJSContext const &ctx, NamesPSJS *n, PSJSValue *obj, s32 *out) {
     SetIntPSJS(obj, n->f60, ctx, *(s32 *)(p + 0x4));
     SetStrPSJS(obj, n->f64, ctx, (const unsigned short *)(p + 0xC));
@@ -2513,23 +2508,137 @@ extern "C" void func_0001A770(u8 *p, PSJSContext const &ctx, NamesPSJS *n, PSJSV
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A770);
+#if FW_VERSION == 150
+struct DevInfoA { s32 w0, w4, w8, wC; };
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001C8B8);
+struct DevInfoB { s32 w0; u8 b4; u8 p5[3]; s32 w8; u8 bC; u8 pD[3]; s32 w10, w14, w18; u8 b1C; u8 p1D[3]; s32 w20; };
+
+struct DevInfoOut { s32 w0, w4, w8, wC, w10, w14, w18; };
+
+struct DevInfoVt { u8 p[0xAC]; s32 (*f0AC)(DevInfoDev *); s32 (*f0B0)(DevInfoDev *); u8 pB4[0x3C + LAYOUT_103_P4]; s32 (*f0F0)(DevInfoDev *, DevInfoB *); u8 pF4[4]; s32 (*f0F8)(DevInfoDev *, DevInfoA *); };
+
+struct DevInfoDev { DevInfoVt *vt; };
+
+extern "C" void func_0001A99C(DevInfoOut *out, DevInfoDev *d) {
+    DevInfoA a;
+    DevInfoB b;
+    d->vt->f0AC(d);
+    d->vt->f0F8(d, &a);
+    d->vt->f0F0(d, &b);
+    d->vt->f0B0(d);
+    out->w0 = a.w8;
+    out->w4 = a.wC;
+    out->w8 = ((b.w0 << 8) & 0xFF00) | b.b4;
+    out->wC = ((b.w8 << 8) & 0xFF00) | b.bC;
+    out->w10 = 0;
+    if (b.w10 == 1) {
+        switch (b.w14) {
+        case 0: out->w10 = 2; break;
+        case 1: out->w10 = 3; break;
+        case 2: out->w10 = b.w10; break;
+        }
+    }
+    out->w14 = ((b.w18 << 8) & 0xFF00) | b.b1C;
+    out->w18 = 0;
+    if (b.w20 == 1) out->w18 = b.w20;
+}
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 152
+struct DevInfoA { s32 w0, w4, w8, wC; };
+
+struct DevInfoB { s32 w0; u8 b4; u8 p5[3]; s32 w8; u8 bC; u8 pD[3]; s32 w10, w14, w18; u8 b1C; u8 p1D[3]; s32 w20; };
+
+struct DevInfoOut { s32 w0, w4, w8, wC, w10, w14, w18; };
+
+struct DevInfoVt { u8 p[0xAC]; s32 (*f0AC)(DevInfoDev *); s32 (*f0B0)(DevInfoDev *); u8 pB4[0x3C + LAYOUT_103_P4]; s32 (*f0F0)(DevInfoDev *, DevInfoB *); u8 pF4[4]; s32 (*f0F8)(DevInfoDev *, DevInfoA *); };
+
+struct DevInfoDev { DevInfoVt *vt; };
+
+extern "C" void func_0001A99C(DevInfoOut *out, DevInfoDev *d) {
+    DevInfoA a;
+    DevInfoB b;
+    d->vt->f0AC(d);
+    d->vt->f0F8(d, &a);
+    d->vt->f0F0(d, &b);
+    d->vt->f0B0(d);
+    out->w0 = a.w8;
+    out->w4 = a.wC;
+    out->w8 = ((b.w0 << 8) & 0xFF00) | b.b4;
+    out->wC = ((b.w8 << 8) & 0xFF00) | b.bC;
+    out->w10 = 0;
+    if (b.w10 == 1) {
+        switch (b.w14) {
+        case 0: out->w10 = 2; break;
+        case 1: out->w10 = 3; break;
+        case 2: out->w10 = b.w10; break;
+        }
+    }
+    out->w14 = ((b.w18 << 8) & 0xFF00) | b.b1C;
+    out->w18 = 0;
+    if (b.w20 == 1) out->w18 = b.w20;
+}
+#endif
+
+#if FW_VERSION < 150
 struct DevInfoA { s32 w0, w4, w8, wC; };
 struct DevInfoB { s32 w0; u8 b4; u8 p5[3]; s32 w8; u8 bC; u8 pD[3]; s32 w10, w14, w18; u8 b1C; u8 p1D[3]; s32 w20; };
 struct DevInfoOut { s32 w0, w4, w8, wC, w10, w14, w18; };
+#endif
+
+#if FW_VERSION < 201
 struct DevInfoDev;
-struct DevInfoVt { u8 p[0xAC]; s32 (*f0AC)(DevInfoDev *); s32 (*f0B0)(DevInfoDev *); u8 pB4[0x3C + LAYOUT_103_P4 + LAYOUT_150_M4]; s32 (*f0F0)(DevInfoDev *, DevInfoB *); u8 pF4[4]; s32 (*f0F8)(DevInfoDev *, DevInfoA *); };
+#endif
+
+#if FW_VERSION < 150
+struct DevInfoVt { u8 p[0xAC]; s32 (*f0AC)(DevInfoDev *); s32 (*f0B0)(DevInfoDev *); u8 pB4[0x3C + LAYOUT_103_P4]; s32 (*f0F0)(DevInfoDev *, DevInfoB *); u8 pF4[4]; s32 (*f0F8)(DevInfoDev *, DevInfoA *); };
 struct DevInfoDev { DevInfoVt *vt; };
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A770);
+struct NamesPSJS;
+
+extern "C" void func_0001A2E8(u8 *, PSJSContext const &, struct NamesPSJS *, PSJSValue *, s32 *);
+
+extern "C" void func_0001A770(u8 *, PSJSContext const &, struct NamesPSJS *, PSJSValue *, s32 *);
+
+extern "C" void func_0001ABF4(u8 *, PSJSContext const &, struct NamesPSJS *, PSJSValue *, s32 *);
+
+#define PS_SELF_OFF 0x10
+
+#define PS_EXEC_CB2(NAME, OFF, SUB, DEL) \
+extern "C" void NAME(char *t, s32 p, s32 a2, u8 flag) { \
+    if (flag) { \
+        PSJSValue self(*(PSJSValue *)(*(char **)(t + 0x24) + PS_SELF_OFF)); \
+        PSJSContext const &ctx = **(PSJSContext **)(t + 0x18); \
+        PSJSValue arg = PSJS_BuildValue_TemporaryObject(ctx); \
+        SUB((u8 *)p, ctx, *(struct NamesPSJS **)(t + 0x24), &arg, (s32 *)(t + 0x48)); \
+        PSJSValue ret; \
+        ret.impl = 0; \
+        PSJS_ExecFunc(ctx, *(PSJSValue *)(t + OFF), self, 1, &arg, &ret); \
+        PSJS_RecycleValue_TemporaryObject(ctx, arg); \
+        *(s32 *)(t + 0x48) = -1; \
+    } \
+    if (__builtin_expect(p != 0, 1)) DEL(p); \
+}
+
+struct Obj196A4 {
+    u8 pad0[0x18];
+    PSJSContext *ctx;
+    u8 pad1C[8];
+    struct { u8 pad[PS_SELF_OFF + LAYOUT_103_P4 + LAYOUT_150_M4]; PSJSValue val; } *p24;
+    u8 pad28[0xC];
+    PSJSValue fn;
+};
+
+extern "C" void func_0001A770(u8 *p, PSJSContext const &ctx, NamesPSJS *n, PSJSValue *obj, s32 *out) {
+    SetIntPSJS(obj, n->f60, ctx, *(s32 *)(p + 0x4));
+    SetStrPSJS(obj, n->f64, ctx, (const unsigned short *)(p + 0xC));
+    SetIntPSJS(obj, n->f34, ctx, *(s32 *)(p + 0x0));
+    SetIntPSJS(obj, n->f50, ctx, *(s32 *)(p + 0x40));
+    SetIntPSJS(obj, n->f54, ctx, *(s32 *)(p + 0x44));
+    *out = *(s32 *)(p + 0x8);
+}
 #endif
 
 #if FW_VERSION < 150
@@ -2591,21 +2700,12 @@ extern "C" void func_0001AAC8(DevInfoOut *out, DevInfoDev *d) {
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_0001ABF4(u8 *p, PSJSContext const &ctx, NamesPSJS *n, PSJSValue *obj, s32 *out) {
-#if FW_VERSION >= 150
-    SetIntPSJS(obj, n->f34, ctx, *(s32 *)(p + 0x0));
-    SetIntPSJS(obj, n->f3C, ctx, *(s32 *)(p + 0x8));
-    SetIntPSJS(obj, n->f40, ctx, *(s32 *)(p + 0xC));
-    SetIntPSJS(obj, n->f48, ctx, *(s32 *)(p + 0x10));
-    SetIntPSJS(obj, n->f44, ctx, *(s32 *)(p + 0x14));
-    SetIntPSJS(obj, n->f4C, ctx, *(s32 *)(p + 0x18));
-#else
     SetIntPSJS(obj, n->f30, ctx, *(s32 *)(p + 0x0));
     SetIntPSJS(obj, n->f38, ctx, *(s32 *)(p + 0x8));
     SetIntPSJS(obj, n->f3C, ctx, *(s32 *)(p + 0xC));
     SetIntPSJS(obj, n->f48, ctx, *(s32 *)(p + 0x10));
     SetIntPSJS(obj, n->f40, ctx, *(s32 *)(p + 0x14));
     SetIntPSJS(obj, n->f4C, ctx, *(s32 *)(p + 0x18));
-#endif
     *out = *(s32 *)(p + 0x4);
 }
 #endif
@@ -2634,12 +2734,12 @@ s32 func_0001AEF0(VideoCmdMsg *arg0, VideoStateObj *arg1) {
 
 #if FW_VERSION == 103
 extern "C" void func_0001ABF4(u8 *p, PSJSContext const &ctx, NamesPSJS *n, PSJSValue *obj, s32 *out) {
-    SetIntPSJS(obj, n->f34, ctx, *(s32 *)(p + 0x0));
-    SetIntPSJS(obj, n->f3C, ctx, *(s32 *)(p + 0x8));
-    SetIntPSJS(obj, n->f40, ctx, *(s32 *)(p + 0xC));
-    SetIntPSJS(obj, n->f4C, ctx, *(s32 *)(p + 0x10));
-    SetIntPSJS(obj, n->f44, ctx, *(s32 *)(p + 0x14));
-    SetIntPSJS(obj, n->f50, ctx, *(s32 *)(p + 0x18));
+    SetIntPSJS(obj, n->f30, ctx, *(s32 *)(p + 0x0));
+    SetIntPSJS(obj, n->f38, ctx, *(s32 *)(p + 0x8));
+    SetIntPSJS(obj, n->f3C, ctx, *(s32 *)(p + 0xC));
+    SetIntPSJS(obj, n->f48, ctx, *(s32 *)(p + 0x10));
+    SetIntPSJS(obj, n->f40, ctx, *(s32 *)(p + 0x14));
+    SetIntPSJS(obj, n->f4C, ctx, *(s32 *)(p + 0x18));
     *out = *(s32 *)(p + 0x4);
 }
 
@@ -2700,14 +2800,6 @@ s32 func_0001AF38(s32 arg0, VideoStateObj *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001AF38);
-
-const char *func_0001CEB4(void) {
-    return "playStep";
-}
-#endif
-
 #if FW_VERSION == 103
 extern "C" const char *func_0001C7B4(void) {
     return "stop";
@@ -2718,9 +2810,21 @@ INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001AF18);
 extern "C" const char *func_0001C7E0(void) {
     return "resume";
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0001AF38(s32 arg0, VideoStateObj *arg1) {
+#if FW_VERSION >= 150
+    ((s32 (*)(s32 *, s32, s32))func_00017BD0)((s32 *) arg1->unk28, 1, *((u8 *)arg0 + 6));
+#else
     func_00017BD0((s32 *) arg1->unk28, 1);
+#endif
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+const char *func_0001CEB4(void) {
+    return "playStep";
 }
 #endif
 
@@ -2990,7 +3094,7 @@ extern "C" s32 func_0001B72C(const PSJSContext &ctx, const PSJSValue &selfVal, s
 INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001B72C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 static inline void SetBoolPSJS(PSJSValue *obj, psjsname const &name, PSJSContext const &ctx, bool val) {
     obj->SetAttr(name, PSJSValue(PSJSValueImpl::NewFromPool(ctx, val)));
 }
@@ -3047,10 +3151,6 @@ extern "C" s32 func_0001B970(const PSJSContext &ctx, const PSJSValue &selfVal, s
     }
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001B970);
 #endif
 
 #if FW_VERSION < 201

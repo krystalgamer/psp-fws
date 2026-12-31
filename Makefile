@@ -24,6 +24,9 @@ CPP     := cpp
 ASFLAGS := -EL -march=allegrex -G0 --no-pad-sections -Iinclude
 CPPFLAGS := -P -undef -nostdinc -Iinclude -Isrc -DVERSION=$(VERSION) -DFW_VERSION=$(FW_VERSION) -DFW_VARIANT=$(FW_VARIANT) -D__GNUC__=3 -D_LANGUAGE_C -D__psp__ -D__mips__ $(EXTRA_CPPFLAGS)
 CFLAGS  := -G0 -quiet
+# shared content-addressed compile cache (tools/cc_cache.sh); NO_CC_CACHE=1 disables
+CC_CACHE_DIR ?= $(abspath $(shell git rev-parse --git-common-dir)/../tmp/cache/cc)
+export CC_CACHE_DIR
 
 S_FILES   = $(shell find tmp/asm/$(VERSION)/$(MODULE) -name '*.s' -not -path '*/nonmatchings/*' 2>/dev/null)
 C_FILES   = $(shell grep -oE 'src/[^ ()]+\.c' $(LD_SCRIPT) 2>/dev/null | sort -u)
@@ -65,7 +68,7 @@ $(BUILD)/%.bin.o: %.bin
 # a decls/hand header edit rebuilds the module's objects
 $(BUILD)/%.c.o: %.c $$(wildcard $$(dir $$*)*.h)
 	@mkdir -p $(@D)
-	$(CPP) $(CPPFLAGS) $$(python3 tools/cc_of.py $< $(VERSION) --cpp) $< | $$(set -- $$(python3 tools/cc_of.py $< $(VERSION)); echo $(TOOLS)/$$1; shift; echo $$@) $(CFLAGS) -o $(BUILD)/$*.c.s
+	$(CPP) $(CPPFLAGS) $$(python3 tools/cc_of.py $< $(VERSION) --cpp) $< | tools/cc_cache.sh $(BUILD)/$*.c.s $$(set -- $$(python3 tools/cc_of.py $< $(VERSION)); echo $(TOOLS)/$$1; shift; echo $$@) $(CFLAGS)
 	$(PSP_AS) -EL -G0 -mulsw $$(python3 tools/cc_of.py $< $(VERSION) --as) -Iinclude -Itmp/asm/$(VERSION)/$(MODULE) -o $@ $(BUILD)/$*.c.s
 	$(PYTHON) tools/fix_old_gas.py --text-align $$(grep -oP "text-align: \K[0-9]+" $< || echo 4) --data-align $$(grep -oP "data-align: \K[0-9]+" $< || echo 4) $$(python3 tools/cc_of.py $< $(VERSION) --cst) $@
 

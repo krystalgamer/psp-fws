@@ -19,9 +19,7 @@ u8 func_000125EC(MsvCoreEngine *arg0) {
 struct Blob34 {
     s32 w[13];
 };
-#endif
 
-#if FW_VERSION < 201
 s32 func_000125F4(s32 arg0, s32 arg1) {
     s32 r = 1;
     if (arg1 != 0) {
@@ -40,22 +38,18 @@ s32 func_000125F4(s32 arg0, s32 arg1) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION < 201
 struct Blk34 { s32 w[13]; };
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00016E78(u8 *a, struct Blk34 *b) {
     s32 r = 1;
     if (b != 0) {
-        *(Blk34 *)(a + 0x7E4) = *b;
-        void **o = *(void ***)(a + 0x7AC);
+        *(Blk34 *)(a + (0x7E4 + LAYOUT_103_P56)) = *b;
+        void **o = *(void ***)(a + (0x7AC + LAYOUT_103_P56));
         u32 v = ((u32 (*)(void *))((void **)*o)[2])(o);
         r = 0;
         if (v < (u32)b->w[0]) {
-            a[0x814] = 0;
+            a[(0x814 + LAYOUT_103_P56)] = 0;
             r = 1;
         }
     }
@@ -65,24 +59,16 @@ extern "C" s32 func_00016E78(u8 *a, struct Blk34 *b) {
 extern "C" s32 func_00016F20(char *a0, s32 *a1) {
     s32 *s = a1;
     register s32 t0 __asm__("$5") = s[0]; /* stand-in */
-    *(s32 *)(a0 + 0x950) = t0;
-    *(s32 *)(a0 + 0x954) = s[1];
-    *(s32 *)(a0 + 0x958) = s[2];
-    register char *vt __asm__("$7") = **(char ***)(a0 + 0x76C); /* stand-in */
-    (*(void (**)(char *))(vt + 0x44))(*(char **)(a0 + 0x76C));
-    (*(void (**)(char *, s32))(**(char ***)(a0 + 0x76C) + 0x48))(*(char **)(a0 + 0x76C), *(s32 *)(a0 + 0x954));
-    (*(void (**)(char *, s32))(**(char ***)(a0 + 0x76C) + 0x4C))(*(char **)(a0 + 0x76C), *(s32 *)(a0 + 0x958));
+    *(s32 *)(a0 + (0x950 + LAYOUT_103_P56)) = t0;
+    *(s32 *)(a0 + (0x954 + LAYOUT_103_P56)) = s[1];
+    *(s32 *)(a0 + (0x958 + LAYOUT_103_P56)) = s[2];
+    register char *vt __asm__("$7") = **(char ***)(a0 + (0x76C + LAYOUT_103_P52)); /* stand-in */
+    (*(void (**)(char *))(vt + 0x44))(*(char **)(a0 + (0x76C + LAYOUT_103_P52)));
+    (*(void (**)(char *, s32))(**(char ***)(a0 + (0x76C + LAYOUT_103_P52)) + 0x48))(*(char **)(a0 + (0x76C + LAYOUT_103_P52)), *(s32 *)(a0 + (0x954 + LAYOUT_103_P56)));
+    (*(void (**)(char *, s32))(**(char ***)(a0 + (0x76C + LAYOUT_103_P52)) + 0x4C))(*(char **)(a0 + (0x76C + LAYOUT_103_P52)), *(s32 *)(a0 + (0x958 + LAYOUT_103_P56)));
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00016E78);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00016F20);
-#endif
-
-#if FW_VERSION < 201
 void func_000179EC(s32 arg0, s32 arg1) {
     func_00021DC0(arg0 + (0x200 + LAYOUT_103_P12), arg1);
 }
@@ -98,7 +84,7 @@ struct MixObj {
     virtual void v5();
     virtual s32 v6(s32, s32, s32, s32, const MixParam *);
     virtual s32 v7(s32, s32, s32, s32, const MixParam *);
-    u8 p4[0x960];
+    u8 p4[0x960 + LAYOUT_103_P56];
     s32 w964;
     void Method_12794(s32 mode);
 };
@@ -114,12 +100,12 @@ void MixObj::Method_12794(s32 mode) {
     case 1:
         break;
     case 2:
-        sub = (u8 *)this + 0x40;
-        if (*(s32 *)(sub + 0xE8) == mode) {
+        sub = (u8 *)this + (0x40 + LAYOUT_103_P4);
+        if (*(s32 *)(sub + (0xE8 + LAYOUT_103_P4)) == mode) {
             if (func_00020064(sub, &a) != 0) return;
             if (func_0002011C((MsvAvFilter *) sub, &b) != 0) return;
             this->v7(a, b, 0, 0, &k);
-        } else if (*(s32 *)(sub + 0xE8) == 3) {
+        } else if (*(s32 *)(sub + (0xE8 + LAYOUT_103_P4)) == 3) {
             if (func_00020064(sub, &a) != 0) return;
             this->v6(a, this->w964, 0, 0, &k);
         }
@@ -306,7 +292,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00012AF4);
 
 #if FW_VERSION == 100
 void func_00012AF4(s32 arg0) {
-    ((Class_00047548 *) (arg0 - 0x38))->Class_00047548::~Class_00047548();
+    ((Class_00047548 *) (arg0 - (0x38 + LAYOUT_103_P8)))->Class_00047548::~Class_00047548();
 }
 #endif
 
@@ -326,11 +312,11 @@ void func_00012B48(s32 arg0, s32 arg1) {
 }
 
 void func_00012B64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
-    func_00013994((Class_00047548_Obj *)(arg0 - 0x38), arg1, arg2, arg3, arg4, arg5);
+    func_00013994((Class_00047548_Obj *)(arg0 - PAF_BASE_SIZE), arg1, arg2, arg3, arg4, arg5);
 }
 
 void func_00012BD8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
-    func_00013A74((Class_00047548_Obj *)(arg0 - 0x38), arg1, arg2, arg3, arg4, arg5);
+    func_00013A74((Class_00047548_Obj *)(arg0 - PAF_BASE_SIZE), arg1, arg2, arg3, arg4, arg5);
 }
 
 void func_00012C4C(s32 arg0) {
@@ -341,7 +327,7 @@ void func_00012C68(s32 arg0) {
     func_000102C0(arg0 - 0x38);
 }
 
-void func_00012C84(s32 a, u8 b) { func_00013C0C((void **)(a - 0x38), b); }
+void func_00012C84(s32 a, u8 b) { func_00013C0C((void **)(a - PAF_BASE_SIZE), b); }
 
 void func_00012CA4(s32 arg0, s32 arg1) {
     func_00010380(arg0 - 0x38, arg1);
@@ -351,7 +337,7 @@ void func_00012CC0(s32 arg0, s32 arg1) {
     func_000103E0(arg0 - 0x38, arg1);
 }
 
-void func_00012CDC(s32 a, u8 b) { func_00013D38((void **)(a - 0x38), b); }
+void func_00012CDC(s32 a, u8 b) { func_00013D38((void **)(a - PAF_BASE_SIZE), b); }
 
 void func_00012CFC(s32 arg0, s32 arg1, s32 arg2) {
     func_000104A4(arg0 - 0x38, arg1, arg2);
@@ -373,7 +359,7 @@ extern "C" void func_00012D50(s32 a, S40 *p);
 #if FW_VERSION == 100
 extern "C" void func_00012D50(s32 a, S40 *p) {
     S40 t = *p;
-    func_00013EE0((Class_00047548_Obj *)(a - 0x38), t);
+    func_00013EE0((Class_00047548_Obj *)(a - PAF_BASE_SIZE), t);
 }
 
 void func_00012DBC(s32 arg0, s32 arg1, s32 arg2) {
@@ -409,11 +395,11 @@ void func_00012E80(s32 arg0, s32 arg1) {
 }
 
 void func_00012E9C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
-    func_000109E4(arg0 - 0x38, arg1, arg2, arg3, arg4, arg5);
+    func_000109E4(arg0 - PAF_BASE_SIZE, arg1, arg2, arg3, arg4, arg5);
 }
 
 void func_00012F10(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
-    func_00010E3C((PlayObj10E3C *) (arg0 - 0x38), arg1, arg2, arg3, arg4, arg5);
+    func_00010E3C((PlayObj10E3C *) (arg0 - PAF_BASE_SIZE), arg1, arg2, arg3, arg4, arg5);
 }
 
 void func_00012F84(s32 arg0) {
@@ -424,7 +410,7 @@ void func_00012FA0(s32 arg0) {
     func_0001139C(arg0 - 0x38);
 }
 
-void func_00012FBC(s32 a, u8 b) { func_000114E8(a - 0x38, b); }
+void func_00012FBC(s32 a, u8 b) { func_000114E8(a - PAF_BASE_SIZE, b); }
 
 void func_00012FDC(s32 arg0, s32 arg1) {
     func_0001155C(arg0 - 0x38, arg1);
@@ -434,7 +420,7 @@ void func_00012FF8(s32 arg0, s32 arg1) {
     func_00011658(arg0 - 0x38, arg1);
 }
 
-void func_00013014(s32 a, u8 b) { func_00011748_v100((Obj11748 *)(a - 0x38), b); }
+void func_00013014(s32 a, u8 b) { func_00011748_v100((Obj11748 *)(a - PAF_BASE_SIZE), b); }
 
 void func_00013034(s32 arg0, s32 arg1, s32 arg2) {
     func_000117C4(arg0 - 0x38, arg1, arg2);
@@ -452,7 +438,7 @@ extern "C" void func_00013088(s32 a, S_00013088 *p);
 
 extern "C" void func_00013088(s32 a, S_00013088 *p) {
     S_00013088 t = *p;
-    func_00015E28(a - 0x38, (s32)&t);
+    func_00015E28(a - PAF_BASE_SIZE, (s32)&t);
 }
 
 void func_000130F4(s32 a) { func_00011C00(a - 0x38); }
@@ -569,7 +555,7 @@ void func_00013458(s32 arg0, s32 arg1, s32 arg2) {
 
 void func_00013474(s32 a) { func_00012524(a - 0x38); }
 
-void func_00013490(s32 a, s32 b, s8 c) { func_0001252C(a - 0x38, b, c); }
+void func_00013490(s32 a, s32 b, s8 c) { func_0001252C(a - PAF_BASE_SIZE, b, c); }
 
 void func_000134B0(s32 a) { func_00012534(a - 0x38); }
 

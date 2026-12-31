@@ -174,9 +174,7 @@ s32 func_00002950(void) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000027F0);
-#endif
 
-#if FW_VERSION == 102 || FW_VERSION == 103
 void func_0000285C(void) {
 #if FW_VERSION == 102
     vsh::PowerLock sp0;
@@ -324,16 +322,6 @@ void func_00002A34(void) {
     func_000095F0(D_0001DC64);
     D_0001DC64 = 0;
 }
-
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00002A70);
-
-void func_00002AC8(s32 arg0) {
-    s32 temp_a0;
-
-    temp_a0 = sceKernelSuspendDispatchThread();
-    D_0001D9B8 = arg0;
-    sceKernelResumeDispatchThread(temp_a0);
-}
 #endif
 
 #if FW_VERSION == 102
@@ -367,7 +355,9 @@ void func_00002A34(void) {
     func_000095F0(D_0001D9B4);
     D_0001D9B4 = 0;
 }
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00002A70);
 
 void func_00002AC8(s32 arg0) {
@@ -377,9 +367,7 @@ void func_00002AC8(s32 arg0) {
     D_0001D9B8 = arg0;
     sceKernelResumeDispatchThread(temp_a0);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00002AFC);
 #endif
 
@@ -410,6 +398,7 @@ void vsh::RaiseFatalError(unsigned int cxxp1) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 namespace vsh {
+
 void RaiseFatalError(u32 code) {
     if (code - 0x80080000U <= 0xFFFFU) {
         s32 state = sceKernelSuspendDispatchThread();
@@ -421,6 +410,7 @@ void RaiseFatalError(u32 code) {
         sceKernelResumeDispatchThread(state);
     }
 }
+
 }
 
 void func_00002B18(s32 arg0) {
@@ -529,7 +519,18 @@ s32 func_00002CFC(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00002CFC);
+extern "C" s32 func_00002CFC(void) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+
+    temp_v0 = sce_paf_private_strlen(&D_0001A8C0) + 1;
+    D_0001A948 = temp_v0;
+    temp_v0_2 = sce_paf_private_malloc(temp_v0);
+    D_0001A94C = temp_v0_2;
+    sce_paf_private_memset(temp_v0_2, 0, D_0001A948);
+    sce_paf_private_snprintf(D_0001A94C, D_0001A948, &D_0001A8C0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 102
@@ -611,17 +612,13 @@ void func_00009D74(void) {
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00009D74);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00002E44);
-
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_00028DA8);
-
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00002EF0);
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void vsh_FDEE4109(void) {
+#if FW_VERSION == 102 || FW_VERSION == 103
+    sce_paf_private_strncpy(D_0001A8C0, "disc0:/PSP_GAME/SYSDIR/BOOT.BIN", sizeof(D_0001A8C0));
+#else
     sce_paf_private_strncpy(D_0001A8C0, "disc0:/PSP_GAME/SYSDIR/EBOOT.BIN", sizeof(D_0001A8C0));
+#endif
     func_00002CFC();
     sce_paf_private_memset(&D_0001A89C, 0, sizeof(D_0001A89C));
     D_0001A89C.size = sizeof(D_0001A89C);
@@ -637,6 +634,10 @@ void vsh_FDEE4109(void) {
 }
 
 INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_00028DA8);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00002EF0);
 #endif
 
 #if FW_VERSION == 100
@@ -683,10 +684,57 @@ void vsh_F1A72B42(const char *path) {
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_0000303C);
 
 INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_00028DD8);
+#endif
 
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000030DC);
+#if FW_VERSION == 103
+extern "C" void func_000032AC(void);
+#endif
 
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000031C4);
+#if FW_VERSION == 102
+extern "C" void func_000032AC(void);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" void func_000030DC(s32 arg0, s32 arg1) {
+    if (arg1 == 0) {
+        func_000032AC();
+    }
+    sce_paf_private_strncpy(D_0001A8C0, "usb0", sizeof(D_0001A8C0));
+    func_00002CFC();
+    sce_paf_private_memset(&D_0001A89C, 0, sizeof(D_0001A89C));
+    D_0001A89C.size = sizeof(D_0001A89C);
+    D_0001A89C.unk4 = D_0001A948;
+    D_0001A89C.unk8 = (s32) D_0001A94C;
+    D_0001A89C.unk10 = 0x400;
+    D_0001A89C.unkC = D_00028DA8;
+    D_0001A89C.unk14 = sceVshCommonUtil_B55DCA45();
+    D_0001A89C.unk18 = 0;
+    D_0001A89C.unk1C = 0;
+    D_0001A89C.unk20 = 0;
+    *(void **) &D_0001A944 = (void *) arg0;
+    *(void **) &D_0001A940 = (void *) arg1;
+    vsh_7485813E(6);
+}
+
+extern "C" void func_000031C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    if (arg1 == 0) {
+        func_000032AC();
+    }
+    sce_paf_private_strncpy(D_0001A8C0, "wlan0", sizeof(D_0001A8C0));
+    sce_paf_private_memset(&D_0001A89C, 0, sizeof(D_0001A89C));
+    D_0001A89C.size = sizeof(D_0001A89C);
+    D_0001A89C.unk4 = arg2;
+    D_0001A89C.unk8 = arg3;
+    D_0001A89C.unk10 = 0x400;
+    D_0001A89C.unkC = D_00028DA8;
+    D_0001A89C.unk14 = sceVshCommonUtil_B55DCA45();
+    D_0001A89C.unk18 = 0;
+    D_0001A89C.unk1C = 0;
+    D_0001A89C.unk20 = 0;
+    *(void **) &D_0001A944 = (void *) arg0;
+    *(void **) &D_0001A940 = (void *) arg1;
+    vsh_7485813E(7);
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000032AC);
 
@@ -717,12 +765,18 @@ INCLUDE_ASM("nonmatchings/vshmain_0049D8", vsh_B55C095C);
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_00028DD8);
+
+extern "C" void func_000032AC(void);
 #endif
 
 #if FW_VERSION == 100
 extern "C" void vsh_7DA81064(s32 arg0, s32 arg1) {
     if (arg1 == 0) {
+#if FW_VERSION >= 102
+        func_000032AC();
+#else
         vsh_7485813E(8);
+#endif
     }
     sce_paf_private_strncpy(D_0001A8C0, "usb0", sizeof(D_0001A8C0));
     func_00002CFC();
@@ -763,6 +817,7 @@ extern s32 D_00020CB8;
 #define VM_USB_CB1 D_00020CB4
 #endif
 }
+
 extern "C" void vsh_7DA81064(s32 arg0, s32 arg1) {
     if (arg1 == 0) {
         vsh_595F8E64();
@@ -785,12 +840,20 @@ extern "C" void vsh_7DA81064(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void vsh_A3C7DF11(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg1 == 0) {
+#if FW_VERSION >= 102
+        func_000032AC();
+#else
         vsh_7485813E(8);
+#endif
     }
+#if FW_VERSION >= 102
+    sce_paf_private_strncpy(D_0001A8C0, "wlan0", sizeof(D_0001A8C0));
+#else
     sce_paf_private_strncpy(D_0001A8C0, "wlan0:", sizeof(D_0001A8C0));
+#endif
     sce_paf_private_memset(&D_0001A89C, 0, sizeof(D_0001A89C));
     D_0001A89C.size = sizeof(D_0001A89C);
     D_0001A89C.unk4 = arg2;
@@ -808,8 +871,6 @@ extern "C" void vsh_A3C7DF11(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", vsh_A3C7DF11);
-
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", vsh_595F8E64);
 
 void vsh_8F76CA2A(void) {
@@ -878,13 +939,8 @@ INCLUDE_ASM("nonmatchings/vshmain_0049D8", vsh_A0CBE1FE);
 void func_00003488(void) {
     D_0001A950 = new paf::Module("flash0:/vsh/module/opening_plugin.prx", "opening_plugin_main", 1);
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: func_000034D4
-#endif
-
-#if FW_VERSION < 201
 void func_000034D4(void) {
     D_0001A954 = (s32) new paf::Module("flash0:/vsh/module/impose_plugin.prx", "impose_plugin_main", 1);
     D_0001A958 = (s32) new paf::Module("flash0:/vsh/module/auth_plugin.prx", "auth_plugin_main", 1);
@@ -1021,30 +1077,44 @@ void func_0000377C(void) {
 }
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_000039D4(s32, s32, void *);
-#elif FW_VERSION >= 150
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00003B40(s32, s32, void *);
 #endif
-#if FW_VERSION == 100
+
+#if FW_VERSION < 201
 #define VM_PWR_CB D_0001A988
-#elif FW_VERSION == 102
+#endif
+
+#if FW_VERSION == 102
 extern "C" s32 D_0001DAAC;
 #define VM_PWR_CB D_0001DAAC
-#elif FW_VERSION == 103
+#endif
+
+#if FW_VERSION == 103
 extern "C" s32 D_0001DD5C;
 #define VM_PWR_CB D_0001DD5C
-#elif FW_VERSION == 150
+#endif
+
+#if FW_VERSION == 150
 extern "C" s32 D_00020A3C;
 #define VM_PWR_CB D_00020A3C
-#elif FW_VERSION == 151
+#endif
+
+#if FW_VERSION == 151
 extern "C" s32 D_0002094C_v151;
 #define VM_PWR_CB D_0002094C_v151
-#else
+#endif
+
+#if FW_VERSION == 152
 extern "C" s32 D_00020CFC;
 #define VM_PWR_CB D_00020CFC
 #endif
+
+#if FW_VERSION < 201
 s32 func_0000B844(void) {
     s32 cb;
     s32 ret;
@@ -1151,6 +1221,7 @@ s32 func_00003A3C(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" u8 D_00020A40;
+
 extern "C" s32 func_00003B40(s32 a0, s32 flags, void *arg) {
     if (flags & 0x40000) {
         D_00020A40 = 0;
@@ -1247,10 +1318,29 @@ INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000039D4);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", sceVshCommonUtil_B55DCA45);
+#endif
 
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00003AA0);
+#endif
 
+#if FW_VERSION == 102
+extern "C" void func_00003AA0(s32 idx, const void *src, s32 len) {
+    sce_paf_private_memcpy((u8 *)&D_0001DAB4 + (idx << 6), src, len);
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00003AC8);
+#endif
+
+#if FW_VERSION == 102
+extern "C" s32 func_00003AC8(s32 idx, void *dst, u32 len) {
+    if (len < 0x40) {
+        return sce_paf_private_memcpy(dst, (u8 *)&D_0001DAB4 + (idx << 6), len);
+    }
+    return sce_paf_private_memcpy(dst, (u8 *)&D_0001DAB4 + (idx << 6), 0x40);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1386,9 +1476,23 @@ INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_000295C4);
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000041C4);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00003E94);
+#endif
 
+#if FW_VERSION == 102
+extern "C" void func_00018428(void *);
+
+extern "C" void func_00003E94(void) {
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    ((void (*)(void))func_00018428)();
+#else
+    sce_paf_private_free();
+#endif
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00003EB0);
 #endif
 
@@ -1733,8 +1837,16 @@ INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001A814);
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00004788);
 
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00004F4C);
+#endif
 
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000054E4);
+#endif
+
+#if FW_VERSION == 102
+extern "C" void func_000054E4(void *m) {
+    func_00018428(m);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1983,10 +2095,12 @@ extern "C" {
 s32 vvvGetVersion(const char *path, void *buf, u32 size, s32 *outSize);
 void scePaf_8D3B3587(void *outArr, const Str_00003E3C *text, const Str_00003E3C *delim, s32 maxParts);
 }
+extern "C" void func_000054E4(void *p);
 struct AutoFree5094 {
     void (*fn)(void *);
     void *ptr;
     AutoFree5094() : fn(0), ptr(0) {}
+    AutoFree5094(void (*f)(void *), void *p) : fn(f), ptr(p) {}
     ~AutoFree5094() {
         if (fn != 0) {
             fn(ptr);
@@ -2004,9 +2118,7 @@ struct StrArr5094 {
     inline u32 count() const { return a.count; }
     inline Str_00003E3C &operator[](u32 i) { return ((Str_00003E3C *) a.items)[i]; }
 };
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00005094(VerLine5094 *out) {
     SceIoStat st;
     s32 outSize = 0;
@@ -2025,7 +2137,11 @@ extern "C" s32 func_00005094(VerLine5094 *out) {
         sce_paf_private_printf("cannot alloc memory\n");
         return -1;
     }
+#if FW_VERSION >= 102
+    AutoFree5094 af(func_000054E4, buf);
+#else
     AutoFree5094 af;
+#endif
     r = vvvGetVersion(path, buf, (u32)st.st_size, &outSize);
     if (r < 0) {
         sce_paf_private_printf("error : vvvGetVersion : %x\n", r);
@@ -2056,13 +2172,7 @@ extern "C" s32 func_00005094(VerLine5094 *out) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00005094);
-#endif
-
-#if FW_VERSION < 201
 void func_0000E06C(PmPageArray *pages, const VAlloc &a) {
     pages->items = 0;
     pages->count = 0;
@@ -2111,14 +2221,13 @@ void func_000053F0(void) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000053F0);
-#endif
 
-#if FW_VERSION < 201
-#if FW_VERSION >= 102 && FW_VERSION < 150
 extern void *D_0001DEC8;
 extern void *D_0001DECC;
 extern "C" void func_00018428(void *);
 #endif
+
+#if FW_VERSION < 201
 void func_00005504(void) {
     s32 temp_s0;
 
@@ -2374,9 +2483,7 @@ void func_00005A8C(s32 arg0) {
 void func_00005AA8(void) {
     sce_paf_private_memalign();
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00005AC4(void) {
 #if FW_VERSION >= 102 && FW_VERSION < 150
     ((void (*)(void))func_00018428)();
@@ -2384,9 +2491,7 @@ void func_00005AC4(void) {
     sce_paf_private_free();
 #endif
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00005AE0(void *arg0, void *arg1, s32 arg2) {
     sce_paf_private_memcpy(arg0, arg1, arg2);
 }

@@ -1379,8 +1379,13 @@ typedef struct VmColorTable {
 
 /* interface 1 of the plugin view D_0001A810 */
 typedef struct VmIface1A810 {
+#if FW_VERSION >= 102
+    void *unk0[11];
+    void (*unk2C)(s32, f32);
+#else
     void *unk0[13];
     void (*unk34)(s32, f32);
+#endif
 } VmIface1A810;
 
 typedef void (*func_ptr)(void);
@@ -1590,6 +1595,17 @@ typedef struct VmIface2BC4 {
 #ifdef __cplusplus
 /* the main object's unkC0 (1.00): three textures and two micon resources (ctor func_0000E30C) */
 struct VmMainC0 {
+#if FW_VERSION >= 102
+    paf::SurfaceRCPtr<paf::Surface> unk18;  /* 0x00 */
+    paf::SurfaceRCPtr<paf::Surface> unk1C;
+    paf::SurfaceRCPtr<paf::Surface> unk20;
+    paf::MiconRCPtr<Mp_000094E4> unk24;     /* 0x0C */
+    paf::MiconRCPtr<Mp_00009514> unk28;
+    s32 unk0;                               /* 0x14 */
+    void *pixels[3];
+    paf::SurfacePool *clutPool;
+    s32 flags[6];                           /* 0x28: "loaded" flag per resource kind */
+#else
     s32 unk0;
     void *pixels[3];            /* 0x04: texture buffers of 0x7F800, 0x38400 and 0xB400 bytes */
     /* "loaded" flag per resource kind; kinds 4 and 5 (the micons) and Reset index past the end,
@@ -1601,13 +1617,16 @@ struct VmMainC0 {
     paf::SurfaceRCPtr<paf::Surface> unk20;
     paf::MiconRCPtr<Mp_000094E4> unk24;
     paf::MiconRCPtr<Mp_00009514> unk28;
+#endif
     ~VmMainC0();
     void Reset();
     s32 GetFlag(s32 i);
     s32 LoadTexture(s32 kind, Str_00003E3C path, s32 maxSize);
     s32 LoadMicon(s32 kind, const char **pathPtr, s32 maxSize);
 };
+#if FW_VERSION == 100
 typedef char chk_VmMainC0[(sizeof(VmMainC0) == 0x2C) ? 1 : -1];
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -2743,6 +2762,9 @@ s32 func_000002B4(void);
 void func_000002DC(void);
 void func_00000310(void);
 void func_00000374(void);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+extern s32 D_0001D988;
+#endif
 #if FW_VERSION == 100
 void func_00000458(s32 arg0);
 #else
@@ -2756,10 +2778,18 @@ void func_00000640(s32 arg0, s32 arg1);
 void func_00000700(paf::View *view);
 #endif
 s32 func_000007B4(s32 a, s32 job);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_0000097C(void);
+#else
 void func_0000097C(void);
+#endif
 s32 func_00000984(void);
 void func_0000099C(void);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_000009A4(void);
+#else
 void func_000009A4(void);
+#endif
 s32 func_000009AC(void);
 void func_000009C4(void);
 s32 func_000009C8(void);
@@ -2909,6 +2939,9 @@ void func_000065EC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
 void func_00006654(s32, s32);
 void func_00006764(s32 a, s32 b);
+#if FW_VERSION < 201
+M2C_UNK func_0000FC50(Unk_D_0003089C *m, s32 a);
+#endif
 void func_0000722C(void);
 void func_0000726C(s32 arg);
 void func_000073B8(void);
@@ -3057,7 +3090,7 @@ s32 func_0000CB1C(struct Unk_D_0003089C *arg0);
 s32 func_0000D6C0(struct Unk_D_0003089C *arg0);
 s32 func_0000D738(struct Unk_D_0003089C *m);
 #if FW_VERSION < 201
-s32 func_0000D7C4(VshMainObj *arg0);
+s32 func_0000D7C4(Unk_D_0003089C *arg0);
 #endif
 #if FW_VERSION < 201
 s32 func_0000D804(VshMainObj *arg0);

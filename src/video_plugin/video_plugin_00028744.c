@@ -22,7 +22,12 @@ extern char D_00043B38[], D_00043B48[], D_00043B58[], D_00043B68[];
 Class_00043B98::Class_00043B98()
     : Class_00043FD0((M2C_UNK) D_00043B48, (M2C_UNK) D_00043B38),
       m48(D_00043B58),
+#if FW_VERSION < 150
       m74(D_00043B68) {
+#else
+      mListLock(D_00043B68),
+      m74(D_000489D0) {
+#endif
     unk60 = &unk5C;
     unk68 = &unk64;
     unk50 = 0;
@@ -32,5 +37,8 @@ Class_00043B98::Class_00043B98()
     unk6C = 0;
     unk70 = 0;
     unk3C = 0;
+#if FW_VERSION >= 103
+    unk59 = 0;
+#endif
 }
 #endif

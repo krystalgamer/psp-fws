@@ -289,6 +289,7 @@ s32 func_00024268(MsvWorkerC *arg0) {
 }
 
 // symbol: func_000242AC
+
 s32 MsvQueOwner_18700::Post_000242AC(s32 a1, s32 a2, s32 a3) {
     CMsg msg;
 
@@ -301,6 +302,7 @@ s32 MsvQueOwner_18700::Post_000242AC(s32 a1, s32 a2, s32 a3) {
 }
 
 // symbol: func_000242E8
+
 s32 MsvQueOwner_18700::Post_000242E8(s32 a1) {
     CMsg msg;
 
@@ -360,6 +362,7 @@ s32 MsvPlayer::Method_24350(MsvInfo *info) {
 }
 
 // symbol: func_00024508
+
 VidPicture *MsvPlayer::Next() {
     AvcDetail detail;
     AvcDetail2 *detail2;
@@ -490,25 +493,180 @@ void func_00023CCC(s32 arg0) {
 void func_00023CD8(s32 arg0) {
 
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 152
+void MsvPlayer::Method_23CE0(u32 cmd, s32 a2, s32 a3, MsvItem *item) {
+    switch (cmd) {
+    case 4: {
+        this->m44.Lock();
+        if ((a2 | a3) != 0) {
+            if (a2 != 0) {
+                this->mF0 = a2 * 2;
+            } else {
+                this->mF0 = 0;
+            }
+            if (a3 != 0) {
+                this->mF4 = a3 * 2;
+            } else {
+                this->mF4 = 0;
+            }
+            this->mF8 = item;
+            this->mFC = item->m10;
+        }
+        if (this->b7D != 0 && !item->b1) {
+            this->m44.Unlock();
+            return;
+        }
+        if (item->b1) {
+            if (this->m50 == 0) {
+                this->m50 = 1;
+                MsvQueue *q0 = &this->q;
+                q0->count = 0;
+            }
+        } else if (this->m50 == 0) {
+            this->m44.Unlock();
+            return;
+        }
+        MsvQueue *q = &this->q;
+        if (!q->Full() && this->head == 0 && item->b1 && this->m70 == 0) {
+            this->info.m28 = item->m28;
+            this->Start(&this->m6C);
+            u32 f = item->flags;
+            this->m70 = this->m6C;
+            item->flags = f | 1;
+        } else {
+            item->flags &= ~1;
+        }
+        if (q->Full()) {
+            *this->tail = item;
+            this->tail = &item->next;
+            item->next = 0;
+        } else if (this->m70 > 0) {
+            *this->tail = item;
+            this->tail = &item->next;
+            item->next = 0;
+            do {
+                if (q->Full()) {
+                    break;
+                }
+                VidPicture *n = this->Next();
+                if (n == 0) {
+                    break;
+                }
+                SubmitItem(n);
+                if (this->m50 == 0) {
+                    this->Start(0);
+                }
+            } while (this->m70 > 0);
+        } else {
+            if (this->mF8 == item && this->mFC == item->m10) {
+                this->m60 = this->mF0;
+                this->m68 = this->mF4;
+                this->mF8 = 0;
+            }
+            if (!this->Accept(item)) {
+                this->sink->Put(item);
+            }
+        }
+        this->m44.Unlock();
+        break;
+    }
+    case 5: {
+        this->m44.Lock();
+        MsvQueue *q = &this->q;
+        this->q.mtx.Lock();
+        q->Remove(a2);
+        q->mtx.Unlock();
+        while (1) {
+            MsvItem *it = this->head;
+            if (it != 0 && it->NotDone() && it->b1) {
+                this->Start(&this->m6C);
+                it = this->head;
+                s32 v = this->m6C;
+                u32 f = it->flags;
+                this->m70 = v;
+                it->flags = f | 1;
+            }
+            if (q->Full()) {
+                break;
+            }
+            if (this->m70 > 0) {
+                VidPicture *n = this->Next();
+                if (n != 0) {
+                    SubmitItem(n);
+                    if (this->m50 == 0) {
+                        this->Start(0);
+                    }
+                }
+                break;
+            }
+            if (it == 0) {
+                break;
+            }
+            this->head = it->next;
+            if (this->head == 0) {
+                this->tail = &this->head;
+            }
+            if (this->b7D != 0 && !it->b1) {
+                this->sink->Put(it);
+            } else {
+                if (this->mF8 == it && this->mFC == it->m10) {
+                    this->m60 = this->mF0;
+                    this->m68 = this->mF4;
+                    this->mF8 = 0;
+                }
+                if (!this->Accept(it)) {
+                    this->sink->Put(it);
+                }
+            }
+        }
+        this->m44.Unlock();
+        break;
+    }
+    case 0:
+    default:
+        break;
+    }
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000238A4", func_00023CE0);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0002415C(s32 a, s32 b, s32 c, s32 *d) {
     func_000242AC(a, d[0], d[1], d[2]);
 }
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000238A4", func_00024184);
-#else
 s32 func_00024184(MsvQueOwner_18700 *a0) {
     a0->mutex.Lock();
     *((u8 *)a0 + 0x50) = 1;
     a0->mutex.Unlock();
     return 0;
 }
-#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000238A4", func_000241CC);
+s32 MsvPlayer::Method_241CC() {
+    this->m44.Lock();
+    this->b7D = true;
+    this->m78 = 0xBBB;
+    this->m74 = 4;
+    this->tail = &this->head;
+    MsvQueue *q = &this->q;
+    q->count = 0;
+    this->m50 = 0;
+    this->b7C = false;
+    this->m60 = 0;
+    this->m68 = 0;
+    this->m54 = 0;
+    this->m58 = 0;
+    this->m70 = 0;
+    this->head = 0;
+    this->Start(0);
+    this->m44.Unlock();
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 152
@@ -564,7 +722,40 @@ s32 func_00024324(MsvWorkerC *arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000238A4", func_00024350);
+s32 MsvPlayer::Method_24350(MsvInfo *info) {
+    AvcDetail2 *detail;
+    s32 mpeg = info->m28;
+    s32 a = info->m24;
+    if (!info->b3) {
+        this->info = *info;
+        if (info->b1) {
+            this->b7C = 1;
+            this->b7D = 0;
+            this->cur = *info;
+        }
+    }
+    s32 ret;
+    if (info->b3) {
+        ret = this->Start(&this->m6C);
+        this->m68 = this->m6C * 0xBBB;
+    } else {
+        ret = sceMpegAvcDecode(mpeg, a, 0x300, 0, &this->m6C);
+    }
+    this->m70 = this->m6C;
+    if (ret != 0) {
+        ret = sceMpegAvcDecodeDetail2(mpeg, &detail);
+    } else if (this->m6C > 0) {
+        VidPicture *next = this->Next();
+        if (next == 0) {
+            return -1;
+        }
+        SubmitItem(next);
+        if (this->m50 == 0) {
+            this->Start(0);
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000238A4", func_00024508);
 #endif

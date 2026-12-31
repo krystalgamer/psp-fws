@@ -160,7 +160,7 @@ struct P2701C { s32 w0; s32 w4; s32 w8; s32 wC; u8 b10; u8 b11; };
 struct MsvPlayerThread {
     u8 pad0[0x14];
     CMsgQue que;
-    u8 pad38[0x20];
+    u8 pad38[0x20 + LAYOUT_103_P4];
     CMutex mutex;
 };
 
@@ -180,14 +180,14 @@ void func_0002701C(s32 a, s32 b, s32 mode, struct P2701C *p) {
 extern "C" s32 func_00027090(MsvPlayerThread *th, s32 a1) {
     CMsg m;
     th->mutex.Lock();
-    *(s32 *)((u8 *)th + 0x60) = a1;
-    sce_paf_private_memset((u8 *)th + 0x88, 0, 8);
+    *(s32 *)((u8 *)th + (0x60 + LAYOUT_103_P4)) = a1;
+    sce_paf_private_memset((u8 *)th + (0x88 + LAYOUT_103_P4), 0, 8);
     *(s32 *)((u8 *)th + 0xE0) = 0x7FFFFFFF;
     *(volatile u8 *)((u8 *)th + 0x78) = 1;
     *(volatile s32 *)((u8 *)th + 0xDC) = -1;
-    *(volatile u8 *)((u8 *)th + 0xE5) = 0;
-    if (a1 == 2) *(volatile u8 *)((u8 *)th + 0x80) = 0;
-    *(volatile s32 *)((u8 *)th + 0x7C) = 0;
+    *(volatile u8 *)((u8 *)th + (0xE5 + LAYOUT_103_P4)) = 0;
+    if (a1 == 2) *(volatile u8 *)((u8 *)th + (0x80 + LAYOUT_103_P4)) = 0;
+    *(volatile s32 *)((u8 *)th + (0x7C + LAYOUT_103_P4)) = 0;
     th->mutex.Unlock();
     m.type = 1;
     m.arg0 = 0;
@@ -429,7 +429,7 @@ extern "C" s32 func_0001FEC4(Obj1FD6C *o, u8 flag) {
 }
 
 extern "C" s32 func_0001FF88(s32 arg0) {
-    s32 p = arg0 + 0x58;
+    s32 p = arg0 + (0x58 + LAYOUT_103_P4);
     func_000250D4((VideoStateObj *)(p));
     func_000250F0((VideoStateObj *)(p));
     return 0;

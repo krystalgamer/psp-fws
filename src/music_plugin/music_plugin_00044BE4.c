@@ -5,11 +5,11 @@
 #include "music_plugin_decls.h"
 
 #if FW_VERSION < 201
-extern "C" s32 func_00044BE4(MusicMainObj *arg0) {
+extern "C" s32 func_00044BE4(MusicWorkerLoop *arg0) {
     s32 r = 0;
-    if (arg0->unk14 >= 0 && func_0002DC50((MusicMainObj *)((u8 *)arg0 + 0xC)) != 0) {
-        if (func_0002D9C4((MusicMainObj *)((u8 *)arg0 + 4)) != 0 && func_0002DC50((MusicMainObj *)((u8 *)arg0 + 0x2C)) != 0) {
-            if (func_0002D9C4((MusicMainObj *)((u8 *)arg0 + 0x24)) != 0) {
+    if (arg0->unkC[2] >= 0 && func_0002DC50((MusicMainObj *)arg0->unkC) != 0) {
+        if (func_0002D9C4((MusicMainObj *)arg0->unk4) != 0 && func_0002DC50((MusicMainObj *)arg0->unk2C) != 0) {
+            if (func_0002D9C4((MusicMainObj *)arg0->unk24) != 0) {
                 r = 1;
             }
         }
@@ -74,13 +74,13 @@ extern "C" void func_00044DA8(s32 a0, s32 a1, u32 code) {
     D_00063104(arg);
 }
 
-extern "C" void func_00044E60(MusicMsgSlot *arg0, s32 arg1, s32 arg2) {
+extern "C" void func_00044E60(MusicWorkerLoop *arg0, s32 arg1, s32 arg2) {
     if (D_00063108 != 0) {
-        func_0002DC5C((volatile s32 *)((u8 *)arg0 + 0xC));
-        arg0->unk1C = (void *)arg2;
-        arg0->unk20 = (void *)arg1;
-        func_0002DA7C((MusicMainObj *)((u8 *)arg0 + 4), D_00061C90);
-        func_0002DC98((s32)((u8 *)arg0 + 0xC));
+        func_0002DC5C(arg0->unkC);
+        arg0->unk1C = arg2;
+        arg0->unk20 = arg1;
+        func_0002DA7C((MusicMainObj *)arg0->unk4, D_00061C90);
+        func_0002DC98((s32)arg0->unkC);
     }
 }
 
@@ -179,7 +179,7 @@ extern "C" u32 func_00045148(s32 a0, s32 a1, s32 a2) {
     func_000448EC(cb, 0x32);
     D_00063128 = cb;
     if (cb == 0) return 0x9624;
-    if (func_00044BE4((MusicMainObj *) cb) == 0) {
+    if (func_00044BE4((MusicWorkerLoop *) cb) == 0) {
         func_000460E0((Self460E0 *)fac, (Deletable_45250 *)D_00063100);
         delete D_00063128;
         D_00063128 = 0;

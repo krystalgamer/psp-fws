@@ -1,6 +1,7 @@
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 /* cst: unmerged */
+/* cst-include: pool */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "netconf_plugin_decls.h"
@@ -11,7 +12,7 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o);
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_0000CA18(paf::View *a, s32 b, void *c) {
     if (D_000131C0 != 0) {
         func_0000CAFC();
@@ -35,10 +36,6 @@ s32 func_0000CA18(paf::View *a, s32 b, void *c) {
     func_0000DF2C((NetconfStrVec *) &D_000131C4);
     return 0;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CA18);
 #endif
 
 #if FW_VERSION < 201
@@ -93,7 +90,11 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000DAC4);
 INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000DB5C_v150);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CC04);
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000D6C8);
 #endif
 
