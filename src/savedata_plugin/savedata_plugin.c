@@ -7,6 +7,7 @@
 /* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_plugin_decls.h"
 
 namespace paf {
@@ -162,7 +163,7 @@ struct SdObj15C {
 
 extern "C" s32 func_0000015C(void) {
     SuPageCtx *o = D_00022EE0;
-    if (__builtin_expect(o != 0, 0)) {
+    if (unlikely(o != 0)) {
         o->unk52 = true;
         ((s32 (*)(SuPageCtx *))((void **)o->vptr)[3])(o);
         ((void (*)(void *)) func_000002A0)(D_00021C9C);
@@ -377,7 +378,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020738);
 void func_000002A0(void) {
     SuPageCtx *g = D_00022EE0;
 
-    if (__builtin_expect(g != 0, 0)) {
+    if (unlikely(g != 0)) {
         SuHost *v = g->host;
 
         D_00021CA4 = 0;
@@ -767,7 +768,7 @@ struct SdObj960 {
 
 s32 func_00000960(void *arg0) {
     SdSub960 *sub = ((SdObj960 *) arg0)->sub;
-    if (__builtin_expect(sub != 0, 0)) {
+    if (unlikely(sub != 0)) {
         SdIface960 *iface = sub->v12();
         if (iface != 0) {
             return iface->fn();
@@ -1117,7 +1118,7 @@ void func_00000F20(s32 a0) {
     func_00005E68((SuJobCtx *)o->pageMgr, 0);
     func_0000D214((s32)o->table);
     func_00009EC0((s32)o->table);
-    if (__builtin_expect(o->pageMgr->unk58 != 0, 1)) {
+    if (likely(o->pageMgr->unk58 != 0)) {
         func_000040D0(o->pageMgr->unk58);
     }
     func_00003234(o->pageMgr->unk58, (s32) w);
@@ -1169,7 +1170,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000DC0);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_00000F3C(s32 job) {
-    if (__builtin_expect(job == 0, 0)) {
+    if (unlikely(job == 0)) {
         return 1;
     }
     return Job_isCanceled(job) != 0;
@@ -1182,7 +1183,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000010A0);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_000010A0(s32 job) {
-    if (__builtin_expect(job == 0, 0)) {
+    if (unlikely(job == 0)) {
         return 1;
     }
     return Job_isCanceled(job) != 0;
@@ -1502,7 +1503,7 @@ void Obj1258::Method_1258(s32 err) {
     }
     func_000040D0((SuStateObj *)this->f20->f58);
     paf::PhWidget *page = (paf::PhWidget *)this->host1C->GetView()->PageRoot((const char *)&D_0002197C);
-    if (__builtin_expect(page != 0, 0)) {
+    if (page != 0) {
         func_0000FE74(this->f2C, page);
         func_0000FC10(this->f2C, page);
     }
@@ -1918,7 +1919,7 @@ extern "C" void func_000020C8(paf::PhWidget *w, paf::PhTimer *t, int id, void *a
 extern "C" void func_00001ED0(SuStateObj *o, s32 unused) {
     ((Sd1ED0 *) o)->flag53 = true;
     paf::PhWidget *w = (paf::PhWidget *) ((Sd1ED0 *) o)->host->GetView24()->PageRoot(s_page_listdata);
-    if (__builtin_expect(w != 0, 0)) {
+    if (w != 0) {
         w->SetTimeout(0x1F5, 200.0f, func_000020C8, o);
     }
 }
@@ -1939,7 +1940,7 @@ extern "C" void func_0000223C(paf::PhWidget *w, paf::PhTimer *t, int id, void *a
 extern "C" void func_00001ED0(SuStateObj *o, s32 unused) {
     ((Sd1ED0 *) o)->flag53 = true;
     paf::PhWidget *w = (paf::PhWidget *) ((Sd1ED0 *) o)->host->GetView24()->PageRoot(s_page_listdata);
-    if (__builtin_expect(w != 0, 0)) {
+    if (w != 0) {
         w->SetTimeout(0x1F5, 200.0f, func_0000223C, o);
     }
 }

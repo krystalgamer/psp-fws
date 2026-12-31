@@ -3,6 +3,7 @@
 /* cst4[100]: first */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_plugin_decls.h"
 
 #if FW_VERSION < 201
@@ -458,12 +459,12 @@ extern "C" void func_000126DC(void *, s32);
 
 extern "C" void func_00005E68(SuJobCtx *arg0, s32 arg1) {
     void **temp_v0 = (void **)arg0->unk50;
-    if (__builtin_expect(temp_v0 != NULL, 0)) {
+    if (unlikely(temp_v0 != NULL)) {
         ((void (*)(void **))((SuVt *)(*temp_v0))->fn04)(temp_v0);
         arg0->unk50 = NULL;
     }
     temp_v0 = (void **)arg0->unk58;
-    if (__builtin_expect(temp_v0 != NULL, 0)) {
+    if (unlikely(temp_v0 != NULL)) {
         ((void (*)(void **))((SuVt *)(*temp_v0))->fn04)(temp_v0);
         arg0->unk58 = NULL;
     }

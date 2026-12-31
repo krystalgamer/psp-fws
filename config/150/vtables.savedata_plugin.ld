@@ -150,3 +150,4 @@ func_00009EC0 = _ZN14Class_000224F84InitEv;
 func_00007CB4 = _ZN9SuPageCtx13HandleJob7CB4Ei;
 func_00009838 = func_0000A5F0;
 func_00007E9C = func_00008B4C;
+func_0000FBF8 = _ZN14Class_000226A05ResetEv;

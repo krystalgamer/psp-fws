@@ -7,6 +7,7 @@
 /* cflags[100]: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_plugin_decls.h"
 
 #if FW_VERSION >= 282
@@ -307,7 +308,7 @@ s32 func_0000FC20(Class_000212C0 *obj, s32 job) {
     if (r != 0) {
         return r;
     }
-    if (__builtin_expect(func_000119F0((SdSaveEntry *)obj->unk1C) == 0, 0)) {
+    if (unlikely(func_000119F0((SdSaveEntry *)obj->unk1C) == 0)) {
         func_00005A64(&obj->tex, 0);
         return 0;
     }

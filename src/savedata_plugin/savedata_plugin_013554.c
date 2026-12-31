@@ -2,6 +2,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_plugin_decls.h"
 
 #if FW_VERSION < 150
@@ -591,10 +592,10 @@ s32 func_00013E84(SuStateObj *arg0, s32 * arg1, s32 * arg2) {
 s32 func_00013EBC(SuRdr *o, char *buf, s32 size) {
     char *s;
     s32 n;
-    if (__builtin_expect(o == 0, 0)) {
+    if (o == 0) {
         return 0x8008400D;
     }
-    if (__builtin_expect(size >= 0x20, 1)) {
+    if (likely(size >= 0x20)) {
         s = o->name2;
         n = sce_paf_private_strlen(s);
         sce_paf_private_memcpy(buf, s, n);
@@ -722,7 +723,7 @@ extern "C" s32 func_00015460(const char *a, const char *b) {
     char path[0x100];
     u8 st[0x60];
 
-    if (__builtin_expect(a == 0 || b == 0, 0)) {
+    if (unlikely(a == 0 || b == 0)) {
         return 0x8008400D;
     }
     sce_paf_private_sprintf(path, D_00021530, D_000228C8, a, b);
@@ -739,7 +740,7 @@ extern "C" s32 func_00014D5C_v103(const char *a, const char *b) {
     char path[0x100];
     u8 st[0x60];
 
-    if (__builtin_expect(a == 0 || b == 0, 0)) {
+    if (unlikely(a == 0 || b == 0)) {
         return 0x8008400D;
     }
     sce_paf_private_sprintf(path, D_00021530, D_000228C8, a, b);
@@ -753,7 +754,7 @@ extern "C" s32 func_00014D5C_v103(const char *a, const char *b) {
 s32 func_00014284(const char *dir, const char *file) {
     char path[0x100];
 
-    if (__builtin_expect(dir == NULL || file == NULL, 0)) {
+    if (unlikely(dir == NULL || file == NULL)) {
         return 0x8008400D;
     }
 #if FW_VERSION == 102
@@ -772,7 +773,7 @@ s32 func_000142E8(const char *name) {
 
     sce_paf_private_sprintf(src, D_000228D4, D_000228C8, name);
     r = 0x80082106;
-    if (__builtin_expect(func_000141D4(D_000228C8, "_DELETE_", (s32) tmp, 0x20) == 0, 1)) {
+    if (likely(func_000141D4(D_000228C8, "_DELETE_", (s32) tmp, 0x20) == 0)) {
         sce_paf_private_sprintf(dst, D_000228D4, D_000228C8, tmp);
         r = sceIoRename(src, dst);
         if (r == 0) {
@@ -795,7 +796,7 @@ extern "C" s32 func_000142E8(const char *name) {
 
     sce_paf_private_sprintf(src, D_000228D4, D_000228C8, name);
     r = 0x80082106;
-    if (__builtin_expect(func_000141D4(D_000228C8, "_DELETE_", (s32) tmp, 0x20) == 0, 1)) {
+    if (likely(func_000141D4(D_000228C8, "_DELETE_", (s32) tmp, 0x20) == 0)) {
         sce_paf_private_sprintf(dst, D_000228D4, D_000228C8, tmp);
         st.st_mode = 0x11FF;
         sceIoChstat(src, &st, 1);
@@ -820,7 +821,7 @@ extern "C" s32 func_000142E8(const char *name) {
 
     sce_paf_private_sprintf(src, D_000228D4, D_000228C8, name);
     r = 0x80082106;
-    if (__builtin_expect(func_000141D4(D_000228C8, "_DELETE_", (s32) tmp, 0x20) == 0, 1)) {
+    if (likely(func_000141D4(D_000228C8, "_DELETE_", (s32) tmp, 0x20) == 0)) {
         sce_paf_private_sprintf(dst, D_000228D4, D_000228C8, tmp);
         st.st_mode = 0x11FF;
         sceIoChstat(src, &st, 1);
@@ -845,7 +846,7 @@ extern "C" s32 func_000155BC(const char *path, s32 depth) {
 
     sce_paf_private_memset(sub, 0, 0xF3);
     sce_paf_private_memset(&ent, 0, sizeof(ent));
-    if (__builtin_expect(depth >= 3, 0)) {
+    if (unlikely(depth >= 3)) {
         return 0x8008300A;
     }
     dfd = sceIoDopen(path);
@@ -936,7 +937,7 @@ extern "C" s32 func_000148EC(const char *path, s32 depth) {
 
     sce_paf_private_memset(sub, 0, 0xF3);
     sce_paf_private_memset(&ent, 0, sizeof(ent));
-    if (__builtin_expect(depth >= 3, 0)) {
+    if (unlikely(depth >= 3)) {
         return 0x8008300A;
     }
     dfd = sceIoDopen(path);

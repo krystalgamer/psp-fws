@@ -557,9 +557,23 @@ public:
 class Class_000226A0 {
 public:
     s32 unk4;
+#if FW_VERSION < 103
+    s32 unk8;
+    s32 unkC;
+#elif FW_VERSION < 201
+    u8 unk8;
+    s32 unkC;
+    s32 unk10;
+#if FW_VERSION >= 150
+    s32 unk14;
+    s32 unk18;
+    u8 unk1C;
+#endif
+#endif
     Class_000226A0();
     Class_000226A0(s32 arg1);
     virtual ~Class_000226A0();
+    void Reset(); /* name inferred */
 };
 #endif
 
@@ -567,9 +581,11 @@ public:
 /* vtable _ZTV14Class_00021E38 is data (vptr = label - 8 + 8) */
 class Class_00021E38 : public Class_000226A0 {
 public:
+#if FW_VERSION >= 201
     u8 pad8[0x10];
     s32 unk18;
     s8 unk1C;
+#endif
     Class_00021E38(s32 arg1);
     virtual ~Class_00021E38();
 };
@@ -1873,7 +1889,7 @@ public:
     s32 unk10;
     s32 unk14;
     s32 unk18;
-    s32 unk1C;
+    paf::PhScene *unk1C;
     VStrArray unk20;
 };
 #endif
@@ -3094,7 +3110,6 @@ void func_0000FB84(struct Unk_func_0000FB84_0 *arg0, s32 arg1);
 s32 func_0000FBB0(void);
 void func_0000FBC0(M2C_UNK **arg0);
 void func_0000FBD0(M2C_UNK **arg0);
-s32 func_0000FBF8(SuStateObj *arg0);
 struct ObjFD8C;
 s32 func_0000FD8C(struct ObjFD8C *, s32, s32);
 void func_0001009C(void);
