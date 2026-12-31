@@ -1613,7 +1613,68 @@ err_flag:
 }
 #endif
 
-#if FW_VERSION >= 152
+#if FW_VERSION == 152
+s32 module_start(SceSize args, void *argp) {
+    s32 ret;
+    s32 bootFrom;
+
+    bootFrom = sceKernelBootFrom();
+    func_00001BE4(bootFrom);
+    if (bootFrom == 0x30 || bootFrom == 0x40)
+        D_0001A47C = 0;
+    else
+        D_0001A47C = 1;
+    func_0000BA08(0);
+    func_0000BA48(0);
+    D_0000EB20 = 0;
+    func_0000D2DC(0);
+    ret = sceKernelCreateEventFlag("SceUmdManState", 0x201, 0, NULL);
+    if (ret < 0) {
+        Kprintf("%sERROR: %s: cannot create event flag: 0x%x\n", D_0000F554, "sceUmdManEntry", ret);
+        return 1;
+    }
+    D_000187C0 = ret;
+    if (sceAtaIsDvdDrive() != 0)
+        ret = sceUmdManInit(0xC0);
+    else
+        ret = sceUmdManInit(0xB0);
+    if (ret != 0) {
+        Kprintf("%sERROR: %s: UmdMan Initialize Error: 0x%x\n", D_0000F554, "sceUmdManEntry", ret);
+        goto err_flag;
+    }
+    if (func_0000E784() < 0) {
+        Kprintf("%sERROR: %s: cannot start thread for remount\n", D_0000F554, "sceUmdManEntry");
+        goto err_init;
+    }
+    if (func_0000D944(sceAtaIsDvdDrive() != 0 ? func_0000C184 : func_0000D00C, 0) < 0)
+        goto err_task;
+    func_0000BFF0(0x10);
+    func_0000DBC0(0x10, -1);
+    if (sceAtaIsUmdDrive() != 0) {
+        if (func_0000B620(0) != 0) {
+            func_0000BFF0(2);
+            func_0000DBC0(2, -1);
+        }
+    }
+    return 0;
+err_task:
+    func_0000EA44();
+err_init:
+    sceAta_driver_B5982381();
+    sceUmdUnRegisterMediaPresentCallBack();
+    sceUmdUnRegisterActivateCallBack();
+    sceUmdUnRegisterGetUMDInfoCallBack();
+    func_0000A938();
+    func_0000AAC8();
+    func_00007B94();
+    func_00008F04(0, 0);
+err_flag:
+    sceKernelDeleteEventFlag(D_000187C0);
+    return 1;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", module_start);
 #endif
 

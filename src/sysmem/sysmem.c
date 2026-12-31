@@ -234,8 +234,90 @@ INCLUDE_RODATA("nonmatchings/sysmem", D_0000AB40);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", _AllocHeapMemory);
+#if FW_VERSION == 150
+#define LOWHEAP_ALLOC func_00004588
+#else
+#define LOWHEAP_ALLOC func_00004554
+#endif
 
+/* _CreateHeap() inlined into _AllocHeapMemory() */
+static inline s32 createHeap(SceSysmemMemoryPartition *part, u32 size, u32 flag, SceSysmemHeapBlock **out) {
+    SceSysmemHeapBlock *blk;
+
+    if (flag & 2) {
+        blk = (SceSysmemHeapBlock *)func_00001EAC(part, 1, size, 0);
+    } else {
+        blk = (SceSysmemHeapBlock *)func_00001EAC(part, 0, size, 0);
+    }
+    if (blk == NULL)
+        return 0x800200DC;
+    blk->next = blk;
+    blk->prev = blk;
+    *out = blk;
+    func_000049E0((SceSysmemLowheap *)(blk + 1), size - 8);
+    return 0;
+}
+
+void *_AllocHeapMemory(SceSysmemHeap *heap, u32 size, u32 align) {
+    SceSysmemHeapBlock *blk;
+    void *ret;
+    u32 newSize;
+
+    if (align != 0) {
+        if ((align & 3) != 0 || align > 0x80 || ((align - 1) & align) != 0) {
+            return NULL;
+        }
+    }
+    blk = heap->firstBlock->next;
+    for (;;) {
+        ret = LOWHEAP_ALLOC((SceSysmemLowheap *)(blk + 1), size, align);
+        if (ret != NULL) {
+            return ret;
+        }
+        if (blk == heap->firstBlock) {
+            break;
+        }
+        blk = blk->next;
+    }
+    if ((s32)heap->size >= 4) {
+        newSize = ((s32)heap->size >> 1) << 1;
+        if (align != 0) {
+            u32 rem;
+            u32 shift = 0;
+            size = ((size + 7) >> 3) << 3;
+            rem = 32 % align;
+            if (rem != 0) {
+                shift = align - rem;
+            }
+            if (newSize - 40 < size + shift) {
+                newSize = size + shift + 40;
+            }
+        } else {
+            if (newSize - 40 < size) {
+                size = ((size + 7) >> 3) << 3;
+                newSize = size + 40;
+            }
+        }
+        if (createHeap(MpidToCB(heap->partId), newSize, heap->size & 1, &blk) != 0) {
+            Kprintf("heap.c:%s:%04d:_CreateHeap failed, mpid 0x%x, hsize 0x%x, 0x%x bytes\n", "_AllocHeapMemory", 0x101, heap->partId, newSize, size);
+            return NULL;
+        }
+        newSize = sceKernelQueryBlockSize(blk);
+        heapAssert(newSize != -1, D_0000DA30, "_AllocHeapMemory", 0x106);
+        {
+            SceSysmemHeapBlock *headNext = heap->firstBlock->next;
+            blk->next = headNext;
+            blk->prev = headNext->prev;
+            headNext->prev = blk;
+            blk->prev->next = blk;
+        }
+        ret = LOWHEAP_ALLOC((SceSysmemLowheap *)(blk + 1), size, align);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 SceUID sceKernelGetHeapIDfromVAddr(u32 addr) {
     s32 oldIntr = suspendIntr();
     SceSysmemUidCB *cur;
@@ -1051,7 +1133,21 @@ s32 func_00000E18_v150(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 fun
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysmem", _DeleteHeap);
+void _DeleteHeap(SceSysmemHeap *heap) {
+    SceSysmemHeapBlock *first = heap->firstBlock;
+    SceSysmemHeapBlock *cur;
+    SceSysmemHeapBlock *next;
+    heapAssert(first != NULL, D_0000DA30, "_DeleteHeap", 172);
+    cur = first->next;
+    while (cur != first) {
+        ((SceSysmemLowheap *)(cur + 1))->addr = 0;
+        next = cur->next;
+        heapAssert(_FreePartitionMemory(cur) == 0, D_0000DA30, "_DeleteHeap", 178);
+        cur = next;
+    }
+    ((SceSysmemLowheap *)(first + 1))->addr = 0;
+    heapAssert(_FreePartitionMemory(first) == 0, D_0000DA30, "_DeleteHeap", 182);
+}
 #endif
 
 #if FW_VERSION < 150

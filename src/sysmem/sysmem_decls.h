@@ -382,7 +382,7 @@ extern SceSysmemUidLookupFunc g_HeapFuncs[];
 extern SceSysmemUidCB *g_HeapType;
 extern SceSysmemUidLookupFunc g_MemBlockFuncs[];
 extern SceSysmemUidCB *g_MemBlockType;
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 typedef struct {
     u32 memAddr; /* 0x00 */
     u32 memSize; /* 0x04 */
