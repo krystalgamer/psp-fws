@@ -408,6 +408,10 @@ extern "C" void func_000F339C(char *p, s32 i, s32 n) {
     register void **q __asm__("$2") = *(void ***)(p + 0x360) + i; /* stand-in */
     ((paf::PhXmList *)(*q))->DeleteItem(n, (*(const float*)D_0019B504));
 }
+#elif FW_VERSION < 200
+extern "C" void func_000F339C(char *p, s32 i, s32 n) {
+    (*(PafArray<paf::PhXmList *> *)(p + 0x360))[i]->DeleteItem(n, 200.0f);
+}
 #else
 INCLUDE_ASM("nonmatchings/paf_0F29E0", func_000F339C);
 #endif
