@@ -793,7 +793,32 @@ extern "C" void func_00000B78(paf::PhWidget *w) {
     }
 }
 #else
+#if FW_VERSION < 201
+extern const char D_0002E57C[];
+extern "C" void func_00000B78(paf::PhWidget *w) {
+    float tw = 226.0f;
+    paf::PhText *t = PHOTO_WIDGET_CAST(paf::PhText, w);
+
+    if (t != NULL) {
+        tw = t->GetTextWidth();
+        if (tw > 226.0f) {
+            tw = 226.0f;
+        }
+    }
+    paf::PhWidget *icon = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E57C);
+    if (icon != NULL) {
+        float iw = ((u8 *) icon)[0x1FE] != 0 ? 42.0f : 0.0f;
+        float x = ((iw + 12.0f) - tw) * 0.5f;
+        vec4 p = w->GetPos(NULL, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+        w->SetPos(vec4(x, p.y, 0.0f, 1.0f));
+        if (((u8 *) icon)[0x1FE] != 0) {
+            icon->SetPos(vec4(x - (iw * 0.5f + 12.0f), 0.0f, 0.0f, 1.0f));
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000B78);
+#endif
 #endif
 
 void func_00000D2C(paf::PhHandler *arg0) {
@@ -834,7 +859,57 @@ extern "C" void func_00000D80(paf::PhWidget *w) {
     }
 }
 #else
+#if FW_VERSION == 150
+extern const char D_0002E594[];
+extern const char D_0002E5A8[];
+extern "C" void func_00000D80(paf::PhWidget *w) {
+    float tw = 0.0f;
+    paf::PhText *t = PHOTO_WIDGET_CAST(paf::PhText, w);
+
+    if (t != NULL) {
+        tw = t->GetTextWidth();
+    }
+    paf::PhWidget *a = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E594);
+    paf::PhWidget *b = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E5A8);
+    if ((a != NULL) & (b != NULL)) {
+        const vec4 *sz = (const vec4 *) ((u8 *) a + 0x320);
+        u8 f = ((u8 *) b)[0x1FE];
+        vec4 s = *sz;
+        float x = 0.0f;
+        if (f != 0) {
+            x = 19.0f;
+        }
+        a->SetSize(vec4(x + tw + 6.0f, s.y, s.z, 1.0f));
+    }
+}
+#else
+#if FW_VERSION == 152
+extern const char D_0002E5A8[];
+extern const char D_0002E594[];
+extern "C" void func_00000D80(paf::PhWidget *w) {
+    float tw = 0.0f;
+    paf::PhText *t = PHOTO_WIDGET_CAST(paf::PhText, w);
+
+    if (t != NULL) {
+        tw = t->GetTextWidth();
+    }
+    paf::PhWidget *a = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E594);
+    paf::PhWidget *b = (paf::PhWidget *) D_00031B30->FindWidget(D_0002E5A8);
+    if ((a != NULL) & (b != NULL)) {
+        const vec4 *sz = (const vec4 *) ((u8 *) a + 0x320);
+        u8 f = ((u8 *) b)[0x1FE];
+        vec4 s = *sz;
+        float x = 0.0f;
+        if (f != 0) {
+            x = 19.0f;
+        }
+        a->SetSize(vec4(x + tw + 6.0f, s.y, s.z, 1.0f));
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000D80);
+#endif
+#endif
 #endif
 
 void func_00000EBC(paf::PhHandler *arg0) {
@@ -1428,7 +1503,15 @@ void func_000020B8(paf::PhWidget *w) {
     func_00001BB0((s32) w->name, 0.6f);
 }
 #else
+#if FW_VERSION < 201
+void func_000020B8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.7f));
+    w->KillTimerCB(0x1000002);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000020B8);
+#endif
 #endif
 
 #if FW_VERSION == 100

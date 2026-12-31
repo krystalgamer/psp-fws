@@ -4068,6 +4068,7 @@ extern void *D_00024738;
 extern s32 D_000247D8;
 extern s32 D_000248C0;
 extern char D_00024E80[];
+extern const char D_00024E84[];
 extern char D_00024E88[];
 extern M2C_UNK D_00024E8C;
 extern char D_00024E98[];

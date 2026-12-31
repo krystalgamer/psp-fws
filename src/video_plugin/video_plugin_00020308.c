@@ -9,11 +9,11 @@ void func_00020AE0(s32 arg0, s32 arg1) {
 }
 
 void func_00020AFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
-    func_0001DC44((Class_00043250 *)(arg0 - 0x38), arg1, arg2, arg3, arg4, arg5);
+    func_0001DC44((Class_00043250 *)(arg0 - PAF_BASE_SIZE), arg1, arg2, arg3, arg4, arg5);
 }
 
 void func_00020B70(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
-    func_0001DD24((Class_00043250 *)(arg0 - 0x38), arg1, arg2, arg3, arg4, arg5);
+    func_0001DD24((Class_00043250 *)(arg0 - PAF_BASE_SIZE), arg1, arg2, arg3, arg4, arg5);
 }
 
 void func_00020BE4(s32 arg0) {
@@ -24,7 +24,7 @@ void func_00020C00(s32 arg0) {
     func_0001DE60(arg0 - 0x38);
 }
 
-void func_00020C1C(s32 a, u8 b) { func_0001DEBC(a - 0x38, b); }
+void func_00020C1C(s32 a, u8 b) { func_0001DEBC(a - PAF_BASE_SIZE, b); }
 
 void func_00020C3C(s32 arg0, s32 arg1) {
     func_0001DF20(arg0 - 0x38, arg1);
@@ -34,7 +34,7 @@ void func_00020C58(s32 arg0, s32 arg1) {
     func_0001DF80(arg0 - 0x38, arg1);
 }
 
-void func_00020C74(s32 a, u8 b) { func_0001DFE0(a - 0x38, b); }
+void func_00020C74(s32 a, u8 b) { func_0001DFE0(a - PAF_BASE_SIZE, b); }
 
 void func_00020C94(s32 arg0, s32 arg1, s32 arg2) {
     func_0001E044(arg0 - 0x38, arg1, arg2);
@@ -51,7 +51,7 @@ void func_00020CCC(s32 arg0) {
 extern "C" void func_00020CE8(s32 a0, S40 a1);
 
 void func_00020CE8(s32 a0, S40 a1) {
-    func_0001E188((Class_00043250 *)(a0 - 0x38), a1);
+    func_0001E188((Class_00043250 *)(a0 - PAF_BASE_SIZE), a1);
 }
 
 void func_00020D54(s32 arg0, s32 arg1, s32 arg2) {
@@ -87,11 +87,11 @@ void func_00020E18(s32 arg0, s32 arg1) {
 }
 
 void func_00020E34(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
-    func_0001E584(arg0 - 0x38, arg1, arg2, arg3, arg4, arg5);
+    func_0001E584(arg0 - PAF_BASE_SIZE, arg1, arg2, arg3, arg4, arg5);
 }
 
 void func_00020EA8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, S40 arg5) {
-    func_0001E9DC((PlayObj1E9DC *) (arg0 - 0x38), arg1, arg2, arg3, arg4, arg5);
+    func_0001E9DC((PlayObj1E9DC *) (arg0 - PAF_BASE_SIZE), arg1, arg2, arg3, arg4, arg5);
 }
 
 void func_00020F1C(s32 arg0) {
@@ -102,7 +102,7 @@ void func_00020F38(s32 arg0) {
     func_0001EF3C((ChapterSelf1EDBC *)(arg0 - 0x38));
 }
 
-void func_00020F54(s32 a, u8 b) { func_0001F088((Class_00043250 *)(a - 0x38), b); }
+void func_00020F54(s32 a, u8 b) { func_0001F088((Class_00043250 *)(a - PAF_BASE_SIZE), b); }
 
 void func_00020F74(s32 arg0, s32 arg1) {
     func_0001F0FC((Class_00043250 *)(arg0 - 0x38), arg1);
@@ -112,7 +112,7 @@ void func_00020F90(s32 arg0, s32 arg1) {
     func_0001F1F8((Class_00043250 *)(arg0 - 0x38), arg1);
 }
 
-void func_00020FAC(s32 a, u8 b) { func_0001F2E8((Class_00043250 *)(a - 0x38), b); }
+void func_00020FAC(s32 a, u8 b) { func_0001F2E8((Class_00043250 *)(a - PAF_BASE_SIZE), b); }
 
 void func_00020FCC(s32 arg0, s32 arg1, s32 arg2) {
     func_0001F364((Obj1F364 *)(arg0 - 0x38), arg1, arg2);
@@ -129,7 +129,7 @@ extern "C" void func_0001F6C0(s32, S28_21020);
 extern "C" void func_00021020(s32 a0, S28_21020 a1);
 
 void func_00021020(s32 a0, S28_21020 a1) {
-    func_0001F6C0(a0 - 0x38, a1);
+    func_0001F6C0(a0 - PAF_BASE_SIZE, a1);
 }
 
 void func_0002108C(s32 a) { func_0001F764(a - 0x38); }
@@ -252,7 +252,7 @@ void func_000213F0(s32 arg0, s32 arg1, s32 arg2) {
 
 void func_0002140C(s32 a) { func_000202F0(a - 0x38); }
 
-void func_00021428(s32 a, s32 b, s8 c) { func_000202F8(a - 0x38, b, c); }
+void func_00021428(s32 a, s32 b, s8 c) { func_000202F8(a - PAF_BASE_SIZE, b, c); }
 
 void func_00021448(s32 a) { func_00020300(a - 0x38); }
 

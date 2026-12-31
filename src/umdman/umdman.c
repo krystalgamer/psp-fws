@@ -7,6 +7,7 @@
 /* compiler[150]: 1.5.1 */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
+#include "likely.h"
 #include "umdman_decls.h"
 
 #if FW_VERSION == 152
@@ -359,9 +360,67 @@ SceUmdDrive *sceUmdManStart(s32 driveNo) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION == 150
+SceUmdDrive *sceUmdManStart(s32 driveNo) {
+    SceUmdDrive *drive;
+    SceAtaDrive *ata;
+    s32 ret;
+
+    drive = sceUmdManGetUmdDrive(driveNo);
+    if (drive == NULL) {
+        Kprintf("%sERROR: %s: sceUmdManGetUmdDrive()\n", D_0000F554, "sceUmdManStart");
+        return NULL;
+    }
+    ata = sceAtaStart(driveNo);
+    drive->ataDrive = ata;
+    if (ata == NULL) {
+        Kprintf("%sERROR: %s: sceAtaStart()\n", D_0000F554, "sceUmdManStart");
+        return NULL;
+    }
+    *(u8 *)ata = driveNo;
+    drive->ataDrive->unk8 |= func_000008D0();
+    ret = sceAtaSetupAtaBlock(drive->ataDrive);
+    if (ret != 0) {
+        Kprintf("%sERROR: %s: sceAtaSetupAtaBlock(%x)\n", D_0000F554, "sceUmdManStart", ret);
+        return NULL;
+    }
+    return drive;
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+SceUmdDrive *sceUmdManStart(s32 driveNo) {
+    SceUmdDrive *drive;
+    SceAtaDrive *ata;
+    s32 ret;
+
+    drive = sceUmdManGetUmdDrive(driveNo);
+    if (drive == NULL) {
+        Kprintf("%sERROR: %s: sceUmdManGetUmdDrive()\n", D_0000F554, "sceUmdManStart");
+        return NULL;
+    }
+    ata = sceAtaStart(driveNo);
+    drive->ataDrive = ata;
+    if (ata == NULL) {
+        Kprintf("%sERROR: %s: sceAtaStart()\n", D_0000F554, "sceUmdManStart");
+        return NULL;
+    }
+    *(u8 *)ata = driveNo;
+    drive->ataDrive->unk8 |= func_000008D0();
+    ret = sceAtaSetupAtaBlock(drive->ataDrive);
+    if (ret != 0) {
+        Kprintf("%sERROR: %s: sceAtaSetupAtaBlock(%x)\n", D_0000F554, "sceUmdManStart", ret);
+        return NULL;
+    }
+    return drive;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManStart);
-#else
+#endif
+
+#if FW_VERSION < 150
 void sceUmdManStop(s32 mode) {
     u32 stat;
     s32 i;
@@ -407,7 +466,69 @@ void sceUmdManStop(s32 mode) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION == 150
+void sceUmdManStop(s32 mode) {
+    u32 stat[4];
+    s32 i;
+
+    switch (mode) {
+    case 0:
+    default:
+        sceAta_driver_76C0923D(stat);
+        func_00005E08();
+        func_000058D8();
+        sceAtaStop(0);
+        (&D_000187CC)[0].ataDrive->driveStat = 0;
+        break;
+    case 1:
+        func_00005E08();
+        func_000058D8();
+        sceAtaStop(0);
+        (&D_000187CC)[1].ataDrive->driveStat = 0;
+        break;
+    case 0x10:
+        func_00005E08();
+        func_000058D8();
+        sceAtaStop(0x80);
+        for (i = 0; i < 2; i++)
+            (&D_000187CC)[i].ataDrive->driveStat = 0;
+        break;
+    }
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+void sceUmdManStop(s32 mode) {
+    u32 stat[4];
+    s32 i;
+
+    switch (mode) {
+    case 0:
+    default:
+        sceAta_driver_76C0923D(stat);
+        func_00005E08();
+        func_000058D8();
+        sceAtaStop(0);
+        (&D_000187CC)[0].ataDrive->driveStat = 0;
+        break;
+    case 1:
+        func_00005E08();
+        func_000058D8();
+        sceAtaStop(0);
+        (&D_000187CC)[1].ataDrive->driveStat = 0;
+        break;
+    case 0x10:
+        func_00005E08();
+        func_000058D8();
+        sceAtaStop(0x80);
+        for (i = 0; i < 2; i++)
+            (&D_000187CC)[i].ataDrive->driveStat = 0;
+        break;
+    }
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManStop);
 #endif
 
@@ -457,8 +578,8 @@ INCLUDE_ASM("nonmatchings/umdman", sceUmdManGetUmdDrive);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000008D0(s32 arg0, s32 arg1) {
-    func_00007954();
+s32 func_000008D0(void) {
+    return func_00007954();
 }
 #endif
 
@@ -534,7 +655,67 @@ s32 sceUmdManCheckDeviceReady(SceUmdDrive *drive) {
 }
 #endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION == 150
+s32 sceUmdManCheckDeviceReady(SceUmdDrive *drive) {
+    SceAtaCmdState state;
+    s32 stat;
+    s32 ret;
+
+    if (drive == NULL || drive->ataDrive == NULL)
+        return 0x80010016;
+    ret = func_0000530C(drive);
+    if (ret != 0)
+        return ret;
+    stat = 1;
+    ret = func_00004EFC(drive->ataDrive->driveId, stat);
+    if (ret != 0) {
+        func_00005338(drive, ret);
+        return ret;
+    }
+    drive->ataDrive->protocol = stat;
+    drive->ataDrive->cmdState = &state;
+    state.driveStat = stat;
+    ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, 0, NULL);
+    if (ret != 0) {
+        func_00005338(drive, ret);
+        return ret;
+    }
+    func_00005338(drive, 0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+s32 sceUmdManCheckDeviceReady(SceUmdDrive *drive) {
+    SceAtaCmdState state;
+    s32 stat;
+    s32 ret;
+
+    if (drive == NULL || drive->ataDrive == NULL)
+        return 0x80010016;
+    ret = func_0000530C(drive);
+    if (ret != 0)
+        return ret;
+    stat = 1;
+    ret = func_00004EFC(drive->ataDrive->driveId, stat);
+    if (ret != 0) {
+        func_00005338(drive, ret);
+        return ret;
+    }
+    drive->ataDrive->protocol = stat;
+    drive->ataDrive->cmdState = &state;
+    state.driveStat = stat;
+    ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, 0, NULL);
+    if (ret != 0) {
+        func_00005338(drive, ret);
+        return ret;
+    }
+    func_00005338(drive, 0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103 || FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManCheckDeviceReady);
 #endif
 
@@ -635,7 +816,95 @@ s32 sceUmdManSetUnCachedRead(SceUmdDrive *drive) {
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 150
+s32 sceUmdManSetUnCachedRead(SceUmdDrive *drive) {
+    SceUmdModeParam param;
+    u8 buf[0x18];
+    s32 alarm;
+    s32 ret;
+
+    if (drive == NULL)
+        return 0x80010016;
+    if (sceAtaIsDvdDrive() != 0)
+        return 0;
+    param.unk0 = 8;
+    param.pageCode = 8;
+    param.size = 0x16;
+    alarm = sceUmdManSetAlarm(20000000);
+    while ((ret = sceUmdExecModSenseCmd(drive, &param, buf)) != 0) {
+        if (ret == 0x8021100F)
+            sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        else if (ret == 0x80211020)
+            return 0x80210001;
+        sceKernelDelayThread(3000);
+    }
+    if (buf[0xA] & 1)
+        return 0;
+    buf[0xA] |= 1;
+    param.unk0 = 0x10;
+    for (;;) {
+        if (sceUmdManGetCommandTimerFlag() == 1)
+            return 0x8001006E;
+        ret = sceUmdExecModSelectCmd(drive, &param, buf);
+        if (ret == 0)
+            break;
+        if (ret == 0x8021100F)
+            sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        else if (ret == 0x80211020)
+            return 0x80210001;
+        sceKernelDelayThread(3000);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+s32 sceUmdManSetUnCachedRead(SceUmdDrive *drive) {
+    SceUmdModeParam param;
+    u8 buf[0x18];
+    s32 alarm;
+    s32 ret;
+
+    if (drive == NULL)
+        return 0x80010016;
+    if (sceAtaIsDvdDrive() != 0)
+        return 0;
+    param.unk0 = 8;
+    param.pageCode = 8;
+    param.size = 0x16;
+    alarm = sceUmdManSetAlarm(20000000);
+    while ((ret = sceUmdExecModSenseCmd(drive, &param, buf)) != 0) {
+        if (ret == 0x8021100F)
+            sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        else if (ret == 0x80211020)
+            return 0x80210001;
+        sceKernelDelayThread(3000);
+    }
+    if (buf[0xA] & 1)
+        return 0;
+    buf[0xA] |= 1;
+    param.unk0 = 0x10;
+    for (;;) {
+        if (sceUmdManGetCommandTimerFlag() == 1)
+            return 0x8001006E;
+        ret = sceUmdExecModSelectCmd(drive, &param, buf);
+        if (ret == 0)
+            break;
+        if (ret == 0x8021100F)
+            sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        else if (ret == 0x80211020)
+            return 0x80210001;
+        sceKernelDelayThread(3000);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103 || FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManSetUnCachedRead);
 #endif
 
@@ -1229,7 +1498,93 @@ check_ver:
     sceUmdManCancelAlarm(alarm);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 150
+s32 func_000016C8(SceUmdDrive *drive, void *param) {
+    u16 adjust[2];
+    void *common;
+    char *version;
+    s32 alarm;
+    s32 ret;
+
+    common = func_0000B634();
+    version = (char *)func_00008E58();
+    if (param == NULL)
+        return 0x80010016;
+    if (likely(sceAtaIsDvdDrive() != 0))
+        return 0;
+    if (strncmp(version, "1.090", 5) != 0)
+        return 0;
+    adjust[1] = 0x100;
+    adjust[0] = 0;
+    alarm = sceUmdManSetAlarm(20000000);
+    for (;;) {
+        if (sceUmdManMediaPresent(0) == 0) {
+            sceAtaWaitBusBusyIE();
+            (void)*(volatile u8 *)0xBD70000E;
+            ret = 0x802110A0;
+            sceAtaDoSoftResetBit();
+            break;
+        }
+        ret = 0x8001006E;
+        if (sceUmdManGetCommandTimerFlag() == 1)
+            break;
+        ret = sceUmdExecAdjustDataCmd(drive, param, adjust, common);
+        if (ret == 0)
+            break;
+        if (ret == 0x8021100F)
+            sceUmdExecReqSenseCmd(param, (u8 *)param + 0x28, 0x12);
+        sceKernelDelayThread(500);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+s32 func_000016C8(SceUmdDrive *drive, void *param) {
+    u16 adjust[2];
+    void *common;
+    char *version;
+    s32 alarm;
+    s32 ret;
+
+    common = func_0000B634();
+    version = (char *)func_00008E58();
+    if (param == NULL)
+        return 0x80010016;
+    if (likely(sceAtaIsDvdDrive() != 0))
+        return 0;
+    if (strncmp(version, "1.090", 5) != 0)
+        return 0;
+    adjust[1] = 0x100;
+    adjust[0] = 0;
+    alarm = sceUmdManSetAlarm(20000000);
+    for (;;) {
+        if (sceUmdManMediaPresent(0) == 0) {
+            sceAtaWaitBusBusyIE();
+            (void)*(volatile u8 *)0xBD70000E;
+            ret = 0x802110A0;
+            sceAtaDoSoftResetBit();
+            break;
+        }
+        ret = 0x8001006E;
+        if (sceUmdManGetCommandTimerFlag() == 1)
+            break;
+        ret = sceUmdExecAdjustDataCmd(drive, param, adjust, common);
+        if (ret == 0)
+            break;
+        if (ret == 0x8021100F)
+            sceUmdExecReqSenseCmd(param, (u8 *)param + 0x28, 0x12);
+        sceKernelDelayThread(500);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
+#endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", func_000016C8);
 #endif
 
@@ -1238,11 +1593,79 @@ INCLUDE_ASM("nonmatchings/umdman", func_00001748);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/umdman", func_00001910);
+s32 func_00001910(SceUmdDrive *drive) {
+    u8 param[0x10];
+    s32 alarm;
+    s32 ret;
+
+    if (drive == NULL)
+        return 0x80010016;
+    param[0] = 1;
+    param[1] = 1;
+    param[2] = 0x80;
+    param[3] = 0;
+    alarm = sceUmdManSetAlarm(20000000);
+    for (;;) {
+        if (sceUmdManMediaPresent(0) == 0) {
+            drive->unk10 = 0x20;
+            drive->unkC = 0x10;
+            sceAtaWaitBusBusyIE();
+            (void)*(volatile u8 *)0xBD70000E;
+            ret = 0x802110A0;
+            sceAtaDoSoftResetBit();
+            break;
+        }
+        ret = 0x8001006E;
+        if (sceUmdManGetCommandTimerFlag() == 1)
+            break;
+        ret = sceUmdExecStartStopUnitCmd(drive, param);
+        if (ret == 0)
+            break;
+        if (ret == 0x8021100F)
+            sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        sceKernelDelayThread(50000);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/umdman", func_0000191C);
+s32 func_0000191C(SceUmdDrive *drive) {
+    u8 param[0x10];
+    s32 alarm;
+    s32 ret;
+
+    if (drive == NULL)
+        return 0x80010016;
+    param[0] = 1;
+    param[1] = 1;
+    param[2] = 0x80;
+    param[3] = 0;
+    alarm = sceUmdManSetAlarm(20000000);
+    for (;;) {
+        if (sceUmdManMediaPresent(0) == 0) {
+            drive->unk10 = 0x20;
+            drive->unkC = 0x10;
+            sceAtaWaitBusBusyIE();
+            (void)*(volatile u8 *)0xBD70000E;
+            ret = 0x802110A0;
+            sceAtaDoSoftResetBit();
+            break;
+        }
+        ret = 0x8001006E;
+        if (sceUmdManGetCommandTimerFlag() == 1)
+            break;
+        ret = sceUmdExecStartStopUnitCmd(drive, param);
+        if (ret == 0)
+            break;
+        if (ret == 0x8021100F)
+            sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        sceKernelDelayThread(50000);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1466,8 +1889,50 @@ s32 sceUmdManValidateUMD(s32 unused, s32 *param) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/umdman", func_00001A9C);
+#if FW_VERSION == 150
+s32 func_00001A9C(SceUmdDrive *drive) {
+    SceAtaCmdState state;
+    s32 ret;
+
+    if (drive == NULL || drive->ataDrive == NULL)
+        return 0x80010016;
+    ret = func_0000530C(drive);
+    if (ret != 0)
+        return ret;
+    drive->ataDrive->protocol = 1;
+    drive->ataDrive->cmdState = &state;
+    state.driveStat = 1;
+    ret = sceAtaExecPacketCmdIE(drive->ataDrive, 1, 0x2000, 0, 0, 0, NULL);
+    if (ret != 0) {
+        func_00005338(drive, ret);
+        return ret;
+    }
+    func_00005338(drive, 0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+s32 func_00001A9C(SceUmdDrive *drive) {
+    SceAtaCmdState state;
+    s32 ret;
+
+    if (drive == NULL || drive->ataDrive == NULL)
+        return 0x80010016;
+    ret = func_0000530C(drive);
+    if (ret != 0)
+        return ret;
+    drive->ataDrive->protocol = 1;
+    drive->ataDrive->cmdState = &state;
+    state.driveStat = 1;
+    ret = sceAtaExecPacketCmdIE(drive->ataDrive, 1, 0x2000, 0, 0, 0, NULL);
+    if (ret != 0) {
+        func_00005338(drive, ret);
+        return ret;
+    }
+    func_00005338(drive, 0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 152
@@ -4596,11 +5061,115 @@ INCLUDE_RODATA("nonmatchings/umdman", D_00010D68);
 INCLUDE_RODATA("nonmatchings/umdman", D_0000FB10);
 
 INCLUDE_RODATA("nonmatchings/umdman", D_0000FB28);
+#endif
 
-INCLUDE_ASM("nonmatchings/umdman", func_00001E14);
+#if FW_VERSION == 150
+s32 func_00001E14(s32 cmd, SceUmdDrive *drive, void *param) {
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/umdman", func_00001EC4);
+    switch (cmd) {
+    case 0x55:
+        ret = func_0000211C(drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xB6:
+        ret = func_0000269C(drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xF5:
+    case 0xFB:
+    case 0xFD:
+        ret = func_00008304(cmd, drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    default:
+        Kprintf(D_0000FB10, D_0000FB28, "dataout_atapicmd", cmd);
+        return 0x8021101D;
+    }
+    return 0;
+}
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 201
+s32 func_00001E14(s32 cmd, SceUmdDrive *drive, void *param) {
+    s32 ret;
+
+    switch (cmd) {
+    case 0x55:
+        ret = func_0000211C(drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xB6:
+        ret = func_0000269C(drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xF5:
+    case 0xFB:
+    case 0xFD:
+        ret = func_00008304(cmd, drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    default:
+        Kprintf(D_0000FB10, D_0000FB28, "dataout_atapicmd", cmd);
+        return 0x8021101D;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 150
+s32 func_00001EC4(s32 cmd, SceUmdDrive *drive, void *param) {
+    s32 ret;
+
+    switch (cmd) {
+    case 0x28:
+        ret = func_00002848();
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xF1:
+        ret = func_00008304(cmd, drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    default:
+        Kprintf(D_0000FB10, D_0000FB28, "dmain_atapicmd", cmd);
+        return 0x8021101D;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+s32 func_00001EC4(s32 cmd, SceUmdDrive *drive, void *param) {
+    s32 ret;
+
+    switch (cmd) {
+    case 0x28:
+        ret = func_00002848();
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xF1:
+        ret = func_00008304(cmd, drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    default:
+        Kprintf(D_0000FB10, D_0000FB28, "dmain_atapicmd", cmd);
+        return 0x8021101D;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/umdman", func_00001F3C);
 
 s32 func_0000211C(SceUmdDrive *drive, SceUmdModeParam *param) {
@@ -5263,9 +5832,87 @@ end:
     func_00005338(drive, ret);
     return ret;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/umdman", sceUmdExecReadUMDStructureCmd);
+#if FW_VERSION == 150
+s32 sceUmdExecReadUMDStructureCmd(SceUmdDrive *drive, SceUmdRead10Param *param, void *buf) {
+    volatile SceAtaCmdState state;
+    s32 stat = 1;
+    s32 ret;
 
+    if (drive == NULL || drive->ataDrive == NULL || drive->ataDrive->driveId < 0 || param == NULL || buf == NULL)
+        return 0x80010016;
+    ret = func_0000530C(drive);
+    if (ret != 0)
+        return ret;
+    ret = func_00004EFC(drive->ataDrive->driveId, stat);
+    if (ret != 0)
+        goto end;
+    ret = func_00005358(173, drive);
+    if (ret != 0)
+        goto end;
+    drive->ataDrive->byteLimit = sceAtaGetByteLimitCount(param->sectors);
+    ret = 0x80010016;
+    if (drive->ataDrive != NULL) {
+        drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
+        state.unkC = (u32)buf;
+        drive->ataDrive->cmdState->driveStat = stat;
+        ret = sceAtaExecPacketCmd(drive->ataDrive, 1, (u16)drive->ataDrive->byteLimit, 0, 0, 173, param);
+        if (ret == 0) {
+            ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, 4);
+            if (ret == 0) {
+                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param->sectors);
+                if (ret == 0)
+                    ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param->sectors);
+            }
+        }
+    }
+end:
+    func_00005338(drive, ret);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 201
+s32 sceUmdExecReadUMDStructureCmd(SceUmdDrive *drive, SceUmdRead10Param *param, void *buf) {
+    volatile SceAtaCmdState state;
+    s32 stat = 1;
+    s32 ret;
+
+    if (drive == NULL || drive->ataDrive == NULL || drive->ataDrive->driveId < 0 || param == NULL || buf == NULL)
+        return 0x80010016;
+    ret = func_0000530C(drive);
+    if (ret != 0)
+        return ret;
+    ret = func_00004EFC(drive->ataDrive->driveId, stat);
+    if (ret != 0)
+        goto end;
+    ret = func_00005358(173, drive);
+    if (ret != 0)
+        goto end;
+    drive->ataDrive->byteLimit = sceAtaGetByteLimitCount(param->sectors);
+    ret = 0x80010016;
+    if (drive->ataDrive != NULL) {
+        drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
+        state.unkC = (u32)buf;
+        drive->ataDrive->cmdState->driveStat = stat;
+        ret = sceAtaExecPacketCmd(drive->ataDrive, 1, (u16)drive->ataDrive->byteLimit, 0, 0, 173, param);
+        if (ret == 0) {
+            ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, 4);
+            if (ret == 0) {
+                ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param->sectors);
+                if (ret == 0)
+                    ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param->sectors);
+            }
+        }
+    }
+end:
+    func_00005338(drive, ret);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 sceUmdExecReportCacheCmd(SceUmdDrive *drive, u16 *param, void *buf) {
     volatile SceAtaCmdState state;
     s32 stat;
@@ -5661,7 +6308,48 @@ body:
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/umdman", sceUmdExecSetStreamingCmd);
+static inline s32 umdSetCmdState(SceAtaDrive *ata, volatile SceAtaCmdState *state, void *buf, s32 st) {
+    if (__builtin_expect(ata == NULL, 1))
+        return 0x80010016;
+    ata->cmdState = (SceAtaCmdState *)state;
+    state->unkC = (u32)buf;
+    ata->cmdState->driveStat = st;
+    return 0;
+}
+
+s32 sceUmdExecSetStreamingCmd(SceUmdDrive *drive, u16 *param, void *buf) {
+    volatile SceAtaCmdState state;
+    s32 stat;
+    s32 ret;
+    SceAtaDrive *ata;
+
+    if (drive == NULL || drive->ataDrive == NULL || param == NULL || buf == NULL)
+        return 0x80010016;
+    ret = func_0000530C(drive);
+    if (ret != 0)
+        return ret;
+    func_00004EC8(drive->ataDrive->driveId, &stat);
+    ret = func_00004EFC(drive->ataDrive->driveId, stat);
+    if (ret != 0)
+        goto end;
+    ata = drive->ataDrive;
+    if (ata->unk8 == 0xB0)
+        goto end;
+    ata->protocol = 4;
+    ret = umdSetCmdState(ata, &state, buf, stat);
+    if (ret != 0)
+        goto end;
+    ret = sceAtaExecPacketCmd(ata, 1, 0x8000, 0, 0, 0xB6, param);
+    if (ret != 0)
+        goto end;
+    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param[3]);
+    if (ret != 0)
+        goto end;
+    ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param[3]);
+end:
+    func_00005338(drive, ret);
+    return ret;
+}
 
 s32 sceUmdExecAdjustDataCmd(s32 cmd, SceUmdDrive *drive, u16 *param, void *buf) {
     volatile SceAtaCmdState state;
@@ -5733,11 +6421,70 @@ done:
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman", func_000053F4);
+s32 func_000053F4(SceUmdDrive *drive, void *buf, u32 size) {
+    volatile SceAtaCmdState state;
+    s32 ret;
+
+    if (drive == NULL || drive->ataDrive == NULL || buf == NULL)
+        return 0x80010016;
+    ret = func_0000530C(drive);
+    if (ret != 0)
+        return ret;
+    ret = func_00004EFC(drive->ataDrive->driveId, 1);
+    if (ret != 0)
+        goto end;
+    ret = func_00005358(3, drive);
+    if (ret != 0)
+        goto end;
+    ret = 0x80010016;
+    if (drive->ataDrive != NULL) {
+        drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
+        state.unkC = (u32)buf;
+        drive->ataDrive->cmdState->driveStat = 1;
+        ret = sceAtaExecPacketCmdIE(drive->ataDrive, 1, 0x2000, 0, 0, 3, &size);
+        if (ret == 0) {
+            ret = sceAtaAccessDataPortIE(drive->ataDrive, drive->ataDrive->protocol, 2, size);
+            if (ret == 0)
+                ret = sceAtaCheckPacketCmdCompleteIE(drive->ataDrive, size);
+        }
+    }
+end:
+    func_00005338(drive, ret);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000551C);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00005358);
+s32 func_00005358(s32 cmd, SceUmdDrive *drive) {
+    const SceUmdCmdInfo *p;
+    const SceUmdCmdInfo *e;
+
+    if (drive == NULL) {
+        return 0x80010016;
+found: /* shared exit inside the first if: reproduces the original source */
+        drive->ataDrive->protocol = e->protocol;
+        return 0;
+    }
+    if (cmd >= 0xF0) {
+        u32 i;
+
+        p = D_00010D68;
+        for (i = 0, e = p; i < UMD_VCMD_TABLE_NUM; i++, p++, e++) {
+            if (p->cmd == cmd)
+                goto found;
+        }
+    } else {
+        u32 i;
+
+        /* indexed here, stepped above: reproduces the original source */
+        p = D_00010C90;
+        for (i = 0, e = p; i < UMD_CMD_TABLE_NUM; e++, i++) {
+            if (p[i].cmd == cmd)
+                goto found;
+        }
+    }
+    return 0x8021101D;
+}
 #endif
 
 #if FW_VERSION >= 151
@@ -5863,7 +6610,37 @@ ok:
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION == 151
+s32 func_00005CE4(s32 cmd) {
+    s32 mode = cmd & 0xF;
+    s32 alarm;
+    s32 ret;
+
+    if (mode == 0 || mode > 12)
+        return 0x80211006;
+    if ((sceAtaGetIntrFlag() & 2) != 0 && mode == 10)
+        return 0x80211006;
+    func_0000763C(0xE0073);
+    alarm = func_0000C174(120000000);
+    while ((ret = func_00005BD0()) == 1) {
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            sceKernelClearEventFlag(D_00012C00, ~0x7F0);
+            func_0000C118(alarm);
+            return 0x80211007;
+        }
+        sceKernelDelayThread(80);
+    }
+    func_0000C118(alarm);
+    sceKernelClearEventFlag(D_00012C00, ~0x7F0);
+    __asm__ volatile ("sync");
+    *(s32 *)&D_00012C20 = mode;
+    *(volatile u32 *)0xBDF00010 = mode | 0x100;
+    __asm__ volatile ("sync");
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/umdman", func_00005CE4);
 #endif
 
@@ -6506,7 +7283,50 @@ void func_00007148(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 151 && FW_VERSION < 201
+s32 func_00007184(void) {
+    s32 ret;
+
+    ret = sceKernelRegisterSubIntrHandler(6, 1, func_00008284, &D_00012C20);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceKernelRegisterSubIntrHandler(6, 2, func_000082AC, &D_00012C20);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceKernelRegisterSubIntrHandler(6, 3, func_000082D4, &D_00012C20);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceKernelRegisterSubIntrHandler(6, 4, func_000082FC, &D_00012C20);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceKernelRegisterSubIntrHandler(6, 5, func_00008324, &D_00012C20);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceKernelRegisterSubIntrHandler(6, 6, func_0000834C, &D_00012C20);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = sceKernelRegisterSubIntrHandler(6, 7, func_000073D4, &D_00012C20);
+    if (ret < 0) {
+        return ret;
+    }
+    sceKernelEnableSubIntr(6, 1);
+    sceKernelEnableSubIntr(6, 2);
+    sceKernelEnableSubIntr(6, 3);
+    sceKernelEnableSubIntr(6, 4);
+    sceKernelEnableSubIntr(6, 5);
+    sceKernelEnableSubIntr(6, 6);
+    sceKernelEnableSubIntr(6, 7);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", func_00007184);
 #endif
 
@@ -7262,7 +8082,66 @@ INCLUDE_RODATA("nonmatchings/umdman", D_0000FC98);
 
 INCLUDE_RODATA("nonmatchings/umdman", D_0000FCB0);
 
-INCLUDE_ASM("nonmatchings/umdman", func_00008304);
+s32 func_00008304(s32 cmd, SceUmdDrive *drive, void *param) {
+    s32 ret;
+
+    switch (cmd) {
+    case 0xF0:
+        ret = func_00008A3C(drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xF1:
+        ret = func_0000B308(drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xF2:
+        ret = func_0000879C(drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xF3:
+        ret = func_0000AFF0(drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xF4:
+        ret = func_0000AF24(drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xF5:
+    case 0xFA:
+    case 0xFB:
+        ret = func_000085D8(cmd, drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xF6:
+    case 0xF7:
+    case 0xF8:
+        ret = func_0000896C(cmd, drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xF9:
+        ret = func_0000B3F4(drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0xFC:
+    case 0xFD:
+        ret = func_000086D0(cmd, drive, param);
+        if (ret != 0)
+            return ret;
+        break;
+    default:
+        Kprintf(D_0000FC98, D_0000FCB0, "_sceUmdManLPNCreateCmd", cmd);
+        return 0x8021101D;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
@@ -7924,7 +8803,28 @@ s32 func_00009F58(void) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000A024);
+s32 func_0000A024(void) {
+    if (sceAtaGetIntrStateFlag() & 4) {
+        func_0000D2DC(0);
+        func_0000A344();
+        return 0;
+    }
+    if (__builtin_expect(likely(func_0000B620() != 0), 1)) {
+        sceAtaSetIntrStateFlag(2);
+        func_0000DBC0(2, -1);
+    } else {
+        if (func_00009CAC() == 1)
+            sceUmdManLPNNegateWakeup();
+        sceAtaSetIntrStateFlag(1);
+        func_0000BA48(0);
+        func_0000D2DC(0);
+        sceUmdClearDriveStatus(0x36);
+        func_000002AC(1);
+        sceUmdSetErrorStatus(0x80210003);
+        func_0000DBC0(1, -1);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000A0EC);
 
@@ -8044,7 +8944,21 @@ void func_0000A64C(void) {
     D_00019AB0.unk8 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000A664);
+s32 func_0000A664(s32 arg0) {
+    s32 ret = 0x80010016;
+    u8 info[0x20];
+    volatile UmdCbSlot *slot = &D_00019AB0;
+
+    if (slot->unk8 != 0) {
+        u32 oldGp = pspSetGp(slot->unk0);
+
+        ret = ((s32 (*)(s32, s32, void *))slot->unk8)(arg0, slot->unk4, info);
+        pspSetGp(oldGp);
+        if (ret >= 0)
+            func_0000A6F0(info);
+    }
+    return ret;
+}
 
 void func_0000A6E4(s32 arg0) {
     D_00019ABC = arg0;
@@ -8069,15 +8983,41 @@ u32 sceUmdManGetIntrStateFlag(void) {
     return sceAtaGetIntrStateFlag();
 }
 
-s32 func_0000BFF0(u32 flag) {
-    return sceAtaSetIntrStateFlag(flag);
+void func_0000BFF0(u32 flag) {
+    sceAtaSetIntrStateFlag(flag);
 }
 
 void func_0000A760(void) {
     sceAtaClearIntrStateFlag();
 }
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000A77C);
+static inline s32 enableLeptonAliveIntr(void) {
+    s32 intr;
+    s32 ret;
+
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceKernelEnableSubIntr(4, 0x18);
+    if (ret < 0)
+        Kprintf(&D_0000FF50, &D_0000FDB0, D_000100BC, ret);
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
+
+s32 func_0000A77C(void) {
+    s32 ret;
+
+    ret = func_0000A2EC();
+    if (ret < 0) {
+        Kprintf("%sERROR: %s: _sceUmdManEnableUMDDetectIntr(%x)\n", &D_0000FDB0, "_sceUmdManGpioIntrStart", ret);
+        return ret;
+    }
+    ret = enableLeptonAliveIntr();
+    if (ret < 0) {
+        Kprintf(&D_000100DC, &D_0000FDB0, "_sceUmdManGpioIntrStart", ret);
+        return ret;
+    }
+    return ret;
+}
 
 void sceUmdManCancelAlarm(s32 arg0) {
     s32 temp_a0;
@@ -9142,7 +10082,37 @@ s32 func_0000D2E8(void) {
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000D330);
 
-INCLUDE_ASM("nonmatchings/umdman", func_0000D850);
+s32 func_0000D850(void) {
+    SceUmdDrive *drive;
+    s32 alarm;
+    s32 ret;
+
+    drive = sceUmdManGetUmdDrive(0);
+    if (drive == NULL)
+        return 0x80010016;
+    alarm = sceUmdManSetAlarm(40000000);
+    for (;;) {
+        if (sceUmdManMediaPresent(0) == 0) {
+            drive->unk10 = 0x20;
+            drive->unkC = 0x10;
+            sceAtaWaitBusBusyIE();
+            (void)*(volatile u8 *)0xBD70000E;
+            ret = 0x802110A0;
+            sceAtaDoSoftResetBit();
+            break;
+        }
+        ret = 0x8001006E;
+        if (sceUmdManGetCommandTimerFlag() == 1)
+            break;
+        ret = sceUmdExecSetLockLengthCmd(drive, 0x40);
+        if (ret == 0)
+            break;
+        sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        sceKernelDelayThread(1000);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/umdman", func_0000D944);
 
@@ -9683,7 +10653,14 @@ void func_0000FB08(void) {
 }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 151 && FW_VERSION < 201
+s32 func_0000FB38(void) {
+    func_0000BFF0(0x20);
+    return sceKernelSetEventFlag(D_00019C74, 1);
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", func_0000FB38);
 #endif
 

@@ -163,9 +163,7 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043B90);
 
 #if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043B98);
-#endif
 
-#if FW_VERSION == 100
 extern const char D_00043BC8[0xC] = "IN_time: ";
 extern const char D_00043BD4[0xC] = "OUT_Time:";
 
@@ -173,13 +171,7 @@ extern "C" void func_00029288(s32 arg0, s32 arg1) {
     func_000290E0((s32) D_00043BC8, arg1 + 0x24);
     func_000290E0((s32) D_00043BD4, arg1 + 0x2C);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029288);
-#endif
-
-#if FW_VERSION < 201
 void func_000292CC(s32 arg0, s32 arg1) {
     func_000290E0((s32)"mark_time_stamp:", arg1 + 0xC);
 }
@@ -187,16 +179,16 @@ void func_000292CC(s32 arg0, s32 arg1) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B4A4);
-
-s32 func_0002B548(VideoDemuxObj *arg0) {
-    return arg0->unk304;
-}
 #endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A9E4);
+#endif
 
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002AA88);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 func_0002B548(VideoDemuxObj *arg0) {
+    return arg0->unk304;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -211,7 +203,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029320);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B614);
+s32 func_000294E0(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002E344)(a + 1); *a = r; if (r) return r; return 0; }
 #endif
 
 #if FW_VERSION < 201
@@ -741,7 +733,9 @@ void Mp4PlaylistMgr::Method_29EAC(void **a1) {
 }
 
 s32 func_00029F40(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002EAE0)(a + 1); *a = r; if (r) return r; return 0; }
+#endif
 
+#if FW_VERSION < 201
 struct PsLL;
 extern "C" {
     s32 func_0002EC84(void *, s32, void *);
@@ -767,13 +761,7 @@ extern "C" s32 func_00029F7C(s32 *obj, u8 *a1) {
 done:
     return *obj;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029F7C);
-#endif
-
-#if FW_VERSION < 201
 s32 func_0002A050(Mp4PlaylistObj *arg0) {
     s32 temp_a1;
     s32 var_a1;
@@ -1370,9 +1358,7 @@ extern "C" s32 func_0002ADCC(PsLL *l, s32 v) {
     l->count = q + 1;
     return q;
 }
-#endif
 
-#if FW_VERSION == 100
 extern const char D_00043EE4[60] = "T CItemList<T>::Remove(int) [with T = TEpMap*]";
 
 extern "C" s32 func_0002AE50(struct PsLL *l, s32 i) {
@@ -1404,13 +1390,7 @@ extern "C" s32 func_0002AE50(struct PsLL *l, s32 i) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002AE50);
-#endif
-
-#if FW_VERSION < 201
 void func_0002AF20(s32 **arg0) {
     *arg0 = &D_00043F20;
 }

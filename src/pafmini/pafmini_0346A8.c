@@ -14744,8 +14744,46 @@ extern "C" void func_00067390(S_00067390 *t) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00067390);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Pair8_691E4 { u32 a, b; };
+extern "C" void func_00050844(V_00050844 *, s32);
+
+extern "C" void func_000691E4(V_00050844 *arr, s32 newSize) {
+    if (newSize < arr->n) {
+        s32 cap = arr->cap;
+        while (arr->n > newSize) {
+            arr->n--;
+            if (arr->n < cap - 20) {
+                cap -= 10;
+            }
+        }
+        if (arr->cap != cap) {
+            func_00050844(arr, cap);
+        }
+    } else if (newSize > arr->n) {
+        s32 cap = arr->cap;
+        while (cap < newSize) {
+            cap += 10;
+        }
+        if (arr->cap != cap) {
+            func_00050844(arr, cap);
+        }
+        Pair8_691E4 def;
+        s32 i;
+        for (i = arr->n; i < newSize; i++) {
+            Pair8_691E4 *p = &((Pair8_691E4 *)arr->d)[i];
+            if (p != NULL) {
+                *p = def;
+            }
+        }
+        arr->n = newSize;
+    }
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_000691E4);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 struct Pair_6751C_150 { void *a; void *b; };

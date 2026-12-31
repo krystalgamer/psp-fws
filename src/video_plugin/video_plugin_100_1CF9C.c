@@ -166,15 +166,15 @@ extern "C" void func_0001DB58(Class_00043250 *t, u32 flags) {
     if (flags & 1)
         func_00036F68((s32)&t->m40);
     if (flags & 2)
-        func_00028A20((s32)t + 0x178);
+        func_00028A20((s32)t + (0x178 + LAYOUT_103_P20 + LAYOUT_150_M20));
     if (flags & 4)
-        func_00036164((s32)t + 0x200);
+        func_00036164((s32)t + (0x200 + LAYOUT_103_P24 + LAYOUT_150_M24));
     if (flags & 8)
-        func_000279F0((s32)t + 0x29C);
+        func_000279F0((s32)t + (0x29C + LAYOUT_103_P32 + LAYOUT_150_M32));
     if (flags & 0x10)
-        func_0003563C((s32)t + 0x410);
+        func_0003563C((s32)t + (0x410 + LAYOUT_103_P36 + LAYOUT_150_M36));
     if (flags & 0x20)
-        func_00026F88((s32)t + 0x550);
+        func_00026F88((s32)t + (0x550 + LAYOUT_103_P56 + LAYOUT_150_M56));
     if (flags & 0x40)
         func_0003A028((s32)t->m764);
 }
@@ -1053,7 +1053,7 @@ s32 Class_00043250::GetPos(s32 *outA, s32 *outB) {
     Tbl4 tbl = D_000431E0;
     if (outA == 0 || outB == 0) return 1;
     Class_00043250_Sub *sub = self->sub40();
-    switch (*(s32 *)((u8 *)sub + 0x60)) {
+    switch (*(s32 *)((u8 *)sub + (0x60 + LAYOUT_103_P12))) {
     case 0:
         switch (func_000378D4(sub)) {
         case 0:
@@ -1108,7 +1108,7 @@ extern "C" void func_00028D60(void *, s32);
 
 #if FW_VERSION == 100
 extern "C" void func_0001F6C0(Cls1F6C0 *a0, Blk28 b) {
-    if (b.w[8] != -1) func_00028D60((char *)a0 + 0x178, b.w[8] != 0);
+    if (b.w[8] != -1) func_00028D60((char *)a0 + (0x178 + LAYOUT_103_P20 + LAYOUT_150_M20), b.w[8] != 0);
     a0->v68(-1, b.w[9], 0, 2, &b);
 }
 
@@ -1147,7 +1147,7 @@ public:
     virtual s32 v60();
 };
 struct Obj1F784 {
-    u8 pad0[0x40];
+    u8 pad0[0x40 + LAYOUT_103_P120 + LAYOUT_150_M120];
     u8 m40[0x728];
     Sub768 *p768;
     u8 pad76C[0x1B0];
@@ -1196,7 +1196,7 @@ public:
     virtual void v14(s32, u32);
 };
 struct Obj1F890 {
-    u8 pad0[0x40];
+    u8 pad0[0x40 + LAYOUT_103_P120 + LAYOUT_150_M120];
     u8 m40[0x724];
     Sub764 *p764;
     Sub768 *p768;
@@ -1349,6 +1349,7 @@ void func_0001FC48(s32 arg0) {
 }
 
 // symbol: func_0001FC64
+
 s32 Class_00043250::Method_1FC64(Out1FC64 *out) {
     if (out == NULL) {
         return 1;
@@ -1660,6 +1661,7 @@ s32 func_00020300(s32 arg0) {
 
 
 // symbol: func_00020308
+
 s32 Class_00043250::Method_20308(Out20308 *out) {
     HdlInfo10 info;
     s32 ret = this->m764->v10(&info);
@@ -1678,6 +1680,7 @@ s32 Class_00043250::Method_20308(Out20308 *out) {
 }
 
 // symbol: func_000203A0
+
 s32 Class_00043250::Method_203A0(Out20308 *out) {
     HdlInfo10 info;
     s32 ret = this->m764->v11(&info);
@@ -1696,6 +1699,7 @@ s32 Class_00043250::Method_203A0(Out20308 *out) {
 }
 
 // symbol: func_00020438
+
 s32 Class_00043250::Method_20438(Out20308 *out) {
     s32 ret;
     HdlInfo12 info;
@@ -1798,13 +1802,13 @@ extern "C" s32 func_00020634(u8 *a, struct Blk34 *b) {
 extern "C" s32 func_000206DC(char *a0, s32 *a1) {
     s32 *s = a1;
     register s32 t0 __asm__("$5") = s[0]; /* stand-in */
-    *(s32 *)(a0 + 0x90C) = t0;
-    *(s32 *)(a0 + 0x910) = s[1];
-    *(s32 *)(a0 + 0x914) = s[2];
-    register char *vt __asm__("$7") = **(char ***)(a0 + 0x764); /* stand-in */
-    (*(void (**)(char *))(vt + 0x44))(*(char **)(a0 + 0x764));
-    (*(void (**)(char *, s32))(**(char ***)(a0 + 0x764) + 0x48))(*(char **)(a0 + 0x764), *(s32 *)(a0 + 0x910));
-    (*(void (**)(char *, s32))(**(char ***)(a0 + 0x764) + 0x4C))(*(char **)(a0 + 0x764), *(s32 *)(a0 + 0x914));
+    *(s32 *)(a0 + (0x90C + LAYOUT_103_P120 + LAYOUT_150_P12)) = t0;
+    *(s32 *)(a0 + (0x910 + LAYOUT_103_P120 + LAYOUT_150_P12)) = s[1];
+    *(s32 *)(a0 + (0x914 + LAYOUT_103_P120 + LAYOUT_150_P12)) = s[2];
+    register char *vt __asm__("$7") = **(char ***)(a0 + (0x764 + LAYOUT_103_P60 + LAYOUT_150_P12)); /* stand-in */
+    (*(void (**)(char *))(vt + (0x44 + LAYOUT_103_P4 + LAYOUT_150_P4)))(*(char **)(a0 + (0x764 + LAYOUT_103_P60 + LAYOUT_150_P12)));
+    (*(void (**)(char *, s32))(**(char ***)(a0 + (0x764 + LAYOUT_103_P60 + LAYOUT_150_P12)) + (0x48 + LAYOUT_103_P4 + LAYOUT_150_P4)))(*(char **)(a0 + (0x764 + LAYOUT_103_P60 + LAYOUT_150_P12)), *(s32 *)(a0 + (0x910 + LAYOUT_103_P120 + LAYOUT_150_P12)));
+    (*(void (**)(char *, s32))(**(char ***)(a0 + (0x764 + LAYOUT_103_P60 + LAYOUT_150_P12)) + (0x4C + LAYOUT_103_P4 + LAYOUT_150_P4)))(*(char **)(a0 + (0x764 + LAYOUT_103_P60 + LAYOUT_150_P12)), *(s32 *)(a0 + (0x914 + LAYOUT_103_P120 + LAYOUT_150_P12)));
     return 0;
 }
 
@@ -2182,14 +2186,58 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00021438);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001F590);
+s32 Class_00043250::GetPos(s32 *outA, s32 *outB) {
+    Class_00043250 *self = this;
+    Tbl4 tbl = D_000431E0;
+    if (outA == 0 || outB == 0) return 1;
+    Class_00043250_Sub *sub = self->sub40();
+    switch (*(s32 *)((u8 *)sub + (0x60 + LAYOUT_103_P12))) {
+    case 0:
+        switch (func_000378D4(sub)) {
+        case 0:
+            *outA = 2;
+            *outB = 1;
+            break;
+        case 2:
+            *outA = 3;
+            *outB = tbl.w[func_000378F0(sub)];
+            break;
+        case 3:
+            *outA = -3;
+            *outB = tbl.w[func_000378F0(sub)];
+            break;
+        }
+        break;
+    case 1:
+        *outB = 1;
+        *outA = 1;
+        break;
+    case 2:
+    case 3:
+        *outB = 1;
+        *outA = 0;
+        break;
+    }
+    return 0;
+}
 
 s32 func_0001F6B8(s32 arg0) {
     return 0;
 }
+#endif
 
+#if FW_VERSION == 103
+extern "C" void func_0001F6C0(Cls1F6C0 *a0, Blk28 b) {
+    if (b.w[8] != -1) func_00028D60((char *)a0 + (0x178 + LAYOUT_103_P20 + LAYOUT_150_M20), b.w[8] != 0);
+    a0->v68(-1, b.w[9], 0, 2, &b);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001F6C0);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0001F764(s32 arg0) {
     return 0;
 }
@@ -2229,41 +2277,6 @@ s32 func_0001FB58(s32 arg0) {
     func_0002C61C(arg0 + 0x7B4);
     return 0;
 }
-
-s32 func_0002258C(VideoCoreFlag *arg0) {
-    arg0->unk858 = 1;
-    func_0002E758((VideoStateObj *)((u8 *)arg0 + (0x7BC + LAYOUT_250_P592)), 1U);
-    return 0;
-}
-
-s32 func_0001FB78(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
-    s32 var_a0;
-    VideoCoreSlots *temp_v0;
-
-    temp_v0 = (VideoCoreSlots *)((arg1 * 0xC) + arg0);
-    var_a0 = 1;
-    if (arg1 < 3U) {
-        var_a0 = 0;
-        temp_v0->slots[0].unk4 = arg1;
-        temp_v0->slots[0].unk0 = arg2;
-        temp_v0->slots[0].unk8 = arg3;
-    }
-    return var_a0;
-}
-
-s32 func_000225EC(s32 arg0, s32 arg1) {
-    void **temp_a0;
-
-    ((VideoCoreState *)arg0)->unk9B8 = arg1;
-    func_0003847C((VideoStateObj *)(arg0 + 0x44), arg1);
-    temp_a0 = ((VideoCoreEngine *)arg0)->unk7AC;
-    ((M2C_UNK (*)(void **, s32))((VideoPluginVt *)(*temp_a0))->fn6C)(temp_a0, arg1);
-    return 0;
-}
-
-void func_0001FBD0(s32 arg0, s32 arg1) {
-    func_0003B950(arg0 + 0x44, arg1);
-}
 #endif
 
 #if FW_VERSION == 103
@@ -2288,17 +2301,52 @@ s32 func_0001FB58(s32 arg0) {
     func_0002C61C(arg0 + 0x7A8);
     return 0;
 }
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00021D90);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001FB78);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00021DF0);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001FBD0);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+s32 func_0002258C(VideoCoreFlag *arg0) {
+    arg0->unk858 = 1;
+    func_0002E758((VideoStateObj *)((u8 *)arg0 + ((0x7BC + LAYOUT_103_M12 + LAYOUT_150_P12) + LAYOUT_250_P592)), 1U);
+    return 0;
+}
+
+s32 func_0001FB78(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
+    s32 var_a0;
+    VideoCoreSlots *temp_v0;
+
+    temp_v0 = (VideoCoreSlots *)((arg1 * 0xC) + arg0);
+    var_a0 = 1;
+    if (arg1 < 3U) {
+        var_a0 = 0;
+        temp_v0->slots[0].unk4 = arg1;
+        temp_v0->slots[0].unk0 = arg2;
+        temp_v0->slots[0].unk8 = arg3;
+    }
+    return var_a0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000225EC(s32 arg0, s32 arg1) {
+    void **temp_a0;
+
+    ((VideoCoreState *)arg0)->unk9B8 = arg1;
+    func_0003847C((VideoStateObj *)(arg0 + 0x44), arg1);
+    temp_a0 = ((VideoCoreEngine *)arg0)->unk7AC;
+    ((M2C_UNK (*)(void **, s32))((VideoPluginVt *)(*temp_a0))->fn6C)(temp_a0, arg1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00021DF0);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void func_0001FBD0(s32 arg0, s32 arg1) {
+    func_0003B950(arg0 + 0x44, arg1);
+}
+
 void func_0001FBEC(s32 arg0) {
     func_00038384(arg0 + (PAF_BASE_SIZE + 0x8));
 }
@@ -2601,13 +2649,17 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_000234A0);
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00023548_v150);
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00023718);
+extern "C" s32 func_00023718(void) {
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_000234B8);
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00023688);
+extern "C" s32 func_00023688(void) {
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -2617,7 +2669,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00022C90);
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00022D38);
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00022F08);
+extern "C" s32 func_00022F08(void) {
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -2638,11 +2692,13 @@ s32 func_00020A68(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_00023740(s32 arg0) {
     ((Class_00043250_2 *) (arg0 - 0x40))->Class_00043250_2::~Class_00043250_2();
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00020A70(s32 arg0) {
     ((Class_00043250_2 *) (arg0 - 0x3C))->Class_00043250_2::~Class_00043250_2();
 }
@@ -2657,8 +2713,6 @@ void func_00020AA8(s32 arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00022F30);
-
 void func_00020A70(s32 arg0) {
     func_0001D18C(arg0 - 0x3C);
 }

@@ -143,7 +143,7 @@
   "scePower_driver_680860E3": "s32 scePower_driver_680860E3(void);",
   "scePower_driver_A4E93389": "void scePower_driver_A4E93389(s32 arg0, s32 arg1, s32 arg2);",
   "scePower_driver_CA3D34C1": "s32 scePower_driver_CA3D34C1(s32 arg0);",
-  "scePower_driver_D6D016EF": "#if FW_VERSION == 102 || FW_VERSION == 103\ns32 scePower_driver_D6D016EF(s32 arg0);\n#else\nvoid scePower_driver_D6D016EF(s32 arg0);\n#endif",
+  "scePower_driver_D6D016EF": "#if FW_VERSION >= 102 && FW_VERSION <= 152\ns32 scePower_driver_D6D016EF(s32 arg0);\n#else\nvoid scePower_driver_D6D016EF(s32 arg0);\n#endif",
   "scePower_driver_EBD177D6": "void scePower_driver_EBD177D6(s32 arg0, s32 arg1, s32 arg2);",
   "scePower_driver_F06B96D4": "s32 scePower_driver_F06B96D4(s32 arg0);",
   "sceSysconIsLowBattery": "u32 sceSysconIsLowBattery(void);",

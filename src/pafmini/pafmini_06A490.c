@@ -937,7 +937,7 @@ void func_00086344(struct PafWidgetLayout *arg0) {
     if (temp_v0 == 0) {
 
     } else {
-        func_00098A18(temp_v0);
+        func_00098A18((struct PafXmAppear *) temp_v0);
     }
 }
 #endif

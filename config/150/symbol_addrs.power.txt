@@ -213,3 +213,5 @@ _scePowerUnlock = 0x00001FEC; // type:func
 _scePowerBatteryThread = 0x00003220; // type:func
 D_000040A4 = 0x00004E0C;
 D_000040A0 = 0x00004E08;
+g_PowerHandler = 0x00004CF0;
+g_Resume = 0x00005040;

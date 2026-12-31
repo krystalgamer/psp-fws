@@ -47,17 +47,16 @@ s32 module_stop(void) {
 
 #if FW_VERSION < 201
 extern "C" {
-void sceVshCommonUtil_5A3449D5(void *);
+s32 sceVshCommonUtil_5A3449D5(s32 *);
+s32 vshRegSysconfGetParentalLockLevel(s32 *);
+s32 sceVshCommonUtil_B296D591(u32 *, u32 *, u32 *, u32 *);
 s32 func_000078EC(s32);
 s32 func_00007EE4(void *);
+s32 func_00008FDC(void *);
 s32 func_000095DC(s32);
 void func_00000D9C(void *, void *);
 void *memset(void *, int, u32);
 }
-
-extern s32 D_000115CC;
-extern s32 D_000115D0;
-extern s32 D_000115D4;
 
 struct VAlloc015C { ~VAlloc015C() {} };
 struct VStr015C : public VStr {
@@ -73,16 +72,18 @@ struct Class_00011890 {
     virtual ~Class_00011890() {}
 };
 
-struct GameThumb : public Class_00011890 {
-    virtual ~GameThumb();
+/* the class names decide the order gcse puts the vtable addresses in; these three give the original's
+   registers in 1.00-1.50 (func_0000015C) */
+struct GameTexture : public Class_00011890 {
+    virtual ~GameTexture();
     s32 unk04;
     long unk08;
     paf::SurfaceRCPtr<paf::Surface> tex;
-    GameThumb() : unk04(0), unk08(0), tex(0) {}
+    GameTexture() : unk04(0), unk08(0), tex(0) {}
 };
 
-struct Class_00011870 : public Class_00011890 {
-    virtual ~Class_00011870();
+struct GameFocusData : public Class_00011890 {
+    virtual ~GameFocusData();
     s32 unk04;
     s32 unk08;
     s32 unk0C;
@@ -90,21 +91,27 @@ struct Class_00011870 : public Class_00011890 {
     paf::MiconRCPtr<Mp_00000AA8> icon1;
     paf::SurfaceRCPtr<paf::Surface> tex0;
     paf::SurfaceRCPtr<paf::Surface> tex1;
-    Class_00011870() : unk04(0), unk08(0), unk0C(0), icon0(0), icon1(0), tex0(0), tex1(0) {}
+    GameFocusData() : unk04(0), unk08(0), unk0C(0), icon0(0), icon1(0), tex0(0), tex1(0) {}
 };
 
-struct GameInfo {
-    virtual ~GameInfo();
+struct GameContent {
+    virtual ~GameContent();
     s32 id;
     s32 unk08;
-    GameThumb a;
-    Class_00011870 b;
+    GameTexture a;
+    GameFocusData b;
     VStr015C name;
     u8 buf48[0x58];
-    u8 bufA0[0xF8];
-    GameInfo(s32 i, const char *s) : id(i), unk08(0), a(), b(), name(s) {
+#if FW_VERSION >= 102
+    u8 bufA0[0x58];
+#endif
+    GameSfoInfo sfo;
+    GameContent(s32 i, const char *s) : id(i), unk08(0), a(), b(), name(s) {
         memset(buf48, 0, 0x58);
-        memset(bufA0, 0, 0xF8);
+#if FW_VERSION >= 102
+        memset(bufA0, 0, 0x58);
+#endif
+        memset(&sfo, 0, sizeof(sfo));
     }
 };
 
@@ -116,18 +123,29 @@ struct PageCb015C {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 extern "C" s32 func_0000015C(s32 *out) {
-    sceVshCommonUtil_5A3449D5(&D_000115CC);
-    if (D_000115D4 != 0) {
-        if (D_000115D0 == ((PageCb015C *) D_0001157C.unk10)->fn64() && D_000115B0.unk04 == 2) {
+#if FW_VERSION == 100
+    sceVshCommonUtil_5A3449D5(&GP_LOCK_LEVEL);
+#else
+#if FW_VERSION < 150
+    vshRegSysconfGetParentalLockLevel(&GP_LOCK_LEVEL);
+#else
+    sceVshCommonUtil_5A3449D5(&GP_LOCK_LEVEL);
+#endif
+    if (GP_LOCK_LEVEL < 0) {
+        GP_LOCK_LEVEL = 0;
+    }
+#endif
+    if (GP_SCANNED != 0) {
+        if (GP_LAST_MEDIA == ((PageCb015C *) D_0001157C.unk10)->fn64() && D_000115B0.unk04 == 2) {
             *out = D_000115B0.unk08;
             return 0;
         }
     } else {
-        D_000115D4 = 1;
+        GP_SCANNED = 1;
     }
-    D_000115D0 = ((PageCb015C *) D_0001157C.unk10)->fn64();
+    GP_LAST_MEDIA = ((PageCb015C *) D_0001157C.unk10)->fn64();
     D_000115B0.Reset();
     D_000115B0.unk04 = 1;
     if (((PageCb015C *) D_0001157C.unk10)->fn5C() == 0) {
@@ -138,19 +156,42 @@ extern "C" s32 func_0000015C(s32 *out) {
         *out = 0;
         return 0;
     }
+#if FW_VERSION < 103
     if (func_00007EE4(out) != 0) {
         return -1;
     }
+#else
+#if FW_VERSION == 103
+    if (vsh::GetMsInfo(&D_00012194, &D_00012198, 0, 0) < 0) {
+#elif FW_VERSION < 152
+    if (sceVshCommonUtil_B296D591(&D_00012A84, &D_00012A88, 0, 0) < 0) {
+#else
+    if (sceVshCommonUtil_B296D591(&D_00012A64_v152, &D_00012A68_v152, 0, 0) < 0) {
+#endif
+        return -1;
+    }
+#if FW_VERSION == 103
+    if (func_00007EE4(out) != 0) {
+#else
+    if (func_00008FDC(out) != 0) {
+#endif
+        return -2;
+    }
+#endif
     if (*out == 0) {
         return 0;
     }
     if (func_000095DC(1) != 0) {
+#if FW_VERSION < 103
         return -2;
+#else
+        return -3;
+#endif
     }
     for (s32 i = 0; i < *out; i++) {
         void *str = 0;
         func_000093B4(i, &str);
-        GameInfo *item = new GameInfo(i, (const char *) str);
+        GameContent *item = new GameContent(i, (const char *) str);
         Class_00011F38 *mgr = &D_000115B0;
         func_00000D9C(&mgr->list, &item);
     }
@@ -286,7 +327,13 @@ void func_00000458(void) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/game_plugin", func_00000544);
+/* the exit callback: starts the selected entry and tells the host */
+void func_00000544(void) {
+    vsh_B55C095C(D_000115D8);
+    if (D_00012A70 != 0) {
+        ((void (*)(s32, s32)) D_00012A70)(0, D_00012A74);
+    }
+}
 
 s32 func_00000588(s32 arg0) {
     func_000074E0(&D_0001157C, arg0);

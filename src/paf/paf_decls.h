@@ -2108,7 +2108,7 @@ struct Unk_D_001A7EE0 {
     s32 (*unkDC)(void *, const char *, const char *);
     s32 (*unkE0)(void *, s32);
     M2C_UNK (*unkE4)(void *, s32, s32, s32, M2C_UNK);
-    u8 padE8[0x4];
+    s32 (*seek)(void *, s32, s32, s32);
     s32 (*unkEC)(void *, s32);
 };
 
@@ -6517,7 +6517,15 @@ struct PafImeEngine {
     u16 unk42A2;
     u16 unk42A4;
     u16 unk42A6;
-    u8 pad42A8[0x08];
+    union {
+        u8 pad42A8[0x08];
+        struct {
+            s16 unk42A8;
+            s16 unk42AA;
+            s16 unk42AC;
+            s16 unk42AE;
+        };
+    };
     u8 *unk42B0;
     s16 unk42B4;
     u16 unk42B6;
