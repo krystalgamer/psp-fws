@@ -2216,11 +2216,7 @@ static const char kEc18Slash[] = "\\";
 static const char kEc18Empty[4] = "";
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/fatmsmod_prfile_api", D_00024DAC);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 static const char kEc18Slash[];
 static const char kEc18Empty[];
 
@@ -2440,10 +2436,6 @@ s32 func_0000EC18(s8 drive, char *label) {
 
 static const char kEc18Slash[] = "\\";
 static const char kEc18Empty[4] = "";
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_0000EC18);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
@@ -6291,10 +6283,6 @@ void func_00013E3C(void) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00013E3C);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/fatmsmod_prfile_api", D_00024DBC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
