@@ -616,7 +616,10 @@ INCLUDE_ASM("nonmatchings/vshmain_d2", func_0001296C);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_000129AC);
+extern "C" void func_0001296C(VMap *m);
+extern "C" void func_000129AC(VMap *m) {
+    func_0001296C(m);
+}
 #endif
 
 #if FW_VERSION == 102
@@ -679,7 +682,11 @@ struct VshJob {
     s32 c;
 };
 struct VmRegDir {
+#if FW_VERSION >= 150
+    s32 unk0[8];
+#else
     s32 unk0[4];
+#endif
 };
 extern "C" {
 extern const char D_0002AEBC[], D_0002AED4[];
@@ -759,7 +766,7 @@ void func_000109A8(s32, s32) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00010CE8(VshJob *job, s32) {
     if (job->unk0) {
         job->a = (s32) paf::Image::Open(D_0002AEE8, 0, (paf::ImageFormat) 0, 0, 0);
@@ -810,10 +817,6 @@ s32 func_00010CE8(VshJob *job, s32) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00010CE8);
 #endif
 
 #if FW_VERSION < 201
@@ -1177,75 +1180,41 @@ void func_00012010(void) {
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_0001418C);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_0001418C(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
-
-void func_00020FC4(const paf::SurfaceRCPtr<paf::Surface> &tex, const u16 *s1, const u16 *s2) {
-    paf::PhWidget *icon, *text1, *text2;
-
-    D_000308BC->PageOpen(D_0002AD58, 0, 0);
-    icon = (paf::PhWidget *) D_000308BC->FindWidget((const char *) &D_00018CA0);
-    text1 = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B250);
-    text2 = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B268);
-    text2->SetCallBack(0x2000C, func_0001418C, 0);
-    icon->SetTexture(tex, 0);
-    {
-        Str_0000F020 s;
-        s = s1;
-        text1->vfuncB0(&s, 0);
-    }
-    {
-        Str_0000F020 s;
-        s = s2;
-        text2->vfuncB0(&s, 0);
-    }
-    if (D_0001AA00 == 0) {
-        paf::PhWidget *bg = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B274);
-        float r, g, b;
-        func_000113C8(&r, &g, &b, 0);
-        bg->SetColor(vec4(r, g, b, 1.0f));
-        D_000308BC->PlayAnimSequence(bg, D_0002B27C);
-        func_00020E2C(0, 100.0f);
-    }
-    D_0001AA00 = 1;
-}
-#endif
-
-#if FW_VERSION == 102
-extern "C" void func_0001418C(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
-
-void func_00020FC4(const paf::SurfaceRCPtr<paf::Surface> &tex, const u16 *s1, const u16 *s2) {
-    paf::PhWidget *icon, *text1, *text2;
-
-    D_000308BC->PageOpen(D_0002AD58, 0, 0);
-    icon = (paf::PhWidget *) D_000308BC->FindWidget((const char *) &D_00018CA0);
-    text1 = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B250);
-    text2 = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B268);
-    text2->SetCallBack(0x2000C, func_0001418C, 0);
-    icon->SetTexture(tex, 0);
-    {
-        Str_0000F020 s;
-        s = s1;
-        text1->vfuncB0(&s, 0);
-    }
-    {
-        Str_0000F020 s;
-        s = s2;
-        text2->vfuncB0(&s, 0);
-    }
-    if (D_0001AA00 == 0) {
-        paf::PhWidget *bg = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B274);
-        float r, g, b;
-        func_000113C8(&r, &g, &b, 0);
-        bg->SetColor(vec4(r, g, b, 1.0f));
-        D_000308BC->PlayAnimSequence(bg, D_0002B27C);
-        func_00020E2C(0, 100.0f);
-    }
-    D_0001AA00 = 1;
-}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
+void func_00020FC4(const paf::SurfaceRCPtr<paf::Surface> &tex, const u16 *s1, const u16 *s2) {
+    paf::PhWidget *icon, *text1, *text2;
+
+    D_000308BC->PageOpen(D_0002AD58, 0, 0);
+    icon = (paf::PhWidget *) D_000308BC->FindWidget((const char *) &D_00018CA0);
+    text1 = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B250);
+    text2 = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B268);
+    text2->SetCallBack(0x2000C, func_0001418C, 0);
+    icon->SetTexture(tex, 0);
+    {
+        Str_0000F020 s;
+        s = s1;
+        text1->vfuncB0(&s, 0);
+    }
+    {
+        Str_0000F020 s;
+        s = s2;
+        text2->vfuncB0(&s, 0);
+    }
+    if (D_0001AA00 == 0) {
+        paf::PhWidget *bg = (paf::PhWidget *) D_000308BC->FindWidget(D_0002B274);
+        float r, g, b;
+        func_000113C8(&r, &g, &b, 0);
+        bg->SetColor(vec4(r, g, b, 1.0f));
+        D_000308BC->PlayAnimSequence(bg, D_0002B27C);
+        func_00020E2C(0, 100.0f);
+    }
+    D_0001AA00 = 1;
+}
+
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_00014450);
 #endif
 
@@ -1957,20 +1926,58 @@ void func_0001349C(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_000134A4);
+/* file-scope state of this TU; the date and the strings are constructed (and the strings destroyed) by its static initialization */
 
-void func_0001354C(void) {
-    func_000134A4(1, 0xFFFF);
-}
-
-void func_0001356C(void) {
-    func_000134A4(0, 0xFFFF);
-}
+#if FW_VERSION >= 102 && FW_VERSION < 150
+paf::DateTime D_0001DF44;
+s32 D_0001DF54;
+s32 D_0001DF58;
 #endif
 
-#if FW_VERSION == 100
-/* constructed and destroyed by this TU's static initialization */
+#if FW_VERSION == 103
+s32 D_0001E20C;
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 D_0001DF5C;
+void **D_0001DF60;
+s32 D_0001DF64;
+s32 D_0001DF68;
+void **D_0001DF6C;
+s32 D_0001DF70;
+void **D_0001DF74;
+s32 D_0001DF78;
+void **D_0001DF7C;
+void **D_0001DF80;
+void **D_0001DF84;
+void **D_0001DF88;
+VmBarFlags D_00030958;
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+paf::DateTime D_00020EDC;
+s32 D_00020EEC;
+s32 D_00020EF0;
+s32 D_00020EF4;
+u8 D_00020EF8;
+u8 D_00020EF9;
+u8 D_00020EFA;
+u8 D_00020EFB;
+s32 D_00020EFC;
+void **D_00020F00;
+s32 D_00020F04;
+s32 D_00020F08;
+void **D_00020F0C;
+s32 D_00020F10;
+void **D_00020F14;
+s32 D_00020F18;
+void **D_00020F1C;
+void **D_00020F20;
+void **D_00020F24;
+void **D_00020F28;
+VmBarFlags D_00030958;
+#endif
+
+#if FW_VERSION < 201
 VStrSlot D_0001AA14[3];
 #endif

@@ -447,20 +447,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001B700);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001B764);
 #endif
 
-#if FW_VERSION == 100
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00019404(VecHeader *arg0, void *arg1) {
-#else
-void func_00019404(VecHeader *arg0) {
-#endif
-    arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00019404(VecHeader *arg0) {
     arg0->data = 0;
     arg0->count = 0;
     arg0->capacity = 0;
@@ -1544,7 +1532,21 @@ struct Obj203F4 {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00020360);
+extern "C" void func_00020360(Obj20360 *obj, s32 a, s32 b) {
+    s32 found = 0;
+    for (Iter20360 it = obj->vec.begin(); it != obj->vec.end(); it++) {
+        if ((*it).a == a && (*it).b == b) {
+            found = 1;
+            break;
+        }
+    }
+    if (!found) {
+        Pair20360 item;
+        item.a = a;
+        item.b = b;
+        func_000205D0((V_205D0 *) &obj->vec, (E_205D0 *) &item);
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -2641,9 +2643,12 @@ extern "C" void func_00024054(s32 *a0, s32 a1, s32 a2, s32 a3) {
     a0[4] = (s32)operator new[](a1 * 16);
 #if FW_VERSION >= 103 && FW_VERSION < 201
     a0[9] = a3;
-#endif
+    a0[1] = 0;
+    a0[5] = 0;
+#else
     a0[5] = 0;
     a0[1] = 0;
+#endif
 }
 #endif
 
@@ -2652,7 +2657,26 @@ extern s32 D_000643C8;
 extern s32 D_000643D8;
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" void func_00024054(s32 *a0, s32 a1, s32 a2, s32 a3) {
+    a0[0] = (s32)&D_000643C8;
+    a0[2] = (s32)&D_000643D8;
+    func_0001DBF4(a0 + 3, a3);
+    func_00025184(a0 + 7, a2);
+    a0[6] = a1;
+    a0[4] = (s32)operator new[](a1 * 16);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    a0[9] = a3;
+    a0[1] = 0;
+    a0[5] = 0;
+#else
+    a0[5] = 0;
+    a0[1] = 0;
+#endif
+}
+#endif
+
+#if FW_VERSION < 201
 extern "C" s32 func_000240E8(s32 *a0, s32 a1, s32 a2, s32 a3) {
     a0[0] = (s32)&D_000643C8;
     a0[2] = (s32)&D_000643D8;
@@ -2662,14 +2686,11 @@ extern "C" s32 func_000240E8(s32 *a0, s32 a1, s32 a2, s32 a3) {
     a0[4] = (s32)operator new[](a1 * 16);
 #if FW_VERSION >= 103 && FW_VERSION < 201
     a0[9] = a3;
-#endif
+    a0[1] = 0;
+    a0[5] = 0;
+#else
     a0[5] = 0;
     a0[1] = 0;
-}
 #endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00024054);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000240E8);
+}
 #endif

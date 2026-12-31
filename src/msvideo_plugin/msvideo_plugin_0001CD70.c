@@ -194,9 +194,7 @@ void Class_00064400::vf4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
 #if FW_VERSION < 201
 extern "C" s32 func_00025F58(s32);
 extern "C" s32 func_000246F8(Class_00064400 *a0);
-#endif
 
-#if FW_VERSION == 100
 s32 func_000246F8(Class_00064400 *a0) {
     s32 b[4];
     b[0] = 0;
@@ -205,23 +203,24 @@ s32 func_000246F8(Class_00064400 *a0) {
     b[3] = 0;
     func_0002439C((struct Q2B610 *)((s32 *)a0 + 5), (struct Item2B610 *)b);
 #if FW_VERSION >= 103 && FW_VERSION < 201
-    if (((s32 *)a0)[1] != 0) {
-        func_00025F58(((s32 *)a0)[1]);
-        ((s32 *)a0)[1] = 0;
+#if FW_VERSION >= 150
+    if (a0->unk8 != 0) {
+        func_00025F58(a0->unk8);
     }
+    a0->unk8 = 0;
+#else
+    if (a0->unk4 != 0) {
+        func_00025F58(a0->unk4);
+    }
+    a0->unk4 = 0;
+#endif
 #else
     func_00025F58(((s32 *)a0)[1]);
     ((s32 *)a0)[1] = 0;
 #endif
     return 1;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_000246F8);
-#endif
-
-#if FW_VERSION < 201
 void func_00024758(void) {
 
 }
@@ -435,15 +434,15 @@ s32 func_0001D800(VideoStateObj *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_0001D800(VideoStateObj *arg0) {
-    func_000263E8(arg0->unk08);
+s32 func_0001D800(VideoStateObj *arg0, s32 arg1) {
+    func_000263E8(arg0->unk08, arg1);
     return 1;
 }
 #endif
 
 #if FW_VERSION == 103
-s32 func_0001D800(VideoStateObj *arg0) {
-    func_000263E8(arg0->unk04);
+s32 func_0001D800(VideoStateObj *arg0, s32 arg1) {
+    func_000263E8(arg0->unk04, arg1);
     return 1;
 }
 #endif
@@ -642,21 +641,11 @@ void func_000250F0(VideoStateObj *arg0) {
 Class_000644E8::Class_000644E8() {
     func_0002558C((s32) this + 4);
 }
-#endif
 
-#if FW_VERSION == 100
 Class_000644E8::Class_000644E8(const char *arg0) {
     func_0002564C((s32 *)((s32) this + 4), (void *) arg0);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-Class_000644E8::Class_000644E8(const char *) {
-    func_0002564C((s32) this + 4);
-}
-#endif
-
-#if FW_VERSION < 201
 Class_000644E8::~Class_000644E8() {
     func_00025708(this->mutexId);
 }
@@ -957,9 +946,7 @@ extern "C" s32 func_0002558C(s32 *out) {
 }
 
 extern "C" s32 sceKernelCreateSema(s32, s32, s32, s32, s32);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002564C(s32 *out, void *name) {
     s32 *o = (s32 *) operator new(12);
     s32 s, e;
@@ -979,13 +966,7 @@ extern "C" s32 func_0002564C(s32 *out, void *name) {
     delete (char *) o;
     return -5;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0002564C);
-#endif
-
-#if FW_VERSION < 201
 extern "C" void *func_00025BF4(struct List_25BF4 *obj, s32);
 extern "C" s32 func_00025708(s32);
 #endif
@@ -1629,7 +1610,7 @@ extern "C" s32 func_000263E8(s32 arg0, s32 arg1) {
         }
         return 0;
     }
-    func_000267E4((s32) "OSW_ER osw_task_set_priority(long unsigned int, long unsigned int)", (s32) &D_000646AC, 0x15D, (s32) D_0006471C);
+    func_000267E4((s32) "OSW_ER osw_task_set_priority(long unsigned int, long unsigned int)", (s32) &D_000646AC, (0x15D + LAYOUT_103_P2), (s32) D_0006471C);
     return -5;
 }
 #endif

@@ -44,9 +44,7 @@ struct Obj169B8 {
     u8 pad0[0x7AC + LAYOUT_103_P56];
     VObj169B8 *obj7AC;
 };
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_000169B8(struct Obj169B8 *obj, s32 a1, s32 *out) {
     s32 ret = 1;
     if (__builtin_expect(out != 0, 1)) {
@@ -74,8 +72,4 @@ extern "C" s32 func_000169B8(struct Obj169B8 *obj, s32 a1, s32 *out) {
     }
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000168FC", func_000169B8);
 #endif

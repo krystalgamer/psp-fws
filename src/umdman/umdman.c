@@ -721,7 +721,37 @@ s32 sceUmdManCheckDeviceReady(SceUmdDrive *drive) {
 }
 #endif
 
-#if FW_VERSION == 103 || FW_VERSION >= 201
+#if FW_VERSION == 103
+s32 sceUmdManCheckDeviceReady(SceUmdDrive *drive) {
+    SceAtaCmdState state;
+    s32 stat;
+    s32 ret;
+
+    if (drive == NULL || drive->ataDrive == NULL)
+        return 0x80010016;
+    ret = func_000090CC(drive);
+    if (ret != 0)
+        return ret;
+    stat = 1;
+    ret = func_00007CA8_v100(drive->ataDrive->driveId, stat);
+    if (ret != 0) {
+        sceUmdMan_driver_815AA6D3(drive, ret);
+        return ret;
+    }
+    drive->ataDrive->protocol = stat;
+    drive->ataDrive->cmdState = &state;
+    state.driveStat = stat;
+    ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, 0, NULL);
+    if (ret != 0) {
+        sceUmdMan_driver_815AA6D3(drive, ret);
+        return ret;
+    }
+    sceUmdMan_driver_815AA6D3(drive, 0);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManCheckDeviceReady);
 #endif
 
@@ -2099,7 +2129,26 @@ s32 func_00001894(SceUmdDrive *drive) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/umdman", func_00001894);
+s32 func_00001894(SceUmdDrive *drive) {
+    SceAtaCmdState state;
+    s32 ret;
+
+    if (drive == NULL || drive->ataDrive == NULL)
+        return 0x80010016;
+    ret = func_000090CC(drive);
+    if (ret != 0)
+        return ret;
+    drive->ataDrive->protocol = 1;
+    drive->ataDrive->cmdState = &state;
+    state.driveStat = 1;
+    ret = sceAtaExecPacketCmdIE(drive->ataDrive, 1, 0x2000, 0, 0, 0, NULL);
+    if (ret != 0) {
+        sceUmdMan_driver_815AA6D3(drive, ret);
+        return ret;
+    }
+    sceUmdMan_driver_815AA6D3(drive, 0);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

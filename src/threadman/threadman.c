@@ -2176,7 +2176,18 @@ INCLUDE_ASM("nonmatchings/threadman", func_0000217C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/threadman", func_000022B4);
+s32 func_000022B4(s32 mask, SceThread *thread) {
+    SceThreadCbObj *ev;
+    SceThreadCbObj *next;
+
+    for (ev = (SceThreadCbObj *)g_threadmanInfo.unk5CC.next; ev != (SceThreadCbObj *)&g_threadmanInfo.unk5CC; ev = next) {
+        next = ev->next;
+        if (isEventTarget(mask, ev, thread)) {
+            return 1;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 282

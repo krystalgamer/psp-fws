@@ -6011,7 +6011,129 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00001AC0);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 151
-INCLUDE_ASM("nonmatchings/libhttp", func_000083B0);
+static const char k_md5[] = "md5";
+
+static const char k_auth[] = "auth";
+
+int func_000083B0(SceHttpDigest100 *digest, SceHttpAuth100 *auth) {
+    int ret = 0;
+    char *algBuf = NULL;
+    char *qopBuf = NULL;
+    int isMd5Sess = 0;
+    int hasAuthInt = 0;
+    int hasAuth = 0;
+    SceSize pos = 0;
+    SceSize size;
+    char *buf;
+
+    if (auth->algorithm != NULL) {
+        algBuf = _sceHttpMallocInternal(auth->algorithmLen + 1);
+        if (algBuf == NULL) {
+            ret = 0x80431022;
+            goto end;
+        }
+        memcpy(algBuf, auth->algorithm, auth->algorithmLen);
+        algBuf[auth->algorithmLen] = '\0';
+        if (func_0000BF6C(algBuf, D_0001746C, strlen(D_0001746C)) == 0) {
+            isMd5Sess = 1;
+        } else if (func_0000BF6C(algBuf, k_md5, strlen(k_md5)) == 0) {
+            isMd5Sess = 0;
+        }
+    } else {
+        isMd5Sess = 0;
+    }
+
+    if (auth->qop != NULL) {
+        qopBuf = _sceHttpMallocInternal(auth->qopLen + 1);
+        if (qopBuf == NULL) {
+            ret = 0x80431022;
+            goto end;
+        }
+        memcpy(qopBuf, auth->qop, auth->qopLen);
+        qopBuf[auth->qopLen] = '\0';
+        while (pos < auth->qopLen) {
+            if (func_0000BF6C(&qopBuf[pos], D_0000DA48, strlen(D_0000DA48)) == 0) {
+                hasAuthInt = 1;
+            } else if (func_0000BF6C(&qopBuf[pos], k_auth, strlen(k_auth)) == 0) {
+                hasAuth = 1;
+            }
+            while (pos < auth->qopLen && qopBuf[pos] != ',') {
+                pos++;
+            }
+        }
+    }
+
+    size = (isMd5Sess == 1) ? 9 : 4;
+    if (hasAuthInt == 1) {
+        size += 5;
+    } else if (hasAuth == 1) {
+        size += 9;
+    }
+    size = size + auth->algorithmLen + auth->domainLen + auth->nonceLen + auth->opaqueLen + auth->qopLen + auth->realmLen + 6;
+
+    buf = _sceHttpMallocInternal(size);
+    if (buf == NULL) {
+        ret = 0x80431022;
+        goto end;
+    }
+    memset(buf, 0, size);
+
+    if (isMd5Sess == 1) {
+        digest->alg = buf;
+        memcpy(buf, D_0001746C, 9);
+        pos = 9;
+    } else {
+        digest->alg = buf;
+        pos = 4;
+        memcpy(buf, k_md5, 4);
+    }
+
+    if (hasAuthInt == 1) {
+        digest->qop = buf + pos;
+        memcpy(buf + pos, D_0000DA48, 9);
+        pos += 9;
+    } else if (hasAuth == 1) {
+        digest->qop = buf + pos;
+        memcpy(buf + pos, k_auth, 5);
+        pos += 5;
+    } else {
+        digest->qop = NULL;
+    }
+
+    digest->alg = buf + pos;
+    memcpy(buf + pos, auth->algorithm, auth->algorithmLen);
+    pos += auth->algorithmLen + 1;
+
+    digest->unk18 = buf + pos;
+    memcpy(buf + pos, auth->domain, auth->domainLen);
+    pos += auth->domainLen + 1;
+
+    digest->nonce = buf + pos;
+    memcpy(buf + pos, auth->nonce, auth->nonceLen);
+    pos += auth->nonceLen + 1;
+
+    digest->opaque = buf + pos;
+    memcpy(buf + pos, auth->opaque, auth->opaqueLen);
+    pos += auth->opaqueLen + 1;
+
+    digest->qop = buf + pos;
+    memcpy(buf + pos, auth->qop, auth->qopLen);
+    pos += auth->qopLen + 1;
+
+    digest->realm = buf + pos;
+    memcpy(buf + pos, auth->realm, auth->realmLen);
+
+    digest->buf = buf;
+
+end:
+    if (algBuf != NULL) {
+        _sceHttpFreeInternal(algBuf);
+    }
+    if (qopBuf != NULL) {
+        _sceHttpFreeInternal(qopBuf);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -6236,11 +6358,8 @@ INCLUDE_ASM("nonmatchings/libhttp", func_00003F48);
 INCLUDE_ASM("nonmatchings/libhttp", func_00004034);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 151
-INCLUDE_RODATA("nonmatchings/libhttp", D_0000DA3C);
 
-INCLUDE_RODATA("nonmatchings/libhttp", D_0000DA40);
-#endif
+
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/libhttp", D_0000DA48);

@@ -274,17 +274,10 @@ s32 func_000052F4(Sd52F4Obj *obj, s32 arg1) {
             return 0;
         }
     }
-#if FW_VERSION >= 102
-    s32 id = item->unk10;
-    func_00013458((SuStateObj *)obj->unk50, id, 1);
-    obj->unk50->CalcDirSize((s32)obj->unk38, (s32) ((SdSaveEntry *)item->unk1C)->name, id);
-    func_0000BD58((SuStateObj *)obj->unk50, 8);
-#else
     SdSaveEntry *p1c2 = item->unk1C;
     s32 id = item->unk10;
     SdPreviewLoader *w50 = obj->unk50;
     w50->CalcDirSize((s32)obj->unk38, (s32) p1c2->name, id);
-#endif
     return r;
 }
 #endif

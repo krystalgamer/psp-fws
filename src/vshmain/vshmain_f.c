@@ -34,15 +34,7 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 /* (the callers' prototype differs: its callbacks are other types) */
 #endif
 
-#if FW_VERSION == 150
-extern "C" s32 func_0001A404(s32 a, s32 kind);
-#endif
-
-#if FW_VERSION == 151
-extern "C" s32 func_0001A404(s32 a, s32 kind);
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_0001A404(s32 a, s32 kind);
 #endif
 
@@ -311,11 +303,9 @@ s32 func_00014EF0(s32 a, s32 kind) {
         if (D_0001AAB8 != 0) {
             D_0001AAB8();
         }
-#if FW_VERSION >= 103
         if (a >= 2) {
             func_00014D84(0);
         }
-#endif
         func_00014D84(2);
         break;
     case 2:
@@ -324,11 +314,9 @@ s32 func_00014EF0(s32 a, s32 kind) {
         }
         func_00014D84(0);
         break;
-#if FW_VERSION >= 102
     default:
         func_00014D84(3);
         break;
-#endif
     }
     return 0;
 }
@@ -370,11 +358,9 @@ extern "C" s32 func_0001A404(s32 a, s32 kind) {
         if (D_0001AAB8 != 0) {
             D_0001AAB8();
         }
-#if FW_VERSION >= 103
         if (a >= 2) {
             func_00014D84(0);
         }
-#endif
         func_00014D84(2);
         break;
     case 2:
@@ -383,11 +369,9 @@ extern "C" s32 func_0001A404(s32 a, s32 kind) {
         }
         func_00014D84(0);
         break;
-#if FW_VERSION >= 102
     default:
         func_00014D84(3);
         break;
-#endif
     }
     return 0;
 }
@@ -414,11 +398,6 @@ s32 func_00014EF0(s32 a, s32 kind) {
         if (D_0001AAB8 != 0) {
             D_0001AAB8();
         }
-#if FW_VERSION >= 103
-        if (a >= 2) {
-            func_00014D84(0);
-        }
-#endif
         func_00014D84(2);
         break;
     case 2:

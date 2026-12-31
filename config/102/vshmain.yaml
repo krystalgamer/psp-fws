@@ -80,7 +80,17 @@ segments:
       - { start: 0x190E4, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x1955C, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x19804, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x19808, type: rodata, name: ctors_a, linker_section: .ctors }
+      - { start: 0x1980C, type: .rodata, name: vshmain_0049D8, linker_section: .ctors }
+      - { start: 0x19810, type: .rodata, name: vshmain_c3, linker_section: .ctors }
+      - { start: 0x19814, type: .rodata, name: vshmain_d2, linker_section: .ctors }
+      - { start: 0x19818, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0x1981C, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x19820, type: rodata, name: dtors_a, linker_section: .dtors }
+      - { start: 0x19824, type: .rodata, name: vshmain_0049D8, linker_section: .dtors }
+      - { start: 0x19828, type: .rodata, name: vshmain_c3, linker_section: .dtors }
+      - { start: 0x1982C, type: .rodata, name: vshmain_d2, linker_section: .dtors }
+      - { start: 0x19830, type: rodata, name: dtors_end, linker_section: .dtors }
       - { start: 0x19834, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x19838, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x1983C, type: prxpad, order: .rodata }
@@ -102,6 +112,12 @@ segments:
     bss_size: 0x740
     subsegments:
       - [0x1C6D0, data, vshmain_data]
-      - { start: 0x1D988, type: bss, vram: 0x1D910 }
+      - { start: 0x1D988, type: bss, vram: 0x1D910, name: bss_1D910 }
+      - { start: 0x1D988, type: .bss, vram: 0x1DEB8, name: vshmain_0049D8 }
+      - { start: 0x1D988, type: bss, vram: 0x1DEC4, name: bss_1DEC4 }
+      - { start: 0x1D988, type: .bss, vram: 0x1DF08, name: vshmain_c3 }
+      - { start: 0x1D988, type: bss, vram: 0x1DF10, name: bss_1DF10 }
+      - { start: 0x1D988, type: .bss, vram: 0x1DF44, name: vshmain_d2 }
+      - { start: 0x1D988, type: bss, vram: 0x1DFB4, name: bss_1DFB4 }
   - [0x1D988, bin, elf_trailer]
   - [0x2D038]

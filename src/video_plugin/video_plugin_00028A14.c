@@ -1000,7 +1000,12 @@ void func_0002A0E4(s32 arg0) {
     D_00048A14 = arg0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_0002A0F0);
+struct ListNodefunc_0002A0F0 { u8 pad0[0xC0]; ListNodefunc_0002A0F0 *next; };
+struct ListOwnerfunc_0002A0F0 { u8 pad0[0x68]; ListNodefunc_0002A0F0 *head; };
+extern "C" void func_0002A0F0(ListOwnerfunc_0002A0F0 *owner) {
+    for (ListNodefunc_0002A0F0 *node = owner->head; node != 0; node = node->next) {
+    }
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_0002A110);
 #endif
@@ -1164,4 +1169,3 @@ void Class_00043B98::SetNodeSource(Class_00043A60 *src) {
     func_0002B9C0(observer, (s32)&src->m200, 2);
 }
 #endif
-

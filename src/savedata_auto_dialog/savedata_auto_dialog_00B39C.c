@@ -14,7 +14,7 @@ template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 /* the module's instance of the paf smart pointer for Rc_00003B4C (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 Arr_0000B39C::Arr_0000B39C(const VAlloc_0000B39C &) : data(NULL), count(0), capacity(0) {
 }
 
@@ -475,5 +475,4 @@ extern "C" s32 func_0000BF88(s32 job) {
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000BFB4);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000C088);
 #endif

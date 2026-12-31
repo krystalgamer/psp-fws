@@ -27,9 +27,6 @@ s32 func_00012368(const char *name, s32 chunk) {
     }
     sce_paf_private_memset((s32) p, 0, sizeof(SuRdr));
     sce_paf_private_sprintf(p->dir, D_0002546C, name);
-#if FW_VERSION >= 150
-    sceIoGetstat(path, (SceIoStat *)p->stat);
-#endif
     p->chunk = chunk;
     r = func_00012D4C(p, path);
     if (r < 0) {
@@ -533,19 +530,15 @@ extern "C" s32 func_000130FC(const char *name) {
     char src[0xE0];
     char dst[0xE0];
     char tmp[0x20];
-#if FW_VERSION >= 103
     SceIoStat st;
-#endif
     s32 r;
 
     sce_paf_private_sprintf(src, D_00025464, D_00025458, name);
     r = 0x80082106;
     if (__builtin_expect(func_00012FE8(D_00025458, "_DELETE_", (s32) tmp, 0x20) == 0, 1)) {
         sce_paf_private_sprintf(dst, D_00025464, D_00025458, tmp);
-#if FW_VERSION >= 103
         st.st_mode = 0x11FF;
         sceIoChstat(src, &st, 1);
-#endif
         r = sceIoRename(src, dst);
         if (r == 0) {
             r = func_00013B24(dst, 0);
@@ -959,10 +952,8 @@ s32 func_000138D0(const char *pDirName) {
         sce_paf_private___assert(D_0002005C, 0x536, "sceSdIsExistDir", D_000254C4);
 #elif FW_VERSION == 102
         sce_paf_private___assert(D_0002005C, 0x5C7, "sceSdIsExistDir", D_000254C4);
-#elif FW_VERSION == 103
-        sce_paf_private___assert(D_0002005C, 0x5DA, "sceSdIsExistDir", D_000254C4);
 #else
-        sce_paf_private___assert(D_0002005C, 0x5F6, "sceSdIsExistDir", D_000254C4);
+        sce_paf_private___assert(D_0002005C, 0x5DA, "sceSdIsExistDir", D_000254C4);
 #endif
     }
     sce_paf_private_sprintf(path, D_00025464, D_00025458, pDirName);
@@ -984,8 +975,6 @@ s32 func_00013970(const char *pDirName, const char *pFileName) {
         sce_paf_private___assert(D_0002005C, 0x54F, "sceSdIsExistFile", D_000254C4);
 #elif FW_VERSION == 102
         sce_paf_private___assert(D_0002005C, 0x5E0, "sceSdIsExistFile", D_000254C4);
-#elif FW_VERSION >= 150
-        sce_paf_private___assert(D_0002005C, 0x60F, "sceSdIsExistFile", D_000254C4);
 #else
         sce_paf_private___assert(D_0002005C, 0x5F3, "sceSdIsExistFile", D_000254C4);
 #endif
@@ -995,8 +984,6 @@ s32 func_00013970(const char *pDirName, const char *pFileName) {
         sce_paf_private___assert(D_0002005C, 0x550, "sceSdIsExistFile", "pFileName != NULL");
 #elif FW_VERSION == 102
         sce_paf_private___assert(D_0002005C, 0x5E1, "sceSdIsExistFile", "pFileName != NULL");
-#elif FW_VERSION >= 150
-        sce_paf_private___assert(D_0002005C, 0x610, "sceSdIsExistFile", "pFileName != NULL");
 #else
         sce_paf_private___assert(D_0002005C, 0x5F4, "sceSdIsExistFile", "pFileName != NULL");
 #endif

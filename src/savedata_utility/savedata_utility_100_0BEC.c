@@ -232,71 +232,7 @@ struct Sd1040 { u8 pad0[0x1C]; SdView1040 *unk1C; };
 
 extern "C" u16 D_0001F304[];
 
-
-
-
 extern "C" void sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *title, const u16 *text);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* info bar: title text for the dialog mode and the info bar icon */
 extern "C" void func_00001040(SuPageCtx *o, u32 mode) {
@@ -775,7 +711,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_0BEC", func_00001438);
 INCLUDE_ASM("nonmatchings/savedata_utility_100_0BEC", func_00001C0C);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_00001CC4(s32 err) {
     if ((err & 0x80100000) == 0x80100000) {
         return err;
@@ -787,9 +723,7 @@ extern "C" s32 func_00001CC4(s32 err) {
         case (s32)0x8008400B:
             return 0x80102005;
         case (s32)0x8000021C:
-#if FW_VERSION >= 103
         case (s32)0x8001001C:
-#endif
             return 0x80101002;
         case (s32)0x80020321:
         case (s32)0x80020328:
@@ -807,90 +741,19 @@ extern "C" s32 func_00001CC4(s32 err) {
         case (s32)0x80082002:
         case (s32)0x8008200B:
         case (s32)0x80082101:
-#if FW_VERSION >= 103
         case (s32)0x80010005:
         case (s32)0x8001000D:
         case (s32)0x8008200D:
         case (s32)0x8008200E:
-#endif
             return 0x80102000;
         case (s32)0x80083001:
         case (s32)0x80083002:
         case (s32)0x80083003:
         case (s32)0x80083004:
         case (s32)0x8008300B:
-#if FW_VERSION >= 103
         case (s32)0x80083006:
         case (s32)0x80083007:
         case (s32)0x80083009:
-#endif
-            return 0x80102006;
-        case (s32)0x80083014:
-        case (s32)0x80083015:
-        case (s32)0x8008400D:
-            return 0x80103008;
-        case (s32)0x800002FF:
-            return 0x8010300A;
-        case (s32)0x80000209:
-        case (s32)0x8000020D:
-        case (s32)0x80000211:
-        case (s32)0x80000216:
-        case (s32)0x80000218:
-        default:
-            return 0x8010300A;
-    }
-}
-#endif
-
-#if FW_VERSION == 102
-extern "C" s32 func_00001CC4(s32 err) {
-    if ((err & 0x80100000) == 0x80100000) {
-        return err;
-    }
-    switch (err) {
-        case (s32)0x80000202:
-        case (s32)0x80010002:
-        case (s32)0x80082009:
-        case (s32)0x8008400B:
-            return 0x80102005;
-        case (s32)0x8000021C:
-#if FW_VERSION >= 102
-        case (s32)0x8001001C:
-#endif
-            return 0x80101002;
-        case (s32)0x80020321:
-        case (s32)0x80020328:
-            return 0x80101001;
-        case 0:
-        case (s32)0x80081001:
-            return err;
-        case (s32)0x80081002:
-            return 0x80101002;
-        case (s32)0x80081003:
-            return 0x80101003;
-        case (s32)0x80081005:
-            return 0x80101005;
-        case (s32)0x80082001:
-        case (s32)0x80082002:
-        case (s32)0x8008200B:
-        case (s32)0x80082101:
-#if FW_VERSION >= 102
-        case (s32)0x80010005:
-        case (s32)0x8001000D:
-        case (s32)0x8008200D:
-        case (s32)0x8008200E:
-#endif
-            return 0x80102000;
-        case (s32)0x80083001:
-        case (s32)0x80083002:
-        case (s32)0x80083003:
-        case (s32)0x80083004:
-        case (s32)0x8008300B:
-#if FW_VERSION >= 102
-        case (s32)0x80083006:
-        case (s32)0x80083007:
-        case (s32)0x80083009:
-#endif
             return 0x80102006;
         case (s32)0x80083014:
         case (s32)0x80083015:
@@ -1053,11 +916,7 @@ extern "C" s32 func_00001CA4(u32 err, s32 mode) {
     return ret;
 }
 
-#if FW_VERSION >= 102
-s32 SuPageCtx::DispatchMode(s32 job) {
-#else
 s32 SuPageCtx::DispatchMode() {
-#endif
     u8 b = 0;
     s32 r = func_000008EC((SdSaveParam *) unk54, &b);
     if (r < 0) {
@@ -1072,11 +931,7 @@ s32 SuPageCtx::DispatchMode() {
     case 3:
         return UpdateList();
     case 4:
-#if FW_VERSION >= 102
-        return SetupList(job);
-#else
         return SetupList();
-#endif
     case 5:
         return PopulateList();
     case 6:
@@ -1149,25 +1004,14 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_100_0BEC", D_00024494);
 #if FW_VERSION < 250
 extern const float D_00024508;
 
-
-
-
 extern const float D_00024524;
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" M2C_UNK D_0001FEDC;
 #endif
 
-#if FW_VERSION == 103
-extern "C" M2C_UNK D_0001FEDC;
-#endif
-
-#if FW_VERSION == 150
-extern "C" M2C_UNK D_000214E8;
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION == 150 || FW_VERSION == 152
 extern "C" M2C_UNK D_000214E8;
 #endif
 
@@ -1230,11 +1074,7 @@ void func_000023E4(s32 arg0, SuPageCtx *arg1) {
             func_00001438(arg1, 0x80103009);
 #endif
 #else
-#if FW_VERSION == 150 || FW_VERSION == 152
-            func_00001D20(arg1, 0x80103009);
-#else
             func_00001438(arg1, 0x80103009);
-#endif
 #endif
         }
     }
@@ -1262,19 +1102,9 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_100_0BEC", D_000244F0);
 
 extern "C" u16 D_000244F0[];
 
-
-
-
 extern const float D_00024548;
 
-
-
-
 extern const float D_0002456C;
-
-
-
-
 
 /* save mode: one new-data item, then ask to save (mode 2) or to overwrite (mode 1) */
 s32 func_000024F0(struct Sd2248 *o, s32 a, s32 b) {
@@ -1333,20 +1163,12 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_100_0BEC", D_00021554);
 #endif
 
 #if FW_VERSION == 100
-#if FW_VERSION >= 102
-s32 SuPageCtx::SetupList(s32 job) {
-#else
 s32 SuPageCtx::SetupList() {
-#endif
     s32 n;
     s32 lim;
     SdSaveParam *p = this->unk54;
 
-#if FW_VERSION >= 102
-    n = func_00009688((struct Obj_9688 *)this->table, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])p->unk60, func_000136D8, job);
-#else
     n = func_00009688((struct Obj_9688 *)this->table, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])p->unk60);
-#endif
     if (n == 0) {
         return 0x80102101;
     }

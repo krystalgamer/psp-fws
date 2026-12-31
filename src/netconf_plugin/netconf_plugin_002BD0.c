@@ -26,17 +26,13 @@ void func_00002BD0(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00002BD0(void) {
-    void *sp0;
     s32 temp_s0;
 
     if ((D_000142F0 & 0x80) == 0) {
         temp_s0 = paf::Framework::Instance()->locale;
-        new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Enter((wchar_t const*) (((s32) vsh::GetString_Enter((Locale) (temp_s0))))));
-        ((VWStr *) (&sp0))->~VWStr();
-        new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Back((wchar_t const*) (((s32) vsh::GetString_Back((Locale) (temp_s0))))));
-        ((VWStr *) (&sp0))->~VWStr();
-        new ((void *) (&sp0)) RetByValue(vsh::SetButtonNavigationString_Option((wchar_t const*) (((s32) vsh::GetString_Option((Locale) (temp_s0))))));
-        ((VWStr *) (&sp0))->~VWStr();
+        vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) temp_s0));
+        vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) temp_s0));
+        vsh::SetButtonNavigationString_Option(vsh::GetString_Option((Locale) temp_s0));
         D_000142EC = 0;
         D_000142F0 = 0;
         if (((s32) vsh::ShowButtonNavigation_Enter((bool) 0)) != 0) {
@@ -57,7 +53,6 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_002BD0", func_00002F6C);
 
 #if FW_VERSION == 103
 void func_00002BD0(void) {
-    void *sp0;
     s32 temp_s0;
 
     if ((D_00013DB0 & 0x80) == 0) {
@@ -144,7 +139,26 @@ void func_00002C90(s32 mode)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_002BD0", func_00002C90);
+paf::View *func_0000D210(void);
+
+void func_00002C90(s32 mode)
+{
+    if (D_000142EC == mode) {
+        return;
+    }
+    if (mode & 2) {
+        vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) paf::Framework::Instance()->locale));
+    } else if (mode & 4) {
+        paf::View *v = func_0000D210();
+        if (v != 0) {
+            vsh::SetButtonNavigationString_Back((const wchar_t *) scePaf_BB3CBD19(v, "msgsystem_cancel", -1));
+        }
+    }
+    vsh::ShowButtonNavigation_Enter(mode & 1);
+    vsh::ShowButtonNavigation_Back((mode & 6) != 0);
+    vsh::ShowButtonNavigation_Option(((u32) mode >> 3) & 1);
+    D_000142EC = mode;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -333,7 +347,16 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_002BD0", D_0001D0A8);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/netconf_plugin_002BD0", func_00003060);
+void func_00003060(void) {
+    paf::View *view = (paf::View *) func_0000D204();
+
+    func_00005798();
+    view->sound9C = 0;
+    view->unkBC = 0;
+    view->PageOpen(D_0001D098, 0, 0);
+    func_00002C90(0);
+    func_00005C24(0);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

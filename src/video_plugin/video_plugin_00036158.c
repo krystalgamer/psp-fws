@@ -6,8 +6,6 @@
 #include "video_plugin_decls.h"
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" s32 func_00035860(s32 arg0, s32 arg1, s32 arg2, s32 *arg3);
-
 void func_00035DEC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_00035860(arg0 - PAF_BASE_SIZE, arg1, arg2, arg3);
 }
@@ -53,7 +51,12 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00039CD0);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00038648);
+struct ListNodefunc_00038648 { u8 pad0[0x24]; ListNodefunc_00038648 *next; };
+struct ListOwnerfunc_00038648 { u8 pad0[0x88]; ListNodefunc_00038648 *head; };
+extern "C" void func_00038648(ListOwnerfunc_00038648 *owner) {
+    for (ListNodefunc_00038648 *node = owner->head; node != 0; node = node->next) {
+    }
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00038668);
 #endif
@@ -475,4 +478,3 @@ extern "C" s32 func_00036A38(VidAudioCh *a) {
     return r;
 }
 #endif
-

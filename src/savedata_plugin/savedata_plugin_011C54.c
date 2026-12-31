@@ -92,11 +92,7 @@ void Class_000226D0::Print() {
 }
 #endif
 
-#if FW_VERSION == 152
-extern "C" extern M2C_UNK D_00022820;
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION == 150 || FW_VERSION == 152
 extern "C" extern M2C_UNK D_00022820;
 #endif
 
@@ -108,11 +104,7 @@ extern "C" void func_0000F84C(void) {
 }
 #endif
 
-#if FW_VERSION == 103
-extern "C" extern M2C_UNK D_00021838;
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" extern M2C_UNK D_00021838;
 #endif
 

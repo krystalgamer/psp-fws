@@ -236,7 +236,16 @@ typedef struct NetconfReq13108 {
     s32 unk04;              /* +0x04 kind */
     s32 unk08;
     s32 unk0C;
-    NetconfDoneCb done;     /* +0x10 */
+#if FW_VERSION >= 102
+    s32 unk10;              /* +0x10 7 */
+#endif
+#if FW_VERSION >= 103
+    s32 unk14;
+#endif
+    NetconfDoneCb done;     /* +0x10, +0x14 (1.02), +0x18 (1.03 on) */
+#if FW_VERSION >= 103
+    s32 unk1C;
+#endif
 } NetconfReq13108;
 
 /* D_00012C18: caller-supplied netconf dialog params (1.00) */
@@ -732,7 +741,7 @@ namespace vsh {
 }
 extern "C++" {
 namespace vsh {
-#if FW_VERSION < 150
+#if FW_VERSION < 201
     VWStr SetButtonNavigationString_Back(wchar_t const*);
     VWStr SetButtonNavigationString_Enter(wchar_t const*);
     VWStr SetButtonNavigationString_Option(wchar_t const*);
@@ -1308,6 +1317,7 @@ extern u8 D_00013DB4;
 extern s32 D_00013DB8;
 extern u8 D_00013DC0;
 extern NetconfDoneCb D_00013DCC;
+extern NetconfReq13108 D_00013E3C;
 extern NetconfReq13108 D_0001402C;
 extern s32 D_00014290;
 extern M2C_UNK D_0001429C;
@@ -1322,7 +1332,7 @@ extern M2C_UNK D_0001433C;
 #ifdef __cplusplus
 extern NetconfJob D_0001434C;
 #endif
-extern M2C_UNK D_0001437C;
+extern NetconfReq13108 D_0001437C;
 extern func_ptr D_0001B0D4[];
 extern M2C_UNK D_0001C004;
 extern M2C_UNK D_0001C498;
@@ -1769,7 +1779,17 @@ s32 func_00000FD8(s32 conf);
 #if FW_VERSION < 150
 s32 func_00001088(s32 type, const void *info);
 #else
+#if FW_VERSION >= 152
+#if FW_VERSION >= 201
 M2C_UNK func_00001088(...);
+#endif
+#if FW_VERSION == 152
+s32 func_00001088(s32 type, const void *info);
+#endif
+#endif
+#if FW_VERSION == 150
+s32 func_00001088(s32 type, const void *info);
+#endif
 #endif
 #if FW_VERSION <= 152
 s32 func_000010E8(s32 conf, s32 type);
@@ -1973,7 +1993,7 @@ void func_00004284(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
 s32 func_0000428C(void);
 s32 func_000042F4(s32 arg0, s32 arg1, s32 arg2);
-void func_00004350(s32 arg0, NcEvent *arg1);
+void func_00004350(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #if FW_VERSION < 201
 s32 func_00004388(s32 v);
 #else
@@ -1992,7 +2012,7 @@ s32 func_000044BC(void);
 void func_00004540(paf::PhWidget *arg0);
 void func_000045B8(void);
 void func_000045DC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
-s32 func_000045E8(s32, s32);
+void func_000045E8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00004628(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00004754(void);
 s32 func_00004760(s32 arg0);
@@ -2023,13 +2043,13 @@ void func_0000491C(void);
 s32 func_00004950(s32, s32, s32, s32, s32, s32);
 void func_00004960(void);
 void func_00004984(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
-void func_000049D8(s32 arg0, NcEvent *arg1);
+void func_000049D8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00004A10(paf::PhWidget *arg0);
 #if FW_VERSION < 150 && defined(__cplusplus)
 void func_00004A44(paf::PhWidget *w);
 #endif
 void func_00004A90(paf::PhHandler *arg0);
-s32 func_00004ACC(s32, s32);
+void func_00004ACC(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 s32 func_00004BD4(s32 v);
 #if FW_VERSION < 150
 s32 func_00004BEC(void);
@@ -2248,7 +2268,22 @@ void func_000088C0(const char *msg, NetconfDoneCb cb);
 void func_00008914(paf::PhWidget *w);
 #endif
 void func_000089C0(void);
+#if FW_VERSION != 103
+#if FW_VERSION < 103 || FW_VERSION >= 152
+#if FW_VERSION < 103 || FW_VERSION >= 201
 void func_00008A34(paf::PhWidget *w);
+#endif
+#if FW_VERSION == 152
+void func_00008A34(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
+#endif
+#if FW_VERSION == 150
+void func_00008A34(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
+#endif
+#if FW_VERSION == 103
+void func_00008A34(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+#endif
 void func_00008C54(paf::PhWidget *w, NcEvent *e, void *arg);
 void func_00008F9C(paf::PhWidget *w, NcEvent *e, void *arg);
 s32 func_00008A40(s32 v);
@@ -2361,20 +2396,24 @@ s32 func_0000941C(void);
 void func_00009E88(paf::PhWidget *w);
 #endif
 void func_00009428(NcWidget *arg0);
+#if FW_VERSION != 150
+#if FW_VERSION < 150 || FW_VERSION >= 201
 s32 func_00009458(s32, s32, s32, s32);
+#endif
+#if FW_VERSION == 152
+void func_00009458(const char *msg, s32 b, s32 c, NetconfDoneCb cb);
+#endif
+#endif
+#if FW_VERSION == 150
+void func_00009458(const char *msg, s32 b, s32 c, NetconfDoneCb cb);
+#endif
 void func_00009490(s32 job, NetconfJobResult *res, s32 arg, s32 err);
 #if FW_VERSION < 150
 void func_0000952C(void);
 #elif defined(__cplusplus)
 void func_0000952C(paf::PhHandler *arg0);
 #endif
-#if FW_VERSION < 150
-#ifdef __cplusplus
 void func_00009550(paf::PhWidget *w, paf::PhEvent *e, void *arg);
-#endif
-#else
-s32 func_00009550(s32, s32);
-#endif
 #if FW_VERSION < 150 && defined(__cplusplus)
 void func_00009594(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
@@ -2438,7 +2477,7 @@ void func_0000A0B4(NcWidget *arg0);
 void func_0000A0F8(void);
 void func_0000A118(s32 job, NetconfJobResult *res, s32 arg, s32 err);
 void func_0000A19C(void);
-void func_0000A1B0(s32 arg0, NcEvent *arg1);
+void func_0000A1B0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000A1C0(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_0000A1D0(s32 arg0, NcVec *arg1);
 #if FW_VERSION < 150 && defined(__cplusplus)
