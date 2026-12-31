@@ -1330,8 +1330,17 @@ void func_000D433C(s32 arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D435C);
 
 #if FW_VERSION < 201
+struct Seg_D45E8 {
+    u8 pad0[7];
+    u8 len;
+    u8 data[0x34];
+    u8 *hdr;
+};
 struct Meta_D45E8 {
-    u8 raw[0x84];
+    struct Seg_D45E8 segs[2];
+    u8 unk80;
+    u8 count;
+    u8 pad82[2];
 };
 struct Obj_D45E8 {
     u8 pad0[0x3BFC];
@@ -1361,9 +1370,149 @@ void func_000D45E8(struct Obj_D45E8 *a0, u32 a1, u32 a2) {
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D45E8);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_000D46D4(struct Meta_D45E8 *a0, struct Meta_D45E8 *a1) {
+    s32 i = 0;
+    s32 base0 = 0;
+    s32 base1 = 0;
+    s32 diff = 0;
+    u8 *p0, *p1;
+    s32 end0, end1;
+    u32 idx0, idx1;
+    s32 done;
+    u8 *h0 = a0->segs[0].hdr;
+    u8 *h1;
+    if (*h0 & 0x10) {
+        p0 = a0->segs[0].data;
+        end0 = a0->segs[0].len;
+    } else {
+        p0 = h0 + (*h0 & 0xF) + 1;
+        end0 = a0->segs[0].len;
+    }
+    h1 = a1->segs[0].hdr;
+    idx0 = 1;
+    if (*h1 & 0x10) {
+        p1 = a1->segs[0].data;
+        end1 = a1->segs[0].len;
+    } else {
+        p1 = h1 + (*h1 & 0xF) + 1;
+        end1 = a1->segs[0].len;
+    }
+    idx1 = 1;
+    do {
+        s32 lim = (end0 < end1) ? end0 : end1;
+        while (i < lim) {
+            diff = p0[i - base0] - p1[i - base1];
+            i++;
+            if (diff != 0) {
+                return diff;
+            }
+        }
+        done = 1;
+        if (idx0 < a0->count && end0 == lim) {
+            u8 *h = a0->segs[idx0].hdr;
+            base0 = end0;
+            if (*h & 0x10) {
+                p0 = a0->segs[idx0].data;
+                end0 += a0->segs[idx0].len;
+                idx0++;
+            } else {
+                end0 += a0->segs[idx0].len;
+                p0 = h + (*h & 0xF) + 1;
+                idx0++;
+            }
+            done = 0;
+        }
+        if (idx1 < a1->count && end1 == lim) {
+            u8 *h = a1->segs[idx1].hdr;
+            base1 = end1;
+            if (*h & 0x10) {
+                p1 = a1->segs[idx1].data;
+                end1 += a1->segs[idx1].len;
+                idx1++;
+            } else {
+                end1 += a1->segs[idx1].len;
+                p1 = h + (*h & 0xF) + 1;
+                idx1++;
+            }
+            done = 0;
+        }
+    } while (!done);
+    return (diff != 0) ? diff : (end0 - end1);
+}
+
+s32 func_000D4884(struct Meta_D45E8 *a0, struct Meta_D45E8 *a1) {
+    s32 i = 0;
+    s32 base1 = 0;
+    s32 base0 = 0;
+    u8 *p0, *p1;
+    s32 end0, end1;
+    u32 idx0, idx1;
+    s32 done;
+    u8 *h0 = a0->segs[0].hdr;
+    u8 *h1;
+    if (*h0 & 0x10) {
+        p0 = a0->segs[0].data;
+        end0 = a0->segs[0].len;
+    } else {
+        p0 = h0 + (*h0 & 0xF) + 1;
+        end0 = a0->segs[0].len;
+    }
+    h1 = a1->segs[0].hdr;
+    idx0 = 1;
+    if (*h1 & 0x10) {
+        p1 = a1->segs[0].data;
+        end1 = a1->segs[0].len;
+    } else {
+        p1 = h1 + (*h1 & 0xF) + 1;
+        end1 = a1->segs[0].len;
+    }
+    idx1 = 1;
+    do {
+        s32 lim = (end0 < end1) ? end0 : end1;
+        while (i < lim) {
+            if (p0[i - base0] != p1[i - base1]) {
+                return 0;
+            }
+            i++;
+        }
+        done = 1;
+        if (idx0 < a0->count && end0 == lim) {
+            u8 *h = a0->segs[idx0].hdr;
+            base0 = end0;
+            if (*h & 0x10) {
+                p0 = a0->segs[idx0].data;
+                end0 += a0->segs[idx0].len;
+                idx0++;
+            } else {
+                end0 += a0->segs[idx0].len;
+                p0 = h + (*h & 0xF) + 1;
+                idx0++;
+            }
+            done = 0;
+        }
+        if (idx1 < a1->count && end1 == lim) {
+            u8 *h = a1->segs[idx1].hdr;
+            base1 = end1;
+            if (*h & 0x10) {
+                p1 = a1->segs[idx1].data;
+                end1 += a1->segs[idx1].len;
+                idx1++;
+            } else {
+                end1 += a1->segs[idx1].len;
+                p1 = h + (*h & 0xF) + 1;
+                idx1++;
+            }
+            done = 0;
+        }
+    } while (!done);
+    return end0 == end1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D46D4);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D4884);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D4A30);
 
