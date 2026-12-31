@@ -4532,12 +4532,18 @@ void func_00004460(PhotoObj *arg0);
 #endif
 s32 func_000044A8(s32, s32, s32);
 M2C_UNK func_0000457C(...);
+#if FW_VERSION == 103
+M2C_UNK func_000045D4(void *);
+#endif
 #ifdef __cplusplus
 vec4 func_000045F4(const PhNamedGroup *o);
 #endif
 s32 func_0000464C(PhotoObj *arg0);
 void func_00004690(struct Unk_D_00031B40 *o);
 M2C_UNK func_000049D4(...);
+#if FW_VERSION == 103
+M2C_UNK func_00004AB0(void *, M2C_UNK);
+#endif
 void func_00004ADC(PhotoVtVer260P4 ***arg0);
 void func_00004B2C(struct Unk_D_00031B40 *arg0, const char *name);
 void func_00004CA4(void);
@@ -4555,6 +4561,9 @@ s32 func_0000529C(s32, s32, s32);
 M2C_UNK func_00005468(void *);
 void func_00005534(struct Unk_D_00031B40 *arg0);
 void func_00005580(void);
+#if FW_VERSION == 103
+M2C_UNK func_00005608(void *);
+#endif
 void func_00005870(void);
 s32 func_0000608C(s32);
 void func_00006BF4(void ***);
@@ -4925,7 +4934,7 @@ s32 func_000130B0(s32, s32);
 M2C_UNK func_000131D8(M2C_UNK, M2C_UNK);
 void func_000132A4(void);
 void func_000132C4(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00013350(PhArrOwner *o);
 #else
 s32 func_00013350(s32);
