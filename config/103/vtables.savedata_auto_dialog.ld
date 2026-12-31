@@ -124,3 +124,4 @@ func_0000B3AC = _ZN12Arr_0000B39CD1Ev;
 __divdi3 = func_0001E5DC;
 func_0000C088 = _ZN15SdPreviewLoader11CalcDirSizeEiii;
 D_000204CC = D_00020D70;
+_ZN9SuPageCtx12QueuePreviewEP15SdPreviewLoader = func_00002888;

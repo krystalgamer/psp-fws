@@ -628,8 +628,6 @@ extern "C" s32 func_00013D80(const char *name) {
     return r;
 }
 
-extern "C" s32 func_0001F884(const char *a, const char *b, s32 n);
-
 extern "C" s32 func_000148B0(const char *path, s32 depth) {
     char sub[0x100];
     SceIoDirent ent;
@@ -656,8 +654,8 @@ fail:
         }
         sce_paf_private_sprintf(sub, D_0001AF08, path, ent.d_name);
         if (ent.d_stat.st_mode & 0x1000) {
-            if (func_0001F884(ent.d_name, ".", 2) != 0 &&
-                func_0001F884(ent.d_name, "..", 3) != 0) {
+            if (sce_paf_private_strncmp(ent.d_name, ".", 2) != 0 &&
+                sce_paf_private_strncmp(ent.d_name, "..", 3) != 0) {
                 r = func_000148B0(sub, depth + 1);
                 if (r != 0) {
                     goto fail;
@@ -877,7 +875,41 @@ err:
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_000142A8);
+extern "C" s32 func_000142A8(s32 (*isCanceled)(s32), s32 job) {
+    SceIoDirent ent;
+    s32 fd;
+    s32 r;
+    s32 n;
+
+    sce_paf_private_memset((s32) &ent, 0, sizeof(ent));
+    r = func_00009330(D_0001AE90);
+    if (r != 1) {
+        return r;
+    }
+    fd = sceIoDopen(D_0001AE90);
+    if (fd < 0) {
+        return fd;
+    }
+    n = 0;
+    while ((r = sceIoDread(fd, &ent)) != 0) {
+        if (r < 0) {
+            sceIoDclose(fd);
+            return r;
+        }
+        if ((ent.d_stat.st_mode & 0xF000) == 0x1000) {
+            n += func_0001409C(ent.d_name) > 0;
+        }
+        if (isCanceled != 0 && isCanceled(job) != 0) {
+            sceIoDclose(fd);
+            return 0x80084004;
+        }
+    }
+    r = sceIoDclose(fd);
+    if (r < 0) {
+        return r;
+    }
+    return n;
+}
 
 /* names and modification times of up to `max` save data directories, starting with number `first` */
 extern "C" s32 func_00014EB0(SuEntry34 *out, s32 max, s32 first, s32 (*isCanceled)(s32), s32 job) {
