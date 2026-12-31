@@ -43,11 +43,9 @@ void func_0000691C(s32 job, NetconfJobResult *res, s32 arg, s32 err)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00004350(s32 arg0, NcEvent *arg1) {
-    if ((u32) (arg1->key - 5) >= 2U) {
-
-    } else {
-        func_000045E8(arg0, (s32) arg1);
+void func_00004350(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    if ((u32) ((u8) e->unk8 - 5) < 2U) {
+        func_000045E8(w, e, arg);
     }
 }
 #endif
@@ -145,11 +143,19 @@ void func_00007258(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00007258(paf::PhHandler *arg0) {
-    arg0->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_00004350, 0);
+    arg0->SetCallBack(0x10001, func_00004350, 0);
     func_00005C24(0);
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_003E0C", func_000045E8);
+void func_000045E8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_0000D284("snd_cancel");
+        func_00001C4C(1);
+        func_00005BBC();
+        func_0000D92C(NETCONF_FADE_MS);
+    }
+}
 
 void func_00004640(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
@@ -219,11 +225,9 @@ extern "C" void func_000048A8(paf::PhWidget *w, paf::PhEvent *ev) {
     }
 }
 
-void func_000049D8(s32 arg0, NcEvent *arg1) {
-    if ((u32) (arg1->key - 5) >= 2U) {
-
-    } else {
-        func_00004ACC(arg0, (s32) arg1);
+void func_000049D8(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+    if ((u32) ((u8) e->unk8 - 5) < 2U) {
+        func_00004ACC(w, e, arg);
     }
 }
 #endif
@@ -432,16 +436,12 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_00011E70);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_000121C4);
-
 INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_000121C8);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_000121CC);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_000121C4);
-
 INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_000121C8);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_003E0C", D_000121CC);

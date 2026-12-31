@@ -163,7 +163,35 @@ done:
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CCF0);
+s32 func_0000CCF0(void) {
+    s32 ret;
+
+    if (D_000131C0 != 0 && D_000131DC != 0 && D_000131D8 != 0) {
+        ret = func_00000540();
+        if (ret < 0) {
+            goto done;
+        }
+        s32 idx = func_0000D2BC();
+        if (idx < 0 || idx >= D_000131DC) {
+            ret = (s32) 0x80110401;
+            goto done;
+        }
+        const char *name = D_000131D8[idx];
+        if (name == 0) {
+            ret = (s32) 0x80110401;
+            goto done;
+        }
+        {
+            Str_000032BC s(name);
+            ((VStrArray *) &D_000131C4)->PushBack(*(const VStr *) &s);
+        }
+        ret = (((s32 (*)(void))func_0000CB30)() < 0) ? (s32) 0x80110400 : 0;
+    } else {
+        ret = (s32) 0x80110400;
+    }
+done:
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201

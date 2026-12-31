@@ -1756,8 +1756,8 @@ void func_0000E3B8(NetconfPage *page)
 INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_000092E0);
 
 void func_000093A4(void) {
-    if (M2C_VFIELD(&D_0001437C, s32, 0x1C) != 0) {
-        M2C_VFIELD(&D_0001437C, s32, 0x1C) = 0;
+    if (D_0001437C.unk1C != 0) {
+        D_0001437C.unk1C = 0;
     }
 }
 
@@ -1787,8 +1787,8 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_00009074);
 INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_00009138);
 
 void func_0000916C(void) {
-    if (M2C_VFIELD(&D_0001402C, s32, 0x1C) != 0) {
-        M2C_VFIELD(&D_0001402C, s32, 0x1C) = 0;
+    if (D_0001402C.unk1C != 0) {
+        D_0001402C.unk1C = 0;
     }
 }
 #endif
