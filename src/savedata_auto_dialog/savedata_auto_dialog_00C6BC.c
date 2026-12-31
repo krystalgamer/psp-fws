@@ -144,19 +144,11 @@ void func_0000CB64(SuStateObj *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 void func_0000CC04(SuStateObj *arg0) {
     s32 var_v0;
 
-#if FW_VERSION >= 103
-    var_v0 = ((SuUtilDlg103 *)arg0)->unk0C;
-    if (var_v0 != 0) {
-        ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete();
-        ((SuUtilDlg103 *)arg0)->unk0C = 0;
-    }
-#else
     var_v0 = arg0->unk0C;
     if (var_v0 != 0) {
         ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete();
         arg0->unk0C = 0;
     }
-#endif
 }
 
 void func_0000CC40(SuStateObj *arg0) {
@@ -215,11 +207,7 @@ public:
 #endif
 
 #if FW_VERSION == 100
-#if FW_VERSION == 100
 s32 func_0000CC48(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out_v, void *buf, s32 size_v) {
-#else
-s32 func_0000CC48(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out_v, void *buf, s32 size_v, s32 unused) {
-#endif
     paf::SurfaceRCPtr<Rc_00003B4C> *out = (paf::SurfaceRCPtr<Rc_00003B4C> *)out_v;
     u32 size = (u32)size_v;
     if (buf == NULL || size == 0) {
@@ -692,11 +680,7 @@ void func_0000D718(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_D718 *ctx) 
     {
         s32 cur2 = ctx->f20->f50->f10;
         if (cur2 == ctx->f38->getIdx() && w != 0) {
-#if FW_VERSION == 102
-            func_0000DF40((s32)w, (Ctx_D86C *)ctx, ctx->f20->f50->f18);
-#else
             func_0000D86C((s32)w, (Ctx_D86C *)ctx, ctx->f20->f50->f18);
-#endif
         }
     }
 kill:
@@ -1329,11 +1313,7 @@ void func_00007824(SuStateObj *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 103
-extern "C" extern M2C_UNK D_00020BB0;
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" extern M2C_UNK D_00020BB0;
 #endif
 
@@ -1439,11 +1419,7 @@ s32 func_0000EFD4(Class_000200B8_2 *obj, s32 job) {
         ((paf::SurfaceRCPtr<Rc_00003B4C> *) &obj->tex)->operator=(0);
         return 0;
     }
-#if FW_VERSION >= 102
-    if (func_0000CC48(obj->owner, &obj->tex, (void *)obj->unk1C->unkA20, obj->unk1C->unkA28, 0) == 0) {
-#else
     if (func_0000CC48(obj->owner, &obj->tex, (void *)obj->unk1C->unkA20, obj->unk1C->unkA28) == 0) {
-#endif
         ((paf::SurfaceRCPtr<Rc_00003B4C> *) &obj->tex)->operator=(0);
     }
     func_0000E9F8((SdSaveEntry *)(obj->unk1C));
@@ -1885,11 +1861,7 @@ extern "C" void func_0000FDE8(paf::PhWidget *w, paf::PhTimer *, s32, struct ObjF
 }
 #endif
 
-#if FW_VERSION == 102
-extern "C" void func_0000FDE8(paf::PhWidget *a0, paf::PhTimer *, s32, struct ObjFDE8 *a3);
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_0000FDE8(paf::PhWidget *a0, paf::PhTimer *, s32, struct ObjFDE8 *a3);
 #endif
 

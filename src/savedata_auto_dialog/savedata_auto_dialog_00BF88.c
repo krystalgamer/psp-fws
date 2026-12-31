@@ -15,14 +15,10 @@ template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 
 #if FW_VERSION == 100
-#if FW_VERSION == 100
 s32 func_0000BF88(s32 job) {
     if (job == 0) {
         return 1;
     }
     return Job_isCanceled(job) != 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BF88", func_0000BF88);
-#endif
 #endif

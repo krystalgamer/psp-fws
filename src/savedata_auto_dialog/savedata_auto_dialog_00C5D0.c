@@ -15,7 +15,6 @@ template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 
 #if FW_VERSION == 100
-#if FW_VERSION == 100
 extern "C" s32 func_0000C5D0(SuKeyTable *t, s32 key) {
     for (s32 i = 0; i < t->items.size(); i++) {
         if (t->items[i].key == key) {
@@ -24,9 +23,6 @@ extern "C" s32 func_0000C5D0(SuKeyTable *t, s32 key) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C5D0", func_0000C5D0);
-#endif
 
 Class_0001FFC8::Class_0001FFC8(s32 arg1) {
     this->unk4 = arg1;

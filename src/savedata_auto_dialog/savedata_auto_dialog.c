@@ -644,11 +644,7 @@ void func_0000037C(paf::View *view) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000037C);
 #endif
 
-#if FW_VERSION == 152
-extern "C" s32 func_0001156C(u8 count, u16 size);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION == 150 || FW_VERSION == 152
 extern "C" s32 func_0001156C(u8 count, u16 size);
 #endif
 
@@ -2326,11 +2322,7 @@ Class_000201C8_v102::~Class_000201C8_v102() {
     delete unk2C;
     delete unk20;
     if (unk14 != NULL) {
-#if FW_VERSION < 150
         unk14->mC();
-#else
-        unk14->m10();
-#endif
     }
     delete unk24;
 }
@@ -2373,11 +2365,7 @@ s32 SuPageCtx::StartJob(s32 arg1, s32 arg2) {
 extern const char D_0001F608[16] = "dialog";
 #endif
 
-#if FW_VERSION == 102
-extern "C" s32 func_0001177C(s32 arg0);
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_0001177C(s32 arg0);
 #endif
 
@@ -2657,7 +2645,7 @@ void func_00001EC8(void *arg0, u32 err) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001EC8);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_00002458(s32 err) {
     if ((err & 0x80100000) == 0x80100000) {
         return err;
@@ -2669,9 +2657,7 @@ extern "C" s32 func_00002458(s32 err) {
         case (s32)0x8008400B:
             return 0x80102005;
         case (s32)0x8000021C:
-#if FW_VERSION >= 103
         case (s32)0x8001001C:
-#endif
             return 0x80101002;
         case (s32)0x80020321:
         case (s32)0x80020328:
@@ -2689,90 +2675,19 @@ extern "C" s32 func_00002458(s32 err) {
         case (s32)0x80082002:
         case (s32)0x8008200B:
         case (s32)0x80082101:
-#if FW_VERSION >= 103
         case (s32)0x80010005:
         case (s32)0x8001000D:
         case (s32)0x8008200D:
         case (s32)0x8008200E:
-#endif
             return 0x80102000;
         case (s32)0x80083001:
         case (s32)0x80083002:
         case (s32)0x80083003:
         case (s32)0x80083004:
         case (s32)0x8008300B:
-#if FW_VERSION >= 103
         case (s32)0x80083006:
         case (s32)0x80083007:
         case (s32)0x80083009:
-#endif
-            return 0x80102006;
-        case (s32)0x80083014:
-        case (s32)0x80083015:
-        case (s32)0x8008400D:
-            return 0x80103008;
-        case (s32)0x800002FF:
-            return 0x8010300A;
-        case (s32)0x80000209:
-        case (s32)0x8000020D:
-        case (s32)0x80000211:
-        case (s32)0x80000216:
-        case (s32)0x80000218:
-        default:
-            return 0x8010300A;
-    }
-}
-#endif
-
-#if FW_VERSION == 102
-extern "C" s32 func_00002458(s32 err) {
-    if ((err & 0x80100000) == 0x80100000) {
-        return err;
-    }
-    switch (err) {
-        case (s32)0x80000202:
-        case (s32)0x80010002:
-        case (s32)0x80082009:
-        case (s32)0x8008400B:
-            return 0x80102005;
-        case (s32)0x8000021C:
-#if FW_VERSION >= 102
-        case (s32)0x8001001C:
-#endif
-            return 0x80101002;
-        case (s32)0x80020321:
-        case (s32)0x80020328:
-            return 0x80101001;
-        case 0:
-        case (s32)0x80081001:
-            return err;
-        case (s32)0x80081002:
-            return 0x80101002;
-        case (s32)0x80081003:
-            return 0x80101003;
-        case (s32)0x80081005:
-            return 0x80101005;
-        case (s32)0x80082001:
-        case (s32)0x80082002:
-        case (s32)0x8008200B:
-        case (s32)0x80082101:
-#if FW_VERSION >= 102
-        case (s32)0x80010005:
-        case (s32)0x8001000D:
-        case (s32)0x8008200D:
-        case (s32)0x8008200E:
-#endif
-            return 0x80102000;
-        case (s32)0x80083001:
-        case (s32)0x80083002:
-        case (s32)0x80083003:
-        case (s32)0x80083004:
-        case (s32)0x8008300B:
-#if FW_VERSION >= 102
-        case (s32)0x80083006:
-        case (s32)0x80083007:
-        case (s32)0x80083009:
-#endif
             return 0x80102006;
         case (s32)0x80083014:
         case (s32)0x80083015:
@@ -3475,12 +3390,7 @@ void func_00002A08(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
             if (o->list->itemCount != 0) {
                 idx = o->list->curIndex;
             }
-#if FW_VERSION >= 102
-            SuListItem *it = func_0000FC80(l, idx);
-            if (it != 0 && func_0000BDF0((SuStateObj *)it) != 0) {
-#else
             if (func_0000BDF0((SuStateObj *)(func_0000FC80(l, idx))) != 0) {
-#endif
                 func_00002A98(w, (SdCtx2A98 *)o);
                 w->KillTimerCB(0xDC);
             }
@@ -4264,27 +4174,9 @@ void Class_0001F988_2::vfunc_last() {
         unk14 = unk4[unk4.size() - 1].v;
         unk4.Clear();
     }
-#if FW_VERSION >= 102
-    SuPageCtx *ctx;
-#if FW_VERSION >= 150
-    if (func_0000A260((SuUtil1C_271 *)((SuPageCtx *)unk38)->unk24) == 1 && (ctx = (SuPageCtx *)unk38)->unk102_54 != 0) {
-#else
-    if (unk14 == (s32) 0x80101084) {
-        return;
-    }
-    ctx = (SuPageCtx *)unk38;
-    if (ctx->unk102_54 != 0) {
-        ctx->unk102_54 = 0;
-#endif
-        func_0000B1A4((void *) unk34, (void (*)(void *, void *)) func_00001438, ctx, (void *) 0x8010300B);
-    } else {
-        func_0000B1A4((void *) unk34, (void (*)(void *, void *)) unk18, (void *) unk1C, &unk14);
-    }
-#else
     if (unk14 != (s32) 0x80101084) {
         func_0000B1A4((void *) unk34, (void (*)(void *, void *)) unk18, (void *) unk1C, &unk14);
     }
-#endif
 }
 #endif
 

@@ -32,23 +32,12 @@ s32 func_00012FEC(const char *name, s32 chunk) {
     if (r != 1) {
         return 0x80082009;
     }
-#if FW_VERSION >= 150
-    p = (SuRdr *) ((void *(*)(s32)) func_00007F74)(sizeof(SuRdr));
-#else
     p = (SuRdr *) ((void *(*)(s32)) func_00007F74)(0x13C);
-#endif
     if (p == NULL) {
         return 0x80084003;
     }
-#if FW_VERSION >= 150
-    sce_paf_private_memset((s32) p, 0, sizeof(SuRdr));
-#else
     sce_paf_private_memset((s32) p, 0, 0x13C);
-#endif
     sce_paf_private_sprintf(p->dir, D_0001AF10, name);
-#if FW_VERSION >= 150
-    sceIoGetstat(path, p->dirStat);
-#endif
     p->chunk = chunk;
     r = func_000139D0(p, path);
     if (r < 0) {
@@ -181,9 +170,6 @@ s32 func_0001345C(SuRdr *arg0) {
     char src[0xE0];
     char dst[0xE0];
     char tmp[0x20];
-#if FW_VERSION >= 150
-    SceIoStat st;
-#endif
     const char *name;
     s32 renamed;
     s32 r;
@@ -199,10 +185,6 @@ s32 func_0001345C(SuRdr *arg0) {
             func_00013C0C((s32) tmp, 0x20);
             sce_paf_private_sprintf(src, D_0001AF08, D_0001AE90, name);
             sce_paf_private_sprintf(dst, D_0001AF08, D_0001AE90, tmp);
-#if FW_VERSION >= 150
-            st.st_mode = 0x11FF;
-            sceIoChstat(src, &st, 1);
-#endif
             r = sceIoRename(src, dst);
             renamed = 1;
             if (r != 0) {
@@ -520,19 +502,12 @@ s32 func_00013D80(const char *name) {
     char src[0xE0];
     char dst[0xE0];
     char tmp[0x20];
-#if FW_VERSION >= 150
-    SceIoStat st;
-#endif
     s32 r;
 
     sce_paf_private_sprintf(src, D_0001AF08, D_0001AE90, name);
     r = 0x80082106;
     if (__builtin_expect(func_00013C6C(D_0001AE90, "_DELETE_", (s32) tmp, 0x20) == 0, 1)) {
         sce_paf_private_sprintf(dst, D_0001AF08, D_0001AE90, tmp);
-#if FW_VERSION >= 150
-        st.st_mode = 0x11FF;
-        sceIoChstat(src, &st, 1);
-#endif
         r = sceIoRename(src, dst);
         if (r == 0) {
             r = func_00013E4C(dst, 0);
@@ -636,19 +611,15 @@ extern "C" s32 func_00013D80(const char *name) {
     char src[0xE0];
     char dst[0xE0];
     char tmp[0x20];
-#if FW_VERSION >= 103
     SceIoStat st;
-#endif
     s32 r;
 
     sce_paf_private_sprintf(src, D_0001AF08, D_0001AE90, name);
     r = 0x80082106;
     if (__builtin_expect(func_00013C6C(D_0001AE90, "_DELETE_", (s32) tmp, 0x20) == 0, 1)) {
         sce_paf_private_sprintf(dst, D_0001AF08, D_0001AE90, tmp);
-#if FW_VERSION >= 103
         st.st_mode = 0x11FF;
         sceIoChstat(src, &st, 1);
-#endif
         r = sceIoRename(src, dst);
         if (r == 0) {
             r = func_000148B0(dst, 0);
@@ -971,15 +942,7 @@ s32 func_00014554(const char *pDirName) {
     char path[0xE0];
 
     if (pDirName == NULL) {
-#if FW_VERSION == 100
         sce_paf_private___assert(D_0002056C, 0x536, "sceSdIsExistDir", D_00020558);
-#elif FW_VERSION == 102
-        sce_paf_private___assert(D_0002056C, 0x5C7, "sceSdIsExistDir", D_00020558);
-#elif FW_VERSION == 103
-        sce_paf_private___assert(D_0002056C, 0x5DA, "sceSdIsExistDir", D_00020558);
-#else
-        sce_paf_private___assert(D_0002056C, 0x5F6, "sceSdIsExistDir", D_00020558);
-#endif
     }
     sce_paf_private_sprintf(path, D_0001AF08, D_0001AE90, pDirName);
     if (func_00009330(path) != 1 || func_0001409C((s32) pDirName) == 0) {

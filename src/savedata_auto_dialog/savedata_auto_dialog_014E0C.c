@@ -125,11 +125,7 @@ extern "C" s32 func_00014E0C(SfoCtx14E0C *sfo) {
 
     r = func_00012BB0(sfo->sf, D_0002097C[7], &ptr, &sz);
     if (r < 0) {
-#if FW_VERSION >= 102
         ret = (r == (s32) 0x80083006) ? 0x80083004 : 0x80083007;
-#else
-        ret = 0x80083007;
-#endif
         goto out;
     }
     if (__builtin_expect(sz != 0x80, 0)) {
