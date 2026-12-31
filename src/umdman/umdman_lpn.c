@@ -2,6 +2,7 @@
 /* compiler[150]: 1.5.1 */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
+#include "likely.h"
 #include "umdman_decls.h"
 
 #if FW_VERSION == 150
@@ -170,7 +171,28 @@ s32 func_00009F58(void) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000A024);
+s32 func_0000A024(void) {
+    if (sceAtaGetIntrStateFlag() & 4) {
+        func_0000D2DC(0);
+        func_0000A364_v150();
+        return 0;
+    }
+    if (__builtin_expect(likely(func_0000B620() != 0), 1)) {
+        sceAtaSetIntrStateFlag(2);
+        func_0000DBC0(2, -1);
+    } else {
+        if (func_00009CAC() == 1)
+            sceUmdManLPNNegateWakeup();
+        sceAtaSetIntrStateFlag(1);
+        func_0000BA48(0);
+        func_0000D2DC(0);
+        sceUmdClearDriveStatus(0x36);
+        func_000002AC(1);
+        sceUmdSetErrorStatus(0x80210003);
+        func_0000DBC0(1, -1);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000A0EC);
 
@@ -290,7 +312,21 @@ void func_0000A64C(void) {
     D_00019AB0.unk8 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000A664);
+s32 func_0000A664(s32 arg0) {
+    s32 ret = 0x80010016;
+    u8 info[0x20];
+    volatile UmdCbSlot *slot = &D_00019AB0;
+
+    if (slot->unk8 != 0) {
+        u32 oldGp = pspSetGp(slot->unk0);
+
+        ret = ((s32 (*)(s32, s32, void *))slot->unk8)(arg0, slot->unk4, info);
+        pspSetGp(oldGp);
+        if (ret >= 0)
+            func_0000A6F0(info);
+    }
+    return ret;
+}
 
 void func_0000A6E4(s32 arg0) {
     D_00019ABC = arg0;
@@ -307,15 +343,41 @@ u32 sceUmdManGetIntrStateFlag(void) {
     return sceAtaGetIntrStateFlag();
 }
 
-s32 func_0000BFF0(u32 flag) {
-    return sceAtaSetIntrStateFlag(flag);
+void func_0000BFF0(u32 flag) {
+    sceAtaSetIntrStateFlag(flag);
 }
 
 void func_0000A760(void) {
     sceAtaClearIntrStateFlag();
 }
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000A77C);
+static inline s32 enableLeptonAliveIntr(void) {
+    s32 intr;
+    s32 ret;
+
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceKernelEnableSubIntr(4, 0x18);
+    if (ret < 0)
+        Kprintf(&D_0000FF50, &D_0000FDB0, D_000100BC, ret);
+    sceKernelCpuResumeIntr(intr);
+    return ret;
+}
+
+s32 func_0000A77C(void) {
+    s32 ret;
+
+    ret = func_0000A2EC();
+    if (ret < 0) {
+        Kprintf("%sERROR: %s: _sceUmdManEnableUMDDetectIntr(%x)\n", &D_0000FDB0, "_sceUmdManGpioIntrStart", ret);
+        return ret;
+    }
+    ret = enableLeptonAliveIntr();
+    if (ret < 0) {
+        Kprintf(&D_000100DC, &D_0000FDB0, "_sceUmdManGpioIntrStart", ret);
+        return ret;
+    }
+    return ret;
+}
 
 void sceUmdManCancelAlarm(s32 arg0) {
     s32 temp_a0;
@@ -853,7 +915,37 @@ s32 func_0000D2E8(void) {
 
 INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000D330);
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000D850);
+s32 func_0000D850(void) {
+    SceUmdDrive *drive;
+    s32 alarm;
+    s32 ret;
+
+    drive = sceUmdManGetUmdDrive(0);
+    if (drive == NULL)
+        return 0x80010016;
+    alarm = sceUmdManSetAlarm(40000000);
+    for (;;) {
+        if (sceUmdManMediaPresent(0) == 0) {
+            drive->unk10 = 0x20;
+            drive->unkC = 0x10;
+            sceAtaWaitBusBusyIE();
+            (void)*(volatile u8 *)0xBD70000E;
+            ret = 0x802110A0;
+            sceAtaDoSoftResetBit();
+            break;
+        }
+        ret = 0x8001006E;
+        if (sceUmdManGetCommandTimerFlag() == 1)
+            break;
+        ret = sceUmdExecSetLockLengthCmd(drive, 0x40);
+        if (ret == 0)
+            break;
+        sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        sceKernelDelayThread(1000);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000D944);
 
@@ -968,7 +1060,10 @@ void func_0000EA44(void) {
     sceKernelDeleteEventFlag(D_00019C74);
 }
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000FB38);
+s32 func_0000FB38(void) {
+    func_0000BFF0(0x20);
+    return sceKernelSetEventFlag(D_00019C74, 1);
+}
 
 void func_0000EAA0(void) {
     sceKernelTerminateThread(D_00019C6C);
@@ -985,3 +1080,4 @@ s32 func_0000EAC4(s32 prio) {
     return old;
 }
 #endif
+

@@ -237,7 +237,85 @@ s32 func_00002618(SceAtaTaskFile *tf) {
 INCLUDE_ASM("nonmatchings/atacmd", func_00002618);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000026D0(SceAtaDrive *drive, u32 cmd, s32 protocol, u32 *args) {
+    s32 ret;
+
+    switch (protocol) {
+    case 0x80:
+        {
+            SceAtaTaskFile *tf = drive->cmd;
+
+            while (1) {
+                ret = func_00002618(tf);
+                if (ret == 0)
+                    break;
+                if (ret == 1 || ret == -1) {
+                    (void)ATA_STATUS;
+                    return 0x8021101D;
+                }
+            }
+        }
+        if (ATA_ALTSTATUS & 1) {
+            (void)ATA_STATUS;
+            return 0x8021101D;
+        }
+        ret = func_00003460(drive->driveId);
+        if (ret != 0)
+            return ret;
+        ret = sceAtaAccessDataPort(drive, protocol, 1, 12);
+        if (ret != 0)
+            return ret;
+        if (ATA_STATUS & 1)
+            return 0x8021100F;
+        break;
+    case 2:
+        ret = func_00003344(cmd, drive, args);
+        if (ret != 0)
+            return ret;
+        ret = sceAtaAccessDataPort(drive, 2, 1, *args);
+        if (ret != 0)
+            return ret;
+        if (ATA_STATUS & 1) {
+            (void)ATA_STATUS;
+            return 0x8021101D;
+        }
+        break;
+    case 1:
+        ret = func_00003A4C(cmd, drive);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0x20: {
+        s32 id = drive->driveId;
+
+        ATA_SELECT = id << 4;
+        ATA_FEATURES = 0;
+        ATA_NSECTOR = 0;
+        ATA_SECTOR = 0;
+        ATA_LCYL = 0;
+        ATA_HCYL = 0;
+        ATA_COMMAND = cmd;
+        asm volatile("sync");
+        break;
+    }
+    case 4:
+        ret = sceAtaAccessDataPort(drive, 4, 1, *args);
+        if (ret != 0)
+            return ret;
+        if (ATA_STATUS & 1)
+            return 0x8021101D;
+        break;
+    case 0x10:
+        return 0x80211004;
+    default:
+        return 0x8021101D;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/atacmd", func_000026D0);
 #endif
 
@@ -797,9 +875,117 @@ s32 sceAtaExecPacketCmdIE(SceAtaDrive *drive, u8 a1, u16 count, u8 a3, u8 a4, u3
 INCLUDE_ASM("nonmatchings/atacmd", sceAtaExecPacketCmdIE);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/atacmd", func_00002F1C);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00002F1C(SceAtaDrive *drive, u32 cmd, s32 protocol, u32 *args) {
+    s32 ret;
 
+    switch (protocol) {
+    case 0x80:
+        func_00002618(drive->cmd);
+        if (ATA_ALTSTATUS & 1) {
+            (void)ATA_STATUS;
+            return 0x8021101D;
+        }
+        ret = func_000030F8(drive->driveId);
+        if (ret != 0)
+            return ret;
+        ret = sceAtaAccessDataPortIE(drive, 0x80, 1, 12);
+        if (ret != 0)
+            return ret;
+        if (ATA_STATUS & 1)
+            return 0x8021100F;
+        break;
+    case 2:
+        ret = func_00003344(cmd, drive, args);
+        if (ret != 0)
+            return ret;
+        ret = sceAtaAccessDataPortIE(drive, 2, 1, *args);
+        if (ret != 0)
+            return ret;
+        if (ATA_STATUS & 1) {
+            (void)ATA_STATUS;
+            return 0x8021101D;
+        }
+        break;
+    case 1:
+        ret = func_00003A4C(cmd, drive);
+        if (ret != 0)
+            return ret;
+        break;
+    case 0x20: {
+        s32 id = drive->driveId;
+
+        ATA_SELECT = id << 4;
+        ATA_FEATURES = 0;
+        ATA_NSECTOR = 0;
+        ATA_SECTOR = 0;
+        ATA_LCYL = 0;
+        ATA_HCYL = 0;
+        ATA_COMMAND = cmd;
+        asm volatile("sync");
+        break;
+    }
+    case 4:
+        ret = sceAtaAccessDataPortIE(drive, 4, 1, *args);
+        if (ret != 0)
+            return ret;
+        if (ATA_STATUS & 1)
+            return 0x8021101D;
+        break;
+    case 0x10:
+        return 0x80211004;
+    default:
+        return 0x8021101D;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/atacmd", func_00002F1C);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000030F8(s32 id) {
+    s32 ret;
+    s32 i = 0;
+    s32 alarm;
+    volatile u8 ir = 0;
+    volatile u8 st = 0;
+    volatile u8 err;
+
+    sceAtaWaitBusBusyIE();
+    alarm = func_00003CA0(50000);
+    if (alarm < 0)
+        return alarm;
+    do {
+        ir = ATA_NSECTOR;
+        st = ATA_ALTSTATUS;
+        if (st & 1) {
+            ret = 0x8021100F;
+            goto fail;
+        }
+        if (func_00003D30()) {
+            ret = 0xC021A004;
+            goto fail;
+        }
+        ret = func_00000FF0(id);
+        if (ret != 0)
+            goto fail;
+        if (i != 0)
+            sceKernelDelayThread(100);
+        i++;
+    } while (!(ir & 1) && (ir & 2) && (ir & 4) && (st & 0x80) && !(st & 8));
+    func_00003CF4(alarm);
+    return 0;
+fail:
+    err = ATA_STATUS;
+    func_00003CF4(alarm);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/atacmd", func_000030F8);
 #endif
 
@@ -1118,9 +1304,91 @@ s32 func_00003680(SceAtaDrive *drive, s32 type, s32 dev, s32 a3, SceAtaCmd *cmd,
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/atacmd", func_00003344);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00003344(u32 cmd, SceAtaDrive *drive, u32 *args) {
+    volatile u8 stat;
+    volatile u32 dummy;
+    s32 ret;
 
+    ret = func_00000FF0(drive->driveId);
+    if (ret != 0)
+        return ret;
+    sceAtaWaitBusBusy2();
+    switch ((s32)cmd) {
+    case 0xA0:
+        func_00002618(drive->cmd);
+        break;
+    case 0xA1:
+    case 0xEC:
+        *args = func_00003D28(cmd, drive);
+        break;
+    default:
+        return 0x80211004;
+    }
+    dummy = ATA_ALTSTATUS;
+    dummy = ATA_ALTSTATUS;
+    dummy = ATA_ALTSTATUS;
+    if (ATA_ALTSTATUS & 1) {
+        stat = ATA_STATUS;
+        return 0x8021101D;
+    }
+    sceAtaWaitBusBusy1();
+    sceAtaWaitBusBusy2();
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/atacmd", func_00003344);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00003460(s32 id) {
+    s32 ret;
+    u32 usec;
+    s32 i = 0;
+    s32 alarm;
+    volatile u8 ir = 0;
+    volatile u8 st = 0;
+    volatile u8 err = 0;
+
+    sceAtaWaitBusBusy1();
+    if (sceAtaIsUmdDrive())
+        alarm = func_00003CA0(320000000);
+    else if (sceAtaIsDvdDrive())
+        alarm = func_00003CA0(240000000);
+    else
+        alarm = func_00003CA0(240000000);
+    if (alarm < 0)
+        return alarm;
+    do {
+        ir = ATA_NSECTOR;
+        st = ATA_ALTSTATUS;
+        if (st & 1) {
+            func_00003CF4(alarm);
+            return 0x8021100F;
+        }
+        if (func_00003D30()) {
+            st = ATA_STATUS;
+            return 0xC021A004;
+        }
+        ret = func_00000FF0(id);
+        if (ret != 0)
+            goto e3;
+        if (i != 0)
+            sceKernelDelayThread(100);
+        i++;
+    } while (!(ir & 1) && (ir & 2) && (ir & 4) && (st & 0x80) && !(st & 8));
+    func_00003CF4(alarm);
+    return 0;
+e3:
+    err = ATA_STATUS;
+    func_00003CF4(alarm);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/atacmd", func_00003460);
 #endif
 
@@ -1389,7 +1657,89 @@ s32 func_00003A4C(u32 cmd, SceAtaDrive *drive) {
     sceAtaWaitBusBusy2();
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00003A4C(u32 cmd, SceAtaDrive *drive) {
+    SceAtaCmd *c;
+    volatile u32 dummy;
+
+    switch ((s32)cmd) {
+    case 0xEF:
+        c = drive->cmd;
+        ATA_SELECT = c->tf.select;
+        ATA_FEATURES = c->tf.features;
+        ATA_NSECTOR = c->tf.nsector;
+        ATA_SECTOR = c->tf.sector;
+        ATA_LCYL = c->tf.lcyl;
+        ATA_HCYL = c->tf.hcyl;
+        ATA_COMMAND = 0xEF;
+        asm volatile("sync");
+        break;
+    case 0x70:
+        c = drive->cmd;
+        ATA_SELECT = c->tf.select;
+        ATA_FEATURES = 0;
+        ATA_NSECTOR = 0;
+        ATA_SECTOR = c->tf.sector;
+        ATA_LCYL = c->tf.lcyl;
+        ATA_HCYL = c->tf.hcyl;
+        ATA_COMMAND = cmd;
+        asm volatile("sync");
+        break;
+    case 0xE0:
+    case 0xE3:
+        func_00003CBC(cmd, drive->cmd);
+        break;
+    case 0xF0:
+        c = drive->cmd;
+        ATA_SELECT = c->tf.select;
+        ATA_FEATURES = c->tf.features;
+        ATA_NSECTOR = 0;
+        ATA_SECTOR = 0;
+        ATA_LCYL = 0;
+        ATA_HCYL = 0;
+        ATA_COMMAND = 0xF0;
+        asm volatile("sync");
+        break;
+    case 0x00:
+    case 0x08:
+    case 0x90:
+    case 0xDE:
+    case 0xDF:
+    case 0xE1:
+    case 0xE2:
+    case 0xE5:
+    case 0xE6:
+    case 0xE7:
+    case 0xED: {
+        s32 id = drive->driveId;
+        ATA_SELECT = id << 4;
+        ATA_FEATURES = 0;
+        ATA_NSECTOR = 0;
+        ATA_SECTOR = 0;
+        ATA_LCYL = 0;
+        ATA_HCYL = 0;
+        ATA_COMMAND = cmd;
+        asm volatile("sync");
+        break;
+    }
+    default:
+        return 0x80211004;
+    }
+
+    dummy = ATA_ALTSTATUS;
+    dummy = ATA_ALTSTATUS;
+    dummy = ATA_ALTSTATUS;
+    if (ATA_STATUS & 1) {
+        return 0x80211008;
+    }
+    sceAtaWaitBusBusy2();
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/atacmd", func_00003A4C);
 #endif
 
@@ -1728,13 +2078,13 @@ s32 sceAtaIsDvdDrive(void) {
     return D_000042A0;
 }
 
-void func_00003CA0(u32 arg0) {
+s32 func_00003CA0(u32 arg0) {
     s32 temp_a0;
 
     temp_a0 = sceKernelCpuSuspendIntr();
     D_00004370 = 0;
     sceKernelCpuResumeIntr(temp_a0);
-    sceKernelSetAlarm(arg0, (s32) &func_00003D3C, &D_00004370);
+    return sceKernelSetAlarm(arg0, (s32) &func_00003D3C, &D_00004370);
 }
 
 void func_00003CF4(s32 arg0) {

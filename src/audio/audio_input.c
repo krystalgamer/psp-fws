@@ -536,7 +536,54 @@ s32 audioInput(s32 sampleCount, s32 freq, void *buf) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 audioInput(s32 sampleCount, s32 freq, void *buf) {
+    u32 oldK1;
+    s32 oldIntr;
+    u32 size;
+    s32 ret = 0;
+
+    oldK1 = pspShiftK1();
+    oldIntr = sceKernelCpuSuspendIntr();
+    if (sampleCount <= 0 || (sampleCount & 0x3F) != 0) {
+        sceKernelCpuResumeIntr(oldIntr);
+        setK1(oldK1);
+        return 0x80260006;
+    }
+    if (freq != 44100 && freq != 22050 && freq != 11025) {
+        sceKernelCpuResumeIntr(oldIntr);
+        setK1(oldK1);
+        return 0x8026000A;
+    }
+    if (g_audio.inputCurSampleCnt != 0) {
+        sceKernelCpuResumeIntr(oldIntr);
+        setK1(oldK1);
+        return 0x80260010;
+    }
+    size = sampleCount * 2;
+    if (k1IsUserMode() && ((u32)buf | size | ((u32)buf + size)) >> 31) {
+        sceKernelCpuResumeIntr(oldIntr);
+        setK1(oldK1);
+        return 0x80260004;
+    }
+    g_audio.inputBuf = buf;
+    g_audio.inputOrigSampleCnt = sampleCount;
+    g_audio.inputCurSampleCnt = sampleCount;
+    g_audio.inputHwFreq = (44100 / freq) * 2;
+    if ((g_audio.flags & 4) == 0) {
+        sceKernelCpuResumeIntr(oldIntr);
+        sceCodecInputEnable(g_audio.unkInput0, g_audio.inputGain, g_audio.unkInput2);
+        sceCodec_driver_3064C53D(g_audio.unkInput3, g_audio.unkInput4, g_audio.unkInput5);
+        oldIntr = sceKernelCpuSuspendIntr();
+        ret = audioInputSetup();
+    }
+    sceKernelCpuResumeIntr(oldIntr);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/audio_input", audioInput);
 #endif
 

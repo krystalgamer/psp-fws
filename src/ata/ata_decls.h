@@ -32,7 +32,14 @@ typedef struct {
     u32 unk0;
     u32 driveStat;  /* 0x4 */
     u32 unk8;
+#if FW_VERSION < 150
     void *buf;      /* 0xC: PIO data pointer (func_00000E8C mode 2) */
+#else
+    union {         /* 0xC: PIO data pointer (func_00000D24 mode 2) */
+        void *buf;
+        u16 *buf16;
+    };
+#endif
 } SceAtaCmdState;
 
 /* drive descriptor: g_ataDrive[2] (0x24 each) in 1.00-1.03, one 0x20-byte drive in 1.50 */
@@ -126,7 +133,10 @@ typedef struct {
     void *buf;          /* 0x10: func_000020F8 */
     u8 pad14[0xC];
 #else
-    void *buf;          /* 0x0C: func_000020F8 */
+    union {             /* 0x0C: func_000020F8; 16-bit PIO pointer */
+        void *buf;
+        u16 *buf16;
+    };
     u8 pad10[0x10];
 #endif
 } SceAtaCmd;
@@ -219,7 +229,11 @@ u32 func_000021FC(void);
 u32 func_00002214(void);
 s32 func_00002254(u32 *stat);
 s32 func_0000229C(u32 *stat);
+#if FW_VERSION < 201
+s32 func_000022E0(s32 mode);
+#else
 s32 func_000022E0(void);
+#endif
 s32 func_000022EC(void);
 void func_000022F4(void);
 u32 func_0000233C(void);
@@ -254,7 +268,7 @@ s32 func_0000371C(void);
 s32 func_000039AC(SceAtaDrive *drive, s32 a1, u8 *out);
 s32 func_00003A4C(u32 cmd, SceAtaDrive *drive);
 void func_00003C58(void);
-void func_00003CA0(u32 arg0);
+s32 func_00003CA0(u32 arg0);
 s32 func_00003CBC(u32 cmd, SceAtaTaskFile *tf);
 void func_00003CF4(s32 arg0);
 s32 func_00003D28(u32 cmd, SceAtaDrive *drive);
@@ -362,5 +376,29 @@ s32 sceSysregAtaIoDisable(void);
 s32 sceSysregAtaIoEnable(void);
 s32 sceSysregAtaResetDisable(void);
 s32 sceSysregAtaResetEnable(void);
+
+s32 func_00000FF0(s32 id);
+
+s32 func_00000D24(SceAtaDrive *drive, s32 mode, s32 size);
+
+#if FW_VERSION >= 150
+s32 func_00002618(SceAtaTaskFile *tf);
+#endif
+
+#if FW_VERSION >= 150
+s32 func_00003344(u32 cmd, SceAtaDrive *drive, u32 *args);
+#endif
+
+#if FW_VERSION >= 150
+s32 func_00003460(s32 id);
+#endif
+
+#if FW_VERSION >= 150
+s32 func_000030F8(s32 id);
+#endif
+
+s32 sceAtaAccessDataPortIE(SceAtaDrive *drive, s32 mode, s32 a2, u32 size);
+
+s32 sceAtaWaitBusBusyIE(void);
 
 #endif

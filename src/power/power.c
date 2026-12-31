@@ -2,7 +2,7 @@
 /* cflags[271]: -O2 -frename-registers -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
-/* cflags[152]: -O2 -frename-registers -mext */
+/* cflags[151,152]: -O2 -frename-registers -mext */
 /* cflags[100,102,103,150]: -O2 -frename-registers -mulsw */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
@@ -23,6 +23,9 @@ static inline s32 powerK1PtrOk(const void *p) {
 #if FW_VERSION == 103
 void func_00000590(s32);
 void func_000005D4(s32);
+#endif
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+void func_00000174(s32 isLowBattery);
 #endif
 
 #if FW_VERSION >= 150
@@ -83,7 +86,20 @@ s32 scePowerInit(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00000174(s32 isLowBattery) {
+    if (g_Power.isLowBattery != isLowBattery) {
+        g_Power.isLowBattery = isLowBattery;
+        if (isLowBattery != 0)
+            _scePowerNotifyCallback(0, 0x100, 0);
+        else
+            _scePowerNotifyCallback(0x100, 0, 0);
+        scePowerBatteryUpdateInfo();
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/power", func_00000174);
 #endif
 
@@ -108,20 +124,59 @@ s32 _scePowerSysEventHandler(s32 eventId, char *eventName, void *param, s32 *res
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 _scePowerSysEventHandler(s32 eventId, char *eventName, void *param, s32 *result) {
+    ScePowerResumeInfo *info;
+
+    switch (eventId) {
+    case 0x402:
+        if (_scePowerBatteryIsBusy() != 0) {
+            return 0x80000021;
+        }
+        break;
+    case 0x400:
+        _scePowerBatterySuspend();
+        break;
+    case 0x10009:
+        info = ((SceSysEventResumeParam *)param)->pResumeInfo;
+        if (info->wakeupFactor & 0x20)
+            g_Power.curPowerStateForCallbackArg |= 0x100;
+        else
+            g_Power.curPowerStateForCallbackArg &= ~0x100;
+        if (info->wakeupFactor & 1)
+            g_Power.curPowerStateForCallbackArg |= 0x1000;
+        else
+            g_Power.curPowerStateForCallbackArg &= ~0x1000;
+        func_00003140(info, &g_Power.curPowerStateForCallbackArg);
+        break;
+    case 0x100000:
+        _scePowerBatteryResume();
+        break;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/power", _scePowerSysEventHandler);
 #endif
 
-#if FW_VERSION <= 150
+#if FW_VERSION <= 152
 /* a user-mode caller may only register callbacks created with attr bit 1 */
 static inline u8 isCbAccessible(SceSysmemUidCB *cbCb) {
     s32 ok;
 
     if (k1IsUserMode()) {
+#if FW_VERSION <= 150
         ok = 0;
         if (cbCb->attr & 2) {
             ok = 1;
         }
+#else
+        ok = (cbCb->attr >> 1) & 1;
+#endif
     } else {
         ok = 1;
     }
@@ -164,21 +219,23 @@ fail:
 s32 scePowerRegisterCallback(s32 slot, SceUID cb) {
     SceSysmemUidCB *cbCb;
     s32 intr;
+#if FW_VERSION >= 152
+    s32 ret;
+#endif
     u32 oldK1 = shiftK1Noreorder();
 
     if (slot < 0) {
         setK1(oldK1);
         return 0x80000102;
     }
-    if (k1IsUserMode() && slot >= 16) {
-        setK1(oldK1);
-        return 0x80000023;
-    }
+    if (k1IsUserMode() && slot >= 16)
+        goto fail;
     if (sceKernelGetThreadmanIdType(cb) != 8) {
         setK1(oldK1);
         return 0x80000100;
     }
     if (sceKernelGetUIDcontrolBlock(cb, &cbCb) != 0) {
+    fail:
         setK1(oldK1);
         return 0x80000023;
     }
@@ -187,12 +244,23 @@ s32 scePowerRegisterCallback(s32 slot, SceUID cb) {
         return 0x80000023;
     }
     intr = sceKernelCpuSuspendIntr();
+#if FW_VERSION >= 152
+    ret = 0x80000020;
+    if (g_Power.powerCallbackCBs[slot].cbid < 0) {
+        g_Power.powerCallbackCBs[slot].cbid = cb;
+        ret = 0;
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+#else
     if (g_Power.powerCallbackCBs[slot].cbid < 0) {
         g_Power.powerCallbackCBs[slot].cbid = cb;
     }
     sceKernelCpuResumeIntr(intr);
     setK1(oldK1);
     return 0;
+#endif
 }
 #endif
 #else
@@ -227,7 +295,31 @@ s32 scePowerUnregitserCallback(s32 slot) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 260
+#if FW_VERSION == 152
+s32 scePowerUnregitserCallback(s32 slot) {
+    u32 oldK1;
+    s32 ret;
+
+    oldK1 = shiftK1Noreorder();
+    if (slot < 0) {
+        setK1(oldK1);
+        return 0x80000102;
+    }
+    if (k1IsUserMode() && slot >= 16) {
+        setK1(oldK1);
+        return 0x80000023;
+    }
+    ret = 0x80000025;
+    if (g_Power.powerCallbackCBs[slot].cbid >= 0) {
+        g_Power.powerCallbackCBs[slot].cbid = -1;
+        ret = 0;
+    }
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/power", scePowerUnregitserCallback);
 #endif
 
@@ -854,11 +946,11 @@ INCLUDE_ASM("nonmatchings/power", func_00000D20);
 
 INCLUDE_RODATA("nonmatchings/power", D_00005D60);
 
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 INCLUDE_RODATA("nonmatchings/power", g_PowerHandler);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/power", D_00004CF0);
 #endif
 
@@ -1122,7 +1214,38 @@ s32 _scePowerSwInit(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 _scePowerSwInit(void) {
+    s32 intr;
+
+    g_PowerSwitch.mode = 2;
+    g_PowerSwitch.wakeupCondition = 8;
+    g_PowerSwitch.eventId = 0;
+    g_PowerSwitch.volatileMemorySemaId = 0;
+    g_PowerSwitch.workerThreadId = 0;
+    g_PowerSwitch.powerLockForUserShouldForceWait = 0;
+    g_PowerSwitch.numPowerLocksUser = 0;
+    g_PowerSwitch.numPowerLocksKernel = 0;
+    g_PowerSwitch.unk1C = 0;
+    g_PowerSwitch.curHardwarePowerSwitchRequest = 0;
+    g_PowerSwitch.curSoftwarePowerSwitchRequest = 0;
+    g_PowerSwitch.isRebootPowerLockExist = 0;
+    g_PowerSwitch.resumeCount = 0;
+    g_PowerSwitch.eventId = sceKernelCreateEventFlag("ScePowerSw", 0x201, 0x50000, NULL);
+    g_PowerSwitch.volatileMemorySemaId = sceKernelCreateSema("ScePowerVmem", 1, 0, 1, NULL);
+    g_PowerSwitch.workerThreadId = sceKernelCreateThread("ScePowerMain", _scePowerOffThread, 4, 0x800, 1, NULL);
+    sceKernelStartThread(g_PowerSwitch.workerThreadId, 0, NULL);
+    sceSysconSetPowerSwitchCallback(_scePowerPowerSwCallback, NULL);
+    sceSysconSetHoldSwitchCallback(_scePowerHoldSwCallback, NULL);
+    intr = sceKernelCpuSuspendIntr();
+    _scePowerLock(0, 0);
+    g_PowerSwitch.numPowerLocksKernel += sceKernelRegisterPowerHandlers(&g_PowerHandler);
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/power", _scePowerSwInit);
 #endif
 
@@ -1254,7 +1377,7 @@ void scePower_D6D016EF(s32 arg0) {
     setK1(temp_s0);
 }
 
-#if FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION <= 152
 s32 scePower_driver_D6D016EF(s32 arg0) {
     return _scePowerLock(arg0, 0);
 }
@@ -1442,9 +1565,68 @@ s32 scePowerSetWakeupCondition(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/power", _scePowerLock);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 _scePowerLock(s32 lockType, s32 isUserLock) {
+    s32 intr;
+    s32 ret;
 
+    if (lockType != 0)
+        return 0x80000107;
+    if (g_PowerSwitch.isRebootPowerLockExist != 0)
+        return 0;
+    intr = sceKernelCpuSuspendIntr();
+    if (g_PowerSwitch.numPowerLocksUser == 0 && g_PowerSwitch.numPowerLocksKernel == 0) {
+        sceKernelClearEventFlag(g_PowerSwitch.eventId, ~0x10000);
+    }
+    if (isUserLock) {
+        g_PowerSwitch.numPowerLocksUser++;
+        sceKernelCpuResumeIntr(intr);
+        if (g_PowerSwitch.powerLockForUserShouldForceWait != 0) {
+            ret = sceKernelWaitEventFlag(g_PowerSwitch.eventId, 0x40000, 1, NULL, NULL);
+        } else {
+            ret = 0;
+        }
+    } else {
+        g_PowerSwitch.numPowerLocksKernel++;
+        sceKernelCpuResumeIntr(intr);
+        ret = 0;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/power", _scePowerLock);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 _scePowerUnlock(s32 lockType, s32 isUserLock) {
+    s32 intr;
+    s32 count;
+
+    if (g_PowerSwitch.isRebootPowerLockExist != 0)
+        return 0;
+    intr = sceKernelCpuSuspendIntr();
+    if (isUserLock) {
+        count = g_PowerSwitch.numPowerLocksUser;
+        if (count > 0) {
+            g_PowerSwitch.numPowerLocksUser = --count;
+        }
+    } else {
+        count = g_PowerSwitch.numPowerLocksKernel;
+        if (count > 0) {
+            g_PowerSwitch.numPowerLocksKernel = --count;
+        }
+    }
+    if (g_PowerSwitch.numPowerLocksUser == 0 && g_PowerSwitch.numPowerLocksKernel == 0) {
+        sceKernelSetEventFlag(g_PowerSwitch.eventId, 0x10000);
+    }
+    sceKernelCpuResumeIntr(intr);
+    return count;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/power", _scePowerUnlock);
 #endif
 
@@ -1676,24 +1858,34 @@ s32 func_000016D8(u16 val) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void sceSuspendForKernel_B2C9640B(s32) __attribute__((noreturn));
 
 void _scePowerResumePoint(ScePowerResumeInfo *arg) {
     s32 i;
     u8 *dst = (u8 *)&g_Resume.resumeInfo;
     u8 *src = (u8 *)arg;
+#if FW_VERSION >= 150
+    register u32 *ra asm("$31");
+#endif
 
     for (i = 0; i < arg->size; i++) {
         *dst++ = *src++;
     }
     g_Resume.resumeInfo.func = NULL;
+#if FW_VERSION >= 150
+    /* undo the patch in front of the return address */
+    ra[-2] = g_Resume.savedCode[0];
+    ra[-1] = g_Resume.savedCode[1];
+#endif
     arg->func(g_Resume.pllOutSelect);
     memcpy((void *)0xBFC00000, g_Resume.hwResetVector, 0x1000);
     g_PowerSwitch.resumeCount++;
     sceSuspendForKernel_B2C9640B(1);
 }
-#elif FW_VERSION < 310
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 310
 INCLUDE_ASM("nonmatchings/power", _scePowerResumePoint);
 #endif
 
