@@ -1,4 +1,4 @@
-/* cflags: -O2 -ffunction-sections -fno-gcse */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -17,9 +17,7 @@ template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
 #if FW_VERSION == 100
 #if FW_VERSION == 100
 extern "C" s32 func_0000C5D0(SuKeyTable *t, s32 key) {
-    s32 i;
-
-    for (i = 0; i < t->count; i++) {
+    for (s32 i = 0; i < t->items.size(); i++) {
         if (t->items[i].key == key) {
             return t->items[i].value;
         }
