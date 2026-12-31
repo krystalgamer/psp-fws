@@ -4273,7 +4273,7 @@ void func_00004C94(s32 arg0, s32 arg1, s32 arg2, void *arg3) {
 }
 
 void func_00004CC4(UpdApp *p, vec4 v, float f) {
-    func_00004740(p, func_00004C94, v, p, f);
+    func_00004740(p, func_00004C94, v, f, p);
 }
 #endif
 
