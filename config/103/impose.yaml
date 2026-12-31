@@ -53,8 +53,7 @@ segments:
     vram: 0x0
     subsegments:
       - [0x80, c, impose]
-      - [0x3BF0, c, impose_100_1BB4]
-      - [0x3C28, asm, impose_103_after_impose_100_1BB4]
+      - [0x2008, c, impose_100_1BB4]
       - { start: 0x4E60, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x5048, type: prxpad, order: .text }
       - { start: 0x5050, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -67,6 +66,7 @@ segments:
       - { start: 0x51DC, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x53BC, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x54B0, .rodata, impose]
+      - [0x5664, .rodata, impose_100_1BB4]
       - { start: 0x5678, type: prxpad, order: .rodata }
   - name: impose_seg1
     type: code

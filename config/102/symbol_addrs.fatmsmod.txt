@@ -331,8 +331,8 @@ sceKernelGetThreadCurrentPriority = 0x000144FC; // type:func rom:0x1457C
 sceKernelDcacheWritebackInvalidateRange = 0x00014504; // type:func rom:0x14584
 sceRtcGetCurrentClockLocalTime = 0x0001450C; // type:func rom:0x1458C
 sceRtcSetDosTime = 0x00014514; // type:func rom:0x14594
-sceKernelPowerLockForUser = 0x0001451C; // type:func rom:0x1459C
-sceKernelPowerUnlockForUser = 0x00014524; // type:func rom:0x145A4
+sceKernelPowerLock = 0x0001451C; // type:func rom:0x1459C
+sceKernelPowerUnlock = 0x00014524; // type:func rom:0x145A4
 // shared names (tools/add_version.py) end
 
 // NID-derived names

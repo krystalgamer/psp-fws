@@ -140,7 +140,7 @@ extern "C" s32 func_00037354(MusicCmd *arg0, s32 arg1, s32 *arg2, MusicRpcRes *a
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 #undef ST37
 #endif
 

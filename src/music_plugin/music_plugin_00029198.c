@@ -145,9 +145,7 @@ void func_00025180(s32 arg0) {
 
 extern "C" s32 sceIoRead(s32, void *, u32);
 /* Read a whole file into buf. *size is the room in buf on entry and the size of the file on return. */
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0002519C(const char *path, void *buf, u32 *size) {
     SceIoStat st;
     s32 ret = sceIoGetstat(path, &st);
@@ -171,9 +169,7 @@ extern "C" s32 func_0002519C(const char *path, void *buf, u32 *size) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION < 201
 extern const char D_0005D7D4[];
 
 /* asks the memory stick driver (0x02125008) for the write protect switch; *out is 1 while it reports 0 */
@@ -198,7 +194,6 @@ end:
     return ret;
 }
 #endif
-
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 #if FW_VERSION == 103
@@ -296,10 +291,6 @@ s32 func_000253BC(s32 arg0, s32 arg1, s32 arg2) {
 extern const char D_0005D7E0[];
 extern "C" s32 func_0002A5E4(void *, s32, const void *, s32);
 
-
-
-
-
 /* reads the magic and version from the file header; `ret` also takes the read size */
 extern "C" s32 func_00025404(const char *path, u32 *id, u16 *ver)
 {
@@ -386,9 +377,7 @@ extern "C" s32 func_00025720(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
 }
 
 extern "C" s32 func_0002525C(s32 *);
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_000257B4(char *arg0) {
     SceIoStat st;
     s32 out[4];
@@ -410,10 +399,7 @@ extern "C" s32 func_000257B4(char *arg0) {
     }
     return r;
 }
-#endif
 
-
-#if FW_VERSION < 201
 s32 func_00025864(s32 arg0) {
     char buf[0x80];
     func_00024F5C(buf, arg0);
@@ -519,9 +505,7 @@ s32 func_0002525C(s32 *);
 s32 vshMSAudioAuth(void *);
 s32 vshMSAudioCheckICV(void *);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00025B28(u32 *outId) {
     u8 *buf;
     s32 st;
@@ -558,9 +542,7 @@ extern "C" s32 func_00025B28(u32 *outId) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION < 201
 struct IcvBuf25CC8 {
     u8 *ptr;
     s32 len;
@@ -629,9 +611,7 @@ extern "C" s32 func_00025E0C(s32 arg0) {
     }
     return D_00062BE8;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_00025E80(void) {
     vshMSAudioDeauth();
     vshMSAudioEnd();
@@ -642,9 +622,7 @@ s32 func_00025E80(void) {
 s32 func_00025EB0(void) {
     return D_00062BE8;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_00025EBC(s32 arg0) {
     s32 var_v0;
 
@@ -654,9 +632,7 @@ s32 func_00025EBC(s32 arg0) {
     }
     return var_v0;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" {
 s32 func_0002588C(void);
 s32 func_0002A5E4(void *, s32, const void *, s32);
@@ -670,10 +646,7 @@ s32 sce_paf_private_printf(const char *, ...);
 extern const char D_0005D7E0[];
 extern const char D_0005D7F4[];
 }
-#endif
 
-
-#if FW_VERSION < 201
 extern "C" s32 func_00025EE0(void) {
     char path[0x80];
     struct { u8 *p; s32 len; } info;
@@ -727,16 +700,12 @@ free_buf:
     }
     return err;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" {
 s32 func_0002525C(s32 *);
 s32 func_00025864(s32);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00026084(char **list) {
     u16 idx[8];
     struct { u8 *p; s32 len; } info;
@@ -851,9 +820,7 @@ free_buf:
     }
     return err;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_000263EC(s32 arg0) {
     s32 val;
     s32 r;
@@ -878,15 +845,11 @@ extern "C" s32 func_000263EC(s32 arg0) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0002A5E4(void *, s32, const void *, s32);
 extern "C" const char D_0005D7E0[];
 extern "C" s32 vshMSAudioInitTrack(s32, s32, s32, s32);
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0002647C(s32 arg0, const u8 *arg1) {
     struct { u8 *ptr; s32 len; } info;
     u8 *buf;
@@ -1230,9 +1193,7 @@ extern "C" s32 func_00026998(u16 arg0, s32 arg1) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION < 201
 struct Obj26A6C {
     u8 pad0[0x10];
     s32 w10;
@@ -1243,9 +1204,7 @@ struct Obj26A6C {
 };
 extern "C" s32 func_000202AC(s32);
 extern "C" void func_00024D58(const char *, s32, const char *, const char *);
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00026A6C(Obj26A6C *a, s32 val) {
     if (a->b18 == 1 && a->p20 != 0) {
         *a->p20 = val;
@@ -1610,9 +1569,7 @@ struct Msg2703C {
 };
 
 extern "C" s32 func_0002A5E4(void *, s32, const void *, s32);
-#endif
 
-#if FW_VERSION < 201
 extern "C" Msg2703C *func_0002703C(u32 flags) {
     Msg2703C *msg;
     if (func_0002A5E4(&msg, 0x44, D_0005D81C, 0x207) != 0) {
@@ -1760,9 +1717,7 @@ extern "C" {
 s32 sce_paf_private_sprintf(char *, const char *, ...);
 s32 func_000249E4(const char *, const char *);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_000273D4(const char *path, const u8 *hdr, u32 size) {
     char buf[0x10];
     u8 outBytes[0x10];
@@ -1805,9 +1760,7 @@ extern "C" s32 func_000273D4(const char *path, const u8 *hdr, u32 size) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION < 201
 struct G616C4 {
     char buf[0x100];
     u8 f100;
@@ -1815,10 +1768,7 @@ struct G616C4 {
 };
 extern "C" G616C4 D_000616C4;
 extern "C" double D_0005D9B0;
-#endif
 
-
-#if FW_VERSION < 201
 extern "C" void func_00027554(u8 a0, const char *a1, s32 a2) {
     if (a0 != 1) {
         D_000616C4.f101 = -1;
@@ -2558,10 +2508,7 @@ extern "C" s32 func_000282CC(s32 arg0) {
     func_00026A6C((struct Obj26A6C *)(arg0), 0);
     return 2;
 }
-#endif
 
-
-#if FW_VERSION < 201
 extern "C" s32 func_00028434(MusicAuMsg *arg0) {
     s32 r;
     s32 p;
@@ -2830,9 +2777,7 @@ static inline s32 firstError(s32 err, s32 next) {
     return next;
 }
 /* Close the track: stop its tasks, release the file and report the first error to whoever waits for the end. */
-#endif
 
-#if FW_VERSION < 201
 void func_000288E4(s32 err, MusicStreamState *st) {
     s32 r;
     if (st->flags & 0x20) {
@@ -3003,9 +2948,7 @@ s32 Self28D8C::Method_28BEC(Info28D8C *info) {
     }
     return done;
 }
-#endif
 
-#if FW_VERSION < 152
 void Info28D8C::Method_28D8C(Self28D8C *ctx) {
     Sub28D8C sub;
     if ((ctx->unk15E & 2) != 0) {
@@ -3046,9 +2989,7 @@ void Info28D8C::Method_28D8C(Self28D8C *ctx) {
     }
     ctx->unk15C |= 0x40;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" {
 extern s32 D_000617FC;
 s32 func_00024BE0(s32, s32);
@@ -3082,10 +3023,6 @@ extern "C" void func_00028F18(S_28814 *a0) {
         func_000204EC(D_000617FC, 1);
     }
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00028D8C);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -3180,7 +3117,6 @@ typedef struct MusicOmaParser {
     u8 pad12F[0x2D];
     u16 unk15C;
 } MusicOmaParser;
-
 
 #if FW_VERSION < 201
 void func_00029198(MusicOmaParser *arg0, u8 *arg1) {

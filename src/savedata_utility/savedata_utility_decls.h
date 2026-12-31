@@ -283,6 +283,8 @@ public:
     void HideItems(float, float);
     void ItemScale(int, const vec4 &, float, float);
     void SetLabelAlpha(float alpha, float time, float delay);
+    /* the focused item, -1 when the list is empty */
+    s32 GetFocus() const { return itemCount != 0 ? curIndex : -1; }
     s32 itemCount;
     s32 unk334;
     s32 unk338;
@@ -1340,11 +1342,16 @@ typedef struct SuKeyEntry {
     s32 unk8;
     s32 unkC;
 } SuKeyEntry;
-typedef struct SuKeyTable {
-    s32 unk0;
-    SuKeyEntry *items;
+struct SuKeyArray {
+    SuKeyEntry *data;
     s32 count;
-} SuKeyTable;
+    s32 size() const { return count; }
+    const SuKeyEntry &operator[](s32 i) const { return data[i]; }
+};
+struct SuKeyTable {
+    s32 unk0;
+    SuKeyArray items;
+};
 
 /* a circular list with a heap sentinel (0x1C-byte nodes; real type unknown) */
 typedef struct SuListNode {
@@ -2027,6 +2034,7 @@ public:
     VStr *data;
     s32 count;
     s32 capacity;
+    bool empty() const { return count == 0; }
     VStrArray(const VAlloc &a = VAlloc());
     void Reserve(s32 n);
     void ReserveAtLeast(s32 n);

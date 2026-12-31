@@ -239,6 +239,15 @@ extern "C" s32 func_00013C30(struct Sd_13C30 *obj, s32 id, const char *str) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013CDC);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+/* the value stored for `key` (0: none) */
+s32 func_00013CDC(SuKeyTable *t, s32 key) {
+    for (s32 i = 0; i < t->items.size(); i++) {
+        if (t->items[i].key == key) {
+            return t->items[i].value;
+        }
+    }
+    return 0;
+}
 #endif
+

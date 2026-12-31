@@ -54,28 +54,12 @@ extern "C" s32 func_000488D4(void) {
 s32 func_00048918(void) {
     return 0;
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_000487A8", func_00048920);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000487A8", func_0004895C);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_000487A8", func_00048920);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000487A8", func_0004895C);
-#endif
-
-#if FW_VERSION < 150
 Class_0005FD70::Class_0005FD70() {
     this->unk80 = 0;
     this->unk58 = 4;
 }
-#endif
 
-#if FW_VERSION < 201
 Class_0005FD70::~Class_0005FD70() {
 }
 #endif

@@ -84,7 +84,7 @@ void func_00008914(paf::PhWidget *w)
 INCLUDE_ASM("nonmatchings/netconf_plugin_008810", func_00008914);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 103
 INCLUDE_RODATA("nonmatchings/netconf_plugin_008810", D_0001E43C);
 #endif
 
@@ -129,10 +129,12 @@ s32 func_00008A40(s32 v)
 #endif
     return old;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_00008A58(void) {
     return D_0001311C;
 }
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/netconf_plugin_008810", D_0001E43C);
 #endif

@@ -1356,7 +1356,74 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelReleaseThreadEventHandler);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/threadman", func_00001220);
+void func_000007F4(s32 release, s32 saveNow);
+
+s32 func_00000BD8(s32 isUser, void *entry, s32 arg0, s32 arg1, s32 arg2, s32 arg3, u32 gp);
+
+static inline u32 threadLevel(SceThread *thread) {
+    return (thread->attr ^ 0x80000000) & 0xF0000000;
+}
+
+static inline s32 isEventTarget(s32 mask, SceThreadCbObj *h, SceThread *thread) {
+    s32 r;
+    u32 cur;
+
+    if (!(mask & h->notifyArg) || h->unk10 != 0) {
+        return 0;
+    }
+    /* r holds the thread's level, then the result of the test (reproduces the original source) */
+    cur = threadLevel(g_threadmanInfo.currentThread);
+    r = threadLevel(thread);
+    r = cur < (u32)r;
+    if (r) {
+        return 0;
+    }
+    r = 0;
+    if (h->thread == (SceThread *)-1 ||
+        ((s32)thread->attr < 0 && h->thread == (SceThread *)-16 && (s32)g_threadmanInfo.currentThread->attr < 0) ||
+        ((s32)thread->attr >= 0 && h->thread == (SceThread *)-8) || h->thread == thread) {
+        return 1;
+    }
+    return 0;
+}
+
+s32 func_00001220(s32 mask, SceThread *thread, s32 intr) {
+    SceThread *cur = g_threadmanInfo.currentThread;
+    SceThreadCbObj *next;
+    SceThreadCbObj *ev;
+    s32 deleted = 0;
+    SceSysmemUidCB *cb;
+
+    cur->unk44 |= mask;
+    for (ev = (SceThreadCbObj *)g_threadmanInfo.unk5CC.next; ev != (SceThreadCbObj *)&g_threadmanInfo.unk5CC; ev = next) {
+        cb = UID_DATA_TO_CB(ev, g_threadmanInfo.uidThreadEventHandlerType);
+        if (isEventTarget(mask, ev, thread)) {
+            cur->unk48 = cb;
+            ev->unkC++;
+            if (func_00000BD8(ev->notifyCount, ev->unk20, mask, thread->uid, ev->callback, 0, ev->common) != 0) {
+                ev->unk10 = 1;
+            }
+            cur->unk48 = NULL;
+            ev->unkC--;
+            next = ev->next;
+            if (ev->unk10 != 0 && ev->unkC == 0) {
+                next->prev = ev->prev;
+                ev->prev->next = next;
+                ev->prev = ev;
+                ev->next = ev;
+                deleted += func_000003F0(cb, 0);
+            }
+        } else {
+            next = ev->next;
+        }
+    }
+    if (deleted != 0) {
+        g_threadmanInfo.nextThread = NULL;
+        func_000007F4(0, intr);
+    }
+    cur->unk44 &= ~mask;
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

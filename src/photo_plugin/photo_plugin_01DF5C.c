@@ -104,17 +104,23 @@ void Arr_0001FAE4::Clear() {
         this->capacity = 0;
     }
 }
+
+#if FW_VERSION >= 103
+void Arr_0001FB38::Clear() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = 0; i < this->count; i++) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+        this->data = NULL;
+        this->count = 0;
+        this->capacity = 0;
+    }
+}
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001FB38);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_000200C0);
-#endif
-
-#if FW_VERSION < 201
 Class_00025068::~Class_00025068() {
 }
 

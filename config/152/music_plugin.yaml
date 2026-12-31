@@ -164,7 +164,7 @@ segments:
       - { start: 0x5EE64, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x5EE98, .rodata, music_plugin]
       - [0x5FA48, .rodata, music_plugin_00002048]
-      - [0x61020, .rodata, music_plugin_000132D8]
+      - [0x61000, .rodata, music_plugin_000132D8]
       - [0x610B4, .rodata, music_plugin_00015BAC]
       - [0x610C0, .rodata, music_plugin_018F50]
       - [0x61150, .rodata, music_plugin_0001B4A4]
@@ -206,8 +206,7 @@ segments:
       - [0x64FB8, .rodata, music_plugin_000506B4]
       - [0x65000, .rodata, music_plugin_00050C68]
       - [0x65030, .rodata, music_plugin_0516C8]
-      - [0x650D4, .rodata, music_plugin_00051AA0]
-      - [0x651A8, .rodata, music_plugin_00051C04]
+      - [0x650D4, .rodata, music_plugin_00051C04]
       - [0x65268, .rodata, music_plugin_00052EF0]
       - [0x652B0, .rodata, music_plugin_00054E44]
       - [0x65308, .rodata, music_plugin_055128]

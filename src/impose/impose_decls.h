@@ -237,7 +237,6 @@ extern u8 D_00008128[];
 extern u8 D_00007110[];
 extern u8 D_000070B0[];
 extern s32 D_0000F07C[];
-extern s32 D_0000F01C[];
 extern s32 D_0000F334;
 extern char D_0000F394[];
 extern char D_0000F3AC[];
