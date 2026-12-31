@@ -6,9 +6,12 @@
 #include "umdman_decls.h"
 
 #if FW_VERSION == 152
-#define UMD_ERR_INTR 0x1017 /* 1.52 drops the error prefix */
+/* 1.52 drops the error prefix */
+#define UMD_ERR_INTR 0x1017
+#define UMD_ERR_KEY 0xA006
 #else
 #define UMD_ERR_INTR 0x80211017
+#define UMD_ERR_KEY 0xC021A006
 #endif
 
 INCLUDE_ASM("nonmatchings/umdman_spk", func_000055F4);
@@ -582,9 +585,43 @@ s32 func_000091F8(SceUmdSpkParam *param) {
     __asm__ volatile("sync");
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 152
+s32 func_000092A4(SceUmdKeyRecHdr *hdr, SceUmdDevKeyTbl *dev, SceUmdKeyPair *out) {
+    s32 ret;
+    u32 n;
+    u32 v;      /* reused for unrelated values: reproduces the original source */
+    u32 num;    /* extra variable, only used once: reproduces the original source */
+
+    if (hdr == NULL || dev == NULL || out == NULL) {
+        /* set, then returned (not `return 0x80010016;`): the only matching form, reproduces the original source */
+        ret = 0x80010016;
+        return ret;
+    }
+    func_000080B8((s32)hdr++);
+    v = dev->size;
+    n = v * 5;
+    v = (n * 32 + 0x1A0) / 8;
+    out->len0 = v;
+    out->len4 = 0x10;
+    ret = (s32)dev->keys;       /* pointer held in int: reproduces the original source */
+    v = (u32)(hdr + 1);         /* pointer held in int: reproduces the original source */
+    out->p4 = (u8 *)v;
+    num = hdr->numKeys;
+    out->p0 = (u8 *)dev;
+    ret = func_000067F8(out->p4, num, (u8 *)ret, n / 6 - 1, out);
+    if (ret != 0)
+        return ret;
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/umdman_spk", func_000092A4);
-#else
+#endif
+
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/umdman_spk", func_000067DC);
 
 INCLUDE_ASM("nonmatchings/umdman_spk", func_000068B0);
@@ -592,7 +629,73 @@ INCLUDE_ASM("nonmatchings/umdman_spk", func_000068B0);
 INCLUDE_ASM("nonmatchings/umdman_spk", func_00006968);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000067F8(u8 *discBuf, u32 numDisc, u8 *devBuf, u32 numDev, SceUmdKeyPair *out) {
+    SceUmdDiscKeyEnt *discEnt = (SceUmdDiscKeyEnt *)(discBuf + 0x10);
+    s64 *devIds = (s64 *)(devBuf + 8);
+    u8 *devKeys = (u8 *)(devIds + numDev);
+    u32 i, j;
+
+    devKeys += 0x10;
+
+    out->p5 = NULL;
+    out->p3 = NULL;
+    out->p2 = NULL;
+    out->p1 = NULL;
+
+    for (i = 0; i < numDisc; i++) {
+        s64 id = discEnt[i].id;
+        u8 *discKey;
+        s64 did;
+
+        func_00006F58(id);
+        discKey = discEnt[i].key;
+        if (id < 0 && out->p1 == NULL && out->p3 == NULL) {
+            for (j = 0; j < numDev; j++) {
+                did = devIds[j];
+                if (did < 0) {
+                    if (out->p1 == NULL) {
+                        if (out->p3 == NULL && did == id) {
+                            out->p1 = devKeys + j * 0x10;
+                            out->len1 = 0x10;
+                            out->len3 = 0x10;
+                            out->p3 = discKey;
+                            break;
+                        }
+                    }
+                }
+            }
+        } else if ((u64)id <= 0x7FFFFFFFFFFFFFFFULL && out->p2 == NULL && out->p5 == NULL) {
+            for (j = 0; j < numDev; j++) {
+                did = devIds[j];
+                if ((u64)did <= 0x7FFFFFFFFFFFFFFFULL) {
+                    if (out->p2 == NULL) {
+                        if (out->p5 == NULL && did == id) {
+                            out->p2 = devKeys + j * 0x10;
+                            out->len2 = 0x10;
+                            out->len5 = 0x10;
+                            out->p5 = discKey;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        if (out->p0 != NULL && out->p1 != NULL && out->p2 != NULL &&
+            out->p3 != NULL && out->p4 != NULL && out->p5 != NULL) {
+            break;
+        }
+    }
+
+    if (out->p0 == NULL || out->p1 == NULL || out->p2 == NULL ||
+        out->p3 == NULL || out->p4 == NULL || out->p5 == NULL) {
+        return UMD_ERR_KEY;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman_spk", func_000067F8);
+#endif
 
 #if FW_VERSION == 150
 s32 func_00006A84(void) {

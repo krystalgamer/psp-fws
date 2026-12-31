@@ -11,11 +11,19 @@ typedef struct {
     u8 bookType; /* 0x65 */
     u8 trackPath; /* 0x66: 0 parallel, 1 opposite */
     u8 density; /* 0x67 */
+#if FW_VERSION == 100
     u8 unk68; /* disc type bits, valid with dipsw 16 */
     u8 numLayers; /* 0x69: number of layers - 1 */
     u8 unk6A[2];
     s32 unk6C; /* last sector of layer 0 */
     s32 unk70; /* last sector */
+#else
+    u8 numLayers; /* 0x68: number of layers - 1 */
+    u8 unk69[3];
+    s32 unk6C; /* disc type bits */
+    s32 unk70; /* last sector of layer 0 */
+    s32 unk74; /* last sector */
+#endif
 } UmdManDiscInfo;
 
 /* ata.prx command block (caller's stack), drive->cmd */
@@ -523,6 +531,53 @@ s32 func_0000530C(SceUmdDrive *drive);
 s32 func_00005338(SceUmdDrive *drive, s32 ret);
 s32 func_00005358(s32 cmd, SceUmdDrive *drive);
 
+#if FW_VERSION < 201
+/* argument of command 0xBB (SET CD SPEED) */
+typedef struct {
+    u8 rotation; /* bit 0 */
+    u8 control; /* 2 bits */
+    u16 readSpeed;
+    u16 writeSpeed;
+} SceUmdSetSpeedParam;
+#endif
+
+#if FW_VERSION < 201
+typedef struct {
+    s64 id;
+    u8 key[0x10];
+} SceUmdDiscKeyEnt;
+
+typedef struct {
+    u8 *p0;
+    u8 *p1;
+    u8 *p2;
+    u8 *p3;
+    u8 *p4;
+    u8 *p5;
+    u32 len0;
+    u32 len1;
+    u32 len2;
+    u32 len3;
+    u32 len4;
+    u32 len5;
+} SceUmdKeyPair;
+#endif
+
+#if FW_VERSION < 201
+/* record header of the disc key data (MKI): one unused record, then the key record */
+typedef struct {
+    u32 numKeys;
+    u8 unk4[8];
+} SceUmdKeyRecHdr;
+
+/* the drive's own key table */
+typedef struct {
+    u32 size;
+    u8 unk4[0x20];
+    u8 keys[1];                 /* 0x24 */
+} SceUmdDevKeyTbl;
+#endif
+
 typedef struct SceUmdRead10Param {
     u64 lba;
     u16 sectors;
@@ -641,13 +696,6 @@ s32 func_000091F8(SceUmdSpkParam *param);
 M2C_UNK *func_0000995C(void);
 s32 func_00009968(void);
 #if FW_VERSION < 150
-/* argument of command 0xBB (SET CD SPEED) */
-typedef struct {
-    u8 rotation; /* bit 0 */
-    u8 control; /* 2 bits */
-    u16 readSpeed;
-    u16 writeSpeed;
-} SceUmdSetSpeedParam;
 #endif
 #if FW_VERSION < 150
 s32 func_00008F0C(s32 *p);
@@ -1079,38 +1127,7 @@ typedef struct UmdManBuf8410 {
 void sceAta_driver_F61EAFC0(void);
 void func_00009998(s64 arg);
 
-typedef struct {
-    s64 id;
-    u8 key[0x10];
-} SceUmdDiscKeyEnt;
 
-typedef struct {
-    u8 *p0;
-    u8 *p1;
-    u8 *p2;
-    u8 *p3;
-    u8 *p4;
-    u8 *p5;
-    u32 len0;
-    u32 len1;
-    u32 len2;
-    u32 len3;
-    u32 len4;
-    u32 len5;
-} SceUmdKeyPair;
-
-/* record header of the disc key data (MKI): one unused record, then the key record */
-typedef struct {
-    u32 numKeys;
-    u8 unk4[8];
-} SceUmdKeyRecHdr;
-
-/* the drive's own key table */
-typedef struct {
-    u32 size;
-    u8 unk4[0x20];
-    u8 keys[1];                 /* 0x24 */
-} SceUmdDevKeyTbl;
 s32 func_000092A4(SceUmdKeyRecHdr *hdr, SceUmdDevKeyTbl *dev, SceUmdKeyPair *out);
 #endif
 

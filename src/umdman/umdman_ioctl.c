@@ -209,12 +209,97 @@ end:
     return ret;
 }
 #endif
-
 INCLUDE_ASM("nonmatchings/umdman_ioctl", func_0000CAAC);
 
 INCLUDE_ASM("nonmatchings/umdman_ioctl", func_0000CD98);
 
+#if FW_VERSION >= 150 && FW_VERSION < 152
+void func_0000D00C(u32 task) {
+    s32 ret = 0;
+    SceUID evf;
+
+    evf = func_00001B54();
+    switch (task) {
+    case 0x1:
+        sceUmdClearDriveStatus(0x36);
+        func_000002AC(1);
+        if (likely(func_00009CAC() != 0))
+            func_0000B954(0);
+        func_0000A760(1);
+        break;
+    case 0x4:
+        ret = func_0000BBC8();
+        break;
+    case 0x2:
+        sceUmdClearDriveStatus(5);
+        func_000002AC(2);
+        if (func_00009CAC() == 0) {
+            func_0000A760(2);
+            ret = 0xC0210006;
+            break;
+        }
+        ret = func_0000B904(0);
+        if (ret == 0)
+            ret = func_0000B9A4(0xB0, 0);
+        if (ret != 0) {
+            sceUmdClearDriveStatus(0x34);
+            func_000002AC(8);
+        } else {
+            ret = func_000016C8((SceUmdDrive *)0xFC, sceUmdManGetUmdDrive(0));
+            if (ret != 0) {
+                sceUmdClearDriveStatus(0x34);
+                func_000002AC(8);
+                D_00019B64 = 0;
+            } else {
+                D_00019B64 = 1;
+                sceUmdClearDriveStatus(0x2D);
+                func_000002AC(0x12);
+                if (func_0000BA3C() == 1)
+                    func_0000FB38();
+            }
+        }
+        func_0000A760(2);
+        break;
+    case 0x10:
+        ret = func_000003B0();
+        func_0000A760(0x10);
+        break;
+    case 0x200:
+        if (func_00009CAC() == 1) {
+            ret = func_00008F04(0, 0);
+            D_00019B64 = 0;
+        }
+        break;
+    case 0x100:
+        if (func_00009CAC() == 0) {
+            ret = func_00008F04(1, 0);
+            if (ret != 0) {
+                sceUmdClearDriveStatus(0x34);
+                func_000002AC(8);
+                break;
+            }
+        }
+        if (func_0000B620(0) != 0) {
+            func_0000BFF0(2);
+            func_0000DBC0(2, -1);
+        } else {
+            func_000002AC(1);
+        }
+        break;
+    case 0x8:
+        sceKernelClearEventFlag(evf, ~4);
+        sceKernelSetEventFlag(evf, 4);
+        sceKernelExitDeleteThread(0);
+        break;
+    default:
+        Kprintf("%sERROR: %s: Unknown UMD Task: 0x%x\n", "umdman: ", "_sceUmdManUMDTaskHandler", task);
+        break;
+    }
+    func_00001B6C(ret);
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman_ioctl", func_0000D00C);
+#endif
 
 s32 func_0000D2D0(void) {
     return D_00019B64;
@@ -267,3 +352,4 @@ s32 func_0000D850(void) {
     sceUmdManCancelAlarm(alarm);
     return ret;
 }
+
