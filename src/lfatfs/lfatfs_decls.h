@@ -49,7 +49,6 @@ typedef struct LFlashCache {
     s32 unk254;
 } LFlashCache;
 
-
 typedef int SceMode;
 typedef s64 SceOff;
 typedef s32 SceSSize;
@@ -216,7 +215,6 @@ struct LFlashDev {
     u16 cacheLbn; /* 0x1D4 */
     u16 cachePbn; /* 0x1D6 */
 };
-
 
 typedef struct LFlashDevInfo LFlashDevInfo;
 /* ioctl 0x3D001 output (0x44 bytes); fields 0x10..0x20 copied to UFatUnit.devInfo */
@@ -718,7 +716,9 @@ s32 func_00004458(SceIoIob *iob, const u8 *buf, s32 len);
 s32 func_00004510(SceIoIob *iob, const char *path, SceIoStat *stat);
 s32 func_000045C8(s32);
 #if FW_VERSION < 201
+#if FW_VERSION < 151 || FW_VERSION == 152
 s32 func_0000464C(SceIoIob *, const char *, SceIoStat *, s32);
+#endif
 #else
 s32 func_0000464C(s32, s32, s32, s32);
 #endif
@@ -872,9 +872,15 @@ s32 test_close(void);
 s32 ufat_dopen(SceIoIob *iob, const char *path);
 
 #if FW_VERSION < 151
-s32 func_000033EC(UFatUnit *unit, s32 a1, s32 a2, void *buf, s32 size);
 u8 *func_000065DC(void);
+#endif
+
+#if FW_VERSION < 152
 s32 func_00005BE4(UFatUnit *unit, s32 a1, s32 a2, void *buf, s32 size);
+#endif
+
+#if FW_VERSION < 152
+s32 func_000033EC(UFatUnit *unit, s32 a1, s32 a2, void *buf, s32 size);
 #endif
 
 #endif
