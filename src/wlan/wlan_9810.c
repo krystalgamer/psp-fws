@@ -746,7 +746,43 @@ s32 func_0000ABB4(SceWlanMac *mac, u8 *frame, s32 a, s32 b) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/wlan_9810", func_0000B328);
+s32 func_0000C488(void *dev, s32 arg1, s32 val);
+
+typedef struct __attribute__((packed)) {
+    u16 cmd;
+    u16 len;
+    u16 seq;
+    u16 res;
+    u16 param;
+} WlanCmdHdr05;
+
+#define CMD05_LEN 0xC
+
+void func_0000B328(SceWlanMac *dev, u32 mode) {
+    SceWlanMlmeBuf *ctx = dev->sync->buf;
+    WlanCmdHdr05 *hdr = (WlanCmdHdr05 *)((u8 *)ctx + 4);
+
+    sceKernelWaitSema(ctx->sema, 1, NULL);
+    hdr->cmd = 5;
+    hdr->len = CMD05_LEN;
+    hdr->seq = (D_0002A0C0 == 0xFFFF) ? (D_0002A0C0 = 0) : D_0002A0C0++;
+    switch (mode) {
+    case 0:
+        hdr->param = 1;
+        break;
+    case 1:
+        hdr->param = 2;
+        break;
+    case 2:
+        hdr->param = 2;
+        break;
+    default:
+        hdr->param = 2;
+        break;
+    }
+    func_0000B194(hdr, CMD05_LEN);
+    func_0000C488(dev, hdr, CMD05_LEN);
+}
 #endif
 
 #if FW_VERSION < 201
