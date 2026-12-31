@@ -4215,7 +4215,43 @@ s32 func_0000E7B0(void) {
 }
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000E830);
+static inline LFlashFreeBlock *lf_alloc(void) {
+    LFlashFreeBlock *ret = D_000184B8;
+
+    if (ret != NULL) {
+        D_000184B8 = ret->next;
+        D_000184BC--;
+        ret->next = NULL;
+        return ret;
+    }
+    Kprintf(D_00015D64, D_00015D8C);
+    return NULL;
+}
+
+s32 func_0000E830(LFlashSegment *seg, u32 pbn) {
+    LFlashFreeBlock *blk;
+    static const char fn[20] = "SegmentAddFreeBlock";
+
+    blk = lf_alloc();
+    if (blk == NULL) {
+        Kprintf(D_00015B34, D_00015B54, fn, 0x53e);
+        for (;;)
+            ;
+    }
+    blk->next = NULL;
+    blk->prev = NULL;
+    blk->pbn = pbn;
+    if (seg->freeHead == NULL && seg->freeTail == NULL) {
+        seg->freeHead = blk;
+        seg->freeTail = blk;
+    } else {
+        blk->prev = seg->freeTail;
+        seg->freeTail->next = blk;
+        seg->freeTail = blk;
+    }
+    seg->nFree++;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000E924);
 
@@ -4227,7 +4263,69 @@ INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00016308);
 
 INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_0001631C);
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000EE88);
+extern char D_000162E8[];
+
+extern char D_00016308[];
+
+s32 func_0000FE18(LFlashSegment *seg, u32 lbn, u32 pbn);
+
+static __inline__ u16 SegmentGetPbn(LFlashSegment *seg, u32 lbn) {
+    if (seg == NULL) {
+        Kprintf(D_000162E8, D_00016308, 0);
+        return 0xFFFF;
+    }
+    return seg->lpTable[lbn - seg->firstLbn];
+}
+
+u16 func_0000FEC8(LFlashSegment *seg);
+
+s32 func_0000EE88(LFlashDev *dev, LFlashSegment *seg) {
+    u16 lbn;
+    u32 newPbn;
+    s32 ret;
+
+    if (seg->nFree == 0) {
+        Kprintf(D_00015B34, D_00015B54, "SegmentLbnConfirm", 0x8e3);
+        for (;;) {
+        }
+    }
+    for (lbn = seg->firstLbn; lbn < seg->maxLbn; lbn++) {
+        if (SegmentGetPbn(seg, lbn) == 0xFFFF) {
+            u32 ppn;
+            u8 *sp;
+
+            newPbn = func_0000FEC8(seg);
+            if (newPbn == 0xFFFF) {
+                Kprintf("lflash.c:%s:%04d:no free block\n", "SegmentLbnConfirm", 0x8ee);
+                return 0x8001001C;
+            }
+            Kprintf("lflash.c:%s:Set LBN 0x%04x to PBN 0x%04x\n", "SegmentLbnConfirm", lbn, newPbn);
+            func_0000E668(dev, newPbn);
+            func_00011A80(1);
+            func_00011788(newPbn * dev->pagesPerBlock + (dev->pagesPerBlock << 6));
+            func_00011AB0();
+            ppn = newPbn * dev->pagesPerBlock;
+            ((u8 *)dev->unk1BC)[0xA] |= 0x80;
+            ((u8 *)dev->unk1BC)[0xA] |= 0x60;
+            ((u8 *)dev->unk1BC)[0xA] |= 0x10;
+            ((u8 *)dev->unk1BC)[0xB] = 0xFF;
+            sp = dev->unk1BC;
+            sp[2] = lbn >> 8;
+            sp[3] = lbn;
+            ret = WritePhysicalBlock(dev, ppn);
+            if (ret != 0) {
+                Kprintf("lflash.c:%s:%04d:set extra failed\n", "SegmentLbnConfirm", 0x8f9);
+                return ret;
+            }
+            func_0000FE18(seg, lbn, newPbn);
+            if (seg->nFree == 0) {
+                Kprintf("lflash.c:%s:There is no alternate block\n", "SegmentLbnConfirm");
+                return 0x80270001;
+            }
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150
