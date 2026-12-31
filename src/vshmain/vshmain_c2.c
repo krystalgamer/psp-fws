@@ -1271,9 +1271,7 @@ extern "C" s32 func_00016208(Unk_D_0003089C *m, s32 key, s32 col) {
     return ret;
 }
 
-extern "C" s32 func_0000CB64(Unk_D_0003089C *, s32, s32);
-
-s32 func_0000CB1C(Unk_D_0003089C *arg0) {
+VmBarItem *func_0000CB1C(Unk_D_0003089C *arg0) {
     s32 cur = arg0->xmbar->curList;
 
     return func_0000CB64(arg0, cur, arg0->xmbar->GetFocusedItemIndex(-1));
@@ -2989,7 +2987,37 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F520);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F608);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F664);
+#endif
+
+#if FW_VERSION == 103
+/* create or reset the texture set for the focused bar item and choose what to load for it */
+extern "C" void func_0000F664(Unk_D_0003089C *m) {
+    s32 id = 0;
+    VmBarItem *item = func_0000A82C(m);
+
+    if (item != 0) {
+        id = item->unk0;
+    }
+    if (m->unkC0 == 0) {
+        VmMainC0 *c = new VmMainC0(m->view->unk1B4);
+        c->unk0 = id;
+        m->unkC0 = c;
+        m->unk34 = 0;
+    } else if (m->unkC0->unk0 != id) {
+        m->unkC0->Reset();
+        m->unkC0->unk0 = id;
+        m->unk34 = 0;
+    } else if (m->unk34 != 3) {
+        m->unk34 = 0;
+    }
+    if (m->unk50 == 6 && func_0001B030(m, 6) != 1) {
+        m->unk34 = 1;
+    } else if (m->unk50 == 6 && func_0001B030(m, 6) == 1) {
+        m->unk34 = 2;
+    } else if (m->unk50 >= 7 && m->unk50 < 10) {
+        m->unk34 = 1;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3144,7 +3172,41 @@ extern "C" s32 func_00011C28(Unk_D_0003089C *m) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00011C84);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" VmBarItem *func_0000CB1C(Unk_D_0003089C *m);
+/* create or reset the texture set for the focused bar item and choose what to load for it */
+extern "C" void func_00011C84(Unk_D_0003089C *m) {
+    s32 id = 0;
+    VmBarItem *item = func_0000CB1C(m);
+
+    if (item != 0) {
+        id = item->unk0;
+    }
+    if (m->unkC0 == 0) {
+        VmMainC0 *c = new VmMainC0(m->view->unk1B4);
+        c->unk0 = id;
+        m->unkC0 = c;
+        m->unk34 = 0;
+    } else if (m->unkC0->unk0 != id) {
+        m->unkC0->Reset();
+        m->unkC0->unk0 = id;
+        m->unk34 = 0;
+    } else if (m->unk34 != 3) {
+        m->unk34 = 0;
+    }
+    if (m->unk50 == 6 && func_0001B030(m, 6) != 1) {
+        m->unk34 = 1;
+    } else if (m->unk50 == 6 && func_0001B030(m, 6) == 1) {
+        m->unk34 = 2;
+    } else if (m->unk50 >= 7 && m->unk50 < 10) {
+        m->unk34 = 1;
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 void func_0000DD94(VshMainVer150_C0 *obj) {
     s32 temp_s0;
@@ -3484,7 +3546,40 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F520);
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F608);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F664);
+#endif
+
+#if FW_VERSION == 102
+/* create or reset the texture set for the focused bar item and choose what to load for it */
+extern "C" void func_0000F664(Unk_D_0003089C *m) {
+    s32 id = 0;
+    VmBarItem *item = func_0000A82C(m);
+
+    if (item != 0) {
+        id = item->unk0;
+    }
+    if (m->unkC0 == 0) {
+        VmMainC0 *c = new VmMainC0(m->view->unk1B4);
+        c->unk0 = id;
+        m->unkC0 = c;
+        m->unk34 = 0;
+    } else if (m->unkC0->unk0 != id) {
+        m->unkC0->Reset();
+        m->unkC0->unk0 = id;
+        m->unk34 = 0;
+    } else if (m->unk34 != 3) {
+        m->unk34 = 0;
+    }
+    if (m->unk50 == 6 && func_0001B030(m, 6) == 0) {
+        m->unk34 = 4;
+    } else if (m->unk50 == 6 && func_0001B030(m, 6) == 1) {
+        m->unk34 = 2;
+    } else if (m->unk50 >= 7 && m->unk50 < 10) {
+        m->unk34 = 1;
+    }
+}
+#endif
+
+#if FW_VERSION == 102
 
 void func_0000DD94(Unk_D_0003089C *obj) {
     s32 temp_s0;

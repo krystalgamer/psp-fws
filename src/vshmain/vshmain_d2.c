@@ -502,8 +502,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002B558);
 
 INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002B584);
 
-extern s32 D_0001AA08;
-
 #ifdef __cplusplus
 extern paf::View *D_000308BC;
 #endif
@@ -528,7 +526,22 @@ void func_0001EE94(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_0001EE94);
+void func_0001EE94(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    s32 frame = D_0001AA08;
+    float x = (frame / 30) * 0.5f;
+    float y = (frame % 30) * 0.033333335f;
+
+    w->vfunc74(0x17, vec4(x, y, 0.5f, 0.033333335f));
+    if (D_00020F1C != 0) {
+        ((paf::PhWidget *) D_00020F1C)->vfunc74(0x17, vec4(x, y, 0.5f, 0.033333335f));
+    }
+    if (++D_0001AA08 >= 60) {
+        D_0001AA08 = 0;
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_000151CC);
 
@@ -604,7 +617,22 @@ void func_00010714(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_0001EE94);
+void func_0001EE94(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    s32 frame = D_0001AA08;
+    float x = (frame / 30) * 0.5f;
+    float y = (frame % 30) * 0.033333335f;
+
+    w->vfunc74(0x17, vec4(x, y, 0.5f, 0.033333335f));
+    if (D_0001DF7C != 0) {
+        ((paf::PhWidget *) D_0001DF7C)->vfunc74(0x17, vec4(x, y, 0.5f, 0.033333335f));
+    }
+    if (++D_0001AA08 >= 60) {
+        D_0001AA08 = 0;
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_0001270C);
 

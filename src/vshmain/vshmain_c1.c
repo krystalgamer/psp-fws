@@ -2892,11 +2892,25 @@ INCLUDE_ASM("nonmatchings/vshmain_c1", func_00014348);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000B2F0);
+extern paf::View *D_00020E80;
+extern const char D_0001D65C[]; /* "page_content_info_fg" */
+extern "C" void func_0000B2F0(void) {
+    D_00020E80->PageOpen(D_00029DC0, 2, 0);
+    D_00020E80->PageOpen("page_content_info_bg", 2, 0);
+    D_00020E80->PageOpen(D_0001D65C, 2, 0);
+    D_00020E80->PageActivate(D_00029DC0);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000A800);
+extern "C" paf::View *D_0001DEE8;
+extern const char D_0001A7B4[]; /* "page_topmenu" */
+extern "C" void func_0000A800(void) {
+    D_0001DEE8->PageOpen(D_0001A7B4, 2, 0);
+    D_0001DEE8->PageOpen("page_content_info_bg", 2, 0);
+    D_0001DEE8->PageOpen("page_content_info_fg", 2, 0);
+    D_0001DEE8->PageActivate(D_0001A7B4);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -2983,6 +2997,11 @@ Class_0002A540::~Class_0002A540() {
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00018114);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+/* offset-to-top and RTTI words of the Class_0002A540 vtable */
+INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A538);
 #endif
 
 #if FW_VERSION < 201

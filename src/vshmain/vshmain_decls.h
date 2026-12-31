@@ -1396,6 +1396,8 @@ typedef struct VmIface1A810 {
 #if FW_VERSION >= 102
     void *unk0[11];
     void (*unk2C)(s32, f32);
+    void *unk30;
+    void (*unk34)(s32, f32);
 #else
     void *unk0[13];
     void (*unk34)(s32, f32);
@@ -2436,9 +2438,9 @@ extern paf::View *D_00020E80;
 #endif
 extern s32 D_00020E9C;
 extern s32 D_00020EA0;
-extern s32 D_00020DB4;
-extern s32 D_00020EA4;
-extern s32 D_00021164;
+extern VmBarItem *D_00020DB4;
+extern VmBarItem *D_00020EA4;
+extern VmBarItem *D_00021164;
 extern s32 D_00020EA8;
 extern void **D_00020F00;
 extern void **D_00020F0C;
@@ -2584,6 +2586,9 @@ extern Arr_00004098 D_0003032C;
 #endif
 #ifdef __cplusplus
 extern Arr_00004098 D_0003033C;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern Arr_00004098 D_000208EC;
+#endif
 #endif
 extern s32 D_0003034C;
 extern s32 D_00030350;
@@ -3125,7 +3130,12 @@ s32 func_0000D094(void);
 void func_0000D560(Unk_D_0003089C *m);
 void func_0000D5B0(Unk_D_0003089C *m);
 u8 func_0000D5F4(struct Unk_D_0003089C *m);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+VmBarItem *func_0000CB1C(struct Unk_D_0003089C *arg0);
+extern "C" VmBarItem *func_0000CB64(struct Unk_D_0003089C *m, s32 column, s32 index);
+#else
 s32 func_0000CB1C(struct Unk_D_0003089C *arg0);
+#endif
 s32 func_0000D6C0(struct Unk_D_0003089C *arg0);
 s32 func_0000D738(struct Unk_D_0003089C *m);
 #if FW_VERSION < 201
