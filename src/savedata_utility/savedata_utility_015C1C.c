@@ -207,11 +207,13 @@ public:
     virtual void v8();
     virtual s32 vC();
     u8 pad[0xA20 - 4];
+#if FW_VERSION == 102
+    u8 padA20_102[0x10];
+#endif
     s32 unkA20;
     s32 unkA24;
     s32 unkA28;
 };
-extern "C" s32 func_0000C868(void *a, paf::SurfaceRCPtr<paf::Surface> *tex, s32 b, s32 c);
 #endif
 
 #if FW_VERSION == 100
@@ -232,7 +234,11 @@ s32 func_0000EBF4(Class_0001FC80 *obj, s32 job) {
         obj->tex = 0;
         return 0;
     }
-    if (func_0000C868((void *) obj->owner, &obj->tex, obj->unk1C->unkA20, obj->unk1C->unkA28) == 0) {
+#if FW_VERSION >= 102
+    if (func_0000C868(obj->owner, &obj->tex, (void *)obj->unk1C->unkA20, obj->unk1C->unkA28, 0) == 0) {
+#else
+    if (func_0000C868(obj->owner, &obj->tex, (void *)obj->unk1C->unkA20, obj->unk1C->unkA28) == 0) {
+#endif
         obj->tex = 0;
     }
     func_0000E618((SdSaveParam *)(obj->unk1C));

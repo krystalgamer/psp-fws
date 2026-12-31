@@ -538,41 +538,11 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000210C4);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_0002258C);
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000210E4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000210EC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000210FC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00021110);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00021124);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00021138);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_0002114C);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00021160);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00021168);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00021170);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00021184);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_0002119C);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000211BC);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000E180);
-#endif
-
 #if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00021DCC);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000210E4);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000210EC);
@@ -607,7 +577,19 @@ extern const float D_000211C8;
 extern const float D_000211CC;
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00021800);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00021804);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00021EAC);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00021EB0);
+#endif
+
+#if FW_VERSION < 201
 extern "C" void func_0000E180(paf::PhWidget *w, SuPageCtx *obj, u8 flag) {
     vec4 v;
     void *r;
@@ -631,10 +613,6 @@ extern "C" void func_0000E180(paf::PhWidget *w, SuPageCtx *obj, u8 flag) {
         { float t = D_000211C4; c->SetAnim(0x1000002, t, 0.0f, 0, v); }
     }
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000E180);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1056,13 +1034,8 @@ M2C_UNK func_00011190(SuArrS *arg0) {
         }
     }
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: func_000111F8
-#endif
-
-#if FW_VERSION < 201
 void Arr_00011180::Clear() {
     void *p = data;
     if (p != 0) {
@@ -1283,14 +1256,17 @@ void func_0000F54C(SdSaveEntry *arg0) {
     arg0->unkA30 = buf[0x500];
     func_00011AE4(arg0, buf);
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_000119F0(SdSaveEntry *obj) {
     s32 sz;
     if (func_00012568(obj->name, 0, &sz) < 0) {
         goto clr;
     }
+#if FW_VERSION >= 102
+    if ((u32)sz > 0xFA000) {
+        goto clr;
+    }
+#endif
     func_0000F644((SdSaveParam *)(obj));
     obj->iconSize = sz;
     obj->iconBuf = new char[sz];
@@ -1308,13 +1284,7 @@ clr:
     obj->iconSize = 0;
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_000119F0);
-#endif
-
-#if FW_VERSION < 201
 void func_0000F644(SdSaveParam *arg0) {
     s32 temp_v0;
 

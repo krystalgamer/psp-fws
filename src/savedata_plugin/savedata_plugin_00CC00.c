@@ -53,7 +53,7 @@ s32 SdPreviewLoader::CalcDirSize(s32 b, s32 x, s32 c) {
 extern const u32 D_0002108C[3] = {0, 0, 0};
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 201
 s32 func_0000CD7C(SdPreviewLoader *o, s32 job) {
     s32 *p;
     s32 r;
@@ -65,20 +65,18 @@ s32 func_0000CD7C(SdPreviewLoader *o, s32 job) {
         return -1;
     }
     p = (s32 *) o->owner->unk24;
+#if FW_VERSION >= 103
+    r = func_00012694((const char *) o->item, 0, o->jobId, p[6] * p[3], 1);
+#else
     r = func_00012694((const char *) o->item, func_0000F518, o->jobId, p[6] * p[3], 1);
+#endif
     if (r < 0) {
         return -1;
     }
     o->unk18 = r;
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000CD7C);
-#endif
-
-#if FW_VERSION < 201
 void func_0000CDFC(s32 arg0, Class_00022578 *arg1, s32 arg2, s32 arg3) {
     if (arg1 == NULL) {
         return;
@@ -165,11 +163,30 @@ Class_000226B8::~Class_000226B8() {
     func_000111F8(temp_s0);
     func_00011190((SuArrS *)(temp_s0));
 }
+
+s32 Sd_FA70::Add(s32 id, const char *str) {
+    Sd_FA70 *self = this;
+#if FW_VERSION >= 150
+    if (id >= 10) {
+#else
+    if (id >= 9) {
+#endif
+        return 0;
+    }
+    for (s32 i = 0; i < self->arr.size(); i++) {
+        if (self->arr[i].id == id) {
+            return 0;
+        }
+    }
+    Ent16_FA70 e;
+    e.id = id;
+    ((VStr *)&e.s)->Assign(str);
+    self->arr.push_back((Ent16 *)&e);
+    return 1;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000FA70);
-
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000FB1C);
 
 Class_000226A0::Class_000226A0(s32 arg1) {
@@ -195,42 +212,4 @@ s32 func_0000FBF8(SuStateObj *arg0) {
 
 #if FW_VERSION < 201
 extern "C" void func_00011274(EntArr *, Ent16 *);
-
-struct Ent16_FA70 {
-    s32 id;
-    Str_00011150 s;
-};
-
-struct Vec_FA70 {
-    Ent16 *data;
-    s32 count;
-    s32 size() const { return count; }
-    Ent16 &operator[](s32 i) { return data[i]; }
-    void push_back(Ent16 *e) { func_00011274((EntArr *)this, e); }
-};
-
-struct Sd_FA70 {
-    u8 pad0[4];
-    Vec_FA70 arr;
-    s32 Add(s32 id, const char *str);
-};
-#endif
-
-#if FW_VERSION == 100
-s32 Sd_FA70::Add(s32 id, const char *str) {
-    Sd_FA70 *self = this;
-    if (id >= 9) {
-        return 0;
-    }
-    for (s32 i = 0; i < self->arr.size(); i++) {
-        if (self->arr[i].id == id) {
-            return 0;
-        }
-    }
-    Ent16_FA70 e;
-    e.id = id;
-    ((VStr *)&e.s)->Assign(str);
-    self->arr.push_back((Ent16 *)&e);
-    return 1;
-}
 #endif

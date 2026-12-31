@@ -60,7 +60,7 @@ s32 SdPreviewLoader::CalcDirSize(s32 b, s32 x, s32 c) {
 extern const u32 D_0001FE84[3] = {0, 0, 0};
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 s32 func_0000C130(SdPreviewLoader *o, s32 job) {
     s32 *p;
     s32 r;
@@ -72,20 +72,18 @@ s32 func_0000C130(SdPreviewLoader *o, s32 job) {
         return -1;
     }
     p = (s32 *) o->owner->unk24;
+#if FW_VERSION >= 103
+    r = func_0001212C((const char *) o->item, 0, o->jobId, p[6] * p[3], 1);
+#else
     r = func_0001212C((const char *) o->item, func_0000BF88, o->jobId, p[6] * p[3], 1);
+#endif
     if (r < 0) {
         return -1;
     }
     o->unk18 = r;
     return 0;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C130);
-#endif
-
-#if FW_VERSION < 150
 extern "C" void func_0000C1B0(s32 arg0, SdPreviewLoader *arg1, s32 arg2, s32 arg3) {
     if (arg1 == NULL) {
         return;

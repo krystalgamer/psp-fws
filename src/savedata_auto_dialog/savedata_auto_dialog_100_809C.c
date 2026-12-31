@@ -231,6 +231,9 @@ run:
     }
     case 6:
     case 7: {
+#if FW_VERSION >= 102
+        func_00002AD0(0);
+#endif
         paf::PhScene *root = arg0->host->GetView24()->PageRoot(D_0001FD5C);
         if (root != NULL) {
             SuHost *v1c = arg0->host;
@@ -239,7 +242,11 @@ run:
             sp.s.buf = (u16 *)&PRX_ZERO;
             sp.s.len = 0;
             sp.s.Assign((const u16 *)txt);
+#if FW_VERSION >= 102
+            func_0000CB64((SuStateObj *)arg0->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_000086F8, 5, 1, (s32)arg0);
+#else
             func_0000CB64((SuStateObj *)arg0->unk2C, (s32)root->unk1D0, (s32)&sp, 0, (s32)&func_000086F8, 2, 1, (s32)arg0);
+#endif
         }
         return;
     }
@@ -260,17 +267,21 @@ void func_00004D94(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_000085C4);
-#endif
-
 #if FW_VERSION < 201
 extern const float D_0001FDD0;
 extern "C" void func_00003390(void *pg, void *o);
 extern "C" void func_0000372C(paf::PhWidget *w, paf::PhTimer *t, int id, struct SdAuto372C *o);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_000209A0);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_00020D6C);
+#endif
+
+#if FW_VERSION < 150
 void SuPageCtx::UpdateSelection() {
     void **v;
     SuListItem *r;
@@ -288,6 +299,9 @@ void SuPageCtx::UpdateSelection() {
         pg = this->host->GetView24()->PageRoot(D_0001FD5C);
     if (pg != 0) {
         if (x->state == 3) {
+#if FW_VERSION >= 102
+            func_0000335C(pg);
+#endif
             func_00003390(pg, this);
         } else {
             pg->KillTimerCB(0xCA);
@@ -297,7 +311,9 @@ void SuPageCtx::UpdateSelection() {
     }
     func_00008434((s32) this);
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FDD0);
 #endif
 
@@ -551,9 +567,7 @@ Class_0001FE08::Class_0001FE08(s32 arg1, bool arg2, bool arg3) {
 
 Class_0001FE08::~Class_0001FE08() {
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_00008D54(u8 *arg0, paf::PhWidget *arg1, s32 a2) {
     SuVt *arg2 = (SuVt *)((void *)a2);
     if (arg2 != NULL && arg1 != NULL) {
@@ -575,10 +589,6 @@ s32 func_00008D54(u8 *arg0, paf::PhWidget *arg1, s32 a2) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_00008D54);
 #endif
 
 #if FW_VERSION == 103
@@ -1294,12 +1304,6 @@ Class_0001FE18::~Class_0001FE18() {
 }
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000A09C);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000A13C);
-#endif
-
 #if FW_VERSION < 201
 struct VAlloc_0000A6C0 {
     ~VAlloc_0000A6C0() {}
@@ -1307,7 +1311,7 @@ struct VAlloc_0000A6C0 {
 extern "C" void func_0000A6C0_alloc(void *self, const VAlloc_0000A6C0 &a);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION < 150
 Class_0001FE30::Class_0001FE30(s32 arg1, s32 arg2) {
     new ((char *) this + 4) Arr_0000A670(VAlloc_0000A670());
     func_0000A6C0_alloc((char *) this + 0x24, VAlloc_0000A6C0());
@@ -1472,19 +1476,15 @@ extern "C" void func_0000A434(u8 *w, paf::PhTimer *, int, struct Ctx_A434 *ctx) 
         func_0000CB64((SuStateObj *)ctx->f2C, *(s32 *)(w + 0x1D0), (s32)&str, 2, (s32)func_0000A5F0, val, 0, (s32)ctx);
     }
 }
-#endif
 
-#if FW_VERSION == 100
 void func_0000A564(s32 arg0, s32 arg1, s32 *arg2) {
+#if FW_VERSION >= 102
+    *arg2 = 8;
+#else
     *arg2 = 2;
+#endif
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000A564);
-#endif
-
-#if FW_VERSION < 150
 void func_0000A570(void *arg0, s32 arg1, s32 arg2) {
     Elem20 *e;
 
@@ -1621,7 +1621,7 @@ struct Vec20Full {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0000A8C8(struct Vec20Full *obj, s32 n) {
     if (obj->data == NULL) {
         obj->data = (Elem20 *)sce_paf_private_malloc2(n * sizeof(Elem20));
@@ -1651,10 +1651,6 @@ void func_0000A8C8(struct Vec20Full *obj, s32 n) {
     obj->data = p;
     obj->cap = n;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000A8C8);
 #endif
 
 #if FW_VERSION < 201
@@ -1933,7 +1929,15 @@ extern "C" void func_0000B084(SdMgrB084 *mgr, s32 job, s32 state) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000B084);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 102
+extern "C" void func_0000AF2C(s32 a, struct SuAB4C *p, s32 b, s32 flag);
+#endif
+
+#if FW_VERSION == 103
+extern "C" void func_0000AF2C(s32 a, struct SuAB4C *p, s32 b, s32 flag);
+#endif
+
+#if FW_VERSION < 150
 void func_0000B1A4(SuJobCtx *o, void (*fn)(void *, void *), void *a, void *b) {
     Vec12 *v = (Vec12 *) ((u8 *) o + 0x28);
     s32 last = o->unk0C - 1;
@@ -1966,13 +1970,7 @@ void func_0000B1A4(SuJobCtx *o, void (*fn)(void *, void *), void *a, void *b) {
     }
     o->unk38 = Job_Start(0, (void (*)()) func_0000AD8C, (s32) o, -1, -1, (s32 (*)(s32)) func_0000AF2C);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000B1A4);
-#endif
-
-#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FE30);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FE50);
@@ -1995,7 +1993,19 @@ void func_0000B39C(SuVec *arg0) {
     arg0->capacity = 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000B3AC);
+Arr_0000B39C::~Arr_0000B39C() {
+    if (this->data != 0) {
+        s32 i = this->count - 1;
+        if (i < 0) {
+            sce_paf_private_free2(this->data);
+        } else {
+            for (i = this->count - 1; i >= 0; i--) {
+                ((ListElem12 *) this->data)[i].~ListElem12();
+            }
+            sce_paf_private_free2(this->data);
+        }
+    }
+}
 
 void func_0000B428(SuVec *arg0) {
     arg0->data = 0;

@@ -15,7 +15,13 @@ extern "C" void func_00004670(void *pg, void *o, s32 z);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00932C", D_00021CC0);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION == 102
+extern "C" const float D_00021618;
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00932C", D_00021618);
+#endif
+
+#if FW_VERSION < 150
 extern "C" void func_0000932C(SuPageCtx *obj) {
     void **v;
     void *pg;
@@ -25,17 +31,17 @@ extern "C" void func_0000932C(SuPageCtx *obj) {
     obj->host->vslot1C();
     func_000111EC((s32)obj->host);
         obj->host->GetView24()->PageActivate(D_000223B4);
+#if FW_VERSION == 102
+    obj->list->ShowFade(D_00021618, 1, 0);
+#else
     obj->list->ShowFade(D_00020FC8, 1, 0);
+#endif
         pg = obj->host->GetView24()->PageRoot(D_000223C8);
     if (__builtin_expect(pg != 0, 0)) {
         func_00004670(pg, obj, 0);
     }
     func_00001E10(1);
 }
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_00932C", func_0000932C);
 #endif
 
 #if FW_VERSION == 100
