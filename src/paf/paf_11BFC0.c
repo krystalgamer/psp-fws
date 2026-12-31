@@ -527,7 +527,7 @@ public:
 };
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 Surface_Dtor::~Surface_Dtor() {
     SemaLock_SurfDtor lk(&D_0013BA30);
     func_000C46C8(this);
@@ -542,7 +542,7 @@ Surface_Dtor::~Surface_Dtor() {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 270
+#if FW_VERSION >= 200 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C3694);
 
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_000C5FD4);
