@@ -240,7 +240,7 @@ paf::PhButton::PhButton(paf::PhWidget *parent, paf::PhAppear *appear)
     flags |= 0x590;
 }
 
-Class_000D8188::~Class_000D8188() {
+paf::PhButton::~PhButton() {
 }
 
 int paf::PhButton::HandleKeycodeEvent(paf::PhEvent *e) {
