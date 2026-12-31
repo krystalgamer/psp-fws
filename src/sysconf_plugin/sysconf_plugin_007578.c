@@ -1329,17 +1329,9 @@ void func_00009408(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 }
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION == 102 || FW_VERSION == 103
 void func_00009408(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     vsh_595F8E64();
-}
-#endif
-
-#if FW_VERSION == 103
-extern "C" void func_0000F5F4(void);
-
-void func_00009408(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
-    func_0000F5F4();
 }
 #endif
 

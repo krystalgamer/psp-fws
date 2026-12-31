@@ -3369,11 +3369,7 @@ extern "C" void func_00006568(paf::PhWidget *w) {
 }
 
 void func_00006BA0(s32 flag) {
-#if FW_VERSION == 103
-    func_00010660(0);
-#else
     sceKernelPowerLock(0);
-#endif
     D_000116C4 = flag;
     func_00006F48();
 }

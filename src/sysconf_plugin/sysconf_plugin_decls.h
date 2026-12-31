@@ -2069,9 +2069,6 @@ s32 vsh_4A619A1D(void);
 M2C_UNK vsh_53120F49(s32, s32);
 M2C_UNK vsh_7485813E(M2C_UNK);
 void vsh_595F8E64(void);
-#if FW_VERSION == 103
-void func_0000F4A4(bool);
-#endif
 M2C_UNK vsh_8F76CA2A(...);
 
 #ifdef __cplusplus
