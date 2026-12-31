@@ -6287,7 +6287,7 @@ void func_00033AA0(VideoDispRect *arg0, VideoQuad4 *arg1, VideoQuad4 *arg2, Vide
 s32 func_00033AAC(void);
 s32 func_00033AB4(VideoStateObj *arg0);
 void func_00033B80(VideoDispRect *arg0, u32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_00033BAC(VideoDispRect *arg0, s32 arg1);
 #else
 void func_00033BAC(VideoDispRect *arg0, s32 arg1, s32 arg2);

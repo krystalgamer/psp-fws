@@ -3211,7 +3211,11 @@ void func_0001AEF0(VideoCmdMsg *arg0, VideoStateObj *arg1) {
 
 #if FW_VERSION == 100
 extern "C" s32 func_0001AF18(void *a0, struct VideoStateObj *obj) {
+#if FW_VERSION == 103
+    return ((s32 (*)(s32)) func_00017B94)(obj->unk28);
+#else
     return func_00017B94(obj->unk28);
+#endif
 }
 
 s32 func_0001AF38(s32 arg0, VideoStateObj *arg1) {

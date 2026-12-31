@@ -1109,7 +1109,7 @@ void func_00033B80(VideoDispRect *arg0, u32 arg1) {
 #endif
 
 #if FW_VERSION == 103
-void func_00033BAC(VideoDispRect *arg0, s32 arg1, s32 arg2) {
+void func_00033BAC(VideoDispRect *arg0, s32 arg1) {
     arg0->unk504 = arg1;
     func_00033DA4(arg0);
 }

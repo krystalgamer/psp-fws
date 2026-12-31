@@ -5813,7 +5813,13 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00027D10);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION < 201
+extern "C" s32 func_00027D30(s32 *obj) {
+    return func_00028050((VideoStateObj *) (obj + 18), (void *) obj[0]);
+}
+#else
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00027D30);
+#endif
 #endif
 
 #if FW_VERSION < 201

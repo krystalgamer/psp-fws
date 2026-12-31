@@ -755,7 +755,7 @@ struct Ev160E0 {
 };
 
 extern "C" s32 func_00010E4C(s32);
-extern "C" void func_000022CC(s32);
+extern "C" void func_000022CC(u8);
 #endif
 
 #if FW_VERSION == 100
