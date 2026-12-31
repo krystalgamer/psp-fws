@@ -76,7 +76,7 @@ void func_00002DA8(SuPageCtx *arg0) {
     SuHost *o = arg0->host;
     paf::PhWidget *page = o->GetView24()->PageRoot((const char *) &D_0002458C);
 
-    if (__builtin_expect(page != NULL, 0)) {
+    if (page != NULL) {
         page->SetInterval(0x1F4, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00002E18, (void *) arg0);
     }
 }
@@ -411,7 +411,7 @@ extern "C" void func_00003498(s32 a0, Obj3498 *obj, s32 job, s32 res) {
     if (obj->unk51 != 0) return;
     if (a0 != 0) return;
 
-    if (__builtin_expect(res < 0, 0)) {
+    if (res < 0) {
         switch (func_000008C0(obj)) {
         case 6:
         case 7: {

@@ -78,3 +78,4 @@ _ZN5VList5eraseENS_8iteratorE = func_00010E54;
 _ZN5VList6spliceENS_8iteratorERS_S0_S0_i = func_000131FC;
 _ZN14Class_00022070C1EiPv = _ZN14Class_00022070C1Ev;
 _ZN14Class_000224885CloseEv = func_0000ABCC;
+func_0000FBF8 = _ZN14Class_000226A05ResetEv;

@@ -319,7 +319,11 @@ typedef struct SuDialogFlag {
     u8 unk1C;
     u8 pad1D[3];
     s32 unk20;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    u8 pad24[0xD];
+#else
     u8 pad24[5];
+#endif
     u8 unk29;
 } SuDialogFlag;
 
@@ -536,7 +540,7 @@ struct SuPageCtx {
     u8 unk50;
     u8 unk51;
     bool unk52;
-    u8 unk53;
+    bool unk53;
 #if FW_VERSION >= 102 && FW_VERSION < 250
 #if FW_VERSION < 150
     u8 unk102_54;
@@ -559,10 +563,11 @@ struct SuPageCtx {
     void UpdateSelection();
     s32 Init(s32 arg1, s32 arg2);
     s32 StartJob(s32 arg1, s32 arg2);
-    s32 UpdateList();
 #if FW_VERSION >= 102
+    s32 UpdateList(s32 job);
     s32 SetupList(s32 job);
 #else
+    s32 UpdateList();
     s32 SetupList();
 #endif
     s32 PopulateList();

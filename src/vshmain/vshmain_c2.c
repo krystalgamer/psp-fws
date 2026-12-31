@@ -9,6 +9,7 @@
 /* cst[152]: unmerged */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "vshmain_decls.h"
 
 template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::operator=(Rc_0000F510 *p);
@@ -1277,7 +1278,26 @@ VmBarItem *func_0000CB1C(Unk_D_0003089C *arg0) {
     return func_0000CB64(arg0, cur, arg0->xmbar->GetFocusedItemIndex(-1));
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CB64);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* the index-th item of a column's list, NULL if there is none */
+extern "C" VmBarItem *func_0000CB64(Unk_D_0003089C *m, s32 column, s32 index) {
+    if (column < 0 || column > m->xmbar->numColumns - 1) {
+        return 0;
+    }
+    s32 n = m->ListAt(column).count;
+    if (n == 0 || index > n - 1) {
+        return 0;
+    }
+    VListIter it = m->ListAt(column).begin();
+    for (s32 i = 0; it != m->ListAt(column).end() && i < index; i++, it++) {
+    }
+    return *it;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 s32 func_000163A0(Unk_D_0003089C *m) {
     if (m->CurList().count == 0) {
@@ -2137,7 +2157,7 @@ extern "C" s32 func_0000FCC8(s32 arg0) {
 #if FW_VERSION == 152
     if (((u8 *)arg0)[0x69] != 0) {
         vsh::MessageDialog *dlg = *(vsh::MessageDialog **)((u8 *)arg0 + 0x334);
-        if (__builtin_expect(dlg != 0, 0)) {
+        if (unlikely(dlg != 0)) {
             dlg->HideDelete();
             *(void **)((u8 *)arg0 + 0x334) = 0;
             func_0000FDE0(0, (void *)arg0);
@@ -2147,7 +2167,7 @@ extern "C" s32 func_0000FCC8(s32 arg0) {
 #else
     if (((u8 *)arg0)[0x65] != 0) {
         vsh::MessageDialog *dlg = *(vsh::MessageDialog **)((u8 *)arg0 + 0x330);
-        if (__builtin_expect(dlg != 0, 0)) {
+        if (unlikely(dlg != 0)) {
             dlg->HideDelete();
             *(void **)((u8 *)arg0 + 0x330) = 0;
             func_0000FDE0(0, (void *)arg0);
@@ -2585,7 +2605,7 @@ void func_0000D5B0(Unk_D_0003089C *m) {
 void func_0001AC5C(Unk_D_0003089C *m) {
     void *content = *(void **)((u8 *)m + 0xA8);
 
-    if (__builtin_expect(content != 0, 0)) {
+    if (unlikely(content != 0)) {
         sceVshCommonGui_57F57F40(content);
         operator delete(content);
         *(void **)((u8 *)m + 0xA8) = 0;
@@ -2599,7 +2619,7 @@ void func_0001AC5C(Unk_D_0003089C *m) {
 void func_0001AC5C(Unk_D_0003089C *m) {
     void *content = *(void **)((u8 *)m + 0xAC);
 
-    if (__builtin_expect(content != 0, 0)) {
+    if (unlikely(content != 0)) {
         sceVshCommonGui_57F57F40(content);
         operator delete(content);
         *(void **)((u8 *)m + 0xAC) = 0;
@@ -3986,7 +4006,7 @@ extern "C" void *func_0000E24C(const char **path, s32 *outSize) {
     fd = sceIoOpen(*path, 1, 0x1FF);
     if (fd >= 0) {
         r = sceIoRead(fd, buf, (u32) st.st_size);
-        if (__builtin_expect(r == (s32) st.st_size, 1)) {
+        if (likely(r == (s32) st.st_size)) {
             sceIoClose(fd);
             *outSize = (s32) st.st_size;
             return buf;
@@ -4011,7 +4031,7 @@ extern "C" void *func_0000FDBC(const char **path, s32 *outSize) {
     fd = sceIoOpen(*path, 1, 0x1FF);
     if (fd >= 0) {
         r = sceIoRead(fd, buf, (u32) st.st_size);
-        if (__builtin_expect(r == (s32) st.st_size, 1)) {
+        if (likely(r == (s32) st.st_size)) {
             sceIoClose(fd);
             *outSize = (s32) st.st_size;
             return buf;

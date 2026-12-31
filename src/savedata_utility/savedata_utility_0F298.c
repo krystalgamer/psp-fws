@@ -4,6 +4,7 @@
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_utility_decls.h"
 
 #if FW_VERSION < 250
@@ -154,7 +155,7 @@ void func_000169EC(s32 arg0, paf::PhWidget *arg1) {
 }
 
 void func_00016A44(s32 arg0, s32 arg1) {
-    if (__builtin_expect(arg1 != 0, 1)) {
+    if (likely(arg1 != 0)) {
         func_00016E94(arg1, 0, 0, arg0);
     }
 }
@@ -168,7 +169,7 @@ s32 func_00016A78(Class_00025348 *o, s32 idx) {
     for (; it != o->list.end(); it++) {
         SuStateObj *item = (SuStateObj *) *it;
         if (item->unk10 == idx) {
-            if (__builtin_expect(item != NULL, 0)) {
+            if (unlikely(item != NULL)) {
                 delete (UnkPolyObj *) item;
             }
             it = o->list.erase(it);

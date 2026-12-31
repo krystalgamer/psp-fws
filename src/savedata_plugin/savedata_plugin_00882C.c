@@ -61,7 +61,7 @@ extern "C" void func_00004670(void *pg, void *o, s32 z);
 #if FW_VERSION == 100
 extern "C" void func_00009E30(SuPageCtx *obj, u8 flag) {
     void **v;
-    void *pg;
+    paf::PhWidget *pg;
     func_00010104(3, 0);
     func_00010260(obj->unk2C);
     obj->host->vslot1C();
@@ -75,7 +75,7 @@ extern "C" void func_00009E30(SuPageCtx *obj, u8 flag) {
         l->SetOtherItemAlpha(D_00020FA8, D_00020FA4, 0.0f);
     }
         pg = obj->host->GetView24()->PageRoot(D_000223C8);
-    if (__builtin_expect(pg != 0, 0)) {
+    if (pg != 0) {
         func_00004670(pg, obj, 0);
     }
     func_00001E10(1);
@@ -287,7 +287,7 @@ extern "C" void func_00008E44(s32 err, u8 *ctx, s32 job, s32 result) {
         void *obj = *(void **) (ctx + 0x1C);
         paf::View *v = (paf::View *) ((void *(*)(void *))(*(void ***) obj)[0x24 / 4])(obj);
         paf::PhWidget *root = v->PageRoot(D_000223D8);
-        if (__builtin_expect(root == 0, 1)) {
+        if (root == 0) {
             return;
         }
         func_0000E180(root, (SuPageCtx *)ctx, 0);
@@ -330,7 +330,7 @@ extern "C" void func_00008E44(s32 err, u8 *ctx, s32 job, s32 result) {
         obj = *(void **) (ctx + 0x1C);
         v = (paf::View *) ((void *(*)(void *))(*(void ***) obj)[0x24 / 4])(obj);
         paf::PhWidget *root = v->PageRoot(D_000223D8);
-        if (__builtin_expect(root != 0, 0)) {
+        if (root != 0) {
             func_0000DC30(root, ctx);
         }
     }

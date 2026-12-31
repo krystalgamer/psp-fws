@@ -80,7 +80,7 @@ extern "C" s32 func_00014958(u32 *info, u32 *out) {
         return -0x425;
     }
     u32 clusters = info[0];
-    if (__builtin_expect(clusters < 2, 0)) {
+    if (clusters < 2) {
         clusters = 0;
     } else {
         clusters -= 2;
@@ -94,7 +94,7 @@ extern "C" s32 func_000149B0(u32 *info, u32 *out) {
         return -0x425;
     }
     u32 clusters = info[1];
-    if (__builtin_expect(clusters < 2, 0)) {
+    if (clusters < 2) {
         clusters = 0;
     } else {
         clusters -= 2;
