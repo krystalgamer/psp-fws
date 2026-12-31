@@ -343,9 +343,111 @@ s32 func_00029630(Mp4PlaylistMgr *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B898);
+#if FW_VERSION == 150
+extern "C" {
+    char *sce_paf_private_strcpy(char *, const char *);
+    char *sce_paf_private_strcat(char *, const char *);
+    s32 sceIoDopen(const char *);
+    s32 sceIoDread(s32, void *);
+    s32 sceIoDclose(s32);
+    s32 func_0002A8E0(PsLL *, s32);
+}
 
+
+struct DirEnt29694 {
+    s32 unk0;
+    s32 unk4;
+    s32 size;
+    u8 padC[0x58 - 0xC];
+    char name[0x100];
+    u8 pad158[0x160 - 0x158];
+};
+
+s32 Mp4PlaylistMgr::Method_29694() {
+    err = 0;
+    char path[0x100];
+    DirEnt29694 dir;
+    sce_paf_private_strcpy(path, (const char *)((s32 *)this + 3));
+    sce_paf_private_strcat(path, "STREAM/");
+    s32 fd = sceIoDopen(path);
+    if (fd < 0) {
+        err = 0xA;
+    } else {
+#if FW_VERSION >= 103
+        s32 r;
+        while ((r = sceIoDread(fd, &dir)) > 0) {
+#else
+        while (sceIoDread(fd, &dir) > 0) {
+#endif
+            u8 *entry = (u8 *)::operator new(0x104);
+            *(s32 *)(entry + 0x100) = dir.size;
+            sce_paf_private_strcpy((char *)entry, dir.name);
+            func_0002A8E0(&list10C, (s32)entry);
+        }
+#if FW_VERSION >= 103
+        if (r < 0) err = 0xA;
+#endif
+        if (fd >= 0) {
+            sceIoDclose(fd);
+        }
+    }
+    return err;
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" {
+    char *sce_paf_private_strcpy(char *, const char *);
+    char *sce_paf_private_strcat(char *, const char *);
+    s32 sceIoDopen(const char *);
+    s32 sceIoDread(s32, void *);
+    s32 sceIoDclose(s32);
+    s32 func_0002A8E0(PsLL *, s32);
+}
+
+
+struct DirEnt29694 {
+    s32 unk0;
+    s32 unk4;
+    s32 size;
+    u8 padC[0x58 - 0xC];
+    char name[0x100];
+    u8 pad158[0x160 - 0x158];
+};
+
+s32 Mp4PlaylistMgr::Method_29694() {
+    err = 0;
+    char path[0x100];
+    DirEnt29694 dir;
+    sce_paf_private_strcpy(path, (const char *)((s32 *)this + 3));
+    sce_paf_private_strcat(path, "STREAM/");
+    s32 fd = sceIoDopen(path);
+    if (fd < 0) {
+        err = 0xA;
+    } else {
+#if FW_VERSION >= 103
+        s32 r;
+        while ((r = sceIoDread(fd, &dir)) > 0) {
+#else
+        while (sceIoDread(fd, &dir) > 0) {
+#endif
+            u8 *entry = (u8 *)::operator new(0x104);
+            *(s32 *)(entry + 0x100) = dir.size;
+            sce_paf_private_strcpy((char *)entry, dir.name);
+            func_0002A8E0(&list10C, (s32)entry);
+        }
+#if FW_VERSION >= 103
+        if (r < 0) err = 0xA;
+#endif
+        if (fd >= 0) {
+            sceIoDclose(fd);
+        }
+    }
+    return err;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B97C);
 #endif
 
@@ -368,7 +470,55 @@ void func_0002B9C0_v150(s32 arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002ADD8);
+extern "C" {
+    char *sce_paf_private_strcpy(char *, const char *);
+    char *sce_paf_private_strcat(char *, const char *);
+    s32 sceIoDopen(const char *);
+    s32 sceIoDread(s32, void *);
+    s32 sceIoDclose(s32);
+    s32 func_0002A8E0(PsLL *, s32);
+}
+
+
+struct DirEnt29694 {
+    s32 unk0;
+    s32 unk4;
+    s32 size;
+    u8 padC[0x58 - 0xC];
+    char name[0x100];
+    u8 pad158[0x160 - 0x158];
+};
+
+s32 Mp4PlaylistMgr::Method_29694() {
+    err = 0;
+    char path[0x100];
+    DirEnt29694 dir;
+    sce_paf_private_strcpy(path, (const char *)((s32 *)this + 3));
+    sce_paf_private_strcat(path, "STREAM/");
+    s32 fd = sceIoDopen(path);
+    if (fd < 0) {
+        err = 0xA;
+    } else {
+#if FW_VERSION >= 103
+        s32 r;
+        while ((r = sceIoDread(fd, &dir)) > 0) {
+#else
+        while (sceIoDread(fd, &dir) > 0) {
+#endif
+            u8 *entry = (u8 *)::operator new(0x104);
+            *(s32 *)(entry + 0x100) = dir.size;
+            sce_paf_private_strcpy((char *)entry, dir.name);
+            func_0002A8E0(&list10C, (s32)entry);
+        }
+#if FW_VERSION >= 103
+        if (r < 0) err = 0xA;
+#endif
+        if (fd >= 0) {
+            sceIoDclose(fd);
+        }
+    }
+    return err;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002AEBC);
 
@@ -386,6 +536,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029910);
 
 #if FW_VERSION < 201
 struct PsLL;
+#endif
+
+#if FW_VERSION == 100
 extern "C" {
     char *sce_paf_private_strcpy(char *, const char *);
     char *sce_paf_private_strcat(char *, const char *);
@@ -403,9 +556,7 @@ struct DirEnt29694 {
     char name[0x100];
     u8 pad158[0x160 - 0x158];
 };
-#endif
 
-#if FW_VERSION == 100
 s32 Mp4PlaylistMgr::Method_29694() {
     err = 0;
     char path[0x100];
@@ -416,12 +567,20 @@ s32 Mp4PlaylistMgr::Method_29694() {
     if (fd < 0) {
         err = 0xA;
     } else {
+#if FW_VERSION >= 103
+        s32 r;
+        while ((r = sceIoDread(fd, &dir)) > 0) {
+#else
         while (sceIoDread(fd, &dir) > 0) {
+#endif
             u8 *entry = (u8 *)::operator new(0x104);
             *(s32 *)(entry + 0x100) = dir.size;
             sce_paf_private_strcpy((char *)entry, dir.name);
             func_0002A8E0(&list10C, (s32)entry);
         }
+#if FW_VERSION >= 103
+        if (r < 0) err = 0xA;
+#endif
         if (fd >= 0) {
             sceIoDclose(fd);
         }
@@ -691,10 +850,48 @@ void func_00029E9C(void) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029EAC);
+#endif
 
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B550);
+#if FW_VERSION == 103
+struct R2F23C_29EAC {
+    s32 lo;
+    s32 hi;
+};
 
-s32 func_00029F40(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002EAE0)(a + 1); *a = r; if (r) return r; return 0; }
+
+extern "C" {
+    R2F23C_29EAC func_0002F23C(s32);
+    s32 func_0002F268(s32, u32 *);
+}
+#endif
+
+#if FW_VERSION == 150
+struct R2F23C_29EAC {
+    s32 lo;
+    s32 hi;
+};
+
+
+extern "C" {
+    R2F23C_29EAC func_0002F23C(s32);
+    s32 func_0002F268(s32, u32 *);
+}
+
+void Mp4PlaylistMgr::Method_29EAC(void **a1) {
+    u32 out;
+    s32 i = 0;
+    void *tbl = *a1;
+    if (*(s32 *)((u8 *)tbl + 8) > 0) {
+        u32 *p = &out;
+        do {
+            R2F23C_29EAC r;
+            r = func_0002F23C(func_0002F224((VideoStateObj *)(tbl), i));
+            func_0002F268(func_0002F224((VideoStateObj *)(*a1), i), p);
+            i++;
+            tbl = *a1;
+        } while (i < *(s32 *)((u8 *)tbl + 8));
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -703,7 +900,7 @@ void func_00029EA4(void) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100 || FW_VERSION == 152
 struct R2F23C_29EAC {
     s32 lo;
     s32 hi;
@@ -713,6 +910,28 @@ extern "C" {
     R2F23C_29EAC func_0002F23C(s32);
     s32 func_0002F268(s32, u32 *);
 }
+#endif
+
+#if FW_VERSION == 103 || FW_VERSION == 152
+void Mp4PlaylistMgr::Method_29EAC(void **a1) {
+    u32 out;
+    s32 i = 0;
+    void *tbl = *a1;
+    if (*(s32 *)((u8 *)tbl + 8) > 0) {
+        u32 *p = &out;
+        do {
+            R2F23C_29EAC r;
+            r = func_0002F23C(func_0002F224((VideoStateObj *)(tbl), i));
+            func_0002F268(func_0002F224((VideoStateObj *)(*a1), i), p);
+            i++;
+            tbl = *a1;
+        } while (i < *(s32 *)((u8 *)tbl + 8));
+    }
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 func_00029F40(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002EAE0)(a + 1); *a = r; if (r) return r; return 0; }
 #endif
 
 #if FW_VERSION == 100
@@ -1025,10 +1244,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043C3C);
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043C60);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A66C);
-#endif
-
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043D00);
 #endif
@@ -1047,7 +1262,19 @@ struct List_2A66C {
 extern const char D_00043D00[];
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00046B10);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00048B50);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00048970);
+#endif
+
+#if FW_VERSION < 201
 M2C_UNK List_2A66C::RemoveAt(s32 i) {
     if (i < 0 || i >= count) {
         func_0002C76C((M2C_UNK *) D_00043D00, (M2C_UNK *) &D_00043C3C, 0x53, (M2C_UNK *) &D_00043C60);
@@ -1075,9 +1302,7 @@ M2C_UNK List_2A66C::RemoveAt(s32 i) {
     count--;
     return (M2C_UNK) v;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0002A73C(PsLL *l, s32 v) {
     PsLN *n = new PsLN();
     n->v = v;
@@ -1296,19 +1521,11 @@ extern "C" s32 func_0002AC68(PsLL *l, s32 v) {
 void func_0002ACEC(s32 **arg0) {
     *arg0 = &D_00043F30;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002ACFC);
-#endif
-
-#if FW_VERSION < 201
 struct PsLL_2ACFC : PsLL {
     s32 Remove(s32 i);
 };
-#endif
 
-#if FW_VERSION == 100
 s32 PsLL_2ACFC::Remove(s32 i) {
     PsLL *l = this;
     s32 v;
@@ -1339,9 +1556,7 @@ s32 PsLL_2ACFC::Remove(s32 i) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0002ADCC(PsLL *l, s32 v) {
     PsLN *n = new PsLN();
     n->v = v;

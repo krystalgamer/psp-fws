@@ -179,12 +179,12 @@ public:
     u32 unk58;              /* time of the next frame */
     bool unk5C;
     bool unk5D;
-    u8 pad5E[2];
+    u8 pad5E[2 + LAYOUT_103_P16];
     Node60_230FC *head;
     Node60_230FC **tail;
     u8 pad68[0xA0];
     Q_230FC q;
-    u8 queue[0x14];         /* 0x128, output queue */
+    u8 queue[0x14 + LAYOUT_103_M4];         /* 0x128, output queue */
     void *mpeg;             /* 0x13C */
     void Method_230FC(u32 cmd, s32 a2, s32 a3, Node60_230FC *item);
     s32 Method_23560(AtracAu_23560 *pkt);
@@ -301,12 +301,12 @@ extern "C" s32 func_00023408(MsvQueOwner_18700 *);
 #if FW_VERSION == 100
 s32 func_00023408(MsvQueOwner_18700 *a) {
     a->mutex.Lock();
-    volatile s32 *q = (volatile s32 *)((u8 *)a + 0x108);
-    a->unk64 = (s32)((u8 *)a + 0x60);
-    *((u8 *)a + 0x5C) = 1;
-    *(s32 *)((u8 *)a + 0x54) = 0;
-    *(s32 *)((u8 *)a + 0x60) = 0;
-    *(s32 *)((u8 *)a + 0x50) = 0;
+    volatile s32 *q = (volatile s32 *)((u8 *)a + (0x108 + LAYOUT_103_P20));
+    a->unk64 = (s32)((u8 *)a + (0x60 + LAYOUT_103_P20));
+    *((u8 *)a + (0x5C + LAYOUT_103_P4)) = 1;
+    *(s32 *)((u8 *)a + (0x54 + LAYOUT_103_P4)) = 0;
+    *(s32 *)((u8 *)a + (0x60 + LAYOUT_103_P20)) = 0;
+    *(s32 *)((u8 *)a + (0x50 + LAYOUT_103_P4)) = 0;
     q[2] = 0;
     a->mutex.Unlock();
     return 0;

@@ -309,7 +309,7 @@ s32 VidQueOwner_14::Post_000366B8() {
 // symbol: func_000366F0
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 s32 VidQueOwner_14::Post_000366F0() {
     CMsg msg;
 
@@ -323,13 +323,7 @@ s32 VidQueOwner_14::Post_000366F0() {
     mutex.Unlock();
     return 0;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_000366F0);
-#endif
-
-#if FW_VERSION < 201
 // symbol: func_00036758
 
 s32 VidQueOwner_14::Post_00036758() {

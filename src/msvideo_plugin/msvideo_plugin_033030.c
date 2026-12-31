@@ -12,7 +12,7 @@ struct Obj33030 {
     virtual s32 v20(s32 *, s32 *);
     u8 pad4[0x64];
     s32 queue;
-    u8 pad6C[0x300];
+    u8 pad6C[0x300 + LAYOUT_103_M200];
     s32 unk36C;
 };
 #endif
