@@ -1449,7 +1449,87 @@ s32 func_0000C808(s32 *info) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000C878);
+s32 func_0000C878(s32 driveNo) {
+    SceUmdDrive *drive;
+    s32 ret;
+
+    if (func_00002714() == 0) {
+        drive = sceUmdManStart(driveNo);
+        ret = 0x8021100B;
+        if (drive == NULL)
+            goto end;
+        sceAtaWaitBusBusyIE();
+        (void)*(volatile u8 *)0xBD70000E;
+        sceAtaDoSoftResetBit();
+        sceAtaScanDevice(drive->ataDrive);
+        sceAtaSelectDevice((s8)driveNo);
+        drive->ataDrive->driveId = driveNo;
+        ret = func_00007A74();
+        if (ret != 0) {
+            ret = 0xC021A007;
+            goto end;
+        }
+        func_00001BD8(1);
+        sceAta_driver_C144826E(func_00001CAC);
+        drive = sceUmdManGetUmdDrive(driveNo);
+        ret = func_0000B714(driveNo);
+        if (ret != 0)
+            goto end;
+        func_00008D94(drive);
+    } else {
+        sceAta_driver_C144826E(func_00001CAC);
+        drive = sceUmdManGetUmdDrive(driveNo);
+        ret = func_0000B714(driveNo);
+        if (ret != 0)
+            goto end;
+    }
+    if (sceUmdManMediaPresent(0) == 0) {
+        sceUmdManLPNNegateWakeup();
+        drive->unk10 = 0x20;
+        drive->unkC = 0x10;
+        sceAtaWaitBusBusyIE();
+        (void)*(volatile u8 *)0xBD70000E;
+        ret = 0x802110A0;
+        sceAtaDoSoftResetBit();
+        goto end;
+    }
+    drive->unk10 = 0x10;
+    drive->unkC = 0x20;
+    sceAtaWaitBusBusyIE();
+    (void)*(volatile u8 *)0xBD70000E;
+    sceAtaDoSoftResetBit();
+    sceKernelDelayThread(100);
+    ret = func_0000D330();
+    if (ret != 0)
+        goto end;
+    sceKernelDelayThread(100);
+    ret = func_00006A84();
+    if (ret != 0)
+        goto end;
+    sceKernelDelayThread(100);
+    ret = func_00006B08();
+    if (ret != 0)
+        goto end;
+    sceKernelDelayThread(100);
+    ret = func_00006BB8();
+    if (ret != 0)
+        goto end;
+    sceKernelDelayThread(100);
+    ret = func_00006C68(sceUmdManGetUmdDrive(0), 0, 8, 1, 0x10, 0);
+    if (ret != 0)
+        goto end;
+    sceKernelDelayThread(100);
+    ret = func_00006E30();
+    if (ret != 0)
+        goto end;
+    ret = func_0000D850();
+    if (ret != 0)
+        goto end;
+    ret = func_00001748(sceUmdManGetUmdDrive(driveNo));
+end:
+    func_00001BD8(1);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/umdman_lpn", func_0000CAAC);
 

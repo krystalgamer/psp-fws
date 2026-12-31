@@ -56,7 +56,7 @@
   "func_0000279C": "void func_0000279C(void);",
   "func_000027F4": "s32 func_000027F4(void);",
   "func_00002800": "s32 func_00002800(SceUmdDrive *drive, u16 *param);",
-  "func_00002848": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 func_00002848(void);\n#else\nvoid func_00002848(void);\n#endif",
+  "func_00002848": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 func_00002848(s32 cmd, SceUmdDrive *drive, void *param);\n#else\nvoid func_00002848(void);\n#endif",
   "func_000028D8": "s32 func_000028D8(SceUmdDrive *drive, u16 *param);",
   "func_000029AC": "s32 func_000029AC(SceUmdDrive *drive, SceUmdModeParam *param);",
   "func_00002AC4": "s32 func_00002AC4(s32 op, SceUmdDrive *drive);",
@@ -678,13 +678,19 @@
   "D_00018790": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern s32 D_00018790;\n#endif",
   "D_0001024C": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_0001024C[]; /* \"%sERROR: %s: sceKernelWaitEventFlag(%x)/%x\\n\" */\n#endif",
   "D_00019C68": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern s32 D_00019C68;\n#endif",
-  "D_00019B90": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern UmdQItem D_00019B90[16]; /* task item pool */\n#endif"
+  "D_00019B90": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern UmdQItem D_00019B90[16]; /* task item pool */\n#endif",
+  "D_0001884C": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern M2C_UNK D_0001884C;\n#endif",
+  "D_000102BC": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_000102BC[]; /* \"datain_atapicmd\" */\n#endif"
  },
  "func": {
   "func_0000E894": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 func_0000E894(SceSize args, void *argp);\n#endif",
   "func_0000C184": "#if FW_VERSION >= 150 && FW_VERSION < 201\nvoid func_0000C184(u32 task);\n#endif",
   "func_0000D00C": "#if FW_VERSION >= 150 && FW_VERSION < 201\nvoid func_0000D00C(u32 task);\n#endif",
   "func_0000DECC": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 func_0000DECC(SceSize args, void *argp);\n#endif",
-  "func_0000E748": "#if FW_VERSION >= 150 && FW_VERSION < 201\nvoid func_0000E748(void);\n#endif"
+  "func_0000E748": "#if FW_VERSION >= 150 && FW_VERSION < 201\nvoid func_0000E748(void);\n#endif",
+  "func_0000B500": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 func_0000B500(s32 arg);\n#endif",
+  "sceUmdManMediaPresent": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 sceUmdManMediaPresent(s32 unused);\n#endif",
+  "func_0000B39C": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 func_0000B39C(s32 arg0);\n#endif",
+  "sceUmdManGetDiscInfo_150": "#if FW_VERSION >= 150 && FW_VERSION < 201\ns32 sceUmdManGetDiscInfo(s32 *info);\n#endif"
  }
 }

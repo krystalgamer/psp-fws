@@ -97,7 +97,8 @@ typedef struct {
 #if FW_VERSION < 150
     u8 pad24[0x4];
 #else
-    u8 pad20[0x8];
+    u32 unk20b;               /* 1.50+: 0x20 */
+    u32 unk24b;               /* 1.50+: 0x24 */
 #endif
     u8 sense[0x12];           /* 0x28 */
 #if FW_VERSION < 150
@@ -503,7 +504,7 @@ void func_0000279C(void);
 s32 func_000027F4(void);
 s32 func_00002800(SceUmdDrive *drive, u16 *param);
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00002848(void);
+s32 func_00002848(s32 cmd, SceUmdDrive *drive, void *param);
 #else
 void func_00002848(void);
 #endif
@@ -1210,6 +1211,30 @@ void func_0000E748(void);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern UmdQItem D_00019B90[16]; /* task item pool */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000B500(s32 arg);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceUmdManMediaPresent(s32 unused);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000B39C(s32 arg0);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceUmdManGetDiscInfo(s32 *info);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern M2C_UNK D_0001884C;
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_000102BC[]; /* "datain_atapicmd" */
 #endif
 
 #endif
