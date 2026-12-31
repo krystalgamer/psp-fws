@@ -347,7 +347,19 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_002BD0", func_00003060);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netconf_plugin_002BD0", func_00005BBC);
+void func_00005BBC(void)
+{
+    paf::View *view = (paf::View *) func_0000D204();
+
+    func_00005C24(0);
+    func_00002C90(0);
+    view->PageClose(D_0001D098);
+    D_000130A0 = 0;
+    D_000130A4 = 0;
+    D_000130A8 = 0;
+    D_000130AC = 0;
+    func_00002F20();
+}
 #endif
 
 #if FW_VERSION < 150

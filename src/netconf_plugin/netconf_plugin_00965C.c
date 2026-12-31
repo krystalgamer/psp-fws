@@ -12,7 +12,7 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o);
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void func_0000965C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 {
     s32 r;
@@ -38,7 +38,7 @@ void func_0000965C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00965C", D_0001E60C);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00965C", D_0001E610);
@@ -104,13 +104,24 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_00965C", D_00012FBC);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_00965C", func_0000A540);
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00965C", D_00012FC0);
+extern const char D_00012EE0[];
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00965C", D_00012FC4);
+extern const char D_00012E40[];
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00965C", D_00012FC8);
+void func_0000A5B4(paf::PhWidget *w)
+{
+    s32 n = func_00001EAC();
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00965C", func_0000A5B4);
+    l->PhList::SetItemNum(n);
+    w->SetStyle(0x65, 0xE, 0x30);
+    w->vfunc84(0x65, 0x10, vec4(23.0f, 0.0f, 0.0f, 1.0f));
+    w->SetStyle(0x65, 0x24, 0);
+    w->SetStyle(0x66, 0xE, 0x32);
+    w->vfunc84(0x66, 0x10, vec4(177.0f, 0.0f, 0.0f, 1.0f));
+    w->SetStyle(0x66, 0x24, 2);
+    w->unk1D0->FindChild("text_scaned_apnet_rssi", 0)->vfunc6C(0xF, 0x20);
+}
 #endif
 
 #if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -175,13 +186,22 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_00965C", D_00012C58);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_00965C", func_00009868);
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00965C", D_00012C5C);
+extern const char D_00012B84[];
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00965C", D_00012C60);
+void func_0000A2B0(paf::PhWidget *w)
+{
+    s32 n = func_00001EAC();
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00965C", D_00012C64);
-
-INCLUDE_ASM("nonmatchings/netconf_plugin_00965C", func_0000A2B0);
+    l->PhList::SetItemNum(n);
+    w->SetStyle(0x65, 0xE, 0x30);
+    w->vfunc84(0x65, 0x10, vec4(93.0f, 0.0f, 0.0f, 1.0f));
+    w->SetStyle(0x65, 0x24, 0);
+    w->SetStyle(0x66, 0xE, 0x32);
+    w->vfunc84(0x66, 0x10, vec4(190.0f, 0.0f, 0.0f, 1.0f));
+    w->SetStyle(0x66, 0x24, 2);
+    w->unk1D0->FindChild("text_scaned_apnet_rssi", 0)->vfunc6C(0xF, 0x20);
+}
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00965C", D_000129E8);
 
@@ -370,7 +390,14 @@ void func_0000A048(void)
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/netconf_plugin_00965C", func_0000A048);
+extern const char D_00012A68[]; /* "snd_cancel" */
+
+void func_0000A048(void)
+{
+    func_0000D284(D_00012A68);
+    func_0000DDA8(vec4(0.0f, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
+    func_000060D4();
+}
 #endif
 
 #if FW_VERSION < 201

@@ -94,13 +94,7 @@ void func_00008268(NetconfPage *page)
         func_00008860("msgnetconf_error_set_connecting", 0x80110405, 0, 0);
     }
 }
-#endif
 
-
-
-
-
-#if FW_VERSION < 201
 void func_000082EC(s32 job, NetconfJobResult *res, s32 arg, s32 err)
 {
     vsh::BusyIcon_Dec();
@@ -115,7 +109,7 @@ void func_000082EC(s32 job, NetconfJobResult *res, s32 arg, s32 err)
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 void func_00004EF0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 {
     s32 r;
@@ -142,7 +136,7 @@ void func_00004EF0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_000113FC);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_00011400);
@@ -205,13 +199,54 @@ void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_00011408);
+#if FW_VERSION == 102
+extern const char D_00012014[]; /* "snd_cancel" */
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_000050FC);
+void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_0000D284(D_00012014);
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Dec();
+        func_000004B4();
+        func_0000DBB0("page_connecting_apnet_cancel", NETCONF_FADE_MS);
+    }
+}
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 103
+extern "C" s32 func_00009138(void);
+
+void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_0000D284("snd_cancel");
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Dec();
+        func_000004B4();
+        func_00009138();
+        func_0000DBB0("page_connecting_apnet_cancel", NETCONF_FADE_MS);
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_000093C0(void);
+
+void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_0000D284("snd_cancel");
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Dec();
+        func_000004B4();
+        func_000093C0();
+        func_0000DBB0("page_connecting_apnet_cancel", NETCONF_FADE_MS);
+    }
+}
+#endif
+
+#if FW_VERSION < 103
 void func_00005174(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 {
     s32 r;
@@ -237,7 +272,7 @@ void func_00005174(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_0001140C);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_00011410);

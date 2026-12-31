@@ -13,7 +13,17 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPt
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_00005E30);
+extern M2C_UNK D_00012664;
+
+extern M2C_UNK D_000125C4;
+
+void func_00005E30(s32 arg0, NcEvent *arg1) {
+    if (((u32) arg1->flags >> 8) & 0x80) {
+
+    } else {
+        func_0000D024("page_edit_adhoccnf_cancel", 0);
+    }
+}
 
 void func_00005E70(s32 arg0, NcEvent *arg1) {
     if ((u32) (arg1->key - 5) >= 2U) {
@@ -36,10 +46,6 @@ void func_000091FC(void) {
     }
 }
 #endif
-
-
-
-
 
 #if FW_VERSION < 201
 void func_00009270(s32 job, NetconfJobResult *res, s32 arg, s32 err)
@@ -182,7 +188,21 @@ void func_000095D4(paf::PhWidget *w)
 }
 #endif
 
-#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern M2C_UNK D_00012718;
+
+extern s32 D_00012728;
+
+void func_000095D4(paf::PhWidget *arg0) {
+    NcVt201P4 **temp_v0;
+    VWStr sp10 = paf::FormatString((const wchar_t *) func_0000D230("msgnetconf_set", -1), 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    temp_v0 = ((NcVt201P4 **) arg0->paf::PhWidget::FindChild((char const*) ("text_edit_adhoccnf_save_msg"), 0));
+    ((M2C_UNK (*)(NcVt201P4 **, M2C_UNK, M2C_UNK))(*temp_v0)->fn6C)(temp_v0, 0xF, 0x20);
+    ((M2C_UNK (*)(NcVt201P4 **, VWStr *, M2C_UNK))(*temp_v0)->fnB0)(temp_v0, &sp10, 0);
+}
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_000095D4);
 #endif
 
@@ -278,12 +298,76 @@ void func_000097B8(NetconfPage *page)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_000097B8);
+#if FW_VERSION == 102
+extern "C" void func_0000621C(void);
+
+extern "C" void func_00008EDC(void);
+
+extern const char D_000121E8[]; /* "snd_system_ok" */
+
+void func_000097B8(NetconfPage *page)
+{
+    paf::PhWidget *root = page->root;
+
+    {
+        const u16 *title = (const u16 *) func_0000D230(D_0001D9A8, -1);
+        VWStrLocal msg;
+
+        msg.str.Assign(title);
+        sceVshCommonGui_1A6F3382(root, &msg.str, 0, func_0000621C, 4, 1, 0);
+    }
+    func_0000D284(D_000121E8);
+    func_00002C90(3);
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_000062DC);
+void func_000062DC(s32 back);
+
+void func_000097B8(NetconfPage *page)
+{
+    paf::PhWidget *root = page->root;
+
+    {
+        const u16 *title = (const u16 *) func_0000D230(D_0001D9A8, -1);
+        VWStrLocal msg;
+
+        msg.str.Assign(title);
+        sceVshCommonGui_1A6F3382(root, &msg.str, 0, (void (*)(void)) func_000062DC, 4, 1, 0);
+    }
+    func_00002C90(3);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_000097B8(NetconfPage *page)
+{
+    paf::PhWidget *root = page->root;
+
+    {
+        const u16 *title = (const u16 *) func_0000D230(D_0001D9A8, -1);
+        VWStrLocal msg;
+
+        msg.str.Assign(title);
+        sceVshCommonGui_1A6F3382(root, &msg.str, 7, func_00009838, 4, 1, 0);
+    }
+    func_00002C90(3);
+}
+#endif
+
+#if FW_VERSION == 103
+void func_000062DC(s32 back)
+{
+    if (back == 0) {
+        func_00005C24(0);
+        func_00002C90(0);
+        func_00005BBC();
+        func_00001C4C(1);
+        func_0000D92C(NETCONF_FADE_MS);
+    } else {
+        func_0000DDA8(vec4(0.0f, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
+    }
+}
 #endif
 
 #if FW_VERSION == 102
