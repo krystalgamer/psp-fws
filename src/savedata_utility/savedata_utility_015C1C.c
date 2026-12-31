@@ -85,7 +85,13 @@ void Class_000252B8::Print() {
 /* 2.50-2.60: the class is built -O2 but this splat TU is -Os (the real TU starts at the
    C2 ctor), so it stays asm/m2c there */
 
-#if FW_VERSION == 102 || FW_VERSION == 103 || (FW_VERSION >= 150 && FW_VERSION < 250)
+#if FW_VERSION >= 102 && FW_VERSION < 201
+void Class_000252B8::Print() {
+    sce_paf_private_printf("CFileSd\n");
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_000252B85PrintEv);
 #endif
 
@@ -116,6 +122,11 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_0001FBD0);
 #endif
 
 #if FW_VERSION != 271
+#if FW_VERSION >= 102 && FW_VERSION < 201
+/* offset-to-top and RTTI words of the Class_000252B8 vtable */
+INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_000252AC);
+#endif
+
 INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_000252B8);
 #endif
 

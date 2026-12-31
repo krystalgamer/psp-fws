@@ -164,7 +164,7 @@ s32 func_00012368(const char *name, s32 chunk) {
     }
     sce_paf_private_memset((s32) p, 0, sizeof(SuRdr));
     sce_paf_private_sprintf(p->dir, D_0002546C, name);
-    sceIoGetstat(path, (SceIoStat *)p->stat);
+    sceIoGetstat(path, (SceIoStat *)p->dirStat);
     p->chunk = chunk;
     r = func_00012D4C(p, path);
     if (r < 0) {

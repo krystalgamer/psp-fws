@@ -53,7 +53,6 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016E94", func_000117A8);
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_utility_016E94", func_00010870);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_016E94", func_000108E8_v103);
 #endif
 
 #if FW_VERSION < 250
