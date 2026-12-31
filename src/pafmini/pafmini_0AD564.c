@@ -346,7 +346,7 @@ void func_000B36C8(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
 void func_000CFD40(s32 arg0, s32 arg1, s32 arg2) {
-    func_000D14A0(arg0, arg1, arg2);
+    func_000D14A0((u8 *)arg0, (s16 *)arg1, (u8 *)arg2);
 }
 
 void func_000CFD5C(void) {
@@ -543,7 +543,42 @@ s32 func_000D1400(u8 *a0, s16 *a1) {
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D1400);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern s16 func_000B4788(u8 *, s16, u8 *, s32, s32);
+extern s32 func_000D2550(u8 *, s16, s16);
+extern s16 func_000D2788(u8 *, s32, s16);
+s32 func_000D14A0(u8 *a0, s16 *a1, u8 *a2) {
+    u8 buf[0x30];
+    s16 dummy;
+    s16 len;
+    if (a1 == NULL) {
+        a1 = &dummy;
+    }
+    *a1 = 0;
+    if (a0 == NULL) {
+        return -3;
+    }
+    len = func_000B4788(a0, func_000B3C58(a0), buf, 0x20, 0);
+    if (len == -1) {
+        *a1 = D_00122258.unkA92C;
+        return -3;
+    }
+    buf[len] = 0;
+    if (len >= 0x11) {
+        return -2;
+    }
+    if (len == 0 || func_000D2550(buf, len, 1) != 0) {
+        *a1 = func_000D2788(buf, len, D_00122258.unkA92C);
+        return -3;
+    }
+    if (a2 != NULL) {
+        func_000B3C80(a2, buf);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D14A0);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D15B0);
 

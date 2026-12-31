@@ -6076,7 +6076,10 @@ struct PafImeDict {
     u8 pad28[0x04];
     s16 unk2C;
     u8 pad2E[0x06];
-    u8 unk34;
+    union {
+        u8 unk34;
+        u8 unk34_arr[4];
+    };
 };
 
 struct PafImeSub {
@@ -6244,7 +6247,21 @@ struct PafImeEngine {
     u8 pad1164[0x30];
     s32 unk1194;
     u8 *unk1198;
-    u8 unk119C[0x24];
+    union {
+        u8 unk119C[0x24];
+        struct {
+            u8 pad119C[2];
+            u8 unk119E;
+            u8 pad119F;
+            union {
+                u16 unk11A0;
+                struct {
+                    u8 unk11A0_b;
+                    u8 unk11A1;
+                };
+            };
+        };
+    };
     u8 unk11C0;
     u8 pad11C1;
     u8 unk11C2;
@@ -6324,7 +6341,8 @@ struct PafImeEngine {
     u8 unk18FC;
     u8 pad18FD;
     s16 unk18FE;
-    u8 pad1900[0x0A];
+    u8 pad1900[0x04];
+    u8 unk1904[0x06];
     s16 unk190A;
     s16 unk190C;
     s16 unk190E;
@@ -6339,7 +6357,12 @@ struct PafImeEngine {
     u8 unk1950[0x0B];
     u8 unk195B[0x11F];
     u8 unk1A7A;
-    u8 pad1A7B[0x07];
+    u8 pad1A7B;
+    u16 unk1A7C;
+    u8 unk1A7E;
+    u8 unk1A7F;
+    u8 unk1A80;
+    u8 pad1A81;
     s16 unk1A82;
     u16 unk1A84;
     u8 pad1A86[0x04];
@@ -11411,7 +11434,7 @@ M2C_UNK func_000DDB1C(...);
 #endif
 void func_000DDB64(s16 arg0);
 void func_000DDBA8(void);
-s32 func_000DDCCC(void);
+void func_000DDCCC(void);
 #if FW_VERSION == 100
 s32 func_000DDFC8(void *, s32);
 #else

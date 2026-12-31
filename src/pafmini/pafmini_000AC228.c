@@ -3997,7 +3997,44 @@ extern "C" void func_000B7A34(const u8 *src, u8 *dst) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B7A34);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s16 func_000B7A70(u8 *src) {
+    s16 idx = 1;
+    s16 raw = *src++;
+    s16 consumed = 1;
+    u8 v;
+    D_00122258.pad15F4[0] = raw;
+    v = (u8)raw;
+    switch (v & 3) {
+    case 0:
+        break;
+    case 1:
+    case 2:
+    case 3:
+        if (v & 4) {
+            D_00122258.pad15F4[1] = D_00122258.unk14->unk34_arr[v & 3];
+            idx = 2;
+        } else {
+            D_00122258.pad15F4[1] = *src++;
+            idx = 2;
+            consumed = 2;
+        }
+        break;
+    }
+    if (v & 8) {
+        if ((v & 7) == 4) {
+            D_00122258.pad15F4[idx++] = D_00122258.unk14->unk34;
+        } else {
+            D_00122258.pad15F4[idx++] = *src;
+            consumed++;
+        }
+    }
+    D_00122258.pad15F4[idx] = 0xFF;
+    return consumed;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B7A70);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B7B4C);
 

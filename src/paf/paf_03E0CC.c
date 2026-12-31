@@ -179,11 +179,7 @@ INCLUDE_RODATA("nonmatchings/paf_03E0CC", D_00171704);
 
 
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0004E97C);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_0004E97C(u16 arg0) {
     s32 r;
     switch (arg0) {

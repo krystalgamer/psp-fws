@@ -3258,7 +3258,10 @@ struct PafImeDict {
     u8 pad28[0x04];
     s16 unk2C;
     u8 pad2E[0x06];
-    u8 unk34;
+    union {
+        u8 unk34;
+        u8 unk34_arr[4];
+    };
 };
 
 struct PafImeSub {
@@ -3506,7 +3509,8 @@ struct PafImeEngine {
     u8 unk18FC;
     u8 pad18FD;
     s16 unk18FE;
-    u8 pad1900[0x0A];
+    u8 pad1900[0x04];
+    u8 unk1904[0x06];
     s16 unk190A;
     s16 unk190C;
     s16 unk190E;
@@ -3521,7 +3525,12 @@ struct PafImeEngine {
     u8 unk1950[0x0B];
     u8 unk195B[0x11F];
     u8 unk1A7A;
-    u8 pad1A7B[0x07];
+    u8 pad1A7B;
+    u16 unk1A7C;
+    u8 unk1A7E;
+    u8 unk1A7F;
+    u8 unk1A80;
+    u8 pad1A81;
     s16 unk1A82;
     u16 unk1A84;
     u8 pad1A86[0x04];
@@ -10286,7 +10295,7 @@ void func_000D134C(s32);
 #else
 s32 func_000D134C(s32);
 #endif
-s32 func_000D14A0(s32, s32, s32);
+s32 func_000D14A0(u8 *, s16 *, u8 *);
 s32 func_000D15B0(void);
 #if FW_VERSION == 100
 void func_000D16AC(s16);
