@@ -94,7 +94,7 @@ extern "C" void func_00000180(s32 widget, PhotoEvent *event) {
     if (event->unk0C != 0) {
         return;
     }
-    if (__builtin_expect(D_00031DE0 != 0, 1)) {
+    if (PhGetSlideShow() != NULL) {
         func_00020F80(0);
     } else if (D_00031B40 != NULL) {
         func_00004028((M2C_UNK **) D_00031B40);
@@ -729,7 +729,7 @@ void func_000009FC(s32 widget, PhotoObj *event) {
     if (((u32) (u32)event->unk08 >> 8) & 0x80) {
         return;
     }
-    if (__builtin_expect(D_00031DE0 != 0, 1)) {
+    if (PhGetSlideShow() != NULL) {
 #if FW_VERSION >= 103
         func_00020F80(0, 0);
 #else
@@ -1782,7 +1782,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_000028B0);
 #endif
 
 void func_00002914(void * arg0, PhotoObj *arg1) {
-    s32 p = D_00031DE0;
+    s32 p = (s32) D_00031DE0;
 
     if (__builtin_expect(p != 0, 1)) {
         func_00021B78(p, arg1->unk0C);
@@ -1790,7 +1790,7 @@ void func_00002914(void * arg0, PhotoObj *arg1) {
 }
 
 void func_00002940(void * arg0, PhotoObj *arg1) {
-    s32 p = D_00031DE0;
+    s32 p = (s32) D_00031DE0;
 
     if (__builtin_expect(p != 0, 1)) {
         func_00021E58((PhListModel *)p, arg1->unk0C);
@@ -2019,7 +2019,7 @@ extern "C" s32 func_00002B70(s32 mode) {
             }
             ((void (*)(PhotoTask *, s32))func_00020EB8)(D_000248E8, 0);
         }
-        if (D_00031DE0 != 0) {
+        if (D_00031DE0 != NULL) {
             func_0000C548(0);
         } else {
             Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_0002EDC0, -1));

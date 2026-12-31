@@ -135,10 +135,10 @@ void func_00020EB8(s32 arg0, void *arg1) {
 #else
     func_00022260(temp_v0, arg0, var_s4);
 #endif
-    D_00031DE0 = temp_v0;
+    D_00031DE0 = (PhArrOwner *) temp_v0;
     var_v0 = func_00022604(temp_v0, arg1);
     if (var_v0 == 0) {
-        temp_s0 = D_00031DE0;
+        temp_s0 = (s32) D_00031DE0;
         if (temp_s0 == 0) {
             D_00031DE0 = 0;
         } else {
@@ -158,8 +158,8 @@ void func_00020EB8(s32 arg0, void *arg1) {
 void func_00020F80(s32 arg0) {
     s32 temp_s0;
 
-    func_00022734(D_00031DE0, arg0);
-    temp_s0 = D_00031DE0;
+    func_00022734((s32) D_00031DE0, arg0);
+    temp_s0 = (s32) D_00031DE0;
     if (temp_s0 == 0) {
         D_00031DE0 = 0;
     } else {
@@ -2105,7 +2105,7 @@ void func_00016880(void) {
 
 #if FW_VERSION == 100
 void func_00024760(void) {
-    s32 p = D_00031DE0;
+    s32 p = (s32) D_00031DE0;
 
     if (__builtin_expect(p != 0, 1)) {
         func_00013BA8(p);
@@ -2136,7 +2136,7 @@ extern "C" void func_00015358(paf::PhWidget *a0, paf::PhEvent *ev, void *a2) {
     if ((code >> 8) & 0x80) return;
     switch (code & 0xFF) {
     case 0x1A: {
-        s32 p = D_00031DE0;
+        s32 p = (s32) D_00031DE0;
         if (__builtin_expect(p != 0, 1)) {
             if (func_000120D0(p) == 0) {
                 func_00021004(p);
@@ -2151,13 +2151,13 @@ extern "C" void func_00015358(paf::PhWidget *a0, paf::PhEvent *ev, void *a2) {
         }
         break;
     case 0x1D:
-        if (D_00031DE0 != 0) {
-            func_000214B8(D_00031DE0);
+        if (D_00031DE0 != NULL) {
+            func_000214B8((s32) D_00031DE0);
         }
         break;
     case 7:
     case 0x50: {
-        s32 p = D_00031DE0;
+        s32 p = (s32) D_00031DE0;
         if (__builtin_expect(p != 0, 1)) {
             paf::View *v = paf::View::Find(D_00023A38);
             if (v != 0) {
@@ -2173,7 +2173,7 @@ extern "C" void func_00015358(paf::PhWidget *a0, paf::PhEvent *ev, void *a2) {
     }
     case 0x1E:
     case 0x53: {
-        s32 p = D_00031DE0;
+        s32 p = (s32) D_00031DE0;
         if (__builtin_expect(p != 0, 1)) {
             func_00021390(p, -1);
         }
@@ -2181,7 +2181,7 @@ extern "C" void func_00015358(paf::PhWidget *a0, paf::PhEvent *ev, void *a2) {
     }
     case 0x1F:
     case 0x52: {
-        s32 p = D_00031DE0;
+        s32 p = (s32) D_00031DE0;
         if (__builtin_expect(p != 0, 1)) {
             func_00021390(p, 1);
         }
