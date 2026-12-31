@@ -1906,7 +1906,6 @@ typedef struct SuList {
     s32 count;
 } SuList;
 
-
 #ifndef __cplusplus
 typedef struct Arr_0000DDFC Arr_0000DDFC;
 typedef struct Arr_0000E7B0 Arr_0000E7B0;
@@ -2477,11 +2476,7 @@ extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-b
 s32 func_000010A0(s32 job);
 extern M2C_UNK func_000011A8;
 #if FW_VERSION < 201
-#if FW_VERSION < 201
 void func_00001F34(struct Sd1F34 *obj, u32 *);
-#else
-extern M2C_UNK func_00001F34;
-#endif
 #endif
 extern s32 func_00004A40;
 extern M2C_UNK func_00004AC4;
@@ -3260,7 +3255,11 @@ s32 func_00014C34(s32 arg0);
 s32 func_00014D28(s32 arg0);
 s32 func_00014D58(s32 h, u8 *buf);
 s32 func_00014D5C(const u8 *titleId, const char *saveName, char *outBuf, s32 d);
+#if FW_VERSION == 150 || FW_VERSION == 152
+s32 func_00014E64(SuRdr *p);
+#else
 s32 func_00014E64(s32);
+#endif
 s32 func_00014FB0(struct SuSfoWrap *obj, const char *key, void **val, s32 *len);
 s32 func_00015068(const char *path);
 s32 func_00015094(const char *a, const char *b, s32 len);
@@ -3279,8 +3278,10 @@ void func_000155D8(s32 *arg0, s32 arg1, s32 arg2);
 s32 func_000155F4(void);
 void func_000155FC(s32 *arg0, s32 arg1);
 s32 func_00015650(void);
-#if FW_VERSION < 201
+#if FW_VERSION == 100 || FW_VERSION == 151
 s32 func_000156D4(s32 arg0);
+#elif FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152
+s32 func_000156D4(s32 (*isCanceled)(s32), s32 job);
 #else
 s32 func_000156D4(s32 arg0, s32 arg1);
 #endif
@@ -3517,7 +3518,6 @@ s32 xp_func_0001AB90(const void *key, const void *elem);
 }
 #endif
 
-
 /* a key -> value table (16-byte entries; real type unknown) */
 typedef struct SuKeyEntry {
     s32 key;
@@ -3551,7 +3551,6 @@ extern "C" void func_0000DB00(u8 *w, paf::PhTimer *, int, struct Ctx_DB00 *ctx);
 extern "C" s32 func_00016840(const char *name, s32 *b, s32 slot);
 
 extern "C" s32 func_00009B3C(SuStateObj *o);
-
 
 extern "C" s32 func_0000FDE4(SdPreviewLoader *o);
 

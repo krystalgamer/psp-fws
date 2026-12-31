@@ -420,7 +420,21 @@ void func_00006674(SuWidget * arg0, SuEventArg *arg1_) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_00006674);
+extern "C" void func_00006674(SuWidget * arg0, SuEventArg *arg1_) {
+    SuAppCtx *temp_s0;
+    void **temp_a0;
+
+    temp_s0 = (SuAppCtx *)D_00020A20;
+    if (temp_s0 != 0) {
+        if (arg1_->code != -1) {
+            func_0000C6BC(temp_s0->widgetMap, arg0->unk1CC);
+            func_0000C82C((ObjC82C *)temp_s0->widgetMap, arg0->unk1CC, arg1_->code);
+            temp_a0 = temp_s0->pageMgr;
+            ((M2C_UNK (*)(void **, void *))((SuVt *)(*temp_a0))->fn0C)(temp_a0, arg0);
+            func_00005970((s32) temp_s0->pageMgr, (s32) arg0);
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_00007064);
 

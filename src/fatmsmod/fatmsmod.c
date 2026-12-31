@@ -2580,7 +2580,7 @@ fail:
 INCLUDE_ASM("nonmatchings/fatmsmod", df_getstat);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 #if FW_VERSION < 150
 s32 df_chstat(SceIoIob *iob, char *name, SceIoStat *stat, u32 bits) {
 #else
@@ -2615,8 +2615,9 @@ s32 df_chstat(SceIoIob *iob, char *name, SceIoStat *stat, u32 bits, s32 arg) {
     pcdate = NULL;
     pctime = NULL;
     pmdate = NULL;
-    pmtime = NULL;
+    /* pmtime is cleared in both arms: reproduces the original source */
     if (bits & 0x8) {
+        pmtime = NULL;
         cdate.year = stat->st_ctime.year;
         cdate.month = stat->st_ctime.month;
         cdate.day = stat->st_ctime.day;
@@ -2625,6 +2626,8 @@ s32 df_chstat(SceIoIob *iob, char *name, SceIoStat *stat, u32 bits, s32 arg) {
         ctime.hour = stat->st_ctime.hour;
         ctime.minute = stat->st_ctime.minute;
         ctime.second = stat->st_ctime.second;
+    } else {
+        pmtime = NULL;
     }
     if (bits & 0x20) {
         mdate.year = stat->st_mtime.year;

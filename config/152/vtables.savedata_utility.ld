@@ -142,3 +142,4 @@ func_00005080 = func_00004898;
 func_00004974 = func_00005168;
 func_00005DA8 = func_0000A940;
 func_0000BCA8 = _ZN15SdPreviewLoader11CalcDirSizeEiii;
+func_00016CC0 = _ZN9SdReadObj9WriteFileEPKcPhjPFiPvfES3_;

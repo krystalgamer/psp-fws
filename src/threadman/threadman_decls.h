@@ -801,7 +801,13 @@ typedef struct SceThreadmanInfo {
 #elif FW_VERSION < 330
     /* 1.50-3.20: same uid type block as 1.00 (Mutex added in 2.70) */
 #if FW_VERSION < 282
+#if FW_VERSION < 201
+    void *vfpuContext; /* 0x41C */
+    s32 vfpuKernelMode; /* 0x420 */
+    u32 (*getSystemTimeLow)(void); /* 0x424 */
+#else
     u8 unk41C[0x428 - 0x41C];
+#endif
     SceKernelSysClock lastSwitchTime; /* 0x428 */
     volatile SceKernelSysClock lastTimerEvent; /* 0x430 */
     volatile SceKernelSysClock nextTimerEvent; /* 0x438 */
@@ -821,10 +827,10 @@ typedef struct SceThreadmanInfo {
     SceThreadQueue unk5CC; /* 0x60C */
 #if FW_VERSION < 201
     SceThreadQueue sleepingThreads; /* 0x614 */
-    u8 unk61C[0x624 - 0x61C];
+    SceThreadQueue delayedThreads; /* 0x61C */
     SceThreadQueue dormantThreads; /* 0x624 */
     SceThreadQueue suspendedThreads; /* 0x62C */
-    u8 unk634[THREADMAN_UID_OFF - 0x634];
+    SceThreadQueue unk5F4; /* 0x634: threads to delete */
 #else
     u8 unk614[THREADMAN_UID_OFF - 0x614];
 #endif
@@ -852,11 +858,14 @@ typedef struct SceThreadmanInfo {
 #if FW_VERSION < 201
     s32 systemStatusFlag;
     s32 threadSwitchCount;
-    u8 unkUidEnd0[4];
+    s32 unk640; /* dispatches that kept the current thread */
     s32 vfpuSwitchCount;
-    u8 unkUidEnd1[4];
+    u32 unk648; /* 100us in sysclock ticks */
     u32 timerMargin;
-    u8 unkUidEnd2[0x10];
+    u32 unk650;
+    u32 unk654;
+    u32 unk658; /* exit-thread syscall number */
+    u32 unk65C; /* callback-return syscall number */
 #else
     u8 unkUidEnd[0x28];
 #endif
@@ -877,7 +886,16 @@ typedef struct SceThreadmanInfo {
 #if FW_VERSION < 282
     u8 unkTmpEnd[THREADMAN_TIMERINTR_OFF - THREADMAN_UID_OFF - THREADMAN_NUM_UID * 4 - 0x2C - 0x84];
     s32 unk6E8; /* system timer interrupt number (0x6E8 in 1.00) */
-#if FW_VERSION >= 152
+#if FW_VERSION >= 152 && FW_VERSION < 201
+    s32 profilerMode; /* 1 per-thread, 2 global (sceKernelRefer*Profiler) */
+    s32 unk6F0; /* set by sceKernelSuspendAllUserThreads() */
+    SceTimer *timerCursor; /* 1.52+: next timer of the expiry walk, kept valid by cancels */
+    u8 unkTimerEnd2[THREADMAN_LOG_OFF - THREADMAN_TIMERINTR_OFF - 0x10];
+#elif FW_VERSION < 201
+    s32 profilerMode; /* 1 per-thread, 2 global (sceKernelRefer*Profiler) */
+    s32 unk6F0; /* set by sceKernelSuspendAllUserThreads() */
+    u8 unkTimerEnd[THREADMAN_LOG_OFF - THREADMAN_TIMERINTR_OFF - 0xC];
+#elif FW_VERSION >= 152
     u8 unkTimerEnd[8];
     SceTimer *timerCursor; /* 1.52+: next timer of the expiry walk, kept valid by cancels */
     u8 unkTimerEnd2[THREADMAN_LOG_OFF - THREADMAN_TIMERINTR_OFF - 0x10];

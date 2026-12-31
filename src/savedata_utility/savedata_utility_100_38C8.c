@@ -331,14 +331,12 @@ run:
             sp.s.buf = (u16 *)&PRX_ZERO;
             sp.s.len = 0;
             sp.s.Assign((const u16 *)txt);
-#if FW_VERSION >= 102
-#if FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION == 100
+            func_0000C784((SuUtilDlg103 *)arg0->unk2C, root->unk1D0, (s32)&sp, 0, (s32)&func_00003F24, 2, 1, (s32)arg0);
+#elif FW_VERSION == 150 || FW_VERSION == 152
             func_0000C784((SuUtilDlg103 *)arg0->unk2C, root->unk1D0, (s32)&sp, 0, (s32)&func_000043C4, 5, 1, (s32)arg0);
 #else
             func_0000C784((SuUtilDlg103 *)arg0->unk2C, root->unk1D0, (s32)&sp, 0, (s32)&func_00003F24, 5, 1, (s32)arg0);
-#endif
-#else
-            func_0000C784((SuUtilDlg103 *)arg0->unk2C, root->unk1D0, (s32)&sp, 0, (s32)&func_00003F24, 2, 1, (s32)arg0);
 #endif
         }
         return;

@@ -283,11 +283,23 @@ def dis(w, i, a, V, an, mine):
         else: t += f'   <{V.name(an[1]) or hex(an[1])}>' if k != 'H' else ''
     return t
 
+def jumptable(V, a, o, name, sh, off):
+    """number of entries of the jump table at off (words relocated against the function's own section), 0 if there is none"""
+    r = o.rel.get(sh, {}); fs, fa, fz = o.f[name]; x = o.sec(sh); k = 0
+    while off + 4 * k in r and r[off + 4 * k][3] == fs and fa <= struct.unpack_from('<I', x, off + 4 * k)[0] < fa + fz: k += 1
+    # the next table of the same function starts where another reference points
+    ref = [y[2] for y in build_words(o, name)[1].values() if y[0] == 'L' and y[3] == sh and y[2] > off]
+    return min([k] + [(y - off) // 4 for y in ref])
+def same_table(V, a, o, name, sh, off, ad):
+    fa = o.f[name][1]; x = o.sec(sh); k = 0; b = V.mem(ad, 0x1000)
+    while 4 * k + 4 <= len(b) and off + 4 * k + 4 <= len(x) and struct.unpack_from('<I', x, off + 4 * k)[0] - fa == struct.unpack_from('<I', b, 4 * k)[0] - a: k += 1
+    n = jumptable(V, a, o, name, sh, off); return n if k >= n else k
+
 def cmp_func(V, a, o, name):
     """returns (ndiff, opcodes, symissues, struct)"""
     tw, ta = tgt_ann(V, a); mw, ma = build_words(o, name)
-    if len(tw) == len(mw): ma = {i: x for i, x in ma.items() if not (x[1] == 'PRX_ZERO' and i not in ta and tw[i] == mw[i])}
-    else: ma = {i: x for i, x in ma.items() if x[1] != 'PRX_ZERO'}; ta = {i: x for i, x in ta.items() if not (x[0] == 'L' and x[1] == 8)}
+    if len(tw) == len(mw): ma = {i: x for i, x in ma.items() if not (x[1] in ('PRX_ZERO', 'PRX_ZERO_W') and i not in ta and tw[i] == mw[i])}
+    else: ma = {i: x for i, x in ma.items() if x[1] not in ('PRX_ZERO', 'PRX_ZERO_W')}; ta = {i: x for i, x in ta.items() if not (x[0] == 'L' and x[1] == 8)}
     nt, nm = norm(tw, ta), norm(mw, ma)
     # reloc kinds must agree
     for i in ta: nt[i] = (nt[i], ta[i][0])
@@ -302,6 +314,8 @@ def cmp_func(V, a, o, name):
                     x = o.sec(sh); off2 = off
                     b1 = x[off2:off2 + 64]; b2 = V.mem(ad, 64)
                     z = b1.find(b'\0')
+                    jt = jumptable(V, a, o, name, sh, off)
+                    if jt: iss.append(('lit', n, off2, ad, 4 * jt) if jt == same_table(V, a, o, name, sh, off, ad) else ('LIT', n, 'jump table', jt, ad)); continue
                     ln = 4 if 'cst4' in n else 8 if 'cst8' in n else (z + 1 if z >= 0 and all(8 < c < 127 or c > 127 for c in b1[:z]) and z > 0 else 0)
                     if ln and b1[:ln] != b2[:ln]: iss.append(('LIT', n, b1[:ln], b2[:ln], ad))
                     else: iss.append(('lit', n, off2, ad, ln))
@@ -348,16 +362,16 @@ def show(V, a, o, name, ctx=2):
 
 def probe_text(E, v, repl):
     """repl: {index of asm entry: [texts]} ; returns text and line->owner map"""
-    out = []; own = []; moved = set()
+    out = []; own = []; moved = set(); mdef = set()
     for i, e in enumerate(E):
         if v not in e.vers: continue
         if e.kind in ('asm', 'rodata'):
             if i in repl:
                 for tag, t in repl[i]:
-                    if tag != 'f': moved.add(t)
+                    if tag != 'f': moved.add(t); mdef |= set(SDEF.findall(t))
                     t = t if t.endswith('\n') else t + '\n'; out.append(t); own += [(i, tag, k) for k in range(t.count('\n'))]
             continue
-        if e.kind == 'other' and e.text in moved: continue
+        if e.kind == 'other' and (e.text in moved or mdef and (q := SDEF.findall(e.text)) and set(q) <= mdef): continue
         t = e.text if e.text.endswith('\n') else e.text + '\n'
         out.append(t); own += [(i, None, 0)] * t.count('\n')
     return ''.join(out), own
@@ -387,7 +401,12 @@ def needs(SE, si, u, v, same, at=0):
         if dnames(e.text) & T: out.append((f'o{j}', e.text)); T |= toks(e.text)
     return out[::-1]
 
-SDEF = re.compile(r'^(?:typedef\s+)?(?:struct|class|union|enum)\s+(\w+)[^;{(]*\{', re.M)
+class SDEF:
+    """names of the types and static inline functions a text defines"""
+    T = re.compile(r'^(?:typedef\s+)?(?:struct|class|union|enum)\s+(\w+)[^;{(]*\{', re.M)
+    F = re.compile(r'^static\s+inline\b[^;{(]*?(?:__attribute__\s*\(\([^)]*\)\))?[^;{(]*?\b(\w+)\([^;{]*\)\s*\{', re.M)
+    @staticmethod
+    def findall(t): return SDEF.T.findall(t) + SDEF.F.findall(t)
 def trim_block(t, T):
     """extern "C" { declarations }: one declaration per line, only the names in T"""
     m = re.match(r'\s*extern "C" \{(.*)\}\s*$', re.sub(r'/\*.*?\*/|//[^\n]*', '', t, flags=re.S), re.S)
@@ -450,6 +469,8 @@ def scan_file(mod, v, path, only=None, srcs=(100, 103, 150, 152), verbose=0):
             pre = [(f'o{sp}:{t}', undef(x)) for t, x in needs(SE, si, u, v, sp == path, i)]
             TT = set(toks(txt)) | {w for _, x in pre for w in toks(x) if not x.lstrip().startswith('extern')}
             pre = [(t, y) for t, y in ((t, trim_block(x, TT)) for t, x in pre) if y.strip()]
+            late = {frozenset(SDEF.T.findall(e.text)): e.text for e in E[i + 1:] if v in e.vers and e.kind == 'other' and SDEF.T.findall(e.text)}
+            pre = [(t, late.get(frozenset(SDEF.T.findall(x)), x) if SDEF.T.findall(x) else x) for t, x in pre]  # the version's own form, moved up
             fdefs = {m for e in E[:i] if v in e.vers and e.kind == 'other' for m in SDEF.findall(e.text)}
             pre = [(t, x) for t, x in pre if not (SDEF.findall(x) and set(SDEF.findall(x)) <= fdefs)]
             sb = HD.names(mod, u, v, txt + ' '.join(x for _, x in pre)); vn = cand[i][0]
@@ -529,10 +550,14 @@ def scan_file(mod, v, path, only=None, srcs=(100, 103, 150, 152), verbose=0):
                 if os.environ.get('DBG'): print('DROPOV', {b: ovr[b] for b in badov - nov}, [l[-140:] for l in er.splitlines() if 'error' in l][:2])
                 nov |= badov; continue
             # cpp without -P keeps line numbers
-            hit = set()
+            hit = set(); redef = False
             for m in re.finditer(rf'p_{tag}\.c:(\d+): (.*)', er):
                 ln = int(m[1]) - 1
                 if ' warning' in m[2] or m[2].startswith('warning') : continue
+                mine = ln < len(own) and bool(own[ln][1])
+                if re.search(r'error: (previous (definition|declaration) of|.* previously (defined|declared) here)', m[2]):
+                    if redef: continue  # the second definition is ours too: only that one goes
+                redef = mine and 'edefin' in m[2]
                 if ln < len(own) and own[ln][1]:
                     hit.add(own[ln]); errs.setdefault(own[ln][:2], []).append(m[2] if len(m[2])>25 else er[m.start():m.start()+260].replace('\n','|'))
             H = {h for h in hit if h[1][0] in 'op'}

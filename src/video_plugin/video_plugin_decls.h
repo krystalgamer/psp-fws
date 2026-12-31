@@ -6,6 +6,17 @@
 #include "video_common.h"
 
 /* class layouts: fields moved by -12 bytes from FW 103 on */
+/* a value which depends on the firmware the unit is built for: PER_FW(1.00, 1.03, 1.50, 1.52) */
+#if FW_VERSION == 100
+#define PER_FW(v100, v103, v150, v152) (v100)
+#elif FW_VERSION == 103
+#define PER_FW(v100, v103, v150, v152) (v103)
+#elif FW_VERSION == 150
+#define PER_FW(v100, v103, v150, v152) (v150)
+#else
+#define PER_FW(v100, v103, v150, v152) (v152)
+#endif
+
 #if FW_VERSION >= 103
 #define LAYOUT_103_M12 (-12)
 #else
@@ -697,6 +708,10 @@ typedef struct VideoPsjsObj {
     PSJSValueImpl *val3C;
     PSJSValueImpl *val40;
     PSJSValueImpl *val44;
+#if FW_VERSION >= 150
+    s32 unk48;
+    s32 m4C;
+#endif
 } VideoPsjsObj;
 typedef struct VideoCallbackTable {
 #if FW_VERSION >= 150
@@ -1555,6 +1570,7 @@ extern "C" char D_00049D98[];
 class Class_00043B98 : public Class_00043FD0, public Class_00043FF0 {
 public:
     s32 unk3C;
+    bool IsBusy() const { return unk58; } /* name inferred */
     s32 GetErr() const { return unk3C; }
     VidQueOwner_14 *m40;
     VidQueOwner_14 *m44;
@@ -1565,7 +1581,11 @@ public:
     u8 unk50;
     u8 pad51[3];
     s32 unk54;
+#if FW_VERSION >= 103
+    volatile bool unk58;
+#else
     bool unk58;
+#endif
     bool unk59;
     u8 pad5A[2];
     AvPicNode *unk5C;           /* picture queue */
@@ -1753,7 +1773,13 @@ public:
     u8 pad68[0x70 - 0x5C - sizeof(Cx_00043A98)];
     s32 m70;
     u8 m74;
+#if FW_VERSION >= 103
+    u8 pad75[0x13];
+    s32 m88;
+    s32 m8C;
+#else
     u8 m75;
+#endif
     Class_00045218();
     virtual ~Class_00045218();
 };
@@ -2016,7 +2042,7 @@ struct HdlInfo9 { s32 f0, f4, f8, fC, f10, f14; };
 /* filled in by v10 / v11 */
 struct HdlInfo10 { s32 f0, f4, f8, fC; long f10; };
 /* filled in by v12 / v13 (size from the callers' stack frames) */
-struct HdlInfo12 { s32 f0, f4, f8, fC; long f10; u8 f14; u8 pad15[0x1F]; };
+struct HdlInfo12 { s32 f0, f4, f8, fC; long f10; u8 f14; u8 pad15[PER_FW(0x1F, 0x1F, 3, 3)]; };
 
 /* the object at Class_00043250::m764 */
 class Class_00043250_Hdl {
@@ -2737,6 +2763,29 @@ public:
 #define PAF_BASE_SIZE 0x38
 #else
 #define PAF_BASE_SIZE 0x3C
+#endif
+
+#if defined(__cplusplus) && FW_VERSION < 201
+/* up to 1.03 the player stops thread dispatching around its critical code, 1.50 has a paf lock for it */
+extern "C" s32 sceKernelSuspendDispatchThread(void);
+extern "C" s32 sceKernelResumeDispatchThread(s32);
+namespace paf {
+class CriticalSection {
+public:
+    void Enter();
+    void Leave();
+};
+}
+struct DispatchLock {
+#if FW_VERSION < 150
+    s32 state;
+    DispatchLock() : state(sceKernelSuspendDispatchThread()) {}
+    ~DispatchLock() { sceKernelResumeDispatchThread(state); }
+#else
+    DispatchLock() { ((paf::CriticalSection *) &PRX_ZERO)->Enter(); }
+    ~DispatchLock() { ((paf::CriticalSection *) &PRX_ZERO)->Leave(); }
+#endif
+};
 #endif
 
 typedef struct Mp4PsTag {
@@ -5256,7 +5305,11 @@ s32 func_000225EC(s32 arg0, s32 arg1);
 s32 func_000226D0(s32, s32);
 void func_000226EC(Mp4StreamCtx *arg0, s32 arg1);
 void func_000228B0(Mp4StreamCtx *arg0, s32 arg1);
+#if FW_VERSION < 150 || FW_VERSION >= 201
 s32 func_000228E8(s32, s32);
+#else
+s32 func_000228E8(s32 a0, s32 *a1);
+#endif
 void func_00022A54(Mp4StreamCtx *arg0);
 s32 func_00022B38(s32, s32, s32);
 void func_00022BA0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -5888,6 +5941,9 @@ void func_0002E660(void *arg0);
 void func_0002E688(void *arg0);
 #if FW_VERSION == 152
 s32 func_0002E6C4(s32 *, s32, s32, s32);
+#if FW_VERSION == 103
+s32 func_0002DC04(s32 *, s32, s32, s32);
+#endif
 #endif
 s32 func_0002E6CC(s32 *arg0, s32 *arg1);
 s32 func_0002E758(VideoStateObj *arg0, u32 arg1);

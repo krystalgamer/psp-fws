@@ -1955,7 +1955,63 @@ void VideoStateObj::Method_301A4(vec4 *v) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 150
+struct Obj30294 {
+#if FW_VERSION == 150
+    u8 pad0[0x4B0];
+    u8 sF0[0x7A8];
+    u8 s424[0x19C];
+#else
+    u8 pad0[0xF0];
+    u8 sF0[0x334];
+    u8 s424[0x1A0];
+#endif
+    s32 f5C4;
+    s32 f5C8;
+    void *f5CC;
+    void *f5D0;
+    void *f5D4;
+    void *f5D8;
+    void *f5DC;
+    void *f5E0;
+    void *f5E4;
+    void *f5E8;
+};
+
+extern "C" s32 func_00030294(struct Obj30294 *obj, s32 surf_v, s32 mode) {
+    paf::Surface **surf = (paf::Surface **)surf_v;
+    if (mode == 0) {
+        func_00004FD4((s32)obj->sF0, (s32)*surf);
+    } else if (mode == 2) {
+        func_00004FD4((s32)obj->s424, (s32)*surf);
+        u32 p = (u32)(*surf)->Lock();
+        if (p == 0) {
+            return 0;
+        }
+        if ((p & 0xF) != 0) {
+            p = (p - (p & 0xF)) + 0x10;
+        }
+        obj->f5CC = (void *)p;
+        p += 0x15900;
+        obj->f5D0 = (void *)p;
+        p += 0x14A00;
+        obj->f5DC = (void *)p;
+        p += 0xAC80;
+        obj->f5E0 = (void *)p;
+        obj->f5D4 = obj->f5CC;
+        obj->f5D8 = obj->f5D0;
+        obj->f5E4 = obj->f5DC;
+        obj->f5E8 = obj->f5E0;
+        paf::Surface *s = *surf;
+        obj->f5C4 = 1;
+        obj->f5C8 = 1;
+        s->Unlock();
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103 || FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030294);
 #endif
 
@@ -2004,28 +2060,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030378);
 #endif
 
 #if FW_VERSION == 150
-struct Obj30294 {
-#if FW_VERSION == 150
-    u8 pad0[0x4B0];
-    u8 sF0[0x7A8];
-    u8 s424[0x19C];
-#else
-    u8 pad0[0xF0];
-    u8 sF0[0x334];
-    u8 s424[0x1A0];
-#endif
-    s32 f5C4;
-    s32 f5C8;
-    void *f5CC;
-    void *f5D0;
-    void *f5D4;
-    void *f5D8;
-    void *f5DC;
-    void *f5E0;
-    void *f5E4;
-    void *f5E8;
-};
-
 struct C3049C;
 extern "C" {
     extern s32 D_000453A8;
@@ -2461,10 +2495,207 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_00049500);
 INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_00047488);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_0004748C);
+
+struct VidPrimObj;
+
+extern "C" s32 func_00030040(VidPrimObj *);
+
+extern "C" {
+extern s32 D_000453A8;
+s32 sceKernelGetThreadCurrentPriority(void);
+s32 sceKernelChangeThreadPriority(s32, s32);
+void func_0003057C(struct Obj_3057C *, struct Sub_3057C *);
+void func_00031828(struct Render31828 *, struct SubWrap31828 *);
+void func_0003049C(C3049C *);
+}
+
+struct Item2C_3057C {
+    u8 data[0x2C];
+};
+
+
+struct Info_3057C {
+    u32 unk00;
+    u32 unk04;
+    u32 w;
+    u32 h;
+};
+
+
+struct Meta_3057C {
+    u8 unk00;
+    u8 unk01;
+    u8 pad02[0x0E];
+    u8 unk10;
+};
+
+
+struct Frame_3057C {
+    u8 pad00[0x10];
+    Info_3057C *info;
+    u8 pad14[0x18];
+    Item2C_3057C *arr2C;
+    Meta_3057C *meta30;
+};
+
+
+struct Widget_3057C {
+    u8 pad00[0x1D0];
+    paf::PhScene *scene;
+    u8 pad1D4[0x168];
+    s32 mode33C;
+    bool unk340;
+    u8 pad341[7];
+    bool unk348;
+};
+
+
+struct Obj_3057C {
+    u32 unk00;
+    Widget_3057C *w;
+    u8 pad08[0x18];
+    f32 viewW;          /* +0x20 */
+    f32 viewH;          /* +0x24 */
+    u8 pad28[8];
+    paf::PhSPrim prim;  /* +0x30 */
+    u8 padF0[0x310];
+    u32 width;          /* +0x400 */
+    u32 height;         /* +0x404 */
+    s32 ar;             /* +0x408 */
+    s32 unk40C;         /* +0x40C */
+    bool unk410;        /* +0x410 */
+    bool unk411;        /* +0x411 */
+    bool unk412;        /* +0x412 */
+    bool unk413;        /* +0x413 */
+    u32 unk414;         /* +0x414 */
+    float fw;           /* +0x418 */
+    float fh;           /* +0x41C */
+    s32 unk420;         /* +0x420 */
+    paf::SurfaceRCPtr<paf::Surface> surf424; /* +0x424 */
+    bool unk428;        /* +0x428 */
+    u8 pad429[7];
+    vec4 stripPos[8];   /* +0x430 */
+    vec4 stripPos2[8];  /* +0x4B0, one line higher (second field) */
+    s32 stripCount;     /* +0x530 */
+    u32 unk534;         /* +0x534 */
+    s32 unk538;         /* +0x538 */
+    s32 unk53C;         /* +0x53C */
+    s32 unk540;         /* +0x540 */
+    u8 pad544[0x40];
+    u32 lumaRows;       /* +0x584 */
+    u32 chromaRows;     /* +0x588 */
+    void Method_30E7C();
+};
+
+
+struct Yuv_30A50;
+
+struct AvcInfo_30D98 {
+    u8 flags;
+    u8 pad1[0x17];
+    u32 f18;
+    u32 f1c;
+    u8 type;
+    u8 pad21[3];
+    u8 f24;
+};
+
+
+struct Frame_30D98 {
+    u8 pad0[0x24];
+    AvcInfo_30D98 *a;
+    AvcInfo_30D98 *b;
+};
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030D98);
+#endif
+
+#if FW_VERSION == 150
+typedef struct VideoDispState100 {
+    u8 pad0[0x411 + LAYOUT_103_P1744 + LAYOUT_150_M1744];
+    u8 unk411;
+    u8 pad412[0x152];
+    s32 dst[8];
+    u8 pad584[0x48];
+    s32 src[8];
+} VideoDispState100;
+
+struct AvcInfo_30D98 {
+    u8 flags;
+    u8 pad1[0x17];
+    u32 f18;
+    u32 f1c;
+    u8 type;
+    u8 pad21[3];
+    u8 f24;
+};
+
+struct Frame_30D98 {
+    u8 pad0[0x24];
+    AvcInfo_30D98 *a;
+    AvcInfo_30D98 *b;
+};
+
+extern "C" {
+extern s32 D_000453A8;
+s32 sceKernelGetThreadCurrentPriority(void);
+s32 sceKernelChangeThreadPriority(s32, s32);
+void func_0003057C(struct Obj_3057C *, struct Sub_3057C *);
+void func_00031828(struct Render31828 *, struct SubWrap31828 *);
+void func_0003049C(C3049C *);
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 152
+extern "C" void func_00030D98(u8 *o, Frame_30D98 *f) {
+    AvcInfo_30D98 *a = f->a;
+    if (a == 0 || !(a->flags & 2)) {
+        o[(0x411 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096)] = 1;
+        o[(0x410 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096)] = 0;
+        return;
+    }
+    switch (a->type) {
+        case 1:
+        case 2: {
+            AvcInfo_30D98 *b = f->b;
+            o[(0x410 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096)] = 1;
+            if (b != 0 && (b->flags & 2)) {
+                u32 ta = a->f1c;
+                if (!(a->flags & 1)) {
+                    ta += a->f18;
+                }
+                u32 tb = b->f1c;
+                if (!(b->flags & 1)) {
+                    tb += b->f18;
+                }
+                o[(0x411 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096)] = (ta < tb);
+            } else {
+                o[(0x411 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096)] = 1;
+            }
+            break;
+        }
+        case 3:
+        case 4: {
+            u8 eq = (a->f24 == 1);
+            o[(0x410 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096)] = eq;
+            if (eq != 0) {
+                o[(0x411 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096)] = (a->type == 3);
+            } else {
+                o[(0x411 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096)] = 1;
+            }
+            break;
+        }
+        case 0:
+        case 5:
+        case 6:
+        default:
+            o[(0x411 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096)] = 1;
+            o[(0x410 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096)] = 0;
+            break;
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2611,35 +2842,10 @@ void Obj31094::Method_31094(s32 idx, bool odd) {
 #endif
 
 #if FW_VERSION == 150
-typedef struct VideoDispState100 {
-    u8 pad0[0x411 + LAYOUT_103_P1744 + LAYOUT_150_M1744];
-    u8 unk411;
-    u8 pad412[0x152];
-    s32 dst[8];
-    u8 pad584[0x48];
-    s32 src[8];
-} VideoDispState100;
-
 extern "C" {
     void func_00031094(struct Obj31094 *, s32, bool);
     void func_000312EC(struct Obj312EC *, s32, s32, s32);
 }
-
-struct AvcInfo_30D98 {
-    u8 flags;
-    u8 pad1[0x17];
-    u32 f18;
-    u32 f1c;
-    u8 type;
-    u8 pad21[3];
-    u8 f24;
-};
-
-struct Frame_30D98 {
-    u8 pad0[0x24];
-    AvcInfo_30D98 *a;
-    AvcInfo_30D98 *b;
-};
 
 extern "C" s32 sceMpegBaseCscAvc(void *, void *, s32, void *);
 
@@ -2804,85 +3010,11 @@ extern "C" void func_00031E38(u8 arg0) {
 #endif
 
 #if FW_VERSION == 103
-struct Item2C_3057C {
-    u8 data[0x2C];
-};
-
-struct Info_3057C {
-    u32 unk00;
-    u32 unk04;
-    u32 w;
-    u32 h;
-};
-
-struct Meta_3057C {
-    u8 unk00;
-    u8 unk01;
-    u8 pad02[0x0E];
-    u8 unk10;
-};
-
-struct Frame_3057C {
-    u8 pad00[0x10];
-    Info_3057C *info;
-    u8 pad14[0x18];
-    Item2C_3057C *arr2C;
-    Meta_3057C *meta30;
-};
-
 struct Sub_3057C {
     Frame_3057C *frame;
     s32 unk04;
     s32 idx;
     u32 state;
-};
-
-struct Widget_3057C {
-    u8 pad00[0x1D0];
-    paf::PhScene *scene;
-    u8 pad1D4[0x168];
-    s32 mode33C;
-    bool unk340;
-    u8 pad341[7];
-    bool unk348;
-};
-
-struct Obj_3057C {
-    u32 unk00;
-    Widget_3057C *w;
-    u8 pad08[0x18];
-    f32 viewW;          /* +0x20 */
-    f32 viewH;          /* +0x24 */
-    u8 pad28[8];
-    paf::PhSPrim prim;  /* +0x30 */
-    u8 padF0[0x310];
-    u32 width;          /* +0x400 */
-    u32 height;         /* +0x404 */
-    s32 ar;             /* +0x408 */
-    s32 unk40C;         /* +0x40C */
-    bool unk410;        /* +0x410 */
-    bool unk411;        /* +0x411 */
-    bool unk412;        /* +0x412 */
-    bool unk413;        /* +0x413 */
-    u32 unk414;         /* +0x414 */
-    float fw;           /* +0x418 */
-    float fh;           /* +0x41C */
-    s32 unk420;         /* +0x420 */
-    paf::SurfaceRCPtr<paf::Surface> surf424; /* +0x424 */
-    bool unk428;        /* +0x428 */
-    u8 pad429[7];
-    vec4 stripPos[8];   /* +0x430 */
-    vec4 stripPos2[8];  /* +0x4B0, one line higher (second field) */
-    s32 stripCount;     /* +0x530 */
-    u32 unk534;         /* +0x534 */
-    s32 unk538;         /* +0x538 */
-    s32 unk53C;         /* +0x53C */
-    s32 unk540;         /* +0x540 */
-    u8 pad544[0x40];
-    u32 lumaRows;       /* +0x584 */
-    u32 chromaRows;     /* +0x588 */
-
-    void Method_30E7C();
 };
 
 extern "C" s32 func_00031E38(u8 a0);
