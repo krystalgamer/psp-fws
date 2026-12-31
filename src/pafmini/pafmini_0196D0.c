@@ -2839,7 +2839,7 @@ extern "C" Decoder_1C128 *func_0001C1F4(s32 stream, s32 size, s32 fmt) {
 INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0001C1F4);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 class Loader9 {
 public:
     virtual void vslot0();
@@ -2866,16 +2866,12 @@ extern "C" s32 func_0003D82C(Loader9 *obj, void **path, s32 clamp, u32 max, s32 
     Heap_Free(0, 0, (s32)buf);
     return r;
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D82C);
-
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003CC38);
-#endif
 
 #if FW_VERSION == 150
 extern "C" s32 func_0003D91C(Loader9 *obj, s32 a1, s32 a2, s32 a3, void **path, s32 clamp, u32 max, s32 a7, s32 a8) {
+#else
+extern "C" s32 func_0003CC38(Loader9 *obj, s32 a1, s32 a2, s32 a3, void **path, s32 clamp, u32 max, s32 a7, s32 a8) {
+#endif
     u32 size;
     void *p = *path;
     void *buf = File_AllocLoad(p, clamp, 0, &size, 0);
@@ -2888,6 +2884,12 @@ extern "C" s32 func_0003D91C(Loader9 *obj, s32 a1, s32 a2, s32 a3, void **path, 
     Heap_Free(0, 0, (s32)buf);
     return r;
 }
+#endif
+
+#if FW_VERSION == 200
+INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003D82C);
+
+INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003CC38);
 #endif
 
 #if FW_VERSION >= 201

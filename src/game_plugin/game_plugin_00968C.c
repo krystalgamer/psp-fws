@@ -107,8 +107,6 @@ extern "C" s32 func_0000914C(char *buf, u32 size) {
 INCLUDE_RODATA("nonmatchings/game_plugin_00968C", D_00011A94);
 
 extern "C" {
-extern char D_00011A28_v102[];
-extern char D_00011A34[];
 extern char D_00011A94[];
 }
 
@@ -177,8 +175,6 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00009894);
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" {
-extern char D_0001271C[];
-extern char D_00012728[];
 extern char D_00012788[];
 }
 

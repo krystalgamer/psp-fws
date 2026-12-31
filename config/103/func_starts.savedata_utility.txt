@@ -25,7 +25,6 @@ func_00010B1C = 0x000118C0; // type:func
 func_00011DB0 = 0x00012AE0; // type:func
 func_00012C98 = 0x000138EC; // type:func
 func_00015758 = 0x00016548; // type:func
-func_00007B24 = 0x00007BC0; // type:func
 func_000096E0 = 0x000098D4; // type:func
 func_00009744 = 0x00009938; // type:func
 func_000093C8 = 0x000095B4; // type:func

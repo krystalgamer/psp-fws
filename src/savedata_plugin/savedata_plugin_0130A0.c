@@ -62,27 +62,6 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001317C);
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_0001196C);
 #endif
 
-#if FW_VERSION < 201
-struct VListSpliceIter {
-    VListNode *node;
-    VListSpliceIter(const VListSpliceIter &o) : node(o.node) {}
-    ~VListSpliceIter() {}
-    VListSpliceIter operator++(int) {
-        VListSpliceIter tmp(*this);
-        node = node->next;
-        return tmp;
-    }
-    VListSpliceIter operator--(int) {
-        VListSpliceIter tmp(*this);
-        node = node->prev;
-        return tmp;
-    }
-    bool operator!=(const VListSpliceIter &o) const {
-        return node != o.node;
-    }
-};
-#endif
-
 #if FW_VERSION == 100
 void VList::Splice(VListSpliceIter pos, VList &other, VListSpliceIter first, VListSpliceIter last, u32 count) {
     if (count == 0) {

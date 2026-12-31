@@ -347,24 +347,18 @@ extern "C" s32 func_00003C08(SuPageCtx *arg0, s32 arg1) {
         return 0;
     }
 }
+
+Class_00021DA8::Class_00021DA8(s32 owner) : Class_00022578(owner), tex(0), unk24(0), unk28(0) {
+    Init();
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002D00);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00003D14);
-
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002DB8);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00003108);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000031F8);
-#endif
-
-#if FW_VERSION < 103
-Class_00021DA8::Class_00021DA8(s32 owner) : Class_00022578(owner), tex(0), unk24(0), unk28(0) {
-    Init();
-}
 #endif
 
 #if FW_VERSION < 201
@@ -1401,18 +1395,6 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000054B8);
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00005500);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_0000559C);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000055E4);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00005684);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00021FE4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A4C);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A40);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00022004);
 #endif
 
 #if FW_VERSION < 150
@@ -1442,33 +1424,12 @@ void func_00004C98(paf::PhWidget *w, void *arg) {
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004F68);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004FF8);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00005040);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000050E0);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00021084);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A4C);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A40);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00021744_v103);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A5C);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A64);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A70);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A84);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A98);
+void func_00004D70(paf::PhWidget *w, void *arg) {
+    if (w == NULL || arg == NULL) {
+        return;
+    }
+    w->SetInterval(0xD2, 16.0f, func_00004DB8, arg);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1618,9 +1579,7 @@ void func_00004D70(paf::PhWidget *w, void *arg) {
 
 #if FW_VERSION < 201
 extern "C" void func_00004E58(paf::PhWidget *w, struct Obj4E58 *o);
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_00004DB8(paf::PhWidget * w, paf::PhTimer * t, s32 b, SuPageCtx *o) {
     void *p;
     Class_000227B8Ex *l;
@@ -1643,6 +1602,40 @@ extern "C" void func_00004DB8(paf::PhWidget * w, paf::PhTimer * t, s32 b, SuPage
     w->KillTimerCB(0xD2);
     func_00004E58(w, (Obj4E58 *)o);
 }
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00005684);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00021FE4);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A4C);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A40);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00022004);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000050E0);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00021084);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A4C);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A40);
+#endif
+
+#if FW_VERSION == 102 || (FW_VERSION >= 150 && FW_VERSION < 201)
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A5C);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A64);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A70);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A84);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A98);
 #endif
 
 #if FW_VERSION < 201
@@ -1732,7 +1725,7 @@ extern "C" void func_000052DC(paf::PhWidget *, paf::PhTimer *, s32, void *);
 extern "C" void func_00005464(paf::PhWidget *, paf::PhTimer *, s32, void *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 103
 extern "C" void func_00004E58(paf::PhWidget *w, Obj4E58 *o) {
     if (o == 0 || o->f51 != 0) {
         return;
@@ -1792,4 +1785,24 @@ after_text:
     w->SetInterval(0xCB, 16.0f, func_000052DC, o);
     w->SetInterval(0xD2, 16.0f, func_00005464, o);
 }
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00021084);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A4C);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A40);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00021744_v103);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A5C);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A64);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A70);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A84);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020A98);
 #endif

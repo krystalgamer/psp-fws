@@ -1113,7 +1113,7 @@ extern "C" void func_00008C04(char *, s32, s32, u8);
 extern "C" void func_00008CEC(char *, s32, s32, u8);
 extern "C" void func_00008DD4(struct PSJSObj8534 *arg0, s32, s32, u8);
 
-struct VidPsjsView896C { u8 pad0[0xF0]; PSJSExec exec; };
+struct VidPsjsView896C { u8 pad0[0xF0 + LAYOUT_103_P4]; PSJSExec exec; };
 struct VidPsjsObj896C { u8 pad0[0x1C]; VidPsjsView896C *view; };
 #endif
 
@@ -1351,13 +1351,11 @@ extern "C" s32 func_000090C0(const PSJSContext &ctx, const PSJSValue &selfVal, s
     return 1;
 }
 
-struct Sub9290 { u8 pad[0xAC]; u8 bAC; };
+struct Sub9290 { u8 pad[0xAC + LAYOUT_150_M4]; u8 bAC; };
 struct Obj9290 { u8 pad[0x20]; Sub9290 *p20; s32 w24; };
 struct Impl9290 { s32 w0; s32 type; Obj9290 *obj; };
 struct Val9290 { Impl9290 *impl; };
-#endif
 
-#if FW_VERSION < 150
 extern "C" s32 func_00009290(const PSJSContext &ctx, const PSJSValue &selfVal, s32 a2, s32 a3, s32 a4, void *retVal) {
     if (!selfVal.IsClass((const unsigned short *)((const u16 *)&D_00041338))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "Controller.prototype.end()")));
@@ -1371,10 +1369,6 @@ extern "C" s32 func_00009290(const PSJSContext &ctx, const PSJSValue &selfVal, s
     (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJSValueImpl::NewFromPool(ctx, (bool)(func_00017D34(obj->w24)))));
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009290);
 #endif
 
 #if FW_VERSION == 100
@@ -2663,7 +2657,6 @@ static inline void ShowMark(paf::PhWidget *w) {
 }
 
 /* shows the mark of the player state; false while the player waits for data */
-
 extern "C" s32 func_0000B78C(PlayMarks *marks) {
     bool ret;
     s32 st;

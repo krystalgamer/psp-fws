@@ -103,7 +103,7 @@ s32 func_00028BE0(s32 a, s32 b, s32 c, s32 d) { if (c == 1) func_00028F68(a, d);
 
 #if FW_VERSION < 201
 struct VidDemuxWorker {
-    u8 pad0[0x48];
+    u8 pad0[0x48 + LAYOUT_103_P4];
     CMutex mutex;
 };
 
@@ -114,10 +114,10 @@ extern "C" s32 func_00027E9C(s32);
 extern "C" s32 func_00028C2C(VidDemuxWorker *a0) {
     s32 r;
     a0->mutex.Lock();
-    *((u8 *)a0 + 0x50) = 1;
-    r = func_00027E9C(*(s32 *)((u8 *)a0 + 0x40));
+    *((u8 *)a0 + (0x50 + LAYOUT_103_P4 + LAYOUT_150_P8)) = 1;
+    r = func_00027E9C(*(s32 *)((u8 *)a0 + (0x40 + LAYOUT_103_P4)));
     if (r == 0) {
-        r = func_00027168(*(u8 **)((u8 *)a0 + 0x44));
+        r = func_00027168(*(u8 **)((u8 *)a0 + (0x44 + LAYOUT_103_P4)));
     }
     a0->mutex.Unlock();
     return r;
@@ -136,12 +136,12 @@ s32 VidQueOwner_14::Post_00028C9C() {
     return 0;
 }
 
-s32 func_00028CD4(u8 *a) { u8 *p = a + 0x48; ((void (*)(u8 *))func_0002C600)(p); *(s32 *)(a + 0x54) = 1; ((void (*)(u8 *))func_0002C61C)(p); return 0; }
+s32 func_00028CD4(u8 *a) { u8 *p = a + (0x48 + LAYOUT_103_P4); ((void (*)(u8 *))func_0002C600)(p); *(s32 *)(a + (0x54 + LAYOUT_103_P4 + LAYOUT_150_P8)) = 1; ((void (*)(u8 *))func_0002C61C)(p); return 0; }
 
 s32 func_00028D1C(VideoWorkerCtrl *arg0) {
     s32 temp_s1;
 
-    temp_s1 = (s32)((u8 *)arg0 + 0x48);
+    temp_s1 = (s32)((u8 *)arg0 + (0x48 + LAYOUT_103_P4));
     func_0002C600((VideoStateObj *)(temp_s1));
     arg0->unk50 = 0;
     func_0002C61C((VideoStateObj *)(temp_s1));
@@ -155,9 +155,9 @@ extern "C" s32 func_00028D60(s32 a0, u8 a1);
 
 #if FW_VERSION == 100
 s32 func_00028D60(s32 a0, u8 a1) {
-    s32 o = a0 + 0x48;
+    s32 o = a0 + (0x48 + LAYOUT_103_P4);
     func_0002C600((VideoStateObj *)(o));
-    *(u8 *)(a0 + 0x58) = a1;
+    *(u8 *)(a0 + (0x58 + LAYOUT_103_P4 + LAYOUT_150_P8)) = a1;
     func_0002C61C((VideoStateObj *)(o));
     return 0;
 }
@@ -249,9 +249,9 @@ extern "C" s32 func_00028FE0(VidDemuxWorker *a0);
 #if FW_VERSION == 100
 s32 func_00028FE0(VidDemuxWorker *a0) {
     a0->mutex.Lock();
-    if (*(s32 *)((u8 *)a0 + 0x6C) != 0) {
-        ((VidQueOwner_14 *)*(s32 *)((u8 *)a0 + 0x40))->Post_00028000(*(s32 *)((u8 *)a0 + 0x6C));
-        *(s32 *)((u8 *)a0 + 0x6C) = 0;
+    if (*(s32 *)((u8 *)a0 + (0x6C + LAYOUT_103_P4 + LAYOUT_150_M4)) != 0) {
+        ((VidQueOwner_14 *)*(s32 *)((u8 *)a0 + (0x40 + LAYOUT_103_P4 + LAYOUT_150_M4)))->Post_00028000(*(s32 *)((u8 *)a0 + (0x6C + LAYOUT_103_P4 + LAYOUT_150_M4)));
+        *(s32 *)((u8 *)a0 + (0x6C + LAYOUT_103_P4 + LAYOUT_150_M4)) = 0;
     }
     a0->mutex.Unlock();
     return 0;

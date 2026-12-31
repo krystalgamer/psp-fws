@@ -102,9 +102,7 @@ struct DbgVtbl15EAC {
     void *f0, *f4, *f8;
     s32 (*log)(const char *, ...);
 };
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00015EAC(const u8 *fileName) {
     if ((u32)(sce_paf_private_strlen((s32)fileName) + 1) >= 14) {
         goto err;
@@ -170,10 +168,6 @@ err:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_014C7C", func_00015EAC);
-#endif
-
 #if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/savedata_plugin_014C7C", D_00022BA0);
 #endif
@@ -195,9 +189,7 @@ extern const char D_0002295C[];
 s32 func_00014B24(void *sfo, const char *path);
 s32 func_00015374(void *sfo);
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_00015148(const char *name, u16 mode) {
     char path[0xE0];
     void *sfo;
@@ -246,9 +238,7 @@ s32 func_00015148(const char *name, u16 mode) {
     }
     return (s32)0x80083014;
 }
-#endif
 
-#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/savedata_plugin_014C7C", D_00022954);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_014C7C", D_0002295C);
@@ -257,9 +247,7 @@ extern "C" {
 extern const char D_00022954[];
 s32 func_00015654(struct SfoCtx15374 *obj);
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_0001646C(SuBufHdr *arg0) {
 #if FW_VERSION >= 102
     static const char kParamSfo[] = "PARAM.SFO";

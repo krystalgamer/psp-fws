@@ -578,6 +578,9 @@ namespace vsh {
     class ContentInfo {
     public:
         void DeleteMotion(float time, float delay);
+
+        u8 unk00[0x2C];
+        s32 unk2C;              /* +0x2C (1.50): 2 while the focused entry's info is shown */
     };
 }
 }
@@ -722,7 +725,10 @@ public:
     s32 pathLen;            /* +0x40 */
     s32 unk44;
     GameItemDetail detail;  /* +0x48 */
-    GameSfoInfo info;       /* +0xA0 */
+#if FW_VERSION >= 102
+    GameItemDetail detailA0;    /* +0xA0 */
+#endif
+    GameSfoInfo info;       /* +0xA0, 1.02 and later: +0xF8 */
 };
 }
 #endif
@@ -740,7 +746,7 @@ public:
     static const char *WidgetType();
     void SetLabelAlpha(float alpha, float time, float delay);
     void SetOtherItemAlpha(float alpha, float time, float delay);
-    int ItemScale(int item, const vec4 &scale, float time, float delay);
+    void ItemScale(int item, const vec4 &scale, float time, float delay);
     void FocusOut(float time);
     void FocusIn(float time);
     void DeleteItem(int item, float time);
@@ -751,6 +757,8 @@ public:
     void BlinkStart(float delay);
     void BlinkEnd(float delay);
     void IconMove(int item, const vec4 &pos, float time, float delay, bool flag);
+    void InfoEnter(float time, float delay);
+    void InfoExit(float time, float delay);
     void IconSize(int item, const vec4 &size, float time, float delay);
     /* the focused item, -1 when the list is empty */
     s32 GetFocus() const { return unk330 != 0 ? unk33C : -1; }
@@ -1037,11 +1045,13 @@ extern s32 D_00010E80;
 extern const float D_00010EA8;
 extern const char D_00010FBC[];
 extern const char D_00010FE4[];
+extern const char D_00011140[]; /* "tex_loading_focus" */
 extern const char D_00011378[];
 extern const char D_000113BC[];
 extern const char D_00011C6C[];
 #ifdef __cplusplus
 extern const paf::EventFunctionEntry D_000113E8[];
+extern const char D_00011404[]; /* "msgshare_corrupted_data" */
 extern const paf::EventFunctionEntry D_00011AE8_v102[];
 extern const paf::EventFunctionEntry D_00011EF8[];
 extern const paf::EventFunctionEntry D_000127D8[];
@@ -1056,10 +1066,8 @@ extern u8 D_00012910[];
 extern void *D_00011D98;
 extern void *D_00012188;
 extern void *D_00012A78;
-extern s32 D_000120E4;
-extern s32 D_000129D4;
 extern M2C_UNK D_00011530;
-extern u8 D_0001153C;
+extern bool D_0001153C;
 extern func_ptr D_00011564[];
 #ifdef __cplusplus
 extern Class_00012158 D_0001157C;
@@ -1094,7 +1102,7 @@ extern paf::PhXmList *D_00011674_v100;
 #endif
 extern s32 D_00011678;
 extern s32 D_0001167C;
-extern u8 D_00011680;
+extern bool D_00011680;
 extern s32 D_00011684;
 #ifdef __cplusplus
 extern paf::PhWidget *D_00011688_v100;
@@ -1128,6 +1136,7 @@ extern s32 D_000116CC;
 extern s32 D_000116D0;
 extern void *D_000116D4;
 extern GameItem **D_000116D8_v100;
+extern const char D_000116E4[]; /* "snd_decide" */
 extern s32 D_000116F8;
 extern s32 D_000116FC;
 extern s32 D_00011710;
@@ -1142,7 +1151,10 @@ extern const char D_000119F8[];
 extern const char D_00011A08[];
 extern const char D_00011A18[];
 extern const char D_00011A28[];
+extern const char D_00011A28_v102[]; /* "%s" */
+extern const char D_00011A2C[]; /* "UPDATE" */
 extern const char D_00011A30[];
+extern const char D_00011A34[]; /* "EBOOT.PBP" */
 extern const char D_00011A3C[];
 extern const char D_00011A4C[];
 extern M2C_UNK D_00011AC8;
@@ -1209,11 +1221,17 @@ extern s32 D_00012A64;
 extern s32 D_00012A70;
 extern s32 D_00012A74;
 extern s32 D_00011DB4;
-extern u8 D_000121A9;
-extern u8 D_00012A99;
+extern const char D_00011E08[]; /* "tex_loading_focus" */
+extern const char D_00011F94[]; /* "snd_decide" */
+extern bool D_000121A9;
+extern const char D_0001271C[]; /* "%s" */
+extern const char D_00012720[]; /* "UPDATE" */
+extern const char D_00012728[]; /* "EBOOT.PBP" */
+extern bool D_00012A99;
 extern s32 D_00012A80;
-extern u8 D_00012A98;
+extern bool D_00012A98;
 extern s32 D_00012AC8;
+extern s32 D_00012AEC; /* the UI language */
 extern s32 D_00012AF4;
 extern M2C_UNK D_00013F64;
 extern s32 D_00014340;
@@ -1365,6 +1383,8 @@ void func_00001374(M2C_UNK **arg0);
 #endif
 void func_000013BC(M2C_UNK **arg0);
 s32 func_000014BC(GameLoadJob *job, s32 jobId);
+s32 func_00001274(GameLoadJob *job, s32 jobId);
+s32 func_00001278(GameLoadJob *job, s32 jobId);
 #ifdef __cplusplus
 void func_00001614(s32 canceled, GameListEntry *e, s32 a2, s32 err);
 #endif
@@ -1373,7 +1393,9 @@ void func_00001730(s32 arg0);
 s32 func_0000179C(void);
 #ifdef __cplusplus
 s32 func_00001CC8(GameListEntry *e, s32 jobId);
+s32 func_00001C4C(GameListEntry *e, s32 jobId);
 void func_00002104(s32 canceled, GameListEntry *e, s32 a2, s32 err);
+void func_00001D9C(s32 canceled, GameListEntry *e, s32 a2, s32 err);
 #endif
 #ifdef __cplusplus
 void func_00002640(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
@@ -1503,6 +1525,7 @@ void func_000058F8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00005978(void);
 void func_000059D4(s32 mode);
 void func_00005A78(void);
+void func_00005D34(void);
 #ifdef __cplusplus
 void func_00005B04(paf::PhWidget *w);
 #endif
@@ -1512,10 +1535,8 @@ void func_00005DBC(void);
 void func_00005E1C(s32 arg0);
 void *func_00005E88(void **arg0);
 void func_00006030(paf::View *arg0);
-s32 func_0000606C(s32, s32);
 void func_000060EC(void);
 void func_0000610C(void);
-void func_0000612C(GpPageMgr *arg0);
 void func_000062D4(void);
 void func_000062F0(s32 arg0, const char *s);
 void func_00006330(Class_00011F38 *mgr, s32 id);
@@ -1610,6 +1631,10 @@ void func_0000786C(GpPageMgr *arg0, s32 arg1);
 s32 func_000078EC(s32 mode);
 s32 func_0000797C(void *p);
 s32 func_0000799C(void *sfo, GameSfoInfo *out);
+s32 func_00008AB0(void *sfo, s32 type, GameSfoInfo *out);
+#if FW_VERSION == 102
+void func_00000544(void);
+#endif
 #ifdef __cplusplus
 s32 func_00006C00(paf::SurfaceRCPtr<paf::Surface> *out, const VStr &path);
 #endif
@@ -1761,6 +1786,10 @@ s32 sceIoDclose(SceUID fd);
 s32 sceIoDevctl(const char *dev, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
 SceUID sceIoDopen(const char *path);
 s32 sceIoDread(SceUID fd, SceIoDirent *ent);
+char *func_000107C0_v103(const char *s, int c);
+char *sce_paf_private_strrchr(const char *s, int c);
+s32 func_00001110(const char *path, u32 cluster);
+s32 func_000010F0(const char *path, u32 cluster);
 s32 sceIoGetstat(const char *path, SceIoStat *st);
 s32 sceIoIoctl(SceUID fd, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);
 s64 sceIoLseek(SceUID fd, s64 offset, s32 whence);
@@ -1820,7 +1849,7 @@ s32 sce_paf_private_wcslen(const u16 *s);
 s32 vsh_7DA81064(s32 a, s32 b);
 s32 vsh_80FB409B(void);
 s32 vsh_A3C7DF11(s32 a, s32 b, s32 c, s32 d);
-s32 vsh_B55C095C(const char *path);
+void vsh_B55C095C(const char *path);
 s32 vsh_C0CCA5B1(const char *path);
 s32 vsh_EF3DAF7D(const void *sfo, s32 *out, s32 size, const void *data);
 s32 vsh_F1A72B42(const char *path);
@@ -1828,6 +1857,53 @@ s32 vsh_FDEE4109(void);
 
 #ifdef __cplusplus
 }
+#endif
+
+#if FW_VERSION < 201
+/* the parental lock level, the media state of the last scan and "a scan was done" */
+#if FW_VERSION == 100
+extern s32 D_000115CC;
+extern s32 D_000115D0;
+extern s32 D_000115D4;
+#define GP_LOCK_LEVEL D_000115CC
+#define GP_LAST_MEDIA D_000115D0
+#define GP_SCANNED D_000115D4
+#elif FW_VERSION == 102
+extern s32 D_00011CEC;
+extern s32 D_000115D0;
+extern s32 D_000115D4;
+#define GP_LOCK_LEVEL D_00011CEC
+#define GP_LAST_MEDIA D_000115D0
+#define GP_SCANNED D_000115D4
+#elif FW_VERSION == 103
+extern s32 D_000120DC;
+extern s32 D_000120E0;
+extern s32 D_000120E4;
+extern u32 D_00012194;
+extern u32 D_00012198;
+extern "C++" { namespace vsh { s32 GetMsInfo(u32 *, u32 *, u32 *, u32 *); } }
+#define GP_LOCK_LEVEL D_000120DC
+#define GP_LAST_MEDIA D_000120E0
+#define GP_SCANNED D_000120E4
+#elif FW_VERSION < 152
+extern s32 D_000129CC;
+extern s32 D_000129D0;
+extern s32 D_000115D4;
+extern u32 D_00012A84;
+extern u32 D_00012A88;
+#define GP_LOCK_LEVEL D_000129CC
+#define GP_LAST_MEDIA D_000129D0
+#define GP_SCANNED D_000115D4
+#else
+extern s32 D_000129AC;
+extern s32 D_000129B0;
+extern s32 D_000129D4;
+extern u32 D_00012A64_v152;
+extern u32 D_00012A68_v152;
+#define GP_LOCK_LEVEL D_000129AC
+#define GP_LAST_MEDIA D_000129B0
+#define GP_SCANNED D_000129D4
+#endif
 #endif
 
 #endif

@@ -5,6 +5,391 @@
 #include "m2c_macros.h"
 #include "video_common.h"
 
+/* class layouts: fields moved by -12 bytes from FW 103 on */
+#if FW_VERSION >= 103
+#define LAYOUT_103_M12 (-12)
+#else
+#define LAYOUT_103_M12 (0)
+#endif
+
+/* class layouts: fields moved by -200 bytes from FW 103 on */
+#if FW_VERSION >= 103
+#define LAYOUT_103_M200 (-200)
+#else
+#define LAYOUT_103_M200 (0)
+#endif
+
+/* class layouts: fields moved by -4 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_M4 (-4)
+#else
+#define LAYOUT_103_M4 0
+#endif
+
+/* class layouts: fields moved by -8 bytes from FW 103 on */
+#if FW_VERSION >= 103
+#define LAYOUT_103_M8 (-8)
+#else
+#define LAYOUT_103_M8 (0)
+#endif
+
+/* class layouts: fields moved by 12 bytes from FW 103 on */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P12 (12)
+#else
+#define LAYOUT_103_P12 (0)
+#endif
+
+/* class layouts: fields moved by 120 bytes from FW 103 on */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P120 (120)
+#else
+#define LAYOUT_103_P120 (0)
+#endif
+
+/* class layouts: fields moved by 13 bytes from FW 103 on */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P13 (13)
+#else
+#define LAYOUT_103_P13 (0)
+#endif
+
+/* class layouts: fields moved by 16 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P16 (16)
+#else
+#define LAYOUT_103_P16 0
+#endif
+
+/* class layouts: fields moved by 1744 bytes from FW 103 on */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P1744 (1744)
+#else
+#define LAYOUT_103_P1744 (0)
+#endif
+
+/* class layouts: fields moved by 20 bytes from FW 103 on */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P20 (20)
+#else
+#define LAYOUT_103_P20 (0)
+#endif
+
+/* class layouts: fields moved by 24 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P24 (24)
+#else
+#define LAYOUT_103_P24 0
+#endif
+
+/* class layouts: fields moved by 32 bytes from FW 103 on */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P32 (32)
+#else
+#define LAYOUT_103_P32 (0)
+#endif
+
+/* class layouts: fields moved by 36 bytes from FW 103 on */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P36 (36)
+#else
+#define LAYOUT_103_P36 (0)
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 103 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P4 (4)
+#else
+#define LAYOUT_103_P4 0
+#endif
+
+/* class layouts: fields moved by 40 bytes from FW 103 on */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P40 (40)
+#else
+#define LAYOUT_103_P40 (0)
+#endif
+
+/* class layouts: fields moved by 56 bytes from FW 103 on */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P56 (56)
+#else
+#define LAYOUT_103_P56 (0)
+#endif
+
+/* class layouts: fields moved by 60 bytes from FW 103 on */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P60 (60)
+#else
+#define LAYOUT_103_P60 (0)
+#endif
+
+/* class layouts: fields moved by 8 bytes from FW 103 on */
+#if FW_VERSION >= 103
+#define LAYOUT_103_P8 (8)
+#else
+#define LAYOUT_103_P8 (0)
+#endif
+
+/* class layouts: fields moved by -12 bytes from FW 150 on */
+#if FW_VERSION >= 150
+#define LAYOUT_150_M12 (-12)
+#else
+#define LAYOUT_150_M12 (0)
+#endif
+
+/* class layouts: fields moved by -120 bytes from FW 150 on */
+#if FW_VERSION >= 150
+#define LAYOUT_150_M120 (-120)
+#else
+#define LAYOUT_150_M120 (0)
+#endif
+
+/* class layouts: fields moved by -13 bytes from FW 150 on */
+#if FW_VERSION >= 150
+#define LAYOUT_150_M13 (-13)
+#else
+#define LAYOUT_150_M13 (0)
+#endif
+
+/* class layouts: fields moved by -16 bytes from FW 150 on */
+#if FW_VERSION >= 150
+#define LAYOUT_150_M16 (-16)
+#else
+#define LAYOUT_150_M16 (0)
+#endif
+
+/* class layouts: fields moved by -1744 bytes from FW 150 on */
+#if FW_VERSION >= 150
+#define LAYOUT_150_M1744 (-1744)
+#else
+#define LAYOUT_150_M1744 (0)
+#endif
+
+/* class layouts: fields moved by -20 bytes from FW 150 on */
+#if FW_VERSION >= 150
+#define LAYOUT_150_M20 (-20)
+#else
+#define LAYOUT_150_M20 (0)
+#endif
+
+/* class layouts: fields moved by -24 bytes from FW 150 on */
+#if FW_VERSION >= 150
+#define LAYOUT_150_M24 (-24)
+#else
+#define LAYOUT_150_M24 (0)
+#endif
+
+/* class layouts: fields moved by -32 bytes from FW 150 on */
+#if FW_VERSION >= 150
+#define LAYOUT_150_M32 (-32)
+#else
+#define LAYOUT_150_M32 (0)
+#endif
+
+/* class layouts: fields moved by -36 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_M36 (-36)
+#else
+#define LAYOUT_150_M36 0
+#endif
+
+/* class layouts: fields moved by -4 bytes from FW 150 on */
+#if FW_VERSION >= 150
+#define LAYOUT_150_M4 (-4)
+#else
+#define LAYOUT_150_M4 (0)
+#endif
+
+/* class layouts: fields moved by -40 bytes from FW 150 on */
+#if FW_VERSION >= 150
+#define LAYOUT_150_M40 (-40)
+#else
+#define LAYOUT_150_M40 (0)
+#endif
+
+/* class layouts: fields moved by -56 bytes from FW 150 on */
+#if FW_VERSION >= 150
+#define LAYOUT_150_M56 (-56)
+#else
+#define LAYOUT_150_M56 (0)
+#endif
+
+/* class layouts: fields moved by -8 bytes from FW 150 on */
+#if FW_VERSION >= 150
+#define LAYOUT_150_M8 (-8)
+#else
+#define LAYOUT_150_M8 (0)
+#endif
+
+/* class layouts: fields moved by 12 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P12 (12)
+#else
+#define LAYOUT_150_P12 0
+#endif
+
+/* class layouts: fields moved by 132 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P132 (132)
+#else
+#define LAYOUT_150_P132 0
+#endif
+
+/* class layouts: fields moved by 16 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P16 (16)
+#else
+#define LAYOUT_150_P16 0
+#endif
+
+/* class layouts: fields moved by 200 bytes from FW 150 on */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P200 (200)
+#else
+#define LAYOUT_150_P200 (0)
+#endif
+
+/* class layouts: fields moved by 2096 bytes from FW 150 on */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P2096 (2096)
+#else
+#define LAYOUT_150_P2096 (0)
+#endif
+
+/* class layouts: fields moved by 24 bytes from FW 150 on */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P24 (24)
+#else
+#define LAYOUT_150_P24 (0)
+#endif
+
+/* class layouts: fields moved by 352 bytes from FW 150 on */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P352 (352)
+#else
+#define LAYOUT_150_P352 (0)
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P4 (4)
+#else
+#define LAYOUT_150_P4 0
+#endif
+
+/* class layouts: fields moved by 8 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P8 (8)
+#else
+#define LAYOUT_150_P8 0
+#endif
+
+/* class layouts: fields moved by 80 bytes from FW 150 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P80 (80)
+#else
+#define LAYOUT_150_P80 0
+#endif
+
+/* class layouts: fields moved by 960 bytes from FW 150 on */
+#if FW_VERSION >= 150
+#define LAYOUT_150_P960 (960)
+#else
+#define LAYOUT_150_P960 (0)
+#endif
+
+/* class layouts: fields moved by -2096 bytes from FW 152 on */
+#if FW_VERSION >= 152
+#define LAYOUT_152_M2096 (-2096)
+#else
+#define LAYOUT_152_M2096 (0)
+#endif
+
+/* class layouts: fields moved by -960 bytes from FW 152 on */
+#if FW_VERSION >= 152
+#define LAYOUT_152_M960 (-960)
+#else
+#define LAYOUT_152_M960 (0)
+#endif
+
+/* class layouts: fields moved by 4 bytes from FW 201 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 201
+#define LAYOUT_201_P4 (4)
+#else
+#define LAYOUT_201_P4 0
+#endif
+
+/* class layouts: fields moved by 48 bytes from FW 201 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 201
+#define LAYOUT_201_P48 (48)
+#else
+#define LAYOUT_201_P48 0
+#endif
+
+/* class layouts: fields moved by 8 bytes from FW 201 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 201
+#define LAYOUT_201_P8 (8)
+#else
+#define LAYOUT_201_P8 0
+#endif
+
+/* class layouts: fields moved by 592 bytes from FW 250 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 250
+#define LAYOUT_250_P592 (592)
+#else
+#define LAYOUT_250_P592 0
+#endif
+
+/* class layouts: fields moved by 608 bytes from FW 250 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 250
+#define LAYOUT_250_P608 (608)
+#else
+#define LAYOUT_250_P608 0
+#endif
+
+/* class layouts: fields moved by -4 bytes from FW 260 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 260
+#define LAYOUT_260_M4 (-4)
+#else
+#define LAYOUT_260_M4 0
+#endif
+
+/* class layouts: fields moved by 40 bytes from FW 260 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 260
+#define LAYOUT_260_P40 (40)
+#else
+#define LAYOUT_260_P40 0
+#endif
+
+/* class layouts: fields moved by 48 bytes from FW 260 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 260
+#define LAYOUT_260_P48 (48)
+#else
+#define LAYOUT_260_P48 0
+#endif
+
+/* class layouts: fields moved by 608 bytes from FW 260 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 260
+#define LAYOUT_260_P608 (608)
+#else
+#define LAYOUT_260_P608 0
+#endif
+
+/* class layouts: fields moved by 612 bytes from FW 260 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 260
+#define LAYOUT_260_P612 (612)
+#else
+#define LAYOUT_260_P612 0
+#endif
+
+/* class layouts: fields moved by 8 bytes from FW 260 on (per-function offsets; classes not identified) */
+#if FW_VERSION >= 260
+#define LAYOUT_260_P8 (8)
+#else
+#define LAYOUT_260_P8 0
+#endif
+
 typedef struct Mp4TrackSlot {
     s32 unk0[3];
     s32 unkC[3];
@@ -382,9 +767,9 @@ public:
     s32 Method_27EE4();         /* the player is MsvPlayer: same function as MsvPlayer::Method_27EE4 */
     u8 unk0[0x14];
     CMsgQue que;
-    u8 unk38[0xC];
+    u8 unk38[0xC + LAYOUT_103_P4];
     CMutex mutex;
-    u8 pad4C[0x18];
+    u8 pad4C[0x18 + LAYOUT_103_P12 + LAYOUT_150_M12];
     s32 unk64;
 };
 
@@ -1241,6 +1626,9 @@ public:
     volatile u32 m70;
     volatile u32 m74;
     volatile u32 m78;
+#if FW_VERSION >= 103
+    u8 pad_m7C_103[4];
+#endif
     AvOutBlock *m7C;
     AvOutBlock *m80;
     AvOutBlock **m84;
@@ -1864,6 +2252,9 @@ public:
     vec4 c4F0;
     s32 m500;
     s32 m504;
+#if FW_VERSION >= 150
+    u8 pad_b508_150[4];
+#endif
     u8 b508;
     bool b509;
     u8 pad50A[2];
@@ -2173,160 +2564,6 @@ public:
 };
 #endif
 
-/* class layouts: fields moved by -4 bytes from FW 103 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 103
-#define LAYOUT_103_M4 (-4)
-#else
-#define LAYOUT_103_M4 0
-#endif
-
-/* class layouts: fields moved by 16 bytes from FW 103 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 103
-#define LAYOUT_103_P16 (16)
-#else
-#define LAYOUT_103_P16 0
-#endif
-
-/* class layouts: fields moved by 24 bytes from FW 103 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 103
-#define LAYOUT_103_P24 (24)
-#else
-#define LAYOUT_103_P24 0
-#endif
-
-/* class layouts: fields moved by 4 bytes from FW 103 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 103
-#define LAYOUT_103_P4 (4)
-#else
-#define LAYOUT_103_P4 0
-#endif
-
-/* class layouts: fields moved by -36 bytes from FW 150 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 150
-#define LAYOUT_150_M36 (-36)
-#else
-#define LAYOUT_150_M36 0
-#endif
-
-/* class layouts: fields moved by 12 bytes from FW 150 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 150
-#define LAYOUT_150_P12 (12)
-#else
-#define LAYOUT_150_P12 0
-#endif
-
-/* class layouts: fields moved by 132 bytes from FW 150 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 150
-#define LAYOUT_150_P132 (132)
-#else
-#define LAYOUT_150_P132 0
-#endif
-
-/* class layouts: fields moved by 16 bytes from FW 150 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 150
-#define LAYOUT_150_P16 (16)
-#else
-#define LAYOUT_150_P16 0
-#endif
-
-/* class layouts: fields moved by 4 bytes from FW 150 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 150
-#define LAYOUT_150_P4 (4)
-#else
-#define LAYOUT_150_P4 0
-#endif
-
-/* class layouts: fields moved by 8 bytes from FW 150 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 150
-#define LAYOUT_150_P8 (8)
-#else
-#define LAYOUT_150_P8 0
-#endif
-
-/* class layouts: fields moved by 80 bytes from FW 150 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 150
-#define LAYOUT_150_P80 (80)
-#else
-#define LAYOUT_150_P80 0
-#endif
-
-/* class layouts: fields moved by 4 bytes from FW 201 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 201
-#define LAYOUT_201_P4 (4)
-#else
-#define LAYOUT_201_P4 0
-#endif
-
-/* class layouts: fields moved by 48 bytes from FW 201 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 201
-#define LAYOUT_201_P48 (48)
-#else
-#define LAYOUT_201_P48 0
-#endif
-
-/* class layouts: fields moved by 8 bytes from FW 201 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 201
-#define LAYOUT_201_P8 (8)
-#else
-#define LAYOUT_201_P8 0
-#endif
-
-/* class layouts: fields moved by 592 bytes from FW 250 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 250
-#define LAYOUT_250_P592 (592)
-#else
-#define LAYOUT_250_P592 0
-#endif
-
-/* class layouts: fields moved by 608 bytes from FW 250 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 250
-#define LAYOUT_250_P608 (608)
-#else
-#define LAYOUT_250_P608 0
-#endif
-
-/* class layouts: fields moved by -4 bytes from FW 260 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 260
-#define LAYOUT_260_M4 (-4)
-#else
-#define LAYOUT_260_M4 0
-#endif
-
-/* class layouts: fields moved by 40 bytes from FW 260 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 260
-#define LAYOUT_260_P40 (40)
-#else
-#define LAYOUT_260_P40 0
-#endif
-
-/* class layouts: fields moved by 48 bytes from FW 260 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 260
-#define LAYOUT_260_P48 (48)
-#else
-#define LAYOUT_260_P48 0
-#endif
-
-/* class layouts: fields moved by 608 bytes from FW 260 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 260
-#define LAYOUT_260_P608 (608)
-#else
-#define LAYOUT_260_P608 0
-#endif
-
-/* class layouts: fields moved by 612 bytes from FW 260 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 260
-#define LAYOUT_260_P612 (612)
-#else
-#define LAYOUT_260_P612 0
-#endif
-
-/* class layouts: fields moved by 8 bytes from FW 260 on (per-function offsets; classes not identified) */
-#if FW_VERSION >= 260
-#define LAYOUT_260_P8 (8)
-#else
-#define LAYOUT_260_P8 0
-#endif
-
 /* The module's classes start with a paf base object (a secondary base or the class's own fields follow it):
    0x38 bytes in 1.00, 0x3C from 1.03 on. */
 #if FW_VERSION == 100
@@ -2397,7 +2634,7 @@ typedef struct VideoSlotC {
 } VideoSlotC;
 
 typedef struct VideoCoreEngine {
-    u8 pad0[0x764];
+    u8 pad0[0x764 + LAYOUT_103_M12 + LAYOUT_150_P12];
     void *unk764;
     s32 *unk768;
     u8 pad76C[0xC];
@@ -2415,12 +2652,12 @@ typedef struct VideoCoreBuf {
 } VideoCoreBuf;
 
 typedef struct VideoCoreFlag {
-    u8 pad0[0x858 + LAYOUT_250_P608];
+    u8 pad0[0x858 + LAYOUT_250_P608 + LAYOUT_103_M12 + LAYOUT_150_P12];
     s8 unk858;
 } VideoCoreFlag;
 
 typedef struct VideoCoreSlots {
-    u8 pad0[0x934];
+    u8 pad0[0x934 + LAYOUT_103_P120 + LAYOUT_150_M120];
     s32 unk934;
 #if FW_VERSION >= 150
     u8 pad938[LAYOUT_150_P132 + LAYOUT_260_P612];
@@ -2429,12 +2666,12 @@ typedef struct VideoCoreSlots {
 } VideoCoreSlots;
 
 typedef struct VideoCoreStatus {
-    u8 pad0[0x99C + LAYOUT_260_P608];
+    u8 pad0[0x99C + LAYOUT_260_P608 + LAYOUT_103_M12 + LAYOUT_150_P12];
     s32 unk99C;
 } VideoCoreStatus;
 
 typedef struct VideoCoreState {
-    u8 pad0[0x9B8];
+    u8 pad0[0x9B8 + LAYOUT_103_M200 + LAYOUT_150_P200];
     s32 unk9B8;
     u8 pad9BC[0x28];
     s32 unk9E4;
@@ -2494,12 +2731,12 @@ typedef struct VideoPafBase {
 } VideoPafBase;
 
 typedef struct VideoWorker13C {
-    u8 pad0[0x13C + LAYOUT_150_P12];
+    u8 pad0[0x13C + LAYOUT_150_P12 + LAYOUT_103_P20 + LAYOUT_150_M20];
     s32 unk13C;
 } VideoWorker13C;
 
 typedef struct VideoListHead {
-    u8 pad0[0x5C];
+    u8 pad0[0x5C + LAYOUT_103_P4 + LAYOUT_150_M4];
     void *h5C;
     void *h60;
     u8 pad64[4];
@@ -2517,7 +2754,7 @@ typedef struct VideoListHead {
 } VideoListHead;
 
 typedef struct VideoNodeNext {
-    u8 pad0[0x14];
+    u8 pad0[0x14 + LAYOUT_103_M8 + LAYOUT_150_P8];
     struct VideoNodeNext *n14;
     struct VideoNodeNext *n18;
     u8 pad1C[4];

@@ -98,7 +98,7 @@ void func_00011294(SuStateObj *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 // symbol: func_00011308
 #endif
 
