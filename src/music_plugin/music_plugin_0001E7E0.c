@@ -424,7 +424,11 @@ struct Obj1D1F4 {
 };
 
 struct Evt1D1F4 {
+#if FW_VERSION < 150
     u8 pad[0x58];
+#else
+    u8 pad[0x5C];
+#endif
     s32 type;
 };
 
@@ -1883,7 +1887,26 @@ s32 func_0001EA14(s32 a0, s32 a1, s32 a2) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 func_0001EA14(s32 a0, s32 a1, s32 a2, s32 a3) {
+    u8 buf[0x100];
+    s32 off;
+    s32 ret;
+
+    ret = func_0001E668();
+    if (ret == 0) {
+        off = 0;
+        func_0001E62C(buf, a0, &off, 4);
+        func_0001E62C(buf, a1, &off, 4);
+        func_0001E62C(buf, a2, &off, 4);
+        func_0001E62C(buf, a3, &off, 4);
+        ret = func_0001F18C(0x3, 0, off, buf);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001EA14);
 #endif
 

@@ -6,6 +6,42 @@
 #include "likely.h"
 #include "music_common.h"
 
+/* 1.00 -> later firmware differences of single functions */
+#if FW_VERSION == 100
+#define MU_CODEC_TYPE 0x1001
+#define MU_SEEK_MODE(m) (m)         /* the seek modes start at 1 from 1.03 */
+#define MU_46AB4_READER 0x6C
+/* thread priorities and buffers of the OMA player (names inferred) */
+#define MU_READER_PRIORITY 0x28
+#define MU_DECODER_PRIORITY 0x1E
+#define MU_PIPE_PRIORITY 0x14
+#define MU_RING_SIZE 0x1000
+#define MU_RING_COUNT 8
+#define MU_AUDIO_COUNT 8
+#else
+#define MU_CODEC_TYPE 0x1000
+#define MU_SEEK_MODE(m) ((m) + 1)
+#define MU_46AB4_READER 0x68
+#define MU_READER_PRIORITY 0x19
+#define MU_DECODER_PRIORITY 0x14
+#define MU_PIPE_PRIORITY 0x1E
+#define MU_RING_SIZE 0x800
+#define MU_RING_COUNT 2
+#define MU_AUDIO_COUNT 0x10
+#endif
+#if FW_VERSION == 103
+#define MU_VIEW_RESOURCE res54      /* paf::View is 4 bytes longer from 1.03 */
+#else
+#define MU_VIEW_RESOURCE resource
+#endif
+#if FW_VERSION < 150
+#define MU_SUB19E44_SIZE 0xA0
+#define MU_BOX_3C010 3
+#else
+#define MU_SUB19E44_SIZE 0xA4
+#define MU_BOX_3C010 0xF0
+#endif
+
 typedef struct MusicFlagObj {
     s32 unk00;
     u8 unk04;
@@ -37,10 +73,14 @@ typedef struct MusicIoBuf4000 {
 } MusicIoBuf4000;
 
 typedef struct MusicIoBuf8000 {
+#if FW_VERSION == 100
     u8 pad0[0x8004];
+#else
+    u8 pad0[0x20004];       /* the fields below are 0x18000 further on */
+#endif
     s32 unk8004;
     u8 pad8008[0x10];
-    s32 fd;
+    volatile s32 fd;
     s32 unk801C;
 } MusicIoBuf8000;
 
@@ -93,7 +133,13 @@ typedef struct MusicReadReq {
 } MusicReadReq;
 
 typedef struct MusicFileObj {
+#if FW_VERSION == 100
     u8 pad0[0x84];
+#elif FW_VERSION == 103
+    u8 pad0[0x88];
+#else
+    u8 pad0[0x8C];
+#endif
     char *path;
 } MusicFileObj;
 
@@ -406,6 +452,9 @@ public:
     Class_0005D078 *unk9C;
     Class_0005D078 *unkA0;
     Class_0005D078 *unkA4;
+#if FW_VERSION >= 103
+    s32 unkA8;
+#endif
     Class_0005DFA0();
     virtual ~Class_0005DFA0();
 #if FW_VERSION <= 152
@@ -1053,6 +1102,13 @@ public:
 class Class_0005F658 : public Class_0005FD70 {
 public:
     char *m3uPath; /* the playlist file of the folder, if there is one */
+#if FW_VERSION >= 103 && FW_VERSION <= 152
+    s32 unk88;
+    s32 unk8C;
+#if FW_VERSION >= 150
+    s32 unk90;
+#endif
+#endif
     Class_0005F658();
     virtual ~Class_0005F658();
     s32 Method_3C814(s32 flags);
@@ -3410,6 +3466,9 @@ typedef struct MusicEngineState {
     s32 unk54;
     s32 unk58;
     s32 unk5C;
+#if FW_VERSION >= 103
+    s32 unk60;
+#endif
 } MusicEngineState;
 
 /* creation parameters of the OS-layer event flags / semaphores */
@@ -5700,7 +5759,7 @@ void func_00001250(void);
 void func_00001270(void);
 void func_000012F0(void *arg0, const u16 *arg1);
 void func_00001310(s32 arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00001340(s32 arg0, s32 arg1);
 #else
 void func_00001340(s32 arg0, s32 arg1);
@@ -5817,19 +5876,33 @@ struct Self168F8;
 struct Obj168F8;
 s32 func_000168F8(struct Self168F8 *, struct Obj168F8 *, s32);
 s32 func_00016CEC(s32 arg0, s32 arg1);
+#if FW_VERSION == 100 || FW_VERSION >= 201
 s32 func_00016DC8(s32 arg0, s32 arg1);
+#else
+s32 func_00016DC8(s32 arg0, s32 arg1, u8 arg2);
+#endif
 struct Obj17104;
 s32 func_00017104(s32, struct Obj17104 *);
 s32 func_000171A8(s32, struct Obj_171A8 *arg1, s32);
+#if FW_VERSION == 100 || FW_VERSION >= 152
 s32 func_0001744C(s32, struct List1744C *obj, s32);
+#else
+s32 func_0001744C(void *, s32, s32);
+#endif
 s32 func_000174E0(s32, s32);
 s32 func_00016E18(s32, s32, s32);
 s32 func_00017BA8(s32 arg0, s32 arg1);
 s32 func_00017BC4(s32, s32, s32);
 s32 func_00017C30(s32, s32, s32);
+#if FW_VERSION == 152
+s32 func_00017C64(s32, void *);
+#endif
 void func_00017CF0(s32 arg0, s32 arg1);
 void func_00017D0C(s32 arg0, s32 arg1);
 void func_00017D58(s32 arg0, s32 arg1, u8 arg2);
+#if FW_VERSION == 150
+s32 func_00017D60(s32, void *);
+#endif
 void func_00017D88(s32 arg0, s32 arg1);
 void func_00017DA4(s32 arg0, s32 arg1);
 void func_00017DC0(s32 arg0, s32 arg1);
@@ -5863,6 +5936,9 @@ s32 func_00018CB4(void);
 #endif
 void func_00018DD8(s32 arg0, s32 arg1);
 void func_00018ED4(s32 arg0, s32 arg1);
+#if FW_VERSION == 103
+s32 func_00018FB0(s32, void *);
+#endif
 void func_000191B4(s32 **arg0);
 void func_000191C4(s32 **arg0);
 s32 func_000191C8(s32, s32);
@@ -6006,7 +6082,11 @@ s32 func_0001E8C0(s32 a0);
 s32 func_0001E91C(s32 a0);
 s32 func_0001E978(s32 a0);
 s32 func_0001E9D4(void);
+#if FW_VERSION == 100
 s32 func_0001EA14(s32 a0, s32 a1, s32 a2);
+#else
+s32 func_0001EA14(s32 a0, s32 a1, s32 a2, s32 a3);
+#endif
 s32 func_0001EAB0(s32 a0, s32 a1, s32 a2);
 void func_0001EAB4(s32 arg0);
 void func_0001EB00(s32 arg0);
@@ -7413,6 +7493,9 @@ s32 func_00058CC0(void);
 void func_00058CC8(void);
 void func_00058EE4(MusicMainObj *arg0, MusicMainObj *arg1);
 #if FW_VERSION == 103
+void func_00058FF4(void *, s32, s32, s32);
+#endif
+#if FW_VERSION == 103
 u8 *func_000590E4(void *, u32, u32, u32, s32 *);
 #endif
 s32 func_00059188(s32 arg0);
@@ -7423,6 +7506,12 @@ s32 func_000596A4(s32, s32);
 s32 func_000599EC(s32, s32);
 s32 func_00059C14(s32);
 s32 func_00059C98(s32);
+#if FW_VERSION == 152
+void func_0005A4B4(void *, s32, s32, s32);
+#endif
+#if FW_VERSION == 150
+void func_0005AB0C(void *, s32, s32, s32);
+#endif
 s32 func_0005BED4(s32, s32);
 s32 func_0005C5C4(s32, s32);
 s32 func_0005C8DC(s32);

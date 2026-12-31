@@ -273,6 +273,17 @@ struct V16_16088 {
     s32 err;
 };
 
+/* the value of the surface cache's map (func_000183F0 returns it by key); index 1: for a set flag */
+struct SurfCacheEntry {
+#if FW_VERSION == 100
+    u8 unk0[0x1C];
+#else
+    u8 unk0[0xC];
+#endif
+    s32 size[2];                                /* bytes, or an error */
+    paf::SurfaceRCPtr<paf::Surface> surface[2];
+};
+
 struct Self16088 {
     u8 pad0[0xC];
     u8 map[0x82C - 0xC];
@@ -292,7 +303,25 @@ struct Surf16088 {
 extern "C" s32 func_00017304(Self16088 *, s32, s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 103
+extern "C" s32 func_00015BAC(s32 arg0, s32 arg1, u8 arg2) {
+    s32 k = arg1;
+    s32 r;
+    if (func_00016CEC(arg0, arg1) != 0) {
+        return -4;
+    }
+    if (arg2) {
+        r = *(s32 *)(func_000183F0((u8 *)arg0 + 0xC, &k) + 0x10);
+    } else {
+        r = *(s32 *)(func_000183F0((u8 *)arg0 + 0xC, &k) + 0xC);
+    }
+    return r;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_00015C1C);
+#endif
+
+#if FW_VERSION < 150
 s32 Self16088::Method_16088(s32 key, const V16_16088 &info_, u8 flag) {
     V16_16088 info = info_;
     s32 r = func_00016CEC((s32) this, key);
@@ -342,15 +371,17 @@ s32 Self16088::Method_16088(s32 key, const V16_16088 &info_, u8 flag) {
         delete img;
     }
     if (flag) {
-        *(s32 *) (func_000183F0(this->map, &key) + 0x20) = status;
-        *(paf::SurfaceRCPtr<paf::Surface> *) (func_000183F0(this->map, &key) + 0x28) = sp.ptr;
+        ((SurfCacheEntry *) func_000183F0(this->map, &key))->size[1] = status;
+        ((SurfCacheEntry *) func_000183F0(this->map, &key))->surface[1] = sp.ptr;
     } else {
-        *(s32 *) (func_000183F0(this->map, &key) + 0x1C) = status;
-        *(paf::SurfaceRCPtr<paf::Surface> *) (func_000183F0(this->map, &key) + 0x24) = sp.ptr;
+        ((SurfCacheEntry *) func_000183F0(this->map, &key))->size[0] = status;
+        ((SurfCacheEntry *) func_000183F0(this->map, &key))->surface[0] = sp.ptr;
     }
     return r;
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
     if (func_00015BAC(arg1, arg2, arg3) == 0) {
         V16_15C1C obj = func_00015C1C(arg1, arg2, arg3, 0, arg4);
@@ -368,24 +399,6 @@ extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) 
 #endif
 
 #if FW_VERSION == 103
-extern "C" s32 func_00015BAC(s32 arg0, s32 arg1, u8 arg2) {
-    s32 k = arg1;
-    s32 r;
-    if (func_00016CEC(arg0, arg1) != 0) {
-        return -4;
-    }
-    if (arg2) {
-        r = *(s32 *)(func_000183F0((u8 *)arg0 + 0xC, &k) + 0x10);
-    } else {
-        r = *(s32 *)(func_000183F0((u8 *)arg0 + 0xC, &k) + 0xC);
-    }
-    return r;
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_00015C1C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_00016088);
-
 extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
     if (func_00015BAC(arg1, arg2, arg3) == 0) {
         V16_15C1C obj = func_00015C1C(arg1, arg2, arg3, 0, arg4);
@@ -425,7 +438,63 @@ extern "C" s32 func_00017768(s32, s32, s32);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_00015C1C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00015BAC", func_00016088);
+s32 Self16088::Method_16088(s32 key, const V16_16088 &info_, u8 flag) {
+    V16_16088 info = info_;
+    s32 r = func_00016CEC((s32) this, key);
+    if (r != 0) {
+        return r;
+    }
+    s32 status = info.err;
+    paf::SurfaceRCPtr<paf::Surface> sp((paf::Surface *) 0);
+    paf::Image *img = info.img;
+    if (status > 0) {
+        V8_16088 v8 = info.v8;
+        paf::ImageSub2C *sub2c = &img->sub2c;
+        paf::ImageSub4 *sub4 = &img->sub4;
+        paf::ImageExtent sz1;
+        paf::ImageExtent sz2 = sub2c->f0;
+        sz1 = sz2;
+        s32 ok;
+        do {
+            paf::Surface *raw = (paf::Surface *) ::operator new(0x78);
+            paf::ImageExtent e1;
+            paf::ImageExtent e2 = sub4->f8;
+            e1 = e2;
+            ImageMode mode = sub2c->mode;
+            paf::SurfacePool *pool = flag ? this->pool1 : this->pool0;
+            ::new (raw) paf::Surface(pool, sz1.w, sz1.h, mode, (ImageOrder) 2, false, e1.h);
+            sp = raw;
+            ok = 0;
+            Surf16088 *s = (Surf16088 *) sp.ptr;
+            if (s->f58 != NULL || s->f60 != NULL) {
+                ok = 1;
+            }
+            if (ok) {
+                break;
+            }
+            sp = (paf::Surface *) 0;
+        } while (func_00017304(this, 1, flag) != 0);
+        if (ok) {
+            paf::Surface *s = sp.ptr;
+            ImageOrder ord = sub2c->order;
+            s32 stride = s->PixelsToBytes(sz1.w);
+            s->Copy(0, v8.data, ord, stride);
+        } else {
+            status = -6;
+        }
+    }
+    if (img != NULL) {
+        delete img;
+    }
+    if (flag) {
+        ((SurfCacheEntry *) func_000183F0(this->map, &key))->size[1] = status;
+        ((SurfCacheEntry *) func_000183F0(this->map, &key))->surface[1] = sp.ptr;
+    } else {
+        ((SurfCacheEntry *) func_000183F0(this->map, &key))->size[0] = status;
+        ((SurfCacheEntry *) func_000183F0(this->map, &key))->surface[0] = sp.ptr;
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION == 150

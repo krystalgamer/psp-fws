@@ -617,7 +617,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003D594);
 INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003D1BC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 #if FW_VERSION == 150
 extern "C" void *func_0003AA4C(u8 *, s32);
 extern "C" void *func_0003AAB0(u8 *, s32);
@@ -625,6 +624,7 @@ extern "C" void *func_0003AB14(u8 *, s32);
 extern "C" void *func_0003DB18(u8 *, s32);
 extern "C" void *func_0003ACE8(u8 *, s32);
 extern "C" void *func_0003DCEC(u8 *, s32);
+
 extern "C" void *func_0003A8FC(u8 *a0, s32 a1, s32 mode) {
     switch (mode) {
         case 1: return func_0003AA4C(a0, a1);
@@ -641,13 +641,16 @@ extern "C" void *func_0003A8FC(u8 *a0, s32 a1, s32 mode) {
         default: return 0;
     }
 }
-#else
+#endif
+
+#if FW_VERSION == 152
 extern "C" void *func_0003AA4C(u8 *, s32);
 extern "C" void *func_0003AAB0(u8 *, s32);
 extern "C" void *func_0003AB14(u8 *, s32);
 extern "C" void *func_0003D73C(u8 *, s32);
 extern "C" void *func_0003ACE8(u8 *, s32);
 extern "C" void *func_0003D910(u8 *, s32);
+
 extern "C" void *func_0003A8FC(u8 *a0, s32 a1, s32 mode) {
     switch (mode) {
         case 1: return func_0003AA4C(a0, a1);
@@ -664,7 +667,6 @@ extern "C" void *func_0003A8FC(u8 *a0, s32 a1, s32 mode) {
         default: return 0;
     }
 }
-#endif
 #endif
 
 #if FW_VERSION < 201
@@ -709,8 +711,12 @@ extern "C" void *func_0003AB78(u8 *arg0, s32 arg1) {
 
 #if FW_VERSION < 201
 struct Track3ABD8 {
+#if FW_VERSION < 150
     u8 pad0[0x84];
-    s32 dur84;
+#else
+    u8 pad0[0x88];
+#endif
+    s32 dur84;          /* 1.50 and later: +0x88 */
 
     __attribute__((always_inline)) inline void *FormatDuration(s32 type) {
         s32 sec = dur84;
@@ -740,15 +746,6 @@ struct Track3ABD8 {
 };
 #endif
 
-#if FW_VERSION < 150
-void *Track3ABD8::Method_3ABD8(s32 type) {
-    if (this->dur84 < 0) {
-        return 0;
-    }
-    return this->FormatDuration(type);
-}
-#endif
-
 #if FW_VERSION == 150
 extern "C" void *func_0003DB18(u8 *arg0, s32 arg1) {
     void *r = 0;
@@ -765,17 +762,6 @@ extern "C" void *func_0003AB78(u8 *arg0, s32 arg1) {
     r = operator new(24);
     s32 v = *(s32 *)(arg0 + 0x60);
     func_00031E7C(r, (s64)v);
-    return r;
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003ABD8);
-
-extern "C" void *func_0003DCEC(u8 *arg0, s32 arg1) {
-    void *r = 0;
-    if (*(s32 *)(arg0 + 0x84) < 0) return r;
-    if (arg1 != 1) return r;
-    r = operator new(24);
-    func_00031E7C(r, (s64)*(s32 *)(arg0 + 0x84));
     return r;
 }
 #endif
@@ -798,9 +784,29 @@ extern "C" void *func_0003AB78(u8 *arg0, s32 arg1) {
     func_00031E7C(r, (s64)v);
     return r;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003ABD8);
+#if FW_VERSION < 201
+void *Track3ABD8::Method_3ABD8(s32 type) {
+    if (this->dur84 < 0) {
+        return 0;
+    }
+    return this->FormatDuration(type);
+}
+#endif
 
+#if FW_VERSION == 150
+extern "C" void *func_0003DCEC(u8 *arg0, s32 arg1) {
+    void *r = 0;
+    if (*(s32 *)(arg0 + 0x84) < 0) return r;
+    if (arg1 != 1) return r;
+    r = operator new(24);
+    func_00031E7C(r, (s64)*(s32 *)(arg0 + 0x84));
+    return r;
+}
+#endif
+
+#if FW_VERSION == 152
 extern "C" void *func_0003D910(u8 *arg0, s32 arg1) {
     void *r = 0;
     if (*(s32 *)(arg0 + 0x84) < 0) return r;
@@ -1102,8 +1108,11 @@ Class_0005F600::~Class_0005F600() {
 #endif
 
 /* the header words of the next object's first vtable (1.03: 8-byte aligned) */
+
 #if FW_VERSION == 103
 extern "C" const u32 D_0005F580_vtbl_hdr[3] = { 0, 0, 0 };
-#elif FW_VERSION == 150
+#endif
+
+#if FW_VERSION == 150
 extern "C" const u32 D_0005F580_vtbl_hdr[2] = { 0, 0 };
 #endif
