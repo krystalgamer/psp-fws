@@ -8,6 +8,44 @@
 #include "common.h"
 #include "video_plugin_decls.h"
 
+#if FW_VERSION == 152
+void func_0002B2B0(s32 arg0, s32 arg1, s32 arg2) {
+    func_0002AC00(arg0 - 0x3C, arg1, arg2);
+}
+
+void func_0002B2CC(VideoStateObj *arg0, s32 arg1) {
+    arg0->unk00 = (s32) (func_0002F2C8(arg1) & 1);
+    arg0->unk04 = func_0002F2E0(arg1 + 2);
+}
+
+void func_0002B318(s32 *arg0, const u8 *arg1) {
+    s32 temp_v0;
+
+    temp_v0 = arg1[0] << 8;
+    *arg0 = temp_v0;
+    *arg0 = temp_v0 | arg1[1];
+}
+#endif
+
+#if FW_VERSION == 150
+void func_0002B2B0(s32 arg0, s32 arg1, s32 arg2) {
+    func_0002AC00(arg0 - 0x3C, arg1, arg2);
+}
+
+void func_0002B2CC(VideoStateObj *arg0, s32 arg1) {
+    arg0->unk00 = (s32) (func_0002F2C8(arg1) & 1);
+    arg0->unk04 = func_0002F2E0(arg1 + 2);
+}
+
+void func_0002B318(s32 *arg0, const u8 *arg1) {
+    s32 temp_v0;
+
+    temp_v0 = arg1[0] << 8;
+    *arg0 = temp_v0;
+    *arg0 = temp_v0 | arg1[1];
+}
+#endif
+
 #if FW_VERSION < 150
 void func_000290C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_00028BE0(arg0 - (0x38 + LAYOUT_103_P4), arg1, arg2, arg3);

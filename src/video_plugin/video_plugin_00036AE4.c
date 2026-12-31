@@ -1,21 +1,32 @@
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
+/* linkonce: after video_plugin_00036F5C */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "video_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+extern "C" void func_000362FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+
 void func_00036AE4(s32 arg0, s32 arg1, s32 arg2) {
     ((void (*)(s32, s32, s32))func_000362FC)(arg0 - PAF_BASE_SIZE, arg1, arg2);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" {
 extern const char D_00044FA0[];
 extern const char D_00044FB0[];
 extern const char D_00044FC0[];
 extern const char D_00044FCC[];
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/video_plugin_00036AE4", func_00036B00);
+
+INCLUDE_ASM("nonmatchings/video_plugin_00036AE4", func_00036C40);
+
+Class_00044FE8::~Class_00044FE8() {
+    f60 = 3;
 }
 #endif
 
