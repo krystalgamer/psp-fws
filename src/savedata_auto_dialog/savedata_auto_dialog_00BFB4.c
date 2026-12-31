@@ -257,7 +257,12 @@ Class_0001FFC8::~Class_0001FFC8() {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00BFB4", func_0000C6AC);
+s32 func_0000C6AC(SuStateObj *arg0) {
+    *(u8 *) &arg0->unk08 = 0;
+    arg0->unk0C = -1;
+    arg0->unk10 = 0;
+    return -1;
+}
 #endif
 
 #if FW_VERSION == 102

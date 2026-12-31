@@ -2671,16 +2671,8 @@ Class_0005E548::~Class_0005E548() {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0003245C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0003249C);
-#endif
-
-extern "C" s32 func_000363AC(void *arg0);
-
-#if FW_VERSION == 100
-Class_00062E20::Class_00062E20() : unk80(0), unk84(0) {
+#if FW_VERSION < 150
+Class_0005E558::Class_0005E558() : unk80(0), unk84(0) {
     this->unk58 = 0x80;
 }
 #endif
@@ -2694,8 +2686,8 @@ Class_00062E20::Class_00062E20() {
 
 extern "C" s32 func_000363AC(void *arg0);
 
-#if FW_VERSION == 100
-Class_00062E20::~Class_00062E20() {
+#if FW_VERSION < 150
+Class_0005E558::~Class_0005E558() {
     if (this->unk84) {
         SemaBox *p = this->unk84;
         sceKernelDeleteSema(p->id);
@@ -2770,15 +2762,18 @@ Class_0005E548::~Class_0005E548() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0003245C);
+Class_0005E558::Class_0005E558() : unk80(0), unk84(0) {
+    this->unk58 = 0x80;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0003249C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", _ZN14Class_0005E558D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00032538);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00032594);
+Class_0005E558::~Class_0005E558() {
+    if (this->unk84) {
+        SemaBox *p = this->unk84;
+        sceKernelDeleteSema(p->id);
+        delete p;
+        this->unk84 = 0;
+    }
+}
 
 extern "C" void func_00034DB8(char *arg0) {
     s32 *p;
@@ -2797,12 +2792,6 @@ extern "C" void func_00034DB8(char *arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", _ZN14Class_00062E20D2Ev);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00032538);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00032594);
-
 extern "C" void func_00033E14(char *arg0) {
     s32 *p;
     s32 v;

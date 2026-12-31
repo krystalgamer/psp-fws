@@ -430,7 +430,39 @@ s32 func_000010E8(s32 arg0, u32 arg1) {
 }
 
 /* the size of a directory's files in clusters of the memory stick, plus the space of its entries */
-INCLUDE_ASM("nonmatchings/game_plugin_000D0C", func_00001110);
+s32 func_00001110(const char *path, u32 cluster)
+{
+    SceIoDirent ent;
+    s32 fileNum = 0;
+    s32 blockNum = 0;
+    s32 ret;
+    SceUID fd;
+
+    sce_paf_private_memset(&ent, 0, sizeof(ent));
+    fd = sceIoDopen(path);
+    fileNum = 0;
+    blockNum = 0;
+    if (fd < 0) {
+        return fd;
+    }
+    while ((ret = sceIoDread(fd, &ent)) != 0) {
+        if (ret < 0) {
+            sceIoDclose(fd);
+            return ret;
+        }
+        if ((ent.d_stat.st_mode & 0xF000) == 0x1000 && sce_paf_private_strcmp(ent.d_name, ".") != 0
+            && sce_paf_private_strcmp(ent.d_name, "..") != 0) {
+            fileNum++;
+            blockNum += ((u32) ent.d_stat.st_size + cluster - 1) / cluster;
+        } else if ((ent.d_stat.st_mode & 0xF000) == 0x2000 || (ent.d_stat.st_mode & 0xF000) == 0x4000) {
+            fileNum++;
+            blockNum += ((u32) ent.d_stat.st_size + cluster - 1) / cluster;
+        }
+    }
+    s32 size = blockNum * cluster;
+    sceIoDclose(fd);
+    return size + func_000010E8(fileNum, cluster);
+}
 #endif
 
 #if FW_VERSION >= 150
@@ -501,7 +533,43 @@ INCLUDE_RODATA("nonmatchings/game_plugin_000D0C", D_00011890);
 
 #if FW_VERSION >= 150
 /* the size of a directory's files in clusters of the memory stick, plus the space of its entries */
+#if FW_VERSION < 201
+s32 func_000010F0(const char *path, u32 cluster)
+{
+    SceIoDirent ent;
+    s32 fileNum = 0;
+    s32 blockNum = 0;
+    s32 ret;
+    SceUID fd;
+
+    sce_paf_private_memset(&ent, 0, sizeof(ent));
+    fd = sceIoDopen(path);
+    fileNum = 0;
+    blockNum = 0;
+    if (fd < 0) {
+        return fd;
+    }
+    while ((ret = sceIoDread(fd, &ent)) != 0) {
+        if (ret < 0) {
+            sceIoDclose(fd);
+            return ret;
+        }
+        if ((ent.d_stat.st_mode & 0xF000) == 0x1000 && sce_paf_private_strcmp(ent.d_name, ".") != 0
+            && sce_paf_private_strcmp(ent.d_name, "..") != 0) {
+            fileNum++;
+            blockNum += ((u32) ent.d_stat.st_size + cluster - 1) / cluster;
+        } else if ((ent.d_stat.st_mode & 0xF000) == 0x2000 || (ent.d_stat.st_mode & 0xF000) == 0x4000) {
+            fileNum++;
+            blockNum += ((u32) ent.d_stat.st_size + cluster - 1) / cluster;
+        }
+    }
+    s32 size = blockNum * cluster;
+    sceIoDclose(fd);
+    return size + func_000010C8(fileNum, cluster);
+}
+#else
 INCLUDE_ASM("nonmatchings/game_plugin_000D0C", func_000010F0);
+#endif
 #endif
 
 #if FW_VERSION >= 152

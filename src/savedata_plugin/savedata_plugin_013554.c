@@ -32,7 +32,31 @@ s32 func_00013554(const char *name, s32 chunk) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00013554);
+s32 func_00013554(const char *name, s32 chunk) {
+    char path[0xE0];
+    SuRdr *p;
+    s32 r;
+
+    sce_paf_private_sprintf(path, D_000228D4, D_000228C8, name);
+    r = func_00015068(path);
+    if (r != 1) {
+        return 0x80082009;
+    }
+    p = (SuRdr *) ((void *(*)(s32)) func_00013CAC)(0x1F0);
+    if (p == NULL) {
+        return 0x80084003;
+    }
+    sce_paf_private_memset((s32) p, 0, 0x1F0);
+    sce_paf_private_sprintf(p->dir, D_000228DC, name);
+    sceIoGetstat(path, (SceIoStat *) p->dirStat);
+    p->chunk = chunk;
+    r = func_00013F38(p, path);
+    if (r < 0) {
+        return 0x80082009;
+    }
+    p->unk11C = r;
+    return (s32) p;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -170,8 +194,88 @@ s32 func_0001378C(SuRdr *p, void *buf, s32 unused2, s32 unused3) {
 }
 #endif
 
+#if FW_VERSION == 150 || FW_VERSION == 152
+extern "C" s32 sceIoChstat(const char *path, void *st, s32 bits);
+#endif
+
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_0001378C);
+extern "C" s32 func_0001378C(SuRdr *p, void *buf, s32 unused2, s32 unused3) {
+    SuRdr save;
+    char dir[0xE0];
+    char path[0x100];
+    s32 fd;
+    s32 n;
+    s32 r;
+
+    if (p == NULL) {
+        return 0x80084002;
+    }
+    sce_paf_private_memcpy(&save, p, sizeof(save));
+    if (p->unk120 == 1 && p->pos == 0) {
+        const char *base = "ms0:/PSP";
+        if (func_00015068(base) != 1) {
+            r = sceIoMkdir(base, 0x1FF);
+            if (r != 0) {
+                goto restore;
+            }
+        }
+        base = D_000228C8;
+        if (func_00015068(base) != 1) {
+            r = sceIoMkdir(base, 0x1FF);
+            if (r != 0) {
+                goto restore;
+            }
+        }
+        if (func_000141D4(base, "_COPY_", (s32) p->name2, 0x20) != 0) {
+            r = 0x80082106;
+            goto restore;
+        }
+        sce_paf_private_sprintf(dir, D_000228D4, D_000228C8, p->name2);
+        sce_paf_private_sprintf(path, D_000228D4, dir, p->file);
+        r = sceIoMkdir(dir, 0x1FF);
+        if (r != 0) {
+            goto restore;
+        }
+    } else {
+        sce_paf_private_sprintf(dir, D_000228D4, D_000228C8, p->name2);
+        sce_paf_private_sprintf(path, D_000228D4, dir, p->file);
+    }
+    r = func_00015068(path);
+    if (r != 1) {
+        fd = sceIoOpen(path, 0x202, 0x1FF);
+        if (fd < 0) {
+            r = fd;
+            goto restore;
+        }
+    } else {
+        fd = sceIoOpen(path, 0x102, 0x1FF);
+        if (fd < 0) {
+            r = fd;
+            goto restore;
+        }
+        r = sceIoLseek(fd, 0, 2);
+        if (r < 0) {
+            sceIoClose(fd);
+            goto restore;
+        }
+    }
+    n = sceIoWrite(fd, buf, p->len);
+    sceIoClose(fd);
+    if (n != p->len) {
+        p->len = n;
+    }
+    p->pos += p->len;
+    if (p->size == p->pos) {
+        sceIoChstat(path, p->fileStat, 0x7F);
+    }
+    p->count++;
+    return n;
+restore:
+    if (p != NULL) {
+        sce_paf_private_memcpy(p, &save, sizeof(save));
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -223,7 +327,55 @@ out:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_000139C4);
+extern "C" s32 func_000139C4(SuRdr *arg0) {
+    char src[0xE0];
+    char dst[0xE0];
+    char tmp[0x20];
+    SceIoStat st;
+    const char *name;
+    s32 renamed;
+    s32 r;
+
+    if (arg0 == NULL) {
+        return 0x8008400D;
+    }
+    if (func_00013E50(arg0) != 0) {
+        name = arg0->dir;
+        renamed = 0;
+        r = func_00014ABC((s32) name);
+        if (r == 1) {
+            func_00014174((s32) tmp, 0x20);
+            sce_paf_private_sprintf(src, D_000228D4, D_000228C8, name);
+            sce_paf_private_sprintf(dst, D_000228D4, D_000228C8, tmp);
+            st.st_mode = 0x11FF;
+            sceIoChstat(src, &st, 1);
+            r = sceIoRename(src, dst);
+            renamed = 1;
+            if (r != 0) {
+                goto out;
+            }
+        }
+        sce_paf_private_sprintf(src, D_000228D4, D_000228C8, arg0->name2);
+        sce_paf_private_sprintf(dst, D_000228D4, D_000228C8, name);
+        r = sceIoRename(src, dst);
+        if (r != 0) {
+            goto out;
+        }
+        if (renamed) {
+            r = func_000142E8((s32) tmp);
+            if (r != 0) {
+                goto out;
+            }
+        }
+        sceIoChstat(dst, arg0->dirStat, 0x7F);
+    }
+    r = 0;
+out:
+    if (arg0 != NULL) {
+        func_00013D04((s32) arg0);
+    }
+    return r;
+}
 
 extern "C" s32 func_00014E64(SuRdr *p) {
     char path[0xE0];
@@ -681,12 +833,10 @@ extern "C" s32 func_000142E8(const char *name) {
 }
 #endif
 
-#if FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 sceIoRmdir(const char *path);
 extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_000155BC(const char *path, s32 depth) {
     char sub[0x100];
     SceIoDirent ent;

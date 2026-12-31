@@ -97,26 +97,12 @@ void func_000113FC(Class_00022B58 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0111EC", func_00011418);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_0111EC", func_0001145C);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_plugin_0111EC", func_000126CC);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_0111EC", func_000126DC_v150);
-#endif
-
 #if FW_VERSION == 100
 Class_00021340::Class_00021340() : unk14(0), unk18(0), unk1C(0), unk24(0), unk50(0), unk51(0), unk52(0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 Class_00021340::Class_00021340() : unk14(0), unk18(0), unk1C(0), unk24(0), unk50(0), unk51(0), unk52(0), unk53(0) {
     unk54 = 0;
 }
@@ -280,7 +266,16 @@ s32 func_00012C54(SpPageFlags *arg0) {
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0111EC", func_00012C64);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00012C64(SuStateObj *arg0, s32 flags) {
+    if (flags == 0) {
+        arg0->unk54 = 0;
+    } else {
+        arg0->unk54 |= flags;
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

@@ -276,9 +276,12 @@ s32 func_0000CC48(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out_v, void *bu
 #endif
 
 /* header words of the vtable at D_0001FE90 */
+
 #if FW_VERSION == 102
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020A48);
-#elif FW_VERSION == 103
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020E10);
 #endif
 
@@ -303,9 +306,27 @@ extern "C" void func_0000CB64(SuStateObj *obj, s32 arg1, s32 arg2, s32 arg3, s32
     obj->unk10 = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000CC04);
+#endif
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000CC40);
+#if FW_VERSION == 103
+void func_0000CC04(SuStateObj *arg0) {
+    s32 var_v0;
+
+    var_v0 = arg0->unk10;
+    if (var_v0 != 0) {
+        ((vsh::MessageDialog *) (var_v0))->vsh::MessageDialog::HideDelete();
+        arg0->unk10 = 0;
+    }
+}
+#endif
+
+#if FW_VERSION == 103
+void func_0000CC40(SuStateObj *arg0) {
+    arg0->unk10 = 0;
+}
+#endif
+
+#if FW_VERSION == 103
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000CC48);
 #endif
@@ -629,8 +650,12 @@ struct XmList_D718 {
 struct Data_D718 {
     u8 pad0[0x10];
     s32 f10;
+#if FW_VERSION == 102
+    u8 pad14[0xA2C];
+#else
     u8 pad14[0xA1C];
-    u8 bA30;
+#endif
+    u8 bA30; /* 1.02: 0xA40 */
 };
 struct Elem_D718 {
     u8 pad0[0x10];
@@ -659,7 +684,7 @@ struct Ctx_D86C;
 extern "C" void func_0000D86C(s32, Ctx_D86C *, s32);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION < 150
 void func_0000D718(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_D718 *ctx) {
     Class_00020098Ex *mgr = (Class_00020098Ex *)ctx->f20;
     s32 idx = ctx->f38->getIdx();
@@ -886,10 +911,6 @@ struct ParamE0B4 {
 #endif
     u8 unkA30;
 };
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000D718);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1315,9 +1336,7 @@ void func_00007824(SuStateObj *arg0, s32 arg1) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" extern M2C_UNK D_00020BB0;
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020BB0);
 
 extern "C" void func_0000EC00(void) {
@@ -1859,9 +1878,7 @@ extern "C" void func_0000FDE8(paf::PhWidget *w, paf::PhTimer *, s32, struct ObjF
         w->KillTimerCB(0x70);
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_0000FDE8(paf::PhWidget *a0, paf::PhTimer *, s32, struct ObjFDE8 *a3);
 #endif
 
@@ -1945,9 +1962,23 @@ void func_0000FF94(void **arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000FF94);
+extern "C" void func_0000FF94(void **arg0) {
+    VListNode *temp_s0;
+    VListNode *var_a0;
+    VListNode *var_v0;
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_00010E30);
+    var_a0 = (VListNode *)*arg0;
+    var_v0 = var_a0->next;
+    if (var_v0 != var_a0) {
+        do {
+            temp_s0 = var_v0->next;
+            sce_paf_private_free2(var_v0);
+            var_a0 = (VListNode *)*arg0;
+            var_v0 = temp_s0;
+        } while (temp_s0 != var_a0);
+    }
+    sce_paf_private_free2(var_a0);
+}
 #endif
 
 #if FW_VERSION < 150
