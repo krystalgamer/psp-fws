@@ -538,11 +538,34 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00006A08);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00006AD4);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000061EC);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_00003A40(SdPreviewLoader *);
+extern "C" void func_000061EC(paf::PhWidget *w, s32 a, s32 b, SuPageCtx *o) {
+    if (o == NULL) { w->KillTimerCB(0x78); return; }
+    if (func_0000BC04((SuStateObj *)(((SuPageCtx *)(((SuListPage *)(o))->ctx))->jobMgr)) != 0) { w->KillTimerCB(0x78); return; }
+    if (((SuPageCtx *) ((SuListPage *) o)->ctx)->unk53 != 0) { w->KillTimerCB(0x78); return; }
+    if (func_00003A40((SdPreviewLoader *)((SuListPage *) o)->unk58) == 0) { w->KillTimerCB(0x78); return; }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00020CB8);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_0000625C);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000625C(s32 arg0, s32 arg1, SuPageCtx *arg2) {
+    static const char str1[] = "ope_title_name";
+    static const char str2[] = "ope_size";
+    static const char str3[] = "ope_makedate";
+    func_0000FA70((Sd_FA70 *)arg2->keyTable, 5, str1);
+    func_0000FA70((Sd_FA70 *)arg2->keyTable, 6, str2);
+    func_0000FA70((Sd_FA70 *)arg2->keyTable, 7, str3);
+    func_0000A9D4((struct SdDevSpace *) arg2->unk24);
+}
 #endif
 
 #if FW_VERSION == 152
@@ -714,7 +737,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000212C8);
 
 #if FW_VERSION < 201
 extern "C" const float D_00021F98;
-extern "C" void func_000061EC(paf::PhWidget *w, paf::PhTimer *t, int id, void *o);
+extern "C" void func_000061EC(paf::PhWidget *w, s32 a, s32 b, SuPageCtx *o);
 extern "C" void func_0000E364(paf::PhWidget *w, paf::PhTimer *t, int id, struct Ctx_E364 *ctx);
 #endif
 
@@ -740,7 +763,19 @@ void func_000060B4(paf::PhWidget *w, s32 a1, s32 a2, SuListPage *ctx) {
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000060B4);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000061EC);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" s32 func_00003A40(SdPreviewLoader *);
+extern "C" void func_000061EC(paf::PhWidget *w, s32 a, s32 b, SuPageCtx *o) {
+    if (o == NULL) { w->KillTimerCB(0x78); return; }
+    if (func_0000BC04((SuStateObj *)(((SuPageCtx *)(((SuListPage *)(o))->ctx))->jobMgr)) != 0) { w->KillTimerCB(0x78); return; }
+    if (((SuPageCtx *) ((SuListPage *) o)->ctx)->unk53 != 0) { w->KillTimerCB(0x78); return; }
+    if (func_00003A40((SdPreviewLoader *)((SuListPage *) o)->unk58) == 0) { w->KillTimerCB(0x78); return; }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00020CB8);
 

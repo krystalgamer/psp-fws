@@ -1151,6 +1151,11 @@ typedef struct SuRdr {
     s32 chunk;
     s32 unk134;
     s32 count;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    s32 unk13C;
+    u8 fileStat[0x58]; /* SceIoStat of the file being copied */
+    u8 dirStat[0x58]; /* SceIoStat of the source directory */
+#endif
 } SuRdr;
 
 /* the topmenu_plugin's interface 1 (event notifications) */
@@ -2597,8 +2602,10 @@ void func_00000924(struct Unk_func_00000924_0 *arg0);
 void func_00000940(void);
 s32 func_0000094C(SpPage1C_271 *arg0);
 s32 func_00000960(void *);
-#if FW_VERSION < 103
+#if FW_VERSION == 100
 s32 func_000009C8(s32, s32, s32);
+#elif FW_VERSION == 102
+s32 func_000009C8(s32 a, s32 b, s32 c);
 #else
 s32 func_000009C8(s32, s32);
 #endif
@@ -2731,7 +2738,11 @@ void func_000062B8(void *arg0, void *arg1, s32 arg2);
 #else
 void func_000062B8(void);
 #endif
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_00006504(SuPageCtx *obj);
+#else
 void func_00006504(SuPageCtx *arg0);
+#endif
 void func_000065FC(s32 arg0);
 s32 func_00006608(void);
 void func_000068E0(paf::PhHandler *arg0);
@@ -3505,7 +3516,12 @@ vsh::MessageDialog *sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
 M2C_UNK sceVshCommonGui_35D57A35(s32, s32, M2C_UNK, M2C_UNK);
 s32 sceVshCommonGui_7B52F0E6(s32, s32, s32, s32, s32, s32);
 s32 sceVshCommonGui_614630E6(s32, s32, s32, s32, s32, s32, s32);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+struct SdDevSpace;
+s32 func_0000A9D4(SdDevSpace *o);
+#else
 void func_0000A9D4(SuDialogFlag *o, s32 a);
+#endif
 M2C_UNK sceVshCommonGui_DE027583(s32, s32, M2C_UNK, M2C_UNK, s32);
 M2C_UNK sceVshCommonGui_F4D1E387(s32, s32, s32, s32, s32, s32, M2C_UNK);
 M2C_UNK sceVshCommonGui_FA1DE461(s32, M2C_UNK *, void *);

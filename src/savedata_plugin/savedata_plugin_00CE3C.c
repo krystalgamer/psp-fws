@@ -497,7 +497,27 @@ extern "C" s32 func_0000A920(SuStateObj *arg0) {
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A984);
 
+#endif
+
+#if (FW_VERSION >= 150 && FW_VERSION < 282) && !(FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A9D4);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* free space, sector and cluster figures of the memory stick */
+extern "C" s32 func_00014C7C(s32 *, s32 *, s32 *, s32 *);
+struct SdDevSpace {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    s32 unk18;
+};
+extern "C" s32 func_0000A9D4(SdDevSpace *o) {
+    return func_00014C7C(&o->unkC, &o->unk18, &o->unk10, &o->unk14);
+}
 #endif
 
 #if FW_VERSION < 201

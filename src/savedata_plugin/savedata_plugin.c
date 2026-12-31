@@ -545,7 +545,35 @@ s32 func_00000764(SpPageFlags *arg0) {
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020768);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000764);
+#endif
+
+#if FW_VERSION == 103
+s32 func_00000764(SpPageFlags *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = arg0->unk20;
+    arg0->unk51 = 0;
+    arg0->unk53 = 0;
+    arg0->unk60 = 0;
+    if (temp_v0 != 0) {
+        func_00005E68((SuJobCtx *)temp_v0, 0);
+    }
+    return func_00013C5C(arg0) != 0;
+}
+#endif
+
+#if FW_VERSION == 102
+s32 func_00000764(SpPageFlags *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = arg0->unk20;
+    arg0->unk51 = 0;
+    arg0->unk53 = 0;
+    if (temp_v0 != 0) {
+        func_00005E68((SuJobCtx *)temp_v0, 0);
+    }
+    return func_00013C5C(arg0) != 0;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
@@ -856,8 +884,23 @@ s32 func_000009C8(s32 a, s32 b, s32 c) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if (FW_VERSION >= 102 && FW_VERSION < 282) && !(FW_VERSION == 102)
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000009C8);
+#endif
+
+#if FW_VERSION == 102
+extern "C" void func_00006254(paf::PhWidget *w);
+s32 func_000009C8(s32 a, s32 b, s32 c) {
+    func_00006254((paf::PhWidget *) a);
+    D_00022EE0->host->GetView28()->PlaySound(D_00021938);
+    SuPageCtx *ctx = D_00022EE0;
+    paf::PhXmList *list = ctx->list;
+    SuListPage *page = ctx->pageMgr;
+    s32 focus = list->itemCount != 0 ? list->curIndex : -1;
+    void *jobMgr = D_00022EE0->jobMgr;
+    page->unk04 = focus;
+    func_0000BDF0((SuJobCtx *)jobMgr, (void (*)(void *, void *)) func_00001ED0, D_00022EE0, NULL);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1496,7 +1539,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021574);
 #if FW_VERSION == 102
 extern "C" s32 func_00000DC0(paf::PhXmList *l, float t);
 
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020ED0);
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020ED0_v102);
 #endif
 
 #if FW_VERSION == 150
@@ -1651,8 +1694,24 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000208AC);
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000208B0);
 #endif
 
-#if FW_VERSION >= 150
+#if (FW_VERSION >= 150) && !(FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001F70);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00001F70(s32 arg0, SuEventArg *arg1) {
+    SuPageCtx *o;
+    void **c;
+    if ((arg1->flags >> 8) & 0x80) return;
+    o = D_00022EE0;
+    if (o->unk102_60 != 0) return;
+    if (((SuEntryTable *)o->unk24)->loaded == 0) return;
+    if (func_00009FAC((SuStateObj *)(o->table)) == 0) return;
+    func_000022C8(9);
+    (paf::PhWidget *)o->list->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-168.0f, 0.0f, 0.0f, 1.0f));
+    SuHost *h = o->host;
+    func_000111A4((SuOptionMenu *)(h), (s32) (void *)h->GetView24(), (s32) D_00021A90, (s32) D_00021AA4, 0, (s32) D_00021AB4, 0);
+}
 #endif
 
 #if FW_VERSION == 103
