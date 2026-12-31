@@ -42,10 +42,8 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002BDC0);
 
 /* 1.00: in photo_plugin_016DB4.c (1.03: only func_0002BF84 is cut off there; the rest of that object is still here) */
 
-#if FW_VERSION >= 103
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002BF84);
-#endif
 #endif
 
 #if FW_VERSION == 103
@@ -67,17 +65,16 @@ PhExif::PhExif(s32 pos, const u8 *data) : big(1), tiffPos(pos + 6) {
         ReadIfd(ifd1, base, &map2);
     }
 }
-#endif
 
-
-#if FW_VERSION == 103
 extern "C" void func_0001918C(PhTagMap *m);
+
 PhExif::~PhExif() {
     func_0001918C(&map);
     func_0001918C(&map2);
 }
 
 extern "C" PhMapVal *func_00019210(s32 key, PhIntMap *m);
+
 PhMapVal *PhExif::Find(s32 key) {
     return func_00019210(key, &map);
 }
@@ -163,7 +160,6 @@ PhMapVal::PhMapVal(s32 type, s32 count, const u8 *p, const u8 *base, u8 big) {
     }
     data = buf;
 }
-
 #endif
 
 #if FW_VERSION == 150
@@ -178,23 +174,26 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00018F34);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002C288);
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_000191F0);
 #endif
 
-#if FW_VERSION >= 150
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0002CB84(PhTagMap *m);
+
 PhExif::~PhExif() {
     func_0002CB84(&map);
     func_0002CB84(&map2);
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002C404);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" PhMapVal *func_0002CC08(s32 key, PhIntMap *m);
+
 PhMapVal *PhExif::Find(s32 key) {
     return func_0002CC08(key, &map);
 }
@@ -202,7 +201,9 @@ PhMapVal *PhExif::Find(s32 key) {
 PhMapVal *PhExif::Find2(s32 key) {
     return func_0002CC08(key, &map2);
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 void func_0002C44C(s32 arg0, M2C_UNK arg1) {
     func_0002CC08(arg1, arg0);
 }
@@ -212,7 +213,7 @@ void func_0002C470(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 u32 PhExif::ReadIfd(u32 off, const u8 *base, s32 len, PhTagMap *m) {
     if (len < (s32) (off + 8)) {
         return 0;
@@ -246,10 +247,13 @@ u32 PhExif::ReadIfd(u32 off, const u8 *base, s32 len, PhTagMap *m) {
     }
     return func_0002CB04(p, 4, big);
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002C498);
 #endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002C658);
 #endif
 
@@ -257,9 +261,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002C658);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019518);
 #endif
 
-
-#if FW_VERSION >= 150
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 PhMapVal::PhMapVal(s32 type, s32 count, const u8 *p, const u8 *base, s32 len, u8 big) {
     s32 size;
 
@@ -316,9 +318,10 @@ PhMapVal::PhMapVal(s32 type, s32 count, const u8 *p, const u8 *base, s32 len, u8
     }
     data = buf;
 }
-#else
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002C8B4);
 #endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002C8B4);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
@@ -375,15 +378,19 @@ s32 func_0002CAA8(struct Unk_func_0002CAA8_0 *arg0) {
 s32 func_0002CAB4(struct Unk_func_0002CAB4_0 *arg0) {
     return *arg0->unk4;
 }
+#endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 Str_0000389C func_0002CAC0(const PhMapVal *v) {
     return Str_0000389C((const char *) v->data);
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CAC0);
 #endif
 
+#if FW_VERSION >= 103
 s32 func_0002CAFC(struct Unk_func_0002CAFC_0 *arg0) {
     return arg0->unk4;
 }
@@ -423,8 +430,9 @@ extern "C" PhMapVal *func_00019210(s32 key, PhIntMap *m) {
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CB84);
+#endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" PhMapVal *func_0002CC08(s32 key, PhIntMap *m) {
     PhMapIt it = PhMapFind(m, key);
 
@@ -433,9 +441,10 @@ extern "C" PhMapVal *func_0002CC08(s32 key, PhIntMap *m) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CC08);
 #endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CC08);
 #endif
 
 #if FW_VERSION >= 103
@@ -471,8 +480,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002C168);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002C1E8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" PhMapVal *&func_0002CC78(PhIntMap *m, const s32 &key) {
     PhMapIt it = PhMapFind(m, key);
 
@@ -483,9 +491,10 @@ extern "C" PhMapVal *&func_0002CC78(PhIntMap *m, const s32 &key) {
     kv.key = key;
     return func_000179C8(m, &kv).it.Value();
 }
-#else
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CC78);
 #endif
+
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CC78);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 260
@@ -641,11 +650,296 @@ PhIntMapNode *func_0002CEC0(PhIntMap *m, const s32 *key) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION >= 103 && FW_VERSION < 201
+struct RbPair_2CF10 {
+    s32 key;
+    s32 val;
+    RbPair_2CF10(const RbPair_2CF10 &o) : key(o.key), val(o.val) {}
+};
+#endif
+
+#if FW_VERSION == 103
+struct RbLess_2CF10 {
+    ~RbLess_2CF10() {}
+    inline int operator()(s32 a, s32 b) const { return a < b; }
+};
+
+
+struct RbNode_2CF10 {
+    RbNode_2CF10 *parent;
+    RbNode_2CF10 *left;
+    RbNode_2CF10 *right;
+    RbPair_2CF10 kv;
+    s8 red;
+    RbNode_2CF10(RbNode_2CF10 *p, const RbPair_2CF10 &v, s8 r) : parent(p), left(0), right(0), kv(v), red(r) {}
+};
+
+
+struct RbTree_2CF10 {
+    RbNode_2CF10 *root;
+    s32 count;
+};
+
+
+struct RbTree100;
+
+struct RbTreeNode100;
+
+extern "C" void func_0002D07C(RbTree100 *, RbTreeNode100 *);
+#endif
+
+#if FW_VERSION == 150
+struct RbLess_2CF10 {
+    ~RbLess_2CF10() {}
+    inline int operator()(s32 a, s32 b) const { return a < b; }
+};
+
+
+struct RbNode_2CF10 {
+    RbNode_2CF10 *parent;
+    RbNode_2CF10 *left;
+    RbNode_2CF10 *right;
+    RbPair_2CF10 kv;
+    s8 red;
+    RbNode_2CF10(RbNode_2CF10 *p, const RbPair_2CF10 &v, s8 r) : parent(p), left(0), right(0), kv(v), red(r) {}
+};
+
+
+struct RbTree_2CF10 {
+    RbNode_2CF10 *root;
+    s32 count;
+};
+
+
+struct RbTree100;
+
+struct RbTreeNode100;
+
+extern "C" void func_0002D07C(RbTree100 *, RbTreeNode100 *);
+#endif
+
+#if FW_VERSION == 152
+
+struct RbLess_2CF10 {
+    ~RbLess_2CF10() {}
+    inline int operator()(s32 a, s32 b) const { return a < b; }
+};
+
+
+struct RbNode_2CF10 {
+    RbNode_2CF10 *parent;
+    RbNode_2CF10 *left;
+    RbNode_2CF10 *right;
+    RbPair_2CF10 kv;
+    s8 red;
+    RbNode_2CF10(RbNode_2CF10 *p, const RbPair_2CF10 &v, s8 r) : parent(p), left(0), right(0), kv(v), red(r) {}
+};
+
+
+struct RbTree_2CF10 {
+    RbNode_2CF10 *root;
+    s32 count;
+};
+
+
+struct RbTree100;
+
+struct RbTreeNode100;
+
+extern "C" void func_0002D07C(RbTree100 *, RbTreeNode100 *);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" PhIntMapNode *func_0002CF10(RbTree_2CF10 *tree, const void *kv_, bool *inserted) {
+    const RbPair_2CF10 &kv = *(const RbPair_2CF10 *) kv_;
+    RbNode_2CF10 *parent = 0;
+    s32 dir = 0;
+    RbNode_2CF10 *n = tree->root;
+    RbLess_2CF10 less;
+
+    while (n != 0) {
+        parent = n;
+        if (n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red) {
+            func_0002D07C((RbTree100 *) tree, (RbTreeNode100 *) n);
+        }
+        if (less(kv.key, n->kv.key)) {
+            n = n->left;
+            dir = -1;
+        } else if (less(n->kv.key, kv.key)) {
+            n = n->right;
+            dir = 1;
+        } else {
+            n->kv = kv;
+            if (inserted != 0) {
+                *inserted = false;
+            }
+            return (PhIntMapNode *) n;
+        }
+    }
+    s8 red = 1;
+    n = (RbNode_2CF10 *) sce_paf_private_malloc2(sizeof(RbNode_2CF10));
+    if (n != 0) {
+        new (n) RbNode_2CF10(parent, kv, red);
+    }
+    if (dir == 0) {
+        tree->root = n;
+    } else if (dir < 0) {
+        parent->left = n;
+    } else {
+        parent->right = n;
+    }
+    tree->count++;
+    func_0002D07C((RbTree100 *) tree, (RbTreeNode100 *) n);
+    if (inserted != 0) {
+        *inserted = true;
+    }
+    return (PhIntMapNode *) n;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002CF10);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#if FW_VERSION >= 103 && FW_VERSION < 201
+struct RbTreeNode100 {
+    RbTreeNode100 *parent;
+    RbTreeNode100 *left;
+    RbTreeNode100 *right;
+    s32 key;
+    s32 val;
+    s8 color;
+    inline s32 side() const {
+        if (parent == 0) {
+            return 0;
+        }
+        return (parent->left == this) ? -1 : 1;
+    }
+};
+#endif
+
+#if FW_VERSION == 103
+struct RbTree100 {
+    RbTreeNode100 *root;
+};
+#endif
+
+#if FW_VERSION == 150
+struct RbTree100 {
+    RbTreeNode100 *root;
+};
+#endif
+
+#if FW_VERSION == 152
+
+struct RbTree100 {
+    RbTreeNode100 *root;
+};
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" void func_0002D07C(RbTree100 *tree, RbTreeNode100 *x) {
+    x->color = 1;
+    if (x->left != 0) {
+        x->left->color = 0;
+    }
+    if (x->right != 0) {
+        x->right->color = 0;
+    }
+    if (x->parent == 0) {
+        x->color = 0;
+        return;
+    }
+    if (x->parent->color == 0) {
+        return;
+    }
+    RbTreeNode100 *gg = x->parent->parent->parent;
+    s32 dir = x->parent->parent->side();
+    RbTreeNode100 *top;
+    if (x->parent->parent->left == x->parent) {
+        if (x->parent->left == x) {
+            RbTreeNode100 *g = x->parent->parent;
+            RbTreeNode100 *p = x->parent;
+            RbTreeNode100 *t = p->right;
+            g->parent = p;
+            p->right = g;
+            g->left = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            p->color = 0;
+            top = p;
+        } else {
+            RbTreeNode100 *g = x->parent->parent;
+            RbTreeNode100 *p = x->parent;
+            RbTreeNode100 *t = x->right;
+            p->right = x->left;
+            if (x->left != 0) {
+                x->left->parent = p;
+            }
+            x->left = p;
+            p->parent = x;
+            x->right = g;
+            g->parent = x;
+            g->left = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            x->color = 0;
+            top = x;
+        }
+    } else {
+        if (x->parent->left == x) {
+            RbTreeNode100 *g = x->parent->parent;
+            RbTreeNode100 *p = x->parent;
+            RbTreeNode100 *t = x->left;
+            p->left = x->right;
+            if (x->right != 0) {
+                x->right->parent = p;
+            }
+            x->right = p;
+            p->parent = x;
+            x->left = g;
+            g->parent = x;
+            g->right = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            x->color = 0;
+            top = x;
+        } else {
+            RbTreeNode100 *g = x->parent->parent;
+            RbTreeNode100 *p = x->parent;
+            RbTreeNode100 *t = p->left;
+            p->left = g;
+            g->parent = p;
+            g->right = t;
+            if (t != 0) {
+                t->parent = g;
+            }
+            g->color = 1;
+            p->color = 0;
+            top = p;
+        }
+    }
+    if (dir == 0) {
+        tree->root = top;
+        top->parent = 0;
+    } else {
+        top->parent = gg;
+        if (dir < 0) {
+            gg->left = top;
+        } else {
+            gg->right = top;
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002D07C);
 #endif
 
@@ -691,7 +985,7 @@ void func_0001A244(PhNotifyNode *n) {
 }
 #endif
 
-#if FW_VERSION <= 103
+#if FW_VERSION < 150
 /* the base dtor is out of line in another TU (1C9FC) and inline here */
 inline Class_00025008::~Class_00025008() {
 }
@@ -701,12 +995,12 @@ inline Class_00025008::~Class_00025008() {
 void func_0001A2C0(void *arg0, s32 arg1) {
     ((PhotoVer150M4 *)arg0)->unk14 = arg1;
 }
+#endif
 
 #if FW_VERSION == 103
 Class_00024FE0::~Class_00024FE0() {
     Cleanup();
 }
-#endif
 #endif
 
 #if FW_VERSION == 100
@@ -747,6 +1041,7 @@ Class_00024FE0::~Class_00024FE0() {
 s32 func_0001A420(PhotoVer150M4 *arg0) {
     return arg0->unk24 == 2;
 }
+#endif
 
 #if FW_VERSION == 103
 paf::ImageExtent PhOrientItem::GetSize() {
@@ -783,12 +1078,11 @@ paf::ImageExtent PhOrientItem::GetSize() {
     paf::ImageExtent r = size;
     return r;
 }
-#endif
-
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 // symbol: func_0001A430
+
 paf::ImageExtent PhOrientItem::GetSize() {
     if (size.w == 0 && size.h == 0) {
         paf::Image *img = paf::Image::Open(GetEntry()->GetName().buf, 0, (paf::ImageFormat) 0, 0, 0);
@@ -823,16 +1117,11 @@ paf::ImageExtent PhOrientItem::GetSize() {
     paf::ImageExtent r = size;
     return r;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-#if FW_VERSION == 103
-#else
-#endif
-#endif
-
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 // symbol: func_0001A534
+#endif
+
+#if FW_VERSION < 201
 u16 PhOrientItem::GetOrient() {
     if (orient == 0) {
         PhExif *m = func_0002BF84(GetEntry()->GetName().buf);
@@ -859,41 +1148,11 @@ u16 PhOrientItem::GetOrient() {
     }
     return orient;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-#if FW_VERSION == 103
-u16 PhOrientItem::GetOrient() {
-    if (orient == 0) {
-        PhExif *m = func_0002BF84(GetEntry()->GetName().buf);
-
-        if (m != 0) {
-#if FW_VERSION < 150
-            unk24 = 2;
-#endif
-#if FW_VERSION == 100
-            PhMapVal *v = func_0001722C(&m->map, 0x112);
-#else
-            PhMapVal *v = m->Find(0x112);
-#endif
-            if (v != 0) {
-                orient = func_0002CA9C((Unk_func_0002CA9C_0 *) v);
-            }
-            delete m;
-        }
-#if FW_VERSION >= 150
-        else {
-            orient = 1;
-        }
-#endif
-    }
-    return orient;
-}
-#endif
 #endif
 
 #if FW_VERSION == 100
 // symbol: func_000180E8
+
 paf::Image *func_000180E8(PhImgOwner *o, s32 w, s32 h, bool async) {
     paf::Image *cur = o->image;
 
@@ -929,6 +1188,7 @@ void func_000181BC(void **arg0, s32 arg1, s32 arg2) {
 
 #if FW_VERSION == 100
 // symbol: func_0001820C
+
 void func_0001820C(PhImageHolder *o, paf::Image *img) {
     if (o->img != 0) {
         paf::ImageExtent a;
@@ -1045,33 +1305,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019E40);
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019F60);
 
 // symbol: func_0001A8A8
-void func_0001A8A8(PhLoadable *o, void (*cb)(s32 result, s32 arg), s32 arg) {
-    if (o->result == 0) {
-        if (cb != 0) {
-            PhWaiter *w = new PhWaiter;
-
-            w->next = 0;
-            w->cb = cb;
-            w->arg = arg;
-            if (o->waiters != 0) {
-                PhWaiter *p = o->waiters;
-
-                while (p->next != 0) {
-                    p = p->next;
-                }
-                p->next = w;
-            } else {
-                o->waiters = w;
-            }
-        }
-        func_0001A7F0((u8 *) o, Job_Start(0, (void (*)(void ***)) func_0001AE90, o, -1, -1, (M2C_UNK *) func_0001AEAC));
-    } else if (cb != 0) {
-        cb(o->result, arg);
-    }
-}
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0001A8A8(PhLoadable *o, void (*cb)(s32 result, s32 arg), s32 arg) {
     if (o->result == 0) {
         if (cb != 0) {
@@ -1184,7 +1420,6 @@ extern "C" void func_0001AD40(s32 cancelled, PhJobRec *rec, s32 x, s32 status) {
     operator delete(rec);
 }
 
-#if FW_VERSION == 103
 extern "C" s32 func_0001ADD0(PhNamedHolder *o, s32 arg1) {
     PhIoStat st;
     s32 r = sceIoGetstat(o->Entry()->GetName().buf, &st);
@@ -1203,26 +1438,6 @@ extern "C" s32 func_0001ADD0(PhNamedHolder *o, s32 arg1) {
     }
     return r;
 }
-#else
-extern "C" s32 func_0001ADD0(PhNamedHolder *o, s32 arg1) {
-    PhIoStat st;
-    s32 r = sceIoGetstat(o->Entry()->GetName().buf, &st);
-
-    if (r == 0) {
-        PhDateTime t;
-
-        t.year = st.st_mtime.year;
-        t.month = st.st_mtime.month;
-        t.day = st.st_mtime.day;
-        t.hour = st.st_mtime.hour;
-        t.minute = st.st_mtime.minute;
-        t.second = st.st_mtime.second;
-        t.microsecond = st.st_mtime.microsecond;
-        func_0001A738((u8 *) o, (const Quad *) &t);
-    }
-    return r;
-}
-#endif
 #endif
 
 #if FW_VERSION == 103
@@ -1286,6 +1501,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B180);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 // symbol: func_0001B1E8
+
 VStrN Class_00024FA8::PathTailOf(const Str_0000389C *path) {
     s32 i = func_00011334(path, D_00024E80, -1, sce_paf_private_strlen((s32) D_00024E80));
 
@@ -1295,7 +1511,6 @@ VStrN Class_00024FA8::PathTailOf(const Str_0000389C *path) {
     return func_0000394C((const VStr *) path, i + 1, -1);
 }
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 void PhAsyncLoader::When(void (*cb)(PhAsyncLoader *l, s32 result, s32 arg), s32 arg) {
     if (state < 2) {
         if (cb != 0) {
@@ -1340,7 +1555,7 @@ void PhAsyncLoader::When(void (*cb)(PhAsyncLoader *l, s32 result, s32 arg), s32 
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00005100(PhotoObj *obj) {
     s32 temp_v0;
 
@@ -1352,7 +1567,9 @@ void func_00005100(PhotoObj *obj) {
         obj->unk2C = 0;
     }
 }
-#else
+#endif
+
+#if FW_VERSION == 103
 void func_00005100(struct Unk_func_00003DCC_0 *arg0) {
     s32 temp_v0;
 
@@ -1364,10 +1581,7 @@ void func_00005100(struct Unk_func_00003DCC_0 *arg0) {
         ((PhotoObj *) arg0)->unk38 = 0;
     }
 }
-#endif
-#endif
 
-#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AAB8);
 #endif
 
@@ -1398,14 +1612,11 @@ void func_0001B4C4(PhotoObj *obj_2) {
 #endif
     }
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0001B52C(s32 arg0) {
     func_0000529C(arg0, 0, 0);
 }
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 void PhAsyncLoader::LoadStage(void (*cb)(s32 arg), s32 arg) {
     if (state < 4) {
         if (cb != 0) {
@@ -1450,7 +1661,6 @@ void PhAsyncLoader::LoadStage(void (*cb)(s32 arg), s32 arg) {
     }
 }
 #endif
-#endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AD34);
@@ -1491,7 +1701,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AE3C);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B780);
-
 #endif
 
 #if FW_VERSION == 103
@@ -1680,12 +1889,17 @@ s32 func_0001CBF0(void) {
     sceIoClose(fd);
     return val;
 }
+#endif
 
 #if FW_VERSION == 103
 extern "C" void func_0001A84C(Class_00024F30 *, s32);
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0001CD50(Class_00024F30 *, s32);
 #endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 Class_00024F30::~Class_00024F30() {
 #if FW_VERSION == 103
     func_0001A84C(this, 1);
@@ -1746,6 +1960,7 @@ s32 func_0001CDD4(PhotoVer150M12 *arg0) {
 }
 
 // symbol: func_00007000
+
 PhNodeList *PhNodeList::At(u32 i) {
     if (i < Count()) {
         return (PhNodeList *) items.At(i);
@@ -1753,7 +1968,6 @@ PhNodeList *PhNodeList::At(u32 i) {
     return 0;
 }
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 void Obj1CE30::EraseItem(V1CE30 *item) {
     Obj1CE30 *self = this;
     for (Iter1CE30 it = self->vec.begin(); it != self->vec.end(); ++it) {
@@ -1764,7 +1978,6 @@ void Obj1CE30::EraseItem(V1CE30 *item) {
         }
     }
 }
-#endif
 
 void func_0001CEE4(s32 arg0, s32 arg1, s32 arg2) {
     PhotoObj *temp_v0;
@@ -1802,7 +2015,8 @@ void func_0001D000(s32 cancelled, PhJobRec *rec, s32 x, s32 status) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C7F4);
+Class_00024EF0::Class_00024EF0(Str_0000389C path, s32 x) : Class_00024F30(path, x) {
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1810,8 +2024,6 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001D084);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AD90);
-
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CAA4);
 #endif
 
@@ -1939,6 +2151,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00023F54_v100);
 INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00023F58);
 
 // symbol: func_0001A8A8
+
 void func_0001A8A8(PhLoadable *o, void (*cb)(s32 result, s32 arg), s32 arg) {
     if (o->result == 0) {
         if (cb != 0) {
@@ -2091,6 +2304,7 @@ void func_0001AD18(PhotoVtVer150M20 ***arg0) {
 }
 
 // symbol: func_0001AD40
+
 extern "C" void func_0001AD40(s32 cancelled, PhJobRec *rec, s32 x, s32 status) {
     if (cancelled == 0) {
         rec->done(status, rec->arg);
@@ -2156,6 +2370,7 @@ Class_00024FA8::~Class_00024FA8() {
 }
 
 // symbol: func_0001B1E8
+
 VStrN Class_00024FA8::PathTailOf(const Str_0000389C *path) {
     s32 i = func_00011334(path, D_00024E80, -1, sce_paf_private_strlen((s32) D_00024E80));
 
@@ -2164,10 +2379,9 @@ VStrN Class_00024FA8::PathTailOf(const Str_0000389C *path) {
     }
     return func_0000394C((const VStr *) path, i + 1, -1);
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: func_0001B280
+
 void PhAsyncLoader::When(void (*cb)(PhAsyncLoader *l, s32 result, s32 arg), s32 arg) {
     if (state < 2) {
         if (cb != 0) {
@@ -2197,10 +2411,9 @@ void PhAsyncLoader::When(void (*cb)(PhAsyncLoader *l, s32 result, s32 arg), s32 
         }
     }
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: func_00005100
+
 void func_00005100(struct Unk_func_00003DCC_0 *arg0) {
     s32 j;
 
@@ -2242,10 +2455,9 @@ void func_0001B4C4(PhotoObj *obj_2) {
 void func_0001B52C(s32 arg0) {
     func_0000529C(arg0, 0, 0);
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: func_0000529C
+
 void PhAsyncLoader::LoadStage(void (*cb)(s32 arg), s32 arg) {
     if (state < 4) {
         if (cb != 0) {
@@ -2279,9 +2491,7 @@ void PhAsyncLoader::LoadStage(void (*cb)(s32 arg), s32 arg) {
         }
     }
 }
-#endif
 
-#if FW_VERSION == 100
 void func_000193F8(PhotoObj *obj_2) {
     PhCb1Node *n;
 
@@ -2613,15 +2823,14 @@ s32 func_0001CDD4(PhotoVer150M12 *arg0) {
 }
 
 // symbol: func_00007000
+
 PhNodeList *PhNodeList::At(u32 i) {
     if (i < Count()) {
         return (PhNodeList *) items.At(i);
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
 void Obj1CE30::EraseItem(V1CE30 *item) {
     Obj1CE30 *self = this;
     for (Iter1CE30 it = self->vec.begin(); it != self->vec.end(); ++it) {
