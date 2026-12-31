@@ -1040,7 +1040,6 @@ struct Obj_9784 {
     DirEnt_9784 *f10;
     bool *f14;
 };
-extern "C" s32 sce_paf_private_strncmp(const char *, const char *, s32);
 #endif
 
 #if FW_VERSION == 100
@@ -1134,7 +1133,6 @@ struct Obj_9A68 {
     DirEnt_9A68 *fC;
     DirEnt_9A68 *f10;
 };
-extern "C" s32 sce_paf_private_strncmp(const char *, const char *, s32);
 #endif
 
 #if FW_VERSION == 100

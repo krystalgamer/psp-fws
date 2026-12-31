@@ -131,9 +131,77 @@ void func_00011814(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_000026B0);
+extern const char D_0001020C[]; /* "ms0:/PSP" */
+extern const char D_0001ADA0[];
+extern const char D_0001ADB4[];
+extern "C" s32 func_000119C8(const char *);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00002794);
+
+/* create ms0:/PSP and ms0:/PSP/SAVEDATA when they do not exist */
+extern "C" s32 func_000026B0(void) {
+    s32 r;
+
+    r = func_00009330(D_0001020C);
+    if (r != 1) {
+        if (r == (s32) 0x80010002 || r == (s32) 0x80000202) {
+            r = sceIoMkdir(D_0001020C, 0x1FF);
+            if (r != 0) {
+                return r;
+            }
+        } else {
+            return r;
+        }
+    }
+    r = func_00009330(D_0001ADA0);
+    if (r != 1) {
+        if (r == (s32) 0x80010002 || r == (s32) 0x80000202) {
+            r = sceIoMkdir(D_0001ADA0, 0x1FF);
+            if (r != 0) {
+                return r;
+            }
+        } else {
+            return r;
+        }
+    }
+    return 0;
+}
+
+extern "C" s32 func_00011834(const char *dirName, s32 title, const char *data, u16 flag) {
+    char path[0xE0];
+    s32 r;
+
+    if (func_00009448(dirName) != 0) {
+        return 0x80083014;
+    }
+    r = func_00009330(D_0001020C);
+    if (r != 1) {
+        if (r == (s32) 0x80010002 || r == (s32) 0x80000202) {
+            r = sceIoMkdir(D_0001020C, 0x1FF);
+            if (r != 0) {
+                return r;
+            }
+        } else {
+            return r;
+        }
+    }
+    sce_paf_private_sprintf(path, D_0001ADB4, D_0001ADA0, dirName);
+    r = func_00009330(path);
+    if (r != 1) {
+        r = sceIoMkdir(path, 0x1FF);
+        if (r != 0) {
+            return r;
+        }
+    }
+    r = func_000026B0();
+    if (r < 0) {
+        return r;
+    }
+    r = func_000119C8(data);
+    if (r != 0) {
+        return r;
+    }
+    return func_00011AB8((s32) path, title, (s32) data, flag, 1);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -259,10 +327,13 @@ extern u16 D_0002099C[];
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 alloc) {
     char tmp[0x40];
     SfFile *sfo = NULL;
+#if FW_VERSION >= 150
+    s32 level;
+#endif
     void *entry;
     u32 sfoSize = 0;
     u8 *p;
@@ -284,7 +355,12 @@ extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
         }
         p += D_0002095C[i];
     }
+#if FW_VERSION >= 150
+    level = data[0x500];
+    if (func_0001C328(sfo, D_0002097C[i], &level, D_0002099C[i], sizeof(level), D_0002095C[i]) != 0) {
+#else
     if (func_0001C328(sfo, D_0002097C[i], data + 0x500, D_0002099C[i], 1, D_0002095C[i]) != 0) {
+#endif
         goto fail;
     }
     func_0001C328(sfo, D_0002097C[4], D_0002093C[0], D_0002099C[4], D_0002094C[0], D_0002095C[4]);
@@ -333,7 +409,7 @@ fail:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00011AB8);
 #endif
 
@@ -494,7 +570,40 @@ s32 func_00002FAC(s32 arg0, u32 arg1) {
     return (((s32) (arg0 + 1) / (s32) (arg1 >> 5)) + 1) * arg1;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_00002FD4);
+s32 func_0001212C(const char *dirName, s32 (*isCanceled)(s32), s32 job, u32 blk, u8 withEntries) {
+    SceIoDirent ent;
+    char path[0xE0];
+    s32 fd;
+    s32 r;
+    s32 count = 0;
+    u32 blocks = 0;
+
+    sce_paf_private_memset((s32) &ent, 0, sizeof(ent));
+    sce_paf_private_sprintf(path, D_0001ADB4, D_0001ADA0, dirName);
+    fd = sceIoDopen(path);
+    if (fd < 0) {
+        return fd;
+    }
+    while ((r = sceIoDread(fd, &ent)) != 0) {
+        if (r < 0) {
+            sceIoDclose(fd);
+            return fd;
+        }
+        if (isCanceled != 0 && isCanceled(job) != 0) {
+            sceIoDclose(fd);
+            return 0x80084001;
+        }
+        if ((ent.d_stat.st_mode & 0xF000) == 0x2000 || (ent.d_stat.st_mode & 0xF000) == 0x4000) {
+            count++;
+            blocks += ((u32) ent.d_stat.st_size + blk - 1) / blk;
+        }
+    }
+    sceIoDclose(fd);
+    if (withEntries) {
+        return blocks * blk + func_00002FAC(count, blk);
+    }
+    return blocks * blk;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -583,10 +692,11 @@ s32 func_0001212C(const char *dirName, s32 (*isCanceled)(s32), s32 job, u32 blk,
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 /* size of a save in blocks of `blk` bytes: PARAM.SFO, the data file and the four optional files */
 s32 func_0001232C(SdSaveParam *p, u32 blk, u8 withEntries) {
 #if FW_VERSION >= 150
+    SceIoStat st;
     s32 ret;
     s32 count = 2;
     u32 blocks = (0x1330 + blk - 1) / blk + (p->dataSize + 0x10 + blk - 1) / blk;
@@ -595,19 +705,18 @@ s32 func_0001232C(SdSaveParam *p, u32 blk, u8 withEntries) {
         count++;
         blocks += (p->icon0.size + blk - 1) / blk;
     } else if (p->icon0.path != 0) {
-        SceIoStat st;
-        ret = sceIoGetstat(p->icon0.path, &st);
+        SceIoStat st0;
+        ret = sceIoGetstat(p->icon0.path, &st0);
         if (ret != 0) {
             return ret;
         }
         count++;
-        blocks += (st.st_size + (blk - 1)) / blk;
+        blocks += (st0.st_size + (blk - 1)) / blk;
     }
     if (p->icon1.buf != 0 && p->icon1.size != 0) {
         count++;
         blocks += (p->icon1.size + blk - 1) / blk;
     } else if (p->icon1.path != 0) {
-        SceIoStat st;
         ret = sceIoGetstat(p->icon1.path, &st);
         if (ret != 0) {
             return ret;
@@ -619,7 +728,6 @@ s32 func_0001232C(SdSaveParam *p, u32 blk, u8 withEntries) {
         count++;
         blocks += (p->pic1.size + blk - 1) / blk;
     } else if (p->pic1.path != 0) {
-        SceIoStat st;
         ret = sceIoGetstat(p->pic1.path, &st);
         if (ret != 0) {
             return ret;
@@ -631,7 +739,6 @@ s32 func_0001232C(SdSaveParam *p, u32 blk, u8 withEntries) {
         count++;
         blocks += (p->snd0.size + blk - 1) / blk;
     } else if (p->snd0.path != 0) {
-        SceIoStat st;
         ret = sceIoGetstat(p->snd0.path, &st);
         if (ret != 0) {
             return ret;
@@ -639,11 +746,10 @@ s32 func_0001232C(SdSaveParam *p, u32 blk, u8 withEntries) {
         count++;
         blocks += (st.st_size + (blk - 1)) / blk;
     }
-    ret = blocks * blk;
     if (withEntries) {
-        ret += func_000120BC(count, blk);
+        return blocks * blk + func_00002FAC(count, blk);
     }
-    return ret;
+    return blocks * blk;
 #else
     SceIoStat st;
     s32 count = 2;
@@ -692,7 +798,7 @@ s32 func_0001232C(SdSaveParam *p, u32 blk, u8 withEntries) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_0001232C);
 #endif
 

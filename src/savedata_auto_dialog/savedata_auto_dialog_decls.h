@@ -1152,6 +1152,11 @@ typedef struct SuRdr {
     s32 chunk;
     s32 unk134;
     s32 count;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    s32 unk13C;
+    u8 fileStat[0x58]; /* SceIoStat of the file being copied */
+    u8 dirStat[0x58]; /* SceIoStat of the source directory */
+#endif
 } SuRdr;
 
 struct Unk_func_00012C0C_0 {
@@ -2462,7 +2467,11 @@ void func_00014200(s32 *arg0);
 s32 func_00014224(void);
 void func_0001425C(s32 arg0, s32 arg1);
 M2C_UNK func_00014270(...);
+#if FW_VERSION >= 150
+s32 func_000142A8(s32 (*isCanceled)(s32), s32 job);
+#else
 s32 func_000142A8(s32 arg0, s32 arg1);
+#endif
 M2C_UNK func_000142AC(...);
 M2C_UNK func_000142CC(...);
 M2C_UNK func_0001434C(...);
@@ -2728,6 +2737,9 @@ s32 sceIoMkdir(const char *dir, s32 mode);
 s32 sceIoOpen(void *, s32, s32);
 s32 sceIoRead(s32 fd, void *buf, s32 size);
 s32 sceIoRemove(const char *path);
+s32 sceIoRmdir(const char *path);
+s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
+s32 sce_paf_private_strncmp(const char *a, const char *b, s32 n);
 s32 sceIoRename(const char *from, const char *to);
 M2C_UNK sceIoUnassign(M2C_UNK *);
 s32 sceIoWrite(s32 fd, const void *data, u32 size);

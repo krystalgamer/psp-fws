@@ -230,7 +230,8 @@ typedef struct SuStat {
 } SuStat;
 
 typedef struct SuEntry34 {
-    u8 unk0[0x30];
+    char name[0x20];
+    u8 mtime[0x10]; /* ScePspDateTime */
     s32 unk30;
 } SuEntry34;
 
