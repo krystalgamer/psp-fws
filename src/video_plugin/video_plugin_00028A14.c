@@ -260,16 +260,16 @@ s32 func_00028FE0(VidDemuxWorker *a0) {
 // symbol: func_0002903C
 
 void Class_00043B98::SetPictureSource(Class_00043B00 *src) {
-    s32 observer = (s32)this + 0x38;
+    s32 observer = (s32)this + PAF_BASE_SIZE;
     m40 = (VidQueOwner_14 *)src;
-    func_0002B9C0(observer, (s32)src + 0x160, 1);
+    func_0002B9C0(observer, (s32)&src->m160, 1);
 }
 
 // symbol: func_00029064
 
 void Class_00043B98::SetNodeSource(Class_00043A60 *src) {
-    s32 observer = (s32)this + 0x38;
+    s32 observer = (s32)this + PAF_BASE_SIZE;
     m44 = (VidQueOwner_14 *)src;
-    func_0002B9C0(observer, (s32)src + 0x200, 2);
+    func_0002B9C0(observer, (s32)&src->m200, 2);
 }
 #endif

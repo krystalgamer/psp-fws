@@ -2076,10 +2076,26 @@ extern const char D_00044EA0[];
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 func_00035114(void) {
+    vsh::ShowButtonNavigation_Enter((bool) 0);
+    vsh::ShowButtonNavigation_Back((bool) 0);
+    return 1;
+}
+
+Class_00044E58::~Class_00044E58() {
+    D_0004637C = 0;
+}
+#endif
+
+#if FW_VERSION < 150
 Class_00044EB8::Class_00044EB8()
     : Class_00043FD0((M2C_UNK)D_00044E80, (M2C_UNK)D_00044E70),
-      m44(D_00044E90), m108((char *)m68, 4, 0x28), m128(D_00044EA0) {
+      m44(D_00044E90),
+#if FW_VERSION >= 150
+      mListLock(D_00049D98),
+#endif
+      m108((char *)m68, 4, 0x28), m128(D_00044EA0) {
     f5C = 1;
     f64 = &f60;
     f4C = 0;
@@ -2093,23 +2109,11 @@ Class_00044EB8::Class_00044EB8()
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_00035114(void) {
-    vsh::ShowButtonNavigation_Enter((bool) 0);
-    vsh::ShowButtonNavigation_Back((bool) 0);
-    return 1;
-}
-
-Class_00044E58::~Class_00044E58() {
-    D_0004637C = 0;
-}
-
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_000351A8);
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_000352C8);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", _ZN16Class_00044EB8_2D2Ev);
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", _ZN16Class_00044EB8_2D1Ev);

@@ -126,9 +126,8 @@ done:;
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001CF9C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001D028);
+Class_00043250::Class_00043250() : Class_00043FD0((M2C_UNK) D_0004312C, (M2C_UNK) D_00043138) {
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

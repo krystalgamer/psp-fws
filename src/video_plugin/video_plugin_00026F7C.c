@@ -970,35 +970,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_0002B0C4_v150);
 INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_0002B148);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_0002B1A8);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_0002B228);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_0002B250);
-
-void func_0002B278(s32 arg0) {
-    ((Class_00043B98_2 *) (arg0 - 0x3C))->Class_00043B98_2::~Class_00043B98_2();
-}
-
-void func_0002B294(s32 arg0) {
-    _ZN16Class_00043B98_2D0Ev(arg0 - 0x3C);
-}
-
-void func_0002B2B0(s32 arg0, s32 arg1, s32 arg2) {
-    func_0002AC00(arg0 - 0x3C, arg1, arg2);
-}
-
-void func_0002B2CC(VideoStateObj *arg0, s32 arg1) {
-    arg0->unk00 = (s32) (func_0002F2C8(arg1) & 1);
-    arg0->unk04 = func_0002F2E0(arg1 + 2);
-}
-
-void func_0002B318(s32 *arg0, const u8 *arg1) {
-    s32 temp_v0;
-
-    temp_v0 = arg1[0] << 8;
-    *arg0 = temp_v0;
-    *arg0 = temp_v0 | arg1[1];
-}
 #endif
 
 #if FW_VERSION == 103
@@ -1037,10 +1008,47 @@ s32 func_00028FE0(VidDemuxWorker *a0) {
     a0->mutex.Unlock();
     return 0;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_0002903C);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void Class_00043B98::SetPictureSource(Class_00043B00 *src) {
+    s32 observer = (s32)this + PAF_BASE_SIZE;
+    m40 = (VidQueOwner_14 *)src;
+    func_0002B9C0(observer, (s32)&src->m160, 1);
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00029064);
+void Class_00043B98::SetNodeSource(Class_00043A60 *src) {
+    s32 observer = (s32)this + PAF_BASE_SIZE;
+    m44 = (VidQueOwner_14 *)src;
+    func_0002B9C0(observer, (s32)&src->m200, 2);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0002B278(s32 arg0) {
+    ((Class_00043B98_2 *) (arg0 - 0x3C))->Class_00043B98_2::~Class_00043B98_2();
+}
+
+void func_0002B294(s32 arg0) {
+    _ZN16Class_00043B98_2D0Ev(arg0 - 0x3C);
+}
+
+void func_0002B2B0(s32 arg0, s32 arg1, s32 arg2) {
+    func_0002AC00(arg0 - 0x3C, arg1, arg2);
+}
+
+void func_0002B2CC(VideoStateObj *arg0, s32 arg1) {
+    arg0->unk00 = (s32) (func_0002F2C8(arg1) & 1);
+    arg0->unk04 = func_0002F2E0(arg1 + 2);
+}
+
+void func_0002B318(s32 *arg0, const u8 *arg1) {
+    s32 temp_v0;
+
+    temp_v0 = arg1[0] << 8;
+    *arg0 = temp_v0;
+    *arg0 = temp_v0 | arg1[1];
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

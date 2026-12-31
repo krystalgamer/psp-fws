@@ -6147,16 +6147,26 @@ extern char D_00043A34[];
 Class_00043A60::Class_00043A60()
     : Class_00043FD0((M2C_UNK) D_00043A0C, (M2C_UNK) D_000439F8),
       m44(D_00043A20),
+#if FW_VERSION >= 150
+      mListLock(D_00043A34),
+#endif
       m1E0((char *) m58, 2, 0xC4),
+#if FW_VERSION < 150
       m200(D_00043A34) {
+#else
+      m200(D_00048894) {
+#endif
     f54 = &f50;
+#if FW_VERSION >= 103
+    f4D = 1;
+#endif
     f4C = 0;
     f50 = 0;
     *(s32 *) pad3C = 0;
     sce_paf_private_memset(m58, 0, 0x188);
     for (s32 i = 0; i < 2; i++) {
-        *(void **) ((char *) this + 0xB4 + i * 0xC4) = sce_paf_private_memalign(0x40, 0x29220);
-        *(void **) ((char *) this + 0x10C + i * 0xC4) = sce_paf_private_memalign(0x40, 0x29220);
+        *(void **) ((char *) this + (0xB4 + LAYOUT_103_P4 + LAYOUT_150_P8) + i * 0xC4) = sce_paf_private_memalign(0x40, 0x29220);
+        *(void **) ((char *) this + (0x10C + LAYOUT_103_P4 + LAYOUT_150_P8) + i * 0xC4) = sce_paf_private_memalign(0x40, 0x29220);
     }
 }
 #endif
@@ -6268,9 +6278,37 @@ void func_0002759C(M2C_UNK **arg0) {
     _ZN14Class_00044158D2Ev((s32) arg0);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00028C48);
+extern "C" {
+extern char D_00043AA0[];
+extern char D_00043AB0[];
+extern char D_00043AC0[];
+extern char D_00043AD0[];
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00028D84);
+Class_00043B00::Class_00043B00()
+    : Class_00043FD0((M2C_UNK) D_00043AB0, (M2C_UNK) D_00043AA0),
+      m44(D_00043AC0),
+      m140((char *) m108, 1, 0x38),
+      m160(D_00043AD0) {
+    f78 = 0xBBB;
+    f104 = &f100;
+    f7D = 1;
+    f74 = 4;
+    f4C = 0;
+    f50 = 0;
+    f7C = 0;
+    f60 = 0;
+    f68 = 0;
+    f54 = 0;
+    f58 = 0;
+    f5C = 0;
+    f6C = 0;
+    f70 = 0;
+    f100 = 0;
+    *(s32 *) pad3C = 0;
+    sce_paf_private_memset(m80, 0, 0x38);
+    sce_paf_private_memset(mB8, 0, 0x38);
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", _ZN14Class_00043B00D2Ev);
 
