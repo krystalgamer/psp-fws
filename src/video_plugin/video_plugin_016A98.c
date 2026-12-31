@@ -940,6 +940,9 @@ void func_00018000(s32 arg0) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
     DispatchLock lock;
     func_0000A3EC();
+#elif FW_VERSION == 103
+    DispLock lock;
+    func_0000A3EC();
 #else
     func_000176E8(0);
 #endif
@@ -953,7 +956,19 @@ void func_0001801C(s32 arg0) {
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019B7C);
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019C0C);
+extern "C" void func_000176E8(u8 a0);
+
+void func_00019C0C(s32 arg0) {
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    DispatchLock lock;
+    func_0000A3EC();
+#elif FW_VERSION == 103
+    DispLock lock;
+    func_0000A3EC();
+#else
+    func_000176E8(0);
+#endif
+}
 
 void func_0001801C(s32 arg0) {
     func_00010608((paf::View *) arg0);
@@ -963,12 +978,9 @@ void func_0001801C(s32 arg0) {
 #if FW_VERSION == 100
 void func_00018038(VideoStateObj *arg0) {
 #if FW_VERSION >= 103 && FW_VERSION < 201
-#if FW_VERSION == 103
-    ((VideoPlayerApp *)D_00045B84)->unk90 = 0;
-#else
-    ((VideoPlayerApp *)D_00045B84)->unk94 = 0;
-#endif
-    if (arg0->unkEC != 0 && func_0000808C() != 0) {
+    s32 loaded = arg0->unkEC;
+    ((VideoPlayerApp *)D_00045B84)->appBusy = 0;
+    if (loaded != 0 && func_0000808C() != 0) {
         if (func_000183E0((VideoCallbackTable *)D_00045B84, 7) != 0) {
             func_00018454((Obj18454 *)D_00045B84, 7, 0);
             return;

@@ -1043,7 +1043,97 @@ extern "C" const u32 D_0004784C_pad[3] = { 0, 0, 0 };
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_000153F8", func_000160E0);
+extern "C" void func_000160E0(void *arg0, Ev160E0 *ev) {
+    u32 code = ev->f8;
+    if ((code >> 8) & 0x80) {
+        return;
+    }
+    VideoCtrlB60 *g = D_00045B60;
+    if (g == 0 || g->f20 == 0) {
+        return;
+    }
+    if (g->fB4 != 0 && func_00010E4C((s32)g->fB4) != 0) {
+        g = D_00045B60;
+        if ((g->fB4->f4 & 5) == 0) {
+            return;
+        }
+        if (g->f28 != 0) {
+            g->f28->SetEventIgnore(0x90, 0.0f, true);
+            g = D_00045B60;
+        }
+        if (g->f24 != 0) {
+            g->f24->SetEventIgnore(0x90, 0.0f, true);
+        }
+        return;
+    }
+    s32 p = D_00045B60->f20;
+    switch (ev->f8 & 0xFF) {
+    case 5:
+    case 6:
+        func_0001698C();
+#if FW_VERSION >= 103
+        ((void (*)(void)) func_0000250C)();
+#else
+        func_0000250C(1);
+#endif
+        break;
+    case 7:
+#if FW_VERSION == 100
+        func_00012EF0();
+#elif FW_VERSION == 103
+        func_00012EF0(0);
+#else
+        func_00013398(0);
+#endif
+        if (func_0000D48C(p) == 0) {
+            if (func_0000E84C(p) == 0) {
+#if FW_VERSION == 103
+                func_0000D6FC((struct ObjD6FC *)p, 1);
+#else
+                func_0000D6FC((struct ObjD6FC *)p);
+#endif
+            } else {
+                func_0000D56C(p);
+            }
+            func_0000D4C8(p);
+        }
+        break;
+    case 29:
+#if FW_VERSION == 100
+        func_00012EF0();
+#elif FW_VERSION == 103
+        func_00012EF0(0);
+#else
+        func_00013398(0);
+#endif
+        if (func_0000FD34() != 0) {
+            func_0001698C();
+        }
+        break;
+    case 30:
+#if FW_VERSION == 100
+        func_00012EF0();
+#elif FW_VERSION == 103
+        func_00012EF0(0);
+#else
+        func_00013398(0);
+#endif
+        func_0000E170(p);
+        break;
+    case 31:
+#if FW_VERSION == 100
+        func_00012EF0();
+#elif FW_VERSION == 103
+        func_00012EF0(0);
+#else
+        func_00013398(0);
+#endif
+        func_0000E02C(p);
+        break;
+    }
+}
+
+extern "C" const u32 D_00045A64_pad[3] = { 0, 0, 0 };
 #endif
 
 #if FW_VERSION == 100

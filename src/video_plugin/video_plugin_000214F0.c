@@ -17,7 +17,6 @@ void func_00021438(s32);
 void func_00021D90(s32);
 void func_00021DF0(s32);
 void func_00021ED4(s32);
-void func_00022894(s32);
 void func_000286FC(s32);
 }
 #endif
@@ -811,8 +810,8 @@ void func_000239CC(s32 arg0) {
     func_000205CC((VideoCoreEngine *)(arg0 - PAF_BASE_SIZE));
 }
 
-extern "C" void func_000239E8(s32 arg0) {
-    func_00022894(arg0 - PAF_BASE_SIZE);
+extern "C" void func_000239E8(s32 arg0, s32 arg1) {
+    func_00022894(arg0 - PAF_BASE_SIZE, (struct S34 *) arg1);
 }
 
 extern "C" void func_00023A04(s32 arg0, s32 arg1) {
@@ -872,7 +871,11 @@ void func_000241DC(s32 arg0) {
 }
 
 void func_000241F8(s32 arg0, s32 arg1) {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    func_00023090(arg0 - 0x3C, (struct S34 *) arg1);
+#else
     func_00023090(arg0 - 0x3C, arg1);
+#endif
 }
 
 void func_00024214(s32 arg0, s32 arg1) {

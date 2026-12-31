@@ -180,7 +180,6 @@ void func_00021438(s32);
 void func_00021D90(s32);
 void func_00021DF0(s32);
 void func_00021ED4(s32);
-void func_00022894(s32);
 void func_000286FC(s32);
 }
 

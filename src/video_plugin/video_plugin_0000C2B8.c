@@ -178,12 +178,20 @@ s32 ObjC40C::Method_C40C() {
         run:
         {
             s32 type = msg1.f0;
+#if FW_VERSION == 103
+            if (has1 != 0 && msg1.f14 != 0 && msg1.f14 != 2) {
+                self->f40 = 0;
+                func_00002C04(func_00002B14(msg1.f14), 0);
+                return 3;
+            }
+#else
             if (has1 != 0 && msg1.f14 != 0) {
                 self->f40 = 0;
                 func_0000D980((void **)self, 0);
                 self->f44 = true;
                 return 0;
             }
+#endif
             if (self->f28 && self->f14 != 0) {
                 if (has1 != 0) {
                     if (type == 2) {
@@ -4109,7 +4117,7 @@ void func_00006AD4(void *, void *, void *, s32, s32);
 }
 
 struct Obj6AD4 {
-    u8 pad[0xB0];
+    u8 pad[0xB0 + PER_FW(0, 4, 0, 0)];
     Obj6AD4(paf::View *v, void *player, s32 plane, s32 core) {
         func_00006AD4(this, v, player, plane, core);
     }
@@ -4207,7 +4215,49 @@ extern const char kFailed10608[0x24] = "Failed to load resource!!\n";
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010608);
+extern "C" void func_000105D0(void);
+
+extern "C" s32 func_00010608(paf::View *view) {
+    D_00045A7C = view;
+#if FW_VERSION == 103
+    if (view->res54 != 0) {
+#else
+    if (view->resource != 0) {
+#endif
+        view->unk1D4 = (void *)func_000103C8;
+#if FW_VERSION < 103
+        view->pageActivated = (void (*)(paf::View *, void *))func_000105D0;
+#endif
+        view->pageClosed = (void (*)(paf::View *, void *))func_000105D0;
+        D_00045A80 = (PageCtl *)func_0000FE78((s32) view);
+        s32 v;
+        {
+            paf::View::Argument a = view->GetArg("video_player");
+            v = a;
+            ((Str_00001834 *)a.str)->~Str_00001834();
+        }
+        D_00045A84 = (void *)v;
+        s32 core;
+        {
+            paf::View::Argument a = view->GetArg("video_core");
+            v = a;
+            ((Str_00001834 *)a.str)->~Str_00001834();
+        }
+        core = v;
+        {
+            paf::View::Argument a = view->GetArg("video_plane");
+            v = a;
+            ((Str_00001834 *)a.str)->~Str_00001834();
+        }
+        D_00045A8C = (s32)new Obj6AD4(view, D_00045A84, v, core);
+        D_00045A88 = D_00045A78;
+        D_00045A94 = 0;
+    } else {
+        sce_paf_private_printf(kFailed10608);
+    }
+}
+
+INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00044E84);
 #endif
 
 #if FW_VERSION == 100
@@ -6183,7 +6233,6 @@ extern "C" void func_000145C8(void *arg0, Evt126E4 *evt) {
 #endif
 
 #if FW_VERSION == 152
-
 struct KO10E4C;
 
 extern "C" s32 func_00010E4C(KO10E4C *, paf::PhEvent *);

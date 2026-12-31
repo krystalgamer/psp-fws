@@ -1847,18 +1847,40 @@ u8 func_000205CC(VideoCoreEngine *arg0) {
 #endif
 
 #if FW_VERSION < 201
-struct S34 { s32 w[13]; };
+struct S34 {
+    s32 w[12];
+    u8 valid;
+    u8 pad31[3];
+};
+/* the title information of the player */
+struct Core205D4 {
+#if FW_VERSION == 100
+    u8 pad0[0x7A0];
+    S34 cur;
+#else
+    u8 pad0[0x7E4 + PER_FW(0, 0, 0xC, 0xC)];
+    S34 cur;
+    S34 next;
+    u8 useNext;
+#endif
+};
 #endif
 
 #if FW_VERSION == 100
-s32 func_000205D4(s32 a0, S34 *a1) {
+extern "C" s32 func_000205D4(s32 a0, S34 *a1) {
     if (a1 == 0) {
         return 1;
     }
-    if (*(u8 *)(a0 + 0x7D0) == 0) {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    if (((Core205D4 *) a0)->useNext && ((Core205D4 *) a0)->next.valid) {
+        *a1 = ((Core205D4 *) a0)->next;
+        return 0;
+    }
+#endif
+    if (((Core205D4 *) a0)->cur.valid == 0) {
         return 0x401;
     }
-    *a1 = *(S34 *)(a0 + 0x7A0);
+    *a1 = ((Core205D4 *) a0)->cur;
     return 0;
 }
 #endif
@@ -3015,7 +3037,22 @@ u8 func_000205CC(VideoCoreEngine *arg0) {
     return arg0->unk7D0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00023090);
+extern "C" s32 func_00023090(s32 a0, S34 *a1) {
+    if (a1 == 0) {
+        return 1;
+    }
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    if (((Core205D4 *) a0)->useNext && ((Core205D4 *) a0)->next.valid) {
+        *a1 = ((Core205D4 *) a0)->next;
+        return 0;
+    }
+#endif
+    if (((Core205D4 *) a0)->cur.valid == 0) {
+        return 0x401;
+    }
+    *a1 = ((Core205D4 *) a0)->cur;
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -3044,7 +3081,22 @@ u8 func_000205CC(VideoCoreEngine *arg0) {
     return *((u8 *)arg0 + 0x814);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00022894);
+extern "C" s32 func_00022894(s32 a0, S34 *a1) {
+    if (a1 == 0) {
+        return 1;
+    }
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    if (((Core205D4 *) a0)->useNext && ((Core205D4 *) a0)->next.valid) {
+        *a1 = ((Core205D4 *) a0)->next;
+        return 0;
+    }
+#endif
+    if (((Core205D4 *) a0)->cur.valid == 0) {
+        return 0x401;
+    }
+    *a1 = ((Core205D4 *) a0)->cur;
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
