@@ -19,13 +19,6 @@ Arr_0000B39C::Arr_0000B39C(const VAlloc_0000B39C &) : data(NULL), count(0), capa
 }
 #endif
 
-#if FW_VERSION < 201
-struct ListElem12 {
-    s32 a, b, c;
-    ~ListElem12();
-};
-#endif
-
 #if FW_VERSION == 100
 Arr_0000B39C::~Arr_0000B39C() {
     if (this->data != 0) {

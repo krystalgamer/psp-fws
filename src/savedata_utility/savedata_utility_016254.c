@@ -18,7 +18,7 @@ s32 func_00016254(s32 x) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 250
 SfFile *func_00016298(s32 a, s32 size) {
     SfFile *f;
     u32 total;
@@ -37,7 +37,11 @@ SfFile *func_00016298(s32 a, s32 size) {
         nameSize = size << 5;
         total = total + (entSize + idxSize + nameSize);
     }
+#if FW_VERSION >= 150
+    f = (SfFile *) D_00022580(total);
+#else
     f = (SfFile *) func_00022DF4(total);
+#endif
     if (f != 0) {
         func_00022FD8(f, 0, total);
         if (a != 0) {
@@ -58,11 +62,11 @@ SfFile *func_00016298(s32 a, s32 size) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00016298);
 #endif
 
-#if FW_VERSION < 201 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION < 282
 void func_00016794(SfFile *f) {
     u32 i;
     SfIndexEntry *ix;
@@ -77,9 +81,7 @@ void func_00016794(SfFile *f) {
         }
     }
 }
-#endif
 
-#if FW_VERSION < 282
 void func_00016A2C(char *buf, SfIndexEntry *idx, s32 n) {
     s32 i;
     s32 off;
@@ -103,7 +105,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001F71C);
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001F998);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 func_00016AD8(s32 fd, SfFile **out) {
     SfFile *f;
     u32 n;
@@ -179,17 +181,15 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00016AD8);
-#endif
-
 #if FW_VERSION >= 250 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00016AD8);
+
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0002080C);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00020AEC);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 func_0001740C(SfFile *f, SfEntryRef *e, void *out) {
     SfFile *sf;
     SfFile *mem;
@@ -246,13 +246,7 @@ ok:
 end:
     return ret;
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001740C);
-#endif
-
-#if FW_VERSION < 201
 s32 func_00017930(SfFile *f, SfEntryRef *e, void *data, u32 size) {
     SfFile *sf;
     SfEntryRef *ent;
@@ -294,15 +288,13 @@ s32 func_00017930(SfFile *f, SfEntryRef *e, void *data, u32 size) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00017930);
-#endif
-
 #if FW_VERSION >= 250 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00017930);
+
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00020F9C);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 func_00017DD8(SfFile *f) {
     u32 i;
     SfFile *sf;
@@ -343,13 +335,7 @@ s32 func_00017DD8(SfFile *f) {
 end:
     return ret;
 }
-#endif
 
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00017DD8);
-#endif
-
-#if FW_VERSION < 201
 s32 func_00018198(void *buf, SfFile **out) {
     SfFile *f;
     u32 idxStart;
@@ -403,15 +389,13 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00018198);
-#endif
-
 #if FW_VERSION >= 250 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00018198);
+
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_000216D8);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 func_000187B0(SfFile *f, SfEntryRef *e, const void *data, u32 size) {
     SfFile *sp10;
     SfFile *sp14;
@@ -459,11 +443,11 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_000187B0);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 250
 s32 func_00018C48(SfFile *f) {
     SfFile *h;
     SfFile *g;
@@ -481,18 +465,22 @@ s32 func_00018C48(SfFile *f) {
                 func_0001C4B4(g, g->entries + i);
             }
         }
+#if FW_VERSION >= 150
+        D_00022584(h);
+#else
         func_00022EB0(h);
+#endif
         ret = 0;
     }
     return ret;
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00018C48);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 func_00018D88(SfFile **out) {
     SfFile *f;
     s32 ret;
@@ -519,15 +507,13 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00018D88);
-#endif
-
 #if FW_VERSION >= 250 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00018D88);
+
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00021DBC);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 void func_00018F24(SfFile *f, u32 *keySize) {
     u32 i;
     u32 dataOff;
@@ -617,7 +603,7 @@ end:
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00019640);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 func_00019798(SfWriter *w, s32 a) {
     SfFile *f;
     s32 pad;
@@ -716,7 +702,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00019798);
 #endif
 
@@ -748,7 +734,7 @@ s32 func_0001A3E4(s32 fd, s32 a) {
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00022C14);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 func_0001A43C(SfFile *f, u32 *out) {
     SfFile *h;
     u32 size;
@@ -782,7 +768,7 @@ end:
 }
 #endif
 
-#if FW_VERSION < 201 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION < 282
 s32 func_0001A6EC(const void *a, const void *b) {
     const char *na;
     const char *nb;
@@ -803,7 +789,7 @@ s32 func_0001A6EC(const void *a, const void *b) {
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00022E3C);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 void func_0001A7BC(SfFile *f) {
     if (f->flags & 4) {
         return;
@@ -817,7 +803,7 @@ void func_0001A7BC(SfFile *f) {
 }
 #endif
 
-#if FW_VERSION < 201 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION < 282
 s32 func_0001AA50(const void *key, const void *elem) {
     const char *k;
     const SfNamedEntry *e;
@@ -832,7 +818,7 @@ s32 func_0001AA50(const void *key, const void *elem) {
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0002305C);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 void *func_0001AAC4(SfFile *f, const char *name) {
     func_0001A7BC(f);
     return func_00023290(name, (void *) f->entries, f->table->count, 0x10, func_0001AA50);
@@ -856,7 +842,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00023144);
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_000231D0);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 void *func_0001AC00(SfFile *f, const char *key) {
     SfKeyCtx ctx;
 
@@ -881,7 +867,7 @@ SfEntry *func_0001AD04(SfFile *f) {
 }
 #endif
 
-#if FW_VERSION < 201 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION < 282
 SfIndexEntry *func_0001AF7C(SfFile *f) {
     u32 i;
     SfIndexEntry *e;
@@ -902,7 +888,7 @@ SfIndexEntry *func_0001AF7C(SfFile *f) {
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_000234EC);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 char *func_0001B1E4(SfFile *f) {
     u32 i;
     char *p;
@@ -950,15 +936,13 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001B438);
-#endif
-
 #if FW_VERSION >= 250 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001B438);
+
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00023864);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 func_0001B688(SfFile *f, void *entry, void **out) {
     SfEntry *e;
     s32 ret;
@@ -1026,11 +1010,11 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001B830);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 SfEntry *func_0001B960(SfFile *f, const char *key, u32 flags, u32 n, s32 c) {
     SfEntry *e;
     SfIndexEntry *ix;
@@ -1070,11 +1054,11 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001B960);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 func_0001BF48(SfFile *f, const char *key, void *value, u16 fmt, u32 size, u32 maxSize) {
     SfFile *h;
     SfEntry *e;
@@ -1122,11 +1106,11 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001BF48);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 func_0001C3C4(SfFile *f, const char *name) {
     SfFile *h;
     void *e;
@@ -1153,11 +1137,11 @@ s32 func_0001C3C4(SfFile *f, const char *name) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001C3C4);
 #endif
 
-#if FW_VERSION < 201 || (FW_VERSION >= 250 && FW_VERSION < 282)
+#if FW_VERSION < 282
 void func_0001C4B4(SfFile *f, SfEntry *entry) {
     if (f == 0 || entry == 0) {
         return;
@@ -1191,7 +1175,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00024858);
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_000249B0);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 func_0001C9B0(SfFile *f) {
     SfFile *h;
     s32 ret;
@@ -1301,7 +1285,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_0001CE7C);
 #endif
 
@@ -1416,7 +1400,7 @@ const char *func_00022A0C(const char *s, s32 *out) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 extern "C" s32 func_00022AE8(const char *arg0) {
     char c;
     s32 val;
@@ -1471,7 +1455,7 @@ extern "C" s32 func_00022AE8(const char *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_016254", func_00022AE8);
 #endif
 

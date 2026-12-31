@@ -73,7 +73,7 @@ Class_00020470::~Class_00020470() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 250
 /* 2.50-2.71 and 2.82+: the C2 copy has no symbol (only C1 is called), so it is still
    part of the preceding asm function there */
 #endif
@@ -428,19 +428,27 @@ s32 func_0000A260(SuUtil1C_271 *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_0000A268);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 250
 s32 func_00008974(u8 *arg0, paf::PhWidget *arg1, s32 a2) {
     SuVt *arg2 = (SuVt *)((void *)a2);
     if (arg2 != NULL && arg1 != NULL) {
         paf::PhEvent ev;
+#if FW_VERSION >= 150
+        if (((Class_000250F0 *)arg0)->unk1D & 1) {
+#else
         if (arg0[0x1D] & 1) {
+#endif
             ev.type = (ev.type & 0xFFFF0000) | 0x401;
             s32 r = ((s32 (*)(void))arg2->fn5C)();
             ev.unkC = r;
             ev.unk10 = r;
             func_00008BE8(arg1, &ev, arg0);
         }
+#if FW_VERSION >= 150
+        if (((Class_000250F0 *)arg0)->unk1D & 2) {
+#else
         if (arg0[0x1D] & 2) {
+#endif
             ev.type = (ev.type & 0xFFFF0000) | 0x400;
             s32 r = ((s32 (*)(void))arg2->fn58)();
             ev.unkC = r;
@@ -453,8 +461,6 @@ s32 func_00008974(u8 *arg0, paf::PhWidget *arg1, s32 a2) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00008974);
-
 s32 func_0000A378(SuWidget *arg0, u32 arg1) {
     s32 var_a1;
     u32 temp_v0;
@@ -655,23 +661,18 @@ Class_000250E0::Class_000250E0() {
 Class_000250E0::~Class_000250E0() {
     Clear();
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: func_00008E24
-#endif
-
-#if FW_VERSION < 250
 void Class_000250E0::Init() {
     this->unk4 = 0;
     this->unk5 = 0;
     this->unk8 = 0;
     this->unkC = 0;
     this->unk10 = 0;
-    this->unk14 = 0;
 #if FW_VERSION >= 150 && FW_VERSION < 201
-    this->unk150_18 = 0;
+    this->unk150_14 = 0;
 #endif
+    this->unk14 = 0;
 }
 
 void func_00008E40(SuEntryTable *arg0) {
@@ -1042,11 +1043,15 @@ s32 func_000093A4(Obj_93A4 *obj, const char *dir, const char (*names)[0x14]) {
 INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_000093A4);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 250
 // symbol: func_0000966C
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 150 && FW_VERSION < 250
+INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_000093A4);
+#endif
+
+#if FW_VERSION < 250
 u8 Class_000250E0::Get(s32 i) {
     u8 v = 0;
 
@@ -1055,9 +1060,7 @@ u8 Class_000250E0::Get(s32 i) {
     }
     return v;
 }
-#endif
 
-#if FW_VERSION < 250
 struct DirEnt_9688 {
     char name[0x30];
     const char *origName;
@@ -1120,12 +1123,6 @@ s32 func_00009688(Obj_9688 *obj, const char *dir, const char (*names)[0x14]) {
     obj->f8 = matched;
     return matched;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_000093A4);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_0000966C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
@@ -1293,8 +1290,6 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_100_D1C8", D_00024FE8);
 
 #if FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_D1C8", D_00024FF8);
-#endif
 
-#if FW_VERSION == 100
 /* vtable of Class_00024FE8 (data; every version includes D_00024FE8 above) */
 #endif

@@ -489,7 +489,12 @@ struct SuListPage {
 /* the confirmation dialog of the page (opened through SuPageCtx.unk2C) */
 struct SuAskDialog {
     u8 pad0[0x10];
-#if FW_VERSION >= 103
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    s32 unk103_10;
+    s32 unk150_14;
+    s32 unk150_18;
+    u8 unk150_1C;
+#elif FW_VERSION >= 103
     s32 unk103_10;
 #endif
     bool unk10;
@@ -517,11 +522,22 @@ struct SuPageCtx {
     bool unk52;
     u8 unk53;
 #if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION < 150
+    u8 unk102_54;
+#else
     s32 unk102_54;
+#endif
 #endif
     SdSaveParam *unk54;
     s32 unk58;
+#if FW_VERSION >= 102 && FW_VERSION < 250
+    u8 unk102_60;
+#else
     void *unk5C;
+#endif
+#if FW_VERSION >= 150 && FW_VERSION < 250
+    s32 unk150_64;
+#endif
 
     s32 RefreshPreview(u8 flag);
     void UpdateSelection();

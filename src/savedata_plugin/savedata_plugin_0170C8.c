@@ -9,9 +9,7 @@ extern const char D_000218A8_v100[8];
 extern const char D_000218B0[0x28];
 extern const char D_000218D8[0x30];
 struct M66It { char **p; int x[3]; };
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_000170C8(Class_00022B58 *s) {
     VStrArray *a = &s->unk20;
     sce_paf_private_printf(D_000218B0, a->count);
@@ -86,13 +84,8 @@ void func_0001906C(struct Unk_func_0001906C_0 *arg0) {
         func_000190E0((s32) arg0, temp_v0 - 0xA);
     }
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: func_000190E0
-#endif
-
-#if FW_VERSION < 201
 void VStrArray::Reserve(s32 n) {
     if (this->data == 0) {
         this->data = (VStr *) sce_paf_private_malloc2(n * sizeof(Str_00011150));

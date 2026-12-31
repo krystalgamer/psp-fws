@@ -48,11 +48,8 @@ void func_0001151C(SuStateObj *obj) {
 }
 #endif
 
-#if FW_VERSION == 100
-/* allocate the buffer pool: count buffers of size bytes (rounded up to 16) */
-#endif
-
 #if FW_VERSION < 201
+/* allocate the buffer pool: count buffers of size bytes (rounded up to 16) */
 extern "C" s32 func_0001156C(u8 count, u16 reqSize) {
     D_00020A2C = 0;
     D_00020A30 = count;

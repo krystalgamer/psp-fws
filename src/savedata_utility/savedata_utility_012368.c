@@ -21,12 +21,15 @@ s32 func_00012368(const char *name, s32 chunk) {
     if (r != 1) {
         return 0x80082009;
     }
-    p = (SuRdr *) func_00017620(0x13C);
+    p = (SuRdr *) func_00017620(sizeof(SuRdr));
     if (p == NULL) {
         return 0x80084003;
     }
-    sce_paf_private_memset((s32) p, 0, 0x13C);
+    sce_paf_private_memset((s32) p, 0, sizeof(SuRdr));
     sce_paf_private_sprintf(p->dir, D_0002546C, name);
+#if FW_VERSION >= 150
+    sceIoGetstat(path, (SceIoStat *)p->stat);
+#endif
     p->chunk = chunk;
     r = func_00012D4C(p, path);
     if (r < 0) {

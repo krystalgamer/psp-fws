@@ -38,6 +38,8 @@ struct SdPoolBuf {
 
 
 
+
+
 /* allocate the buffer pool: count buffers of size bytes (rounded up to 16) */
 extern "C" s32 func_000108E8(u8 count, u16 reqSize) {
     D_000205BC = 0;
@@ -704,18 +706,22 @@ struct SdDSF_18498 {
 };
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 250)
 extern "C" s32 func_00018498(struct SdDSF_18498 *pDSF, const char *pDirPath) {
     char path[0x100];
     SceIoStat st;
     s32 fd = -1;
     s32 ret;
-#if FW_VERSION >= 102
+#if FW_VERSION >= 150
+    if (!pDSF) sce_paf_private___assert(D_000253C8, 0x428, "readSystemFile", "pDSF != NULL");
+#elif FW_VERSION >= 102
     if (!pDSF) sce_paf_private___assert(D_000253C8, 0x402, "readSystemFile", "pDSF != NULL");
 #else
     if (!pDSF) sce_paf_private___assert(D_000253C8, 0x3FE, "readSystemFile", "pDSF != NULL");
 #endif
-#if FW_VERSION >= 102
+#if FW_VERSION >= 150
+    if (!pDirPath) sce_paf_private___assert(D_000253C8, 0x429, "readSystemFile", "pDirPath != NULL");
+#elif FW_VERSION >= 102
     if (!pDirPath) sce_paf_private___assert(D_000253C8, 0x403, "readSystemFile", "pDirPath != NULL");
 #else
     if (!pDirPath) sce_paf_private___assert(D_000253C8, 0x3FF, "readSystemFile", "pDirPath != NULL");
@@ -773,7 +779,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00018498);
 #endif
 

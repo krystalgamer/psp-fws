@@ -148,7 +148,33 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_0189DC", D_00025464);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_0189DC", D_0002546C);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_0189DC", func_00014018);
+s32 func_00012368(const char *name, s32 chunk) {
+    char path[0xE0];
+    SuRdr *p;
+    s32 r;
+
+    sce_paf_private_sprintf(path, D_00025464, D_00025458, name);
+    r = func_000189DC(path);
+    if (r != 1) {
+        return 0x80082009;
+    }
+    p = (SuRdr *) func_00017620(sizeof(SuRdr));
+    if (p == NULL) {
+        return 0x80084003;
+    }
+    sce_paf_private_memset((s32) p, 0, sizeof(SuRdr));
+    sce_paf_private_sprintf(p->dir, D_0002546C, name);
+#if FW_VERSION >= 150
+    sceIoGetstat(path, (SceIoStat *)p->stat);
+#endif
+    p->chunk = chunk;
+    r = func_00012D4C(p, path);
+    if (r < 0) {
+        return 0x80082009;
+    }
+    p->unk11C = r;
+    return (s32) p;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_0189DC", func_00014100);
 

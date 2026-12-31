@@ -1476,9 +1476,7 @@ extern "C" void func_0000A434(u8 *w, paf::PhTimer *, int, struct Ctx_A434 *ctx) 
         func_0000CB64((SuStateObj *)ctx->f2C, *(s32 *)(w + 0x1D0), (s32)&str, 2, (s32)func_0000A5F0, val, 0, (s32)ctx);
     }
 }
-#endif
 
-#if FW_VERSION == 100
 void func_0000A564(s32 arg0, s32 arg1, s32 *arg2) {
 #if FW_VERSION >= 102
     *arg2 = 8;
@@ -1486,13 +1484,7 @@ void func_0000A564(s32 arg0, s32 arg1, s32 *arg2) {
     *arg2 = 2;
 #endif
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000A564);
-#endif
-
-#if FW_VERSION < 150
 void func_0000A570(void *arg0, s32 arg1, s32 arg2) {
     Elem20 *e;
 
@@ -1937,7 +1929,15 @@ extern "C" void func_0000B084(SdMgrB084 *mgr, s32 job, s32 state) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000B084);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 102
+extern "C" void func_0000AF2C(s32 a, struct SuAB4C *p, s32 b, s32 flag);
+#endif
+
+#if FW_VERSION == 103
+extern "C" void func_0000AF2C(s32 a, struct SuAB4C *p, s32 b, s32 flag);
+#endif
+
+#if FW_VERSION < 150
 void func_0000B1A4(SuJobCtx *o, void (*fn)(void *, void *), void *a, void *b) {
     Vec12 *v = (Vec12 *) ((u8 *) o + 0x28);
     s32 last = o->unk0C - 1;
@@ -1970,13 +1970,7 @@ void func_0000B1A4(SuJobCtx *o, void (*fn)(void *, void *), void *a, void *b) {
     }
     o->unk38 = Job_Start(0, (void (*)()) func_0000AD8C, (s32) o, -1, -1, (s32 (*)(s32)) func_0000AF2C);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000B1A4);
-#endif
-
-#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FE30);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_0001FE50);
@@ -1999,7 +1993,19 @@ void func_0000B39C(SuVec *arg0) {
     arg0->capacity = 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000B3AC);
+Arr_0000B39C::~Arr_0000B39C() {
+    if (this->data != 0) {
+        s32 i = this->count - 1;
+        if (i < 0) {
+            sce_paf_private_free2(this->data);
+        } else {
+            for (i = this->count - 1; i >= 0; i--) {
+                ((ListElem12 *) this->data)[i].~ListElem12();
+            }
+            sce_paf_private_free2(this->data);
+        }
+    }
+}
 
 void func_0000B428(SuVec *arg0) {
     arg0->data = 0;

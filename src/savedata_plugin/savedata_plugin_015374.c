@@ -682,20 +682,12 @@ s32 func_00017FD4(s32 dir, SuStateObj *obj, s32 idx) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00017B54);
-#endif
+#if FW_VERSION < 201
+extern "C" const char D_00022A38[];
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00016D20);
-#endif
+extern "C" s32 func_000180FC(const char *path, s32 buf, s32 size);
 
-#if FW_VERSION == 100
-extern "C" {
-extern const char D_00022A38[];
-s32 func_000180FC(const char *path, s32 buf, s32 size);
-
-s32 func_000166D8(const char *a0, s32 a1, s32 a2) {
+extern "C" s32 func_000166D8(const char *a0, s32 a1, s32 a2) {
     if (__builtin_expect(a0 == 0 || a1 == 0, 0) || a2 == 0) {
         return 0x8008400D;
     }
@@ -705,10 +697,6 @@ s32 func_000166D8(const char *a0, s32 a1, s32 a2) {
     return func_000180FC(a0, a1, a2);
 }
 
-}
-#endif
-
-#if FW_VERSION < 201
 s32 func_000180FC(const char *path, s32 buf, s32 size) {
     s32 sz;
     s32 r;

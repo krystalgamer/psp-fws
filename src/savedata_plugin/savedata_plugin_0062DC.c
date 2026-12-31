@@ -258,6 +258,25 @@ extern "C" void func_00006A64(s32, struct Obj6A64 *, s32, u32);
 extern M2C_UNK D_00022200;
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* answer of the copy-ask dialog (mode 1 or 2): show the progress text and start the job, or go back */
 extern "C" void func_00007B18(s32 cancel, SuPageCtx *ctx) {
     if (ctx == NULL) {
@@ -517,7 +536,7 @@ s32 SuPageCtx::HandleJob6CD4(s32 job) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 namespace vsh { void BusyIcon_Dec(); void BusyIcon_Inc(); }
 extern M2C_UNK D_00020DB4;
 extern M2C_UNK D_0002221C;
@@ -575,7 +594,9 @@ struct Obj72F0 {
     u8 pad3C[0x15];
     u8 unk51;
 };
+#endif
 
+#if FW_VERSION < 103
 extern "C" void func_00006D58(s32 cancelled, Obj72F0 *self, s32 job, u32 err) {
     vsh::BusyIcon_Dec();
     if (self == 0) {
@@ -654,11 +675,17 @@ extern "C" void func_00006D58(s32 cancelled, Obj72F0 *self, s32 job, u32 err) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006D58);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 103
+extern "C" s32 D_00022870;
+
+extern "C" void func_00006D58(s32 cancelled, Obj72F0 *o, s32 job, u32 err);
+#endif
+
+#if FW_VERSION < 150
 extern "C" void func_00007050(s32 arg0, Obj72F0 *arg1) {
     if (arg1 == 0) {
         return;
@@ -719,7 +746,11 @@ extern "C" void func_00007050(s32 arg0, Obj72F0 *arg1) {
         ((Str_000020C4 *)&sp)->~Str_000020C4();
     } else if (sp24 == 1) {
 #if FW_VERSION >= 103
+#if FW_VERSION == 103
+        if (arg1->unk24->unk4 == 0 || D_00022870 != 0) {
+#else
         if (arg1->unk24->unk4 == 0 || D_00021CB0 != 0) {
+#endif
 #else
         if (arg1->unk24->unk4 == 0) {
 #endif
@@ -746,11 +777,11 @@ extern "C" void func_00007050(s32 arg0, Obj72F0 *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007050);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_000072F0(s32 arg0, Obj72F0 *arg1) {
     if (arg1 == 0) {
         return;
@@ -816,19 +847,13 @@ extern "C" void func_000072F0(s32 arg0, Obj72F0 *arg1) {
         ((Str_000020C4 *)&sp)->~Str_000020C4();
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000072F0);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 func_00006CD4(SuPageCtx *, s32);
 
 /* answer of the retry dialog: show the progress text and start the job again, or go back */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_00008AC8(s32 cancel, SuPageCtx *ctx) {
     if (ctx == NULL) {
         return;
@@ -869,7 +894,7 @@ extern "C" void func_00008AC8(s32 cancel, SuPageCtx *ctx) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008AC8);
 #endif
 
@@ -1034,9 +1059,7 @@ void func_00007984(paf::PhScene *arg0, SuPageCtx *arg1) {
 struct M133S { Str_000020C4 s; s32 pad[6]; };
 extern s32 D_00022294;
 extern "C" void func_00009868(s32 arg0, VWStr *arg1, s32 arg2, s32 arg3);
-#endif
 
-#if FW_VERSION == 100
 s32 func_00008DC4(SuWidget *arg0, SuPageCtx *arg1) {
     M133S sp;
     s32 w;
@@ -1060,13 +1083,7 @@ s32 func_00008DC4(SuWidget *arg0, SuPageCtx *arg1) {
     func_00009868(scePaf_BB3CBD19((s32)temp_a0->GetView24(), &D_00022294, -1), &sp.s, h, w);
     func_0000D7B0((s32)arg1->unk2C, arg0->unk1D0, (s32) &sp, 5, (s32) &func_000072F0, 5, 0, (s32) arg1);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008DC4);
-#endif
-
-#if FW_VERSION < 201
 extern s32 D_000222B4;
 #endif
 
@@ -1713,9 +1730,101 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_000215B4);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_00022420);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008E70);
+#endif
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009E30);
+#if FW_VERSION == 103
+extern "C" const float D_00021C90;
 
+extern char D_000223B4[];
+
+extern const float D_00020FA4;
+
+extern const float D_00020FA8;
+
+extern char D_000223C8[];
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_00021C90);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_00021C94);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_00021C98);
+
+extern "C" void func_00009E30(SuPageCtx *obj, u8 flag) {
+    void **v;
+    void *pg;
+    func_00010104(3, 0);
+    func_00010260(obj->unk2C);
+    obj->host->vslot1C();
+    func_000111EC((s32)obj->host);
+        obj->host->GetView24()->PageActivate(D_000223B4);
+    if (flag != 0) {
+        paf::PhXmList *l = obj->list;
+#if FW_VERSION == 103
+        l->SetOtherItemAlpha(D_00021C90, D_00020FA4, D_00020FA4);
+#else
+        l->SetOtherItemAlpha(D_00020FA0, D_00020FA4, D_00020FA4);
+#endif
+    } else {
+        paf::PhXmList *l = obj->list;
+        l->SetOtherItemAlpha(D_00020FA8, D_00020FA4, 0.0f);
+    }
+        pg = obj->host->GetView24()->PageRoot(D_000223C8);
+    if (__builtin_expect(pg != 0, 0)) {
+        func_00004670(pg, obj, 0);
+    }
+    func_00001E10(1);
+}
+#endif
+
+#if FW_VERSION == 102
+extern "C" const float D_000215EC;
+
+extern "C" const float D_000215E8;
+
+extern char D_000223B4[];
+
+extern const float D_00020FA8;
+
+extern char D_000223C8[];
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_000215E8);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_000215EC);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_000215F0);
+
+extern "C" void func_00009E30(SuPageCtx *obj, u8 flag) {
+    void **v;
+    void *pg;
+    func_00010104(3, 0);
+    func_00010260(obj->unk2C);
+    obj->host->vslot1C();
+    func_000111EC((s32)obj->host);
+        obj->host->GetView24()->PageActivate(D_000223B4);
+    if (flag != 0) {
+        paf::PhXmList *l = obj->list;
+#if FW_VERSION == 102
+        l->SetOtherItemAlpha(D_000215E8, D_000215EC, D_000215EC);
+#else
+        l->SetOtherItemAlpha(D_00020FA0, D_00020FA4, D_00020FA4);
+#endif
+    } else {
+        paf::PhXmList *l = obj->list;
+#if FW_VERSION == 102
+        l->SetOtherItemAlpha(D_00020FA8, D_000215EC, 0.0f);
+#else
+        l->SetOtherItemAlpha(D_00020FA8, D_00020FA4, 0.0f);
+#endif
+    }
+        pg = obj->host->GetView24()->PageRoot(D_000223C8);
+    if (__builtin_expect(pg != 0, 0)) {
+        func_00004670(pg, obj, 0);
+    }
+    func_00001E10(1);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_00009F20(s32 arg0, SuStateObj *arg1, s32 arg2) {
     s32 var_v1;
 

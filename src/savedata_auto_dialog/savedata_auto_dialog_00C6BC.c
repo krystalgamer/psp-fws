@@ -947,7 +947,7 @@ M2C_UNK func_0000E264(SuArrS *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 // symbol: func_0000E2CC
 #endif
 
@@ -1824,20 +1824,34 @@ extern "C" void func_0000FDE8(paf::PhWidget *a0, paf::PhTimer *, s32, struct Obj
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000FDE8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 102
+extern "C" void func_0000FDE8(paf::PhWidget *a0, paf::PhTimer *, s32, struct ObjFDE8 *a3);
+#endif
+
+#if FW_VERSION == 103
+extern "C" void func_0000FDE8(paf::PhWidget *a0, paf::PhTimer *, s32, struct ObjFDE8 *a3);
+#endif
+
+#if FW_VERSION < 150
 /* poll the list every 16 ms (func_0000FDE8 kills the timer when done) */
 void func_0000FEA0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     w->SetInterval(0x70, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000FDE8, arg);
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000FEA0);
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00021018);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020C48);
+#endif
+
+#if FW_VERSION < 201
+/* the 8-byte header (offset-to-top, RTTI) of the next vtable (D_00020098) */
 #endif
 
 #if FW_VERSION == 100
-/* the 8-byte header (offset-to-top, RTTI) of the next vtable (D_00020098) */
-
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020090);
 #endif
 

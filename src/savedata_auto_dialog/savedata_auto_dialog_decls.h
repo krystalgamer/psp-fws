@@ -92,7 +92,28 @@ public:
     ~VAlloc() {}
 };
 /* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
-struct VListSpliceIter;
+struct ListElem12 {
+    s32 a, b, c;
+    ~ListElem12();
+};
+struct VListSpliceIter {
+    VListNode *node;
+    VListSpliceIter(const VListSpliceIter &o) : node(o.node) {}
+    ~VListSpliceIter() {}
+    VListSpliceIter operator++(int) {
+        VListSpliceIter tmp(*this);
+        node = node->next;
+        return tmp;
+    }
+    VListSpliceIter operator--(int) {
+        VListSpliceIter tmp(*this);
+        node = node->prev;
+        return tmp;
+    }
+    bool operator!=(const VListSpliceIter &o) const {
+        return node != o.node;
+    }
+};
 class VList {
 public:
     class iterator;

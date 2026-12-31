@@ -1825,8 +1825,6 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F5F8);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001A70);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001B78);
 #endif
 
 #if FW_VERSION == 100
@@ -1875,7 +1873,17 @@ s32 SuPageCtx::StartJob(s32 arg1, s32 arg2) {
 }
 
 extern const char D_0001F608[16] = "dialog";
+#endif
 
+#if FW_VERSION == 102
+extern "C" s32 func_0001177C(s32 arg0);
+#endif
+
+#if FW_VERSION == 103
+extern "C" s32 func_0001177C(s32 arg0);
+#endif
+
+#if FW_VERSION < 150
 s32 func_00001800(SuStateObj *arg0) {
     if (arg0->unk20 != 0) {
         func_00004AF4((struct Sd4AF4Obj *)arg0->unk20, 0);
@@ -1884,11 +1892,13 @@ s32 func_00001800(SuStateObj *arg0) {
         func_00009220(arg0->unk28);
         func_00009204(arg0->unk28);
     }
+#if FW_VERSION == 102 || FW_VERSION == 103
+    return func_0001177C(arg0) != 0;
+#else
     return func_00010BE4(arg0) != 0;
-}
 #endif
+}
 
-#if FW_VERSION < 150
 s32 func_00001870(void *arg0) {
     return ((SuHostWrap *)arg0)->param->mode;
 }
@@ -2609,6 +2619,8 @@ extern "C" const char D_0001F6F8[16] = "system_plugin";
 extern "C" const char D_0001F708[20] = "common_dialog_param";
 extern char D_000208C4[];
 extern char D_000208B4[];
+
+
 
 
 

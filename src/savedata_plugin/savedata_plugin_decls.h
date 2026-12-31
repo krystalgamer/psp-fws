@@ -103,7 +103,24 @@ public:
     ~VAlloc() {}
 };
 /* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
-struct VListSpliceIter;
+struct VListSpliceIter {
+    VListNode *node;
+    VListSpliceIter(const VListSpliceIter &o) : node(o.node) {}
+    ~VListSpliceIter() {}
+    VListSpliceIter operator++(int) {
+        VListSpliceIter tmp(*this);
+        node = node->next;
+        return tmp;
+    }
+    VListSpliceIter operator--(int) {
+        VListSpliceIter tmp(*this);
+        node = node->prev;
+        return tmp;
+    }
+    bool operator!=(const VListSpliceIter &o) const {
+        return node != o.node;
+    }
+};
 class VList {
 public:
     class iterator;
@@ -2461,7 +2478,7 @@ extern struct D_00023028_s D_00023028;
 extern M2C_UNK D_00023078;
 extern M2C_UNK D_00023634;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
-extern M2C_UNK func_000010A0;
+s32 func_000010A0(s32 job);
 extern M2C_UNK func_000011A8;
 #if FW_VERSION < 201
 #if FW_VERSION < 201
@@ -3555,6 +3572,27 @@ extern "C" void func_0000CDFC(void);
 struct SdMgrE554;
 extern "C" void func_0000E554(struct SdMgrE554 *mgr, s32 job, s32 state);
 extern "C" void InputDevice_PspPad_Lock(void);
+#if defined(__cplusplus) && FW_VERSION < 201
+extern "C" void func_00011274(EntArr *, Ent16 *);
+struct Ent16_FA70 {
+    s32 id;
+    Str_00011150 s;
+};
+
+struct Vec_FA70 {
+    Ent16 *data;
+    s32 count;
+    s32 size() const { return count; }
+    Ent16 &operator[](s32 i) { return data[i]; }
+    void push_back(Ent16 *e) { func_00011274((EntArr *)this, e); }
+};
+
+struct Sd_FA70 {
+    u8 pad0[4];
+    Vec_FA70 arr;
+    s32 Add(s32 id, const char *str);
+};
+#endif
 #ifdef __cplusplus
 struct Sd0B124 {
     u8 pad[4];

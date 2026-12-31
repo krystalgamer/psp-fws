@@ -1034,13 +1034,8 @@ M2C_UNK func_00011190(SuArrS *arg0) {
         }
     }
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: func_000111F8
-#endif
-
-#if FW_VERSION < 201
 void Arr_00011180::Clear() {
     void *p = data;
     if (p != 0) {

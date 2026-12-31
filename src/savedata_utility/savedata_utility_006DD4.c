@@ -497,8 +497,8 @@ struct SuA720_38 {
     u8 pad[0x330]; s32 unk330; u8 pad2[8]; s32 unk33C;
     inline s32 GetFocus() { return unk330 != 0 ? unk33C : -1; }
 };
-struct SuA720_Item { u8 pad[0x10]; s32 unk10; };
-struct SuA720_20 { u8 pad[0x50]; SuA720_Item *unk50; };
+struct SuA720_Item { u8 pad[0x10]; s32 unk10; u8 pad14[8]; SdSaveEntry *unk1C; };
+struct SuA720_20 { u8 pad[0x50]; SuA720_Item *unk50; u8 pad54[0x18]; SuA720_Item *unk6C; };
 struct SuA720 {
     u8 pad0[0x20];
     SuA720_20 *unk20;
@@ -526,7 +526,16 @@ void func_0000A720(paf::PhWidget *w, paf::PhTimer *t, int id, struct SuA720 *o) 
     }
     s32 id1 = item->unk10;
     if (id1 == o->unk38->GetFocus()) {
+#if FW_VERSION >= 102
+        SuA720_Item *item2;
+        if (item->unk1C->state == 3) {
+            item2 = o->unk20->unk6C;
+        } else {
+            item2 = o->unk20->unk50;
+        }
+#else
         SuA720_Item *item2 = o->unk20->unk50;
+#endif
         if (item2 == 0) {
             w->KillTimerCB(0xCA);
             return;
@@ -738,7 +747,7 @@ Class_00024F10::~Class_00024F10() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 250)
 /* keep the most important result code (0x80101004/0x80101003 win over the last one) and report it */
 void Class_00024F10::vfunc_last() {
     if (func_0000ABD8((SuStateObj *) unk34) != 0) {
@@ -758,13 +767,31 @@ void Class_00024F10::vfunc_last() {
         unk14 = unk4[unk4.size() - 1].v;
         unk4.Clear();
     }
+#if FW_VERSION >= 102
+    SuPageCtx *ctx;
+#if FW_VERSION >= 150
+    if (func_0000A260((SuUtil1C_271 *)((SuPageCtx *)unk38)->unk24) == 1 && (ctx = (SuPageCtx *)unk38)->unk102_54 != 0) {
+#else
+    if (unk14 == (s32) 0x80101084) {
+        return;
+    }
+    ctx = (SuPageCtx *)unk38;
+    if (ctx->unk102_54 != 0) {
+        ctx->unk102_54 = 0;
+#endif
+        func_0000ADC4((void *) unk34, (void (*)(void *, void *)) func_00001438, ctx, (void *) 0x8010300B);
+    } else {
+        func_0000ADC4((void *) unk34, (void (*)(void *, void *)) unk18, (void *) unk1C, &unk14);
+    }
+#else
     if (unk14 != (s32) 0x80101084) {
         func_0000ADC4((void *) unk34, (void (*)(void *, void *)) unk18, (void *) unk1C, &unk14);
     }
+#endif
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 250 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00005664);
 #endif
 
@@ -2199,7 +2226,19 @@ struct Su7B20Obj {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150 && FW_VERSION < 250
+INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_0001F920);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_0001F924);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_00021A88);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_0001F928);
+
+INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007A34);
+#endif
+
+#if FW_VERSION < 250
 s32 func_00007B20(Su7B20Obj *obj, s32 arg1) {
     SuPageCtx *o = (SuPageCtx *)(obj->unk38);
     paf::PhXmList *xm = o->list;
@@ -2233,29 +2272,26 @@ s32 func_00007B20(Su7B20Obj *obj, s32 arg1) {
             return 0;
         }
     }
+#if FW_VERSION >= 102
+    s32 id = item->unk10;
+    func_00013458((SuStateObj *)obj->unk50, id, 1);
+    obj->unk50->CalcDirSize((s32)obj->unk38, (s32) ((SdSaveEntry *)item->unk1C)->name, id);
+    func_0000B978((SuStateObj *)obj->unk50, 8);
+#else
     SdSaveEntry *p1c2 = item->unk1C;
     s32 id = item->unk10;
     SdPreviewLoader *w50 = obj->unk50;
     w50->CalcDirSize((s32)obj->unk38, (s32) p1c2->name, id);
+#endif
     return r;
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || (FW_VERSION >= 250 && FW_VERSION < 282)
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007B20);
-#endif
-
-#if FW_VERSION < 250
+#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_0001F920);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_0001F924);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_00021A88);
-#endif
-
-#if FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_0001F928);
 #endif
 
@@ -2299,9 +2335,7 @@ struct SuC7B0Self {
 };
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007A34);
-
+#if FW_VERSION >= 250 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007B20);
 #endif
 
@@ -2417,7 +2451,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C930);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000CA08);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 250
 static inline void ListPushFront(VList *l, Class_00025160 *v) {
     func_0000D1E8(l, &v);
 }
@@ -2425,7 +2459,9 @@ static inline void ListPushFront(VList *l, Class_00025160 *v) {
 static inline void ListPushBack(VList *l, Class_00025160 *v) {
     func_0000D268(l, &v);
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_0000CBFC(Class_00025348 *o, s32 pos)
 {
     VList *l = &o->list;
@@ -2635,15 +2671,27 @@ void func_0000827C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     }
     SuEntry34 *e = func_000098BC(s->table, idx);
     func_0000BBD4((SdPreviewLoader *) ((SuJobCtx *)arg)->unk50, s, e, idx);
+#if FW_VERSION >= 150
+    w->SetInterval(0x65, 16.0f, func_0000BF98, ((SuJobCtx *)arg)->unk50);
+#else
     float f = D_0001F924;
     w->SetInterval(0x65, f, func_0000BF98, ((SuJobCtx *)arg)->unk50);
+#endif
     paf::View *v = ((paf::View *(*)(void *)) (*(void ***) s->host)[9])(s->host);
     paf::PhWidget *pg = (paf::PhWidget *) v->PageRoot((char const *) &D_0001F958);
     if (pg != 0) {
         pg->KillTimerCB(0xDC);
+#if FW_VERSION >= 150
+        pg->SetInterval(0xDC, 16.67f, func_00004498, s);
+#else
         pg->SetInterval(0xDC, f, func_00004498, s);
+#endif
         pg->KillTimerCB(0xCC);
+#if FW_VERSION >= 150
+        pg->SetInterval(0xCC, 16.67f, func_0000D338, s);
+#else
         pg->SetInterval(0xCC, f, func_0000D338, s);
+#endif
     }
 }
 #endif

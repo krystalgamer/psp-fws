@@ -737,16 +737,15 @@ s32 func_00016060(s32 dir, SuStateObj *obj, s32 idx) {
 #endif
 
 #if FW_VERSION < 201
-extern "C" {
-extern const char D_0001AFEC[];
-s32 func_0000C3C4(const char *path, s32 buf, s32 size);
+extern "C" const char D_0001AFEC[];
+extern "C" s32 func_0000C3C4(const char *path, s32 buf, s32 size);
 
 #if FW_VERSION == 100
-s32 func_00016170(const char *a0, s32 a1, s32 a2)
+extern "C" s32 func_00016170(const char *a0, s32 a1, s32 a2)
 #elif FW_VERSION < 150
-s32 func_00016CE4(const char *a0, s32 a1, s32 a2)
+extern "C" s32 func_00016CE4(const char *a0, s32 a1, s32 a2)
 #else
-s32 func_000071C4(const char *a0, s32 a1, s32 a2)
+extern "C" s32 func_000071C4(const char *a0, s32 a1, s32 a2)
 #endif
 {
     if (__builtin_expect(a0 == 0 || a1 == 0, 0) || a2 == 0) {
@@ -758,7 +757,6 @@ s32 func_000071C4(const char *a0, s32 a1, s32 a2)
     return func_0000C3C4(a0, a1, a2);
 }
 
-}
 
 s32 func_0000C3C4(const char *path, s32 buf, s32 size) {
     s32 sz;

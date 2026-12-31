@@ -413,6 +413,9 @@ s32 SuPageCtx::StartJob(s32 arg1, s32 arg2) {
     if (Init(arg1, arg2) == 0) {
         return 0;
     }
+#if FW_VERSION >= 150
+    this->unk150_64 = -1;
+#endif
     ((VStr *) ((u8 *) this + 4))->Assign(D_0001F254);
     this->unk54 = (void *) arg2;
     o = new Class_000250F0((s32) this, true, true);
@@ -420,7 +423,11 @@ s32 SuPageCtx::StartJob(s32 arg1, s32 arg2) {
     if (o == 0) {
         return 0;
     }
+#if FW_VERSION >= 102
+    o = new Class_00020438((s32) this, 0);
+#else
     o = new Class_00024FA8((s32) this, 0);
+#endif
     this->pageMgr = o;
     if (o == 0) {
         return 0;
@@ -462,8 +469,30 @@ s32 func_000008C0(void *arg0) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000B14);
+#endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility", func_00000914);
+#if FW_VERSION == 103
+extern "C" void func_00001C0C(SuPageCtx *arg0, u32 err);
+
+extern "C" void func_00000914(SuPageCtx *arg0) {
+#if FW_VERSION == 102 || FW_VERSION == 103
+    func_00001C0C(arg0, 0x8010300B);
+#else
+    func_00001438(arg0, 0x8010300B);
+#endif
+}
+#endif
+
+#if FW_VERSION == 102
+extern "C" void func_00001C0C(SuPageCtx *arg0, u32 err);
+
+extern "C" void func_00000914(SuPageCtx *arg0) {
+#if FW_VERSION == 102
+    func_00001C0C(arg0, 0x8010300B);
+#else
+    func_00001438(arg0, 0x8010300B);
+#endif
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -571,7 +600,11 @@ s32 func_00000B08(struct Unk_func_00000B08_0 *arg0) {
 
 #if FW_VERSION == 100 || FW_VERSION >= 282
 void func_00000B14(SuPageCtx *arg0) {
+#if FW_VERSION == 102 || FW_VERSION == 103
+    func_00001C0C(arg0, 0x8010300B);
+#else
     func_00001438(arg0, 0x8010300B);
+#endif
 }
 #endif
 

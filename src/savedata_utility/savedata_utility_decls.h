@@ -164,7 +164,24 @@ struct VListNode {
     Class_00025160 *value;
 };
 /* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
-struct VListSpliceIter;
+struct VListSpliceIter {
+    VListNode *node;
+    VListSpliceIter(const VListSpliceIter &o) : node(o.node) {}
+    ~VListSpliceIter() {}
+    VListSpliceIter operator++(int) {
+        VListSpliceIter tmp(*this);
+        node = node->next;
+        return tmp;
+    }
+    VListSpliceIter operator--(int) {
+        VListSpliceIter tmp(*this);
+        node = node->prev;
+        return tmp;
+    }
+    bool operator!=(const VListSpliceIter &o) const {
+        return node != o.node;
+    }
+};
 class VList {
 public:
     class iterator;
@@ -259,6 +276,7 @@ public:
     int SetItemNum(int);
     void SetOtherItemAlpha(float, float, float);
     void FocusIn(float);
+    void Redraw(int);
     void BlinkStart(float);
     void BlinkEnd(float);
     void DeleteItem(int, float);
@@ -527,10 +545,10 @@ public:
     s32 unk8;
     s32 unkC;
     s32 unk10;
-    u8 *unk14;
 #if FW_VERSION >= 150 && FW_VERSION < 201
-    s32 unk150_18;
+    s32 unk150_14;
 #endif
+    u8 *unk14;
 };
 #endif
 
@@ -1364,6 +1382,10 @@ typedef struct SuRdr {
     s32 chunk;
     s32 unk134;
     s32 count;
+#if FW_VERSION >= 150
+    u8 pad13C[0x5C];
+    u8 stat[0x58];
+#endif
 } SuRdr;
 
 typedef struct SuSfo {
@@ -2772,6 +2794,11 @@ s32 func_00000F90(struct SdObj_0F90 *, s32);
 void func_00001040(SuPageCtx *o, u32 mode);
 void func_00001290(struct Unk_func_00001290_0 *arg0, struct Unk_func_00001290_1 *arg1);
 void func_00001438(SuPageCtx *arg0, u32 err);
+void func_0000233C(s32 a);
+extern void *(*D_00022580)(s32 size);
+extern void (*D_00022584)(void *p);
+void func_000046F0(s32 a, s32 b, s32 c, SuPageCtx *o);
+extern const float D_0001F654;
 void func_00001470(void);
 void func_00001478(SuWidget * arg0, SuEventArg *arg1);
 void func_000014E8(struct Unk_vt_func_000014E8_arg0 **arg0, M2C_UNK arg1);
@@ -2819,12 +2846,12 @@ void func_000023E4(s32 arg0, SuPageCtx *arg1);
 s32 func_000024F0(struct Sd2248 *o, s32 a, s32 b);
 s32 func_000026C0(SuPageCtx *arg0);
 void func_000026EC(struct Unk_func_00001DF0_0 *arg0, s32 arg1);
-s32 func_00002738(struct Sd2738 *o);
+s32 func_00002738(struct Sd2738 *o, s32 a, s32 ret);
 void func_00002854(M2C_UNK **arg0, s32 arg1);
 s32 func_00002910(struct Sd2738 *o, s32 a, s32 b);
 void func_00002A50(paf::PhWidget * w, s32 a, s32 b, SuPageCtx *o);
 void func_00002AD8(SuPageCtx *arg0, s32 job);
-void func_00002AF4(s32 arg0);
+void func_00002AF4(struct Sd2738 *o, s32 a, s32 ret);
 s32 func_00002B10(SuStateObj *arg0, s32 arg1);
 s32 func_00002B34(struct Sd2738 *o, s32 a, s32 b);
 s32 func_00002C84(SuPageCtx *arg0, s32 arg1);
