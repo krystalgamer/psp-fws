@@ -3524,7 +3524,7 @@ static inline s32 calc_rem_timeout(u32 limit, u64 start, u32 *out)
         return 0;
     }
     {
-#if FW_VERSION < 150
+#if FW_VERSION == 100
         u64 now = sceNetGetSystemClockUsec();
 #else
         u64 now = sceKernelGetSystemTimeWide();
@@ -3598,7 +3598,7 @@ int func_00002B38(struct adhocctl_ctx *p, struct gm_request *req)
 		return 0x80410B03;
 	}
 #endif
-#if FW_VERSION >= 150
+#if FW_VERSION > 100
 	start = sceKernelGetSystemTimeWide();
 #else
 	start = sceNetGetSystemClockUsec();
@@ -3854,7 +3854,7 @@ int func_00003304(struct adhocctl_ctx *p, struct gm_request *req)
 		return 0x80410B03;
 	}
 #endif
-#if FW_VERSION >= 150
+#if FW_VERSION > 100
 	start = sceKernelGetSystemTimeWide();
 #else
 	start = sceNetGetSystemClockUsec();

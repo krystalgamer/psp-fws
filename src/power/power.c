@@ -5,6 +5,8 @@
 /* cflags[151,152]: -O2 -frename-registers -mext */
 /* cflags[100,102,103,150]: -O2 -frename-registers -mulsw */
 /* cflags: -O2 -frename-registers */
+/* -mext in 1.51/1.52: isCbAccessible's (attr >> 1) & 1 is a compiler-made `ext` in scePowerRegisterCallback (0x358 in
+   1.51, 0x378 in 1.52), as in threadman 1.51/1.52; 1.50 tests the bit with `andi` and a branch */
 #include "common.h"
 #include "k1.h"
 #include "power_decls.h"

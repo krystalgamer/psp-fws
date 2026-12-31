@@ -379,7 +379,7 @@ struct sockaddr_dl {
 #define ADHOC_BZERO(p, n) sceNetMemset(p, 0, n)
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION == 100
 #define ADHOC_CLOCK() sceNetGetSystemClockUsec()
 #else
 #define ADHOC_CLOCK() sceKernelGetSystemTimeWide()
