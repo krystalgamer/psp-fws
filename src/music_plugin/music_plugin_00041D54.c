@@ -690,21 +690,10 @@ void func_000435C8(void) {
     func_0004352C(0, 0xFFFF);
 }
 
-INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_0005FA90);
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 260)
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/music_plugin_00041D54", D_0005FAC0);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_000435E8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_00043654);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_000436C0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00041D54", func_0004372C);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260

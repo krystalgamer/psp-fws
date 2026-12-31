@@ -627,10 +627,19 @@ public:
 
 #ifdef __cplusplus
 /* dtor still asm/m2c (not trivial) */
+#if FW_VERSION <= 152
+struct SemaBox {
+    int id;
+};
+#endif
 class Class_0005E558 : public Class_0005CF48 {
 public:
     s32 unk80;
+#if FW_VERSION <= 152
+    SemaBox *unk84;
+#else
     s32 unk84;
+#endif
     Class_0005E558();
     virtual ~Class_0005E558();
 };
@@ -1007,7 +1016,7 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_0005FD60 is data (vptr = label - 8 + 8) */
-#if FW_VERSION != 100
+#if FW_VERSION > 152
 class Class_0005FD60 {
 public:
     virtual ~Class_0005FD60();
@@ -1572,7 +1581,7 @@ public:
     Class_0005FB00(s32 arg);
 #endif
     virtual ~Class_0005FB00();
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     volatile s32 speed;
     volatile s32 startMs;
     volatile s32 endMs;
@@ -1593,21 +1602,6 @@ public:
     Class_00060D70 *unk58;
     Class_00060D70 *unk5C;
 #endif
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_0005FB00_2 is data (vptr = label - 8 + 8) */
-class Class_0005FB00_2 : public Class_00060C48 {
-public:
-    virtual ~Class_0005FB00_2();
-#if FW_VERSION <= 152
-    u8 pad3C[0x1C];
-#else
-    u8 pad8[0x50];
-#endif
-    Class_00060D70 *unk58;
-    Class_00060D70 *unk5C;
 };
 #endif
 
@@ -1635,7 +1629,7 @@ public:
 #if FW_VERSION > 152
     u8 pad8[0x34];
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
     MuStr5FCC0 unk3C;
     volatile s32 speed;
     volatile s32 startMs;
@@ -1749,7 +1743,11 @@ public:
     Class_000610E0();
     Class_000610E0(const VStr &s);
     virtual ~Class_000610E0();
+#if FW_VERSION == 100
     u8 pad4[0x8000];
+#else
+    u8 pad4[0x20000];       /* the fields below are 0x18000 further on */
+#endif
     volatile s32 unk8004;
     volatile s32 unk8008;
     MuStr610E0 name;
@@ -1759,7 +1757,12 @@ public:
     volatile s32 unk8024;
     volatile s32 unk8028;
     volatile s32 unk802C;
+#if FW_VERSION == 100
     volatile s32 unk8030;
+#else
+    Class_0005E088 evf;
+    Class_0005E098 sema;
+#endif
 };
 #else
 class Class_00060948 {
@@ -1829,7 +1832,7 @@ public:
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 /* vtable _ZTV14Class_0005FD60 is data */
 class Class_0005FD60 {
 public:
@@ -1859,19 +1862,6 @@ public:
 class Class_0005FD60_b2 : public Class_000610E0 {
 public:
     virtual ~Class_0005FD60_b2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_000610E0_2 is data (vptr = label - 8 + 8) */
-class Class_000610E0_2 {
-public:
-    u8 pad4[0x20008];
-    MuBuf_00001290 name;
-    u8 pad20010[0x20];
-    Class_0005E088 evf;
-    Class_0005E098 sema;
-    virtual ~Class_000610E0_2();
 };
 #endif
 
@@ -2158,25 +2148,10 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00062E20 is data (vptr = label - 8 + 8) */
-#if FW_VERSION <= 152
-struct SemaBox {
-    int id;
-};
-#endif
-
-class Class_00062E20
-#if FW_VERSION == 100
-    : public Class_0005CF48
-#endif
-{
+class Class_00062E20 {
 public:
-#if FW_VERSION == 100
-    s32 unk80;
-    SemaBox *unk84;
-#else
     s32 unk04;
     s32 unk08;
-#endif
     Class_00062E20();
     virtual ~Class_00062E20();
 };
@@ -2184,7 +2159,13 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_0005DE90 is data (vptr = label - 8 + 8) */
-class Class_0005DE90 : public Class_00062E20 {
+class Class_0005DE90
+#if FW_VERSION < 150
+    : public Class_0005E558
+#else
+    : public Class_00062E20
+#endif
+{
 public:
 #if FW_VERSION <= 152
     /* position and entry size of the tables of the disc's track lists */
@@ -2210,7 +2191,13 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV17Class_00062130_b3 is data (vptr = label - 8 + 8) */
-class Class_00062130_b3 : public Class_00062E20 {
+class Class_00062130_b3
+#if FW_VERSION < 150
+    : public Class_0005E558
+#else
+    : public Class_00062E20
+#endif
+{
 public:
     virtual ~Class_00062130_b3();
 #if FW_VERSION <= 152
@@ -3858,7 +3845,6 @@ typedef struct Class_0005F880 Class_0005F880;
 typedef struct Class_0005FA90 Class_0005FA90;
 typedef struct Class_0005FAC0 Class_0005FAC0;
 typedef struct Class_0005FB00 Class_0005FB00;
-typedef struct Class_0005FB00_2 Class_0005FB00_2;
 typedef struct Class_0005FC48 Class_0005FC48;
 typedef struct Class_0005FC88 Class_0005FC88;
 typedef struct Class_0005FCC0 Class_0005FCC0;
@@ -3908,7 +3894,6 @@ typedef struct Class_00060FB8_b2 Class_00060FB8_b2;
 typedef struct Class_00061028 Class_00061028;
 typedef struct Class_00061028_b2 Class_00061028_b2;
 typedef struct Class_000610E0 Class_000610E0;
-typedef struct Class_000610E0_2 Class_000610E0_2;
 typedef struct Class_000610F0 Class_000610F0;
 typedef struct Class_00061108 Class_00061108;
 typedef struct Class_00061128 Class_00061128;
@@ -4382,12 +4367,6 @@ struct Class_0005FB00 {
     Class_00060D70 *unk58;
     Class_00060D70 *unk5C;
 };
-struct Class_0005FB00_2 {
-    void *vptr;
-    u8 pad4[0x54];
-    Class_00060D70 *unk58;
-    Class_00060D70 *unk5C;
-};
 struct Class_0005FC48 {
     void *vptr;
 };
@@ -4559,9 +4538,6 @@ struct Class_00061028_b2 {
     void *vptr;
 };
 struct Class_000610E0 {
-    void *vptr;
-};
-struct Class_000610E0_2 {
     void *vptr;
 };
 struct Class_000610F0 {
