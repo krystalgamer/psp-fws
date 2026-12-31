@@ -430,6 +430,7 @@ public:
     Class_0001FFC8(s32 arg1);
     virtual ~Class_0001FFC8();
     void Reset(); /* name inferred */
+    void SetBusy(bool on); /* name inferred */
 };
 #endif
 

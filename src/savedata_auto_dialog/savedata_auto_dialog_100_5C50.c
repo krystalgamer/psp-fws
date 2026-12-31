@@ -621,7 +621,12 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_00006BB8);
 #endif
 
 #if FW_VERSION < 150
-s32 SuPageCtx::UpdateList() {
+#if FW_VERSION >= 102
+s32 SuPageCtx::UpdateList(s32 job)
+#else
+s32 SuPageCtx::UpdateList()
+#endif
+{
     s32 r;
     s32 p;
 

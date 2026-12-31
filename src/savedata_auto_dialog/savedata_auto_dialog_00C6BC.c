@@ -925,7 +925,18 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000DE84);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000EDAC);
+/* count the page's jobs in the busy icon */
+void Class_0001FFC8::SetBusy(bool on) {
+    if (on) {
+        if (!this->unk8) {
+            vsh::BusyIcon_Inc();
+            this->unk8 = true;
+        }
+    } else if (this->unk8) {
+        vsh::BusyIcon_Dec();
+        this->unk8 = false;
+    }
+}
 #endif
 
 #if FW_VERSION < 150
