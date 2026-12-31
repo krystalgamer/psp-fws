@@ -2119,10 +2119,33 @@ extern "C" s32 func_00030DE4(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00030DE4);
-
-s32 func_00030E44(void) {
-    return 0x0A1FAFFB;
+extern "C" s32 func_00030DE4(s32 arg0) {
+    switch (arg0) {
+    case 0x80020190:
+        return 0xA1FAFFD;
+    case 0x800201A9:
+        return 0xA1FAFFA;
+    default:
+        return (arg0 & 0xFFF) | 0xA1FA000;
+    case 0x80020191:
+    case 0x80020192:
+    case 0x80020193:
+    case 0x80020194:
+    case 0x80020195:
+    case 0x80020197:
+    case 0x80020198:
+    case 0x80020199:
+    case 0x8002019A:
+    case 0x800201A4:
+    case 0x800201A8:
+    case 0x800201AD:
+    case 0x800201AE:
+    case 0x800201AF:
+    case 0x800201B0:
+    case 0x800201B1:
+    case 0x800201BD:
+        return 0xA1FAFFB;
+    }
 }
 #endif
 
@@ -2471,12 +2494,8 @@ extern "C" void *func_00031894(u8 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern const char kDurFmt[28] = "%02d:%02d:%02d";
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-extern const char kDurFmt[28];
 #endif
 
 #if FW_VERSION < 201
@@ -2504,7 +2523,7 @@ static inline __attribute__((always_inline)) void *make_dur_319AC(u32 sec, s32 a
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void *func_000319AC(u8 *arg0, s32 arg1) {
     u32 ms = *(u32 *) (arg0 + 0x68);
     void *r = 0;
@@ -2515,8 +2534,15 @@ extern "C" void *func_000319AC(u8 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_000319AC);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void *func_000319AC(u8 *arg0, s32 arg1) {
+    u32 ms = *(u32 *) (arg0 + 0x6C);
+    void *r = 0;
+    if (ms != 0xFFFFFFFFU) {
+        r = make_dur_319AC(ms / 1000, arg1);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 201

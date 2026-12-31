@@ -1904,7 +1904,6 @@ func_0003082C = 0x00032EE4; // type:func rom:0x32F64
 func_00030A84 = 0x0003314C; // type:func rom:0x331CC
 func_00030B04 = 0x000331CC; // type:func rom:0x3324C
 func_00030DE4 = 0x0003351C; // type:func rom:0x3359C
-func_00030E44 = 0x0003357C; // type:func rom:0x335FC
 func_00030E50 = 0x00033588; // type:func rom:0x33608
 func_00030EB0 = 0x000335E8; // type:func rom:0x33668
 func_00031164 = 0x0003389C; // type:func rom:0x3391C

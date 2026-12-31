@@ -1425,7 +1425,12 @@ void func_0001FF0C(void) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F6D0);
+extern "C" void func_0001F774(MusicThreadCtrl *, s32, s32);
+extern "C" void func_0001F704(MusicThreadCtrl *);
+extern "C" void func_0001F6D0(MusicThreadCtrl *arg0) {
+    func_0001F774(arg0, 0x80, 0x3F0);
+    func_0001F704(arg0);
+}
 
 void func_00056128(s32 arg0) {
     vshIoDevctl(&D_00061090, 0x01E080D4, 0, 0, 0, 0);

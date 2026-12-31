@@ -133,7 +133,19 @@ void func_0001BC54(s32 **arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001BC8C);
+#if FW_VERSION == 150
+extern "C" void func_0001BC8C(s32 **arg0) {
+    *arg0 = &D_000618B0;
+    func_0001BCE8();
+    operator delete((void *) ((s32) arg0));
+}
+#else
+extern "C" void func_0001BC8C(s32 **arg0) {
+    *arg0 = &D_00061248;
+    func_0001BCE8();
+    operator delete((void *) ((s32) arg0));
+}
+#endif
 #endif
 
 #if FW_VERSION == 103
