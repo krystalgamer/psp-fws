@@ -131,7 +131,22 @@ extern "C" u8 *func_00047B98(Oma47C28 *obj, s32 *outLen) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00047B98);
+extern "C" u8 *func_00047B98(Oma47C28 *obj, s32 *outLen) {
+    if (func_00047C28(obj) < 0) {
+        *outLen = 0;
+        return NULL;
+    }
+    switch (*(u32 *)((u8 *)obj + 0x2004C)) {
+    case 0x100282E:
+    case 0x10028B9:
+        *outLen = 2;
+        return (u8 *)obj + 0x20068;
+    case 0x2030:
+    default:
+        *outLen = 0;
+        return NULL;
+    }
+}
 #endif
 
 #if FW_VERSION == 100

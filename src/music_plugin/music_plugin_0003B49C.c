@@ -1278,9 +1278,21 @@ extern "C" s32 func_00041BA4(const char *path) {
     return empty;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041C68);
+extern "C" void func_00041C68(s32 *arg0) {
+    arg0[0] = (s32) &D_0005F638;
+    arg0[1] = 0;
+    arg0[2] = 0;
+    arg0[3] = 0;
+    arg0[4] = 0;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003C3A4);
+void func_0003C3A4(s32 *arg0) {
+    arg0[0] = (s32) &D_0005F638;
+    arg0[1] = 0;
+    arg0[2] = 0;
+    arg0[3] = 0;
+    arg0[4] = 0;
+}
 
 void func_0003C61C(s32 **arg0) {
     *arg0 = &D_0005F638;
@@ -1705,9 +1717,21 @@ extern "C" s32 func_0004205C(const char *path) {
     return empty;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00042120);
+extern "C" void func_00042120(s32 *arg0) {
+    arg0[0] = (s32) &D_0005F638;
+    arg0[1] = 0;
+    arg0[2] = 0;
+    arg0[3] = 0;
+    arg0[4] = 0;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003C3A4);
+void func_0003C3A4(s32 *arg0) {
+    arg0[0] = (s32) &D_0005F638;
+    arg0[1] = 0;
+    arg0[2] = 0;
+    arg0[3] = 0;
+    arg0[4] = 0;
+}
 
 void func_0003C61C(s32 **arg0) {
     *arg0 = &D_0005F638;
@@ -2001,7 +2025,14 @@ s32 func_0003F6A0(MusicMainObj *arg0) {
     return var_v1;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F6D4);
+s32 func_0003F6D4(s32 arg0) {
+    s32 r = -1;
+    s32 p = M2C_VFIELD(arg0, s32, 4);
+    if (__builtin_expect(p != 0, 1)) {
+        r = ((s32 (*)(s32))func_00040624)(p);
+    }
+    return r;
+}
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_0005F758);
 

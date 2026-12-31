@@ -1555,7 +1555,11 @@ extern "C" s32 func_0002FFEC(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0002FFEC);
+extern "C" s32 func_0002FFEC(s32 arg0) {
+    ((void (*)(s32)) func_0002FBC4)(arg0);
+    func_00026A6C((struct Obj26A6C *)(arg0), 0);
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 201

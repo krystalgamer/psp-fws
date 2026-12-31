@@ -749,5 +749,12 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0003DF18", D_0005F838);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0003DF18", D_0005F848);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003F6D4);
+extern "C" s32 func_0003F6D4(s32 arg0) {
+    s32 r = -1;
+    s32 p = M2C_VFIELD(arg0, s32, 4);
+    if (__builtin_expect(p != 0, 1)) {
+        r = ((s32 (*)(s32))func_00040624)(p);
+    }
+    return r;
+}
 #endif

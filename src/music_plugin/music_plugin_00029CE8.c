@@ -751,7 +751,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002C8A8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002C910);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002CCC8);
+extern "C" void func_0002CCC8(u8 *arg0, s32 arg1) {
+    (*(paf::PhLabelText **)(arg0 + 0x338))->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
+    (*(paf::PhLabelText **)(arg0 + 0x33C))->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002CD08);
 
@@ -816,7 +819,10 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002CB1C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002CB84);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002CF70);
+extern "C" void func_0002CF70(u8 *arg0, s32 arg1) {
+    (*(paf::PhLabelText **)(arg0 + 0x338))->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
+    (*(paf::PhLabelText **)(arg0 + 0x33C))->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002CFB0);
 
@@ -842,7 +848,13 @@ INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002D2CC);
 
 #if FW_VERSION < 201
 extern "C" char D_0005DDF8[];
+#if FW_VERSION < 150
 #define D_VT ((char *)&D_0005DE90)
+#elif FW_VERSION == 150
+#define D_VT ((char *)&D_00062798)
+#else
+#define D_VT ((char *)&D_00062130)
+#endif
 #endif
 
 #if FW_VERSION < 150
@@ -893,9 +905,45 @@ Class_0005DE90::~Class_0005DE90() {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002D120);
+extern "C" void func_0002D120(char *arg0) {
+    s32 *p;
+    s32 v;
+    func_0003245C((MusicMainObj *)(arg0));
+    *(char **)arg0 = D_VT;
+    *(s32 *)(arg0 + 0x8C) = -1;
+    *(s32 *)(arg0 + 0x90) = 0;
+    *(s32 *)(arg0 + 0x94) = -1;
+    *(s32 *)(arg0 + 0x9C) = -1;
+    *(s32 *)(arg0 + 0x84) = 2;
+    *(s32 *)(arg0 + 0x98) = 0;
+    *(s32 *)(arg0 + 0xA0) = 0;
+    p = (s32 *)operator new(4u);
+    v = sceKernelCreateSema(D_0005DDF8, 0x100, 1, 1, 0);
+    if (v > 0) {
+        *p = v;
+    }
+    *(s32 **)(arg0 + 0x88) = p;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002D1B0);
+extern "C" void func_0002D1B0(char *arg0) {
+    s32 *p;
+    s32 v;
+    func_0003245C((MusicMainObj *)(arg0));
+    *(char **)arg0 = D_VT;
+    *(s32 *)(arg0 + 0x8C) = -1;
+    *(s32 *)(arg0 + 0x90) = 0;
+    *(s32 *)(arg0 + 0x94) = -1;
+    *(s32 *)(arg0 + 0x9C) = -1;
+    *(s32 *)(arg0 + 0x84) = 2;
+    *(s32 *)(arg0 + 0x98) = 0;
+    *(s32 *)(arg0 + 0xA0) = 0;
+    p = (s32 *)operator new(4u);
+    v = sceKernelCreateSema(D_0005DDF8, 0x100, 1, 1, 0);
+    if (v > 0) {
+        *p = v;
+    }
+    *(s32 **)(arg0 + 0x88) = p;
+}
 
 Class_00062130::~Class_00062130() {
 }
@@ -904,9 +952,45 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_00061FC0);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002D3C8);
+extern "C" void func_0002D3C8(char *arg0) {
+    s32 *p;
+    s32 v;
+    func_0003245C((MusicMainObj *)(arg0));
+    *(char **)arg0 = D_VT;
+    *(s32 *)(arg0 + 0x8C) = -1;
+    *(s32 *)(arg0 + 0x90) = 0;
+    *(s32 *)(arg0 + 0x94) = -1;
+    *(s32 *)(arg0 + 0x9C) = -1;
+    *(s32 *)(arg0 + 0x84) = 2;
+    *(s32 *)(arg0 + 0x98) = 0;
+    *(s32 *)(arg0 + 0xA0) = 0;
+    p = (s32 *)operator new(4u);
+    v = sceKernelCreateSema(D_0005DDF8, 0x100, 1, 1, 0);
+    if (v > 0) {
+        *p = v;
+    }
+    *(s32 **)(arg0 + 0x88) = p;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002D458);
+extern "C" void func_0002D458(char *arg0) {
+    s32 *p;
+    s32 v;
+    func_0003245C((MusicMainObj *)(arg0));
+    *(char **)arg0 = D_VT;
+    *(s32 *)(arg0 + 0x8C) = -1;
+    *(s32 *)(arg0 + 0x90) = 0;
+    *(s32 *)(arg0 + 0x94) = -1;
+    *(s32 *)(arg0 + 0x9C) = -1;
+    *(s32 *)(arg0 + 0x84) = 2;
+    *(s32 *)(arg0 + 0x98) = 0;
+    *(s32 *)(arg0 + 0xA0) = 0;
+    p = (s32 *)operator new(4u);
+    v = sceKernelCreateSema(D_0005DDF8, 0x100, 1, 1, 0);
+    if (v > 0) {
+        *p = v;
+    }
+    *(s32 **)(arg0 + 0x88) = p;
+}
 
 Class_00062798::~Class_00062798() {
 }

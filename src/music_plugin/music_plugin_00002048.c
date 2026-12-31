@@ -3692,7 +3692,66 @@ extern "C" void func_00007C28(s32 a0, Arg1_7C28 *a1, s32 a2, s32 a3) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007C28);
+#if FW_VERSION == 103
+extern const u16 *D_00064CA0;
+extern "C" void func_00007C28(s32 a0, Arg1_7C28 *a1, s32 a2, s32 a3) {
+    vsh::BusyIcon_Dec();
+    if (a0 == 0) {
+        D_00061DE4 = 0;
+        if (a3 >= 0) {
+            u16 buf[10];
+            vsh::FormatFileSizeString((wchar_t *)buf, 10, (u32) a3);
+            Str_7C28 s(buf);
+            a1->w4->vB0(&s, a1->w8);
+        } else if (a1->w8 != 0) {
+            Str_7C28 s((void *) D_00064CA0);
+            a1->w4->vB0(&s, a1->w8);
+        }
+    }
+    func_00017C30(D_00061E34, a1->w0, 4);
+    operator delete(a1);
+}
+#else
+#if FW_VERSION == 150
+extern const u16 *D_000669A8;
+extern "C" void func_00007C28(s32 a0, Arg1_7C28 *a1, s32 a2, s32 a3) {
+    vsh::BusyIcon_Dec();
+    if (a0 == 0) {
+        D_00061DE4 = 0;
+        if (a3 >= 0) {
+            u16 buf[10];
+            vsh::FormatFileSizeString((wchar_t *)buf, 10, (u32) a3);
+            Str_7C28 s(buf);
+            a1->w4->vB0(&s, a1->w8);
+        } else if (a1->w8 != 0) {
+            Str_7C28 s((void *) D_000669A8);
+            a1->w4->vB0(&s, a1->w8);
+        }
+    }
+    func_00017C30(D_00061E34, a1->w0, 4);
+    operator delete(a1);
+}
+#else
+extern const u16 *D_00066328;
+extern "C" void func_00007C28(s32 a0, Arg1_7C28 *a1, s32 a2, s32 a3) {
+    vsh::BusyIcon_Dec();
+    if (a0 == 0) {
+        D_00061DE4 = 0;
+        if (a3 >= 0) {
+            u16 buf[10];
+            vsh::FormatFileSizeString((wchar_t *)buf, 10, (u32) a3);
+            Str_7C28 s(buf);
+            a1->w4->vB0(&s, a1->w8);
+        } else if (a1->w8 != 0) {
+            Str_7C28 s((void *) D_00066328);
+            a1->w4->vB0(&s, a1->w8);
+        }
+    }
+    func_00017C30(D_00061E34, a1->w0, 4);
+    operator delete(a1);
+}
+#endif
+#endif
 #endif
 
 #if FW_VERSION < 201

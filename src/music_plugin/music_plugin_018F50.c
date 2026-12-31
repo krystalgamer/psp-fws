@@ -452,13 +452,29 @@ extern "C" s32 func_000195E0(MusicMainObj *arg0) {
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00019C14);
 
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00019ECC);
+extern "C" s32 sceIoClose(s32);
+extern "C" s32 func_00019ECC(MusicMainObj *arg0) {
+    s32 r = 0;
+    s32 fd = arg0->unk08;
+    if (fd != 0) {
+        r = sceIoClose(fd);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00019B18);
 
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00019DD0);
+extern "C" s32 sceIoClose(s32);
+extern "C" s32 func_00019DD0(MusicMainObj *arg0) {
+    s32 r = 0;
+    s32 fd = arg0->unk08;
+    if (fd != 0) {
+        r = sceIoClose(fd);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 201
