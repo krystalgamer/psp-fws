@@ -1349,6 +1349,7 @@ void func_0001FC48(s32 arg0) {
 }
 
 // symbol: func_0001FC64
+
 s32 Class_00043250::Method_1FC64(Out1FC64 *out) {
     if (out == NULL) {
         return 1;
@@ -1660,6 +1661,7 @@ s32 func_00020300(s32 arg0) {
 
 
 // symbol: func_00020308
+
 s32 Class_00043250::Method_20308(Out20308 *out) {
     HdlInfo10 info;
     s32 ret = this->m764->v10(&info);
@@ -1678,6 +1680,7 @@ s32 Class_00043250::Method_20308(Out20308 *out) {
 }
 
 // symbol: func_000203A0
+
 s32 Class_00043250::Method_203A0(Out20308 *out) {
     HdlInfo10 info;
     s32 ret = this->m764->v11(&info);
@@ -1696,6 +1699,7 @@ s32 Class_00043250::Method_203A0(Out20308 *out) {
 }
 
 // symbol: func_00020438
+
 s32 Class_00043250::Method_20438(Out20308 *out) {
     s32 ret;
     HdlInfo12 info;
@@ -2260,10 +2264,6 @@ s32 func_000225EC(s32 arg0, s32 arg1) {
     ((M2C_UNK (*)(void **, s32))((VideoPluginVt *)(*temp_a0))->fn6C)(temp_a0, arg1);
     return 0;
 }
-
-void func_0001FBD0(s32 arg0, s32 arg1) {
-    func_0003B950(arg0 + 0x44, arg1);
-}
 #endif
 
 #if FW_VERSION == 103
@@ -2294,11 +2294,13 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00021D90);
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001FB78);
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00021DF0);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001FBD0);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+void func_0001FBD0(s32 arg0, s32 arg1) {
+    func_0003B950(arg0 + 0x44, arg1);
+}
+
 void func_0001FBEC(s32 arg0) {
     func_00038384(arg0 + (PAF_BASE_SIZE + 0x8));
 }
@@ -2638,11 +2640,13 @@ s32 func_00020A68(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_00023740(s32 arg0) {
     ((Class_00043250_2 *) (arg0 - 0x40))->Class_00043250_2::~Class_00043250_2();
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00020A70(s32 arg0) {
     ((Class_00043250_2 *) (arg0 - 0x3C))->Class_00043250_2::~Class_00043250_2();
 }
@@ -2657,8 +2661,6 @@ void func_00020AA8(s32 arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00022F30);
-
 void func_00020A70(s32 arg0) {
     func_0001D18C(arg0 - 0x3C);
 }

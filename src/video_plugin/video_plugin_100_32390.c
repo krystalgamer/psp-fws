@@ -462,10 +462,79 @@ void Class_000449D8::Method_33178() {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00032DE0);
+#endif
 
+#if FW_VERSION == 103
+s32 Panel32EAC::Method_32EAC(Ev32EAC *ev) {
+    Panel32EAC *self = this;
+    self->HandleKeycodeEvent((paf::PhEvent *)ev);
+    if (self->m1FE && ev->m4 == 0x11) {
+        switch ((u32)ev->b8) {
+        case 1: {
+            s32 cur = self->m4B0;
+            if ((cur == 10 || cur == 11) && self->m460[cur]->m340 != 0) return 1;
+            s32 row = self->m510 - 1;
+            if (row < 0) row = 2;
+            s32 idx = ((Obj_32DE0 *)self)->Method_32DE0(row);
+            if (idx >= 0) {
+                self->m4B0 = idx;
+                self->m510 = row;
+            }
+            ((void (*)(void *, s32, s32))(*(void ***)self->m460[self->m4B0])[0xB8 / 4])(self->m460[self->m4B0], 0, 0);
+            break;
+        }
+        case 2: {
+            s32 cur = self->m4B0;
+            if ((cur == 10 || cur == 11) && self->m460[cur]->m340 != 0) return 1;
+            s32 row = self->m510 + 1;
+            if (row >= 3) row = 0;
+            s32 idx = ((Obj_32DE0 *)self)->Method_32DE0(row);
+            if (idx >= 0) {
+                self->m4B0 = idx;
+                self->m510 = row;
+            }
+            ((void (*)(void *, s32, s32))(*(void ***)self->m460[self->m4B0])[0xB8 / 4])(self->m460[self->m4B0], 0, 0);
+            break;
+        }
+        case 4: {
+            s32 cur = self->m4B0;
+            if ((cur == 10 || cur == 11) && self->m460[cur]->m340 != 0) return 1;
+            s32 next = self->m338[cur].right;
+            if (next >= 0) {
+                self->m4B0 = next;
+                vec4 pos = self->m460[next]->GetPos(0, mkvec4_32EAC(0.0f, 0.0f, 0.0f, 1.0f));
+                self->m50C = pos.x;
+            }
+            ((void (*)(void *, s32, s32))(*(void ***)self->m460[self->m4B0])[0xB8 / 4])(self->m460[self->m4B0], 0, 0);
+            break;
+        }
+        case 3: {
+            s32 cur = self->m4B0;
+            if ((cur == 10 || cur == 11) && self->m460[cur]->m340 != 0) return 1;
+            s32 next = self->m338[cur].left;
+            if (next >= 0) {
+                self->m4B0 = next;
+                vec4 pos = self->m460[next]->GetPos(0, mkvec4_32EAC(0.0f, 0.0f, 0.0f, 1.0f));
+                self->m50C = pos.x;
+            }
+            ((void (*)(void *, s32, s32))(*(void ***)self->m460[self->m4B0])[0xB8 / 4])(self->m460[self->m4B0], 0, 0);
+            break;
+        }
+        }
+    }
+    return 1;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00032EAC);
+#endif
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00033114);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" void func_00033114(paf::PhWidget *w) {
+    w->SetSize(vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    func_00033178(w);
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00033178);
 #endif
@@ -602,7 +671,49 @@ struct Obj_33764 : public paf::PhHandler {
 };
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
+void Obj33558::Method_33558(s32 idx, void *arg2) {
+    Obj33558 *self = this;
+    if ((u32) idx >= 0x13) {
+        return;
+    }
+    s32 w = (s32) self->tab[idx];
+    if (w == 0) {
+        return;
+    }
+    if (D_00044860[self->f500][idx] == 0) {
+        return;
+    }
+    if (self->f504 != 0 && D_0004489C[idx] == 0) {
+        return;
+    }
+    if (idx == 0 && self->f508 == 0) {
+        return;
+    }
+    if (idx == 2 && self->f509 == 0) {
+        return;
+    }
+    ((Item33558 *) w)->f340 = 1;
+    if (idx == 11) {
+        self->SetTimeout(0x1000009, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_0003349C, 0);
+    } else if (idx == 10) {
+        self->SetTimeout(0x100000A, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_0003349C, 0);
+    }
+    if (self->tab[idx]->v04() == D_0004599C) {
+        Item33558 *x = cast_33558(self->tab[idx], self->tab[idx]);
+        if (x != NULL) {
+            x->f358 ^= 1;
+            s32 val = x->vC8();
+            self->f4AC->vB0(val, 0);
+        }
+    }
+    paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+    ev.unk8 = idx;
+    self->DoCallBack(0x80001, &ev);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00033558);
 #endif
 
@@ -865,9 +976,20 @@ void func_00033AA0(VideoDispRect *arg0, VideoQuad4 *arg1_, VideoQuad4 *arg2_, Vi
     arg0->rect[3].w[3] = arg4_->w[3];
     func_00033DA4(arg0);
 }
+#endif
 
+#if FW_VERSION == 103
+void Q33B38::SetScale(float f) {
+    VObj33B38 *o = this->obj;
+    if (__builtin_expect(o != 0, 0)) o->Set(0x1B, f * 0.585f);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00033B38);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_00033B80(VideoDispRect *arg0, u32 arg1) {
     if (arg1 >= 3U) {
 
@@ -1295,19 +1417,6 @@ extern "C" void func_000002D0(void);
 extern "C" void func_000344FC(void);
 #endif
 
-#if FW_VERSION == 100
-void func_000344FC(void) {
-    if (D_00046370 != 0) {
-        func_00005884((s32) D_00046370);
-    }
-    func_000002D0();
-    s32 q = D_00046370->w20;
-    if (q != 0) {
-        func_0000D8D4((VideoStateObj *)((void *)q));
-    }
-}
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00033EE0);
 
@@ -1420,11 +1529,20 @@ INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_00044D54);
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00034280);
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00034424);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_000344FC);
 #endif
 
 #if FW_VERSION < 201
+void func_000344FC(void) {
+    if (D_00046370 != 0) {
+        func_00005884((s32) D_00046370);
+    }
+    func_000002D0();
+    s32 q = D_00046370->w20;
+    if (q != 0) {
+        func_0000D8D4((VideoStateObj *)((void *)q));
+    }
+}
+
 extern "C" void func_00034560(s32 a0) {
     PageCtl *o = D_00046370;
     if (__builtin_expect(o != 0, 0)) {
