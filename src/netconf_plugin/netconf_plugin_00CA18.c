@@ -94,7 +94,11 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000DAC4);
 INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000DB5C_v150);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
+INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CC04);
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000D6C8);
 #endif
 
