@@ -6365,7 +6365,13 @@ struct PafImeEngine {
     u8 pad1A81;
     s16 unk1A82;
     u16 unk1A84;
-    u8 pad1A86[0x04];
+    union {
+        u8 pad1A86[0x04];
+        struct {
+            s16 unk1A86;
+            s16 unk1A88;
+        };
+    };
     s16 unk1A8A;
     u8 pad1A8C[0x02];
     s16 unk1A8E;
@@ -11810,7 +11816,7 @@ void func_000EC160(s16 arg0);
 #else
 s32 func_000EC160(s32, s32, s32);
 #endif
-s32 func_000EC270(void);
+s32 func_000EC270(u8 *, u8 *);
 void func_000EC3B8(s16 arg0);
 void func_000EC4D8(void);
 void func_000EC630(s16);
@@ -11819,7 +11825,7 @@ void func_000EC8E0(s16 arg0);
 s16 func_000EC978(void);
 s32 func_000ECA10(u8 arg0);
 s32 func_000ECA88(void *arg0);
-s32 func_000ECB64(void);
+void func_000ECB64(void);
 u8 func_000ECE20(s16 arg0);
 s32 func_000ED1B0(void);
 void func_000ED27C(s32 arg0, s32 arg1, s32 arg2);

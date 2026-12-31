@@ -6126,7 +6126,83 @@ extern "C" void func_000C1380(void) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C1380);
 #endif
 
+#if FW_VERSION < 200
+extern "C" s32 func_000C1674(s16 a0, s16 a1);
+extern "C" s32 func_000C13E4(void) {
+    s16 s0;
+    s16 s1;
+    s16 s2;
+    s16 s4 = 0;
+    s32 s5 = 0;
+    s16 s6 = 0;
+    s32 ret = 0;
+
+    D_00122258.unk1144 = 0;
+    if (D_00122258.unk3D52 < 2) {
+        s32 diff = D_00122258.unk24DE - D_00122258.unk24DC;
+        if (diff > 0x32) {
+            diff = 0x32;
+        }
+        s2 = diff;
+        for (;;) {
+            s1 = D_00122258.unk24DC + D_00122258.unk1144;
+            s4 = s2 - D_00122258.unk1144 + 1;
+            for (s0 = 1; s0 <= s4; s0++) {
+                ret = func_000C1674(s1, s0);
+                if ((u16)(ret - 2) < 2) {
+                    if (D_00122258.unk1144 + s0 - 1 < 0x1E) {
+                        D_00122258.unk1144 = D_00122258.unk1144 + s0 - 1;
+                    }
+                    break;
+                }
+            }
+            if (ret == 3 || D_00122258.unk1144 == s2) {
+                if ((s16)D_00122258.unk3F8A[D_00122258.unk24DC + D_00122258.unk1144] != -1) {
+                    break;
+                }
+            }
+            if (D_00122258.unk1144 == s6) {
+                s5 = 1;
+                break;
+            }
+            s6 = D_00122258.unk1144;
+            s5 = 0;
+        }
+    } else {
+        D_00122258.unk1144 = D_00122258.unk24DE;
+    }
+
+    if (D_00122258.unk3D52 == 0 && s5 != 0) {
+        return -1;
+    }
+    if (s5 != 0) {
+        s2 = D_00122258.unk1144 + s4 - 1;
+    } else {
+        s2 = D_00122258.unk1144;
+    }
+    if (s2 >= 0x1E) {
+        s2 = 0x1E;
+    }
+    if (s2 == 0x1E) {
+        while ((s16)D_00122258.unk3F8A[D_00122258.unk24DC + s2] == -1) {
+            s2--;
+        }
+    }
+    if (D_00122258.unk3D52 == 3 || s2 == 0) {
+        return s2;
+    }
+    s1 = D_00122258.unk24DC + 1;
+    for (s0 = 1; s0 < s2; s0++, s1++) {
+        if (D_00122258.unk3DBA[s1] != D_00122258.unk3DBA[s1 - 1] &&
+            (D_00122258.unk3DBA[s1 - 1] & 0x80) == 0) {
+            break;
+        }
+    }
+    return s0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C13E4);
+#endif
 
 #if FW_VERSION < 200
 extern "C" {

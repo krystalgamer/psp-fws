@@ -3533,7 +3533,13 @@ struct PafImeEngine {
     u8 pad1A81;
     s16 unk1A82;
     u16 unk1A84;
-    u8 pad1A86[0x04];
+    union {
+        u8 pad1A86[0x04];
+        struct {
+            s16 unk1A86;
+            s16 unk1A88;
+        };
+    };
     s16 unk1A8A;
     u8 pad1A8C[0x02];
     s16 unk1A8E;
@@ -10308,14 +10314,14 @@ void func_000CFD58(s16 arg0);
 #else
 void func_000CFD58(s32 arg0);
 #endif
-void func_000CFD5C(void);
+void func_000CFD5C(u8 *, u8 *);
 #if FW_VERSION == 100
 void func_000D134C(s32);
 #else
 s32 func_000D134C(s32);
 #endif
 s32 func_000D14A0(u8 *, s16 *, u8 *);
-s32 func_000D15B0(void);
+s32 func_000D15B0(u8 *, u8 *);
 #if FW_VERSION == 100
 void func_000D16AC(s16);
 #else
@@ -10327,7 +10333,7 @@ void func_000D1904(s16);
 s32 func_000D1904(s32);
 #endif
 void func_000D1DB8(s16 arg0);
-s32 func_000D1EA4(void);
+void func_000D1EA4(void);
 #if FW_VERSION == 100
 s16 func_000D1EC4(void);
 #else
