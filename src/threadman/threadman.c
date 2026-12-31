@@ -1355,7 +1355,11 @@ s32 sceKernelReleaseThreadEventHandler(SceUID uid_) {
 INCLUDE_ASM("nonmatchings/threadman", sceKernelReleaseThreadEventHandler);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/threadman", func_00001220);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", func_00001260);
 #endif
 
@@ -11196,7 +11200,11 @@ s32 sceKernelSetThreadmanLogHandler(SceThreadmanLogHandler handler, SceThreadman
 INCLUDE_ASM("nonmatchings/threadman", func_0000FCC4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 270
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/threadman", func_0000EE44);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/threadman", func_0000EFD8);
 #endif
 
@@ -13327,7 +13335,7 @@ void func_00011B68(SceThread *th, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 270
-void func_00011B68(SceThread *th, s32 arg1) {
+void func_00012478(SceThread *th, s32 arg1) {
     SceExtStack *blk;
 
     if ((s32)th->attr & 0x200000) {
