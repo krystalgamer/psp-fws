@@ -2178,9 +2178,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B1CC);
 // symbol: func_0001B2F8
 extern "C" PhSizeC func_0001B2F8(void *obj);
 /* the screen size for an orientation (bit 0 of +0x14 set: portrait) */
-#endif
 
-#if FW_VERSION < 201
 extern "C" PhSizeC func_0001B2F8(void *obj) {
 #if FW_VERSION >= 103
     if ((*(s32 *) ((u8 *) obj + 0x18) & 1) == 0)
@@ -4136,7 +4134,9 @@ void func_0000A5B4(void) {
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000A648);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000A72C);
+extern "C" void func_0000A72C(s32 arg0, s32 arg1, PhotoObj *arg2) {
+    func_0000A584(arg2, arg1);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -4590,9 +4590,7 @@ extern const char D_00023C68[];
 extern const char D_00023C84[];
 
 /* show the number of pictures of a folder ("1 picture" / "%s pictures") and, if there are any, load the first */
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_0000BB6C(ObjB73C *obj, s32 count) {
     if (count >= 0) {
         char buf[16];
@@ -4612,9 +4610,7 @@ extern "C" void func_0000BB6C(ObjB73C *obj, s32 count) {
         }
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0000BCCC(s32 arg0, s32 arg1, s32 arg2) {
     func_0000BB6C((ObjB73C *) arg2, arg1);
 }
@@ -5154,10 +5150,7 @@ void func_0000CAA8(PhWidgetHolder *h, u8 show) {
         h->widget->HideFade(100.0f, true, 0);
     }
 }
-#endif
 
-
-#if FW_VERSION < 201
 void func_0000CAFC(PhListHolder *h, u8 global) {
     if (global) {
         h->list->FocusGlobal(400.0f);
@@ -5167,28 +5160,19 @@ void func_0000CAFC(PhListHolder *h, u8 global) {
         h->list->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
     }
 }
-#endif
 
-
-#if FW_VERSION < 201
 void func_0000CB80(PhWidgetHolder *h) {
     vec4 c(1.0f, 1.0f, 1.0f, 1.0f);
 
     h->widget->SetAnim(0x1000003, 200.0f, 0.0f, 0, c);
 }
-#endif
 
-
-#if FW_VERSION < 201
 void func_0000CBD8(PhWidgetHolder *h) {
     vec4 c(0.3f, 0.3f, 0.3f, 0.3f);
 
     h->widget->SetAnim(0x1000003, 200.0f, 0.0f, 0, c);
 }
-#endif
 
-
-#if FW_VERSION < 201
 // symbol: func_0000CC30
 void func_0000CC30(PhListPage *pg, bool anim, vec4 pos) {
     pg->list->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
@@ -6198,7 +6182,6 @@ void func_0000F7C0(PhWidgetHolder *h, float x) {
 }
 #endif
 
-
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F710);
 
@@ -6562,9 +6545,7 @@ void func_00010BC8(s32 arg0) {
         ((M2C_UNK (*)(s32))((PhotoVtVer150P4 *)(temp_v0))->fn18)(arg0);
     }
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_00010C00(s32 item) {
     PhItemList *l;
     u32 i;
