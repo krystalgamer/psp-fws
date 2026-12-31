@@ -755,8 +755,19 @@ struct SuCb12 {
 #endif
 
 /* the common dialog parameter block (only the fields used here) */
+#if FW_VERSION >= 150 && FW_VERSION < 201
+namespace vsh {
+class RebootLock {
+public:
+    RebootLock();
+    ~RebootLock();
+};
+}
+#endif
+
 typedef struct SuDlgParam {
-    u8 unk0[0x1C];
+    s32 unk0;
+    u8 unk4[0x18];
     s32 result;     /* 0x1C */
     u8 unk20[0x10];
     s32 mode;       /* 0x30 */
@@ -1533,9 +1544,17 @@ extern const char D_0001027C[];
 extern const char D_0001ADB4[];
 extern const char D_0002123C[];
 extern void *D_00010824;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern SuLog D_00010828;
+extern u8 D_00010738[];
+extern u8 D_00010838;
+#endif
 extern s32 D_0001083C;
 extern s32 D_00010840;
 extern void *D_00010844;
+#if FW_VERSION == 152
+extern s32 D_00010864;
+#endif
 extern s32 D_00010848;
 extern u8 D_0001084C;
 extern s32 D_00010850;
@@ -1788,7 +1807,7 @@ void func_00000340(void);
 u8 func_0000034C(void);
 void func_00000358(void);
 void func_00000364(void);
-#if defined(__cplusplus) && FW_VERSION == 100
+#if defined(__cplusplus) && (FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201))
 void func_0000037C(paf::View *view);
 #else
 void func_0000037C(void);
@@ -1827,6 +1846,7 @@ void func_00000A5C(void);
 void func_00000A64(void);
 s32 func_000001B0(void *);
 s32 func_00000AD8(void);
+extern const char D_00010184[]; /* "mscmhc0:" */
 void func_0000067C(void);
 void func_00000680(void);
 void func_000008FC(void);
@@ -1860,6 +1880,23 @@ void func_00001870(s32 arg0);
 s32 func_00001870(void *arg0);
 #endif
 s32 func_0000189C(SdSaveParam *o, u8 *out);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00000510(s32 name, SdSaveParam *o);
+s32 func_00000954(void);
+s32 func_00000B6C(SdSaveParam *o);
+s32 func_00000CA0(SdSaveParam *o, bool msInserted);
+s32 func_00000DB4(SdSaveParam *o, u8 *out);
+s32 func_00001AF8(s32 err);
+s32 func_00001DE4(s32 err, s32 mode);
+s32 sceUtility_private_19461966(void);
+s32 func_000015B0(const char *dirName, u8 *param, s32 *outNeeded);
+s32 func_000026B0(void);
+s32 func_00004AD0(const char *dirName, const char *fileName);
+s32 func_00004E48(const char *oldName, const char *newName);
+s32 func_00006AB4(s32 obj, const char *fileName, void *buf, u32 size, s32 cb, s32 cbArg);
+extern const char D_000101D8[]; /* "PARAM.SFO" */
+extern const char D_000101E4[]; /* "mscmhc0:" */
+#endif
 void func_0000187C(s32 arg0);
 s32 func_00001888(void);
 struct Obj1B9C;

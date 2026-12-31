@@ -20,3 +20,5 @@ func_000155C4 = _ZN9SdReadObj8ReadFileEPKcPvjii;
 func_00006AB4 = _ZN9SdReadObj9WriteFileEPKcPhjPFiPvfES3_;
 __divdi3 = func_0001E5DC;
 func_00002794 = func_00011834;
+func_00001AF8 = func_00001F34;
+func_00001DE4 = func_00002140;

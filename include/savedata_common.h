@@ -10,6 +10,22 @@ typedef struct SdFileData {
     const char *path;
 } SdFileData;
 
+/* SDK SceUtilitySavedataUsedDataSize */
+typedef struct SdUsedSize {
+    s32 clusters;
+    s32 kb;
+    char str[8];
+    s32 kb32;       /* for a 32 KiB cluster */
+    char str32[8];
+} SdUsedSize;
+
+/* SDK SceUtilitySavedataMsDataInfo */
+typedef struct SdMsData {
+    char titleId[0x10];
+    char userId[0x14];
+    SdUsedSize used;
+} SdMsData;
+
 struct SdNewData;
 typedef struct SdSaveParam {
     u8 pad0[0x10];
@@ -32,7 +48,11 @@ typedef struct SdSaveParam {
     SdFileData pic1;
     SdFileData snd0;
     struct SdNewData *newData;
-    u8 pad5C8[0x24];
+    u8 pad5C8[8];
+    void *msFree;
+    SdMsData *msData;
+    SdUsedSize *dataUsed;
+    u8 pad5DC[0x10];
     u32 unk5EC;
     s32 unk5F0;
     u32 *unk5F4;
