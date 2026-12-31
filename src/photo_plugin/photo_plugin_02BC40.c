@@ -1184,7 +1184,15 @@ s32 func_0001C51C(PhTwoLists *o, u32 i) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C51C);
+extern "C" s32 func_0001C51C(PhTwoLists *o, u32 i) {
+    if (i < ((u32 (*)(PhTwoLists *))(*(s32 **) o)[0x10 / 4])(o)) {
+        if (i < ((PhTwoLists *) ((u8 *) o - 0xC))->first.Size()) {
+            return ((PhTwoLists *) ((u8 *) o - 0xC))->first.Word(i);
+        }
+        return ((PhTwoLists *) ((u8 *) o - 0xC))->second.Word(i - ((PhTwoLists *) ((u8 *) o - 0xC))->first.Size());
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
