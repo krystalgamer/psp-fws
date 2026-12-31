@@ -3520,7 +3520,7 @@ struct PafImeEngine {
     u16 unk1A9A;
     u8 pad1A9C[0x02];
     s16 unk1A9E;
-    u8 pad1AA0[0x04];
+    void *unk1AA0;
     void *unk1AA4;
     u8 pad1AA8[0x08];
     u8 *unk1AB0;
@@ -3536,7 +3536,8 @@ struct PafImeEngine {
     s16 unk22FA;
     u8 pad22FC[0xC8];
     u8 unk23C4[0x100];
-    u8 pad24C4[0x16];
+    u8 pad24C4[0x14];
+    s16 unk24D8;
     s16 unk24DA;
     s16 unk24DC;
     s16 unk24DE;
@@ -3566,7 +3567,8 @@ struct PafImeEngine {
     volatile s16 unk3F76;
     u8 pad3F78[0x04];
     s16 unk3F7C;
-    u8 pad3F7E[0x04];
+    s16 unk3F7E;
+    s16 unk3F80;
     u16 unk3F82;
     u8 pad3F84[0x02];
     s16 unk3F86;
@@ -3650,7 +3652,7 @@ struct PafImeEngine {
     u16 unk42A6;
     u8 pad42A8[0x08];
     u8 *unk42B0;
-    u8 pad42B4[0x02];
+    s16 unk42B4;
     u16 unk42B6;
     u16 unk42B8;
     u16 unk42BA;
@@ -10068,7 +10070,7 @@ s32 func_000C2828(void);
 s32 func_000C29D8(s32 *arg0);
 void func_000C2A0C(s32 arg0);
 s32 func_000C2A1C(void);
-s32 func_000C2A24(void);
+void func_000C2A24(void);
 void func_000C2B14(s32);
 void func_000C2EA4(s16 arg0);
 s32 func_000C2EE8(void);
