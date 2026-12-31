@@ -1088,7 +1088,25 @@ extern "C" s32 func_0002F47C(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0002F47C);
+extern "C" s32 func_0002F47C(s32 arg0, s32 arg1) {
+    s32 sz;
+    s32 i;
+    if (func_00024D50(arg0) != 0) {
+        sz = 0x1000;
+    } else {
+        sz = 0x2000;
+    }
+    for (i = 0; i < arg1; i++) {
+        void *p = (void *)func_0002F25C();
+        if (p == 0) break;
+        sce_paf_private_memset(p, 0, sz);
+        if (func_0002E698(p, sz, func_0002F30C) != 0) {
+            func_0002F30C((s32)p);
+            break;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -2599,9 +2617,10 @@ s32 func_00031E1C(void) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0003C38C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00034584);
+Class_00062E20::Class_00062E20() {
+    this->unk04 = 0;
+    this->unk08 = 0;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -2669,9 +2688,7 @@ Class_0005E548::~Class_0005E548() {
         this->unk10 = 0;
     }
 }
-#endif
 
-#if FW_VERSION < 150
 Class_0005E558::Class_0005E558() : unk80(0), unk84(0) {
     this->unk58 = 0x80;
 }

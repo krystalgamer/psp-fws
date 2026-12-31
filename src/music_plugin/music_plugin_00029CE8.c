@@ -1009,11 +1009,248 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_0005DDE0);
 INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_0005DDF8);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
+extern "C" s32 func_0002CB60(s32 *arg0, s32 arg1);
+
+
+struct FileBuffer {
+    s32 data;
+    FileBuffer() {
+        func_0002CB20(&data);
+    }
+    ~FileBuffer() {
+        func_0002CB44((s32) &data);
+    }
+    u8 *Alloc(s32 size) {
+        return (u8 *) func_0002CB60(&data, size);
+    }
+};
+
+
+static inline s32 GetBE16(const u8 *p) {
+    return (p[0] << 8) | p[1];
+}
+
+s32 Class_0005DE90::Method_2AA24(s32 flags) {
+    const char *name;
+    s32 pos;
+    DeviceLock lock((SceUID *) unk84);
+    s32 mode = flags & 2;
+    if (mode != 2) {
+        return 0;
+    }
+    s32 ret = Virtual2C();
+    if (ret < 0) {
+        return ret;
+    }
+    Class_0005CFA0 rootPath((s32) GetPath());
+    const char *rootName = func_0001B66C(&rootPath, "/UMD_AUDIO/00GTRLST.DAT");
+    if (rootName == 0) {
+        return 0x8000FFFF;
+    }
+    SceIoStat rootStat;
+    if (sceIoGetstat(rootName, &rootStat) != 0) {
+        return 0x8000FFFF;
+    }
+    Class_0005E058 root;
+    ret = func_0002CCF0(&root, rootName);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_0002D258(&root);
+    if (ret < 0) {
+        return ret;
+    }
+    Class_0005E7F8 *system = 0;
+    ret = func_0002D41C(&root, 'SYSB', &system, 0);
+    if (ret < 0) {
+        return ret;
+    }
+    u32 discFlags = system->unk18;
+    s32 flag15 = (discFlags >> 15) & 1;
+    s32 flag14 = (discFlags >> 14) & 1;
+    if (flag15 == 0 || flag14 == 0) {
+        return 0x80070005;
+    }
+    func_0002CD64(&root);
+
+    Class_0005CFA0 treePath((s32) GetPath());
+    const char *treeName = func_0001B66C(&treePath, "/UMD_AUDIO/01TREE01.DAT");
+    if (treeName == 0) {
+        return 0x8000FFFF;
+    }
+    SceIoStat treeStat;
+    if (sceIoGetstat(treeName, &treeStat) != 0) {
+        return 0x8000FFFF;
+    }
+    Class_0005E058 tree;
+    ret = func_0002CCF0(&tree, treeName);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_0002D258(&tree);
+    if (ret < 0) {
+        return ret;
+    }
+    Class_0005E7F8 *groups = 0;
+    ret = func_0002D41C(&tree, 'GPLB', &groups, 0);
+    if (ret < 0) {
+        return ret;
+    }
+    s32 groupCount = GetBE16(groups->unk1C);
+    Class_0005CFA0 groupPath((s32) GetPath());
+    const char *groupName = func_0001B66C(&groupPath, "/UMD_AUDIO/03GINF01.DAT");
+    Class_0005CF20 *levels[8] = { this };
+    Class_0005DFA0 *last = 0;
+    Class_0005E7F8 *tracks = 0;
+    ret = func_0002D41C(&tree, 'TPLB', &tracks, -1);
+    if (ret < 0) {
+        return ret;
+    }
+    s32 trackSize = tracks->unk14;
+    s32 size = tracks->unk10 * trackSize;
+    FileBuffer buffer;
+    const u8 *entries = (const u8 *) buffer.Alloc(size);
+    if (entries == 0) {
+        return 0x8007000E;
+    }
+    ret = func_0002D67C(&tree, 'TPLB', 1);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_0002CE34(&tree, (void *) entries, size, 0);
+    if (ret < 0) {
+        return ret;
+    }
+    ret = func_0002D67C(&tree, 'GPLB', 1);
+    if (ret < 0) {
+        return ret;
+    }
+    s32 groupSize = groups->unk14;
+    ret = func_0002CDB0(&tree, groupCount * groupSize);
+    if (ret < 0) {
+        return ret;
+    }
+    func_0002CD64(&tree);
+    s32 i = 1;
+    if (i <= groupCount) {
+        pos = 0;
+        for (; i <= groupCount; i++, pos += groupSize) {
+            s32 id = func_0002CFB4((MusicMainObj *) &tree, pos);
+            if (id >= 1 && id <= 0xFFFF) {
+                s32 level = func_0002CF84(&tree, pos + 2);
+                if (level < 1 || level > 7 || levels[level - 1] == 0) {
+                    continue;
+                }
+                s32 first = func_0002CFB4((MusicMainObj *) &tree, pos + 4);
+                if (first > 0) {
+                    if (last != 0) {
+                        last->unk88 = first - last->unk84;
+                        if (last->unk88 > 0) {
+                            last->unk8C = new s32[last->unk88];
+                            if (last->unk8C == 0) {
+                                return 0x8007000E;
+                            }
+                            const u8 *entry = entries + (last->unk84 - 1) * trackSize;
+                            for (s32 j = 0; j < last->unk88; j++) {
+                                last->unk8C[j] = GetBE16(entry);
+                                entry += trackSize;
+                            }
+                        }
+                    }
+                }
+                Class_0005DFA0 *group = new Class_0005DFA0();
+                if (group != 0) {
+                    func_0001A128(group, groupName);
+                    group->unk80 = id;
+                    group->unk84 = first;
+                    group->unk88 = 0;
+                    func_0001A66C(levels[level - 1], group);
+                    levels[level] = group;
+                    if (first > 0) {
+                        last = group;
+                    }
+                }
+            }
+        }
+    }
+    if (last != 0) {
+        last->unk88 = GetBE16(tracks->unk1C) - last->unk84 + 1;
+        if (last->unk88 > 0) {
+            last->unk8C = new s32[last->unk88];
+            if (last->unk8C == 0) {
+                return 0x8007000E;
+            }
+            const u8 *entry = entries + (last->unk84 - 1) * trackSize;
+            for (s32 j = 0; j < last->unk88; j++) {
+                last->unk8C[j] = GetBE16(entry);
+                entry += trackSize;
+            }
+        }
+    }
+    {
+        Class_0005CFA0 path((s32) GetPath());
+        name = func_0001B66C(&path, "/UMD_AUDIO/03GINF01.DAT");
+        SceIoStat st;
+        if (name != 0 && sceIoGetstat(name, &st) == 0) {
+            Class_0005E058 file;
+            if (func_0002CCF0(&file, name) >= 0) {
+                if (func_0002D258(&file) >= 0) {
+                    Class_0005E7F8 *table = 0;
+                    if (func_0002D41C(&file, 'GPFB', &table, 0) >= 0 && table != 0) {
+                        gpfbPos = table->unk8;
+                        gpfbSize = table->unk14;
+                    }
+                }
+                func_0002CD64(&file);
+            }
+        }
+    }
+    {
+        Class_0005CFA0 path((s32) GetPath());
+        name = func_0001B66C(&path, "/UMD_AUDIO/04CNTINF.DAT");
+        SceIoStat st;
+        if (name != 0 && sceIoGetstat(name, &st) == 0) {
+            Class_0005E058 file;
+            if (func_0002CCF0(&file, name) >= 0) {
+                if (func_0002D258(&file) >= 0) {
+                    Class_0005E7F8 *table = 0;
+                    if (func_0002D41C(&file, 'CNFB', &table, 0) >= 0 && table != 0) {
+                        cnfbPos = table->unk8;
+                        cnfbSize = table->unk14;
+                    }
+                }
+                func_0002CD64(&file);
+            }
+        }
+    }
+    {
+        Class_0005CFA0 path((s32) GetPath());
+        name = func_0001B66C(&path, "/UMD_AUDIO/06DTCH01.DAT");
+        SceIoStat st;
+        if (name != 0 && sceIoGetstat(name, &st) == 0) {
+            Class_0005E058 file;
+            if (func_0002CCF0(&file, name) >= 0) {
+                if (func_0002D258(&file) >= 0) {
+                    Class_0005E7F8 *table = 0;
+                    if (func_0002D41C(&file, 'CHDB', &table, 0) >= 0 && table != 0) {
+                        chdbPos = table->unk8;
+                        chdbSize = table->unk14;
+                    }
+                }
+                func_0002CD64(&file);
+            }
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002AA24);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_0002CB60(s32 *arg0, s32 arg1);
 
 struct FileBuffer {
@@ -1032,7 +1269,9 @@ struct FileBuffer {
 static inline s32 GetBE16(const u8 *p) {
     return (p[0] << 8) | p[1];
 }
+#endif
 
+#if FW_VERSION < 201
 /* list the groups of a UMD (01TREE01.DAT) and note where the entries of its other lists are.
  * mode is compared with 2 through a variable, pos is declared up here and the loop has
  * its test in front of it: these forms decide the order of the register allocation */
@@ -1331,9 +1570,22 @@ s32 func_0002B3E4(void) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002B3F0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002B454);
+Class_0005DFA0::Class_0005DFA0() {
+    this->unk90 = -1;
+    this->unk80 = 0;
+    this->unk84 = 0;
+    this->unk88 = 0;
+    this->unk8C = 0;
+    this->unk94 = 0;
+    this->unk98 = 0;
+    this->unk9C = 0;
+    this->unkA0 = 0;
+    this->unkA4 = 0;
+#if FW_VERSION >= 103
+    this->unkA8 = 0;
+#endif
+    this->unk58 = 5;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

@@ -21,6 +21,9 @@ Class_0005DFA0::Class_0005DFA0() {
     this->unk9C = 0;
     this->unkA0 = 0;
     this->unkA4 = 0;
+#if FW_VERSION >= 103
+    this->unkA8 = 0;
+#endif
     this->unk58 = 5;
 }
 #endif

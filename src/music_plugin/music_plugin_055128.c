@@ -429,9 +429,7 @@ struct Mu55A44 {
     u8 has_edram;
     s32 Method_55A44();
 };
-#endif
 
-#if FW_VERSION == 100
 s32 Mu55A44::Method_55A44() {
     u32 *codec = this->codec;
     if (codec == 0) {
@@ -444,7 +442,7 @@ s32 Mu55A44::Method_55A44() {
     if (this->codec[4] > 0x803F) {
         return 4;
     }
-    s32 r = sceAudiocodecGetEDRAM(this->codec, 0x1001);
+    s32 r = sceAudiocodecGetEDRAM(this->codec, MU_CODEC_TYPE);
     if (__builtin_expect(r == 0, 1)) {
         this->has_edram = 1;
     } else if (r == (s32) 0x807F0003) {
@@ -458,10 +456,6 @@ s32 Mu55A44::Method_55A44() {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00055A44);
 #endif
 
 #if FW_VERSION == 103

@@ -133,14 +133,14 @@ void func_0001322C(MusicMainList *arg0) {
     temp_v0->prev = temp_v0;
 }
 
-void func_00001340(s32 arg0, s32 arg1) {
+s32 func_00001340(s32 arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 0;
     if (__builtin_expect(arg1 != 0, 1)) {
         var_v0 = sce_paf_private_strlen(arg1);
     }
-    func_000015C0(arg0, arg1, var_v0);
+    return (s32) func_000015C0(arg0, arg1, var_v0);
 }
 #endif
 
@@ -167,14 +167,14 @@ void func_0001322C(MusicMainList *arg0) {
     temp_v0->prev = temp_v0;
 }
 
-void func_00001340(s32 arg0, s32 arg1) {
+s32 func_00001340(s32 arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 0;
     if (__builtin_expect(arg1 != 0, 1)) {
         var_v0 = sce_paf_private_strlen(arg1);
     }
-    func_000015C0(arg0, arg1, var_v0);
+    return (s32) func_000015C0(arg0, arg1, var_v0);
 }
 #endif
 
@@ -201,13 +201,13 @@ void func_0001322C(MusicMainList *arg0) {
     temp_v0->prev = temp_v0;
 }
 
-void func_00001340(s32 arg0, s32 arg1) {
+s32 func_00001340(s32 arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = 0;
     if (__builtin_expect(arg1 != 0, 1)) {
         var_v0 = sce_paf_private_strlen(arg1);
     }
-    func_000015C0(arg0, arg1, var_v0);
+    return (s32) func_000015C0(arg0, arg1, var_v0);
 }
 #endif

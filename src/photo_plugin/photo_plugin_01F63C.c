@@ -4,7 +4,7 @@
 #include "common.h"
 #include "photo_plugin_decls.h"
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 PArr_00018B30 *func_0002108C(PArr_00018B30 *ret, const PhArrAt10 *src) {
     VAlloc a;
     u32 i;
@@ -20,8 +20,6 @@ PArr_00018B30 *func_0002108C(PArr_00018B30 *ret, const PhArrAt10 *src) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002108C);
-
 INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_00021120);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002115C);

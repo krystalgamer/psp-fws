@@ -754,7 +754,36 @@ void func_00003E38(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00003E9C);
+class PhListV10 {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual s32 v10();
+};
+
+
+struct PhViewer3C40 {
+    s32 unk0;
+    PhListV10 *unk4;
+    u8 unk8[0x18];
+    const char *unk20;
+};
+
+extern "C" void func_00003AF4(PhViewer3C40 *viewer);
+
+void func_00003E9C(M2C_UNK **v_) {
+    void **v = (void **) v_;
+    void *l = v[1];
+
+    func_00003AF4((PhViewer3C40 *)v);
+#if FW_VERSION == 100
+    ((s32 (*)(s32, s32, s32))func_0000C2A8)((s32) l, 0, 1);
+#else
+    ((s32 (*)(s32, s32, s32, s32))func_0000C2A8)((s32) l, 0, 1, 1);
+#endif
+}
 
 struct Sub4_17B5C {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -4669,14 +4698,14 @@ void func_0000BCCC(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void func_0000BCE8(s32 arg0) {
-    func_0000BD04(arg0);
+    func_0000BD04((PhBrowse *) arg0);
 }
 #endif
 
 #if FW_VERSION == 100
 // symbol: func_0000BD04
 
-void func_0000BD04(PhBrowse *b) {
+extern "C" void func_0000BD04(PhBrowse *b) {
     u32 i;
 
     for (i = 0; i < b->list->Count(); i++) {
@@ -4691,8 +4720,46 @@ void func_0000BD04(PhBrowse *b) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000BD04);
+#if FW_VERSION == 103
+extern "C" void func_0000BE68(s32 status, struct Image67FC *img, struct SelfBAA4 *obj);
+extern "C" void func_0000BD04(PhBrowse *b) {
+    u32 i;
+
+    for (i = 0; i < b->list->Count(); i++) {
+        if (func_0001A984((PhFmtItem *) b->list->At(i)) >= 0) {
+            break;
+        }
+    }
+    if (i < b->list->Count()) {
+        b->cur = b->list->At(i);
+        if (b->view != 0) {
+            func_00027044((s32) b->view);
+            b->view = 0;
+        }
+        b->view = func_00027600((Holder27600 *) b->cur, 0x26, 0x1D, 0, (void *) func_0000BE68, b, 1);
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_0000BDE0(s32 status, struct Image67FC *img, struct SelfBAA4 *obj);
+extern "C" void func_0000BD04(PhBrowse *b) {
+    u32 i;
+
+    for (i = 0; i < b->list->Count(); i++) {
+        if (func_0001A984((PhFmtItem *) b->list->At(i)) >= 0) {
+            break;
+        }
+    }
+    if (i < b->list->Count()) {
+        b->cur = b->list->At(i);
+        if (b->view != 0) {
+            func_00027044((s32) b->view);
+            b->view = 0;
+        }
+        b->view = func_00027600((Holder27600 *) b->cur, 0x26, 0x1D, 0, (void *) func_0000BDE0, b, 1);
+    }
+}
 #endif
 
 #if FW_VERSION == 103
@@ -5067,17 +5134,12 @@ void func_0000C6D4(void) {
         }
     }
 }
-#endif
 
-#if FW_VERSION < 150
 Class_00024550_2::Class_00024550_2(s32 arg1) : unk4(0), unk8(0), unkC(0), unk10(arg1) {
-}
+#if FW_VERSION >= 150
+    unk14 = 0;
 #endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C758);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000C77C);
+}
 #endif
 
 #if FW_VERSION == 103
@@ -5437,10 +5499,10 @@ extern "C" void func_0000D2F4(PhListOwner2 *o, s32 unused, const PhItemPos *ip) 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000D2F4);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void PhListView::OnItemEvent(s32 x, void *ev, s32 y) {
     PhItem *it = items->GetItem(((PhotoObj *)ev)->unk0C);
-#if FW_VERSION >= 150
+#if FW_VERSION >= 103
     if (it == NULL) {
         return;
     }
@@ -5457,13 +5519,7 @@ void PhListView::OnItemEvent(s32 x, void *ev, s32 y) {
 #endif
     }
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000CF88);
-#endif
-
-#if FW_VERSION < 201
 // symbol: func_0000CFF4
 /* refresh the list after its items changed: drop the items' objects, redraw from item n */
 extern "C" void func_0000CFF4(PhListView *v, u32 n, bool focus);
@@ -6260,7 +6316,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F868);
 void func_0000F87C(PhotoFlags *arg0) {
     vsh::BusyIcon_Dec();
     InputDevice_PspPad_Unlock();
+#if FW_VERSION >= 150
     arg0->unk14 = 0;
+#endif
     ((M2C_UNK (*)(void *, M2C_UNK, M2C_UNK, M2C_UNK))((PhotoVt *)((*(void **)(arg0))))->fn08)(arg0, 0, 0, 0);
 }
 
