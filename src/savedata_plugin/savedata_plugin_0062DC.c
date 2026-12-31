@@ -285,6 +285,7 @@ extern M2C_UNK D_00022200;
 
 
 
+
 /* answer of the copy-ask dialog (mode 1 or 2): show the progress text and start the job, or go back */
 extern "C" void func_00007B18(s32 cancel, SuPageCtx *ctx) {
     if (ctx == NULL) {
@@ -985,7 +986,7 @@ void func_00007798(s32 arg0, SuStateObj *arg1) {
 extern M2C_UNK D_00022254;
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 void func_000077F8(SuPageCtx *arg0) {
     if (arg0 != NULL) {
         func_00010104(3, 1);
@@ -1001,13 +1002,13 @@ void func_000077F8(SuPageCtx *arg0) {
         sp.s.buf = (u16 *)&PRX_ZERO;
         sp.s.len = 0;
         sp.s.Assign((const u16 *)txt);
+#if FW_VERSION >= 103
+        func_0000D7B0(d2c, w, (s32)&sp, 0, (s32)&func_00007900, 5, 1, (s32)arg0);
+#else
         func_0000D7B0(d2c, w, (s32)&sp, 0, (s32)&func_00007900, 2, 1, (s32)arg0);
+#endif
     }
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000077F8);
 #endif
 
 #if FW_VERSION < 201

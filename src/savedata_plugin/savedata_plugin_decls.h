@@ -1048,6 +1048,9 @@ public:
     virtual ~Class_00020768();
     s32 unk54;
     void *unk58;
+#if FW_VERSION >= 103
+    s32 unk103_5C[3];
+#endif
 };
 #endif
 

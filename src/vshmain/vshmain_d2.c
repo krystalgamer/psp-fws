@@ -653,7 +653,13 @@ struct VmMode {
 };
 struct VmSurfPtr {
     paf::Surface *ptr;
+#if FW_VERSION == 102 || FW_VERSION == 103
+    VmSurfPtr(paf::Surface *p = 0) { func_00010D9C((s32 *)this, (s32)p); }
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+    VmSurfPtr(paf::Surface *p = 0) { func_00013700((s32 *)this, (s32)p); }
+#else
     VmSurfPtr(paf::Surface *p = 0) { func_0000F360((s32 *)this, (s32)p); }
+#endif
     ~VmSurfPtr() {
         if (ptr != 0 && --ptr->refCount <= 0) {
             delete ptr;
@@ -742,7 +748,11 @@ void func_000109A8(s32, s32) {
     u16 align = attr->align;
     void *s = ::operator new(0x78);
     ImageMode mode = attr->mode;
+#if FW_VERSION >= 103
+    ::new (s) paf::Surface(*(paf::SurfacePool **)((u8 *)D_000308B8 + 0x1B8), sz.w, sz.h, mode, (ImageOrder) 2, false, 1);
+#else
     ::new (s) paf::Surface(*(paf::SurfacePool **)((u8 *)D_000308B8 + 0x1B4), sz.w, sz.h, mode, (ImageOrder) 2, false, 1);
+#endif
     surf = (paf::Surface *) s;
     paf::Surface *sp = surf.ptr;
     ImageOrder order = attr->order;
@@ -830,7 +840,11 @@ void func_00010EDC(s32, VshJob *job, s32, s32 err) {
         u16 align = attr->align;
         void *s = ::operator new(0x78);
         ImageMode mode = attr->mode;
+#if FW_VERSION >= 103
+        ::new (s) paf::Surface(*(paf::SurfacePool **)((u8 *)D_000308B8 + 0x1B8), sz.w, sz.h, mode, (ImageOrder) 1, false, 1);
+#else
         ::new (s) paf::Surface(*(paf::SurfacePool **)((u8 *)D_000308B8 + 0x1B4), sz.w, sz.h, mode, (ImageOrder) 1, false, 1);
+#endif
         surf = (paf::Surface *) s;
         paf::Surface *sp = surf.ptr;
         ImageOrder order = attr->order;
