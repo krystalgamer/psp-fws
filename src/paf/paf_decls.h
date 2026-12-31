@@ -11939,8 +11939,13 @@ s32 func_000F305C(s8 *arg0);
 s32 func_000F30B8(s32, s32, s32);
 u8 *func_000F312C(u8 *arg0, u8 *arg1);
 u32 func_000F31B8(struct PafImeDictObj *arg0);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_000F323C(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3);
+s32 func_000F32E4(u8 *, s32, u8 *, s32);
+#else
 s32 func_000F323C(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000F32E4(s32, s32, s32);
+#endif
 s32 func_000F33A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_000F34BC(void);
 #if FW_VERSION <= 152

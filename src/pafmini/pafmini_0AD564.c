@@ -2210,7 +2210,17 @@ u32 func_000D84F8(struct PafImeDictObj *arg0) {
     return var_a5;
 }
 
-#if FW_VERSION < 200
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_000D85B0(u8 *, s32, u8, u8, s32);
+s32 func_000D8624(u8 *, s32, u8 *, s32);
+s32 func_000D8678(u8 *, s32, u8 *, s32, s32);
+s32 func_000D8544(u8 *a, s32 n, u8 c1, u8 c2, s32 a4) {
+    if (n < 2) {
+        return 0;
+    }
+    return func_000D85B0(a, n, c1, c2, a4);
+}
+#elif FW_VERSION < 200
 s32 func_000D85B0(void *, s32, u8, u8);
 s32 func_000D8544(void *a, s32 n, u8 c1, u8 c2) {
     if (n < 2) {
@@ -2222,6 +2232,49 @@ s32 func_000D8544(void *a, s32 n, u8 c1, u8 c2) {
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D8544);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+s32 func_000D857C(u8 *arg0, s32 arg1, u8 *arg2, s32 arg3) {
+    s32 var_v1;
+
+    var_v1 = 0;
+    if (arg1 >= 4) {
+        var_v1 = func_000D8624(arg0, arg1, arg2, arg3);
+    }
+    return var_v1;
+}
+
+s32 func_000D85B0(u8 *buf, s32 len, u8 b1, u8 b2, s32 allowZero) {
+    s32 n = 0;
+    if (len >= 2) {
+        if (b1 != 0) {
+            if (buf[1] != b1) return -1;
+            n = 1;
+        } else if (!allowZero) {
+            return -1;
+        }
+    }
+    if (len >= 3) {
+        if (b2 != 0) {
+            if (buf[2] != b2) return -1;
+            n++;
+        } else if (!allowZero) {
+            return -1;
+        }
+    }
+    return n;
+}
+
+s32 func_000D8624(u8 *a0, s32 a1, u8 *a2, s32 a3) {
+    s32 ret = 0;
+    if (a2 == 0) {
+        return 0;
+    }
+    if (a1 != 3) {
+        ret = func_000D8678(a0 + 3, a1 - 3, a2 + 1, a2[0] & 0xF, a3);
+    }
+    return ret;
+}
+#else
 s32 func_000D857C(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_v1;
 
@@ -2235,6 +2288,7 @@ s32 func_000D857C(s32 arg0, s32 arg1, s32 arg2) {
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D85B0);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D8624);
+#endif
 
 #if FW_VERSION < 200
 s32 func_000D8678(u8 *a0, s32 a1, u8 *a2, s32 a3, s32 a4) {
