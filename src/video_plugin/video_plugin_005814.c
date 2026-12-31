@@ -650,10 +650,128 @@ s32 Obj808C::Method_808C() {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009788);
+#if FW_VERSION == 150
+struct Impl7C74 {
+    s32 w0;
+    s32 type;
+    Page7C74 *page;
+};
 
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000098CC);
+struct Val7C74 {
+    Impl7C74 *impl;
+    Page7C74 *GetPage() const { return (impl != 0 && impl->type == 9) ? impl->page : 0; }
+};
+
+struct CtxHolder8290 {
+    u8 pad0[0xE8 + LAYOUT_103_P4];
+    PSJSContext ctx;
+};
+
+struct Arg2_8290 {
+    u8 pad0[0x14 + LAYOUT_103_P4];
+    PSJSValue val14;
+};
+
+struct PSJSValInit : public PSJSValue {
+    PSJSValInit() { impl = 0; }
+    using PSJSValue::operator=;
+};
+
+class Class_00041460 : public PSJSObject {
+public:
+    u8 pad4[0x10];
+    PSJSValue val14;
+    s32 unk18;
+    CtxHolder8290 *unk1C;
+    Arg2_8290 *unk20;
+    s32 unk24;
+    s32 unk28;
+    PSJSValInit v2C;
+    PSJSValInit v30;
+    PSJSValInit v34;
+    PSJSValInit v38;
+    PSJSValInit v3C;
+#if FW_VERSION >= 103
+    PSJSValInit v40;
+#endif
+    Class_00041460(CtxHolder8290 *a1, Arg2_8290 *a2, s32 a3, s32 a4);
+};
+
+Class_00041460::Class_00041460(CtxHolder8290 *a1, Arg2_8290 *a2, s32 a3, s32 a4)
+    : PSJSObject(a1->ctx), unk1C(a1), unk20(a2), unk24(a3), unk28(a4)
+{
+    val14 = a2->val14;
+    v2C = PSJSValueImpl::NewFromPool(a1->ctx);
+    v30 = PSJSValueImpl::NewFromPool(a1->ctx);
+    v34 = PSJSValueImpl::NewFromPool(a1->ctx);
+    v38 = PSJSValueImpl::NewFromPool(a1->ctx);
+    v3C = PSJSValueImpl::NewFromPool(a1->ctx);
+#if FW_VERSION >= 103
+    v40 = PSJSValueImpl::NewFromPool(a1->ctx);
+#endif
+}
+#endif
+
+#if FW_VERSION == 152
+struct Impl7C74 {
+    s32 w0;
+    s32 type;
+    Page7C74 *page;
+};
+
+struct Val7C74 {
+    Impl7C74 *impl;
+    Page7C74 *GetPage() const { return (impl != 0 && impl->type == 9) ? impl->page : 0; }
+};
+
+struct CtxHolder8290 {
+    u8 pad0[0xE8 + LAYOUT_103_P4];
+    PSJSContext ctx;
+};
+
+struct Arg2_8290 {
+    u8 pad0[0x14 + LAYOUT_103_P4];
+    PSJSValue val14;
+};
+
+struct PSJSValInit : public PSJSValue {
+    PSJSValInit() { impl = 0; }
+    using PSJSValue::operator=;
+};
+
+class Class_00041460 : public PSJSObject {
+public:
+    u8 pad4[0x10];
+    PSJSValue val14;
+    s32 unk18;
+    CtxHolder8290 *unk1C;
+    Arg2_8290 *unk20;
+    s32 unk24;
+    s32 unk28;
+    PSJSValInit v2C;
+    PSJSValInit v30;
+    PSJSValInit v34;
+    PSJSValInit v38;
+    PSJSValInit v3C;
+#if FW_VERSION >= 103
+    PSJSValInit v40;
+#endif
+    Class_00041460(CtxHolder8290 *a1, Arg2_8290 *a2, s32 a3, s32 a4);
+};
+
+Class_00041460::Class_00041460(CtxHolder8290 *a1, Arg2_8290 *a2, s32 a3, s32 a4)
+    : PSJSObject(a1->ctx), unk1C(a1), unk20(a2), unk24(a3), unk28(a4)
+{
+    val14 = a2->val14;
+    v2C = PSJSValueImpl::NewFromPool(a1->ctx);
+    v30 = PSJSValueImpl::NewFromPool(a1->ctx);
+    v34 = PSJSValueImpl::NewFromPool(a1->ctx);
+    v38 = PSJSValueImpl::NewFromPool(a1->ctx);
+    v3C = PSJSValueImpl::NewFromPool(a1->ctx);
+#if FW_VERSION >= 103
+    v40 = PSJSValueImpl::NewFromPool(a1->ctx);
+#endif
+}
 #endif
 
 #if FW_VERSION == 103
@@ -737,9 +855,65 @@ s32 Obj808C::Method_808C() {
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000096A4_h);
+struct Impl7C74 {
+    s32 w0;
+    s32 type;
+    Page7C74 *page;
+};
 
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000097E8);
+struct Val7C74 {
+    Impl7C74 *impl;
+    Page7C74 *GetPage() const { return (impl != 0 && impl->type == 9) ? impl->page : 0; }
+};
+
+struct CtxHolder8290 {
+    u8 pad0[0xE8 + LAYOUT_103_P4];
+    PSJSContext ctx;
+};
+
+struct Arg2_8290 {
+    u8 pad0[0x14 + LAYOUT_103_P4];
+    PSJSValue val14;
+};
+
+struct PSJSValInit : public PSJSValue {
+    PSJSValInit() { impl = 0; }
+    using PSJSValue::operator=;
+};
+
+class Class_00041460 : public PSJSObject {
+public:
+    u8 pad4[0x10];
+    PSJSValue val14;
+    s32 unk18;
+    CtxHolder8290 *unk1C;
+    Arg2_8290 *unk20;
+    s32 unk24;
+    s32 unk28;
+    PSJSValInit v2C;
+    PSJSValInit v30;
+    PSJSValInit v34;
+    PSJSValInit v38;
+    PSJSValInit v3C;
+#if FW_VERSION >= 103
+    PSJSValInit v40;
+#endif
+    Class_00041460(CtxHolder8290 *a1, Arg2_8290 *a2, s32 a3, s32 a4);
+};
+
+Class_00041460::Class_00041460(CtxHolder8290 *a1, Arg2_8290 *a2, s32 a3, s32 a4)
+    : PSJSObject(a1->ctx), unk1C(a1), unk20(a2), unk24(a3), unk28(a4)
+{
+    val14 = a2->val14;
+    v2C = PSJSValueImpl::NewFromPool(a1->ctx);
+    v30 = PSJSValueImpl::NewFromPool(a1->ctx);
+    v34 = PSJSValueImpl::NewFromPool(a1->ctx);
+    v38 = PSJSValueImpl::NewFromPool(a1->ctx);
+    v3C = PSJSValueImpl::NewFromPool(a1->ctx);
+#if FW_VERSION >= 103
+    v40 = PSJSValueImpl::NewFromPool(a1->ctx);
+#endif
+}
 #endif
 
 #if FW_VERSION < 201
@@ -757,9 +931,7 @@ struct Page7C74 {
     u8 pad[0x24];
     void *node;
 };
-#endif
 
-#if FW_VERSION < 201
 struct Impl7C74 {
     s32 w0;
     s32 type;
@@ -769,6 +941,9 @@ struct Val7C74 {
     Impl7C74 *impl;
     Page7C74 *GetPage() const { return (impl != 0 && impl->type == 9) ? impl->page : 0; }
 };
+#endif
+
+#if FW_VERSION < 201
 struct Ud7C74 {
     u8 pad[0x9C];
     paf::View *view;
@@ -991,15 +1166,13 @@ s32 Obj808C::Method_808C() {
     }
     return 1;
 }
-#endif
 
-#if FW_VERSION < 201
 struct CtxHolder8290 {
-    u8 pad0[0xE8];
+    u8 pad0[0xE8 + LAYOUT_103_P4];
     PSJSContext ctx;
 };
 struct Arg2_8290 {
-    u8 pad0[0x14];
+    u8 pad0[0x14 + LAYOUT_103_P4];
     PSJSValue val14;
 };
 struct PSJSValInit : public PSJSValue {
@@ -1020,11 +1193,12 @@ public:
     PSJSValInit v34;
     PSJSValInit v38;
     PSJSValInit v3C;
+#if FW_VERSION >= 103
+    PSJSValInit v40;
+#endif
     Class_00041460(CtxHolder8290 *a1, Arg2_8290 *a2, s32 a3, s32 a4);
 };
-#endif
 
-#if FW_VERSION == 100
 Class_00041460::Class_00041460(CtxHolder8290 *a1, Arg2_8290 *a2, s32 a3, s32 a4)
     : PSJSObject(a1->ctx), unk1C(a1), unk20(a2), unk24(a3), unk28(a4)
 {
@@ -1034,6 +1208,9 @@ Class_00041460::Class_00041460(CtxHolder8290 *a1, Arg2_8290 *a2, s32 a3, s32 a4)
     v34 = PSJSValueImpl::NewFromPool(a1->ctx);
     v38 = PSJSValueImpl::NewFromPool(a1->ctx);
     v3C = PSJSValueImpl::NewFromPool(a1->ctx);
+#if FW_VERSION >= 103
+    v40 = PSJSValueImpl::NewFromPool(a1->ctx);
+#endif
 }
 #endif
 
@@ -1648,15 +1825,24 @@ INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009360);
 
 #if FW_VERSION < 201
 extern s32 D_00041460;
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_000094DC(VideoPsjsObj *arg0) {
+#if FW_VERSION < 103
     PSJSValueImpl *temp_a0 = arg0->val3C;
     arg0->vptr = &D_00041460;
     if (__builtin_expect(temp_a0 != 0, 0)) {
         temp_a0->DecRef();
     }
+#else
+    PSJSValueImpl *temp_a0 = arg0->val40;
+    arg0->vptr = &D_00041460;
+    if (__builtin_expect(temp_a0 != 0, 0)) {
+        temp_a0->DecRef();
+    }
+    if (arg0->val3C != 0) {
+        arg0->val3C->DecRef();
+    }
+#endif
     if (arg0->val38 != 0) {
         arg0->val38->DecRef();
     }
@@ -1675,19 +1861,24 @@ extern "C" void func_000094DC(VideoPsjsObj *arg0) {
     }
     func_000096A4((s32) ((u8 *) arg0 + 8));
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000094DC);
-#endif
-
-#if FW_VERSION == 100
 extern "C" void func_000095BC(VideoPsjsObj *arg0) {
+#if FW_VERSION < 103
     PSJSValueImpl *temp_a0 = arg0->val3C;
     arg0->vptr = &D_00041460;
     if (__builtin_expect(temp_a0 != 0, 0)) {
         temp_a0->DecRef();
     }
+#else
+    PSJSValueImpl *temp_a0 = arg0->val40;
+    arg0->vptr = &D_00041460;
+    if (__builtin_expect(temp_a0 != 0, 0)) {
+        temp_a0->DecRef();
+    }
+    if (arg0->val3C != 0) {
+        arg0->val3C->DecRef();
+    }
+#endif
     if (arg0->val38 != 0) {
         arg0->val38->DecRef();
     }
@@ -1707,13 +1898,7 @@ extern "C" void func_000095BC(VideoPsjsObj *arg0) {
     func_000096A4((s32) ((u8 *) arg0 + 8));
     PSJSObject::operator delete((void *)(arg0));
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000095BC);
-#endif
-
-#if FW_VERSION < 201
 void func_000096A4(s32 arg0) {
     func_000096C0((void *)arg0);
 }

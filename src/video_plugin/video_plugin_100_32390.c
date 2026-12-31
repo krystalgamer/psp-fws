@@ -125,9 +125,33 @@ INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_000448D8);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_000448E4);
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_000348A4);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00032710);
+Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
+    : PhWidget(parent, appear ? appear : new PhAppear32710(this)),
+      m4B0(0), m4B4(0.0f), m4B8(0.0f),
+      c4C0(1.0f, 1.0f, 1.0f, 1.0f),
+      c4D0(1.0f, 1.0f, 1.0f, 0.5f),
+      c4E0(0.5f, 0.5f, 0.5f, 1.0f),
+      c4F0(0.5f, 0.5f, 0.5f, 0.5f),
+      m500(0), m504(0), b508(true), b509(true), m50C(0.0f), m510(0) {
+    flags |= 0x590;
+    for (s32 i = 0; i < 19; i++) {
+        Class_00044AA8 *btn = new Class_00044AA8(this, new paf::PhAppearBtnShadow(0), i);
+        btns[i] = btn;
+        btn->SetCallBack(0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00032B88, this);
+        btns[i]->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00032BF4, this);
+        btns[i]->SetCallBack(0x10002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00032C24, this);
+        func_00033C20((Obj_33C20 *)this, i, 0);
+        btns[i]->SetCallBack(0x20001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00032CB0, this);
+        btns[i]->SetCallBack(0x20002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00032D44, this);
+        btns[i]->vfunc6C(0xF, 0xFF);
+    }
+    paf::PhText *txt = new (::operator new(0x340)) paf::PhText(this, 0);
+    label = txt;
+    txt->SetPos(vec4(0.0f, -64.0f, 0.0f, 1.0f));
+    label->vfunc6C(0xF, 0xFF);
+    label->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    label->vfunc70(0x1B, 8.19f);
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00032A90);
 #endif
@@ -2033,7 +2057,39 @@ extern "C" void func_000350D0(s32 a0);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00034F20);
+void Dlg34F20::Method_34F20(const u16 *text, u32 flags, void *cb) {
+    Dlg34F20 *self = this;
+    if (!self->active) {
+        return;
+    }
+    s32 type;
+    switch (flags & 0xF0) {
+    case 0x10:
+        type = 4;
+        break;
+    case 0x20:
+        type = 0;
+        break;
+    default:
+        type = ((flags & 1) != 0) ? 2 : 3;
+        break;
+    }
+    s32 opt1 = ((flags & 8) != 0) ? 2 : 0;
+    s32 opt2 = 0;
+    if ((flags & 0x100) != 0) {
+        opt2 = 1;
+    }
+    paf::PhWidget *scene = (self->scene != 0 && self->scene->vIsInherit(paf::PhScene::WidgetType())) ? self->scene : 0;
+    self->dlg = sceVshCommonGui_1A6F3382(scene, VWStr34F20(text), type, func_00034EE8, opt1, opt2, self);
+    if ((flags & 1) != 0) {
+        vsh::ShowButtonNavigation_Back(true);
+    }
+    if ((flags & 2) != 0) {
+        vsh::ShowButtonNavigation_Enter(true);
+    }
+    self->res = -1;
+    self->cb = cb;
+}
 
 void func_000350A0(u8 *arg0) {
     if (arg0[0x10] != 0) {
@@ -2092,9 +2148,7 @@ Class_00044E58::~Class_00044E58() {
 Class_00044EB8::Class_00044EB8()
     : Class_00043FD0((M2C_UNK)D_00044E80, (M2C_UNK)D_00044E70),
       m44(D_00044E90),
-#if FW_VERSION >= 150
-      mListLock(D_00049D98),
-#endif
+
       m108((char *)m68, 4, 0x28), m128(D_00044EA0) {
     f5C = 1;
     f64 = &f60;
@@ -2166,15 +2220,13 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00035888);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00039364);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_0003940C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00039450);
 #endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00035950);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_000359B4(VideoWorkerCtrl *arg0) {
     s32 temp_s1;
 
@@ -2184,7 +2236,13 @@ s32 func_000359B4(VideoWorkerCtrl *arg0) {
     func_0002C61C((VideoStateObj *)(temp_s1));
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00039450);
+#endif
+
+#if FW_VERSION == 103
 s32 VidQueOwner_14::Post_000359F8(s32 a1, s32 a2, s32 a3) {
     CMsg msg;
 

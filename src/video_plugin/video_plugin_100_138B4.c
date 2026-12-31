@@ -426,7 +426,120 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00013B44);
 INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00015CE0);
 #endif
 
-#if FW_VERSION == 103 || FW_VERSION == 152
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_00045780);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_00045798);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000457A8);
+
+INCLUDE_RODATA("nonmatchings/video_plugin_100_138B4", D_000457C0);
+
+void Self13BA8::Method_13BA8() {
+    this->f20 = D_00045A78;
+    if (__builtin_expect(this->f20 == 0, 0)) {
+        return;
+    }
+    this->f14->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_000160E0, (void *)this);
+    this->f14->SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0001629C, (void *)this);
+
+    this->f2C = (paf::PhWidget *)this->f14->FindChild(D_000427D0, 0);
+    this->f24 = (paf::PhWidget *)this->f14->FindChild(D_000427E8, 0);
+    this->f30 = (paf::PhWidget *)this->f14->FindChild(D_000427F8, 0);
+    this->f88 = (paf::PhWidget *)this->f14->FindChild(D_00042810, 0);
+    this->f38 = (paf::PhWidget *)this->f14->FindChild(D_00042828, 0);
+
+    this->f40 = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_00042840, 0));
+    if (this->f40 != 0) {
+        this->f40->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00014E68, (void *)this);
+    }
+    this->f44 = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_0004284C, 0));
+    if (this->f44 != 0) {
+        this->f44->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00014E68, (void *)this);
+    }
+    this->f48 = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_00042858, 0));
+    if (this->f48 != 0) {
+        this->f48->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00014E68, (void *)this);
+    }
+
+    this->f28 = (paf::PhWidget *)this->f14->FindChild(D_00042864, 0);
+    this->f34 = (paf::PhWidget *)this->f14->FindChild(D_00042878, 0);
+    if (this->f34 != 0) {
+        const Vec4_13BA8 &p = ((WgtPos13BA8 *)this->f34)->getPos();
+        this->fA0 = p;
+    }
+
+    this->f84 = (paf::PhWidget *)this->f14->FindChild(D_00042894, 0);
+    this->f3C = (paf::PhWidget *)this->f14->FindChild(D_000428B0, 0);
+
+    this->f4C = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_000428CC, 0));
+    if (this->f4C != 0) {
+        this->f4C->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00015014, (void *)this);
+    }
+
+    this->f74 = (paf::PhWidget *)this->f14->FindChild(D_000428DC, 0);
+    this->f78 = CAST_TYPE_13BA8(paf::PhText::WidgetType, this->f14->FindChild(D_000428F0, 0));
+    this->f7C = CAST_TYPE_13BA8(paf::PhProgress::WidgetType, this->f14->FindChild(D_0004290C, 0));
+    this->f80 = (paf::PhWidget *)this->f14->FindChild(D_0004291C, 0);
+    this->f90 = -1;
+    this->f8C = 0;
+
+    this->f50 = (paf::PhWidget *)this->f14->FindChild(D_00042934, 0);
+    if (this->f50 != 0) {
+        void *v = (void *)paf::View::Find(D_00042A0C);
+        if (v != 0) {
+            const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)v, (M2C_UNK *)D_00042A1C, -1);
+            VWStr13BA8 s;
+            s.Assign(txt);
+            this->f50->vfuncB0((VWStr *)&s, 0);
+        }
+        this->f50->SetCallBack(0x2000C, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_00015078, (void *)this);
+    }
+
+    this->f54 = (paf::PhWidget *)this->f14->FindChild(D_00042944, 0);
+    if (this->f54 != 0) {
+        VWStr13BA8 s;
+        s.Assign(D_00042A04);
+        this->f54->vfuncB0((VWStr *)&s, 0);
+    }
+    this->f58 = (paf::PhWidget *)this->f14->FindChild(D_00042950, 0);
+    if (this->f58 != 0) {
+        VWStr13BA8 s;
+        s.Assign(D_00042A04);
+        this->f58->vfuncB0((VWStr *)&s, 0);
+    }
+
+    this->f5C = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_0004295C, 0));
+    this->f60 = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_00042978, 0));
+    this->f64 = CAST_TYPE_13BA8(paf::PhNumSpin::WidgetType, this->f14->FindChild(D_00042998, 0));
+
+    this->f68 = (paf::PhWidget *)this->f14->FindChild(D_000429B8, 0);
+    this->f6C = (paf::PhWidget *)this->f14->FindChild(D_000429D4, 0);
+    this->f70 = (paf::PhWidget *)this->f14->FindChild(D_000429F0, 0);
+    if (this->f68 != 0) {
+        VWStr13BA8 s;
+        s.Assign(D_00042A04);
+        this->f68->vfuncB0((VWStr *)&s, 0);
+    }
+    if (this->f6C != 0) {
+        VWStr13BA8 s;
+        s.Assign(D_00042A04);
+        this->f6C->vfuncB0((VWStr *)&s, 0);
+    }
+    if (this->f70 != 0) {
+        VWStr13BA8 s;
+        s.Assign(D_00042A08);
+        this->f70->vfuncB0((VWStr *)&s, 0);
+    }
+
+    func_0000015C((s32)func_00016890, (s32)this);
+    func_000159E0((s32)this);
+    func_000144B8((s32)this);
+    this->fB4 = ((s32 (*)(void))func_00010DB8)();
+}
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/video_plugin_100_138B4", func_00013BA8);
 #endif
 
@@ -839,9 +952,13 @@ struct Widget1518C {
     vec4 size320;
     inline const vec4 &GetSize() const { return size320; }
 };
-#if FW_VERSION >= 150
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00010568(Obj0E84C *obj, s32 arg1);
 #endif
+
+#if FW_VERSION < 201
 struct Obj1518C {
     u8 pad0[0x20];
     Obj0E84C *m20;

@@ -33,6 +33,9 @@ extern "C" s32 sceDisplayWaitVblankStart(void);
 extern "C" void func_000366F0(s32);
 
 struct V4C_36F70 {
+#if FW_VERSION >= 103
+    virtual void v_103();
+#endif
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9();
@@ -64,13 +67,13 @@ struct Obj36F70 {
     u8 pad48[4];
     V4C_36F70 *f4C;
     V50_36F70 *f50;
-    u8 pad54[0xC + LAYOUT_103_P12];
+    u8 pad54[0xC + LAYOUT_103_P8];
     volatile s32 f60;
     u8 pad64[0x14];
     volatile u8 f78;
     u8 pad79[7];
     volatile u8 f80;
-    u8 pad81[7];
+    u8 pad81[7 + LAYOUT_103_P4];
     Sub88_36F70 *f88;
     u8 pad8C[0xA4 - 0x8C];
     s32 fA4;
@@ -511,13 +514,7 @@ extern "C" s32 func_0003790C(Class_00043250_Sub *o, s32 *out) {
 #endif
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003797C);
-#endif
-
-#if FW_VERSION == 100
 s32 Obj36F70::Method_3797C(s32 *out) {
     s32 ret = 0;
     if (f60 == 3 || out == NULL) {
@@ -537,9 +534,7 @@ s32 Obj36F70::Method_3797C(s32 *out) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_00037A34(Class_00043250_Sub *arg0, s32 *arg1) {
     if (arg1 != NULL) {
         *arg1 = arg0->mDC;

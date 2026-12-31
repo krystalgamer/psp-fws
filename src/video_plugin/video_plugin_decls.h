@@ -700,12 +700,14 @@ public:
 class CThread {
 public:
     bool Start(const char *name, int stack);
-#if FW_VERSION >= 150
-    u8 pad_vptr_pad_150[4];
-#endif
     s32 vptr_pad;
+#if FW_VERSION < 150
     s32 task;
     s32 unk8;
+#else
+    s32 unk4;
+    s32 task;
+#endif
     CMutex mutex;
 };
 
@@ -2141,6 +2143,11 @@ public:
     char *buf;
     s32 unk14;
     s32 count;
+#if FW_VERSION >= 103
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+#endif
     virtual ~Class_00043F98();
 };
 #endif
@@ -2723,11 +2730,11 @@ typedef struct VideoItem190 {
 } VideoItem190;
 
 typedef struct VideoWorkerCtrl {
-    u8 pad0[0x4C + LAYOUT_103_P4 + LAYOUT_150_M4];
+    u8 pad0[0x4C + LAYOUT_103_P4 + LAYOUT_150_P8];
     s8 unk4C;
     u8 pad4D[3];
     s8 unk50;
-    u8 pad51[0xC];
+    u8 pad51[0xC + LAYOUT_150_M12];
     s8 unk5D;
     u8 pad5E[0xAA];
     s8 unk108;
