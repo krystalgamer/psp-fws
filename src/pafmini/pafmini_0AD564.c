@@ -2023,7 +2023,97 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D6A1C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D6C70);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct RecD7018 {
+    u8 pad00[0x81];
+    u8 unk81;
+    u8 pad82[0x02];
+};
+struct SubD7018 {
+    u8 pad00[0x3A74];
+    void *unk3A74;
+    u8 pad3A78[0x184];
+    u16 unk3BFC[0x32];
+    u16 unk3C60;
+    u8 pad3C62[0x02];
+    struct RecD7018 unk3C64[0x32];
+};
+struct CtxD7018 {
+    u32 unk00;
+    struct SubD7018 *unk04;
+    u32 unk08;
+    struct PafImeRbD6574 *unk0C;
+};
+struct ObjD8BEC;
+struct ItemD8CE8;
+s32 func_000D8BEC(struct ObjD8BEC *, u8 *);
+s32 func_000D8CE8(struct ItemD8CE8 **, u32, u8 *);
+s32 func_000D83F8(s32, s32, s32);
+s32 func_000D4A30(struct RecD7018 *, u8 *, u8 *);
+s32 func_000D7594(void *, u16);
+s32 func_000D7018(struct CtxD7018 *a0, u16 a1) {
+    u8 buf1[0x30];
+    u8 buf2[0x30];
+    u8 *pair[2];
+    struct SubD7018 *sub;
+    u16 idx;
+    struct RecD7018 *rec;
+    struct PafImeRbD6574 *rb;
+    u8 *cur;
+    s32 ret;
+    if (a0 == NULL) {
+        return 0;
+    }
+    sub = a0->unk04;
+    if (a1 >= sub->unk3C60) {
+        return 0;
+    }
+    idx = sub->unk3BFC[a1];
+    if (idx >= 0x32) {
+        return 0;
+    }
+    rec = &sub->unk3C64[idx];
+    if (rec == NULL) {
+        return 0;
+    }
+    rb = a0->unk0C;
+    if (rb == NULL) {
+        return 0;
+    }
+    cur = func_000D6574(rb, NULL);
+    ret = 0;
+    while (cur != NULL) {
+        u8 *next = func_000D6574(rb, cur);
+        s32 len1;
+        s32 len2;
+        pair[0] = cur;
+        pair[1] = (rec->unk81 < 2) ? NULL : next;
+        len1 = func_000D8BEC((struct ObjD8BEC *)rec, buf1);
+        len2 = func_000D8CE8((struct ItemD8CE8 **)pair, 2, buf2);
+        cur = next;
+        if (len1 == len2 && len1 > 0) {
+            if (func_000D83F8((s32)buf1, (s32)buf2, len1) == 0) {
+                if (func_000D4A30(rec, pair[0], pair[1]) != 0) {
+                    if (func_000D66AC(pair[0]) != 0) {
+                        ret = 1;
+                    }
+                    if (pair[1] != NULL) {
+                        u8 tmp[2];
+                        tmp[1] = pair[1][5];
+                        tmp[0] = pair[1][4];
+                        if ((func_000D7594(sub->unk3A74, *(u16 *)tmp) & 0x1C00) != 0) {
+                            func_000D66AC(pair[1]);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D7018);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 void func_000D71E4(struct RingHdr_D58E0 *p) {
