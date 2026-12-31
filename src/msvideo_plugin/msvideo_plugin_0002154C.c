@@ -378,7 +378,7 @@ extern "C" s32 func_00021DC0(char *a0, u32 a1) {
     t[0] = D_00064B1C[0]; t[1] = D_00064B1C[1]; t[2] = D_00064B1C[2];
     if (a1 < 3) {
         s32 v = (t[a1] << 15) >> 4;
-        volatile s32 *w = (volatile s32 *)a0;
+        volatile s32 *w = (volatile s32 *)(a0 + LAYOUT_103_P4);
         w[0x1C] = v;
         w[0x1D] = w[0x1C];
         w[0x1E] = w[0x1D];
