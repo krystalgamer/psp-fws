@@ -3437,9 +3437,15 @@ struct PafImeEngine {
     u8 unk11C6;
     u8 unk11C7;
     u8 pad11C8[0x0C];
-    u8 unk11D4[0x386];
-    u8 unk155A;
-    u8 pad155B[0x3D];
+    u8 unk11D4[0x384];
+    u16 unk1558;
+    union {
+        struct {
+            u8 unk155A;
+            u8 pad155B[0x3D];
+        };
+        u8 unk155A_arr[0x3E];
+    };
     s16 unk1598;
     u16 unk159A;
     u16 unk159C;
@@ -3571,14 +3577,35 @@ struct PafImeEngine {
     struct PafImeSub *unk1ABC;
     u8 pad1AC0[0x1D4];
     u8 unk1C94[0x68];
-    u8 unk1CFC[0xD2];
-    u16 unk1DCE;
-    u8 pad1DD0[0x3F5];
-    u8 unk21C5[0x135];
+    union {
+        struct {
+            u8 unk1CFC[0xD2];
+            u16 unk1DCE;
+            u8 pad1DD0[0x3F5];
+            u8 unk21C5[0x135];
+        };
+        struct {
+            u8 _pad1CFC[0x68];
+            s8 unk1D64[0x5C];
+            struct {
+                u16 unk0;
+                u16 flags;
+                u8 pad4[0x8];
+            } unk1DC0[0x55];
+        };
+    };
     s16 unk22FA;
     u8 pad22FC[0xC8];
-    u8 unk23C4[0x100];
-    u8 pad24C4[0x14];
+    union {
+        struct {
+            u8 unk23C4[0x100];
+            u8 pad24C4[0x14];
+        };
+        struct {
+            u8 _pad23C4[0xD6];
+            u8 unk249A[0x3E];
+        };
+    };
     s16 unk24D8;
     s16 unk24DA;
     s16 unk24DC;
@@ -3587,13 +3614,30 @@ struct PafImeEngine {
         u8 pad24E0[0x1862];
         struct {
             s16 unk24E0;
-            u8 _pad24E2[0xA52];
+            u8 _pad24E2[0xA4E];
+            struct {
+                u16 unk0[2];
+                u16 flags;
+                u8 pad6[0x6];
+            } unk2F30[0x120];
+        };
+        struct {
+            s16 _unk24E0;
+            u8 __pad24E2[0xA52];
             u16 unk2F34;
         };
     };
     s16 unk3D42;
     union { u8 pad3D44[0x02]; s16 unk3D44; };
-    u8 unk3D46[0x08];
+    union {
+        u8 unk3D46[0x08];
+        struct {
+            u8 unk3D46_hdr[0x04];
+            u8 unk3D4A;
+            u8 unk3D4B;
+            u16 unk3D4C;
+        };
+    };
     u8 unk3D4E[0x04];
     s16 unk3D52;
     u8 pad3D54[0x66];
@@ -10193,7 +10237,7 @@ s32 func_000C2A1C(void);
 void func_000C2A24(void);
 void func_000C2B14(s32);
 void func_000C2EA4(s16 arg0);
-s32 func_000C2EE8(void);
+void func_000C2EE8(void);
 s32 func_000C300C(void);
 #if FW_VERSION != 100
 s32 func_000C3014(s32 arg0);
