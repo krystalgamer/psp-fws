@@ -291,10 +291,6 @@ void func_00043948(VideoStateObj *arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_00043978);
-#endif
-
 #if FW_VERSION == 100
 extern "C" void func_000438A4(struct S438A4 *obj) {
     for (u16 i = 0; i < obj->fC; i++) {
@@ -319,7 +315,7 @@ void func_00043948(VideoStateObj *arg0) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 void func_00043978(s32 arg0) {
     func_00049388((Obj49388 *)arg0);
     func_00043BC4((struct O43BC4 *)(arg0 + 8));
@@ -332,11 +328,26 @@ void func_00043978(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_crtend", func_0005D964);
+#if FW_VERSION == 152
+extern "C" void func_00043978(s32 arg0);
+
+struct O5D964 { u8 pad[0x14]; u32 n; u8 pad2[4]; s32 f1C; };
+
+extern "C" void func_0005D964(O5D964 *o) {
+    func_00049388((Obj49388 *)o);
+    u32 n = o->n;
+    u32 i = 0;
+    if (n != 0) {
+        do { i++; } while (i < n);
+        o->f1C = 0;
+    }
+    o->n = 0;
+    func_00043978(o);
+    func_00041C08(o);
+}
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 152
 struct O5D964 { u8 pad[0x14]; u32 n; u8 pad2[4]; s32 f1C; };
 #endif
 
@@ -344,7 +355,7 @@ struct O5D964 { u8 pad[0x14]; u32 n; u8 pad2[4]; s32 f1C; };
 extern "C" void func_00043978(s32 arg0);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 extern "C" void func_0005D964(O5D964 *o) {
     func_00049388((Obj49388 *)o);
     u32 n = o->n;

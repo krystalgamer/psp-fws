@@ -342,7 +342,46 @@ extern "C" void func_0000230C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 152 && FW_VERSION < 280)
+#if FW_VERSION == 152
+extern "C" s32 func_000020D0(s32 mode);
+
+extern "C" extern s32 D_0004CE90;
+
+extern "C" void func_0000230C(s32 arg0) {
+    D_00065DE0 = func_000028A8(arg0);
+    func_0000E828(4);
+    D_000496A4 = (MsvPageCtl *) func_00009C54(arg0, D_00065DE0);
+    D_0004CE68 = (MsvPageCtl *) func_0000F42C(arg0, D_00065DE0);
+    D_00065DEC = (MsvPageCtl *) func_000080A4(arg0);
+    D_00065DF0 = (MsvPageCtl *) func_0001C08C(arg0, D_00065DE0);
+    D_00065DF4 = (MsvPageCtl *) func_00008744(arg0, D_00065DE0);
+    D_00065DFC = (MsvPageCtl *) func_00014608(arg0, D_00065DE0);
+    D_00065DF8 = (MsvPageCtl *) func_00019014(arg0);
+    D_00065E00 = (MsvPageCtl *) func_0001B4C4(arg0);
+    D_00065E04 = (MsvPageCtl *) func_0001BAD4(arg0);
+    D_00065E08 = func_00007798(arg0);
+    D_00065E0C = (MsvPageCtl *) func_00006F40(arg0);
+    D_0004CE90 = func_00005974(arg0);
+    if (D_00065E08 != 0) {
+        ((S_E08 *) D_00065E08)->f20 = D_000496A4;
+    }
+    if (D_000496A4 != 0) {
+        D_000496A4->f50 = D_0004CE68;
+        D_000496A4->f54 = D_00065DF0;
+    }
+    if (D_00065DEC != 0) {
+        D_00065DEC->f24 = (s32) D_00065DF0;
+    }
+    if (D_00065DE0 != 0) {
+        ((S_DE0 *) D_00065DE0)->f10 = D_0004CE68;
+        ((S_DE0 *) D_00065DE0)->f14 = D_00065DF0;
+    }
+    func_00015A80();
+    func_000020D0(0);
+}
+#endif
+
+#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 280)
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000230C);
 #endif
 
@@ -2306,9 +2345,33 @@ extern "C" s32 func_000049A8(s32 a0, s32 a1) {
     }
     return out;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000049EC);
+#if FW_VERSION == 103
+extern "C" float func_000049EC(s32 a0) {
+    return (float)(u32)func_00004D58(a0) * 30.0f / 90000.0f;
+}
 
+extern "C" const u32 D_00048BB0_pad[2] = { 0, 0 };
+#endif
+
+#if FW_VERSION == 150
+extern "C" float func_000049EC(s32 a0) {
+    return (float)(u32)func_00004D58(a0) * 30.0f / 90000.0f;
+}
+
+extern "C" const u32 D_000499A8_pad[2] = { 0, 0 };
+#endif
+
+#if FW_VERSION == 152
+extern "C" float func_000049EC(s32 a0) {
+    return (float)(u32)func_00004D58(a0) * 30.0f / 90000.0f;
+}
+
+extern "C" const u32 D_00049778_pad[2] = { 0, 0 };
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_00004A4C(s32 a0) {
     s32 out = 0;
     VPlayer47E4 *o = *(VPlayer47E4 **)(a0 + 8);

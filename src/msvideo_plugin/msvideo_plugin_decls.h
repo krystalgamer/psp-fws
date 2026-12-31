@@ -345,6 +345,13 @@ namespace vsh {
 #define LAYOUT_250_P12 0
 #endif
 
+/* one entry of the OSW task table */
+typedef struct OswTask {
+    u8 pad0[0x30];
+    s32 task;
+    s32 threadId;
+    u8 running;
+} OswTask;
 typedef struct CMsg {
     long type;
     long arg0;
@@ -6562,7 +6569,7 @@ extern s32 D_00049F24;
 extern M2C_UNK D_00049F40;
 extern M2C_UNK D_00049F80;
 extern s32 D_0004CBC0;
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern MsvPageCtl *D_0004CE68;
 #endif
 extern M2C_UNK D_0004CE9C;
@@ -6992,6 +6999,9 @@ s32 func_0000480C(struct Obj464C *obj, s32, s32);
 void func_00004858(MsvPlayerCtrl *arg0);
 void func_000048DC(s32 a);
 void func_0000497C(s32 *a, s32 b);
+#if FW_VERSION == 152
+float func_000049EC(s32 a0);
+#endif
 s32 func_00004B24(s32);
 #if FW_VERSION == 100
 void func_00004C04(s32 arg0, s32 arg1);
@@ -8366,7 +8376,7 @@ s32 func_00025240(s32 *arg0);
 void func_00025280(MsvList68 *arg0);
 s32 func_0002528C(s32 *arg0, M2C_UNK arg1);
 s32 func_000252D4(s32 arg0);
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 func_000252FC(s32 arg0, s32 arg1);
 #else
 s32 func_000252FC(s32 arg0);
@@ -8389,7 +8399,7 @@ s32 func_00025978(s32);
 M2C_UNK func_00025A64(M2C_UNK, M2C_UNK);
 void func_00025AE0(void);
 void func_00025B00(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00025B20(s32, s32);
 #else
 s32 func_00025B20(void);
@@ -8420,7 +8430,7 @@ M2C_UNK func_000263E8(s32);
 M2C_UNK func_000264EC(M2C_UNK, M2C_UNK);
 void func_00026568(void);
 void func_00026588(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000265A8(s32, s32);
 #else
 s32 func_000265A8(void);
@@ -9223,7 +9233,10 @@ s32 func_00049388(struct Obj49388 *);
 #if FW_VERSION >= 103 && FW_VERSION < 152
 s32 func_00049388(struct Obj49388 *);
 #endif
-#if FW_VERSION >= 152
+#if FW_VERSION == 152
+s32 func_00049388(struct Obj49388 *);
+#endif
+#if FW_VERSION >= 201
 M2C_UNK func_00049388(...);
 #endif
 #endif
