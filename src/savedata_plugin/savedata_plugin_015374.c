@@ -399,9 +399,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_015374", func_00015B2C);
 s32 SdReadObj::ReadFile(const char *filename, void *buf, u32 bufSize, s32 a4, s32 a5) {
     SdReadObj *self = this;
     s32 fd = -1;
-#if FW_VERSION >= 150
     if ((buf == 0 && bufSize != 0) || (buf != 0 && bufSize == 0)) return (s32)0x8008400D;
-#endif
     if (self == 0) return (s32)0x80082002;
     if (self->m0 == 0 || self->m8 == 0) return (s32)0x8008200E;
     if (buf == 0 || bufSize == 0) return 0;
@@ -431,14 +429,10 @@ s32 SdReadObj::ReadFile(const char *filename, void *buf, u32 bufSize, s32 a4, s3
             r = sceSdCreateList(listCtx, 1, 2, hdr, 0);
             if (r >= 0) {
                 r = sceSdRemoveValue(sdCtx, hdr, 0x10);
-#if FW_VERSION >= 150
                 if (r < 0) {
                     r = (s32)0x80082002;
                     goto close;
                 }
-#else
-                if (r < 0) return (s32)0x80082002;
-#endif
                 s32 readBytes = func_00015E20(fd, (u8 *)buf, (u32)((s32)st.size - 0x10), sdCtx, listCtx, (s32 (*)(void *, f32))a4, (void *)a5);
                 if (readBytes >= 0) {
                     r = sceSdCleanList(listCtx);
@@ -471,9 +465,7 @@ s32 SdReadObj::ReadFile(const char *filename, void *buf, u32 bufSize, s32 a4, s3
     } else {
         r = (s32)0x80082002;
     }
-#if FW_VERSION >= 150
 close:
-#endif
     sceIoClose(fd);
     return r;
 }
@@ -841,20 +833,14 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_015374", D_00022B00);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_015374", D_00022B0C);
 #endif
 
-#if FW_VERSION == 152
-extern "C" s32 sceIoChstat(const char *path, void *st, s32 bits);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION == 150 || FW_VERSION == 152
 extern "C" s32 sceIoChstat(const char *path, void *st, s32 bits);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00017CBC(const char *name, s32 *b, s32 slot) {
     char path[0x100];
-#if FW_VERSION >= 150
     SceIoStat st;
-#endif
     s32 fd;
     s32 r;
 
@@ -871,10 +857,8 @@ extern "C" s32 func_00017CBC(const char *name, s32 *b, s32 slot) {
         return 0x8008400D;
     }
     sce_paf_private_sprintf(path, D_000229D0, D_000229DC, name, D_00021C54[slot]);
-#if FW_VERSION >= 150
     st.st_mode = 0x11FF;
     sceIoChstat(path, &st, 1);
-#endif
     fd = sceIoOpen(path, 0x202, 0x1FF);
     if (fd < 0) {
         return fd;

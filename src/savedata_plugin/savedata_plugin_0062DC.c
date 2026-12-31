@@ -682,11 +682,6 @@ extern "C" void func_00007050(s32 arg0, Obj72F0 *arg1) {
         idx = arg1->unk38->unk33C;
     }
     SuListItem *item = func_00012CB4(l, idx);
-#if FW_VERSION >= 150
-    if (item == 0 || item->entry == 0) {
-        return;
-    }
-#endif
     s32 sp20, sp24;
     func_0000978C(item->entry, &sp20, &sp24);
     struct { VWStr s; s32 pad[6]; } sp;
@@ -699,21 +694,13 @@ extern "C" void func_00007050(s32 arg0, Obj72F0 *arg1) {
             func_0000B22C(arg1->unk14, 0x80101015, (s32)func_00009A08);
             return;
         }
-#if FW_VERSION >= 150
-        func_00010104(3, 0);
-#else
         func_00010104(1, 0);
-#endif
         func_000065FC(4);
         sp.s.buf = (u16 *)&PRX_ZERO;
         sp.s.len = 0;
         const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)arg1->unk1C->GetView(), &D_0002223C, -1);
         func_00009868((s32)txt, &sp.s, sp24, sp20);
-#if FW_VERSION >= 150
-        func_0000E840(arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 3, 0, 2, 0, (s32)arg1);
-#else
         func_0000D7B0(arg1->unk2C, (s32)root->unk1D0, (s32)&sp, 2, (s32)func_00007798, 2, 0, (s32)arg1);
-#endif
 #if FW_VERSION >= 103
         func_0000F778((void *)arg1->unk2C, 1);
 #else
@@ -726,11 +713,7 @@ extern "C" void func_00007050(s32 arg0, Obj72F0 *arg1) {
         ((Str_000020C4 *)&sp)->~Str_000020C4();
     } else if (sp24 == 1) {
 #if FW_VERSION >= 103
-#if FW_VERSION == 103
         if (arg1->unk24->unk4 == 0 || D_00022870 != 0) {
-#else
-        if (arg1->unk24->unk4 == 0 || D_00021CB0 != 0) {
-#endif
 #else
         if (arg1->unk24->unk4 == 0) {
 #endif
@@ -840,12 +823,8 @@ extern "C" void func_00008AC8(s32 cancel, SuPageCtx *ctx) {
     }
     func_00010260(ctx->unk2C);
     if (cancel == 0) {
-#if FW_VERSION >= 150
-        func_00010104(3, 0);
-#else
         func_00010104(1, 0);
         func_00010104(2, 1);
-#endif
         paf::PhWidget *root = (paf::PhWidget *) ctx->host->GetView24()->PageRoot((const char *) &D_000221AC);
         WStrPl msg;
         Class_000227B8Ex *page = (Class_000227B8Ex *) ctx->pageMgr;
@@ -853,11 +832,7 @@ extern "C" void func_00008AC8(s32 cancel, SuPageCtx *ctx) {
         SuListItem *item = (SuListItem *) func_00012CB4(page, ListFocus(ctx->list));
         func_0000978C(item->entry, &a, &b);
         func_00009868(scePaf_BB3CBD19((s32) ctx->host->GetView24(), &D_0002223C, -1), &msg.s, b, a);
-#if FW_VERSION >= 150
-        OpenDialog150(ctx->unk2C, root->unk1D0, msg, 3, 0, 2, 0, ctx);
-#else
         OpenDialog(ctx->unk2C, root->unk1D0, msg, 2, (s32) func_00007798, 2, 0, ctx);
-#endif
 #if FW_VERSION >= 103
         func_0000F778(ctx->unk2C, 1);
 #else
@@ -916,9 +891,6 @@ extern "C" void func_000076E0(s32, struct Obj76E0 *a1) {
     if (a1 == 0) {
         return;
     }
-#if FW_VERSION >= 102
-    func_00010260(a1->unk2C);
-#endif
     if (D_00021CB0 != 0) {
         Job_Cancel(0, D_00021CB0);
     }
@@ -1067,11 +1039,7 @@ s32 func_00008DC4(SuWidget *arg0, SuPageCtx *arg1) {
 extern s32 D_000222B4;
 #endif
 
-#if FW_VERSION == 150
-extern "C" void func_00007050(s32 arg0, Obj72F0 *arg1);
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION == 150 || FW_VERSION == 152
 extern "C" void func_00007050(s32 arg0, Obj72F0 *arg1);
 #endif
 
@@ -1880,11 +1848,7 @@ extern "C" void func_00009E30(SuPageCtx *obj, u8 flag) {
         obj->host->GetView24()->PageActivate(D_000223B4);
     if (flag != 0) {
         paf::PhXmList *l = obj->list;
-#if FW_VERSION == 103
         l->SetOtherItemAlpha(D_00021C90, D_00020FA4, D_00020FA4);
-#else
-        l->SetOtherItemAlpha(D_00020FA0, D_00020FA4, D_00020FA4);
-#endif
     } else {
         paf::PhXmList *l = obj->list;
         l->SetOtherItemAlpha(D_00020FA8, D_00020FA4, 0.0f);
@@ -1924,18 +1888,10 @@ extern "C" void func_00009E30(SuPageCtx *obj, u8 flag) {
         obj->host->GetView24()->PageActivate(D_000223B4);
     if (flag != 0) {
         paf::PhXmList *l = obj->list;
-#if FW_VERSION == 102
         l->SetOtherItemAlpha(D_000215E8, D_000215EC, D_000215EC);
-#else
-        l->SetOtherItemAlpha(D_00020FA0, D_00020FA4, D_00020FA4);
-#endif
     } else {
         paf::PhXmList *l = obj->list;
-#if FW_VERSION == 102
         l->SetOtherItemAlpha(D_00020FA8, D_000215EC, 0.0f);
-#else
-        l->SetOtherItemAlpha(D_00020FA8, D_00020FA4, 0.0f);
-#endif
     }
         pg = obj->host->GetView24()->PageRoot(D_000223C8);
     if (__builtin_expect(pg != 0, 0)) {
@@ -1998,11 +1954,7 @@ extern "C" void func_00009FA8(s32 cancel, SuPageCtx *ctx) {
         paf::PhXmList *l = ctx->list;
         s32 idx = l->GetFocus();
         vec4 scale(D_00020FAC, D_00020FAC, D_00020FB0, D_00020FB0);
-#if FW_VERSION == 102
         float t = D_000215FC;
-#else
-        float t = D_00020FB4;
-#endif
         l->ItemScale(idx, scale, t, 0.0f);
         void *obj = ctx->host;
         paf::View *v = (paf::View *) ((void *(*)(void *))(*(void ***) obj)[0x24 / 4])(obj);
@@ -2026,11 +1978,7 @@ extern "C" void func_00009FA8(s32 cancel, SuPageCtx *ctx) {
         l->SetOtherItemAlpha(D_00020FAC, 0.0f, 0.0f);
         void *gui = (void *) ctx->pageMgr->unk58->unk1C;
         if (gui != 0) {
-#if FW_VERSION == 102
             sceVshCommonGui_61A1FA3A(gui, D_000215FC, 0.0f);
-#else
-            sceVshCommonGui_61A1FA3A(gui, D_00020FB4, 0.0f);
-#endif
         }
         func_00009E30(ctx, 1);
     }

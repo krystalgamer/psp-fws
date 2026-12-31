@@ -349,9 +349,6 @@ Class_00022508::Class_00022508(s32 arg1, bool arg2, bool arg3) {
     unk14 = 0;
     unk18 = 0;
     unk20 = 0;
-#if FW_VERSION >= 150 && FW_VERSION < 201
-    unk150_28 = 0;
-#endif
     unk24 = 0;
     unk28 = 0;
     unk29 = 0;
@@ -2077,15 +2074,11 @@ extern "C" void func_0000BB78(s32 a, struct SuAB4C *p, s32 b, s32 flag) {
             }
         }
         ((void (*)(void)) InputDevice_PspPad_Unlock)();
-#if FW_VERSION >= 102
         SuPageCtx *ctx = (SuPageCtx *)p->unk4;
         ctx->unk51 = 0;
         if (ctx->unk102_54 != 0) {
             ((void (*)(SuPageCtx *))ctx->vptr->fn10)(ctx);
         }
-#else
-        p->unk4->unk51 = 0;
-#endif
     }
 }
 #endif
@@ -2178,11 +2171,7 @@ void func_0000BDF0(SuJobCtx *o, void (*fn)(void *, void *), void *a, void *b) {
         return;
     }
     if (o->unk04->unk51 == 0) {
-#if FW_VERSION >= 150
-        func_00012504((SuUtilFlag51_250 *)o->unk04, 1);
-#else
         o->unk04->unk51 = 1;
-#endif
     }
     InputDevice_PspPad_Lock();
     if (last < 0) {

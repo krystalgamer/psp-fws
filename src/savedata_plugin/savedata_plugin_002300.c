@@ -191,11 +191,7 @@ void func_00002D74(s32 a0) {
     if (__builtin_expect(w != 0, 0)) {
         w->KillTimerCB(0xD3);
         w->KillTimerCB(0xC8);
-#if FW_VERSION >= 150
-        w->SetInterval(0xD3, 16.67f, func_000040B0, o);
-#else
         w->SetInterval(0xD3, 16.0f, func_000040B0, o);
-#endif
     }
     func_00001E10(1);
 }
@@ -304,12 +300,7 @@ void func_00002F7C(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 103
-extern "C" s32 func_000065CC(s32, s32, s32);
-extern "C" s32 func_00008E70(s32, s32, s32);
-#endif
-
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_000065CC(s32, s32, s32);
 extern "C" s32 func_00008E70(s32, s32, s32);
 #endif
@@ -1556,11 +1547,7 @@ void func_00004D70(paf::PhWidget *w, void *arg) {
     if (w == NULL || arg == NULL) {
         return;
     }
-#if FW_VERSION >= 150
-    w->SetInterval(0xD2, 16.67f, func_00004DB8, arg);
-#else
     w->SetInterval(0xD2, 16.0f, func_00004DB8, arg);
-#endif
 }
 #endif
 
