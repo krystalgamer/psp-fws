@@ -2345,7 +2345,7 @@ void func_00000664(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
         func_0000192C(D_0000F174, OSK_TOPIC_NAME, &s);
 #elif FW_VERSION < 150
         s.Assign(D_00010458);
-        func_0000192C(D_0001030C, OSK_TOPIC_NAME, &s);
+        func_0000192C((s32) D_0001030C, OSK_TOPIC_NAME, &s);
 #else
         s.Assign(D_0000F168->data[D_000160F8].desc);
         func_00001EA8(D_00015FAC, OSK_TOPIC_NAME, &s);
@@ -4481,7 +4481,50 @@ void func_000034C0(void)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 260
+#if FW_VERSION < 201
+extern "C" void func_000034C0(void)
+{
+    paf::PhWidget *w;
+
+    if (OSK_CLOSING != 0) {
+        return;
+    }
+    func_000012F4();
+    vsh::ShowButtonNavigation_Back(0);
+    w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) &D_000118F4);
+    if (w != 0) {
+        w->unk1FE = 1;
+        w->unk1FF = 1;
+        w->UpdateCameras();
+    }
+    w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) &D_00011908);
+    if (w != 0) {
+        w->unk1FE = 1;
+        w->unk1FF = 1;
+        w->UpdateCameras();
+    }
+    w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) &D_00011914);
+    if (w != 0) {
+        w->unk1FE = 1;
+        w->unk1FF = 1;
+        w->UpdateCameras();
+    }
+    w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) &D_00011920);
+    if (w != 0) {
+        w->unk1FE = 1;
+        w->unk1FF = 1;
+        w->UpdateCameras();
+    }
+    vsh::Infobar_Close(false);
+    D_0000F140->PageClose((const char *) &D_00011F64);
+    paf::View *v = (paf::View *) paf::View::Find(D_00011720);
+    if (v != 0) {
+        v->PlaySound((const char *) &D_000118CC);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000034C0);
+#endif
 #endif
 
 #if FW_VERSION < 260
@@ -5023,7 +5066,42 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00004118);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 260
+#if FW_VERSION < 150
+extern s32 D_00010318;
+extern s32 D_0001031C;
+extern s32 D_00010320;
+extern u8 D_000102DC;
+extern "C" s32 InputDevice_PspPad_IsAnalogMode(void);
+extern "C" void InputDevice_PspPad_EnableAnalog(void);
+extern "C" void InputDevice_PspPad_EnableAnalogThreshold(s32);
+extern "C" void func_000048D8(void)
+{
+    D_0000F140->PageOpen(D_000120FC, 1, 0);
+    func_00001244();
+    func_00000440();
+    func_00000A98(0);
+    D_0000F140->PageActivate(D_000120FC);
+    D_0000F290 = 0;
+    paf::PhAppear::ShadowRender()->GetStyle(6, D_0001044C);
+    func_0000503C();
+    D_00010318 = vsh::ShowButtonNavigation_Enter(false);
+    D_0001031C = vsh::ShowButtonNavigation_Back(false);
+    D_00010320 = vsh::ShowButtonNavigation_Option(false);
+    s32 analog = InputDevice_PspPad_IsAnalogMode();
+    D_000102DC = analog == 0;
+    if (analog < 0) {
+        D_000102DC = 0;
+    }
+    InputDevice_PspPad_EnableAnalog();
+    InputDevice_PspPad_EnableAnalogThreshold(0x50);
+    paf::PhWidget *w = D_0001030C;
+    *(s32 *)((u8 *) w + 0x14) |= 0x20;
+    w->SetCallBack(0x10006, func_000037C4, 0);
+    D_0001030C->SetCallBack(0x10007, func_0000382C, 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000048D8);
+#endif
 #endif
 
 #if FW_VERSION == 100

@@ -890,22 +890,22 @@ extern const char D_000118D8[];
 extern const char D_000120F4[];
 #endif
 extern const char D_000118E8[];
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern s32 D_000118F4;
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern s32 D_00011908;
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern s32 D_00011914;
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern s32 D_00011920;
 #endif
 extern M2C_UNK D_00011ABC;
 extern M2C_UNK D_00011AC4;
 extern M2C_UNK D_00011AD0;
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern M2C_UNK D_00011F64;
 #endif
 extern const char D_000120FC[];
@@ -1490,7 +1490,7 @@ struct Wid0500 {
 
 #if FW_VERSION >= 102
 extern "C" const u16 D_00010458[];
-extern "C" s32 D_0001030C;
+extern "C" paf::PhWidget *D_0001030C;
 extern "C" paf::PhWidget *D_00010454;
 #endif
 struct OskCountWStr {
