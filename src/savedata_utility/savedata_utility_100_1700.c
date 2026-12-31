@@ -44,16 +44,136 @@ extern "C" void func_00000D40(void);
 extern "C" void func_00001E88(u8 on);
 extern u8 D_000225C0;
 
-INCLUDE_RODATA("nonmatchings/savedata_utility_100_1700", D_00024494);
+#endif
 
+#if (FW_VERSION >= 150 && FW_VERSION < 201) && !(FW_VERSION == 150 || FW_VERSION == 152)
 INCLUDE_ASM("nonmatchings/savedata_utility_100_1700", func_000017DC);
+#endif
+
+#if FW_VERSION == 150 || FW_VERSION == 152
+extern "C" void func_00001BD8(SuPageCtx *arg0, void *);
+extern "C" void func_000017DC(SuPageCtx *obj, s32 *ev) {
+    func_00001E88(0);
+    if (obj == 0) {
+        return;
+    }
+    switch (*ev) {
+        case (s32) 0x80101001:
+        case (s32) 0x80101003:
+            obj->list->SetKeyMask(0);
+            if ((u32) (func_000008C0(obj) - 6) < 2) {
+                paf::PhWidget *root = obj->host->GetView24()->PageRoot("page_listdata");
+                if (root != 0) {
+                    func_00005F30(root, obj, 0);
+                }
+            }
+            switch (obj->unk58) {
+                case 0:
+                    func_0000BE0C(obj->unk14, 0x80101001, (s32) func_00001D20);
+                    obj->unk58 = 1;
+                    break;
+                case 1:
+                    break;
+                case 2:
+                case 3:
+                case 4:
+                case 5: {
+                    func_000142C4(3, false);
+                    func_0000C824((SuStateObj *) obj->unk2C);
+                    paf::PhXmList *list = obj->list;
+                    list->unk1FE = 0;
+                    list->unk1FF = 0;
+                    list->UpdateCameras();
+                    paf::PhWidget *root = obj->host->GetView24()->PageRoot("page_listdata");
+                    if (root != 0) {
+                        func_00004974(root, obj, false);
+                        func_0000A940(root, obj, (u8) 0);
+                    }
+                    ((Obj1700 *) obj)->v0C();
+                    func_0000BE0C(obj->unk14, 0x80101003, (s32) func_00001D20);
+                    if (obj->unk58 != 5) {
+                        obj->unk58 = 1;
+                    }
+                    break;
+                }
+                case 6: {
+                    s32 m = func_000008C0(obj);
+                    if (m >= 2) {
+                        if (m < 6) {
+                            func_000142C4(2, false);
+                            vsh::Infobar_Close(false);
+                            paf::PhWidget *root = obj->host->GetView24()->PageRoot("page_listdata");
+                            if (root != 0) {
+                                func_00004974(root, obj, false);
+                                func_0000A940(root, obj, (u8) 0);
+                            }
+                            func_000009A8(obj, func_00009C04(0, func_000008C0(obj)));
+                            func_00001BD8(obj, 0);
+                        } else if (m < 8) {
+                            func_0000C824((SuStateObj *) obj->unk2C);
+                            func_0000BE0C(obj->unk14, 0x80101003, (s32) func_00001D20);
+                            obj->unk58 = 1;
+                        }
+                    }
+                    break;
+                }
+                case 7: {
+                    func_0000C824((SuStateObj *) obj->unk2C);
+                    obj->list->HideItems(0.0f, 0.0f);
+                    paf::PhWidget *root = obj->host->GetView24()->PageRoot("page_listdata");
+                    if (root != 0) {
+                        func_0000A290(root);
+                        func_00004974(root, obj, false);
+                        func_0000A940(root, obj, (u8) 0);
+                    }
+                    func_0000BE0C(obj->unk14, 0x80101003, (s32) func_00001D20);
+                    obj->unk58 = 1;
+                    break;
+                }
+            }
+            break;
+        case (s32) 0x80101004:
+            /* identical arms, as in 1.00 */
+            if (obj->unk58 == 0) {
+                obj->unk58 = 0;
+                if ((u32) (func_000008C0(obj) - 6) < 2) {
+                    paf::PhWidget *root = obj->host->GetView24()->PageRoot("page_listdata");
+                    if (root != 0) {
+                        func_00005F30(root, obj, 1);
+                    }
+                }
+                func_0000C824((SuStateObj *) obj->unk2C);
+                ((Obj1700 *) obj)->v0C();
+                func_00000D40();
+            } else if (obj->unk58 == 1) {
+                obj->unk58 = 0;
+                if ((u32) (func_000008C0(obj) - 6) < 2) {
+                    paf::PhWidget *root = obj->host->GetView24()->PageRoot("page_listdata");
+                    if (root != 0) {
+                        func_00005F30(root, obj, 1);
+                    }
+                }
+                func_0000C824((SuStateObj *) obj->unk2C);
+                ((Obj1700 *) obj)->v0C();
+                func_00000D40();
+            }
+            break;
+        case (s32) 0x8010100C:
+            func_0000BE0C(obj->unk14, 0x8010100C, (s32) func_00001D20);
+            obj->unk58 = 7;
+            break;
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 /* close the page in 100 ms, once the click sound is out */
 extern "C" void func_00001BD8(SuPageCtx *arg0, void *) {
     if (arg0 == 0) {
         return;
     }
-    paf::PhWidget *page = arg0->host->GetView24()->PageRoot((const char *) &D_00024494);
+    paf::PhWidget *page = arg0->host->GetView24()->PageRoot("page_listdata");
     if (page != NULL) {
         page->SetTimeout(0x1F9, 100.0f, func_00001C4C, (void *) arg0);
     }
@@ -234,9 +354,9 @@ extern "C" void func_00001700(Obj1700 *obj, s32 *ev) {
 extern "C" void func_00001AA0(SuPageCtx *arg0, void *);
 extern "C" void func_00001438(SuPageCtx *arg0, u32 err);
 extern "C" void func_00001C0C(SuPageCtx *arg0, u32 err);
-extern "C" void func_00001B14(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+extern "C" void func_00001B14(paf::PhWidget *w, paf::PhTimer *t, int n, SuPageCtx *ctx);
 extern "C" void func_00001B88(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
-extern "C" void func_00001BBC(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+extern "C" void func_00001BBC(paf::PhWidget *w, paf::PhTimer *t, int n, SuPageCtx *ctx);
 extern "C" s32 func_00001FB0(u32 err, s32 mode);
 extern "C" void func_00000DC4(void);
 extern "C" s32 func_00009104(SuListPage *page);
@@ -344,12 +464,11 @@ extern "C" void func_00001AA0(SuPageCtx *arg0, void *) {
     }
     paf::PhWidget *page = arg0->host->GetView24()->PageRoot("page_listdata");
     if (page != NULL) {
-        page->SetTimeout(0x1F9, 100.0f, func_00001B14, (void *) arg0);
+        page->SetTimeout(0x1F9, 100.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00001B14, (void *) arg0);
     }
 }
 
-extern "C" void func_00001B14(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
-    SuPageCtx *ctx = (SuPageCtx *) arg;
+extern "C" void func_00001B14(paf::PhWidget *w, paf::PhTimer *t, int n, SuPageCtx *ctx) {
     if (ctx == 0) {
         return;
     }
@@ -373,13 +492,12 @@ extern "C" void func_00001B88(paf::PhWidget *w, paf::PhTimer *t, int n, void *ar
         return;
     }
     if (w != 0) {
-        w->SetInterval(0x1FA, 16.0f, func_00001BBC, arg);
+        w->SetInterval(0x1FA, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00001BBC, arg);
     }
 }
 
 /* wait (at most 301 ticks) until the page list is idle, then two more ticks, and leave */
-extern "C" void func_00001BBC(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
-    SuPageCtx *ctx = (SuPageCtx *) arg;
+extern "C" void func_00001BBC(paf::PhWidget *w, paf::PhTimer *t, int n, SuPageCtx *ctx) {
     if (ctx == 0) {
         return;
     }
@@ -502,9 +620,85 @@ extern "C" s32 func_00001CC4(s32 err) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_100_1700", func_00001FB0);
+extern "C" s32 func_00001FB0(u32 err, s32 mode) {
+    u32 ret = 0;
+    if (err == 0) {
+        return 0;
+    }
+    if (err == 0x8010300B) {
+        return 2;
+    }
+    if (mode == 1 || mode == 3 || mode == 5) {
+        switch (err) {
+            case 0x80101001: ret = 0x80110381; break;
+            case 0x80101003: ret = 0x80110382; break;
+            case 0x80101002: ret = 0x80110383; break;
+            case 0x80101005: ret = 0x80110384; break;
+            case 0x80101008:
+            case 0x80101009:
+            case 0x80102000:
+            case 0x80102003: ret = 0x80110385; break;
+            case 0x80103008: ret = 0x80110388; break;
+            case 0x80101081:
+            case 0x80101083:
+            case 0x8010108A: ret = 0x80110389; break;
+            case 0x80101088: ret = 0x8011038A; break;
+            case 0x80103009: ret = 1; break;
+            default: return 0x8011038B;
+        }
+    } else if (mode == 0 || mode == 2 || mode == 4) {
+        switch (err) {
+            case 0x80101001: ret = 0x80110301; break;
+            case 0x80101003: ret = 0x80110302; break;
+            case 0x80082101:
+            case 0x80102000: ret = 0x80110305; break;
+            case 0x80102006: ret = 0x80110306; break;
+            case 0x80102005:
+            case 0x80102101: ret = 0x80110307; break;
+            case 0x80103008: ret = 0x80110308; break;
+            case 0x80103009: ret = 1; break;
+            default: return 0x8011030B;
+        }
+    } else if (mode == 6 || mode == 7) {
+        switch (err) {
+            case 0x80101001: ret = 0x80110341; break;
+            case 0x80101003: ret = 0x80110342; break;
+            case 0x80082101:
+            case 0x80102000: ret = 0x80110345; break;
+            case 0x80101008:
+            case 0x80101009: ret = 0x80110345; break;
+            case 0x80102005:
+            case 0x80102101: ret = 0x80110347; break;
+            case 0x80103008: ret = 0x80110348; break;
+            case 0x80103009: ret = 1; break;
+            case 0x80102006:
+            default: return 0x8011034B;
+        }
+    }
+    return ret;
+}
+#endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility_100_1700", func_0000233C);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern u8 D_00020F38;
+/* lock (on) or unlock the pad while a job runs; not once the page is closing */
+extern "C" void func_0000233C(u8 on) {
+    if (D_000205B0->unk53 != 0) {
+        return;
+    }
+    if (on) {
+        if (!D_00020F38) {
+            InputDevice_PspPad_Lock();
+            D_00020F38 = 1;
+        }
+    } else if (D_00020F38) {
+        InputDevice_PspPad_Unlock();
+        D_00020F38 = 0;
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 
 extern "C" s32 func_000023B8(s32 job) {
     if (unlikely(job == 0)) {

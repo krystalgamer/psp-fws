@@ -9,8 +9,43 @@
 extern "C" void func_00001D20(SuPageCtx *arg0, u32 err);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if (FW_VERSION >= 150 && FW_VERSION < 250) && !(FW_VERSION == 150 || FW_VERSION == 152)
 INCLUDE_ASM("nonmatchings/savedata_utility_100_1FF4", func_00001F30);
+#endif
+
+#if FW_VERSION == 150 || FW_VERSION == 152
+extern "C" s32 func_00008BD4(SdSaveParam *param, u8 *flag);
+extern "C" s32 func_00009918(s32 err);
+extern "C" s32 func_00002838(void *arg0, s32 job);
+s32 SuPageCtx::DispatchMode(s32 job) {
+    u8 b = 0;
+    s32 r = func_00008BD4(unk54, &b);
+    if (r < 0) {
+        return func_00009918(r);
+    }
+    SuDialogFlag *p = unk24;
+    u8 c = b;
+    p->unk29 = c;
+    switch (func_000008C0(this)) {
+    case 2:
+        return func_000021DC(this, job);
+    case 3:
+        return UpdateList(job);
+    case 4:
+        return SetupList(job);
+    case 5:
+        return func_00002838(this, job);
+    case 6:
+        return ((s32 (*)(SuPageCtx *, s32)) func_00002AD8)(this, job);
+    case 7:
+        return func_00002B10((SuStateObj *) this, job);
+    default:
+        return 0x80103008;
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
 
 s32 SuPageCtx::DispatchAction(s32 a, s32 b)
 {
@@ -34,7 +69,38 @@ s32 SuPageCtx::DispatchAction(s32 a, s32 b)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_100_1FF4", func_000023E4_v102);
+extern "C" s32 func_000008EC(SdSaveParam *param, u8 *flag);
+extern "C" s32 func_00001CC4(s32 err);
+extern "C" s32 func_00002C9C(void *arg0, s32 job);
+s32 SuPageCtx::DispatchMode(s32 job) {
+    u8 b = 0;
+    s32 r = func_000008EC(unk54, &b);
+    if (r < 0) {
+        return func_00001CC4(r);
+    }
+    SuDialogFlag *p = unk24;
+    u8 c = b;
+    p->unk29 = c;
+    switch (func_000008C0(this)) {
+    case 2:
+        return func_000021DC(this, job);
+    case 3:
+        return UpdateList(job);
+    case 4:
+        return SetupList(job);
+    case 5:
+        return func_00002C9C(this, job);
+    case 6:
+        return ((s32 (*)(SuPageCtx *, s32)) func_00002AD8)(this, job);
+    case 7:
+        return func_00002B10((SuStateObj *) this, job);
+    default:
+        return 0x80103008;
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 
 s32 SuPageCtx::DispatchAction(s32 a, s32 b)
 {
@@ -111,7 +177,12 @@ s32 SuPageCtx::DispatchAction(s32 a, s32 b)
 #endif
 
 #if FW_VERSION < 250
-s32 func_000021DC(SuPageCtx *arg0) {
+#if FW_VERSION >= 102
+s32 func_000021DC(SuPageCtx *arg0, s32 job)
+#else
+s32 func_000021DC(SuPageCtx *arg0)
+#endif
+{
     s32 temp_a1;
     s32 var_v0;
     s32 var_v1;
@@ -226,7 +297,12 @@ void func_000023E4(s32 arg0, SuPageCtx *arg1) {
     }
 }
 
-s32 SuPageCtx::UpdateList() {
+#if FW_VERSION >= 102
+s32 SuPageCtx::UpdateList(s32 job)
+#else
+s32 SuPageCtx::UpdateList()
+#endif
+{
     s32 r;
     s32 p;
 

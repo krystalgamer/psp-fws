@@ -755,6 +755,7 @@ public:
     Class_00025288(s32 arg1);
     virtual ~Class_00025288();
     void Reset(); /* name inferred */
+    void SetBusy(bool on); /* name inferred */
 };
 #endif
 
@@ -2822,12 +2823,15 @@ s32 func_00000F90(struct SdObj_0F90 *, s32);
 void func_00001040(SuPageCtx *o, u32 mode);
 void func_00001290(struct Unk_func_00001290_0 *arg0, struct Unk_func_00001290_1 *arg1);
 void func_00001438(SuPageCtx *arg0, u32 err);
-void func_0000233C(s32 a);
+void func_0000233C(u8 on);
 extern void *(*D_00022580)(s32 size);
 extern void (*D_00022584)(void *p);
 void func_000046F0(s32 a, s32 b, s32 c, SuPageCtx *o);
 extern const float D_0001F654;
 void func_00001470(void);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00001D20(SuPageCtx *arg0, u32 err);
+#endif
 void func_00001478(SuWidget * arg0, SuEventArg *arg1);
 void func_000014E8(struct Unk_vt_func_000014E8_arg0 **arg0, M2C_UNK arg1);
 void func_00001518(s32 a);
@@ -2835,7 +2839,11 @@ s32 func_000015A4(SdPreviewLoader *arg0);
 void func_000015C0(SuListItem *arg0);
 s32 func_000015CC(s32);
 void func_000015EC(struct Unk_func_000015EC_0 *arg0, s32 arg1);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_000015F0(SuWidget *w, SuEventArg *ev);
+#else
 s32 func_000015F0(SdPreviewLoader *arg0);
+#endif
 M2C_UNK func_00001604(...);
 void func_00001668(SuStateObj *arg0, s32 arg1);
 void func_00001674(void);
@@ -2870,7 +2878,11 @@ void func_00002114(SuUtilFlags *arg0, VWStr *arg1);
 void func_00002134(struct Unk_func_00001DF0_0 *arg0, s32 arg1);
 void func_0000216C(struct Unk_func_00001DF0_0 *arg0, s32 arg1);
 void func_00002198(SuPageWrap *arg0, VWStr * arg1);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 func_000021DC(SuPageCtx *arg0, s32 job);
+#else
 s32 func_000021DC(SuPageCtx *arg0);
+#endif
 void func_000021EC(M2C_UNK **arg0, s32 arg1);
 void func_00002224(M2C_UNK **arg0, s32 arg1);
 s32 func_00002248(struct Sd2248 *o, s32 a, s32 b);
@@ -3206,7 +3218,7 @@ void func_0000BDD0(s32 arg0, Class_00025160 *arg1, s32 arg2, s32 arg3);
 #else
 void func_0000BDD0(void);
 #endif
-s32 func_0000BE0C(s32, s32, s32);
+void func_0000BE0C(s32, s32, s32);
 void func_0000BE34(s32 arg0, paf::PhWidget *arg1);
 void func_0000BE88(void);
 void func_0000BE8C(void *d, void *a);
@@ -3264,7 +3276,7 @@ s32 func_0000C868(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf,
 #else
 s32 func_0000C868(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size);
 #endif
-s32 func_0000E8C0(SuStateObj *o, s32 a);
+void func_0000E8C0(SuStateObj *o, s32 a);
 void func_0000C784(SuUtilDlg103 *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 void func_0000C824(SuStateObj *arg0);
 void func_0000C860(void *arg0);
