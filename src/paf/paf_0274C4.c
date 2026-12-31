@@ -2922,14 +2922,23 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_00029E44);
 
 #if FW_VERSION >= 150
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0274C4", func_000283DC);
-
-INCLUDE_ASM("nonmatchings/paf_0274C4", func_00027BB0);
-
 struct PSJSHeap_150 {
+    PSJSHeap_150();
     PSJSHeap_150(void *buf, u32 size);
     ~PSJSHeap_150();
 };
+
+PSJSHeap_150::PSJSHeap_150() {
+    if (D_001268D4 == 0) {
+        D_001A4E38 = 0x80000;
+        *(void **) &D_001A4E3C = sce_paf_private_malloc(0x80000);
+        D_001268E0 = 1;
+        D_001A4E44 = Heap_Create(0, D_001A4E38, D_001A4E3C);
+        D_001A4E48 = 0;
+        D_001268EC = Heap_Alloc(D_001A4E44, 0, 0x2800);
+    }
+    D_001268D4 = D_001268D4 + 1;
+}
 
 PSJSHeap_150::PSJSHeap_150(void *buf, u32 size) {
     if (D_001268D4 == 0) {

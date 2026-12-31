@@ -780,7 +780,19 @@ extern "C" ImeObj_B938 *scePaf_B9383A25(ImeCfg_B938 *cfg) {
 #else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", scePaf_B9383A25);
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+struct Obj_CC488_150 {
+    u8 pad0[0x7C];
+    void **f7C;
+};
+extern "C" s32 func_0012446C(void **);
+extern "C" s32 func_000CC488(Obj_CC488_150 *a0) {
+    func_0012446C(a0->f7C);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000CC488);
+#endif
 #endif
 
 #if FW_VERSION == 100
