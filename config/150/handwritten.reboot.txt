@@ -20,3 +20,5 @@ func_00003F58  # cache-op/mfc0 handwritten (cp0 cache maintenance, $ra/$t pinned
 func_00004034  # cache-op/mfc0 handwritten (cp0 cache maintenance, $ra/$t pinned; not C)
 func_00004090  # cache-op/mfc0 handwritten
 func_000040C4  # `move ra,t9; eret` trampoline
+# 1.50 reboot: same words as the functions tagged in config/100/handwritten.reboot.txt (relocated fields aside)
+func_00004558  # cache-op/mfc0 handwritten
