@@ -332,7 +332,7 @@ struct Vec12Ptr {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0000BB14(struct Vec12Ptr *a, s32 n) {
     if (a->data == 0) {
         a->data = (Elem12Ptr *) sce_paf_private_malloc2(n * sizeof(Elem12Ptr));
@@ -357,13 +357,7 @@ void func_0000BB14(struct Vec12Ptr *a, s32 n) {
     a->data = nd;
     a->capacity = n;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000BB14);
-#endif
-
-#if FW_VERSION < 150
 void func_0000BBF8(void) {
     sce_paf_private_malloc();
 }

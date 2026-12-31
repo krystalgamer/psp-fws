@@ -659,10 +659,18 @@ s32 func_0001B948(s32 dir, SuStateObj *obj, s32 idx) {
     s32 ret;
 
     if (dir == 0) {
+#if FW_VERSION >= 102
+        sce_paf_private___assert("libsavedata_rw.c", 0x314, D_00025580, D_000255A8);
+#else
         sce_paf_private___assert("libsavedata_rw.c", 0x313, D_00025580, D_000255A8);
+#endif
     }
     if (obj == 0) {
+#if FW_VERSION >= 102
+        sce_paf_private___assert("libsavedata_rw.c", 0x315, D_00025580, D_00025598);
+#else
         sce_paf_private___assert("libsavedata_rw.c", 0x314, D_00025580, D_00025598);
+#endif
         return 0x80084002;
     }
     if (obj->unk00 == 0 || obj->unk04 == 0) {
@@ -989,7 +997,11 @@ void func_00015A90(s32 *o, s32 arg1) {
     if (o[3] != 0) {
         o[5] = (s32) ((paf::View *) o[3])->GetInterface(1);
     }
+#if FW_VERSION >= 103
+    o[6] = (s32) *(void **) (o[1] + 0x54);
+#else
     o[6] = (s32) *(void **) (o[1] + 0x50);
+#endif
     o[7] = 0;
     func_000100F4((SuArrM *)((s32) (o + 8)));
 }

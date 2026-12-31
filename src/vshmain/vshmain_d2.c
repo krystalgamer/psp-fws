@@ -887,9 +887,7 @@ void func_000111F4(s32 b, s32 c) {
     job->a = 0;
     Job_Start(0, (VmJobFunc) func_00010CE8, (s32) job, -1, -1, (VmJobDoneFunc) func_00010EDC);
 }
-#endif
 
-#if FW_VERSION < 201
 void func_000112D8(s32 a, s32 b, s32 c) {
     VmThemeJob *job;
 
@@ -953,9 +951,7 @@ struct VmTexSet {
 };
 extern "C" char D_0002B0AC[], D_0002B0C4[], D_0002B0E0[], D_0002B104[], D_0002B120[];
 extern "C" char D_0002B138[], D_0002B158[], D_0002B174[], D_0002B190[], D_0002B1B4[], D_0002B1D0[];
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_00020578(struct VmTexSet *arg0) {
     if (arg0 != 0) {
         arg0->tex[0] = D_000308B4->GetTexture(D_0002B0AC).ptr;
@@ -1006,15 +1002,18 @@ void func_00011988(VshMainVer150 *arg0) {
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_00011988);
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" u8 D_00020EF9;
 extern "C" u8 D_00020EFA;
 extern "C" u8 D_00020EFB;
 extern "C" s32 D_00020EC4;
-#elif FW_VERSION >= 102
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 D_0001DF30;
 #endif
+
+#if FW_VERSION < 201
 void func_00020B08(u8 show, f32 t) {
     paf::PhWidget *root;
 
@@ -1070,16 +1069,12 @@ void func_00020B98(u8 a, f32 f) {
         }
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00020C5C(u8 a, f32 f) {
     func_00020B08(a, f);
     func_00020B98(a, f);
 }
-#endif
 
-#if FW_VERSION < 201
 void func_00020DC0(s32 motion, f32 t) {
 #if FW_VERSION >= 102
     if (D_000308B8 == 0) {
@@ -1128,9 +1123,7 @@ void func_00020E2C(u8 show, f32 t) {
         }
     }
 }
-#endif
 
-#if FW_VERSION < 201
 extern const char D_0002B250[];
 extern const char D_0002B268[];
 extern const char D_0002B274[];
@@ -1377,9 +1370,7 @@ static inline bool StrEq(const Str_0000F020 &a, const u16 *s) {
 static inline bool StrNe(const Str_0000F020 &a, const u16 *s) {
     return !StrEq(a, s);
 }
-#endif
 
-#if FW_VERSION < 201
 Str_0000F020 func_00021790(const u16 *s) {
     Str_0000F020 old;
 
@@ -1451,13 +1442,9 @@ Str_0000F020 func_000219C0(const u16 *s) {
     }
     return old;
 }
-#endif
 
-#if FW_VERSION < 201
 extern const char D_0002B328[];
-#endif
 
-#if FW_VERSION < 201
 Str_0000F020 func_00021BF0(const u16 *s) {
     Str_0000F020 old(D_0001AA14[2].str);
 
@@ -1475,7 +1462,6 @@ Str_0000F020 func_00021BF0(const u16 *s) {
     return old;
 }
 #endif
-
 
 #if FW_VERSION < 150
 void func_00012B90(s32 kind) {

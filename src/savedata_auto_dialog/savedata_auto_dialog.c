@@ -2631,6 +2631,10 @@ extern char D_000208B4[];
 
 
 
+
+
+
+
 /* module start: hook the system plugin, read the dialog parameters and create the dialog */
 extern "C" void func_00002540(paf::View *view) {
     D_00020A1C = (paf::View *) view;
@@ -2807,7 +2811,12 @@ void func_00002A08(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
             if (o->list->itemCount != 0) {
                 idx = o->list->curIndex;
             }
+#if FW_VERSION >= 102
+            SuListItem *it = func_0000FC80(l, idx);
+            if (it != 0 && func_0000BDF0((SuStateObj *)it) != 0) {
+#else
             if (func_0000BDF0((SuStateObj *)(func_0000FC80(l, idx))) != 0) {
+#endif
                 func_00002A98(w, (SdCtx2A98 *)o);
                 w->KillTimerCB(0xDC);
             }
@@ -3416,7 +3425,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_00020700);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_00020704);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 /* fade the item's detail texts in (sel == 1: opaque) */
 void func_00003924(paf::PhWidget *w, SuPageCtx *obj, u8 sel) {
     char *name;
@@ -3463,12 +3472,12 @@ void func_00003924(paf::PhWidget *w, SuPageCtx *obj, u8 sel) {
 }
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_00020350);
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_00020710);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00003924);
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_00020350);
 #endif
 
 #if FW_VERSION < 150
@@ -3823,11 +3832,14 @@ s32 SdPreviewLoader::LoadEntries(SuTable10 * t) {
     func_0000AFC4(w, this->jobId);
     return 1;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_00004518(Class_000200B8_2 *o, s32 job)
 {
+#if FW_VERSION >= 102
+    if (o == 0) {
+        return -1;
+    }
+#endif
     if (func_00001870(o->owner) == 5) {
         if (func_00009A4C(o->owner->table, o->curIndex) == 0) {
             o->LoadTexture();
@@ -3844,13 +3856,7 @@ s32 func_00004518(Class_000200B8_2 *o, s32 job)
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00004518);
-#endif
-
-#if FW_VERSION < 150
 void func_000045D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0000F0B0(arg0, (SdPreviewLoader *) arg1, arg2, arg3);
 }

@@ -2473,7 +2473,7 @@ extern M2C_UNK func_00001F34;
 extern s32 func_00004A40;
 extern M2C_UNK func_00004AC4;
 extern s32 func_000051A0;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000077F8(SuPageCtx *arg0);
 #else
 extern M2C_UNK func_000077F8;
@@ -2606,7 +2606,7 @@ void func_000022C8(s32 arg0);
 M2C_UNK func_0000231C(void *, M2C_UNK);
 void func_000025D8(s32 arg0);
 void func_00002600(s32 arg0, SuEventArg *arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000273C(SuPageCtx *);
 #else
 s32 func_0000273C(SuPageCtx *);
@@ -2748,7 +2748,7 @@ void func_00008804(void);
 #endif
 void func_00008C2C(void *arg0, void *arg1);
 void func_00008D14(struct Unk_func_00008D14_0 *arg0, struct Unk_func_00008D14_1 *arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00008DC4(SuWidget *, SuPageCtx *);
 s32 func_00008E98(SuWidget *, SuPageCtx *);
 #else
@@ -2805,7 +2805,7 @@ s32 func_00009D4C(s32, s32, s32);
 void func_00009DE8(s32 **arg0);
 #endif
 void func_00009E10(M2C_UNK **arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00009E30(SuPageCtx *, u8);
 #else
 s32 func_00009E30(s32, s32);
@@ -2813,7 +2813,7 @@ s32 func_00009E30(s32, s32);
 void func_00009E38(M2C_UNK **arg0);
 s32 func_00009EC0(s32);
 s32 func_00009F20(s32 arg0, SuStateObj *arg1, s32 arg2);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00009F38(SuEntryTable *arg0);
 #else
 s32 func_00009F38(s32 a0, s32 arg1);
@@ -2897,7 +2897,7 @@ void func_0000C50C(struct Unk_func_0000C50C_0 *arg0, s32 arg1);
 void func_0000C528(M2C_UNK **arg0);
 void func_0000C538(M2C_UNK **arg0);
 void func_0000C548(M2C_UNK **arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000C760(struct Vec12Ptr *a, s32);
 #else
 s32 func_0000C760(struct Vec12Ptr *a, s32);
@@ -2982,7 +2982,7 @@ void func_0000DF38(struct Vec20Full *obj, s32);
 #else
 s32 func_0000DF38(struct Vec20Full *obj, s32);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000E180(paf::PhWidget *, SuPageCtx *, u8);
 #else
 s32 func_0000E180(s32, s32, s32);
@@ -3060,6 +3060,7 @@ struct ObjFD8C;
 s32 func_0000FD8C(struct ObjFD8C *, s32, s32);
 void func_0001009C(void);
 void func_00010104(u8 mask, bool on);
+s32 func_0000F778(void *dlg, s32 a);
 void func_00010184(struct Unk_func_00010184_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 void func_00010224(struct Unk_func_00010184_0 *arg0);
 void func_00010260(void *arg0);
@@ -3217,7 +3218,7 @@ s32 func_00013E50(SuPair120 *p);
 s32 func_00013E84(SuStateObj *arg0, s32 * arg1, s32 * arg2);
 s32 func_00013EBC(void *o, char *buf, s32 size);
 s32 func_00013F38(SuRdr *p, const char *dir);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00014038(s32, s32, u8 *data, u16, s8);
 #else
 s32 func_00014038(s32, s32, u8 *data, s32, s32);
@@ -3265,7 +3266,7 @@ void func_000155D8(s32 *arg0, s32 arg1, s32 arg2);
 s32 func_000155F4(void);
 void func_000155FC(s32 *arg0, s32 arg1);
 s32 func_00015650(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000156D4(s32 arg0);
 #else
 s32 func_000156D4(s32 arg0, s32 arg1);
@@ -3278,7 +3279,7 @@ s32 func_00015B18(s32, s32, s32);
 s32 func_00015B9C(s32, s32, s32);
 void func_00015CB8(s32 arg0, s32 arg1);
 void func_00015D3C(s32 arg0, s32 arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00015EAC(const u8 *path);
 #else
 s32 func_00015EAC(void);
@@ -3293,7 +3294,7 @@ void func_00016560(s32 arg0, s8 arg1);
 s32 func_00016578(void);
 s32 func_00016800(u8 *arg0, s32 arg1);
 void func_00016828(s32 *arg0, s32 arg1, s32 arg2);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00016944(const char *dir, struct Param16944 *param, s32 arg2);
 #else
 void func_00016944(s32 *arg0, s32 arg1, s32 arg2);
@@ -3315,7 +3316,7 @@ s32 func_00016FFC(s32, s32, s32, s32);
 void func_0001716C(SuVec *arg0);
 void func_0001717C(SuStateObj *arg0, s32 arg1);
 s32 func_000171DC(s32, s32, s32, s32);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00017FD4(s32, SuStateObj *, s32);
 #else
 s32 func_00017FD4(s32, s32, s32);
@@ -3469,6 +3470,8 @@ vsh::MessageDialog *sceVshCommonGui_10906D79(s32, s32, s32, s32, s32, s32, s32);
 vsh::MessageDialog *sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
 M2C_UNK sceVshCommonGui_35D57A35(s32, s32, M2C_UNK, M2C_UNK);
 s32 sceVshCommonGui_7B52F0E6(s32, s32, s32, s32, s32, s32);
+s32 sceVshCommonGui_614630E6(s32, s32, s32, s32, s32, s32, s32);
+void func_0000A9D4(SuDialogFlag *o, s32 a);
 M2C_UNK sceVshCommonGui_DE027583(s32, s32, M2C_UNK, M2C_UNK, s32);
 M2C_UNK sceVshCommonGui_F4D1E387(s32, s32, s32, s32, s32, s32, M2C_UNK);
 M2C_UNK sceVshCommonGui_FA1DE461(s32, M2C_UNK *, void *);

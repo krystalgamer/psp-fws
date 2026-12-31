@@ -37,6 +37,7 @@ struct SdPoolBuf {
 };
 
 
+
 /* allocate the buffer pool: count buffers of size bytes (rounded up to 16) */
 extern "C" s32 func_000108E8(u8 count, u16 reqSize) {
     D_000205BC = 0;
@@ -210,9 +211,7 @@ extern "C" {
 extern s32 D_00020510[];
 extern s32 (*D_000205D4)(const char *, ...);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00010D44(const char *arg0) {
     const char *p = arg0;
     s32 i;
@@ -236,13 +235,7 @@ extern "C" s32 func_00010D44(const char *arg0) {
 err:
     return (s32)0x8008400D;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00010D44);
-#endif
-
-#if FW_VERSION < 250
 struct SfoObj179AC {
     u8 *buf;
     u32 size;
@@ -363,12 +356,15 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FDAC);
 INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FDB8);
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION == 103
 extern const char D_00020C1C[];
-#elif FW_VERSION >= 150
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
 extern const char D_00021EC4[];
 #endif
+
+#if FW_VERSION < 250
 s32 func_00017D48(const char *pFilePath, s32 *size) {
     u8 st[0x60];
     s32 r;
@@ -394,10 +390,6 @@ s32 func_00017D48(const char *pFilePath, s32 *size) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00017D48);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_00021EC4);
 #endif
@@ -410,7 +402,7 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_00020C1C);
 INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_000253C8);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 s32 func_00017DD0(const char *pDirName, const char *pFileName, s32 *size) {
     u8 st[0x60];
     char path[0x100];
@@ -449,19 +441,13 @@ s32 func_00017DD0(const char *pDirName, const char *pFileName, s32 *size) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00017DD0);
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0001FDB8);
 #endif
 
 #if FW_VERSION < 250
 INCLUDE_RODATA("nonmatchings/savedata_utility_010864", D_0002540C);
-#endif
 
-#if FW_VERSION < 201
 s32 func_0001137C(const char *pDirName, s32 type, s32 *size) {
     char path[0x100];
     s32 sz;
@@ -486,10 +472,6 @@ s32 func_0001137C(const char *pDirName, s32 type, s32 *size) {
     *size = sz;
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_0001137C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
@@ -579,19 +561,90 @@ s32 func_000114A8(const char *dirName, s32 (*isCanceled)(s32), s32 job, u32 blk,
         }
     }
     sceIoDclose(fd);
+#if FW_VERSION >= 150
+    s32 size = blocks * blk;
+    if (withEntries) {
+        size += func_00011438(count, blk);
+    }
+    return size;
+#else
     if (withEntries) {
         return blocks * blk + func_00011438(count, blk);
     }
     return blocks * blk;
+#endif
 }
 #endif
 
 #if FW_VERSION == 100
 /* size of a save in blocks of `blk` bytes: PARAM.SFO, the data file and the four optional files */
 s32 func_000116A8(SdSaveParam *p, u32 blk, u8 withEntries) {
+#if FW_VERSION >= 150
+    s32 ret;
+    s32 count = 2;
+    u32 blocks = (0x1330 + blk - 1) / blk + (p->dataSize + 0x10 + blk - 1) / blk;
+
+    if (p->icon0.buf != 0 && p->icon0.size != 0) {
+        count++;
+        blocks += (p->icon0.size + blk - 1) / blk;
+    } else if (p->icon0.path != 0) {
+        SceIoStat st;
+        ret = sceIoGetstat(p->icon0.path, &st);
+        if (ret != 0) {
+            return ret;
+        }
+        count++;
+        blocks += (st.st_size + (blk - 1)) / blk;
+    }
+    if (p->icon1.buf != 0 && p->icon1.size != 0) {
+        count++;
+        blocks += (p->icon1.size + blk - 1) / blk;
+    } else if (p->icon1.path != 0) {
+        SceIoStat st;
+        ret = sceIoGetstat(p->icon1.path, &st);
+        if (ret != 0) {
+            return ret;
+        }
+        count++;
+        blocks += (st.st_size + (blk - 1)) / blk;
+    }
+    if (p->pic1.buf != 0 && p->pic1.size != 0) {
+        count++;
+        blocks += (p->pic1.size + blk - 1) / blk;
+    } else if (p->pic1.path != 0) {
+        SceIoStat st;
+        ret = sceIoGetstat(p->pic1.path, &st);
+        if (ret != 0) {
+            return ret;
+        }
+        count++;
+        blocks += (st.st_size + (blk - 1)) / blk;
+    }
+    if (p->snd0.buf != 0 && p->snd0.size != 0) {
+        count++;
+        blocks += (p->snd0.size + blk - 1) / blk;
+    } else if (p->snd0.path != 0) {
+        SceIoStat st;
+        ret = sceIoGetstat(p->snd0.path, &st);
+        if (ret != 0) {
+            return ret;
+        }
+        count++;
+        blocks += (st.st_size + (blk - 1)) / blk;
+    }
+    ret = blocks * blk;
+    if (withEntries) {
+        ret += func_00011438(count, blk);
+    }
+    return ret;
+#else
     SceIoStat st;
     s32 count = 2;
+#if FW_VERSION >= 102
+    u32 blocks = (0x1330 + blk - 1) / blk + (p->dataSize + 0x10 + blk - 1) / blk;
+#else
     u32 blocks = (0x1330 + blk - 1) / blk + (p->dataSize + blk - 1) / blk;
+#endif
 
     if (p->icon0.buf != 0 && p->icon0.size != 0) {
         count++;
@@ -628,6 +681,7 @@ s32 func_000116A8(SdSaveParam *p, u32 blk, u8 withEntries) {
         return blocks * blk + func_00011438(count, blk);
     }
     return blocks * blk;
+#endif
 }
 #endif
 
@@ -650,14 +704,22 @@ struct SdDSF_18498 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 103
 extern "C" s32 func_00018498(struct SdDSF_18498 *pDSF, const char *pDirPath) {
     char path[0x100];
     SceIoStat st;
     s32 fd = -1;
     s32 ret;
+#if FW_VERSION >= 102
+    if (!pDSF) sce_paf_private___assert(D_000253C8, 0x402, "readSystemFile", "pDSF != NULL");
+#else
     if (!pDSF) sce_paf_private___assert(D_000253C8, 0x3FE, "readSystemFile", "pDSF != NULL");
+#endif
+#if FW_VERSION >= 102
+    if (!pDirPath) sce_paf_private___assert(D_000253C8, 0x403, "readSystemFile", "pDirPath != NULL");
+#else
     if (!pDirPath) sce_paf_private___assert(D_000253C8, 0x3FF, "readSystemFile", "pDirPath != NULL");
+#endif
     if (pDSF == 0) {
         return 0x8008400D;
     }
@@ -711,7 +773,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 103 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00018498);
 #endif
 
@@ -733,7 +795,7 @@ s32 func_000186CC(s32 h, u8 *buf) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 250
 extern "C" s32 func_000187B0(SfFile *f, SfEntryRef *entry, const void *val, u32 len);
 
 extern "C" s32 func_00011CA4(struct SuSfoWrap *obj, const u8 *buf) {
@@ -822,16 +884,6 @@ extern "C" s32 func_00011F2C(SfFile *f, const char *key, void **out, s32 *size) 
     r &= 0x7FF7CFF9;
     return r - 0x7FF7CFF9;
 }
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00011CA4);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00011DB0);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00018924);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_010864", func_00011F2C);
 #endif
 
 #if FW_VERSION == 100

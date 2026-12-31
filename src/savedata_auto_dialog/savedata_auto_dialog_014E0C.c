@@ -697,21 +697,28 @@ s32 func_00016010(void) {
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_014E0C", D_0001AF54);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_014E0C", func_00016060);
 #endif
 
-#if FW_VERSION == 100
-
+#if FW_VERSION < 150
 s32 func_00016060(s32 dir, SuStateObj *obj, s32 idx) {
     char path[0x100];
     s32 ret;
 
     if (dir == 0) {
+#if FW_VERSION >= 102
+        sce_paf_private___assert("libsavedata_rw.c", 0x314, D_0001AFA4, D_0001AFCC);
+#else
         sce_paf_private___assert("libsavedata_rw.c", 0x313, D_0001AFA4, D_0001AFCC);
+#endif
     }
     if (obj == 0) {
+#if FW_VERSION >= 102
+        sce_paf_private___assert("libsavedata_rw.c", 0x315, D_0001AFA4, D_0001AFBC);
+#else
         sce_paf_private___assert("libsavedata_rw.c", 0x314, D_0001AFA4, D_0001AFBC);
+#endif
         return 0x80084002;
     }
     if (obj->unk00 == 0 || obj->unk04 == 0) {
@@ -752,9 +759,7 @@ s32 func_000071C4(const char *a0, s32 a1, s32 a2)
 }
 
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_0000C3C4(const char *path, s32 buf, s32 size) {
     s32 sz;
     s32 r;

@@ -13,9 +13,7 @@ template <> paf::SurfaceRCPtr<Rc_00011718>::SurfaceRCPtr(Rc_00011718 *p);
 #if FW_VERSION < 201
 Arr_0000E7B0::Arr_0000E7B0(const VAlloc_0000E7B0 &) : data(NULL), count(0), capacity(0) {
 }
-#endif
 
-#if FW_VERSION < 201
 struct ListElem12 {
     s32 a, b, c;
     ~ListElem12();
@@ -34,9 +32,7 @@ Arr_0000E7B0::~Arr_0000E7B0() {
         }
     }
 }
-#endif
 
-#if FW_VERSION < 201
 Arr_0000E88C::Arr_0000E88C(const VAlloc_0000E88C &) : data(NULL), count(0), capacity(0) {
 }
 
@@ -334,9 +330,7 @@ struct Vec12Ptr {
     s32 count;
     s32 capacity;
 };
-#endif
 
-#if FW_VERSION == 100
 void func_0000C760(struct Vec12Ptr *a, s32 n) {
     if (a->data == 0) {
         a->data = (Elem12Ptr *) sce_paf_private_malloc2(n * sizeof(Elem12Ptr));
@@ -361,13 +355,7 @@ void func_0000C760(struct Vec12Ptr *a, s32 n) {
     a->data = nd;
     a->capacity = n;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000C760);
-#endif
-
-#if FW_VERSION < 201
 void func_0000C844(void) {
     sce_paf_private_malloc();
 }
@@ -412,9 +400,7 @@ void func_0000F280(Class_00022578 *arg0) {
 void func_0000C9A4(SuStateObj *arg0, s32 arg1) {
     arg0->unk08 = arg1;
 }
-#endif
 
-#if FW_VERSION < 150
 void func_0000F298(Class_00022578 *arg0, s32 arg1, s32 arg2) {
     if (arg0->unk8 & 0x19) {
         arg0->unk10 = arg1;
@@ -426,16 +412,12 @@ void func_0000F298(Class_00022578 *arg0, s32 arg1, s32 arg2) {
         }
     } else {
         arg0->unk14 = arg1;
+#if FW_VERSION < 150
         func_0000F3D4((SuStateObj *)((s32) arg0));
+#endif
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000F298);
-#endif
-
-#if FW_VERSION < 201
 s32 func_0000CA04(SuStateObj *arg0, s32 arg1) {
     s32 var_v1;
 

@@ -480,6 +480,8 @@ struct SuListPage {
     s32 unk54;
     SuStateObj *unk58;
     SuStateObj *unk5C;
+    u8 pad60[0xC];
+    void *unk6C;
     void AddTimerWidget(paf::PhWidget *w, s32 a3);
     s32 InitNewEntry();
 };
@@ -487,6 +489,9 @@ struct SuListPage {
 /* the confirmation dialog of the page (opened through SuPageCtx.unk2C) */
 struct SuAskDialog {
     u8 pad0[0x10];
+#if FW_VERSION >= 103
+    s32 unk103_10;
+#endif
     bool unk10;
 };
 
@@ -510,7 +515,10 @@ struct SuPageCtx {
     u8 unk50;
     u8 unk51;
     bool unk52;
-    u8 pad53;
+    u8 unk53;
+#if FW_VERSION >= 102 && FW_VERSION < 250
+    s32 unk102_54;
+#endif
     SdSaveParam *unk54;
     s32 unk58;
     void *unk5C;
@@ -520,13 +528,21 @@ struct SuPageCtx {
     s32 Init(s32 arg1, s32 arg2);
     s32 StartJob(s32 arg1, s32 arg2);
     s32 UpdateList();
+#if FW_VERSION >= 102
+    s32 SetupList(s32 job);
+#else
     s32 SetupList();
+#endif
     s32 PopulateList();
     s32 QueuePreview(SdPreviewLoader *obj2);
     s32 HandleJob(s32 job);
     s32 HandleJob7CB4(s32 job);
     s32 HandleJob6CD4(s32 job);
+#if FW_VERSION >= 102
+    s32 DispatchMode(s32 job);
+#else
     s32 DispatchMode();
+#endif
     s32 DispatchAction(s32 a, s32 b);
     void FormatError(void *view, u32 err, VWStr *out);
     void ShowList(u32 mode);

@@ -221,7 +221,11 @@ SuListItem *func_00016C7C(Class_00025348 *o, s32 idx)
     if (o->list.count != 0) {
         VList::iterator it = o->list.begin();
         s32 n = idx - (*it)->unk10;
+        #if FW_VERSION >= 150
+        if (n < o->list.count) {
+#else
         if (!(o->list.count < n)) {
+#endif
             it.advance(n);
             r = (SuListItem *)*it;
         }

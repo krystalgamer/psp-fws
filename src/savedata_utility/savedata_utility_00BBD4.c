@@ -52,7 +52,7 @@ s32 SdPreviewLoader::CalcDirSize(s32 b, s32 x, s32 c) {
 extern const u32 D_0001FA4C[3] = {0, 0, 0};
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 250
 s32 func_0000BD50(SdPreviewLoader *o, s32 job) {
     s32 *p;
     s32 r;
@@ -64,20 +64,18 @@ s32 func_0000BD50(SdPreviewLoader *o, s32 job) {
         return -1;
     }
     p = (s32 *) o->owner->unk24;
+#if FW_VERSION >= 103
+    r = func_000114A8((const char *) o->item, 0, o->jobId, p[6] * p[3], 1);
+#else
     r = func_000114A8((const char *) o->item, func_000136D8, o->jobId, p[6] * p[3], 1);
+#endif
     if (r < 0) {
         return -1;
     }
     o->unk18 = r;
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_0000BD50);
-#endif
-
-#if FW_VERSION < 250
 void func_0000BDD0(s32 arg0, Class_00025160 *arg1, s32 arg2, s32 arg3) {
     if (arg1 == NULL) {
         return;
@@ -189,9 +187,7 @@ struct Sd_13C30 {
     u8 pad0[4];
     Vec_13C30 arr;
 };
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00013C30(struct Sd_13C30 *obj, s32 id, const char *str) {
 #if FW_VERSION >= 150
     if (id >= 10) {
@@ -211,10 +207,6 @@ extern "C" s32 func_00013C30(struct Sd_13C30 *obj, s32 id, const char *str) {
     obj->arr.push_back(&e);
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBD4", func_00013C30);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 250

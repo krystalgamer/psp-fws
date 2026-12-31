@@ -231,10 +231,11 @@ s32 VmMainC0::LoadMicon(s32 kind, const char **pathPtr, s32 maxSize) {
 }
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00018428(void *);
 #endif
+
+#if FW_VERSION < 201
 extern "C" void *func_0000EEE0(Str_00003E3C path, s32 *outSize, s32 maxSize) {
     SceIoStat st;
     void *buf;
@@ -348,9 +349,7 @@ Str_00003E3C &Str_00003E3C::Append(const char *s, u32 n) {
     this->len = newLen;
     return *this;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
 // symbol: func_0000F19C
 VListIter VList::Insert(VListIter pos, VmBarItem *const &value) {
     VListNode *at = pos.node;
@@ -420,9 +419,7 @@ void func_0000F360(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
     func_0001D9BC();
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
 template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p) : ptr(p) {
     AddRef();
 }
@@ -913,6 +910,7 @@ void func_0000FA0C(void) {
 
 #if FW_VERSION == 102
 extern "C" paf::View *D_0001DEE8;
+
 void func_0000FA0C(void) {
     func_000074D0(1, 5);
     D_0001DEE8->PageClose(D_0002AC20);
@@ -939,7 +937,7 @@ struct VInfoFA40 {
 };
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102
+#if FW_VERSION < 103
 extern "C" void func_0000FA40(paf::PhInfoList *list) {
     s32 n = func_0001692C(D_0003089C);
     if (n == 0) return;
