@@ -375,14 +375,7 @@ s32 module_stop(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-s32 module_stop(void) {
-    func_00006484();
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 module_reboot_before(void) {
     vsh::RebootLock::Reboot();
     return 0;

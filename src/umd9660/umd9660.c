@@ -1470,7 +1470,28 @@ s32 func_00002C08(SceUmd9660Drive *drive, SceUmdLbnParam *param, u8 *buf, s32 mo
 INCLUDE_ASM("nonmatchings/umd9660", func_00002C08);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 201
+s32 func_00002E88(void *buf, SceUmdLbnParam *param) {
+    u32 mode = 0;
+    u32 first;
+
+    if (param == NULL || buf == NULL)
+        return 0x80010016;
+    first = param->byteSizeFirst;
+    if (first != 0)
+        mode = 1;
+    if (param->byteSizeMiddle != 0)
+        mode |= 2;
+    if (param->byteSizeLast != 0)
+        mode |= 4;
+    if (mode == 3 || mode == 7) {
+        if (first != 0 && (first < 4 || (first & 3) != 0))
+            return func_00003120(param, buf, mode);
+        return func_00002FCC(param, buf, mode);
+    }
+    return func_00002FCC(param, buf, mode);
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/umd9660", func_00002E88);
 #endif
 
