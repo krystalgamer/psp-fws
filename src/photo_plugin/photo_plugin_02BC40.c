@@ -882,7 +882,45 @@ extern "C" void func_0001AD40(s32 cancelled, PhJobRec *rec, s32 x, s32 status) {
     operator delete(rec);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001ADD0);
+#if FW_VERSION == 103
+extern "C" s32 func_0001ADD0(PhNamedHolder *o, s32 arg1) {
+    PhIoStat st;
+    s32 r = sceIoGetstat(((*(PhNamedEntry *(*)(PhNamedHolder *))(*(s32 **)o)[0x20 / 4])(o))->GetName().buf, &st);
+
+    if (r == 0) {
+        PhDateTime t;
+
+        t.year = st.st_mtime.year;
+        t.month = st.st_mtime.month;
+        t.day = st.st_mtime.day;
+        t.hour = st.st_mtime.hour;
+        t.minute = st.st_mtime.minute;
+        t.second = st.st_mtime.second;
+        t.microsecond = st.st_mtime.microsecond;
+        func_0001A738((u8 *) o, (const Quad *) &t);
+    }
+    return r;
+}
+#else
+extern "C" s32 func_0001ADD0(PhNamedHolder *o, s32 arg1) {
+    PhIoStat st;
+    s32 r = sceIoGetstat(((*(PhNamedEntry *(*)(PhNamedHolder *))(*(s32 **)o)[0x18 / 4])(o))->GetName().buf, &st);
+
+    if (r == 0) {
+        PhDateTime t;
+
+        t.year = st.st_mtime.year;
+        t.month = st.st_mtime.month;
+        t.day = st.st_mtime.day;
+        t.hour = st.st_mtime.hour;
+        t.minute = st.st_mtime.minute;
+        t.second = st.st_mtime.second;
+        t.microsecond = st.st_mtime.microsecond;
+        func_0001A738((u8 *) o, (const Quad *) &t);
+    }
+    return r;
+}
+#endif
 #endif
 
 #if FW_VERSION == 103

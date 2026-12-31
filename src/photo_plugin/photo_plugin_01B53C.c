@@ -134,7 +134,36 @@ s32 func_0001DC68(PhotoObj *arg0) {
     return temp_s0;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001DCB8);
+extern "C" s32 func_0001E028(const char *);
+extern "C" s32 func_0001DCB8(PhNamedHolder *o) {
+    s32 e;
+
+    if (func_0001E028(((*(PhNamedEntry *(*)(PhNamedHolder *))(*(s32 **)o)[0x18 / 4])(o))->GetName().buf) == 0) {
+        return 0;
+    }
+    e = func_0001CB00();
+    if (e > 0) {
+        return 2;
+    }
+    if (e < 0) {
+        return e;
+    }
+    e = func_0001CBF0();
+    if (e > 0) {
+        return 1;
+    }
+    if (e < 0) {
+        return e;
+    }
+    e = func_0001CB60();
+    if (e > 0) {
+        return 2;
+    }
+    if (e < 0) {
+        return e;
+    }
+    return 4;
+}
 
 extern "C" VStrN func_0001DD68(PhNamed *o) {
     Str_0000389C name = o->GetName();

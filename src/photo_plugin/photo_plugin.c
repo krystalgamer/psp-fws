@@ -1490,7 +1490,25 @@ extern "C" void func_00001CC4(paf::PhWidget *w) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00001CC4);
+extern const char D_0002E5DC[];
+extern "C" void func_00001CC4(paf::PhWidget *w) {
+    w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    w->KillTimerCB(0x1000002);
+
+    paf::PhWidget *fw = D_00031B30->FindWidget(D_0002E5DC);
+    paf::PhText *t = PHOTO_WIDGET_CAST(paf::PhText, fw);
+    if (t != 0) {
+        Str_0000389C name(*(const char **) ((u8 *) w + 4));
+        s32 pos = func_0000372C((const VStr *) &name, D_0002E5FC, 0, sce_paf_private_strlen((s32) D_0002E5FC));
+        Str_0000389C key = Cat24D4(Str_0000389C(D_00022D20), PhSub(&name, 0, pos));
+        WStr24D4 text(scePaf_BB3CBD19(D_00031B30, key.buf, -1));
+        t->vfuncB0(&text, 0);
+    }
+
+    if (D_00031B40 != 0) {
+        ((void (*)(void *, const char *)) func_0001D0BC)(D_00031B40, *(const char **) ((u8 *) w + 4));
+    }
+}
 #endif
 
 #if FW_VERSION >= 201
