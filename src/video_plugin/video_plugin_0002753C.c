@@ -447,7 +447,10 @@ void func_00029910_v150(VideoListHead *arg0) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_0002753C", func_00029930);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002753C", func_00029DB0);
+extern "C" s32 func_00029F44(AvOwner29F44 *, s32, s32, AvItem29F44 *);
+extern "C" s32 func_00029DB0(AvOwner29F44 *owner, s32 a1, s32 a2, AvItem29F44 **item) {
+    return func_00029F44(owner, (*item)->pts, (*item)->size, *item);
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -672,7 +675,22 @@ s32 VidQueOwner_14::Post_00028000(s32 a1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002753C", func_00029F44);
+extern "C" s32 func_0002B164(s32 *, s32 *);
+extern "C" s32 func_00029F44(AvOwner29F44 *owner, s32 pts, s32 size, AvItem29F44 *item) {
+    s32 msg[4];
+    item->flags &= ~1;
+    func_0002C600((VideoStateObj *) owner->lock);
+    *owner->tail = item;
+    owner->tail = &item->next;
+    item->next = 0;
+    func_0002C61C((VideoStateObj *) owner->lock);
+    msg[0] = 4;
+    msg[1] = 0;
+    msg[2] = 0;
+    msg[3] = 0;
+    func_0002B164(owner->msgQueue, msg);
+    return 0;
+}
 
 s32 VidQueOwner_14::Post_00028F68(s32 a1) {
     CMsg msg;
@@ -940,4 +958,3 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002753C", func_00029C38_v103);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_0002753C", func_0002A54C);
 #endif
-

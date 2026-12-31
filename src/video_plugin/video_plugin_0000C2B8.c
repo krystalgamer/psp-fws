@@ -2708,6 +2708,7 @@ void func_0000F420(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010E0C);
 
 extern "C" void func_00010F9C(PlayerHolder *);
+
 extern "C" void func_00010F34(PlayerHolder *holder) {
     if (holder->player != 0 && holder->player->vt->fnAC(holder->player) == 0) {
         func_00010F9C(holder);
@@ -5730,7 +5731,23 @@ void func_00012BF4(s32 obj, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00012BF4(PlaneOwner12BF4 *owner, s32 mode, s32 enable) {
+    bool on = enable != 0;
+    if (owner->rect != 0) {
+        switch (mode) {
+        case 0:
+            func_00033BAC(owner->rect, mode, on);
+            break;
+        case 1:
+            func_00033BAC(owner->rect, mode, on);
+            break;
+        }
+    }
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012BF4);
 #endif
 
@@ -5764,7 +5781,6 @@ void func_00012CF4(VideoPluginVt **arg0) {
 
 #if FW_VERSION == 103
 extern "C" const paf::EventFunctionEntry D_00048564[];
-
 #endif
 
 #if FW_VERSION == 150
