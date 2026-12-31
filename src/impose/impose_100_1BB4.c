@@ -3,6 +3,7 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags: -O2 -frename-registers */
+/* cflags[100,103]: -O2 -frename-registers */
 #include "common.h"
 #include "k1.h"
 #include "impose_decls.h"
@@ -422,12 +423,16 @@ s32 func_00003BE8(void) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100 || FW_VERSION == 103
 extern u8 D_000066F8[];
 extern u8 D_00006938[];
 extern u8 D_00006B78[];
 extern u8 D_00006D98[];
+#endif
 
+#if FW_VERSION == 100
 s32 func_000040DC(void) {
     s32 ret = 0;
 
@@ -462,7 +467,9 @@ s32 func_000040DC(void) {
     }
     return ret;
 }
+#endif
 
+#if FW_VERSION == 100 || FW_VERSION == 103
 extern u8 D_00006FB8[];
 
 static inline void impFillLine(s32 x, s32 y, s32 width, u64 fill) {
@@ -472,7 +479,9 @@ static inline void impFillLine(s32 x, s32 y, s32 width, u64 fill) {
         *dst++ = fill;
     }
 }
+#endif
 
+#if FW_VERSION == 100
 s32 func_000042F0(void) {
     switch (G_IMPOSE->unk78) {
     case 0:
@@ -516,7 +525,9 @@ s32 func_000042F0(void) {
     }
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100 || FW_VERSION == 103
 void func_00004A08(s32 arg0, s32 arg1) {
     if (arg1 == 0) {
 
@@ -524,7 +535,9 @@ void func_00004A08(s32 arg0, s32 arg1) {
         scePowerRequestSuspend();
     }
 }
+#endif
 
+#if FW_VERSION == 100
 void func_0000367C(s32 arg0, s32 arg1) {
     if (arg1 == 0) {
 
@@ -694,7 +707,9 @@ void func_000036E8(u32 arg0, u32 arg1) {
         }
     }
 }
+#endif
 
+#if FW_VERSION == 100 || FW_VERSION == 103
 extern u64 D_000086C8[][60];
 extern u64 D_00009988[][60];
 extern u64 D_0000AC48[];
@@ -717,7 +732,9 @@ static inline void impBlit12(s32 x, s32 y, u64 *src) {
         dst += (G_IMPOSE->stride - 12) / 4;
     }
 }
+#endif
 
+#if FW_VERSION == 100
 void func_00003C58(void) {
     s32 glyphs[16];
     s32 n = 0;
@@ -857,10 +874,14 @@ void func_00003C58(void) {
         }
     }
 }
+#endif
 
+#if FW_VERSION == 100 || FW_VERSION == 103
 extern u8 D_00004EA0[];
 extern const s32 D_00004D00[4];
+#endif
 
+#if FW_VERSION == 100
 void func_000044CC(void) {
     s32 tbl[4];
     s32 i;
