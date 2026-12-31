@@ -177,10 +177,10 @@ struct Obj35888 {
 #if FW_VERSION == 103
     u8 pad0[0x48];
 #else
-    u8 pad0[0x44 + LAYOUT_103_P20 + LAYOUT_150_M8];
+    u8 pad0[0x44 + PER_FW(0, 0x14, 4, 4)];
 #endif
     s32 lock;
-    u8 pad48[4];
+    u8 pad48[4 + PER_FW(0, 0, 8, 8)];
     bool inited;
 #if FW_VERSION == 103
     u8 pad4D[0x3B];

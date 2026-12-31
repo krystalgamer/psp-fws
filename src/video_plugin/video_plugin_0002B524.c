@@ -648,21 +648,11 @@ void func_0002C61C(VideoStateObj *arg0) {
 Class_00044158::Class_00044158() {
     func_0002CD0C((s32) this + 4);
 }
-#endif
 
-#if FW_VERSION == 100
 Class_00044158::Class_00044158(const char *name) {
     func_0002CDCC((s32 *) ((u8 *) this + 4), (void *) name);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-Class_00044158::Class_00044158(const char *) {
-    func_0002CDCC((s32) this + 4);
-}
-#endif
-
-#if FW_VERSION < 201
 Class_00044158::~Class_00044158() {
     func_0002CE88(this->mutexId);
 }
@@ -972,9 +962,7 @@ extern "C" s32 func_0002CD0C(s32 *out) {
 }
 
 extern "C" s32 sceKernelCreateSema(void *, u32, s32, s32, void *);
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002CDCC(s32 *out, void *name) {
     s32 *o = (s32 *) operator new(12);
     s32 s, e;
@@ -994,13 +982,7 @@ extern "C" s32 func_0002CDCC(s32 *out, void *name) {
     delete (char *) o;
     return -5;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002CDCC);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 sceKernelDeleteSema(s32);
 extern "C" s32 sceKernelDeleteEventFlag(s32);
 extern "C" s32 func_0002D374(PsLL *, s32);
@@ -1447,8 +1429,87 @@ extern "C" s32 func_0002D914(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002F06C);
+#if FW_VERSION == 103
+extern "C" s32 sceKernelWakeupThread(s32);
 
+extern "C" s32 func_0002F06C(s32 arg0) {
+    s32 x;
+    s32 obj = func_0002D4DC(arg0, (s32) &x);
+    s32 r;
+    if (obj != 0) {
+        if (*(u8 *) (obj + 0x38) == 0) { r = -5; goto done; }
+        if (sceKernelResumeThread(*(s32 *) (obj + 0x34)) != 0) { r = -5; goto done; }
+        s32 err = sceKernelWakeupThread(*(s32 *) (obj + 0x34));
+        r = -5;
+        if (err != 0) goto done;
+        r = 0;
+    } else {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+        func_0002C76C((s32 *) "OSW_ER osw_task_release(long unsigned int)", D_0004432C, 0x10B, D_00044388);
+#else
+        func_0002C76C((s32 *) "OSW_ER osw_task_release(long unsigned int)", D_0004432C, 0x109, D_00044388);
+#endif
+        r = 0;
+    }
+    done:
+    return r;
+}
+#endif
+
+#if FW_VERSION == 150
+extern "C" s32 sceKernelWakeupThread(s32);
+
+extern "C" s32 func_0002F06C(s32 arg0) {
+    s32 x;
+    s32 obj = func_0002D4DC(arg0, (s32) &x);
+    s32 r;
+    if (obj != 0) {
+        if (*(u8 *) (obj + 0x38) == 0) { r = -5; goto done; }
+        if (sceKernelResumeThread(*(s32 *) (obj + 0x34)) != 0) { r = -5; goto done; }
+        s32 err = sceKernelWakeupThread(*(s32 *) (obj + 0x34));
+        r = -5;
+        if (err != 0) goto done;
+        r = 0;
+    } else {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+        func_0002C76C((s32 *) "OSW_ER osw_task_release(long unsigned int)", D_0004432C, 0x10B, D_00044388);
+#else
+        func_0002C76C((s32 *) "OSW_ER osw_task_release(long unsigned int)", D_0004432C, 0x109, D_00044388);
+#endif
+        r = 0;
+    }
+    done:
+    return r;
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" s32 sceKernelWakeupThread(s32);
+
+extern "C" s32 func_0002F06C(s32 arg0) {
+    s32 x;
+    s32 obj = func_0002D4DC(arg0, (s32) &x);
+    s32 r;
+    if (obj != 0) {
+        if (*(u8 *) (obj + 0x38) == 0) { r = -5; goto done; }
+        if (sceKernelResumeThread(*(s32 *) (obj + 0x34)) != 0) { r = -5; goto done; }
+        s32 err = sceKernelWakeupThread(*(s32 *) (obj + 0x34));
+        r = -5;
+        if (err != 0) goto done;
+        r = 0;
+    } else {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+        func_0002C76C((s32 *) "OSW_ER osw_task_release(long unsigned int)", D_0004432C, 0x10B, D_00044388);
+#else
+        func_0002C76C((s32 *) "OSW_ER osw_task_release(long unsigned int)", D_0004432C, 0x109, D_00044388);
+#endif
+        r = 0;
+    }
+    done:
+    return r;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0002DA3C(void) { sceKernelDelayThread(1); return 0; }
 #endif

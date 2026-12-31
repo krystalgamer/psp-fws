@@ -9,11 +9,62 @@
 void func_00035DEC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_00035860(arg0 - PAF_BASE_SIZE, arg1, arg2, arg3);
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern u8 D_00044EF0[];
+#endif
+
+#if FW_VERSION == 150
+extern u8 D_00044F00[];
+
+extern u8 D_00044F10[];
+
+extern u8 D_00044F20[];
+#endif
+
+#if FW_VERSION == 152
+extern u8 D_00044F00[];
+
+extern u8 D_00044F10[];
+
+extern u8 D_00044F20[];
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+Class_00044F70::Class_00044F70()
+    : Class_00043FD0((M2C_UNK)D_00044F00, (M2C_UNK)D_00044EF0),
+      m44((const char *)D_00044F10),
+      m88((const char *)D_00044F20) {
+    m6C = -1;
+    m5C = 0;
+#if FW_VERSION == 103
+    audible_103 = 1;
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+    m5E_103 = 0;
+    m5F_103 = 1;
+#endif
+    m70 = 0x8000;
+    m84 = &m80;
+    m74 = 0x8000;
+    m64 = 2;
+    m78 = 0x8000;
+    m5D = 0;
+    m3C = 0;
+    m60 = 0;
+    m80 = 0;
+    m7C = 0;
+    func_000369B0((s32)this, 0x800);
+}
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00035E08);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00035EE0);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 Class_00044F70::~Class_00044F70() {
     m64 = 2;
     sceKernelDelayThread(47000);
@@ -53,12 +104,78 @@ INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00039CD0);
 #if FW_VERSION == 103
 struct ListNodefunc_00038648 { u8 pad0[0x24]; ListNodefunc_00038648 *next; };
 struct ListOwnerfunc_00038648 { u8 pad0[0x88]; ListNodefunc_00038648 *head; };
+
 extern "C" void func_00038648(ListOwnerfunc_00038648 *owner) {
     for (ListNodefunc_00038648 *node = owner->head; node != 0; node = node->next) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00038668);
+extern "C" void vshVaudioOutputBlocking(s32 volume, void *data);
+
+void Class_00044F70::v4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
+    switch (type) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 8:
+    case 10:
+    default:
+        break;
+    case 7:
+        m44.Lock();
+        m44.Unlock();
+        break;
+    case 9:
+        m44.Lock();
+        if (m64 != 0) {
+            m44.Unlock();
+            return;
+        }
+        while (m80 != NULL) {
+            AvOutBlock *block = m80;
+            m80 = block->next;
+            if (m80 == NULL) {
+                m84 = &m80;
+            }
+            m44.Unlock();
+#if FW_VERSION == 103
+            vshVaudioOutputBlocking(audible_103 ? m70 : 0, block->data);
+#else
+            vshVaudioOutputBlocking(m70, block->data);
+#endif
+            m44.Lock();
+            if (m7C != NULL) {
+                m40->Post_00035A34((s32)m7C);
+            }
+            m7C = block;
+            if (m64 != 0) {
+                break;
+            }
+        }
+        if (m64 == 1) {
+            if (m80 != NULL) {
+                AvOutBlock *head = m80;
+                AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, false };
+                m88.Method_2BF9C((s32)&event);
+            }
+        } else if (m64 == 2) {
+            m84 = &m80;
+            m6C = -1;
+            m80 = NULL;
+            m7C = NULL;
+        } else if (m64 == 4) {
+            m64 = 1;
+        } else {
+            m64 = 3;
+        }
+        m44.Unlock();
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -95,9 +212,11 @@ INCLUDE_RODATA("nonmatchings/video_plugin_00036158", D_00044F10);
 INCLUDE_RODATA("nonmatchings/video_plugin_00036158", D_00044F20);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void vshVaudioOutputBlocking(s32 volume, void *data);
+#endif
 
+#if FW_VERSION < 201
 // symbol: func_0003616C
 #endif
 
@@ -132,7 +251,11 @@ void Class_00044F70::v4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
                 m84 = &m80;
             }
             m44.Unlock();
+#if FW_VERSION == 103
+            vshVaudioOutputBlocking(audible_103 ? m70 : 0, block->data);
+#else
             vshVaudioOutputBlocking(m70, block->data);
+#endif
             m44.Lock();
             if (m7C != NULL) {
                 m40->Post_00035A34((s32)m7C);

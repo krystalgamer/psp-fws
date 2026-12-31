@@ -217,7 +217,37 @@ struct Obj18D88 {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00018AAC);
+void Obj18AAC::Method_18AAC() {
+    WStr18AAC wdummy;
+    VStr18AAC fullPath;
+    if (this->dir != 0) {
+        func_0004105C(this->dir, 0);
+        u32 n = this->dir->count;
+        for (u32 i = 0; i < n; i++) {
+            func_000413A8((s32) this->dir, (s32) i, D_0004DFCC, 0x400);
+            fullPath = this->dir->getPath() + D_00063EF0 + VStr18AAC(D_0004DFCC) + D_00063EF4;
+            s32 type = func_00019744(fullPath.s.buf);
+            if (type == 0) {
+                func_000414F8((u8 *) this->dir, i, 0);
+            } else if (type == 1) {
+                func_000414F8((u8 *) this->dir, i, 1);
+            } else {
+                func_000414F8((u8 *) this->dir, i, 2);
+            }
+            u16 titleBuf[0x80];
+            u16 *titlePtr = 0;
+            if (func_00019844(titleBuf, 0x80) > 0) {
+                titlePtr = titleBuf;
+            }
+            s32 extra;
+            if (func_00019914(&extra) != 0) {
+                func_00041678((MsvChapterList *)(this->dir), i, extra);
+            }
+            func_0001E1E4((u8 *) this, titlePtr, (s32) i);
+        }
+    }
+    func_000189E4((VideoStateObj *)(this));
+}
 #endif
 
 #if FW_VERSION < 150
@@ -453,9 +483,7 @@ void func_00019404(VecHeader *arg0, void *arg1) {
     arg0->count = 0;
     arg0->capacity = 0;
 }
-#endif
 
-#if FW_VERSION < 201
 Arr_00019414::~Arr_00019414() {
     VArrElem *p = this->data;
 
@@ -1069,13 +1097,13 @@ s32 Obj_1FB04::Method_1FB04(Ev_1FB04 *ev) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_00003AA0(s32);
-extern "C" void func_0000399C(s32, s32);
+extern "C" void func_00003AA0(struct Obj464C *);
+extern "C" void func_0000399C(struct S3194 *);
 #endif
 
 #if FW_VERSION == 103
-extern "C" void func_000039B4(s32);
-extern "C" void func_000038B0(s32, s32);
+extern "C" void func_000039B4(struct Obj464C *);
+extern "C" void func_000038B0(struct S3194 *);
 #endif
 
 #if FW_VERSION < 201
@@ -1088,17 +1116,17 @@ void func_0001FC14(VideoStateObj *arg0) {
 
     } else if (func_00004B24(temp_v0) == 0) {
 #if FW_VERSION >= 150
-        func_00003AA0(arg0->unk0C);
+        func_00003AA0((struct Obj464C *) arg0->unk0C);
 #elif FW_VERSION >= 103
-        func_000039B4(arg0->unk0C);
+        func_000039B4((struct Obj464C *) arg0->unk0C);
 #else
         func_00003238(arg0->unk0C);
 #endif
     } else {
 #if FW_VERSION >= 150
-        func_0000399C(arg0->unk0C, 0);
+        ((void (*)(s32, s32))func_0000399C)(arg0->unk0C, 0);
 #elif FW_VERSION >= 103
-        func_000038B0(arg0->unk0C, 0);
+        ((void (*)(s32, s32))func_000038B0)(arg0->unk0C, 0);
 #else
         func_00003194(arg0->unk0C);
 #endif
@@ -1161,9 +1189,9 @@ void func_0001FCF4(VideoStateObj *arg0) {
         temp_v0_2 = func_00004B24(temp_v0);
         if (temp_v0_2 == 4) {
 #if FW_VERSION >= 150
-            ((void (*)(s32))func_0000399C)(arg0->unk0C);
+            func_0000399C((struct S3194 *) arg0->unk0C);
 #elif FW_VERSION >= 103
-            ((void (*)(s32))func_000038B0)(arg0->unk0C);
+            func_000038B0((struct S3194 *) arg0->unk0C);
 #else
             func_00003194(arg0->unk0C);
 #endif

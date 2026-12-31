@@ -325,9 +325,7 @@ s32 func_0002C4C8(s32 *arg0) {
     }
     return ((s32 (*)(s32))func_0003AFC4)((s32) arg0);
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_0002C500(struct Track3B020 *track, TrackInfo *out) {
     if (track == NULL) {
         return 4;
@@ -1041,7 +1039,6 @@ extern "C" s32 func_00013AF0(void *, u32, s32);
 #endif
 
 #if FW_VERSION == 152
-
 extern "C" s32 func_00013AF0(void *, u32, s32);
 #endif
 
@@ -1353,7 +1350,22 @@ s32 func_0003A3E4(void **arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 280
+#if FW_VERSION == 152
+struct Sub3A404 {
+    u8 pad0[0xCC];
+    s32 unkCC;
+    u8 padD0[0xC];
+    u16 unkDC;
+    u16 padDE;
+    s32 *unkE0;
+};
+
+struct Obj3A404 {
+    Sub3A404 *unk0;
+};
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0003A404);
 #endif
 
@@ -1367,7 +1379,44 @@ struct Sub3A404 {
     s32 *unkE0;
 };
 
+struct Obj3A404 {
+    Sub3A404 *unk0;
+};
+#endif
 
+#if FW_VERSION == 150
+struct Sub3A404 {
+    u8 pad0[0xCC];
+    s32 unkCC;
+    u8 padD0[0xC];
+    u16 unkDC;
+    u16 padDE;
+    s32 *unkE0;
+};
+
+struct Obj3A404 {
+    Sub3A404 *unk0;
+};
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 func_0003A404(void *a0, s32 arg1, s32 *arg2) {
+    Sub3A404 *s = ((Obj3A404 *)a0)->unk0;
+    if (s->unkCC == 0) {
+        return 0x2003;
+    }
+    *arg2 = 0;
+    for (u32 i = 0; i < s->unkDC; i++) {
+        if (s->unkE0[i] == arg1) {
+            *arg2 = 1;
+            break;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
 struct Entry2D440 {
     s32 f0;
     s32 f4;
@@ -1453,16 +1502,6 @@ extern "C" s32 func_0002D440(Obj2D440 **arg0, u32 arg1, u32 arg2, u16 *arg3) {
 #endif
 
 #if FW_VERSION == 150
-struct Sub3A404 {
-    u8 pad0[0xCC];
-    s32 unkCC;
-    u8 padD0[0xC];
-    u16 unkDC;
-    u16 padDE;
-    s32 *unkE0;
-};
-
-
 struct Entry2D440 {
     s32 f0;
     s32 f4;
@@ -1548,17 +1587,6 @@ extern "C" s32 func_0002D440(Obj2D440 **arg0, u32 arg1, u32 arg2, u16 *arg3) {
 #endif
 
 #if FW_VERSION == 152
-
-struct Sub3A404 {
-    u8 pad0[0xCC];
-    s32 unkCC;
-    u8 padD0[0xC];
-    u16 unkDC;
-    u16 padDE;
-    s32 *unkE0;
-};
-
-
 struct Entry2D440 {
     s32 f0;
     s32 f4;

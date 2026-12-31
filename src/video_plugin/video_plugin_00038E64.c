@@ -405,7 +405,7 @@ void func_0003A01C(s32 arg0) {
 }
 
 struct Obj3A028 {
-    u8 pad0[0x128];
+    u8 pad0[0x128 + PER_FW(0, 4, -0xC, -0xC)];
     s32 a128[9];
     s32 a14C[8];
     s32 a16C[32];
@@ -415,6 +415,8 @@ struct Obj3A028 {
     s32 a4B0[32];
     u8 pad530[0x234];
     u8 b764;
+    u8 pad765[0x2C3 + PER_FW(0, 0, 0xF4, 0xF4)];
+    u8 evA2C_103[4];
 };
 #endif
 
@@ -428,6 +430,11 @@ extern "C" void func_0003A028(struct Obj3A028 *obj) {
         for (u32 i = 0; i < 8; i++) { if (obj->a490[i] == 0) break; }
         for (u32 i = 0; i < 32; i++) { if (obj->a4B0[i] == 0) break; }
     }
+#if FW_VERSION == 103
+    func_00041B1C((s32) obj->evA2C_103);
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+    ((void (*)(s32)) func_000439F8)((s32) obj->evA2C_103);
+#endif
 }
 
 INCLUDE_RODATA("nonmatchings/video_plugin_00038E64", D_00044F58);
@@ -628,7 +635,21 @@ extern "C" s32 func_0003A110(struct Obj3A110 *obj, s32 cmd, s32 arg2, s32 arg3) 
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E594);
+extern "C" void func_0003E594(struct Obj3A028 *obj) {
+    for (u32 i = 0; i < 9; i++) { if (obj->a128[i] == 0) break; }
+    for (u32 i = 0; i < 8; i++) { if (obj->a14C[i] == 0) break; }
+    for (u32 i = 0; i < 32; i++) { if (obj->a16C[i] == 0) break; }
+    if (obj->b764 != 0) {
+        for (u32 i = 0; i < 9; i++) { if (obj->a46C[i] == 0) break; }
+        for (u32 i = 0; i < 8; i++) { if (obj->a490[i] == 0) break; }
+        for (u32 i = 0; i < 32; i++) { if (obj->a4B0[i] == 0) break; }
+    }
+#if FW_VERSION == 103
+    func_00041B1C((s32) obj->evA2C_103);
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+    ((void (*)(s32)) func_000439F8)((s32) obj->evA2C_103);
+#endif
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A110);
 
@@ -1350,7 +1371,11 @@ s32 func_0003F410(VideoStateObj *arg0, s32 arg1) {
 }
 
 s32 func_0003F41C(VideoStateObj *arg0, s32 arg1) {
+#if FW_VERSION == 103
+    arg0->unkE0 = arg1;
+#else
     arg0->unkD0 = arg1;
+#endif
     return 0;
 }
 
@@ -1439,7 +1464,11 @@ s32 func_0003F7E0(VideoCoreState *arg0, s32 arg1) {
 }
 
 s32 func_0003F7EC(VideoStateObj *arg0, s32 arg1) {
+#if FW_VERSION == 103
+    arg0->unk9C = arg1;
+#else
     arg0->unk74 = arg1;
+#endif
     return 0;
 }
 
@@ -1748,7 +1777,21 @@ struct Obj3A8F8 {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003CBF8);
+extern "C" void func_0003CBF8(struct Obj3A028 *obj) {
+    for (u32 i = 0; i < 9; i++) { if (obj->a128[i] == 0) break; }
+    for (u32 i = 0; i < 8; i++) { if (obj->a14C[i] == 0) break; }
+    for (u32 i = 0; i < 32; i++) { if (obj->a16C[i] == 0) break; }
+    if (obj->b764 != 0) {
+        for (u32 i = 0; i < 9; i++) { if (obj->a46C[i] == 0) break; }
+        for (u32 i = 0; i < 8; i++) { if (obj->a490[i] == 0) break; }
+        for (u32 i = 0; i < 32; i++) { if (obj->a4B0[i] == 0) break; }
+    }
+#if FW_VERSION == 103
+    func_00041B1C((s32) obj->evA2C_103);
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+    ((void (*)(s32)) func_000439F8)((s32) obj->evA2C_103);
+#endif
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003A110);
 
@@ -2028,7 +2071,7 @@ struct Entry28C {
     s32 f4;
 };
 struct Obj3AE08 {
-    u8 pad0[0x16C];
+    u8 pad0[0x16C + PER_FW(0, -0xC, -0xC, -0xC)];
     s32 arr16C[72];
     Entry28C entries28C[41];
     u8 pad3D4[4];
@@ -2053,7 +2096,11 @@ s32 Obj3AE08::Method_3AE08(Out3AC80 *out) {
     } else {
         s32 i = 0;
         if (curIdx2 != -1) {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            i = (curIdx2 + 1) & 0x1F;
+#else
             i = curIdx2 + 1;
+#endif
             if (arr16C[i] == 0) {
                 i = 0;
             }
@@ -2320,7 +2367,14 @@ s32 func_0003B37C(VideoStateObj *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003DDE4);
+s32 func_0003DDE4(VideoStateObj *arg0, s32 arg1) {
+#if FW_VERSION == 103
+    arg0->unkE0 = arg1;
+#else
+    arg0->unkD0 = arg1;
+#endif
+    return 0;
+}
 
 extern "C" s32 func_0003B00C(VidQueOwner_68 *owner, s32 arg) {
     CMsg msg;
@@ -2511,7 +2565,11 @@ s32 Obj3B394::Method_3B394(s32 seq) {
     m770 = sceIoOpen(cur.path, 1, 0x1B6);
     if (m770 <= 0) return -1;
     m784 = false;
+#if FW_VERSION == 103
+    func_0003ECCC((IoWorker3ECCC *)mA1C, m770);
+#else
     func_0003ECCC((VideoStateObj *)mA1C, m770);
+#endif
     func_0003ED1C((VidIoWorker *) mA1C, cur.start, cur.end - cur.start, -1);
     m774 = 2;
     return 0;
@@ -2545,7 +2603,11 @@ s32 Obj3B394::Method_3B624() {
             next.valid = false;
             return 0;
         }
+#if FW_VERSION == 103
+        func_0003ECCC((IoWorker3ECCC *)mA1C, m770);
+#else
         func_0003ECCC((VideoStateObj *)mA1C, m770);
+#endif
     } else {
         func_0003D9A4((Obj3D9A4 *)this, (Param3D9A4 *)&next);
     }
@@ -2593,7 +2655,14 @@ s32 func_0003F7E0(VideoCoreState *arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E1C8);
+s32 func_0003E1C8(VideoStateObj *arg0, s32 arg1) {
+#if FW_VERSION == 103
+    arg0->unk9C = arg1;
+#else
+    arg0->unk74 = arg1;
+#endif
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003B394);
 
@@ -4413,8 +4482,8 @@ extern "C" bool func_0003FDF0(EngineState *st) {
     return false;
 }
 
-extern "C" s32 func_00040E34(EngineState *, s32, s32);
-extern "C" s32 func_00041288(EngineState *, s32, s32);
+extern "C" s32 func_00040E34(struct Obj3CB64 *, s32, s32);
+extern "C" s32 func_00041288(struct Obj3CB64 *, s32, s32);
 extern "C" s32 func_00040D30(EngineState *, s32, s32);
 
 extern "C" bool func_0003FE60(EngineState *st) {
@@ -4426,10 +4495,10 @@ extern "C" bool func_0003FE60(EngineState *st) {
     case 1:
         break;
     case 2:
-        err = func_00041288(st, st->cmd, st->cmdArg);
+        err = func_00041288((struct Obj3CB64 *) st, st->cmd, st->cmdArg);
         break;
     case 3:
-        err = func_00040E34(st, st->cmd, st->cmdArg);
+        err = func_00040E34((struct Obj3CB64 *) st, st->cmd, st->cmdArg);
         break;
     }
     return err == 0;
@@ -5118,18 +5187,9 @@ s32 func_0003F154(s32 arg0) {
     func_0002CBA8(*(s32 *)(arg0 + 4), &sp);
     return sp;
 }
+#endif
 
-struct PrimHolder { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; paf::PhSPrim prim; 
- void draw(paf::PhWidget *w) {
-    if (__builtin_expect(w != 0, 0)) {
-        vec4 v = w->color;
-        v.w *= w->metaAlpha;
-        prim.Render(w, v);
-    }
- }
- void DrawSelf();
-};
-
+#if FW_VERSION < 150
 void PrimHolder::DrawSelf() { draw(w); }
 #endif
 
@@ -5248,17 +5308,6 @@ struct Req3D364 {
     bool b24;
 };
 
-struct PrimHolder { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; paf::PhSPrim prim; 
- void draw(paf::PhWidget *w) {
-    if (__builtin_expect(w != 0, 0)) {
-        vec4 v = w->color;
-        v.w *= w->metaAlpha;
-        prim.Render(w, v);
-    }
- }
- void DrawSelf();
-};
-
 void PrimHolder::DrawSelf() { draw(w); }
 #endif
 
@@ -5371,22 +5420,7 @@ struct Req3D364 {
     bool b24;
 };
 
-struct PrimHolder { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; paf::PhSPrim prim; 
- void draw(paf::PhWidget *w) {
-    if (__builtin_expect(w != 0, 0)) {
-        vec4 v = w->color;
-        v.w *= w->metaAlpha;
-        prim.Render(w, v);
-    }
- }
- void DrawSelf();
-};
-
 void PrimHolder::DrawSelf() { draw(w); }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003F178);
 #endif
 
 #if FW_VERSION < 201
