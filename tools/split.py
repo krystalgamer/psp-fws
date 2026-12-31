@@ -217,6 +217,16 @@ def fix_ld_script(ld_path: Path, config_path: Path):
     if drop:
         text = text.replace("SECTIONS\n{\n", "SECTIONS\n{\n    /DISCARD/ :\n    {\n"
                             + "".join(f"        *(.text.{d});\n" for d in sorted(drop)) + "    }\n", 1)
+    # a unit marked `/* vtables: last */` or `/* vtables[VERS]: last */`: its COMDAT vtables (.gnu.linkonce.r.*) follow its
+    # constant pools, as in the object (.rodata, .rodata.cst4/.cst8, .gnu.linkonce.r.*). The space in "(.rodata )" keeps the
+    # next substitution off the line.
+    def vtables_last(m):
+        src = Path(re.sub(r"^tmp/build/[^/]+/", "", m[2])).with_suffix("")
+        if src.suffix == ".c" and src.exists() and cc_of._pick(src.read_text(), "vtables", r"first|last",
+                                                               int(ver_m[1]) if ver_m else -1, "first") == "last":
+            return f"{m[1]}{m[2]}(.rodata );{m[3]}\n{m[1]}{m[2]}(.gnu.linkonce.r.*);"
+        return m[0]
+    text = re.sub(r"^(\s*)(\S+\.c\.o)\(\.rodata\);((?:\n\s*\S+\.c\.o\(\.rodata\.cst[48]\);)+)", vtables_last, text, flags=re.M)
     text = re.sub(r"^(\s*\S+\.c\.o)\(\.rodata\);", r"\1(.rodata .gnu.linkonce.r.*);", text, flags=re.M)
     text = re.sub(r"^(\s*\S+\.c\.o)\(\.data\);", r"\1(.data .gnu.linkonce.d.*);", text, flags=re.M)
     # PRX parts are packed at their real file offsets (gaps are prxpad).
