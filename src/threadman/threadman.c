@@ -14599,7 +14599,143 @@ s32 sceKernelGetThreadmanIdList(s32 type, SceUID *readbuf, s32 readbufsize, s32 
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceKernelGetThreadmanIdList(s32 type, SceUID *readbuf, s32 readbufsize, s32 *idcount) {
+    SceSysmemUidCB *cb;
+    SceSysmemUidCB *uid;
+    SceSysmemUidCB *uidType;
+    SceThreadQueue *q;
+    SceThread *th;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+    s32 intr;
+    s32 count;
+    s32 total;
+
+    if (!k1DynBufOk(readbuf, readbufsize * sizeof(SceUID)) || !k1StaBufOk(idcount, sizeof(s32))) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+
+    intr = sceKernelCpuSuspendIntr();
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x8A, ra, 4, type, readbuf, readbufsize, idcount);
+    }
+
+    if ((u32)(type - 1) < 0x3F) {
+        switch (type) {
+        case 1:
+            uidType = g_threadmanInfo.uidThreadType;
+            break;
+        case 2:
+            uidType = g_threadmanInfo.uidSemaType;
+            break;
+        case 3:
+            uidType = g_threadmanInfo.uidEventFlagType;
+            break;
+        case 4:
+            uidType = g_threadmanInfo.uidMbxType;
+            break;
+        case 5:
+            uidType = g_threadmanInfo.uidVplType;
+            break;
+        case 6:
+            uidType = g_threadmanInfo.uidFplType;
+            break;
+        case 7:
+            uidType = g_threadmanInfo.uidMsgPipeType;
+            break;
+        case 8:
+            uidType = g_threadmanInfo.uidCallbackType;
+            break;
+        case 9:
+            uidType = g_threadmanInfo.uidThreadEventHandlerType;
+            break;
+        case 10:
+            uidType = g_threadmanInfo.uidAlarmType;
+            break;
+        case 11:
+            uidType = g_threadmanInfo.uidVTimerType;
+            break;
+        default:
+            goto err_type;
+        }
+
+        count = 0;
+        total = 0;
+        for (uid = uidType->PARENT0; uid != uidType; uid = uid->PARENT0) {
+            if (uidType == g_threadmanInfo.uidThreadType) {
+                SceThread *t = UID_CB_TO_DATA(uid, uidType, SceThread);
+                if (t == g_threadmanInfo.idleThread || t == g_threadmanInfo.cleanerThread) {
+                    continue;
+                }
+            }
+            if (!k1IsUserMode() || (u8)uid->attr != 0) {
+                if (count < readbufsize) {
+                    *readbuf++ = uid->uid;
+                    count++;
+                }
+                total++;
+            }
+        }
+    } else {
+        switch (type) {
+        case 0x40:
+            q = &g_threadmanInfo.sleepingThreads;
+            break;
+        case 0x41:
+            q = &g_threadmanInfo.delayedThreads;
+            break;
+        case 0x42:
+            q = &g_threadmanInfo.suspendedThreads;
+            break;
+        case 0x43:
+            q = &g_threadmanInfo.dormantThreads;
+            break;
+        default:
+            if (sceKernelGetUIDcontrolBlock(type, &uid) != 0) {
+                goto err_type;
+            }
+            if (!sceKernelIsKindOf(uid, g_threadmanInfo.uidWaitQType)) {
+            err_type:
+                sceKernelCpuResumeIntr(intr);
+                setK1(oldK1);
+                return 0x800201BB;
+            }
+            cb = uid;
+            if (k1IsUserMode() && !(cb->attr & 1)) {
+                sceKernelCpuResumeIntr(intr);
+                setK1(oldK1);
+                return 0x800200D1;
+            }
+            q = &UID_CB_TO_DATA(uid, g_threadmanInfo.uidWaitQType, SceWaitQ)->waitQueue;
+            break;
+        }
+
+        count = 0;
+        total = 0;
+        for (th = q->next; th != (SceThread *)q; th = th->next) {
+            SceSysmemUidCB *tcb = (SceSysmemUidCB *)((u8 *)th - g_threadmanInfo.uidThreadType->size * 4);
+            if (!k1IsUserMode() || (u8)tcb->attr != 0) {
+                if (count < readbufsize) {
+                    *readbuf++ = th->uid;
+                    count++;
+                }
+                total++;
+            }
+        }
+    }
+
+    sceKernelCpuResumeIntr(intr);
+    if (idcount != NULL) {
+        *idcount = total;
+    }
+    setK1(oldK1);
+    return count;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", sceKernelGetThreadmanIdList);
 #endif
 
@@ -14910,7 +15046,22 @@ void *sceKernelReferThreadProfiler(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION == 150
+void *sceKernelReferThreadProfiler(void) {
+    u32 base = 0x40000000;
+    u32 addr = 0xBC400000;
+
+    if (sceKernelIsIntrContext() != 0 || __builtin_expect(g_threadmanInfo.profilerMode != 1, 0)) {
+        return NULL;
+    }
+    if (g_threadmanInfo.currentThread->profiler != NULL) {
+        return (void *)__builtin_allegrex_ins(base, addr, 0, 29);
+    }
+    return NULL;
+}
+#endif
+
+#if FW_VERSION >= 151 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", sceKernelReferThreadProfiler);
 #endif
 
