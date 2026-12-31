@@ -1,5 +1,5 @@
-/* compiler[150]: 1.6.1 */
-/* cflags[150]: -O2 -frename-registers */
+/* compiler[150]: 1.5.1 */
+/* cflags[150]: -O2 -frename-registers -fno-merge-constants */
 /* SDK libwave.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/spaceinvaders/libwave.c */
 #include "common.h"
 
@@ -39,8 +39,8 @@ typedef struct {
 
 extern volatile int D_00120EF8;
 extern volatile int D_00120EFC;
-extern char D_003523DC[];
-extern char D_0035244C[];
+extern char D_00120F00[];
+extern char D_00120F70[];
 extern SceWaveVoice D_00106A98[8];
 extern SceWaveVoice D_00134584[8];
 extern SceWaveMain D_00122240;
@@ -103,7 +103,6 @@ int sceWaveAudioSetFormat(unsigned int ch, int format);
 int sceWaveAudioGetRestSample(unsigned int ch);
 int func_000E6A74(int prio);
 int func_000F9824(short *dst, unsigned char *vag, int *hist1, int *hist2);
-void func_000FA11C(int ch, char *out_, void *src_);
 
 
 
@@ -134,7 +133,7 @@ static int func_000E6C54(char *buf);
 int func_000F9824(short *dst, unsigned char *vag, int *hist1, int *hist2);
 static void func_000F9968(int ch, void *buf);
 static void func_000F9C04(int ch, void *buf);
-void func_000FA11C(int ch, char *dst, void *src);
+static void func_000FA11C(int ch, short *out, short *src);
 typedef int (*SceWaveCallback)(int ch, void *buf, int size, int arg);
 
 
@@ -159,7 +158,20 @@ s32 func_000E5F94(s32 no, s32 handler, s32 arg) {
 INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000E5F94);
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000F8F1C);
+int func_000F8F1C(void)
+{
+	if (D_00120EF8 != 0)
+		return 0x80440001;
+	D_00122250 = D_00120F00;
+	D_001347F0 = D_00120F70;
+	wclr(D_00106A98, sizeof(D_00106A98));
+	wclr(D_00134584, sizeof(D_00134584));
+	D_00122240.ch = sceAudioChReserve(-1, 0x1c0, 0);
+	if (D_00122240.ch < 0)
+		return 0x80440001;
+	D_00120EF8 = 1;
+	return 0;
+}
 
 struct E4C { u8 pad0[0x18]; u32 flags; s32 f1C; u8 pad1[0x4C - 0x20]; };
 
@@ -305,9 +317,38 @@ int func_000F8C84(unsigned int ch)
 	return D_00106A98[ch].stat;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000F8CB8);
-
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000E6658);
+int func_000F8CB8(unsigned int ch, int left, int right)
+{
+	if (ch >= 8)
+		return 0x80440005;
+	if (left < 0 || left >= 128)
+		return 0x8044000A;
+	if (right < 0 || right >= 128)
+		return 0x8044000A;
+	if (D_00106A98[ch].data == NULL && !(D_00106A98[ch].flags & 0x400))
+		return 0x80440006;
+	if (D_00106A98[ch].stat != 0) {
+		D_00106A98[ch].flags |= 0x110000;
+		D_00134584[ch].stat = 1;
+		D_00134584[ch].vol_l = left * 0x1000 / 127;
+		D_00134584[ch].vol_r = right * 0x1000 / 127;
+		D_00134584[ch].pos = 0;
+		D_00134584[ch].unk30 = 0;
+		D_00134584[ch].unk34 = 0;
+		D_00134584[ch].unk28 = 0;
+		D_00134584[ch].unk2C = 0;
+	} else {
+		D_00106A98[ch].stat = 1;
+		D_00106A98[ch].vol_l = left * 0x1000 / 127;
+		D_00106A98[ch].vol_r = right * 0x1000 / 127;
+		D_00106A98[ch].pos = 0;
+		D_00106A98[ch].unk30 = 0;
+		D_00106A98[ch].unk34 = 0;
+		D_00106A98[ch].unk28 = 0;
+		D_00106A98[ch].unk2C = 0;
+	}
+	return 0;
+}
 
 int func_000F8E24(unsigned int ch, unsigned int left, unsigned int right)
 {
@@ -392,7 +433,16 @@ int func_000F90D8(void)
 	return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000F91D8);
+int func_000F91D8(void)
+{
+	if (D_00120EF8 != 1)
+		return 0x80440002;
+	sceAudioChRelease(D_00122240.ch);
+	D_001347F0 = NULL;
+	D_00122250 = NULL;
+	D_00120EF8 = 0;
+	return 0;
+}
 
 int func_000F938C(unsigned int ch, int mode)
 {
@@ -432,7 +482,26 @@ void func_000E6A3C(void)
 		func_000E6764(i);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000E6A74);
+int func_000E6A74(int prio)
+{
+	struct {
+		int size;
+		int stackMpid;
+	} opt;
+
+	D_00120EFC = 0;
+	opt.size = 8;
+	opt.stackMpid = 5;
+	D_00122240.thid = sceKernelCreateThread("SceWaveUtility", func_000E6B38, prio, 0x1000, 0, &opt);
+	if (D_00122240.thid < 0)
+		return 0x80440003;
+	D_00122240.prio = prio;
+	if (sceKernelStartThread(D_00122240.thid, sizeof(SceWaveMain), &D_00122240) != 0)
+		return 0x80440003;
+	sceKernelDelayThread(10000);
+	D_00120EF8 = 3;
+	return 0;
+}
 
 static int func_000E6B38(unsigned int args, void *argp)
 {
@@ -486,12 +555,50 @@ static int func_000E6C54(char *buf)
 				}
 			}
 		}
-		func_000FA11C(ch, buf, D_00122250);
+		func_000FA11C(ch, (short *)buf, (short *)D_00122250);
 	}
 	return n;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000F9824);
+extern const signed char D_0010D62C[2][5];
+
+int func_000F9824(short *dst, unsigned char *vag, int *hist1, int *hist2)
+{
+	short *out;
+	int predict, shift, flags;
+	int s1, s2, f0, f1, i, k;
+	int d0, d1;
+
+	k = 2;
+	flags = vag[0];
+	predict = flags >> 4;
+	shift = flags & 0xF;
+	flags = vag[1];
+	s1 = *hist1;
+	s2 = *hist2;
+	f0 = D_0010D62C[0][predict];
+	f1 = D_0010D62C[1][predict];
+	if (flags == 7)
+		return flags;
+	out = dst;
+	for (i = 0; i < 14; i++) {
+		signed char b = vag[k++];
+
+		d0 = (((b << 28) >> (shift + 10)) + (s1 * f0 + s2 * f1)) >> 6;
+		if (d0 > 32767) d0 = 32767;
+		if (d0 < -32768) d0 = -32768;
+		d1 = (((b & ~0xF) << (14 - shift)) + (d0 * f0 + s1 * f1)) >> 6;
+		if (d1 > 32767) d1 = 32767;
+		if (d1 < -32768) d1 = -32768;
+		*out++ = d0;
+		*out++ = d1;
+		s2 = d0;
+		s1 = d1;
+	}
+	*hist1 = s1;
+	*hist2 = s2;
+	return flags;
+}
 
 static void func_000F9968(int ch, void *dst)
 {
@@ -663,7 +770,78 @@ static void func_000F9C04(int ch, void *dst)
 	}
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", func_000FA11C);
+static void func_000FA11C(int ch, short *out, short *src)
+{
+	int i;
+	int l, r, x;
+
+	for (i = 0; i < 28; i++) {
+		if (D_00106A98[ch].flags & 0x100000) {
+			D_00106A98[ch].unk38 = (D_00106A98[ch].unk3C - D_00106A98[ch].unk40) * 127 / D_00106A98[ch].unk3C;
+			if (D_00106A98[ch].unk38 < 0)
+				D_00106A98[ch].unk38 = 0;
+			D_00106A98[ch].unk40++;
+			if (D_00106A98[ch].unk40 >= D_00106A98[ch].unk3C) {
+				D_00106A98[ch].flags &= ~0x100000;
+				D_00106A98[ch].unk40 = 0;
+				if (D_00106A98[ch].flags & 0x10000) {
+					D_00106A98[ch].flags &= ~0x10000;
+					D_00106A98[ch].stat = D_00134584[ch].stat;
+					D_00106A98[ch].pos = D_00134584[ch].pos;
+					D_00106A98[ch].vol_l = D_00134584[ch].vol_l;
+					D_00106A98[ch].vol_r = D_00134584[ch].vol_r;
+					D_00106A98[ch].unk30 = D_00134584[ch].unk30;
+					D_00106A98[ch].unk34 = D_00134584[ch].unk34;
+					D_00106A98[ch].unk28 = D_00134584[ch].unk28;
+					D_00106A98[ch].unk2C = D_00134584[ch].unk2C;
+				} else if (D_00106A98[ch].flags & 0x20000) {
+					D_00106A98[ch].flags &= ~0x20000;
+					D_00106A98[ch].stat = D_00134584[ch].stat;
+					D_00106A98[ch].pos = D_00134584[ch].pos;
+					D_00106A98[ch].unk30 = D_00134584[ch].unk30;
+					D_00106A98[ch].unk34 = D_00134584[ch].unk34;
+					D_00106A98[ch].unk28 = D_00134584[ch].unk28;
+					D_00106A98[ch].unk2C = D_00134584[ch].unk2C;
+				} else if (D_00106A98[ch].flags & 0x40000) {
+					D_00106A98[ch].flags &= ~0x40000;
+					D_00106A98[ch].stat = D_00134584[ch].stat;
+				}
+			}
+		} else {
+			D_00106A98[ch].unk38 = 127;
+		}
+		if (!(D_00106A98[ch].flags & 0x100)) {
+			l = D_00106A98[ch].vol_l * D_00106A98[ch].unk38 / 127;
+			r = D_00106A98[ch].vol_r * D_00106A98[ch].unk38 / 127;
+			l = l * src[i] / 4096;
+			r = r * src[i] / 4096;
+		} else if (!(D_00106A98[ch].flags & 0x200)) {
+			l = D_00106A98[ch].vol_l * D_00106A98[ch].unk38 / 127;
+			r = D_00106A98[ch].vol_r * D_00106A98[ch].unk38 / 127;
+			l = l * src[i] / 4096;
+			r = r * src[i] / 4096;
+		} else {
+			l = D_00106A98[ch].vol_l * D_00106A98[ch].unk38 / 127;
+			r = D_00106A98[ch].vol_r * D_00106A98[ch].unk38 / 127;
+			l = l * src[i * 2] / 4096;
+			r = r * src[i * 2 + 1] / 4096;
+		}
+		x = out[i * 2];
+		x += l;
+		if (x > 32767)
+			x = 32767;
+		if (x < -32768)
+			x = -32768;
+		out[i * 2] = x;
+		x = out[i * 2 + 1];
+		x += r;
+		if (x > 32767)
+			x = 32767;
+		if (x < -32768)
+			x = -32768;
+		out[i * 2 + 1] = x;
+	}
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_0E5F94", sceRegExit);
 

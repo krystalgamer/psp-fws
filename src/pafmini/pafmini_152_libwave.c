@@ -1,5 +1,5 @@
 /* compiler[152]: 1.6.1 */
-/* cflags[152]: -O2 -frename-registers */
+/* cflags[152]: -O2 -frename-registers -fno-merge-constants */
 /* SDK libwave.o (cc1 1.6.1), after psp-compiler-ground decomp_src/psp184/spaceinvaders/libwave.c */
 #include "common.h"
 
@@ -39,8 +39,8 @@ typedef struct {
 
 extern volatile int D_00120EF8;
 extern volatile int D_00120EFC;
-extern char D_003523DC[];
-extern char D_0035244C[];
+extern char D_00120F00[];
+extern char D_00120F70[];
 extern SceWaveVoice D_00106A98[8];
 extern SceWaveVoice D_00134584[8];
 extern SceWaveMain D_00122240;
@@ -139,13 +139,105 @@ typedef int (*SceWaveCallback)(int ch, void *buf, int size, int arg);
 
 extern const signed char D_000F907C[2][5];
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libwave", func_000E5F94);
+s32 sceKernelRegisterSubIntrHandler(s32 intno, s32 no, void *handler, void *arg);
+s32 sceKernelEnableSubIntr(s32 intno, s32 no);
+s32 sceKernelReleaseSubIntrHandler(s32 intno, s32 no);
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libwave", func_000F8F1C);
+s32 func_000E5F94(s32 no, s32 handler, s32 arg) {
+    if (handler != 0) {
+        if (sceKernelRegisterSubIntrHandler(0x1E, no, (void *)handler, (void *)arg) >= 0) {
+            sceKernelEnableSubIntr(0x1E, no);
+        }
+    } else {
+        sceKernelReleaseSubIntrHandler(0x1E, no);
+    }
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libwave", func_000F89D0);
+int func_000F8F1C(void)
+{
+	if (D_00120EF8 != 0)
+		return 0x80440001;
+	D_00122250 = D_00120F00;
+	D_001347F0 = D_00120F70;
+	wclr(D_00106A98, sizeof(D_00106A98));
+	wclr(D_00134584, sizeof(D_00134584));
+	D_00122240.ch = sceAudioChReserve(-1, 0x1c0, 0);
+	if (D_00122240.ch < 0)
+		return 0x80440001;
+	D_00120EF8 = 1;
+	return 0;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libwave", func_000E623C);
+int func_000F89D0(unsigned int ch, void *data, int size, int flags)
+{
+	SceWaveVoice *v;
+
+	if (ch >= 8)
+		return 0x80440005;
+	if ((unsigned int)size > 0x1800000)
+		return 0x80440007;
+	if (func_000F8C84(ch) != 0)
+		return 0x80440009;
+	if (!(flags & 0x400)) {
+		if (data == NULL)
+			return 0x80440006;
+		if (size <= 0)
+			return 0x80440007;
+		v = &D_00106A98[ch];
+		v->data = data;
+		v->size = size;
+		v->flags = flags;
+		v->pos = 0;
+		v->stat = 0;
+		v->vol_l = 0x1000;
+		v->vol_r = 0x1000;
+		v->unk3C = 0x70;
+		v->unk30 = 0;
+		v->unk34 = 0;
+		v->unk28 = 0;
+		v->unk2C = 0;
+		v->unk24 = 0;
+		v->unk10 = 0;
+		v->unk14 = 0;
+		v->unk40 = 0;
+	} else {
+		if (data != NULL)
+			return 0x80440006;
+		if (size != 0)
+			return 0x80440007;
+		v = &D_00106A98[ch];
+		v->data = data;
+		v->size = size;
+		v->flags = flags;
+		v->pos = 0;
+		v->stat = 0;
+		v->vol_l = 0x1000;
+		v->vol_r = 0x1000;
+		v->unk3C = 0x70;
+		v->unk30 = 0;
+		v->unk34 = 0;
+		v->unk28 = 0;
+		v->unk2C = 0;
+		v->unk24 = 0;
+		v->unk10 = 0;
+		v->unk14 = 0;
+		v->unk40 = 0;
+	}
+	return 0;
+}
+
+int func_000E623C(unsigned int ch, unsigned int left, unsigned int right)
+{
+	if (ch >= 8)
+		return 0x80440005;
+	if (left >= 128)
+		return 0x8044000A;
+	if (right >= 128)
+		return 0x8044000A;
+	D_00106A98[ch].vol_l = (int)(left << 12) / 127;
+	D_00106A98[ch].vol_r = (int)(right << 12) / 127;
+	return 0;
+}
 
 int func_000E62B4(unsigned int ch, int *left, int *right)
 {
@@ -218,11 +310,71 @@ int func_000F8C84(unsigned int ch)
 	return D_00106A98[ch].stat;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libwave", func_000F8CB8);
+int func_000F8CB8(unsigned int ch, int left, int right)
+{
+	if (ch >= 8)
+		return 0x80440005;
+	if (left < 0 || left >= 128)
+		return 0x8044000A;
+	if (right < 0 || right >= 128)
+		return 0x8044000A;
+	if (D_00106A98[ch].data == NULL && !(D_00106A98[ch].flags & 0x400))
+		return 0x80440006;
+	if (D_00106A98[ch].stat != 0) {
+		D_00106A98[ch].flags |= 0x110000;
+		D_00134584[ch].stat = 1;
+		D_00134584[ch].vol_l = left * 0x1000 / 127;
+		D_00134584[ch].vol_r = right * 0x1000 / 127;
+		D_00134584[ch].pos = 0;
+		D_00134584[ch].unk30 = 0;
+		D_00134584[ch].unk34 = 0;
+		D_00134584[ch].unk28 = 0;
+		D_00134584[ch].unk2C = 0;
+	} else {
+		D_00106A98[ch].stat = 1;
+		D_00106A98[ch].vol_l = left * 0x1000 / 127;
+		D_00106A98[ch].vol_r = right * 0x1000 / 127;
+		D_00106A98[ch].pos = 0;
+		D_00106A98[ch].unk30 = 0;
+		D_00106A98[ch].unk34 = 0;
+		D_00106A98[ch].unk28 = 0;
+		D_00106A98[ch].unk2C = 0;
+	}
+	return 0;
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libwave", func_000E6680);
-
-INCLUDE_ASM("nonmatchings/pafmini_152_libwave", func_000E6694);
+int func_000E6694(unsigned int ch, unsigned int left, unsigned int right)
+{
+	if (ch >= 8)
+		return 0x80440005;
+	if (left > 0x1000)
+		return 0x8044000A;
+	if (right > 0x1000)
+		return 0x8044000A;
+	if (D_00106A98[ch].data == NULL && !(D_00106A98[ch].flags & 0x400))
+		return 0x80440006;
+	if (D_00106A98[ch].stat != 0) {
+		D_00106A98[ch].flags |= 0x110000;
+		D_00134584[ch].stat = 1;
+		D_00134584[ch].vol_l = left;
+		D_00134584[ch].vol_r = right;
+		D_00134584[ch].pos = 0;
+		D_00134584[ch].unk30 = 0;
+		D_00134584[ch].unk34 = 0;
+		D_00134584[ch].unk28 = 0;
+		D_00134584[ch].unk2C = 0;
+	} else {
+		D_00106A98[ch].stat = 1;
+		D_00106A98[ch].vol_l = left;
+		D_00106A98[ch].vol_r = right;
+		D_00106A98[ch].pos = 0;
+		D_00106A98[ch].unk30 = 0;
+		D_00106A98[ch].unk34 = 0;
+		D_00106A98[ch].unk28 = 0;
+		D_00106A98[ch].unk2C = 0;
+	}
+	return 0;
+}
 
 int func_000E6764(unsigned int ch)
 {
@@ -274,7 +426,16 @@ int func_000F90D8(void)
 	return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libwave", func_000F91D8);
+int func_000F91D8(void)
+{
+	if (D_00120EF8 != 1)
+		return 0x80440002;
+	sceAudioChRelease(D_00122240.ch);
+	D_001347F0 = NULL;
+	D_00122250 = NULL;
+	D_00120EF8 = 0;
+	return 0;
+}
 
 int func_000F938C(unsigned int ch, int mode)
 {
@@ -314,7 +475,26 @@ void func_000E6A3C(void)
 		func_000E6764(i);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_152_libwave", func_000E6A74);
+int func_000E6A74(int prio)
+{
+	struct {
+		int size;
+		int stackMpid;
+	} opt;
+
+	D_00120EFC = 0;
+	opt.size = 8;
+	opt.stackMpid = 5;
+	D_00122240.thid = sceKernelCreateThread("SceWaveUtility", func_000E6B38, prio, 0x1000, 0, &opt);
+	if (D_00122240.thid < 0)
+		return 0x80440003;
+	D_00122240.prio = prio;
+	if (sceKernelStartThread(D_00122240.thid, sizeof(SceWaveMain), &D_00122240) != 0)
+		return 0x80440003;
+	sceKernelDelayThread(10000);
+	D_00120EF8 = 3;
+	return 0;
+}
 
 static int func_000E6B38(unsigned int args, void *argp)
 {
