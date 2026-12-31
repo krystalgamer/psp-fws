@@ -517,7 +517,7 @@ void func_000EBEEC(void);
 void func_000D1500(void);
 void func_000E4914(void);
 s32 func_000D33E0(void);
-s16 func_000D36D4(s16, s32);
+s16 func_000D36D4(s16, s32, s16);
 s32 func_000D554C(s16, s16, s16);
 extern u8 D_00163A5B[];
 extern s16 *D_00162530;
@@ -2107,7 +2107,68 @@ void func_000D34C8(void) {
     D_00162460.unkE2 = -1;
 }
 
+#if FW_VERSION < 200
+extern "C" s32 func_000D37E4(void);
+extern "C" s32 func_000D3840(s16, s16, s16);
+extern "C" s32 func_000D389C(s16, s16, s16, s16);
+extern "C" s32 func_000D2320(u16, s16);
+extern "C" s32 func_000D34E4(s16 a0) {
+    u8 key = ((u8 *)D_00162460.unk14)[0x32];
+    D_00162460.unkFC = 1;
+    D_00162460.unkDA = 0;
+    if (func_000D37E4() == -1) {
+        return -1;
+    }
+    s32 limit = *(s16 *)((u8 *)D_00162460.unkCC + D_00162460.unkFE * 8 + 4) / 4;
+    s16 cur = 1;
+    s16 i = 0;
+    u8 ch;
+    s16 next;
+    while (1) {
+        ch = D_00162460.unk15E0[i];
+        u16 *tbl1 = (u16 *)D_00162460.free_fn;
+        u16 *tbl2 = (u16 *)D_00162460.unk15D8;
+        next = (s16)(tbl1[cur * 2] + tbl2[ch]);
+        if (next >= limit) {
+            return -1;
+        }
+        s16 val = (s16)tbl1[next * 2 + 1];
+        if (func_000D3840(val, next, cur) == 0) {
+            if (ch == key) {
+                s32 r = func_000D389C(a0, val, next, cur);
+                if (r == 0) {
+                    return 0;
+                }
+                if (r == -2) {
+                    break;
+                }
+            }
+            return -1;
+        }
+        if ((s16)((u16 *)D_00162460.free_fn)[next * 2] < 0) {
+            break;
+        }
+        cur = next;
+        i++;
+    }
+    if (ch != key) {
+        D_00162460.unkDA = func_000D36D4(a0, 1, next);
+    }
+    if (func_000D2320(D_00162460.unkDA, a0) == -1) {
+        return -1;
+    }
+    s32 cmp = func_000CEBB0(&D_00162460.unk15E0[i + 1], &D_00162460.padE8[0]);
+    if (cmp == 1) {
+        return 0;
+    }
+    if (cmp == 0) {
+        D_00162460.unkFC = 0;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D34E4);
+#endif
 
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D36D4);
 
@@ -2127,7 +2188,7 @@ INCLUDE_ASM("nonmatchings/paf_124B74", func_000D37E4);
 #endif
 
 #if FW_VERSION < 200
-extern "C" s32 func_000D3840(u16 a0, s16 a1, s16 a2) {
+extern "C" s32 func_000D3840(s16 a0, s16 a1, s16 a2) {
     s32 ret = -1;
     if ((a0 & 0x800) != 0) {
         ret = 0;
@@ -4849,7 +4910,68 @@ extern "C" void func_000E09EC(void) {
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000E09EC);
 #endif
 
+#if FW_VERSION < 200
+extern "C" void func_000E160C(void);
+extern "C" void func_000E1278(void);
+extern "C" void func_000E1378(void);
+extern "C" void func_000E0D78(void);
+extern "C" void func_000E13E8(void);
+#if FW_VERSION == 150
+extern "C" void func_000E1458_v150(void);
+#else
+extern "C" void func_000DF6D8(void);
+#endif
+extern "C" void func_000E1238(void);
+extern "C" void func_000E0FC8(void);
+extern "C" void func_000E11F8(void);
+extern "C" void func_000E0F20(void);
+extern "C" void func_000E1048(void);
+extern "C" void func_000E0D8C(void);
+extern "C" void func_000E1514(void);
+extern "C" void func_000E0DE4(void);
+extern "C" void func_000E0E74(void);
+extern "C" void func_000E1190(void);
+extern "C" void func_000E14BC(void);
+extern "C" void func_000E12E0(void);
+extern "C" s32 func_000E0A58(u16 a0) {
+    D_00162460.unk1ABC->unk08 = 0;
+    if (a0 == 0x109) {
+        func_000E160C();
+    } else {
+        void (*fn)(void);
+        switch (a0) {
+        case 0x05: fn = func_000E13E8; break;
+        case 0x10: fn = func_000E0D78; break;
+#if FW_VERSION == 150
+        case 0x11: fn = func_000E1458_v150; break;
+#else
+        case 0x11: fn = func_000DF6D8; break;
+#endif
+        case 0x14: fn = func_000E1378; break;
+        case 0x15: fn = func_000E0FC8; break;
+        case 0x17: fn = func_000E1238; break;
+        case 0x18: fn = func_000E11F8; break;
+        case 0x1A: fn = func_000E0F20; break;
+        case 0x1B: fn = func_000E1278; break;
+        case 0xFF: fn = func_000E1514; break;
+        case 0x101: fn = func_000E0D8C; break;
+        case 0x102: fn = func_000E0DE4; break;
+        case 0x104: fn = func_000E1048; break;
+        case 0x107: fn = func_000E1190; break;
+        case 0x108: fn = func_000E0E74; break;
+        case 0x112: fn = func_000E14BC; break;
+        case 0x113: fn = func_000E12E0; break;
+        default:
+            D_00162460.unk1ABC->unk08 = -1;
+            return -1;
+        }
+        fn();
+    }
+    return (s16)a0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000E0A58);
+#endif
 
 #if FW_VERSION < 200
 extern "C" void func_000E0C6C(void) {
