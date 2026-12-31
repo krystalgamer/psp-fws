@@ -1836,7 +1836,7 @@ void func_0000099C(SdSaveEntry *o, SdSaveParam *x, u16 *src);
 s32 func_00000A10(void);
 void func_00000A5C(void);
 void func_00000A64(void);
-s32 func_000001B0(void *);
+s32 func_000001B0(SdSaveParam *p);
 s32 func_00000AD8(void);
 extern const char D_00010184[]; /* "mscmhc0:" */
 void func_0000067C(void);
