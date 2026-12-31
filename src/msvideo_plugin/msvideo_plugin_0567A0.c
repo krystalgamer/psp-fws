@@ -1098,8 +1098,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00044988);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00044A74);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_000413A8);
-
 struct DirEntry40F20 {
     u8 type;
     u8 ch;
@@ -1123,6 +1121,36 @@ struct DirCtx40F20 {
     char *FormatPath(u32 idx, char *out, u32 out_len);
     s32 Method_41828(u32 idx, u32 *out);
 };
+
+extern "C" {
+extern char D_00052D5C[];
+s32 sce_paf_private_sprintf(char *, const char *, ...);
+s32 sceIoDopen(const char *);
+s32 sceIoDclose(s32);
+}
+
+extern char PRX_ZERO;
+
+extern char D_0008144C[];
+
+extern "C" {
+extern char D_0008144C[];
+s32 sce_paf_private_sprintf(char *, const char *, ...);
+}
+
+char *DirCtx40F20::FormatPath(u32 idx, char *out, u32 out_len) {
+    if (out != 0 && idx < count) {
+        DirEntry40F20 *e = (DirEntry40F20 *) ((idx << 5) + (u32) entries);
+        sce_paf_private_sprintf(D_0008144C, "%03dMNV01/M4V%c%04d", e->dir_num, e->ch, e->num);
+        if ((u32) sce_paf_private_strlen((s32) D_0008144C) < out_len) {
+            sce_paf_private_strcpy(out, D_0008144C);
+            goto done;
+        }
+    }
+    out = 0;
+done:
+    return out;
+}
 
 extern "C" s32 sce_paf_private_swprintf(s32, s32, s32, s32, s32);
 
@@ -1321,8 +1349,6 @@ s32 func_0005A7D4(struct Unk_func_0005A7D4_0 *arg0, u32 arg1, s32 *arg2, s32 *ar
 #endif
 
 #if FW_VERSION == 152
-extern char PRX_ZERO;
-
 struct VAlloc4105C {
     ~VAlloc4105C() {}
 };

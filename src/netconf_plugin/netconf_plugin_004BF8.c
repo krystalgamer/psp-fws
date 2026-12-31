@@ -136,12 +136,86 @@ void func_00004EF0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_000113FC);
+#if FW_VERSION == 103
+extern "C" void func_00009074(const char *msg, paf::PhWidget *w, s32 kind, s32 cb);
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_00011400);
+extern "C" s32 D_00014358;
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_00004EF0);
+extern "C" s32 D_00014008;
+
+extern "C" s32 D_00013E1C;
+
+void func_00004EF0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    s32 r;
+
+    func_00005C24(0);
+    func_00002C90(2);
+    r = func_00001CD0(func_00004BEC());
+    if (r == 0) {
+        func_00009074("msgnetconf_connecting", w, 3, 0);
+        func_00000490();
+        vsh::BusyIcon_Inc();
+        D_00014008 = 30;
+        w->SetInterval(1, 1000.0f, func_00004FF8, 0);
+    } else {
+        D_00013E1C = r;
+        func_0000DBB0(D_0001D7EC, NETCONF_FADE_MS);
+    }
+}
+#endif
+
+#if FW_VERSION == 150
+extern "C" void func_000092E0(const char *msg, paf::PhWidget *w, s32 kind, s32 cb);
+
+extern "C" s32 D_00014358;
+
+extern "C" s32 D_0001435C;
+
+void func_00004EF0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    s32 r;
+
+    func_00005C24(0);
+    func_00002C90(2);
+    r = func_00001CD0(((s32 (*)(void))func_00004BEC)());
+    if (r == 0) {
+        func_000092E0("msgnetconf_connecting", w, 3, 0);
+        func_00000490();
+        vsh::BusyIcon_Inc();
+        D_00014358 = 30;
+        w->SetInterval(1, 1000.0f, func_00004FF8, 0);
+    } else {
+        D_0001435C = r;
+        func_0000DBB0(D_0001D7EC, NETCONF_FADE_MS);
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" void func_000092E0(const char *msg, paf::PhWidget *w, s32 kind, s32 cb);
+
+extern "C" s32 D_00014358;
+
+extern "C" s32 D_000142B8;
+
+extern "C" s32 D_0001435C;
+
+void func_00004EF0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    s32 r;
+
+    func_00005C24(0);
+    func_00002C90(2);
+    r = func_00001CD0(((s32 (*)(void))func_00004BEC)());
+    if (r == 0) {
+        func_000092E0("msgnetconf_connecting", w, 3, 0);
+        func_00000490();
+        vsh::BusyIcon_Inc();
+        D_000142B8 = 30;
+        w->SetInterval(1, 1000.0f, func_00004FF8, 0);
+    } else {
+        D_0001435C = r;
+        func_0000DBB0(D_0001D7EC, NETCONF_FADE_MS);
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -177,13 +251,7 @@ void func_00004FF8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_00011404);
-
 INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_00004FF8);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_00012014);
 #endif
 
 #if FW_VERSION == 100
@@ -202,6 +270,10 @@ void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 #if FW_VERSION == 102
 extern const char D_00012014[]; /* "snd_cancel" */
 
+INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_00012014);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_00011404);
+
 void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0) {
@@ -216,6 +288,8 @@ void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 
 #if FW_VERSION == 103
 extern "C" void func_00009138(void);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_00011404);
 
 void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
@@ -232,6 +306,8 @@ void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_000093C0(void);
+
+INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_00011404);
 
 void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
@@ -272,12 +348,46 @@ void func_00005174(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_0001140C);
+#if FW_VERSION == 103
+void func_00005174(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    s32 r;
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_00011410);
+    func_00005C24(0);
+    func_00002C90(0);
+    r = func_00001CFC();
+    if (r == 0) {
+        func_00009074("msgshare_canceling", w, 3, 0);
+        func_00000490();
+        vsh::BusyIcon_Inc();
+        w->SetInterval(1, 1000.0f, func_00008838, 0);
+    } else {
+        D_00013E1C = r;
+        func_0000DBB0(D_0001D7EC, NETCONF_FADE_MS);
+    }
+}
+#endif
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_00005174);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_000092E0(const char *msg, paf::PhWidget *w, s32 kind, s32 cb);
+
+extern "C" s32 D_0001435C;
+
+void func_00005174(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    s32 r;
+
+    func_00005C24(0);
+    func_00002C90(0);
+    r = func_00001CFC();
+    if (r == 0) {
+        func_000092E0("msgshare_canceling", w, 3, 0);
+        func_00000490();
+        vsh::BusyIcon_Inc();
+        w->SetInterval(1, 1000.0f, func_00008838, 0);
+    } else {
+        D_0001435C = r;
+        func_0000DBB0(D_0001D7EC, NETCONF_FADE_MS);
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -292,8 +402,57 @@ void func_00008838(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_00008838);
+#if FW_VERSION == 102
+void func_00008838(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    s32 mask = 4;
+
+    if (func_0000015C() != 0) {
+        mask = 0xC;
+    }
+    if (func_00004484(0x1C) & mask) {
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Dec();
+        func_000004B4();
+        func_0000D9FC(NETCONF_FADE_MS);
+    }
+}
+#endif
+
+#if FW_VERSION == 103
+void func_00008838(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    s32 mask = 4;
+
+    if (func_0000015C() != 0) {
+        mask = 0xC;
+    }
+    if (func_00004484(0x1C) & mask) {
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Dec();
+        func_000004B4();
+        func_00009138();
+        func_0000D9FC(NETCONF_FADE_MS);
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00008838(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    s32 mask = 4;
+
+    if (func_0000015C() != 0) {
+        mask = 0xC;
+    }
+    if (func_00004484(0x1C) & mask) {
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Dec();
+        func_000004B4();
+        func_000093C0();
+        func_0000D9FC(NETCONF_FADE_MS);
+    }
+}
 #endif
 
 #if FW_VERSION < 103
@@ -334,8 +493,89 @@ void func_00008AFC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_00008AFC);
+#if FW_VERSION == 102
+void func_00008AFC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    s32 mask = 4;
+
+    if (func_0000015C() != 0) {
+        mask = 0xC;
+    }
+    if (func_00004484(0x1C) & mask) {
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Dec();
+        func_000004B4();
+        D_000130E8 = 0x80110482;
+        ((void (*)(void))func_0000CC04)();
+        func_0000DBB0(D_0001D7EC, NETCONF_FADE_MS);
+    }
+}
+#endif
+
+#if FW_VERSION == 103
+s32 func_0000D6C8(void);
+
+void func_00008AFC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    s32 mask = 4;
+
+    if (func_0000015C() != 0) {
+        mask = 0xC;
+    }
+    if (func_00004484(0x1C) & mask) {
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Dec();
+        func_000004B4();
+        func_00009138();
+        D_00013E1C = 0x80110482;
+        ((void (*)(void))func_0000D6C8)();
+        func_0000DBB0(D_0001D7EC, NETCONF_FADE_MS);
+    }
+}
+#endif
+
+#if FW_VERSION == 150
+s32 func_0000DB5C_v150(void);
+
+void func_00008AFC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    s32 mask = 4;
+
+    if (func_0000015C() != 0) {
+        mask = 0xC;
+    }
+    if (func_00004484(0x1C) & mask) {
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Dec();
+        func_000004B4();
+        func_000093C0();
+        D_0001435C = 0x80110482;
+        ((void (*)(void))func_0000DB5C_v150)();
+        func_0000DBB0(D_0001D7EC, NETCONF_FADE_MS);
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+s32 func_0000DAC4(void);
+
+void func_00008AFC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    s32 mask = 4;
+
+    if (func_0000015C() != 0) {
+        mask = 0xC;
+    }
+    if (func_00004484(0x1C) & mask) {
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Dec();
+        func_000004B4();
+        func_000093C0();
+        D_0001435C = 0x80110482;
+        ((void (*)(void))func_0000DAC4)();
+        func_0000DBB0(D_0001D7EC, NETCONF_FADE_MS);
+    }
+}
 #endif
 
 #if FW_VERSION < 201

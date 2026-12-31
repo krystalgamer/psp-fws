@@ -1,4 +1,4 @@
-/* cflags: -O2 -ffunction-sections -fno-thread-jumps */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -9,13 +9,13 @@ s32 func_00016F84(Class_00022B58 *obj, const char *page) {
     VStrArray *a = &obj->unk20;
     s32 root;
 
-    if (__builtin_expect(a->count != 0, 0)) {
+    if (!a->empty()) {
         VStr *top = obj->unk20.data + a->count;
         obj->unk4->PageClose(top[-1].buf);
         func_0001906C((Unk_func_0001906C_0 *) a);
     }
 
-    if (a->count == 0) {
+    if (a->empty()) {
         Str_00011150 s;
         s.Assign(page);
         a->PushBack(*(VStr *) &s);

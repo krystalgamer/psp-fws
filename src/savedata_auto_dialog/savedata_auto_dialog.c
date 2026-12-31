@@ -325,7 +325,86 @@ static inline s32 IsMsInserted(const char *dev) {
     return out == 1;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000001B0);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* job: check the target media and run the auto load (mode 0), save (mode 1) or size query (mode 8) */
+s32 func_000001B0(SdSaveParam *p) {
+    if (p == 0) {
+        return 0x80103002;
+    }
+    if (sceUtility_private_19461966() != 0) {
+        return 0x80103009;
+    }
+    vsh::RebootLock rebootLock;
+    vsh::PowerLock powerLock(0);
+    char key[0x20];
+    s32 ret;
+    s32 r;
+    if (p->mode == 8) {
+        ret = func_00000954();
+        r = func_00000CA0(p, ret == 0);
+        if (ret != 0) {
+            return ret;
+        }
+        if (r < 0) {
+            return r;
+        }
+        r = func_00000AF4(p);
+        if (r < 0) {
+            func_00001AF8(r);
+        }
+        ret = func_00000B6C(p);
+        return ret;
+    }
+    ret = func_000147F4(p->titleId, p->saveName, key, 0x20);
+    if (ret < 0) {
+        return ret;
+    }
+    s32 mode = p->mode;
+    if (mode == 0) {
+        ret = func_00000510((s32) key, p);
+        return ret;
+    }
+    if (mode != 1) {
+        return 0;
+    }
+    r = func_00000DB4(p, &D_00010838);
+    if (r < 0) {
+        return r;
+    }
+    r = func_000141C8();
+    if (r == 1) {
+        return 0x80101008;
+    }
+    if (r < 0) {
+        return r;
+    }
+    if (func_00014148() == 1) {
+        return 0x80101005;
+    }
+    if (func_000050D4() == 1) {
+        return 0x80101009;
+    }
+    if (D_00010838 != 0) {
+        if (sceUmdCheckMedium() == 0) {
+            return 0x80101081;
+        }
+        SdUmdInfo info;
+        sce_paf_private_memset(&info, 0, sizeof(info));
+        info.size = sizeof(info);
+        if (sceUmdGetDiscInfo(&info) != 0) {
+            return -1;
+        }
+        if ((info.type & 0x10) == 0) {
+            return 0x80101088;
+        }
+    }
+    ret = func_000015B0(key, p, 0); return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 extern "C" {
 s32 func_00001AF8(s32);
@@ -781,18 +860,6 @@ void func_000008FC(void) {
 #if FW_VERSION == 152
 extern "C" s32 func_00014714(long *, long *, u32 *, s32 *);
 
-
-
-
-
-
-
-
-
-
-
-
-
 /* free space of the memory stick; two clusters stay reserved */
 s32 func_00000954(void) {
     s32 r = func_00014714((long *) &D_0001083C, (long *) &D_00010848, (u32 *) &D_00010840, (s32 *) &D_00010864);
@@ -813,32 +880,6 @@ s32 func_00000954(void) {
 
 #if FW_VERSION == 150
 extern "C" s32 func_00014714(long *, long *, u32 *, s32 *);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* free space of the memory stick; two clusters stay reserved */
 s32 func_00000954(void) {
@@ -3257,62 +3298,6 @@ extern "C" const char D_0001F6F8[16] = "system_plugin";
 extern "C" const char D_0001F708[20] = "common_dialog_param";
 extern char D_000208C4[];
 extern char D_000208B4[];
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* module start: hook the system plugin, read the dialog parameters and create the dialog */
 extern "C" void func_00002540(paf::View *view) {

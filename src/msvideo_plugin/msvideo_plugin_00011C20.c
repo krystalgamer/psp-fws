@@ -28,9 +28,7 @@ s32 func_00011C20(MsvCoreState *arg0, s32 arg1) {
 #endif
     return temp_v0;
 }
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00011C68(MsvCoreState *arg0, u32 *arg1) {
     s32 temp_s0;
     s32 temp_v0;
@@ -61,13 +59,7 @@ extern "C" s32 func_00011C68(MsvCoreState *arg0, u32 *arg1) {
     }
     return temp_v0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00011C68);
-#endif
-
-#if FW_VERSION < 201
 extern "C" const s32 D_00047504[4];
 
 extern "C" s32 func_00016218(void **a0, s32 a1) {
@@ -85,9 +77,7 @@ struct VObj11D88 {
     virtual void v14();
     virtual s32 v18(s32);
 };
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_00011D88(MsvCoreEngine *arg0, s32 mode) {
     switch (mode) {
     case 0: {
@@ -109,13 +99,7 @@ extern "C" s32 func_00011D88(MsvCoreEngine *arg0, s32 mode) {
         return 1;
     }
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00011D88);
-#endif
-
-#if FW_VERSION < 201
 s32 func_00011E2C(s32 arg0) {
     func_000250D4((VideoStateObj *)(arg0 + (0x7B0 + LAYOUT_103_P56)));
     return 0;
@@ -249,7 +233,7 @@ struct Out12000 {
 };
 
 struct MvPlayer12000 {
-    u8 pad0[0x40];
+    u8 pad0[0x40 + LAYOUT_103_P4];
     MsvAvFilter m40;
     s32 Method_12000(Out12000 *out);
 };

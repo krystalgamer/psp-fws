@@ -1,4 +1,4 @@
-/* cflags: -O2 -ffunction-sections -fno-gcse */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -17,15 +17,16 @@ void func_0001CEE4(s32 arg0, s32 arg1, s32 arg2) {
 // symbol: func_0001CF54
 
 extern "C" s32 func_0001CF54(PhNodeList **job) {
-    u32 i = 0;
+    u32 i;
 
-    while (i < (*job)->Count()) {
+    for (i = 0; i < (*job)->Count(); i++) {
         s32 r = (*job)->At(i)->Status();
 
         if (r != 0) {
             return r;
         }
         func_0001A244((PhNotifyNode *) (*job)->At(i));
+        i--;
     }
     return (*job)->Status();
 }

@@ -934,9 +934,7 @@ s32 func_0002CC6C(void) {
 void func_0002CC74(void) {
 
 }
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002CC7C(s32 obj, s32 *out) {
     s32 *r = 0;
     s32 n = D_00045B9C.count;
@@ -949,13 +947,7 @@ extern "C" s32 func_0002CC7C(s32 obj, s32 *out) {
     *out = i;
     return (s32)r;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002CC7C);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 sceKernelCreateSema(void *, u32, s32, s32, void *);
 extern "C" s32 func_0002D2F0(PsLL *, s32);
 
@@ -1145,9 +1137,7 @@ void func_0002D260(void) {
 void func_0002D280(void) {
     func_0002D1E4(0, 0xFFFF);
 }
-#endif
 
-#if FW_VERSION == 100
 s32 *func_0002D2A0(void *arg0, s32 arg1) {
     s32 *temp_v0;
     s32 var_v0;
@@ -1161,25 +1151,7 @@ s32 *func_0002D2A0(void *arg0, s32 arg1) {
     }
     return (s32 *) var_v0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_0002D2A0(void) {
-    s32 *temp_v0;
-    s32 var_v0;
-
-    temp_v0 = ((s32 *(*)(void)) func_0002D444)();
-    if (temp_v0 != NULL) {
-        var_v0 = *temp_v0;
-    } else {
-        func_0002C76C((s32 *) "T CItemList<T>::Get(int) [with T = MutexParam*]", &D_00044288, 0x7E, &D_000442AC);
-        var_v0 = 0;
-    }
-    return var_v0;
-}
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 func_0002D2F0(PsLL *l, s32 v) {
     PsLN *n = new PsLN();
     n->v = v;
@@ -1250,28 +1222,20 @@ Class_000442F0::Class_000442F0() : unk4(0), unk8(0) {
 
 Class_000442F0::~Class_000442F0() {
 }
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002D4DC(s32 obj, s32 outp) {
-    s32 *r = 0;
+    OswTask *r = 0;
     s32 n = D_00045BA8.count;
     s32 i;
     for (i = 0; i < n; i++) {
         r = func_0002DD18(&D_00045BA8, i);
-        if (r[12] == obj) break;
+        if (r->task == obj) break;
         r = 0;
     }
     *(s32 *)outp = i;
     return (s32)r;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D4DC);
-#endif
-
-#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_000442F0);
 
 extern s32 D_0004432C[];
@@ -1373,36 +1337,37 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_00044388);
 
 extern "C" s32 sceKernelGetThreadId(void);
 extern "C" s32 sceKernelExitThread(s32);
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_0002D768(void) {
     s32 i = 0;
     s32 tid = sceKernelGetThreadId();
     s32 n = D_00045BA8.count;
-    s32 *e = 0;
+    OswTask *e = 0;
     if (n > 0) {
         do {
             e = func_0002DD18(&D_00045BA8, i);
             i++;
-            if (e[13] == tid) goto found;
+            if (e->threadId == tid) goto found;
         } while (__builtin_expect(i < n, 0));
         e = 0;
     }
 found:
     if (e != 0) {
-        if (sceKernelExitThread(0) == 0) *(u8 *)(e + 14) = 0;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+        e->running = 0;
+        if (sceKernelExitThread(0) != 0) e->running = 1;
+#else
+        if (sceKernelExitThread(0) == 0) e->running = 0;
+#endif
     } else {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+        func_0002C76C((s32 *) "OSW_VOID osw_task_exit()", D_0004432C, 0xAF, D_00044388);
+#else
         func_0002C76C((s32 *) "OSW_VOID osw_task_exit()", D_0004432C, 0xAD, D_00044388);
+#endif
     }
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002D768);
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 sceKernelTerminateDeleteThread(s32);
 extern s32 D_0004432C[];
 extern s32 D_00044388[];

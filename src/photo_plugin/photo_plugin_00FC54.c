@@ -34,9 +34,7 @@ VWStr &VWStr::Append(const u16 *s, s32 n) {
     this->len = newLen;
     return *this;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_00011334(const Str_0000389C *s, const char *sub, s32 pos, s32 n) {
     if (n == 0) {
         u32 len = s->len;
@@ -56,7 +54,6 @@ s32 func_00011334(const Str_0000389C *s, const char *sub, s32 pos, s32 n) {
     return -1;
 }
 #endif
-
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_000113F8);
@@ -650,15 +647,14 @@ INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_000124CC);
 s32 func_00012680(void) {
     return Job_isCanceled() != 0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_000126A0);
+/* the C2/C1 pair */
+PhFileEntry::PhFileEntry(const PhFileEntry &o) : info(o.info), unk14(o.unk14), unk18(o.unk18), unk1C(o.unk1C) {
+    name = new char[sce_paf_private_strlen((s32) o.name) + 1];
+    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(name, o.name);
+}
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00012730);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150
 void func_000127C0(s32 *arg0) {
     s32 temp_v0;
 
@@ -681,14 +677,9 @@ void func_00012094(s32 *arg0) {
     }
 }
 #endif
+#endif
 
 #if FW_VERSION == 100
-/* the C2/C1 pair */
-PhFileEntry::PhFileEntry(const PhFileEntry &o) : info(o.info), unk14(o.unk14), unk18(o.unk18), unk1C(o.unk1C) {
-    name = new char[sce_paf_private_strlen((s32) o.name) + 1];
-    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(name, o.name);
-}
-
 void func_00010FA4(s32 *arg0) {
     s32 temp_v0;
 

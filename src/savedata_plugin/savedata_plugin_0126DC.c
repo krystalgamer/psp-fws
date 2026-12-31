@@ -281,16 +281,11 @@ struct List12D94 {
     Iter12D94 end() { return Iter12D94(head); }
 };
 
-struct Sub38_12D94 {
-    u8 pad0[0x18];
-    s32 unk18;
-};
-
 struct Obj12D94 {
     u8 pad0[0xC];
     List12D94 list;
     u8 pad14[0x24];
-    Sub38_12D94 *unk38;
+    struct SuPageCtx *unk38;
 };
 #endif
 
@@ -300,7 +295,7 @@ extern "C" void func_00012D94(paf::PhWidget *a0, paf::PhTimer *, s32, struct Obj
         a0->KillTimerCB(0x70);
         return;
     }
-    if (func_0000BC04((SuStateObj *)(a3->unk38->unk18)) != 0) {
+    if (func_0000BC04((SuStateObj *)(a3->unk38->jobMgr)) != 0) {
         a0->KillTimerCB(0x70);
         return;
     }
@@ -315,8 +310,72 @@ extern "C" void func_00012D94(paf::PhWidget *a0, paf::PhTimer *, s32, struct Obj
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00012D94);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* 16 ms timer: stops itself once the page is busy or no list item needs another update */
+extern "C" void func_00012D94(paf::PhWidget *w, paf::PhTimer *, s32, struct Obj12D94 *o) {
+    if (o == 0) {
+        w->KillTimerCB(0x70);
+        return;
+    }
+    if (o->unk38->unk51) {
+        w->KillTimerCB(0x70);
+        return;
+    }
+    if (func_0000BC04((SuStateObj *) o->unk38->jobMgr) != 0) {
+        w->KillTimerCB(0x70);
+        return;
+    }
+    if (func_0000CB18((SuStateObj *) o->unk38->jobMgr) == 0) {
+        w->KillTimerCB(0x70);
+        return;
+    }
+    if (o->unk38->unk53) {
+        w->KillTimerCB(0x70);
+        return;
+    }
+    s32 cnt = 0;
+    Iter12D94 it = o->list.begin();
+    for (it = o->list.begin(); it != o->list.end(); it++) {
+        if ((*it)->vC() != 0) cnt++;
+    }
+    if (cnt == 0) {
+        w->KillTimerCB(0x70);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+/* 16 ms timer: stops itself once the page is busy or no list item needs another update */
+extern "C" void func_00012D94(paf::PhWidget *w, paf::PhTimer *, s32, struct Obj12D94 *o) {
+    if (o == 0) {
+        w->KillTimerCB(0x70);
+        return;
+    }
+    if (o->unk38->unk51) {
+        w->KillTimerCB(0x70);
+        return;
+    }
+    if (func_0000BC04((SuStateObj *) o->unk38->jobMgr) != 0) {
+        w->KillTimerCB(0x70);
+        return;
+    }
+    if (func_0000C164((SuStateObj *) o->unk38->jobMgr) == 0) {
+        w->KillTimerCB(0x70);
+        return;
+    }
+    if (o->unk38->unk53) {
+        w->KillTimerCB(0x70);
+        return;
+    }
+    s32 cnt = 0;
+    Iter12D94 it = o->list.begin();
+    for (it = o->list.begin(); it != o->list.end(); it++) {
+        if ((*it)->vC() != 0) cnt++;
+    }
+    if (cnt == 0) {
+        w->KillTimerCB(0x70);
+    }
+}
 #endif
 
 #if FW_VERSION < 201

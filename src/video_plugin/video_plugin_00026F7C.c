@@ -227,21 +227,9 @@ s32 func_000290F0(VideoStateObj *arg0, s32 arg1) {
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_000288A4);
-
 #endif
 
-#if FW_VERSION == 152
-Class_00043A60::~Class_00043A60() {
-    s32 q = (s32) this;
-    do {
-        sce_paf_private_free(*(s32 *) (q + (0xB4 + LAYOUT_103_P4 + LAYOUT_150_P8)));
-        sce_paf_private_free(*(s32 *) (q + (0x10C + LAYOUT_103_P4 + LAYOUT_150_P8)));
-        q += 0xC4;
-    } while (q < (s32) this + 0x188);
-}
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 Class_00043A60::~Class_00043A60() {
     s32 q = (s32) this;
     do {
@@ -587,7 +575,37 @@ s32 Obj272D0::Method_272D0(Req272D0 *req) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00027168(u8 *a) { u8 *p = a + (0x44 + LAYOUT_103_P4); ((void (*)(u8 *))func_0002C600)(p); a[(0x4C + LAYOUT_103_P4 + LAYOUT_150_P8)] = 1; ((void (*)(u8 *))func_0002C61C)(p); return 0; }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00028F50);
+struct Node28F50 { u8 pad0[0x14]; Node28F50 *next; };
+struct Sink28F50 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25();
+    virtual s32 v26(Node28F50 *);
+};
+struct Queue28F50 {
+    u8 pad0[0x44];
+    Sink28F50 *sink;
+    s32 mtx48[2];
+    s32 mtx50[3];
+    Node28F50 *head;
+    Node28F50 **tail;
+};
+extern "C" s32 func_00028F50(Queue28F50 *q) {
+    func_0002C600((VideoStateObj *) q->mtx48);
+    func_0002C600((VideoStateObj *) q->mtx50);
+    for (Node28F50 *n = q->head; n != 0; n = n->next) {
+        q->sink->v26(n);
+    }
+    q->tail = &q->head;
+    q->head = 0;
+    func_0002C61C((VideoStateObj *) q->mtx50);
+    func_0002C61C((VideoStateObj *) q->mtx48);
+    return 0;
+}
 
 s32 func_000271E8(VideoWorkerCtrl *arg0) {
     s32 temp_s1;
@@ -619,7 +637,6 @@ s32 func_000290F0(VideoStateObj *arg0, s32 arg1) {
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_0002911C);
-
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

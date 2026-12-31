@@ -448,7 +448,20 @@ INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000093A0);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008CC4);
+extern "C" s32 func_00019A84(s32, s32);
+
+s32 func_00008CC4(VideoPlayerApp *arg0, s32 arg1) {
+    s32 flag = arg1 & 0xFF;
+    s32 ret = 0;
+
+    if (arg0->unkAC != 0) {
+        if (flag != 0) {
+            arg0->unkAC = 0;
+        }
+        ret = func_00019A84((s32)arg0->unkA0, flag);
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008D04);
 
@@ -1527,8 +1540,16 @@ INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041338);
 
 typedef void (*ExecCb_896C)(void *, void *, void *, bool);
 extern "C" void func_00008A34(char *, s32, s32, u8);
+#if FW_VERSION >= 150
+extern "C" void func_00008B1C(struct PSJSObj8534 *, s32, s32, u8);
+#else
 extern "C" void func_00008B1C(char *, s32, s32, u8);
+#endif
+#if FW_VERSION >= 150
+extern "C" void func_00008C04(struct PSJSObj8534 *, s32, s32, u8);
+#else
 extern "C" void func_00008C04(char *, s32, s32, u8);
+#endif
 extern "C" void func_00008CEC(char *, s32, s32, u8);
 extern "C" void func_00008DD4(struct PSJSObj8534 *arg0, s32, s32, u8);
 
@@ -1591,9 +1612,40 @@ PS_EXEC_CB(func_00008C04, 0x34)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008B1C);
+struct PsMovieObj {
+    u8 pad0[0x1C];
+    PSJSValue thisObj;
+    u8 pad20[0x89];
+    bool inCallback;
+};
 
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008C04);
+extern "C" void func_00008B1C(struct PSJSObj8534 *arg0, s32 a1, s32 a2, u8 flag) {
+    if (flag) {
+        PSJSValue self(((PsMovieObj *) arg0->tbl)->thisObj);
+        PSJSContext const &ctx = *arg0->ctx;
+        PSJSValue arg = PSJS_BuildValue_TemporaryObject(ctx);
+        ((PsMovieObj *) arg0->tbl)->inCallback = true;
+        PSJSValue ret;
+        ret.impl = 0;
+        PSJS_ExecFunc(ctx, arg0->v30, self, 1, &arg, &ret);
+        PSJS_RecycleValue_TemporaryObject(ctx, arg);
+        ((PsMovieObj *) arg0->tbl)->inCallback = false;
+    }
+}
+
+extern "C" void func_00008C04(struct PSJSObj8534 *arg0, s32 a1, s32 a2, u8 flag) {
+    if (flag) {
+        PSJSValue self(((PsMovieObj *) arg0->tbl)->thisObj);
+        PSJSContext const &ctx = *arg0->ctx;
+        PSJSValue arg = PSJS_BuildValue_TemporaryObject(ctx);
+        ((PsMovieObj *) arg0->tbl)->inCallback = true;
+        PSJSValue ret;
+        ret.impl = 0;
+        PSJS_ExecFunc(ctx, arg0->v34, self, 1, &arg, &ret);
+        PSJS_RecycleValue_TemporaryObject(ctx, arg);
+        ((PsMovieObj *) arg0->tbl)->inCallback = false;
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1630,7 +1682,13 @@ extern "C" void func_00008DD4(struct PSJSObj8534 *arg0, s32 arg1, s32 arg2, u8 a
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000A478);
+extern "C" void func_0000A478(s32 a0, s32 a1, s32 a2, u8 released) {
+    if (released) {
+        func_00008D34(((VideoPlayerApp **) a0)[8], 0);
+    } else {
+        func_00008D34(((VideoPlayerApp **) a0)[8], 1);
+    }
+}
 #endif
 
 #if FW_VERSION == 103
@@ -2303,13 +2361,29 @@ void func_0000B8D0(VideoThumbWidget *arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B8E0);
 
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B984);
+extern "C" void func_0000B984(Class_00041598 *obj, float x, float y, float z) {
+    vec4 v;
+    v.x = x;
+    v.y = y;
+    v.z = z;
+    v.w = 1.0f;
+    *(vec4 *) &obj->unk320 = v;
+    obj->unk339 = true;
+}
 #endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B7BC);
 
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B860);
+extern "C" void func_0000B860(Class_00041598 *obj, float x, float y, float z) {
+    vec4 v;
+    v.x = x;
+    v.y = y;
+    v.z = z;
+    v.w = 1.0f;
+    *(vec4 *) &obj->unk320 = v;
+    obj->unk339 = true;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -2430,7 +2504,11 @@ Class_00041910::~Class_00041910() {
     D_00045A74 = 0;
 }
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" const u32 D_00041584_pool[3] = {0x3F800000, 0, 0};
+#else
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041584);
+#endif
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041598);
 

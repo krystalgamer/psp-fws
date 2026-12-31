@@ -1083,7 +1083,14 @@ void VideoStateObj::Method_31740() {
         paf::Surface *dst = (paf::Surface *) this->unk424;
         if (__builtin_expect(dst != 0, 0)) {
             s32 page = surf.ptr->GetActivePage((paf::Surface::PageMode)1);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            s32 err = dst->Copy(0, surf, page);
+            if (err != 0) {
+                sce_paf_private_printf("Copy() returns %d\n", err);
+            }
+#else
             dst->Copy(0, surf, page);
+#endif
             this->unk428 = 1;
         }
     }

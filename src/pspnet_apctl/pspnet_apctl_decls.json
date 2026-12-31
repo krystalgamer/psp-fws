@@ -3,13 +3,6 @@
     "sceNetApctlInit"
   ],
   "funcs": {
-    "func_000000B0": "s32 func_000000B0(s32 arg0, s32 arg1);",
-    "func_000000D8": "void func_000000D8(s32 arg0);",
-    "func_000001B8": "s32 func_000001B8(s32 arg0, s32 arg1);",
-    "func_000001E0": "void func_000001E0(s32 arg0);",
-    "func_000001FC": "void func_000001FC(void);",
-    "func_00000218": "void func_00000218(void);",
-    "func_00000234": "void func_00000234(u32 *arg0, void *arg1);",
     "func_000002BC": "s32 func_000002BC(SceNetApctlCtx *ctx);",
     "func_0000038C": "s32 func_0000038C(SceNetApctlCtx *ctx, u32 *buflen, SceNetApctlBssId *buf);",
     "func_00000394": "s32 func_00000394(u32 *arg0, void *arg1);",

@@ -7,6 +7,15 @@
 #include "common.h"
 #include "pspnet_ap_dialog_dummy_decls.h"
 
+/* 1.00 registers an ordinary handler, later versions an internal one */
+#if FW_VERSION == 100
+#define APCTL_ADD_HANDLER(func, arg) sceNetApctlAddHandler(func, arg)
+#define APCTL_DEL_HANDLER(id) sceNetApctlDelHandler(id)
+#else
+#define APCTL_ADD_HANDLER(func, arg) sceNetApctlAddInternalHandler(func, arg)
+#define APCTL_DEL_HANDLER(id) sceNetApctlDelInternalHandler(id)
+#endif
+
 s32 sceNetApDialogDummyConnect(struct SceNetApDialogDummyParam *param) {
     s32 state;
     s32 ret;
@@ -42,7 +51,7 @@ s32 sceNetApDialogDummyInit(void) {
 
     if (D_00000990 > 0)
         return 0x80000020;
-    ret = sceNetApctlAddHandler(func_00000228, NULL);
+    ret = APCTL_ADD_HANDLER(func_00000228, NULL);
     if (ret < 0)
         goto fail;
     D_00000980 = ret;
@@ -51,7 +60,7 @@ s32 sceNetApDialogDummyInit(void) {
     return 0;
 fail:
     if (D_00000980 >= 0)
-        sceNetApctlDelHandler(D_00000980);
+        APCTL_DEL_HANDLER(D_00000980);
     D_00000980 = -1;
     return ret;
 }
@@ -129,7 +138,7 @@ int sceNetApDialogDummyTerm(void) {
 int sceNetApDialogDummyTerm(void) {
     if (D_00000990 != 0) {
         if (D_00000980 >= 0) {
-            sceNetApctlDelHandler(D_00000980);
+            APCTL_DEL_HANDLER(D_00000980);
         }
         D_00000990 = 0;
         D_00000980 = -1;

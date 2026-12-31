@@ -5,6 +5,7 @@
 /* cflags[151,152]: -O2 -frename-registers -mext */
 /* cflags[100]: -O2 -frename-registers -mulsw */
 /* cflags: -O2 -frename-registers */
+/* -mext in 1.51/1.52: as power.c */
 #include "common.h"
 #include "k1.h"
 #include "power_decls.h"
