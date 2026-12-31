@@ -12556,7 +12556,7 @@ void func_0000F234(void) {
 INCLUDE_RODATA("nonmatchings/threadman", D_00016984);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern const char D_00016984[];
 
 typedef struct SceThreadLink {
@@ -16087,7 +16087,36 @@ s32 func_0000F378(SceSysmemUidCB *cb) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/threadman", func_0000F378);
+s32 func_0000F378(SceSysmemUidCB *cb) {
+    SceThread *th = UID_CB_TO_DATA(cb, g_threadmanInfo.uidThreadType, SceThread);
+    s32 i;
+
+    if (g_threadmanInfo.dispatchDisabled != 0) {
+        g_threadmanInfo.dispatchDisabled = 0;
+        Kprintf("thread_is_dead: Thread dispatch is disabled!\n");
+    }
+    func_000003F0(cb, 0x800201AC);
+    func_00001430(th);
+    func_0000233C(th);
+    func_0000E7A8(th);
+    func_000022E4(th);
+
+    tmLinkAddTail((SceThreadLink *)&g_threadmanInfo.unk5F4, (SceThreadLink *)th);
+    th->exitStatus = 0x800201A2;
+    th->status = 0x20;
+    g_threadmanInfo.nextThread = NULL;
+
+    Kprintf("Thread \"%s\" (thid=0x%x) is DEAD\n\n", cb->name ? cb->name : D_00016984, th->uid);
+    for (i = 0; i < 32; i++) {
+        if ((i % 4) == 0) {
+            Kprintf("$%02d: ", i);
+        }
+        Kprintf("0x%08x ", ((u32 *)th->context)[i]);
+        if ((i % 4) == 3) {
+            Kprintf("\n");
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
