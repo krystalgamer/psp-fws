@@ -60,7 +60,7 @@ s32 func_000000B0(SceSysmemUidCB *cb, s32 waitType, u32 attr, void *clock, s32 *
 
     thread->unk38 = 0;
     if (timeout != NULL) {
-        ret = func_0000D994(clock, func_00000698, thread);
+        ret = func_0000BDC8(clock, func_00000698, thread);
         if (ret < 0) {
             return ret;
         }
@@ -91,7 +91,11 @@ s32 func_000000B0(SceSysmemUidCB *cb, s32 waitType, u32 attr, void *clock, s32 *
 INCLUDE_ASM("nonmatchings/threadman", func_000000B0);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/threadman", func_00000000);
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/threadman", func_0000017C);
 #endif
 
@@ -2860,7 +2864,7 @@ s32 sceKernelSleepThread(void) {
     if (thread->wakeupCount != 0) {
         thread->wakeupCount--;
     } else {
-        func_0000017C(&g_threadmanInfo.sleepingThreads, 1);
+        func_00000000(&g_threadmanInfo.sleepingThreads, 1);
         g_threadmanInfo.nextThread = NULL;
         func_000007F4(1, 1);
     }
@@ -2946,7 +2950,7 @@ s32 sceKernelSleepThreadCB(void) {
         if (thread->wakeupCount != 0) {
             thread->wakeupCount--;
         } else {
-            func_0000017C(&g_threadmanInfo.sleepingThreads, 1);
+            func_00000000(&g_threadmanInfo.sleepingThreads, 1);
             thread->unk54 = 1;
             g_threadmanInfo.nextThread = NULL;
             func_000007F4(1, 1);
@@ -3653,7 +3657,7 @@ s32 func_00003784(SceKernelSysClock *delay) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-void func_00003C3C(SceThread *arg0) {
+void func_00003518(SceThread *arg0) {
     s32 temp_v0;
 
     temp_v0 = sceKernelCpuSuspendIntr();
@@ -10545,7 +10549,7 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelSetSysClockAlarm);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/threadman", func_0000D994);
+INCLUDE_ASM("nonmatchings/threadman", func_0000BDC8);
 #endif
 
 #if FW_VERSION == 150
