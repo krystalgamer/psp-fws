@@ -844,13 +844,6 @@ extern u32 D_00017128;
 extern M2C_UNK D_000177A0;
 extern u32 D_00017820;
 
-s32 func_000000B0(s32 arg0, s32 arg1);
-void func_000000D8(s32 arg0);
-s32 func_000001B8(s32 arg0, s32 arg1);
-void func_000001E0(s32 arg0);
-void func_000001FC(void);
-void func_00000218(void);
-void func_00000234(u32 *arg0, void *arg1);
 s32 func_000002BC(SceNetApctlCtx *ctx);
 s32 func_0000038C(SceNetApctlCtx *ctx, u32 *buflen, SceNetApctlBssId *buf);
 s32 func_00000394(u32 *arg0, void *arg1);
@@ -873,15 +866,9 @@ s32 func_00000F00(s32, s32);
 s32 func_00000F18(s32, s32);
 s32 func_00000FD0(void);
 s32 func_00000FE8(SceNetApctlCtx *ctx, s32 prev);
-#if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_00000FF8();
-s32 func_00001038();
-s32 func_00001098();
-#else
 s32 func_00000FF8(void);
 s32 func_00001038(u32 *buflen, void *buf);
 s32 func_00001098(s32 code, void *info);
-#endif
 s32 func_000010EC(s32 *state);
 s32 func_00001250(SceNetApctlCtx *ctx, u32 *bits);
 s32 func_000014B8(SceNetApctlCtx *ctx, s32 prev, s32 *state, s32 *event);
