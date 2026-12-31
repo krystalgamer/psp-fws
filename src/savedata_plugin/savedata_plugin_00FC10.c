@@ -904,8 +904,23 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000FC00);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000FC10_v150);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if (FW_VERSION >= 150 && FW_VERSION < 201) && !(FW_VERSION == 150 || FW_VERSION == 152)
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000FE54);
+#endif
+
+#if FW_VERSION == 150 || FW_VERSION == 152
+/* count the page's jobs in the busy icon */
+void Class_000226A0::SetBusy(bool on) {
+    if (on) {
+        if (!this->unk8) {
+            vsh::BusyIcon_Inc();
+            this->unk8 = true;
+        }
+    } else if (this->unk8) {
+        vsh::BusyIcon_Dec();
+        this->unk8 = false;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1004,7 +1019,18 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000EAD0);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000F778);
+/* count the page's jobs in the busy icon */
+void Class_000226A0::SetBusy(bool on) {
+    if (on) {
+        if (!this->unk8) {
+            vsh::BusyIcon_Inc();
+            this->unk8 = true;
+        }
+    } else if (this->unk8) {
+        vsh::BusyIcon_Dec();
+        this->unk8 = false;
+    }
+}
 #endif
 
 #if FW_VERSION < 201

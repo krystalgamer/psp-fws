@@ -574,6 +574,7 @@ public:
     Class_000226A0(s32 arg1);
     virtual ~Class_000226A0();
     void Reset(); /* name inferred */
+    void SetBusy(bool on); /* name inferred */
 };
 #endif
 
