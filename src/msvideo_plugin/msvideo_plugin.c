@@ -1673,12 +1673,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_0000193C);
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001980);
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern MsvPageCtl *D_0004CE68;
-#elif FW_VERSION >= 103
+#endif
+
+#if FW_VERSION == 103
 extern MsvPageCtl *D_0004BFE8;
 #endif
+
+#if FW_VERSION < 201
 extern "C" void func_00001A2C(s32 a0) {
 #if FW_VERSION >= 150
     MsvPageCtl *o = D_0004CE68;
@@ -3164,7 +3167,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001D14);
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001E3C);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00001ED0(u8 show) {
     if (show != 0) {
         paf::View *sys = (paf::View *) paf::View::Find(D_000615DC);
@@ -3180,12 +3183,12 @@ void func_00001ED0(u8 show) {
     if (v != 0) {
         MvOsdIface *o = (MvOsdIface *) v->GetInterface(1);
         if (o != 0) {
-            o->unk18(11);
+            o->unk18((11 + LAYOUT_103_P2));
         }
     }
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001ED0);
 #endif

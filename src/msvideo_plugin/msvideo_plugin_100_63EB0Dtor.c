@@ -611,7 +611,11 @@ struct MsvPlayMarks {
 extern "C" s32 func_000182E4(MsvPlayMarks *);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_100_63EB0Dtor", D_0004B6A8);
+#endif
+
+#if FW_VERSION < 201
 extern "C" s32 func_0001CDA0(MsvPlayMarks *a, s32 mode) {
     if (mode == -1) {
         if (a->player != 0) {
@@ -631,10 +635,6 @@ extern "C" s32 func_0001CDA0(MsvPlayMarks *a, s32 mode) {
         ((void (*)(void *, s32))func_00018054)(a, mode);
     }
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_0001CDA0);
 #endif
 
 #if FW_VERSION == 100

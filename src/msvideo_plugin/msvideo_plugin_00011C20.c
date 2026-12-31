@@ -39,7 +39,7 @@ extern "C" s32 func_00011C68(MsvCoreState *arg0, u32 *arg1) {
     void **temp_a0;
     void **temp_v0_2;
 
-    temp_s0 = (s32)((char *)arg0 + 0x40);
+    temp_s0 = (s32)((char *)arg0 + (0x40 + LAYOUT_103_P4));
     func_0001FFF4((struct O1FFF4 *)temp_s0, (s32 *)&arg0->unk9E4);
     temp_v1 = arg0->unk9E0;
     temp_a2 = arg0->unk9E4;
@@ -99,12 +99,12 @@ extern "C" s32 func_00011D88(MsvCoreEngine *arg0, s32 mode) {
         if (r != 0) {
             return r;
         }
-        return func_0001FC0C((MsvAvFilter *)((char *)arg0 + 0x40), 0, 0, 0);
+        return func_0001FC0C((MsvAvFilter *)((char *)arg0 + (0x40 + LAYOUT_103_P4)), 0, 0, 0);
     }
     case 1:
-        return func_0001FC0C((MsvAvFilter *)((char *)arg0 + 0x40), 1, 0, 0);
+        return func_0001FC0C((MsvAvFilter *)((char *)arg0 + (0x40 + LAYOUT_103_P4)), 1, 0, 0);
     case 2:
-        return func_0001FC0C((MsvAvFilter *)((char *)arg0 + 0x40), 2, 0, 0);
+        return func_0001FC0C((MsvAvFilter *)((char *)arg0 + (0x40 + LAYOUT_103_P4)), 2, 0, 0);
     default:
         return 1;
     }

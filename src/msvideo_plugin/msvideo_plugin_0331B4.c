@@ -71,7 +71,7 @@ struct Msg_338E8 {
 
 struct Self_338E8 {
     u8 pad0[0x2C];
-    u8 m2C[0x210];
+    u8 m2C[0x210 + LAYOUT_103_M200];
     u8 m23C[0x155];
     bool flag;
     s32 Method_338E8(s32 a1, s32 a2, s32 a3);

@@ -8,7 +8,7 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 s32 MsvQueOwner_32F68::Post_00033090() {
     CMsg msg;
 
@@ -19,9 +19,13 @@ s32 MsvQueOwner_32F68::Post_00033090() {
     que.Push(&msg);
     return 0;
 }
+#endif
 
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 // symbol: func_000330CC
+#endif
 
+#if FW_VERSION < 201
 s32 MsvQueOwner_32F68::Post_000330CC(s32 a1, s32 a2) {
     CMsg msg;
 
@@ -49,29 +53,12 @@ s32 MsvQueOwner_32F68::Post_00033114(s32 a1) {
 }
 #endif
 
-#if FW_VERSION == 150
-s32 func_0002B7E4(VideoStateObj *arg0) {
-    func_000296D0(arg0->unk98);
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_00033090);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_000330CC);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_00033114);
-#endif
-
-#if FW_VERSION == 103 || FW_VERSION == 152
-s32 func_0002B7E4(VideoStateObj *arg0) {
-    func_000296D0(arg0->unk98);
-    return 0;
-}
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
+s32 func_0002B7E4(VideoStateObj *arg0) {
+    func_000296D0(arg0->unk98);
+    return 0;
+}
+
 s32 func_0002B804(VideoStateObj *arg0, s32 arg1, s32 arg2) {
     func_0002CFE4(arg0->unk98, arg1, arg2);
     return 0;
@@ -478,7 +465,7 @@ struct Msg_28C5C {
 struct Self_28C5C {
     u8 pad0[0x18];
     u8 m18[0x84];
-    u8 m9C[0x2F5];
+    u8 m9C[0x2F5 + LAYOUT_103_M200];
     bool flag;
     s32 Method_28C5C(s32 a1, s32 a2, s32 a3);
 };

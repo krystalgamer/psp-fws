@@ -441,7 +441,7 @@ extern "C" s32 func_00030B50(O30B50 *o, s32 x) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030B50);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 Msv30A3C::Method_30BAC(s32 a1, s32 a2, s32 a3, s32 a4) {
     if (func_00030DC4((O30DC4 *) this->f0, a1, a2, a3, a4) != 0) {
         s32 state;
@@ -465,7 +465,7 @@ s32 Msv30A3C::Method_30BAC(s32 a1, s32 a2, s32 a3, s32 a4) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 152 && FW_VERSION < 250)
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030BAC);
 #endif
 
@@ -1105,10 +1105,14 @@ struct Item30FE8 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_00030F74(s32 *arg0, s32 *arg1);
+#endif
+
+#if FW_VERSION < 201
 extern "C" void func_00030FE8(Item30FE8 *arr) {
     s32 n;
-    for (n = 7; n >= 0; n--) {
+    for (n = (7 + LAYOUT_103_M3); n >= 0; n--) {
         if (arr[n].fC != 0) {
             break;
         }
@@ -1121,8 +1125,4 @@ extern "C" void func_00030FE8(Item30FE8 *arr) {
         }
     }
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_00030FE8);
 #endif

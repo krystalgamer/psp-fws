@@ -53,7 +53,7 @@ Class_00048EF0::Class_00048EF0() {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F234);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F27C);
@@ -74,9 +74,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", _ZN17Class_00048EF0_b2D0Ev);
 
 #if FW_VERSION < 201
 extern "C" s32 func_000383A8(s32, s32, s32 *, s32);
-#endif
 
-#if FW_VERSION == 100
 s32 MsvPlayer2::Method_25F04(MsvInfo *info) {
     s32 f28 = info->m28;
     s32 f24 = info->m24;
@@ -123,13 +121,8 @@ s32 MsvPlayer2::Method_25F04(MsvInfo *info) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_00025F04);
-#endif
-
 #if FW_VERSION == 100
 /* the picture just decoded, as a VidPicture for the output side */
-
 VidPicture *MsvPlayer2::Next() {
     AvcPicture frame;
     s32 idx = m6C - m70;
@@ -216,7 +209,7 @@ s32 func_0002F954(MsvPafWorker *arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_0002F954);
 #endif
 

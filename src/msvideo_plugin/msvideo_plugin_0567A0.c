@@ -1408,7 +1408,18 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_0005A878);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00041828);
+s32 DirCtx40F20::Method_41828(u32 idx, u32 *out) {
+    if (idx < this->count) {
+        DirEntry40F20 *e = (DirEntry40F20 *)((idx << 5) + (u32)this->entries);
+        if ((e->unk1C & 1) != 0) {
+            if (out != 0) {
+                *out = e->unk8;
+            }
+            return 1;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00044FDC);
 

@@ -12,7 +12,7 @@
 
 #if FW_VERSION == 100
 void func_000254B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_000250C0(arg0 - 0x38, arg1, arg2, arg3);
+    func_000250C0(arg0 - PAF_BASE_SIZE, arg1, arg2, arg3);
 }
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_00064D88);

@@ -989,7 +989,57 @@ s32 KO1F9F8::Method_1F9F8(paf::PhEvent *ev) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001F9F8);
+struct KO1F9F8 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    u32 flags;
+    paf::PhWidget *w;
+    s32 Method_1F9F8(paf::PhEvent *ev);
+};
+
+struct K1F9F8 {
+    float v;
+    s32 pad[3];
+};
+
+extern "C" const K1F9F8 D_000481C0;
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_0004B728);
+
+s32 KO1F9F8::Method_1F9F8(paf::PhEvent *ev) {
+    s32 r = 1;
+    s32 ret = 0;
+    u32 k = ev->unk8;
+    if (!((k >> 8) & 0x80)) {
+        u32 f = this->flags;
+        ret = 1;
+        if (!(f & 0xF)) {
+            switch (k & 0xFF) {
+            case 0x50:
+                this->v2();
+                break;
+            case 0x51:
+                this->v3();
+                break;
+            case 0x52:
+                this->flags = f | 1;
+                if (this->w != 0) this->w->SetTimeout(0x300000A, D_000481C0.v, func_00019E38, this);
+                break;
+            case 0x53:
+                this->flags = f | 4;
+                if (this->w != 0) this->w->SetTimeout(0x300000B, D_000481C0.v, func_00019E38, this);
+                break;
+            default:
+                r = 0;
+                break;
+            }
+            ret = r;
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1252,7 +1302,7 @@ extern "C" void func_000200C0(void *, void **, Img200C0 *);
 extern "C" SurfRC1A384 func_0001A384(void *view, Image1A384 *img) {
     SurfRC1A384 res(0);
     if (view != 0 && img != 0) {
-        void *pool = *(void **) ((u8 *) view + 0x1B4);
+        void *pool = *(void **) ((u8 *) view + (0x1B4 + LAYOUT_103_P4));
         Surf1A384 *surf = (Surf1A384 *) ::operator new(0x78);
         const Info1A384 *info = &img->info2C;
         Ext1A384 ext = info->ext;
@@ -1314,7 +1364,38 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001C6B0);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001A384);
+extern "C" SurfRC1A384 func_0001A384(void *view, Image1A384 *img) {
+    SurfRC1A384 res(0);
+    if (view != 0 && img != 0) {
+        void *pool = *(void **) ((u8 *) view + (0x1B4 + LAYOUT_103_P4));
+        Surf1A384 *surf = (Surf1A384 *) ::operator new(0x78);
+        const Info1A384 *info = &img->info2C;
+        Ext1A384 ext = info->ext;
+        new (surf) paf::Surface(
+            (paf::SurfacePool *)pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 1, false, 1);
+        res = surf;
+
+        Surf1A384 *s = res.ptr;
+        if (s == 0) {
+            return res;
+        }
+        if (s->mem58 == 0 && s->mem60 == 0) {
+            ((void (*)(const char *)) sce_paf_private_printf)("Failed to allocate surface.\n");
+            return res;
+        }
+        paf::Image::ImageBuffer ibuf = ((paf::Image *)img)->ToBuffer(true);
+        ImageOrder order = info->order;
+        s32 pitch = ((paf::SurfaceBase *)res.ptr)->PixelsToBytes(img->GetSize().w);
+        ((paf::Surface *)s)->Copy(0, ibuf.ptr, order, pitch);
+
+        if (__builtin_expect(info->mode >= 4 && info->mode <= 7, 0)) {
+            SurfRC1A384 copy(res);
+            func_000200C0(pool, (void **)&copy, (Img200C0 *)img);
+        }
+    }
+
+    return res;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1503,6 +1584,9 @@ struct Obj204D0 {
     u8 pad0[0x330];
     Vec204D0 vec;
     void (*cb340)(s32);
+#if FW_VERSION >= 103
+    u8 pad_f344_103[4];
+#endif
     s32 f344;
     void Method_204D0();
 };
