@@ -203,7 +203,10 @@ struct OskIme {
 /* a key's character list (6 tables of 21 at D_0000F05C, filled at run time) */
 typedef struct OskKeyChars {
     s32 count;              /* +0x00 */
-    const char **chars;     /* +0x04: UTF-8 strings */
+#if FW_VERSION >= 102
+    s32 first;              /* +0x04: index of the character typed first */
+#endif
+    const char **chars;     /* +0x04 (1.02+: +0x08): UTF-8 strings */
     const char *unk08;      /* +0x08 */
     s32 altCount;           /* +0x0C */
     const char **alt;       /* +0x10: alternative characters */
@@ -729,11 +732,16 @@ extern const char D_0000CAC4[];
 extern u8 D_0000D378[];
 extern OskKeyKind D_0000D384[0x15];
 extern OskKeyDef D_0000D528[0x50];
+extern const char D_0000DC54[];
+extern const char D_0000DC74[];
+extern const char D_0000DC9C[];
+extern const char D_0000DCF4[];
 #ifdef __cplusplus
 extern const paf::EventFunctionEntry D_0000E2E8[];
 #endif
 extern M2C_UNK D_0000E3FC;
 extern OskModeDef D_0000E408[];
+extern OskModeDef D_0001092C[];
 extern s32 D_0000E480;
 extern const char D_0000E484[];
 extern const char D_0000E488[];
@@ -847,7 +855,6 @@ extern s32 D_0000F398;
 extern s32 D_0000F3A0[6];
 extern OskKeyChars *D_0000F3B8;
 extern OskInputBox *D_000102E0;
-extern s8 D_00010440;
 extern s32 D_0001044C;
 extern float D_00010434;
 extern float D_00010438;
@@ -919,10 +926,20 @@ extern s8 D_00015FA8;
 extern s8 D_000160E0;
 extern s32 D_000160EC;
 extern s32 D_000160F0;
+#ifdef __cplusplus
+extern paf::PhWidget *D_000160F4;
+extern paf::PhWidget *D_00015FAC;
+#endif
+extern s32 D_000160F8;
+extern float D_00016100;
+extern float D_000104C0;
+extern float D_00010710;
+extern float D_000160C0;
 extern s32 D_000109B8;
-extern s32 D_00016168;
-extern s32 D_0001616C;
+extern const char *D_00016168;
+extern const u16 *D_0001616C;
 extern s32 D_00016170;
+extern OskStrList *D_00016190;
 extern s32 D_0001617C;
 extern M2C_UNK D_000163E0;
 extern s32 D_00016F8C;
@@ -1224,7 +1241,7 @@ void func_00008588(OskInputBox *arg0);
 void func_000085E0(OskInputBox *arg0);
 s32 func_00008618(OskInputBox *arg0, s32 arg1);
 s32 func_00008658(OskEdit *o, s32 limit, u32 pos, u32 count, VWStr *text);
-s32 func_000086C8(void);
+s32 func_000086C8(OskEdit *o, s32 z, float x, float y);
 VWStr *func_000088B0(VWStr *s, u32 pos, u32 n);
 void func_000089A4(OskSub *s);
 #ifdef __cplusplus
@@ -1453,4 +1470,65 @@ s32 sce_paf_private_wcslen(s32);
 }
 #endif
 
+#if defined(__cplusplus) && FW_VERSION < 201
+/* a widget's virtual methods by slot (func_00000500) */
+struct Wid0500 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual s32 v6C(s32, s32);
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual s32 v94(s32, void *); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC();
+    virtual void vC0(); virtual s32 vC4(s32, s32, const vec4 &, float, float);
+};
+
+#if FW_VERSION >= 102
+extern "C" const u16 D_00010458[];
+extern "C" s32 D_0001030C;
+extern "C" paf::PhWidget *D_00010454;
+#endif
+struct OskCountWStr {
+    u16 *buf;
+    s32 len;
+};
+
+static inline u16 *osk_wstr_alloc(u32 n) {
+    return (u16 *) sce_paf_private_malloc2(n * sizeof(u16));
+}
+
+/* the first byte of a two-byte Shift-JIS character */
+#define SJIS_LEAD(c) (((u8) ((c) + 0x7F) < 0x1F) | ((u8) ((c) + 0x20) < 0x1D))
+extern "C" void func_000061FC(OskInputBox *box, float x, float y);
+extern "C" void func_0000BC30(s32 key);
+extern "C" s32 func_0000BE88(s32 key, s32 prev);
+extern "C" void func_00001EA8(paf::PhWidget *w, const char *name, VWStr *str);
+extern "C" void func_00006A74(OskInputBox *box, float x, float y);
+#endif
+
+#ifdef __cplusplus
+extern paf::PhWidget *D_00016040;
+extern vec4 D_00015FD0;
+extern paf::PhWidget *D_00016044;
+extern paf::PhWidget *D_00016048;
+extern vec4 D_00016000;
+extern vec4 D_00015FE0;
+extern vec4 D_00016010;
+extern vec4 D_00015FF0;
+extern vec4 D_00016030;
+#endif
+#ifdef __cplusplus
+extern "C" s32 func_00003A34(s32 id);
+extern "C" void func_0000B028(s32 mode, s32 a, s32 b, s32 c);
+#endif
+#ifdef __cplusplus
+extern char D_00015F84[];
+extern s32 D_00015FB0;
+extern s32 D_00015FB4;
+#endif
 #endif

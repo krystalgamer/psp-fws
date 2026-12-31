@@ -1092,11 +1092,7 @@ const char *func_000097DC(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_000097E8);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_000097E8(const char *str) {
     s32 found = 0;
     if (str == 0) {
@@ -1150,27 +1146,56 @@ void func_000097E8(const char *str) {
 
 extern "C" void func_0000A310(s32);
 
-#if FW_VERSION < 103
+/* the key being cycled, "text was sent" and the two key handlers */
+#if FW_VERSION < 150
+#define OSK_LAST_KEY D_0000E480
+#define OSK_KEY_SENT D_0000F38C
+#define OSK_PUT_KEY func_0000A478
+#define OSK_SEND_KEY func_0000A310
+#else
+#define OSK_LAST_KEY D_000109B8
+#define OSK_KEY_SENT D_00016170
+#define OSK_PUT_KEY func_0000BE88
+#define OSK_SEND_KEY func_0000BC30
+#endif
+
+#if FW_VERSION < 201
 extern "C" void func_00009A70(s32 key) {
     s32 f_digit = 0;
     s32 f_confirm = 0;
     s32 f_cancel = 0;
     s32 f_delete = 0;
     s32 mode = 1;
+#if FW_VERSION >= 103
+    s32 ret;
+#endif
 
     switch (key) {
     case 6:
         mode = 1;
     case 2:
     do_mode:
+#if FW_VERSION < 103
         func_00009FD8();
         if (mode == 1) {
             func_00009F7C();
-            D_0000E480 = -1;
+            OSK_LAST_KEY = -1;
         }
         func_0000E8C4(mode, 1);
+#else
+        ret = func_00009FD8();
+        if (mode == 1) {
+            func_00009F7C();
+            OSK_LAST_KEY = -1;
+        }
+        if (mode != 1) {
+            func_0000E8C4(mode, 1);
+        } else if (ret == 0) {
+            func_0000E8C4(1, 1);
+        }
+#endif
         func_00009F7C();
-        D_0000E480 = -1;
+        OSK_LAST_KEY = -1;
         return;
     case 0:
         f_cancel = 1;
@@ -1190,7 +1215,7 @@ extern "C" void func_00009A70(s32 key) {
     default:
         func_00009FD8();
         func_00009F7C();
-        D_0000E480 = -1;
+        OSK_LAST_KEY = -1;
         return;
     case 9:
     case 10:
@@ -1215,16 +1240,16 @@ extern "C" void func_00009A70(s32 key) {
     }
 
     if (f_digit) {
-        if (func_0000A478(key, D_0000E480) != 0) {
-            D_0000E480 = key;
+        if (OSK_PUT_KEY(key, OSK_LAST_KEY) != 0) {
+            OSK_LAST_KEY = key;
         } else {
-            D_0000E480 = -1;
+            OSK_LAST_KEY = -1;
         }
     } else if (f_confirm) {
-        if (D_0000E480 >= 0) {
-            func_0000A310(D_0000E480);
+        if (OSK_LAST_KEY >= 0) {
+            OSK_SEND_KEY(OSK_LAST_KEY);
             if (func_0000A1B8() != 0) {
-                D_0000F38C = 1;
+                OSK_KEY_SENT = 1;
             }
         }
     } else if (f_cancel) {
@@ -1232,19 +1257,15 @@ extern "C" void func_00009A70(s32 key) {
         func_0000EAD8(1);
         func_0000E8C4(1, 1);
         func_00009F7C();
-        D_0000E480 = -1;
+        OSK_LAST_KEY = -1;
     } else if (f_delete) {
         func_00009FD8();
         func_0000EBB8();
         func_0000E8C4(1, 1);
         func_00009F7C();
-        D_0000E480 = -1;
+        OSK_LAST_KEY = -1;
     }
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_00009A70);
 #endif
 
 #if FW_VERSION < 103
@@ -1283,14 +1304,14 @@ s32 func_0000B264(const u16 *a, const u16 *b) {
     return 0;
 }
 
-s32 func_0000B2D0(s32 *arr, s32 idx) {
+extern "C" const char *func_0000B2D0(const char **arr, s32 idx) {
     if (D_0001617C != 0) {
         return arr[__builtin_allegrex_max(idx, 0)];
     }
     return arr[0];
 }
 
-s32 func_0000B2FC(s32 *arr, s32 idx) {
+extern "C" const u16 *func_0000B2FC(const u16 **arr, s32 idx) {
     if (D_0001617C != 0) {
         return arr[__builtin_allegrex_max(idx, 0)];
     }
@@ -1305,7 +1326,7 @@ void func_0000B328(void) {
 
 #if FW_VERSION == 102 || FW_VERSION == 103
 extern "C" {
-s32 func_0000AA1C(s32 *arr, s32 idx) {
+extern "C" const char *func_0000AA1C(const char **arr, s32 idx) {
     if (D_00010538 != 0) {
         return arr[__builtin_allegrex_max(idx, 0)];
     }
@@ -1337,7 +1358,7 @@ done:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" u16 *func_0000B37C(u16 *s) {
+extern "C" const u16 *func_0000B37C(const u16 *s) {
     u16 *p = s;
     while (*p != 0) {
         p++;
@@ -1350,19 +1371,19 @@ extern "C" u16 *func_0000B37C(u16 *s) {
 #endif
 
 #if FW_VERSION < 150
-#define SJIS_LEAD(c) (((u8) ((c) + 0x7F) < 0x1F) | ((u8) ((c) + 0x20) < 0x1D))
-
 s32 func_00009C7C(OskStrList *l)
 {
     s32 i = 0;
     s32 n = 0;
     const u8 *p;
 
+#if FW_VERSION < 150
     if (l->src == 0) {
         l->count = 0;
         l->count2 = 0;
         return 0;
     }
+#endif
     while (1) {
         p = (const u8 *) l->src + i;
         if (*p != 0) {
@@ -1420,10 +1441,11 @@ s32 func_00009C7C(OskStrList *l)
     }
     return 0;
 }
+#elif FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_00009C7C);
 #endif
 
 #if FW_VERSION == 150 || FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_00009C7C);
 
 INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B59C);
 
@@ -1538,10 +1560,27 @@ s32 func_00009FD8(void) {
     }
     return D_0000F364.cb0C(D_0001D780, D_0000F388);
 }
-#endif
+#elif FW_VERSION < 201
+s32 func_00009FD8(void) {
+    s32 ret = 0;
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_00009FD8);
+    if (D_0000F364.cb0C == 0) {
+        return 0;
+    }
+    {
+        if (D_00016168 != 0) {
+            if (D_0000F364.Convert != 0) {
+                char buf[64];
+                ret = D_0000F364.cb0C(D_0001D780, func_0000A240(buf, 64, D_00016168));
+            } else {
+                ret = D_0000F364.cb0C(D_0001D780, D_00016168);
+            }
+        } else if (D_0001616C != 0) {
+            ret = D_0000F364.cb0C(D_0001D780, (const char *) D_0001616C);
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1619,10 +1658,24 @@ s32 func_0000A1B8(void) {
     }
     return D_0000F364.cb08(D_0001D780, D_0000F388);
 }
-#endif
+#elif FW_VERSION < 201
+s32 func_0000A1B8(void) {
+    s32 ret = 0;
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000A1B8);
+    if (D_0000F364.cb08 != 0) {
+        if (D_00016168 != 0) {
+            if (D_0000F364.Convert != 0) {
+                char buf[64];
+                ret = D_0000F364.cb08(D_0001D780, func_0000A240(buf, 64, D_00016168));
+            } else {
+                ret = D_0000F364.cb08(D_0001D780, D_00016168);
+            }
+        } else if (D_0001616C != 0) {
+            ret = D_0000F364.cb08(D_0001D780, (const char *) D_0001616C);
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1654,21 +1707,120 @@ void func_0000EDB8(u8 *dst, s32 c, s32 n)
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000BC30);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_0000BC30(s32 key)
+{
+    s32 i;
+    s32 found = 0;
 
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000BE88);
+    if (D_00016190[key].src != 0) {
+        const char *s;
+
+        if (D_00016168 == 0) {
+            return;
+        }
+        if (D_00016190[key].src2 == 0) {
+            return;
+        }
+        for (i = 0; !found && i < D_00016190[key].count2; i++) {
+            const char **alt = &D_00016190[key].items2[i];
+
+            s = *alt;
+            if (s == NULL) {
+                return;
+            }
+            while (*(const u8 *)s != 0 && !found) {
+                if (sce_paf_private_strcmp(D_00016168, s) == 0) {
+                    s = func_0000E0B8(s);
+                    if (*(const u8 *)s == 0) {
+                        s = *alt;
+                    }
+                    found = 1;
+                } else {
+                    s = func_0000E0B8(s);
+                }
+            }
+        }
+        if (found) {
+            D_00016168 = s;
+        }
+    } else if (D_00016190[key].wsrc != 0) {
+        const u16 *s;
+
+        if (D_0001616C == 0) {
+            return;
+        }
+        if (D_00016190[key].wsrc2 == 0) {
+            return;
+        }
+        for (i = 0; !found && i < D_00016190[key].count2; i++) {
+            const u16 **alt = &D_00016190[key].witems2[i];
+
+            s = *alt;
+            if (s == NULL) {
+                return;
+            }
+            while (*s != 0 && !found) {
+                if (func_0000B264(D_0001616C, s) == 0) {
+                    s = func_0000B37C(s);
+                    if (*s == 0) {
+                        s = *alt;
+                    }
+                    found = 1;
+                } else {
+                    s = func_0000B37C(s);
+                }
+            }
+        }
+        if (found) {
+            D_0001616C = s;
+        }
+    }
+}
+
+s32 func_0000BE88(s32 key, s32 prev)
+{
+    if (D_00016170 != 0) {
+        func_00009FD8();
+        func_00009F7C();
+        if (D_00016190[key].items != 0) {
+            D_00016168 = func_0000B2D0(D_00016190[key].items, D_00016190[key].unk04);
+        } else if (D_00016190[key].witems != 0) {
+            D_0001616C = func_0000B2FC(D_00016190[key].witems, D_00016190[key].unk04);
+        }
+    } else if (prev == key) {
+        if (D_00016190[key].items != 0) {
+            D_00016168 = func_0000E0B8(D_00016168);
+            if (*D_00016168 == 0) {
+                D_00016168 = D_00016190[key].items[0];
+            }
+        } else if (D_00016190[key].witems != 0) {
+            D_0001616C = func_0000B37C(D_0001616C);
+            if (*D_0001616C == 0) {
+                D_0001616C = D_00016190[key].witems[0];
+            }
+        }
+    } else {
+        func_00009FD8();
+        if (D_00016190[key].items != 0) {
+            D_00016168 = func_0000B2D0(D_00016190[key].items, D_00016190[key].unk04);
+        } else if (D_00016190[key].witems != 0) {
+            D_0001616C = func_0000B2FC(D_00016190[key].witems, D_00016190[key].unk04);
+        }
+    }
+    if (func_0000A1B8() != 0) {
+        if (D_00016190[key].count >= 2) {
+            return 1;
+        }
+        func_00009FD8();
+    }
+    func_00009F7C();
+    return 0;
+}
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000BC30);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000BE88);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 /* move to the entry after the current one in the key's alternative lists */
-
 extern "C" void func_0000A310(s32 key)
 {
     const char *s;
@@ -1705,27 +1857,28 @@ extern "C" void func_0000A310(s32 key)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000A310);
+/* 1.02+ keys can start on a character other than their first one */
+#if FW_VERSION < 102
+#define OSK_FIRST_CHAR(k) (k).chars[0]
+#else
+#define OSK_FIRST_CHAR(k) func_0000AA1C((k).chars, (k).first)
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_0000A478(s32 key, s32 prev)
 {
     if (D_0000F38C != 0) {
         func_00009FD8();
         func_00009F7C();
-        goto first;
-    }
-    if (prev == key) {
+        D_0000F388 = OSK_FIRST_CHAR(D_0000F3B8[key]);
+    } else if (prev == key) {
         D_0000F388 = func_0000E0B8(D_0000F388);
         if (*D_0000F388 == 0) {
             D_0000F388 = D_0000F3B8[key].chars[0];
         }
     } else {
         func_00009FD8();
-first:
-        D_0000F388 = D_0000F3B8[key].chars[0];
+        D_0000F388 = OSK_FIRST_CHAR(D_0000F3B8[key]);
     }
     if (func_0000A1B8() != 0) {
         if (D_0000F3B8[key].count >= 2) {
@@ -1736,8 +1889,4 @@ first:
     func_00009F7C();
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000A478);
 #endif
