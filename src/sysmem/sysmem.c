@@ -12,11 +12,13 @@
 #include "sysmem_decls.h"
 #include "sysmem_link.h"
 
+#define MAKE_UID(uid, count) (((u32)(uid) << 5) | (((count) & 0x3F) << 1) | 1)
+
 /* The SCE assert macro passes __FILE__ / __FUNCTION__ to an inline helper: the inlined arguments are
    shared pseudos, so the strings end up in callee-saved registers loaded in the prologue. */
 static inline void protectionAssert(s32 ok, const char *file, const char *func, s32 line) {
     if (!ok) {
-        Kprintf(D_0000E96C, file, func, line);
+        Kprintf("Assertion failed at %s:%s:%04d\n", file, func, line);
         sceKernelAssert(ok, 0);
     }
 }
@@ -67,7 +69,72 @@ void HeapInit(void) {
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION >= 350
+#if FW_VERSION >= 150 && FW_VERSION < 201
+static inline s32 createHeapBlock(SceSysmemMemoryPartition *part, u32 size, u32 flag, SceSysmemHeapBlock **out) {
+    SceSysmemHeapBlock *blk;
+
+    if (flag & 2) {
+        blk = (SceSysmemHeapBlock *)func_00001EAC(part, 1, size, 0);
+    } else {
+        blk = (SceSysmemHeapBlock *)func_00001EAC(part, 0, size, 0);
+    }
+    if (blk == NULL) {
+        return 0x800200DC;
+    }
+    blk->next = blk;
+    blk->prev = blk;
+    *out = blk;
+    func_000049E0((SceSysmemLowheap *)(blk + 1), size - 8);
+    return 0;
+}
+
+SceUID sceKernelCreateHeap(s32 mpid, u32 size, u32 flag, const char *name) {
+    SceSysmemUidCB *uid;
+    SceSysmemHeapBlock *block = NULL;
+    s32 intr;
+    SceSysmemMemoryPartition *part;
+    SceSysmemHeap *heap;
+    s32 ret;
+    s32 res;
+
+    intr = suspendIntr();
+    part = MpidToCB(mpid);
+    if (part == NULL) {
+        resumeIntr(intr);
+        return 0x800200D6;
+    }
+    ret = sceKernelCreateUID(g_HeapType, name, (k1IsUserMode() != 0) ? 0xFF : 0, &uid);
+    if (ret != 0) {
+        resumeIntr(intr);
+        return ret;
+    }
+    heapAssert(uid != NULL, D_0000DA30, "sceKernelCreateHeap", 0x8C);
+    size = ((size + 7) >> 3) << 3;
+    heap = (SceSysmemHeap *)((u8 *)uid + (g_HeapType->size << 2));
+    {
+        u32 realSize;
+        if ((flag & 1) != 0) {
+            realSize = size;
+        } else {
+            realSize = 0;
+        }
+        heap->size = realSize | __builtin_allegrex_ext(flag, 1, 1);
+    }
+    heap->partId = mpid;
+    res = createHeapBlock(part, size, flag, &block);
+    if (res != 0) {
+        Kprintf("heap.c:%s:Cannot allocate memory for mpid 0x%08x [%s], size 0x%x\n", "sceKernelCreateHeap", mpid, name, size);
+        sceKernelDeleteUID(uid->uid);
+        resumeIntr(intr);
+        return res;
+    }
+    heap->firstBlock = block;
+    resumeIntr(intr);
+    return uid->uid;
+}
+#endif
+
+#if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelCreateHeap);
 #endif
 
@@ -1828,7 +1895,70 @@ s32 func_00001B64(SceSysmemUidCB *uid, SceSysmemUidCB *uidWithFunc, s32 funcId, 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/sysmem", func_00001BCC);
 
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelAllocPartitionMemory);
+static inline void *allocPartitionMemory(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr) {
+    void *ret;
+
+    if (type == 2 && (addr & 0xFF) != 0) {
+        u32 start = (addr >> 8) << 8;
+        u32 end = ((addr + size + 0xFF) >> 8) << 8;
+
+        size = end - start;
+        addr = start;
+        memoryAssert((addr & 0xFF) == 0, D_0000B194, D_0000B19C, 165);
+        memoryAssert((size & 0xFF) == 0, D_0000B194, D_0000B19C, 166);
+    }
+    ret = func_00002D28(part, type, size, addr);
+    if (ret == NULL)
+        return NULL;
+    func_000032A0(part);
+    return ret;
+}
+SceUID sceKernelAllocPartitionMemory(s32 mpid, const char *name, s32 type, u32 size, u32 addr) {
+    SceSysmemUidCB *uid;
+    SceSysmemMemoryPartition *part;
+    SceSysmemMemoryBlock *blk;
+    void *outAddr;
+    s32 oldIntr;
+    s32 ret;
+
+    if ((u32)type >= 3) {
+        Kprintf(D_0000E098, "sceKernelAllocPartitionMemory", 0xCA, type);
+        return 0x800200D8;
+    }
+    oldIntr = suspendIntr();
+    part = MpidToCB(mpid);
+    if (part == NULL) {
+        resumeIntr(oldIntr);
+        return 0x800200D6;
+    }
+    {
+        u8 flag;
+        s32 user = k1IsUserMode() != 0;
+        s32 attr = user ? 0xFF : 0;
+        if (k1IsUserMode() != 0) {
+            flag = 0xFF;
+        } else {
+            flag = attr;
+        }
+        ret = sceKernelCreateUID(g_MemBlockType, name, flag, &uid);
+    }
+    if (ret != 0) {
+        resumeIntr(oldIntr);
+        return ret;
+    }
+    blk = UID_CB_TO_DATA(uid, g_MemBlockType, SceSysmemMemoryBlock);
+    outAddr = allocPartitionMemory(part, type, size, addr);
+    if (outAddr == NULL) {
+        Kprintf("block.c:%s:failed, mpid 0x%08x, name %s, size 0x%x\n", "sceKernelAllocPartitionMemory", mpid, name, size);
+        resumeIntr(oldIntr);
+        return 0x800200D9;
+    }
+    blk->part = part;
+    blk->addr = outAddr;
+    blk->size = ((size + 0xFF) >> 8) << 8;
+    resumeIntr(oldIntr);
+    return uid->uid;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -3571,8 +3701,8 @@ s32 func_000056CC(SceSysmemMemoryPartition *part) {
     s32 i;
     u32 start;
     s32 count;
-    protectionAssert(part != NULL, D_0000E95C, "PartitionProtectInit", 208);
-    protectionAssert(__builtin_allegrex_ext(part->addr, 0, 18) == 0, D_0000E95C, "PartitionProtectInit", 209);
+    protectionAssert(part != NULL, "protection.c", "PartitionProtectInit", 208);
+    protectionAssert(__builtin_allegrex_ext(part->addr, 0, 18) == 0, "protection.c", "PartitionProtectInit", 209);
     start = part->addr >> 18;
     count = part->size >> 18;
     for (i = 0; i < count; i++) {
@@ -3580,7 +3710,7 @@ s32 func_000056CC(SceSysmemMemoryPartition *part) {
         if (idx / 8 < 4) {
             ((volatile u32 *)0xBC000000)[idx / 8] |= (part->attr & 0xF) << ((idx % 8) * 4);
         } else if ((part->attr & 0xF) != 0xF) {
-            protectionAssert(0, D_0000E95C, "PartitionProtectInit", 221);
+            protectionAssert(0, "protection.c", "PartitionProtectInit", 221);
             return 0x80020001;
         }
     }
@@ -3593,8 +3723,8 @@ s32 func_00005710(SceSysmemMemoryPartition *part) {
     s32 i;
     u32 start;
     s32 count;
-    protectionAssert(part != NULL, D_0000E95C, "PartitionProtectInit", 208);
-    protectionAssert(__builtin_allegrex_ext(part->addr, 0, 18) == 0, D_0000E95C, "PartitionProtectInit", 209);
+    protectionAssert(part != NULL, "protection.c", "PartitionProtectInit", 208);
+    protectionAssert(__builtin_allegrex_ext(part->addr, 0, 18) == 0, "protection.c", "PartitionProtectInit", 209);
     start = part->addr >> 18;
     count = part->size >> 18;
     for (i = 0; i < count; i++) {
@@ -3602,7 +3732,7 @@ s32 func_00005710(SceSysmemMemoryPartition *part) {
         if (idx / 8 < 4) {
             ((volatile u32 *)0xBC000000)[idx / 8] |= (part->attr & 0xF) << (idx * 4);
         } else if ((part->attr & 0xF) != 0xF) {
-            protectionAssert(0, D_0000E95C, "PartitionProtectInit", 221);
+            protectionAssert(0, "protection.c", "PartitionProtectInit", 221);
             return 0x80020001;
         }
     }
@@ -3617,11 +3747,35 @@ void sceKernelMemoryExtendSize(void) {
 
 INCLUDE_ASM("nonmatchings/sysmem", func_000058A8);
 
-INCLUDE_RODATA("nonmatchings/sysmem", D_0000E95C);
+INCLUDE_RODATA("nonmatchings/sysmem", D_0000E98C);
 
-INCLUDE_RODATA("nonmatchings/sysmem", D_0000E96C);
+/* main memory (physical 0x08000000-0x087FFFFF) seen through a cached or uncached user or kernel segment */
+static inline s32 isMainMemory(u32 addr) {
+    return __builtin_allegrex_ext(addr, 23, 6) == 0x10 && ((0x35 >> __builtin_allegrex_ext(addr, 29, 3)) & 1) != 0;
+}
 
-INCLUDE_ASM("nonmatchings/sysmem", sceKernelSetDdrMemoryProtection);
+s32 sceKernelSetDdrMemoryProtection(u32 addr, u32 size, s32 prot) {
+    s32 i;
+    u32 start;
+    s32 count;
+
+    protectionAssert((addr & 0x3FFFF) == 0, "protection.c", D_0000E98C, 164);
+    protectionAssert((size & 0x3FFFF) == 0, "protection.c", D_0000E98C, 165);
+    if (!isMainMemory(addr) || !isMainMemory(addr + size - 1)) {
+        protectionAssert(0, "protection.c", D_0000E98C, 168);
+        return 0x80020001;
+    }
+    start = __builtin_allegrex_ext(__builtin_allegrex_ext(addr, 0, 29), 18, 5);
+    count = size >> 18;
+    for (i = 0; i < count; i++) {
+        s32 idx = start + i;
+        volatile u32 *reg = &((volatile u32 *)0xBC000000)[idx / 8];
+        s32 shift = (idx % 8) * 4;
+
+        *reg = (*reg & ~(0xF << shift)) | (prot << shift);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/sysmem", func_000046D0);
 #endif
@@ -4419,9 +4573,88 @@ s32 sceKernelCallUIDObjCommonFunction(SceSysmemUidCB *uid, SceSysmemUidCB *uidWi
 
 #if FW_VERSION >= 150
 INCLUDE_RODATA("nonmatchings/sysmem", D_0000EABC);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+static inline s32 createUidTypeSub(SceSysmemUidCB *parent, SceSysmemUidCB *uidType, SceSysmemUidCB *metaUidType, char *name, char *metaName, s32 size, SceSysmemUidLookupFunc *funcTable, SceSysmemUidLookupFunc *metaFuncTable, SceSysmemUidCB **uidTypeOut) {
+    parent->meta->next.numChild++;
+    uidType->meta = metaUidType;
+    uidType->uid = MAKE_UID(uidType, g_uidTypeList.count);
+    g_uidTypeList.count++;
+    linkInit(&uidType->link);
+    metaUidType->uid = MAKE_UID(metaUidType, g_uidTypeList.count);
+    g_uidTypeList.count++;
+    linkInit(&metaUidType->link);
+
+    uidType->name = name;
+    metaUidType->meta = g_uidTypeList.metaRoot;
+    uidType->childSize = parent->childSize + ((u32)(size + 3) >> 2);
+    uidType->size = parent->childSize;
+    metaUidType->childSize = 6;
+    metaUidType->size = 0;
+    metaUidType->name = metaName;
+    uidType->next.next = g_uidTypeList.root->next.next;
+    g_uidTypeList.root->next.next = uidType;
+    uidType->PARENT1 = parent;
+    metaUidType->next.numChild = 0;
+    metaUidType->PARENT1 = parent->meta;
+    uidType->funcTable = funcTable;
+    *uidTypeOut = uidType;
+    metaUidType->funcTable = metaFuncTable;
+    return 0;
+}
+s32 sceKernelCreateUIDtypeInherit(const char *parentName, const char *name, s32 size, SceSysmemUidLookupFunc *funcTable, SceSysmemUidLookupFunc *metaFuncTable, SceSysmemUidCB **uidTypeOut) {
+    s32 oldIntr = suspendIntr();
+    SceSysmemUidCB *parent;
+    SceSysmemUidCB *uidType;
+    SceSysmemUidCB *metaUidType;
+    char *namePtr;
+    char *metaName;
+    s32 ret;
+    if (parentName == NULL || name == NULL) {
+        resumeIntr(oldIntr);
+        return 0x80020001;
+    }
+    if (search_UidType_By_Name(name) != NULL) {
+        resumeIntr(oldIntr);
+        return 0x800200C8;
+    }
+    parent = search_UidType_By_Name(parentName);
+    if (parent == NULL) {
+        resumeIntr(oldIntr);
+        return 0x800200C9;
+    }
+    uidType = AllocSceUIDtypeCB();
+    metaUidType = AllocSceUIDtypeCB();
+    namePtr = AllocSceUIDnamestr(name, D_0000EABC);
+    metaName = AllocSceUIDnamestr("Meta", name);
+    if (namePtr == NULL || metaName == NULL || uidType == NULL || metaUidType == NULL) {
+        if (uidType != NULL) {
+            FreeSceUIDtypeCB(uidType);
+        }
+        if (metaUidType != NULL) {
+            FreeSceUIDtypeCB(metaUidType);
+        }
+        if (namePtr != NULL) {
+            FreeSceUIDnamestr(namePtr);
+        }
+        if (metaName != NULL) {
+            FreeSceUIDnamestr(metaName);
+        }
+        resumeIntr(oldIntr);
+        return 0x80020190;
+    }
+    ret = createUidTypeSub(parent, uidType, metaUidType, namePtr, metaName, size, funcTable, metaFuncTable, uidTypeOut);
+    resumeIntr(oldIntr);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelCreateUIDtypeInherit);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/sysmem", sceKernelCreateUID);
 #endif
 
@@ -4508,9 +4741,64 @@ SceSysmemUidCB *search_UIDObj_By_Name_With_Type(const char *name, SceSysmemUidCB
     return NULL;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem", func_00006C10);
+void func_00006C10(SceSysmemUidCB *root, char *rootName, SceSysmemUidCB *metaRoot, char *metaRootName) {
+    s32 oldIntr = suspendIntr();
 
-INCLUDE_ASM("nonmatchings/sysmem", func_00006D84);
+    g_uidTypeList.root = root;
+    linkInit(&root->link);
+    linkInit(&metaRoot->link);
+    g_uidTypeList.metaRoot = metaRoot;
+    g_uidTypeList.count = 1;
+
+    g_uidTypeList.root->meta = g_uidTypeList.metaRoot;
+    g_uidTypeList.metaRoot->meta = g_uidTypeList.metaRoot;
+    g_uidTypeList.root->uid = MAKE_UID(g_uidTypeList.root, g_uidTypeList.count);
+    g_uidTypeList.count++;
+    g_uidTypeList.metaRoot->uid = MAKE_UID(g_uidTypeList.metaRoot, g_uidTypeList.count);
+    g_uidTypeList.count++;
+
+    func_000054E4((u8 *)rootName, (u8 *)"Root");
+    func_000054E4((u8 *)metaRootName, (u8 *)"MetaRoot");
+    g_uidTypeList.root->name = rootName;
+    g_uidTypeList.metaRoot->name = metaRootName;
+    g_uidTypeList.root->childSize = g_uidTypeList.metaRoot->childSize = 6;
+    g_uidTypeList.root->size = g_uidTypeList.metaRoot->size = 0;
+    g_uidTypeList.root->next.next = g_uidTypeList.root;
+    g_uidTypeList.metaRoot->next.numChild = 0;
+    g_uidTypeList.root->PARENT1 = NULL;
+    g_uidTypeList.metaRoot->PARENT1 = g_uidTypeList.root;
+    g_uidTypeList.root->funcTable = D_0000F3E0;
+    g_uidTypeList.metaRoot->funcTable = D_0000F438;
+    resumeIntr(oldIntr);
+}
+
+s32 func_00006D84(SceSysmemUidCB *parent, SceSysmemUidCB *uidType, SceSysmemUidCB *metaUidType, char *name, char *metaName, s32 size, SceSysmemUidLookupFunc *funcTable, SceSysmemUidLookupFunc *metaFuncTable, SceSysmemUidCB **uidTypeOut) {
+    parent->meta->next.numChild++;
+    uidType->meta = metaUidType;
+    uidType->uid = MAKE_UID(uidType, g_uidTypeList.count);
+    g_uidTypeList.count++;
+    linkInit(&uidType->link);
+    metaUidType->uid = MAKE_UID(metaUidType, g_uidTypeList.count);
+    g_uidTypeList.count++;
+    linkInit(&metaUidType->link);
+
+    uidType->name = name;
+    metaUidType->meta = g_uidTypeList.metaRoot;
+    uidType->childSize = parent->childSize + ((u32)(size + 3) >> 2);
+    uidType->size = parent->childSize;
+    metaUidType->childSize = 6;
+    metaUidType->size = 0;
+    metaUidType->name = metaName;
+    uidType->next.next = g_uidTypeList.root->next.next;
+    g_uidTypeList.root->next.next = uidType;
+    uidType->PARENT1 = parent;
+    metaUidType->next.numChild = 0;
+    metaUidType->PARENT1 = parent->meta;
+    uidType->funcTable = funcTable;
+    *uidTypeOut = uidType;
+    metaUidType->funcTable = metaFuncTable;
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201

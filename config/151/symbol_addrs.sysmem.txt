@@ -298,3 +298,4 @@ g_MemPartMeUser = 0x0000FD98;
 g_MemInfo_partList = 0x0000FD74;
 g_MemInfo_memSize = 0x0000FD70;
 g_PartFuncs = 0x0000F330;
+D_0000E98C = 0x0000E94C; // rom:0xE9CC

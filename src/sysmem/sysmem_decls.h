@@ -750,8 +750,14 @@ u32 sceKernelGetBlockHeadAddrUser(SceUID id);
 
 void *func_00002D28(SceSysmemMemoryPartition *part, s32 type, u32 size, u32 addr);
 
-extern char D_0000E95C[]; /* 1.50: "protection.c" */
+extern SceSysmemUidLookupFunc D_0000F3E0[];
 
-extern char D_0000E96C[]; /* 1.50: "Assertion failed at %s:%s:%04d\n" */
+extern SceSysmemUidLookupFunc D_0000F438[];
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_0000E098[]; /* "block.c:%s:%04d:type arg illegal: type=%d \n" */
+#endif
+
+extern char D_0000E98C[]; /* "sceKernelSetDdrMemoryProtection" */
 
 #endif

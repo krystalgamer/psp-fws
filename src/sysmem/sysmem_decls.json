@@ -430,7 +430,9 @@
   "g_suspendHandlers": "extern SceSysmemSuspendHandler g_suspendHandlers[32];",
   "g_sysEventHandlers": "extern SceSysEventHandler *g_sysEventHandlers;",
   "g_uidTypeList": "extern SceSysmemUidList g_uidTypeList;",
-  "D_0000E95C": "extern char D_0000E95C[]; /* 1.50: \"protection.c\" */",
-  "D_0000E96C": "extern char D_0000E96C[]; /* 1.50: \"Assertion failed at %s:%s:%04d\\n\" */"
+  "D_0000F3E0": "extern SceSysmemUidLookupFunc D_0000F3E0[];",
+  "D_0000F438": "extern SceSysmemUidLookupFunc D_0000F438[];",
+  "D_0000E098": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern char D_0000E098[]; /* \"block.c:%s:%04d:type arg illegal: type=%d \\n\" */\n#endif",
+  "D_0000E98C": "extern char D_0000E98C[]; /* \"sceKernelSetDdrMemoryProtection\" */"
  }
 }
