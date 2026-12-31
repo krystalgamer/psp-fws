@@ -15,6 +15,7 @@
 /* cst4[152]: first */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "vshmain_decls.h"
 
 template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::operator=(Rc_0000F510 *p);
@@ -1078,7 +1079,7 @@ static inline void activatePlugin0(const char *name, s32 arg1) {
             iface->f0(arg1);
         }
         B8_6764 *b8 = (B8_6764 *)D_0003089C->unkB8;
-        if (__builtin_expect(b8 != NULL, 0)) {
+        if (unlikely(b8 != NULL)) {
             b8->f54();
         }
         InputDevice_PspPad_Unlock();
@@ -1093,7 +1094,7 @@ static inline void activatePluginC(const char *name, s32 arg1) {
             iface->fC(arg1);
         }
         B8_6764 *b8 = (B8_6764 *)D_0003089C->unkB8;
-        if (__builtin_expect(b8 != NULL, 0)) {
+        if (unlikely(b8 != NULL)) {
             b8->f54();
         }
         InputDevice_PspPad_Unlock();
@@ -1326,7 +1327,7 @@ void func_000073B8(void) {
 
 void func_0000746C(s32 a) {
     D_0003089C->unk3C = a;
-    if (__builtin_expect(paf::View::Find(D_0002A178) == 0, 0)) {
+    if (unlikely(paf::View::Find(D_0002A178) == 0)) {
         return;
     }
     sce_paf_private_printf("%s %d\n", "OnAuthPage_Finished", 0x3BA);
