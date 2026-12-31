@@ -2077,7 +2077,36 @@ void func_00012C84(s32 result, s32 b, s32 c, void *arg) {
     func_00013170(3);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007CDC);
+void func_00007CDC(s32 id) {
+    Unk_D_0003089C *m;
+
+    if (id < 0 || id >= 4) {
+        return;
+    }
+    func_00013080(id);
+    m = D_0003089C;
+    if (m->slots[id].unk0 == 0) {
+        switch (id) {
+        case 0:
+            func_0000E204(m, 1);
+            D_0003089C->slots[0].unk0 = Job_Start(0, func_00007880, 0, -1, -1, func_00007A58);
+            break;
+        case 1:
+            func_0000E204(m, 1);
+            D_0003089C->slots[1].unk0 = Job_Start(0, func_00007B00, 0, -1, -1, func_00012BF0);
+            break;
+        case 2:
+            m->slots[2].unk0 = Job_Start(0, func_00007BE0, 0, -1, -1, func_00012C4C);
+            break;
+        case 3:
+            m->slots[3].unk0 = Job_Start(0, func_00007BE0, 0, -1, -1, func_00012C84);
+            break;
+        default:
+            return;
+        }
+    }
+    D_0003089C->slotCount++;
+}
 
 void func_00013080(u32 id) {
     if (id < 4 && D_0003089C->slots[id].unk0 != 0) {
@@ -2269,7 +2298,36 @@ void func_00012C84(s32 result, s32 b, s32 c, void *arg) {
     func_00013170(3);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007CDC);
+void func_00007CDC(s32 id) {
+    Unk_D_0003089C *m;
+
+    if (id < 0 || id >= 4) {
+        return;
+    }
+    func_00013080(id);
+    m = D_0003089C;
+    if (m->slots[id].unk0 == 0) {
+        switch (id) {
+        case 0:
+            func_0000E204(m, 1);
+            D_0003089C->slots[0].unk0 = Job_Start(0, func_00007880, 0, -1, -1, func_00007A58);
+            break;
+        case 1:
+            func_0000E204(m, 1);
+            D_0003089C->slots[1].unk0 = Job_Start(0, func_00007B00, 0, -1, -1, func_00012BF0);
+            break;
+        case 2:
+            m->slots[2].unk0 = Job_Start(0, func_00007BE0, 0, -1, -1, func_00012C4C);
+            break;
+        case 3:
+            m->slots[3].unk0 = Job_Start(0, func_00007BE0, 0, -1, -1, func_00012C84);
+            break;
+        default:
+            return;
+        }
+    }
+    D_0003089C->slotCount++;
+}
 
 void func_00013080(u32 id) {
     if (id < 4 && D_0003089C->slots[id].unk0 != 0) {
@@ -2570,7 +2628,31 @@ vec4 func_00014154(s32 kind) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00014154);
+vec4 func_00014154(s32 kind) {
+    vec4 pos(0.0f, 0.0f, 0.0f, D_00029C98);
+
+    switch (kind) {
+    case 0:
+        pos.x = D_00029C9C;
+        break;
+    case 1:
+    case 3:
+        pos.x = D_00029CA0;
+        break;
+    case 2:
+        pos.x = D_00029CA4;
+        break;
+    case 4:
+        pos.x = D_00029CA8;
+        break;
+    case 5:
+        break;
+    case 6:
+        pos = D_0003089C->xmbar->GetPos(0, vec4(0.0f, 0.0f, 0.0f, D_00029C98));
+        break;
+    }
+    return pos;
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
@@ -2754,14 +2836,14 @@ VWStr &VWStr::operator=(const VWStr &o) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-void VWStr::Assign(const u16 *s) {
+VWStr &VWStr::Assign(const u16 *s) {
     s32 n;
 
     n = 0;
     if (s != NULL) {
         n = sce_paf_private_wcslen((s32) s);
     }
-    Assign(s, n);
+    return Assign(s, n);
 }
 #endif
 
@@ -2781,21 +2863,12 @@ VWStr &VWStr::Assign(const u16 *s, s32 n) {
     this->len = 0;
     return *this;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000A9F8);
-
-void func_00009100(M2C_UNK **arg0) {
-    *arg0 = &D_0002A540;
-    operator delete((void *) ((s32) arg0));
+Class_0002A540::~Class_0002A540() {
 }
 #endif
 
 #if FW_VERSION == 100
-Class_0002A540::~Class_0002A540() {
-}
-
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00018114);
 #endif
 

@@ -716,7 +716,7 @@ static inline int vm_screen_w() { return 480; }
 static inline int vm_screen_h() { return 272; }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000109A8(s32, s32) {
     VmMode *m = (VmMode *)&D_0001A9F0;
     m->mode = 0;
@@ -758,10 +758,6 @@ void func_000109A8(s32, s32) {
     pw->SetTexture(*(paf::SurfaceRCPtr<paf::Surface> *)&surf, 0);
     delete img;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_000109A8);
 #endif
 
 #if FW_VERSION < 150
@@ -821,7 +817,7 @@ s32 func_00010CE8(VshJob *job, s32) {
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_00010CE8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00010EDC(s32, VshJob *job, s32, s32 err) {
     paf::Image *img = (paf::Image *) job->a;
     VmSurfPtr surf(0);
@@ -876,10 +872,6 @@ void func_00010EDC(s32, VshJob *job, s32, s32 err) {
     }
     delete job;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00010EDC);
 #endif
 
 #if FW_VERSION < 201

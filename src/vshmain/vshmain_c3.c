@@ -2,6 +2,11 @@
 /* cflags: -O2 -ffunction-sections */
 /* cflags[100]: -O2 -ffunction-sections */
 /* cst[100]: unmerged */
+/* cst[102]: unmerged */
+/* cst[103]: unmerged */
+/* cst[150]: unmerged */
+/* cst[151]: unmerged */
+/* cst[152]: unmerged */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "vshmain_decls.h"
@@ -225,13 +230,7 @@ s32 VmMainC0::LoadMicon(s32 kind, const char **pathPtr, s32 maxSize) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" void func_00018428(void *);
-#endif
-
-#if FW_VERSION < 201
 extern "C" void *func_0000EEE0(Str_00003E3C path, s32 *outSize, s32 maxSize) {
     SceIoStat st;
     void *buf;
@@ -252,11 +251,7 @@ extern "C" void *func_0000EEE0(Str_00003E3C path, s32 *outSize, s32 maxSize) {
             return buf;
         }
     }
-#if FW_VERSION >= 102 && FW_VERSION < 150
-    func_00018428(buf);
-#else
     sce_paf_private_free(buf);
-#endif
     return 0;
 }
 #endif
@@ -703,16 +698,7 @@ void func_0000F640(VshMainObj *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000F6A0);
-
-void func_0000F6B0(M2C_UNK **arg0) {
-    *arg0 = &D_0002ABF0;
-    operator delete((void *) ((s32) arg0));
-}
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_0002ABF0::~Class_0002ABF0() {
 }
 #endif
@@ -1044,9 +1030,43 @@ void func_0000FEF8(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000FEF8);
+#endif
 
+#if FW_VERSION == 152
+extern "C" s32 func_00014D54_v150(paf::PhWidget *page, s32, s32);
+
+void func_0000FEF8(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) {
+    if (D_0003089C->unk70 != 0) {
+        sceVshCommonGui_61A1FA3A(D_0003089C->unk70, 0.0f, 0.0f);
+    }
+    D_0001A9C0->PageClose(D_0002AC20);
+    func_00014D54_v150((paf::PhWidget *) D_0001A9C0->PageRoot(D_000186C8), 0, 0);
+    func_0001228C((s32) D_0003089C, 0);
+}
+#endif
+
+#if FW_VERSION == 151
+extern "C" s32 func_00014D54_v150(paf::PhWidget *page, s32, s32);
+#endif
+
+#if FW_VERSION == 150
+extern "C" s32 func_00014D54_v150(paf::PhWidget *page, s32, s32);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+void func_0000FEF8(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) {
+    if (D_0003089C->unk70 != 0) {
+        sceVshCommonGui_61A1FA3A(D_0003089C->unk70, 0.0f, 0.0f);
+    }
+    D_0001A9C0->PageClose(D_0002AC20);
+    func_00014D54_v150((paf::PhWidget *) D_0001A9C0->PageRoot(D_000186C8), 0, 0);
+    func_0001228C((s32) D_0003089C, 0);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000FF64);
 
 void func_0000FFCC(void) {

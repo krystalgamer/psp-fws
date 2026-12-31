@@ -336,7 +336,7 @@ s32 func_00014EF0(s32 a, s32 kind) {
 INCLUDE_ASM("nonmatchings/vshmain_f", func_00017B5C);
 
 void func_00017C3C(s32 arg0) {
-    sceSystemFileFree(arg0);
+    sceIoClose(arg0);
 }
 #endif
 
@@ -441,7 +441,7 @@ s32 func_00014EF0(s32 a, s32 kind) {
 INCLUDE_ASM("nonmatchings/vshmain_f", func_00017860);
 
 void func_0001795C(s32 arg0) {
-    sceSystemFileFree(arg0);
+    sceIoClose(arg0);
 }
 #endif
 
@@ -599,7 +599,7 @@ INCLUDE_RODATA("nonmatchings/vshmain_f", D_0001F4A0);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00015260(s32 arg0) {
-    sce_paf_private_free(arg0);
+    sceSystemFileFree(arg0);
 }
 
 INCLUDE_RODATA("nonmatchings/vshmain_f", D_0002BA80);

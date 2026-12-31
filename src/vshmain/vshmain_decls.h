@@ -495,7 +495,7 @@ public:
     VWStr &operator=(const VWStr &o);
     VWStr &Append(const u16 *s, s32 n);
     VWStr &Assign(const u16 *s, s32 n);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     VWStr &Assign(const u16 *s);
 #else
     void Assign(const u16 *s);
@@ -1050,7 +1050,7 @@ public:
     VArrIter() {}
 #endif
     VArrIter(T *q) : p(q) {}
-#if FW_VERSION != 100
+#if FW_VERSION >= 201
     VArrIter(const VArrIter &o) : p(o.p) {}
 #endif
     ~VArrIter() {}
@@ -1082,6 +1082,7 @@ public:
 /* a growable array of Str_00003E3C (vector-like), real name unknown */
 class VStrArray {
 public:
+    bool empty() const { return count == 0; }
     Str_00003E3C *data;
     s32 count;
     s32 capacity;
@@ -1602,8 +1603,8 @@ struct VmMainC0 {
     paf::MiconRCPtr<Mp_000094E4> unk24;     /* 0x0C */
     paf::MiconRCPtr<Mp_00009514> unk28;
     s32 unk0;                               /* 0x14 */
-    void *pixels[3];
     paf::SurfacePool *clutPool;
+    void *pixels[3];                        /* 0x1C: texture buffers of 0x7F800, 0x38400 and 0xB400 bytes */
     s32 flags[6];                           /* 0x28: "loaded" flag per resource kind */
 #else
     s32 unk0;
@@ -1617,6 +1618,9 @@ struct VmMainC0 {
     paf::SurfaceRCPtr<paf::Surface> unk20;
     paf::MiconRCPtr<Mp_000094E4> unk24;
     paf::MiconRCPtr<Mp_00009514> unk28;
+#endif
+#if FW_VERSION >= 102
+    VmMainC0(paf::SurfacePool *pool);
 #endif
     ~VmMainC0();
     void Reset();
@@ -2858,7 +2862,11 @@ void func_00002DD4(void);
 s32 func_00002DDC(void);
 void func_00002DFC(void);
 M2C_UNK func_00003090(...);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000328C(s32 arg0);
+#else
 void func_0000328C(void);
+#endif
 void func_00003488(void);
 void func_000034D4(void);
 void func_000035B0(void);
@@ -2875,7 +2883,11 @@ s32 func_00003BB4(void);
 void func_00003C78(s32 arg0);
 #endif
 void func_00003C94(s32 arg0);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_00003CB0(s32 arg0);
+#else
 void func_00003CB0(void);
+#endif
 s32 func_00003CCC(void *sf, const char *key, void *value);
 void func_00003D18(s32 init, s32 prio);
 void func_00003DFC(void);
