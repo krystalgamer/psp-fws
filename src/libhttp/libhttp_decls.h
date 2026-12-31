@@ -1025,7 +1025,9 @@ int func_0000A584(int target_id, SceHttpConn **dst);
 void func_0000A73C(void);
 #if FW_VERSION != 150
 #if FW_VERSION < 150 || FW_VERSION >= 152
+#if FW_VERSION < 150 || FW_VERSION >= 201
 s32 func_0000A774(s32, s32, s32);
+#endif
 #endif
 #endif
 #if FW_VERSION == 150
