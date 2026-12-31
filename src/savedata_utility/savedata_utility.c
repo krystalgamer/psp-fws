@@ -314,7 +314,7 @@ SuMem_00000464::~SuMem_00000464() {
     }
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 250
 Class_000243B0::Class_000243B0() {
 #if FW_VERSION >= 102
     unk5C = 0;
@@ -345,9 +345,68 @@ Class_000243B0::~Class_000243B0() {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility", func_00000784);
+#if FW_VERSION == 100
+extern const char D_0001F254[0x14] = "dialog";
+#endif
 
+#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 250)
+s32 SuPageCtx::StartJob(s32 arg1, s32 arg2) {
+    void *o;
+    if (Init(arg1, arg2) == 0) {
+        return 0;
+    }
+#if FW_VERSION >= 150
+    this->unk150_64 = -1;
+#endif
+#if FW_VERSION >= 102
+    ((VStr *) ((u8 *) this + 4))->Assign("dialog");
+#else
+    ((VStr *) ((u8 *) this + 4))->Assign(D_0001F254);
+#endif
+    this->unk54 = (void *) arg2;
+    o = new Class_000250F0((s32) this, true, true);
+    this->unk24 = o;
+    if (o == 0) {
+        return 0;
+    }
+#if FW_VERSION >= 102
+    o = new Class_00020438((s32) this, 0);
+#else
+    o = new Class_00024FA8((s32) this, 0);
+#endif
+    this->pageMgr = o;
+    if (o == 0) {
+        return 0;
+    }
+    o = new Class_0001F6D0((s32) this);
+    this->unk2C = o;
+    if (o == 0) {
+        return 0;
+    }
+    func_0000C69C(0);
+    o = new Class_00024F10((s32) this, (s32) this->jobMgr);
+    this->unk14 = (s32) o;
+    return o != 0;
+}
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/savedata_utility", D_000212DC);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/savedata_utility", D_000212EC);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/savedata_utility", D_0001FCFC);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/savedata_utility", func_00000784);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_utility", D_0001FD08);
 #endif
 
@@ -406,10 +465,6 @@ INCLUDE_ASM("nonmatchings/savedata_utility", _ZN23Class_000212F8_b2_b2_b2D0Ev);
 INCLUDE_ASM("nonmatchings/savedata_utility", func_00000820);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility", func_00000798);
-#endif
-
 #if FW_VERSION >= 250 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_utility", func_000008A4);
 #endif
@@ -417,26 +472,14 @@ INCLUDE_ASM("nonmatchings/savedata_utility", func_000008A4);
 #if FW_VERSION == 152
 extern "C" s32 func_00010BE4(s32 arg0);
 extern "C" void func_00007638(struct Sd4AF4Obj *obj, s32 arg1);
-extern "C" s32 func_000008A4(SuStateObj *arg0) {
-    if (arg0->unk20 != 0) {
-        func_00007638((struct Sd4AF4Obj *)arg0->unk20, 0);
-    }
-    if (arg0->unk28 != 0) {
-        func_00008E40(arg0->unk28);
-        func_00008E24(arg0->unk28);
-    }
-#if FW_VERSION == 102 || FW_VERSION == 103
-    return func_000124D0(arg0) != 0;
-#else
-    return func_00010BE4(arg0) != 0;
-#endif
-}
 #endif
 
 #if FW_VERSION == 150
 extern "C" s32 func_00010BE4(s32 arg0);
 extern "C" void func_00007638(struct Sd4AF4Obj *obj, s32 arg1);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 250
 extern "C" s32 func_000008A4(SuStateObj *arg0) {
     if (arg0->unk20 != 0) {
         func_00007638((struct Sd4AF4Obj *)arg0->unk20, 0);
@@ -477,42 +520,6 @@ s32 func_000008A4(SuStateObj *arg0) {
 #endif
 
 #if FW_VERSION == 100
-extern const char D_0001F254[0x14] = "dialog";
-
-s32 SuPageCtx::StartJob(s32 arg1, s32 arg2) {
-    void *o;
-    if (Init(arg1, arg2) == 0) {
-        return 0;
-    }
-#if FW_VERSION >= 150
-    this->unk150_64 = -1;
-#endif
-    ((VStr *) ((u8 *) this + 4))->Assign(D_0001F254);
-    this->unk54 = (void *) arg2;
-    o = new Class_000250F0((s32) this, true, true);
-    this->unk24 = o;
-    if (o == 0) {
-        return 0;
-    }
-#if FW_VERSION >= 102
-    o = new Class_00020438((s32) this, 0);
-#else
-    o = new Class_00024FA8((s32) this, 0);
-#endif
-    this->pageMgr = o;
-    if (o == 0) {
-        return 0;
-    }
-    o = new Class_0001F6D0((s32) this);
-    this->unk2C = o;
-    if (o == 0) {
-        return 0;
-    }
-    func_0000C69C(0);
-    o = new Class_00024F10((s32) this, (s32) this->jobMgr);
-    this->unk14 = (s32) o;
-    return o != 0;
-}
 
 s32 func_00000850(SuStateObj *arg0) {
     if (arg0->unk20 != 0) {

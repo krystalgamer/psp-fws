@@ -55,6 +55,8 @@ struct SdPoolBuf {
 
 
 
+
+
 /* allocate the buffer pool: count buffers of size bytes (rounded up to 16) */
 extern "C" s32 func_00011AD4(u8 count, u16 reqSize) {
     D_00021CB8 = 0;
@@ -151,6 +153,8 @@ extern "C" extern const char D_0002292C[];
 
 
 
+
+
 /* create ms0:/PSP and ms0:/PSP/SAVEDATA when they do not exist */
 extern "C" s32 func_00013040(void) {
     s32 r;
@@ -183,6 +187,8 @@ extern "C" s32 func_00013040(void) {
 
 #if FW_VERSION == 150
 extern "C" extern const char D_0002293C[];
+
+
 
 
 
@@ -1181,72 +1187,9 @@ extern "C" s32 func_00013AD8(SdSaveParam *p, u32 blk, u8 withEntries) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_013D04", func_00012EA8);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 /* size of a save in blocks of `blk` bytes: PARAM.SFO, the data file and the four optional files */
 s32 func_00012894(SdSaveParam *p, u32 blk, u8 withEntries) {
-#if FW_VERSION >= 150
-    s32 ret;
-    s32 count = 2;
-    u32 blocks = (0x1330 + blk - 1) / blk + (p->dataSize + 0x10 + blk - 1) / blk;
-
-    if (p->icon0.buf != 0 && p->icon0.size != 0) {
-        count++;
-        blocks += (p->icon0.size + blk - 1) / blk;
-    } else if (p->icon0.path != 0) {
-        SceIoStat st;
-        ret = sceIoGetstat(p->icon0.path, &st);
-        if (ret != 0) {
-            return ret;
-        }
-        count++;
-        blocks += (st.st_size + (blk - 1)) / blk;
-    }
-    if (p->icon1.buf != 0 && p->icon1.size != 0) {
-        count++;
-        blocks += (p->icon1.size + blk - 1) / blk;
-    } else if (p->icon1.path != 0) {
-        SceIoStat st;
-        ret = sceIoGetstat(p->icon1.path, &st);
-        if (ret != 0) {
-            return ret;
-        }
-        count++;
-        blocks += (st.st_size + (blk - 1)) / blk;
-    }
-    if (p->pic1.buf != 0 && p->pic1.size != 0) {
-        count++;
-        blocks += (p->pic1.size + blk - 1) / blk;
-    } else if (p->pic1.path != 0) {
-        SceIoStat st;
-        ret = sceIoGetstat(p->pic1.path, &st);
-        if (ret != 0) {
-            return ret;
-        }
-        count++;
-        blocks += (st.st_size + (blk - 1)) / blk;
-    }
-    if (p->snd0.buf != 0 && p->snd0.size != 0) {
-        count++;
-        blocks += (p->snd0.size + blk - 1) / blk;
-    } else if (p->snd0.path != 0) {
-        SceIoStat st;
-        ret = sceIoGetstat(p->snd0.path, &st);
-        if (ret != 0) {
-            return ret;
-        }
-        count++;
-        blocks += (st.st_size + (blk - 1)) / blk;
-    }
-    ret = blocks * blk;
-    if (withEntries) {
-        ret += func_00012624(count, blk);
-    }
-    return ret;
-#else
     SceIoStat st;
     s32 count = 2;
 #if FW_VERSION >= 102
@@ -1287,10 +1230,13 @@ s32 func_00012894(SdSaveParam *p, u32 blk, u8 withEntries) {
         blocks += (st.st_size + (blk - 1)) / blk;
     }
     if (withEntries) {
+#if FW_VERSION >= 102
+        return blocks * blk + func_00012C80(count, blk);
+#else
         return blocks * blk + func_00012624(count, blk);
+#endif
     }
     return blocks * blk;
-#endif
 }
 #endif
 

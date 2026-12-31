@@ -1431,33 +1431,7 @@ void func_00004980(SuPageCtx *arg0) {
         func_000049E4((paf::PhWidget *) page, (Ctx49E4 *)arg0, 1);
     }
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004C6C);
-
-void func_00004C98(paf::PhWidget *w, void *arg) {
-    if (w == NULL || arg == NULL) {
-        return;
-    }
-#if FW_VERSION >= 150
-    w->SetInterval(0xD4, 16.67f, func_00004CE0, arg);
-#else
-    w->SetInterval(0xD4, 16.0f, func_00004CE0, arg);
-#endif
-}
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004F68);
-
-void func_00004D70(paf::PhWidget *w, void *arg) {
-    if (w == NULL || arg == NULL) {
-        return;
-    }
-    w->SetInterval(0xD2, 16.0f, func_00004DB8, arg);
-}
-#endif
-
-#if FW_VERSION < 201
 extern u16 D_00020A5C[];
 
 struct VWStr49E4 {
@@ -1499,9 +1473,7 @@ struct Ctx49E4 {
     u8 pad24[0xC];
     SuKeyTable *id30;
 };
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_000049E4(paf::PhWidget *page, Ctx49E4 *ctx, s32 show_) {
     u8 show = (u8) show_;
     if (ctx == NULL) {
@@ -1577,10 +1549,23 @@ void func_00004C98(paf::PhWidget *w, void *arg) {
 }
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00004F68);
+
+void func_00004D70(paf::PhWidget *w, void *arg) {
+    if (w == NULL || arg == NULL) {
+        return;
+    }
+#if FW_VERSION >= 150
+    w->SetInterval(0xD2, 16.67f, func_00004DB8, arg);
+#else
+    w->SetInterval(0xD2, 16.0f, func_00004DB8, arg);
+#endif
+}
+#endif
+
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00005500);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_0000559C);
 #endif
 
 #if FW_VERSION < 201
@@ -1607,12 +1592,18 @@ extern "C" void func_00004CE0(paf::PhWidget * w, paf::PhTimer * t, int id, SuPag
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_002300", D_00020AE8);
+#endif
 
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void func_00004D70(paf::PhWidget *w, void *arg) {
     if (w == NULL || arg == NULL) {
         return;
     }
+#if FW_VERSION >= 150
+    w->SetInterval(0xD2, 16.67f, func_00004DB8, arg);
+#else
     w->SetInterval(0xD2, 16.0f, func_00004DB8, arg);
+#endif
 }
 #endif
 

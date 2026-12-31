@@ -140,6 +140,8 @@ extern "C" s32 func_000119C8(const char *);
 
 
 
+
+
 /* create ms0:/PSP and ms0:/PSP/SAVEDATA when they do not exist */
 extern "C" s32 func_000026B0(void) {
     s32 r;
@@ -875,7 +877,7 @@ s32 func_0001212C(const char *dirName, s32 (*isCanceled)(s32), s32 job, u32 blk,
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 /* size of a save in blocks of `blk` bytes: PARAM.SFO, the data file and the four optional files */
 s32 func_0001232C(SdSaveParam *p, u32 blk, u8 withEntries) {
 #if FW_VERSION >= 150
@@ -974,18 +976,16 @@ s32 func_0001232C(SdSaveParam *p, u32 blk, u8 withEntries) {
         blocks += (st.st_size + (blk - 1)) / blk;
     }
     if (withEntries) {
+#if FW_VERSION >= 102
+        return blocks * blk + func_00012C44(count, blk);
+#else
         return blocks * blk + func_000120BC(count, blk);
+#endif
     }
     return blocks * blk;
 #endif
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0114E8", func_0001232C);
-#endif
-
-#if FW_VERSION < 201
 u32 func_000125E8(u16 mode) {
     if (mode & 0x10) {
         return (mode & 0xE00) | 0x100;

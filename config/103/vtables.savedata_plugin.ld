@@ -144,3 +144,6 @@ D_00020FA4 = D_00021C94;
 D_00020FA8 = D_00021C98;
 func_0000FA70 = _ZN7Sd_FA703AddEiPKc;
 sceVshCommonGui_5D36BCE6 = _ZN3vsh11ContentInfo4InfoEff;
+func_00012EA8 = func_00012894;
+__divdi3 = func_00020568;
+func_00004C6C = func_000049E4;

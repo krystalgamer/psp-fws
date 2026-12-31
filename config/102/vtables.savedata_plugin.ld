@@ -147,3 +147,6 @@ D_00020FB0 = D_000215F8;
 func_00008C80 = func_00009414;
 sceVshCommonGui_61A1FA3A = _ZN3vsh11ContentInfo4MenuEff;
 sceVshCommonGui_5D36BCE6 = _ZN3vsh11ContentInfo4InfoEff;
+func_00012EA8 = func_00012894;
+__divdi3 = func_00020568;
+func_00004C6C = func_000049E4;
