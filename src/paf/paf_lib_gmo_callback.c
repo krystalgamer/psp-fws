@@ -75,10 +75,6 @@ void func_00151EA8( const char *filename, SceGimPicture *picture )
 }
 
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_callback", D_001A1E54);
-INCLUDE_RODATA("nonmatchings/paf_lib_gmo_callback", D_001A1E60);
-INCLUDE_RODATA("nonmatchings/paf_lib_gmo_callback", D_001A1E70);
-INCLUDE_RODATA("nonmatchings/paf_lib_gmo_callback", D_001A1E80);
-
 #else
 
 #if FW_VERSION == 152 || (FW_VERSION >= 201 && FW_VERSION < 270)
@@ -158,11 +154,13 @@ INCLUDE_ASM("nonmatchings/paf_lib_gmo_callback", func_00151EA8);
 
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_callback", D_001A1E54);
 
+#if FW_VERSION != 152
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_callback", D_001A1E60);
 
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_callback", D_001A1E70);
 
 INCLUDE_RODATA("nonmatchings/paf_lib_gmo_callback", D_001A1E80);
+#endif
 #endif
 
 #endif

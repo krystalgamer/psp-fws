@@ -360,7 +360,7 @@ segments:
       - [0x123A00, .rodata, paf_100_prnt]
       - [0x123C28, .rodata, paf_100_wprnt]
       - [0x123E54, .rodata, paf_150_gmo_callback]
-      - [0x123ED0, .rodata, paf_150_gmo_model]
+      - [0x123E60, .rodata, paf_150_gmo_model]
       - [0x123EDC, .rodata, paf_150_gmo_bone]
       - [0x123F88, .rodata, paf_155D20]
       - [0x123FAC, .rodata, paf_150_gmo_material]
