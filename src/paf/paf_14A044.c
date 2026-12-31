@@ -1952,7 +1952,7 @@ extern s8 D_001A4B70[];
 extern "C" s32 sce_paf_private_look_ctype_table(s32 c);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 s32 sce_paf_private_look_ctype_table(s32 c) { return D_001A4B70[c + 1]; }
 #else
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_look_ctype_table);
@@ -2530,7 +2530,17 @@ extern "C" s32 sce_paf_private_memcmp(const void *a, const void *b, s32 n) {
 }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 151 && FW_VERSION < 200
+extern "C" s32 sce_paf_private_memcmp(const void *a, const void *b, s32 n) {
+    const unsigned char *p = (const unsigned char *)a, *q = (const unsigned char *)b;
+    for (; n > 0; n--, p++, q++) {
+        if (*p != *q) return (*p < *q) ? -1 : 1;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_memcmp);
 #endif
 
@@ -2859,7 +2869,31 @@ rd:
     goto done;
 }
 
-INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_fwrite);
+extern "C" s32 sce_paf_private_fwrite(void *buf, s32 size, s32 n, ScePafFile *f) {
+    if (f == 0 || f->flags == 0) {
+        return 0;
+    }
+    if (!(f->flags & 0x4000)) {
+        f->err |= 1;
+        return 0;
+    }
+    if (f->fd < 0) {
+        return 0;
+    }
+    if (f->err != 0) {
+        return 0;
+    }
+    s32 bytes = size * n;
+    if (bytes == 0) {
+        return 0;
+    }
+    s32 w = sceIoWrite(f->fd, buf, bytes);
+    if (w < 0) {
+        f->err |= 1;
+        return 0;
+    }
+    return w / size;
+}
 
 extern "C" s32 sce_paf_private_fclose(ScePafFile *f) {
     int ret = -1;

@@ -496,6 +496,214 @@ INCLUDE_ASM("nonmatchings/paf_117408", func_000BA850);
 #endif
 
 #if FW_VERSION < 200
+#if FW_VERSION >= 150
+s32 func_000BA8C0(FontHandle *font, u16 charCode, SceFontGlyphImage *img) {
+    s32 ret;
+    if (font == NULL) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    if (img == NULL) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    ret = func_000BC530(font, charCode, 0);
+    if (ret != 0) {
+        return ret;
+    }
+    if (font->glyph.bitmapWidth == 0 || font->glyph.bitmapHeight == 0) {
+        return 0;
+    }
+    if (font->image == NULL) {
+        return SCE_FONT_ERROR_OUT_OF_MEMORY;
+    }
+    switch (img->pixelFormat) {
+    case SCE_FONT_PIXELFORMAT_4:
+        func_000BCE0C(font->image, font->glyph.bitmapWidth, font->glyph.bitmapHeight, img, 0, 0, img->bufWidth, img->bufHeight);
+        break;
+    case SCE_FONT_PIXELFORMAT_4_REV:
+        break;
+    case SCE_FONT_PIXELFORMAT_8:
+        func_000BD15C(font->image, font->glyph.bitmapWidth, font->glyph.bitmapHeight, img, 0, 0, img->bufWidth, img->bufHeight);
+        break;
+    case SCE_FONT_PIXELFORMAT_24:
+        break;
+    case SCE_FONT_PIXELFORMAT_32:
+        break;
+    }
+    return 0;
+}
+
+s32 func_000BA9C4(FontHandle *font, u16 charCode, SceFontGlyphImage *img) {
+    s32 ret;
+    if (font == NULL) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    if (img == NULL) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    ret = func_000BC96C(font, charCode);
+    if (ret != 0) {
+        return ret;
+    }
+    if (font->glyph.bitmapWidth == 0 || font->glyph.bitmapHeight == 0) {
+        return 0;
+    }
+    if (font->image == NULL) {
+        return SCE_FONT_ERROR_OUT_OF_MEMORY;
+    }
+    switch (img->pixelFormat) {
+    case SCE_FONT_PIXELFORMAT_4:
+        func_000BCE0C(font->image, font->glyph.bitmapWidth, font->glyph.bitmapHeight, img, 0, 0, img->bufWidth, img->bufHeight);
+        break;
+    case SCE_FONT_PIXELFORMAT_4_REV:
+        break;
+    case SCE_FONT_PIXELFORMAT_8:
+        func_000BD15C(font->image, font->glyph.bitmapWidth, font->glyph.bitmapHeight, img, 0, 0, img->bufWidth, img->bufHeight);
+        break;
+    case SCE_FONT_PIXELFORMAT_24:
+        break;
+    case SCE_FONT_PIXELFORMAT_32:
+        break;
+    }
+    return 0;
+}
+
+s32 func_000BAAC8(FontHandle *font, u16 charCode, SceFontGlyphImage *img, s32 clipX, s32 clipY, s32 clipW, s32 clipH) {
+    s32 ret;
+    if (font == NULL) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    if (img == NULL) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    if (clipW == 0 || clipH == 0) {
+        return 0;
+    }
+    if (clipX + clipW == 0) {
+        return 0;
+    }
+    if (clipY + clipH == 0) {
+        return 0;
+    }
+    if (clipX >= img->bufWidth) {
+        return 0;
+    }
+    if (clipY >= img->bufHeight) {
+        return 0;
+    }
+    ret = func_000BC530(font, charCode, 0);
+    if (ret != 0) {
+        return ret;
+    }
+    if (font->glyph.bitmapWidth == 0 || font->glyph.bitmapHeight == 0) {
+        return 0;
+    }
+    if (font->image == NULL) {
+        return SCE_FONT_ERROR_OUT_OF_MEMORY;
+    }
+    switch (img->pixelFormat) {
+    case SCE_FONT_PIXELFORMAT_4:
+        func_000BCE0C(font->image, font->glyph.bitmapWidth, font->glyph.bitmapHeight, img, clipX, clipY, clipW, clipH);
+        break;
+    case SCE_FONT_PIXELFORMAT_4_REV:
+        break;
+    case SCE_FONT_PIXELFORMAT_8:
+        func_000BD15C(font->image, font->glyph.bitmapWidth, font->glyph.bitmapHeight, img, clipX, clipY, clipW, clipH);
+        break;
+    case SCE_FONT_PIXELFORMAT_24:
+        break;
+    case SCE_FONT_PIXELFORMAT_32:
+        break;
+    }
+    return 0;
+}
+
+s32 func_000BAC4C(FontHandle *font, u16 charCode, SceFontGlyphImage *img, s32 clipX, s32 clipY, s32 clipW, s32 clipH) {
+    s32 ret;
+    if (font == NULL) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    if (img == NULL) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    if (clipW == 0 || clipH == 0) {
+        return 0;
+    }
+    if (clipX + clipW == 0) {
+        return 0;
+    }
+    if (clipY + clipH == 0) {
+        return 0;
+    }
+    if (clipX >= img->bufWidth) {
+        return 0;
+    }
+    if (clipY >= img->bufHeight) {
+        return 0;
+    }
+    ret = func_000BC96C(font, charCode);
+    if (ret != 0) {
+        return ret;
+    }
+    if (font->glyph.bitmapWidth == 0 || font->glyph.bitmapHeight == 0) {
+        return 0;
+    }
+    if (font->image == NULL) {
+        return SCE_FONT_ERROR_OUT_OF_MEMORY;
+    }
+    switch (img->pixelFormat) {
+    case SCE_FONT_PIXELFORMAT_4:
+        func_000BCE0C(font->image, font->glyph.bitmapWidth, font->glyph.bitmapHeight, img, clipX, clipY, clipW, clipH);
+        break;
+    case SCE_FONT_PIXELFORMAT_4_REV:
+        break;
+    case SCE_FONT_PIXELFORMAT_8:
+        func_000BD15C(font->image, font->glyph.bitmapWidth, font->glyph.bitmapHeight, img, clipX, clipY, clipW, clipH);
+        break;
+    case SCE_FONT_PIXELFORMAT_24:
+        break;
+    case SCE_FONT_PIXELFORMAT_32:
+        break;
+    }
+    return 0;
+}
+
+INCLUDE_RODATA("nonmatchings/paf_117408", D_0011EEE0);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001314E8);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131500);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_0011EF0C);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131528);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_0011EF34);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_0011EF48);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_0011EF5C);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_0013153C);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131548);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131554);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_0013156C);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131578);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131584);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_0013158C);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131594);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315A4);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315B4);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315BC);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315C8);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315D0);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315DC);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315EC);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315F8);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131608);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131614);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131620);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131634);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131640);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_0013165C);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131668);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_0013167C);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131690);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_0011F0D8);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_0011F0EC);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001316B8);
+#else
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BA8C0);
 
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BA998);
@@ -511,6 +719,7 @@ INCLUDE_ASM("nonmatchings/paf_117408", func_000BAC20);
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BAC4C);
 
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BADA4);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 float func_000BBAAC(FontLib *lib, s32 *err, float pixels) {
