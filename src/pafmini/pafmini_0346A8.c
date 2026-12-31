@@ -5292,7 +5292,7 @@ extern "C" Pr_00059EEC func_00059EEC(void *t, void *k) {
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00059EEC);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 void RbTree_59F30::Fn_00059F30(RbNode_59F30 *z) {
     RbNode_59F30 *y;
     RbNode_59F30 *p;
@@ -5363,7 +5363,7 @@ void RbTree_59F30::Fn_00059F30(RbNode_59F30 *z) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_00059F30);
 #endif
 

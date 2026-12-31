@@ -2626,14 +2626,23 @@ INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_000273E8);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_00027CF8);
-
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_000274CC);
-
 struct PSJSHeap_150 {
+    PSJSHeap_150();
     PSJSHeap_150(void *buf, u32 size);
     ~PSJSHeap_150();
 };
+
+PSJSHeap_150::PSJSHeap_150() {
+    if (D_000FC9B4 == 0) {
+        D_0010DDEC = 0x80000;
+        *(void **) &D_0010F1C0 = sce_paf_private_malloc(0x80000);
+        D_000FC9C0 = 1;
+        D_0010F1C4 = Heap_Create(0, D_0010DDEC, D_0010F1C0);
+        D_0010F1C8 = 0;
+        D_000FC9CC = Heap_Alloc(D_0010F1C4, 0, 0x2800);
+    }
+    D_000FC9B4 = D_000FC9B4 + 1;
+}
 
 PSJSHeap_150::PSJSHeap_150(void *buf, u32 size) {
     if (D_000FC9B4 == 0) {

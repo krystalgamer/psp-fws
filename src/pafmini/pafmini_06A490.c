@@ -5502,7 +5502,7 @@ extern "C" void func_0008B6B0(struct PafAppearPrim20 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 void Obj_8B6D4::Draw() {
     if (!(this->appear->name == D_00106C98) && this->widget != 0) {
         vec4 c = this->widget->color;
@@ -5512,7 +5512,7 @@ void Obj_8B6D4::Draw() {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_06A490", func_0008B6D4);
 #endif
 

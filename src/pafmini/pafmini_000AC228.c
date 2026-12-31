@@ -8407,7 +8407,36 @@ extern "C" void func_000C7DA0(void) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C7DA0);
 #endif
 
+#if FW_VERSION < 200
+extern "C" s32 func_000C7DF8(void) {
+    s32 ret = 1;
+    s32 len2;
+    if (D_00122258.unk3F86 + D_00122258.unk18BA >= 100) {
+        goto end;
+    }
+    len2 = D_00122258.unk3F88 + D_00122258.unk18BA;
+    if (len2 >= 150) {
+        goto end;
+    }
+    if (D_00122258.unk18EE > D_00122258.unk18F0) {
+        goto end;
+    }
+    if (D_00122258.unk41EE & 8) {
+        if (D_00122258.unk41EE & 4) {
+            if (len2 >= 100) {
+                goto end;
+            }
+        }
+    }
+    if (D_00122258.unk18BA < D_00122258.unk18F2) {
+        ret = 0;
+    }
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C7DF8);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C7E7C);
 
@@ -8498,7 +8527,53 @@ extern "C" void func_000C811C(s16 a0) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C811C);
 #endif
 
+#if FW_VERSION < 200
+extern "C" void func_000C8218(s16 mode, u8 *buf, s16 len) {
+    s16 i;
+    s16 alpha_cnt = 0;
+    for (i = 0; i < len; i++) {
+        u8 c = buf[i];
+        s32 kind = 0;
+        s32 delta;
+        if (func_000D25E4(c) == 0) {
+            delta = 0x20;
+            if ((u32)(c - 0x61) < 0x1A) {
+                kind = 1;
+            } else if ((u32)(c - 0x41) < 0x1A) {
+                kind = 2;
+            }
+        } else {
+            i++;
+            delta = 0x21;
+            if (c != 0x82) {
+                continue;
+            }
+            c = buf[i];
+            if ((u8)(c + 0x7F) < 0x1A) {
+                kind = 1;
+            } else if ((u32)(c - 0x60) < 0x1A) {
+                kind = 2;
+            }
+        }
+        if (kind != 0) {
+            alpha_cnt++;
+        }
+        if (mode == 2 || (mode == 3 && alpha_cnt != 1)) {
+            if (kind == 2) {
+                c = (u8)(c + delta);
+            }
+            buf[i] = c;
+        } else if (mode == 1 || (mode == 3 && alpha_cnt == 1)) {
+            if (kind == 1) {
+                c = (u8)(c - delta);
+            }
+            buf[i] = c;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000C8218);
+#endif
 
 #if FW_VERSION < 200
 extern "C" {

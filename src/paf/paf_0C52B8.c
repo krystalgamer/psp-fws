@@ -1150,7 +1150,7 @@ extern "C" s32 *func_0006DF68(s32 *arg0, s32 arg1, s32 *arg2) {
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0006DF68);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 void RbTree_6DFAC::Fn_0006DFAC(RbNode_6DFAC *z) {
     RbNode_6DFAC *y;
     RbNode_6DFAC *p;
@@ -1221,7 +1221,7 @@ void RbTree_6DFAC::Fn_0006DFAC(RbNode_6DFAC *z) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 260
+#if FW_VERSION >= 200 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0006DFAC);
 #endif
 

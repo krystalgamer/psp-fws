@@ -221,7 +221,7 @@ extern "C" void func_0002C95C(RbTree_2C95C *tree, RbNode_2C95C *x, RbNode_2C95C 
 // symbol: func_0002C590
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 void RbTree_2C590::Fn_0002C590(RbNode_2C590 *z) {
     RbNode_2C590 *y;
     RbNode_2C590 *p;
@@ -298,7 +298,7 @@ void RbTree_2C590::Fn_0002C590(RbNode_2C590 *z) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 260
+#if FW_VERSION >= 200 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002C590);
 #endif
 

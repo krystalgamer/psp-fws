@@ -6038,7 +6038,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087DB8);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087E5C);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 void PhApp87F00::Draw() {
     paf::PhWidget *w = this->widget;
     if (w == 0) {
@@ -6059,7 +6059,7 @@ void PhApp87F00::Draw() {
 }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00087F00);
 #endif
 
