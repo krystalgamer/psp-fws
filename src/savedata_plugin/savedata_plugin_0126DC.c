@@ -139,10 +139,7 @@ void func_00012A24(s32 arg0, paf::PhWidget *arg1) {
     arg1->KillTimerCB(0x6F);
     arg1->SetTimeout(0x6F, 300.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00012ECC, (void *) arg0);
 }
-#endif
 
-
-#if FW_VERSION < 201
 void func_00012A7C(s32 arg0, s32 arg1) {
     if (__builtin_expect(arg1 != 0, 1)) {
         func_00012ECC(arg1, 0, 0, arg0);
@@ -324,14 +321,26 @@ extern "C" void func_00012D94(paf::PhWidget *a0, paf::PhTimer *, s32, struct Obj
 INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00012D94);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00012ECC(paf::PhWidget *w, s32 arg1, s32 arg2, s32 arg) {
     w->SetInterval(0x70, 16.0f, func_00012D94, (void *) arg);
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00012ECC);
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0126DC", D_00022850);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0126DC", D_00022860);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0126DC", D_00021F80);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0126DC", D_000218D0);
 #endif
 
 #if FW_VERSION == 100

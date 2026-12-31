@@ -191,9 +191,37 @@ Class_00022070::~Class_00022070() {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_0000603C);
+extern "C" void func_0000603C(s32 *p) {
+    s32 *q = p + 1;
+    if (q[1] != 0 && func_0000BC04((SuStateObj *)((void *)p[0xD])) == 0) {
+        u32 n = q[1] - 1; s32 t = *(s32 *)(p[1] + (n << 2));
+        p[5] = t;
+        ((void (*)(void *, s32)) func_00005AA8)(q, t);
+        func_0000BDF0((SuJobCtx *)p[0xD], p[6], p[7], (s32)(p + 5));
+    }
+}
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000060BC);
+extern "C" void func_00005854(s32 a, u32 code, s32 *out) {
+    switch (code) {
+    case 0x80101010:
+    case 0x80101011:
+    case 0x80101012:
+    case 0x80101013:
+    case 0x80101014:
+    case 0x80101015:
+    case 0x80102103:
+    case 0x80105002:
+    case 0x80105005:
+    case 0x80105008:
+    case 0x80105009:
+    case 0x80107005:
+    case 0x80107008:
+    case 0x80107009:
+        *out = 8;
+        return;
+    }
+    *out = 2;
+}
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021DF0);
 #endif
@@ -214,13 +242,7 @@ extern "C" void func_000057D4(s32 *p) {
         func_0000BDF0((SuJobCtx *)p[0xD], p[6], p[7], (s32)(p + 5));
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000057D4);
-#endif
-
-#if FW_VERSION < 150
 extern "C" void func_00005854(s32 a, u32 code, s32 *out) {
     switch (code) {
     case 0x80101010:
@@ -244,15 +266,9 @@ extern "C" void func_00005854(s32 a, u32 code, s32 *out) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000058E4);
-#endif
-
 #if FW_VERSION < 201
 extern u16 D_00021E48[];
-#endif
 
-#if FW_VERSION == 100
 void SuPageCtx::FormatError(void *view, u32 err, VWStr *out) {
     out->Assign(D_00021E48);
     if ((err & 0x100000) == 0) {
@@ -303,6 +319,22 @@ void SuPageCtx::FormatError(void *view, u32 err, VWStr *out) {
         out->Assign((const u16 *)scePaf_BB3CBD19((s32)view, (void *)msg, -1));
     }
 }
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000221E4);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000221F4);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021934);
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_0002128C);
 #endif
 
 #if FW_VERSION < 201
@@ -483,10 +515,13 @@ void func_00005EF8(Class_00020CB8 *arg0) {
         arg0->unk58 = 0;
     }
 }
+#endif
 
-#if FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00004140(void);
 #endif
+
+#if FW_VERSION < 201
 extern "C" void func_00003F78(void);
 #endif
 
@@ -665,10 +700,11 @@ extern const float D_00020C98 = 400.0f;
 INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021F98);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
 #if FW_VERSION == 103
 extern const char D_00021958[];
 #endif
+
+#if FW_VERSION < 150
 void func_00006048(SuListPage *arg0) {
     s32 temp_v0;
     SuHost *temp_a0;
@@ -686,7 +722,7 @@ void func_00006048(SuListPage *arg0) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00006048);
+INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000212C8);
 #endif
 
 #if FW_VERSION < 201
@@ -721,7 +757,14 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000061EC);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00020CB8);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_0000625C);
+void func_0000625C(s32 arg0, s32 arg1, SuPageCtx *arg2) {
+    static const char str1[] = "ope_title_name";
+    static const char str2[] = "ope_size";
+    static const char str3[] = "ope_makedate";
+    func_0000FA70((Sd_FA70 *)arg2->keyTable, 5, str1);
+    func_0000FA70((Sd_FA70 *)arg2->keyTable, 6, str2);
+    func_0000FA70((Sd_FA70 *)arg2->keyTable, 7, str3);
+}
 #endif
 
 #if FW_VERSION == 103

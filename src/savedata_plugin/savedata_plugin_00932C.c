@@ -11,7 +11,11 @@ extern const float D_00020FC8;
 extern "C" void func_00004670(void *pg, void *o, s32 z);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00932C", D_00021CC0);
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION == 103
 extern "C" void func_0000932C(SuPageCtx *obj) {
     void **v;
     void *pg;
@@ -30,7 +34,7 @@ extern "C" void func_0000932C(SuPageCtx *obj) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/savedata_plugin_00932C", func_0000932C);
 #endif
 
@@ -46,9 +50,7 @@ Class_00022488::Class_00022488() {
 Class_00022488::~Class_00022488() {
     Close();
 }
-#endif
 
-#if FW_VERSION < 150
 void func_0000ABBC(SdSaveParam *sp_obj) {
     sp_obj->unkA38 = 0;
     sp_obj->unkA3C = 0;
