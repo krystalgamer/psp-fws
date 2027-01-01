@@ -391,19 +391,106 @@ void func_00017F3C(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_0001876C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018954);
+struct Text18954 {
+    virtual ~Text18954();
+};
+struct Conv18954 {
+    void *vt;
+    u16 buf[1];
+};
+
+/* convert text and return a copy, cut to max characters with "..."; deletes text */
+extern "C" u16 *func_00018954(Conv18954 *conv, Text18954 *text, s32 max) {
+    s32 len = func_00017DF8((struct Self17DF8 *) conv, (struct Tag17DF8 *) text, max);
+    if (text != NULL) {
+        delete text;
+    }
+    if (len == 0) {
+        conv->buf[0] = 0;
+    }
+    if (len <= max) {
+        conv->buf[len + 1] = 0;
+    } else {
+        conv->buf[max - 1] = '.';
+        conv->buf[max] = '.';
+        conv->buf[max + 1] = '.';
+        conv->buf[max + 2] = 0;
+        len = max + 2;
+    }
+    u16 *ret = new u16[len + 1];
+    sce_paf_private_memcpy(ret, conv->buf, (len + 1) * 2);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018868);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018954);
+struct Text18954 {
+    virtual ~Text18954();
+};
+struct Conv18954 {
+    void *vt;
+    u16 buf[1];
+};
+
+/* convert text and return a copy, cut to max characters with "..."; deletes text */
+extern "C" u16 *func_00018954(Conv18954 *conv, Text18954 *text, s32 max) {
+    s32 len = func_00017DF8((struct Self17DF8 *) conv, (struct Tag17DF8 *) text, max);
+    if (text != NULL) {
+        delete text;
+    }
+    if (len == 0) {
+        conv->buf[0] = 0;
+    }
+    if (len <= max) {
+        conv->buf[len + 1] = 0;
+    } else {
+        conv->buf[max - 1] = '.';
+        conv->buf[max] = '.';
+        conv->buf[max + 1] = '.';
+        conv->buf[max + 2] = 0;
+        len = max + 2;
+    }
+    u16 *ret = new u16[len + 1];
+    sce_paf_private_memcpy(ret, conv->buf, (len + 1) * 2);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00019A88);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018954);
+struct Text18954 {
+    virtual ~Text18954();
+};
+struct Conv18954 {
+    void *vt;
+    u16 buf[1];
+};
+
+/* convert text and return a copy, cut to max characters with "..."; deletes text */
+extern "C" u16 *func_00018954(Conv18954 *conv, Text18954 *text, s32 max) {
+    s32 len = func_00017DF8((struct Self17DF8 *) conv, (struct Tag17DF8 *) text, max);
+    if (text != NULL) {
+        delete text;
+    }
+    if (len == 0) {
+        conv->buf[0] = 0;
+    }
+    if (len <= max) {
+        conv->buf[len + 1] = 0;
+    } else {
+        conv->buf[max - 1] = '.';
+        conv->buf[max] = '.';
+        conv->buf[max + 1] = '.';
+        conv->buf[max + 2] = 0;
+        len = max + 2;
+    }
+    u16 *ret = new u16[len + 1];
+    sce_paf_private_memcpy(ret, conv->buf, (len + 1) * 2);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201
