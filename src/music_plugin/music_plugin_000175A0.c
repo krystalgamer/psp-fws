@@ -237,7 +237,7 @@ extern "C" s32 func_00017C30(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00018C4C(u8 *list, s32 *item);
 
 /* whether item is known to the database and has state bit 0 set; always false without the mask */
@@ -253,21 +253,6 @@ extern "C" u8 func_00018644(u8 *db, s32 item, s32 mask) {
 }
 #endif
 
-#if FW_VERSION == 150
-extern "C" s32 func_00018C4C(u8 *list, s32 *item);
-
-/* whether item is known to the database and has state bit 0 set; always false without the mask */
-extern "C" u8 func_00018644(u8 *db, s32 item, s32 mask) {
-    if (item == 0 || func_000172D0(db, item) == 0) {
-        return 0;
-    }
-    s32 state = *(s32 *) (func_00018C4C(db + 0xC, &item) + 0x28);
-    if (mask != 0 && (state & 1)) {
-        return 1;
-    }
-    return 0;
-}
-#endif
 
 #if FW_VERSION == 103
 extern "C" s32 func_00019E6C(u8 *list, s32 *item);

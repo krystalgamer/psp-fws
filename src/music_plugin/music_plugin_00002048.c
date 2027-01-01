@@ -4971,13 +4971,41 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2F0);
 
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009A0C);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" u8 D_00064B31;
+
+extern "C" void func_00009A0C(paf::PhWidget *a0, u8 *ev, void *a2) {
+    if (D_00061E2C != 0) {
+        u32 key = ev[8];
+        switch (key) {
+        case 0x52:
+            func_0001C594((MusicPlayerObj *) D_00061E1C);
+            D_00061E2C = 0;
+            break;
+        case 0x53:
+            func_0001C5CC((MusicPlayerObj *) D_00061E1C);
+            D_00061E2C = 0;
+            break;
+        case 3:
+        case 4:
+            D_00061E2C = 0;
+            break;
+        }
+    } else {
+        u32 key = ev[8];
+        switch (key) {
+        case 3:
+        case 4:
+        case 0x52:
+        case 0x53:
+            func_0001C604((MusicPlayerObj *) D_00061E1C);
+            D_00064B31 = 0;
+            break;
+        }
+    }
+}
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009A0C);
-#endif
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2B8);
