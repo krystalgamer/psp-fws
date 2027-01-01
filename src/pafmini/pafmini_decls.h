@@ -5441,15 +5441,6 @@ public:
 struct PafWStr;
 namespace paf {
 #if FW_VERSION <= 152
-/* a spin whose values are labels (name inferred; the AM/PM field of PhClock) */
-class PhLabelSpin : public PhSpin {
-public:
-    PhLabelSpin(PhWidget *parent, PhAppear *appear);
-    int SetCount(int count, bool loop);
-    u8 unk674[4];
-    struct { void **data; u32 count; u32 cap; s32 unkC; } labels;   /* 0x678 */
-    u8 unk688[8];
-};
 class PhClock : public PhWidget {
 public:
     struct datetime_t { u16 year; u8 month, day, hour, min, sec, pad; };
@@ -5494,7 +5485,7 @@ public:
     PhButton *focus;                            /* 0x3C8 (1.00), 0x3CC (1.5x) */
     PhLabelText *seps[4];
     PhNumSpin *spins[6];                        /* year, month, day, hour, minute, second */
-    PhLabelSpin *ampm;
+    PhItemSpin *ampm;
 };
 #else
 class PhClock {

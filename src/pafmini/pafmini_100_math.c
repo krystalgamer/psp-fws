@@ -5,16 +5,10 @@
 #include "pafmini_decls.h"
 
 #if FW_VERSION == 100
-struct Kf { float v; };
-
-extern "C" const float D_000DF730;
-
 extern "C" float sce_paf_private_sqrtf(float x) {
     if (!(x < 0.0f)) return __builtin_sqrtf(x);
-    return D_000DF730;
+    return __builtin_nanf("");
 }
-
-INCLUDE_RODATA("nonmatchings/pafmini_100_math", D_000DF730);
 
 extern "C" float func_000EFAF4(float x) {
     if (x <= 0.0f) {
@@ -30,13 +24,11 @@ extern "C" float func_000EFAF4(float x) {
     return sum + sum;
 }
 
-extern "C" const Kf D_0010C8EC = {1.0f};
-
 extern "C" float func_000EFB84(float x) {
     float t = (float)(int)x;
     float r;
     if (x >= 0.0f) {
-        if (x - t > 0.0f) r = t + D_0010C8EC.v;
+        if (x - t > 0.0f) r = t + 1.0f;
         else r = t;
     } else {
         r = t;
@@ -56,20 +48,15 @@ extern "C" float func_000BF6B0(float x) {
     return sum;
 }
 
-extern "C" const Kf D_0010C8F4 = {1.0f};
-extern "C" const Kf D_0010C8F8 = {2.718281746f};
-
 extern "C" float func_000BF6B0(float x);
 extern "C" float func_000BF6FC(float x) {
-    if (x < 0.0f) return D_0010C8F4.v / func_000BF6FC(-x);
-    if (x < D_0010C8F4.v) return func_000BF6B0(x);
+    if (x < 0.0f) return 1.0f / func_000BF6FC(-x);
+    if (x < 1.0f) return func_000BF6B0(x);
     int n = (int)x;
-    float r = D_0010C8F4.v;
-    for (int i = 0; i < n; i++) r *= D_0010C8F8.v;
+    float r = 1.0f;
+    for (int i = 0; i < n; i++) r *= 2.718281746f;
     return r * func_000BF6B0(x - (float)n);
 }
-
-extern "C" const Kf D_0010C8FC = {1.0f};
 
 extern "C" float sce_paf_private_floorf(float x) {
     float t = (float)(int)x;
@@ -77,31 +64,25 @@ extern "C" float sce_paf_private_floorf(float x) {
     if (x >= 0.0f) {
         r = t;
     } else {
-        if (x - t < 0.0f) r = t - D_0010C8FC.v;
+        if (x - t < 0.0f) r = t - 1.0f;
         else r = t;
     }
     return r;
 }
-
-extern "C" const Kf D_0010C900 = {0.5f};
-extern "C" const Kf D_0010C904 = {1.0f};
-extern "C" const Kf D_0010C908 = {-0.5f};
 
 extern "C" float func_000BF80C(float x) {
     float t = (float)(int)x;
     float r;
     if (x >= 0.0f) {
-        if (x - t >= D_0010C900.v) r = t + D_0010C904.v;
+        if (x - t >= 0.5f) r = t + 1.0f;
         else r = t;
     } else {
-        if (x - t <= D_0010C908.v) r = t - D_0010C904.v;
+        if (x - t <= -0.5f) r = t - 1.0f;
         else r = t;
     }
     return r;
 }
 
-extern "C" const Kf D_0010C90C = {1.0f};
-extern "C" const Kf D_0010C910 = {1e-6f};
 extern "C" float func_000EFAF4(float x);
 
 extern "C" float sce_paf_private_powf(float x, float y) {
@@ -110,17 +91,17 @@ extern "C" float sce_paf_private_powf(float x, float y) {
         if (x < 0.0f) {
             if (0.0f < y - (float)n) return 0.0f;
         }
-        return D_0010C90C.v / sce_paf_private_powf(x, -y);
+        return 1.0f / sce_paf_private_powf(x, -y);
     }
     if (y == 0.0f) goto one;
-    if (sce_paf_private_fabsf(y - (float)n) <= D_0010C910.v) {
+    if (sce_paf_private_fabsf(y - (float)n) <= 1e-6f) {
         float r = x;
         for (int i = 1; (float)i < y; i++) r *= x;
         return r;
     }
     return func_000BF6FC(y * func_000EFAF4(x));
 one:
-    return D_0010C90C.v;
+    return 1.0f;
 }
 
 void *func_000EFE8C(const void *s, s32 c, s32 n) {

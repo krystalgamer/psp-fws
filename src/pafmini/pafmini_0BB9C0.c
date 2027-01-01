@@ -1,9 +1,9 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
 /* compiler[150]: 1.5.1 */
-/* cflags[152]: -O2 -fno-merge-constants */
-/* cflags[151]: -O2 -fno-merge-constants */
-/* cflags[150]: -O2 -fno-merge-constants */
+/* cflags[152]: -O2 -fno-merge-constants -fno-math-errno */
+/* cflags[151]: -O2 -fno-merge-constants -fno-math-errno */
+/* cflags[150]: -O2 -fno-merge-constants -fno-math-errno */
 /* cflags[100]: -O2 -fno-merge-constants */
 
 #if FW_VERSION < 201
@@ -2232,67 +2232,28 @@ float sce_paf_private_tanf(float x) {
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_tanf);
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_sqrtf);
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" float sce_paf_private_sqrtf(float x) {
+    if (!(x < 0.0f)) return __builtin_sqrtf(x);
+    return __builtin_nanf("");
+}
 
-INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000DF730);
+extern "C" float sce_paf_private_logf(float x);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_logf);
-#endif
-
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_ceilf);
-#endif
-
-#if FW_VERSION == 151
-extern "C" const Kf D_000F8330 = {1.0f};
 
 extern "C" float func_000EFB84(float x) {
     float t = (float)(int)x;
     float r;
     if (x >= 0.0f) {
-        if (x - t > 0.0f) r = t + D_000F8330.v;
+        if (x - t > 0.0f) r = t + 1.0f;
         else r = t;
     } else {
         r = t;
     }
     return r;
 }
-#endif
 
-#if FW_VERSION == 150
-extern "C" const Kf D_000FA0B0 = {1.0f};
-
-extern "C" float func_000EFB84(float x) {
-    float t = (float)(int)x;
-    float r;
-    if (x >= 0.0f) {
-        if (x - t > 0.0f) r = t + D_000FA0B0.v;
-        else r = t;
-    } else {
-        r = t;
-    }
-    return r;
-}
-#endif
-
-#if FW_VERSION == 152
-extern "C" const Kf D_000FA0F0 = {1.0f};
-
-extern "C" float func_000EFB84(float x) {
-    float t = (float)(int)x;
-    float r;
-    if (x >= 0.0f) {
-        if (x - t > 0.0f) r = t + D_000FA0F0.v;
-        else r = t;
-    } else {
-        r = t;
-    }
-    return r;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" float func_000BF6B0(float x) {
     float sum = x + 1.0f;
     float p = x;
@@ -2304,60 +2265,15 @@ extern "C" float func_000BF6B0(float x) {
     }
     return sum;
 }
-#endif
-
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BF6B0);
-#endif
-
-#if FW_VERSION == 151
-extern "C" const Kf D_000F8338 = {1.0f};
-extern "C" const Kf D_000F833C = {2.718281746f};
 
 extern "C" float func_000BF6FC(float x) {
-    if (x < 0.0f) return D_000F8338.v / func_000BF6FC(-x);
-    if (x < D_000F8338.v) return func_000BF6B0(x);
+    if (x < 0.0f) return 1.0f / func_000BF6FC(-x);
+    if (x < 1.0f) return func_000BF6B0(x);
     int n = (int)x;
-    float r = D_000F8338.v;
-    for (int i = 0; i < n; i++) r *= D_000F833C.v;
+    float r = 1.0f;
+    for (int i = 0; i < n; i++) r *= 2.718281746f;
     return r * func_000BF6B0(x - (float)n);
 }
-#endif
-
-#if FW_VERSION == 150
-extern "C" const Kf D_000FA0B8 = {1.0f};
-extern "C" const Kf D_000FA0BC = {2.718281746f};
-
-extern "C" float func_000BF6FC(float x) {
-    if (x < 0.0f) return D_000FA0B8.v / func_000BF6FC(-x);
-    if (x < D_000FA0B8.v) return func_000BF6B0(x);
-    int n = (int)x;
-    float r = D_000FA0B8.v;
-    for (int i = 0; i < n; i++) r *= D_000FA0BC.v;
-    return r * func_000BF6B0(x - (float)n);
-}
-#endif
-
-#if FW_VERSION == 152
-extern "C" const Kf D_000FA0F8 = {1.0f};
-extern "C" const Kf D_000FA0FC = {2.718281746f};
-
-extern "C" float func_000BF6FC(float x) {
-    if (x < 0.0f) return D_000FA0F8.v / func_000BF6FC(-x);
-    if (x < D_000FA0F8.v) return func_000BF6B0(x);
-    int n = (int)x;
-    float r = D_000FA0F8.v;
-    for (int i = 0; i < n; i++) r *= D_000FA0FC.v;
-    return r * func_000BF6B0(x - (float)n);
-}
-#endif
-
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BF6FC);
-#endif
-
-#if FW_VERSION == 151
-extern "C" const Kf D_000F8340 = {1.0f};
 
 extern "C" float sce_paf_private_floorf(float x) {
     float t = (float)(int)x;
@@ -2365,111 +2281,57 @@ extern "C" float sce_paf_private_floorf(float x) {
     if (x >= 0.0f) {
         r = t;
     } else {
-        if (x - t < 0.0f) r = t - D_000F8340.v;
+        if (x - t < 0.0f) r = t - 1.0f;
         else r = t;
     }
     return r;
 }
-#endif
-
-#if FW_VERSION == 150
-extern "C" const Kf D_000FA0C0 = {1.0f};
-
-extern "C" float sce_paf_private_floorf(float x) {
-    float t = (float)(int)x;
-    float r;
-    if (x >= 0.0f) {
-        r = t;
-    } else {
-        if (x - t < 0.0f) r = t - D_000FA0C0.v;
-        else r = t;
-    }
-    return r;
-}
-#endif
-
-#if FW_VERSION == 152
-extern "C" const Kf D_000FA100 = {1.0f};
-
-extern "C" float sce_paf_private_floorf(float x) {
-    float t = (float)(int)x;
-    float r;
-    if (x >= 0.0f) {
-        r = t;
-    } else {
-        if (x - t < 0.0f) r = t - D_000FA100.v;
-        else r = t;
-    }
-    return r;
-}
-#endif
-
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_floorf);
-#endif
-
-#if FW_VERSION == 151
-extern "C" const Kf D_000F8344 = {0.5f};
-extern "C" const Kf D_000F8348 = {1.0f};
-extern "C" const Kf D_000F834C = {-0.5f};
 
 extern "C" float func_000BF80C(float x) {
     float t = (float)(int)x;
     float r;
     if (x >= 0.0f) {
-        if (x - t >= D_000F8344.v) r = t + D_000F8348.v;
+        if (x - t >= 0.5f) r = t + 1.0f;
         else r = t;
     } else {
-        if (x - t <= D_000F834C.v) r = t - D_000F8348.v;
+        if (x - t <= -0.5f) r = t - 1.0f;
         else r = t;
     }
     return r;
 }
-#endif
 
-#if FW_VERSION == 150
-extern "C" const Kf D_000FA0C4 = {0.5f};
-extern "C" const Kf D_000FA0C8 = {1.0f};
-extern "C" const Kf D_000FA0CC = {-0.5f};
-
-extern "C" float func_000BF80C(float x) {
-    float t = (float)(int)x;
-    float r;
-    if (x >= 0.0f) {
-        if (x - t >= D_000FA0C4.v) r = t + D_000FA0C8.v;
-        else r = t;
-    } else {
-        if (x - t <= D_000FA0CC.v) r = t - D_000FA0C8.v;
-        else r = t;
+extern "C" float sce_paf_private_powf(float x, float y) {
+    int n = (int)y;
+    if (y < 0.0f) {
+        if (x < 0.0f) {
+            if (0.0f < y - (float)n) return 0.0f;
+        }
+        return 1.0f / sce_paf_private_powf(x, -y);
     }
-    return r;
-}
-#endif
-
-#if FW_VERSION == 152
-extern "C" const Kf D_000FA104 = {0.5f};
-extern "C" const Kf D_000FA108 = {1.0f};
-extern "C" const Kf D_000FA10C = {-0.5f};
-
-extern "C" float func_000BF80C(float x) {
-    float t = (float)(int)x;
-    float r;
-    if (x >= 0.0f) {
-        if (x - t >= D_000FA104.v) r = t + D_000FA108.v;
-        else r = t;
-    } else {
-        if (x - t <= D_000FA10C.v) r = t - D_000FA108.v;
-        else r = t;
+    if (y == 0.0f) goto one;
+    if (sce_paf_private_fabsf(y - (float)n) <= 1e-6f) {
+        float r = x;
+        for (int i = 1; (float)i < y; i++) r *= x;
+        return r;
     }
-    return r;
+    return func_000BF6FC(y * sce_paf_private_logf(x));
+one:
+    return 1.0f;
 }
+
+/* sce_paf_private_logf's polynomial, highest-order term last; the object's constant table follows its float pool */
+extern const float logf_poly[3];
+const float logf_poly[3] = {2.000000477f, 0.6664773226f, 0.4139747322f};
 #endif
 
-#if FW_VERSION >= 201
-INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BF80C);
-#endif
+#if FW_VERSION >= 200
+INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_sqrtf);
 
-#if FW_VERSION >= 150
+INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000DF730);
+
+INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_logf);
+
+
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_powf);
 #endif
 
@@ -2483,18 +2345,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_memchr);
 
 #if FW_VERSION == 201
 INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000DC000);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000FA114);
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000F8354);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000FA0D4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
