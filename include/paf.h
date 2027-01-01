@@ -1067,6 +1067,7 @@ public:
     static void PsjsCompleteResume(void*, void*, void*, bool);
     void * GetInterface(int) const;
     void PageCloseAll();
+    void StopSoundAll();            /* not exported by the 1.00 paf.prx */
     int GetString(char const*) const;
     paf::PhWidget * GetWidget(void*) const;
     void PageInactivate(void*);

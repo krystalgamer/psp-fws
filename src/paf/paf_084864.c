@@ -399,9 +399,113 @@ extern "C" s32 func_000DD220(void *, s32 year, s32 month) {
     return days;
 }
 
-INCLUDE_RODATA("nonmatchings/paf_084864", D_00199F84);
+static inline void ShowWidget(paf::PhWidget *w, bool on) {
+    if (on) {
+        w->unk1FE = 1;
+        w->unk1FF = 1;
+    } else {
+        w->unk1FE = 0;
+        w->unk1FF = 0;
+    }
+    w->UpdateCameras();
+}
 
-INCLUDE_ASM("nonmatchings/paf_084864", _ZN3paf7PhClock9SetFormatEii);
+s32 paf::PhClock::SetFormat(s32 dateFormat, s32 timeFormat) {
+    s32 ret = -1;
+    if (this->unk330 != 0) {
+        const float widths[3] = { 4.0f, 2.0f, 2.0f };
+
+        if (this->dateFormat != dateFormat) {
+            switch (dateFormat) {
+            case 0x10:
+                this->order[0] = 0;
+                this->order[1] = 1;
+                this->order[2] = 2;
+                break;
+            case 0x40:
+                this->order[0] = 1;
+                this->order[1] = 2;
+                this->order[2] = 0;
+                break;
+            case 0x20:
+                this->order[0] = 2;
+                this->order[1] = 1;
+                this->order[2] = 0;
+                break;
+            }
+        }
+
+        float width = 0.0f;
+        switch (timeFormat) {
+        case 2:
+            width = 217.25f;
+            if (this->unk358 != timeFormat) {
+                s32 hour = this->spins[3]->value;
+                if (hour / 12 != 0) this->ampm->SetSelected(0); else this->ampm->SetSelected(1);
+                hour %= 12;
+                if (hour == 0) hour = 12;
+                this->spins[3]->SetSelected(hour);
+                ShowWidget(this->ampm, true);
+            }
+            break;
+        case 1:
+            width = 189.75f;
+            if (this->unk358 != timeFormat) {
+                s32 hour = this->spins[3]->value;
+                if (hour == 12) hour = 0;
+                if (this->ampm->value == 0) hour += 12;
+                this->spins[3]->SetSelected(hour);
+                if (this->order[this->unk334] == 6) {
+                    this->unk334--;
+                    this->spins[this->order[this->unk334]]->SetFocus(0, false);
+                }
+                ShowWidget(this->ampm, false);
+            }
+            break;
+        }
+
+        vec4 pos(0.0f, 0.0f, 0.0f, 1.0f);
+        switch (this->unk364_150 & 0xF) {
+        case 1:
+            pos.x += width * 0.5f;
+            break;
+        case 2:
+            pos.x -= width * 0.5f;
+            break;
+        }
+        if (this->focus != 0) {
+            this->focus->SetSize(vec4(width + 40.0f, 0.0f, 0.0f, 1.0f));
+            this->focus->SetPos(pos);
+        }
+        pos.x += widths[this->order[0]] * 0.5f * 11.0f - width * 0.5f;
+        this->spins[this->order[0]]->SetPos(pos);
+        pos.x += (widths[this->order[0]] + 0.75f) * 0.5f * 11.0f;
+        this->seps[0]->SetPos(pos);
+        pos.x += (widths[this->order[1]] + 0.75f) * 0.5f * 11.0f;
+        this->spins[this->order[1]]->SetPos(pos);
+        pos.x += (widths[this->order[1]] + 0.75f) * 0.5f * 11.0f;
+        this->seps[1]->SetPos(pos);
+        pos.x += (widths[this->order[2]] + 0.75f) * 0.5f * 11.0f;
+        this->spins[this->order[2]]->SetPos(pos);
+        pos.x += (widths[this->order[2]] * 0.5f + 1.0f + 0.75f) * 11.0f;
+        this->spins[3]->SetPos(pos);
+        pos.x += 13.75f;
+        this->seps[2]->SetPos(pos);
+        pos.x += 13.75f;
+        this->spins[4]->SetPos(pos);
+        pos.x += 13.75f;
+        this->seps[3]->SetPos(pos);
+        pos.x += 13.75f;
+        this->spins[5]->SetPos(pos);
+        pos.x += 27.5f;
+        this->ampm->SetPos(pos);
+        this->dateFormat = dateFormat;
+        this->unk358 = timeFormat;
+        this->unk360 = 1;
+        ret = 0;
+    }
+    return ret;
+}
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
 s32 func_00084510(struct PafCameraObj *arg0, s32 *arg1, s32 *arg2) {
