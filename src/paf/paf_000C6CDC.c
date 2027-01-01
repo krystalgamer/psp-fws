@@ -1949,6 +1949,8 @@ struct Wrap1242D4 {
     ImeParam_150 param;
 };
 #else
+extern "C" Obj1244F0 *func_001244F0(AllocCB1244F0 *cb);
+
 struct Wrap1242D4 {
     Obj1244F0 *inner;
     AllocCB1244F0 cb;

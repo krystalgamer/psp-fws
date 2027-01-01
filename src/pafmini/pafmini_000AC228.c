@@ -1866,6 +1866,8 @@ struct Wrap95C50 {
     ImeParam_150 param;
 };
 #else
+extern "C" Obj95E6C *func_00095E6C(AllocCB95E6C *cb);
+
 struct Wrap95C50 {
     Obj95E6C *inner;
     AllocCB95E6C cb;

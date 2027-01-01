@@ -2331,6 +2331,15 @@ INCLUDE_RODATA("nonmatchings/pafmini_0BB9C0", D_000DF730);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_logf);
 
+INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_ceilf);
+
+INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BF6B0);
+
+INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BF6FC);
+
+INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_floorf);
+
+INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", func_000BF80C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0BB9C0", sce_paf_private_powf);
 #endif
