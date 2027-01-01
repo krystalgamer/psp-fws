@@ -52,9 +52,9 @@ extern "C" s32 func_00037238(s32 arg0, s32 arg1, s32 *arg2, s32 arg3) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_000372AC(s32 *arg0, s32 arg1, s32 *arg2, s32 arg3) {
-    s32 v;
+    s32 v = 0;
     *arg2 = 0;
     if (arg0[8] != 0) {
         *arg2 = 1;
@@ -62,8 +62,7 @@ extern "C" s32 func_000372AC(s32 *arg0, s32 arg1, s32 *arg2, s32 arg3) {
         D_00063070.unk8 = arg0[4];
     } else {
         s32 g = D_00063070.unk18;
-        s32 f = g < 1;
-        v = func_000394F8(g, f + 1, 1, arg2, 1, 2, (MusicRpcRes *) arg3);
+        v = func_000394F8(g, g > 0 ? 1 : 2, 1, arg2, 1, 2, (MusicRpcRes *) arg3);
         if (v != 0) {
             D_00063070.unk8 = arg0[4];
         }
@@ -71,10 +70,6 @@ extern "C" s32 func_000372AC(s32 *arg0, s32 arg1, s32 *arg2, s32 arg3) {
     func_00038F5C((MusicRpcInfo *)(arg3), v);
     return 0;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00037164", func_000372AC);
 #endif
 
 #if FW_VERSION < 201
