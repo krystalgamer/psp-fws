@@ -507,7 +507,27 @@ extern "C" void func_000322B4(void *, s32);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002B3F0", func_0002C4D8);
+#if FW_VERSION == 150
+extern "C" void *func_0002F208(u8 *arg0, s32 arg1);
+#else
+extern "C" void *func_0002EF38(u8 *arg0, s32 arg1);
+#endif
+extern "C" void *func_0002C4D8(u8 *arg0, s32 arg1, u32 arg2) {
+    switch (arg2) {
+    case 1: return func_0002C564(arg0, arg1);
+    case 3: return func_0002C62C(arg0, arg1);
+    case 4: return func_0002C690((s32 *)arg0, arg1);
+#if FW_VERSION == 150
+    case 8: return func_0002F208(arg0, arg1);
+#else
+    case 8: return func_0002EF38(arg0, arg1);
+#endif
+    case 15: return func_0002C71C((s32 *)arg0, arg1);
+    }
+    return 0;
+}
+
+INCLUDE_RODATA("nonmatchings/music_plugin_0002B3F0", D_0005DF98);
 #endif
 
 #if FW_VERSION < 201

@@ -56,8 +56,10 @@ segments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, savedata_plugin]
       - [0x2730, c, savedata_plugin_002300]
-      - [0x5B88, c, savedata_plugin_0052DC]
-      - [0x5C04, c, savedata_plugin_005358]
+      - [0x2C58, c, savedata_plugin_002D74]
+      - [0x3100, c, savedata_plugin_002D00]
+      - [0x4064, c, savedata_plugin_003CE0]
+      - [0x5B88, c, savedata_plugin_005358]
       - [0x700C, c, savedata_plugin_0062DC]
       - [0xA564, c, savedata_plugin_00CE3C]
       - [0xD0E4, c, savedata_plugin_00BFE8]
@@ -102,6 +104,9 @@ segments:
       - { start: 0x21B3C, type: prxpad, order: .rodata }
       - [0x21B40, .rodata, savedata_plugin]
       - [0x21F64, .rodata, savedata_plugin_002300]
+      - [0x21F78, .rodata, savedata_plugin_002D74]
+      - [0x21FC4, .rodata, savedata_plugin_002D00]
+      - [0x22020, .rodata, savedata_plugin_003CE0]
       - [0x220E4, .rodata, savedata_plugin_005358]
       - [0x22560, .rodata, savedata_plugin_0062DC]
       - [0x22670, .rodata, savedata_plugin_00CE3C]

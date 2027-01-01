@@ -14,6 +14,13 @@ extern "C" {
 #endif
 
 #if FW_VERSION == 100
+void func_00008804(void *arg0, void *arg1, SuPageCtx *arg2) {
+    if (arg2 == 0) {
+        return;
+    }
+    func_00009E30(arg2, 1);
+}
+
 extern "C" void func_0000882C(paf::PhWidget *w, s32 a1, u8 *ctx) {
     if (ctx == 0) {
         return;

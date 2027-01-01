@@ -668,12 +668,6 @@ void Self538AC::Method_538AC(s32 cmd) {
     }
 }
 
-#if FW_VERSION >= 152
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00053B24);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00053C04);
-#endif
-
 struct VSub53B24 {
     virtual void v0();
     virtual void v1();
@@ -710,7 +704,7 @@ struct Obj53B24 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 152
 void Obj53B24::Method_53B24(s32 cmd) {
     switch (cmd) {
         case 0x10001:
@@ -737,7 +731,15 @@ void Obj53B24::Method_53B24(s32 cmd) {
             break;
     }
 }
+#endif
 
+#if FW_VERSION == 152
+extern "C" const u32 D_00065224_pad[3] = { 0, 0, 0 };
+
+INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00053C04);
+#endif
+
+#if FW_VERSION == 100
 extern "C" const u32 D_00060EAC_pad[3] = { 0, 0, 0 };
 #endif
 
@@ -757,7 +759,40 @@ struct S_53C04 {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00053B24);
+void Obj53B24::Method_53B24(s32 cmd) {
+    switch (cmd) {
+        case 0x10001:
+            if (this->f1C != 0) {
+                this->f1C->v5(0x21);
+            }
+            break;
+        case 0x10002:
+            this->f20 = 0x220;
+            break;
+        case 0x10003:
+            this->f08->v9(this->f5C);
+            if (this->f1C != 0) {
+                this->f1C->v7(0);
+            }
+            break;
+        case 0x10004:
+            this->f20 = 0x240;
+            break;
+        case 0x10005:
+            if (this->f1C != 0) {
+                this->f1C->v9(-1, 0x21);
+            }
+            break;
+    }
+}
+#endif
+
+#if FW_VERSION == 150
+extern "C" const u32 D_0006588C_pad[3] = { 0, 0, 0 };
+#endif
+
+#if FW_VERSION == 103
+extern "C" const u32 D_00063BAC_pad[3] = { 0, 0, 0 };
 #endif
 
 #if FW_VERSION < 152
