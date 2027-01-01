@@ -2441,8 +2441,7 @@ s32 Obj464C::SeekTo(s32 a1, s32 a2) {
     return r == 0;
 }
 
-extern "C" s32 func_0000480C(struct Obj464C *obj, s32 a1_, s32 a2) {
-    u32 a1 = (u32)a1_;
+extern "C" s32 func_0000480C(struct Obj464C *obj, u32 a1, s32 a2) {
     s32 ret = 0;
     if (obj->p8 != 0) {
         obj->p8->vAC();
@@ -2620,11 +2619,8 @@ s32 Obj464C::SeekTo(s32 a1, s32 a2) {
     }
     return r == 0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
-extern "C" s32 func_0000480C(struct Obj464C *obj, s32 a1_, s32 a2) {
-    u32 a1 = (u32)a1_;
+extern "C" s32 func_0000480C(struct Obj464C *obj, u32 a1, s32 a2) {
     s32 ret = 0;
     if (obj->p8 != 0) {
         obj->p8->vAC();
@@ -2645,10 +2641,6 @@ extern "C" s32 func_0000480C(struct Obj464C *obj, s32 a1_, s32 a2) {
     }
     return ret;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000480C);
 #endif
 
 #if FW_VERSION == 103

@@ -7144,7 +7144,7 @@ s32 func_00004380(VideoStateObj *arg0);
 s32 func_00004564(s32);
 #endif
 void func_00004608(s32 a);
-s32 func_0000480C(struct Obj464C *obj, s32, s32);
+s32 func_0000480C(struct Obj464C *obj, u32, s32);
 void func_00004858(MsvPlayerCtrl *arg0);
 void func_000048DC(s32 a);
 void func_0000497C(s32 *a, s32 b);
