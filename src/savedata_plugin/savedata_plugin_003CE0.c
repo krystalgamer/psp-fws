@@ -373,6 +373,9 @@ struct Sub2C_4158 {
 
 struct Info4158 {
     u8 pad0[0x14];
+#if FW_VERSION == 102
+    u8 date14[0x10];            /* the directory's modification date */
+#endif
     u16 str14[0x80];
     s32 len114;
     u16 str118[0x400];
@@ -589,7 +592,98 @@ extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o) {
     return 0;
 }
 #else
-INCLUDE_ASM("nonmatchings/savedata_plugin_003CE0", func_00004158);
+static inline bool rc_ok_4158(const paf::SurfaceRCPtr<paf::Surface> &t) { return t.ptr != 0; }
+extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
+extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o) {
+    if (o == 0) {
+        return 0;
+    }
+    if (o->f51 != 0) {
+        return 0;
+    }
+    Sub58_4158 *panel = o->f20->f58;
+    Sub2C_4158 *s2C = o->f2C;
+    if (panel == 0) {
+        return 0;
+    }
+    if (func_0000CA3C((SuStateObj *) panel) == 0) {
+        return 0;
+    }
+    Class_000227B8Ex *tbl = (Class_000227B8Ex *) o->f20;
+    Item4158 *item = (Item4158 *) func_00012CB4(tbl, o->list38->GetFocus());
+    if (item == 0) {
+        w->KillTimerCB(0xC8);
+        return 0;
+    }
+    Sub58_4158 *p58 = o->f20->f58;
+    if (p58 == 0) {
+        return 0;
+    }
+    s32 shown = p58->idx10;
+    if (shown != o->list38->GetFocus()) {
+        w->KillTimerCB(0xC8);
+        return 0;
+    }
+    if (func_0000CA3C((SuStateObj *) o->f20->f58) == 0) {
+        w->KillTimerCB(0xC8);
+        return 0;
+    }
+    Info4158 *info = item->f1C;
+    if (info == 0) {
+        return 0;
+    }
+    if (func_00010C74(o, info, item->idx10) != 0 || func_0000EDCC(o, info, item->idx10) != 0) {
+        if (likely(o->f20->f58 != 0)) {
+            func_000040D0((SuStateObj *) o->f20->f58);
+        }
+        {
+            paf::PhXmList *list = o->list38;
+            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->idx10 << 16) | 0xA);
+        }
+        if (sce_paf_private_strncmp((const char *) func_0001351C((s32) o->host1C), D_00020A4C, 0xE) != 0) {
+            return 1;
+        }
+        float time = 200.0f;
+        o->list38->SetLabelAlpha(1.0f, time, 0.0f);
+        return 1;
+    }
+    {
+        void *gui = o->f20->f58->gui1C;
+        paf::SurfaceRCPtr<paf::Surface> tmp(*(paf::SurfaceRCPtr<paf::Surface> *) &panel->surf20);
+        sceVshCommonGui_566AA22F((s32) gui, &tmp, 0);
+    }
+    paf::PhWidget *text = w->FindChild((const char *) func_0000FB1C(s2C->f04->id30, 2), 0);
+    if (info->lenA1C > 0) {
+        VWStr4158 s(info->str91C);
+        text->vfuncB0(&s, 0);
+    }
+    text = w->FindChild((const char *) func_0000FB1C(o->id30, 3), 0);
+    if (text != 0 && info->len918 > 0) {
+        VWStr4158 s(info->str118);
+        text->vfuncB0(&s, 0);
+    }
+    {
+        paf::SurfaceRCPtr<paf::Surface> tex = o->host1C->GetView()->GetTexture(D_00020A40);
+        if (rc_ok_4158(tex)) {
+            o->list38->SetTexture(tex, (item->idx10 << 16) | 0xA);
+        }
+    }
+    if (info->len114 > 0) {
+        paf::PhXmList *list = o->list38;
+        VWStr4158 s(info->str14);
+        list->vfuncB0(&s, (item->idx10 << 16) | 4);
+    }
+    s32 idx = panel->idx10;
+    if (idx == o->list38->GetFocus()) {
+#if FW_VERSION == 103
+        w->SetInterval(0xC8, 16.0f, func_0000459C, o);
+#else
+        w->SetInterval(0xC8, 16.0f, func_0000459C, o);
+#endif
+        return 1;
+    }
+    return 0;
+}
 #endif
 #endif
 
@@ -665,6 +759,9 @@ struct Elem1C_4670 {
     u8 pad0[0x10];
     s32 f10;
     u8 pad14[0xA30 - 0x14];
+#if FW_VERSION == 102
+    u8 pad102[0x10];            /* the directory's modification date */
+#endif
     u8 bA30;
 };
 struct Elem4670 {
@@ -847,7 +944,69 @@ extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
     }
 }
 #else
-INCLUDE_ASM("nonmatchings/savedata_plugin_003CE0", func_00004670);
+extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
+    const float time = 200.0f;
+    if (o == NULL) {
+        return;
+    }
+    Class_000227B8Ex *p20 = (Class_000227B8Ex *) o->p20;
+    Elem4670 *e = (Elem4670 *) func_00012CB4(p20, o->xl->GetFocus());
+    if (e == NULL) {
+        return;
+    }
+    Sub58_4670 *p58 = o->p20->p58;
+    if (p58 == NULL) {
+        return;
+    }
+    paf::PhXmList *xl = o->xl;
+    s32 f10 = p58->f10;
+    if (f10 != xl->GetFocus()) {
+        if (o->p20->p58->f08 != 8) {
+            if (mode == 0) {
+                return;
+            }
+        }
+    }
+    Elem1C_4670 *p1c = e->p1C;
+    if (p1c == NULL) {
+        return;
+    }
+    {
+        if (p1c->f10 != 1 || (o->b50 != 0 && p1c->bA30 != 0 && o->b50 < p1c->bA30)) {
+            if (mode == 0) {
+                xl->SetLabelAlpha(1.0f, time, 0.0f);
+                ((PhXmListV4670 *) o->xl)->SetTexA8(paf::SurfaceRCPtr<paf::Surface>(NULL), 10);
+                void *c = o->p20->p58->p1C;
+                if (c != NULL) {
+                    sceVshCommonGui_4016357A(c, time, 0.0f);
+                }
+                return;
+            }
+        }
+    }
+    void *c = o->p20->p58->p1C;
+    if (c != NULL) {
+        if (mode == 0) {
+            sceVshCommonGui_1BCCB74A(c, time, 0.0f);
+        } else if (mode == 1) {
+            sceVshCommonGui_4016357A(c, time, 0.0f);
+        } else {
+            sceVshCommonGui_9C50A821(c, time, 0.0f);
+        }
+    }
+    if (mode == 0) {
+        o->xl->SetLabelAlpha(1.0f, time, 0.0f);
+        paf::SurfaceRCPtr<paf::Surface> tex = o->host->GetView()->GetTexture(D_00020A40);
+        if (rc_ok_4670(tex)) {
+            ((PhXmListV4670 *) o->xl)->SetTexA8(tex, 10);
+        }
+        return;
+    } else {
+        func_000049E4(w, (Ctx49E4 *)o, 0);
+        o->xl->SetLabelAlpha(0.0f, time, 0.0f);
+        ((PhXmListV4670 *) o->xl)->SetTexA8(paf::SurfaceRCPtr<paf::Surface>(NULL), 10);
+    }
+}
 #endif
 #endif
 
@@ -1102,8 +1261,6 @@ extern "C" void func_00004DB8(paf::PhWidget * w, paf::PhTimer * t, s32 b, SuPage
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_003CE0", func_000050E0);
-
 INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00020A4C);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00020A40);
@@ -1166,6 +1323,9 @@ struct List4E58 {
 struct Info4E58 {
     u8 pad0[0x10];
     s32 type10;
+#if FW_VERSION == 102
+    u8 date14[0x10];            /* the directory's modification date */
+#endif
     u16 str14[0x80];
     s32 len114;
     u16 str118[0x400];
@@ -1206,7 +1366,7 @@ extern "C" void func_000052DC(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageC
 extern "C" void func_00005464(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageCtx *o);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
+#if FW_VERSION < 201
 extern "C" void func_00004E58(paf::PhWidget *w, Obj4E58 *o) {
     if (o == 0 || o->f51 != 0) {
         return;
@@ -1254,7 +1414,11 @@ after_text:
         Item4E58 *e = (Item4E58 *)func_00012CB4(tbl, o->list38->GetFocus());
         const paf::DateTime *entry = 0;
         if (e != 0) {
+#if FW_VERSION == 102
+            entry = (const paf::DateTime *)info->date14;
+#else
             entry = (const paf::DateTime *)func_00009FB4(o->f28, e->f10);
+#endif
         }
         if (entry != 0) {
             func_00010268(entry, scePaf_BB3CBD19(res, (M2C_UNK *)D_00020A98, -1), &str.s);

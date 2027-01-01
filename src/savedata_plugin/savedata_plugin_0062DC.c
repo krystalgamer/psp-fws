@@ -2559,7 +2559,7 @@ extern "C" const float D_000215FC;
 
 extern "C" s32 func_00008C80(u8 *ctx, s32 job);
 
-extern "C" void func_00008E44(s32 err, u8 *ctx, s32 job, s32 result);
+extern "C" void func_00008E44(s32 err, SuPageCtx *ctx, s32 job, s32 result);
 
 extern const float D_00020FAC;
 
@@ -2687,7 +2687,95 @@ extern "C" s32 func_00009B08(SuPageCtx *ctx, s32 job) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008E44);
+extern "C" void sceVshCommonGui_01B60A5C(void *, float, float);
+namespace vsh {
+class ContentInfo {
+public:
+    void DeleteMotion(float time, float delay);
+    void Hide(float time, float delay);
+    void ShowMotion(float time, float delay) { sceVshCommonGui_01B60A5C(this, time, delay); }
+};
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" void func_0000DC30(paf::PhWidget *root, void *o);
+extern "C" s32 func_00010C74(void *ctx, void *sub, s32 id);
+extern "C" void func_0000932C(SuPageCtx *ctx);
+extern "C" s32 func_00004140(SuPageCtx *ctx, struct SdItem3F78 *item);
+extern "C" extern char D_000223C8[]; /* "page_listdata" */
+extern "C" void InputDevice_PspPad_Unlock(void);
+extern "C" void func_000091A4(s32, struct Sd91A4 *o);
+extern "C" const char D_00022420[]; /* "msgshare_deleted" */
+extern "C" void func_0000FE74(void *dialog, paf::PhWidget *root);
+/* end of the delete job: refresh the list, or report the error */
+extern "C" void func_00008E44(s32 err, SuPageCtx *ctx, s32 job, s32 result) {
+    if (ctx == 0) {
+        return;
+    }
+#if FW_VERSION == 102
+    vsh::BusyIcon_Dec();
+#else
+    func_0000F778(ctx->unk2C, 0);
+#endif
+    func_0000D850((s32) ctx->unk2C);
+    InputDevice_PspPad_Unlock();
+    func_0000E554((struct SdMgrE554 *) ctx->jobMgr, (void *) job, 3);
+    if (ctx->unk51 != 0) {
+        return;
+    }
+    if (err != 0) {
+        return;
+    }
+    if (result == 0) {
+        paf::PhXmList *l = ctx->list;
+        l->ItemScale(l->GetFocus(), vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+        ((vsh::ContentInfo *) ctx->pageMgr->unk58->unk1C)->DeleteMotion(200.0f, 0.0f);
+        ((vsh::ContentInfo *) ctx->pageMgr->unk58->unk1C)->Hide(200.0f, 0.0f);
+        if (likely(ctx->pageMgr->unk58 != 0)) {
+            func_000040D0(ctx->pageMgr->unk58);
+        }
+        func_00010104(2, 1);
+        paf::PhWidget *root = (paf::PhWidget *) ctx->host->GetView24()->PageRoot(D_000223D8);
+        if (root != 0) {
+            func_0000E180(root, ctx, 0);
+            WStrPl msg((const u16 *) scePaf_BB3CBD19((s32) ctx->host->GetView24(), (M2C_UNK *) D_00022420, -1));
+            OpenDialog(ctx->unk2C, root->unk1D0, msg, 2, (s32) func_000091A4, 5, 0, ctx);
+        }
+    } else {
+        paf::PhXmList *l = ctx->list;
+        l->ItemScale(l->GetFocus(), vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
+        if (result != (s32) 0x80107005 && result != (s32) 0x80107008 && result != (s32) 0x80107009) {
+            ((vsh::ContentInfo *) ctx->pageMgr->unk58->unk1C)->DeleteMotion(200.0f, 0.0f);
+            ((vsh::ContentInfo *) ctx->pageMgr->unk58->unk1C)->Hide(200.0f, 0.0f);
+            SuListItem *item = (SuListItem *) func_00012D18(ctx->pageMgr);
+            if (item == 0) {
+                return;
+            }
+            func_0000F844((SuStateObj *) item->entry, 2);
+            if (ctx->host->GetView24()->PageRoot(D_000223C8) != 0) {
+                func_00004140(ctx, (struct SdItem3F78 *) item);
+                {
+                    paf::PhWidget *w = (paf::PhWidget *) ctx->list;
+                    WStrPl empty((const u16 *) 0);
+                    w->vfuncB0(&empty, (item->id << 16) | 5);
+                }
+                func_00010C74(ctx, item->entry, item->id);
+                paf::PhWidget *root = (paf::PhWidget *) ctx->host->GetView24()->PageRoot(D_000223D8);
+                if (root != 0) {
+                    func_0000DC30(root, ctx);
+                }
+            }
+        }
+        func_0000B22C(ctx->unk14, result, (s32) func_0000932C);
+    }
+#if FW_VERSION >= 103
+    paf::PhWidget *page = (paf::PhWidget *) ctx->host->GetView24()->PageRoot(D_000223C8);
+    if (page != 0) {
+        func_0000FE74(ctx->unk2C, page);
+    }
+#endif
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2967,14 +3055,6 @@ s32 func_000096D8(SdSaveParam *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" void sceVshCommonGui_01B60A5C(void *, float, float);
-namespace vsh {
-class ContentInfo {
-public:
-    void Hide(float time, float delay);
-    void ShowMotion(float time, float delay) { sceVshCommonGui_01B60A5C(this, time, delay); }
-};
-}
 extern "C" extern char D_000223B4[];
 extern "C" extern char D_000223C8[];
 struct Sd91A4Host {

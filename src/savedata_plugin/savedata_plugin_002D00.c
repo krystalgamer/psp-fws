@@ -638,7 +638,103 @@ extern "C" void func_000036F8(s32 cancelled, struct Obj36F8 *o, s32 job, s32 res
     }
 }
 #else
-INCLUDE_ASM("nonmatchings/savedata_plugin_002D00", func_000036F8);
+/* end of the loading job: hand the movie and the sound to the panel */
+extern "C" void func_000036F8(s32 cancelled, struct Obj36F8 *o, s32 job, s32 result) {
+    if (o == 0) {
+        return;
+    }
+    func_0000E554((struct SdMgrE554 *) o->f04->f18, (void *) job, 3);
+    if (unlikely(o->f04->f51 != 0)) {
+        o->f14 = -1;
+        func_00005ADC(&o->f24, 0);
+        func_00005B38(&o->f28, 0);
+        func_0000C9A4((SuStateObj *) o, 0x10);
+        return;
+    }
+    if (cancelled != 0) {
+        if (o->f14 == -1) {
+            set_icon_a_36F8(o->f04->f20->f58->f1C, paf::MiconRCPtr<Mp_00005B94>(0), 1);
+            set_icon_b_36F8(o->f04->f20->f58->f1C, paf::MiconRCPtr<Mp_00005BC4>(0));
+            func_0000F280((Class_00022578 *) o);
+            func_00005ADC(&o->f24, 0);
+            func_00005B38(&o->f28, 0);
+            func_0000C9A4((SuStateObj *) o, 0x10);
+        } else {
+            func_0000C9A4((SuStateObj *) o, 1);
+        }
+        return;
+    }
+    if (o->f14 != -1) {
+        func_0000C9A4((SuStateObj *) o, 1);
+        return;
+    }
+    if (result == 0) {
+        func_0000C9A4((SuStateObj *) o, 8);
+    } else {
+        func_0000C9A4((SuStateObj *) o, 0x10);
+    }
+    if (o->f1C == 0) {
+        return;
+    }
+    Sub38_36F8 *list = o->f04->f38;
+    s32 focus = list->f330 != 0 ? list->f33C : -1;
+    if (o->f10 == focus) {
+        paf::View *v = o->f04->f1C->v24();
+        paf::PhWidget *root = (paf::PhWidget *) v->PageRoot((const char *) func_0000FB1C(o->f04->f30, 0));
+        if (root != NULL) {
+            root->KillTimerCB(0xD3);
+            root->KillTimerCB(0xC8);
+            root->SetInterval(0xD3, 16.0f, func_000040B0, o->f04);
+        }
+        if (o->f30 != 0) {
+            if (o->f2C + o->f30 <= 0x7CFFFU) {
+                paf::MiconRCPtr<Mp_00005B94> *movie = &o->f24;
+                if (movie->ptr != NULL && ((Icon36F8 *) movie->ptr)->f08 != 0) {
+                    sceVshCommonGui_C4D809CB(o->f1C, movie, 0);
+                }
+                if (o->f28.ptr != NULL) {
+                    if (o->f24.ptr == NULL) {
+                        paf::MiconRCPtr<Mp_00005B94> m(0);
+                        sceVshCommonGui_C4D809CB(o->f1C, &m, 0);
+                    }
+                    paf::MiconRCPtr<Mp_00005BC4> *sound = &o->f28;
+                    if (((Icon36F8 *) sound->ptr)->f08 != 0) {
+                        sceVshCommonGui_72C75A14(o->f1C, sound);
+                    }
+                }
+            } else {
+                paf::MiconRCPtr<Mp_00005B94> *movie = &o->f24;
+                if (movie->ptr != NULL && ((Icon36F8 *) movie->ptr)->f08 != 0) {
+                    sceVshCommonGui_C4D809CB(o->f1C, movie, 1);
+                }
+                {
+                    paf::MiconRCPtr<Mp_00005BC4> m(0);
+                    sceVshCommonGui_72C75A14(o->f1C, &m);
+                }
+            }
+        } else if (o->f2C - 1 > 0x7CFFEU) {
+            {
+                paf::MiconRCPtr<Mp_00005B94> m(0);
+                sceVshCommonGui_C4D809CB(o->f1C, &m, 1);
+            }
+            {
+                paf::MiconRCPtr<Mp_00005BC4> m(0);
+                sceVshCommonGui_72C75A14(o->f1C, &m);
+            }
+        } else {
+            paf::MiconRCPtr<Mp_00005B94> *movie = &o->f24;
+            if (movie->ptr != NULL && ((Icon36F8 *) movie->ptr)->f08 != 0) {
+                sceVshCommonGui_C4D809CB(o->f1C, movie, 1);
+            }
+            {
+                paf::MiconRCPtr<Mp_00005BC4> m(0);
+                sceVshCommonGui_72C75A14(o->f1C, &m);
+            }
+        }
+    }
+    func_00005ADC(&o->f24, 0);
+    func_00005B38(&o->f28, 0);
+}
 #endif
 #endif
 
@@ -675,7 +771,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_002D00", func_00003A40);
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/savedata_plugin_002D00", D_00021DA8_hdr);
 #endif
 
