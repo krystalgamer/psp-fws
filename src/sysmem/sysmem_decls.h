@@ -148,7 +148,11 @@ typedef struct {
     u32 addr; /* 0x0: address of this structure - 1 */
     u32 size; /* 0x4 */
     u32 busyBlocks; /* 0x8 */
+#if FW_VERSION < 150
     SceSysmemLowheapBlock *firstBlock; /* 0xC */
+#else
+    u32 firstBlock; /* 0xC: its address */
+#endif
 } SceSysmemLowheap;
 
 typedef struct {
