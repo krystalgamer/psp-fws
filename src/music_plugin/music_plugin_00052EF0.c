@@ -739,8 +739,6 @@ void Obj53B24::Method_53B24(s32 cmd) {
 
 #if FW_VERSION == 152
 extern "C" const u32 D_00065224_pad[3] = { 0, 0, 0 };
-
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_00053C04);
 #endif
 
 #if FW_VERSION == 100
@@ -797,6 +795,24 @@ extern "C" const u32 D_0006588C_pad[3] = { 0, 0, 0 };
 
 #if FW_VERSION == 103
 extern "C" const u32 D_00063BAC_pad[3] = { 0, 0, 0 };
+#endif
+
+#if FW_VERSION == 152
+extern "C" s32 func_00053C04(struct S_53C04 *obj, s32 arg1) {
+    if (obj->p1C != 0) {
+        s32 mode = 0;
+        if (((s32 (*)(P8_53C04 *)) obj->p8->vt[0x40 / 4])(obj->p8) != 0) {
+            if (((s32 (*)(P8_53C04 *)) obj->p8->vt[0x40 / 4])(obj->p8) == 1) {
+                mode = 2;
+            } else if (((s32 (*)(P8_53C04 *)) obj->p8->vt[0x40 / 4])(obj->p8) > 0) {
+                mode = 3;
+            } else {
+                mode = 4;
+            }
+            ((void (*)(P1C_53C04 *, s32, s32)) obj->p1C->vt[0x10 / 4])(obj->p1C, arg1, mode);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 152

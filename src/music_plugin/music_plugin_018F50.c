@@ -111,6 +111,11 @@ extern "C" void func_00018F50(RbTree_18F50 *tree, RbNode_18F50 *x, RbNode_18F50 
 }
 #endif
 
+#if FW_VERSION == 150
+/* the header of the vtable D_0005CE78 */
+INCLUDE_RODATA("nonmatchings/music_plugin_018F50", D_000616A0);
+#endif
+
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_018F50", D_0005CE78);
 #endif
@@ -271,6 +276,18 @@ void func_00019230(s32 arg0) {
 #endif
 
 #if FW_VERSION < 201
+/* the head of a picture file; the numbers in it are big-endian and not aligned */
+struct MssHeader {
+    u8 magic[4];
+    u8 headSize[2];
+    u8 flags; /* bit 7: encrypted, bits 0-3: version */
+    u8 unk7;
+    u8 dataSize[4];
+    u8 padC[4];
+    u8 unk10[2];
+    u8 fringeCnt[2];
+    u8 pad14[0xC];
+};
 struct MssReader1934C {
     s32 f00;
     u8 f04;
@@ -360,7 +377,7 @@ s32 vshMSAudioEndFringe(void);
 
 #if FW_VERSION < 150
 s32 MssReader1934C::Load(const char *path) {
-    u8 hdr[0x20];
+    MssHeader hdr;
     u64 key;
     u64 iv;
     s32 ret = 0;
@@ -369,12 +386,12 @@ s32 MssReader1934C::Load(const char *path) {
     if (fd == 0) {
         ret = 0x80070005;
     }
-    sceIoRead(fd, hdr, 0x20);
-    if (func_0001E000((u8 *) hdr) != 0x2E4D5353) {
+    sceIoRead(fd, &hdr, 0x20);
+    if (func_0001E000(hdr.magic) != 0x2E4D5353) {
         return 0x80070005;
     }
-    s32 dataOff = func_0001E0C8((u8 *) (hdr + 4)) + 6;
-    u8 b6 = hdr[6];
+    s32 dataOff = func_0001E0C8(hdr.headSize) + 6;
+    u8 b6 = hdr.flags;
     u32 encFlag = b6 >> 7;
     s32 ver = b6 & 0xF;
     bool verOk = false;
@@ -386,11 +403,11 @@ s32 MssReader1934C::Load(const char *path) {
     if (!verOk) {
         return 0x80004002;
     }
-    this->dataLen = func_0001E000((u8 *) (hdr + 8));
-    if (func_0001E0C8((u8 *) (hdr + 0x10)) != 0) {
+    this->dataLen = func_0001E000(hdr.dataSize);
+    if (func_0001E0C8(hdr.unk10) != 0) {
         return 0x80004002;
     }
-    s32 fringeCnt = func_0001E0C8((u8 *) (hdr + 0x12));
+    s32 fringeCnt = func_0001E0C8(hdr.fringeCnt);
     u8 fringe[fringeCnt * 0x20];
     sceIoLseek(this->fd, 0x20, 0);
     sceIoRead(this->fd, fringe, fringeCnt * 0x20);
@@ -457,7 +474,101 @@ extern "C" s32 func_000195E0(MusicMainObj *arg0) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00019C14);
+struct Stat19C14 {
+    u8 pad0[8];
+    u64 st_size;
+    u8 pad10[0x50];
+};
+/* reads the picture PATH and decrypts it if it is encrypted */
+extern "C" s32 func_00019C14(MssReader1934C *reader, const char *path) {
+    Stat19C14 stat;
+    MssHeader hdr;
+    u64 key;
+    u64 iv;
+    s32 ret = sceIoGetstat(path, &stat);
+    if (ret < 0) {
+        return 0x80070005;
+    }
+    u32 size = (u32) stat.st_size;
+    s32 fd = sceIoOpen((void *) path, 1, 0);
+    reader->fd = fd;
+    if (fd == 0) {
+        ret = 0x80070005;
+    }
+    sceIoRead(fd, &hdr, 0x20);
+    if (func_0001E000(hdr.magic) != 0x2E4D5353) {
+        return 0x80070005;
+    }
+    s32 dataOff = func_0001E0C8(hdr.headSize) + 6;
+    u8 b6 = hdr.flags;
+    u32 encFlag = b6 >> 7;
+    s32 ver = b6 & 0xF;
+    bool verOk = false;
+    if (ver >= 0) {
+        if (ver < 2) {
+            verOk = true;
+        }
+    }
+    if (!verOk) {
+        return 0x80004002;
+    }
+    reader->dataLen = func_0001E000(hdr.dataSize);
+    if (func_0001E0C8(hdr.unk10) != 0) {
+        return 0x80004002;
+    }
+    s32 fringeCnt = func_0001E0C8(hdr.fringeCnt);
+    u8 fringe[fringeCnt * 0x20];
+    sceIoLseek(reader->fd, 0x20, 0);
+    sceIoRead(reader->fd, fringe, fringeCnt * 0x20);
+    s32 blocks = (size >> 3) + 0x21;
+    u8 *raw = (u8 *) new u64[blocks];
+    sceIoLseek(reader->fd, (s64) dataOff, 0);
+    if (sceIoRead(reader->fd, raw, size - dataOff) < 0) {
+        if (raw != 0) {
+            delete[] raw;
+        }
+        return 0x80004005;
+    }
+    if (encFlag == 1) {
+        ret = vshMSAudioInitFringe(reader->f00, &key, fringeCnt, fringe);
+        if (ret < 0) {
+            if (raw != 0) {
+                delete[] raw;
+            }
+            return 0x80004005;
+        }
+        iv = 0;
+        u8 *dec = (u8 *) new u64[blocks];
+        u8 *dst = dec;
+        s32 rem = reader->dataLen;
+        u8 *src = raw;
+        while (rem >= 0) {
+            ret = vshMSAudioDecryptFringe(reader->f00, dst, src, 0x100, &iv, &key);
+            blocks -= 0x20;
+            rem -= 0x100;
+            if (blocks < 0) {
+                break;
+            }
+            src += 0x100;
+            dst += 0x100;
+            iv = *(u64 *) (src - 8);
+        }
+        if (raw != 0) {
+            delete[] raw;
+        }
+        if (ret < 0) {
+            return 0x80004005;
+        }
+        ret = vshMSAudioEndFringe();
+        if (ret < 0) {
+            return 0x80004005;
+        }
+        reader->data = dec;
+    } else {
+        reader->data = raw;
+    }
+    return ret;
+}
 
 extern "C" s32 sceIoClose(s32);
 extern "C" s32 func_00019ECC(MusicMainObj *arg0) {
@@ -471,7 +582,101 @@ extern "C" s32 func_00019ECC(MusicMainObj *arg0) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00019B18);
+struct Stat19C14 {
+    u8 pad0[8];
+    u64 st_size;
+    u8 pad10[0x50];
+};
+/* reads the picture PATH and decrypts it if it is encrypted */
+extern "C" s32 func_00019B18(MssReader1934C *reader, const char *path) {
+    Stat19C14 stat;
+    MssHeader hdr;
+    u64 key;
+    u64 iv;
+    s32 ret = sceIoGetstat(path, &stat);
+    if (ret < 0) {
+        return 0x80070005;
+    }
+    u32 size = (u32) stat.st_size;
+    s32 fd = sceIoOpen((void *) path, 1, 0);
+    reader->fd = fd;
+    if (fd == 0) {
+        ret = 0x80070005;
+    }
+    sceIoRead(fd, &hdr, 0x20);
+    if (func_0001E000(hdr.magic) != 0x2E4D5353) {
+        return 0x80070005;
+    }
+    s32 dataOff = func_0001E0C8(hdr.headSize) + 6;
+    u8 b6 = hdr.flags;
+    u32 encFlag = b6 >> 7;
+    s32 ver = b6 & 0xF;
+    bool verOk = false;
+    if (ver >= 0) {
+        if (ver < 2) {
+            verOk = true;
+        }
+    }
+    if (!verOk) {
+        return 0x80004002;
+    }
+    reader->dataLen = func_0001E000(hdr.dataSize);
+    if (func_0001E0C8(hdr.unk10) != 0) {
+        return 0x80004002;
+    }
+    s32 fringeCnt = func_0001E0C8(hdr.fringeCnt);
+    u8 fringe[fringeCnt * 0x20];
+    sceIoLseek(reader->fd, 0x20, 0);
+    sceIoRead(reader->fd, fringe, fringeCnt * 0x20);
+    s32 blocks = (size >> 3) + 0x21;
+    u8 *raw = (u8 *) new u64[blocks];
+    sceIoLseek(reader->fd, (s64) dataOff, 0);
+    if (sceIoRead(reader->fd, raw, size - dataOff) < 0) {
+        if (raw != 0) {
+            delete[] raw;
+        }
+        return 0x80004005;
+    }
+    if (encFlag == 1) {
+        ret = vshMSAudioInitFringe(reader->f00, &key, fringeCnt, fringe);
+        if (ret < 0) {
+            if (raw != 0) {
+                delete[] raw;
+            }
+            return 0x80004005;
+        }
+        iv = 0;
+        u8 *dec = (u8 *) new u64[blocks];
+        u8 *dst = dec;
+        s32 rem = reader->dataLen;
+        u8 *src = raw;
+        while (rem >= 0) {
+            ret = vshMSAudioDecryptFringe(reader->f00, dst, src, 0x100, &iv, &key);
+            blocks -= 0x20;
+            rem -= 0x100;
+            if (blocks < 0) {
+                break;
+            }
+            src += 0x100;
+            dst += 0x100;
+            iv = *(u64 *) (src - 8);
+        }
+        if (raw != 0) {
+            delete[] raw;
+        }
+        if (ret < 0) {
+            return 0x80004005;
+        }
+        ret = vshMSAudioEndFringe();
+        if (ret < 0) {
+            return 0x80004005;
+        }
+        reader->data = dec;
+    } else {
+        reader->data = raw;
+    }
+    return ret;
+}
 
 extern "C" s32 sceIoClose(s32);
 extern "C" s32 func_00019DD0(MusicMainObj *arg0) {

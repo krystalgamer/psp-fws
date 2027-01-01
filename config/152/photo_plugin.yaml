@@ -106,7 +106,7 @@ segments:
       - [0x234C4, .rodata, photo_plugin_017178]
       - [0x244F0, .rodata, photo_plugin_00FC54]
       - [0x245A8, .rodata, photo_plugin_01359C]
-      - [0x24DB0, .rodata, photo_plugin_016DB4]
+      - [0x24DD0, .rodata, photo_plugin_016DB4]
       - [0x24E38, .rodata, photo_plugin_02BC40]
       - [0x24E90, .rodata, photo_plugin_01C544]
       - [0x25010, .rodata, photo_plugin_01DF5C]

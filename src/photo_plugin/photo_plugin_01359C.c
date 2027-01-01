@@ -1,6 +1,7 @@
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[100,103,150,152]: -O2 -ffunction-sections */
 /* cst[100,103,150,152]: unmerged */
+/* vtables[103,150,152]: last */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 /* this unit sets paf::View::defaultSound */
@@ -9,6 +10,39 @@
 #define PAF_INTERNAL 1 /* for PhWidget::GetRot, which paf.h declares to the plugins at 1.00 only */
 #endif
 #include "common.h"
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* The views an item (Item21B78) is shown with, for the item types 0 and 1. Declared before photo_plugin_decls.h,
+   whose #pragma interface would keep their vtables from being emitted here. */
+struct Item21B78;
+namespace paf {
+class PhWidget;
+}
+
+class PhSlideView1 {
+public:
+    virtual void Attach(Item21B78 *item_);
+    virtual void Detach();
+    Item21B78 *item;
+    s32 unk8;
+    paf::PhWidget *w;
+    s32 idx;
+    s32 unk14;
+    PhSlideView1(paf::PhWidget *w_, s32 idx_) : item(0), unk8(0), w(w_), idx(idx_), unk14(0) {}
+};
+
+class PhSlideView0 {
+public:
+    virtual void Attach(Item21B78 *item_);
+    virtual void Detach();
+    Item21B78 *item;
+    paf::PhWidget *w;
+    s32 idx;
+    s32 unk10;
+    PhSlideView0(paf::PhWidget *w_, s32 idx_) : item(0), w(w_), idx(idx_), unk10(0) {}
+};
+#endif
+
 #include "photo_plugin_decls.h"
 
 #if FW_VERSION < 201
@@ -1078,35 +1112,6 @@ public:
     s32 idx;
     s32 unk14;
     PhSlideView1(paf::PhWidget *w_, s32 idx_) : unk4(0), unk8(0), w(w_), idx(idx_), unk14(0) {}
-};
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-/* The views an item (Item21B78) is shown with, for the item types 0 and 1. The vtables follow this
-   unit's float pool, which the linker script cannot place yet: they are data of photo_plugin_016DB4. */
-struct Item21B78;
-
-class PhSlideView1 {
-public:
-    virtual void Attach(Item21B78 *item_);
-    virtual void Detach();
-    Item21B78 *item;
-    s32 unk8;
-    paf::PhWidget *w;
-    s32 idx;
-    s32 unk14;
-    PhSlideView1(paf::PhWidget *w_, s32 idx_) : item(0), unk8(0), w(w_), idx(idx_), unk14(0) {}
-};
-
-class PhSlideView0 {
-public:
-    virtual void Attach(Item21B78 *item_);
-    virtual void Detach();
-    Item21B78 *item;
-    paf::PhWidget *w;
-    s32 idx;
-    s32 unk10;
-    PhSlideView0(paf::PhWidget *w_, s32 idx_) : item(0), w(w_), idx(idx_), unk10(0) {}
 };
 #endif
 
