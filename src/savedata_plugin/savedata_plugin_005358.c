@@ -399,7 +399,22 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022070);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021F98);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_0000692C);
+extern "C" void func_00004670(void *pg, void *o, s32 z);
+extern "C" void func_00006AD4(paf::PhWidget *w, paf::PhTimer *t, int id, SuListPage *page);
+/* the focus moved: show the texts now, load the pictures after half a second */
+extern "C" void func_0000692C(SuListPage *page, paf::PhWidget *root) {
+    page->unk54 = -1;
+    paf::PhWidget *list = ((SuWidget *) root)->unk1CC;
+    if (page->unk58 != 0) {
+        SuPageCtx *ctx = page->ctx;
+        SuTable10 *table = ctx->table;
+        func_0000328C((Class_00022578 *) page->unk58, (s32) func_0000A958(table, ListFocus(ctx->list)), ListFocus(page->ctx->list));
+    }
+    if ((u8) root->KillTimerCB(0x6E) == 0) {
+        func_00004670(list, page->ctx, 1);
+    }
+    root->SetTimeout(0x6E, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00006AD4, page);
+}
 
 extern "C" void func_00004670(void *pg, void *o, s32 z);
 extern "C" void func_00006AD4(paf::PhWidget *w, paf::PhTimer *t, int id, SuListPage *page);
@@ -543,7 +558,7 @@ extern "C" void func_00005FCC(SuListPage *arg0, paf::PhWidget *w) {
 extern "C" void func_00006254(paf::PhWidget *w);
 /* the focus moved: show the texts now, load the pictures after half a second */
 extern "C" void func_00005FCC(SuListPage *page, paf::PhWidget *root) {
-    func_00004670((paf::PhWidget *) ((SuWidget *) root)->unk1CC, page->ctx, 1);
+    func_00004670(((SuWidget *) root)->unk1CC, page->ctx, 1);
     func_00006254(root);
     page->unk54 = -1;
     root->SetTimeout(0x6E, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000060B4, page);

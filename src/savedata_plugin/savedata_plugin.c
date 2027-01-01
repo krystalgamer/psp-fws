@@ -1,10 +1,6 @@
 /* lang: c++ */
-/* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
-/* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
-/* cflags[103]: -O2 -ffunction-sections -fno-merge-constants */
-/* cflags[102]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
-/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
+/* cst[100,102,103,150,152]: unmerged */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "likely.h"
@@ -448,9 +444,7 @@ Class_00021CA0::Class_00021CA0() {
 
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000036C);
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000003A8);
 #endif
 
@@ -545,7 +539,6 @@ s32 func_00000764(SpPageFlags *arg0) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020768);
-
 #endif
 
 #if FW_VERSION == 103
@@ -780,9 +773,9 @@ s32 func_00000960(void *arg0) {
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000960);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
 #if FW_VERSION >= 150 && FW_VERSION < 201
 /* the surface pool of the previews, made on first use */
+
 extern "C" paf::SurfacePool *func_00000860(SuPageCtx *ctx) {
     if (ctx->unk150_64 != 0) {
         return (paf::SurfacePool *) ctx->unk150_64;
@@ -794,9 +787,10 @@ extern "C" paf::SurfacePool *func_00000860(SuPageCtx *ctx) {
     }
     return pool;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000860);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000860);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -810,9 +804,7 @@ void func_000008D0(Class_00021CA0 *arg0) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000008D0);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 s32 func_0000094C(SpPage1C_271 *arg0) {
     return arg0->unk1C;
 }
@@ -820,6 +812,7 @@ s32 func_0000094C(SpPage1C_271 *arg0) {
 
 #if FW_VERSION < 201
 // symbol: func_0001130C
+
 VStr &VStr::Assign(const char *s) {
     s32 n = 0;
     if (s != 0) {
@@ -900,13 +893,13 @@ s32 func_000009C8(s32 a, s32 b, s32 c) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 282) && !(FW_VERSION == 102)
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00004670(paf::PhWidget *w, void *o, s32 x);
 extern "C" void func_000068E0(paf::PhHandler *w);
 extern const char s_snd_cancel[];
 const char s_snd_cancel[] = "snd_cancel";
 /* cancel on the list: close the page */
+
 extern "C" void func_000009C8(s32 a, SuEventArg *ev) {
     if ((ev->flags >> 8) & 0x80) return;
     if (D_00022EE0->unk102_60 != 0) return;
@@ -923,13 +916,15 @@ extern "C" void func_000009C8(s32 a, SuEventArg *ev) {
     page->unk04 = focus;
     func_0000BDF0((SuJobCtx *)jobMgr, (void (*)(void *, void *)) func_00001ED0, D_00022EE0, NULL);
 }
-#else
+#endif
+
 #if FW_VERSION == 103
 extern "C" void func_00006254(paf::PhWidget *w);
 extern "C" void func_00004670(paf::PhWidget *w, void *o, s32 x);
 /* cancel on the list: close the page */
 extern const char s_snd_cancel[];
 const char s_snd_cancel[] = "snd_cancel";
+
 extern "C" void func_000009C8(s32 a, SuEventArg *ev) {
     if ((ev->flags >> 8) & 0x80) return;
     if (D_00022EE0->unk102_60 != 0) return;
@@ -945,14 +940,15 @@ extern "C" void func_000009C8(s32 a, SuEventArg *ev) {
     page->unk04 = focus;
     func_0000BDF0((SuJobCtx *)jobMgr, (void (*)(void *, void *)) func_00001ED0, D_00022EE0, NULL);
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000009C8);
-#endif
-#endif
 #endif
 
 #if FW_VERSION == 102
 extern "C" void func_00006254(paf::PhWidget *w);
+
 s32 func_000009C8(s32 a, s32 b, s32 c) {
     func_00006254((paf::PhWidget *) a);
     D_00022EE0->host->GetView28()->PlaySound(D_00021938);
@@ -1008,7 +1004,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000BE4);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000BC4);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000B18);
 #endif
 
@@ -1053,74 +1049,22 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000207D4);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000D10);
 #endif
 
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021A1C);
-
-#if FW_VERSION == 271
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000219FC);
-#endif
-
-#if FW_VERSION >= 260 && FW_VERSION < 282
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_0002260C);
-#endif
-
-#if FW_VERSION == 100 || FW_VERSION >= 282
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021A2C);
-#endif
-
-#if FW_VERSION < 282
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020800);
-#endif
-
-#if FW_VERSION < 260 || FW_VERSION >= 282
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021A30);
-#endif
-
-#if FW_VERSION >= 282
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021A48);
-#endif
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021A60);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021A70);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021A80);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021A90);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021AA4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021AB4);
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_0002155C);
-#endif
-
-#if FW_VERSION >= 300
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000D10);
-#endif
-
-#if FW_VERSION >= 260 && FW_VERSION < 282
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00022698);
-#endif
-
-#if FW_VERSION == 250
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000CDC);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021DFC);
-#endif
-
 #if FW_VERSION < 201
 namespace vsh {
 void BusyIcon_Inc();
 }
 extern "C" void sceVshCommonGui_01B60A5C(s32 gui, float time, float delay);
+#endif
+
 #if FW_VERSION == 100
 extern "C" s32 func_00000ED0(struct Obj0ED0 *a0, s32 a1);
-#else
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 extern "C" s32 func_00000ED0(SuPageCtx *ctx, s32 job);
 #endif
+
+#if FW_VERSION < 201
 extern "C" void func_00000F54(s32 err, SuPageCtx *ctx, s32 job, s32 res);
 #endif
 
@@ -1161,14 +1105,20 @@ void func_00000B18(SuPageCtx *obj, s32 err) {
 }
 #endif
 
-#if FW_VERSION == 102
-extern "C" s32 func_00000ED0(SuPageCtx *ctx, s32 job);
-extern "C" void sceVshCommonGui_01B60A5C(s32 gui, float time, float delay);
-extern "C" void func_00000F54(s32 err, SuPageCtx *ctx, s32 job, s32 res);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 103
+extern "C" void func_00002354(void);
+#endif
 extern "C" void func_00001498(SuPageCtx *o);
+#if FW_VERSION < 150
 extern "C" void func_00001610(SuPageCtx *o, s32 err);
 extern "C" void func_00004BD8(void *o);
+#else
+extern "C" void func_00001820(SuPageCtx *o, s32 err);
+extern "C" void func_00005170(SuPageCtx *o);
+#endif
 /* an event of the memory stick or the job: 0x8010xxxx codes */
+
 void func_00000B18(SuPageCtx *obj, s32 err) {
     if (obj == 0) {
         return;
@@ -1180,17 +1130,31 @@ void func_00000B18(SuPageCtx *obj, s32 err) {
     switch (err) {
     case 0x80101001:
     case 0x80101003:
+#if FW_VERSION >= 150
+        func_000068E0(page);
+#endif
         if (obj->unk52 == 0) {
             func_00004670(page, obj, 1);
             func_00005E68((SuJobCtx *)obj->pageMgr, obj->list->unk334);
         }
+#if FW_VERSION >= 150
+        func_00001820(obj, 0x80101001);
+#else
         func_00001610(obj, 0x80101001);
+#endif
         break;
     case 0x80101004:
     case 0x80101017: {
+#if FW_VERSION >= 150
+        if (func_0000CB18((SuStateObj *) obj->jobMgr) == 0) {
+#else
         if (func_0000C164((SuStateObj *) obj->jobMgr) == 0) {
+#endif
             return;
         }
+#if FW_VERSION == 103
+        func_00002354();
+#endif
         if (err == (s32) 0x80101017) {
             func_00004670(page, obj, 1);
             func_00005E68((SuJobCtx *)obj->pageMgr, obj->list->unk334);
@@ -1198,17 +1162,84 @@ void func_00000B18(SuPageCtx *obj, s32 err) {
         }
         obj->unk52 = 0;
         func_00003234(obj->pageMgr->unk58, (s32) page);
+#if FW_VERSION >= 150
+        func_00005170(obj);
+#else
         func_00004BD8(obj);
+#endif
         sceVshCommonGui_01B60A5C(obj->pageMgr->unk58->unk1C, 200.0f, 0.0f);
+#if FW_VERSION >= 103
+        func_0000F778(obj->unk2C, 1);
+#else
         vsh::BusyIcon_Inc();
+#endif
         void *jm = obj->jobMgr;
         s32 job = Job_Start(0, (M2C_UNK *) func_00000ED0, D_00022EE0, -1, -1, (M2C_UNK *) func_00000F54);
         func_0000E500(jm, job);
         func_0000E554((struct SdMgrE554 *)obj->jobMgr, (void *) job, 2);
         break;
     }
+#if FW_VERSION >= 103
+    case 0x8010100C:
+        func_00001ED0((SuStateObj *) obj, 0);
+        break;
+#endif
     }
 }
+#endif
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021A1C);
+
+#if FW_VERSION == 271
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000219FC);
+#endif
+
+#if FW_VERSION >= 260 && FW_VERSION < 282
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_0002260C);
+#endif
+
+#if FW_VERSION == 100 || FW_VERSION >= 282
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021A2C);
+#endif
+
+#if FW_VERSION < 282
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020800);
+#endif
+
+#if FW_VERSION < 260 || FW_VERSION >= 282
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021A30);
+#endif
+
+#if FW_VERSION >= 282
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021A48);
+#endif
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021A60);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021A70);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021A80);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021A90);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021AA4);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021AB4);
+
+#if FW_VERSION >= 300
+INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000D10);
+#endif
+
+#if FW_VERSION >= 260 && FW_VERSION < 282
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00022698);
+#endif
+
+#if FW_VERSION == 250
+INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000CDC);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 250
+INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021DFC);
 #endif
 
 #if FW_VERSION == 282
@@ -1221,8 +1252,8 @@ extern "C" void func_00004BD8(void *);
 
 #if FW_VERSION < 150
 extern "C" void func_0000FE74(struct ObjFD8C *arg0, paf::PhWidget *arg1);
-void func_00000F20(s32 a0) {
-    SuPageCtx *o = (SuPageCtx *)((void *) a0);
+
+void func_00000F20(SuPageCtx *o) {
     paf::PhWidget *w = (paf::PhWidget *) o->host->GetView24()->PageRoot((const char *) &D_0002197C);
     if (w == 0) return;
     w = (paf::PhWidget *) o->host->GetView24()->PageRoot((const char *) &D_0002197C);
@@ -1247,6 +1278,30 @@ void func_00000F20(s32 a0) {
     void *jm = o->jobMgr;
     func_0000E500(jm, Job_Start(0, (M2C_UNK *) func_00000ED0, o, -1, -1, (M2C_UNK *) func_00000F54));
 }
+#elif FW_VERSION < 201
+extern "C" void func_0000FE74(struct ObjFD8C *arg0, paf::PhWidget *arg1);
+static inline SuStateObj *Panel(SuPageCtx *o) { return o->pageMgr->unk58; }
+/* open the list page again and read the entries in a job */
+void func_00000F20(SuPageCtx *o) {
+    paf::PhWidget *w = (paf::PhWidget *) o->host->GetView24()->PageRoot((const char *) &D_0002197C);
+    if (w == 0) return;
+    w = (paf::PhWidget *) o->host->GetView24()->PageRoot((const char *) &D_0002197C);
+    if (w == 0) return;
+    func_00004670(w, o, 1);
+    func_0000FE74((struct ObjFD8C *) o->unk2C, w);
+    func_00005E68((SuJobCtx *)o->pageMgr, 0);
+    func_0000D214((s32)o->table);
+    func_00009EC0((s32)o->table);
+    if (likely(o->pageMgr->unk58 != 0)) func_000040D0(o->pageMgr->unk58);
+    func_00003234(Panel(o), (s32) w);
+    func_00005170(o);
+    void *gui = (void *) o->pageMgr->unk58->unk1C;
+    if (gui != 0) {
+        sceVshCommonGui_01B60A5C((s32) gui, 200.0f, 0.0f);
+    }
+    void *jm = o->jobMgr;
+    func_0000E500(jm, Job_Start(0, (M2C_UNK *) func_00000ED0, o, -1, -1, (M2C_UNK *) func_00000F54));
+}
 #else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000F20);
 #endif
@@ -1258,11 +1313,14 @@ struct SdHost0DC0 {
     virtual void v28();
     virtual paf::View *GetModuleView();
 };
+#endif
+
 #if FW_VERSION < 150
 struct SdIface0DC0 { void *fn[9]; vec4 (*GetPos)(s32 which); };
-#else
-struct SdIface0DC0 { void *fn[10]; vec4 (*GetPos)(s32 which); };
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+struct SdIface0DC0 { void *fn[10]; vec4 (*GetPos)(s32 which); };
 #endif
 
 #if FW_VERSION < 150
@@ -1284,7 +1342,6 @@ fail:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00000DC0(paf::PhXmList *l, float t) {
     paf::View *v;
@@ -1303,12 +1360,11 @@ extern "C" s32 func_00000DC0(paf::PhXmList *l, float t) {
 fail:
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000DC0);
-#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000DC0);
+
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000010A0);
 #endif
 
@@ -1352,12 +1408,12 @@ extern "C" s32 func_00000ED0(struct Obj0ED0 *a0, s32 a1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00009F38(SuEntryTable *table, s32 (*isCanceled)(s32), s32 job);
 extern "C" s32 func_0000A984(SuDialogFlag *o);
 extern "C" s32 func_000010A0(s32 job);
 /* the job that reads the entry names */
+
 extern "C" s32 func_00000ED0(SuPageCtx *ctx, s32 job) {
     if (ctx == 0) {
         return -1;
@@ -1373,10 +1429,12 @@ extern "C" s32 func_00000ED0(SuPageCtx *ctx, s32 job) {
     }
     return func_00009F38((SuEntryTable *) ctx->table, func_000010A0, job);
 }
-#else
+#endif
+
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_00009F38(SuEntryTable *table, s32 (*isCanceled)(s32), s32 job);
 /* the job that reads the entry names */
+
 extern "C" s32 func_00000ED0(SuPageCtx *ctx, s32 job) {
     if (ctx == 0) {
         return -1;
@@ -1392,10 +1450,10 @@ extern "C" s32 func_00000ED0(SuPageCtx *ctx, s32 job) {
     }
     return func_00009F38((SuEntryTable *) ctx->table, func_000010A0, job);
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000ED0);
-#endif
-#endif
 #endif
 
 #if FW_VERSION < 201
@@ -1403,16 +1461,17 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000ED0);
 static inline void SetJobState(void *jobMgr, s32 job, s32 state) {
     func_0000E554((struct SdMgrE554 *) jobMgr, (void *) job, state);
 }
+#endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 static inline void SetBusy(SuAskDialog *dlg, bool on) { func_0000F778(dlg, on); }
 #endif
 
+#if FW_VERSION < 201
 static inline void FadeInList(paf::PhXmList *list, float time) {
     list->ShowFade(time, 1, 0);
 }
 
-extern const float D_00020894;
 extern "C" void func_0000150C(s32 err, SuPageCtx *ctx, s32 job, s32 res);
 
 /* list-loading job done: fill and show the list, then start the refresh job */
@@ -1437,7 +1496,7 @@ extern "C" void func_00000F54(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
     ctx->list->SetVisible(1, 0.0f);
     paf::PhXmList *list = ctx->list;
     list->SetItemNum(func_00009FAC((SuStateObj *) D_00022EE0->table));
-    FadeInList(ctx->list, D_00020894);
+    FadeInList(ctx->list, 200.0f);
     s32 row = ctx->pageMgr->unk04;
     if (row != -1) {
         if ((s32) ctx->unk54 == func_00000960(ctx)) {
@@ -1450,18 +1509,18 @@ extern "C" void func_00000F54(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
     func_0000E500(jobMgr, refreshJob);
     SetJobState(ctx->jobMgr, refreshJob, 2);
     func_000022C8(3);
-    func_00000DC0(ctx->list, D_00020894);
+    paf::PhXmList *shown = ctx->list;
+    func_00000DC0(shown, 200.0f);
 }
 
-extern const float D_00020894 = 200.0f;
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00001820(SuPageCtx *o, s32 err);
 extern "C" void func_000013A0(s32 err, SuPageCtx *ctx, s32 job, s32 res);
 extern "C" s32 func_00000DC0(paf::PhXmList *l, float t);
 /* the entry names are read: fill the list and go on with the previews, or report the error */
+
 extern "C" void func_00000F54(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
     SetBusy(ctx->unk2C, false);
     if (ctx->unk51 != 0) {
@@ -1499,11 +1558,13 @@ extern "C" void func_00000F54(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
     paf::PhXmList *shown = ctx->list;
     func_00000DC0(shown, 200.0f);
 }
-#else
+#endif
+
 #if FW_VERSION == 103
 extern "C" void func_00001610(SuPageCtx *ctx, s32 err);
 extern "C" s32 func_00000DC0(paf::PhXmList *l, float t);
 /* the entry names are read: fill the list and go on with the rest, or report the error */
+
 extern "C" void func_00000F54(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
 #if FW_VERSION == 102
     vsh::BusyIcon_Dec();
@@ -1545,15 +1606,16 @@ extern "C" void func_00000F54(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
     paf::PhXmList *shown = ctx->list;
     func_00000DC0(shown, 200.0f);
 }
-#else
+#endif
+
+#if FW_VERSION == 102 || (FW_VERSION >= 201 && FW_VERSION < 282)
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000F54);
-#endif
-#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 extern "C" s32 func_000010A0(s32 job);
 /* the job that reads the rest of the entries */
+
 extern "C" s32 func_00001340(SuPageCtx *ctx, s32 job) {
     if (Job_isCanceled(job) != 0) {
         return -1;
@@ -1664,12 +1726,12 @@ struct Obj1258 {
 extern char D_00021A2C[];
 extern char D_00021A30[];
 extern char D_00020800[];
-extern const float kFade_1258;
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" extern const char D_00021A1C[];
 extern "C" void func_00006A08(SuListPage *page);
+
 extern "C" void func_000013A0(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
     SetBusy(ctx->unk2C, false);
     if (ctx->unk51 != 0) {
@@ -1698,6 +1760,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000013A0);
 
 #if FW_VERSION == 103
 extern "C" const char D_00021A1C[];
+
 extern "C" void func_0000150C(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
     SetBusy(ctx->unk2C, false);
     SetJobState(ctx->jobMgr, job, 3);
@@ -1727,6 +1790,7 @@ s32 func_00001124(SuStateObj *arg0, s32 job) {
 #if FW_VERSION < 103
 extern "C" const char D_00021A1C[];
 /* list-refresh job done: hand the list widget to the page */
+
 extern "C" void func_0000150C(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
     vsh::BusyIcon_Dec();
     func_0000E554((struct SdMgrE554 *) ctx->jobMgr, (void *) job, 3);
@@ -1746,6 +1810,7 @@ extern "C" void func_0000150C(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
 #if FW_VERSION >= 102 && FW_VERSION < 201
 extern "C" void func_00001498(SuPageCtx *ctx);
 /* empty every visible row, the panel and the texts next to the list */
+
 extern "C" void func_00001498(SuPageCtx *ctx) {
     if (ctx == 0) {
         return;
@@ -1809,6 +1874,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001498);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00001498(SuPageCtx *ctx);
 /* show an error text in place of the list */
+
 extern "C" void func_00001820(SuPageCtx *ctx, s32 err) {
     ctx->list->SetItemType(7, 0xFFFF);
     paf::PhXmList *l = ctx->list;
@@ -1873,16 +1939,20 @@ extern "C" const char D_00021A1C[];
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000150C);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 #if FW_VERSION == 102
 extern "C" void func_00001498(SuPageCtx *ctx);
 #define EMPTY func_00001498
-#else
+#endif
+
+#if FW_VERSION == 103
 extern "C" void func_00001498(SuPageCtx *ctx);
 #define EMPTY func_00001498
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00002338(void);
 /* show an error text in place of the list */
+
 extern "C" void func_00001610(SuPageCtx *ctx, s32 err) {
 #if FW_VERSION >= 103
     func_00002338();
@@ -1923,7 +1993,8 @@ void Obj1258::Method_1258(s32 err) {
     vec4 pos(-58.0f, 0.0f, 0.0f, 1.0f);
     l->SetPos_ontimer(pos, 0);
     l->KillTimerCB(0x1000001);
-    this->list38->SetLabelAlpha(1.0f, kFade_1258, 0.0f);
+    paf::PhXmList *list = this->list38;
+    list->SetLabelAlpha(1.0f, 200.0f, 0.0f);
     for (s32 i = this->list38->curIndex - this->list38->unk338; i < this->list38->itemCount; i++) {
         sce_paf_private_printf(D_00021A2C, i);
         s32 hi = i << 16;
@@ -1959,10 +2030,9 @@ void Obj1258::Method_1258(s32 err) {
     if (str.s.len != 0) {
         this->list38->vfuncB0(&str.s, 4);
     }
-    this->list38->ShowFade(kFade_1258, true, 0);
+    paf::PhXmList *shown = this->list38;
+    shown->ShowFade(200.0f, true, 0);
 }
-
-const float kFade_1258 = 200.0f;
 #endif
 
 #if FW_VERSION >= 282
@@ -1971,30 +2041,19 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000015E0);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001964);
 #endif
 
-#if FW_VERSION < 201
-extern const float D_000208A4;
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021574);
-#endif
-
 #if FW_VERSION == 102
 extern "C" s32 func_00000DC0(paf::PhXmList *l, float t);
 
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020ED0_v102);
 #endif
 
 #if FW_VERSION == 150
 extern "C" s32 func_00000DC0(paf::PhXmList *l, float t);
 
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021E18);
 #endif
 
 #if FW_VERSION == 152
 extern "C" s32 func_00000DC0(paf::PhXmList *l, float t);
 
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021E08);
 #endif
 
 #if FW_VERSION < 201
@@ -2014,13 +2073,9 @@ extern "C" void func_00001B90(paf::PhWidget *w) {
     y->vfunc54(1, 0.0f);
     y->KillTimerCB(0x1000003);
     paf::PhXmList *z = o->list;
-    z->ShowFade(D_000208A4, 1, 0);
+    z->ShowFade(200.0f, 1, 0);
     func_00000DC0(o->list, 0.0f);
 }
-#endif
-
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000208A4);
 #endif
 
 #if FW_VERSION >= 201
@@ -2078,10 +2133,10 @@ void func_00001E88(void) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 201) || FW_VERSION >= 282
 #if FW_VERSION >= 102 && FW_VERSION < 201
 extern "C" void func_0000692C(SuListPage *page, paf::PhWidget *root);
 /* the focus of the list moved: load the details of the entry */
+
 void func_00001E90(s32 arg0, SuStateObj *arg1) {
     if (arg1->unk0C != -1) {
         SuPageCtx *ctx = D_00022EE0;
@@ -2090,7 +2145,7 @@ void func_00001E90(s32 arg0, SuStateObj *arg1) {
                 if (likely(ctx->pageMgr->unk58 != 0)) {
                     func_000040D0(ctx->pageMgr->unk58);
                 }
-                paf::PhWidget *root = (paf::PhWidget *) ((SuWidget *) arg0)->unk1CC;
+                paf::PhWidget *root = ((SuWidget *) arg0)->unk1CC;
                 if (root != 0) {
                     func_0000FD8C((ObjFD8C *)ctx->unk2C, (s32) root, arg1->unk0C);
                 }
@@ -2100,9 +2155,10 @@ void func_00001E90(s32 arg0, SuStateObj *arg1) {
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001E90);
 #endif
+
+#if FW_VERSION >= 282
+INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001E90);
 #endif
 
 #if FW_VERSION == 100
@@ -2126,9 +2182,6 @@ void func_00001E90(s32 arg0, SuStateObj *arg1) {
 #endif
 
 #if FW_VERSION < 201
-extern const float D_000208A8;
-extern const float D_000208AC;
-extern const float D_000208B0;
 extern char D_00021A90[], D_00021AA4[], D_00021AB4[];
 #endif
 
@@ -2142,7 +2195,7 @@ extern "C" void func_00001F70(s32 arg0, SuEventArg *arg1) {
     if (func_00009FAC((SuStateObj *)(o->table)) == 0) return;
 #if FW_VERSION == 100
     func_000022C8(8);
-    (paf::PhWidget *)o->list->SetAnim(0x1000001, D_000208B0, 0.0f, 4, vec4(D_000208A8, 0.0f, 0.0f, D_000208AC));
+    (paf::PhWidget *)o->list->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-168.0f, 0.0f, 0.0f, 1.0f));
 #else
     func_000022C8(9);
     (paf::PhWidget *)o->list->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-168.0f, 0.0f, 0.0f, 1.0f));
@@ -2152,15 +2205,7 @@ extern "C" void func_00001F70(s32 arg0, SuEventArg *arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000208A8);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000208AC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_000208B0);
-#endif
-
-#if (FW_VERSION >= 150) && !(FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001F70);
 #endif
 
@@ -2295,150 +2340,14 @@ VWStr &VWStr::Assign(const u16 *s, s32 n) {
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002130);
 #endif
 
-#if FW_VERSION < 201
-void func_00001E10(u8 ok) {
-    paf::View *v = paf::View::Find(D_00021AE8);
-    if (v != 0) {
-        SuSysIf *i = (SuSysIf *) v->GetInterface(1);
-        if (i != 0) {
-#if FW_VERSION == 100
-            if (ok) {
-                i->unk18(10);
-            } else {
-                i->unk18(11);
-            }
-#elif FW_VERSION <= 103
-            if (ok) {
-                i->unk18(0xC);
-            } else {
-                i->unk18(0xD);
-            }
-#else
-            if (ok) {
-                (*(void (**)(s32))((u8 *)i + 0x1C))(0xC);
-            } else {
-                (*(void (**)(s32))((u8 *)i + 0x1C))(0xD);
-            }
-#endif
-        }
-    }
-}
-#endif
-
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002218);
 #endif
 
-#if FW_VERSION < 201
-void func_000022C8(s32 arg0) {
-    paf::View *v = paf::View::Find(D_00021AE8);
-
-    if (v != NULL) {
-        void **iface = (void **) v->GetInterface(1);
-        if (iface != NULL) {
-#if FW_VERSION >= 150
-            ((void (*)(s32)) iface[7])(arg0);
-#else
-            ((void (*)(s32)) iface[6])(arg0);
-#endif
-        }
-    }
-}
-#else
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000022C8);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001ED0);
-#endif
-
-#if FW_VERSION == 100
-void func_00001ED0(SuStateObj *arg0, s32 arg1) {
-    func_00005EF8((Class_00020CB8 *)(arg0->unk20));
-    func_0000D214(arg0->unk28);
-    ((SuPageCtx *)arg0)->host->vslot14(2);
-    func_000007B4(arg0);
-    ((paf::PhSRender *) (((s32) paf::PhAppear::ShadowRender())))->paf::PhSRender::SetStyle(6, 9);
-}
-#endif
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021AE8);
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-struct Sd1ED0 {
-    u8 pad00[0x1C];
-    SuHost *host;
-    u8 pad20[0x33];
-    bool flag53;
-};
-extern const char s_page_listdata[];
-extern const char s_page_context_menu[];
-extern const char s_page_operate[];
-extern const char s_page_info[];
-const char s_page_listdata[] = "page_listdata";
-const char s_page_context_menu[] = "page_context_menu";
-const char s_page_operate[] = "page_operate";
-const char s_page_info[] = "page_info";
-#endif
-
-#if FW_VERSION == 103
-extern "C" void func_000020FC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
-extern "C" void func_000020C8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
-
-extern "C" void func_00001ED0(SuStateObj *o, s32 unused) {
-    ((Sd1ED0 *) o)->flag53 = true;
-    paf::PhWidget *w = (paf::PhWidget *) ((Sd1ED0 *) o)->host->GetView24()->PageRoot(s_page_listdata);
-    if (w != 0) {
-        w->SetTimeout(0x1F5, 200.0f, func_000020C8, o);
-    }
-}
-
-extern "C" void func_000020C8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
-    if (arg == 0) return;
-    if (w == 0) return;
-    w->SetInterval(0x1F5, 16.0f, func_000020FC, arg);
-}
-
-extern "C" void func_00002338(void);
-extern s32 D_00023148;
-extern "C" s32 func_00006464(SuListPage *page);
-/* wait (at most 50 rounds) until the page is idle, then close everything */
-extern "C" void func_000020FC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
-    if (arg == 0) {
-        return;
-    }
-    if (func_00006464(((SuPageCtx *) arg)->pageMgr) == 0) {
-        if (++D_00023148 > 50) {
-            goto close;
-        }
-        return;
-    }
-close:
-    func_00002338();
-    func_00005EF8((Class_00020CB8 *) ((SuPageCtx *) arg)->pageMgr);
-    func_0000D214((SuEntryTable *) ((SuPageCtx *) arg)->table);
-    ((SuPageCtx *) arg)->host->vslot14(2);
-    func_000007B4(arg);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_00002270(paf::PhWidget *w, paf::PhTimer *t, int id, SuPageCtx *ctx);
-extern "C" void func_0000223C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
-
-extern "C" void func_00001ED0(SuStateObj *o, s32 unused) {
-    ((Sd1ED0 *) o)->flag53 = true;
-    paf::PhWidget *w = (paf::PhWidget *) ((Sd1ED0 *) o)->host->GetView24()->PageRoot(s_page_listdata);
-    if (w != 0) {
-        w->SetTimeout(0x1F5, 200.0f, func_0000223C, o);
-    }
-}
-
-extern "C" void func_0000223C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
-    if (arg == 0) return;
-    if (w == 0) return;
-    w->SetInterval(0x1F5, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00002270, arg);
-}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -2453,158 +2362,10 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021E6C);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001ED0);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000223C);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" s32 func_00006760(SuListPage *page);
-extern s32 D_00023148;
-/* wait (at most 50 rounds) until the page is idle, then close everything */
-extern "C" void func_00002270(paf::PhWidget *w, paf::PhTimer *t, int id, SuPageCtx *ctx) {
-    if (ctx == 0) {
-        return;
-    }
-    if (func_00006760(ctx->pageMgr) == 0) {
-        if (++D_00023148 > 50) {
-            goto close;
-        }
-        return;
-    }
-close:
-    func_00005EF8((Class_00020CB8 *) ctx->pageMgr);
-    func_0000D214((SuEntryTable *) ctx->table);
-    ctx->host->vslot14(2);
-    func_000007B4(ctx);
-    D_00023148 = 0;
-}
-#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002270);
-#endif
-#endif
 
-#if FW_VERSION < 201
-struct Sd1F34Page {
-    s32 f0;
-    const char *name;
-};
-struct Sd1F34Host {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14();
-    virtual Sd1F34Page *GetCurPage();
-};
-struct Sd1F34Sub20 {
-    s32 f0;
-    s32 f4;
-};
-struct Sd1F34 {
-    u8 pad0[0x1C];
-    Sd1F34Host *f1C;
-    Sd1F34Sub20 *f20;
-};
-
-extern "C" {
-s32 sce_paf_private_strncmp(const char *, const char *, s32);
-s32 func_00003C08(void *, u32);
-void func_00002EB0(void *, u32);
-}
-
-extern "C" void func_00001F34(struct Sd1F34 *obj, u32 *errp) {
-    if (obj == 0) return;
-    Sd1F34Page *page = obj->f1C->GetCurPage();
-    if (page == 0) return;
-    const char *name = page->name;
-    if (name == 0) return;
-    u32 err = *errp;
-    if (err == 0x80101003) {
-        obj->f20->f4 = -1;
-    }
-#if FW_VERSION >= 103
-    if (sce_paf_private_strncmp(name, s_page_listdata, 0xE) == 0) {
-#else
-    if (sce_paf_private_strncmp(name, "page_listdata", 0xE) == 0) {
-#endif
-        if (func_0001125C((SuOptionMenu *)(obj->f1C)) == 0) {
-            goto L_0b18;
-        }
-        func_0000283C((SuPageCtx *)obj, err);
-    L_0b18:
-        func_00000B18((SuPageCtx *)obj, (s32)err);
-#if FW_VERSION >= 103
-    } else if (sce_paf_private_strncmp(name, s_page_context_menu, 0x12) == 0) {
-#else
-    } else if (sce_paf_private_strncmp(name, "page_context_menu", 0x12) == 0) {
-#endif
-        func_0000283C((SuPageCtx *)obj, err);
-        func_00000B18((SuPageCtx *)obj, (s32)err);
-#if FW_VERSION >= 103
-    } else if (sce_paf_private_strncmp(name, s_page_operate, 0xD) == 0) {
-#else
-    } else if (sce_paf_private_strncmp(name, "page_operate", 0xD) == 0) {
-#endif
-        if (func_00003C08(obj, err) != 0) {
-            func_0000283C((SuPageCtx *)obj, err);
-            func_00000B18((SuPageCtx *)obj, (s32)err);
-        }
-#if FW_VERSION >= 103
-    } else if (sce_paf_private_strncmp(name, s_page_info, 0xA) == 0) {
-#else
-    } else if (sce_paf_private_strncmp(name, "page_info", 0xA) == 0) {
-#endif
-        func_00002EB0(obj, err);
-        func_0000283C((SuPageCtx *)obj, err);
-        func_00000B18((SuPageCtx *)obj, (s32)err);
-    }
-}
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001F34);
-#endif
-
-#if FW_VERSION == 103
-namespace paf {
-class PhAppearXmItem {
-public:
-    static void SetDefaultLabelColor(const vec4 &color);
-};
-}
-/* functions of the system color service */
-struct SdColorTable {
-    void *fn00[5];
-    s32 (*GetColor)(float *r, float *g, float *b, s32 id);
-};
-struct SdColorHost {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual SdColorTable *GetColorTable();
-};
-/* the system's color number `id` as the label color of the lists */
-extern "C" void func_000022B8(s32 id) {
-    vec4 color(1.0f, 1.0f, 1.0f, 1.0f);
-    SdColorTable *table = ((SdColorHost *) D_00022EE0->host)->GetColorTable();
-    if (table != 0) {
-        table->GetColor(&color.x, &color.y, &color.z, id);
-        paf::PhAppearXmItem::SetDefaultLabelColor(color);
-    }
-}
-
-#endif
-
-#if FW_VERSION == 103
-extern "C" void func_000022B8(s32 kind);
-extern "C" void func_00002338(void) {
-    func_000022B8(0);
-}
-#endif
-
-#if FW_VERSION == 103
-extern "C" void func_000022B8(s32 kind);
-extern "C" void func_00002354(void) {
-    func_000022B8(0xD);
-}
 #endif
 
 #if FW_VERSION >= 282
@@ -2647,13 +2408,8 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00022348_v351);
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00022348_v350);
 #endif
 
-#if FW_VERSION < 201
-void func_000025D8(s32 arg0) {
-    func_000139B8((SuStateObj *)D_00022EE0, arg0, D_00022EE0);
-}
-#else
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000025D8);
-#endif
 
 void func_00002600(s32 arg0, SuEventArg *arg1) {
     if ((arg1->flags >> 8) & 0x80) {
@@ -2663,28 +2419,7 @@ void func_00002600(s32 arg0, SuEventArg *arg1) {
     }
 }
 
-#if FW_VERSION == 100
-extern "C" void func_00002638(s32 a, SuEventArg *ev) {
-    static const char fn[] = "OnContextMenu";
-    if ((ev->flags >> 8) & 0x80) return;
-    SuPageCtx *d = D_00022EE0;
-    sce_paf_private_printf("%s\n", fn);
-    d->host->GetView28()->PlaySound("snd_cancel");
-    func_0000273C(d);
-}
-#else
-#if FW_VERSION >= 102 && FW_VERSION < 201
-/* leave the context menu */
-extern "C" void func_00002638(s32 a, SuEventArg *ev) {
-    if ((ev->flags >> 8) & 0x80) return;
-    SuPageCtx *d = D_00022EE0;
-    d->host->GetView28()->PlaySound("snd_cancel");
-    func_0000273C(d);
-}
-#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00002638);
-#endif
-#endif
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021B5C);
 
@@ -2694,93 +2429,10 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021B80);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021B8C);
 
-#if FW_VERSION < 201
-extern "C" void sceVshCommonGui_61A1FA3A(void *gui, float time, float delay);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-namespace vsh { struct ContentInfo { void Menu(float, float); }; }
-#endif
-
-#if FW_VERSION < 201
-extern "C" void func_000026A0(void) {
-    D_00022EE0->list->BlinkEnd(10.0f);
-    D_00022EE0->list->ShowItems(200.0f, 0.0f);
-    D_00022EE0->list->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
-    void *g = (void *)D_00022EE0->pageMgr->unk58->unk1C;
-#if FW_VERSION >= 102 && FW_VERSION < 150
-    if (g != 0) ((vsh::ContentInfo *)g)->Menu(200.0f, 0.0f);
-#else
-    if (g != 0) sceVshCommonGui_61A1FA3A(g, 200.0f, 0.0f);
-#endif
-}
-#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000026A0);
-#endif
 
-#if FW_VERSION >= 150
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" extern char D_00021B70[]; /* "page_listdata" */
-/* close the context menu and go back to the list */
-extern "C" void func_0000273C(SuPageCtx *arg0) {
-    SuHost *host = arg0->host;
-    func_00011224((SuOptionMenu *) host, (s32) host->GetView24(), (s32) D_00021B5C, (s32) D_00021B70);
-    float t = 200.0f;
-    float one = 1.0f;
-    arg0->list->SetOtherItemAlpha(one, t, 0.0f);
-    arg0->list->SetOtherItemAlpha(one, t, 0.0f);
-    arg0->list->BlinkStart(0.0f);
-    arg0->list->SetAnim(0x1000001, t, 0.0f, 4, vec4(-148.0f, 0.0f, 0.0f, one));
-    void *gui = (void *)arg0->pageMgr->unk58->unk1C;
-    if (gui != 0) {
-        sceVshCommonGui_01B60A5C(gui, t, 0.0f);
-    }
-    func_000022C8(3);
-}
-#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000273C);
-#endif
-#endif
 
-#if FW_VERSION == 103
-extern "C" extern const float D_00020978;
-extern "C" extern const float D_00020974;
-extern "C" extern const float D_00020970;
-extern "C" extern char D_00021B70[];
-#endif
-
-#if FW_VERSION == 102
-extern char D_00021B70[];
-
-extern const float D_00020970;
-
-extern const float D_00020974;
-
-extern const float D_00020978;
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020970);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020974);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00020978);
-
-extern "C" void func_0000273C(SuPageCtx *arg0) {
-    void **c = (void **)arg0->host;
-    func_00011224((SuOptionMenu *)(c), (s32) (void *)((SuHost *)c)->GetView24(), (s32) D_00021B5C, (s32) D_00021B70);
-    float t = D_00020970;
-    float one = D_00020974;
-    arg0->list->SetOtherItemAlpha(one, t, 0.0f);
-    arg0->list->SetOtherItemAlpha(one, t, 0.0f);
-    arg0->list->BlinkStart(0.0f);
-    arg0->list->SetAnim(0x1000001, t, 0.0f, 4, vec4(D_00020978, 0.0f, 0.0f, one));
-    sceVshCommonGui_01B60A5C((void *)arg0->pageMgr->unk58->unk1C, t, 0.0f);
-    func_000022C8(3);
-}
-#endif
-
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000283C);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000028C8);

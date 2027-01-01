@@ -78,7 +78,35 @@ s32 func_00006608(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000070C8);
+extern "C" void func_000070C8(paf::PhWidget *w, paf::PhTimer *t, int id, SuPageCtx *ctx);
+extern "C" s32 func_00007240(SuPageCtx *ctx, s32 job);
+extern "C" void func_00006688(s32 cancelled, SuPageCtx *ctx, s32 job, u32 code);
+extern "C" s32 D_00023158;
+/* wait until the page shows the entry, then get the size of its save data */
+extern "C" void func_000070C8(paf::PhWidget *w, paf::PhTimer *t, int id, SuPageCtx *ctx) {
+    if (ctx != 0) {
+        s32 idx = ctx->list->GetFocus();
+        SuStateObj *item = (SuStateObj *) func_00012CB4((Class_000227B8Ex *) ctx->pageMgr, idx);
+        if (item == 0) goto done;
+        SuStateObj *panel = ctx->pageMgr->unk58;
+        if (panel == 0) goto done;
+        SuStateObj *preview = (SuStateObj *) ctx->pageMgr->unk50;
+        if (preview == 0) goto done;
+        s32 shown, loaded;
+        if ((shown = item->unk10) != idx || func_0000CA3C(item) == 0 || (loaded = panel->unk10) != shown || func_0000CA3C(panel) == 0 || preview->unk10 != loaded || func_0000CA3C(preview) == 0) {
+            D_00023158++;
+            if (!(D_00023158 > 57600.0f)) return;
+        } else {
+            void *jobMgr = ctx->jobMgr;
+            s32 job = Job_Start(0, (M2C_UNK *) func_00007240, ctx, -1, -1, (M2C_UNK *) func_00006688);
+            func_0000E500(jobMgr, job);
+            func_0000E554((struct SdMgrE554 *) ctx->jobMgr, (void *) job, 2);
+        }
+    }
+done:
+    w->KillTimerCB(0x1F4);
+    D_00023158 = 0;
+}
 
 #endif
 
@@ -167,7 +195,32 @@ static inline void OpenDialog(SuAskDialog *dlg, paf::PhWidget *parent, const WSt
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006930);
+extern "C" s32 func_00007240(SuPageCtx *ctx, s32 job);
+extern "C" void func_00006B30(s32 cancelled, SuPageCtx *ctx, s32 job, u32 code);
+extern "C" s32 D_00023158;
+/* wait until the page shows the entry, then get the size of its save data */
+extern "C" void func_00006930(paf::PhWidget *w, paf::PhTimer *t, int id, SuPageCtx *ctx) {
+    if (ctx != 0) {
+        s32 idx = ctx->list->GetFocus();
+        SuStateObj *item = (SuStateObj *) func_00012CB4((Class_000227B8Ex *) ctx->pageMgr, idx);
+        if (item == 0) goto done;
+        SuStateObj *panel = ctx->pageMgr->unk58;
+        if (panel == 0) goto done;
+        SuStateObj *preview = (SuStateObj *) ctx->pageMgr->unk50;
+        if (preview == 0) goto done;
+        s32 shown, loaded;
+        if ((shown = item->unk10) != idx || func_0000CA3C(item) == 0 || (loaded = panel->unk10) != shown || func_0000CA3C(panel) == 0 || preview->unk10 != loaded || func_0000CA3C(preview) == 0) {
+            if (!(D_00023158 > 9600000.0f)) return;
+        } else {
+            void *jobMgr = ctx->jobMgr;
+            s32 job = Job_Start(0, (M2C_UNK *) func_00007240, ctx, -1, -1, (M2C_UNK *) func_00006B30);
+            func_0000E500(jobMgr, job);
+            func_0000E554((struct SdMgrE554 *) ctx->jobMgr, (void *) job, 2);
+        }
+    }
+done:
+    w->KillTimerCB(0x1F4);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -2053,7 +2106,7 @@ void func_000081E4(SuPageCtx *arg0, s32 arg1) {
             ((M2C_UNK (*)(void **))((SuVt *)(*temp_a0_2))->fn1C)(temp_a0_2);
             temp_s0 = arg0->host;
             func_00011224((SuOptionMenu *)(temp_s0), (s32)temp_s0->GetView24(), (s32) &D_00021FAC, (s32) &D_00022088);
-            func_00000F20((s32) arg0);
+            func_00000F20(arg0);
             func_00001E10(1);
         }
     }
@@ -2078,7 +2131,7 @@ void func_000081E4(SuPageCtx *arg0, s32 arg1) {
             ((M2C_UNK (*)(void **))((SuVt *)(*temp_a0_2))->fn1C)(temp_a0_2);
             temp_s0 = arg0->host;
             func_00011224((SuOptionMenu *)(temp_s0), (s32)temp_s0->GetView24(), (s32) &D_00021FAC, (s32) &D_00022088);
-            func_00000F20((s32) arg0);
+            func_00000F20(arg0);
             func_00001E10(1);
         }
     }
