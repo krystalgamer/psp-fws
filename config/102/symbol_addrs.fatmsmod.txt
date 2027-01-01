@@ -352,3 +352,4 @@ D_00019500 = 0x00019600;
 g_mountInfo = 0x0001960C;
 g_autoAssignRes = 0x00019604;
 D_000146F4 = 0x000147F0;
+D_00019508 = 0x00019608; // -0xF while the Memory Stick is being formatted

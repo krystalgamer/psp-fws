@@ -591,9 +591,7 @@ extern s8 D_000193FE;
 extern s32 D_00019500; /* mount count */
 extern s32 D_00019508;
 extern FatmsHeapEnt D_00019558[128];
-extern s32 D_00019608;
 extern FatmsHeapEnt D_00019658[128];
-extern s32 D_00019688;
 extern SceUID D_00019958;
 extern SceUID D_00019960;
 #if FW_VERSION < 150
@@ -627,7 +625,6 @@ extern PfDrive *D_0001B088[2];
 #else
 extern s32 D_0001B088;
 #endif
-extern s32 D_0001B0C8;
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern FatmsDrvArg D_0001B100[2];
 #endif
@@ -636,10 +633,17 @@ extern s32 D_0001B128; /* PrFILE code mode (1..5) */
 #endif
 extern PfGeometry *D_0001B184;
 extern PfGeometry *D_0001B204;
-extern s32 D_0001B248;
 extern FatmsHeapEnt D_0001B298[128];
-extern s32 D_0001B6A4;
-extern s32 D_0001B790;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern SceIoDeviceTable D_0001B6A4; /* the fatms driver */
+extern SceIoDeviceTable D_0001B790; /* the fatmsOem driver (long file names in the OEM code page) */
+extern char D_0001B6B8[0x40];
+extern char D_0001B6F8[0x40];
+extern SceIoDeviceFunction D_0001B738;
+extern char D_0001B7A4[0x40];
+extern char D_0001B7E4[0x40];
+extern SceIoDeviceFunction D_0001B824;
+#endif
 extern PfFatInfo D_0001BCC4;
 extern PfFatInfo D_0001BCC8;
 extern u32 D_0001BCD0;

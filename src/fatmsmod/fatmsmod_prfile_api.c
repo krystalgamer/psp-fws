@@ -2766,7 +2766,49 @@ extern const u16 D_0001ADEC[0x80];
 extern const u16 D_0001AEEC[0x80];
 extern const u16 D_0001AFEC[0x80];
 
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile_api", func_00010BBC);
+/* one character of the OEM code page -> UTF-16LE */
+void func_00010BBC(u8 c1, u8 c2, u8 *out0, u8 *out1) {
+    const u16 *tbl;
+    u16 w;
+    u16 code;
+    s32 c = c1;
+
+    if (c2 != 0) {
+        w = 0x25A0; /* no two-byte characters here: a black square */
+        *out0 = w;
+        *out1 = w >> 8;
+        return;
+    }
+    code = c & 0xFF;
+    if (c < 0x80) {
+        *out0 = code;
+        *out1 = 0;
+        return;
+    }
+    switch (D_0001B128) {
+    case 2:
+        tbl = D_0001ACEC;
+        break;
+    case 3:
+        tbl = D_0001ADEC;
+        break;
+    case 4:
+        tbl = D_0001AEEC;
+        break;
+    case 5:
+        tbl = D_0001AFEC;
+        break;
+    default:
+        tbl = D_0001ACEC;
+        break;
+    }
+    w = tbl[code - 0x80];
+    if (w == 0) {
+        w = 0x25A0;
+    }
+    *out0 = w;
+    *out1 = w >> 8;
+}
 
 void func_00010C6C(u8 lo, u8 hi, u8 *out0, u8 *out1) {
     const u16 *tbl;
