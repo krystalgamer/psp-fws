@@ -707,6 +707,20 @@ typedef struct PhDateTime {
     u16 second;
     u32 microsecond;
 } PhDateTime;
+#ifdef __cplusplus
+/* a date that starts as all zero (year 0: none) */
+struct PhDateTimeZ : PhDateTime {
+    PhDateTimeZ() {
+        year = 0;
+        month = 0;
+        day = 0;
+        hour = 0;
+        minute = 0;
+        second = 0;
+        microsecond = 0;
+    }
+};
+#endif
 typedef struct PhIoStat {
     u32 st_mode;
     u32 st_attr;
@@ -918,11 +932,23 @@ public:
     virtual void vfunc18();
     virtual void *v1C(u32);
     virtual void vfunc20();
+#if FW_VERSION < 103 || FW_VERSION >= 201
     virtual void v24();
     virtual void v28();
+#else
+    virtual void v24(s32);
+    virtual void v28(s32);
+    virtual void v2C(s32);
+#endif
+#if FW_VERSION < 150 || FW_VERSION >= 201
     u8 pad04[0x24];
     s32 state;
     u8 pad2C[0x20];
+#else
+    u8 pad04[0x18];
+    s32 state;
+    u8 pad20[0x2C];
+#endif
     s32 unk4C;
     s32 unk50;
     u8 pad54[8];
@@ -1360,6 +1386,7 @@ struct Unk_D_00031B40 {
     void ShowOverlay(float alpha);
 #else
     void ShowOverlay(float alpha, float time);
+    void SwitchPlane(s32 mode, bool dir);
 #endif
 #endif
 };
@@ -2681,7 +2708,7 @@ s32 sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *tit
 extern char D_000308A4[];
 extern char D_000308B8[];
 extern "C" void func_000072C0(void *v, float t);
-#if FW_VERSION <= 103
+#if FW_VERSION < 201
 extern "C" void func_0001FFA8(void);
 #endif
 #endif
@@ -2786,7 +2813,22 @@ struct PhHostIface {
     u8 unk0[0x1C];
     void (*Attach)(paf::View *v);   /* +0x1C */
     void (*Show)(paf::View *v);     /* +0x20 */
+    u8 unk24[0x8];
+    void (*ShowBar)(s32 on, float time);    /* +0x2C (names of the last three inferred) */
+    void *unk30;
+    void (*ShowTime)(s32 on, float time);   /* +0x34 */
+    u8 unk38[0x24];
+    s32 (*IsReady)(void);           /* +0x5C */
 };
+#if FW_VERSION >= 103 && FW_VERSION < 201
+namespace vsh {
+class RebootSafeMemory {
+public:
+    enum Block {};
+    static int SetBlock(Block b, void *buf, unsigned int size);
+};
+}
+#endif
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern char D_00025180[];
 extern char D_0002516C[];
@@ -3063,6 +3105,16 @@ extern "C" void func_000186D0(struct Unk_D_00031B40 *o, const char *name);
 extern "C" void func_00019258(struct Unk_D_00031B40 *o);
 extern "C" vec4 func_0001D3FC(struct Unk_D_00031B40 *o);
 extern "C" float func_0001DBA4(struct Unk_D_00031B40 *o);
+extern "C" void func_00011690(void);
+extern "C" float func_0001DBFC(struct Unk_D_00031B40 *o);
+extern "C" float func_0001DCAC(struct Unk_D_00031B40 *o);
+extern "C" float func_0001DD90(struct Unk_D_00031B40 *o);
+#if FW_VERSION < 201
+extern "C" s32 func_00010C8C(float v);
+extern char D_00030214[];
+extern char D_00030224[];
+extern "C" float sce_paf_private_powf(float, float);
+#endif
 extern "C" void func_0001C954(struct Unk_D_00031B40 *o, s32 kind, u8 fwd);
 extern "C" void func_0001C5A0(struct Unk_D_00031B40 *o);
 extern "C" void func_000179B4(struct Unk_D_00031B40 *v);
@@ -3407,6 +3459,13 @@ public:
 #endif
 #endif
     virtual PhPhotoFile *GetFile(); /* +0x24 (1.00) / +0x20 (1.03) / +0x18 (1.50+) */
+#if FW_VERSION >= 103
+    virtual void v24(); virtual void v28(); virtual void v2C();
+#if FW_VERSION >= 150
+    virtual void v2D();
+#endif
+    virtual s32 GetAlbumKind();     /* +0x30 (1.03) / +0x2C (1.50+): an album is 0 the whole stick, 1 a folder (name inferred) */
+#endif
 #if FW_VERSION < 150
     u8 unk4[0xC];
     PhPhotoFolder *folder;          /* +0x10 */
@@ -3533,6 +3592,9 @@ struct PhEntryUser {
 };
 extern "C" s32 func_0001D9C8(PhEntryUser *u);
 extern "C" bool func_0001DC34(PhEntryUser *u);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" bool func_0001F5AC(PhEntryUser *u);
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -3622,7 +3684,7 @@ struct PhArrOwner {
 #if FW_VERSION >= 103 && FW_VERSION < 201
     u8 unk18;
     u8 unk19;
-    bool unk1A;
+    u8 unk1A;
     s32 mode1C;
     paf::PhXmList *list20;
 #endif
@@ -4481,6 +4543,7 @@ extern const char D_00023E70[]; /* "snd_decide" */
 #endif
 extern char D_0002E570[];
 extern char D_0002EDE4[];
+extern char D_0002EDEC[];
 extern char D_0002EDFC[];
 extern char D_0002EE00[];
 extern s32 D_0002EFC8;
@@ -5103,6 +5166,8 @@ void func_00011848(s32 job);
 s32 func_00011B28(void);
 #if FW_VERSION == 100
 s32 func_00011E20(const struct PhEntry11E20 *entry, s32 arg1, void *job);
+#elif FW_VERSION < 201 && defined(__cplusplus)
+paf::Image *func_00011E20(const struct PhEntry11E20 *entry, s32 arg1, void *job);
 #else
 s32 func_00011E20(const struct PhEntry11E20 *entry, s32 arg1, void *job);
 #endif
@@ -5448,7 +5513,7 @@ void func_0001FCA4(paf::PhWidget *w, u8 on);
 s32 func_0001FCBC(PhotoVer150M8 *arg0);
 s32 func_0001FCC4(void);
 void func_0001FCE0(void);
-#if FW_VERSION > 103
+#if FW_VERSION >= 201
 M2C_UNK func_0001FFA8(s32);
 #endif
 void func_00020250(void *p);
