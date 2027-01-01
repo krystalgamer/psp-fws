@@ -811,7 +811,33 @@ extern "C" void func_0000A670(DispOwnerfunc_0000A670 *owner, s32 mode) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000A8AC);
+struct List1D9C0 {
+    List1D9C0(s32 view);
+    virtual ~List1D9C0();
+    u8 pad4[0x1C];
+};
+extern "C" s32 D_0004D450;
+extern "C" s32 D_0004D454;
+
+/* starts over with an empty title list */
+extern "C" void func_0000A8AC(struct Unk_D_000663E8 *o) {
+    if (o->unk24 != 0) {
+        delete (List1D9C0 *) o->unk24;
+        o->unk24 = 0;
+    }
+    func_00015A80();
+    List1D9C0 *list = new List1D9C0(o->unk4);
+    o->unk1A8 = -1;
+    o->unk24 = (s32) list;
+    o->unk1B9 = 0;
+    o->unk5C = 0;
+    o->flag34 = 0;
+    o->m5B = 0;
+    o->m59 = 0;
+    o->unk1B2 = false;
+    D_0004D454 = 0;
+    D_0004D450 = 0;
+}
 
 void func_0000B6AC(MsvHostCtrl *arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
@@ -909,7 +935,38 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000A7E0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000ACDC);
+/* updates the list; `select` = move the cursor to the saved or the current title */
+extern "C" s32 func_0001B764(s32);
+extern "C" void func_0000BD10(struct ObjBD10 *, f32);
+
+extern "C" void func_0000ACDC(Unk_D_000663E8 *o, u8 select) {
+    if (o->m5B) {
+        return;
+    }
+    if (o->list28 != 0) {
+        bool done = false;
+        if (select) {
+            if (o->flag34 != 0) {
+                ((paf::PhXmList *) o->list28)->Redraw(o->unk30);
+                done = true;
+            } else if (o->unk24 != 0) {
+                s32 idx = func_0001B764(o->unk24);
+                if (idx != -1) {
+                    ((paf::PhXmList *) o->list28)->Redraw(idx);
+                    done = true;
+                } else if (o->unk20 != 0) {
+                    func_00003868((MsvPlayerCtrl *) o->unk20);
+                }
+            }
+        }
+        if (o->unk1B1 && !done) {
+            s32 cur = o->list28->itemCount != 0 ? o->list28->curIndex : -1;
+            ((paf::PhXmList *) o->list28)->Redraw(cur < 0 ? 0 : cur);
+        }
+    }
+    o->unk1B1 = 0;
+    func_0000BD10((ObjBD10 *) o, 200.0f);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -2573,7 +2630,7 @@ extern "C" s32 func_0000CB8C(void *arg0) {
 }
 
 namespace vsh { void BusyIcon_Dec(); }
-extern "C" void func_0000ACDC(Unk_D_000663E8 *, s32);
+extern "C" void func_0000ACDC(Unk_D_000663E8 *, u8);
 
 extern "C" void func_0000CBB0(s32 cancelled) {
     vsh::BusyIcon_Dec();
