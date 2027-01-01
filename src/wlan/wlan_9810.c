@@ -701,13 +701,72 @@ s32 func_0000A98C(SceWlanMac *mac, s32 cmd, void *arg) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/wlan_9810", func_0000A98C);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 func_0000A98C(SceWlanMac *mac, s32 cmd, void *arg) {
+    s32 ret;
+    SceWlanMsg *msg;
+    u32 *mode = arg;
+    u16 *id = arg;
+
+    ret = 0x80410D0C;
+    if ((mac->status & 1) == 0)
+        return ret;
+    if (cmd == 0x202 && *mode == 1) {
+        ret = func_00006B04(mac);
+        switch (ret) {
+        case 0:
+            break;
+        case -1:
+            ret = 0x80410D0D;
+            break;
+        default:
+            ret = 0x80410D0D;
+            break;
+        }
+        return ret;
+    }
+#if FW_VERSION >= 150
+    if (cmd == 0x80000002)
+        sceKernelSignalSema(mac->bus.sema, 1);
+#endif
+    if (cmd == 0x201) {
+        id[0] = mac->chip.id[0];
+        id[1] = mac->chip.id[1];
+        id[2] = mac->chip.id[2];
+    }
+    ret = 0x80410D0E;
+    if (mac->regWrite == NULL)
+        return ret;
+    ret = mac->regWrite(mac, cmd, arg);
+    switch (ret) {
+    case 0:
+        ret = 0;
+        break;
+    case -5:
+        msg = func_0000840C(mac->sc, sizeof(SceWlanMsg));
+        msg->cmd = 0xC0000000;
+        msg->state = 0;
+        sceKernelSendMbx(mac->sc->mbx, msg);
+        ret = 0x80410D0C;
+        break;
+    case -2:
+        ret = 0x80410D04;
+        break;
+    case -3:
+        ret = 0x80410D11;
+        break;
+    default:
+        ret = 0x80410D0D;
+        break;
+    case -1:
+        ret = 0x80410D0D;
+        break;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/wlan_9810", func_0000A98C);
-
 INCLUDE_ASM("nonmatchings/wlan_9810", func_0000B1CC);
 #endif
 
@@ -2265,7 +2324,30 @@ s32 func_00010DCC(SceWlanMac *dev, u32 arg1, u32 arg2) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/wlan_9810", func_0000E278);
+typedef struct {
+    u8 unk00[8];
+    u16 unk08;
+    u16 unk0A;
+    u16 unk0C;
+    u16 unk0E;
+    SceWlanEtherAddr bssid;     /* 0x10 */
+    u16 unk16;
+    u16 unk18;
+    u32 unk1A;
+} __attribute__((packed)) WlanMlmeStatusMsg;
+
+s32 func_0000E278(SceWlanMac *mac, WlanMlmeStatusMsg *msg) {
+    SceWlanMlmeSync *sync = mac->sync;
+
+    sync->unk04 = msg->unk08;
+    sync->unk06 = msg->unk0A;
+    sync->unk08 = msg->unk0C;
+    sync->unk0A = msg->unk0E;
+    sync->bssid = msg->bssid;
+    sync->unk14 = msg->unk16;
+    sync->unk18 = msg->unk1A;
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 152

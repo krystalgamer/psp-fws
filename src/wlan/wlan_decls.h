@@ -179,7 +179,27 @@ typedef struct {
     volatile u32 *statusReg;    /* 0x14 */
     volatile u32 *reg;          /* 0x18 control */
     volatile u32 *reg1C;        /* 0x1C */
+#if FW_VERSION >= 150
+    /* 16-bit bank registers from base + 2 on */
+    volatile u16 *reg20;        /* 0x20 */
+    volatile u16 *reg24;        /* 0x24 */
+    volatile u16 *reg28;        /* 0x28 */
+    volatile u16 *reg2C;        /* 0x2C */
+    volatile u16 *reg30;        /* 0x30 */
+    volatile u16 *reg34;        /* 0x34 */
+    volatile u16 *reg38;        /* 0x38 */
+    volatile u16 *reg3C;        /* 0x3C */
+    volatile u16 *reg40;        /* 0x40 */
+    volatile u16 *reg44;        /* 0x44 */
+    volatile u16 *reg48;        /* 0x48 */
+    volatile u16 *reg4C;        /* 0x4C */
+    volatile u16 *reg50;        /* 0x50 */
+    volatile u16 *reg54;        /* 0x54 */
+    volatile u16 *reg58;        /* 0x58 */
+    u8 unk5C[0x10];
+#else
     u8 unk20[0x30 - 0x20];
+#endif
 } SceWlanBus;
 
 /* 8-byte bus command: opcode in b[0], cleared as two words */
@@ -481,7 +501,11 @@ typedef struct SceWlanMac250 {
     u32 unk4;                                      /* 0x004 */
     u32 flags;                                     /* 0x008 */
     SceWlanBus bus;                                /* 0x00C */
+#if FW_VERSION >= 150
+    u8 pad78[0x40];
+#else
     u8 pad3C[0x7C];
+#endif
     SceWlanMlmeSync250 *sync;                      /* 0x0B8 */
     u8 padBC[0x1C];
     M2C_UNK (*gpSend)(void *, s32, s32, u32, s32); /* 0x0D8 */
@@ -663,16 +687,13 @@ typedef struct SceWlanDmaLli {
     u32 ctrl;                   /* 0xC */
 } SceWlanDmaLli;
 
-/* MAC/chip state (D_000191B0->mac); offsets are 1.00's, 1.50 inserts 0x3C bytes before 0x7C,
+/* MAC/chip state (D_000191B0->mac); offsets are 1.00's, the bus part is 0x3C bytes longer from 1.50 on,
    2.01-2.71 add an op after prevEstablish and a word before unkE8 */
 struct SceWlanMac {
     u32 status;                 /* 0x000 bit 0: powered */
     u32 unk4;
     u32 flags;                  /* 0x008 bit 0: clock on, bit 0x20: ... */
     SceWlanBus bus;             /* 0x00C */
-#if FW_VERSION >= 150
-    u8 unk_v150[0x3C];
-#endif
     SceWlanChipInfo chip;       /* 0x03C (1.50+: 0x078) */
     u8 unk07A[2];
     SceWlanMlmeSync *sync;      /* 0x07C mode data */
