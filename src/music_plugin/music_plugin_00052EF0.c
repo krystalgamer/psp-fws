@@ -51,6 +51,10 @@ struct TaskSink532B4 {
     virtual void vC();
     virtual void v10();
     virtual void Notify(s32 what);
+    virtual void v18(s32 what);
+    virtual void v1C();
+    virtual void v20(s32 what);
+    virtual void v24(s32, s32 what);
 };
 struct Obj532B4 {
     u8 pad0[0x1C];

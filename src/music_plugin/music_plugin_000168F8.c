@@ -258,7 +258,7 @@ extern "C" s32 func_00016DC8(s32 arg0, s32 arg1, u8 arg2) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 struct List16FB8;
 
 struct Node16FB8 {
@@ -281,11 +281,7 @@ struct List16FB8 {
     Node16FB8 *head;
     Iter16FB8 begin() { return Iter16FB8(head->next); }
     Iter16FB8 end() { return Iter16FB8(head); }
-#if FW_VERSION >= 103
     s32 Method_16E18(s32 obj_raw, u8 mark, s32 depth);
-#else
-    s32 Method_16E18(s32 obj_raw, s32 depth);
-#endif
     s32 Method_16FB8(u8 arg1);
 };
 #endif

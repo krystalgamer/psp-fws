@@ -151,27 +151,27 @@ s32 Obj1CCB0::Step(Node1CCB0 **pnode, s32 *result) {
     return ret;
 }
 
-extern "C" s32 func_0001CD80(Obj1CCB0 *self, Node1CCB0 **pnode, s32 *result) {
+extern "C" s32 func_0001CD80(Obj1CCB0 *player, Node1CCB0 **pnode, s32 *result) {
     s32 r = 0;
     s32 b;
-    func_00017BC4(self->unk04, (s32) *pnode, 2);
+    func_00017BC4(player->unk04, (s32) *pnode, 2);
     *result = 0x80040A03;
     s32 track = 0;
     Node1CCB0 *p = *pnode;
     do {
-        p = (Node1CCB0 *) func_0001CEF0((s32 *) self, (s32 *) p);
+        p = (Node1CCB0 *) func_0001CEF0((s32 *) player, (s32 *) p);
         if ((p->f58 ^ 0x80) == 0) b = 1; else b = r;
         r = b;
         if (p == *pnode) {
             p = 0;
             break;
         }
-        s32 res = func_0001D5F8((s32 *) self, (s32) p, &track);
+        s32 res = func_0001D5F8((s32 *) player, (s32) p, &track);
         *result = res != 0x80040A03 ? res : *result;
         if (func_000154B8(*result) == 3) break;
     } while (*result != 0);
     s32 start = (s32) *pnode;
-    func_00017C30(self->unk04, start, 2);
+    func_00017C30(player->unk04, start, 2);
     *pnode = p;
     return b;
 }
@@ -193,7 +193,7 @@ extern "C" Node1C9EC *func_00013858(s32);
 extern "C" s32 func_0001BE08(void *, void *, void *, s32, s32, s32);
 #if FW_VERSION < 150
 extern "C" s32 func_0001CCB0(struct Obj1CCB0 *, struct Node1CCB0 **);
-extern "C" s32 func_0001CD80(s32 *, s32 **);
+extern "C" s32 func_0001CD80(struct Obj1CCB0 *, struct Node1CCB0 **);
 #endif
 #endif
 
@@ -239,7 +239,7 @@ s32 Obj1C9EC::SetMode(s32 mode) {
         break;
     case 3:
         do {
-            ret = func_0001CD80((s32 *) self, (s32 **) &node);
+            ret = func_0001CD80((Obj1CCB0 *) self, (Node1CCB0 **) &node);
             if (((func_0001C7B4(self) ^ 1) & 1) && ret != 0) {
                 goto do_stop;
             }
@@ -269,7 +269,7 @@ s32 Obj1CCB0::Method_1CBE0(void *node) {
         ret = 2;
         f1 = false;
     }
-    if (func_0001CD80((s32 *) this, (s32 **) &n2) == 1) {
+    if (func_0001CD80(this, (Node1CCB0 **) &n2) == 1) {
         ret = 1;
         f2 = false;
     }
@@ -349,47 +349,46 @@ extern "C" s32 func_0001CEF0(s32 *, s32 *);
 #endif
 
 #if FW_VERSION == 103
-extern "C" s32 func_0001CD80(s32 *arg0, s32 **arg1) {
-    Obj1CCB0 *self = (Obj1CCB0 *) arg0;
+extern "C" s32 func_0001CD80(Obj1CCB0 *player, Node1CCB0 **pnode) {
     s32 r = 0;
     s32 b;
-    func_00017BC4(self->unk04, (s32) *arg1, 2);
+    func_00017BC4(player->unk04, (s32) *pnode, 2);
     s32 track = 0;
-    Node1CCB0 *p = (Node1CCB0 *) *arg1;
+    Node1CCB0 *p = *pnode;
     do {
-        p = (Node1CCB0 *) func_0001CEF0(arg0, (s32 *) p);
+        p = (Node1CCB0 *) func_0001CEF0((s32 *) player, (s32 *) p);
         if ((p->f58 ^ 0x80) == 0) b = 1; else b = r;
         r = b;
-        if (p == (Node1CCB0 *) *arg1) {
+        if (p == *pnode) {
             p = 0;
             break;
         }
-    } while (func_0001D5F8(arg0, (s32) p, &track) != 0);
-    s32 start = (s32) *arg1;
-    func_00017C30(self->unk04, start, 2);
-    *arg1 = (s32 *) p;
+    } while (func_0001D5F8((s32 *) player, (s32) p, &track) != 0);
+    s32 start = (s32) *pnode;
+    func_00017C30(player->unk04, start, 2);
+    *pnode = p;
     return b;
 }
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0001CD80(s32 *arg0, s32 **arg1) {
+extern "C" s32 func_0001CD80(Obj1CCB0 *player, Node1CCB0 **pnode) {
     s32 r = 0;
     s32 b;
-    s32 *p;
-    func_00017D88(arg0[1], (s32)*arg1);
-    p = *arg1;
+    Node1CCB0 *p;
+    func_00017D88(player->unk04, (s32)*pnode);
+    p = *pnode;
     do {
-        p = (s32 *)func_0001CEF0(arg0, p);
-        if ((p[0x58 / 4] ^ 0x80) == 0) b = 1; else b = r;
+        p = (Node1CCB0 *) func_0001CEF0((s32 *) player, (s32 *) p);
+        if ((p->f58 ^ 0x80) == 0) b = 1; else b = r;
         r = b;
-        if (p == *arg1) {
+        if (p == *pnode) {
             p = 0;
             break;
         }
-    } while (func_0001D5F8(arg0, p) < 0);
-    func_00017DA4(arg0[1], (s32)*arg1);
-    *arg1 = p;
+    } while (func_0001D5F8((s32 *) player, (s32 *) p) < 0);
+    func_00017DA4(player->unk04, (s32)*pnode);
+    *pnode = p;
     return b;
 }
 #endif
@@ -1262,13 +1261,8 @@ public:
     s32 SetUnk4(s32 val);
     s32 Matches(TrackNode1EBEC *node);
 };
-#endif
 
-#if FW_VERSION == 150
-// music_plugin_0001E7E0.c:977
-#if FW_VERSION >= 150
 extern TrackPos1EBEC D_00066A74;
-#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -1369,20 +1363,6 @@ extern "C" s32 func_0001D94C(struct Obj1D94C *arg0) {
 
     return err;
 }
-#endif
-
-#if FW_VERSION == 152
-// music_plugin_0001E7E0.c:977
-#if FW_VERSION >= 150
-extern TrackPos1EBEC D_00066A74;
-#endif
-#endif
-
-#if FW_VERSION == 103
-// music_plugin_0001E7E0.c:977
-#if FW_VERSION >= 150
-extern TrackPos1EBEC D_00066A74;
-#endif
 #endif
 
 #if FW_VERSION == 100
@@ -1644,8 +1624,6 @@ s32 TrackPos1EBEC::Matches(TrackNode1EBEC *node) {
 #endif
 
 #if FW_VERSION == 150
-extern TrackPos1EBEC D_00066A74;
-
 /* the static initialisation and destruction of D_00066A74 */
 extern "C" s32 func_0001F400(s32 initialize, s32 priority) {
     if (__builtin_expect(priority == 0xFFFF && initialize == 1, 0)) {
@@ -1666,8 +1644,6 @@ void func_0001F4A0(void) {
 #endif
 
 #if FW_VERSION == 152
-extern TrackPos1EBEC D_00066A74;
-
 /* the static initialisation and destruction of D_00066A74 */
 extern "C" s32 func_0001F2C0(s32 initialize, s32 priority) {
     if (__builtin_expect(priority == 0xFFFF && initialize == 1, 0)) {

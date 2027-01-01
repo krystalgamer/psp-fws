@@ -477,7 +477,11 @@ s32 Self2C38C::Method_2C38C() {
 extern "C" void *func_0002C564(u8 *, s32);
 extern "C" void *func_0002C5C8(u8 *, s32);
 extern "C" void *func_0002C62C(u8 *, s32);
+#if FW_VERSION == 103
+extern "C" void *func_0002C690(struct Item2C690 *, s32);
+#else
 extern "C" void *func_0002C690(s32 *, s32);
+#endif
 extern "C" void *func_0002C71C(s32 *, s32);
 #endif
 
@@ -487,7 +491,11 @@ extern "C" void *func_0002C4D8(u8 *arg0, s32 arg1, u32 arg2) {
     case 1: return func_0002C564(arg0, arg1);
     case 3: return func_0002C5C8(arg0, arg1);
     case 4: return func_0002C62C(arg0, arg1);
+#if FW_VERSION == 103
+    case 8: return func_0002C690((struct Item2C690 *)arg0, arg1);
+#else
     case 8: return func_0002C690((s32 *)arg0, arg1);
+#endif
     case 15: return func_0002C71C((s32 *)arg0, arg1);
     }
     return 0;
@@ -621,21 +629,20 @@ static inline Item2C690 *ResolveTrack(Item2C690 *item) {
     return 0;
 }
 
-extern "C" void *func_0002C690(s32 *arg0, s32 arg1) {
-    Item2C690 *self = (Item2C690 *) arg0;
-    if (self->cover == 0 && self->pictureIndex > 0) {
-        Item2C690 *track = ResolveTrack(self);
+extern "C" void *func_0002C690(Item2C690 *item, s32 type) {
+    if (item->cover == 0 && item->pictureIndex > 0) {
+        Item2C690 *track = ResolveTrack(item);
         if (track != 0 && track->unk80 == 2) {
-            func_0002DD3C(track, self->pictureIndex, &self->cover);
+            func_0002DD3C(track, item->pictureIndex, &item->cover);
         }
     }
-    if (self->cover == 0) {
+    if (item->cover == 0) {
         return 0;
     }
     s32 *t = 0;
-    if (arg1 == 6) {
+    if (type == 6) {
         s32 *n = (s32 *)operator new(0x24);
-        s32 *src = self->cover;
+        s32 *src = item->cover;
         func_0003221C(n, src);
         s32 d = src[7];
         s32 e = src[8];
