@@ -2510,7 +2510,108 @@ s32 func_000015CC(s32 ev, char *name, void *param, s32 *result) {
 INCLUDE_ASM("nonmatchings/impose", func_000015CC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+/* loads the resource file and unpacks the pictures of one language into an uncached pool block */
+s32 func_00001820(s32 lang) {
+    s32 fd;
+    s32 n;
+    s32 k = 0;
+    s32 size;
+    s32 ret;
+    s32 intr;
+    s32 j;
+    s32 i;
+    u16 *dst;
+    ImposeRscHeader *rsc;
+    ImposeRscSet *set;
+    ImposeRscPicture *pics;
+
+    fd = sceIoOpen("flash0:/kd/resource/impose.rsc", 1, 0);
+    if (fd < 0) {
+        return 0x80010002;
+    }
+    n = sceIoLseek(fd, 0, 2);
+    if (n < 0) {
+        sceIoClose(fd);
+        return 0x80010002;
+    }
+    size = n;
+    ret = sceIoLseek(fd, 0, 0);
+    if (ret < 0) {
+        sceIoClose(fd);
+        return 0x80010002;
+    }
+    ret = sceIoRead(fd, G_IMPOSE->vram, n);
+    if (ret < 0) {
+        sceIoClose(fd);
+        return 0x80010002;
+    }
+    sceIoClose(fd);
+    rsc = (ImposeRscHeader *)G_IMPOSE->vram;
+    set = (ImposeRscSet *)((u8 *)rsc + rsc->offsets[rsc->paletteNum + lang]);
+    pics = set->pictures;
+    G_IMPOSE->unk1F8_150[0] = set->pos1[0];
+    G_IMPOSE->unk1F8_150[1] = set->pos1[1];
+    G_IMPOSE->unk200_150[0] = set->pos2[0];
+    G_IMPOSE->unk200_150[1] = set->pos2[1];
+    n = 0;
+    for (i = 0; i < set->pictureNum; i++) {
+        n += pics[i].w * pics[i].h * 2;
+    }
+    ret = sceKernelCreateFpl("SceImpose_Resource", 1, 0x100, n + 0x10, 1, NULL);
+    if (ret < 0) {
+        return 0x8001000C;
+    }
+    G_IMPOSE->unk120_150 = ret;
+    G_IMPOSE->unk12C_150 = n;
+    ret = sceKernelAllocateFpl(ret, (void **)&G_IMPOSE->unk124_150, NULL);
+    if (ret < 0) {
+        return 0x8001000C;
+    }
+    G_IMPOSE->unk128_150 = G_IMPOSE->unk124_150 + 0x20000000;
+    intr = sceKernelCpuSuspendIntr();
+    dst = (u16 *)G_IMPOSE->unk128_150;
+    for (i = 0; i < set->pictureNum; i++) {
+        u16 *palette;
+        s32 w;
+        s32 h;
+        u16 *src;
+
+        /* j also counts the 8-bit pixels below */
+        j = rsc->offsets[pics[i].palette & 0x7FFFFFFF];
+        palette = (u16 *)((u8 *)rsc + j);
+        w = pics[i].w;
+        h = pics[i].h;
+        G_IMPOSE->pics[k++] = dst;
+        G_IMPOSE->rects[i].x = pics[i].x;
+        src = (u16 *)((u8 *)pics + pics[i].offset);
+        G_IMPOSE->rects[i].y = pics[i].y;
+        G_IMPOSE->rects[i].w = pics[i].w;
+        G_IMPOSE->rects[i].h = pics[i].h;
+        if (pics[i].palette >= 0) {
+            u16 *out = dst;
+            s32 px;
+            for (px = 0; px < w * h / 4; px++) {
+                u32 v = src[px];
+                *out++ = palette[v & 0xF];
+                *out++ = palette[(v & 0xF0) >> 4];
+                *out++ = palette[(v & 0xF00) >> 8];
+                *out++ = palette[v >> 12];
+            }
+        } else {
+            u16 *out = dst;
+            for (j = 0; j < w * h / 2; j++) {
+                u32 v = src[j];
+                *out++ = palette[v & 0xFF];
+                *out++ = palette[v >> 8];
+            }
+        }
+        dst += w * h;
+    }
+    sceKernelCpuResumeIntr(intr);
+    return size;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/impose", func_00001820);
 #endif
 
