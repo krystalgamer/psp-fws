@@ -202,7 +202,7 @@ extern "C" bool func_000207B0(const char *name) {
     if (sce_paf_private_strlen((s32) name) != 12) {
         return false;
     }
-    if (sce_paf_private_strcmp((s32 *) (name + 9), (M2C_UNK *) D_000250A0) == 0 && name[0] != '_') {
+    if (sce_paf_private_strcmp(name + 9, (const char *) D_000250A0) == 0 && name[0] != '_') {
         return true;
     }
     return false;
@@ -314,11 +314,11 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01DF5C", D_00025068);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0002062C);
+INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0002008C);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020724);
+INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020184);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001EA98);
+INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020424);
 
 extern "C" s32 func_000206C4(const char *name) {
     s32 i;
@@ -351,13 +351,13 @@ extern "C" bool func_00020D38(const char *name) {
     if (sce_paf_private_strlen((s32) name) != 12) {
         return false;
     }
-    if (sce_paf_private_strcmp((s32 *) (name + 9), (M2C_UNK *) D_000250A0) == 0 && name[0] != '_') {
+    if (sce_paf_private_strcmp(name + 9, (const char *) D_000250A0) == 0 && name[0] != '_') {
         return true;
     }
     return false;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001EE54);
+INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020818);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020ECC);
 
