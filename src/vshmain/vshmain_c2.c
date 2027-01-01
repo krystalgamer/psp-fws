@@ -3451,11 +3451,11 @@ void func_0000DC08(Unk_D_0003089C *obj) {
 #if FW_VERSION >= 102
     obj->unk102_84 = 0;
 #endif
-    obj->dims.unk0 = 0;
-    obj->dims.unk4 = 0;
-    obj->dims.unk8 = 0;
-    obj->dims.unkC = 0;
-    obj->dims.unk10 = 0;
+    obj->dims.maxClusters = 0;
+    obj->dims.freeClusters = 0;
+    obj->dims.maxSectors = 0;
+    obj->dims.sectorSize = 0;
+    obj->dims.sectorCount = 0;
 }
 #endif
 
@@ -3757,11 +3757,11 @@ extern "C" void func_000117A8(Unk_D_0003089C *m) {
     m->unk11E = 0;
     m->unk74 = 0;
     m->unk102_84 = 0;
-    m->dims.unk0 = 0;
-    m->dims.unk4 = 0;
-    m->dims.unk8 = 0;
-    m->dims.unkC = 0;
-    m->dims.unk10 = 0;
+    m->dims.maxClusters = 0;
+    m->dims.freeClusters = 0;
+    m->dims.maxSectors = 0;
+    m->dims.sectorSize = 0;
+    m->dims.sectorCount = 0;
 }
 
 #endif
@@ -4575,11 +4575,11 @@ void func_0000DC08(Unk_D_0003089C *obj) {
     obj->unk11E = 0;
     obj->unk74 = 0;
     obj->unk102_84 = 0;
-    obj->dims.unk0 = 0;
-    obj->dims.unk4 = 0;
-    obj->dims.unk8 = 0;
-    obj->dims.unkC = 0;
-    obj->dims.unk10 = 0;
+    obj->dims.maxClusters = 0;
+    obj->dims.freeClusters = 0;
+    obj->dims.maxSectors = 0;
+    obj->dims.sectorSize = 0;
+    obj->dims.sectorCount = 0;
 }
 
 #endif

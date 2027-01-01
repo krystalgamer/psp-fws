@@ -1371,12 +1371,13 @@ namespace vsh {
 }
 #endif
 
+/* the memory stick's size data, filled in by sceIoDevctl("ms0:", 0x2425818) */
 typedef struct VshDims {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
+    u32 maxClusters;
+    u32 freeClusters;
+    u32 maxSectors;
+    s32 sectorSize;
+    s32 sectorCount;
 } VshDims;
 
 typedef float f32;
