@@ -484,3 +484,4 @@ _ZN9Self35CC89SortItemsEv = func_0001AC18;
 func_00018C4C = func_00019E6C;
 func_00018ED4 = func_000186D8;
 func_00018F0C = func_0001A12C;
+_ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1ERKS2_ = func_00012F80;
