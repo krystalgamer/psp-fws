@@ -7063,11 +7063,11 @@ void func_00003928(void);
 void func_0000399C(struct S3194 *obj);
 #endif
 #if FW_VERSION == 103
-void func_000039B4(struct Obj464C *obj);
+s32 func_000039B4(struct Obj464C *obj, void (*cb)(void));
 #endif
 void func_00003A6C(void);
 #if FW_VERSION == 150 || FW_VERSION == 152
-void func_00003AA0(struct Obj464C *obj);
+s32 func_00003AA0(struct Obj464C *obj, void (*cb)(void));
 #endif
 #if FW_VERSION >= 103 && FW_VERSION < 201
 void func_00003AB0(struct S3AB0 *obj, u8 arg1);
@@ -7098,7 +7098,7 @@ void func_00004208(struct Obj4208 *, s32);
 M2C_UNK func_00004370(s32);
 s32 func_00004380(VideoStateObj *arg0);
 #if FW_VERSION == 103
-void func_00004564(s32);
+s32 func_00004564(s32);
 #endif
 void func_00004608(s32 a);
 s32 func_0000480C(struct Obj464C *obj, s32, s32);

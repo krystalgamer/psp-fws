@@ -1456,7 +1456,7 @@ extern "C" void func_00008CD8(s32 arg0, s32 *arg1) {
 #if FW_VERSION == 103
 extern "C" void func_00004B54(s32);
 
-extern "C" void func_00004564(s32);
+extern "C" s32 func_00004564(s32);
 
 extern "C" void func_00008CD8(s32 arg0, s32 *arg1) {
     MsvDispState *g = D_00065FC0;
@@ -1567,7 +1567,7 @@ extern "C" void func_00004C84(s32);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_00004694(s32);
+extern "C" s32 func_00004694(s32);
 #endif
 
 #if FW_VERSION == 152
