@@ -1142,7 +1142,7 @@ struct Label1519C {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" s32 func_0001519C(Class_0005CDA0 *obj, const struct Str1519C *str, s32 a2) {
     Str1519C cur;
     if (a2 == 1) {
@@ -1150,6 +1150,10 @@ extern "C" s32 func_0001519C(Class_0005CDA0 *obj, const struct Str1519C *str, s3
         if (*str != cur) {
             obj->KillTimerCB(0x100000A);
             obj->KillTimerCB(0x100000B);
+#if FW_VERSION >= 103
+            obj->unk338->vfunc74(0x2C, vec4(2.0f, -2.5f, 0.0f, 1.0f));
+            obj->unk33C->vfunc74(0x2C, vec4(2.0f, -2.5f, 0.0f, 1.0f));
+#endif
             obj->unk338->SetColumnOffset(0.0f);
             obj->unk33C->SetColumnOffset(0.0f);
             if (*str != D_0005CD2C) {
@@ -1169,6 +1173,10 @@ extern "C" s32 func_0001519C(Class_0005CDA0 *obj, const struct Str1519C *str, s3
         if (*str != cur) {
             obj->KillTimerCB(0x100000A);
             obj->KillTimerCB(0x100000B);
+#if FW_VERSION >= 103
+            obj->unk338->vfunc74(0x2C, vec4(2.0f, -2.5f, 0.0f, 1.0f));
+            obj->unk33C->vfunc74(0x2C, vec4(2.0f, -2.5f, 0.0f, 1.0f));
+#endif
             obj->unk338->SetColumnOffset(0.0f);
             obj->unk33C->SetColumnOffset(0.0f);
             if (*str != D_0005CD2C) {
@@ -1186,10 +1194,6 @@ extern "C" s32 func_0001519C(Class_0005CDA0 *obj, const struct Str1519C *str, s3
     }
     return scePaf_DB230BE1(obj, str, a2);
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_0001519C);
 #endif
 
 #if FW_VERSION < 201

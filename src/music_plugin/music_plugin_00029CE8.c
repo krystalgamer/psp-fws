@@ -267,6 +267,48 @@ struct Ev15488 {
     float f10;
 };
 extern "C" void scePaf_DDA68BE8(void *, s32, f32, f32, s32, void *, void *);
+#if FW_VERSION == 150
+extern const u16 D_000625A0[];
+#else
+extern const u16 D_00061F38[];
+#endif
+extern "C" char PRX_ZERO;
+extern "C" s32 scePaf_DB230BE1(void *, const void *, s32);
+extern "C" s32 sce_paf_private_wcscmp(const u16 *, const u16 *);
+
+struct Str1519C {
+    Str_000012C0 b;
+    s32 len;
+    s32 pad[6];
+    Str1519C() { b.buf = &PRX_ZERO; len = 0; }
+    bool operator==(const Str1519C &o) const {
+        bool eq = false;
+        const u16 *p = (const u16 *) b.buf;
+        const u16 *q = (const u16 *) o.b.buf;
+        if (*p == *q) {
+            if (sce_paf_private_wcscmp(p, q) == 0) {
+                eq = true;
+            }
+        }
+        return eq;
+    }
+    bool operator!=(const Str1519C &o) const {
+        return !(*this == o);
+    }
+    bool operator==(const u16 *o) const {
+        bool eq = false;
+        const u16 *p = (const u16 *) b.buf;
+        if (*p == *o) {
+            if (sce_paf_private_wcscmp(p, o) == 0) {
+                eq = true;
+            }
+        }
+        return eq;
+    }
+    bool operator!=(const u16 *o) const {
+        return !(*this == o);
+    }
+};
 #endif
 
 #if FW_VERSION == 152
@@ -850,7 +892,53 @@ int Class_0005CDA0::SetStyle(int id, int style, vec4 const & value) {
     return paf::PhWidget::SetStyle(id, style, value);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002C910);
+extern "C" s32 func_0002C910(Class_0005CDA0 *obj, const struct Str1519C *str, s32 a2) {
+    Str1519C cur;
+    if (a2 == 1) {
+        obj->unk338->vfuncB4(&cur, 0);
+        if (*str != cur) {
+            obj->KillTimerCB(0x100000A);
+            obj->KillTimerCB(0x100000B);
+            obj->unk338->vfunc74(0x2C, vec4(2.0f, -2.5f, 0.0f, 1.0f));
+            obj->unk33C->vfunc74(0x2C, vec4(2.0f, -2.5f, 0.0f, 1.0f));
+            obj->unk338->SetColumnOffset(0.0f);
+            obj->unk33C->SetColumnOffset(0.0f);
+            if (*str != D_00061F38) {
+                obj->unk330 = true;
+            } else {
+                paf::PhLabelText *lbl = obj->unk338;
+                obj->unk330 = false;
+                lbl->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+                lbl->KillTimerCB(0x1000002);
+                obj->unk338->ReleaseSurface();
+            }
+            obj->unk338->vfuncB0(str, 0);
+        }
+        return 0;
+    } else if (a2 == 2) {
+        obj->unk33C->vfuncB4(&cur, 0);
+        if (*str != cur) {
+            obj->KillTimerCB(0x100000A);
+            obj->KillTimerCB(0x100000B);
+            obj->unk338->vfunc74(0x2C, vec4(2.0f, -2.5f, 0.0f, 1.0f));
+            obj->unk33C->vfunc74(0x2C, vec4(2.0f, -2.5f, 0.0f, 1.0f));
+            obj->unk338->SetColumnOffset(0.0f);
+            obj->unk33C->SetColumnOffset(0.0f);
+            if (*str != D_00061F38) {
+                obj->unk330 = true;
+            } else {
+                paf::PhLabelText *lbl = obj->unk33C;
+                obj->unk330 = false;
+                lbl->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+                lbl->KillTimerCB(0x1000002);
+                obj->unk33C->ReleaseSurface();
+            }
+            obj->unk33C->vfuncB0(str, 0);
+        }
+        return 0;
+    }
+    return scePaf_DB230BE1(obj, str, a2);
+}
 
 extern "C" void func_0002CCC8(Class_0005CDA0 *arg0, s32 arg1) {
     arg0->unk338->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
@@ -1028,7 +1116,53 @@ int Class_0005CDA0::SetStyle(int id, int style, vec4 const & value) {
     return paf::PhWidget::SetStyle(id, style, value);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002CB84);
+extern "C" s32 func_0002CB84(Class_0005CDA0 *obj, const struct Str1519C *str, s32 a2) {
+    Str1519C cur;
+    if (a2 == 1) {
+        obj->unk338->vfuncB4(&cur, 0);
+        if (*str != cur) {
+            obj->KillTimerCB(0x100000A);
+            obj->KillTimerCB(0x100000B);
+            obj->unk338->vfunc74(0x2C, vec4(2.0f, -2.5f, 0.0f, 1.0f));
+            obj->unk33C->vfunc74(0x2C, vec4(2.0f, -2.5f, 0.0f, 1.0f));
+            obj->unk338->SetColumnOffset(0.0f);
+            obj->unk33C->SetColumnOffset(0.0f);
+            if (*str != D_000625A0) {
+                obj->unk330 = true;
+            } else {
+                paf::PhLabelText *lbl = obj->unk338;
+                obj->unk330 = false;
+                lbl->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+                lbl->KillTimerCB(0x1000002);
+                obj->unk338->ReleaseSurface();
+            }
+            obj->unk338->vfuncB0(str, 0);
+        }
+        return 0;
+    } else if (a2 == 2) {
+        obj->unk33C->vfuncB4(&cur, 0);
+        if (*str != cur) {
+            obj->KillTimerCB(0x100000A);
+            obj->KillTimerCB(0x100000B);
+            obj->unk338->vfunc74(0x2C, vec4(2.0f, -2.5f, 0.0f, 1.0f));
+            obj->unk33C->vfunc74(0x2C, vec4(2.0f, -2.5f, 0.0f, 1.0f));
+            obj->unk338->SetColumnOffset(0.0f);
+            obj->unk33C->SetColumnOffset(0.0f);
+            if (*str != D_000625A0) {
+                obj->unk330 = true;
+            } else {
+                paf::PhLabelText *lbl = obj->unk33C;
+                obj->unk330 = false;
+                lbl->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+                lbl->KillTimerCB(0x1000002);
+                obj->unk33C->ReleaseSurface();
+            }
+            obj->unk33C->vfuncB0(str, 0);
+        }
+        return 0;
+    }
+    return scePaf_DB230BE1(obj, str, a2);
+}
 
 extern "C" void func_0002CF70(Class_0005CDA0 *arg0, s32 arg1) {
     arg0->unk338->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
