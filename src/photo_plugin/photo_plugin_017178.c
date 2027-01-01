@@ -1194,7 +1194,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000175B0);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00017678);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00003F04);
+#elif FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000178E0);
 #endif
 
@@ -5806,7 +5808,6 @@ void func_0000DBD0(PhListOwner2 *o) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_000178E0(struct Unk_D_00031B40 *v, PhItem *it, bool fwd);
 extern "C" void func_000039A8_v150(Class_000245B8_2 *v, PhItem *it);
 #endif
 
@@ -5856,7 +5857,7 @@ extern "C" void func_0000DBD0(PhListOwner2 *o) {
     }
     if (D_00031B40 != NULL) {
 #if FW_VERSION >= 150
-        func_000178E0(D_00031B40, it, 1);
+        func_00003F04(D_00031B40, it, 1);
 #else
         func_00003F04((s32) D_00031B40, (s32) it, 1);
 #endif

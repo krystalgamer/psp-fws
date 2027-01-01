@@ -853,7 +853,7 @@ s32 func_0001DDE8(PhOrientItem2 *o) {
     return -1;
 }
 
-void func_0001FCE0(void) {
+void func_0001DE58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 }
 

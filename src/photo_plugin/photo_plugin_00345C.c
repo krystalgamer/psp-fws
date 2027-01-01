@@ -136,7 +136,7 @@ template <> void paf::SurfaceRCPtr<Rc_00003814>::AddRef() {
 #endif
 
 #if FW_VERSION == 152
-extern "C" s32 func_000039F8(const VStr *str, const char *s, u32 pos, u32 n)
+extern "C" s32 func_0000372C(const VStr *str, const char *s, u32 pos, u32 n)
 {
     if (n == 0 && pos <= (u32) str->len) {
         return pos;
