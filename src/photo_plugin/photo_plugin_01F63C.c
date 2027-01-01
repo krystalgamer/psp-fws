@@ -20,7 +20,24 @@ PArr_00018B30 *func_0002108C(PArr_00018B30 *ret, const PhArrAt10 *src) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_00021120);
+struct FlagItem21120 {
+    u8 pad0[0x20];
+    bool flag;
+};
+struct FlagList21120 {
+    void *vptr;
+    FlagItem21120 **items;
+    u32 count;
+    u8 padC[8];
+    bool flag;
+};
+
+extern "C" void func_00021120(FlagList21120 *o, bool on) {
+    o->flag = on;
+    for (u32 i = 0; i < o->count; i++) {
+        o->items[i]->flag = o->flag;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002115C);
 
@@ -51,7 +68,23 @@ inline Class_00024EC8::~Class_00024EC8() {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_00021768);
+struct FlagItem21120 {
+    u8 pad0[0x28];
+    bool flag;
+};
+struct FlagList21120 {
+    u8 pad0[0x10];
+    FlagItem21120 **items;
+    u32 count;
+    u8 pad18[8];
+    bool flag;
+};
+extern "C" void func_00021768(FlagList21120 *o, bool on) {
+    o->flag = on;
+    for (u32 i = 0; i < o->count; i++) {
+        o->items[i]->flag = o->flag;
+    }
+}
 #endif
 
 #if FW_VERSION < 150

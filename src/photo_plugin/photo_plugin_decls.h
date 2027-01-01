@@ -2511,13 +2511,13 @@ public:
     void When(void (*cb)(PhAsyncLoader *l, s32 result, s32 arg), s32 arg);
 };
 #if FW_VERSION == 103
-extern "C" void func_0001AE3C(void ***);
+extern "C" s32 func_0001AE3C(struct Obj1B780 *o, void *job);
 extern "C" s32 func_0001AEF0(PhVObj *o, void *job);
 extern "C" void func_0001AAB8(s32 arg0);
 extern "C" void func_0001AD34(s32 arg0);
 extern "C" void func_0001AF3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #elif FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_0001B780(void ***);
+extern "C" s32 func_0001B780(struct Obj1B780 *o, void *job);
 extern "C" s32 func_0001B834(PhVObj *o, void *job);
 extern "C" void func_0001B3FC(s32 arg0);
 extern "C" void func_0001B678(s32 arg0);
@@ -3441,6 +3441,11 @@ struct PhArrOwner {
     s32 unk0;
     s32 unk4;
     Arr_0000970C arr;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u8 unk18;
+    u8 unk19;
+    u8 pad1A[6];
+#endif
 };
 extern "C" void func_000225C8(PhArrOwner *o);
 #endif
@@ -4283,14 +4288,14 @@ void func_000133A0(s32 q);
 void func_0002080C(s32 a0, s32 a1, s32 a2, const char *page);
 void func_000212B0(s32 q);
 #endif
-extern s8 D_0002553F;
+extern bool D_0002553F;
 #ifdef __cplusplus
 extern Str_0000389C D_00025728;
 #endif
 extern s32 D_00026710;
 extern s32 D_00026714;
 extern u8 D_0002672E;
-extern s8 D_0002672F;
+extern bool D_0002672F;
 extern s32 D_000268E0;
 extern struct Unk_D_00031B84 *D_00026908;
 extern func_ptr D_0002E4E4[];
@@ -4417,7 +4422,11 @@ extern M2C_UNK func_00026590;
 s32 Heap_Create(M2C_UNK, s32, s32);
 s32 Heap_Destroy(void *p);
 M2C_UNK InputDevice_PspPad_Lock(...);
+#if FW_VERSION == 100 || FW_VERSION >= 201
 M2C_UNK InputDevice_PspPad_Unlock(...);
+#else
+void InputDevice_PspPad_Unlock(void);
+#endif
 M2C_UNK Job_Cancel2(M2C_UNK, s32);
 M2C_UNK Job_Start(M2C_UNK, void (*)(void ***), void *, M2C_UNK, M2C_UNK, M2C_UNK *);
 s32 Job_isCanceled(...);
@@ -4527,7 +4536,11 @@ void func_00003AF4(PhViewer3C40 *viewer);
 void func_00003BA4(s32 arg0, s32 arg1);
 s32 func_00003C90(PhotoObj *arg0);
 void func_00003D94(struct Unk_func_00003D94_0 *arg0, s32 arg1);
+#if FW_VERSION != 103
 void func_00003DB0(struct Unk_func_00003DB0_0 *arg0, s32 arg1);
+#else
+void func_00003DB0(struct Unk_D_00031B40 *v);
+#endif
 void func_00003DCC(struct Unk_func_00003DCC_0 *arg0);
 void func_00003E14(struct Unk_func_00003E14_0 *arg0);
 void func_00003E38(void);
@@ -4989,7 +5002,11 @@ s32 func_000155C0(void);
 void func_000155D8(void);
 void func_00015624(void);
 void func_000160D4(void);
+#if defined(__cplusplus) && FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" void func_00016880(struct Self136B8 *obj);
+#else
 void func_00016880(void);
+#endif
 void func_00016C00(void);
 void func_00016C50(void);
 void func_00016CD8(void);
@@ -5127,7 +5144,11 @@ s32 func_0001C4F4(s32 item);
 s32 func_0001C51C(PhTwoLists *o, u32 i);
 #endif
 void func_0001C81C(struct Unk_func_0001BDB4_0 *arg0);
+#if FW_VERSION < 150 || FW_VERSION >= 201
 void func_0001C92C(void ***);
+#else
+s32 func_0001C92C(void);
+#endif
 void func_0001C948(M2C_UNK **arg0);
 void func_0001C970(M2C_UNK **arg0);
 #ifdef __cplusplus
@@ -5254,7 +5275,11 @@ void func_00021004(s32 arg0);
 PArr_00018B30 *func_0002108C(PArr_00018B30 *ret, const PhArrAt10 *src);
 #endif
 s32 func_00021390(s32 arg0, s32 arg1);
+#if defined(__cplusplus) && FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" void func_00021450(struct PhArrOwner *obj);
+#else
 void func_00021450(s32 arg0);
+#endif
 void func_000214B8(struct Self214B8 *obj);
 s32 func_0002158C(s32);
 void func_000215CC(void *arg0);
@@ -5338,8 +5363,16 @@ void func_00024004(void *ret, Quad *q, s32 dir);
 #endif
 void func_00024208(void *ret, Quad a, Quad b);
 void func_00024690(s32 arg0, s32 arg1);
+#if defined(__cplusplus) && FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" void func_00024724(struct Self136B8 *obj);
+#else
 void func_00024724(void);
+#endif
+#if FW_VERSION == 100 || FW_VERSION >= 201
 void func_00024760(void);
+#else
+void func_00024760(paf::PhWidget *w);
+#endif
 #ifdef __cplusplus
 paf::PhNumSpin *func_00024B1C(const char *name);
 #endif

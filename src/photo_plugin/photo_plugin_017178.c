@@ -741,7 +741,24 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00003AF4);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00003F04);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00003DB0);
+struct Item179B4 {
+    virtual void v0(); virtual void v4(); virtual void v8();
+    virtual void vC();
+    virtual s32 v10();
+};
+extern "C" void func_0001B1CC(void *v);
+extern "C" void func_0001A988(struct Arg1A988 *v);
+extern "C" void func_00003DB0(struct Unk_D_00031B40 *v) {
+    func_00003E38();
+    s32 kind = ((Item179B4 *) v->unk4)->v10();
+    if (kind == 0) {
+        func_00005608(v);
+    } else if (kind == 1) {
+        func_0001A988((struct Arg1A988 *) v);
+    } else if (kind == 2) {
+        func_0001B1CC(v);
+    }
+}
 
 void func_00003E38(void) {
     if (D_00026710 != 0) {
@@ -1179,9 +1196,34 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00017678);
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000178E0);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+struct Item179B4 {
+    virtual void v0(); virtual void v4(); virtual void v8();
+    virtual s32 vC();
+};
+extern "C" void func_0001B1CC(void *v);
+extern "C" void func_0001A988(struct Arg1A988 *v);
+
+extern "C" void func_000179B4(struct Unk_D_00031B40 *v) {
+    func_00017A3C();
+    s32 kind = ((Item179B4 *) v->unk4)->vC();
+    if (kind == 0) {
+        func_00019258(v);
+    } else if (kind == 1) {
+        func_0001A988((struct Arg1A988 *) v);
+    } else if (kind == 2) {
+        func_0001B1CC(v);
+    }
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_000179B4);
+#endif
 
+#if FW_VERSION >= 150
 void func_00017A3C(void) {
     if (D_00031C40 != 0) {
         func_00027044(D_00031C40);
@@ -3056,7 +3098,13 @@ void func_00007F60(struct Unk_D_00031B40 *obj) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00007F60);
+void func_00007F60(void *arg0) {
+    func_0000C548(0);
+    if (__builtin_expect(D_00031DE0 != NULL, 1)) {
+        func_000133A0((s32) D_00031DE0);
+    }
+    func_0001B7B4(arg0);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00007FA4);
 #endif
@@ -3144,7 +3192,17 @@ void Obj7FE0::SetMode(s32 mode, bool dir) {
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001C840);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0001C904(void *arg0) {
+    func_0000C548(0);
+    if (__builtin_expect(D_00031DE0 != NULL, 1)) {
+        func_000212B0((s32) D_00031DE0);
+    }
+    func_0001B7B4(arg0);
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001C904);
 #endif
 
@@ -4722,6 +4780,7 @@ extern "C" void func_0000BD04(PhBrowse *b) {
 
 #if FW_VERSION == 103
 extern "C" void func_0000BE68(s32 status, struct Image67FC *img, struct SelfBAA4 *obj);
+
 extern "C" void func_0000BD04(PhBrowse *b) {
     u32 i;
 
@@ -4743,6 +4802,7 @@ extern "C" void func_0000BD04(PhBrowse *b) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0000BDE0(s32 status, struct Image67FC *img, struct SelfBAA4 *obj);
+
 extern "C" void func_0000BD04(PhBrowse *b) {
     u32 i;
 
@@ -6309,7 +6369,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F710);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F8C8);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F868);
+void func_0000F868(PhListPage *pg) {
+    pg->list->AnimIconStop(pg->list->count != 0 ? pg->list->focused : -1);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -6324,7 +6386,9 @@ void func_0000F87C(PhotoFlags *arg0) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F8C8);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000F9E0);
+void func_0000F9E0(PhListPage *pg) {
+    pg->list->AnimIconStop(pg->list->count != 0 ? pg->list->focused : -1);
+}
 #endif
 
 #if FW_VERSION >= 103
@@ -6759,7 +6823,18 @@ void func_00010FE0(void) {
     D_0002672F = 1;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00010A0C);
+extern "C" void InputDevice_PspPad_Unlock(void);
+void func_00010A0C(void (*cb)(void)) {
+    if (D_0002672F != 0) {
+        InputDevice_PspPad_Unlock();
+        D_0002672F = 0;
+    }
+    if (cb != 0) {
+        cb();
+    } else {
+        func_0000C650();
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -6769,7 +6844,19 @@ void func_00010FE0(void) {
     D_0002553F = 1;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00011010);
+extern "C" void InputDevice_PspPad_Unlock(void);
+
+void func_00011010(void (*cb)(void)) {
+    if (D_0002553F != 0) {
+        InputDevice_PspPad_Unlock();
+        D_0002553F = 0;
+    }
+    if (cb != 0) {
+        cb();
+    } else {
+        func_0000C650();
+    }
+}
 #endif
 
 #if FW_VERSION >= 201

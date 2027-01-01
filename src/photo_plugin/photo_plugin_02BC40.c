@@ -719,7 +719,6 @@ extern "C" void func_0002D07C(RbTree100 *, RbTreeNode100 *);
 #endif
 
 #if FW_VERSION == 152
-
 struct RbLess_2CF10 {
     ~RbLess_2CF10() {}
     inline int operator()(s32 a, s32 b) const { return a < b; }
@@ -831,7 +830,6 @@ struct RbTree100 {
 #endif
 
 #if FW_VERSION == 152
-
 struct RbTree100 {
     RbTreeNode100 *root;
 };
@@ -1696,11 +1694,49 @@ void func_0001B718(PhotoObj *obj_2) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AE3C);
+struct Obj1B780 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10();
+    virtual u32 v14();
+    virtual void v18(); virtual void v1C(); virtual void v20();
+    virtual void v24();
+    u8 pad4[0x24];
+    s32 state;
+};
+extern "C" s32 func_0001AE3C(Obj1B780 *o, void *job) {
+
+    o->v24();
+    if (job != NULL && Job_isCanceled(job)) {
+        return 0;
+    }
+    if (o->v14() < 2) {
+        o->state = 4;
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B780);
+struct Obj1B780 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual u32 v10();
+    virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20();
+    u8 pad4[0x18];
+    s32 state;
+};
+
+extern "C" s32 func_0001B780(Obj1B780 *o, void *job) {
+
+    o->v20();
+    if (job != NULL && Job_isCanceled(job)) {
+        return 0;
+    }
+    if (o->v10() < 2) {
+        o->state = 4;
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -1749,12 +1785,12 @@ extern "C" void func_0001AF3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 extern "C" void func_0001B53C_v103(struct Unk_D_00031B84 *obj);
-extern "C" void func_0001C0B8(void ***);
+extern "C" s32 func_0001C0B8(void);
 
 extern "C" void func_0001AF78(void) {
     if (D_00026908 == NULL || D_00026908->unk5C == 0) {
         func_0001B53C_v103(D_00026908);
-        D_00026908->unk5C = Job_Start(0, func_0001C0B8, NULL, -1, -1, (M2C_UNK *) func_0001C0F8);
+        D_00026908->unk5C = Job_Start(0, (void (*)(void ***)) func_0001C0B8, NULL, -1, -1, (M2C_UNK *) func_0001C0F8);
     }
 }
 
@@ -1830,13 +1866,48 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C594);
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001BE78);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C0B8);
+struct Job1C92C {
+    virtual void v0();
+    virtual void v4();
+};
+extern "C" s32 func_0001C0B8(void) {
+    if (D_00026908 != NULL) {
+        ((Job1C92C *) D_00026908)->v4();
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C6EC);
+#endif
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C92C);
+#if FW_VERSION == 150
+struct Job1C92C {
+    virtual void v0();
+    virtual void v4();
+};
+
+extern "C" s32 func_0001C92C(void) {
+    if (D_00031B84 != NULL) {
+        ((Job1C92C *) D_00031B84)->v4();
+    }
+    return 1;
+}
+#endif
+
+#if FW_VERSION == 152
+struct Job1C92C {
+    virtual void v0();
+    virtual void v4();
+};
+
+extern "C" s32 func_0001C92C(void) {
+    if (D_00026908 != NULL) {
+        ((Job1C92C *) D_00026908)->v4();
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

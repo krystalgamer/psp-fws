@@ -1714,7 +1714,22 @@ void func_00002764(s32 arg0, PhotoObj *arg1) {
 }
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000026B4);
+struct Pad27A0 {
+    u8 pad0[8];
+    u32 buttons;
+};
+extern "C" void func_0001315C(struct PhArrOwner *o, s32 on);
+void func_000026B4(s32 arg0, Pad27A0 *pad) {
+    if (((pad->buttons >> 8) & 0x80) == 0) {
+        if (__builtin_expect(D_00031DE0 != NULL, 1)) {
+            if (D_00031DE0->unk18 != 0) {
+                func_0001315C(D_00031DE0, 1);
+            } else {
+                func_00021004((s32) D_00031DE0);
+            }
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1735,11 +1750,29 @@ void func_000025C4(s32 widget, PhotoObj *event) {
 }
 #endif
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000027A0);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+struct Pad27A0 {
+    u8 pad0[8];
+    u32 buttons;
+};
+extern "C" void func_0002106C(struct PhArrOwner *o, s32 on);
+
+void func_000027A0(s32 arg0, Pad27A0 *pad) {
+    if (((pad->buttons >> 8) & 0x80) == 0) {
+        if (__builtin_expect(D_00031DE0 != NULL, 1)) {
+            if (D_00031DE0->unk18 != 0) {
+                func_0002106C(D_00031DE0, 1);
+            } else {
+                func_00021004((s32) D_00031DE0);
+            }
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/photo_plugin", func_000027A0);
+
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000027FC);
 #else
 void func_000027FC(s32 arg0, PhotoObj *arg1) {
@@ -1763,7 +1796,11 @@ void func_00002838(s32 arg0, PhotoObj *arg1) {
     }
     p = (void *)D_00031DE0;
     if (p != NULL) {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+        func_00021450((struct PhArrOwner *) p);
+#else
         func_00021450((s32)p);
+#endif
     }
 }
 
@@ -2200,7 +2237,27 @@ INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002F240);
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002F238);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION == 150
+namespace paf { void Sleep(int ms); }
+
+void func_00003720(void) {
+    while (D_00031B84 != NULL) {
+        paf::Sleep(100);
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+namespace paf { void Sleep(int ms); }
+
+void func_00003720(void) {
+    while (D_00026908 != NULL) {
+        paf::Sleep(100);
+    }
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00003720);
 #endif
 
