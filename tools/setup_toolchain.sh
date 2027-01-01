@@ -76,6 +76,23 @@ if [ ! -x "$CGH/tmp/toolchains/bin/cc1-1.9.2.bin" ] || [ ! -x "$CGH/tmp/toolchai
     "$CGH/tools/build_gcc.sh" 1.9.2 "$CGH/gcc1.9.2_src" >/dev/null
     "$CGH/tools/build_gcc.sh" 1.9.2 "$CGH/gcc1.9.2_src" --cxx >/dev/null
 fi
+# psp-gcc 1.8.3/1.8.4 (the 1.8.x objects of 1.51-2.71), C and C++: from 524ed40, the first tree with
+# 1.8's 32 extra allocatable (VFPU) registers; 765f3b48's 1.8.4 still generates 1.7.1's code
+CGL="$T/cg-latest"
+if [ ! -d "$CGL" ]; then
+    git -C "$PCG" cat-file -e 524ed40c^{commit} 2>/dev/null || git -C "$PCG" fetch -q origin
+    git -C "$PCG" worktree add -q --detach "$CGL" 524ed40c45d2dd4997d9ac646cd72cac76067686
+fi
+mkdir -p "$CGL/tmp" && ln -sfn "$PCG/tmp/toolchains" "$CGL/tmp/toolchains"
+for v in 1.8.3 1.8.4; do
+    if [ ! -x "$PCG/tmp/toolchains/bin/cc1-$v-524ed40" ] || [ ! -x "$PCG/tmp/toolchains/bin/cc1plus-$v-524ed40" ]; then
+        "$CGL/tools/build_gcc.sh" "$v-524ed40" "$CGL/gcc${v}_src" --cxx >/dev/null
+    fi
+    for c in cc1 cc1plus; do
+        printf '#!/bin/sh\nexec "%s/tmp/toolchains/bin/%s-%s-524ed40" "$@"\n' "$PCG" "$c" "$v" > "$T/bin/$c-$v"
+        chmod +x "$T/bin/$c-$v"
+    done
+done
 printf '#!/bin/sh\nexec "%s/tmp/toolchains/bin/cc1-1.9.2" "$@"\n' "$PCG" > "$T/bin/cc1-1.9.2"
 printf '#!/bin/sh\nexec "%s/tmp/toolchains/bin/cc1plus-1.9.2" "$@"\n' "$PCG" > "$T/bin/cc1plus-1.9.2"
 chmod +x "$T/bin/cc1-1.9.2" "$T/bin/cc1plus-1.9.2"
