@@ -826,7 +826,6 @@ s32 module_reboot_before(void) {
     return 0;
 }
 #endif
-
 s32 func_0000B39C(s32 arg0) {
     s32 active;
     s32 intr;
@@ -932,7 +931,132 @@ s32 sceUmdManGetDiscInfo4VSH(void *info) {
     return ret;
 }
 
+#if FW_VERSION == 152
+s32 func_0000B714(s32 driveNo) {
+    u8 sense[0x12];
+    SceUmdDrive *drive;
+    s32 alarm;
+    s32 ret;
+
+    if (driveNo != 0)
+        return 0x80010016;
+    drive = sceUmdManGetUmdDrive(driveNo);
+    memset(sense, 0, sizeof(sense));
+    if (sceAtaIsUmdDrive() != 0 && sceUmdManMediaPresent(0) == 0) {
+        sceUmdManLPNNegateWakeup();
+        drive->unk10 = 0x20;
+        drive->unkC = 0x10;
+        return 0x802110A0;
+    }
+    alarm = sceUmdManSetAlarm(60000000);
+    for (;;) {
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            ret = 0x802110B1;
+            func_00001B6C(ret);
+            break;
+        }
+        if (sceAtaIsUmdDrive() != 0) {
+            if (sceUmdManMediaPresent(0) != 0) {
+                drive->unk10 = 0x10;
+                drive->unkC = 0x20;
+            } else {
+                sceUmdManLPNNegateWakeup();
+                drive->unk10 = 0x20;
+                drive->unkC = 0x10;
+                ret = 0x802110A0;
+                sceAtaDoSoftResetBit();
+                break;
+            }
+        } else if (sceUmdManGetIntrStateFlag() & 0xC) {
+            ret = 0x80211014;
+            break;
+        }
+        ret = sceUmdManCheckDeviceReady(drive);
+        if (ret == 0)
+            break;
+        sceKernelDelayThread(50000);
+        ret = sceUmdExecReqSenseCmd(drive, sense, 0x12);
+        if (ret == 0) {
+            if ((sense[2] & 0xF) == 2 && sense[0xC] == 0x3A) {
+                drive->unk10 = 0x20;
+                drive->unkC = 0x10;
+                ret = 0x802110A0;
+                break;
+            } else if ((sense[2] & 0xF) == 9 && sense[0xC] == 5) {
+                ret = 0x802110B1;
+                break;
+            }
+        }
+        sceKernelDelayThread(50000);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+s32 func_0000B714(s32 driveNo) {
+    u8 sense[0x12];
+    SceUmdDrive *drive;
+    s32 alarm;
+    s32 ret;
+
+    if (driveNo != 0)
+        return 0x80010016;
+    drive = sceUmdManGetUmdDrive(driveNo);
+    memset(sense, 0, sizeof(sense));
+    if (sceAtaIsUmdDrive() != 0 && sceUmdManMediaPresent(0) == 0) {
+        sceUmdManLPNNegateWakeup();
+        drive->unk10 = 0x20;
+        drive->unkC = 0x10;
+        return 0x802110A0;
+    }
+    alarm = sceUmdManSetAlarm(60000000);
+    for (;;) {
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            ret = 0x802110B1;
+            func_00001B6C(ret);
+            break;
+        }
+        if (sceAtaIsUmdDrive() != 0) {
+            if (sceUmdManMediaPresent(0) != 0) {
+                drive->unk10 = 0x10;
+                drive->unkC = 0x20;
+            } else {
+                sceUmdManLPNNegateWakeup();
+                drive->unk10 = 0x20;
+                drive->unkC = 0x10;
+                ret = 0x802110A0;
+                sceAtaDoSoftResetBit();
+                break;
+            }
+        }
+        ret = sceUmdManCheckDeviceReady(drive);
+        if (ret == 0)
+            break;
+        sceKernelDelayThread(50000);
+        ret = sceUmdExecReqSenseCmd(drive, sense, 0x12);
+        if (ret == 0) {
+            if ((sense[2] & 0xF) == 2 && sense[0xC] == 0x3A) {
+                drive->unk10 = 0x20;
+                drive->unkC = 0x10;
+                ret = 0x802110A0;
+                break;
+            } else if ((sense[2] & 0xF) == 9 && sense[0xC] == 5) {
+                ret = 0x802110B1;
+                break;
+            }
+        }
+        sceKernelDelayThread(50000);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
+#endif
+
+#if FW_VERSION < 150 || FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman_gpio", func_0000B714);
+#endif
 
 s32 func_0000B904(s32 arg) {
     s32 ret = 0;
@@ -999,6 +1123,7 @@ UmdManDiscInfo *sceUmdManGetUmdDiscInfo(void) {
 s32 func_0000BA94(void) {
     if (func_00002714() == 0) {
         if (sceAtaIsUmdDrive() != 0) {
+
 #if FW_VERSION < 152
             sceAta_driver_4222D6F3();
 #endif
@@ -1044,6 +1169,29 @@ s32 func_0000BB74(s32 arg0) {
     }
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+s32 func_0000C040(s32 arg) {
+    if (arg != 0) {
+        func_0000DBC0(0x100, -1);
+        return 0;
+    }
+    if (sceAtaIsDvdDrive() != 0) {
+        func_0000A760(4);
+        D_00019B40 = 0;
+        func_0000B9A4(0xC0, 0);
+        func_0000BE7C(0, 0);
+    }
+    if (func_0000B620(0) == 1) {
+        func_0000BFF0(2);
+        func_0000DBC0(2, -1);
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman_gpio", func_0000C040);
 #endif
+

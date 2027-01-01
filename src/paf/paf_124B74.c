@@ -8136,7 +8136,7 @@ s16 func_000DE8AC(s16 n) {
     slot = &D_00162460.slots[n];
     attr = slot->unk0C;
     kind = slot->unk08;
-    pos = D_00162460.unk24DA + *(&slot->unk02);
+    pos = D_00162460.unk24DA + *(&slot->unk02); /* read through a pointer, as a field macro would do */
     if (flags[2] & 2) {
         entry->unk01 = 0x20;
     }

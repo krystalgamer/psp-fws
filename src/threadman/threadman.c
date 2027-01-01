@@ -3857,7 +3857,7 @@ err_addr:
     sema = UID_CB_TO_DATA(uid, g_threadmanInfo.uidSemaType, SceSema);
     wq = UID_CB_TO_DATA(uid, g_threadmanInfo.uidWaitQType, SceWaitQ);
     ret = uid->uid;
-    sema->unk0 = (s32)opt;
+    sema->opt = opt;
     wq->attr = attr;
     sema->initCount = initVal;
     sema->currentCount = initVal;
@@ -3871,7 +3871,65 @@ err_addr:
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+SceUID sceKernelCreateSema(const char *name, u32 attr, s32 initVal, s32 maxVal, void *opt) {
+    SceSysmemUidCB *uid;
+    SceSema *sema;
+    SceWaitQ *wq;
+    s32 intr;
+    s32 ret;
+    s32 uidAttr;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (!k1PtrOk(name)) {
+        goto err_addr;
+    }
+    if (!k1StaBufOk(opt, 4)) {
+err_addr:
+        setK1(oldK1);
+        Kprintf("thsema.c:%s:sceKernelIsCalledByUser == 0x%x\n", __FUNCTION__, k1IsUserMode() != 0);
+        Kprintf("thsema.c:%s:SCE_KERNEL_ERROR_ILLEGAL_ADDR, oldstat=0x%x\n", __FUNCTION__, oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (attr & ~0x1FFU) {
+        setK1(oldK1);
+        return 0x80020191;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (k1IsUserMode()) {
+        uidAttr = 0xFF;
+    } else {
+        uidAttr = attr & 0xFF;
+    }
+    ret = sceKernelCreateUID(g_threadmanInfo.uidSemaType, name, uidAttr, &uid);
+    if (ret != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return ret;
+    }
+    sema = UID_CB_TO_DATA(uid, g_threadmanInfo.uidSemaType, SceSema);
+    wq = UID_CB_TO_DATA(uid, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    ret = uid->uid;
+    sema->opt = opt;
+    wq->attr = attr;
+    sema->initCount = initVal;
+    sema->currentCount = initVal;
+    sema->maxCount = maxVal;
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x36, ra, 1, ret);
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/threadman", sceKernelCreateSema);
 #endif
 
@@ -4672,7 +4730,7 @@ err_addr:
         evf = UID_CB_TO_DATA(uid, g_threadmanInfo.uidEventFlagType, SceEventFlag);
         wq = UID_CB_TO_DATA(uid, g_threadmanInfo.uidWaitQType, SceWaitQ);
         ret = uid->uid;
-        evf->unk0 = (u32)opt;
+        evf->opt = opt;
         wq->attr = attr;
         evf->currentPattern = initPattern;
         evf->initPattern = initPattern;
@@ -4686,7 +4744,62 @@ err_addr:
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+SceUID sceKernelCreateEventFlag(const char *name, u32 attr, u32 initPattern, void *opt) {
+    SceSysmemUidCB *uid;
+    SceEventFlag *evf;
+    SceWaitQ *wq;
+    s32 intr;
+    s32 ret;
+    s32 uidAttr;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (!k1PtrOk(name)) {
+        goto err_addr;
+    }
+    if (!k1StaBufOk(opt, 4)) {
+err_addr:
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (attr & ~0x2FFU) {
+        setK1(oldK1);
+        return 0x80020191;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (k1IsUserMode()) {
+        uidAttr = 0xFF;
+    } else {
+        uidAttr = attr & 0xFF;
+    }
+    ret = sceKernelCreateUID(g_threadmanInfo.uidEventFlagType, name, uidAttr, &uid);
+    if (ret != 0) {
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+    }
+    evf = UID_CB_TO_DATA(uid, g_threadmanInfo.uidEventFlagType, SceEventFlag);
+    wq = UID_CB_TO_DATA(uid, g_threadmanInfo.uidWaitQType, SceWaitQ);
+        ret = uid->uid;
+    evf->opt = opt;
+    wq->attr = attr;
+    evf->currentPattern = initPattern;
+    evf->initPattern = initPattern;
+        if (g_threadmanInfo.logHandler != NULL) {
+            g_threadmanInfo.logHandler(0x3E, ra, 1, ret);
+        }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/threadman", sceKernelCreateEventFlag);
 #endif
 
@@ -5454,7 +5567,7 @@ err_addr:
         mbx = UID_CB_TO_DATA(uid, g_threadmanInfo.uidMbxType, SceMbx);
         wq = UID_CB_TO_DATA(uid, g_threadmanInfo.uidWaitQType, SceWaitQ);
         ret = uid->uid;
-        mbx->unk0 = (u32)opt;
+        mbx->opt = opt;
         wq->attr = attr;
         if (g_threadmanInfo.logHandler != NULL) {
             g_threadmanInfo.logHandler(0x47, ra, 1, ret);

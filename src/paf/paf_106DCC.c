@@ -6674,10 +6674,6 @@ extern "C" s32 func_001171F8(S_117084 *p, N_1171F8 *n, s32 r) {
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_001171F8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B94C8);
-#endif
-
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000BD90C);
 #endif

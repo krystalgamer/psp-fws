@@ -6,13 +6,13 @@
 
 template <> paf::SurfaceRCPtr<Rc_0000E65C> &paf::SurfaceRCPtr<Rc_0000E65C>::operator=(Rc_0000E65C *p);
 
-template <> paf::SurfaceRCPtr<Rc_00003B4C> &paf::SurfaceRCPtr<Rc_00003B4C>::operator=(Rc_00003B4C *p);
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 
 /* the module's instance of the paf smart pointer for Rc_0000E65C (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 
-/* the module's instance of the paf smart pointer for Rc_00003B4C (explicit specializations, defined below) */
-template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
+/* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 
 #if FW_VERSION < 201
 struct Sd4D74Item {
@@ -75,42 +75,6 @@ struct Su75A0Item {
     virtual void v8();
     virtual s32 vC();
 };
-extern "C" void func_00004D74(paf::PhWidget * w, paf::PhTimer * t, int id, SuListPage *arg) {
-    if (arg == NULL) {
-        w->KillTimerCB(0x70);
-        return;
-    }
-    if (func_0000AFB8((SuStateObj *)arg->ctx->jobMgr) != 0) { goto kill; }
-    {
-        SuPageCtx *ctx = arg->ctx;
-        if (ctx->table->ready == 0) return;
-        if (ctx->unk51 != 0) {
-        w->KillTimerCB(0x70);
-        return;
-    }
-        if (ctx->unk53) {
-        w->KillTimerCB(0x70);
-        return;
-    }
-        s32 cnt = 0;
-        SuPageList::iterator it = arg->list.begin();
-        if (func_00001870(ctx) != 5) {
-            while (it != arg->list.end()) {
-                if (((Su75A0Item *)it.node->value)->vC() != 0) cnt++;
-                it++;
-            }
-        } else {
-            for (it = arg->list.begin(); it != arg->list.end(); it++) {
-                if (((Su75A0Item *)it.node->value)->vC() != 0) cnt++;
-            }
-        }
-        if (cnt != 0) {
-            return;
-        }
-    }
-kill:
-    w->KillTimerCB(0x70);
-}
 #endif
 
 #if FW_VERSION == 102
@@ -120,7 +84,9 @@ struct Su75A0Item {
     virtual void v8();
     virtual s32 vC();
 };
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00004D74(paf::PhWidget * w, paf::PhTimer * t, int id, SuListPage *arg) {
     if (arg == NULL) {
         w->KillTimerCB(0x70);
@@ -224,7 +190,7 @@ extern const char D_0001F9B0[];
 struct SdAuto501C_1C { void **vt; paf::View *v24() { return ((paf::View *(*)(SdAuto501C_1C *)) vt[0x24/4])(this); } };
 struct SdAuto501C_20 { u8 pad[0x60]; u8 *unk60; s32 unk64; };
 struct SdAuto501C { u8 pad[0x1C]; SdAuto501C_1C *unk1C; SdAuto501C_20 *unk20; };
-struct SdAuto501C_5 { u8 pad[0x24]; paf::SurfaceRCPtr<Rc_00003B4C> tex; };
+struct SdAuto501C_5 { u8 pad[0x24]; paf::SurfaceRCPtr<paf::Surface> tex; };
 struct SdAuto501C_6 { s32 unk0; s32 unk4; s32 unk8; };
 #endif
 
@@ -246,7 +212,7 @@ extern "C" s32 func_0000501C(SdAuto501C *o, SdAuto501C_5 *dst, SdAuto501C_6 *inf
         o->unk20->unk60 = 0;
     }
     o->unk20->unk64 = 0;
-    dst->tex = (Rc_00003B4C *) v->GetTexture(D_0001F9B0).ptr;
+    dst->tex = (paf::Surface *) v->GetTexture(D_0001F9B0).ptr;
     return 0;
 }
 
@@ -302,7 +268,33 @@ extern "C" s32 func_00005208(SuListPage *a0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_00005208);
+extern "C" s32 func_00005208(SuListPage *a0) {
+    SuPageCtx *q = (SuPageCtx *)(a0->ctx);
+    s32 idx = -1;
+    if (q->list->itemCount != 0) {
+        idx = q->list->curIndex;
+    }
+    SuListItem *r = (SuListItem *)(func_0000FC80((Class_00020098Ex *)q->pageMgr, idx));
+    if (r == 0) {
+        return -1;
+    }
+    void *u = r->entry;
+    if (u == 0) {
+        return -1;
+    }
+    func_00007824((SuStateObj *)(u), 3);
+    func_0000BD58((SuStateObj *)(r), 4);
+    SuTable10 *tb = q->table;
+    void *w = r->entry;
+    ((VStr *) &((SdSaveEntry *) w)->name)->Assign((const char *) func_00009C9C(tb, 0));
+    func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *) r, (SdAuto501C_6 *) &q->unk54->icon0);
+    func_00000974(u, (SuSfoData *) q->unk54->title);
+    func_0000BD58((SuStateObj *)(r), 8);
+    func_0000BD60((SuStateObj *) a0->unk6C, idx, 1);
+    func_00008ADC((s32)a0->unk6C, (s32)q->unk54);
+    func_0000BD58((SuStateObj *)a0->unk6C, 8);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -438,7 +430,7 @@ struct Sd5438Item {
     u8 pad0[0x1C];
     Sd5438Buf *unk1C;
     s32 unk20;
-    paf::SurfaceRCPtr<Rc_00003B4C> tex24;
+    paf::SurfaceRCPtr<paf::Surface> tex24;
 };
 
 struct Sd5438Self {
@@ -461,12 +453,12 @@ void Sd5438Self::LoadIcon(Sd5438Item *item) {
 #else
         if (func_0000CC48((SuPageCtx *)self, (paf::SurfaceRCPtr<paf::Surface> *)&surf, (void *)buf->sub.data, sub->size) == 0) {
 #endif
-            ((paf::SurfaceRCPtr<Rc_00003B4C> *)&surf)->operator=((Rc_00003B4C *)self->unk1C->v24()->GetTexture("tex_default_icon").ptr);
+            ((paf::SurfaceRCPtr<paf::Surface> *)&surf)->operator=((paf::Surface *)self->unk1C->v24()->GetTexture("tex_default_icon").ptr);
         }
-        item->tex24 = (Rc_00003B4C *)((paf::SurfaceRCPtr<paf::Surface> (*)(void *))func_00005C50)(&surf).ptr;
+        item->tex24 = (paf::Surface *)((paf::SurfaceRCPtr<paf::Surface> (*)(void *))func_00005C50)(&surf).ptr;
         func_0000E9F8((SdSaveEntry *)(item->unk1C));
     } else {
-        item->tex24 = (Rc_00003B4C *)self->unk1C->v24()->GetTexture("tex_default_icon").ptr;
+        item->tex24 = (paf::Surface *)self->unk1C->v24()->GetTexture("tex_default_icon").ptr;
     }
 }
 
@@ -514,8 +506,8 @@ s32 SuListPage::InitNewEntry() {
         if (info != 0) {
             func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *)this->unk58, info);
         } else {
-            paf::SurfaceRCPtr<Rc_00003B4C> &tex = ((SdAuto501C_5 *)this->unk58)->tex;
-            tex = (Rc_00003B4C *) q->host->GetView24()->GetTexture(D_0001F9B0).ptr;
+            paf::SurfaceRCPtr<paf::Surface> &tex = ((SdAuto501C_5 *)this->unk58)->tex;
+            tex = (paf::Surface *) q->host->GetView24()->GetTexture(D_0001F9B0).ptr;
         }
         void *data = q->unk54;
         u16 *s = (u16 *) scePaf_BB3CBD19((s32) q->host->GetView24(), (M2C_UNK *) "msgsavedata_cmn_new", -1);
@@ -670,9 +662,25 @@ extern "C" void func_00005A50(paf::PhWidget *w, paf::PhTimer *t, int id, SuListP
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_000064F0);
+extern "C" s32 func_00010D5C(Class_00020098Ex *o);
+extern "C" bool func_000064F0(Class_0001F9F8 *o) {
+    if (o->unk50 == 0) {
+        return true;
+    }
+    paf::PhWidget *page = (paf::PhWidget *) ((SuPageCtx *) ((SuJobCtx *) o)->unk38)->host->GetView24()->PageRoot((const char *) &D_0001F9E0);
+    if (page != 0) {
+        page->KillTimerCB(0x65);
+        page->KillTimerCB(0xCC);
+        page->KillTimerCB(0x6E);
+    }
+    if (func_0000BDF0((SuStateObj *) o->unk50) == 0 && ((SuStateObj *) o->unk50)->unk08 != 1) {
+        return false;
+    }
+    return func_00010D5C((Class_00020098Ex *) o) != 0;
+}
 
-template <> paf::SurfaceRCPtr<Rc_00003B4C> &paf::SurfaceRCPtr<Rc_00003B4C>::operator=(Rc_00003B4C *p) {
+
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
     if (this->ptr != p) {
         if (this->ptr != 0 && --this->ptr->refCount <= 0) {
             delete this->ptr;

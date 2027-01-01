@@ -617,9 +617,17 @@ extern "C" void func_000BE408(u8 flag, u8 *out, u32 val, u32 size) {
 extern "C" s32 func_000BE488(float a, float b);
 
 extern "C" s32 func_000BE488(float a, float b) {
-    register float r __asm__("$f0"); /* stand-in */
-    if (a < b) r = a / b; else r = b / a;
-    return r > 0.999f;
+    if (a < b) {
+        if (a / b > 0.999f) {
+            return 1;
+        }
+        return 0;
+    } else {
+        if (b / a > 0.999f) {
+            return 1;
+        }
+        return 0;
+    }
 }
 
 #if FW_VERSION == 100

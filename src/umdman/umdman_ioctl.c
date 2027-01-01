@@ -5,6 +5,8 @@
 #include "likely.h"
 #include "umdman_decls.h"
 
+s32 sceAtaSelectDevice(s8 dev);
+
 s32 func_0000C79C(s32 *info) {
     if (info == NULL) {
         info[1] = 0; /* sic: writes through NULL */
@@ -211,7 +213,78 @@ end:
 #endif
 INCLUDE_ASM("nonmatchings/umdman_ioctl", func_0000CAAC);
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000CD98(s32 driveNo) {
+    SceUmdDrive *drive;
+    s32 alarm;
+    s32 ret;
+    u8 stat;
+    s32 key;
+
+    if (func_00002714() == 0) {
+        drive = sceUmdManStart(driveNo);
+        if (drive == NULL)
+            return 0x8021100B;
+        sceAtaScanDevice(drive->ataDrive);
+        sceAtaSelectDevice(driveNo);
+        drive->ataDrive->driveId = driveNo;
+        ret = func_00007A74();
+        if (ret != 0)
+            return 0xC021A007;
+        sceAta_driver_C144826E(func_00001CAC);
+    }
+    sceAta_driver_C144826E(func_00001CAC);
+    drive = sceUmdManGetUmdDrive(driveNo);
+    sceAtaWaitBusBusyIE();
+    (void)*(volatile u8 *)0xBD70000E;
+    sceAtaDoSoftResetBit();
+    alarm = sceUmdManSetAlarm(10000000);
+    for (;;) {
+        memset(drive->sense, 0, 0x12);
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            sceAtaWaitBusBusyIE();
+            (void)*(volatile u8 *)0xBD70000E;
+            sceAtaDoSoftResetBit();
+            return 0x8001006E;
+        }
+        ret = func_00001A9C(drive);
+        if (ret == 0x80210003 || ret == 0x802110A0 || ret == 0x802110A1) {
+            drive->unk10 = 0x20;
+            drive->unkC = 0x10;
+            ret = 0;
+            break;
+        }
+        if (ret == 0x80010016)
+            break;
+        sceKernelDelayThread(50000);
+        func_000053F4(drive, drive->sense, 0x12);
+        stat = *(volatile u8 *)0xBD70000E;
+        key = drive->sense[2] & 0xF;
+        if (key == 2 && drive->sense[0xC] == 0x3A && drive->sense[0xD] == 2 && !(stat & 0x80)) {
+            drive->unk10 = 0x20;
+            drive->unkC = 0x10;
+            ret = 0;
+            break;
+        }
+        sceKernelDelayThread(50000);
+    }
+    sceUmdManCancelAlarm(alarm);
+    sceAtaWaitBusBusyIE();
+    (void)*(volatile u8 *)0xBD70000E;
+    sceAtaDoSoftResetBit();
+    if (func_00002714() == 0) {
+        ret = func_00007A74();
+        if (likely(ret != 0)) /* keeps the error return inline; no plain form found */
+            return 0xC021A007;
+        func_00008D94(drive);
+        func_00001BD8(1);
+    }
+    sceSysregAtaBusClockDisable();
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman_ioctl", func_0000CD98);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
 void func_0000D00C(u32 task) {

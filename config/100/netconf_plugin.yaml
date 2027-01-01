@@ -73,7 +73,6 @@ segments:
       - [0xB364, c, netconf_plugin_00B2E4]
       - [0xC194, c, netconf_plugin_00C114]
       - [0xCA98, c, netconf_plugin_00CA18]
-      - [0xCFA4, c, netconf_plugin_100_CF24]
       - [0xD0A4, c, netconf_plugin_100_D024]
       - [0xDF78, c, netconf_plugin_00DEF8]
       - [0xE2F4, c, netconf_plugin_00E274]

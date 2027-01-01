@@ -5,7 +5,141 @@
 #include "likely.h"
 #include "umdman_decls.h"
 
+#if FW_VERSION == 152
+s32 func_0000D944(void *handler, s32 arg) {
+    s32 ret;
+    s32 i;
+    UmdQItem *item;
+    UmdQItem *items;
+
+    D_00019C5C = 0xE;
+    if (handler == NULL) {
+        Kprintf(D_000104C0, D_00010414, D_00010420);
+        return 0x80000103;
+    }
+    D_0001A46C = arg;
+    ret = sceKernelCreateEventFlag("SceUmdManTask", 0x201, 0, NULL);
+    if (ret < 0) {
+        Kprintf(D_00010490, D_00010414, D_00010420, ret);
+        return ret;
+    }
+    D_00019C60 = ret;
+    ret = sceKernelCreateSema("SceUmdManTask", 1, 1, 1, NULL);
+    if (ret < 0) {
+        Kprintf(D_00010460, D_00010414, D_00010420, ret);
+        goto err_evf;
+    }
+    D_00019C64 = ret;
+    ret = sceKernelCreateThread("SceUmdManTask", func_0000DECC, D_00019C5C, 0x800, 1, NULL);
+    if (ret < 0) {
+        Kprintf(D_00010434, D_00010414, D_00010420, ret);
+        goto err_sema;
+    }
+    D_00019C54 = ret;
+    ret = sceKernelCreateThread("SceUmdManTaskSPKStop", func_0000E748, D_00019C5C, 0x800, 1, NULL);
+    if (ret < 0) {
+        Kprintf("%sERROR: %s: Cannot create spock stop thread : 0x%08x\n", D_00010414, D_00010420, ret);
+        goto err_thread;
+    }
+    D_0001A45C = ret;
+    item = D_0001A394;
+    D_00019B7C.head = item;
+    items = item;
+    for (i = 0; i < 15; i++) {
+        item->next = &items[i + 1];
+        item = item->next;
+    }
+    D_00019B7C.tail = &items[15];
+    D_00019B7C.tail->next = NULL;
+    D_00019B7C.count = 16;
+    D_00019C50 = 0;
+    D_00019B68.count = 0;
+    D_00019B68.unk4 = 0;
+    D_00019B68.unk8 = 0;
+    D_00019B68.head = NULL;
+    D_00019B68.tail = NULL;
+    sceKernelStartThread(D_00019C54, sizeof(handler), &handler);
+    return 0;
+
+err_thread:
+    sceKernelDeleteThread(D_00019C54);
+err_sema:
+    sceKernelDeleteSema(D_00019C64);
+err_evf:
+    sceKernelDeleteEventFlag(D_00019C60);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+s32 func_0000D944(void *handler, s32 arg) {
+    s32 ret;
+    s32 i;
+    UmdQItem *item;
+    UmdQItem *items;
+
+    D_00019C5C = 0xE;
+    if (handler == NULL) {
+        Kprintf(D_000104C0, D_00010414, D_00010420);
+        return 0x80000103;
+    }
+    D_00019C68 = arg;
+    ret = sceKernelCreateEventFlag("SceUmdManTask", 0x201, 0, NULL);
+    if (ret < 0) {
+        Kprintf(D_00010490, D_00010414, D_00010420, ret);
+        return ret;
+    }
+    D_00019C60 = ret;
+    ret = sceKernelCreateSema("SceUmdManTask", 1, 1, 1, NULL);
+    if (ret < 0) {
+        Kprintf(D_00010460, D_00010414, D_00010420, ret);
+        goto err_evf;
+    }
+    D_00019C64 = ret;
+    ret = sceKernelCreateThread("SceUmdManTask", func_0000DECC, D_00019C5C, 0x800, 1, NULL);
+    if (ret < 0) {
+        Kprintf(D_00010434, D_00010414, D_00010420, ret);
+        goto err_sema;
+    }
+    D_00019C54 = ret;
+    ret = sceKernelCreateThread("SceUmdManTaskSPKStop", func_0000E748, D_00019C5C, 0x800, 1, NULL);
+    if (ret < 0) {
+        Kprintf("%sERROR: %s: Cannot create spock stop thread : 0x%08x\n", D_00010414, D_00010420, ret);
+        goto err_thread;
+    }
+    D_00019C58 = ret;
+    item = D_00019B90;
+    D_00019B7C.head = item;
+    items = item;
+    for (i = 0; i < 15; i++) {
+        item->next = &items[i + 1];
+        item = item->next;
+    }
+    D_00019B7C.tail = &items[15];
+    D_00019B7C.tail->next = NULL;
+    D_00019B7C.count = 16;
+    D_00019C50 = 0;
+    D_00019B68.count = 0;
+    D_00019B68.unk4 = 0;
+    D_00019B68.unk8 = 0;
+    D_00019B68.head = NULL;
+    D_00019B68.tail = NULL;
+    sceKernelStartThread(D_00019C54, sizeof(handler), &handler);
+    return 0;
+
+err_thread:
+    sceKernelDeleteThread(D_00019C54);
+err_sema:
+    sceKernelDeleteSema(D_00019C64);
+err_evf:
+    sceKernelDeleteEventFlag(D_00019C60);
+    return ret;
+}
+#endif
+
+#if FW_VERSION < 150 || FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman_task", func_0000D944);
+#endif
 
 INCLUDE_RODATA("nonmatchings/umdman_task", D_00010414);
 

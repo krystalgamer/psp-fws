@@ -412,6 +412,9 @@ public:
     s32 unk5C;
     u8 unk60;
 #endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    s32 unk150_64;
+#endif
     Class_000243B0();
     virtual ~Class_000243B0();
 };
@@ -1300,7 +1303,8 @@ struct SuCb12 {
 
 /* the common dialog parameter block (only the fields used here) */
 typedef struct SuDlgParam {
-    u8 unk0[0x1C];
+    s32 unk0;
+    u8 unk4[0x18];
     s32 result;     /* 0x1C */
     u8 unk20[0x10];
     s32 mode;       /* 0x30 */
@@ -2982,7 +2986,9 @@ s32 func_0000671C(struct Unk_vt_func_0000671C_arg0 **arg0, s32 arg1);
 s32 func_000068E4(s32, s32);
 s32 func_00006934(s32);
 s32 func_00006A98(void *arg0, u16 *dst, u16 *src, u32 size);
+#if FW_VERSION >= 250
 void func_00006AC4(M2C_UNK **arg0);
+#endif
 void func_00006AEC(M2C_UNK **arg0);
 s32 func_00006B04(s32 arg0);
 void func_00006B14(M2C_UNK **arg0);
@@ -3878,22 +3884,6 @@ public:
 }
 #endif
 
-#if defined(__cplusplus) && FW_VERSION < 250
-/* the page as the focus timers see it: only the list focus and the icon loaders (real classes unknown) */
-struct SuA720_38 {
-    u8 pad[0x330]; s32 unk330; u8 pad2[8]; s32 unk33C;
-    inline s32 GetFocus() { return unk330 != 0 ? unk33C : -1; }
-};
-struct SuA720_Item { u8 pad[0x10]; s32 unk10; u8 pad14[8]; SdSaveEntry *unk1C; u8 pad20[4]; paf::SurfaceRCPtr<paf::Surface> tex; };
-struct SuA720_20 { u8 pad[0x50]; SuA720_Item *unk50; u8 pad54[4]; SuA720_Item *unk58; u8 pad5C[0x10]; SuA720_Item *unk6C; };
-struct SuA720 {
-    u8 pad0[0x20];
-    SuA720_20 *unk20;
-    u8 pad24[0x14];
-    SuA720_38 *unk38;
-    u8 pad3C[0x15];
-    u8 unk51;
-};
-#endif
+#include "savedata_page.h"
 
 #endif

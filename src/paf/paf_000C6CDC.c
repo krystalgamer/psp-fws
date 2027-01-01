@@ -2323,84 +2323,58 @@ INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_001248A0);
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000CD5E0);
 #endif
 
-#if FW_VERSION == 150
-union PtrS16_CD764_150 { u8 *p; s16 h; };
-struct Buf_CD764_150 {
-    s16 f00[5];
-    s16 f0A;
-    PtrS16_CD764_150 f0C;
-    s16 f10;
-    s16 pad12;
-    PtrS16_CD764_150 f14;
-    s16 f18;
-    s16 pad1A;
-    u8 *f1C;
-    s16 f20;
-    s16 pad22;
-    PtrS16_CD764_150 f24;
-    s16 f28;
-    s16 pad2A;
-    Buf_CD764_150 *f2C;
-    s16 f30[9];
-    s16 f42;
-};
-struct Ctx_CD764_150 {
-    u8 pad00[0xCC];
-    void *(*alloc)(void *, s32);
-    u8 padD0[0xCEC];
-    Buf_CD764_150 *fDBC;
-    s32 fDC0;
-    s32 Fn_000CD764();
-};
-extern "C" void func_000CE200(void *);
-static inline void set_D_001A7EE0_150(void *p) { D_001A7EE0 = (struct Unk_D_001A7EE0 *)p; }
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_000CE200(AtokEngine_150 *engine);
+extern "C" s32 func_000CD764(AtokEngine_150 *engine) {
+    AtokState_150 *st;
 
-s32 Ctx_CD764_150::Fn_000CD764() {
-    Buf_CD764_150 *p;
-    if (D_001A7EE0 == 0) {
-        set_D_001A7EE0_150(this);
+    if (D_001A7EE0 == NULL) {
+        D_001A7EE0 = (struct Unk_D_001A7EE0 *) engine;
     }
-    p = (Buf_CD764_150 *)this->alloc(this, 0x3C8);
-    this->fDBC = p;
-    if (p != 0) goto ok;
-    this->fDC0 = 0;
+    st = (AtokState_150 *) engine->alloc(engine, sizeof(AtokState_150));
+    engine->st = st;
+    if (st != NULL) {
+        goto init;
+    }
+    engine->stSize = 0;
     return 1;
-ok:
-    p->f2C = 0;
-    this->fDC0 = 0x3C8;
-    s16 *q = (s16 *)this->fDBC;
-    p->f1C = (u8 *)p + 0x44;
-    p->f0C.p = (u8 *)p + 0x144;
-    p->f14.p = (u8 *)p + 0x2C4;
-    p->f24.p = (u8 *)p + 0x244;
-    q[0x42 / 2] = 0;
-    p->f0A = 0;
-    p->f10 = 0;
-    p->f20 = 0;
-    p->f00[0] = 0;
-    p->f00[1] = 0;
-    p->f00[2] = 0;
-    p->f00[3] = 0;
-    p->f00[4] = 0;
-    p->f28 = 0;
-    p->f18 = 0;
-    q[0x32 / 2] = 0;
-    q[0x34 / 2] = 0;
-    q[0x36 / 2] = 0;
-    q[0x38 / 2] = 0;
-    q[0x3A / 2] = 0;
-    q[0x3C / 2] = 0;
-    q[0x3E / 2] = 0;
-    q[0x40 / 2] = 0;
-    q[0x30 / 2] = 0;
-    func_000CE200(this);
+init:
+    st->buf2C = NULL;
+    engine->stSize = sizeof(AtokState_150);
+    st->ptr1C = st->buf44;
+    st->ptrC = st->buf144;
+    st->ptr14 = st->buf2C4;
+    st->ptr24 = st->buf244;
+    st->len1 = 0;
+    st->f10 = 0;
+    st->f20 = 0;
+    st->f0 = 0;
+    st->f2 = 0;
+    st->f4 = 0;
+    st->f6 = 0;
+    st->f8 = 0;
+    st->f28 = 0;
+    engine->st->f30 = 0;
+    engine->st->f32 = 0;
+    engine->st->f34 = 0;
+    engine->st->f36 = 0;
+    engine->st->f38 = 0;
+    engine->st->f3A = 0;
+    engine->st->f3C = 0;
+    engine->st->f3E = 0;
+    engine->st->f40 = 0;
+    engine->st->f42 = 0;
+    st->len2 = 0;
+    func_000CE200(engine);
     return 0;
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000CD764);
+#endif
 
+#if FW_VERSION >= 151 && FW_VERSION < 282
 s32 func_000CD848(struct PafJpegDecObj *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_v0;
 

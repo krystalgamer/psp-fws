@@ -3,6 +3,7 @@
 /* cst: unmerged */
 /* cst-include: pool */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#define VSH_HIDEDELETE_VOID 1
 #include "common.h"
 #include "netconf_plugin_decls.h"
 
@@ -1952,7 +1953,12 @@ void func_000093A4(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_000093C0);
+extern "C" void func_000093C0(void)
+{
+    if (D_0001437C.dialog != 0) {
+        D_0001437C.dialog->HideDelete();
+    }
+}
 #endif
 
 #if FW_VERSION == 103
@@ -2015,7 +2021,12 @@ extern "C" void func_00009074(const char *msg, paf::PhWidget *w, s32 kind, Netco
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_00009138);
+extern "C" void func_00009138(void)
+{
+    if (D_0001402C.dialog != 0) {
+        D_0001402C.dialog->HideDelete();
+    }
+}
 
 void func_0000916C(void) {
     if (D_0001402C.dialog != 0) {

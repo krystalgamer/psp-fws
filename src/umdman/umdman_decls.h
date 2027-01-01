@@ -570,6 +570,28 @@ typedef struct {
     u8 unk4[8];
 } SceUmdKeyRecHdr;
 
+/* end of the 1.52 key records: the last 0x10 bytes used as key data, then the number of sectors they cover */
+typedef struct {
+    u8 key[0x10];
+    u32 numSectors;
+} SceUmdKeyRecTail;
+
+/* SET CD SPEED parameters */
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u16 readSpeed;
+    u16 writeSpeed;
+} SceUmdCdSpeedParam;
+
+/* SET ACCESS LIMIT parameters */
+typedef struct {
+    u32 limit;
+    u16 unk4;
+    u8 unk6;
+    u8 unk7;
+} SceUmdAccessLimitParam;
+
 /* the drive's own key table */
 typedef struct {
     u32 size;
@@ -655,7 +677,11 @@ void func_00007C5C(void);
 s32 func_00007C78(void);
 void func_00007CA8(void);
 s32 func_00007CA8_v100(s32 id, s32 stat);
+#if FW_VERSION == 152
+s32 func_00007CD0(u32 addr0, u32 len0, u32 addr1, u32 len1, u32 addr2, u32 len2, u32 addr3, u32 len3);
+#else
 void func_00007CD0(void);
+#endif
 s32 func_00007E38(s32 a, s32 b);
 s32 func_00007F24(u32 *stat, u32 *out);
 s32 func_000080B8(s32 arg0);
@@ -1150,6 +1176,14 @@ extern char D_0000FCB0[]; /* "umdman: " */
 extern UmdQueue D_00019B7C; /* free task items */
 #endif
 
+#if FW_VERSION == 152
+extern UmdQItem D_0001A394[16]; /* task items */
+#endif
+
+#if FW_VERSION == 152
+extern s32 D_0001A46C; /* task handler argument */
+#endif
+
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern UmdQueue D_00019B68; /* queued task items */
 #endif
@@ -1172,6 +1206,26 @@ extern char D_000105AC[]; /* "%sERROR: %s: Fatal error: no more free task item\n
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern char D_00010414[]; /* "umdman: " */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_00010420[]; /* "_sceUmdManTaskInit" */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_00010434[]; /* "%sERROR: %s: Cannot create thread : 0x%08x\n" */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_00010460[]; /* "%sERROR: %s: Cannot create semaphore : 0x%08x\n" */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_00010490[]; /* "%sERROR: %s: Cannot crate event flag : 0x%08x\n" */
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_000104C0[]; /* "%sERROR: %s: Need to specify pointer to task handler\n" */
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
