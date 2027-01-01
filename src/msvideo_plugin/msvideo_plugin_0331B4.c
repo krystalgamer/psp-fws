@@ -124,23 +124,13 @@ extern "C" s32 func_00033944(u8 *a0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00033944);
 #endif
 
-#if FW_VERSION == 103
-extern "C" void func_0002CE6C(void *);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00028D38(VideoStateObj *arg0) {
-#if FW_VERSION == 103
-    func_0002CE6C((void *)arg0->unk98);
-#else
-    func_0002D9E4((void *)arg0->unk98);
-#endif
-}
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 u32 func_00028D38(MsvSink *sink) {
+#if FW_VERSION >= 103
+    return func_0002D9E4(sink->unk94);
+#else
     return func_00035F00(sink->unk94);
+#endif
 }
 #endif
 

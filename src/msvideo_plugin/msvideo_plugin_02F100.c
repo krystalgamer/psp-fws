@@ -121,7 +121,7 @@ s32 MsvPlayer2::Method_25F04(MsvInfo *info) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* the picture just decoded, as a VidPicture for the output side */
 VidPicture *MsvPlayer2::Next() {
     AvcPicture frame;
@@ -180,10 +180,6 @@ VidPicture *MsvPlayer2::Next() {
     pic->unk18 = 0;
     return pic;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_02F100", func_000260C0);
 #endif
 
 #if FW_VERSION == 201

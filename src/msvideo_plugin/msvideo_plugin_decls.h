@@ -8587,7 +8587,7 @@ s32 func_00028C18(VideoStateObj *arg0);
 s32 func_00028C3C(VideoStateObj *arg0);
 #endif
 s32 func_00028D04(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 u32 func_00028D38(struct MsvSink *);
 #else
 void func_00028D38(VideoStateObj *arg0);
@@ -8651,8 +8651,10 @@ M2C_UNK func_0002A87C(s32);
 struct Obj2A8E4;
 void func_0002A8E4(Obj2A8E4 *);
 M2C_UNK func_0002AC58(s32);
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0002AC8C(Class_00049058 *arg0, s32 arg1, s32 arg2);
+#endif
+#if FW_VERSION == 103
 #endif
 M2C_UNK func_0002ACA4(s32);
 void func_0002ADF4(s32 arg0);
@@ -9860,7 +9862,7 @@ public:
     virtual void v20();
     virtual void v21();
     virtual s32 Put(MsvItem *it);
-    u8 pad4[0x90];
+    u8 pad4[0x90 + PER_FW(0, 4, 4, 4)];
     s32 unk94;                  /* demuxer handle, func_00035F00 */
 };
 

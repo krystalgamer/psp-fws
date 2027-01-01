@@ -342,12 +342,20 @@ extern "C" s32 func_0000EF10(struct PageItemEFE4 *);
 /* leave the page: hide the back button, close the panel and resume the page below */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 103
+extern "C" void func_00001DA8(s32, s32, s32);
+#endif
+
 extern "C" s32 func_0000762C(void) {
     Unk_D_000663E8 *panel = D_000663E8;
     MsvPageCtl *page = D_00065FB8;
     vsh::ShowButtonNavigation_Back(false);
+#if FW_VERSION >= 103
+    func_00001DA8(0, 0, 0);
+#else
     func_00001B80(0, 0);
+#endif
     if (panel != 0) {
         func_0000D888((ObjD888 *)panel, 1, 200.0f);
     }
@@ -360,14 +368,11 @@ extern "C" s32 func_0000762C(void) {
     }
     return 1;
 }
-
-/* the 8-byte header (offset-to-top, RTTI) of the vtable at D_00061BA0 */
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00005E1C", D_000464B8);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00005E1C", func_0000762C);
+#if FW_VERSION < 201
+/* the header (offset to top, RTTI) of the vtable D_00061BA0 */
+extern "C" const u32 D_00061B98[2] = { 0, 0 };
 #endif
 
 #if FW_VERSION < 201
