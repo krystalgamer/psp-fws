@@ -1010,14 +1010,16 @@ s32 func_000016D8(u16 val) {
 
 void sceSuspendForKernel_B2C9640B(s32) __attribute__((noreturn));
 
-void _scePowerResumePoint(ScePowerResumeInfo *arg) {
+static inline void copyResumeInfo(u8 *dst, const u8 *src, const s32 *size) {
     s32 i;
-    u8 *dst = (u8 *)&g_Resume.resumeInfo;
-    u8 *src = (u8 *)arg;
 
-    for (i = 0; i < arg->size; i++) {
+    for (i = 0; i < *size; i++) {
         *dst++ = *src++;
     }
+}
+
+void _scePowerResumePoint(ScePowerResumeInfo *arg) {
+    copyResumeInfo((u8 *)&g_Resume.resumeInfo, (u8 *)arg, &arg->size);
     g_Resume.resumeInfo.func = NULL;
     arg->func(g_Resume.pllOutSelect);
     memcpy((void *)0xBFC00000, g_Resume.hwResetVector, 0x1000);
