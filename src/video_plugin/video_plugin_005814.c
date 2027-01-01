@@ -487,6 +487,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008FEC);
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009154);
 
 s32 func_000188E8(s32, s32);
+
 extern "C" void func_00009224(s32 arg0) {
     DispatchLock lock;
     func_000188E8(arg0, 0x80108702);
@@ -1131,7 +1132,30 @@ extern "C" void func_00008854(PSJSObj8534 *arg0, const psjsname &name) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008854);
+extern "C" void func_00008854(PSJSObj8534 *arg0, const psjsname &name) {
+    s32 *tbl = arg0->tbl;
+    s32 id = name.impl;
+    if (id == tbl[0x78 / 4 + SYM_103_P1]) {
+        arg0->v2C = PSJSValueImpl::NewFromPool(*arg0->ctx);
+        func_0001830C(arg0->unk24, 3, 0, 0);
+    } else if (id == tbl[0x7C / 4 + SYM_103_P1]) {
+        arg0->v30 = PSJSValueImpl::NewFromPool(*arg0->ctx);
+        func_0001830C(arg0->unk24, 1, 0, 0);
+    } else if (id == tbl[0x80 / 4 + SYM_103_P1]) {
+        arg0->v34 = PSJSValueImpl::NewFromPool(*arg0->ctx);
+        func_0001830C(arg0->unk24, 2, 0, 0);
+    } else if (id == tbl[0x90 / 4 + SYM_103_P1]) {
+        arg0->v38 = PSJSValueImpl::NewFromPool(*arg0->ctx);
+        func_0001830C(arg0->unk24, 0, 0, 0);
+    } else if (id == tbl[0x94 / 4 + SYM_103_P1]) {
+        arg0->v3C = PSJSValueImpl::NewFromPool(*arg0->ctx);
+        func_0001830C(arg0->unk24, 7, 0, 0);
+    } else if (__builtin_expect(id == tbl[0x98 / 4 + SYM_103_P1], 1)) {
+        arg0->v40 = PSJSValueImpl::NewFromPool(*arg0->ctx);
+    } else {
+        arg0->PSJSObject::DelAttr(name);
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00040E98);
 

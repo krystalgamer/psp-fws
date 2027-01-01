@@ -1169,7 +1169,32 @@ err10:
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002EF04);
+extern "C" s32 func_0002EF04(s32 *out, s32 n, s32 a2, s32 a3) {
+    s32 ret = 0;
+    if (((s32 (*)(s32, s32, s32))func_0002E03C)(a3, a2 + 8, 0) != 0) {
+        goto err10;
+    }
+    {
+        s32 sz = n * 10;
+        s32 p = ((s32 (*)(s32))func_0002F30C)(sz + 0x10);
+        *out = p;
+        if (p != 0) {
+            if (((s32 (*)(s32, s32, s32, s32))func_0002E020)(p, 1, sz, a3) == sz) {
+                goto done;
+            }
+            goto err10;
+        }
+        ret = 4;
+    }
+free_err:
+    ((void (*)(s32))func_0002F328)(*out);
+    *out = 0;
+done:
+    return ret;
+err10:
+    ret = 0xA;
+    goto free_err;
+}
 #endif
 
 #if FW_VERSION < 201

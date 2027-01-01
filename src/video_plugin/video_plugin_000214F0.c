@@ -441,11 +441,11 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023DB0);
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
 void func_00023DCC(s32 arg0, s32 arg1) {
-    func_0002217C(arg0 - 0x3C, arg1);
+    func_0002217C((struct Obj1F784 *)(arg0 - 0x3C), (u32 *)arg1);
 }
 
 void func_00023DE8(s32 arg0, s32 arg1) {
-    func_00022294(arg0 - 0x3C, arg1);
+    func_00022294((struct Obj1F890 *)(arg0 - 0x3C), (u32 *)arg1);
 }
 
 void func_00023E04(s32 arg0) {
