@@ -240,10 +240,8 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0103E0", D_00020128);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0103E0", D_00020138);
 
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_0001156C(s32, s32);
+
 extern "C" s32 func_00010A34(struct C10A34 *obj, s32 arg1) {
     obj->f04.Assign(D_00020128);
     obj->f38 = 0;
@@ -273,15 +271,14 @@ extern "C" s32 func_00010A34(struct C10A34 *obj, s32 arg1) {
     obj->f50 = (u8)level;
     return 1;
 }
+
+extern "C" s32 func_0001177C(SuPageCtx *arg0) {
+    arg0->unk51 = 0; arg0->unk53 = 0; arg0->unk102_54 = 0;
+    return 1;
+}
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_0001177C);
-
-#endif
-
-#if (FW_VERSION >= 102 && FW_VERSION < 150) && !(FW_VERSION == 103)
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00010BE4);
 #endif
 
@@ -445,4 +442,3 @@ s32 func_00010FD4(Class_000201C8 *obj, const char *page) {
     return 0;
 }
 #endif
-

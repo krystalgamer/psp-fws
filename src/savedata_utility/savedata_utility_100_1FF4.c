@@ -7,9 +7,7 @@
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
 extern "C" void func_00001D20(SuPageCtx *arg0, u32 err);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00001F04(s32 job) {
     if (unlikely(job == 0)) {
         return 1;
@@ -27,10 +25,11 @@ extern "C" s32 func_000023B8(s32 job) {
 }
 #endif
 
-#if FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 250
 extern "C" s32 func_00008BD4(SdSaveParam *param, u8 *flag);
 extern "C" s32 func_00009918(s32 err);
 extern "C" s32 func_00002838(void *arg0, s32 job);
+
 s32 SuPageCtx::DispatchMode(s32 job) {
     u8 b = 0;
     s32 r = func_00008BD4(unk54, &b);
@@ -59,33 +58,11 @@ s32 SuPageCtx::DispatchMode(s32 job) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
-
-s32 SuPageCtx::DispatchAction(s32 a, s32 b)
-{
-    switch (func_000008C0(this)) {
-    case 2:
-        return func_00002248((struct Sd2248 *) this, a, b);
-    case 3:
-        return func_000024F0((struct Sd2248 *) this, a, b);
-    case 4:
-        return ((s32 (*)(void *, s32, s32)) func_00002738)(this, a, b);
-    case 5:
-        return func_00002910((struct Sd2738 *) this, a, b);
-    case 6:
-        return ((s32 (*)(void *, s32, s32)) func_00002AF4)(this, a, b);
-    case 7:
-        return func_00002B34((struct Sd2738 *) this, a, b);
-    default:
-        return 0x80103008;
-    }
-}
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_000008EC(SdSaveParam *param, u8 *flag);
 extern "C" s32 func_00001CC4(s32 err);
-extern "C" s32 func_00002C9C(void *arg0, s32 job);
+extern "C" s32 func_00002C9C(SuPageCtx *arg0, s32 job);
+
 s32 SuPageCtx::DispatchMode(s32 job) {
     u8 b = 0;
     s32 r = func_000008EC(unk54, &b);
@@ -114,8 +91,7 @@ s32 SuPageCtx::DispatchMode(s32 job) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-
+#if FW_VERSION >= 102 && FW_VERSION < 250
 s32 SuPageCtx::DispatchAction(s32 a, s32 b)
 {
     switch (func_000008C0(this)) {
@@ -190,12 +166,15 @@ s32 SuPageCtx::DispatchAction(s32 a, s32 b)
 }
 #endif
 
-#if FW_VERSION < 250
-#if FW_VERSION >= 102
+#if FW_VERSION >= 102 && FW_VERSION < 250
 s32 func_000021DC(SuPageCtx *arg0, s32 job)
-#else
+#endif
+
+#if FW_VERSION == 100
 s32 func_000021DC(SuPageCtx *arg0)
 #endif
+
+#if FW_VERSION < 250
 {
     s32 temp_a1;
     s32 var_v0;
@@ -242,7 +221,7 @@ extern const float D_00024524;
 extern "C" M2C_UNK D_0001FEDC;
 #endif
 
-#if FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 250
 extern "C" M2C_UNK D_000214E8;
 #endif
 
@@ -310,12 +289,17 @@ void func_000023E4(s32 arg0, SuPageCtx *arg1) {
         }
     }
 }
+#endif
 
-#if FW_VERSION >= 102
+#if FW_VERSION >= 102 && FW_VERSION < 250
 s32 SuPageCtx::UpdateList(s32 job)
-#else
+#endif
+
+#if FW_VERSION == 100
 s32 SuPageCtx::UpdateList()
 #endif
+
+#if FW_VERSION < 250
 {
     s32 r;
     s32 p;
@@ -341,6 +325,10 @@ extern "C" u16 D_000244F0[];
 extern const float D_00024548;
 
 extern const float D_0002456C;
+
+
+
+
 
 /* save mode: one new-data item, then ask to save (mode 2) or to overwrite (mode 1) */
 s32 func_000024F0(struct Sd2248 *o, s32 a, s32 b) {
@@ -390,8 +378,30 @@ s32 func_000024F0(struct Sd2248 *o, s32 a, s32 b) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_100_1FF4", func_000026C0);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 SuPageCtx::SetupList(s32 job) {
+    s32 n;
+    s32 lim;
+    SdSaveParam *p = this->unk54;
+    n = func_00009688((struct Obj_9688 *)this->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60, func_000023B8, job);
+    if (n == 0) {
+        return 0x80102101;
+    }
+    if (n < 0) {
+        return n;
+    }
+    lim = this->list->unk334;
+    if (n < lim) {
+        func_0000F38C(this->pageMgr, n);
+    } else {
+        func_0000F38C(this->pageMgr, lim);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
@@ -404,7 +414,7 @@ s32 SuPageCtx::SetupList() {
     s32 lim;
     SdSaveParam *p = this->unk54;
 
-    n = func_00009688((struct Obj_9688 *)this->table, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])p->unk60);
+    n = func_00009688((struct Obj_9688 *)this->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60);
     if (n == 0) {
         return 0x80102101;
     }
@@ -517,7 +527,26 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_1FF4", func_00002838);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_100_1FF4", func_00002C9C);
+extern "C" s32 func_00002C9C(SuPageCtx *o, s32 job) {
+    s32 n;
+    s32 r;
+    SdSaveParam *p = o->unk54;
+    n = func_000093A4((struct Obj_93A4 *)o->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60, func_000023B8, job);
+    func_00007ED4(o->pageMgr);
+    r = 0x80102101;
+    if (n > 0) {
+        s32 lim = o->list->unk334;
+        if (n < lim) {
+            func_0000F38C(o->pageMgr, n);
+        } else {
+            func_0000F38C(o->pageMgr, lim);
+        }
+        r = 0;
+    } else if (n != 0) {
+        r = n;
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -527,7 +556,7 @@ s32 SuPageCtx::PopulateList() {
     SdSaveParam *p = this->unk54;
     SuDialogFlag *x;
 
-    n = func_000093A4((struct Obj_93A4 *)this->table, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])p->unk60);
+    n = func_000093A4((struct Obj_93A4 *)this->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60);
     x = this->unk24;
     if (x->unk29 != 0 && x->unk20 == 1) {
         n = func_00008AA0((SuStateObj *)x);
