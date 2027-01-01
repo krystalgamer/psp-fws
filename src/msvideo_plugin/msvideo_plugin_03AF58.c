@@ -60,33 +60,30 @@ s32 func_0002E02C(VideoStateObj **arg0, u16 *arg1) {
 }
 
 s32 func_0003AF58(VideoStateObj **arg0, s32 arg1, s32 *arg2) {
-    s32 temp_v0;
-    s32 var_a2;
-    u32 temp_v1;
-    VideoStateObj *temp_a0;
+    u32 n = arg1 & 0xFFFF;
+    s32 item;
 
-    temp_v1 = arg1 & 0xFFFF;
-    var_a2 = 0x200B;
-    if (temp_v1 != 0) {
-        temp_a0 = *arg0;
-        var_a2 = 0x2003;
-        if (temp_a0->unk00 != 0) {
-            var_a2 = 0x200B;
-            if ((u32) temp_a0->unk08 >= temp_v1) {
-                temp_v0 = (s32)func_00042278((s32) temp_a0, temp_v1 - 1);
-                var_a2 = 0x2003;
-                if (temp_v0 != 0) {
-                    *arg2 = temp_v0;
-                    var_a2 = 0;
-                }
-            }
-        }
+    if (n == 0) {
+        return 0x200B;
     }
-    return var_a2;
+    VideoStateObj *list = *arg0;
+    if (list->unk00 == 0) {
+        return 0x2003;
+    }
+    if ((u32) list->unk08 < n) {
+        return 0x200B;
+    }
+    item = (s32)func_00042278((s32) list, n - 1);
+    if (item == 0) {
+        return 0x2003;
+    }
+    *arg2 = item;
+    return 0;
 }
 #endif
 
 /* compiler[280-352]: 1.9.2 */
+/* cflags[103,150,152]: -O2 */
 /* cflags: -Os */
 #include "common.h"
 #include "msvideo_plugin_decls.h"
@@ -143,13 +140,56 @@ extern "C" s32 func_0003AFC4(void **a0, s32 a1, s32 *a2) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03AF58", func_0003AFC4);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 280
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03AF58", func_0003B020);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03AF58", func_0003B094);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_0003B020(Track3B020 *track, TrackInfo *out) {
+    s32 ret = 0x2003;
+    if (track->unk0C != 0 && track->unkA0 != 0) {
+        out->w0 = track->unk20;
+        out->w4 = track->unk28;
+        if (track->flags & 1) {
+            out->w8 = 1;
+        } else {
+            out->w8 = 0;
+        }
+        out->width = track->width >> 16;
+        out->unk14 = track->unk34;
+        out->height = track->height >> 16;
+        out->unk18 = track->unk36;
+        out->unk1C = track->unkBC;
+        ret = 0;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03AF58", func_0003B020);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_0003B094(s32 **a0, u8 *a1, s32 *a2) {
+    u32 i, j;
+    if (a1 != 0) {
+        for (i = 0; i < 3; i++) {
+            for (j = 0; j < 3; j++) {
+                a2[i * 3 + j] = ((s32 *)(a1 + 0x3C))[i * 3 + j];
+            }
+        }
+    } else if (a0 != 0) {
+        u8 *s = (u8 *) *a0;
+        for (i = 0; i < 3; i++) {
+            for (j = 0; j < 3; j++) {
+                a2[i * 3 + j] = ((s32 *)(s + 0x38))[i * 3 + j];
+            }
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 280
+INCLUDE_ASM("nonmatchings/msvideo_plugin_03AF58", func_0003B094);
+
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03AF58", func_0003B13C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03AF58", func_0003B180);

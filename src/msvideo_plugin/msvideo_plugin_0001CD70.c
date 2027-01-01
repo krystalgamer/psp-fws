@@ -150,28 +150,22 @@ Class_00064400::~Class_00064400() {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00024670);
-
-void func_000246F0(void) {
-
-}
-#endif
-
 #if FW_VERSION < 201
 extern const char D_000643E0[];
 
 /* thread entry: handle messages until one of type 0 arrives */
-#endif
 
-#if FW_VERSION == 100
 void Class_00064400::vf0() {
     CMsg msg;
 
     for (;;) {
         this->que.Pop(&msg);
         if (msg.type == 0) {
+#if FW_VERSION >= 150
+            func_0001D0D4(D_000643E0, func_000263B0(this->unk8));
+#else
             func_0001D0D4(D_000643E0, func_000263B0(this->unk4));
+#endif
             break;
         }
         this->vf4(msg.type, msg.arg0, msg.arg1, msg.arg2);
@@ -180,9 +174,7 @@ void Class_00064400::vf0() {
 
 void Class_00064400::vf4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00025F58(s32);
 extern "C" s32 func_000246F8(Class_00064400 *a0);
 

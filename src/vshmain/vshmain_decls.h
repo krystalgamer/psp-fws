@@ -504,6 +504,7 @@ public:
 /* a wide (16-bit) string (empty = the PRX_ZERO sentinel), real name unknown */
 class Str_0000F020 : public VWStr {
 public:
+    STR_W_ALLOC alloc;      /* empty class, never copied */
     Str_0000F020(const STR_W_ALLOC &a = STR_W_ALLOC()) { buf = STR_W_EMPTY; len = 0; }
     Str_0000F020(const Str_0000F020 &o) {
         buf = STR_W_EMPTY;
@@ -1140,20 +1141,17 @@ typedef struct VmCtrlData {
 struct VmDiscInfo {
     bool unk0;
     bool unk1;
-    u8 pad2[2];
     s32 unk4;
 #if FW_VERSION >= 102
     s32 unk102_8;
 #endif
     Str_0000F020 title;     /* 1.00: +0x08, 1.02+: +0x0C */
-    s32 unk10;
     s32 unk14;
     s32 unk18;
 #if FW_VERSION >= 102
     /* 1.02+: two more titles of the same form (1.50 adds a level, 100 by default) */
     s32 unk102_20;
     Str_0000F020 title2;    /* +0x24 */
-    s32 unk102_2C;
     s32 unk102_30;
     s32 unk102_34;
 #if FW_VERSION >= 150
@@ -1161,7 +1159,6 @@ struct VmDiscInfo {
 #endif
     s32 unk102_38;
     Str_0000F020 title3;    /* 1.02: +0x3C, 1.50: +0x40 */
-    s32 unk102_44;
     s32 unk102_48;
     s32 unk102_4C;
 #if FW_VERSION >= 150
@@ -1170,14 +1167,12 @@ struct VmDiscInfo {
     s32 unk102_50;
 #endif
     Str_0000F020 unk1C;     /* 1.02: +0x54, 1.50: +0x5C */
-    s32 unk24;
     bool unk28;
 #if FW_VERSION >= 150
     s32 unk150_6C;
     struct {
         bool unk0;
         Str_0000F020 str;
-        s32 unkC;
     } lines[12];            /* +0x70 */
 #endif
 };
@@ -1270,7 +1265,9 @@ typedef struct VmMainC0Item {
 
 /* interface 1 of the main object's unk5C view */
 typedef struct VmMainIfaceB8 {
-    void *unk0[20];
+    void *unk0[13];
+    void (*unk34)(s32 a, float time);
+    void *unk38[6];
     void (*unk50)(void);
     void (*unk54)(void);
     s32 (*unk58)(void);
@@ -1466,6 +1463,9 @@ public:
 };
 class PhXmList {
 public:
+    void SetInsertedItemPos(int, int);
+    void ScrollDown(float, paf::PhEvent *);
+    void ScrollUp(float, paf::PhEvent *);
     void BlinkStart(float);
     void BlinkEnd(float);
 };
@@ -1544,6 +1544,7 @@ public:
     void SetOnplayFunc(void (*)(void *), void *);
 #if FW_VERSION >= 102 && FW_VERSION < 201
     void SetType(int type, void *arg);
+    void PlayAnimIcon(bool);
     ~ContentInfo();
 #endif
 };
@@ -1733,8 +1734,8 @@ struct Unk_D_0003089C {
     u8 unk150_71;
     s32 unk150_74[5];
     s32 unk150_88[5];
-    u8 unk150_9C;
-    u8 unk150_9D;
+    bool unk150_9C;
+    bool unk150_9D;
 #endif
     paf::View *unk5C;
     paf::PhXmBar *xmbar;    /* 1.00: 0x60 */
@@ -1772,7 +1773,7 @@ struct Unk_D_0003089C {
 #endif
     u8 unk11C;
     bool unk11D;
-    u8 unk11E;
+    bool unk11E;
     s32 unk120;
     s32 unk124;
     Unk_D_0003089C(paf::View *v, paf::PhXmBar *bar);
@@ -3035,7 +3036,11 @@ void func_00007E44(s32 arg0);
 void func_00007EA0(s32 id);
 s32 func_00007EC4(s32, s32);
 s32 func_00007F34(s32 kind);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00008224(s32 id, s32 arg);
+#else
 void func_00008224(void);
+#endif
 void func_000082CC(s32 a, s32 b);
 s32 func_00008304(s32 kind);
 s32 func_0000837C(s32 kind);
@@ -3271,7 +3276,6 @@ void func_0000FDFC(void);
 void func_0000FE28(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
 #endif
 #ifdef __cplusplus
-void func_0000FE40(paf::PhWidget *w);
 #endif
 #ifdef __cplusplus
 void func_0000FEF8(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
@@ -3446,6 +3450,8 @@ struct VmPluginIface {
     void *unkC;
 };
 extern "C" vsh::MessageDialog *sceVshCommonGui_1A6F3382(void *parent, const Str_0000F020 &text, s32, void *cb, s32, s32, void *arg);
+extern "C" void func_0000FE40(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
+extern "C" void func_00014D54_v150(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
 void func_000151CC(float x);
 extern "C" void InputDevice_PspHprm_Unlock(void);
 void func_0001270C(float x);

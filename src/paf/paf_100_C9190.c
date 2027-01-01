@@ -582,7 +582,7 @@ s32 func_00124BD8(void) {
     return 0;
 }
 
-s32 func_000CD8B4(struct PafImeEngine *eng) {
+s32 func_000CD8B4(struct PafImeObj *eng) {
     struct PafImeCtx *temp_s0;
 
     temp_s0 = eng->ime;
@@ -611,7 +611,7 @@ s32 func_000CD8B4(struct PafImeEngine *eng) {
     return 0;
 }
 
-s32 func_000CD978(struct PafImeEngine *arg0, s16 arg1) {
+s32 func_000CD978(struct PafImeObj *arg0, s16 arg1) {
     s32 temp_a0;
 
     temp_a0 = (s32) arg0->ime;

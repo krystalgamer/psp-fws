@@ -102,14 +102,33 @@ struct ImeMorph {
 
 /* entry of the learned-word index (PafImeEngine::unk368) */
 struct ImeIndexEntry {
-    u8 unk00[7];
+    u8 unk00;
+    u8 unk01;
+    u8 unk02;
+    u8 unk03;
+    u8 unk04;
+    u8 unk05;
+    u8 unk06;
     u8 unk07;
     u8 unk08;
-    u8 unk09[0x15];
+    u8 unk09[3];
+    u8 unk0C;
+    u8 unk0D;
+    u8 unk0E;
+    u8 unk0F;
+    u8 unk10;
+    u8 unk11;
+    s8 unk12;
+    u8 unk13[5];
+    u8 unk18;
+    u8 unk19[4];
+    u8 unk1D;
     u8 first; /* range in PafImeEngine::morphs, may wrap around */
     u8 last;
     u8 hasRange;
-    u8 unk21[3];
+    u8 unk21;
+    u8 unk22;
+    u8 unk23;
 };
 
 /* one part (stem or ending) of a candidate word */
@@ -191,6 +210,88 @@ struct ImeInput {
     u8 cursor;
     u8 len;
     u8 text[20];
+};
+
+/* double-array trie node: child = base + code[ch]; check holds the parent or, on terminal nodes, flags */
+struct ImeTrieNode {
+    s16 base;
+    s16 check;
+};
+
+/* one trie segment in the dictionary file */
+struct ImeTrieSegment {
+    s32 offset;
+    s16 size;
+    s16 unk6;
+};
+
+/* first key of a trie segment; prefix < 0x10 = characters shared with the last full (5 character) key */
+struct ImeTrieKey {
+    u8 prefix;
+    u8 text[4];
+};
+
+/* header of the trie dictionary file */
+struct PafImeDict {
+    u8 flags;
+    u8 unk1[3];
+    s32 unk4;
+    s32 codeOff; /* file offsets of the tables */
+    s32 unkC;
+    s32 keyOff;
+    s32 segOff;
+    s16 unk18;
+    s16 unk1A;
+    u8 pad1C[0x08];
+    s16 unk24;
+    s16 unk26;
+    u8 pad28[0x04];
+    s16 unk2C; /* number of segments */
+    u8 pad2E[0x02];
+    u16 unk30;
+    u8 endChar; /* terminator appended to a reading */
+    u8 pad33;
+    u8 unk34[4];
+    s32 unk38;
+};
+
+/* word dictionary: records in memory (fd == -2) or in a file behind a read buffer, with the search position */
+struct ImeWordDict {
+    u32 wideIndex; /* index holds 32-bit offsets */
+    u8 *base;
+    u32 cap;
+    u32 count;
+    u32 size;
+    s16 *index; /* first record by leading character, -1 = none */
+    u32 curOff;
+    s16 curIdx;
+    s16 unk1E;
+    s16 targetIdx;
+    u8 pad22[0x02];
+    u8 *attrs; /* 4 attribute bytes per character from 0xB1 on */
+    u8 pad28[0x04];
+    u8 savedKey[0x10];
+    u8 *savedKeyPtr;
+    s16 savedKeyLen;
+    s16 savedCmp;
+    u8 pad44[0x04];
+    void (*closeFn)(s32);
+    s32 (*seekFn)(s32, u32, s32);
+    s32 (*readFn)(s32, u8 *, u32);
+    u32 unk54;
+    s32 fd;
+    u8 *buf;
+    u32 bufCap;
+    u8 pad64[0x08];
+    u32 fileOff;
+    u32 bufStart;
+    u32 bufLen;
+};
+typedef char chk_ImeWordDict[(sizeof(struct ImeWordDict) == 0x78) ? 1 : -1];
+
+/* search modes tried in order, -1 terminated */
+struct ImeModeList {
+    s16 mode[4];
 };
 
 /* one segment (bunsetsu) of the converted text */

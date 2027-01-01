@@ -185,6 +185,9 @@ struct OskIme {
     void (*unk14)(OskIme *self);            /* +0x14 */
     void (*Flush)(OskIme *self);            /* +0x18 */
     u8 unk1C[0x20 - 0x1C];
+#if FW_VERSION >= 102
+    u8 unk20_102[4];
+#endif
     void (*fn20)(OskIme *self);             /* +0x20 */
     void (*fn24)(OskIme *self);             /* +0x24 */
     u8 unk28[0x30 - 0x28];
@@ -198,9 +201,6 @@ struct OskIme {
     void (*fn4C)(OskIme *self);             /* +0x4C */
     void (*fn50)(OskIme *self);             /* +0x50 */
     void (*fn54)(OskIme *self);             /* +0x54 */
-#if FW_VERSION >= 102
-    void (*fn58_102)(OskIme *self);         /* +0x58 in >= 1.02 */
-#endif
     void (*Begin)(OskIme *self);            /* +0x58 */
     void (*GetRange)(OskIme *self, void *buf, s32 size, s32 *start, s32 *len); /* +0x5C */
     u8 unk60[0x68 - 0x60];
@@ -350,23 +350,33 @@ struct OskSub {
     paf::PhText *text;                      /* +0x1410 (OskEdit::text410) */
     void *cbArg;                            /* +0x1414 */
     void (*onEnable)(void *arg, s32 on);    /* +0x1418 */
+#if FW_VERSION >= 102
+    void (*free)(s32 p, s32 a);             /* func_0000A1C8 */
+#endif
     void UpdateCandidates();
 };
 #if FW_VERSION < 102
 typedef char chk_OskSub[(sizeof(OskSub) == 0x141C) ? 1 : -1];
 #else
-typedef char chk_OskSub[(sizeof(OskSub) == 0x1420) ? 1 : -1];
+typedef char chk_OskSub[(sizeof(OskSub) == 0x1424) ? 1 : -1];
 #endif
 #endif
-
 #ifdef __cplusplus
 struct OskSub;
 /* the edit-field state (D_0000F144; func_0000732C initialises it) */
 typedef void (*OskEditCb)(void *arg, s32 a);
 typedef void (*OskModeCb)(void *arg, s32 a, s32 b, s32 c, s32 x, s32 d);
 struct OskEdit {
+#if FW_VERSION < 102
     OskEdit(paf::View *view, void *arg, s32 type, OskEditCb reset, OskModeCb mode, OskEditCb special,
             OskEditCb commit, OskEditCb scroll418, OskEditCb scroll410);
+#elif FW_VERSION < 150
+    OskEdit(paf::View *view, void *arg, s32 arg3, s32 type, OskEditCb reset, OskModeCb mode, OskEditCb special,
+            OskEditCb commit, OskEditCb scroll418, OskEditCb scroll410);
+#else
+    OskEdit(paf::View *view, void *arg, s32 arg3, s32 arg4, s32 type, OskEditCb reset, OskModeCb mode, OskEditCb special,
+            OskEditCb commit, OskEditCb scroll418, OskEditCb scroll410);
+#endif
     ~OskEdit();
     s32 unk000;                             /* +0x000 */
     s32 unk004;                             /* +0x004 */
@@ -1532,6 +1542,7 @@ extern "C" void func_0000B028(s32 mode, s32 a, s32 b, s32 c);
 #endif
 #ifdef __cplusplus
 extern char D_00015F84[];
+extern char D_00015F90[];
 extern s32 D_00015FB0;
 extern s32 D_00015FB4;
 #endif
