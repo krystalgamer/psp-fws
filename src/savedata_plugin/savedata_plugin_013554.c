@@ -61,9 +61,60 @@ s32 func_00013554(const char *name, s32 chunk) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00013C44);
+#endif
 
+#if FW_VERSION == 103
+extern "C" s32 func_00013C44(SuRdr *p, void *buf) {
+    SuRdr save;
+    char dir[0xE0];
+    char path[0x100];
+    SceIoStat st;
+    s32 fd;
+    s32 n;
+    s32 r;
+    if (p == NULL) {
+        return 0x80084002;
+    }
+    sce_paf_private_memcpy(&save, p, sizeof(save));
+    sce_paf_private_sprintf(dir, D_000228D4, D_000228C8, p->dir);
+    if (p->size == p->pos) {
+        func_00014040(p, dir);
+        sce_paf_private_sprintf(path, D_000228D4, dir, p->file);
+        r = sceIoGetstat(path, &st);
+        if (r != 0) {
+            goto restore;
+        }
+        p->size = (s32) st.st_size;
+        p->pos = 0;
+        p->unk120++;
+    } else {
+        sce_paf_private_sprintf(path, D_000228D4, dir, p->file);
+    }
+    fd = sceIoOpen(path, 1, 0x124);
+    if (fd < 0) {
+        r = fd;
+        goto restore;
+    }
+    sceIoLseek(fd, p->pos, 0);
+    p->len = __builtin_allegrex_min(p->size - p->pos, p->chunk);
+    n = sceIoRead(fd, buf, p->len);
+    sceIoClose(fd);
+    if (n != p->chunk) {
+        p->len = n;
+    }
+    p->count++;
+    return p->len;
+restore:
+    if (p != NULL) {
+        sce_paf_private_memcpy(p, &save, sizeof(save));
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013554", D_000228C8);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013554", D_000228D4);
@@ -245,11 +296,9 @@ s32 func_0001378C(SuRdr *p, void *buf, s32 unused2, s32 unused3) {
 }
 #endif
 
-#if FW_VERSION == 150 || FW_VERSION == 152
-extern "C" s32 sceIoChstat(const char *path, void *st, s32 bits);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 sceIoChstat(const char *path, void *st, s32 bits);
+
 extern "C" s32 func_0001378C(SuRdr *p, void *buf, s32 unused2, s32 unused3) {
     SuRdr save;
     char dir[0xE0];
@@ -562,55 +611,7 @@ s32 func_00013B3C(SuRdr *p) {
 }
 #endif
 
-#if FW_VERSION == 152
-extern "C" s32 func_00013B3C(SuRdr *p) {
-    char dir[0xE0];
-    char path[0x100];
-    const char *name;
-    s32 r;
-
-    if (p == NULL) {
-        return 0x80084002;
-    }
-    if (p->count & 1) {
-        name = p->name2;
-    } else {
-        name = p->dir;
-    }
-    if (p->unk120 == 1 && p->pos == 0 && (p->count & 1)) {
-    } else {
-        if (p->count & 1) {
-            sce_paf_private_sprintf(dir, D_000228D4, D_000228C8, name);
-            r = func_00015068(dir);
-            if (r != 1) {
-                return -2;
-            }
-            return 1;
-        }
-    }
-    if (p->count & 1) {
-        if (p->unk120 == 1 && p->pos > 0) {
-            sce_paf_private_sprintf(path, D_00021530, D_000228C8, p->name2, p->file);
-            r = func_000131E0(path, p->pos);
-            if (r != 1) {
-                return 0;
-            }
-        }
-    } else {
-        if (p->unk120 == 0 || p->pos == 0) {
-            return 1;
-        }
-        sce_paf_private_sprintf(path, D_00021530, D_000228C8, p->dir, p->file);
-        r = func_00015068(path);
-        if (r != 1) {
-            return 0;
-        }
-    }
-    return 1;
-}
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00013B3C(SuRdr *p) {
     char dir[0xE0];
     char path[0x100];
@@ -991,6 +992,7 @@ fail:
 
 extern "C" s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
 
+
 /* rename a save data directory and stamp the new one with the current time */
 extern "C" s32 func_000157D8(const char *oldName, const char *newName) {
     char src[0xE0];
@@ -1081,6 +1083,7 @@ fail:
 }
 
 extern "C" s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
+
 
 /* rename a save data directory and stamp the new one with the current time */
 extern "C" s32 func_000150D4(const char *oldName, const char *newName) {

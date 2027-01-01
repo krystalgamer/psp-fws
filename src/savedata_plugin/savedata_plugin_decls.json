@@ -270,7 +270,7 @@
     "func_00009C20": "s32 func_00009C20(void *arg0);",
     "func_00009C30": "M2C_UNK func_00009C30();",
     "func_00009C38": "void func_00009C38(void);",
-    "func_00009C84": "void func_00009C84(paf::PhWidget *w, paf::PhEvent *e, void *arg);",
+    "func_00009C84": "void func_00009C84(paf::PhWidget *w, paf::PhEvent *e, struct Ctx_9C84 *ctx);",
     "func_00009CC8": "#if FW_VERSION < 201\nvoid func_00009CC8(s32 arg0, s32 arg1, void *arg2);\n#endif",
     "func_00009D44": "void func_00009D44(void);",
     "func_00009D4C": "s32 func_00009D4C(s32, s32, s32);",
