@@ -389,7 +389,30 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021BE0);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021BE4);
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* the confirmation dialog is gone: pass its answer on, unless it was about a memory stick that is no longer there */
+extern "C" void func_0000E4D8(paf::PhWidget *w, paf::PhTimer *t, int n, SuPageCtx *ctx) {
+    if (ctx == 0) {
+        return;
+    }
+    SuStateObj *jobMgr = (SuStateObj *) ctx->jobMgr;
+    if (func_0000ABD8(jobMgr) != 0) {
+        return;
+    }
+    SuAskDialog *dlg = ctx->unk2C;
+    if (dlg->unk150_1C) {
+        if (!MsInserted()) {
+            return;
+        }
+        dlg = ctx->unk2C;
+    }
+    if (likely(dlg->unk150_18 != 0)) {
+        dlg->unk150_18(dlg->unk150_14, ctx);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000E4D8);
+#endif
 
 extern "C" s32 func_0000E578(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size_v, s32) {
     u32 size = (u32)size_v;

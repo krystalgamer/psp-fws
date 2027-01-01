@@ -188,7 +188,27 @@ extern "C" void func_00001C4C(paf::PhWidget *w, paf::PhTimer *t, int n, void *ar
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_100_1700", func_00001C80);
+extern "C" bool func_00008724(SuListPage *page);
+extern s32 D_000225B8;
+extern s32 D_000225BC;
+/* wait until the page is idle (at most 300 rounds), then two rounds more, and close it. The hints are needed for the match */
+extern "C" void func_00001C80(paf::PhWidget *w, paf::PhTimer *t, int n, SuPageCtx *ctx) {
+    if (unlikely(ctx == 0)) {
+        return;
+    }
+    if (!func_00008724(ctx->pageMgr)) {
+        if (unlikely(++D_000225B8 <= 300)) {
+            return;
+        }
+    }
+    if (likely(++D_000225BC >= 3)) {
+        func_0000FE18((Class_000202C8 *) ctx->host);
+        D_000205B4 = 0;
+        w->KillTimerCB(0x1FA);
+        D_000225B8 = 0;
+        D_000225BC = 0;
+    }
+}
 
 /* a message dialog about `err` was closed: store the result and leave */
 extern "C" void func_00001D20(SuPageCtx *arg0, u32 err) {
