@@ -1772,20 +1772,6 @@ extern "C" s32 func_00003D60(const char *path) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001CE5C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001CE64);
-
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001CE70);
-
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", _ZN3vsh12RemoveConfigEi);
-
-void func_000040A8(s32 arg0) {
-    sceIoClose(arg0);
-}
-#endif
-
 #if FW_VERSION == 103
 /* create a directory; one that exists already is no error */
 extern "C" s32 func_00003B88(const char *path) {
@@ -1801,14 +1787,6 @@ extern "C" s32 func_00003B88(const char *path) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001A0F8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001A100);
-
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001A10C);
 #endif
 
 #if FW_VERSION == 102
@@ -1828,9 +1806,125 @@ extern "C" s32 func_00003B6C(const char *path) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00003BBC);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+extern "C++" {
+namespace vsh {
+int RemoveConfig(int);
+}
+}
+/* file system of flash1, and the message of a failed sync: used by the functions above already */
+#if FW_VERSION >= 150
+#define FLASH1_FS D_0001CDFC
+#define SYNC_FAILED D_0001CE08
+#elif FW_VERSION >= 103
+#define FLASH1_FS D_0001A440
+#define SYNC_FAILED D_0001A44C
+#else
+#define FLASH1_FS "flashfat1:"
+#endif
+#if FW_VERSION >= 151
+#define MAKE_DIR func_00003D54
+#elif FW_VERSION >= 150
+#define MAKE_DIR func_00003D60
+#elif FW_VERSION >= 103
+#define MAKE_DIR func_00003B88
+#else
+#define MAKE_DIR func_00003B6C
+#endif
+#if FW_VERSION >= 150
+#define LOAD_FATFMT func_00002A40
+#define UNLOAD_FATFMT func_00002A80
+#else
+#define LOAD_FATFMT func_000029F8
+#define UNLOAD_FATFMT func_00002A34
+#endif
+extern "C" s32 vshLflashFatfmtStartFatfmt(s32 argc, char **argv);
+extern "C" s32 sceIoUnassign(const char *dev);
+extern "C" s32 sceIoAssign(const char *dev, const char *block, const char *fs, s32 mode, void *arg, s32 argSize);
+/* reset the settings. 1: the registry, 2: the dictionary of the kana input, 4: format flash1 */
+#if FW_VERSION >= 150
+int vsh::RemoveConfig(int flags) {
+    PowerLock lock(1);
+#else
+extern "C" s32 func_00003BBC(s32 flags) {
+#endif
+    s32 ret;
+    if (flags & 1) {
+        VmRegParam param;
+        sce_paf_private_memset(&param, 0, sizeof(param));
+        param.regtype = 1;
+        sce_paf_private_strcpy(param.name, "flash1:/registry/system");
+        param.namelen = sce_paf_private_strlen("flash1:/registry/system");
+        param.unk108 = 1;
+        param.unk10C = 1;
+        ret = sceRegRemoveRegistry(&param);
+        if (ret != 0) {
+            sce_paf_private_printf("Error: sceRegRemoveRegistry failed 0x%x\n", ret);
+            return ret;
+        }
+#if FW_VERSION >= 103
+        ret = vshIoDevctl(FLASH1_FS, 0x5802, 0, 0, 0, 0);
+        if (ret < 0) {
+            sce_paf_private_printf(SYNC_FAILED, ret);
+            return ret;
+        }
+#endif
+    }
+    if (flags & 2) {
+        ret = func_0000BB08("flash1:/dic/atokl0.dat");
+        if (ret != 0) {
+            return ret;
+        }
+    }
+    if (flags & 4) {
+        ret = sceIoUnassign("flash0:");
+        if (ret != 0) {
+            sce_paf_private_printf("sceIoUnassign failed - 0x%x\n", ret);
+        }
+        ret = sceIoUnassign("flash1:");
+        if (ret != 0) {
+            sce_paf_private_printf("sceIoUnassign failed - 0x%x\n", ret);
+        }
+        LOAD_FATFMT();
+        char *argv[2] = { "fatfmt", "lflash0:0,1" };
+        ret = vshLflashFatfmtStartFatfmt(2, argv);
+        if (ret != 0) {
+            sce_paf_private_printf("vshLflashFatfmtStartFatfmt returned - 0x%x\n", ret);
+        }
+        ret = sceIoAssign("flash0:", "lflash0:0,0", "flashfat0:", 0, 0, 0);
+        if (ret != 0) {
+            sce_paf_private_printf("sceIoAssign failed - 0x%x\n", ret);
+        }
+        ret = sceIoAssign("flash1:", "lflash0:0,1", FLASH1_FS, 0, 0, 0);
+        if (ret != 0) {
+            sce_paf_private_printf("sceIoAssign failed - 0x%x\n", ret);
+        }
+        ret = MAKE_DIR("flash1:/dic");
+        if (ret != 0) {
+            sce_paf_private_printf("sceIoMkdir failed - 0x%x\n", ret);
+        }
+        ret = MAKE_DIR("flash1:/registry");
+        if (ret != 0) {
+            sce_paf_private_printf("sceIoMkdir failed - 0x%x\n", ret);
+        }
+        ret = MAKE_DIR("flash1:/vsh");
+        if (ret != 0) {
+            sce_paf_private_printf("sceIoMkdir failed - 0x%x\n", ret);
+        }
+        ret = MAKE_DIR("flash1:/vsh/theme");
+        if (ret != 0) {
+            sce_paf_private_printf("sceIoMkdir failed - 0x%x\n", ret);
+        }
+        UNLOAD_FATFMT();
+    }
+    return 0;
+}
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_000040A8(s32 arg0) {
+    sceIoClose(arg0);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2180,11 +2274,6 @@ s32 func_00004378(void) {
     return var_s0;
 }
 
-extern "C++" {
-namespace vsh {
-int RemoveConfig(int);
-}
-}
 extern const char D_0001D15C[];
 extern const char D_0001D1C8[];
 extern const char D_0001D1A0[];
@@ -2591,7 +2680,6 @@ extern "C" s32 func_00003E7C(void) {
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern const char D_0001A3A4[];
 extern const char D_0001A3E8[];
-extern "C" void func_00003BBC(s32);
 extern "C" s32 func_00003E7C(void) {
     if (func_00014D54() == 4) {
         return SFO_CHECK_ERROR;
@@ -3436,11 +3524,21 @@ extern "C" s32 func_000061BC(void) {
 #endif
 
 #if FW_VERSION < 150
+#if FW_VERSION >= 102
+/* not the literal: the target has a second copy of the string, func_00003BBC was compiled separately (removeconfig.cpp) */
+INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001A92C);
+extern const char D_0001A92C[];
+#endif
+
 void func_0000557C(void) {
     SceIoStat stat;
     s32 fd;
 
+#if FW_VERSION >= 102
+    sceIoMkdir(D_0001A92C, 0xFFF);
+#else
     sceIoMkdir("flash1:/registry", 0xFFF);
+#endif
     if (sceIoGetstat("flash1:/registry/init.dat", &stat) == 0) {
         func_00005640();
         D_0001A9A8 = 1;

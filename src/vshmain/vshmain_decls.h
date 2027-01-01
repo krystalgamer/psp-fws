@@ -3465,7 +3465,9 @@ s32 func_00014EBC(void);
 #else
 void func_00014EBC(s32 arg0);
 #endif
+#if FW_VERSION < 150 || FW_VERSION >= 201
 s32 func_00014EF0(s32 a, s32 kind);
+#endif
 s32 func_00014F74(s32 count, s32 status, void *arg);
 #if FW_VERSION < 201
 void func_0001505C(s32 arg0);
