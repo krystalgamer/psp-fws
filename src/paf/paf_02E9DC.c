@@ -774,13 +774,13 @@ s32 PSJSObject::GetAttrProp3(psjsname const *n, PSJSValue *out) {
     return 1;
 }
 
-void PSJSObject::SetAttrProp4(psjsname const *n, PSJSValue const *v) {
+void PSJSObject::SetAttrProp3(psjsname const *n, PSJSValue const *v) {
     if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)this + 0x18) + 0xB4 / 4), 0)) {
         PSJSObject::SetAttr(*n, *v);
     }
 }
 
-void PSJSObject::DelAttrProp4(psjsname const *n) {
+void PSJSObject::DelAttrProp3(psjsname const *n) {
     if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)this + 0x18) + 0xB4 / 4), 0)) {
         PSJSObject::DelAttr(*n);
     }
@@ -846,7 +846,7 @@ INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_001704C0);
 INCLUDE_RODATA("nonmatchings/paf_02E9DC", D_001704F0);
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_02E9DC", func_0002F7FC);
 #endif
 

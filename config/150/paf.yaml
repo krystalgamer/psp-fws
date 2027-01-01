@@ -296,7 +296,7 @@ segments:
       - [0x11415C, .rodata, paf_02DD14]
       - [0x114160, .rodata, paf_02E9DC]
       - [0x11422C, rodata, paf_150_02CCB4_rodata]
-      - [0x11446C, .rodata, paf_02CCB4]
+      - [0x114458, .rodata, paf_02CCB4]
       - [0x114494, .rodata, paf_030CD4]
       - [0x114710, .rodata, paf_00033ADC_t]
       - [0x114760, rodata, paf_150_after_00033ADC_t_rodata]

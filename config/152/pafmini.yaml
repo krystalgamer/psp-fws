@@ -202,7 +202,7 @@ segments:
       - [0xEB370, .rodata, pafmini_00DD54]
       - [0xEBB84, .rodata, pafmini_100_01B708]
       - [0xEBFA4, rodata, pafmini_152_020CB4_rodata]
-      - [0xECA3C, .rodata, pafmini_02C5D0]
+      - [0xECA28, .rodata, pafmini_02C5D0]
       - [0xECA64, .rodata, pafmini_031030]
       - [0xECCE0, .rodata, pafmini_000333F8_t]
       - [0xECD30, rodata, pafmini_152_after_000333F8_t_rodata]
