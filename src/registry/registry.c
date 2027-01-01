@@ -6,6 +6,7 @@
 /* cflags[103,150,152,201,250,260,271,282,300,301,302,303]: -O2 */
 #include "common.h"
 #include "k1.h"
+#include "k1_buf.h"
 #include "registry_decls.h"
 
 #define IS_USER_ADDR(p) (((u32)(p) >> 31) ^ 1)
@@ -4549,7 +4550,64 @@ end:
 #endif
 
 #if FW_VERSION >= 152
+#if FW_VERSION < 201
+s32 sceRegSetKeyValue(SceRegIndexEntry *cat, const char *name, const void *buf, s32 size) {
+    SceRegKeyEntry *k;
+    void *data;
+    s32 res;
+    s32 ret;
+    u32 oldK1 = shiftK1();
+
+    res = sceKernelWaitSema(g_semaId, 1, NULL);
+    if (res != 0) {
+        ret = 0x80082733;
+        goto end;
+    }
+    if (!k1PtrOk((const void *)size) || !k1DynBufOk(buf, size)) {
+        printf("Error: SetKeyValue(), invalid address=0x%x, keyname='%s'\n", buf, name);
+        ret = 0x8008273B;
+        goto end;
+    }
+    if (regIsCategoryOpen(cat) == NULL) {
+        ret = 0x8008272E;
+        goto end;
+    }
+    k = regFindKey(cat, name, &data);
+    if (k == NULL) {
+        ret = 0x8008271D;
+        goto end;
+    }
+    switch (k->type) {
+    case 2:
+        k->value = *(u32 *)buf;
+        break;
+    case 3:
+    case 4:
+        if ((s32)(((k->value >> 16) & 0xFF) << 5) < size) {
+            ret = 0x80082729;
+            goto end;
+        }
+        k->value = (k->value & 0xFFFF0000) | (size & 0xFFFF);
+        memcpy(data, buf, size);
+        break;
+    default:
+        ret = 0x8008271C;
+        goto end;
+    }
+    regSetCatDirty(cat);
+    ret = 0;
+end:
+    if (res == 0) {
+        res = sceKernelSignalSema(g_semaId, 1);
+        if (res != 0)
+            ret = 0x80082734;
+    }
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/registry", sceRegSetKeyValue);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271
