@@ -152,6 +152,5 @@ _ZN3paf12SurfaceRCPtrI11Rc_000156E0EC1EPS1_ = _ZN3paf12SurfaceRCPtrI11Rc_0001171
 _ZN3paf12SurfaceRCPtrI11Rc_000156E0EaSEPS1_ = _ZN3paf12SurfaceRCPtrI11Rc_00011718EaSEPS1_;
 func_0000A0AC = _ZN9SuTable104LoadEiiPFiiEi;
 _ZN10SdListE5545eraseE10SdIterE554 = func_0000D4E8;
-_ZN10SdInfoList21SetPrivateSurfacePoolEPN3paf11SurfacePoolE = _ZN3paf10PhInfoList21SetPrivateSurfacePoolEPNS_11SurfacePoolE;
 _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1ERKS2_ = func_00005630;
 func_0000FC10_v150 = func_0000FC00;

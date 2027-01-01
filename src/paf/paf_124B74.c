@@ -1180,7 +1180,7 @@ INCLUDE_ASM("nonmatchings/paf_124B74", func_000CF7D4);
 #endif
 
 #if FW_VERSION < 200
-void func_000CF974(void *);
+void func_000CF974(struct ImeInitParam *);
 s32 func_000D31A8(void);
 void func_000CFE98(void);
 s32 func_000CF8EC(void *p) {
@@ -1209,7 +1209,164 @@ INCLUDE_ASM("nonmatchings/paf_124B74", func_000CF8EC);
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000CF92C);
 #endif
 
+#if FW_VERSION < 200
+void func_000CF974(struct ImeInitParam *p) {
+    struct ImePredictParam param;
+    s16 i;
+    s16 cnt;
+    u8 *data;
+    s32 id = p->fileId;
+    D_00162460.unk00 = id;
+    if (id != -1) {
+        struct ImeFileOps *ops = p->file;
+        if (ops != NULL && ops != (struct ImeFileOps *)-1) {
+            D_00162460.file = *ops;
+        }
+    }
+    s32 size = p->size;
+    u8 *dictData = p->data;
+    D_00162460.unk04 = -1;
+    D_00162460.unk08 = dictData;
+    D_00162460.unk0C = size;
+    D_00162460.unk10 = 0;
+    for (i = 0; i < 2; i++) {
+        data = p->bufs[i].data;
+        if (p->bufs[i].size >= 7 && data != NULL) {
+            u16 *out[5];
+            u16 y, x;
+            s16 n;
+            s16 *size;
+            u8 **text;
+            x = 0;
+            y = 0;
+            if (i == 0) {
+                size = &D_00162460.unk42A0;
+                text = &D_00162460.unk429C;
+                out[0] = &D_00162460.unk42A6;
+                out[1] = &D_00162460.unk42A4;
+                out[2] = &D_00162460.unk42A2;
+                out[3] = &y;
+                out[4] = &x;
+                n = 5;
+            } else {
+                size = &D_00162460.unk42B4;
+                text = &D_00162460.unk42B0;
+                out[0] = (u16 *)&D_00162460.unk42B8;
+                out[1] = (u16 *)&D_00162460.unk42BA;
+                out[2] = (u16 *)&D_00162460.unk42B6;
+                out[3] = NULL;
+                out[4] = NULL;
+                n = 3;
+            }
+            *size = p->bufs[i].size - n * 2;
+            *text = func_000CF92C(data, n, out);
+            if (i == 0) {
+                if ((s16)y > 0) {
+                    D_00162460.unk3F82 = y - 1;
+                }
+                if ((s16)x > 0) {
+                    D_00162460.unk3F70 = x - 1;
+                }
+            }
+        }
+    }
+    for (i = 0; i < 5; i++) {
+        D_00162460.dicts[i].buf = D_00162460.dictBufs[i];
+        D_00162460.dicts[i].fileId = -1;
+        D_00162460.dicts[i].fd = -1;
+    }
+    D_00162460.unk42BC = p->dictCount;
+    if (D_00162460.unk42BC > 0) {
+        cnt = 0;
+        for (i = 0; i < D_00162460.unk42BC; i++) {
+            if (i >= 5) {
+                break;
+            }
+            if (p->dicts[i].fileId == -1) {
+                data = p->dicts[i].data;
+                if (data == NULL || data == (u8 *)-1 || p->dicts[i].size <= 0 || ((u32)data & 3)) {
+                    continue;
+                }
+                if (func_000D07EC(0, -1, (s32)data, p->dicts[i].size, &D_00162460.dicts[cnt]) == 1) {
+                    cnt++;
+                }
+            } else {
+                if (p->dicts[i].file != NULL) {
+                    if (p->dicts[i].file != (struct ImeFileOps *)-1) {
+                        D_00162460.dicts[cnt].file = *p->dicts[i].file;
+                    }
+                }
+                if (func_000D07EC(0, p->dicts[i].fileId, 0, 0, &D_00162460.dicts[cnt]) == 1) {
+                    cnt++;
+                }
+            }
+        }
+        D_00162460.unk42BC = cnt;
+    } else {
+        D_00162460.unk42BC = 0;
+    }
+    D_00162460.userDict.fd = -2;
+    data = p->userData;
+    if (data != NULL && data != (u8 *)-1) {
+        s32 userSize = p->userSize;
+        s32 head = 0x204;
+        if (userSize > head && data != NULL) {
+            u16 *out[2];
+            u16 a, b;
+            out[0] = &a;
+            out[1] = &b;
+            D_00162460.userDict.cap = userSize - 0x204;
+            D_00162460.userDict.index = (s16 *)func_000CF92C(data, 2, out);
+            if (a == 0) {
+                func_000CE998((u8 *)D_00162460.userDict.index, 0x200, 0xFF);
+            }
+            D_00162460.userDict.base = (u8 *)D_00162460.userDict.index + 0x200;
+            D_00162460.userDict.size = a;
+            D_00162460.userDict.count = b;
+        }
+    }
+    if (p->unk48 != -1) {
+        if (p->unk48 > 0 && p->unk48 <= 50) {
+            D_00162460.unk1A82 = p->unk48;
+        }
+    }
+    if (p->unk4C != -1) {
+        if (p->unk4C < 2) {
+            D_00162460.unk41F2 = p->unk4C;
+        }
+    }
+    if (p->unk50 != -1) {
+        D_00162460.unk18D8 = p->unk50;
+    }
+    if (p->unk54 != -1) {
+        D_00162460.unk1A7A = p->unk54;
+    }
+    if (p->workSize >= 0xC00 && p->work != NULL) {
+        struct ImeFileOps *ops;
+        D_00162460.unkA930.unk0 = sizeof(D_00162460.unkA954);
+        D_00162460.unkA930.unk4 = (struct PafImeDictObj *)D_00162460.unkA954;
+        D_00162460.unkA930.workSize = p->workSize;
+        D_00162460.unkA930.work = p->work;
+        D_00162460.unkA930.unk10 = sizeof(D_00162460.unk10004);
+        D_00162460.unkA930.unk14 = D_00162460.unk10004;
+        D_00162460.unkA930.unk18 = 0;
+        param.range.unk0 = p->range.unk0;
+        param.range.unk4 = p->range.unk4;
+        param.range.unk8 = p->range.unk8;
+        D_00162460.unkA930.unk1C = 0;
+        ops = p->unk44;
+        if (ops != NULL && ops != (struct ImeFileOps *)-1) {
+            param.file.open = ops->open;
+            param.file.close = ops->close;
+            param.file.read = ops->read;
+            param.file.seek = ops->seek;
+        }
+        D_00162460.unkA950 = func_000ED534(&param, 0, &D_00162460.unkA930);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000CF974);
+#endif
 
 void func_000CFE98(void) {
 
@@ -2080,7 +2237,32 @@ s32 func_000D213C(u8 ch) {
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D213C);
 #endif
 
+#if FW_VERSION < 200
+s32 func_000D2190(void) {
+    if (D_00162460.unk4176 == 0) {
+        D_00162460.unkDE_nv = 0;
+        D_00162460.unkDC_nv = 0;
+    }
+    for (; D_00162460.unkDC_u16 < D_00162460.unkE0; D_00162460.unkDE_nv++) {
+        func_000D22CC();
+        D_00162460.unkDC_nv += func_000D19AC(D_00162460.unkDE_nv < D_00162460.unk4176 ? NULL : &D_00162460.unk4110_arr[2], D_00162460.unkE4 + D_00162460.unkDC_nv);
+        if (D_00162460.unkDE_nv >= D_00162460.unk4176) {
+            if ((D_00162460.unk15D6 == 1 || func_000CFF6C() == 1 || D_00162460.unk40EC == 2)) {
+                if (D_00162460.unk40EC == 1) {
+                    continue;
+                }
+                D_00162460.unk4176 = D_00162460.unkDE_nv;
+                D_00162460.unkDE_nv++;
+                return 1;
+            }
+        }
+    }
+    func_000D22CC();
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000D2190);
+#endif
 
 void func_000D22CC(void) {
     func_000D22FC();
@@ -8275,7 +8457,75 @@ void func_000DF154(void) {
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000DF154);
 #endif
 
+#if FW_VERSION < 200
+s32 func_000DF234(void) {
+    s16 pos;
+    u8 kind;
+    if ((D_00162460.unk11C[0] & 0x10) || D_00162460.unk296 == -1) {
+        return 0;
+    }
+    if (D_00162460.unk11C[0] & 4) {
+        return 0;
+    }
+    if (func_000CE918(D_00162460.unk165) == 2 &&
+        D_00162460.index[D_00162460.unk296].unk02 == D_00162460.index[D_00162460.unk296].unk05[1]) {
+        return 0;
+    }
+    pos = D_00162460.unk24DA + D_00162460.slots[0].unk02;
+    kind = D_00162460.slots[0].unk08;
+    if (kind == 8 && (D_00162460.unk11C[2] & 0xC) && func_000CE918(D_00162460.unk165) >= 3) {
+        if (D_00162460.slots[0].unk19[0] == 0) {
+            return 1;
+        }
+        if (pos > 0 && D_00162460.unk3D54[pos - 1] == 0xC9 && D_00162460.unk3D54[pos] == 0xB3) {
+            return 0;
+        }
+        if (D_00162460.unk3D54[pos] == 0xCB && D_00162460.unk3D54[pos + 1] == 0xDE) {
+            return 0;
+        }
+        if (D_00162460.slots[0].unk19[1] != 0) {
+            return 0;
+        }
+        if (pos > 0 && (D_00162460.unk3D54[pos - 1] == 0xD9 || D_00162460.unk3D54[pos - 1] == 0xB2)) {
+            return 0;
+        }
+        return 1;
+    }
+    if (kind == 2 || (kind == 3 && D_00162460.slots[0].unk09[0] == 0)) {
+        if (D_00162460.index[D_00162460.unk296].unk02 >= 3 && (D_00162460.unk11C[3] & 0x63)) {
+            u8 n = D_00162460.index[D_00162460.unk296].unk05[1];
+            if ((n == 1 && D_00162460.unk3D54[pos] == 0xB7) || (n == 2 && D_00162460.unk3D54[pos] == 0xB7 && D_00162460.unk3D54[pos + 1] == 0xBC)) {
+                return 0;
+            }
+            if (kind == 3 && pos > 0 && D_00162460.unk3D54[pos - 1] == 0xCD) {
+                return 0;
+            }
+            if ((D_00162460.slots[0].unk0C[3] & 8) && pos > 0 && D_00162460.unk3D54[pos - 1] == 0xBC) {
+                return 0;
+            }
+            if ((D_00162460.slots[0].unk0C[2] & 2) && D_00162460.slots[0].unk02 == 4 && pos >= 4 &&
+                D_00162460.unk3D54[pos - 4] == 0xC4 && D_00162460.unk3D54[pos - 3] == 0xDE &&
+                D_00162460.unk3D54[pos - 2] == 0xB3 && D_00162460.unk3D54[pos - 1] == 0xB6) {
+                return 0;
+            }
+            if ((D_00162460.slots[0].unk0C[2] & 8) && D_00162460.slots[0].unk05[1] == D_00162460.slots[0].unk02 - 2 &&
+                D_00162460.unk24DE >= pos + 3 && pos >= 2 &&
+                D_00162460.unk3D54[pos - 2] == 0xB6 && D_00162460.unk3D54[pos - 1] == 0xDE &&
+                D_00162460.unk3D54[pos] == 0xB2 && D_00162460.unk3D54[pos + 1] == 0xD6 && D_00162460.unk3D54[pos + 2] == 0xB3 &&
+                (D_00162460.slots[0].unk0C[1] & 0x18) != 0x18) {
+                return 0;
+            }
+            return 1;
+        }
+    }
+    if (kind == 1 && !(D_00162460.slots[0].unk0C[1] & 0x60)) {
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_124B74", func_000DF234);
+#endif
 
 #if FW_VERSION < 200
 s32 func_000DF63C(void) {

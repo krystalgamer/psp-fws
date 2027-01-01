@@ -1300,6 +1300,7 @@ public:
     }
     ~Str_000038CC();
     inline Str_000038CC &Set(const Str_000038CC &o) { return *(Str_000038CC *)&VWStr::operator=(o); }
+    inline Str_000038CC &Set(const u16 *s) { return *(Str_000038CC *)&Assign(s); }
 };
 #endif
 
@@ -1315,10 +1316,11 @@ Str_000038CC FormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *
 struct Unk_D_00031B40 {
 #ifdef __cplusplus
     virtual ~Unk_D_00031B40();
+    class PhPhoto *unk4;        /* the picture (or album) being shown */
 #else
     s32 unk0;
-#endif
     s32 unk4;
+#endif
     s32 unk8;
 #if FW_VERSION < 103
     s32 unkC;
@@ -1354,7 +1356,11 @@ struct Unk_D_00031B40 {
     void UpdateView();
     void HideOverlay();
     void UpdateInfoBar();
+#if FW_VERSION < 103
     void ShowOverlay(float alpha);
+#else
+    void ShowOverlay(float alpha, float time);
+#endif
 #endif
 };
 
@@ -2675,7 +2681,7 @@ s32 sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *tit
 extern char D_000308A4[];
 extern char D_000308B8[];
 extern "C" void func_000072C0(void *v, float t);
-#if FW_VERSION == 100
+#if FW_VERSION <= 103
 extern "C" void func_0001FFA8(void);
 #endif
 #endif
@@ -3349,12 +3355,18 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* a photo's folder (vtable slots 4 and 11; real class unknown) */
+/* a photo's folder (real class unknown) */
 class PhPhotoFolder {
 public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual s32 v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v00(); virtual void v04(); virtual void v08();
+#if FW_VERSION < 150
+    virtual void v0C();
+#endif
+    virtual s32 v10(); virtual void v14(); virtual s32 GetCount(); virtual void v1C();
     virtual void v20(); virtual void v24(); virtual void v28();
+#if FW_VERSION >= 103
+    virtual void v2B();
+#endif
     virtual s32 v2C();
 };
 /* the file of a photo */
@@ -3363,6 +3375,17 @@ public:
     virtual void v00(); virtual void v04();
     virtual Str_0000389C GetPath(); /* +0x08 */
 };
+#if FW_VERSION >= 103
+/* what a photo's loader knows of the file (real class unknown) */
+struct PhPhotoInfo {
+#if FW_VERSION < 150
+    u8 unk0[0x28];
+#else
+    u8 unk0[0x20];
+#endif
+    u8 isDcf;                       /* name inferred: the "nnn-nnnn" number is shown */
+};
+#endif
 /* a photo as its information page sees it (real class unknown) */
 class PhPhoto {
 public:
@@ -3371,14 +3394,33 @@ public:
 #if FW_VERSION < 150
     virtual void v0C();
 #endif
-    virtual void v10();
+    virtual s32 GetType();          /* 0: a picture, 1: an album, 2: the unsorted pictures */
     virtual s32 GetKind();          /* +0x14 (1.00/1.03) / +0x10 (1.50+) */
+#if FW_VERSION < 103
     virtual u32 GetFileSize();      /* +0x18 */
     virtual Str_0000389C GetInfo(s32 id); /* +0x1C: an information text (1: a date), "" if there is none */
     virtual void v20();
-    virtual PhPhotoFile *GetFile(); /* +0x24 */
+#else
+    virtual s32 GetFileSize();
+#if FW_VERSION < 150
+    virtual void v20();
+#endif
+#endif
+    virtual PhPhotoFile *GetFile(); /* +0x24 (1.00) / +0x20 (1.03) / +0x18 (1.50+) */
+#if FW_VERSION < 150
     u8 unk4[0xC];
     PhPhotoFolder *folder;          /* +0x10 */
+#if FW_VERSION == 103
+    u8 unk14[0x3C];
+    PhPhotoInfo *info;              /* +0x50 */
+#endif
+#else
+    const char *name;               /* +0x4 */
+    const u16 *title;               /* +0x8 (name inferred): the name as it is shown, NULL: take the file name */
+    PhPhotoFolder *folder;          /* +0xC */
+    u8 unk10[0x3C];
+    PhPhotoInfo *info;              /* +0x4C */
+#endif
 };
 /* the photo information page (real class unknown) */
 struct PhInfoOwner {
@@ -4846,7 +4888,7 @@ s32 func_0000A960(PhotoObj *arg0);
 s32 func_0000A97C(s32);
 void func_0000AB90(s32 arg0, s32 arg1);
 struct SelfABB4;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0000ABB4(struct SelfABB4 *, s32);
 #else
 s32 func_0000ABB4(s32, s32);
@@ -4868,7 +4910,7 @@ void func_0000B6DC(PhotoObj *arg0);
 s32 func_0000B720(PhotoObj *arg0);
 struct ObjB73C;
 struct ItemB73C;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0000B73C(struct ObjB73C *, struct ItemB73C *);
 #else
 s32 func_0000B73C(s32, s32);
@@ -5406,7 +5448,7 @@ void func_0001FCA4(paf::PhWidget *w, u8 on);
 s32 func_0001FCBC(PhotoVer150M8 *arg0);
 s32 func_0001FCC4(void);
 void func_0001FCE0(void);
-#if FW_VERSION != 100
+#if FW_VERSION > 103
 M2C_UNK func_0001FFA8(s32);
 #endif
 void func_00020250(void *p);

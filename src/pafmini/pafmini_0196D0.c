@@ -1471,7 +1471,190 @@ s32 Dec_3A7E0::Method(s32 srcSurf, s32 dstSurf, s32 mipLevel, u8 *srcBuf, u8 *ds
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_0196D0", func_0003A7E0);
+s32 Dec_3A7E0::Method(s32 srcSurf, s32 dstSurf, s32 mipLevel, u8 *srcBuf, u8 *dstBuf, float (*filter)(float), float fwidth) {
+    s32 i, j, k;
+    float width, fscale;
+    float center;
+    float right;
+    Rect_19A00 srcRect;
+    ((void(*)(Rect_19A00 *, s32, s32))func_000193E0)(&srcRect, srcSurf, mipLevel);
+    Size_19A00 dstExt = func_00019330(dstSurf, mipLevel);
+
+    float xscale = (float)dstExt.w / (float)srcRect.w;
+    float yscale = (float)dstExt.h / (float)srcRect.h;
+
+    CList_3A7E0 *contrib = new CList_3A7E0[dstExt.w];
+
+    if (xscale < 1.0f) {
+        width = fwidth / xscale;
+        fscale = 1.0f / xscale;
+        for (i = 0; i < dstExt.w; i++) {
+            contrib[i].n = 0;
+            float sum = 0.0f;
+            contrib[i].p = new Contrib_3A7E0[(s32)(width * 2.0f + 2.0f)];
+            center = (float)i / xscale;
+            j = (s32)func_000EFB84(center - width);
+            right = sce_paf_private_floorf(center + width);
+            for (; (float)j <= right; j++) {
+                float weight = center - (float)j;
+                weight = filter(weight / fscale) / fscale;
+                s32 n;
+                if (j < 0) n = -j;
+                else if (j >= srcRect.w) n = (srcRect.w - j) + srcRect.w - 1;
+                else n = j;
+                k = contrib[i].n++;
+                contrib[i].p[k].weight = weight;
+                contrib[i].p[k].pixel = n * 4;
+                sum += weight;
+            }
+            Contrib_3A7E0 *p = contrib[i].p;
+            for (j = 0; j < contrib[i].n; j++) {
+                p[j].weight /= sum;
+            }
+        }
+    } else {
+        for (i = 0; i < dstExt.w; i++) {
+            contrib[i].n = 0;
+            float sum = 0.0f;
+            contrib[i].p = new Contrib_3A7E0[(s32)(fwidth * 2.0f + 2.0f)];
+            center = (float)i / xscale;
+            j = (s32)func_000EFB84(center - fwidth);
+            right = sce_paf_private_floorf(center + fwidth);
+            for (; (float)j <= right; j++) {
+                float weight = center - (float)j;
+                weight = filter(weight);
+                s32 n;
+                if (j < 0) n = -j;
+                else if (j >= srcRect.w) n = (srcRect.w - j) + srcRect.w - 1;
+                else n = j;
+                k = contrib[i].n++;
+                contrib[i].p[k].weight = weight;
+                contrib[i].p[k].pixel = n * 4;
+                sum += weight;
+            }
+            Contrib_3A7E0 *p = contrib[i].p;
+            for (j = 0; j < contrib[i].n; j++) {
+                p[j].weight /= sum;
+            }
+        }
+    }
+
+    u8 *tmp = new u8[dstExt.w * srcRect.h * 4];
+    s32 srcPitch = func_000194EC(srcSurf, mipLevel);
+    u32 srcRow = (u32)srcBuf + srcRect.y * srcPitch + srcRect.x * 4;
+
+    for (k = 0; k < srcRect.h; k++) {
+        u8 *dstPix = tmp + (srcRect.h * (dstExt.w - 1) + k) * 4;
+        for (i = 0; i < dstExt.w; i++) {
+            RGB_3A7E0 rgb;
+            rgb.Clear();
+            Contrib_3A7E0 *cp = contrib[i].p;
+            for (j = 0; j < contrib[i].n; j++, cp++) {
+                u8 *p = (u8 *)(srcRow + cp->pixel);
+                rgb.c[0] += p[0] * cp->weight;
+                rgb.c[1] += p[1] * cp->weight;
+                rgb.c[2] += p[2] * cp->weight;
+            }
+            *dstPix++ = (rgb.c[0] > 255.0f) ? 255 : (rgb.c[0] < 0.0f) ? 0 : (u8)(u32)rgb.c[0];
+            *dstPix++ = (rgb.c[1] > 255.0f) ? 255 : (rgb.c[1] < 0.0f) ? 0 : (u8)(u32)rgb.c[1];
+            *dstPix++ = (rgb.c[2] > 255.0f) ? 255 : (rgb.c[2] < 0.0f) ? 0 : (u8)(u32)rgb.c[2];
+            *dstPix = 0xFF;
+            dstPix -= srcRect.h * 4 + 3;
+        }
+        srcRow += srcPitch;
+    }
+
+    for (i = 0; i < dstExt.w; i++) {
+        delete[] contrib[i].p;
+    }
+    delete[] contrib;
+
+    contrib = new CList_3A7E0[dstExt.h];
+
+    if (yscale < 1.0f) {
+        width = fwidth / yscale;
+        fscale = 1.0f / yscale;
+        for (i = 0; i < dstExt.h; i++) {
+            contrib[i].n = 0;
+            float sum = 0.0f;
+            contrib[i].p = new Contrib_3A7E0[(s32)(width * 2.0f + 2.0f)];
+            center = (float)i / yscale;
+            j = (s32)func_000EFB84(center - width);
+            right = sce_paf_private_floorf(center + width);
+            for (; (float)j <= right; j++) {
+                float weight = center - (float)j;
+                weight = filter(weight / fscale) / fscale;
+                s32 n;
+                if (j < 0) n = -j;
+                else if (j >= srcRect.h) n = (srcRect.h - j) + srcRect.h - 1;
+                else n = j;
+                k = contrib[i].n++;
+                contrib[i].p[k].weight = weight;
+                contrib[i].p[k].pixel = n * 4;
+                sum += weight;
+            }
+            Contrib_3A7E0 *p = contrib[i].p;
+            for (j = 0; j < contrib[i].n; j++) {
+                p[j].weight /= sum;
+            }
+        }
+    } else {
+        for (i = 0; i < dstExt.h; i++) {
+            contrib[i].n = 0;
+            float sum = 0.0f;
+            contrib[i].p = new Contrib_3A7E0[(s32)(fwidth * 2.0f + 2.0f)];
+            center = (float)i / yscale;
+            j = (s32)func_000EFB84(center - fwidth);
+            right = sce_paf_private_floorf(center + fwidth);
+            for (; (float)j <= right; j++) {
+                float weight = center - (float)j;
+                weight = filter(weight);
+                s32 n;
+                if (j < 0) n = -j;
+                else if (j >= srcRect.h) n = (srcRect.h - j) + srcRect.h - 1;
+                else n = j;
+                k = contrib[i].n++;
+                contrib[i].p[k].weight = weight;
+                contrib[i].p[k].pixel = n * 4;
+                sum += weight;
+            }
+            Contrib_3A7E0 *p = contrib[i].p;
+            for (j = 0; j < contrib[i].n; j++) {
+                p[j].weight /= sum;
+            }
+        }
+    }
+
+    s32 dstPitch = func_000194EC(dstSurf, mipLevel);
+    srcRow = (u32)tmp;
+    for (k = 0; k < dstExt.w; k++) {
+        u8 *dstPix = dstBuf + dstPitch - (k + 1) * 4;
+        for (i = 0; i < dstExt.h; i++) {
+            RGB_3A7E0 rgb;
+            rgb.Clear();
+            Contrib_3A7E0 *cp = contrib[i].p;
+            for (j = 0; j < contrib[i].n; j++, cp++) {
+                u8 *p = (u8 *)(srcRow + cp->pixel);
+                rgb.c[0] += p[0] * cp->weight;
+                rgb.c[1] += p[1] * cp->weight;
+                rgb.c[2] += p[2] * cp->weight;
+            }
+            *dstPix++ = (rgb.c[0] > 255.0f) ? 255 : (rgb.c[0] < 0.0f) ? 0 : (u8)(u32)rgb.c[0];
+            *dstPix++ = (rgb.c[1] > 255.0f) ? 255 : (rgb.c[1] < 0.0f) ? 0 : (u8)(u32)rgb.c[1];
+            *dstPix++ = (rgb.c[2] > 255.0f) ? 255 : (rgb.c[2] < 0.0f) ? 0 : (u8)(u32)rgb.c[2];
+            *dstPix = 0xFF;
+            dstPix += dstPitch - 3;
+        }
+        srcRow += srcRect.h * 4;
+    }
+
+    for (i = 0; i < dstExt.h; i++) {
+        delete[] contrib[i].p;
+    }
+    delete[] contrib;
+    delete[] tmp;
+    return 1;
+}
 
 struct Kf_3B378 { float v; };
 extern const Kf_3B378 k_3B378_10 = { 1.0f };

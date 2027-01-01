@@ -1389,8 +1389,14 @@ static inline __attribute__((always_inline)) void ctorBF64_body(ObjBF64 *a0, s32
     a0->unk69 = 1;
 #endif
     a0->unk30 = 0;
-    a0->unk64 = a2 != 0;
-    a0->unk8 = (PlayerBF64 *)func_0001CEC8(a0->unk64);
+    s32 kind;
+    if (a2) {
+        kind = 1;
+    } else {
+        kind = 0;
+    }
+    PlayerBF64 *player = (PlayerBF64 *)func_0001CEC8(kind);
+    a0->unk64 = kind;
 #else
     a0->unk30 = 0;
     a0->unk8 = (PlayerBF64 *)func_0001CEC8(0);
@@ -1406,6 +1412,9 @@ static inline __attribute__((always_inline)) void ctorBF64_body(ObjBF64 *a0, s32
     func_0000E9D0((s32)a0, 0);
 #endif
     a0->unk50 = 0;
+#if FW_VERSION >= 103
+    a0->unk8 = player;
+#endif
 }
 #endif
 
@@ -1424,9 +1433,13 @@ extern "C" s32 func_0000D4D4(s32 arg0, u8 arg1) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000A424", func_0000D548);
+extern "C" void func_0000D548(ObjBF64 *a0, s32 a1, u8 a2) {
+    ctorBF64_body(a0, a1, a2);
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000A424", func_0000D62C);
+void func_0000D62C(s32 a0, s32 a1, u8 a2) {
+    ctorBF64_body((ObjBF64 *)a0, a1, a2);
+}
 #endif
 
 #if FW_VERSION == 103
@@ -1444,9 +1457,13 @@ extern "C" s32 func_0000D368(s32 arg0, u8 arg1) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000A424", func_0000D3DC);
+extern "C" void func_0000D3DC(ObjBF64 *a0, s32 a1, u8 a2) {
+    ctorBF64_body(a0, a1, a2);
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000A424", func_0000D4BC);
+void func_0000D4BC(s32 a0, s32 a1, u8 a2) {
+    ctorBF64_body((ObjBF64 *)a0, a1, a2);
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

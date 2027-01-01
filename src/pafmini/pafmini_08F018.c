@@ -393,7 +393,10 @@ s32 func_00074E94(s32 arg0) {
 void func_00074E9C(void *arg0, vec4 const &arg1) {
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_08F018", func_00074EA4);
+s32 func_00074EA4(s32 arg0) {
+    static vec4 zero(0.0f, 0.0f, 0.0f, 0.0f) __attribute__((aligned(16)));
+    return (s32) &zero;
+}
 
 s32 func_00074ED8(s32 arg0) {
     return 0;

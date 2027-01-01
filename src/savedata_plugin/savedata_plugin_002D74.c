@@ -56,9 +56,6 @@ extern "C" void func_00003934(paf::PhWidget *w) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-struct SdInfoList : public paf::PhInfoList {
-    void SetPrivateSurfacePool(paf::SurfacePool *pool);
-};
 extern "C" void func_00003934(paf::PhWidget *w) {
     paf::PhInfoList *l = (w != NULL && w->vIsInherit(paf::PhInfoList::WidgetType())) ? (paf::PhInfoList *) w : NULL;
     if (l != NULL) {
@@ -66,7 +63,7 @@ extern "C" void func_00003934(paf::PhWidget *w) {
         l->KillTimerCB(0x1000003);
         paf::SurfacePool *pool = (paf::SurfacePool *) D_00022EE0->unk150_64;
         if (pool != 0) {
-            ((SdInfoList *) l)->SetPrivateSurfacePool(pool);
+            l->SetPrivateSurfacePool(pool);
         }
     }
 }

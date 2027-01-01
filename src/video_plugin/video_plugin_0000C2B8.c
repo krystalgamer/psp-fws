@@ -3,6 +3,7 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "video_plugin_decls.h"
+#include "likely.h"
 
 /* the module's instance of the paf smart pointer for Rc_00005294 (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_00005294>::AddRef();
@@ -1563,6 +1564,8 @@ struct ResumeD9F8 {
     s32 sub;
 };
 
+enum CoreState { CORE_STATE_0, CORE_STATE_1, CORE_STATE_2 };
+
 struct CoreD9F8 {
     s32 m0, m4;
     CoreIfD9F8 *m8;
@@ -1571,12 +1574,37 @@ struct CoreD9F8 {
     u8 pad18[0x14];
     ResumeD9F8 resume;
     u8 pad34[0xC + PER_FW(0, 0, 4, 4)];
-    s32 m40;
+    CoreState m40;
     u8 pad44[8];
     s32 m4C;
+
+    void SetState(CoreState st, s32 rstate, s32 rsub) {
+        m40 = st;
+        resume.state = rstate;
+        resume.sub = rsub;
+    }
 };
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000F1BC);
+extern "C" s32 func_0000F1BC(CoreD9F8 *core) {
+    ResumeD9F8 next;
+    u32 info0;
+    u32 info1;
+    next.state = -1;
+    next.sub = 0;
+    s32 st = 2;
+    if (likely(core->m8->v32(&info0, &info1) == 0)) {
+        if (info0 != 0) {
+            st = 0;
+        }
+        next.state = st;
+        next.sub = 0;
+    }
+    s32 ret = core->m8->v29(0);
+    if (ret == 0 || ret == 2) {
+        core->SetState(CORE_STATE_2, next.state, next.sub);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 103

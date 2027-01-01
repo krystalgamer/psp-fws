@@ -522,13 +522,18 @@ typedef struct SceHttpConn {
 #if FW_VERSION == 103
     u8 unk38[4];
     s32 will_close;         /* 1.03: 0x3C no "Connection" header, or "close" */
-    u8 unk40[0xA4 - 0x40];
+    void *ssl;              /* 0x40 */
+    void *ssl_ctx;          /* 0x44 */
+    u8 unk48[0xA4 - 0x48];
 #elif FW_VERSION >= 150
     s32 unk40;
     s32 will_close;         /* 1.50: 0x44 */
     u8 unk48[0xAC - 0x48];
 #else
-    u8 unk3C[0xA4 - 0x3C];
+    u8 unk3C[4];
+    void *ssl;              /* 0x40 */
+    void *ssl_ctx;          /* 0x44 */
+    u8 unk48[0xA4 - 0x48];
 #endif
     SceHttpTmpl tmpl;       /* 0xA4 (1.50: 0xAC) */
     struct SceNetInetSockaddrIn sin; /* 0x128 */
@@ -630,13 +635,20 @@ typedef struct SceHttpReq {
     s32 unk44;              /* 0x44 */
     s32 unk48;              /* 0x48 */
     s32 unk4C;              /* 0x4C (1.02+: 1.00's unk48) */
-    u8 unk50[HTTP_REQ_V(0x58, 0x5C, 0x5C) - 0x50];
+#if FW_VERSION < 102
+    s32 auth_header_use;    /* 0x50 */
+#else
+    s32 cookie_header_use;  /* 0x50 (1.00: 0x4C) */
+    s32 auth_header_use;    /* 0x54 */
+#endif
+    u8 unk58[4];
     s32 from_cache;         /* 0x58 (1.02/1.03: 0x5C) */
 #if FW_VERSION >= 103
     s32 unk5C;              /* 1.03: 0x60 */
 #endif
     char *cache_key;        /* 0x5C (1.02: 0x60, 1.03: 0x64) */
-    u8 unk60[HTTP_REQ_V(0x68, 0x6C, 0x70) - HTTP_REQ_V(0x60, 0x64, 0x68)];
+    char *auth_header;      /* 0x60 (1.02: 0x64, 1.03: 0x68) */
+    char *cookie_header;    /* 0x64 */
     char *path;             /* 0x68 (1.02: 0x6C, 1.03: 0x70) */
     char *query;            /* 0x6C */
     char *fragment;         /* 0x70 */
@@ -762,7 +774,7 @@ struct Unk_func_00011B3C_1 {
     s32 unk38;
 };
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 /* sceHttpsEnableOption / sceHttpsDisableOption */
 typedef struct {
     s32 server_verify;      /* 0x00 option 0x01 */
@@ -900,7 +912,7 @@ void sceSsl_lib_D5ABC603(void *ctx, int arg);
 void *SSL_new(void *ctx);
 void *BIO_new_socket(int sock, int close_flag);
 void SSL_set_connect_state(void *ssl);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 int func_0000A094(void *ctx, void **certs, int count, SceHttpConn *con, int *err);
 #else
 int func_0000A094(void);
