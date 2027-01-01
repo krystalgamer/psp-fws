@@ -40,7 +40,7 @@
     "func_00000958": "void func_00000958(void);",
     "func_00000984": "void func_00000984(void);",
     "func_00000A10": "#if FW_VERSION < 201\nvoid func_00000A10(paf::PhWidget *w);\n#endif",
-    "func_00000AB4": "#if FW_VERSION < 201\nvoid func_00000AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg);\n#else\ns32 func_00000AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg);\n#endif",
+    "func_00000AB4": "s32 func_00000AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg);",
     "func_00000C40": "#if FW_VERSION < 201\nvoid func_00000C40(paf::PhWidget *w);\n#endif",
     "func_00000D8C": "#if FW_VERSION < 201\nvoid func_00000D8C(s32 arg);\n#else\nextern M2C_UNK func_00000D8C;\n#endif",
     "func_00000EE8": "void func_00000EE8(paf::PhWidget *w);",

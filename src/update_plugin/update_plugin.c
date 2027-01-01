@@ -984,73 +984,78 @@ void func_000003D4(s32 arg) {
 INCLUDE_ASM("nonmatchings/update_plugin", func_00000928);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
-void func_00000AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
+#if FW_VERSION < 201
+/* returns no value on any path (the s32 return type is needed to match 1.02) */
+s32 func_00000AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg) {
     UpdApp *app;
     paf::View *view;
     const char *page;
     paf::PhWidget *root;
 
-    if ((e->unk8 >> 8) & 0x80) {
-        return;
-    }
-    app = func_00005364();
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+#if FW_VERSION == 102
+        page = 0;
+#endif
+        app = func_00005364();
 #if FW_VERSION == 100
-    D_00005AB0 = UpdSetBackStringL(vsh::GetString_Back((Locale) -1)).str;
-    sce_paf_private_printf(D_0000742C, D_00005AB0.buf);
-    D_00005AAC = vsh::ShowButtonNavigation_Enter(true);
-    D_00005AAD = vsh::ShowButtonNavigation_Back(true);
+        D_00005AB0 = UpdSetBackStringL(vsh::GetString_Back((Locale) -1)).str;
+        sce_paf_private_printf(D_0000742C, D_00005AB0.buf);
+        D_00005AAC = vsh::ShowButtonNavigation_Enter(true);
+        D_00005AAD = vsh::ShowButtonNavigation_Back(true);
 #elif FW_VERSION < 150
-    D_00005AB0 = vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
-    D_00005E5C = vsh::ShowButtonNavigation_Enter(true);
-    D_00005E5D = vsh::ShowButtonNavigation_Back(true);
+        D_00005AB0 = vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
+        D_00005E5C = vsh::ShowButtonNavigation_Enter(true);
+        D_00005E5D = vsh::ShowButtonNavigation_Back(true);
 #else
-    D_00005AB0 = vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
-    D_0000634C = vsh::ShowButtonNavigation_Enter(true);
-    D_0000634D = vsh::ShowButtonNavigation_Back(true);
+        D_00005AB0 = vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
+        D_0000634C = vsh::ShowButtonNavigation_Enter(true);
+        D_0000634D = vsh::ShowButtonNavigation_Back(true);
 #endif
-    view = app->unk0;
-    page = 0;
-    if (app->unk4.count != 0) {
-        VStr *top = app->unk4.data + app->unk4.count;
-        page = top[-1].buf;
-    }
-    root = (paf::PhWidget *) view->PageRoot(page);
-    if (sce_paf_private_strcmp(page, (const char *) &D_00005224) == 0) {
+        view = app->unk0;
+#if FW_VERSION != 102
+        page = 0;
+#endif
+        if (app->unk4.count != 0) {
+            VStr *top = app->unk4.data + app->unk4.count;
+            page = top[-1].buf;
+        }
+        root = (paf::PhWidget *) view->PageRoot(page);
+        if (sce_paf_private_strcmp(page, (const char *) &D_00005224) == 0) {
 #if FW_VERSION >= 103
-        view->PageInactivate((const char *) &D_00005224);
-        paf::View *sys = (paf::View *) paf::View::Find(D_000073F8);
-        if (sys != 0) {
+            view->PageInactivate((const char *) &D_00005224);
+            paf::View *sys = (paf::View *) paf::View::Find(D_000073F8);
+            if (sys != 0) {
 #if FW_VERSION == 103
-            sys->PlaySound(D_000059EC);
+                sys->PlaySound(D_000059EC);
 #else
-            sys->PlaySound(D_00005B18);
+                sys->PlaySound(D_00005B18);
 #endif
-        }
+            }
 #endif
-        func_00004714(app, root);
-        func_00004714(app, (paf::PhWidget *) app->unk0->PageRoot(D_0000743C));
-        root->SetTimeout(0, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000008C4, 0);
-    } else {
+            func_00004714(app, root);
+            func_00004714(app, (paf::PhWidget *) app->unk0->PageRoot(D_0000743C));
+            root->SetTimeout(0, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000008C4, 0);
+        } else {
 #if FW_VERSION == 100
-        {
-            paf::PhWidget *plane = *(paf::PhWidget **) ((u8 *) root + 0x1D0);
-            UpdWStrLocal s((const u16 *) scePaf_BB3CBD19(view, D_00005248, -1));
-            sceVshCommonGui_1A6F3382(plane, &s.str, 0, (void (*)(s32, s32 *)) func_000003D4, 0, 1, 0);
-        }
+            {
+                paf::PhWidget *plane = *(paf::PhWidget **) ((u8 *) root + 0x1D0);
+                UpdWStrLocal s((const u16 *) scePaf_BB3CBD19(view, D_00005248, -1));
+                sceVshCommonGui_1A6F3382(plane, &s.str, 0, (void (*)(s32, s32 *)) func_000003D4, 0, 1, 0);
+            }
 #else
-        {
-            paf::PhWidget *plane = *(paf::PhWidget **) ((u8 *) root + 0x1D0);
-            VWStr s((const u16 *) scePaf_BB3CBD19(view, D_00005248, -1));
-            s32 unused[4]; /* real wstring is larger than 8-byte VWStr */
-            sceVshCommonGui_1A6F3382(plane, &s, 0, (void (*)(s32, s32 *)) func_000003D4, 4, 1, 0);
-        }
+            {
+                paf::PhWidget *plane = *(paf::PhWidget **) ((u8 *) root + 0x1D0);
+                VWStr s((const u16 *) scePaf_BB3CBD19(view, D_00005248, -1));
+                s32 unused[4]; /* real wstring is larger than 8-byte VWStr */
+                sceVshCommonGui_1A6F3382(plane, &s, 0, (void (*)(s32, s32 *)) func_000003D4, 4, 1, 0);
+            }
 #endif
 #if FW_VERSION < 103
-        app->unk6C = 1;
+            app->unk6C = 1;
 #else
-        app->unk70 = 1;
+            app->unk70 = 1;
 #endif
+        }
     }
 }
 #else
