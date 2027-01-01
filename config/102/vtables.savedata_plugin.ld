@@ -155,3 +155,4 @@ func_00011044 = _ZN9Obj_110444FindERK10CStr_11044;
 func_00007CB4 = _ZN9SuPageCtx13HandleJob7CB4Ei;
 func_00015B2C = _ZN9SdReadObj8ReadFileEPKcPvjii;
 func_00013C5C = func_00012064;
+func_0000FBF8 = _ZN14Class_000226A05ResetEv;

@@ -20,13 +20,10 @@ extern "C" s32 func_0002D9B0(s32 arg0) {
     if (obj != 0) {
         if (*(u8 *) (obj + 0x38) == 0) { r = -5; goto done; }
         if (sceKernelResumeThread(*(s32 *) (obj + 0x34)) != 0) { r = -5; goto done; }
-#if FW_VERSION >= 103 && FW_VERSION < 201
+        s32 err = sceKernelWakeupThread(*(s32 *) (obj + 0x34));
         r = -5;
-        if (sceKernelWakeupThread(*(s32 *) (obj + 0x34)) == 0) r = 0;
-#else
-        if (sceKernelWakeupThread(*(s32 *) (obj + 0x34)) != 0) { r = -5; goto done; }
+        if (err != 0) goto done;
         r = 0;
-#endif
     } else {
 #if FW_VERSION >= 103 && FW_VERSION < 201
         func_0002C76C((s32 *) "OSW_ER osw_task_release(long unsigned int)", D_0004432C, 0x10B, D_00044388);

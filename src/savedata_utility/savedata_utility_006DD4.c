@@ -432,7 +432,7 @@ extern "C" void func_00004E20(paf::PhWidget *w, Obj4E20 *o) {
         const char *n7 = (const char *)func_00013CDC(o->m30, 7);
         if (n7 != 0) {
             c = (List38_4E20 *)w->FindChild(n7, 0);
-            if (c != 0 && __builtin_expect(s.s.len != 0, 0)) {
+            if (c != 0 && s.s.len != 0) {
                 c->vB0(&s, 0);
             }
         }
@@ -454,7 +454,7 @@ extern "C" void func_00004E20(paf::PhWidget *w, Obj4E20 *o) {
         const char *n7 = (const char *)func_00013CDC(o->m30, 7);
         if (n7 != 0) {
             c = (List38_4E20 *)w->FindChild(n7, 0);
-            if (c != 0 && __builtin_expect(s.s.len != 0, 0)) {
+            if (c != 0 && s.s.len != 0) {
                 c->vB0(&s, 0);
             }
         }
@@ -555,24 +555,24 @@ void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj) {
             s32 idx = -1;
             SuListItem *item;
             paf::PhWidget *c;
-            s32 r;
+            const char *r;
             SdSaveEntry *ent;
             if (obj->list->itemCount != 0) {
                 idx = obj->list->curIndex;
             }
             item = func_00016C7C(l, idx);
             ent = item->entry;
-            r = func_00013CDC(obj->keyTable, 5);
-            if (__builtin_expect(r != 0, 1)) {
-                c = w->FindChild((const char *) r, 0);
+            r = (const char *) func_00013CDC(obj->keyTable, 5);
+            if (r != 0) {
+                c = w->FindChild(r, 0);
                 if ((c->unk10 >> 12) & 1) {
                     return;
                 }
             }
             if (ent->state != 3) {
-                r = func_00013CDC(obj->keyTable, 7);
-                if (__builtin_expect(r != 0, 1)) {
-                    c = w->FindChild((const char *) r, 0);
+                r = (const char *) func_00013CDC(obj->keyTable, 7);
+                if (r != 0) {
+                    c = w->FindChild(r, 0);
                     if (c != 0 && ((c->unk10 >> 12) & 1)) {
                         return;
                     }
@@ -2548,10 +2548,10 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_006DD4", D_000275C8);
 
 #if FW_VERSION == 271
 void func_0000D5FC(void *arg0) {
-    paf::PhScene *temp_v0;
+    paf::PhWidget *temp_v0;
 
     temp_v0 = ((paf::View *) (((SuStateObj *)((SuPageCtx *)(arg0))->jobMgr)->unk04))->PageRoot((char const*) (&D_00027518));
-    if (__builtin_expect(temp_v0 == NULL, 1)) {
+    if (temp_v0 == NULL) {
 
     } else {
         temp_v0->KillTimerCB(0x65);
@@ -2563,12 +2563,12 @@ void func_0000D5FC(void *arg0) {
 
 #if FW_VERSION >= 250 && FW_VERSION < 271
 void func_0000D5FC(void *arg0) {
-    paf::PhScene *temp_v0;
+    paf::PhWidget *temp_v0;
     SuHost *temp_a0;
 
     temp_a0 = (SuHost *)((SuListPage *)(arg0))->ctx->unk10;
     temp_v0 = temp_a0->GetView20()->PageRoot((char const*) (&D_00027518));
-    if (__builtin_expect(temp_v0 == NULL, 1)) {
+    if (temp_v0 == NULL) {
 
     } else {
         temp_v0->KillTimerCB(0x65);
@@ -2706,10 +2706,10 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN4VStr6AssignEPKc);
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000CD18);
 
 void func_0000CDAC(struct Unk_func_0000CDAC_0 *arg0) {
-    paf::PhScene *temp_v0;
+    paf::PhWidget *temp_v0;
 
     temp_v0 = arg0->unk18->unk4->PageRoot((char const*) (&D_00024F48));
-    if (__builtin_expect(temp_v0 == NULL, 1)) {
+    if (temp_v0 == NULL) {
 
     } else {
         func_0000CD18((s32) arg0, (s32) temp_v0);

@@ -10,14 +10,21 @@
 extern "C" void func_0004FD94(s32);
 #endif
 
+#if FW_VERSION < 201
 #if FW_VERSION < 150
 extern "C" void func_0004FD3C(s32 arg0, s32 **arg1) {
+#else
+extern "C" s32 func_0004FD3C(s32 arg0, s32 **arg1) {
+#endif
     s32 p = (s32)*arg1;
     if (p == 0) {
         func_0002DD6C(0x20, 0x28, 0x30);
     }
     func_0004FD94(p);
     func_0002DD6C(p + 0x20, p + 0x28, p + 0x30);
+#if FW_VERSION >= 150
+    return 1;
+#endif
 }
 #endif
 
@@ -49,9 +56,6 @@ struct Obj_4FD94 {
 };
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0004FD3C", func_0004FD3C);
-#endif
 
 #if FW_VERSION < 201
 void Obj_4FD94::Method_4FD94() {

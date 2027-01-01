@@ -9,6 +9,7 @@
 /* cst[152]: unmerged */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "vshmain_decls.h"
 
 template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::operator=(Rc_0000F510 *p);
@@ -256,7 +257,7 @@ extern "C" void *func_0000EEE0(Str_00003E3C path, s32 *outSize, s32 maxSize) {
     fd = sceIoOpen(path.buf, 1, 0x1FF);
     if (fd >= 0) {
         r = sceIoRead(fd, buf, (u32) st.st_size);
-        if (__builtin_expect(r == (s32) st.st_size, 1)) {
+        if (likely(r == (s32) st.st_size)) {
             sceIoClose(fd);
             *outSize = (s32) st.st_size;
             return buf;

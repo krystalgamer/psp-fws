@@ -6,9 +6,7 @@
 
 #if FW_VERSION < 201
 extern "C" void func_0001A128(void *, void *);
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0002CA1C(s32 *arg0) {
     s32 *obj;
     s32 r = func_0002C894((MusicMainObj *)(arg0));
@@ -31,9 +29,7 @@ ok:
     obj[2] = (s32)arg0;
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_0002CA9C(s32 arg0) {
     return 0;
 }
@@ -166,7 +162,22 @@ s32 func_0002CDB0(Class_0005E038_2 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_02CA1C", func_0002CDB0);
+s32 func_0002CDB0(Class_0005E038_2 *arg0, s32 arg1) {
+    s32 ret = 0x8000FFFF;
+
+    if ((arg0->unk4 != 0) && ((arg0->unk10 >= arg1) || (func_0002CF3C((MusicMainObj *)((s32) arg0)), (ret = func_0002CECC((s32 *) arg0, arg1)) >= 0))) {
+        s32 size = sceIoRead(arg0->unk8, (void *)arg0->unkC, (u32) arg1);
+        arg0->unk14 = size;
+        if (size < 0) {
+            arg0->unk14 = 0;
+            if (size == (s32) 0x80210003) {
+                return 0x80210003;
+            }
+        }
+        ret = 0;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -190,7 +201,26 @@ s32 func_0002CE34(Class_0005E038_2 *arg0, void *arg1, u32 arg2, s32 *arg3) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_02CA1C", func_0002CE34);
+s32 func_0002CE34(Class_0005E038_2 *arg0, void *arg1, u32 arg2, s32 *arg3) {
+    s32 size;
+    s32 ret;
+
+    ret = 0x8000FFFF;
+    if (arg0->unk4 != 0) {
+        ret = 0x80070057;
+        if (arg1 != NULL) {
+            size = sceIoRead(arg0->unk8, arg1, arg2);
+            if (arg3 != NULL) {
+                *arg3 = size;
+                if (size >= 0) {
+                    *arg3 = 0;
+                }
+            }
+            ret = (size == (s32) 0x80210003) ? size : 0;
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 152
@@ -205,9 +235,43 @@ extern "C" void *sce_paf_private_memalign(s32, s32);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_02CA1C", func_0002CDB0);
+s32 func_0002CDB0(Class_0005E038_2 *arg0, s32 arg1) {
+    s32 ret = 0x8000FFFF;
 
-INCLUDE_ASM("nonmatchings/music_plugin_02CA1C", func_0002CE34);
+    if ((arg0->unk4 != 0) && ((arg0->unk10 >= arg1) || (func_0002CF3C((MusicMainObj *)((s32) arg0)), (ret = func_0002CECC((s32 *) arg0, arg1)) >= 0))) {
+        s32 size = sceIoRead(arg0->unk8, (void *)arg0->unkC, (u32) arg1);
+        arg0->unk14 = size;
+        if (size < 0) {
+            arg0->unk14 = 0;
+            if (size == (s32) 0x80210003) {
+                return 0x80210003;
+            }
+        }
+        ret = 0;
+    }
+    return ret;
+}
+
+s32 func_0002CE34(Class_0005E038_2 *arg0, void *arg1, u32 arg2, s32 *arg3) {
+    s32 size;
+    s32 ret;
+
+    ret = 0x8000FFFF;
+    if (arg0->unk4 != 0) {
+        ret = 0x80070057;
+        if (arg1 != NULL) {
+            size = sceIoRead(arg0->unk8, arg1, arg2);
+            if (arg3 != NULL) {
+                *arg3 = size;
+                if (size >= 0) {
+                    *arg3 = 0;
+                }
+            }
+            ret = (size == (s32) 0x80210003) ? size : 0;
+        }
+    }
+    return ret;
+}
 
 extern "C" s32 func_0002CE88(s32 arg0, s32 off, s32 whence) {
     s64 r = sceIoLseek(((s32 *)arg0)[2], off, whence);
@@ -314,9 +378,6 @@ Class_0005E058::Class_0005E058() : unk18(0), unk1C(0), unk20(0), unk24(0) {
 }
 #endif
 
-#if FW_VERSION == 100
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_02CA1C", D_0005E020);
 
@@ -347,12 +408,7 @@ struct Self2D258 {
     s32 Init();
     s32 Find(s32 id, Class_0005E7F8 **out, s32 baseOff);
 };
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-#endif
-
-#if FW_VERSION < 201
 Class_0005E058::~Class_0005E058() {
     if (this->unk24) {
         delete[] this->unk24;

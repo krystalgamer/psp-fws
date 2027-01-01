@@ -3,6 +3,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_auto_dialog_decls.h"
 
 template <> paf::SurfaceRCPtr<Rc_0000E65C> &paf::SurfaceRCPtr<Rc_0000E65C>::operator=(Rc_0000E65C *p);
@@ -1105,16 +1106,16 @@ extern "C" s32 func_00012A34(struct SuSfoWrap *obj, u32 idx, const void *val, s3
     s32 max;
     s32 r;
 
-    if (__builtin_expect(idx >= 4, 0)) {
+    if (unlikely(idx >= 4)) {
         return 0x8008400D;
     }
-    if (__builtin_expect(func_0001BC10(obj->file, D_0002097C[idx], &entry) != 0, 0)) {
+    if (unlikely(func_0001BC10(obj->file, D_0002097C[idx], &entry) != 0)) {
         return 0x80083016;
     }
-    if (__builtin_expect(func_0001CEAC(obj->file, entry, &name, &cur, (u32 *) &max) != 0, 0)) {
+    if (func_0001CEAC(obj->file, entry, &name, &cur, (u32 *) &max) != 0) {
         return 0x80083007;
     }
-    if (__builtin_expect(max >= len, 1)) {
+    if (likely(max >= len)) {
         r = func_00018B90(obj->file, (SfEntryRef *) entry, val, len);
         r = r == 0;
         r = -r;
@@ -1130,10 +1131,10 @@ extern "C" s32 func_00009278(struct SuSfoWrap *obj, const char *key, void **out,
     u32 max;
     s32 r;
 
-    if (__builtin_expect(func_0001BC10(obj->file, key, &entry) != 0, 0)) {
+    if (unlikely(func_0001BC10(obj->file, key, &entry) != 0)) {
         return 0x80083006;
     }
-    if (__builtin_expect(func_0001BA68(obj->file, entry, out) != 0, 0)) {
+    if (unlikely(func_0001BA68(obj->file, entry, out) != 0)) {
         return 0x80083007;
     }
     r = func_0001CEAC(obj->file, entry, &name, (u32 *) size, &max);
@@ -1149,10 +1150,10 @@ extern "C" s32 func_00012BB0(SfFile *f, const char *key, void **out, u32 *size) 
     u32 max;
     s32 r;
 
-    if (__builtin_expect(func_0001BC10(f, key, &entry) != 0, 0)) {
+    if (unlikely(func_0001BC10(f, key, &entry) != 0)) {
         return 0x80083006;
     }
-    if (__builtin_expect(func_0001BA68(f, entry, out) != 0, 0)) {
+    if (unlikely(func_0001BA68(f, entry, out) != 0)) {
         return 0x80083007;
     }
     r = func_0001CEAC(f, entry, &name, size, &max);
@@ -1205,12 +1206,12 @@ s32 Obj12A34::Read(u32 idx, void *buf, s32 size) {
     Obj12A34 *self = this;
     s32 r;
     s32 key, a, b, len;
-    if (__builtin_expect(idx >= 4, 0)) return 0x8008400D;
+    if (unlikely(idx >= 4)) return 0x8008400D;
     r = func_0001BC10(self->m08, D_0002097C[idx], (s32)&key);
-    if (__builtin_expect(r != 0, 0)) return 0x80083016;
+    if (unlikely(r != 0)) return 0x80083016;
     r = func_0001CEAC(self->m08, key, (s32)&a, (s32)&b, (s32)&len);
-    if (__builtin_expect(r != 0, 0)) return 0x80083007;
-    if (__builtin_expect(len < size, 1)) return 0x8008400D;
+    if (r != 0) return 0x80083007;
+    if (likely(len < size)) return 0x8008400D;
     r = func_00018B90(self->m08, key, (s32)buf, size);
     if (r != 0) return 0x80083016;
     return 0;

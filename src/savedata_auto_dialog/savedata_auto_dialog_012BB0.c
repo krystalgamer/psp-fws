@@ -2,6 +2,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_auto_dialog_decls.h"
 
 template <> paf::SurfaceRCPtr<Rc_0000E65C> &paf::SurfaceRCPtr<Rc_0000E65C>::operator=(Rc_0000E65C *p);
@@ -21,10 +22,10 @@ extern "C" s32 func_00012BB0(SfFile *f, const char *key, void **out, u32 *size) 
     u32 max;
     s32 r;
 
-    if (__builtin_expect(func_0001BC10(f, key, &entry) != 0, 0)) {
+    if (unlikely(func_0001BC10(f, key, &entry) != 0)) {
         return 0x80083006;
     }
-    if (__builtin_expect(func_0001BA68(f, entry, out) != 0, 0)) {
+    if (unlikely(func_0001BA68(f, entry, out) != 0)) {
         return 0x80083007;
     }
     r = func_0001CEAC(f, entry, &name, size, &max);

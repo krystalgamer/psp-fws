@@ -3,6 +3,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_plugin_decls.h"
 
 #if FW_VERSION < 201
@@ -125,7 +126,7 @@ extern "C" s32 func_00015EAC(const u8 *fileName) {
             if (sce_paf_private_memcmp("PIC", fileName, 3) == 0) {
                 return 0x80083015;
             }
-            if (__builtin_expect(sce_paf_private_memcmp("SND", fileName, 3) == 0, 0)) {
+            if (unlikely(sce_paf_private_memcmp("SND", fileName, 3) == 0)) {
                 return 0x80083015;
             }
         }
@@ -198,7 +199,7 @@ extern "C" s32 func_00016470(void) {
 
 #if FW_VERSION == 152
 extern "C" s32 func_000164BC(s32 mode) {
-    if (__builtin_expect((u32) (mode - 1) >= 2U, 0)) {
+    if (unlikely((u32) (mode - 1) >= 2U)) {
         return 0x8008400D;
     }
     s32 val = mode;
@@ -212,7 +213,7 @@ extern "C" s32 func_000164BC(s32 mode) {
 
 #if FW_VERSION == 150
 extern "C" s32 func_000164BC(s32 mode) {
-    if (__builtin_expect((u32) (mode - 1) >= 2U, 0)) {
+    if (unlikely((u32) (mode - 1) >= 2U)) {
         return 0x8008400D;
     }
     s32 val = mode;
@@ -241,9 +242,9 @@ s32 func_00015148(const char *name, u16 mode) {
 
 #if FW_VERSION >= 102
     ret = func_00015180(name);
-    if (__builtin_expect(ret == 0, 0)) {
+    if (unlikely(ret == 0)) {
 #else
-    if (__builtin_expect(func_00015180(name) == 0, 0)) {
+    if (unlikely(func_00015180(name) == 0)) {
 #endif
         sce_paf_private_sprintf(path, D_00022954, "ms0:/PSP/SAVEDATA", name);
         ret = func_00015068(path);
@@ -313,7 +314,7 @@ s32 func_0001646C(SuBufHdr *arg0) {
         func_000157E8((SuStateObj *)(arg0));
         return 0;
     }
-    if (__builtin_expect(func_00015654((struct SfoCtx15374 *)arg0) < 0, 0)) {
+    if (unlikely(func_00015654((struct SfoCtx15374 *)arg0) < 0)) {
         ret = (s32)0x8008200D;
         goto fail;
     }

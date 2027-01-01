@@ -865,6 +865,7 @@ func_000FB000 = _ZN3paf8PhXmList13SetItemsColorERK4vec4ff;
 _ZTVN3paf8PhXmItemE = D_0019B6A0 - 8;
 func_0010FC34 = _ZN11Self_10FC347OnTimerEiiP12State_10FC34;
 func_00124DD0 = _ZN14AtokEngine_15010GetCompStrEPciPiS1_;
+func_000CDDCC = _ZN14AtokEngine_15010GetDicListEPlPPjPPc;
 func_001252D0 = _ZN14AtokEngine_15010GetConvStrEiPcPiiS0_S1_S1_S1_;
 func_0012549C = _ZN14AtokEngine_1509GetCursorEPiS0_;
 func_000CA544 = _ZN9Obj_MB1504OnEvEPN3paf9PhHandlerEP8Ev_MB150PS_;

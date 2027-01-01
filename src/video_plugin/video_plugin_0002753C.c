@@ -23,39 +23,6 @@ void func_0002759C(M2C_UNK **arg0) {
     (((Class_000440B8 *) ((u8 *) arg0 + 8)))->Class_000440B8::~Class_000440B8();
     _ZN14Class_00044158D2Ev((s32) arg0);
 }
-
-extern "C" {
-extern char D_00043AA0[];
-extern char D_00043AB0[];
-extern char D_00043AC0[];
-extern char D_00043AD0[];
-}
-
-Class_00043B00::Class_00043B00()
-    : Class_00043FD0((M2C_UNK) D_00043AB0, (M2C_UNK) D_00043AA0),
-      m44(D_00043AC0),
-
-      m140((char *) m108, 1, 0x38),
-      m160(D_00043AD0) {
-    f78 = 0xBBB;
-    f104 = &f100;
-    f7D = 1;
-    f74 = 4;
-    f4C = 0;
-    f50 = 0;
-    f7C = 0;
-    f60 = 0;
-    f68 = 0;
-    f54 = 0;
-    f58 = 0;
-    f5C = 0;
-    f6C = 0;
-    f70 = 0;
-    f100 = 0;
-    *(s32 *) pad3C = 0;
-    sce_paf_private_memset(m80, 0, sizeof(m80));
-    sce_paf_private_memset(mB8, 0, sizeof(mB8));
-}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -213,8 +180,6 @@ void func_00021438(s32);
 void func_00021D90(s32);
 void func_00021DF0(s32);
 void func_00021ED4(s32);
-void func_000220EC(s32);
-void func_00022894(s32);
 void func_000286FC(s32);
 }
 
@@ -230,6 +195,49 @@ void func_0002759C(M2C_UNK **arg0) {
     *arg0 = &D_00043A98;
     (((Class_000440B8 *) ((u8 *) arg0 + 8)))->Class_000440B8::~Class_000440B8();
     _ZN14Class_00044158D2Ev((s32) arg0);
+}
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+extern "C" {
+extern char D_00043AA0[];
+extern char D_00043AB0[];
+extern char D_00043AC0[];
+extern char D_00043AD0[];
+}
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+Class_00043B00::Class_00043B00()
+    : Class_00043FD0((M2C_UNK) D_00043AB0, (M2C_UNK) D_00043AA0),
+      m44(D_00043AC0), mListLock(D_00048918),
+      m140((char *) m108, 1, 0x38),
+      m160(D_00043AD0) {
+#else
+Class_00043B00::Class_00043B00()
+    : Class_00043FD0((M2C_UNK) D_00043AB0, (M2C_UNK) D_00043AA0),
+      m44(D_00043AC0),
+
+      m140((char *) m108, 1, 0x38),
+      m160(D_00043AD0) {
+#endif
+    f78 = 0xBBB;
+    f104 = &f100;
+    f7D = 1;
+    f74 = 4;
+    f4C = 0;
+    f50 = 0;
+    f7C = 0;
+    f60 = 0;
+    f68 = 0;
+    f54 = 0;
+    f58 = 0;
+    f5C = 0;
+    f6C = 0;
+    f70 = 0;
+    f100 = 0;
+    *(s32 *) pad3C = 0;
+    sce_paf_private_memset(m80, 0, sizeof(m80));
+    sce_paf_private_memset(mB8, 0, sizeof(mB8));
 }
 #endif
 
@@ -404,10 +412,6 @@ s32 func_00027E74(s32 arg0, s32 arg1, s32 arg2, s32 *p) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002753C", func_000294C0);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002753C", func_0002960C);
-
 Class_00043B00::~Class_00043B00() {
 }
 

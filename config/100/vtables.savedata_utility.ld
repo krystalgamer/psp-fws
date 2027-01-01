@@ -79,3 +79,4 @@ _ZN5VList5eraseENS_8iteratorE = func_0000FC68;
 _ZN5VList6spliceENS_8iteratorERS_S0_S0_i = func_0000D108;
 _ZN9SuPageCtx4InitEii = _ZN6C106544InitEii;
 _ZN9SuWidgetV10KillTimerVEi = _ZN3paf9PhHandler11KillTimerCBEi;
+func_00013DB8 = _ZN14Class_000252885ResetEv;

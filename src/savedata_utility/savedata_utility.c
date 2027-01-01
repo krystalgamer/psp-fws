@@ -2,6 +2,7 @@
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_utility_decls.h"
 
 #if FW_VERSION >= 350
@@ -250,7 +251,7 @@ void func_000001E4(paf::View *view) {
         paf::PhAppear::ShadowRender()->SetStyle(6, 3);
         Class_000243B0 *dlg = new Class_000243B0();
         D_000205B0 = (SuPageCtx *) dlg;
-        if (__builtin_expect(dlg != 0, 1)) {
+        if (likely(dlg != 0)) {
             if (dlg->vfunc08(view, param) == 0) goto fail;
             view->SetEventHandler(D_00020478);
             view->SetInterface(1, D_00020468);
@@ -299,7 +300,7 @@ void func_000001E4(paf::View *view) {
         paf::PhAppear::ShadowRender()->SetStyle(6, 3);
         Class_000243B0 *dlg = new Class_000243B0();
         D_000205B0 = (SuPageCtx *) dlg;
-        if (__builtin_expect(dlg != 0, 1)) {
+        if (likely(dlg != 0)) {
             if (dlg->vfunc08(view, param) == 0) goto fail;
             view->SetEventHandler(D_00020478);
             view->SetInterface(1, D_00020468);

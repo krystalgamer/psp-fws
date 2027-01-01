@@ -1002,6 +1002,7 @@ void func_0002A0E4(s32 arg0) {
 
 struct ListNodefunc_0002A0F0 { u8 pad0[0xC0]; ListNodefunc_0002A0F0 *next; };
 struct ListOwnerfunc_0002A0F0 { u8 pad0[0x68]; ListNodefunc_0002A0F0 *head; };
+
 extern "C" void func_0002A0F0(ListOwnerfunc_0002A0F0 *owner) {
     for (ListNodefunc_0002A0F0 *node = owner->head; node != 0; node = node->next) {
     }
@@ -1143,17 +1144,130 @@ INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_0002AE98);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_0002B004);
+
+struct VidPicture;
+
+/* 2B0C4: puts the node behind the last one of the list */
+struct Node2B0C4 {
+    u8 pad0[0x34];
+    Node2B0C4 *next;
+};
+
+
+struct Worker2B0C4 {
+    u8 pad0[0x14];
+    CMsgQue que;
+    u8 pad38[0x54 - 0x38];
+    CMutex mutex;
+    u8 pad_mx[0x6C - 0x54 - 8];
+    Node2B0C4 **tail;
+};
+
+extern "C" s32 func_0002B004(Worker2B0C4 *w, Node2B0C4 *node) {
+    w->mutex.Lock();
+    *w->tail = node;
+    w->tail = &node->next;
+    node->next = 0;
+    w->mutex.Unlock();
+    CMsg msg;
+
+    msg.type = 1;
+    msg.arg0 = 0;
+    msg.arg1 = 0;
+    msg.arg2 = 0;
+    w->que.Push(&msg);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_0002B0C4_v150);
+/* 2B0C4: puts the node behind the last one of the list */
+struct Node2B0C4 {
+    u8 pad0[0x34];
+    Node2B0C4 *next;
+};
+
+struct Worker2B0C4 {
+    u8 pad0[0x14];
+    CMsgQue que;
+    u8 pad38[0x54 - 0x38];
+    CMutex mutex;
+    u8 pad_mx[0x6C - 0x54 - 8];
+    Node2B0C4 **tail;
+};
+
+extern "C" s32 func_0002B0C4_v150(Worker2B0C4 *w, Node2B0C4 *node) {
+    w->mutex.Lock();
+    *w->tail = node;
+    w->tail = &node->next;
+    node->next = 0;
+    w->mutex.Unlock();
+    CMsg msg;
+
+    msg.type = 1;
+    msg.arg0 = 0;
+    msg.arg1 = 0;
+    msg.arg2 = 0;
+    w->que.Push(&msg);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_0002B148);
+/* 2B148: puts the node behind the last one of the list */
+struct Node2B148 {
+    u8 pad0[0xC0];
+    Node2B148 *next;
+};
 
-INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_0002B1A8);
+struct Worker2B148 {
+    u8 pad0[0x14];
+    CMsgQue que;
+    u8 pad38[0x54 - 0x38];
+    CMutex mutex;
+    u8 pad_mx[0x74 - 0x54 - 8];
+    Node2B148 **tail;
+};
+
+extern "C" s32 func_0002B148(Worker2B148 *w, Node2B148 *node) {
+    w->mutex.Lock();
+    *w->tail = node;
+    w->tail = &node->next;
+    node->next = 0;
+    w->mutex.Unlock();
+    return 0;
+}
+
+struct Worker2B1A8 {
+    u8 pad0[0x14];
+    CMsgQue que;
+    u8 pad38[0xC];
+    VidQueOwner_14 *out44;
+    u8 pad48[4];
+    CMutex mutex;
+    u8 pad54[0x11];
+    u8 b65;
+    u8 pad66[0x12];
+    s32 pending78;
+};
+
+extern "C" s32 func_0002B1A8(Worker2B1A8 *w) {
+    w->mutex.Lock();
+    if (w->pending78 != 0) {
+        w->out44->Post_00028F68(w->pending78);
+        w->pending78 = 0;
+    }
+    w->b65 = 0;
+    w->mutex.Unlock();
+    CMsg msg;
+
+    msg.type = 1;
+    msg.arg0 = 0;
+    msg.arg1 = 0;
+    msg.arg2 = 0;
+    w->que.Push(&msg);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

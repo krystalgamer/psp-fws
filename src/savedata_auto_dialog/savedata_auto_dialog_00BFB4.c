@@ -249,7 +249,7 @@ extern "C" s32 func_0000C5D0(SuKeyTable *t, s32 key) {
 
 Class_0001FFC8::Class_0001FFC8(s32 arg1) {
     this->unk4 = arg1;
-    func_0000C6AC((SuStateObj *)((s32) this));
+    this->Reset();
 }
 
 Class_0001FFC8::~Class_0001FFC8() {
@@ -257,18 +257,16 @@ Class_0001FFC8::~Class_0001FFC8() {
 #endif
 
 #if FW_VERSION == 103
-s32 func_0000C6AC(SuStateObj *arg0) {
-    *(u8 *) &arg0->unk08 = 0;
-    arg0->unk0C = -1;
-    arg0->unk10 = 0;
-    return -1;
+void Class_0001FFC8::Reset() {
+    this->unk8 = 0;
+    this->unkC = -1;
+    this->unk10 = 0;
 }
 #endif
 
 #if FW_VERSION == 102
-s32 func_0000C6AC(SuStateObj *arg0) {
-    arg0->unk08 = -1;
-    arg0->unk0C = 0;
-    return -1;
+void Class_0001FFC8::Reset() {
+    this->unk8 = -1;
+    this->unkC = 0;
 }
 #endif

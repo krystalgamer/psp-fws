@@ -109,7 +109,7 @@ int PageManager::Push(const char *page) {
     view->PageOpen(page, 0, 0);
     root = (s32) view->PageRoot(page);
     if (root != 0) {
-        unk1C = root;
+        unk1C = (s32) root;
         view->PageActivate(page);
     } else {
         Str_00003E3C *top = (Str_00003E3C *) pages.items + a->count;
@@ -129,15 +129,15 @@ int PageManager::Pop() {
     } else {
         Str_00003E3C *top = (Str_00003E3C *) pages.items + a->count;
         const char *name;
-        s32 page;
+        paf::PhScene *page;
 
         view->PageClose(top[-1].buf);
         ((VStrArray *) a)->PopBack();
         Str_00003E3C *top2 = (Str_00003E3C *) pages.items + a->count;
         name = top2[-1].buf;
-        page = (s32) view->PageRoot(name);
-        if (__builtin_expect(page != 0, 1)) {
-            unk1C = page;
+        page = view->PageRoot(name);
+        if (page != 0) {
+            unk1C = (s32) page;
             view->PageActivate(name);
         } else {
             unk1C = 0;
@@ -151,7 +151,7 @@ int PageManager::Pop() {
 // symbol: vsh_1A62E6EA
 int PageManager::ReplacePage(const char *page) {
     PmPageArray *a = &pages;
-    s32 root;
+    paf::PhScene *root;
 
     if (!((VStrArray *) a)->empty()) {
         Str_00003E3C *top = (Str_00003E3C *) pages.items + a->count;
@@ -170,9 +170,9 @@ int PageManager::ReplacePage(const char *page) {
         }
     }
     view->PageOpen(page, 0, 0);
-    root = (s32) view->PageRoot(page);
-    if (__builtin_expect(root != 0, 1)) {
-        unk1C = root;
+    root = view->PageRoot(page);
+    if (root != 0) {
+        unk1C = (s32) root;
         view->PageActivate(page);
     } else {
         Str_00003E3C *top = (Str_00003E3C *) pages.items + a->count;

@@ -177,7 +177,19 @@ void func_00011714(void) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011714);
+extern "C" void func_00012C1C(PhBufTree *tree);
+void func_00011714(void) {
+    PhJobVecIt job = D_00025558.begin();
+    while (!(job == D_00025558.end())) {
+        s32 id = *job;
+        job = D_00025558.erase(job);
+        Job_Cancel2(0, id);
+    }
+    for (PhImgMapIt it((VMapNode *) func_00012B74((void **) &D_0002554C)); it != PhImgMapIt(0); it++) {
+        delete it.Value();
+    }
+    func_00012C1C((PhBufTree *) &D_0002554C);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -967,7 +979,6 @@ extern "C" void func_00013244(RbTree_12F24 *tree, RbNode_12F24 *x, RbNode_12F24 
 #endif
 
 #if FW_VERSION == 152
-
 struct RbTree_12F24 {
     RbNode_12F24 *root;
     s32 count;
@@ -1048,7 +1059,59 @@ extern "C" void func_00012F24(struct RbTree_12F24 *tree, struct RbNode_12F24 *z)
     tree->count--;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_0001307C);
+inline bool VMapLess::operator()(const PhFileEntry &a, const PhFileEntry &b) const {
+    return (u8) func_00012838(&a, &b);
+}
+
+static inline bool VMapBothRed(const VMapNode *n) {
+    return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
+}
+
+/* insert a pair or overwrite the one with the same key */
+VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
+    VMapNode *parent = 0;
+    s32 dir = 0;
+    VMapNode *n = root;
+    VMapLess less;
+
+    while (n != 0) {
+        parent = n;
+        if (VMapBothRed(n)) {
+            Rebalance(n);
+        }
+        if (less(kv.entry, n->kv.entry)) {
+            n = n->left;
+            dir = -1;
+        } else if (less(n->kv.entry, kv.entry)) {
+            n = n->right;
+            dir = 1;
+        } else {
+            n->kv = kv;
+            if (inserted != 0) {
+                *inserted = false;
+            }
+            return n;
+        }
+    }
+    s8 red = 1;
+    n = (VMapNode *) sce_paf_private_malloc2(sizeof(VMapNode));
+    if (n != 0) {
+        new (n) VMapNode(parent, kv, red);
+    }
+    if (dir == 0) {
+        root = n;
+    } else if (dir < 0) {
+        parent->left = n;
+    } else {
+        parent->right = n;
+    }
+    count++;
+    Rebalance(n);
+    if (inserted != 0) {
+        *inserted = true;
+    }
+    return n;
+}
 
 extern "C" void func_0001359C(M2C_UNK **arg0, M2C_UNK *arg1);
 #endif
@@ -1068,7 +1131,6 @@ static inline bool rbIsBlack_13244(const RbNode_12F24 *n) {
 #endif
 
 #if FW_VERSION == 152
-
 static inline bool rbIsBlack_13244(const RbNode_12F24 *n) {
     if (n == 0) return true;
     return n->color == 0;

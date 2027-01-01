@@ -543,8 +543,61 @@ struct VWStrLocal_1B674 {
 };
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001B5C8);
+#if FW_VERSION == 103
+namespace paf {
+}
+
+
+extern const char s_msgbox_text[0x1C] = "msvideo_msgbox_text";
+
+extern "C" void func_0001B5C8(VideoStateObj *arg0) {
+    paf::PhWidget *w = (paf::PhWidget *)arg0->unk14;
+    if (__builtin_expect(w != NULL, 0)) {
+        arg0->unk20 = (s32)(
+            (__builtin_expect(w->FindChild(s_msgbox_text, 0) != NULL, 0) &&
+             ((paf::PhWidget *)arg0->unk14)->FindChild(s_msgbox_text, 0)->vIsInherit(paf::PhText::WidgetType()))
+            ? ((paf::PhWidget *)arg0->unk14)->FindChild(s_msgbox_text, 0)
+            : NULL);
+    }
+}
+#endif
+
+#if FW_VERSION == 150
+namespace paf {
+}
+
+
+extern const char s_msgbox_text[0x1C] = "msvideo_msgbox_text";
+
+extern "C" void func_0001B5C8(VideoStateObj *arg0) {
+    paf::PhWidget *w = (paf::PhWidget *)arg0->unk14;
+    if (__builtin_expect(w != NULL, 0)) {
+        arg0->unk20 = (s32)(
+            (__builtin_expect(w->FindChild(s_msgbox_text, 0) != NULL, 0) &&
+             ((paf::PhWidget *)arg0->unk14)->FindChild(s_msgbox_text, 0)->vIsInherit(paf::PhText::WidgetType()))
+            ? ((paf::PhWidget *)arg0->unk14)->FindChild(s_msgbox_text, 0)
+            : NULL);
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+namespace paf {
+}
+
+
+extern const char s_msgbox_text[0x1C] = "msvideo_msgbox_text";
+
+extern "C" void func_0001B5C8(VideoStateObj *arg0) {
+    paf::PhWidget *w = (paf::PhWidget *)arg0->unk14;
+    if (__builtin_expect(w != NULL, 0)) {
+        arg0->unk20 = (s32)(
+            (__builtin_expect(w->FindChild(s_msgbox_text, 0) != NULL, 0) &&
+             ((paf::PhWidget *)arg0->unk14)->FindChild(s_msgbox_text, 0)->vIsInherit(paf::PhText::WidgetType()))
+            ? ((paf::PhWidget *)arg0->unk14)->FindChild(s_msgbox_text, 0)
+            : NULL);
+    }
+}
 #endif
 
 #if FW_VERSION < 201

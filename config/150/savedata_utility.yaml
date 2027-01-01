@@ -56,6 +56,8 @@ segments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, savedata_utility]
       - [0xBB8, c, savedata_utility_100_0BEC]
+      - [0x185C, c, savedata_utility_100_1700]
+      - [0x1FB0, c, savedata_utility_100_1FF4]
       - [0x2FF4, c, savedata_utility_100_2DA8]
       - [0x3C4C, c, savedata_utility_100_38C8]
       - [0x5FB0, c, savedata_utility_006DD4]
@@ -104,6 +106,8 @@ segments:
       - { start: 0x2126C, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x212A0, .rodata, savedata_utility]
       - [0x21390, .rodata, savedata_utility_100_0BEC]
+      - [0x214E4, .rodata, savedata_utility_100_1700]
+      - [0x21528, .rodata, savedata_utility_100_1FF4]
       - [0x21618, .rodata, savedata_utility_100_2DA8]
       - [0x21744, .rodata, savedata_utility_100_38C8]
       - [0x21838, .rodata, savedata_utility_006DD4]
