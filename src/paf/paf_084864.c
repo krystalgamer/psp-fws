@@ -877,21 +877,3 @@ void func_000DE4BC(s32 arg0, s32 arg1, s32 arg2) {
 void func_000DE4E8(s32 arg0, s32 arg1, s32 arg2) {
     ((paf::PhHandler *) (arg2))->paf::PhHandler::DoCallBack(0x80006, (paf::PhEvent*) (arg1));
 }
-
-s32 func_000DE514(paf::PhWidget *arg0, s32 arg1) {
-    s32 var_v0;
-
-    var_v0 = 1;
-    if (D_001A47C0 != arg1) {
-        var_v0 = ((s32) arg0->paf::PhWidget::IsInherit((char const*) (arg1)));
-    }
-    return var_v0;
-}
-
-s32 func_000DE540(void) {
-    return D_001A47C0;
-}
-
-const char *paf::PhInfoList::WidgetType() {
-    return (const char *) D_001A47C0;
-}

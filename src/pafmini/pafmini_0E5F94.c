@@ -843,35 +843,52 @@ static void func_000FA11C(int ch, short *out, short *src)
 	}
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", sceRegExit);
+/* empty registry functions linked into .text (not import stubs; those are in .sceStub.text) */
+void sceRegExit(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", sceRegOpenRegistry);
+void sceRegOpenRegistry(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", sceRegCloseRegistry);
+void sceRegCloseRegistry(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", sceRegRemoveRegistry);
+void sceRegRemoveRegistry(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", sceRegOpenCategory);
+void sceRegOpenCategory(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", sceRegCloseCategory);
+void sceRegCloseCategory(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", sceRegFlushRegistry);
+void sceRegFlushRegistry(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", sceRegFlushCategory);
+void sceRegFlushCategory(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", sceRegCreateKey);
+void sceRegCreateKey(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", sceRegSetKeyValue);
+void sceRegSetKeyValue(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", sceRegGetKeyInfo);
+void sceRegGetKeyInfo(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", sceRegGetKeyValue);
+void sceRegGetKeyValue(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", sceRegGetKeysNum);
+void sceRegGetKeysNum(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", sceRegGetKeys);
+void sceRegGetKeys(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", sceRegRemoveCategory);
+void sceRegRemoveCategory(void) {
+}
 
-INCLUDE_ASM("nonmatchings/pafmini_0E5F94", sceRegRemoveKey);
+void sceRegRemoveKey(void) {
+}
 #endif

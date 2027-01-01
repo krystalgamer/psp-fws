@@ -22,6 +22,7 @@ extern "C" s32 func_00102510(void *, void *);
 extern "C" float func_00100D54(char *);
 #endif
 
+#if FW_VERSION < 150 || FW_VERSION >= 200
 #if FW_VERSION < 282
 void func_000FEF54(struct Unk_func_000FEF54_0 *arg0) {
     func_000D0574((struct Unk_func_000D0574_0 *) ((struct PafMiconObj280 *) arg0)->unk1C);
@@ -30,6 +31,7 @@ void func_000FEF54(struct Unk_func_000FEF54_0 *arg0) {
 void func_000FEF54(struct Unk_func_000FEF54_0 *arg0) {
     func_000D0574(arg0->unk20);
 }
+#endif
 #endif
 
 void paf::MiconPointee::AddRef() {
@@ -70,6 +72,7 @@ extern "C" s32 func_000FF044(void) {
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000FF044);
 #endif
 
+#if FW_VERSION < 150 || FW_VERSION >= 200
 INCLUDE_RODATA("nonmatchings/paf_0FEF54", D_0019BB70);
 
 #if FW_VERSION < 200
@@ -83,6 +86,7 @@ INCLUDE_RODATA("nonmatchings/paf_0FEF54", D_00130148);
 INCLUDE_RODATA("nonmatchings/paf_0FEF54", D_0019BC08);
 
 INCLUDE_RODATA("nonmatchings/paf_0FEF54", D_0019BC18);
+#endif
 
 #if FW_VERSION < 200
 struct PhSRender_FF070 {

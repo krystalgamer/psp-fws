@@ -7,6 +7,50 @@
 #include "common.h"
 #include "paf_decls.h"
 
+#if FW_VERSION >= 150 && FW_VERSION < 200
+typedef s32 (*PhXmVf_150)(void *, s32, s32);
+
+extern "C" void func_000EFBEC(void *);
+
+extern "C" void func_000891FC(char *p);
+
+extern "C" void func_0008923C(char *p);
+
+s32 func_000E3190(s32 arg0, s32 arg1) {
+    s32 var_v0;
+
+    var_v0 = 1;
+    if (D_001A47C8 != arg1) {
+        var_v0 = func_000EFBA8(arg0, arg1);
+    }
+    return var_v0;
+}
+
+s32 func_000E31BC(void) {
+    return D_001A47C8;
+}
+
+const char *paf::PhItemSpin::WidgetType() {
+    return (const char *) D_001A47C8;
+}
+
+void func_000891FC(char *p) {
+    char buf[16];
+    func_000EFBEC(p);
+    *(void **)p = ((char*)&D_0019A3B8);
+    p[0x674] = 0;
+    ((void(*)(void *,void *))func_0008A1C8)(p + 0x678, buf);
+}
+
+void func_0008923C(char *p) {
+    char buf[16];
+    func_000EFBEC(p);
+    *(void **)p = ((char*)&D_0019A3B8);
+    p[0x674] = 0;
+    ((void(*)(void *,void *))func_0008A1C8)(p + 0x678, buf);
+}
+#endif
+
 #if FW_VERSION < 270
 Class_0019A3B8::~Class_0019A3B8() {
     func_000E1730((PafPtrArray *) ((u8 *) this + 0x678));
@@ -90,9 +134,11 @@ Class_0019A3B8_2::~Class_0019A3B8_2() {
 #include "paf_decls.h"
 #endif
 
+#if FW_VERSION < 150 || FW_VERSION >= 200
 INCLUDE_RODATA("nonmatchings/paf_0E3294", D_0019A2A0);
 
 INCLUDE_RODATA("nonmatchings/paf_0E3294", D_0019A2B0);
+#endif
 
 INCLUDE_RODATA("nonmatchings/paf_0E3294", D_0019A380);
 

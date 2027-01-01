@@ -47,4 +47,7 @@ void sceRegGetKeys(void) {
 
 void sceRegRemoveCategory(void) {
 }
+
+void sceRegRemoveKey(void) {
+}
 #endif
