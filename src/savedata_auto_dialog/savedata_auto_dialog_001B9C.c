@@ -151,7 +151,7 @@ extern "C" void func_00002320(paf::PhWidget *w, paf::PhTimer *t, int n, SuPageCt
     if (ctx == 0) {
         return;
     }
-    if (func_000064F0(ctx->pageMgr) != 0) {
+    if (func_000064F0((Class_0001F9F8 *) ctx->pageMgr) != 0) {
         goto idle;
     }
     if (++D_0002187C > 300) {

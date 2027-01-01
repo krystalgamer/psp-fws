@@ -5,12 +5,14 @@
 #include "common.h"
 #include "osk_plugin_decls.h"
 
+#if FW_VERSION < 150 || FW_VERSION >= 201
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 
 /* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+#endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150
 Str_000053AC::~Str_000053AC() {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -41,21 +43,21 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o) {
     this->ptr = o.ptr;
     AddRef();
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p) {
     this->ptr = p;
     AddRef();
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p) {
     if (this->ptr != p) {
         if (this->ptr != 0 && --this->ptr->refCount <= 0) {
@@ -103,22 +105,6 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
         this->ptr->refCount++;
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000068F4);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00006988);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00006990);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00006998);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000069A0);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000069A8);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000069B0);
 #endif
 
 #if FW_VERSION < 150
@@ -791,12 +777,70 @@ u32 func_00008210(OskEdit *o, s32 cur)
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00007B10);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00007B28);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* fill unk490[] (which of the seven character sets are selectable) from the allowed-input mask; 0 allows all of them
+   that the OSK language has: kana and full-width digits only in Japanese (0), hangul only in Korean (8) */
+extern "C" void func_00007B28(OskEdit *edit) {
+    for (s32 i = 0; i < 7; i++) {
+        edit->unk490[i] = 0;
+    }
+    u32 type = edit->unk434;
+    if (type == 0) {
+        if (edit->language_150 != 0) {
+            edit->unk490[0] = 0;
+            edit->unk490[1] = 0;
+            edit->unk490[3] = 0;
+            edit->unk490[5] = 0;
+        } else {
+            edit->unk490[0] = 1;
+            edit->unk490[1] = 1;
+            edit->unk490[3] = 1;
+            edit->unk490[5] = 1;
+        }
+        edit->unk490[4] = 1;
+        edit->unk490[6] = 1;
+        if (edit->language_150 == 8) {
+            edit->unk490[2] = 1;
+        } else {
+            edit->unk490[2] = 0;
+        }
+        return;
+    }
+    bool halfDigit = false;
+    bool fullDigit = false;
+    bool katakana = false;
+    bool hiragana = false;
+    hiragana = false;
+    bool fullLatin = false;
+    bool halfLatin = false;
+    if (type & 0x2) halfLatin = true;
+    if (type & 0x200) fullLatin = true;
+    if (type & 0x1) halfDigit = true;
+    if (type & 0x100) fullDigit = true;
+    if (type & 0x1000) hiragana = true;
+    if (type & 0x4000) katakana = true;
+    if (type & 0x8000) hiragana = true;     /* kanji are entered through the hiragana set */
+    halfLatin = (halfLatin | (type & 0xC)) != 0;
+    fullLatin = (fullLatin | (type & 0xC00)) != 0;
+    bool korean = (type & 0x30000) != 0;
+    if (edit->language_150 != 0) {
+        fullDigit = false;
+        hiragana = false;
+        katakana = false;
+    }
+    if (edit->language_150 != 8) korean = false;
+    if (!halfLatin && !fullLatin && !hiragana && !katakana && !halfDigit && !fullDigit && !korean) {
+        edit->unk490[6] = 1;
+    } else {
+        edit->unk490[3] = fullLatin;
+        edit->unk490[4] = halfLatin;
+        edit->unk490[2] = korean;
+        edit->unk490[0] = hiragana;
+        edit->unk490[1] = katakana;
+        edit->unk490[5] = fullDigit;
+        edit->unk490[6] = halfDigit;
+    }
+}
 #endif
 
 #if FW_VERSION < 150
@@ -2444,17 +2488,17 @@ s32 func_0000B1C0(OskEdit *o, s32 max) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 VWStr *func_000088B0(VWStr *s, u32 pos, u32 n) {
     u32 avail = s->len - pos;
     u32 cnt = n;
     if (avail < n) {
         cnt = avail;
     }
+    u32 rest = avail - cnt;
     u16 *p = osk_wstr_alloc(s->len - cnt + 1);
     s32 newlen = s->len - cnt;
     sce_paf_private_memcpy(p, s->buf, pos * 2);
-    u32 rest = avail - cnt;
     sce_paf_private_memcpy(p + pos, s->buf + pos + cnt, rest * 2);
     p[pos + rest] = 0;
     if (s->buf != (u16 *) &PRX_ZERO) {
@@ -2464,10 +2508,6 @@ VWStr *func_000088B0(VWStr *s, u32 pos, u32 n) {
     s->len = newlen;
     return s;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000088B0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

@@ -55,7 +55,7 @@ segments:
     subsegments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, osk_plugin]
-      - [0x6684, c, osk_plugin_0053AC]
+      - [0x6A20, c, osk_plugin_0053AC]
       - [0xAE9C, c, osk_plugin_009548]
       - [0xC078, c, osk_plugin_crtend]
       - [0xC0D0, c, osk_plugin___extendsfdf2]

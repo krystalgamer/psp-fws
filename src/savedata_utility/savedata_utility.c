@@ -271,8 +271,129 @@ void func_000001E4(paf::View *view) {
 }
 #endif
 
-#if FW_VERSION != 100 && FW_VERSION != 103
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/savedata_utility", func_000001E4);
+#endif
+
+#if FW_VERSION == 102
+extern "C" void func_000001E4(paf::View *view) {
+    D_000205AC = (paf::View *) view;
+    paf::View *sys = (paf::View *) paf::View::Find("system_plugin");
+    if (sys != 0) {
+        SuViewHooks *hooks = (SuViewHooks *) sys->GetInterface(1);
+        if (hooks != 0) {
+            hooks->unk1C(view);
+            hooks->unk20(view);
+        }
+    }
+    SuDlgParam *param;
+    {
+        paf::View::Argument arg = D_000205AC->GetArg("common_dialog_param");
+        param = (SuDlgParam *) (s32) arg;
+        SuMem_00000464 &s = *(SuMem_00000464 *) arg.str;
+        s.~SuMem_00000464();
+    }
+#if FW_VERSION >= 150
+    if (param->unk0 == 0x5DC) {
+        func_0000A108(1);
+    } else if (param->unk0 == 0x5C8) {
+        func_0000A108(0);
+    }
+#endif
+    if (param != 0 && param->mode >= 8) {
+        param->result = 0x80110300;
+    } else {
+        paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+        Class_000243B0 *dlg = new Class_000243B0();
+        D_000205B0 = (SuPageCtx *) dlg;
+        if (likely(dlg != 0)) {
+            if (dlg->vfunc08(view, param) == 0) goto fail;
+            view->SetEventHandler(D_00020478);
+            view->SetInterface(1, D_00020468);
+#if FW_VERSION == 102
+            if (func_000008C0(D_000205B0) == 2 || func_000008C0(D_000205B0) == 3) {
+                view->unkA8 = 0;
+            }
+#else
+            view->unkA8 = 0;
+#endif
+#if FW_VERSION >= 150
+            func_0000A230((SuStateObj *) D_000205B0->unk24);
+#endif
+            return;
+        }
+    fail:
+        s32 mode = param->mode;
+        if (mode == 2 || mode == 4) {
+            param->result = 0x8011030B;
+        } else if (mode == 3 || mode == 5) {
+            param->result = 0x8011038B;
+        } else if ((u32) (mode - 6) < 2) {
+            param->result = 0x8011034B;
+        }
+    }
+    D_000205B5 = 1;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
+extern "C" void func_000001E4(paf::View *view) {
+    D_000205AC = (paf::View *) view;
+    paf::View *sys = (paf::View *) paf::View::Find("system_plugin");
+    if (sys != 0) {
+        SuViewHooks *hooks = (SuViewHooks *) sys->GetInterface(1);
+        if (hooks != 0) {
+            hooks->unk1C(view);
+            hooks->unk20(view);
+        }
+    }
+    s32 raw;
+    {
+        paf::View::Argument arg = D_000205AC->GetArg("common_dialog_param");
+        raw = (s32) arg;
+        SuMem_00000464 &s = *(SuMem_00000464 *) arg.str;
+        s.~SuMem_00000464();
+    }
+        if (((SuDlgParam *) raw)->unk0 == 0x5DC) {
+            func_0000A108(1);
+        } else if (((SuDlgParam *) raw)->unk0 == 0x5C8) {
+            func_0000A108(0);
+        }
+    SuDlgParam *param = (SuDlgParam *) raw;
+    if (param != 0 && param->mode >= 8) {
+        param->result = 0x80110300;
+    } else {
+        paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+        Class_000243B0 *dlg = new Class_000243B0();
+        D_000205B0 = (SuPageCtx *) dlg;
+        if (likely(dlg != 0)) {
+            if (dlg->vfunc08(view, param) == 0) goto fail;
+            view->SetEventHandler(D_00020478);
+            view->SetInterface(1, D_00020468);
+#if FW_VERSION == 102
+            if (func_000008C0(D_000205B0) == 2 || func_000008C0(D_000205B0) == 3) {
+                view->unkA8 = 0;
+            }
+#else
+            view->unkA8 = 0;
+#endif
+#if FW_VERSION >= 150
+            func_0000A230((SuStateObj *) D_000205B0->unk24);
+#endif
+            return;
+        }
+    fail:
+        s32 mode = param->mode;
+        if (mode == 2 || mode == 4) {
+            param->result = 0x8011030B;
+        } else if (mode == 3 || mode == 5) {
+            param->result = 0x8011038B;
+        } else if ((u32) (mode - 6) < 2) {
+            param->result = 0x8011034B;
+        }
+    }
+    D_000205B5 = 1;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -569,9 +690,26 @@ s32 func_000008C0(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility", func_00000B14);
+#if FW_VERSION == 103
+extern "C" void func_00001C0C(SuPageCtx *arg0, u32 err);
 
+extern "C" void func_00000B14(SuPageCtx *arg0) {
+    bool on = true;
+    arg0->unk102_54 = on;
+    if (arg0->unk58 == on) {
+        arg0->unk102_54 = 0;
+        func_0000ADC4(arg0->jobMgr, (void (*)(void *, void *)) func_00001C0C, arg0, (void *) 0x8010300B);
+    }
+}
+#endif
+
+#if FW_VERSION == 102
+extern "C" void func_00000B14(SuPageCtx *arg0) {
+    arg0->unk102_54 = 1;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00001C0C(SuPageCtx *arg0, u32 err);
 
 extern "C" void func_00000914(SuPageCtx *arg0) {

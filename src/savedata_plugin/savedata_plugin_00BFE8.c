@@ -482,7 +482,57 @@ extern "C" s32 func_0000F518(s32 job) {
     }
     return Job_isCanceled(job) != 0;
 }
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00BFE8", func_0000CC00);
 #endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
+    func_0000F298((Class_00022578 *) this, idx, 1);
+    if (p == 0) {
+        return;
+    }
+    if (p->unk53) {
+        return;
+    }
+    if (p->unk51 != 0) {
+        return;
+    }
+    if (func_0000CA78((SuStateObj *)(this)) != 0) {
+        return;
+    }
+    if (q != 0) {
+        void *w;
+        this->owner = p;
+        this->item = q;
+        func_0000C9A4((SuStateObj *)(this), 2);
+        w = p->jobMgr;
+        this->jobId = Job_Start(0, (M2C_UNK *) ((void ( *)()) func_0000CD7C), this, -1, -1, (M2C_UNK *) ((s32 ( *)(int)) func_0000CDFC));
+        func_0000E500(w, this->jobId);
+        func_0000E554((struct SdMgrE554 *)this->owner->jobMgr, this->jobId, 2);
+    }
+}
+#endif
+
+#if FW_VERSION == 102
+void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
+    func_0000F298((Class_00022578 *) ((this)), idx, 1);
+    if (func_0000CA78((SuStateObj *)(this)) != 0) {
+        return;
+    }
+    if (p->unk51 != 0) {
+        return;
+    }
+    if (p == 0) {
+        return;
+    }
+    if (q != 0) {
+        void *w;
+        this->owner = p;
+        this->item = q;
+        func_0000C9A4((SuStateObj *)(this), 2);
+        w = p->jobMgr;
+        this->jobId = Job_Start(0, (M2C_UNK *) ((void (*)()) func_0000CD7C), (s32) this, -1, -1, (M2C_UNK *) ((s32 (*)(s32)) func_0000CDFC));
+        func_0000E500(w, this->jobId);
+        func_0000E554((struct SdMgrE554 *)this->owner->jobMgr, this->jobId, 2);
+    }
+}
+#endif

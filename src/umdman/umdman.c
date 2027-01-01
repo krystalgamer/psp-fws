@@ -2375,7 +2375,42 @@ void func_00001BE4(s32 arg0) {
     D_00011014 = arg0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman", func_00001BF0);
+s32 func_00001BF0(SceUmdDrive *drive, u32 limit) {
+    SceUmdAccessLimitParam param;
+    s32 alarm;
+    s32 ret;
+
+    if (drive == NULL)
+        return 0x80010016;
+    if (sceAtaIsDvdDrive() != 0)
+        return 0;
+    param.unk6 = 1;
+    param.limit = limit;
+    param.unk7 = 0;
+    param.unk4 = 0;
+    alarm = sceUmdManSetAlarm(20000000);
+    for (;;) {
+        if (sceUmdManMediaPresent(0) == 0) {
+            sceAtaWaitBusBusyIE();
+            (void)*(volatile u8 *)0xBD70000E;
+            ret = 0x802110A0;
+            sceAtaDoSoftResetBit();
+            break;
+        }
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            ret = 0x8001006E;
+            break;
+        }
+        ret = sceUmdExecSetAccessLimitCmd(drive, (u8 *)&param);
+        if (ret == 0)
+            break;
+        if (ret == 0x8021100F)
+            sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        sceKernelDelayThread(500);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

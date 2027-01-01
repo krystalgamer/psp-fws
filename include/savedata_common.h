@@ -84,7 +84,7 @@ typedef struct SdSaveEntry {
     u32 nameCap;
     s32 state;
 #if FW_VERSION == 102
-    u8 pad14_102[0x10];
+    u8 date14[0x10];            /* a paf::DateTime: the directory's modification date */
 #endif
     u16 title[0x80];
     s32 titleLen;

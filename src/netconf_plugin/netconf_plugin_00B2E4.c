@@ -697,7 +697,22 @@ void func_0000C02C(NetconfPage *page)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000C02C);
+void func_0000C02C(NetconfPage *page)
+{
+    paf::PhWidget *root;
+    VWStrLocal msg;
+
+#if FW_VERSION >= 150
+    func_00004BF8(&msg.str, D_00014418);
+    root = page->root;
+    sceVshCommonGui_1A6F3382(root, &msg.str, 2, (void (*)(void)) func_0000C05C(), 7, 1, 0);
+#else
+    func_00004BF8(&msg.str, D_00013ED0);
+    root = page->root;
+    sceVshCommonGui_1A6F3382(root, &msg.str, 2, (void (*)(void)) func_0000BC30(), 7, 1, 0);
+#endif
+    func_00002C90(2);
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)

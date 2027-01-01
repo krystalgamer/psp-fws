@@ -317,7 +317,74 @@ s32 func_00009840(SceUmdDrive *drive, u8 *param, s32 stat) {
     sceUmdManCancelAlarm(alarm);
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+s32 func_00009840(SceUmdDrive *drive, void *startStop, s32 event) {
+    SceUmdEventCmd param;
+    u8 status[8];
+    s32 alarm;
+    s32 ret;
+
+    if (drive == NULL || startStop == NULL)
+        return 0x80010016;
+    alarm = sceUmdManSetAlarm(10000000);
+    for (;;) {
+        if (sceUmdManMediaPresent(0) == 0) {
+            sceAtaWaitBusBusyIE();
+            (void)*(volatile u8 *)0xBD70000E;
+            sceAtaDoSoftResetBit();
+            sceUmdManCancelAlarm(alarm);
+            return 0x80210003;
+        }
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            (void)*(volatile u8 *)0xBD70000E;
+            sceAtaDoSoftResetBit();
+            alarm = sceUmdManSetAlarm(10000000);
+        }
+        ret = sceUmdExecStartStopUnitCmd(drive, startStop);
+        if (ret == 0)
+            break;
+        if (ret == 0x8021100F) {
+            sceKernelDelayThread(5000);
+            sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        }
+        sceKernelDelayThread(30000);
+    }
+    sceUmdManCancelAlarm(alarm);
+    param.unk3 = 1;
+    param.len = 8;
+    param.unk2 = 4;
+    alarm = sceUmdManSetAlarm(15000000);
+    for (;;) {
+        if (sceUmdManMediaPresent(0) == 0) {
+            sceAtaWaitBusBusyIE();
+            (void)*(volatile u8 *)0xBD70000E;
+            ret = 0x80210003;
+            sceAtaDoSoftResetBit();
+            break;
+        }
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            (void)*(volatile u8 *)0xBD70000E;
+            sceAtaDoSoftResetBit();
+            alarm = sceUmdManSetAlarm(10000000);
+        }
+        ret = sceUmdExecGetEventStatusCmd(drive, (u16 *)&param, status);
+        if (ret == 0) {
+            if ((status[4] & 0xF) == 1 && status[5] == event)
+                break;
+        } else if (ret == 0x8021100F) {
+            sceKernelDelayThread(5000);
+            sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        }
+        sceKernelDelayThread(10000);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman_lpn", func_00009840);
 #endif
 
