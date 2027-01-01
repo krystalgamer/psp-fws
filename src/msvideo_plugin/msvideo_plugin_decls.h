@@ -3555,21 +3555,23 @@ struct Unk_D_000663E8 {
     s32 unk20;
     s32 unk24;
     MsvXmList *list28;
-    MsvZoomCtrl *zoom2C;
+    s32 selected;   /* title to play next */
     s32 unk30;
     u8 flag34;
     u8 pad35[0xE];
     u8 unk43;
 #ifdef __cplusplus
-    u8 pad44[0x14];
+    u8 pad44[0xC];
+    struct PageItemEFE4 *sub50;
+    struct PageItemEFE4 *sub54;
     bool m58;
 #if FW_VERSION >= 150 && FW_VERSION < 201
     u8 m59;
-    u8 pad5A;
+    bool m5A;        /* the setting of Framework::unk8C before */
     u8 m5B;
 #else
     bool m59;
-    u8 pad5A;
+    bool m5A;
     bool m5B;
 #endif
     u8 unk5C;
@@ -3592,7 +3594,7 @@ struct Unk_D_000663E8 {
     u8 pad44[0x158];
     s32 unk19C;
 #endif
-    u8 pad1A0[4];
+    s32 shadowStyle;            /* of PhAppear::ShadowRender before the movie */
     s32 unk1A4;
     s32 unk1A8;
     MsvZoomCtrl *zoom1AC;
@@ -7216,7 +7218,7 @@ s32 func_000030BC(MsvPlayerCtrl *arg0, s32 *arg1);
 extern s32 D_00081288;            /* number of video samples of the open movie */
 #endif
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern s32 D_0004CF1C;            /* position saved for the next start, -1 = none */
+extern long D_0004CF1C;           /* position saved for the next start, -1 = none */
 s32 func_00003880(void *arg0, s32 *out);
 #endif
 #if FW_VERSION < 201
@@ -7260,7 +7262,11 @@ void func_00003E88(struct Unk_func_00003E88_0 *arg0);
 u8 func_00003E90(MsvPlayerCtrl *arg0);
 void func_00003E94(struct Unk_func_00003E94_0 *arg0);
 void func_00003E9C(VideoStateObj *arg0);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void func_00003EFC(struct S_3EFC *obj);
+#else
 s32 func_00003EFC(struct S_3EFC *obj);
+#endif
 void func_00003F70(MsvPlayerCtrl *arg0);
 s32 func_00003F78(VideoStateObj *arg0);
 s32 func_00003FC4(s32 arg0, s32 arg1);
@@ -7331,7 +7337,7 @@ void func_000055AC(VideoStateObj *arg0, u32 arg1, s32 arg2);
 s32 func_00005648(s32 a);
 s32 func_00005684(s32 a);
 s32 func_000056C0(s32 a);
-s32 func_000056F8(s32 a);
+void func_000056F8(s32 a);
 s32 func_00005730(s32 arg0, s32 arg1);
 void func_00005758(struct Unk_func_00005758_0 *arg0);
 void func_00005778(struct Unk_func_00005778_0 *arg0);
@@ -7471,7 +7477,12 @@ s32 func_0000C9E8(s32, s32);
 #endif
 s32 func_0000D194(s32 arg0);
 void func_0000D2A4(void);
-void func_0000D344(struct Unk_D_000663E8 *arg0, s32 arg1);
+/* the part of the player page that func_0000D344 uses */
+struct PageD344 {
+    u8 pad00[0x2C];
+    MsvZoomCtrl *zoom;
+};
+void func_0000D344(struct PageD344 *arg0, s32 arg1);
 void func_0000D428(s32 *arg0, s32 *arg1);
 M2C_UNK func_0000D504(s32);
 M2C_UNK func_0000D59C(struct ObjD59C *obj);
@@ -7597,7 +7608,8 @@ s32 func_000121CC(s32 arg0);
 s32 func_00012274(struct Obj12274 *o, u32 *out);
 s32 func_00012288(s32, s32, s32);
 s32 func_0001234C(s32 arg0);
-s32 func_00012380(s32, s32);
+struct Player12380;
+s32 func_00012380(struct Player12380 *o, s32 *out);
 s32 func_00012524(s32 arg0);
 s32 func_0001252C(s32 arg0, s32 arg1, s8 arg2);
 s32 func_00012534(s32 arg0);
@@ -7805,7 +7817,8 @@ s32 func_00013F98(s32, s32);
 s32 func_00013F98_v150(s32, s32);
 s32 func_00013FA0(s32, s32);
 s32 func_00013FA8(s32, s32);
-void func_00013FB0(u8 *o);
+struct Page13FB0;
+void func_00013FB0(struct Page13FB0 *o);
 s32 func_00014000(struct Unk_vt_func_00014000_arg0 **arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_00014074(struct Unk_vt_func_00014074_arg0 **arg0, M2C_UNK arg1, M2C_UNK arg2);
 struct Obj134E8;
@@ -10364,10 +10377,10 @@ struct PageItemEFE4 {
     virtual s32 v9(); /* +0x24 */
     virtual void v10(); /* +0x28 */
     u8 pad4[0xC];
-    u8 unk10;
+    bool unk10;
     u8 pad11[3];
     u8 *unk14;
-    u8 m18;
+    bool m18;
     u8 pad19[3];
     s32 layer;
     u8 IsVisible() {
@@ -10375,6 +10388,10 @@ struct PageItemEFE4 {
         return unk14 ? unk14[0x1FE] : unk10;
     }
     PageItemEFE4 *Method_EFE4();
+    /* shows the page and, if no page lies above it, gives it the focus */
+    void Show();
+    void Reopen();
+    void Refocus();
 };
 #endif
 

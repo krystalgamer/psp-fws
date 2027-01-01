@@ -442,10 +442,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_000056C0);
 #endif
 
 #if FW_VERSION < 201
-s32 func_000056F8(s32 a) {
+void func_000056F8(s32 a) {
     s32 o = *(s32 *)(a + 8);
     if (o) {
-        return ((s32 (*)(s32))(*(s32 **)o)[0xE8 / 4])(o);
+        ((s32 (*)(s32))(*(s32 **)o)[0xE8 / 4])(o);
     }
 }
 #endif
@@ -765,7 +765,7 @@ extern "C" void func_00005A70(Obj5A70 *obj) {
     if (list == NULL) {
         return;
     }
-    s32 idx = (s32) g->zoom2C;
+    s32 idx = g->selected;
     func_00018EF0(list, idx, &info);
     if (obj->f20 != NULL) {
         const u16 *title = (idx >= 0 && idx < list->vec.count) ? list->vec[idx].f4 : NULL;
@@ -1066,7 +1066,7 @@ extern "C" void func_00006080(MsvPageCtl *obj) {
     Unk_D_000663E8 *g = D_000663E8;
     if (g == 0) return;
     func_0000D820((O0D820 *)g, 0.5f);
-    s32 idx = (s32) g->zoom2C;
+    s32 idx = g->selected;
     if (idx < 0) return;
     void *p = (void *) g->unk24;
     if (p == 0) return;
