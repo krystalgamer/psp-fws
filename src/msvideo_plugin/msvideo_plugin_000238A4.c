@@ -703,7 +703,31 @@ extern "C" s32 func_00024810(char *a0, s32 *a1) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000238A4", func_00024810);
+struct AvcHolder24810 {
+    u8 pad00[0x50];
+    u8 opened;
+    u8 pad51[0x93];
+    void *decoder;
+};
+extern "C" s32 func_00024810(AvcHolder24810 *o, s32 *left) {
+    s32 r = 0;
+    s32 out = 0;
+    if (o->opened) {
+        void *h = o->decoder;
+        /* both arms store the count: reproduces the original source */
+        if (h != 0 && (r = sceMpegAvcDecodeStop((s32) h, 0, 0, &out)) != 0) {
+            r = 0x302;
+            if (left != 0) {
+                *left = out;
+            }
+        } else {
+            if (left != 0) {
+                *left = out;
+            }
+        }
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 201

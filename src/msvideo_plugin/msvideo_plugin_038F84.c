@@ -1063,15 +1063,15 @@ s32 VideoStateObj::SeekStream(u32 off) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0003A1CC);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_038F84", func_0003A288);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_0003A288(u8 *dst, u8 *src, s32 len_) {
-    u32 len = (u32) len_;
     u8 *d = dst;
     u8 *s = src;
+    u32 len = (u32) len_;
     if (src == dst) {
         return;
     }
