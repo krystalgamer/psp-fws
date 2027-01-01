@@ -1414,11 +1414,7 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
     case 7:
         func_00000480();
         if (playing == 0) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
-            ((void (*)(s32, s32)) func_00003238)(m20, 0);
-#else
             func_00003238(m20);
-#endif
         } else {
             func_00003194(m20);
         }
@@ -1435,11 +1431,7 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
         break;
     case 5:
     case 6:
-#if FW_VERSION >= 150 && FW_VERSION < 201
-        func_00001980(1);
-#else
         func_000014C0(1);
-#endif
         break;
     case 0x1A:
         func_00000480();
@@ -1451,12 +1443,10 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
         func_00000480();
         func_000004F8();
         break;
-#if FW_VERSION < 150
     case 0x1E:
         func_00000480();
         func_0000464C(m20);
         break;
-#endif
     default:
         ev->w4 = (ev->w4 & 0xFFF0FFFFu) | 0x40000u;
         break;
@@ -1498,11 +1488,7 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
     case 7:
         func_00000480();
         if (playing == 0) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
             ((void (*)(s32, s32)) func_000039B4)(m20, 0);
-#else
-            func_000039B4(m20);
-#endif
         } else {
             func_000038B0(m20);
         }
@@ -1583,11 +1569,7 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
     case 7:
         func_00000480();
         if (playing == 0) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
             ((void (*)(s32, s32)) func_00003AA0)(m20, 0);
-#else
-            func_00003AA0(m20);
-#endif
         } else {
             func_0000399C(m20);
         }
@@ -1604,11 +1586,7 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
         break;
     case 5:
     case 6:
-#if FW_VERSION >= 150 && FW_VERSION < 201
         func_00001980(1);
-#else
-        func_000014C0(1);
-#endif
         break;
     case 0x1A:
         func_00000480();
@@ -1620,12 +1598,6 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
         func_00000480();
         func_000004F8();
         break;
-#if FW_VERSION < 150
-    case 0x1E:
-        func_00000480();
-        func_0000464C(m20);
-        break;
-#endif
     default:
         ev->w4 = (ev->w4 & 0xFFF0FFFFu) | 0x40000u;
         break;
@@ -1674,11 +1646,7 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
     case 7:
         func_00000480();
         if (playing == 0) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
             ((void (*)(s32, s32)) func_00003AA0)(m20, 0);
-#else
-            func_00003AA0(m20);
-#endif
         } else {
             func_0000399C(m20);
         }
@@ -1695,11 +1663,7 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
         break;
     case 5:
     case 6:
-#if FW_VERSION >= 150 && FW_VERSION < 201
         func_00001980(1);
-#else
-        func_000014C0(1);
-#endif
         break;
     case 0x1A:
         func_00000480();
@@ -1711,12 +1675,6 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
         func_00000480();
         func_000004F8();
         break;
-#if FW_VERSION < 150
-    case 0x1E:
-        func_00000480();
-        func_0000464C(m20);
-        break;
-#endif
     default:
         ev->w4 = (ev->w4 & 0xFFF0FFFFu) | 0x40000u;
         break;
@@ -1762,11 +1720,7 @@ extern "C" void func_0000F9D4(void *a0, EvF9D4 *ev) {
             }
         } else if (t == 5) {
             if (D_000663F8->flag38 != 0) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
-                ((void (*)(s32, s32)) func_00003238)(m20, 0);
-#else
                 func_00003238(m20);
-#endif
             }
         }
         D_000663F8->flag36 = 0;
@@ -1798,11 +1752,7 @@ extern "C" void func_0000F9D4(void *a0, EvF9D4 *ev) {
             }
         } else if (t == 5) {
             if (D_000663F8->flag38 != 0) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
                 ((void (*)(s32, s32)) func_000039B4)(m20, 0);
-#else
-                func_000039B4(m20);
-#endif
             }
         }
         D_000663F8->flag36 = 0;
@@ -1834,11 +1784,7 @@ extern "C" void func_0000F9D4(void *a0, EvF9D4 *ev) {
             }
         } else if (t == 5) {
             if (D_000663F8->flag38 != 0) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
                 ((void (*)(s32, s32)) func_00003AA0)(m20, 0);
-#else
-                func_00003AA0(m20);
-#endif
             }
         }
         D_000663F8->flag36 = 0;
@@ -3718,12 +3664,6 @@ extern "C" s32 func_00041F88_h(void *, s32);
 
 s32 PlayObj10E3C::StartPlayAt(s32 title, s32 pos, s32 startMode, s32 playMode, S40 param) {
     PlayObj10E3C *self = this;
-#if FW_VERSION >= 150
-    if ((u32)(func_00028D54(self->v76c) - 6) < 2) {
-        sce_paf_private_printf((M2C_UNK *)"[CMD:play] Error demux state unavailable\n");
-        return 5;
-    }
-#endif
     self->bA28 = 1;
     self->wA2C = 0;
     if (title == 0) {
@@ -4298,14 +4238,8 @@ extern "C" s32 func_00020064(s32, s32);
 
 extern "C" s32 func_0001121C(struct ChapterSelf1121C *obj) {
     s32 ret = 0x101;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    obj->bA28 = 1;
-#endif
     ChapterSub1121C *sub = &obj->f40;
     s32 state = sub->f60;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    obj->wA2C = 0;
-#endif
     if (state != 3) {
         u32 title, chap, curTime, chapTime;
         ret = func_00020064((s32) sub, (s32) &title);
@@ -4387,14 +4321,10 @@ struct SelfF630 {
 
 extern "C" s32 func_0001121C(struct ChapterSelf1121C *obj) {
     s32 ret = 0x101;
-#if FW_VERSION >= 103 && FW_VERSION < 201
     obj->bA28 = 1;
-#endif
     ChapterSub1121C *sub = &obj->f40;
     s32 state = sub->f60;
-#if FW_VERSION >= 103 && FW_VERSION < 201
     obj->wA2C = 0;
-#endif
     if (state != 3) {
         u32 title, chap, curTime, chapTime;
         ret = func_00020064((s32) sub, (s32) &title);
@@ -4848,12 +4778,10 @@ extern "C" s32 func_000202E0(void *, s32);
 
 s32 PlayObj10E3C::StartPlayAt(s32 title, s32 pos, s32 startMode, s32 playMode, S40 param) {
     PlayObj10E3C *self = this;
-#if FW_VERSION >= 150
     if ((u32)(func_00028D54(self->v76c) - 6) < 2) {
         sce_paf_private_printf((M2C_UNK *)"[CMD:play] Error demux state unavailable\n");
         return 5;
     }
-#endif
     self->bA28 = 1;
     self->wA2C = 0;
     if (title == 0) {
@@ -4988,12 +4916,10 @@ extern "C" s32 func_000202E0(void *, s32);
 
 s32 PlayObj10E3C::StartPlayAt(s32 title, s32 pos, s32 startMode, s32 playMode, S40 param) {
     PlayObj10E3C *self = this;
-#if FW_VERSION >= 150
     if ((u32)(func_00028D54(self->v76c) - 6) < 2) {
         sce_paf_private_printf((M2C_UNK *)"[CMD:play] Error demux state unavailable\n");
         return 5;
     }
-#endif
     self->bA28 = 1;
     self->wA2C = 0;
     if (title == 0) {
@@ -5410,14 +5336,10 @@ struct SelfF630 {
 
 extern "C" s32 func_00012F14(struct ChapterSelf1121C *obj) {
     s32 ret = 0x101;
-#if FW_VERSION >= 103 && FW_VERSION < 201
     obj->bA28 = 1;
-#endif
     ChapterSub1121C *sub = &obj->f40;
     s32 state = sub->f60;
-#if FW_VERSION >= 103 && FW_VERSION < 201
     obj->wA2C = 0;
-#endif
     if (state != 3) {
         u32 title, chap, curTime, chapTime;
         ret = func_00020064((s32) sub, (s32) &title);
@@ -5466,10 +5388,8 @@ extern "C" s32 func_000130A0(struct ChapterSelf1121C *obj) {
     s32 ret = 0x102;
     ChapterSub1121C *sub = &obj->f40;
     s32 state = sub->f60;
-#if FW_VERSION >= 103 && FW_VERSION < 201
     obj->bA28 = true;
     obj->wA2C = 0;
-#endif
     if (state != 3) {
         u32 title, chap;
         ret = func_00020064((s32) sub, (s32) &title);
@@ -5783,12 +5703,6 @@ extern "C" s32 func_00012D34(struct Obj117C4 *obj, s32 mode, s32 speed) {
     Tbl4_15CE8 tbl = D_000630EC;
     s32 curMode, curSpeed;
     s32 ret = 0;
-#if FW_VERSION >= 150
-    if ((u32)(func_00028D54(obj->f76C) - 6) < 2) {
-        sce_paf_private_printf((M2C_UNK *)"[CMD:setSpeed] Error demux state unavailable\n");
-        return 5;
-    }
-#endif
     if (func_0001452C((Obj134E8 *)obj, mode) == 0) {
         return 8;
     }
@@ -5898,12 +5812,10 @@ extern "C" s32 func_00013598(struct Obj117C4 *obj, s32 mode, s32 speed) {
     Tbl4_15CE8 tbl = D_000630EC;
     s32 curMode, curSpeed;
     s32 ret = 0;
-#if FW_VERSION >= 150
     if ((u32)(func_00028D54(obj->f76C) - 6) < 2) {
         sce_paf_private_printf((M2C_UNK *)"[CMD:setSpeed] Error demux state unavailable\n");
         return 5;
     }
-#endif
     if (func_0001452C((Obj134E8 *)obj, mode) == 0) {
         return 8;
     }

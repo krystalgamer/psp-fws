@@ -530,11 +530,7 @@ struct O30DC4 { u8 pad[4]; S30DC4 *slots; s32 st; };
 
 extern "C" s32 func_00030DC4(O30DC4 *o, s32 a, s32 b, s32 c, s32 d) {
     S30DC4 *p = o->slots;
-#if FW_VERSION >= 103
     S30DC4 *end = p + 5;
-#else
-    S30DC4 *end = p + 8;
-#endif
     for (; p < end; p++) {
         if (p->d == 0) {
             p->b = b;
@@ -563,11 +559,7 @@ struct O30DC4 { u8 pad[4]; S30DC4 *slots; s32 st; };
 
 extern "C" s32 func_00030DC4(O30DC4 *o, s32 a, s32 b, s32 c, s32 d) {
     S30DC4 *p = o->slots;
-#if FW_VERSION >= 103
     S30DC4 *end = p + 5;
-#else
-    S30DC4 *end = p + 8;
-#endif
     for (; p < end; p++) {
         if (p->d == 0) {
             p->b = b;
@@ -596,11 +588,7 @@ struct O30DC4 { u8 pad[4]; S30DC4 *slots; s32 st; };
 
 extern "C" s32 func_00030DC4(O30DC4 *o, s32 a, s32 b, s32 c, s32 d) {
     S30DC4 *p = o->slots;
-#if FW_VERSION >= 103
     S30DC4 *end = p + 5;
-#else
-    S30DC4 *end = p + 8;
-#endif
     for (; p < end; p++) {
         if (p->d == 0) {
             p->b = b;
@@ -654,11 +642,7 @@ extern "C" s32 func_00018BB0(s32, s32, s32);
 
 extern "C" s32 func_00030E34(struct Self30E34 *obj) {
     Ent30E34 *p = obj->f04;
-#if FW_VERSION >= 103
     Ent30E34 *end = p + 5;
-#else
-    Ent30E34 *end = p + 8;
-#endif
     if (!obj->f0C) {
         func_00030FE8((Item30FE8 *)p);
     }
@@ -710,11 +694,7 @@ extern "C" s32 func_00018BB0(s32, s32, s32);
 
 extern "C" s32 func_00030E34(struct Self30E34 *obj) {
     Ent30E34 *p = obj->f04;
-#if FW_VERSION >= 103
     Ent30E34 *end = p + 5;
-#else
-    Ent30E34 *end = p + 8;
-#endif
     if (!obj->f0C) {
         func_00030FE8((Item30FE8 *)p);
     }
@@ -766,11 +746,7 @@ extern "C" s32 func_00018BB0(s32, s32, s32);
 
 extern "C" s32 func_00030E34(struct Self30E34 *obj) {
     Ent30E34 *p = obj->f04;
-#if FW_VERSION >= 103
     Ent30E34 *end = p + 5;
-#else
-    Ent30E34 *end = p + 8;
-#endif
     if (!obj->f0C) {
         func_00030FE8((Item30FE8 *)p);
     }
@@ -1036,12 +1012,8 @@ s32 func_000266CC(MsvPafWorker *arg0) {
     return 0;
 }
 
-#if FW_VERSION < 201
 s32 func_000266EC(void *arg0, void *arg1) {
     (void) arg1;
-#else
-s32 func_000266EC(void *arg0) {
-#endif
     func_00030B34(((MsvPafWorker *)arg0)->unkBase0);
     return 0;
 }
@@ -1207,11 +1179,7 @@ struct O30DC4 { u8 pad[4]; S30DC4 *slots; s32 st; };
 
 extern "C" s32 func_00030DC4(O30DC4 *o, s32 a, s32 b, s32 c, s32 d) {
     S30DC4 *p = o->slots;
-#if FW_VERSION >= 103
-    S30DC4 *end = p + 5;
-#else
     S30DC4 *end = p + 8;
-#endif
     for (; p < end; p++) {
         if (p->d == 0) {
             p->b = b;
@@ -1252,11 +1220,7 @@ extern "C" s32 func_00018BB0(s32, s32, s32);
 
 extern "C" s32 func_00030E34(struct Self30E34 *obj) {
     Ent30E34 *p = obj->f04;
-#if FW_VERSION >= 103
-    Ent30E34 *end = p + 5;
-#else
     Ent30E34 *end = p + 8;
-#endif
     if (!obj->f0C) {
         func_00030FE8((Item30FE8 *)p);
     }

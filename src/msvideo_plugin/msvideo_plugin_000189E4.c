@@ -257,11 +257,6 @@ void Obj18D88::Method_18D88(s32 idx) {
     if (this->f1C != 0) {
         func_000414B8(this->f1C, item);
     }
-#if FW_VERSION >= 150 && FW_VERSION < 201
-    if (this->vec[idx].b != 0) {
-        operator delete[]((void *)this->vec[idx].b);
-    }
-#endif
     Iter18D88 it = this->vec.begin();
     for (s32 i = idx; i > 0; i--) {
         ++it;
@@ -288,11 +283,9 @@ void Obj18D88::Method_18D88(s32 idx) {
     if (this->f1C != 0) {
         func_000414B8(this->f1C, item);
     }
-#if FW_VERSION >= 150 && FW_VERSION < 201
     if (this->vec[idx].b != 0) {
         operator delete[]((void *)this->vec[idx].b);
     }
-#endif
     Iter18D88 it = this->vec.begin();
     for (s32 i = idx; i > 0; i--) {
         ++it;
@@ -1606,20 +1599,12 @@ void Obj204D0::Method_204D0() {
             }
         }
         if (st != 0 && this->cb340 != 0) {
-#if FW_VERSION >= 103
-            this->cb340(st, this->user344);
-#else
             this->cb340(st == 2);
-#endif
         }
     }
 }
 
-#if FW_VERSION == 100
 void func_0001AA28(VecHeader *arg0, void *arg1) {
-#else
-void func_0001AA28(VecHeader *arg0) {
-#endif
     arg0->data = 0;
     arg0->count = 0;
     arg0->capacity = 0;
@@ -1643,11 +1628,7 @@ void Obj204D0::Method_204D0() {
             }
         }
         if (st != 0 && this->cb340 != 0) {
-#if FW_VERSION >= 103
             this->cb340(st, this->user344);
-#else
-            this->cb340(st == 2);
-#endif
         }
     }
 }
@@ -1670,11 +1651,7 @@ void Obj204D0::Method_204D0() {
             }
         }
         if (st != 0 && this->cb340 != 0) {
-#if FW_VERSION >= 103
             this->cb340(st, this->user344);
-#else
-            this->cb340(st == 2);
-#endif
         }
     }
 }
@@ -1849,10 +1826,8 @@ void Obj1AD68::Method_1AD68(s32 arg1) {
     self->unk599 = 0;
     func_00002868(&self->rc4D8, 0);
     func_0001B7A4((MsvMovieRenderer *)self);
-#if FW_VERSION >= 150
     /* a counter imported from paf */
     (*(s32 *)&PRX_ZERO)++;
-#endif
     void *lockSurf = operator new(0x78);
     new (lockSurf) paf::Surface(0x1E0, 0x110, (ImageMode)3, (ImageOrder)1, true, 1, 0, 0);
     func_0000E7B0((s32)&self->rc594, (s32)lockSurf);
@@ -2335,22 +2310,11 @@ void MsvMovieRenderer::Method_1C260() {
     paf::SurfaceRCPtr<paf::Surface> rc(cam->surface);
     if (rc.ptr != 0) {
         paf::Surface *dst = back.ptr;
-#if FW_VERSION >= 103
-        if (dst != 0) {
-            if (widget->metaAlpha == 1.0f) {
-                s32 page = rc.ptr->GetActivePage((paf::Surface::PageMode)1);
-                dst->Copy(0, rc, page);
-                backStale = 0;
-            }
-            backValid = 1;
-        }
-#else
         if (dst != 0 && widget->metaAlpha == 1.0f) {
             s32 page = rc.ptr->GetActivePage((paf::Surface::PageMode)1);
             dst->Copy(0, rc, page);
             backValid = 1;
         }
-#endif
     }
 }
 #endif
@@ -2390,7 +2354,6 @@ void MsvMovieRenderer::Method_1C260() {
     paf::SurfaceRCPtr<paf::Surface> rc(cam->surface);
     if (rc.ptr != 0) {
         paf::Surface *dst = back.ptr;
-#if FW_VERSION >= 103
         if (dst != 0) {
             if (widget->metaAlpha == 1.0f) {
                 s32 page = rc.ptr->GetActivePage((paf::Surface::PageMode)1);
@@ -2399,13 +2362,6 @@ void MsvMovieRenderer::Method_1C260() {
             }
             backValid = 1;
         }
-#else
-        if (dst != 0 && widget->metaAlpha == 1.0f) {
-            s32 page = rc.ptr->GetActivePage((paf::Surface::PageMode)1);
-            dst->Copy(0, rc, page);
-            backValid = 1;
-        }
-#endif
     }
 }
 
@@ -2740,14 +2696,8 @@ extern "C" void func_00024054(s32 *a0, s32 a1, s32 a2, s32 a3) {
     func_00025184(a0 + 7, a2);
     a0[6] = a1;
     a0[4] = (s32)operator new[](a1 * 16);
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    a0[9] = a3;
-    a0[1] = 0;
-    a0[5] = 0;
-#else
     a0[5] = 0;
     a0[1] = 0;
-#endif
 }
 #endif
 
@@ -2764,14 +2714,9 @@ extern "C" void func_00024054(s32 *a0, s32 a1, s32 a2, s32 a3) {
     func_00025184(a0 + 7, a2);
     a0[6] = a1;
     a0[4] = (s32)operator new[](a1 * 16);
-#if FW_VERSION >= 103 && FW_VERSION < 201
     a0[9] = a3;
     a0[1] = 0;
     a0[5] = 0;
-#else
-    a0[5] = 0;
-    a0[1] = 0;
-#endif
 }
 #endif
 

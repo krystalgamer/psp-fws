@@ -656,9 +656,7 @@ public:
     PSJSValInit v34;
     PSJSValInit v38;
     PSJSValInit v3C;
-#if FW_VERSION >= 103
     PSJSValInit v40;
-#endif
     Class_00041460(CtxHolder8290 *a1, Arg2_8290 *a2, s32 a3, s32 a4);
 };
 
@@ -671,9 +669,7 @@ Class_00041460::Class_00041460(CtxHolder8290 *a1, Arg2_8290 *a2, s32 a3, s32 a4)
     v34 = PSJSValueImpl::NewFromPool(a1->ctx);
     v38 = PSJSValueImpl::NewFromPool(a1->ctx);
     v3C = PSJSValueImpl::NewFromPool(a1->ctx);
-#if FW_VERSION >= 103
     v40 = PSJSValueImpl::NewFromPool(a1->ctx);
-#endif
 }
 #endif
 
@@ -948,9 +944,6 @@ public:
     PSJSValInit v34;
     PSJSValInit v38;
     PSJSValInit v3C;
-#if FW_VERSION >= 103
-    PSJSValInit v40;
-#endif
     Class_00041460(CtxHolder8290 *a1, Arg2_8290 *a2, s32 a3, s32 a4);
 };
 
@@ -963,9 +956,6 @@ Class_00041460::Class_00041460(CtxHolder8290 *a1, Arg2_8290 *a2, s32 a3, s32 a4)
     v34 = PSJSValueImpl::NewFromPool(a1->ctx);
     v38 = PSJSValueImpl::NewFromPool(a1->ctx);
     v3C = PSJSValueImpl::NewFromPool(a1->ctx);
-#if FW_VERSION >= 103
-    v40 = PSJSValueImpl::NewFromPool(a1->ctx);
-#endif
 }
 #endif
 
@@ -1134,10 +1124,6 @@ extern "C" void func_00008854(PSJSObj8534 *arg0, const psjsname &name) {
     } else if (__builtin_expect(id == tbl[0x94 / 4 + SYM_103_P1], 1)) {
         arg0->v3C = PSJSValueImpl::NewFromPool(*arg0->ctx);
         func_0001830C(arg0->unk24, 7, 0, 0);
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    } else if (__builtin_expect(id == tbl[0x98 / 4 + SYM_103_P1], 1)) {
-        arg0->v40 = PSJSValueImpl::NewFromPool(*arg0->ctx);
-#endif
     } else {
         arg0->PSJSObject::DelAttr(name);
     }
@@ -1632,11 +1618,6 @@ extern "C" s32 func_00009360(const PSJSContext &ctx, const PSJSValue &selfVal, s
             }
             buf[8] = 0;
             res = ((bool (*)(void *, const char *))func_00007BDC)(obj->p20, buf);
-#if FW_VERSION >= 103 && FW_VERSION < 201
-            if (res) {
-                obj->p1C->exec.RegistExecTopPriority((void (*)(void *, void *, void *, bool))func_0000A36C, obj, 0, 0, 0, false);
-            }
-#endif
         }
     }
     (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJSValueImpl::NewFromPool(ctx, (bool)(res))));

@@ -142,11 +142,9 @@ extern "C" void func_00004C64(s32 *);
 extern "C" void func_00004CCC(char *);
 
 extern "C" void func_00004F80(MsvPlayerCtrl *player) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
     if (__builtin_expect(MSV_PLAYER_BUSY(player), 0)) {
         return;
     }
-#endif
     s32 state = func_00004380((VideoStateObj *)player);
     if (state == 2) {
         func_00005420((s32)player);
@@ -187,11 +185,9 @@ extern "C" void func_00004C64(s32 *);
 extern "C" void func_00004CCC(char *);
 
 extern "C" void func_00004F80(MsvPlayerCtrl *player) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
     if (__builtin_expect(MSV_PLAYER_BUSY(player), 0)) {
         return;
     }
-#endif
     s32 state = func_00004380((VideoStateObj *)player);
     if (state == 2) {
         func_00005420((s32)player);
@@ -252,11 +248,9 @@ extern "C" void func_00004C64(s32 *);
 extern "C" void func_00004CCC(char *);
 
 extern "C" void func_00004E50(MsvPlayerCtrl *player) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
     if (__builtin_expect(MSV_PLAYER_BUSY(player), 0)) {
         return;
     }
-#endif
     s32 state = func_00004380((VideoStateObj *)player);
     if (state == 2) {
         func_00005420((s32)player);
@@ -319,11 +313,6 @@ extern "C" void func_00004CCC(char *);
 
 #if FW_VERSION == 100
 extern "C" void func_00004564(MsvPlayerCtrl *player) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    if (__builtin_expect(MSV_PLAYER_BUSY(player), 0)) {
-        return;
-    }
-#endif
     s32 state = func_00004380((VideoStateObj *)player);
     if (state == 2) {
         func_00005420((s32)player);
@@ -1300,13 +1289,7 @@ struct Dlg6628 {
 extern "C" void func_00006628(void) {
     CLOSE_DLG_6628((s32)D_00065FB8);
     if (__builtin_expect(D_000663E8 != 0, 1)) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
-        if (func_0000B0AC((S_B0AC *)D_000663E8) != 0) {
-            func_00001AD0(0, 1);
-        }
-#else
         func_0000B0AC((S_B0AC *)D_000663E8);
-#endif
     }
     CLOSE_DLG_6628(D_00065FB0);
 }
@@ -1320,13 +1303,9 @@ extern "C" s32 func_0000C534(S_B0AC *);
 extern "C" void func_00006628(void) {
     CLOSE_DLG_6628((s32)D_00065FB8);
     if (__builtin_expect(D_000663E8 != 0, 1)) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
         if (func_0000C534((S_B0AC *)D_000663E8) != 0) {
             func_00001AD0(0, 1);
         }
-#else
-        func_0000C534((S_B0AC *)D_000663E8);
-#endif
     }
     CLOSE_DLG_6628(D_00065FB0);
 }
@@ -1338,13 +1317,9 @@ extern "C" s32 func_0000C534(S_B0AC *);
 extern "C" void func_00006628(void) {
     CLOSE_DLG_6628((s32)D_00065FB8);
     if (__builtin_expect(D_000663E8 != 0, 1)) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
         if (func_0000C534((S_B0AC *)D_000663E8) != 0) {
             func_00001AD0(0, 1);
         }
-#else
-        func_0000C534((S_B0AC *)D_000663E8);
-#endif
     }
     CLOSE_DLG_6628(D_00065FB0);
 }
@@ -1356,13 +1331,9 @@ extern "C" s32 func_0000BE98(S_B0AC *);
 extern "C" void func_00006628(void) {
     CLOSE_DLG_6628((s32)D_00065FB8);
     if (__builtin_expect(D_000663E8 != 0, 1)) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
         if (func_0000BE98((S_B0AC *)D_000663E8) != 0) {
             func_00001AD0(0, 1);
         }
-#else
-        func_0000BE98((S_B0AC *)D_000663E8);
-#endif
     }
     CLOSE_DLG_6628(D_00065FB0);
 }

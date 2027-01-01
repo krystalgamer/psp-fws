@@ -2321,15 +2321,6 @@ extern "C" s32 func_0000D0D0(void);
 extern "C" void func_0000E98C(void);
 
 extern "C" void func_0000B178(ObjB178 *a) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    if (func_0000D0D0() == 0) {
-        func_00015A80();
-        func_0000E98C();
-        func_00002188(2);
-        a->b5B = true;
-        return;
-    }
-#endif
     if (a->list == 0 || a->p24 == 0) return;
     a->list->SetItemNum(a->p24->w10);
     if (a->p24->w10 == 0) {
@@ -2352,7 +2343,6 @@ extern "C" s32 func_0000D0D0(void);
 extern "C" void func_0000E98C(void);
 
 extern "C" void func_0000B178(ObjB178 *a) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
     if (func_0000D0D0() == 0) {
         func_00015A80();
         func_0000E98C();
@@ -2360,7 +2350,6 @@ extern "C" void func_0000B178(ObjB178 *a) {
         a->b5B = true;
         return;
     }
-#endif
     if (a->list == 0 || a->p24 == 0) return;
     a->list->SetItemNum(a->p24->w10);
     if (a->p24->w10 == 0) {

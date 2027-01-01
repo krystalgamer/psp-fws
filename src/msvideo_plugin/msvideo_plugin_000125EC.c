@@ -105,21 +105,14 @@ void MixObj::Method_12794(s32 mode) {
     Class_00064AA0 *sub;
     switch (mode) {
     case 1:
-#if FW_VERSION >= 103 && FW_VERSION < 201
-        func_00041F88_h(capt_103, 1);
-#endif
         break;
     case 2:
         sub = &this->av;
         st = sub->fE8;
         if (st == mode) {
             if (func_00020064(sub, &a) != 0) return;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-            this->v7(a, sub->f10C, 0, 0, &k);
-#else
             if (func_0002011C((MsvAvFilter *) sub, &b) != 0) return;
             this->v7(a, b, 0, 0, &k);
-#endif
         } else if (st == 3) {
             if (func_00020064(sub, &a) != 0) return;
             this->v6(a, this->w964, 0, 0, &k);
@@ -293,21 +286,14 @@ void MixObj::Method_12794(s32 mode) {
     Class_00064AA0 *sub;
     switch (mode) {
     case 1:
-#if FW_VERSION >= 103 && FW_VERSION < 201
         func_00041F88_h(capt_103, 1);
-#endif
         break;
     case 2:
         sub = &this->av;
         st = sub->fE8;
         if (st == mode) {
             if (func_00020064(sub, &a) != 0) return;
-#if FW_VERSION >= 103 && FW_VERSION < 201
             this->v7(a, sub->f10C, 0, 0, &k);
-#else
-            if (func_0002011C((MsvAvFilter *) sub, &b) != 0) return;
-            this->v7(a, b, 0, 0, &k);
-#endif
         } else if (st == 3) {
             if (func_00020064(sub, &a) != 0) return;
             this->v6(a, this->w964, 0, 0, &k);

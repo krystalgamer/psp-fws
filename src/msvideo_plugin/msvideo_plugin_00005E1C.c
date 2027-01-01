@@ -1356,15 +1356,8 @@ extern "C" void func_00008CD8(s32 arg0, s32 *arg1) {
     case 3:
         func_00000AD0();
         func_00000480();
-#if FW_VERSION >= 103 && FW_VERSION < 201
-        if (func_00000718() == 0) {
-            break;
-        }
-        func_000005A4();
-#else
         func_00000718();
         func_000005A4();
-#endif
         break;
     case 0:
         func_00000480();
@@ -1421,11 +1414,7 @@ extern "C" void func_00008CD8(s32 arg0, s32 *arg1) {
         if (func_00004B24(p) == 2) {
             func_00003194(p);
         } else {
-#if FW_VERSION >= 103 && FW_VERSION < 201
-            ((void (*)(s32, s32)) func_00003238)(p, 0);
-#else
             func_00003238(p);
-#endif
         }
         break;
     case 11:
@@ -1465,15 +1454,10 @@ extern "C" void func_00008CD8(s32 arg0, s32 *arg1) {
     case 3:
         func_00000AD0();
         func_00000480();
-#if FW_VERSION >= 103 && FW_VERSION < 201
         if (func_000007F0() == 0) {
             break;
         }
         func_000005A4();
-#else
-        func_000007F0();
-        func_000005A4();
-#endif
         break;
     case 0:
         func_00000480();
@@ -1530,11 +1514,7 @@ extern "C" void func_00008CD8(s32 arg0, s32 *arg1) {
         if (func_00004B24(p) == 2) {
             func_000038B0(p);
         } else {
-#if FW_VERSION >= 103 && FW_VERSION < 201
             ((void (*)(s32, s32)) func_000039B4)(p, 0);
-#else
-            func_000039B4(p);
-#endif
         }
         break;
     case 11:
@@ -1582,15 +1562,10 @@ extern "C" void func_00008CD8(s32 arg0, s32 *arg1) {
     case 3:
         func_00000AD0();
         func_00000480();
-#if FW_VERSION >= 103 && FW_VERSION < 201
         if (func_000007F0() == 0) {
             break;
         }
         func_000005A4();
-#else
-        func_000007F0();
-        func_000005A4();
-#endif
         break;
     case 0:
         func_00000480();
@@ -1647,11 +1622,7 @@ extern "C" void func_00008CD8(s32 arg0, s32 *arg1) {
         if (func_00004B24(p) == 2) {
             func_0000399C(p);
         } else {
-#if FW_VERSION >= 103 && FW_VERSION < 201
             ((void (*)(s32, s32)) func_00003AA0)(p, 0);
-#else
-            func_00003AA0(p);
-#endif
         }
         break;
     case 11:
@@ -1717,32 +1688,22 @@ extern "C" void func_00008F8C(void *a0, Ev8F8C *ev) {
     case 5:
     case 6:
         func_00000AD0();
-#if FW_VERSION >= 150 && FW_VERSION < 201
-        func_00001980(1);
-#else
         func_000014C0(1);
-#endif
         break;
     case 7:
         func_00000AD0();
         func_00000480();
         if (func_00004B24(m20) == 0) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
-            ((void (*)(s32, s32)) func_00003238)(m20, 0);
-#else
             func_00003238(m20);
-#endif
         } else {
             func_00003194(m20);
         }
         break;
-#if FW_VERSION < 150
     case 0x1E:
         func_00000AD0();
         func_00000480();
         func_0000464C(m20);
         break;
-#endif
     }
 }
 #endif
@@ -1778,11 +1739,7 @@ extern "C" void func_00008F8C(void *a0, Ev8F8C *ev) {
         func_00000AD0();
         func_00000480();
         if (func_00004B24(m20) == 0) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
             ((void (*)(s32, s32)) func_000039B4)(m20, 0);
-#else
-            func_000039B4(m20);
-#endif
         } else {
             func_000038B0(m20);
         }
@@ -1821,32 +1778,17 @@ extern "C" void func_00008F8C(void *a0, Ev8F8C *ev) {
     case 5:
     case 6:
         func_00000AD0();
-#if FW_VERSION >= 150 && FW_VERSION < 201
         func_00001980(1);
-#else
-        func_000014C0(1);
-#endif
         break;
     case 7:
         func_00000AD0();
         func_00000480();
         if (func_00004B24(m20) == 0) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
             ((void (*)(s32, s32)) func_00003AA0)(m20, 0);
-#else
-            func_00003AA0(m20);
-#endif
         } else {
             func_0000399C(m20);
         }
         break;
-#if FW_VERSION < 150
-    case 0x1E:
-        func_00000AD0();
-        func_00000480();
-        func_0000464C(m20);
-        break;
-#endif
     }
 }
 #endif
@@ -1928,11 +1870,7 @@ extern "C" void func_00009228(void *a0, Ev9228 *ev, Obj9228 *ctl) {
         } else if (t == 5) {
             if (ctl->m32 != 0) {
                 ctl->m32 = 0;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-                ((void (*)(s32, s32)) func_00003238)(ctl->m20, 0);
-#else
                 func_00003238(ctl->m20);
-#endif
             }
         }
         D_00065FC0->flags34 &= ~1;
@@ -1962,11 +1900,7 @@ extern "C" void func_00009228(void *a0, Ev9228 *ev, Obj9228 *ctl) {
         } else if (t == 5) {
             if (ctl->m32 != 0) {
                 ctl->m32 = 0;
-#if FW_VERSION >= 103 && FW_VERSION < 201
                 ((void (*)(s32, s32)) func_000039B4)(ctl->m20, 0);
-#else
-                func_000039B4(ctl->m20);
-#endif
             }
         }
         D_00065FC0->flags34 &= ~1;
@@ -1996,11 +1930,7 @@ extern "C" void func_00009228(void *a0, Ev9228 *ev, Obj9228 *ctl) {
         } else if (t == 5) {
             if (ctl->m32 != 0) {
                 ctl->m32 = 0;
-#if FW_VERSION >= 103 && FW_VERSION < 201
                 ((void (*)(s32, s32)) func_00003AA0)(ctl->m20, 0);
-#else
-                func_00003AA0(ctl->m20);
-#endif
             }
         }
         D_00065FC0->flags34 &= ~1;

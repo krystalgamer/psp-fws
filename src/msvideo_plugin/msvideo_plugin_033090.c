@@ -560,7 +560,6 @@ s32 func_0002B100(Class_00049058 *arg0) {
 #endif
 
 #if FW_VERSION == 100
-#if FW_VERSION == 100
 s32 func_00028784(Class_00049058 *arg0) {
     func_000296D0((Obj2A8E4 *) arg0->reader);
     return 0;
@@ -691,25 +690,6 @@ s32 Class_00049058::Method_287E0() {
 }
 
 s32 func_00028B6C(Class_00049058 *arg0) {
-#else
-s32 func_00028784(VideoStateObj *arg0) {
-    func_000296D0(arg0->unk94);
-    return 0;
-}
-
-s32 func_000287A4(VideoStateObj *arg0, s32 arg1, s32 arg2) {
-    func_00029D80(arg0->unk94, arg1, arg2);
-    return 0;
-}
-
-s32 func_000287C4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    return func_000287A4(arg0, arg1, arg2);
-}
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_033090", func_000287E0);
-
-s32 func_00028B6C(MsvPoolPair *arg0) {
-#endif
     MsvPoolQueue *temp_s0;
     MsvPoolQueue *temp_s0_2;
     MsvPoolNode *temp_v1;

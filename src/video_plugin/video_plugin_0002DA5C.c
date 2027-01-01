@@ -127,11 +127,7 @@ extern "C" s32 func_0002F2A0(u32 taskId, u32 *out) {
         }
         *out = info.currentPriority;
     } else {
-#if FW_VERSION == 103
-        func_0002C76C((s32 *)"OSW_ER osw_task_get_priority(long unsigned int, OSW_DWORD*)", D_0004432C, 0x17D, D_00044388);
-#else
         func_0002C76C((s32 *)"OSW_ER osw_task_get_priority(long unsigned int, OSW_DWORD*)", D_0004432C, (0x17B + LAYOUT_103_P2), D_00044388);
-#endif
     }
     return 0;
 }
@@ -157,11 +153,7 @@ extern "C" s32 func_0002F2A0(u32 taskId, u32 *out) {
         }
         *out = info.currentPriority;
     } else {
-#if FW_VERSION == 103
-        func_0002C76C((s32 *)"OSW_ER osw_task_get_priority(long unsigned int, OSW_DWORD*)", D_0004432C, 0x17D, D_00044388);
-#else
         func_0002C76C((s32 *)"OSW_ER osw_task_get_priority(long unsigned int, OSW_DWORD*)", D_0004432C, (0x17B + LAYOUT_103_P2), D_00044388);
-#endif
     }
     return 0;
 }
@@ -601,14 +593,10 @@ extern "C" s32 func_0002E5FC(s32 *arg0, s32 idx, Out2E5FC *item) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0003089C(s32 *arg0, s32 *arg1) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
     s32 b = func_0002E598(arg0);
 
     arg1[0] = func_0002F2C8(b + 4);
     arg1[1] = b + 6;
-#else
-    *arg1 = func_0002F2C8(func_0002E598(arg0) + 4);
-#endif
     return 0;
 }
 
@@ -628,14 +616,10 @@ extern "C" s32 func_000308E8(ClipTable *t, s32 idx, ClipRecord **out) {
 
 #if FW_VERSION == 103
 s32 func_0002FD88(s32 *arg0, s32 *arg1) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
     s32 b = func_0002E598(arg0);
 
     arg1[0] = func_0002F2C8(b + 4);
     arg1[1] = b + 6;
-#else
-    *arg1 = func_0002F2C8(func_0002E598(arg0) + 4);
-#endif
     return 0;
 }
 
@@ -655,14 +639,7 @@ extern "C" s32 func_0002FDD4(ClipTable *t, s32 idx, ClipRecord **out) {
 
 #if FW_VERSION == 100
 s32 func_0002E6CC(s32 *arg0, s32 *arg1) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    s32 b = func_0002E598(arg0);
-
-    arg1[0] = func_0002F2C8(b + 4);
-    arg1[1] = b + 6;
-#else
     *arg1 = func_0002F2C8(func_0002E598(arg0) + 4);
-#endif
     return 0;
 }
 #endif
@@ -1182,15 +1159,7 @@ extern "C" s32 func_0002EF04(s32 *out, s32 n, s32 a2, s32 a3) {
         ret = 4;
     }
 free_err:
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    {
-        s32 p = *out;
-        *out = 0;
-        ((void (*)(s32))func_0002F328)(p);
-    }
-#else
     ((void (*)(s32))func_0002F328)(*out);
-#endif
 done:
     return ret;
 err10:
@@ -1800,7 +1769,6 @@ s32 sceMpegBaseCscInit(s32);
 
 extern "C" s32 func_00030040(VidPrimObj *obj) {
     void *m420 = &obj->surf420;
-#if FW_VERSION == 103
     void *m424 = &obj->frame424_103;
     void *frame = ::operator new(0x78);
     new (frame) paf::Surface(0x1E0, 0x110, (ImageMode)3, (ImageOrder)1, true, 1, 0, 0);
@@ -1810,11 +1778,6 @@ extern "C" s32 func_00030040(VidPrimObj *obj) {
     new (surf) paf::Surface(0x100, 0x1E1, (ImageMode)3, (ImageOrder)1, false, 1, pixels, 0);
     func_00004FD4((s32)m420, (s32)surf);
     obj->frame424_103->Unlock();
-#else
-    void *surf = ::operator new(0x78);
-    new (surf) paf::Surface(0x100, 0x1E1, (ImageMode)3, (ImageOrder)1, false, 1, 0, 0);
-    func_00004FD4((s32)m420, (s32)surf);
-#endif
     func_0002FFE0(obj);
     sceMpegBaseCscInit(0x100);
     obj->flag428 = false;
@@ -2008,15 +1971,9 @@ void VideoStateObj::Method_301A4(vec4 *v) {
 
 #if FW_VERSION == 150
 struct Obj30294 {
-#if FW_VERSION == 150
     u8 pad0[0x4B0];
     u8 sF0[0x7A8];
     u8 s424[0x19C];
-#else
-    u8 pad0[0xF0];
-    u8 sF0[0x334];
-    u8 s424[0x1A0];
-#endif
     s32 f5C4;
     s32 f5C8;
     void *f5CC;
