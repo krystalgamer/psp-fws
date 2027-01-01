@@ -264,7 +264,8 @@ struct IoStat4105C {
     u16 m_day;
     u16 m_hour;
     u16 m_min;
-    u8 pad3A[0x26];
+    u16 m_sec;
+    u8 pad3C[0x24];
 };
 
 extern "C" void func_0004105C(struct Obj4105C *obj) {
@@ -295,6 +296,77 @@ extern "C" void func_0004105C(struct Obj4105C *obj) {
     }
     sce_paf_private_qsort(obj->entriesAB8, obj->countAC4, 0x20, (s32 (*)(void *, void *))func_000412E8);
 }
+#endif
+
+#if FW_VERSION == 150
+extern char PRX_ZERO;
+
+extern char D_0005315C[];
+
+struct VAlloc4105C {
+    ~VAlloc4105C() {}
+};
+
+
+struct Str4105C {
+    Str_000069E4 s;
+    Str4105C(const VAlloc4105C & = VAlloc4105C()) { s.buf = &PRX_ZERO; s.len = 0; }
+    Str4105C(const Str4105C &o) {
+        s.buf = &PRX_ZERO;
+        s.len = 0;
+        (VStr &)s = (const VStr &)o.s;
+    }
+    Str4105C &operator=(const Str4105C &o) {
+        (VStr &)s = (const VStr &)o.s;
+        return *this;
+    }
+    Str4105C &Append(const char *src) {
+        return *(Str4105C *)&s.Append(src, sce_paf_private_strlen(src));
+    }
+    Str4105C operator+(const char *src) const {
+        return Str4105C(*this).Append(src);
+    }
+};
+
+struct Entry4105C {
+    u8 b0;
+    u8 ch1;
+    u16 dir2;
+    u16 pad4;
+    u16 file6;
+    u8 pad8[0x18];
+};
+
+struct Obj4105C {
+    u32 pad0;
+    Str4105C baseStr4;
+    u8 padC[4];
+    s32 bitmap10[0x2AA];
+    Entry4105C *entriesAB8;
+    u32 padABC;
+    u32 wAC0;
+    u32 countAC4;
+    s32 wAC8;
+};
+
+struct IoStat4105C {
+    u32 mode;
+    u32 attr;
+    s32 size_lo;
+    s32 size_hi;
+    u8 pad10[0x20];
+    u16 m_year;
+    u16 m_month;
+    u16 m_day;
+    u16 m_hour;
+    u16 m_min;
+    u16 m_sec;
+    u8 pad3C[0x24];
+};
+
+extern "C" void func_00040C6C(void *);
+extern "C" s32 sceIoGetstat(const char *, void *);
+extern "C" void sce_paf_private_qsort(void *, u32, u32, s32 (*)(void *, void *));
 #endif
 
 #if FW_VERSION == 150
@@ -336,37 +408,6 @@ extern "C" {
     s32 sceIoDclose(s32);
     s32 func_00040D6C(void *, const char *);
 }
-#endif
-
-#if FW_VERSION == 150
-extern char PRX_ZERO;
-
-extern char D_0005315C[];
-
-struct VAlloc4105C {
-    ~VAlloc4105C() {}
-};
-
-
-struct Str4105C {
-    Str_000069E4 s;
-    Str4105C(const VAlloc4105C & = VAlloc4105C()) { s.buf = &PRX_ZERO; s.len = 0; }
-    Str4105C(const Str4105C &o) {
-        s.buf = &PRX_ZERO;
-        s.len = 0;
-        (VStr &)s = (const VStr &)o.s;
-    }
-    Str4105C &operator=(const Str4105C &o) {
-        (VStr &)s = (const VStr &)o.s;
-        return *this;
-    }
-    Str4105C &Append(const char *src) {
-        return *(Str4105C *)&s.Append(src, sce_paf_private_strlen(src));
-    }
-    Str4105C operator+(const char *src) const {
-        return Str4105C(*this).Append(src);
-    }
-};
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
@@ -532,7 +573,7 @@ extern char D_0005315C[];
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
-extern "C" s32 func_00040C6C(void *);
+extern "C" void func_00040C6C(void *);
 extern "C" s32 func_000412E8(Ver412E8 *, Ver412E8 *);
 extern "C" s32 sceIoGetstat(const char *, void *);
 extern "C" void sce_paf_private_qsort(void *, u32, u32, s32 (*)(void *, void *));
@@ -564,7 +605,7 @@ struct Str4105C {
 };
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100 || FW_VERSION == 152
 struct Entry4105C {
     u8 b0;
     u8 ch1;
@@ -596,7 +637,8 @@ struct IoStat4105C {
     u16 m_day;
     u16 m_hour;
     u16 m_min;
-    u8 pad3A[0x26];
+    u16 m_sec;
+    u8 pad3C[0x24];
 };
 #endif
 

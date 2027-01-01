@@ -78,7 +78,17 @@ void Obj18A1C::Method_18A1C() {
 extern char D_0004DFCC[0x400];
 extern char D_00063EF0[];
 extern char D_00063EF4[];
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_0004105C(void *, s32);
+#endif
+
+#if FW_VERSION < 150
 extern "C" void func_0004105C(void *, s32);
+#endif
+
+#if FW_VERSION < 201
 extern "C" s32 func_000413A8(s32, s32, char *, s32);
 extern "C" s32 func_00019744(const char *);
 extern "C" s32 func_00019844(u16 *, s32);
@@ -143,7 +153,11 @@ struct Dir18AAC {
 struct Obj18AAC {
     u8 pad0[0x1C];
     Dir18AAC *dir;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    void Method_18AAC(void *job);
+#else
     void Method_18AAC();
+#endif
 };
 #endif
 
@@ -274,9 +288,84 @@ extern "C" void func_000195C8(V_195C8 *, E_195C8 *);
 extern "C" u16 *sce_paf_private_wcscpy(u16 *, const u16 *);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00018AAC);
+#if FW_VERSION == 150
+extern "C" s32 Job_isCanceled(void *);
+extern "C" void func_00044988(void *);
 
+void Obj18AAC::Method_18AAC(void *job) {
+    WStr18AAC wdummy;
+    VStr18AAC fullPath;
+    if (this->dir != 0 && func_0004105C(this->dir, (s32) job) != 0) {
+        u32 n = this->dir->count;
+        for (u32 i = 0; i < n; i++) {
+            if (job != 0 && Job_isCanceled(job) != 0) {
+                return;
+            }
+            func_000413A8((s32) this->dir, (s32) i, D_0004DFCC, 0x400);
+            fullPath = this->dir->getPath() + D_00063EF0 + VStr18AAC(D_0004DFCC) + D_00063EF4;
+            s32 type = func_00019744(fullPath.s.buf);
+            if (type == 0) {
+                func_000414F8((u8 *) this->dir, i, 0);
+            } else if (type == 1) {
+                func_000414F8((u8 *) this->dir, i, 1);
+            } else {
+                func_000414F8((u8 *) this->dir, i, 2);
+            }
+            u16 titleBuf[0x80];
+            u16 *titlePtr = 0;
+            if (func_00019844(titleBuf, 0x80) > 0) {
+                titlePtr = titleBuf;
+            }
+            s32 extra;
+            if (func_00019914(&extra) != 0) {
+                func_00041678((MsvChapterList *)(this->dir), i, extra);
+            }
+            func_0001E1E4((u8 *) this, titlePtr, (s32) i);
+        }
+        func_00044988(this->dir);
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" s32 Job_isCanceled(void *);
+extern "C" void func_00044988(void *);
+void Obj18AAC::Method_18AAC(void *job) {
+    WStr18AAC wdummy;
+    VStr18AAC fullPath;
+    if (this->dir != 0 && func_0004105C(this->dir, (s32) job) != 0) {
+        u32 n = this->dir->count;
+        for (u32 i = 0; i < n; i++) {
+            if (job != 0 && Job_isCanceled(job) != 0) {
+                return;
+            }
+            func_000413A8((s32) this->dir, (s32) i, D_0004DFCC, 0x400);
+            fullPath = this->dir->getPath() + D_00063EF0 + VStr18AAC(D_0004DFCC) + D_00063EF4;
+            s32 type = func_00019744(fullPath.s.buf);
+            if (type == 0) {
+                func_000414F8((u8 *) this->dir, i, 0);
+            } else if (type == 1) {
+                func_000414F8((u8 *) this->dir, i, 1);
+            } else {
+                func_000414F8((u8 *) this->dir, i, 2);
+            }
+            u16 titleBuf[0x80];
+            u16 *titlePtr = 0;
+            if (func_00019844(titleBuf, 0x80) > 0) {
+                titlePtr = titleBuf;
+            }
+            s32 extra;
+            if (func_00019914(&extra) != 0) {
+                func_00041678((MsvChapterList *)(this->dir), i, extra);
+            }
+            func_0001E1E4((u8 *) this, titlePtr, (s32) i);
+        }
+        func_00044988(this->dir);
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void Obj18D88::Method_18D88(s32 idx) {
     if (idx < 0 || idx >= this->vec.size()) return;
     s32 item = this->vec[idx].c;

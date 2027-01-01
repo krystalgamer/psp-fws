@@ -3113,15 +3113,112 @@ extern "C" void func_0002797C(void *);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_000108CC);
-#endif
-
+extern "C" {
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00010D48);
+extern char D_00049D84[];
+#else
+extern char D_0004AB8C[];
 #endif
+s32 func_0002797C(void *);
+s32 func_000202E0(void *, s32);
+void func_00023538(s32, s32);
+void func_00023564(s32, s32);
+}
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00011584);
+Class_00047548::Class_00047548(const char *path)
+    : Class_00064400((s32) &D_00062EF8, (s32) &D_00062EE8),
+      m7B0(D_00062F08),
+#if FW_VERSION == 103
+      mA20_103(D_00049D84) {
+#else
+      mA20_103(D_0004AB8C) {
+#endif
+    f7AC = 0;
+    f76C = 0;
+    f95C = 0;
+    f7B8 = 0;
+    f978 = 0;
+    f818 = 0;
+    func_000202E0(&mA20_103, 1);
+    m7E4.valid = false;
+    sce_paf_private_memset(m97C, 0, 0x24);
+    sce_paf_private_memset(m81C, 0, 0x134);
+    sce_paf_private_memset(m7BC, 0, 0x28);
+    sce_paf_private_memset(m998, 0, 0xC);
+    sce_paf_private_memset(m9A4, 0, 0xC);
+    sce_paf_private_memset(&m7E4, 0, sizeof(m7E4));
+    bA28 = false;
+    wA2C = 0;
+
+    void **p7ac = (void **) operator new(4);
+    *p7ac = D_00047808;
+    f7AC = (VirtDel47548 *) p7ac;
+
+    if ((u32) sce_paf_private_strlen(path) < 0x100) {
+        sce_paf_private_memcpy(f9A0, path, sce_paf_private_strlen(path));
+        f9A0[sce_paf_private_strlen(path)] = 0;
+    } else {
+        f9A0[0] = 0;
+    }
+
+    V76C_F7D4 *v76c = (V76C_F7D4 *) operator new(0x2F4);
+    func_00027118(v76c);
+    f76C = v76c;
+    if (__builtin_expect(v76c == 0, 1)) {
+        f95C = 0x302;
+        return;
+    }
+    m178.Start(D_00062F34, 0x8000);
+    m200.Start(D_00062F44, 0x8000);
+    m29C.Start(D_00062F54, 0x8000);
+    m418.Start(D_00062F64, 0x8000);
+    m558.Start(D_00062F74, 0x8000);
+    m40.Start(D_00062F84, 0x8000);
+    m770.Start(D_00062F94, 0x8000);
+    f76C->th54.Start(D_00062FA8, 0x8000);
+
+    if (func_0002797C(f76C) != 0) {
+        f95C = 5;
+        return;
+    }
+    func_0001D340((s32) GetB3C(), (s32) f76C->f3A8, 2);
+
+    if ((f95C = m40.GetErr()) != 0) goto done;
+    if ((f95C = m178.GetErr()) != 0) goto done;
+    if ((f95C = m29C.GetErr()) != 0) goto done;
+    if ((f95C = m200.GetErr()) != 0) goto done;
+    if ((f95C = m418.GetErr()) != 0) goto done;
+
+    f76C->v6C(&m770);
+    func_000266EC(&m770, f76C);
+    if (f76C->v64(f9A0) != 0) {
+        f95C = 1;
+        return;
+    }
+    func_00024324((MsvWorkerC *) &m29C, (s32) f76C);
+    func_0002801C((VideoStateObj *)(&m558), (s32) f76C);
+    func_00023534((MsvWorkerC *) &m418, (s32) f76C);
+    func_00022BBC((s32) &m178, (s32) &m29C);
+    func_00022BE4((s32) &m178, (s32) &m558);
+    func_0002214C((s32) &m200, (s32) &m418);
+    func_00023538((s32) &m40, (s32) &m178);
+    func_00023564((s32) &m40, (s32) &m200);
+    func_00020B00((s32) &m40, (s32) f76C);
+    func_00020B58((VideoStateObj *)(&m40), (s32) f7AC);
+    func_0002359C((VideoStateObj *)(&m40), (s32) m97C);
+    func_0001D340((s32) GetB3C(), (s32) &m40.m110, 0);
+    func_0001D340((s32) GetB3C(), (s32) &m40.m124, 1);
+
+    func_0001D800((VideoStateObj *)(&m178), 0x19);
+    func_0001D800((VideoStateObj *)(&m200), 0x8);
+    func_0001D800((VideoStateObj *)(&m29C), 0x17);
+    func_0001D800((VideoStateObj *)(&m418), 0x14);
+    func_0001D800((VideoStateObj *)(&m558), 0x19);
+    func_0001D800((VideoStateObj *)(&m40), 0x16);
+    func_0001D800((VideoStateObj *)(&f76C->th54), 0x12);
+    func_0001D800((VideoStateObj *)(&m770), 0x23);
+done:;
+}
 #endif
 
 #if FW_VERSION == 100
