@@ -112,74 +112,9 @@ s32 PSJSObject::GetAttrProp3(psjsname const *n, PSJSValue *out) {
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
 extern M2C_UNK D_001704C0;
-
-extern "C" void func_0002FAB8(struct PSJSDomObj *arg0) {
-    s32 temp_v1;
-
-    temp_v1 = arg0->val14;
-    arg0->vtable = &D_001704C0;
-    if (temp_v1 != 0) {
-        ((PSJSValueImpl *) (temp_v1))->PSJSValueImpl::DecRef();
-    }
-    arg0->attrMap.~PSJSAttrMap();
-}
-
-extern "C" void func_0002FB08(struct PSJSDomObj *arg0) {
-    arg0->vtable = &D_001704C0;
-    if (arg0->val14 != 0) {
-        arg0->val14->DecRef();
-    }
-    arg0->attrMap.~PSJSAttrMap();
-    PSJSObject::operator delete((void *) arg0);
-}
-
-Class_00170818::Class_00170818(PSJSContext const &c, s32 **v) : PSJSObject(c), unk1C(*v) {
-    if (unk1C) {
-        *unk1C = *unk1C + 1;
-    }
-    PSJSValue *s = (PSJSValue *)(*(char **)&c + 0xE4);
-    proto = *s;
-}
-
-s32 func_0002FC40(s32 arg0, s32 arg1) {
-    return arg1 == (s32) &D_001705A0;
-}
-
-s32 func_0002FC54(PSJSObject *arg0, s32 arg1) {
-    s32 var_a2;
-
-    var_a2 = 1;
-    if ((s32) arg1 != (s32) &D_001705A0) {
-        var_a2 = ((s32) arg0->PSJSObject::IsSubClass((unsigned short const*) (arg1)));
-    }
-    return var_a2;
-}
-
-M2C_UNK *func_0002FC88(void) {
-    return &D_001705A0;
-}
-
-extern "C" void *func_0002FC94(void **t, char *s) {
-    void *q = *(void **)(s + 0x18);
-    s32 *x = (s32 *)PSJSValueImpl::NewFromPool(*(PSJSContext const *)q, *(psjsstring const *)(s + 0x1C));
-    *t = x;
-    if (x) *x = *x + 1;
-    return t;
-}
-
-extern "C" int func_0002FCE0(int *p, int *n, void *out) {
-    int *ctx = (int *)p[6];
-    int key = n[0];
-    if (__builtin_expect(key != ((int **)ctx)[0][0xB4 / 4], 0)) return (int)(((PSJSObject *)(p))->PSJSObject::GetAttr(*(psjsname const *)(n), (PSJSValue *)(out)));
-    if (out) {
-        int *q = (int *)p[7];
-        ((PSJSValue *)(out))->operator=((PSJSValueImpl *)((void *)(PSJSValueImpl::NewFromPool(*(PSJSContext const *)(ctx), (int)(q ? q[1] : 0)))));
-    }
-    return 1;
-}
 #endif
 
-#if FW_VERSION < 200
+#if FW_VERSION < 151
 void PSJSObject::SetAttrProp3(psjsname const *n, PSJSValue const *v) {
     if (__builtin_expect(*(s32 *)n != *(s32 *)(**(s32 ***)((char *)this + 0x18) + 0xB4 / 4), 0)) {
         PSJSObject::SetAttr(*n, *v);
@@ -191,7 +126,9 @@ void PSJSObject::DelAttrProp3(psjsname const *n) {
         PSJSObject::DelAttr(*n);
     }
 }
+#endif
 
+#if FW_VERSION < 200
 extern "C" PSJSValue func_00031F70(const PSJSValue *, const PSJSContext &);
 #endif
 
@@ -245,7 +182,7 @@ extern "C" int func_000324B4(const PSJSValue *, const unsigned short *);
 extern "C" int func_000351A0(const PSJSValue *, const PSJSContext &, int, PSJSValue *);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 int PSJSBuiltins::Str_Fn2(const PSJSContext &ctx, const PSJSValue &self, int, int argc, PSJSValue *argv, PSJSValue &ret) {
     int n = 0;
     PSJSValInit_2f7fc *args = 0;
@@ -278,6 +215,16 @@ int PSJSBuiltins::Str_Fn2(const PSJSContext &ctx, const PSJSValue &self, int, in
                 extern const char D_001141AC[];
                 ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, D_001141AC);
             }
+#elif FW_VERSION == 151
+            {
+                extern const char D_0011232C[];
+                ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, D_0011232C);
+            }
+#elif FW_VERSION == 152
+            {
+                extern const char D_00114B2C[];
+                ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, D_00114B2C);
+            }
 #else
             ret = PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)5, "Function.prototype.apply()");
 #endif
@@ -300,7 +247,7 @@ Class_00170570::~Class_00170570() {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" void func_0002FAB8(struct PSJSDomObj *arg0) {
     s32 temp_v1;
 
@@ -322,7 +269,7 @@ extern "C" void func_0002FB08(struct PSJSDomObj *arg0) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 Class_00170818::Class_00170818(PSJSContext const &c, s32 **v) : PSJSObject(c), unk1C(*v) {
     if (unk1C) {
         *unk1C = *unk1C + 1;
@@ -352,9 +299,7 @@ M2C_UNK *func_0002FC88(void) {
 
 #if FW_VERSION < 200
 extern "C" void *func_0002FC94(void **t, char *s);
-#endif
 
-#if FW_VERSION < 151
 void *func_0002FC94(void **t, char *s) {
     void *q = *(void **)(s + 0x18);
     s32 *x = (s32 *)PSJSValueImpl::NewFromPool(*(PSJSContext const *)q, *(psjsstring const *)(s + 0x1C));
@@ -1231,17 +1176,10 @@ extern "C" char *func_00031FA4(u16 *);
 extern const char s_fmt_3200C[];
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 200)
 extern "C" void func_0003200C(u16 *arg0) {
     char *s = func_00031FA4(arg0);
     sce_paf_private_printf(s_fmt_3200C, s);
-    ::PSJS_Free(s);
-}
-#elif FW_VERSION >= 150 && FW_VERSION < 200
-extern "C" extern const char D_00170860[];
-extern "C" void func_0003200C(u16 *arg0) {
-    char *s = func_00031FA4(arg0);
-    sce_paf_private_printf(D_00170860, s);
     ::PSJS_Free(s);
 }
 #endif
@@ -1252,7 +1190,7 @@ extern "C" u32 D_00137D34[];
 #define PUTC_2F9B4(c) do { if (pos < bufSize) buf[pos++] = (c); } while (0)
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 200)
 extern "C" void func_0002F9B4(u8 *buf, int bufSize, float val) {
     union {
         float f;
@@ -1443,16 +1381,12 @@ extern "C" void func_0002F9B4(u8 *buf, int bufSize, float val) {
 #undef PUTC_2F9B4
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 200)
 const char s_fmt_3200C[] = "%s";
 #endif
 
 #if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_02CCB4", func_0003200C);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_02CCB4", func_0002F9B4);
 #endif
 
 #if FW_VERSION < 200

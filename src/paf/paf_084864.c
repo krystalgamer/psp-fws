@@ -168,7 +168,7 @@ int paf::PhClock::Create(const datetime_t *time, u32 flags, const PafWStr &am, c
     for (s32 i = 0; i < 6; i++) {
         this->spins[i] = new PhNumSpin(this, 0);
     }
-    this->ampm = new PhLabelSpin(this, 0);
+    this->ampm = new PhItemSpin(this, 0);
 
     this->spins[0]->Create(2000, 2099, true, 4, this->digits, 0);
     this->spins[1]->Create(1, 12, true, 2, this->digits, 0);
@@ -176,7 +176,7 @@ int paf::PhClock::Create(const datetime_t *time, u32 flags, const PafWStr &am, c
     this->spins[3]->Create(0, 23, true, 2, this->digits, 0);
     this->spins[4]->Create(0, 59, true, 2, this->digits, 0);
     this->spins[5]->Create(0, 59, true, 2, this->digits, 0);
-    this->ampm->SetCount(2, true);
+    this->ampm->SetItemCount(2, true);
     SetAmPmStr(am, pm);
 
     for (s32 i = 0; i < 6; i++) {

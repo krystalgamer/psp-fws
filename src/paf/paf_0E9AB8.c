@@ -1,5 +1,7 @@
 /* compiler[100]: 1.5.1 */
-/* cflags[100,150,151,152]: -O2 -fno-merge-constants */
+/* cflags[100]: -O2 -fno-merge-constants */
+/* cst[150,151,152]: unmerged */
+/* cflags[150,151,152]: -O2 */
 /* lang: c++ */
 #include "common.h"
 #define PAF_PHEVENT_INLINE_DTOR 1
@@ -8,6 +10,133 @@
 #if FW_VERSION == 100
 /* paf_100_PhMenuList.c holds func_000E9634..func_0008F4CC for FW 1.00 */
 #else
+#if FW_VERSION >= 150 && FW_VERSION < 200
+/* 1.50-1.52: the PhMenuList object starts here (its constructor's float pool follows func_000E9AF0's jump table) */
+s32 func_000E9634(paf::PhWidget *arg0, s32 arg1) {
+    s32 var_v0;
+
+    var_v0 = 1;
+    if (D_001A47D8 != arg1) {
+        var_v0 = func_0008A944(arg0, arg1);
+    }
+    return var_v0;
+}
+
+s32 func_000E9660(void) {
+    return D_001A47D8;
+}
+
+const char *paf::PhMenuList::WidgetType() {
+    return (const char *) D_001A47D8;
+}
+
+INCLUDE_RODATA("nonmatchings/paf_0E9AB8", D_0019A6AC);
+
+INCLUDE_RODATA("nonmatchings/paf_0E9AB8", D_0019A6C0);
+
+INCLUDE_RODATA("nonmatchings/paf_0E9AB8", D_0019A798);
+
+INCLUDE_RODATA("nonmatchings/paf_0E9AB8", D_0019A7B8);
+
+INCLUDE_RODATA("nonmatchings/paf_0E9AB8", D_0019A89C);
+
+extern "C" void func_000C24C8(void *, void *);
+extern "C" void func_0008A498(void *, void *, void *);
+
+struct Vec4_ML {
+    float x, y, z, w;
+    Vec4_ML() {}
+    Vec4_ML(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+};
+
+struct PhSRender_ML {
+    virtual void key_anchor();
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    PhSRender_ML() : f4(1), f8(1), fC(0x1110140), f10(0) {}
+};
+
+struct PhSText_ML {
+    u8 pad[0x3C0];
+    PhSText_ML(void *r) { func_000C24C8(this, r); }
+};
+
+struct PhAppear_Base_ML {
+    void *id;
+    PhSRender_ML r;
+    u8 pad1C[4];
+    virtual void key_anchor();
+    PhAppear_Base_ML(void *a1) : id(a1), r() {}
+};
+
+struct AppearText_ML : public PhAppear_Base_ML {
+    PhSText_ML t0;
+    virtual void key_anchor();
+    AppearText_ML(void *a1) : PhAppear_Base_ML(a1), t0(&r) {}
+};
+
+struct PhLabelText_ML : public paf::PhWidget {
+    void SetScale(const Vec4_ML &v) {
+        vfunc50(*(const vec4 *)&v);
+        KillTimerCB(0x1000002);
+    }
+    void SetAlpha(float a) {
+        vfunc54(a, true);
+        KillTimerCB(0x1000003);
+    }
+};
+
+struct PhList_ML {
+    virtual void key_anchor();
+    u8 pad4[0x204];
+    float f208;
+    u8 pad20C[0x370 - 0x20C];
+    Vec4_ML f370;
+    Vec4_ML f380;
+    u8 pad390[0x6B0 - 0x390];
+    void *f6B0;
+    u8 pad6B4[0x6C8 - 0x6B4];
+    PhList_ML(paf::PhWidget *p, paf::PhAppear *a);
+};
+
+struct PhMenuList_Ctor : public PhList_ML {
+    bool f6C8;
+    bool f6C9;
+    u8 pad6CA[2];
+    s32 f6CC;
+    s32 f6D0;
+    s32 f6D4;
+    float f6D8[10];
+    PhLabelText_ML *f700;
+    virtual void key_anchor();
+    PhMenuList_Ctor(paf::PhWidget *parent, paf::PhAppear *appear);
+};
+
+PhMenuList_Ctor::PhMenuList_Ctor(paf::PhWidget *parent, paf::PhAppear *appear)
+    : PhList_ML(parent, appear),
+      f6C8(false), f6C9(false), f6CC(-1), f6D0(0), f6D4(0) {
+    f6D8[0] = 0.0f; f6D8[1] = 0.0f; f6D8[2] = 0.0f; f6D8[3] = 0.0f; f6D8[4] = 0.0f;
+    f6D8[5] = 0.0f; f6D8[6] = 0.0f; f6D8[7] = 0.0f; f6D8[8] = 0.0f; f6D8[9] = 0.0f;
+    void *mem = ::operator new(0x330);
+    AppearText_ML *app = new AppearText_ML(0);
+    func_0008A498(mem, f6B0, app);
+    f700 = (PhLabelText_ML *)mem;
+    f370 = Vec4_ML(0.5f, 0.5f, 0.5f, 1.0f);
+    f380 = Vec4_ML(0.9f, 0.9f, 0.9f, 1.0f);
+    f700->vfunc6C(0xF, 0x20);
+    {
+        Vec4_ML v(0.0f, 6.0f, 0.0f, 1.0f);
+        f700->vfunc74(0x10, *(const vec4 *)&v);
+    }
+    f700->vfunc6C(0x19, 1);
+    f700->vfunc68(0xD, false);
+    f700->SetScale(Vec4_ML(1.0f, 1.0f, 1.0f, 0.0f));
+    f700->SetAlpha(f208);
+}
+#endif
+
 #if FW_VERSION < 250 || FW_VERSION == 282
 Class_0019AA20::~Class_0019AA20() {
 }
@@ -151,7 +280,7 @@ INCLUDE_ASM("nonmatchings/paf_0E9AB8", _ZN3paf10PhMenuList6CreateEiiii);
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", _ZN3paf10PhMenuList10UpdateItemEi);
 #endif
 
-#if FW_VERSION < 250 || FW_VERSION == 282
+#if (FW_VERSION >= 200 && FW_VERSION < 250) || FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/paf_0E9AB8", func_000E9AF0);
 #endif
 
@@ -212,6 +341,7 @@ struct PhMenuList_150 : public paf::PhWidget {
     float t0_6FC;
     paf::PhWidget *cursor;
 
+    s32 HandleKeyEvent(paf::PhEvent *ev);
     s32 HandleFocusOut(paf::PhEvent *ev);
     s32 SetFocus150(paf::PhEvent *ev, bool b);
     void UpdateState150();
@@ -228,6 +358,52 @@ struct PhMenuList_150 : public paf::PhWidget {
     void UpdateScrollStyle();
     void OnCursorTimer(struct Timer_930C8 *timer);
 };
+
+s32 PhMenuList_150::HandleKeyEvent(paf::PhEvent *ev) {
+    HandleKeycodeEvent(ev);
+    if ((u16) ev->type == 0x11) {
+        u32 key = ev->unk8;
+        switch (key & 0xFF) {
+        case 1:
+            if (this->selIdx > 0) {
+                DoCallBack(0x80008, ev);
+                SetSelection150(this->selIdx - 1);
+            } else {
+                this->unk331 = 1;
+            }
+            break;
+        case 2:
+            if (this->selIdx < this->itemNum33C - 1) {
+                DoCallBack(0x80008, ev);
+                SetSelection150(this->selIdx + 1);
+            } else {
+                this->unk331 = 1;
+            }
+            break;
+        case 26:
+            if (!((key >> 8) & 0x80)) {
+                if (this->rows[this->selSlot][0]->unk1EC == 2) {
+                    DoCallBack(0x80007, ev);
+                }
+                ev->unkC = this->selIdx;
+                DoCallBack(0x80004, ev);
+            }
+            break;
+        case 27:
+            if (!((key >> 8) & 0x80)) {
+                DoCallBack(0x80003, ev);
+            }
+            break;
+        case 28:
+            if (!((key >> 8) & 0x80)) {
+                ev->unkC = this->selIdx;
+                DoCallBack(0x80005, ev);
+            }
+            break;
+        }
+    }
+    return 0;
+}
 
 extern "C" s32 func_0008B430(void *, paf::PhEvent *);
 extern "C" s32 func_0008B5B0(void *, paf::PhEvent *, bool);

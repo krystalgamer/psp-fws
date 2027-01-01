@@ -4,7 +4,14 @@
 #include "common.h"
 #include "photo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
+/* alignment word and 8-byte header (offset-to-top, RTTI) of the vtable that starts this unit's rodata */
+extern const u32 D_00023FC0_vtbl_hdr[3] = { 0, 0, 0 };
+#elif FW_VERSION < 201
+extern const u32 D_00024EC8_vtbl_hdr[2] = { 0, 0 };
+#endif
+
+#if FW_VERSION < 201
 Arr_0001E1E4::Arr_0001E1E4(const Arr_0001E1E4Alloc &a) : alloc(a) {
     data = NULL;
     count = 0;
@@ -275,9 +282,8 @@ s32 func_0001E814(PhotoObj *arg0) {
     return arg0->unk4C;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E81C);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E8CC);
+Class_00025068::Class_00025068(Str_0000389C path, s32 x) : Class_00024F30(path, x) {
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E97C);
 #endif
@@ -331,7 +337,32 @@ extern "C" PhSortKey func_0001EF68(struct PhSortItem *it) {
     return PhSortKey(sce_paf_private_atoi(a.buf), sce_paf_private_atoi(b.buf));
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F2A4);
+static inline s32 PhStrCmp(const char *a, const char *b) {
+    return sce_paf_private_strcmp(a, b);
+}
+static inline s32 PhCompareName(PhNamed *a, PhNamed *b) {
+    return PhStrCmp(a->GetName().buf, b->GetName().buf);
+}
+extern "C" s32 func_0001F2A4(const void *a, const void *b) {
+    PhNamed *pa = *(PhNamed **) a;
+    PhNamed *pb = *(PhNamed **) b;
+    PhSortKey x = func_0001EF68((PhSortItem *) pa);
+    PhSortKey y = func_0001EF68((PhSortItem *) pb);
+
+    if (x.hi < y.hi) {
+        return -1;
+    }
+    if (y.hi < x.hi) {
+        return 1;
+    }
+    if (x.lo < y.lo) {
+        return -1;
+    }
+    if (y.lo < x.lo) {
+        return 1;
+    }
+    return PhCompareName(pa, pb);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -425,7 +456,37 @@ PhSortKey func_0001EF68(struct PhSortItem *it) {
     return PhSortKey(sce_paf_private_atoi(a.buf), sce_paf_private_atoi(b.buf));
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F2A4);
+struct PhNamed150 {
+    void *vptr;
+    const char *name;
+    Str_0000389C GetName() const { return Str_0000389C(name); }
+};
+static inline s32 PhStrCmp(const char *a, const char *b) {
+    return sce_paf_private_strcmp(a, b);
+}
+static inline s32 PhCompareName(PhNamed150 *a, PhNamed150 *b) {
+    return PhStrCmp(a->GetName().buf, b->GetName().buf);
+}
+extern "C" s32 func_0001F2A4(const void *a, const void *b) {
+    PhNamed150 *pa = *(PhNamed150 **) a;
+    PhNamed150 *pb = *(PhNamed150 **) b;
+    PhSortKey x = func_0001EF68((PhSortItem *) pa);
+    PhSortKey y = func_0001EF68((PhSortItem *) pb);
+
+    if (x.hi < y.hi) {
+        return -1;
+    }
+    if (y.hi < x.hi) {
+        return 1;
+    }
+    if (x.lo < y.lo) {
+        return -1;
+    }
+    if (y.lo < x.lo) {
+        return 1;
+    }
+    return PhCompareName(pa, pb);
+}
 
 Str_0000389C PhTitleOf(Class_00024FE0 *o);
 
@@ -443,7 +504,46 @@ extern "C" s32 func_0001F340(PhEntryUser *u) {
     return total;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F428);
+extern "C" s32 func_0001E028(const char *path);
+/* removes the files of an entry; 0: done, 1/2: memory stick not usable, 4: other reason, <0 error */
+extern "C" s32 func_0001F428(PhEntryUser *u) {
+    s32 r = 0;
+    if (u->entry != 0) {
+        r = func_0001E028(u->entry->child->GetName().buf);
+        if (r == 0) {
+            Arr_0001F8C4 list(u->entry->items);
+
+            for (u32 i = 0; r == 0 && i < list.Size(); i++) {
+                r = func_0001E028(list.At(i)->GetName().buf);
+            }
+        }
+    }
+    if (r == 0) {
+        return 0;
+    }
+    s32 s = func_0001CB00();
+    if (s > 0) {
+        return 2;
+    }
+    if (s < 0) {
+        return s;
+    }
+    s = func_0001CBF0();
+    if (s > 0) {
+        return 1;
+    }
+    if (s < 0) {
+        return s;
+    }
+    s = func_0001CB60();
+    if (s > 0) {
+        return 2;
+    }
+    if (s < 0) {
+        return s;
+    }
+    return 4;
+}
 
 /* true for a file without the owner's write permission bit */
 extern "C" s32 func_0001F570(void *path) {
@@ -790,16 +890,6 @@ extern "C" VStrN func_0001F6A8(PhNamed *o) {
 
     return func_0000394C((const VStr *) &name, a + 1, b - a - 1);
 }
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F760);
-
-void func_0001F7F4(void) {
-    func_0001F760(1, 0xFFFF);
-}
-
-void func_0001F814(void) {
-    func_0001F760(0, 0xFFFF);
-}
 #endif
 
 #if FW_VERSION < 201
@@ -836,7 +926,46 @@ extern "C" s32 func_0001D9C8(PhEntryUser *u) {
     return total;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001DAB0);
+extern "C" s32 func_0001DF9C(const char *path);
+/* removes the files of an entry; 0: done, 1/2: memory stick not usable, 4: other reason, <0 error */
+extern "C" s32 func_0001DAB0(PhEntryUser *u) {
+    s32 r = 0;
+    if (u->entry != 0) {
+        r = func_0001DF9C(u->entry->child->GetName().buf);
+        if (r == 0) {
+            Arr_0001F8C4 list(u->entry->items);
+
+            for (u32 i = 0; r == 0 && i < list.Size(); i++) {
+                r = func_0001DF9C(list.At(i)->GetName().buf);
+            }
+        }
+    }
+    if (r == 0) {
+        return 0;
+    }
+    s32 s = func_0001CB00();
+    if (s > 0) {
+        return 2;
+    }
+    if (s < 0) {
+        return s;
+    }
+    s = func_0001CBF0();
+    if (s > 0) {
+        return 1;
+    }
+    if (s < 0) {
+        return s;
+    }
+    s = func_0001CB60();
+    if (s > 0) {
+        return 2;
+    }
+    if (s < 0) {
+        return s;
+    }
+    return 4;
+}
 
 /* true for a file without the owner's write permission bit */
 extern "C" s32 func_0001FA80(void *path) {
@@ -891,16 +1020,6 @@ s32 func_0001DDE8(PhOrientItem2 *o) {
 void func_0001DE58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 }
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F760);
-
-void func_0001F7F4(void) {
-    func_0001F760(1, 0xFFFF);
-}
-
-void func_0001F814(void) {
-    func_0001F760(0, 0xFFFF);
-}
 #endif
 
 #if FW_VERSION == 100
@@ -911,11 +1030,15 @@ void func_0001DE58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         func_00017DC4(arg1);
     }
 }
+#endif
 
+#if FW_VERSION < 201
 /* a path string, constructed and destroyed by this TU's static initialization (func_0001F760, called by
    _GLOBAL__I/_D func_0001F7F4/func_0001F814 from .ctors/.dtors) */
 Str_0000389C D_0002571C(D_00025030);
+#endif
 
+#if FW_VERSION == 100
 /* the alignment word and 8-byte header (offset-to-top, RTTI) of the vtable that starts the next object's rodata */
 __asm__(".section .rodata\n.space 12\n.previous");
 #endif

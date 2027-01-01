@@ -2415,47 +2415,31 @@ INCLUDE_ASM("nonmatchings/paf_0C52B8", scePaf_DDA68BE8);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION < 200
+struct TimerIter_150 {
+    paf::PhTimerNode *p;
+    TimerIter_150() {}
+    TimerIter_150(paf::PhTimerNode *n) : p(n) {}
+    TimerIter_150(const TimerIter_150 &o) : p(o.p) {}
+    TimerIter_150 operator++(int) { TimerIter_150 t(*this); p = p->next; return t; }
+    bool operator==(const TimerIter_150 &o) const { return p == o.p; }
+    bool operator!=(const TimerIter_150 &o) const { return p != o.p; }
+} __attribute__((aligned(16)));
+#endif
+
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler11KillTimerCBEi);
 
-#if FW_VERSION == 150
-struct TimerNode_150 {
-    TimerNode_150 *next;
-    TimerNode_150 *prev;
-    s32 id;
-};
-struct TimerIter_150 {
-    TimerNode_150 *p;
-    TimerIter_150() {}
-    TimerIter_150(const TimerIter_150 &o) : p(o.p) {}
-} __attribute__((aligned(16)));
-static inline TimerNode_150 *get_timer_node_150(void *p) {
-    return *(TimerNode_150 **)((u8 *)p + 0x1A0);
-}
+#if FW_VERSION < 200
 s32 paf::PhHandler::IsTimerCB(s32 id) {
-    int r;
-    TimerNode_150 *head;
-    TimerIter_150 first;
     if (id == 0x1000007) {
         id = 0x1000006;
     }
-    head = get_timer_node_150(this);
-    first.p = head;
-    for (;;) {
-        r = 1;
-        TimerIter_150 cur(first);
-        TimerNode_150 *nx = cur.p->next;
-        first.p = nx;
-        TimerIter_150 last;
-        last.p = head->prev;
-        if (cur.p == last.p) {
-            r = 0;
-            break;
-        }
-        if (id == nx->id) {
-            break;
-        }
+    PhTimerNode *head = this->timers.head;
+    TimerIter_150 it(head);
+    while (!(it++ == TimerIter_150(head->prev))) {
+        if (id == it.p->id) return 1;
     }
-    return r;
+    return 0;
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler9IsTimerCBEi);

@@ -57,15 +57,16 @@ segments:
       - [0xA4, c, photo_plugin]
       - [0x3358, c, photo_plugin_00345C]
       - [0x3A20, c, photo_plugin_017178]
-      - [0x11208, c, photo_plugin_00FC54]
+      - [0x111E8, c, photo_plugin_00FC54]
+      - [0x12ABC, c, photo_plugin_011254]
+      - [0x1345C, c, photo_plugin_013428]
       - [0x135D0, c, photo_plugin_01359C]
       - [0x18DF0, c, photo_plugin_016DB4]
       - [0x1A050, c, photo_plugin_02BC40]
-      - [0x1D588, c, photo_plugin_01B53C]
-      - [0x1E1BC, c, photo_plugin_01C544]
+      - [0x1E1AC, c, photo_plugin_01C544]
       - [0x1F810, c, photo_plugin_01DF5C]
       - [0x2105C, c, photo_plugin_01F63C]
-      - [0x21E30, c, photo_plugin_crtend]
+      - [0x217A0, c, photo_plugin_crtend]
       - { start: 0x21E88, type: asm, name: fini, linker_section: .fini }
       - { start: 0x21EA4, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x22434, type: prxpad, order: .text }
@@ -80,7 +81,23 @@ segments:
       - { start: 0x225A0, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x22868, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x22BD4, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x22BD8, type: .rodata, name: photo_plugin, linker_section: .ctors }
+      - { start: 0x22BDC, type: .rodata, name: photo_plugin_017178, linker_section: .ctors }
+      - { start: 0x22BE0, type: .rodata, name: photo_plugin_00FC54, linker_section: .ctors }
+      - { start: 0x22BE4, type: rodata, name: ctors_22BE4, linker_section: .ctors }
+      - { start: 0x22BE8, type: .rodata, name: photo_plugin_02BC40, linker_section: .ctors }
+      - { start: 0x22BEC, type: .rodata, name: photo_plugin_01C544, linker_section: .ctors }
+      - { start: 0x22BF0, type: .rodata, name: photo_plugin_01F63C, linker_section: .ctors }
+      - { start: 0x22BF4, type: rodata, name: ctors_22BF4, linker_section: .ctors }
       - { start: 0x22BF8, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x22BFC, type: .rodata, name: photo_plugin, linker_section: .dtors }
+      - { start: 0x22C00, type: .rodata, name: photo_plugin_017178, linker_section: .dtors }
+      - { start: 0x22C04, type: .rodata, name: photo_plugin_00FC54, linker_section: .dtors }
+      - { start: 0x22C08, type: rodata, name: dtors_22C08, linker_section: .dtors }
+      - { start: 0x22C0C, type: .rodata, name: photo_plugin_02BC40, linker_section: .dtors }
+      - { start: 0x22C10, type: .rodata, name: photo_plugin_01C544, linker_section: .dtors }
+      - { start: 0x22C14, type: .rodata, name: photo_plugin_01F63C, linker_section: .dtors }
+      - { start: 0x22C18, type: rodata, name: dtors_22C18, linker_section: .dtors }
       - { start: 0x22C1C, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x22C20, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - { start: 0x22C24, type: prxpad, order: .rodata }
@@ -91,11 +108,10 @@ segments:
       - [0x245A8, .rodata, photo_plugin_01359C]
       - [0x24DB0, .rodata, photo_plugin_016DB4]
       - [0x24E38, .rodata, photo_plugin_02BC40]
-      - [0x24E68, .rodata, photo_plugin_01B53C]
-      - [0x24E98, .rodata, photo_plugin_01C544]
+      - [0x24E90, .rodata, photo_plugin_01C544]
       - [0x25010, .rodata, photo_plugin_01DF5C]
       - [0x25078, .rodata, photo_plugin_01F63C]
-      - [0x250A0, .rodata, photo_plugin_crtend]
+      - [0x25094, .rodata, photo_plugin_crtend]
       - { start: 0x25128, type: prxpad, order: .rodata }
   - name: photo_plugin_seg1
     type: code
@@ -104,6 +120,14 @@ segments:
     bss_size: 0x2A4
     subsegments:
       - [0x25130, data, photo_plugin_data]
-      - { start: 0x2546C, type: bss, vram: 0x253F0 }
+      - { start: 0x2546C, type: bss, vram: 0x253F0, name: bss_253F0 }
+      - { start: 0x2546C, type: .bss, vram: 0x2540C, name: photo_plugin }
+      - { start: 0x2546C, type: .bss, vram: 0x25424, name: photo_plugin_017178 }
+      - { start: 0x2546C, type: .bss, vram: 0x25490, name: photo_plugin_00FC54 }
+      - { start: 0x2546C, type: bss, vram: 0x254BC, name: bss_254BC }
+      - { start: 0x2546C, type: .bss, vram: 0x25650, name: photo_plugin_02BC40 }
+      - { start: 0x2546C, type: .bss, vram: 0x2566C, name: photo_plugin_01C544 }
+      - { start: 0x2546C, type: .bss, vram: 0x25678, name: photo_plugin_01F63C }
+      - { start: 0x2546C, type: bss, vram: 0x25690, name: bss_25690 }
   - [0x2546C, bin, elf_trailer]
   - [0x35BA4]

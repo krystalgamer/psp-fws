@@ -2144,25 +2144,7 @@ extern "C" Ent0924C *func_00009004(void) {
 }
 #endif
 
-#if FW_VERSION == 152
-extern "C" s32 D_0004D450;
-extern "C" Ent0924C *func_00009180(void) {
-    while (D_0004D050[D_0004D450].job != 0) {
-        D_0004D450++;
-        if (D_0004D450 >= 32) {
-            D_0004D450 = 0;
-        }
-    }
-    Ent0924C *e = &D_0004D050[D_0004D450++];
-    sce_paf_private_memset(e, 0, sizeof(Ent0924C));
-    if (D_0004D450 >= 32) {
-        D_0004D450 = 0;
-    }
-    return e;
-}
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 D_0004D450;
 
 extern "C" Ent0924C *func_000091A0(void) {

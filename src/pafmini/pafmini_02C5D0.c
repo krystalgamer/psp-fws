@@ -1128,17 +1128,10 @@ extern "C" char *func_0002F22C(u16 *s) {
 extern const char s_fmt_2F294[];
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 200)
 extern "C" void func_0002F294(s32 arg0) {
     char *s = func_0002F22C((u16 *) arg0);
     sce_paf_private_printf(s_fmt_2F294, s);
-    ::PSJS_Free(s);
-}
-#elif FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" extern const char D_000FF1B0[];
-extern "C" void func_0002F294(s32 arg0) {
-    char *s = func_0002F22C((u16 *) arg0);
-    sce_paf_private_printf(D_000FF1B0, s);
     ::PSJS_Free(s);
 }
 #endif
@@ -1149,7 +1142,7 @@ extern "C" u32 D_0010E204[];
 #define PUTC_2F2D0(c) do { if (pos < bufSize) buf[pos++] = (c); } while (0)
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 200)
 extern "C" void func_0002F2D0(u8 *buf, int bufSize, float val) {
     union {
         float f;
@@ -1342,10 +1335,6 @@ const char s_fmt_2F294[] = "%s";
 
 #if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002F294);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_02C5D0", func_0002F2D0);
 #endif
 
 #if FW_VERSION < 201

@@ -1557,7 +1557,7 @@ void func_000012DC(s32 arg0, paf::PhEvent *arg1) {
         if (D_000496A4 == 0) {
 
         } else {
-            func_0000C9E8(D_000496A4, 1);
+            func_0000C9E8((Unk_D_000663E8 *) D_000496A4, 1);
         }
     }
 }

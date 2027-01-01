@@ -1120,13 +1120,13 @@ struct Obj_109B80 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void Obj_109B80::Draw1(s32) {
     float one = 1.0f;
     float half = 0.5f;
     this->f1538 = 5;
     this->f1548 = 2;
-    this->f154C = 0x30000;
+    this->f154C = FW_VERSION >= 150 ? 0x10000 : 0x30000;
     this->f1558 = half;
     this->v15B0 = vec4(3.0f, -3.0f, 0.0f, one);
     this->f1554 = one;
@@ -1143,7 +1143,7 @@ void Obj_109B80::Draw1(s32) {
     ((paf::PhSPrim *)p0)->SetStyle(0xE, 2);
     Prim_109B80 *p1 = &this->s680;
     ((paf::PhSPrim *)p1)->SetStyle(0xE, 2);
-    this->sF0.v20 = vec4(395.0f, (this->vCB0.y - 5.0f) - 3.215f, 0.0f, one);
+    this->sF0.v20 = vec4(FW_VERSION >= 150 ? 394.0f : 395.0f, (this->vCB0.y - 5.0f) - 3.215f, 0.0f, one);
     vec4 v = this->sF0.v20 + this->v15B0;
     p0->flags4 |= 0x10000;
     p1->flags4 |= 0x10000;
@@ -4869,6 +4869,37 @@ extern "C" void func_001116D0(Obj_11129C *obj, Ev_11129C *ev, s32 arg2, Data_111
     obj->GetAppear()->SetStyle(0x9, 0x10, c + vec4(3.0f, -3.0f, 0.0f, 1.0f));
     obj->GetAppear()->SetStyle(0x1, 0x10, d->v560 * s + (*b) * t);
     if (*(s32 *)((u8 *)obj->GetAppear() + 0x1538 + XMAPP_150_P10) == 4) {
+        b = &d->v590;
+        c = d->v580 * s + (*b) * t;
+        obj->GetAppear()->SetStyle(0x11, 0x10, c);
+        b = &d->v5B0;
+        obj->GetAppear()->SetStyle(0x14, 0x10, c + vec4(3.0f, -3.0f, 0.0f, 1.0f));
+        c = d->v5A0 * s + (*b) * t;
+        obj->GetAppear()->SetStyle(0x12, 0x10, c);
+        b = &d->v5D0;
+        obj->GetAppear()->SetStyle(0x15, 0x10, c + vec4(3.0f, -3.0f, 0.0f, 1.0f));
+        c = d->v5C0 * s + (*b) * t;
+        obj->GetAppear()->SetStyle(0x13, 0x10, c);
+        obj->GetAppear()->SetStyle(0x16, 0x10, c + vec4(3.0f, -3.0f, 0.0f, 1.0f));
+    }
+}
+#elif FW_VERSION < 200
+extern "C" vec4 &func_00118BEC(vec4 &, const vec4 &);         /* operator+= */
+
+extern "C" void func_001116D0(Obj_11129C *obj, Ev_11129C *ev, s32 arg2, Data_1114FC *d) {
+    float t = ev->f10;
+    float s = 1.0f - t;
+    vec4 *b = &d->v550;
+    vec4 c = d->v540 * s + (*b) * t;
+    obj->GetAppear()->SetStyle(0, 0x10, c);
+    obj->GetAppear()->SetStyle(0xE, 0x10, c + vec4(3.0f, -3.0f, 0.0f, 1.0f));
+    obj->GetAppear()->SetStyle(0x7, 0x10, c);
+    func_00118BEC(c, ((PhAppearXmItem_XM *)obj->GetAppear())->param15D0);
+    obj->GetAppear()->SetStyle(0x8, 0x10, c);
+    b = &d->v570;
+    obj->GetAppear()->SetStyle(0x9, 0x10, c + vec4(3.0f, -3.0f, 0.0f, 1.0f));
+    obj->GetAppear()->SetStyle(0x1, 0x10, d->v560 * s + (*b) * t);
+    if (((PhAppearXmItem_XM *)obj->GetAppear())->mode == 4) {
         b = &d->v590;
         c = d->v580 * s + (*b) * t;
         obj->GetAppear()->SetStyle(0x11, 0x10, c);
