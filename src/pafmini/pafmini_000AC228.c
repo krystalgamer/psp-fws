@@ -2770,7 +2770,6 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B3068);
 extern "C" {
 void func_000CF24C(u8 *);
 extern AtokDicEntry_150 D_0010116C[5];
-s32 func_000CF0A4(s32, s32, void *);
 }
 s32 AtokEngine_150::GetDicList(long *outCount, u32 **outLens, char **outBuf) {
     s32 count;
