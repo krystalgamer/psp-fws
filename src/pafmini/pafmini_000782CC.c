@@ -1,10 +1,18 @@
 /* compiler[100]: 1.5.1 */
 /* cflags: -Os */
 /* lang: c++ */
+#define PAFMINI_00049D40_OWN
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
+extern "C" {
+int func_00049D40(void *, int, int);
+int func_00049DA4(void *, int, int);
+int func_00049E08(void *, int, int);
+int func_00049EAC(void *, int, int);
+}
+
 s32 func_000782CC(struct Unk_func_000782CC_0 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_v0;
     s32 var_v1;

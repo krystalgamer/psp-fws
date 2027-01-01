@@ -1434,7 +1434,7 @@ void func_00038C7C(MusicCmd *cmd) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 MUSIC_SET_LIST(s32 count, s32 *list, u32 mode, void *arg3) {
     s32 r = 0x5001;
     if (mode < 3) {
@@ -1452,23 +1452,6 @@ extern "C" s32 MUSIC_SET_LIST(s32 count, s32 *list, u32 mode, void *arg3) {
 }
 #endif
 
-#if FW_VERSION == 150
-extern "C" s32 MUSIC_SET_LIST(s32 count, s32 *list, u32 mode, void *arg3) {
-    s32 r = 0x5001;
-    if (mode < 3) {
-        D_00063070.unk0 = count;
-        r = 0;
-        if (D_00063070.unk1C != 0) {
-            delete[] D_00063070.unk1C;
-            D_00063070.unk1C = 0;
-        }
-        D_00063070.unk1C = list;
-        D_00063070.unk50 = mode;
-        D_00063070.unk60 = arg3;
-    }
-    return r;
-}
-#endif
 
 #if FW_VERSION == 100
 s32 func_00038CA8(s32 arg0, s32 arg1, u32 arg2) {
@@ -2092,7 +2075,7 @@ extern "C" s32 func_0003993C(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s
 
 #if FW_VERSION == 152
 void func_0003C1F4(s32 arg0) {
-    func_0001D114(func_0001461C(), arg0);
+    func_0001D230(func_0001461C(), arg0);
 }
 
 extern "C" void func_0003C224(s32 track) {
@@ -2104,7 +2087,7 @@ extern "C" void func_0003C224(s32 track) {
 
 #if FW_VERSION == 150
 void func_0003C5C4(s32 arg0) {
-    func_0001D230(func_0001461C(), arg0);
+    func_0001D230((MusicPlayerObj *) func_0001461C(), arg0);
 }
 
 extern "C" void func_0003C5F4(s32 track) {
@@ -2116,10 +2099,10 @@ extern "C" void func_0003C5F4(s32 track) {
 
 #if FW_VERSION == 103
 extern "C" s32 func_00015CB8(void);
-extern "C" void func_0001E1A4(s32, s32);
+
 
 extern "C" void func_0003B544(s32 arg0) {
-    func_0001E1A4(func_00015CB8(), arg0);
+    func_0001D230(func_00015CB8(), arg0);
 }
 
 extern "C" void func_0003B574(s32 track) {

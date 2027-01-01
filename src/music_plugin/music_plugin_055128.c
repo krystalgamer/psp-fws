@@ -372,7 +372,7 @@ struct Decoder_55708 {
 };
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 Self5563C::ReleaseCodec() {
     if (this->f4132 != 0) {
         if (sceAudiocodecReleaseEDRAM(this->cb44) < 0) {
@@ -383,16 +383,6 @@ s32 Self5563C::ReleaseCodec() {
 }
 #endif
 
-#if FW_VERSION == 152
-s32 Self5563C::ReleaseCodec() {
-    if (this->f4132 != 0) {
-        if (sceAudiocodecReleaseEDRAM(this->cb44) < 0) {
-            return -1;
-        }
-    }
-    return 0;
-}
-#endif
 
 #if FW_VERSION < 201
 s32 Decoder_55708::Method_55708(AudioBuf_55708 *inBuf, AudioBuf_55708 *outBuf) {
@@ -540,7 +530,7 @@ s32 func_00055B1C(void) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 Mu55A44::ReleaseCodec() {
     if (this->has_edram != 0) {
         if (sceAudiocodecReleaseEDRAM(this->codec) < 0) {
@@ -551,16 +541,6 @@ s32 Mu55A44::ReleaseCodec() {
 }
 #endif
 
-#if FW_VERSION == 152
-s32 Mu55A44::ReleaseCodec() {
-    if (this->has_edram != 0) {
-        if (sceAudiocodecReleaseEDRAM(this->codec) < 0) {
-            return -1;
-        }
-    }
-    return 0;
-}
-#endif
 
 #if FW_VERSION < 201
 s32 Decoder_55708::Method_55B24(AudioBuf_55708 *inBuf, AudioBuf_55708 *outBuf) {

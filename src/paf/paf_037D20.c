@@ -4,7 +4,7 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 paf::Image::Rotation90(int n) {
     int r = n % 4;
     Class_00126EC8 *op;

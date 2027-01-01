@@ -3367,7 +3367,7 @@ s32 Obj_14560::GetAttr1(const psjsname &name, PSJSValue *out) {
     } else if (name == n->f138) {
         if (out != 0) {
             u8 *parentNode;
-            s32 res = func_000333F8((u8 *) f1C, &parentNode);
+            s32 res = func_000333F8((struct ResNode *) f1C, &parentNode);
             if (parentNode != 0) {
                 DispatchLock_158B4 lk;
                 *out = func_00008E78(f20, (s32) parentNode);

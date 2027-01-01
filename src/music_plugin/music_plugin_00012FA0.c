@@ -110,7 +110,7 @@ extern "C" void func_000131D0(LH12FA0 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0001322C(MusicMainList *arg0) {
     MusicMainListNode *temp_v0;
     MusicMainListNode *var_v1;
@@ -144,70 +144,4 @@ s32 func_00001340(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 150
-void func_0001322C(MusicMainList *arg0) {
-    MusicMainListNode *temp_v0;
-    MusicMainListNode *var_v1;
-    MusicMainListNode *temp_s0;
-    MusicMainListNode *var_v0;
 
-    var_v1 = (MusicMainListNode *)arg0->head;
-    var_v0 = (MusicMainListNode *)var_v1->next;
-    if (__builtin_expect(var_v0 != var_v1, 1)) {
-        do {
-            temp_s0 = (MusicMainListNode *)var_v0->next;
-            sce_paf_private_free2(var_v0);
-            var_v1 = (MusicMainListNode *)arg0->head;
-            var_v0 = temp_s0;
-        } while (temp_s0 != var_v1);
-    }
-    var_v1->next = var_v1;
-    arg0->count = 0;
-    temp_v0 = (MusicMainListNode *)arg0->head;
-    temp_v0->prev = temp_v0;
-}
-
-s32 func_00001340(s32 arg0, s32 arg1) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (__builtin_expect(arg1 != 0, 1)) {
-        var_v0 = sce_paf_private_strlen(arg1);
-    }
-    return (s32) func_000015C0(arg0, arg1, var_v0);
-}
-#endif
-
-#if FW_VERSION == 103
-void func_0001322C(MusicMainList *arg0) {
-    MusicMainListNode *temp_v0;
-    MusicMainListNode *var_v1;
-    MusicMainListNode *temp_s0;
-    MusicMainListNode *var_v0;
-
-    var_v1 = (MusicMainListNode *)arg0->head;
-    var_v0 = (MusicMainListNode *)var_v1->next;
-    if (__builtin_expect(var_v0 != var_v1, 1)) {
-        do {
-            temp_s0 = (MusicMainListNode *)var_v0->next;
-            sce_paf_private_free2(var_v0);
-            var_v1 = (MusicMainListNode *)arg0->head;
-            var_v0 = temp_s0;
-        } while (temp_s0 != var_v1);
-    }
-    var_v1->next = var_v1;
-    arg0->count = 0;
-    temp_v0 = (MusicMainListNode *)arg0->head;
-    temp_v0->prev = temp_v0;
-}
-
-s32 func_00001340(s32 arg0, s32 arg1) {
-    s32 var_v0;
-
-    var_v0 = 0;
-    if (__builtin_expect(arg1 != 0, 1)) {
-        var_v0 = sce_paf_private_strlen(arg1);
-    }
-    return (s32) func_000015C0(arg0, arg1, var_v0);
-}
-#endif

@@ -497,11 +497,11 @@ s32 Self16088::Method_16088(s32 key, const V16_16088 &info_, u8 flag) {
 }
 #endif
 
-#if FW_VERSION == 150
-extern "C" s32 func_000162DC(s32, s32, s32);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_00015BAC(s32, s32, s32);
 
 extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
-    if (func_000162DC(arg1, arg2, arg3) == 0) {
+    if (func_00015BAC(arg1, arg2, arg3) == 0) {
         V16_15C1C obj = func_00015C1C(arg1, arg2, arg3, 0, arg4);
         ((Self16088 *) arg1)->Method_16088(arg2, *(V16_16088 *) &obj, arg3);
     }
@@ -516,24 +516,6 @@ extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) 
 }
 #endif
 
-#if FW_VERSION == 152
-extern "C" s32 func_000161EC(s32, s32, s32);
-
-extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
-    if (func_000161EC(arg1, arg2, arg3) == 0) {
-        V16_15C1C obj = func_00015C1C(arg1, arg2, arg3, 0, arg4);
-        ((Self16088 *) arg1)->Method_16088(arg2, *(V16_16088 *) &obj, arg3);
-    }
-    s32 *src;
-    if (arg3) {
-        src = (s32 *)(func_000183F0((u8 *)arg1 + 0xC, &arg2) + 0x18);
-    } else {
-        src = (s32 *)(func_000183F0((u8 *)arg1 + 0xC, &arg2) + 0x14);
-    }
-    func_00012F80(arg0, src);
-    return arg0;
-}
-#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_000163DC(s32 arg0, MusicMainObj *arg1) {

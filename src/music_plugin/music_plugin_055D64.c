@@ -145,7 +145,7 @@ s32 func_00056308(s32 arg0) {
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_00058FF4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_000590E4);
+INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_000564A0);
 
 struct UMDFileParser_56900 {
 #if FW_VERSION == 100
@@ -184,7 +184,7 @@ s32 UMDFileParser_56900::Method_56900(u32 off, s32 size, s32 whence, void *buf, 
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005AB0C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005ABFC);
+INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_000564A0);
 
 struct UMDFileParser_56900 {
 #if FW_VERSION == 100
@@ -223,7 +223,7 @@ s32 UMDFileParser_56900::Method_56900(u32 off, s32 size, s32 whence, void *buf, 
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005A4B4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005A5A4);
+INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_000564A0);
 
 struct UMDFileParser_56900 {
 #if FW_VERSION == 100

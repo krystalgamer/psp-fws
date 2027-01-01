@@ -6,108 +6,121 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION < 151
-extern "C" s32 func_00033ADC(u8 *p, u8 **out) {
-    u32 x = p[0x1D], y = p[0x1C], z = p[0x1E], w = p[0x1F];
-    u32 o = w << 24 | (z << 16 | (x << 8 | y));
-    if (o) { *out = p - o; return 0; }
+struct __attribute__((packed)) ResNode {
+    u8 unk0[4];
+    u32 unk4;
+    u32 unk8;
+    u32 unkC;
+    u8 unk10[8];
+    u32 firstChild;
+    u32 parent;
+    u8 unk20[0x10];
+    u32 data;
+};
+struct __attribute__((packed)) ResHeader {
+    u8 unk0[4];
+    u32 unk4;
+    u8 unk8[4];
+    u32 unkC;
+};
+struct Res {
+    u8 unk0[0xC];
+    ResHeader *header;
+};
+struct __attribute__((packed)) ResBlock {
+    u8 unk0[4];
+    u32 len;
+    u8 data[1];
+};
+
+#if FW_VERSION <= 152
+extern "C" s32 func_00033ADC(ResNode *node, u8 **out) {
+    u32 off = node->parent;
+    if (off) { *out = (u8 *) node - off; return 0; }
     *out = 0;
     return -0x74;
 }
 
-extern "C" s32 func_00033B24(u8 *p, u8 **out);
-
-s32 func_00033B24(u8 *p, u8 **out) {
-    u32 x = p[0x19], y = p[0x18], z = p[0x1A], w = p[0x1B];
-    u32 o = w << 24 | (z << 16 | (x << 8 | y));
-    if (o) { *out = p - o; return 0; }
+extern "C" s32 func_00033B24(ResNode *node, u8 **out) {
+    u32 off = node->firstChild;
+    if (off) { *out = (u8 *) node - off; return 0; }
     *out = 0;
     return -0x75;
 }
 #endif
 
-#if FW_VERSION == 150
-extern "C" u8 *func_00033B9C(s32);
-extern "C" s32 func_000345D0(s32 a0, s32 a1, s32 *a2) {
-    s32 out;
-    s32 r = func_000364B0(a0, a1, (s32) func_00033B9C(a0), (s32) &out, 0x800);
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" s32 func_000345D0(s32 a0, s32 a1, s32 *out) {
+    s32 sp0;
+    u8 *p = func_00033B9C(a0);
+    s32 r = func_000364B0(a0, a1, p, (s32)&sp0, 0x800);
     if (r == 0) {
-        *a2 = out;
+        *out = sp0;
         return 0;
     }
-    *a2 = 0;
+    *out = 0;
     return r;
 }
 #endif
 
-#if FW_VERSION < 151
-s32 func_00033B6C(struct PafResBytes *arg0) {
-    return ((arg0->bF << 0x18) | ((arg0->bE << 0x10) | ((arg0->bD << 8) | arg0->bC))) != 0;
+#if FW_VERSION <= 152
+s32 func_00033B6C(ResNode *node) {
+    return node->unkC != 0;
 }
-
-struct Hdr33B9C { u8 pad[0x30]; u8 b0, b1, b2, b3; };
-struct S33B9C { u8 pad[0xC]; u8 *base; };
 
 u8 *func_00033B9C(s32 arg0) {
-    u8 *base = ((S33B9C *) arg0)->base;
-    Hdr33B9C *h = (Hdr33B9C *) (base + 0x10);
-    u32 off = (((u32) h->b3 << 24) | (((u32) h->b2 << 16) | (((u32) h->b1 << 8) | (u32) h->b0)));
-    if (off != 0) return base + off;
+    ResHeader *header = ((Res *) arg0)->header;
+    ResNode *root = (ResNode *) (header + 1);
+    u32 off = root->data;
+    if (off != 0) return (u8 *) header + off;
     return 0;
 }
 
-extern "C" s32 func_00033BE4(char *p, u32 *out);
-
-s32 func_00033BE4(char *p, u32 *out) {
+extern "C" s32 func_00033BE4(Res *res, u32 *out) {
     s32 r = -0x72;
-    u8 *q = 0;
-    if (p) {
-        q = *(u8 **)(p + 0xC);
+    ResHeader *header = 0;
+    if (res) {
+        header = res->header;
     }
-    if (!q) {
+    if (!header) {
         *out = 0;
         return r;
     }
-    u32 x = q[0xD], y = q[0xC], z = q[0xE], w = q[0xF];
-    *out = w << 24 | (z << 16 | (x << 8 | y));
+    *out = header->unkC;
     return 0;
 }
 
-extern "C" s32 func_00033C38(char *p, u32 *out);
-
-s32 func_00033C38(char *p, u32 *out) {
+extern "C" s32 func_00033C38(Res *res, u32 *out) {
     s32 r = -0x72;
-    u8 *q = 0;
-    if (p) {
-        q = *(u8 **)(p + 0xC);
+    ResHeader *header = 0;
+    if (res) {
+        header = res->header;
     }
-    if (!q) {
+    if (!header) {
         *out = 0;
         return r;
     }
-    u32 x = q[5], y = q[4], z = q[6], w = q[7];
-    *out = w << 24 | (z << 16 | (x << 8 | y));
+    *out = header->unk4;
     return 0;
 }
 
 extern "C" s32 func_00033C8C(void *a0, s32 a1, void **out_ptr, u32 *out_len) {
-    u8 *tbl;
+    ResNode *tbl;
     s32 err;
-    if (PAF_Resource_DOMGetNodeTable((s32) a0, 0x201, (s32) &tbl) != 0) {
+    err = PAF_Resource_DOMGetNodeTable((s32) a0, 0x201, (s32) &tbl);
+    if (err != 0) {
         err = -0x66;
         goto fail;
     }
     {
-        u32 x = tbl[9], y = tbl[8], z = tbl[10], w = tbl[11];
-        u32 off = w << 24 | (z << 16 | (x << 8 | y));
+        u32 off = tbl->unk8;
         if (off == 0) {
             err = -0x71;
             goto fail;
         }
-        u8 *entry = tbl + off;
-        *out_ptr = entry + 8;
-        u32 x2 = entry[5], y2 = entry[4], z2 = entry[6], w2 = entry[7];
-        *out_len = w2 << 24 | (z2 << 16 | (x2 << 8 | y2));
+        ResBlock *block = (ResBlock *) ((u8 *) tbl + off);
+        *out_ptr = block->data;
+        *out_len = block->len;
     }
     return 0;
 fail:
@@ -138,7 +151,11 @@ struct __attribute__((packed)) Val33D50 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
+static inline Ent33D50 *EntryAt(Tbl33D50 *tbl, u32 i) {
+    return &tbl->ents[i];
+}
+
 extern "C" s32 func_00033D50(void *a0, s32 a1, const char *a2, u16 *out_type, u8 **out_data, u32 *out_len) {
     Tbl33D50 *tbl;
     Ent33D50 *ent;
@@ -154,10 +171,16 @@ extern "C" s32 func_00033D50(void *a0, s32 a1, const char *a2, u16 *out_type, u8
         }
         if (val == 0) {
             for (u32 i = 0; i < tbl->count; i++) {
-                ent = &tbl->ents[i];
-                if (((s32 (*)(const char *, const char *))sce_paf_private_strcmp)(a2, (const char *)(strtbl + ent->name_off)) == 0) {
-                    val = (Val33D50 *)&ent->len;
-                    break;
+                ent = EntryAt(tbl, i);
+                const char *name = (const char *)(strtbl + ent->name_off);
+#if FW_VERSION >= 150
+                if (a2 && name && *a2 == *name)
+#endif
+                {
+                    if (((s32 (*)(const char *, const char *))sce_paf_private_strcmp)(a2, name) == 0) {
+                        val = (Val33D50 *)&ent->len;
+                        break;
+                    }
                 }
             }
             if (val == 0) {
@@ -168,10 +191,18 @@ extern "C" s32 func_00033D50(void *a0, s32 a1, const char *a2, u16 *out_type, u8
         {
             u8 *base = func_000354FC(a0, 0xF001);
             u32 off = val->data_off;
-            u32 len = val->len;
-            *out_len = len;
-            *out_data = base + off;
-            *out_type = tbl->type;
+#if FW_VERSION >= 150
+            if (off == 0xFFFFFFFF) {
+                *out_data = 0;
+                *out_len = 0;
+                *out_type = 0;
+            } else
+#endif
+            {
+                *out_len = val->len;
+                *out_data = base + off;
+                *out_type = tbl->type;
+            }
         }
     }
     return 0;

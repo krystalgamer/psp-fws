@@ -1363,7 +1363,13 @@ INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001C584);
 
 INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001C6C8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001C80C);
+extern "C" s32 func_0001B760(void *cmp, const char *a, const char *b) {
+    s32 r = sce_paf_private_strcasecmp(a, b);
+    if (r == 0) {
+        r = sce_paf_private_strcmp(a, b);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1410,7 +1416,13 @@ INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001B4D8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001B61C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001B760);
+extern "C" s32 func_0001B760(void *cmp, const char *a, const char *b) {
+    s32 r = sce_paf_private_strcasecmp(a, b);
+    if (r == 0) {
+        r = sce_paf_private_strcmp(a, b);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION == 152
@@ -1418,7 +1430,13 @@ INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001B3DC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001B518_v152);
 
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001B654);
+extern "C" s32 func_0001B760(void *cmp, const char *a, const char *b) {
+    s32 r = sce_paf_private_strcasecmp(a, b);
+    if (r == 0) {
+        r = sce_paf_private_strcmp(a, b);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

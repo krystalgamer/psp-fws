@@ -2233,11 +2233,7 @@ extern "C" {
 extern char D_0016E664[];
 extern char D_0016E66C[];
 extern char D_0016E69C[];
-#if FW_VERSION >= 151
-s32 func_000337EC(void *, const char *, void **, u32 *);
-#else
 s32 func_00033C8C(void *, const char *, void **, u32 *);
-#endif
 s32 func_00009768(void *, void *, u32);
 struct View_2890;
 #if FW_VERSION >= 150
@@ -2519,11 +2515,7 @@ View_2890::View_2890(const ViewArg_2890 *arg) {
     if (res != NULL) {
         void *jsData;
         u32 jsSize;
-#if FW_VERSION >= 151
-        if (func_000337EC(res, D_0016E664, &jsData, &jsSize) == 0) {
-#else
         if (func_00033C8C(res, D_0016E664, &jsData, &jsSize) == 0) {
-#endif
             if (func_00009768(this, jsData, jsSize) != 0) {
 #if FW_VERSION >= 150
                 poolSize = 1;
@@ -12083,7 +12075,7 @@ struct DispatchLock_153A8 {
     ~DispatchLock_153A8() { sceKernelResumeDispatchThread(state); }
 };
 
-extern "C" s32 func_00033ADC(u8 *, u8 **);
+extern "C" s32 func_00033ADC(struct ResNode *, u8 **);
 
 struct Names_153A8 {
     u8 pad0[0x134 + PAF_P4_150];
@@ -12414,7 +12406,7 @@ s32 Obj_153A8::GetAttr1(const psjsname &name, PSJSValue *out) {
     } else if (name == n->f138) {
         if (out != 0) {
             u8 *parentNode;
-            s32 res = func_00033ADC((u8 *) f1C, &parentNode);
+            s32 res = func_00033ADC((struct ResNode *) f1C, &parentNode);
             if (parentNode != 0) {
                 ViewCsLock_150 lk;
                 *out = func_000095AC(f20, (s32) parentNode);

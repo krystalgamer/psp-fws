@@ -399,7 +399,7 @@ VStr &VStr::Append(const char *s, s32 n) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152
 Class_00060588::Class_00060588() {
     this->unk4 = 0;
     this->unk8 = 0;
@@ -413,47 +413,8 @@ Class_00060588::Class_00060588(Class_00060948 *arg1, Class_00060540_2 *arg2, Cla
 }
 #endif
 
-#if FW_VERSION == 152
-Class_00060588::Class_00060588() {
-    this->unk4 = 0;
-    this->unk8 = 0;
-    this->unkC = 0;
-}
 
-Class_00060588::Class_00060588(Class_00060948 *arg1, Class_00060540_2 *arg2, Class_00060530 *arg3) {
-    this->unk4 = arg1;
-    this->unk8 = arg2;
-    this->unkC = arg3;
-}
-#endif
 
-#if FW_VERSION == 150
-Class_00060588::Class_00060588() {
-    this->unk4 = 0;
-    this->unk8 = 0;
-    this->unkC = 0;
-}
-
-Class_00060588::Class_00060588(Class_00060948 *arg1, Class_00060540_2 *arg2, Class_00060530 *arg3) {
-    this->unk4 = arg1;
-    this->unk8 = arg2;
-    this->unkC = arg3;
-}
-#endif
-
-#if FW_VERSION == 103
-Class_00060588::Class_00060588() {
-    this->unk4 = 0;
-    this->unk8 = 0;
-    this->unkC = 0;
-}
-
-Class_00060588::Class_00060588(Class_00060948 *arg1, Class_00060540_2 *arg2, Class_00060530 *arg3) {
-    this->unk4 = arg1;
-    this->unk8 = arg2;
-    this->unkC = arg3;
-}
-#endif
 
 #if FW_VERSION < 201
 Class_00060588::~Class_00060588() {

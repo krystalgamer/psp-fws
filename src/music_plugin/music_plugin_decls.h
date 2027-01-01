@@ -114,10 +114,16 @@ typedef struct MusicPlayerObj {
 
 typedef struct MusicThreadCtrl {
     void *vt;
-    s8 unk04;
-    s8 unk05;
+#ifdef __cplusplus
+    bool unk04;
+    bool unk05;                 /* a read is running */
+#else
+    u8 unk04;
+    u8 unk05;
+#endif
     u8 pad06[2];
-    s32 unk08;
+    s32 unk08;                  /* first and last sector of the running read, -1 = none */
+    s32 unk0C;
 } MusicThreadCtrl;
 
 typedef struct MusicPath40C {
@@ -5605,7 +5611,7 @@ extern s32 D_00061E14;
 extern s32 D_00061E18;
 #endif
 #if FW_VERSION == 103
-extern s32 D_00064B28;
+extern s32 D_00061E24;
 #endif
 extern s32 D_00064CFC;
 extern M2C_UNK D_00065260;
@@ -5742,7 +5748,6 @@ extern M2C_UNK func_00000FF8;
 extern "C" void func_00005894(paf::PhWidget *, paf::PhTimer *,  int, MusicMainObj *);
 extern "C" void func_0000A9BC(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2);
 #if FW_VERSION == 103
-void func_0000AA1C(void);
 #endif
 
 s32 Job_isCanceled(...);
@@ -5935,7 +5940,11 @@ s32 func_00015560(MusicMainObj *arg0);
 s32 func_000155BC(MusicMainObj *arg0, s32 arg1);
 s32 func_000155C8(void);
 s32 func_00015A00(s32, s32, s32, s32, s32);
+#if FW_VERSION >= 103 && FW_VERSION < 201 && defined(__cplusplus)
+struct WStr15A64 func_00015A64(struct Obj155E8 *db, s32 item, s32 kind, s32 max);
+#else
 s32 func_00015A64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#endif
 s32 func_00015B1C(void);
 s32 func_00015B4C(void);
 s32 func_00015C0C(void);
@@ -6132,7 +6141,7 @@ s32 func_0001CCDC(MusicVer201 *arg0);
 void func_0001D038(MusicMainObj *arg0, s32 arg1, s32 arg2);
 s32 func_0001D114(s32, s32);
 s32 func_0001D1B0(MusicMainObj *s32);
-s32 func_0001D230(s32, s32);
+s32 func_0001D230(MusicPlayerObj *player, s32 index);
 #if FW_VERSION == 103
 void func_0001D3A8(s32 **arg0);
 #endif
@@ -6215,7 +6224,6 @@ void func_0001F4A0(void);
 s32 func_0001F4A4(MusicRpcRes res, s32 code);
 void func_0001F508(M2C_UNK **arg0);
 #if FW_VERSION == 152
-void func_0001F5C4(struct MusicThreadCtrl *);
 #else
 void func_0001F5C4(void);
 #endif
@@ -6232,7 +6240,7 @@ s32 func_0001F7E8(s32 msg);
 void func_0001F820(MusicThreadCtrl *arg0);
 void func_0001F840(void);
 void func_0001F848(void);
-s32 func_0001F85C(s32);
+s32 func_0001F85C(MusicThreadCtrl *);
 void func_0001F8B4(s32 msg);
 s32 func_0001F910(MusicMainObj *arg0);
 s32 func_0001F918(MusicMainObj *arg0);
@@ -6242,7 +6250,7 @@ void func_0001F960(MusicThreadCtrl *arg0);
 void func_0001F980(void);
 #endif
 void func_0001F988(void);
-s32 func_0001F99C(s32);
+void func_0001F99C(MusicThreadCtrl *);
 void func_0001F9F8(s32 msg);
 void func_0001FA30(s32 msg);
 void func_0001FA68(s32 msg);
@@ -6252,13 +6260,13 @@ void func_0001FBC0(s32 msg);
 void func_0001FBF8(s32 msg);
 void func_0001FC30(s32 msg);
 #if FW_VERSION == 103
-void func_0001FC54(MusicThreadCtrl *arg0);
+void func_0001F6D0(MusicThreadCtrl *arg0);
 #endif
 void func_0001FC68(s32 msg);
 s32 func_0001FCBC(s32 arg0);
 s32 func_0001FCE8(s32 msg);
 #if FW_VERSION == 103
-void func_0001FCF8(MusicThreadCtrl *, s32, s32);
+s32 func_0001F774(void *umd, s32 minSpeed, s32 maxSpeed);
 #endif
 void func_0001FD60(s32 msg);
 void func_0001FDF4(s32 msg);
@@ -6266,7 +6274,7 @@ void func_0001FE6C(s32 msg);
 void func_0001FEA4(s32 msg);
 void func_0001FEF8(void);
 #if FW_VERSION == 103
-void func_0001FF04(void);
+void func_0001F980(void);
 #endif
 void func_0001FF0C(void);
 s32 func_0001FF14(s32 msg);
@@ -6782,7 +6790,11 @@ s32 func_0003BA84(s32 arg0);
 void func_0003C1F4(s32 arg0);
 void func_0003C38C(void *arg0);
 void func_0003C3A4(void *arg0);
+#if FW_VERSION < 150 || FW_VERSION >= 201
 s32 func_0003C3BC(void);
+#else
+s32 func_0003C3BC(struct UrlName3C3BC *path);
+#endif
 void func_0003C3CC(M2C_UNK **arg0);
 void func_0003C3DC(s32 **arg0);
 void func_0003C5C4(s32 arg0);
@@ -6936,7 +6948,11 @@ s32 func_00041E64(s32);
 void func_00042010(MusicMainObj *arg0, s32 arg1, s32 arg2);
 s32 func_00042288(s32 arg0, s32 *arg1);
 void func_000422C8(MusicWorkerLoop *arg0);
+#if FW_VERSION < 150 || FW_VERSION >= 201
 s32 func_000422E0(void);
+#else
+s32 func_000422E0(struct UrlName3C3BC *path);
+#endif
 void func_000424F4(s32 arg);
 #if FW_VERSION <= 152
 void func_00042528(s32 arg0, s32 arg1);
@@ -7226,7 +7242,7 @@ extern "C" void func_000110CC(void);
 extern "C" void func_0000F150(s32 arg0);
 extern u8 D_00061E2D;
 #if FW_VERSION == 103
-extern u8 D_00064B32;
+extern u8 D_00061E2D;
 #endif
 void func_00026E30(s32 *arg0);
 void func_00051580(s32 *arg0);
@@ -7601,7 +7617,7 @@ void func_00058EE4(MusicMainObj *arg0, MusicMainObj *arg1);
 void func_00058FF4(void *, s32, s32, s32);
 #endif
 #if FW_VERSION == 103
-u8 *func_000590E4(void *, u32, u32, u32, s32 *);
+u8 *func_000564A0(void *, u32, u32, u32, s32 *);
 #endif
 s32 func_00059188(s32 arg0);
 void func_00059320(u32 arg0);
@@ -7734,7 +7750,7 @@ s32 sce_paf_private_strlen(s32);
 M2C_UNK sce_paf_private_strncpy(s32, s32, s32);
 s8 *sce_paf_private_strrchr(s32, M2C_UNK);
 s32 sce_paf_private_wcslen(s32);
-M2C_UNK vshIoDevctl(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+s32 vshIoDevctl(const void *dev, s32 cmd, void *in, s32 inLen, void *out, s32 outLen);
 M2C_UNK vshMSAudioDeauth(...);
 M2C_UNK vshMSAudioEnd(...);
 M2C_UNK vshMSAudioEndTrack(...);

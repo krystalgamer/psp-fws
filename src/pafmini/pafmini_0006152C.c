@@ -8,7 +8,6 @@
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION < 201
 s32 func_0006152C(paf::PhWidget *arg0, s32 arg1) {
     s32 var_v0;
 
@@ -44,14 +43,10 @@ paf::PhMicon::PhMicon(paf::PhWidget *parent, paf::PhAppear *appear)
     : paf::PhWidget(parent, mkApp_6158C(this, appear)) {
     flags = 0x100;
 }
-#endif
 
-#if FW_VERSION < 201
 Class_000D8990::~Class_000D8990() {
 }
-#endif
 
-#if FW_VERSION < 201
 void paf::PhMicon::SetMovie(paf::MiconRCPtr<paf::MovieResource> const &) {
     func_00074E7C((s32)this->appear);
 }
@@ -139,9 +134,7 @@ void paf::PhMicon::GetHeight() const {
 void paf::PhMicon::GetTime() const {
     func_00074F54(((s32) this->appear));
 }
-#endif
 
-#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/pafmini_0006152C", D_000D8884);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0006152C", D_000D8898);
@@ -149,4 +142,3 @@ INCLUDE_RODATA("nonmatchings/pafmini_0006152C", D_000D8898);
 INCLUDE_RODATA("nonmatchings/pafmini_0006152C", D_000D8970);
 
 INCLUDE_RODATA("nonmatchings/pafmini_0006152C", D_000D8990);
-#endif

@@ -688,6 +688,58 @@ struct ChapterDst1EDBC {
     s32 f20;
 };
 
+struct ChapterV768 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void vA(); virtual void vB();
+    virtual s32 v30(u32, u32 *);
+    virtual void v34();
+    virtual u32 v38();
+};
+
+#if FW_VERSION >= 103
+struct ChapterV764 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8();
+    virtual void v9_103();
+#if FW_VERSION >= 150
+    virtual void v9_150();
+#endif
+    virtual s32 v24(ChapterInfo1EDBC *);
+};
+
+struct ChapterSub1EDBC {
+    u8 pad0[0x6C];
+    volatile s32 f60;
+};
+
+/* the object of Class_00043250 */
+struct ChapterSelf1EDBC {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void vA(); virtual void vB();
+    virtual void vC(); virtual void vD(); virtual void vE(); virtual void vF();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19(); virtual void v1A();
+    virtual s32 v6C(u32, u32, s32, s32, ChapterDst1EDBC *);
+
+    u8 pad4[0x40];
+    ChapterSub1EDBC f40;
+    u8 padB4[0x18C - 0xB4];
+    Class_00043B98 m178;
+    Class_00044F70 m200;
+    u8 pad2C4[PER_FW(0, 0x7A0, 0x7AC, 0x7AC) - 0x18C - sizeof(Class_00043B98) - sizeof(Class_00044F70)];
+    ChapterV764 *f764;
+    ChapterV768 *f768;
+    u8 pad7B4[0x10];
+    volatile s32 f774;
+
+    s32 PrevChapter();
+    s32 NextChapter();
+};
+#else
 struct ChapterSub1EDBC {
     u8 pad0[0x60];
     volatile s32 f60;
@@ -698,15 +750,6 @@ struct ChapterV764 {
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8();
     virtual s32 v24(ChapterInfo1EDBC *);
-};
-
-struct ChapterV768 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void vA(); virtual void vB();
-    virtual s32 v30(u32, u32 *);
-    virtual void v34();
-    virtual u32 v38();
 };
 
 struct ChapterSelf1EDBC {
@@ -733,6 +776,7 @@ struct ChapterSelf1EDBC {
     s32 PrevChapter();
     s32 NextChapter();
 };
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -2297,9 +2341,92 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00020B48);
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00021068);
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_000214A8);
+s32 ChapterSelf1EDBC::PrevChapter() {
+    ChapterSelf1EDBC *self = this;
+    s32 ret = 0x101;
+    ChapterSub1EDBC *sub = &self->f40;
+    if (sub->f60 != 3) {
+        u32 title, chap, curTime, chapTime;
+        ret = func_0003797C((Class_00043250_Sub *) sub, (s32 *) &title);
+        if (ret == 0) {
+            ret = func_00037A34((Class_00043250_Sub *) sub, (s32 *) &chap);
+            if (ret == 0) {
+                ret = func_0003790C((Class_00043250_Sub *) sub, (s32 *) &curTime);
+                if (ret == 0) {
+                    ret = self->f768->v30(chap, &chapTime);
+                    if (ret == 0) {
+                        if (curTime - chapTime <= 0x15F8F) {
+                            if (chap == 1) {
+                                ret = 0x101;
+                            } else {
+                                chap--;
+                            }
+                        }
+                        if (ret == 0) {
+                            ChapterDst1EDBC dst;
+                            ChapterInfo1EDBC src;
+                            ret = self->f764->v24(&src);
+                            if (ret == 0) {
+                                dst.f0 = src.f0;
+                                dst.f4 = src.f4;
+                                dst.f8 = src.f8;
+                                dst.fC = src.fC;
+                                dst.f18 = src.f10;
+                                dst.f1C = src.f14;
+                                dst.f10 = (src.f8 != 0) ? (s32) self->m200.IsAudible() : 0;
+                                dst.f14 = 2;
+                                dst.f20 = (src.f10 != 0) ? (s32) self->m178.IsBusy() : 0;
+                            }
+                            if (ret == 0) {
+                                ret = self->v6C(title, chap, 0, self->f774 == 0, &dst);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001EF3C);
+s32 ChapterSelf1EDBC::NextChapter() {
+    ChapterSelf1EDBC *self = this;
+    s32 ret = 0x102;
+    ChapterSub1EDBC *sub = &self->f40;
+    if (sub->f60 != 3) {
+        u32 title, chap;
+        ret = func_0003797C((Class_00043250_Sub *) sub, (s32 *) &title);
+        if (ret == 0) {
+            ret = func_00037A34((Class_00043250_Sub *) sub, (s32 *) &chap);
+            if (ret == 0) {
+                if (chap >= self->f768->v38()) {
+                    ret = 0x102;
+                }
+                if (ret == 0) {
+                    chap++;
+                    ChapterDst1EDBC dst;
+                    ChapterInfo1EDBC src;
+                    ret = self->f764->v24(&src);
+                    if (ret == 0) {
+                        dst.f0 = src.f0;
+                        dst.f4 = src.f4;
+                        dst.f8 = src.f8;
+                        dst.fC = src.fC;
+                        dst.f18 = src.f10;
+                        dst.f1C = src.f14;
+                        dst.f10 = (src.f8 != 0) ? (s32) self->m200.IsAudible() : 0;
+                        dst.f14 = 2;
+                        dst.f20 = (src.f10 != 0) ? (s32) self->m178.IsBusy() : 0;
+                    }
+                    if (ret == 0) {
+                        ret = self->v6C(title, chap, 0, self->f774 == 0, &dst);
+                    }
+                }
+            }
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_000217A0);
 
@@ -2363,9 +2490,92 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00020430);
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00020924);
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00020D20);
+s32 ChapterSelf1EDBC::PrevChapter() {
+    ChapterSelf1EDBC *self = this;
+    s32 ret = 0x101;
+    ChapterSub1EDBC *sub = &self->f40;
+    if (sub->f60 != 3) {
+        u32 title, chap, curTime, chapTime;
+        ret = func_0003797C((Class_00043250_Sub *) sub, (s32 *) &title);
+        if (ret == 0) {
+            ret = func_00037A34((Class_00043250_Sub *) sub, (s32 *) &chap);
+            if (ret == 0) {
+                ret = func_0003790C((Class_00043250_Sub *) sub, (s32 *) &curTime);
+                if (ret == 0) {
+                    ret = self->f768->v30(chap, &chapTime);
+                    if (ret == 0) {
+                        if (curTime - chapTime <= 0x15F8F) {
+                            if (chap == 1) {
+                                ret = 0x101;
+                            } else {
+                                chap--;
+                            }
+                        }
+                        if (ret == 0) {
+                            ChapterDst1EDBC dst;
+                            ChapterInfo1EDBC src;
+                            ret = self->f764->v24(&src);
+                            if (ret == 0) {
+                                dst.f0 = src.f0;
+                                dst.f4 = src.f4;
+                                dst.f8 = src.f8;
+                                dst.fC = src.fC;
+                                dst.f18 = src.f10;
+                                dst.f1C = src.f14;
+                                dst.f10 = (src.f8 != 0) ? (s32) self->m200.IsAudible() : 0;
+                                dst.f14 = 2;
+                                dst.f20 = (src.f10 != 0) ? (s32) self->m178.IsBusy() : 0;
+                            }
+                            if (ret == 0) {
+                                ret = self->v6C(title, chap, 0, self->f774 == 0, &dst);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001EF3C);
+s32 ChapterSelf1EDBC::NextChapter() {
+    ChapterSelf1EDBC *self = this;
+    s32 ret = 0x102;
+    ChapterSub1EDBC *sub = &self->f40;
+    if (sub->f60 != 3) {
+        u32 title, chap;
+        ret = func_0003797C((Class_00043250_Sub *) sub, (s32 *) &title);
+        if (ret == 0) {
+            ret = func_00037A34((Class_00043250_Sub *) sub, (s32 *) &chap);
+            if (ret == 0) {
+                if (chap >= self->f768->v38()) {
+                    ret = 0x102;
+                }
+                if (ret == 0) {
+                    chap++;
+                    ChapterDst1EDBC dst;
+                    ChapterInfo1EDBC src;
+                    ret = self->f764->v24(&src);
+                    if (ret == 0) {
+                        dst.f0 = src.f0;
+                        dst.f4 = src.f4;
+                        dst.f8 = src.f8;
+                        dst.fC = src.fC;
+                        dst.f18 = src.f10;
+                        dst.f1C = src.f14;
+                        dst.f10 = (src.f8 != 0) ? (s32) self->m200.IsAudible() : 0;
+                        dst.f14 = 2;
+                        dst.f20 = (src.f10 != 0) ? (s32) self->m178.IsBusy() : 0;
+                    }
+                    if (ret == 0) {
+                        ret = self->v6C(title, chap, 0, self->f774 == 0, &dst);
+                    }
+                }
+            }
+        }
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00021018);
 
@@ -2729,7 +2939,24 @@ void func_0001FC48(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_000226D0);
+s32 Class_00043250::Method_1FC64(Out1FC64 *out) {
+    if (out == NULL) {
+        return 1;
+    }
+    HdlInfo9 info;
+    if (this->m764->v9(&info) == 0) {
+        out->f8 = info.f8;
+        out->f0 = info.f0;
+        out->f18 = info.f10;
+        out->f4 = info.f4;
+        out->fC = info.fC;
+        out->f1C = info.f14;
+        out->f10 = info.f8 != 0 ? (s32) this->m200.IsAudible() : 0;
+        out->f14 = 2;
+        out->f20 = info.f10 != 0 ? (s32) this->m178.IsBusy() : 0;
+    }
+    return func_0003790C(this->sub40(), &out->f24);
+}
 
 s32 func_0001FD1C(s32 arg0, s32 arg1) {
     s32 r = 1;
@@ -2741,7 +2968,24 @@ s32 func_0001FD1C(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00021ED4);
+s32 Class_00043250::Method_1FC64(Out1FC64 *out) {
+    if (out == NULL) {
+        return 1;
+    }
+    HdlInfo9 info;
+    if (this->m764->v9(&info) == 0) {
+        out->f8 = info.f8;
+        out->f0 = info.f0;
+        out->f18 = info.f10;
+        out->f4 = info.f4;
+        out->fC = info.fC;
+        out->f1C = info.f14;
+        out->f10 = info.f8 != 0 ? (s32) this->m200.IsAudible() : 0;
+        out->f14 = 2;
+        out->f20 = info.f10 != 0 ? (s32) this->m178.IsBusy() : 0;
+    }
+    return func_0003790C(this->sub40(), &out->f24);
+}
 
 s32 func_0001FD1C(s32 arg0, s32 arg1) {
     s32 r = 1;

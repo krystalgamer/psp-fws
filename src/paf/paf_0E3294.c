@@ -257,14 +257,11 @@ INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E32CC);
 extern "C" s32 func_000E3704(void **arg0, s32 arg1, s32 arg2);
 
 extern "C" s32 func_000E3704(void **arg0, s32 arg1, s32 arg2) {
-    register s32 m __asm__("$3"); /* stand-in */
-    s32 temp_s0;
-    ((void (*)(void))func_000F0E94)();
-    m = ~0xF0;
-    temp_s0 = arg2 & m;
+    func_000F0E94((char *) arg0, arg1, arg2);
     if (arg1 == 0xE) {
-        ((paf::PhWidget *) arg0)->SetStyle(8, 0xE, temp_s0);
-        ((paf::PhWidget *) arg0)->SetStyle(0xA, 0xE, temp_s0 | 0x30);
+        s32 style = arg2 & ~0xF0;
+        ((paf::PhWidget *) arg0)->SetStyle(8, 0xE, style);
+        ((paf::PhWidget *) arg0)->SetStyle(0xA, 0xE, style | 0x30);
     }
     return 0;
 }
@@ -485,16 +482,16 @@ s32 Obj_89F00::SetCount(s32 count, bool flag) {
         }
         ((s32 (*)(void *, s32, const vec4 *))func_0008A8A8)(this->vec[i], 0, &this->v210);
         {
-            void *p = this->vec[i];
+            paf::PhWidget *p = (paf::PhWidget *)this->vec[i];
             vec4 sc;
             sc.x = 1.0f; sc.y = 1.0f; sc.z = 1.0f; sc.w = 0.0f;
-            ((s32 (*)(void *, const vec4 &))(*(void ***)p)[0x50 / 4])(p, sc);
-            ((paf::PhWidget *)p)->KillTimerCB(0x1000002);
+            p->vfunc50(sc);
+            p->KillTimerCB(0x1000002);
         }
         {
             paf::PhWidget *p = (paf::PhWidget *)this->vec[i];
             float f = this->f208;
-            ((void (*)(void *, s32, float))(*(void ***)p)[0x54 / 4])(p, 1, f);
+            p->vfunc54(f, true);
             p->KillTimerCB(0x1000003);
         }
     }

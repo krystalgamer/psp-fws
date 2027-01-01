@@ -80,7 +80,25 @@ extern "C" void func_0001BB04(char *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001BB04);
+struct MusicDatabase;
+extern "C" MusicDatabase *D_00066A74;
+extern "C" void func_0001BB04(MusicPlayerObj *arg0, MusicDatabase *db) {
+    *(MusicDatabase **) &arg0->unk04 = db;
+    arg0->vt = &D_000618B0;
+    arg0->unk08 = 0;
+    arg0->unk0C = 0;
+    arg0->unk10 = 0;
+    arg0->unk14 = 0;
+    func_0001BCCC((s32) arg0);
+    D_00066A74 = db;
+    *(s32 *) &D_00061FC0 = 0;
+    D_00061FC4 = 0;
+    D_00061FC8 = 0;
+    D_00061FCC = 0;
+    D_00061FD0 = 0;
+    D_00061FD4 = 0;
+    func_0001C918(arg0, 1);
+}
 #endif
 
 #if FW_VERSION < 150
@@ -104,7 +122,25 @@ extern "C" void func_0001BB90(char *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001BB90);
+struct MusicDatabase;
+extern "C" MusicDatabase *D_00066A74;
+extern "C" void func_0001BB90(MusicPlayerObj *arg0, MusicDatabase *db) {
+    *(MusicDatabase **) &arg0->unk04 = db;
+    arg0->vt = &D_000618B0;
+    arg0->unk08 = 0;
+    arg0->unk0C = 0;
+    arg0->unk10 = 0;
+    arg0->unk14 = 0;
+    func_0001BCCC((s32) arg0);
+    D_00066A74 = db;
+    *(s32 *) &D_00061FC0 = 0;
+    D_00061FC4 = 0;
+    D_00061FC8 = 0;
+    D_00061FCC = 0;
+    D_00061FD0 = 0;
+    D_00061FD4 = 0;
+    func_0001C918(arg0, 1);
+}
 #endif
 
 #if FW_VERSION == 150
@@ -123,17 +159,17 @@ void func_0001BC54(s32 **arg0) {
 
 #if FW_VERSION == 152
 void func_0001BC1C(s32 **arg0) {
-    *arg0 = &D_00061248;
+    *arg0 = &D_000618B0;
     func_0001BCE8();
 }
 
 void func_0001BC54(s32 **arg0) {
-    *arg0 = &D_00061248;
+    *arg0 = &D_000618B0;
     func_0001BCE8();
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0001BC8C(s32 **arg0) {
     *arg0 = &D_000618B0;
     func_0001BCE8();
@@ -141,13 +177,6 @@ extern "C" void func_0001BC8C(s32 **arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
-extern "C" void func_0001BC8C(s32 **arg0) {
-    *arg0 = &D_00061248;
-    func_0001BCE8();
-    operator delete((void *) ((s32) arg0));
-}
-#endif
 
 #if FW_VERSION == 103
 extern s32 D_0005D078;
@@ -238,9 +267,9 @@ s32 Obj1BE08::Method_1BD04() {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C398);
+INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C4A8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C408);
+INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C518);
 #endif
 
 #if FW_VERSION == 150
@@ -552,180 +581,7 @@ s32 func_0001C410(MusicPlayerObj *arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
-s32 func_0001CBC0(MusicVer201 *arg0) {
-    s32 var_a2;
-
-    var_a2 = 0x80040A01;
-    if (arg0->unk08 != 0) {
-        var_a2 = 0;
-        if (D_00064CFC != 3) {
-            var_a2 = func_0001EB4C(0, 0);
-        }
-    }
-    return var_a2;
-}
-
-s32 func_0001C44C(MusicPlayerObj *arg0) {
-    s32 var_v1;
-
-    var_v1 = 0x80040A01;
-    if (__builtin_expect(arg0->unk08 != 0, 1)) {
-        var_v1 = func_0001EBC8();
-    }
-    return var_v1;
-}
-
-s32 func_0001C480(MusicPlayerObj *arg0) {
-    s32 var_v1;
-
-    var_v1 = 0x80040A01;
-    if (__builtin_expect(arg0->unk08 != 0, 1)) {
-        var_v1 = func_0001EC08();
-    }
-    return var_v1;
-}
-
-s32 func_0001C4B4(MusicPlayerObj *arg0) {
-    s32 var_v1;
-
-    var_v1 = 0x80040A01;
-    if (__builtin_expect(arg0->unk08 != 0, 1)) {
-        var_v1 = func_0001EC48();
-    }
-    return var_v1;
-}
-
-s32 func_0001C4E8(MusicPlayerObj *arg0) {
-    s32 var_v1;
-
-    var_v1 = 0x80040A01;
-    if (__builtin_expect(arg0->unk08 != 0, 1)) {
-        var_v1 = func_0001EC88(0, 0);
-    }
-    return var_v1;
-}
-
-s32 func_0001C524(MusicPlayerObj *arg0) {
-    s32 var_v1;
-
-    var_v1 = 0x80040A01;
-    if (__builtin_expect(arg0->unk08 != 0, 1)) {
-        var_v1 = func_0001ED60(0xA);
-    }
-    return var_v1;
-}
-
-s32 func_0001C55C(MusicPlayerObj *arg0) {
-    s32 var_v1;
-
-    var_v1 = 0x80040A01;
-    if (__builtin_expect(arg0->unk08 != 0, 1)) {
-        var_v1 = func_0001ED60(-0xA);
-    }
-    return var_v1;
-}
-
-s32 func_0001C594(MusicPlayerObj *arg0) {
-    s32 var_v1;
-
-    var_v1 = 0x80040A01;
-    if (__builtin_expect(arg0->unk08 != 0, 1)) {
-        var_v1 = func_0001ED04(0);
-    }
-    return var_v1;
-}
-
-s32 func_0001C5CC(MusicPlayerObj *arg0) {
-    s32 var_v1;
-
-    var_v1 = 0x80040A01;
-    if (__builtin_expect(arg0->unk08 != 0, 1)) {
-        var_v1 = func_0001ED04(1);
-    }
-    return var_v1;
-}
-
-s32 func_0001C604(MusicPlayerObj *arg0) {
-    s32 var_v1;
-
-    var_v1 = 0x80040A01;
-    if (__builtin_expect(arg0->unk08 != 0, 1)) {
-        var_v1 = func_0001EDBC();
-    }
-    return var_v1;
-}
-
-s32 func_0001C638(MusicPlayerObj *arg0) {
-    s32 var_v1;
-
-    var_v1 = 0x80040A01;
-    if (__builtin_expect(arg0->unk08 != 0, 1)) {
-        var_v1 = func_0001EDFC();
-    }
-    return var_v1;
-}
-
-void func_0001C66C(MusicPlayerObj *arg0) {
-    func_0001C7C4((struct Obj_1C7C4 *)arg0, func_0001C7B4(arg0));
-    func_0001EE3C();
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001CE68);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001CF38);
-
-s32 func_0001C7B4(MusicPlayerObj *arg0) {
-    return arg0->unk10 & ~8;
-}
-
-struct Obj_1C7C4 {
-    u32 pad[4];
-    u32 flags;
-    u8 f14;
-};
-extern "C" s32 func_0001C8B8(MusicPlayerObj *, s32);
-extern "C" s32 func_0001D510(void *, s32);
-
-extern "C" s32 func_0001C7C4(struct Obj_1C7C4 *obj, s32 mode_i) {
-    u32 mode = (u32)mode_i;
-    func_0001C8B8((MusicPlayerObj *)obj, (mode >> 1) & 1);
-    obj->flags = mode | (obj->flags & 8);
-    s32 x = func_0001C370((struct Obj1C1A0 *)obj);
-    s32 y = func_0001D510(obj, x);
-    s32 v = 1;
-    switch (mode) {
-        case 0:
-        case 2:
-            v = (y != -1) ? 1 : 3;
-            break;
-        case 1:
-        case 3:
-            v = (y != -1) ? 1 : 2;
-            break;
-        case 4:
-            break;
-        case 5:
-            v = (y != -1) ? 4 : 5;
-            break;
-    }
-    if (obj->f14) {
-        if (y >= 0) {
-            func_0001F0E8(y);
-        }
-        func_0001EE7C(v);
-    }
-    return 0;
-}
-
-s32 func_0001C8A8(MusicPlayerObj *arg0) {
-    return (arg0->unk10 >> 1) & 1;
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001D114);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0001CCDC(MusicVer201 *arg0) {
     s32 var_a2;
 
@@ -844,182 +700,76 @@ void func_0001C66C(MusicPlayerObj *arg0) {
     func_0001EE3C();
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001CF84);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001D054);
 
-s32 func_0001C7B4(MusicPlayerObj *arg0) {
-    return arg0->unk10 & ~8;
-}
 
-struct Obj_1C7C4 {
-    u32 pad[4];
-    u32 flags;
-    u8 f14;
-};
-extern "C" s32 func_0001C8B8(MusicPlayerObj *, s32);
-extern "C" s32 func_0001CBE0(void *, s32);
 
-extern "C" s32 func_0001C7C4(struct Obj_1C7C4 *obj, s32 mode_i) {
-    u32 mode = (u32)mode_i;
-    func_0001C8B8((MusicPlayerObj *)obj, (mode >> 1) & 1);
-    obj->flags = mode | (obj->flags & 8);
-    s32 x = func_0001C370((struct Obj1C1A0 *)obj);
-    s32 y = func_0001CBE0(obj, x);
-    s32 v = 1;
-    switch (mode) {
-        case 0:
-        case 2:
-            v = (y != -1) ? 1 : 3;
-            break;
-        case 1:
-        case 3:
-            v = (y != -1) ? 1 : 2;
-            break;
-        case 4:
-            break;
-        case 5:
-            v = (y != -1) ? 4 : 5;
-            break;
-    }
-    if (obj->f14) {
-        if (y >= 0) {
-            func_0001F0E8(y);
-        }
-        func_0001EE7C(v);
-    }
-    return 0;
-}
-
-s32 func_0001C8A8(MusicPlayerObj *arg0) {
-    return (arg0->unk10 >> 1) & 1;
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001D230);
+#if FW_VERSION < 150
+extern "C" s32 func_0001BE08(MusicMainObj *, s32, s32, s32, s32, s32);
+extern "C" s32 func_0001CCB0(MusicMainObj *, s32 *);
+#else
+extern "C" s32 func_0001C518(MusicMainObj *, s32, s32, s32, s32, s32, s32);
+extern "C" s32 func_0001D718(MusicMainObj *, s32 *, s32 *);
 #endif
 
-#if FW_VERSION == 103
-s32 func_0001DC88(MusicVer201 *arg0) {
-    s32 var_a2;
-
-    var_a2 = 0x80040A01;
-    if (arg0->unk08 != 0) {
-        var_a2 = 0;
-        if (D_00064CFC != 3) {
-            var_a2 = func_0001EB4C(0, 0);
-        }
+/* play the next group; 0x80040A07 at the last one unless the list repeats */
+extern "C" s32 func_0001CF84(MusicMainObj *arg0) {
+    s32 group = func_0001C370((struct Obj1C1A0 *) arg0);
+#if FW_VERSION < 150
+    s32 end = func_0001CCB0(arg0, &group);
+#else
+    s32 track;
+    s32 end = func_0001D718(arg0, &group, &track);
+#endif
+    if (((func_0001C7B4((MusicPlayerObj *) arg0) ^ 1) & 1) && end != 0) {
+        return 0x80040A07;
     }
-    return var_a2;
-}
-
-s32 func_0001C44C(MusicPlayerObj *arg0) {
-    s32 var_v1;
-
-    var_v1 = 0x80040A01;
-    if (__builtin_expect(arg0->unk08 != 0, 1)) {
-        var_v1 = func_0001EBC8();
+    if (group == 0) {
+        group = arg0->unk08;
     }
-    return var_v1;
-}
-
-s32 func_0001C480(MusicPlayerObj *arg0) {
-    s32 var_v1;
-
-    var_v1 = 0x80040A01;
-    if (__builtin_expect(arg0->unk08 != 0, 1)) {
-        var_v1 = func_0001EC08();
+    if (D_00061FD0 != 0) {
+        ((void (*)(s32)) D_00061FD0)(0);
     }
-    return var_v1;
+#if FW_VERSION < 150
+    return func_0001BE08(arg0, group, 0, 1, 0, 1);
+#else
+    func_0001EC84((s32) &D_00066A74, 0);
+    return func_0001C518(arg0, group, 0, 1, 0, 1, 0);
+#endif
 }
+#if FW_VERSION < 150
+extern "C" s32 func_0001BE08(MusicMainObj *, s32, s32, s32, s32, s32);
+extern "C" s32 func_0001CD80(MusicMainObj *, s32 *);
+#else
+extern "C" s32 func_0001C518(MusicMainObj *, s32, s32, s32, s32, s32, s32);
+extern "C" s32 func_0001D84C(MusicMainObj *, s32 *, s32 *);
+#endif
 
-s32 func_0001C4B4(MusicPlayerObj *arg0) {
-    s32 var_v1;
-
-    var_v1 = 0x80040A01;
-    if (__builtin_expect(arg0->unk08 != 0, 1)) {
-        var_v1 = func_0001EC48();
+/* play the previous group; 0x80040A08 at the first one unless the list repeats */
+extern "C" s32 func_0001D054(MusicMainObj *arg0) {
+    s32 group = func_0001C370((struct Obj1C1A0 *) arg0);
+#if FW_VERSION < 150
+    s32 end = func_0001CD80(arg0, &group);
+#else
+    s32 track;
+    s32 end = func_0001D84C(arg0, &group, &track);
+#endif
+    if (((func_0001C7B4((MusicPlayerObj *) arg0) ^ 1) & 1) && end != 0) {
+        return 0x80040A08;
     }
-    return var_v1;
-}
-
-s32 func_0001C4E8(MusicPlayerObj *arg0) {
-    s32 var_v1;
-
-    var_v1 = 0x80040A01;
-    if (__builtin_expect(arg0->unk08 != 0, 1)) {
-        var_v1 = func_0001EC88(0, 0);
+    if (group == 0) {
+        group = arg0->unk08;
     }
-    return var_v1;
-}
-
-s32 func_0001C524(MusicPlayerObj *arg0) {
-    s32 var_v1;
-
-    var_v1 = 0x80040A01;
-    if (__builtin_expect(arg0->unk08 != 0, 1)) {
-        var_v1 = func_0001ED60(0xA);
+    if (D_00061FD0 != 0) {
+        ((void (*)(s32)) D_00061FD0)(1);
     }
-    return var_v1;
+#if FW_VERSION < 150
+    return func_0001BE08(arg0, group, 0, 1, 0, 1);
+#else
+    func_0001EC84((s32) &D_00066A74, 0);
+    return func_0001C518(arg0, group, 0, 1, 0, 1, 0);
+#endif
 }
-
-s32 func_0001C55C(MusicPlayerObj *arg0) {
-    s32 var_v1;
-
-    var_v1 = 0x80040A01;
-    if (__builtin_expect(arg0->unk08 != 0, 1)) {
-        var_v1 = func_0001ED60(-0xA);
-    }
-    return var_v1;
-}
-
-s32 func_0001C594(MusicPlayerObj *arg0) {
-    s32 var_v1;
-
-    var_v1 = 0x80040A01;
-    if (__builtin_expect(arg0->unk08 != 0, 1)) {
-        var_v1 = func_0001ED04(0);
-    }
-    return var_v1;
-}
-
-s32 func_0001C5CC(MusicPlayerObj *arg0) {
-    s32 var_v1;
-
-    var_v1 = 0x80040A01;
-    if (__builtin_expect(arg0->unk08 != 0, 1)) {
-        var_v1 = func_0001ED04(1);
-    }
-    return var_v1;
-}
-
-s32 func_0001C604(MusicPlayerObj *arg0) {
-    s32 var_v1;
-
-    var_v1 = 0x80040A01;
-    if (__builtin_expect(arg0->unk08 != 0, 1)) {
-        var_v1 = func_0001EDBC();
-    }
-    return var_v1;
-}
-
-s32 func_0001C638(MusicPlayerObj *arg0) {
-    s32 var_v1;
-
-    var_v1 = 0x80040A01;
-    if (__builtin_expect(arg0->unk08 != 0, 1)) {
-        var_v1 = func_0001EDFC();
-    }
-    return var_v1;
-}
-
-void func_0001C66C(MusicPlayerObj *arg0) {
-    func_0001C7C4((struct Obj_1C7C4 *)arg0, func_0001C7B4(arg0));
-    func_0001EE3C();
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001DF30);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001DFE8);
 
 s32 func_0001C7B4(MusicPlayerObj *arg0) {
     return arg0->unk10 & ~8;
@@ -1052,7 +802,11 @@ extern "C" s32 func_0001C7C4(struct Obj_1C7C4 *obj, s32 mode_i) {
         case 4:
             break;
         case 5:
+#if FW_VERSION < 150
             v = 4;
+#else
+            v = (y != -1) ? 4 : 5;
+#endif
             break;
     }
     if (obj->f14) {
@@ -1067,9 +821,22 @@ extern "C" s32 func_0001C7C4(struct Obj_1C7C4 *obj, s32 mode_i) {
 s32 func_0001C8A8(MusicPlayerObj *arg0) {
     return (arg0->unk10 >> 1) & 1;
 }
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001E1A4);
 #endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" paf::SurfaceRCPtr<paf::Surface> func_00016310(s32 db, s32 item, s32 a2, s32 a3);
+
+extern "C" s32 func_0001D230(MusicPlayerObj *player, s32 index) {
+    s32 item = func_00016774(player->unk04, player->unk08, index);
+    s32 ret = func_00017BA8(player->unk04, item);
+    if (ret == 0) {
+        func_00016310(player->unk04, item, 0, 0x40);
+    }
+    return ret;
+}
+#endif
+
+
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0001C8B8(MusicPlayerObj *arg0, s32 arg1) {

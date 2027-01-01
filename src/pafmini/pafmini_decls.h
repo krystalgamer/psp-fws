@@ -2779,6 +2779,12 @@ struct PafMenuListVt {
     M2C_UNK (*vBC)(void **, M2C_UNK);
 };
 
+struct PafMenuListSub700 {
+    u8 pad0[0x1FE];
+    s8 unk1FE;
+    s8 unk1FF;
+};
+
 struct PafMenuListObj {
     struct PafMenuListVt *vtable;
     u8 pad4[0x32C];
@@ -2793,8 +2799,11 @@ struct PafMenuListObj {
     s32 unk35C;
     u8 pad360[0x30];
     struct PafMenuListObj *sub390;
-    u8 pad394[0x368];
+    u8 pad394[0x334];
+    s8 unk6C8;
+    u8 pad6C9[0x33];
     struct PafMenuListVt **sub6FC;
+    struct PafMenuListSub700 *sub700;
 };
 
 struct PafItemParam {
@@ -5431,7 +5440,7 @@ public:
 }
 struct PafWStr;
 namespace paf {
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 class PhClock : public PhWidget {
 public:
     struct datetime_t { u16 year; u8 month, day, hour, min, sec, pad; };
@@ -5452,6 +5461,9 @@ public:
     s32 unk358;
     s32 unk35C;
     s32 unk360;
+#if FW_VERSION >= 150
+    s32 unk364_150;
+#endif
     u8 f364[0xC];
     u8 f370[0xC];
     datetime_t dt;
@@ -5716,7 +5728,9 @@ public:
     unsigned short const *str;  /* 0x08 */
 };
 extern "C" {
+#ifndef PAFMINI_OWN_func_00031524
 psjsstring *func_00031524(psjsstring *, int);
+#endif
 void func_0002EFD4(s32 arg0);
 void func_00029E58(s32 arg0, s32 *arg1, s32 arg2);
 extern unsigned short D_000FF198[];
@@ -6634,7 +6648,9 @@ extern M2C_UNK D_000D0798;
 extern func_ptr D_000D11C0[];
 extern char D_000D18CC[];
 extern char D_000D18F0[];
+#ifndef PAFMINI_OWN_D_000D1930
 extern M2C_UNK D_000D1930;
+#endif
 extern M2C_UNK D_000D9AB8;
 extern M2C_UNK D_000D9050;
 extern M2C_UNK D_000D1940;
@@ -6669,7 +6685,9 @@ extern M2C_UNK D_000D8188;
 #if FW_VERSION <= 152
 extern M2C_UNK D_000D8450;
 #endif
+#ifndef PAFMINI_OWN_D_000D8678
 extern M2C_UNK D_000D8678;
+#endif
 extern M2C_UNK D_000D8990;
 extern M2C_UNK D_000D8A68;
 extern M2C_UNK D_000D8BF8;
@@ -6820,7 +6838,9 @@ extern s32 D_000E2164;
 extern struct D_000E216C_s D_000E216C;
 extern struct Unk_D_000E2220 *D_000E2220;
 extern M2C_UNK D_000E6030;
+#ifndef PAFMINI_OWN_D_000E6034
 extern M2C_UNK D_000E6034;
+#endif
 extern s32 D_000E6038;
 extern s32 D_000E603C;
 extern struct PafMallocState *D_000E6040;
@@ -7908,20 +7928,30 @@ void func_000303B0(s32, PSJSValueImpl *);
 s32 func_00031854(void);
 s32 func_00031884(void);
 s32 func_000328BC(void);
+#ifndef PAFMINI_OWN_func_00032D50
 s32 func_00032D50(s32 arg0);
+#endif
+#ifndef PAFMINI_OWN_func_00032D6C
 void func_00032D6C(s32 arg0);
+#endif
+#ifndef PAFMINI_OWN_func_00032D88
 void func_00032D88(s32 arg0);
+#endif
+#ifndef PAFMINI_OWN_func_00032DA4
 void func_00032DA4(s32 arg0);
+#endif
 s32 func_00032DF8(s32 arg0, s32 arg1);
 s32 func_00032E00(s32 arg0, s32 arg1);
 s32 func_000330B8(s32 arg0);
 s32 func_0003330C(struct PafResBytes *arg0);
-s32 func_000333F8(u8 *p, u8 **out);
-s32 func_00033440(u8 *p, u8 **out);
-s32 func_00033488(struct PafResBytes *arg0);
+struct ResNode;
+struct Res;
+s32 func_000333F8(struct ResNode *node, u8 **out);
+s32 func_00033440(struct ResNode *node, u8 **out);
+s32 func_00033488(struct ResNode *node);
 u8 *func_000334B8(s32);
-s32 func_00033500(char *p, u32 *out);
-s32 func_00033554(char *p, u32 *out);
+s32 func_00033500(struct Res *res, u32 *out);
+s32 func_00033554(struct Res *res, u32 *out);
 s32 func_000337A4(void);
 void func_00033A7C(struct Unk_func_00033A7C_0 *arg0);
 void func_00033A88(struct Unk_func_00033A88_0 *arg0, M2C_UNK *arg1);
@@ -7950,7 +7980,9 @@ s32 func_00035168(struct Vec_35168 *, s32);
 s32 func_000355B0(void *arg0);
 s32 func_0003562C(void *arg0);
 s32 func_00035DC0(void *arg0, void *arg1);
+#ifndef PAFMINI_OWN_func_00035DCC
 s32 func_00035DCC(s32, s32, u8 *, s32, s32);
+#endif
 s32 func_00036B30(void *arg0, s32 *arg1);
 s32 func_00036B80(void *arg0, s32 *arg1);
 s32 func_00036CA8(void);
@@ -8231,10 +8263,14 @@ int func_00049E08(void *, int, int);
 #ifndef PAFMINI_OWN_func_00049EAC
 int func_00049EAC(void *, int, int);
 #endif
+#ifndef PAFMINI_OWN_func_00049FE8
 s32 func_00049FE8(s32, s32, s32);
+#endif
 s32 func_0004A0A4(s32, s32, s32);
 s32 func_0004A184(s32, s32, float);
+#ifndef PAFMINI_OWN_func_0004A290
 s32 func_0004A290(s32, s32, s32);
+#endif
 s32 func_0004A54C(s32);
 #endif
 #else
@@ -8246,14 +8282,20 @@ M2C_UNK func_00049E08(s32);
 M2C_UNK func_00049EAC(s32);
 #endif
 #ifdef __cplusplus
+#ifndef PAFMINI_OWN_func_00049FE8
 void func_00049FE8(s32 arg0, s32 arg1, bool arg2);
+#endif
 #endif
 M2C_UNK func_0004A0A4(s32);
 M2C_UNK func_0004A184(s32);
 #if FW_VERSION < 200
+#ifndef PAFMINI_OWN_func_0004A290
 s32 func_0004A290(s32, s32, s32);
+#endif
 #else
+#ifndef PAFMINI_OWN_func_0004A290
 M2C_UNK func_0004A290(s32);
+#endif
 #endif
 s32 func_0004A54C(s32);
 #endif
@@ -8306,7 +8348,9 @@ s32 func_0004BB04(struct PhSText_4B9F0 *, u32, u32, const struct WStr_4B9F0 *);
 #else
 s32 func_0004BB04(s32, s32, s32, s32);
 #endif
+#ifndef PAFMINI_OWN_func_0004BE34
 s32 func_0004BE34(struct Unk_func_0004BE34_0 *arg0);
+#endif
 M2C_UNK func_0004BE40(s32);
 #if FW_VERSION < 200
 void func_0004BF08(u8 *obj);
@@ -8530,18 +8574,32 @@ void func_0005A8BC(s32, s32);
 M2C_UNK func_0005A8BC(M2C_UNK, M2C_UNK);
 #endif
 void func_0005A954(void);
+#ifndef PAFMINI_OWN_func_0005A974
 void func_0005A974(struct Unk_func_0005A974_0 *arg0);
+#endif
 #if FW_VERSION <= 152
+#ifndef PAFMINI_OWN_func_0005A984
 s32 func_0005A984(struct PafVec *);
 #endif
+#endif
 void func_0005A9E8(struct Unk_func_0005A9E8_0 *arg0);
+#ifndef PAFMINI_OWN_func_0005AB94
 void func_0005AB94(void *);
+#endif
+#ifndef PAFMINI_OWN_func_0005ACE4
 void func_0005ACE4(struct Unk_func_0005ACE4_0 *arg0);
+#endif
+#ifndef PAFMINI_OWN_func_0005AD50
 void func_0005AD50(struct Unk_func_0005AD50_0 *arg0);
+#endif
 struct V_AA8C;
+#ifndef PAFMINI_OWN_func_0005AD94
 void func_0005AD94(struct V_AA8C *, s32);
+#endif
 struct V_ABD4;
+#ifndef PAFMINI_OWN_func_0005AE7C
 void func_0005AE7C(struct V_ABD4 *, s32);
+#endif
 #ifdef __cplusplus
 s32 func_0005AF6C(paf::PhWidget *arg0, s32 arg1);
 #else
@@ -8563,7 +8621,9 @@ s32 func_0005BDC8(paf::PhHandler *arg0);
 #else
 s32 func_0005BDC8(void *arg0);
 #endif
+#ifndef PAFMINI_OWN_func_0005BF74
 s32 func_0005BF74(struct Unk_func_0005BF74_0 *arg0);
+#endif
 s32 func_0005BF80(s32, s32);
 #if FW_VERSION == 100
 #if FW_VERSION == 100 && defined(__cplusplus)
@@ -8668,14 +8728,18 @@ void func_0005D2D8(void *arg0, s32 arg1);
 void func_0005D2EC(void);
 void func_0005D30C(void);
 void func_0005D368(void *arg0, s32 arg1, s32 arg2);
+#ifndef PAFMINI_OWN_func_0005D398
 s32 func_0005D398(Class_000D8898 *arg0, struct Unk_func_0005D398_1 *arg1);
+#endif
 s32 func_0005D8B4(s32, s32, s32);
 void ***func_0005D9A4(void ***arg0, struct Unk_func_00071E74_1 *arg1, void **arg2);
 #ifdef __cplusplus
 M2C_UNK func_0005D9E4(...);
 #endif
 #if FW_VERSION <= 152
+#ifndef PAFMINI_OWN_func_0005DA30
 s32 func_0005DA30(struct PafScrollLayout *arg0, s32 arg1, float *arg2);
+#endif
 #endif
 s32 func_0005DD40(s32, s32, s32, s32);
 s32 func_0005E014(s32, s32, s32);
@@ -8699,7 +8763,9 @@ void func_00060D24(paf::PhList *);
 void func_00060D24(void *);
 #endif
 s32 func_0005F20C(s32, s32);
+#ifndef PAFMINI_OWN_func_0005F498
 s32 func_0005F498(char *, s32);
+#endif
 void func_0005FAC4(void);
 void func_000610F4(struct Unk_func_000610F4_0 *arg0);
 void func_00061368(struct Unk_func_00061368_0 *arg0);
@@ -8727,19 +8793,43 @@ void func_00061F44(M2C_UNK **arg0);
 s32 func_00062764(Class_000D8BF8 *arg0, s32 arg1, s32 arg2);
 s32 func_000627A0(s32 arg0, s32 arg1, s32 arg2);
 #if FW_VERSION == 100
+#ifndef PAFMINI_OWN_func_00062914
 void func_00062914(struct PafMenuListObj *arg0, s32 arg1, s32 arg2, u8 arg3);
+#endif
+#ifndef PAFMINI_OWN_func_00062968
 void func_00062968(struct PafMenuListObj *arg0, s32 arg1, s32 arg2, s32 arg3);
+#endif
+#ifndef PAFMINI_OWN_func_00062A48
 s32 func_00062A48(struct PafMenuListObj *arg0, s32 arg1, s32 arg2);
+#endif
+#ifndef PAFMINI_OWN_func_00062A90
 s32 func_00062A90(struct PafMenuListObj *arg0, s32 arg1, s32 arg2);
+#endif
+#ifndef PAFMINI_OWN_func_000629B4
 void func_000629B4(struct PafMenuListObj *arg0, s32 arg1, s32 arg2);
+#endif
+#ifndef PAFMINI_OWN_func_000629FC
 void func_000629FC(struct PafMenuListObj *arg0, s32 arg1, s32 arg2, s32 arg3);
+#endif
 #else
+#ifndef PAFMINI_OWN_func_00062914
 void func_00062914(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2, u8 arg3);
+#endif
+#ifndef PAFMINI_OWN_func_00062968
 void func_00062968(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
+#endif
+#ifndef PAFMINI_OWN_func_00062A48
 s32 func_00062A48(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2);
+#endif
+#ifndef PAFMINI_OWN_func_00062A90
 s32 func_00062A90(struct Unk_func_00062968_0 *arg0, s32 arg1, s32 arg2);
+#endif
+#ifndef PAFMINI_OWN_func_000629B4
 void func_000629B4(struct Unk_func_000629B4_0 *arg0, s32 arg1, s32 arg2);
+#endif
+#ifndef PAFMINI_OWN_func_000629FC
 void func_000629FC(struct Unk_func_000629FC_0 *arg0, s32 arg1, s32 arg2, s32 arg3);
+#endif
 #endif
 void func_0006393C(M2C_UNK **arg0);
 #if FW_VERSION == 100
@@ -8833,9 +8923,13 @@ s32 func_000682D0(s32);
 s32 func_000689C4(struct Unk_func_0005D398_0 *arg0, struct Unk_func_0005D398_1 *arg1);
 s32 func_00068E5C(struct Unk_func_00068E5C_0 *arg0, s32 arg1);
 #if FW_VERSION < 200 && defined(__cplusplus)
+#ifndef PAFMINI_OWN_func_00068EE0
 s32 func_00068EE0(char *, s32, bool);
+#endif
 #else
+#ifndef PAFMINI_OWN_func_00068EE0
 s32 func_00068EE0(s32, s32, s32);
+#endif
 #endif
 #if FW_VERSION == 100
 #ifdef __cplusplus
@@ -8940,13 +9034,21 @@ s32 func_0006BEFC(void);
 void func_0006FB54(void *, float);
 void func_0006FFF4(void* arg0);
 s32 func_0007003C(struct PafClockLayout *arg0, s32 *arg1, s32 *arg2);
+#ifndef PAFMINI_OWN_func_00070054
 void func_00070054(struct PafClockLayout *arg0);
+#endif
 #ifdef __cplusplus
+#ifndef PAFMINI_OWN_func_00070260
 void func_00070260(paf::PhWidget *arg0);
+#endif
 #else
+#ifndef PAFMINI_OWN_func_00070260
 void func_00070260(s32 arg0);
 #endif
+#endif
+#ifndef PAFMINI_OWN_func_0007028C
 s32 func_0007028C(s32);
+#endif
 #ifdef __cplusplus
 s32 func_00070328(struct PafClockLayout *arg0, s32 *arg1, s32 *arg2);
 #endif
@@ -8981,7 +9083,9 @@ void func_00070A18(s32 arg0, s32 arg1, s32 arg2);
 #if FW_VERSION <= 152
 void func_00070A44(struct PafMenuListVt **arg0, s32 arg1, struct PafMenuListVt **arg2);
 #endif
+#ifndef PAFMINI_OWN_func_00070AB4
 void func_00070AB4(s32 arg0, s32 arg1, s32 arg2);
+#endif
 #if FW_VERSION <= 152
 void func_00070AF4(s32 arg0, s32 arg1, s32 arg2);
 #endif
@@ -8990,9 +9094,13 @@ void func_00070B14(s32 arg0, s32 arg1, s32 arg2);
 #endif
 #if FW_VERSION <= 152
 #if defined(__cplusplus)
+#ifndef PAFMINI_OWN_func_00070B34
 void func_00070B34(s32 arg0, paf::PhEvent *arg1, s32 arg2);
+#endif
 #else
+#ifndef PAFMINI_OWN_func_00070B34
 void func_00070B34(s32 arg0, void *arg1, s32 arg2);
+#endif
 #endif
 #endif
 #if FW_VERSION <= 152
@@ -9011,9 +9119,13 @@ s32 func_00070C30(s32 arg0, s32 arg1);
 #endif
 s32 func_00070C5C(void);
 #ifdef __cplusplus
+#ifndef PAFMINI_OWN_func_0007136C
 s32 func_0007136C(struct PafClockLayout *arg0, s32 arg1, s32 arg2);
+#endif
 #else
+#ifndef PAFMINI_OWN_func_0007136C
 s32 func_0007136C(void *arg0, s32 arg1, s32 arg2);
+#endif
 #endif
 #if FW_VERSION == 100
 s32 func_000719FC(void *, int, int, void *);
@@ -9025,7 +9137,9 @@ s32 func_00071BF8(struct Unk_func_00071BF8_0 *arg0, s32 arg1, float arg2, float 
 void ***func_00071E74(void ***arg0, struct Unk_func_00071E74_1 *arg1, void **arg2);
 void ***func_00071EDC(void ***arg0, struct Unk_func_00071EDC_1 *arg1, void **arg2);
 #ifdef __cplusplus
+#ifndef PAFMINI_OWN_func_00071FA8
 s32 func_00071FA8(struct PafClockLayout *arg0, s32 *arg1, s32 *arg2);
+#endif
 #endif
 s32 func_00072338(char *p, s32 x, s32 k);
 s32 func_000735EC(void *, void *, s32);
@@ -9036,9 +9150,13 @@ void func_000724F8(s32 arg0, M2C_UNK arg1);
 void func_0007286C(struct Unk_func_0007286C_0 *arg0);
 #if FW_VERSION <= 152
 struct Layout_72EFC;
+#ifndef PAFMINI_OWN_func_00072EFC
 void func_00072EFC(struct Layout_72EFC *);
+#endif
 #else
+#ifndef PAFMINI_OWN_func_00072EFC
 void func_00072EFC(char *);
+#endif
 #endif
 #if FW_VERSION <= 152
 #if FW_VERSION == 100
@@ -9055,9 +9173,13 @@ void func_00073A14(struct ADE34 *, vec4 *);
 M2C_UNK func_00073A14(s32, M2C_UNK);
 #endif
 #if defined(__cplusplus) && FW_VERSION > 152
+#ifndef PAFMINI_OWN_func_00074754
 void func_00074754(paf::PhIPAddr *);
+#endif
 #else
+#ifndef PAFMINI_OWN_func_00074754
 void func_00074754(void *);
+#endif
 #endif
 s32 func_000747C0(s32, s32);
 #if FW_VERSION < 200
@@ -9096,36 +9218,80 @@ void func_00074B34(struct PafTextAppear *arg0);
 #ifdef __cplusplus
 s32 func_00074B60(void);
 #endif
+#ifndef PAFMINI_OWN_func_00074BEC
 void func_00074BEC(s32, s32);
+#endif
 void func_00074E64(void);
 s32 func_00074E6C(void);
 s32 func_00074E74(void);
+#ifndef PAFMINI_OWN_func_00074E7C
 s32 func_00074E7C(s32 arg0);
+#endif
+#ifndef PAFMINI_OWN_func_00074E84
 s32 func_00074E84(s32 arg0);
+#endif
+#ifndef PAFMINI_OWN_func_00074E8C
 s32 func_00074E8C(s32 arg0);
+#endif
+#ifndef PAFMINI_OWN_func_00074E94
 s32 func_00074E94(s32 arg0);
+#endif
 #ifdef __cplusplus
+#ifndef PAFMINI_OWN_func_00074E9C
 void func_00074E9C(void *arg0, vec4 const &arg1);
 #endif
+#endif
 s32 func_00074EA4(s32 arg0);
+#ifndef PAFMINI_OWN_func_00074ED8
 s32 func_00074ED8(s32 arg0);
+#endif
+#ifndef PAFMINI_OWN_func_00074EE0
 void func_00074EE0(void *arg0);
+#endif
+#ifndef PAFMINI_OWN_func_00074EE8
 void func_00074EE8(void *arg0);
+#endif
+#ifndef PAFMINI_OWN_func_00074EF0
 void func_00074EF0(void *arg0, int arg1);
+#endif
+#ifndef PAFMINI_OWN_func_00074EF8
 s32 func_00074EF8(s32 arg0);
+#endif
+#ifndef PAFMINI_OWN_func_00074F00
 void func_00074F00(void *arg0, int arg1);
+#endif
+#ifndef PAFMINI_OWN_func_00074F08
 s32 func_00074F08(s32 arg0);
+#endif
+#ifndef PAFMINI_OWN_func_00074F10
 void func_00074F10(void *arg0, float arg1);
+#endif
+#ifndef PAFMINI_OWN_func_00074F18
 float func_00074F18(s32 arg0);
+#endif
+#ifndef PAFMINI_OWN_func_00074F24
 void func_00074F24(void *arg0, float arg1, float arg2);
+#endif
+#ifndef PAFMINI_OWN_func_00074F2C
 s32 func_00074F2C(s32 arg0);
+#endif
 #ifdef __cplusplus
+#ifndef PAFMINI_OWN_func_00074F34
 void func_00074F34(void *arg0, int arg1, bool arg2);
 #endif
+#endif
+#ifndef PAFMINI_OWN_func_00074F3C
 s32 func_00074F3C(s32 arg0);
+#endif
+#ifndef PAFMINI_OWN_func_00074F44
 s32 func_00074F44(s32 arg0);
+#endif
+#ifndef PAFMINI_OWN_func_00074F4C
 s32 func_00074F4C(s32 arg0);
+#endif
+#ifndef PAFMINI_OWN_func_00074F54
 float func_00074F54(s32 arg0);
+#endif
 void func_00074F60(s32 *arg0, s32 arg1);
 void func_00074F80(s32 *arg0, s32 arg1);
 #if FW_VERSION < 200
@@ -9162,21 +9328,33 @@ void func_00075664(struct PafAppearPrim20 * arg0, M2C_UNK arg1);
 void func_0007610C(VecHeader *arg0);
 #if FW_VERSION <= 152
 struct V_00076214;
+#ifndef PAFMINI_OWN_func_00076214
 void func_00076214(struct V_00076214 *, s32);
+#endif
 #else
+#ifndef PAFMINI_OWN_func_00076214
 s32 func_00076214(s32, s32);
+#endif
 #endif
 void func_0007677C(s32 **arg0);
 void func_000767A4(s32 **arg0);
 #if FW_VERSION == 100
 s32 func_000767DC(struct PafWidgetLayout *arg0);
+#ifndef PAFMINI_OWN_func_000767EC
 void func_000767EC(void *arg0, s32 idx, s32 a);
+#endif
 float func_0007682C(struct PafWidgetLayout *arg0);
+#ifndef PAFMINI_OWN_func_0007686C
 void func_0007686C(struct PafWidgetLayout *arg0, s32 arg1);
+#endif
 #else
 s32 func_000767DC(struct PafWidgetLayout *arg0);
+#ifndef PAFMINI_OWN_func_000767EC
 void func_000767EC(struct PafWidgetLayout *arg0);
+#endif
+#ifndef PAFMINI_OWN_func_0007686C
 void func_0007686C(struct PafWidgetLayout *arg0, s32 arg1);
+#endif
 #endif
 #ifdef __cplusplus
 s32 func_00076888(paf::PhWidget *arg0, s32 arg1);
@@ -9198,11 +9376,17 @@ M2C_UNK func_00077BCC(s32);
 s32 func_00077CFC(s32);
 #endif
 #if FW_VERSION == 100 && defined(__cplusplus)
+#ifndef PAFMINI_OWN_func_00077A78
 s32 func_00077A78(s32, s32, s32, bool);
+#endif
 #else
+#ifndef PAFMINI_OWN_func_00077A78
 s32 func_00077A78(s32, s32, s32, s32);
 #endif
+#endif
+#ifndef PAFMINI_OWN_func_00078544
 s32 func_00078544(s32, s32, s32);
+#endif
 s32 func_00078838_v100(char *self, s32 arg1, s32 id);
 s32 func_00077D2C(s32, s32, s32, s32);
 #if FW_VERSION == 100
@@ -9227,7 +9411,9 @@ s32 func_00078300(struct Unk_func_00078300_0 *arg0);
 s32 func_00078334(struct Unk_func_00078334_0 *arg0);
 s32 func_00078368(struct Unk_func_00078368_0 *arg0);
 #endif
+#ifndef PAFMINI_OWN_func_0007838C
 void func_0007838C(s32 arg0, s32 arg1, s32 arg2);
+#endif
 #if FW_VERSION == 100
 s32 func_0007839C(struct Unk_func_0007839C_0 *arg0, int arg1, int arg2);
 #else
@@ -9293,9 +9479,13 @@ M2C_UNK func_00078850(struct PafTimerOwner *arg0);
 M2C_UNK func_00078880(s32);
 void func_00078940(struct PafWidgetLayout *arg0, s32 arg1);
 s32 func_00079AB0(s32, s32, s32);
+#ifndef PAFMINI_OWN_func_0007C7D8
 void func_0007C7D8(struct PafArrayHeader *arg0);
+#endif
 M2C_UNK func_0007CDB4(s32, s32);
+#ifndef PAFMINI_OWN_func_0007D970
 s32 func_0007D970(Class_000D8BF8 *arg0, s32 arg1, s32 arg2);
+#endif
 #if FW_VERSION <= 152
 s32 func_0007E18C(struct PafScrollLayout *arg0, float fparg0);
 #endif
@@ -11256,12 +11446,16 @@ M2C_UNK sce_paf_private_fopen(s32);
 #endif
 #ifdef PAF_MALLOC_IMPL
 void sce_paf_private_free(void *);
+#ifndef PAFMINI_OWN_sce_paf_private_free2
 void sce_paf_private_free2(void *);
+#endif
 #else
 #ifdef __cplusplus
 void sce_paf_private_free(...);
 #endif
+#ifndef PAFMINI_OWN_sce_paf_private_free2
 void sce_paf_private_free2(void *, ...);
+#endif
 #endif
 #ifndef PAF_STDIO_IMPL
 #ifdef __cplusplus
@@ -11392,7 +11586,9 @@ extern char D_000D7C38[];
 #endif
 extern M2C_UNK D_000D7690;
 char *PAF_Resource_DOMGetNodeID(s32 arg0, const u8 *arg1);
+#ifndef PAFMINI_OWN_sce_paf_private_strcmp
 int sce_paf_private_strcmp(const char *a, const char *b);
+#endif
 s32 func_0001ED90(s32 arg0);
 void func_0000FFCC(void *arg0, s32 arg1, s32 arg2);
 #if FW_VERSION >= 201 || !defined(PAFMINI_MAIN_OWN)
@@ -11403,9 +11599,13 @@ s32 *func_0000C1D4(s32 *arg0, s32 arg1, s32 *arg2);
 #endif
 #if FW_VERSION == 100
 struct DomNode_32FD8;
+#ifndef PAFMINI_OWN_func_00032FD8
 s32 func_00032FD8(struct DomNode_32FD8 *arg0, s32 *arg1);
+#endif
 #else
+#ifndef PAFMINI_OWN_func_00032FD8
 void func_00032FD8(s32 arg0, s32 *arg1);
+#endif
 #endif
 #if (FW_VERSION >= 201 && FW_VERSION < 282) && (FW_VERSION == 100)
 void func_000117E0(void *);
@@ -11503,7 +11703,9 @@ void func_00057818(void *, void *);
 void func_0005A2DC(void *);
 #endif
 #if (FW_VERSION <= 152)
+#ifndef PAFMINI_OWN_func_0005AC54
 void func_0005AC54(void *, void *);
+#endif
 #endif
 #if FW_VERSION <= 152
 extern char D_00105508[];
@@ -12624,7 +12826,9 @@ extern void *func_0008B328(void *);
 #else
 extern void func_0008B328(void);
 #endif
+#ifndef PAFMINI_OWN_sce_paf_private_snprintf
 extern int sce_paf_private_snprintf(char *buf, int n, const char *fmt, ...);
+#endif
 extern void func_000509A0(void *, void *);
 extern s32 func_00050A30(char *);
 #if FW_VERSION == 100

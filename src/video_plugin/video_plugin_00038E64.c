@@ -4534,15 +4534,37 @@ s32 func_000435DC(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E6DC);
+extern char D_000451CC[], D_000451D8[], D_000451E4[], D_000451F4[], D_0004A13C[];
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E79C);
+extern "C" s32 sceMpegRingbufferDestruct(...);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0004375C);
+Class_00045218::Class_00045218()
+    : Class_00044140(D_000451CC),
+      m3C(D_000451D8),
+      m44(D_000451E4),
+      m4C(D_000451F4),
+      m5C(D_0004A13C) {
+    m74 = 0;
+    m88 = 0;
+    m8C = 0;
+    func_0002E778((VideoStateObj *) &m4C, -1);
+    m70 = 0;
+    m54 = 0;
+    m58 = 0;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00043834);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E98C);
+Class_00045218::~Class_00045218() {
+    m74 = 1;
+    func_0002E758((VideoStateObj *) &m4C, 0x80000002);
+    if (threadId != 0) {
+        func_0002D6D8(threadId);
+        threadId = 0;
+    }
+    sceMpegRingbufferDestruct(m54);
+    if (m54 != 0) {
+        operator delete(m54);
+    }
+}
 
 void func_00028A14(s32 arg0) {
     D_00045B98 = arg0;
