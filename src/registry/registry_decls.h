@@ -165,7 +165,7 @@ u32 func_00001E2C(const char *name, u32 size);
 #else
 u32 func_00001E2C(const char *name, u32 size, s32 *hash);
 #endif
-s32 func_00001EC4(SceRegIregHeader *hdr, u32 size);
+s32 func_00001EC4(SceRegIregHeader *hdr, s32 size);
 s32 func_00001FD0(SceRegIregHeader *hdr, s32 size);
 s32 func_00002350(SceRegIndexEntry *cat);
 s32 func_0000236C(SceRegIndexEntry *cat, s32 size);
@@ -173,7 +173,7 @@ s32 func_00002630(s32 index, SceRegIregHeader *hdr, s32 parentIdx, s32 idx, cons
 s32 func_0000263C(SceRegIndexEntry *cat);
 s32 func_00002884(SceRegIregHeader *hdr, s32 *index);
 #if FW_VERSION >= 150
-s32 func_00002948(s32 index, SceRegIregHeader *hdr, s32 parentIdx, s32 idx, const char *name, s32 arg5, SceRegIndexEntry **cat, SceRegIndexEntry **parentCat);
+s32 func_00002948(s32 index, SceRegIregHeader *hdr, s32 parentIdx, s32 idx, s32 hash, const char *name, SceRegIndexEntry **cat, SceRegIndexEntry **parentCat);
 #else
 s32 func_00002948(s32 index, SceRegIregHeader *hdr, s32 parentIdx, s32 idx, const char *name, SceRegIndexEntry **cat, SceRegIndexEntry **parentCat);
 #endif
@@ -183,7 +183,7 @@ s32 func_00002C78(SceRegIregHeader *hdr, s32 unk4, s32 start, const char *name, 
 s32 func_00002F10(s32 created, SceRegHive *h, SceRegIndexEntry *cat);
 s32 func_00003070(s32 numBlocks, SceRegOpenCat **out);
 void func_00003340(SceRegIregHeader *hdr, s32 block);
-s32 func_00003498(SceRegIregHeader *hdr, s32 unk4, s32 start, const char *name, s32 arg4, s32 block, SceRegIndexEntry **out);
+s32 func_00003498(SceRegIregHeader *hdr, s32 unk4, s32 start, s32 hash, const char *name, s32 block, SceRegIndexEntry **out);
 void func_000034D0(SceRegIndexEntry *cat, s32 block);
 s32 func_000034E4(SceRegIndexEntry *cat);
 void func_00003594(s32 hive, SceRegIndexEntry *cat, SceRegIregHeader *hdr);

@@ -1900,7 +1900,26 @@ void regAddBlockRun(SceRegBlockRuns *runs, s32 start, s32 num) {
 }
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/registry", func_00001EC4);
+s32 func_00001EC4(SceRegIregHeader *hdr, s32 size) {
+    u8 digest[20] = { 0 };
+    u8 saved[20];
+    s32 ret;
+
+    memcpy(saved, hdr->digest, sizeof(saved));
+    memset(hdr->digest, 0, sizeof(hdr->digest));
+    ret = sceKernelUtilsSha1Digest(hdr, size, digest);
+    if (ret < 0)
+        goto end;
+    ret = memcmp(digest, saved, sizeof(saved));
+    if (ret != 0) {
+        ret = 0x80082739;
+        goto end;
+    }
+    memcpy(hdr->digest, saved, sizeof(saved));
+    ret = 0;
+end:
+    return ret;
+}
 
 s32 func_00001FD0(SceRegIregHeader *hdr, s32 size) {
     u8 digest[20] = { 0 };
@@ -1916,7 +1935,30 @@ s32 func_00001FD0(SceRegIregHeader *hdr, s32 size) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00001EC4(SceRegIregHeader *hdr, s32 size) {
+    u8 digest[20] = { 0 };
+    u8 saved[20];
+    s32 ret;
+
+    memcpy(saved, hdr->digest, sizeof(saved));
+    memset(hdr->digest, 0, sizeof(hdr->digest));
+    ret = sceKernelUtilsSha1Digest(hdr, size, digest);
+    if (ret < 0)
+        goto end;
+    ret = memcmp(digest, saved, sizeof(saved));
+    if (ret != 0) {
+        ret = 0x80082739;
+        goto end;
+    }
+    memcpy(hdr->digest, saved, sizeof(saved));
+    ret = 0;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", func_00001EC4);
 #endif
 
@@ -2307,7 +2349,166 @@ end:
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 103
+s32 sceRegRemoveCategory(s32 hive, const char *path)
+{
+    char parent[0x101];
+    char name[0x1B];
+    SceRegIndexEntry *cat;
+    SceRegIndexEntry *pcat;
+    SceRegHive *h;
+    SceRegIregHeader *hdr;
+    s32 parentIdx;
+    s32 ret;
+    u32 oldK1 = shiftK1();
+
+    ret = 0x80082733;
+    if (sceKernelWaitSema(g_semaId, 1, NULL) != 0)
+        goto end;
+    ret = 0x80082738;
+    if (path == NULL)
+        goto end;
+    cat = NULL;
+    memset(parent, 0, sizeof(parent));
+    memset(name, 0, sizeof(name));
+    h = regGetHive(hive);
+    ret = 0x80082715;
+    if (h == NULL)
+        goto end;
+    hdr = h->ireg;
+    ret = func_00002C3C(path, parent, name);
+    if (ret != 0)
+        goto end;
+    parentIdx = func_00001E2C(parent, hdr->blockCount);
+    ret = func_000045A8(parent, hdr, &parentIdx);
+    if (ret != 0)
+        goto end;
+    ret = func_00002630(hive, hdr, parentIdx, func_00001E2C(path, hdr->blockCount), name, &cat);
+    if (ret != 0) {
+        ret = 0x80082718;
+        goto end;
+    }
+    ret = func_00002F10(0, h, cat);
+    if (ret != 0)
+        goto end;
+    regAddOpenCategory(hive, cat);
+    ret = func_000034E4(cat);
+    if (ret != 0)
+        goto end;
+    if (parentIdx == 0)
+        goto remove;
+    pcat = (SceRegIndexEntry *)((u8 *)hdr + hdr->entriesOffset) + parentIdx;
+    regAddOpenCategory(hive, pcat);
+    ret = func_00002F10(0, h, pcat);
+    if (ret != 0)
+        goto end;
+    func_000046A8(pcat, name);
+    regSetCatDirty(pcat);
+    regSetHiveDirty(hive);
+    regCloseCategory(pcat);
+remove:
+    func_00003594(hive, cat, hdr);
+    regSetHiveDirty(hive);
+    if (g_openMode == 0)
+        regFlushHive(hive);
+    regRemoveOpenCategory(cat);
+    ret = 0;
+end:
+    if (sceKernelSignalSema(g_semaId, 1) != 0)
+        ret = 0x80082734;
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 150
+s32 sceRegRemoveCategory(s32 hive, const char *path)
+{
+    char parent[0x101];
+    char name[0x1B];
+    SceRegIndexEntry *cat;
+    SceRegIndexEntry *pcat;
+    SceRegHive *h;
+    SceRegIregHeader *hdr;
+    s32 parentIdx;
+    s32 ret;
+    s32 res;
+    u32 oldK1 = shiftK1();
+
+    res = sceKernelWaitSema(g_semaId, 1, NULL);
+    ret = 0x80082733;
+    if (res != 0)
+        goto end;
+    ret = 0x80082738;
+    if (path == NULL)
+        goto end;
+    cat = NULL;
+    memset(parent, 0, sizeof(parent));
+    memset(name, 0, sizeof(name));
+    if (k1IsUserMode() && (s32)path < 0) {
+        ret = 0x8008273B;
+        goto end;
+    }
+    h = regGetHive(hive);
+    ret = 0x80082715;
+    if (h == NULL)
+        goto end;
+    hdr = h->ireg;
+    ret = func_00002C3C(path, parent, name);
+    if (ret != 0)
+        goto end;
+    parentIdx = func_00001E2C(parent, hdr->blockCount, NULL);
+    ret = func_000045A8(parent, hdr, &parentIdx);
+    if (ret != 0)
+        goto end;
+    ret = func_00002630(hive, hdr, parentIdx, func_00001E2C(path, hdr->blockCount, NULL), name, &cat);
+    if (ret != 0) {
+        ret = 0x80082718;
+        goto end;
+    }
+    ret = func_00002F10(0, h, cat);
+    if (ret != 0) {
+        regCloseCategory(cat);
+        goto end;
+    }
+    regAddOpenCategory(hive, cat);
+    ret = func_000034E4(cat);
+    if (ret != 0)
+        goto end;
+    if (parentIdx == 0)
+        goto remove;
+    pcat = (SceRegIndexEntry *)((u8 *)hdr + hdr->entriesOffset) + parentIdx;
+    regAddOpenCategory(hive, pcat);
+    ret = func_00002F10(0, h, pcat);
+    if (ret != 0) {
+        regCloseCategory(pcat);
+        goto end;
+    }
+    func_000046A8(pcat, name);
+    regSetCatDirty(pcat);
+    regSetHiveDirty(hive);
+    regCloseCategory(pcat);
+remove:
+    func_00003594(hive, cat, hdr);
+    regSetHiveDirty(hive);
+    if (g_openMode == 0)
+        regFlushHive(hive);
+    regRemoveOpenCategory(cat);
+    ret = 0;
+end:
+    if (res == 0) {
+        res = sceKernelSignalSema(g_semaId, 1);
+        if (res != 0)
+            ret = 0x80082734;
+    }
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 152
 INCLUDE_ASM("nonmatchings/registry", sceRegRemoveCategory);
 #endif
 
@@ -2648,7 +2849,7 @@ err:
 #endif
 
 #if FW_VERSION == 150
-s32 func_00002948(s32 index, SceRegIregHeader *hdr, s32 parentIdx, s32 idx, const char *name, s32 arg5, SceRegIndexEntry **cat, SceRegIndexEntry **parentCat) {
+s32 func_00002948(s32 index, SceRegIregHeader *hdr, s32 parentIdx, s32 idx, s32 hash, const char *name, SceRegIndexEntry **cat, SceRegIndexEntry **parentCat) {
     s32 block = -1;
     SceRegIndexEntry *entry = NULL;
     SceRegIndexEntry *parent = NULL;
@@ -2659,7 +2860,7 @@ s32 func_00002948(s32 index, SceRegIregHeader *hdr, s32 parentIdx, s32 idx, cons
     if (ret != 0) {
         goto err;
     }
-    ret = func_00003498(hdr, parentIdx, idx, name, arg5, block, &entry);
+    ret = func_00003498(hdr, parentIdx, idx, hash, name, block, &entry);
     if (ret != 0) {
         goto err;
     }
@@ -2690,7 +2891,7 @@ err:
 #endif
 
 #if FW_VERSION == 152
-s32 func_00002948(s32 index, SceRegIregHeader *hdr, s32 parentIdx, s32 idx, const char *name, s32 arg5, SceRegIndexEntry **cat, SceRegIndexEntry **parentCat) {
+s32 func_00002948(s32 index, SceRegIregHeader *hdr, s32 parentIdx, s32 idx, s32 hash, const char *name, SceRegIndexEntry **cat, SceRegIndexEntry **parentCat) {
     s32 block = -1;
     SceRegIndexEntry *entry = NULL;
     SceRegIndexEntry *parent = NULL;
@@ -2701,7 +2902,7 @@ s32 func_00002948(s32 index, SceRegIregHeader *hdr, s32 parentIdx, s32 idx, cons
     if (ret != 0) {
         goto err;
     }
-    ret = func_00003498(hdr, parentIdx, idx, name, arg5, block, &entry);
+    ret = func_00003498(hdr, parentIdx, idx, hash, name, block, &entry);
     if (ret != 0) {
         goto err;
     }
@@ -3352,7 +3553,65 @@ s32 regSetHiveDirty(s32 index) {
     return ret;
 }
 
-#if FW_VERSION >= 103 && FW_VERSION < 282
+#if FW_VERSION == 103
+s32 regSetCatDirty(SceRegIndexEntry *cat) {
+    SceRegCatData *d = cat->opened->buf;
+    u8 digest[20] = { 0 };
+    SceRegCatNode *n;
+    s32 ret;
+
+    n = regFindCatNode(cat);
+    ret = 0x8008272E;
+    if (n == NULL)
+        goto end;
+    n->unk4 = 1;
+    d->unkE[0] = 0;
+    d->unkE[1] = 0;
+    d->unkE[2] = 0;
+    d->unkE[3] = 0;
+    ret = sceKernelUtilsSha1Digest(d, cat->unkC << 9, digest);
+    if (ret < 0)
+        goto end;
+    d->unkE[0] = digest[0] ^ digest[1] ^ digest[2] ^ digest[3] ^ digest[4];
+    d->unkE[1] = digest[5] ^ digest[6] ^ digest[7] ^ digest[8] ^ digest[9];
+    d->unkE[2] = digest[10] ^ digest[11] ^ digest[12] ^ digest[13] ^ digest[14];
+    d->unkE[3] = digest[15] ^ digest[16] ^ digest[17] ^ digest[18] ^ digest[19];
+    ret = 0;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 regSetCatDirty(SceRegIndexEntry *cat) {
+    SceRegCatData *d = cat->opened->buf;
+    u8 digest[20] = { 0 };
+    u8 sum[4];
+    SceRegCatNode *n;
+    s32 ret;
+    s32 res;
+
+    n = regFindCatNode(cat);
+    ret = 0x8008272E;
+    if (n == NULL)
+        goto end;
+    n->unk4 = 1;
+    res = func_00004768(d, cat->unkC << 9, sum);
+    if (res != 0) {
+        ret = res;
+        goto end;
+    }
+    d->unkE[0] = sum[0];
+    d->unkE[1] = sum[1];
+    d->unkE[2] = sum[2];
+    d->unkE[3] = sum[3];
+    ret = 0;
+end:
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", regSetCatDirty);
 #endif
 
@@ -3449,10 +3708,108 @@ s32 regCheckCatDirty(SceRegIndexEntry *cat) {
 }
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/registry", func_000045A8);
+s32 func_000045A8(const char *path, SceRegIregHeader *hdr, s32 *idx) {
+    SceRegIndexEntry *entries;
+    char *parent;
+    char *name;
+    s32 i;
+    s32 ret;
+
+    if (path[0] == '\0') {
+        *idx = 0;
+        return 0;
+    }
+    entries = (SceRegIndexEntry *)((u8 *)hdr + hdr->entriesOffset);
+    parent = regAlloc(0x101);
+    if (parent == NULL) {
+        ret = 0x80082712;
+        goto end;
+    }
+    name = regAlloc(0x1B);
+    if (name == NULL) {
+        ret = 0x80082712;
+        goto end;
+    }
+    memset(parent, 0, 0x101);
+    memset(name, 0, 0x1B);
+    ret = func_00002C3C(path, parent, name);
+    if (ret != 0)
+        goto end;
+    i = *idx;
+    do {
+        if (strcmp(name, entries[i].name) == 0)
+            goto found;
+        i++;
+        if (i == hdr->blockCount)
+            i = 0;
+    } while (i != (s32)idx); /* sic: compares with the pointer, and writes through the index */
+    ret = 0x8008272D;
+    *(s32 *)i = -1;
+    goto end;
+found:
+    *idx = i;
+    ret = 0;
+end:
+    if (parent != NULL)
+        regFree(parent);
+    if (name != NULL)
+        regFree(name);
+    return ret;
+}
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000045A8(const char *path, SceRegIregHeader *hdr, s32 *idx) {
+    SceRegIndexEntry *entries;
+    char *parent;
+    char *name = NULL;
+    s32 i;
+    s32 ret;
+
+    if (path[0] == '\0') {
+        *idx = 0;
+        return 0;
+    }
+    entries = (SceRegIndexEntry *)((u8 *)hdr + hdr->entriesOffset);
+    parent = regAlloc(0x101);
+    if (parent == NULL) {
+        ret = 0x80082712;
+        goto end;
+    }
+    name = regAlloc(0x1B);
+    if (name == NULL) {
+        ret = 0x80082712;
+        goto end;
+    }
+    memset(parent, 0, 0x101);
+    memset(name, 0, 0x1B);
+    ret = func_00002C3C(path, parent, name);
+    if (ret != 0)
+        goto end;
+    i = *idx;
+    do {
+        if (strcmp(name, entries[i].name) == 0)
+            goto found;
+        i++;
+        if (i == hdr->blockCount)
+            i = 0;
+    } while (i != *idx);
+    ret = 0x8008272D;
+    *idx = -1;
+    goto end;
+found:
+    *idx = i;
+    ret = 0;
+end:
+    if (parent != NULL)
+        regFree(parent);
+    if (name != NULL)
+        regFree(name);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", func_000045A8);
 #endif
 
