@@ -227,7 +227,7 @@ s32 func_0001CBC0(MusicVer201 *arg0) {
     var_a2 = 0x80040A01;
     if (arg0->unk08 != 0) {
         var_a2 = 0;
-        if (D_0006637C != 3) {
+        if (D_00064CFC != 3) {
             var_a2 = func_0001EB4C(0, 0);
         }
     }

@@ -749,7 +749,45 @@ extern "C" s32 func_0004CA9C(Obj4CA9C *o, s32 a1, s32 *outErr) {
     return 1;
 }
 #else
-INCLUDE_ASM("nonmatchings/music_plugin_0004B57C", func_0004CA9C);
+extern "C" s32 func_0004CA9C(Obj4CA9C *o, s32 a1, s32 *outErr) {
+    if (o->f28 == 0 || o->f2C == 0) {
+        *outErr = -1;
+        return 0;
+    }
+    if (o->f20 == 1) {
+        *outErr = 0x1000;
+        return 1;
+    }
+    if (o->f20 == 0) {
+        *outErr = 0x1008;
+        return 0;
+    }
+    if (((Obj4C958 *)o)->Method_4C958(a1, outErr) == 0) {
+        return 0;
+    }
+    if (((o->flagF >> 2) & 1) == 0) {
+        *outErr = 0x1008;
+        return 0;
+    }
+    s32 off = o->f1C + 0x10;
+    if (off < 0) {
+        *outErr = 0x1006;
+        return 0;
+    }
+    void *buf = func_0004D020((void *)o->f28, off, 0x64, 0, outErr);
+    if (buf == 0) {
+        return 0;
+    }
+    o->f24 = new u8[0x64];
+    if (o->f24 == 0) {
+        *outErr = 0x100A;
+        return 0;
+    }
+    sce_paf_private_memcpy(o->f24, buf, 0x64);
+    o->f20 = 1;
+    *outErr = 0x1000;
+    return 1;
+}
 #endif
 
 s32 func_0004CBAC(MusicMainObj *arg0) {

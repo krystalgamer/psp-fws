@@ -1140,7 +1140,21 @@ Class_0005F6E8_2::~Class_0005F6E8_2() {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0004062C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00040A20);
+extern "C" void *func_00040A90(u8 *, s32);
+extern "C" void *func_00040AF4(void *, s32);
+extern "C" void *func_00040C08(void *, s32);
+
+extern "C" void *func_00040A20(void *obj, s32 arg1, s32 type) {
+    switch (type) {
+    case 1:
+        return func_00040A90((u8 *) obj, arg1);
+    case 9:
+        return func_00040AF4(obj, arg1);
+    case 8:
+        return func_00040C08(obj, arg1);
+    }
+    return 0;
+}
 
 extern "C" void func_000322B4(void *, s32);
 
@@ -1414,7 +1428,26 @@ s32 Obj3D2C8_150::Method_3D2C8(Item3D2C8_150 *target) {
     return (s32)0x80004005;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0004071C);
+extern "C" s32 func_0004071C(MusicFileObj *arg0) {
+    s32 r;
+    char *p = arg0->path;
+    if (p != 0 && *p != 0) {
+        if (func_0003E870(p) != 0) {
+            s32 err = func_00033D30(arg0->path);
+            if (err < 0) {
+                r = 0x80070005;
+            } else {
+                err = sceIoRemove(arg0->path);
+                r = err < 0 ? 0x80070005 : 0;
+            }
+        } else {
+            r = 0;
+        }
+    } else {
+        r = 0;
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_000407A0);
 
@@ -1438,7 +1471,21 @@ Class_0005F6E8_2::~Class_0005F6E8_2() {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00040A80);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00040E78);
+extern "C" void *func_00040EE8(u8 *, s32);
+extern "C" void *func_00040F4C(void *, s32);
+extern "C" void *func_00041068(void *, s32);
+
+extern "C" void *func_00040E78(void *obj, s32 arg1, s32 type) {
+    switch (type) {
+    case 1:
+        return func_00040EE8((u8 *) obj, arg1);
+    case 9:
+        return func_00040F4C(obj, arg1);
+    case 8:
+        return func_00041068(obj, arg1);
+    }
+    return 0;
+}
 
 extern "C" void func_000322B4(void *, s32);
 
@@ -1793,7 +1840,26 @@ s32 Obj3D2C8::Method_3D2C8(Item3D2C8 *target) {
     return (s32)0x80004005;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F5FC);
+extern "C" s32 func_0003F5FC(MusicFileObj *arg0) {
+    s32 r;
+    char *p = arg0->path;
+    if (p != 0 && *p != 0) {
+        if (func_0003E870(p) != 0) {
+            s32 err = func_00033D30(arg0->path);
+            if (err < 0) {
+                r = 0x80070005;
+            } else {
+                err = sceIoRemove(arg0->path);
+                r = err < 0 ? 0x80070005 : 0;
+            }
+        } else {
+            r = 0;
+        }
+    } else {
+        r = 0;
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F680);
 
@@ -1903,7 +1969,21 @@ Class_0005F6E8_2::~Class_0005F6E8_2() {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003D5A8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003FD4C);
+extern "C" void *func_0003D9AC(u8 *, s32);
+extern "C" void *func_0003DA10(void *, s32);
+extern "C" void *func_0003FF3C(void *, s32);
+
+extern "C" void *func_0003FD4C(void *obj, s32 arg1, s32 type) {
+    switch (type) {
+    case 1:
+        return func_0003D9AC((u8 *) obj, arg1);
+    case 9:
+        return func_0003DA10(obj, arg1);
+    case 8:
+        return func_0003FF3C(obj, arg1);
+    }
+    return 0;
+}
 
 extern "C" void func_000322B4(void *, s32);
 

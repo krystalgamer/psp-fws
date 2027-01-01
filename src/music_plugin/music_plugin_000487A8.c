@@ -65,19 +65,49 @@ Class_0005FD70::~Class_0005FD70() {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_000487A8", func_0004C150);
+extern "C" s32 func_0004C150(void *arg0, s32 arg1, s32 arg2) {
+    switch (arg2) {
+    case 1:
+        return (*(s32 (***)(void *)) arg0)[21](arg0);
+    case 9:
+        return (*(s32 (***)(void *)) arg0)[22](arg0);
+    case 8:
+        return (*(s32 (***)(void *)) arg0)[23](arg0);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000487A8", func_0004C1BC);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_000487A8", func_0004C7B4_v150);
+extern "C" s32 func_0004C7B4_v150(void *arg0, s32 arg1, s32 arg2) {
+    switch (arg2) {
+    case 1:
+        return (*(s32 (***)(void *)) arg0)[21](arg0);
+    case 9:
+        return (*(s32 (***)(void *)) arg0)[22](arg0);
+    case 8:
+        return (*(s32 (***)(void *)) arg0)[23](arg0);
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000487A8", func_0004C820);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_000487A8", func_0004B024);
+extern "C" s32 func_0004B024(void *arg0, s32 arg1, s32 arg2) {
+    switch (arg2) {
+    case 1:
+        return (*(s32 (***)(void *)) arg0)[21](arg0);
+    case 9:
+        return (*(s32 (***)(void *)) arg0)[22](arg0);
+    case 8:
+        return (*(s32 (***)(void *)) arg0)[23](arg0);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100

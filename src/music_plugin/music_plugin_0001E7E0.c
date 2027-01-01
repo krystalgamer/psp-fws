@@ -2751,7 +2751,24 @@ void func_0001F754(s32 msg) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void func_0002DEC8(s32, s32, s32, s32, MusicRpcRes *);
+
+void func_0001F754(s32 msg) {
+    MusicRpcRes res;
+    s32 v0, v1, v2, v3;
+
+    v0 = func_0001F5CC(msg + 6, 4);
+    v1 = func_0001F5CC(msg + 10, 4);
+    v2 = func_0001F5CC(msg + 14, 4);
+    v3 = func_0001F5CC(msg + 18, 4);
+    sce_paf_private_memset(&res, 0, sizeof(res));
+    func_0002DEC8(v0, v1, v2, v3, &res);
+    func_0001F4A4(res, 0x3);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F754);
 #endif
 
