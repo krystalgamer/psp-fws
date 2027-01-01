@@ -55,9 +55,27 @@ Class_00044F70::Class_00044F70()
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00035E08);
+extern u8 D_00044EF0[], D_00044F00[], D_00044F10[], D_00044F20[];
 
-INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00035EE0);
+Class_00044F70::Class_00044F70()
+    : Class_00043FD0((M2C_UNK)D_00044F00, (M2C_UNK)D_00044EF0),
+      m44((const char *)D_00044F10),
+      m88((const char *)D_00044F20) {
+    m6C = -1;
+    m5C = 0;
+    audible_103 = true;
+    m70 = 0x8000;
+    m84 = &m80;
+    m74 = 0x8000;
+    m64 = 2;
+    m78 = 0x8000;
+    m5D = 0;
+    m3C = 0;
+    m60 = 0;
+    m80 = 0;
+    m7C = 0;
+    func_000369B0((s32)this, 0x800);
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

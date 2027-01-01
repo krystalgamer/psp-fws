@@ -494,6 +494,7 @@ class PSJSExec {
 public:
     int FinalizeExecSync();
     int RegistExec(void (*)(void *, void *, void *, bool), void *, void *, void *, bool);
+    int RegistExecTopPriority(void (*)(void *, void *, void *, bool), void *, void *, void *, bool);
     int RegistFinalExecWithClearSync(void (*)(void *, void *, void *, bool), void *, void *, void *);
     int Resume(void (*)(void *, void *, void *, bool), void *, void *, void *);
     void Suspend(void (*)(void *, void *, void *, bool), void *, void *, void *);
@@ -1839,7 +1840,7 @@ public:
     volatile u32 m74;
     volatile u32 m78;
 #if FW_VERSION == 103
-    bool audible_103;           /* name inferred */
+    volatile bool audible_103;          /* name inferred */
     u8 pad7D_103[3];
 #endif
     AvOutBlock *m7C;
