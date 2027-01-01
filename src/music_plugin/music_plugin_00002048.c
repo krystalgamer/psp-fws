@@ -29,7 +29,10 @@ struct Slot6Obj {
     char pad[0x14];
     void (*fn14)(float *, float *, float *, s32);
     int (*f18)(Slot6Obj *);
-    u8 unk1C[0xA8 - 0x1C];
+    u8 unk1C[0x58 - 0x1C];
+    s32 (*fn58)(void);          /* +0x58, +0x5C: whether the group lists and the track lists may be shown */
+    s32 (*fn5C)(void);
+    u8 unk60[0xA8 - 0x60];
     void (*fnA8)(s32);
 };
 struct FwB608 {
@@ -82,48 +85,6 @@ extern "C" void func_0000212C() {
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B8AC);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_00002048);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0000206C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020B8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020D0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020E0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_00002154);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000021DC);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000021E8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B96C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B988);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9A4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9C0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9DC);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9F4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA0C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA24);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA40);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA5C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA78);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA94);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BAB0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BAC8);
 #endif
 
 #if FW_VERSION == 103
@@ -347,48 +308,6 @@ extern "C" void func_000020C4(void) {
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B8AC);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_00002048);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0000206C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020B8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020D0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020E0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_00002154);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000021DC);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000021E8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B96C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B988);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9A4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9C0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9DC);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9F4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA0C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA24);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA40);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA5C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA78);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA94);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BAB0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BAC8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -603,7 +522,6 @@ extern "C" void func_000020C4(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000029B8);
 #endif
 
 #if FW_VERSION == 103
@@ -611,51 +529,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B8AC);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_00002048);
 
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0000206C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020B8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020D0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020E0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_00002154);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000021DC);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000021E8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B96C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B988);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9A4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9C0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9DC);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9F4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA0C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA24);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA40);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA5C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA78);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA94);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BAB0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BAC8);
-
 // music_plugin_00002048.c:188
-
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00002900);
 #endif
 
 #if FW_VERSION < 201
@@ -665,7 +539,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00002900);
 struct Virt2840 {
     virtual void v0();
     virtual void v4();
-    virtual void v8();
+    virtual s32 v8();
     s32 f04;
     s32 f08;
 };
@@ -720,6 +594,378 @@ static inline void UnlockItem(MusicDbRef db, s32 item, bool jacket) {
     func_00017C30(db, item, jacket ? 0x80 : 0x40);
 }
 #endif
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 103
+#define func_00003228 func_00003398
+#elif FW_VERSION == 152
+#define func_00003228 func_00003224
+#endif
+extern "C" void func_00003228(s32 mode);
+extern "C" void func_00003978(s32 mode);
+extern "C" void func_0000B7E8(s32 kind);
+extern "C" s32 func_00014020(void *);
+extern "C" s32 func_00016D58(MusicDbRef, s32 *, u8);
+/* opens the plugin's lists: 0/1 tracks, 2/3 groups (1, 3: with the track that is playing), 4 the player */
+extern "C" s32 func_000029B8(s32 mode) {
+    if (D_00061DFC == 0) return -1;
+    if (D_00061E08 == NULL) return -1;
+    if (D_00061E04 == NULL) return -1;
+    if (D_00061E10 == 0) return -1;
+    if (D_00061E34 == 0) return -1;
+    if (D_00061E1C == 0) return -1;
+    if (D_00061E40 == 0) return -1;
+    if (D_00061E44 == 0) return -1;
+
+    vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale)-1));
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale)-1));
+
+    Virt2840 *node;
+    switch (mode) {
+    case 0:
+    case 1:
+        node = (Virt2840 *) func_0001403C(2);
+        if (D_000613D4 != 0) {
+            if (node != NULL) {
+                s32 *group = (s32 *) node->f08;
+                if (group != NULL) {
+                    func_00016D58(D_00061E34, group, 0);
+                }
+            }
+            func_00019808(D_00061E10, 2);
+            node = (Virt2840 *) func_0001403C(2);
+            if (node == NULL) {
+                return -1;
+            }
+            node->v8();
+            D_000613D4 = 0;
+        }
+        func_00003228(2);
+#if FW_VERSION == 103
+        func_00003978(2);
+#endif
+        D_00061E14 = node->f08;
+        if (D_00061E14 == 0) {
+            D_000613D4 = 1;
+            return -1;
+        }
+        break;
+    case 2:
+    case 3:
+        node = (Virt2840 *) func_0001403C(1);
+        if (D_000613D5 != 0) {
+            if (node != NULL) {
+                s32 *group = (s32 *) node->f08;
+                if (group != NULL) {
+                    func_00016D58(D_00061E34, group, 0);
+                }
+            }
+            func_00019808(D_00061E10, 1);
+            node = (Virt2840 *) func_0001403C(1);
+            if (node == NULL) {
+                return -1;
+            }
+            node->v8();
+            D_000613D5 = 0;
+            func_0001F960((MusicThreadCtrl *) func_0001E318());
+        }
+        func_00003228(1);
+#if FW_VERSION == 103
+        func_00003978(1);
+#endif
+        D_00061E14 = node->f08;
+        if (D_00061E14 == 0) {
+            func_0001F980((void *) func_0001E318());
+            D_000613D5 = 1;
+            return -1;
+        }
+        break;
+    case 4:
+        if (D_00061E1C->unk14 != 0) {
+#if FW_VERSION == 103
+            D_00061E08->fnC(2, -2);
+            s32 kind = func_00014020((void *) D_00061E20);
+            func_00003978(kind);
+            func_000101A8();
+            if (kind == 1) {
+#else
+            func_000101A8();
+            if (func_00014020((void *) D_00061E20) == 1) {
+#endif
+                func_0001CCDC((MusicVer201 *) D_00061E1C);
+            }
+            return 0;
+        }
+        return -1;
+    default:
+        return -1;
+    }
+
+    s32 error = 0;
+    switch (mode) {
+    case 1:
+    case 3:
+        error = func_00010C84();
+        if (error == 0) {
+            paf::Framework::Instance()->unk8C = 0;
+        }
+        break;
+    case 0:
+    case 2:
+        func_000108B4();
+        D_00061DFC->PageActivate(D_0005B8AC);
+        break;
+    }
+    switch (mode) {
+    case 0:
+    case 1:
+        if (D_00061E04->fn5C() == 0) {
+            func_0000B7E8(2);
+            return -1;
+        }
+        break;
+    case 2:
+    case 3:
+        if (D_00061E04->fn58() == 0) {
+            func_0000B7E8(1);
+            return -1;
+        }
+        break;
+    }
+    if (error != 0) {
+        func_00003E94((s32) D_00061E44, error);
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020B8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020D0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020E0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_00002154);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000021DC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000021E8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B96C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B988);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9A4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9C0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9DC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9F4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA0C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA24);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA40);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA5C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA78);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA94);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BAB0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BAC8);
+#endif
+
+#if FW_VERSION == 103
+#if FW_VERSION == 103
+#define func_00003228 func_00003398
+#elif FW_VERSION == 152
+#define func_00003228 func_00003224
+#endif
+extern "C" void func_00003228(s32 mode);
+extern "C" void func_00003978(s32 mode);
+extern "C" void func_0000B7E8(s32 kind);
+extern "C" s32 func_00014020(void *);
+extern "C" s32 func_00016D58(MusicDbRef, s32 *, u8);
+/* opens the plugin's lists: 0/1 tracks, 2/3 groups (1, 3: with the track that is playing), 4 the player */
+extern "C" s32 func_00002900(s32 mode) {
+    if (D_00061DFC == 0) return -1;
+    if (D_00061E08 == NULL) return -1;
+    if (D_00061E04 == NULL) return -1;
+    if (D_00061E10 == 0) return -1;
+    if (D_00061E34 == 0) return -1;
+    if (D_00061E1C == 0) return -1;
+    if (D_00061E40 == 0) return -1;
+    if (D_00061E44 == 0) return -1;
+
+    vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale)-1));
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale)-1));
+
+    Virt2840 *node;
+    switch (mode) {
+    case 0:
+    case 1:
+        node = (Virt2840 *) func_0001403C(2);
+        if (D_000613D4 != 0) {
+            if (node != NULL) {
+                s32 *group = (s32 *) node->f08;
+                if (group != NULL) {
+                    func_00016D58(D_00061E34, group, 0);
+                }
+            }
+            func_00019808(D_00061E10, 2);
+            node = (Virt2840 *) func_0001403C(2);
+            if (node == NULL) {
+                return -1;
+            }
+            node->v8();
+            D_000613D4 = 0;
+        }
+        func_00003228(2);
+#if FW_VERSION == 103
+        func_00003978(2);
+#endif
+        D_00061E14 = node->f08;
+        if (D_00061E14 == 0) {
+            D_000613D4 = 1;
+            return -1;
+        }
+        break;
+    case 2:
+    case 3:
+        node = (Virt2840 *) func_0001403C(1);
+        if (D_000613D5 != 0) {
+            if (node != NULL) {
+                s32 *group = (s32 *) node->f08;
+                if (group != NULL) {
+                    func_00016D58(D_00061E34, group, 0);
+                }
+            }
+            func_00019808(D_00061E10, 1);
+            node = (Virt2840 *) func_0001403C(1);
+            if (node == NULL) {
+                return -1;
+            }
+            node->v8();
+            D_000613D5 = 0;
+            func_0001F960((MusicThreadCtrl *) func_0001E318());
+        }
+        func_00003228(1);
+#if FW_VERSION == 103
+        func_00003978(1);
+#endif
+        D_00061E14 = node->f08;
+        if (D_00061E14 == 0) {
+            func_0001F980((void *) func_0001E318());
+            D_000613D5 = 1;
+            return -1;
+        }
+        break;
+    case 4:
+        if (D_00061E1C->unk14 != 0) {
+#if FW_VERSION == 103
+            D_00061E08->fnC(2, -2);
+            s32 kind = func_00014020((void *) D_00061E20);
+            func_00003978(kind);
+            func_000101A8();
+            if (kind == 1) {
+#else
+            func_000101A8();
+            if (func_00014020((void *) D_00061E20) == 1) {
+#endif
+                func_0001CCDC((MusicVer201 *) D_00061E1C);
+            }
+            return 0;
+        }
+        return -1;
+    default:
+        return -1;
+    }
+
+    s32 error = 0;
+    switch (mode) {
+    case 1:
+    case 3:
+        error = func_00010C84();
+        if (error == 0) {
+            paf::Framework::Instance()->unk8C = 0;
+        }
+        break;
+    case 0:
+    case 2:
+        func_000108B4();
+        D_00061DFC->PageActivate(D_0005B8AC);
+        break;
+    }
+    switch (mode) {
+    case 0:
+    case 1:
+        if (D_00061E04->fn5C() == 0) {
+            func_0000B7E8(2);
+            return -1;
+        }
+        break;
+    case 2:
+    case 3:
+        if (D_00061E04->fn58() == 0) {
+            func_0000B7E8(1);
+            return -1;
+        }
+        break;
+    }
+    if (error != 0) {
+        func_00003E94((s32) D_00061E44, error);
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020B8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020D0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020E0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_00002154);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000021DC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000021E8);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B96C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B988);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9A4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9C0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9DC);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005B9F4);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA0C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA24);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA40);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA5C);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA78);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BA94);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BAB0);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BAC8);
 #endif
 
 #if FW_VERSION == 100
@@ -4037,18 +4283,6 @@ extern "C" void func_0000680C(paf::PhWidget *arg0, paf::PhEvent *arg1) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000071D4);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000071F0);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000073FC);
-#endif
-
 #if FW_VERSION < 201
 #define WIDGET_CAST_68D4(T, expr) WIDGET_CAST_2840(T, expr)
 
@@ -4061,9 +4295,17 @@ struct Surf68D4 {
 struct Item68D4 {
     s32 f00;
     s32 type;
+#if FW_VERSION >= 150
+    u8 pad08[0x54];
+#else
     u8 pad08[0x50];
+#endif
     s32 f58;
+#if FW_VERSION >= 103
+    u8 pad5C[0x2C];
+#else
     u8 pad5C[0x28];
+#endif
     char *f84;
 };
 
@@ -4111,6 +4353,459 @@ s32 func_00014020(void *);
 paf::SurfaceRCPtr<paf::Surface> func_00016310(MusicDbRef, void *, s32, s32);
 void func_0000ECC8(struct ItemECC8 *, paf::PhWidget *, s32, paf::SurfaceRCPtr<paf::Surface>);
 s32 func_00010C84(void);
+}
+#endif
+
+#if FW_VERSION == 152
+#if FW_VERSION == 103
+#define SHOW_ICON_71F0 func_0001023C
+#define CODEC_MENU_71F0 2
+#define HIDE_LISTS_71F0 func_0000321C((s32) D_0005B8AC, D_000613D0)
+#define MU_EVENT_71F0 D_00061E08->fn18
+#elif FW_VERSION == 150
+#define SHOW_ICON_71F0 func_000100AC
+#define CODEC_MENU_71F0 3
+#define HIDE_LISTS_71F0 func_000032EC((s32) D_0005B8AC, D_000613D0, 0.0f)
+#define MU_EVENT_71F0 D_00061E08->fn1C
+#else
+#define SHOW_ICON_71F0 func_0000FFD0
+#define CODEC_MENU_71F0 3
+#define HIDE_LISTS_71F0 func_000032EC((s32) D_0005B8AC, D_000613D0, 0.0f)
+#define MU_EVENT_71F0 D_00061E08->fn1C
+#endif
+extern "C" void SHOW_ICON_71F0(struct ItemECC8 *, paf::PhWidget *, s32, paf::SurfaceRCPtr<paf::Surface>);
+extern "C" void func_000071D4(paf::PhWidget *arg0, Ev68D4 *arg1, s32 arg2) {
+    if (((arg1->f08 >> 8) & 0x80) != 0) {
+        return;
+    }
+    paf::PhMenuList *menu = WIDGET_CAST_68D4(paf::PhMenuList, arg0);
+    s32 sel = menu->unk6D0;
+    if (menu->GetShowState((sel << 16) | 0xC8) == 1) {
+        D_00061E00->PlaySound((const char *)&D_0005BF2C);
+        return;
+    }
+#if FW_VERSION == 103
+    void *res = (void *)D_00061DFC->res54;
+#else
+    void *res = (void *)D_00061DFC->resource;
+#endif
+    s32 node;
+    PAF_Resource_DOMGetNodeChildByPos((s32)res, arg2, sel, &node);
+    const char *id = (const char *)PAF_Resource_DOMGetNodeID((s32)res, node);
+    paf::PhWidget *parent = arg0->unk1D0;
+    Item68D4 *item = (Item68D4 *)func_00016850(D_00061E34, D_00061E14, D_00061E18);
+
+    if (sce_paf_private_strncmp(id, D_0005BE74, 4) == 0) {
+        if ((u8)arg1->f08 == 0x1A) {
+            s32 r = func_00010C84();
+            if (r == 0) {
+                paf::Framework::Instance()->unk8C = 0;
+                const char *pname = parent->name;
+                vsh::OptionMenu::Close((paf::View *)D_00061DFC, pname, NULL);
+            } else {
+                func_00003E94((s32)parent, r);
+            }
+            return;
+        }
+    }
+    if (sce_paf_private_strncmp(id, D_0005BE7C, 4) == 0) {
+        if ((u8)arg1->f08 == 0x1A) {
+            vsh::OptionMenu::Hide();
+            HIDE_LISTS_71F0;
+            paf::PhXmList *list = WIDGET_CAST_68D4(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
+            list->SetOtherItemAlpha(0.0f, 0.0f, 0.0f);
+            list->SetLabelAlpha(0.0f, 0.0f, 0.0f);
+            list->AnimIconMove(D_00061E18, vec4(-27.0f, 18.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+            bool isDir = (item->type == 1);
+            if (!isDir && func_00013EA0((s32)item) == 0) {
+                paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x40);
+                SHOW_ICON_71F0((ItemECC8 *)item, (paf::PhWidget *)list, D_00061E18, surf);
+                bool hasSurf = (surf.ptr != NULL);
+                if (hasSurf) {
+                    
+                    vec4 size((float) surf.ptr->width, (float) surf.ptr->height, 0.0f, 1.0f);
+                    list->IconSize(D_00061E18, size, 200.0f, 0.0f);
+                    list->AnimIconMove(D_00061E18, vec4(-42.0f, 33.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+                }
+            }
+            MU_EVENT_71F0(0xD);
+            D_00061DFC->PageOpen(D_0005BF18, 0, 0);
+            D_00061DFC->PageActivate(D_0005BF18);
+            return;
+        }
+    }
+    if (sce_paf_private_strncmp(id, D_0005BE84, 4) == 0) {
+        D_00061E00->PlaySound((const char *)&D_0005BD54);
+        paf::PhMenuList *sub = WIDGET_CAST_68D4(paf::PhMenuList, parent->FindChild((const char *)&D_0005BE3C, 0));
+        sub->SetSelected(func_000179E4(D_00061E34, (s32)item));
+        ((MenuVirt68D4 *)sub)->vB8(0, 0);
+        sceVshCommonGui_ADB52779(CODEC_MENU_71F0);
+    } else if (sce_paf_private_strncmp(id, D_0005BE8C, 4) == 0) {
+        if ((u8)arg1->f08 == 0x1A) {
+            D_00061E00->PlaySound((const char *)&D_0005BD54);
+            char pageName[0x40];
+            s32 mode = func_00014020(item);
+            if (item->type == 1) {
+                switch (item->f58) {
+                case 1:
+                case 2:
+                case 3:
+                case 5:
+                    func_000033C8(pageName, (char *)D_0005BEB4, mode);
+                    break;
+                case 4:
+                    if (item->f84 != NULL && *item->f84 != '\0') {
+                        func_000033C8(pageName, (char *)D_0005BEF4, mode);
+                    } else {
+                        func_000033C8(pageName, (char *)D_0005BED4, mode);
+                    }
+                    break;
+                }
+            } else if (item->type == 2) {
+                func_000033C8(pageName, (char *)D_0005BE94, mode);
+            }
+            vsh::OptionMenu::Hide();
+            HIDE_LISTS_71F0;
+            paf::PhXmList *list = WIDGET_CAST_68D4(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
+            list->SetOtherItemAlpha(0.0f, 0.0f, 0.0f);
+            list->SetLabelAlpha(0.0f, 0.0f, 0.0f);
+#if FW_VERSION == 103
+            list->ReleaseLabel(0xFFFF, 0x18);
+#endif
+            list->AnimIconMove(D_00061E18, vec4(-27.0f, 18.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+            bool isDir = (item->type == 1);
+            if (isDir) {
+                if (item->f58 == 5) {
+                paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x50);
+                SHOW_ICON_71F0((ItemECC8 *)item, (paf::PhWidget *)list, D_00061E18, surf);
+                if (surf.ptr != NULL) {
+                    
+                    list->IconSize(D_00061E18, vec4((float) surf.ptr->width * 0.8f, (float) surf.ptr->height * 0.8f, 0.0f, 1.0f), 200.0f, 0.0f);
+                } else {
+                    
+                    list->IconSize(D_00061E18, vec4((float) D_00061F68.ptr->width * 0.8f, (float) D_00061F68.ptr->height * 0.8f, 0.0f, 1.0f), 200.0f, 0.0f);
+                }
+                list->AnimIconMove(D_00061E18, vec4(-42.0f, 33.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+                }
+            } else if (func_00013EA0((s32)item) == 0) {
+                paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x40);
+                SHOW_ICON_71F0((ItemECC8 *)item, (paf::PhWidget *)list, D_00061E18, surf);
+                bool hasSurf = (surf.ptr != NULL);
+                if (hasSurf) {
+                    
+                    vec4 size((float) surf.ptr->width, (float) surf.ptr->height, 0.0f, 1.0f);
+                    list->IconSize(D_00061E18, size, 200.0f, 0.0f);
+                    list->AnimIconMove(D_00061E18, vec4(-42.0f, 33.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+                }
+            }
+            list->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-80.0f, 85.0f, 0.0f, 1.0f));
+            MU_EVENT_71F0(0xD);
+            D_00061DFC->PageOpen(pageName, 0, 0);
+            D_00061DFC->PageActivate(pageName);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION == 150
+#if FW_VERSION == 103
+#define SHOW_ICON_71F0 func_0001023C
+#define CODEC_MENU_71F0 2
+#define HIDE_LISTS_71F0 func_0000321C((s32) D_0005B8AC, D_000613D0)
+#define MU_EVENT_71F0 D_00061E08->fn18
+#elif FW_VERSION == 150
+#define SHOW_ICON_71F0 func_000100AC
+#define CODEC_MENU_71F0 3
+#define HIDE_LISTS_71F0 func_000032EC((s32) D_0005B8AC, D_000613D0, 0.0f)
+#define MU_EVENT_71F0 D_00061E08->fn1C
+#else
+#define SHOW_ICON_71F0 func_0000FFD0
+#define CODEC_MENU_71F0 3
+#define HIDE_LISTS_71F0 func_000032EC((s32) D_0005B8AC, D_000613D0, 0.0f)
+#define MU_EVENT_71F0 D_00061E08->fn1C
+#endif
+extern "C" void SHOW_ICON_71F0(struct ItemECC8 *, paf::PhWidget *, s32, paf::SurfaceRCPtr<paf::Surface>);
+extern "C" void func_000071F0(paf::PhWidget *arg0, Ev68D4 *arg1, s32 arg2) {
+    if (((arg1->f08 >> 8) & 0x80) != 0) {
+        return;
+    }
+    paf::PhMenuList *menu = WIDGET_CAST_68D4(paf::PhMenuList, arg0);
+    s32 sel = menu->unk6D0;
+    if (menu->GetShowState((sel << 16) | 0xC8) == 1) {
+        D_00061E00->PlaySound((const char *)&D_0005BF2C);
+        return;
+    }
+#if FW_VERSION == 103
+    void *res = (void *)D_00061DFC->res54;
+#else
+    void *res = (void *)D_00061DFC->resource;
+#endif
+    s32 node;
+    PAF_Resource_DOMGetNodeChildByPos((s32)res, arg2, sel, &node);
+    const char *id = (const char *)PAF_Resource_DOMGetNodeID((s32)res, node);
+    paf::PhWidget *parent = arg0->unk1D0;
+    Item68D4 *item = (Item68D4 *)func_00016850(D_00061E34, D_00061E14, D_00061E18);
+
+    if (sce_paf_private_strncmp(id, D_0005BE74, 4) == 0) {
+        if ((u8)arg1->f08 == 0x1A) {
+            s32 r = func_00010C84();
+            if (r == 0) {
+                paf::Framework::Instance()->unk8C = 0;
+                const char *pname = parent->name;
+                vsh::OptionMenu::Close((paf::View *)D_00061DFC, pname, NULL);
+            } else {
+                func_00003E94((s32)parent, r);
+            }
+            return;
+        }
+    }
+    if (sce_paf_private_strncmp(id, D_0005BE7C, 4) == 0) {
+        if ((u8)arg1->f08 == 0x1A) {
+            vsh::OptionMenu::Hide();
+            HIDE_LISTS_71F0;
+            paf::PhXmList *list = WIDGET_CAST_68D4(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
+            list->SetOtherItemAlpha(0.0f, 0.0f, 0.0f);
+            list->SetLabelAlpha(0.0f, 0.0f, 0.0f);
+            list->AnimIconMove(D_00061E18, vec4(-27.0f, 18.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+            bool isDir = (item->type == 1);
+            if (!isDir && func_00013EA0((s32)item) == 0) {
+                paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x40);
+                SHOW_ICON_71F0((ItemECC8 *)item, (paf::PhWidget *)list, D_00061E18, surf);
+                bool hasSurf = (surf.ptr != NULL);
+                if (hasSurf) {
+                    
+                    vec4 size((float) surf.ptr->width, (float) surf.ptr->height, 0.0f, 1.0f);
+                    list->IconSize(D_00061E18, size, 200.0f, 0.0f);
+                    list->AnimIconMove(D_00061E18, vec4(-42.0f, 33.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+                }
+            }
+            MU_EVENT_71F0(0xD);
+            D_00061DFC->PageOpen(D_0005BF18, 0, 0);
+            D_00061DFC->PageActivate(D_0005BF18);
+            return;
+        }
+    }
+    if (sce_paf_private_strncmp(id, D_0005BE84, 4) == 0) {
+        D_00061E00->PlaySound((const char *)&D_0005BD54);
+        paf::PhMenuList *sub = WIDGET_CAST_68D4(paf::PhMenuList, parent->FindChild((const char *)&D_0005BE3C, 0));
+        sub->SetSelected(func_000179E4(D_00061E34, (s32)item));
+        ((MenuVirt68D4 *)sub)->vB8(0, 0);
+        sceVshCommonGui_ADB52779(CODEC_MENU_71F0);
+    } else if (sce_paf_private_strncmp(id, D_0005BE8C, 4) == 0) {
+        if ((u8)arg1->f08 == 0x1A) {
+            D_00061E00->PlaySound((const char *)&D_0005BD54);
+            char pageName[0x40];
+            s32 mode = func_00014020(item);
+            if (item->type == 1) {
+                switch (item->f58) {
+                case 1:
+                case 2:
+                case 3:
+                case 5:
+                    func_000033C8(pageName, (char *)D_0005BEB4, mode);
+                    break;
+                case 4:
+                    if (item->f84 != NULL && *item->f84 != '\0') {
+                        func_000033C8(pageName, (char *)D_0005BEF4, mode);
+                    } else {
+                        func_000033C8(pageName, (char *)D_0005BED4, mode);
+                    }
+                    break;
+                }
+            } else if (item->type == 2) {
+                func_000033C8(pageName, (char *)D_0005BE94, mode);
+            }
+            vsh::OptionMenu::Hide();
+            HIDE_LISTS_71F0;
+            paf::PhXmList *list = WIDGET_CAST_68D4(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
+            list->SetOtherItemAlpha(0.0f, 0.0f, 0.0f);
+            list->SetLabelAlpha(0.0f, 0.0f, 0.0f);
+#if FW_VERSION == 103
+            list->ReleaseLabel(0xFFFF, 0x18);
+#endif
+            list->AnimIconMove(D_00061E18, vec4(-27.0f, 18.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+            bool isDir = (item->type == 1);
+            if (isDir) {
+                if (item->f58 == 5) {
+                paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x50);
+                SHOW_ICON_71F0((ItemECC8 *)item, (paf::PhWidget *)list, D_00061E18, surf);
+                if (surf.ptr != NULL) {
+                    
+                    list->IconSize(D_00061E18, vec4((float) surf.ptr->width * 0.8f, (float) surf.ptr->height * 0.8f, 0.0f, 1.0f), 200.0f, 0.0f);
+                } else {
+                    
+                    list->IconSize(D_00061E18, vec4((float) D_00061F68.ptr->width * 0.8f, (float) D_00061F68.ptr->height * 0.8f, 0.0f, 1.0f), 200.0f, 0.0f);
+                }
+                list->AnimIconMove(D_00061E18, vec4(-42.0f, 33.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+                }
+            } else if (func_00013EA0((s32)item) == 0) {
+                paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x40);
+                SHOW_ICON_71F0((ItemECC8 *)item, (paf::PhWidget *)list, D_00061E18, surf);
+                bool hasSurf = (surf.ptr != NULL);
+                if (hasSurf) {
+                    
+                    vec4 size((float) surf.ptr->width, (float) surf.ptr->height, 0.0f, 1.0f);
+                    list->IconSize(D_00061E18, size, 200.0f, 0.0f);
+                    list->AnimIconMove(D_00061E18, vec4(-42.0f, 33.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+                }
+            }
+            list->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-80.0f, 85.0f, 0.0f, 1.0f));
+            MU_EVENT_71F0(0xD);
+            D_00061DFC->PageOpen(pageName, 0, 0);
+            D_00061DFC->PageActivate(pageName);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION == 103
+#if FW_VERSION == 103
+#define SHOW_ICON_71F0 func_0001023C
+#define CODEC_MENU_71F0 2
+#define HIDE_LISTS_71F0 func_0000321C((s32) D_0005B8AC, D_000613D0)
+#define MU_EVENT_71F0 D_00061E08->fn18
+#elif FW_VERSION == 150
+#define SHOW_ICON_71F0 func_000100AC
+#define CODEC_MENU_71F0 3
+#define HIDE_LISTS_71F0 func_000032EC((s32) D_0005B8AC, D_000613D0, 0.0f)
+#define MU_EVENT_71F0 D_00061E08->fn1C
+#else
+#define SHOW_ICON_71F0 func_0000FFD0
+#define CODEC_MENU_71F0 3
+#define HIDE_LISTS_71F0 func_000032EC((s32) D_0005B8AC, D_000613D0, 0.0f)
+#define MU_EVENT_71F0 D_00061E08->fn1C
+#endif
+extern "C" void SHOW_ICON_71F0(struct ItemECC8 *, paf::PhWidget *, s32, paf::SurfaceRCPtr<paf::Surface>);
+extern "C" void func_000073FC(paf::PhWidget *arg0, Ev68D4 *arg1, s32 arg2) {
+    if (((arg1->f08 >> 8) & 0x80) != 0) {
+        return;
+    }
+    paf::PhMenuList *menu = WIDGET_CAST_68D4(paf::PhMenuList, arg0);
+    s32 sel = menu->unk6D0;
+    if (menu->GetShowState((sel << 16) | 0xC8) == 1) {
+        D_00061E00->PlaySound((const char *)&D_0005BF2C);
+        return;
+    }
+#if FW_VERSION == 103
+    void *res = (void *)D_00061DFC->res54;
+#else
+    void *res = (void *)D_00061DFC->resource;
+#endif
+    s32 node;
+    PAF_Resource_DOMGetNodeChildByPos((s32)res, arg2, sel, &node);
+    const char *id = (const char *)PAF_Resource_DOMGetNodeID((s32)res, node);
+    paf::PhWidget *parent = arg0->unk1D0;
+    Item68D4 *item = (Item68D4 *)func_00016850(D_00061E34, D_00061E14, D_00061E18);
+
+    if (sce_paf_private_strncmp(id, D_0005BE74, 4) == 0) {
+        if ((u8)arg1->f08 == 0x1A) {
+            s32 r = func_00010C84();
+            if (r == 0) {
+                paf::Framework::Instance()->unk8C = 0;
+                const char *pname = parent->name;
+                vsh::OptionMenu::Close((paf::View *)D_00061DFC, pname, NULL);
+            } else {
+                func_00003E94((s32)parent, r);
+            }
+            return;
+        }
+    }
+    if (sce_paf_private_strncmp(id, D_0005BE7C, 4) == 0) {
+        if ((u8)arg1->f08 == 0x1A) {
+            vsh::OptionMenu::Hide();
+            HIDE_LISTS_71F0;
+            paf::PhXmList *list = WIDGET_CAST_68D4(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
+            list->SetOtherItemAlpha(0.0f, 0.0f, 0.0f);
+            list->SetLabelAlpha(0.0f, 0.0f, 0.0f);
+            list->AnimIconMove(D_00061E18, vec4(-27.0f, 18.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+            bool isDir = (item->type == 1);
+            if (!isDir && func_00013EA0((s32)item) == 0) {
+                paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x40);
+                SHOW_ICON_71F0((ItemECC8 *)item, (paf::PhWidget *)list, D_00061E18, surf);
+                bool hasSurf = (surf.ptr != NULL);
+                if (hasSurf) {
+                    
+                    vec4 size((float) surf.ptr->width, (float) surf.ptr->height, 0.0f, 1.0f);
+                    list->IconSize(D_00061E18, size, 200.0f, 0.0f);
+                    list->AnimIconMove(D_00061E18, vec4(-42.0f, 33.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+                }
+            }
+            MU_EVENT_71F0(0xD);
+            D_00061DFC->PageOpen(D_0005BF18, 0, 0);
+            D_00061DFC->PageActivate(D_0005BF18);
+            return;
+        }
+    }
+    if (sce_paf_private_strncmp(id, D_0005BE84, 4) == 0) {
+        D_00061E00->PlaySound((const char *)&D_0005BD54);
+        paf::PhMenuList *sub = WIDGET_CAST_68D4(paf::PhMenuList, parent->FindChild((const char *)&D_0005BE3C, 0));
+        sub->SetSelected(func_000179E4(D_00061E34, (s32)item));
+        ((MenuVirt68D4 *)sub)->vB8(0, 0);
+        sceVshCommonGui_ADB52779(CODEC_MENU_71F0);
+    } else if (sce_paf_private_strncmp(id, D_0005BE8C, 4) == 0) {
+        if ((u8)arg1->f08 == 0x1A) {
+            D_00061E00->PlaySound((const char *)&D_0005BD54);
+            char pageName[0x40];
+            s32 mode = func_00014020(item);
+            if (item->type == 1) {
+                switch (item->f58) {
+                case 1:
+                case 2:
+                case 3:
+                case 5:
+                    func_000033C8(pageName, (char *)D_0005BEB4, mode);
+                    break;
+                case 4:
+                    if (item->f84 != NULL && *item->f84 != '\0') {
+                        func_000033C8(pageName, (char *)D_0005BEF4, mode);
+                    } else {
+                        func_000033C8(pageName, (char *)D_0005BED4, mode);
+                    }
+                    break;
+                }
+            } else if (item->type == 2) {
+                func_000033C8(pageName, (char *)D_0005BE94, mode);
+            }
+            vsh::OptionMenu::Hide();
+            HIDE_LISTS_71F0;
+            paf::PhXmList *list = WIDGET_CAST_68D4(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
+            list->SetOtherItemAlpha(0.0f, 0.0f, 0.0f);
+            list->SetLabelAlpha(0.0f, 0.0f, 0.0f);
+#if FW_VERSION == 103
+            list->ReleaseLabel(0xFFFF, 0x18);
+#endif
+            list->AnimIconMove(D_00061E18, vec4(-27.0f, 18.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+            bool isDir = (item->type == 1);
+            if (isDir) {
+                if (item->f58 == 5) {
+                paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x50);
+                SHOW_ICON_71F0((ItemECC8 *)item, (paf::PhWidget *)list, D_00061E18, surf);
+                if (surf.ptr != NULL) {
+                    
+                    list->IconSize(D_00061E18, vec4((float) surf.ptr->width * 0.8f, (float) surf.ptr->height * 0.8f, 0.0f, 1.0f), 200.0f, 0.0f);
+                } else {
+                    
+                    list->IconSize(D_00061E18, vec4((float) D_00061F68.ptr->width * 0.8f, (float) D_00061F68.ptr->height * 0.8f, 0.0f, 1.0f), 200.0f, 0.0f);
+                }
+                list->AnimIconMove(D_00061E18, vec4(-42.0f, 33.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+                }
+            } else if (func_00013EA0((s32)item) == 0) {
+                paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x40);
+                SHOW_ICON_71F0((ItemECC8 *)item, (paf::PhWidget *)list, D_00061E18, surf);
+                bool hasSurf = (surf.ptr != NULL);
+                if (hasSurf) {
+                    
+                    vec4 size((float) surf.ptr->width, (float) surf.ptr->height, 0.0f, 1.0f);
+                    list->IconSize(D_00061E18, size, 200.0f, 0.0f);
+                    list->AnimIconMove(D_00061E18, vec4(-42.0f, 33.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+                }
+            }
+            list->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-80.0f, 85.0f, 0.0f, 1.0f));
+            MU_EVENT_71F0(0xD);
+            D_00061DFC->PageOpen(pageName, 0, 0);
+            D_00061DFC->PageActivate(pageName);
+        }
+    }
 }
 #endif
 
