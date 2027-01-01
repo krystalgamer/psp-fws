@@ -8731,6 +8731,28 @@ s32 func_0002C41C(s32 *arg0, s32 arg1);
 s32 func_0002C454(void **arg0, u16 *arg1);
 #endif
 s32 func_0002C4C8(s32 *arg0);
+#ifdef __cplusplus
+struct Track3B020 {
+    u8 pad00[0xC];
+    s32 unk0C;
+    u8 pad10[7];
+    u8 flags;           /* 0x17 */
+    u8 pad18[8];
+    s32 unk20;
+    u8 pad24[4];
+    s32 unk28;
+    u8 pad2C[8];
+    u16 unk34;
+    s16 unk36;
+    u8 pad38[0x28];
+    u32 width;          /* 0x60: 16.16 fixed point */
+    u32 height;         /* 0x64: 16.16 fixed point */
+    u8 pad68[0x38];
+    s32 unkA0;
+    u8 padA4[0x18];
+    u16 unkBC;
+};
+#endif
 #if FW_VERSION < 201
 s32 func_0002C500(struct Track3B020 *track, TrackInfo *out);
 #else

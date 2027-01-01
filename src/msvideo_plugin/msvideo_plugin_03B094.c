@@ -26,29 +26,6 @@ extern "C" s32 func_0003AFC4(void **a0, s32 a1, s32 *a2) {
 }
 #endif
 
-#if FW_VERSION < 201
-struct Track3B020 {
-    u8 pad00[0xC];
-    s32 unk0C;
-    u8 pad10[7];
-    u8 flags;           /* 0x17 */
-    u8 pad18[8];
-    s32 unk20;
-    u8 pad24[4];
-    s32 unk28;
-    u8 pad2C[8];
-    u16 unk34;
-    s16 unk36;
-    u8 pad38[0x28];
-    u32 width;          /* 0x60: 16.16 fixed point */
-    u32 height;         /* 0x64: 16.16 fixed point */
-    u8 pad68[0x38];
-    s32 unkA0;
-    u8 padA4[0x18];
-    u16 unkBC;
-};
-#endif
-
 #if FW_VERSION == 100
 extern "C" s32 func_0003B020(Track3B020 *track, TrackInfo *out) {
     s32 ret = 0x2003;
