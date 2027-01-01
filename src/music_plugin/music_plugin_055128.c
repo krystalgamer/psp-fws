@@ -294,12 +294,14 @@ struct Self5563C {
     u8 buf[0x4000];
     u8 f4132;
     s32 Method_5563C();
+    s32 ReleaseCodec();
 };
 
 extern "C" {
 s32 sceAudiocodecCheckNeedMem(void *, s32);
 s32 sceAudiocodecGetEDRAM(void *, s32);
 s32 sceAudiocodecInit(void *, s32);
+s32 sceAudiocodecReleaseEDRAM(void *);
 }
 
 s32 Self5563C::Method_5563C() {
@@ -332,7 +334,14 @@ s32 Self5563C::Method_5563C() {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_055128", func_000583DC);
+s32 Self5563C::ReleaseCodec() {
+    if (this->f4132 != 0) {
+        if (sceAudiocodecReleaseEDRAM(this->cb44) < 0) {
+            return -1;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -364,11 +373,25 @@ struct Decoder_55708 {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00059EF4);
+s32 Self5563C::ReleaseCodec() {
+    if (this->f4132 != 0) {
+        if (sceAudiocodecReleaseEDRAM(this->cb44) < 0) {
+            return -1;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00059898);
+s32 Self5563C::ReleaseCodec() {
+    if (this->f4132 != 0) {
+        if (sceAudiocodecReleaseEDRAM(this->cb44) < 0) {
+            return -1;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -469,6 +492,7 @@ struct Mu55A44 {
     u8 buf[0x8000];
     u8 has_edram;
     s32 Method_55A44();
+    s32 ReleaseCodec();
 };
 
 s32 Mu55A44::Method_55A44() {
@@ -500,7 +524,14 @@ s32 Mu55A44::Method_55A44() {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00058830);
+s32 Mu55A44::ReleaseCodec() {
+    if (this->has_edram != 0) {
+        if (sceAudiocodecReleaseEDRAM(this->codec) < 0) {
+            return -1;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -510,11 +541,25 @@ s32 func_00055B1C(void) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_055128", func_0005A348);
+s32 Mu55A44::ReleaseCodec() {
+    if (this->has_edram != 0) {
+        if (sceAudiocodecReleaseEDRAM(this->codec) < 0) {
+            return -1;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_055128", func_00059CF0);
+s32 Mu55A44::ReleaseCodec() {
+    if (this->has_edram != 0) {
+        if (sceAudiocodecReleaseEDRAM(this->codec) < 0) {
+            return -1;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201

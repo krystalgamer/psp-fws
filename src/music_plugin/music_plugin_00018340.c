@@ -1,4 +1,4 @@
-/* cflags: -O2 -ffunction-sections -fno-gcse */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -12,7 +12,7 @@ template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 extern "C" void *func_00018768(void *);
 struct Iter18340 {
     void *node;
-    inline Iter18340(const Iter18340 &o) : node(o.node) {}
+    inline ~Iter18340() {}
     inline bool operator!=(const Iter18340 &o) const { return node != o.node; }
     inline Iter18340 operator++(int) {
         Iter18340 tmp = *this;
