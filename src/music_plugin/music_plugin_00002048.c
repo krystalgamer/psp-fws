@@ -4968,23 +4968,9 @@ extern "C" void func_00009A0C(paf::PhWidget *a0, u8 *ev, void *a2) {
 }
 #endif
 
-#if FW_VERSION == 150
-extern "C" s32 func_0001E498(s32);
-#endif
-
-#if FW_VERSION == 152
-extern "C" s32 func_0001E360(s32);
-#endif
-
 #if FW_VERSION < 201
 extern "C" void func_00009ABC(paf::PhWidget *arg0, paf::PhTimer *arg1, int arg2, void *arg3) {
-#if FW_VERSION == 150
-    s32 temp_v0 = func_0001E498((s32)D_00061E1C);
-#elif FW_VERSION == 152
-    s32 temp_v0 = func_0001E360((s32)D_00061E1C);
-#else
-    s32 temp_v0 = func_0001D94C((s32)D_00061E1C);
-#endif
+    s32 temp_v0 = func_0001D94C((struct Obj1D94C *) D_00061E1C);
     if (temp_v0 != 0) {
         func_00004200((s32)D_00061E48, temp_v0);
     }
