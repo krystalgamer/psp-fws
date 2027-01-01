@@ -1,4 +1,4 @@
-/* cflags: -O2 -fno-reorder-blocks */
+/* cflags: -O2 */
 /* lang: c++ */
 #include "common.h"
 #include "music_plugin_decls.h"
@@ -20,7 +20,7 @@ s32 func_00021094(s32 *arg0, s32 arg1) {
 }
 
 s32 func_000210E0(s32 arg0) {
-    if (arg0 != 0) {
+    if (__builtin_expect(arg0 != 0, 1)) {
         operator delete[]((void *) (arg0));
     }
     return 0;
@@ -31,7 +31,16 @@ void func_00021104(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern s32 D_000617D0;
+extern s32 D_000617F4;
+extern "C" void func_00024820(u16 *);
+extern "C" s32 func_0002A4FC(void);
+
+INCLUDE_ASM("nonmatchings/music_plugin_021094", func_0002110C);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_021094", func_0002110C);
 #endif
 

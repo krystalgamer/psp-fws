@@ -3631,7 +3631,7 @@ extern "C" void func_0000CDFC(s32 arg0, Class_00022578 *arg1, s32 arg2, s32 arg3
 extern "C" void func_0000CDFC(void);
 #endif
 struct SdMgrE554;
-extern "C" void func_0000E554(struct SdMgrE554 *mgr, s32 job, s32 state);
+extern "C" void func_0000E554(struct SdMgrE554 *mgr, void *job, s32 state);
 extern "C" void InputDevice_PspPad_Lock(void);
 #if defined(__cplusplus) && FW_VERSION < 201
 extern "C" void func_00011274(EntArr *, Ent16 *);

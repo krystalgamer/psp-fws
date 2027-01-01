@@ -823,7 +823,66 @@ s32 func_00049F08(void *, u32);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0002F0D4);
+extern "C" s32 func_0002F0D4(Obj2F36C *arg0, u32 *arg1, void *arg2) {
+    u32 i;
+    u32 j;
+    s32 ret;
+    if (arg0 == 0) {
+        return 0x500F;
+    }
+    if (arg0->mvex == 0) {
+        if (func_0002F36C(arg0) != 0) {
+            return 1;
+        }
+    }
+    void **arr = (void **)func_00041908(arg0->trackCount * 4);
+    if (arr == 0) {
+        return 1;
+    }
+    for (i = 0; i < arg0->trackCount; i++) {
+        u8 *trak = (u8 *)func_00042278(arg0, i);
+        MsvStblBox *stbl = (MsvStblBox *)func_00041908(0x10C);
+        if (stbl == 0) {
+            for (j = 0; j < i; j++) {
+                func_00033DBC(&arr[j], 0x7374626C);
+            }
+            func_00041C08(arr);
+            return 1;
+        }
+        stbl->size = 8;
+        stbl->tag = 0x7374626C;
+        stbl->trak = (u32)func_00042278(arg0, i);
+        u32 tmp;
+        func_0003E654(trak + 0x178, &tmp, 0);
+        if (tmp < arg1[i]) {
+            arg1[i] = tmp;
+        }
+        func_000491EC(stbl, arg2);
+        stbl->flagFC = 1;
+        ret = func_0003C704((u32 *)(trak + 0x178), (u32 *)stbl, arg1[i]);
+        if (ret != 0) {
+            for (j = 0; j < i; j++) {
+                func_00033DBC(&arr[j], 0x7374626C);
+            }
+            func_00033DBC(stbl, 0x7374626C);
+            func_00041C08(arr);
+            return ret;
+        }
+        arr[i] = stbl;
+    }
+    for (i = 0; i < arg0->trackCount; i++) {
+        u8 *trak = (u8 *)func_00042278(arg0, i);
+        *(void **)(trak + 0x284) = arr[i];
+    }
+    func_00041C08(arr);
+    for (i = 0; i < arg0->trackCount; i++) {
+        if (arg1[i] != 0) {
+            u8 *trak = (u8 *)func_00042278(arg0, i);
+            func_0003EF80(trak + 0x178, arg1[i] - 1);
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00032838);
 #endif
@@ -1702,7 +1761,155 @@ extern "C" s32 func_0003DC3C(Mvex3DC3C *, Traf3DC3C *, u32, u32 *);
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003D150);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003D464);
+s32 Obj2F36C::Method_3D464(Tfhd3D464 *tfhd, u32 trackIdx, u32 chunkIdx, ChunkInfo3CE2C *chunks) {
+    TrunEnt3D464 ent;
+    u8 flagsLo;
+    u8 flagsHi;
+    s32 stts_a, stts_b;
+    s32 stss_a, stss_b;
+    s32 ctts_a, ctts_b;
+    u32 val;
+    u32 syncSample, syncIdx;
+    u32 isSync;
+    u32 sampleSync;
+
+    void *stbl = (u8 *)func_00042278((s32)this, trackIdx) + 0x178;
+    func_0004D224((s32)stbl, &stts_a, &stts_b);
+    func_0004D24C((s32)stbl, &stss_a, &stss_b);
+    func_0004D278((s32)stbl, &ctts_a, &ctts_b);
+
+    flagsLo = 0;
+    flagsHi = 0;
+
+    u32 first = chunks[chunkIdx].first;
+    u32 last = chunks[chunkIdx].last;
+
+    Trun3D464 *trun = (Trun3D464 *)func_00041908(0x28);
+    if (trun == 0) {
+        return 1;
+    }
+    func_000328C4((VideoStateObj *)(tfhd), (s32)trun);
+
+    trun->size = 8;
+    trun->type = 0x7472756E;
+    trun->version = 0;
+    trun->sample_count = 0;
+    trun->chunk_off = chunks[chunkIdx].off;
+
+    if (chunks[chunkIdx].off >= tfhd->base_data_offset) {
+        u32 diff = chunks[chunkIdx].off - tfhd->base_data_offset;
+        if ((s32)diff < 0) {
+            return 0x1018;
+        }
+        trun->data_offset = (s32)diff;
+    } else {
+        u32 diff = tfhd->base_data_offset - chunks[chunkIdx].off;
+        if ((s32)diff < 0) {
+            return 0x1018;
+        }
+        trun->data_offset = -(s32)diff;
+    }
+
+    func_0004362C(&flagsLo, 0, 1);
+
+    u32 s;
+    for (s = first; s <= last; s++) {
+        if (func_0004B988((s32)stbl, s, (s32)&val, 0) != 0) {
+            return 0x101A;
+        }
+        if (func_00043614(tfhd->flags, 3) != 0) {
+            if (tfhd->default_sample_duration != val) {
+                func_0004362C(&flagsHi, 0, 1);
+                s = last + 1;
+            }
+        }
+        if (func_00043614(tfhd->flags, 3) == 0) {
+            if (this->mvex->trex[trackIdx]->f14 != val) {
+                func_0004362C(&flagsHi, 0, 1);
+                s = last + 1;
+            }
+        }
+    }
+
+    for (s = first; s <= last; s++) {
+        func_0004D2A4(stbl, s, &val);
+        if (func_00043614(tfhd->flags, 4) != 0) {
+            if (tfhd->default_sample_size != val) {
+                func_0004362C(&flagsHi, 1, 1);
+                s = last + 1;
+            }
+        }
+        if (func_00043614(tfhd->flags, 4) == 0) {
+            if (this->mvex->trex[trackIdx]->f18 != val) {
+                func_0004362C(&flagsHi, 1, 1);
+                s = last + 1;
+            }
+        }
+    }
+
+    if (stss_a == 1) {
+        if (func_0004CD8C(stbl, first, 1, &syncSample, &syncIdx, 0) == 0) {
+            if (first < syncSample && syncSample <= last) {
+                func_0004362C(&flagsHi, 2, 1);
+            }
+        }
+    }
+
+    if (stss_a == 1 && func_00043614(flagsHi, 2) == 0) {
+        isSync = 0;
+        if (func_0004CA9C((s32)stbl, first, (s32)&isSync, 0) == 0 && isSync == 1) {
+            trun->first_sample_flags = 0;
+            func_0004362C(&flagsLo, 2, 1);
+        }
+    }
+
+    if (ctts_a == 1) {
+        func_0004362C(&flagsHi, 3, 1);
+    }
+
+    if (flagsHi != 0) {
+        u32 hasCto = 0;
+        u32 i;
+        for (i = 0; i < last - first + 1; i++) {
+            if (func_00043614(flagsHi, 0) != 0) {
+                if (func_0004B988((s32)stbl, first + i, (s32)&ent.duration, 0) != 0) {
+                    return 0x101A;
+                }
+            }
+            if (func_00043614(flagsHi, 1) != 0) {
+                func_0004D2A4(stbl, first + i, &ent.size);
+            }
+            if (func_00043614(flagsHi, 2) != 0) {
+                if (func_0004CA9C((s32)stbl, first + i, (s32)&sampleSync, 0) != 0) {
+                    return 0x101A;
+                }
+                if (sampleSync == 1) {
+                    ent.flags = 0;
+                } else {
+                    ent.flags = 0x10000;
+                }
+            }
+            if (func_00043614(flagsHi, 3) != 0) {
+                func_0004D830((s32)stbl, first + i, (s32)&ent.cto, 0);
+                if (ent.cto != 0) {
+                    hasCto = 1;
+                }
+            }
+            if (func_0003FEF8((O3FEF8 *)trun, (M3FEF8 *)&ent) != 0) {
+                return 1;
+            }
+        }
+        if (hasCto == 0) {
+            func_0004362C(&flagsHi, 3, 0);
+        }
+    } else {
+        trun->sample_count = last - first + 1;
+    }
+
+    trun->flagsLo = flagsLo;
+    trun->flagsHi = flagsHi;
+    return 0;
+}
 
 extern "C" s32 func_0003078C(void *arg0, u32 *outMin, u32 *outMax, u32 start, u32 len) {
     s32 count;
@@ -2035,7 +2242,89 @@ extern "C" void func_0003A1CC(s32, u32);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00030C38);
+extern "C" s32 func_00030C38(Mp4ContainerParse *arg0, u32 arg1, Mp4ParseCtx *arg2) {
+    while (arg1 >= 8) {
+        u32 sz = (u32)func_000590D0((s32 *)arg2);
+        if (sz < 8) {
+            func_0004912C(0x6D766578, 1, (VideoStateObj *)(arg2));
+            return 0;
+        }
+        u32 tag = (u32)func_000590D0((s32 *)arg2);
+        if (arg1 < sz) {
+            func_0004912C(tag, 1, (VideoStateObj *)(arg2));
+            sz = arg1;
+        }
+        u32 endpos = (u32)func_000189C8(*(s32 *)arg2) + sz - 8;
+        switch (tag) {
+        case 0x6D656864: {
+            if (sz < 12) {
+                func_0004912C(0x6D656864, 0x20000000, (VideoStateObj *)(arg2));
+            } else {
+                u8 ver;
+                func_00059210((s32)&ver, 1, (s32 *)arg2);
+                if (ver != 0) {
+                    func_0004912C(0x6D656864, 4, (VideoStateObj *)(arg2));
+                    func_0003A1CC(*(s32 *)arg2, endpos);
+                } else if (arg0->hdrSize != 0) {
+                    func_0004912C(0x6D656864, 8, (VideoStateObj *)(arg2));
+                    func_0003A1CC(*(s32 *)arg2, endpos);
+                } else {
+                    arg0->hdrVer = ver;
+                    arg0->hdrSize = sz;
+                    arg0->hdrType = tag;
+                    func_0003AB98(&D_00049194, (u8 *)arg0 + 0x11, 3, arg2);
+                }
+            }
+            break;
+        }
+        case 0x74726578: {
+            if (sz < 0x20) {
+                func_0004912C(0x74726578, 0x20000000, (VideoStateObj *)(arg2));
+            } else {
+                Mp4TrexParse *trex = (Mp4TrexParse *)func_00041908(0x24);
+                if (trex == 0) {
+                    return 0x5001;
+                }
+                trex->size = sz;
+                trex->type = tag;
+                func_0003AB98(D_0004918C, (u8 *)trex + 8, 2, arg2);
+                if (trex->version == 1 && ((u8 *)trex)[0xB] == 1) {
+                    trex->unk1C = (u32)func_000590D0((s32 *)arg2);
+                } else {
+                    trex->unk18 = (u32)func_000590D0((s32 *)arg2);
+                }
+                trex->unk20 = (u32)func_000590D0((s32 *)arg2);
+                u32 cnt = arg0->childCount;
+                if (cnt < 0x7F) {
+                    ((void **)((u8 *)arg0 + 0x1C))[cnt] = trex;
+                    arg0->childCount = cnt + 1;
+                } else {
+                    func_0004912C(0x74726578, 0x10, (VideoStateObj *)(arg2));
+                    func_00033DBC(&trex, 0x74726578);
+                }
+            }
+            break;
+        }
+        case 0x75756964:
+        default:
+            func_0004912C(0x6D766578, 4, (VideoStateObj *)(arg2));
+            func_0003A1CC(*(s32 *)arg2, endpos);
+            break;
+        }
+        if ((arg2->errFlags & 0xE0000000) != 0) {
+            return 0x5001;
+        }
+        if ((u32)func_000189C8(*(s32 *)arg2) < endpos) {
+            func_0004912C(tag, 1, (VideoStateObj *)(arg2));
+            func_0003A1CC(*(s32 *)arg2, endpos);
+        }
+        arg1 -= sz;
+    }
+    if (arg1 != 0) {
+        func_0004912C(0x6D766578, 1, (VideoStateObj *)(arg2));
+    }
+    return 0;
+}
 
 extern "C" s32 func_00030F1C(s32 arg0, s32 *arg1) {
     arg1[1] = 0;

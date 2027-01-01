@@ -120,8 +120,57 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_100_38C8", D_0001F604);
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_38C8", D_0001F608);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_38C8", D_00024784);
+#endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00003EAC);
+#if FW_VERSION == 152
+extern "C" s32 D_000224E4;
+extern "C" void func_00003FB4(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageCtx *ctx);
+extern "C" void func_00003EAC(SuPageCtx *arg0, s32 mode) {
+    if (arg0 == 0) {
+        return;
+    }
+    paf::PhWidget *page = (paf::PhWidget *) arg0->host->GetView24()->PageRoot(D_0001F5DC);
+    if (page != 0) {
+        func_00004974(page, arg0, 0);
+    }
+    arg0->unk2C->unk10 = 0;
+    paf::PhXmList *list = arg0->list;
+    list->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
+    arg0->list->SetKeyMask(0x11);
+    arg0->list->BlinkEnd(10.0f);
+    if (page != 0) {
+        page->KillTimerCB(0xCA);
+        page->SetInterval(0xCA, 16.67f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000A720, arg0);
+        D_000224E4 = 500;
+        page->SetInterval(0x1F8, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00003FB4, arg0);
+    }
+}
+#endif
+
+#if FW_VERSION == 150
+extern "C" s32 D_000224E4;
+extern "C" void func_00003FB4(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageCtx *ctx);
+
+extern "C" void func_00003EAC(SuPageCtx *arg0, s32 mode) {
+    if (arg0 == 0) {
+        return;
+    }
+    paf::PhWidget *page = (paf::PhWidget *) arg0->host->GetView24()->PageRoot(D_0001F5DC);
+    if (page != 0) {
+        func_00004974(page, arg0, 0);
+    }
+    arg0->unk2C->unk10 = 0;
+    paf::PhXmList *list = arg0->list;
+    list->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
+    arg0->list->SetKeyMask(0x11);
+    arg0->list->BlinkEnd(10.0f);
+    if (page != 0) {
+        page->KillTimerCB(0xCA);
+        page->SetInterval(0xCA, 16.67f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000A720, arg0);
+        D_000224E4 = 500;
+        page->SetInterval(0x1F8, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00003FB4, arg0);
+    }
+}
 #endif
 
 #if FW_VERSION == 152
@@ -432,7 +481,7 @@ run:
         void *w18 = arg0->jobMgr;
         s32 job = Job_Start(0, (M2C_UNK *)&func_00003FF8, (void *)arg0, -1, -1, (M2C_UNK *)&func_00004040);
         func_000126C0(w18, job);
-        func_00012714((struct SdMgr12714 *)arg0->jobMgr, job, 2);
+        func_00012714((struct SdMgr12714 *)arg0->jobMgr, (void *) job, 2);
         return;
     }
     case 6:
@@ -667,7 +716,7 @@ extern M2C_UNK D_00024784;
 #if FW_VERSION == 100
 extern "C" void func_00004040(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
     void *j = arg1->jobMgr;
-    func_00012714((struct SdMgr12714 *)j, arg2, 3);
+    func_00012714((struct SdMgr12714 *)j, (void *) arg2, 3);
     if (arg1->unk51 != 0) {
         return;
     }
@@ -708,12 +757,12 @@ show_dlg:
 extern "C" void func_00004040(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
 #if FW_VERSION >= 150
     if (arg1->unk51 != 0) {
-        func_00012714((struct SdMgr12714 *) arg1->jobMgr, arg2, 3);
+        func_00012714((struct SdMgr12714 *) arg1->jobMgr, (void *) arg2, 3);
         return;
     }
 #endif
     void *j = arg1->jobMgr;
-    func_00012714((struct SdMgr12714 *) j, arg2, 3);
+    func_00012714((struct SdMgr12714 *) j, (void *) arg2, 3);
 #if FW_VERSION < 150
     if (arg1->unk51 != 0) {
         return;
@@ -751,7 +800,7 @@ extern "C" void func_00004040(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00004040(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
     void *j = arg1->jobMgr;
-    func_00012714((struct SdMgr12714 *) j, arg2, 3);
+    func_00012714((struct SdMgr12714 *) j, (void *) arg2, 3);
     if (arg1->unk51 != 0) {
         return;
     }

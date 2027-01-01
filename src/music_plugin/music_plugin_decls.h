@@ -434,7 +434,17 @@ public:
 /* vtable _ZTV14Class_0005D138 is data (vptr = label - 8 + 8) */
 class Class_0005D138 {
 public:
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    Class_0005D138();
     virtual ~Class_0005D138();
+    volatile u8 unk4;
+    volatile u8 unk5;
+    u8 pad6[2];
+    volatile s32 unk8;
+    volatile s32 unkC;
+#else
+    virtual ~Class_0005D138();
+#endif
 };
 #endif
 
@@ -917,7 +927,7 @@ public:
     s32 unk1C;
     s32 unk20;
     Class_0005F638(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
-    Class_0005F638(Class_0005F638 &o);
+    Class_0005F638(const Class_0005F638 &o);
     virtual ~Class_0005F638();
 };
 #endif
@@ -2225,7 +2235,7 @@ public:
 #ifdef __cplusplus
 /* vtable _ZTV14Class_0005DE90 is data (vptr = label - 8 + 8) */
 class Class_0005DE90
-#if FW_VERSION < 150
+#if FW_VERSION < 201
     : public Class_0005E558
 #else
     : public Class_00062E20
@@ -5314,7 +5324,11 @@ extern s32 D_00061FE8;
 extern s32 D_00061FEC;
 extern s32 D_00061FF0;
 #ifdef __cplusplus
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern Class_0005D138 D_00062058;
+#else
 extern Class_0005D138_2 D_00062058;
+#endif
 #else
 extern s32 D_00062058;
 #endif
@@ -5968,12 +5982,12 @@ s32 func_00018FB0(s32, void *);
 #endif
 void func_000191B4(s32 **arg0);
 void func_000191C4(s32 **arg0);
-s32 func_000191C8(s32, s32);
+void func_000191C8(struct RbTree_18AD4 *tree, struct RbNode_18AD4 *z);
 void func_000191EC(MusicFlagObj *arg0);
 void func_00019200(MusicFlagObj *arg0);
 void func_00019214(s32 arg0);
 void func_00019230(s32 arg0);
-s32 func_000192C4(s32, s32);
+void func_000192C4(struct RbTree_18AD4 *tree, struct RbNode_18AD4 *z);
 s32 func_00019308(s32);
 s32 func_00019648(MusicMainObj *arg0);
 s32 func_00019650(MusicMainObj *arg0);
@@ -6027,15 +6041,23 @@ void func_0001AE04(VecHeader *arg0, void *arg1);
 s32 func_0001AE14(s32);
 void func_0001B4A4(MusicMainObj *arg0, s32 arg1);
 void func_0001B518(MusicMainObj *arg0, s32 arg1);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 func_0001B800(Class_0005CFA0 *path);
+char *func_0001B850(Class_0005CFA0 *path);
+#elif FW_VERSION == 100
 s32 func_0001B800(void);
-#if FW_VERSION == 100
 s32 func_0001B850(char *arg0);
 #else
+s32 func_0001B800(void);
 s32 func_0001B850(void);
 #endif
 s8 *func_0001B8B0(s32 arg0, s32 arg1);
 s32 func_0001B920(s32 arg0);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 func_0001B9C4(Class_0005CFA0 *path);
+#else
 s32 func_0001B9C4(void);
+#endif
 void func_0001B9E4(s32 arg0);
 s32 func_0001BA00(s32, const char *s);
 s32 func_0001BAB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);

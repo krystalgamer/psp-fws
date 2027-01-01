@@ -626,7 +626,7 @@ void func_0000A990(s32 arg0) {
 
 #if FW_VERSION < 250
 struct SdEntry12714 {
-    s32 job;
+    void *job;
     s32 state;
     void (*cb)(s32, s32);
     s32 cbArg0;
@@ -845,22 +845,24 @@ void func_0000AC34(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #endif
 
-#if FW_VERSION == 100
-extern "C" void func_00012714(SdMgr12714 *mgr, s32 job, s32 state) {
+#if FW_VERSION < 201
+extern "C" void func_00012714(SdMgr12714 *mgr, void *job, s32 state) {
     SdIter12714 it;
     for (s32 i = 0; i < mgr->vec.size(); i++) {
-        it = mgr->vec.lists[i].begin();
-        for (;;) {
-            SdIter12714 e = mgr->vec.lists[i].end();
-            if (it == e) break;
-            if (it->job == job) goto L_hit;
-            it++;
-            continue;
-        L_hit:
+        it = mgr->vec[i].begin();
+        while (it != mgr->vec[i].end()) {
+            if (it->job != job) {
+                it++;
+                continue;
+            }
             it->state = state;
+#if FW_VERSION >= 102
+            if (it->state == 3 || it->state == 4 || it->state == 0) {
+#else
             if (it->state == 3 || it->state == 0) {
+#endif
                 if (it->cb != 0) it->cb(it->cbArg0, it->cbArg1);
-                it = mgr->vec.lists[i].erase(it);
+                it = mgr->vec[i].erase(it);
             } else {
                 it++;
             }

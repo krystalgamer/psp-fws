@@ -336,9 +336,7 @@ void func_00023CCC(s32 arg0) {
 void func_00023CD8(s32 arg0) {
 
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
 void MsvPlayer::Method_23CE0(u32 cmd, s32 a2, s32 a3, MsvItem *item) {
     switch (cmd) {
     case 4: {
@@ -472,13 +470,7 @@ void MsvPlayer::Method_23CE0(u32 cmd, s32 a2, s32 a3, MsvItem *item) {
         break;
     }
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000238A4", func_00023CE0);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0002415C(s32 a, s32 b, s32 c, s32 *d) {
     func_000242AC(a, d[0], d[1], d[2]);
 }
@@ -601,8 +593,9 @@ s32 MsvPlayer::Method_24350(MsvInfo *info) {
     }
     return ret;
 }
+#endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000238A4", D_00064C88);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000238A4", D_00064C98);
@@ -612,6 +605,7 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_000238A4", D_00064CA8);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000238A4", D_00064CB8);
 #endif
 
+#if FW_VERSION < 201
 VidPicture *MsvPlayer::Next() {
     AvcDetail detail;
     AvcDetail2 *detail2;
@@ -668,9 +662,7 @@ VidPicture *MsvPlayer::Next() {
     pic->b1 = 0;
     return pic;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 sceMpegAvcDecodeStop(s32, s32, s32, s32 *);
 #endif
 
@@ -694,15 +686,41 @@ extern "C" s32 func_00024810(char *a0, s32 *a1) {
 extern "C" void func_000247F4(u8 *a0, s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 103 && FW_VERSION < 152
+extern "C" s32 func_00024810(char *a0, s32 *a1) {
+    s32 r = 0;
+    s32 out = 0;
+    if (*(u8 *)(a0 + 0x50)) {
+        s32 h = *(s32 *)(a0 + 0xE4);
+        if (__builtin_expect(h != 0, 1)) {
+            r = sceMpegAvcDecodeStop(h, 0, 0, &out);
+            if (r) r = 0x302;
+        }
+        if (a1) *a1 = out;
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000238A4", func_00024810);
+#endif
+
+#if FW_VERSION < 201
 s32 MsvPlayer::SubmitItem(VidPicture *item) {
     MsvPlayer *self = this;
     s32 ret = 1;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    item->unk0C = 0;
+#endif
     if (self->b64) {
         if (self->m60 < self->m78) {
             item->unk0C = self->cur.unk0C;
             item->b0 = 1;
             self->m60 = 0;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            self->cur.unk0C = 0;
+#endif
             self->b64 = 0;
         } else {
             MsvQueue *q = &self->q;
@@ -726,40 +744,10 @@ s32 MsvPlayer::SubmitItem(VidPicture *item) {
             self->m68 -= self->m78;
         }
     }
-    func_000247F4((u8 *)self + 0x160, (s32)item);
+    self->outQue.Method_247F4((s32)item);
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
-extern "C" s32 func_00024810(char *a0, s32 *a1) {
-    s32 r = 0;
-    s32 out = 0;
-    if (*(u8 *)(a0 + 0x50)) {
-        s32 h = *(s32 *)(a0 + 0xE4);
-        if (__builtin_expect(h != 0, 1)) {
-            r = sceMpegAvcDecodeStop(h, 0, 0, &out);
-            if (r) r = 0x302;
-        }
-        if (a1) *a1 = out;
-    }
-    return r;
-}
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000238A4", func_00024810);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000238A4", func_00027628);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000238A4", func_00026AB0);
-#endif
-
-#if FW_VERSION < 201
 /* alignment words and the head of the vtable */
 extern "C" const u32 D_00048D78_pad[2] = { 0, 0 };
 #endif

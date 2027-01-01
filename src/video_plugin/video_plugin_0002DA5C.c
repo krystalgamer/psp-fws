@@ -2668,7 +2668,181 @@ struct Frame_30D98 {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030D98);
+extern "C" {
+extern s32 D_000453A8;
+s32 sceKernelGetThreadCurrentPriority(void);
+s32 sceKernelChangeThreadPriority(s32, s32);
+void func_0003057C(struct Obj_3057C *, struct Sub_3057C *);
+void func_00031828(struct Render31828 *, struct SubWrap31828 *);
+void func_0003049C(C3049C *);
+}
+
+struct Item2C_3057C {
+    u8 data[0x2C];
+};
+
+
+struct Info_3057C {
+    u32 unk00;
+    u32 unk04;
+    u32 w;
+    u32 h;
+};
+
+
+struct Meta_3057C {
+    u8 unk00;
+    u8 unk01;
+    u8 pad02[0x0E];
+    u8 unk10;
+};
+
+
+struct Frame_3057C {
+    u8 pad00[0x10];
+    Info_3057C *info;
+    u8 pad14[0x18];
+    Item2C_3057C *arr2C;
+    Meta_3057C *meta30;
+};
+
+
+struct Widget_3057C {
+    u8 pad00[0x1D0];
+    paf::PhScene *scene;
+    u8 pad1D4[0x168];
+    s32 mode33C;
+    bool unk340;
+    u8 pad341[7];
+    bool unk348;
+};
+
+
+struct Obj_3057C {
+    u32 unk00;
+    Widget_3057C *w;
+    u8 pad08[0x18];
+    f32 viewW;          /* +0x20 */
+    f32 viewH;          /* +0x24 */
+    u8 pad28[8];
+    paf::PhSPrim prim;  /* +0x30 */
+    u8 padF0[0x310];
+    u32 width;          /* +0x400 */
+    u32 height;         /* +0x404 */
+    s32 ar;             /* +0x408 */
+    s32 unk40C;         /* +0x40C */
+    bool unk410;        /* +0x410 */
+    bool unk411;        /* +0x411 */
+    bool unk412;        /* +0x412 */
+    bool unk413;        /* +0x413 */
+    u32 unk414;         /* +0x414 */
+    float fw;           /* +0x418 */
+    float fh;           /* +0x41C */
+    s32 unk420;         /* +0x420 */
+    paf::SurfaceRCPtr<paf::Surface> surf424; /* +0x424 */
+    bool unk428;        /* +0x428 */
+    u8 pad429[7];
+    vec4 stripPos[8];   /* +0x430 */
+    vec4 stripPos2[8];  /* +0x4B0, one line higher (second field) */
+    s32 stripCount;     /* +0x530 */
+    u32 unk534;         /* +0x534 */
+    s32 unk538;         /* +0x538 */
+    s32 unk53C;         /* +0x53C */
+    s32 unk540;         /* +0x540 */
+    u8 pad544[0x40];
+    u32 lumaRows;       /* +0x584 */
+    u32 chromaRows;     /* +0x588 */
+    void Method_30E7C();
+};
+
+
+struct Yuv_30A50;
+
+struct Frame_30D98;
+
+extern "C" {
+void func_00030D98(u8 *, Frame_30D98 *);
+void func_00030A50(Yuv_30A50 *, u32 *, bool);
+void func_00031740(u8 *);
+}
+
+struct Yuv_30A50 {
+    u8 pad0[0x400 + LAYOUT_103_P1744 + LAYOUT_150_P352 + LAYOUT_152_M2096];
+    u32 w;
+    u32 h;
+    u8 pad408[8];
+    u8 flag;
+    u8 pad411[0x153];
+    u32 d[8];
+    u32 pad584[2];
+    u32 dst[12];
+    u32 size[2];
+};
+
+struct AvcInfo_30D98 {
+    u8 flags;
+    u8 pad1[0x17];
+    u32 f18;
+    u32 f1c;
+    u8 type;
+    u8 pad21[3];
+    u8 f24;
+};
+
+
+struct Frame_30D98 {
+    u8 pad0[0x24];
+    AvcInfo_30D98 *a;
+    AvcInfo_30D98 *b;
+};
+
+extern "C" void func_00030D98(u8 *o, Frame_30D98 *f) {
+    AvcInfo_30D98 *a = f->a;
+    if (a == 0 || !(a->flags & 2)) {
+        o[(0x411 + LAYOUT_103_P1744 + LAYOUT_150_P352)] = 1;
+        o[(0x410 + LAYOUT_103_P1744 + LAYOUT_150_P352)] = 0;
+        return;
+    }
+    switch (a->type) {
+        case 1:
+        case 2: {
+            AvcInfo_30D98 *b = f->b;
+            o[(0x410 + LAYOUT_103_P1744 + LAYOUT_150_P352)] = 1;
+            if (b != 0 && (b->flags & 2)) {
+                u32 ta = a->f1c;
+                if (!(a->flags & 1)) {
+                    ta += a->f18;
+                }
+                u32 tb = b->f1c;
+                if (!(b->flags & 1)) {
+                    tb += b->f18;
+                }
+                o[(0x411 + LAYOUT_103_P1744 + LAYOUT_150_P352)] = (ta < tb);
+            } else {
+                o[(0x411 + LAYOUT_103_P1744 + LAYOUT_150_P352)] = 1;
+            }
+            break;
+        }
+        case 3:
+        case 4: {
+            u8 eq = (a->f24 == 1);
+            o[(0x410 + LAYOUT_103_P1744 + LAYOUT_150_P352)] = eq;
+            if (eq != 0) {
+                o[(0x411 + LAYOUT_103_P1744 + LAYOUT_150_P352)] = (a->type == 3);
+            } else {
+                o[(0x411 + LAYOUT_103_P1744 + LAYOUT_150_P352)] = 1;
+            }
+            break;
+        }
+        case 0:
+        case 5:
+        case 6:
+        default:
+            o[(0x411 + LAYOUT_103_P1744 + LAYOUT_150_P352)] = 1;
+            o[(0x410 + LAYOUT_103_P1744 + LAYOUT_150_P352)] = 0;
+            break;
+    }
+}
 #endif
 
 #if FW_VERSION == 150
@@ -2757,7 +2931,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00033284);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-
 extern "C" {
     void func_00031094(struct Obj31094 *, s32, bool);
     void func_000312EC(struct Obj312EC *, s32, s32, s32);
@@ -2900,14 +3073,19 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0003379C);
 typedef paf::SurfaceRCPtr<paf::Surface> (*GetSurfFn_31740)(void *);
 
 /* the string is first used by func_0003057C, which is still asm */
+#endif
+
 #if FW_VERSION == 103
 extern "C" const char D_0004748C[];
 #define COPY_ERROR_MSG D_0004748C
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" const char D_00049500[];
 #define COPY_ERROR_MSG D_00049500
 #endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 struct SnapObj31740 {
     u8 pad0[4];
     paf::PhWidget *widget4;

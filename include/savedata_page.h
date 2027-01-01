@@ -2,6 +2,16 @@
 #ifndef SAVEDATA_PAGE_H
 #define SAVEDATA_PAGE_H
 
+#if defined(__cplusplus) && FW_VERSION >= 102 && FW_VERSION < 201
+namespace vsh {
+class RebootLock {
+public:
+    RebootLock();
+    ~RebootLock();
+};
+}
+#endif
+
 #if defined(__cplusplus) && FW_VERSION < 250
 /* the page as the focus timers see it: only the list focus and the icon loaders (real classes unknown) */
 struct SuA720_38 {

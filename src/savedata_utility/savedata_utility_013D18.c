@@ -1253,8 +1253,48 @@ extern "C" void func_0000F564(paf::View *view, paf::PhWidget *widget, s32 idx) {
     widget->SetTexture(view->GetTexture((const char *) &D_0001FABC), (idx << 16) | 7);
     widget->SetTexture(view->GetTexture((const char *) &D_0001FAD0), (idx << 16) | 0xE);
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000F718);
+#if FW_VERSION == 150
+extern "C" char D_0001FB20[];
+extern "C" char D_0001FB28[];
+extern "C" char D_0001FB30[];
+#endif
+
+#if FW_VERSION == 152
+extern "C" char D_0001FB20[];
+extern "C" char D_0001FB28[];
+extern "C" char D_0001FB30[];
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021C98);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021CA0);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
+INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021CA8);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021CB0);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021CB8);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
+/* func_0000DAA4 with the icon scaled to SIZE */
+extern "C" void func_0000F718(paf::View *view, paf::PhWidget *widget, s32 idx, void *p, vec4 size) {
+    paf::SurfaceRCPtr<paf::Surface> &tex = *(paf::SurfaceRCPtr<paf::Surface> *)p;
+    if (tex.ptr == 0) {
+        tex = view->GetTexture((const char *) &D_0001FB30).ptr;
+    }
+    widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
+    widget->SetStyle(idx << 16, 0x19, 3);
+    widget->SetTexture(tex, idx << 16);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FB20), (idx << 16) | 7);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FB28), (idx << 16) | 0xE);
+    widget->vfunc84(idx << 16, 0x12, size);
+}
 
 /* count the page's jobs in the busy icon */
 void Class_00025288::SetBusy(bool on) {
@@ -1700,6 +1740,7 @@ s32 func_0000E490(SdSaveEntry *obj) {
 
 #if FW_VERSION == 102
 extern "C" paf::DateTime *func_0000EE2C(SdSaveEntry *obj);
+
 extern "C" s32 func_0000E490(SdSaveEntry *obj) {
     s32 ret;
     if (obj->name[0] == '_') {
