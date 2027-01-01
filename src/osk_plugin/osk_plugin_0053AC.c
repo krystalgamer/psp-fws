@@ -2173,11 +2173,95 @@ INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000088B0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000A1EC);
+extern "C" const u16 D_0000EAA8[];
+/* lists n candidates (SJIS, NUL-separated) in the candidate window */
+extern "C" void func_0000A1EC(OskSub *o, s32 n, const char *p)
+{
+    u32 lineLen = 0;
+    o->text->EraseText(0, o->text->GetTextLength());
+    s32 pos = 0;
+    for (s32 i = 0; i < n; i++) {
+        u16 utf16[0x400];
+        sceCccSJIStoUTF16(utf16, 0x800, (const u8 *) p);
+        p += sce_paf_private_strlen(p) + 1;
+        VWStr s((const u16 *) D_0000EAA8);
+        u16 tmp[0x40];
+        scePaf_D6CDB3BB(utf16, tmp, 0x40);
+        s.Assign(tmp);
+        if (lineLen + s.len + 1 >= 0x10) {
+            lineLen = 0;
+            VWStr nl((const u16 *) D_0001223C);
+            scePaf_1232B7A3(o->text, pos, &nl);
+            pos += nl.len;
+        }
+        s32 slen = s.len;
+        o->seg[i].start = pos;
+        o->seg[i].len = slen + 2;
+        VWStr sp((const u16 *) D_00012238);
+        scePaf_1232B7A3(o->text, pos, &sp);
+        scePaf_1232B7A3(o->text, pos, &s);
+        lineLen += s.len;
+        scePaf_1232B7A3(o->text, pos, &sp);
+        lineLen += 1;
+        pos += s.len + 2;
+    }
+    o->enabled = 1;
+    if (n >= 2) {
+        o->unk004 = 1;
+    } else if (n > 0) {
+        o->unk004 = 0;
+    } else {
+        o->unk004 = -1;
+        o->enabled = 0;
+    }
+    func_000089A4(o);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000969C);
+extern "C" const u16 D_0000DA74[];
+/* lists n candidates (SJIS, NUL-separated) in the candidate window */
+extern "C" void func_0000969C(OskSub *o, s32 n, const char *p)
+{
+    u32 lineLen = 0;
+    o->text->EraseText(0, o->text->GetTextLength());
+    s32 pos = 0;
+    for (s32 i = 0; i < n; i++) {
+        u16 utf16[0x400];
+        sceCccSJIStoUTF16(utf16, 0x800, (const u8 *) p);
+        p += sce_paf_private_strlen(p) + 1;
+        VWStr s((const u16 *) D_0000DA74);
+        u16 tmp[0x40];
+        scePaf_D6CDB3BB(utf16, tmp, 0x40);
+        s.Assign(tmp);
+        if (lineLen + s.len + 1 >= 0x10) {
+            lineLen = 0;
+            VWStr nl((const u16 *) D_0001223C);
+            scePaf_1232B7A3(o->text, pos, &nl);
+            pos += nl.len;
+        }
+        s32 slen = s.len;
+        o->seg[i].start = pos;
+        o->seg[i].len = slen + 2;
+        VWStr sp((const u16 *) D_00012238);
+        scePaf_1232B7A3(o->text, pos, &sp);
+        scePaf_1232B7A3(o->text, pos, &s);
+        lineLen += s.len;
+        scePaf_1232B7A3(o->text, pos, &sp);
+        lineLen += 1;
+        pos += s.len + 2;
+    }
+    o->enabled = 1;
+    if (n >= 2) {
+        o->unk004 = 1;
+    } else if (n > 0) {
+        o->unk004 = 0;
+    } else {
+        o->unk004 = -1;
+        o->enabled = 0;
+    }
+    func_000089A4(o);
+}
 #endif
 
 #if FW_VERSION < 201
