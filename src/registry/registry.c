@@ -2599,7 +2599,97 @@ end:
 #endif
 
 #if FW_VERSION >= 152
+#if FW_VERSION < 201
+s32 sceRegRemoveCategory(s32 hive, const char *path)
+{
+    char parent[0x101];
+    char name[0x1B];
+    SceRegIndexEntry *cat;
+    SceRegIndexEntry *pcat;
+    SceRegHive *h;
+    SceRegIregHeader *hdr;
+    s32 parentIdx;
+    s32 ret;
+    s32 res;
+    s32 ok; /* always 0; 1.52 only matches when some checks compare with it */
+    u32 oldK1 = shiftK1();
+
+    res = sceKernelWaitSema(g_semaId, 1, NULL);
+    if (res != 0) {
+        ret = 0x80082733;
+        goto end;
+    }
+    if (path == NULL) {
+        ret = 0x80082738;
+        goto end;
+    }
+    cat = NULL;
+    ok = 0;
+    memset(parent, 0, sizeof(parent));
+    memset(name, 0, sizeof(name));
+    if (k1IsUserMode() && (s32)path < 0) {
+        ret = 0x8008273B;
+        goto end;
+    }
+    h = regGetHive(hive);
+    if (h == NULL) {
+        ret = 0x80082715;
+        goto end;
+    }
+    hdr = h->ireg;
+    ret = func_00002C3C(path, parent, name);
+    if (ret != ok)
+        goto end;
+    parentIdx = func_00001E2C(parent, hdr->blockCount, NULL);
+    ret = func_000045A8(parent, hdr, &parentIdx);
+    if (ret != 0)
+        goto end;
+    ret = func_00002630(hive, hdr, parentIdx, func_00001E2C(path, hdr->blockCount, NULL), name, &cat);
+    if (ret != 0) {
+        ret = 0x80082718;
+        goto end;
+    }
+    ret = func_00002D14(0, h, cat);
+    if (ret != 0) {
+        func_00002350(cat);
+        goto end;
+    }
+    regAddOpenCategory(hive, cat);
+    ret = func_00003318(cat);
+    if (ret != 0)
+        goto end;
+    if (parentIdx == 0)
+        goto remove;
+    pcat = (SceRegIndexEntry *)((u8 *)hdr + hdr->entriesOffset) + parentIdx;
+    regAddOpenCategory(hive, pcat);
+    ret = func_00002D14(0, h, pcat);
+    if (ret != 0) {
+        func_00002350(pcat);
+        goto end;
+    }
+    func_00004778(pcat, name);
+    regSetCatDirty(pcat);
+    regSetHiveDirty(hive);
+    func_00002350(pcat);
+remove:
+    func_00003594(hive, cat, hdr);
+    regSetHiveDirty(hive);
+    if (g_openMode == 0)
+        regFlushHive(hive);
+    func_00003604(cat);
+    ret = 0;
+end:
+    if (res == ok) {
+        res = sceKernelSignalSema(g_semaId, 1);
+        if (res != 0)
+            ret = 0x80082734;
+    }
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/registry", sceRegRemoveCategory);
+#endif
 #endif
 
 #if FW_VERSION < 152
