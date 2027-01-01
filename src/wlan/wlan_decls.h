@@ -98,10 +98,28 @@ typedef struct SceWlanMsg {
     u8 pad5[3];
     u32 cmd;                    /* 0x08 0x8000000x */
     u32 unkC;
-    void *data;                 /* 0x10 */
+    u32 data;                   /* 0x10 request pointer or value */
     u32 arg;                    /* 0x14 */
     u32 state;                  /* 0x18 bit 0: queued */
 } SceWlanMsg;
+
+/* argument block of func_000037CC; what it holds depends on the command */
+typedef struct SceWlanCmdReq {
+    union {
+        u32 w[4];
+        u16 h[8];
+        u8 b[16];
+    };                          /* 0x00 */
+    union {
+        void *data;
+        s32 result;
+        u32 flag;
+    };                          /* 0x10 */
+    union {
+        void *buf;
+        u32 count;
+    };                          /* 0x14 */
+} SceWlanCmdReq;
 
 typedef struct {
     u32 r[6];
@@ -470,6 +488,19 @@ typedef struct {
     SceWlanKey keys[4];         /* 0x0C */
 } SceWlanKeyReq;
 
+/* request that switches the keys off */
+typedef union {
+    SceWlanKeyReq req;
+    u8 buf[0xA0];
+} SceWlanKeyOff;
+
+/* the chip did not answer in time */
+#if FW_VERSION == 100
+#define WLAN_RET_TIMEOUT -3
+#else
+#define WLAN_RET_TIMEOUT 0x80410D11
+#endif
+
 /* HAL command 0xE block (0x58 bytes) */
 typedef struct {
     u32 mode;                   /* 0x00 */
@@ -670,7 +701,7 @@ typedef struct {
     s32 unk74;                  /* 0x74 */
     u32 unk78;                  /* 0x78 */
 #if FW_VERSION >= 150
-    u32 unk7C;                  /* 0x7C */
+    void *fwBuf;                /* 0x7C block of the firmware being sent */
 #endif
 } SceWlanMlmeSync;
 /* runs one MLME request; renumbered in 1.50 */
@@ -1328,7 +1359,6 @@ extern const char D_0001387C[];
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern u8 D_00013CEC[]; /* 1.50: D_0001373C */
 #endif
-extern u32 D_00013D3C[];
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern SceWlanChipOps D_00013D4C;
 #endif
@@ -1393,13 +1423,12 @@ extern M2C_UNK func_00003F08;
 
 SceWlanQEnt *func_00000000(SceWlanSoftc *sc, u32 owner);
 void func_00000874(void *ifh, s32 cmd, SceWlanIfReq *req);
-s32 func_000010E0(SceSize args, void *argp);
-#if FW_VERSION < 150
-/* LED blink patterns */
-extern u32 D_00013700[5];
-extern u32 D_00013714[5];
-#endif
 s32 func_00001118(SceSize args, void *argp);
+#if FW_VERSION < 201
+/* LED blink patterns */
+extern u32 s_ledActive[5];
+extern u32 s_ledGame[5];
+#endif
 void func_00001B5C(s32 sw, SceWlanSoftc *sc);
 void func_00002188(SceWlanSoftc250 *arg0);
 void func_000021AC(SceWlanSoftc250 *arg0);
