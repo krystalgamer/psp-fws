@@ -2238,8 +2238,114 @@ extern "C" void func_000044DC(s32 status, JobArg44DC *arg) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000044DC);
+#if FW_VERSION == 103
+extern u8 D_00064B1E;
+extern "C" void func_000044DC(s32 status, JobArg44DC *arg) {
+    switch (status) {
+    case 0:
+        D_00061DE8 = 0;
+        if (func_00015BAC(D_00061E34, (s32) arg->item, 1) == 0) {
+            { V16_64B4 v = arg->v16; func_00016088(D_00061E34, arg->item, v, 1); }
+            paf::SurfaceRCPtr<paf::Surface> tex = func_00016310(D_00061E34, arg->item, 1, 0);
+            if (tex.ptr != 0) {
+                ((paf::PhPlane *) D_00061E40)->SetTexture(tex, 0);
+                if (D_00064B1E == 0) {
+                    func_0000BB6C();
+                }
+            } else {
+                func_0000BBE4();
+            }
+        } else {
+            delete arg->v16.img;
+        }
+        break;
+    case 1:
+        break;
+    case 2:
+        if (func_00015BAC(D_00061E34, (s32) arg->item, 1) == 0) {
+            { V16_64B4 v = arg->v16; func_00016088(D_00061E34, arg->item, v, 1); }
+        } else {
+            delete arg->v16.img;
+        }
+        break;
+    }
+    func_00017C30(D_00061E34, (s32) arg->item, 0x80);
+    delete arg;
+}
+#endif
+
+#if FW_VERSION == 150
+extern u8 D_00066821;
+extern "C" s32 func_000162DC(s32, s32, s32);
+extern "C" void func_000044DC(s32 status, JobArg44DC *arg) {
+    switch (status) {
+    case 0:
+        D_00061DE8 = 0;
+        if (func_000162DC(D_00061E34, (s32) arg->item, 1) == 0) {
+            { V16_64B4 v = arg->v16; func_00016088(D_00061E34, arg->item, v, 1); }
+            paf::SurfaceRCPtr<paf::Surface> tex = func_00016310(D_00061E34, arg->item, 1, 0);
+            if (tex.ptr != 0) {
+                ((paf::PhPlane *) D_00061E40)->SetTexture(tex, 0);
+                if (D_00066821 == 0) {
+                    func_0000BB6C();
+                }
+            } else {
+                func_0000BBE4();
+            }
+        } else {
+            delete arg->v16.img;
+        }
+        break;
+    case 1:
+        break;
+    case 2:
+        if (func_000162DC(D_00061E34, (s32) arg->item, 1) == 0) {
+            { V16_64B4 v = arg->v16; func_00016088(D_00061E34, arg->item, v, 1); }
+        } else {
+            delete arg->v16.img;
+        }
+        break;
+    }
+    func_00017C30(D_00061E34, (s32) arg->item, 0x80);
+    delete arg;
+}
+#endif
+
+#if FW_VERSION == 152
+extern u8 D_000661A1;
+extern "C" s32 func_000161EC(s32, s32, s32);
+extern "C" void func_000044DC(s32 status, JobArg44DC *arg) {
+    switch (status) {
+    case 0:
+        D_00061DE8 = 0;
+        if (func_000161EC(D_00061E34, (s32) arg->item, 1) == 0) {
+            { V16_64B4 v = arg->v16; func_00016088(D_00061E34, arg->item, v, 1); }
+            paf::SurfaceRCPtr<paf::Surface> tex = func_00016310(D_00061E34, arg->item, 1, 0);
+            if (tex.ptr != 0) {
+                ((paf::PhPlane *) D_00061E40)->SetTexture(tex, 0);
+                if (D_000661A1 == 0) {
+                    func_0000BB6C();
+                }
+            } else {
+                func_0000BBE4();
+            }
+        } else {
+            delete arg->v16.img;
+        }
+        break;
+    case 1:
+        break;
+    case 2:
+        if (func_000161EC(D_00061E34, (s32) arg->item, 1) == 0) {
+            { V16_64B4 v = arg->v16; func_00016088(D_00061E34, arg->item, v, 1); }
+        } else {
+            delete arg->v16.img;
+        }
+        break;
+    }
+    func_00017C30(D_00061E34, (s32) arg->item, 0x80);
+    delete arg;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -5783,11 +5889,12 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000D09C);
 #endif
 
 #if FW_VERSION < 201
+struct JobArg44DC;
 extern "C" {
 extern s32 D_00061DE8;
 paf::SurfaceRCPtr<paf::Surface> func_00016310(s32, void *, s32, s32);
 #if FW_VERSION != 100
-void func_000044DC(void *);
+void func_000044DC(s32 status, struct JobArg44DC *arg);
 #endif
 void Job_Cancel2(s32, s32);
 s32 Job_Start(s32, void *, void *, s32, s32, void *);

@@ -5933,14 +5933,14 @@ void func_0001821C(MusicMainListNode **arg0);
 void func_00018274(s32 arg0);
 void func_00018290(s32 arg0);
 void *func_000183B8(void **arg0);
-#if defined(__cplusplus) && FW_VERSION == 100
+#if defined(__cplusplus) && FW_VERSION < 201
 MusicListIter func_00018574(MusicList *arg1, MusicListIter arg2);
 #else
 void ***func_00018574(void ***arg0, MusicMainList *arg1, void **arg2);
 #endif
 void func_000186D8(s32 arg0, s32 arg1);
 void func_00018710(MusicMainObj *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0001871C(void *arg0);
 s32 func_00018A84(s32, s32);
 void func_00018AD4(struct RbTree_18AD4 *tree, struct RbNode_18AD4 *z);
