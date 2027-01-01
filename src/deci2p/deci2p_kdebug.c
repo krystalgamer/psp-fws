@@ -161,7 +161,7 @@ typedef struct KdbgThreadStatus {
 } KdbgThreadStatus;
 
 extern Kdbg g_kdbg;
-extern u32 D_0002167C;
+extern u32 g_kdbgFlag;
 
 s32 sceKernelRegisterPriorityExceptionHandler(s32 no, s32 prio, void (*func)(void));
 s32 sceKernelRegisterDefaultExceptionHandler(void (*func)(void));
@@ -301,14 +301,182 @@ s32 func_0000ACF0(Dbgp *dbgp) {
     return 0;
 }
 
+static inline void skipBreak(Kdbg *kdbg, KdbgRegs *regs, u32 pc) {
+    kdbg->code = 0xFE;
+    regs->epc = pc + 4;
+}
+
 /* called by the exception entry */
-INCLUDE_ASM("nonmatchings/deci2p_kdebug", func_0000AE64);
+void func_0000AE64(void) {
+    Kdbg *kdbg = &g_kdbg;
+    KdbgRegs *regs;
+    u32 cause;
+    u32 code;
+    s32 reason;
+    s32 breakPoint;
+
+    cause = kdbg->regs->cause & 0x7C;
+    if (kdbg->nest != 0) {
+        sceDeci2pExPanic("DECI2P dbgp panic ! nest = %x epc 0x%08x.\n", kdbg->nest, kdbg->regs->epc);
+    }
+    kdbg->nest++;
+    if (g_kdbgFlag & 4) {
+        kdbg->reason = KDBG_STOP_EXCEPTION;
+    } else if (!(g_kdbgFlag & 2) && (cause == 0 || cause == 0x20)) {
+        if (cause == 0 && (kdbg->dbgp->flag & 0x1000)) {
+            sceDeci2pExPanic("\n");
+            sceDeci2pExPanic("DECI2P interrupt start.\n");
+            sceDeci2pExPoll();
+            sceDeci2pExPanic("DECI2P interrupt end.\n");
+        } else {
+            sceDeci2pExPoll();
+        }
+        if (g_kdbg.stopRequest == 0) {
+            g_kdbg.nest--;
+            return;
+        }
+        g_kdbg.reason = KDBG_STOP_REQUEST;
+    } else {
+        breakPoint = g_kdbg.config->breakPoint;
+        g_kdbg.reason = KDBG_STOP_EXCEPTION;
+        regs = g_kdbg.regs;
+        code = regs->breakCode;
+        if (breakPoint != 0) {
+            if (code == BREAK_JUMP >> 4) {
+                g_kdbg.reason = KDBG_STOP_BREAK;
+                func_0000CF30(-1);
+                func_0000CFEC();
+                func_0000D050();
+                g_kdbg.regs->epc -= 0xC;
+            } else if (code == BREAK_KERNEL >> 4) {
+                skipBreak(&g_kdbg, regs, regs->epc);
+            } else if (code == BREAK_POINT >> 4) {
+                g_kdbg.reason = KDBG_STOP_BREAK;
+                func_0000CF30(-1);
+                func_0000CFEC();
+            } else if (code == BREAK_STEP >> 4) {
+                g_kdbg.reason = KDBG_STOP_STEP;
+                func_0000CF30(-1);
+                func_0000CFEC();
+            } else if (code == BREAK_RESTART >> 4) {
+                func_0000CFEC();
+                func_0000D0EC(-1);
+                goto done;
+            }
+        } else if (code == BREAK_KERNEL >> 4) {
+            skipBreak(&g_kdbg, regs, regs->epc);
+        }
+    }
+    g_kdbg.stopRequest = 0;
+    g_kdbg.running = 0;
+    while (g_kdbg.running == 0) {
+        if (g_kdbg.reason != 0 && g_kdbg.dbgp->sendPacket == NULL && g_kdbg.dbgp->request == NULL) {
+            reason = g_kdbg.reason;
+            g_kdbg.reason = 0;
+            func_0000B0F8(&g_kdbg, reason);
+        }
+        sceDeci2pExPoll();
+    }
+done:
+    g_kdbg.nest--;
+}
 
 void func_0000B0F0(void) {
 }
 
 /* send the reason of the stop */
-INCLUDE_ASM("nonmatchings/deci2p_kdebug", func_0000B0F8);
+void func_00000758(Dbgp *dbgp);
+
+static inline void addStopInfo(KdbgStopInfo *info, u32 kind, u32 val) {
+    info->kind = kind;
+    info->val = val;
+}
+
+void func_0000B0F8(Kdbg *kdbg, s32 reason) {
+    KdbgStop *packet;
+    KdbgStopInfo *info;
+    volatile u32 cause;
+    s32 cnt = 0;
+    u32 pc;
+
+    cause = *(volatile u32 *)0xBC100000;
+    packet = (KdbgStop *)kdbg->dbgp->free;
+    info = packet->info;
+    kdbg->dbgp->free = kdbg->dbgp->free->next;
+    kdbg->dbgp->request = (DbgpPacket *)packet;
+    packet->hdr.deci2p.len = sizeof(KdbgStop);
+    packet->hdr.deci2p.rsvd = 0;
+    packet->hdr.deci2p.proto = DECI2P_PROTO_DBGP;
+    packet->hdr.deci2p.src = DECI2P_NODE_KERNEL;
+    packet->hdr.deci2p.dst = DECI2P_NODE_HOST;
+    packet->hdr.id = 0;
+    packet->hdr.type = 0x15;
+    packet->hdr.code = kdbg->code;
+    packet->hdr.result = reason;
+    packet->hdr.unused = 0;
+    if (g_kdbgFlag & 4) {
+        if (cause & 0x1) {
+            addStopInfo(info, 0x1, *(volatile u32 *)0xBC100034);
+            cnt++;
+            info++;
+        }
+        if (cause & 0x2) {
+            addStopInfo(info, 0x2, *(volatile u32 *)0xBC100030);
+            cnt++;
+            info++;
+        }
+        if (cause & 0x4) {
+            addStopInfo(info, 0x4, *(volatile u32 *)0xBC10002C);
+            cnt++;
+            info++;
+        }
+        if (cause & 0x8) {
+            addStopInfo(info, 0x8, *(volatile u32 *)0xBC100028);
+            cnt++;
+            info++;
+        }
+        if (cause & 0x10) {
+            addStopInfo(info, 0x10, *(volatile u32 *)0xBC100024);
+            cnt++;
+            info++;
+        }
+        if (cause & 0x20) {
+            addStopInfo(info, 0x20, *(volatile u32 *)0xBC100020);
+            cnt++;
+            info++;
+        }
+        if (cause & 0x40) {
+            addStopInfo(info, 0x40, *(volatile u32 *)0xBC10001C);
+            cnt++;
+            info++;
+        }
+        if (cause & 0x80) {
+            addStopInfo(info, 0x80, *(volatile u32 *)0xBC100018);
+            cnt++;
+            info++;
+        }
+        if (cause & 0x100) {
+            addStopInfo(info, 0x100, *(volatile u32 *)0xBC100010);
+            cnt++;
+            info++;
+        }
+        if (cause & 0x200) {
+            addStopInfo(info, 0x200, *(volatile u32 *)0xBC100014);
+            cnt++;
+            info++;
+        }
+        packet->hdr.count = cnt;
+        pc = g_kdbg.regs->errorEpc;
+    } else {
+        packet->hdr.count = kdbg->stepCount;
+        pc = g_kdbg.regs->epc;
+    }
+    packet->hdr.deci2p.len += cnt * sizeof(packet->info[0]);
+    packet->pc = pc;
+    kdbg->code = 0xFF;
+    kdbg->stepCount = 0;
+    func_00000758(kdbg->dbgp);
+}
 
 /* ask for a software interrupt at the end of the exception */
 void func_0000B38C(void) {
@@ -316,8 +484,8 @@ void func_0000B38C(void) {
 
     if (g_kdbg.nest > 0) {
         regs = g_kdbg.regs;
-        regs->r.status |= 0x100;
-        regs->r.cause |= 0x100;
+        regs->status |= 0x100;
+        regs->cause |= 0x100;
     }
 }
 
@@ -325,11 +493,11 @@ void func_0000B3C4(DbgpRequest *req) {
     Kdbg *kdbg = req->opt;
     DbgpPacket *packet = req->packet;
 
-    if (packet->u.hdr.type < 0x30) {
-        req->len = kdbg->replyLen[packet->u.hdr.type];
+    if (packet->hdr.type < 0x30) {
+        req->len = kdbg->replyLen[packet->hdr.type];
     } else {
         req->len = sizeof(DbgpHdr);
-        packet->u.hdr.result = KDBG_RESULT_INVALID;
+        packet->hdr.result = KDBG_RESULT_INVALID;
     }
 }
 
@@ -339,7 +507,7 @@ void func_0000B400(DbgpRequest *req) {
     KdbgMem *mem;
     u32 len;
 
-    switch (packet->u.hdr.type) {
+    switch (packet->hdr.type) {
     case 0xA:
         if (((KdbgMem *)packet)->align == 3) {
             dbgp->recvLen = sizeof(KdbgMem);
@@ -369,18 +537,18 @@ void func_0000B400(DbgpRequest *req) {
     case 0x18:
     case 0x24:
     case 0x2E:
-        len = packet->u.hdr.deci2p.len;
+        len = packet->hdr.deci2p.len;
         if (len > sizeof(DbgpPacket)) {
-            sceDeci2pExPanic("sdbg ReadHandler (0x%02x): packet size over(%d).\n", req->packet->u.hdr.type, len);
-            req->packet->u.hdr.type |= 1;
-            req->packet->u.hdr.result = KDBG_RESULT_TOO_LARGE;
+            sceDeci2pExPanic("sdbg ReadHandler (0x%02x): packet size over(%d).\n", req->packet->hdr.type, len);
+            req->packet->hdr.type |= 1;
+            req->packet->hdr.result = KDBG_RESULT_TOO_LARGE;
         } else {
             req->buf = (u8 *)packet + req->cnt;
             req->len = len - req->cnt;
         }
         break;
     default:
-        packet->u.hdr.result = KDBG_RESULT_INVALID;
+        packet->hdr.result = KDBG_RESULT_INVALID;
         break;
     }
 }
@@ -389,7 +557,7 @@ void func_0000B524(DbgpRequest *req) {
     DbgpPacket *packet = req->packet;
     Kdbg *kdbg = req->opt;
 
-    switch (packet->u.hdr.type) {
+    switch (packet->hdr.type) {
     case 0x0:
         func_0000B894(kdbg);
         break;
@@ -436,7 +604,7 @@ void func_0000B524(DbgpRequest *req) {
         func_0000D5FC(kdbg);
         break;
     default:
-        packet->u.hdr.result = KDBG_RESULT_INVALID;
+        packet->hdr.result = KDBG_RESULT_INVALID;
         break;
     }
 }
@@ -447,7 +615,7 @@ void func_0000B65C(DbgpRequest *req) {
     u8 *buf;
     s32 len;
 
-    len = packet->u.hdr.deci2p.len - req->cnt;
+    len = packet->hdr.deci2p.len - req->cnt;
     buf = (u8 *)((KdbgMem *)packet)->addr + req->cnt - dbgp->sendLen;
     req->buf = buf;
     req->len = len;
@@ -484,10 +652,10 @@ void func_0000B690(DbgpRequest *req) {
     DbgpPacket *packet = req->packet;
     Kdbg *kdbg = req->opt;
 
-    if (packet->u.hdr.type == 0x17 && packet->u.hdr.result == 0) {
+    if (packet->hdr.type == 0x17 && packet->hdr.result == 0) {
         kdbg->running = 1;
-        kdbg->code = packet->u.hdr.code;
-        kdbg->count = packet->u.hdr.count;
+        kdbg->code = packet->hdr.code;
+        kdbg->count = packet->hdr.count;
         kdbg->stepCount = 1;
         writebackInvalidateDCache();
         invalidateICache();
@@ -497,8 +665,8 @@ void func_0000B690(DbgpRequest *req) {
 void func_0000B75C(DbgpRequest *req) {
     DbgpPacket *packet = req->packet;
 
-    req->len = packet->u.hdr.deci2p.len;
-    if (packet->u.hdr.result == 0 && packet->u.hdr.type == 9 && ((KdbgMem *)packet)->align == 3) {
+    req->len = packet->hdr.deci2p.len;
+    if (packet->hdr.result == 0 && packet->hdr.type == 9 && ((KdbgMem *)packet)->align == 3) {
         req->len = sizeof(KdbgMem);
     }
 }
@@ -555,8 +723,8 @@ void func_0000B934(Kdbg *kdbg) {
 }
 
 void func_0000B960(Kdbg *kdbg) {
-    kdbg->dbgp->request->u.hdr.type = 5;
-    if (kdbg->dbgp->request->u.hdr.unk10 == 0) {
+    kdbg->dbgp->request->hdr.type = 5;
+    if (kdbg->dbgp->request->hdr.unk10 == 0) {
         func_0000B9B0(kdbg->dbgp->request);
     } else {
         func_0000BB68(kdbg->dbgp->request);
@@ -566,7 +734,7 @@ void func_0000B960(Kdbg *kdbg) {
 /* read registers of the stopped kernel */
 void func_0000B9B0(DbgpPacket *packet) {
     KdbgReg *reg = (KdbgReg *)packet->data;
-    KdbgReg *end = reg + (packet->u.hdr.deci2p.len - sizeof(DbgpHdr)) / sizeof(KdbgReg);
+    KdbgReg *end = reg + (packet->hdr.deci2p.len - sizeof(DbgpHdr)) / sizeof(KdbgReg);
     s32 num;
 
     for (; reg < end; reg++) {
@@ -576,19 +744,19 @@ void func_0000B9B0(DbgpPacket *packet) {
         case 0:
             switch (num) {
             case 0:
-                reg->val = g_kdbgRegs.r.lo;
+                reg->val = g_kdbgRegs.lo;
                 break;
             case 1:
-                reg->val = g_kdbgRegs.r.hi;
+                reg->val = g_kdbgRegs.hi;
                 break;
             }
             break;
         case 1:
-            reg->val = g_kdbgRegs.reg[num];
+            reg->val = KDBG_SAVED_REG(num);
             break;
         case 2:
             if (num == 8 || num == 13 || num == 14) {
-                reg->val = g_kdbgRegs.reg[g_kdbgCop0Index[num]];
+                reg->val = KDBG_SAVED_REG(g_kdbgCop0Index[num]);
             } else {
                 reg->val = -1;
             }
@@ -599,10 +767,10 @@ void func_0000B9B0(DbgpPacket *packet) {
         case 4:
             switch (num) {
             case 0:
-                reg->val = g_kdbgRegs.reg[g_kdbgFcrIndex[0]];
+                reg->val = KDBG_SAVED_REG(g_kdbgFcrIndex[0]);
                 break;
             case 31:
-                reg->val = g_kdbgRegs.reg[g_kdbgFcrIndex[31]];
+                reg->val = KDBG_SAVED_REG(g_kdbgFcrIndex[31]);
                 break;
             }
             break;
@@ -642,15 +810,15 @@ void func_0000BB68(DbgpPacket *packet) {
     u32 val;
 
     status.size = sizeof(status);
-    switch (sceKernelReferThreadDebugStatus(packet->u.hdr.unk10, &status)) {
+    switch (sceKernelReferThreadDebugStatus(packet->hdr.unk10, &status)) {
     case 0:
         break;
     case 0x80020198:
-        packet->u.hdr.result = KDBG_RESULT_INVALID;
+        packet->hdr.result = KDBG_RESULT_INVALID;
         return;
     case 0x80020197:
     default:
-        packet->u.hdr.result = KDBG_RESULT_INVALID;
+        packet->hdr.result = KDBG_RESULT_INVALID;
         return;
     }
     if (status.status == 0x10 || status.status == 0x20) {
@@ -666,7 +834,7 @@ void func_0000BB68(DbgpPacket *packet) {
             regs.gpr[i] = context->gpr[i];
             regs.fpr[i] = context->fpr[i];
         }
-        regs.fcr0 = g_kdbgRegs.r.fcr0;
+        regs.fcr0 = g_kdbgRegs.fcr0;
         regs.fcr31 = context->fcr31;
         regs.hi = context->hi;
         regs.lo = context->lo;
@@ -699,7 +867,7 @@ void func_0000BB68(DbgpPacket *packet) {
         copyMemory(regs.vfpr, &status.vfpuContext, 0x240);
     }
     reg = (KdbgReg *)packet->data;
-    end = reg + (packet->u.hdr.deci2p.len - sizeof(DbgpHdr)) / sizeof(KdbgReg);
+    end = reg + (packet->hdr.deci2p.len - sizeof(DbgpHdr)) / sizeof(KdbgReg);
     for (; reg < end; reg++) {
         reg->val = 0;
         num = reg->num;
@@ -780,8 +948,8 @@ void func_0000BB68(DbgpPacket *packet) {
 }
 
 void func_0000BF3C(Kdbg *kdbg) {
-    kdbg->dbgp->request->u.hdr.type = 7;
-    if (kdbg->dbgp->request->u.hdr.unk10 == 0) {
+    kdbg->dbgp->request->hdr.type = 7;
+    if (kdbg->dbgp->request->hdr.unk10 == 0) {
         func_0000BF8C(kdbg->dbgp->request);
     } else {
         func_0000C0EC(kdbg->dbgp->request);
@@ -791,7 +959,7 @@ void func_0000BF3C(Kdbg *kdbg) {
 /* write registers of the stopped kernel */
 void func_0000BF8C(DbgpPacket *packet) {
     KdbgReg *reg = (KdbgReg *)packet->data;
-    KdbgReg *end = reg + (packet->u.hdr.deci2p.len - sizeof(DbgpHdr)) / sizeof(KdbgReg);
+    KdbgReg *end = reg + (packet->hdr.deci2p.len - sizeof(DbgpHdr)) / sizeof(KdbgReg);
     s32 num;
 
     for (; reg < end; reg++) {
@@ -800,15 +968,15 @@ void func_0000BF8C(DbgpPacket *packet) {
         case 0:
             switch (num) {
             case 0:
-                g_kdbgRegs.r.lo = reg->val;
+                g_kdbgRegs.lo = reg->val;
                 break;
             case 1:
-                g_kdbgRegs.r.hi = reg->val;
+                g_kdbgRegs.hi = reg->val;
                 break;
             }
             break;
         case 1:
-            g_kdbgRegs.reg[num] = reg->val;
+            KDBG_SAVED_REG(num) = reg->val;
             break;
         case 2:
         case 10:
@@ -821,7 +989,7 @@ void func_0000BF8C(DbgpPacket *packet) {
             case 0:
                 break;
             case 31:
-                g_kdbgRegs.reg[g_kdbgFcrIndex[31]] = reg->val;
+                KDBG_SAVED_REG(g_kdbgFcrIndex[31]) = reg->val;
                 break;
             }
             break;
@@ -855,19 +1023,19 @@ void func_0000C0EC(DbgpPacket *packet) {
     s32 num;
 
     status.size = sizeof(status);
-    switch (sceKernelReferThreadDebugStatus(packet->u.hdr.unk10, &status)) {
+    switch (sceKernelReferThreadDebugStatus(packet->hdr.unk10, &status)) {
     case 0:
         break;
     case 0x80020198:
-        packet->u.hdr.result = KDBG_RESULT_INVALID;
+        packet->hdr.result = KDBG_RESULT_INVALID;
         return;
     case 0x80020197:
     default:
-        packet->u.hdr.result = KDBG_RESULT_INVALID;
+        packet->hdr.result = KDBG_RESULT_INVALID;
         return;
     }
     reg = (KdbgReg *)packet->data;
-    end = reg + (packet->u.hdr.deci2p.len - sizeof(DbgpHdr)) / sizeof(KdbgReg);
+    end = reg + (packet->hdr.deci2p.len - sizeof(DbgpHdr)) / sizeof(KdbgReg);
     for (; reg < end; reg++) {
         num = reg->num;
         switch (reg->kind) {
@@ -1035,22 +1203,22 @@ void func_0000C5B4(Kdbg *kdbg) {
     KdbgBreak *out;
     s32 i;
 
-    kdbg->dbgp->request->u.hdr.type = 0x11;
-    if (kdbg->dbgp->request->u.hdr.unk10 != 0) {
-        kdbg->dbgp->request->u.hdr.result = KDBG_RESULT_BAD_ARG;
+    kdbg->dbgp->request->hdr.type = 0x11;
+    if (kdbg->dbgp->request->hdr.unk10 != 0) {
+        kdbg->dbgp->request->hdr.result = KDBG_RESULT_BAD_ARG;
         return;
     }
     if (kdbg->config->breakPoint == 0) {
-        kdbg->dbgp->request->u.hdr.result = KDBG_RESULT_INVALID;
+        kdbg->dbgp->request->hdr.result = KDBG_RESULT_INVALID;
         return;
     }
     func_00008288();
-    kdbg->dbgp->request->u.hdr.count = BREAK_TABLE->cnt;
+    kdbg->dbgp->request->hdr.count = BREAK_TABLE->cnt;
     func_000082B8();
     out = (KdbgBreak *)kdbg->dbgp->request->data;
-    hdr = &kdbg->dbgp->request->u.hdr;
+    hdr = &kdbg->dbgp->request->hdr;
     hdr->deci2p.len = hdr->count * sizeof(KdbgBreak) + sizeof(DbgpHdr);
-    for (i = 0; i < kdbg->dbgp->request->u.hdr.count; i++) {
+    for (i = 0; i < kdbg->dbgp->request->hdr.count; i++) {
         func_00008288();
         out->addr = BREAK_TABLE->bp[i].addr;
         out->count = BREAK_TABLE->bp[i].count;
@@ -1071,22 +1239,22 @@ void func_0000C6AC(Kdbg *kdbg) {
     s32 n;
     s32 cnt;
 
-    kdbg->dbgp->request->u.hdr.type = 0x13;
-    hdr = &kdbg->dbgp->request->u.hdr;
+    kdbg->dbgp->request->hdr.type = 0x13;
+    hdr = &kdbg->dbgp->request->hdr;
     hdr->deci2p.len = sizeof(DbgpHdr);
     if (hdr->unk10 != 0) {
-        kdbg->dbgp->request->u.hdr.result = KDBG_RESULT_BAD_ARG;
+        kdbg->dbgp->request->hdr.result = KDBG_RESULT_BAD_ARG;
         return;
     }
     if (kdbg->config->breakPoint == 0) {
-        kdbg->dbgp->request->u.hdr.result = KDBG_RESULT_INVALID;
+        kdbg->dbgp->request->hdr.result = KDBG_RESULT_INVALID;
         return;
     }
     func_00008288();
     func_0000CF30(-1);
     BREAK_TABLE->cnt = 0;
     in = (KdbgBreak *)kdbg->dbgp->request->data;
-    for (i = 0; i < kdbg->dbgp->request->u.hdr.count; i++) {
+    for (i = 0; i < kdbg->dbgp->request->hdr.count; i++) {
         addr = in->addr;
         if (func_0000CCC4(*(volatile u32 *)(addr - 4)) != 0) {
             addr -= 4;
@@ -1117,13 +1285,13 @@ void func_0000C6AC(Kdbg *kdbg) {
 }
 
 void func_0000C844(Kdbg *kdbg) {
-    kdbg->dbgp->request->u.hdr.type |= 1;
-    kdbg->dbgp->request->u.hdr.result = KDBG_RESULT_BAD_ARG;
+    kdbg->dbgp->request->hdr.type |= 1;
+    kdbg->dbgp->request->hdr.result = KDBG_RESULT_BAD_ARG;
 }
 
 void func_0000C86C(Kdbg *kdbg) {
-    kdbg->dbgp->request->u.hdr.type |= 1;
-    kdbg->dbgp->request->u.hdr.result = KDBG_RESULT_BAD_ARG;
+    kdbg->dbgp->request->hdr.type |= 1;
+    kdbg->dbgp->request->hdr.result = KDBG_RESULT_BAD_ARG;
 }
 
 /* stop */
@@ -1131,16 +1299,16 @@ void func_0000C894(Kdbg *kdbg) {
     Dbgp *dbgp;
     DbgpPacket *packet;
 
-    kdbg->dbgp->request->u.hdr.type |= 1;
+    kdbg->dbgp->request->hdr.type |= 1;
     if (kdbg->running == 0) {
-        kdbg->dbgp->request->u.hdr.result = KDBG_RESULT_RUNNING;
+        kdbg->dbgp->request->hdr.result = KDBG_RESULT_RUNNING;
     } else {
         dbgp = kdbg->dbgp;
         kdbg->stopRequest = 1;
         packet = dbgp->request;
         dbgp->request = NULL;
-        packet->u.next = dbgp->free;
-        dbgp->free = packet;
+        ((DbgpFree *)packet)->next = dbgp->free;
+        dbgp->free = (DbgpFree *)packet;
     }
 }
 
@@ -1149,13 +1317,13 @@ void func_0000C8EC(Kdbg *kdbg) {
     u32 pc;
     u32 status;
 
-    kdbg->dbgp->request->u.hdr.type = 0x17;
+    kdbg->dbgp->request->hdr.type = 0x17;
     if (kdbg->running != 0) {
-        kdbg->dbgp->request->u.hdr.result = KDBG_RESULT_RUNNING;
+        kdbg->dbgp->request->hdr.result = KDBG_RESULT_RUNNING;
     } else if (kdbg->config->breakPoint != 0) {
-        pc = kdbg->regs->r.epc;
-        status = kdbg->regs->r.cause;
-        switch (kdbg->dbgp->request->u.hdr.code) {
+        pc = kdbg->regs->epc;
+        status = kdbg->regs->cause;
+        switch (kdbg->dbgp->request->hdr.code) {
         case 0:
             func_0000C9A8(pc, status);
             break;
@@ -1184,7 +1352,7 @@ void func_0000C9A8(u32 pc, u32 status) {
         next = ((pc + 4) & 0xF0000000) | ((insn & 0x03FFFFFF) << 2);
         break;
     case 2:
-        next = g_kdbg.regs->r.gpr[(insn >> 21) & 0x1F];
+        next = g_kdbg.regs->gpr[(insn >> 21) & 0x1F];
         break;
     case 3:
     case 4:
@@ -1223,7 +1391,7 @@ void func_0000CAA0(u32 pc, u32 status) {
         next = ((pc + 4) & 0xF0000000) | ((insn & 0x03FFFFFF) << 2);
         break;
     case 2:
-        next = g_kdbg.regs->r.gpr[(insn >> 21) & 0x1F];
+        next = g_kdbg.regs->gpr[(insn >> 21) & 0x1F];
         break;
     case 3:
     case 4:
@@ -1267,7 +1435,7 @@ void func_0000CB98(u32 pc, u32 status) {
         break;
     case 2:
         if ((insn & 0xFC1F07FF) == 8) {
-            next = g_kdbg.regs->r.gpr[(insn >> 21) & 0x1F];
+            next = g_kdbg.regs->gpr[(insn >> 21) & 0x1F];
         } else {
             next = pc + 8;
         }
@@ -1382,7 +1550,7 @@ void func_0000D050(void) {
     func_00008288();
     if (BREAK_TABLE->jump != 0) {
         if (BREAK_TABLE->reg != -1) {
-            g_kdbg.regs->r.gpr[BREAK_TABLE->reg] -= 0xC;
+            g_kdbg.regs->gpr[BREAK_TABLE->reg] -= 0xC;
         } else {
             *(u32 *)BREAK_TABLE->jump = BREAK_TABLE->jumpInsn;
             writebackLine((void *)BREAK_TABLE->jump);
@@ -1497,19 +1665,19 @@ void func_0000D2A4(u32 next, u32 alt) {
 INCLUDE_ASM("nonmatchings/deci2p_kdebug", func_0000D3D4);
 
 void func_0000D5AC(Kdbg *kdbg) {
-    kdbg->dbgp->request->u.hdr.type |= 1;
+    kdbg->dbgp->request->hdr.type |= 1;
     if (kdbg->running != 0) {
-        kdbg->dbgp->request->u.hdr.result = KDBG_RESULT_RUNNING;
+        kdbg->dbgp->request->hdr.result = KDBG_RESULT_RUNNING;
     }
 }
 
 void func_0000D5E4(Kdbg *kdbg) {
-    kdbg->dbgp->request->u.hdr.type |= 1;
+    kdbg->dbgp->request->hdr.type |= 1;
 }
 
 void func_0000D5FC(Kdbg *kdbg) {
-    kdbg->dbgp->request->u.hdr.type = 0x2F;
-    kdbg->dbgp->request->u.hdr.result = KDBG_RESULT_BAD_ARG;
+    kdbg->dbgp->request->hdr.type = 0x2F;
+    kdbg->dbgp->request->hdr.result = KDBG_RESULT_BAD_ARG;
 }
 
 /* copy the reset entry to its place and start it */

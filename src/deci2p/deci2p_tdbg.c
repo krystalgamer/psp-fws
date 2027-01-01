@@ -402,9 +402,9 @@ void func_0000220C(DbgpRequest *req) {
     DbgpPacket *packet = req->packet;
 
     req->len = sizeof(DbgpHdr);
-    if (packet->u.hdr.type >= 0x94) {
-        packet->u.hdr.result = TDBG_RESULT_INVALID;
-        sceDeci2pExPanic("comming packet type 0x%02x.\n", req->packet->u.hdr.type);
+    if (packet->hdr.type >= 0x94) {
+        packet->hdr.result = TDBG_RESULT_INVALID;
+        sceDeci2pExPanic("comming packet type 0x%02x.\n", req->packet->hdr.type);
     }
 }
 
@@ -412,7 +412,7 @@ void func_00002260(DbgpRequest *req) {
     DbgpPacket *packet = req->packet;
     s32 len;
 
-    switch (packet->u.hdr.type) {
+    switch (packet->hdr.type) {
     case 0x32:
     case 0x34:
     case 0x36:
@@ -437,20 +437,20 @@ void func_00002260(DbgpRequest *req) {
     case 0x8E:
     case 0x90:
     case 0x92:
-        len = packet->u.hdr.deci2p.len;
+        len = packet->hdr.deci2p.len;
         if (len > sizeof(DbgpPacket)) {
-            sceDeci2pExPanic("type 0x%02x: packet size over(%d).\n", req->packet->u.hdr.type,
+            sceDeci2pExPanic("type 0x%02x: packet size over(%d).\n", req->packet->hdr.type,
                              len);
-            req->packet->u.hdr.type |= 1;
-            req->packet->u.hdr.result = TDBG_RESULT_TOO_LARGE;
+            req->packet->hdr.type |= 1;
+            req->packet->hdr.result = TDBG_RESULT_TOO_LARGE;
         } else {
             req->buf = (u8 *)packet + req->cnt;
             req->len = len - req->cnt;
         }
         break;
     default:
-        packet->u.hdr.result = TDBG_RESULT_INVALID;
-        sceDeci2pExPanic("tdbg ReadHandler: invalid command 0x%02x.\n", req->packet->u.hdr.type);
+        packet->hdr.result = TDBG_RESULT_INVALID;
+        sceDeci2pExPanic("tdbg ReadHandler: invalid command 0x%02x.\n", req->packet->hdr.type);
         break;
     }
 }
@@ -459,7 +459,7 @@ void func_00002324(DbgpRequest *req) {
     DbgpPacket *packet = req->packet;
     Tdbg *tdbg = req->opt;
 
-    switch (packet->u.hdr.type) {
+    switch (packet->hdr.type) {
     case 0x32:
         func_0000278C(tdbg);
         break;
@@ -533,8 +533,8 @@ void func_00002324(DbgpRequest *req) {
         func_00005064(tdbg);
         break;
     default:
-        packet->u.hdr.result = TDBG_RESULT_INVALID;
-        sceDeci2pExPanic("tdbg ReadDoneHandler: command 0x%02x buffer overflow.\n", req->packet->u.hdr.type);
+        packet->hdr.result = TDBG_RESULT_INVALID;
+        sceDeci2pExPanic("tdbg ReadDoneHandler: command 0x%02x buffer overflow.\n", req->packet->hdr.type);
         break;
     }
 }
@@ -542,7 +542,7 @@ void func_00002324(DbgpRequest *req) {
 void func_0000250C(DbgpRequest *req) {
     DbgpPacket *packet = req->packet;
 
-    req->len = packet->u.hdr.deci2p.len - req->cnt;
+    req->len = packet->hdr.deci2p.len - req->cnt;
     req->buf = (u8 *)packet + req->cnt;
 }
 
@@ -552,7 +552,7 @@ void func_0000252C(DbgpRequest *req) {
 void func_00002534(DbgpRequest *req) {
     DbgpPacket *packet = req->packet;
 
-    switch (packet->u.hdr.type) {
+    switch (packet->hdr.type) {
     case 0x33:
     case 0x35:
     case 0x37:
@@ -577,11 +577,11 @@ void func_00002534(DbgpRequest *req) {
     case 0x8F:
     case 0x91:
     case 0x93:
-        req->len = packet->u.hdr.deci2p.len;
+        req->len = packet->hdr.deci2p.len;
         break;
     default:
-        req->len = packet->u.hdr.deci2p.len;
-        packet->u.hdr.result = TDBG_RESULT_INVALID;
+        req->len = packet->hdr.deci2p.len;
+        packet->hdr.result = TDBG_RESULT_INVALID;
         break;
     }
 }
@@ -589,7 +589,7 @@ void func_00002534(DbgpRequest *req) {
 void func_00002588(Tdbg *tdbg) {
     SceUID ids[TDBG_MAX_ID];
     SceKernelThreadDebugStatus status;
-    DbgpHdr *hdr = &tdbg->dbgp->request->u.hdr;
+    DbgpHdr *hdr = &tdbg->dbgp->request->hdr;
     SceUID *out;
     u32 mask;
     s32 num;
@@ -599,7 +599,7 @@ void func_00002588(Tdbg *tdbg) {
 
     hdr->type = 0x39;
     hdr->deci2p.len = sizeof(DbgpHdr);
-    hdr = &tdbg->dbgp->request->u.hdr;
+    hdr = &tdbg->dbgp->request->hdr;
     switch (*(u32 *)(hdr + 1)) {
     case 1:
         mask = 1;
@@ -630,7 +630,7 @@ void func_00002588(Tdbg *tdbg) {
         mask = 0x3F;
         break;
     default:
-        tdbg->dbgp->request->u.hdr.result = TDBG_RESULT_BAD_ARG;
+        tdbg->dbgp->request->hdr.result = TDBG_RESULT_BAD_ARG;
         break;
     }
     ret = sceKernelGetThreadmanIdList(1, ids, TDBG_MAX_ID, &num);
@@ -642,7 +642,7 @@ void func_00002588(Tdbg *tdbg) {
         if ((status.status & mask) == 0) {
             continue;
         }
-            hdr = &tdbg->dbgp->request->u.hdr;
+            hdr = &tdbg->dbgp->request->hdr;
             *out++ = ids[i];
             hdr->deci2p.len += sizeof(SceUID);
     }
@@ -650,7 +650,7 @@ void func_00002588(Tdbg *tdbg) {
 
 void func_0000278C(Tdbg *tdbg) {
     SceKernelThreadDebugStatus status;
-    DbgpHdr *hdr = &tdbg->dbgp->request->u.hdr;
+    DbgpHdr *hdr = &tdbg->dbgp->request->hdr;
     TdbgThread *info;
     u32 *invalid;
     SceThreadContext *context;
@@ -666,13 +666,13 @@ void func_0000278C(Tdbg *tdbg) {
     case 0:
         break;
     case 0x80020197:
-        tdbg->dbgp->request->u.hdr.result = TDBG_RESULT_NOT_FOUND;
+        tdbg->dbgp->request->hdr.result = TDBG_RESULT_NOT_FOUND;
         return;
     case 0x80020198:
-        tdbg->dbgp->request->u.hdr.result = TDBG_RESULT_NOT_FOUND;
+        tdbg->dbgp->request->hdr.result = TDBG_RESULT_NOT_FOUND;
         return;
     default:
-        tdbg->dbgp->request->u.hdr.result = TDBG_RESULT_INVALID;
+        tdbg->dbgp->request->hdr.result = TDBG_RESULT_INVALID;
         return;
     }
     info = (TdbgThread *)tdbg->dbgp->request->data;
@@ -715,7 +715,7 @@ void func_0000278C(Tdbg *tdbg) {
         info->gpr[i] = context->gpr[i];
         info->fpr[i] = context->fpr[i];
     }
-    info->unk174 = g_kdbgRegs.r.fcr0;
+    info->unk174 = g_kdbgRegs.fcr0;
     info->unk178[0] = context->unk100[0];
     info->unk178[1] = context->unk100[1];
     info->unk178[2] = context->unk100[2];
@@ -762,7 +762,7 @@ void func_0000278C(Tdbg *tdbg) {
 void func_00002BB0(Tdbg *tdbg) {
     SceUID ids[TDBG_MAX_ID];
     SceKernelSemaInfo status;
-    DbgpHdr *hdr = &tdbg->dbgp->request->u.hdr;
+    DbgpHdr *hdr = &tdbg->dbgp->request->hdr;
     TdbgSema *info;
     s32 num;
     s32 ret;
@@ -777,7 +777,7 @@ void func_00002BB0(Tdbg *tdbg) {
     cnt = (ret != 0x800200D3 && ret != 0x80020064 && ret != 0x800201BB && ret != 0x800200D1) ? ret : 0;
     status.size = sizeof(status);
     if (sceKernelReferSemaStatus(info->id, &status) == 0x80020199) {
-        tdbg->dbgp->request->u.hdr.result = TDBG_RESULT_NOT_FOUND;
+        tdbg->dbgp->request->hdr.result = TDBG_RESULT_NOT_FOUND;
     } else {
         copyMemory(info->name, status.name, sizeof(info->name));
         info->attr = status.attr;
@@ -791,7 +791,7 @@ void func_00002BB0(Tdbg *tdbg) {
         for (i = 0; i < cnt; i++) {
             info->id = ids[i];
             info++;
-            reply = &tdbg->dbgp->request->u.hdr;
+            reply = &tdbg->dbgp->request->hdr;
             reply->deci2p.len += sizeof(SceUID);
         }
     }
@@ -799,7 +799,7 @@ void func_00002BB0(Tdbg *tdbg) {
 
 void func_00002D68(Tdbg *tdbg) {
     IntrHandlerInfo handler;
-    DbgpHdr *hdr = &tdbg->dbgp->request->u.hdr;
+    DbgpHdr *hdr = &tdbg->dbgp->request->hdr;
     TdbgIntrReq *req;
     TdbgIntr *info;
     s32 intr;
@@ -813,7 +813,7 @@ void func_00002D68(Tdbg *tdbg) {
     intr = req->intr;
     sub = req->sub;
     if (QueryIntrHandlerInfo(intr, sub, &handler) != 0) {
-        tdbg->dbgp->request->u.hdr.result = TDBG_RESULT_NOT_FOUND;
+        tdbg->dbgp->request->hdr.result = TDBG_RESULT_NOT_FOUND;
     } else {
         func_00002F84(intr, sub, info->name);
         info->entry = (u32)handler.entry;
@@ -834,13 +834,13 @@ void func_00002D68(Tdbg *tdbg) {
 }
 
 void func_00002E94(Tdbg *tdbg) {
-    tdbg->dbgp->request->u.hdr.type = 0x3B;
+    tdbg->dbgp->request->hdr.type = 0x3B;
     func_00005170(tdbg, 2);
 }
 
 void func_00002EC0(Tdbg *tdbg) {
     IntrHandlerInfo handler;
-    DbgpHdr *hdr = &tdbg->dbgp->request->u.hdr;
+    DbgpHdr *hdr = &tdbg->dbgp->request->hdr;
     s32 *out;
     s32 cnt = 0;
     s32 i;
@@ -855,7 +855,7 @@ void func_00002EC0(Tdbg *tdbg) {
             cnt++;
         }
     }
-    tdbg->dbgp->request->u.hdr.deci2p.len += cnt * sizeof(s32);
+    tdbg->dbgp->request->hdr.deci2p.len += cnt * sizeof(s32);
 }
 
 s32 func_00002F84(s32 intr, s32 sub, char *buf) {
@@ -1113,14 +1113,14 @@ s32 func_00002F84(s32 intr, s32 sub, char *buf) {
 }
 
 void func_000043C4(Tdbg *tdbg) {
-    tdbg->dbgp->request->u.hdr.type = 0x71;
+    tdbg->dbgp->request->hdr.type = 0x71;
     func_00005170(tdbg, 3);
 }
 
 void func_000043F0(Tdbg *tdbg) {
     SceUID ids[TDBG_MAX_ID];
     SceKernelEventFlagInfo status;
-    DbgpHdr *hdr = &tdbg->dbgp->request->u.hdr;
+    DbgpHdr *hdr = &tdbg->dbgp->request->hdr;
     TdbgEventFlag *info;
     s32 num;
     s32 ret;
@@ -1135,7 +1135,7 @@ void func_000043F0(Tdbg *tdbg) {
     cnt = (ret != 0x800200D3 && ret != 0x80020064 && ret != 0x800201BB && ret != 0x800200D1) ? ret : 0;
     status.size = sizeof(status);
     if (sceKernelReferEventFlagStatus(info->id, &status) == 0x8002019A) {
-        tdbg->dbgp->request->u.hdr.result = TDBG_RESULT_NOT_FOUND;
+        tdbg->dbgp->request->hdr.result = TDBG_RESULT_NOT_FOUND;
     } else {
         copyMemory(info->name, status.name, sizeof(info->name));
         info->attr = status.attr;
@@ -1149,21 +1149,21 @@ void func_000043F0(Tdbg *tdbg) {
         for (i = 0; i < cnt; i++) {
             info->id = ids[i];
             info++;
-            reply = &tdbg->dbgp->request->u.hdr;
+            reply = &tdbg->dbgp->request->hdr;
             reply->deci2p.len += sizeof(SceUID);
         }
     }
 }
 
 void func_000045A4(Tdbg *tdbg) {
-    tdbg->dbgp->request->u.hdr.type = 0x75;
+    tdbg->dbgp->request->hdr.type = 0x75;
     func_00005170(tdbg, 4);
 }
 
 void func_000045D0(Tdbg *tdbg) {
     SceUID ids[TDBG_MAX_ID];
     SceKernelMbxInfo status;
-    DbgpHdr *hdr = &tdbg->dbgp->request->u.hdr;
+    DbgpHdr *hdr = &tdbg->dbgp->request->hdr;
     TdbgMbx *info;
     s32 num;
     s32 ret;
@@ -1178,7 +1178,7 @@ void func_000045D0(Tdbg *tdbg) {
     cnt = (ret != 0x800200D3 && ret != 0x80020064 && ret != 0x800201BB && ret != 0x800200D1) ? ret : 0;
     status.size = sizeof(status);
     if (sceKernelReferMbxStatus(info->id, &status) == 0x8002019B) {
-        tdbg->dbgp->request->u.hdr.result = TDBG_RESULT_NOT_FOUND;
+        tdbg->dbgp->request->hdr.result = TDBG_RESULT_NOT_FOUND;
     } else {
         copyMemory(info->name, status.name, sizeof(info->name));
         info->attr = status.attr;
@@ -1191,21 +1191,21 @@ void func_000045D0(Tdbg *tdbg) {
         for (i = 0; i < cnt; i++) {
             info->id = ids[i];
             info++;
-            reply = &tdbg->dbgp->request->u.hdr;
+            reply = &tdbg->dbgp->request->hdr;
             reply->deci2p.len += sizeof(SceUID);
         }
     }
 }
 
 void func_0000477C(Tdbg *tdbg) {
-    tdbg->dbgp->request->u.hdr.type = 0x79;
+    tdbg->dbgp->request->hdr.type = 0x79;
     func_00005170(tdbg, 5);
 }
 
 void func_000047A8(Tdbg *tdbg) {
     SceUID ids[TDBG_MAX_ID];
     SceKernelVplInfo status;
-    DbgpHdr *hdr = &tdbg->dbgp->request->u.hdr;
+    DbgpHdr *hdr = &tdbg->dbgp->request->hdr;
     TdbgVpl *info;
     s32 num;
     s32 ret;
@@ -1220,7 +1220,7 @@ void func_000047A8(Tdbg *tdbg) {
     cnt = (ret != 0x800200D3 && ret != 0x80020064 && ret != 0x800201BB && ret != 0x800200D1) ? ret : 0;
     status.size = sizeof(status);
     if (sceKernelReferVplStatus(info->id, &status) == 0x8002019C) {
-        tdbg->dbgp->request->u.hdr.result = TDBG_RESULT_NOT_FOUND;
+        tdbg->dbgp->request->hdr.result = TDBG_RESULT_NOT_FOUND;
     } else {
         copyMemory(info->name, status.name, sizeof(info->name));
         info->attr = status.attr;
@@ -1234,21 +1234,21 @@ void func_000047A8(Tdbg *tdbg) {
         for (i = 0; i < cnt; i++) {
             info->id = ids[i];
             info++;
-            reply = &tdbg->dbgp->request->u.hdr;
+            reply = &tdbg->dbgp->request->hdr;
             reply->deci2p.len += sizeof(SceUID);
         }
     }
 }
 
 void func_0000495C(Tdbg *tdbg) {
-    tdbg->dbgp->request->u.hdr.type = 0x7D;
+    tdbg->dbgp->request->hdr.type = 0x7D;
     func_00005170(tdbg, 6);
 }
 
 void func_00004988(Tdbg *tdbg) {
     SceUID ids[TDBG_MAX_ID];
     SceKernelFplInfo status;
-    DbgpHdr *hdr = &tdbg->dbgp->request->u.hdr;
+    DbgpHdr *hdr = &tdbg->dbgp->request->hdr;
     TdbgFpl *info;
     s32 num;
     s32 ret;
@@ -1263,7 +1263,7 @@ void func_00004988(Tdbg *tdbg) {
     cnt = (ret != 0x800200D3 && ret != 0x80020064 && ret != 0x800201BB && ret != 0x800200D1) ? ret : 0;
     status.size = sizeof(status);
     if (sceKernelReferFplStatus(info->id, &status) == 0x8002019D) {
-        tdbg->dbgp->request->u.hdr.result = TDBG_RESULT_NOT_FOUND;
+        tdbg->dbgp->request->hdr.result = TDBG_RESULT_NOT_FOUND;
     } else {
         copyMemory(info->name, status.name, sizeof(info->name));
         info->attr = status.attr;
@@ -1278,21 +1278,21 @@ void func_00004988(Tdbg *tdbg) {
         for (i = 0; i < cnt; i++) {
             info->id = ids[i];
             info++;
-            reply = &tdbg->dbgp->request->u.hdr;
+            reply = &tdbg->dbgp->request->hdr;
             reply->deci2p.len += sizeof(SceUID);
         }
     }
 }
 
 void func_00004B44(Tdbg *tdbg) {
-    tdbg->dbgp->request->u.hdr.type = 0x81;
+    tdbg->dbgp->request->hdr.type = 0x81;
     func_00005170(tdbg, 7);
 }
 
 void func_00004B70(Tdbg *tdbg) {
     SceUID ids[TDBG_MAX_ID];
     SceKernelMppInfo status;
-    DbgpHdr *hdr = &tdbg->dbgp->request->u.hdr;
+    DbgpHdr *hdr = &tdbg->dbgp->request->hdr;
     TdbgMpp *info;
     s32 num;
     s32 ret;
@@ -1307,7 +1307,7 @@ void func_00004B70(Tdbg *tdbg) {
     cnt = (ret != 0x800200D3 && ret != 0x80020064 && ret != 0x800201BB && ret != 0x800200D1) ? ret : 0;
     status.size = sizeof(status);
     if (sceKernelReferMsgPipeStatus(info->id, &status) == 0x8002019E) {
-        tdbg->dbgp->request->u.hdr.result = TDBG_RESULT_NOT_FOUND;
+        tdbg->dbgp->request->hdr.result = TDBG_RESULT_NOT_FOUND;
     } else {
         copyMemory(info->name, status.name, sizeof(info->name));
         info->attr = status.attr;
@@ -1322,20 +1322,20 @@ void func_00004B70(Tdbg *tdbg) {
         for (i = 0; i < cnt; i++) {
             info->id = ids[i];
             info++;
-            reply = &tdbg->dbgp->request->u.hdr;
+            reply = &tdbg->dbgp->request->hdr;
             reply->deci2p.len += sizeof(SceUID);
         }
     }
 }
 
 void func_00004D2C(Tdbg *tdbg) {
-    tdbg->dbgp->request->u.hdr.type = 0x85;
+    tdbg->dbgp->request->hdr.type = 0x85;
     func_00005170(tdbg, 8);
 }
 
 void func_00004D58(Tdbg *tdbg) {
     SceKernelCallbackInfo status;
-    DbgpHdr *hdr = &tdbg->dbgp->request->u.hdr;
+    DbgpHdr *hdr = &tdbg->dbgp->request->hdr;
     TdbgCallback *info;
 
     hdr->type = 0x87;
@@ -1343,7 +1343,7 @@ void func_00004D58(Tdbg *tdbg) {
     info = (TdbgCallback *)tdbg->dbgp->request->data;
     status.size = sizeof(status);
     if (sceKernelReferCallbackStatus(info->id, &status) == 0x800201A1) {
-        tdbg->dbgp->request->u.hdr.result = TDBG_RESULT_NOT_FOUND;
+        tdbg->dbgp->request->hdr.result = TDBG_RESULT_NOT_FOUND;
     } else {
         copyMemory(info->name, status.name, sizeof(info->name));
         info->threadId = status.threadId;
@@ -1355,13 +1355,13 @@ void func_00004D58(Tdbg *tdbg) {
 }
 
 void func_00004E50(Tdbg *tdbg) {
-    tdbg->dbgp->request->u.hdr.type = 0x89;
+    tdbg->dbgp->request->hdr.type = 0x89;
     func_00005170(tdbg, 9);
 }
 
 void func_00004E7C(Tdbg *tdbg) {
     SceKernelThreadEventHandlerInfo status;
-    DbgpHdr *hdr = &tdbg->dbgp->request->u.hdr;
+    DbgpHdr *hdr = &tdbg->dbgp->request->hdr;
     TdbgThreadEventHandler *info;
 
     hdr->type = 0x8B;
@@ -1369,7 +1369,7 @@ void func_00004E7C(Tdbg *tdbg) {
     info = (TdbgThreadEventHandler *)tdbg->dbgp->request->data;
     status.size = sizeof(status);
     if (sceKernelReferThreadEventHandlerStatus(info->id, &status) == 0x800201A0) {
-        tdbg->dbgp->request->u.hdr.result = TDBG_RESULT_NOT_FOUND;
+        tdbg->dbgp->request->hdr.result = TDBG_RESULT_NOT_FOUND;
     } else {
         copyMemory(info->name, status.name, sizeof(info->name));
         info->threadId = status.threadId;
@@ -1380,13 +1380,13 @@ void func_00004E7C(Tdbg *tdbg) {
 }
 
 void func_00004F6C(Tdbg *tdbg) {
-    tdbg->dbgp->request->u.hdr.type = 0x8D;
+    tdbg->dbgp->request->hdr.type = 0x8D;
     func_00005170(tdbg, 10);
 }
 
 void func_00004F98(Tdbg *tdbg) {
     SceKernelAlarmInfo status;
-    DbgpHdr *hdr = &tdbg->dbgp->request->u.hdr;
+    DbgpHdr *hdr = &tdbg->dbgp->request->hdr;
     TdbgAlarm *info;
 
     hdr->type = 0x8F;
@@ -1394,7 +1394,7 @@ void func_00004F98(Tdbg *tdbg) {
     info = (TdbgAlarm *)tdbg->dbgp->request->data;
     status.size = sizeof(status);
     if (sceKernelReferAlarmStatus(info->id, &status) == 0x8002019F) {
-        tdbg->dbgp->request->u.hdr.result = TDBG_RESULT_NOT_FOUND;
+        tdbg->dbgp->request->hdr.result = TDBG_RESULT_NOT_FOUND;
     } else {
         info->schedule.low = status.schedule.low;
         info->schedule.hi = status.schedule.hi;
@@ -1404,7 +1404,7 @@ void func_00004F98(Tdbg *tdbg) {
 }
 
 void func_00005038(Tdbg *tdbg) {
-    tdbg->dbgp->request->u.hdr.type = 0x91;
+    tdbg->dbgp->request->hdr.type = 0x91;
     func_00005170(tdbg, 11);
 }
 
@@ -1419,10 +1419,10 @@ void func_00005170(Tdbg *tdbg, s32 type) {
     s32 cnt;
     s32 i;
 
-    tdbg->dbgp->request->u.hdr.deci2p.len = sizeof(DbgpHdr);
+    tdbg->dbgp->request->hdr.deci2p.len = sizeof(DbgpHdr);
     ret = sceKernelGetThreadmanIdList(type, ids, TDBG_MAX_ID, &num);
     cnt = (ret != 0x800200D3 && ret != 0x80020064 && ret != 0x800201BB && ret != 0x800200D1) ? ret : 0;
-    hdr = &tdbg->dbgp->request->u.hdr;
+    hdr = &tdbg->dbgp->request->hdr;
     out = (SceUID *)tdbg->dbgp->request->data;
     if (cnt > TDBG_MAX_ID) {
         cnt = TDBG_MAX_ID;

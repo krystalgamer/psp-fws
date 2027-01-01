@@ -21,8 +21,8 @@ s32 func_0000017C(void) {
     }
     clearMemory(g_dbgpPackets, sizeof(g_dbgpPackets));
     for (i = 0; i < 3; i++) {
-        g_dbgpPackets[i].u.next = g_dbgp.free;
-        g_dbgp.free = &g_dbgpPackets[i];
+        ((DbgpFree *)&g_dbgpPackets[i])->next = g_dbgp.free;
+        g_dbgp.free = (DbgpFree *)&g_dbgpPackets[i];
     }
     func_0000ACF0(&g_dbgp);
     func_00002184(&g_dbgp);
@@ -72,9 +72,9 @@ void func_00000388(Dbgp *dbgp) {
     s32 len;
 
     if (dbgp->recvPacket == NULL) {
-        packet = dbgp->free;
+        packet = (DbgpPacket *)dbgp->free;
         dbgp->recvCnt = 0;
-        dbgp->free = packet->u.next;
+        dbgp->free = ((DbgpFree *)packet)->next;
         dbgp->recvPacket = packet;
         if (dbgp->free == NULL) {
             sceDeci2pExRecvSuspend(dbgp->sock);
@@ -86,7 +86,7 @@ void func_00000388(Dbgp *dbgp) {
         len = sizeof(DbgpHdr) - dbgp->recvCnt;
         dbgp->error = 0;
     } else {
-        group = &g_dbgpGroups[packet->u.hdr.group];
+        group = &g_dbgpGroups[packet->hdr.group];
         req.cnt = dbgp->recvCnt;
         req.opt = group->opt;
         req.packet = packet;
@@ -97,7 +97,7 @@ void func_00000388(Dbgp *dbgp) {
         if (dbgp->recvCnt < dbgp->recvLen) {
             buf = (u8 *)dbgp->recvPacket + dbgp->recvCnt;
             len = dbgp->recvLen - dbgp->recvCnt;
-        } else if (dbgp->recvPacket->u.hdr.result) {
+        } else if (dbgp->recvPacket->hdr.result) {
             buf = NULL;
         } else {
             req.buf = NULL;
@@ -135,17 +135,17 @@ void func_00000540(Dbgp *dbgp) {
         sceDeci2pExPanic("DBGP ReadDoneHandler: buffer overflow.\n");
         packet = dbgp->recvPacket;
         dbgp->recvPacket = NULL;
-        packet->u.next = dbgp->free;
-        dbgp->free = packet;
+        ((DbgpFree *)packet)->next = dbgp->free;
+        dbgp->free = (DbgpFree *)packet;
         return;
     }
     dbgp->request = dbgp->recvPacket;
     dbgp->recvPacket = NULL;
-    dst = dbgp->request->u.hdr.deci2p.dst;
-    dbgp->request->u.hdr.deci2p.dst = dbgp->request->u.hdr.deci2p.src;
-    dbgp->request->u.hdr.deci2p.src = dst;
-    if (dbgp->request->u.hdr.result == 0) {
-        group = &g_dbgpGroups[dbgp->request->u.hdr.group];
+    dst = dbgp->request->hdr.deci2p.dst;
+    dbgp->request->hdr.deci2p.dst = dbgp->request->hdr.deci2p.src;
+    dbgp->request->hdr.deci2p.src = dst;
+    if (dbgp->request->hdr.result == 0) {
+        group = &g_dbgpGroups[dbgp->request->hdr.group];
         req.opt = group->opt;
         req.cnt = dbgp->recvCnt;
         req.packet = dbgp->request;
@@ -164,7 +164,7 @@ void func_00000614(Dbgp *dbgp) {
     if (dbgp->sendCnt < dbgp->sendLen) {
         ret = sceDeci2pExSend(dbgp->sock, (u8 *)dbgp->sendPacket + dbgp->sendCnt, dbgp->sendLen - dbgp->sendCnt);
     } else {
-        group = &g_dbgpGroups[dbgp->sendPacket->u.hdr.group];
+        group = &g_dbgpGroups[dbgp->sendPacket->hdr.group];
         req.opt = group->opt;
         req.cnt = dbgp->sendCnt;
         req.packet = dbgp->sendPacket;
@@ -184,15 +184,15 @@ void func_000006DC(Dbgp *dbgp) {
     DbgpGroup *group;
     DbgpPacket *packet;
 
-    group = &g_dbgpGroups[dbgp->sendPacket->u.hdr.group];
+    group = &g_dbgpGroups[dbgp->sendPacket->hdr.group];
     req.opt = group->opt;
     req.cnt = dbgp->sendCnt;
     req.packet = dbgp->sendPacket;
     group->writeDone(&req);
     packet = dbgp->sendPacket;
     dbgp->sendPacket = NULL;
-    packet->u.next = dbgp->free;
-    dbgp->free = packet;
+    ((DbgpFree *)packet)->next = dbgp->free;
+    dbgp->free = (DbgpFree *)packet;
     func_00000758(dbgp);
 }
 
@@ -206,12 +206,12 @@ void func_00000758(Dbgp *dbgp) {
     dbgp->sendPacket = dbgp->request;
     dbgp->request = NULL;
     dbgp->sendCnt = 0;
-    group = &g_dbgpGroups[dbgp->sendPacket->u.hdr.group];
+    group = &g_dbgpGroups[dbgp->sendPacket->hdr.group];
     req.opt = group->opt;
     req.packet = dbgp->sendPacket;
     group->writeStart(&req);
     dbgp->sendLen = req.len;
-    sceDeci2pExReqSend(dbgp->sock, dbgp->sendPacket->u.hdr.deci2p.dst);
+    sceDeci2pExReqSend(dbgp->sock, dbgp->sendPacket->hdr.deci2p.dst);
     if (dbgp->recvPacket != NULL) {
         sceDeci2pExRecvUnSuspend(dbgp->sock);
     }

@@ -147,7 +147,7 @@ typedef struct HostStat {
     HostTime ctime;
     HostTime atime;
     HostTime mtime;
-    s32 sizeHigh;
+    u32 sizeHigh;
     u32 private[6];
 } HostStat;
 
@@ -745,7 +745,38 @@ void func_00010D68(HostStat *dst, SceIoStat *src) {
     dst->private[5] = src->st_private[5];
 }
 
-INCLUDE_ASM("nonmatchings/deci2p_file", func_00010E90);
+void func_00010E90(SceIoStat *dst, HostStat *src) {
+    dst->st_mode = src->mode;
+    dst->st_attr = src->attr;
+    dst->st_size = ((s64)src->sizeHigh << 32) | src->sizeLow;
+    dst->st_ctime.year = src->ctime.yearLow | (src->ctime.yearHigh << 8);
+    dst->st_ctime.month = src->ctime.month;
+    dst->st_ctime.day = src->ctime.day;
+    dst->st_ctime.hour = src->ctime.hour;
+    dst->st_ctime.minute = src->ctime.minute;
+    dst->st_ctime.second = src->ctime.second;
+    dst->st_ctime.microsecond = src->ctime.unk00;
+    dst->st_atime.year = src->atime.yearLow | (src->atime.yearHigh << 8);
+    dst->st_atime.month = src->atime.month;
+    dst->st_atime.day = src->atime.day;
+    dst->st_atime.hour = src->atime.hour;
+    dst->st_atime.minute = src->atime.minute;
+    dst->st_atime.second = src->atime.second;
+    dst->st_atime.microsecond = src->atime.unk00;
+    dst->st_mtime.year = src->mtime.yearLow | (src->mtime.yearHigh << 8);
+    dst->st_mtime.month = src->mtime.month;
+    dst->st_mtime.day = src->mtime.day;
+    dst->st_mtime.hour = src->mtime.hour;
+    dst->st_mtime.minute = src->mtime.minute;
+    dst->st_mtime.second = src->mtime.second;
+    dst->st_mtime.microsecond = src->mtime.unk00;
+    dst->st_private[0] = src->private[0];
+    dst->st_private[1] = src->private[1];
+    dst->st_private[2] = src->private[2];
+    dst->st_private[3] = src->private[3];
+    dst->st_private[4] = src->private[4];
+    dst->st_private[5] = src->private[5];
+}
 
 /* error for the caller of an error of the host */
 s32 func_00010FC4(s32 error) {
