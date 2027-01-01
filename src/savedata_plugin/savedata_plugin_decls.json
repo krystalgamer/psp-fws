@@ -412,7 +412,7 @@
     "func_0000D7B8": "void func_0000D7B8(M2C_UNK **arg0);",
     "func_0000D7C8": "void func_0000D7C8(M2C_UNK **arg0);",
     "func_0000D7F0": "void func_0000D7F0();",
-    "func_0000D850": "s32 func_0000D850(s32 arg0);",
+    "func_0000D850": "void func_0000D850(s32 arg0);",
     "func_0000D8E8": "s32 func_0000D8E8(s32 arg0);",
     "func_0000D924": "void func_0000D924(M2C_UNK **arg0);",
     "func_0000D960": "void func_0000D960(M2C_UNK **arg0);",

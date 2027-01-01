@@ -234,13 +234,6 @@ s32 Obj493F8::ParseHeader(s32 *err) {
     return 1;
 }
 
-#if FW_VERSION >= 152
-INCLUDE_ASM("nonmatchings/music_plugin_00049000", func_00049504);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00049000", func_00049504);
-#endif
 #endif
 
 #if FW_VERSION < 201
@@ -253,9 +246,7 @@ struct S_49504 {
 };
 extern "C" s32 func_000493F8(Obj493F8 *, s32 *);
 extern "C" s32 func_000495C4(struct Self495C4 *, const char *, s32 *);
-#endif
 
-#if FW_VERSION < 150
 s32 S_49504::Method_49504(s32 a1, s32 *err) {
     if (this->w14 == 0 || this->p18 == 0) {
         *err = -1;
@@ -267,7 +258,13 @@ s32 S_49504::Method_49504(s32 a1, s32 *err) {
         }
     }
     s32 old = this->w10;
+#if FW_VERSION >= 150
+    s32 *start = (s32 *) func_000499E4((s32) this->p18);
+    s32 *size = (s32 *) func_000499DC((s32) this->p18);
+    this->w10 = *start + *size + 10;
+#else
     this->w10 = *(s32 *) func_000499DC((s32) this->p18) + 10;
+#endif
     if (func_000495C4((Self495C4 *)this, (const char *)a1, err) != 0) {
         return 1;
     }

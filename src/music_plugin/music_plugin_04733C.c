@@ -267,6 +267,9 @@ void func_00047928(MusicDec477E0 *a0, s32 a1, s32 a2) {
     func_00047A00((Oma47C28 *)a0, a0->unk8068 - 1, (FrameOut47A00 *)a1, (s32 *)a2);
 }
 
+/* 8-byte header (offset-to-top, RTTI) of the vtable at D_0005FCC0 */
+extern const u32 D_0005FCC0_vtbl_hdr[2] = { 0, 0 };
+
 INCLUDE_RODATA("nonmatchings/music_plugin_04733C", D_0005FCC0);
 
 /* read an ID3v2 "syncsafe" integer: four bytes of seven bits each */

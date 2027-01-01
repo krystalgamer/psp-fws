@@ -698,7 +698,7 @@ extern "C" s32 func_0001BE08(MusicMainObj *, s32, s32, s32, s32, s32);
 extern "C" s32 func_0001CCB0(MusicMainObj *, s32 *);
 #else
 extern "C" s32 func_0001C518(MusicMainObj *, s32, s32, s32, s32, s32, s32);
-extern "C" s32 func_0001D718(MusicMainObj *, s32 *, s32 *);
+extern "C" s32 func_0001CCB0(MusicMainObj *, s32 *, s32 *);
 #endif
 
 /* play the next group; 0x80040A07 at the last one unless the list repeats */
@@ -708,7 +708,7 @@ extern "C" s32 func_0001CF84(MusicMainObj *arg0) {
     s32 end = func_0001CCB0(arg0, &group);
 #else
     s32 track;
-    s32 end = func_0001D718(arg0, &group, &track);
+    s32 end = func_0001CCB0(arg0, &group, &track);
 #endif
     if (((func_0001C7B4((MusicPlayerObj *) arg0) ^ 1) & 1) && end != 0) {
         return 0x80040A07;
@@ -731,7 +731,7 @@ extern "C" s32 func_0001BE08(MusicMainObj *, s32, s32, s32, s32, s32);
 extern "C" s32 func_0001CD80(MusicMainObj *, s32 *);
 #else
 extern "C" s32 func_0001C518(MusicMainObj *, s32, s32, s32, s32, s32, s32);
-extern "C" s32 func_0001D84C(MusicMainObj *, s32 *, s32 *);
+extern "C" s32 func_0001CD80(MusicMainObj *, s32 *, s32 *);
 #endif
 
 /* play the previous group; 0x80040A08 at the first one unless the list repeats */
@@ -741,7 +741,7 @@ extern "C" s32 func_0001D054(MusicMainObj *arg0) {
     s32 end = func_0001CD80(arg0, &group);
 #else
     s32 track;
-    s32 end = func_0001D84C(arg0, &group, &track);
+    s32 end = func_0001CD80(arg0, &group, &track);
 #endif
     if (((func_0001C7B4((MusicPlayerObj *) arg0) ^ 1) & 1) && end != 0) {
         return 0x80040A08;
