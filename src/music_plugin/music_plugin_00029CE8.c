@@ -261,6 +261,14 @@ extern "C" s32 func_0002A308(void) {
 }
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+struct Ev15488 {
+    u8 pad[0x10];
+    float f10;
+};
+extern "C" void scePaf_DDA68BE8(void *, s32, f32, f32, s32, void *, void *);
+#endif
+
 #if FW_VERSION == 152
 s32 func_0002A308(void) {
     s32 temp_v0;
@@ -763,7 +771,44 @@ Class_0005CDA0::Class_0005CDA0(paf::PhWidget *parent, paf::PhAppear *appear)
 Class_0005CDA0::~Class_0005CDA0() {
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002C42C);
+extern "C" void func_0002CD08(Class_0005CDA0 *, Ev15488 *, s32, paf::PhLabelText *);
+
+void Class_0005CDA0::Method_14D7C() {
+    if (this->unk330 != 0) {
+        paf::PhLabelText *l1 = this->unk338;
+        if (((*(u32 *) &l1->handlerData[8] >> 12) & 1) == 0) {
+            paf::PhLabelText *l2 = this->unk33C;
+            if (((*(u32 *) &l2->handlerData[8] >> 12) & 1) == 0) {
+                l1->SetAnim(0x1000002, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+                this->unk33C->SetAnim(0x1000002, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+                if (this->unk338->GetTextWidth() > 398.0f &&
+                    this->unk33C->GetTextWidth() > 339.0f) {
+                    this->unk338->vfunc74(0x2C, vec4(0.0f, -2.5f, 0.0f, 1.0f));
+                    this->unk33C->vfunc74(0x2C, vec4(0.0f, -2.5f, 0.0f, 1.0f));
+                    this->unk334 = this->unk338->GetTextWidth();
+                    if (this->unk334 < this->unk33C->GetTextWidth()) {
+                        this->unk334 = this->unk33C->GetTextWidth();
+                    }
+                    f32 dur = this->unk334 * 20.0f;
+                    scePaf_DDA68BE8(this, 0x100000A, dur, 500.0f, 0, (void *) func_0002CD08, this->unk338);
+                    scePaf_DDA68BE8(this, 0x100000B, dur, 500.0f, 0, (void *) func_0002CD08, this->unk33C);
+                } else if (this->unk338->GetTextWidth() > 398.0f) {
+                    this->unk338->vfunc74(0x2C, vec4(0.0f, -2.5f, 0.0f, 1.0f));
+                    f32 w = this->unk338->GetTextWidth();
+                    this->unk334 = w;
+                    scePaf_DDA68BE8(this, 0x100000A, w * 20.0f, 500.0f, 0, (void *) func_0002CD08, this->unk338);
+                } else if (this->unk33C->GetTextWidth() > 339.0f) {
+                    this->unk33C->vfunc74(0x2C, vec4(0.0f, -2.5f, 0.0f, 1.0f));
+                    f32 w = this->unk33C->GetTextWidth();
+                    this->unk334 = w;
+                    scePaf_DDA68BE8(this, 0x100000B, w * 20.0f, 500.0f, 0, (void *) func_0002CD08, this->unk33C);
+                }
+                this->unk330 = 0;
+            }
+        }
+    }
+    this->paf::PhWidget::UpdateState();
+}
 
 int Class_0005CDA0::SetStyle(int id, int style, bool value) {
     switch (id) {
@@ -812,7 +857,17 @@ extern "C" void func_0002CCC8(Class_0005CDA0 *arg0, s32 arg1) {
     arg0->unk33C->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002CD08);
+extern "C" void func_0002CD08(Class_0005CDA0 *a0, Ev15488 *a1, s32 a2, paf::PhLabelText *lbl) {
+    float t = a1->f10;
+    if (t < 1.0f) {
+        lbl->SetColumnOffset(a0->unk334 * t);
+    } else {
+        lbl->vfunc74(0x2C, vec4(2.0f, -2.5f, 0.0f, 1.0f));
+        lbl->SetColumnOffset(0.0f);
+        lbl->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+        lbl->SetAnim(0x1000002, 200.0f, 200.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    }
+}
 
 s32 func_0002CE18(MusicMainObj *arg0) {
     return arg0->unk1D4;
@@ -894,7 +949,44 @@ Class_0005CDA0::Class_0005CDA0(paf::PhWidget *parent, paf::PhAppear *appear)
 Class_0005CDA0::~Class_0005CDA0() {
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002C6A0);
+extern "C" void func_0002CFB0(Class_0005CDA0 *, Ev15488 *, s32, paf::PhLabelText *);
+
+void Class_0005CDA0::Method_14D7C() {
+    if (this->unk330 != 0) {
+        paf::PhLabelText *l1 = this->unk338;
+        if (((*(u32 *) &l1->handlerData[8] >> 12) & 1) == 0) {
+            paf::PhLabelText *l2 = this->unk33C;
+            if (((*(u32 *) &l2->handlerData[8] >> 12) & 1) == 0) {
+                l1->SetAnim(0x1000002, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+                this->unk33C->SetAnim(0x1000002, 200.0f, 0.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+                if (this->unk338->GetTextWidth() > 398.0f &&
+                    this->unk33C->GetTextWidth() > 339.0f) {
+                    this->unk338->vfunc74(0x2C, vec4(0.0f, -2.5f, 0.0f, 1.0f));
+                    this->unk33C->vfunc74(0x2C, vec4(0.0f, -2.5f, 0.0f, 1.0f));
+                    this->unk334 = this->unk338->GetTextWidth();
+                    if (this->unk334 < this->unk33C->GetTextWidth()) {
+                        this->unk334 = this->unk33C->GetTextWidth();
+                    }
+                    f32 dur = this->unk334 * 20.0f;
+                    scePaf_DDA68BE8(this, 0x100000A, dur, 500.0f, 0, (void *) func_0002CFB0, this->unk338);
+                    scePaf_DDA68BE8(this, 0x100000B, dur, 500.0f, 0, (void *) func_0002CFB0, this->unk33C);
+                } else if (this->unk338->GetTextWidth() > 398.0f) {
+                    this->unk338->vfunc74(0x2C, vec4(0.0f, -2.5f, 0.0f, 1.0f));
+                    f32 w = this->unk338->GetTextWidth();
+                    this->unk334 = w;
+                    scePaf_DDA68BE8(this, 0x100000A, w * 20.0f, 500.0f, 0, (void *) func_0002CFB0, this->unk338);
+                } else if (this->unk33C->GetTextWidth() > 339.0f) {
+                    this->unk33C->vfunc74(0x2C, vec4(0.0f, -2.5f, 0.0f, 1.0f));
+                    f32 w = this->unk33C->GetTextWidth();
+                    this->unk334 = w;
+                    scePaf_DDA68BE8(this, 0x100000B, w * 20.0f, 500.0f, 0, (void *) func_0002CFB0, this->unk33C);
+                }
+                this->unk330 = 0;
+            }
+        }
+    }
+    this->paf::PhWidget::UpdateState();
+}
 
 int Class_0005CDA0::SetStyle(int id, int style, bool value) {
     switch (id) {
@@ -943,7 +1035,17 @@ extern "C" void func_0002CF70(Class_0005CDA0 *arg0, s32 arg1) {
     arg0->unk33C->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002CFB0);
+extern "C" void func_0002CFB0(Class_0005CDA0 *a0, Ev15488 *a1, s32 a2, paf::PhLabelText *lbl) {
+    float t = a1->f10;
+    if (t < 1.0f) {
+        lbl->SetColumnOffset(a0->unk334 * t);
+    } else {
+        lbl->vfunc74(0x2C, vec4(2.0f, -2.5f, 0.0f, 1.0f));
+        lbl->SetColumnOffset(0.0f);
+        lbl->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+        lbl->SetAnim(0x1000002, 200.0f, 200.0f, 0, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    }
+}
 
 s32 func_00015560(MusicMainObj *arg0) {
     return arg0->unk1D4;
