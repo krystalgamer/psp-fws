@@ -1035,31 +1035,9 @@ s32 func_000296D0(Obj2A8E4 *arg0) {
 #endif
 
 #if FW_VERSION < 201
-struct Obj34D10 {
-    void *mp4;
-    u32 timescale4;
-    u32 duration8;
-    u8 padC[0xC];
-    u32 vidSamples18;
-    void *vidTrack1C;
-    u32 vidTimescale20;
-    u8 pad24[0x2A];
-    u16 width4E;
-    u16 height50;
-    u8 pad52[2];
-    u32 vidW54;
-    u32 vidW58;
-    u8 pad5C[4];
-    u32 audSamples60;
-    void *audTrack64;
-    u32 audTimescale68;
-    u8 pad6C[0x1C];
-    u16 audCh88;
-    u8 pad8A[2];
-    u32 audRate8C;
-    u8 vos90[0x100];
-    u32 vosLen190;
-    s32 state194;
+struct Obj2E84C;
+extern "C" s32 func_0002E84C(Obj2E84C *o);
+struct Obj34D10 : public MsvReadState {
     s32 Method_34D10();
 };
 
@@ -1114,25 +1092,25 @@ s32 Obj34D10::Method_34D10() {
     if (this == 0) {
         return 1;
     }
-    if (this->state194 < 0) {
+    if (this->fd < 0) {
         return 1;
     }
-    if (func_0002C2CC((VideoStateObj *)(this->mp4), (s32)&tmp190, 2) != 0) {
+    if (func_0002C2CC((VideoStateObj *)(this->mode.f0), (s32)&tmp190, 2) != 0) {
         return 1;
     }
-    if (func_0002C154((s32 *)this->mp4) != 0) {
+    if (func_0002C154((s32 *)this->mode.f0) != 0) {
         return 1;
     }
-    if (func_0002C3E4((s32 *)this->mp4, (s32 *)&this->timescale4) != 0) {
+    if (func_0002C3E4((s32 *)this->mode.f0, (s32 *)&this->mode.f4) != 0) {
         return 1;
     }
-    if (func_0002C41C((s32 *)this->mp4, (s32)&rawDur) != 0) {
+    if (func_0002C41C((s32 *)this->mode.f0, (s32)&rawDur) != 0) {
         return 1;
     }
-    if (func_00038A08(rawDur, this->timescale4, 90000, (s32)&this->duration8) != 0) {
+    if (func_00038A08(rawDur, this->mode.f4, 90000, (s32)&this->mode.f8) != 0) {
         return 1;
     }
-    if (func_0002C454((void **)this->mp4, numTracks) != 0) {
+    if (func_0002C454((void **)this->mode.f0, numTracks) != 0) {
         return 1;
     }
 
@@ -1141,7 +1119,7 @@ s32 Obj34D10::Method_34D10() {
     hasAud = 0;
     hasVid = 0;
     for (u16 idx = 1; idx <= numTracks[0]; idx++) {
-        if (func_00039508(this->mp4, idx, &track) != 0) {
+        if (func_00039508(this->mode.f0, idx, &track) != 0) {
             return 1;
         }
         if (func_0002C85C((MsvFile3BAD0 *)track, &sampleCount, &tmp1A0, 5) != 0) {
@@ -1161,39 +1139,56 @@ s32 Obj34D10::Method_34D10() {
                 return 5;
             }
             hasVid = 1;
-            this->vidTrack1C = track;
+            this->video.table = track;
             if (func_0002C500((struct Track3B020 *)track, &trackInfo) != 0) {
                 return 1;
             }
             if (trackInfo.w8 != 1) {
                 return 5;
             }
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            if (func_00038A08(trackInfo.w4, this->mode.f4, 90000, (s32)&this->video.unk08_103) != 0) {
+                return 1;
+            }
+#endif
             if (func_0002C754((s32)stsd, (s32)&vidDesc) != 0) {
                 return 1;
             }
             if (vidDesc.codec0 != 0x6D703476) {
                 return 5;
             }
-            this->width4E = vidDesc.width8;
-            this->vidW54 = vidDesc.wC;
-            this->height50 = vidDesc.heightA;
-            this->vidW58 = vidDesc.w10;
+            this->video.width = vidDesc.width8;
+            this->video.w3C = vidDesc.wC;
+            this->video.height = vidDesc.heightA;
+            this->video.w40 = vidDesc.w10;
             if (func_0002C804((s32)vidDesc.esds4, (s32)&esdsFlag) != 0) {
                 return 1;
             }
             if (esdsFlag != 0) {
                 return 5;
             }
-            if (((s32 (*)(void *, u32 *))func_0002C6FC)(this->vidTrack1C, &descCount) != 0) {
+            if (((s32 (*)(void *, u32 *))func_0002C6FC)(this->video.table, &descCount) != 0) {
                 return 1;
             }
             if (descCount >= 2) {
                 return 5;
             }
-            if (((s32 (*)(void *, u32 *))func_0002C6A4)(this->vidTrack1C, &this->vidTimescale20) != 0) {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            s32 err = ((s32 (*)(void *, u32 *))func_0002C6A4)(this->video.table, &this->video.last);
+#if FW_VERSION == 103
+            D_00080388 = this->video.last;
+#else
+            D_00081288 = this->video.last;
+#endif
+            if (err != 0) {
                 return 1;
             }
-            if (func_0002C620((s32)this->vidTrack1C, (s32 *)&this->vidSamples18) != 0) {
+#else
+            if (((s32 (*)(void *, u32 *))func_0002C6A4)(this->video.table, &this->video.last) != 0) {
+                return 1;
+            }
+#endif
+            if (func_0002C620((s32)this->video.table, (s32 *)&this->video.timescale) != 0) {
                 return 1;
             }
             if (func_0002CB04((s32)stsd, (s32)&esdsInfo) != 0) {
@@ -1208,8 +1203,8 @@ s32 Obj34D10::Method_34D10() {
             for (u8 *p = vosBuf; p <= vosBuf + esdsInfo.len10 - 4; p++) {
                 if (sce_paf_private_memcmp(p, pat, 4) == 0) {
                     vosLen = esdsInfo.len10 - (u32)(p - vosBuf);
-                    sce_paf_private_memcpy(this->vos90, p, vosLen);
-                    this->vosLen190 = vosLen;
+                    sce_paf_private_memcpy(this->vos, p, vosLen);
+                    this->vosLen = vosLen;
                     break;
                 }
             }
@@ -1221,43 +1216,55 @@ s32 Obj34D10::Method_34D10() {
                 return 5;
             }
             hasAud = 1;
-            this->audTrack64 = track;
+            this->audio.table = track;
             if (func_0002C500((struct Track3B020 *)track, &trackInfo) != 0) {
                 return 1;
             }
             if (trackInfo.w8 != 1) {
                 return 5;
             }
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            if (func_00038A08(trackInfo.w4, this->mode.f4, 90000, (s32)&this->audio.unk08_103) != 0) {
+                return 1;
+            }
+#endif
             if (func_0002C780((s32)stsd, (s32)&audDesc) != 0) {
                 return 1;
             }
             if (audDesc.codec0 != 0x6D703461) {
                 return 5;
             }
-            this->audCh88 = audDesc.ch8;
-            this->audRate8C = audDesc.rateC;
+            this->audio.channels = audDesc.ch8;
+            this->audio.rate = audDesc.rateC;
             if (func_0002C804((s32)audDesc.esds4, (s32)&esdsFlag) != 0) {
                 return 1;
             }
             if (esdsFlag != 0) {
                 return 5;
             }
-            if (((s32 (*)(void *, u32 *))func_0002C6FC)(this->audTrack64, &descCount) != 0) {
+            if (((s32 (*)(void *, u32 *))func_0002C6FC)(this->audio.table, &descCount) != 0) {
                 return 1;
             }
             if (descCount >= 2) {
                 return 5;
             }
-            if (((s32 (*)(void *, u32 *))func_0002C6A4)(this->audTrack64, &this->audTimescale68) != 0) {
+            if (((s32 (*)(void *, u32 *))func_0002C6A4)(this->audio.table, &this->audio.last) != 0) {
                 return 1;
             }
-            if (func_0002C620((s32)this->audTrack64, (s32 *)&this->audSamples60) != 0) {
+            if (func_0002C620((s32)this->audio.table, (s32 *)&this->audio.timescale) != 0) {
                 return 1;
             }
         }
     }
 
-    return func_000367D8(0, this->timescale4, (s32)this->vidTrack1C, 0, (u32 *)this->pad24, 0, 0) != 0;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    if (func_000367D8(0, this->mode.f4, (s32)this->video.table, 0, &this->video.fC, 0, 0) != 0) {
+        return 1;
+    }
+    return func_0002E84C((Obj2E84C *)&this->video) != 0;
+#else
+    return func_000367D8(0, this->mode.f4, (s32)this->video.table, 0, &this->video.fC, 0, 0) != 0;
+#endif
 }
 #endif
 

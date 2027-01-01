@@ -612,12 +612,15 @@ struct MsvReadTrack {
     s32 playing;
     s32 f30;
     u16 h34;
+    u16 width;
+    u16 height;
+    u8 pad3A[2];
+    u32 w3C;
+    u32 w40;
+    u8 pad44[4];
 #if FW_VERSION >= 103
-    u8 pad3E[0x12];
     s32 f50;
     s32 f54;
-#else
-    u8 pad36[0x12];
 #endif
 };
 
@@ -636,14 +639,16 @@ struct MsvReadAudio {
     MsvReadTrack::Pos cur;
     MsvReadTrack::Pos next;
     s32 playing;
-    u32 pad28[2];
+    u16 channels;
+    u32 rate;
 };
 /* the read position of an open movie (start of the reader object) */
 struct MsvReadState {
     MsvReadMode mode;
     MsvReadTrack video;
     MsvReadAudio audio;
-    u8 pad90[0x104];
+    u8 vos[0x100];              /* the decoder configuration, from the first start code on */
+    u32 vosLen;
     s32 fd;                     /* 0x194, 0x1A8 from 1.03 on */
 };
 
@@ -1673,7 +1678,9 @@ public:
     u8 pad51[3];
     s32 unk54;
     bool unk58;
-    u8 pad59[3];
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    bool unk59;                 /* drop the pictures up to the next key picture */
+#endif
     AvPicNode *unk5C;           /* picture queue */
     AvPicNode **unk60;
     AvSyncNode *unk64;          /* the other queue */
@@ -1687,6 +1694,9 @@ public:
     virtual void vf4(s32 type, s32 arg0, s32 arg1, s32 arg2);
     s32 Method_22930(AvSyncOut *out);
     void AddNode(AvSyncNode *node);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    void AddPicture(AvPicNode *pic);
+#endif
 };
 
 
@@ -7124,6 +7134,7 @@ void func_00002F58(VideoStateObj *arg0);
 void func_00002F8C(MsvPlayerCtrl *arg0);
 s32 func_000030BC(MsvPlayerCtrl *arg0, s32 *arg1);
 #if FW_VERSION >= 150 && FW_VERSION < 201
+extern s32 D_00081288;            /* number of video samples of the open movie */
 extern s32 D_0004CF1C;            /* position saved for the next start, -1 = none */
 s32 func_00003880(void *arg0, s32 *out);
 #endif
@@ -7592,7 +7603,7 @@ void func_00013244(s32 arg0);
 void func_00013260(s32 arg0);
 void func_0001327C(s32 arg0);
 void func_00013298(s32 arg0);
-s32 func_000132A4(s32, s32);
+s32 func_000132A4(struct Obj134E8 *, s32);
 void func_000132B4(s32 arg0);
 void func_000132D0(s32 arg0, s32 arg1);
 void func_000132EC(s32 arg0);
@@ -7603,7 +7614,7 @@ void func_0001335C(s32 a);
 void func_00013378(s32 arg0, s32 *arg1);
 void func_00013394(s32 a);
 void func_000133B0(s32 a);
-s32 func_000133C8(s32, s32);
+s32 func_000133C8(struct Obj134E8 *, s32);
 #if FW_VERSION < 201
 void func_000133CC(s32 arg0, s32 arg1, s32 arg2);
 #else
@@ -10234,8 +10245,17 @@ public:
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201 && defined(__cplusplus)
-struct Dev134E8 { void **vt; };
-struct Obj134E8 { u8 pad00[0x44]; s32 m44; u8 pad48[0x7A0 - 0x48]; Dev134E8 *dev; u8 pad7A4[0x7F0 - 0x7A4]; s32 mode; u8 pad7F4[0xA20 - 0x7F4]; Class_000493E0 ev; };
+struct Dev134E8 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual s32 v10(); virtual void v5(); virtual void v6();
+    virtual s32 v1C(s32, s32);
+};
+struct Listener134E8 {
+    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual s32 vC(void *);
+};
+struct Obj134E8 { u8 pad00[0x44]; s32 m44; u8 pad48[0x7A0 - 0x48]; Dev134E8 *dev; u8 pad7A4[0x7F0 - 0x7A4]; volatile s32 mode; u8 pad7F4[0x84C - 0x7F4]; u8 b84C; u8 pad84D[0x9B0 - 0x84D];
+    Listener134E8 *listener; u8 pad9B4[0xA20 - 0x9B4]; Class_000493E0 ev; u8 bA28; s32 wA2C; };
 extern "C" s32 func_0001452C(Obj134E8 *, s32);
 extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
 #endif

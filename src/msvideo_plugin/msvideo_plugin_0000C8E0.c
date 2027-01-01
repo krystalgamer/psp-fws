@@ -4072,7 +4072,7 @@ extern "C" s32 func_000131F8(Obj134E8 *o) {
     case -2:
     case -1:
     case 3:
-        ((s32 (*)(Dev134E8 *, s32, s32))o->dev->vt[0x1C / 4])(o->dev, 0, 1);
+        o->dev->v1C(0, 1);
         break;
     }
     s32 r = func_0001FD6C(&o->m44);
@@ -4082,9 +4082,88 @@ extern "C" s32 func_000131F8(Obj134E8 *o) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00012A40);
+extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
+extern "C" s32 func_0002011C(MsvAvFilter *arg0, s32 *arg1);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00012B64);
+extern "C" s32 func_00012A40(Obj134E8 *o, s32 a1) {
+    s32 msg[6];
+    o->bA28 = 0;
+    if (func_0002024C(&o->ev, 1, 1, 0) == 0) {
+        return 8;
+    }
+    switch (a1) {
+    case 0: break;
+    case 1:
+        func_00012994((s32)o);
+        break;
+    case 2:
+        o->b84C = 0;
+        break;
+    }
+    msg[0] = 3;
+    msg[5] = 0;
+    s32 r = func_0001FFF4((struct O1FFF4 *)&o->m44, (s32 *)&msg[3]);
+    o->dev->v10();
+    if (r == 0) {
+        if (func_00020064((s32)&o->m44, (s32)&msg[1]) == 0) {
+            func_0002011C((MsvAvFilter *)&o->m44, &msg[2]);
+        }
+    }
+    msg[4] = 6;
+    func_0002715C((s32)&o->m44, 1);
+    o->mode = 0;
+    if (o->listener != 0) {
+        o->listener->vC(msg);
+    }
+    return 0;
+}
+
+extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
+extern "C" s32 func_0001452C(Obj134E8 *, s32);
+extern "C" s32 func_00021A9C(s32);
+extern "C" s32 func_000133C8(Obj134E8 *o, s32 a1) {
+    s32 r;
+    if (func_0001452C(o, 0) == 0) {
+        return 8;
+    }
+    if (func_0002024C(&o->ev, 1, 1, 0) == 0) {
+        return 8;
+    }
+    switch (o->mode) {
+    case -3:
+    case -2:
+    case -1:
+    case 3:
+        o->dev->v1C(0, 1);
+        break;
+    }
+    switch (a1) {
+    case 0:
+        r = func_00021A9C((s32)&o->m44);
+        if (r == 0) {
+            o->mode = 0;
+        }
+        break;
+    case 1:
+        r = func_00021A9C((s32)&o->m44);
+        if (r == 0) {
+            o->mode = 0;
+            func_00012994((s32)o);
+        }
+        break;
+    case 2:
+        r = func_00021A9C((s32)&o->m44);
+        if (r == 0) {
+            o->mode = 0;
+            o->b84C = 0;
+        }
+        break;
+    default:
+        r = 1;
+        break;
+    }
+    return r;
+}
 
 extern "C" s32 func_000134E8(Obj134E8 *o) {
     if (func_0001452C(o, 1) == 0) {
@@ -4098,7 +4177,7 @@ extern "C" s32 func_000134E8(Obj134E8 *o) {
     case -2:
     case -1:
     case 3:
-        ((s32 (*)(Dev134E8 *, s32, s32))o->dev->vt[0x1C / 4])(o->dev, 0, 1);
+        o->dev->v1C(0, 1);
         break;
     }
     s32 r = func_0001FE14((s32)&o->m44);
@@ -4481,7 +4560,7 @@ extern "C" s32 func_000131F8(Obj134E8 *o) {
     case -2:
     case -1:
     case 3:
-        ((s32 (*)(Dev134E8 *, s32, s32))o->dev->vt[0x1C / 4])(o->dev, 0, 1);
+        o->dev->v1C(0, 1);
         break;
     }
     s32 r = func_0001FD6C(&o->m44);
@@ -4490,11 +4569,185 @@ extern "C" s32 func_000131F8(Obj134E8 *o) {
     }
     return r;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_000132A4);
+#if FW_VERSION == 150
+extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
+extern "C" s32 func_0002011C(MsvAvFilter *arg0, s32 *arg1);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_000133C8);
+extern "C" s32 func_000132A4(Obj134E8 *o, s32 a1) {
+    s32 msg[6];
+    o->bA28 = 0;
+    if (func_0002024C(&o->ev, 1, 1, 0) == 0) {
+        return 8;
+    }
+    switch (a1) {
+    case 0: break;
+    case 1:
+        func_00012994((s32)o);
+        break;
+    case 2:
+        o->b84C = 0;
+        break;
+    }
+    msg[0] = 3;
+    msg[5] = 0;
+    s32 r = func_0001FFF4((struct O1FFF4 *)&o->m44, (s32 *)&msg[3]);
+    o->dev->v10();
+    if (r == 0) {
+        if (func_00020064((s32)&o->m44, (s32)&msg[1]) == 0) {
+            func_0002011C((MsvAvFilter *)&o->m44, &msg[2]);
+        }
+    }
+    msg[4] = 6;
+    func_0002715C((s32)&o->m44, 1);
+    o->mode = 0;
+    if (o->listener != 0) {
+        o->listener->vC(msg);
+    }
+    return 0;
+}
+#endif
 
+#if FW_VERSION == 152
+extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
+extern "C" s32 func_0002011C(MsvAvFilter *arg0, s32 *arg1);
+
+extern "C" s32 func_000132A4(Obj134E8 *o, s32 a1) {
+    s32 msg[6];
+    o->bA28 = 0;
+    if (func_0002024C(&o->ev, 1, 1, 0) == 0) {
+        return 8;
+    }
+    switch (a1) {
+    case 0: break;
+    case 1:
+        func_00012994((s32)o);
+        break;
+    case 2:
+        o->b84C = 0;
+        break;
+    }
+    msg[0] = 3;
+    msg[5] = 0;
+    s32 r = func_0001FFF4((struct O1FFF4 *)&o->m44, (s32 *)&msg[3]);
+    o->dev->v10();
+    if (r == 0) {
+        if (func_00020064((s32)&o->m44, (s32)&msg[1]) == 0) {
+            func_0002011C((MsvAvFilter *)&o->m44, &msg[2]);
+        }
+    }
+    msg[4] = 6;
+    func_0002715C((s32)&o->m44, 1);
+    o->mode = 0;
+    if (o->listener != 0) {
+        o->listener->vC(msg);
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 150
+extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
+extern "C" s32 func_0001452C(Obj134E8 *, s32);
+extern "C" s32 func_00022614(s32);
+
+extern "C" s32 func_000133C8(Obj134E8 *o, s32 a1) {
+    s32 r;
+    if (func_0001452C(o, 0) == 0) {
+        return 8;
+    }
+    if (func_0002024C(&o->ev, 1, 1, 0) == 0) {
+        return 8;
+    }
+    switch (o->mode) {
+    case -3:
+    case -2:
+    case -1:
+    case 3:
+        o->dev->v1C(0, 1);
+        break;
+    }
+    switch (a1) {
+    case 0:
+        r = func_00022614((s32)&o->m44);
+        if (r == 0) {
+            o->mode = 0;
+        }
+        break;
+    case 1:
+        r = func_00022614((s32)&o->m44);
+        if (r == 0) {
+            o->mode = 0;
+            func_00012994((s32)o);
+        }
+        break;
+    case 2:
+        r = func_00022614((s32)&o->m44);
+        if (r == 0) {
+            o->mode = 0;
+            o->b84C = 0;
+        }
+        break;
+    default:
+        r = 1;
+        break;
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
+extern "C" s32 func_0001452C(Obj134E8 *, s32);
+extern "C" s32 func_00022614(s32);
+
+extern "C" s32 func_000133C8(Obj134E8 *o, s32 a1) {
+    s32 r;
+    if (func_0001452C(o, 0) == 0) {
+        return 8;
+    }
+    if (func_0002024C(&o->ev, 1, 1, 0) == 0) {
+        return 8;
+    }
+    switch (o->mode) {
+    case -3:
+    case -2:
+    case -1:
+    case 3:
+        o->dev->v1C(0, 1);
+        break;
+    }
+    switch (a1) {
+    case 0:
+        r = func_00022614((s32)&o->m44);
+        if (r == 0) {
+            o->mode = 0;
+        }
+        break;
+    case 1:
+        r = func_00022614((s32)&o->m44);
+        if (r == 0) {
+            o->mode = 0;
+            func_00012994((s32)o);
+        }
+        break;
+    case 2:
+        r = func_00022614((s32)&o->m44);
+        if (r == 0) {
+            o->mode = 0;
+            o->b84C = 0;
+        }
+        break;
+    default:
+        r = 1;
+        break;
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_000134E8(Obj134E8 *o) {
     if (func_0001452C(o, 1) == 0) {
         return 8;
@@ -4507,7 +4760,7 @@ extern "C" s32 func_000134E8(Obj134E8 *o) {
     case -2:
     case -1:
     case 3:
-        ((s32 (*)(Dev134E8 *, s32, s32))o->dev->vt[0x1C / 4])(o->dev, 0, 1);
+        o->dev->v1C(0, 1);
         break;
     }
     s32 r = func_0001FE14((s32)&o->m44);
