@@ -1240,7 +1240,62 @@ void sceUmdManSPKInitConfiguration(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/umdman_0055F4", func_0000B128);
+s32 func_0000B128(s32 cmd) {
+    SceUmdManSpkInit param;
+    u32 *key;
+    u32 *iv;
+
+    sceSysregAtaBusClockEnable();
+    func_000058D8();
+    func_00006CE0();
+    func_000058D8();
+    sceUmdManSPKInitConfiguration();
+    sceKernelEnableIntr(6);
+    sceKernelEnableSubIntr(6, 1);
+    sceKernelEnableSubIntr(6, 2);
+    sceKernelEnableSubIntr(6, 3);
+    sceKernelEnableSubIntr(6, 4);
+    sceKernelEnableSubIntr(6, 5);
+    sceKernelEnableSubIntr(6, 6);
+    sceKernelEnableSubIntr(6, 7);
+    key = (u32 *)func_00006D6C();
+    iv = (u32 *)func_0000995C();
+    param.addr0[0] = key;
+    param.len0[0] = 0x1C;
+    key++;
+    param.addr0[1] = key;
+    param.len0[1] = 0;
+    key++;
+    param.addr0[2] = key;
+    param.len0[2] = 0;
+    key++;
+    param.addr0[3] = key;
+    param.len0[3] = 0;
+    key++;
+    param.addr0[4] = key;
+    param.len0[4] = 0;
+    key++;
+    param.addr0[5] = key;
+    param.len0[5] = 0;
+    param.addr1[0] = iv;
+    param.len1[0] = 0x1C;
+    iv++;
+    param.addr1[1] = iv;
+    param.len1[1] = 0;
+    iv++;
+    param.addr1[2] = iv;
+    param.len1[2] = 0;
+    iv++;
+    param.addr1[3] = iv;
+    param.len1[3] = 0;
+    if (func_00005BE8(cmd) >= 0)
+        func_000081EC(&param);
+    func_00005DCC(1, 1, 1, 1, 1, 1, 1, 1, 1, 1);
+    if (cmd == 0xB0)
+        sceUmdManSPKAuthentication();
+    D_0000EC40 = 0;
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100

@@ -539,7 +539,12 @@ s32 Mp4PlaylistMgr::Method_29694() {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B97C);
+extern "C" void func_0002B97C(s32 arg0) {
+    new ((void *) (arg0 + 0x10C)) Class_00043F60();
+    new ((void *) (arg0 + 0x118)) Class_00043F50();
+    new ((void *) (arg0 + 0x124)) Class_00043F40();
+    func_0002E110((VideoStateObj *)(arg0 + 4));
+}
 #endif
 
 #if FW_VERSION == 152
@@ -605,7 +610,12 @@ s32 Mp4PlaylistMgr::Method_29694() {
     return err;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002AEBC);
+extern "C" void func_0002AEBC(s32 arg0) {
+    new ((void *) (arg0 + 0x10C)) Class_00043F60();
+    new ((void *) (arg0 + 0x118)) Class_00043F50();
+    new ((void *) (arg0 + 0x124)) Class_00043F40();
+    func_0002E110((VideoStateObj *)(arg0 + 4));
+}
 
 void func_0002AF00(s32 arg0) {
     new ((void *) (arg0 + 0x10C)) Class_00043F60();
@@ -1455,9 +1465,9 @@ extern "C" s32 func_0002A810(struct PsLL *l, s32 i) {
         func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = TMpsInfo*]", (s32 *) &D_00043C3C, 0x53, (s32 *) &D_00043C60);
         r = 0;
     } else {
-    register PsLN *n __asm__("$2") = l->head; /* stand-in */
-    PsLN *p = n;
+    PsLN *n = l->head;
     c = n->next;
+    PsLN *p = n;
     if (i == 0) {
         v = n->v;
         delete n;
@@ -1562,9 +1572,9 @@ extern "C" s32 func_0002AAC8(PsLL *l, s32 i) {
         func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = TClip*]", (s32 *) &D_00043C3C, 0x53, (s32 *) &D_00043C60);
         r = 0;
     } else {
-    register PsLN *n __asm__("$2") = l->head; /* stand-in */
-    PsLN *p = n;
+    PsLN *n = l->head;
     c = n->next;
+    PsLN *p = n;
     if (i == 0) {
         v = n->v;
         delete n;
@@ -1592,9 +1602,9 @@ extern "C" s32 func_0002AB98(struct PsLL *l, s32 i) {
         func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = TPlayList*]", (s32 *) &D_00043C3C, 0x53, (s32 *) &D_00043C60);
         r = 0;
     } else {
-    register PsLN *n __asm__("$2") = l->head; /* stand-in */
-    PsLN *p = n;
+    PsLN *n = l->head;
     c = n->next;
+    PsLN *p = n;
     if (i == 0) {
         v = n->v;
         delete n;
@@ -1648,9 +1658,9 @@ s32 PsLL_2ACFC::Remove(s32 i) {
         func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = sceUmdvSequenceInfo_Stream*]", (s32 *) &D_00043C3C, 0x53, (s32 *) &D_00043C60);
         r = 0;
     } else {
-    register PsLN *n __asm__("$2") = l->head; /* stand-in */
-    PsLN *p = n;
+    PsLN *n = l->head;
     c = n->next;
+    PsLN *p = n;
     if (i == 0) {
         v = n->v;
         delete n;
@@ -1697,9 +1707,9 @@ extern "C" s32 func_0002AE50(struct PsLL *l, s32 i) {
         func_0002C76C((s32 *) D_00043EE4, (s32 *) &D_00043C3C, 0x53, (s32 *) &D_00043C60);
         r = 0;
     } else {
-    register PsLN *n __asm__("$2") = l->head; /* stand-in */
-    PsLN *p = n;
+    PsLN *n = l->head;
     c = n->next;
+    PsLN *p = n;
     if (i == 0) {
         v = n->v;
         delete n;

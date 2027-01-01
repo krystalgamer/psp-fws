@@ -238,7 +238,10 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_00044518);
 INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_0004453C);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
+#if FW_VERSION == 103
+#define D_00044540 D_000472F0
+#endif
 extern const char D_00044540[72] = "T CItemList<T>::Remove(int) [with T = taskManagementItem*]";
 
 extern "C" s32 func_0002DDEC(PsLL *l, s32 i) {
@@ -249,9 +252,9 @@ extern "C" s32 func_0002DDEC(PsLL *l, s32 i) {
         func_0002C76C((s32 *) D_00044540, (s32 *) &D_00044518, 0x53, (s32 *) &D_0004453C);
         r = 0;
     } else {
-    register PsLN *n __asm__("$2") = l->head; /* stand-in */
-    PsLN *p = n;
+    PsLN *n = l->head;
     c = n->next;
+    PsLN *p = n;
     if (i == 0) {
         v = n->v;
         delete n;
@@ -272,9 +275,6 @@ extern "C" s32 func_0002DDEC(PsLL *l, s32 i) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002DDEC);
-#endif
 
 #if FW_VERSION < 201
 s32 func_0002DEBC(s32 arg0, s32 arg1) {

@@ -3239,22 +3239,6 @@ void func_0000F420(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010E0C);
-
-extern "C" void func_00010F9C(PlayerHolder *);
-
-extern "C" void func_00010F34(PlayerHolder *holder) {
-    if (holder->player != 0 && holder->player->vt->fnAC(holder->player) == 0) {
-        func_00010F9C(holder);
-        holder->player->vt->fnB0(holder->player);
-    }
-}
-
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00010F9C);
-#endif
-
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
 /* the whole title, from the start (name inferred) */
 static inline void InitPlayRange(Msg28 &m) {
@@ -3315,12 +3299,88 @@ struct ObjF43C {
     u8 pad18[0x24];
     s32 m3C;
     void Method_F43C();
+    void Method_10E0C();
+    void Method_10F9C();
 };
 extern "C" const char D_00041CE8[];
 extern "C" const char D_00041D04[];
 extern "C" const char D_00041D20[];
 extern "C" const char D_00041D3C[];
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00010F34(PlayerHolder *holder);
+
+/* goes to the next screen size and shows its name on the control panel */
+void ObjF43C::Method_10E0C() {
+    ObjF43C *self = this;
+    if (func_0000C7A0((VideoPlayerCtrl *) self) == 1) {
+        func_000001DC(2);
+        return;
+    }
+    if (self->m10 == 0) {
+        return;
+    }
+    s32 mode = func_00001AFC_v100(self->m10);
+    s32 txt;
+    switch (mode) {
+    case 0:
+        txt = scePaf_BB3CBD19(self->m4, (M2C_UNK *) D_00041D20, -1);
+        self->m3C = 0;
+        break;
+    case 1:
+        txt = scePaf_BB3CBD19(self->m4, (M2C_UNK *) D_00041D3C, -1);
+        self->m3C = mode;
+        break;
+    case 2:
+        txt = scePaf_BB3CBD19(self->m4, (M2C_UNK *) D_00041D04, -1);
+        self->m3C = mode;
+        break;
+    case 3:
+        txt = scePaf_BB3CBD19(self->m4, (M2C_UNK *) D_00041CE8, -1);
+        self->m3C = mode;
+        break;
+    default:
+        self->m3C = 0;
+        txt = 0;
+        break;
+    }
+    if ((self->m14 != 0) & (txt != 0)) {
+        ((void (*)(s32, s32, s32)) func_0000AC14)(self->m14, 5, txt);
+    }
+    func_00010F34((PlayerHolder *) self);
+}
+
+extern "C" void func_00010F9C(PlayerHolder *);
+
+extern "C" void func_00010F34(PlayerHolder *holder) {
+    if (holder->player != 0 && holder->player->vt->fnAC(holder->player) == 0) {
+        func_00010F9C(holder);
+        holder->player->vt->fnB0(holder->player);
+    }
+}
+
+void ObjF43C::Method_10F9C() {
+    ObjF43C *self = this;
+    InfoF43C info;
+    Msg28 msg;
+    s32 id;
+    if (self->m8 != 0 && self->m8->v62(&info) == 0) {
+        switch (info.w0) {
+        case 1:
+            if (self->m8->v64_103(&id) == 0) {
+                InitPlayRange(msg);
+                self->m8->v23(id, info.wC, 0, 2, &msg);
+            }
+            break;
+        case 2:
+            func_0000FDA0(0x1E0, 0x110);
+            break;
+        }
+    }
+}
+#endif
+
 
 #if FW_VERSION < 150
 void ObjF43C::Method_F43C() {
@@ -3880,7 +3940,12 @@ void func_0000FE44(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00011508);
+extern "C" void func_00011508(void) {
+    if (D_00045A80 != 0) {
+        delete D_00045A80;
+        D_00045A80 = 0;
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -5103,17 +5168,127 @@ extern "C" void func_00012F20(void) {
     D_0004A9FD = 1;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012F60);
+extern "C" const char D_000470F0[];
+/* stops the script of the UMD menu while the movie plays */
+extern "C" void func_00012F60(void) {
+    s32 menu = D_00045A78;
+    D_0004A9FC = 0;
+    D_0004A9FD = 0;
+    if (__builtin_expect(menu != 0, 1)) {
+        func_0000A3B0();
+        paf::View *view = paf::View::Find(D_000470F0);
+        VideoMenuPage *page = D_00045A90;
+        if ((view != 0) & (page != 0)) {
+            page->suspended = true;
+            u8 ok = ((ViewScript *) view)->exec.Suspend(paf::View::PsjsCompleteSuspend, view, (void *) func_00012F20, 0);
+            if (!ok) {
+                page->suspended = false;
+                func_0000A3EC();
+            }
+        }
+    }
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001300C);
+extern "C" void func_00011350(void);
+/* the script of the UMD menu goes on when the demuxer is done */
+extern "C" void func_0001300C(void) {
+    if (D_0004A9E3) {
+        D_0004A9FC = 0;
+        D_0004A9FD = 0;
+        return;
+    }
+    s32 menu = D_00045A78;
+    if (menu == 0) {
+        return;
+    }
+    func_0000D8CC((VideoPlayerCtrl *) menu);
+    switch (func_0000D7FC((struct S0D7FC *) menu)) {
+    case 2:
+        D_0004A9FC = 0;
+        D_0004A9FD = 0;
+        func_00011350();
+        break;
+    case 0:
+        D_0004A9FC = 1;
+        D_0004A9FD = 0;
+        break;
+    case 8:
+        break;
+    default: {
+        D_0004A9FC = 0;
+        D_0004A9FD = 0;
+        func_0000A3EC();
+        paf::View *view = paf::View::Find(D_000470F0);
+        VideoMenuPage *page = D_00045A90;
+        if ((view != 0) & (page != 0)) {
+            if (((ViewScript *) view)->exec.Resume(0, view, 0, 0) != 0) {
+                paf::View::PsjsCompleteResume(view, 0, 0, true);
+            }
+            page->suspended = false;
+        }
+        func_00011CA8();
+        break;
+    }
+    }
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012B2C);
+extern "C" void func_00012B2C(void *, void *, void *, bool) {
+    D_000488A1 = 1;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012B3C);
+extern "C" const char D_00045128[];
+/* stops the script of the UMD menu while the movie plays */
+extern "C" void func_00012B3C(void) {
+    s32 menu = D_00045A78;
+    D_000488A0 = 0;
+    D_000488A1 = 0;
+    if (__builtin_expect(menu != 0, 1)) {
+        func_0000A3B0();
+        paf::View *view = paf::View::Find(D_00045128);
+        if (view != 0) {
+            u8 ok = ((ViewScript *) view)->exec.Suspend(paf::View::PsjsCompleteSuspend, view, (void *) func_00012B2C, 0);
+            if (!ok) {
+                func_0000A3EC();
+            }
+        }
+    }
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012BC8);
+extern "C" void func_00011350(void);
+/* the script of the UMD menu goes on when the demuxer is done */
+extern "C" void func_00012BC8(void) {
+    s32 menu = D_00045A78;
+    if (__builtin_expect(menu != 0, 1)) {
+    func_0000D8CC((VideoPlayerCtrl *) menu);
+    switch (func_0000D7FC((struct S0D7FC *) menu)) {
+    case 2:
+        D_000488A0 = 0;
+        D_000488A1 = 0;
+        func_00011350();
+        break;
+    case 0:
+        D_000488A0 = 1;
+        D_000488A1 = 0;
+        break;
+    case 8:
+        break;
+    default: {
+        D_000488A0 = 0;
+        D_000488A1 = 0;
+        ((void (*)(void)) func_0000A3EC)();
+        paf::View *view = paf::View::Find(D_00045128);
+        if (view != 0) {
+            if (((ViewScript *) view)->exec.Resume(0, view, 0, 0) != 0) {
+                paf::View::PsjsCompleteResume(view, 0, 0, true);
+            }
+        }
+        break;
+    }
+    }
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -6824,18 +6999,10 @@ Class_00042708::~Class_00042708() {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00013190);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00013214);
-#endif
-
 #if FW_VERSION < 201
 extern "C" const char D_00042720[];
 extern "C" s32 sceKernelCreateSema(const char *, u32, s32, s32, void *);
-#endif
 
-#if FW_VERSION == 100
 Class_00042738::Class_00042738() {
     m8 = 0;
     m28 = false;
@@ -6852,9 +7019,7 @@ Class_00042738::Class_00042738() {
     m18 = 0;
     m1C = 0;
 }
-#endif
 
-#if FW_VERSION < 201
 Class_00042738::~Class_00042738() {
     sceKernelDeleteSema(this->m44);
     *(M2C_UNK **)this = &D_00042760;

@@ -2307,7 +2307,23 @@ void func_0000DC24(s32 arg0, s32 arg1, s32 *arg2) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* set the result of the newest entry, after telling the manager about it (its virtual +8 gets the result as well: that
+   keeps it in the first register) */
+extern "C" void func_0000C374(SuJobCtx *m, s32 result, s32 cb) {
+    s32 last = m->unk28 - 1;
+    if (likely(m->unk28 != 0)) {
+        ((void (*)(SuJobCtx *, s32)) ((SuVt *) m->vptr)->fn08)(m, result);
+        SuFlagEntry *entry = m->unk24;
+        entry += last;
+        entry->flags = result;
+        entry->unk0C = cb;
+        m->unk21 = 0;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000C374);
+#endif
 #endif
 
 #if FW_VERSION == 271

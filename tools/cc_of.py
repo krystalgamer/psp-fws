@@ -20,7 +20,8 @@ for those versions (FW numbers, ranges inclusive):
 
 Without either compiler header, a module binary whose .comment names a single
 psp-gcc release we have a cc1 for (KNOWN) uses that cc1; the 1.51/1.52 modules
-of mostly 1.8.0 and some 1.5.1 objects use 1.8.3.
+of mostly 1.8.0 and some 1.5.1 objects use 1.8.3.  paf and pafmini (mixed library objects): 1.5.1 at 1.50,
+1.8.3 at 1.51/1.52.
 """
 import re
 import sys
@@ -61,8 +62,10 @@ KNOWN = {"1.3.1": "1.3.1", "1.5.1": "1.5.1", "1.5.1.internal": "1.5.1",
 
 def from_comment(mod, ver):
     """cc1 for a module binary built by one psp-gcc release we have, else None."""
-    if mod in ("paf", "pafmini") and str(ver) == "150":
-        return "1.5.1"
+    # paf/pafmini link prebuilt libraries of other releases: the default is the release of most objects,
+    # library units name theirs in the header
+    if mod in ("paf", "pafmini") and str(ver) in ("150", "151", "152"):
+        return "1.5.1" if str(ver) == "150" else "1.8.3"
     prx = ROOT / "tmp/baserom" / str(ver) / f"{mod}.prx"
     if not mod or not prx.exists():
         return None
