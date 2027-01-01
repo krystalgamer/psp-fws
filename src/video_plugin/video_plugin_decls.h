@@ -1850,6 +1850,8 @@ public:
 #endif
 
 #if defined(__cplusplus) && FW_VERSION < 201
+/* state of the audio output (Class_00044F70.m64); names inferred, only the values are known */
+enum AudioOutState { AOUT_STATE_0, AOUT_STATE_1, AOUT_STATE_2, AOUT_STATE_3, AOUT_STATE_4 };
 class Class_00044F70 : public Class_00043FD0, public Class_00043FF0 {
 public:
     u32 m3C;
@@ -1873,7 +1875,7 @@ public:
     u8 pad5E[2];
 #endif
     u32 m60;
-    u32 m64;
+    AudioOutState m64;
     u32 m68;
     volatile s32 m6C;
     volatile u32 m70;
@@ -2050,7 +2052,7 @@ struct Class_00043250_Sub {
     volatile long mD0;
     volatile unsigned long mD4;
     volatile s32 mD8;
-    volatile s32 mDC;
+    volatile long mDC;
 #if FW_VERSION >= 103
     volatile s32 mE0;
 #else
