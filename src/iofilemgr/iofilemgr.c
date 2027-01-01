@@ -7,6 +7,7 @@
 /* cflags: -O2 -frename-registers -fno-builtin */
 #include "common.h"
 #include "k1.h"
+#include "k1_buf.h"
 #include "iofilemgr_decls.h"
 
 /* user-buffer check as an inline predicate: its early `return 1` makes the k1 test a branch-likely */
@@ -959,7 +960,149 @@ s32 sceIoAssign(const char *aliasname, const char *physdevname, const char *fsde
     setK1(oldK1);
     return 0;
 }
-#elif FW_VERSION >= 152 && FW_VERSION < 282
+#elif FW_VERSION == 152
+s32 sceIoAssign(const char *aliasname, const char *physdevname, const char *fsdevname, s32 mode, void *argp, s32 arglen) {
+    const char *dummyDev;
+    SceIoDeviceEntry *dev;
+    s32 unit;
+    SceIoIob *iob;
+    SceIoAlias *alias;
+    const char *curDev;
+    char *colon;
+    s32 fsset;
+    s32 attr;
+    s32 ret;
+    SceIoIob *p;
+    s32 err;
+    u32 oldK1;
+
+    oldK1 = shiftK1();
+    if (k1IsUserMode() && (s32)aliasname < 0) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer aliasname: 0x%x\n", "sceIoAssign", aliasname);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (k1IsUserMode() && (s32)physdevname < 0) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer physdevname: 0x%x\n", "sceIoAssign", physdevname);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    ret = 0x800200D3; /* only this check goes through ret: reproduces the original source */
+    if (k1IsUserMode() && (s32)fsdevname < 0) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer fsdevname: 0x%x\n", "sceIoAssign", fsdevname);
+        setK1(oldK1);
+        return ret;
+    }
+    if (k1IsUserMode() && (s32)((u32)argp | (u32)arglen | ((u32)argp + (u32)arglen)) < 0) {
+        Kprintf(IO_OVERRANGE_PTR_SIZE, "sceIoAssign", argp, arglen);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (aliasname == NULL) {
+        setK1(oldK1);
+        return 0x80020321;
+    }
+    if (physdevname == NULL && fsdevname != NULL) {
+        setK1(oldK1);
+        return 0x80020321;
+    }
+    dummyDev = "dummy_drv_iofile:";
+    if (physdevname == NULL && fsdevname == NULL) {
+        physdevname = dummyDev;
+    }
+    alias = func_00001E20(aliasname);
+    if (alias != NULL) {
+        setK1(oldK1);
+        return 0x80020326;
+    }
+    curDev = physdevname;
+    attr = 0x20;
+    fsset = 0;
+    if (fsdevname != NULL) {
+        attr = 0x10;
+        curDev = fsdevname;
+        fsset = 1;
+    }
+    if (func_00001D20(curDev, &dev, &unit) == NULL) {
+        Kprintf("iofilemgr.c:%s:No such FS(device) name:%s\n", "sceIoAssign", physdevname);
+        setK1(oldK1);
+        return 0x80020321;
+    }
+    alias = func_0000191C();
+    if (alias == NULL) {
+        setK1(oldK1);
+        return 0x80020320;
+    }
+    ret = func_00001B1C(&iob);
+    if (ret < 0) {
+        func_00001968(alias);
+        goto out;
+    }
+    p = iob;
+    err = func_00001D08(p, attr, dev, 0x1000000, unit);
+    if (err < 0) {
+        func_00001BF0(iob);
+        func_00001968(alias);
+        setK1(oldK1);
+        return err;
+    }
+    if (fsset) {
+        if (dev->d_dp->dt_func->df_mount == NULL) {
+            ret = 0x80020325;
+        } else {
+            ret = dev->d_dp->dt_func->df_mount(p, fsdevname, physdevname, mode, argp, arglen);
+        }
+        if (ret < 0) {
+            Kprintf("iofilemgr.c:%s:df_mount():err:0x%x\n", "sceIoAssign", ret);
+            func_00001BF0(iob);
+            func_00001968(alias);
+            setK1(oldK1);
+            return ret;
+        }
+    }
+    alias->attr = attr;
+    alias->dev = dev;
+    alias->i_unit = unit;
+    while (*aliasname == ' ') {
+        aliasname++;
+    }
+    colon = strchr(aliasname, ':');
+    if (colon == NULL) {
+        Kprintf("iofilemgr.c:%s:Not driver name: %s\n", "sceIoAssign", aliasname);
+        func_00001BF0(iob);
+        func_00001968(alias);
+        setK1(oldK1);
+        return 0x80020321;
+    }
+    strncpy(alias->alias, aliasname, colon - aliasname);
+    alias->alias[colon - aliasname] = '\0';
+    strcpy(alias->blockDev, curDev);
+    while (*physdevname == ' ') {
+        physdevname++;
+    }
+    colon = strchr(physdevname, ':');
+    if (colon == NULL) {
+        Kprintf("iofilemgr.c:%s:Not driver name: %s\n", "sceIoAssign", aliasname);
+        func_00001BF0(iob);
+        func_00001968(alias);
+        setK1(oldK1);
+        return 0x80020321;
+    }
+    colon--;
+    while ((look_ctype_table(*colon) & 4) == 0) {
+        colon--;
+    }
+    strncpy(alias->fs, physdevname, colon - physdevname);
+    alias->fs[colon - physdevname] = '\0';
+    func_00001874(alias);
+    func_00001BF0(iob);
+    setK1(oldK1);
+    return 0;
+out:
+    setK1(oldK1);
+    return ret;
+}
+#elif FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/iofilemgr", sceIoAssign);
 #endif
 
@@ -3403,7 +3546,82 @@ out_buf:
     return ret;
 }
 #else
+#if FW_VERSION < 201
+s32 xx_stat(const char *file, SceIoStat *stat, u32 bits, s32 isGet) {
+    SceIoIob *iob;
+    SceIoDeviceEntry *dev;
+    s32 unit;
+    char *path;
+    char *buf;
+    s32 ret;
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (!k1PtrOk(file)) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer path: 0x%x\n", "xx_stat", file);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (!k1PtrOk(stat)) {
+        Kprintf("iofilemgr.c:%s:Overrange pointer buf: 0x%x\n", "xx_stat", stat);
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    buf = func_000022B8();
+    if (buf == NULL) {
+        Kprintf(D_000044E0, "xx_stat");
+        setK1(oldK1);
+        return 0x80020190;
+    }
+    ret = func_00001B1C(&iob);
+    if (ret < 0) {
+        goto out_buf;
+    }
+    {
+        SceIoIob *p = iob;
+        s32 res;
+        path = buf;
+        res = func_00001F10(file, &dev, &unit, &path);
+        if (res < 0) {
+            goto set_ret;
+        }
+        ret = func_00001D08(iob, res, dev, 0x1000000, unit);
+        if (ret < 0) {
+            goto out_iob;
+        }
+        switch (isGet) {
+        case 0:
+            if (dev->d_dp->dt_func->df_chstat != NULL) {
+                res = dev->d_dp->dt_func->df_chstat(p, path, stat, bits);
+                goto set_ret;
+            }
+            ret = 0x80020325;
+            break;
+        case 1:
+            if (dev->d_dp->dt_func->df_getstat != NULL) {
+                res = dev->d_dp->dt_func->df_getstat(p, path, stat);
+            set_ret:
+                ret = res;
+            } else {
+                ret = 0x80020325;
+            }
+            break;
+        default:
+            ret = 0x80020325;
+            break;
+        }
+    out_iob:
+        func_00001BF0(iob);
+    }
+out_buf:
+    if (buf != NULL) {
+        func_00002330(buf);
+    }
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/iofilemgr", xx_stat);
+#endif
 #endif
 #endif
 
