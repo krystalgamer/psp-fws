@@ -111,6 +111,11 @@ extern "C" void func_00018F50(RbTree_18F50 *tree, RbNode_18F50 *x, RbNode_18F50 
 }
 #endif
 
+#if FW_VERSION == 150
+/* the header of the vtable D_0005CE78 */
+INCLUDE_RODATA("nonmatchings/music_plugin_018F50", D_000616A0);
+#endif
+
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_018F50", D_0005CE78);
 #endif

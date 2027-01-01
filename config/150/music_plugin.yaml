@@ -169,7 +169,7 @@ segments:
       - [0x600B0, .rodata, music_plugin_00002048]
       - [0x61688, .rodata, music_plugin_000132D8]
       - [0x6171C, .rodata, music_plugin_00015BAC]
-      - [0x61728, .rodata, music_plugin_018F50]
+      - [0x61720, .rodata, music_plugin_018F50]
       - [0x617B8, .rodata, music_plugin_0001B4A4]
       - [0x61860, .rodata, music_plugin_0001BA00]
       - [0x61878, .rodata, music_plugin_0001E7E0]
