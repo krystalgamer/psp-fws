@@ -836,8 +836,19 @@ public:
 /* vtable _ZTV14Class_00062180 is data (vptr = label - 8 + 8) */
 class Class_00062180 {
 public:
-    u8 pad4[0x38];
-    s32 unk3C;
+    void *f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    u8 pad18[8];
+    struct Slot {
+        u8 used;
+        s32 value;
+    } slot[3];
+    u8 f38;
+    s32 unk3C;                  /* semaphore "ScePafMutex" */
+    Class_00062180();
     virtual ~Class_00062180();
 };
 #endif

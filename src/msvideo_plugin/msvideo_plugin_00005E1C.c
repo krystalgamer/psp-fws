@@ -208,9 +208,7 @@ struct Str51E0 {
 struct Panel64E8 { u8 pad[0x1FE]; u8 unk1FE; u8 unk1FF; };
 
 namespace vsh { void BusyIcon_Dec(); }
-#endif
 
-#if FW_VERSION < 201
 struct Dlg6628 {
     void **vt;
     u8 p4[0xC];
@@ -342,11 +340,11 @@ extern "C" s32 func_0000EF10(struct PageItemEFE4 *);
 /* leave the page: hide the back button, close the panel and resume the page below */
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION >= 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_00001DA8(s32, s32, s32);
 #endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_0000762C(void) {
     Unk_D_000663E8 *panel = D_000663E8;
     MsvPageCtl *page = D_00065FB8;
@@ -368,14 +366,10 @@ extern "C" s32 func_0000762C(void) {
     }
     return 1;
 }
-#endif
 
-#if FW_VERSION < 201
 /* the header (offset to top, RTTI) of the vtable D_00061BA0 */
 extern "C" const u32 D_00061B98[2] = { 0, 0 };
-#endif
 
-#if FW_VERSION < 201
 s32 func_00007798(s32 arg0) {
     s32 temp_v0;
     s32 var_v0;
@@ -499,8 +493,6 @@ struct Glb7A00 {
     s32 f0;
     Sub7A00 *f4;
 };
-
-struct FwAE30;
 
 extern "C" {
 s32 func_00007ABC(paf::PhWidget *, s32);
@@ -2125,42 +2117,19 @@ Class_00062138_4::~Class_00062138_4() {
 
 extern "C" s32 sceKernelCreateSema(void *, u32, s32, s32, void *);
 extern s32 D_00062168;
-extern "C" void func_0000941C(s32 *);
-
-extern "C" void func_0000941C(s32 *a) {
-    a[0] = (s32)&D_00062180;
-    a[1] = 0;
-    *(u8 *)((u8 *)a + 0x20) = 0;
-    a[0x24 / 4] = 0;
-    *(u8 *)((u8 *)a + 0x28) = 0;
-    a[0x2c / 4] = 0;
-    *(u8 *)((u8 *)a + 0x30) = 0;
-    a[0x34 / 4] = 0;
-    *(u8 *)((u8 *)a + 0x38) = 0;
-    a[0x3c / 4] = sceKernelCreateSema(&D_00062168, 0x100, 1, 1, 0);
-    a[2] = 0;
-    a[3] = 0;
-    a[4] = 0;
-    a[0x14 / 4] = 0;
-}
-
-extern "C" void func_00009498(s32 *);
-
-extern "C" void func_00009498(s32 *a) {
-    a[0] = (s32)&D_00062180;
-    a[1] = 0;
-    *(u8 *)((u8 *)a + 0x20) = 0;
-    a[0x24 / 4] = 0;
-    *(u8 *)((u8 *)a + 0x28) = 0;
-    a[0x2c / 4] = 0;
-    *(u8 *)((u8 *)a + 0x30) = 0;
-    a[0x34 / 4] = 0;
-    *(u8 *)((u8 *)a + 0x38) = 0;
-    a[0x3c / 4] = sceKernelCreateSema(&D_00062168, 0x100, 1, 1, 0);
-    a[2] = 0;
-    a[3] = 0;
-    a[4] = 0;
-    a[0x14 / 4] = 0;
+Class_00062180::Class_00062180() : f4(0) {
+    slot[0].used = 0;
+    slot[0].value = 0;
+    slot[1].used = 0;
+    slot[1].value = 0;
+    slot[2].used = 0;
+    slot[2].value = 0;
+    f38 = 0;
+    unk3C = sceKernelCreateSema(&D_00062168, 0x100, 1, 1, 0);
+    f8 = 0;
+    fC = 0;
+    f10 = 0;
+    f14 = 0;
 }
 
 Class_00062180::~Class_00062180() {

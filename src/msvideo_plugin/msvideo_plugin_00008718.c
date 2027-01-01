@@ -557,9 +557,6 @@ struct TbWid8898 : public paf::PhWidget {
     void SetTex(const paf::SurfaceRCPtr<paf::Surface> &t, s32 idx) {
         SetTexture(t, idx);
     }
-    void SetText(const WStr8898 &s, s32 idx) {
-        ((void (*)(TbWid8898 *, const WStr8898 &, s32))(*(void ***)this)[0xB0 / 4])(this, s, idx);
-    }
 };
 
 struct Ev8F8C;

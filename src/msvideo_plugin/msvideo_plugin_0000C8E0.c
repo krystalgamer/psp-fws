@@ -512,9 +512,6 @@ struct TbWid8898 : public paf::PhWidget {
     void SetTex(const paf::SurfaceRCPtr<paf::Surface> &t, s32 idx) {
         SetTexture(t, idx);
     }
-    void SetText(const WStr8898 &s, s32 idx) {
-        ((void (*)(TbWid8898 *, const WStr8898 &, s32))(*(void ***)this)[0xB0 / 4])(this, s, idx);
-    }
 };
 
 struct Ev8F8C;
@@ -3187,13 +3184,6 @@ s32 func_00012674(s32 arg0) {
 #if FW_VERSION < 201
 extern char D_00062ED0[];
 extern char D_00062EDC[];
-extern char D_00047548[];
-extern "C" void func_0001F328(void *);
-extern "C" void func_00022388(void *);
-extern "C" void func_000216C0(void *);
-extern "C" void func_0002F27C(void *);
-extern "C" void func_00025874(void *);
-extern "C" void func_00024B90(void *);
 #endif
 
 #if FW_VERSION == 100
