@@ -792,5 +792,24 @@ Iter1744C List1744C::Find(s32 key) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_000174E0);
+/* drops an item and its texts from the cache */
+s32 S_174E0::Erase(Iter1744C *it) {
+    if (*it == Iter1744C()) {
+        return 0x80070057;
+    }
+    VMapVal168F8 val = *(VMapVal168F8 *) func_00018C4C(this->mapC, &(**it));
+    this->used[0] -= val.size0;
+    this->used[1] -= val.size1;
+    if (val.text0 != 0) {
+        operator delete[](val.text0);
+        val.text0 = 0;
+    }
+    if (val.text1 != 0) {
+        operator delete[](val.text1);
+        val.text1 = 0;
+    }
+    func_00018ED4((s32) this->mapC, (s32) &(**it));
+    func_00018574((MusicList *) this, *(MusicListIter *) it);
+    return 0;
+}
 #endif
