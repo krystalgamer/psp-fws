@@ -906,7 +906,12 @@ void Class_00025288::SetBusy(bool on) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000D674);
+extern "C" void func_0000D674(paf::View *view, paf::PhWidget *widget, s32 idx) {
+    widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FAAC), idx << 16);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FABC), (idx << 16) | 7);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FAD0), (idx << 16) | 0xE);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -922,7 +927,12 @@ void func_0000D88C(paf::View *view, paf::PhWidget *widget, s32 idx) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000D88C);
+extern "C" void func_0000D88C(paf::View *view, paf::PhWidget *widget, s32 idx) {
+    widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FAE4), idx << 16);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FAF8), (idx << 16) | 7);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FB0C), (idx << 16) | 0xE);
+}
 #endif
 
 #if FW_VERSION < 250
@@ -982,9 +992,27 @@ struct Param14E34 {
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000DF40);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000D674);
+#endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000D88C);
+#if FW_VERSION == 103
+extern "C" void func_0000D674(paf::View *view, paf::PhWidget *widget, s32 idx) {
+    widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FAAC), idx << 16);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FABC), (idx << 16) | 7);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FAD0), (idx << 16) | 0xE);
+}
+#endif
+
+#if FW_VERSION == 103
+extern "C" void func_0000D88C(paf::View *view, paf::PhWidget *widget, s32 idx) {
+    widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FAE4), idx << 16);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FAF8), (idx << 16) | 7);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FB0C), (idx << 16) | 0xE);
+}
+#endif
+
+#if FW_VERSION == 103
 
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000DAA4);
 

@@ -2468,7 +2468,7 @@ void func_000343FC(VideoDispState150 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 typedef struct VideoDispState100 {
     u8 pad0[0x411 + LAYOUT_103_P1744 + LAYOUT_150_M1744];
     u8 unk411;
@@ -2477,7 +2477,9 @@ typedef struct VideoDispState100 {
     u8 pad584[0x48];
     s32 src[8];
 } VideoDispState100;
+#endif
 
+#if FW_VERSION == 103
 void func_00030B7C(VideoDispState100 *arg0) {
     arg0->dst[0] = arg0->src[0];
     arg0->dst[4] = arg0->src[1];
@@ -2670,15 +2672,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030D98);
 #endif
 
 #if FW_VERSION == 150
-typedef struct VideoDispState100 {
-    u8 pad0[0x411 + LAYOUT_103_P1744 + LAYOUT_150_M1744];
-    u8 unk411;
-    u8 pad412[0x152];
-    s32 dst[8];
-    u8 pad584[0x48];
-    s32 src[8];
-} VideoDispState100;
-
 struct AvcInfo_30D98 {
     u8 flags;
     u8 pad1[0x17];
@@ -2763,15 +2756,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00034720);
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00033284);
 #endif
 
-#if FW_VERSION == 152
-typedef struct VideoDispState100 {
-    u8 pad0[0x411 + LAYOUT_103_P1744 + LAYOUT_150_M1744];
-    u8 unk411;
-    u8 pad412[0x152];
-    s32 dst[8];
-    u8 pad584[0x48];
-    s32 src[8];
-} VideoDispState100;
+#if FW_VERSION >= 103 && FW_VERSION < 201
 
 extern "C" {
     void func_00031094(struct Obj31094 *, s32, bool);
@@ -2891,141 +2876,12 @@ void Obj31094::Method_31094(s32 idx, bool odd) {
     u8 *buf2 = self->b410 ? buf : 0;
     s32 r = sceMpegBaseCscAvc(buf, buf2, 0x100, self->avc534);
     if (r != 0) {
-        static const char kEmFmt[16] = "em:%d\n";
+        /* two or (1.03) three empty strings of removed messages follow */
+        static const char kEmFmt[PER_FW(8, 20, 16, 16)] = "em:%d\n";
         sce_paf_private_printf(kEmFmt, r);
     }
     self->surf94->Unlock();
 }
-#endif
-
-#if FW_VERSION == 150
-extern "C" {
-    void func_00031094(struct Obj31094 *, s32, bool);
-    void func_000312EC(struct Obj312EC *, s32, s32, s32);
-}
-
-extern "C" s32 sceMpegBaseCscAvc(void *, void *, s32, void *);
-
-struct Obj31094 {
-    u8 pad0[0x94];
-    paf::Surface *surf94;
-    u8 pad98[0x36C + LAYOUT_103_P1744 + LAYOUT_150_P352];
-    u32 h404;
-    u8 pad408[8];
-    u8 b410;
-    u8 pad411[0x11F];
-    s32 count530;
-    u32 avc534[4];
-    u32 dst544[8];
-    u32 src564[8];
-    u32 w584;
-    u32 w588;
-    void Method_31094(s32 idx, bool odd);
-};
-
-void Obj31094::Method_31094(s32 idx, bool odd) {
-    Obj31094 *self = this;
-    if (self->count530 == 2) {
-        u32 d0 = self->w584;
-        u32 d1 = self->w588;
-        u32 a0, a1, a2, a3, b0, b1, b2, b3;
-        a0 = self->src564[0];
-        a1 = self->src564[1];
-        a2 = self->src564[2];
-        a3 = self->src564[3];
-        b0 = self->src564[4];
-        b1 = self->src564[5];
-        b2 = self->src564[6];
-        b3 = self->src564[7];
-        self->src564[0] = a0 + d0 * 5;
-        self->src564[1] = a1 + d0 * 5;
-        self->src564[2] = a2 + d1 * 5;
-        self->src564[3] = a3 + d1 * 5;
-        self->src564[4] = b0 + d0 * 5;
-        self->src564[5] = b1 + d0 * 5;
-        self->src564[6] = b2 + d1 * 5;
-        self->src564[7] = b3 + d1 * 5;
-        self->dst544[0] = a0;
-        self->dst544[2] = a1;
-        self->dst544[4] = a2;
-        self->dst544[6] = a3;
-        self->dst544[1] = b0;
-        self->dst544[3] = b1;
-        self->dst544[5] = b2;
-        self->dst544[7] = b3;
-    } else if (idx & 1) {
-        u32 d0 = self->w584;
-        u32 d1 = self->w588;
-        u32 a0, a1, a2, a3, b0, b1, b2, b3;
-        b0 = self->src564[0];
-        b1 = self->src564[1];
-        b2 = self->src564[2];
-        b3 = self->src564[3];
-        a0 = self->src564[4];
-        a1 = self->src564[5];
-        a2 = self->src564[6];
-        a3 = self->src564[7];
-        self->src564[0] = b0 + d0 * 5;
-        self->src564[1] = b1 + d0 * 5;
-        self->src564[2] = b2 + d1 * 5;
-        self->src564[3] = b3 + d1 * 5;
-        self->src564[4] = a0 + d0 * 6;
-        self->src564[5] = a1 + d0 * 6;
-        self->src564[6] = a2 + d1 * 6;
-        self->src564[7] = a3 + d1 * 6;
-        self->dst544[0] = a0;
-        self->dst544[2] = a1;
-        self->dst544[4] = a2;
-        self->dst544[6] = a3;
-        self->dst544[1] = b0;
-        self->dst544[3] = b1;
-        self->dst544[5] = b2;
-        self->dst544[7] = b3;
-    } else {
-        u32 d0 = self->w584;
-        u32 d1 = self->w588;
-        u32 a0, a1, a2, a3, b0, b1, b2, b3;
-        a0 = self->src564[0];
-        a1 = self->src564[1];
-        a2 = self->src564[2];
-        a3 = self->src564[3];
-        b0 = self->src564[4];
-        b1 = self->src564[5];
-        b2 = self->src564[6];
-        b3 = self->src564[7];
-        self->src564[0] = a0 + d0 * 6;
-        self->src564[1] = a1 + d0 * 6;
-        self->src564[2] = a2 + d1 * 6;
-        self->src564[3] = a3 + d1 * 6;
-        self->src564[4] = b0 + d0 * 5;
-        self->src564[5] = b1 + d0 * 5;
-        self->src564[6] = b2 + d1 * 5;
-        self->src564[7] = b3 + d1 * 5;
-        self->dst544[0] = a0;
-        self->dst544[2] = a1;
-        self->dst544[4] = a2;
-        self->dst544[6] = a3;
-        self->dst544[1] = b0;
-        self->dst544[3] = b1;
-        self->dst544[5] = b2;
-        self->dst544[7] = b3;
-    }
-    u8 *buf = (u8 *)self->surf94->Lock();
-    if (odd != 0) {
-        buf = buf + ((self->h404 >> 1) << 10) + 0x400;
-    }
-    u8 *buf2 = self->b410 ? buf : 0;
-    s32 r = sceMpegBaseCscAvc(buf, buf2, 0x100, self->avc534);
-    if (r != 0) {
-        static const char kEmFmt[16] = "em:%d\n";
-        sce_paf_private_printf(kEmFmt, r);
-    }
-    self->surf94->Unlock();
-}
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031094);
 #endif
 
 #if FW_VERSION == 150
@@ -3041,7 +2897,43 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0003379C);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031740);
+typedef paf::SurfaceRCPtr<paf::Surface> (*GetSurfFn_31740)(void *);
+
+/* the string is first used by func_0003057C, which is still asm */
+#if FW_VERSION == 103
+extern "C" const char D_0004748C[];
+#define COPY_ERROR_MSG D_0004748C
+#else
+extern "C" const char D_00049500[];
+#define COPY_ERROR_MSG D_00049500
+#endif
+
+struct SnapObj31740 {
+    u8 pad0[4];
+    paf::PhWidget *widget4;
+    u8 pad8[0x41C + PER_FW(0, 0x6D0, 0x830, 0x830)];
+    paf::Surface *surf424;
+    s32 unk428_103;
+    u8 taken428;
+    void Method_31740();
+};
+
+void SnapObj31740::Method_31740() {
+    paf::PhScene *scene = (paf::PhScene *) this->widget4->unk1D0;
+    u8 *cam = (u8 *)scene->GetCamera(0);
+    paf::SurfaceRCPtr<paf::Surface> surf = ((GetSurfFn_31740)func_00004B8C)(cam + 0x454);
+    if (surf.ptr != 0) {
+        paf::Surface *dst = this->surf424;
+        if (__builtin_expect(dst != 0, 0)) {
+            s32 page = surf.ptr->GetActivePage((paf::Surface::PageMode)1);
+            s32 err = dst->Copy(0, surf, page);
+            if (err != 0) {
+                sce_paf_private_printf(COPY_ERROR_MSG, err);
+            }
+            this->taken428 = 1;
+        }
+    }
+}
 
 void func_00031804(s32 arg0) {
     paf::PhApplication::FinishDispList();

@@ -3515,7 +3515,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00010EF8);
 /* vtable of Class_00024FE8 (data; every version includes D_00024FE8 above) */
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 250) && !(FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000827C);
 #endif
 

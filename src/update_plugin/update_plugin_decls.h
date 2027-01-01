@@ -919,12 +919,10 @@ void func_00000958(void);
 void func_00000984(void);
 #if FW_VERSION < 201
 void func_00000A10(paf::PhWidget *w);
-void func_00000AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00000C40(paf::PhWidget *w);
 void func_00000D8C(s32 arg);
-#else
-s32 func_00000AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 #endif
+s32 func_00000AB4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
 void func_00000EE8(paf::PhWidget *w);
 void func_00000F5C(void);
 void func_00000FF4(void);

@@ -360,7 +360,6 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0310BC", D_00065090);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", func_00027A40);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", func_000283D8);
 #endif
 
 #if FW_VERSION == 150
@@ -372,7 +371,6 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0310BC", D_00065090);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", func_00027A40);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", func_000283D8);
 #endif
 
 #if FW_VERSION == 103
@@ -383,7 +381,9 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0310BC", D_00065084);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0310BC", D_00065090);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", func_00027A40);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" {
 void func_00033944(Class_00049058 *);
 s32 func_0002C1E8(Obj29B9C *, u32);
@@ -672,7 +672,7 @@ void Class_00049058::Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4) {
 extern "C" const u32 D_0004904C_pad[3] = { 0, 0, 0 };
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100
 struct Obj283D8 {
     u8 pad0[0x90];
     s32 f90;

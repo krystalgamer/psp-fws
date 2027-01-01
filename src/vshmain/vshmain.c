@@ -1,11 +1,12 @@
 /* lang: c++ */
-/* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
-/* cflags[151]: -O2 -ffunction-sections -fno-merge-constants */
-/* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
-/* cflags[103]: -O2 -ffunction-sections -fno-merge-constants */
-/* cflags[102]: -O2 -ffunction-sections -fno-merge-constants */
+/* cst[100]: unmerged */
+/* cst[102]: unmerged */
+/* cst[103]: unmerged */
+/* cst[150]: unmerged */
+/* cst[151]: unmerged */
+/* cst[152]: unmerged */
+
 /* cflags: -O2 -ffunction-sections */
-/* cflags[100]: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "vshmain_decls.h"
@@ -729,8 +730,6 @@ INCLUDE_RODATA("nonmatchings/vshmain", D_0001C750);
 INCLUDE_RODATA("nonmatchings/vshmain", D_0001C774);
 
 INCLUDE_RODATA("nonmatchings/vshmain", D_0001C780);
-
-INCLUDE_RODATA("nonmatchings/vshmain", D_0001C7A8);
 
 #endif
 
@@ -2109,7 +2108,35 @@ extern "C" void func_0000117C(paf::View *arg0) {
 
 INCLUDE_ASM("nonmatchings/vshmain", func_000011B8);
 
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/vshmain", func_000012EC);
+#endif
+
+#if FW_VERSION == 103
+extern "C" const char D_00019A18[], D_00019A3C[], D_00019A48[];
+extern "C" void func_000014E0(paf::View *view);
+/* load the auth plugin */
+extern "C" void func_000012EC(void) {
+    if (D_0001D988 & 0x80) {
+        return;
+    }
+    paf::Module module(D_00019A18, 0, 0);
+    VmPluginIface *iface = (VmPluginIface *) module.GetInterface(1);
+    paf::View::InitParam param;
+
+    param.name = D_00019A3C;
+    param.module = D_000285E4;
+    param.callbacks.unk0 = iface->unk0;
+    param.callbacks.unk4 = iface->unk4;
+    param.callbacks.unk8 = iface->unkC;
+    param.rco = D_00019A48;
+    param.unk34 = 0x30;
+    param.unk4C = 0xC;
+    paf::View::Load(param, func_000014E0);
+    D_0001D988 |= 0x80;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2243,9 +2270,56 @@ void func_000011FC(paf::View *arg0) {
     func_00001238();
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00001238);
+#endif
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0000136C);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" const char D_0001C6F0[], D_0001C718[], D_0001C728[];
+/* load the impose plugin */
+extern "C" void func_00001238(void) {
+    if (D_0001D988 & 0x41) {
+        return;
+    }
+    paf::Module module(D_0001C6F0, 0, 0);
+    VmPluginIface *iface = (VmPluginIface *) module.GetInterface(1);
+    paf::View::InitParam param;
+
+    param.name = D_0001C718;
+    param.module = D_000285E4;
+    param.callbacks.unk0 = iface->unk0;
+    param.callbacks.unk4 = iface->unk4;
+    param.callbacks.unk8 = iface->unkC;
+    param.unk34 = 0;
+    param.unk38 = 0x2C000;
+    param.rco = D_0001C728;
+    param.unk4C = 0xC;
+    paf::View::Load(param, 0);
+    D_0001D988 |= 0x40;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" const char D_0001C750[], D_0001C774[], D_0001C780[];
+extern "C" void func_000014E0(paf::View *view);
+/* load the auth plugin */
+extern "C" void func_0000136C(void) {
+    if (D_0001D988 & 0x80) {
+        return;
+    }
+    paf::Module module(D_0001C750, 0, 0);
+    VmPluginIface *iface = (VmPluginIface *) module.GetInterface(1);
+    paf::View::InitParam param;
+
+    param.name = D_0001C774;
+    param.module = D_000285E4;
+    param.callbacks.unk0 = iface->unk0;
+    param.callbacks.unk4 = iface->unk4;
+    param.callbacks.unk8 = iface->unkC;
+    param.rco = D_0001C780;
+    param.unk34 = 0x30;
+    param.unk4C = 0xC;
+    paf::View::Load(param, func_000014E0);
+    D_0001D988 |= 0x80;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2531,11 +2605,12 @@ void func_0000166C(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-void func_00001798(void) {
+/* job function: its result goes to func_0000159C */
+s32 func_00001798(s32 a, s32 job) {
 #if FW_VERSION < 150
-    func_00003E7C();
+    return func_00003E7C();
 #else
-    func_00004378();
+    return func_00004378();
 #endif
 }
 #endif
@@ -2552,13 +2627,35 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00001560);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain", func_0000159C);
-
-INCLUDE_ASM("nonmatchings/vshmain", func_000015F0);
-
-INCLUDE_ASM("nonmatchings/vshmain", func_00001600);
-
-INCLUDE_ASM("nonmatchings/vshmain", func_00001610);
+extern "C" s32 D_00020914;
+extern Arr_00004098 D_0003031C;
+/* the auth plugin finished */
+extern "C" void func_0000159C(s32 a, s32 b, s32 c, s32 result) {
+    switch (result) {
+    case 0:
+        func_00000DE4(4);
+        D_0001D988 |= 1;
+        break;
+    case 1:
+        func_00000DE4(8);
+        break;
+    case 2:
+    case 3:
+    case 4:
+        func_00000458(1, result);
+        func_00000DE4(8);
+        break;
+    case 5:
+        D_0001D988 |= 2;
+        func_00000DE4(0x40);
+        if (D_00020914 == 1) {
+            func_0000136C();
+        } else {
+            D_0003031C.PushBack(VCallback(func_0000136C));
+        }
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2601,7 +2698,39 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000016C8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain", func_00001748);
+extern "C" void func_0000159C(s32, s32, s32, s32);
+extern "C" s32 D_0002091C;
+/* the disc drive's first event at boot */
+extern "C" void func_00001748(u32 status) {
+    D_0002091C = func_00014D78();
+    if (D_000208B8 == 2) {
+        if ((status & 0xF0) == 0x10) {
+            u32 kind = func_00024910();
+            if (kind == 1 || kind == 2) {
+                Job_Start(0, func_00001798, 0, -1, -1, (VmJobDoneFunc) func_0000159C);
+                return;
+            }
+        }
+        func_00000DE4(0x10);
+    } else if (D_000208B8 == 3) {
+        func_00000DE4(0x20);
+    } else if (D_000208B8 != 1) {
+        if (status & 2) {
+            func_00000458(0, 2);
+            func_00000DE4(8);
+        } else if (status & 4) {
+            func_00000458(0, 4);
+            func_00000DE4(8);
+        } else if (status & 8) {
+            func_00000458(0, 8);
+            func_00000DE4(8);
+        } else if (status & 0x100) {
+            Job_Start(0, func_00001798, 0, -1, -1, (VmJobDoneFunc) func_0000159C);
+        } else {
+            func_00000DE4(8);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 100

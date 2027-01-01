@@ -298,16 +298,6 @@ typedef char chk_OskStrList[(sizeof(OskStrList) == 0x18) ? 1 : -1];
 /* the widgets whose +0x1D0 is their dialog plane (as game/sysconf PhMenuList/PhXmList) */
 class OskWidget : public paf::PhWidget {
 public:
-#if FW_VERSION >= 150
-    const char *name;       /* +0x004: the widget name (key widgets: "btnfcs_..") */
-    u8 unk008[0x1D0 - 8];
-    paf::PhWidget *unk1D0;  /* +0x1D0 */
-    u8 unk1D4[0x1FE - 0x1D4];
-    u8 unk1FE;              /* +0x1FE: camera update flags (cleared before UpdateCameras) */
-    u8 unk1FF;              /* +0x1FF */
-    u8 unk200[0x320 - 0x200];
-    vec4 unk320;            /* +0x320: the key widgets' base colour? */
-#endif
     const vec4 &GetUnk320() const { return *(const vec4 *) &unk320; }
 };
 #endif
@@ -761,7 +751,7 @@ extern OskStrList D_0000EC6C[0x15];
 extern OskStrList D_0000EE64[0x15];
 extern OskKeyChars *D_0000F05C[6];
 extern s32 D_0000F0A0;
-#if defined(__cplusplus) && FW_VERSION < 150
+#if defined(__cplusplus) && FW_VERSION < 201
 class Elem_0000F0B0 {
 public:
     Elem_0000F0B0() {}
@@ -771,7 +761,13 @@ public:
 class Class_0000F0B0 {
 public:
     Elem_0000F0B0 e;
+#if FW_VERSION == 100
     u32 unk4[0xA1];
+#elif FW_VERSION < 150
+    u32 unk4[0xA5];
+#else
+    u32 unk4[0x8D];
+#endif
 };
 extern Class_0000F0B0 D_0000F0B0;
 #else
@@ -889,7 +885,7 @@ extern const char D_00011894[];
 extern const char D_000118A0[];
 extern const char D_000118AC[];
 extern const char D_000118B4[];
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern M2C_UNK D_000118C0;
 #endif
 extern M2C_UNK D_000118CC;
@@ -899,22 +895,22 @@ extern const char D_000120F4[];
 #endif
 extern const char D_000118E8[];
 #if FW_VERSION < 201
-extern s32 D_000118F4;
+extern const char D_000118F4[];
 #endif
 #if FW_VERSION < 201
-extern s32 D_00011908;
+extern const char D_00011908[];
 #endif
 #if FW_VERSION < 201
-extern s32 D_00011914;
+extern const char D_00011914[];
 #endif
 #if FW_VERSION < 201
-extern s32 D_00011920;
+extern const char D_00011920[];
 #endif
 extern M2C_UNK D_00011ABC;
 extern M2C_UNK D_00011AC4;
 extern M2C_UNK D_00011AD0;
 #if FW_VERSION < 201
-extern M2C_UNK D_00011F64;
+extern const char D_00011F64[];
 #endif
 extern const char D_000120FC[];
 extern const u16 D_00012110[];

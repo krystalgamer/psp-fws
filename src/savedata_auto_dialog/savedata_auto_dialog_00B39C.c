@@ -363,15 +363,9 @@ void func_0000BC30(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0000BC4C(void *base, s32 n, s32 size, s32 (*cmp)(const char *, const char *)) {
     sce_paf_private_qsort(base, n, size, cmp);
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-void func_0000BC4C(s32 arg0) {
-    sce_paf_private_qsort();
 }
 #endif
 
@@ -474,6 +468,34 @@ extern "C" s32 func_0000BF88(s32 job) {
     return Job_isCanceled(job) != 0;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000BFB4);
-
 #endif
+
+#if (FW_VERSION >= 102 && FW_VERSION < 150) && !(FW_VERSION == 102)
+INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000BFB4);
+#endif
+
+#if FW_VERSION == 102
+void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
+    func_0000BD60((SuStateObj *)(this), idx, 1);
+    if (func_0000BE2C((SuStateObj *)(this)) != 0) {
+        return;
+    }
+    if (p->unk51 != 0) {
+        return;
+    }
+    if (p == 0) {
+        return;
+    }
+    if (q != 0) {
+        void *w;
+        this->owner = p;
+        this->item = q;
+        func_0000BD58((SuStateObj *)(this), 2);
+        w = p->jobMgr;
+        this->jobId = Job_Start(0, (void (*)()) func_0000C130, (s32) this, -1, -1, (s32 (*)(s32)) func_0000C1B0);
+        func_0000AFC4(w, this->jobId);
+        func_0000B084((struct SdMgrB084 *)this->owner->jobMgr, this->jobId, 2);
+    }
+}
+#endif
+

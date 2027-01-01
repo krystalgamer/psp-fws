@@ -158,28 +158,47 @@ void func_0001DB4C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION == 103
+extern "C" {
+void func_0002A0F0(s32);
+void func_00038648(s32);
+void func_00037A10(s32);
+void func_00028510(s32);
+}
+#endif
+
+/* the member objects' flush functions have other addresses, and so other names, in each version */
+#define FLUSH_178 PER_FW(func_00028A20, func_0002A0F0, func_0002AA88, func_0002AA88)
+#define FLUSH_200 PER_FW(func_00036164, func_00038648, func_00039CB0, func_00039CB0)
+#define FLUSH_29C PER_FW(func_000279F0, func_00026F88, func_00029910_v150, func_00029850)
+#define FLUSH_410 PER_FW(func_0003563C, func_00037A10, func_00039014, func_00039014)
+#define FLUSH_550 PER_FW(func_00026F88, func_00028510, func_00028D48, func_00028D48)
 extern "C" void func_0001DB58(Class_00043250 *t, u32 flags) {
     if (flags & 1)
         func_00036F68((s32)&t->m40);
     if (flags & 2)
-        func_00028A20((s32)&t->m178);
+        FLUSH_178((s32)&t->m178);
     if (flags & 4)
-        func_00036164((s32)&t->m200);
+        FLUSH_200((s32)&t->m200);
     if (flags & 8)
-        func_000279F0((s32)&t->m29C);
+        FLUSH_29C((s32)&t->m29C);
     if (flags & 0x10)
-        func_0003563C((s32)&t->m410);
+        FLUSH_410((s32)&t->m410);
     if (flags & 0x20)
-        func_00026F88((s32)&t->m550);
+        FLUSH_550((s32)&t->m550);
     if (flags & 0x40)
 #if FW_VERSION >= 150
         t->m764->v2();
+#elif FW_VERSION == 103
+        func_0003CBF8((struct Obj3A028 *)t->m764);
 #else
         func_0003A028((s32)t->m764);
 #endif
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" s32 func_0001DC44(Class_00043250 *t, s32 a, s32 b, s32 c, s32 d, S40 e) {
     t->v46();
     s32 r = t->v26(a, b, c, d, e);
@@ -2062,8 +2081,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin_100_1CF9C", D_000431C4);
 INCLUDE_RODATA("nonmatchings/video_plugin_100_1CF9C", D_000431D4);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_100_1CF9C", D_000431E0);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0002087C);
 
 extern "C" s32 func_0001DC44(Class_00043250 *t, s32 a, s32 b, s32 c, s32 d, S40 e) {
     t->v46();

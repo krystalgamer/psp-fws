@@ -1335,6 +1335,9 @@ typedef struct SuTable10 {
     u8 ready;
     u8 pad06[2];
     s32 count;
+#if FW_VERSION >= 150
+    s32 unk150_0C;
+#endif
     SuEntry34 *buf;
     SuEntry34 *items;
 #ifdef __cplusplus
@@ -3119,7 +3122,7 @@ s32 func_00009688(struct Obj_9688 *obj, const char *dir, const char (*names)[0x1
 s32 func_000097B0(SuWidget *arg0, u32 arg1);
 SuEntry34 *func_000098BC(SuTable10 *t, s32 i);
 s32 func_000098EC(SuEntryTable *o, s32 i);
-s32 func_00009910(void);
+s32 func_00009910(SdSaveParam *param);
 s32 func_0000998C(s32 arg0);
 s32 func_000099AC(s32 a, s32 b);
 s32 func_000099E8(s32 arg0);
@@ -3185,7 +3188,7 @@ void func_0000B734(struct Vec12Ptr *a, s32 n);
 void func_0000B818(void);
 void func_0000B834(void);
 void func_0000B850(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 250
 void func_0000B86C(void *base, s32 n, s32 size, s32 (*cmp)(const char *, const char *));
 #else
 void func_0000B86C(s32 arg0);
@@ -3502,6 +3505,7 @@ s32 func_00013898(s32 arg0);
 s32 func_000138D0(const char *pDirName);
 s32 func_00013960(SdPreviewLoader *arg0, s32 arg1);
 s32 func_00013970(const char *pDirName, const char *pFileName);
+s32 sceIoChstat(const char *path, void *st, s32 bits);
 s32 func_00013A48(s32 arg0);
 /* the out values are loosely typed: the struct field types steer the store/load scheduling */
 enum SuDevCount { SU_DEV_COUNT_0 };

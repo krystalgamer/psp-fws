@@ -836,8 +836,19 @@ public:
 /* vtable _ZTV14Class_00062180 is data (vptr = label - 8 + 8) */
 class Class_00062180 {
 public:
-    u8 pad4[0x38];
-    s32 unk3C;
+    void *f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    u8 pad18[8];
+    struct Slot {
+        u8 used;
+        s32 value;
+    } slot[3];
+    u8 f38;
+    s32 unk3C;                  /* semaphore "ScePafMutex" */
+    Class_00062180();
     virtual ~Class_00062180();
 };
 #endif
@@ -7872,7 +7883,7 @@ void func_00018250(s32 arg0);
 void func_0001826C(s32 arg0);
 void func_00018288(s32 arg0);
 void func_0001828C(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00018294(char *arg0, int arg1);
 #else
 void func_00018294(s32 arg0);
@@ -8587,7 +8598,7 @@ s32 func_00028C18(VideoStateObj *arg0);
 s32 func_00028C3C(VideoStateObj *arg0);
 #endif
 s32 func_00028D04(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 u32 func_00028D38(struct MsvSink *);
 #else
 void func_00028D38(VideoStateObj *arg0);
@@ -8651,8 +8662,10 @@ M2C_UNK func_0002A87C(s32);
 struct Obj2A8E4;
 void func_0002A8E4(Obj2A8E4 *);
 M2C_UNK func_0002AC58(s32);
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0002AC8C(Class_00049058 *arg0, s32 arg1, s32 arg2);
+#endif
+#if FW_VERSION == 103
 #endif
 M2C_UNK func_0002ACA4(s32);
 void func_0002ADF4(s32 arg0);
@@ -9860,7 +9873,7 @@ public:
     virtual void v20();
     virtual void v21();
     virtual s32 Put(MsvItem *it);
-    u8 pad4[0x90];
+    u8 pad4[0x90 + PER_FW(0, 4, 4, 4)];
     s32 unk94;                  /* demuxer handle, func_00035F00 */
 };
 

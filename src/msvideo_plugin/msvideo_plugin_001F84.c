@@ -99,11 +99,11 @@ s32 func_000020D0(s32 mode) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 271)
+#if FW_VERSION >= 103 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000020D0);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_00002188(s32 arg0) {
 #if FW_VERSION >= 103 && FW_VERSION < 201
     if (arg0 == 2 && D_00065DE0 != 0) {
@@ -125,7 +125,7 @@ void func_00002188(s32 arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002188);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_000021FC(void) {
     paf::View *v = (paf::View *) paf::View::Find(D_000615CC);
     if (v != 0) {
@@ -279,13 +279,7 @@ extern "C" void func_000024A8(void) {
 #if FW_VERSION < 201
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000020D0);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002188);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000021FC);
 #endif
 
