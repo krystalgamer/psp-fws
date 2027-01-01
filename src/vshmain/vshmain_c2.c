@@ -1682,12 +1682,81 @@ extern "C" void func_0000D908(Unk_D_0003089C *m) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D9B8);
-#endif
-
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_0000E12C(Unk_D_0003089C *arg0);
+extern "C" VmBarItem D_0002025C[], D_0002036C[], D_000203F4[], D_00020614[], D_00020724[];
+#define VM_COLUMN ((paf::PhXmList *) ColAt(m->xmbar->columns, column))
+/* bring the new item `idx` of `column` into focus if the column may move by itself (a function of this size is not inlined) */
+#define VM_SHOW_INSERTED    if (func_0000D828(m, column)) { \
+        VM_COLUMN->SetInsertedItemPos(idx, idx); \
+        while (m->xmbar->GetFocusedItemIndex(column) < idx) { \
+            VM_COLUMN->ScrollDown(200.0f, 0); \
+        } \
+        while (m->xmbar->GetFocusedItemIndex(column) > idx) { \
+            VM_COLUMN->ScrollUp(200.0f, 0); \
+        } \
+        m->unk150_88[column] = 1; \
+    } \
+    if (column == m->xmbar->curList && vsh::OptionMenu::IsOpen()) { \
+        VM_COLUMN->BlinkEnd(0.0f); \
+    }
+/* a disc was inserted: add its items to the bar (video, music, game, update; 1.52 knows video discs of a second kind) */
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DB58);
+extern "C" void func_0000DB58(Unk_D_0003089C *m) {
+#else
+extern "C" void func_0000D9B8(Unk_D_0003089C *m) {
+#endif
+    s32 column;
+    s32 idx;
+func_0000E12C(m);
+    if (m->unk11D) {
+        if (m->disc.unk0) {
+            m->disc.unk0 = 0;
+        }
+        return;
+    }
+    m->unk11D = true;
+    if (m->disc.unk102_8 & 0x20) {
+        column = 2;
+        idx = 0;
+        if (m->disc.unk102_38 == 1) {
+            func_000174C0(m, column, idx, D_0002036C);
+        } else {
+            func_000174C0(m, column, idx, D_0002025C);
+        }
+        VM_SHOW_INSERTED
+    }
+    if (m->disc.unk102_8 & 0x40) {
+#if FW_VERSION == 152
+        column = m->disc.unk102_50 == 8 ? 2 : 3;
+#else
+        column = 3;
+#endif
+        idx = 0;
+        func_000174C0(m, column, idx, D_000203F4);
+        VM_SHOW_INSERTED
+    }
+    if (m->disc.unk102_8 & 0x10) {
+        column = 4;
+        idx = 2;
+        func_000174C0(m, column, idx, D_00020614);
+        VM_SHOW_INSERTED
+    }
+    if ((m->disc.unk102_8 & 0x80) && !m->disc.unk28) {
+        column = 4;
+        idx = 2;
+        if (m->disc.unk102_8 & 0x10) {
+            idx = 3;
+        }
+        func_000174C0(m, column, idx, D_00020724);
+        if (m->unk150_74[4] == 0x14 && m->unk150_88[4] == 3) {
+            m->unk150_88[4] = 1;
+            VM_SHOW_INSERTED
+        }
+    }
+}
+#undef VM_SHOW_INSERTED
+#undef VM_COLUMN
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

@@ -107,6 +107,11 @@ D_000201D4 = D_000200E4;
 D_000202E4 = D_000201F4;
 D_0002047C = D_0002038C;
 D_0002069C = D_000205AC;
+D_0002025C = D_0002016C;
+D_0002036C = D_0002027C;
+D_000203F4 = D_00020304;
+D_00020614 = D_00020524;
+D_00020724 = D_00020634;
 _ZN3vsh11ContentInfoD1Ev = sceVshCommonGui_57F57F40;
 /* "tex_playing" and "tex_playing_shadow", literals of the C constructor that the assembly of func_0000FF5C also uses */
 D_0002A558 = 0x0001DDE8;
