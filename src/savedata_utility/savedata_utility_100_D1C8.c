@@ -87,7 +87,24 @@ Class_00024FE8::~Class_00024FE8() {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00008B30);
+extern "C" s32 func_00008B30(SdPreviewLoader *o) {
+    SuPageCtx *owner = o->owner;
+    if (owner == 0) {
+        func_0000B978((SuStateObj *) o, 0x10);
+        return -1;
+    }
+    func_0000B978((SuStateObj *) o, 4);
+    SuDialogFlag *ms = o->owner->unk24;
+    s32 r = func_000116A8(owner->unk54, ms->unk18 * ms->unk0C, 1);
+    if (r < 0) {
+        o->unk18 = 0;
+        func_0000B978((SuStateObj *) o, 0x10);
+        return r;
+    }
+    o->unk18 = r;
+    func_0000B978((SuStateObj *) o, 8);
+    return 0;
+}
 
 extern "C" s32 func_00008BD4(SdSaveParam *o, u8 *out) {
     if (o == 0) return -1;
@@ -364,6 +381,10 @@ extern "C" s32 func_00015054(const char *oldName, const char *newName);
 extern "C" s32 func_00014CDC(const char *dir, const char *file);
 extern "C" s32 func_000129A0(const char *dirName, s32 title, const char *data, u16 flag);
 extern "C" s32 func_00016CC0(s32 handle, const char *name, void *data, u32 size, s32 a, s32 b);
+
+
+
+
 
 
 /* write the save data `param` describes into directory `dirName` */
@@ -821,7 +842,24 @@ fail_calc:
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_100_D1C8", func_00009324);
+extern "C" s32 func_00009324(SdPreviewLoader *o) {
+    SuPageCtx *owner = o->owner;
+    if (owner == 0) {
+        func_0000B978((SuStateObj *) o, 0x10);
+        return -1;
+    }
+    func_0000B978((SuStateObj *) o, 4);
+    SuDialogFlag *ms = o->owner->unk24;
+    s32 r = func_000116A8(owner->unk54, ms->unk18 * ms->unk0C, 1);
+    if (r < 0) {
+        o->unk18 = 0;
+        func_0000B978((SuStateObj *) o, 0x10);
+        return r;
+    }
+    o->unk18 = r;
+    func_0000B978((SuStateObj *) o, 8);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100

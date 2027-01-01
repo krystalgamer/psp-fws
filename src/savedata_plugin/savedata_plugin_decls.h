@@ -1930,6 +1930,7 @@ typedef struct SuTable10 {
 #else
     s32 Load(s32 first, s32 max, s32 (*isCanceled)(s32) = 0, s32 job = 0);
 #endif
+    s32 Method_8FEC(s32 n);
 #endif
 } SuTable10;
 

@@ -6,13 +6,13 @@
 
 template <> paf::SurfaceRCPtr<Rc_0000E65C> &paf::SurfaceRCPtr<Rc_0000E65C>::operator=(Rc_0000E65C *p);
 
-template <> paf::SurfaceRCPtr<Rc_00003B4C> &paf::SurfaceRCPtr<Rc_00003B4C>::operator=(Rc_00003B4C *p);
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 
 /* the module's instance of the paf smart pointer for Rc_0000E65C (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 
-/* the module's instance of the paf smart pointer for Rc_00003B4C (explicit specializations, defined below) */
-template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
+/* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 
 #if FW_VERSION == 100
 s32 func_00010FD4(Class_000201C8 *obj, const char *page) {

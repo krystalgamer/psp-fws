@@ -7,13 +7,13 @@
 
 template <> paf::SurfaceRCPtr<Rc_0000E65C> &paf::SurfaceRCPtr<Rc_0000E65C>::operator=(Rc_0000E65C *p);
 
-template <> paf::SurfaceRCPtr<Rc_00003B4C> &paf::SurfaceRCPtr<Rc_00003B4C>::operator=(Rc_00003B4C *p);
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 
 /* the module's instance of the paf smart pointer for Rc_0000E65C (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 
-/* the module's instance of the paf smart pointer for Rc_00003B4C (explicit specializations, defined below) */
-template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
+/* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 
 #if FW_VERSION < 150
 Arr_0000B39C::Arr_0000B39C(const VAlloc_0000B39C &) : data(NULL), count(0), capacity(0) {
@@ -35,9 +35,7 @@ Arr_0000B39C::~Arr_0000B39C() {
 
 Arr_0000B438::Arr_0000B438(const VAlloc_0000B438 &) : data(NULL), count(0), capacity(0) {
 }
-#endif
 
-#if FW_VERSION < 150
 Arr_0000B438::~Arr_0000B438() {
     VArrElem *p = this->data;
 
@@ -361,15 +359,11 @@ void func_0000BC14(void) {
 void func_0000BC30(void) {
     sce_paf_private_free();
 }
-#endif
 
-#if FW_VERSION < 150
 void func_0000BC4C(void *base, s32 n, s32 size, s32 (*cmp)(const char *, const char *)) {
     sce_paf_private_qsort(base, n, size, cmp);
 }
-#endif
 
-#if FW_VERSION < 150
 Class_0001FEA0::Class_0001FEA0(s32 arg1) {
     func_0000BD48((SuStateObj *)(this));
     this->owner = (SuPageCtx *) arg1;
@@ -467,11 +461,34 @@ extern "C" s32 func_0000BF88(s32 job) {
     }
     return Job_isCanceled(job) != 0;
 }
-
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) && !(FW_VERSION == 102)
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00B39C", func_0000BFB4);
+#if FW_VERSION == 103
+void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
+    func_0000BD60((SuStateObj *)this, idx, 1);
+    if (p == 0) {
+        return;
+    }
+    if (p->unk53) {
+        return;
+    }
+    if (p->unk51 != 0) {
+        return;
+    }
+    if (func_0000BE2C((SuStateObj *)(this)) != 0) {
+        return;
+    }
+    if (q != 0) {
+        void *w;
+        this->owner = p;
+        this->item = q;
+        func_0000BD58((SuStateObj *)(this), 2);
+        w = p->jobMgr;
+        this->jobId = Job_Start(0, (void ( *)()) func_0000C130, this, -1, -1, (s32 ( *)(int)) func_0000C1B0);
+        func_0000AFC4(w, this->jobId);
+        func_0000B084((struct SdMgrB084 *)this->owner->jobMgr, this->jobId, 2);
+    }
+}
 #endif
 
 #if FW_VERSION == 102
@@ -498,4 +515,3 @@ void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
     }
 }
 #endif
-

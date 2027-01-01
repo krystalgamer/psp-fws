@@ -197,12 +197,15 @@ s32 func_00010814(Class_000227B8Ex *o, s32 idx)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_0000FD28(SuStateObj *obj);
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00010924(SuStateObj *obj);
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 /* drop the idx-th page of the list once it is idle */
 s32 func_00010814(Class_000227B8Ex *o, s32 idx) {
     VList *l = &o->list;
@@ -447,11 +450,25 @@ void func_00012EF8(s32 a, s32 b, s32 c, Class_00020CB8 *o)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00011D6C);
+extern "C" s32 func_00011D6C(Class_000227B8Ex *o) {
+    for (VList::iterator it = o->list.begin(); it != o->list.end(); it++) {
+        if (func_0000CA3C((SuStateObj *) *it) == 0 && ((SuStateObj *) *it)->unk08 != 1) {
+            return 0;
+        }
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00011728);
+extern "C" s32 func_00011728(Class_000227B8Ex *o) {
+    for (VList::iterator it = o->list.begin(); it != o->list.end(); it++) {
+        if (func_0000CA3C((SuStateObj *) *it) == 0 && ((SuStateObj *) *it)->unk08 != 1) {
+            return 0;
+        }
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 201
