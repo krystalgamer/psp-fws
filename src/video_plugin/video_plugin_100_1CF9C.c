@@ -17,7 +17,7 @@ void func_00026C1C(void *);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_00043250::Class_00043250() : Class_00043FD0((M2C_UNK) D_0004312C, (M2C_UNK) D_00043138) {
 }
 
@@ -43,21 +43,48 @@ extern "C" void *func_000219E4(const char *);
 extern "C" void func_0003936C(void *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION == 103
+extern char D_000460DC[];
+#define BUSY_EVF_NAME D_000460DC
+#define HDL_SET_SOURCE func_0003B388
+#elif FW_VERSION >= 150
+extern char D_00048100[];
+#define BUSY_EVF_NAME D_00048100
+#define HDL_SET_SOURCE func_0003F7D4
+#else
+#define HDL_SET_SOURCE func_0003B37C
+#endif
+
 Class_00043250::Class_00043250(const char *path)
     : Class_00043FD0((M2C_UNK) &D_00043154, (M2C_UNK) &D_00043144),
-      m76C(D_00043164) {
+      m76C(D_00043164)
+#if FW_VERSION >= 103
+      , evf_103(BUSY_EVF_NAME)
+#endif
+{
     f918 = 0;
     m774 = 0;
     m934 = 0;
+#if FW_VERSION >= 103
+    m764 = 0;
+    m768 = 0;
+#endif
     f7D4 = 0;
+#if FW_VERSION >= 103
+    func_0002E758((VideoStateObj *) &evf_103, 1);
+#else
     m7D0 = 0;
+#endif
     sce_paf_private_memset(m938, 0, 0x24);
     sce_paf_private_memset(m7D8, 0, 0x134);
     sce_paf_private_memset(m778, 0, 0x28);
     sce_paf_private_memset(&m91C, 0, 0xC);
     sce_paf_private_memset(m928, 0, 0xC);
     sce_paf_private_memset(m7A0, 0, 0x34);
+#if FW_VERSION >= 103
+    sce_paf_private_memset(m7D4_103, 0, 0x34);
+#endif
 
     Class_00043250_Hdl2 *p768 = (Class_00043250_Hdl2 *) func_000219E4(path);
     m768 = p768;
@@ -73,7 +100,7 @@ Class_00043250::Class_00043250(const char *path)
         f95C[0] = 0;
     }
 
-    Class_00043250_Hdl *v764 = (Class_00043250_Hdl *) operator new(0xAA4);
+    Class_00043250_Hdl *v764 = (Class_00043250_Hdl *) operator new(PER_FW(0xAA4, 0xAC4, 0xB8C, 0xB8C));
     func_0003936C(v764);
     m764 = v764;
     if (__builtin_expect(v764 == 0, 1)) {
@@ -89,10 +116,15 @@ Class_00043250::Class_00043250(const char *path)
     if ((f918 = m410.GetErr()) != 0) goto done;
     if ((f918 = m550.GetErr()) != 0) goto done;
 
-    func_0003B37C((VideoStateObj *)(v764), (s32) m768);
+    HDL_SET_SOURCE((VideoStateObj *)(v764), (s32) m768);
     m764->v64(f95C);
+#if FW_VERSION >= 103
+    func_0002A014((VideoStateObj *)(&m29C), (s32) m764);
+    func_000290F0((VideoStateObj *)(&m550), (s32) m764);
+#else
     func_0002803C((VideoStateObj *)(&m29C), (s32) m764);
     func_000272A4((VideoStateObj *)(&m550), (s32) m764);
+#endif
     func_00035A7C((VideoPafBase *)&m410, (s32) m764);
     func_00035A70((VideoWorker13C *)&m410, ((s32 (*)(void)) func_00038E80)());
     m178.SetPictureSource(&m29C);
@@ -101,8 +133,13 @@ Class_00043250::Class_00043250(const char *path)
     func_00038418((s32) &m40, (s32) &m178);
     func_00038444((s32) &m40, (s32) &m200);
     func_000383E0((s32) &m40, (s32) m764);
+#if FW_VERSION >= 103
+    func_00038470((VideoStateObj *)((s32) &m40), (s32) m768);
+    func_0003C52C((VideoStateObj *)((s32) &m40), (s32) m938);
+#else
     func_0003840C((VideoStateObj *)((s32) &m40), (s32) m768);
     func_0003847C((VideoStateObj *)((s32) &m40), (s32) m938);
+#endif
     func_0002B9C0((s32) GetB3C(), (s32) &m40.m110, 0);
     func_0002B9C0((s32) GetB3C(), (s32) &m40.m124, 1);
 
@@ -123,33 +160,6 @@ Class_00043250::Class_00043250(const char *path)
     func_0002C3C8((VideoStateObj *)(&m764->th54), 0x12);
 done:;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-Class_00043250::Class_00043250() : Class_00043FD0((M2C_UNK) D_0004312C, (M2C_UNK) D_00043138) {
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-Class_00043250::~Class_00043250() {
-    if (m764 != 0) delete m764;
-    if (m768 != 0) delete m768;
-}
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001F680);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001FABC);
-#endif
-
-#if FW_VERSION == 103
-Class_00043250::~Class_00043250() {
-    if (m764 != 0) delete m764;
-    if (m768 != 0) delete m768;
-}
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001EF70);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0001F3AC);
 #endif
 
 #if FW_VERSION < 201

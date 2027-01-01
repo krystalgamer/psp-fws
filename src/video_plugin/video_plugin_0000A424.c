@@ -735,10 +735,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0000A424", D_00041800);
 INCLUDE_RODATA("nonmatchings/video_plugin_0000A424", D_0004180C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0000A424", func_0000B160);
-#endif
-
 #if FW_VERSION < 201
 extern "C" s32 func_0000B78C(struct PlayMarks *);
 struct O_B160 {
@@ -746,13 +742,16 @@ struct O_B160 {
     paf::PhWidget *w;
     u8 pad18[8];
     s32 k20;
-    s32 Method_B160(s32 id);
+    void Method_B160(s32 id);
 };
-#endif
 
-#if FW_VERSION < 150
-s32 O_B160::Method_B160(s32 id) {
+void O_B160::Method_B160(s32 id) {
     O_B160 *o = this;
+#if FW_VERSION >= 150
+    if (o->k20 == 0 || func_0000C7A0((VideoPlayerCtrl *) o->k20) != 0) {
+        return;
+    }
+#endif
     if (id == -1) {
         if (o->k20 != 0) {
             s32 r = func_0000E84C(o->k20);
@@ -774,9 +773,7 @@ s32 O_B160::Method_B160(s32 id) {
     }
     if (id != -1) func_0000B514((VideoStateObj *)o, id);
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0000B240(s32 arg0) {
     func_0000B744(arg0);
     func_0000BDA0(arg0);

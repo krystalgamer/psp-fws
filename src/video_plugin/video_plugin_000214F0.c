@@ -2009,10 +2009,6 @@ extern "C" void func_00021748(u8 *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021748);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023CE0);
-#endif
-
 #if FW_VERSION < 201
 struct Sub2189C {
     ~Sub2189C() { func_00029C38((s32)this); }
@@ -2059,7 +2055,7 @@ struct Obj2189C {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_000217FC(Obj2189C *a0) {
     a0->~Obj2189C();
     a0->vt = &D_000437B8;
@@ -3551,16 +3547,8 @@ s32 Obj24738::Method_231D0(s32 a1, s32 a2, s32 a3, s32 a4) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000231D0);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00025964);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_000330AC);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00026174);
 #endif
 
 #if FW_VERSION < 201
@@ -3576,7 +3564,7 @@ struct Obj232B8 {
 extern "C" s32 func_00026114(s32 *, s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_000232B8(Obj232B8 *obj, u32 target, s32 *outIdx, u32 *outTime) {
     u32 acc = 0;
     s32 i = 0;

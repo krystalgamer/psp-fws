@@ -1078,7 +1078,7 @@ INCLUDE_RODATA("nonmatchings/video_plugin", D_00040978);
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00040988);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct SurfObj119C {
     virtual void v00();
     virtual void v04();
@@ -1102,7 +1102,7 @@ struct RCPtr119C {
     }
 };
 struct View119C {
-    u8 pad0[0x1B4];
+    u8 pad0[PER_FW(0x1B4, 0x1B8, 0x1B8, 0x1B8)];
     paf::SurfacePool *pool1B4;
 };
 struct Widget119C : public paf::PhWidget {
@@ -1133,7 +1133,19 @@ struct Self119C {
 };
 struct Evt156C;
 extern "C" {
+#if FW_VERSION == 103
+void func_00001644(void *, Evt156C *);
+void func_0000B860(Class_00041598 *, float, float, float);
+#define PLANE_COMMAND_CB func_00001644
+#define SET_PLANE_SIZE func_0000B860
+#else
 void func_0000156C(void *, Evt156C *);
+#if FW_VERSION >= 150
+void func_0000B984(Class_00041598 *, float, float, float);
+#define SET_PLANE_SIZE func_0000B984
+#endif
+#define PLANE_COMMAND_CB func_0000156C
+#endif
 void func_00001B98(void);
 void func_00009AD4(s32, s32, s32);
 struct Obj1D88;
@@ -1155,6 +1167,9 @@ void Self119C::Method_119C() {
     this->plane24 = plane;
     if (__builtin_expect(plane != 0, 0)) {
         func_00004D84((VStr *)((u8 *)plane + 4), kVideoPlane_119C);
+#if FW_VERSION >= 103
+        SET_PLANE_SIZE((Class_00041598 *) this->plane24, 480.0f, 272.0f, 0.0f);
+#else
         vec4 sz;
         sz.x = 480.0f;
         sz.y = 272.0f;
@@ -1163,7 +1178,8 @@ void Self119C::Method_119C() {
         Widget119C *p = this->plane24;
         p->SetSize(sz);
         p->KillTimerCB(0x1000004);
-        this->plane24->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000156C, this);
+#endif
+        this->plane24->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) PLANE_COMMAND_CB, this);
         this->plane24->SetCallBack(0x10002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001814, this);
         this->plane24->SetCallBack(0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001984, this);
         this->plane24->SetCallBack(0x80002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00001B98, this);
@@ -1204,13 +1220,7 @@ void Self119C::Method_119C() {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/video_plugin", D_00040E68);
-
-INCLUDE_RODATA("nonmatchings/video_plugin", D_00040E6C);
-#endif
-
-#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 271)
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000119C);
 #endif
 
@@ -1471,12 +1481,6 @@ struct Ev1814 { u8 pad0[8]; u8 b8; };
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/video_plugin", D_00040E68);
-
-INCLUDE_RODATA("nonmatchings/video_plugin", D_00040E6C);
-
-INCLUDE_ASM("nonmatchings/video_plugin", func_0000119C);
-
 struct Evt156C;
 
 extern "C" {
