@@ -52,7 +52,11 @@ namespace vsh {
 namespace paf {
 class PhXmList : public PhWidget {
 public:
+#if FW_VERSION < 103
     int UpdateItems();
+#else
+    void UpdateItems(void);
+#endif
     int BlinkStart(float);
     void DeleteItem(int item, float time);
     static const char *WidgetType();
@@ -69,7 +73,11 @@ public:
     int FocusGlobal(float);
     int FocusLocal(float);
     void FocusIn(float);
+#if FW_VERSION < 103
     int SelectOut(float);
+#else
+    void SelectOut(float);
+#endif
     int FocusOut(float);
     void SetOtherItemAlpha(float, float, float);
     void SetInfoImageAlpha(float, float, float);
@@ -871,6 +879,20 @@ public:
 
 /* the interface returned by func_00012DE4 (a table of callbacks; real type unknown) */
 #ifdef __cplusplus
+#if FW_VERSION >= 150 && FW_VERSION < 201
+typedef struct PhotoMode {
+    void (*cb)(s32 state);
+    void *unk4[2];
+    void (*Start)(s32 a, s32 b); /* +0xC */
+    void *unk10;
+    s32 (*Query)(s32 a); /* +0x14 */
+    float (*SetTime)(float t); /* +0x18: returns the previous one */
+    void (*Done)(s32 a); /* +0x1C */
+    void *unk20;
+    void (*Fade)(s32 a, s32 b, float t); /* +0x24 */
+    vec4 (*GetPos)(s32 which); /* +0x28 */
+} PhotoMode;
+#else
 typedef struct PhotoMode {
     void (*cb)(s32 state);
     void *unk4[5];
@@ -879,6 +901,7 @@ typedef struct PhotoMode {
     void (*Fade)(s32 a, s32 b, float t); /* +0x20 */
     vec4 (*GetPos)(s32 which); /* +0x24 */
 } PhotoMode;
+#endif
 #else
 typedef struct PhotoMode {
     void (*cb)(s32 state);
@@ -2729,6 +2752,9 @@ struct PhListPage {
 };
 #if FW_VERSION < 201
 extern "C" void func_0000CC30(PhListPage *pg, bool anim, vec4 pos);
+#if FW_VERSION >= 103
+extern "C" void func_0000C734(PhListPage *pg, bool refocus);
+#endif
 #endif
 #endif
 
@@ -2737,6 +2763,7 @@ extern "C" void func_0000CC30(PhListPage *pg, bool anim, vec4 pos);
 struct PhDelReq {
     paf::PhXmList *list;
     s32 refresh;
+    u8 keep;                    /* +0x8 (1.03+): the item stays in the list */
 };
 extern char D_0002266C[];
 extern "C" void func_0000ED4C(s32 r, PhDelReq *q);
@@ -2909,7 +2936,7 @@ public:
     virtual void v20();
     virtual void v24();
     virtual void v28();
-#if FW_VERSION >= 103
+#if FW_VERSION == 103
     virtual void v2C();
 #endif
     virtual int HasFile();          /* +0x2C, 1.03: +0x30 */
@@ -2922,6 +2949,19 @@ extern "C" vec4 func_000086F0(struct Unk_D_00031B40 *o);
 #if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_0001D144(struct Unk_D_00031B40 *v);
 extern "C" void func_0001D298(struct Unk_D_00031B40 *v);
+#endif
+/* page and list names of the photo lists */
+extern const char D_00023ED4[], D_00023FA4[], D_00023FB8[], D_00023FC4[], D_00023FD4[], D_00023FE0[];
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" void func_0000C7A0(struct PhListView *v, class PhAsyncLoader *items, const char *page, const char *name);
+extern "C" void func_0000E904(struct PhListOwner2 *o, bool anim);
+extern "C" void func_0000EF5C(paf::PhXmList *list);
+extern "C" void func_0000F034(struct PhListOwner2 *o, class PhAsyncLoader *items, bool slide);
+extern "C" void func_0000F9E0(struct PhListPage *pg);
+extern "C" void func_000100B8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+extern "C" paf::PhWidget *func_00020678(const char *page, float time);
+extern "C" s32 sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, const char *plane, s32 flags, const char *list, const char *list2);
+extern "C" s32 sceVshCommonGui_614630E6(paf::View *view, const char *page, const char *plane, s32 flags, const char *list, const char *list2, s32 f);
 #endif
 #if FW_VERSION >= 103
 /* the viewer (D_00031B40): widget position, view limits, redraw, guide texts, zoom factor */
@@ -3536,7 +3576,6 @@ public:
 };
 extern "C" void func_0000D2F4(PhListOwner2 *o, s32 unused, const PhItemPos *ip);
 extern "C" void func_0000F3EC(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d);
-extern char D_00023FE0[];
 #endif
 
 #ifdef __cplusplus
@@ -4268,7 +4307,6 @@ extern char D_00023DE0[];
 extern char D_00023E04[];
 extern char D_00023F40[];
 extern char D_00023FA8[];
-extern M2C_UNK D_00023FC4;
 extern char D_00024240[];
 extern char D_00024244[];
 extern char D_00024250[];
@@ -4781,12 +4819,7 @@ s32 func_0000C2A8(struct ItemC2A8 *item, bool a1, bool a2, s32 a3);
 #endif
 void func_0000C3E0(struct Unk_func_0000C3E0_0 *arg0);
 void func_0000C450(struct Unk_func_0000C450_0 *arg0);
-struct PhC488Ctx;
-#if FW_VERSION == 100
-void func_0000C488(struct PhC488Ctx *);
-#else
-void func_0000C488(void *);
-#endif
+void func_0000C488(struct PhListOwner2 *);
 #if FW_VERSION == 100 && defined(__cplusplus)
 void func_0000C548(bool f);
 #else
@@ -4818,7 +4851,9 @@ void func_0000CD38(PhListPage *pg, bool anim);
 void func_0000CD38(s32 p, s32 a);
 #endif
 void func_0000CE48(PhotoObj *arg0);
+#if FW_VERSION >= 150
 void func_0000CEB8(PhotoFlags *arg0);
+#endif
 void func_0000D128(struct Unk_func_0000D128_0 *arg0);
 M2C_UNK func_0000D160(void *);
 void func_0000D1D4(struct PhListPage *pg);
@@ -4892,7 +4927,11 @@ void func_0000F680(void *p, u8 a);
 void func_0000F680(void);
 #endif
 #ifdef __cplusplus
+#if FW_VERSION < 103 || FW_VERSION >= 201
 void func_0000F6C0(PhListHolder *h);
+#else
+void func_0000F6C0(PhListHolder *h, bool anim);
+#endif
 #endif
 #ifdef __cplusplus
 void func_0000F7C0(PhWidgetHolder *h, float x);
@@ -5163,9 +5202,10 @@ s32 func_0001BD20(s32);
 void func_0001BD20(struct Unk_D_00031B84 *obj);
 #endif
 void func_0001BDB4(struct Unk_func_0001BDB4_0 *arg0, s32 arg1);
-struct Obj1BE10;
 #if FW_VERSION == 100
-s32 func_0001BE10(struct Obj1BE10 *);
+s32 func_0001BE10(struct Unk_D_00031B40 *);
+#elif FW_VERSION >= 103 && FW_VERSION < 201
+void func_0001BE10(struct Unk_D_00031B40 *);
 #else
 s32 func_0001BE10(s32);
 #endif

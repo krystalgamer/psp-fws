@@ -350,7 +350,7 @@ void func_0000076C(s32 arg0, PhotoObj *arg1) {
     if ((((u32) (u32)arg1->unk08 >> 8) & 0x80) || (D_00031B38 == NULL)) {
 
     } else {
-        func_0000C488((PhC488Ctx *)D_00031B38);
+        func_0000C488((PhListOwner2 *)D_00031B38);
     }
 }
 
@@ -690,7 +690,7 @@ void func_00000984(s32 arg0, PhotoObj *arg1) {
     if ((((u32) (u32)arg1->unk08 >> 8) & 0x80) || (D_00031B3C == NULL)) {
 
     } else {
-        func_0000C488((PhC488Ctx *)D_00031B3C);
+        func_0000C488((PhListOwner2 *)D_00031B3C);
     }
 }
 
@@ -956,11 +956,9 @@ void func_00000FC0(void) {
 }
 
 #if FW_VERSION == 103
-extern "C" void func_0000C734(s32, s32);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_0000C734(s32, s32);
 #endif
 
 #if FW_VERSION < 201
@@ -981,9 +979,9 @@ void func_00000FC8(s32 widget, PhotoObj *event) {
     p = func_00012D5C();
     if (__builtin_expect(p != 0, 1)) {
 #if FW_VERSION == 103
-        func_0000C734(p, 1);
+        func_0000C734((PhListPage *) p, 1);
 #elif FW_VERSION >= 150
-        func_0000C734(p, 1);
+        func_0000C734((PhListPage *) p, 1);
 #else
         func_0000D1D4(p);
 #endif
@@ -1568,7 +1566,7 @@ void func_000021A0(s32 arg0, PhotoObj *arg1) {
     if ((((u32) (u32)arg1->unk08 >> 8) & 0x80) || (D_00031B40 == NULL)) {
 
     } else {
-        func_0001BE10((Obj1BE10 *) D_00031B40);
+        func_0001BE10(D_00031B40);
     }
 }
 
@@ -3734,7 +3732,7 @@ void func_0000C450(struct Unk_func_0000C450_0 *arg0) {
     vsh::BusyIcon_Dec();
     InputDevice_PspPad_Unlock();
     arg0->unk14 = 0;
-    func_0000C488((PhC488Ctx *)arg0);
+    func_0000C488((PhListOwner2 *)arg0);
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin", func_0000C488);
