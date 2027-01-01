@@ -655,42 +655,9 @@ s32 func_00124DA0(struct PafJpegDecObj *arg0) {
     return 0;
 }
 
-struct AtokState_150 {
-    u16 f0, f2, f4, f6, f8;
-    s16 len1;
-    u8 *ptrC;
-    u8 pad10[8];
-    s16 len2;
-    u16 pad1A;
-    u8 *ptr1C;
-    u32 pad20;
-    u8 *ptr24;
-    s16 f28;
-    u16 pad2A;
-    union {
-        u32 f2C;
-        char *buf2C;
-    };
-    s16 f30, f32, f34, f36, f38, f3A, f3C, f3E, f40, f42;
-    u8 pad44[0x380];
-    s16 f3C4;
-};
 struct AtokDicEntry_150 {
     u8 unk0[0x1F];
     char name[0x45];
-};
-struct AtokEngine_150 {
-    u8 pad0[0xCC];
-    void *(*alloc)(void *, s32);
-    void (*free)(void *, void *);
-    u8 padD4[0xCE8];
-    AtokState_150 *st;
-    s32 fDC0[2];
-    s32 fDC8;
-    s32 GetCompStr(char *out, s32 outSize, s32 *outPos, s32 *outLen);
-    s32 GetDicList(long *outCount, u32 **outLens, char **outBuf);
-    s32 GetConvStr(s32 buf1Size, char *outBuf1, s32 *outLen1, s32 buf2Size, char *outBuf2, s32 *outLen2, s32 *out36, s32 *out34);
-    s32 GetCursor(s32 *o1, s32 *o2);
 };
 extern "C" s32 func_0012203C(s32, s32);
 extern "C" void func_001220F8(char *);
@@ -805,7 +772,7 @@ extern "C" s32 func_000CDD28(AtokEngine_150 *engine, s32 no, char *buf, s32 *len
     if (engine->st->f3C4 != 7) {
         return -1;
     }
-    st->buf2C = buf;
+    st->buf2C = (AtokState_150 *) buf;
     if (func_0012592C((s32) st, 0x109, 0x10D, no, (s32) &engine->st->f3C4) != 0) {
         ret = -1;
     } else if (st->buf2C != 0) {

@@ -2258,7 +2258,54 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_0009621C);
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B2920);
 
+#if FW_VERSION < 200
+extern "C" s32 func_000B3540(AtokEngine_150 *engine);
+extern "C" s32 func_000B2AA4(AtokEngine_150 *engine) {
+    AtokState_150 *st;
+
+    if (D_000E2220 == NULL) {
+        D_000E2220 = (struct Unk_D_000E2220 *) engine;
+    }
+    st = (AtokState_150 *) engine->alloc(engine, sizeof(AtokState_150));
+    engine->st = st;
+    if (st != NULL) {
+        goto init;
+    }
+    engine->stSize = 0;
+    return 1;
+init:
+    st->buf2C = NULL;
+    engine->stSize = sizeof(AtokState_150);
+    st->ptr1C = st->buf44;
+    st->ptrC = st->buf144;
+    st->ptr14 = st->buf2C4;
+    st->ptr24 = st->buf244;
+    st->len1 = 0;
+    st->f10 = 0;
+    st->f20 = 0;
+    st->f0 = 0;
+    st->f2 = 0;
+    st->f4 = 0;
+    st->f6 = 0;
+    st->f8 = 0;
+    st->f28 = 0;
+    engine->st->f30 = 0;
+    engine->st->f32 = 0;
+    engine->st->f34 = 0;
+    engine->st->f36 = 0;
+    engine->st->f38 = 0;
+    engine->st->f3A = 0;
+    engine->st->f3C = 0;
+    engine->st->f3E = 0;
+    engine->st->f40 = 0;
+    engine->st->f42 = 0;
+    st->len2 = 0;
+    func_000B3540(engine);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B2AA4);
+#endif
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
@@ -2620,42 +2667,9 @@ s32 func_0009671C(struct PafJpegDecObj *arg0) {
 }
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-struct AtokState_150 {
-    u16 f0, f2, f4, f6, f8;
-    s16 len1;
-    u8 *ptrC;
-    u8 pad10[8];
-    s16 len2;
-    u16 pad1A;
-    u8 *ptr1C;
-    u32 pad20;
-    u8 *ptr24;
-    s16 f28;
-    u16 pad2A;
-    union {
-        u32 f2C;
-        char *buf2C;
-    };
-    s16 f30, f32, f34, f36, f38, f3A, f3C, f3E, f40, f42;
-    u8 pad44[0x380];
-    s16 f3C4;
-};
 struct AtokDicEntry_150 {
     u8 unk0[0x1F];
     char name[0x45];
-};
-struct AtokEngine_150 {
-    u8 pad0[0xCC];
-    void *(*alloc)(void *, s32);
-    void (*free)(void *, void *);
-    u8 padD4[0xCE8];
-    AtokState_150 *st;
-    s32 fDC0[2];
-    s32 fDC8;
-    s32 GetCompStr(char *out, s32 outSize, s32 *outPos, s32 *outLen);
-    s32 GetDicList(long *outCount, u32 **outLens, char **outBuf);
-    s32 GetConvStr(s32 buf1Size, char *outBuf1, s32 *outLen1, s32 buf2Size, char *outBuf2, s32 *outLen2, s32 *out36, s32 *out34);
-    s32 GetCursor(s32 *o1, s32 *o2);
 };
 
 s32 AtokEngine_150::GetCompStr(char *out, s32 outSize, s32 *outPos, s32 *outLen) {
@@ -2786,7 +2800,7 @@ extern "C" s32 func_000B3068(AtokEngine_150 *engine, s32 no, char *buf, s32 *len
     if (engine->st->f3C4 != 7) {
         return -1;
     }
-    st->buf2C = buf;
+    st->buf2C = (AtokState_150 *) buf;
     if (func_000972A8((s32) st, 0x109, 0x10D, no, (s32) &engine->st->f3C4) != 0) {
         ret = -1;
     } else if (st->buf2C != 0) {

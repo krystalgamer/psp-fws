@@ -6116,6 +6116,44 @@ struct PafImeCtx {
     s16 unk42;
 };
 
+#if defined(__cplusplus) && FW_VERSION >= 150 && FW_VERSION < 200
+/* state block of the input engine: string lengths and pointers, then the string buffers */
+struct AtokState_150 {
+    u16 f0, f2, f4, f6, f8;
+    s16 len1;
+    u8 *ptrC;
+    s16 f10;
+    u8 *ptr14;
+    s16 len2;
+    u8 *ptr1C;
+    s16 f20;
+    u8 *ptr24;
+    s16 f28;
+    AtokState_150 *buf2C; /* output string of a query; type inferred from the reload of AtokEngine_150::st after its store */
+    s16 f30, f32, f34, f36, f38, f3A, f3C, f3E, f40, f42;
+    u8 buf44[0x100];
+    u8 buf144[0x100];
+    u8 buf244[0x80];
+    u8 buf2C4[0x100];
+    s16 f3C4;
+};
+typedef char chk_AtokState_150[(sizeof(AtokState_150) == 0x3C8) ? 1 : -1];
+struct AtokEngine_150 {
+    u8 pad0[0xCC];
+    void *(*alloc)(void *, s32);
+    void (*free)(void *, void *);
+    u8 padD4[0xCE8];
+    AtokState_150 *st;
+    s32 stSize;
+    s32 fDC4;
+    s32 fDC8;
+    s32 GetCompStr(char *out, s32 outSize, s32 *outPos, s32 *outLen);
+    s32 GetDicList(long *outCount, u32 **outLens, char **outBuf);
+    s32 GetConvStr(s32 buf1Size, char *outBuf1, s32 *outLen1, s32 buf2Size, char *outBuf2, s32 *outLen2, s32 *out36, s32 *out34);
+    s32 GetCursor(s32 *o1, s32 *o2);
+};
+#endif
+
 /* IME object of the widget layer (not the ATOK work area) */
 struct PafImeObj {
     u8 pad0[0xD0];
