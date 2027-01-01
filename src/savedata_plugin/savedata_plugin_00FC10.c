@@ -140,15 +140,12 @@ void func_0000D7B0(SpDlg103 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
 #endif
 
 #if FW_VERSION < 201
-s32 func_0000D850(SpDlg103 *arg0) {
-    vsh::MessageDialog *var_v0;
-
-    var_v0 = arg0->unk0C;
-    if (unlikely(var_v0 != NULL)) {
-        var_v0 = (vsh::MessageDialog *) var_v0->HideDelete();
+void func_0000D850(SpDlg103 *arg0) {
+    vsh::MessageDialog *dialog = arg0->unk0C;
+    if (unlikely(dialog != NULL)) {
+        dialog->HideDelete();
         arg0->unk0C = NULL;
     }
-    return (s32) var_v0;
 }
 
 void func_00010260(void *arg0) {

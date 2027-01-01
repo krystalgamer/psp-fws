@@ -3042,7 +3042,7 @@ void func_0000D7B0(SpDlg103 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
 void func_0000D7B8(M2C_UNK **arg0);
 void func_0000D7C8(M2C_UNK **arg0);
 void func_0000D7F0(...);
-s32 func_0000D850(SpDlg103 *arg0);
+void func_0000D850(SpDlg103 *arg0);
 s32 func_0000D8E8(s32 arg0);
 void func_0000D924(M2C_UNK **arg0);
 void func_0000D960(M2C_UNK **arg0);

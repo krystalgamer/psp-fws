@@ -3576,15 +3576,12 @@ void func_0000E840(SuStateObj *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
     obj->unk10 = sceVshCommonGui_10906D79(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 
-s32 func_0000D850(SpDlg103 *arg0) {
-    vsh::MessageDialog *var_v0;
-
-    var_v0 = arg0->unk0C;
-    if (unlikely(var_v0 != NULL)) {
-        var_v0 = (vsh::MessageDialog *) var_v0->HideDelete();
+void func_0000D850(SpDlg103 *arg0) {
+    vsh::MessageDialog *dialog = arg0->unk0C;
+    if (unlikely(dialog != NULL)) {
+        dialog->HideDelete();
         arg0->unk0C = NULL;
     }
-    return (s32) var_v0;
 }
 #endif
 
