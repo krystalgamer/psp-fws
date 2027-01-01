@@ -641,6 +641,16 @@ typedef struct {
     u32 unk7C;                  /* 0x7C */
 #endif
 } SceWlanMlmeSync;
+/* runs one MLME request; renumbered in 1.50 */
+#if FW_VERSION >= 150
+#define wlanMlmeRequest func_0000FC6C
+#else
+#define wlanMlmeRequest func_0000F7A0
+#endif
+/* data of MLME request 0xC (power-save mode) */
+typedef struct {
+    u16 mode;
+} SceWlanMlmePsReq;
 #if FW_VERSION < 150
 typedef char chk_SceWlanMlmeSync[(sizeof(SceWlanMlmeSync) == 0x7C) ? 1 : -1];
 #endif

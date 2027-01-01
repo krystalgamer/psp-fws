@@ -3476,6 +3476,9 @@ s32 func_0000F7A0(SceWlanMac *mac, s32 type, void *data) {
     return ret;
 }
 
+#endif
+
+#if FW_VERSION < 201
 s32 func_00010364(SceWlanMac *mac, s32 type, void *data) {
     SceWlanMlmeSync *sync;
     s32 flag = 0;
@@ -3483,6 +3486,13 @@ s32 func_00010364(SceWlanMac *mac, s32 type, void *data) {
     s32 ret;
 
     sync = mac->sync;
+#if FW_VERSION >= 150
+    if (type == 0x80000002) {
+        sceKernelSignalSema(sync->buf->sema, 1);
+        ret = 0;
+        goto done;
+    }
+#endif
     if (sync->flags & 2)
         func_00016F70(mac, type, &flag);
     if (sync->flags & 4) {
@@ -3498,17 +3508,20 @@ s32 func_00010364(SceWlanMac *mac, s32 type, void *data) {
         }
         ret = sync->reqResult;
     } else {
-        ret = func_0000F7A0(mac, type, data);
+        ret = wlanMlmeRequest(mac, type, data);
     }
     if (ret == 0)
         ret = func_000122B8(mac, type, data);
     if (ret != -2000 && flag != 0) {
-        u16 v[1];
+        SceWlanMlmePsReq req;
 
-        v[0] = 1;
-        if (func_0000F7A0(mac, 0xC, v) == 0)
-            func_000122B8(mac, 0xC, v);
+        req.mode = 1;
+        if (wlanMlmeRequest(mac, 0xC, &req) == 0)
+            func_000122B8(mac, 0xC, &req);
     }
+#if FW_VERSION >= 150
+done:
+#endif
     if (ret >= 0)
         ret = 0;
     else if (ret == -2)
@@ -3517,14 +3530,12 @@ s32 func_00010364(SceWlanMac *mac, s32 type, void *data) {
         ret = -5;
     else
         ret = -1;
+#if FW_VERSION < 150
     sceKernelRotateThreadReadyQueue(0);
+#endif
 out:
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/wlan_9810", func_00010364);
 #endif
 
 #if FW_VERSION == 152
