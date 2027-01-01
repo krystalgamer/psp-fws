@@ -519,19 +519,31 @@ typedef struct SceHttpConn {
     char *hostname;         /* 0x30 (1.03: 0x2C) */
     s32 unk34;
     s32 resolved;           /* 0x38 (1.00; 1.50: 0x3C) cleared by sceHttpSetProxy */
-    u8 unk3C[(FW_VERSION == 103) ? 0xA4 - 0x38 : (FW_VERSION >= 150) ? 0xAC - 0x40 : 0xA4 - 0x3C];
+#if FW_VERSION == 103
+    u8 unk38[4];
+    s32 will_close;         /* 1.03: 0x3C no "Connection" header, or "close" */
+    u8 unk40[0xA4 - 0x40];
+#elif FW_VERSION >= 150
+    s32 unk40;
+    s32 will_close;         /* 1.50: 0x44 */
+    u8 unk48[0xAC - 0x48];
+#else
+    u8 unk3C[0xA4 - 0x3C];
+#endif
     SceHttpTmpl tmpl;       /* 0xA4 (1.50: 0xAC) */
     struct SceNetInetSockaddrIn sin; /* 0x128 */
     struct _SceHttpRecvBuf recv_buf; /* 0x138 (devkit layout) */
     struct SceHttpConn *redirect_list; /* 0x14C */
     struct SceHttpConn *next; /* 0x150 */
     struct SceHttpConn *pre;  /* 0x154 */
-    u16 port;               /* 0x158 */
+    u16 port;               /* 0x158 (1.50: 0x160) */
+#if FW_VERSION >= 150
+    u8 unk162[2];
+#else
     u8 unk15A[0x164 - 0x15A];
-} SceHttpConn;
-#if FW_VERSION < 150
-typedef char chk_SceHttpConn[(sizeof(SceHttpConn) == 0x164) ? 1 : -1];
 #endif
+} SceHttpConn;
+typedef char chk_SceHttpConn[(sizeof(SceHttpConn) == 0x164) ? 1 : -1];
 
 /* 0x40-byte entry keyed by the MD5 of a string (func_00003E34); purpose unknown */
 typedef struct SceHttpMd5Entry {
@@ -617,7 +629,8 @@ typedef struct SceHttpReq {
     SceSize send_size;      /* 0x40 */
     s32 unk44;              /* 0x44 */
     s32 unk48;              /* 0x48 */
-    u8 unk4C[HTTP_REQ_V(0x58, 0x5C, 0x5C) - 0x4C];
+    s32 unk4C;              /* 0x4C (1.02+: 1.00's unk48) */
+    u8 unk50[HTTP_REQ_V(0x58, 0x5C, 0x5C) - 0x50];
     s32 from_cache;         /* 0x58 (1.02/1.03: 0x5C) */
 #if FW_VERSION >= 103
     s32 unk5C;              /* 1.03: 0x60 */
@@ -820,7 +833,7 @@ extern s32 D_0000F1B4;
 extern s32 D_0000F1B8; /* 1.50: D_0000DD28 */
 #endif
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern struct SceHttpMd5Entry *D_0000F1BC[16]; /* 1.50: D_0000DCCC.md5_table */
+extern struct SceHttpMd5Entry *volatile D_0000F1BC[16]; /* 1.50: D_0000DCCC.md5_table */
 #endif
 extern s32 D_0000F1FC;
 extern SceHttpReq D_0000F200;
@@ -972,10 +985,17 @@ int func_000057F8(SceHttpReq *req);
 s32 func_0000584C(s32);
 s32 func_00005CAC(SceHttpReqObj *obj);
 void func_00005CD0(void *arg0, void *arg1);
-s32 func_00005D20(s32);
+void func_00005D20(SceHttpReq *req);
 u32 func_00005DE0(u32 size);
 s32 func_00005EF4(s32);
 int func_000060F8(SceHttpReq *req, void *buf, SceSize len, int flags);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+/* chunked transfer coding */
+int func_0000734C(SceHttpReq *req, s32 *size, int flags);           /* reads a chunk-size line */
+int func_00007520(SceHttpReq *req, int flags);                      /* reads up to the end of a line */
+int func_000062E8(SceHttpReq *req, u8 *buf, SceSize len, int flags); /* 1.02: body data of a chunked response */
+int func_000063E0(SceHttpReq *req, u8 *buf, SceSize len, int flags); /* 1.03: the same */
+#endif
 void *func_00006320(SceSize size);
 void func_00006380(SceHttpConn *con);
 void func_00006388(void *ptr);
@@ -1020,8 +1040,10 @@ void func_00009A38(void);
 s32 func_00009ADC(void);
 void func_00009DA0(SceHttpCookieEntry *cookie);
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00009E08(int template_id, const unsigned char *server_name, const char *username, const char *password,
-                  const unsigned char *scheme, unsigned short port, int keepalive, int is_redirect, int arg8);
+int func_00009E08(int template_id, const unsigned char *server_name, const unsigned char *scheme, const char *username,
+                  const char *password, unsigned short port, int keepalive, int option, SceHttpReq *req);
+int func_0000A0A0(int template_id, unsigned char *server_name, const unsigned char *scheme, const char *username,
+                  const char *password, unsigned short port, int keepalive, int option, SceHttpReq *req);
 #endif
 void func_00009E68(SceHttpCookieDomain *g);
 s32 func_0000A02C(s32);
