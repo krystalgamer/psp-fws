@@ -1694,7 +1694,7 @@ extern "C" s32 func_0000C534(Unk_D_000663E8 *o) {
                 } else if (idx < o->unk30) {
                     ((paf::PhXmList *)o->list28)->AnimIconStop(o->unk30);
                     o->unk30--;
-                    ((paf::PhXmList *)o->list28)->AnimIconPlay(o->unk30, 200.0f);
+                    ((paf::PhXmList *)o->list28)->AnimIconPlay(o->unk30, 0.5f);
                 }
             }
             ((paf::PhXmList *)o->list28)->DeleteItem_timer(idx);
@@ -1729,7 +1729,7 @@ extern "C" s32 func_0000C534(Unk_D_000663E8 *o) {
                 } else if (idx < o->unk30) {
                     ((paf::PhXmList *)o->list28)->AnimIconStop(o->unk30);
                     o->unk30--;
-                    ((paf::PhXmList *)o->list28)->AnimIconPlay(o->unk30, 200.0f);
+                    ((paf::PhXmList *)o->list28)->AnimIconPlay(o->unk30, 0.5f);
                 }
             }
             ((paf::PhXmList *)o->list28)->DeleteItem_timer(idx);
