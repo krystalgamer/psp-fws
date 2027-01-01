@@ -178,7 +178,8 @@ typedef struct VideoStateObj {
     s32 unk90;
     s32 unk94;
     s32 unk98;
-    u8 pad9C[0x2C];
+    s32 unk9C;
+    u8 padA0[0x28];
     s32 unkC8;
     s32 unkCC;
     s32 unkD0;
@@ -188,7 +189,8 @@ typedef struct VideoStateObj {
     s32 unkE0;
     s32 unkE4;
     s32 unkE8;
-    u8 padEC[0x10];
+    s32 unkEC;
+    u8 padF0[0xC];
     s32 unkFC;
 #if FW_VERSION >= 150 && FW_VERSION < 201
     u8 pad100[0x1C];
@@ -925,7 +927,11 @@ typedef struct Mp4PlaylistMgr {
     s32 Method_2957C(const void *key, s32 *out);
     s32 Method_29694();
     void Method_29768(const char *path);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    s32 Method_29910(const char *path);
+#else
     void Method_29910(const char *path);
+#endif
     void Method_29EAC(void **a1);
 #endif
 } Mp4PlaylistMgr;

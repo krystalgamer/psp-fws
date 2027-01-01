@@ -3,6 +3,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_utility_decls.h"
 
 template <> paf::SurfaceRCPtr<Rc_000156E0> &paf::SurfaceRCPtr<Rc_000156E0>::operator=(Rc_000156E0 *p);
@@ -15,7 +16,7 @@ template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p);
 #if FW_VERSION < 250
 Class_00025288::Class_00025288(s32 arg1) {
     this->unk4 = arg1;
-    func_00013DB8((SuStateObj *)((s32) this));
+    this->Reset();
 }
 
 Class_00025288::~Class_00025288() {
@@ -23,14 +24,24 @@ Class_00025288::~Class_00025288() {
 #endif
 
 #if FW_VERSION < 103
-s32 func_00013DB8(SuStateObj *arg0) {
-    arg0->unk08 = -1;
-    arg0->unk0C = 0;
-    return -1;
+void Class_00025288::Reset() {
+    this->unk8 = -1;
+    this->unkC = 0;
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void Class_00025288::Reset() {
+    this->unkC = -1;
+    this->unk10 = 0;
+    this->unk14 = 0;
+    this->unk18 = 0;
+    this->unk8 = 0;
+    this->unk1C = 1;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_00013DB8);
 #endif
 
@@ -74,17 +85,16 @@ extern "C" s32 func_00014034(struct Obj13F4C *arg0, paf::PhWidget *arg1);
 #endif
 
 #if FW_VERSION == 103
-s32 func_00013DB8(SuStateObj *arg0) {
-    *(u8 *) &arg0->unk08 = 0;
-    arg0->unk0C = -1;
-    arg0->unk10 = 0;
-    return -1;
+void Class_00025288::Reset() {
+    this->unk8 = 0;
+    this->unkC = -1;
+    this->unk10 = 0;
 }
 #endif
 
 #if FW_VERSION < 250
 void func_00013DD0(struct Obj13F4C *arg0, paf::PhWidget *arg1) {
-    if (__builtin_expect(arg1 == 0, 0)) return;
+    if (arg1 == 0) return;
     const char *n;
     Wgt13F4C *w;
     n = (const char *)func_00013CDC(arg0->unk4->unk30, 5);
@@ -550,19 +560,19 @@ INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000CC04);
 
 #if FW_VERSION < 250
 void func_0000D088(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj) {
-    s32 r;
+    const char *r;
     paf::PhWidget *c;
     SuKeyTable *tb = obj->keyTable;
-    r = func_00013CDC(tb, 5);
-    if (__builtin_expect(r != 0, 1)) {
-        c = w->FindChild((const char *) r, 0);
+    r = (const char *) func_00013CDC(tb, 5);
+    if (r != 0) {
+        c = w->FindChild(r, 0);
         if (c != 0 && ((c->unk10 >> 12) & 1)) {
             return;
         }
     }
-    r = func_00013CDC(obj->keyTable, 7);
-    if (__builtin_expect(r != 0, 1)) {
-        c = w->FindChild((const char *) r, 0);
+    r = (const char *) func_00013CDC(obj->keyTable, 7);
+    if (r != 0) {
+        c = w->FindChild(r, 0);
         if (c != 0 && ((c->unk10 >> 12) & 1)) {
             return;
         }
@@ -618,7 +628,7 @@ extern "C" void func_0000D154(paf::PhWidget *w, SuPageCtx *obj, u8 flag) {
     vec4 v;
     void *r;
     paf::PhWidget *c;
-    if (__builtin_expect(w->parent == NULL, 0)) return;
+    if (unlikely(w->parent == NULL)) return;
     if (flag == 1) {
         v.x = D_0001FB80; v.y = D_0001FB80; v.z = D_0001FB80; v.w = D_0001FB80;
     } else {
@@ -874,7 +884,25 @@ INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000F564);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000F718);
 
+#endif
+
+#if (FW_VERSION >= 150 && FW_VERSION < 250) && !(FW_VERSION == 150 || FW_VERSION == 152)
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000F95C);
+#endif
+
+#if FW_VERSION == 150 || FW_VERSION == 152
+/* count the page's jobs in the busy icon */
+void Class_00025288::SetBusy(bool on) {
+    if (on) {
+        if (!this->unk8) {
+            vsh::BusyIcon_Inc();
+            this->unk8 = true;
+        }
+    } else if (this->unk8) {
+        vsh::BusyIcon_Dec();
+        this->unk8 = false;
+    }
+}
 #endif
 
 #if FW_VERSION == 102
@@ -960,7 +988,21 @@ INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000D88C);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000DAA4);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000E8C0);
+#endif
+
+#if FW_VERSION == 103
+/* count the page's jobs in the busy icon */
+void Class_00025288::SetBusy(bool on) {
+    if (on) {
+        if (!this->unk8) {
+            vsh::BusyIcon_Inc();
+            this->unk8 = true;
+        }
+    } else if (this->unk8) {
+        vsh::BusyIcon_Dec();
+        this->unk8 = false;
+    }
+}
 #endif
 
 #if FW_VERSION < 250

@@ -318,7 +318,7 @@ s32 func_00010DB8(s32 arg0, s32 arg1) {
 
 s32 func_00010E04(Class_000201C8 *obj, const char *page) {
     VStrArray *a = &obj->unk20;
-    s32 root;
+    paf::PhScene *root;
 
     if (a->count == 0) {
         Str_0000053C s;
@@ -354,14 +354,14 @@ s32 func_00010F10(Class_000201C8 *obj) {
     } else {
         VStr *top = obj->unk20.data + a->count;
         const char *name;
-        s32 page;
+        paf::PhScene *page;
 
         obj->unk4->PageClose(top[-1].buf);
         func_00011294((SuStateObj *)(a));
         VStr *top2 = obj->unk20.data + a->count;
         name = top2[-1].buf;
         page = obj->unk4->PageRoot(name);
-        if (__builtin_expect(page != 0, 1)) {
+        if (page != 0) {
             obj->unk1C = page;
             obj->unk4->PageActivate(name);
         } else {
@@ -376,7 +376,7 @@ s32 func_00010F10(Class_000201C8 *obj) {
 /* close the page on top of the stack and open `page` in its place */
 s32 func_00010FD4(Class_000201C8 *obj, const char *page) {
     VStrArray *a = &obj->unk20;
-    s32 root;
+    paf::PhScene *root;
 
     if (!a->empty()) {
         VStr *top = obj->unk20.data + a->count;
@@ -398,7 +398,7 @@ s32 func_00010FD4(Class_000201C8 *obj, const char *page) {
     }
     obj->unk4->PageOpen(page, 0, 0);
     root = obj->unk4->PageRoot(page);
-    if (__builtin_expect(root != 0, 1)) {
+    if (root != 0) {
         obj->unk1C = root;
         obj->unk4->PageActivate(page);
     } else {

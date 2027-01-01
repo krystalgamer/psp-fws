@@ -276,6 +276,7 @@ namespace vsh {
 namespace paf {
 class PhXmList : public PhWidget {
 public:
+    s32 SetKeyMask(int);
     static const char *WidgetType();
     int SetItemType(int, int);
     int SetItemNum(int);
@@ -737,9 +738,24 @@ public:
 class Class_00025288 {
 public:
     s32 unk4;
+#if FW_VERSION < 103
+    s32 unk8;
+    s32 unkC;
+#elif FW_VERSION < 201
+    u8 unk8;
+    s32 unkC;
+    s32 unk10;
+#if FW_VERSION >= 150
+    s32 unk14;
+    s32 unk18;
+    u8 unk1C;
+#endif
+#endif
     Class_00025288();
     Class_00025288(s32 arg1);
     virtual ~Class_00025288();
+    void Reset(); /* name inferred */
+    void SetBusy(bool on); /* name inferred */
 };
 #endif
 
@@ -747,12 +763,8 @@ public:
 /* vtable _ZTV14Class_0001F6D0 is data (vptr = label - 8 + 8) */
 class Class_0001F6D0 : public Class_00025288 {
 public:
-#if FW_VERSION < 150
-#if FW_VERSION == 103
-    s32 unk103_8;
-#endif
-    u8 pad8[8];
-    s8 unk10;
+#if FW_VERSION < 201
+    s8 enabled; /* name inferred */
 #else
     u8 pad8[0x10];
     s8 unk18;
@@ -2064,7 +2076,7 @@ public:
     s32 unk10;
     s32 unk14;
     s32 unk18;
-    s32 unk1C;
+    paf::PhScene *unk1C;
     VStrArray unk20;
 };
 #endif
@@ -2731,7 +2743,11 @@ extern s32 D_00028268;
 extern M2C_UNK D_00028288;
 extern s32 D_00028394;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00001DE0(SuPageCtx *arg0, u32 err);
+#else
 extern M2C_UNK func_00001DE0;
+#endif
 s32 func_00001F04(s32 job);
 s32 func_000023B8(s32 job);
 extern M2C_UNK func_0000E458;
@@ -2807,12 +2823,15 @@ s32 func_00000F90(struct SdObj_0F90 *, s32);
 void func_00001040(SuPageCtx *o, u32 mode);
 void func_00001290(struct Unk_func_00001290_0 *arg0, struct Unk_func_00001290_1 *arg1);
 void func_00001438(SuPageCtx *arg0, u32 err);
-void func_0000233C(s32 a);
+void func_0000233C(u8 on);
 extern void *(*D_00022580)(s32 size);
 extern void (*D_00022584)(void *p);
 void func_000046F0(s32 a, s32 b, s32 c, SuPageCtx *o);
 extern const float D_0001F654;
 void func_00001470(void);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00001D20(SuPageCtx *arg0, u32 err);
+#endif
 void func_00001478(SuWidget * arg0, SuEventArg *arg1);
 void func_000014E8(struct Unk_vt_func_000014E8_arg0 **arg0, M2C_UNK arg1);
 void func_00001518(s32 a);
@@ -2820,14 +2839,22 @@ s32 func_000015A4(SdPreviewLoader *arg0);
 void func_000015C0(SuListItem *arg0);
 s32 func_000015CC(s32);
 void func_000015EC(struct Unk_func_000015EC_0 *arg0, s32 arg1);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_000015F0(SuWidget *w, SuEventArg *ev);
+#else
 s32 func_000015F0(SdPreviewLoader *arg0);
+#endif
 M2C_UNK func_00001604(...);
 void func_00001668(SuStateObj *arg0, s32 arg1);
 void func_00001674(void);
 s32 func_00001680(s32);
 void func_000016F0(s32 arg0);
 struct Obj1700;
+#if FW_VERSION < 102
 void func_00001700(struct Obj1700 *obj, s32 *arg1);
+#else
+void func_00001700(struct SuPageCtx *obj, s32 *ev);
+#endif
 void func_00001718(struct Unk_func_00001718_0 *arg0, s32 arg1);
 void func_000017BC(struct Unk_func_000017BC_0 *arg0, M2C_UNK arg1);
 M2C_UNK func_0000181C(void *, M2C_UNK);
@@ -2851,7 +2878,11 @@ void func_00002114(SuUtilFlags *arg0, VWStr *arg1);
 void func_00002134(struct Unk_func_00001DF0_0 *arg0, s32 arg1);
 void func_0000216C(struct Unk_func_00001DF0_0 *arg0, s32 arg1);
 void func_00002198(SuPageWrap *arg0, VWStr * arg1);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 func_000021DC(SuPageCtx *arg0, s32 job);
+#else
 s32 func_000021DC(SuPageCtx *arg0);
+#endif
 void func_000021EC(M2C_UNK **arg0, s32 arg1);
 void func_00002224(M2C_UNK **arg0, s32 arg1);
 s32 func_00002248(struct Sd2248 *o, s32 a, s32 b);
@@ -3187,7 +3218,7 @@ void func_0000BDD0(s32 arg0, Class_00025160 *arg1, s32 arg2, s32 arg3);
 #else
 void func_0000BDD0(void);
 #endif
-s32 func_0000BE0C(s32, s32, s32);
+void func_0000BE0C(s32, s32, s32);
 void func_0000BE34(s32 arg0, paf::PhWidget *arg1);
 void func_0000BE88(void);
 void func_0000BE8C(void *d, void *a);
@@ -3245,7 +3276,7 @@ s32 func_0000C868(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf,
 #else
 s32 func_0000C868(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size);
 #endif
-s32 func_0000E8C0(SuStateObj *o, s32 a);
+void func_0000E8C0(SuStateObj *o, s32 a);
 void func_0000C784(SuUtilDlg103 *obj, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 void func_0000C824(SuStateObj *arg0);
 void func_0000C860(void *arg0);
@@ -3499,7 +3530,6 @@ s32 func_00013D7C(void);
 #endif
 void func_00013D80(M2C_UNK **arg0);
 void func_00013D90(M2C_UNK **arg0);
-s32 func_00013DB8(SuStateObj *arg0);
 #if FW_VERSION < 201
 void func_00013DD0(struct Obj13F4C *arg0, paf::PhWidget *arg1);
 #else

@@ -7,6 +7,7 @@
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_plugin_decls.h"
 
 template <> paf::SurfaceRCPtr<Rc_00011718> &paf::SurfaceRCPtr<Rc_00011718>::operator=(Rc_00011718 *p);
@@ -1802,7 +1803,7 @@ void func_0000B55C(SuVec *obj, const s32 *v) {
         func_00005AEC((struct M67A *) obj, obj->capacity + 10);
     }
     s32 *slot = &((s32 *)obj->data)[obj->count];
-    if (__builtin_expect(slot != 0, 1)) {
+    if (slot != 0) {
         *slot = *v;
     }
     obj->count = obj->count + 1;
@@ -2771,7 +2772,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000FB1C);
 
 Class_000226A0::Class_000226A0(s32 arg1) {
     this->unk4 = arg1;
-    func_0000FBF8((SuStateObj *)((s32) this));
+    this->Reset();
 }
 
 Class_000226A0::~Class_000226A0() {
@@ -2831,7 +2832,7 @@ s32 func_0000D850(SpDlg103 *arg0) {
     vsh::MessageDialog *var_v0;
 
     var_v0 = arg0->unk0C;
-    if (__builtin_expect(var_v0 != NULL, 0)) {
+    if (unlikely(var_v0 != NULL)) {
         var_v0 = (vsh::MessageDialog *) var_v0->HideDelete();
         arg0->unk0C = NULL;
     }
@@ -2850,7 +2851,7 @@ void func_00010224(struct Unk_func_00010184_0 *arg0) {
     vsh::MessageDialog *temp_v0;
 
     temp_v0 = arg0->unk10;
-    if (__builtin_expect(temp_v0 != NULL, 0)) {
+    if (unlikely(temp_v0 != NULL)) {
         temp_v0->HideDelete();
         arg0->unk10 = NULL;
     }

@@ -75,7 +75,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002B78);
 #if FW_VERSION == 100
 s32 func_000020D0(s32 mode) {
 #if FW_VERSION >= 103 && FW_VERSION < 201
-    D_0004C014 = 1;
+    D_00065E14_103 = 1;
 #endif
     paf::View *v = (paf::View *) paf::View::Find(D_000615CC);
     if (v != 0) {
@@ -223,7 +223,12 @@ extern "C" {
     MsvPageCtl *func_0000EFE4(void *);
     extern s32 D_00065DDC;
 }
-#define DEL_24A8(g) do { if (__builtin_expect((g) != 0, 0)) { delete (MsvPageCtl *)(g); (g) = 0; } } while (0)
+template <class T> static inline void DEL_24A8(T &g) {
+    if (__builtin_expect(g != 0, 0)) {
+        delete (MsvPageCtl *)g;
+        g = 0;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -272,7 +277,6 @@ extern "C" void func_000024A8(void) {
 #endif
 
 #if FW_VERSION < 201
-#undef DEL_24A8
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1392,13 +1396,13 @@ extern "C" void func_0001C8A4(s32, s32);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_0000399C(s32, s32);
-extern "C" void func_00003AA0(s32);
+extern "C" void func_0000399C(struct S3194 *);
+extern "C" void func_00003AA0(struct Obj464C *);
 #endif
 
 #if FW_VERSION == 103
-extern "C" void func_000038B0(s32, s32);
-extern "C" void func_000039B4(s32);
+extern "C" void func_000038B0(struct S3194 *);
+extern "C" void func_000039B4(struct Obj464C *);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -1410,15 +1414,15 @@ void func_00003E9C(VideoStateObj *arg0) {
 #endif
         if (arg0->unk2C != 2) {
 #if FW_VERSION >= 150
-            func_0000399C((s32) arg0, 0);
+            ((void (*)(s32, s32))func_0000399C)((s32) arg0, 0);
 #else
-            func_000038B0((s32) arg0, 0);
+            ((void (*)(s32, s32))func_000038B0)((s32) arg0, 0);
 #endif
         } else {
 #if FW_VERSION >= 150
-            func_00003AA0((s32) arg0);
+            func_00003AA0((struct Obj464C *) arg0);
 #else
-            func_000039B4((s32) arg0);
+            func_000039B4((struct Obj464C *) arg0);
 #endif
         }
         arg0->unk2C = -1;
@@ -1787,15 +1791,15 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000044D4);
 void func_00004608(s32 a) {
     if (*(s32 *)(a + 0x1C) == 2) {
 #if FW_VERSION >= 150
-        func_00003AA0(a);
+        func_00003AA0((struct Obj464C *) a);
 #else
-        func_000039B4(a);
+        func_000039B4((struct Obj464C *) a);
 #endif
     } else {
 #if FW_VERSION >= 150
-        func_0000399C(a, 0);
+        ((void (*)(s32, s32))func_0000399C)(a, 0);
 #else
-        func_000038B0(a, 0);
+        ((void (*)(s32, s32))func_000038B0)(a, 0);
 #endif
     }
 }

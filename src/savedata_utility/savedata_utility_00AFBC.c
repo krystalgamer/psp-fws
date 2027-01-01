@@ -134,7 +134,7 @@ void func_00012C68(Vec12 *arg0, const void * e) {
         func_0001300C((s32) arg0, arg0->capacity + 10);
     }
     Elem12 *p = &arg0->data[arg0->count];
-    if (__builtin_expect(p != 0, 1)) {
+    if (p != 0) {
         func_0001311C((List20 *)p, (const List20 *)e);
     }
     arg0->count++;
@@ -274,7 +274,7 @@ void func_00012F78(Vec12 *arg0, const SuCb12 * e) {
         func_0000B734((s32) arg0, arg0->capacity + 10);
     }
     SuCb12 *p = (SuCb12 *) &arg0->data[arg0->count];
-    if (__builtin_expect(p != 0, 1)) {
+    if (p != 0) {
         *p = *e;
     }
     arg0->count++;

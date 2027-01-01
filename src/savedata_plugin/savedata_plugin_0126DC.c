@@ -2,6 +2,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_plugin_decls.h"
 
 #if FW_VERSION < 201
@@ -141,7 +142,7 @@ void func_00012A24(s32 arg0, paf::PhWidget *arg1) {
 }
 
 void func_00012A7C(s32 arg0, s32 arg1) {
-    if (__builtin_expect(arg1 != 0, 1)) {
+    if (likely(arg1 != 0)) {
         func_00012ECC(arg1, 0, 0, arg0);
     }
 }
@@ -155,7 +156,7 @@ s32 func_00012AB0(Class_000227B8Ex *o, s32 idx) {
     for (; it != o->list.end(); it++) {
         Class_00022578 *item = (Class_00022578 *) *it;
         if (item->unk10 == idx) {
-            if (__builtin_expect(item != NULL, 0)) {
+            if (unlikely(item != NULL)) {
                 delete (UnkPolyObj *) item;
             }
             it = o->list.erase(it);

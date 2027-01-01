@@ -2,6 +2,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_plugin_decls.h"
 
 namespace paf {
@@ -61,7 +62,7 @@ extern "C" void func_000023EC(paf::PhWidget *w, paf::PhEvent *ev) {
     if (list->GetShowState((item << 16) | 0xC8) == 1) return;
     SuHost *host2 = D_00022EE0->host;
     paf::PhWidget *page = (paf::PhWidget *) host2->GetView24()->PageRoot(D_00021B70);
-    if (__builtin_expect(page == 0, 1)) return;
+    if (page == 0) return;
     func_00004670(page, (Obj4670 *)D_00022EE0, 2);
     paf::PhXmList *xl = D_00022EE0->list;
     xl->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
@@ -188,7 +189,7 @@ void func_00002D74(s32 a0) {
     paf::PhXmList *l = o->list;
     l->IconMove(l->GetFocus(), vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f, false);
     paf::PhWidget *w = (paf::PhWidget *) o->host->GetView24()->PageRoot(D_000209B0);
-    if (__builtin_expect(w != 0, 0)) {
+    if (w != 0) {
         w->KillTimerCB(0xD3);
         w->KillTimerCB(0xC8);
         w->SetInterval(0xD3, 16.0f, func_000040B0, o);
@@ -723,7 +724,7 @@ extern "C" void func_000036F8(s32 arg0, struct Obj36F8 *arg1, s32 arg2, s32 arg3
     if (arg1->f10 == idx) {
         paf::View *v = arg1->f04->f1C->v24();
         paf::PhWidget *root = (paf::PhWidget *)v->PageRoot((const char *)func_0000FB1C(arg1->f04->f30, 0));
-        if (__builtin_expect(root != NULL, 0)) {
+        if (root != NULL) {
             root->KillTimerCB(0xD3);
             root->KillTimerCB(0xC8);
             root->SetInterval(0xD3, 16.0f, func_000040B0, arg1->f04);
@@ -1180,7 +1181,7 @@ extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o) {
         return 0;
     }
     if (func_00010C74(o, info, item->idx10) != 0 || func_0000EDCC(o, info, item->idx10) != 0) {
-        if (__builtin_expect(o->f20->f58 != 0, 1)) {
+        if (likely(o->f20->f58 != 0)) {
             func_000040D0((SuStateObj *)o->f20->f58);
         }
         o->list38->SetLabelAlpha(D_00020AC8, D_00020AC4, 0.0f);
@@ -1566,7 +1567,7 @@ extern "C" void func_00004CE0(paf::PhWidget * w, paf::PhTimer * t, int id, SuPag
         w->KillTimerCB(0xD4);
         return;
     }
-    if (__builtin_expect(func_0000CA3C(o->pageMgr->unk58) == 0, 1)) return;
+    if (likely(func_0000CA3C(o->pageMgr->unk58) == 0)) return;
     if (func_00003214(o->pageMgr->unk58) == 0) {
         w->KillTimerCB(0xD4);
         return;

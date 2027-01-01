@@ -248,14 +248,18 @@ s32 MvPlayer12000::Method_12000(Out12000 *out) {
         switch (sub->st60) {
         case 0:
             out->mode = 0;
+#if FW_VERSION < 103
             func_00020064((s32) sub, (s32) &out->title);
+#endif
             func_0001FFF4((struct O1FFF4 *) sub, &out->time);
             out->status = D_000495D8[func_0001FFBC(sub)];
             break;
         case 2:
             out->mode = 1;
             out->status = 0;
+#if FW_VERSION < 103
             func_00020064((s32) sub, (s32) &out->title);
+#endif
             func_0001FFF4((struct O1FFF4 *) sub, &out->time);
             break;
         case 3:
@@ -267,7 +271,9 @@ s32 MvPlayer12000::Method_12000(Out12000 *out) {
         case 1:
             out->status = 1;
             out->mode = 0;
+#if FW_VERSION < 103
             func_00020064((s32) sub, (s32) &out->title);
+#endif
             func_0001FFF4((struct O1FFF4 *) sub, &out->time);
             break;
         }
@@ -277,7 +283,46 @@ s32 MvPlayer12000::Method_12000(Out12000 *out) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00012000);
+extern "C" extern s32 D_0004BF0C[];
+
+s32 MvPlayer12000::Method_12000(Out12000 *out) {
+    if (out != NULL) {
+        MsvAvFilter *sub = &this->m40;
+        switch (sub->st60) {
+        case 0:
+            out->mode = 0;
+#if FW_VERSION < 103
+            func_00020064((s32) sub, (s32) &out->title);
+#endif
+            func_0001FFF4((struct O1FFF4 *) sub, &out->time);
+            out->status = D_0004BF0C[func_0001FFBC(sub)];
+            break;
+        case 2:
+            out->mode = 1;
+            out->status = 0;
+#if FW_VERSION < 103
+            func_00020064((s32) sub, (s32) &out->title);
+#endif
+            func_0001FFF4((struct O1FFF4 *) sub, &out->time);
+            break;
+        case 3:
+            out->mode = 2;
+            out->status = 0;
+            out->title = 0;
+            out->time = 0;
+            break;
+        case 1:
+            out->status = 1;
+            out->mode = 0;
+#if FW_VERSION < 103
+            func_00020064((s32) sub, (s32) &out->title);
+#endif
+            func_0001FFF4((struct O1FFF4 *) sub, &out->time);
+            break;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_000137E0);
 #endif

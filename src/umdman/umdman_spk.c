@@ -294,7 +294,41 @@ s32 func_00005BE8(s32 arg0) {
     __asm__ volatile("sync");
     return 0;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+/* 1.52 drops the error prefix */
+s32 func_00005BE8(s32 arg0) {
+    u32 val;
+
+    if (arg0 < 0) {
+        return 0x1005;
+    }
+    __asm__ volatile("sync");
+    val = *(volatile u32 *)0xBDF00018;
+    if (!(val & 0x10)) {
+        if (arg0 == 0xB0) {
+            return 0;
+        }
+        return 0x1005;
+    }
+    sceKernelWaitSema(D_00012C10, 1, NULL);
+    if (val & 0x100) {
+        if (arg0 == 0xB0) {
+            *(volatile u32 *)0xBDF00018 = *(volatile u32 *)0xBDF00018;
+        }
+    } else {
+        if (arg0 != 0xB0) {
+            *(volatile u32 *)0xBDF00018 |= 1;
+        }
+    }
+    sceKernelSignalSema(D_00012C10, 1);
+    __asm__ volatile("sync");
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman_spk", func_00005BE8);
 #endif
 
@@ -458,7 +492,58 @@ s32 func_0000625C(s32 n, s32 a1, void *param) {
     }
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+/* 1.52 drops the error prefix */
+s32 func_0000625C(s32 n, s32 a1, void *param) {
+    s32 ret = 0;
+
+    if ((sceAtaGetIntrFlag() & 2) != 0 && n == 10)
+        return 0x1006;
+    switch (n) {
+    case 1:
+        ret = func_00006598(param);
+        break;
+    case 0:
+    default:
+        func_00009968();
+        func_00009970(param);
+        func_00009978(a1, param);
+        break;
+    case 4:
+    case 5:
+        ret = func_000068B0(param);
+        break;
+    case 8:
+        ret = func_000067DC(a1, param);
+        break;
+    case 9:
+        if (&D_00012D00 == NULL)
+            return 0xA006;
+        if (&D_0001AD8C == NULL)
+            return 0x1020;
+        ret = func_00006968(&D_00012D00, &D_0001AD8C, param);
+        if (ret != 0)
+            return ret;
+        ret = func_00006250(param);
+        break;
+    case 10:
+        ret = func_000066A8(a1, param);
+        break;
+    case 2:
+    case 3:
+    case 6:
+    case 7:
+    case 11:
+    case 12:
+        break;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman_spk", func_0000625C);
 #endif
 

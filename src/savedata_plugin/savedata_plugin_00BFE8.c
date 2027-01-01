@@ -2,6 +2,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_plugin_decls.h"
 
 template <> paf::SurfaceRCPtr<Rc_00011718> &paf::SurfaceRCPtr<Rc_00011718>::operator=(Rc_00011718 *p);
@@ -132,7 +133,7 @@ void func_0000EAA8(Vec12 *arg0, const void * e) {
         func_0000EE4C((s32) arg0, arg0->capacity + 10);
     }
     Elem12 *p = &arg0->data[arg0->count];
-    if (__builtin_expect(p != 0, 1)) {
+    if (p != 0) {
         func_0000EF5C((List20 *)p, (const List20 *)e);
     }
     arg0->count++;
@@ -272,7 +273,7 @@ void func_0000EDB8(Vec12 *arg0, const SuCb12 * e) {
         func_0000C760((s32) arg0, arg0->capacity + 10);
     }
     SuCb12 *p = (SuCb12 *) &arg0->data[arg0->count];
-    if (__builtin_expect(p != 0, 1)) {
+    if (p != 0) {
         *p = *e;
     }
     arg0->count++;
@@ -476,7 +477,7 @@ void func_0000F50C(struct Unk_func_0000F50C_0 *arg0) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 extern "C" s32 func_0000F518(s32 job) {
-    if (__builtin_expect(job == 0, 0)) {
+    if (unlikely(job == 0)) {
         return 1;
     }
     return Job_isCanceled(job) != 0;

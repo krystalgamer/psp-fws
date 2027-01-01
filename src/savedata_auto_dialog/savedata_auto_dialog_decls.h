@@ -413,9 +413,24 @@ public:
 class Class_0001FFC8 {
 public:
     s32 unk4;
+#if FW_VERSION < 103
+    s32 unk8;
+    s32 unkC;
+#elif FW_VERSION < 201
+    u8 unk8;
+    s32 unkC;
+    s32 unk10;
+#if FW_VERSION >= 150
+    s32 unk14;
+    s32 unk18;
+    u8 unk1C;
+#endif
+#endif
     Class_0001FFC8();
     Class_0001FFC8(s32 arg1);
     virtual ~Class_0001FFC8();
+    void Reset(); /* name inferred */
+    void SetBusy(bool on); /* name inferred */
 };
 #endif
 
@@ -423,11 +438,12 @@ public:
 /* vtable _ZTV14Class_0001F790 is data (vptr = label - 8 + 8) */
 class Class_0001F790 : public Class_0001FFC8 {
 public:
-#if FW_VERSION == 103
-    s32 unk103_8;
-#endif
+#if FW_VERSION < 150
+    s8 enabled; /* name inferred */
+#else
     u8 pad8[0x8];
     s8 unk10;
+#endif
     Class_0001F790(s32 arg1);
     virtual ~Class_0001F790();
 };
@@ -1031,7 +1047,7 @@ public:
     s32 unk10;
     s32 unk14;
     s32 unk18;
-    s32 unk1C;
+    paf::PhScene *unk1C;
     VStrArray unk20;
 };
 #endif
@@ -2293,7 +2309,6 @@ void func_0000C638(void *arg0, s32 arg1);
 s32 func_0000C664(void);
 void func_0000C674(M2C_UNK **arg0);
 void func_0000C684(s32 **arg0);
-s32 func_0000C6AC(SuStateObj *arg0);
 #if FW_VERSION < 201
 void func_0000C6BC(struct ObjC82C *arg0, paf::PhWidget *arg1);
 #else

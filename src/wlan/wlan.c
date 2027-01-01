@@ -1576,7 +1576,44 @@ void func_00001B5C(s32 state, SceWlanSoftc *sc)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000368C(SceWlanSoftc *sc);
+
+void func_00001B5C(s32 state, SceWlanSoftc *sc)
+{
+    if (sc->flags & 0x2000)
+        return;
+    if (state == 0) {
+        s32 uid;
+        sc->switchState = 0;
+        uid = sceKernelSetAlarm(0x186A00, func_0000368C, sc);
+        if (uid != 0)
+            sc->unk2BC = uid;
+        if (sc->ifh != NULL)
+            sceNetFlagIfEvent(&sc->ifh, 4, 0);
+        return;
+    }
+    sc->switchState = 1;
+    if (sc->unk2BC != 0) {
+        sceKernelCancelAlarm(sc->unk2BC);
+        sc->unk2BC = 0;
+    }
+    if (sc->ifh != NULL) {
+        sceNetFlagIfEvent(&sc->ifh, 3, 0);
+    }
+    {
+        s32 intr = sceKernelCpuSuspendIntr();
+        D_0002A820.cmd = 0x80000006;
+        if ((D_0002A820.state & 1) == 0) {
+            D_0002A820.state = 3;
+            sceKernelSendMbx(sc->mbx, &D_0002A820);
+        }
+        sceKernelCpuResumeIntr(intr);
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/wlan", func_00001B5C);
 #endif
 

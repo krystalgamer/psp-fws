@@ -78,3 +78,4 @@ _ZN5VList6spliceENS_8iteratorERS_S0_S0_i = func_00005B90;
 _ZN7Obj82F815UpdateSelectionEv = _ZN9SuPageCtx15UpdateSelectionEv;
 _ZN14Class_000200105CloseEv = func_0000E834;
 _ZN9SuWidgetV10KillTimerVEi = _ZN3paf9PhHandler11KillTimerCBEi;
+func_0000C6AC = _ZN14Class_0001FFC85ResetEv;

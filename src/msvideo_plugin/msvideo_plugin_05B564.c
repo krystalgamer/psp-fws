@@ -14,25 +14,7 @@ extern "C" s32 func_00040D6C(void *owner, const char *name) {
     if (t >= 10000) t = 0;
     return t;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_0004BBDC);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_0004BBEC);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_0004BBF0);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_0004CA44);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_0004CA54);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_0004CA6C);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
 extern "C" s32 sce_paf_private_look_ctype_table(int);
 
 extern "C" s32 func_0005A1D0(void *owner, const char *name, const char *pat) {
@@ -72,9 +54,274 @@ extern "C" s32 func_0005A1D0(void *owner, const char *name, const char *pat) {
     }
     return err ? 0 : num;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00040F20);
+#if FW_VERSION == 103
+struct DirEntry40F20 {
+    u8 type;
+    u8 ch;
+    u16 dir_num;
+    u16 idx;
+    u16 num;
+    u32 unk8;
+    u8 pad[0x10];
+    u32 unk1C;
+};
 
+
+struct DirCtx40F20 {
+    u32 unk0;
+    const char *base_path;
+    u8 pad[0xAB0];
+    DirEntry40F20 *entries;
+    u32 unkABC;
+    u32 count;
+    s32 Method_40F20(s32 dir_num, u32 skip);
+    char *FormatPath(u32 idx, char *out, u32 out_len);
+    s32 Method_41828(u32 idx, u32 *out);
+};
+
+extern "C" {
+extern char D_0008038C[];
+s32 sce_paf_private_sprintf(char *, const char *, ...);
+s32 sceIoDopen(const char *);
+s32 sceIoDread(s32, void *);
+s32 sceIoDclose(s32);
+s32 func_00040D6C(void *, const char *);
+}
+
+s32 DirCtx40F20::Method_40F20(s32 dir_num, u32 skip) {
+    struct {
+        u32 mode;
+        u8 stat_rest[0x54];
+        char d_name[0x100];
+        void *d_private;
+        u32 dummy;
+    } dir;
+    u8 priv[0x110];
+
+    if (this->entries == 0) {
+        return 0;
+    }
+    sce_paf_private_sprintf(D_0008038C, "%s/%03dMNV01", this->base_path, dir_num);
+    s32 dfd = sceIoDopen(D_0008038C);
+    s32 count = 0;
+    if (dfd >= 0) {
+        dir.d_private = priv;
+        while (sceIoDread(dfd, &dir) > 0 && this->count < 0x400) {
+            if ((dir.mode & 0x2000) != 0) {
+                s32 num = func_00040D6C(this, dir.d_name);
+                if (num != 0) {
+                    if (skip == 0) {
+                        DirEntry40F20 *e = &this->entries[this->count];
+                        e->type = 1;
+                        e->idx = count++;
+                        e->num = num;
+                        e->dir_num = dir_num;
+                        e->ch = dir.d_name[3];
+                        e->unk1C = 0;
+                        this->count++;
+                    } else {
+                        skip--;
+                    }
+                }
+            }
+        }
+        sceIoDclose(dfd);
+    }
+    return count;
+}
+#endif
+
+#if FW_VERSION == 150
+struct DirEntry40F20 {
+    u8 type;
+    u8 ch;
+    u16 dir_num;
+    u16 idx;
+    u16 num;
+    u32 unk8;
+    u8 pad[0x10];
+    u32 unk1C;
+};
+
+
+struct DirCtx40F20 {
+    u32 unk0;
+    const char *base_path;
+    u8 pad[0xAB0];
+    DirEntry40F20 *entries;
+    u32 unkABC;
+    u32 count;
+    s32 Method_40F20(s32 dir_num, u32 skip);
+    char *FormatPath(u32 idx, char *out, u32 out_len);
+    s32 Method_41828(u32 idx, u32 *out);
+};
+
+extern "C" {
+extern char D_0008128C[];
+s32 sce_paf_private_sprintf(char *, const char *, ...);
+s32 sceIoDopen(const char *);
+s32 sceIoDread(s32, void *);
+s32 sceIoDclose(s32);
+s32 func_00040D6C(void *, const char *);
+}
+
+s32 DirCtx40F20::Method_40F20(s32 dir_num, u32 skip) {
+    struct {
+        u32 mode;
+        u8 stat_rest[0x54];
+        char d_name[0x100];
+        void *d_private;
+        u32 dummy;
+    } dir;
+    u8 priv[0x110];
+
+    if (this->entries == 0) {
+        return 0;
+    }
+    sce_paf_private_sprintf(D_0008128C, "%s/%03dMNV01", this->base_path, dir_num);
+    s32 dfd = sceIoDopen(D_0008128C);
+    s32 count = 0;
+    if (dfd >= 0) {
+        dir.d_private = priv;
+        while (sceIoDread(dfd, &dir) > 0 && this->count < 0x400) {
+            if ((dir.mode & 0x2000) != 0) {
+                s32 num = func_00040D6C(this, dir.d_name);
+                if (num != 0) {
+                    if (skip == 0) {
+                        DirEntry40F20 *e = &this->entries[this->count];
+                        e->type = 1;
+                        e->idx = count++;
+                        e->num = num;
+                        e->dir_num = dir_num;
+                        e->ch = dir.d_name[3];
+                        e->unk1C = 0;
+                        this->count++;
+                    } else {
+                        skip--;
+                    }
+                }
+            }
+        }
+        sceIoDclose(dfd);
+    }
+    return count;
+}
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_0004CA54);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_05B564", D_0004CA6C);
+#endif
+
+#if FW_VERSION == 103
+struct Ver412E8;
+
+extern char PRX_ZERO;
+
+extern char D_0005315C[];
+
+extern "C" s32 func_00040C6C(void *);
+
+extern "C" s32 func_000412E8(Ver412E8 *, Ver412E8 *);
+
+extern "C" s32 sceIoGetstat(const char *, void *);
+
+extern "C" void sce_paf_private_qsort(void *, u32, u32, s32 (*)(void *, void *));
+
+
+struct VAlloc4105C {
+    ~VAlloc4105C() {}
+};
+
+
+struct Str4105C {
+    Str_000069E4 s;
+    Str4105C(const VAlloc4105C & = VAlloc4105C()) { s.buf = &PRX_ZERO; s.len = 0; }
+    Str4105C(const Str4105C &o) {
+        s.buf = &PRX_ZERO;
+        s.len = 0;
+        (VStr &)s = (const VStr &)o.s;
+    }
+    Str4105C &operator=(const Str4105C &o) {
+        (VStr &)s = (const VStr &)o.s;
+        return *this;
+    }
+    Str4105C &Append(const char *src) {
+        return *(Str4105C *)&s.Append(src, sce_paf_private_strlen(src));
+    }
+    Str4105C operator+(const char *src) const {
+        return Str4105C(*this).Append(src);
+    }
+};
+
+struct Entry4105C {
+    u8 b0;
+    u8 ch1;
+    u16 dir2;
+    u16 pad4;
+    u16 file6;
+    u8 pad8[0x18];
+};
+
+
+struct Obj4105C {
+    u32 pad0;
+    Str4105C baseStr4;
+    u8 padC[4];
+    s32 bitmap10[0x2AA];
+    Entry4105C *entriesAB8;
+    u32 padABC;
+    u32 wAC0;
+    u32 countAC4;
+};
+
+
+struct IoStat4105C {
+    u32 mode;
+    u32 attr;
+    s32 size_lo;
+    s32 size_hi;
+    u8 pad10[0x20];
+    u16 m_year;
+    u16 m_month;
+    u16 m_day;
+    u16 m_hour;
+    u16 m_min;
+    u8 pad3A[0x26];
+};
+
+extern "C" void func_0004105C(struct Obj4105C *obj) {
+    func_00040C6C(obj);
+    obj->wAC0 = 0;
+    obj->countAC4 = 0;
+    for (u32 d = 100; d < 1000; d++) {
+        u32 bit = d - 100;
+        u32 mask = 1u << (bit & 31);
+        if ((obj->bitmap10[bit >> 5] & mask) != 0) {
+            obj->countAC4 += ((DirCtx40F20 *)obj)->Method_40F20(d, 0);
+        }
+    }
+    Str4105C path;
+    u32 i = 0;
+    s32 fileSize = 0;
+    if (obj->countAC4 > 0) {
+        do {
+            sce_paf_private_sprintf(D_0005315C, "%03dMNV01/M4V%c%04d.MP4", obj->entriesAB8[i].dir2, obj->entriesAB8[i].ch1, obj->entriesAB8[i].file6);
+            path = (Str4105C(obj->baseStr4) + "/") + D_0005315C;
+            IoStat4105C st;
+            if (sceIoGetstat(path.s.buf, &st) == 0) {
+                fileSize = st.size_lo;
+                func_000415B4((u8 *)obj, i, st.m_year, st.m_month, st.m_day, st.m_hour, st.m_min);
+            }
+            func_000416AC((MsvChapterList *)(obj), i, fileSize);
+        } while (++i < obj->countAC4);
+    }
+    sce_paf_private_qsort(obj->entriesAB8, obj->countAC4, 0x20, (s32 (*)(void *, void *))func_000412E8);
+}
+#endif
+
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0004105C);
 #endif
 
@@ -105,31 +352,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_00044A74);
 #endif
 
 #if FW_VERSION == 103
-struct DirEntry40F20 {
-    u8 type;
-    u8 ch;
-    u16 dir_num;
-    u16 idx;
-    u16 num;
-    u32 unk8;
-    u8 pad[0x10];
-    u32 unk1C;
-};
-
-
-struct DirCtx40F20 {
-    u32 unk0;
-    const char *base_path;
-    u8 pad[0xAB0];
-    DirEntry40F20 *entries;
-    u32 unkABC;
-    u32 count;
-    s32 Method_40F20(s32 dir_num, u32 skip);
-    char *FormatPath(u32 idx, char *out, u32 out_len);
-    s32 Method_41828(u32 idx, u32 *out);
-};
-
-
 extern "C" {
     extern char D_00052D5C[];
     s32 sce_paf_private_sprintf(char *, const char *, ...);
@@ -138,36 +360,6 @@ extern "C" {
     s32 sceIoDclose(s32);
     s32 func_00040D6C(void *, const char *);
 }
-
-extern char PRX_ZERO;
-
-extern char D_0005315C[];
-
-
-struct VAlloc4105C {
-    ~VAlloc4105C() {}
-};
-
-
-struct Str4105C {
-    Str_000069E4 s;
-    Str4105C(const VAlloc4105C & = VAlloc4105C()) { s.buf = &PRX_ZERO; s.len = 0; }
-    Str4105C(const Str4105C &o) {
-        s.buf = &PRX_ZERO;
-        s.len = 0;
-        (VStr &)s = (const VStr &)o.s;
-    }
-    Str4105C &operator=(const Str4105C &o) {
-        (VStr &)s = (const VStr &)o.s;
-        return *this;
-    }
-    Str4105C &Append(const char *src) {
-        return *(Str4105C *)&s.Append(src, sce_paf_private_strlen(src));
-    }
-    Str4105C operator+(const char *src) const {
-        return Str4105C(*this).Append(src);
-    }
-};
 
 extern "C" {
     extern char D_0005315C[];
@@ -190,31 +382,6 @@ done:
 #endif
 
 #if FW_VERSION == 150
-struct DirEntry40F20 {
-    u8 type;
-    u8 ch;
-    u16 dir_num;
-    u16 idx;
-    u16 num;
-    u32 unk8;
-    u8 pad[0x10];
-    u32 unk1C;
-};
-
-
-struct DirCtx40F20 {
-    u32 unk0;
-    const char *base_path;
-    u8 pad[0xAB0];
-    DirEntry40F20 *entries;
-    u32 unkABC;
-    u32 count;
-    s32 Method_40F20(s32 dir_num, u32 skip);
-    char *FormatPath(u32 idx, char *out, u32 out_len);
-    s32 Method_41828(u32 idx, u32 *out);
-};
-
-
 extern "C" {
     extern char D_00052D5C[];
     s32 sce_paf_private_sprintf(char *, const char *, ...);
@@ -405,7 +572,7 @@ s32 DirCtx40F20::Method_40F20(s32 dir_num, u32 skip) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 struct Ver412E8;
 #endif
 
@@ -414,7 +581,7 @@ extern char PRX_ZERO;
 extern char D_0005315C[];
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_00040C6C(void *);
 extern "C" s32 func_000412E8(Ver412E8 *, Ver412E8 *);
 extern "C" s32 sceIoGetstat(const char *, void *);
@@ -447,7 +614,7 @@ struct Str4105C {
 };
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 struct Entry4105C {
     u8 b0;
     u8 ch1;

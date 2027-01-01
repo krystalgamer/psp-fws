@@ -2,7 +2,7 @@
 /* compiler[151]: 1.6.1 */
 /* compiler[150]: 1.6.1 */
 /* cflags[100]: -O2 -mno-split-addresses */
-/* cflags[150,151]: -O2 -frename-registers -mno-split-addresses */
+/* cflags[150,151]: -O2 -frename-registers -fno-builtin -mno-split-addresses */
 #include "common.h"
 #include "reboot_decls.h"
 
@@ -804,9 +804,113 @@ s32 func_00004B70(u32 *hdr, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/reboot_nand_tail", func_00004BE8);
+extern const char D_00014FF4[];
+extern const char D_00015000[];
+extern const char D_0001500C[];
+extern const char D_00015050[];
 
-INCLUDE_ASM("nonmatchings/reboot_nand_tail", func_00004E18);
+void func_00004BE8(Elf32_Ehdr *ehdr, SceLoadCoreExecFileInfo *execInfo) {
+    Elf32_Shdr *shdr;
+    u32 shoff;
+    s32 i;
+
+    if (ehdr->e_shoff != 0) {
+        shdr = (Elf32_Shdr *)((u8 *)ehdr + ehdr->e_shoff);
+    } else {
+        Kprintf(D_0001500C, D_00015050);
+    }
+    shoff = shdr[ehdr->e_shstrndx].sh_offset;
+    execInfo->entryAddr = ehdr->e_entry;
+    execInfo->unk2C = 0;
+    execInfo->textSize = 0;
+    execInfo->dataSize = 0;
+    execInfo->bssSize = 0;
+    execInfo->exportsInfo = (void *)-1;
+    execInfo->exportsSize = 0;
+    execInfo->importsInfo = (void *)-1;
+    execInfo->importsSize = 0;
+    execInfo->strtab = (char *)((u8 *)ehdr + shoff);
+    for (i = 0; i < ehdr->e_shnum; i++) {
+        if (strcmp(execInfo->strtab + shdr[i].sh_name, ".rodata.sceModuleInfo") == 0) {
+            execInfo->moduleInfo = (SceModuleInfo *)shdr[i].sh_addr;
+            break;
+        }
+    }
+    for (i = 0; i < ehdr->e_shnum; i++) {
+        char *name = execInfo->strtab + shdr[i].sh_name;
+        if (strcmp(name, D_00014FF4) == 0) {
+            execInfo->exportsInfo = (void *)shdr[i].sh_addr;
+            execInfo->exportsSize = shdr[i].sh_size;
+        }
+        if (strcmp(name, D_00015000) == 0) {
+            execInfo->importsInfo = (void *)shdr[i].sh_addr;
+            execInfo->importsSize = shdr[i].sh_size;
+        }
+        if (shdr[i].sh_type == 1) {
+            if (shdr[i].sh_flags == 6) {
+                execInfo->textSize += shdr[i].sh_size;
+                continue;
+            }
+            if (shdr[i].sh_flags == 2) {
+                execInfo->textSize += shdr[i].sh_size;
+                continue;
+            }
+            if (shdr[i].sh_flags == 3) {
+                execInfo->dataSize += shdr[i].sh_size;
+                continue;
+            }
+        }
+        if (shdr[i].sh_type == 8 && shdr[i].sh_flags == 3) {
+            execInfo->bssSize += shdr[i].sh_size;
+        }
+    }
+}
+
+void func_00004E18(Elf32_Ehdr *ehdr, SceLoadCoreExecFileInfo *execInfo) {
+    Elf32_Shdr *shdr = NULL;
+    u32 shoff;
+    s32 i;
+
+    if (ehdr->e_shoff != 0) {
+        shdr = (Elf32_Shdr *)((u8 *)ehdr + ehdr->e_shoff);
+    }
+    shoff = shdr[ehdr->e_shstrndx].sh_offset;
+    execInfo->exportsInfo = (void *)-1;
+    execInfo->importsInfo = (void *)-1;
+    execInfo->entryAddr = ehdr->e_entry;
+    execInfo->strtab = (char *)((u8 *)ehdr + shoff);
+    execInfo->textSize = 0;
+    execInfo->dataSize = 0;
+    execInfo->bssSize = 0;
+    for (i = 0; i < ehdr->e_shnum; i++) {
+        char *name = execInfo->strtab + shdr[i].sh_name;
+        if (strcmp(name, D_00014FF4) == 0) {
+            execInfo->exportsInfo = (void *)shdr[i].sh_addr;
+            execInfo->exportsSize = shdr[i].sh_size;
+        }
+        if (strcmp(name, D_00015000) == 0) {
+            execInfo->importsInfo = (void *)shdr[i].sh_addr;
+            execInfo->importsSize = shdr[i].sh_size;
+        }
+        if (shdr[i].sh_type == 1) {
+            if (shdr[i].sh_flags == 6) {
+                execInfo->textSize += shdr[i].sh_size;
+                continue;
+            }
+            if (shdr[i].sh_flags == 2) {
+                execInfo->textSize += shdr[i].sh_size;
+                continue;
+            }
+            if (shdr[i].sh_flags == 3) {
+                execInfo->dataSize += shdr[i].sh_size;
+                continue;
+            }
+        }
+        if (shdr[i].sh_type == 8 && shdr[i].sh_flags == 3) {
+            execInfo->bssSize += shdr[i].sh_size;
+        }
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/reboot_nand_tail", D_00014FF4);
 

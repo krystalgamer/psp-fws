@@ -286,7 +286,61 @@ s32 func_0000A0EC(s32 id, char *name, void *param) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/umdman_gpio", func_0000A0EC);
+s32 func_0000A0EC(s32 id, char *name, void *param) {
+    s32 ret = 0;
+    SceUID evf;
+
+    evf = func_00001B54();
+    switch (id) {
+    case 0x402:
+        ret = func_0000BCF4();
+        break;
+    case 0x400:
+        if (sceAtaIsUmdDrive() != 0)
+            sceUmdManLPNNegateWakeup();
+        sceAtaSetIntrStateFlag(4);
+        if (func_0000B620(0) == 1) {
+            sceUmdClearDriveStatus(0x36);
+            func_000002AC(1);
+            func_00001B6C(0x80210003);
+        }
+        if (func_0000D2D0() == 0)
+            func_0000A344();
+        func_0000BCE8(0x80000021);
+        func_0000BA48(0);
+        func_0000DBC0(4, -1);
+        break;
+    case 0x4009:
+        if (sceAtaIsUmdDrive() != 0) {
+            func_0000A344();
+            func_0000A484();
+        }
+        break;
+    case 0x10009:
+        if (sceAtaIsUmdDrive() != 0) {
+            func_0000A3DC();
+            if (func_0000D2D0() == 1) {
+                if (((u32 **)param)[1][1] & 0x40)
+                    func_0000D2DC(0);
+                else
+                    func_0000A2EC();
+            }
+        }
+        break;
+    case 0x100000:
+        func_0000BCE8(0x80000021);
+        sceKernelSetEventFlag(evf, 2);
+        break;
+    case 0x100002:
+        ret = func_0000BCF4();
+        if (ret == 0 && sceAtaIsUmdDrive() != 0) {
+            if (func_0000D2D0() == 0)
+                func_0000A2EC();
+        }
+        break;
+    }
+    return ret;
+}
 #endif
 
 INCLUDE_RODATA("nonmatchings/umdman_gpio", D_0000FF50);
@@ -447,7 +501,28 @@ void func_0000A6F0(void *key) {
     else
         func_0000A6E4(0);
 }
-#else
+#endif
+
+#if FW_VERSION == 152
+extern char D_000104D4[];
+extern char D_000104F4[];
+extern char D_00010514[];
+
+void func_0000A6F0(void *key) {
+    if (memcmp(key, D_0000FD5C, 0x20) == 0)
+        func_0000A6E4(1);
+    else if (memcmp(key, D_000104D4, 0x20) == 0)
+        func_0000A6E4(1);
+    else if (memcmp(key, D_000104F4, 0x20) == 0)
+        func_0000A6E4(1);
+    else if (memcmp(key, D_00010514, 0x20) == 0)
+        func_0000A6E4(1);
+    else
+        func_0000A6E4(0);
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman_gpio", func_0000A6F0);
 #endif
 

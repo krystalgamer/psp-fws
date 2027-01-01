@@ -461,19 +461,18 @@ extern "C" s32 func_000350F8(struct Obj350F8 *obj, u32 tag, u32 idx) {
 
 #if FW_VERSION < 152
 s32 func_00035204(MsvAtom21C *arg0, s32 *arg1) {
-    s32 var_v0;
-
-    var_v0 = 0x2002;
-    if (arg0 != NULL) {
-        *arg1 = arg0->unk284;
-        var_v0 = -(arg0->unk284 == 0) & 0x2002;
-    }
-    return var_v0;
+    if (arg0 == NULL) return 0x2002;
+    *arg1 = arg0->unk284;
+    return arg0->unk284 != 0 ? 0 : 0x2002;
 }
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_00038674);
+s32 func_00038674(MsvAtom21C *arg0, s32 *arg1) {
+    if (arg0 == NULL) return 0x2002;
+    *arg1 = arg0->unk284;
+    return arg0->unk284 != 0 ? 0 : 0x2002;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1211,28 +1210,22 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004405C);
 
 #if FW_VERSION < 201
 extern "C" s32 func_000440BC(u32 *a0, u32 *a1, u32 a2, u32 a3);
-#endif
 
-#if FW_VERSION < 152
 extern "C" s32 func_000440BC(u32 *a0, u32 *a1, u32 a2, u32 a3) {
-    s32 r;
     u32 lo = *a1;
-    u32 borrow = 0;
     u32 d = lo - a3;
+    u32 borrow = 0;
     if (lo < a3) borrow = 1;
     u32 hi = *a0;
     u32 sub = a2 + borrow;
-    r = 0x500D;
-    if (hi >= sub) {
-        *a0 = hi - sub;
-        r = 0;
-        *a1 = d;
-    }
-    return r;
+    if (hi < sub) return 0x500D;
+    *a0 = hi - sub;
+    *a1 = d;
+    return 0;
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_000440BC);
 #endif
 
@@ -1358,7 +1351,7 @@ s32 func_0003648C(s32 arg0) {
             }
         } while (var_s2 < (u32) temp_s0->unk14);
     }
-    return -var_s4 & 0x5001;
+    return var_s4 == 1 ? 0x5001 : 0;
 }
 #endif
 
@@ -1402,7 +1395,33 @@ struct List44358 {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0003648C);
+s32 func_0003648C(s32 arg0) {
+    s32 var_s1;
+    s32 var_s4;
+    u16 temp_a0;
+    u32 var_s2;
+    MsvSubEntry34 *temp_a2;
+    void *temp_a2_2;
+    VideoStateObj *temp_s0;
+
+    var_s4 = 0;
+    temp_s0 = (VideoStateObj *)(arg0 + 0x178);
+    var_s2 = 0;
+    if ((u32)temp_s0->unk14 != 0) {
+        var_s1 = 0;
+        do {
+            var_s2 += 1;
+            temp_a2 = (MsvSubEntry34 *)(var_s1 + temp_s0->unk1C);
+            temp_a0 = temp_a2->unk0E;
+            temp_a2_2 = (u8 *)temp_a2 + 0x14;
+            var_s1 += 0x34;
+            if (func_00044204(temp_a0, arg0 + 0x160, temp_a2_2) != 0) {
+                var_s4 = 1;
+            }
+        } while (var_s2 < (u32) temp_s0->unk14);
+    }
+    return var_s4 == 1 ? 0x5001 : 0;
+}
 #endif
 
 #if FW_VERSION < 201

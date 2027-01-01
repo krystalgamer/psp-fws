@@ -183,6 +183,9 @@ public:
     s8 unkC;
     u8 padD[0x3];
     s32 unk10;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    s8 unk14;
+#endif
     Class_00024550_2();
     Class_00024550_2(s32 arg1);
     virtual ~Class_00024550_2();
@@ -839,7 +842,9 @@ public:
     virtual void v18();
     virtual void v1C();
     virtual void v20();
+#if FW_VERSION < 150
     virtual void v24();
+#endif
     virtual void v28();
 };
 #endif
@@ -977,12 +982,18 @@ public:
 /* vtable _ZTV14Class_00025008 is data (vptr = label - 8 + 8) */
 class Class_00025008 {
 public:
+#if FW_VERSION < 150
     Class_00025008(Str_0000389C n, s32 x) : name(n), unk10(x), unk14(0), unk18(0) {}
+#else
+    Class_00025008(Str_0000389C n, s32 x);
+#endif
     virtual ~Class_00025008();
     Str_0000389C name;          /* +0x04 */
+#if FW_VERSION < 150
     s32 unk10;
-    s32 unk14;
-    u8 unk18;
+#endif
+    s32 unk14;                  /* (+0x10 from 1.50) */
+    u8 unk18;                   /* (+0x14 from 1.50) */
 };
 #endif
 
@@ -2010,7 +2021,7 @@ public:
     virtual ~Class_00024FE0();
     void Cleanup();
     void Cleanup2();
-    s32 unk1C;
+    s32 unk1C;                  /* the offsets are 4 less from 1.50 */
     s32 unk20;
     void *unk24;
     s16 unk28;
@@ -2497,13 +2508,13 @@ public:
 };
 #if FW_VERSION == 103
 extern "C" void func_0001AE3C(void ***);
-extern "C" void func_0001AEF0(void ***);
+extern "C" s32 func_0001AEF0(PhVObj *o, void *job);
 extern "C" void func_0001AAB8(s32 arg0);
 extern "C" void func_0001AD34(s32 arg0);
 extern "C" void func_0001AF3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #elif FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0001B780(void ***);
-extern "C" void func_0001B834(void ***);
+extern "C" s32 func_0001B834(PhVObj *o, void *job);
 extern "C" void func_0001B3FC(s32 arg0);
 extern "C" void func_0001B678(s32 arg0);
 extern "C" void func_0001B7F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -3135,7 +3146,11 @@ public:
 #ifdef __cplusplus
 /* an object with a word array at +0x10 (real class unknown) */
 struct PhArrAt10 {
+#if FW_VERSION < 150
     u8 unk0[0x10];
+#else
+    u8 unk0[0x4];
+#endif
     Arr_0000970C arr;
 };
 #endif
@@ -4502,6 +4517,9 @@ s32 func_000038CC(s32);
 VStrN func_0000394C(const VStr *s, s32 pos, s32 n);
 #endif
 s32 func_00003A1C(s32);
+#if FW_VERSION == 103
+void func_00003AF4(PhViewer3C40 *viewer);
+#endif
 void func_00003BA4(s32 arg0, s32 arg1);
 s32 func_00003C90(PhotoObj *arg0);
 void func_00003D94(struct Unk_func_00003D94_0 *arg0, s32 arg1);
@@ -4510,6 +4528,9 @@ void func_00003DCC(struct Unk_func_00003DCC_0 *arg0);
 void func_00003E14(struct Unk_func_00003E14_0 *arg0);
 void func_00003E38(void);
 void func_00003E5C(struct Unk_func_00003E5C_0 *arg0);
+#if FW_VERSION == 103
+void func_00003E9C(M2C_UNK **v_);
+#endif
 #if FW_VERSION < 201
 void func_00003F04(struct Unk_D_00031B40 *v, PhItem *it, s32 dir);
 #else
@@ -4700,7 +4721,7 @@ void func_0000BB6C(struct ObjB73C *obj, s32 count);
 s32 func_0000BB98(s32, s32, s32, s32, s32, s32);
 void func_0000BCCC(s32 arg0, s32 arg1, s32 arg2);
 void func_0000BCE8(s32 arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000BD04(PhBrowse *b);
 #else
 s32 func_0000BD04(s32);
@@ -4908,7 +4929,9 @@ void *func_00012B74(void **arg0);
 #ifdef __cplusplus
 PhIntMapNode *func_00012BAC(PhIntMapNode *n);
 #endif
-#if FW_VERSION != 100
+#if FW_VERSION < 201
+void func_00012C1C(PhBufTree *t);
+#else
 s32 func_00012C1C(void);
 #endif
 s32 *func_00012CB4(s32 *arg0, M2C_UNK arg1, M2C_UNK arg2);
@@ -4934,7 +4957,7 @@ s32 func_000130B0(s32, s32);
 M2C_UNK func_000131D8(M2C_UNK, M2C_UNK);
 void func_000132A4(void);
 void func_000132C4(void);
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_00013350(PhArrOwner *o);
 #else
 s32 func_00013350(s32);
@@ -5146,7 +5169,11 @@ void func_0001E4A4(PArr_00018B30 *a, const s32 *v);
 void func_0001E518(PArr_00018B30 *a, s32 n);
 #endif
 #ifdef __cplusplus
+#if FW_VERSION < 150
 VStrC func_0001E5D8(const PhStrHolder *h);
+#else
+Str_0000389C func_0001E5D8(const PhStrHolder *h);
+#endif
 #endif
 void func_0001E614(s32 **arg0);
 void func_0001E63C(s32 **arg0);
@@ -5214,7 +5241,7 @@ void func_00020E78(void);
 void func_00020E98(s32 *arg0, s32 arg1);
 void func_00020EB8(s32 arg0, void *arg1);
 #if FW_VERSION >= 103
-void func_00020F80(s32 arg0, s32 arg1);
+void func_00020F80(s32 item, u8 keep);
 #else
 void func_00020F80(s32 arg0);
 #endif

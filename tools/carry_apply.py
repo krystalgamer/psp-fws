@@ -69,6 +69,7 @@ def place(E, v, didx, allv, stext, sname, oth, wide=True):
         if e.vers: out.append(e)
     return out, 'copy'
 
+# a body with a register pin is never copied, only shared
 def ld_edit(mod, v, defs, new, protos=()):
     p = Path(f'config/{v}/vtables.{mod}.ld'); s = p.read_text() if p.exists() else ''
     for b in protos: s = re.sub(rf'(?m)^{b} = _Z\d+{b}\w*;\n', '', s)
@@ -81,7 +82,7 @@ def ld_edit(mod, v, defs, new, protos=()):
 def make(mod, v):
     if v in RESPLIT:
         RESPLIT.discard(v); SPLITDONE[v] = 1; subprocess.run(['make', 'split', f'VERSION={v}', f'MODULE={mod}'], capture_output=True)
-    r = subprocess.run(['make', '-j8', f'VERSION={v}', f'MODULE={mod}'], capture_output=True, text=True); o = r.stdout + r.stderr
+    r = subprocess.run(['make', '-j3', f'VERSION={v}', f'MODULE={mod}'], capture_output=True, text=True); o = r.stdout + r.stderr
     return ': OK' in o, o
 
 def apply(mod, v, items, allv):
@@ -122,8 +123,9 @@ def apply(mod, v, items, allv):
             E = R
             defd = {}
             for t in g['oth']:
-                for m in re.finditer(r'\b(D_[0-9A-F]{8})\b\s*(?:\[([^\]]*)\])?[^;(]*?=\s*([{"\d-])', t):
+                for m in re.finditer(r'\b(D_[0-9A-F]{8}|s_\w+)\b\s*(?:\[([^\]]*)\])?[^;(]*?=\s*([{"\d-])', t):
                     ad = next((x[1] for x in g['new'] if x[0] == m[1]), V.sym.get(m[1], -1))
+                    if ad < 0: continue
                     try: z = int(m[2], 0) if m[2] else 0
                     except ValueError: z = 0
                     if m[3] != '"': z *= 4
@@ -288,7 +290,8 @@ def main():
         fl = [t for t in L.tus(v, mod)]
         r = subprocess.run([sys.executable, 'tools/carry_lab.py', 'scan', mod, str(v)], capture_output=True, text=True); print(r.stdout.splitlines()[-1] if r.stdout else r.stderr[-500:], flush=True)
         # u may be a version whose texts moved by the previous step: groups are matched by text
-        gs = [g for g in groups(mod, v, only, files) if f'{v}:{g["dsyms"][0]}' not in bad]
+        skf = Path(f'tmp/carry/skip_{mod}.txt'); skip = set(skf.read_text().split()) if skf.exists() and not only else set()  # functions which never link, whatever the version
+        gs = [g for g in groups(mod, v, only, files) if f'{v}:{g["dsyms"][0]}' not in bad and '__asm__' not in g['text'] and g['dsyms'][0] not in skip]
         print(v, len(gs), 'groups'); kept = 0
         snap = lambda: {p: p.read_bytes() for p in [*Path(f'src/{mod}').glob('*'), Path(f'config/{v}/vtables.{mod}.ld')] if p.exists()}
         def go(b):
@@ -310,6 +313,11 @@ def main():
                 o = '\n'.join(l for l in o.splitlines() if 'warning' not in l); m = re.findall(r'^(?!tmp.toolchains).*(?:error|undefined|MISMATCH|multiple|rror:|overlap).*', o, re.M); BADS.append((b[0]['dsyms'][0], b[0]['path'].split('plugin_')[-1], 'MISMATCH' if 'MISMATCH' in (m or [''])[0] else (m or [o[-200:]])[0].split('rror: ')[-1][-110:]))
                 with open(badf, 'a') as f: f.write(f'{v}:{b[0]["dsyms"][0]}\n')
                 return
+            # the groups the compiler or the linker complains about are tried on their own, the others stay together
+            er = ' '.join(re.findall(r'^(?!cpp|tmp.toolchains).*(?:rror:|undefined ref|multiple def).*', o, re.M))
+            if 'pin copy' in o: sus = [g for g in b if '__asm__' in g['text'] and g['sub']]
+            else: sus = [g for g in b if any(re.search(rf'\b{re.escape(x)}\b', er) for x in [*g['dsyms'], *g['csyms'], *g.get('hdr', {})])] if er else []
+            if sus and len(sus) < len(b): go([g for g in b if g not in sus]); go(sus); return
             m = len(b) // 2; go(b[:m]); go(b[m:])
         # per file first
         go(sorted(gs, key=lambda g: g['path'])); print('  mismatch:', [b[:2] for b in BADS if b[2] == 'MISMATCH']); [print('  ', *b) for b in BADS if b[2] != 'MISMATCH']; BADS.clear(); ok, o = make(mod, v); print(v, 'kept', kept, 'final', ok, flush=True)
