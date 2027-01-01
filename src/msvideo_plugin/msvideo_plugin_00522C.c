@@ -697,19 +697,9 @@ s32 func_00005DA8(struct Unk_func_00005DA8_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_00001DB8(s32, s32, s32);
-#endif
-
-#if FW_VERSION == 103
-extern "C" void func_00001DA8(s32, s32, s32);
-#endif
-
 #if FW_VERSION < 201
 s32 func_00005DA8(struct Unk_func_00005DA8_0 *a0) {
-#if FW_VERSION >= 150
-    func_00001DB8(0, 0, 0);
-#elif FW_VERSION >= 103
+#if FW_VERSION >= 103
     func_00001DA8(0, 0, 0);
 #else
     func_00001B80(0, 0);
