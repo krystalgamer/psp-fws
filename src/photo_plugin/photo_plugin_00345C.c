@@ -285,7 +285,7 @@ void func_00003BA4(s32 arg0, s32 arg1) {
 extern const char D_00022614[];
 extern const char D_00022620[];
 extern const char D_000301D4[];
-extern s32 D_000246F0;
+extern s32 D_00031C40;
 
 class PhListV10 {
 public:
@@ -330,9 +330,9 @@ void func_00003C40(PhViewer3C40 *viewer) {
         paf::SurfaceRCPtr<paf::Surface> empty(0);
         w->SetTexture(empty, 0);
     }
-    if (D_000246F0 != 0) {
-        func_00027044(D_000246F0);
-        D_000246F0 = 0;
+    if (D_00031C40 != 0) {
+        func_00027044(D_00031C40);
+        D_00031C40 = 0;
     }
     D_00031C48 = 0;
     ((void (*)(void *))func_0001B74C)(viewer);

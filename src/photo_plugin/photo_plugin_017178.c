@@ -2203,8 +2203,8 @@ static inline const char *getBuf5534(const Str_0000389C &s) { return s.buf; }
 static inline s32 min5534(s32 a, s32 b) { return b < a ? b : a; }
 
 extern char D_00022614[];
-extern s32 D_000246F0;
-extern s32 D_000246F4;
+extern s32 D_00031C40;
+extern s32 D_00031C44;
 
 struct Sub4_5534 {
     virtual void v0();
@@ -2297,9 +2297,9 @@ void Unk_D_00031B40::UpdateView() {
         return;
     }
     Sub4_5534 *item = (Sub4_5534 *)self->unk4;
-    if (D_000246F0 != 0) {
-        func_00027044(D_000246F0);
-        D_000246F0 = 0;
+    if (D_00031C40 != 0) {
+        func_00027044(D_00031C40);
+        D_00031C40 = 0;
     }
     char buf[0x20];
     sce_paf_private_strcpy(buf, self->unk20);
@@ -2406,7 +2406,7 @@ void Unk_D_00031B40::UpdateView() {
         Show5534(wChild4, true);
         wChild3->SetScale(vec4(1.0f / scale.x, 1.0f / scale.x, 1.0f / scale.x, 1.0f));
         wChild4->SetScale(vec4(1.0f / scale.x, 1.0f / scale.x, 1.0f / scale.x, 1.0f));
-        D_000246F4 = func_00011C94(item, (void *)func_000065C4, wPlane, true);
+        D_00031C44 = func_00011C94(item, (void *)func_000065C4, wPlane, true);
     }
     SurfPtr5534 texMain;
     GetTex5534(wMain, texMain);
@@ -2441,7 +2441,7 @@ void Unk_D_00031B40::UpdateView() {
         cbArg->size10 = sz;
         decSz = scaledSz;
     }
-    D_000246F0 = func_000118C0((s32)getBuf5534(item->v24()->GetName()), decSz.w, decSz.h, *(Quad *)&rect, (void *)func_000067FC, (s32)cbArg, false);
+    D_00031C40 = func_000118C0((s32)getBuf5534(item->v24()->GetName()), decSz.w, decSz.h, *(Quad *)&rect, (void *)func_000067FC, (s32)cbArg, false);
     if (self->unk1E != 0) {
         func_0001D564(self);
     }
@@ -2656,7 +2656,7 @@ extern "C" {
 extern const char D_00030474[];
 extern const char D_0003048C[];
 extern const char D_000304A4[];
-extern s32 D_000246F0;
+extern s32 D_00031C40;
 Str_000038CC func_0000F110(PhNamedFile *f);
 void func_000061FC(s32 status, struct Image67FC *img);
 }
@@ -2681,7 +2681,7 @@ extern "C" void func_0001A988(Arg1A988 *arg0) {
         xm->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 1);
         xm->SetTexture(D_00031B30->GetTexture(D_000304A4), 0);
     }
-    D_000246F0 = (s32)func_00027600((Holder27600 *)func_00007000(item, 0), 0x34, 0x34, 0, (void *)func_000061FC, 0, 1);
+    D_00031C40 = (s32)func_00027600((Holder27600 *)func_00007000(item, 0), 0x34, 0x34, 0, (void *)func_000061FC, 0, 1);
 }
 #else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001A988);
@@ -2772,13 +2772,13 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B2F8);
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 D_000246F4;
+extern "C" s32 D_00031C44;
 #endif
 
 #if FW_VERSION == 100
 extern "C" void func_000065C4(s32 status, struct Image67FC *img, paf::PhWidget *parent) {
     if (status == 0 && img != 0) {
-        D_000246F4 = 0;
+        D_00031C44 = 0;
         paf::PhWidget *c3 = parent->GetChild(3);
         paf::PhWidget *c4 = parent->GetChild(4);
         if (c3 != 0 && c4 != 0) {
@@ -2823,7 +2823,7 @@ struct Arg67FC {
 #if FW_VERSION == 100
 extern "C" void func_000067FC(s32 status, struct Image67FC *img, struct Arg67FC *arg) {
     if (status == 0 && img != 0) {
-        D_000246F0 = 0;
+        D_00031C40 = 0;
         vec4 pos = arg->w4->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
         const vec4 *scalePtr = (const vec4 *) ((u8 *) arg->w8 + 0x230);
         vec4 scale = *scalePtr;
@@ -3636,7 +3636,7 @@ extern const char D_0003063C[];
 extern const char D_00030658[];
 extern s32 D_0002332C;
 extern s32 D_00023344;
-extern s32 D_000246F4;
+extern s32 D_00031C44;
 #endif
 
 #if FW_VERSION == 100
@@ -3651,9 +3651,9 @@ void Obj7FE0::SetMode(s32 mode, bool dir) {
         dst.w = 1.0f;
         self->f24->SetPos(zero);
         self->f24->SetAnim(0x1000001, 500.0f, 0.0f, 4, dst);
-        if (D_000246F4 != 0) {
-            func_00027044(D_000246F4);
-            D_000246F4 = 0;
+        if (D_00031C44 != 0) {
+            func_00027044(D_00031C44);
+            D_00031C44 = 0;
         }
         paf::PhWidget *c0 = self->f24->GetChild(0);
         if (c0 != NULL) {
@@ -4494,7 +4494,7 @@ struct Group1F444 {
 };
 
 extern "C" {
-extern u8 D_0002470D;
+extern u8 D_00031C5D;
 extern PhVec2f D_00024700;
 extern float D_00024708;
 extern char D_000226AC[];
@@ -4509,19 +4509,19 @@ static inline vec4 GetScale1F444(paf::PhWidget *w) {
 
 #if FW_VERSION == 100
 extern "C" void func_0001F444(paf::PhWidget *w, paf::PhEvent *ev, void *arg2) {
-    if (*(u8 *)&D_0002470C == 0) {
+    if (D_00031C5C == 0) {
         u8 m = D_00031B40->unk3C;
-        *(u8 *)&D_0002470C = 1;
-        D_0002470D = m;
+        D_00031C5C = 1;
+        D_00031C5D = m;
     }
 
     if ((u8)w->IsTimerCB(1)) {
         w->KillTimerCB(1);
     }
 
-    if (D_000246F0 != 0) {
-        func_00027044(D_000246F0);
-        D_000246F0 = 0;
+    if (D_00031C40 != 0) {
+        func_00027044(D_00031C40);
+        D_00031C40 = 0;
     }
 
     float x = (float)ev->unkC;
@@ -4543,7 +4543,7 @@ extern "C" void func_0001F444(paf::PhWidget *w, paf::PhEvent *ev, void *arg2) {
     float diff = (len > prevLen) ? (len - prevLen) : (prevLen - len);
 
     if (prevLen == 0.0f || diff > 10.0f || cosVal < D_00024708) {
-        if (D_0002470D != 0) {
+        if (D_00031C5D != 0) {
             Vec2_1F444 minSz(40.0f, 30.0f);
             Vec2_1F444 maxSz(2560.0f, 1920.0f);
             float dy;
@@ -4696,7 +4696,7 @@ extern "C" void func_0001F444(paf::PhWidget *w, paf::PhEvent *ev, void *arg2) {
 
     if (D_00031B40 != 0) {
         const char *msg = 0;
-        if (D_0002470D != 0) {
+        if (D_00031C5D != 0) {
             msg = (D_00024700.y > 0.0f) ? D_00030214 : D_00030224;
         }
         func_00004B2C(D_00031B40, msg);
@@ -4749,12 +4749,12 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FBB0);
 #if FW_VERSION < 201
 void func_0001FC40(void) {
 #if FW_VERSION == 100
-    if (D_0002470D != 0) {
+    if (D_00031C5D != 0) {
         func_00017B5C(D_00031B40, 2);
     } else {
         func_00017ECC(D_00031B40, 4);
     }
-    D_0002470C = 0;
+    D_00031C5C = 0;
 #elif FW_VERSION == 103
     if (D_00031B40 != NULL) {
         if (D_0002672D != 0) {
@@ -8622,7 +8622,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00021474);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00020C78);
 #endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00020D2C);
 
 void func_00020E58(void) {
@@ -8630,16 +8630,9 @@ void func_00020E58(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 void func_00020E78(void) {
     func_00020D2C(0, 0xFFFF);
-}
-#endif
-
-#if FW_VERSION == 103
-void func_00020E98(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00010DF4((s32) arg0);
 }
 #endif
 
@@ -8659,13 +8652,6 @@ void func_00020954(s32 arg0, s32 arg1, s32 arg2) {
     func_00021E50(temp_v0, arg0, arg1, arg2);
     D_00031DE0 = (PhArrOwner *) temp_v0;
     func_00021F20(temp_v0);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00020E98(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00011520((s32) arg0);
 }
 #endif
 
@@ -10135,11 +10121,14 @@ void func_00010FE0(void) {
     vsh::ShowButtonNavigation_Back((bool) 0);
     func_0000C650();
 }
+#endif
 
+#if FW_VERSION < 201
 /* this TU's globals; gcc's static initialization (func_00020D2C, called by _GLOBAL__I/_D
    func_00020E58/func_00020E78 from .ctors/.dtors) constructs the string, the colours, the
    offset and the cosine */
 extern const char D_00022B0C[];
+extern const char D_000307EC[];
 extern "C" float sce_paf_private_cosf(float);
 
 paf::View *D_00031B30;
@@ -10156,17 +10145,21 @@ PhotoTask *D_00031B48;
 
 s32 D_000246BC;
 
+#if FW_VERSION < 150
 Str_0000389C D_000246C0(D_00022B0C);
+#else
+Str_0000389C D_000246C0(D_000307EC);
+#endif
 
-s32 D_000246CC;
+s32 D_000254FC;
 
 vec4 D_00025500 = vec4(1.0f, 1.0f, 1.0f, 1.0f);
 
 vec4 D_00025510 = vec4(0.5f, 0.5f, 0.5f, 1.0f);
 
-s32 D_000246F0;
+s32 D_00031C40;
 
-s32 D_000246F4;
+s32 D_00031C44;
 
 vsh::MessageDialog *D_00031C48;
 
@@ -10176,9 +10169,9 @@ PhVec2f D_00024700;
 
 float D_00024708 = sce_paf_private_cosf(0.08726646751f);
 
-s8 D_0002470C;
+u8 D_00031C5C;
 
-u8 D_0002470D;
+u8 D_00031C5D;
 
 /* the zero words at this TU's rodata end; they follow the static initialization's floats, which gcc
    emits last (.rodata.cst8 is linked after .rodata here) */

@@ -8,8 +8,8 @@
 #include "common.h"
 #include "photo_plugin_decls.h"
 
-#if FW_VERSION == 100
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION < 201
 /* an instance of PArr<T>::PushBack (another element type: its own Reserve) */
 void func_000217D0(PArr_00018B30 *a, const s32 *v) {
     s32 *p;
@@ -214,9 +214,15 @@ Class_00025020_4::~Class_00025020_4() {
 Class_00025020::~Class_00025020() {
 }
 
+#if FW_VERSION < 150
 Class_00025020_2::~Class_00025020_2() {
 }
+#else
+Class_00025020_3::~Class_00025020_3() {
+}
+#endif
 
+#if FW_VERSION < 150
 void func_00021E00(s32 **arg0) {
     *arg0 = &D_00024EC8;
     ((Str_0000389C *) ((s32) ((u8 *) arg0 + 4)))->~Str_0000389C();
@@ -227,6 +233,18 @@ void func_00021E38(s32 **arg0) {
     *arg0 = &D_00024EC8;
     ((Str_0000389C *) ((s32) ((u8 *) arg0 + 4)))->~Str_0000389C();
 }
+#else
+void func_00021E00(s32 **arg0) {
+    *arg0 = &D_00025100;
+    _ZN14Class_000250D0D2Ev((s32) arg0);
+    operator delete((void *) ((s32) arg0));
+}
+
+void func_00021E38(s32 **arg0) {
+    *arg0 = &D_00025100;
+    _ZN14Class_000250D0D2Ev((s32) arg0);
+}
+#endif
 #endif
 #endif
 
@@ -240,6 +258,11 @@ void func_0002D1F0(void) {
 
 #if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/photo_plugin_crtend", func_0002D7DC);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* alignment word and 8-byte header (offset-to-top, RTTI) of the vtable */
+extern const u32 D_000250D0_vtbl_hdr[3] = { 0, 0, 0 };
 #endif
 
 #if FW_VERSION < 201

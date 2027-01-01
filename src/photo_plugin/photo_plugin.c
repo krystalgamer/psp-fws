@@ -2302,11 +2302,6 @@ void func_00003264(void) {
     func_00011714();
     D_00031B30 = 0;
 }
-
-/* two path strings, constructed and destroyed by this TU's static initialization (func_00003764, called by
-   _GLOBAL__I/_D func_0000385C/func_0000387C from .ctors/.dtors) */
-Str_0000389C D_0002468C(D_0002EDFC);
-Str_0000389C D_00024698(D_0002EE00);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2367,7 +2362,7 @@ void func_00003720(void) {
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00003720);
 #endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00003764);
 
 void func_0000385C(void) {
@@ -2377,6 +2372,13 @@ void func_0000385C(void) {
 void func_0000387C(void) {
     func_00003764(0, 0xFFFF);
 }
+#endif
+
+#if FW_VERSION < 201
+/* two path strings, constructed and destroyed by this TU's static initialization (func_00003764, called by
+   _GLOBAL__I/_D func_0000385C/func_0000387C from .ctors/.dtors) */
+Str_0000389C D_0002468C(D_0002EDFC);
+Str_0000389C D_00024698(D_0002EE00);
 #endif
 
 #if FW_VERSION >= 201

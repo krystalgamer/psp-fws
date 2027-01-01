@@ -4316,8 +4316,8 @@ extern M2C_UNK D_00024550;
 extern char D_000245C0[];
 extern char D_000245D0[];
 extern bool D_000246FC;                 /* enlarge small images to the whole screen */
-extern s8 D_0002470C;
-extern u8 D_0002470D;
+extern u8 D_00031C5C;
+extern u8 D_00031C5D;
 extern void *D_00024738;
 extern s32 D_000247D8;
 extern s32 D_000248C0;

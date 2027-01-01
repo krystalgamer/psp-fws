@@ -4,7 +4,7 @@
 #include "common.h"
 #include "photo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 struct PhRbNode30 {
     PhRbNode30 *parent;
     PhRbNode30 *left;

@@ -4,7 +4,14 @@
 #include "common.h"
 #include "photo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
+/* alignment word and 8-byte header (offset-to-top, RTTI) of the vtable that starts this unit's rodata */
+extern const u32 D_00023FC0_vtbl_hdr[3] = { 0, 0, 0 };
+#elif FW_VERSION < 201
+extern const u32 D_00024EC8_vtbl_hdr[2] = { 0, 0 };
+#endif
+
+#if FW_VERSION < 201
 Arr_0001E1E4::Arr_0001E1E4(const Arr_0001E1E4Alloc &a) : alloc(a) {
     data = NULL;
     count = 0;
@@ -789,16 +796,6 @@ extern "C" VStrN func_0001F6A8(PhNamed *o) {
 
     return func_0000394C((const VStr *) &name, a + 1, b - a - 1);
 }
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F760);
-
-void func_0001F7F4(void) {
-    func_0001F760(1, 0xFFFF);
-}
-
-void func_0001F814(void) {
-    func_0001F760(0, 0xFFFF);
-}
 #endif
 
 #if FW_VERSION < 201
@@ -890,16 +887,6 @@ s32 func_0001DDE8(PhOrientItem2 *o) {
 void func_0001DE58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 }
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F760);
-
-void func_0001F7F4(void) {
-    func_0001F760(1, 0xFFFF);
-}
-
-void func_0001F814(void) {
-    func_0001F760(0, 0xFFFF);
-}
 #endif
 
 #if FW_VERSION == 100
@@ -910,11 +897,15 @@ void func_0001DE58(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         func_00017DC4(arg1);
     }
 }
+#endif
 
+#if FW_VERSION < 201
 /* a path string, constructed and destroyed by this TU's static initialization (func_0001F760, called by
    _GLOBAL__I/_D func_0001F7F4/func_0001F814 from .ctors/.dtors) */
 Str_0000389C D_0002571C(D_00025030);
+#endif
 
+#if FW_VERSION == 100
 /* the alignment word and 8-byte header (offset-to-top, RTTI) of the vtable that starts the next object's rodata */
 __asm__(".section .rodata\n.space 12\n.previous");
 #endif
