@@ -103,14 +103,13 @@ s32 func_0002DAB0(s32 *arg0) {
 }
 
 Class_0005E098::Class_0005E098(const char *name) {
-    volatile s32 *sema = (volatile s32 *) ((char *) this + 4);
-    *sema = sceKernelCreateSema(name, 0x100, 1, 1, 0);
-    (void) *sema;
+    id = sceKernelCreateSema(name, 0x100, 1, 1, 0);
+    (void) id;
 }
 
 Class_0005E098::Class_0005E098(const Class_0005E098 &o) {
     id = o.id;
-    (void) *(volatile s32 *) ((char *) this + 4);
+    (void) id;
 }
 
 Class_0005E098::~Class_0005E098() {

@@ -604,7 +604,11 @@ public:
 #endif
 
     virtual ~Class_0005E098();
+#if FW_VERSION <= 152
+    volatile s32 id;    /* semaphore */
+#else
     s32 id;   /* semaphore */
+#endif
 };
 #endif
 
