@@ -68,8 +68,95 @@ kill:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_00004D74);
+#if FW_VERSION == 103
+struct Su75A0Item {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual s32 vC();
+};
+extern "C" void func_00004D74(paf::PhWidget * w, paf::PhTimer * t, int id, SuListPage *arg) {
+    if (arg == NULL) {
+        w->KillTimerCB(0x70);
+        return;
+    }
+    if (func_0000AFB8((SuStateObj *)arg->ctx->jobMgr) != 0) { goto kill; }
+    {
+        SuPageCtx *ctx = arg->ctx;
+        if (ctx->table->ready == 0) return;
+        if (ctx->unk51 != 0) {
+        w->KillTimerCB(0x70);
+        return;
+    }
+        if (ctx->unk53) {
+        w->KillTimerCB(0x70);
+        return;
+    }
+        s32 cnt = 0;
+        SuPageList::iterator it = arg->list.begin();
+        if (func_00001870(ctx) != 5) {
+            while (it != arg->list.end()) {
+                if (((Su75A0Item *)it.node->value)->vC() != 0) cnt++;
+                it++;
+            }
+        } else {
+            for (it = arg->list.begin(); it != arg->list.end(); it++) {
+                if (((Su75A0Item *)it.node->value)->vC() != 0) cnt++;
+            }
+        }
+        if (cnt != 0) {
+            return;
+        }
+    }
+kill:
+    w->KillTimerCB(0x70);
+}
+#endif
+
+#if FW_VERSION == 102
+struct Su75A0Item {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual s32 vC();
+};
+
+extern "C" void func_00004D74(paf::PhWidget * w, paf::PhTimer * t, int id, SuListPage *arg) {
+    if (arg == NULL) {
+        w->KillTimerCB(0x70);
+        return;
+    }
+    if (func_0000AFB8((SuStateObj *)arg->ctx->jobMgr) != 0) { goto kill; }
+    {
+        SuPageCtx *ctx = arg->ctx;
+        if (ctx->table->ready == 0) return;
+        if (ctx->unk51 != 0) {
+        w->KillTimerCB(0x70);
+        return;
+    }
+        if (ctx->unk53) {
+        w->KillTimerCB(0x70);
+        return;
+    }
+        s32 cnt = 0;
+        SuPageList::iterator it = arg->list.begin();
+        if (func_00001870(ctx) != 5) {
+            while (it != arg->list.end()) {
+                if (((Su75A0Item *)it.node->value)->vC() != 0) cnt++;
+                it++;
+            }
+        } else {
+            for (it = arg->list.begin(); it != arg->list.end(); it++) {
+                if (((Su75A0Item *)it.node->value)->vC() != 0) cnt++;
+            }
+        }
+        if (cnt != 0) {
+            return;
+        }
+    }
+kill:
+    w->KillTimerCB(0x70);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -116,7 +203,7 @@ s32 func_00004EB0(Sd4EB0Obj *obj, M2C_UNK arg1, s32 arg2) {
     func_0000E7E0((SdSaveEntry *)it.node->value->unk1C);
     void *p1c = it.node->value->unk1C;
     const char *s = (const char *)func_00009C9C((SuTable10 *)arg2, (s32)arg1);
-    ((VStr *)((u8 *)p1c + 4))->Assign(s);
+    ((VStr *) &((SdSaveEntry *) p1c)->name)->Assign(s);
     func_0000BD58((SuStateObj *)(it.node->value), 4);
     s32 r = ((Sd4EB0Vtable *)it.node->value->unk1C)->vC();
     if (r < 0) {
@@ -205,9 +292,9 @@ extern "C" s32 func_00005208(SuListPage *a0) {
     func_0000BD58((SuStateObj *)(r), 4);
     SuTable10 *tb = q->table;
     void *w = r->entry;
-    ((VStr *) ((u8 *) w + 4))->Assign((const char *) func_00009C9C(tb, 0));
-    func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *) r, (SdAuto501C_6 *) ((u8 *) q->unk54 + 0x584));
-    func_00000974((SdSaveEntry *) u, (SuSfoData *) ((u8 *)q->unk54 + 0x80));
+    ((VStr *) &((SdSaveEntry *) w)->name)->Assign((const char *) func_00009C9C(tb, 0));
+    func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *) r, (SdAuto501C_6 *) &q->unk54->icon0);
+    func_00000974((SdSaveEntry *) u, (SuSfoData *) q->unk54->title);
     func_0000BD58((SuStateObj *)(r), 8);
     func_00008ADC((struct Sd8ADC *)a0->unk50, (s32)q->unk54);
     return 0;
@@ -256,7 +343,7 @@ s32 func_000052F4(Sd52F4Obj *obj, s32 arg1) {
     func_0000E7E0((SdSaveEntry *)item->unk1C);
     void *p1c = item->unk1C;
     const char *s = (const char *)func_00009C9C((SuTable10 *)o->table, item->unk10);
-    ((VStr *)((u8 *)p1c + 4))->Assign(s);
+    ((VStr *) &((SdSaveEntry *) p1c)->name)->Assign(s);
     if (Job_isCanceled(arg1) != 0) {
         return 0;
     }
@@ -298,7 +385,7 @@ extern "C" s32 func_000052F4(Sd52F4Obj *obj, s32 arg1) {
     func_0000E7E0((SdSaveEntry *)item->unk1C);
     void *p1c = item->unk1C;
     const char *s = (const char *)func_00009C9C((SuTable10 *)o->table, item->unk10);
-    ((VStr *)((u8 *)p1c + 4))->Assign(s);
+    ((VStr *) &((SdSaveEntry *) p1c)->name)->Assign(s);
     if (Job_isCanceled(arg1) != 0) {
         return 0;
     }
@@ -437,7 +524,7 @@ s32 SuListPage::InitNewEntry() {
     }
     {
         void *u = (void *)this->unk5C->unk1C;
-        SdAuto501C_6 *info = (SdAuto501C_6 *) ((u8 *) q->unk54 + 0x584);
+        SdAuto501C_6 *info = (SdAuto501C_6 *) &q->unk54->icon0;
         func_00007824((SuStateObj *)(u), 3);
         func_0000BD58(this->unk5C, 4);
         func_0000501C((SdAuto501C *) q, (SdAuto501C_5 *)this->unk5C, info);
@@ -447,7 +534,7 @@ s32 SuListPage::InitNewEntry() {
 #else
         func_00008ADC((struct Sd8ADC *)this->unk50, d);
 #endif
-        func_00000974((SdSaveEntry *) u, (SuSfoData *) ((u8 *) q->unk54 + 0x80));
+        func_00000974((SdSaveEntry *) u, (SuSfoData *) q->unk54->title);
         func_0000BD58(this->unk5C, 8);
     }
     return 1;
