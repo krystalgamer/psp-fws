@@ -767,7 +767,41 @@ s32 func_0000A98C(SceWlanMac *mac, s32 cmd, void *arg) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/wlan_9810", func_0000B1CC);
+extern s32 (*D_00013D80[])(SceWlanMac *, u8 *, s32, s32);
+
+s32 func_0000B1CC(SceWlanMac *mac) {
+    SceWlanMlmeBuf *b = mac->sync->buf;
+    SceWlanMlmeMsg *msg;
+    u16 len;
+    u32 type;
+    s32 (*fn)(SceWlanMac *, u8 *, s32, s32);
+
+    if (func_00008914(mac, 0x4A, &len) < 0) {
+        msg = func_0000840C(mac->sc, sizeof(SceWlanMlmeMsg));
+        memset(msg, 0, sizeof(SceWlanMlmeMsg));
+        msg->cmd = 0x80000001;
+        msg->status = -1;
+        sceKernelSendMbx(mac->mbx, msg);
+    } else {
+        if (len < 4)
+            return -1;
+        if (len > 0xC00)
+            len = 0xC00;
+        memset(b->frame, 0, 0xC00);
+        if (func_0000F2A4(mac, b->frame, len) == 0) {
+            type = (u16)(*(u16 *)b->frame - 0x8000);
+            if (type < 0x50) {
+                fn = D_00013D80[type];
+                if (fn != NULL)
+                    fn(mac, b->frame, 0, 0);
+                else
+                    func_0000ABB4(mac, b->frame, 0, 0);
+            }
+        }
+    }
+    sceKernelSignalSema(mac->sync->buf->sema, 1);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
