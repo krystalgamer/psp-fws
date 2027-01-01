@@ -2225,7 +2225,7 @@ public:
 #ifdef __cplusplus
 /* vtable _ZTV14Class_0005DE90 is data (vptr = label - 8 + 8) */
 class Class_0005DE90
-#if FW_VERSION < 150
+#if FW_VERSION < 201
     : public Class_0005E558
 #else
     : public Class_00062E20
