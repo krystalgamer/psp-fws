@@ -99,7 +99,10 @@ typedef struct {
 #if FW_VERSION >= 260
     SceUID fileHeap; /* 0xC */
 #else
-    u8 padC[0x60];
+    u8 padC[4];
+    s32 fileMode; /* 0x10, mode argument of sceIoOpen */
+    u8 pad14[0x54];
+    s32 openFlagsHi; /* 0x68, bits 16-19 of the open flags */
     SceUID fileHeap; /* 0x6C */
 #endif
 #if FW_VERSION < 150
@@ -908,7 +911,11 @@ s32 func_00007BB0(s32 arg0);
 u32 func_00007BD4(u32 sector);
 s32 func_00007C30(s8 write, u32 off, u32 size, void *data, u32 sector, u32 *done);
 s32 func_00008028(s8 mode, u32 size, u8 *data, u32 cl, u32 *clOut, u32 *done, u32 clIdx); /* read/write whole clusters of a file */
+#if FW_VERSION < 201
+void func_00008274(u8 *ent, u8 *out, s8 lower, s8 *done);
+#else
 s32 func_00008274(s32, s32, s32, s32);
+#endif
 s32 func_00008314(u32 cl, u32 *off, u32 *sector); /* locate the FAT entry and load its sector */
 s32 func_000085D4(u32 sector, u8 **buf);
 s32 func_000086E8(u32 cl, u32 *next);
@@ -1016,7 +1023,7 @@ PfFile *func_0000FD3C(char *path, s32 mode); /* find a free open-file slot */
 s32 func_0000FE34(PfDirCursor *cur);
 typedef struct PfFindRec10238 PfFindRec10238;
 s32 func_00010238(char *path, s32 attr_i, PfFindRec10238 *rec);
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00010A64(PfDirCursor *cur);
 #else
 s32 func_00010A64(s32);

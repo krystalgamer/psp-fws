@@ -55,7 +55,7 @@ void func_00004FAC(void)
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00004FAC);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
 s32 func_00005118(void) {
     char name[0x104];
     char outPath[0x104];
@@ -90,11 +90,11 @@ s32 func_00005118(void) {
 
     D_00027934.path[0] = '\\';
     D_00027934.path[1] = '\0';
-    curPathLen = 1;
-    outPos = 0;
-    hasLong = 0;
-    srcIdx = 0;
-    isMb = 0;
+curPathLen = 1;
+outPos = 0;
+srcIdx = 0;
+isMb = 0;
+hasLong = 0;
 
     while (1) {
         if (D_000276FC[srcIdx] == '\\' || D_000276FC[srcIdx] == '/') {
@@ -129,6 +129,11 @@ s32 func_00005118(void) {
             } else {
                 extLen++;
             }
+#if FW_VERSION == 152
+            if (D_000276FC[srcIdx] == '\0') {
+                break;
+            }
+#endif
             if (isMb != 1) {
                 isMb = func_0000A7C0((const u8 *)&D_000276FC[srcIdx - 1]);
             } else {
@@ -153,7 +158,7 @@ s32 func_00005118(void) {
             name[0] = 5;
         }
 
-        if (baseLen > 8 || extLen > 3 || dotCount > 1 || hasLong != 0) {
+        if (baseLen > 8 || extLen > 3 || dotCount > 1 || hasLong == 1) {
             D_00027934.de.name[0] = '\0';
             if (func_00006414(&D_00027934, name, 5, 0) == -1) {
                 D_000276E4->unk1C = savedUnk1C;
@@ -201,7 +206,7 @@ s32 func_00005118(void) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 271
+#if FW_VERSION > 152 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00005118);
 #endif
 
@@ -2415,14 +2420,14 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00007C30);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000EB9C);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 /* read or write whole clusters of a file (mode bit 0: write, bit 1: start at cl itself instead of the
    next cluster); runs of consecutive clusters are transferred at once. clIdx is not used */
 s32 func_00008028(s8 mode, u32 size, u8 *data, u32 cl, u32 *clOut, u32 *done, u32 clIdx)
 {
     u32 last;
     u32 next;
-    s32 step = 0;
+    s32 step;
     u8 flags = mode; /* `mode` is then reused for the write bit: a variable of its own takes another stack slot */
     u32 bps;
     u32 spc;
@@ -2437,7 +2442,9 @@ s32 func_00008028(s8 mode, u32 size, u8 *data, u32 cl, u32 *clOut, u32 *done, u3
     *done = 0;
     last = cl;
     *clOut = last;
-    if (!(flags & 2)) {
+    if (flags & 2) {
+        step = 0;
+    } else {
         step = 1;
     }
     mode = flags & 1;
@@ -2515,10 +2522,6 @@ s32 func_00008028(s8 mode, u32 size, u8 *data, u32 cl, u32 *clOut, u32 *done, u3
     *clOut = last;
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00008028);
 #endif
 
 #if FW_VERSION < 200
@@ -2739,7 +2742,7 @@ s32 func_00008878(u8 *buf, u32 len) {
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00008878);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00008954(u32 cl, u32 value) {
     u32 off;
     u32 sector;
@@ -2796,10 +2799,11 @@ s32 func_00008954(u32 cl, u32 value) {
                 oldVal &= 0xFFF;
             }
             if (cl & 1) {
-                value |= cur & 0xF;
+                cur &= 0xF;
             } else {
-                value |= cur & 0xF000;
+                cur &= 0xF000;
             }
+            value |= cur;
         }
         if (D_00019E14[(s8)D_00019E0C - 'A'] < 0 && (D_000276E4->flags & 0x9000)) {
             oldVal |= buf[off];
@@ -2883,152 +2887,8 @@ s32 func_00008954(u32 cl, u32 value) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
-#if FW_VERSION == 150
-s32 func_00008954(u32 cl, u32 value) {
-    u32 off;
-    u32 sector;
-    u8 *buf;
-    u32 savedVal;
-    u32 oldVal;
-    s32 i;
-    u32 maxClus;
-
-    if (D_000276E4->flags & 0x8000) {
-        cl &= 0xFFFF;
-        value &= 0xFFFF;
-    } else if (!(D_000276E4->flags & 0x1000)) {
-        cl &= 0xFFF;
-        value &= 0xFFF;
-    }
-
-    if (cl > D_0001BCC4.clusterCount) {
-        D_00019E04 = 0x1C;
-        return -1;
-    }
-    if (func_00008314(cl, &off, &sector) == -1) {
-        return -1;
-    }
-
-    if (D_00019E14[(s8)D_00019E0C - 'A'] < 0) {
-        savedVal = value;
-        oldVal = 0;
-    }
-
-    if (!(D_000276E4->flags & 0x9000)) {
-        if (cl & 1) {
-            value <<= 4;
-        }
-    }
-
-    buf = D_000276E4->fatBuf;
-    if (off != D_0002790C.bytesPerSector * D_0001BCC4.cacheSectors - 1) {
-        if (D_000276E4->flags & 0x1000) {
-            if (D_00019E14[(s8)D_00019E0C - 'A'] < 0) {
-                oldVal = buf[off + 2] << 16;
-                oldVal |= buf[off + 3] << 24;
-            }
-            buf[off + 2] = value >> 16;
-            buf[off + 3] = value >> 24;
-        } else if (!(D_000276E4->flags & 0x8000)) {
-            u32 cur = (buf[off + 1] << 8) + buf[off];
-            if (D_00019E14[(s8)D_00019E0C - 'A'] < 0) {
-                if (cl & 1) {
-                    oldVal = cur >> 4;
-                } else {
-                    oldVal = cur;
-                }
-                oldVal &= 0xFFF;
-            }
-            if (cl & 1) {
-                value |= cur & 0xF;
-            } else {
-                value |= cur & 0xF000;
-            }
-        }
-        if (D_00019E14[(s8)D_00019E0C - 'A'] < 0 && (D_000276E4->flags & 0x9000)) {
-            oldVal |= buf[off];
-            oldVal |= buf[off + 1] << 8;
-        }
-        buf[off] = value;
-        buf[off + 1] = value >> 8;
-    } else {
-        s32 b0;
-
-        if (D_00019E14[(s8)D_00019E0C - 'A'] < 0) {
-            oldVal = buf[off];
-            if (cl & 1) {
-                oldVal >>= 4;
-            }
-        }
-        b0 = (s8)value;
-        if (cl & 1) {
-            b0 = (s8)(b0 | (buf[off] & 0xF));
-        }
-        {
-            u32 diff = sector - D_000276E4->fatBufSector;
-            D_00019E20[diff >> 5] |= 1 << (diff & 0x1F);
-        }
-        D_000276E4->flags |= 4;
-        buf[off] = b0;
-        if (__builtin_expect(func_00009BF0() == -1, 0)) {
-            return -1;
-        }
-        sector++;
-        if (func_000085D4(sector, &buf) == -1) {
-            return -1;
-        }
-        if (D_00019E14[(s8)D_00019E0C - 'A'] < 0) {
-            if (cl & 1) {
-                oldVal |= buf[0] << 4;
-            } else {
-                oldVal |= (buf[0] & 0xF) << 8;
-            }
-        }
-        b0 = (s8)(value >> 8);
-        if (!(cl & 1)) {
-            b0 |= ((s8 *)buf)[0] & 0xFFFFFFF0U;
-        }
-        buf[0] = b0;
-    }
-
-    D_000276E4->flags |= 4;
-    off++;
-    for (i = 0; i < 2; i++) {
-        u32 diff = sector - D_000276E4->fatBufSector;
-        D_00019E20[diff >> 5] |= 1 << (diff & 0x1F);
-        if (off % D_0002790C.bytesPerSector != 0 || off == D_0001BCC4.cacheSectors * D_0002790C.bytesPerSector) {
-            break;
-        }
-        sector++;
-    }
-
-    if (D_00019E14[(s8)D_00019E0C - 'A'] < 0) {
-        if (savedVal != 0 && oldVal == 0) {
-            D_00019E14[(s8)D_00019E0C - 'A']--;
-            if (func_00008878(buf, off) != 0) {
-                u16 u18 = D_0002790C.unk18;
-                maxClus = (D_0001BCC4.clusterCount / u18) * u18;
-                if (cl < maxClus) {
-                    D_00019E18[(s8)D_00019E0C - 'A'] -= u18;
-                }
-            }
-        } else if (savedVal == 0 && oldVal != 0) {
-            D_00019E14[(s8)D_00019E0C - 'A']++;
-            if (func_00008878(buf, off) != 0) {
-                u16 u18 = D_0002790C.unk18;
-                maxClus = (D_0001BCC4.clusterCount / u18) * u18;
-                if (cl < maxClus) {
-                    D_00019E18[(s8)D_00019E0C - 'A'] += u18;
-                }
-            }
-        }
-    }
-    return 0;
-}
-#else
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00008954);
-#endif
 #endif
 
 #if FW_VERSION < 201

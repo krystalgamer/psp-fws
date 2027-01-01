@@ -1254,7 +1254,7 @@ INCLUDE_RODATA("nonmatchings/fatmsmod", D_000243D8);
 INCLUDE_RODATA("nonmatchings/fatmsmod", D_00023A38);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod", func_000009A0);
 #endif
 
@@ -1441,16 +1441,20 @@ s32 prErr(s32 err) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern char D_00023BAC[];
 s32 stub_pf_errnum(void);
 
+#if FW_VERSION >= 150
+s32 func_000009A0(SceIoIob *iob, const char *name, s32 flags, s32 mode, FatmsDrvArg *drv) {
+#else
 s32 func_000009A0(SceIoIob *iob, const char *name, s32 flags, s32 mode) {
+#endif
     char modeStr[16];
     SceUID heapPath, heapPriv, heapInfo;
     char *path;
     FatmsPrivate *priv;
-    void *info;
+    PfDirInfo *info;
     s32 exists;
     s32 fh;
     s32 r;
@@ -1474,10 +1478,10 @@ s32 func_000009A0(SceIoIob *iob, const char *name, s32 flags, s32 mode) {
     if (r < 0) {
         goto err_inval;
     }
-    *(s32 *)((u8 *)priv + 0x68) = ((u32)flags >> 16) & 0xF;
-    info = get_heap(&heapInfo, 0x344);
-    memset(info, 0, 0x344);
-    r = stub_pf_find(path, 0x80, info);
+    priv->openFlagsHi = ((u32)flags >> 16) & 0xF;
+    info = get_heap(&heapInfo, sizeof(PfDirInfo));
+    memset(info, 0, sizeof(PfDirInfo));
+    r = stub_pf_find(path, 0x80, info PF_ARG(drv));
     exists = (r >= 0);
     free_heap(heapInfo, info);
 
@@ -1552,7 +1556,7 @@ s32 func_000009A0(SceIoIob *iob, const char *name, s32 flags, s32 mode) {
         goto err_inval;
     }
 
-    fh = stub_pf_fopen(path, modeStr + 1);
+    fh = stub_pf_fopen(path, modeStr + 1 PF_ARG(drv));
     if (fh == 0) {
         goto err_fopen;
     }
@@ -1562,11 +1566,16 @@ s32 func_000009A0(SceIoIob *iob, const char *name, s32 flags, s32 mode) {
         priv->unk4 = fh;
         iob->i_private = priv;
         priv->fileHeap = heapPriv;
+#if FW_VERSION >= 150
+        free_heap(hp, path);
+        return 0;
+#else
         r = free_heap(hp, path);
         if (r > 0) {
             r = 0;
         }
         return r;
+#endif
     }
 
 err_fopen:
