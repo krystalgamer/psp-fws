@@ -4477,7 +4477,115 @@ extern "C" s32 func_00003A34(s32 id)
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" const char D_0000E1AC[];
+extern "C" const char D_0000E1B8[];
+extern "C" s32 D_00015FA4;
+extern "C" void func_00001F14(SceUtilityOskParams *p, u32 idx);
+
+/* remembers the key whose press animation is running (helper name is ours) */
+static inline void OskSetPressedKey(const char *name)
+{
+    sce_paf_private_strcpy(D_00015F84, name);
+}
+
+extern "C" void func_00003BDC(OskWidget *w, paf::PhEvent *e, void *arg)
+{
+    s8 kind;
+    s8 i;
+
+    if (D_000160F0 != 0) {
+        return;
+    }
+    s32 key = ((OskKeyKind *) sce_paf_private_bsearch(w->name, D_0000D384, 0x15, sizeof(OskKeyKind), func_00001B34))->key;
+    s32 r = func_000035CC(0, key, 0);
+
+    switch (key) {
+    case 1:
+        if (r != 0) {
+            if (D_0000F2A0 == 0) {
+                D_0000F2A0 = 1;
+                OskSetPressedKey(w->name);
+                kind = func_00004FB4(w->name);
+                for (i = 0; i < 0x70; i++) {
+                    if (func_00004FE8(kind, D_0000D528[i].fcs) == 0) {
+                        func_00003340(w, i + func_00003A34(D_0000D528[i].kind));
+                        break;
+                    }
+                }
+            }
+            D_0000F140->PlaySound((const char *) &D_000118C0);
+        } else {
+            func_00004AE8(D_00015FA4, 1);
+            u32 n = D_00015FA4 + 1;
+            D_00015FA4 = n;
+            if (n < D_0000F168->dataCount) {
+                D_0000F2A8 = 0;
+                func_00001F14(D_0000F168, n);
+            } else {
+                D_0000F168->base.result = 0;
+                func_00004A18();
+                paf::View *v = (paf::View *) paf::View::Find(D_00011720);
+                if (v != 0) {
+                    v->PlaySound(D_0000E1AC);
+                }
+            }
+        }
+        break;
+    case 2:
+        if (r != 0) {
+            if (D_0000F2A0 == 0) {
+                D_0000F2A0 = 1;
+                OskSetPressedKey(w->name);
+                kind = func_00004FB4(w->name);
+                for (i = 0; i < 0x70; i++) {
+                    if (func_00004FE8(kind, D_0000D528[i].fcs) == 0) {
+                        func_00003340(w, i + func_00003A34(D_0000D528[i].kind));
+                        break;
+                    }
+                }
+            }
+            paf::View *v = (paf::View *) paf::View::Find(D_00011720);
+            if (v != 0) {
+                v->PlaySound((const char *) &D_000118CC);
+            }
+        } else {
+            func_000032F0(w, e, arg);
+        }
+        break;
+    case 7:
+        if (D_0000F2A0 == 0) {
+            D_0000F2A0 = 1;
+            OskSetPressedKey(w->name);
+            kind = func_00004FB4(w->name);
+            for (i = 0; i < 0x70; i++) {
+                if (func_00004FE8(kind, D_0000D528[i].fcs) == 0) {
+                    func_00003340(w, i + func_00003A34(D_0000D528[i].kind));
+                    break;
+                }
+            }
+        }
+        D_0000F140->PlaySound(D_0000E1B8);
+        break;
+    case 8:
+        break;
+    default:
+        if (D_0000F2A0 == 0) {
+            D_0000F2A0 = 1;
+            OskSetPressedKey(w->name);
+            kind = func_00004FB4(w->name);
+            for (i = 0; i < 0x70; i++) {
+                if (func_00004FE8(kind, D_0000D528[i].fcs) == 0) {
+                    func_00003340(w, i + func_00003A34(D_0000D528[i].kind));
+                    break;
+                }
+            }
+        }
+        D_0000F140->PlaySound((const char *) &D_000118C0);
+        break;
+    }
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003BDC);
 #endif
 
@@ -4840,7 +4948,111 @@ s32 func_00002FA8(s32 id)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000033C4);
+extern "C" const char D_0000D300[];
+extern "C" const char D_0000D30C[];
+
+/* remembers the key whose press animation is running (helper name is ours) */
+static inline void OskSetPressedKey(const char *name)
+{
+    sce_paf_private_strcpy(D_0000F14C, name);
+}
+
+extern "C" void func_000033C4(OskWidget *w, paf::PhEvent *e, void *arg)
+{
+    s8 kind;
+    s8 i;
+
+    if (D_00010450 != 0) {
+        return;
+    }
+    s32 key = ((OskKeyKind *) sce_paf_private_bsearch(w->name, D_0000D384, 0x15, sizeof(OskKeyKind), func_00001B34))->key;
+    s32 r = func_000035CC(0, key, 0);
+
+    switch (key) {
+    case 1:
+        if (r != 0) {
+            if (D_0000F156 == 0) {
+                D_0000F156 = 1;
+                OskSetPressedKey(w->name);
+                kind = func_00004FB4(w->name);
+                for (i = 0; i < 0x50; i++) {
+                    if (func_00004FE8(kind, D_0000D528[i].fcs) == 0) {
+                        func_00002C20(w, i + func_00002FA8(D_0000D528[i].kind));
+                        break;
+                    }
+                }
+            }
+            D_0000F140->PlaySound((const char *) &D_000118C0);
+        } else {
+            func_00004AE8(D_0000F16C, 1);
+            u32 n = D_0000F16C + 1;
+            D_0000F16C = n;
+            if (n < D_0000F168->dataCount) {
+                D_0000F2A8 = 0;
+                func_00001988(D_0000F168, n);
+            } else {
+                D_0000F168->base.result = 0;
+                func_00004A18();
+                paf::View *v = (paf::View *) paf::View::Find(D_00011720);
+                if (v != 0) {
+                    v->PlaySound(D_0000D300);
+                }
+            }
+        }
+        break;
+    case 2:
+        if (r != 0) {
+            if (D_0000F156 == 0) {
+                D_0000F156 = 1;
+                OskSetPressedKey(w->name);
+                kind = func_00004FB4(w->name);
+                for (i = 0; i < 0x50; i++) {
+                    if (func_00004FE8(kind, D_0000D528[i].fcs) == 0) {
+                        func_00002C20(w, i + func_00002FA8(D_0000D528[i].kind));
+                        break;
+                    }
+                }
+            }
+            paf::View *v = (paf::View *) paf::View::Find(D_00011720);
+            if (v != 0) {
+                v->PlaySound((const char *) &D_000118CC);
+            }
+        } else {
+            func_000032F0(w, e, arg);
+        }
+        break;
+    case 7:
+        if (D_0000F156 == 0) {
+            D_0000F156 = 1;
+            OskSetPressedKey(w->name);
+            kind = func_00004FB4(w->name);
+            for (i = 0; i < 0x50; i++) {
+                if (func_00004FE8(kind, D_0000D528[i].fcs) == 0) {
+                    func_00002C20(w, i + func_00002FA8(D_0000D528[i].kind));
+                    break;
+                }
+            }
+        }
+        D_0000F140->PlaySound(D_0000D30C);
+        break;
+    case 8:
+        break;
+    default:
+        if (D_0000F156 == 0) {
+            D_0000F156 = 1;
+            OskSetPressedKey(w->name);
+            kind = func_00004FB4(w->name);
+            for (i = 0; i < 0x50; i++) {
+                if (func_00004FE8(kind, D_0000D528[i].fcs) == 0) {
+                    func_00002C20(w, i + func_00002FA8(D_0000D528[i].kind));
+                    break;
+                }
+            }
+        }
+        D_0000F140->PlaySound((const char *) &D_000118C0);
+        break;
+    }
+}
 
 extern "C" void func_000037C4(OskWidget *w, paf::PhEvent *e, void *arg) {
     if (D_00010450 != 0) {
