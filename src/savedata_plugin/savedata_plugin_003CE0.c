@@ -172,7 +172,53 @@ extern "C" s32 func_00003F78(SuPageCtx *obj, SdItem3F78 *item) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_003CE0", func_00003F78);
+extern "C" void func_0000FA5C(paf::View *view, paf::PhWidget *widget, s32 idx);
+extern "C" void func_0000FC10_v150(paf::View *view, paf::PhWidget *widget, s32 idx, void *p, vec4 size);
+struct SdGui3F78 { u8 pad0[0x2C]; s32 state; };
+/* the icon of an entry in the list: the picture itself, or the one for broken or refused data */
+extern "C" s32 func_00003F78(SuPageCtx *ctx, SdItem3F78 *item) {
+    if (ctx->unk51 != 0) return 0;
+    if (ctx->unk24->unk04 == 0) return 0;
+    paf::PhXmList *list = ctx->list;
+    if (list == 0) return 0;
+    paf::View *view = ctx->host->GetView24();
+    if (view == 0) return 0;
+    SdSaveEntry *entry = (SdSaveEntry *) item->sub;
+    if (entry == 0) return 0;
+    if (entry->state == 2) {
+        func_0000E6A0(view, list, item->id);
+        if (((SdGui3F78 *) ctx->pageMgr->unk58->unk1C)->state == 2 && ctx->list->GetFocus() == item->id) {
+            {
+                paf::SurfaceRCPtr<paf::Surface> t(0);
+                func_00005A64(&item->tex, (M2C_UNK) t.ptr);
+            }
+            paf::PhXmList *l = ctx->list;
+            l->InfoEnter(0.0f, 0.0f);
+        }
+        return 1;
+    }
+    if (ctx->unk50 != 0 && entry->unkA30 != 0 && ctx->unk50 < entry->unkA30) {
+        func_0000FA5C(view, list, item->id);
+        {
+            paf::SurfaceRCPtr<paf::Surface> t(0);
+            func_00005A64(&item->tex, (M2C_UNK) t.ptr);
+        }
+        return 1;
+    }
+    func_0000FC10_v150(view, list, item->id, &item->tex, vec4(144.0f, 80.0f, 0.0f, 1.0f));
+    {
+        paf::SurfaceRCPtr<paf::Surface> t(0);
+        func_00005A64(&item->tex, (M2C_UNK) t.ptr);
+    }
+    SuStateObj *panel = ctx->pageMgr->unk58;
+    if (panel != 0 && ((SdGui3F78 *) panel->unk1C)->state == 2) {
+        paf::PhXmList *l = ctx->list;
+        if (l->GetFocus() == item->id) {
+            l->InfoEnter(0.0f, 0.0f);
+        }
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -400,7 +446,107 @@ extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
+extern "C" const char D_00022004[]; /* "tex_line_s" */
+/* put the picture and the texts of the entry under the focus on the page */
+extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o) {
+    if (o == 0) {
+        return 0;
+    }
+    if (o->f51 != 0) {
+        return 0;
+    }
+    Sub58_4158 *panel = o->f20->f58;
+    Sub2C_4158 *s2C = o->f2C;
+    if (panel == 0) {
+        return 0;
+    }
+    if (func_0000CA3C((SuStateObj *) panel) == 0) {
+        return 0;
+    }
+    Class_000227B8Ex *tbl = (Class_000227B8Ex *) o->f20;
+    Item4158 *item = (Item4158 *) func_00012CB4(tbl, o->list38->GetFocus());
+    if (item == 0) {
+        w->KillTimerCB(0xC8);
+        return 0;
+    }
+    Sub58_4158 *p58 = o->f20->f58;
+    if (p58 == 0) {
+        return 0;
+    }
+    s32 shown = p58->idx10;
+    if (shown != o->list38->GetFocus()) {
+        w->KillTimerCB(0xC8);
+        return 0;
+    }
+    if (func_0000CA3C((SuStateObj *) o->f20->f58) == 0) {
+        w->KillTimerCB(0xC8);
+        return 0;
+    }
+    Info4158 *info = item->f1C;
+    if (info == 0) {
+        return 0;
+    }
+    if (func_00010C74(o, info, item->idx10) != 0 || func_0000EDCC(o, info, item->idx10) != 0) {
+        if (likely(o->f20->f58 != 0)) {
+            func_000040D0((SuStateObj *) o->f20->f58);
+        }
+        {
+            paf::PhXmList *list = o->list38;
+            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->idx10 << 16) | 0xA);
+        }
+        {
+            paf::PhXmList *list = o->list38;
+            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->idx10 << 16) | 0xB);
+        }
+        if (sce_paf_private_strncmp((const char *) func_0001351C((s32) o->host1C), D_00020A4C, 0xE) != 0) {
+            return 1;
+        }
+        float time = 200.0f;
+        o->list38->SetLabelAlpha(1.0f, time, 0.0f);
+        return 1;
+    }
+    {
+        void *gui = o->f20->f58->gui1C;
+        paf::SurfaceRCPtr<paf::Surface> tmp(*(paf::SurfaceRCPtr<paf::Surface> *) &panel->surf20);
+        sceVshCommonGui_566AA22F((s32) gui, &tmp, 0);
+    }
+    paf::PhWidget *text = w->FindChild((const char *) func_0000FB1C(s2C->f04->id30, 2), 0);
+    if (info->lenA1C > 0) {
+        VWStr4158 s(info->str91C);
+        text->vfuncB0(&s, 0);
+    }
+    text = w->FindChild((const char *) func_0000FB1C(o->id30, 3), 0);
+    if (text != 0 && info->len918 > 0) {
+        VWStr4158 s(info->str118);
+        text->vfuncB0(&s, 0);
+    }
+    {
+        paf::PhXmList *list = o->list38;
+        paf::View *v = o->host1C->GetView();
+        list->SetTexture(v->GetTexture(D_00020A40), (item->idx10 << 16) | 0xA);
+    }
+    {
+        paf::PhXmList *list = o->list38;
+        paf::View *v = o->host1C->GetView();
+        list->SetTexture(v->GetTexture(D_00022004), (item->idx10 << 16) | 0xB);
+    }
+    if (info->len114 > 0) {
+        paf::PhXmList *list = o->list38;
+        VWStr4158 s(info->str14);
+        list->vfuncB0(&s, (item->idx10 << 16) | 4);
+    }
+    s32 idx = panel->idx10;
+    if (idx == o->list38->GetFocus()) {
+        w->SetInterval(0xC8, 16.67f, func_0000459C, o);
+        return 1;
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_003CE0", func_00004158);
+#endif
 #endif
 
 #if FW_VERSION < 201
@@ -456,6 +602,9 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00020AB0);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00021DF0);
 
+#endif
+
+#if FW_VERSION < 201
 static inline bool rc_ok_4670(const paf::SurfaceRCPtr<paf::Surface> &t) { return t.ptr != NULL; }
 extern char D_00020A40[];
 extern "C" void sceVshCommonGui_9C50A821(void *, float, float);
@@ -505,6 +654,9 @@ struct PhXmListV4670 : public paf::PhXmList {
     }
 };
 
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
     const float time = 200.0f;
     if (o == NULL) {
@@ -567,7 +719,92 @@ extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" const char D_00022004[]; /* "tex_line_s" */
+/* fade the panel and the line under the focused row in (0), out (1) or away (2) */
+extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
+    const float time = 200.0f;
+    if (o == NULL) {
+        return;
+    }
+    s32 idx = o->xl->GetFocus();
+    Elem4670 *e = (Elem4670 *) func_00012CB4((Class_000227B8Ex *) o->p20, idx);
+    if (e == NULL) {
+        return;
+    }
+    Sub58_4670 *panel = o->p20->p58;
+    if (panel == NULL) {
+        return;
+    }
+    paf::PhXmList *xl = o->xl;
+    s32 shown = panel->f10;
+    if (shown != xl->GetFocus()) {
+        if (o->p20->p58->f08 != 8) {
+            if (mode == 0) {
+                return;
+            }
+        }
+    }
+    Elem1C_4670 *entry = e->p1C;
+    if (entry == NULL) {
+        return;
+    }
+    if (entry->f10 != 1 || (o->b50 != 0 && entry->bA30 != 0 && o->b50 < entry->bA30)) {
+        if (mode == 0) {
+            xl->SetLabelAlpha(1.0f, time, 0.0f);
+            {
+                paf::PhXmList *list = o->xl;
+                list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 0xA);
+            }
+            {
+                paf::PhXmList *list = o->xl;
+                list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 0xB);
+            }
+            void *gui = o->p20->p58->p1C;
+            if (gui != NULL) {
+                sceVshCommonGui_4016357A(gui, time, 0.0f);
+            }
+            return;
+        }
+    }
+    void *gui = o->p20->p58->p1C;
+    if (gui != NULL) {
+        if (mode == 0) {
+            sceVshCommonGui_1BCCB74A(gui, time, 0.0f);
+        } else if (mode == 1) {
+            sceVshCommonGui_4016357A(gui, time, 0.0f);
+        } else {
+            sceVshCommonGui_9C50A821(gui, time, 0.0f);
+        }
+    }
+    if (mode == 0) {
+        o->xl->SetLabelAlpha(1.0f, time, 0.0f);
+        {
+            paf::PhXmList *list = o->xl;
+            paf::View *v = o->host->GetView();
+            list->SetTexture(v->GetTexture(D_00020A40), (idx << 16) | 0xA);
+        }
+        {
+            paf::PhXmList *list = o->xl;
+            paf::View *v = o->host->GetView();
+            list->SetTexture(v->GetTexture(D_00022004), (idx << 16) | 0xB);
+        }
+    } else {
+        func_000049E4(w, (Ctx49E4 *) o, 0);
+        o->xl->SetLabelAlpha(0.0f, time, 0.0f);
+        {
+            paf::PhXmList *list = o->xl;
+            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 0xA);
+        }
+        {
+            paf::PhXmList *list = o->xl;
+            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 0xB);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_003CE0", func_00004670);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -721,7 +958,24 @@ void func_00004D70(paf::PhWidget *w, void *arg) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_003CE0", func_00005500);
+extern "C" void sceVshCommonGui_1BCCB74A(void *gui, float time, float delay);
+/* once the panel is ready and still shows the entry under the focus: fade it in */
+extern "C" void func_00005500(paf::PhWidget *w, paf::PhTimer *t, int id, SuPageCtx *o) {
+    if (o == 0) {
+        w->KillTimerCB(0xD4);
+        return;
+    }
+    if (func_0000CA3C(o->pageMgr->unk58) == 0) {
+        return;
+    }
+    s32 shown = o->pageMgr->unk58->unk10;
+    if (shown != ListFocus(o->list)) {
+        return;
+    }
+    void *gui = (void *) o->pageMgr->unk58->unk1C;
+    sceVshCommonGui_1BCCB74A(gui, 200.0f, 0.0f);
+    w->KillTimerCB(0xD4);
+}
 #endif
 
 #if FW_VERSION < 201

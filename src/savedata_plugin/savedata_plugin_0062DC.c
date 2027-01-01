@@ -80,7 +80,28 @@ s32 func_00006608(void) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000070C8);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007240);
+/* the job that gets the size of the save data under the focus */
+extern "C" s32 func_00007240(SuPageCtx *ctx, s32 job) {
+    if (ctx == 0) {
+        return -1;
+    }
+    if (Job_isCanceled(job) != 0) {
+        return -1;
+    }
+    s32 idx = ListFocus(ctx->list);
+    SuListItem *item = (SuListItem *) func_00012CB4((Class_000227B8Ex *) ctx->pageMgr, idx);
+    if (item == 0) {
+        return -1;
+    }
+    SdSaveEntry *entry = item->entry;
+    if (entry == 0) {
+        return -1;
+    }
+    if (((SuStateObj *) entry)->unk10 == 2) {
+        return 0x80102006;
+    }
+    return ((Sd0B124 *) entry)->Method_B124((s32) ctx->unk58, 0x800000);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -246,10 +267,6 @@ struct WStrPl {
         s.Assign(src);
     }
 };
-
-static inline s32 ListFocus(const paf::PhXmList *l) {
-    return l->itemCount != 0 ? l->curIndex : -1;
-}
 
 /* open the page's dialog with a text */
 /* the same with 1.50's second dialog opener */
@@ -530,9 +547,69 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006A64);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000078EC);
+extern "C" void func_0001130C(void *, const char *);
+/* the job that saves the save data under the focus */
+extern "C" s32 func_000078EC(SuPageCtx *ctx, s32 job) {
+    s32 ret = -1;
+    if (ctx == 0) {
+        return ret;
+    }
+    Class_000227B8Ex *page = (Class_000227B8Ex *) ctx->pageMgr;
+    SuListItem *item = (SuListItem *) func_00012CB4(page, ListFocus(ctx->list));
+    if (item == 0) {
+        return ret;
+    }
+    SdSaveEntry *entry = item->entry;
+    if (entry == 0) {
+        return ret;
+    }
+    if (ctx->unk24->unk1C & 1) {
+        return 0x80105005;
+    }
+    if (Job_isCanceled(job) != 0) {
+        return ret;
+    }
+    s32 a, b;
+    func_0000978C(entry, &a, &b);
+    if (b == 1) {
+        if (func_00009B04((SuStateObj *) ctx->unk24, ctx->pageMgr->unk50->unk18) == 0) {
+            return 0x80105002;
+        }
+        const char *path = entry->name;
+        struct StrP { Str_00011150 s; u8 pad[1]; } s;
+        func_0001130C(&s, path);
+        if (func_0000AA28((void *) entry->name) != 0) {
+            return 0x80102102;
+        }
+    }
+    vsh::PowerLock lock(0);
+    return func_000096D8((SdSaveParam *) entry);
+}
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007A48);
+/* the job that loads the save data under the focus */
+extern "C" s32 func_00007A48(SuPageCtx *ctx, s32 job) {
+    if (ctx == 0) {
+        return -1;
+    }
+    if (Job_isCanceled(job) != 0) {
+        return 0;
+    }
+    if (ctx->unk24->unk1C & 1) {
+        return 0x80105005;
+    }
+    Class_000227B8Ex *page = (Class_000227B8Ex *) ctx->pageMgr;
+    SdSaveEntry *entry = ((SuListItem *) func_00012CB4(page, ListFocus(ctx->list)))->entry;
+    s32 a, b;
+    func_0000978C(entry, &a, &b);
+    if (b == 1) {
+        s32 size = ctx->pageMgr->unk50->unk18;
+        if (func_00009B04((SuStateObj *) ctx->unk24, size) == 0) {
+            return 0x80105002;
+        }
+    }
+    vsh::PowerLock lock(0);
+    return func_000096D8((SdSaveParam *) entry);
+}
 #endif
 
 #if FW_VERSION == 103
@@ -1251,7 +1328,35 @@ void func_00008C2C(void *arg0, void *arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008550);
+/* the "stop copying?" question was answered */
+extern "C" void func_00008550(s32 answer, SuPageCtx *ctx) {
+    if (ctx == 0) {
+        return;
+    }
+    func_00010260(ctx->unk2C);
+    paf::PhWidget *root = (paf::PhWidget *) ctx->host->GetView24()->PageRoot((const char *) &D_000221AC);
+    if (root == 0) {
+        return;
+    }
+    if (answer != 0) {
+        Class_000227B8Ex *page = (Class_000227B8Ex *) ctx->pageMgr;
+        SuListItem *item = (SuListItem *) func_00012CB4(page, ListFocus(ctx->list));
+        if (item == 0) {
+            return;
+        }
+        SdSaveEntry *entry = item->entry;
+        if (entry == 0) {
+            return;
+        }
+        if (func_00009804(entry) != 0) {
+            func_00008E98((SuWidget *) root, ctx);
+        } else {
+            func_00008DC4((SuWidget *) root, ctx);
+        }
+    } else {
+        func_00007984(root, ctx);
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1561,7 +1666,24 @@ void func_00007C24(s32 cancel, SuPageCtx *ctx) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008B4C);
+extern "C" SuListItem *func_00012D18(void *);
+/* the job that deletes the save data under the focus */
+extern "C" s32 func_00008B4C(SuPageCtx *ctx, s32 job) {
+    if (ctx == NULL) return -1;
+    if (Job_isCanceled(job) != 0) return -1;
+    SuListItem *item = func_00012D18(ctx->pageMgr);
+    if (item == 0) return -1;
+    if (Job_isCanceled(job) != 0) return -1;
+    SdSaveParam *param = (SdSaveParam *) item->entry;
+    if (param != 0) {
+        vsh::PowerLock lock(0);
+        s32 ret = func_000098B8(param);
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1993,7 +2115,25 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_00022584);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_00022420);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009528);
+extern "C" void func_0000ED90(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj);
+extern "C" void func_0000996C(paf::PhWidget *w, paf::PhTimer *t, int id, SuPageCtx *ctx);
+extern "C" void sceVshCommonGui_4016357A(void *gui, float time, float delay);
+extern "C" void func_00009528(paf::PhWidget *w, s32 a1, SuPageCtx *ctx) {
+    if (ctx == 0) {
+        return;
+    }
+    func_00010104(3, 1);
+    func_00001E10(0);
+    *(bool *) &D_00023078 = true;
+    w->KillTimerCB(0xCA);
+    w->SetInterval(0xCA, 16.67f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000ED90, ctx);
+    w->SetInterval(0x1F4, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000996C, ctx);
+    ctx->list->BlinkEnd(10.0f);
+    void *gui = (void *) D_00022EE0->pageMgr->unk58->unk1C;
+    if (gui != 0) {
+        sceVshCommonGui_4016357A(gui, 200.0f, 0.0f);
+    }
+}
 #endif
 
 #if FW_VERSION == 152
@@ -2120,9 +2260,59 @@ extern "C" void func_00009FA8(s32 cancel, SuPageCtx *ctx) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_0000996C);
+extern "C" void func_0000E924(void *dlg, s32 parent, s32 msg, s32 kind, s32 cb, s32 a5, s32 a6, s32 ctx);
+extern "C" void func_00009FA8(s32 cancel, SuPageCtx *ctx);
+extern "C" s32 D_0002315C;
+extern "C" const char D_00022584[]; /* "msgshare_del_data_ask" */
+/* wait until the page shows the entry, then ask whether to delete it */
+extern "C" void func_0000996C(paf::PhWidget *w, paf::PhTimer *t, int id, SuPageCtx *ctx) {
+    if (ctx != 0) {
+        s32 idx = ctx->list->GetFocus();
+        SuStateObj *item = (SuStateObj *) func_00012CB4((Class_000227B8Ex *) ctx->pageMgr, idx);
+        if (item == 0) goto done;
+        SuStateObj *panel = ctx->pageMgr->unk58;
+        if (panel == 0) goto done;
+        SuStateObj *preview = (SuStateObj *) ctx->pageMgr->unk50;
+        if (preview == 0) goto done;
+        s32 shown, loaded;
+        if ((shown = item->unk10) == idx && func_0000CA3C(item) != 0 && (loaded = panel->unk10) == shown && func_0000CA3C(panel) != 0 && preview->unk10 == loaded && func_0000CA3C(preview) != 0) {
+            WStrPl msg((const u16 *) scePaf_BB3CBD19((s32) ctx->host->GetView24(), (M2C_UNK *) D_00022584, -1));
+            func_0000E924(ctx->unk2C, (s32) w->unk1D0, (s32) &msg, 0, (s32) func_00009FA8, 5, 1, (s32) ctx);
+            goto done;
+        }
+        if (D_0002315C > 57600.0f) goto done;
+        return;
+    }
+done:
+    w->KillTimerCB(0x1F4);
+}
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009B08);
+/* the job that deletes the entry under the focus */
+extern "C" s32 func_00009B08(SuPageCtx *ctx, s32 job) {
+    if (ctx == 0) {
+        return -1;
+    }
+    vsh::PowerLock lock(0);
+    u8 flags = ctx->unk24->unk1C;
+    if ((flags >> 2) & 1) {
+        return 0x80107008;
+    }
+    if (flags & 1) {
+        return 0x80107005;
+    }
+    if ((flags >> 1) & 1) {
+        return 0x80107009;
+    }
+    if (Job_isCanceled(job) != 0) {
+        return -1;
+    }
+    s32 idx = ctx->list->GetFocus();
+    if (func_00012AB0((Class_000227B8Ex *) ctx->pageMgr, idx) < 0) {
+        return 0x80102103;
+    }
+    func_0000A988((SuEntryTable *) ctx->table, idx);
+    return 0;
+}
 
 extern "C" void InputDevice_PspPad_Unlock(void);
 struct SdDelItem {
@@ -2279,7 +2469,19 @@ extern "C" void func_000091A4(s32, struct Sd91A4 *o) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_0000A144);
+extern "C" void func_0000283C(SuPageCtx *ctx, s32 err);
+extern "C" void func_00000B18(SuPageCtx *obj, s32 err);
+/* the error message of the delete job was closed; without a memory stick the list is closed too */
+extern "C" void func_0000A144(SuPageCtx *ctx) {
+    func_00009E30(ctx, 1);
+    if (ctx == 0) {
+        return;
+    }
+    if (func_0000A984(ctx->unk24) == 0) {
+        func_0000283C(ctx, 0x80101003);
+        func_00000B18(ctx, 0x80101003);
+    }
+}
 
 Class_00022488::Class_00022488() {
     Init();
