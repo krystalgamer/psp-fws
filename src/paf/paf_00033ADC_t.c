@@ -448,25 +448,21 @@ err:
 extern "C" s32 PAF_Resource_ResolveRefString(s32, const u8 *, s32, u16 *, void **, long *);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", PAF_Resource_ResolveRefString);
-#endif
-
-#if FW_VERSION == 151 || FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 200
 struct __attribute__((packed)) StrRef_RRS {
     u16 type;
     u16 unk2;
     u32 index;
 };
 struct __attribute__((packed)) StrEntry_RRS {
-    u32 len;
-    u32 off;
-    u32 unk8;
+    unsigned long len;
+    unsigned long off;
+    unsigned long unk8;
 };
 struct __attribute__((packed)) StrTable_RRS {
     u16 unk0;
     u16 encoding;
-    u8 unk4[8];
+    u32 unk4[2];
     StrEntry_RRS entries[1];
 };
 extern "C" s32 PAF_Resource_ResolveRefString(s32 res, const u8 *node, s32 lang, u16 *outType, void **outPtr, long *outLen) {
@@ -656,7 +652,7 @@ struct Obj4051C {
     u8 pad[0xC];
     u8 *base;
 
-    s32 Fn_0004051C(const char *name, s32 tableId, s32 out_node_, s32 out_data_);
+    s32 Fn_0004051C(const char *name, s32 tableId, void **out_node, void **out_data);
 };
 #endif
 
@@ -667,19 +663,18 @@ struct Obj4051C {
 #define MAY_MATCH(a, b) 1
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0004051C);
-#elif FW_VERSION < 200
-s32 Obj4051C::Fn_0004051C(const char *name, s32 tableId, s32 out_node_, s32 out_data_) {
-    void **out_node = (void **)out_node_;
-    void **out_data = (void **)out_data_;
+#if FW_VERSION < 200
+s32 Obj4051C::Fn_0004051C(const char *name, s32 tableId, void **out_node, void **out_data) {
     u8 *tbl;
     Node4051C *cur = 0;
-    s32 err;
     s32 r = PAF_Resource_DOMGetNodeTable((s32)this, (s32)tableId, (s32)&tbl);
     u8 *t = tbl;
+    u8 *base;
+    Hdr4051C *hdr;
+    u8 *strtbl;
     if (r != 0) {
-        err = -0x66;
+        r = -0x66;
+#if FW_VERSION < 150
     fail:
         if (out_node != 0) {
             *out_node = 0;
@@ -687,21 +682,27 @@ s32 Obj4051C::Fn_0004051C(const char *name, s32 tableId, s32 out_node_, s32 out_
         if (out_data != 0) {
             *out_data = 0;
         }
-        return err;
+        return r;
+#else
+        goto fail;
+#endif
     }
-    if (PAF_Resource_DOMGetNodeFirstChild((s32)t, (s32)&tbl) == 0) {
-        u8 *base = this->base;
-        Hdr4051C *hdr = (Hdr4051C *)(base + 0x10);
-        u8 *strtbl = base + hdr->str_off;
-        cur = (Node4051C *)tbl;
-#if FW_VERSION >= 151
-        if (((s32 (*)(void *, const char *, u8 *, void *, u32))func_0003594C)(this, name, strtbl, &cur, tableId) == 0) {
-            goto found;
-        }
+    if (PAF_Resource_DOMGetNodeFirstChild((s32)t, (s32)&tbl) != 0) {
+        goto not_found;
+    }
+    base = this->base;
+    hdr = (Hdr4051C *)(base + 0x10);
+    strtbl = base + hdr->str_off;
+    cur = (Node4051C *)tbl;
+    if (((s32 (*)(void *, const char *, u8 *, void *, u32))func_0003594C)(this, name, strtbl, &cur, tableId) != 0) {
         for (;;) {
             const char *s = (const char *)(strtbl + cur->name_off);
+#if FW_VERSION >= 150
             if (MAY_MATCH(name, s) && ((s32 (*)(const char *, const char *))sce_paf_private_strcmp)(name, s) == 0) {
-                goto found;
+#else
+            if (((s32 (*)(const char *, const char *))sce_paf_private_strcmp)(s, name) == 0) {
+#endif
+                break;
             }
             u32 next = cur->next_off;
             if (next == 0) {
@@ -709,32 +710,28 @@ s32 Obj4051C::Fn_0004051C(const char *name, s32 tableId, s32 out_node_, s32 out_
             }
             cur = (Node4051C *)((u8 *)cur + next);
         }
-    found:
-#else
-        if (((s32 (*)(void *, const char *, u8 *, void *, u32))func_0003594C)(this, name, strtbl, &cur, tableId) != 0) {
-            for (;;) {
-                if (((s32 (*)(const char *, const char *))sce_paf_private_strcmp)((const char *)(strtbl + cur->name_off), name) == 0) {
-                    break;
-                }
-                u32 next = cur->next_off;
-                if (next == 0) {
-                    goto not_found;
-                }
-                cur = (Node4051C *)((u8 *)cur + next);
-            }
-        }
-#endif
-        if (out_node != 0) {
-            *out_node = cur;
-        }
-        if (out_data != 0) {
-            *out_data = (u8 *)cur + cur->data_off;
-        }
-        return 0;
     }
+    if (out_node != 0) {
+        *out_node = cur;
+    }
+    if (out_data != 0) {
+        *out_data = (u8 *)cur + cur->data_off;
+    }
+    return 0;
 not_found:
-    err = -0x69;
+    r = -0x69;
+#if FW_VERSION < 150
     goto fail;
+#else
+fail:
+    if (out_node != 0) {
+        *out_node = 0;
+    }
+    if (out_data != 0) {
+        *out_data = 0;
+    }
+    return r;
+#endif
 }
 #endif
 

@@ -7961,7 +7961,44 @@ s32 func_00098334(void) {
     return 0;
 }
 
+#if FW_VERSION < 200
+extern u8 D_0012B264[];
+void func_000CE454(void);
+static inline void ImeClearMem(s32 *p, s32 size) { /* name inferred */
+    s32 i;
+    s32 n = size / 4;
+    for (i = 0; i < n; i++) {
+        *p++ = 0;
+    }
+    func_000B3D68((u8 *)p, size % 4);
+}
+void func_000B49E8(void *param) {
+    ImeClearMem((s32 *)&D_00122258, sizeof(D_00122258));
+    D_00122258.unk100_nv = -1;
+    D_00122258.unk1A82 = 50;
+    D_00122258.unk1A9E = 30;
+    D_00122258.unk1A9C = 1;
+    D_00122258.unk41E7 = 1;
+    D_00122258.unk41EE = 1;
+    D_00122258.unk41F2 = 1;
+    D_00122258.unk18D8 = 1;
+    D_00122258.unk41F6 = 1;
+    D_00122258.unk41F7 = 15;
+    D_00122258.unk3F70 = 3;
+    D_00122258.unk41E8 = 0;
+    func_000CE454();
+    func_000C62A8();
+    D_00122258.unk14 = (struct PafImeDict *)D_00122258.unk6F20;
+    D_00122258.unk18 = (s32)D_00122258.unk6F5C;
+    D_00122258.unk15D8 = (u16 *)D_00122258.unk700C;
+    D_00122258.unk15DC = (u16 *)D_00122258.unk720C;
+    D_00122258.unk10C = (struct ImeTrieKey *)D_00122258.unk760C;
+    D_00122258.trie = (struct ImeTrieNode *)D_0012B264;
+    D_00122258.unk1118C = 3;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B49E8);
+#endif
 
 #if FW_VERSION < 200
 void func_000C5D2C(void);
@@ -9068,7 +9105,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B7724);
 #endif
 
 #if FW_VERSION < 200
-extern u8 D_0012B264[];
 s32 func_000B77A4(void) {
     if (D_00122258.unk15D4 == 0) {
         return -1;
