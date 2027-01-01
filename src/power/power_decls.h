@@ -160,8 +160,10 @@ typedef struct {
     void (*func)(s32);
     u32 wakeupFactor; /* 0x18, 1.50: 0x01 = AC supplied, 0x20 = low battery */
     u32 suspendClock; /* 0x1C: syscon clock when going to sleep */
-#if FW_VERSION < 150
+#if FW_VERSION == 100
     u8 pad20[0x14];
+#elif FW_VERSION < 150
+    u8 pad20[0x34];
 #else
     u32 unk20;
     u32 powerSupplyStatus; /* 0x24 */

@@ -965,7 +965,7 @@ INCLUDE_ASM("nonmatchings/power", func_00000CF4);
 #endif
 
 #if FW_VERSION < 150
-#if FW_VERSION == 100
+#if FW_VERSION <= 102
 void _scePowerResumePoint(ScePowerResumeInfo *arg);
 void sceSuspendForKernel_B2C9640B(s32) __attribute__((noreturn));
 s32 sceSuspendForKernel_67B59042(s32);
@@ -981,6 +981,9 @@ s32 sceSysconWriteScratchPad(u32, void *, u32);
 s32 sceSysconReadClock(u32 *);
 s32 sceSysconPowerStandby(void);
 s32 sceSysconPowerSuspend(u32);
+s32 sceDisplayGetCurrentHcount(void);
+s32 sceDisplayIsVblank(void);
+s32 Kprintf(const char *, ...);
 
 s32 _scePowerSuspendOperation(s32 mode) {
     SceSysEventSuspendParam suspParam;
@@ -991,7 +994,13 @@ s32 _scePowerSuspendOperation(s32 mode) {
     s32 queryRes;
     void *queryHdl;
     s32 phase1Res;
+#if FW_VERSION >= 102
+    SceSysEventHandler *phase1Hdl;
+    s32 busyCount;
+    s32 hcount;
+#else
     void *phase1Hdl;
+#endif
     s32 resPhase1Res;
     void *resPhase1Hdl;
     s32 intr;
@@ -1024,25 +1033,62 @@ s32 _scePowerSuspendOperation(s32 mode) {
         return ret;
     }
     sceKernelSysEventDispatch(0xFF00, 0x102, "query", &suspParam, NULL, 0, NULL);
+#if FW_VERSION >= 102
+    if (mode == 0) {
+        _scePowerNotifyCallback(0, 0x80000, 0);
+    } else {
+        _scePowerNotifyCallback(0, 0x10000, 0);
+    }
+#endif
     sceKernelCpuResumeIntr(intr);
 
+#if FW_VERSION >= 102
+    sceKernelSysEventDispatch(0xFF00, 0x200, "phase2", &suspParam, NULL, 0, NULL);
+#endif
     func_000016D8((u16)scePowerGetForceSuspendCapacity());
 
     intr = sceKernelCpuSuspendIntr();
     sceKernelSysEventDispatch(0xFF00, 0x400, "phase1", &suspParam, NULL, 0, NULL);
+#if FW_VERSION >= 102
+    busyCount = 0;
+#endif
     while (1) {
         phase1Hdl = NULL;
         phase1Res = 0;
         sceKernelCpuResumeIntr(intr);
+#if FW_VERSION >= 102
+        sceKernelDelayThread(10000);
+#else
         sceKernelDelayThread(16000);
+#endif
         sceKernelSysEventDispatch(0xFF00, 0x401, "phase1", &suspParam, NULL, 0, NULL);
         intr = sceKernelCpuSuspendIntr();
         ret = sceKernelSysEventDispatch(0xFF00, 0x402, "phase1", &suspParam, &phase1Res, 1, &phase1Hdl);
+#if FW_VERSION >= 102
+        if (ret < 0) {
+            busyCount++;
+            if (busyCount == 500) {
+                busyCount = 0;
+                if (phase1Hdl != NULL) {
+                    Kprintf("%s Busy: 0x%08X, 0x%08X, %08X\n", phase1Hdl->name, ret, phase1Hdl, phase1Res);
+                }
+            }
+        } else if (g_PowerSwitch.numPowerLocksKernel == 0) {
+            busyCount++;
+            if (busyCount == 500) {
+                Kprintf("Kernel Power Lock\n");
+                busyCount = 0;
+            }
+        }
+#endif
         if (ret >= 0) {
             break;
         }
     }
 
+#if FW_VERSION >= 102
+    hcount = sceDisplayGetCurrentHcount();
+#endif
     suspParam.suspendTime = sceKernelGetSystemTimeWide();
     sceKernelSysEventDispatch(0xFF00, 0x1000, "freeze", &suspParam, NULL, 0, NULL);
     if (mode == 0) {
@@ -1107,9 +1153,22 @@ s32 _scePowerSuspendOperation(s32 mode) {
     }
 
     _scePowerFreqResume(1);
+#if FW_VERSION == 100
     sceKernelSysEventDispatch(0xFF0000, 0x40000, "melt", &resParam, NULL, 0, NULL);
     scePowerTick(0);
     sceKernelClearEventFlag(g_PowerSwitch.eventId, ~0x73);
+#else
+    sceKernelClearEventFlag(g_PowerSwitch.eventId, ~0x73);
+    _scePowerNotifyCallback(0x10000, 0x20000, 0);
+    scePowerTick(0);
+    while (!sceDisplayIsVblank()) {
+    }
+    while (sceDisplayIsVblank()) {
+    }
+    while (sceDisplayGetCurrentHcount() < hcount) {
+    }
+    sceKernelSysEventDispatch(0xFF0000, 0x40000, "melt", &resParam, NULL, 0, NULL);
+#endif
     sceKernelCpuResumeIntr(intr);
 
     func_000016D8((u16)scePowerGetLowBatteryCapacity());
@@ -1127,6 +1186,9 @@ s32 _scePowerSuspendOperation(s32 mode) {
     }
 
     sceKernelSysEventDispatch(0xFF0000, 0x400000, "completed", &resParam, NULL, 0, NULL);
+#if FW_VERSION >= 102
+    _scePowerNotifyCallback(0x20000, 0, 0x40000);
+#endif
     return 0;
 }
 #else
