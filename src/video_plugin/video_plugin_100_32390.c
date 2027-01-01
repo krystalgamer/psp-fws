@@ -1420,7 +1420,7 @@ extern "C" {
 extern "C" void func_00034280(u8 *o) {
     paf::View *v = (paf::View *)paf::View::Find(D_00044D3C);
     if (v != 0) {
-        ((PSJSExec *)((u8 *)v + 0xF0))->Suspend(&paf::View::PsjsCompleteSuspend, (void *)(v), (void *)(0), (void *)(0));
+        ((ViewScript *)v)->exec.Suspend(&paf::View::PsjsCompleteSuspend, (void *)(v), (void *)(0), (void *)(0));
     }
     func_0000029C();
     s32 p20 = *(s32 *)(o + 0x20);
@@ -1472,7 +1472,7 @@ extern "C" {
 extern "C" s32 func_00034424(void) {
     paf::View *v = (paf::View *)paf::View::Find(D_00044D3C);
     if (v != 0) {
-        ((PSJSExec *)((u8 *)v + 0xF0))->Resume(&paf::View::PsjsCompleteResume, (void *)(v), (void *)(0), (void *)(0));
+        ((ViewScript *)v)->exec.Resume(&paf::View::PsjsCompleteResume, (void *)(v), (void *)(0), (void *)(0));
     }
     vsh::ShowButtonNavigation_Back(false);
     vsh::Infobar_Close();

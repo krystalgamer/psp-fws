@@ -1,7 +1,7 @@
 /* lang: c++ */
-/* cflags[150,152]: -O2 -ffunction-sections -fshort-wchar -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections -fshort-wchar */
-/* cst[100,102,103]: unmerged */
+/* cst[100,102,103,150,152]: unmerged */
+/* cst4[150,152]: first */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "savedata_utility_decls.h"
@@ -363,7 +363,80 @@ void func_00004498(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_100_4220", func_00004C88);
+extern "C" void func_00005168(paf::PhWidget *w, SuPageCtx *obj, bool show);
+/* show the texts of the focused entry; the detail lines come later, with the timer */
+extern "C" s32 func_00004C88(paf::PhWidget *w, SuPageCtx *o) {
+    if (o == 0) return 0;
+    if (o->unk51 != 0) return 0;
+    Class_00025348 *l = (Class_00025348 *) o->pageMgr;
+    s32 idx = -1;
+    if (o->list->itemCount != 0) {
+        idx = o->list->curIndex;
+    }
+    SdItem4528 *item = (SdItem4528 *) func_00016C7C(l, idx);
+    if (item == 0) return 0;
+    SdInfo4528 *info = (SdInfo4528 *)item->info;
+    if (info == 0) return 0;
+    if (info->type == 3) {
+        SdItem4528 *def = ((SdMgr4528 *)o->pageMgr)->defItem;
+        if (def != 0) {
+            o->list->vfunc6C((item->id << 16) | 0x30, 1);
+            const u16 *txt = ((SdInfo4528 *)def->info)->title;
+            if (txt != 0) {
+                paf::PhWidget *list = (paf::PhWidget *)o->list;
+                WStr4528 s(txt);
+                list->vfuncB0(&s, (item->id << 16) | 4);
+            } else {
+                paf::View *v = o->host->GetView24();
+                paf::PhWidget *list = (paf::PhWidget *)o->list;
+                const u16 *t2 = (const u16 *)scePaf_BB3CBD19((s32)v, (M2C_UNK *)"msgsavedata_cmn_new", -1);
+                WStr4528 s(t2);
+                list->vfuncB0(&s, (item->id << 16) | 4);
+            }
+            func_00005168(w, o, true);
+        }
+        return 1;
+    }
+    if (func_00014E34(o, info, item->id) != 0 || func_0000DDA0(o, info, item->id) != 0) {
+        w->KillTimerCB(0xC8);
+        if (o->unk2C->unk10 == 0) return 1;
+        {
+            paf::PhXmList *list = o->list;
+            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->id << 16) | 0xA);
+        }
+        {
+            paf::PhXmList *list = o->list;
+            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->id << 16) | 0xB);
+        }
+        float time = 200.0f;
+        o->list->SetLabelAlpha(1.0f, time, 0.0f);
+        return 1;
+    }
+    if (info->titleLen > 0) {
+        paf::PhWidget *list = (paf::PhWidget *)o->list;
+        WStr4528 s(info->title);
+        list->vfuncB0(&s, (item->id << 16) | 4);
+    }
+    const char *name = (const char *)func_00013CDC(o->keyTable, 2);
+    if (name != 0) {
+        paf::PhWidget *c = (paf::PhWidget *)w->FindChild(name, 0);
+        if (c != 0 && info->subTitleLen > 0) {
+            WStr4528 s(info->subTitle);
+            c->vfuncB0(&s, 0);
+        }
+    }
+    name = (const char *)func_00013CDC(o->keyTable, 3);
+    if (name != 0) {
+        paf::PhWidget *c = (paf::PhWidget *)w->FindChild(name, 0);
+        if (c != 0 && info->detailLen > 0) {
+            WStr4528 s(info->detail);
+            c->vfuncB0(&s, 0);
+        }
+    }
+    w->KillTimerCB(0xC8);
+    w->SetInterval(0xC8, 16.67f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00004898, o);
+    return 1;
+}
 
 void func_00004898(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
     const char *r;
@@ -390,7 +463,94 @@ void func_00004898(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
     func_00004974(w, o, 1);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_100_4220", func_00005168);
+extern "C" void func_00005168(paf::PhWidget *w, SuPageCtx *obj, bool show) {
+    vec4 col;
+    paf::PhWidget *c;
+    if (obj == 0) return;
+    Class_00025348 *l = (Class_00025348 *)obj->pageMgr;
+    SuListItem *item = (SuListItem *)(func_00016C7C(l, obj->list->GetFocus()));
+    if (item == 0) return;
+    if (obj->unk2C->unk10 == 0) return;
+    s32 id = item->id;
+    if ((id != obj->list->GetFocus() || item->unk14 != -1) && show == 1) return;
+    if (show == 1) {
+        col.x = 1.0f;
+        col.y = 1.0f;
+        col.z = 1.0f;
+        col.w = 1.0f;
+    } else {
+        col.x = 1.0f;
+        col.y = 1.0f;
+        col.z = 1.0f;
+        col.w = 0.0f;
+    }
+    SdSaveParam *sub = (SdSaveParam *)(item->entry);
+    if (sub == 0) return;
+    if (((SdSaveEntry *)sub)->state != 1 ||
+        (obj->unk50 != 0 && sub->unkA30 != 0 && obj->unk50 < sub->unkA30)) {
+        if (show == 1) {
+            { paf::PhXmList *list = obj->list;
+            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->id << 16) | 0xA); }
+            { paf::PhXmList *list = obj->list;
+            list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->id << 16) | 0xB); }
+            List4974(obj)->SetLabelAlpha(1.0f, 200.0f, 0.0f);
+            return;
+        }
+    }
+    const char *name = (const char *) func_00013CDC(obj->keyTable, 2);
+    if (name != 0) {
+        c = (paf::PhWidget *) w->FindChild(name, 0);
+        if (c != 0) c->SetAnim(0x1000002, 200.0f, 0.0f, 0, col);
+    }
+    name = (const char *) func_00013CDC(obj->keyTable, 3);
+    if (name != 0) {
+        c = (paf::PhWidget *) w->FindChild(name, 0);
+        if (c != 0) {
+            c->SetAnim(0x1000002, 200.0f, 0.0f, 0, col);
+            if (show) {
+                float vis = ((paf::PhText *) c)->GetVisibleLines();
+                if (vis < (float) (u32) ((paf::PhText *) c)->GetLineCount()) {
+                    paf::PhWidget *more = (paf::PhWidget *) w->FindChild((const char *) func_00013CDC(obj->keyTable, 4), 0);
+                    if (more != 0) {
+                        WStr4E20 s((const u16 *) L"...");
+                        more->vfuncB0(&s, 0);
+                    }
+                } else {
+                    paf::PhWidget *more = (paf::PhWidget *) w->FindChild((const char *) func_00013CDC(obj->keyTable, 4), 0);
+                    if (more != 0) {
+                        WStr4E20 s((const u16 *) 0);
+                        more->vfuncB0(&s, 0);
+                    }
+                }
+            }
+        }
+    }
+    name = (const char *) func_00013CDC(obj->keyTable, 4);
+    if (name != 0) {
+        c = (paf::PhWidget *) w->FindChild(name, 0);
+        if (c != 0) c->SetAnim(0x1000002, 200.0f, 0.0f, 0, col);
+    }
+    if (show) {
+        obj->list->SetLabelAlpha(1.0f, 200.0f, 0.0f);
+        {
+            paf::PhXmList *list = obj->list;
+            paf::View *v = obj->host->GetView24();
+            list->SetTexture(v->GetTexture("tex_line"), (item->id << 16) | 0xA);
+        }
+        {
+            paf::PhXmList *list = obj->list;
+            paf::View *v = obj->host->GetView24();
+            list->SetTexture(v->GetTexture("tex_line_s"), (item->id << 16) | 0xB);
+        }
+    } else {
+        obj->list->SetLabelAlpha(0.0f, 200.0f, 0.0f);
+        { paf::PhXmList *list = obj->list;
+        list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->id << 16) | 0xA); }
+        { paf::PhXmList *list = obj->list;
+        list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (item->id << 16) | 0xB); }
+
+    }
+}
 
 void func_00005738(paf::PhHandler *arg0) {
     arg0->paf::PhHandler::KillTimerCB(0xDC);
@@ -633,12 +793,49 @@ extern "C" void func_00005B80(paf::PhWidget *w, paf::PhTimer *t, int id, struct 
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_utility_100_4220", func_00005C7C);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_utility_100_4220", func_00005C8C_v150);
+#if FW_VERSION >= 150 && FW_VERSION < 250
+void func_0000A82C(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj) {
+    if (obj != 0) {
+        if (obj->unk51 == 0) {
+            Class_00025348 *l = ((Class_00025348 *)obj->pageMgr);
+            s32 idx = -1;
+            SuListItem *item;
+            paf::PhWidget *c;
+            const char *r;
+            SdSaveEntry *ent;
+            if (obj->list->itemCount != 0) {
+                idx = obj->list->curIndex;
+            }
+            item = func_00016C7C(l, idx);
+            if (item == 0) {
+                return;
+            }
+            r = (const char *) func_00013CDC(obj->keyTable, 5);
+            if (r != 0) {
+                c = w->FindChild(r, 0);
+                if (c != 0 && ((c->unk10 >> 12) & 1)) {
+                    return;
+                }
+            }
+            ent = item->entry;
+            if (ent != 0) {
+                if (ent->state != 3) {
+                    r = (const char *) func_00013CDC(obj->keyTable, 7);
+                    if (r != 0) {
+                        c = w->FindChild(r, 0);
+                        if (c != 0 && ((c->unk10 >> 12) & 1)) {
+                            return;
+                        }
+                    }
+                }
+                func_0000A940(w, obj, 1);
+            }
+            w->KillTimerCB(0xC9);
+        } else {
+            w->KillTimerCB(0xC9);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
@@ -687,11 +884,7 @@ void func_0000A940(paf::PhWidget *w, SuPageCtx *obj, u8 sel) {
     return;
 }
 
-INCLUDE_RODATA("nonmatchings/savedata_utility_100_4220", D_0002178C);
 
-INCLUDE_RODATA("nonmatchings/savedata_utility_100_4220", D_0001F658);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_100_4220", D_000217AC);
 #endif
 
 #if FW_VERSION < 150
@@ -794,7 +987,6 @@ void func_00004898(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_RODATA("nonmatchings/savedata_utility_100_4220", D_00024DB0);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_4220", D_00024DB4);
 
@@ -1180,7 +1372,33 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_100_4220", func_00005F30);
+namespace vsh { void FormatFreeSize_KB(wchar_t *, int, unsigned int); }
+/* show (or clear) the free space of the memory stick */
+void func_00005F30(paf::PhWidget *w, SuPageCtx *ctx, bool show) {
+    if (w == 0 || ctx == 0) {
+        return;
+    }
+    const char *name = (const char *) func_00013CDC(ctx->keyTable, 8);
+    if (name == 0) {
+        return;
+    }
+    paf::PhWidget *child = w->FindChild(name, 0);
+    if (child == 0) {
+        return;
+    }
+    if (!show) {
+        WStr4528 s((const u16 *) 0);
+        child->vfuncB0(&s, 0);
+    } else {
+        WStr4528 s((const u16 *) scePaf_BB3CBD19((s32) ctx->host->GetView24(), (M2C_UNK *) "msgshare_info_space", -1));
+        u16 size[0x10];
+        s32 n = __builtin_allegrex_max(ctx->unk24->unk10 - 2, 0);
+        vsh::FormatFreeSize_KB((wchar_t *) size, 0x10, (u32) (n * ((u32) (ctx->unk24->unk18 * ctx->unk24->unk0C) >> 7)) >> 3);
+        s.s.Append((const u16 *) L" ", sce_paf_private_wcslen((s32) L" "));
+        s.s.Append(size, sce_paf_private_wcslen((s32) size));
+        child->vfuncB0(&s, 0);
+    }
+}
 #endif
 
 #if FW_VERSION < 250
@@ -1215,5 +1433,11 @@ template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef() {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/savedata_utility_100_4220", D_00021804);
+#elif FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/savedata_utility_100_4220", D_000217F4);
+#endif
+
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_4220", D_0001F6D0);
 #endif

@@ -177,21 +177,31 @@ void paf::PhAppearXmItem::SetDefaultLabelColor(vec4 const& v) {
     D_001A7CC0 = v;
 }
 
-#if FW_VERSION >= 150
 #if FW_VERSION >= 200
 INCLUDE_RODATA("nonmatchings/paf_106DCC", D_0019C1F8);
 
 INCLUDE_RODATA("nonmatchings/paf_106DCC", D_0019C290);
 #endif
-#else
+
+#if FW_VERSION <= 152
 extern "C" {
+#if FW_VERSION >= 150
+void func_000765C0(void *, void *, s32);
+#else
 void func_00074818(void *, void *, s32);
+#endif
 void func_000C24C8(void *, void *);
 }
 
 vec4 operator+(const vec4 &, const vec4 &);
 vec4 operator*(const vec4 &, const vec4 &);
 void xmitem_init_108C54(void *, s32);
+
+#if FW_VERSION >= 150
+#define SHADOW_RGB 0.9f
+#else
+#define SHADOW_RGB 0.5f
+#endif
 
 static inline vec4 mkv_106F7C(float a, float b, float c, float d) {
     vec4 v;
@@ -227,9 +237,17 @@ struct PhSText_106F7C {
     float f130;
     u8 p134[0x148 - 0x134];
     float f148;
+#if FW_VERSION >= 150
+    u8 p14C[0x1A0 - 0x14C];
+#else
     u8 p14C[0x190 - 0x14C];
+#endif
     static void *operator new(u32 sz) { return (void *)(s32)::operator new(sz); }
+#if FW_VERSION >= 150
+    PhSText_106F7C(void *sr, s32 a) { func_000765C0(this, sr, a); }
+#else
     PhSText_106F7C(void *sr, s32 a) { func_00074818(this, sr, a); }
+#endif
 };
 
 struct PhSPrim_106F7C {
@@ -244,7 +262,7 @@ struct PhSPrim_106F7C {
     u8 p50[0xC0 - 0x50];
     PhSPrim_106F7C(void *sr) { new ((void *)(this)) paf::PhSPrim(*(paf::PhSRender *)(sr)); }
     void SetStyle(s32 k, const vec4 &v) { ((paf::PhSPrim *)(this))->SetStyle(k, *(const vec4 *)(&v)); }
-    void SetStyleI(s32 k, s32 v) { func_00069170((s32)this, k, v); }
+    void SetStyleI(s32 k, s32 v) { ((paf::PhSPrim *)(this))->SetStyle((int) k, (int) v); }
 };
 
 struct PhSPrimExt_106F7C {
@@ -301,7 +319,7 @@ struct PhAppearXmItem_Ctor : public PhAppear_106F7C {
     void *pD50_1;
     PhSPrim_106F7C *pD50_2, *pD50_3, *pD50_4;
     void *pD50_5, *pD50_6, *pD50_7;
-    u8 pD70[0x7C0];
+    u8 pD70[0x7C0 + XMAPP_150_P10];
     bool f1530;
     u8 pad1531[3];
     s32 f1534;
@@ -368,7 +386,7 @@ PhAppearXmItem_Ctor::PhAppearXmItem_Ctor(void *own)
       f15E0(40.0f, 40.0f, 0.0f, 1.0f),
       f15F0(1.0f, 1.0f, 1.0f, 1.0f)
 {
-    sce_paf_private_memset(pD70, 0, 0x7C0);
+    sce_paf_private_memset(pD70, 0, sizeof(pD70));
     p1C0.SetStyle(0x12, mkv_106F7C(17.0f, 17.0f, 0.0f, 1.0f));
     p1C0.SetStyle(0x10, f15C0);
     set_vec4_106F7C(p1C0.f40, 1.0f, 1.0f, 1.0f, 0.0f);
@@ -376,17 +394,20 @@ PhAppearXmItem_Ctor::PhAppearXmItem_Ctor(void *own)
     p750.SetStyle(0x10, p1C0.f20 + mkv_106F7C(2.0f, -2.0f, 0.0f, 1.0f));
     p750.f40 = p1C0.f40;
     p2C0.SetStyle(0x10, p20.f20 + f15B0);
-    p2C0.f40 = p20.f40 * mkv_106F7C(0.5f, 0.5f, 0.5f, 1.0f);
+    p2C0.f40 = p20.f40 * mkv_106F7C(SHADOW_RGB, SHADOW_RGB, SHADOW_RGB, 1.0f);
     p8D0.SetStyle(0x10, p20.f20);
     p8D0.f10 = 0;
     p680.SetStyle(0x10, pF0.f20 + f15B0);
-    p680.f40 = pF0.f40 * mkv_106F7C(0.5f, 0.5f, 0.5f, 1.0f);
+    p680.f40 = pF0.f40 * mkv_106F7C(SHADOW_RGB, SHADOW_RGB, SHADOW_RGB, 1.0f);
     if (p280) {
         ((s32 (*)(void *, s32, float))func_000CE8C4)(p280, 0x1B, 8.19f);
         ((s32 (*)(void *, s32, const void *))func_000CE9D0)(p280, 0x25, &D_001A7CC0);
         ((s32 (*)(void *, s32, const void *))func_000CE9D0)(p280, 0x26, &D_001A7CC0);
         ((s32 (*)(void *, s32, s32))func_000CE7E4)(p280, 0x24, 1);
         ((s32 (*)(void *, s32, s32))func_000CE7E4)(p280, 0xF, 0x20);
+#if FW_VERSION >= 150
+        ((s32 (*)(void *, s32, float))func_000CE8C4)(p280, 0x20, 1.0f);
+#endif
         ((s32 (*)(void *, s32, s32))func_000CE7E4)(p280, 0x22, 1);
         ((s32 (*)(void *, s32, s32))func_000CE7E4)(p280, 0xE, 0x41);
     }
@@ -425,7 +446,7 @@ PhAppearXmItem_Ctor::PhAppearXmItem_Ctor(void *own)
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_00106F7C);
 
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010770C);
@@ -561,7 +582,7 @@ struct Obj_108C54 {
 extern "C" void func_0010A514(void *, s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void Obj_108C54::Draw1(s32) {
     float one = 1.0f;
     this->f1548 = 2;
@@ -575,7 +596,11 @@ void Obj_108C54::Draw1(s32) {
         ((void (*)(void *, s32, const vec4 &))func_000CE9D0)(this->p280, 0x12, v);
     }
     if (this->p284 != 0) {
+#if FW_VERSION >= 150
+        vec4 v(336.0f, 0.0f, 0.0f, one);
+#else
         vec4 v(331.0f, 0.0f, 0.0f, one);
+#endif
         ((void (*)(void *, s32, const vec4 &))func_000CE9D0)(this->p284, 0x12, v);
     }
     func_0010A514(this, this->f1548 | this->f154C);
@@ -583,8 +608,10 @@ void Obj_108C54::Draw1(s32) {
     func_000C2580((s32)this->s2C0, 0x19, 0);
     func_000C2580((s32)this->s8D0, 0x19, this->f153C);
     this->bFC = 0;
+#if FW_VERSION == 100
     this->b1CC = 0;
     this->b75C = 0;
+#endif
     if (this->p288 != 0) {
         this->p288->bC = 0;
     }
@@ -1268,7 +1295,7 @@ INCLUDE_ASM("nonmatchings/paf_106DCC", func_00109E9C);
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010A1B8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void Obj_108C54::Draw3(s32) {
     float one = 1.0f;
     this->f1548 = 2;
@@ -1282,7 +1309,11 @@ void Obj_108C54::Draw3(s32) {
         ((void (*)(void *, s32, const vec4 &))func_000CE9D0)(this->p280, 0x12, v);
     }
     if (this->p284 != 0) {
+#if FW_VERSION >= 150
+        vec4 v(322.0f, 0.0f, 0.0f, one);
+#else
         vec4 v(317.0f, 0.0f, 0.0f, one);
+#endif
         ((void (*)(void *, s32, const vec4 &))func_000CE9D0)(this->p284, 0x12, v);
     }
     func_0010A514(this, this->f1548 | this->f154C);
@@ -1291,15 +1322,19 @@ void Obj_108C54::Draw3(s32) {
     func_000C2580((s32)this->s8D0, 0x19, this->f153C);
     this->bFC = 0;
     this->b68C = 0;
+#if FW_VERSION == 100
     this->b1CC = 0;
     this->b75C = 0;
+#endif
     if (this->p288 != 0) {
         this->p288->bC = 0;
     }
 }
 #else
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010A3C8);
+#endif
 
+#if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_0010A514);
 
 #if FW_VERSION >= 200
@@ -5127,7 +5162,9 @@ struct Appear_B4B34 {
 };
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
+vec4 operator*(vec4 const &, vec4 const &);
+
 void Appear_B4B34::Update() {
     Widget_B4B34 *w = this->widget;
     if (w == 0) {
@@ -5185,16 +5222,10 @@ void Appear_B4B34::Update() {
     if (__builtin_expect(this->f288 != 0, 0)) {
         this->f288->v08(this->widget, col);
         if (this->widget->f33C != 0) {
-            vec4 v10, v20, v30;
+            vec4 v10;
             ((s32 (*)(void *, s32, vec4 *))func_000CE5EC)(this->f288, 0x25, &v10);
-            paf::PhWidget *sub = this->widget->f33C;
-            func_000BF5DC(&v30, &v10, &this->f15A0);
-            func_000BF5DC(&v20, &v30, this->f1534 == 1 ? &this->f1580 : &this->f1590);
-            sub->vfunc50(v20);
-            sub->KillTimerCB(0x1000002);
-            sub = this->widget->f33C;
-            sub->vfunc54(this->f288->f10, true);
-            sub->KillTimerCB(0x1000003);
+            this->widget->f33C->SetColor(v10 * this->f15A0 * (this->f1534 == 1 ? this->f1580 : this->f1590));
+            this->widget->f33C->SetVisible(1, this->f288->f10);
         }
     }
     this->fC90.Render(this->widget, col);
@@ -5204,7 +5235,7 @@ void Appear_B4B34::Update() {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_106DCC", func_000B4B34);
 #endif
 

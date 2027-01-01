@@ -383,7 +383,6 @@ s32 Self5563C::ReleaseCodec() {
 }
 #endif
 
-
 #if FW_VERSION < 201
 s32 Decoder_55708::Method_55708(AudioBuf_55708 *inBuf, AudioBuf_55708 *outBuf) {
     if (inBuf == 0 || outBuf == 0) return 0xF1;
@@ -540,7 +539,6 @@ s32 Mu55A44::ReleaseCodec() {
     return 0;
 }
 #endif
-
 
 #if FW_VERSION < 201
 s32 Decoder_55708::Method_55B24(AudioBuf_55708 *inBuf, AudioBuf_55708 *outBuf) {

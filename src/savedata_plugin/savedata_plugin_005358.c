@@ -424,7 +424,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000221AC);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000221BC);
 
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022368);
+INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022378_v150);
 #endif
 
 #if FW_VERSION == 150

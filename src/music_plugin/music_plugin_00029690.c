@@ -38,7 +38,6 @@ extern "C" void func_00029690(MusicStreamState *st) {
 }
 #endif
 
-
 #if FW_VERSION < 201
 extern "C" {
 extern char D_0005DA70[];

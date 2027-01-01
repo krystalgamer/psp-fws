@@ -1061,3 +1061,4 @@ _ZN14Class_00022488C2Ev = 0x0000A1A0; // type:func
 D_00021CB4 = 0x00023150; // size:0x4
 dtors_end_v152 = 0x00021A70;
 _ZN14Class_00021340D2Ev = 0x000126DC; // type:func
+D_00022378_v150 = 0x00022368; // rom:0x223E8

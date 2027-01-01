@@ -696,7 +696,7 @@ struct BufData_3F0E8 {
 struct Img_3F0E8 : JpegDec_3F0E8 { s32 Method(BufInfo_3F0E8 *bufInfo, s32 a2, paf::ImageExtent *attr, s32 cancelCb_, void *cancelArg); };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 Img_3F0E8::Method(BufInfo_3F0E8 *bufInfo, s32 a2, paf::ImageExtent *attr, s32 cancelCb_, void *cancelArg) {
     bool (*cancelCb)(void *) = (bool (*)(void *))cancelCb_;
     func_00037D88(1);
@@ -736,11 +736,18 @@ s32 Img_3F0E8::Method(BufInfo_3F0E8 *bufInfo, s32 a2, paf::ImageExtent *attr, s3
             func_00044724(&this->err4, rowbuf, 1);
             src = rowbuf[0];
             for (x = 0; x < row_stride; x += 3) {
+#if FW_VERSION >= 150
+                *dst++ = *src++;
+                *dst++ = *src++;
+                *dst++ = *src++;
+                *dst++ = 0xFF;
+#else
                 *dst++ = src[0];
                 *dst++ = src[1];
                 *dst++ = src[2];
                 *dst++ = 0xFF;
                 src += 3;
+#endif
             }
             dst += pad;
         }
@@ -1084,8 +1091,6 @@ struct JpegInfo_50924 {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003F0E8);
-
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003F4E4);
 
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_00040B28);

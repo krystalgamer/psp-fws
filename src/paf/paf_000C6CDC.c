@@ -2319,7 +2319,104 @@ s32 AtokEvQueue_100::Pop(s32 *out) {
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_001248A0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" {
+struct AtokEngine_150;
+s32 func_000CD764(struct AtokEngine_150 *engine);
+void func_000CDD28();
+void func_000CDDCC();
+void func_000CDF5C();
+void func_001252D0();
+void func_0012549C();
+void func_00124DD0();
+}
+struct Ops_CD5E0 {
+    s32 f00;
+    void *f04;
+    void *f08;
+    void *f0C;
+    void *f10;
+    void *f14;
+    void *f18;
+    void *f1C;
+    void *f20;
+    void *f24;
+    void *f28;
+    void *f2C;
+    void *f30;
+    void *f34;
+    void *f38;
+    void *f3C;
+    void *f40;
+    void *f44;
+    void *f48;
+    void *f4C;
+    void *f50;
+    void *f54;
+    void *f58;
+    void *f5C;
+    void *f60;
+    void *f64;
+    void *f68;
+    void *f6C;
+    void *f70;
+    void *f74;
+    void *f78;
+    void *f7C;
+    void *f80;
+    void *f84;
+    void *f88;
+    void *f8C;
+};
+struct Ctx_CD5E0 {
+    u8 pad0[0xDBC];
+    s32 unkDBC;
+    s32 unkDC0;
+};
+extern "C" s32 func_000CD5E0(Ctx_CD5E0 *ctx, Ops_CD5E0 *ops) {
+    ops->f0C = (void *)func_000CD764;
+    ops->f10 = (void *)func_000CD848;
+    ops->f1C = (void *)func_00124BD8;
+    ops->f20 = (void *)func_000CD978;
+    ops->f24 = (void *)func_00124CD8;
+    ops->f28 = (void *)func_00124CE0;
+    ops->f2C = (void *)func_00124D28;
+    ops->f30 = (void *)func_00124D70;
+    ops->f34 = (void *)func_00124DA0;
+    ops->f38 = (void *)func_00124F0C;
+    ops->f3C = (void *)func_00124F14;
+    ops->f40 = (void *)func_00124F1C;
+    ops->f44 = (void *)func_00124F24;
+    ops->f48 = (void *)func_000CDC00;
+    ops->f4C = (void *)func_00124F34;
+    ops->f50 = (void *)func_00124F64;
+    ops->f54 = (void *)func_00124F94;
+    ops->f58 = (void *)func_00124FC4;
+    ops->f5C = (void *)func_000CDD28;
+    ops->f64 = (void *)func_000CDDCC;
+    ops->f60 = (void *)func_000CDF5C;
+    ops->f68 = (void *)func_001252D0;
+    ops->f6C = (void *)func_0012549C;
+    ops->f70 = (void *)func_00124FF4;
+    ops->f74 = (void *)func_00125024;
+    ops->f04 = 0;
+    ops->f08 = 0;
+    ops->f80 = 0;
+    ops->f84 = 0;
+    ops->f88 = 0;
+    ops->f8C = 0;
+    ops->f14 = (void *)func_000CD8B4;
+    ops->f18 = (void *)func_000CD8B4;
+    ops->f78 = (void *)func_00124DD0;
+    ops->f7C = (void *)func_00124EB8;
+    ops->f00 = 1;
+    ctx->unkDBC = 0;
+    ctx->unkDC0 = 0;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_000C6CDC", func_000CD5E0);
 #endif
 

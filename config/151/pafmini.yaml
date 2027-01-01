@@ -178,6 +178,7 @@ segments:
       - [0xDEC94, c, pafmini_151_libgu]
       - [0xE2B80, c, pafmini_151_libgum]
       - [0xE42A0, c, pafmini_0E4220]
+      - [0xE5DD8, asm, pafmini_151_after_pafmini_0E4220]
       - [0xE5DE0, c, pafmini_100_sha1]
       - [0xE627C, asm, pafmini_151_after_pafmini_100_sha1]
       - [0xE6280, c, pafmini_crtend]

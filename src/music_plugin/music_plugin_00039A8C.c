@@ -188,7 +188,6 @@ struct Obj39DD0 {
     s32 Method_39DD0();
 };
 
-
 static inline bool IsUmdRoot39DD0(Root39DD0 *node) {
     return node->f58 == 0x80;
 }
@@ -1270,15 +1269,14 @@ extern "C" s32 func_0003B014(Path3B014 *obj) {
             res = reader.GetU16(0x34E);
         }
         reader.Close();
-        if (res != 0) {
-            return res;
-        }
     }
-    const char *p2 = (obj->u10 != NULL) ? obj->u10 : obj->u14;
-    Class_0005CFA0 f((s32) p2);
-    const char *name = f.GetName();
-    if (name != NULL && sce_paf_private_strncmp((s32) name, (s32) "A3D", 3) == 0) {
-        res = sce_paf_private_strtol((s32) (name + 3), 0, 16);
+    if (res == 0) {
+        const char *p2 = (obj->u10 != NULL) ? obj->u10 : obj->u14;
+        Class_0005CFA0 f((s32) p2);
+        const char *name = f.GetName();
+        if (name != NULL && sce_paf_private_strncmp((s32) name, (s32) "A3D", 3) == 0) {
+            res = sce_paf_private_strtol((s32) (name + 3), 0, 16);
+        }
     }
     return res;
 }
@@ -1327,7 +1325,7 @@ extern "C" void *func_0003AEB0(u8 *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003AF1C);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0003B014(Path3B014 *obj) {
     s32 res = 0;
     Class_0005F7C8 reader;
@@ -1337,22 +1335,17 @@ extern "C" s32 func_0003B014(Path3B014 *obj) {
             res = reader.GetU16(0x34E);
         }
         reader.Close();
-        if (res != 0) {
-            return res;
-        }
     }
-    const char *p2 = (obj->u10 != NULL) ? obj->u10 : obj->u14;
-    Class_0005CFA0 f((s32) p2);
-    const char *name = f.GetName();
-    if (name != NULL && sce_paf_private_strncmp((s32) name, (s32) "A3D", 3) == 0) {
-        res = sce_paf_private_strtol((s32) (name + 3), 0, 16);
+    if (res == 0) {
+        const char *p2 = (obj->u10 != NULL) ? obj->u10 : obj->u14;
+        Class_0005CFA0 f((s32) p2);
+        const char *name = f.GetName();
+        if (name != NULL && sce_paf_private_strncmp((s32) name, (s32) "A3D", 3) == 0) {
+            res = sce_paf_private_strtol((s32) (name + 3), 0, 16);
+        }
     }
     return res;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003DC28);
 #endif
 
 #if FW_VERSION < 201
@@ -1418,6 +1411,6 @@ Class_0005F600::~Class_0005F600() {
 extern "C" const u32 D_0005F580_vtbl_hdr[3] = { 0, 0, 0 };
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" const u32 D_0005F580_vtbl_hdr[2] = { 0, 0 };
 #endif

@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* compiler[151,152]: 1.8.3 */
 /* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[151]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
@@ -508,7 +509,7 @@ void PhNumSpin100::SetColor(const vec4 &col) {
     }
 }
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 struct Str_91600 {
     u16 *ptr;
     u32 len;
@@ -541,8 +542,16 @@ struct AppearDigit_91600 {
         owned = (st == 0);
     }
 };
+#if FW_VERSION == 151
+extern "C" const u16 *D_000FA9A4[10];
+#define NUMSPIN_DIGITS D_000FA9A4
+#elif FW_VERSION == 152
+extern "C" const u16 *D_000FC764[10];
+#define NUMSPIN_DIGITS D_000FC764
+#else
 extern "C" const u16 *D_000FC724[10];
 #define NUMSPIN_DIGITS D_000FC724
+#endif
 extern "C" int func_000698E4(paf::PhNumSpin *, int, int, bool);
 extern "C" void func_0006998C(paf::PhNumSpin *);
 

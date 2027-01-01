@@ -448,8 +448,58 @@ err:
 extern "C" s32 PAF_Resource_ResolveRefString(s32, const u8 *, s32, u16 *, void **, long *);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
+#if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", PAF_Resource_ResolveRefString);
+#endif
+
+#if FW_VERSION == 151 || FW_VERSION == 152
+struct __attribute__((packed)) StrRef_RRS {
+    u16 type;
+    u16 unk2;
+    u32 index;
+};
+struct __attribute__((packed)) StrEntry_RRS {
+    u32 len;
+    u32 off;
+    u32 unk8;
+};
+struct __attribute__((packed)) StrTable_RRS {
+    u16 unk0;
+    u16 encoding;
+    u8 unk4[8];
+    StrEntry_RRS entries[1];
+};
+extern "C" s32 PAF_Resource_ResolveRefString(s32 res, const u8 *node, s32 lang, u16 *outType, void **outPtr, long *outLen) {
+    s32 r = -0x6B;
+    if (node == 0) goto err;
+    {
+        u32 type = mk2(node[0], node[1]);
+        if (type == 0xFFFF) { r = -0x6C; goto err; }
+        if (type != 0x401) { r = -0x72; goto err; }
+        StrTable_RRS *tbl;
+        r = func_00040670(res, (u16)lang, (u8 **) &tbl);
+        if (r != 0) goto err;
+        s32 base = RES_GET_BASE(res, 0xF001);
+        const StrEntry_RRS *e = &tbl->entries[((const StrRef_RRS *) node)->index];
+        u32 off = e->off;
+        void *ptr = (void *) (base + off);
+        if (off == 0xFFFFFFFF) {
+            *outPtr = 0;
+            *outLen = 0;
+            *outType = 0;
+        } else {
+            *outLen = e->len;
+            *outPtr = ptr;
+            *outType = tbl->encoding;
+        }
+        return 0;
+    }
+err:
+    *outType = 0;
+    *outPtr = 0;
+    *outLen = 0;
+    return r;
+}
 #endif
 
 #if FW_VERSION < 200
@@ -610,7 +660,16 @@ struct Obj4051C {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150
+/* compares the first character before calling strcmp */
+#define MAY_MATCH(a, b) ((a) && (b) && *(a) == *(b))
+#else
+#define MAY_MATCH(a, b) 1
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0004051C);
+#elif FW_VERSION < 200
 s32 Obj4051C::Fn_0004051C(const char *name, s32 tableId, s32 out_node_, s32 out_data_) {
     void **out_node = (void **)out_node_;
     void **out_data = (void **)out_data_;
@@ -635,6 +694,23 @@ s32 Obj4051C::Fn_0004051C(const char *name, s32 tableId, s32 out_node_, s32 out_
         Hdr4051C *hdr = (Hdr4051C *)(base + 0x10);
         u8 *strtbl = base + hdr->str_off;
         cur = (Node4051C *)tbl;
+#if FW_VERSION >= 151
+        if (((s32 (*)(void *, const char *, u8 *, void *, u32))func_0003594C)(this, name, strtbl, &cur, tableId) == 0) {
+            goto found;
+        }
+        for (;;) {
+            const char *s = (const char *)(strtbl + cur->name_off);
+            if (MAY_MATCH(name, s) && ((s32 (*)(const char *, const char *))sce_paf_private_strcmp)(name, s) == 0) {
+                goto found;
+            }
+            u32 next = cur->next_off;
+            if (next == 0) {
+                goto not_found;
+            }
+            cur = (Node4051C *)((u8 *)cur + next);
+        }
+    found:
+#else
         if (((s32 (*)(void *, const char *, u8 *, void *, u32))func_0003594C)(this, name, strtbl, &cur, tableId) != 0) {
             for (;;) {
                 if (((s32 (*)(const char *, const char *))sce_paf_private_strcmp)((const char *)(strtbl + cur->name_off), name) == 0) {
@@ -647,6 +723,7 @@ s32 Obj4051C::Fn_0004051C(const char *name, s32 tableId, s32 out_node_, s32 out_
                 cur = (Node4051C *)((u8 *)cur + next);
             }
         }
+#endif
         if (out_node != 0) {
             *out_node = cur;
         }
@@ -669,10 +746,6 @@ struct Node_40670 {
     u8 pad0C[8];
     u32 next14;
 } __attribute__((packed));
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_0004051C);
 #endif
 
 #if FW_VERSION < 200
@@ -869,10 +942,11 @@ struct ResNode_3594C {
 } __attribute__((packed));
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_0003594C(ResObj_3594C *a0, char *a1, u8 *strtab, ResNode_3594C **out, u32 tag) {
     u32 *htbl;
     u32 hcap;
+    const char *name;
     u32 i;
     func_00035744((u8 **)a0, tag, (u8 **)&htbl, &hcap);
     u32 h = func_00040B2C(a1, hcap);
@@ -881,7 +955,8 @@ extern "C" s32 func_0003594C(ResObj_3594C *a0, char *a1, u8 *strtab, ResNode_359
         return -0x69;
     }
     ResNode_3594C *node = (ResNode_3594C *)(a0->base + off);
-    if (sce_paf_private_strcmp((s32)a1, (s32)(strtab + node->name_off)) == 0) {
+    name = (const char *) (strtab + node->name_off);
+    if (MAY_MATCH(a1, name) && ((s32 (*)(const char *, const char *))sce_paf_private_strcmp)(a1, name) == 0) {
     found:
         *out = node;
         return 0;
@@ -892,7 +967,8 @@ extern "C" s32 func_0003594C(ResObj_3594C *a0, char *a1, u8 *strtab, ResNode_359
             return -0x69;
         }
         node = (ResNode_3594C *)(a0->base + o);
-        if (sce_paf_private_strcmp((s32)a1, (s32)(strtab + node->name_off)) == 0) {
+        name = (const char *) (strtab + node->name_off);
+        if (MAY_MATCH(a1, name) && ((s32 (*)(const char *, const char *))sce_paf_private_strcmp)(a1, name) == 0) {
             goto found;
         }
     }
@@ -903,7 +979,8 @@ extern "C" s32 func_0003594C(ResObj_3594C *a0, char *a1, u8 *strtab, ResNode_359
                 return -0x69;
             }
             node = (ResNode_3594C *)(a0->base + o);
-            if (sce_paf_private_strcmp((s32)a1, (s32)(strtab + node->name_off)) == 0) {
+            name = (const char *) (strtab + node->name_off);
+            if (MAY_MATCH(a1, name) && ((s32 (*)(const char *, const char *))sce_paf_private_strcmp)(a1, name) == 0) {
                 goto found;
             }
         }
@@ -918,24 +995,39 @@ struct ResEntry_35B2C {
 } __attribute__((packed));
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+struct ResVersion_35B2C {
+    u8 unk0[4];
+    u32 version;
+} __attribute__((packed));
+
 extern "C" s32 func_00035B2C(ResObj_3594C *a0, s32 a1, char *a2, u8 *strtab, ResEntry_35B2C **out) {
     u32 *htbl;
     u32 hcap;
+    const char *name;
     u32 i;
+#if FW_VERSION >= 150
+    u32 buckets = ((ResVersion_35B2C *) a0->base)->version <= 0x70 ? 2 : 12;
+#else
+    const u32 buckets = 2;
+#endif
     func_00035744((u8 **)a0, 0x300, (u8 **)&htbl, &hcap);
-    u32 half = hcap >> 1;
-    u32 base_idx = half * a1;
-    u32 h = func_00040B2C(a2, half);
-    h += base_idx;
-    u32 off = htbl[h];
     ResEntry_35B2C *entry;
-    u32 end;
+    u32 end, half, base_idx, h, off;
+    if (buckets == 0) {
+        goto not_found;
+    }
+    half = hcap / buckets;
+    base_idx = half * a1;
+    h = func_00040B2C(a2, half);
+    h += base_idx;
+    off = htbl[h];
     if (off == 0) {
         goto not_found;
     }
     entry = (ResEntry_35B2C *)(a0->base + off);
-    if (sce_paf_private_strcmp((s32)a2, (s32)(strtab + entry->name_off)) == 0) {
+    name = (const char *) (strtab + entry->name_off);
+    if (MAY_MATCH(a2, name) && ((s32 (*)(const char *, const char *))sce_paf_private_strcmp)(a2, name) == 0) {
     found:
         *out = entry;
         return 0;
@@ -947,7 +1039,8 @@ extern "C" s32 func_00035B2C(ResObj_3594C *a0, s32 a1, char *a2, u8 *strtab, Res
             goto not_found;
         }
         entry = (ResEntry_35B2C *)(a0->base + o);
-        if (sce_paf_private_strcmp((s32)a2, (s32)(strtab + entry->name_off)) == 0) {
+        name = (const char *) (strtab + entry->name_off);
+        if (MAY_MATCH(a2, name) && ((s32 (*)(const char *, const char *))sce_paf_private_strcmp)(a2, name) == 0) {
             goto found;
         }
     }
@@ -958,7 +1051,8 @@ extern "C" s32 func_00035B2C(ResObj_3594C *a0, s32 a1, char *a2, u8 *strtab, Res
                 goto not_found;
             }
             entry = (ResEntry_35B2C *)(a0->base + o);
-            if (sce_paf_private_strcmp((s32)a2, (s32)(strtab + entry->name_off)) == 0) {
+            name = (const char *) (strtab + entry->name_off);
+            if (MAY_MATCH(a2, name) && ((s32 (*)(const char *, const char *))sce_paf_private_strcmp)(a2, name) == 0) {
                 goto found;
             }
         }
@@ -971,18 +1065,6 @@ not_found:
 #if FW_VERSION < 200
 struct H_35D24 { u32 f00, f04, f08; void *f0C; };
 extern "C" s32 func_00035F3C(void *, u32, u32, void **, u32 *, u32 *, u32 *);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_000364B0);
-
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00035B2C);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_000364B0);
-
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00035B2C);
 #endif
 
 #if FW_VERSION < 200

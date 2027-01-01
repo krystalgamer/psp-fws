@@ -785,7 +785,7 @@ extern "C" {
     void func_0001AFE4(PushArr *, const PushArr *);
     void func_00042010(MusicMainObj *, s32, s32);
 #elif FW_VERSION == 152
-    s32 func_0003DC28(void *);
+    s32 func_0003B014(void *);
     void func_00041044(MusicMainObj *, s32, s32);
     s32 func_0004106C(void *, s32, s32);
     void func_0001AFE4(PushArr *, const PushArr *);
@@ -1323,7 +1323,7 @@ extern "C" s32 func_00040E78(struct Obj3DBC0_150 *obj, struct Item3DBC0_150 *tar
                 Pair3DBC0_150 pair;
                 pair.p = found->GetPath();
                 pair.zero = 0;
-                s32 id = func_0003DC28(found);
+                s32 id = func_0003B014(found);
                 s32 err = ((s32 (*)(void *, s32 *, s32)) func_00041044)(obj, &id, 1);
                 if (err < 0) {
                     ret = err;
@@ -1896,7 +1896,6 @@ extern "C" {
 #endif
 }
 
-
 struct Item3D2C8_150 {
     virtual void v0();
     virtual void release();
@@ -1933,7 +1932,6 @@ struct Obj3D2C8_150 {
     Vec3D2C8_150 vec;
     s32 Method_3D2C8(Item3D2C8_150 *target);
 };
-
 
 struct Item3DBC0_150 {
     void **vt;
@@ -2095,13 +2093,11 @@ struct S_3DDC0;
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-
 extern "C" void func_00033734(void *, void *, const void *, const void *);
 
 typedef Iter3D2C8 (*Erase3D2C8Fn)(void *, Iter3D2C8, Iter3D2C8);
 
 struct Obj3DA10;
-
 
 struct Item3DBC0 {
     void **vt;
@@ -2166,7 +2162,6 @@ struct Path_3DDC0 {
 };
 #endif
 
-
 #if FW_VERSION == 103
 extern "C" s32 func_0003B014(void *);
 
@@ -2175,7 +2170,6 @@ extern "C" s32 func_0003DDC0(S_3DDC0 *, s32, s32);
 extern "C" s32 func_0002185C(void *);
 
 extern "C" s32 func_00034608(const char *);
-
 
 struct Item3DBC0 {
     void **vt;
@@ -2443,7 +2437,7 @@ s32 Obj3E628_150::Method_3E628(Item3E628_150 *target, u8 flag) {
                 return (s32)0x80040002;
             }
         }
-        s32 id = func_0003DC28(found);
+        s32 id = func_0003B014(found);
         err = ((s32 (*)(void *, s32, s32))func_00041B5C)(this, (s32)&id, 1);
         if (__builtin_expect(err < 0, 0)) {
             return err;
