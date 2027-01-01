@@ -1019,6 +1019,7 @@ struct Self21B78 {
     paf::PhWidget *w20;
 };
 
+#if FW_VERSION == 100
 class PhSlideView0 {
 public:
     virtual void v0(void *);
@@ -1039,6 +1040,36 @@ public:
     s32 unk14;
     PhSlideView1(paf::PhWidget *w_, s32 idx_) : unk4(0), unk8(0), w(w_), idx(idx_), unk14(0) {}
 };
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* The views an item (Item21B78) is shown with, for the item types 0 and 1. The vtables follow this
+   unit's float pool, which the linker script cannot place yet: they are data of photo_plugin_016DB4. */
+struct Item21B78;
+
+class PhSlideView1 {
+public:
+    virtual void Attach(Item21B78 *item_);
+    virtual void Detach();
+    Item21B78 *item;
+    s32 unk8;
+    paf::PhWidget *w;
+    s32 idx;
+    s32 unk14;
+    PhSlideView1(paf::PhWidget *w_, s32 idx_) : item(0), unk8(0), w(w_), idx(idx_), unk14(0) {}
+};
+
+class PhSlideView0 {
+public:
+    virtual void Attach(Item21B78 *item_);
+    virtual void Detach();
+    Item21B78 *item;
+    paf::PhWidget *w;
+    s32 idx;
+    s32 unk10;
+    PhSlideView0(paf::PhWidget *w_, s32 idx_) : item(0), w(w_), idx(idx_), unk10(0) {}
+};
+#endif
 
 extern "C" void func_00021B78(struct Self21B78 *obj, s32 idx) {
     if (obj->w20 == 0) return;
@@ -1919,8 +1950,13 @@ static inline void set_show_23A5C(paf::PhWidget *w, bool show) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00023A5C(paf::PhWidget *arg0, paf::PhTimer *arg1, s32 arg2, void *arg3) {
+#if FW_VERSION >= 103
+    if (D_00031B30 == NULL) {
+        return;
+    }
+#endif
     bool flag = (arg3 != NULL);
     paf::PhWidget *w1 = D_00031B30->FindWidget(D_00030E94);
     paf::PhWidget *w2 = D_00031B30->FindWidget(D_00030F0C);
@@ -1960,14 +1996,26 @@ extern "C" void func_00023A5C(paf::PhWidget *arg0, paf::PhTimer *arg1, s32 arg2,
     }
     if (arg0 != NULL) {
         vec4 p = arg0->GetPos(NULL, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+#if FW_VERSION >= 103
+        s32 mode = D_00031DE0 != NULL ? D_00031DE0->mode1C : 0;
+        float y = -300.0f;
+        switch (mode) {
+        case 1:
+            y = -118.0f;
+            break;
+        case 2:
+            y = -61.0f;
+            break;
+        }
+#endif
         float x = (D_000256E8 == 1) ? D_00024770.x : D_00024780.x;
+#if FW_VERSION >= 103
+        arg0->SetAnim(0x1000001, 150.0f, 150.0f, 0, vec4(x, y, p.z, 1.0f));
+#else
         arg0->SetAnim(0x1000001, 150.0f, 150.0f, 0, vec4(x, p.y, p.z, 1.0f));
+#endif
     }
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00023A5C);
 #endif
 
 #if FW_VERSION < 201
@@ -2784,37 +2832,19 @@ void func_00024C4C(struct Unk_func_00024C4C_0 *arg0, PhotoVt **arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00024C4C(struct Unk_func_00024C4C_0 *arg0, PhotoVt **arg1) {
-    s32 temp_v0;
-
-    if (((s32 (*)(PhotoVt **))(*arg1)->fn0C)(arg1) == 0) {
-        temp_v0 = arg0->unk10;
-        arg0->unk4 = (void **) arg1;
-        if (temp_v0 != 0) {
-            func_00027044(temp_v0);
-            arg0->unk10 = 0;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void PhSlideView0::Attach(Item21B78 *item_) {
+    if (item_->v10() == 0) {
+        item = item_;
+        if (unk10 != 0) {
+            func_00027044(unk10);
+            unk10 = 0;
         }
-        func_00024CFC(arg0);
+        func_00024CFC(this);
     }
 }
 #endif
 
-#if FW_VERSION == 103
-void func_00024C4C(struct Unk_func_00024C4C_0 *arg0, PhotoVt **arg1) {
-    s32 temp_v0;
-
-    if (((s32 (*)(PhotoVt **))(*arg1)->fn10)(arg1) == 0) {
-        temp_v0 = arg0->unk10;
-        arg0->unk4 = (void **) arg1;
-        if (temp_v0 != 0) {
-            func_00027044(temp_v0);
-            arg0->unk10 = 0;
-        }
-        func_00024CFC(arg0);
-    }
-}
-#endif
 
 #if FW_VERSION == 100
 void func_00024CB8(struct Unk_func_00024CB8_0 *arg0) {
@@ -2829,19 +2859,17 @@ void func_00024CB8(struct Unk_func_00024CB8_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00024CB8(struct Unk_func_00024CB8_0 *arg0) {
-    s32 temp_v0;
-
 #if FW_VERSION < 150
-    func_00004460((PhJobOwner *)arg0->unk4);
+#define DETACH_JOB_TYPE PhJobOwner
 #else
-    func_00004460((PhotoObj *)arg0->unk4);
+#define DETACH_JOB_TYPE PhotoObj
 #endif
-    temp_v0 = arg0->unk10;
-    if (temp_v0 != 0) {
-        func_00027044(temp_v0);
-        arg0->unk10 = 0;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void PhSlideView0::Detach() {
+    func_00004460((DETACH_JOB_TYPE *) item);
+    if (unk10 != 0) {
+        func_00027044(unk10);
+        unk10 = 0;
     }
 }
 #endif
@@ -3067,37 +3095,19 @@ void func_0002550C(struct Unk_func_0002550C_0 *arg0, PhotoVt **arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0002550C(struct Unk_func_0002550C_0 *arg0, PhotoVt **arg1) {
-    s32 temp_v0;
-
-    if (((s32 (*)(PhotoVt **))(*arg1)->fn0C)(arg1) == 1) {
-        temp_v0 = arg0->unk14;
-        arg0->unk4 = (void **) arg1;
-        if (temp_v0 != 0) {
-            func_00027044(temp_v0);
-            arg0->unk14 = 0;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void PhSlideView1::Attach(Item21B78 *item_) {
+    if (item_->v10() == 1) {
+        item = item_;
+        if (unk14 != 0) {
+            func_00027044(unk14);
+            unk14 = 0;
         }
-        func_000255C8(arg0, (void **) arg1);
+        func_000255C8(this, (void **) item_);
     }
 }
 #endif
 
-#if FW_VERSION == 103
-void func_0002550C(struct Unk_func_0002550C_0 *arg0, PhotoVt **arg1) {
-    s32 temp_v0;
-
-    if (((s32 (*)(PhotoVt **))(*arg1)->fn10)(arg1) == 1) {
-        temp_v0 = arg0->unk14;
-        arg0->unk4 = (void **) arg1;
-        if (temp_v0 != 0) {
-            func_00027044(temp_v0);
-            arg0->unk14 = 0;
-        }
-        func_000255C8(arg0, (void **) arg1);
-    }
-}
-#endif
 
 #if FW_VERSION == 100
 void func_00025584(struct Unk_func_00025584_0 *arg0) {
@@ -3112,19 +3122,17 @@ void func_00025584(struct Unk_func_00025584_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00025584(struct Unk_func_00025584_0 *arg0) {
-    s32 temp_v0;
-
-#if FW_VERSION >= 150
-    func_00005100((PhotoObj *)arg0->unk4);
+#if FW_VERSION < 150
+#define DETACH_DATA_TYPE Unk_func_00003DCC_0
 #else
-    func_00005100(arg0->unk4);
+#define DETACH_DATA_TYPE PhotoObj
 #endif
-    temp_v0 = arg0->unk14;
-    if (temp_v0 != 0) {
-        func_00027044(temp_v0);
-        arg0->unk14 = 0;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void PhSlideView1::Detach() {
+    func_00005100((DETACH_DATA_TYPE *) item);
+    if (unk14 != 0) {
+        func_00027044(unk14);
+        unk14 = 0;
     }
 }
 #endif
@@ -3389,7 +3397,7 @@ static inline void InitStr25F14(Str_0000389C *s, const char *p, const VAlloc &a 
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 M2C_UNK func_00025F14(s32 init, s32 prio) {
     if (prio == 0xFFFF && init == 1) {
         InitStr25F14(&D_00024740, D_00031318);
@@ -3425,6 +3433,7 @@ M2C_UNK func_00025F14(s32 init, s32 prio) {
         InitVec4(&D_000247E0, 0.0f, -170.0f, 0.0f, 1.0f);
         vec4 *base = D_00025620;
         vec4 *p = base;
+#if FW_VERSION == 100
         InitVec4(p, 0.20f, 0.78f, 0.84f, 0.80f);
         p++;
         InitVec4(p, 0.11f, 0.80f, 0.47f, 0.80f);
@@ -3449,6 +3458,32 @@ M2C_UNK func_00025F14(s32 init, s32 prio) {
         p++;
         InitVec4(p, 0.31f, 0.65f, 0.66f, 0.80f);
         p++;
+#else
+        InitVec4(p, 0.85f, 0.85f, 0.85f, 0.80f);
+        p++;
+        InitVec4(p, 0.92f, 0.92f, 0.22f, 0.80f);
+        p++;
+        InitVec4(p, 0.57f, 0.86f, 0.10f, 0.80f);
+        p++;
+        InitVec4(p, 0.96f, 0.45f, 0.60f, 0.80f);
+        p++;
+        InitVec4(p, 0.04f, 0.62f, 0.04f, 0.80f);
+        p++;
+        InitVec4(p, 0.65f, 0.45f, 0.94f, 0.80f);
+        p++;
+        InitVec4(p, 0.00f, 0.75f, 0.75f, 0.80f);
+        p++;
+        InitVec4(p, 0.09f, 0.40f, 0.73f, 0.80f);
+        p++;
+        InitVec4(p, 0.37f, 0.00f, 0.52f, 0.80f);
+        p++;
+        InitVec4(p, 0.93f, 0.69f, 0.09f, 0.80f);
+        p++;
+        InitVec4(p, 0.53f, 0.37f, 0.13f, 0.80f);
+        p++;
+        InitVec4(p, 0.98f, 0.10f, 0.09f, 0.80f);
+        p++;
+#endif
     }
     if (prio == 0xFFFF && init == 0) {
         D_00024740.~Str_0000389C();
@@ -3456,9 +3491,6 @@ M2C_UNK func_00025F14(s32 init, s32 prio) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00025F14);
-#endif
 
 #if FW_VERSION < 201
 void func_000262E4(void) {

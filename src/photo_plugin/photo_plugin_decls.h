@@ -4645,7 +4645,7 @@ void func_0000296C(void);
 void func_000029C4(paf::PhWidget *w);
 #endif
 void func_00002B54(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00002B70(s32 action);
 #else
 void func_00002B70(s32 action);
