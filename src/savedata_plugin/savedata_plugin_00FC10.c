@@ -157,48 +157,6 @@ void func_00010260(void *arg0) {
 
 /* header words of the vtable at D_00022560 */
 
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000216D0);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00021D78);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00022560_hdr);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00022690);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0000E924(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    ((SuStateObj *)arg0)->unk18 = arg4;
-    ((SpPageFlags *)arg0)->unk1C = 1;
-    func_0000E840((SuStateObj *) arg0, arg1, arg2, arg3, (s32) &func_0000E950, arg5, arg6, arg7);
-}
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00022560);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00022578);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000E950);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000226C4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000226C8);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000226CC);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000E9D0);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000EA70);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000ED90);
-#endif
-
 #if FW_VERSION < 201
 struct D894Extent {
     s32 w;
@@ -212,6 +170,9 @@ struct D894Buf {
 
 struct D894View {
     u8 pad0[0x1B4];
+#if FW_VERSION >= 103
+    s32 unk103_1B4;
+#endif
     paf::SurfacePool *pool;
 };
 
@@ -256,6 +217,235 @@ public:
     ~Image();
 };
 }
+
+struct XmList_E364 {
+    u8 pad[0x330];
+    s32 f330;
+    u8 pad2[8];
+    s32 f33C;
+    inline s32 getIdx() const { return f330 ? f33C : -1; }
+};
+struct Data_E364 {
+    u8 pad0[0x10];
+    s32 f10;
+#if FW_VERSION == 102
+    paf::DateTime date14;
+#endif
+    u8 pad14[0xA1C];
+    u8 bA30;
+};
+struct Elem_E364 {
+    u8 pad0[0x10];
+    s32 f10;
+    u8 pad14[4];
+    s32 f18;
+    Data_E364 *f1C;
+};
+struct Mgr_E364 {
+    u8 pad[0x50];
+    Elem_E364 *f50;
+};
+struct Ctx_E364 {
+    u8 pad0[0x18];
+    void *f18;
+    u8 pad1C[4];
+    Mgr_E364 *f20;
+    u8 pad24[0x14];
+    XmList_E364 *f38;
+    u8 pad3C[0x14];
+    u8 b50;
+    u8 b51;
+};
+
+struct Ctx_E4B8;
+
+struct WStr_E4B8 {
+    Str_000020C4 s;
+    s32 unk8;
+    WStr_E4B8(const VAlloc &a = VAlloc()) { s.buf = (u16 *)&PRX_ZERO; s.len = 0; }
+    WStr_E4B8(const u16 *t, const VAlloc &a = VAlloc()) {
+        s.buf = (u16 *)&PRX_ZERO;
+        s.len = 0;
+        s.Assign(t);
+    }
+    WStr_E4B8(const WStr_E4B8 &o) {
+        s.buf = (u16 *)&PRX_ZERO;
+        s.len = 0;
+        (VWStr &)s = (const VWStr &)o.s;
+    }
+    WStr_E4B8 &operator+=(const WStr_E4B8 &o) {
+        return *(WStr_E4B8 *)&s.Append(o.s.buf, o.s.len);
+    }
+};
+static inline WStr_E4B8 operator+(const u16 *lhs, const WStr_E4B8 &rhs) {
+    WStr_E4B8 t(lhs);
+    return t += rhs;
+}
+struct VObj_E4B8 {
+    void **vt;
+    inline s32 v24() { return ((s32 (*)(void *))vt[0x24 / 4])(this); }
+};
+struct XmList_E4B8 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual s32 setText(const WStr_E4B8 &, s32);
+    u8 pad[0x32C];
+    s32 f330;
+    u8 pad2[8];
+    s32 f33C;
+    inline s32 getIdx() const { return f330 ? f33C : -1; }
+};
+struct Ctx_E4B8 {
+    u8 pad0[0x1C];
+    VObj_E4B8 *f1C;
+    Class_000227B8Ex *f20;
+    u8 pad24[4];
+    void *f28;
+    u8 pad2C[0xC];
+    XmList_E4B8 *f38;
+    u8 pad3C[0x14];
+    u8 b50;
+};
+extern "C" M2C_UNK D_000210C4[];
+extern "C" u16 D_000210E4[];
+#endif
+
+#if FW_VERSION == 102
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000216D0);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00021D78);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00022560_hdr);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00022690);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000E924(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    ((SuStateObj *)arg0)->unk18 = arg4;
+    ((SpPageFlags *)arg0)->unk1C = 1;
+    func_0000E840((SuStateObj *) arg0, arg1, arg2, arg3, (s32) &func_0000E950, arg5, arg6, arg7);
+}
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00022560);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00022578);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000E950);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000226C4);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000226C8);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000226CC);
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000E9D0);
+#endif
+
+#if FW_VERSION == 152
+class Rc_000156E0 {
+public:
+    virtual ~Rc_000156E0();
+    s32 refCount;
+};
+#endif
+
+#if FW_VERSION == 150
+class Rc_000156E0 {
+public:
+    virtual ~Rc_000156E0();
+    s32 refCount;
+};
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_0000EA70(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size_v, s32) {
+    u32 size = (u32)size_v;
+    if (buf == NULL || size == 0) {
+        *out = (paf::Surface *)0;
+        return 0;
+    }
+    paf::Image *img = paf::Image::Open(buf, size, NULL, (paf::ImageFormat)1);
+    if (img == NULL) {
+        return 0;
+    }
+    const paf::Image::Info *info = &img->info2C;
+    D894Extent ext;
+    D894Extent tmp1 = info->ext;
+    ext = tmp1;
+    D894Buf ibuf = img->ToBuffer(true);
+    s32 align = info->align;
+    if (out->ptr != NULL) {
+        *out = (paf::Surface *)0;
+    }
+    paf::SurfacePool *pool = ((D894View *)o->host->GetView24())->pool;
+    if (pool == NULL) {
+        return 0;
+    }
+    void *mem = operator new(0x78);
+    paf::SurfacePool *pool2 = ((D894View *)o->host->GetView24())->pool;
+    ImageMode mode2 = info->mode;
+    paf::Surface *surf = ::new (mem) paf::Surface(
+        pool2,
+        ext.w, ext.h,
+        mode2,
+        (ImageOrder)2,
+        false,
+        img->attr4.GetC().h
+    );
+    *out = surf;
+    if (out->ptr != NULL) {
+        paf::Surface *s = out->ptr;
+        ImageOrder order = info->order;
+        s32 rowBytes = ((((paf::SurfaceBase *)s)->PixelsToBytes(ext.w) + align - 1) / (s32)align) * (s32)align;
+        s32 r = s->Copy(0, ibuf.ptr, order, rowBytes);
+        if (r != 0) {
+            return 0;
+        }
+    }
+    ImageMode mode = info->mode;
+    if (mode >= (ImageMode)4 && mode <= (ImageMode)7) {
+        D894Buf cbuf = img->ToCLUTBuffer(true);
+        if (cbuf.ptr != NULL) {
+            paf::SurfaceRCPtr<Rc_000156E0> clut((Rc_000156E0 *)0);
+            switch (img->clutMode7C) {
+                case 0:
+                case 1:
+                case 2:
+                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(((D894View *)o->host->GetView24())->pool, img->clutMode7C, cbuf.size >> 1);
+                    break;
+                case 3:
+                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(((D894View *)o->host->GetView24())->pool, img->clutMode7C, cbuf.size >> 2);
+                    break;
+            }
+            if (clut.ptr != NULL) {
+                ((paf::SurfaceCLUT *)clut.ptr)->Copy(cbuf.ptr);
+            }
+            out->ptr->AttachCLUT(*(const paf::SurfaceRCPtr<paf::SurfaceCLUT> *)&clut);
+        }
+    }
+    if (img != NULL) {
+        delete img;
+    }
+    return 1;
+}
+
+INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000ED90);
 #endif
 
 #if FW_VERSION == 100
@@ -331,7 +521,76 @@ extern "C" void func_0000DC30(paf::PhWidget *, struct SpDC30Obj *);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000D894);
+extern "C" s32 func_0000D894(D894Obj *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size_v, s32) {
+    u32 size = (u32)size_v;
+    if (buf == NULL || size == 0) {
+        *out = (paf::Surface *)0;
+        return 0;
+    }
+    paf::Image *img = paf::Image::Open(buf, size, NULL, (paf::ImageFormat)1);
+    if (img == NULL) {
+        return 0;
+    }
+    const paf::Image::Info *info = &img->info2C;
+    D894Extent ext;
+    D894Extent tmp1 = info->ext;
+    ext = tmp1;
+    D894Buf ibuf = img->ToBuffer(true);
+    s32 align = info->align;
+    if (out->ptr != NULL) {
+        *out = (paf::Surface *)0;
+    }
+    paf::SurfacePool *pool = o->m1C->GetView()->pool;
+    if (pool == NULL) {
+        return 0;
+    }
+    void *mem = operator new(0x78);
+    paf::SurfacePool *pool2 = o->m1C->GetView()->pool;
+    ImageMode mode2 = info->mode;
+    paf::Surface *surf = ::new (mem) paf::Surface(
+        pool2,
+        ext.w, ext.h,
+        mode2,
+        (ImageOrder)2,
+        false,
+        img->attr4.GetC().h
+    );
+    *out = surf;
+    if (out->ptr != NULL) {
+        paf::Surface *s = out->ptr;
+        ImageOrder order = info->order;
+        s32 rowBytes = ((((paf::SurfaceBase *)s)->PixelsToBytes(ext.w) + align - 1) / (s32)align) * (s32)align;
+        s32 r = s->Copy(0, ibuf.ptr, order, rowBytes);
+        if (r != 0) {
+            return 0;
+        }
+    }
+    ImageMode mode = info->mode;
+    if (mode >= (ImageMode)4 && mode <= (ImageMode)7) {
+        D894Buf cbuf = img->ToCLUTBuffer(true);
+        if (cbuf.ptr != NULL) {
+            paf::SurfaceRCPtr<Rc_00011718> clut((Rc_00011718 *)0);
+            switch (img->clutMode7C) {
+                case 0:
+                case 1:
+                case 2:
+                    clut = (Rc_00011718 *)new paf::SurfaceCLUT(o->m1C->GetView()->pool, img->clutMode7C, cbuf.size >> 1);
+                    break;
+                case 3:
+                    clut = (Rc_00011718 *)new paf::SurfaceCLUT(o->m1C->GetView()->pool, img->clutMode7C, cbuf.size >> 2);
+                    break;
+            }
+            if (clut.ptr != NULL) {
+                ((paf::SurfaceCLUT *)clut.ptr)->Copy(cbuf.ptr);
+            }
+            out->ptr->AttachCLUT(*(const paf::SurfaceRCPtr<paf::SurfaceCLUT> *)&clut);
+        }
+    }
+    if (img != NULL) {
+        delete img;
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -652,9 +911,64 @@ void func_00010268(const paf::DateTime *t, s32 unused, VWStr *out) {
 }
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000F588);
+#endif
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000F6B8);
+#if FW_VERSION == 152
+extern "C" const u16 D_00022710[];
+extern "C" void func_0000F6B8(s32, Ctx_E4B8 *ctx, s32 size) {
+    Class_000227B8Ex *mgr = ctx->f20;
+    s32 idx = ctx->f38->getIdx();
+    Elem_E364 *e = (Elem_E364 *)func_00012CB4(mgr, idx);
+    if (e == 0) return;
+    Data_E364 *d = e->f1C;
+    if (d == 0) return;
+    if (d->f10 != 1) return;
+    if (ctx->b50 != 0 && d->bA30 != 0 && ctx->b50 < d->bA30) return;
+    s32 v = ctx->f1C->v24();
+    WStr_E4B8 str(D_00022710);
+    const paf::DateTime *info = (const paf::DateTime *) func_00009FB4(ctx->f28, e->f10);
+    if (info != 0) {
+        s32 lbl = scePaf_BB3CBD19(v, D_000210C4, -1);
+        func_00010268(info, lbl, (VWStr *)&str);
+    }
+    if (size != 0) {
+        u16 buf[0x100];
+        vsh::FormatFileSizeString((wchar_t *)buf, 0x100, size);
+        str += (D_000210E4 + WStr_E4B8(buf));
+    }
+    ctx->f38->setText(str, (e->f10 << 16) | 5);
+}
+#endif
 
+#if FW_VERSION == 150
+extern "C" const u16 D_00022710[];
+
+extern "C" void func_0000F6B8(s32, Ctx_E4B8 *ctx, s32 size) {
+    Class_000227B8Ex *mgr = ctx->f20;
+    s32 idx = ctx->f38->getIdx();
+    Elem_E364 *e = (Elem_E364 *)func_00012CB4(mgr, idx);
+    if (e == 0) return;
+    Data_E364 *d = e->f1C;
+    if (d == 0) return;
+    if (d->f10 != 1) return;
+    if (ctx->b50 != 0 && d->bA30 != 0 && ctx->b50 < d->bA30) return;
+    s32 v = ctx->f1C->v24();
+    WStr_E4B8 str(D_00022710);
+    const paf::DateTime *info = (const paf::DateTime *) func_00009FB4(ctx->f28, e->f10);
+    if (info != 0) {
+        s32 lbl = scePaf_BB3CBD19(v, D_000210C4, -1);
+        func_00010268(info, lbl, (VWStr *)&str);
+    }
+    if (size != 0) {
+        u16 buf[0x100];
+        vsh::FormatFileSizeString((wchar_t *)buf, 0x100, size);
+        str += (D_000210E4 + WStr_E4B8(buf));
+    }
+    ctx->f38->setText(str, (e->f10 << 16) | 5);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000210C4);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_0002258C);
@@ -689,49 +1003,6 @@ void func_00010268(const paf::DateTime *t, s32 unused, VWStr *out) {
     dt.Format((wchar_t *) buf, 0x80, (const wchar_t *) D_0002258C);
     out->Assign(buf);
 }
-#endif
-
-#if FW_VERSION < 201
-struct XmList_E364 {
-    u8 pad[0x330];
-    s32 f330;
-    u8 pad2[8];
-    s32 f33C;
-    inline s32 getIdx() const { return f330 ? f33C : -1; }
-};
-struct Data_E364 {
-    u8 pad0[0x10];
-    s32 f10;
-    u8 pad14[0xA1C];
-#if FW_VERSION == 102
-    u8 padA30_102[0x10];
-#endif
-    u8 bA30;
-};
-struct Elem_E364 {
-    u8 pad0[0x10];
-    s32 f10;
-    u8 pad14[4];
-    s32 f18;
-    Data_E364 *f1C;
-};
-struct Mgr_E364 {
-    u8 pad[0x50];
-    Elem_E364 *f50;
-};
-struct Ctx_E364 {
-    u8 pad0[0x18];
-    void *f18;
-    u8 pad1C[4];
-    Mgr_E364 *f20;
-    u8 pad24[0x14];
-    XmList_E364 *f38;
-    u8 pad3C[0x14];
-    u8 b50;
-    u8 b51;
-};
-
-struct Ctx_E4B8;
 #endif
 
 #if FW_VERSION == 102
@@ -773,67 +1044,6 @@ extern "C" void func_0000E364(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_
 kill:
     w->KillTimerCB(0xCC);
 }
-#endif
-
-#if FW_VERSION < 201
-struct WStr_E4B8 {
-    Str_000020C4 s;
-    s32 unk8;
-    WStr_E4B8(const VAlloc &a = VAlloc()) { s.buf = (u16 *)&PRX_ZERO; s.len = 0; }
-    WStr_E4B8(const u16 *t, const VAlloc &a = VAlloc()) {
-        s.buf = (u16 *)&PRX_ZERO;
-        s.len = 0;
-        s.Assign(t);
-    }
-    WStr_E4B8(const WStr_E4B8 &o) {
-        s.buf = (u16 *)&PRX_ZERO;
-        s.len = 0;
-        (VWStr &)s = (const VWStr &)o.s;
-    }
-    WStr_E4B8 &operator+=(const WStr_E4B8 &o) {
-        return *(WStr_E4B8 *)&s.Append(o.s.buf, o.s.len);
-    }
-};
-static inline WStr_E4B8 operator+(const u16 *lhs, const WStr_E4B8 &rhs) {
-    WStr_E4B8 t(lhs);
-    return t += rhs;
-}
-struct VObj_E4B8 {
-    void **vt;
-    inline s32 v24() { return ((s32 (*)(void *))vt[0x24 / 4])(this); }
-};
-struct XmList_E4B8 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual s32 setText(const WStr_E4B8 &, s32);
-    u8 pad[0x32C];
-    s32 f330;
-    u8 pad2[8];
-    s32 f33C;
-    inline s32 getIdx() const { return f330 ? f33C : -1; }
-};
-struct Ctx_E4B8 {
-    u8 pad0[0x1C];
-    VObj_E4B8 *f1C;
-    Class_000227B8Ex *f20;
-    u8 pad24[4];
-    void *f28;
-    u8 pad2C[0xC];
-    XmList_E4B8 *f38;
-    u8 pad3C[0x14];
-    u8 b50;
-};
-extern "C" M2C_UNK D_000210C4[];
-extern "C" u16 D_000210E4[];
 #endif
 
 #if FW_VERSION == 100
