@@ -511,6 +511,10 @@ struct ViewScript {
     u8 pad0[0xF0];
 #endif
     PSJSExec exec;
+#if FW_VERSION >= 103
+    u8 padF5[0x1D4 - 0xF5];
+    bool unk1D4;
+#endif
 };
 class PSJSHeap {
 public:
@@ -943,6 +947,8 @@ public:
 };
 #endif
 
+struct Vec4i { s32 a, b, c, d; };
+
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00041598 is data (vptr = label - 8 + 8) */
 class Class_00041598 : public paf::PhWidget {
@@ -955,10 +961,7 @@ public:
     bool unk340;
     s32 unk344;
     bool unk348;
-    s32 unk34C;
-    s32 unk350;
-    s32 unk354;
-    s32 unk358;
+    Vec4i unk34C;
     Class_00041598(paf::PhWidget *parent, paf::PhAppear *appear);
     virtual ~Class_00041598();
     void Method_A254(float x, float y, float z);
@@ -4421,8 +4424,6 @@ extern void *D_00045A40;
 #endif
 extern s32 D_00045A44;
 extern VideoCtrlHost *D_00045A48;
-struct Vec4i { s32 a, b, c, d; };
-extern const Vec4i D_00040A2C;
 extern u8 D_00045A4C;
 extern s32 D_00045A50; extern s32 D_00045A54;
 extern s32 D_00045A58;
