@@ -69,47 +69,90 @@ def containing(mod, vaddr):
     return None
 
 
+def include_name(kind, line):
+    """(folder, name) of an INCLUDE_ASM / INCLUDE_RODATA line, else None."""
+    m = re.match(rf'INCLUDE_{kind}\("([^"]+)", (\w+)\);\s*$', line)
+    return (m[1], m[2]) if m else None
+
+
+def guarded(line, vs, cur):
+    """LINE for the versions VS inside a block compiled by CUR."""
+    import fwmodel as FM
+    return line if vs == cur else f"#if {FM.condition(vs, sorted(cur))}\n{line}#endif\n"
+
+
+def edit(f, text, fv, write, before=None, after=None, drop=None):
+    """Edit INCLUDE lines of the source file in place, leaving everything else byte-identical.
+    before/after: {INCLUDE_ASM name: [(versions, line)]} to put around it; drop: {INCLUDE_RODATA name: versions}.
+    Refuses (RuntimeError) if any version's code would change otherwise."""
+    import fwmodel as FM
+    before, after, drop = before or {}, after or {}, drop or {}
+    added = {v: [] for v in fv}
+
+    def one(ln, cur):
+        ro = include_name("RODATA", ln)
+        if ro and drop.get(ro[1], frozenset()) & cur:
+            left = cur - drop[ro[1]]
+            return guarded(ln, left, cur) if left else ""
+        fn = include_name("ASM", ln)
+        if not fn:
+            return ln
+        parts = []
+        for new, own in ((before.get(fn[1], []), False), (None, True), (after.get(fn[1], []), False)):
+            if own:
+                parts.append(ln)
+                continue
+            for vs, line in new:
+                vs = frozenset(vs) & cur
+                if vs:
+                    parts.append(guarded(line, vs, cur))
+                    for v in vs:
+                        added[v].append(line.strip())
+        return ("\n" if after.get(fn[1]) else "").join(parts) if len(parts) > 1 else ln
+    new = FM.edit_lines(text, fv, one)
+    if new == text:
+        return False
+    old_a, new_a = FM.active(text, fv), FM.active(new, fv)
+    for v in fv:
+        want = [ln for ln in old_a[v] if not ((ro := include_name("RODATA", ln)) and v in drop.get(ro[1], ()))]
+        extra = list(added[v])
+        got = []
+        for ln in new_a[v]:
+            if ln in extra and (len(got) >= len(want) or want[len(got)] != ln):
+                extra.remove(ln)
+            else:
+                got.append(ln)
+        if got != want or extra:
+            raise RuntimeError(f"{f.name}: the edit would change {v}'s other code; nothing written")
+    write(f, new)
+    return True
+
+
 def add_unmigrated_rodata(a, groups, parsed, fv, have, write):
     """Add INCLUDE_RODATA entries (before each parent entry, for its versions) for rodata files that splat now
     writes into the parent's folder but the source doesn't include. Returns True if any was added."""
-    import fwmodel as FM
     added = False
     for f in parsed:
-        ents = FM.parse(f.read_text(), fv)
-        out = []
-        for e in ents:
-            g = next((g for g in groups if g[0] == f and g[1].name == e.name and e.kind == "asm"), None)
-            if g is not None:
-                folder = re.match(r'INCLUDE_ASM\("([^"]+)"', e.text)[1]
-                known = {x.name for x in ents if x.kind in ("rodata", "asm")}
-                new = {}
-                for n in g[2]:
-                    d = ROOT / "tmp/asm" / have[n] / a.module / folder
-                    for rf in d.glob("*.s") if d.exists() else []:
-                        t = rf.read_text()
-                        if rf.stem not in known and ".section .rodata" in t:
-                            va = re.search(r"/\* [0-9A-F]+ ([0-9A-F]{8}) ", t)
-                            new.setdefault(rf.stem, [int(va[1], 16) if va else 0, set()])[1].add(n)
-                if new:
-                    # merged by address with the rodata entries right before the parent
-                    run = []
-                    while out and out[-1].kind == "rodata":
-                        run.insert(0, out.pop())
-
-                    def addr(x):
-                        rf = next((ROOT / "tmp/asm" / have[n] / a.module / folder / f"{x.name}.s" for n in sorted(x.vers)
-                                   if n in have and (ROOT / "tmp/asm" / have[n] / a.module / folder / f"{x.name}.s").exists()),
-                                  None)
-                        va = re.search(r"/\* [0-9A-F]+ ([0-9A-F]{8}) ", rf.read_text()) if rf else None
-                        return int(va[1], 16) if va else -1
-                    for nm, (_, vs) in new.items():
-                        print(f"{nm}: no longer migrated (shared by both halves): INCLUDE_RODATA for {sorted(vs)}")
-                        run.append(FM.Entry(frozenset(vs), "rodata", nm, f'INCLUDE_RODATA("{folder}", {nm});\n'))
-                    out.extend(sorted(run, key=addr))
-                    added = True
-            out.append(e)
-        if added:
-            write(f, FM.emit(out, fv))
+        text = f.read_text()
+        before = {}
+        for f2, e, vs in groups:
+            if f2 != f:
+                continue
+            folder = re.match(r'INCLUDE_ASM\("([^"]+)"', e.text)[1]
+            known = {x.name for x in parsed[f] if x.kind in ("rodata", "asm")}
+            new = {}
+            for n in vs:
+                d = ROOT / "tmp/asm" / have[n] / a.module / folder
+                for rf in d.glob("*.s") if d.exists() else []:
+                    t = rf.read_text()
+                    if rf.stem not in known and ".section .rodata" in t:
+                        va = re.search(r"/\* [0-9A-F]+ ([0-9A-F]{8}) ", t)
+                        new.setdefault(rf.stem, [int(va[1], 16) if va else 0, set()])[1].add(n)
+            for nm, (_, ns) in sorted(new.items(), key=lambda y: y[1][0]):
+                print(f"{nm}: no longer migrated (shared by both halves): INCLUDE_RODATA for {sorted(ns)}")
+                before.setdefault(e.name, []).append((ns, f'INCLUDE_RODATA("{folder}", {nm});\n'))
+        if before and edit(f, text, fv, write, before=before):
+            added = True
     return added
 
 
@@ -315,13 +358,18 @@ def apply(module, ver, plans, explicit=False):
             for k, (s, svs) in enumerate(byname.items()):
                 inserts[id(e)].append(((found[have[min(vs)]][1], 0, k),
                                        FM.Entry(frozenset(svs), "rodata", s, f'INCLUDE_RODATA("{folder}", {s});\n')))
-    for f, ents in parsed.items():
-        out = []
-        for e in ents:
-            out.append(e)
-            out.extend(x for _, x in sorted(inserts.get(id(e), []), key=lambda y: y[0]))
-        if len(out) != len(ents):
-            write(f, FM.emit(out, fv))
+    try:
+        for f, ents in parsed.items():
+            after = {}
+            for e in ents:
+                for key, x in inserts.get(id(e), []):
+                    after.setdefault(e.name, []).append((key, x))
+            after = {n: [(x.vers, x.text) for _, x in sorted(xs, key=lambda y: y[0])] for n, xs in after.items()}
+            if after:
+                edit(f, f.read_text(), fv, write, after=after)
+    except (RuntimeError, ValueError) as ex:
+        restore()
+        sys.exit(f"FAILED ({ex}), restored")
     if not backup:
         return True
     global DIRTY
@@ -371,22 +419,16 @@ def drop_migrated_rodata(module, parsed, fv, write):
             vdir.setdefault(int(m[0]), v)
     changed = False
     for f in parsed:
-        ents = FM.parse(f.read_text(), fv)
-        out, ch = [], False
-        for e in ents:
+        drop = {}
+        for e in FM.parse(f.read_text(), fv):
             if e.kind == "rodata":
                 folder = re.match(r'INCLUDE_RODATA\("([^"]+)"', e.text)[1]
                 gone = {n for n in e.vers if n in vdir
                         and not (ROOT / "tmp/asm" / vdir[n] / module / folder / f"{e.name}.s").exists()}
                 if gone:
                     print(f"{e.name}: migrated into a function's asm in {sorted(gone)}: INCLUDE_RODATA dropped there")
-                    ch = True
-                    if gone == set(e.vers):
-                        continue
-                    e = FM.Entry(frozenset(set(e.vers) - gone), e.kind, e.name, e.text, e.extra)
-            out.append(e)
-        if ch:
-            write(f, FM.emit(out, fv))
+                    drop[e.name] = drop.get(e.name, frozenset()) | gone
+        if drop and edit(f, f.read_text(), fv, write, drop=drop):
             changed = True
     return changed
 
