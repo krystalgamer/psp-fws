@@ -258,16 +258,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV16Class_00025008_2 is data (vptr = label - 8 + 8) */
-class Class_00025008_2 {
-public:
-    virtual ~Class_00025008_2();
-    s32 unk04;
-    s32 unk08;
-};
-#endif
-
-#ifdef __cplusplus
 /* dtor still asm/m2c (not trivial) */
 class Class_0002F050 {
 public:
@@ -974,6 +964,8 @@ public:
 
 class Str_0000389C : public VStr {
 public:
+    const char *c_str() const { return buf; }
+    u32 Size() const { return len; }
     struct NoInit {};
     VAlloc alloc;           /* the (empty) allocator: 12 bytes in all */
     Str_0000389C(NoInit) {}
@@ -1022,12 +1014,16 @@ public:
     Class_00025008(Str_0000389C n, s32 x);
 #endif
     virtual ~Class_00025008();
+#if FW_VERSION < 150 || FW_VERSION >= 201
     Str_0000389C name;          /* +0x04 */
-#if FW_VERSION < 150
-    s32 unk10;
+#else
+    void SetName(const u16 *s); /* = func_0001A2C8 */
+    char *name;                 /* +0x04 */
+    u16 *wname;                 /* +0x08 */
 #endif
-    s32 unk14;                  /* (+0x10 from 1.50) */
-    u8 unk18;                   /* (+0x14 from 1.50) */
+    s32 unk10;                  /* (4 less from here on from 1.50) */
+    s32 unk14;
+    u8 unk18;
 };
 #endif
 
@@ -1042,6 +1038,9 @@ public:
 #if FW_VERSION < 150 || FW_VERSION >= 201
     Class_00024FA8(Str_0000389C path, s32 x)
         : Class_00025008(PhPathTailOf(this, path), x), name2(path), unk28(0), unk2C(-1), unk30(0), unk34(0), unk38(0) {}
+#else
+    Class_00024FA8(Str_0000389C path, s32 x);
+    void SetPath(const char *s); /* = func_0001B180 */
 #endif
     virtual ~Class_00024FA8();
     void Cleanup();
@@ -1049,7 +1048,7 @@ public:
 #if FW_VERSION < 150 || FW_VERSION >= 201
     Str_0000389C name2;         /* +0x1C */
 #else
-    const char *name2;          /* +0x18 */
+    char *name2;                /* +0x18 */
 #endif
     s32 unk28;
     s32 unk2C;
@@ -1145,10 +1144,10 @@ public:
 #else
 class Class_000250D0 {
 public:
-    void *unk04;
-    Class_000250D0() {}
-    Class_000250D0(Str_0000389C) {}
+    Class_000250D0(Str_0000389C n);
     virtual ~Class_000250D0();
+    void SetName(const char *s); /* = func_0002165C */
+    char *name;                 /* +0x04 */
 };
 #endif
 #endif
@@ -2085,11 +2084,17 @@ typedef char chk_Class_00024FE0[(sizeof(Class_00024FE0) == 0x54) ? 1 : -1];
 class Class_00023FE0_v100 : public Class_00024FE0 {
 public:
     Class_00023FE0_v100(Class_00024FE0 *c, s32 x);
+#if FW_VERSION < 150 || FW_VERSION >= 201
     Class_00023FE0_v100(Str_0000389C path, s32 x) : Class_00024FE0(Str_0000389C((const char *) 0), x), child(0), name(path) {}
+#endif
     virtual ~Class_00023FE0_v100();
+#if FW_VERSION < 150 || FW_VERSION >= 201
     Class_00024FE0 *child;      /* +0x54 */
     Str_0000389C name;          /* +0x58 */
     Class_00024FE0 *GetEntry();
+#else
+    class PhOwned *child;       /* +0x4C */
+#endif
 };
 #endif
 
@@ -3073,60 +3078,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* vtable _ZTV16Class_00024FA8_2 is data (vptr = label - 8 + 8) */
-class Class_00024FA8_2 : public Class_00025008_2 {
-public:
-    u8 pad0C[0xC];
-    char *unk18;
-    u8 pad1C[0x14];
-    void Cleanup();
-    virtual ~Class_00024FA8_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_00024F70_2 is data (vptr = label - 8 + 8) */
-class Class_00024F70_2 : public Class_00024FA8_2 {
-public:
-    Arr_0000970C items;         /* +0x30 */
-    Arr_0000970C items2;        /* +0x40 */
-    void Cleanup(s32);
-    virtual ~Class_00024F70_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_00024FE0_2 is data (vptr = label - 8 + 8) */
-class Class_00024FE0_2 : public Class_00025008_2 {
-public:
-    u8 pad0C[0x30];
-    Arr_0001362C arr;           /* +0x3C */
-    void Cleanup();
-    virtual ~Class_00024FE0_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_00024EC8_2 is data (vptr = label - 8 + 8) */
-class Class_00024EC8_2 : public Class_00024FE0_2 {
-public:
-    class PhOwned *unk4C;
-    virtual ~Class_00024EC8_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV14Class_000260E8 is data (vptr = label - 8 + 8) */
-class Class_000260E8 : public Class_00024FA8 {
-public:
-    Arr_0000970C items;         /* +0x3C */
-    Arr_0000970C items2;        /* +0x4C */
-    void Cleanup(s32);
-    virtual ~Class_000260E8();
-};
-#endif
-
-#ifdef __cplusplus
 /* vtable _ZTV14Class_00024F70 is data (vptr = label - 8 + 8) */
 /* a polymorphic object owned through a pointer array (deleted through its virtual dtor) */
 class PhOwned {
@@ -3140,8 +3091,12 @@ public:
     virtual ~Class_00024F70();
     void ScanDir();
     void SortItems();
-    Arr_0000970C items;         /* +0x3C (of PhOwned *) */
+    void Cleanup(bool rescan);
+    Arr_0000970C items;         /* +0x3C (+0x30 from 1.50; of PhOwned *) */
     Arr_0000970C items2;        /* +0x4C (of PhOwned *) */
+#if FW_VERSION >= 103
+    s32 unk50;
+#endif
 };
 #endif
 
@@ -3191,20 +3146,13 @@ public:
 
 #ifdef __cplusplus
 /* owns the objects of its array */
-#if FW_VERSION >= 150 && FW_VERSION < 201
-class Class_00024F30 : public Class_00024FA8_2 {
-public:
-    virtual ~Class_00024F30();
-    Arr_0001E1E4 items;         /* +0x30 */
-};
-#else
 class Class_00024F30 : public Class_00024FA8 {
 public:
     Class_00024F30(Str_0000389C path, s32 x) : Class_00024FA8(path, x) {}
     virtual ~Class_00024F30();
-    Arr_0001E1E4 items;         /* +0x3C */
+    void DeleteItems(bool);     /* = func_0001CD50 */
+    Arr_0001E1E4 items;         /* +0x3C (+0x30 from 1.50) */
 };
-#endif
 #endif
 
 #ifdef __cplusplus
@@ -3227,26 +3175,20 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_000250E8 is data (vptr = label - 8 + 8) */
+#if FW_VERSION < 150 || FW_VERSION >= 201
 class Class_000250E8 : public Class_00024EC8 {
+#else
+class Class_000250E8 : public Class_000250D0 {
+#endif
 public:
     Class_000250E8(s32 x);
     virtual ~Class_000250E8();
-    s32 unk10;
+    s32 unk10;                  /* (8 less from here on from 1.50) */
     PhOwned *child;             /* +0x14 */
     Arr_0001F8C4 items;         /* +0x18 */
 #if FW_VERSION >= 103
     bool unk28;
 #endif
-};
-/* vtable _ZTV16Class_000250E8_2 is data (vptr = label - 8 + 8) */
-class Class_000250E8_2 : public Class_000250D0 {
-public:
-    Class_000250E8_2(s32 x);
-    virtual ~Class_000250E8_2();
-    s32 unk10;                  /* +0x08 */
-    PhOwned *child;             /* +0x0C */
-    Arr_0001F8C4 items;         /* +0x10 */
-    bool unk28;                 /* +0x20 */
 };
 #endif
 
@@ -3472,7 +3414,7 @@ struct PhEntryUser {
     Class_000250E8 *entry;      /* +0x50 */
 #else
     u8 unk0[0x4C];
-    Class_000250E8_2 *entry;    /* +0x4C */
+    Class_000250E8 *entry;      /* +0x4C */
 #endif
     s32 GetFileSize(const char **path);
 };
@@ -3485,12 +3427,8 @@ extern "C" bool func_0001DC34(PhEntryUser *u);
 #if FW_VERSION >= 103 && FW_VERSION < 201
 /* has the job a scan runs in (0: none) been canceled? (only the "likely" form of the test matches) */
 #define PH_JOB_CANCELED(job) (__builtin_expect((job) != 0, 1) && Job_isCanceled(job) != 0)
-/* a folder of the DCF tree (the 1.50 class has a smaller base) */
-#if FW_VERSION < 150
+/* a folder of the DCF tree */
 typedef Class_000250E8 PhFolderEntry;
-#else
-typedef Class_000250E8_2 PhFolderEntry;
-#endif
 #endif
 struct PhEntryOwner {
 #if FW_VERSION < 150 || FW_VERSION >= 201
@@ -3513,11 +3451,11 @@ public:
     virtual void v00();
     virtual void v04();
     virtual void v08();
-    virtual void v0C();
-    virtual void v10();
 #if FW_VERSION < 150
-    virtual void v14();
+    virtual void v0C();
 #endif
+    virtual s32 State();        /* +0x10 (+0x0C from 1.50) */
+    virtual void v14();
     virtual u32 Count();        /* +0x18 (+0x14 from 1.50) */
 #if FW_VERSION == 100
     virtual void v1C();
@@ -5265,7 +5203,11 @@ VStrC func_0001BA0C(PhStrObj *o);
 #if FW_VERSION < 103 || FW_VERSION >= 201
 s32 func_0001BD20(s32);
 #else
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void func_0001BD20(PhTwoLists *o);
+#else
 void func_0001BD20(PhotoTask *obj);
+#endif
 #endif
 void func_0001BDB4(struct Unk_func_0001BDB4_0 *arg0, s32 arg1);
 #if FW_VERSION == 100
@@ -5309,7 +5251,7 @@ s32 func_0001CC7C(s32);
 s32 func_0001CDD4(PhotoVer150M12 *arg0);
 void func_0001CEE4(s32 arg0, s32 arg1, s32 arg2);
 void func_0001D000(s32 cancelled, PhJobRec *rec, s32 x, s32 status);
-void func_0001D0BC(s32 arg0);
+void func_0001D0BC(char *view, const char *name);
 void func_0001D0D8(s32 arg0);
 #if FW_VERSION == 100
 void func_0001D144(void *v);
@@ -5707,7 +5649,7 @@ f32 sce_paf_private_sqrtf(f32 x);
 char *sce_paf_private_strcat(char *d, const char *s);
 char *sce_paf_private_strchr(const char *s, int c);
 s32 sce_paf_private_strcmp(const char *, const char *);
-M2C_UNK sce_paf_private_strcpy(s32);
+char *sce_paf_private_strcpy(char *dst, const char *src);
 int sce_paf_private_toupper(int c);
 int sce_paf_private_tolower(int c);
 extern const char D_00024E9C[], D_00024EA4[], D_00024EA8[];

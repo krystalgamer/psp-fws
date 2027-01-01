@@ -275,9 +275,8 @@ s32 func_0001E814(PhotoObj *arg0) {
     return arg0->unk4C;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E81C);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E8CC);
+Class_00025068::Class_00025068(Str_0000389C path, s32 x) : Class_00024F30(path, x) {
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E97C);
 #endif

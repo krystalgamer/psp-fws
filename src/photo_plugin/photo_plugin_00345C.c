@@ -235,7 +235,7 @@ Class_000245B8_2::Class_000245B8_2() {
     unk1C = 0;
     unk1E = 0;
     unk1F = 0;
-    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(name, (const char *) &D_0002FCC8);
+    sce_paf_private_strcpy(name, (const char *) &D_0002FCC8);
 }
 
 Class_000245B8_2::~Class_000245B8_2() {
@@ -261,7 +261,7 @@ Class_000245B8::Class_000245B8() {
     unk1E = 0;
     unk24 = 0;
     unk3C = 0;
-    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(name, (const char *) &D_0002FCC8);
+    sce_paf_private_strcpy(name, (const char *) &D_0002FCC8);
 }
 
 /* the ctor clones keep their C names via config/100/vtables.photo_plugin.ld */
@@ -323,7 +323,7 @@ static inline void ClosePageWithTimer(const char *name) {
 void func_00003C40(PhViewer3C40 *viewer) {
     char buf[0x20];
 
-    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, viewer->unk20);
+    sce_paf_private_strcpy(buf, viewer->unk20);
     sce_paf_private_strcat(buf, D_00022614);
     paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(buf);
     if (w != NULL) {

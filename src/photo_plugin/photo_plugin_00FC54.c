@@ -272,7 +272,7 @@ extern "C" s32 func_00011910(const char *path, s32 a1, s32 a2, const Quad &q, bo
 
     Key11910 *key = new Key11910();
     key->path = new char[sce_paf_private_strlen((s32) path) + 1];
-    ((char *(*)(char *, const char *)) sce_paf_private_strcpy)(key->path, path);
+    sce_paf_private_strcpy(key->path, path);
     key->q = *(const Rect11910 *) &q;
     key->a4 = a4;
     key->a1 = a1;
@@ -305,7 +305,7 @@ extern "C" s32 func_00011910(const char *path, s32 a1, s32 a2, const Quad &q, bo
 
     Key11910 *key = new Key11910();
     key->path = new char[sce_paf_private_strlen((s32) path) + 1];
-    ((char *(*)(char *, const char *)) sce_paf_private_strcpy)(key->path, path);
+    sce_paf_private_strcpy(key->path, path);
     key->q = *(const Rect11910 *) &q;
     key->a4 = a4;
     key->a1 = a1;
@@ -771,7 +771,7 @@ s32 func_00012680(void) {
 /* the C2/C1 pair */
 PhFileEntry::PhFileEntry(const PhFileEntry &o) : info(o.info), unk14(o.unk14), unk18(o.unk18), unk1C(o.unk1C) {
     name = new char[sce_paf_private_strlen((s32) o.name) + 1];
-    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(name, o.name);
+    sce_paf_private_strcpy(name, o.name);
 }
 #endif
 

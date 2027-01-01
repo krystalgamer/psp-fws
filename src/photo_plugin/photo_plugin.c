@@ -1571,7 +1571,7 @@ extern "C" void func_00001CC4(paf::PhWidget *w) {
     }
 
     if (D_00031B40 != 0) {
-        ((void (*)(void *, const char *)) func_0001D0BC)(D_00031B40, w->name);
+        func_0001D0BC((char *) D_00031B40, w->name);
     }
 }
 #endif
@@ -1594,7 +1594,7 @@ extern "C" void func_00001CC4(paf::PhWidget *w) {
     }
 
     if (D_00031B40 != 0) {
-        ((void (*)(void *, const char *)) func_0001D0BC)(D_00031B40, w->name);
+        func_0001D0BC((char *) D_00031B40, w->name);
     }
 }
 #endif
@@ -1762,7 +1762,7 @@ extern "C" void func_000024D4(paf::PhWidget *w) {
     }
 
     if (D_00031B40 != 0) {
-        ((void (*)(void *, const char *)) func_0001D0BC)(D_00031B40, w->name);
+        func_0001D0BC((char *) D_00031B40, w->name);
     }
 }
 #endif
