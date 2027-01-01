@@ -401,7 +401,7 @@ s32 func_000014F8(s32, s32);
 s32 func_00001560(s32);
 s32 func_0000175C(s32, s32, s32, s32);
 s32 func_00001830(s32, s32, s32, s32);
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 func_00001B6C(SceStubLibraryEntryTable *arg0, s32 arg1, s32 arg2);
 #else
 s32 func_00001B6C(s32 arg0, s32 arg1, s32 arg2);
@@ -413,6 +413,10 @@ SceUID func_000020A0(void);
 void func_00002144(void *start, u32 size);
 void func_00002204(u32 arg0, u32 arg1, s32 arg2);
 void func_00002220(s32 arg0);
+#if FW_VERSION == 152
+s32 func_00002350(SceResidentLibrary *lib, SceResidentLibraryEntryTable *ent, s32 isUserLib);
+s32 func_0000245C(SceStubLibrary *stub, SceStubLibraryEntryTable *ent, s32 isUserStub);
+#endif
 s32 func_000027F8(void);
 s32 func_000029D8(void *func);
 s32 func_00002A5C(void);
