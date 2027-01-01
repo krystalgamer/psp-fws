@@ -3451,8 +3451,10 @@ struct Unk_D_000663E8 {
     s32 unk1A8;
     MsvZoomCtrl *zoom1AC;
     u8 locked1B0;
-#if FW_VERSION >= 150
+#if FW_VERSION >= 103
     u8 unk1B1;
+#endif
+#if FW_VERSION >= 150
     u8 unk1B2;
     u8 unk1B3;
     s32 unk1B4;
@@ -6644,7 +6646,7 @@ extern s32 D_00049F24;
 extern M2C_UNK D_00049F40;
 extern M2C_UNK D_00049F80;
 extern s32 D_0004CBC0;
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern MsvPageCtl *D_0004CE68;
 #endif
 extern M2C_UNK D_0004CE9C;
@@ -7047,7 +7049,11 @@ s32 func_00003194(struct S3194 *obj);
 void func_00003238(struct Obj464C *obj);
 void func_00003310(MsvPlayerCtrl *arg0);
 void func_0000331C(MsvPlayerCtrl *arg0);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void func_00003684(struct S_3684 *obj);
+#else
 s32 func_00003684(struct S_3684 *obj);
+#endif
 void func_00003868(void);
 #if FW_VERSION == 103
 void func_000038B0(struct S3194 *obj);

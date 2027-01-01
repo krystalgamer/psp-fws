@@ -4422,7 +4422,8 @@ extern s32 func_00004268;
 #endif
 #if FW_VERSION < 201
 #if FW_VERSION == 103
-extern u8 D_00048882;
+extern volatile u8 D_00048882;
+extern volatile u8 D_00048883;
 extern u8 D_0004889C;
 void func_0000D4BC(s32 a0, s32 a1, u8 a2);
 extern u8 D_0004889F;

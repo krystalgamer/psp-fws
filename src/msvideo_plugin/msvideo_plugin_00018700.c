@@ -361,7 +361,83 @@ extern "C" s32 func_00018BB0(u8 *dst, u32 len, s32 id) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION >= 103 && FW_VERSION < 152
+struct Stream18BB0 { u8 *buf; s32 unk4; u32 pos; s32 fd; s32 unk10; u32 filePos; u32 prevPos; s32 unk1C; u32 end; };
+extern "C" s32 func_00015A40(s32, s32 *);
+extern "C" s32 func_000157E4(Stream18BB0 *, u32);
+
+extern "C" s32 func_00018BB0(u8 *dst, s32 len, s32 id) {
+    Stream18BB0 *st = 0;
+    s32 total = 0;
+    if (func_00015A40(id, (s32 *)&st) == 0) {
+        return 0;
+    }
+    while (len != 0) {
+        u32 chunk;
+        if (st->pos + len > st->end) {
+            chunk = st->end - st->pos;
+        } else {
+            chunk = len;
+        }
+        sce_paf_private_memcpy(dst, st->buf + st->pos, chunk);
+        total += chunk;
+        len -= chunk;
+        dst += chunk;
+        st->pos += chunk;
+        if (st->pos == 0x4000) {
+            st->filePos += 0x4000;
+            if (func_000157E4(st, st->filePos) < 0) {
+                st->filePos = st->prevPos;
+                return -1;
+            }
+            st->pos = 0;
+        } else if (st->pos == st->end) {
+            return total;
+        }
+    }
+    return total;
+}
+#endif
+
+#if FW_VERSION == 152
+struct Stream18BB0 { u8 *buf; s32 unk4; u32 pos; s32 fd; s32 unk10; u32 filePos; u32 prevPos; s32 unk1C; u32 end; };
+extern "C" s32 func_00015A40(s32, s32 *);
+extern "C" s32 func_000157E4(Stream18BB0 *, u32);
+
+extern "C" s32 func_00018BB0(u8 *dst, s32 len, s32 id) {
+    Stream18BB0 *st = 0;
+    s32 total = 0;
+    if (func_00015A40(id, (s32 *)&st) == 0) {
+        return 0;
+    }
+    while (len != 0) {
+        u32 chunk;
+        if (st->pos + len > st->end) {
+            chunk = st->end - st->pos;
+        } else {
+            chunk = len;
+        }
+        sce_paf_private_memcpy(dst, st->buf + st->pos, chunk);
+        len -= chunk;
+        total += chunk;
+        dst += chunk;
+        st->pos += chunk;
+        if (st->pos == 0x4000) {
+            st->filePos += 0x4000;
+            if (func_000157E4(st, st->filePos) < 0) {
+                st->filePos = st->prevPos;
+                return -1;
+            }
+            st->pos = 0;
+        } else if (st->pos == st->end) {
+            return total;
+        }
+    }
+    return total;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00018BB0);
 #endif
 

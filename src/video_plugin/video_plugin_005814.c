@@ -486,7 +486,11 @@ INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008FEC);
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009154);
 
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009224);
+s32 func_000188E8(s32, s32);
+extern "C" void func_00009224(s32 arg0) {
+    DispatchLock lock;
+    func_000188E8(arg0, 0x80108702);
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

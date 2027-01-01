@@ -1464,13 +1464,7 @@ extern "C" s32 func_0000D48C(struct VideoStateObj *obj);
 struct Ev1814 { u8 pad0[8]; u8 b8; };
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/video_plugin", D_00040E68);
-
-INCLUDE_RODATA("nonmatchings/video_plugin", D_00040E6C);
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00040E68);
 
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00040E6C);
@@ -4244,7 +4238,24 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000407C);
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin", func_00004F0C);
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_000045E0);
+extern "C" void func_000045E0(s32 a0, u16 *a1) {
+    u32 type = a1[2];
+    switch (type) {
+    case 0x400:
+        D_00048883 = 1;
+        D_00048882 = 1;
+        func_0000A3B0();
+        break;
+    case 0x402:
+    case 0x403:
+        if (D_00048883 == 0) {
+            D_00048883 = 1;
+            D_00048882 = 1;
+            func_0000A3B0();
+        }
+        break;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00005104);
 

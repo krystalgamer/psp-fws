@@ -2012,11 +2012,7 @@ void func_0000F280_v150(MsvZoomCtrl *arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_0000EA54);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 struct Obj0F290 { u8 pad00[0x338]; s32 unk338; u8 unk33C; };
 
 void func_0000F290(s32 arg0, s32 arg1) {

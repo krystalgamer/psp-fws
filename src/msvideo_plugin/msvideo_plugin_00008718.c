@@ -780,17 +780,7 @@ void SelfAD88::Method_AD88() {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_0006258C);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062590);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062594);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062598);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_0006258C);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062590);
@@ -1595,7 +1585,11 @@ extern "C" s32 func_0000C83C(struct ObjC83C *obj) {
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000B53C);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000B5E8);
+extern "C" void func_0000B5E8(void) {
+    if (D_000663E8 != 0 && D_000663E8->unk20 != 0 && D_000663E8->m5B) {
+        func_00002DE0((C2D *)D_000663E8->unk20, 1);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000B634);
 
@@ -2649,9 +2643,32 @@ extern "C" s32 func_0000D0D0(void) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000C9F8);
+extern "C" s32 func_000092BC(void);
+extern "C" void func_0000CA78(void *, paf::PhEvent *, s32, s32);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000CA78);
+extern "C" void func_0000C9F8(void *arg0, void (*cb)(void), s32 arg) {
+    ((Unk_D_000663E8 *)arg0)->unk1A4 = (s32)cb;
+    ((Unk_D_000663E8 *)arg0)->unk5C = 1;
+    if (func_000092BC() > 0) {
+        ((Unk_D_000663E8 *)arg0)->unk1B1 = 1;
+    }
+    if (((Unk_D_000663E8 *)arg0)->unk14 != 0) {
+        ((paf::PhWidget *)((Unk_D_000663E8 *)arg0)->unk14)->SetInterval(0x300000D, 16.6f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_0000CA78, (void *)arg);
+    }
+}
+
+extern "C" s32 D_0004C544;
+
+extern "C" void func_0000CA78(void *arg0, paf::PhEvent *ev, s32 arg2, s32 arg3) {
+    if (ev->unk1C == 2 && D_0004C544 <= 0 && D_000663E8 != 0) {
+        ((paf::PhHandler *)D_000663E8->unk14)->KillTimerCB(0x300000D);
+        if (D_000663E8->unk1A4 != 0) {
+            ((void (*)(s32))D_000663E8->unk1A4)(arg3);
+            D_000663E8->unk1A4 = 0;
+        }
+        D_000663E8->unk5C = 0;
+    }
+}
 
 extern "C" void func_0000D28C(void *arg0, paf::PhEvent *ev, s32 arg2, s32 arg3) {
     if (ev->unk1C == 2 && D_000663E8 != 0) {
@@ -2661,7 +2678,13 @@ extern "C" void func_0000D28C(void *arg0, paf::PhEvent *ev, s32 arg2, s32 arg3) 
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000CB44);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000CE04);
+extern "C" void func_0000CE04(void *arg0) {
+    if (!((Unk_D_000663E8 *)arg0)->locked1B0) {
+        InputDevice_PspPad_Lock();
+        InputDevice_PspHprm_Lock();
+        ((Unk_D_000663E8 *)arg0)->locked1B0 = 1;
+    }
+}
 
 void func_0000D69C(struct Unk_D_000663E8 *arg0) {
     if (arg0->locked1B0 != 0) {

@@ -422,9 +422,41 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_000230FC);
 void func_00023318(s32 a, s32 b, s32 c, s32 *d) {
     func_000234B0(a, d[0], d[1], d[2]);
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_00023340);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+struct Au23340 { void *buf; long size; long unk8; long unkC; u8 pad10[0x18]; };
+struct AuOwner23340 { u8 pad00[0x48]; s32 lock; u8 pad4C[4]; bool unk50; u8 pad51[0x3B]; Au23340 au[4]; u8 pad12C[0x24]; s32 mpeg; };
+extern "C" s32 sceMpegQueryAtracEsSize(s32, s32 *, s32 *);
 
+extern "C" s32 func_00023340(AuOwner23340 *o) {
+    s32 esSize;
+    s32 outSize;
+    s32 ret = 0;
+    func_000250D4((VideoStateObj *)&o->lock);
+    if (!o->unk50) {
+        o->unk50 = true;
+        if (sceMpegQueryAtracEsSize(o->mpeg, &esSize, &outSize) != 0) {
+            ret = 4;
+        } else {
+            for (s32 i = 0; i < 4; i++) {
+                o->au[i].buf = sce_paf_private_memalign(0x40, outSize);
+                if (o->au[i].buf == 0) {
+                    ret = 7;
+                    break;
+                }
+                o->au[i].unkC = 0;
+                o->au[i].size = outSize;
+                o->au[i].unk8 = outSize;
+            }
+        }
+    }
+    func_000250F0((VideoStateObj *)&o->lock);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_00023408(MsvQueOwner_18700 *);
 
 s32 func_00023408(MsvQueOwner_18700 *a) {
