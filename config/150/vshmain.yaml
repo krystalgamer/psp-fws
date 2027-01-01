@@ -59,7 +59,7 @@ segments:
       - [0x25A4, c, vshmain_0049D8]
       - [0x6AE4, c, vshmain_c1]
       - [0xB5A0, c, vshmain_c2]
-      - [0x133B0, c, vshmain_c3]
+      - [0x13408, c, vshmain_c3]
       - [0x14974, c, vshmain_d]
       - [0x14A88, c, vshmain_d1]
       - [0x15134, c, vshmain_d2]

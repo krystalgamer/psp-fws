@@ -41,13 +41,11 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_00013330);
-
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_00013388);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-VList::VList() : count(0) {
+VList::VList(const VAlloc &) : count(0) {
     VListNode *node = (VListNode *) sce_paf_private_malloc2(sizeof(VListNode));
 
     this->head = node;
