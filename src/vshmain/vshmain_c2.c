@@ -2135,7 +2135,97 @@ extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_000308
     func_0000FCC8(m, 0);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D448);
+#if FW_VERSION == 103
+extern const char D_0002A6A4[];
+extern const u16 D_0002A6B8[];
+extern "C" extern char D_0002A688[];
+extern "C" extern char D_0002A694[];
+extern "C" void func_0000D448(Unk_D_0003089C *m, s32 col, s32 idx, VmBarItem *item_) {
+    if (m->xmbar == 0) return;
+    if (col > m->xmbar->numColumns) return;
+    if (idx > NumItems(m->xmbar, col)) return;
+    if (m->view == 0) return;
+    VmBarItem *item = item_;
+    if (item_ == 0) {
+        VListIter it = m->ListAt(col).begin();
+        advance_it(it, idx);
+        item = *it;
+    }
+    if (item->unk18 != 0) {
+        m->xmbar->vfunc6C((col << 24) | (idx << 16) | 0x30, 2);
+        m->xmbar->SetTexture(m->unk5C->GetTexture(D_0002A688), (col << 24) | (idx << 16) | 0xA);
+        m->xmbar->SetTexture(m->unk5C->GetTexture(D_0002A694), (col << 24) | (idx << 16) | 0xB);
+    } else {
+        m->xmbar->vfunc6C((col << 24) | (idx << 16) | 0x30, 1);
+    }
+    m->xmbar->SetTexture(m->view->GetTexture(item->tex1A), (col << 24) | (idx << 16));
+    m->xmbar->SetTexture(m->view->GetTexture(item->tex32), (col << 24) | (idx << 16) | 0xE);
+    m->xmbar->SetTexture(m->view->GetTexture(item->tex4A), (col << 24) | (idx << 16) | 0x7);
+    if (item->unk0 == 0x14) {
+        Str_0000F020 s(m->disc.unk1C.buf);
+        m->xmbar->vfuncB0(&s, (col << 24) | (idx << 16) | 0x4);
+    } else {
+        Str_0000F020 s(scePaf_BB3CBD19(m->view, item->label62, -1));
+        m->xmbar->vfuncB0(&s, (col << 24) | (idx << 16) | 0x4);
+    }
+    if ((item->unk0 == 0xA) | (item->unk0 == 0xC) || item->unk0 == 0xF || item->unk0 == 0x13) {
+        u16 size[8];
+        vsh::FormatFreeSize_KB(reinterpret_cast<wchar_t *>(size), 8, func_0000D914(m));
+        Str_0000F020 s(scePaf_BB3CBD19(m->view, D_0002A6A4, -1));
+        s.Append(D_0002A6B8, sce_paf_private_wcslen((s32) D_0002A6B8));
+        s.Append(size, sce_paf_private_wcslen((s32) size));
+        {
+            Str_0000F020 t(s.buf);
+            m->xmbar->vfuncB0(&t, (col << 24) | (idx << 16) | 0x5);
+        }
+    }
+}
+#else
+extern const char D_0002A6A4[];
+extern const u16 D_0002A6B8[];
+extern "C" extern char D_0002A688[];
+extern "C" extern char D_0002A694[];
+extern "C" void func_0000D448(Unk_D_0003089C *m, s32 col, s32 idx, VmBarItem *item_) {
+    if (m->xmbar == 0) return;
+    if (col > m->xmbar->numColumns) return;
+    if (idx > NumItems(m->xmbar, col)) return;
+    if (m->view == 0) return;
+    VmBarItem *item = item_;
+    if (item_ == 0) {
+        VListIter it = m->ListAt(col).begin();
+        advance_it(it, idx);
+        item = *it;
+    }
+    if (item->unk18 != 0) {
+        m->xmbar->vfunc6C((col << 24) | (idx << 16) | 0x30, 2);
+        m->xmbar->SetTexture(m->unk5C->GetTexture(D_0002A688), (col << 24) | (idx << 16) | 0xA);
+        m->xmbar->SetTexture(m->unk5C->GetTexture(D_0002A694), (col << 24) | (idx << 16) | 0xB);
+    } else {
+        m->xmbar->vfunc6C((col << 24) | (idx << 16) | 0x30, 1);
+    }
+    m->xmbar->SetTexture(m->view->GetTexture(item->tex1A), (col << 24) | (idx << 16));
+    m->xmbar->SetTexture(m->view->GetTexture(item->tex32), (col << 24) | (idx << 16) | 0xE);
+    m->xmbar->SetTexture(m->view->GetTexture(item->tex4A), (col << 24) | (idx << 16) | 0x7);
+    if (item->unk0 == 0x14) {
+        Str_0000F020 s(m->disc.unk1C.buf);
+        m->xmbar->vfuncB0(&s, (col << 24) | (idx << 16) | 0x4);
+    } else {
+        Str_0000F020 s(scePaf_BB3CBD19(m->view, item->label62, -1));
+        m->xmbar->vfuncB0(&s, (col << 24) | (idx << 16) | 0x4);
+    }
+    if (((item->unk0 == 0xA) | (item->unk0 == 0xC) || item->unk0 == 0xF || item->unk0 == 0x13) && item->unk18 != 0) {
+        u16 size[8];
+        vsh::FormatFreeSize_KB(reinterpret_cast<wchar_t *>(size), 8, func_0000D914(m));
+        Str_0000F020 s(scePaf_BB3CBD19(m->view, D_0002A6A4, -1));
+        s.Append(D_0002A6B8, sce_paf_private_wcslen((s32) D_0002A6B8));
+        s.Append(size, sce_paf_private_wcslen((s32) size));
+        {
+            Str_0000F020 t(s.buf);
+            m->xmbar->vfuncB0(&t, (col << 24) | (idx << 16) | 0x5);
+        }
+    }
+}
+#endif
 #endif
 
 #if FW_VERSION < 201
