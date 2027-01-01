@@ -1342,7 +1342,7 @@ extern "C" void func_0002D1B0(char *arg0) {
 Class_0005DE90::~Class_0005DE90() {
 }
 
-INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_00061FC0);
+INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_00061FC0_v152);
 #endif
 
 #if FW_VERSION == 150

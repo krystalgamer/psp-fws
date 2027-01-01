@@ -498,10 +498,10 @@ s32 Self16088::Method_16088(s32 key, const V16_16088 &info_, u8 flag) {
 #endif
 
 #if FW_VERSION == 150
-extern "C" s32 func_000162DC(s32, s32, s32);
+extern "C" s32 func_00015BAC(s32, s32, s32);
 
 extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
-    if (func_000162DC(arg1, arg2, arg3) == 0) {
+    if (func_00015BAC(arg1, arg2, arg3) == 0) {
         V16_15C1C obj = func_00015C1C(arg1, arg2, arg3, 0, arg4);
         ((Self16088 *) arg1)->Method_16088(arg2, *(V16_16088 *) &obj, arg3);
     }
@@ -517,10 +517,10 @@ extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) 
 #endif
 
 #if FW_VERSION == 152
-extern "C" s32 func_000161EC(s32, s32, s32);
+extern "C" s32 func_00015BAC(s32, s32, s32);
 
 extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) {
-    if (func_000161EC(arg1, arg2, arg3) == 0) {
+    if (func_00015BAC(arg1, arg2, arg3) == 0) {
         V16_15C1C obj = func_00015C1C(arg1, arg2, arg3, 0, arg4);
         ((Self16088 *) arg1)->Method_16088(arg2, *(V16_16088 *) &obj, arg3);
     }

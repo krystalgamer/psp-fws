@@ -5935,7 +5935,11 @@ s32 func_00015560(MusicMainObj *arg0);
 s32 func_000155BC(MusicMainObj *arg0, s32 arg1);
 s32 func_000155C8(void);
 s32 func_00015A00(s32, s32, s32, s32, s32);
+#if FW_VERSION >= 103 && FW_VERSION < 201 && defined(__cplusplus)
+struct WStr15A64 func_00015A64(struct Obj155E8 *db, s32 item, s32 kind, s32 max);
+#else
 s32 func_00015A64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+#endif
 s32 func_00015B1C(void);
 s32 func_00015B4C(void);
 s32 func_00015C0C(void);
@@ -7226,7 +7230,7 @@ extern "C" void func_000110CC(void);
 extern "C" void func_0000F150(s32 arg0);
 extern u8 D_00061E2D;
 #if FW_VERSION == 103
-extern u8 D_00064B32;
+extern u8 D_00061E2D;
 #endif
 void func_00026E30(s32 *arg0);
 void func_00051580(s32 *arg0);

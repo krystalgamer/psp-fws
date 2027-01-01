@@ -76,11 +76,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D84C);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D510);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D5F0);
+INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001CBE0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D718);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D84C);
 #endif
 
 #if FW_VERSION < 201
@@ -768,7 +768,7 @@ extern "C" s32 func_0001D56C(void *arg0, void *arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION == 152
-extern "C" s32 func_0001C408(void *, void *, s32 *, s32, s32, s32, s32);
+extern "C" s32 func_0001C518(void *, void *, s32 *, s32, s32, s32, s32);
 
 extern "C" s32 func_0001D56C(void *arg0, void *arg1, s32 arg2) {
     s32 sp[4];
@@ -777,7 +777,7 @@ extern "C" s32 func_0001D56C(void *arg0, void *arg1, s32 arg2) {
     sp[0] = 0;
     sp[1] = 0;
     sp[2] = 4;
-    temp_s0 = func_0001C408(arg0, arg1, sp, arg2 & 0xFF, 0, 1, 0);
+    temp_s0 = func_0001C518(arg0, arg1, sp, arg2 & 0xFF, 0, 1, 0);
     if (D_00061FC8 != 0) {
         ((void (*)(s32))D_00061FC8)(4);
     }
@@ -1371,15 +1371,15 @@ void func_0001F4A0(void) {
 #endif
 
 #if FW_VERSION == 152
-extern TrackPos1EBEC D_000663F4;
+extern TrackPos1EBEC D_00066A74;
 
-/* the static initialisation and destruction of D_000663F4 */
+/* the static initialisation and destruction of D_00066A74 */
 extern "C" s32 func_0001F2C0(s32 initialize, s32 priority) {
     if (__builtin_expect(priority == 0xFFFF && initialize == 1, 0)) {
-        new (&D_000663F4) TrackPos1EBEC();
+        new (&D_00066A74) TrackPos1EBEC();
     }
     if (__builtin_expect(priority == 0xFFFF && initialize == 0, 0)) {
-        D_000663F4.TrackPos1EBEC::~TrackPos1EBEC();
+        D_00066A74.TrackPos1EBEC::~TrackPos1EBEC();
     }
 }
 
@@ -2049,7 +2049,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_000618BC);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_00061248);
+INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_000618B0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_00061254);
 #endif
@@ -3941,6 +3941,12 @@ s32 func_00020FE4(s32 fpl, void *p) {
 INCLUDE_RODATA("nonmatchings/music_plugin_0001E7E0", D_0005D174);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0002105C);
+#if FW_VERSION < 260
+extern "C" s32 func_0002105C(unsigned long *out) {
+    SceKernelSysClock t;
+    s32 r = sceKernelGetSystemTime(&t);
+    out[0] = t.hi;
+    out[1] = t.low;
+    return r;
+}
 #endif
