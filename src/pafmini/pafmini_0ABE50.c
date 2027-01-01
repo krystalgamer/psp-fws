@@ -1736,7 +1736,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CB6BC);
 #endif
 
 #if FW_VERSION < 200
-extern s32 func_000CECE8(s16);
 void func_000CBB78(void) {
     s16 delta;
     s16 byte_delta;
