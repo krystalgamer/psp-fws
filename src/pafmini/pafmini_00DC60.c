@@ -1,4 +1,5 @@
-/* compiler[100,150,151,152]: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
+/* compiler[151,152]: 1.8.3 */
 /* cflags: -O2 -ffunction-sections */
 /* cflags[100,150,151,152]: -O2 -ffunction-sections */
 /* lang: c++ */
@@ -184,6 +185,44 @@ void func_0000CBDC(struct Unk_func_0000CBDC_0 *arg0) {
     } else if (arg0 != NULL) {
         func_0000CB68((struct PafAnimTimer *)arg0);
         operator delete((void *) (arg0));
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_0000E2E8(struct PafAnimTimer *arg0) {
+    s32 temp_v0;
+    s32 temp_v1;
+
+    if (arg0->paused == 0) {
+        temp_v1 = arg0->count;
+        arg0->paused = 1U;
+        arg0->saved = temp_v1;
+        if (temp_v1 > 0) {
+            do {
+                InputDevice_PspPad_Unlock();
+                temp_v0 = arg0->count - 1;
+                arg0->count = temp_v0;
+            } while (temp_v0 > 0);
+        }
+    }
+}
+
+void func_0000E33C(struct PafAnimTimer *arg0) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+
+    if (arg0->paused != 0) {
+        temp_v0 = arg0->saved;
+        arg0->paused = 0U;
+        arg0->count = temp_v0;
+        if (temp_v0 > 0) {
+            do {
+                InputDevice_PspPad_Lock();
+                temp_v0_2 = arg0->saved - 1;
+                arg0->saved = temp_v0_2;
+            } while (temp_v0_2 > 0);
+        }
     }
 }
 #endif

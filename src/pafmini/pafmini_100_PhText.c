@@ -2,8 +2,8 @@
 /* compiler[100,150]: 1.5.1 */
 /* cflags[100,150,151,152]: -O2 -ffunction-sections */
 /* cst[100,150,151,152]: unmerged */
-/* compiler[151]: 1.7.1 */
-/* compiler[152]: 1.7.1 */
+/* compiler[151]: 1.8.3 */
+/* compiler[152]: 1.8.3 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "pafmini_decls.h"

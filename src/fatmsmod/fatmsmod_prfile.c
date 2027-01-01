@@ -55,7 +55,7 @@ void func_00004FAC(void)
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00004FAC);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
 s32 func_00005118(void) {
     char name[0x104];
     char outPath[0x104];
@@ -90,11 +90,11 @@ s32 func_00005118(void) {
 
     D_00027934.path[0] = '\\';
     D_00027934.path[1] = '\0';
-    curPathLen = 1;
-    outPos = 0;
-    hasLong = 0;
-    srcIdx = 0;
-    isMb = 0;
+curPathLen = 1;
+outPos = 0;
+srcIdx = 0;
+isMb = 0;
+hasLong = 0;
 
     while (1) {
         if (D_000276FC[srcIdx] == '\\' || D_000276FC[srcIdx] == '/') {
@@ -129,6 +129,11 @@ s32 func_00005118(void) {
             } else {
                 extLen++;
             }
+#if FW_VERSION == 152
+            if (D_000276FC[srcIdx] == '\0') {
+                break;
+            }
+#endif
             if (isMb != 1) {
                 isMb = func_0000A7C0((const u8 *)&D_000276FC[srcIdx - 1]);
             } else {
@@ -153,7 +158,7 @@ s32 func_00005118(void) {
             name[0] = 5;
         }
 
-        if (baseLen > 8 || extLen > 3 || dotCount > 1 || hasLong != 0) {
+        if (baseLen > 8 || extLen > 3 || dotCount > 1 || hasLong == 1) {
             D_00027934.de.name[0] = '\0';
             if (func_00006414(&D_00027934, name, 5, 0) == -1) {
                 D_000276E4->unk1C = savedUnk1C;
@@ -201,7 +206,7 @@ s32 func_00005118(void) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 271
+#if FW_VERSION > 152 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00005118);
 #endif
 
@@ -343,16 +348,23 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009FA0);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000A8F8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
+/* func_00004BBC applies: in Shift-JIS (code mode 1) only to ASCII */
+#if FW_VERSION >= 150
+#define HAS_CASE(c) (D_0001B128 != 1 || (u8)(c) < 0x7B)
+#else
+#define HAS_CASE(c) ((u8)(c) < 0x7B)
+#endif
+
 /* splits a path: the last component goes to D_00027CCC / D_00027B98, the directory part to D_000276FC, and D_00027C98 gets the 8.3 form
    and what kind of name it is. 0, or 0x16 (EINVAL) */
 
 s32 func_000057CC(char *path) {
     s32 done;
     s32 extLen;
+    s32 driveType; /* 0 = "\dir", 1 = "A:", 2 = "A:dir", 3 = "A:\dir", 5 = "dir" */
     s32 hasSpace;
     s32 i;
-    s32 driveType; /* 0 = "\dir", 1 = "A:", 2 = "A:dir", 3 = "A:\dir", 5 = "dir" */
     s32 state; /* 0 = before a component, 1 = in the name, 2 = in the extension */
     s32 err;
     s32 nameLen;
@@ -525,9 +537,11 @@ s32 func_000057CC(char *path) {
         return 0x16;
     }
     dirLen = i - compLen;
+#if FW_VERSION < 150
     if ((s8)D_00027CCC[0] == ' ') {
         return 0x16;
     }
+#endif
     D_00027C98.kind = 0;
     if (nameLen < 9 && extLen < 4 && compLen - 1 <= nameLen + extLen && hasSpace == 0) {
         s32 flags = 0;
@@ -538,10 +552,8 @@ s32 func_000057CC(char *path) {
             if (func_0000A7C0((const u8 *)&D_00027C98.name[i]) != 0) {
                 i++;
             } else {
-                u8 uc = D_00027C98.name[i];
-
-                if (uc < 0x7B) {
-                    s8 up = func_00004BBC((s8)uc);
+                if (HAS_CASE(D_00027C98.name[i])) {
+                    s8 up = func_00004BBC(D_00027C98.name[i]);
 
                     if (D_00027C98.name[i] != up) {
                         D_00027C98.name[i] = up;
@@ -558,10 +570,8 @@ s32 func_000057CC(char *path) {
             if (func_0000A7C0((const u8 *)&D_00027C98.ext[i]) != 0) {
                 i++;
             } else {
-                u8 uc = D_00027C98.ext[i];
-
-                if (uc < 0x7B) {
-                    s8 up = func_00004BBC((s8)uc);
+                if (HAS_CASE(D_00027C98.ext[i])) {
+                    s8 up = func_00004BBC(D_00027C98.ext[i]);
 
                     if (D_00027C98.ext[i] != up) {
                         D_00027C98.ext[i] = up;
@@ -600,10 +610,10 @@ s32 func_000057CC(char *path) {
     if (driveType == 0) {
         dirLen += 2;
     } else if (driveType == 2) {
-        src += 2;
         D_000276FC[0] = '\\';
         len = 1;
         extraLen = 1;
+        src += 2;
     } else if (driveType != 5) {
         src += 2;
     }
@@ -638,7 +648,7 @@ s32 func_000057CC(char *path) {
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 260) || FW_VERSION == 271
+#if (FW_VERSION >= 201 && FW_VERSION < 260) || FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000057CC);
 #endif
 
@@ -969,10 +979,13 @@ void func_0000D70C(s32 arg0, s32 arg1, s8 arg2, s8 arg3) {
    When the lookup cache is usable the search starts at its position (D_0001BCE8) and wraps around to it. */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00006414(PfDirCursor *cur, char *name, s8 flags, s8 count) {
     u8 chk[0x10];
     char lfn[0x100];
+#if FW_VERSION >= 102
+    char shortName[0x10];
+#endif
     u32 sector;
     u32 idx;
     u32 done;
@@ -1241,16 +1254,42 @@ s32 func_00006414(PfDirCursor *cur, char *name, s8 flags, s8 count) {
                                 cur->unk34 = sector + i / (D_0002790C.bytesPerSector >> 5);
                                 lfn[0] = '\0';
                                 chk[0] = 0;
+#if FW_VERSION >= 150
+                                func_0000793C(D_0002952C, 0, sizeof(D_0002952C));
+#endif
                             }
                             if (lfnState != 1) {
                                 lfnState = 0;
                             } else {
+#if FW_VERSION >= 150
+                                func_00008274((u8 *)de, (u8 *)lfn, 0, (s8 *)chk);
+#else
                                 func_000070E0((u8 *)de, (u8 *)lfn, 0, (s8 *)chk);
+#endif
                                 if ((c & ~0x40) == 1 && ord == 1) {
-                                    if (func_00007A5C(name, lfn) == 0 && (u8)lfn[0] != 0) {
+#if FW_VERSION >= 102
+                                    char *cmp;
+
+                                    /* the directory scan passes an empty buffer: compare with the short name and return the long one */
+                                    if (*name != '\0') {
+                                        cmp = name;
+                                    } else {
+                                        cmp = shortName;
+                                        func_000117FC(cmp, (const char *)cur);
+                                    }
+#else
+                                    char *cmp = name;
+
+#endif
+                                    if (func_00007A5C(cmp, lfn) == 0 && (u8)lfn[0] != 0) {
                                         if (flags & 8) {
                                             return 0x11;
                                         }
+#if FW_VERSION >= 102
+                                        if (*name == '\0') {
+                                            func_00007718(name, lfn, 0xFF);
+                                        }
+#endif
                                         lfnState = 2;
                                     } else {
                                         lfnState = 0;
@@ -1326,10 +1365,9 @@ s32 func_00006414(PfDirCursor *cur, char *name, s8 flags, s8 count) {
                     }
                 }
             }
-            if (found != 1) {
-                continue;
+            if (found == 1) {
+                break;
             }
-            break;
         }
         if (i != nEnts) {
             break;
@@ -1384,10 +1422,6 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00006414);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 282
 s32 func_00008230(const char *s) {
     const char *p = s;
@@ -1402,7 +1436,100 @@ s32 func_00008230(const char *s) {
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000CFDC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 201
+static inline s32 isEndOfName(const u8 *p) {
+    return p[0] == 0 && p[1] == 0;
+}
+
+/* Appends the 13 characters of a long-name entry to out, converted to the local code set, and to the UTF-16 name
+ * in D_0002952C. The text already present in both buffers is put back behind the new characters. */
+void func_00008274(u8 *ent, u8 *out, s8 lower, s8 *done) {
+    u8 mb[2];
+    u8 buf[0x100];
+    u8 wbuf[0x200];
+    u8 *start;
+    u8 *wp;
+    s32 len;
+    s32 wlen;
+    s32 n;
+    s32 wn;
+    s32 i;
+    u8 *base;
+
+    len = func_00004E68(out);
+    if (func_0000A7C0(out) != 0 && *out == 5) {
+        *out = 0xE5;
+    }
+    base = ent;
+    func_00007718(buf, out, len);
+    wlen = func_00008230((const char *)D_0002952C);
+    wp = (u8 *)D_0002952C;
+    func_00007718(wbuf, (u8 *)D_0002952C, wlen);
+    wn = wlen;
+    start = out;
+    func_0000793C((u8 *)D_0002952C, 0, sizeof(D_0002952C));
+    n = len;
+    func_0000793C(start, 0, 0x100);
+    for (i = 0; i < 13; i++) {
+        u8 lo;
+        u8 hi;
+
+        ent = base;
+        ent += D_00024BE0[i];
+        if (isEndOfName(ent)) {
+            break;
+        }
+        lo = ent[0];
+        hi = ent[1];
+        *wp++ = lo;
+        *wp++ = hi;
+        wn += 2;
+        switch (D_0001B128) {
+        case 1:
+            func_0001A620(lo, hi, &mb[0], &mb[1]);
+            break;
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+            func_00010C6C(lo, hi, &mb[0], &mb[1]);
+            break;
+        }
+        if (mb[1] == 0) {
+            if (lower == 0) {
+                *out++ = func_00004BBC(mb[0]);
+            } else {
+                *out++ = mb[0];
+            }
+            n++;
+        } else {
+            if (mb[0] == 0xE5 && i == 0) {
+                mb[0] = 5;
+            }
+            *out++ = mb[0];
+            *out++ = mb[1];
+            n += 2;
+        }
+    }
+    if (n < 0x100 && *done == 0) {
+        func_00007718(out, buf, len);
+        out[len] = 0;
+    } else {
+        *start = 0;
+        *done = 1;
+    }
+    if (wn < 0x1FF && *done == 0) {
+        func_00007718(wp, wbuf, wlen);
+        wp[wlen] = 0;
+        wp[wlen + 1] = 0;
+    } else {
+        D_0002952C[0] = 0;
+        *done = 1;
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00008274);
 #endif
 
@@ -2415,14 +2542,14 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00007C30);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000EB9C);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 /* read or write whole clusters of a file (mode bit 0: write, bit 1: start at cl itself instead of the
    next cluster); runs of consecutive clusters are transferred at once. clIdx is not used */
 s32 func_00008028(s8 mode, u32 size, u8 *data, u32 cl, u32 *clOut, u32 *done, u32 clIdx)
 {
     u32 last;
     u32 next;
-    s32 step = 0;
+    s32 step;
     u8 flags = mode; /* `mode` is then reused for the write bit: a variable of its own takes another stack slot */
     u32 bps;
     u32 spc;
@@ -2437,7 +2564,9 @@ s32 func_00008028(s8 mode, u32 size, u8 *data, u32 cl, u32 *clOut, u32 *done, u3
     *done = 0;
     last = cl;
     *clOut = last;
-    if (!(flags & 2)) {
+    if (flags & 2) {
+        step = 0;
+    } else {
         step = 1;
     }
     mode = flags & 1;
@@ -2515,10 +2644,6 @@ s32 func_00008028(s8 mode, u32 size, u8 *data, u32 cl, u32 *clOut, u32 *done, u3
     *clOut = last;
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00008028);
 #endif
 
 #if FW_VERSION < 200
@@ -2739,7 +2864,7 @@ s32 func_00008878(u8 *buf, u32 len) {
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00008878);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00008954(u32 cl, u32 value) {
     u32 off;
     u32 sector;
@@ -2796,10 +2921,11 @@ s32 func_00008954(u32 cl, u32 value) {
                 oldVal &= 0xFFF;
             }
             if (cl & 1) {
-                value |= cur & 0xF;
+                cur &= 0xF;
             } else {
-                value |= cur & 0xF000;
+                cur &= 0xF000;
             }
+            value |= cur;
         }
         if (D_00019E14[(s8)D_00019E0C - 'A'] < 0 && (D_000276E4->flags & 0x9000)) {
             oldVal |= buf[off];
@@ -2883,152 +3009,8 @@ s32 func_00008954(u32 cl, u32 value) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
-#if FW_VERSION == 150
-s32 func_00008954(u32 cl, u32 value) {
-    u32 off;
-    u32 sector;
-    u8 *buf;
-    u32 savedVal;
-    u32 oldVal;
-    s32 i;
-    u32 maxClus;
-
-    if (D_000276E4->flags & 0x8000) {
-        cl &= 0xFFFF;
-        value &= 0xFFFF;
-    } else if (!(D_000276E4->flags & 0x1000)) {
-        cl &= 0xFFF;
-        value &= 0xFFF;
-    }
-
-    if (cl > D_0001BCC4.clusterCount) {
-        D_00019E04 = 0x1C;
-        return -1;
-    }
-    if (func_00008314(cl, &off, &sector) == -1) {
-        return -1;
-    }
-
-    if (D_00019E14[(s8)D_00019E0C - 'A'] < 0) {
-        savedVal = value;
-        oldVal = 0;
-    }
-
-    if (!(D_000276E4->flags & 0x9000)) {
-        if (cl & 1) {
-            value <<= 4;
-        }
-    }
-
-    buf = D_000276E4->fatBuf;
-    if (off != D_0002790C.bytesPerSector * D_0001BCC4.cacheSectors - 1) {
-        if (D_000276E4->flags & 0x1000) {
-            if (D_00019E14[(s8)D_00019E0C - 'A'] < 0) {
-                oldVal = buf[off + 2] << 16;
-                oldVal |= buf[off + 3] << 24;
-            }
-            buf[off + 2] = value >> 16;
-            buf[off + 3] = value >> 24;
-        } else if (!(D_000276E4->flags & 0x8000)) {
-            u32 cur = (buf[off + 1] << 8) + buf[off];
-            if (D_00019E14[(s8)D_00019E0C - 'A'] < 0) {
-                if (cl & 1) {
-                    oldVal = cur >> 4;
-                } else {
-                    oldVal = cur;
-                }
-                oldVal &= 0xFFF;
-            }
-            if (cl & 1) {
-                value |= cur & 0xF;
-            } else {
-                value |= cur & 0xF000;
-            }
-        }
-        if (D_00019E14[(s8)D_00019E0C - 'A'] < 0 && (D_000276E4->flags & 0x9000)) {
-            oldVal |= buf[off];
-            oldVal |= buf[off + 1] << 8;
-        }
-        buf[off] = value;
-        buf[off + 1] = value >> 8;
-    } else {
-        s32 b0;
-
-        if (D_00019E14[(s8)D_00019E0C - 'A'] < 0) {
-            oldVal = buf[off];
-            if (cl & 1) {
-                oldVal >>= 4;
-            }
-        }
-        b0 = (s8)value;
-        if (cl & 1) {
-            b0 = (s8)(b0 | (buf[off] & 0xF));
-        }
-        {
-            u32 diff = sector - D_000276E4->fatBufSector;
-            D_00019E20[diff >> 5] |= 1 << (diff & 0x1F);
-        }
-        D_000276E4->flags |= 4;
-        buf[off] = b0;
-        if (__builtin_expect(func_00009BF0() == -1, 0)) {
-            return -1;
-        }
-        sector++;
-        if (func_000085D4(sector, &buf) == -1) {
-            return -1;
-        }
-        if (D_00019E14[(s8)D_00019E0C - 'A'] < 0) {
-            if (cl & 1) {
-                oldVal |= buf[0] << 4;
-            } else {
-                oldVal |= (buf[0] & 0xF) << 8;
-            }
-        }
-        b0 = (s8)(value >> 8);
-        if (!(cl & 1)) {
-            b0 |= ((s8 *)buf)[0] & 0xFFFFFFF0U;
-        }
-        buf[0] = b0;
-    }
-
-    D_000276E4->flags |= 4;
-    off++;
-    for (i = 0; i < 2; i++) {
-        u32 diff = sector - D_000276E4->fatBufSector;
-        D_00019E20[diff >> 5] |= 1 << (diff & 0x1F);
-        if (off % D_0002790C.bytesPerSector != 0 || off == D_0001BCC4.cacheSectors * D_0002790C.bytesPerSector) {
-            break;
-        }
-        sector++;
-    }
-
-    if (D_00019E14[(s8)D_00019E0C - 'A'] < 0) {
-        if (savedVal != 0 && oldVal == 0) {
-            D_00019E14[(s8)D_00019E0C - 'A']--;
-            if (func_00008878(buf, off) != 0) {
-                u16 u18 = D_0002790C.unk18;
-                maxClus = (D_0001BCC4.clusterCount / u18) * u18;
-                if (cl < maxClus) {
-                    D_00019E18[(s8)D_00019E0C - 'A'] -= u18;
-                }
-            }
-        } else if (savedVal == 0 && oldVal != 0) {
-            D_00019E14[(s8)D_00019E0C - 'A']++;
-            if (func_00008878(buf, off) != 0) {
-                u16 u18 = D_0002790C.unk18;
-                maxClus = (D_0001BCC4.clusterCount / u18) * u18;
-                if (cl < maxClus) {
-                    D_00019E18[(s8)D_00019E0C - 'A'] += u18;
-                }
-            }
-        }
-    }
-    return 0;
-}
-#else
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00008954);
-#endif
 #endif
 
 #if FW_VERSION < 201

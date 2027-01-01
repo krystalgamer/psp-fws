@@ -139,7 +139,7 @@ s32 func_00016CEC(s32 arg0, s32 arg1) {
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_00017464);
 
-extern "C" s32 func_00017530(s32 arg0, s32 *arg1, u8 arg2, s32 arg3);
+extern "C" s32 func_00016E18(s32 arg0, s32 *arg1, u8 arg2, s32 arg3);
 
 extern "C" s32 func_00017444(s32 arg0, s32 *arg1, u8 arg2) {
     s32 r = 0;
@@ -148,7 +148,7 @@ extern "C" s32 func_00017444(s32 arg0, s32 *arg1, u8 arg2) {
     }
     s32 t = arg1[1];
     if (t == 1) {
-        r = func_00017530(arg0, arg1, arg2, 1);
+        r = func_00016E18(arg0, arg1, arg2, 1);
     } else if (t >= 2) {
         if (t == 2) {
             r = func_00016DC8(arg0, (s32) arg1, arg2);
@@ -161,7 +161,7 @@ extern "C" s32 func_00017444(s32 arg0, s32 *arg1, u8 arg2) {
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_00017464);
 
-extern "C" s32 func_00017630(s32 arg0, s32 *arg1, u8 arg2, s32 arg3);
+extern "C" s32 func_00016E18(s32 arg0, s32 *arg1, u8 arg2, s32 arg3);
 
 extern "C" s32 func_00017544(s32 arg0, s32 *arg1, u8 arg2) {
     s32 r = 0;
@@ -170,7 +170,7 @@ extern "C" s32 func_00017544(s32 arg0, s32 *arg1, u8 arg2) {
     }
     s32 t = arg1[1];
     if (t == 1) {
-        r = func_00017630(arg0, arg1, arg2, 1);
+        r = func_00016E18(arg0, arg1, arg2, 1);
     } else if (t >= 2) {
         if (t == 2) {
             r = func_00016DC8(arg0, (s32) arg1, arg2);
@@ -183,7 +183,7 @@ extern "C" s32 func_00017544(s32 arg0, s32 *arg1, u8 arg2) {
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_00017464);
 
-extern "C" s32 func_00018880(s32 arg0, s32 *arg1, u8 arg2, s32 arg3);
+extern "C" s32 func_00016E18(s32 arg0, s32 *arg1, u8 arg2, s32 arg3);
 
 extern "C" s32 func_00018794(s32 arg0, s32 *arg1, u8 arg2) {
     s32 r = 0;
@@ -192,7 +192,7 @@ extern "C" s32 func_00018794(s32 arg0, s32 *arg1, u8 arg2) {
     }
     s32 t = arg1[1];
     if (t == 1) {
-        r = func_00018880(arg0, arg1, arg2, 1);
+        r = func_00016E18(arg0, arg1, arg2, 1);
     } else if (t >= 2) {
         if (t == 2) {
             r = func_00016DC8(arg0, (s32) arg1, arg2);
@@ -245,26 +245,7 @@ s32 func_00016DC8(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 152
-extern "C" s32 func_00017BCC(void *, s32, s32);
-extern "C" s32 func_00017C64(s32, void *);
-
-extern "C" s32 func_00016DC8(s32 arg0, s32 arg1, u8 arg2) {
-    void *sp0;
-    s32 ret = 0;
-    if (arg2 != 0) {
-        ret = func_000171A8(arg0, arg1, 1);
-    }
-    func_00017BCC(&sp0, arg0, arg1);
-    func_00017C64(arg0, &sp0);
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 150
-extern "C" s32 func_0001744C(void *, s32, s32);
-extern "C" s32 func_00017D60(s32, void *);
-
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_00016DC8(s32 arg0, s32 arg1, u8 arg2) {
     void *sp0;
     s32 ret = 0;
@@ -272,63 +253,73 @@ extern "C" s32 func_00016DC8(s32 arg0, s32 arg1, u8 arg2) {
         ret = func_000171A8(arg0, arg1, 1);
     }
     func_0001744C(&sp0, arg0, arg1);
-    func_00017D60(arg0, &sp0);
+    func_000174E0(arg0, &sp0);
     return ret;
 }
 #endif
 
-#if FW_VERSION == 103
-extern "C" s32 func_0001744C(void *, s32, s32);
-extern "C" s32 func_00018FB0(s32, void *);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+struct List16FB8;
 
-extern "C" s32 func_00016DC8(s32 arg0, s32 arg1, u8 arg2) {
+struct Node16FB8 {
+    Node16FB8 *prev;
+    Node16FB8 *next;
+    s32 val;
+};
+
+struct Iter16FB8 {
+    Node16FB8 *p;
+    Iter16FB8() : p(0) {}
+    Iter16FB8(Node16FB8 *x) : p(x) {}
+    ~Iter16FB8() {}
+    bool operator!=(const Iter16FB8 &o) const { return p != o.p; }
+    s32 &operator*() { return p->val; }
+    Iter16FB8 &operator++() { p = p->next; return *this; }
+};
+
+struct List16FB8 {
+    Node16FB8 *head;
+    Iter16FB8 begin() { return Iter16FB8(head->next); }
+    Iter16FB8 end() { return Iter16FB8(head); }
+    s32 Method_16E18(s32 obj_raw, u8 mark, s32 depth);
+    s32 Method_16FB8(u8 arg1);
+};
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 List16FB8::Method_16E18(s32 obj_raw, u8 mark, s32 depth) {
+    MusicPluginVt **obj = (MusicPluginVt **) obj_raw;
     void *sp0;
     s32 ret = 0;
-    if (arg2 != 0) {
-        ret = func_000171A8(arg0, arg1, 1);
+    s32 n1 = ((s32 (*)(MusicPluginVt **))(*obj)->fn28)(obj);
+    for (s32 i = 0; i < n1; i++) {
+        s32 child = ((s32 (*)(MusicPluginVt **, s32))(*obj)->fn24)(obj, i);
+        if (func_000172D0((u8 *) this, child) != 0) {
+            if (mark) {
+                func_000171A8((s32) this, child, 1);
+            }
+            func_0001744C((s32) &sp0, (s32) this, child);
+            func_000174E0((s32) this, &sp0);
+        }
     }
-    func_0001744C(&sp0, arg0, arg1);
-    func_00018FB0(arg0, &sp0);
+    s32 n2 = ((s32 (*)(MusicPluginVt **))(*obj)->fn20)(obj);
+    for (s32 i = 0; i < n2; i++) {
+        void **child = ((void **(*)(MusicPluginVt **, s32))(*obj)->fn1C)(obj, i);
+        if (func_000172D0((u8 *) this, (s32) child) != 0) {
+            Method_16E18((s32) child, mark, depth + 1);
+        }
+    }
+    if ((depth > 0) & (obj != 0)) {
+        if (mark) {
+            func_000171A8((s32) this, (s32) obj, 1);
+        }
+        func_0001744C((s32) &sp0, (s32) this, (s32) obj);
+        func_000174E0((s32) this, &sp0);
+    } else {
+        ret = 0x80070057;
+    }
     return ret;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_00017530);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_00017630);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_00018880);
-
-struct List16FB8;
-
-struct Node16FB8 {
-    Node16FB8 *prev;
-    Node16FB8 *next;
-    s32 val;
-};
-
-struct Iter16FB8 {
-    Node16FB8 *p;
-    Iter16FB8() : p(0) {}
-    Iter16FB8(Node16FB8 *x) : p(x) {}
-    ~Iter16FB8() {}
-    bool operator!=(const Iter16FB8 &o) const { return p != o.p; }
-    s32 &operator*() { return p->val; }
-    Iter16FB8 &operator++() { p = p->next; return *this; }
-};
-
-struct List16FB8 {
-    Node16FB8 *head;
-    Iter16FB8 begin() { return Iter16FB8(head->next); }
-    Iter16FB8 end() { return Iter16FB8(head); }
-    s32 Method_16E18(s32 obj_raw, s32 depth);
-    s32 Method_16FB8(u8 arg1);
-};
 
 s32 List16FB8::Method_16FB8(u8 arg1) {
     s32 ret = 0;
@@ -345,101 +336,7 @@ s32 List16FB8::Method_16FB8(u8 arg1) {
         ++it;
     }
     Iter16FB8 copy(it);
-    func_00018FB0((s32) this, (s32) &copy);
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 150
-struct List16FB8;
-
-struct Node16FB8 {
-    Node16FB8 *prev;
-    Node16FB8 *next;
-    s32 val;
-};
-
-struct Iter16FB8 {
-    Node16FB8 *p;
-    Iter16FB8() : p(0) {}
-    Iter16FB8(Node16FB8 *x) : p(x) {}
-    ~Iter16FB8() {}
-    bool operator!=(const Iter16FB8 &o) const { return p != o.p; }
-    s32 &operator*() { return p->val; }
-    Iter16FB8 &operator++() { p = p->next; return *this; }
-};
-
-struct List16FB8 {
-    Node16FB8 *head;
-    Iter16FB8 begin() { return Iter16FB8(head->next); }
-    Iter16FB8 end() { return Iter16FB8(head); }
-    s32 Method_16E18(s32 obj_raw, s32 depth);
-    s32 Method_16FB8(u8 arg1);
-};
-
-s32 List16FB8::Method_16FB8(u8 arg1) {
-    s32 ret = 0;
-    Iter16FB8 it = this->begin();
-    while (it != this->end()) {
-#if FW_VERSION == 100
-        ret = func_000171A8((s32) this, *it, arg1);
-#else
-        ret = func_000171A8((s32) this, *it, 0);
-#endif
-        if (ret == 0) {
-            break;
-        }
-        ++it;
-    }
-    Iter16FB8 copy(it);
-    func_00017D60((s32) this, (s32) &copy);
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 152
-struct List16FB8;
-
-struct Node16FB8 {
-    Node16FB8 *prev;
-    Node16FB8 *next;
-    s32 val;
-};
-
-struct Iter16FB8 {
-    Node16FB8 *p;
-    Iter16FB8() : p(0) {}
-    Iter16FB8(Node16FB8 *x) : p(x) {}
-    ~Iter16FB8() {}
-    bool operator!=(const Iter16FB8 &o) const { return p != o.p; }
-    s32 &operator*() { return p->val; }
-    Iter16FB8 &operator++() { p = p->next; return *this; }
-};
-
-struct List16FB8 {
-    Node16FB8 *head;
-    Iter16FB8 begin() { return Iter16FB8(head->next); }
-    Iter16FB8 end() { return Iter16FB8(head); }
-    s32 Method_16E18(s32 obj_raw, s32 depth);
-    s32 Method_16FB8(u8 arg1);
-};
-
-s32 List16FB8::Method_16FB8(u8 arg1) {
-    s32 ret = 0;
-    Iter16FB8 it = this->begin();
-    while (it != this->end()) {
-#if FW_VERSION == 100
-        ret = func_000171A8((s32) this, *it, arg1);
-#else
-        ret = func_000171A8((s32) this, *it, 0);
-#endif
-        if (ret == 0) {
-            break;
-        }
-        ++it;
-    }
-    Iter16FB8 copy(it);
-    func_00017C64((s32) this, (s32) &copy);
+    func_000174E0((s32) this, &copy);
     return ret;
 }
 #endif
@@ -449,7 +346,9 @@ struct List16FB8;
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION < 103
 extern "C" s32 func_00016E18(s32, s32, s32);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -485,7 +384,7 @@ s32 List16FB8::Method_16E18(s32 obj_raw, s32 depth) {
         if (func_000172D0((u8 *) this, child) != 0) {
             func_000171A8((s32) this, child, 1);
             func_0001744C((s32) &sp0, (s32) this, child);
-            ret = func_000174E0((s32) this, (s32) &sp0);
+            ret = func_000174E0((s32) this, &sp0);
         }
     }
     s32 n2 = ((s32 (*)(MusicPluginVt **))(*obj)->fn20)(obj);
@@ -498,7 +397,7 @@ s32 List16FB8::Method_16E18(s32 obj_raw, s32 depth) {
     if ((depth > 0) & (obj != 0)) {
         func_000171A8((s32) this, (s32) obj, 1);
         func_0001744C((s32) &sp0, (s32) this, (s32) obj);
-        ret = func_000174E0((s32) this, (s32) &sp0);
+        ret = func_000174E0((s32) this, &sp0);
     }
     return ret;
 }
@@ -518,7 +417,7 @@ s32 List16FB8::Method_16FB8(u8 arg1) {
         ++it;
     }
     Iter16FB8 copy(it);
-    func_000174E0((s32) this, (s32) &copy);
+    func_000174E0((s32) this, &copy);
     return ret;
 }
 #endif
@@ -815,13 +714,13 @@ Iter1744C List1744C::Find(s32 key) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_00017C64);
+INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_000174E0);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_00017D60);
+INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_000174E0);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_00018FB0);
+INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_000174E0);
 #endif

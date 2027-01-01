@@ -806,16 +806,25 @@ INCLUDE_ASM("nonmatchings/wlan_00011788", func_000168E8);
 INCLUDE_ASM("nonmatchings/wlan_00011788", func_00016D98);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00016F70(SceWlanMac *mac, s32 kind, s32 *out) {
     SceWlanMlmeSync *s = mac->sync;
-    u16 v;
+#if FW_VERSION >= 102
+    u32 timeout;
+#endif
+    SceWlanMlmePsReq req;
 
-    if (s->unk30 == 1)
+    if (s->unk30 == 1) {
+#if FW_VERSION >= 102
+        timeout = 5000000;
+        sceKernelWaitEventFlag(s->evf38, 0x200, 1, NULL, &timeout);
+#else
         sceKernelWaitEventFlag(s->evf38, 0x200, 1, NULL, NULL);
+#endif
+    }
     if (kind != 0xC) {
-        v = 2;
-        if (func_0000F7A0(mac, 0xC, &v) == 0 && func_000122B8(mac, 0xC, &v) == 0 && v == 2)
+        req.mode = 2;
+        if (wlanMlmeRequest(mac, 0xC, &req) == 0 && func_000122B8(mac, 0xC, &req) == 0 && req.mode == 2)
             *out = 1;
     }
     return 0;

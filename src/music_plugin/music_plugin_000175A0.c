@@ -387,8 +387,58 @@ void func_00017F3C(s32 arg0, s32 arg1, void *arg2, s32 arg3) {
 }
 #endif
 
+#if FW_VERSION < 201
+extern const u16 D_0005CE6C[];
+struct Alloc17F9C { ~Alloc17F9C() {} };
+struct WStr17F9C {
+    char *ptr;
+    s32 len;
+    WStr17F9C(const u16 *p, const Alloc17F9C &a = Alloc17F9C()) {
+        ptr = &PRX_ZERO;
+        len = 0;
+        ((void *(*)(void *, const u16 *))func_000012F0)(this, p);
+    }
+    ~WStr17F9C() {}
+};
+struct Del17F9C {
+    virtual ~Del17F9C();
+};
+struct Obj17F9C {
+    u8 pad0[4];
+    u16 buf4[1];
+    WStr17F9C Format(Del17F9C *a1, s32 maxLen);
+};
+#endif
+
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_0001876C);
+#if FW_VERSION >= 150
+extern const u16 D_0005CD2C[];
+#else
+extern const char D_0005FB60[];
+#endif
+
+WStr17F9C Obj17F9C::Format(Del17F9C *a1, s32 maxLen) {
+    s32 n = func_00017DF8((s32)this, (s32)a1, maxLen);
+    if (__builtin_expect(a1 != 0, 1)) {
+        delete a1;
+    }
+    if (n == 0) {
+#if FW_VERSION >= 150
+        return WStr17F9C(D_0005CD2C); /* L"" */
+#else
+        return WStr17F9C((const u16 *) D_0005FB60); /* L"" */
+#endif
+    }
+    if (n <= maxLen) {
+        this->buf4[n + 1] = 0;
+    } else {
+        this->buf4[maxLen - 1] = 0x2E;
+        this->buf4[maxLen] = 0x2E;
+        this->buf4[maxLen + 1] = 0x2E;
+        this->buf4[maxLen + 2] = 0;
+    }
+    return WStr17F9C(this->buf4);
+}
 
 struct Text18954 {
     virtual ~Text18954();
@@ -423,7 +473,34 @@ extern "C" u16 *func_00018954(Conv18954 *conv, Text18954 *text, s32 max) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018868);
+#if FW_VERSION >= 150
+extern const u16 D_0005CD2C[];
+#else
+extern const char D_0005FB60[];
+#endif
+
+WStr17F9C Obj17F9C::Format(Del17F9C *a1, s32 maxLen) {
+    s32 n = func_00017DF8((s32)this, (s32)a1, maxLen);
+    if (__builtin_expect(a1 != 0, 1)) {
+        delete a1;
+    }
+    if (n == 0) {
+#if FW_VERSION >= 150
+        return WStr17F9C(D_0005CD2C); /* L"" */
+#else
+        return WStr17F9C((const u16 *) D_0005FB60); /* L"" */
+#endif
+    }
+    if (n <= maxLen) {
+        this->buf4[n + 1] = 0;
+    } else {
+        this->buf4[maxLen - 1] = 0x2E;
+        this->buf4[maxLen] = 0x2E;
+        this->buf4[maxLen + 1] = 0x2E;
+        this->buf4[maxLen + 2] = 0;
+    }
+    return WStr17F9C(this->buf4);
+}
 
 struct Text18954 {
     virtual ~Text18954();
@@ -458,7 +535,34 @@ extern "C" u16 *func_00018954(Conv18954 *conv, Text18954 *text, s32 max) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00019A88);
+#if FW_VERSION >= 150
+extern const u16 D_0005CD2C[];
+#else
+extern const char D_0005FB60[];
+#endif
+
+WStr17F9C Obj17F9C::Format(Del17F9C *a1, s32 maxLen) {
+    s32 n = func_00017DF8((s32)this, (s32)a1, maxLen);
+    if (__builtin_expect(a1 != 0, 1)) {
+        delete a1;
+    }
+    if (n == 0) {
+#if FW_VERSION >= 150
+        return WStr17F9C(D_0005CD2C); /* L"" */
+#else
+        return WStr17F9C((const u16 *) D_0005FB60); /* L"" */
+#endif
+    }
+    if (n <= maxLen) {
+        this->buf4[n + 1] = 0;
+    } else {
+        this->buf4[maxLen - 1] = 0x2E;
+        this->buf4[maxLen] = 0x2E;
+        this->buf4[maxLen + 1] = 0x2E;
+        this->buf4[maxLen + 2] = 0;
+    }
+    return WStr17F9C(this->buf4);
+}
 
 struct Text18954 {
     virtual ~Text18954();
@@ -492,28 +596,6 @@ extern "C" u16 *func_00018954(Conv18954 *conv, Text18954 *text, s32 max) {
 }
 #endif
 
-#if FW_VERSION < 201
-extern const u16 D_0005CE6C[];
-struct Alloc17F9C { ~Alloc17F9C() {} };
-struct WStr17F9C {
-    char *ptr;
-    s32 len;
-    WStr17F9C(const u16 *p, const Alloc17F9C &a = Alloc17F9C()) {
-        ptr = &PRX_ZERO;
-        len = 0;
-        ((void *(*)(void *, const u16 *))func_000012F0)(this, p);
-    }
-    ~WStr17F9C() {}
-};
-struct Del17F9C {
-    virtual ~Del17F9C();
-};
-struct Obj17F9C {
-    u8 pad0[4];
-    u16 buf4[1];
-    WStr17F9C Format(Del17F9C *a1, s32 maxLen);
-};
-#endif
 
 #if FW_VERSION == 100
 WStr17F9C Obj17F9C::Format(Del17F9C *a1, s32 maxLen) {
