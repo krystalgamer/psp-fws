@@ -478,7 +478,19 @@ s32 func_000222F8(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00022308);
+extern const char D_0005D3F0[], D_0005D408[];
+extern "C" s32 D_00065B84;
+
+extern "C" s32 func_00022308(s32 arg0) {
+    s32 bits = 0x10;
+    if (arg0 != 0) {
+        bits = 0x20;
+    }
+    if (func_000204EC(D_00065B84, bits) != 0) {
+        func_00024D58(D_0005D3F0, 0x83, "ms_au_cr_dec_exe_cb", D_0005D408);
+    }
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00021498", D_0005D3F0);
 
