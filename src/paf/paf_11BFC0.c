@@ -259,7 +259,11 @@ void func_0011C6A8(void *arg0, void *arg1) {
 
 #if FW_VERSION < 270 || FW_VERSION == 282
 void func_0011C6C4(s32 arg0, s32 arg1) {
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+    func_0011FECC((struct AllocC5EC0 *) &D_001A7DA8, (struct FreeNodeC5EC0 *) arg0, arg1);
+#else
     func_0011FECC((s32) &D_001A7DA8, arg0, arg1);
+#endif
     D_001A7D88 = 1;
 }
 #endif

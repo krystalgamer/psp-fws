@@ -1283,3 +1283,5 @@ _ZN3paf7PhSTextC1EPNS_9PhSRenderEi = func_0006235C;
 _ZN3paf9PhSpinVecIPNS_8PhWidgetEE6ResizeEi = func_0007611C;
 _ZN3paf9PhSpinVecIfE6ResizeEi = func_0007EDAC;
 _ZN3paf9PhSpinVecIhE6ResizeEi = func_0007ECC4;
+func_0007A5D0 = _ZN9Obj_7A5D05Draw1Ei;
+func_0007BD44 = _ZN9Obj_7A5D05Draw3Ei;

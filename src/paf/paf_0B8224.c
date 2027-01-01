@@ -245,11 +245,16 @@ void func_000CD0E4(s32, s32, s32, s32);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_000B8888(s32 *arg0) {
+#if FW_VERSION >= 150
+    if (D_001A52BC == 0) {
+#else
     if (D_001A52BC != 0) {
         return 1;
     }
+    {
+#endif
     long ax = 0;
     long ay = 0;
     u32 mods = 0;
@@ -339,6 +344,12 @@ analog:
             D_00138F98 = 0;
         }
     }
+    }
+#if FW_VERSION >= 150
+    else if (D_00138F9C != 0) {
+        ((u32 (*)(void))D_00138F9C)();
+    }
+#endif
     return 1;
 }
 #else

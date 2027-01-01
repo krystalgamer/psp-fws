@@ -960,7 +960,7 @@ extern "C" int func_0008DF90(int x) {
 }
 
 void func_0008E040(s32 arg0, s32 arg1) {
-    func_00091848((s32) &D_000E20E8, arg0, arg1);
+    func_00091848((struct AllocAB40C_150 *) &D_000E20E8, (struct FreeNodeAB40C_150 *) arg0, arg1);
     D_000E20C8 = 1;
 }
 
@@ -1994,11 +1994,23 @@ void func_000AB364(struct PafSemaPool *arg0) {
     sceKernelDeleteSema(arg0->sema);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0A85C0", func_00091848);
-
-#if FW_VERSION == 150
 struct FreeNodeAB40C_150 { u32 pad0; FreeNodeAB40C_150 *prev; FreeNodeAB40C_150 *next; u32 size; };
 struct AllocAB40C_150 { u32 align; u32 pad4; u32 freeBytes; FreeNodeAB40C_150 head; void *endPtr; s32 sema; };
+extern "C" s32 func_00091848(AllocAB40C_150 *p, FreeNodeAB40C_150 *a, u32 size) {
+    SemaLockAB40C lock(&p->sema);
+    if (a != 0 && size != 0) {
+        p->head.prev = a;
+        p->head.next = a;
+        a->prev = &p->head;
+        a->next = &p->head;
+        p->endPtr = (u8 *) a + size;
+        a->size = size;
+        p->pad4 = size;
+        p->freeBytes = size;
+    }
+}
+
+#if FW_VERSION == 150
 struct Surf_AB40C_150 { s32 Method(s32 align_, s32 size_); };
 s32 Surf_AB40C_150::Method(s32 align_, s32 size_) {
     AllocAB40C_150 *self = (AllocAB40C_150 *)((s32)this);

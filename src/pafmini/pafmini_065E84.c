@@ -740,7 +740,7 @@ struct SemaLk50C88 {
 struct Obj50C88 {
     u8 pad0[8]; List50C88 list;
     u8 padC[8]; u8 f14[0xC];
-    void *f20; s32 sema; u8 f28[0x10];
+    void *f20; s32 sema; u8 f28[9]; volatile u8 f31;
 };
 struct H_00050F60;
 extern "C" void func_00050FE0(PafList<int> *, int *);
@@ -2473,7 +2473,18 @@ void JobQueue_50B3C_150::Process() {
     sceKernelSignalSema(sema, 1);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_065E84", func_00050C88);
+extern "C" s32 func_00050C88(Obj50C88 *a0, void *a1) {
+    SemaLk50C88 lk(&a0->sema);
+    ListIter50C88 it;
+    ((void (*)(void *, void **))func_00050FE0)(a0->f14, &a1);
+    if (a0->f20 == a1) a0->f31 = 1;
+    for (it = a0->list.begin(); it != a0->list.end(); it++) {
+        if (*it == a1) return 1;
+    }
+    ((void (*)(void *, void **))func_00050F60)(&a0->list, &a1);
+    func_000A47CC((struct PafCond *) a0->f28);
+    return 1;
+}
 
 extern "C" s32 func_00050D54(void *pp, void *v) {
     SemaLk50C88 lock(&((Obj50C88 *) pp)->sema);

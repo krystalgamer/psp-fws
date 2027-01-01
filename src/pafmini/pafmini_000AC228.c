@@ -2255,8 +2255,108 @@ s32 EvQueue_961AC::Pop(s32 *out) {
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_0009621C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" {
+struct AtokEngine_150;
+s32 func_000B2AA4(struct AtokEngine_150 *engine);
+s32 func_000B3068(struct AtokEngine_150 *engine, s32 no, char *buf, s32 *len);
+s32 func_000B329C(s32 a0, s32 a1);
+void func_000B310C();
+void func_00096C4C();
+void func_00096E18();
+void func_0009674C();
+}
+struct Ops_B2920 {
+    s32 f00;
+    void *f04;
+    void *f08;
+    void *f0C;
+    void *f10;
+    void *f14;
+    void *f18;
+    void *f1C;
+    void *f20;
+    void *f24;
+    void *f28;
+    void *f2C;
+    void *f30;
+    void *f34;
+    void *f38;
+    void *f3C;
+    void *f40;
+    void *f44;
+    void *f48;
+    void *f4C;
+    void *f50;
+    void *f54;
+    void *f58;
+    void *f5C;
+    void *f60;
+    void *f64;
+    void *f68;
+    void *f6C;
+    void *f70;
+    void *f74;
+    void *f78;
+    void *f7C;
+    void *f80;
+    void *f84;
+    void *f88;
+    void *f8C;
+};
+struct Ctx_B2920 {
+    u8 pad0[0xDBC];
+    s32 unkDBC;
+    s32 unkDC0;
+};
+extern "C" s32 func_000B2920(Ctx_B2920 *ctx, Ops_B2920 *ops) {
+    ops->f0C = (void *)func_000B2AA4;
+    ops->f10 = (void *)func_000B2B88;
+    ops->f1C = (void *)func_00096554;
+    ops->f20 = (void *)func_000B2CB8;
+    ops->f24 = (void *)func_00096654;
+    ops->f28 = (void *)func_0009665C;
+    ops->f2C = (void *)func_000966A4;
+    ops->f30 = (void *)func_000966EC;
+    ops->f34 = (void *)func_0009671C;
+    ops->f38 = (void *)func_00096888;
+    ops->f3C = (void *)func_00096890;
+    ops->f40 = (void *)func_00096898;
+    ops->f44 = (void *)func_000968A0;
+    ops->f48 = (void *)func_000B2F40;
+    ops->f4C = (void *)func_000968B0;
+    ops->f50 = (void *)func_000968E0;
+    ops->f54 = (void *)func_00096910;
+    ops->f58 = (void *)func_00096940;
+    ops->f5C = (void *)func_000B3068;
+    ops->f64 = (void *)func_000B310C;
+    ops->f60 = (void *)func_000B329C;
+    ops->f68 = (void *)func_00096C4C;
+    ops->f6C = (void *)func_00096E18;
+    ops->f70 = (void *)func_00096970;
+    ops->f74 = (void *)func_000969A0;
+    ops->f04 = 0;
+    ops->f08 = 0;
+    ops->f80 = 0;
+    ops->f84 = 0;
+    ops->f88 = 0;
+    ops->f8C = 0;
+    ops->f14 = (void *)func_000B2BF4;
+    ops->f18 = (void *)func_000B2BF4;
+    ops->f78 = (void *)func_0009674C;
+    ops->f7C = (void *)func_00096834;
+    ops->f00 = 1;
+    ctx->unkDBC = 0;
+    ctx->unkDC0 = 0;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B2920);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 282
 
 #if FW_VERSION < 200
 extern "C" s32 func_000B3540(AtokEngine_150 *engine);

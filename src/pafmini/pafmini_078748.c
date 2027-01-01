@@ -580,7 +580,7 @@ struct Obj_7A5D0 {
 extern "C" void func_0007BE90(void *, s32);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void Obj_7A5D0::Draw1(s32) {
     float one = 1.0f;
     this->f1548 = 2;
@@ -594,7 +594,11 @@ void Obj_7A5D0::Draw1(s32) {
         ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p280, 0x12, v);
     }
     if (this->p284 != 0) {
+#if FW_VERSION >= 150
+        vec4 v(336.0f, 0.0f, 0.0f, one);
+#else
         vec4 v(331.0f, 0.0f, 0.0f, one);
+#endif
         ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p284, 0x12, v);
     }
     func_0007BE90(this, this->f1548 | this->f154C);
@@ -602,8 +606,10 @@ void Obj_7A5D0::Draw1(s32) {
     func_0003DE84((s32)this->s2C0, 0x19, 0);
     func_0003DE84((s32)this->s8D0, 0x19, this->f153C);
     this->bFC = 0;
+#if FW_VERSION == 100
     this->b1CC = 0;
     this->b75C = 0;
+#endif
     if (this->p288 != 0) {
         this->p288->bC = 0;
     }
@@ -1278,7 +1284,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007B818);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007BB34);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void Obj_7A5D0::Draw3(s32) {
     float one = 1.0f;
     this->f1548 = 2;
@@ -1292,7 +1298,11 @@ void Obj_7A5D0::Draw3(s32) {
         ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p280, 0x12, v);
     }
     if (this->p284 != 0) {
+#if FW_VERSION >= 150
+        vec4 v(322.0f, 0.0f, 0.0f, one);
+#else
         vec4 v(317.0f, 0.0f, 0.0f, one);
+#endif
         ((void (*)(void *, s32, const vec4 &))func_0004A290)(this->p284, 0x12, v);
     }
     func_0007BE90(this, this->f1548 | this->f154C);
@@ -1301,8 +1311,10 @@ void Obj_7A5D0::Draw3(s32) {
     func_0003DE84((s32)this->s8D0, 0x19, this->f153C);
     this->bFC = 0;
     this->b68C = 0;
+#if FW_VERSION == 100
     this->b1CC = 0;
     this->b75C = 0;
+#endif
     if (this->p288 != 0) {
         this->p288->bC = 0;
     }
