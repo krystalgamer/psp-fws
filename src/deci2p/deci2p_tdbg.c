@@ -3,7 +3,7 @@
 
 /* ---- kernel object information ---- */
 
-/* The long members are another alias class than the int members: their stores are scheduled as independent. */
+/* The long members of the kernel's structures are another alias class than the int members of the messages. */
 
 typedef struct SceKernelSysClock {
     u32 low;
@@ -96,10 +96,19 @@ typedef struct SceKernelAlarmInfo {
 typedef struct SceKernelVTimerInfo {
     unsigned long size;
     char name[32];
-    s32 active;
-    u64 base;
-    u64 current;
-    u64 schedule;
+    long active;
+    struct {
+        unsigned long low;
+        unsigned long hi;
+    } base;
+    struct {
+        unsigned long low;
+        unsigned long hi;
+    } current;
+    struct {
+        unsigned long low;
+        unsigned long hi;
+    } schedule;
     u32 (*handler)(SceUID id, SceKernelSysClock *base, SceKernelSysClock *current, void *common);
     void *common;
 } SceKernelVTimerInfo;
@@ -111,31 +120,34 @@ typedef struct SceThreadContext {
 } SceThreadContext;
 
 typedef struct SceKernelThreadDebugStatus {
-    unsigned long size;
+    long size;
     char name[32];
-    unsigned long attr;
-    s32 status;
+    long attr;
+    long status;
     s32 (*entry)(SceSize args, void *argp);
     void *stack;
-    s32 stackSize;
+    long stackSize;
     void *kstack;
-    s32 kstackSize;
+    long kstackSize;
     void *gp;
-    s32 initPriority;
-    s32 currentPriority;
-    s32 waitType;
+    long initPriority;
+    long currentPriority;
+    long waitType;
     long waitId;
-    s32 wakeupCount;
-    s32 exitStatus;
-    SceKernelSysClock runClocks;
-    unsigned long intrPreemptCount;
-    unsigned long threadPreemptCount;
-    unsigned long releaseCount;
-    s32 unk70;
+    long wakeupCount;
+    long exitStatus;
+    struct {
+        unsigned long low;
+        unsigned long hi;
+    } runClocks;
+    long intrPreemptCount;
+    long threadPreemptCount;
+    long releaseCount;
+    long unk70;
     SceThreadContext *context;
-    u32 vfpuContext;
-    u32 unk7C;
-    u32 unk80;
+    long vfpuContext;
+    long unk7C;
+    long unk80;
 } SceKernelThreadDebugStatus;
 
 typedef struct IntrHandlerInfo {
@@ -147,7 +159,7 @@ typedef struct IntrHandlerInfo {
     u16 subCnt;
     u16 level;
     u16 enabled;
-    u32 callCount;
+    unsigned long callCount;
     u64 totalClock;
     u64 minClock;
     u64 maxClock;
@@ -262,8 +274,8 @@ typedef struct TdbgVTimer {
     u32 currentHigh;
     u32 scheduleLow;
     u32 scheduleHigh;
-    u32 (*handler)(SceUID id, SceKernelSysClock *base, SceKernelSysClock *current, void *common);
-    void *common;
+    u32 handler;
+    u32 common;
 } TdbgVTimer;
 
 typedef struct TdbgMbx {
@@ -283,9 +295,9 @@ typedef struct TdbgIntrReq {
 typedef struct TdbgIntr {
     DbgpHdr hdr;
     char name[32];
-    void *entry;
-    void *common;
-    void *gp;
+    u32 entry;
+    u32 common;
+    u32 gp;
     u16 intr;
     u16 subCnt;
     u16 level;
@@ -302,28 +314,28 @@ typedef struct TdbgIntr {
 typedef struct TdbgThread {
     SceUID id;
     char name[32];
-    unsigned long attr;
+    s32 attr;
     s32 status;
-    s32 (*entry)(SceSize args, void *argp);
-    void *stack;
+    u32 entry;
+    u32 stack;
     s32 stackSize;
     s32 kstack; /* the size of the other stack by mistake */
     s32 kstackSize;
-    void *gp;
+    u32 gp;
     s32 initPriority;
     s32 currentPriority;
     s32 waitType;
-    long waitId;
+    s32 waitId;
     s32 wakeupCount;
     s32 exitStatus;
     SceKernelSysClock runClocks;
-    unsigned long intrPreemptCount;
-    unsigned long threadPreemptCount;
-    unsigned long releaseCount;
+    s32 intrPreemptCount;
+    s32 threadPreemptCount;
+    s32 releaseCount;
     s32 unk70;
     u32 gpr[32];
     u32 fpr[32];
-    u32 unk174;
+    s32 unk174;
     u32 unk178[7];
     u32 vfpr[0x90];
     u32 invalid[9]; /* one bit per register without a saved value */
@@ -636,7 +648,116 @@ void func_00002588(Tdbg *tdbg) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/deci2p_tdbg", func_0000278C);
+void func_0000278C(Tdbg *tdbg) {
+    SceKernelThreadDebugStatus status;
+    DbgpHdr *hdr = &tdbg->dbgp->request->u.hdr;
+    TdbgThread *info;
+    u32 *invalid;
+    SceThreadContext *context;
+    s32 ret;
+    s32 i;
+
+    hdr->deci2p.len = sizeof(DbgpHdr) + sizeof(TdbgThread);
+    hdr->type = 0x33;
+    hdr->count = 1;
+    status.size = sizeof(status);
+    ret = sceKernelReferThreadDebugStatus(((TdbgThread *)(hdr + 1))->id, &status);
+    switch (ret) {
+    case 0:
+        break;
+    case 0x80020197:
+        tdbg->dbgp->request->u.hdr.result = TDBG_RESULT_NOT_FOUND;
+        return;
+    case 0x80020198:
+        tdbg->dbgp->request->u.hdr.result = TDBG_RESULT_NOT_FOUND;
+        return;
+    default:
+        tdbg->dbgp->request->u.hdr.result = TDBG_RESULT_INVALID;
+        return;
+    }
+    info = (TdbgThread *)tdbg->dbgp->request->data;
+    invalid = ((TdbgThread *)tdbg->dbgp->request->data)->invalid;
+    copyMemory(info->name, status.name, sizeof(info->name));
+    info->attr = status.attr;
+    info->status = status.status;
+    info->entry = (u32)status.entry;
+    info->stack = (u32)status.stack;
+    info->stackSize = status.stackSize;
+    info->kstack = status.stackSize;
+    info->kstackSize = status.kstackSize;
+    info->gp = (u32)status.gp;
+    info->initPriority = status.initPriority;
+    info->currentPriority = status.currentPriority;
+    info->waitType = status.waitType;
+    info->waitId = status.waitId;
+    info->wakeupCount = status.wakeupCount;
+    info->exitStatus = status.exitStatus;
+    info->runClocks.low = status.runClocks.low;
+    info->runClocks.hi = status.runClocks.hi;
+    info->intrPreemptCount = status.intrPreemptCount;
+    info->threadPreemptCount = status.threadPreemptCount;
+    info->releaseCount = status.releaseCount;
+    info->unk70 = status.unk70;
+    if (status.status == 0x10 || status.status == 0x20) {
+        for (i = 0; i < 32; i++) {
+            info->gpr[i] = info->fpr[i] = -1;
+        }
+        info->unk174 = info->unk178[0] = -1;
+        info->unk178[1] = info->unk178[2] = -1;
+        info->unk178[3] = info->unk178[4] = info->unk178[5] = info->unk178[6] = -1;
+        invalid[0] = invalid[1] = invalid[2] = -1;
+        invalid[4] = invalid[5] = invalid[6] = invalid[7] = -1;
+        invalid[3] = -1;
+        return;
+    }
+    context = status.context;
+    for (i = 0; i < 32; i++) {
+        info->gpr[i] = context->gpr[i];
+        info->fpr[i] = context->fpr[i];
+    }
+    info->unk174 = g_kdbgRegs.r.fcr0;
+    info->unk178[0] = context->unk100[0];
+    info->unk178[1] = context->unk100[1];
+    info->unk178[2] = context->unk100[2];
+    info->unk178[3] = context->unk100[3];
+    info->unk178[4] = context->unk100[4];
+    info->unk178[5] = context->unk100[5];
+    info->unk178[6] = context->unk100[6];
+    switch (context->gpr[0]) {
+    case 0:
+        info->gpr[0] = 0;
+        info->gpr[8] = info->gpr[9] = info->gpr[10] = info->gpr[11] = info->gpr[12] = info->gpr[13] =
+            info->gpr[14] = info->gpr[15] = info->gpr[16] = info->gpr[17] = info->gpr[18] = info->gpr[19] =
+            info->gpr[20] = info->gpr[21] = info->gpr[22] = info->gpr[23] = info->gpr[24] = info->gpr[25] = -1;
+        for (i = 0; i < 32; i++) {
+            info->fpr[i] = -1;
+        }
+        invalid[0] = 0x03FFFF00;
+        invalid[1] = -1;
+        invalid[2] = 0;
+        break;
+    case 1:
+        info->gpr[0] = 0;
+        info->gpr[1] = info->gpr[4] = info->gpr[5] = info->gpr[6] = info->gpr[7] = info->gpr[8] =
+            info->gpr[9] = info->gpr[10] = info->gpr[11] = info->gpr[12] = info->gpr[13] = info->gpr[14] =
+            info->gpr[15] = info->gpr[24] = info->gpr[25] = -1;
+        for (i = 0; i < 23; i++) {
+            info->fpr[i] = -1;
+        }
+        info->unk178[1] = info->unk178[2] = -1;
+        invalid[0] = 0x0300FFF3;
+        invalid[1] = 0x00FFFFFF;
+        invalid[2] = 0xC;
+        break;
+    case 4:
+        info->gpr[0] = 0;
+        invalid[0] = invalid[1] = invalid[2] = 0;
+        break;
+    }
+    copyMemory(info->vfpr, &status.vfpuContext, sizeof(info->vfpr));
+    invalid[4] = invalid[5] = invalid[6] = invalid[7] = 0;
+    invalid[3] = 0;
+}
 
 void func_00002BB0(Tdbg *tdbg) {
     SceUID ids[TDBG_MAX_ID];
@@ -676,7 +797,41 @@ void func_00002BB0(Tdbg *tdbg) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/deci2p_tdbg", func_00002D68);
+void func_00002D68(Tdbg *tdbg) {
+    IntrHandlerInfo handler;
+    DbgpHdr *hdr = &tdbg->dbgp->request->u.hdr;
+    TdbgIntrReq *req;
+    TdbgIntr *info;
+    s32 intr;
+    s32 sub;
+
+    hdr->type = 0x37;
+    hdr->deci2p.len = sizeof(TdbgIntr);
+    req = (TdbgIntrReq *)tdbg->dbgp->request;
+    info = (TdbgIntr *)tdbg->dbgp->request;
+    handler.size = sizeof(handler);
+    intr = req->intr;
+    sub = req->sub;
+    if (QueryIntrHandlerInfo(intr, sub, &handler) != 0) {
+        tdbg->dbgp->request->u.hdr.result = TDBG_RESULT_NOT_FOUND;
+    } else {
+        func_00002F84(intr, sub, info->name);
+        info->entry = (u32)handler.entry;
+        info->common = (u32)handler.common;
+        info->gp = (u32)handler.gp;
+        info->intr = handler.intr;
+        info->subCnt = handler.subCnt;
+        info->level = handler.level;
+        info->enabled = handler.enabled;
+        info->callCount = handler.callCount;
+        info->totalClockLow = handler.totalClock;
+        info->totalClockHigh = handler.totalClock >> 32;
+        info->minClockLow = handler.minClock;
+        info->minClockHigh = handler.minClock >> 32;
+        info->maxClockLow = handler.maxClock;
+        info->maxClockHigh = handler.maxClock >> 32;
+    }
+}
 
 void func_00002E94(Tdbg *tdbg) {
     tdbg->dbgp->request->u.hdr.type = 0x3B;

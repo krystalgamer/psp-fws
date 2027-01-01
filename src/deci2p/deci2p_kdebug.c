@@ -1,26 +1,7 @@
 #include "common.h"
 #include "deci2p.h"
 
-/* ---- registers of the stopped kernel, saved by the exception entry ---- */
-
-typedef union KdbgRegs {
-    struct {
-        u32 gpr[32];
-        u32 hi; /* 0x80 */
-        u32 lo;
-        u32 unk88[2];
-        u32 breakCode; /* 0x90, instruction >> 4 */
-        u32 unk94[6];
-        u32 status; /* 0xAC */
-        u32 cause; /* 0xB0 */
-        u32 epc; /* 0xB4 */
-        u32 unkB8[4];
-        u32 errorEpc; /* 0xC8 */
-        u32 fcr0; /* 0xCC */
-        u32 fcr31;
-    } r;
-    u32 reg[53];
-} KdbgRegs;
+/* ---- KDBG: debugger of the stopped kernel ---- */
 
 typedef struct KdbgConfig {
     s32 unk00[10];
@@ -180,7 +161,6 @@ typedef struct KdbgThreadStatus {
 } KdbgThreadStatus;
 
 extern Kdbg g_kdbg;
-extern KdbgRegs g_kdbgRegs;
 extern u32 D_0002167C;
 
 s32 sceKernelRegisterPriorityExceptionHandler(s32 no, s32 prio, void (*func)(void));
