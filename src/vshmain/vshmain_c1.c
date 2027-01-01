@@ -14,7 +14,6 @@
 /* cst4[151]: first */
 /* cst4[152]: first */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
-#define VSH_HIDEDELETE_VOID 1
 #include "common.h"
 #include "likely.h"
 #include "vshmain_decls.h"
