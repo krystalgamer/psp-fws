@@ -422,7 +422,7 @@
   "unk70_": "    u8 unk70[0x10];",
   "unk74": "    s32 unk74;                  /* 0x74 */",
   "unk78": "    u32 unk78;                  /* 0x78 */",
-  "unk7C": "#if FW_VERSION >= 150\n    u32 unk7C;                  /* 0x7C */",
+  "unk7C": "#if FW_VERSION >= 150\n    void *fwBuf;                /* 0x7C block of the firmware being sent */",
   "unk80": "    u8 unk80[5];                /* 0x80 */",
   "unk90": "    u32 unk90;                  /* 0x090 */",
   "unk94": "    u32 unk94;                  /* 0x094 */",

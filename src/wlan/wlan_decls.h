@@ -701,7 +701,7 @@ typedef struct {
     s32 unk74;                  /* 0x74 */
     u32 unk78;                  /* 0x78 */
 #if FW_VERSION >= 150
-    u32 unk7C;                  /* 0x7C */
+    void *fwBuf;                /* 0x7C block of the firmware being sent */
 #endif
 } SceWlanMlmeSync;
 /* runs one MLME request; renumbered in 1.50 */
@@ -1359,7 +1359,6 @@ extern const char D_0001387C[];
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern u8 D_00013CEC[]; /* 1.50: D_0001373C */
 #endif
-extern u32 D_00013D3C[];
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern SceWlanChipOps D_00013D4C;
 #endif

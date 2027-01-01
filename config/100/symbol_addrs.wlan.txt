@@ -228,3 +228,5 @@ func_00017048 = 0x00012548; // type:func rom:0x125C8
 // shared names (tools/add_version.py) end
 s_ledActive = 0x00013700; // size:0x14 (name inferred)
 s_ledGame = 0x00013714; // size:0x14 (name inferred)
+s_fwHelper = 0x00013910; // size:0x73C (name inferred)
+s_firmware = 0x0001404C; // size:0x15FDC (name inferred)
