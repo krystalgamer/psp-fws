@@ -2729,7 +2729,24 @@ void func_0001FC48(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_000226D0);
+s32 Class_00043250::Method_1FC64(Out1FC64 *out) {
+    if (out == NULL) {
+        return 1;
+    }
+    HdlInfo9 info;
+    if (this->m764->v9(&info) == 0) {
+        out->f8 = info.f8;
+        out->f0 = info.f0;
+        out->f18 = info.f10;
+        out->f4 = info.f4;
+        out->fC = info.fC;
+        out->f1C = info.f14;
+        out->f10 = info.f8 != 0 ? (s32) this->m200.IsAudible() : 0;
+        out->f14 = 2;
+        out->f20 = info.f10 != 0 ? (s32) this->m178.IsBusy() : 0;
+    }
+    return func_0003790C(this->sub40(), &out->f24);
+}
 
 s32 func_0001FD1C(s32 arg0, s32 arg1) {
     s32 r = 1;
@@ -2741,7 +2758,24 @@ s32 func_0001FD1C(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00021ED4);
+s32 Class_00043250::Method_1FC64(Out1FC64 *out) {
+    if (out == NULL) {
+        return 1;
+    }
+    HdlInfo9 info;
+    if (this->m764->v9(&info) == 0) {
+        out->f8 = info.f8;
+        out->f0 = info.f0;
+        out->f18 = info.f10;
+        out->f4 = info.f4;
+        out->fC = info.fC;
+        out->f1C = info.f14;
+        out->f10 = info.f8 != 0 ? (s32) this->m200.IsAudible() : 0;
+        out->f14 = 2;
+        out->f20 = info.f10 != 0 ? (s32) this->m178.IsBusy() : 0;
+    }
+    return func_0003790C(this->sub40(), &out->f24);
+}
 
 s32 func_0001FD1C(s32 arg0, s32 arg1) {
     s32 r = 1;

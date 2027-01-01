@@ -1574,7 +1574,7 @@ extern "C" char D_00049D98[];
 class Class_00043B98 : public Class_00043FD0, public Class_00043FF0 {
 public:
     s32 unk3C;
-    bool IsBusy() const { return unk58; } /* name inferred */
+    bool IsBusy() const { return unk58 != 0; } /* name inferred */
     s32 GetErr() const { return unk3C; }
     VidQueOwner_14 *m40;
     VidQueOwner_14 *m44;
@@ -1819,6 +1819,11 @@ class Class_00044F70 : public Class_00043FD0, public Class_00043FF0 {
 public:
     u32 m3C;
     s32 GetErr() const { return (s32)m3C; }
+#if FW_VERSION >= 150
+    bool IsAudible() const { return m5F_103 != 0; } /* name inferred */
+#elif FW_VERSION == 103
+    bool IsAudible() const { return audible_103 != 0; } /* name inferred */
+#endif
     VidQueOwner_14 *m40;
     Class_00044158 m44;
     Class_00044158 m4C;
@@ -2089,13 +2094,13 @@ public:
     virtual void v6();
     virtual s32 v7(s32, s32);
     virtual void v8(s32 *, s32 *);
-    virtual s32 v9(HdlInfo9 *);
 #if FW_VERSION >= 103
     virtual void v9_103();
 #endif
 #if FW_VERSION >= 150
     virtual void v9_150();
 #endif
+    virtual s32 v9(HdlInfo9 *);
     virtual s32 v10(HdlInfo10 *);
     virtual s32 v11(HdlInfo10 *);
     virtual s32 v12(HdlInfo12 *);
