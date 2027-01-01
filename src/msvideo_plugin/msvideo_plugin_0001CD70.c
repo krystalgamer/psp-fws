@@ -204,14 +204,8 @@ void func_00024758(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0001D340(s32 arg0, s32 arg1, s32 arg2) {
-    func_00024940(arg1, arg0, arg2 & 0xFFFF);
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-void func_0001D340(s32 arg0, s32 arg1, s32 arg2) {
     func_00024940(arg1, arg0, arg2 & 0xFFFF);
 }
 #endif
@@ -1024,11 +1018,7 @@ void func_0001E4AC(void) {
 #endif
 
 #if FW_VERSION == 100
-#if FW_VERSION == 100
 s32 func_00025B20(s32 arg0, s32 arg1) {
-#else
-s32 func_00025B20(void) {
-#endif
     s32 *temp_v0;
     s32 var_v0;
 
@@ -1517,11 +1507,7 @@ void func_0001EF24(void) {
 #endif
 
 #if FW_VERSION == 100
-#if FW_VERSION == 100
 s32 func_000265A8(s32 arg0, s32 arg1) {
-#else
-s32 func_000265A8(void) {
-#endif
     s32 *temp_v0;
     s32 var_v0;
 
@@ -1664,7 +1650,6 @@ Class_00064AA0::Class_00064AA0()
     f7C = 0;
     f80 = 0;
     f68 = 0;
-#if FW_VERSION >= 103 && FW_VERSION < 201
     f74 = 0xF00;
     f6C = 0;
     f64 = 0;
@@ -1685,27 +1670,6 @@ Class_00064AA0::Class_00064AA0()
     fE5 = 0;
     fD4 = 0;
     fE8 = 0;
-#else
-    fE0 = 0x7FFFFFFF;
-    f6C = 0;
-    f74 = 0xF00;
-    f70 = 0;
-    f64 = 0;
-    fC8 = 0;
-    f50 = 0;
-    fCC = 0;
-    f54 = 0;
-    fDC = 0;
-    f82 = 0;
-    f10C = 0;
-    f81 = 0;
-    fE5 = 0;
-    f3C = 0;
-    fD4 = 0;
-    fF8 = 0;
-    f108 = 0;
-    fE8 = 0;
-#endif
     sce_paf_private_memset(m88, 0, 8);
     sce_paf_private_memset(m90, 0, 0x38);
 }
@@ -1729,7 +1693,6 @@ Class_00064AA0::Class_00064AA0()
     f7C = 0;
     f80 = 0;
     f68 = 0;
-#if FW_VERSION >= 103 && FW_VERSION < 201
     f74 = 0xF00;
     f6C = 0;
     f64 = 0;
@@ -1750,27 +1713,6 @@ Class_00064AA0::Class_00064AA0()
     fE5 = 0;
     fD4 = 0;
     fE8 = 0;
-#else
-    fE0 = 0x7FFFFFFF;
-    f6C = 0;
-    f74 = 0xF00;
-    f70 = 0;
-    f64 = 0;
-    fC8 = 0;
-    f50 = 0;
-    fCC = 0;
-    f54 = 0;
-    fDC = 0;
-    f82 = 0;
-    f10C = 0;
-    f81 = 0;
-    fE5 = 0;
-    f3C = 0;
-    fD4 = 0;
-    fF8 = 0;
-    f108 = 0;
-    fE8 = 0;
-#endif
     sce_paf_private_memset(m88, 0, 8);
     sce_paf_private_memset(m90, 0, 0x38);
 }
@@ -2107,16 +2049,9 @@ extern "C" s32 func_00027090(MsvPlayerThread *th, s32 a1) {
     th->mutex.Lock();
     *(s32 *)((u8 *)th + (0x60 + LAYOUT_103_P4)) = a1;
     sce_paf_private_memset((u8 *)th + (0x88 + LAYOUT_103_P4), 0, 8);
-#if FW_VERSION < 103
-    *(s32 *)((u8 *)th + (0xE0 + LAYOUT_103_P4)) = 0x7FFFFFFF;
-#endif
     *(volatile u8 *)((u8 *)th + (0x78 + LAYOUT_103_P4)) = 1;
-#if FW_VERSION < 103
-    *(volatile s32 *)((u8 *)th + (0xDC + LAYOUT_103_P4)) = -1;
-#else
     *(volatile s32 *)((u8 *)th + (0xDC + LAYOUT_103_P4)) = -1;
     *(volatile s32 *)((u8 *)th + (0xE0 + LAYOUT_103_P4)) = 0x7FFFFFFF;
-#endif
     *(volatile u8 *)((u8 *)th + (0xE5 + LAYOUT_103_P4)) = 0;
     if (a1 == 2) *(volatile u8 *)((u8 *)th + (0x80 + LAYOUT_103_P4)) = 0;
     *(volatile s32 *)((u8 *)th + (0x7C + LAYOUT_103_P4)) = 0;
@@ -3143,6 +3078,7 @@ extern s32 D_0007BAEC;
 extern s32 D_0007BAF0;
 extern s32 D_0007BAF4;
 }
+
 s32 MsvAvFilter::Method_20180(VidFrame *out) {
     mtx58.Lock();
     if (st60 == VID_STOPPED) {
@@ -3614,39 +3550,149 @@ void MsvAvFilter::Method_20D44(s32 arg1, AvPicNode *pic, s32 arg3) {
         mode = 3;
         break;
     }
-#if FW_VERSION >= 103 && FW_VERSION < 201
     {
-#else
-    if (this->f50 != NULL) {
-#endif
         s32 unk04 = pic->unk14;
         s32 frame = this->mDC;
         AvFrameEvent event = { mode, unk04, frame, 0, arg1, arg3 };
         this->f4C->v5C();
         this->f4C->v28(pic->unk18, pic->unk1C, &event.time);
         this->f4C->v60();
-#if FW_VERSION >= 103 && FW_VERSION < 201
         if (event.time >= 3004u) {
             this->mE4 = false;
         } else {
             this->mE4 = true;
         }
         if (this->f50 != NULL)
-#endif
         this->f50->v3(&event);
     }
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_000238C8);
+#if FW_VERSION >= 103 && FW_VERSION < 152
+/* look for the markers of the picture just taken from the queue */
+void MsvAvFilter::Method_20E74(u8 backward) {
+    s32 i = this->mE0;
+    i += !backward;
+    AvPicNode *st = this->m88.pic;
+    if (st == 0) st = &this->m90;
+    s32 id = st->unk18;
+    this->f4C->v5C();
+    if (i < 0) {
+        i = 0;
+    }
+    s32 n = this->f4C->v48(id);
+    Arg_213E4 *ent;
+    if (backward) {
+        for (; i >= 0; i--) {
+            if (this->f4C->v54(id, i, (void **)&ent) != 0) {
+                continue;
+            }
+            if (ent->f10 < st->unk1C) {
+                break;
+            }
+            if (ent->f0 == 5) {
+                this->mDC = this->f4C->v5C_103(i);
+                if ((u32)this->mDC >= 2 && this->f50 != NULL) {
+                    this->f50->v14(this->mDC - 1);
+                }
+                this->Method_212D0((Arg_212D0 *)ent);
+            } else if (ent->f0 == 0x10) {
+                this->Method_213E4(ent);
+            }
+            if (i > 0) {
+                this->mE0 = i - 1;
+            }
+        }
+    } else {
+        for (; i < n; i++) {
+            u32 lim = st->unk1C + ((u32)st->unk24 * 0xBBB) / 2 - 1;
+            if (this->f4C->v54(id, i, (void **)&ent) != 0) {
+                continue;
+            }
+            if (ent->f10 >= lim) {
+                break;
+            }
+            if (ent->f0 == 5) {
+                this->mDC = this->f4C->v5C_103(i);
+                if (this->f50 != NULL) {
+                    this->f50->v14(this->mDC);
+                }
+                this->Method_212D0((Arg_212D0 *)ent);
+            } else if (ent->f0 == 0x10) {
+                this->Method_213E4(ent);
+            }
+            this->mE0 = i;
+        }
+    }
+    this->f4C->v60();
+}
+#endif
 
+#if FW_VERSION == 152
+/* look for the markers of the picture just taken from the queue */
+void MsvAvFilter::Method_20E74(u8 backward) {
+    s32 start = this->mE0;
+    start += !backward;
+    AvPicNode *st = this->m88.pic;
+    if (st == 0) st = &this->m90;
+    s32 id = st->unk18;
+    this->f4C->v5C();
+    if (start < 0) {
+        start = 0;
+    }
+    s32 n = this->f4C->v48(id);
+    Arg_213E4 *ent;
+    if (backward) {
+        for (s32 i = start; i >= 0; i--) {
+            if (this->f4C->v54(id, i, (void **)&ent) != 0) {
+                continue;
+            }
+            if (ent->f10 < st->unk1C) {
+                break;
+            }
+            if (ent->f0 == 5) {
+                this->mDC = this->f4C->v5C_103(i);
+                if ((u32)this->mDC >= 2 && this->f50 != NULL) {
+                    this->f50->v14(this->mDC - 1);
+                }
+                this->Method_212D0((Arg_212D0 *)ent);
+            } else if (ent->f0 == 0x10) {
+                this->Method_213E4(ent);
+            }
+            if (i > 0) {
+                this->mE0 = i - 1;
+            }
+        }
+    } else {
+        for (s32 i = start; i < n; i++) {
+            u32 lim = st->unk1C + ((u32)st->unk24 * 0xBBB) / 2 - 1;
+            if (this->f4C->v54(id, i, (void **)&ent) != 0) {
+                continue;
+            }
+            if (ent->f10 >= lim) {
+                break;
+            }
+            if (ent->f0 == 5) {
+                this->mDC = this->f4C->v5C_103(i);
+                if (this->f50 != NULL) {
+                    this->f50->v14(this->mDC);
+                }
+                this->Method_212D0((Arg_212D0 *)ent);
+            } else if (ent->f0 == 0x10) {
+                this->Method_213E4(ent);
+            }
+            this->mE0 = i;
+        }
+    }
+    this->f4C->v60();
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00023B7C);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00022D50);
-
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00023004);
 #endif
 
@@ -3762,28 +3808,6 @@ Class_00064AA0::Class_00064AA0()
     f7C = 0;
     f80 = 0;
     f68 = 0;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    f74 = 0xF00;
-    f6C = 0;
-    f64 = 0;
-    f70 = 0;
-    f50 = 0;
-    fC8 = 0;
-    f54 = 0;
-    fCC = 0;
-    f82 = 0;
-    fDC = 0;
-    f81 = 0;
-    f10C = 0;
-    f3C = 0;
-    fE0 = 0x7FFFFFFF;
-    fF8 = 0;
-    fE4 = 0;
-    f108 = 0;
-    fE5 = 0;
-    fD4 = 0;
-    fE8 = 0;
-#else
     fE0 = 0x7FFFFFFF;
     f6C = 0;
     f74 = 0xF00;
@@ -3803,7 +3827,6 @@ Class_00064AA0::Class_00064AA0()
     fF8 = 0;
     f108 = 0;
     fE8 = 0;
-#endif
     sce_paf_private_memset(m88, 0, 8);
     sce_paf_private_memset(m90, 0, 0x38);
 }

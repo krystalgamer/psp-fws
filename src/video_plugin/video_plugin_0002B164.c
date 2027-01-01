@@ -70,14 +70,8 @@ void func_0002B2E8(Class_00043F98 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0002C6B0((u8 *) arg0 + 0x1C, arg2);
     arg0->count = arg1;
     arg0->buf = (char *) operator new[](arg1 << 4);
-#if FW_VERSION < 103
     arg0->unk14 = 0;
     arg0->unk4 = 0;
-#else
-    arg0->unk24 = arg3;
-    arg0->unk4 = 0;
-    arg0->unk14 = 0;
-#endif
 }
 #endif
 
@@ -94,14 +88,9 @@ void func_0002B2E8(Class_00043F98 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0002C6B0((u8 *) arg0 + 0x1C, arg2);
     arg0->count = arg1;
     arg0->buf = (char *) operator new[](arg1 << 4);
-#if FW_VERSION < 103
-    arg0->unk14 = 0;
-    arg0->unk4 = 0;
-#else
     arg0->unk24 = arg3;
     arg0->unk4 = 0;
     arg0->unk14 = 0;
-#endif
 }
 #endif
 

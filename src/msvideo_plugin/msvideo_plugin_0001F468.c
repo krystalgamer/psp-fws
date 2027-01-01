@@ -182,16 +182,9 @@ extern "C" s32 func_00027090(MsvPlayerThread *th, s32 a1) {
     th->mutex.Lock();
     *(s32 *)((u8 *)th + (0x60 + LAYOUT_103_P4)) = a1;
     sce_paf_private_memset((u8 *)th + (0x88 + LAYOUT_103_P4), 0, 8);
-#if FW_VERSION < 103
     *(s32 *)((u8 *)th + (0xE0 + LAYOUT_103_P4)) = 0x7FFFFFFF;
-#endif
     *(volatile u8 *)((u8 *)th + (0x78 + LAYOUT_103_P4)) = 1;
-#if FW_VERSION < 103
     *(volatile s32 *)((u8 *)th + (0xDC + LAYOUT_103_P4)) = -1;
-#else
-    *(volatile s32 *)((u8 *)th + (0xDC + LAYOUT_103_P4)) = -1;
-    *(volatile s32 *)((u8 *)th + (0xE0 + LAYOUT_103_P4)) = 0x7FFFFFFF;
-#endif
     *(volatile u8 *)((u8 *)th + (0xE5 + LAYOUT_103_P4)) = 0;
     if (a1 == 2) *(volatile u8 *)((u8 *)th + (0x80 + LAYOUT_103_P4)) = 0;
     *(volatile s32 *)((u8 *)th + (0x7C + LAYOUT_103_P4)) = 0;
@@ -894,25 +887,13 @@ void MsvAvFilter::Method_20D44(s32 arg1, AvPicNode *pic, s32 arg3) {
         mode = 3;
         break;
     }
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    {
-#else
     if (this->f50 != NULL) {
-#endif
         s32 unk04 = pic->unk14;
         s32 frame = this->mDC;
         AvFrameEvent event = { mode, unk04, frame, 0, arg1, arg3 };
         this->f4C->v5C();
         this->f4C->v28(pic->unk18, pic->unk1C, &event.time);
         this->f4C->v60();
-#if FW_VERSION >= 103 && FW_VERSION < 201
-        if (event.time >= 3004u) {
-            this->mE4 = false;
-        } else {
-            this->mE4 = true;
-        }
-        if (this->f50 != NULL)
-#endif
         this->f50->v3(&event);
     }
 }

@@ -158,7 +158,6 @@ void func_0001DB4C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION == 103
 extern "C" {
 void func_0002A0F0(s32);
@@ -168,12 +167,14 @@ void func_00028510(s32);
 }
 #endif
 
+#if FW_VERSION < 201
 /* the member objects' flush functions have other addresses, and so other names, in each version */
 #define FLUSH_178 PER_FW(func_00028A20, func_0002A0F0, func_0002AA88, func_0002AA88)
 #define FLUSH_200 PER_FW(func_00036164, func_00038648, func_00039CB0, func_00039CB0)
 #define FLUSH_29C PER_FW(func_000279F0, func_00026F88, func_00029910_v150, func_00029850)
 #define FLUSH_410 PER_FW(func_0003563C, func_00037A10, func_00039014, func_00039014)
 #define FLUSH_550 PER_FW(func_00026F88, func_00028510, func_00028D48, func_00028D48)
+
 extern "C" void func_0001DB58(Class_00043250 *t, u32 flags) {
     if (flags & 1)
         func_00036F68((s32)&t->m40);
@@ -1136,19 +1137,9 @@ extern "C" void func_00028D60(void *, s32);
 
 #if FW_VERSION == 100
 /* the new states of 1.50 refuse a new position */
-#if FW_VERSION >= 150
-extern "C" s32 func_0001F6C0(Cls1F6C0 *a0, Blk28 b) {
-    s32 r = 2;
-    if (a0->m44.Get() == 3) return r;
-#else
 extern "C" void func_0001F6C0(Cls1F6C0 *a0, Blk28 b) {
-#endif
     if (b.w[8] != -1) func_00028D60(&a0->m178, b.w[8] != 0);
-#if FW_VERSION >= 150
-    return a0->v68(-1, b.w[9], 0, 2, &b);
-#else
     a0->v68(-1, b.w[9], 0, 2, &b);
-#endif
 }
 
 /* merged from video_plugin_0001F764.c */
@@ -1247,6 +1238,9 @@ struct Pt1F890 {
 class Sub764 {
 public:
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    virtual void v14_150();
+#endif
     virtual void v14(s32, u32);
 };
 struct Obj1F890 {
@@ -1346,19 +1340,11 @@ struct VObj1FA94 {
 extern "C" s32 func_0001FA94(VideoCoreEngine *arg0, s32 mode) {
     switch (mode) {
     case 0: {
-#if FW_VERSION >= 150
-        s32 r = ((VObj1FA94 *)arg0->unk7AC)->v18(mode);
-        if (r != 0) {
-            return r;
-        }
-        r = ((VObj1FA94 *)arg0->unk7AC)->v18(1);
-#else
         s32 r = ((VObj1FA94 *)arg0->unk764)->v18(mode);
         if (r != 0) {
             return r;
         }
         r = ((VObj1FA94 *)arg0->unk764)->v18(1);
-#endif
         if (r != 0) {
             return r;
         }
@@ -1484,11 +1470,7 @@ s32 Class_00043250::Method_1FD4C(Out1FD4C *out) {
         case 0:
             out->mode = 0;
             ret = func_0003797C(sub, &out->title);
-#if FW_VERSION < 103
             if (ret != 0) {
-#else
-            if (ret == 0) {
-#endif
                 func_0003790C(sub, &out->time);
             } else {
                 out->time = 0;
@@ -1499,11 +1481,7 @@ s32 Class_00043250::Method_1FD4C(Out1FD4C *out) {
             out->mode = 1;
             out->status = 0;
             ret = func_0003797C(sub, &out->title);
-#if FW_VERSION < 103
             if (ret != 0) {
-#else
-            if (ret == 0) {
-#endif
                 func_0003790C(sub, &out->time);
             } else {
                 out->time = 0;
@@ -1519,11 +1497,7 @@ s32 Class_00043250::Method_1FD4C(Out1FD4C *out) {
             out->status = 1;
             out->mode = 0;
             ret = func_0003797C(sub, &out->title);
-#if FW_VERSION < 103
             if (ret != 0) {
-#else
-            if (ret == 0) {
-#endif
                 func_0003790C(sub, &out->time);
             } else {
                 out->time = 0;
@@ -1536,13 +1510,6 @@ s32 Class_00043250::Method_1FD4C(Out1FD4C *out) {
 
 s32 func_0001FE68(s32 a0, s32 *a1) {
     s32 r = 1;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-#if FW_VERSION == 103
-    if (func_0002DC04((s32 *)&((Class_00043250 *)a0)->evf_103, 1, 1, 0) == 0) return 8;
-#else
-    if (func_0002E6C4((s32 *)&((Class_00043250 *)a0)->evf_103, 1, 1, 0) == 0) return 8;
-#endif
-#endif
     if (a1 != 0) {
         r = func_0003797C((void *)(a0 + (0x40 + LAYOUT_103_P4)), a1);
         if (*a1 == 0) r = 6;
@@ -1805,17 +1772,9 @@ s32 Class_00043250::Method_20438(Out20308 *out) {
         out->f8 = info.f8;
         out->fC = info.fC;
         out->f10 = info.f10;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-        if (info.f14) {
-            out->f14 = 0;
-        } else {
-            out->f14 = 1;
-        }
-#else
         if (info.f14) {
             out->f14 = 0;
         }
-#endif
     } else {
         ret = this->m764->v13(&info);
         out->f0 = info.f0;
@@ -1890,12 +1849,6 @@ extern "C" s32 func_000205D4(s32 a0, S34 *a1) {
     if (a1 == 0) {
         return 1;
     }
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    if (((Core205D4 *) a0)->useNext && ((Core205D4 *) a0)->next.valid) {
-        *a1 = ((Core205D4 *) a0)->next;
-        return 0;
-    }
-#endif
     if (((Core205D4 *) a0)->cur.valid == 0) {
         return 0x401;
     }
@@ -1976,9 +1929,6 @@ void Class_00043250::Method_2087C(s32 a1, s32 a2, s32 a3) {
             this->m774 = 0;
             break;
         }
-#if FW_VERSION >= 103 && FW_VERSION < 201
-        func_0002DC44((VideoStateObj *)&this->evf_103, 1);
-#endif
         break;
     case 1: {
         CMsg msg;
@@ -2478,19 +2428,11 @@ extern "C" void func_0001F6C0(Cls1F6C0 *a0, Blk28 b) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 /* the new states of 1.50 refuse a new position */
-#if FW_VERSION >= 150
 extern "C" s32 func_0001F6C0(Cls1F6C0 *a0, Blk28 b) {
     s32 r = 2;
     if (a0->m44.Get() == 3) return r;
-#else
-extern "C" void func_0001F6C0(Cls1F6C0 *a0, Blk28 b) {
-#endif
     if (b.w[8] != -1) func_00028D60(&a0->m178, b.w[8] != 0);
-#if FW_VERSION >= 150
     return a0->v68(-1, b.w[9], 0, 2, &b);
-#else
-    a0->v68(-1, b.w[9], 0, 2, &b);
-#endif
 }
 #endif
 
@@ -2513,9 +2455,77 @@ s32 func_0001F77C(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0002217C);
+extern "C" s32 func_0002217C(Obj1F784 *a, u32 *out) {
+    Class_00043250_Sub *sub = (Class_00043250_Sub *)a->m40;
+    if (sub->m60 == VID_STOPPED) {
+        return 2;
+    }
+    s32 ret = func_0003790C(sub, (s32 *)&a->w920);
+    if (ret == 0) {
+        ret = func_0003797C(sub, (s32 *)&a->w91C);
+        if (ret == 0) {
+            a->p768->v5C();
+            a->w924 = 1;
+            s32 n = a->p768->v38();
+            for (s32 i = n; i > 0; i--) {
+                u32 pts;
+                a->p768->v30(i, &pts);
+                if (a->w920 >= pts) {
+                    a->w924 = i;
+                    break;
+                }
+            }
+            a->p768->v60();
+        }
+    }
+    if (out != 0) {
+        *out = a->w920;
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00022294);
+extern "C" s32 func_00022294(Obj1F890 *a, u32 *out) {
+    Class_00043250_Sub *sub = (Class_00043250_Sub *)a->m40;
+    if (sub->m60 == VID_STOPPED) {
+        return 2;
+    }
+    s32 ret = func_0003790C(sub, (s32 *)&a->ptB.pts);
+    if (ret == 0) {
+        ret = func_0003797C(sub, (s32 *)&a->ptB.w0);
+        if (ret == 0) {
+            a->p768->v5C();
+            a->ptB.w8 = 1;
+            s32 n = a->p768->v38();
+            for (s32 i = n; i > 0; i--) {
+                u32 pts;
+                a->p768->v30(i, &pts);
+                if (a->ptB.pts >= pts) {
+                    a->ptB.w8 = i;
+                    break;
+                }
+            }
+            a->p768->v60();
+        }
+        if (ret == 0) {
+            if (a->ptA.pts > a->ptB.pts) {
+                Pt1F890 tmp = a->ptB;
+                a->ptB.pts = a->ptA.pts;
+                a->ptB.w0 = a->ptA.w0;
+                a->ptB.w8 = a->ptA.w8;
+                a->ptA = tmp;
+            }
+            if (out != 0) {
+                *out = a->ptB.pts;
+            }
+            ret = func_00037524(sub, 3, a->ptA.pts, a->ptB.pts);
+            if (ret == 0) {
+                a->p764->v14(0, a->ptA.pts);
+                a->p764->v14(1, a->ptB.pts);
+            }
+        }
+    }
+    return ret;
+}
 
 extern "C" s32 func_0001FA40(void **a0, s32 a1) {
     s32 v[4];
@@ -2751,11 +2761,7 @@ s32 Class_00043250::Method_1FD4C(Out1FD4C *out) {
         case 0:
             out->mode = 0;
             ret = func_0003797C(sub, &out->title);
-#if FW_VERSION < 103
-            if (ret != 0) {
-#else
             if (ret == 0) {
-#endif
                 func_0003790C(sub, &out->time);
             } else {
                 out->time = 0;
@@ -2766,11 +2772,7 @@ s32 Class_00043250::Method_1FD4C(Out1FD4C *out) {
             out->mode = 1;
             out->status = 0;
             ret = func_0003797C(sub, &out->title);
-#if FW_VERSION < 103
-            if (ret != 0) {
-#else
             if (ret == 0) {
-#endif
                 func_0003790C(sub, &out->time);
             } else {
                 out->time = 0;
@@ -2786,11 +2788,7 @@ s32 Class_00043250::Method_1FD4C(Out1FD4C *out) {
             out->status = 1;
             out->mode = 0;
             ret = func_0003797C(sub, &out->title);
-#if FW_VERSION < 103
-            if (ret != 0) {
-#else
             if (ret == 0) {
-#endif
                 func_0003790C(sub, &out->time);
             } else {
                 out->time = 0;
@@ -2805,13 +2803,7 @@ s32 Class_00043250::Method_1FD4C(Out1FD4C *out) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_000228E8(s32 a0, s32 *a1) {
     s32 r = 1;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-#if FW_VERSION == 103
-    if (func_0002DC04((s32 *)&((Class_00043250 *)a0)->evf_103, 1, 1, 0) == 0) return 8;
-#else
     if (func_0002E6C4((s32 *)&((Class_00043250 *)a0)->evf_103, 1, 1, 0) == 0) return 8;
-#endif
-#endif
     if (a1 != 0) {
         r = func_0003797C((void *)(a0 + (0x40 + LAYOUT_103_P4)), a1);
         if (*a1 == 0) r = 6;
@@ -2823,13 +2815,7 @@ s32 func_000228E8(s32 a0, s32 *a1) {
 #if FW_VERSION == 103
 s32 func_000220EC(s32 a0, s32 *a1) {
     s32 r = 1;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-#if FW_VERSION == 103
     if (func_0002DC04((s32 *)&((Class_00043250 *)a0)->evf_103, 1, 1, 0) == 0) return 8;
-#else
-    if (func_0002E6C4((s32 *)&((Class_00043250 *)a0)->evf_103, 1, 1, 0) == 0) return 8;
-#endif
-#endif
     if (a1 != 0) {
         r = func_0003797C((void *)(a0 + (0x40 + LAYOUT_103_P4)), a1);
         if (*a1 == 0) r = 6;
@@ -2999,17 +2985,11 @@ s32 Class_00043250::Method_20438(Out20308 *out) {
         out->f8 = info.f8;
         out->fC = info.fC;
         out->f10 = info.f10;
-#if FW_VERSION >= 103 && FW_VERSION < 201
         if (info.f14) {
             out->f14 = 0;
         } else {
             out->f14 = 1;
         }
-#else
-        if (info.f14) {
-            out->f14 = 0;
-        }
-#endif
     } else {
         ret = this->m764->v13(&info);
         out->f0 = info.f0;
@@ -3058,12 +3038,10 @@ extern "C" s32 func_00023090(s32 a0, S34 *a1) {
     if (a1 == 0) {
         return 1;
     }
-#if FW_VERSION >= 103 && FW_VERSION < 201
     if (((Core205D4 *) a0)->useNext && ((Core205D4 *) a0)->next.valid) {
         *a1 = ((Core205D4 *) a0)->next;
         return 0;
     }
-#endif
     if (((Core205D4 *) a0)->cur.valid == 0) {
         return 0x401;
     }
@@ -3102,12 +3080,10 @@ extern "C" s32 func_00022894(s32 a0, S34 *a1) {
     if (a1 == 0) {
         return 1;
     }
-#if FW_VERSION >= 103 && FW_VERSION < 201
     if (((Core205D4 *) a0)->useNext && ((Core205D4 *) a0)->next.valid) {
         *a1 = ((Core205D4 *) a0)->next;
         return 0;
     }
-#endif
     if (((Core205D4 *) a0)->cur.valid == 0) {
         return 0x401;
     }
@@ -3171,9 +3147,7 @@ void Class_00043250::Method_2087C(s32 a1, s32 a2, s32 a3) {
             this->m774 = 0;
             break;
         }
-#if FW_VERSION >= 103 && FW_VERSION < 201
         func_0002DC44((VideoStateObj *)&this->evf_103, 1);
-#endif
         break;
     case 1: {
         CMsg msg;
