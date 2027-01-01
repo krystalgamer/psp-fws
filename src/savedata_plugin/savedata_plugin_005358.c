@@ -1,5 +1,5 @@
 /* cflags: -O2 -ffunction-sections */
-/* cflags[103,150,152]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[102,103,150,152]: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 /* cst4[100]: first */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -540,7 +540,14 @@ extern "C" void func_00005FCC(SuListPage *arg0, paf::PhWidget *w) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00005FCC);
+extern "C" void func_00006254(paf::PhWidget *w);
+/* the focus moved: show the texts now, load the pictures after half a second */
+extern "C" void func_00005FCC(SuListPage *page, paf::PhWidget *root) {
+    func_00004670((paf::PhWidget *) ((SuWidget *) root)->unk1CC, page->ctx, 1);
+    func_00006254(root);
+    page->unk54 = -1;
+    root->SetTimeout(0x6E, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000060B4, page);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -662,90 +669,18 @@ void func_0000625C(s32 arg0, s32 arg1, SuPageCtx *arg2) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000219BC);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000062B8);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021FAC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022088);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000221AC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000221BC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000213B0);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022200);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00020DB4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_0002221C);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_0002223C);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022254);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022270);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022294);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000222B4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000222D4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000222F4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022348);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000065CC);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000063BC);
-
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021314);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000062B8);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021FAC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022088);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000221AC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000221BC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000213B0);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022200);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00020DB4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_0002221C);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_0002223C);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022254);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022270);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022294);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000222B4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000222D4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000222F4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022348);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000065CC);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000063BC);
-
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" bool D_000221C4;
+/* leave the page, unless the job is still being prepared */
+void func_000062B8(void *arg0, void *arg1, SuPageCtx *arg2) {
+    if (arg2 == 0) {
+        return;
+    }
+    if (D_000221C4) {
+        return;
+    }
+    func_00006504(arg2);
+}
 #endif
 
 #if FW_VERSION < 201

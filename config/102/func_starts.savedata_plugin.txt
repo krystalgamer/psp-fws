@@ -43,7 +43,6 @@ func_0000D36C = 0x0000D36C; // type:func
 func_0000EB50 = 0x0000EB50; // type:func
 func_0000FA3C = 0x0000FA3C; // type:func
 func_0000FD28 = 0x0000FD28; // type:func
-func_000112B4 = 0x000112B4; // type:func
 func_00012064 = 0x00012064; // type:func
 func_00012C80 = 0x00012C80; // type:func
 func_00013C44 = 0x00013C44; // type:func

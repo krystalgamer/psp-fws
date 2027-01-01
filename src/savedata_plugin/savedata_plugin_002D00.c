@@ -33,19 +33,11 @@ Class_00021DA8::Class_00021DA8(s32 owner) : Class_00022578(owner), tex(0), unk24
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_002D00", func_00002DB8);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_002D00", func_00003108);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_002D00", func_000031F8);
-#endif
-
 #if FW_VERSION < 201
 extern "C" void sceVshCommonGui_57F57F40(void *);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 Class_00021DA8::~Class_00021DA8() {
     func_00005A64(&tex, 0);
     func_00005ADC(&unk24, 0);

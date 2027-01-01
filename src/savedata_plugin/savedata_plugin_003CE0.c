@@ -128,10 +128,6 @@ Class_00021E38::~Class_00021E38() {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_003CE0", func_00004140);
-#endif
-
 #if FW_VERSION < 201
 struct SdHost3F78 {
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
@@ -140,6 +136,50 @@ struct SdHost3F78 {
 };
 struct SdItem3F78 { u8 pad0[0x10]; s32 id; u8 pad14[8]; void *sub; u8 pad20[4]; paf::SurfaceRCPtr<paf::Surface> tex; };
 extern "C" void func_0000EAD0(paf::View *view, paf::PhWidget *widget, s32 idx, paf::SurfaceRCPtr<paf::Surface> &tex);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+struct SdXmList : public paf::PhXmList {
+    void IconSize(int idx, const vec4 &size, float time, float delay);
+};
+struct SdGui4140 { u8 pad0[0x28]; s32 state; };
+/* the icon of an entry in the list: the picture itself, or the one for broken or refused data */
+extern "C" s32 func_00004140(SuPageCtx *ctx, SdItem3F78 *item) {
+    if (ctx->unk51 != 0) return 0;
+    if (ctx->unk24->unk04 == 0) return 0;
+    paf::PhXmList *list = ctx->list;
+    if (list == 0) return 0;
+    paf::View *view = ctx->host->GetView24();
+    if (view == 0) return 0;
+    SdSaveEntry *entry = (SdSaveEntry *) item->sub;
+    if (entry == 0) return 0;
+    if (entry->state == 2) {
+        func_0000E6A0(view, list, item->id);
+        {
+            paf::SurfaceRCPtr<paf::Surface> t(0);
+            func_00005A64(&item->tex, (M2C_UNK) t.ptr);
+        }
+        return 1;
+    }
+    if (ctx->unk50 != 0 && entry->unkA30 != 0 && ctx->unk50 < entry->unkA30) {
+        func_0000E8B8(view, list, item->id);
+        {
+            paf::SurfaceRCPtr<paf::Surface> t(0);
+            func_00005A64(&item->tex, (M2C_UNK) t.ptr);
+        }
+        return 1;
+    }
+    func_0000EAD0(view, list, item->id, item->tex);
+    {
+        paf::SurfaceRCPtr<paf::Surface> t(0);
+        func_00005A64(&item->tex, (M2C_UNK) t.ptr);
+    }
+    SuStateObj *panel = ctx->pageMgr->unk58;
+    if (panel != 0 && ((SdGui4140 *) panel->unk1C)->state == 2) {
+        ((SdXmList *) ctx->list)->IconSize(item->id, vec4(72.0f, 40.0f, 0.0f, 1.0f), 0.0f, 0.0f);
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -446,7 +486,7 @@ extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 extern "C" const char D_00022004[]; /* "tex_line_s" */
 /* put the picture and the texts of the entry under the focus on the page */
@@ -539,7 +579,11 @@ extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o) {
     }
     s32 idx = panel->idx10;
     if (idx == o->list38->GetFocus()) {
+#if FW_VERSION == 103
+        w->SetInterval(0xC8, 16.0f, func_0000459C, o);
+#else
         w->SetInterval(0xC8, 16.67f, func_0000459C, o);
+#endif
         return 1;
     }
     return 0;

@@ -1169,11 +1169,12 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000B18);
 INCLUDE_RODATA("nonmatchings/savedata_plugin", D_00021ABC);
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00004BD8(void *);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
+extern "C" void func_0000FE74(struct ObjFD8C *arg0, paf::PhWidget *arg1);
 void func_00000F20(s32 a0) {
     SuPageCtx *o = (SuPageCtx *)((void *) a0);
     paf::PhWidget *w = (paf::PhWidget *) o->host->GetView24()->PageRoot((const char *) &D_0002197C);
@@ -1181,6 +1182,9 @@ void func_00000F20(s32 a0) {
     w = (paf::PhWidget *) o->host->GetView24()->PageRoot((const char *) &D_0002197C);
     if (w == 0) return;
     func_00004670(w, o, 1);
+#if FW_VERSION == 103
+    func_0000FE74((struct ObjFD8C *) o->unk2C, w);
+#endif
     func_00005E68((SuJobCtx *)o->pageMgr, 0);
     func_0000D214((s32)o->table);
     func_00009EC0((s32)o->table);
@@ -2516,7 +2520,32 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001F34);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_000022B8);
+namespace paf {
+class PhAppearXmItem {
+public:
+    static void SetDefaultLabelColor(const vec4 &color);
+};
+}
+/* functions of the system color service */
+struct SdColorTable {
+    void *fn00[5];
+    s32 (*GetColor)(float *r, float *g, float *b, s32 id);
+};
+struct SdColorHost {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual SdColorTable *GetColorTable();
+};
+/* the system's color number `id` as the label color of the lists */
+extern "C" void func_000022B8(s32 id) {
+    vec4 color(1.0f, 1.0f, 1.0f, 1.0f);
+    SdColorTable *table = ((SdColorHost *) D_00022EE0->host)->GetColorTable();
+    if (table != 0) {
+        table->GetColor(&color.x, &color.y, &color.z, id);
+        paf::PhAppearXmItem::SetDefaultLabelColor(color);
+    }
+}
 
 #endif
 

@@ -166,3 +166,7 @@ func_0000692C = func_00005FCC;
 func_0000E924 = func_0000D7B0;
 func_00007900 = func_00008550;
 func_00008C80 = func_00009B08;
+_ZN8SdXmList8IconSizeEiRK4vec4ff = _ZN3paf8PhXmList8IconSizeEiRK4vec4ff;
+_ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1ERKS2_ = func_00005630;
+sceVshCommonGui_61A1FA3A = _ZN3vsh11ContentInfo4MenuEff;
+sceVshCommonGui_57F57F40 = _ZN3vsh11ContentInfoD1Ev;

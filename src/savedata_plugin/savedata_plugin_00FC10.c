@@ -1786,7 +1786,11 @@ s32 func_0000F4BC(SdSaveEntry *obj) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000FA3C);
+/* read the modification date of the entry's directory */
+extern "C" void *func_0000FA3C(SdSaveEntry *entry) {
+    func_00014358(entry->name, entry->date14);
+    return entry->date14;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000F4BC);
 #endif
