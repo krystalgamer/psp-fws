@@ -761,6 +761,7 @@ class Class_000493E0 {
 public:
     s32 unk4;
     Class_000493E0();
+    Class_000493E0(const char *name);
     virtual ~Class_000493E0();
 };
 #endif
@@ -3434,7 +3435,8 @@ struct Unk_D_000663E8 {
     bool m59;
     u8 pad5A;
     bool m5B;
-    u8 pad5C[0x120 + LAYOUT_103_M4 + LAYOUT_150_P4];
+    u8 unk5C;
+    u8 pad5D[0x11F + LAYOUT_103_M4 + LAYOUT_150_P4];
     paf::SurfaceRCPtr<paf::Surface> tex17C;
     paf::SurfaceRCPtr<paf::Surface> tex180;
     u8 pad184[0x10];
@@ -3448,6 +3450,14 @@ struct Unk_D_000663E8 {
     s32 unk1A8;
     MsvZoomCtrl *zoom1AC;
     u8 locked1B0;
+#if FW_VERSION >= 150
+    u8 unk1B1;
+    u8 unk1B2;
+    u8 unk1B3;
+    s32 unk1B4;
+    u8 unk1B8;
+    u8 unk1B9;
+#endif
 };
 
 #ifdef __cplusplus
@@ -6970,7 +6980,7 @@ void func_000014C0(bool);
 M2C_UNK func_000014C0(M2C_UNK);
 #endif
 void func_0000185C(void);
-#if FW_VERSION != 103
+#if FW_VERSION == 100 || FW_VERSION >= 201
 s32 func_00001980(s32);
 #else
 void func_00001980(bool);
@@ -8839,9 +8849,23 @@ struct S_3AC0C;
 s32 func_0002DA04(struct S_3AC0C *arg0, u32 *outFlags, s32 mode);
 s16 func_0002DA04_v150(MsvSampleHdr *arg0);
 s16 func_0002DA0C(MsvSampleHdr *arg0);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+typedef struct Track2DA34 {
+    u8 pad00[0x18];
+    s32 unk18;
+    u8 pad1C[0xC];
+    s32 unk28;
+    u32 unk2C;
+    u8 pad30[4];
+    u32 unk34;
+} Track2DA34;
+s32 func_0002DA34(Track2DA34 *o);
+s32 func_0002DA90(Track2DA34 *o);
+#else
 s32 func_0002DA34(s32);
-M2C_UNK func_0002DA58(s32);
 s32 func_0002DA90(s32);
+#endif
+M2C_UNK func_0002DA58(s32);
 void func_0002DAB4(VideoStateObj *arg0);
 M2C_UNK func_0002DB0C(s32);
 void func_0002DBC8(s32 arg0);
@@ -9273,7 +9297,12 @@ s32 func_00040EF4(struct Unk_func_00040EF4_0 *arg0, s32 *arg1);
 void func_000414F8(u8 *, u32, s32);
 #endif
 #if FW_VERSION < 201
+#if FW_VERSION < 150
 void func_000415B4(u8 *, u32, s32, s32, s32, s32, s32);
+#else
+struct Obj415B4;
+void func_000415B4(struct Obj415B4 *, u32, s32, s32, s32, s32, s32, s32);
+#endif
 #endif
 void func_00041618(MsvChapterList *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_00041678(MsvChapterList *arg0, u32 arg1, s32 arg2);

@@ -217,16 +217,23 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0002B2F4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0002BE6C);
+struct Obj2BE6C { u8 pad00[0x68]; CMsgQue que; };
+
+extern "C" s32 func_0002BE6C(Obj2BE6C *o) {
+    CMsg msg;
+    msg.type = 11;
+    o->que.Push(&msg);
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0002BE98(VideoStateObj *arg0) {
-    return func_0002DA34(arg0->unk98) == 1;
+    return func_0002DA34((Track2DA34 *)arg0->unk98) == 1;
 }
 
 s32 func_0002BEBC(VideoStateObj *arg0) {
-    return func_0002DA90(arg0->unk98) == 1;
+    return func_0002DA90((Track2DA34 *)arg0->unk98) == 1;
 }
 #endif
 
@@ -1907,7 +1914,13 @@ s32 func_00035FA4(MsvSampleHdr *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0002DA34);
+extern "C" s32 func_0002DA34(Track2DA34 *o) {
+    s32 a, b;
+    if (func_00036E44(o->unk18, o->unk34, 0, (s32)&a, (s32)&b) != 0) {
+        return 1;
+    }
+    return a == o->unk28;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2030,7 +2043,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0002CF18);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0002DA90);
+extern "C" s32 func_0002DA90(Track2DA34 *o) {
+    if (o->unk34 < o->unk2C) {
+        return 0;
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -2460,7 +2478,25 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00036BD4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_0002E84C);
+struct Obj2E84C { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; s32 unk14; };
+
+extern "C" s32 func_0002E84C(Obj2E84C *o) {
+    s32 info[12];
+    s32 t;
+    s32 r = func_00036EF0(o->unk0, o->unkC, 0, (s32)info);
+    if (r != 0) {
+        return r;
+    }
+    if (info[3] == 1) {
+        o->unk14 = o->unkC;
+        return 0;
+    }
+    r = func_00036E44(o->unk0, o->unkC, 0, (s32)&o->unk14, (s32)&t);
+    if (r != 0) {
+        return r;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 201

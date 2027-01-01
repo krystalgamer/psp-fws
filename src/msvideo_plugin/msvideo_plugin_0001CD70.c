@@ -112,9 +112,7 @@ extern "C" s32 func_0002439C(struct Q2B610 *q, struct Item2B610 *in) {
     func_00026384(1);
     return r;
 }
-#endif
 
-#if FW_VERSION < 201
 Class_000643D8::~Class_000643D8() {
     func_000252D4(this->unk4);
 }
@@ -148,13 +146,10 @@ Class_00064400::~Class_00064400() {
     func_000246F8(this);
     ((Class_000643C8 *) ((s32) ((u8 *) this + 0x14)))->Class_000643C8::~Class_000643C8();
 }
-#endif
 
-#if FW_VERSION < 201
 extern const char D_000643E0[];
 
 /* thread entry: handle messages until one of type 0 arrives */
-
 void Class_00064400::vf0() {
     CMsg msg;
 
@@ -311,9 +306,7 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001CD70", D_000643E0);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001CD70", D_00064400);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001CD70", D_00064420);
-#endif
 
-#if FW_VERSION < 201
 struct TaskParam24A8C { s32 w0; s32 name; s32 entry; s32 prio; s32 stack; s32 *out; };
 struct OswTaskParam;
 extern "C" s32 func_00025E50(OswTaskParam *);
@@ -337,9 +330,7 @@ bool CThread::Start(const char *name, int stack) {
     mutex.Unlock();
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_000260B8(s32);
 
 s32 func_00024B68(s32 *a0) {
@@ -401,9 +392,7 @@ s32 func_0001D7C8(s32 a) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_0001D800(VideoStateObj *arg0, s32 arg1) {
     func_000263E8(arg0->unk04, arg1);
     return 1;
@@ -413,13 +402,6 @@ s32 func_0001D800(VideoStateObj *arg0, s32 arg1) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0001D800(VideoStateObj *arg0, s32 arg1) {
     func_000263E8(arg0->unk08, arg1);
-    return 1;
-}
-#endif
-
-#if FW_VERSION == 103
-s32 func_0001D800(VideoStateObj *arg0, s32 arg1) {
-    func_000263E8(arg0->unk04, arg1);
     return 1;
 }
 #endif
@@ -507,58 +489,6 @@ extern "C" void func_0001DA14(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00020088);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00020100);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00020140);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00020180);
-
-Class_000493E0::~Class_000493E0() {
-    func_000252D4(this->unk4);
-}
-
-s32 func_00041F48(s32 *a0, s32 a1, s32 a2, s32 a3) { s32 buf; s32 r; if (a3 == -1) r = func_0002534C(a0[1], a1, a2, &buf); else r = func_0001DD20(a0[1], a1, a2, a3, &buf); return r == 0; }
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00020254);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_000200C0_v150);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00020100);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00020140);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00020180);
-
-Class_000493E0::~Class_000493E0() {
-    func_000252D4(this->unk4);
-}
-
-s32 func_00041F48(s32 *a0, s32 a1, s32 a2, s32 a3) { s32 buf; s32 r; if (a3 == -1) r = func_0002534C(a0[1], a1, a2, &buf); else r = func_0001DD20(a0[1], a1, a2, a3, &buf); return r == 0; }
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0002028C);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" s32 func_00041F88_h(s32 *p) {
-    return (u32) ((s32 (*)(s32))func_000252FC)(p[1]) < 1;
-}
-
-s32 func_00020300(VideoStateObj *arg0, s32 arg1) {
-    return func_00025324(arg0->unk04, ~arg1) == 0;
-}
-
-s32 func_00041FCC(s32 arg0) {
-    s32 x;
-    func_00025458(*(s32 *) (arg0 + 4), &x);
-    return x;
-}
-#endif
-
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
@@ -576,21 +506,42 @@ extern "C" void func_0001DA14(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0001F59C);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+Class_000493E0::Class_000493E0() {
+    func_0001DBA4(&this->unk4);
+    func_000252FC(this->unk4, 0);
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0001F5DC);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0001F61C);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0001F65C);
+Class_000493E0::Class_000493E0(const char *name) {
+    func_0001DBF4(&this->unk4, (s32) name);
+    func_000252FC(this->unk4, 0);
+}
 
 Class_000493E0::~Class_000493E0() {
     func_000252D4(this->unk4);
 }
 
 s32 func_00041F48(s32 *a0, s32 a1, s32 a2, s32 a3) { s32 buf; s32 r; if (a3 == -1) r = func_0002534C(a0[1], a1, a2, &buf); else r = func_0001DD20(a0[1], a1, a2, a3, &buf); return r == 0; }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_0002028C(Class_000493E0 *ev, s32 pattern, s32 mode, s32 timeout, s32 *out) {
+    s32 dummy;
+    s32 r;
+
+    if (out == 0) {
+        out = &dummy;
+    }
+    if (timeout == -1) {
+        r = func_0002534C(ev->unk4, pattern, mode, out);
+    } else {
+        r = func_0001DD20(ev->unk4, pattern, mode, timeout, out);
+    }
+    return r == 0;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_00041F88_h(s32 *p) {
     return (u32) ((s32 (*)(s32))func_000252FC)(p[1]) < 1;
 }
@@ -702,7 +653,7 @@ s32 func_000252D4(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 152
 s32 func_000252FC(s32 arg0, s32 arg1) {
     s32 var_v1;
 
@@ -717,18 +668,6 @@ s32 func_000252FC(s32 arg0, s32 arg1) {
 #if FW_VERSION == 152
 s32 func_000252FC(s32 arg0, s32 arg1) {
     return (sceKernelSetEventFlag() == 0) ? 0 : -5;
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
-s32 func_000252FC(s32 arg0, s32 arg1) {
-    s32 var_v1;
-
-    var_v1 = 0;
-    if (sceKernelSetEventFlag() != 0) {
-        var_v1 = -5;
-    }
-    return var_v1;
 }
 #endif
 
@@ -1295,84 +1234,32 @@ extern "C" void *func_0002667C(struct List_25BF4 *obj, s32);
 extern s32 D_0006471C[];
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_00025D5C(s32 arg0, s32 arg1);
-
-extern "C" s32 func_00025F58(s32 arg0) {
-    s32 x;
-    s32 obj = func_00025D5C(arg0, (s32) &x);
-    if (obj != 0) {
-        sceKernelWaitThreadEnd(*(s32 *) (obj + 0x34), 0);
-        if (sceKernelDeleteThread(*(s32 *) (obj + 0x34)) != 0) return -5;
-        func_0002667C((s32) D_000CD70C, x);
-#if FW_VERSION >= 103 && FW_VERSION < 201
-        delete *(char **) (obj + 0x30);
-#endif
-        delete (char *) obj;
-        return 0;
-    }
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    func_000267E4((s32) "OSW_ER osw_task_delete(long unsigned int)", (s32) &D_000646AC, 0x8F, (s32) D_0006471C);
-#else
-    func_000267E4((s32) "OSW_ER osw_task_delete(long unsigned int)", (s32) &D_000646AC, 0x8E, (s32) D_0006471C);
-#endif
-    return -5;
-}
-#endif
-
-#if FW_VERSION == 150
-extern "C" s32 func_00025D5C(s32 arg0, s32 arg1);
-
-extern "C" s32 func_00025F58(s32 arg0) {
-    s32 x;
-    s32 obj = func_00025D5C(arg0, (s32) &x);
-    if (obj != 0) {
-        sceKernelWaitThreadEnd(*(s32 *) (obj + 0x34), 0);
-        if (sceKernelDeleteThread(*(s32 *) (obj + 0x34)) != 0) return -5;
-        func_0002667C((s32) D_000CD70C, x);
-#if FW_VERSION >= 103 && FW_VERSION < 201
-        delete *(char **) (obj + 0x30);
-#endif
-        delete (char *) obj;
-        return 0;
-    }
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    func_000267E4((s32) "OSW_ER osw_task_delete(long unsigned int)", (s32) &D_000646AC, 0x8F, (s32) D_0006471C);
-#else
-    func_000267E4((s32) "OSW_ER osw_task_delete(long unsigned int)", (s32) &D_000646AC, 0x8E, (s32) D_0006471C);
-#endif
-    return -5;
-}
-#endif
-
-#if FW_VERSION == 152
-extern "C" s32 func_00025D5C(s32 arg0, s32 arg1);
-#endif
-
-#if FW_VERSION == 100 || FW_VERSION == 152
-extern "C" s32 func_00025F58(s32 arg0) {
-    s32 x;
-    s32 obj = func_00025D5C(arg0, (s32) &x);
-    if (obj != 0) {
-        sceKernelWaitThreadEnd(*(s32 *) (obj + 0x34), 0);
-        if (sceKernelDeleteThread(*(s32 *) (obj + 0x34)) != 0) return -5;
-        func_0002667C((s32) D_000CD70C, x);
-#if FW_VERSION >= 103 && FW_VERSION < 201
-        delete *(char **) (obj + 0x30);
-#endif
-        delete (char *) obj;
-        return 0;
-    }
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    func_000267E4((s32) "OSW_ER osw_task_delete(long unsigned int)", (s32) &D_000646AC, 0x8F, (s32) D_0006471C);
-#else
-    func_000267E4((s32) "OSW_ER osw_task_delete(long unsigned int)", (s32) &D_000646AC, 0x8E, (s32) D_0006471C);
-#endif
-    return -5;
-}
 #endif
 
 #if FW_VERSION < 201
+extern "C" s32 func_00025F58(s32 arg0) {
+    s32 x;
+    s32 obj = func_00025D5C(arg0, (s32) &x);
+    if (obj != 0) {
+        sceKernelWaitThreadEnd(*(s32 *) (obj + 0x34), 0);
+        if (sceKernelDeleteThread(*(s32 *) (obj + 0x34)) != 0) return -5;
+        func_0002667C((s32) D_000CD70C, x);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+        delete *(char **) (obj + 0x30);
+#endif
+        delete (char *) obj;
+        return 0;
+    }
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    func_000267E4((s32) "OSW_ER osw_task_delete(long unsigned int)", (s32) &D_000646AC, 0x8F, (s32) D_0006471C);
+#else
+    func_000267E4((s32) "OSW_ER osw_task_delete(long unsigned int)", (s32) &D_000646AC, 0x8E, (s32) D_0006471C);
+#endif
+    return -5;
+}
+
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001CD70", D_0006471C);
 
 extern "C" s32 sceKernelGetThreadId(void);
@@ -1574,9 +1461,7 @@ s32 *func_000263B0(s32 arg0) {
 #if FW_VERSION < 201
 extern "C" s32 sceKernelChangeThreadPriority(s32, s32);
 extern s32 D_0006471C[];
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_000263E8(s32 arg0, s32 arg1) {
     s32 x;
     s32 obj = func_00025D5C(arg0, (s32) &x);
@@ -1590,9 +1475,7 @@ extern "C" s32 func_000263E8(s32 arg0, s32 arg1) {
     func_000267E4((s32) "OSW_ER osw_task_set_priority(long unsigned int, long unsigned int)", (s32) &D_000646AC, (0x15D + LAYOUT_103_P2), (s32) D_0006471C);
     return -5;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 sceKernelReferThreadStatus(s32, s32 *);
 
 extern "C" s32 func_0001EE10(s32 arg0, s32 *arg1) {
@@ -2002,136 +1885,15 @@ extern "C" s32 func_00021BA8(s32);
 extern "C" s32 func_0001FA70(MsvPlayerThread_103 *o, s32, s32, s32, s32, s32);
 extern "C" s32 func_0001FB50(MsvPlayerThread_103 *o, s32, s32, s32, s32);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0002701C);
-#endif
-
-#if FW_VERSION == 103
-struct V4C_26E08 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9();
-    virtual s32 v28(s32, s32, s32 *);
-    virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38();
-    virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48();
-    virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58();
-    virtual s32 v5C();
-    virtual s32 v60();
-};
-
-
-struct V50_26E08 {
-    virtual void v0(); virtual void v1();
-    virtual s32 v8();
-    virtual void vC(); virtual void v10(); virtual void v14();
-    virtual s32 v18(s32);
-};
-
-
-struct Sub88_26E08 {
-    u8 pad0[0x14];
-    s32 f14;
-    s32 f18;
-    s32 f1C;
-};
-
-
-struct Obj26E08 {
-    u8 pad0[0x44];
-    void *f44;
-    u8 pad48[4];
-    V4C_26E08 *f4C;
-    V50_26E08 *f50;
-    u8 pad54[0xC];
-    volatile s32 f60;
-    u8 pad64[0x14];
-    volatile u8 f78;
-    u8 pad79[7];
-    volatile u8 f80;
-    u8 pad81[7];
-    Sub88_26E08 *f88;
-    u8 pad8C[0xA4 - 0x8C];
-    s32 fA4;
-    u8 padA8[0xC8 - 0xA8];
-    volatile s32 fC8;
-    volatile u32 fCC;
-    volatile s32 fD0;
-    volatile u32 fD4;
-    volatile s32 fD8;
-    s32 Method_20064(s32 *out);
-};
-
-struct MsvPlayerThread {
-    u8 pad0[0x14];
-    CMsgQue que;
-    u8 pad38[0x20 + LAYOUT_103_P4];
-    CMutex mutex;
-};
-#endif
-
-#if FW_VERSION == 150
-struct V4C_26E08 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9();
-    virtual s32 v28(s32, s32, s32 *);
-    virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38();
-    virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48();
-    virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58();
-    virtual s32 v5C();
-    virtual s32 v60();
-};
-
-
-struct V50_26E08 {
-    virtual void v0(); virtual void v1();
-    virtual s32 v8();
-    virtual void vC(); virtual void v10(); virtual void v14();
-    virtual s32 v18(s32);
-};
-
-
-struct Sub88_26E08 {
-    u8 pad0[0x14];
-    s32 f14;
-    s32 f18;
-    s32 f1C;
-};
-
-
-struct Obj26E08 {
-    u8 pad0[0x44];
-    void *f44;
-    u8 pad48[4];
-    V4C_26E08 *f4C;
-    V50_26E08 *f50;
-    u8 pad54[0xC];
-    volatile s32 f60;
-    u8 pad64[0x14];
-    volatile u8 f78;
-    u8 pad79[7];
-    volatile u8 f80;
-    u8 pad81[7];
-    Sub88_26E08 *f88;
-    u8 pad8C[0xA4 - 0x8C];
-    s32 fA4;
-    u8 padA8[0xC8 - 0xA8];
-    volatile s32 fC8;
-    volatile u32 fCC;
-    volatile s32 fD0;
-    volatile u32 fD4;
-    volatile s32 fD8;
-    s32 Method_20064(s32 *out);
-};
-
-struct MsvPlayerThread {
-    u8 pad0[0x14];
-    CMsgQue que;
-    u8 pad38[0x20 + LAYOUT_103_P4];
-    CMutex mutex;
-};
-#endif
-
-#if FW_VERSION == 152
+void func_0002701C(s32 a, s32 b, s32 mode, struct P2701C *p) {
+    if (mode == 1) {
+        func_0001FB50((MsvPlayerThread_103 *) a, p->w0, p->w8, p->wC, p->b11 ^ 1);
+    } else if (mode < 2) {
+        if (mode == 0) {
+            func_0001FA70((MsvPlayerThread_103 *) a, p->w0, p->w4, p->w8, p->wC, p->b10);
+        }
+    }
+}
 
 struct V4C_26E08 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -2193,9 +1955,7 @@ struct MsvPlayerThread {
     u8 pad38[0x20 + LAYOUT_103_P4];
     CMutex mutex;
 };
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_00027090(MsvPlayerThread *th, s32 a1) {
     CMsg m;
     th->mutex.Lock();
@@ -2412,26 +2172,16 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0001FEC4);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_000250D4(VideoStateObj *);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_000250F0(VideoStateObj *);
-#endif
 
-#if FW_VERSION == 103
-extern "C" void func_000250F0(VideoStateObj *);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0001FF88(s32 arg0) {
     s32 p = arg0 + (0x58 + LAYOUT_103_P4);
     func_000250D4((VideoStateObj *)(p));
     func_000250F0((VideoStateObj *)(p));
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0001FFBC(MsvAvFilter *arg0) {
     AvPicNode *temp_v0;
 
@@ -2451,7 +2201,9 @@ s32 func_0001FFD8(MsvAvFilter *arg0) {
     }
     return arg0->m90.unk08;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0001FFF4);
 
 s32 Obj26E08_103::Method_20064(s32 *out) {
@@ -2586,26 +2338,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00023CC4);
 #endif
 
 #if FW_VERSION == 103
-s32 func_0001FFBC(MsvAvFilter *arg0) {
-    AvPicNode *temp_v0;
-
-    temp_v0 = arg0->m88.pic;
-    if (temp_v0 != NULL) {
-        return temp_v0->unk04;
-    }
-    return arg0->m90.unk04;
-}
-
-s32 func_0001FFD8(MsvAvFilter *arg0) {
-    AvPicNode *temp_v0;
-
-    temp_v0 = arg0->m88.pic;
-    if (temp_v0 != NULL) {
-        return temp_v0->unk08;
-    }
-    return arg0->m90.unk08;
-}
-
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0001FFF4);
 
 s32 Obj26E08_103::Method_20064(s32 *out) {

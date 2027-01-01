@@ -1210,17 +1210,9 @@ struct PageItemF0A4 {
     s32 layer;
     void Method_F0A4(u8 flag);
 };
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 extern s32 D_00062670;
-#endif
 
-#if FW_VERSION == 100
-extern s32 D_00062670;
-#endif
-
-#if FW_VERSION < 201
 Class_00062748::Class_00062748(s32 b, s32 c) : Class_00062640(b, (s32)&D_00062670, 1, 0), Mixin_00062748(c) {
     unk28 = 0;
     unk2C = 0;
@@ -1630,62 +1622,7 @@ extern "C" void func_0000F9D4(void *a0, EvF9D4 *ev) {
 }
 #endif
 
-#if FW_VERSION == 150
-struct EvF82C;
-
-struct EvF9D4;
-
-struct WidgetD448;
-
-extern "C" {
-extern const float D_00062728;
-extern const float D_0006272C;
-extern const float D_00062730;
-void func_0000D518(WidgetD448 *, paf::PhWidget *, paf::PhAppear *);
-void func_0002031C(s32, s32, s32);
-void *func_00019DB8(s32, s32);
-void func_0000F82C(void *, EvF82C *);
-void func_0000F9D4(void *, EvF9D4 *);
-void func_0000D200(void);
-void func_0000D2A4(void);
-}
-
-extern "C" void func_0000F9D4(void *a0, EvF9D4 *ev) {
-    Unk_D_000663F8 *g = D_000663F8;
-    if (g == 0 || g->unk20 == 0) return;
-    if (g->unk30 != 0 && func_0001FB04(g->unk30, (s32)ev) != 0) return;
-    u8 code = ev->b8;
-    s32 m20 = D_000663F8->unk20;
-    if (code == 3) {
-        D_000663F8->flag35 = 0;
-        s32 t = func_00004B24(m20);
-        if ((u32)(t - 2) < 2 && D_000663F8->flag37 != 0) {
-            func_00004608(m20);
-        }
-        D_000663F8->flag37 = 0;
-    } else if (code == 4) {
-        D_000663F8->flag34 = 0;
-        s32 t = func_00004B24(m20);
-        if (t == 4) {
-            if (D_000663F8->flag36 != 0) {
-                func_00003E9C((VideoStateObj *)(m20));
-            }
-        } else if (t == 5) {
-            if (D_000663F8->flag38 != 0) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
-                ((void (*)(s32, s32)) func_00003AA0)(m20, 0);
-#else
-                func_00003AA0(m20);
-#endif
-            }
-        }
-        D_000663F8->flag36 = 0;
-        D_000663F8->flag38 = 0;
-    }
-}
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 struct EvF82C;
 
 struct EvF9D4;
@@ -1979,9 +1916,7 @@ static inline paf::PhAppear *makeAppearD448(void *self, paf::PhAppear *appear) {
     }
     return appear;
 }
-#endif
 
-#if FW_VERSION < 201
 Class_00047050::Class_00047050(paf::PhWidget *parent, paf::PhAppear *appear)
     : paf::PhWidget(parent, makeAppearD448(this, appear)) {
     this->unk330 = 0.0f;
@@ -2277,20 +2212,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_0001028C);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_0000FAD8);
 #endif
 
-#if FW_VERSION == 103
-struct SurfObjF630 {
-    virtual void v00();
-    virtual void v04();
-    s32 refcnt;
-    s32 mode08;
-    u8 pad0C[0xC];
-    s32 w18;
-    s32 h1C;
-    s32 order20;
-};
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 103 && FW_VERSION < 152
 struct SurfObjF630 {
     virtual void v00();
     virtual void v04();
@@ -2453,54 +2375,14 @@ struct Panel10A30 : public paf::PhHandler {
 static inline bool le_10964(s32 a, s32 b) { return a <= b; }
 #endif
 
-#if FW_VERSION == 100
-s32 Panel10A30::Method_10964(u32 idx) {
-    if (idx >= 3) {
-        return -1;
-    }
-    s32 lo = D_00062788[idx].lo;
-    s32 hi = D_00062788[idx].hi;
-    s32 res = -1;
-    while (le_10964(lo, hi)) {
-        s32 mid = lo + ((hi - lo) >> 1);
-        float target = this->m458;
-        s32 next = mid + 1;
-        if (this->m410[mid]->getX() < target) {
-            if (mid == D_00062788[idx].hi) {
-                res = mid;
-                break;
-            }
-            if (target <= this->m410[next]->getX()) {
-                res = mid;
-                break;
-            }
-            lo = next;
-        } else {
-            if (mid == D_00062788[idx].lo) {
-                res = mid;
-                break;
-            }
-            hi = mid - 1;
-        }
-    }
-    return res;
-}
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
 /* the rows of the control panel: first and last button */
 struct Range_114B8 { s32 lo; s32 hi; };
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" const Range_114B8 D_00062788[3];
 #endif
 
-#if FW_VERSION == 103
-extern "C" const Range_114B8 D_00062788[3];
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 s32 Panel10A30::Method_10964(u32 idx) {
     if (idx >= 3) {
         return -1;
@@ -2532,9 +2414,7 @@ s32 Panel10A30::Method_10964(u32 idx) {
     }
     return res;
 }
-#endif
 
-#if FW_VERSION < 201
 static inline vec4 mkvec4_10A30(float x, float y, float z, float w) {
     vec4 v; v.x = x; v.y = y; v.z = z; v.w = w; return v;
 }
@@ -2728,124 +2608,6 @@ static inline Item110C8 *cast_110C8(Item110C8 *it, Item110C8 *&slot) {
 }
 #endif
 
-#if FW_VERSION == 100
-void Obj110C8::OnPress(s32 idx, void *arg2) {
-    Obj110C8 *self = this;
-    if ((u32) idx >= 0xE) {
-        return;
-    }
-    s32 w = (s32) self->tab[idx];
-    if (w == 0) {
-        return;
-    }
-    ((Item110C8 *) w)->f340 = 1;
-    if (idx == 6) {
-        self->SetTimeout(0x1000009, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_0001100C, 0);
-    } else if (idx == 5) {
-        self->SetTimeout(0x100000A, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_0001100C, 0);
-    }
-    if (self->tab[idx]->v04() == D_000495D4) {
-        Item110C8 *x = cast_110C8(self->tab[idx], self->tab[idx]);
-        if (x != NULL) {
-            x->f354 ^= 1;
-            s32 val = x->vC8();
-            self->f448->vB0(val, 0);
-        }
-    }
-    paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-    ev.unk8 = idx;
-    self->DoCallBack(0x80001, &ev);
-}
-#endif
-
-#if FW_VERSION == 103
-struct RCPtrF630 {
-    bool ok() const { return p != 0; }
-    SurfObjF630 *p;
-    RCPtrF630(SurfObjF630 *q) { func_00002868((s32 *)this, (s32)q); }
-    RCPtrF630(s32 *src) { func_0000D428((s32 *)this, src); }
-    ~RCPtrF630() {
-        if (p != 0) {
-            if (--p->refcnt <= 0) {
-                p->v04();
-            }
-        }
-    }
-};
-
-void Obj110C8::OnPress(s32 idx, void *arg2) {
-    Obj110C8 *self = this;
-    if ((u32) idx >= 0xE) {
-        return;
-    }
-    s32 w = (s32) self->tab[idx];
-    if (w == 0) {
-        return;
-    }
-    ((Item110C8 *) w)->f340 = 1;
-    if (idx == 6) {
-        self->SetTimeout(0x1000009, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_0001100C, 0);
-    } else if (idx == 5) {
-        self->SetTimeout(0x100000A, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_0001100C, 0);
-    }
-    if (self->tab[idx]->v04() == D_000495D4) {
-        Item110C8 *x = cast_110C8(self->tab[idx], self->tab[idx]);
-        if (x != NULL) {
-            x->f354 ^= 1;
-            s32 val = x->vC8();
-            self->f448->vB0(val, 0);
-        }
-    }
-    paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-    ev.unk8 = idx;
-    self->DoCallBack(0x80001, &ev);
-}
-#endif
-
-#if FW_VERSION == 150
-struct RCPtrF630 {
-    bool ok() const { return p != 0; }
-    SurfObjF630 *p;
-    RCPtrF630(SurfObjF630 *q) { func_00002868((s32 *)this, (s32)q); }
-    RCPtrF630(s32 *src) { func_0000D428((s32 *)this, src); }
-    ~RCPtrF630() {
-        if (p != 0) {
-            if (--p->refcnt <= 0) {
-                p->v04();
-            }
-        }
-    }
-};
-
-void Obj110C8::OnPress(s32 idx, void *arg2) {
-    Obj110C8 *self = this;
-    if ((u32) idx >= 0xE) {
-        return;
-    }
-    s32 w = (s32) self->tab[idx];
-    if (w == 0) {
-        return;
-    }
-    ((Item110C8 *) w)->f340 = 1;
-    if (idx == 6) {
-        self->SetTimeout(0x1000009, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_0001100C, 0);
-    } else if (idx == 5) {
-        self->SetTimeout(0x100000A, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_0001100C, 0);
-    }
-    if (self->tab[idx]->v04() == D_000495D4) {
-        Item110C8 *x = cast_110C8(self->tab[idx], self->tab[idx]);
-        if (x != NULL) {
-            x->f354 ^= 1;
-            s32 val = x->vC8();
-            self->f448->vB0(val, 0);
-        }
-    }
-    paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-    ev.unk8 = idx;
-    self->DoCallBack(0x80001, &ev);
-}
-#endif
-
 #if FW_VERSION == 152
 struct SurfObjF630 {
     virtual void v00();
@@ -2857,7 +2619,9 @@ struct SurfObjF630 {
     s32 h1C;
     s32 order20;
 };
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 struct RCPtrF630 {
     bool ok() const { return p != 0; }
     SurfObjF630 *p;
@@ -2871,7 +2635,9 @@ struct RCPtrF630 {
         }
     }
 };
+#endif
 
+#if FW_VERSION < 201
 void Obj110C8::OnPress(s32 idx, void *arg2) {
     Obj110C8 *self = this;
     if ((u32) idx >= 0xE) {
@@ -2899,9 +2665,7 @@ void Obj110C8::OnPress(s32 idx, void *arg2) {
     ev.unk8 = idx;
     self->DoCallBack(0x80001, &ev);
 }
-#endif
 
-#if FW_VERSION < 201
 struct Item_11254 {
     u8 pad0[0x340];
     u8 f340;
@@ -3151,32 +2915,28 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0000C8E0", D_00062A70);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00012674);
+#define MODE_CONTROL_SIZE 0xA30
 #endif
 
 #if FW_VERSION == 100
-s32 func_00012674(s32 arg0) {
-    CThread *temp_v0;
-    s32 var_v0;
-
-    temp_v0 = (CThread *) operator new((unsigned int) (0x9E8));
-    func_0000FBDC((s32) temp_v0, arg0);
-    D_00049F24 = (s32) temp_v0;
-    temp_v0->Start("ModeControl", 0x8000);
-    var_v0 = D_00049F24 + 0x38;
-    if (D_00049F24 == 0) {
-        var_v0 = 0;
-    }
-    return var_v0;
-}
+#define MODE_CONTROL_SIZE 0x9E8
 #endif
 
 #if FW_VERSION < 201
+s32 func_00012674(s32 arg0) {
+    CThread *th = (CThread *) operator new(MODE_CONTROL_SIZE);
+    func_0000FBDC((s32) th, arg0);
+    D_00049F24 = (s32) th;
+    th->Start("ModeControl", 0x8000);
+#if FW_VERSION >= 103
+    func_0001D800((VideoStateObj *) D_00049F24, 0x1E);
+#endif
+    return D_00049F24 != 0 ? D_00049F24 + PAF_BASE_SIZE : 0;
+}
+
 extern char D_00062ED0[];
 extern char D_00062EDC[];
-#endif
 
-#if FW_VERSION < 201
 Class_00047548::Class_00047548()
     : Class_00064400((s32)&D_00062ED0, (s32)&D_00062EDC) {
 }
@@ -4327,9 +4087,7 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0000C8E0", D_00062FA8);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_000125F8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00012AD4);
-#endif
 
-#if FW_VERSION == 150
 struct ViewF630 {
     u8 pad0[0x1B4];
     paf::SurfacePool *pool1B4;
@@ -4416,98 +4174,7 @@ extern "C" s32 func_00012F14(struct ChapterSelf1121C *obj) {
     }
     return ret;
 }
-#endif
 
-#if FW_VERSION == 152
-struct ViewF630 {
-    u8 pad0[0x1B4];
-    paf::SurfacePool *pool1B4;
-};
-
-struct WidgetF630 : public paf::PhWidget {
-    void SetSize(const vec4 &sz) {
-        this->vfunc58(sz);
-    }
-    void SetTex(const RCPtrF630 &rc, s32 slot) {
-        ((void (*)(paf::PhWidget *, const RCPtrF630 &, s32))(*(void ***)this)[0xA8 / 4])(this, rc, slot);
-    }
-};
-
-struct SelfF630 {
-    u8 pad0[4];
-    ViewF630 *view04;
-    u8 pad8[0xC];
-    paf::PhWidget *root14;
-    u8 pad18[8];
-    s32 f20;
-    WidgetF630 *plane24;
-    paf::PhWidget *degrade28;
-    void *obj2C;
-    void *obj30;
-    bool b34;
-    bool b35;
-    bool b36;
-    bool b37;
-    bool b38;
-    void Method_F630();
-};
-
-extern "C" s32 func_00012F14(struct ChapterSelf1121C *obj) {
-    s32 ret = 0x101;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    obj->bA28 = 1;
-#endif
-    ChapterSub1121C *sub = &obj->f40;
-    s32 state = sub->f60;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    obj->wA2C = 0;
-#endif
-    if (state != 3) {
-        u32 title, chap, curTime, chapTime;
-        ret = func_00020064((s32) sub, (s32) &title);
-        if (ret == 0) {
-            ret = func_0002011C((MsvAvFilter *) sub, (s32 *) &chap);
-            if (ret == 0) {
-                ret = func_0001FFF4((struct O1FFF4 *) sub, (s32 *) &curTime);
-                if (ret == 0) {
-                    ret = obj->f7AC->v30(chap, &chapTime);
-                    if (ret == 0) {
-                        if (curTime - chapTime <= 0x15F8F) {
-                            if (chap == 1) {
-                                ret = 0x101;
-                            } else {
-                                chap--;
-                            }
-                        }
-                        if (ret == 0) {
-                            ChapterDst1121C dst;
-                            ChapterInfo1121C src;
-                            ret = obj->f76C->v24(&src);
-                            if (ret == 0) {
-                                dst.f0 = src.f0;
-                                dst.f4 = src.f4;
-                                dst.f8 = src.f8;
-                                dst.fC = src.fC;
-                                dst.f1C = src.f14;
-                                dst.f10 = (src.f8 != 0);
-                                dst.f14 = 2;
-                                dst.f18 = src.f10;
-                                dst.f20 = (src.f10 != 0) ? (s32) obj->Get1D0() : 0;
-                            }
-                            if (ret == 0) {
-                                ret = obj->v6C(title, chap, 0, obj->f7B8 == 0, &dst);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_000130A0);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_000131F8);
@@ -4642,9 +4309,7 @@ void func_000119F0(void) {
 }
 
 s32 func_000119F8(s32 a0, s32 a1) { s32 r; switch (a1) { case 2: r = 0; break; case 3: r = 2; break; case -3: r = 3; break; default: r = 0; break; } return r; }
-#endif
 
-#if FW_VERSION < 201
 s32 VideoStateObj::GetPlayMode(s32 *outA, s32 *outB) {
     Tbl4_15CE8 tbl = D_000630EC;
     if (outA == 0 || outB == 0) return 1;

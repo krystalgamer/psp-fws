@@ -2071,7 +2071,7 @@ D_00049100_v150 = 0x00049100; // rom:0x49180
 D_000491F4_v150 = 0x000491F4; // rom:0x49274
 func_0000F280_v150 = 0x0000F280; // type:func rom:0xF300
 func_00013F98_v150 = 0x00013F98; // type:func rom:0x14018
-func_000200C0_v150 = 0x000200C0; // type:func rom:0x20140
+_ZN14Class_000493E0C2Ev = 0x000200C0; // type:func rom:0x20140
 func_0002DA04_v150 = 0x0002DA04; // type:func rom:0x2DA84
 // shared names (tools/add_version.py) end
 _ZN14Class_00064420D2Ev = 0x0001FA14; // type:func
@@ -2220,3 +2220,4 @@ D_00048A58 = 0x0004C210; // force_not_migration:True
 D_00065E14_103 = 0x0004CE94;
 D_00065E15_150 = 0x0004CE95;
 _ZN14Class_00047050C2EPN3paf8PhWidgetEPNS0_8PhAppearE = 0x0000ED64; // type:func
+D_00049F24 = 0x0004D494;

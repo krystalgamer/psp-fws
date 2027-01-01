@@ -769,9 +769,7 @@ extern "C" s32 func_00041DD4(P0_3AC0C *, u32);
 extern "C" s32 func_0003E654(void *, u32 *, s32);
 extern "C" s32 func_0002F0D4(P0_3AC0C *, u32 *, P4_3AC0C *);
 extern "C" s32 func_0003AE0C(void *, P4_3AC0C *);
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00013AF0(void *, u32, s32);
 extern "C" void *func_00041908(s32);
 
@@ -990,31 +988,13 @@ s32 func_0003AE38(void **arg0, s32 *arg1, s32 *arg2) {
 }
 #endif
 
-#if FW_VERSION == 103
-extern "C" s32 func_00039FE8(s32, s32);
-
-struct T3AE64 { u8 pad[0xC]; s32 f0C; u8 pad2[8]; s32 f18; s32 f1C; };
-
-struct O3AE64 { T3AE64 *t; };
-#endif
-
-#if FW_VERSION == 150
-extern "C" s32 func_00039FE8(s32, s32);
-
-struct T3AE64 { u8 pad[0xC]; s32 f0C; u8 pad2[8]; s32 f18; s32 f1C; };
-
-struct O3AE64 { T3AE64 *t; };
-#endif
-
-#if FW_VERSION == 152
-extern "C" s32 func_00039FE8(s32, s32);
-
-struct T3AE64 { u8 pad[0xC]; s32 f0C; u8 pad2[8]; s32 f18; s32 f1C; };
-
-struct O3AE64 { T3AE64 *t; };
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_00039FE8(s32, s32);
+
+struct T3AE64 { u8 pad[0xC]; s32 f0C; u8 pad2[8]; s32 f18; s32 f1C; };
+
+struct O3AE64 { T3AE64 *t; };
+
 extern "C" s32 func_0003AE64(struct O3AE64 *o, s32 a1, s32 a2) {
     T3AE64 *t = o->t;
     if (t->f0C == 0) return 0x2003;

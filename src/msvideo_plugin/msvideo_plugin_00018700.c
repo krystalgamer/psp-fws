@@ -46,9 +46,28 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000151CC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00015A40);
+extern "C" s32 func_00015A40(s32 idx, s32 *out) {
+    struct Ent15A40 { s32 unk0; s32 unk4; s32 unk8; s32 unkC; u8 pad10[0x2C]; };
+    extern Ent15A40 D_0004D4C0[2];
+    s32 found = 0;
+    Ent15A40 *e = &D_0004D4C0[idx];
+    if ((u32)idx < 2 && e->unkC >= 0) {
+        *out = (s32)e;
+        found = 1;
+    }
+    return found;
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00015A80);
+struct Ent15A40 { s32 unk0; s32 unk4; s32 unk8; s32 unkC; u8 pad10[0x2C]; };
+extern "C" Ent15A40 D_0004D4C0[2];
+
+extern "C" s32 func_00015A80(void) {
+    for (s32 i = 0; i < 2; i++) {
+        sce_paf_private_memset(&D_0004D4C0[i], 0, sizeof(Ent15A40));
+        D_0004D4C0[i].unk4 = 0;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100

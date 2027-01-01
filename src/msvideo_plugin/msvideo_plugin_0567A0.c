@@ -1205,7 +1205,20 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_0005A548);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_000415B4);
+struct Ent415B4 { s32 unk00[5]; s16 unk14; u8 unk16; u8 unk17; u8 unk18; u8 unk19; u8 unk1A; u8 pad1B; s32 flags; };
+struct Obj415B4 { u8 pad00[0xAB8]; Ent415B4 *ents; s32 unkABC; u32 count; };
+
+extern "C" void func_000415B4(Obj415B4 *o, u32 idx, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7) {
+    if (idx < o->count) {
+        o->ents[idx].unk14 = a2;
+        o->ents[idx].unk16 = a3;
+        o->ents[idx].unk17 = a4;
+        o->ents[idx].unk18 = a5;
+        o->ents[idx].unk19 = a6;
+        o->ents[idx].unk1A = a7;
+        o->ents[idx].flags |= 4;
+    }
+}
 
 void func_00041618(MsvChapterList *arg0_, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     MsvChapterEntry *temp_v0;
@@ -1445,7 +1458,18 @@ s32 DirCtx40F20::Method_41828(u32 idx, u32 *out) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00044FDC);
+struct Ent44FDC { s32 w[8]; };
+struct Obj44FDC { u8 pad00[0xAB8]; Ent44FDC *ents; s32 unkABC; u32 count; s32 unkAC4; u32 cur; };
+struct Cur44FDC { u8 valid; Ent44FDC ent; };
+extern "C" Cur44FDC D_00081A8C;
+
+extern "C" void func_00044FDC(Obj44FDC *o, u32 idx) {
+    if (o->ents != 0 && idx < o->count) {
+        D_00081A8C.ent = o->ents[idx];
+        D_00081A8C.valid = 1;
+        o->cur = idx;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00045054);
 
