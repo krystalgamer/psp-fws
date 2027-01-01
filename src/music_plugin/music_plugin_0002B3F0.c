@@ -740,13 +740,38 @@ extern "C" s32 func_0002DD3C(MusicDeviceNode *device, s32 index, Class_0005E538_
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002B3F0", func_0002DEC4);
-
-#if FW_VERSION < 152
-INCLUDE_RODATA("nonmatchings/music_plugin_0002B3F0", D_0005DF38);
-#else
-INCLUDE_RODATA("nonmatchings/music_plugin_0002B3F0", D_000621F8);
-#endif
+/* the picture number in a DTCH entry, 4 hex digits in UTF-16BE behind a fixed mark (0: none) */
+extern "C" s32 func_0002DEC4(Class_0005E078 *entry) {
+    if (entry->encoding == 2) {
+        entry->text[0x7A] = 0;
+        entry->text[0x7B] = 0;
+        entry->text[0x7C] = 0;
+        char mark[6] = { 0, '0', 0, '1', 0, ';' };
+        if (sce_paf_private_memcmp((s32) entry->text, (s32) mark, 6) == 0) {
+            const u8 *p = (const u8 *) &entry->text[7];
+            s32 number = 0;
+            for (s32 i = 0; i < 4; i++) {
+                if (*p == 0) {
+                    break;
+                }
+                number <<= 4;
+                if (*p >= '0' && *p <= '9') {
+                    number += *p - '0';
+                } else if (*p >= 'A' && *p <= 'F') {
+                    number += *p - 'A' + 10;
+                } else if (*p >= 'a' && *p <= 'f') {
+                    number += *p - 'a' + 10;
+                } else {
+                    number = 0;
+                    break;
+                }
+                p += 2;
+            }
+            return number;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201

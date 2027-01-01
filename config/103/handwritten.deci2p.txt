@@ -50,6 +50,6 @@ func_000020BC  # mfc0/mtc0, unfilled delay slots, no frame
 func_000020D8  # 0x7000003F (dret) in the return slot
 func_000020F0  # reads the debug registers (0x7000003D, mfdr) into $t0-$t7
 func_00002138  # writes the debug registers (0x7080003D, mtdr) from $t0-$t7
-func_00008304  # mask 4 loaded into a register for `and`, unfilled delay slot, no frame; the last function before deci2p_kprintf
+func_00008304  # no cc1 output: return delay slot left empty after a movable `and`, mask 4 in a register (cc1 emits andi), lw 0x0 from a lui/ori address (cc1 folds the 0x10); no prologue, alone before deci2p_kprintf
 func_00011180  # mtc0 $9 stub behind the compiled code
 func_0001118C  # mfc0 $9 stub behind the compiled code

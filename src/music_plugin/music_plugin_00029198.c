@@ -834,13 +834,13 @@ extern "C" s32 func_000265BC(void) {
 extern "C" s32 vshMSAudioDecryptTrack(s32, s32, s32, s32, void *, void *, void *);
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_000265D8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, void *a5, void *a6, void *a7) {
     u64 b0, b1, b2;
-    s32 sz = a3 * a4;
     sce_paf_private_memcpy(&b0, a5, 8);
     sce_paf_private_memcpy(&b1, a6, 8);
     sce_paf_private_memcpy(&b2, a7, 8);
+    s32 sz = a3 * a4;
     s32 r = vshMSAudioDecryptTrack(a0, a2, a1, sz, &b1, &b0, &b2);
     if (r == sz) {
         r = 0;
@@ -849,10 +849,6 @@ extern "C" s32 func_000265D8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, void *a5, v
     }
     return r;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000265D8);
 #endif
 
 #if FW_VERSION < 201
@@ -1882,7 +1878,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D9B0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D9B4);
 
-#if FW_VERSION < 152
 extern "C" s32 func_00027924(MusicAuMsg *arg0) {
     s32 err;
     s32 cmd;
@@ -1901,9 +1896,9 @@ extern "C" s32 func_00027924(MusicAuMsg *arg0) {
             }
             s32 r = func_0002E5D8();
             if (r != 0) {
+                ret = 3;
                 err = (r == 0x8300) ? 0x9624 : 0x8300;
                 func_00024D58(D_0005D9C8, 0x15C, "ms_au_play_main", D_0005DA04);
-                ret = 3;
             }
         }
         if (((s32 (*)(u8, s32)) func_0002F3AC)(D_00062BF4.unk12C, 0) < 0) {
@@ -1930,9 +1925,6 @@ extern "C" s32 func_00027924(MusicAuMsg *arg0) {
     }
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00027924);
-#endif
 #endif
 
 #if FW_VERSION < 201
@@ -2653,7 +2645,7 @@ void func_000288E4(s32 err, MusicStreamState *st) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" void func_00028A78(MusicStreamState *arg0, u32 arg1) {
     s32 a, b;
     if (arg0->unk8 < 0) {
@@ -2677,18 +2669,14 @@ extern "C" void func_00028A78(MusicStreamState *arg0, u32 arg1) {
     else
         arg0->unk11C = a;
     func_00028BEC(arg0, arg0->unk148);
-    b = (arg1 >> 14) - 1;
-    arg0->unk13C = b;
+    s32 n = (arg1 >> 14) - 1;
+    arg0->unk13C = n;
     if (arg0->dir == 0)
-        arg0->unk140 = b - arg0->unk144 + 1;
+        arg0->unk140 = n - arg0->unk144 + 1;
     else
         arg0->unk140 = arg0->unk144;
     arg0->unk130 = -1;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00028A78);
 #endif
 
 #if FW_VERSION < 201

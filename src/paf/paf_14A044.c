@@ -2225,7 +2225,35 @@ extern "C" float sce_paf_private_sqrtf(float x) {
 
 extern "C" float sce_paf_private_logf(float x);
 
-INCLUDE_ASM("nonmatchings/paf_14A044", sce_paf_private_logf);
+extern "C" float sce_paf_private_logf(float x) {
+    union {
+        float f;
+        int i;
+    } u;
+    u.f = x;
+    if (u.i <= 0) {
+        if ((u.i & 0x7FFFFFFF) != 0) {
+            u.i = 0xFF80FFFF;
+            return u.f;
+        }
+        u.i = 0xFF800000;
+        return u.f;
+    }
+    int m = u.i & 0x7FFFFF;
+    int e = u.i;
+    int lo = m - 0x800000;
+    int num = lo;
+    if (m <= 0x3504F3) {
+        num = m;
+        e = u.i - 0x800000;
+        m = lo;
+    }
+    m += 0x1800000;
+    x = (float)num / (float)m;
+    float z = x * x;
+    return (float)((e >> 23) * 0xB17218 + (int)0xA8A9D830) * 5.960464478e-08f
+         + x * ((z * 0.4139747322f + 0.6664773226f) * z + 2.000000477f);
+}
 
 extern "C" float func_0010A634(float x) {
     float t = (float)(int)x;
