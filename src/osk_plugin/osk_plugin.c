@@ -4089,7 +4089,54 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00002F64);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00002FD0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 InputDevice_PspPad_GetKeyAssign(void);
+extern const char D_0000E094[];
+extern const char D_0000E0AC[];
+extern const char D_0000E0C4[];
+extern const char D_0000E0E4[];
+extern const char D_0000E104[];
+extern const char D_0000E120[];
+extern const char D_0000E140[];
+extern const char D_0000E158[];
+extern const char D_0000E16C[];
+extern const char D_0000E17C[];
+extern const char D_0000E18C[];
+/* the help bar: text colour, and the circle/cross button texts when the two buttons are swapped;
+   with a system language other than Japanese (0) the left-pad and line-direction help widgets are disabled */
+void func_00003044(paf::PhWidget *root)
+{
+    if (D_000160F0 != 0) {
+        return;
+    }
+    paf::PhWidget *w = (paf::PhWidget *) root->FindChild(D_000118B4, 0);
+
+    if (w != 0) {
+        w->SetColor(vec4(D_000160D4, D_000160D8, D_000160DC, 1.0f));
+    }
+    if (D_0000F168->base.buttonSwap == 1 || InputDevice_PspPad_GetKeyAssign() == 1) {
+        VWStr circle(scePaf_BB3CBD19(D_0000F140, D_0000E158, -1));
+        VWStr cross(scePaf_BB3CBD19(D_0000F140, D_0000E16C, -1));
+        paf::PhWidget *maru = (paf::PhWidget *) root->FindChild(D_0000E17C, 0);
+        paf::PhWidget *batsu = (paf::PhWidget *) root->FindChild(D_0000E18C, 0);
+        if (maru != 0 && cross.len != 0) {
+            maru->vfuncB0(&cross, 0);
+        }
+        if (batsu != 0 && circle.len != 0) {
+            batsu->vfuncB0(&circle, 0);
+        }
+    }
+    if (D_00015FB4 != 0) {
+        OskDisableWidget(D_0000E094);
+        OskDisableWidget(D_0000E0AC);
+        OskDisableWidget(D_0000E0C4);
+        OskDisableWidget(D_0000E0E4);
+        OskDisableWidget(D_0000E104);
+        OskDisableWidget(D_0000E120);
+        OskDisableWidget(D_0000E140);
+    }
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003044);
 #endif
 
@@ -4459,7 +4506,35 @@ void func_0000273C(paf::PhWidget *w)
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00002B8C);
+extern const char D_0000D4F8[];     /* "msgosk_help_circle" */
+extern const char D_0000D50C[];     /* "msgosk_help_x" */
+extern const char D_0000D51C[];     /* "help_MARU_text" */
+extern const char D_0000D52C[];     /* "help_BATSU_text" */
+
+/* the help bar: text colour, and the circle/cross button texts when the two buttons are swapped */
+void func_00002B8C(paf::PhWidget *root)
+{
+    if (D_00010450 != 0) {
+        return;
+    }
+    paf::PhWidget *w = (paf::PhWidget *) root->FindChild(D_000118B4, 0);
+
+    if (w != 0) {
+        w->SetColor(vec4(D_0000F294, D_0000F298, D_0000F29C, 1.0f));
+    }
+    if (D_0000F164 != 0 && D_0000F168->base.buttonSwap == 1) {
+        VWStr circle(scePaf_BB3CBD19(D_0000F140, D_0000D4F8, -1));
+        VWStr cross(scePaf_BB3CBD19(D_0000F140, D_0000D50C, -1));
+        paf::PhWidget *maru = (paf::PhWidget *) root->FindChild(D_0000D51C, 0);
+        paf::PhWidget *batsu = (paf::PhWidget *) root->FindChild(D_0000D52C, 0);
+        if (maru != 0 && cross.len != 0) {
+            maru->vfuncB0(&cross, 0);
+        }
+        if (batsu != 0 && circle.len != 0) {
+            batsu->vfuncB0(&circle, 0);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 103
