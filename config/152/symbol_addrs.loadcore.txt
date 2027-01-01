@@ -133,3 +133,5 @@ loadCoreKernelLib = 0x000065F4;
 g_syscallNotReady = 0x000076F0; // size:0x4
 D_000088F8 = 0x000091B4;
 func_0000305C = 0x0000440C; // type:func
+func_00003AA4 = 0x000035D0; // type:func
+func_00003138 = 0x000039E8; // type:func

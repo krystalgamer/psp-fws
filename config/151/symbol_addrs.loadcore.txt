@@ -144,3 +144,5 @@ func_00000370 = 0x00000214; // type:func
 g_syscallNotReady = 0x00007670; // size:0x4
 D_000088F8 = 0x00008CFC;
 func_000034C4 = 0x00002AE0; // type:func
+g_useNewLoader = 0x00007640; // size:0x4
+func_00003E78 = 0x00003F4C; // type:func

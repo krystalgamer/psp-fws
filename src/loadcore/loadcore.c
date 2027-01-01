@@ -5458,11 +5458,11 @@ s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
         buf += 0x40;
     switch (execInfo->elfType) {
     case 3:
-        func_000035D0(buf, execInfo);
+        func_00003AA4(buf, execInfo);
         return 0;
     case 1:
     case 2:
-        func_000039E8(buf, execInfo);
+        func_00003138(buf, execInfo);
         return 0;
     case 0:
     case -1:
@@ -5476,7 +5476,11 @@ INCLUDE_ASM("nonmatchings/loadcore", sceKernelLoadExecutableObject);
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/loadcore", func_00003AA4);
+#else
 INCLUDE_ASM("nonmatchings/loadcore", func_000035D0);
+#endif
 #endif
 
 #if FW_VERSION >= 270 && FW_VERSION < 282
@@ -5488,7 +5492,7 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00003D4C);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/loadcore", func_000039E8);
+INCLUDE_ASM("nonmatchings/loadcore", func_00003138);
 #endif
 
 #if FW_VERSION == 151
@@ -6141,7 +6145,7 @@ s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
         return 0;
     case 1:
     case 2:
-        func_00003F4C(buf, execInfo);
+        func_00003E78(buf, execInfo);
         return 0;
     case 0:
     case -1:
@@ -6157,7 +6161,7 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00003AA4);
 #endif
 
 #if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/loadcore", func_00003F4C);
+INCLUDE_ASM("nonmatchings/loadcore", func_00003E78);
 #endif
 
 #if FW_VERSION == 150
@@ -6212,8 +6216,81 @@ SceModule *sceKernelCreateModule(void) {
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelCreateModule);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+static inline SceModule *findModuleByName(const char *name) {
+    SceModule *mod;
+    SceModule *found = NULL;
+    SceUID maxId = 0;
+    SceUID prev;
+
+    /* permuter: the self-copy makes maxId start as a copy of found's zero register */
+    prev = maxId;
+    maxId = prev;
+    for (mod = g_loadCore.registeredMods; mod != NULL; mod = mod->next) {
+        if (func_00005338(name, mod->modName) == 0 && maxId < mod->modId) {
+            maxId = mod->modId;
+            found = mod;
+        }
+    }
+    return found;
+}
+#endif
+
 #if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION == 152
+static inline void renameModuleBlock(SceModule *mod) {
+    if (mod->moduleBlockId > 0)
+        sceKernelRenameUID(mod->moduleBlockId, mod->modName);
+}
+
+s32 sceKernelAssignModule(SceModule *mod, SceLoadCoreExecFileInfo *execInfo) {
+    SceModuleInfo *modInfo;
+    SceModule *dup;
+    s32 i;
+
+    if (mod == NULL) {
+        Kprintf("module.c:%s:invalid arg: 0x%p\n", "sceKernelAssignModule", mod);
+        return 0x80020001;
+    }
+    mod->next = NULL;
+    modInfo = execInfo->moduleInfo;
+    dup = findModuleByName(modInfo->modName);
+    if (dup != NULL) {
+        Kprintf("module.c:%s:Duplicated module [%s]\n", "sceKernelAssignModule", modInfo->modName);
+        if (dup->attribute & 2) {
+            Kprintf("module.c:%s:Cann't load module [%s]\n", "sceKernelAssignModule", modInfo->modName);
+            return 0x80020139;
+        }
+    }
+    mod->status = 0;
+    mod->attribute = execInfo->modInfoAttribute | (modInfo->modAttribute & ~0x1E00);
+    if (!(mod->attribute & 0x1000))
+        mod->status |= 0x100;
+    mod->version[0] = modInfo->modVersion[0];
+    mod->version[1] = modInfo->modVersion[1];
+    strncpy(mod->modName, modInfo->modName, 27);
+    mod->terminal = '\0';
+    mod->entryAddr = execInfo->entryAddr;
+    mod->textAddr = execInfo->topAddr;
+    mod->entTop = modInfo->entTop;
+    mod->textSize = execInfo->textSize;
+    mod->dataSize = execInfo->dataSize;
+    mod->bssSize = execInfo->bssSize;
+    mod->stubTop = modInfo->stubTop;
+    mod->gpValue = (u32)modInfo->gpValue;
+    mod->entSize = (u32)modInfo->entEnd - (u32)modInfo->entTop;
+    mod->stubSize = (u32)modInfo->stubEnd - (u32)modInfo->stubTop;
+    mod->nSegments = execInfo->numSegments;
+    for (i = 0; i < 4; i++) {
+        mod->segmentAddr[i] = execInfo->segmentAddr[i];
+        mod->segmentSize[i] = execInfo->segmentSize[i];
+    }
+    renameModuleBlock(mod);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelAssignModule);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -6427,24 +6504,6 @@ INCLUDE_ASM("nonmatchings/loadcore", sceKernelReleaseModule);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-static inline SceModule *findModuleByName(const char *name) {
-    SceModule *mod;
-    SceModule *found = NULL;
-    SceUID maxId = 0;
-    SceUID prev;
-
-    /* permuter: the self-copy makes maxId start as a copy of found's zero register */
-    prev = maxId;
-    maxId = prev;
-    for (mod = g_loadCore.registeredMods; mod != NULL; mod = mod->next) {
-        if (func_00005338(name, mod->modName) == 0 && maxId < mod->modId) {
-            maxId = mod->modId;
-            found = mod;
-        }
-    }
-    return found;
-}
-
 SceModule *sceKernelFindModuleByName(const char *name) {
     s32 intr;
     SceModule *mod;
