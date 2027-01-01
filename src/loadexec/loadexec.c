@@ -76,7 +76,7 @@ extern char MODULE_PATH[];
 extern LoadExecFile MODULE_FILE;
 extern char D_0000FC64[];
 extern char FLASH_PATH[];
-extern u32 FLASH_BUF;
+extern void *FLASH_BUF;
 
 #if FW_VERSION == 152
 #define LOAD_ARGS(f, optional) f, optional
@@ -91,22 +91,25 @@ s32 func_000001A8(LoadExecParamBody100 *param, LoadExecFile *info);
 s32 func_00000578(LoadExecFile *info, const char *key, char *conf, char *path);
 u32 func_00000924(char **pp);
 
+/* copies the word at SRC to DST, skipping leading blanks; returns how far the source advanced */
 static inline s32 getToken(char *dst, const char *src, s32 len)
 {
     s32 i;
 
-    for (i = 0; i < len; i++, src++) {
+    for (i = 0; i < len; i++) {
         if (*src == ' ' || *src == '\t')
-            continue;
-        break;
+            src++;
+        else
+            break;
     }
-    for (; i < len; i++) {
-        if ((look_ctype_table(*src) & 7) || *src == '.' || *src == '/' || *src == ':' || *src == '-' || *src == '_') {
-            *dst++ = *src++;
-            continue;
-        }
-        break;
-    }
+    goto check;
+    do {
+        if (!((look_ctype_table(*src) & 7) || *src == '.' || *src == '/' || *src == ':' || *src == '-' || *src == '_'))
+            break;
+        *dst++ = *src++;
+        i++;
+    check:;
+    } while (i < len);
     *dst = '\0';
     return i;
 }
@@ -164,9 +167,188 @@ INCLUDE_ASM("nonmatchings/loadexec", func_00000000);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/loadexec", func_000001A8);
+s32 func_000001A8(LoadExecParamBody100 *param, LoadExecFile *info)
+{
+    u32 next_addr;
+#if FW_VERSION == 152
+    s32 optional = 0;
+#endif
+    char *p;
+    char *end;
+    SceLoadExecMod100 *mod;
 
-INCLUDE_ASM("nonmatchings/loadexec", func_00000578);
+    p = (char *)info->buf;
+    info->size = sceKernelCheckPspConfig(p, info->size);
+    end = p + info->size;
+    next_addr = 0;
+    while (p < end) {
+        goto check_text;
+        do {
+            p++;
+        check_text:;
+        } while (p < end && *p >= 0x20);
+    skip_eol:
+        if (p >= end)
+            break;
+        if (*p < 0x20) {
+            p++;
+            goto skip_eol;
+        }
+    }
+
+    p = (char *)info->buf;
+    param->num_modules = 0;
+    mod = param->modules;
+    if (p >= end)
+        goto done;
+    do {
+        if (*p == '@') {
+            p++;
+        } else if (*p == '!') {
+            p++;
+            if (*p == 'd') {
+                p++;
+                BTCNF_BUF_ADDR = func_00000924(&p);
+            }
+        } else if (*p != '#') {
+            s32 pct;
+            MODULE_PATH[0] = '\0';
+            pct = 0;
+            for (;;) {
+                if (*p == '%') {
+                    p++;
+                    pct++;
+                    continue;
+                }
+                break;
+            }
+            p += getToken(MODULE_PATH, p, 0x100);
+            if (pct == 2 && param->unk18 == 2) {
+                mod->path = MODULE_PATH;
+                mod->buf = (u32 *)next_addr;
+                mod->size = 0;
+                mod->flags |= 2;
+                param->num_modules++;
+                mod++;
+            } else {
+                MODULE_FILE.path = MODULE_PATH;
+                MODULE_FILE.size = 0;
+#if FW_VERSION == 152
+                if (pct == 2)
+                    optional = 1;
+#endif
+                if (loadFile(LOAD_ARGS(&MODULE_FILE, optional)) == 0) {
+                    mod->path = MODULE_FILE.path;
+                    mod->size = MODULE_FILE.size;
+                    mod->buf = MODULE_FILE.buf;
+                    next_addr = (u32)mod->buf + mod->size * 4;
+                    next_addr = ((next_addr + 0x3F) >> 6) << 6;
+                    mod->flags = 0;
+                    mod->unk14 = 0;
+                    mod->unk18 = 0;
+                    mod->unk1C = 0;
+                    switch (pct) {
+                    case 2:
+                        mod->flags = 2;
+                        /* fallthrough */
+                    case 1:
+                        mod->flags |= 1;
+                        break;
+                    case 0:
+                    default:
+                        mod->flags = 0;
+                        break;
+                    }
+                    param->num_modules++;
+                    mod++;
+                }
+            }
+        }
+    next_line:
+        if (p < end && *p >= 0x20) {
+            p++;
+            goto next_line;
+        }
+        goto check_eol;
+        do {
+            p++;
+        check_eol:
+            if (p >= end)
+                return 0;
+        } while (*p < 0x20);
+    } while (1);
+done:
+    return 0;
+}
+
+s32 func_00000578(LoadExecFile *info, const char *key, char *conf, char *path)
+{
+    s32 foundConf = 0;
+    s32 foundPath = 0;
+    char *p;
+    char *end;
+
+    p = (char *)info->buf;
+    info->size = sceKernelCheckPspConfig(p, info->size);
+    end = p + info->size;
+    while (p < end) {
+        goto check_text;
+        do {
+            p++;
+        check_text:;
+        } while (p < end && *p >= 0x20);
+    skip_eol:
+        if (p < end && *p < 0x20) {
+            p++;
+            goto skip_eol;
+        }
+    }
+
+    p = (char *)info->buf;
+    while (p < end) {
+        if (*p != '#') {
+            s32 pct = 0;
+
+            for (;;) {
+                if (*p == '%') {
+                    p++;
+                    pct++;
+                    continue;
+                }
+                break;
+            }
+            p += getToken(D_0000FC64, p, 0x100);
+            if (strcmp(D_0000FC64, key) == 0) {
+                if (pct != 0) {
+                    if (foundPath)
+                        goto check_done;
+                    p += getToken(path, p, 0x100);
+                    foundPath = 1;
+                } else {
+                    if (foundConf)
+                        goto check_done;
+                    p += getToken(conf, p, 0x100);
+                    foundConf = 1;
+                }
+            check_done:
+                if (foundConf && foundPath)
+                    goto done;
+            }
+        }
+    next_line:
+        if (p < end && *p >= 0x20) {
+            p++;
+            goto next_line;
+        }
+    next_eol:
+        if (p < end && *p < 0x20) {
+            p++;
+            goto next_eol;
+        }
+    }
+done:
+    return 0;
+}
 
 u32 func_00000924(char **pp) {
     char *p = *pp;
@@ -474,7 +656,7 @@ INCLUDE_ASM("nonmatchings/loadexec", func_00000BD8);
 #endif
 
 #if FW_VERSION < 151
-extern u32 D_00003040;
+extern void *D_00003040;
 
 s32 func_00000AD0(LoadExecFile *f)
 {
@@ -489,10 +671,10 @@ s32 func_00000AD0(LoadExecFile *f)
         Kprintf("host.c:%s:sceIoOpen failed 0x%08x [%s]\n", "sceKernelBootLoadFile", fd, f->path);
         return fd;
     }
-    D_00003040 = ((D_00003040 + 0x3F) >> 6) << 6;
+    D_00003040 = (void *)((((u32)D_00003040 + 0x3F) >> 6) << 6);
     f->buf = D_00003040;
     do {
-        n = sceIoRead(fd, (void *)D_00003040, 0x8000);
+        n = sceIoRead(fd, D_00003040, 0x8000);
         if (n < 0) {
             Kprintf("host.c:%s:sceIoRead failed: 0x%08x\n", "sceKernelBootLoadFile", n);
             goto close;
@@ -512,7 +694,7 @@ close:
 #endif
 
 #if FW_VERSION == 151
-extern u32 D_000032C0;
+extern void *D_000032C0;
 
 s32 func_00000AD0(LoadExecFile *f)
 {
@@ -527,10 +709,10 @@ s32 func_00000AD0(LoadExecFile *f)
         Kprintf("host.c:%s:sceIoOpen failed 0x%08x [%s]\n", "sceKernelBootLoadFile", fd, f->path);
         return fd;
     }
-    D_000032C0 = ((D_000032C0 + 0x3F) >> 6) << 6;
+    D_000032C0 = (void *)((((u32)D_000032C0 + 0x3F) >> 6) << 6);
     f->buf = D_000032C0;
     do {
-        n = sceIoRead(fd, (void *)D_000032C0, 0x8000);
+        n = sceIoRead(fd, D_000032C0, 0x8000);
         if (n < 0) {
             Kprintf("host.c:%s:sceIoRead failed: 0x%08x\n", "sceKernelBootLoadFile", n);
             goto close;
@@ -548,7 +730,7 @@ close:
     return 0;
 }
 #elif FW_VERSION == 152
-extern u32 D_00002B40;
+extern void *D_00002B40;
 
 s32 func_00000AD0(LoadExecFile *f, s32 optional)
 {
@@ -565,10 +747,10 @@ s32 func_00000AD0(LoadExecFile *f, s32 optional)
         Kprintf("host.c:%s:sceIoOpen failed 0x%08x [%s]\n", "sceKernelBootLoadFile", fd, f->path);
         return fd;
     }
-    D_00002B40 = ((D_00002B40 + 0x3F) >> 6) << 6;
+    D_00002B40 = (void *)((((u32)D_00002B40 + 0x3F) >> 6) << 6);
     f->buf = D_00002B40;
     do {
-        n = sceIoRead(fd, (void *)D_00002B40, 0x8000);
+        n = sceIoRead(fd, D_00002B40, 0x8000);
         if (n < 0) {
             Kprintf("host.c:%s:sceIoRead failed: 0x%08x\n", "sceKernelBootLoadFile", n);
             goto close;
@@ -614,7 +796,7 @@ s32 func_00000A68(void)
 
 #if FW_VERSION < 151
 extern s32 D_0000305C;
-extern u32 D_00003044;
+extern void *D_00003044;
 extern char D_00003470[];
 #endif
 
@@ -645,10 +827,10 @@ s32 func_00000C18(LoadExecFile *f)
         Kprintf("flash.c:%s:sceIoOpen failed 0x%08x [%s]\n", "sceKernelBootLoadFileFlash", fd, D_00003470);
         return fd;
     }
-    D_00003044 = ((D_00003044 + 0x3F) >> 6) << 6;
+    D_00003044 = (void *)((((u32)D_00003044 + 0x3F) >> 6) << 6);
     D_00003044 = f->buf;
     do {
-        n = sceIoRead(fd, (void *)D_00003044, chunk);
+        n = sceIoRead(fd, D_00003044, chunk);
         if (n < 0) {
             Kprintf("flash.c:%s:sceIoRead failed: 0x%08x\n", "sceKernelBootLoadFileFlash", n);
             goto close;
@@ -713,7 +895,7 @@ s32 func_00000C18(LOAD_ARGS(LoadExecFile *f, s32 optional))
     }
     FLASH_BUF = f->buf;
     do {
-        n = sceIoRead(fd, (void *)FLASH_BUF, chunk);
+        n = sceIoRead(fd, FLASH_BUF, chunk);
         if (n < 0) {
             Kprintf("flash.c:%s:sceIoRead failed: 0x%08x\n", "sceKernelBootLoadFileFlash", n);
             goto close;

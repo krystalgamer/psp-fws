@@ -545,6 +545,121 @@ s32 sceKernelIsHold(SceSysmemUidCB *uid0, SceSysmemUidCB *uid1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem_uid", sceKernelHoldUID);
+/* ties id1's object to id0's: each keeps a list of the objects that hold it and that it holds */
+s32 sceKernelHoldUID(SceUID id0, SceUID id1) {
+    SceSysmemHoldHead *head0 = NULL;
+    SceSysmemHoldHead *head1 = NULL;
+    SceSysmemHoldElement *elem = NULL;
+    SceSysmemHoldHead **slot0;
+    SceSysmemHoldHead **slot1;
+    s32 oldIntr = suspendIntr();
+    SceSysmemUidCB *uid1 = UIDCB(id1);
+    SceSysmemUidCB *uid0 = UIDCB(id0);
 
-INCLUDE_ASM("nonmatchings/sysmem_uid", sceKernelReleaseUID);
+    if (id1 < 1 || id0 < 1 || uid1->uid != id1 || uid0->uid != id0) {
+        resumeIntr(oldIntr);
+        return 0x800200CB;
+    }
+    if (sceKernelIsKindOf(uid1, g_uidTypeList.basic) == 0 || sceKernelIsKindOf(uid0, g_uidTypeList.basic) == 0) {
+        resumeIntr(oldIntr);
+        return 0x800200CE;
+    }
+    if (sceKernelIsHold(uid0, uid1) != 0) {
+        resumeIntr(oldIntr);
+        return 0x800200CF;
+    }
+    slot0 = UID_CB_TO_DATA(uid0, g_uidTypeList.basic, SceSysmemHoldHead *);
+    slot1 = UID_CB_TO_DATA(uid1, g_uidTypeList.basic, SceSysmemHoldHead *);
+    if (*slot0 == NULL) {
+        head0 = AllocSceUIDHoldHead();
+        if (head0 == NULL)
+            goto fail;
+        linkInit(&head0->hold0);
+        linkInit(&head0->hold1);
+    }
+    if (*slot1 == NULL) {
+        head1 = AllocSceUIDHoldHead();
+        if (head1 == NULL)
+            goto fail;
+        linkInit(&head1->hold0);
+        linkInit(&head1->hold1);
+    }
+    elem = AllocSceUIDHoldElement();
+    if (elem == NULL)
+        goto fail;
+    elem->uid0 = uid0;
+    elem->uid1 = uid1;
+    if (head1 != NULL)
+        *slot1 = head1;
+    else
+        head1 = *slot1;
+    if (head0 != NULL)
+        *slot0 = head0;
+    else
+        head0 = *slot0;
+    linkAddTail(&head1->hold1, &elem->hold1);
+    head1->count2++;
+    linkAddTail(&head0->hold0, &elem->hold0);
+    head0->count1++;
+    resumeIntr(oldIntr);
+    return 0;
+
+fail:
+    if (head0 != NULL)
+        FreeSceUIDHoldHead(head0);
+    if (head1 != NULL)
+        FreeSceUIDHoldHead(head1);
+    if (elem != NULL)
+        FreeSceUIDHoldElement(elem);
+    resumeIntr(oldIntr);
+    return 0x80020190;
+}
+
+s32 sceKernelReleaseUID(SceUID id0, SceUID id1) {
+    SceSysmemHoldHead **slot0;
+    SceSysmemHoldHead **slot1;
+    SceSysmemHoldHead *head0;
+    SceSysmemHoldHead *head1;
+    SceSysmemHoldElement *elem;
+    SceSysmemLink *cur;
+    s32 oldIntr = suspendIntr();
+    SceSysmemUidCB *uid1 = UIDCB(id1);
+    SceSysmemUidCB *uid0 = UIDCB(id0);
+
+    if (id1 < 1 || id0 < 1 || uid1->uid != id1 || uid0->uid != id0) {
+        resumeIntr(oldIntr);
+        return 0x800200CB;
+    }
+    if (sceKernelIsKindOf(uid1, g_uidTypeList.basic) == 0 || sceKernelIsKindOf(uid0, g_uidTypeList.basic) == 0) {
+        resumeIntr(oldIntr);
+        return 0x800200CE;
+    }
+    slot0 = UID_CB_TO_DATA(uid0, g_uidTypeList.basic, SceSysmemHoldHead *);
+    slot1 = UID_CB_TO_DATA(uid1, g_uidTypeList.basic, SceSysmemHoldHead *);
+    head1 = *slot1;
+    for (cur = head1->hold1.next; cur != &head1->hold1; cur = cur->next) {
+        elem = (SceSysmemHoldElement *)(cur - 1);
+        if (elem->uid0 == uid0)
+            break;
+    }
+    if (cur == &head1->hold1) {
+        resumeIntr(oldIntr);
+        return 0x800200D0;
+    }
+    linkRemove(&elem->hold1);
+    head1->count2--;
+    head0 = *slot0;
+    linkRemove(&elem->hold0);
+    head0->count1--;
+    FreeSceUIDHoldElement(elem);
+    if ((*slot1)->count2 + (*slot1)->count1 == 0) {
+        FreeSceUIDHoldHead(*slot1);
+        *slot1 = NULL;
+    }
+    if ((*slot0)->count2 + (*slot0)->count1 == 0) {
+        FreeSceUIDHoldHead(*slot0);
+        *slot0 = NULL;
+    }
+    resumeIntr(oldIntr);
+    return 0;
+}
