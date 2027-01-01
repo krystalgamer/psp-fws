@@ -1407,7 +1407,50 @@ s32 func_0000BC54(SceWlanMac *mac, s32 op, WlanCmd2AParam *param) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/wlan_9810", func_0000C6E4);
+typedef struct {
+    u8 unk0[8];
+    u32 code;
+} __attribute__((packed)) WlanStatusFrame;
+
+s32 func_0000C6E4(SceWlanMac *m) {
+    SceWlanMlmeSync *s = m->sync;
+    u8 *f = s->buf->frame;
+    SceWlanMlmeMsg *msg = func_0000840C(m->sc, sizeof(SceWlanMlmeMsg));
+
+    memset(msg, 0, sizeof(SceWlanMlmeMsg));
+    switch (((WlanStatusFrame *)f)->code) {
+    case 0:
+        msg->cmd = 0x302;
+        s->flags &= ~4;
+        sceKernelSetEventFlag(s->evf34, 1);
+        break;
+    case 1:
+        msg->cmd = 0x301;
+        if (((f[7] << 8) | f[6]) == 0) {
+            sceKernelClearEventFlag(s->evf38, ~0x600);
+            s->flags |= 4;
+            s->unk4C = 0;
+            s->unk48 = 0;
+        } else {
+            s->flags &= ~4;
+        }
+        break;
+    case 7:
+        msg->cmd = 0x305;
+        break;
+    case 9:
+        msg->cmd = 0x306;
+        break;
+    case 10:
+        msg->cmd = 0x307;
+        break;
+    case 11:
+        msg->cmd = 0x308;
+        break;
+    }
+    sceKernelSendMbx(m->mbx, msg);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 152
@@ -3481,7 +3524,55 @@ out:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/wlan_9810", func_00010364);
+s32 func_00010364(SceWlanMac *mac, s32 type, void *data) {
+    SceWlanMlmeSync *sync;
+    s32 flag = 0;
+    u32 timeout;
+    s32 ret;
+
+    sync = mac->sync;
+    if (type == (s32)0x80000002) {
+        sceKernelSignalSema(sync->buf->sema, 1);
+        ret = 0;
+        goto out;
+    }
+    if (sync->flags & 2)
+        func_00016F70(mac, type, &flag);
+    if (sync->flags & 4) {
+        timeout = 5000000;
+        sync->reqType = type;
+        sync->reqData = data;
+        sceKernelSetEventFlag(sync->evf34, 0x100);
+        ret = sceKernelWaitEventFlag(sync->evf34, 0x200, 1, NULL, &timeout);
+        sceKernelClearEventFlag(sync->evf34, ~0x300);
+        if (ret != 0) {
+            ret = -3;
+            goto out;
+        }
+        ret = sync->reqResult;
+    } else {
+        ret = func_0000FC6C(mac, type, data);
+    }
+    if (ret == 0)
+        ret = func_000122B8(mac, type, data);
+    if (ret != -2000 && flag != 0) {
+        u16 v[1];
+
+        v[0] = 1;
+        if (func_0000FC6C(mac, 0xC, v) == 0)
+            func_000122B8(mac, 0xC, v);
+    }
+    if (ret >= 0)
+        ret = 0;
+    else if (ret == -2)
+        ret = -3;
+    else if (ret == -2000)
+        ret = -5;
+    else
+        ret = -1;
+out:
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 152

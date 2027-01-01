@@ -432,8 +432,248 @@ s32 func_00011F5C(SceWlanMac *mac) {
     }
     return 0;
 }
-#elif FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/wlan_00011788", func_00011F5C);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_00011F5C(SceWlanMac *mac) {
+    SceWlanSoftc *sc = mac->sc;
+    SceWlanMlmeSync *sync = mac->sync;
+    s32 val;
+
+    func_00008A10(mac, 0x4E, &val);
+    switch (((u32)val - 0x10000000) >> 16) {
+    case 0x20:
+    case 0xA0:
+        if (sync->flags & 4) {
+            if (sc->gpCallback > 0) {
+                sceKernelNotifyCallback(sc->gpCallback, 3);
+            }
+        } else {
+            mac->unk168 = 0;
+            sync->unk30 = 2;
+            if (sceKernelPollEventFlag(sync->evf38, 0x200, 1, NULL) != 0) {
+                sceKernelSetEventFlag(sync->evf38, 0x200);
+            }
+        }
+        func_00002BC8(sc, 1);
+        if ((((u32)val - 0x10000000) >> 16) == 0x20) {
+            break;
+        }
+        /* fallthrough */
+    case 0x80:
+        if (sync->flags & 4) {
+            func_00010A58(mac);
+            sync->unk74 = 0;
+            func_00010F6C((SceWlanMac250 *)(mac));
+        } else {
+            mac->unk168 = 1;
+            sync->unk30 = 3;
+            if (sceKernelPollEventFlag(sync->evf38, 0x400, 1, NULL) != 0) {
+                func_00002B40(sc);
+                sceKernelSetEventFlag(sync->evf38, 0x400);
+            }
+        }
+        break;
+    case 0x40:
+    case 0xC0:
+        if (sync->flags & 4) {
+            s32 f0;
+
+            sceKernelClearEventFlag(sync->evf38, ~0x400);
+            if (sceKernelPollEventFlag(sync->evf34, 0x100, 1, NULL) == 0) {
+                sceKernelClearEventFlag(sync->evf34, ~0x100);
+                sync->reqResult = func_0000F7A0(mac, sync->reqType, sync->reqData);
+                sceKernelSetEventFlag(sync->evf34, 0x200);
+            }
+            sync->unk74 = -1;
+            sync->unk6C = 0;
+            sync->unk70 = 0;
+            f0 = mac->unkF0;
+            sync->unk30 = 2;
+            if (f0 != 0) {
+                s32 good = 0;
+                s32 total = mac->unk104 + 1;
+                mac->unk104 = total;
+                if (total >= (s32)mac->unkF4[0]) {
+                    s32 i;
+                    for (i = 0; i < mac->nAddrs; i++) {
+                        if (i == mac->unkD2) {
+                            continue;
+                        }
+                        if (((mac->unk148 >> i) & 1) == 0) {
+                            if (mac->unk108[i] > 0) {
+                                mac->unk148 |= 1 << i;
+                                mac->unk108[i] = 0;
+                            }
+                        } else {
+                            s32 loss = ((mac->unk104 - mac->unk108[i]) * 100) / mac->unk104;
+                            if (loss < 0) {
+                                loss = 0;
+                            }
+                            if (loss >= (s32)mac->unkF4[1]) {
+                                mac->unk14A |= 1 << i;
+                            }
+                            mac->unk108[i] = 0;
+                            if (loss <= (s32)mac->unkF4[2]) {
+                                good++;
+                            }
+                        }
+                    }
+                    if (good == mac->nAddrs - 1) {
+                        mac->unk158++;
+                        if ((s32)mac->unk158 >= (s32)mac->unkF4[3]) {
+                            if ((s32)mac->unk14C > 0) {
+                                mac->unk14C--;
+                            }
+                            mac->unk158 = 0;
+                        }
+                    } else {
+                        mac->unk158 = 0;
+                    }
+                    mac->unk104 = 0;
+                }
+            }
+            sceKernelSetEventFlag(sync->evf38, 0x200);
+            if (sc->gpCallback > 0) {
+                sceKernelNotifyCallback(sc->gpCallback, 1);
+            }
+        } else {
+            mac->unk168 = 0;
+            sync->unk30 = 2;
+            if (sceKernelPollEventFlag(sync->evf38, 0x200, 1, NULL) != 0) {
+                func_00002B84(sc);
+                sceKernelSetEventFlag(sync->evf38, 0x200);
+            }
+        }
+        break;
+    case 0x00:
+    case 0x08:
+    case 0x10:
+        break;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00011F5C(SceWlanMac *mac) {
+    SceWlanSoftc *sc = mac->sc;
+    SceWlanMlmeSync *sync = mac->sync;
+    s32 val;
+
+    func_00008A10(mac, 0x4E, &val);
+    switch (((u32)val - 0x10000000) >> 16) {
+    case 0x20:
+    case 0xA0:
+        if (sync->flags & 4) {
+            if (sc->gpCallback > 0) {
+                sceKernelNotifyCallback(sc->gpCallback, 3);
+            }
+        } else {
+            mac->unk168 = 0;
+            sync->unk30 = 2;
+            if (sceKernelPollEventFlag(sync->evf38, 0x200, 1, NULL) != 0) {
+                sceKernelSetEventFlag(sync->evf38, 0x200);
+            }
+        }
+        func_00002BC8(sc, 1);
+        if ((((u32)val - 0x10000000) >> 16) == 0x20) {
+            break;
+        }
+        /* fallthrough */
+    case 0x80:
+        if (sync->flags & 4) {
+            func_00010A58(mac);
+            sync->unk74 = 0;
+            func_00010F6C((SceWlanMac250 *)(mac));
+        } else {
+            mac->unk168 = 1;
+            sync->unk30 = 3;
+            if (sceKernelPollEventFlag(sync->evf38, 0x400, 1, NULL) != 0) {
+                func_00002B40(sc);
+                sceKernelSetEventFlag(sync->evf38, 0x400);
+            }
+        }
+        break;
+    case 0x40:
+    case 0xC0:
+        if (sync->flags & 4) {
+            s32 f0;
+
+            sceKernelClearEventFlag(sync->evf38, ~0x400);
+            if (sceKernelPollEventFlag(sync->evf34, 0x100, 1, NULL) == 0) {
+                sceKernelClearEventFlag(sync->evf34, ~0x100);
+                sync->reqResult = func_0000FC6C(mac, sync->reqType, sync->reqData);
+                sceKernelSetEventFlag(sync->evf34, 0x200);
+            }
+            sync->unk74 = -1;
+            sync->unk6C = 0;
+            sync->unk70 = 0;
+            f0 = mac->unkF0;
+            sync->unk30 = 2;
+            if (f0 != 0) {
+                s32 good = 0;
+                s32 total = mac->unk104 + 1;
+                mac->unk104 = total;
+                if (total >= (s32)mac->unkF4[0]) {
+                    s32 i;
+                    for (i = 0; i < mac->nAddrs; i++) {
+                        if (i == mac->unkD2) {
+                            continue;
+                        }
+                        if (((mac->unk148 >> i) & 1) == 0) {
+                            if (mac->unk108[i] > 0) {
+                                mac->unk148 |= 1 << i;
+                                mac->unk108[i] = 0;
+                            }
+                        } else {
+                            s32 loss = ((mac->unk104 - mac->unk108[i]) * 100) / mac->unk104;
+                            if (loss < 0) {
+                                loss = 0;
+                            }
+                            if (loss >= (s32)mac->unkF4[1]) {
+                                mac->unk14A |= 1 << i;
+                            }
+                            mac->unk108[i] = 0;
+                            if (loss <= (s32)mac->unkF4[2]) {
+                                good++;
+                            }
+                        }
+                    }
+                    if (good == mac->nAddrs - 1) {
+                        mac->unk158++;
+                        if ((s32)mac->unk158 >= (s32)mac->unkF4[3]) {
+                            if ((s32)mac->unk14C > 0) {
+                                mac->unk14C--;
+                            }
+                            mac->unk158 = 0;
+                        }
+                    } else {
+                        mac->unk158 = 0;
+                    }
+                    mac->unk104 = 0;
+                }
+            }
+            sceKernelSetEventFlag(sync->evf38, 0x200);
+            if (sc->gpCallback > 0) {
+                sceKernelNotifyCallback(sc->gpCallback, 1);
+            }
+        } else {
+            mac->unk168 = 0;
+            sync->unk30 = 2;
+            if (sceKernelPollEventFlag(sync->evf38, 0x200, 1, NULL) != 0) {
+                func_00002B84(sc);
+                sceKernelSetEventFlag(sync->evf38, 0x200);
+            }
+        }
+        break;
+    case 0x00:
+    case 0x08:
+    case 0x10:
+        break;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -490,9 +730,69 @@ s32 func_000122B8(SceWlanMac *mac, s32 type, u32 *data) {
     } while (cont != 0);
     return ret;
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 282
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000122B8(SceWlanMac *mac, s32 type, u32 *data) {
+    void *rawMsg;
+    u32 timeout;
+    SceWlanMlmeMsg *msg;
+    s32 cont;
+    s32 ret = 0;
+
+    do {
+        timeout = 5000000;
+        msg = NULL;
+        if (type == 2) {
+            u32 mask = data[0x30 / 4];
+            s32 i = 0;
+            s32 n = 0;
+            for (; i < 14; i++) {
+                if (mask & (1 << i)) {
+                    n++;
+                }
+            }
+            timeout += (data[0x2C / 4] + data[0x38 / 4] + data[0x34 / 4]) * n * 1000;
+        }
+        sceKernelReceiveMbx(mac->mbx, &rawMsg, &timeout);
+        if (timeout != 0) {
+            msg = rawMsg;
+            if (type == msg->cmd) {
+                ret = func_00012630(mac, msg, data);
+                cont = 0;
+            } else if ((type == 8 || type == 0xB) && msg->cmd == 0x202) {
+                msg->cmd = type;
+                ret = func_00012630(mac, msg, data);
+                cont = 0;
+            } else if (msg->cmd == 0x80000001) {
+                ret = func_00017048(mac, type, data);
+                cont = 0;
+            } else {
+                if (msg->cmd == 2 && msg->buf != NULL) {
+                    func_000067B8(mac->sc, msg->buf);
+                }
+                if (msg->cmd == 0x101 || msg->cmd == 0x102) {
+                    func_000067B8(mac->sc, msg->buf18);
+                }
+                cont = 1;
+            }
+        } else {
+            ret = func_00017048(mac, type, data);
+            cont = 0;
+        }
+        if (msg != NULL) {
+            func_000067B8(mac->sc, msg);
+        }
+    } while (cont != 0);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/wlan_00011788", func_000122B8);
-#else
+#endif
+
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/wlan_00011788", func_000160E0);
 
 INCLUDE_ASM("nonmatchings/wlan_00011788", func_000161A4);
