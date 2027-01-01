@@ -2287,15 +2287,15 @@ extern "C" s32 func_00030B04(void) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0003309C);
+INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00030D10);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_000333D8);
+INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00030D10);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_000324AC);
+INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00030D10);
 #endif
 
 #if FW_VERSION < 201
@@ -4377,11 +4377,11 @@ INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0003695C);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00036CE4);
+INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00034274);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00035CE0);
+INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00034274);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

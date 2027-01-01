@@ -40,7 +40,7 @@ s32 func_00058888(s32 arg0) {
     return arg0;
 }
 
-s32 func_00058890(MusicMainObj *arg0) {
+s32 func_0002D9C4(MusicMainObj *arg0) {
     return arg0->unk04 > 0;
 }
 
@@ -95,7 +95,7 @@ s32 func_00058B14(s32 arg0) {
     return arg0;
 }
 
-s32 func_00058B1C(MusicMainObj *arg0) {
+s32 func_0002DC50(MusicMainObj *arg0) {
     return arg0->unk04 > 0;
 }
 
