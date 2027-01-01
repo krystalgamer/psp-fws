@@ -198,7 +198,32 @@ s32 func_00010814(Class_000227B8Ex *o, s32 idx)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00010814);
+#if FW_VERSION < 150
+extern "C" s32 func_0000FD28(SuStateObj *obj);
+#else
+extern "C" s32 func_00010924(SuStateObj *obj);
+#endif
+/* drop the idx-th page of the list once it is idle */
+s32 func_00010814(Class_000227B8Ex *o, s32 idx) {
+    VList *l = &o->list;
+    VList::iterator it = l->begin();
+    s32 n = idx - (*it)->unk10;
+    if (n > l->count) {
+        n = l->count;
+    }
+    it.advance(n);
+#if FW_VERSION < 150
+    s32 r = func_0000FD28((SuStateObj *) (*it)->unk1C);
+#else
+    s32 r = func_00010924((SuStateObj *) (*it)->unk1C);
+#endif
+    if (r < 0) {
+        return r;
+    }
+    delete *it;
+    l->erase(it);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201

@@ -9,8 +9,22 @@
 extern "C" void func_00001D20(SuPageCtx *arg0, u32 err);
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 250) && !(FW_VERSION == 150 || FW_VERSION == 152)
-INCLUDE_ASM("nonmatchings/savedata_utility_100_1FF4", func_00001F30);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_00001F04(s32 job) {
+    if (unlikely(job == 0)) {
+        return 1;
+    }
+    return Job_isCanceled(job) != 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" s32 func_000023B8(s32 job) {
+    if (unlikely(job == 0)) {
+        return 1;
+    }
+    return Job_isCanceled(job) != 0;
+}
 #endif
 
 #if FW_VERSION == 150 || FW_VERSION == 152

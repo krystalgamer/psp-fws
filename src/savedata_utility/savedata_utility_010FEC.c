@@ -741,15 +741,43 @@ s32 func_0000C698(void) {
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00012AC8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_0000C6A0);
 #endif
 
 #if FW_VERSION < 250
 struct SuAB4CEnt { void (*fn)(s32, s32); s32 a; s32 b; };
 struct SuAB4CVec { SuAB4CEnt *data; s32 count; s32 cap; };
-struct SuAB4CIn { u8 pad[0x51]; u8 unk51; };
-struct SuAB4C { u8 pad[4]; SuAB4CIn *unk4; u8 pad8[0x20]; SuAB4CVec vec; u8 pad34[4]; s32 unk38; };
+struct SuAB4C { u8 pad[4]; SuPageCtx *unk4; u8 pad8[0x20]; SuAB4CVec vec; u8 pad34[4]; s32 unk38; };
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* unk102_54 bit 0: hide requested, bit 1: created (names inferred) */
+static inline bool Visible(SuPageCtx *c) { return (c->unk102_54 & 1) == 0; }
+static inline s32 Created(SuPageCtx *c) { return c->unk102_54 & 2; }
+extern "C" s32 InputDevice_PspPad_Unlock(void);
+extern "C" void func_0000C6A0(s32 a, struct SuAB4C *p, s32 b, s32 flag) {
+    if (p != NULL) {
+        if (flag == 0) {
+            SuAB4CVec *v = &p->vec;
+            s32 n = v->count - 1;
+            if (n >= 0) {
+                SuAB4CEnt *e = &v->data[n];
+                if (e->fn) {
+                    e->fn(e->a, e->b);
+                }
+                func_0000B3C8((SuStateObj *) v);
+            }
+        }
+        SuPageCtx *ctx = p->unk4;
+        if (Created(ctx) && Visible(ctx)) {
+            ((void (*)(SuPageCtx *)) ctx->vptr->fn10)(ctx);
+        }
+        InputDevice_PspPad_Unlock();
+        func_00012504((SuUtilFlag51_250 *) p->unk4, 0);
+        p->unk38 = 0;
+    }
+}
 #endif
 
 #if FW_VERSION < 150
@@ -769,7 +797,7 @@ void func_0000AB4C(s32 a, struct SuAB4C *p, s32 b, s32 flag) {
         }
         ((void (*)(void)) InputDevice_PspPad_Unlock)();
 #if FW_VERSION >= 102
-        SuPageCtx *ctx = (SuPageCtx *)p->unk4;
+        SuPageCtx *ctx = p->unk4;
         ctx->unk51 = 0;
         if (ctx->unk102_54 != 0) {
             ((void (*)(SuPageCtx *))ctx->vptr->fn10)(ctx);

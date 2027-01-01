@@ -303,7 +303,6 @@ extern "C" {
 extern char D_0001FCD4[];
 extern char D_0001FCEC[];
 extern char D_0001FD04[];
-s32 InputDevice_PspPad_Unlock(void);
 void func_00003390(void *, void *);
 void func_0000E0B4(void *, void *, s32);
 void func_0000CFE4(void *, void *);

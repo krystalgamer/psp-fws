@@ -3,6 +3,7 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "vshmain_decls.h"
+#include "likely.h"
 
 template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::operator=(Rc_0000F510 *p);
 
@@ -280,15 +281,43 @@ INCLUDE_ASM("nonmatchings/vshmain_d1", func_00014C74);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_d1", func_00014CB0);
+extern "C" void func_00014DF8(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+extern "C" void func_00014CB0(paf::PhWidget *w) {
+    func_0001228C(D_0003089C, 1);
+    D_0003089C->unk150_68 = 1;
+    vsh::OptionMenu::Close(D_00020E80, D_0002ACB4, 0);
+    if ((u8) w->KillTimerCB(0x7B)) {
+        func_0001228C(D_0003089C, 0);
+    }
+    w->SetTimeout(0x7B, 200.0f, func_00014DF8, 0);
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/vshmain_d1", func_00014D54_v150);
+extern "C" void func_00014DF8(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+extern "C" void func_00014D54_v150(paf::PhWidget *w) {
+    func_0001228C(D_0003089C, 1);
+    D_0003089C->unk150_68 = 1;
+    vsh::OptionMenu::Close(D_00020E80, D_0002ACB4, 0);
+    if ((u8) w->KillTimerCB(0x7B)) {
+        func_0001228C(D_0003089C, 0);
+    }
+    w->SetTimeout(0x7B, 200.0f, func_00014DF8, 0);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_d1", func_00014DF8);
+extern "C" void func_00014DF8(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    vsh::ContentInfo *info = D_0003089C->unk70;
+    D_0003089C->unk57 = 0;
+    if (unlikely(info != 0)) {
+        sceVshCommonGui_01B60A5C(info, 0.0f, 0.0f);
+    }
+    D_0001A9C0->PageActivate(D_0002ACC4);
+    Unk_D_0003089C *m = D_0003089C;
+    m->unk150_68 = 0;
+    func_0001228C(m, 0);
+}
 #endif
 
 #if FW_VERSION < 201

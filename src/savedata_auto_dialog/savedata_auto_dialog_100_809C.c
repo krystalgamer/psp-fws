@@ -7,10 +7,6 @@
 #if FW_VERSION < 201
 extern "C" s32 func_00002988(void *o, u8 flag);
 extern "C" s32 func_00001870(void *arg0) __attribute__((pure));
-
-namespace vsh {
-int Infobar_Close();
-}
 #endif
 
 #if FW_VERSION == 100
@@ -52,11 +48,51 @@ void func_0000809C(s32 a0, SuPageCtx *arg1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000809C);
+extern "C" void func_00009404(s32 a, s32 b, s32 c, SuPageCtx *o);
+extern "C" void func_0000809C(s32 a0, SuPageCtx *arg1) {
+    void **o;
+    s32 page;
+    s32 st;
+
+    if (arg1 == NULL) {
+        return;
+    }
+    func_0000CC40((SuStateObj *) arg1->unk2C);
+        page = (s32) arg1->host->GetView24()->PageRoot((const char *) &D_0001FC30);
+    if (page == 0) {
+        return;
+    }
+    st = func_00001870(arg1);
+    if (st < 2) {
+        return;
+    }
+    switch (st) {
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        func_0000335C((paf::PhHandler *)(page));
+        func_0000CAE4(2, 0);
+        vsh::Infobar_Close(false);
+        func_000022D0(arg1, 0);
+        break;
+    case 6:
+    case 7:
+        func_0000C6BC((s32)arg1->unk2C, page);
+        func_0000CAE4(3, 1);
+        ((paf::PhWidget *) page)->SetTimeout(0x1F6, 400.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00009404, arg1);
+        func_00002AD0(1);
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION < 201
-struct Sd817C { u8 pad[0x14]; void *unk14; u8 pad18[8]; SuListPage *unk20; u8 pad24[4]; u8 *unk28; u8 *unk2C; u8 pad30[8]; paf::PhXmList *unk38; u8 pad3C[0x1C]; s32 unk58; };
+struct Sd817C { u8 pad[0x14]; void *unk14; u8 pad18[8]; SuListPage *unk20; u8 pad24[4]; u8 *unk28; Class_0001F790 *unk2C; u8 pad30[8]; paf::PhXmList *unk38;
+#if FW_VERSION >= 102
+    s32 unk102_3C;
+#endif
+    u8 pad3C[0x1C]; s32 unk58; };
 extern const float D_0001FD54;
 extern const float D_0001FD58;
 #endif
@@ -79,7 +115,7 @@ void func_0000817C(struct Sd817C *o) {
     o->unk38->SetFocus((paf::PhEvent *) 0, false);
     o->unk38->BlinkStart(0.0f);
     SuListPage *w5 = o->unk20;
-    o->unk2C[0x10] = 1;
+    o->unk2C->enabled = 1;
     w5->unk54 = -1;
     func_000059E4(w5);
     o->unk58 = 4;
@@ -87,7 +123,36 @@ void func_0000817C(struct Sd817C *o) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000817C);
+extern "C" void func_0000817C(struct Sd817C *o) {
+    func_00002AD0(0);
+    if (o == 0) {
+        return;
+    }
+    func_0000CC40((SuStateObj *) o->unk2C);
+    if (func_000092F0((SuStateObj *)(o->unk28)) == 0) {
+        func_0000CAE4(1, 0);
+        void *h = o->unk14;
+        o->unk58 = 7;
+        func_0000A570(h, 0x80102101, (s32) func_000022D0);
+        return;
+    }
+    float f = 200.0f;
+    float g = 1.0f;
+    o->unk38->ShowFade(f, 1, 0);
+    o->unk38->SetOtherItemAlpha(g, f, 0.0f);
+    o->unk38->FocusIn(0.0f);
+    o->unk38->SetFocus((paf::PhEvent *) 0, false);
+    o->unk38->BlinkStart(0.0f);
+    SuListPage *w5 = (SuListPage *)o->unk20;
+    o->unk2C->enabled = 1;
+    w5->unk54 = -1;
+    func_000059E4(w5);
+    o->unk58 = 4;
+    ((SuPageCtx *)o)->unk102_60 = 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_00008D84);
 
@@ -251,7 +316,6 @@ run:
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" void func_00002AD0(s32 a);
 void func_00008434(SuPageCtx *arg0) {
     if ((s32)arg0->unk58 >= 3) {
         goto run;
@@ -378,7 +442,6 @@ void func_000086F8(s32 a0, SuPageCtx *arg1) {
 #if FW_VERSION == 103
 extern "C" void func_00009404(s32 a, s32 b, s32 c, SuPageCtx *o);
 extern "C" const float D_000204CC;
-extern "C" void func_00002AD0(s32 a);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_00020D70);
 
@@ -408,7 +471,6 @@ extern "C" void func_000086F8(s32 a0, SuPageCtx *arg1) {
 #if FW_VERSION == 102
 extern "C" void func_00009404(s32 a, s32 b, s32 c, SuPageCtx *o);
 extern "C" const float D_000209A4;
-extern "C" void func_00002AD0(s32 a);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_809C", D_000209A4);
 
@@ -1029,7 +1091,13 @@ s32 func_000094AC(SuStateObj *arg0, s32 idx, s32 n) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_000094AC);
+extern "C" s32 func_000094AC(SuTable10 *arg0, s32 idx, s32 n) {
+    if (n == -1) {
+        n = arg0->count;
+    }
+    func_0000BC4C((u8 *)arg0->items + idx * 0x34, n, 0x34, func_0000950C);
+    return arg0->count;
+}
 #endif
 
 #if FW_VERSION < 150
