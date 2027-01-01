@@ -348,16 +348,23 @@ INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00009FA0);
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000A8F8);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
+/* func_00004BBC applies: in Shift-JIS (code mode 1) only to ASCII */
+#if FW_VERSION >= 150
+#define HAS_CASE(c) (D_0001B128 != 1 || (u8)(c) < 0x7B)
+#else
+#define HAS_CASE(c) ((u8)(c) < 0x7B)
+#endif
+
 /* splits a path: the last component goes to D_00027CCC / D_00027B98, the directory part to D_000276FC, and D_00027C98 gets the 8.3 form
    and what kind of name it is. 0, or 0x16 (EINVAL) */
 
 s32 func_000057CC(char *path) {
     s32 done;
     s32 extLen;
+    s32 driveType; /* 0 = "\dir", 1 = "A:", 2 = "A:dir", 3 = "A:\dir", 5 = "dir" */
     s32 hasSpace;
     s32 i;
-    s32 driveType; /* 0 = "\dir", 1 = "A:", 2 = "A:dir", 3 = "A:\dir", 5 = "dir" */
     s32 state; /* 0 = before a component, 1 = in the name, 2 = in the extension */
     s32 err;
     s32 nameLen;
@@ -530,9 +537,11 @@ s32 func_000057CC(char *path) {
         return 0x16;
     }
     dirLen = i - compLen;
+#if FW_VERSION < 150
     if ((s8)D_00027CCC[0] == ' ') {
         return 0x16;
     }
+#endif
     D_00027C98.kind = 0;
     if (nameLen < 9 && extLen < 4 && compLen - 1 <= nameLen + extLen && hasSpace == 0) {
         s32 flags = 0;
@@ -543,10 +552,8 @@ s32 func_000057CC(char *path) {
             if (func_0000A7C0((const u8 *)&D_00027C98.name[i]) != 0) {
                 i++;
             } else {
-                u8 uc = D_00027C98.name[i];
-
-                if (uc < 0x7B) {
-                    s8 up = func_00004BBC((s8)uc);
+                if (HAS_CASE(D_00027C98.name[i])) {
+                    s8 up = func_00004BBC(D_00027C98.name[i]);
 
                     if (D_00027C98.name[i] != up) {
                         D_00027C98.name[i] = up;
@@ -563,10 +570,8 @@ s32 func_000057CC(char *path) {
             if (func_0000A7C0((const u8 *)&D_00027C98.ext[i]) != 0) {
                 i++;
             } else {
-                u8 uc = D_00027C98.ext[i];
-
-                if (uc < 0x7B) {
-                    s8 up = func_00004BBC((s8)uc);
+                if (HAS_CASE(D_00027C98.ext[i])) {
+                    s8 up = func_00004BBC(D_00027C98.ext[i]);
 
                     if (D_00027C98.ext[i] != up) {
                         D_00027C98.ext[i] = up;
@@ -605,10 +610,10 @@ s32 func_000057CC(char *path) {
     if (driveType == 0) {
         dirLen += 2;
     } else if (driveType == 2) {
-        src += 2;
         D_000276FC[0] = '\\';
         len = 1;
         extraLen = 1;
+        src += 2;
     } else if (driveType != 5) {
         src += 2;
     }
@@ -643,7 +648,7 @@ s32 func_000057CC(char *path) {
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 260) || FW_VERSION == 271
+#if (FW_VERSION >= 201 && FW_VERSION < 260) || FW_VERSION == 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_000057CC);
 #endif
 
@@ -974,10 +979,13 @@ void func_0000D70C(s32 arg0, s32 arg1, s8 arg2, s8 arg3) {
    When the lookup cache is usable the search starts at its position (D_0001BCE8) and wraps around to it. */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_00006414(PfDirCursor *cur, char *name, s8 flags, s8 count) {
     u8 chk[0x10];
     char lfn[0x100];
+#if FW_VERSION >= 102
+    char shortName[0x10];
+#endif
     u32 sector;
     u32 idx;
     u32 done;
@@ -1246,16 +1254,42 @@ s32 func_00006414(PfDirCursor *cur, char *name, s8 flags, s8 count) {
                                 cur->unk34 = sector + i / (D_0002790C.bytesPerSector >> 5);
                                 lfn[0] = '\0';
                                 chk[0] = 0;
+#if FW_VERSION >= 150
+                                func_0000793C(D_0002952C, 0, sizeof(D_0002952C));
+#endif
                             }
                             if (lfnState != 1) {
                                 lfnState = 0;
                             } else {
+#if FW_VERSION >= 150
+                                func_00008274((u8 *)de, (u8 *)lfn, 0, (s8 *)chk);
+#else
                                 func_000070E0((u8 *)de, (u8 *)lfn, 0, (s8 *)chk);
+#endif
                                 if ((c & ~0x40) == 1 && ord == 1) {
-                                    if (func_00007A5C(name, lfn) == 0 && (u8)lfn[0] != 0) {
+#if FW_VERSION >= 102
+                                    char *cmp;
+
+                                    /* the directory scan passes an empty buffer: compare with the short name and return the long one */
+                                    if (*name != '\0') {
+                                        cmp = name;
+                                    } else {
+                                        cmp = shortName;
+                                        func_000117FC(cmp, (const char *)cur);
+                                    }
+#else
+                                    char *cmp = name;
+
+#endif
+                                    if (func_00007A5C(cmp, lfn) == 0 && (u8)lfn[0] != 0) {
                                         if (flags & 8) {
                                             return 0x11;
                                         }
+#if FW_VERSION >= 102
+                                        if (*name == '\0') {
+                                            func_00007718(name, lfn, 0xFF);
+                                        }
+#endif
                                         lfnState = 2;
                                     } else {
                                         lfnState = 0;
@@ -1331,10 +1365,9 @@ s32 func_00006414(PfDirCursor *cur, char *name, s8 flags, s8 count) {
                     }
                 }
             }
-            if (found != 1) {
-                continue;
+            if (found == 1) {
+                break;
             }
-            break;
         }
         if (i != nEnts) {
             break;
@@ -1387,10 +1420,6 @@ s32 func_00006414(PfDirCursor *cur, char *name, s8 flags, s8 count) {
 end:
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00006414);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282

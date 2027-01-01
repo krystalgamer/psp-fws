@@ -3569,10 +3569,6 @@ extern char D_00028060[0x100];
 #define PF_FIND_BUF D_00028060
 #endif
 
-#if FW_VERSION >= 150
-extern u16 D_0002952C[0x100];
-#endif
-
 s32 func_00010238(char *path, s32 attr_i, PfFindRec10238 *rec){
     s32 attr = attr_i;
     char shortBuf[12];

@@ -463,10 +463,10 @@
   "Unk_func_000135A8_0": "struct Unk_func_000135A8_0 {\n    s8 unk0;\n    s8 unk1;\n};",
   "Unk_func_00013798_0": "struct Unk_func_00013798_0 {\n    u8 pad0[0x20];\n    s32 unk20;\n    u8 pad24[0xFA54];\n    struct Unk_Unk_func_00013798_0_FA78 *unkFA78;\n    u8 padFA7C[0x48];\n    s32 unkFAC4;\n    u8 padFAC8[0x18];\n    s32 unkFAE0;\n};",
   "chk_PfGeometry": "typedef char chk_PfGeometry[(sizeof(PfGeometry) == 0x28) ? 1 : -1];",
-  "zz_1288": "/* extra trailing argument of the PrFILE path calls (1.50+) */\n#if FW_VERSION >= 150\n#define PF_ARG(x) , x\n#else\n#define PF_ARG(x)\n#endif",
-  "zz_2023": "#if FW_VERSION < 150\n#endif",
-  "zz_5508": "/* \"prfile_mod.c:%s:driver deleted\\n\" (shared rodata entry, label differs per version) */\n#if FW_VERSION >= 250 && FW_VERSION < 282\n#define STR_DRIVER_DELETED D_000243D8\n#else\n#define STR_DRIVER_DELETED D_00023B8C\n#endif",
-  "zz_8057": "#if FW_VERSION == 150\n#endif"
+  "zz_3620": "#if FW_VERSION == 150\n#endif",
+  "zz_3946": "/* extra trailing argument of the PrFILE path calls (1.50+) */\n#if FW_VERSION >= 150\n#define PF_ARG(x) , x\n#else\n#define PF_ARG(x)\n#endif",
+  "zz_5524": "#if FW_VERSION < 150\n#endif",
+  "zz_9545": "/* \"prfile_mod.c:%s:driver deleted\\n\" (shared rodata entry, label differs per version) */\n#if FW_VERSION >= 250 && FW_VERSION < 282\n#define STR_DRIVER_DELETED D_000243D8\n#else\n#define STR_DRIVER_DELETED D_00023B8C\n#endif"
  },
  "vars": {
   "D_00014704": "extern const char D_00014704[]; /* \"FATMS\" */",
@@ -555,6 +555,7 @@
   "D_00027DD1": "extern s8 D_00027DD1;",
   "D_00027DD4": "extern s32 D_00027DD4;",
   "D_00027E44": "extern u32 D_00027E44[1];",
+  "D_0002952C": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern u16 D_0002952C[0x100]; /* the long name being collected, UTF-16 */\n#endif",
   "D_000295B0": "extern s32 (*D_000295B0)(s32, s32, s32);",
   "D_00029730": "extern s32 (*D_00029730)(s32, s32, s32);",
   "D_00029D08": "#if FW_VERSION >= 150 && FW_VERSION < 201\nextern u32 D_00029D08[1]; /* 1.50: D_00027CC4 */\n#endif",

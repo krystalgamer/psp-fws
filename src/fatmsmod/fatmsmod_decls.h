@@ -699,6 +699,9 @@ extern u32 D_00029D08[1]; /* 1.50: D_00027CC4 */
 extern s32 D_0002B084;
 extern FatmsHeapEnt D_0002B088[128];
 extern s32 D_0002B310;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern u16 D_0002952C[0x100]; /* the long name being collected, UTF-16 */
+#endif
 extern SceIoDeviceTable D_0002B568; /* the fatms driver */
 extern s32 D_0002B5CC;
 extern s32 D_0002B604;
