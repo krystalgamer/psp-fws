@@ -371,15 +371,9 @@ void func_0000B850(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 250
 void func_0000B86C(void *base, s32 n, s32 size, s32 (*cmp)(const char *, const char *)) {
     sce_paf_private_qsort(base, n, size, cmp);
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 250
-void func_0000B86C(s32 arg0) {
-    sce_paf_private_qsort();
 }
 #endif
 
@@ -421,7 +415,7 @@ void func_00013458(SuStateObj *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 250) && !(FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_00AFBC", func_00013458);
 #endif
 
