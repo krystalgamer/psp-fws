@@ -569,7 +569,32 @@ extern "C" void sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> *, s32,
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin", _ZN14Class_00040F8810UpdateNameEv);
+/* the system_plugin's interface: the name text now depends on what is played */
+struct NameIface {
+    void *unk00[0x30 / 4];
+    VWStr (*unk30)(s32 kind);
+};
+struct NamePlayer {
+    u8 pad00[0x7C];
+    u8 unk7C;
+};
+extern void **D_0004AA08;
+
+void Class_00040F88::UpdateName() {
+    paf::View *v = (paf::View *) paf::View::Find((const char *) &D_0004095C);
+    if (v != 0) {
+        NameIface *i = (NameIface *) v->GetInterface(1);
+        if (i != 0 && D_0004AA08 != 0) {
+            s32 kind = 3;
+            VWStr *s;
+            if (((NamePlayer *) D_0004AA08)->unk7C) {
+                kind = 2;
+            }
+            s = &m24;
+            *s = i->unk30(kind);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -3024,7 +3049,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000025A0);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" const char D_00045B7C[];
 extern "C" void func_000021AC(void);
-extern "C" void func_00002A2C(s32, s32, s32);
+extern "C" void func_00002A2C(s32, bool, bool);
 extern "C" void func_00002BAC_v150(void);
 extern u8 D_0004A9E0;
 extern "C" void func_000024D4(s32 unused) {
@@ -3154,7 +3179,7 @@ extern "C" void func_000028D0(void) {
 }
 
 struct Iface028D0;
-extern "C" void func_00002A2C(s32, s32, s32);
+extern "C" void func_00002A2C(s32, bool, bool);
 extern "C" void func_00002BAC_v150(void);
 extern "C" void func_000021AC(void);
 extern const char D_00045BB0[];
@@ -3183,7 +3208,38 @@ extern "C" void func_00002968(void) {
     D_0004A9F8 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00002A2C);
+struct Iface2A2C {
+    void (*unk00)(s32 page);
+    void *unk04[2];
+    void (*unk0C)(s32 kind, s32 value);
+    s32 (*unk10)(s32 kind);
+    void *unk14[4];
+    void (*unk24)(s32 kind, s32, float);
+};
+
+extern "C" void func_00002A2C(s32 page, bool show, bool copy) {
+    paf::View *v = (paf::View *) paf::View::Find((const char *) &D_0004095C);
+    if (v != 0) {
+        Iface2A2C *i = (Iface2A2C *) v->GetInterface(1);
+        if (i != 0) {
+            if (copy && D_0004AA08 != 0) {
+                s32 kind = 3;
+                if (((NamePlayer *) D_0004AA08)->unk7C) {
+                    kind = 2;
+                }
+                i->unk0C(kind, i->unk10(kind));
+            }
+            i->unk00(page);
+            if (show && D_0004AA08 != 0) {
+                if (((NamePlayer *) D_0004AA08)->unk7C) {
+                    i->unk24(2, 0, 0.5f);
+                } else {
+                    i->unk24(3, 0, 0.5f);
+                }
+            }
+        }
+    }
+}
 
 extern "C" void func_00002B20(void) {
     paf::View *view = paf::View::Find((char const *)&D_0004095C);
@@ -3198,12 +3254,33 @@ extern "C" void func_00002B20(void) {
 }
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin", func_00002BAC_v150);
-#endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+struct Iface2BAC {
+    void *unk00[0x28 / 4];
+    void (*unk28)(s32, float);
+    void (*unk2C)(s32, float);
+    void *unk30;
+    void (*unk34)(s32, float);
+};
+extern bool D_0004A24C;
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin", func_00002B94);
+extern "C" void func_00002BAC_v150(void) {
+    if (!D_0004A24C) {
+        paf::View *v = (paf::View *) paf::View::Find((const char *) &D_00040A98);
+        if (v != 0) {
+            Iface2BAC *i = (Iface2BAC *) v->GetInterface(1);
+            if (i != 0) {
+                D_0004A24C = true;
+                i->unk34(1, 100.0f);
+                if (D_0004A9E0) {
+                    i->unk28(1, 0.0f);
+                } else {
+                    i->unk2C(1, 0.0f);
+                }
+            }
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -4577,7 +4654,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00003FA4);
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000407C);
 
 extern u8 D_0004A9E0;
-extern "C" void func_00002A2C(s32, s32, s32);
+extern "C" void func_00002A2C(s32, bool, bool);
 extern "C" void func_00003F9C(void);
 
 extern "C" void func_00005290(void) {
