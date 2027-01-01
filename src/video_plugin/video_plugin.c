@@ -1468,9 +1468,7 @@ struct Ev1814 { u8 pad0[8]; u8 b8; };
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00040E68);
 
 INCLUDE_RODATA("nonmatchings/video_plugin", D_00040E6C);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000119C);
 
 struct Evt156C;
@@ -3807,7 +3805,13 @@ extern "C" bool func_00004474(void) {
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_000044D4);
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00004970);
+extern "C" void func_000044D4(s32);
+
+extern "C" void func_00004D38(paf::View *view) {
+    paf::View::Argument a = view->GetArg(D_000025EC);
+    func_000044D4(a);
+    ((Str_00001834 *)a.str)->~Str_00001834();
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_000049B0);
 #endif
@@ -4310,9 +4314,19 @@ extern "C" void func_00004774(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin", func_00004818);
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_000049C4);
+#endif
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00004D38);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00004774(s32);
 
+extern "C" void func_00004D38(paf::View *view) {
+    paf::View::Argument a = view->GetArg(D_000025EC);
+    func_00004774(a);
+    ((Str_00001834 *)a.str)->~Str_00001834();
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00004D78(void) {
     paf::View *temp_v0;
     VideoPluginVt *temp_v0_2;
