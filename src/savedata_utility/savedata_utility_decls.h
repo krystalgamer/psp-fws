@@ -273,6 +273,7 @@ public:
     void BlinkEnd(float);
     void DeleteItem(int, float);
     void HideItems(float, float);
+    void ShowItems(float, float);
     void ItemScale(int, const vec4 &, float, float);
     void SetLabelAlpha(float alpha, float time, float delay);
     /* the focused item, -1 when the list is empty */
@@ -1333,6 +1334,9 @@ typedef struct SuTable10 {
 #endif
     SuEntry34 *buf;
     SuEntry34 *items;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    u8 *used;       /* 0x18: one "used" flag per entry */
+#endif
 #ifdef __cplusplus
 #if FW_VERSION == 100
     s32 Load(s32 x, s32 n0);
@@ -2645,7 +2649,11 @@ extern u8 D_000205B5;
 extern s32 D_000205BC;
 extern s32 D_000205C0;
 extern s32 D_00021ABC;
+#ifdef __cplusplus
+extern bool D_000225C4;
+#else
 extern s8 D_000225C4;
+#endif
 extern s32 D_000225C8;
 extern func_ptr D_00024264[];
 extern M2C_UNK D_000243B0;
@@ -2746,7 +2754,11 @@ extern M2C_UNK func_00001DE0;
 #endif
 s32 func_00001F04(s32 job);
 s32 func_000023B8(s32 job);
+#ifdef __cplusplus
+extern "C" void func_0000E458(s32 answer, struct SuPageCtx *ctx);
+#else
 extern M2C_UNK func_0000E458;
+#endif
 extern M2C_UNK func_000124B8;
 extern M2C_UNK func_0001250C;
 extern s32 func_00012AC8;
@@ -2929,7 +2941,11 @@ s32 func_00003C60(s32);
 #endif
 void func_00003EEC(s32 arg0);
 void func_00003F08(s32 arg0);
+#if defined(__cplusplus) && FW_VERSION >= 150 && FW_VERSION < 250
+void func_00003F24(paf::PhWidget *w, paf::PhTimer *t, int n, SuPageCtx *ctx);
+#else
 void func_00003F24(s32 a0, SuPageCtx *arg1);
+#endif
 void func_00003FDC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00003FE0(struct Unk_func_00002D04_0 *arg0, s32 arg1);
 s32 func_00003FF8(SuPageCtx *arg0);
@@ -2949,7 +2965,11 @@ struct Obj4E20;
 void func_00004E20(paf::PhWidget *w, struct Obj4E20 *o);
 extern "C" void func_00004974(paf::PhWidget *w, SuPageCtx *o, bool show);
 void func_00004A10(s32 arg0, s32 arg1);
+#if defined(__cplusplus) && FW_VERSION >= 150 && FW_VERSION < 250
+void func_00005168(paf::PhWidget *w, struct SuPageCtx *obj, bool show);
+#else
 s32 func_00005168(s32, s32, s32);
+#endif
 void func_00005510(struct Unk_func_00005510_0 * arg0, VWStr *arg1);
 void func_00005738(paf::PhHandler *arg0);
 void func_0000576C(paf::PhHandler *arg0);
@@ -2965,7 +2985,11 @@ void func_00005E74(SuStateObj *arg0, s32 arg1);
 s32 func_00005E90(SdSaveParam *o, s32 fd, s32 c, s32 d, s32 e);
 void func_00005E9C(SuPageWrap *arg0);
 void func_00005F08(SuPageWrap *arg0);
+#if defined(__cplusplus) && FW_VERSION >= 150 && FW_VERSION < 250
+void func_00005F30(paf::PhWidget *w, struct SuPageCtx *ctx, bool show);
+#else
 s32 func_00005F30(s32, s32, s32);
+#endif
 void func_00006064(void *arg0, void *arg1);
 void func_0000608C(SdSaveEntry *o, SdSaveParam *x, u16 *src);
 void func_000063C0(SuUtil38_271 *arg0, s32 arg1);
@@ -3072,7 +3096,11 @@ void func_0000D338(paf::PhWidget *w, paf::PhTimer *t, int id, struct Ctx_D338 *c
 extern const float D_0001F924;
 s32 func_000082A4(s32 arg0);
 s32 func_000082C4(SuUtilBitset *arg0, s32 arg1);
+#if defined(__cplusplus) && FW_VERSION >= 150 && FW_VERSION < 250
+void func_000084B0(struct SuListPage *page, struct SuWidget *w);
+#else
 s32 func_000084B0(s32, s32);
+#endif
 s32 func_00008754(SuUtilBitset *arg0, s32 arg1);
 #if FW_VERSION < 201
 s32 func_00008974(u8 *arg0, paf::PhWidget *arg1, s32 c);
@@ -3198,7 +3226,7 @@ s32 func_0000B9D8(SuStateObj *arg0, s32 arg1);
 #endif
 s32 func_0000BA00(SuStateObj *arg0);
 s32 func_0000BA10(SuStateObj *arg0);
-void func_00004C88(paf::PhWidget *w, SuPageCtx *o);
+s32 func_00004C88(paf::PhWidget *w, SuPageCtx *o);
 s32 func_0000BA20(SuFlagEntry *arg0, s32 arg1);
 s32 func_0000BA4C(SuStateObj *arg0);
 void func_0000BA5C(SuStateObj *arg0);
@@ -3220,7 +3248,11 @@ void func_0000BDD0(s32 arg0, Class_00025160 *arg1, s32 arg2, s32 arg3);
 #else
 void func_0000BDD0(void);
 #endif
+#if defined(__cplusplus) && FW_VERSION >= 150 && FW_VERSION < 250
+void func_0000BE0C(SuJobCtx *m, s32 result, void *cb);
+#else
 void func_0000BE0C(s32, s32, s32);
+#endif
 void func_0000BE34(s32 arg0, paf::PhWidget *arg1);
 void func_0000BE88(void);
 void func_0000BE8C(void *d, void *a);
@@ -3321,7 +3353,6 @@ s32 func_0000E724(struct Unk_func_0000E724_0 *arg0);
 s32 func_0000E72C(SuStateObj *arg0);
 s32 func_0000E794(const char *src, s32 flag, u16 *dst, u32 max);
 void func_0000E818(SuStateObj *arg0, s32 arg1);
-void func_0000E898(s32 arg0, s32 arg1, s32 arg2);
 void func_0000EB30(SuStateObj *arg0, s32 arg1);
 s32 func_0000EBEC(s32, s32);
 s32 func_0000EBF4(Class_0001FC80 *obj, s32 job);
@@ -3511,6 +3542,16 @@ s32 sceIoChstat(const char *path, void *st, s32 bits);
 s32 func_00013A48(s32 arg0);
 /* the out values are loosely typed: the struct field types steer the store/load scheduling */
 enum SuDevCount { SU_DEV_COUNT_0 };
+/* free space, sector and cluster figures of the memory stick (the head of the object in SuPageCtx.unk24) */
+struct SdDevSpace {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+    long unkC;
+    SuDevCount unk10;
+    s32 unk14;
+    long unk18;
+};
 struct SuDevInfo {
     s32 f0;
     SuDevCount f1;

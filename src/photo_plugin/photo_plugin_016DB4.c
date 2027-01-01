@@ -8,6 +8,25 @@
    (photo_plugin_02BC40), and its int-map templates are the last functions before that object. 2.01+: still in
    photo_plugin_02BC40.c. */
 
+/* the vtables of the slide views (photo_plugin_01359C): they follow that object's float pool */
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/photo_plugin_016DB4", D_00025EE8);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/photo_plugin_016DB4", D_00024DE0);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/photo_plugin_016DB4", D_00024D30);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/photo_plugin_016DB4", D_000314A8);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_016DB4", D_000314B8);
+#endif
+
 #if FW_VERSION == 100
 // symbol: func_0002BF84
 #endif

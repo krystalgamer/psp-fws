@@ -74,6 +74,7 @@ segments:
       - [0x14CF4, c, msvideo_plugin_00013558]
       - [0x15A48, c, msvideo_plugin_00018700]
       - [0x17C68, c, msvideo_plugin_0001A998]
+      - [0x19350, c, msvideo_plugin_100_63EB0Ctor]
       - [0x19548, c, msvideo_plugin_100_63EB0Dtor]
       - [0x1AADC, c, msvideo_plugin_000188C8]
       - [0x1ACC8, c, msvideo_plugin_000189E4]

@@ -1407,7 +1407,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_0005DDF8);
 #if FW_VERSION == 103
 extern "C" s32 func_0002CB60(s32 *arg0, s32 arg1);
 
-
 struct FileBuffer {
     s32 data;
     FileBuffer() {
@@ -1420,7 +1419,6 @@ struct FileBuffer {
         return (u8 *) func_0002CB60(&data, size);
     }
 };
-
 
 static inline s32 GetBE16(const u8 *p) {
     return (p[0] << 8) | p[1];

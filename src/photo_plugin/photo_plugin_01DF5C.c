@@ -163,64 +163,6 @@ extern "C" Str_0000389C func_0001FCCC(const char *dir, const char *name) {
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001FDF4);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001FF40);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0002008C);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020184);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020424);
-
-extern "C" s32 func_000206C4(const char *name) {
-    s32 i;
-    s32 n;
-
-    if (sce_paf_private_strlen((s32) name) != 12) {
-        return -1;
-    }
-    for (i = 0; i < 4; i++) {
-        if (!PH_ISUPPER((u8) name[i]) && !PH_ISDIGIT((u8) name[i]) && name[i] != '_') {
-            return -1;
-        }
-    }
-    n = 0;
-    for (s32 j = 4; j < 8; j++) {
-        if (!PH_ISDIGIT((u8) name[j])) {
-            return -1;
-        }
-        n *= 10;
-        n += name[j] - '0';
-    }
-    if (n >= 1 && n <= 9999) {
-        return n;
-    }
-    return -1;
-}
-
-extern const char D_000250A0[];
-
-extern "C" bool func_000207B0(const char *name) {
-    if (sce_paf_private_strlen((s32) name) != 12) {
-        return false;
-    }
-    if (sce_paf_private_strcmp(name + 9, (const char *) D_000250A0) == 0 && name[0] != '_') {
-        return true;
-    }
-    return false;
-}
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020818);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020894);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020944);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020CE8);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -313,9 +255,38 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01DF5C", D_00025040);
 INCLUDE_RODATA("nonmatchings/photo_plugin_01DF5C", D_00025068);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0002008C);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_0002008C(const char *name) {
+    s32 i;
+    s32 n;
 
+    if (name[0] == '.') {
+        return -1;
+    }
+    if (sce_paf_private_strlen((s32) name) != 8) {
+        return -1;
+    }
+    n = 0;
+    for (i = 0; i < 3; i++) {
+        if (!PH_ISDIGIT((u8) name[i])) {
+            return -1;
+        }
+        n *= 10;
+        n += name[i] - '0';
+    }
+    if (n >= 100 && n <= 999) {
+        for (s32 j = 3; j < 8; j++) {
+            if (!PH_ISUPPER((u8) name[j]) && !PH_ISDIGIT((u8) name[j]) && name[j] != '_') {
+                return -1;
+            }
+        }
+        return n;
+    }
+    return -1;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020184);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020424);
@@ -347,7 +318,65 @@ extern "C" s32 func_000206C4(const char *name) {
 }
 
 extern const char D_000250A0[];
-extern "C" bool func_00020D38(const char *name) {
+
+extern "C" bool func_000207B0(const char *name) {
+    if (sce_paf_private_strlen((s32) name) != 12) {
+        return false;
+    }
+    if (sce_paf_private_strcmp(name + 9, (const char *) D_000250A0) == 0 && name[0] != '_') {
+        return true;
+    }
+    return false;
+}
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020818);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020894);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020944);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020CE8);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020184);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020424);
+
+extern "C" s32 func_000206C4(const char *name) {
+    s32 i;
+    s32 n;
+
+    if (sce_paf_private_strlen((s32) name) != 12) {
+        return -1;
+    }
+    for (i = 0; i < 4; i++) {
+        if (!PH_ISUPPER((u8) name[i]) && !PH_ISDIGIT((u8) name[i]) && name[i] != '_') {
+            return -1;
+        }
+    }
+    n = 0;
+    for (s32 j = 4; j < 8; j++) {
+        if (!PH_ISDIGIT((u8) name[j])) {
+            return -1;
+        }
+        n *= 10;
+        n += name[j] - '0';
+    }
+    if (n >= 1 && n <= 9999) {
+        return n;
+    }
+    return -1;
+}
+
+extern const char D_000250A0[];
+extern "C" bool func_000207B0(const char *name) {
     if (sce_paf_private_strlen((s32) name) != 12) {
         return false;
     }

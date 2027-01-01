@@ -3867,7 +3867,7 @@ extern "C" void func_0003DF10(A3DF10 *a, B3DF10 *b, C3DF10 *c) {
 #if FW_VERSION < 201
 struct Ent110 { u32 w0; s32 w4; s32 w8; u8 bC; u8 padD[7]; };
 struct A3E018 {
-    u8 pad0[0xD8];
+    u8 pad0[PER_FW(0xD8, 0xDC, 0xCC, 0xCC)];
     u32 wD8;
     u32 wDC;
     s32 wE0;
@@ -4300,7 +4300,94 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00042970);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00042DAC);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E018);
+extern "C" void func_0003E018(A3E018 *a, B3E018 *b, C3E018 *c) {
+    if (b->w10 != 0xFFFE && b->w10 != 0xFFFF) {
+        s32 i;
+        for (i = 0; i < 8; i++) {
+            u32 x = c->a6C[i];
+            if (x == 0) {
+                b->w10 = 0xFFFE;
+                break;
+            }
+            if (x == b->w10) {
+                if (c->a110[i].bC != 0) break;
+                b->w10 = 0xFFFE;
+                u32 lang = c->a110[i].w0;
+                for (s32 j = 0; j < 8; j++) {
+                    u32 y = c->a6C[j];
+                    if (y == 0) break;
+                    if (c->a110[j].w0 == lang && c->a110[j].bC != 0) {
+                        b->w10 = y;
+                        break;
+                    }
+                }
+            }
+        }
+        if (i == 8) {
+            b->w10 = 0xFFFE;
+        }
+    }
+    if (a->b420 != 0) {
+        if (b->w10 == 0xFFFF || (b->w10 == 0xFFFE && b->w0 == a->wE0)) {
+            u32 want = a->a14C[a->w3CC];
+            if (want == 0) {
+                b->w10 = 0;
+            } else {
+                b->w10 = 0xFFFE;
+                for (s32 i = 0; i < 8; i++) {
+                    u32 x = c->a6C[i];
+                    if (x == 0) break;
+                    if (x == want) {
+                        if (c->a110[i].bC != 0) b->w10 = want;
+                        break;
+                    }
+                }
+                if (b->w10 == 0xFFFE) {
+                    u32 lang = a->a1F0[a->w3CC].w0;
+                    for (s32 i = 0; i < 8; i++) {
+                        u32 x = c->a6C[i];
+                        if (x == 0) break;
+                        if (c->a110[i].w0 == lang && c->a110[i].bC != 0) {
+                            b->w10 = x;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        if (b->w10 == 0xFFFF) {
+            b->w10 = 0xFFFE;
+        }
+    }
+    if (b->w10 == 0xFFFE) {
+        u32 want = a->wD8;
+        for (s32 i = 0; i < 8; i++) {
+            u32 x = c->a6C[i];
+            if (x == 0) break;
+            if (c->a110[i].w0 == want && c->a110[i].bC != 0) {
+                b->w10 = x;
+                break;
+            }
+        }
+    }
+    if (b->w10 == 0xFFFE) {
+        for (s32 i = 0; i < 8; i++) {
+            u32 x = c->a6C[i];
+            if (x == 0) break;
+            if (c->a110[i].bC != 0) {
+                b->w10 = x;
+                break;
+            }
+        }
+    }
+    if (b->w10 == 0xFFFE) {
+        c->w2E8 = 0;
+    } else {
+        c->w2E8 = b->w10;
+    }
+    c->w2F0 = c->w2E8 & 0xF;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00043184);
 #endif
@@ -4342,7 +4429,94 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00040B34);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00040F70);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E018);
+extern "C" void func_0003E018(A3E018 *a, B3E018 *b, C3E018 *c) {
+    if (b->w10 != 0xFFFE && b->w10 != 0xFFFF) {
+        s32 i;
+        for (i = 0; i < 8; i++) {
+            u32 x = c->a6C[i];
+            if (x == 0) {
+                b->w10 = 0xFFFE;
+                break;
+            }
+            if (x == b->w10) {
+                if (c->a110[i].bC != 0) break;
+                b->w10 = 0xFFFE;
+                u32 lang = c->a110[i].w0;
+                for (s32 j = 0; j < 8; j++) {
+                    u32 y = c->a6C[j];
+                    if (y == 0) break;
+                    if (c->a110[j].w0 == lang && c->a110[j].bC != 0) {
+                        b->w10 = y;
+                        break;
+                    }
+                }
+            }
+        }
+        if (i == 8) {
+            b->w10 = 0xFFFE;
+        }
+    }
+    if (a->b420 != 0) {
+        if (b->w10 == 0xFFFF || (b->w10 == 0xFFFE && b->w0 == a->wE0)) {
+            u32 want = a->a14C[a->w3CC];
+            if (want == 0) {
+                b->w10 = 0;
+            } else {
+                b->w10 = 0xFFFE;
+                for (s32 i = 0; i < 8; i++) {
+                    u32 x = c->a6C[i];
+                    if (x == 0) break;
+                    if (x == want) {
+                        if (c->a110[i].bC != 0) b->w10 = want;
+                        break;
+                    }
+                }
+                if (b->w10 == 0xFFFE) {
+                    u32 lang = a->a1F0[a->w3CC].w0;
+                    for (s32 i = 0; i < 8; i++) {
+                        u32 x = c->a6C[i];
+                        if (x == 0) break;
+                        if (c->a110[i].w0 == lang && c->a110[i].bC != 0) {
+                            b->w10 = x;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        if (b->w10 == 0xFFFF) {
+            b->w10 = 0xFFFE;
+        }
+    }
+    if (b->w10 == 0xFFFE) {
+        u32 want = a->wD8;
+        for (s32 i = 0; i < 8; i++) {
+            u32 x = c->a6C[i];
+            if (x == 0) break;
+            if (c->a110[i].w0 == want && c->a110[i].bC != 0) {
+                b->w10 = x;
+                break;
+            }
+        }
+    }
+    if (b->w10 == 0xFFFE) {
+        for (s32 i = 0; i < 8; i++) {
+            u32 x = c->a6C[i];
+            if (x == 0) break;
+            if (c->a110[i].bC != 0) {
+                b->w10 = x;
+                break;
+            }
+        }
+    }
+    if (b->w10 == 0xFFFE) {
+        c->w2E8 = 0;
+    } else {
+        c->w2E8 = b->w10;
+    }
+    c->w2F0 = c->w2E8 & 0xF;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00041348);
 
@@ -4943,7 +5117,42 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00041F0C);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EE18);
+#if FW_VERSION >= 150
+s32 Class_00045218::Method_3EE18() {
+    m44.Lock();
+    m3C.Lock();
+    if (m70 == 0) {
+        m3C.Unlock();
+    } else {
+        m74 = 1;
+        func_0002E758((VideoStateObj *) &m4C, 2);
+        m3C.Unlock();
+        func_0002E6C4((s32 *) &m4C, 1, 0x11, -1);
+    }
+    m44.Unlock();
+    return 0;
+}
+#else
+s32 Class_00045218::Method_3EE18() {
+    m44.Lock();
+    m3C.Lock();
+    if (m70 == 0) {
+        m3C.Unlock();
+    } else {
+        m74 = 1;
+        CMsg msg;
+        msg.type = 2;
+        msg.arg0 = 0;
+        msg.arg1 = 0;
+        msg.arg2 = 0;
+        que.Push(&msg);
+        m3C.Unlock();
+        func_0002DC04((s32 *) &m4C, 1, 0x11, -1);
+    }
+    m44.Unlock();
+    return 0;
+}
+#endif
 
 extern "C" s32 func_0003EC28(u8 *buf, s32 blocks, VidIoWorker *s);
 #endif

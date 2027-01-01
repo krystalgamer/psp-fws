@@ -345,7 +345,6 @@ s32 func_0003E844(MusicMainObj *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-
 #if FW_VERSION < 150
 s32 func_0003E870(const char *arg0) {
     char buf[0x60];

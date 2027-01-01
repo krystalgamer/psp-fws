@@ -38,9 +38,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_000316A8);
 INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_000316C0);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002BDC0);
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002BF84);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0002C288);
@@ -628,10 +626,117 @@ void func_0001A814(PhJobVecOwner *obj, s32 val) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019E40);
+#if FW_VERSION < 201
+class PhFmtItem {
+public:
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+#if FW_VERSION < 150
+    virtual void v18();
+    virtual void v1C();
+#endif
+#if FW_VERSION < 103
+    virtual void v20();
+#endif
+    virtual PhNamed *GetFile();     /* +0x24, 1.03: +0x20, 1.50: +0x18 */
+#if FW_VERSION < 150
+    u8 unk4[0x20];
+#else
+    u8 unk4[0x1C];
+#endif
+    s32 format;
+};
+#endif
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019F60);
+#if FW_VERSION == 103
+extern "C" s32 func_00019E40(PhImgEntry *o, s32 w, s32 h) {
+    paf::Image *img = o->OpenImage();
+
+    if (img == NULL) {
+        return -1;
+    }
+    s16 orient = ((PhOrientItem *) o)->GetOrient();
+    paf::ImageExtent org = img->GetOriginalExtent();
+    s32 ew;
+    s32 eh;
+
+    switch (orient) {
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+        ew = h;
+        eh = w;
+        break;
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    default:
+        ew = w;
+        eh = h;
+        break;
+    }
+        img->SetExtent(paf::ImageExtent(ew, eh), (paf::OpResizeType) 0);
+    switch (orient) {
+    case 5:
+    case 6:
+        img = img->Rotation90(1);
+        break;
+    case 3:
+    case 4:
+        img = img->Rotation90(2);
+        break;
+    case 7:
+    case 8:
+        img = img->Rotation90(-1);
+        break;
+    }
+    img->Load(true);
+    return 1;
+}
+
+/* the image kind of a path by its extension, in either case (2 JPG, 1 PNG, 3 BMP, 0 other) */
+s32 func_000186EC(Str_0000389C path) {
+    Str_0000389C ext = PhSub(&path, func_00011334(&path, D_00023F40, -1, sce_paf_private_strlen((s32) D_00023F40)) + 1, -1);
+    char buf[16];
+
+    ((char *(*)(char *, const char *)) sce_paf_private_strcpy)(buf, ext.buf);
+    for (u32 i = 0; i < ext.len; i++) {
+#if FW_VERSION < 150
+        buf[i] = sce_paf_private_toupper(buf[i]);
+#else
+        buf[i] = sce_paf_private_tolower(buf[i]);
+#endif
+    }
+    ext = buf;
+#if FW_VERSION < 150
+    if (ext == D_00023F44) {
+        return 2;
+    }
+    if (ext == D_00023F4C) {
+        return 1;
+    }
+    if (ext == D_00023F54_v100) {
+        return 3;
+    }
+#else
+    if (ext == D_00024E98 || ext == D_00024E9C) {
+        return 2;
+    }
+    if (ext == D_00024EA4) {
+        return 1;
+    }
+    if (ext == D_00024EA8) {
+        return 3;
+    }
+#endif
+    return 0;
+}
 
 // symbol: func_0001A8A8
 #endif
@@ -674,7 +779,84 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00023F54_v100);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
+/* 1/29 and 38 (placed with the rodata of the next unit) */
+extern const float D_00025FFC, D_00026000;
+s32 func_0001A984(PhFmtItem *item) {
+    if (item->format != 0) {
+        return item->format;
+    }
+    Str_0000389C path = item->GetFile()->GetName();
+    s32 extFmt = func_000186EC(path);
+    paf::Image *img = paf::Image::Open(path.buf, NULL, (paf::ImageFormat) extFmt, 0, 0);
+    s32 res;
+    if (img != NULL) {
+        s32 imgFmt = img->info2C.format;
+        if (imgFmt == extFmt) {
+            switch (imgFmt) {
+                case 1:
+                    res = 4;
+                    break;
+                case 2:
+                    res = 3;
+                    break;
+                case 3:
+                    res = 5;
+                    break;
+                case 0:
+                case 4:
+                default:
+                    res = 1;
+                    break;
+            }
+        } else {
+            res = -1;
+        }
+        bool thumb = false;
+        if (res == 3) {
+            PhExif *exif = func_0002BF84(path.buf);
+            if (exif != NULL) {
+                res = 2;
+                PhMapVal *pos = exif->Find2(0x201);
+                PhMapVal *len = exif->Find2(0x202);
+                if (pos != NULL && len != NULL) {
+                    thumb = true;
+                }
+                delete exif;
+            }
+        }
+        paf::ImageExtent e = img->GetOriginalExtent();
+        if (res >= 2 && !thumb && e.w * e.h > 4000000) {
+            res = -2;
+        }
+        if (res >= 2) {
+            float aspect = (float) e.w / (float) e.h;
+            if (aspect <= D_00025FFC || aspect >= D_00026000) {
+                res = -2;
+            }
+        }
+        delete img;
+    } else {
+        switch (paf::Image::GetErrorType()) {
+            case 2:
+                res = -2;
+                break;
+            case 3:
+            case 4:
+                res = -1;
+                break;
+            case 5:
+            default:
+                res = 1;
+                break;
+        }
+    }
+    item->format = res;
+    return res;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A984);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -947,9 +1129,9 @@ void PhAsyncLoader::When(void (*cb)(PhAsyncLoader *l, s32 result, s32 arg), s32 
             cb(this, Result(), arg);
         }
 #if FW_VERSION == 103
-        func_0001B3FC((s32) this);
+        func_0001B3FC(this);
 #else
-        func_0001B3FC((s32) this);
+        func_0001B3FC(this);
 #endif
     }
 }
@@ -981,12 +1163,31 @@ void func_00005100(struct Unk_func_00003DCC_0 *arg0) {
         ((PhotoObj *) arg0)->unk38 = 0;
     }
 }
-
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B3FC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B3FC);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+inline PhLoaderWaiter::~PhLoaderWaiter() {
+    PhLoaderWaiter *n = next;
+    if (__builtin_expect(n != 0, 0)) {
+        func_0001E674((PhCbNode *) n);
+        operator delete(n);
+    }
+}
+
+/* the items are all there: run the waiting callbacks, each once */
+extern "C" void func_0001B3FC(PhAsyncLoader *o) {
+    while (o->waiters != 0) {
+        PhLoaderWaiter *n = o->waiters;
+        o->waiters = n->next;
+        n->next = 0;
+        if (n->cb != 0) {
+            n->cb(o, o->Result(), n->arg);
+        }
+        delete n;
+    }
+    func_0001B4C4((PhotoObj *) o);
+    o->job = 0;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -1094,7 +1295,6 @@ inline PhStageWaiter::~PhStageWaiter() {
     }
 }
 
-
 extern "C" void func_0001B678(PhAsyncLoader *o) {
     while (o->stageWaiters != 0) {
         PhStageWaiter *n = o->stageWaiters;
@@ -1184,7 +1384,7 @@ extern "C" s32 func_0001B780(Obj1B780 *o, void *job) {
 #if FW_VERSION == 103
 extern "C" void func_0001B880(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0 == 0 && arg3 == 1) {
-        func_0001B3FC(arg1);
+        func_0001B3FC((PhAsyncLoader *) arg1);
     }
 }
 #endif
@@ -1192,7 +1392,7 @@ extern "C" void func_0001B880(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0001B7F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0 == 0 && arg3 == 1) {
-        func_0001B3FC(arg1);
+        func_0001B3FC((PhAsyncLoader *) arg1);
     }
 }
 
@@ -1229,9 +1429,9 @@ extern "C" void func_0001AF3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 extern "C" s32 func_0001C0B8(void);
 
 extern "C" void func_0001AF78(void) {
-    if (D_00026908 == NULL || D_00026908->unk5C == 0) {
-        func_0001BD20(D_00026908);
-        D_00026908->unk5C = Job_Start(0, (void (*)(void ***)) func_0001C0B8, NULL, -1, -1, (M2C_UNK *) func_0001C0F8);
+    if (D_000248E8 == NULL || D_000248E8->unk5C == 0) {
+        func_0001BD20(D_000248E8);
+        D_000248E8->unk5C = Job_Start(0, (void (*)(void ***)) func_0001C0B8, NULL, -1, -1, (M2C_UNK *) func_0001C0F8);
     }
 }
 
@@ -1252,11 +1452,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B680);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_0001B8BC(void) {
-    struct Unk_D_00031B84 *temp_s0;
+    PhotoTask *temp_s0;
 
-    if ((D_00031B84 == NULL) || (D_00031B84->unk50 == 0)) {
-        func_0001BD20(D_00031B84);
-        temp_s0 = D_00031B84;
+    if ((D_000248E8 == NULL) || (D_000248E8->unk50 == 0)) {
+        func_0001BD20(D_000248E8);
+        temp_s0 = D_000248E8;
         temp_s0->unk50 = Job_Start(0, func_0001C92C, NULL, -1, -1, (M2C_UNK *) func_0001C0F8);
     }
 }
@@ -1313,8 +1513,8 @@ struct Job1C92C {
 };
 
 extern "C" s32 func_0001C0B8(void) {
-    if (D_00026908 != NULL) {
-        ((Job1C92C *) D_00026908)->v4();
+    if (D_000248E8 != NULL) {
+        ((Job1C92C *) D_000248E8)->v4();
     }
     return 1;
 }
@@ -1324,29 +1524,15 @@ extern "C" s32 func_0001C0B8(void) {
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C6EC);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 struct Job1C92C {
     virtual void v0();
     virtual void v4();
 };
 
 extern "C" s32 func_0001C92C(void) {
-    if (D_00031B84 != NULL) {
-        ((Job1C92C *) D_00031B84)->v4();
-    }
-    return 1;
-}
-#endif
-
-#if FW_VERSION == 152
-struct Job1C92C {
-    virtual void v0();
-    virtual void v4();
-};
-
-extern "C" s32 func_0001C92C(void) {
-    if (D_00026908 != NULL) {
-        ((Job1C92C *) D_00026908)->v4();
+    if (D_000248E8 != NULL) {
+        ((Job1C92C *) D_000248E8)->v4();
     }
     return 1;
 }
@@ -1354,7 +1540,7 @@ extern "C" s32 func_0001C92C(void) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0001C0F8(void) {
-    D_00026908 = 0;
+    D_000248E8 = 0;
 }
 #endif
 
@@ -1369,7 +1555,7 @@ extern "C" s32 func_0001C104(PhNamed **a, PhNamed **b) {
     return PhCompareName(*a, *b);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C184);
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CA08);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1592,7 +1778,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00024E80);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00024E84);
+INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00023F40);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -1730,24 +1916,6 @@ void func_0001A8A8(PhLoadable *o, void (*cb)(s32 result, s32 arg), s32 arg) {
         cb(o->result, arg);
     }
 }
-#endif
-
-#if FW_VERSION < 201
-class PhFmtItem {
-public:
-    virtual void v00();
-    virtual void v04();
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual PhNamed *GetFile();
-    u8 unk4[0x20];
-    s32 format;
-};
 #endif
 
 #if FW_VERSION == 100

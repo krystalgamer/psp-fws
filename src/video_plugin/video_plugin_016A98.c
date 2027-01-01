@@ -792,7 +792,7 @@ extern "C" s32 func_00017B94(s32 arg0, u8 arg1) {
     var_v1 = 0;
     temp_v0 = (*(void **)(arg0));
     if (temp_v0 != 0) {
-        var_v1 = ((s32 (*)(s32, s32, u8))func_0000CE60)(temp_v0, 1, arg1);
+        var_v1 = func_0000CE60(temp_v0, 1, arg1);
     }
     return var_v1;
 }
@@ -845,7 +845,7 @@ s32 func_00017C44(s32 *arg0, s32 arg1, u8 arg2) {
     s32 r = 0;
     s32 p = *arg0;
     if (p != 0) {
-        r = func_0000CB8C((ObjCB8C *)p, arg1, arg2);
+        r = func_0000CB8C(p, arg1, arg2);
     }
     return r;
 }

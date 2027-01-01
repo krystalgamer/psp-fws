@@ -413,48 +413,12 @@ Class_00060588::Class_00060588(Class_00060948 *arg1, Class_00060540_2 *arg2, Cla
 }
 #endif
 
-
-
-
 #if FW_VERSION < 201
 Class_00060588::~Class_00060588() {
 }
 #endif
 
-#if FW_VERSION == 152
-
-INCLUDE_RODATA("nonmatchings/music_plugin_049E98", D_00060548);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_049E98", D_0006054C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_049E98", D_00060558);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_049E98", D_0006055C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_049E98", D_00060568);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_049E98", D_00060578);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_049E98", D_00060588);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/music_plugin_049E98", D_00060548);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_049E98", D_0006054C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_049E98", D_00060558);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_049E98", D_0006055C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_049E98", D_00060568);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_049E98", D_00060578);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_049E98", D_00060588);
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_049E98", D_00060548);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_049E98", D_0006054C);

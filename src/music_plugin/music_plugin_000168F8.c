@@ -306,7 +306,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_00018880);
 
 struct List16FB8;
 
-
 struct Node16FB8 {
     Node16FB8 *prev;
     Node16FB8 *next;
@@ -538,9 +537,93 @@ extern "C" s32 func_00017058(s32 arg0, MusicPluginVt **arg1) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_00017104);
+struct Obj17104 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual s32 v0C();
+    virtual s32 v10();
+    virtual s32 v14(s32 max);
+    s32 type;
+};
+struct Obj17104Dir {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual s32 v0C();
+    virtual s32 v10();
+    virtual s32 v14();
+    s32 type;
+};
+extern "C" s32 func_000163DC(s32 db, struct Obj17104 *item);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_000171A8);
+extern "C" s32 func_00017104(s32 db, struct Obj17104 *item) {
+    if (func_000163DC(db, item) != 0) {
+        ((void (*)(void *, s32)) func_0001F988)(func_0001E318(), 1);
+    }
+    s32 ret;
+    switch (item->type) {
+    case 1:
+        ret = item->v14(0x7FFFFFFF);
+        break;
+    case 2:
+        ret = ((Obj17104Dir *) item)->v14();
+        break;
+    case 0:
+    case 3:
+    default:
+        ret = 0x80070057;
+        break;
+    }
+    if (func_000163DC(db, item) != 0) {
+        ((void (*)(void *, s32)) func_0001F988)(func_0001E318(), 0);
+    }
+    return ret;
+}
+
+struct Obj_171A8 {
+    void **vt;
+    s32 w4;
+};
+#if FW_VERSION < 150
+extern "C" u32 func_00019894(u8 *db, s32 item);
+#define ITEM_IN_USE_171A8(db, item) func_00019894((u8 *) (db), (s32) (item))
+#else
+extern "C" u8 func_00018644(u8 *db, s32 item, s32 mask);
+#define ITEM_IN_USE_171A8(db, item) func_00018644((u8 *) (db), (s32) (item), 0xFF)
+#endif
+extern "C" s32 func_0001727C(s32 arg0, s32 *arg1, u8 arg2);
+
+/* delete an item; one in use only when forced */
+extern "C" s32 func_000171A8(s32 db, struct Obj_171A8 *item, s32 force_raw) {
+    u8 force = (u8) force_raw;
+    if (item == 0) {
+        return 0x80070057;
+    }
+    s32 ret;
+    switch (item->w4) {
+    case 1:
+        if (!force && ITEM_IN_USE_171A8(db, item)) {
+            ret = 0x80004004;
+            break;
+        }
+        ret = func_0001727C(db, (s32 *) item, force);
+        break;
+    case 2:
+        if (!force && ITEM_IN_USE_171A8(db, item)) {
+            ret = 0x80004004;
+            break;
+        }
+        ret = ((s32 (*)(Obj_171A8 *)) item->vt[6])(item);
+        break;
+    case 0:
+    case 3:
+    default:
+        ret = 0x80070057;
+        break;
+    }
+    return ret;
+}
 
 extern "C" s32 func_0001727C(s32 arg0, s32 *arg1, u8 arg2) {
     if (arg2 == 0 && func_00017058(arg0, (MusicPluginVt **)arg1) != 0) return 0x80004005;

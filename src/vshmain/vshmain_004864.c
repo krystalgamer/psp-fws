@@ -7,9 +7,9 @@
 
 template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::operator=(Rc_0000F510 *p);
 
-/* the module's instance of the paf smart pointer for Mp_00009514 (explicit specializations, defined below) */
-template <> void paf::MiconRCPtr<Mp_00009514>::AddRef();
-template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p);
+/* the module's instance of the paf smart pointer for paf::MusicResource (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<paf::MusicResource>::AddRef();
+template <> paf::MiconRCPtr<paf::MusicResource>::MiconRCPtr(paf::MusicResource *p);
 
 #if FW_VERSION < 201
 struct RbNode_00004864 {

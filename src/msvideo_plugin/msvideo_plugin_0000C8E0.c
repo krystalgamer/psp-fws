@@ -2406,8 +2406,6 @@ Class_000628C0::Class_000628C0(paf::PhWidget *parent, paf::PhAppear *appear)
     label->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
     label->vfunc70(0x1B, 8.19f);
 }
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_0000FAD8);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152

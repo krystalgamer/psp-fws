@@ -115,15 +115,15 @@ typedef struct MusicPlayerObj {
 typedef struct MusicThreadCtrl {
     void *vt;
 #ifdef __cplusplus
-    bool unk04;
-    bool unk05;                 /* a read is running */
+    volatile bool unk04;
+    volatile bool unk05;        /* a read is running */
 #else
-    u8 unk04;
-    u8 unk05;
+    volatile u8 unk04;
+    volatile u8 unk05;
 #endif
     u8 pad06[2];
-    s32 unk08;                  /* first and last sector of the running read, -1 = none */
-    s32 unk0C;
+    volatile s32 unk08;         /* first and last sector of the running read, -1 = none */
+    volatile s32 unk0C;
 } MusicThreadCtrl;
 
 typedef struct MusicPath40C {
@@ -292,6 +292,7 @@ public:
 class PhXmList : public PhWidget {
 public:
     static const char *WidgetType();
+    void AnimIconMove(int, vec4 const &, float, float);
     void AnimIconPlay(int, float);
     void AnimIconStop(int);
     void DeleteItem(int, float);

@@ -12,9 +12,6 @@
 # 1 "<command line>"
 # 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/func_000591F8.c"
 
-
-
-
 # 1 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/dp-bit.c" 1
 # 49 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/dp-bit.c"
 # 1 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/tconfig.h" 1
@@ -26,8 +23,6 @@ typedef struct rtvec_def *rtvec;
 union tree_node;
 typedef union tree_node *tree;
 
-
-
 # 1 "/home/billy/psp-fws/tmp/toolchains/cg-head/gcc1.6.1_src/include/ansidecl.h" 1
 # 34 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/tconfig.h" 2
 # 1 "/home/billy/psp-fws/tmp/toolchains/cg-head/gcc1.6.1_src/gcc/config/mips/mips.h" 1
@@ -38,9 +33,6 @@ extern int may_call_alloca;
 extern char **save_argv;
 extern int target_flags;
 
-
-
-
 enum cmp_type {
   CMP_SI,
   CMP_DI,
@@ -49,18 +41,12 @@ enum cmp_type {
   CMP_MAX
 };
 
-
 enum delay_type {
   DELAY_NONE,
   DELAY_LOAD,
   DELAY_HILO,
   DELAY_FCMP
 };
-
-
-
-
-
 
 enum processor_type {
   PROCESSOR_DEFAULT,
@@ -93,31 +79,17 @@ enum mips_abicalls_type {
   MIPS_ABICALLS_YES
 };
 
-
-
-
-
-
-
 enum block_move_type {
   BLOCK_MOVE_NORMAL,
   BLOCK_MOVE_NOT_LAST,
   BLOCK_MOVE_LAST
 };
 
-
-
 struct mips_cpu_info {
-
-
 
   const char *name;
 
-
-
-
   enum processor_type cpu;
-
 
   int isa;
 };
@@ -173,7 +145,6 @@ extern const struct mips_cpu_info mips_cpu_info_table[];
 extern const struct mips_cpu_info *mips_arch_info;
 extern const struct mips_cpu_info *mips_tune_info;
 
-
 extern void sdata_section (void);
 extern void sbss_section (void);
 # 1016 "/home/billy/psp-fws/tmp/toolchains/cg-head/gcc1.6.1_src/gcc/config/mips/mips.h"
@@ -217,33 +188,19 @@ extern enum reg_class mips_char_to_class[256];
 # 2792 "/home/billy/psp-fws/tmp/toolchains/cg-head/gcc1.6.1_src/gcc/config/mips/mips.h"
 typedef struct mips_args {
 
-
   int gp_reg_found;
-
 
   unsigned int arg_number;
 
-
-
-
   unsigned int num_gprs;
 
-
   unsigned int num_fprs;
-
 
   unsigned int stack_words;
 # 2822 "/home/billy/psp-fws/tmp/toolchains/cg-head/gcc1.6.1_src/gcc/config/mips/mips.h"
   int fp_code;
 
-
   int prototype;
-
-
-
-
-
-
 
   unsigned int num_adjusts;
   rtx adjust[8];
@@ -286,9 +243,6 @@ enum mips_builtins {
 typedef float SFtype __attribute__ ((mode (SF)));
 typedef float DFtype __attribute__ ((mode (DF)));
 
-
-
-
 typedef int HItype __attribute__ ((mode (HI)));
 typedef int SItype __attribute__ ((mode (SI)));
 typedef int DItype __attribute__ ((mode (DI)));
@@ -314,14 +268,9 @@ typedef enum
 typedef struct
 {
 
-
-
-
-
   fp_class_type class;
   unsigned int sign;
   int normal_exp;
-
 
   union
     {
@@ -335,14 +284,7 @@ typedef union
   FLO_type value;
   fractype value_raw;
 
-
-
-
-
   halffractype words[2];
-
-
-
 
   struct
     {
@@ -355,12 +297,6 @@ typedef union
 }
 FLO_union_type;
 
-
-
-
-
-
-
 extern void __unpack_d (FLO_union_type *, fp_number_type *);
 # 435 "/home/billy/psp-fws/tmp/toolchains/cg-head/gcc1.6.1_src/gcc/config/fp-bit.h"
 extern int __fpcmp_parts_d (fp_number_type *, fp_number_type *);
@@ -372,16 +308,10 @@ extern DFtype func_000591F8 (fp_class_type, unsigned int, int, UDItype);
 # 143 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/dp-bit.c"
 extern const fp_number_type __thenan_df;
 
-
 __inline__
 static fp_number_type *
 nan (void)
 {
-
-
-
-
-
 
   return (fp_number_type *) (& __thenan_df);
 
@@ -401,8 +331,6 @@ isinf ( fp_number_type * x)
   return x->class == CLASS_INFINITY;
 }
 
-
-
 __inline__
 static int
 iszero ( fp_number_type * x)
@@ -420,7 +348,6 @@ flip_sign ( fp_number_type * x)
 extern FLO_type func_000593A4 ( fp_number_type * );
 # 1500 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/dp-bit.c"
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
-
 
 DFtype
 func_000591F8 (fp_class_type class, unsigned int sign, int exp, UDItype frac)
@@ -441,9 +368,6 @@ func_000591F8 (fp_class_type class, unsigned int sign, int exp, UDItype frac)
 # 1 "<command line>"
 # 1 "/home/billy/psp-fws/tmp/cg-ref/decomp_src/psp184/UCJS90007/libgcc/dp-bit/func_000591F8.c"
 
-
-
-
 # 1 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/dp-bit.c" 1
 # 49 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/dp-bit.c"
 # 1 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/tconfig.h" 1
@@ -455,8 +379,6 @@ typedef struct rtvec_def *rtvec;
 union tree_node;
 typedef union tree_node *tree;
 
-
-
 # 1 "/home/billy/psp-fws/tmp/toolchains/cg-head/gcc1.6.1_src/include/ansidecl.h" 1
 # 34 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/tconfig.h" 2
 # 1 "/home/billy/psp-fws/tmp/toolchains/cg-head/gcc1.6.1_src/gcc/config/mips/mips.h" 1
@@ -467,9 +389,6 @@ extern int may_call_alloca;
 extern char **save_argv;
 extern int target_flags;
 
-
-
-
 enum cmp_type {
   CMP_SI,
   CMP_DI,
@@ -478,18 +397,12 @@ enum cmp_type {
   CMP_MAX
 };
 
-
 enum delay_type {
   DELAY_NONE,
   DELAY_LOAD,
   DELAY_HILO,
   DELAY_FCMP
 };
-
-
-
-
-
 
 enum processor_type {
   PROCESSOR_DEFAULT,
@@ -522,31 +435,17 @@ enum mips_abicalls_type {
   MIPS_ABICALLS_YES
 };
 
-
-
-
-
-
-
 enum block_move_type {
   BLOCK_MOVE_NORMAL,
   BLOCK_MOVE_NOT_LAST,
   BLOCK_MOVE_LAST
 };
 
-
-
 struct mips_cpu_info {
-
-
 
   const char *name;
 
-
-
-
   enum processor_type cpu;
-
 
   int isa;
 };
@@ -602,7 +501,6 @@ extern const struct mips_cpu_info mips_cpu_info_table[];
 extern const struct mips_cpu_info *mips_arch_info;
 extern const struct mips_cpu_info *mips_tune_info;
 
-
 extern void sdata_section (void);
 extern void sbss_section (void);
 # 1016 "/home/billy/psp-fws/tmp/toolchains/cg-head/gcc1.6.1_src/gcc/config/mips/mips.h"
@@ -646,33 +544,19 @@ extern enum reg_class mips_char_to_class[256];
 # 2792 "/home/billy/psp-fws/tmp/toolchains/cg-head/gcc1.6.1_src/gcc/config/mips/mips.h"
 typedef struct mips_args {
 
-
   int gp_reg_found;
-
 
   unsigned int arg_number;
 
-
-
-
   unsigned int num_gprs;
 
-
   unsigned int num_fprs;
-
 
   unsigned int stack_words;
 # 2822 "/home/billy/psp-fws/tmp/toolchains/cg-head/gcc1.6.1_src/gcc/config/mips/mips.h"
   int fp_code;
 
-
   int prototype;
-
-
-
-
-
-
 
   unsigned int num_adjusts;
   rtx adjust[8];
@@ -715,9 +599,6 @@ enum mips_builtins {
 typedef float SFtype __attribute__ ((mode (SF)));
 typedef float DFtype __attribute__ ((mode (DF)));
 
-
-
-
 typedef int HItype __attribute__ ((mode (HI)));
 typedef int SItype __attribute__ ((mode (SI)));
 typedef int DItype __attribute__ ((mode (DI)));
@@ -743,14 +624,9 @@ typedef enum
 typedef struct
 {
 
-
-
-
-
   fp_class_type class;
   unsigned int sign;
   int normal_exp;
-
 
   union
     {
@@ -764,14 +640,7 @@ typedef union
   FLO_type value;
   fractype value_raw;
 
-
-
-
-
   halffractype words[2];
-
-
-
 
   struct
     {
@@ -784,12 +653,6 @@ typedef union
 }
 FLO_union_type;
 
-
-
-
-
-
-
 extern void __unpack_d (FLO_union_type *, fp_number_type *);
 # 435 "/home/billy/psp-fws/tmp/toolchains/cg-head/gcc1.6.1_src/gcc/config/fp-bit.h"
 extern int __fpcmp_parts_d (fp_number_type *, fp_number_type *);
@@ -801,16 +664,10 @@ extern DFtype func_000591F8 (fp_class_type, unsigned int, int, UDItype);
 # 143 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/dp-bit.c"
 extern const fp_number_type __thenan_df;
 
-
 __inline__
 static fp_number_type *
 nan (void)
 {
-
-
-
-
-
 
   return (fp_number_type *) (& __thenan_df);
 
@@ -830,8 +687,6 @@ isinf ( fp_number_type * x)
   return x->class == CLASS_INFINITY;
 }
 
-
-
 __inline__
 static int
 iszero ( fp_number_type * x)
@@ -849,7 +704,6 @@ flip_sign ( fp_number_type * x)
 extern FLO_type func_000593A4 ( fp_number_type * );
 # 1500 "/home/billy/psp-fws/tmp/toolchains/cg-head/tmp/gccbuild/1.6.1-head/gcc-bin/gcc/dp-bit.c"
 extern SFtype __make_fp (fp_class_type, unsigned int, int, USItype);
-
 
 DFtype
 func_000591F8 (fp_class_type class, unsigned int sign, int exp, UDItype frac)

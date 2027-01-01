@@ -782,7 +782,31 @@ s32 func_00000D74(SuUtil1C_271 *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility", func_000009A8);
+extern "C" s32 func_0000A114(void);
+/* set the result of the save dialog; where func_0000A114 says 1, a cancel also reports the error before it */
+extern "C" void func_000009A8(SuPageCtx *o, s32 result) {
+    s32 r = func_0000A114();
+    switch (r) {
+    case 0:
+    default:
+        o->unk54->result = result;
+        break;
+    case 1: {
+        SdSaveParam *p = o->unk54;
+        p->result = result;
+        if (result != 2) {
+            return;
+        }
+        s32 err = o->unk150_64;
+        if (err != -1) {
+            p->unk5CC = func_00001CA4(err, func_000008C0(o));
+        } else {
+            p->unk5CC = r;
+        }
+        break;
+    }
+    }
+}
 #endif
 
 #if FW_VERSION >= 282
