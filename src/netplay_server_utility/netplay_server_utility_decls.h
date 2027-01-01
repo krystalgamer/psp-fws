@@ -724,7 +724,7 @@ void func_000004DC(paf::Module *arg0);
 M2C_UNK func_00000500(M2C_UNK, M2C_UNK);
 void func_0000058C(void);
 void func_000005AC(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_000005F4(s32);
 #else
 s32 func_000005F4(s32);

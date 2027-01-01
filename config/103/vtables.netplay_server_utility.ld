@@ -38,6 +38,3 @@ g_nsu_abort = D_00003D20 + 8;
 D_00003BD8 = D_000044E4 + 4;
 g_nsu_iface = D_000044E4 + 0xB8;
 _ZN3paf8PhWidget11SetIntervalEifPFvPS0_PNS_7PhTimerEiPvES4_ = func_00003450_v103;
-func_000005F4 = func_000005A4;
-func_000007FC = func_000007E8;
-func_00001B30 = func_0000192C;

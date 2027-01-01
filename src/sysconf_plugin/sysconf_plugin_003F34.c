@@ -1277,7 +1277,7 @@ extern const u16 D_0001257C[];
 extern paf::PhWidget *D_0001639C;
 }
 
-extern "C" void func_00004E3C(void)
+extern "C" void func_000052C0(void)
 {
     u16 buf[0x40];
     paf::DateTime now = paf::DateTime::Now();

@@ -6874,7 +6874,7 @@ void func_00004998(void) {
 #if FW_VERSION == 150
 extern "C" void InputDevice_PspPad_DisableAnalog(void);
 
-extern "C" void func_00005B20(void) {
+extern "C" void func_00005248(void) {
     if (D_00015F7C != 0) {
         InputDevice_PspPad_DisableAnalog();
     }
@@ -6896,7 +6896,7 @@ extern "C" void func_00005B20(void) {
 #if FW_VERSION == 152
 extern "C" void InputDevice_PspPad_DisableAnalog(void);
 
-extern "C" void func_00005B20(void) {
+extern "C" void func_00005248(void) {
     if (D_00015F7C != 0) {
         InputDevice_PspPad_DisableAnalog();
     }

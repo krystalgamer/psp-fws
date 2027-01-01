@@ -320,7 +320,7 @@ void func_00001360(void) {
 }
 #else
 #if FW_VERSION < 150
-void func_000005A4(s32 arg0) {
+void func_000005F4(s32 arg0) {
     vsh::ShowButtonNavigation_Back(0);
 #if FW_VERSION == 102
     g_nsu_state = 7;
@@ -389,7 +389,7 @@ void func_00000740(s32 arg0, paf::PhWidget *w) {
     if (err == 0) {
         err = func_00001EDC();
         if (err == 0) {
-            func_000005A4(2);
+            func_000005F4(2);
             return;
         }
     }
@@ -401,7 +401,7 @@ void func_000007E8(void) {
 }
 
 void func_00000818(void) {
-    func_000005A4(3);
+    func_000005F4(3);
 }
 
 void func_00000834(paf::PhWidget *w) {
@@ -795,7 +795,7 @@ void func_00000F44(paf::PhWidget *w, NsuEvent *e) {
             D_00003D20->HideDelete();
             D_00003D20 = 0;
         }
-        func_000005A4(2);
+        func_000005F4(2);
     }
 }
 
@@ -943,7 +943,7 @@ void func_00000898(s32 arg0, paf::PhWidget *w) {
     func_00000634(2);
 }
 
-void func_000008EC(void) {
+void func_000007E8(void) {
     func_00000634(1);
 }
 
