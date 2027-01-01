@@ -2786,8 +2786,83 @@ extern "C" void func_000050F0(paf::PhWidget *arg0, paf::PhEvent *arg1) {
 }
 #endif
 
+#if FW_VERSION < 201
+struct Item7B24 {
+    s32 f0;
+    s32 type4;
+#if FW_VERSION >= 150
+    u8 pad8[0x54];
+#else
+    u8 pad8[0x50];
+#endif
+    s32 sub58;
+};
+static inline bool isFolder(const Item7B24 *item) { return item->type4 == 1; }
+#endif
+
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000050F0);
+// music_plugin_00002048.c:2425
+#if FW_VERSION >= 150
+extern "C" s32 sceVshCommonGui_614630E6(s32, char *, char *, s32, char *, s32, s32);
+#endif
+
+extern "C" void func_000050F0(paf::PhWidget *arg0, paf::PhEvent *arg1) {
+    if ((arg1->unk8 >> 8) & 0x80) {
+        return;
+    }
+    paf::PhXmList *list = (arg0 != 0 && arg0->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) arg0 : 0;
+    if (list->itemCount < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
+        return;
+    }
+    D_00061E18 = list->itemCount != 0 ? list->curIndex : -1;
+    s32 mode = func_00014020((void *) D_00061E14);
+    list->FocusOut(200.0f);
+    list->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
+    list->SetInfoImageAlpha(0.5f, 200.0f, 0.0f);
+    list->SetOtherLabelAlpha(0.0f, 200.0f, 0.0f);
+    list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0].pos0 + D_00061D20[D_000613D0].pos4);
+    if (D_000613D0 > 0) {
+        list = WIDGET_CAST_50F0(paf::PhXmList, D_00061E44->GetChild(D_000613D0));
+        if (mode == 1) {
+            list->SetFocusItemAlpha(0.5f, 200.0f, 0.0f);
+        }
+        list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0 - 1].pos1 + D_00061D20[D_000613D0].pos4);
+#if FW_VERSION >= 150
+        D_00061E08->fn1C(D_0006408C);
+#else
+        D_00061E08->fn18(D_0006408C);
+#endif
+    } else {
+        if (mode == 1) {
+            list->AnimIconMove(D_00061E18, vec4(-32.0f, 48.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+        }
+#if FW_VERSION >= 150
+        D_00061E08->fn1C(D_00064084);
+#else
+        D_00061E08->fn18(D_00064084);
+#endif
+    }
+    Item7B24 *item = (Item7B24 *) func_00016850(D_00061E34, D_00061E14, D_00061E18);
+    const char *s1 = D_0005BD88;
+    const char *s2 = D_0005BD9C;
+    const char *s3 = D_0005BDB8;
+    if (isFolder(item) && item->sub58 == 5) {
+        s1 = D_0005BDCC;
+        s2 = D_0005BDE8;
+        s3 = D_0005BE08;
+    }
+    char b1[0x40];
+    char b2[0x40];
+    char b3[0x40];
+    char *r1 = func_000033C8(b1, (char *) s1, mode);
+    char *r2 = func_000033C8(b2, (char *) s2, mode);
+    char *r3 = func_000033C8(b3, (char *) s3, mode);
+#if FW_VERSION >= 150
+    sceVshCommonGui_614630E6((s32) D_00061DFC, r1, r2, 0, r3, 0, 0);
+#else
+    sceVshCommonGui_7B52F0E6((s32) D_00061DFC, r1, r2, 0, r3, 0);
+#endif
+}
 #endif
 
 #if FW_VERSION == 152
@@ -3786,13 +3861,6 @@ void func_0000DAB4(void *, paf::PhWidget *w);
 void func_0000773C(paf::PhWidget *w);
 }
 
-struct Item7B24 {
-    s32 f0;
-    s32 type4;
-    u8 pad8[0x50];
-    s32 sub58;
-};
-static inline bool isFolder(const Item7B24 *item) { return item->type4 == 1; }
 extern u8 D_00064B1C;
 
 struct Ev77B4 {
@@ -3889,11 +3957,7 @@ extern "C" void func_000077B4(paf::PhWidget *wgt, Ev77B4 *ev, void *arg2) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007B24);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007B24);
 #endif
 
