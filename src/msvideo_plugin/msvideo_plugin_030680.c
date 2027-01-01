@@ -199,7 +199,7 @@ s32 func_000266CC(MsvPafWorker *arg0) {
     return 0;
 }
 
-s32 func_000266EC(void *arg0) {
+s32 func_000266EC(void *arg0, void *arg1) {
     func_00030B34(((MsvPafWorker *)arg0)->unkBase0);
     return 0;
 }
@@ -1036,7 +1036,7 @@ s32 func_000266CC(MsvPafWorker *arg0) {
     return 0;
 }
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000266EC(void *arg0, void *arg1) {
     (void) arg1;
 #else

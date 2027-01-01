@@ -3143,6 +3143,7 @@ extern s32 D_0007BAEC;
 extern s32 D_0007BAF0;
 extern s32 D_0007BAF4;
 }
+
 s32 MsvAvFilter::Method_20180(VidFrame *out) {
     mtx58.Lock();
     if (st60 == VID_STOPPED) {
@@ -3638,15 +3639,131 @@ void MsvAvFilter::Method_20D44(s32 arg1, AvPicNode *pic, s32 arg3) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_000238C8);
+#if FW_VERSION >= 103 && FW_VERSION < 152
+/* look for the markers of the picture just taken from the queue */
+void MsvAvFilter::Method_20E74(u8 backward) {
+    s32 i = this->mE0;
+    i += !backward;
+    AvPicNode *st = this->m88.pic;
+    if (st == 0) st = &this->m90;
+    s32 id = st->unk18;
+    this->f4C->v5C();
+    if (i < 0) {
+        i = 0;
+    }
+    s32 n = this->f4C->v48(id);
+    Arg_213E4 *ent;
+    if (backward) {
+        for (; i >= 0; i--) {
+            if (this->f4C->v54(id, i, (void **)&ent) != 0) {
+                continue;
+            }
+            if (ent->f10 < st->unk1C) {
+                break;
+            }
+            if (ent->f0 == 5) {
+                this->mDC = this->f4C->v5C_103(i);
+                if ((u32)this->mDC >= 2 && this->f50 != NULL) {
+                    this->f50->v14(this->mDC - 1);
+                }
+                this->Method_212D0((Arg_212D0 *)ent);
+            } else if (ent->f0 == 0x10) {
+                this->Method_213E4(ent);
+            }
+            if (i > 0) {
+                this->mE0 = i - 1;
+            }
+        }
+    } else {
+        for (; i < n; i++) {
+            u32 lim = st->unk1C + ((u32)st->unk24 * 0xBBB) / 2 - 1;
+            if (this->f4C->v54(id, i, (void **)&ent) != 0) {
+                continue;
+            }
+            if (ent->f10 >= lim) {
+                break;
+            }
+            if (ent->f0 == 5) {
+                this->mDC = this->f4C->v5C_103(i);
+                if (this->f50 != NULL) {
+                    this->f50->v14(this->mDC);
+                }
+                this->Method_212D0((Arg_212D0 *)ent);
+            } else if (ent->f0 == 0x10) {
+                this->Method_213E4(ent);
+            }
+            this->mE0 = i;
+        }
+    }
+    this->f4C->v60();
+}
+#endif
 
+#if FW_VERSION == 152
+/* look for the markers of the picture just taken from the queue */
+void MsvAvFilter::Method_20E74(u8 backward) {
+    s32 start = this->mE0;
+    start += !backward;
+    AvPicNode *st = this->m88.pic;
+    if (st == 0) st = &this->m90;
+    s32 id = st->unk18;
+    this->f4C->v5C();
+    if (start < 0) {
+        start = 0;
+    }
+    s32 n = this->f4C->v48(id);
+    Arg_213E4 *ent;
+    if (backward) {
+        for (s32 i = start; i >= 0; i--) {
+            if (this->f4C->v54(id, i, (void **)&ent) != 0) {
+                continue;
+            }
+            if (ent->f10 < st->unk1C) {
+                break;
+            }
+            if (ent->f0 == 5) {
+                this->mDC = this->f4C->v5C_103(i);
+                if ((u32)this->mDC >= 2 && this->f50 != NULL) {
+                    this->f50->v14(this->mDC - 1);
+                }
+                this->Method_212D0((Arg_212D0 *)ent);
+            } else if (ent->f0 == 0x10) {
+                this->Method_213E4(ent);
+            }
+            if (i > 0) {
+                this->mE0 = i - 1;
+            }
+        }
+    } else {
+        for (s32 i = start; i < n; i++) {
+            u32 lim = st->unk1C + ((u32)st->unk24 * 0xBBB) / 2 - 1;
+            if (this->f4C->v54(id, i, (void **)&ent) != 0) {
+                continue;
+            }
+            if (ent->f10 >= lim) {
+                break;
+            }
+            if (ent->f0 == 5) {
+                this->mDC = this->f4C->v5C_103(i);
+                if (this->f50 != NULL) {
+                    this->f50->v14(this->mDC);
+                }
+                this->Method_212D0((Arg_212D0 *)ent);
+            } else if (ent->f0 == 0x10) {
+                this->Method_213E4(ent);
+            }
+            this->mE0 = i;
+        }
+    }
+    this->f4C->v60();
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00023B7C);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00022D50);
-
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00023004);
 #endif
 

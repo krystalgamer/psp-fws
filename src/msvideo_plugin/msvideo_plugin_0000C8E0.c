@@ -3145,13 +3145,7 @@ Class_00047548::~Class_00047548() {
     if (f76C != 0) delete f76C;
     if (f7AC != 0) delete f7AC;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_000108CC);
-#endif
-
-#if FW_VERSION < 201
 extern char D_00062EE8[];
 extern char D_00062EF8[];
 extern char D_00062F08[];
@@ -3166,7 +3160,22 @@ extern char D_00062F94[];
 extern char D_00062FA8[];
 
 extern "C" void func_00027118(void *);
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_0002797C(void *);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_000108CC);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00010D48);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00011584);
 #endif
 
 #if FW_VERSION == 100
@@ -3248,15 +3257,9 @@ done:;
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00010D48);
-
 void func_000230E8(s32 arg0) {
     D_0004E51C = arg0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00011584);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -3430,14 +3433,160 @@ s32 func_000107F0(void **arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00011A38);
+extern "C" s32 func_00020064(s32, s32);
+
+struct Reader12274 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual s32 v30(s32 chapter, u32 *start);
+    virtual void v34();
+    virtual s32 v38();
+    virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48();
+    virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual s32 v60(); virtual s32 v64();
+};
+struct Obj12274 {
+    u8 pad00[0x44];
+    u8 m44[0x7E4 - 0x44];
+    Reader12274 *reader;    /* 0x7E4 */
+    u8 pad7E8[0x998 - 0x7E8];
+    s32 title;              /* 0x998 */
+    u32 pos;
+    s32 chapter;
+};
+extern "C" s32 func_0001FFF4(struct O1FFF4 *, s32 *);
+/* where playback is now */
+extern "C" s32 func_00011A38(Obj12274 *o, u32 *out) {
+    s32 r = func_0001FFF4((struct O1FFF4 *)o->m44, (s32 *)&o->pos);
+    if (r == 0) {
+        r = func_00020064((s32)o->m44, (s32)&o->title);
+        if (r == 0) {
+            o->reader->v60();
+            o->chapter = 1;
+            for (s32 n = o->reader->v38(); n > 0; n--) {
+                u32 start;
+                o->reader->v30(n, &start);
+                if (o->pos >= start) {
+                    o->chapter = n;
+                    break;
+                }
+            }
+            o->reader->v64();
+        }
+    }
+    if (out != 0) {
+        *out = o->pos;
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00011B44);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00012274);
+#if FW_VERSION == 150
+extern "C" s32 func_00020064(s32, s32);
 
+struct Reader12274 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual s32 v30(s32 chapter, u32 *start);
+    virtual void v34();
+    virtual s32 v38();
+    virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48();
+    virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual s32 v60(); virtual s32 v64();
+};
+struct Obj12274 {
+    u8 pad00[0x44];
+    u8 m44[0x7E4 - 0x44];
+    Reader12274 *reader;    /* 0x7E4 */
+    u8 pad7E8[0x998 - 0x7E8];
+    s32 title;              /* 0x998 */
+    u32 pos;
+    s32 chapter;
+};
+extern "C" s32 func_0001FFF4(struct O1FFF4 *, s32 *);
+
+/* where playback is now */
+extern "C" s32 func_00012274(Obj12274 *o, u32 *out) {
+    s32 r = func_0001FFF4((struct O1FFF4 *)o->m44, (s32 *)&o->pos);
+    if (r == 0) {
+        r = func_00020064((s32)o->m44, (s32)&o->title);
+        if (r == 0) {
+            o->reader->v60();
+            o->chapter = 1;
+            for (s32 n = o->reader->v38(); n > 0; n--) {
+                u32 start;
+                o->reader->v30(n, &start);
+                if (o->pos >= start) {
+                    o->chapter = n;
+                    break;
+                }
+            }
+            o->reader->v64();
+        }
+    }
+    if (out != 0) {
+        *out = o->pos;
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" s32 func_00020064(s32, s32);
+
+struct Reader12274 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual s32 v30(s32 chapter, u32 *start);
+    virtual void v34();
+    virtual s32 v38();
+    virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48();
+    virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual s32 v60(); virtual s32 v64();
+};
+struct Obj12274 {
+    u8 pad00[0x44];
+    u8 m44[0x7E4 - 0x44];
+    Reader12274 *reader;    /* 0x7E4 */
+    u8 pad7E8[0x998 - 0x7E8];
+    s32 title;              /* 0x998 */
+    u32 pos;
+    s32 chapter;
+};
+extern "C" s32 func_0001FFF4(struct O1FFF4 *, s32 *);
+
+/* where playback is now */
+extern "C" s32 func_00012274(Obj12274 *o, u32 *out) {
+    s32 r = func_0001FFF4((struct O1FFF4 *)o->m44, (s32 *)&o->pos);
+    if (r == 0) {
+        r = func_00020064((s32)o->m44, (s32)&o->title);
+        if (r == 0) {
+            o->reader->v60();
+            o->chapter = 1;
+            for (s32 n = o->reader->v38(); n > 0; n--) {
+                u32 start;
+                o->reader->v30(n, &start);
+                if (o->pos >= start) {
+                    o->chapter = n;
+                    break;
+                }
+            }
+            o->reader->v64();
+        }
+    }
+    if (out != 0) {
+        *out = o->pos;
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00012380);
 #endif
 
@@ -3547,7 +3696,13 @@ struct PlayObj10E3C {
     s32 StartPlay(s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param);
 };
 extern "C" s32 func_00012994(s32);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_00020064(s32, s32);
+#endif
+
+#if FW_VERSION < 201
 extern "C" void func_000227AC(char *a0);
 extern "C" void func_00021B08(void *);
 extern "C" s32 func_0002715C(s32, s32);
@@ -4136,11 +4291,11 @@ struct ChapterSelf1121C {
 
     inline bool Get1D0() const { return f1D0 != 0; }
 };
-
-extern "C" s32 func_00020064(s32, s32);
 #endif
 
 #if FW_VERSION == 100
+extern "C" s32 func_00020064(s32, s32);
+
 extern "C" s32 func_0001121C(struct ChapterSelf1121C *obj) {
     s32 ret = 0x101;
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -4494,7 +4649,13 @@ skip:
 
 #if FW_VERSION < 201
 extern "C" s32 func_00012994(s32);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_00020064(s32, s32);
+#endif
+
+#if FW_VERSION < 201
 extern "C" s32 func_0002715C(s32, s32);
 struct V1155C_76C {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -5617,6 +5778,7 @@ struct Obj117C4 {
 extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
 extern "C" s32 func_0001452C(Obj134E8 *, s32);
 extern "C" s32 func_00021A9C(s32);
+
 extern "C" s32 func_00012D34(struct Obj117C4 *obj, s32 mode, s32 speed) {
     Tbl4_15CE8 tbl = D_000630EC;
     s32 curMode, curSpeed;

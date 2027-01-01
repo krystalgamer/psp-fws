@@ -2129,13 +2129,23 @@ struct V76C_F7D4 {
     virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
     virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
     virtual void v60();
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    virtual void v64_103();
+    virtual s32 v64(char *);
+#else
     virtual void v64(char *);
+#endif
     virtual void v68();
     virtual void v6C(void *);
     u8 pad04[0x50];
     CThread th54;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u8 pad68[0x2E0 - 0x54 - sizeof(CThread)];
+    u8 f3A8[0x14];          /* 0x2E0 */
+#else
     u8 pad68[0x3A8 - 0x54 - sizeof(CThread)];
     u8 f3A8[0x14];
+#endif
 };
 class Class_00047548 : public Class_00064400, public Base38_47548, public Class_00064420_Base {
 public:
@@ -2152,10 +2162,26 @@ public:
     Class_00065060 m770;
     VirtDel47548 *f7AC;
     Class_000644E8 m7B0;
-#if FW_VERSION >= 103
-    u8 pad7F0_103[0xA20 - 0x7F0];
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    volatile s32 f7B8;      /* 0x7F0 */
+    u8 m7BC[0x28];
+    struct {
+        s32 pos[0xC];
+        bool valid;
+    } m7E4;                 /* 0x81C, where playback stopped */
+    bool f818;
+    u8 pad851[3];
+    u8 m81C[0x140];
+    s32 f95C;               /* 0x994, start-up error */
+    u8 m998[0xC];
+    u8 m9A4[0xC];
+    s32 f978;
+    u8 m97C[0x24];
+    char f9A0[0x48];        /* 0x9D8 */
     Class_000493E0 mA20_103;
-#endif
+    bool bA28;
+    s32 wA2C;
+#else
     volatile s32 f7B8;
     u8 m7BC[0x58];
     bool f814;
@@ -2168,6 +2194,7 @@ public:
     s32 f978;
     u8 m97C[0x24];
     char f9A0[0x100];
+#endif
     Class_00047548();
     Class_00047548(const char *path);
     virtual ~Class_00047548();
@@ -3586,8 +3613,14 @@ struct MsvPageCtl {
     u8 b58;
     u8 b59;
     u8 b5A;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    bool b5B;
+    bool b5C;
+    u16 buf5C[0x80];        /* 0x5E */
+#else
     u8 pad5B;
     u16 buf5C[0x80];
+#endif
     s32 s15C;
     s32 s160;
     s32 s164;
@@ -3597,6 +3630,9 @@ struct MsvPageCtl {
     u8 pad174[0x10];
     s32 s184;
     s32 s188;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    s32 s190_103;
+#endif
     s32 s18C;
     s32 s190;
     s32 pad194;
@@ -7521,7 +7557,7 @@ s32 func_0001217C(s32 arg0);
 s32 func_00012184(MsvCoreEngine *arg0, s32 *arg1);
 s32 func_000121C4(s32 arg0);
 s32 func_000121CC(s32 arg0);
-s32 func_00012274(s32, s32);
+s32 func_00012274(struct Obj12274 *o, u32 *out);
 s32 func_00012288(s32, s32, s32);
 s32 func_0001234C(s32 arg0);
 s32 func_00012380(s32, s32);
@@ -7719,7 +7755,7 @@ s32 func_00013E70(void *arg0, s32 arg1);
 void func_00013E70(s32 arg0);
 #endif
 s32 func_00013E84(struct Unk_vt_func_00013E84_arg0 **arg0);
-s32 func_00013EB0(s32, s32);
+s32 func_00013EB0(struct Obj13EB0 *o, struct Out13EB0 *out);
 #if FW_VERSION < 201
 s32 func_00013EE8(s32 arg0, s32 arg1);
 #else
@@ -8692,7 +8728,7 @@ s32 func_000265A8(void);
 #endif
 s32 func_000266AC(MsvPafWorker *arg0);
 s32 func_000266CC(MsvPafWorker *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_000266EC(void *arg0, void *arg1);
 #else
 s32 func_000266EC(void *arg0);
@@ -10271,7 +10307,7 @@ struct Listener134E8 {
     virtual s32 vC(void *);
 };
 struct Obj134E8 { u8 pad00[0x44]; s32 m44; u8 pad48[0x7A0 - 0x48]; Dev134E8 *dev; u8 pad7A4[0x7F0 - 0x7A4]; volatile s32 mode; u8 pad7F4[0x84C - 0x7F4]; u8 b84C; u8 pad84D[0x9B0 - 0x84D];
-    Listener134E8 *listener; u8 pad9B4[0xA20 - 0x9B4]; Class_000493E0 ev; u8 bA28; s32 wA2C; };
+    Listener134E8 *listener; u8 pad9B4[0xA20 - 0x9B4]; Class_000493E0 ev; bool bA28; s32 wA2C; };
 extern "C" s32 func_0001452C(Obj134E8 *, s32);
 extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
 #endif

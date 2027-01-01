@@ -1362,7 +1362,12 @@ struct ListA2E4 {
 };
 struct JobA2E4 {
     s32 idx;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    char path[0x18];
+    s32 id;                 /* 0x1C */
+#else
     char path[0x100];
+#endif
 };
 struct ObjA2E4 {
     u8 p0[4];
@@ -1481,7 +1486,85 @@ extern "C" M2C_UNK func_0000A2E4(MsvPageCtl *obj, s32 a1, struct EvA2E4 *ev, s32
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
+extern "C" VStr6080 func_00019250(void *, s32);
+
+extern "C" s32 D_0004C544;
+extern "C" char D_0004A474[];
+extern "C" s32 func_00009004(void);
+extern "C" bool func_00018EF0(void *, s32, void *);
+extern "C" M2C_UNK func_0000A2E4(MsvPageCtl *obj, s32 a1, struct EvA2E4 *ev, s32 a3) {
+    s32 idx = ev->idx;
+    if (!obj->b5C) {
+    ListA2E4 *list = (ListA2E4 *) obj->f24;
+    if (list != 0 && idx >= 0) {
+    if (idx < list->count) {
+        switch (func_000192F4(list, idx)) {
+            case 0: {
+                s32 key = idx << 16;
+                vcallA8_a2e4(obj->list28, &obj->s184, key);
+                vcallA8_a2e4(obj->list28, &obj->s188, key | 0xE);
+                JobA2E4 *job = (JobA2E4 *) func_00009004();
+                if (job != 0) {
+                    job->idx = idx;
+                    {
+                        VStr6080 path = func_00019250((void *) obj->f24, idx);
+                        sce_paf_private_strcpy(job->path, path.s.buf);
+                    }
+                    job->id = Job_Start(0, (s32) func_0000DAF4, (s32) job, -1, -1, (s32) func_0000B7C4);
+                    D_0004C544++;
+                }
+                ListA2E4 *l = (ListA2E4 *) obj->f24;
+                const u16 *title = (idx < 0 || idx >= l->count) ? (const u16 *) 0 : l->GetAt(idx);
+                {
+                    WStr6A14 s(title != 0 ? title : (const u16 *) scePaf_BB3CBD19((s32) obj->view, (M2C_UNK *) D_000624B8, -1), VAlloc7988());
+                    vcallB0_a2e4(obj->list28, &s, key | 4);
+                }
+                Info5A70 info;
+                func_00018EF0((void *) obj->f24, idx, &info);
+                obj->FormatItemInfo(obj->buf5C, 0x100, &info);
+                {
+                    WStr6A14 s(obj->buf5C, VAlloc7988());
+                    vcallB0_a2e4(obj->list28, &s, key | 5);
+                }
+                vcallA8_a2e4(obj->list28, &obj->s18C, key | 0xA);
+                vcallA8_a2e4(obj->list28, &obj->s190, key | 0xB);
+                break;
+            }
+            case 1: {
+                s32 key = idx << 16;
+                vcallA8_a2e4(obj->list28, &obj->s15C, key);
+                vcallA8_a2e4(obj->list28, &obj->s160, key | 0xE);
+                vcallA8_a2e4(obj->list28, &obj->s164, key | 7);
+                vcall6C_a2e4(obj->list28, key | 0x30, 1);
+                const u16 *msg = (const u16 *) scePaf_BB3CBD19((s32) obj->view, (M2C_UNK *) D_000624CC, -1);
+                WStr6A14 s(msg, VAlloc7988());
+                vcallB0_a2e4(obj->list28, &s, key | 4);
+                break;
+            }
+            case 2:
+            default: {
+                s32 key = idx << 16;
+                vcallA8_a2e4(obj->list28, &obj->s168, key);
+                vcallA8_a2e4(obj->list28, &obj->s16C, key | 0xE);
+                vcallA8_a2e4(obj->list28, &obj->s170, key | 7);
+                vcall6C_a2e4(obj->list28, key | 0x30, 1);
+                const u16 *msg = (const u16 *) scePaf_BB3CBD19((s32) obj->view, (M2C_UNK *) D_000624A0, -1);
+                WStr6A14 s(msg, VAlloc7988());
+                vcallB0_a2e4(obj->list28, &s, key | 4);
+                break;
+            }
+        }
+        if (obj->w30 == idx) {
+            obj->list28->AnimIconPlay(obj->w30, 0.5f);
+        }
+    }
+    }
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000A2E4);
 #endif
 
@@ -1746,6 +1829,7 @@ void ObjAC7C::CloseDialogs(s32 arg1) {
 
 #if FW_VERSION == 152
 extern "C" void func_0000C10C(void *arg0, void (*cb)(void));
+
 void ObjAC7C::CloseDialogs(s32 arg1) {
     if (this->m50 != 0) {
         this->m50->Close();
