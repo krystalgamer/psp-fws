@@ -55,8 +55,6 @@ segments:
     subsegments:
       - [0x80, c, sysmem]
       - [0x4084, c, sysmem_100_lowheap]
-      - [0x40DC, c, sysmem_100_405C]
-      - [0x4228, c, sysmem_100_41A8]
       - [0x43DC, c, sysmem_100_435C]
       - [0x7134, c, sysmem_100_kdebug]
       - [0x7B64, c, sysmem_100_7AE4]
