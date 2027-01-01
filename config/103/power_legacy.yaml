@@ -52,7 +52,9 @@ segments:
     start: 0x80
     vram: 0x0
     subsegments:
-      - [0x80, asm, power_legacy]
+      - [0x80, c, power_legacy]
+      - [0x2180, c, power_legacy_freq]
+      - [0x3AE4, asm, power_legacy_i2c]
       - { start: 0x3CE0, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x3FA8, type: prxpad, order: .text }
       - { start: 0x3FB0, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -64,7 +66,8 @@ segments:
       - { start: 0x411C, type: rodata, name: module_info, linker_section: .rodata.sceModuleInfo }
       - { start: 0x4150, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x4638, type: rodata, name: nid, linker_section: .rodata.sceNid }
-      - [0x479C, rodata, power_legacy]
+      - [0x479C, .rodata, power_legacy]
+      - [0x4834, .rodata, power_legacy_freq]
       - { start: 0x48CC, type: prxpad, order: .rodata }
   - name: power_legacy_seg1
     type: code
