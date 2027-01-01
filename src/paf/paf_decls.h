@@ -1177,7 +1177,7 @@ public:
     int GetTime(paf::PhClock::datetime_t&);
     s32 SetTime(paf::PhClock::datetime_t const&);
     int SetDateFormat(int);
-    void SetFormat(int, int);
+    s32 SetFormat(int, int);
     s32 SetAmPmStr(const PafWStr &am, const PafWStr &pm);
 #if FW_VERSION >= 150 /* (names guessed) */
     s32 SetStyleInt(int style, int val);

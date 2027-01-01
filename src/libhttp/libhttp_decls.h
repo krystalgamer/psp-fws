@@ -509,7 +509,8 @@ typedef struct SceHttpConn {
     s32 resolver_id;        /* 0x1C */
     s32 network_errno;      /* 0x20 */
 #if FW_VERSION >= 150
-    u8 unk24_v150[8];       /* 1.50: 8 more bytes; sock_id at 0x2C */
+    s32 ssl_error;          /* 1.50: 0x24 (sceHttpsGetSslError) */
+    s32 ssl_detail;         /* 1.50: 0x28; sock_id moves to 0x2C */
 #endif
     s32 sock_id;            /* 0x24 */
 #if FW_VERSION < 103
@@ -528,7 +529,9 @@ typedef struct SceHttpConn {
 #elif FW_VERSION >= 150
     s32 unk40;
     s32 will_close;         /* 1.50: 0x44 */
-    u8 unk48[0xAC - 0x48];
+    void *ssl;              /* 1.50: 0x48 */
+    void *ssl_ctx;          /* 1.50: 0x4C */
+    u8 unk50[0xAC - 0x50];
 #else
     u8 unk3C[4];
     void *ssl;              /* 0x40 */
@@ -722,7 +725,8 @@ typedef struct SceHttpCookieEntry {
     s32 discard;        /* 0x24 */
     u64 expires;        /* 0x28 */
     s32 version;        /* 0x30 "Version" attribute */
-    u8 unk34[0x48 - 0x34];
+    u8 unk34[0x44 - 0x34];
+    SceSize size;       /* 0x44 1.50: text length of all attributes */
     struct SceHttpCookieEntry *next; /* 0x48 */
     u8 unk4C[0x58 - 0x4C];
 } SceHttpCookieEntry;
@@ -774,7 +778,6 @@ struct Unk_func_00011B3C_1 {
     s32 unk38;
 };
 
-#if FW_VERSION < 150
 /* sceHttpsEnableOption / sceHttpsDisableOption */
 typedef struct {
     s32 server_verify;      /* 0x00 option 0x01 */
@@ -782,7 +785,11 @@ typedef struct {
     s32 check_name;         /* 0x08 option 0x04: host name against the certificate subject */
     s32 check_not_after;    /* 0x0C option 0x08 */
     s32 check_not_before;   /* 0x10 option 0x10 */
+#if FW_VERSION >= 150
+    s32 check_root;         /* 0x14 option 0x20: a chain without a known root is an error */
+#endif
 } SceHttpsOptions;
+#if FW_VERSION < 150
 extern SceHttpsOptions D_0000DC20;
 #else
 extern s32 D_0000DC20;
@@ -828,12 +835,9 @@ extern void **D_0000E0AC; /* root cert array (SSLCERT) */
 extern void *D_0000E0B0; /* client cert (SSLCERT) */
 extern void *D_0000E0B4; /* client private key (EVP_PKEY) */
 extern SceHttpReq D_0000E7D8;
-extern s32 D_0000F0F0;
-extern s32 D_0000F0F4;
-extern s32 D_0000F0F8;
-extern s32 D_0000F0FC;
-extern s32 D_0000F100;
-extern s32 D_0000F104;
+#if FW_VERSION >= 150
+extern SceHttpsOptions D_0000F0F0;
+#endif
 extern s32 D_0000F194;
 extern s32 D_0000F198;
 extern void **D_0000F19C;
@@ -940,6 +944,9 @@ int func_00009A68(const u8 *str, SceSize len, _SceHttpReqHeaderList **out, int *
 int func_00009460(SceHttpCookieEntry **out, _SceHttpReqHeaderList *list, const char *host, const char *reqPath, int secure, int discard);
 int func_00009EE0(SceHttpCookieEntry *cookie);
 int func_0000BED4(const char *a, const char *b, int len);
+#if FW_VERSION >= 151
+int func_0000D1A8(const char *s1, const char *s2, int n);
+#endif
 M2C_UNK SSL_CTX_free(s32);
 M2C_UNK SSL_clear(s32);
 M2C_UNK SSL_free(s32);
@@ -986,20 +993,26 @@ char *func_000041A8(SceHttpReq *req);
 void func_000042D4(void);
 s32 func_000043A0(SceHttpReq *req);
 int func_00004A6C(SceHttpReq *request);
-s32 func_00005004(s32, s32, s32);
-s32 func_000050DC(s32);
+s32 func_00005004(SceHttpConn *con, void *buf, s32 len);
+s32 func_000050DC(SceHttpConn *con);
 void func_000050F4(void *arg0);
 s32 func_00005748(s32);
-s32 func_00005778(s32 arg0);
+s32 func_00005778(SceHttpReq *req);
 void func_00005798(SceHttpTmpl *tmpl);
 s32 func_000057E4(s32);
 int func_000057F8(SceHttpReq *req);
-s32 func_0000584C(s32);
+#if FW_VERSION == 152
+s32 func_00006664(SceHttpReq *req);
+char *func_00006734(const unsigned char *base, const unsigned char *location);
+int func_0000D3BC(char **out, int protocol, const char *hostname, u16 port);
+#endif
+int func_00003908(void *ctx, void **certs, int count, SceHttpConn *con, int *err);
+s32 func_0000584C(SceHttpReq *req);
 s32 func_00005CAC(SceHttpReqObj *obj);
 void func_00005CD0(void *arg0, void *arg1);
 void func_00005D20(SceHttpReq *req);
 u32 func_00005DE0(u32 size);
-s32 func_00005EF4(s32);
+s32 func_00005EF4(SceHttpReq *req);
 int func_000060F8(SceHttpReq *req, void *buf, SceSize len, int flags);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 /* chunked transfer coding */
@@ -1032,7 +1045,7 @@ void func_00008CB0(int val, char *out);
 int func_00008D10(u8 *data, u32 size, char *out);
 int func_00008DA4(char *buf, SceSize cap, SceSize *needed, const char *name, const char *value, int write);
 void func_00008EBC(const u8 *digest, char *out);
-void func_00008F68(SceHttpConnObj *arg0, void * arg1, u32 arg2, s32 arg3);
+s32 func_00008F68(SceHttpConnObj *arg0, void * arg1, u32 arg2, s32 arg3);
 int func_00008FB4(void **list, unsigned char *host);
 struct SceHttpCookieEntry;
 #if FW_VERSION != 103
@@ -1086,7 +1099,7 @@ int func_0000B2D4(SceHttpConn *con, int sock_id);
 #if FW_VERSION == 100
 s32 func_0000B484(u8 *, s32, s32);
 #else
-s32 func_0000B484(s32, s32, s32);
+s32 func_0000B484(SceHttpConn *con, void *buf, s32 len);
 #endif
 void func_0000B560(SceHttpConnObj *arg0, SceHttpConnObj *arg1);
 s32 func_0000B598(SceHttpConnObj *arg0);
@@ -1115,7 +1128,7 @@ char *func_0000C0AC(const char *s, int c);
 char *func_0000C0DC(char *dst, const char *src);
 s32 func_0000C114(const char *, char **, s32);
 void func_0000C1F0(_SceHttpReqHeaderList *list);
-SceSize func_0000C26C(SceHttpReq *req, char *header, unsigned short calc_only);
+SceSize func_0000C26C(SceHttpReq *req, char *header, int calc_only);
 int func_0000C2F0(int c);
 int func_0000C9A0(SceHttpReq *request);
 s32 func_0000CD48(void); /* 1.50: sceKernelCpuSuspendIntr wrapper */

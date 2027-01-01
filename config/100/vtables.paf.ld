@@ -1191,3 +1191,4 @@ func_00008E6C = _ZN3paf4View14SetWidgetEventEiPNS_9PhHandlerEPKcPviPK6PafRef;
 func_00008E00 = _ZN3paf4View14SetWidgetModelEPNS_7PhModelEPK6PafRef;
 func_00009070 = _ZN3paf4View14SetWidgetSoundEPNS_9PhHandlerEPKciPv;
 _ZN3paf7PhSPrim8SetStyleEii = func_00069170;
+func_0000B738 = _ZN3paf4View12StopSoundAllEv;
