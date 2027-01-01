@@ -1588,7 +1588,23 @@ void func_000174C0(Unk_D_0003089C *m, s32 col, s32 idx, VmBarItem *item) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D828);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_0000D828(Unk_D_0003089C *m, s32 column) {
+    if (column == m->xmbar->curList) {
+        if (m->unk54 && !(m->unk2C & 0x200) && !m->unk57) {
+            if (m->unk150_88[column] == 1 || m->unk150_70) {
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+    if (m->unk150_88[column] == 1 || m->unk150_70) {
+        return true;
+    }
+    return false;
+}
+#endif
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D898);
 
