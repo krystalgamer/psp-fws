@@ -28,12 +28,11 @@ SceModuleGp *sceKernelFindModuleByAddress(const void *addr);
 /* gp of the module a function belongs to, 0 if there is none */
 static inline u32 moduleGp(const void *func) {
     SceModuleGp *mod = sceKernelFindModuleByAddress(func);
-    u32 gp = 0;
 
     if (mod != NULL) {
-        gp = mod->gpValue;
+        return mod->gpValue;
     }
-    return gp;
+    return 0;
 }
 #endif
 

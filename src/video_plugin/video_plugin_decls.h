@@ -2181,10 +2181,13 @@ public:
     virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
     virtual void v22(); virtual void v23(); virtual void v24();
+#if FW_VERSION >= 103
+    virtual void v25_103();
+#endif
     virtual void v64(char *);
     u8 pad04[0x50];
     CThread th54;
-    u8 pad68[0x3C - sizeof(CThread)];
+    u8 pad68[PER_FW(0x3C, 0x40, 0x18, 0x18) - sizeof(CThread)];
     s32 err90;
     s32 GetErr() const { return err90; }
 };
@@ -2247,6 +2250,9 @@ public:
     u8 m7A0[0x30];
     u8 m7D0;
     u8 pad7D1[3];
+#if FW_VERSION >= 103
+    u8 m7D4_103[0x34];
+#endif
     bool f7D4;
     u8 pad7D5[3];
     u8 m7D8[0x140];

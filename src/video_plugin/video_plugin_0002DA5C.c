@@ -1876,24 +1876,28 @@ public:
     paf::PhSPrim primB3;
     paf::PhSPrim primB4;
     paf::PhSPrim primB5;
-    s32 iC30;
-    s32 iC34;
-    s32 iC38;
+    u32 width;                  /* 0xC30 */
+    u32 height;
+    s32 ar;                     /* aspect_ratio_idc */
     s32 iC3C;
     bool bC40;
     bool bC41;
     bool bC42;
     bool bC43;
     bool bC44;
-    s32 iC48;
-    s32 iC4C;
+    f32 fw;                     /* 0xC48 */
+    f32 fh;
     paf::SurfaceRCPtr<paf::Surface> texC50;
     paf::SurfaceRCPtr<paf::Surface> texC54;
     paf::SurfaceRCPtr<paf::Surface> texC58;
     bool bC5C;
     u8 padC5D[0x103];
     s32 iD60;
-    u8 padD64[0x30];
+    u32 uD64;
+    s32 iD68;
+    s32 iD6C;
+    s32 iD70;
+    u8 padD74[0x20];
     s32 iD94[10];
     u8 padDBC[0x38];
     s32 iDF4;
@@ -1911,6 +1915,7 @@ public:
 #endif
     void DrawPicture();
     void OnDrawn();
+    void DrawStrips(u8 field);
     void ClearLastLine();
     int CreateSurfaces();
     VidScreen(paf::PhWidget *w);
@@ -2015,7 +2020,7 @@ VidScreen::VidScreen(paf::PhWidget *w)
     : paf::PhSAppear(w), color(1.0f, 1.0f, 1.0f, 1.0f), prim30(render), quads(render), tex4B0(0), prim4C0(render),
       picture(render), texA(0), texB(0), data(0), primB0(render), primB1(render),
       primB2(render), primB3(render), primB4(render), primB5(render),
-      iC30(0), iC34(0), iC38(0), iC3C(-1), bC40(false), bC41(false), bC42(false), bC43(false), bC44(true), iC48(0), iC4C(0),
+      width(0), height(0), ar(0), iC3C(-1), bC40(false), bC41(false), bC42(false), bC43(false), bC44(true), fw(0), fh(0),
       texC50(0), texC54(0), texC58(0), bC5C(false), iD60(0) {
     iD94[0] = 0;
     iD94[1] = 0;
@@ -2191,7 +2196,9 @@ struct Sub_3057C {
 struct Widget_3057C {
     u8 pad00[0x1D0];
     paf::PhScene *scene;
-    u8 pad1D4[0x168];
+    u8 pad1D4[0x165];
+    bool resized;               /* 0x339 */
+    u8 pad33A[2];
     s32 mode33C;
     bool unk340;
     u8 pad341[7];
@@ -2269,15 +2276,6 @@ void VidScreen::OnDrawn() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0003057C);
-#endif
-
-#if FW_VERSION == 150
-extern "C" {
-    s32 sceKernelGetThreadCurrentPriority(void);
-    s32 sceKernelChangeThreadPriority(s32, s32);
-}
-
 struct Item2C_3057C {
     u8 data[0x2C];
 };
@@ -2303,6 +2301,158 @@ struct Frame_3057C {
     Item2C_3057C *arr2C;
     Meta_3057C *meta30;
 };
+
+struct Yuv_30A50;
+struct Frame_30D98;
+extern "C" {
+s32 func_00031E38(u8);
+void func_00030D98(u8 *, Frame_30D98 *);
+void func_00030A50(Yuv_30A50 *, u32 *, bool);
+void func_00031740(u8 *);
+#if FW_VERSION >= 150
+void func_00034720(void *);
+extern const char D_00049500[];
+#define COPY_ERROR_MSG D_00049500
+#define LAYOUT_PICTURE func_00034720
+#define DRAW_LAST_FRAME(o) func_000343FC((struct VideoDispState150 *) (o))
+#else
+void func_00033284(void *);
+extern const char D_0004748C[];
+#define COPY_ERROR_MSG D_0004748C
+#define LAYOUT_PICTURE func_00033284
+#define DRAW_LAST_FRAME(o) func_00030B7C((struct VideoDispState100 *) (o))
+#endif
+}
+
+extern "C" void func_0003057C(VidScreen *o, Sub_3057C *sub) {
+    Frame_3057C *f = sub->frame;
+    Widget_3057C *w = (Widget_3057C *) o->owner;
+    vec4 size = *(const vec4 *) &o->owner->unk320;
+
+    if (w->resized) {
+        w->resized = false;
+        o->SetSize(size);
+    }
+    o->bC43 = (o->bC42 && w->unk348);
+    u32 state = sub->state;
+    if (state == 3 || f == 0 || f->info == 0 || f->arr2C == 0) {
+        paf::SurfaceRCPtr<paf::Surface> &s424 = o->texC54;
+        if (s424.ptr != 0) {
+            if (o->bC40) {
+                DRAW_LAST_FRAME(o);
+            } else if (o->bC5C) {
+                paf::SurfaceRCPtr<paf::Surface> s = ((paf::SurfaceRCPtr<paf::Surface> (*)(void *))func_00004B8C)((u8 *)((paf::PhScene *) o->owner->unk1D0)->GetCamera(0) + 0x454);
+                func_00031804((s32) o);
+                paf::Surface *surf = s.ptr;
+                s32 err = surf->Copy(surf->GetActivePage((paf::Surface::PageMode)1), s424, 0);
+                if (err != 0) {
+                    sce_paf_private_printf(COPY_ERROR_MSG, err);
+                }
+                o->OnDrawn();
+            } else {
+                o->DrawPicture();
+            }
+        } else {
+            o->DrawPicture();
+        }
+        return;
+    }
+    if (state >= 2) {
+        o->DrawPicture();
+        return;
+    }
+    Item2C_3057C *item = &f->arr2C[sub->idx];
+    s32 ar = o->ar;
+    if (f->meta30 != 0) {
+        if (f->meta30->unk00 != 0) {
+            ar = f->meta30->unk01;
+        }
+        if (f->meta30->unk10 != o->iC3C) {
+            o->iC3C = f->meta30->unk10;
+            func_00031E38(o->iC3C);
+        }
+    }
+    func_00030D98((u8 *)o, (Frame_30D98 *)item);
+    if (f->info != 0) {
+        u32 nw = f->info->w;
+        bool changed = (nw != o->width || f->info->h != o->height);
+        if (w->unk340 || changed || ar != o->ar) {
+            o->width = nw;
+            o->height = f->info->h;
+            o->ar = ar;
+            ((void (*)(Widget_3057C *, u32, u32, s32))func_00009EA4)(w, nw, o->height, ar);
+            s32 a = o->ar;
+            s32 mode = w->mode33C;
+            if (a == 3 || a == 7) {
+                switch (mode) {
+                case 0:
+                default:
+                    o->fw = 360.0f;
+                    o->fh = 270.0f;
+                    break;
+                case 1:
+                    o->fw = 480.0f;
+                    o->fh = 360.0f;
+                    break;
+                case 2:
+                    o->fw = 480.0f;
+                    o->fh = 270.0f;
+                    break;
+                case 3:
+                    if (a == 3) {
+                        o->fw = (float)o->width * 10.0f / 11.0f;
+                    } else {
+                        o->fw = (float)o->width * 20.0f / 11.0f;
+                    }
+                    o->fh = (float)o->height;
+                    break;
+                }
+            } else if (a == 5 || a == 9) {
+                switch (mode) {
+                case 0:
+                case 1:
+                case 2:
+                default:
+                    o->fw = 480.0f;
+                    o->fh = 270.0f;
+                    break;
+                case 3:
+                    if (a == 5) {
+                        o->fw = (float)o->width * 40.0f / 33.0f;
+                    } else {
+                        o->fw = (float)o->width * 80.0f / 33.0f;
+                    }
+                    o->fh = (float)o->height;
+                    break;
+                }
+            }
+            LAYOUT_PICTURE(o);
+        }
+    }
+    o->bC43 = (o->bC43 && (o->fw - (float)(s32)o->fw) == 0.0f);
+    o->iD68 = 0xC;
+    o->uD64 = o->height >> 4;
+    if (o->bC40) {
+        o->iD6C = 1;
+        o->iD70 = 1;
+    } else {
+        o->iD6C = 0;
+        o->iD70 = 0;
+    }
+    o->prim30.tex = o->texC50.ptr;
+    o->quads.tex = o->texC50.ptr;
+    func_00030A50((Yuv_30A50 *) o, (u32 *) item, o->bC40 ? !o->bC41 : false);
+    if (!o->bC40) {
+        ((void (*)(VidScreen *, Sub_3057C *)) func_00031740)(o, sub);
+    }
+}
+#endif
+
+#if FW_VERSION == 150
+extern "C" {
+    s32 sceKernelGetThreadCurrentPriority(void);
+    s32 sceKernelChangeThreadPriority(s32, s32);
+}
 
 struct Obj_3057C {
     u32 unk00;
@@ -2479,7 +2629,58 @@ void func_00030B7C(VideoDispState100 *arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030BD8);
+extern "C" {
+void func_00031094(VidScreen *, s32, bool);
+#if FW_VERSION >= 150
+void func_00034BB8_v150(VidScreen *, s32, s32, s32);
+#define BLIT_STRIP func_00034BB8_v150
+#define LAST_STRIP (iD60 - 1)
+#else
+void func_0003379C(VidScreen *, s32, s32, s32);
+#define BLIT_STRIP func_0003379C
+#define LAST_STRIP 3
+#endif
+}
+
+/* converts and draws the picture in iD60 strips */
+void VidScreen::DrawStrips(u8 field) {
+    if (bC43) {
+        prim30.render->SetStyle(7, 0x11);
+    } else {
+        quads.render->SetStyle(7, 0x11);
+    }
+    if (bC40) {
+        if (bC44) {
+            ClearLastLine();
+        }
+        bool odd = false;
+        for (s32 i = 0; i < iD60; i++) {
+            func_00031094(this, i, odd);
+            if (i == iD60 - 1) {
+                OnDrawn();
+            }
+            BLIT_STRIP(this, i, field, odd);
+            odd = !odd;
+            if (i == iD60 - 1) {
+                primB0.Render(owner, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+                primB1.Render(owner, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+            }
+            if (i == iD60 - 1 || (i & 1) != 0) {
+                func_00031804((s32) this);
+            }
+        }
+    } else {
+        for (s32 i = 0; i < iD60; i++) {
+            func_00031094(this, i, false);
+            if (i == LAST_STRIP) {
+                OnDrawn();
+            }
+            BLIT_STRIP(this, i, 0, 0);
+            func_00031804((s32) this);
+        }
+        bC44 = true;
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_00044690);
 #endif
@@ -2553,37 +2754,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_00047488);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_0004748C);
 
-struct Item2C_3057C {
-    u8 data[0x2C];
-};
-
-
-struct Info_3057C {
-    u32 unk00;
-    u32 unk04;
-    u32 w;
-    u32 h;
-};
-
-
-struct Meta_3057C {
-    u8 unk00;
-    u8 unk01;
-    u8 pad02[0x0E];
-    u8 unk10;
-};
-
-
-struct Frame_3057C {
-    u8 pad00[0x10];
-    Info_3057C *info;
-    u8 pad14[0x18];
-    Item2C_3057C *arr2C;
-    Meta_3057C *meta30;
-};
-
-
-
 struct Obj_3057C {
     u32 unk00;
     Widget_3057C *w;
@@ -2647,37 +2817,6 @@ extern "C" {
 s32 sceKernelGetThreadCurrentPriority(void);
 s32 sceKernelChangeThreadPriority(s32, s32);
 }
-
-struct Item2C_3057C {
-    u8 data[0x2C];
-};
-
-
-struct Info_3057C {
-    u32 unk00;
-    u32 unk04;
-    u32 w;
-    u32 h;
-};
-
-
-struct Meta_3057C {
-    u8 unk00;
-    u8 unk01;
-    u8 pad02[0x0E];
-    u8 unk10;
-};
-
-
-struct Frame_3057C {
-    u8 pad00[0x10];
-    Info_3057C *info;
-    u8 pad14[0x18];
-    Item2C_3057C *arr2C;
-    Meta_3057C *meta30;
-};
-
-
 
 struct Obj_3057C {
     u32 unk00;
@@ -2888,11 +3027,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00033284);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" {
-    void func_00031094(struct Obj31094 *, s32, bool);
-    void func_000312EC(struct Obj312EC *, s32, s32, s32);
-}
-
 extern "C" s32 sceMpegBaseCscAvc(void *, void *, s32, void *);
 
 struct Obj31094 {
@@ -3032,16 +3166,6 @@ typedef paf::SurfaceRCPtr<paf::Surface> (*GetSurfFn_31740)(void *);
 /* the string is first used by func_0003057C, which is still asm */
 #endif
 
-#if FW_VERSION == 103
-extern "C" const char D_0004748C[];
-#define COPY_ERROR_MSG D_0004748C
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" const char D_00049500[];
-#define COPY_ERROR_MSG D_00049500
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
 struct SnapObj31740 {
     u8 pad0[4];
@@ -3087,9 +3211,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031828);
 #if FW_VERSION == 152
 extern "C" u8 D_0004A714[];
 
-extern "C" void func_00031E38(u8 arg0) {
+extern "C" s32 func_00031E38(u8 arg0) {
     u32 idx = (arg0 < 2) ? arg0 : 0;
-    sceMpegbase_AC9E717E(0x200, D_0004A714 + idx * 0x16);
+    return sceMpegbase_AC9E717E(0x200, D_0004A714 + idx * 0x16);
 }
 #endif
 

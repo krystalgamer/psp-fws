@@ -722,8 +722,34 @@ s32 func_00001968(void) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", sceUmdMan_driver_F6BE91FC);
+#elif FW_VERSION >= 150
+/* change the priorities of the three umdman threads together; returns the old
+   priority, or puts everything back when one of them fails */
+s32 sceUmdMan_driver_F6BE91FC(s32 prio) {
+    s32 old;
+    s32 ret;
+    s32 oldPrio;
+
+    ret = func_0000E3CC(prio);
+    old = ret;
+    if (ret < 0)
+        return ret;
+    oldPrio = old;
+    ret = func_0000EAC4(prio + 1);
+    if (ret < 0)
+        goto restore;
+    ret = func_0000C410(prio - 1);
+    if (ret < 0) {
+        func_0000EAC4(old + 1);
+        goto restore;
+    }
+    return oldPrio;
+restore:
+    func_0000E3CC(oldPrio);
+    return ret;
+}
 #else
 SceUmdDrive *sceUmdManGetUmdDrive(s32 id) {
     SceUmdDrive *drive;

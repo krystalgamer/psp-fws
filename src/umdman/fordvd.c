@@ -273,7 +273,165 @@ s32 func_0000C66C(s32 driveNo) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/fordvd", func_0000C184);
+static inline void call_impose_callback(s32 present) {
+    if (D_00019B50 != 0) {
+        u32 oldGp = pspSetGp(D_00019B48);
+
+        ((void (*)(s32))D_00019B50)(present);
+        pspSetGp(oldGp);
+    }
+}
+
+#if FW_VERSION < 152
+void func_0000C184(u32 task) {
+    s32 ret = 0;
+    s32 evf = func_00001B54();
+
+    switch (task) {
+    case 1:
+        sceUmdClearDriveStatus(0x36);
+        func_000002AC(1);
+        func_0000A760(1);
+        call_impose_callback(1);
+        break;
+    case 2:
+        sceUmdClearDriveStatus(5);
+        func_000002AC(2);
+        ret = func_0000B9A4(0xC0, 0);
+        if (ret != 0) {
+            sceUmdClearDriveStatus(0x34);
+            func_000002AC(8);
+        } else {
+            func_0000BFF0(0x40);
+            func_0000FB38();
+        }
+        func_0000A760(2);
+        break;
+    case 0x10:
+        ret = func_000003B0();
+        func_0000B714(0);
+        func_0000A760(0x10);
+        break;
+    case 0x200:
+        if (func_00009CAC() == 1) {
+            ret = func_00008F04(0, 0);
+        }
+        break;
+    case 0x100:
+        if (func_00009CAC() == 0) {
+            ret = func_00008F04(1, 0);
+            if (ret != 0) {
+                sceUmdClearDriveStatus(0x34);
+                func_000002AC(8);
+                break;
+            }
+        }
+        if (func_0000B620(0) != 0) {
+            func_0000BFF0(2);
+            func_0000DBC0(2, -1);
+        } else {
+            func_000002AC(1);
+        }
+        break;
+    case 8:
+        sceKernelClearEventFlag(evf, ~4);
+        sceKernelSetEventFlag(evf, 4);
+        sceKernelExitDeleteThread(0);
+        break;
+    case 4:
+        func_0000BBC8();
+        if (D_00018790 == 1 && D_0001878C == 0) {
+            call_impose_callback(1);
+        }
+        break;
+    }
+    func_00001B6C(ret);
+}
+#else
+void func_0000C184(u32 task) {
+    s32 ret = 0;
+    s32 evf = func_00001B54();
+    s32 intr;
+
+    switch (task) {
+    case 1:
+        sceUmdClearDriveStatus(0x36);
+        func_000002AC(1);
+        func_0000A760(1);
+        call_impose_callback(1);
+        break;
+    case 2:
+        sceUmdClearDriveStatus(5);
+        func_000002AC(2);
+        intr = sceKernelCpuSuspendIntr();
+        if (D_0001A47C == 0) {
+            sceUmdClearDriveStatus(0x30);
+            if (sceUmdManMediaPresent(0) != 0) {
+                func_000002AC(8);
+                sceUmdSetErrorStatus(0x80210001);
+            } else {
+                sceUmdSetDriveStatus(8);
+            }
+            sceKernelCpuResumeIntr(intr);
+            break;
+        }
+        sceKernelCpuResumeIntr(intr);
+        ret = func_0000B9A4(0xC0, 0);
+        if (ret != 0) {
+            sceUmdClearDriveStatus(0x34);
+            func_000002AC(8);
+        } else {
+            func_0000BFF0(0x40);
+            func_0000FB38();
+        }
+        func_0000A760(2);
+        break;
+    case 0x10:
+        ret = func_000003B0();
+        func_0000B714(0);
+        func_0000A760(0x10);
+        break;
+    case 0x100:
+        if (func_00009CAC() == 0) {
+            ret = func_00008F04(1, 0);
+            if (ret != 0) {
+                sceUmdClearDriveStatus(0x34);
+                func_000002AC(8);
+                break;
+            }
+        }
+        if (D_0001A344 == 0) {
+            func_0000B9A4(0xC0, 0);
+            func_0000BE7C(0, 0);
+        }
+        if (func_0000B620(0) != 0) {
+            func_0000BFF0(2);
+            func_0000DBC0(2, -1);
+            break;
+        }
+        func_000002AC(1);
+        if (D_00010F54 == 1)
+            call_impose_callback(1);
+        break;
+    case 0x200:
+        if (func_00009CAC() == 1)
+            ret = func_00008F04(0, 0);
+        D_0001A344 = 0;
+        break;
+    case 8:
+        sceKernelClearEventFlag(evf, ~4);
+        sceKernelSetEventFlag(evf, 4);
+        sceKernelExitDeleteThread(0);
+        break;
+    case 4:
+        D_00010F54 = D_0001878C;
+        func_0000BBC8();
+        D_0001A344 = 0;
+        break;
+    }
+    func_00001B6C(ret);
+}
+#endif
 
 #if FW_VERSION < 152
 void func_0000C3DC(void) {
@@ -320,7 +478,18 @@ void sceUmdMan_driver_A869CAB3(void) {
     sceKernelCpuResumeIntr(temp_a0);
 }
 
-INCLUDE_ASM("nonmatchings/fordvd", func_0000C4C0);
+s32 func_0000C4C0(void) {
+    u32 oldGp;
+    s32 ret;
+
+    if (D_00019B44 == NULL) {
+        return 0x80010016;
+    }
+    oldGp = pspSetGp(D_00019B5C);
+    ret = D_00019B44(D_00019B60);
+    pspSetGp(oldGp);
+    return ret;
+}
 
 s32 sceUmdManRegisterImposeCallBack(s32 cb, s32 arg) {
     s32 intr = sceKernelCpuSuspendIntr();
@@ -344,4 +513,101 @@ s32 sceUmdManUnRegisterImposeCallBack(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/fordvd", func_0000C5D4);
+#if FW_VERSION < 152
+s32 func_0000C5D4(SceUmdDrive *drive) {
+    SceUmdEventCmd cmd;
+    u8 resp[0x20];
+    s32 alarm;
+    s32 present;
+    s32 ret;
+
+    cmd.unk3 = 1;
+    cmd.len = 8;
+    cmd.unk2 = 0x10;
+    memset(resp, 0, sizeof(resp));
+    drive->ataDrive->driveId = 0;
+    alarm = sceUmdManSetAlarm(25000000);
+    for (;;) {
+        ret = sceUmdExecGetEventStatusCmd(drive, (u16 *)&cmd, resp);
+        if (ret == 0) {
+            break;
+        }
+        if (ret == 0x8021101D || ret == 0x8021100F) {
+            sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        }
+        sceKernelDelayThread(1000);
+    }
+    sceUmdManCancelAlarm(alarm);
+    if (ret == 0) {
+        present = (resp[5] >> 1) & 1;
+        if (D_00018794 >= 0 && present == D_00018794) {
+            return 0;
+        }
+        D_00018794 = present;
+        if (present != 0) {
+            D_0001878C = 1;
+            if (!(sceUmdManGetIntrStateFlag() & 0xD)) {
+                func_0000BFF0(2);
+                func_0000DBC0(2, -1);
+            }
+        } else {
+            D_0001878C = 0;
+            if (!(sceUmdManGetIntrStateFlag() & 0xC)) {
+                func_0000BFF0(1);
+                func_0000DBC0(1, -1);
+            }
+        }
+        if (!(sceUmdManGetIntrStateFlag() & 4)) {
+            D_00018790 = D_0001878C;
+        }
+    }
+    return ret;
+}
+#else
+s32 func_0000C5D4(SceUmdDrive *drive, s32 notify) {
+    SceUmdEventCmd cmd;
+    u8 resp[0x20];
+    s32 alarm;
+    s32 present;
+    s32 ret;
+
+    cmd.unk3 = 1;
+    cmd.len = 8;
+    cmd.unk2 = 0x10;
+    memset(resp, 0, sizeof(resp));
+    drive->ataDrive->driveId = 0;
+    alarm = sceUmdManSetAlarm(25000000);
+    for (;;) {
+        ret = sceUmdExecGetEventStatusCmd(drive, (u16 *)&cmd, resp);
+        if (ret == 0) {
+            break;
+        }
+        if (ret == 0x8021101D || ret == 0x8021100F) {
+            sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        }
+        sceKernelDelayThread(1000);
+    }
+    sceUmdManCancelAlarm(alarm);
+    if (ret == 0) {
+        present = (resp[5] >> 1) & 1;
+        if (D_00010F50 >= 0 && present == D_00010F50) {
+            return 0;
+        }
+        D_00010F50 = present;
+        if (present != 0) {
+            D_0001878C = 1;
+            if (notify != 0 && !(sceUmdManGetIntrStateFlag() & 0xD)) {
+                func_0000BFF0(2);
+                func_0000DBC0(2, -1);
+            }
+        } else {
+            D_0001878C = 0;
+            if (notify != 0 && !(sceUmdManGetIntrStateFlag() & 0xC)) {
+                func_0000BFF0(1);
+                func_0000DBC0(1, -1);
+            }
+        }
+    }
+    return ret;
+}
+#endif
