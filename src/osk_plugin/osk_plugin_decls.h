@@ -889,7 +889,7 @@ extern const char D_00011894[];
 extern const char D_000118A0[];
 extern const char D_000118AC[];
 extern const char D_000118B4[];
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern M2C_UNK D_000118C0;
 #endif
 extern M2C_UNK D_000118CC;
@@ -899,22 +899,22 @@ extern const char D_000120F4[];
 #endif
 extern const char D_000118E8[];
 #if FW_VERSION < 201
-extern s32 D_000118F4;
+extern const char D_000118F4[];
 #endif
 #if FW_VERSION < 201
-extern s32 D_00011908;
+extern const char D_00011908[];
 #endif
 #if FW_VERSION < 201
-extern s32 D_00011914;
+extern const char D_00011914[];
 #endif
 #if FW_VERSION < 201
-extern s32 D_00011920;
+extern const char D_00011920[];
 #endif
 extern M2C_UNK D_00011ABC;
 extern M2C_UNK D_00011AC4;
 extern M2C_UNK D_00011AD0;
 #if FW_VERSION < 201
-extern M2C_UNK D_00011F64;
+extern const char D_00011F64[];
 #endif
 extern const char D_000120FC[];
 extern const u16 D_00012110[];
