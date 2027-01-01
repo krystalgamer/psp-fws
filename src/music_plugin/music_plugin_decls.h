@@ -1907,7 +1907,7 @@ public:
     s32 m4180;
     Class_0005F880();
     Class_0005F880(const void *arg1);
-#if FW_VERSION >= 150
+#if FW_VERSION >= 152
     Class_0005F880(const Class_0005F880 &o);    /* func_0003FA6C */
 #endif
     virtual ~Class_0005F880();
@@ -2287,7 +2287,7 @@ public:
 #ifdef __cplusplus
 /* vtable _ZTV17Class_00062130_b3 is data (vptr = label - 8 + 8) */
 class Class_00062130_b3
-#if FW_VERSION < 150
+#if FW_VERSION < 201
     : public Class_0005E558
 #else
     : public Class_00062E20
@@ -2297,7 +2297,7 @@ public:
     virtual ~Class_00062130_b3();
 #if FW_VERSION <= 152
     s32 Method_32768(s32 flags);
-#if FW_VERSION == 103
+#if FW_VERSION >= 103
     s32 unk88;
 #endif
 #endif

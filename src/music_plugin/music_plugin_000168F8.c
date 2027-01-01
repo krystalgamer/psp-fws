@@ -137,7 +137,53 @@ s32 func_00016CEC(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_00017464);
+struct Node17464 {
+    Node17464 *prev;
+    Node17464 *next;
+    s32 val;
+};
+struct Iter17464 {
+    Node17464 *p;
+    Iter17464() : p(0) {}
+    Iter17464(Node17464 *x) : p(x) {}
+    ~Iter17464() {}
+    bool operator!=(const Iter17464 &o) const { return p != o.p; }
+    s32 &operator*() { return p->val; }
+    Iter17464 &operator++() { p = p->next; return *this; }
+};
+struct List17464 {
+    Node17464 *head;
+    u8 pad4[8];
+    u8 map[0x828];
+    Iter17464 begin() { return Iter17464(head->next); }
+    Iter17464 end() { return Iter17464(head); }
+};
+typedef Iter17464 (*Erase17464Fn)(List17464 *, Iter17464, Iter17464);
+struct Entry17464 {
+    s32 unk0;
+    u8 *buf4;
+    u8 *buf8;
+};
+extern "C" s32 func_00018C4C(u8 *list, s32 *item);
+extern "C" MusicListIter *func_00018F0C(MusicListIter *ret, MusicList *list, MusicListIter *first, MusicListIter *last);
+extern "C" s32 func_00017464(List17464 *list) {
+    Iter17464 it = list->begin();
+    while (it != list->end()) {
+        Entry17464 *entry = (Entry17464 *) func_00018C4C(list->map, &(*it));
+        if (entry->buf4 != 0) {
+            delete[] entry->buf4;
+            entry->buf4 = 0;
+        }
+        if (entry->buf8 != 0) {
+            delete[] entry->buf8;
+            entry->buf8 = 0;
+        }
+        func_00018ED4((s32) list->map, (s32) &(*it));
+        ++it;
+    }
+    ((Erase17464Fn) func_00018F0C)(list, list->begin(), list->end());
+    return 0;
+}
 
 extern "C" s32 func_00016E18(s32 arg0, s32 *arg1, u8 arg2, s32 arg3);
 

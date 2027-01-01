@@ -10,7 +10,7 @@ extern "C" void func_00024820(u16 *);
 extern "C" s32 func_0002A4FC(void);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_0002110C(s32 a0, s32 a1) {
     s32 ret = func_00021A28();
     if (ret == 0x961D) {

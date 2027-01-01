@@ -5,6 +5,8 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
+struct Info23A2C;
+
 #if FW_VERSION < 201
 extern "C" const double D_0005D278;
 #endif
@@ -680,7 +682,7 @@ extern "C" {
     extern const char D_0005D564[];
     s32 func_00023778(const char *, s8 *);
     s32 func_00023804(s8 *);
-    s32 func_00023A2C(s32 *, void *, const char *, s32);
+    s32 func_00023A2C(s32 *, struct Info23A2C *, const char *, s32);
     s32 func_00023B40(s32 *, s32, const char *);
     s32 func_00023D18(s32, void *, s32 *);
     s32 func_0002A5E4(void *, s32, const void *, s32);
@@ -745,7 +747,7 @@ extern "C" s32 func_00022598(const char *path, s32 out_buf_) {
             sce_paf_private_strncpy(slot->path, path, 0x100);
             slot->path[0xFF] = 0;
             func_000208E8(slot->sema, -1);
-            err = func_00023A2C(&slot->fd, &slot->unk110, path, 4);
+            err = func_00023A2C(&slot->fd, (Info23A2C *) &slot->unk110, path, 4);
             if (err == 0) {
                 if (func_0002A5E4(&buf, 0x4000, D_0005D458, 0xC9) != 0) {
                     func_00024D58(D_0005D458, 0xCA, D_0005D470, D_0005D4D0);
@@ -1107,7 +1109,7 @@ extern "C" s32 func_000231CC(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
 #if FW_VERSION < 201
 extern "C" s32 func_00023804(s8 *);
 extern "C" void *sce_paf_private_memmove(void *, const void *, u32);
-extern "C" s32 func_00023A2C(s32 *, void *, const char *, s32);
+extern "C" s32 func_00023A2C(s32 *, struct Info23A2C *, const char *, s32);
 extern const char D_0005D494[];
 extern const char D_0005D4B8[];
 extern const char D_0005D458[];
@@ -1130,7 +1132,7 @@ extern "C" s32 func_00023290(char *arg0, char *arg1) {
         if (r == 0) {
             e = (FileEnt22F24 *) ((char *) &D_000620E0 + idx * 0x138);
             func_000208E8(e->sema, -1);
-            r = func_00023A2C(&e->fd, (char *)e + 0x110, arg0, 4);
+            r = func_00023A2C(&e->fd, (Info23A2C *) &e->flags, arg0, 4);
             if (r == 0) {
                 sce_paf_private_strncpy((s32)e, (s32)arg0, 0x100);
                 e->pad0[0xFF] = 0;
@@ -1339,8 +1341,61 @@ s32 func_00023A24(s32 arg0) {
 }
 #endif
 
+#if FW_VERSION < 152
+
+extern "C" s32 func_00023A24(s32);
+extern "C" s32 func_0002476C(void);
+struct Stat23A2C {
+    s32 mode;
+    s32 attr;
+    s64 size;
+    u8 rest[0x50];
+};
+struct Info23A2C {
+    u8 unk0;
+    u8 pad[7];
+    s64 unk8;
+};
+extern "C" s32 func_00023A2C(s32 *arg0, Info23A2C *arg1, const char *arg2, s32 mode) {
+    s8 arg3 = mode;
+    Stat23A2C st;
+    s32 r;
+    s32 flags;
+    *arg0 = 0;
+    r = sceIoGetstat(arg2, &st);
+    if (r == 0) {
+        arg1->unk0 = func_00023A24(st.attr);
+        arg1->unk8 = st.size;
+        if (func_0002476C() == 1)
+            arg1->unk0 |= -0x80;
+        flags = 0;
+        switch (arg3) {
+        case 2:
+            flags = 3;
+            break;
+        case 1:
+            flags = 3;
+            if (arg1->unk0 & 0x81)
+                flags = 1;
+            break;
+        case 4:
+            flags = 1;
+            break;
+        case 8:
+            flags = 0x602;
+            break;
+        }
+        r = sceIoOpen(arg2, flags, 0x21B6);
+        if (r >= 0) {
+            *arg0 = r;
+            r = 0;
+        }
+    }
+    return func_00023870(r);
+}
+#endif
+
 #if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_00021538", func_00023A2C);
 
 extern "C" s32 func_0002476C(void);
 

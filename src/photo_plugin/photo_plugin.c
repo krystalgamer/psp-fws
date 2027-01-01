@@ -2129,7 +2129,11 @@ extern Str_0000389C D_00024698;
 extern char D_0002EDC0[];
 }
 struct Iface2B70 {
+#if FW_VERSION < 150
     void *pad[8];
+#else
+    void *pad[9];
+#endif
     void (*fn20)(s32, s32, float);
 };
 #endif
@@ -2176,7 +2180,56 @@ extern "C" s32 func_00002B70(s32 mode) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00002B70);
+#if FW_VERSION < 150
+#define CLOSE_LIST_2B70 func_00007F60
+#else
+#define CLOSE_LIST_2B70 func_0001C904
+void func_0001C904(void *);
+#endif
+static inline void createRoot2B70() {
+    Str_0000389C path(D_00024698);
+    D_000248E8 = (PhotoTask *) new Class_00024F70(path);
+}
+/* what the option menu asks for: 0 the photo folder, 1 reload it, 2 close the list */
+extern "C" s32 func_00002B70(s32 mode) {
+    Iface2B70 *iface = (Iface2B70 *) func_00012DE4();
+    if (iface != 0 && D_00031B40 != 0 && ((u8 *) D_00031B40)[0x1D] == 0) {
+        iface->fn20(1, 1, 99.9f);
+    }
+    switch (mode) {
+    case 0:
+        if (D_000248E8 == 0) {
+            createRoot2B70();
+        }
+        ((void (*)(s32, s32, s32, s32)) func_0000C2A8)(0, 1, 0, 1);
+        break;
+    case 1:
+        if (D_000248E8 == 0) {
+            createRoot2B70();
+        }
+        if (__builtin_expect(D_00031DE0 != NULL, 1)) {
+            func_00020F80(0, 1);
+        }
+        ((void (*)(PhotoTask *, s32)) func_00020EB8)(D_000248E8, 0);
+        if (D_00031DE0 != NULL) {
+            func_0000C548(0);
+        } else {
+            vsh::MessageDialog *dialog;
+            {
+                Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_0002EDC0, -1));
+                dialog = func_00010424((s32) &msg, (void *) func_00003384);
+            }
+            dialog->GetBasePlane()->unk1D0->SetCallBack(0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_00000180, 0);
+        }
+        break;
+    case 2:
+        if (D_00031B40 != 0) {
+            CLOSE_LIST_2B70(D_00031B40);
+        }
+        break;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 201

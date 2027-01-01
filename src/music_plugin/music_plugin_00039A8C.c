@@ -114,7 +114,11 @@ struct Root39DD0 {
     s32 type;
     u8 pad8[0x8];
     const char *f10;
+#if FW_VERSION < 150
     char f14[0x44];
+#else
+    char f14[0x48];
+#endif
     s32 f58;
     u8 pad5C[0x28];
     s32 *sema;
@@ -167,7 +171,11 @@ struct Obj39DD0 {
     u8 pad0[0xC];
     void *parent;
     const char *f10;
+#if FW_VERSION < 150
     char f14[0x48];
+#else
+    char f14[0x4C];
+#endif
     s32 f5C;
     DelObj39DD0 *f60;
     DelObj39DD0 *f64;
