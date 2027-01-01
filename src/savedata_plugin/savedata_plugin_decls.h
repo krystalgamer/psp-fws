@@ -312,7 +312,7 @@ namespace vsh {
 /* vtable _ZTV14Class_00021038 is data (vptr = label - 8 + 8) */
 class Class_00021038 {
 public:
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     Class_00021038(s32 arg1, s32 arg2);
 #else
     Class_00021038();

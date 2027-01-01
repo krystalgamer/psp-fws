@@ -394,7 +394,7 @@ s32 func_0000A7C8(SpPage1C_271 *arg0) {
 
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 282) && !(FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A7D0);
 #endif
 
@@ -469,7 +469,7 @@ s32 func_00009B04(SuStateObj *arg0, u32 arg1) {
 }
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 201) && !(FW_VERSION >= 150 && FW_VERSION < 152)
+#if FW_VERSION >= 152 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A920);
 #endif
 
@@ -500,7 +500,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A984);
 
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 282) && !(FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A9D4);
 #endif
 
@@ -1372,7 +1372,7 @@ struct VAlloc_0000B37C {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_00021038::Class_00021038(s32 arg1, s32 arg2) {
     new ((char *) this + 4) Arr_0000E83C(VAlloc_0000E83C());
     ((void (*)(void *, const VAlloc_0000B37C &))func_0000B37C)((char *) this + 0x24, VAlloc_0000B37C());
@@ -1388,7 +1388,7 @@ Class_00021038::Class_00021038(s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_00021038C2Ev);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", _ZN14Class_00021038C1Ev);
@@ -2092,7 +2092,7 @@ struct SuAB4CIn { u8 pad[0x51]; u8 unk51; };
 struct SuAB4C { u8 pad[4]; SuAB4CIn *unk4; u8 pad8[0x20]; SuAB4CVec vec; u8 pad34[4]; s32 unk38; };
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 250) && !(FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000CB98);
 #endif
 

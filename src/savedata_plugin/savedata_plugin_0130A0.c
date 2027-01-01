@@ -149,7 +149,7 @@ Class_00022B58::~Class_00022B58() {
     func_00013604((SuArrM *)((s32) ((u8 *) this + 0x20)));
 }
 
-#if (FW_VERSION >= 150 && FW_VERSION < 282) && !(FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00012210);
 #endif
 
