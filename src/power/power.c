@@ -30,28 +30,73 @@ void func_000005D4(s32);
 void func_00000174(s32 isLowBattery);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/power", scePowerInit);
+#elif FW_VERSION >= 150
+s32 scePowerInit(void) {
+    ScePowerLeaf leaf;
+    u16 p0, p1;
+    s32 tachyonVoltage = -1;
+    s32 ddrVoltage = -1;
+
+    _scePowerSwInit();
+    _scePowerBatteryInit();
+    _scePowerFreqInit();
+    if (sceIdStorageLookup(4, 0, &leaf, sizeof(leaf)) < 0) {
+        g_Power.watchDog = 0;
+        g_Power.isWlanSuppressChargingEnabled = 0;
+        g_Power.backlightMaximumWlanActive = 0;
+        g_Power.ledOffTiming = 0;
+        p0 = 0x48;
+        p1 = 0xD8;
+#if FW_VERSION >= 152
+        func_00000D20(0xD8);
+#endif
+    } else {
+        g_Power.watchDog = leaf.watchDog & 0x7F;
+        g_Power.isWlanSuppressChargingEnabled = leaf.isWlanSuppressChargingEnabled;
+        g_Power.backlightMaximumWlanActive = leaf.backlightMaximumWlanActive;
+        g_Power.ledOffTiming = leaf.ledOffTiming;
+        p0 = leaf.forceSuspendCapacity;
+        p1 = leaf.lowBatteryCapacity;
+        if (leaf.tachyonVoltage < 0)
+            tachyonVoltage = (leaf.tachyonVoltage & 0x7F) << 8;
+        if (leaf.ddrVoltage < 0)
+            ddrVoltage = (leaf.ddrVoltage & 0x7F) << 8;
+    }
+    _scePowerBatterySetParam(p0, p1);
+    scePowerSetTachyonVoltage(tachyonVoltage, ddrVoltage);
+    g_Power.isLowBattery = sceSysconIsLowBattery();
+    if (g_Power.isLowBattery == 1)
+        g_Power.curPowerStateForCallbackArg |= 0x100;
+    if (sceSysconIsAcSupplied())
+        g_Power.curPowerStateForCallbackArg |= 0x1000;
+    _scePowerIdleInit();
+    sceSysconSetAcSupplyCallback(_scePowerAcSupplyCallback, 0);
+    sceSysconSetLowBatteryCallback(func_00000174, 0);
+    sceKernelRegisterSysEventHandler(&g_PowerSysEv);
+    return 0;
+}
 #elif FW_VERSION == 102 || FW_VERSION == 103
 s32 scePowerInit(void) {
-    u8 buf[0x200];
+    ScePowerLeaf leaf;
     u16 p0, p1;
 
     _scePowerSwInit();
     _scePowerBatteryInit();
-    if (sceIdStorageLookup(4, 0, buf, sizeof(buf)) < 0) {
+    if (sceIdStorageLookup(4, 0, &leaf, sizeof(leaf)) < 0) {
         g_Power.isWlanSuppressChargingEnabled = 0;
         g_Power.backlightMaximumWlanActive = 0;
         p0 = 0xD8;
         p1 = 0xD8;
     } else {
-        g_Power.isWlanSuppressChargingEnabled = buf[0x19];
-        g_Power.backlightMaximumWlanActive = buf[0x1E];
+        g_Power.isWlanSuppressChargingEnabled = leaf.isWlanSuppressChargingEnabled;
+        g_Power.backlightMaximumWlanActive = leaf.backlightMaximumWlanActive;
 #if FW_VERSION >= 103
-        g_Power.ledOffTiming = buf[0x1F];
+        g_Power.ledOffTiming = leaf.ledOffTiming;
 #endif
-        p0 = *(u16 *)&buf[0x1A];
-        p1 = *(u16 *)&buf[0x1C];
+        p0 = leaf.forceSuspendCapacity;
+        p1 = leaf.lowBatteryCapacity;
     }
     _scePowerBatterySetParam(p0, p1);
     _scePowerFreqInit();
@@ -68,16 +113,16 @@ s32 scePowerInit(void) {
 }
 #else
 s32 scePowerInit(void) {
-    u8 buf[0x200];
+    ScePowerLeaf leaf;
 
     _scePowerSwInit();
     _scePowerBatteryInit();
-    if (sceIdStorageLookup(4, 0, buf, sizeof(buf)) < 0) {
+    if (sceIdStorageLookup(4, 0, &leaf, sizeof(leaf)) < 0) {
         g_Power.isWlanSuppressChargingEnabled = 0;
         _scePowerBatterySetParam(0xD8, 0xD8);
     } else {
-        g_Power.isWlanSuppressChargingEnabled = buf[0x19];
-        _scePowerBatterySetParam(*(u16 *)&buf[0x1A], *(u16 *)&buf[0x1C]);
+        g_Power.isWlanSuppressChargingEnabled = leaf.isWlanSuppressChargingEnabled;
+        _scePowerBatterySetParam(leaf.forceSuspendCapacity, leaf.lowBatteryCapacity);
     }
     _scePowerFreqInit();
     _scePowerIdleInit();
@@ -965,7 +1010,6 @@ INCLUDE_ASM("nonmatchings/power", func_00000CF4);
 #endif
 
 #if FW_VERSION < 150
-#if FW_VERSION == 100
 void _scePowerResumePoint(ScePowerResumeInfo *arg);
 void sceSuspendForKernel_B2C9640B(s32) __attribute__((noreturn));
 s32 sceSuspendForKernel_67B59042(s32);
@@ -981,20 +1025,50 @@ s32 sceSysconWriteScratchPad(u32, void *, u32);
 s32 sceSysconReadClock(u32 *);
 s32 sceSysconPowerStandby(void);
 s32 sceSysconPowerSuspend(u32);
+s32 sceDisplayGetCurrentHcount(void);
+s32 sceDisplayIsVblank(void);
+s32 Kprintf(const char *, ...);
+#if FW_VERSION >= 103
+s32 sceSysconReadScratchPad(u32, void *, u32);
+s32 sceSysconCtrlLED(s32, s32);
+s32 sceKernelUtilsSha1Digest(const void *, u32, void *);
+u64 sceSysregGetFuseId(void);
+#endif
 
 s32 _scePowerSuspendOperation(s32 mode) {
     SceSysEventSuspendParam suspParam;
     SceSysEventResumeParam resParam;
+#if FW_VERSION >= 103
+    u8 key[8];
+    u32 digest[5];
+    u32 wakeupCond;
+#else
     u32 wakeupCond;
     void *resumePtr;
+#endif
     u32 pspClock;
     s32 queryRes;
     void *queryHdl;
     s32 phase1Res;
+#if FW_VERSION >= 102
+    SceSysEventHandler *phase1Hdl;
+    s32 busyCount;
+    s32 hcount;
+#else
     void *phase1Hdl;
+#endif
+#if FW_VERSION >= 103
+    u32 resumePtr;
+#endif
     s32 resPhase1Res;
     void *resPhase1Hdl;
     s32 intr;
+#if FW_VERSION >= 103
+    union {
+        u64 value;
+        u32 words[2];
+    } fuseId;
+#endif
     s32 ret;
     s32 i;
 
@@ -1005,6 +1079,16 @@ s32 _scePowerSuspendOperation(s32 mode) {
     wakeupCond = g_PowerSwitch.wakeupCondition;
     suspParam.pWakeupCond = &wakeupCond;
 
+#if FW_VERSION >= 103
+    if (mode == 0) {
+        suspParam.mode = 0;
+    } else if (mode == 1) {
+        suspParam.mode = 1;
+    } else {
+        suspParam.mode = 1;
+    }
+    sceSysconReadClock(&pspClock);
+#else
     if (mode == 0) {
         suspParam.mode = 0;
     } else {
@@ -1013,6 +1097,7 @@ s32 _scePowerSuspendOperation(s32 mode) {
         sceSysconWriteScratchPad(0xC, &resumePtr, 4);
         sceSysconReadClock(&pspClock);
     }
+#endif
 
     intr = sceKernelCpuSuspendIntr();
     queryHdl = NULL;
@@ -1024,25 +1109,85 @@ s32 _scePowerSuspendOperation(s32 mode) {
         return ret;
     }
     sceKernelSysEventDispatch(0xFF00, 0x102, "query", &suspParam, NULL, 0, NULL);
+#if FW_VERSION >= 103
     sceKernelCpuResumeIntr(intr);
 
+    for (i = 15; i >= 0; i--) {
+        sceKernelSysEventDispatch(0xFF00, 0x200 + i, "phase2", &suspParam, NULL, 0, NULL);
+    }
+    if (mode == 0) {
+        _scePowerNotifyCallback(0, 0x80000, 0);
+    } else {
+        _scePowerNotifyCallback(0, 0x10000, 0);
+    }
+    if (scePowerGetLedOffTiming() == 1) {
+        sceSysconCtrlLED(2, 0);
+    }
+#else
+#if FW_VERSION >= 102
+    if (mode == 0) {
+        _scePowerNotifyCallback(0, 0x80000, 0);
+    } else {
+        _scePowerNotifyCallback(0, 0x10000, 0);
+    }
+#endif
+    sceKernelCpuResumeIntr(intr);
+
+#if FW_VERSION >= 102
+    sceKernelSysEventDispatch(0xFF00, 0x200, "phase2", &suspParam, NULL, 0, NULL);
+#endif
+#endif
     func_000016D8((u16)scePowerGetForceSuspendCapacity());
 
     intr = sceKernelCpuSuspendIntr();
     sceKernelSysEventDispatch(0xFF00, 0x400, "phase1", &suspParam, NULL, 0, NULL);
+#if FW_VERSION >= 102
+    busyCount = 0;
+#endif
     while (1) {
         phase1Hdl = NULL;
         phase1Res = 0;
         sceKernelCpuResumeIntr(intr);
+#if FW_VERSION >= 102
+        sceKernelDelayThread(10000);
+#else
         sceKernelDelayThread(16000);
+#endif
         sceKernelSysEventDispatch(0xFF00, 0x401, "phase1", &suspParam, NULL, 0, NULL);
         intr = sceKernelCpuSuspendIntr();
         ret = sceKernelSysEventDispatch(0xFF00, 0x402, "phase1", &suspParam, &phase1Res, 1, &phase1Hdl);
+#if FW_VERSION >= 102
+        if (ret < 0) {
+            busyCount++;
+            if (busyCount == 500) {
+                busyCount = 0;
+                if (phase1Hdl != NULL) {
+                    Kprintf("%s Busy: 0x%08X, 0x%08X, %08X\n", phase1Hdl->name, ret, phase1Hdl, phase1Res);
+                }
+            }
+#if FW_VERSION >= 103
+        } else if (g_PowerSwitch.numPowerLocksKernel != 0) {
+#else
+        } else if (g_PowerSwitch.numPowerLocksKernel == 0) {
+#endif
+            busyCount++;
+            if (busyCount == 500) {
+                Kprintf("Kernel Power Lock\n");
+                busyCount = 0;
+            }
+#if FW_VERSION >= 103
+            ret = -1;
+#endif
+        }
+#endif
         if (ret >= 0) {
             break;
         }
     }
 
+#if FW_VERSION >= 102
+    hcount = sceDisplayGetCurrentHcount();
+#endif
     suspParam.suspendTime = sceKernelGetSystemTimeWide();
     sceKernelSysEventDispatch(0xFF00, 0x1000, "freeze", &suspParam, NULL, 0, NULL);
     if (mode == 0) {
@@ -1056,6 +1201,18 @@ s32 _scePowerSuspendOperation(s32 mode) {
     }
 
     sceKernelDcacheWritebackAll();
+#if FW_VERSION >= 103
+    /* the resume address is stored scrambled with a digest of the scratch pad key and the fuse id */
+    resumePtr = (u32)_scePowerResumePoint;
+    sceSysconReadScratchPad(0x10, key, sizeof(key));
+    sceKernelUtilsSha1Digest(key, sizeof(key), digest);
+    fuseId.value = sceSysregGetFuseId();
+    digest[0] ^= fuseId.words[0];
+    digest[1] ^= fuseId.words[1];
+    sceKernelUtilsSha1Digest(digest, 0x14, digest);
+    resumePtr ^= digest[0] ^ digest[1] ^ digest[2] ^ digest[3] ^ digest[4];
+    sceSysconWriteScratchPad(0xC, &resumePtr, sizeof(resumePtr));
+#endif
     g_Resume.pllOutSelect = sceSysregPllGetOutSelect();
     g_Resume.powerDownCounter = sceDdrGetPowerDownCounter();
     _scePowerFreqSuspend();
@@ -1064,6 +1221,9 @@ s32 _scePowerSuspendOperation(s32 mode) {
     __builtin_memcpy(g_Resume.hwResetVector, (void *)0xBFC00000, 0x1000);
 
     sceKernelDispatchSuspendHandlers(0);
+#if FW_VERSION >= 103
+    g_PowerSwitchV.powerLockForUserShouldForceWait = 0;
+#endif
 
     switch (mode) {
     case 0:
@@ -1107,9 +1267,22 @@ s32 _scePowerSuspendOperation(s32 mode) {
     }
 
     _scePowerFreqResume(1);
+#if FW_VERSION == 100
     sceKernelSysEventDispatch(0xFF0000, 0x40000, "melt", &resParam, NULL, 0, NULL);
     scePowerTick(0);
     sceKernelClearEventFlag(g_PowerSwitch.eventId, ~0x73);
+#else
+    sceKernelClearEventFlag(g_PowerSwitch.eventId, ~0x73);
+    _scePowerNotifyCallback(0x10000, 0x20000, 0);
+    scePowerTick(0);
+    while (!sceDisplayIsVblank()) {
+    }
+    while (sceDisplayIsVblank()) {
+    }
+    while (sceDisplayGetCurrentHcount() < hcount) {
+    }
+    sceKernelSysEventDispatch(0xFF0000, 0x40000, "melt", &resParam, NULL, 0, NULL);
+#endif
     sceKernelCpuResumeIntr(intr);
 
     func_000016D8((u16)scePowerGetLowBatteryCapacity());
@@ -1127,11 +1300,11 @@ s32 _scePowerSuspendOperation(s32 mode) {
     }
 
     sceKernelSysEventDispatch(0xFF0000, 0x400000, "completed", &resParam, NULL, 0, NULL);
+#if FW_VERSION >= 102
+    _scePowerNotifyCallback(0x20000, 0, 0x40000);
+#endif
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/power", _scePowerSuspendOperation);
-#endif
 #endif
 
 #if FW_VERSION >= 282

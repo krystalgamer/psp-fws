@@ -951,7 +951,16 @@ extern "C" void func_0000FE40(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000FE40);
+extern "C" void func_0000FE40(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
+    func_0000FC50(D_0003089C, 1);
+    float time = 200.0f;
+    vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
+
+    w->SetAnim(0x1000003, time, 0.0f, 4, v);
+    w->SetTimeout(0x378, time, func_0000FEF8, 0);
+    vsh::ShowButtonNavigation_Back(false);
+    vsh::SetButtonNavigationString_Back((const wchar_t *) D_0001A9D4.buf);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

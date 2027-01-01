@@ -1,6 +1,7 @@
 /* 1.5x object: SPK/bridge object, the one built with psp-gcc 1.6.1 in 1.50; own "umdman: " literal, last literal shared with the command object is in 53F0 */
 /* compiler[150]: 1.6.1 */
-/* -g (1.50-1.52): see umdman_0055F4.c, func_000055F4 needs it here too */
+/* -g (1.50-1.52): the same object has it at 1.00-1.03 (umdman_0055F4.c, where func_000055F4 is explained) and that
+   function shows the same unfilled jal delay slot here */
 /* cflags[150,151,152]: -O2 -frename-registers -g */
 /* cflags: -O2 -frename-registers */
 #include "common.h"

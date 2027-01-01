@@ -2143,7 +2143,8 @@ s32 func_0000097C(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_0000099C);
+void func_0000099C(void) {
+}
 
 s32 func_000009A4(void) {
     func_000034D4();

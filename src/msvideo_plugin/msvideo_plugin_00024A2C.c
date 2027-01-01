@@ -157,6 +157,9 @@ struct Obj24F04 {
     u8 pad58[0x188];
     Q_24F04 q;
     void Method_24F04(u32 cmd, Node50_24F04 *item);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    s32 Flush();
+#endif
 };
 extern "C" s32 func_00025244(struct Obj25244 *, struct Req25244 *);
 #endif
@@ -401,7 +404,16 @@ s32 func_000250DC(MsvQueOwner_18700 *a0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00024A2C", func_00027F04);
+/* drops everything that is queued (1.00 posts message 2 for it) */
+s32 Obj24F04::Flush() {
+    mtx.Lock();
+    head = 0;
+    tail = &head;
+    b51 = true;
+    q.Clear();
+    mtx.Unlock();
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 150
@@ -456,7 +468,16 @@ s32 func_0002515C_v100(void *arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00024A2C", func_0002738C);
+/* drops everything that is queued (1.00 posts message 2 for it) */
+s32 Obj24F04::Flush() {
+    mtx.Lock();
+    head = 0;
+    tail = &head;
+    b51 = true;
+    q.Clear();
+    mtx.Unlock();
+    return 0;
+}
 
 s32 func_000273E8(MsvWorkerC *arg0) {
     void *temp_s1;
