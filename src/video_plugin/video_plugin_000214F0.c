@@ -819,7 +819,7 @@ extern "C" void func_00023A04(s32 arg0, s32 arg1) {
 }
 
 extern "C" void func_00023A20(s32 arg0, s32 arg1) {
-    func_000206DC((char *)(arg0 - PAF_BASE_SIZE), (s32 *)arg1);
+    func_000206DC((Obj206DC *) (arg0 - PAF_BASE_SIZE), (s32 *)arg1);
 }
 
 extern "C" void func_00023A3C(s32 arg0, s32 arg1) {
@@ -4932,9 +4932,9 @@ extern "C" s32 func_000252B0(PsLL *l, s32 i) {
         func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = sceUmdvPlayListMark*]", &D_0004386C, 0x53, &D_00043890);
         r = 0;
     } else {
-    register PsLN *n __asm__("$2") = l->head; /* stand-in */
-    PsLN *p = n;
+    PsLN *n = l->head;
     c = n->next;
+    PsLN *p = n;
     if (i == 0) {
         v = n->v;
         delete n;

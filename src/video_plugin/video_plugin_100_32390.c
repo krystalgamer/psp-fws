@@ -2245,7 +2245,23 @@ void func_00028A14(s32 arg0) {
     D_00045B98 = arg0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00037A10);
+struct Node37A10 {
+    u8 pad0[0x18];
+    Node37A10 *next;
+};
+struct List37A10 {
+    u8 pad0[0x74];
+    Node37A10 *head;
+};
+
+extern "C" void func_00037A10(List37A10 *list) {
+    Node37A10 *node = list->head;
+    if (node != 0) {
+        do {
+            node = node->next;
+        } while (node != 0);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00037A30);
 

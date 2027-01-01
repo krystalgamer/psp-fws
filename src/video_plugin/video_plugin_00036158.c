@@ -300,13 +300,17 @@ void func_000362FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+struct Sink36328 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5();
+    virtual s32 v6();   /* +0x18 */
+};
+
 extern "C" s32 func_00036328(Class_00044F70 *a0) {
     Class_00044158 *p = &a0->m44;
     func_0002C600((VideoStateObj *)(p));
-    register s32 one __asm__("$2") = 1; /* stand-in */
-    register char *o __asm__("$5") = (char *)a0->m40; /* stand-in */
-    a0->m5D = one;
-    (*(void (**)(char *))(*(char **)o + 0x18))(o);
+    *(volatile bool *) &a0->m5D = true;
+    ((Sink36328 *) a0->m40)->v6();
     func_0002C61C((VideoStateObj *)(p));
     return 0;
 }
@@ -441,11 +445,27 @@ s32 func_0003664C(Class_00044F70 *a) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_0003A244);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_0003A2E4);
+struct Obj3A2E4 {
+    u8 pad0[0x63];
+    volatile bool unk63;
+};
+
+extern "C" s32 func_0003A2E4(Obj3A2E4 *obj, bool on) {
+    obj->unk63 = on;
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00038BE0);
+struct Obj38BE0 {
+    u8 pad0[0x80];
+    volatile bool unk80;
+};
+
+extern "C" s32 func_00038BE0(Obj38BE0 *obj, bool on) {
+    obj->unk80 = on;
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201

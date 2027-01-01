@@ -384,10 +384,7 @@ s32 func_000499EC(s32 arg0) {
     return arg0 + 0x10;
 }
 
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/music_plugin_00049000", func_000499F4);
-#endif
-
+#if FW_VERSION < 201
 extern "C" s32 func_0004B930(void *, void *);
 struct Obj499F4 {
     s32 unk0;
@@ -399,6 +396,11 @@ struct Obj499F4 {
     s32 unk24;
     s32 unk28;
 };
+#endif
+
+#if FW_VERSION >= 150
+INCLUDE_ASM("nonmatchings/music_plugin_00049000", func_000499F4);
+#endif
 #endif
 
 #if FW_VERSION < 150
