@@ -370,7 +370,7 @@ extern UmdManDiscInfo D_00019AC0;
 extern s32 D_00019B38;
 extern s32 D_00019B3C;
 extern s32 D_00019B40;
-extern s32 D_00019B44;
+extern s32 (*D_00019B44)(s32);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern s32 D_00019B48;
 #endif
@@ -1030,7 +1030,10 @@ s32 sceUmdExecStartStopUnitCmd(SceUmdDrive *drive, void *param);
 s32 sceUmdExecTestCmd(s32 cmd, SceUmdDrive *drive, u32 *param, void *buf);
 s32 sceUmdGetDriveStatus(void);
 s32 sceUmdManAbort(void);
-void sceUmdManCancelAlarm(s32 arg0);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_000001C8(void);
+#endif
+s32 sceUmdManCancelAlarm(s32 arg0);
 s32 sceUmdManDVDDriveStart(void);
 void sceUmdManDeleteStateManThread(void);
 s32 sceUmdManDriveStop(void);

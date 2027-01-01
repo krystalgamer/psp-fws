@@ -389,7 +389,7 @@
   "sceUmdExecTestCmd": "s32 sceUmdExecTestCmd(s32 cmd, SceUmdDrive *drive, u32 *param, void *buf);",
   "sceUmdGetDriveStatus": "s32 sceUmdGetDriveStatus(void);",
   "sceUmdManAbort": "s32 sceUmdManAbort(void);",
-  "sceUmdManCancelAlarm": "void sceUmdManCancelAlarm(s32 arg0);",
+  "sceUmdManCancelAlarm": "s32 sceUmdManCancelAlarm(s32 arg0);",
   "sceUmdManDVDDriveStart": "s32 sceUmdManDVDDriveStart(void);",
   "sceUmdManDeleteStateManThread": "void sceUmdManDeleteStateManThread(void);",
   "sceUmdManDriveStop": "s32 sceUmdManDriveStop(void);",
