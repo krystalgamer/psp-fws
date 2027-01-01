@@ -608,7 +608,7 @@ extern "C" void func_000129AC(void) {
 extern "C" s32 scePowerIsBatteryExist(void);
 extern bool D_0001DF40, D_0001DF41;
 /* show the state of the battery: no battery, charging, and its level */
-extern "C" void func_000129C8(void) {
+extern "C" void func_000129C8(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
     s32 exist = scePowerIsBatteryExist();
     if (exist < 0) {
         return;
@@ -661,7 +661,7 @@ extern "C" void func_000129C8(void) {
 extern "C" s32 scePowerIsBatteryExist(void);
 extern s32 D_0001E1EC, D_0001E1F0;
 /* show the state of the battery: no battery, charging, and its level */
-extern "C" void func_00012C18(void) {
+extern "C" void func_00012C18(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
     s32 exist = scePowerIsBatteryExist();
     if (exist < 0) {
         return;
@@ -871,7 +871,7 @@ INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002B584);
 
 #if FW_VERSION == 103
 /* follow the hold switch */
-extern "C" void func_00012E9C(void) {
+extern "C" void func_00012E9C(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
     VmCtrlData pad;
     sceCtrlPeekBufferPositive(&pad, 1);
     s32 hold = (pad.buttons >> 17) & 1;
@@ -894,7 +894,7 @@ extern "C" void func_00012E9C(void) {
 extern "C" s32 scePowerIsBatteryExist(void);
 extern s32 D_00020ED4, D_00020ED8;
 /* show the state of the battery: no battery, charging, and its level */
-extern "C" void func_00015488(void) {
+extern "C" void func_00015488(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
     s32 exist = scePowerIsBatteryExist();
     if (exist < 0) {
         return;
@@ -1052,7 +1052,7 @@ INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002B360);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 /* follow the hold switch */
-extern "C" void func_0001571C(void) {
+extern "C" void func_0001571C(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
     VmCtrlData pad;
     sceCtrlPeekBufferPositive(&pad, 1);
     s32 hold = (pad.buttons >> 17) & 1;
@@ -2554,7 +2554,111 @@ extern "C" void func_00015544(void *a, paf::PhEvent *ev) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_000155B8);
+#if FW_VERSION == 102
+extern const char D_0001BE3C[], D_0001BE44[], D_0001BE5C[], D_0001BE64[], D_0001BE70[], D_0001BE78[], D_0001BDEC[], D_0001BDF8[];
+extern paf::PhWidget *D_0001DF5C, *D_0001DF60, *D_0001DF64, *D_0001DF68, *D_0001DF6C, *D_0001DF70, *D_0001DF74, *D_0001DF78, *D_0001DF7C, *D_0001DF80, *D_0001DF84, *D_0001DF88;
+extern "C" s32 D_0001DF30;
+/* open the information bar: clock, battery, hold and memory stick icons */
+extern "C" void func_000155B8(void) {
+    if (D_0001A9EC == 0) {
+        D_000308BC->PageOpen(D_0002B240, 0, 0);
+        D_0001DF30 = 1;
+        D_0001DF5C = D_000308BC->FindWidget(D_0001BE3C);
+        D_0001DF60 = D_000308BC->FindWidget(D_0001BE44);
+        D_0001DF64 = D_000308BC->FindWidget(D_0002B4F8);
+        D_0001DF68 = D_000308BC->FindWidget(D_0001BE5C);
+        D_0001DF6C = D_000308BC->FindWidget(D_0001BE64);
+        D_0001DF70 = D_000308BC->FindWidget(D_0001BE70);
+        D_0001DF74 = D_000308BC->FindWidget(D_0001BE78);
+        D_0001DF5C->vfunc74(0x17, vec4(0.0f, 0.0f, 1.0f, 0.25f));
+        D_0001DF60->vfunc74(0x17, vec4(0.0f, 0.0f, 1.0f, 0.25f));
+        D_0001DF64->SetInterval(100, 1000.0f, func_00012430, 0);
+        D_0001DF64->SetCallBack(0x2000C, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_000129AC, 0);
+        func_00012430(D_0001DF64, 0, 0, 0);
+        D_0001DF5C->SetInterval(100, 1000.0f, func_000129C8, 0);
+        func_000129C8(D_0001DF5C, 0, 0, 0);
+        SetCameraFlags(D_0001DF68, false);
+        SetCameraFlags(D_0001DF6C, false);
+        SetCameraFlags(D_0001DF70, false);
+        SetCameraFlags(D_0001DF74, false);
+    } else {
+        D_0001DF30 = 0;
+    }
+    D_0001AA00 = 0;
+    D_000308BC->PageOpen(D_0002B484, 0, 0);
+    D_000308BC->PageRoot(D_0002B484)->SetCallBack(0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_00015544, 0);
+    D_0001DF78 = D_000308BC->FindWidget(D_0001BDEC);
+    if (D_0001DF78 != 0) {
+        SetCameraFlags(D_0001DF78, false);
+    }
+    D_0001DF7C = D_000308BC->FindWidget(D_0001BDF8);
+    if (D_0001DF7C != 0) {
+        SetCameraFlags(D_0001DF7C, false);
+    }
+    D_000308BC->PageOpen(D_0002B360, 0, 0);
+    paf::PhWidget *w = D_000308BC->FindWidget(D_0002B360);
+    if (w != 0) {
+        w->SetVisible(1, 0.0f);
+    }
+    D_0001DF80 = D_000308BC->FindWidget(D_0002B4B0);
+    D_0001DF84 = D_000308BC->FindWidget(D_0002B4C0);
+    D_0001DF88 = D_000308BC->FindWidget(D_0002B4D0);
+    func_00015364(9);
+    func_00020E2C(0, 0.0f);
+}
+#else
+extern const char D_0001BE3C[], D_0001BE44[], D_0001BE5C[], D_0001BE64[], D_0001BE70[], D_0001BE78[], D_0001BDEC[], D_0001BDF8[];
+extern paf::PhWidget *D_0001DF5C, *D_0001DF60, *D_0001DF64, *D_0001DF68, *D_0001DF6C, *D_0001DF70, *D_0001DF74, *D_0001DF78, *D_0001DF7C, *D_0001DF80, *D_0001DF84, *D_0001DF88;
+extern "C" s32 D_0001DF30;
+/* open the information bar: clock, battery, hold and memory stick icons */
+extern "C" void func_000155B8(void) {
+    if (D_0001A9EC == 0) {
+        D_000308BC->PageOpen(D_0002B240, 0, 0);
+        D_0001DF30 = 1;
+        D_0001DF5C = D_000308BC->FindWidget(D_0001BE3C);
+        D_0001DF60 = D_000308BC->FindWidget(D_0001BE44);
+        D_0001DF64 = D_000308BC->FindWidget(D_0002B4F8);
+        D_0001DF68 = D_000308BC->FindWidget(D_0001BE5C);
+        D_0001DF6C = D_000308BC->FindWidget(D_0001BE64);
+        D_0001DF70 = D_000308BC->FindWidget(D_0001BE70);
+        D_0001DF74 = D_000308BC->FindWidget(D_0001BE78);
+        D_0001DF5C->vfunc74(0x17, vec4(0.0f, 0.0f, 1.0f, 0.25f));
+        D_0001DF60->vfunc74(0x17, vec4(0.0f, 0.0f, 1.0f, 0.25f));
+        D_0001DF64->SetInterval(100, 1000.0f, func_00012430, 0);
+        D_0001DF64->SetCallBack(0x2000C, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_000129AC, 0);
+        func_00012430(D_0001DF64, 0, 0, 0);
+        D_0001DF5C->SetInterval(100, 1000.0f, func_00012C18, 0);
+        func_00012C18(D_0001DF5C, 0, 0, 0);
+        D_0001DF70->SetInterval(100, 1000.0f, func_00012E9C, 0);
+        func_00012E9C(D_0001DF70, 0, 0, 0);
+        SetCameraFlags(D_0001DF68, false);
+        SetCameraFlags(D_0001DF6C, false);
+    } else {
+        D_0001DF30 = 0;
+    }
+    D_0001AA00 = 0;
+    D_000308BC->PageOpen(D_0002B484, 0, 0);
+    D_000308BC->PageRoot(D_0002B484)->SetCallBack(0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_00015544, 0);
+    D_0001DF78 = D_000308BC->FindWidget(D_0001BDEC);
+    if (D_0001DF78 != 0) {
+        SetCameraFlags(D_0001DF78, false);
+    }
+    D_0001DF7C = D_000308BC->FindWidget(D_0001BDF8);
+    if (D_0001DF7C != 0) {
+        SetCameraFlags(D_0001DF7C, false);
+    }
+    D_000308BC->PageOpen(D_0002B360, 0, 0);
+    paf::PhWidget *w = D_000308BC->FindWidget(D_0002B360);
+    if (w != 0) {
+        w->SetVisible(1, 0.0f);
+    }
+    D_0001DF80 = D_000308BC->FindWidget(D_0002B4B0);
+    D_0001DF84 = D_000308BC->FindWidget(D_0002B4C0);
+    D_0001DF88 = D_000308BC->FindWidget(D_0002B4D0);
+    func_00015364(9);
+    func_00020E2C(0, 0.0f);
+}
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2586,7 +2690,58 @@ extern "C" void func_00018158(void *a, VmEv18158 *ev) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_000181D8);
+extern const char D_0001ED54[], D_0001ED5C[], D_0001ED74[], D_0001ED7C[], D_0001ED88[], D_0001ED90[], D_0001ED04[], D_0001ED10[];
+extern paf::PhWidget *D_00020EFC, *D_00020F00, *D_00020F04, *D_00020F08, *D_00020F0C, *D_00020F10, *D_00020F14, *D_00020F18, *D_00020F1C, *D_00020F20, *D_00020F24, *D_00020F28;
+extern "C" s32 D_00020EC4;
+/* open the information bar: clock, battery, hold and memory stick icons */
+extern "C" void func_000181D8(void) {
+    if (D_0001A9EC == 0) {
+        D_000308BC->PageOpen(D_0002B240, 0, 0);
+        D_00020EC4 = 1;
+        D_00020EFC = D_000308BC->FindWidget(D_0001ED54);
+        D_00020F00 = D_000308BC->FindWidget(D_0001ED5C);
+        D_00020F04 = D_000308BC->FindWidget(D_0002B4F8);
+        D_00020F08 = D_000308BC->FindWidget(D_0001ED74);
+        D_00020F0C = D_000308BC->FindWidget(D_0001ED7C);
+        D_00020F10 = D_000308BC->FindWidget(D_0001ED88);
+        D_00020F14 = D_000308BC->FindWidget(D_0001ED90);
+        D_00020EFC->vfunc74(0x17, vec4(0.0f, 0.0f, 1.0f, 0.25f));
+        D_00020F00->vfunc74(0x17, vec4(0.0f, 0.0f, 1.0f, 0.25f));
+        D_00020F04->SetInterval(100, 1000.0f, func_00014EF0, 0);
+        D_00020F04->SetCallBack(0x2000C, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_0001546C, 0);
+        func_00014EF0(D_00020F04, 0, 0, 0);
+        D_00020EFC->SetInterval(100, 1000.0f, func_00015488, 0);
+        func_00015488(D_00020EFC, 0, 0, 0);
+        D_00020F10->SetInterval(100, 1000.0f, func_0001571C, 0);
+        func_0001571C(D_00020F10, 0, 0, 0);
+        SetCameraFlags(D_00020F08, false);
+        SetCameraFlags(D_00020F0C, false);
+    } else {
+        D_00020EC4 = 0;
+    }
+    D_0001AA00 = 0;
+    D_000308BC->PageOpen(D_0002B484, 0, 0);
+    D_000308BC->PageRoot(D_0002B484)->SetCallBack(0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_00018158, 0);
+    D_00020F18 = D_000308BC->FindWidget(D_0001ED04);
+    if (D_00020F18 != 0) {
+        SetCameraFlags(D_00020F18, false);
+    }
+    D_00020F1C = D_000308BC->FindWidget(D_0001ED10);
+    if (D_00020F1C != 0) {
+        SetCameraFlags(D_00020F1C, false);
+    }
+    D_000308BC->PageOpen(D_0002B360, 0, 0);
+    paf::PhWidget *w = D_000308BC->FindWidget(D_0002B360);
+    if (w != 0) {
+        w->SetVisible(1, 0.0f);
+    }
+    D_00020F20 = D_000308BC->FindWidget(D_0002B4B0);
+    D_00020F24 = D_000308BC->FindWidget(D_0002B4C0);
+    D_00020F28 = D_000308BC->FindWidget(D_0002B4D0);
+    func_00017BC4(paf::Framework::Instance()->language);
+    func_00017F64(9);
+    func_00020E2C(D_00020EFB, 0.0f);
+}
 #endif
 
 #if FW_VERSION < 201

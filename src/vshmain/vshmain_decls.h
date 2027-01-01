@@ -1361,7 +1361,11 @@ typedef struct VmThemeJob {
     s32 unkC;
 } VmThemeJob;
 
+#if FW_VERSION == 100
 typedef s32 (*VmUmdInfoFunc)(s32 *a, s32 *b);
+#else
+typedef s32 (*VmUmdInfoFunc)(s32 media, s32 *usable);
+#endif
 
 /* theme mode and its variant (1-12: the month); names inferred */
 typedef enum VmThemeId {
@@ -1570,6 +1574,8 @@ public:
     ContentInfo(int type, paf::PhWidget *page, paf::PhWidget *icon);
     void SetTexture(const paf::SurfaceRCPtr<paf::Surface> &tex, int kind);
     void Hide(float time, float delay);
+    void Full(float time, float delay);
+    void Half(float time, float delay);
     ~ContentInfo();
 #endif
 };
@@ -1641,6 +1647,23 @@ typedef struct VmIface2BC4 {
 static inline paf::PhXmBar *&ColAt(paf::PhXmBar **c, s32 i) {
     return c[i];
 }
+
+/* the bar, seen through the vtable slot +0xB8 (open the focused column) */
+struct XmBarFC30 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v44(); virtual void v45();
+    virtual s32 vfuncB8(s32, s32);
+};
 
 /* the main object's unkC0 (1.00): three textures and two micon resources (ctor func_0000E30C) */
 struct VmMainC0 {
@@ -2844,7 +2867,7 @@ extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-b
 void func_0000155C(void);
 extern M2C_UNK func_0000436C;
 void func_00007E94(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *);
 #else
 extern M2C_UNK func_0000FC30;
@@ -3911,6 +3934,8 @@ void sceVshCommonGui_4016357A(void *p, f32 a, f32 b);
 void sceVshCommonGui_57F57F40(VmMainContent *c);
 #endif
 void sceVshCommonGui_61A1FA3A(void *p, f32 a, f32 b);
+void sceVshCommonGui_F4FD56D2(void *p, f32 a, f32 b);
+void sceVshCommonGui_16DA723A(void *p, f32 a, f32 b);
 s32 sceVshCommonGui_68778E5A(void);
 s32 sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, const char *plane, s32 flags, const char *list, s32 e);
 s32 sceVshCommonUtil_0F553311(VmSfo *sfo);

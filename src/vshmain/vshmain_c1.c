@@ -150,16 +150,6 @@ extern "C" void func_0000717C(void) {
 }
 #endif
 
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001790C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017910);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D5A4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D5A8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D5AC);
-
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D5B0);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D5B4);
@@ -292,7 +282,76 @@ extern "C" void func_000072A4(s32 kind, s32 code) {
     vsh::ShowButtonNavigation_Back(true);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007480);
+extern "C" void func_0000A71C(s32);
+extern "C" const char D_0001D65C[]; /* "page_content_info_fg" */
+/* timer of the bar: run the requests that piled up in unk2C */
+extern "C" void func_00007480(paf::PhWidget *, paf::PhTimer *, int, void *) {
+    if (D_0003089C->unk2C & 0x10) {
+        func_0000A71C(0xC);
+        paf::PhXmBar *bar = D_0003089C->xmbar;
+        float time = 200.0f;
+        bar->SetTopAlpha(1.0f, time, 0.0f);
+        if (D_0003089C->unk70 != 0) {
+            sceVshCommonGui_F4FD56D2(D_0003089C->unk70, time, 0.0f);
+        }
+        if (vsh::OptionMenu::IsOpen()) {
+            vsh::OptionMenu::Show();
+        } else {
+            ((paf::PhXmList *) ColAt(D_0003089C->xmbar->columns, D_0003089C->xmbar->curList))->BlinkStart(80.0f);
+        }
+        D_0003089C->unk2C &= ~0x10;
+    }
+    if (D_0003089C->unk2C & 1) {
+        func_0000FC8C(D_0003089C);
+        func_0001228C(D_0003089C, 0);
+        D_0003089C->unk2C &= ~1;
+    }
+    if (D_0003089C->unk2C & 0x100) {
+        func_0000FC8C(D_0003089C);
+        D_0003089C->unk2C &= ~0x100;
+    }
+    if (D_0003089C->unk2C & 2) {
+        func_0000FD84(D_0003089C);
+        func_0001228C(D_0003089C, 0);
+        D_0003089C->unk2C &= ~2;
+    }
+    if (D_0003089C->unk2C & 4) {
+        func_0000A71C(0xE);
+        if (D_0003089C->unk70 != 0) {
+            sceVshCommonGui_16DA723A(D_0003089C->unk70, 200.0f, 0.0f);
+        }
+        if (vsh::OptionMenu::IsOpen()) {
+            vsh::OptionMenu::SetAlpha(0.1f);
+        } else {
+            ((paf::PhXmList *) ColAt(D_0003089C->xmbar->columns, D_0003089C->xmbar->curList))->BlinkEnd(10.0f);
+        }
+        D_0003089C->unk2C &= ~4;
+    }
+    if (D_0003089C->unk2C & 0x20) {
+        void *page = D_00020E80->unk1C8;
+        if (page != 0) {
+            if (page == (void *) D_00020E80->GetPage(D_0001D65C)) {
+                page = (void *) D_00020E80->GetPage(D_00029DC0);
+            }
+            D_00020E80->PageActivate(page);
+            if (page == (void *) D_00020E80->GetPage(D_00029DC0)) {
+                ((XmBarFC30 *) D_0003089C->xmbar)->vfuncB8(0, 0);
+            }
+            if (vsh::OptionMenu::IsOpen()) {
+                vsh::OptionMenu::Show();
+            } else {
+                func_0000A71C(0);
+            }
+        } else {
+            ((XmBarFC30 *) D_0003089C->xmbar)->vfuncB8(0, 0);
+        }
+        D_0003089C->unk2C &= ~0x20;
+    }
+    if (D_0003089C->unk2C & 0x200) {
+        D_0003089C->xmbar->KillTimerCB(0x6F);
+        func_00013080(0);
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -374,10 +433,6 @@ extern "C" void func_0000698C(void) {
         func_0000840C(12);
     }
 }
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001790C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017910);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A608);
 
@@ -513,7 +568,77 @@ extern "C" void func_00006A70(s32 kind, s32 code) {
     vsh::ShowButtonNavigation_Back(true);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00006C54);
+extern const char D_0001A7B4[]; /* "page_topmenu" */
+extern "C" void func_0000DE40(Unk_D_0003089C *);
+extern "C" void func_0000DEC8(Unk_D_0003089C *);
+extern "C" void func_0000840C(s32);
+/* timer of the bar: run the requests that piled up in unk2C */
+extern "C" void func_00006C54(paf::PhWidget *, paf::PhTimer *, int, void *) {
+    if (D_0003089C->unk2C & 0x10) {
+        func_0000840C(0xC);
+        paf::PhXmBar *bar = D_0003089C->xmbar;
+        float time = 200.0f;
+        bar->SetTopAlpha(1.0f, time, 0.0f);
+        if (D_0003089C->unk70 != 0) {
+            D_0003089C->unk70->Full(time, 0.0f);
+        }
+        if (vsh::OptionMenu::IsOpen()) {
+            vsh::OptionMenu::SetAlpha(1.0f);
+        }
+        D_0003089C->unk2C &= ~0x10;
+    }
+    if (D_0003089C->unk2C & 1) {
+        func_0000DE40(D_0003089C);
+        func_0000FC50(D_0003089C, 0);
+        D_0003089C->unk2C &= ~1;
+    }
+    if (D_0003089C->unk2C & 0x100) {
+        func_0000DE40(D_0003089C);
+        D_0003089C->unk2C &= ~0x100;
+    }
+    if (D_0003089C->unk2C & 2) {
+        func_0000DEC8(D_0003089C);
+        func_0000FC50(D_0003089C, 0);
+        D_0003089C->unk2C &= ~2;
+    }
+    if (D_0003089C->unk2C & 4) {
+        func_0000840C(0xE);
+        if (D_0003089C->unk70 != 0) {
+            D_0003089C->unk70->Half(200.0f, 0.0f);
+        }
+        if (vsh::OptionMenu::IsOpen()) {
+            vsh::OptionMenu::Hide();
+        }
+        D_0003089C->unk2C &= ~4;
+    }
+    if (D_0003089C->unk2C & 0x20) {
+        void *page = D_0001A9C0->unk1C8;
+        if (page != 0) {
+            D_0001A9C0->PageActivate(page);
+            if (page == (void *) D_0001A9C0->GetPage(D_0001A7B4)) {
+                ((XmBarFC30 *) D_0003089C->xmbar)->vfuncB8(0, 0);
+            }
+            if (vsh::OptionMenu::IsOpen()) {
+                vsh::OptionMenu::Show();
+            } else {
+                func_0000840C(0);
+            }
+        } else {
+            ((XmBarFC30 *) D_0003089C->xmbar)->vfuncB8(0, 0);
+        }
+        D_0003089C->unk2C &= ~0x20;
+    }
+    if (D_0003089C->unk2C & 0x200) {
+        D_0003089C->xmbar->KillTimerCB(0x6F);
+        func_00013080(0);
+    }
+    if ((D_0003089C->unk2C & 0xC0) == 0xC0) {
+        D_0001A9C0->PageActivate(D_0001A7B4);
+        D_0003089C->unk2C |= 0x30;
+        D_0003089C->unk2C &= ~0x40;
+        D_0003089C->unk2C &= ~0x80;
+    }
+}
 #endif
 
 #if FW_VERSION == 102
@@ -571,7 +696,67 @@ extern "C" void func_00006A70(s32 kind, s32 code) {
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A7B4);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00006C4C);
+extern const char D_0001A7B4[]; /* "page_topmenu" */
+extern "C" void func_0000DE40(Unk_D_0003089C *);
+extern "C" void func_0000DEC8(Unk_D_0003089C *);
+extern "C" void func_0000840C(s32);
+/* timer of the bar: run the requests that piled up in unk2C */
+extern "C" void func_00006C4C(paf::PhWidget *, paf::PhTimer *, int, void *) {
+    if (D_0003089C->unk2C & 0x10) {
+        func_0000840C(0xC);
+        paf::PhXmBar *bar = D_0003089C->xmbar;
+        float time = 200.0f;
+        bar->SetTopAlpha(1.0f, time, 0.0f);
+        if (D_0003089C->unk70 != 0) {
+            D_0003089C->unk70->Full(time, 0.0f);
+        }
+        if (vsh::OptionMenu::IsOpen()) {
+            vsh::OptionMenu::SetAlpha(1.0f);
+        }
+        D_0003089C->unk2C &= ~0x10;
+    }
+    if (D_0003089C->unk2C & 1) {
+        func_0000DE40(D_0003089C);
+        func_0000FC50(D_0003089C, 0);
+        D_0003089C->unk2C &= ~1;
+    }
+    /* never true: bit 0 was cleared above (1.03: bit 8) */
+    if (D_0003089C->unk2C & 1) {
+        func_0000DE40(D_0003089C);
+        D_0003089C->unk2C &= ~1;
+    }
+    if (D_0003089C->unk2C & 2) {
+        func_0000DEC8(D_0003089C);
+        func_0000FC50(D_0003089C, 0);
+        D_0003089C->unk2C &= ~2;
+    }
+    if (D_0003089C->unk2C & 4) {
+        func_0000840C(0xE);
+        if (D_0003089C->unk70 != 0) {
+            D_0003089C->unk70->Half(200.0f, 0.0f);
+        }
+        if (vsh::OptionMenu::IsOpen()) {
+            vsh::OptionMenu::Hide();
+        }
+        D_0003089C->unk2C &= ~4;
+    }
+    if (D_0003089C->unk2C & 0x20) {
+        void *page = D_0001A9C0->unk1C8;
+        if (page != 0) {
+            D_0001A9C0->PageActivate(page);
+            if (vsh::OptionMenu::IsOpen()) {
+                vsh::OptionMenu::Show();
+            }
+        } else {
+            ((XmBarFC30 *) D_0003089C->xmbar)->vfuncB8(0, 0);
+        }
+        D_0003089C->unk2C &= ~0x20;
+    }
+    if ((D_0003089C->unk2C & 0xC0) == 0xC0) {
+        D_0001A9C0->PageActivate(D_0001A7B4);
+        D_0003089C->unk2C = 0x20;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -647,21 +832,6 @@ void func_0000FBA8(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
 #endif
 
 #if FW_VERSION < 201
-struct XmBarFC30 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual void v44(); virtual void v45();
-    virtual s32 vfuncB8(s32, s32);
-};
 static inline bool VmPlaying_fc30(VmMainContent *c) {
     if (c->micon != NULL) {
         return c->micon->IsPlaying(0);
@@ -702,7 +872,134 @@ void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000FC30);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" const float D_0001D5B0, D_0001D5B4; /* ?, 1000.0f */
+extern "C" void func_0000FEB8(Unk_D_0003089C *, s32);
+extern "C" void func_0000A71C(s32);
+extern "C" void func_00007480(paf::PhWidget *, paf::PhTimer *, int, void *);
+extern "C" void func_00009D4C(paf::PhWidget *, paf::PhTimer *, int, void *);
+extern "C" void func_0000DE90(Unk_D_0003089C *);
+extern "C" void func_0000EB60(Unk_D_0003089C *);
+extern "C" s32 func_0000A1AC(s32);
+/* the bar became active: start the pending jobs, focus the item of a game on a disc or memory stick */
+void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
+    if (D_0003089C->unk56 && !D_0003089C->unk54) {
+        paf::PhXmBar *bar = D_0003089C->xmbar;
+        bar->SetInterval(0x78, D_0001D5B0, func_00007480, bar);
+    }
+    *(bool *) &D_0003089C->unk54 = true;
+    if (!D_0003089C->unk55) {
+        ((XmBarFC30 *) D_0003089C->xmbar)->vfuncB8(0, 0);
+    }
+#if FW_VERSION == 152
+    func_0000FEB8(D_0003089C, 9);
+#else
+    func_0000FEB8(D_0003089C, 8);
+#endif
+    if (D_0003089C->unk56 && !D_0003089C->unk55) {
+        func_0000A71C(0xC);
+        func_0000A71C(0);
+    }
+    if (func_00015B4C(D_0003089C) != 0 && D_0003089C->unkB8->unk58() != 0 && D_0003089C->unk56 && !D_0003089C->unk55) {
+        if (!VmPlaying_fc30(D_0003089C->unk70)) {
+            D_0003089C->xmbar->SetTimeout(0x6F, D_0001D5B4, func_00009D4C, 0);
+        }
+    }
+    if (*(u8 *) &D_0003089C->disc == 1) {
+        func_0000DE90(D_0003089C);
+    }
+    if (*(u8 *) &D_0003089C->unk74 == 1) {
+        func_0000EB60(D_0003089C);
+    }
+    if ((D_0003089C->unk4C == 0xD) | (D_0003089C->unk4C == 3) || D_0003089C->unk4C == 4) {
+        func_0000A1AC(2);
+    }
+}
+#else
+#if FW_VERSION == 103
+extern "C" const float D_0001A608, D_0001A60C; /* ?, 1000.0f */
+extern "C" void func_0000DFC0(Unk_D_0003089C *, s32);
+extern "C" void func_0000840C(s32);
+extern "C" void func_00006C54(paf::PhWidget *, paf::PhTimer *, int, void *);
+extern "C" void func_000093E8(paf::PhWidget *, paf::PhTimer *, int, void *);
+extern "C" void func_0000CDE0(Unk_D_0003089C *);
+extern "C" void func_0000CFF0(Unk_D_0003089C *);
+extern "C" s32 func_00009778(s32);
+/* the bar became active: start the pending jobs, focus the item of a game on a disc or memory stick */
+void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
+    if (D_0003089C->unk102_68 && !D_0003089C->unk54) {
+        paf::PhXmBar *bar = D_0003089C->xmbar;
+        bar->SetInterval(0x78, D_0001A608, func_00006C54, bar);
+    }
+    *(bool *) &D_0003089C->unk54 = true;
+    if (!D_0003089C->unk55) {
+        ((XmBarFC30 *) D_0003089C->xmbar)->vfuncB8(0, 0);
+    }
+    func_0000DFC0(D_0003089C, 8);
+    if (D_0003089C->unk102_68 && !D_0003089C->unk55) {
+        func_0000840C(0xC);
+        func_0000840C(0);
+    }
+    if (func_00015B4C(D_0003089C) != 0 && D_0003089C->unkB8->unk58() != 0 && D_0003089C->unk102_68 && !D_0003089C->unk55) {
+        if (!VmPlaying_fc30(D_0003089C->unk70)) {
+            D_0003089C->xmbar->SetTimeout(0x6F, D_0001A60C, func_000093E8, 0);
+        }
+    }
+    if (*(u8 *) &D_0003089C->disc == 1) {
+        func_0000CDE0(D_0003089C);
+    }
+    if (*(u8 *) &D_0003089C->unk74 == 1) {
+        func_0000CFF0(D_0003089C);
+    }
+    if ((D_0003089C->unk4C == 0xD) | (D_0003089C->unk4C == 3) || D_0003089C->unk4C == 4) {
+        func_00009778(2);
+    }
+}
+#else
+extern const char D_0001A6C4[]; /* "%s %d\n" */
+extern "C" const float D_0001A608, D_0001A60C; /* ?, 1000.0f */
+extern "C" void func_0000DFC0(Unk_D_0003089C *, s32);
+extern "C" void func_0000840C(s32);
+extern "C" void func_00006C4C(paf::PhWidget *, paf::PhTimer *, int, void *);
+extern "C" void func_00007AE4(paf::PhWidget *, paf::PhTimer *, int, void *);
+extern "C" void func_0000CC6C(Unk_D_0003089C *);
+extern "C" void func_0000CFF0(Unk_D_0003089C *);
+extern "C" s32 func_00009778(s32);
+/* the bar became active: start the pending jobs, focus the item of a game on a disc or memory stick */
+void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
+    static const char function[] = "OnXmbActivate"; /* __FUNCTION__ of the original */
+    if (D_0003089C->unk102_68 && !D_0003089C->unk54) {
+        paf::PhXmBar *bar = D_0003089C->xmbar;
+        bar->SetInterval(0x78, D_0001A608, func_00006C4C, bar);
+    }
+    *(bool *) &D_0003089C->unk54 = true;
+    sce_paf_private_printf("##################Top Activate!! %d###############\n", D_0003089C->unk24);
+    if (!D_0003089C->unk55) {
+        ((XmBarFC30 *) D_0003089C->xmbar)->vfuncB8(0, 0);
+    }
+    func_0000DFC0(D_0003089C, 8);
+    if (D_0003089C->unk102_68 && !D_0003089C->unk55) {
+        func_0000840C(0xC);
+        func_0000840C(0);
+    }
+    if (func_00015B4C(D_0003089C) != 0 && D_0003089C->unk102_68 && !D_0003089C->unk55) {
+        sce_paf_private_printf(D_0001A6C4, function, 0x1E0);
+        if (!VmPlaying_fc30(D_0003089C->unk70)) {
+            D_0003089C->xmbar->SetTimeout(0x6F, D_0001A60C, func_00007AE4, 0);
+        }
+    }
+    if (*(u8 *) &D_0003089C->disc == 1) {
+        func_0000CC6C(D_0003089C);
+    }
+    if (*(u8 *) &D_0003089C->unk74 == 1) {
+        func_0000CFF0(D_0003089C);
+    }
+    if ((D_0003089C->unk4C == 0xD) | (D_0003089C->unk4C == 3) || D_0003089C->unk4C == 4) {
+        func_00009778(2);
+    }
+}
+#endif
+#endif
 #endif
 
 #if FW_VERSION == 102
@@ -2347,7 +2644,60 @@ extern "C" void func_00008FE4(paf::PhEvent *ev) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_000090B0);
+extern "C" s32 func_0000DFEC(Unk_D_0003089C *, s32);
+extern "C" void func_0000F664(Unk_D_0003089C *m);
+extern "C" s32 func_0000F7C0(Unk_D_0003089C *m, s32 slot, s32 maxSize);
+extern "C" s32 func_0000FC08(Unk_D_0003089C *m, s32 slot);
+extern "C" s32 func_000090B0(s32 arg0, s32 job) {
+    func_0000E204(D_0003089C, 1);
+    if (Job_isCanceled(job)) {
+        return 0;
+    }
+    s32 rem = 0x7D000;
+    func_0000F664(D_0003089C);
+    if (!func_0000C9CC(D_0003089C, 4)) {
+        if (func_0000F7C0(D_0003089C, 4, rem)) {
+            func_0000DFEC(D_0003089C, 4);
+        }
+    }
+    if (Job_isCanceled(job)) {
+        return 0;
+    }
+    rem -= func_0000FC08(D_0003089C, 4);
+    if (!func_0000C9CC(D_0003089C, 5)) {
+        if (func_0000F7C0(D_0003089C, 5, rem)) {
+            func_0000DFEC(D_0003089C, 5);
+        }
+    }
+    if (Job_isCanceled(job)) {
+        return 0;
+    }
+    if (!func_0000C9CC(D_0003089C, 2)) {
+        if (D_0003089C->unkC0->unk24.ptr != 0) {
+            func_0000DFEC(D_0003089C, 2);
+        } else if (func_0000F7C0(D_0003089C, 2, 0xFA000)) {
+            func_0000DFEC(D_0003089C, 2);
+        }
+    }
+    if (Job_isCanceled(job)) {
+        return 0;
+    }
+    if (!func_0000C9CC(D_0003089C, 1)) {
+        if (func_0000F7C0(D_0003089C, 1, 0xFA000)) {
+            func_0000DFEC(D_0003089C, 1);
+        }
+    }
+    if (Job_isCanceled(job)) {
+        return 0;
+    }
+    if (!func_0000C9CC(D_0003089C, 0)) {
+        if (func_0000F7C0(D_0003089C, 0, 0xFA000)) {
+            func_0000DFEC(D_0003089C, 0);
+        }
+    }
+    Job_isCanceled(job);
+    return 0;
+}
 
 extern "C" void func_0000CAFC(Unk_D_0003089C *m);
 extern "C" void func_00013170(s32);
@@ -2451,7 +2801,60 @@ extern "C" void func_00008F14(paf::PhEvent *ev) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_000090B0);
+extern "C" s32 func_0000DFEC(Unk_D_0003089C *, s32);
+extern "C" void func_0000F664(Unk_D_0003089C *m);
+extern "C" s32 func_0000F7C0(Unk_D_0003089C *m, s32 slot, s32 maxSize);
+extern "C" s32 func_0000FC08(Unk_D_0003089C *m, s32 slot);
+extern "C" s32 func_000090B0(s32 arg0, s32 job) {
+    func_0000E204(D_0003089C, 1);
+    if (Job_isCanceled(job)) {
+        return 0;
+    }
+    s32 rem = 0x7D000;
+    func_0000F664(D_0003089C);
+    if (!func_0000C9CC(D_0003089C, 4)) {
+        if (func_0000F7C0(D_0003089C, 4, rem)) {
+            func_0000DFEC(D_0003089C, 4);
+        }
+    }
+    if (Job_isCanceled(job)) {
+        return 0;
+    }
+    rem -= func_0000FC08(D_0003089C, 4);
+    if (!func_0000C9CC(D_0003089C, 5)) {
+        if (func_0000F7C0(D_0003089C, 5, rem)) {
+            func_0000DFEC(D_0003089C, 5);
+        }
+    }
+    if (Job_isCanceled(job)) {
+        return 0;
+    }
+    if (!func_0000C9CC(D_0003089C, 2)) {
+        if (D_0003089C->unkC0->unk24.ptr != 0) {
+            func_0000DFEC(D_0003089C, 2);
+        } else if (func_0000F7C0(D_0003089C, 2, 0xFA000)) {
+            func_0000DFEC(D_0003089C, 2);
+        }
+    }
+    if (Job_isCanceled(job)) {
+        return 0;
+    }
+    if (!func_0000C9CC(D_0003089C, 1)) {
+        if (func_0000F7C0(D_0003089C, 1, 0xFA000)) {
+            func_0000DFEC(D_0003089C, 1);
+        }
+    }
+    if (Job_isCanceled(job)) {
+        return 0;
+    }
+    if (!func_0000C9CC(D_0003089C, 0)) {
+        if (func_0000F7C0(D_0003089C, 0, 0xFA000)) {
+            func_0000DFEC(D_0003089C, 0);
+        }
+    }
+    Job_isCanceled(job);
+    return 0;
+}
 
 extern "C" void func_0000CAFC(Unk_D_0003089C *m);
 extern "C" void func_00013170(s32);
@@ -2716,7 +3119,39 @@ void func_00007CDC(s32 id) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007CDC);
+extern "C" s32 func_000090B0(s32 arg0, s32 job);
+void func_00007CDC(s32 id) {
+    Unk_D_0003089C *m;
+
+    if (id < 0 || id >= 4) {
+        return;
+    }
+    func_00013080(id);
+    m = D_0003089C;
+    if (m->slots[id].unk0 == 0) {
+        switch (id) {
+        case 0:
+            sce_paf_private_printf("JobStart TM_JOB_DECODE_RESOURCE\n");
+            D_0003089C->slots[0].unk0 = Job_Start(0, func_000090B0, 0, -1, -1, func_000092A8);
+            break;
+        case 1:
+            sce_paf_private_printf("JobStart TM_JOB_UMD_DETECT\n");
+            D_0003089C->slots[1].unk0 = Job_Start(0, func_00009348, 0, -1, -1, func_000093F8);
+            break;
+        case 2:
+            sce_paf_private_printf("JobStart TM_JOB_MS_DETECT\n");
+            D_0003089C->slots[2].unk0 = Job_Start(0, func_00007BE0, 0, -1, -1, func_00012C4C);
+            break;
+        case 3:
+            sce_paf_private_printf("JobStart TM_JOB_SET_MS_STRING\n");
+            D_0003089C->slots[3].unk0 = Job_Start(0, func_00007BE0, 0, -1, -1, func_00012C84);
+            break;
+        default:
+            return;
+        }
+    }
+    D_0003089C->slotCount++;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -3612,7 +4047,252 @@ INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A3E4);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A3F4);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000A1AC);
+#if FW_VERSION == 151
+extern "C" const float D_00029BF8, D_00029C34, D_00029C38; /* 16.66f, 200.0f, 1.0f */
+extern "C" s32 func_00004378(void);
+extern "C" void func_00007480(paf::PhWidget *, paf::PhTimer *, int, void *);
+extern "C" void func_0000FA78(Unk_D_0003089C *m, s32 err, s32);
+extern "C" void sceVshCommonGui_614630E6(paf::View *view, const char *page, const char *plane, s32 flag, const char *list, s32, s32);
+/* run the selected entry; the kinds from 6 on open the information page */
+extern "C" s32 func_0000A1AC(s32 kind) {
+    switch (kind) {
+    case 2: {
+        if (!D_0003089C->unk54) {
+            paf::PhXmBar *bar = D_0003089C->xmbar;
+            bar->SetInterval(0x78, D_00029BF8, func_00007480, bar);
+        }
+        Unk_D_0003089C *m = D_0003089C;
+        m->unk54 = 1;
+        m->unk50 = 1;
+        func_00011DE4((VshMainVer152 *) m);
+        if (!D_0003089C->unk57) {
+            func_00007CDC(3);
+            D_00020E80->PageActivate(D_00029DC0);
+        }
+        return 0;
+    }
+    case 3:
+        D_0003089C->unk50 = D_0003089C->unk4C;
+        func_00007CDC(3);
+        func_0000A71C(0);
+        func_0000A71C(0xC);
+        D_00020E80->PageActivate(D_00029DC0);
+        return 0;
+    case 4:
+        if (func_00015A70(D_0003089C)) {
+            float a = D_00029C34;
+            float b = D_00029C38;
+            D_0003089C->xmbar->SetTopAlpha(b, a, 0.0f);
+            D_0003089C->xmbar->ShowLabel(D_0003089C->xmbar->curList, a, 0.0f);
+            s32 item = func_0000CB1C(D_0003089C)->unk0;
+            switch (item) {
+            case 10:
+            case 12:
+            case 15:
+            case 19:
+                D_0003089C->unk102_30 = 2;
+                break;
+            case 11:
+            case 13:
+            case 14:
+            case 18:
+                D_0003089C->unk102_30 = 1;
+                break;
+            case 16:
+            case 17:
+                break;
+            }
+            if (D_0003089C->unk70 != 0 && D_0003089C->unk70->unk150_2C == 1) {
+                vsh::OptionMenu::Show();
+            } else {
+                s32 flag = false;
+                if (item == 13 || item == 14) {
+                    s32 lang = paf::Framework::Instance()->language;
+                    if (lang != 0 && lang != 6) {
+                        flag = true;
+                    }
+                }
+                sceVshCommonGui_614630E6(D_00020E80, D_00029E20, "plane_optionmenu", flag, "mlist_optionmenu", 0, 0);
+            }
+            D_00020E80->PageActivate(D_00029E20);
+        }
+        return 0;
+    case 5: {
+        func_0001228C(D_0003089C, 1);
+        s32 n = func_00004378();
+        func_0001228C(D_0003089C, 0);
+        switch (n) {
+        case SFO_CHECK_NO_DISC:
+            break;
+        case SFO_CHECK_ERROR:
+            func_0000FA78(D_0003089C, 0, 0);
+            break;
+        case SFO_CHECK_OK:
+            func_00007CF0(0xE, 0);
+            break;
+        case SFO_CHECK_OLD_SYSTEM:
+            func_0000FA78(D_0003089C, 7, 0);
+            break;
+        case SFO_CHECK_NOT_BOOTABLE:
+            func_0000FA78(D_0003089C, 3, 0);
+            break;
+        case SFO_CHECK_PARENTAL:
+            D_0003089C->unk3C = 0xE;
+            D_0003089C->unk40 = 0;
+            func_0000726C(1);
+            break;
+        }
+        return 0;
+    }
+    }
+    paf::PhXmBar *bar;
+    switch (kind) {
+    case 7:
+    case 9:
+    case 11:
+    case 12:
+        D_0003089C->unk102_30 = 1;
+        break;
+    case 6:
+    case 8:
+    case 10:
+    case 13:
+        bar = D_0003089C->xmbar;
+        D_0003089C->unk102_30 = 2;
+        bar->KillTimerCB(0x6F);
+        break;
+    default:
+        return 0;
+    }
+    vsh::OptionMenu::Hide();
+    D_00020E80->PageOpen("page_info", 0, 0);
+    D_00020E80->PageActivate("page_info");
+    return 0;
+}
+#else
+extern "C" const float D_00029BF8, D_00029C34, D_00029C38; /* 16.66f, 200.0f, 1.0f */
+extern "C" s32 func_00004378(void);
+extern "C" void func_00007480(paf::PhWidget *, paf::PhTimer *, int, void *);
+extern "C" void func_0000FA78(Unk_D_0003089C *m, s32 err, s32);
+extern "C" void sceVshCommonGui_614630E6(paf::View *view, const char *page, const char *plane, s32 flag, const char *list, s32, s32);
+/* run the selected entry; the kinds from 6 on open the information page */
+extern "C" s32 func_0000A1AC(s32 kind) {
+    switch (kind) {
+    case 2: {
+        if (!D_0003089C->unk54) {
+            paf::PhXmBar *bar = D_0003089C->xmbar;
+            bar->SetInterval(0x78, D_00029BF8, func_00007480, bar);
+        }
+        Unk_D_0003089C *m = D_0003089C;
+        m->unk54 = 1;
+        m->unk50 = 1;
+        func_00011DE4((VshMainVer152 *) m);
+        if (!D_0003089C->unk57) {
+            func_00007CDC(3);
+            D_00020E80->PageActivate(D_00029DC0);
+        }
+        return 0;
+    }
+    case 3:
+        D_0003089C->unk50 = D_0003089C->unk4C;
+        func_00007CDC(3);
+        func_0000A71C(0);
+        func_0000A71C(0xC);
+        D_00020E80->PageActivate(D_00029DC0);
+        return 0;
+    case 4:
+        if (func_00015A70(D_0003089C)) {
+            float a = D_00029C34;
+            float b = D_00029C38;
+            D_0003089C->xmbar->SetTopAlpha(b, a, 0.0f);
+            D_0003089C->xmbar->ShowLabel(D_0003089C->xmbar->curList, a, 0.0f);
+            s32 item = func_0000CB1C(D_0003089C)->unk0;
+            switch (item) {
+            case 10:
+            case 12:
+            case 15:
+            case 19:
+                D_0003089C->unk102_30 = 2;
+                break;
+            case 11:
+            case 13:
+            case 14:
+            case 18:
+                D_0003089C->unk102_30 = 1;
+                break;
+            case 16:
+            case 17:
+                break;
+            }
+            if (D_0003089C->unk70 != 0 && D_0003089C->unk70->unk150_2C == 1) {
+                vsh::OptionMenu::Show();
+            } else {
+                s32 flag = false;
+                if (item == 13 || item == 14) {
+                    s32 lang = paf::Framework::Instance()->language;
+                    if (lang != 0 && lang != 6) {
+                        flag = true;
+                    }
+                }
+                sceVshCommonGui_614630E6(D_00020E80, D_00029E20, "plane_optionmenu", flag, "mlist_optionmenu", 0, 0);
+            }
+            D_00020E80->PageActivate(D_00029E20);
+        }
+        return 0;
+    case 5: {
+        func_0001228C(D_0003089C, 1);
+        s32 n = func_00004378();
+        func_0001228C(D_0003089C, 0);
+        switch (n) {
+        case SFO_CHECK_NO_DISC:
+            break;
+        case SFO_CHECK_ERROR:
+            func_0000FA78(D_0003089C, 0, 0);
+            break;
+        case SFO_CHECK_OK:
+            func_00007CF0(0xE, 0);
+            break;
+        case SFO_CHECK_OLD_SYSTEM:
+            func_0000FA78(D_0003089C, 7, 0);
+            break;
+        case SFO_CHECK_NOT_BOOTABLE:
+            func_0000FA78(D_0003089C, 3, 0);
+            break;
+        case SFO_CHECK_PARENTAL:
+            D_0003089C->unk3C = 0xE;
+            D_0003089C->unk40 = 0;
+            func_0000726C(1);
+            break;
+        }
+        return 0;
+    }
+    }
+    paf::PhXmBar *bar;
+    switch (kind) {
+    case 7:
+    case 9:
+    case 11:
+    case 12:
+    case 13:
+        D_0003089C->unk102_30 = 1;
+        break;
+    case 6:
+    case 8:
+    case 10:
+    case 14:
+        bar = D_0003089C->xmbar;
+        D_0003089C->unk102_30 = 2;
+        bar->KillTimerCB(0x6F);
+        break;
+    default:
+        return 0;
+    }
+    vsh::OptionMenu::Hide();
+    D_00020E80->PageOpen("page_info", 0, 0);
+    D_00020E80->PageActivate("page_info");
+    return 0;
+}
+#endif
 
 #endif
 
@@ -3963,7 +4643,127 @@ INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A3E4);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A3F4);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000A1AC);
+extern "C" const float D_00029BF8, D_00029C34, D_00029C38; /* 16.66f, 200.0f, 1.0f */
+extern "C" s32 func_00004378(void);
+extern "C" void func_00007480(paf::PhWidget *, paf::PhTimer *, int, void *);
+extern "C" void func_0000FA78(Unk_D_0003089C *m, s32 err, s32);
+extern "C" void sceVshCommonGui_614630E6(paf::View *view, const char *page, const char *plane, s32 flag, const char *list, s32, s32);
+/* run the selected entry; the kinds from 6 on open the information page */
+extern "C" s32 func_0000A1AC(s32 kind) {
+    switch (kind) {
+    case 2: {
+        if (!D_0003089C->unk54) {
+            paf::PhXmBar *bar = D_0003089C->xmbar;
+            bar->SetInterval(0x78, D_00029BF8, func_00007480, bar);
+        }
+        Unk_D_0003089C *m = D_0003089C;
+        m->unk54 = 1;
+        m->unk50 = 1;
+        func_00011DE4((VshMainVer152 *) m);
+        if (!D_0003089C->unk57) {
+            func_00007CDC(3);
+            D_00020E80->PageActivate(D_00029DC0);
+        }
+        return 0;
+    }
+    case 3:
+        D_0003089C->unk50 = D_0003089C->unk4C;
+        func_00007CDC(3);
+        func_0000A71C(0);
+        func_0000A71C(0xC);
+        D_00020E80->PageActivate(D_00029DC0);
+        return 0;
+    case 4:
+        if (func_00015A70(D_0003089C)) {
+            float a = D_00029C34;
+            float b = D_00029C38;
+            D_0003089C->xmbar->SetTopAlpha(b, a, 0.0f);
+            D_0003089C->xmbar->ShowLabel(D_0003089C->xmbar->curList, a, 0.0f);
+            s32 item = func_0000CB1C(D_0003089C)->unk0;
+            switch (item) {
+            case 10:
+            case 12:
+            case 15:
+            case 19:
+                D_0003089C->unk102_30 = 2;
+                break;
+            case 11:
+            case 13:
+            case 14:
+            case 18:
+                D_0003089C->unk102_30 = 1;
+                break;
+            case 16:
+            case 17:
+                break;
+            }
+            if (D_0003089C->unk70 != 0 && D_0003089C->unk70->unk150_2C == 1) {
+                vsh::OptionMenu::Show();
+            } else {
+                s32 flag = false;
+                if (item == 13 || item == 14) {
+                    s32 lang = paf::Framework::Instance()->language;
+                    if (lang != 0 && lang != 6) {
+                        flag = true;
+                    }
+                }
+                sceVshCommonGui_614630E6(D_00020E80, D_00029E20, "plane_optionmenu", flag, "mlist_optionmenu", 0, 0);
+            }
+            D_00020E80->PageActivate(D_00029E20);
+        }
+        return 0;
+    case 5: {
+        func_0001228C(D_0003089C, 1);
+        s32 n = func_00004378();
+        func_0001228C(D_0003089C, 0);
+        switch (n) {
+        case SFO_CHECK_NO_DISC:
+            break;
+        case SFO_CHECK_ERROR:
+            func_0000FA78(D_0003089C, 0, 0);
+            break;
+        case SFO_CHECK_OK:
+            func_00007CF0(0xE, 0);
+            break;
+        case SFO_CHECK_OLD_SYSTEM:
+            func_0000FA78(D_0003089C, 7, 0);
+            break;
+        case SFO_CHECK_NOT_BOOTABLE:
+            func_0000FA78(D_0003089C, 3, 0);
+            break;
+        case SFO_CHECK_PARENTAL:
+            D_0003089C->unk3C = 0xE;
+            D_0003089C->unk40 = 0;
+            func_0000726C(1);
+            break;
+        }
+        return 0;
+    }
+    }
+    paf::PhXmBar *bar;
+    switch (kind) {
+    case 7:
+    case 9:
+    case 11:
+    case 12:
+        D_0003089C->unk102_30 = 1;
+        break;
+    case 6:
+    case 8:
+    case 10:
+    case 13:
+        bar = D_0003089C->xmbar;
+        D_0003089C->unk102_30 = 2;
+        bar->KillTimerCB(0x6F);
+        break;
+    default:
+        return 0;
+    }
+    vsh::OptionMenu::Hide();
+    D_00020E80->PageOpen("page_info", 0, 0);
+    D_00020E80->PageActivate("page_info");
+    return 0;
+}
 
 #endif
 
