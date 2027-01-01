@@ -5132,7 +5132,9 @@ struct Appear_9A080 {
 };
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
+vec4 operator*(vec4 const &, vec4 const &);
+
 void Appear_9A080::Update() {
     Widget_9A080 *w = this->widget;
     if (w == 0) {
@@ -5190,16 +5192,10 @@ void Appear_9A080::Update() {
     if (__builtin_expect(this->f288 != 0, 0)) {
         this->f288->v08(this->widget, col);
         if (this->widget->f33C != 0) {
-            vec4 v10, v20, v30;
+            vec4 v10;
             ((s32 (*)(void *, s32, vec4 *))func_00049EAC)(this->f288, 0x25, &v10);
-            paf::PhWidget *sub = this->widget->f33C;
-            func_000A4B28(&v30, &v10, &this->f15A0);
-            func_000A4B28(&v20, &v30, this->f1534 == 1 ? &this->f1580 : &this->f1590);
-            sub->vfunc50(v20);
-            sub->KillTimerCB(0x1000002);
-            sub = this->widget->f33C;
-            sub->vfunc54(this->f288->f10, true);
-            sub->KillTimerCB(0x1000003);
+            this->widget->f33C->SetColor(v10 * this->f15A0 * (this->f1534 == 1 ? this->f1580 : this->f1590));
+            this->widget->f33C->SetVisible(1, this->f288->f10);
         }
     }
     this->fC90.Render(this->widget, col);
@@ -5209,7 +5205,7 @@ void Appear_9A080::Update() {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009A080);
 #endif
 
