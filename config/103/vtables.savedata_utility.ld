@@ -142,3 +142,4 @@ func_0000BBD4 = _ZN15SdPreviewLoader5StartEP9SuPageCtxPvi;
 func_000026C0 = _ZN9SuPageCtx9SetupListEi;
 D_000224E4 = D_00020E70;
 func_00005664 = _ZN14Class_00024F1010vfunc_lastEv;
+func_00001CA4 = func_00001FB0;

@@ -412,6 +412,9 @@ public:
     s32 unk5C;
     u8 unk60;
 #endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    s32 unk150_64;
+#endif
     Class_000243B0();
     virtual ~Class_000243B0();
 };
@@ -1300,7 +1303,8 @@ struct SuCb12 {
 
 /* the common dialog parameter block (only the fields used here) */
 typedef struct SuDlgParam {
-    u8 unk0[0x1C];
+    s32 unk0;
+    u8 unk4[0x18];
     s32 result;     /* 0x1C */
     u8 unk20[0x10];
     s32 mode;       /* 0x30 */
@@ -2982,7 +2986,9 @@ s32 func_0000671C(struct Unk_vt_func_0000671C_arg0 **arg0, s32 arg1);
 s32 func_000068E4(s32, s32);
 s32 func_00006934(s32);
 s32 func_00006A98(void *arg0, u16 *dst, u16 *src, u32 size);
+#if FW_VERSION >= 250
 void func_00006AC4(M2C_UNK **arg0);
+#endif
 void func_00006AEC(M2C_UNK **arg0);
 s32 func_00006B04(s32 arg0);
 void func_00006B14(M2C_UNK **arg0);
