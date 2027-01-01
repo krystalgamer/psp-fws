@@ -1453,7 +1453,7 @@ extern "C" void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on,
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_0001F314(PhotoObj *obj, s32 a1, s32 a2, const char * name);
+extern "C" void func_0001F314(struct Arg1F314 *arg, s32 a1, s32 a2, const char *name);
 
 extern "C" void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on, u8 setTimer, s32 b) {
     D_00031B30->PageOpen(D_000301D4, 0, 0);

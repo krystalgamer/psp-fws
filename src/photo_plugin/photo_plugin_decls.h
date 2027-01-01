@@ -2466,6 +2466,9 @@ struct PhStageWaiter {
     void (*cb)(s32 arg);
     s32 arg;
     PhStageWaiter *next;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    ~PhStageWaiter();
+#endif
 };
 /* a waiter of PhAsyncLoader (cb, arg, next) */
 struct PhLoaderWaiter {
@@ -2514,13 +2517,13 @@ public:
 extern "C" s32 func_0001AE3C(struct Obj1B780 *o, void *job);
 extern "C" s32 func_0001AEF0(PhVObj *o, void *job);
 extern "C" void func_0001AAB8(s32 arg0);
-extern "C" void func_0001AD34(s32 arg0);
+extern "C" void func_0001AD34(PhAsyncLoader *o);
 extern "C" void func_0001AF3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #elif FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_0001B780(struct Obj1B780 *o, void *job);
 extern "C" s32 func_0001B834(PhVObj *o, void *job);
 extern "C" void func_0001B3FC(s32 arg0);
-extern "C" void func_0001B678(s32 arg0);
+extern "C" void func_0001B678(PhAsyncLoader *o);
 extern "C" void func_0001B7F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern "C" void func_0001B880(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #endif
@@ -5044,7 +5047,11 @@ void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on, u8 a, s32 
 s32 func_00018610(s32);
 M2C_UNK func_000186D0(void *, M2C_UNK);
 void func_00018AE0(VecHeader *arg0);
+#if FW_VERSION == 103 && defined(__cplusplus)
+extern "C" void func_00018B64(struct Owner1AC08 *o);
+#else
 void func_00018B64(PhotoObj *obj_2);
+#endif
 void func_00018C2C(PhotoObj *arg0);
 void func_00018C60(s32 flag, PhListenerRec *rec, s32 x, s32 mode);
 s32 func_00018CFC(PhotoDateTime *arg0, PhotoDateTime *arg1);
@@ -5093,7 +5100,11 @@ s32 func_0001A984(struct PhFmtItem *);
 #else
 s32 func_0001A984(s32);
 #endif
+#ifdef __cplusplus
+extern "C" void func_0001AC08(struct Owner1AC08 *o);
+#else
 s32 func_0001AC08(s32);
+#endif
 void func_0001AC50(paf::PhWidget *arg0);
 void func_0001ACB0(PhotoObj *obj);
 void func_0001AD18(PhotoVtVer150M20 ***arg0);
