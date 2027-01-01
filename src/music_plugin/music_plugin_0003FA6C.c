@@ -43,7 +43,7 @@ Class_0005F880::Class_0005F880(const void *arg1)
 Class_0005F880::~Class_0005F880() {}
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_0003FA6C", func_0003FA6C);
 #endif
 
