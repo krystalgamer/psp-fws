@@ -539,7 +539,12 @@ s32 Mp4PlaylistMgr::Method_29694() {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B97C);
+extern "C" void func_0002B97C(s32 arg0) {
+    new ((void *) (arg0 + 0x10C)) Class_00043F60();
+    new ((void *) (arg0 + 0x118)) Class_00043F50();
+    new ((void *) (arg0 + 0x124)) Class_00043F40();
+    func_0002E110((VideoStateObj *)(arg0 + 4));
+}
 #endif
 
 #if FW_VERSION == 152
@@ -605,7 +610,12 @@ s32 Mp4PlaylistMgr::Method_29694() {
     return err;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002AEBC);
+extern "C" void func_0002AEBC(s32 arg0) {
+    new ((void *) (arg0 + 0x10C)) Class_00043F60();
+    new ((void *) (arg0 + 0x118)) Class_00043F50();
+    new ((void *) (arg0 + 0x124)) Class_00043F40();
+    func_0002E110((VideoStateObj *)(arg0 + 4));
+}
 
 void func_0002AF00(s32 arg0) {
     new ((void *) (arg0 + 0x10C)) Class_00043F60();

@@ -334,6 +334,51 @@ extern s32 D_0004A260;
 extern s32 D_0004A264;
 #endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* a script page object, a value holding one and the user data of the script context */
+struct Page7C74 {
+    u8 pad[0x1C];
+    void *unk1C;
+    s32 unk20;
+    void *node;
+};
+struct Impl7C74 {
+    s32 w0;
+    s32 type;
+    Page7C74 *page;
+};
+struct Val7C74 {
+    Impl7C74 *impl;
+    Page7C74 *GetPage() const { return (impl != 0 && impl->type == 9) ? impl->page : 0; }
+};
+struct Ud7C74 {
+    PSJSValue cb0;
+    PSJSValue cb4;
+    PSJSValue cb8;
+#if FW_VERSION == 103
+    u8 padC[0xA4 - 0xC];
+#else
+    u8 padC[0xA0 - 0xC];
+#endif
+    paf::View *view;
+#if FW_VERSION == 103
+    u8 padA8[0xB0 - 0xA8];
+#else
+    u8 padA4[0xAC - 0xA4];
+#endif
+    void *current;      /* the page whose menu is shown */
+};
+
+inline void PageCtl::Deactivate() {
+    if (IsOpen() == 0) {
+        PageCtl *next = (PageCtl *) func_0001729C(this);
+        if (next != 0) {
+            next->Activate();
+        }
+    }
+}
+#endif
+
 #if FW_VERSION < 201
 void func_00007B24(VObj_7B24 *obj, s32 w, s32 h) {
     void *table;
@@ -434,13 +479,85 @@ s32 func_00008D34(VideoPlayerApp *arg0, s32 arg1) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008D74);
+extern "C" s32 func_00008D74(const PSJSContext *ctx, Val7C74 &page, s32 a2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
+    Ud7C74 *ud = (Ud7C74 *) ctx->GetUserData();
+    PSJSPage *obj = (PSJSPage *) page.GetPage();
+    {
+        DispatchLock lock;
+        if (!obj->IsOpen()) {
+            if (PSJS_InternalExecFunc(*ctx, ud->cb0, (PSJSValue &) page, argc, argv, ret) != 0) {
+                return 0;
+            }
+            ud->view->SetVirtualScreenSize(page.GetPage()->node, D_0004A260, D_0004A264);
+            return 1;
+        }
+    }
+    *ret = (PSJSValue &) page;
+    return 1;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008EBC);
+extern "C" s32 func_00008EBC(const PSJSContext *ctx, Val7C74 &page, s32 a2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
+    Ud7C74 *ud = (Ud7C74 *) ctx->GetUserData();
+    Page7C74 *obj = page.GetPage();
+    {
+        DispatchLock lock;
+        if (((PSJSPage *) obj)->IsOpen()) {
+            if (ud->current == obj->node) {
+                PageCtl *menu = D_00045A90;
+                ud->current = 0;
+                if (menu != 0) {
+                    menu->Hide();
+                }
+            }
+            if (PSJS_InternalExecFunc(*ctx, ud->cb4, (PSJSValue &) page, argc, argv, ret) == 0) {
+                return 1;
+            }
+            return 0;
+        }
+    }
+    *ret = (PSJSValue &) page;
+    return 1;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009084);
+extern "C" s32 func_00009084(const PSJSContext *ctx, Val7C74 &page, s32 a2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
+    Ud7C74 *ud = (Ud7C74 *) ctx->GetUserData();
+    Page7C74 *obj = page.GetPage();
+    {
+        DispatchLock lock;
+        if (((PSJSPage *) obj)->IsOpen()) {
+            PageCtl *menu = D_00045A90;
+            ud->current = obj->node;
+            if (menu != 0) {
+                menu->SetShown(true);
+                menu->unk24 = (s32) ud->current;
+                menu->Activate();
+            }
+        }
+    }
+    *ret = (PSJSValue &) page;
+    return 1;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000091F4);
+extern "C" s32 func_000091F4(const PSJSContext *ctx, Val7C74 &page, s32 a2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
+    Page7C74 *obj = page.GetPage();
+    {
+        DispatchLock lock;
+        PageCtl *menu = D_00045A90;
+        if (menu != 0) {
+            void *node = obj->unk1C;
+            if (!menu->IsOpen()) {
+                paf::PhWidget *w = menu->view->GetWidget(node);
+                if (w != 0) {
+                    w->SetFocus(0, false);
+                }
+            } else {
+                menu->unk28 = (s32) node;
+            }
+        }
+    }
+    *ret = (PSJSValue &) page;
+    return 1;
+}
 
 extern "C" s32 func_0001A9A0(void *, s32);
 
@@ -476,13 +593,85 @@ s32 func_00008CC4(VideoPlayerApp *arg0, s32 arg1) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008D04);
+extern "C" s32 func_00008D04(const PSJSContext *ctx, Val7C74 &page, s32 a2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
+    Ud7C74 *ud = (Ud7C74 *) ctx->GetUserData();
+    PSJSPage *obj = (PSJSPage *) page.GetPage();
+    {
+        DispatchLock lock;
+        if (!obj->IsOpen()) {
+            if (PSJS_InternalExecFunc(*ctx, ud->cb0, (PSJSValue &) page, argc, argv, ret) != 0) {
+                return 0;
+            }
+            ud->view->SetVirtualScreenSize(page.GetPage()->node, D_00048150, D_00048154);
+            return 1;
+        }
+    }
+    *ret = (PSJSValue &) page;
+    return 1;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008E38);
+extern "C" s32 func_00008E38(const PSJSContext *ctx, Val7C74 &page, s32 a2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
+    Ud7C74 *ud = (Ud7C74 *) ctx->GetUserData();
+    Page7C74 *obj = page.GetPage();
+    {
+        DispatchLock lock;
+        if (((PSJSPage *) obj)->IsOpen()) {
+            if (ud->current == obj->node) {
+                PageCtl *menu = D_00045A90;
+                ud->current = 0;
+                if (menu != 0) {
+                    menu->Hide();
+                }
+            }
+            if (PSJS_InternalExecFunc(*ctx, ud->cb4, (PSJSValue &) page, argc, argv, ret) == 0) {
+                return 1;
+            }
+            return 0;
+        }
+    }
+    *ret = (PSJSValue &) page;
+    return 1;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008FEC);
+extern "C" s32 func_00008FEC(const PSJSContext *ctx, Val7C74 &page, s32 a2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
+    Ud7C74 *ud = (Ud7C74 *) ctx->GetUserData();
+    Page7C74 *obj = page.GetPage();
+    {
+        DispatchLock lock;
+        if (((PSJSPage *) obj)->IsOpen()) {
+            PageCtl *menu = D_00045A90;
+            ud->current = obj->node;
+            if (menu != 0) {
+                menu->SetShown(true);
+                menu->unk24 = (s32) ud->current;
+                menu->Activate();
+            }
+        }
+    }
+    *ret = (PSJSValue &) page;
+    return 1;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009154);
+extern "C" s32 func_00009154(const PSJSContext *ctx, Val7C74 &page, s32 a2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
+    Page7C74 *obj = page.GetPage();
+    {
+        DispatchLock lock;
+        PageCtl *menu = D_00045A90;
+        if (menu != 0) {
+            void *node = obj->unk1C;
+            if (!menu->IsOpen()) {
+                paf::PhWidget *w = menu->view->GetWidget(node);
+                if (w != 0) {
+                    w->SetFocus(0, false);
+                }
+            } else {
+                menu->unk28 = (s32) node;
+            }
+        }
+    }
+    *ret = (PSJSValue &) page;
+    return 1;
+}
 
 s32 func_000188E8(s32, s32);
 
@@ -508,11 +697,53 @@ extern "C" void func_0000931C(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000093A0);
+extern "C" s32 func_00009920(s32);
+extern "C" s32 func_000093A0(void) {
+    if (D_0004AA24 != 0) {
+        delete D_0004AA24;
+        D_0004AA24 = 0;
+    }
+    if (D_0004AA2C != 0) {
+        delete D_0004AA2C;
+        D_0004AA2C = 0;
+    }
+    if (D_0004AA28 == 0) {
+        D_0004AA28 = func_00009920(0x300000);
+    }
+    if (D_0004AA30 == 0) {
+        D_0004AA30 = func_00009920(0x80000);
+    }
+    if (D_0004AA28 != 0) {
+        D_0004AA24 = (Del0931C *) new paf::SurfacePool((void *) D_0004AA28, 0x300000, 0);
+    }
+    if (D_0004AA30 != 0 && D_0004AA2C == 0) {
+        D_0004AA2C = new PSJSHeap((void *) D_0004AA30, 0x80000);
+    }
+    return (s32) D_0004AA24;
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000092E8);
+extern "C" s32 func_00009920(s32);
+extern "C" s32 func_000092E8(void) {
+    if (D_0004AA24 != 0) {
+        delete D_0004AA24;
+        D_0004AA24 = 0;
+    }
+    if (D_0004AA28 == 0) {
+        D_0004AA28 = func_00009920(0x300000);
+    }
+    if (D_0004AA30 == 0) {
+        D_0004AA30 = func_00009920(0x80000);
+    }
+    if (D_0004AA28 != 0) {
+        D_0004AA24 = (Del0931C *) new paf::SurfacePool((void *) D_0004AA28, 0x300000, 0);
+    }
+    if (D_0004AA30 != 0 && D_0004AA2C == 0) {
+        D_0004AA2C = new PSJSHeap((void *) D_0004AA30, 0x80000);
+    }
+    return (s32) D_0004AA24;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -534,11 +765,6 @@ extern "C" s32 func_00007FE4(void *node) {
     }
     return 0;
 }
-
-struct Page7C74 {
-    u8 pad[0x24];
-    void *node;
-};
 
 struct PSJSUserData { u8 pad0[4]; PSJSValue cb4; PSJSValue cb8; };
 
@@ -615,17 +841,6 @@ s32 Obj808C::Method_808C() {
     return 1;
 }
 
-struct Impl7C74 {
-    s32 w0;
-    s32 type;
-    Page7C74 *page;
-};
-
-struct Val7C74 {
-    Impl7C74 *impl;
-    Page7C74 *GetPage() const { return (impl != 0 && impl->type == 9) ? impl->page : 0; }
-};
-
 struct CtxHolder8290 {
     u8 pad0[0xE8 + LAYOUT_103_P4];
     PSJSContext ctx;
@@ -693,7 +908,7 @@ struct Val7C74 {
 };
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
 struct Ud7C74 {
     u8 pad[0x9C];
     paf::View *view;

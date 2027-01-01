@@ -441,11 +441,27 @@ s32 func_0003664C(Class_00044F70 *a) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_0003A244);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_0003A2E4);
+struct Obj3A2E4 {
+    u8 pad0[0x63];
+    volatile bool unk63;
+};
+
+extern "C" s32 func_0003A2E4(Obj3A2E4 *obj, bool on) {
+    obj->unk63 = on;
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00038BE0);
+struct Obj38BE0 {
+    u8 pad0[0x80];
+    volatile bool unk80;
+};
+
+extern "C" s32 func_00038BE0(Obj38BE0 *obj, bool on) {
+    obj->unk80 = on;
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201

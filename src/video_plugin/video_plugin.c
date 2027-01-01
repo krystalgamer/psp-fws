@@ -2549,7 +2549,15 @@ extern "C" void func_000025B0(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00002770);
+extern "C" s32 D_00048894;
+extern "C" volatile u8 D_00048890;
+
+extern "C" void func_00002770(void) {
+    D_00048894 = 2;
+    D_0004889D = 0;
+    D_0004889E = 0;
+    D_00048890 = 1;
+}
 
 extern "C" void func_0000236C(void) {
     if (D_00045A3C != 0) {
@@ -4022,7 +4030,14 @@ extern "C" void func_00004D38(paf::View *view) {
     ((Str_00001834 *)a.str)->~Str_00001834();
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_000049B0);
+extern "C" s32 D_00048898;
+
+extern "C" void func_000049B0(void) {
+    if (D_000488AC != 0) {
+        func_0000D980(D_000488AC, 0, 0, 1);
+    }
+    func_0000364C(D_00048898);
+}
 #endif
 
 #if FW_VERSION < 201

@@ -3294,6 +3294,33 @@ struct PageCtl {
             Activate();
         }
     }
+    void Deactivate();
+    void Hide() {
+        if (opened) {
+            paf::PhWidget *w = w14;
+            if (__builtin_expect(w != 0, 0)) {
+                w->unk1FE = 0;
+                w->unk1FF = 0;
+                w->UpdateCameras();
+                if (b18) {
+                    Deactivate();
+                }
+            }
+        }
+    }
+    void SetShown(bool on) {
+        if (opened) {
+            paf::PhWidget *w = w14;
+            if (__builtin_expect(w != 0, 0)) {
+                w->unk1FE = on;
+                w->unk1FF = on;
+                w->UpdateCameras();
+                if (b18) {
+                    Activate();
+                }
+            }
+        }
+    }
     void Show() {
         if (opened) {
             paf::PhWidget *w = w14;
