@@ -2,15 +2,30 @@
 /* cflags[100]: -O2 -ffunction-sections */
 /* cst[100,102,103,150,152]: unmerged */
 /* cst8[100,102,103,150,152]: first */
+/* cflags[150,152]: -O2 */
 /* cflags: -O2 -ffunction-sections */
+#if FW_VERSION != 150 && FW_VERSION != 152
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#else
+#define PAF_NO_PRAGMA_INTERFACE 1
+#endif
 #include "common.h"
 #include "osk_plugin_decls.h"
 
+#if FW_VERSION < 150 || FW_VERSION >= 201
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 
 /* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* the first static-init global (see D_0000F338 below); its type has no name: its implicit constructor is local */
+struct {
+    Elem_0000F0B0 e;
+    u32 unk4[0x8D];
+} D_0000F0B0;
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 static inline void OskShowWidget(const char *name) {
@@ -2876,7 +2891,58 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00001EA8);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_000014CC(s32 arg0);
-extern "C" void func_000068F4(OskEdit *o, s32 language);
+extern "C" OskModeDef D_0001092C[];
+extern "C" void func_00007B28(OskEdit *o);
+#if FW_VERSION == 150
+extern "C" s32 func_00006B90_v150(OskEdit *o, s32 mode);
+#else
+extern "C" s32 func_00006B78(OskEdit *o, s32 mode);
+#endif
+
+/* selects the OSK language; 0 is the system language. Too large to be inlined: emitted behind the unit's own functions */
+inline void OskEdit::SetLanguage(s32 language)
+{
+    unk43C_150 = language;
+    if (language != 0) {
+        language_150 = language - 1;
+    } else {
+        language_150 = region_150;
+    }
+    switch (language_150) {
+    case 0:
+    case 1:
+        D_0001092C[4].keys = 7;
+        break;
+    case 2:
+        D_0001092C[4].keys = 9;
+        break;
+    case 3:
+        D_0001092C[4].keys = 13;
+        break;
+    case 4:
+        D_0001092C[4].keys = 8;
+        break;
+    case 5:
+        D_0001092C[4].keys = 10;
+        break;
+    case 6:
+        D_0001092C[4].keys = 11;
+        break;
+    case 7:
+        D_0001092C[4].keys = 12;
+        break;
+    default:
+        D_0001092C[4].keys = 7;
+        break;
+    }
+    func_00007B28(this);
+    func_00009C14();
+#if FW_VERSION == 150
+    func_00006B90_v150(this, func_00008210(this, -1));
+#else
+    func_00006B78(this, func_00008210(this, -1));
+#endif
+}
 extern "C" void func_00001F14(SceUtilityOskParams *param, u32 idx)
 {
     if (D_0000F168->data[idx].lines >= 2) {
@@ -2911,7 +2977,7 @@ extern "C" void func_00001F14(SceUtilityOskParams *param, u32 idx)
         func_00000750(idx);
     }
     D_0000F144->unk434 = D_0000F168->data[idx].inputType;
-    func_000068F4(D_0000F144, D_0000F168->data[idx].language);
+    D_0000F144->SetLanguage(D_0000F168->data[idx].language);
     s32 lines = __builtin_allegrex_min(D_0000F168->data[idx].lines, 50);
     D_0000F144->unk474_150 = (lines < 2);
     D_0000F144->unk474 = lines;
@@ -5782,10 +5848,6 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_000120FC);
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012110);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E6D0);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003F24);
 #endif
@@ -6472,7 +6534,7 @@ void func_0000503C(void)
     if (parent != 0) {
         OskParentIf *itf = (OskParentIf *) parent->GetInterface(1);
         if (itf != 0) {
-            D_0000F338 = itf->GetInfobarIcon();
+            D_0000F338 = itf->GetInfobarIcon().ptr;
             D_0000F33C = itf->GetInfobarTitle();
             D_0000F348 = itf->GetInfobarText();
         }
@@ -6516,7 +6578,9 @@ void func_00006B90(paf::Module *arg0) {
 /* static-init globals: a 0x288-byte object (0x298 in 1.02, 0x238 in 1.50) whose implicit constructor (0x5364)
    only runs its members' empty inline constructors, then a surface pointer and two strings */
 
+#if FW_VERSION < 150
 Class_0000F0B0 D_0000F0B0;
+#endif
 
 paf::SurfaceRCPtr<paf::Surface> D_0000F338;
 
@@ -8558,6 +8622,87 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000F970);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000FB4C);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000FBA4);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* out-of-line members of the string and smart-pointer templates: instantiated behind the unit's own functions */
+template <class C> static inline C *osk_str_alloc(u32 n) {
+    return (C *) sce_paf_private_malloc2(n * sizeof(C));
+}
+
+template <class C> VStr<C>::~VStr() {
+    if (this->buf != (C *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
+
+template <class C> VStr<C> &VStr<C>::Assign(const C *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    return Assign(s, n);
+}
+
+template <class T> paf::SurfaceRCPtr<T>::SurfaceRCPtr(const paf::SurfaceRCPtr<T> &o) {
+    this->ptr = o.ptr;
+    AddRef();
+}
+
+template <class T> paf::SurfaceRCPtr<T>::SurfaceRCPtr(T *p) {
+    this->ptr = p;
+    AddRef();
+}
+
+template <class T> paf::SurfaceRCPtr<T> &paf::SurfaceRCPtr<T>::operator=(T *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0 && --this->ptr->refCount <= 0) {
+            delete this->ptr;
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+
+template <class C> VStr<C> &VStr<C>::operator=(const VStr<C> &o) {
+    if (this->buf != (C *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = (C *) &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = osk_str_alloc<C>(o.len + 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(C));
+    }
+    return *this;
+}
+
+template <class C> VStr<C> &VStr<C>::Assign(const C *s, s32 n) {
+    if (this->buf != (C *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = osk_str_alloc<C>(n + 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n * sizeof(C));
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = (C *) &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
+
+template <class T> void paf::SurfaceRCPtr<T>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
