@@ -1,0 +1,1771 @@
+/* cst: unmerged */
+/* cflags: -O2 */
+/* SDK libgu.o, after psp-compiler-ground decomp_src/sampler */
+#include "common.h"
+
+typedef struct {
+	unsigned int *start;
+	unsigned int *current;
+	int parent_context;
+	int scissor_enable;
+	int scissor_start[2];
+	int scissor_end[2];
+	int near_plane;
+	int far_plane;
+	int depth_offset;
+	int fragment_2x;
+	int texture_function;
+	int texture_proj_map_mode;
+	int texture_map_mode;
+	int sprite_mode[4];
+	unsigned int clear_color;
+	unsigned int clear_stencil;
+	unsigned int clear_depth;
+	int texture_mode;
+} GuContext;
+
+typedef struct {
+	int pixel_size;
+	int frame_width;
+	void *frame_buffer;
+	void *disp_buffer;
+	void *depth_buffer;
+	int depth_width;
+	int width;
+	int height;
+} GuDrawBuffer;
+
+extern GuDrawBuffer FBuf;
+
+extern GuContext *pList;
+extern GuContext _ctx[3];
+extern int __aw_list_mode;
+extern unsigned int __gu_status;
+
+static __inline__ unsigned int float_bits(float f)
+{
+	union { float f; unsigned int i; } t;
+
+	t.f = f;
+	return t.i;
+}
+
+typedef struct ScePspFVector4 { float x, y, z, w; } ScePspFVector4;
+typedef struct ScePspFMatrix4 { ScePspFVector4 x, y, z, w; } ScePspFMatrix4;
+
+typedef struct {
+	void (*signal_func)(int);
+	void (*finish_func)(int);
+	unsigned short signals[16];
+	int index;
+	int event;
+} GuCallbackData;
+
+extern GuCallbackData intrParam;
+extern int queid[2];
+extern int intrCode;
+extern int call_mode;
+extern int n_bbox;
+extern int bParam[4];
+
+int sceGeListUpdateStallAddr(int qid, void *stall);
+int sceGeListEnQueue(const void *list, void *stall, int cbid, void *arg);
+int sceGeListEnQueueHead(const void *list, void *stall, int cbid, void *arg);
+int sceGeListSync(int qid, int syncType);
+int sceGeDrawSync(int syncType);
+int sceGeBreak(int mode, void *param);
+int sceKernelSetEventFlag(int evid, unsigned int bits);
+int sceKernelClearEventFlag(int evid, unsigned int bits);
+int sceKernelWaitEventFlag(int evid, unsigned int bits, unsigned int wait, unsigned int *outBits, void *timeout);
+void sceGuEnable(int state);
+void sceGuDisable(int state);
+typedef struct {
+	int x;
+	int y;
+	unsigned int color;
+	char c;
+} GuDebugChar;
+
+extern int aw_fontcnt[2];
+extern GuDebugChar aw_fontbuf[2][1024];
+
+
+
+extern void flush_font(void);
+int sceGeUnsetCallback(int cbid);
+int sceKernelDeleteEventFlag(int evid);
+int sceGeContinue(void);
+void sceGuDepthRange(int near, int far);
+void sceGuMaterial(int mode, unsigned int color);
+
+extern unsigned int *p_bbox[32];
+
+typedef struct ScePspFVector3 { float x, y, z; } ScePspFVector3;
+
+typedef struct {
+	unsigned char enable;
+	unsigned char type;
+	unsigned char xpos, ypos, zpos;
+	unsigned char xdir, ydir, zdir;
+	unsigned char ambient, diffuse, specular;
+	unsigned char constant, linear, quadratic;
+	unsigned char exponent, cutoff;
+} GuLightSettings;
+
+static const GuLightSettings lcmd[4];
+extern int disp_sw;
+extern void *vram_top;
+extern int aw_frame;
+
+int sceDisplaySetMode(int mode, int width, int height);
+int sceDisplaySetFrameBuf(void *topaddr, int bufferwidth, int pixelformat, int sync);
+
+static const unsigned int tbpcmd_tbl[8];
+static const unsigned int tbwcmd_tbl[8];
+static const unsigned int tsizecmd_tbl[8];
+void sceGuTexFlush(void);
+int get_exp(int val);
+
+extern int gu_init;
+static const GuDrawBuffer default_draw_buffer;
+
+static const unsigned int initList[221];
+typedef struct { int m[16]; } GuDitherInit;
+static const GuDitherInit default_dither;
+int sceGeSetCallback(void *cb);
+void *sceGeEdramGetAddr(void);
+int sceKernelCreateEventFlag(const char *name, int attr, int bits, void *opt);
+void sceGuSetDither(const int *matrix);
+void sceGuPatchDivide(int a0, int a1);
+void sceGuColorMaterial(int a0);
+
+void callback_sig(int id, void *arg)
+{
+	GuCallbackData *cb = arg;
+	int sig = id & 0xffff;
+
+	cb->signals[cb->index % 16] = sig;
+	cb->index++;
+	if (cb->signal_func)
+		cb->signal_func(sig);
+	sceKernelSetEventFlag(cb->event, 1);
+}
+
+void callback_fin(int id, void *arg)
+{
+	GuCallbackData *cb = arg;
+
+	if (cb->finish_func)
+		cb->finish_func(id & 0xffff);
+}
+
+static void send_commandi(int cmd, int argument);
+static void send_commandf(int cmd, float argument);
+void sceGuSpecular(float power);
+void sceGuTexScale(float u, float v);
+
+static void send_commandi(int cmd, int argument)
+{
+	cmd = (cmd << 24) | (argument & 0xffffff);
+	*(pList->current++) = cmd;
+}
+
+static void send_commandi_stall(int cmd, int argument)
+{
+	send_commandi(cmd, argument);
+	if (!n_bbox && !__aw_list_mode)
+		sceGeListUpdateStallAddr(queid[0], pList->current);
+}
+
+static void send_commandf(int cmd, float argument)
+{
+	send_commandi(cmd, *((unsigned int *)&argument) >> 8);
+}
+
+static void draw_region(int x, int y, int w, int h)
+{
+	int ex = x + w - 1;
+	int ey = y + h - 1;
+
+	send_commandi(21, (y << 10) | x);
+	send_commandi(22, (ey << 10) | ex);
+}
+
+int get_exp(int val)
+{
+	int i;
+
+	i = 9;
+	do {
+		if ((val >> i) & 1)
+			break;
+		i--;
+	} while (i > 0);
+	return i;
+}
+
+static const unsigned int fonttex[192];
+
+void flush_font(void)
+{
+	unsigned short *fp, *p16, *p32;
+	unsigned int data;
+	unsigned int mask;
+	int code;
+	int off;
+	int u, v;
+	int col;
+	int fx, fy;
+	int fontcnt;
+	GuDebugChar *fontbuf;
+	GuDrawBuffer *fbuf = &FBuf;
+
+	fontbuf = aw_fontbuf[aw_frame];
+	fontcnt = aw_fontcnt[aw_frame];
+	if (fontcnt == 0) {
+		return;
+	}
+
+	data = 0;
+	mask = 0;
+	while (fontcnt) {
+		fx = fontbuf->x;
+		fy = fontbuf->y;
+		if (((unsigned int)(fy + 7) < (unsigned int)fbuf->height) && ((unsigned int)(fx + 7) < (unsigned int)fbuf->width) && (fy >= 0) && (fx >= 0)) {
+			const unsigned int *glyph;
+			int psm;
+			unsigned int fb;
+			int fw;
+			code = fontbuf->c;
+			col = fontbuf->color;
+			glyph = &fonttex[code * 2];
+			psm = fbuf->pixel_size;
+			fb = (unsigned int)fbuf->frame_buffer;
+			fw = fbuf->frame_width;
+			for (v = 0; v < 8; v++) {
+				if (v == 0) {
+					data = glyph[0];
+					mask = 1;
+				} else if (v == 4) {
+					data = glyph[1];
+					mask = 1;
+				}
+
+				off = fx + (fy + v) * fw;
+				p16 = (unsigned short *)(off * 2 + (unsigned int)vram_top + fb);
+				p32 = (unsigned short *)(off * 4 + (unsigned int)vram_top + fb);
+				for (u = 0; u < 8; u++) {
+					if (psm == 3) {
+						fp = (unsigned short *)((unsigned int)p32 + 0x40000000);
+						if (data & mask) {
+							fp[0] = col;
+							fp[1] = col >> 16;
+						}
+					} else {
+						fp = (unsigned short *)((unsigned int)p16 + 0x40000000);
+						if (data & mask) {
+							*fp = col;
+						}
+					}
+					mask = mask << 1;
+					p32 += 2;
+					p16++;
+				}
+			}
+		}
+		fontbuf++;
+		fontcnt--;
+	}
+	aw_fontcnt[aw_frame] = 0;
+}
+
+static void reset_static_value(void)
+{
+	GuDrawBuffer init = default_draw_buffer;
+	int i;
+
+	gu_init = 0;
+	__gu_status = 0;
+	FBuf = init;
+	aw_frame = 0;
+	n_bbox = 0;
+	disp_sw = 0;
+	call_mode = 0;
+	for (i = 0; i < 3; i++) {
+		GuContext *context = &_ctx[i];
+
+		context->scissor_enable = 0;
+		context->scissor_start[0] = 0;
+		context->scissor_start[1] = 0;
+		context->scissor_end[0] = 0;
+		context->scissor_end[1] = 0;
+		context->near_plane = 0;
+		context->far_plane = 1;
+		context->depth_offset = 0;
+		context->sprite_mode[0] = 0;
+		context->sprite_mode[1] = 0;
+		context->sprite_mode[2] = 0;
+		context->sprite_mode[3] = 0;
+		context->clear_color = 0;
+		context->clear_stencil = 0;
+		context->clear_depth = 0xffff;
+		context->texture_mode = 0;
+		context->fragment_2x = 0;
+		context->texture_function = 0;
+		context->texture_proj_map_mode = 0;
+		context->texture_map_mode = 0;
+	}
+	intrParam.signal_func = 0;
+	intrParam.finish_func = 0;
+}
+
+void sceGuSendCommandf(int cmd, float argument)
+{
+	send_commandf(cmd, argument);
+}
+
+void sceGuSendCommandi(int cmd, int argument)
+{
+	send_commandi(cmd, argument);
+}
+
+void *sceGuGetMemory(int size)
+{
+	unsigned int *orig_ptr = pList->current;
+	unsigned int *new_ptr = orig_ptr + (size + 3) / 4 + 2;
+	unsigned int lo = (8 << 24) | (((unsigned int)new_ptr) & 0xffffff);
+	unsigned int hi = (16 << 24) | ((((unsigned int)new_ptr) >> 8) & 0xf0000);
+
+	*(orig_ptr++) = hi;
+	*(orig_ptr++) = lo;
+	pList->current = new_ptr;
+	if (!__aw_list_mode)
+		sceGeListUpdateStallAddr(queid[0], new_ptr);
+	return orig_ptr;
+}
+
+static const unsigned int fonttex[192] = {
+	0x00000000, 0x00000000, 0x10101010, 0x00100000,
+	0x00282828, 0x00000000, 0x287C2828, 0x0028287C,
+	0x38147810, 0x00103C50, 0x10204C0C, 0x00606408,
+	0x08141408, 0x00582454, 0x00102040, 0x00000000,
+	0x10102040, 0x00402010, 0x10100804, 0x00040810,
+	0x10385410, 0x00105438, 0x7C101000, 0x00001010,
+	0x00000000, 0x08101000, 0x7C000000, 0x00000000,
+	0x00000000, 0x00181800, 0x10204000, 0x00000408,
+	0x54644438, 0x0038444C, 0x10141810, 0x007C1010,
+	0x20404438, 0x007C0418, 0x30404438, 0x00384440,
+	0x24283020, 0x0020207C, 0x403C047C, 0x00384440,
+	0x3C040830, 0x00384444, 0x1020447C, 0x00101010,
+	0x38444438, 0x00384444, 0x78444438, 0x00182040,
+	0x00100000, 0x00001000, 0x00100000, 0x08101000,
+	0x0C183060, 0x00603018, 0x007C0000, 0x0000007C,
+	0x6030180C, 0x000C1830, 0x20404438, 0x00100010,
+	0x54744438, 0x00380474, 0x44442810, 0x0044447C,
+	0x3C48483C, 0x003C4848, 0x04044830, 0x00304804,
+	0x4848281C, 0x001C2848, 0x3C04047C, 0x007C0404,
+	0x3C04047C, 0x00040404, 0x74044438, 0x00384444,
+	0x7C444444, 0x00444444, 0x10101038, 0x00381010,
+	0x20202070, 0x00182420, 0x0C142444, 0x00442414,
+	0x04040404, 0x007C0404, 0x54546C44, 0x00444444,
+	0x544C4C44, 0x00446464, 0x44444438, 0x00384444,
+	0x3C44443C, 0x00040404, 0x44444438, 0x00582454,
+	0x3C44443C, 0x00442414, 0x38044438, 0x00384440,
+	0x1010107C, 0x00101010, 0x44444444, 0x00384444,
+	0x44444444, 0x00102828, 0x54444444, 0x00446C54,
+	0x10284444, 0x00444428, 0x38444444, 0x00101010,
+	0x1020407C, 0x007C0408, 0x10101070, 0x00701010,
+	0x10080400, 0x00004020, 0x1010101C, 0x001C1010,
+	0x00442810, 0x00000000, 0x00000000, 0x007C0000,
+	0x00000000, 0x00000000, 0x40380000, 0x00784478,
+	0x4C340404, 0x00344C44, 0x44380000, 0x00384404,
+	0x64584040, 0x00586444, 0x44380000, 0x0038047C,
+	0x7C105020, 0x00101010, 0x64580000, 0x38405864,
+	0x4C340404, 0x00444444, 0x10180010, 0x00381010,
+	0x10180010, 0x0C121010, 0x14240404, 0x0024140C,
+	0x10101018, 0x00381010, 0x542C0000, 0x00545454,
+	0x4C340000, 0x00444444, 0x44380000, 0x00384444,
+	0x4C340000, 0x0404344C, 0x64580000, 0x40405864,
+	0x4C340000, 0x00040404, 0x04780000, 0x003C403C,
+	0x083C0808, 0x00304808, 0x24240000, 0x00582424,
+	0x44440000, 0x00102844, 0x54440000, 0x00285454,
+	0x28440000, 0x00442810, 0x44440000, 0x38405864,
+	0x207C0000, 0x007C0810, 0x04080830, 0x00300808,
+	0x10101010, 0x00101010, 0x2010100C, 0x000C1010,
+	0x0000007C, 0x00000000, 0x00000000, 0x00000000,
+};
+
+static const unsigned int initList[221] = {
+	0x01000000, 0x02000000, 0x10000000, 0x12000000, 0x13000000, 0x15000000,
+	0x16000000, 0x17000000, 0x18000000, 0x19000000, 0x1A000000, 0x1B000000,
+	0x1C000000, 0x1D000000, 0x1E000000, 0x1F000000, 0x20000000, 0x21000000,
+	0x22000000, 0x23000000, 0x24000000, 0x25000000, 0x26000000, 0x27000000,
+	0x28000000, 0x2A000000, 0x2B000000, 0x2C000000, 0x2D000000, 0x2E000000,
+	0x2F000000, 0x30000000, 0x31000000, 0x32000000, 0x33000000, 0x36000000,
+	0x37000000, 0x38000000, 0x3A000000, 0x3B000000, 0x3C000000, 0x3D000000,
+	0x3E000000, 0x3F000000, 0x40000000, 0x41000000, 0x42000000, 0x43000000,
+	0x44000000, 0x45000000, 0x46000000, 0x47000000, 0x48000000, 0x49000000,
+	0x4A000000, 0x4B000000, 0x4C000000, 0x4D000000, 0x50000000, 0x51000000,
+	0x53000000, 0x54000000, 0x55000000, 0x56000000, 0x57000000, 0x58000000,
+	0x5B000000, 0x5C000000, 0x5D000000, 0x5E000000, 0x5F000000, 0x60000000,
+	0x61000000, 0x62000000, 0x63000000, 0x64000000, 0x65000000, 0x66000000,
+	0x67000000, 0x68000000, 0x69000000, 0x6A000000, 0x6B000000, 0x6C000000,
+	0x6D000000, 0x6E000000, 0x6F000000, 0x70000000, 0x71000000, 0x72000000,
+	0x73000000, 0x74000000, 0x75000000, 0x76000000, 0x77000000, 0x78000000,
+	0x79000000, 0x7A000000, 0x7B000000, 0x7C000000, 0x7D000000, 0x7E000000,
+	0x7F000000, 0x80000000, 0x81000000, 0x82000000, 0x83000000, 0x84000000,
+	0x85000000, 0x86000000, 0x87000000, 0x88000000, 0x89000000, 0x8A000000,
+	0x8B000000, 0x8C000000, 0x8D000000, 0x8E000000, 0x8F000000, 0x90000000,
+	0x91000000, 0x92000000, 0x93000000, 0x94000000, 0x95000000, 0x96000000,
+	0x97000000, 0x98000000, 0x99000000, 0x9A000000, 0x9B000000, 0x9C000000,
+	0x9D000000, 0x9E000000, 0x9F000000, 0xA0000000, 0xA1000000, 0xA2000000,
+	0xA3000000, 0xA4000000, 0xA5000000, 0xA6000000, 0xA7000000, 0xA8040004,
+	0xA9000000, 0xAA000000, 0xAB000000, 0xAC000000, 0xAD000000, 0xAE000000,
+	0xAF000000, 0xB0000000, 0xB1000000, 0xB2000000, 0xB3000000, 0xB4000000,
+	0xB5000000, 0xB8000101, 0xB9000000, 0xBA000000, 0xBB000000, 0xBC000000,
+	0xBD000000, 0xBE000000, 0xBF000000, 0xC0000000, 0xC1000000, 0xC2000000,
+	0xC3000000, 0xC4000000, 0xC5000000, 0xC6000000, 0xC7000000, 0xC8000000,
+	0xC9000000, 0xCA000000, 0xCB000000, 0xCC000000, 0xCD000000, 0xCE000000,
+	0xCF000000, 0xD0000000, 0xD2000000, 0xD3000000, 0xD4000000, 0xD5000000,
+	0xD6000000, 0xD7000000, 0xD8000000, 0xD9000000, 0xDA000000, 0xDB000000,
+	0xDC000000, 0xDD000000, 0xDE000000, 0xDF000000, 0xE0000000, 0xE1000000,
+	0xE2000000, 0xE3000000, 0xE4000000, 0xE5000000, 0xE6000000, 0xE7000000,
+	0xE8000000, 0xE9000000, 0xEB000000, 0xEC000000, 0xEE000000, 0xF0000000,
+	0xF1000000, 0xF2000000, 0xF3000000, 0xF4000000, 0xF5000000, 0xF6000000,
+	0xF7000000, 0xF8000000, 0xF9000000, 0x0F000000, 0x0C000000,
+};
+
+static const unsigned int tbpcmd_tbl[8] = {
+	0x000000A0, 0x000000A1, 0x000000A2, 0x000000A3, 0x000000A4, 0x000000A5, 0x000000A6, 0x000000A7,
+};
+
+static const unsigned int tbwcmd_tbl[8] = {
+	0x000000A8, 0x000000A9, 0x000000AA, 0x000000AB, 0x000000AC, 0x000000AD, 0x000000AE, 0x000000AF,
+};
+
+static const unsigned int tsizecmd_tbl[8] = {
+	0x000000B8, 0x000000B9, 0x000000BA, 0x000000BB, 0x000000BC, 0x000000BD, 0x000000BE, 0x000000BF,
+};
+
+static const GuLightSettings lcmd[4] = {
+	{ 0x18, 0x5F, 0x63, 0x64, 0x65, 0x6F, 0x70, 0x71, 0x8F, 0x90, 0x91, 0x7B, 0x7C, 0x7D, 0x87, 0x8B },
+	{ 0x19, 0x60, 0x66, 0x67, 0x68, 0x72, 0x73, 0x74, 0x92, 0x93, 0x94, 0x7E, 0x7F, 0x80, 0x88, 0x8C },
+	{ 0x1A, 0x61, 0x69, 0x6A, 0x6B, 0x75, 0x76, 0x77, 0x95, 0x96, 0x97, 0x81, 0x82, 0x83, 0x89, 0x8D },
+	{ 0x1B, 0x62, 0x6C, 0x6D, 0x6E, 0x78, 0x79, 0x7A, 0x98, 0x99, 0x9A, 0x84, 0x85, 0x86, 0x8A, 0x8E },
+};
+
+static const int color_material = 7; /* unused */
+
+static const GuDrawBuffer default_draw_buffer = { 1, 480, 0, 0, 0, 0, 480, 272 };
+
+void sceGuInit(void);
+void sceGuInit(void)
+{
+	struct {
+		void (*signal_func)(int, void *);
+		void *signal_arg;
+		void (*finish_func)(int, void *);
+		void *finish_arg;
+	} callback;
+
+	callback.signal_func = callback_sig;
+	callback.signal_arg = &intrParam;
+	callback.finish_func = callback_fin;
+	callback.finish_arg = &intrParam;
+	intrCode = sceGeSetCallback(&callback);
+	vram_top = sceGeEdramGetAddr();
+	queid[0] = sceGeListEnQueue((void *)((unsigned int)initList & 0x1fffffff), 0, intrCode, 0);
+	reset_static_value();
+	intrParam.event = sceKernelCreateEventFlag("SceGuSignal", 0x200, 3, 0);
+	sceGeListSync(queid[0], 0);
+}
+
+void sceGuTerm(void)
+{
+	sceKernelDeleteEventFlag(intrParam.event);
+	sceGeUnsetCallback(intrCode);
+}
+
+static const GuDitherInit default_dither = { {
+	-4, 0, -3, 1,
+	2, -2, 3, -1,
+	-3, 1, -4, 0,
+	3, -1, 2, -2,
+} };
+
+
+
+
+
+
+void sceGuStart(int type, void *list, int size);
+void sceGuStart(int type, void *list, int size)
+{
+	GuContext *context = &_ctx[type];
+	GuDrawBuffer *fb = &FBuf;
+	unsigned int *local_list = (unsigned int *)(((unsigned int)list) | 0x40000000);
+
+	context->parent_context = __aw_list_mode;
+	pList = context;
+	context->current = local_list;
+	context->start = local_list;
+	__aw_list_mode = type;
+	if (!type) {
+		intrParam.index = 0;
+		queid[0] = sceGeListEnQueue(local_list, local_list, intrCode, 0);
+	}
+	if (!gu_init) {
+		GuDitherInit dither_matrix = default_dither;
+
+		sceGuSetDither(dither_matrix.m);
+		sceGuPatchDivide(16, 16);
+		sceGuColorMaterial(7);
+		sceGuSpecular(1.0f);
+		sceGuTexScale(1.0f, 1.0f);
+		gu_init = 1;
+	}
+	if (!__aw_list_mode) {
+		int width = fb->frame_width;
+
+		if (width) {
+			send_commandi(156, ((unsigned int)fb->frame_buffer) & 0xffffff);
+			send_commandi(157, ((((unsigned int)fb->frame_buffer) & 0xff000000) >> 8) | width);
+		}
+	}
+}
+
+void sceGuSetDither(const int *matrix)
+{
+	unsigned int dither[4];
+
+	dither[0] = (matrix[0] & 0x0f) | ((matrix[1] & 0x0f) << 4) | ((matrix[2] & 0x0f) << 8) | ((matrix[3] & 0x0f) << 12);
+	dither[1] = (matrix[4] & 0x0f) | ((matrix[5] & 0x0f) << 4) | ((matrix[6] & 0x0f) << 8) | ((matrix[7] & 0x0f) << 12);
+	dither[2] = (matrix[8] & 0x0f) | ((matrix[9] & 0x0f) << 4) | ((matrix[10] & 0x0f) << 8) | ((matrix[11] & 0x0f) << 12);
+	dither[3] = (matrix[12] & 0x0f) | ((matrix[13] & 0x0f) << 4) | ((matrix[14] & 0x0f) << 8) | ((matrix[15] & 0x0f) << 12);
+	send_commandi(226, dither[0]);
+	send_commandi(227, dither[1]);
+	send_commandi(228, dither[2]);
+	send_commandi(229, dither[3]);
+}
+
+int sceGuFinish(void)
+{
+	GuContext *context;
+	int size;
+
+	if (__aw_list_mode == 0 || __aw_list_mode == 2) {
+		send_commandi(15, 0);
+		send_commandi_stall(12, 0);
+	} else if (call_mode == 1) {
+		send_commandi(14, 0x120000);
+		send_commandi(12, 0);
+		send_commandi_stall(0, 0);
+	} else {
+		send_commandi(11, 0);
+	}
+	context = pList;
+	size = (unsigned int)context->current - (unsigned int)context->start;
+	__aw_list_mode = context->parent_context;
+	pList = &_ctx[__aw_list_mode];
+	return size;
+}
+
+int sceGuFinishId(unsigned int id)
+{
+	GuContext *context;
+	int size;
+
+	id &= 0xffff;
+	if (__aw_list_mode == 0 || __aw_list_mode == 2) {
+		send_commandi(15, id);
+		send_commandi_stall(12, 0);
+	} else if (call_mode == 1) {
+		send_commandi(14, 0x120000);
+		send_commandi(12, 0);
+		send_commandi_stall(0, 0);
+	} else {
+		send_commandi(11, 0);
+	}
+	context = pList;
+	size = (unsigned int)context->current - (unsigned int)context->start;
+	__aw_list_mode = context->parent_context;
+	pList = &_ctx[__aw_list_mode];
+	return size;
+}
+
+void sceGuCallMode(int mode)
+{
+	call_mode = mode;
+}
+
+void sceGuSignal(int signal, int behavior);
+void sceGuSignal(int signal, int behavior)
+{
+	send_commandi(14, (behavior & 0xffff) | ((signal & 0xff) << 16));
+	send_commandi(12, 0);
+	if (signal == 3) {
+		send_commandi(15, 0);
+		send_commandi(12, 0);
+	}
+	send_commandi_stall(0, 0);
+}
+
+void sceGuBreak(int mode)
+{
+	sceGeBreak(mode, bParam);
+}
+
+void sceGuContinue(void)
+{
+	sceGeContinue();
+}
+
+void sceGuCallList(const void *list);
+void sceGuCallList(const void *list)
+{
+	unsigned int list_addr = (unsigned int)list;
+
+	if (call_mode == 1) {
+		send_commandi(14, (list_addr >> 16) | 0x110000);
+		send_commandi(12, list_addr & 0xffff);
+		send_commandi_stall(0, 0);
+	} else {
+		send_commandi(16, (list_addr >> 8) & 0xf0000);
+		send_commandi_stall(10, list_addr & 0xffffff);
+	}
+}
+
+void sceGuSendList(int mode, const void *list, void *context)
+{
+	struct {
+		int size;
+		void *context;
+		int reserved[2];
+	} args;
+
+	intrParam.index = 0;
+	args.size = 8;
+	args.context = context;
+	if (mode == 1)
+		queid[1] = sceGeListEnQueueHead(list, 0, intrCode, &args);
+	else
+		queid[1] = sceGeListEnQueue(list, 0, intrCode, &args);
+}
+
+int sceGuCheckList(void)
+{
+	return (int)pList->current - (int)pList->start;
+}
+
+int sceGuSync(int mode, int what);
+int sceGuSync(int mode, int what)
+{
+	switch (mode) {
+	case 0:
+		return sceGeDrawSync(what);
+	case 1:
+	case 2:
+	default:
+		return 0;
+	case 3:
+		return sceGeListSync(queid[0], what);
+	case 4:
+		return sceGeListSync(queid[1], what);
+	}
+}
+
+void sceGuSignalSync(int signal)
+{
+	int i;
+
+	for (;;) {
+		for (i = 0; i < 16; i++) {
+			if (i >= intrParam.index)
+				break;
+			if (intrParam.signals[i] == (unsigned short)signal)
+				return;
+		}
+		sceKernelWaitEventFlag(intrParam.event, 1, 0, 0, 0);
+		sceKernelClearEventFlag(intrParam.event, ~1);
+	}
+}
+
+void sceGuEnable(int state)
+{
+	switch (state) {
+	case 0:
+		send_commandi(34, 1);
+		break;
+	case 1:
+		send_commandi(35, 1);
+		break;
+	case 2:
+		_ctx[__aw_list_mode].scissor_enable = 1;
+		send_commandi(212, (_ctx[__aw_list_mode].scissor_start[1] << 10) | _ctx[__aw_list_mode].scissor_start[0]);
+		send_commandi(213, (_ctx[__aw_list_mode].scissor_end[1] << 10) | _ctx[__aw_list_mode].scissor_end[0]);
+		break;
+	case 3:
+		send_commandi(36, 1);
+		break;
+	case 4:
+		send_commandi(33, 1);
+		break;
+	case 5:
+		send_commandi(29, 1);
+		break;
+	case 6:
+		send_commandi(32, 1);
+		break;
+	case 7:
+		send_commandi(31, 1);
+		break;
+	case 8:
+		send_commandi(28, 1);
+		break;
+	case 9:
+		send_commandi(30, 1);
+		break;
+	case 10:
+		send_commandi(23, 1);
+		break;
+	case 11:
+		send_commandi(24, 1);
+		break;
+	case 12:
+		send_commandi(25, 1);
+		break;
+	case 13:
+		send_commandi(26, 1);
+		break;
+	case 14:
+		send_commandi(27, 1);
+		break;
+	case 15:
+		send_commandi(37, 1);
+		break;
+	case 16:
+		send_commandi(38, 1);
+		break;
+	case 17:
+		send_commandi(39, 1);
+		break;
+	case 18:
+		send_commandi(40, 1);
+		break;
+	case 19:
+		send_commandi(81, 1);
+		break;
+	case 20:
+		send_commandi(56, 1);
+		break;
+	case 21:
+		_ctx[__aw_list_mode].fragment_2x = 0x10000;
+		send_commandi(201, 0x10000 | _ctx[__aw_list_mode].texture_function);
+		break;
+	}
+	if (state < 22)
+		__gu_status |= (1 << state);
+}
+
+
+void sceGuDisable(int state)
+{
+	GuDrawBuffer *fb = &FBuf;
+
+	switch (state) {
+	case 0:
+		send_commandi(34, 0);
+		break;
+	case 1:
+		send_commandi(35, 0);
+		break;
+	case 2:
+		{
+			int h = fb->height - 1;
+			int w = fb->width - 1;
+
+			_ctx[__aw_list_mode].scissor_enable = 0;
+			send_commandi(212, 0);
+			send_commandi(213, (h << 10) | w);
+		}
+		break;
+	case 3:
+		send_commandi(36, 0);
+		break;
+	case 4:
+		send_commandi(33, 0);
+		break;
+	case 5:
+		send_commandi(29, 0);
+		break;
+	case 6:
+		send_commandi(32, 0);
+		break;
+	case 7:
+		send_commandi(31, 0);
+		break;
+	case 8:
+		send_commandi(28, 0);
+		break;
+	case 9:
+		send_commandi(30, 0);
+		break;
+	case 10:
+		send_commandi(23, 0);
+		break;
+	case 11:
+		send_commandi(24, 0);
+		break;
+	case 12:
+		send_commandi(25, 0);
+		break;
+	case 13:
+		send_commandi(26, 0);
+		break;
+	case 14:
+		send_commandi(27, 0);
+		break;
+	case 15:
+		send_commandi(37, 0);
+		break;
+	case 16:
+		send_commandi(38, 0);
+		break;
+	case 17:
+		send_commandi(39, 0);
+		break;
+	case 18:
+		send_commandi(40, 0);
+		break;
+	case 19:
+		send_commandi(81, 0);
+		break;
+	case 20:
+		send_commandi(56, 0);
+		break;
+	case 21:
+		_ctx[__aw_list_mode].fragment_2x = 0;
+		send_commandi(201, _ctx[__aw_list_mode].texture_function);
+		break;
+	}
+	if (state < 22)
+		__gu_status &= ~(1 << state);
+}
+
+int sceGuGetStatus(int state)
+{
+	if (state < 22)
+		return (__gu_status >> state) & 1;
+	return 0;
+}
+
+unsigned int sceGuGetAllStatus(void)
+{
+	return __gu_status;
+}
+
+void sceGuSetStatus(int state, int status)
+{
+	if (status == 0)
+		sceGuDisable(state);
+	else
+		sceGuEnable(state);
+}
+
+void sceGuSetAllStatus(unsigned int status)
+{
+	int i;
+
+	for (i = 0; i < 22; i++) {
+		if ((status >> i) & 1)
+			sceGuEnable(i);
+		else
+			sceGuDisable(i);
+	}
+}
+
+void sceGuSetMatrix(int type, const ScePspFMatrix4 *matrix);
+void sceGuSetMatrix(int type, const ScePspFMatrix4 *matrix)
+{
+	const float *fmatrix = &matrix->x.x;
+
+	switch (type) {
+	case 0:
+		send_commandf(62, 0);
+		send_commandf(63, fmatrix[0]); send_commandf(63, fmatrix[1]); send_commandf(63, fmatrix[2]); send_commandf(63, fmatrix[3]);
+		send_commandf(63, fmatrix[4]); send_commandf(63, fmatrix[5]); send_commandf(63, fmatrix[6]); send_commandf(63, fmatrix[7]);
+		send_commandf(63, fmatrix[8]); send_commandf(63, fmatrix[9]); send_commandf(63, fmatrix[10]); send_commandf(63, fmatrix[11]);
+		send_commandf(63, fmatrix[12]); send_commandf(63, fmatrix[13]); send_commandf(63, fmatrix[14]); send_commandf(63, fmatrix[15]);
+		break;
+	case 1:
+		send_commandf(60, 0);
+		send_commandf(61, fmatrix[0]); send_commandf(61, fmatrix[1]); send_commandf(61, fmatrix[2]);
+		send_commandf(61, fmatrix[4]); send_commandf(61, fmatrix[5]); send_commandf(61, fmatrix[6]);
+		send_commandf(61, fmatrix[8]); send_commandf(61, fmatrix[9]); send_commandf(61, fmatrix[10]);
+		send_commandf(61, fmatrix[12]); send_commandf(61, fmatrix[13]); send_commandf(61, fmatrix[14]);
+		break;
+	case 2:
+		send_commandf(58, 0);
+		send_commandf(59, fmatrix[0]); send_commandf(59, fmatrix[1]); send_commandf(59, fmatrix[2]);
+		send_commandf(59, fmatrix[4]); send_commandf(59, fmatrix[5]); send_commandf(59, fmatrix[6]);
+		send_commandf(59, fmatrix[8]); send_commandf(59, fmatrix[9]); send_commandf(59, fmatrix[10]);
+		send_commandf(59, fmatrix[12]); send_commandf(59, fmatrix[13]); send_commandf(59, fmatrix[14]);
+		break;
+	case 3:
+		send_commandf(64, 0);
+		send_commandf(65, fmatrix[0]); send_commandf(65, fmatrix[1]); send_commandf(65, fmatrix[2]);
+		send_commandf(65, fmatrix[4]); send_commandf(65, fmatrix[5]); send_commandf(65, fmatrix[6]);
+		send_commandf(65, fmatrix[8]); send_commandf(65, fmatrix[9]); send_commandf(65, fmatrix[10]);
+		send_commandf(65, fmatrix[12]); send_commandf(65, fmatrix[13]); send_commandf(65, fmatrix[14]);
+		break;
+	}
+}
+
+void sceGuDrawArray(int prim, int vtype, int count, const void *indices, const void *vertices);
+void sceGuDrawArray(int prim, int vtype, int count, const void *indices, const void *vertices)
+{
+	if (vtype)
+		send_commandi(18, vtype);
+	if (indices) {
+		send_commandi(16, (((unsigned int)indices) >> 8) & 0xf0000);
+		send_commandi(2, ((unsigned int)indices) & 0xffffff);
+	}
+	if (vertices) {
+		send_commandi(16, (((unsigned int)vertices) >> 8) & 0xf0000);
+		send_commandi(1, ((unsigned int)vertices) & 0xffffff);
+	}
+	send_commandi_stall(4, (prim << 16) | count);
+}
+
+void sceGuDrawArrayN(int prim, int vtype, int count, int a3, const void *indices, const void *vertices);
+void sceGuDrawArrayN(int prim, int vtype, int count, int n, const void *indices, const void *vertices)
+{
+	if (vtype)
+		send_commandi(18, vtype);
+	if (indices) {
+		send_commandi(16, (((unsigned int)indices) >> 8) & 0xf0000);
+		send_commandi(2, ((unsigned int)indices) & 0xffffff);
+	}
+	if (vertices) {
+		send_commandi(16, (((unsigned int)vertices) >> 8) & 0xf0000);
+		send_commandi(1, ((unsigned int)vertices) & 0xffffff);
+	}
+	prim = (prim << 16) | count;
+	{
+		int i;
+
+		for (i = 0; i < n - 1; i++)
+			send_commandi(4, prim);
+	}
+	send_commandi_stall(4, prim);
+}
+
+void sceGuDrawBezier(int vtype, int ucount, int vcount, const void *indices, const void *vertices);
+void sceGuDrawBezier(int vtype, int ucount, int vcount, const void *indices, const void *vertices)
+{
+	if (vtype)
+		send_commandi(18, vtype);
+	if (indices) {
+		send_commandi(16, (((unsigned int)indices) >> 8) & 0xf0000);
+		send_commandi(2, ((unsigned int)indices) & 0xffffff);
+	}
+	if (vertices) {
+		send_commandi(16, (((unsigned int)vertices) >> 8) & 0xf0000);
+		send_commandi(1, ((unsigned int)vertices) & 0xffffff);
+	}
+	send_commandi_stall(5, (vcount << 8) | ucount);
+}
+
+void sceGuDrawSpline(int vtype, int ucount, int vcount, int uedge, int vedge, const void *indices, const void *vertices);
+void sceGuDrawSpline(int vtype, int ucount, int vcount, int uedge, int vedge, const void *indices, const void *vertices)
+{
+	if (vtype)
+		send_commandi(18, vtype);
+	if (indices) {
+		send_commandi(16, (((unsigned int)indices) >> 8) & 0xf0000);
+		send_commandi(2, ((unsigned int)indices) & 0xffffff);
+	}
+	if (vertices) {
+		send_commandi(16, (((unsigned int)vertices) >> 8) & 0xf0000);
+		send_commandi(1, ((unsigned int)vertices) & 0xffffff);
+	}
+	send_commandi_stall(6, (vedge << 18) | (uedge << 16) | (vcount << 8) | ucount);
+}
+
+void sceGuBeginObject(int vtype, int count, const void *indices, const void *vertices)
+{
+	if (vtype)
+		send_commandi(18, vtype);
+	if (indices) {
+		send_commandi(16, (((unsigned int)indices) >> 8) & 0xf0000);
+		send_commandi(2, ((unsigned int)indices) & 0xffffff);
+	}
+	if (vertices) {
+		send_commandi(16, (((unsigned int)vertices) >> 8) & 0xf0000);
+		send_commandi(1, ((unsigned int)vertices) & 0xffffff);
+	}
+	send_commandi(7, count);
+	p_bbox[n_bbox++] = pList->current;
+	send_commandi(16, 0);
+	send_commandi(9, 0);
+}
+
+void sceGuEndObject(void)
+{
+	unsigned int *current = pList->current;
+
+	pList->current = p_bbox[n_bbox - 1];
+	send_commandi(16, (((unsigned int)current) >> 8) & 0xf0000);
+	send_commandi(9, ((unsigned int)current) & 0xffffff);
+	pList->current = current;
+	sceGeListUpdateStallAddr(queid[0], current);
+	n_bbox--;
+}
+
+typedef struct __attribute__((packed)) {
+	unsigned short u, v;
+	short x, y, z;
+} GuSpriteVertex;
+
+void sceGuDrawSprite(int x, int y, int z, int u, int v, int flip, int rotate)
+{
+	GuSpriteVertex *vtx = (GuSpriteVertex *)sceGuGetMemory(2 * sizeof(GuSpriteVertex));
+	GuSpriteVertex tmp;
+
+	vtx[0].u = u;
+	vtx[0].v = v;
+	vtx[0].x = x;
+	vtx[0].y = y;
+	vtx[0].z = z;
+	vtx[1].u = _ctx[__aw_list_mode].sprite_mode[0] + u;
+	vtx[1].v = _ctx[__aw_list_mode].sprite_mode[1] + v;
+	vtx[1].x = _ctx[__aw_list_mode].sprite_mode[2] + x;
+	vtx[1].y = _ctx[__aw_list_mode].sprite_mode[3] + y;
+	vtx[1].z = z;
+
+	switch (flip) {
+	case 0:
+		break;
+	case 1:
+		tmp.u = vtx[0].u;
+		vtx[0].u = vtx[1].u;
+		vtx[1].u = tmp.u;
+		break;
+	case 2:
+		tmp.v = vtx[0].v;
+		vtx[0].v = vtx[1].v;
+		vtx[1].v = tmp.v;
+		break;
+	case 3:
+		tmp.u = vtx[0].u;
+		tmp.v = vtx[0].v;
+		vtx[0].u = vtx[1].u;
+		vtx[0].v = vtx[1].v;
+		vtx[1].u = tmp.u;
+		vtx[1].v = tmp.v;
+		break;
+	}
+	switch (rotate) {
+	case 0:
+		break;
+	case 1:
+		tmp.y = vtx[0].y;
+		vtx[0].y = vtx[1].y;
+		vtx[1].y = tmp.y;
+		break;
+	case 2:
+		tmp.x = vtx[0].x;
+		tmp.y = vtx[0].y;
+		vtx[0].x = vtx[1].x;
+		vtx[0].y = vtx[1].y;
+		vtx[1].x = tmp.x;
+		vtx[1].y = tmp.y;
+		break;
+	case 3:
+		tmp.x = vtx[0].x;
+		vtx[0].x = vtx[1].x;
+		vtx[1].x = tmp.x;
+		break;
+	}
+	sceGuDrawArray(6, 0x800102, 2, 0, vtx);
+}
+
+void sceGuSpriteMode(int a0, int a1, int a2, int a3)
+{
+	GuContext *context = &_ctx[__aw_list_mode];
+
+	context->sprite_mode[0] = a0;
+	context->sprite_mode[1] = a1;
+	context->sprite_mode[2] = a2;
+	context->sprite_mode[3] = a3;
+}
+
+void sceGuCopyImage(int psm, int sx, int sy, int width, int height, int srcw, void *src, int dx, int dy, int destw, void *dest);
+void sceGuCopyImage(int psm, int sx, int sy, int width, int height, int srcw, void *src, int dx, int dy, int destw, void *dest)
+{
+	int is32 = (psm ^ 0x03) ? 0 : 1;
+
+	send_commandi(178, ((unsigned int)src) & 0xffffff);
+	send_commandi(179, ((((unsigned int)src) & 0xff000000) >> 8) | srcw);
+	send_commandi(235, (sy << 10) | sx);
+	send_commandi(180, ((unsigned int)dest) & 0xffffff);
+	send_commandi(181, ((((unsigned int)dest) & 0xff000000) >> 8) | destw);
+	send_commandi(236, (dy << 10) | dx);
+	send_commandi(238, ((height - 1) << 10) | (width - 1));
+	send_commandi(234, is32);
+}
+
+void sceGuClearColor(unsigned int color)
+{
+	_ctx[__aw_list_mode].clear_color = color;
+}
+
+void sceGuClearStencil(unsigned int stencil)
+{
+	_ctx[__aw_list_mode].clear_stencil = stencil;
+}
+
+void sceGuClearDepth(unsigned int depth)
+{
+	_ctx[__aw_list_mode].clear_depth = depth;
+}
+
+struct Vertex {
+	unsigned int color;
+	unsigned short x, y, z;
+	unsigned short pad;
+};
+
+void sceGuClear(int flags)
+{
+	GuDrawBuffer *fb = &FBuf;
+	unsigned int filter;
+	struct Vertex *vertices;
+	int count;
+
+	if (FBuf.pixel_size == 3)
+		filter = (_ctx[__aw_list_mode].clear_stencil << 24) | (_ctx[__aw_list_mode].clear_color & 0xffffff);
+	else if (FBuf.pixel_size == 1)
+		filter = (_ctx[__aw_list_mode].clear_stencil << 31) | (_ctx[__aw_list_mode].clear_color & 0xffffff);
+	else if (FBuf.pixel_size == 2)
+		filter = (_ctx[__aw_list_mode].clear_stencil << 28) | (_ctx[__aw_list_mode].clear_color & 0xffffff);
+	else if (FBuf.pixel_size == 0)
+		filter = _ctx[__aw_list_mode].clear_color & 0xffffff;
+	else
+		filter = 0;
+	if (flags & 0x10) {
+		int i;
+
+		count = 16;
+		vertices = (struct Vertex *)sceGuGetMemory(count * sizeof(struct Vertex));
+		for (i = 0; i < count; i++) {
+			struct Vertex *curr = &vertices[i];
+			int j = i / 2;
+			int k = i % 2;
+
+			curr->color = filter;
+			curr->x = (j + k) * 64;
+			curr->y = k * fb->height;
+			curr->z = _ctx[__aw_list_mode].clear_depth;
+		}
+	} else {
+		count = 2;
+		vertices = (struct Vertex *)sceGuGetMemory(count * sizeof(struct Vertex));
+		vertices[0].color = filter;
+		vertices[0].x = 0;
+		vertices[0].y = 0;
+		vertices[0].z = _ctx[__aw_list_mode].clear_depth;
+		vertices[1].color = filter;
+		vertices[1].x = fb->width;
+		vertices[1].y = fb->height;
+		vertices[1].z = _ctx[__aw_list_mode].clear_depth;
+	}
+	send_commandi(211, ((flags & 7) << 8) | 1);
+	sceGuDrawArray(6, 0x80011C, count, 0, vertices);
+	send_commandi(211, 0);
+}
+
+void sceGuDrawBuffer(int psm, void *fbp, int frame_width);
+void sceGuDrawBuffer(int psm, void *fbp, int frame_width)
+{
+	FBuf.pixel_size = psm;
+	FBuf.frame_buffer = fbp;
+	FBuf.frame_width = frame_width;
+	if (!FBuf.depth_buffer && FBuf.height)
+		FBuf.depth_buffer = (char *)fbp + FBuf.height * frame_width * 4;
+	if (!FBuf.depth_width)
+		FBuf.depth_width = frame_width;
+	send_commandi(210, psm);
+	send_commandi(156, ((unsigned int)FBuf.frame_buffer) & 0xffffff);
+	send_commandi(157, ((((unsigned int)FBuf.frame_buffer) & 0xff000000) >> 8) | frame_width);
+	send_commandi(158, ((unsigned int)FBuf.depth_buffer) & 0xffffff);
+	send_commandi(159, ((((unsigned int)FBuf.depth_buffer) & 0xff000000) >> 8) | FBuf.depth_width);
+}
+
+void sceGuDrawBufferList(int psm, void *fbp, int frame_width)
+{
+	send_commandi(210, psm);
+	send_commandi(156, ((unsigned int)fbp) & 0xffffff);
+	send_commandi(157, ((((unsigned int)fbp) & 0xff000000) >> 8) | frame_width);
+}
+
+void sceGuDepthBuffer(void *zbp, int frame_width);
+void sceGuDepthBuffer(void *zbp, int frame_width)
+{
+	FBuf.depth_buffer = zbp;
+	if (!FBuf.depth_width)
+		FBuf.depth_width = frame_width;
+	if (FBuf.depth_width != frame_width)
+		FBuf.depth_width = frame_width;
+	send_commandi(158, ((unsigned int)FBuf.depth_buffer) & 0xffffff);
+	send_commandi(159, ((((unsigned int)FBuf.depth_buffer) & 0xff000000) >> 8) | FBuf.depth_width);
+}
+
+void sceGuDispBuffer(int width, int height, void *dbp, int frame_width);
+void sceGuDispBuffer(int width, int height, void *dispbp, int dispbw)
+{
+	FBuf.width = width;
+	FBuf.height = height;
+	FBuf.disp_buffer = dispbp;
+	if (!FBuf.frame_width)
+		FBuf.frame_width = dispbw;
+	if (FBuf.frame_width != dispbw)
+		FBuf.frame_width = dispbw;
+	draw_region(0, 0, FBuf.width, FBuf.height);
+	sceDisplaySetMode(0, FBuf.width, FBuf.height);
+	if (disp_sw == 1)
+		sceDisplaySetFrameBuf((char *)vram_top + (unsigned int)FBuf.disp_buffer, dispbw, FBuf.pixel_size, 1);
+}
+
+int sceGuDisplay(int state);
+int sceGuDisplay(int state)
+{
+	int old;
+	GuDrawBuffer *fb = &FBuf;
+
+	if (!state)
+		sceDisplaySetFrameBuf(0, 0, 0, 1);
+	else
+		sceDisplaySetFrameBuf((char *)vram_top + (unsigned int)fb->disp_buffer, fb->frame_width, fb->pixel_size, 1);
+	old = disp_sw;
+	disp_sw = state;
+	return old;
+}
+
+void *sceGuSwapBuffers(void)
+{
+	void *temp;
+
+	flush_font();
+	temp = FBuf.frame_buffer;
+	FBuf.frame_buffer = FBuf.disp_buffer;
+	FBuf.disp_buffer = temp;
+	if (disp_sw == 1)
+		sceDisplaySetFrameBuf((char *)vram_top + (unsigned int)temp, FBuf.frame_width, FBuf.pixel_size, 0);
+	aw_frame = aw_frame == 0;
+	return FBuf.frame_buffer;
+}
+
+void sceGuViewport(int cx, int cy, int width, int height);
+void sceGuViewport(int cx, int cy, int width, int height)
+{
+	float sx = width / 2;
+	float sy = -height / 2;
+	float x = cx;
+	float y = cy;
+
+	send_commandf(66, sx);
+	send_commandf(67, sy);
+	send_commandf(69, x);
+	send_commandf(70, y);
+}
+
+void sceGuDepthRange(int near, int far)
+{
+	float sz, tz;
+	int minz, maxz;
+
+	_ctx[__aw_list_mode].near_plane = near;
+	_ctx[__aw_list_mode].far_plane = far;
+	if (near < far) {
+		minz = near;
+		maxz = far;
+	} else {
+		minz = far;
+		maxz = near;
+	}
+	tz = (float)((near + far) / 2);
+	sz = tz - (float)near;
+	tz = tz + (float)_ctx[__aw_list_mode].depth_offset;
+	send_commandf(68, sz);
+	send_commandf(71, tz);
+	send_commandi(214, minz);
+	send_commandi(215, maxz);
+}
+
+void sceGuDepthOffset(unsigned int offset)
+{
+	GuContext *context = &_ctx[__aw_list_mode];
+
+	context->depth_offset = offset;
+	sceGuDepthRange(context->near_plane, context->far_plane);
+}
+
+void sceGuOffset(unsigned int x, unsigned int y);
+void sceGuOffset(unsigned int x, unsigned int y)
+{
+	unsigned int ox = x << 4;
+	unsigned int oy = y << 4;
+
+	send_commandi(76, ox);
+	send_commandi(77, oy);
+}
+
+void sceGuPatchDivide(int ulevel, int vlevel)
+{
+	send_commandi(54, ((vlevel << 8) | ulevel));
+}
+
+void sceGuPatchPrim(int prim);
+void sceGuPatchPrim(int prim)
+{
+	if (prim == 4)
+		send_commandi(55, 0);
+	else if (prim == 2)
+		send_commandi(55, 1);
+	else if (prim == 0)
+		send_commandi(55, 2);
+}
+
+void sceGuAmbient(unsigned int color)
+{
+	send_commandi(92, color & 0xffffff);
+	send_commandi(93, color >> 24);
+}
+
+void sceGuColor(unsigned int color)
+{
+	sceGuMaterial(7, color);
+}
+
+void sceGuColorMaterial(int components)
+{
+	send_commandi(83, components);
+}
+
+void sceGuMaterial(int mode, unsigned int color)
+{
+	if (mode & 0x01) {
+		send_commandi(85, color & 0xffffff);
+		send_commandi(88, color >> 24);
+	}
+	if (mode & 0x02)
+		send_commandi(86, color & 0xffffff);
+	if (mode & 0x04)
+		send_commandi(87, color & 0xffffff);
+}
+
+void sceGuAmbientColor(unsigned int color)
+{
+	send_commandi(85, color & 0xffffff);
+	send_commandi(88, color >> 24);
+}
+
+void sceGuModelColor(unsigned int emissive, unsigned int ambient, unsigned int diffuse, unsigned int specular)
+{
+	send_commandi(84, emissive & 0xffffff);
+	send_commandi(86, diffuse & 0xffffff);
+	send_commandi(85, ambient & 0xffffff);
+	send_commandi(87, specular & 0xffffff);
+}
+
+void sceGuSpecular(float power)
+{
+	send_commandf(91, power);
+}
+
+void sceGuFrontFace(int order)
+{
+	if (order)
+		send_commandi(155, 0);
+	else
+		send_commandi(155, 1);
+}
+
+void sceGuPatchFrontFace(int arg0)
+{
+	send_commandi(56, arg0);
+}
+
+void sceGuShadeModel(int mode);
+void sceGuShadeModel(int mode)
+{
+	if (mode != 1)
+		send_commandi(80, 0);
+	else
+		send_commandi(80, 1);
+}
+
+void sceGuLight(int light, int type, int components, const ScePspFVector3 *position);
+void sceGuLight(int light, int type, int components, const ScePspFVector3 *position)
+{
+	int kind;
+
+	type &= 3;
+	send_commandf(lcmd[light].xpos, position->x);
+	send_commandf(lcmd[light].ypos, position->y);
+	send_commandf(lcmd[light].zpos, position->z);
+	if (components == 8)
+		kind = 2;
+	else
+		kind = (components == 6) ? 1 : 0;
+	send_commandi(lcmd[light].type, (type << 8) | kind);
+}
+
+void sceGuLightMode(int mode)
+{
+	send_commandi(94, mode & 1);
+}
+
+void sceGuLightAtt(int light, float atten0, float atten1, float atten2)
+{
+	send_commandf(lcmd[light].constant, atten0);
+	send_commandf(lcmd[light].linear, atten1);
+	send_commandf(lcmd[light].quadratic, atten2);
+}
+
+void sceGuLightSpot(int light, const ScePspFVector3 *direction, float exponent, float cutoff);
+void sceGuLightSpot(int light, const ScePspFVector3 *direction, float exponent, float cutoff)
+{
+	send_commandf(lcmd[light].exponent, exponent);
+	send_commandf(lcmd[light].cutoff, cutoff);
+	send_commandf(lcmd[light].xdir, direction->x);
+	send_commandf(lcmd[light].ydir, direction->y);
+	send_commandf(lcmd[light].zdir, direction->z);
+}
+
+void sceGuLightColor(int light, int component, unsigned int color);
+void sceGuLightColor(int light, int component, unsigned int color)
+{
+	color &= 0xffffff;
+	switch (component) {
+	case 1:
+		send_commandi(lcmd[light].ambient, color);
+		break;
+	case 2:
+		send_commandi(lcmd[light].diffuse, color);
+		break;
+	case 3:
+		send_commandi(lcmd[light].ambient, color);
+		send_commandi(lcmd[light].diffuse, color);
+		break;
+	case 4:
+		send_commandi(lcmd[light].specular, color);
+		break;
+	case 6:
+		send_commandi(lcmd[light].diffuse, color);
+		send_commandi(lcmd[light].specular, color);
+		break;
+	}
+}
+
+void sceGuTexMode(int tpsm, int maxmips, int a2, int swizzle)
+{
+	_ctx[__aw_list_mode].texture_mode = tpsm;
+	send_commandi(194, (maxmips << 16) | (a2 << 8) | swizzle);
+	send_commandi(195, tpsm);
+	sceGuTexFlush();
+}
+
+void sceGuTexFilter(int min, int mag)
+{
+	send_commandi(198, ((mag << 8) | min));
+}
+
+void sceGuTexFunc(int tfx, int tcc)
+{
+	GuContext *context = &_ctx[__aw_list_mode];
+
+	context->texture_function = (tcc << 8) | tfx;
+	send_commandi(201, context->fragment_2x | ((tcc << 8) | tfx));
+}
+
+void sceGuTexEnvColor(unsigned int color)
+{
+	send_commandi(202, color & 0xffffff);
+}
+
+void sceGuTexWrap(int u, int v)
+{
+	send_commandi(199, ((v << 8) | u));
+}
+
+void sceGuTexLevelMode(unsigned int mode, float bias)
+{
+	int offset = (int)(bias * 16.0f);
+
+	if (offset >= 128)
+		offset = 127;
+	else if (offset < -128)
+		offset = -128;
+	send_commandi(200, (((unsigned int)offset) << 16) | mode);
+}
+
+void sceGuTexMapMode(int mode, unsigned int a1, unsigned int a2)
+{
+	GuContext *context = &_ctx[__aw_list_mode];
+
+	context->texture_map_mode = mode & 0x03;
+	send_commandi(192, context->texture_proj_map_mode | (mode & 0x03));
+	send_commandi(193, ((a2 & 0x03) << 8) | (a1 & 0x03));
+}
+
+void sceGuTexProjMapMode(int mode)
+{
+	GuContext *context = &_ctx[__aw_list_mode];
+
+	context->texture_proj_map_mode = ((mode & 0x03) << 8);
+	send_commandi(192, ((mode & 0x03) << 8) | context->texture_map_mode);
+}
+
+void sceGuTexSync(void)
+{
+	send_commandi(204, 0x000000);
+}
+
+void sceGuTexImage(int mipmap, int width, int height, int tbw, const void *tbp);
+void sceGuTexImage(int mipmap, int width, int height, int tbw, const void *tbp)
+{
+	int w = get_exp(width);
+	int h = get_exp(height);
+	unsigned int hi = (((unsigned int)tbp) >> 8) & 0x0f0000;
+
+	send_commandi(tbpcmd_tbl[mipmap], ((unsigned int)tbp) & 0xffffff);
+	send_commandi(tbwcmd_tbl[mipmap], hi | tbw);
+	send_commandi(tsizecmd_tbl[mipmap], (h << 8) | w);
+	sceGuTexFlush();
+}
+
+void sceGuTexScale(float u, float v)
+{
+	send_commandf(72, u);
+	send_commandf(73, v);
+}
+
+void sceGuTexOffset(float u, float v);
+void sceGuTexOffset(float u, float v)
+{
+	send_commandf(74, u);
+	send_commandf(75, v);
+}
+
+void sceGuTexFlush(void)
+{
+	send_commandf(203, 0.0f);
+}
+
+void sceGuTexSlope(float slope)
+{
+	send_commandf(208, slope);
+}
+
+void sceGuClutMode(int cpsm, int shift, int mask, int a3)
+{
+	send_commandi(197, ((a3 << 0x10) | (mask << 8) | (shift * 4) | cpsm));
+}
+
+void sceGuClutLoad(int num_blocks, const void *cbp)
+{
+	send_commandi(176, ((unsigned int)cbp) & 0xffffff);
+	send_commandi(177, (((unsigned int)cbp) >> 8) & 0xf0000);
+	send_commandi(196, num_blocks);
+}
+
+void sceGuFog(float near, float far, unsigned int color);
+void sceGuFog(float near, float far, unsigned int color)
+{
+	float range = far - near;
+	float distance = 0.0f;
+
+	if (range != 0.0f)
+		distance = 1.0f / range;
+	send_commandi(207, color & 0xffffff);
+	send_commandf(205, far);
+	send_commandf(206, distance);
+}
+
+void sceGuColorFunc(int func, unsigned int color, unsigned int mask)
+{
+	send_commandi(216, func & 0x03);
+	send_commandi(217, color & 0xffffff);
+	send_commandi(218, mask & 0xffffff);
+}
+
+void sceGuAlphaFunc(int a0, int a1, int a2)
+{
+	send_commandi(219, (((a2 & 0xFF) << 0x10) | ((a1 & 0xFF) << 8) | a0));
+}
+
+void sceGuDepthFunc(int function)
+{
+	send_commandi(222, function);
+}
+
+void sceGuDepthMask(int mask)
+{
+	send_commandi(231, mask);
+}
+
+void sceGuPixelMask(unsigned int mask)
+{
+	send_commandi(232, mask & 0xffffff);
+	send_commandi(233, mask >> 24);
+}
+
+void sceGuScissor(int x, int y, int w, int h);
+void sceGuScissor(int x, int y, int w, int h)
+{
+	GuContext *context = &_ctx[__aw_list_mode];
+	int ex = x + w - 1;
+	int ey = y + h - 1;
+
+	context->scissor_start[0] = x;
+	context->scissor_start[1] = y;
+	context->scissor_end[0] = ex;
+	context->scissor_end[1] = ey;
+	if (context->scissor_enable) {
+		send_commandi(212, (y << 10) | x);
+		send_commandi(213, (ey << 10) | ex);
+	}
+}
+
+void sceGuStencilFunc(int func, int ref, int mask)
+{
+	send_commandi(220, (((mask & 0xFF) << 0x10) | ((ref & 0xFF) << 8) | func));
+}
+
+void sceGuLogicalOp(int op)
+{
+	send_commandi(230, op & 0x0f);
+}
+
+void sceGuStencilOp(int fail, int zfail, int zpass)
+{
+	send_commandi(221, ((zpass << 0x10) | (zfail << 8) | fail));
+}
+
+void sceGuBlendFunc(int op, int src, int dest, unsigned int srcfix, unsigned int destfix)
+{
+	send_commandi(223, (op << 8) | (dest << 4) | src);
+	send_commandi(224, srcfix & 0xffffff);
+	send_commandi(225, destfix & 0xffffff);
+}
+
+void sceGuBoneMatrix(unsigned int index, const ScePspFMatrix4 *matrix);
+void sceGuBoneMatrix(unsigned int index, const ScePspFMatrix4 *matrix)
+{
+	send_commandi(42, index * 12);
+	send_commandf(43, matrix->x.x);
+	send_commandf(43, matrix->x.y);
+	send_commandf(43, matrix->x.z);
+	send_commandf(43, matrix->y.x);
+	send_commandf(43, matrix->y.y);
+	send_commandf(43, matrix->y.z);
+	send_commandf(43, matrix->z.x);
+	send_commandf(43, matrix->z.y);
+	send_commandf(43, matrix->z.z);
+	send_commandf(43, matrix->w.x);
+	send_commandf(43, matrix->w.y);
+	send_commandf(43, matrix->w.z);
+}
+
+void sceGuMorphWeight(int index, float weight)
+{
+	send_commandf(44 + index, weight);
+}
+
+void sceGuDebugPrint(int x, int y, unsigned int color, const char *str)
+{
+	int r, g, b, a;
+	int fx, fy;
+	int code;
+	int fontcnt;
+	GuDebugChar *fontbuf;
+
+	fontbuf = aw_fontbuf[aw_frame];
+	fontcnt = aw_fontcnt[aw_frame];
+	fontbuf = &fontbuf[fontcnt];
+	if (fontcnt >= 1024)
+		return;
+
+	fx = x;
+	fy = y;
+
+	r = (color >> 0) & 0xff;
+	g = (color >> 8) & 0xff;
+	b = (color >> 16) & 0xff;
+	a = (color >> 24) & 0xff;
+
+	if (FBuf.pixel_size == 0) {
+		r = r >> 3;
+		g = g >> 2;
+		b = b >> 3;
+		color = (b << 11) | (g << 5) | r;
+	} else if (FBuf.pixel_size == 1) {
+		r = r >> 3;
+		g = g >> 3;
+		b = b >> 3;
+		a = a >> 7;
+		color = (a << 15) | (b << 10) | (g << 5) | r;
+	} else if (FBuf.pixel_size == 2) {
+		r = r >> 4;
+		g = g >> 4;
+		b = b >> 4;
+		a = a >> 4;
+		color = (a << 12) | (b << 8) | (g << 4) | r;
+	}
+
+	while (*str) {
+		if (*str == '\n') {
+			fx = x;
+			fy += 8;
+			str++;
+			continue;
+		}
+		code = *str - '!' + 1;
+
+		fontbuf->x = fx;
+		fontbuf->y = fy;
+		fontbuf->color = color;
+		fontbuf->c = code++;
+
+		fx += 8;
+
+		str++;
+		fontcnt++;
+		fontbuf++;
+	}
+	aw_fontcnt[aw_frame] = fontcnt;
+}
+
+void sceGuDebugFlush(void)
+{
+	flush_font();
+}
+
+void *sceGuSetCallback(int signal, void (*callback)(int))
+{
+	void (*old)(int) = 0;
+
+	switch (signal) {
+	case 1:
+		old = intrParam.signal_func;
+		intrParam.signal_func = callback;
+		break;
+	case 4:
+		old = intrParam.finish_func;
+		intrParam.finish_func = callback;
+		break;
+	}
+	return old;
+}

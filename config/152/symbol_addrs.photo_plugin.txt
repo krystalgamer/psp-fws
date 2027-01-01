@@ -178,7 +178,7 @@ _ZN3vsh10FixedAlloc4LockEPKc = 0x0002238C; // type:func
 _ZN3vsh10FixedAlloc6UnlockEPKc = 0x00022394; // type:func
 _ZN3vsh10FixedAlloc8InstanceEv = 0x0002239C; // type:func
 sceVshCommonUtil_741C9BE1 = 0x000223A4; // type:func
-vsh_2B8B7775 = 0x000223AC; // type:func
+_ZN3vsh16RebootSafeMemory8SetBlockENS0_5BlockEPvj = 0x000223AC; // type:func
 // shared names (tools/add_version.py) begin
 D_0002E4E4 = 0x00022B74; // rom:0x22BF4
 D_0002E514 = 0x00022B9C; // rom:0x22C1C
@@ -1198,3 +1198,5 @@ D_000247E0 = 0x00025560;
 D_00024698 = 0x00025418;
 D_00024740 = 0x000254C0;
 D_00024750 = 0x000254D0;
+D_00024700 = 0x00025480;
+D_00024708 = 0x00025488;
