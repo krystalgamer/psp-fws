@@ -6016,18 +6016,16 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00008D34);
 
 #if FW_VERSION == 260
 s32 func_00008D34(VideoPlayerApp *arg0, s32 arg1) {
-    s32 temp_v1;
-    s32 var_a2;
+    u8 quiet = arg1;
+    s32 ret = 0;
 
-    temp_v1 = arg1 & 0xFF;
-    var_a2 = 0;
     if (arg0->unkB0 != 0) {
-        if (temp_v1 != 0) {
+        if (quiet != 0) {
             arg0->unkB0 = 0U;
         }
-        var_a2 = func_0001A0B8(arg0->unk9C, temp_v1);
+        ret = func_0001A0B8((Class_00017430 *) arg0->unk9C, quiet);
     }
-    return var_a2;
+    return ret;
 }
 #endif
 

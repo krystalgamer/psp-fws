@@ -514,6 +514,7 @@ struct ViewScript {
 };
 class PSJSHeap {
 public:
+    PSJSHeap(void *, unsigned int);
     ~PSJSHeap();
     static void private_free(void*);
     static void *private_malloc(u32);
@@ -2893,14 +2894,15 @@ public:
     void Leave();
 };
 }
+extern "C" paf::CriticalSection PRX_ZERO_LOCK;    /* absolute 0, like PRX_ZERO */
 struct DispatchLock {
 #if FW_VERSION < 150
     s32 state;
     DispatchLock() : state(sceKernelSuspendDispatchThread()) {}
     ~DispatchLock() { sceKernelResumeDispatchThread(state); }
 #else
-    DispatchLock() { ((paf::CriticalSection *) &PRX_ZERO)->Enter(); }
-    ~DispatchLock() { ((paf::CriticalSection *) &PRX_ZERO)->Leave(); }
+    DispatchLock() { PRX_ZERO_LOCK.Enter(); }
+    ~DispatchLock() { PRX_ZERO_LOCK.Leave(); }
 #endif
 };
 #endif
@@ -3266,6 +3268,12 @@ struct PageCtl {
     s32 unk24;
     s32 unk28;
     s32 IsOpen();
+    bool IsShown() {
+        if (!opened) {
+            return false;
+        }
+        return w14 != 0 ? *(bool *) &w14->unk1FE : opened;
+    }
     void Activate() {
         if (IsOpen() == 0) {
             v5();
@@ -5217,7 +5225,7 @@ s32 func_00019CE0(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00019EA4(void);
 void func_00019EC4(M2C_UNK **arg0);
 void func_00019ED4(M2C_UNK **arg0);
-s32 func_0001A0B8(s32, s32);
+s32 func_0001A0B8(struct Class_00017430 *, u8);
 #if FW_VERSION == 103
 s32 func_0001A200(s32 *t);
 #endif
