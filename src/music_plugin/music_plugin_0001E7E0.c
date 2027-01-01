@@ -859,6 +859,9 @@ struct MusicPlayerEvent {
     s32 error;
     s32 unk28;
     s32 unk2C;
+#if FW_VERSION >= 103
+    s32 unk30;
+#endif
 };
 extern "C" {
 extern u8 D_00061FDD;
@@ -1075,10 +1078,6 @@ extern s32 D_00061FE8;
 /* player callback: keep the event and flag what func_0001D94C has to report */
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001DBF0);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
 namespace paf {
 class CriticalSection {
@@ -1091,12 +1090,24 @@ public:
 /* imported from paf: the loader fills in its address */
 extern "C" paf::CriticalSection pafCriticalSection;
 
-/* scoped lock of the player state; 1.00 stopped the dispatcher here and kept its state in the object */
+#endif
+
+#if FW_VERSION < 201
+/* scoped lock of the player state: 1.00 and 1.03 stop the dispatcher, 1.50 and 1.52 enter a critical section */
 struct PlayerLock1EB48 {
-    s32 unk0[4];
+    s32 state[4];
+#if FW_VERSION < 150
+    PlayerLock1EB48() { state[0] = sceKernelSuspendDispatchThread(); }
+    ~PlayerLock1EB48() { sceKernelResumeDispatchThread(state[0]); }
+#else
     PlayerLock1EB48() { pafCriticalSection.Enter(); }
     ~PlayerLock1EB48() { pafCriticalSection.Leave(); }
+#endif
 };
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001DBF0);
 #endif
 
 #if FW_VERSION == 150
@@ -1382,14 +1393,16 @@ void func_0001F360(void) {
 #endif
 
 #if FW_VERSION == 100
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_0001DBF0(const MusicPlayerEvent *arg0) {
     MusicPlayerEvent ev = *arg0;
     const MusicPlayerEvent *p = &ev; /* the original reads the copy both directly and through a pointer */
     s32 code;
     s32 err;
-    s32 sp[4];
+    PlayerLock1EB48 lock;
 
-    sp[0] = sceKernelSuspendDispatchThread();
     switch (ev.error) {
         case 0x500E:
         case 0x500F:
@@ -1397,7 +1410,6 @@ extern "C" s32 func_0001DBF0(const MusicPlayerEvent *arg0) {
         default:
             D_00061FF8 = *p;
             err = p->error;
-            sceKernelResumeDispatchThread(sp[0]);
             return err;
         case 0x5009:
         case 0x500A:
@@ -1408,7 +1420,6 @@ extern "C" s32 func_0001DBF0(const MusicPlayerEvent *arg0) {
             }
         check:
             if (code != 6) {
-                sceKernelResumeDispatchThread(sp[0]);
                 return 0;
             }
             break;
@@ -1493,7 +1504,6 @@ extern "C" s32 func_0001DBF0(const MusicPlayerEvent *arg0) {
     } else {
         D_00061FDE = 0;
     }
-    sceKernelResumeDispatchThread(sp[0]);
     return 0;
 }
 #endif

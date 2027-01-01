@@ -205,7 +205,7 @@ segments:
       - [0x64F48, .rodata, music_plugin_0004FD3C]
       - [0x64FB8, .rodata, music_plugin_000506B4]
       - [0x65000, .rodata, music_plugin_00050C68]
-      - [0x65030, .rodata, music_plugin_0516C8]
+      - [0x65024, .rodata, music_plugin_0516C8]
       - [0x650D4, .rodata, music_plugin_00051C04]
       - [0x65268, .rodata, music_plugin_00052EF0]
       - [0x652B0, .rodata, music_plugin_00054E44]
