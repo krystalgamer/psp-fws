@@ -541,7 +541,52 @@ void func_00018290(s32 arg0) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018B50);
+struct VMapVal18C4C {
+    u8 f00;
+    s32 f04;
+    s32 f08;
+    s32 f0C;
+    s32 f10;
+    paf::SurfaceRCPtr<paf::Surface> surf14;
+    paf::SurfaceRCPtr<paf::Surface> surf18;
+    s32 f1C;
+    s32 f20;
+    s32 f24;
+    s32 f28;
+    inline VMapVal18C4C() : f00(0), f04(0), f08(0), f0C(0), f10(0), surf14(0), surf18(0) {
+        f1C = -1;
+        f20 = 0;
+        f24 = 0;
+        f28 = 0;
+    }
+    inline ~VMapVal18C4C() {
+        surf14 = (paf::Surface *) 0;
+        surf18 = (paf::Surface *) 0;
+    }
+};
+struct VMapPair {
+    s32 key;
+    VMapVal18C4C val;
+};
+struct VMapIterDef {
+    VMapNode *node;
+    inline VMapIterDef() {}
+    inline VMapIterDef(VMapNode *n) : node(n) {}
+    inline VMapIterDef(const VMapIterDef &o) : node(o.node) {}
+};
+
+u8 *VMap::FindOrInsert(s32 *key) {
+    VMapIterDef it;
+    ((void (*)(void *, VMap *, const s32 *)) func_000187D8)(&it, this, key);
+    VMapIter end(0);
+    if (it.node == end.node) {
+        VMapPair kv;
+        kv.key = *key;
+        VMapInsertResult res = this->Insert(kv);
+        return (u8 *) res.it.node + 0x10;
+    }
+    return (u8 *) it.node + 0x10;
+}
 
 MusicListIter func_00018574(MusicList *arg1, MusicListIter arg2) {
     MusicListIter r;
@@ -615,7 +660,108 @@ s32 *func_000187D8(s32 *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018810);
+struct SurfPtr_18810 {
+    paf::Surface *ptr;
+    SurfPtr_18810(const SurfPtr_18810 &o) {
+        func_00012F80((s32 *)this, (s32 *)&o);
+    }
+    SurfPtr_18810 &operator=(const SurfPtr_18810 &o) {
+        ((paf::SurfaceRCPtr<paf::Surface> *)this)->operator=(o.ptr);
+        return *this;
+    }
+};
+
+struct Val_18810 {
+    bool b0;
+    s32 u04;
+    s32 u08;
+    s32 u0C;
+    s32 u10;
+    SurfPtr_18810 p1;
+    SurfPtr_18810 p2;
+    s32 u1C;
+    s32 u20;
+    s32 u24;
+    s32 u28;
+};
+
+struct Pair_18810 {
+    void *key;
+    Val_18810 val;
+};
+
+struct Less_18810 {
+    ~Less_18810() {}
+    inline s32 operator()(void *const &a, void *const &b) const {
+        return a < b;
+    }
+};
+
+struct Node_18810 {
+    Node_18810 *parent;
+    Node_18810 *left;
+    Node_18810 *right;
+    Pair_18810 kv;
+    s8 red;
+    Node_18810(Node_18810 *p, const Pair_18810 &v) : parent(p), left(0), right(0), kv(v), red(1) {}
+};
+
+struct Tree_18810 {
+    Node_18810 *root;
+    s32 count;
+};
+
+static inline bool BothRed_18810(const Node_18810 *n) {
+    return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
+}
+struct RbTree_00018DDC;
+struct RbNode_00018DDC;
+extern "C" void func_000194B0(RbTree_00018DDC *tree, RbNode_00018DDC *x);
+
+extern "C" void *func_00018810(Tree_18810 *tree, const void *kv_, bool *inserted) {
+    const Pair_18810 &kv = *(const Pair_18810 *) kv_;
+    Node_18810 *parent = 0;
+    s32 dir = 0;
+    Node_18810 *n = tree->root;
+    Less_18810 less;
+
+    while (n != 0) {
+        parent = n;
+        if (BothRed_18810(n)) {
+            func_000194B0((RbTree_00018DDC *) tree, (RbNode_00018DDC *) n);
+        }
+        if (less(kv.key, n->kv.key)) {
+            n = n->left;
+            dir = -1;
+        } else if (less(n->kv.key, kv.key)) {
+            n = n->right;
+            dir = 1;
+        } else {
+            n->kv = kv;
+            if (inserted != 0) {
+                *inserted = false;
+            }
+            return n;
+        }
+    }
+    n = (Node_18810 *) sce_paf_private_malloc2(sizeof(Node_18810));
+    if (n != 0) {
+        new (n) Node_18810(parent, kv);
+    }
+    if (dir == 0) {
+        tree->root = n;
+    } else if (dir < 0) {
+        parent->left = n;
+    } else {
+        parent->right = n;
+    }
+    tree->count++;
+    func_000194B0((RbTree_00018DDC *) tree, (RbNode_00018DDC *) n);
+    if (inserted != 0) {
+        *inserted = true;
+    }
+    return n;
+}
 
 struct RbNode {
     s32 pad0;
@@ -895,7 +1041,52 @@ extern "C" void func_000194B0(RbTree_00018DDC *tree, RbNode_00018DDC *x) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018C4C);
+struct VMapVal18C4C {
+    u8 f00;
+    s32 f04;
+    s32 f08;
+    s32 f0C;
+    s32 f10;
+    paf::SurfaceRCPtr<paf::Surface> surf14;
+    paf::SurfaceRCPtr<paf::Surface> surf18;
+    s32 f1C;
+    s32 f20;
+    s32 f24;
+    s32 f28;
+    inline VMapVal18C4C() : f00(0), f04(0), f08(0), f0C(0), f10(0), surf14(0), surf18(0) {
+        f1C = -1;
+        f20 = 0;
+        f24 = 0;
+        f28 = 0;
+    }
+    inline ~VMapVal18C4C() {
+        surf14 = (paf::Surface *) 0;
+        surf18 = (paf::Surface *) 0;
+    }
+};
+struct VMapPair {
+    s32 key;
+    VMapVal18C4C val;
+};
+struct VMapIterDef {
+    VMapNode *node;
+    inline VMapIterDef() {}
+    inline VMapIterDef(VMapNode *n) : node(n) {}
+    inline VMapIterDef(const VMapIterDef &o) : node(o.node) {}
+};
+
+u8 *VMap::FindOrInsert(s32 *key) {
+    VMapIterDef it;
+    ((void (*)(void *, VMap *, const s32 *)) func_000187D8)(&it, this, key);
+    VMapIter end(0);
+    if (it.node == end.node) {
+        VMapPair kv;
+        kv.key = *key;
+        VMapInsertResult res = this->Insert(kv);
+        return (u8 *) res.it.node + 0x10;
+    }
+    return (u8 *) it.node + 0x10;
+}
 
 MusicListIter func_00018574(MusicList *arg1, MusicListIter arg2) {
     MusicListIter r;
@@ -969,7 +1160,108 @@ s32 *func_000187D8(s32 *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018810);
+struct SurfPtr_18810 {
+    paf::Surface *ptr;
+    SurfPtr_18810(const SurfPtr_18810 &o) {
+        func_00012F80((s32 *)this, (s32 *)&o);
+    }
+    SurfPtr_18810 &operator=(const SurfPtr_18810 &o) {
+        ((paf::SurfaceRCPtr<paf::Surface> *)this)->operator=(o.ptr);
+        return *this;
+    }
+};
+
+struct Val_18810 {
+    bool b0;
+    s32 u04;
+    s32 u08;
+    s32 u0C;
+    s32 u10;
+    SurfPtr_18810 p1;
+    SurfPtr_18810 p2;
+    s32 u1C;
+    s32 u20;
+    s32 u24;
+    s32 u28;
+};
+
+struct Pair_18810 {
+    void *key;
+    Val_18810 val;
+};
+
+struct Less_18810 {
+    ~Less_18810() {}
+    inline s32 operator()(void *const &a, void *const &b) const {
+        return a < b;
+    }
+};
+
+struct Node_18810 {
+    Node_18810 *parent;
+    Node_18810 *left;
+    Node_18810 *right;
+    Pair_18810 kv;
+    s8 red;
+    Node_18810(Node_18810 *p, const Pair_18810 &v) : parent(p), left(0), right(0), kv(v), red(1) {}
+};
+
+struct Tree_18810 {
+    Node_18810 *root;
+    s32 count;
+};
+
+static inline bool BothRed_18810(const Node_18810 *n) {
+    return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
+}
+struct RbTree_00018DDC;
+struct RbNode_00018DDC;
+extern "C" void func_000195AC(RbTree_00018DDC *tree, RbNode_00018DDC *x);
+
+extern "C" void *func_00018810(Tree_18810 *tree, const void *kv_, bool *inserted) {
+    const Pair_18810 &kv = *(const Pair_18810 *) kv_;
+    Node_18810 *parent = 0;
+    s32 dir = 0;
+    Node_18810 *n = tree->root;
+    Less_18810 less;
+
+    while (n != 0) {
+        parent = n;
+        if (BothRed_18810(n)) {
+            func_000195AC((RbTree_00018DDC *) tree, (RbNode_00018DDC *) n);
+        }
+        if (less(kv.key, n->kv.key)) {
+            n = n->left;
+            dir = -1;
+        } else if (less(n->kv.key, kv.key)) {
+            n = n->right;
+            dir = 1;
+        } else {
+            n->kv = kv;
+            if (inserted != 0) {
+                *inserted = false;
+            }
+            return n;
+        }
+    }
+    n = (Node_18810 *) sce_paf_private_malloc2(sizeof(Node_18810));
+    if (n != 0) {
+        new (n) Node_18810(parent, kv);
+    }
+    if (dir == 0) {
+        tree->root = n;
+    } else if (dir < 0) {
+        parent->left = n;
+    } else {
+        parent->right = n;
+    }
+    tree->count++;
+    func_000195AC((RbTree_00018DDC *) tree, (RbNode_00018DDC *) n);
+    if (inserted != 0) {
+        *inserted = true;
+    }
+    return n;
+}
 
 struct RbNode {
     s32 pad0;
@@ -1249,7 +1541,52 @@ extern "C" void func_000195AC(RbTree_00018DDC *tree, RbNode_00018DDC *x) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00019E6C);
+struct VMapVal18C4C {
+    u8 f00;
+    s32 f04;
+    s32 f08;
+    s32 f0C;
+    s32 f10;
+    paf::SurfaceRCPtr<paf::Surface> surf14;
+    paf::SurfaceRCPtr<paf::Surface> surf18;
+    s32 f1C;
+    s32 f20;
+    s32 f24;
+    s32 f28;
+    inline VMapVal18C4C() : f00(0), f04(0), f08(0), f0C(0), f10(0), surf14(0), surf18(0) {
+        f1C = -1;
+        f20 = 0;
+        f24 = 0;
+        f28 = 0;
+    }
+    inline ~VMapVal18C4C() {
+        surf14 = (paf::Surface *) 0;
+        surf18 = (paf::Surface *) 0;
+    }
+};
+struct VMapPair {
+    s32 key;
+    VMapVal18C4C val;
+};
+struct VMapIterDef {
+    VMapNode *node;
+    inline VMapIterDef() {}
+    inline VMapIterDef(VMapNode *n) : node(n) {}
+    inline VMapIterDef(const VMapIterDef &o) : node(o.node) {}
+};
+
+u8 *VMap::FindOrInsert(s32 *key) {
+    VMapIterDef it;
+    ((void (*)(void *, VMap *, const s32 *)) func_000187D8)(&it, this, key);
+    VMapIter end(0);
+    if (it.node == end.node) {
+        VMapPair kv;
+        kv.key = *key;
+        VMapInsertResult res = this->Insert(kv);
+        return (u8 *) res.it.node + 0x10;
+    }
+    return (u8 *) it.node + 0x10;
+}
 
 MusicListIter func_00018574(MusicList *arg1, MusicListIter arg2) {
     MusicListIter r;
@@ -1323,7 +1660,108 @@ s32 *func_000187D8(s32 *arg0, s32 arg1, s32 arg2) {
     return arg0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018810);
+struct SurfPtr_18810 {
+    paf::Surface *ptr;
+    SurfPtr_18810(const SurfPtr_18810 &o) {
+        func_00012F80((s32 *)this, (s32 *)&o);
+    }
+    SurfPtr_18810 &operator=(const SurfPtr_18810 &o) {
+        ((paf::SurfaceRCPtr<paf::Surface> *)this)->operator=(o.ptr);
+        return *this;
+    }
+};
+
+struct Val_18810 {
+    bool b0;
+    s32 u04;
+    s32 u08;
+    s32 u0C;
+    s32 u10;
+    SurfPtr_18810 p1;
+    SurfPtr_18810 p2;
+    s32 u1C;
+    s32 u20;
+    s32 u24;
+    s32 u28;
+};
+
+struct Pair_18810 {
+    void *key;
+    Val_18810 val;
+};
+
+struct Less_18810 {
+    ~Less_18810() {}
+    inline s32 operator()(void *const &a, void *const &b) const {
+        return a < b;
+    }
+};
+
+struct Node_18810 {
+    Node_18810 *parent;
+    Node_18810 *left;
+    Node_18810 *right;
+    Pair_18810 kv;
+    s8 red;
+    Node_18810(Node_18810 *p, const Pair_18810 &v) : parent(p), left(0), right(0), kv(v), red(1) {}
+};
+
+struct Tree_18810 {
+    Node_18810 *root;
+    s32 count;
+};
+
+static inline bool BothRed_18810(const Node_18810 *n) {
+    return n != 0 && n->left != 0 && n->left->red && n->right != 0 && n->right->red;
+}
+struct RbTree_00018DDC;
+struct RbNode_00018DDC;
+extern "C" void func_0001A7CC(RbTree_00018DDC *tree, RbNode_00018DDC *x);
+
+extern "C" void *func_00018810(Tree_18810 *tree, const void *kv_, bool *inserted) {
+    const Pair_18810 &kv = *(const Pair_18810 *) kv_;
+    Node_18810 *parent = 0;
+    s32 dir = 0;
+    Node_18810 *n = tree->root;
+    Less_18810 less;
+
+    while (n != 0) {
+        parent = n;
+        if (BothRed_18810(n)) {
+            func_0001A7CC((RbTree_00018DDC *) tree, (RbNode_00018DDC *) n);
+        }
+        if (less(kv.key, n->kv.key)) {
+            n = n->left;
+            dir = -1;
+        } else if (less(n->kv.key, kv.key)) {
+            n = n->right;
+            dir = 1;
+        } else {
+            n->kv = kv;
+            if (inserted != 0) {
+                *inserted = false;
+            }
+            return n;
+        }
+    }
+    n = (Node_18810 *) sce_paf_private_malloc2(sizeof(Node_18810));
+    if (n != 0) {
+        new (n) Node_18810(parent, kv);
+    }
+    if (dir == 0) {
+        tree->root = n;
+    } else if (dir < 0) {
+        parent->left = n;
+    } else {
+        parent->right = n;
+    }
+    tree->count++;
+    func_0001A7CC((RbTree_00018DDC *) tree, (RbNode_00018DDC *) n);
+    if (inserted != 0) {
+        *inserted = true;
+    }
+    return n;
+}
 
 struct RbNode {
     s32 pad0;
