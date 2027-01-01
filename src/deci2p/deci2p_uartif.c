@@ -415,26 +415,9 @@ s32 func_00007B78(Uartif *uif) {
     return 0;
 }
 
-static inline void copyFifo(void *dst, const void *src, s32 size) {
-    if (dst == NULL) {
-        return;
-    }
-    if (((u32)dst | (u32)src | size) & 3) {
-        u8 *d = dst;
-        const u8 *s = src;
-        s32 i;
-
-        for (i = size; i > 0; i--) {
-            *d++ = *s++;
-        }
-    } else {
-        func_000000A0(dst, src, size);
-    }
-}
-
 void func_00007CF0(Uartif *uif, void *src, s32 offset, s32 size) {
     func_00008288();
-    copyFifo((void *)(offset + DUALPORT_SEND), src, size);
+    copyMemory((void *)(offset + DUALPORT_SEND), src, size);
     __asm__ __volatile__("sync");
     func_000082B8();
     if (uif->debug & 0x21C) {
@@ -444,7 +427,7 @@ void func_00007CF0(Uartif *uif, void *src, s32 offset, s32 size) {
 
 void func_00007DB8(Uartif *uif, void *dst, s32 offset, s32 size) {
     func_00008288();
-    copyFifo(dst, (void *)(offset + DUALPORT_RECV), size);
+    copyMemory(dst, (void *)(offset + DUALPORT_RECV), size);
     __asm__ __volatile__("sync");
     func_000082B8();
     if (uif->debug & 0x21C) {
@@ -567,7 +550,14 @@ void func_000081F0(s8 *c) {
     func_00000054(intr);
 }
 
-INCLUDE_ASM("nonmatchings/deci2p_uartif", func_00008288);
+void func_00008288(void) {
+    volatile u8 *sema = (volatile u8 *)0xB1800010;
+
+    do {
+        *sema = 1;
+        __asm__ __volatile__("sync");
+    } while (*sema != 1);
+}
 
 void func_000082B8(void) {
     *(volatile u8 *)0xB1800010 = 0;

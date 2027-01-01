@@ -222,7 +222,23 @@ s32 sceDeci2pOpen(s32 proto, void *opt, Deci2pHandler handler) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/deci2p", sceDeci2pExClose);
+s32 sceDeci2pExClose(s32 s) {
+    if (!func_00009A80(s) || s < 3) {
+        return -2;
+    }
+    if (g_deci2p.sockets[s].handler == NULL) {
+        return -2;
+    }
+    g_deci2p.sockets[s].proto = -1;
+    while (g_deci2p.sockets[s].recvIf != NULL || g_deci2p.sockets[s].sendIf != NULL) {
+        sceDeci2pExPoll();
+    }
+    if (g_deci2p.sockets[s].proto == DECI2P_PROTO_DBGP) {
+        g_deci2p.dbgpSocket = 0;
+    }
+    clearMemory(&g_deci2p.sockets[s], sizeof(g_deci2p.sockets[s]));
+    return 1;
+}
 
 s32 sceDeci2pClose(s32 s) {
     s32 intr = func_00000000();
@@ -506,7 +522,21 @@ void sceDeci2pPoll(void) {
     __asm__ __volatile__("syscall 7");
 }
 
-INCLUDE_ASM("nonmatchings/deci2p", sceDeci2pExPanic);
+s32 sceDeci2pExPanic(const char *fmt, ...) {
+    __builtin_va_list ap;
+    s32 ret;
+
+    if (g_deci2p.putcharFunc == NULL) {
+        return 0;
+    }
+    __builtin_va_start(ap, fmt);
+    if (g_deci2p.vprnt != NULL) {
+        ret = g_deci2p.vprnt(g_deci2p.putcharFunc, g_deci2p.putcharArg, fmt, ap);
+    } else {
+        ret = prnt(g_deci2p.putcharFunc, g_deci2p.putcharArg, fmt, ap);
+    }
+    return ret;
+}
 
 s32 deci2pForKernel_4036FDD5(void) {
     return g_deci2p.status;

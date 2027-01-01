@@ -97,7 +97,7 @@ void func_00000388(Dbgp *dbgp) {
         if (dbgp->recvCnt < dbgp->recvLen) {
             buf = (u8 *)dbgp->recvPacket + dbgp->recvCnt;
             len = dbgp->recvLen - dbgp->recvCnt;
-        } else if (dbgp->recvPacket->u.hdr.overflow) {
+        } else if (dbgp->recvPacket->u.hdr.result) {
             buf = NULL;
         } else {
             req.buf = NULL;
@@ -144,7 +144,7 @@ void func_00000540(Dbgp *dbgp) {
     dst = dbgp->request->u.hdr.deci2p.dst;
     dbgp->request->u.hdr.deci2p.dst = dbgp->request->u.hdr.deci2p.src;
     dbgp->request->u.hdr.deci2p.src = dst;
-    if (dbgp->request->u.hdr.overflow == 0) {
+    if (dbgp->request->u.hdr.result == 0) {
         group = &g_dbgpGroups[dbgp->request->u.hdr.group];
         req.opt = group->opt;
         req.cnt = dbgp->recvCnt;
