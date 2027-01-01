@@ -952,7 +952,6 @@ extern "C" s32 func_00017BA8(s32, s32);
 
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D5F8);
-
 #endif
 
 #if FW_VERSION < 201
@@ -1166,22 +1165,224 @@ struct Obj1D94C {
     s32 unk4;
     s32 unk8;
     u8 padC[9];
+#if FW_VERSION >= 103
+    u8 unk15[0x107];
+    s32 unk11C;
+    s32 unk120;
+#else
     u8 unk15[0x403];
     s32 unk418;
     s32 unk41C;
+#endif
+};
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+namespace paf {
+class CriticalSection {
+public:
+    void Enter();
+    void Leave();
+};
+}
+
+/* imported from paf: the loader fills in its address */
+extern "C" paf::CriticalSection pafCriticalSection;
+#endif
+
+#if FW_VERSION < 201
+/* scoped lock of the player state: 1.00 and 1.03 stop the dispatcher, 1.50 and 1.52 enter a critical section */
+struct PlayerLock1EB48 {
+    s32 state[4];
+#if FW_VERSION < 150
+    PlayerLock1EB48() { state[0] = sceKernelSuspendDispatchThread(); }
+    ~PlayerLock1EB48() { sceKernelResumeDispatchThread(state[0]); }
+#else
+    PlayerLock1EB48() { pafCriticalSection.Enter(); }
+    ~PlayerLock1EB48() { pafCriticalSection.Leave(); }
+#endif
+};
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* an entry of the media file tree (only the members used here) */
+struct TrackNode1EBEC {
+    u32 pad00;
+    s32 kind;       /* 1: directory */
+    u8 pad08[8];
+    const char *path; /* 0: the path is stored in the entry itself */
+    char pathBuf[0x48];
+    s32 type;
+    const char *GetPath() const { return path ? path : pathBuf; }
+    bool IsDirectory() const { return kind == 1; }
+    bool IsType80() const { return type == 0x80; }
+};
+
+/* file attributes returned by func_00015A00 */
+struct TrackNumAttr1EBEC {
+    virtual ~TrackNumAttr1EBEC();
+    u32 pad04[3];
+    s64 val;
+};
+
+struct TrackDateAttr1EBEC {
+    virtual ~TrackDateAttr1EBEC();
+    u32 pad04[2];
+    s32 year, month, day, hour, minute, second;
+};
+
+static inline bool operator==(const Class_0005F638 &a, const Class_0005F638 &b) {
+    return a.unkC == b.unkC && a.unk10 == b.unk10 && a.unk14 == b.unk14 && a.unk18 == b.unk18 &&
+           a.unk1C == b.unk1C && a.unk20 == b.unk20;
+}
+
+/* remembers where the played track is, so that it can be found again after the file tree was rebuilt
+   (real names unknown) */
+class TrackPos1EBEC {
+public:
+    s32 tree;
+    s32 unk4;
+    s32 rootId;
+    s32 index[3]; /* position inside each directory level */
+    char path[0x108];
+    s32 size;
+    s32 attrD;
+    Class_0005F638 date;
+
+    TrackPos1EBEC();
+    s32 Reset(s32 id);
+    s32 GetUnk4();
+    s32 Find(TrackNode1EBEC *root, TrackNode1EBEC **out);
+    s32 IndexOf(TrackNode1EBEC *node);
+    s32 SizeOf(TrackNode1EBEC *node);
+    Class_0005F638 DateOf(TrackNode1EBEC *node);
+    s32 AttrDOf(TrackNode1EBEC *node);
+    s32 Set(s32 arg1, TrackNode1EBEC *node);
+    s32 Save(TrackNode1EBEC *node);
+    s32 SetUnk4(s32 val);
+    s32 Matches(TrackNode1EBEC *node);
 };
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D94C);
+// music_plugin_0001E7E0.c:977
+#if FW_VERSION >= 150
+extern TrackPos1EBEC D_00066A74;
+#endif
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_0001D94C(struct Obj1D94C *arg0) {
+    s32 err = 0;
+
+    {
+        PlayerLock1EB48 lock;
+        err = D_00061FF8.error;
+        D_00061FF8.error = 0;
+    }
+    s32 msg[3];
+
+    if (!func_0001D6D8((Obj1D6D8 *) arg0, &err)) {
+        return err;
+    }
+
+    if (D_00061FF4 != 2) {
+        if (D_00061FD0 != 0) {
+            ((void (*)(s32)) D_00061FD0)(D_00061FF4);
+        }
+        D_00061FF4 = 2;
+    }
+
+    if (D_00061FDC == 1) {
+#if FW_VERSION >= 150
+        func_0001BFE4(arg0, D_00062028.unk28);
+#else
+        func_0001BFE4(arg0, D_00062050);
+#endif
+        D_00061FDC = 0;
+    }
+
+    if (D_00061FD8 == 1) {
+        D_00061FD8 = 0;
+        if (D_00061FCC != 0) {
+            ((void (*)(s32)) D_00061FCC)(D_00061FE0);
+        }
+    }
+
+    if (D_00061FDD == 1) {
+        if (D_00062028.error != 0x5012) {
+            if (func_0001C370((Obj1C1A0 *) arg0) == func_000164F0(arg0->unk4, (struct Node34 *) D_00062028.unk30)) {
+                msg[0] = D_00062028.unk28;
+                msg[1] = D_00062028.unkC;
+                msg[2] = D_00061FE4;
+                if (D_00061FC4 != 0) {
+                    ((void (*)(void *)) D_00061FC4)(msg);
+                }
+#if FW_VERSION >= 150
+                D_00066A74.Set(D_00062028.unkC, (TrackNode1EBEC *) func_00016774(arg0->unk4, arg0->unk8, D_00062028.unk28));
+#endif
+            }
+            D_00061FDD = 0;
+        }
+#if FW_VERSION >= 150
+    } else {
+        D_00066A74.SetUnk4(D_00062028.unkC);
+#endif
+    }
+
+    if (D_00061FE4 != 5) {
+        if (D_00061FC8 != 0) {
+            ((void (*)(s32)) D_00061FC8)(D_00061FE4);
+        }
+        if (D_00061FE4 == 4 && D_00061FEC == 4) {
+            Item1D94C *item = (Item1D94C *) func_00016774(arg0->unk4, arg0->unk8, D_00062028.unk28);
+            if (item != 0) {
+#if FW_VERSION >= 150
+                D_00066A74.Set(D_00062028.unkC, (TrackNode1EBEC *) item);
+#else
+                void *src = item->unk10 ? item->unk10 : item->unk14;
+                sce_paf_private_memcpy(arg0->unk15, src, 0x104);
+                arg0->unk11C = D_00062028.unkC;
+                arg0->unk120 = func_00014020(item);
+#endif
+            }
+            func_00017C30(arg0->unk4, arg0->unk8, 1);
+        }
+        D_00061FE4 = 5;
+    }
+
+    if (D_00061FEC != 4) {
+        err = func_0001C9EC(arg0, D_00061FEC);
+    }
+
+    if (D_00061FDB == 1) {
+        D_00061FDB = 0;
+        func_0001D31C((MusicPlayerObj *)arg0);
+    }
+
+    if (D_00061FD9 == 1) {
+        if (D_00061FDE == 0 && D_00061FD4 != 0) {
+            ((void (*)(s32)) D_00061FD4)(D_00061FF0);
+        }
+        D_00061FD9 = 0;
+    }
+
+    return err;
+}
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D94C);
+// music_plugin_0001E7E0.c:977
+#if FW_VERSION >= 150
+extern TrackPos1EBEC D_00066A74;
+#endif
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D94C);
+// music_plugin_0001E7E0.c:977
+#if FW_VERSION >= 150
+extern TrackPos1EBEC D_00066A74;
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -1276,33 +1477,6 @@ extern s32 D_00061FE8;
 /* player callback: keep the event and flag what func_0001D94C has to report */
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-namespace paf {
-class CriticalSection {
-public:
-    void Enter();
-    void Leave();
-};
-}
-
-/* imported from paf: the loader fills in its address */
-extern "C" paf::CriticalSection pafCriticalSection;
-#endif
-
-#if FW_VERSION < 201
-/* scoped lock of the player state: 1.00 and 1.03 stop the dispatcher, 1.50 and 1.52 enter a critical section */
-struct PlayerLock1EB48 {
-    s32 state[4];
-#if FW_VERSION < 150
-    PlayerLock1EB48() { state[0] = sceKernelSuspendDispatchThread(); }
-    ~PlayerLock1EB48() { sceKernelResumeDispatchThread(state[0]); }
-#else
-    PlayerLock1EB48() { pafCriticalSection.Enter(); }
-    ~PlayerLock1EB48() { pafCriticalSection.Leave(); }
-#endif
-};
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001DBF0);
 #endif
@@ -1320,64 +1494,6 @@ extern "C" s32 func_0001DFA4(s32 arg) {
     D_00061FD9 = 1;
     return 0;
 }
-
-/* an entry of the media file tree (only the members used here) */
-struct TrackNode1EBEC {
-    u32 pad00;
-    s32 kind;       /* 1: directory */
-    u8 pad08[8];
-    const char *path; /* 0: the path is stored in the entry itself */
-    char pathBuf[0x48];
-    s32 type;
-    const char *GetPath() const { return path ? path : pathBuf; }
-    bool IsDirectory() const { return kind == 1; }
-    bool IsType80() const { return type == 0x80; }
-};
-
-/* file attributes returned by func_00015A00 */
-struct TrackNumAttr1EBEC {
-    virtual ~TrackNumAttr1EBEC();
-    u32 pad04[3];
-    s64 val;
-};
-
-struct TrackDateAttr1EBEC {
-    virtual ~TrackDateAttr1EBEC();
-    u32 pad04[2];
-    s32 year, month, day, hour, minute, second;
-};
-
-static inline bool operator==(const Class_0005F638 &a, const Class_0005F638 &b) {
-    return a.unkC == b.unkC && a.unk10 == b.unk10 && a.unk14 == b.unk14 && a.unk18 == b.unk18 &&
-           a.unk1C == b.unk1C && a.unk20 == b.unk20;
-}
-
-/* remembers where the played track is, so that it can be found again after the file tree was rebuilt
-   (real names unknown) */
-class TrackPos1EBEC {
-public:
-    s32 tree;
-    s32 unk4;
-    s32 rootId;
-    s32 index[3]; /* position inside each directory level */
-    char path[0x108];
-    s32 size;
-    s32 attrD;
-    Class_0005F638 date;
-
-    TrackPos1EBEC();
-    s32 Reset(s32 id);
-    s32 GetUnk4();
-    s32 Find(TrackNode1EBEC *root, TrackNode1EBEC **out);
-    s32 IndexOf(TrackNode1EBEC *node);
-    s32 SizeOf(TrackNode1EBEC *node);
-    Class_0005F638 DateOf(TrackNode1EBEC *node);
-    s32 AttrDOf(TrackNode1EBEC *node);
-    s32 Set(s32 arg1, TrackNode1EBEC *node);
-    s32 Save(TrackNode1EBEC *node);
-    s32 SetUnk4(s32 val);
-    s32 Matches(TrackNode1EBEC *node);
-};
 
 s32 func_00016580(s32 tree, s32 *node); /* depth of an entry */
 extern "C" s32 func_000166C4(s32 tree, s32 node); /* number of children */
