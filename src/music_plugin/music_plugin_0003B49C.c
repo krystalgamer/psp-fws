@@ -3,6 +3,7 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_plugin_decls.h"
+#include "music_plugin_playlist.h"
 
 #if FW_VERSION < 201
 struct DateTime3B588 {
@@ -101,10 +102,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003E1A8);
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003E580);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003B588);
-#endif
-
 #if FW_VERSION < 201
 extern "C" {
 void *func_00013858(void *);
@@ -175,7 +172,7 @@ static inline Node3B588 *getDev3B588(Node3B588 *self) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 Node3B588::Method_3B588() {
     Node3B588 *dev = getDev3B588(this);
     if (dev == NULL) {
@@ -490,7 +487,35 @@ extern "C" s32 func_0003BD78(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 152
+extern "C" s32 func_00041B84(const char *path);
+extern "C" s32 func_00033D30(const char *path);
+struct PathObj3BD78 {
+    u8 unk0[0x10];
+    char *path;         /* +0x10, 0: the buffer below */
+    char buf[4];
+};
+
+extern "C" s32 func_0003BD78(PathObj3BD78 *arg0) {
+    s32 r = 0x8000FFFF;
+    char *p = arg0->path;
+    if (!p) p = arg0->buf;
+    if (p) {
+        if (func_00041B84(p)) {
+            if (func_00033D30(p) < 0) {
+                r = 0x80070005;
+            } else {
+                r = sceIoRemove(p) < 0 ? 0x80070005 : 0;
+            }
+        } else {
+            r = 0;
+        }
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003BD78);
 #endif
 
@@ -541,13 +566,7 @@ extern "C" void *func_0003BFA4(Node3B588 *arg0, s32 arg1) {
     new (r) Class_0005E548((s32)arg0->codec, arg0->codecLen, arg0->codecEnc);
     return r;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003C010);
-#endif
-
-#if FW_VERSION < 201
 struct Box24_3C010 {
     u32 d[6];
     Box24_3C010(s64 v) { func_00031E7C(this, v); }
@@ -565,9 +584,7 @@ struct Obj_3C010 {
     s32 sec;
     void *Method_3C010(s32 mode);
 };
-#endif
 
-#if FW_VERSION < 150
 void *Obj_3C010::Method_3C010(s32 mode) {
     if (this->sec < 0) return 0;
     void *r;
@@ -583,7 +600,7 @@ void *Obj_3C010::Method_3C010(s32 mode) {
             s32 m = rem / 60;
             s32 s = rem % 60;
             sce_paf_private_sprintf(buf, "%02d:%02d:%02d", h, m, s);
-            r = new Box28_3C010(buf, sce_paf_private_strlen((s32)buf), 3);
+            r = new Box28_3C010(buf, sce_paf_private_strlen((s32)buf), MU_BOX_3C010);
             break;
         }
         default:
@@ -592,6 +609,14 @@ void *Obj_3C010::Method_3C010(s32 mode) {
     }
     return r;
 }
+#endif
+
+#if FW_VERSION == 152
+extern "C" const u32 D_00063940_pad[2] = { 0, 0 };
+#endif
+
+#if FW_VERSION == 150
+extern "C" const u32 D_00063FA8_pad[2] = { 0, 0 };
 #endif
 
 #if FW_VERSION == 103
@@ -923,11 +948,56 @@ extern "C" Class_0005F638 *func_0003F0E4(s32 arg0, s32 arg1) {
     }
     return r;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F15C);
+#if FW_VERSION < 150
+Class_0005F628::Class_0005F628() {
+    this->unk4 = 0;
+    this->unk8 = 0;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F1A4);
+Class_0005F628::~Class_0005F628() {
+}
 
+Class_0005F638::Class_0005F638(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
+    unk4 = 4;
+    unkC = a;
+    unk10 = b;
+    unk14 = c;
+    unk18 = d;
+    unk1C = e;
+    unk20 = f;
+}
+
+Class_0005F638::Class_0005F638(Class_0005F638 &o) {
+    unk4 = 4;
+    unkC = o.unkC;
+    unk10 = o.unk10;
+    unk14 = o.unk14;
+    unk18 = o.unk18;
+    unk1C = o.unk1C;
+    unk20 = o.unk20;
+}
+
+Class_0005F638::~Class_0005F638() {
+}
+#endif
+
+#if FW_VERSION < 201
+Class_0005F658::Class_0005F658() {
+    this->m3uPath = 0;
+#if FW_VERSION >= 103
+    this->unk88 = 0;
+    this->unk8C = 0;
+#endif
+#if FW_VERSION >= 150
+    this->unk90 = 0;
+#endif
+    this->unk80 = 1;
+}
+#endif
+
+#if FW_VERSION == 152
 Class_00063FF8::~Class_00063FF8() {
     if (unk8C) {
         delete[] unk8C;
@@ -957,7 +1027,34 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003FEE8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0004006C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00040154);
+extern "C" s32 func_00041B84(const char *path);
+extern "C" s32 func_00041BA4(const char *path);
+extern "C" s32 func_00033D30(const char *path);
+extern "C" s32 sceIoRmdir(const char *path);
+struct PathObj3D234 {
+    u8 unk0[0x10];
+    char *path;         /* +0x10, 0: the buffer below */
+    char buf[4];
+};
+
+extern "C" s32 func_00040154(PathObj3D234 *arg0) {
+    s32 r = 0x8000FFFF;
+    char *p = arg0->path;
+    if (!p) p = arg0->buf;
+    if (p) {
+        if (func_00041B84(p)) {
+            if (func_00041BA4(p)) {
+                func_00033D30(p);
+                r = sceIoRmdir(p) < 0 ? 0x80070005 : 0;
+            } else {
+                r = 0x80040001;
+            }
+        } else {
+            r = 0;
+        }
+    }
+    return r;
+}
 
 s32 Obj3D2C8_150::Method_3D2C8(Item3D2C8_150 *target) {
     if (target == 0) return (s32)0x80070057;
@@ -975,7 +1072,25 @@ s32 Obj3D2C8_150::Method_3D2C8(Item3D2C8_150 *target) {
     return (s32)0x80004005;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_000402D0);
+extern "C" s32 func_00041B84(const char *path);
+extern "C" s32 func_00033D30(const char *path);
+
+extern "C" s32 func_000402D0(MusicFileObj *arg0) {
+    s32 r;
+    char *p = arg0->path;
+    if (p != 0) {
+        if (*p != 0) {
+            if (func_00041B84(p) != 0) {
+                if (func_00033D30(arg0->path) < 0) {
+                    r = 0x80070005;
+                } else {
+                    r = sceIoRemove(arg0->path) < 0 ? 0x80070005 : 0;
+                }
+            } else r = 0;
+        } else r = 0;
+    } else r = 0;
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0004034C);
 
@@ -1190,312 +1305,15 @@ void func_00041044(MusicMainObj *arg0, s32 arg1, s32 arg2) {
     void *temp_v0;
 
     temp_v0 = (void *)arg0->unk10;
-    func_00033DB0((const char *) ((temp_v0 == NULL) ? (((u8 *)arg0) + 0x14) : temp_v0), (const u32 *) arg1, arg2);
+    func_00033DB0((const char *) ((temp_v0 == NULL) ? (void *) &arg0->unk14 : temp_v0), (const u32 *) arg1, arg2);
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_00063990);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_000639F0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0004106C);
-
-extern "C" s32 func_00041124(s32 *arg0) {
-    static const char kGP[16] = "GP";
-    s32 r = 0;
-    s32 src = arg0[4];
-    if (__builtin_expect(src == 0, 0)) {
-        src = (s32)(arg0 + 5);
-    }
-    Class_0005CFA0 b(src);
-    char *p = (char *)func_0001B920((s32)&b);
-    if (p != 0 && sce_paf_private_strncmp(p, kGP, 2) == 0) {
-        r = sce_paf_private_strtol(p + 2, 0, 16);
-    }
-    return r;
-}
-
-extern "C" void func_0001AFE4(PushArr *d, const PushArr *o) {
-    typedef void *T;
-
-    d->data = (s32 *) sce_paf_private_malloc2(o->capacity * sizeof(T));
-    d->count = o->count;
-    d->capacity = o->capacity;
-    for (s32 i = 0; i < d->count; i++) {
-        T *p = &((T *) d->data)[i];
-        if (p != 0) {
-            *p = ((T *) o->data)[i];
-        }
-    }
-}
-
-Class_0005F758::Class_0005F758() {
-    this->unk80 = 0;
-    this->unk58 = 3;
-}
-
-Class_0005F758::~Class_0005F758() {
-    if (unk80) {
-        delete unk80;
-        unk80 = 0;
-    }
-}
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_00063A28);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_000413CC);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041784);
-
-extern "C" void func_000322B4(void *, s32);
-
-extern "C" void *func_000417D0(u8 *arg0, s32 arg1) {
-    void *r = 0;
-    if (arg1 != 2) return r;
-    if (*(s32 *)(arg0 + 0x84) == 0) return r;
-    r = operator new(28);
-    func_000322B4(r, *(s32 *)(arg0 + 0x84));
-    return r;
-}
-
-extern "C" void *func_00041834(Obj3E500_150 *a0, s32 a1) {
-    void *res = 0;
-    switch (a1) {
-        case 1: {
-            Guard3E500_150 g(&a0->vec);
-            u64 total = 0;
-            for (Iter3E500_150 it = a0->vec.begin(); it != a0->vec.end(); it++) {
-                Item3E500_150 *item = *it;
-                const char *p = item->path10 != 0 ? item->path10 : item->path14;
-                SceIoStat st;
-                if (sceIoGetstat(p, &st) == 0) {
-                    total += st.size;
-                }
-            }
-            res = operator new(0x18);
-            func_00031E7C(res, total);
-        } break;
-    }
-    return res;
-}
-
-s32 func_00041948(void) {
-    return 0x8000FFFF;
-}
-
-s32 Obj3E628_150::Method_3E628(Item3E628_150 *target, u8 flag) {
-    s32 err = 0;
-    if (target == 0) {
-        return (s32)0x80070057;
-    }
-    Item3E628_150 *found = 0;
-    Iter3E628_150 it = this->vec.begin();
-    for (; it != this->vec.end(); it++) {
-        if (*it == target) {
-            found = *it;
-            break;
-        }
-    }
-    if (found == 0) {
-        return (s32)0x80070057;
-    }
-    if (__builtin_expect(found->type04 == 2, 0)) {
-        Obj3E628_150 *parent = this;
-        if (this->f0C != 0) {
-            parent = (Obj3E628_150 *)func_00013858(this->f0C);
-        }
-        if (__builtin_expect(parent == 0, 0)) {
-            return (s32)0x8000FFFF;
-        }
-        if (__builtin_expect(flag == 0, 1)) {
-            err = func_000347F0(parent->GetPath());
-            if (__builtin_expect(err < 0, 0)) {
-                return err;
-            }
-            if (__builtin_expect(err != 0, 0)) {
-                return (s32)0x80040002;
-            }
-        }
-        s32 id = func_0003DC28(found);
-        err = ((s32 (*)(void *, s32, s32))func_00041B5C)(this, (s32)&id, 1);
-        if (__builtin_expect(err < 0, 0)) {
-            return err;
-        }
-        this->vec.erase(it);
-        PathArg3E628_150 pa;
-        pa.s = found->GetPath();
-        pa.zero = 0;
-        s32 r2 = func_0002185C(&pa);
-        if (r2 != 0) {
-            err = r2 | (s32)0x80040000;
-        } else {
-            err = found->v10();
-        }
-        if (found != 0) {
-            found->v04();
-        }
-        if (__builtin_expect(err < 0, 0)) {
-            return err;
-        }
-        if (__builtin_expect(parent != 0, 1)) {
-            func_00034608(parent->GetPath());
-        }
-        if (flag != 0) {
-            err = func_000348C8(parent->GetPath());
-        }
-        return err;
-    }
-    return (s32)0x8000FFFF;
-}
-
-void func_00041B5C(MusicMainObj *arg0, s32 arg1, s32 arg2) {
-    void *temp_v0;
-
-    temp_v0 = (void *)arg0->unk10;
-    func_00033DB0((const char *) ((temp_v0 == NULL) ? (((u8 *)arg0) + 0x14) : temp_v0), (const u32 *) arg1, arg2);
-}
-
-s32 func_0003E870(const char *arg0) {
-    char buf[0x60];
-    return sceIoGetstat(arg0, buf) == 0;
-}
-
-struct MuDirEnt {
-    u8 stat[0x58];
-    char name[0x100];
-    void *priv;
-    u32 pad;
-};
-extern const char *D_00065FE4[2];
-
-extern "C" s32 func_00041BA4(const char *path) {
-    s32 empty = 1;
-    s32 dfd = sceIoDopen(path);
-    if (__builtin_expect(dfd < 0, 0)) {
-        return 1;
-    }
-    MuDirEnt ent;
-    for (;;) {
-        ent.priv = 0;
-        s32 r = sceIoDread(dfd, &ent);
-        if (__builtin_expect(r == 0, 0)) {
-            break;
-        }
-        if (__builtin_expect(r < 0, 0)) {
-            break;
-        }
-        s32 skip = 0;
-        for (u32 i = 0; i < 2; i++) {
-            if (__builtin_expect(sce_paf_private_strcmp(ent.name, D_00065FE4[i]) == 0, 1)) {
-                skip = 1;
-                break;
-            }
-        }
-        if (!skip) {
-            empty = 0;
-            break;
-        }
-    }
-    sceIoDclose(dfd);
-    return empty;
-}
-
-extern "C" void func_00041C68(s32 *arg0) {
-    arg0[0] = (s32) &D_0005F638;
-    arg0[1] = 0;
-    arg0[2] = 0;
-    arg0[3] = 0;
-    arg0[4] = 0;
-}
-
-void func_0003C3A4(s32 *arg0) {
-    arg0[0] = (s32) &D_0005F638;
-    arg0[1] = 0;
-    arg0[2] = 0;
-    arg0[3] = 0;
-    arg0[4] = 0;
-}
-
-void func_0003C61C(s32 **arg0) {
-    *arg0 = &D_0005F638;
-    func_0003C3BC();
-}
-
-void func_0003C644(s32 **arg0) {
-    *arg0 = &D_0005F638;
-    func_0003C3BC();
-}
-
-void func_0003C66C(s32 **arg0) {
-    *arg0 = &D_0005F638;
-    func_0003C3BC();
-    operator delete((void *) ((s32) arg0));
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003C3BC);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041D94);
-
-extern "C" u16 *func_000420D8(u16 *, s32);
-u16 *func_00041E78(void);
-
-extern "C" s32 func_00041E28(void) {
-    u16 *s = func_00041E78();
-    u16 *p;
-
-    if (__builtin_expect(s != 0, 1)) {
-        p = func_000420D8(s, '.');
-        if (p != NULL) {
-            p += 1;
-            if (*p != 0) {
-                return (s32) p;
-            }
-        }
-        p = 0;
-        return (s32) p;
-    }
-    return 0;
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041E78);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041ED4);
-
-u16 *func_00041E78(void);
-extern "C" u16 *func_000420D8(u16 *, s32);
-
-extern "C" u16 *func_00041F54(void) {
-    u16 *s = func_00041E78();
-    u16 *r = 0;
-    if (__builtin_expect(s != 0, 1)) {
-        u16 *p = func_000420D8(s, '.');
-        if (__builtin_expect(p != 0, 1)) {
-            *p = 0;
-        }
-        r = s;
-    }
-    return r;
-}
-
-s32 func_0003E844(s32 arg0) {
-    return func_00041E28() != 0;
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041FC0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00042038);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00042084_v152);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_000420A8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_000420D8);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F570);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F5B8);
-
 Class_00063FF8::~Class_00063FF8() {
     if (unk8C) {
         delete[] unk8C;
@@ -1525,7 +1343,34 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00040320);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_000404B0);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00040598);
+extern "C" s32 func_0003E870(const char *path);
+extern "C" s32 func_0004205C(const char *path);
+extern "C" s32 func_00033D30(const char *path);
+extern "C" s32 sceIoRmdir(const char *path);
+struct PathObj3D234 {
+    u8 unk0[0x10];
+    char *path;         /* +0x10, 0: the buffer below */
+    char buf[4];
+};
+
+extern "C" s32 func_00040598(PathObj3D234 *arg0) {
+    s32 r = 0x8000FFFF;
+    char *p = arg0->path;
+    if (!p) p = arg0->buf;
+    if (p) {
+        if (func_0003E870(p)) {
+            if (func_0004205C(p)) {
+                func_00033D30(p);
+                r = sceIoRmdir(p) < 0 ? 0x80070005 : 0;
+            } else {
+                r = 0x80040001;
+            }
+        } else {
+            r = 0;
+        }
+    }
+    return r;
+}
 
 s32 Obj3D2C8_150::Method_3D2C8(Item3D2C8_150 *target) {
     if (target == 0) return (s32)0x80070057;
@@ -1759,7 +1604,7 @@ void func_000414C4(MusicMainObj *arg0, s32 arg1, s32 arg2) {
 
     var_a0 = (void *)arg0->unk10;
     if (var_a0 == NULL) {
-        var_a0 = ((u8 *)arg0) + 0x14;
+        var_a0 = &arg0->unk14;
     }
     func_00033DB0((const char *) var_a0, (const u32 *) arg1, arg2);
 }
@@ -1767,9 +1612,967 @@ void func_000414C4(MusicMainObj *arg0, s32 arg1, s32 arg2) {
 INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_00063FF8);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_00064058);
+#endif
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_000414F0_v150);
+#if FW_VERSION == 103
+Class_00062328::~Class_00062328() {
+    if (unk88) {
+        delete[] unk88;
+        unk88 = 0;
+    }
+    if (unk84) {
+        delete unk84;
+        unk84 = 0;
+    }
+}
 
+INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_0005F600);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_0005F628);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_0005F638);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_0005F640);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_0005F644);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003E960);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_00062328);
+
+INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_00062388);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003D094);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F218);
+
+extern "C" const char *func_0003D164(const char *path) {
+    const char *p = (const char *) sce_paf_private_strrchr((s32) path, ':');
+    if (p != 0) {
+        path = p + 1;
+        if (*path == 0) {
+            return 0;
+        }
+    }
+    p = (const char *) sce_paf_private_strrchr((s32) path, '/');
+    if (p != 0) {
+        path = p + 1;
+        if (*path == 0) {
+            return 0;
+        }
+    }
+    p = path;
+    while (*p != 0) {
+        char c = *p;
+        if (c == '\\') {
+            path = p + 1;
+            if (*path == 0) {
+                return 0;
+            }
+        }
+        u32 b = (u8) c;
+        if ((b >= 0x81 && b <= 0x9E) || (b >= 0xE0 && b <= 0xEF)) {
+            p += 2;
+        } else {
+            p += 1;
+        }
+    }
+    return path;
+}
+
+extern "C" s32 func_0003E870(const char *path);
+extern "C" s32 func_0003E890(const char *path);
+extern "C" s32 func_00033D30(const char *path);
+extern "C" s32 sceIoRmdir(const char *path);
+struct PathObj3D234 {
+    u8 unk0[0x10];
+    char *path;         /* +0x10, 0: the buffer below */
+    char buf[4];
+};
+
+extern "C" s32 func_0003D234(PathObj3D234 *arg0) {
+    s32 r = 0x8000FFFF;
+    char *p = arg0->path;
+    if (!p) p = arg0->buf;
+    if (p) {
+        if (func_0003E870(p)) {
+            if (func_0003E890(p)) {
+                func_00033D30(p);
+                r = sceIoRmdir(p) < 0 ? 0x80070005 : 0;
+            } else {
+                r = 0x80040001;
+            }
+        } else {
+            r = 0;
+        }
+    }
+    return r;
+}
+
+extern "C" void func_00033734(void *, void *, const void *, const void *);
+
+struct Item3D2C8 {
+    virtual void v0();
+    virtual void release();
+    virtual void v2();
+    virtual void v3();
+    virtual s32 close();
+};
+
+struct Iter3D2C8 {
+    Item3D2C8 **p;
+    Iter3D2C8(Item3D2C8 **q) : p(q) {}
+    ~Iter3D2C8() {}
+    Iter3D2C8 operator++(int) { Iter3D2C8 t = *this; p++; return t; }
+    Iter3D2C8 &operator+=(s32 n) { p += n; return *this; }
+    Iter3D2C8 operator+(s32 n) const { Iter3D2C8 t = *this; return t += n; }
+    bool operator!=(const Iter3D2C8 &o) const { return p != o.p; }
+    Item3D2C8 *&operator*() const { return *p; }
+};
+
+typedef Iter3D2C8 (*Erase3D2C8Fn)(void *, Iter3D2C8, Iter3D2C8);
+
+struct Vec3D2C8 {
+    Item3D2C8 **data;
+    s32 count;
+    Iter3D2C8 begin() { return Iter3D2C8(data); }
+    Iter3D2C8 end() { return Iter3D2C8(data + count); }
+    Iter3D2C8 erase(Iter3D2C8 pos) {
+        return ((Erase3D2C8Fn)func_00033734)(this, pos, pos + 1);
+    }
+};
+
+struct Obj3D2C8 {
+    u8 pad[0x6C];
+    Vec3D2C8 vec;
+    u8 pad74[0x10];
+    const char *path84;
+    void *Method_3D094(s32 mode);
+    s32 Method_3D2C8(Item3D2C8 *target);
+};
+
+s32 Obj3D2C8::Method_3D2C8(Item3D2C8 *target) {
+    if (target == 0) return (s32)0x80070057;
+    for (Iter3D2C8 it = this->vec.begin(); it != this->vec.end(); it++) {
+        Item3D2C8 *cur = *it;
+        if (cur == target) {
+            s32 r = cur->close();
+            if (r >= 0) {
+                this->vec.erase(it);
+                cur->release();
+            }
+            return r;
+        }
+    }
+    return (s32)0x80004005;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F5FC);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F680);
+
+extern "C" {
+    void func_00033734(void *, void *, const void *, const void *);
+    void *func_00013858(void *);
+    s32 func_000347F0(const char *);
+    s32 func_0002185C(void *);
+    s32 func_00034608(const char *);
+    s32 func_000348C8(const char *);
+#if FW_VERSION == 150
+    s32 func_0003B014(void *);
+    void func_0003DD94(MusicMainObj *, s32, s32);
+    s32 func_0003DDC0(void *, s32, s32);
+    void func_0001AFE4(void *, void *);
+    void func_0003E844(MusicMainObj *, s32, s32);
+#elif FW_VERSION == 152
+    s32 func_0003DC28(void *);
+    void func_00041044(MusicMainObj *, s32, s32);
+    s32 func_0004106C(void *, s32, s32);
+    void func_000411B4(void *, void *);
+    void func_00041B5C(MusicMainObj *, s32, s32);
+#endif
+}
+
+
+struct Item3D2C8_150 {
+    virtual void v0();
+    virtual void release();
+    virtual void v2();
+    virtual void v3();
+    virtual s32 close();
+};
+
+struct Iter3D2C8_150 {
+    Item3D2C8_150 **p;
+    Iter3D2C8_150(Item3D2C8_150 **q) : p(q) {}
+    ~Iter3D2C8_150() {}
+    Iter3D2C8_150 operator++(int) { Iter3D2C8_150 t = *this; p++; return t; }
+    Iter3D2C8_150 &operator+=(s32 n) { p += n; return *this; }
+    Iter3D2C8_150 operator+(s32 n) const { Iter3D2C8_150 t = *this; return t += n; }
+    bool operator!=(const Iter3D2C8_150 &o) const { return p != o.p; }
+    Item3D2C8_150 *&operator*() const { return *p; }
+};
+
+typedef Iter3D2C8_150 (*Erase3D2C8Fn_150)(void *, Iter3D2C8_150, Iter3D2C8_150);
+
+struct Vec3D2C8_150 {
+    Item3D2C8_150 **data;
+    s32 count;
+    Iter3D2C8_150 begin() { return Iter3D2C8_150(data); }
+    Iter3D2C8_150 end() { return Iter3D2C8_150(data + count); }
+    Iter3D2C8_150 erase(Iter3D2C8_150 pos) {
+        return ((Erase3D2C8Fn_150)func_00033734)(this, pos, pos + 1);
+    }
+};
+
+struct Obj3D2C8_150 {
+    u8 pad[0x70];
+    Vec3D2C8_150 vec;
+    s32 Method_3D2C8(Item3D2C8_150 *target);
+};
+
+
+struct Item3DBC0_150 {
+    void **vt;
+    s32 type4;
+    s32 f8;
+    void *fC;
+    const char *path10;
+    char path14[1];
+    const char *GetPath() const { return path10 != 0 ? path10 : path14; }
+    void Release() { ((void (*)(Item3DBC0_150 *)) vt[1])(this); }
+    s32 V10() { return ((s32 (*)(Item3DBC0_150 *)) vt[4])(this); }
+};
+
+struct Iter3DBC0_150 {
+    Item3DBC0_150 **p;
+    s32 pad[3];
+    Iter3DBC0_150() {}
+    Iter3DBC0_150(Item3DBC0_150 **q) : p(q) {}
+    Iter3DBC0_150(const Iter3DBC0_150 &o) : p(o.p) {}
+    bool operator!=(const Iter3DBC0_150 &o) const { return p != o.p; }
+    Iter3DBC0_150 &operator+=(s32 n) { p += n; return *this; }
+    Iter3DBC0_150 operator+(s32 n) const { Iter3DBC0_150 t(*this); return t += n; }
+    Iter3DBC0_150 operator++(int) { Iter3DBC0_150 t(*this); p++; return t; }
+    Item3DBC0_150 *operator*() const { return *p; }
+};
+
+Class_0005F6E8_2::Class_0005F6E8_2() {
+    this->unk80 = 0;
+    this->unk84 = 0;
+    this->unk88 = 0;
+    this->unk58 = 2;
+}
+
+Class_0005F6E8_2::~Class_0005F6E8_2() {
+    if (unk80) {
+        delete unk80;
+        unk80 = 0;
+    }
+    if (unk84) {
+        delete unk84;
+        unk84 = 0;
+    }
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003D5A8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003FD4C);
+
+extern "C" void func_000322B4(void *, s32);
+
+extern "C" void *func_0003D9AC(u8 *arg0, s32 arg1) {
+    void *r = 0;
+    if (arg1 != 2) return r;
+    if (*(s32 *)(arg0 + 0x80) == 0) return r;
+    r = operator new(28);
+    func_000322B4(r, *(s32 *)(arg0 + 0x80));
+    return r;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003DA10);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003FF3C);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00040038);
+
+extern "C" void func_00033734(void *, void *, const void *, const void *);
+
+typedef Iter3D2C8 (*Erase3D2C8Fn)(void *, Iter3D2C8, Iter3D2C8);
+
+struct Obj3DA10;
+
+struct Stat3DA10 {
+    u8 pad0[8];
+    u64 st_size;
+    u8 pad10[0x50];
+};
+
+struct Item3DA10 {
+    u8 pad0[0x10];
+    const char *path10;
+    char path14[1];
+};
+
+struct Iter3DA10 {
+    Item3DA10 **p;
+    s32 pad[2];
+    Iter3DA10(Item3DA10 **q) : p(q) {}
+    Iter3DA10(const Iter3DA10 &o) : p(o.p) {}
+    bool operator!=(const Iter3DA10 &o) const { return p != o.p; }
+    Iter3DA10 operator++(int) { Iter3DA10 t(*this); p++; return t; }
+    Item3DA10 *operator*() const { return *p; }
+};
+
+struct Vec3DA10 {
+    Item3DA10 **data;
+    s32 count;
+    Iter3DA10 begin() { return Iter3DA10(data); }
+    Iter3DA10 end() { return Iter3DA10(data + count); }
+};
+
+struct Obj3DA10 {
+    u8 pad0[0x6C];
+    Vec3DA10 vec;
+};
+
+/* a list item that owns either a path pointer or a short path stored in place */
+struct PathItem_3DB2C {
+    u8 pad0[0x10];
+    char *longPath;  /* 0x10 */
+    char path[1];    /* 0x14 */
+    inline char *GetPath() {
+        return longPath != 0 ? longPath : path;
+    }
+};
+
+extern "C" {
+s32 func_0003E870(const char *);
+s32 func_00033D30(const char *);
+}
+
+extern "C" s32 func_0003DB2C(PathItem_3DB2C *item) {
+    char *path = item->GetPath();
+    s32 ret;
+
+    if (path == 0) {
+        return 0x8000FFFF;
+    }
+    ret = func_0003E870(path);
+    if (ret == 0) {
+        return 0;
+    }
+    if (func_00033D30(path) < 0) {
+        return 0x80070005;
+    }
+    ret = sceIoRemove(path);
+    if (ret < 0) {
+        return 0x80004005;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+struct S_3DDC0;
+#endif
+
+#if FW_VERSION == 152
+
+extern "C" void func_00033734(void *, void *, const void *, const void *);
+
+typedef Iter3D2C8 (*Erase3D2C8Fn)(void *, Iter3D2C8, Iter3D2C8);
+
+struct Obj3DA10;
+
+
+struct Item3DBC0 {
+    void **vt;
+    s32 type4;
+    s32 f8;
+    void *fC;
+    const char *path10;
+    char path14[1];
+    const char *GetPath() const { return path10 != 0 ? path10 : path14; }
+    void Release() { ((void (*)(Item3DBC0 *)) vt[1])(this); }
+    s32 V10() { return ((s32 (*)(Item3DBC0 *)) vt[4])(this); }
+};
+
+struct Iter3DBC0 {
+    Item3DBC0 **p;
+    s32 pad[3];
+    Iter3DBC0() {}
+    Iter3DBC0(Item3DBC0 **q) : p(q) {}
+    Iter3DBC0(const Iter3DBC0 &o) : p(o.p) {}
+    bool operator!=(const Iter3DBC0 &o) const { return p != o.p; }
+    Iter3DBC0 &operator+=(s32 n) { p += n; return *this; }
+    Iter3DBC0 operator+(s32 n) const { Iter3DBC0 t(*this); return t += n; }
+    Iter3DBC0 operator++(int) { Iter3DBC0 t(*this); p++; return t; }
+    Item3DBC0 *operator*() const { return *p; }
+};
+
+struct Vec3DBC0 {
+    void *data;
+    s32 count;
+    Iter3DBC0 begin() { return Iter3DBC0((Item3DBC0 **) data); }
+    Iter3DBC0 end() { return Iter3DBC0((Item3DBC0 **) data + count); }
+    Iter3DBC0 Erase(Iter3DBC0 a, Iter3DBC0 b) {
+        Iter3DBC0 res;
+        func_00033734(&res, this, &a, &b);
+        return res;
+    }
+    Iter3DBC0 Erase(Iter3DBC0 pos) {
+        return Erase(pos, pos + 1);
+    }
+};
+
+struct Obj3DBC0 {
+    u8 pad0[0xC];
+    void *fC;
+    const char *path10;
+    char path14[0x58];
+    Vec3DBC0 vec;
+    const char *GetPath() const { return path10 != 0 ? path10 : path14; }
+};
+
+struct S_3DDC0 {
+    u8 pad0[0xC];
+    void *pC;
+    const char *p10;
+    char buf14[4];
+    s32 Method_3DDC0(s32 a1, s32 a2);
+};
+
+struct Path_3DDC0 {
+    Class_0005CFA0 path;
+    Path_3DDC0(const char *s) : path((s32) s) {}
+};
+#endif
+
+#if FW_VERSION == 150
+extern "C" void func_00033734(void *, void *, const void *, const void *);
+
+typedef Iter3D2C8 (*Erase3D2C8Fn)(void *, Iter3D2C8, Iter3D2C8);
+
+struct Obj3DA10;
+
+
+struct Item3DBC0 {
+    void **vt;
+    s32 type4;
+    s32 f8;
+    void *fC;
+    const char *path10;
+    char path14[1];
+    const char *GetPath() const { return path10 != 0 ? path10 : path14; }
+    void Release() { ((void (*)(Item3DBC0 *)) vt[1])(this); }
+    s32 V10() { return ((s32 (*)(Item3DBC0 *)) vt[4])(this); }
+};
+
+struct Iter3DBC0 {
+    Item3DBC0 **p;
+    s32 pad[3];
+    Iter3DBC0() {}
+    Iter3DBC0(Item3DBC0 **q) : p(q) {}
+    Iter3DBC0(const Iter3DBC0 &o) : p(o.p) {}
+    bool operator!=(const Iter3DBC0 &o) const { return p != o.p; }
+    Iter3DBC0 &operator+=(s32 n) { p += n; return *this; }
+    Iter3DBC0 operator+(s32 n) const { Iter3DBC0 t(*this); return t += n; }
+    Iter3DBC0 operator++(int) { Iter3DBC0 t(*this); p++; return t; }
+    Item3DBC0 *operator*() const { return *p; }
+};
+
+struct Vec3DBC0 {
+    void *data;
+    s32 count;
+    Iter3DBC0 begin() { return Iter3DBC0((Item3DBC0 **) data); }
+    Iter3DBC0 end() { return Iter3DBC0((Item3DBC0 **) data + count); }
+    Iter3DBC0 Erase(Iter3DBC0 a, Iter3DBC0 b) {
+        Iter3DBC0 res;
+        func_00033734(&res, this, &a, &b);
+        return res;
+    }
+    Iter3DBC0 Erase(Iter3DBC0 pos) {
+        return Erase(pos, pos + 1);
+    }
+};
+
+struct Obj3DBC0 {
+    u8 pad0[0xC];
+    void *fC;
+    const char *path10;
+    char path14[0x58];
+    Vec3DBC0 vec;
+    const char *GetPath() const { return path10 != 0 ? path10 : path14; }
+};
+
+struct S_3DDC0 {
+    u8 pad0[0xC];
+    void *pC;
+    const char *p10;
+    char buf14[4];
+    s32 Method_3DDC0(s32 a1, s32 a2);
+};
+
+struct Path_3DDC0 {
+    Class_0005CFA0 path;
+    Path_3DDC0(const char *s) : path((s32) s) {}
+};
+#endif
+
+#if FW_VERSION == 103
+extern "C" s32 func_0003B014(void *);
+
+extern "C" s32 func_0003DDC0(S_3DDC0 *, s32, s32);
+
+extern "C" s32 func_0002185C(void *);
+
+extern "C" s32 func_00034608(const char *);
+
+
+struct Item3DBC0 {
+    void **vt;
+    s32 type4;
+    s32 f8;
+    void *fC;
+    const char *path10;
+    char path14[1];
+    const char *GetPath() const { return path10 != 0 ? path10 : path14; }
+    void Release() { ((void (*)(Item3DBC0 *)) vt[1])(this); }
+    s32 V10() { return ((s32 (*)(Item3DBC0 *)) vt[4])(this); }
+};
+
+struct Iter3DBC0 {
+    Item3DBC0 **p;
+    s32 pad[3];
+    Iter3DBC0() {}
+    Iter3DBC0(Item3DBC0 **q) : p(q) {}
+    Iter3DBC0(const Iter3DBC0 &o) : p(o.p) {}
+    bool operator!=(const Iter3DBC0 &o) const { return p != o.p; }
+    Iter3DBC0 &operator+=(s32 n) { p += n; return *this; }
+    Iter3DBC0 operator+(s32 n) const { Iter3DBC0 t(*this); return t += n; }
+    Iter3DBC0 operator++(int) { Iter3DBC0 t(*this); p++; return t; }
+    Item3DBC0 *operator*() const { return *p; }
+};
+
+struct Vec3DBC0 {
+    void *data;
+    s32 count;
+    Iter3DBC0 begin() { return Iter3DBC0((Item3DBC0 **) data); }
+    Iter3DBC0 end() { return Iter3DBC0((Item3DBC0 **) data + count); }
+    Iter3DBC0 Erase(Iter3DBC0 a, Iter3DBC0 b) {
+        Iter3DBC0 res;
+        func_00033734(&res, this, &a, &b);
+        return res;
+    }
+    Iter3DBC0 Erase(Iter3DBC0 pos) {
+        return Erase(pos, pos + 1);
+    }
+};
+
+struct Obj3DBC0 {
+    u8 pad0[0xC];
+    void *fC;
+    const char *path10;
+    char path14[0x58];
+    Vec3DBC0 vec;
+    const char *GetPath() const { return path10 != 0 ? path10 : path14; }
+};
+
+struct Pair3DBC0 {
+    const char *p;
+    s32 zero;
+};
+
+extern "C" s32 func_0003DBC0(struct Obj3DBC0 *obj, struct Item3DBC0 *target) {
+    s32 ret;
+    if (target == 0) {
+        ret = (s32) 0x80070057;
+    } else {
+        Obj3DBC0 *root = obj->fC != 0 ? (Obj3DBC0 *) func_00013858(obj->fC) : obj;
+        if (root == 0) {
+            ret = (s32) 0x8000FFFF;
+        } else {
+            Item3DBC0 *found = 0;
+            Iter3DBC0 it = obj->vec.begin();
+            for (; it != obj->vec.end(); it++) {
+                if (*it == target) {
+                    found = *it;
+                    break;
+                }
+            }
+            if (found == 0) {
+                ret = (s32) 0x80070057;
+            } else if (found->type4 != 2) {
+                ret = (s32) 0x8000FFFF;
+            } else {
+                Pair3DBC0 pair;
+                pair.p = found->GetPath();
+                pair.zero = 0;
+                s32 id = func_0003B014(found);
+                s32 err = ((s32 (*)(void *, s32 *, s32)) func_0003DD94)(obj, &id, 1);
+                if (err < 0) {
+                    ret = err;
+                } else {
+                    obj->vec.Erase(it);
+                    err = func_0003DDC0((S_3DDC0 *) obj, (s32) &id, 1);
+                    if (err >= 0) {
+                        s32 r = func_0002185C(&pair);
+                        if (r == 0) {
+                            err = found->V10();
+                        } else {
+                            err = r | (s32) 0x80040000;
+                        }
+                    }
+                    if (found != 0) {
+                        found->Release();
+                    }
+                    if (err >= 0) {
+                        func_00034608(root->GetPath());
+                    }
+                    ret = err;
+                }
+            }
+        }
+    }
+    return ret;
+}
+
+void func_0003DD94(MusicMainObj *arg0, s32 arg1, s32 arg2) {
+    void *var_a0;
+
+    var_a0 = (void *)arg0->unk10;
+    if (var_a0 == NULL) {
+        var_a0 = &arg0->unk14;
+    }
+    func_00033DB0((const char *) var_a0, (const u32 *) arg1, arg2);
+}
+
+extern "C" void func_00033734(void *, void *, const void *, const void *);
+
+typedef Iter3D2C8 (*Erase3D2C8Fn)(void *, Iter3D2C8, Iter3D2C8);
+
+struct Obj3DA10;
+
+struct S_3DDC0 {
+    u8 pad0[0xC];
+    void *pC;
+    const char *p10;
+    char buf14[4];
+    s32 Method_3DDC0(s32 a1, s32 a2);
+};
+
+struct Path_3DDC0 {
+    Class_0005CFA0 path;
+    Path_3DDC0(const char *s) : path((s32) s) {}
+};
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 S_3DDC0::Method_3DDC0(s32 a1, s32 a2) {
+    S_3DDC0 *p = this->pC ? (S_3DDC0 *)func_00013858(this->pC) : this;
+    if (p == 0) return 0x8000FFFF;
+    Path_3DDC0 path(p->p10 ? p->p10 : p->buf14);
+    void *f = func_0001B66C(&path, "/HIFI/PBLIST.MSF");
+    if (f == 0) return 0x8000FFFF;
+    return func_00033DB0((const char *) f, (const u32 *) a1, a2);
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" s32 func_00041124(s32 *arg0) {
+    static const char kGP[16] = "GP";
+    s32 r = 0;
+    s32 src = arg0[4];
+    if (__builtin_expect(src == 0, 0)) {
+        src = (s32)(arg0 + 5);
+    }
+    Class_0005CFA0 b(src);
+    char *p = (char *)func_0001B920((s32)&b);
+    if (p != 0 && sce_paf_private_strncmp(p, kGP, 2) == 0) {
+        r = sce_paf_private_strtol(p + 2, 0, 16);
+    }
+    return r;
+}
+
+extern "C" void func_0001AFE4(PushArr *d, const PushArr *o) {
+    typedef void *T;
+
+    d->data = (s32 *) sce_paf_private_malloc2(o->capacity * sizeof(T));
+    d->count = o->count;
+    d->capacity = o->capacity;
+    for (s32 i = 0; i < d->count; i++) {
+        T *p = &((T *) d->data)[i];
+        if (p != 0) {
+            *p = ((T *) o->data)[i];
+        }
+    }
+}
+
+Class_0005F758::Class_0005F758() {
+    this->unk80 = 0;
+    this->unk58 = 3;
+}
+
+Class_0005F758::~Class_0005F758() {
+    if (unk80) {
+        delete unk80;
+        unk80 = 0;
+    }
+}
+
+INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_00063A28);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_000413CC);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041784);
+
+extern "C" void func_000322B4(void *, s32);
+
+extern "C" void *func_000417D0(u8 *arg0, s32 arg1) {
+    void *r = 0;
+    if (arg1 != 2) return r;
+    if (*(s32 *)(arg0 + 0x84) == 0) return r;
+    r = operator new(28);
+    func_000322B4(r, *(s32 *)(arg0 + 0x84));
+    return r;
+}
+
+extern "C" void *func_00041834(Obj3E500_150 *a0, s32 a1) {
+    void *res = 0;
+    switch (a1) {
+        case 1: {
+            Guard3E500_150 g(&a0->vec);
+            u64 total = 0;
+            for (Iter3E500_150 it = a0->vec.begin(); it != a0->vec.end(); it++) {
+                Item3E500_150 *item = *it;
+                const char *p = item->path10 != 0 ? item->path10 : item->path14;
+                SceIoStat st;
+                if (sceIoGetstat(p, &st) == 0) {
+                    total += st.size;
+                }
+            }
+            res = operator new(0x18);
+            func_00031E7C(res, total);
+        } break;
+    }
+    return res;
+}
+
+s32 func_00041948(void) {
+    return 0x8000FFFF;
+}
+
+s32 Obj3E628_150::Method_3E628(Item3E628_150 *target, u8 flag) {
+    s32 err = 0;
+    if (target == 0) {
+        return (s32)0x80070057;
+    }
+    Item3E628_150 *found = 0;
+    Iter3E628_150 it = this->vec.begin();
+    for (; it != this->vec.end(); it++) {
+        if (*it == target) {
+            found = *it;
+            break;
+        }
+    }
+    if (found == 0) {
+        return (s32)0x80070057;
+    }
+    if (__builtin_expect(found->type04 == 2, 0)) {
+        Obj3E628_150 *parent = this;
+        if (this->f0C != 0) {
+            parent = (Obj3E628_150 *)func_00013858(this->f0C);
+        }
+        if (__builtin_expect(parent == 0, 0)) {
+            return (s32)0x8000FFFF;
+        }
+        if (__builtin_expect(flag == 0, 1)) {
+            err = func_000347F0(parent->GetPath());
+            if (__builtin_expect(err < 0, 0)) {
+                return err;
+            }
+            if (__builtin_expect(err != 0, 0)) {
+                return (s32)0x80040002;
+            }
+        }
+        s32 id = func_0003DC28(found);
+        err = ((s32 (*)(void *, s32, s32))func_00041B5C)(this, (s32)&id, 1);
+        if (__builtin_expect(err < 0, 0)) {
+            return err;
+        }
+        this->vec.erase(it);
+        PathArg3E628_150 pa;
+        pa.s = found->GetPath();
+        pa.zero = 0;
+        s32 r2 = func_0002185C(&pa);
+        if (r2 != 0) {
+            err = r2 | (s32)0x80040000;
+        } else {
+            err = found->v10();
+        }
+        if (found != 0) {
+            found->v04();
+        }
+        if (__builtin_expect(err < 0, 0)) {
+            return err;
+        }
+        if (__builtin_expect(parent != 0, 1)) {
+            func_00034608(parent->GetPath());
+        }
+        if (flag != 0) {
+            err = func_000348C8(parent->GetPath());
+        }
+        return err;
+    }
+    return (s32)0x8000FFFF;
+}
+
+void func_00041B5C(MusicMainObj *arg0, s32 arg1, s32 arg2) {
+    void *temp_v0;
+
+    temp_v0 = (void *)arg0->unk10;
+    func_00033DB0((const char *) ((temp_v0 == NULL) ? (void *) &arg0->unk14 : temp_v0), (const u32 *) arg1, arg2);
+}
+
+s32 func_0003E870(const char *arg0) {
+    char buf[0x60];
+    return sceIoGetstat(arg0, buf) == 0;
+}
+
+struct MuDirEnt {
+    u8 stat[0x58];
+    char name[0x100];
+    void *priv;
+    u32 pad;
+};
+extern const char *D_00065FE4[2];
+
+extern "C" s32 func_00041BA4(const char *path) {
+    s32 empty = 1;
+    s32 dfd = sceIoDopen(path);
+    if (__builtin_expect(dfd < 0, 0)) {
+        return 1;
+    }
+    MuDirEnt ent;
+    for (;;) {
+        ent.priv = 0;
+        s32 r = sceIoDread(dfd, &ent);
+        if (__builtin_expect(r == 0, 0)) {
+            break;
+        }
+        if (__builtin_expect(r < 0, 0)) {
+            break;
+        }
+        s32 skip = 0;
+        for (u32 i = 0; i < 2; i++) {
+            if (__builtin_expect(sce_paf_private_strcmp(ent.name, D_00065FE4[i]) == 0, 1)) {
+                skip = 1;
+                break;
+            }
+        }
+        if (!skip) {
+            empty = 0;
+            break;
+        }
+    }
+    sceIoDclose(dfd);
+    return empty;
+}
+
+extern "C" void func_00041C68(s32 *arg0) {
+    arg0[0] = (s32) &D_0005F638;
+    arg0[1] = 0;
+    arg0[2] = 0;
+    arg0[3] = 0;
+    arg0[4] = 0;
+}
+
+void func_0003C3A4(s32 *arg0) {
+    arg0[0] = (s32) &D_0005F638;
+    arg0[1] = 0;
+    arg0[2] = 0;
+    arg0[3] = 0;
+    arg0[4] = 0;
+}
+
+void func_0003C61C(s32 **arg0) {
+    *arg0 = &D_0005F638;
+    func_0003C3BC();
+}
+
+void func_0003C644(s32 **arg0) {
+    *arg0 = &D_0005F638;
+    func_0003C3BC();
+}
+
+void func_0003C66C(s32 **arg0) {
+    *arg0 = &D_0005F638;
+    func_0003C3BC();
+    operator delete((void *) ((s32) arg0));
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003C3BC);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041D94);
+
+extern "C" u16 *func_000420D8(u16 *, s32);
+u16 *func_00041E78(void);
+
+extern "C" s32 func_00041E28(void) {
+    u16 *s = func_00041E78();
+    u16 *p;
+
+    if (__builtin_expect(s != 0, 1)) {
+        p = func_000420D8(s, '.');
+        if (p != NULL) {
+            p += 1;
+            if (*p != 0) {
+                return (s32) p;
+            }
+        }
+        p = 0;
+        return (s32) p;
+    }
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041E78);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041ED4);
+
+u16 *func_00041E78(void);
+extern "C" u16 *func_000420D8(u16 *, s32);
+
+extern "C" u16 *func_00041F54(void) {
+    u16 *s = func_00041E78();
+    u16 *r = 0;
+    if (__builtin_expect(s != 0, 1)) {
+        u16 *p = func_000420D8(s, '.');
+        if (__builtin_expect(p != 0, 1)) {
+            *p = 0;
+        }
+        r = s;
+    }
+    return r;
+}
+
+s32 func_0003E844(s32 arg0) {
+    return func_00041E28() != 0;
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041FC0);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00042038);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00042084_v152);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_000420A8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_000420D8);
+#endif
+
+#if FW_VERSION == 150
 extern "C" s32 func_000415AC(s32 *arg0) {
     static const char kGP[16] = "GP";
     s32 r = 0;
@@ -1923,7 +2726,7 @@ void func_00042010(MusicMainObj *arg0, s32 arg1, s32 arg2) {
 
     var_a0 = (void *)arg0->unk10;
     if (var_a0 == NULL) {
-        var_a0 = ((u8 *)arg0) + 0x14;
+        var_a0 = &arg0->unk14;
     }
     func_00033DB0((const char *) var_a0, (const u32 *) arg1, arg2);
 }
@@ -2341,314 +3144,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_0005F838);
 INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_0005F848);
 #endif
 
-#if FW_VERSION < 150
-Class_0005F628::Class_0005F628() {
-    this->unk4 = 0;
-    this->unk8 = 0;
-}
-
-Class_0005F628::~Class_0005F628() {
-}
-
-Class_0005F638::Class_0005F638(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
-    unk4 = 4;
-    unkC = a;
-    unk10 = b;
-    unk14 = c;
-    unk18 = d;
-    unk1C = e;
-    unk20 = f;
-}
-
-Class_0005F638::Class_0005F638(Class_0005F638 &o) {
-    unk4 = 4;
-    unkC = o.unkC;
-    unk10 = o.unk10;
-    unk14 = o.unk14;
-    unk18 = o.unk18;
-    unk1C = o.unk1C;
-    unk20 = o.unk20;
-}
-
-Class_0005F638::~Class_0005F638() {
-}
-#endif
-
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003C6A4);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003C6E0);
-
-Class_00062328::~Class_00062328() {
-    if (unk88) {
-        delete[] unk88;
-        unk88 = 0;
-    }
-    if (unk84) {
-        delete unk84;
-        unk84 = 0;
-    }
-}
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_0005F600);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_0005F628);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_0005F638);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_0005F640);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_0005F644);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003E960);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_00062328);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_00062388);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003D094);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F218);
-
-extern "C" const char *func_0003D164(const char *path) {
-    const char *p = (const char *) sce_paf_private_strrchr((s32) path, ':');
-    if (p != 0) {
-        path = p + 1;
-        if (*path == 0) {
-            return 0;
-        }
-    }
-    p = (const char *) sce_paf_private_strrchr((s32) path, '/');
-    if (p != 0) {
-        path = p + 1;
-        if (*path == 0) {
-            return 0;
-        }
-    }
-    p = path;
-    while (*p != 0) {
-        char c = *p;
-        if (c == '\\') {
-            path = p + 1;
-            if (*path == 0) {
-                return 0;
-            }
-        }
-        u32 b = (u8) c;
-        if ((b >= 0x81 && b <= 0x9E) || (b >= 0xE0 && b <= 0xEF)) {
-            p += 2;
-        } else {
-            p += 1;
-        }
-    }
-    return path;
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003D234);
-
-extern "C" void func_00033734(void *, void *, const void *, const void *);
-
-struct Item3D2C8 {
-    virtual void v0();
-    virtual void release();
-    virtual void v2();
-    virtual void v3();
-    virtual s32 close();
-};
-
-struct Iter3D2C8 {
-    Item3D2C8 **p;
-    Iter3D2C8(Item3D2C8 **q) : p(q) {}
-    ~Iter3D2C8() {}
-    Iter3D2C8 operator++(int) { Iter3D2C8 t = *this; p++; return t; }
-    Iter3D2C8 &operator+=(s32 n) { p += n; return *this; }
-    Iter3D2C8 operator+(s32 n) const { Iter3D2C8 t = *this; return t += n; }
-    bool operator!=(const Iter3D2C8 &o) const { return p != o.p; }
-    Item3D2C8 *&operator*() const { return *p; }
-};
-
-typedef Iter3D2C8 (*Erase3D2C8Fn)(void *, Iter3D2C8, Iter3D2C8);
-
-struct Vec3D2C8 {
-    Item3D2C8 **data;
-    s32 count;
-    Iter3D2C8 begin() { return Iter3D2C8(data); }
-    Iter3D2C8 end() { return Iter3D2C8(data + count); }
-    Iter3D2C8 erase(Iter3D2C8 pos) {
-        return ((Erase3D2C8Fn)func_00033734)(this, pos, pos + 1);
-    }
-};
-
-struct Obj3D2C8 {
-    u8 pad[0x6C];
-    Vec3D2C8 vec;
-    u8 pad74[0x10];
-    const char *path84;
-    void *Method_3D094(s32 mode);
-    s32 Method_3D2C8(Item3D2C8 *target);
-};
-
-s32 Obj3D2C8::Method_3D2C8(Item3D2C8 *target) {
-    if (target == 0) return (s32)0x80070057;
-    for (Iter3D2C8 it = this->vec.begin(); it != this->vec.end(); it++) {
-        Item3D2C8 *cur = *it;
-        if (cur == target) {
-            s32 r = cur->close();
-            if (r >= 0) {
-                this->vec.erase(it);
-                cur->release();
-            }
-            return r;
-        }
-    }
-    return (s32)0x80004005;
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F5FC);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F680);
-
-extern "C" {
-    void func_00033734(void *, void *, const void *, const void *);
-    void *func_00013858(void *);
-    s32 func_000347F0(const char *);
-    s32 func_0002185C(void *);
-    s32 func_00034608(const char *);
-    s32 func_000348C8(const char *);
-#if FW_VERSION == 150
-    s32 func_0003B014(void *);
-    void func_0003DD94(MusicMainObj *, s32, s32);
-    s32 func_0003DDC0(void *, s32, s32);
-    void func_0001AFE4(void *, void *);
-    void func_0003E844(MusicMainObj *, s32, s32);
-#elif FW_VERSION == 152
-    s32 func_0003DC28(void *);
-    void func_00041044(MusicMainObj *, s32, s32);
-    s32 func_0004106C(void *, s32, s32);
-    void func_000411B4(void *, void *);
-    void func_00041B5C(MusicMainObj *, s32, s32);
-#endif
-}
-
-
-struct Item3D2C8_150 {
-    virtual void v0();
-    virtual void release();
-    virtual void v2();
-    virtual void v3();
-    virtual s32 close();
-};
-
-struct Iter3D2C8_150 {
-    Item3D2C8_150 **p;
-    Iter3D2C8_150(Item3D2C8_150 **q) : p(q) {}
-    ~Iter3D2C8_150() {}
-    Iter3D2C8_150 operator++(int) { Iter3D2C8_150 t = *this; p++; return t; }
-    Iter3D2C8_150 &operator+=(s32 n) { p += n; return *this; }
-    Iter3D2C8_150 operator+(s32 n) const { Iter3D2C8_150 t = *this; return t += n; }
-    bool operator!=(const Iter3D2C8_150 &o) const { return p != o.p; }
-    Item3D2C8_150 *&operator*() const { return *p; }
-};
-
-typedef Iter3D2C8_150 (*Erase3D2C8Fn_150)(void *, Iter3D2C8_150, Iter3D2C8_150);
-
-struct Vec3D2C8_150 {
-    Item3D2C8_150 **data;
-    s32 count;
-    Iter3D2C8_150 begin() { return Iter3D2C8_150(data); }
-    Iter3D2C8_150 end() { return Iter3D2C8_150(data + count); }
-    Iter3D2C8_150 erase(Iter3D2C8_150 pos) {
-        return ((Erase3D2C8Fn_150)func_00033734)(this, pos, pos + 1);
-    }
-};
-
-struct Obj3D2C8_150 {
-    u8 pad[0x70];
-    Vec3D2C8_150 vec;
-    s32 Method_3D2C8(Item3D2C8_150 *target);
-};
-
-
-struct Item3DBC0_150 {
-    void **vt;
-    s32 type4;
-    s32 f8;
-    void *fC;
-    const char *path10;
-    char path14[1];
-    const char *GetPath() const { return path10 != 0 ? path10 : path14; }
-    void Release() { ((void (*)(Item3DBC0_150 *)) vt[1])(this); }
-    s32 V10() { return ((s32 (*)(Item3DBC0_150 *)) vt[4])(this); }
-};
-
-struct Iter3DBC0_150 {
-    Item3DBC0_150 **p;
-    s32 pad[3];
-    Iter3DBC0_150() {}
-    Iter3DBC0_150(Item3DBC0_150 **q) : p(q) {}
-    Iter3DBC0_150(const Iter3DBC0_150 &o) : p(o.p) {}
-    bool operator!=(const Iter3DBC0_150 &o) const { return p != o.p; }
-    Iter3DBC0_150 &operator+=(s32 n) { p += n; return *this; }
-    Iter3DBC0_150 operator+(s32 n) const { Iter3DBC0_150 t(*this); return t += n; }
-    Iter3DBC0_150 operator++(int) { Iter3DBC0_150 t(*this); p++; return t; }
-    Item3DBC0_150 *operator*() const { return *p; }
-};
-
-Class_0005F6E8_2::Class_0005F6E8_2() {
-    this->unk80 = 0;
-    this->unk84 = 0;
-    this->unk88 = 0;
-    this->unk58 = 2;
-}
-
-Class_0005F6E8_2::~Class_0005F6E8_2() {
-    if (unk80) {
-        delete unk80;
-        unk80 = 0;
-    }
-    if (unk84) {
-        delete unk84;
-        unk84 = 0;
-    }
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003D5A8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003FD4C);
-
-extern "C" void func_000322B4(void *, s32);
-
-extern "C" void *func_0003D9AC(u8 *arg0, s32 arg1) {
-    void *r = 0;
-    if (arg1 != 2) return r;
-    if (*(s32 *)(arg0 + 0x80) == 0) return r;
-    r = operator new(28);
-    func_000322B4(r, *(s32 *)(arg0 + 0x80));
-    return r;
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003DA10);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003FF3C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00040038);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003DB2C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003DBC0);
-
-void func_0003DD94(MusicMainObj *arg0, s32 arg1, s32 arg2) {
-    void *var_a0;
-
-    var_a0 = (void *)arg0->unk10;
-    if (var_a0 == NULL) {
-        var_a0 = ((u8 *)arg0) + 0x14;
-    }
-    func_00033DB0((const char *) var_a0, (const u32 *) arg1, arg2);
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003DDC0);
-
 extern "C" s32 func_0003DE7C(s32 *arg0) {
     static const char kGP[16] = "GP";
     s32 r = 0;
@@ -2679,11 +3175,4 @@ extern "C" void func_0001AFE4(PushArr *d, const PushArr *o) {
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_0005F6E8);
-#endif
-
-#if FW_VERSION == 100
-Class_0005F658::Class_0005F658() {
-    this->m3uPath = 0;
-    this->unk80 = 1;
-}
 #endif

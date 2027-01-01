@@ -2,6 +2,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_plugin_decls.h"
 
 #if FW_VERSION < 152
@@ -39,7 +40,7 @@ extern const char *D_00021C38;
 extern "C" s32 func_00013234(void *arg0, const char *arg1, void *arg2) {
     char *p = 0;
     s32 n = 0;
-    if (__builtin_expect(func_00014FB0(arg0, D_00021C38, (void **)&p, &n) != 0, 0) || p == 0) {
+    if (unlikely(func_00014FB0(arg0, D_00021C38, (void **)&p, &n) != 0) || p == 0) {
         return 0x80083007;
     }
     for (s32 i = 0; i < 99; i++) {

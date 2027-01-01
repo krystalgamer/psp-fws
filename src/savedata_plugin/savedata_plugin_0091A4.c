@@ -75,8 +75,8 @@ L_no_ci:
     l = o->f38;
     l->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
     {
-        void *root = o->f1C->GetView()->PageRoot((const char *)&D_000223C8);
-        if (__builtin_expect(root != 0, 0)) {
+        paf::PhWidget *root = o->f1C->GetView()->PageRoot((const char *)&D_000223C8);
+        if (root != 0) {
             o->f20->f54 = -1;
             o->f20->v10(root);
             func_00006048((SuListPage *)o->f20);

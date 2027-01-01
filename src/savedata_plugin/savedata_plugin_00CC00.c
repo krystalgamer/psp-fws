@@ -218,31 +218,36 @@ extern "C" s32 func_0000FB1C(SuKeyTable *t, s32 key) {
 
 Class_000226A0::Class_000226A0(s32 arg1) {
     this->unk4 = arg1;
-    func_0000FBF8((SuStateObj *)((s32) this));
+    this->Reset();
 }
 
 Class_000226A0::~Class_000226A0() {
 }
 #endif
 
-#if (FW_VERSION >= 103 && FW_VERSION < 201) && !(FW_VERSION == 103)
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CC00", func_0000FBF8);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void Class_000226A0::Reset() {
+    this->unkC = -1;
+    this->unk10 = 0;
+    this->unk14 = 0;
+    this->unk18 = 0;
+    this->unk8 = 0;
+    this->unk1C = 1;
+}
 #endif
 
 #if FW_VERSION == 103
-s32 func_0000FBF8(SuStateObj *arg0) {
-    *(u8 *) &arg0->unk08 = 0;
-    arg0->unk0C = -1;
-    arg0->unk10 = 0;
-    return -1;
+void Class_000226A0::Reset() {
+    this->unk8 = 0;
+    this->unkC = -1;
+    this->unk10 = 0;
 }
 #endif
 
 #if FW_VERSION == 102
-s32 func_0000FBF8(SuStateObj *arg0) {
-    arg0->unk08 = -1;
-    arg0->unk0C = 0;
-    return -1;
+void Class_000226A0::Reset() {
+    this->unk8 = -1;
+    this->unkC = 0;
 }
 #endif
 

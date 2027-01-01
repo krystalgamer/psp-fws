@@ -3,9 +3,8 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -Os -frename-registers -mext */
 /* cflags[100-103]: -O2 */
-/* cflags[152,201]: -O2 -frename-registers */
-/* cflags[151]: -O2 -frename-registers */
-/* cflags[150]: -O2 -frename-registers */
+/* cflags[150,201]: -O2 -frename-registers */
+/* cflags[151,152]: -O2 -frename-registers -mext */ /* compiler-generated ext, e.g. sceKernelApplyElfRelSection */
 /* cflags: -Os -frename-registers */
 #include "common.h"
 #include "loadcore_decls.h"
@@ -830,7 +829,7 @@ void func_00000690(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 static inline u32 read_u32_unaligned(void *p) {
     u32 val;
     __asm__ volatile("lwr %0, 0(%1)\n\tlwl %0, 3(%1)" : "=&r"(val) : "r"(p) : "memory");
@@ -840,7 +839,9 @@ static inline u32 read_u32_unaligned(void *p) {
 static inline void write_u32_unaligned(void *p, u32 val) {
     __asm__ volatile("swr %0, 0(%1)\n\tswl %0, 3(%1)" : : "r"(val), "r"(p) : "memory");
 }
+#endif
 
+#if FW_VERSION < 150
 void func_000006AC(u32 *relocs, u32 exportAddr, s32 unlink) {
     u32 base = (u32)relocs & 0xF0000000U;
     s32 i;
@@ -4540,7 +4541,93 @@ INCLUDE_RODATA("nonmatchings/loadcore", D_00007268);
 INCLUDE_RODATA("nonmatchings/loadcore", D_0000728C);
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 260) || (FW_VERSION >= 282 && FW_VERSION < 350)
+#if FW_VERSION >= 151 && FW_VERSION < 201
+extern char D_00006D58[];
+extern char D_00006D78[];
+#if FW_VERSION == 152
+extern char D_00007304[];
+#define LC_INTERNAL_ERROR D_00007304
+#else
+#define LC_INTERNAL_ERROR "loadelf.c:%s:internal error !\n"
+#endif
+
+s32 sceKernelApplyElfRelSection(u32 textAddr, u32 dataAddr, SceElf32Rel *rel, s32 count, u32 secAddr, u32 secSize) {
+    s32 i;
+    u32 endAddr = secAddr + secSize;
+
+    for (i = 0; i < count; i++, rel++) {
+        u32 *addr;
+        u32 val;
+        if (rel->r_offset < secAddr || rel->r_offset >= endAddr) {
+            Kprintf(LC_INTERNAL_ERROR, "sceKernelApplyElfRelSection");
+            {
+                const char *f = D_00006D78;
+                Kprintf(D_00006D58, f, "sceKernelApplyElfRelSection", FW_VERSION == 151 ? 0x894 : 0x8FA);
+            }
+            sceKernelAssert(0, 0);
+        }
+        addr = (u32 *)(rel->r_offset + dataAddr);
+        switch (rel->r_type) {
+        case 0:
+            break;
+        case 1: {
+            u32 insn = *addr;
+            val = (s16)insn;
+            val += textAddr;
+            *addr = (insn & 0xFFFF0000) | (val & 0xFFFF);
+            break;
+        }
+        case 2:
+            val = read_u32_unaligned(addr);
+            val += textAddr;
+            write_u32_unaligned(addr, val);
+            break;
+        case 4:
+            val = *addr;
+            val = (val & 0x03FFFFFF) << 2;
+            val |= (u32)addr & 0xF0000000;
+            val += textAddr;
+            *addr = (*addr & 0xFC000000) | ((val << 4) >> 6);
+            break;
+        case 0xFA: {
+            s32 off;
+            val = rel[1].r_offset;
+            val += textAddr;
+            val = (((val >> 15) + 1) >> 1) & 0xFFFF;
+            do {
+                u32 insn = *addr;
+                off = ((s32)(insn << 16) >> 14);
+                *addr = (insn & 0xFFFF0000) | val;
+                addr = (u32 *)((u32)addr + off);
+            } while (off != 0);
+            rel++;
+            i++;
+            break;
+        }
+        case 5: {
+            u32 insn = *addr;
+            val = insn << 16;
+            val += *(s16 *)(rel[1].r_offset + dataAddr);
+            val += textAddr;
+            *addr = (insn & 0xFFFF0000) | ((((val >> 15) + 1) >> 1) & 0xFFFF);
+            break;
+        }
+        case 6: {
+            u32 insn = *addr;
+            val = (s16)insn;
+            val += textAddr;
+            *addr = (insn & 0xFFFF0000) | (val & 0xFFFF);
+            break;
+        }
+        default:
+            break;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 150 || (FW_VERSION >= 201 && FW_VERSION < 260) || (FW_VERSION >= 282 && FW_VERSION < 350)
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelApplyElfRelSection);
 #endif
 

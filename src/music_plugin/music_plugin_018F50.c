@@ -756,7 +756,7 @@ s32 Obj19E44::Scan() {
     static const char s_20p01[0x20] = "/UMD_AUDIO/20P01";
     s32 r = func_0002C894((MusicMainObj *)(self));
     if (r < 0) return r;
-    Sub19E44 *s = (Sub19E44 *)operator new(0xA0);
+    Sub19E44 *s = (Sub19E44 *)operator new(MU_SUB19E44_SIZE);
     func_0002A90C(s);
     if (__builtin_expect(s == 0, 1)) return (s32)0x8007000E;
     self->sub = s;

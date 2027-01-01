@@ -1118,7 +1118,7 @@ void func_00020DC0(s32 motion, f32 t) {
 #endif
     paf::PhModel *model = (paf::PhModel *) D_000308B8->FindWidget(D_0002B22C);
 
-    if (__builtin_expect(model != 0, 0)) {
+    if (model != 0) {
         model->SetCurrentMotion(motion, t);
     }
 }

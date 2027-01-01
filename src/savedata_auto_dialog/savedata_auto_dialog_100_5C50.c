@@ -2,6 +2,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_auto_dialog_decls.h"
 
 template <> paf::SurfaceRCPtr<Rc_0000E65C> &paf::SurfaceRCPtr<Rc_0000E65C>::operator=(Rc_0000E65C *p);
@@ -454,7 +455,7 @@ extern "C" void func_00006674(SuWidget * arg0, SuEventArg *arg1_) {
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_00007064);
 
 extern "C" s32 func_000070CC(s32 job) {
-    if (__builtin_expect(job == 0, 0)) {
+    if (unlikely(job == 0)) {
         return 1;
     }
     return Job_isCanceled(job) != 0;
@@ -620,7 +621,12 @@ INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_5C50", func_00006BB8);
 #endif
 
 #if FW_VERSION < 150
-s32 SuPageCtx::UpdateList() {
+#if FW_VERSION >= 102
+s32 SuPageCtx::UpdateList(s32 job)
+#else
+s32 SuPageCtx::UpdateList()
+#endif
+{
     s32 r;
     s32 p;
 
@@ -817,7 +823,7 @@ s32 func_000070E4(struct Sd2738 *o, s32 a, s32 b) {
     o->unk38->BlinkStart(0.0f);
     paf::View *v = ((paf::View *(*)(void *)) (*(void ***) o->unk1C)[9])(o->unk1C);
     paf::PhWidget *pg = (paf::PhWidget *) v->PageRoot((char const *) &D_0001ACB8);
-    if (__builtin_expect(pg != 0, 0)) {
+    if (pg != 0) {
         pg->KillTimerCB(0x32);
         pg->SetInterval(0x32, D_0001FC28, func_00007224, o);
     }
@@ -965,7 +971,7 @@ void func_0000757C(SuPageCtx *arg0) {
     SuHost *o = arg0->host;
     paf::PhWidget *page = o->GetView24()->PageRoot((const char *) &D_0001FC30);
 
-    if (__builtin_expect(page != NULL, 0)) {
+    if (page != NULL) {
         page->SetInterval(0x1F4, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000075EC, (void *) arg0);
     }
 }
@@ -993,7 +999,7 @@ void func_0000757C(SuPageCtx *arg0) {
     SuHost *o = arg0->host;
     paf::PhWidget *page = o->GetView24()->PageRoot((const char *) &D_0001FC30);
 
-    if (__builtin_expect(page != NULL, 0)) {
+    if (page != NULL) {
         page->SetInterval(0x1F4, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000075EC, (void *) arg0);
     }
 }

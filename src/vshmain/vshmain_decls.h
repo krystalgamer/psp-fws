@@ -1777,6 +1777,7 @@ struct Unk_D_0003089C {
     ~Unk_D_0003089C();
     /* the item list of the focused bar column */
     VList &CurList() { return lists[xmbar->curList]; }
+    VList &ListAt(s32 column) { return lists[column]; }
 };
 #if FW_VERSION == 100
 typedef char chk_Unk_D_0003089C[(sizeof(Unk_D_0003089C) == 0x128) ? 1 : -1];
@@ -1982,6 +1983,7 @@ struct Unk_D_0003089C {
 #if FW_VERSION >= 102 && FW_VERSION <= 152
     ~Unk_D_0003089C();
     VList &CurList() { return lists[xmbar->curList]; }
+    VList &ListAt(s32 column) { return lists[column]; }
 #endif
 #endif
 };

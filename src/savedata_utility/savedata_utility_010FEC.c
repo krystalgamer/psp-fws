@@ -2,6 +2,7 @@
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_utility_decls.h"
 
 template <> paf::SurfaceRCPtr<Rc_000156E0> &paf::SurfaceRCPtr<Rc_000156E0>::operator=(Rc_000156E0 *p);
@@ -420,7 +421,7 @@ void func_0000A46C(SuVec *obj, const s32 *v) {
         func_000121F0((struct VArr121F0 *)obj, obj->capacity + 10);
     }
     s32 *slot = &((s32 *)obj->data)[obj->count];
-    if (__builtin_expect(slot != 0, 1)) {
+    if (slot != 0) {
         *slot = *v;
     }
     obj->count = obj->count + 1;
@@ -1347,7 +1348,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_010FEC", func_00013CDC);
 
 Class_00025288::Class_00025288(s32 arg1) {
     this->unk4 = arg1;
-    func_00013DB8((SuStateObj *)((s32) this));
+    this->Reset();
 }
 
 Class_00025288::~Class_00025288() {
@@ -1485,7 +1486,7 @@ void func_000143E4(struct Unk_func_00014344_0 *arg0) {
     vsh::MessageDialog *temp_v0;
 
     temp_v0 = arg0->unk10;
-    if (__builtin_expect(temp_v0 != NULL, 0)) {
+    if (unlikely(temp_v0 != NULL)) {
         temp_v0->HideDelete();
         arg0->unk10 = NULL;
     }

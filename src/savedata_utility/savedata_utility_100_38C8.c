@@ -171,7 +171,7 @@ void func_000039A8(struct Sd39A8 *o) {
     o->unk38->SetFocus((paf::PhEvent *) 0, false);
     o->unk38->BlinkStart(0.0f);
     SuListPage *w5 = (SuListPage *)o->unk20;
-    o->unk2C->unk10 = 1;
+    o->unk2C->enabled = 1;
     w5->unk54 = -1;
     func_00008210(w5);
     o->unk58 = 4;
@@ -624,18 +624,15 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_000041B8);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00004B44);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_0000644C);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 201
 Class_0001F6D0::Class_0001F6D0(s32 arg1) : Class_00025288((int) (arg1)) {
-    this->unk10 = 1;
+    this->enabled = 1;
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 Class_0001F6D0::Class_0001F6D0(s32 arg1) : Class_00025288((int) (arg1)) {
     this->unk1D = 1;
 }
@@ -764,21 +761,21 @@ void func_00004498(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
 INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00004C88);
 
 void func_00004898(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
-    s32 r;
+    const char *r;
     SuWidget *c;
     if (o->unk51 != 0 || func_0000ABD8((SuStateObj *)(o->jobMgr)) != 0) {
         w->KillTimerCB(0xC8);
         return;
     }
-    r = func_00013CDC(o->keyTable, 2);
-    if (__builtin_expect(r != 0, 1)) {
-        c = (SuWidget *)(w->FindChild((const char *) r, 0));
+    r = (const char *) func_00013CDC(o->keyTable, 2);
+    if (r != 0) {
+        c = (SuWidget *)(w->FindChild(r, 0));
         if (c != 0 && ((c->flags10 >> 12) & 1)) {
             return;
         }
     }
     r = func_00013CDC(o->keyTable, 3);
-    if (__builtin_expect(r != 0, 1)) {
+    if (r != 0) {
         c = (SuWidget *)(w->FindChild((const char *) r, 0));
         if (c != 0 && ((c->flags10 >> 12) & 1)) {
             return;
@@ -1018,22 +1015,22 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00004528);
 
 #if FW_VERSION < 150
 void func_00004898(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
-    s32 r;
+    const char *r;
     SuWidget *c;
     if (o->unk51 != 0 || func_0000ABD8((SuStateObj *)(o->jobMgr)) != 0) {
         w->KillTimerCB(0xC8);
         return;
     }
-    r = func_00013CDC(o->keyTable, 2);
-    if (__builtin_expect(r != 0, 1)) {
-        c = (SuWidget *)(w->FindChild((const char *) r, 0));
+    r = (const char *) func_00013CDC(o->keyTable, 2);
+    if (r != 0) {
+        c = (SuWidget *)(w->FindChild(r, 0));
         if (c != 0 && ((c->flags10 >> 12) & 1)) {
             return;
         }
     }
-    r = func_00013CDC(o->keyTable, 3);
-    if (__builtin_expect(r != 0, 1)) {
-        c = (SuWidget *)(w->FindChild((const char *) r, 0));
+    r = (const char *) func_00013CDC(o->keyTable, 3);
+    if (r != 0) {
+        c = (SuWidget *)(w->FindChild(r, 0));
         if (c != 0 && ((c->flags10 >> 12) & 1)) {
             return;
         }

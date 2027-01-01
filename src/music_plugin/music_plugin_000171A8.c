@@ -83,6 +83,16 @@ struct List1744C {
     Iter1744C end() { return Iter1744C(head); }
     Iter1744C Find(s32 key);
 };
+/* the value of the surface cache's map (func_000183F0 returns it by key); index 1: for a set flag */
+struct SurfCacheEntry {
+#if FW_VERSION == 100
+    u8 unk0[0x1C];
+#else
+    u8 unk0[0xC];
+#endif
+    s32 size[2];                                /* bytes, or an error */
+    paf::SurfaceRCPtr<paf::Surface> surface[2];
+};
 struct S_174E0 {
     Node1744C *head;
     u8 pad4[0x8];
@@ -102,16 +112,16 @@ s32 S_174E0::Evict(s32 limit, u8 flag) {
     Iter1744C it = this->begin();
     while (it != this->end()) {
         if (flag != 0) {
-            if (*(s32 *) (func_000183F0(this->mapC, &(*it)) + 0x20) > 0) {
-                total += *(s32 *) (func_000183F0(this->mapC, &(*it)) + 0x20);
-                *(s32 *) (func_000183F0(this->mapC, &(*it)) + 0x20) = 0;
-                *(paf::SurfaceRCPtr<paf::Surface> *) (func_000183F0(this->mapC, &(*it)) + 0x28) = (paf::Surface *) 0;
+            if (((SurfCacheEntry *) func_000183F0(this->mapC, &(*it)))->size[1] > 0) {
+                total += ((SurfCacheEntry *) func_000183F0(this->mapC, &(*it)))->size[1];
+                ((SurfCacheEntry *) func_000183F0(this->mapC, &(*it)))->size[1] = 0;
+                ((SurfCacheEntry *) func_000183F0(this->mapC, &(*it)))->surface[1] = (paf::Surface *) 0;
             }
         } else {
-            if (*(s32 *) (func_000183F0(this->mapC, &(*it)) + 0x1C) > 0) {
-                total += *(s32 *) (func_000183F0(this->mapC, &(*it)) + 0x1C);
-                *(s32 *) (func_000183F0(this->mapC, &(*it)) + 0x1C) = 0;
-                *(paf::SurfaceRCPtr<paf::Surface> *) (func_000183F0(this->mapC, &(*it)) + 0x24) = (paf::Surface *) 0;
+            if (((SurfCacheEntry *) func_000183F0(this->mapC, &(*it)))->size[0] > 0) {
+                total += ((SurfCacheEntry *) func_000183F0(this->mapC, &(*it)))->size[0];
+                ((SurfCacheEntry *) func_000183F0(this->mapC, &(*it)))->size[0] = 0;
+                ((SurfCacheEntry *) func_000183F0(this->mapC, &(*it)))->surface[0] = (paf::Surface *) 0;
             }
         }
         if (total >= limit) {

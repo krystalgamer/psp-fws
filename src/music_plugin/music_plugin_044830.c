@@ -21,6 +21,11 @@ Class_0005FC48::Class_0005FC48(s32 prio)
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+/* alignment word and 8-byte header (offset-to-top, RTTI) of the vtable at D_0005FB00 */
+extern "C" const u32 D_0005FB00_vtbl_hdr[3] = { 0, 0, 0 };
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_044830", D_0005FB00);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_044830", D_0005FB70);

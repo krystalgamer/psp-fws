@@ -1,0 +1,194 @@
+/* ATOK/IME library structures shared by the paf and pafmini copies (field names by offset; roles from the code). */
+#ifndef PAF_IME_H
+#define PAF_IME_H
+
+/* one index entry of a dictionary file */
+struct ImeDictIndex {
+    u32 offset;
+    u32 unk4;
+    u32 unk8;
+};
+
+/* dictionary image in memory */
+struct ImeDictImage {
+    u8 unk0[0x10];
+    struct ImeDictIndex index[1];
+};
+
+/* 8-byte header in front of a dictionary table */
+struct ImeDictTableHdr {
+    u16 id;
+    u16 count;
+    u32 unk4;
+};
+
+struct ImeDictNode {
+    u32 childOff : 24;
+    u32 key : 8;
+};
+
+struct ImeDictRowCache {
+    u32 key;
+    u32 count;
+    u32 lo;
+    u32 hi;
+    u32 row[0x50];
+};
+
+struct ImeDictByteCache {
+    u32 base;
+    u32 lo;
+    u32 hi;
+    u8 data[0x14];
+};
+
+struct ImeDictWordCache {
+    u32 base;
+    s32 pos;
+    u32 lo;
+    u32 hi;
+    u32 data[0x3C];
+};
+
+/* a dictionary: either an image in memory (fd == -1) or an open file with caches */
+struct ImeDictFile {
+    struct ImeDictImage *image;
+    s32 fd;
+    s32 unk8;
+    s32 unkC;
+    s32 (*close)(s32);
+    s32 (*seek)(s32, s32, s32);
+    s32 (*read)(s32, void *, s32);
+    u32 size;
+    struct ImeDictIndex index[0x262];
+    u16 indexCount;
+    u16 unk1CBA;
+    struct ImeDictRowCache rowCache; /* 0x1CBC */
+    u8 unk1E0C[0x150];
+    struct ImeDictByteCache byteCache; /* 0x1F5C */
+    struct ImeDictWordCache wordCache; /* 0x1F7C */
+    u32 headKey; /* 0x207C */
+    u32 head[3];
+};
+
+/* learning-data ring buffer */
+struct ImeRing {
+    u32 size;
+    u32 head;
+    u32 tail;
+};
+
+struct ImeRingEntry {
+    u8 prevLen;
+    u8 key[3];
+    u8 tag[2];
+    u8 valLen;
+    u8 flags;
+    u8 data[1];
+};
+
+/* inflection state of one candidate word */
+struct ImeMorph {
+    u8 unk00[2];
+    u8 unk02;
+    u8 unk03[4];
+    u8 unk07;
+    u8 unk08;
+    u8 unk09[4];
+    s8 unk0D;
+    u8 unk0E;
+    u8 unk0F;
+};
+
+/* one part (stem or ending) of a candidate word */
+struct ImeWordPart {
+    u16 score;
+    u16 unk02;
+    u8 unk04[3];
+    u8 len;
+    u8 text[0x34];
+    u8 *entry; /* length byte + reading in the dictionary buffer */
+};
+
+struct ImeWord {
+    struct ImeWordPart part[2];
+    u8 readingLen;
+    u8 partCount;
+    u16 key;
+};
+
+/* conversion work area */
+struct ImeWork {
+    u8 entry[2 * 0x32][0x41]; /* [part * 50 + word]: buffers behind ImeWordPart::entry */
+    u8 unk1964[0x2110];
+    struct ImeDictFile *dict; /* 0x3A74 */
+    struct ImeWord match; /* 0x3A78 */
+    u8 unk3AFC[0x100];
+    u16 order[0x32]; /* 0x3BFC */
+    u16 count;
+    u16 unk3C62;
+    struct ImeWord words[0x32]; /* 0x3C64 */
+};
+
+/* fuzzy-match rule: allowed preceding rows, replacement character, penalty */
+struct ImeFuzzyRule {
+    u32 mask;
+    u8 ch;
+    u8 unk05;
+    s16 cost;
+};
+
+/* one part of the search result, as strings */
+struct ImeResultPart {
+    u16 score;
+    u16 unk02;
+    u8 reading[0x14];
+    u8 text[0x34];
+};
+
+/* search result handed back to the engine */
+struct ImeResult {
+    u8 entry[2][0x42]; /* length byte + reading + text */
+    u8 unk084[4];
+    u8 partCount;
+    u8 unk089[3];
+    struct ImeResultPart part[2]; /* 0x8C */
+    u8 unk124;
+    u8 unk125;
+    s16 unk126;
+    s16 unk128;
+    s16 unk12A;
+    u8 unk12C[4];
+    u8 reading[1]; /* 0x130, NUL-terminated */
+};
+
+/* dictionary search context */
+struct ImeSearch {
+    u32 workSize;
+    struct ImeWork *work;
+    u32 ringSize;
+    struct ImeRing *ring;
+    u32 resultSize;
+    struct ImeResult *result;
+};
+
+/* one segment (bunsetsu) of the converted text */
+struct ImeSegment {
+    u8 len;
+    u8 rest;
+    u16 flags;
+    u16 attr;
+    u8 form[4];
+    s16 textPos; /* into segText */
+};
+
+/* one entry of the candidate list given to the caller */
+struct ImeCandText {
+    u8 reading[0x1F];
+    u8 word[0x3D];
+    u8 attr;
+    u8 no[2]; /* big endian */
+    u8 unk5F[5];
+};
+
+#endif
