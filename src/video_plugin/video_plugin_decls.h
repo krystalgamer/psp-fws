@@ -514,6 +514,7 @@ struct ViewScript {
 };
 class PSJSHeap {
 public:
+    PSJSHeap(void *, unsigned int);
     ~PSJSHeap();
     static void private_free(void*);
     static void *private_malloc(u32);
@@ -621,6 +622,8 @@ struct PsjsList {
 struct VideoJob {
     bool pending;
     bool replaceable;
+    VideoJob(bool r) : pending(true), replaceable(r) {}
+    static void *operator new(unsigned int size);
     virtual ~VideoJob();
     virtual s32 Run(void *owner);
     virtual s32 Kind();
@@ -2891,14 +2894,15 @@ public:
     void Leave();
 };
 }
+extern "C" paf::CriticalSection PRX_ZERO_LOCK;    /* absolute 0, like PRX_ZERO */
 struct DispatchLock {
 #if FW_VERSION < 150
     s32 state;
     DispatchLock() : state(sceKernelSuspendDispatchThread()) {}
     ~DispatchLock() { sceKernelResumeDispatchThread(state); }
 #else
-    DispatchLock() { ((paf::CriticalSection *) &PRX_ZERO)->Enter(); }
-    ~DispatchLock() { ((paf::CriticalSection *) &PRX_ZERO)->Leave(); }
+    DispatchLock() { PRX_ZERO_LOCK.Enter(); }
+    ~DispatchLock() { PRX_ZERO_LOCK.Leave(); }
 #endif
 };
 #endif
@@ -3264,6 +3268,12 @@ struct PageCtl {
     s32 unk24;
     s32 unk28;
     s32 IsOpen();
+    bool IsShown() {
+        if (!opened) {
+            return false;
+        }
+        return w14 != 0 ? *(bool *) &w14->unk1FE : opened;
+    }
     void Activate() {
         if (IsOpen() == 0) {
             v5();
@@ -3282,6 +3292,33 @@ struct PageCtl {
         }
         if (b18) {
             Activate();
+        }
+    }
+    void Deactivate();
+    void Hide() {
+        if (opened) {
+            paf::PhWidget *w = w14;
+            if (__builtin_expect(w != 0, 0)) {
+                w->unk1FE = 0;
+                w->unk1FF = 0;
+                w->UpdateCameras();
+                if (b18) {
+                    Deactivate();
+                }
+            }
+        }
+    }
+    void SetShown(bool on) {
+        if (opened) {
+            paf::PhWidget *w = w14;
+            if (__builtin_expect(w != 0, 0)) {
+                w->unk1FE = on;
+                w->unk1FF = on;
+                w->UpdateCameras();
+                if (b18) {
+                    Activate();
+                }
+            }
         }
     }
     void Show() {
@@ -5215,7 +5252,7 @@ s32 func_00019CE0(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_00019EA4(void);
 void func_00019EC4(M2C_UNK **arg0);
 void func_00019ED4(M2C_UNK **arg0);
-s32 func_0001A0B8(s32, s32);
+s32 func_0001A0B8(struct Class_00017430 *, u8);
 #if FW_VERSION == 103
 s32 func_0001A200(s32 *t);
 #endif
@@ -5370,7 +5407,7 @@ s32 func_00020634(u8 *a, struct Blk34 *b);
 s32 func_000205D4(s32, s32);
 s32 func_00020634(s32, struct Blk34 *b);
 #endif
-s32 func_000206DC(char *a0, s32 *a1);
+s32 func_000206DC(struct Obj206DC *obj, s32 *a1);
 void func_00020758(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
 void func_0002087C(Class_00043250 *, s32, s32, s32);

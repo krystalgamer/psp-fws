@@ -386,6 +386,10 @@ typedef struct SuOptionMenu {
     u8 isOpen;
 } SuOptionMenu;
 
+#ifdef __cplusplus
+namespace paf {
+class PhWidget;
+}
 typedef struct SuWidget {
     u8 pad0[0xC];
     s32 unk0C;
@@ -393,9 +397,10 @@ typedef struct SuWidget {
     u8 pad14[4];
     s32 unk18;
     u8 pad1C[0x1B0];
-    s32 unk1CC;
+    paf::PhWidget *unk1CC;
     s32 unk1D0;
 } SuWidget;
+#endif
 
 typedef struct SuVt {
     void *fn00;

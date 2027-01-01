@@ -2549,7 +2549,15 @@ extern "C" void func_000025B0(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00002770);
+extern "C" s32 D_00048894;
+extern "C" volatile u8 D_00048890;
+
+extern "C" void func_00002770(void) {
+    D_00048894 = 2;
+    D_0004889D = 0;
+    D_0004889E = 0;
+    D_00048890 = 1;
+}
 
 extern "C" void func_0000236C(void) {
     if (D_00045A3C != 0) {
@@ -4022,7 +4030,14 @@ extern "C" void func_00004D38(paf::View *view) {
     ((Str_00001834 *)a.str)->~Str_00001834();
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_000049B0);
+extern "C" s32 D_00048898;
+
+extern "C" void func_000049B0(void) {
+    if (D_000488AC != 0) {
+        func_0000D980(D_000488AC, 0, 0, 1);
+    }
+    func_0000364C(D_00048898);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -6016,18 +6031,16 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_00008D34);
 
 #if FW_VERSION == 260
 s32 func_00008D34(VideoPlayerApp *arg0, s32 arg1) {
-    s32 temp_v1;
-    s32 var_a2;
+    u8 quiet = arg1;
+    s32 ret = 0;
 
-    temp_v1 = arg1 & 0xFF;
-    var_a2 = 0;
     if (arg0->unkB0 != 0) {
-        if (temp_v1 != 0) {
+        if (quiet != 0) {
             arg0->unkB0 = 0U;
         }
-        var_a2 = func_0001A0B8(arg0->unk9C, temp_v1);
+        ret = func_0001A0B8((Class_00017430 *) arg0->unk9C, quiet);
     }
-    return var_a2;
+    return ret;
 }
 #endif
 
