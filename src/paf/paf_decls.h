@@ -6069,20 +6069,6 @@ struct PafFontEntry {
     s32 unk30;
 };
 
-struct PafImeDict {
-    u8 pad0[0x14];
-    s32 unk14;
-    u8 pad18[0x0E];
-    s16 unk26;
-    u8 pad28[0x04];
-    s16 unk2C;
-    u8 pad2E[0x06];
-    union {
-        u8 unk34;
-        u8 unk34_arr[4];
-    };
-};
-
 struct PafImeSub {
     u16 unk00;
     u16 unk2;
@@ -6130,6 +6116,18 @@ struct PafImeCtx {
     s16 unk42;
 };
 
+/* IME object of the widget layer (not the ATOK work area) */
+struct PafImeObj {
+    u8 pad0[0xD0];
+    M2C_UNK (*free_fn)(s32, s32);
+    u8 padD4[0x534];
+    s32 unk608;
+    u8 pad60C[0x7B0];
+    struct PafImeCtx *ime; /* 0xDBC */
+    s32 unkDC0;
+};
+typedef char chk_PafImeObj[(sizeof(struct PafImeObj) == 0xDC4) ? 1 : -1];
+
 struct PafImeEngine {
     union {
         u8 pad0[0x04];
@@ -6147,8 +6145,8 @@ struct PafImeEngine {
     struct PafImeDict *unk14;
     s32 unk18;
     u8 unk1C[0xB0];
-    s32 unkCC;
-    M2C_UNK (*free_fn)(s32, s32);
+    struct ImeTrieSegment *unkCC; /* segment table */
+    struct ImeTrieNode *trie; /* current segment */
     s32 unkD4;
     union { volatile s16 unkD8; u16 unkD8_u16; };
     s16 unkDA;
@@ -6166,7 +6164,7 @@ struct PafImeEngine {
         s16 unk100_nv;
     };
     u8 unk102[0x0A];
-    s32 unk10C;
+    struct ImeTrieKey *unk10C; /* first key of every segment */
     s16 unk110;
     s16 unk112;
     s16 unk114;
@@ -6263,7 +6261,9 @@ struct PafImeEngine {
         };
     };
     s16 unk1162;
-    u8 pad1164[0x30];
+    u8 pad1164[0x08];
+    s16 unk116C;
+    u8 unk116E[0x26]; /* matches of func_000D63F4: 6-byte (mode 1) or 4-byte records */
     s32 unk1194;
     struct ImeInput *unk1198;
     union {
@@ -6315,8 +6315,8 @@ struct PafImeEngine {
     u8 pad15B6[0x1E];
     s16 unk15D4;
     s16 unk15D6;
-    s32 unk15D8;
-    s32 unk15DC;
+    u16 *unk15D8; /* character -> trie code */
+    u16 *unk15DC;
     u8 unk15E0[0x13];
     volatile s8 unk15F3;
     u8 unk15F4[0x7];
@@ -6500,7 +6500,7 @@ struct PafImeEngine {
     u8 unk3EA8[0x28];
     u8 unk3ED0[0x42];
     u8 unk3F12[0x20];
-    u16 unk3F32[0x1F];
+    u8 unk3F32[0x3E];
     u16 unk3F70;
     u8 pad3F72[0x04];
     volatile s16 unk3F76;
@@ -6659,9 +6659,9 @@ struct PafImeEngine {
     };
     u8 *unk42B0;
     s16 unk42B4;
-    u16 unk42B6;
-    u16 unk42B8;
-    u16 unk42BA;
+    s16 unk42B6;
+    s16 unk42B8;
+    s16 unk42BA;
     s16 unk42BC;
     s16 unk42BE;
     u8 pad42C0[0x04];
@@ -11258,9 +11258,9 @@ void func_000CD528(struct Unk_func_000CD528_0 *arg0);
 void func_000CD538(struct Unk_func_000CD538_0 *arg0, s32 arg1);
 void func_000CD6A0(u32 arg0, u8 *arg1);
 s32 func_000CD848(struct PafJpegDecObj *arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_000CD8B4(struct PafImeEngine *arg0);
+s32 func_000CD8B4(struct PafImeObj *arg0);
 s32 func_000CD96C(s32, s32);
-s32 func_000CD978(struct PafImeEngine *arg0, s16 arg1);
+s32 func_000CD978(struct PafImeObj *arg0, s16 arg1);
 #if FW_VERSION == 100
 struct PhText100_CDBF8;
 void func_000CDBF8(struct PhText100_CDBF8 *, int);
@@ -11341,6 +11341,31 @@ s16 func_000CEF6C(s16 mode, u8 *src, s16 len, s32 unused, u8 *dst);
 s16 func_000CF0BC(s16 arg0, s32 arg1, s16 arg2, s32 arg3);
 #if FW_VERSION >= 150 && FW_VERSION < 200
 /* ATOK/IME prototypes (1.50-1.52) */
+void func_000ED164(u8 *str);
+void func_000EBF38(void);
+s32 func_000E9A38(u16 c);
+void func_000E4284(void);
+void func_000E3578(void);
+void func_000E35D4(s16 ch, s16 temporary);
+s32 func_000E9828(s16 c);
+s16 func_000E0280(void);
+s16 func_000D63F4(s16 a);
+s32 func_000DB624(s16 len);
+s16 func_000DB838(u8 *str, s16 mode);
+void func_000D6A50(void);
+void func_000D6C98(void);
+void func_000E2ED8_v150(s16 mode, u8 *s, s16 n, s16 unused);
+s16 func_000D512C(s16 a0);
+extern const struct ImeModeList D_0019DAF0;
+s32 func_000D4FC0(s16 mode);
+s16 func_000D4C74(s16 a0, s16 a1, s16 a2, u8 *a3);
+s32 func_000D4A8C(s16 arg0, u8 *arg1);
+s32 func_000D17F0(s16 a0, s16 a1, u8 *a2);
+s32 func_000D16FC(u8 *key);
+void func_000D18A4(s16 idx);
+s32 func_000D389C(s16 arg0, s16 check, s16 node, s16 prev);
+void func_000CE998(u8 *dst, s16 n, u8 val);
+u16 func_000D36D4(s16 arg0, s16 arg1, s16 arg2);
 extern u16 D_001A0F78[];
 extern u8 D_00122E3C[];
 extern u16 D_00122EF8[];
@@ -12094,7 +12119,11 @@ s32 func_000EC160(u8 *str, s16 *pos, u8 *out);
 #endif
 s32 func_000EC270(u8 *, u8 *);
 void func_000EC3B8(s16 arg0);
+#if FW_VERSION < 150
 void func_000EC4D8(void);
+#else
+s16 func_000EC4D8(u8 c, s16 pos);
+#endif
 void func_000EC630(s16);
 void func_000EC86C(s16 arg0);
 void func_000EC8E0(s16 arg0);
@@ -13207,7 +13236,7 @@ s32 func_00124830(char *, char *);
 #else
 M2C_UNK func_00124830(s32);
 #endif
-s32 func_00124B74(struct PafImeEngine *arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 func_00124B74(struct PafImeObj *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_00124BD8(void);
 s32 func_00124BE0(struct Unk_func_00124BE0_0 *arg0);
 s32 func_00124CA4(struct Unk_func_00124CA4_0 *arg0, s16 arg1);

@@ -1,5 +1,5 @@
 /* compiler[100]: 1.5.1 */
-/* compiler[150]: 1.7.1 */
+/* compiler[150-152]: 1.3.1 */ /* prebuilt library: paf.prx .comment has 11 objects from psp-gcc 1.4.0.internal (same cc1 as 1.3.1) */
 /* cflags[100]: -O0 */
 /* cflags[150,151,152]: -O2 */
 /* cflags: -O1 */
@@ -151,7 +151,50 @@ void func_000C95C4(void) {
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000C95C4);
 #endif
 
+#if FW_VERSION < 200
+void func_000C96F8(s16 back) {
+    func_000C95C4();
+    if (D_00122258.unk190C == 1 && D_00122258.unk18D6 != 3) {
+        D_00122258.unk18D6 = 3;
+        goto end;
+    }
+    D_00122258.unk1ABC->unk34 = D_00122258.unk190C;
+    if (D_00122258.unk18D6 == 3) {
+        D_00122258.unk190A = -1;
+    }
+    if (back != 0) {
+        if (D_00122258.unk190A == 0) {
+            if (D_00122258.unk18D6 == 7) {
+                D_00122258.unk18D6 = 3;
+                goto end;
+            }
+            D_00122258.unk190A = D_00122258.unk190C;
+        } else if (D_00122258.unk190A == -1) {
+            D_00122258.unk190A = D_00122258.unk190C;
+        }
+        D_00122258.unk190A--;
+    } else {
+        D_00122258.unk190A++;
+    }
+    if (D_00122258.unk190A >= D_00122258.unk190C || D_00122258.unk190C == 1) {
+        D_00122258.unk190A = 0;
+        if (D_00122258.unk18D6 == 3) {
+            D_00122258.unk18D6 = 2;
+        } else {
+            D_00122258.unk18D6 = 3;
+        }
+        goto end;
+    }
+    D_00122258.unk1ABC->unk36 = D_00122258.unk190A;
+    D_00122258.unk1A8C = D_00122258.segs[D_00122258.unk190A].len;
+    func_000B3D88(D_00122258.unk1A8C, &D_00122258.segText[D_00122258.segs[D_00122258.unk190A].textPos], D_00122258.unk1B28);
+    D_00122258.unk18D6 = 7;
+end:
+    func_000C95A0();
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000C96F8);
+#endif
 
 #if FW_VERSION < 200
 extern void func_000C9B9C(s16);

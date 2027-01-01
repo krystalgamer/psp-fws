@@ -193,6 +193,54 @@ struct ImeInput {
     u8 text[20];
 };
 
+/* double-array trie node: child = base + code[ch]; check holds the parent or, on terminal nodes, flags */
+struct ImeTrieNode {
+    s16 base;
+    s16 check;
+};
+
+/* one trie segment in the dictionary file */
+struct ImeTrieSegment {
+    s32 offset;
+    s16 size;
+    s16 unk6;
+};
+
+/* first key of a trie segment; prefix < 0x10 = characters shared with the last full (5 character) key */
+struct ImeTrieKey {
+    u8 prefix;
+    u8 text[4];
+};
+
+/* header of the trie dictionary file */
+struct PafImeDict {
+    u8 flags;
+    u8 unk1[3];
+    s32 unk4;
+    s32 codeOff; /* file offsets of the tables */
+    s32 unkC;
+    s32 keyOff;
+    s32 segOff;
+    s16 unk18;
+    s16 unk1A;
+    u8 pad1C[0x08];
+    s16 unk24;
+    s16 unk26;
+    u8 pad28[0x04];
+    s16 unk2C; /* number of segments */
+    u8 pad2E[0x02];
+    u16 unk30;
+    u8 endChar; /* terminator appended to a reading */
+    u8 pad33;
+    u8 unk34[4];
+    s32 unk38;
+};
+
+/* search modes tried in order, -1 terminated */
+struct ImeModeList {
+    s16 mode[4];
+};
+
 /* one segment (bunsetsu) of the converted text */
 struct ImeSegment {
     u8 len;

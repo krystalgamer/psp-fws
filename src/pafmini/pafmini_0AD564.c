@@ -1,5 +1,5 @@
 /* compiler[100]: 1.5.1 */
-/* compiler[150]: 1.7.1 */
+/* compiler[150-152]: 1.3.1 */ /* prebuilt library: paf.prx .comment has 11 objects from psp-gcc 1.4.0.internal (same cc1 as 1.3.1) */
 /* cflags[100]: -O0 */
 #include "common.h"
 #include "pafmini_decls.h"
@@ -108,7 +108,20 @@ u16 func_000CED08(u16 a0) {
     return a0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000CED78);
+s32 func_000CED78(u16 c) {
+    if (c > 0xE03F) {
+        if (c <= 0xEB9E) {
+            return 1;
+        }
+    }
+    if (c <= 0x989E) {
+        return 0;
+    }
+    if (c > 0x9FFC) {
+        return 0;
+    }
+    return 1;
+}
 
 s32 func_000CEDBC(u8 a0) {
     if (a0 == 0x7F) {
@@ -1081,7 +1094,49 @@ void func_000D122C(void) {
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D122C);
 #endif
 
+#if FW_VERSION < 200
+void func_000D1278(void) {
+    u16 pos;
+    u8 last;
+    u8 *tbl;
+    u16 *idx;
+    s16 len;
+    s16 key;
+    u16 start;
+
+    pos = 0;
+    last = 0xFF;
+    tbl = (u8 *)D_00122258.unk6D20;
+    idx = D_00122258.unk6D30;
+    if (D_00122258.unk6D1C != 0) {
+        return;
+    }
+    func_000B3CD8(idx, 0x200, 0xFF);
+    D_00122258.unk6D28 = 0;
+    for (; pos < D_00122258.unk6D2C; pos = start + len + 1) {
+        start = pos;
+        len = tbl[pos++] & ~0x80;
+        if (len <= 0) {
+            break;
+        }
+        key = tbl[pos++] & 0x1F;
+        if (key < 0) {
+            break;
+        }
+        if (key == 0) {
+            goto next;
+        }
+        if (tbl[pos] != last) {
+            idx[tbl[pos]] = start;
+            last = tbl[pos];
+        }
+        D_00122258.unk6D28++;
+next:;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D1278);
+#endif
 
 #if FW_VERSION < 200
 extern u8 D_000DEBE4[];
@@ -1161,7 +1216,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D14A0);
 
 #if FW_VERSION < 200
 extern u8 *func_000D0F80(u8 *, s16, s16 *);
-extern void func_000D1278(void);
 extern void func_000D1380(void);
 extern void func_000B7A34(const u8 *, u8 *);
 extern void func_000B763C(void);
@@ -1239,7 +1293,42 @@ done:
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D15B0);
 #endif
 
+#if FW_VERSION < 200
+s16 func_000D1818(u8 c, s16 pos) {
+    s16 ret = 2;
+
+    if (pos < 4) {
+        if (pos == 0) {
+            D_00122258.unk1A7C = 0;
+            D_00122258.unk1A7E = 0;
+            D_00122258.unk1A7F = 0;
+            D_00122258.unk1A80 = 0;
+            func_000B3D68(D_00122258.unk1904, 5);
+        }
+        if (!(c >= 'A' && c <= 'Z')) {
+            D_00122258.unk1904[0] = c;
+            if (pos == 0) {
+                ret = 1;
+            } else if (pos == 1 && (D_00122258.unk1A7C & 0x7C00) == 0x3800) {
+                D_00122258.unk1904[0] = 0xDD;
+                if (c == '\'') {
+                    ret = 1;
+                } else {
+                    ret = 5;
+                }
+            }
+            goto end;
+        }
+    }
+end:
+    if (D_00122258.unk1A7F != 0) {
+        ret |= 0x8000;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D1818);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D1908);
 
@@ -1252,7 +1341,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D1E2C);
 #endif
 
 #if FW_VERSION < 200
-extern void func_000B3CD8(void *, s16, s32);
 void func_000D1E48(void) {
     u8 *p = &D_00122258.unk1852[D_00122258.unk1A94];
     s16 rem;
@@ -1334,7 +1422,31 @@ s16 func_000D241C(u8 a0) {
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D241C);
 #endif
 
+#if FW_VERSION < 200
+void func_000D24A4(u8 *str) {
+    s32 c;
+    s32 next;
+
+    if (D_00122258.unk1A9C == 1) {
+        return;
+    }
+    while (*str != 0) {
+        c = *str++ << 8;
+        if (!func_000CEB68(c)) {
+            goto skip;
+        }
+        next = *str++;
+        if (func_000CED78(c + next)) {
+            str -= 2;
+            *str++ = 0x81;
+            *str++ = 0xA1;
+        }
+skip:;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D24A4);
+#endif
 
 #if FW_VERSION < 200
 extern u8 D_000F945A[];
