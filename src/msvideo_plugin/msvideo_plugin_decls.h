@@ -3557,12 +3557,18 @@ struct Unk_D_000663E8 {
     u8 pad5A;
     bool m5B;
     u8 unk5C;
-    u8 pad5D[0x11F + LAYOUT_103_P4];
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u8 pad5D[0x123];
     paf::SurfaceRCPtr<paf::Surface> tex17C;
     paf::SurfaceRCPtr<paf::Surface> tex180;
-    u8 pad184[0x10 + LAYOUT_150_P4];
+    u8 pad188[0x10 + LAYOUT_150_P4];
     paf::SurfaceRCPtr<paf::Surface> tex194;
-#if FW_VERSION < 103
+#else
+    u8 pad5D[0x11F];
+    paf::SurfaceRCPtr<paf::Surface> tex17C;
+    paf::SurfaceRCPtr<paf::Surface> tex180;
+    u8 pad184[0x10];
+    paf::SurfaceRCPtr<paf::Surface> tex194;
     u8 pad198[4];
     s32 unk19C;
 #endif
