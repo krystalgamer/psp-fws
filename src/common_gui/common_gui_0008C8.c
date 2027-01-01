@@ -9,36 +9,22 @@
 #define CG_BOX_STYLE_A D_00006228
 #define CG_BOX_STYLE_B D_00006294
 #define CG_SOUND_MODE D_00006300
-#define CG_CTX_INIT func_00003894
-#define CG_CTX_SIZE 0x1C
 #elif FW_VERSION == 102
 #define CG_BOX_STYLE_A D_00007FD8
 #define CG_BOX_STYLE_B D_00008044
 #define CG_SOUND_MODE D_000080B0
-#define CG_CTX_INIT func_00005330
-#define CG_CTX_SIZE 0x24
-extern "C" void func_00005330(CgObj *, s32, s32, s32, s32, s32);
 #elif FW_VERSION == 103
 #define CG_BOX_STYLE_A D_00007FF8
 #define CG_BOX_STYLE_B D_00008064
 #define CG_SOUND_MODE D_000080D0
-#define CG_CTX_INIT func_00005330
-#define CG_CTX_SIZE 0x24
-extern "C" void func_00005330(CgObj *, s32, s32, s32, s32, s32);
 #elif FW_VERSION == 150
 #define CG_BOX_STYLE_A D_00008168
 #define CG_BOX_STYLE_B D_000081D4
 #define CG_SOUND_MODE D_00008240
-#define CG_CTX_INIT func_0000545C
-#define CG_CTX_SIZE 0x24
-extern "C" void func_0000545C(CgObj *, s32, s32, s32, s32, s32);
 #elif FW_VERSION == 152
 #define CG_BOX_STYLE_A D_00008168
 #define CG_BOX_STYLE_B D_000081D4
 #define CG_SOUND_MODE D_00008240
-#define CG_CTX_INIT func_00005458
-#define CG_CTX_SIZE 0x24
-extern "C" void func_00005458(CgObj *, s32, s32, s32, s32, s32);
 #endif
 
 #if FW_VERSION >= 282
@@ -177,15 +163,12 @@ INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000E24);
 #endif
 
 #if FW_VERSION < 200
-void func_00000E54(CgPageSwitch *p) {
-    paf::PhWidget *w = (paf::PhWidget *)((CgObj *)(*(void **)p))->widget84;
+void func_00000E54(CgDialogCtx *ctx) {
+    paf::PhWidget *w = (paf::PhWidget *)((CgObj *) ctx->box)->widget84;
     if (w != 0) {
         w->SetTimeout(0, 0.0f, 0, 0);
     }
-    if (p != 0) {
-        func_000009F0(p);
-        operator delete(p);
-    }
+    delete ctx;
 }
 #else
 INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00000E54);
@@ -276,10 +259,9 @@ INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_4B8E817A);
 
 #if FW_VERSION < 200
 s32 func_00001100(s32 plane, s32 a1, s32 a2, s32 msg, s32 type, s32 cb, s32 a6, s32 a7, s32 a8, s32 a9, s32 a10, float f) {
-    CgDialogCtx *c = (CgDialogCtx *) operator new(CG_CTX_SIZE);
+    CgDialogCtx *c = new CgDialogCtx((void (*)(s32, s32)) cb, (paf::View *) a1, (const char *) a2, (const char *) a9, a10);
     void *space;
 
-    CG_CTX_INIT((CgObj *)c, cb, a1, a2, a9, a10);
     CG_SOUND_MODE = a6;
     paf::MessageBox::SetQueryButtonInfoHandler((bool (*)(paf::MessageBox::ButtonType, paf::MessageBox::ButtonInfo *)) func_00000AC8);
     paf::MessageBox::SetQueryProgressBarInfoHandler((void (*)(paf::MessageBox::ProgressBarInfo *)) func_00000BE4);
@@ -334,8 +316,7 @@ extern "C" CgDialogCtx *func_00005CA0(s32 plane, s32 msg, s32 done, s32 arg)
 extern "C" CgDialogCtx *func_00005CA4(s32 plane, s32 msg, s32 done, s32 arg)
 #endif
 {
-    CgDialogCtx *c = (CgDialogCtx *) operator new(CG_CTX_SIZE);
-    CG_CTX_INIT((CgObj *)c, done, 0, 0, 0, arg);
+    CgDialogCtx *c = new CgDialogCtx((void (*)(s32, s32)) done, 0, 0, 0, arg);
     paf::MessageBox::SetMessageBoxSoundHandler(0);
     CG_SOUND_MODE = -1;
     c->box = scePaf_6840D208(plane, msg, 2, 0, (void *) func_00000E24, CG_BOX_STYLE_B, (void *) func_00000E54, 0, c, 0.0f);
@@ -354,8 +335,7 @@ INCLUDE_ASM("nonmatchings/common_gui_0008C8", func_00005CA4);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" CgDialogCtx *func_00005DAC(s32 plane, s32 msg, s32 pos, s32 done, s32 arg) {
-    CgDialogCtx *c = (CgDialogCtx *) operator new(CG_CTX_SIZE);
-    CG_CTX_INIT((CgObj *)c, done, 0, 0, 0, arg);
+    CgDialogCtx *c = new CgDialogCtx((void (*)(s32, s32)) done, 0, 0, 0, arg);
     paf::MessageBox::SetMessageBoxSoundHandler(0);
     CG_SOUND_MODE = -1;
     c->box = scePaf_6840D208(plane, msg, 3, 0, 0, CG_BOX_STYLE_B, (void *) func_00000E54, 0, c, 0.0f);
@@ -419,8 +399,7 @@ INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_2025D016);
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 200)
 CgDialogCtx *sceVshCommonGui_FE305D6D(s32 plane, s32 msg, s32 pos, s32 done, s32 arg) {
-    CgDialogCtx *c = (CgDialogCtx *) operator new(CG_CTX_SIZE);
-    CG_CTX_INIT((CgObj *)c, done, 0, 0, 0, arg);
+    CgDialogCtx *c = new CgDialogCtx((void (*)(s32, s32)) done, 0, 0, 0, arg);
     paf::MessageBox::SetMessageBoxSoundHandler(0);
     CG_SOUND_MODE = -1;
     c->box = scePaf_6840D208(plane, msg, 3, 0, 0, CG_BOX_STYLE_B, (void *) func_00000E54, 0, c, 0.0f);

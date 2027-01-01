@@ -1223,7 +1223,7 @@ void Unk_D_00031B40::Zoom(s32 dir) {
         }
         self->unk18 = 2;
         char buf[32];
-        ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, D_00031B40->unk20);
+        sce_paf_private_strcpy(buf, D_00031B40->unk20);
         sce_paf_private_strcat(buf, D_00022664);
         paf::PhWidget *w = (paf::PhWidget *)D_00031B30->FindWidget(buf);
         if (w != 0) {
@@ -1290,7 +1290,7 @@ void Unk_D_00031B40::Pan(s32 dir) {
     Unk_D_00031B40 *self = this;
     if (dir != 4) {
         char buf[0x20];
-        ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, self->unk20);
+        sce_paf_private_strcpy(buf, self->unk20);
         sce_paf_private_strcat(buf, D_00022664);
         paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(buf);
         if (w == 0) {
@@ -1300,7 +1300,7 @@ void Unk_D_00031B40::Pan(s32 dir) {
         vec4 pos = orig;
         if (self->unk18 != 2) {
             char buf2[0x20];
-            ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf2, self->unk20);
+            sce_paf_private_strcpy(buf2, self->unk20);
             sce_paf_private_strcat(buf2, D_000226AC);
             paf::PhWidget *w2 = (paf::PhWidget *) D_00031B30->FindWidget(buf2);
             if (w2 == 0) {
@@ -1356,7 +1356,7 @@ vec4 func_000045F4(const PhNamedGroup *o) {
     char buf[0x20];
     paf::PhWidget *w;
 
-    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, o->name);
+    sce_paf_private_strcpy(buf, o->name);
     sce_paf_private_strcat(buf, D_00022664);
     w = (paf::PhWidget *) D_00031B30->FindWidget(buf);
     if (w != NULL) {
@@ -1372,7 +1372,7 @@ void func_00004690(Unk_D_00031B40 *o) {
     vec4 lim = func_000086F0(o);
     char name[0x20];
 
-    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(name, o->unk20);
+    sce_paf_private_strcpy(name, o->unk20);
     sce_paf_private_strcat(name, D_00022664);
     paf::PhWidget *w = (paf::PhWidget *) D_00031B30->FindWidget(name);
     if (w != NULL) {
@@ -2203,8 +2203,8 @@ static inline const char *getBuf5534(const Str_0000389C &s) { return s.buf; }
 static inline s32 min5534(s32 a, s32 b) { return b < a ? b : a; }
 
 extern char D_00022614[];
-extern s32 D_000246F0;
-extern s32 D_000246F4;
+extern s32 D_00031C40;
+extern s32 D_00031C44;
 
 struct Sub4_5534 {
     virtual void v0();
@@ -2297,22 +2297,22 @@ void Unk_D_00031B40::UpdateView() {
         return;
     }
     Sub4_5534 *item = (Sub4_5534 *)self->unk4;
-    if (D_000246F0 != 0) {
-        func_00027044(D_000246F0);
-        D_000246F0 = 0;
+    if (D_00031C40 != 0) {
+        func_00027044(D_00031C40);
+        D_00031C40 = 0;
     }
     char buf[0x20];
-    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, self->unk20);
+    sce_paf_private_strcpy(buf, self->unk20);
     sce_paf_private_strcat(buf, D_00022614);
     paf::PhWidget *wBase = (paf::PhWidget *)D_00031B30->FindWidget(buf);
     paf::PhWidget *wMain = (paf::PhWidget *)D_00031B30->FindWidget(self->unk20);
-    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, self->unk20);
+    sce_paf_private_strcpy(buf, self->unk20);
     sce_paf_private_strcat(buf, D_000302C0);
     paf::PhWidget *wShadow = (paf::PhWidget *)D_00031B30->FindWidget(buf);
-    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, self->unk20);
+    sce_paf_private_strcpy(buf, self->unk20);
     sce_paf_private_strcat(buf, D_000226AC);
     paf::PhWidget *wRoot = (paf::PhWidget *)D_00031B30->FindWidget(buf);
-    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, self->unk20);
+    sce_paf_private_strcpy(buf, self->unk20);
     sce_paf_private_strcat(buf, D_00022664);
     paf::PhWidget *wPlane = (paf::PhWidget *)D_00031B30->FindWidget(buf);
     paf::PhWidget *wChild3 = (paf::PhWidget *)wPlane->GetChild(3);
@@ -2406,7 +2406,7 @@ void Unk_D_00031B40::UpdateView() {
         Show5534(wChild4, true);
         wChild3->SetScale(vec4(1.0f / scale.x, 1.0f / scale.x, 1.0f / scale.x, 1.0f));
         wChild4->SetScale(vec4(1.0f / scale.x, 1.0f / scale.x, 1.0f / scale.x, 1.0f));
-        D_000246F4 = func_00011C94(item, (void *)func_000065C4, wPlane, true);
+        D_00031C44 = func_00011C94(item, (void *)func_000065C4, wPlane, true);
     }
     SurfPtr5534 texMain;
     GetTex5534(wMain, texMain);
@@ -2441,7 +2441,7 @@ void Unk_D_00031B40::UpdateView() {
         cbArg->size10 = sz;
         decSz = scaledSz;
     }
-    D_000246F0 = func_000118C0((s32)getBuf5534(item->v24()->GetName()), decSz.w, decSz.h, *(Quad *)&rect, (void *)func_000067FC, (s32)cbArg, false);
+    D_00031C40 = func_000118C0((s32)getBuf5534(item->v24()->GetName()), decSz.w, decSz.h, *(Quad *)&rect, (void *)func_000067FC, (s32)cbArg, false);
     if (self->unk1E != 0) {
         func_0001D564(self);
     }
@@ -2656,7 +2656,7 @@ extern "C" {
 extern const char D_00030474[];
 extern const char D_0003048C[];
 extern const char D_000304A4[];
-extern s32 D_000246F0;
+extern s32 D_00031C40;
 Str_000038CC func_0000F110(PhNamedFile *f);
 void func_000061FC(s32 status, struct Image67FC *img);
 }
@@ -2681,7 +2681,7 @@ extern "C" void func_0001A988(Arg1A988 *arg0) {
         xm->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 1);
         xm->SetTexture(D_00031B30->GetTexture(D_000304A4), 0);
     }
-    D_000246F0 = (s32)func_00027600((Holder27600 *)func_00007000(item, 0), 0x34, 0x34, 0, (void *)func_000061FC, 0, 1);
+    D_00031C40 = (s32)func_00027600((Holder27600 *)func_00007000(item, 0), 0x34, 0x34, 0, (void *)func_000061FC, 0, 1);
 }
 #else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001A988);
@@ -2772,13 +2772,13 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001B2F8);
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 D_000246F4;
+extern "C" s32 D_00031C44;
 #endif
 
 #if FW_VERSION == 100
 extern "C" void func_000065C4(s32 status, struct Image67FC *img, paf::PhWidget *parent) {
     if (status == 0 && img != 0) {
-        D_000246F4 = 0;
+        D_00031C44 = 0;
         paf::PhWidget *c3 = parent->GetChild(3);
         paf::PhWidget *c4 = parent->GetChild(4);
         if (c3 != 0 && c4 != 0) {
@@ -2823,7 +2823,7 @@ struct Arg67FC {
 #if FW_VERSION == 100
 extern "C" void func_000067FC(s32 status, struct Image67FC *img, struct Arg67FC *arg) {
     if (status == 0 && img != 0) {
-        D_000246F0 = 0;
+        D_00031C40 = 0;
         vec4 pos = arg->w4->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
         const vec4 *scalePtr = (const vec4 *) ((u8 *) arg->w8 + 0x230);
         vec4 scale = *scalePtr;
@@ -3636,7 +3636,7 @@ extern const char D_0003063C[];
 extern const char D_00030658[];
 extern s32 D_0002332C;
 extern s32 D_00023344;
-extern s32 D_000246F4;
+extern s32 D_00031C44;
 #endif
 
 #if FW_VERSION == 100
@@ -3651,9 +3651,9 @@ void Obj7FE0::SetMode(s32 mode, bool dir) {
         dst.w = 1.0f;
         self->f24->SetPos(zero);
         self->f24->SetAnim(0x1000001, 500.0f, 0.0f, 4, dst);
-        if (D_000246F4 != 0) {
-            func_00027044(D_000246F4);
-            D_000246F4 = 0;
+        if (D_00031C44 != 0) {
+            func_00027044(D_00031C44);
+            D_00031C44 = 0;
         }
         paf::PhWidget *c0 = self->f24->GetChild(0);
         if (c0 != NULL) {
@@ -3774,35 +3774,21 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001D350);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001C954);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-void func_0001D0BC(s32 arg0) {
-    sce_paf_private_strcpy(arg0 + 0x20);
-}
-#endif
-
+/* the offset of the name buffer */
 #if FW_VERSION == 100
-void func_0001D0BC(s32 arg0) {
-    sce_paf_private_strcpy(arg0 + 0x28);
-}
+#define PH_VIEW_NAME 0x28
+#elif FW_VERSION < 201
+#define PH_VIEW_NAME 0x20
+#elif FW_VERSION < 250
+#define PH_VIEW_NAME 0x21
+#elif FW_VERSION < 271
+#define PH_VIEW_NAME 0x31
+#else
+#define PH_VIEW_NAME 0x54
 #endif
-
-#if FW_VERSION >= 271
-void func_0001D0BC(s32 arg0) {
-    sce_paf_private_strcpy(arg0 + 0x54);
+void func_0001D0BC(char *view, const char *name) {
+    sce_paf_private_strcpy(view + PH_VIEW_NAME, name);
 }
-#endif
-
-#if FW_VERSION >= 250 && FW_VERSION < 271
-void func_0001D0BC(s32 arg0) {
-    sce_paf_private_strcpy(arg0 + 0x31);
-}
-#endif
-
-#if FW_VERSION == 201
-void func_0001D0BC(s32 arg0) {
-    sce_paf_private_strcpy(arg0 + 0x21);
-}
-#endif
 
 #if FW_VERSION < 201
 void func_0001D0D8(s32 arg0) {
@@ -4024,7 +4010,7 @@ extern "C" vec4 func_000086F0(Unk_D_00031B40 *item) {
     }
     char buf[0x20];
     float scale = 1.0f;
-    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, item->unk20);
+    sce_paf_private_strcpy(buf, item->unk20);
     sce_paf_private_strcat(buf, (const char *)&D_000226AC);
     paf::PhWidget *w = (paf::PhWidget *)D_00031B30->FindWidget(buf);
     vec4 v;
@@ -4508,7 +4494,7 @@ struct Group1F444 {
 };
 
 extern "C" {
-extern u8 D_0002470D;
+extern u8 D_00031C5D;
 extern PhVec2f D_00024700;
 extern float D_00024708;
 extern char D_000226AC[];
@@ -4523,19 +4509,19 @@ static inline vec4 GetScale1F444(paf::PhWidget *w) {
 
 #if FW_VERSION == 100
 extern "C" void func_0001F444(paf::PhWidget *w, paf::PhEvent *ev, void *arg2) {
-    if (*(u8 *)&D_0002470C == 0) {
+    if (D_00031C5C == 0) {
         u8 m = D_00031B40->unk3C;
-        *(u8 *)&D_0002470C = 1;
-        D_0002470D = m;
+        D_00031C5C = 1;
+        D_00031C5D = m;
     }
 
     if ((u8)w->IsTimerCB(1)) {
         w->KillTimerCB(1);
     }
 
-    if (D_000246F0 != 0) {
-        func_00027044(D_000246F0);
-        D_000246F0 = 0;
+    if (D_00031C40 != 0) {
+        func_00027044(D_00031C40);
+        D_00031C40 = 0;
     }
 
     float x = (float)ev->unkC;
@@ -4557,7 +4543,7 @@ extern "C" void func_0001F444(paf::PhWidget *w, paf::PhEvent *ev, void *arg2) {
     float diff = (len > prevLen) ? (len - prevLen) : (prevLen - len);
 
     if (prevLen == 0.0f || diff > 10.0f || cosVal < D_00024708) {
-        if (D_0002470D != 0) {
+        if (D_00031C5D != 0) {
             Vec2_1F444 minSz(40.0f, 30.0f);
             Vec2_1F444 maxSz(2560.0f, 1920.0f);
             float dy;
@@ -4585,7 +4571,7 @@ extern "C" void func_0001F444(paf::PhWidget *w, paf::PhEvent *ev, void *arg2) {
                 dur = ((float)D_00031B40->unkC - minSz.x) / (-spd);
             }
             char buf[0x20];
-            ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, D_00031B40->unk20);
+            sce_paf_private_strcpy(buf, D_00031B40->unk20);
             sce_paf_private_strcat(buf, D_000226AC);
             paf::PhWidget *cw = (paf::PhWidget *)D_00031B30->FindWidget(buf);
             if (cw != 0) {
@@ -4600,7 +4586,7 @@ extern "C" void func_0001F444(paf::PhWidget *w, paf::PhEvent *ev, void *arg2) {
                 return;
             }
             char buf[0x20];
-            ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, g->unk20);
+            sce_paf_private_strcpy(buf, g->unk20);
             sce_paf_private_strcat(buf, D_00022664);
             paf::PhWidget *pw = (paf::PhWidget *)D_00031B30->FindWidget(buf);
             if (pw != 0) {
@@ -4626,7 +4612,7 @@ extern "C" void func_0001F444(paf::PhWidget *w, paf::PhEvent *ev, void *arg2) {
                 }
                 float scale = 1.0f;
                 char buf2[0x20];
-                ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf2, D_00031B40->unk20);
+                sce_paf_private_strcpy(buf2, D_00031B40->unk20);
                 sce_paf_private_strcat(buf2, D_000226AC);
                 paf::PhWidget *sw = (paf::PhWidget *)D_00031B30->FindWidget(buf2);
                 if (sw != 0) {
@@ -4710,7 +4696,7 @@ extern "C" void func_0001F444(paf::PhWidget *w, paf::PhEvent *ev, void *arg2) {
 
     if (D_00031B40 != 0) {
         const char *msg = 0;
-        if (D_0002470D != 0) {
+        if (D_00031C5D != 0) {
             msg = (D_00024700.y > 0.0f) ? D_00030214 : D_00030224;
         }
         func_00004B2C(D_00031B40, msg);
@@ -4730,13 +4716,13 @@ extern "C" void func_0001FBB0(paf::PhWidget *w) {
     char buf[0x20];
     paf::PhWidget *c;
 
-    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, D_00031B40->unk20);
+    sce_paf_private_strcpy(buf, D_00031B40->unk20);
     sce_paf_private_strcat(buf, D_00022664);
     c = (paf::PhWidget *) D_00031B30->FindWidget(buf);
     if (c != NULL) {
         c->KillTimerCB(0x1000001);
     }
-    ((char *(*)(char *, const char *))sce_paf_private_strcpy)(buf, D_00031B40->unk20);
+    sce_paf_private_strcpy(buf, D_00031B40->unk20);
     sce_paf_private_strcat(buf, D_000226AC);
     c = (paf::PhWidget *) D_00031B30->FindWidget(buf);
     if (c != NULL) {
@@ -4763,12 +4749,12 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001FBB0);
 #if FW_VERSION < 201
 void func_0001FC40(void) {
 #if FW_VERSION == 100
-    if (D_0002470D != 0) {
+    if (D_00031C5D != 0) {
         func_00017B5C(D_00031B40, 2);
     } else {
         func_00017ECC(D_00031B40, 4);
     }
-    D_0002470C = 0;
+    D_00031C5C = 0;
 #elif FW_VERSION == 103
     if (D_00031B40 != NULL) {
         if (D_0002672D != 0) {
@@ -5880,22 +5866,6 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F54);
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F74);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F90);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00025174);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FB8);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FC4);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FD4);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FE0);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308A4);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308B8);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308D0);
 #endif
 
 #if FW_VERSION == 100
@@ -6051,7 +6021,7 @@ void func_0000BFBC(s32 arg0, PhotoFlags *arg1) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023CC4);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023CE0);
@@ -6105,126 +6075,6 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F54);
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F74);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F90);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023EF4);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FB8);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FC4);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FD4);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FE0);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308A4);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308B8);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308D0);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024028);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024040);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024060);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024078);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308DC);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308EC);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308FC);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00030918);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023CC4);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023CE0);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023CF8);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023D1C);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023D38);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023D50);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023D70);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023D94);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023DB8);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023DE0);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E04);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E28);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E34);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E4C);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E60);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E74);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023E88);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023EA4);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023EBC);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023ED4);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023EEC);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F0C);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F20);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F34);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F54);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F74);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023F90);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FA4);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FB8);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FC4);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FD4);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FE0);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308A4);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308B8);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308D0);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024028);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024040);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024060);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024078);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308DC);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308EC);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308FC);
-
-INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00030918);
 #endif
 
 #if FW_VERSION < 201
@@ -7479,17 +7329,31 @@ extern char D_00022EA0[];
 void func_0000E974(s32 status, struct NodeDA8C *node);
 }
 struct ObjDA8C {
-    virtual void v0(); virtual void v1(); virtual void v2();
-    virtual void vfuncC(void (*)(s32, void *), void *);
-    virtual s32 vfunc10();
+    virtual void v0(); virtual void v1();
+#if FW_VERSION < 150
+    virtual void v2();
+#endif
+    virtual void Delete(void (*)(s32, struct NodeDA8C *), struct NodeDA8C *);
+    virtual s32 IsBusy();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
+    virtual void v9(); virtual void v10(); virtual void v11();
+    virtual s32 v30();          /* +0x30 (+0x2C from 1.50) */
 };
 struct NodeDA8C {
     paf::PhXmList *list;
     vsh::MessageDialog *dlg;
+#if FW_VERSION >= 103
+    bool keep;                  /* the item stays in the list */
+#endif
 };
 struct ArgDA8C {
     s32 pad0;
     paf::PhXmList *list;
+    PhItem *items;
+};
+struct VshIfDA8C {
+    u8 pad0[0x24];
+    void (*f24)(s32, float);
 };
 #endif
 
@@ -7499,29 +7363,99 @@ extern "C" void func_0000DA8C(struct ArgDA8C *arg) {
     if (o == 0) {
         return;
     }
-    if (o->vfunc10() == 0) {
+    if (o->IsBusy() == 0) {
         vsh::OptionMenu::Close((paf::View *)D_00031B30, (const char *)&D_0003075C, 0);
-    } else if (o->vfunc10() == 1) {
+    } else if (o->IsBusy() == 1) {
         vsh::OptionMenu::Close((paf::View *)D_00031B30, (const char *)&D_00023A2C, 0);
     }
     s32 focused = (arg->list->count != 0) ? arg->list->focused : -1;
     ((paf::PhXmList *)(arg->list))->ItemScale(focused, vec4(0.5f, 0.5f, 0.0f, 1.0f), 200.0f, 0.0f);
-    void *dlg = 0;
+    vsh::MessageDialog *dlg = 0;
     paf::PhScene *scene = PHOTO_WIDGET_CAST(paf::PhScene, D_00031B30->FindWidget(D_00022E94));
     if (scene != 0) {
         Str_000038CC s(scePaf_BB3CBD19(D_00031B30, D_00022EA0, -1));
-        dlg = (void *)sceVshCommonGui_1A6F3382(scene, &s, 3, 0, 2, 0, 0);
+        dlg = (vsh::MessageDialog *) sceVshCommonGui_1A6F3382(scene, &s, 3, 0, 2, 0, 0);
     }
     NodeDA8C *n = new NodeDA8C;
     n->list = arg->list;
     n->dlg = dlg;
-    o->vfuncC(func_0000E974, n);
+    o->Delete(func_0000E974, n);
     vsh::BusyIcon_Inc();
 }
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000DA8C);
+extern const char D_00023EEC[];
+void func_0000E974(s32 status, struct NodeDA8C *node);
+
+extern "C" void func_0000DA8C(struct ArgDA8C *arg) {
+    ObjDA8C *o = (ObjDA8C *) func_0000EE48((PhListOwner2 *) arg);
+    if (o == 0) {
+        return;
+    }
+    if (D_00031B40 != 0 && D_00031B40->unk1C == 0) {
+        paf::View *v = paf::View::Find((const char *) &D_000301E8);
+        if (v != 0) {
+            VshIfDA8C *iface = (VshIfDA8C *) v->GetInterface(1);
+            if (iface != 0) {
+                iface->f24(1, 200.0f);
+            }
+        }
+    }
+#if FW_VERSION >= 150
+    if (D_00031B40 != 0) {
+        PhItem *it = (PhItem *) D_00031B40->unk4;
+        if (it != 0) {
+            s32 n;
+            if (it->data == arg->items) {
+                n = func_00010C00((s32) it);
+            } else {
+                it = (PhItem *) it->data;
+                if (it->data != arg->items) {
+                    goto skip;
+                }
+                n = func_00010C00((s32) it);
+            }
+            if (n > 0) {
+                arg->list->AnimIconStop(n);
+            }
+        }
+    }
+skip:
+#endif
+    if (PhGetSlideShow() != 0) {
+        func_00020F80(0, 1);
+    } else if (D_00031B40 != 0) {
+        func_00003C40(D_00031B40);
+        if (D_00031B40 != 0) {
+            delete D_00031B40;
+        }
+        D_00031B40 = 0;
+    }
+    func_0000C734((PhListPage *) arg, false);
+    bool keep = false;
+    if (o->IsBusy() == 1 && o->v30() == 0) {
+        keep = true;
+    } else {
+        s32 focused = (arg->list->count != 0) ? arg->list->focused : -1;
+        arg->list->ItemScale(focused, vec4(0.5f, 0.5f, 0.0f, 1.0f), 200.0f, 0.0f);
+    }
+#if FW_VERSION >= 150
+    sceKernelPowerLock(0);
+#endif
+    vsh::MessageDialog *dlg = 0;
+    paf::PhScene *scene = PHOTO_WIDGET_CAST(paf::PhScene, D_00031B30->FindWidget(D_00023E28));
+    if (scene != 0) {
+        Str_000038CC s(scePaf_BB3CBD19(D_00031B30, D_00023EEC, -1));
+        dlg = (vsh::MessageDialog *) sceVshCommonGui_1A6F3382(scene, &s, 3, 0, 2, 0, 0);
+    }
+    NodeDA8C *n = new NodeDA8C;
+    n->list = arg->list;
+    n->dlg = dlg;
+    n->keep = keep;
+    o->Delete(func_0000E974, n);
+    vsh::BusyIcon_Inc();
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -7534,7 +7468,77 @@ void func_0000DF20(void) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000DF58);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000DA8C);
+extern const char D_00023EEC[];
+void func_0000E974(s32 status, struct NodeDA8C *node);
+
+extern "C" void func_0000DA8C(struct ArgDA8C *arg) {
+    ObjDA8C *o = (ObjDA8C *) func_0000EE48((PhListOwner2 *) arg);
+    if (o == 0) {
+        return;
+    }
+    if (D_00031B40 != 0 && D_00031B40->unk1C == 0) {
+        paf::View *v = paf::View::Find((const char *) &D_000301E8);
+        if (v != 0) {
+            VshIfDA8C *iface = (VshIfDA8C *) v->GetInterface(1);
+            if (iface != 0) {
+                iface->f24(1, 200.0f);
+            }
+        }
+    }
+#if FW_VERSION >= 150
+    if (D_00031B40 != 0) {
+        PhItem *it = (PhItem *) D_00031B40->unk4;
+        if (it != 0) {
+            s32 n;
+            if (it->data == arg->items) {
+                n = func_00010C00((s32) it);
+            } else {
+                it = (PhItem *) it->data;
+                if (it->data != arg->items) {
+                    goto skip;
+                }
+                n = func_00010C00((s32) it);
+            }
+            if (n > 0) {
+                arg->list->AnimIconStop(n);
+            }
+        }
+    }
+skip:
+#endif
+    if (PhGetSlideShow() != 0) {
+        func_00020F80(0, 1);
+    } else if (D_00031B40 != 0) {
+        func_00003C40(D_00031B40);
+        if (D_00031B40 != 0) {
+            delete D_00031B40;
+        }
+        D_00031B40 = 0;
+    }
+    func_0000C734((PhListPage *) arg, false);
+    bool keep = false;
+    if (o->IsBusy() == 1 && o->v30() == 0) {
+        keep = true;
+    } else {
+        s32 focused = (arg->list->count != 0) ? arg->list->focused : -1;
+        arg->list->ItemScale(focused, vec4(0.5f, 0.5f, 0.0f, 1.0f), 200.0f, 0.0f);
+    }
+#if FW_VERSION >= 150
+    sceKernelPowerLock(0);
+#endif
+    vsh::MessageDialog *dlg = 0;
+    paf::PhScene *scene = PHOTO_WIDGET_CAST(paf::PhScene, D_00031B30->FindWidget(D_00023E28));
+    if (scene != 0) {
+        Str_000038CC s(scePaf_BB3CBD19(D_00031B30, D_00023EEC, -1));
+        dlg = (vsh::MessageDialog *) sceVshCommonGui_1A6F3382(scene, &s, 3, 0, 2, 0, 0);
+    }
+    NodeDA8C *n = new NodeDA8C;
+    n->list = arg->list;
+    n->dlg = dlg;
+    n->keep = keep;
+    o->Delete(func_0000E974, n);
+    vsh::BusyIcon_Inc();
+}
 #endif
 
 #if FW_VERSION < 201
@@ -7630,7 +7634,122 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308D0);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000E974);
+extern "C" void func_0000E974(s32 status, struct NodeDA8C *node) {
+    vsh::BusyIcon_Dec();
+#if FW_VERSION >= 150
+    sceKernelPowerUnlock(0);
+#endif
+    paf::PhScene *scene = PHOTO_WIDGET_CAST(paf::PhScene, D_00031B30->FindWidget(D_00023E28));
+    if (scene != 0) {
+        if (node->dlg != 0) {
+            node->dlg->HideDelete();
+        }
+        Str_000038CC msg;
+        s32 flags = 8;
+        switch (status) {
+        case 0: {
+            msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023F0C, -1));
+            flags = 5;
+            if (!node->keep) {
+                s32 focused = (node->list->count != 0) ? node->list->focused : -1;
+                node->list->ItemScale(focused, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+            } else {
+                s32 focused = (node->list->count != 0) ? node->list->focused : -1;
+                node->list->UpdateItem(focused);
+            }
+            paf::PhWidget *w = D_00031B30->FindWidget(D_00023F20);
+            if (w != 0) {
+                w->HideFade(200.0f, true, 0);
+            }
+            break;
+        }
+        case 1: {
+            msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023F34, -1));
+            s32 focused = (node->list->count != 0) ? node->list->focused : -1;
+            node->list->ItemScale(focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
+            break;
+        }
+        case 2: {
+            msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023F54, -1));
+            s32 focused = (node->list->count != 0) ? node->list->focused : -1;
+            node->list->ItemScale(focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
+            break;
+        }
+        case 3: {
+            s32 focused = (node->list->count != 0) ? node->list->focused : -1;
+            node->list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (focused << 16) | 1);
+            node->list->SetTexture(D_00031B30->GetTexture(D_000304A4), focused << 16);
+            msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023F74, -1));
+            node->list->ItemScale(focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
+            break;
+        }
+        case 4:
+        default: {
+            msg.Assign(scePaf_BB3CBD19(D_00031B30, D_00023F90, -1));
+            s32 focused = (node->list->count != 0) ? node->list->focused : -1;
+            node->list->ItemScale(focused, vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
+            break;
+        }
+        }
+
+        PhDelReq *n = new PhDelReq;
+        n->list = node->list;
+        n->refresh = status;
+        n->keep = node->keep;
+        sceVshCommonGui_1A6F3382(scene, &msg, 2, (void (*)(s32)) func_0000ED4C, flags, 0, (s32) n);
+        vsh::ShowButtonNavigation_Back(true);
+    }
+
+    delete node;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FB8);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FC4);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FD4);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FE0);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308A4);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308B8);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308D0);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024028);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024040);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024060);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00024078);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308DC);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308EC);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308FC);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00030918);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FB8);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FC4);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FD4);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_00023FE0);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308A4);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308B8);
+
+INCLUDE_RODATA("nonmatchings/photo_plugin_017178", D_000308D0);
 #endif
 
 #if FW_VERSION == 100
@@ -8636,7 +8755,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00021474);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00020C78);
 #endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00020D2C);
 
 void func_00020E58(void) {
@@ -8644,16 +8763,9 @@ void func_00020E58(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 void func_00020E78(void) {
     func_00020D2C(0, 0xFFFF);
-}
-#endif
-
-#if FW_VERSION == 103
-void func_00020E98(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00010DF4((s32) arg0);
 }
 #endif
 
@@ -8673,13 +8785,6 @@ void func_00020954(s32 arg0, s32 arg1, s32 arg2) {
     func_00021E50(temp_v0, arg0, arg1, arg2);
     D_00031DE0 = (PhArrOwner *) temp_v0;
     func_00021F20(temp_v0);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00020E98(s32 *arg0, s32 arg1) {
-    *arg0 = arg1;
-    func_00011520((s32) arg0);
 }
 #endif
 
@@ -10149,11 +10254,14 @@ void func_00010FE0(void) {
     vsh::ShowButtonNavigation_Back((bool) 0);
     func_0000C650();
 }
+#endif
 
+#if FW_VERSION < 201
 /* this TU's globals; gcc's static initialization (func_00020D2C, called by _GLOBAL__I/_D
    func_00020E58/func_00020E78 from .ctors/.dtors) constructs the string, the colours, the
    offset and the cosine */
 extern const char D_00022B0C[];
+extern const char D_000307EC[];
 extern "C" float sce_paf_private_cosf(float);
 
 paf::View *D_00031B30;
@@ -10170,17 +10278,21 @@ PhotoTask *D_00031B48;
 
 s32 D_000246BC;
 
+#if FW_VERSION < 150
 Str_0000389C D_000246C0(D_00022B0C);
+#else
+Str_0000389C D_000246C0(D_000307EC);
+#endif
 
-s32 D_000246CC;
+s32 D_000254FC;
 
 vec4 D_00025500 = vec4(1.0f, 1.0f, 1.0f, 1.0f);
 
 vec4 D_00025510 = vec4(0.5f, 0.5f, 0.5f, 1.0f);
 
-s32 D_000246F0;
+s32 D_00031C40;
 
-s32 D_000246F4;
+s32 D_00031C44;
 
 vsh::MessageDialog *D_00031C48;
 
@@ -10190,9 +10302,9 @@ PhVec2f D_00024700;
 
 float D_00024708 = sce_paf_private_cosf(0.08726646751f);
 
-s8 D_0002470C;
+u8 D_00031C5C;
 
-u8 D_0002470D;
+u8 D_00031C5D;
 
 /* the zero words at this TU's rodata end; they follow the static initialization's floats, which gcc
    emits last (.rodata.cst8 is linked after .rodata here) */

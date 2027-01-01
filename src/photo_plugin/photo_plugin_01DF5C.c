@@ -159,12 +159,6 @@ extern "C" Str_0000389C func_0001FCCC(const char *dir, const char *name) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001FDF4);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001FF40);
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/photo_plugin_01DF5C", D_00025040);
 
@@ -175,11 +169,19 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01DF5C", D_000250A0);
 INCLUDE_RODATA("nonmatchings/photo_plugin_01DF5C", D_000250A4);
 #endif
 
+#if FW_VERSION < 201
 #if FW_VERSION < 150
 PhRootDir::PhRootDir(Str_0000389C p) : PhDirBase(p) {
+#else
+PhRootDir::PhRootDir(Str_0000389C p, s32 job) : PhDirBase(p) {
+#endif
     Str_0000389C dir = p + D_00025728 + D_00024904;
 
+#if FW_VERSION < 150
     dcim = new PhDcimDir(dir);
+#else
+    dcim = new PhDcimDir(dir, job);
+#endif
 }
 #endif
 
@@ -286,68 +288,56 @@ extern "C" s32 func_0002008C(const char *name) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020184);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020424);
-
-extern "C" s32 func_000206C4(const char *name) {
-    s32 i;
-    s32 n;
-
-    if (sce_paf_private_strlen((s32) name) != 12) {
-        return -1;
-    }
-    for (i = 0; i < 4; i++) {
-        if (!PH_ISUPPER((u8) name[i]) && !PH_ISDIGIT((u8) name[i]) && name[i] != '_') {
-            return -1;
-        }
-    }
-    n = 0;
-    for (s32 j = 4; j < 8; j++) {
-        if (!PH_ISDIGIT((u8) name[j])) {
-            return -1;
-        }
-        n *= 10;
-        n += name[j] - '0';
-    }
-    if (n >= 1 && n <= 9999) {
-        return n;
-    }
-    return -1;
-}
-
-extern const char D_000250A0[];
-
-extern "C" bool func_000207B0(const char *name) {
-    if (sce_paf_private_strlen((s32) name) != 12) {
-        return false;
-    }
-    if (sce_paf_private_strcmp(name + 9, (const char *) D_000250A0) == 0 && name[0] != '_') {
-        return true;
-    }
-    return false;
-}
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020818);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020894);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020944);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020CE8);
-#endif
-
+#if FW_VERSION >= 103 && FW_VERSION < 201
 #if FW_VERSION == 103
+PhDcimDir::PhDcimDir(Str_0000389C p) : PhDirBase(p) {
+    PhIoDirent dent;
+    PhIoStat st;
+    u8 priv[0x110];
+    PhIoDirent *pd = &dent;
+    s32 dfd;
+
+    dent.d_private = priv;
+    dfd = sceIoDopen(p.buf);
+    if (dfd < 0) {
+        return;
+    }
+    while (sceIoDread(dfd, pd) > 0) {
+        Str_0000389C full = func_0001FCCC(p.buf, pd->d_name);
+        st = pd->d_stat;
+        const char *shortName = (const char *) pd->d_private;
+        if ((st.st_mode & 0x1000) != 0) {
+            s32 num = func_0002008C(shortName);
+            if (num > 0) {
+                bool unique = true;
+                for (u32 i = 0; i < folders.Size(); i++) {
+                    PhDcfDir *dir = folders.At(i);
+                    if (dir->num == num) {
+                        if (dir->unique) {
+                            dir->SetUnique(false);
+                        }
+                        unique = false;
+                    }
+                }
+                PhDcfDir *dcf = new PhDcfDir(full, num);
+                if (!unique) {
+                    dcf->SetUnique(false);
+                }
+                func_00021864((PArr_00018B30 *) &folders, (const s32 *) &dcf);
+                Arr_0001FAA4 sub = dcf->GetFiles();
+                for (u32 i = 0; i < (u32) sub.count; i++) {
+                    func_000218D8((PArr_00018B30 *) &files, &((s32 *) sub.data)[i]);
+                }
+            }
+        }
+    }
+    sceIoDclose(dfd);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020184);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020424);
+#endif
 
 extern "C" s32 func_000206C4(const char *name) {
     s32 i;
@@ -375,7 +365,8 @@ extern "C" s32 func_000206C4(const char *name) {
     return -1;
 }
 
-extern const char D_000250A0[];
+extern const char D_000250A0[], D_000250A4[];
+
 extern "C" bool func_000207B0(const char *name) {
     if (sce_paf_private_strlen((s32) name) != 12) {
         return false;
@@ -386,9 +377,186 @@ extern "C" bool func_000207B0(const char *name) {
     return false;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020818);
+/* the entry of a file name's number, a new one if there is none yet */
+Class_000250E8 *PhDcfDir::GetEntry(const char *name) {
+    s32 num = func_000206C4(name);
+    bool first = true;
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020ECC);
+    if (num == -1) {
+        return NULL;
+    }
+    for (s32 i = 0; i < files.Count(); i++) {
+        Class_000250E8 *e = files.At(i);
+        if (num == e->unk10) {
+            first = false;
+            if (func_000207B0(name) == 0 || e->child == NULL) {
+                return files.At(i);
+            }
+            files.At(i)->unk28 = false;
+        }
+    }
+    Class_000250E8 *ne = new Class_000250E8(num);
+    if (!first) {
+        ne->unk28 = false;
+    }
+    func_0002194C((PArr_00018B30 *) &files, (const s32 *) &ne);
+    return ne;
+}
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001F248);
+static inline const char *PhStrCStr(const Str_0000389C &s) {
+    return s.buf;
+}
+
+static inline void PhAddItem(Class_000250E8 *e, Class_00025100 *v) {
+    func_000217D0((PArr_00018B30 *) &e->items, (const s32 *) &v);
+}
+
+#if FW_VERSION < 150
+PhDcfDir::PhDcfDir(Str_0000389C p, s32 n) : PhDirBase(p), num(n), unique(true) {
+#else
+PhDcfDir::PhDcfDir(Str_0000389C p, s32 n, s32 job) : PhDirBase(p), num(n), unique(true) {
+#endif
+    PhIoDirent dent;
+    PhIoStat st;
+    u8 priv[0x110];
+    PhIoDirent *pd = &dent;
+    s32 dfd;
+
+    dent.d_private = priv;
+    dfd = sceIoDopen(PhStrCStr(p));
+    if (dfd < 0) {
+        return;
+    }
+    while (sceIoDread(dfd, pd) > 0) {
+#if FW_VERSION < 150
+        Str_0000389C full = func_0001FCCC(PhStrCStr(p), pd->d_name);
+        st = pd->d_stat;
+#else
+        const char *shortName = (const char *) pd->d_private;
+        Str_0000389C full = func_0001FCCC(PhStrCStr(p), shortName);
+        st = pd->d_stat;
+        if (PH_JOB_CANCELED(job)) {
+            break;
+        }
+#endif
+        if ((st.st_mode & 0x2000) != 0) {
+#if FW_VERSION < 150
+            const char *shortName = (const char *) pd->d_private;
+#endif
+            Class_000250E8 *e = GetEntry(shortName);
+            if (e != NULL) {
+                const char *ext = shortName + 9;
+                if (sce_paf_private_strncmp(ext, D_000250A0, 3) == 0) {
+                    Class_00025130 *c = new Class_00025130(full);
+                    e->child = (PhOwned *) c;
+                } else if (sce_paf_private_strncmp(ext, D_000250A4, 3) == 0) {
+                    Class_00025118 *c = new Class_00025118(full);
+                    e->child = (PhOwned *) c;
+                } else {
+                    Class_00025100 *o = new Class_00025100(full);
+                    PhAddItem(e, o);
+                }
+            }
+        }
+    }
+    sceIoDclose(dfd);
+}
+#endif
+
+#if FW_VERSION == 100
+// symbol: func_000206C4
+extern "C" s32 func_000206C4(const char *name);
+/* the file number of a DCF name "XXXXnnnn.JPG" (1..9999), else -1 */
+
+extern "C" s32 func_000206C4(const char *name) {
+    s32 i;
+    s32 n;
+
+    if (sce_paf_private_strlen((s32) name) != 12) {
+        return -1;
+    }
+    for (i = 0; i < 4; i++) {
+        if (!PH_ISUPPER((u8) name[i]) && !PH_ISDIGIT((u8) name[i]) && name[i] != '_') {
+            return -1;
+        }
+    }
+    n = 0;
+    for (s32 j = 4; j < 8; j++) {
+        if (!PH_ISDIGIT((u8) name[j])) {
+            return -1;
+        }
+        n *= 10;
+        n += name[j] - '0';
+    }
+    if (n >= 1 && n <= 9999) {
+        return n;
+    }
+    return -1;
+}
+
+// symbol: func_0001EDA4
+
+Class_000250E8 *PhDcfDir::GetEntry(const char *name) {
+    s32 num = func_000206C4(name);
+
+    if (num == -1) {
+        return NULL;
+    }
+    for (s32 i = 0; i < files.Count(); i++) {
+        Class_000250E8 *e = files.At(i);
+        if (num == e->unk10) {
+            return e;
+        }
+    }
+    Class_000250E8 *ne = new Class_000250E8(num);
+    func_0002194C((PArr_00018B30 *) &files, (const s32 *) &ne);
+    return ne;
+}
+
+extern "C" Str_0000389C func_0001FCCC(const char *dir, const char *name);
+
+static inline const char *PhStrCStr(const Str_0000389C &s) {
+    return s.buf;
+}
+
+static inline void PhAddItem(Class_000250E8 *e, Class_00024EC8 *v) {
+    func_000217D0((PArr_00018B30 *) &e->items, (const s32 *) &v);
+}
+
+PhDcfDir::PhDcfDir(Str_0000389C p) : PhDirBase(p) {
+    PhIoDirent dent;
+    PhIoStat st;
+    u8 priv[0x110];
+    PhIoDirent *pd = &dent;
+    s32 dfd;
+
+    dent.d_private = priv;
+    dfd = sceIoDopen(PhStrCStr(p));
+    if (dfd < 0) {
+        goto done;
+    }
+    while (sceIoDread(dfd, pd) > 0) {
+        Str_0000389C full = func_0001FCCC(PhStrCStr(p), pd->d_name);
+        st = pd->d_stat;
+        if ((st.st_mode & 0x2000) != 0) {
+            const char *shortName = (const char *) pd->d_private;
+            Class_000250E8 *e = GetEntry(shortName);
+            if (e != NULL) {
+                const char *ext = shortName + 9;
+                if (sce_paf_private_strncmp(ext, "JPG", 3) == 0) {
+                    Class_00025130 *c = new Class_00025130(full);
+                    e->child = (PhOwned *) c;
+                } else if (sce_paf_private_strncmp(ext, "THM", 3) == 0) {
+                    Class_00025118 *c = new Class_00025118(full);
+                    e->child = (PhOwned *) c;
+                } else {
+                    Class_00025100 *o = new Class_00025100(full);
+                    PhAddItem(e, o);
+                }
+            }
+        }
+    }
+    sceIoDclose(dfd);
+done:;
+}
 #endif

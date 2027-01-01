@@ -32,7 +32,7 @@ void vsh::BusyIcon_Dec() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/common_gui_0004C8", D_00003250);
 
 INCLUDE_RODATA("nonmatchings/common_gui_0004C8", D_00003260);

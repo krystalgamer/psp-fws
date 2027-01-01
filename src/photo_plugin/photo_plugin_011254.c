@@ -4,7 +4,7 @@
 #include "common.h"
 #include "photo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 // symbol: func_00012A88
 
 PhPArrIt func_00012A88(PArr_00018B30 *a, const PhPArrIt &first, const PhPArrIt &last) {
@@ -197,7 +197,7 @@ extern "C" void func_00013244(RbTree_12F24 *tree, RbNode_12F24 *x, RbNode_12F24 
 // symbol: func_00012F24
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00012F24(struct RbTree_12F24 *tree, struct RbNode_12F24 *z) {
     RbNode_12F24 *y;
     RbNode_12F24 *p;
@@ -335,7 +335,7 @@ static inline bool rbIsBlack_13244(const RbNode_12F24 *n) {
 // symbol: func_00013244
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00013244(RbTree_12F24 *tree, RbNode_12F24 *x, RbNode_12F24 *p) {
     while (p != 0 && rbIsBlack_13244(x)) {
         RbNode_12F24 *w;

@@ -6,7 +6,11 @@
 
 typedef struct CgIfaceOps {
     u8 pad0[0x3C];
+#if FW_VERSION < 102
     M2C_UNK (*op3C)();
+#else
+    void (*op3C)(bool anim);
+#endif
     s32 (*op40)();
     u8 pad44[0xC];
     M2C_UNK (*op50)();
@@ -178,7 +182,11 @@ namespace vsh {
     void GetString_Option();
     void GetString_Cancel();
     void GetString_OK();
+#if FW_VERSION < 102
     void Infobar_Close();
+#else
+    void Infobar_Close(bool anim);
+#endif
     int ShowButtonNavigation_Enter(bool show);
     int ShowButtonNavigation_Back(bool show);
     int ShowButtonNavigation_Option(bool show);
@@ -202,25 +210,29 @@ namespace vsh {
 
 #ifdef __cplusplus
 /* message dialog context: the paf box and the user callbacks */
-struct CgDialogCtx {
+/* the state of an open message dialog; closing it can switch a view's page (activate one, close another) */
+class CgDialogCtx {
+public:
+    CgDialogCtx(void (*done)(s32 result, s32 arg), paf::View *view, const char *close, const char *activate, s32 arg);
+    ~CgDialogCtx();
+
     paf::MessageBox *box;
     void (*done)(s32 result, s32 arg);
     void (*space)(paf::MessageBox::SpaceInfo *info, s32 arg);
 #if FW_VERSION >= 102
-    s32 unkC;
+    void (*term)(s32 arg);      /* called when the dialog is gone */
 #endif
     s32 arg;
+#if FW_VERSION >= 102
+    s32 termArg;
+#endif
+    paf::View *view;
+    const char *close;
+    const char *activate;
 };
 #endif
 
 #ifdef __cplusplus
-/* a page switch done on close: activate one page, close another */
-struct CgPageSwitch {
-    u8 unk0[0x10];
-    paf::View *view;        /* 0x10 */
-    const char *close;      /* 0x14 */
-    const char *activate;   /* 0x18 */
-};
 struct CgTextBox {
     u8 unk0[0x10];
     paf::PhWidget *text;    /* 0x10 */
@@ -312,7 +324,17 @@ namespace vsh {
 /* a content information panel (layout checked for 1.00 only) */
 class ContentInfo {
 public:
+#if FW_VERSION < 150
     ContentInfo(paf::PhWidget *parent, void *model, int type);
+#else
+    ContentInfo(paf::PhWidget *parent, void *model, int type, paf::PhXmList *list);
+#endif
+#if FW_VERSION >= 102
+    ContentInfo(int type, paf::PhWidget *bg, paf::PhWidget *parent);
+    void SetType(int type, void *);
+    void Full(float t1, float t2);
+    void Half(float t1, float t2);
+#endif
     ~ContentInfo();
     void Show(float a, float b);
     void InitPos();
@@ -347,6 +369,9 @@ public:
     s32 unk24;
     s32 unk28;
     bool unk2C; /* shown */
+#if FW_VERSION >= 150
+    u8 pad31[0xF];  /* the vectors are 16-byte aligned */
+#endif
     vec4 unk30; /* icon position */
     vec4 unk40;
     vec4 unk50;
@@ -586,12 +611,11 @@ void func_00000888(void **arg0, void **arg1);
 void func_000008A8(void **arg0);
 void func_000008C8(struct Unk_func_000008C8_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
 void func_000008F0(struct Unk_func_000008F0_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
-void func_000009F0(CgPageSwitch *p);
 s32 func_00000AC8(s32 type, CgTextItem *item);
 void func_00000BE4(CgProgressTex *p);
 void func_00000D4C(s32 kind);
 void func_00000E24(s32 result, CgDialogCtx *ctx);
-void func_00000E54(CgPageSwitch *p);
+void func_00000E54(CgDialogCtx *ctx);
 void func_00000EB4(CgDialogCtx *ctx);
 void func_00000EFC(struct Unk_func_00000EFC_0 *arg0, s32 arg1);
 void func_00000F04(paf::PhWidget *w, s32 a1, s32 a2, CgDialogCtx *ctx);
@@ -642,9 +666,6 @@ s32 func_00003588(s32);
 #if FW_VERSION != 100
 s32 func_000035B8(s32);
 #endif
-void func_00003878(CgObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
-void func_00003894(CgObj *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
-void func_000038B0(CgPageSwitch *p);
 bool func_00003A50(s32 type);
 CgDialogCtx *func_000041C4(s32 plane, s32 msg, s32 done, s32 arg);
 void func_000044F8(void);
