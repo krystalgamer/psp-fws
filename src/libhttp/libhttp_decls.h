@@ -523,8 +523,12 @@ typedef struct SceHttpConn {
     u8 unk38[4];
     s32 will_close;         /* 1.03: 0x3C no "Connection" header, or "close" */
     u8 unk40[0xA4 - 0x40];
+#elif FW_VERSION >= 150
+    s32 unk40;
+    s32 will_close;         /* 1.50: 0x44 */
+    u8 unk48[0xAC - 0x48];
 #else
-    u8 unk3C[(FW_VERSION >= 150) ? 0xAC - 0x40 : 0xA4 - 0x3C];
+    u8 unk3C[0xA4 - 0x3C];
 #endif
     SceHttpTmpl tmpl;       /* 0xA4 (1.50: 0xAC) */
     struct SceNetInetSockaddrIn sin; /* 0x128 */
