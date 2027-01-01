@@ -5968,12 +5968,12 @@ s32 func_00018FB0(s32, void *);
 #endif
 void func_000191B4(s32 **arg0);
 void func_000191C4(s32 **arg0);
-s32 func_000191C8(s32, s32);
+void func_000191C8(struct RbTree_18AD4 *tree, struct RbNode_18AD4 *z);
 void func_000191EC(MusicFlagObj *arg0);
 void func_00019200(MusicFlagObj *arg0);
 void func_00019214(s32 arg0);
 void func_00019230(s32 arg0);
-s32 func_000192C4(s32, s32);
+void func_000192C4(struct RbTree_18AD4 *tree, struct RbNode_18AD4 *z);
 s32 func_00019308(s32);
 s32 func_00019648(MusicMainObj *arg0);
 s32 func_00019650(MusicMainObj *arg0);
