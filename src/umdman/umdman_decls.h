@@ -894,7 +894,9 @@ void func_0000CAE8(s32 arg0);
 s32 func_0000CD24(void);
 s32 func_0000D2D0(void);
 void func_0000D2DC(s32 arg0);
+#if FW_VERSION >= 150
 s32 func_0000D2E8(void);
+#endif
 s32 func_0000DEF8(s32, void *, void *);
 s32 func_0000E0AC(void);
 void func_0000E0B8(s32 arg0);
@@ -932,9 +934,9 @@ static inline u32 pspSetGp(u32 gp) {
     return old;
 }
 s32 sceAtaAccessDataPort(SceAtaDrive *drive, u32 timeout, s32 mode, u32 size);
-s32 sceAtaAhbEnableIntr(u32 mask);
+void sceAtaAhbEnableIntr(u32 mask);
 s32 sceAtaCheckPacketCmdComplete(SceAtaDrive *drive, s32 a1);
-M2C_UNK sceAtaClearIntrStateFlag();
+void sceAtaClearIntrStateFlag();
 M2C_UNK sceAtaDoSoftResetBit();
 s32 sceAtaExecPacketCmd(SceAtaDrive *drive, s32 a1, u32 byteLimit, s32 a3, s32 a4, s32 cmd, void *param);
 SceAtaDrive *sceAtaGetAtaDrive(s32 id);
@@ -944,13 +946,13 @@ u32 sceAtaGetIntrStateFlag(void);
 s32 sceAtaIsDvdDrive();
 s32 sceAtaIsNormalDriveStat(s32 id);
 M2C_UNK sceAtaIsUmdDrive();
-s32 sceAtaSetIntrStateFlag(u32 flag);
+void sceAtaSetIntrStateFlag(u32 flag);
 M2C_UNK sceAtaWaitBusBusyIE();
 s32 sceAta_driver_76C0923D(u32 *stat);
 void sceAta_driver_B5982381(void);
 M2C_UNK sceAta_driver_BE07B3A7();
 s32 sceAta_driver_E3E1EED7(s32 a);
-M2C_UNK sceClockgenLeptonClkDisable();
+void sceClockgenLeptonClkDisable();
 s32 sceClockgenLeptonClkEnable();
 u32 sceGpioPortRead();
 M2C_UNK sceGpioSetIntrMode(M2C_UNK, M2C_UNK);
@@ -973,7 +975,11 @@ s32 sceKernelDeleteEventFlag(s32);
 s32 sceKernelDeleteSema(s32);
 s32 sceKernelDeleteThread(s32);
 s32 sceKernelDipswAll();
+#if FW_VERSION < 150
 s32 sceKernelDisableIntr(M2C_UNK);
+#else
+void sceKernelDisableIntr(M2C_UNK);
+#endif
 M2C_UNK sceKernelDisableSubIntr(M2C_UNK, M2C_UNK);
 s32 sceKernelEnableIntr(s32 intno);
 s32 sceKernelEnableSubIntr(M2C_UNK, M2C_UNK);
@@ -1139,6 +1145,18 @@ typedef struct {
     u8 pad6[10];
 } SceUmdModCmd;
 
+/* AHB bridge setup kept by the ata module */
+typedef struct {
+    s32 mode;    /* 0x00 */
+    s32 pio;     /* 0x04 */
+    s32 dma;     /* 0x08: 0x20 MDMA, 0x40 UDMA, & 7 = DMA mode */
+    s32 pioCtl;  /* 0x0C */
+    s32 ahb0;    /* 0x10: sceAtaAhbSetAHBCtl args */
+    s32 ahb1;
+    s32 ahb2;
+} SceAtaAhbBlock;
+SceAtaAhbBlock *sceAtaAhbGetAtaBlock(void);
+
 extern s32 D_0000EB40;
 void func_000053F0(s32 cmd, SceUmdSpkParam *spk, u8 *a, s32 size, u8 *b, u8 *c, s32 mode);
 s32 sceAtaCheckXferReady(s32 driveId, s32 a1, s32 a2);
@@ -1159,6 +1177,23 @@ void func_00009998(s64 arg);
 
 s32 func_000092A4(SceUmdKeyRecHdr *hdr, SceUmdDevKeyTbl *dev, SceUmdKeyPair *out);
 #endif
+
+/* these return nothing in the modules that define them (ata, gpio, umd); an implicit int return
+   would keep $v0 busy behind the calls and change the register choice of the callers */
+void sceAtaAhbSetAtaBlock();
+void sceAtaClearDriveStat();
+void sceAtaSetDriveStat();
+void sceAtaSetIntrFlag();
+void sceAta_driver_4222D6F3();
+void sceAta_driver_4D225674();
+void sceAta_driver_638EEA14();
+void sceGpioPortClear();
+void sceGpioPortSet();
+void sceUmdClearDriveStatus();
+void sceUmdSetDriveStatus();
+void sceUmdSetErrorStatus();
+void sceUmdUnRegisterActivateCallBack();
+void sceUmdUnRegisterActivateDVDCallBack();
 
 /* DMA lists of the first two SPK commands */
 typedef struct {
