@@ -243,14 +243,9 @@ extern "C" s32 func_000509B4(struct Self509B4 *obj) {
     }
     return 0;
 }
-
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_000506B4", func_000509B4);
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_000506B4", func_000509B4);
 #endif
 

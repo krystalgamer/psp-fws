@@ -140,8 +140,27 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00000180);
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002E540);
 #endif
 
+#if FW_VERSION < 201
+// symbol: func_00000300
+extern "C" void scePaf_98A6C193(paf::PhXmList *l, const paf::SurfaceRCPtr<paf::Surface> &tex,
+                     const paf::SurfaceRCPtr<paf::Surface> &tex2, const vec4 &a, const vec4 &b, int x, int y);
+/* -1.0f (a literal placed with the later functions' rodata) */
+extern const float D_0002EE18;
+extern "C" void func_00000300(paf::PhWidget *w);
+#endif
+
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000003E8);
+extern "C" void func_00000300(paf::PhWidget *w) {
+    paf::View *v = paf::View::Find(D_0002E540);
+    if (v != NULL) {
+        paf::PhXmList *l = PHOTO_WIDGET_CAST(paf::PhXmList, w);
+        paf::SurfaceRCPtr<paf::Surface> tex = v->GetTexture("tex_playing");
+        paf::SurfaceRCPtr<paf::Surface> tex2 = v->GetTexture("tex_playing_shadow");
+
+        scePaf_98A6C193(l, tex, tex2, vec4(D_0002EE18, D_0002EE18, D_0002EE18, D_0002EE18),
+                        vec4(D_0002EE18, D_0002EE18, D_0002EE18, D_0002EE18), 60, 30);
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_00023E70);
 #endif
@@ -278,15 +297,6 @@ INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002E518);
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000001BC);
 #endif
 
-#if FW_VERSION < 201
-// symbol: func_00000300
-extern "C" void scePaf_98A6C193(paf::PhXmList *l, const paf::SurfaceRCPtr<paf::Surface> &tex,
-                     const paf::SurfaceRCPtr<paf::Surface> &tex2, const vec4 &a, const vec4 &b, int x, int y);
-/* -1.0f (a literal placed with the later functions' rodata) */
-extern const float D_0002EE18;
-extern "C" void func_00000300(paf::PhWidget *w);
-#endif
-
 #if FW_VERSION == 100
 void func_00000300(paf::PhWidget *w) {
     paf::PhXmList *l = PHOTO_WIDGET_CAST(paf::PhXmList, w);
@@ -299,7 +309,20 @@ void func_00000300(paf::PhWidget *w) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00000458);
+extern "C" void func_00000300(paf::PhWidget *w) {
+    paf::PhXmList *l = PHOTO_WIDGET_CAST(paf::PhXmList, w);
+    if (l != NULL) {
+        l->SetItemType(3, 0xFFFF);
+        paf::View *v = paf::View::Find(D_0002E540);
+        if (v != NULL) {
+            paf::SurfaceRCPtr<paf::Surface> tex = v->GetTexture("tex_playing");
+            paf::SurfaceRCPtr<paf::Surface> tex2 = v->GetTexture("tex_playing_shadow");
+
+            scePaf_98A6C193(l, tex, tex2, vec4(D_0002EE18, D_0002EE18, D_0002EE18, D_0002EE18),
+                            vec4(D_0002EE18, D_0002EE18, D_0002EE18, D_0002EE18), 60, 30);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 250
@@ -313,7 +336,21 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_000004EC);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00000564);
+void func_00000678(s32 widget, PhotoObj *event, void * arg) {
+    if (((u32) (u32)event->unk08 >> 8) & 0x80) {
+        return;
+    }
+    if ((event->unk08 & 0xFF) != 0x1A) {
+        paf::View *v = paf::View::Find(D_0002E540);
+        if (v != NULL) {
+            v->PlaySound(D_00023E70);
+        }
+    }
+    if (D_00031B38 == NULL) {
+        return;
+    }
+    D_00031B38->OnEvent(widget, event, arg);
+}
 #endif
 
 #if FW_VERSION >= 201
@@ -657,11 +694,56 @@ void func_000007B0(s32 widget, PhotoObj *event) {
     }
 }
 #else
+#if FW_VERSION < 201
+void func_000007B0(s32 widget, PhotoObj *event) {
+    paf::View *v;
+    PhotoMode *t;
+
+    if (((u32) (u32)event->unk08 >> 8) & 0x80) {
+        return;
+    }
+    if (D_00031B38 != NULL) {
+        func_0000F680(D_00031B38, 1);
+        if (D_00031B38 != NULL) {
+            delete D_00031B38;
+        }
+        D_00031B38 = NULL;
+    }
+    v = (paf::View *) paf::View::Find(D_0002E540);
+    if (v != NULL) {
+        v->PlaySound(D_0002E570);
+    }
+    t = (PhotoMode *) func_00012DE4();
+    if (t != NULL) {
+        if (D_00031B40 != NULL) {
+            t->cb(3);
+            t->Fade(1, 1, 0.5f);
+        } else {
+            t->cb(2);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000007B0);
+#endif
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000007CC);
+void func_00000890(s32 widget, PhotoObj *event, void * arg) {
+    if (((u32) (u32)event->unk08 >> 8) & 0x80) {
+        return;
+    }
+    if ((event->unk08 & 0xFF) != 0x1A) {
+        paf::View *v = paf::View::Find(D_0002E540);
+        if (v != NULL) {
+            v->PlaySound(D_00023E70);
+        }
+    }
+    if (D_00031B3C == NULL) {
+        return;
+    }
+    D_00031B3C->OnEvent(widget, event, arg);
+}
 #else
 void func_00000890(s32 widget, PhotoObj *event, void * arg) {
     if ((((u32) (u32)event->unk08 >> 8) & 0x80) || (D_00031B3C == NULL)) {
@@ -1961,7 +2043,7 @@ struct PhV94 {
 };
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern "C" void func_00002B98(PhV94 *arg0) {
     vec4 v0;
     arg0->v94(0x12, v0);
@@ -1974,15 +2056,27 @@ extern "C" void func_00002B98(PhV94 *arg0) {
     if (w1 != 0 && w2 != 0 && w3 != 0 && w4 != 0) {
         vec4 *p1 = (vec4 *) ((u8 *) w1 + 0x320);
         vec4 s1 = *p1;
+#if FW_VERSION < 150
         float w = 237.0f - (v0.x + 4.0f);
+#else
+        float w = 201.0f - (v0.x + 4.0f);
+#endif
         w1->SetSize(vec4(w, s1.y, s1.z, 1.0f));
 
         vec4 *p2 = (vec4 *) ((u8 *) w2 + 0x320);
         vec4 s2 = *p2;
+#if FW_VERSION < 150
         w2->SetSize(vec4(w + 10.0f, s2.y, s2.z, 1.0f));
+#else
+        w2->SetSize(vec4(w + 5.0f, s2.y, s2.z, 1.0f));
+#endif
 
         vec4 pos = w3->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+#if FW_VERSION < 150
         float x = 40.0f - (v0.x + 4.0f);
+#else
+        float x = 0.0f - (v0.x + 4.0f);
+#endif
         w3->SetPos(vec4(x, pos.y, pos.z, 1.0f));
         w4->SetPos(vec4(x + 8.0f, pos.y - 3.0f, pos.z, 1.0f));
     }
@@ -2130,7 +2224,31 @@ void func_000033B4(paf::View *v) {
     vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
 }
 #else
+#if FW_VERSION < 201
+void func_000033B4(paf::View *v) {
+    bool b;
+
+    D_00031B30 = v;
+    paf::View *host = (paf::View *) paf::View::Find(D_0002E540);
+    if (host != NULL) {
+        PhHostIface *i = (PhHostIface *) host->GetInterface(1);
+        if (i != NULL) {
+            i->Attach((paf::View *) D_00031B30);
+            i->Show((paf::View *) D_00031B30);
+        }
+    }
+    D_00031B30->unkA8 = 0;
+    D_00031B30->SetEventHandler((const paf::EventFunctionEntry *) D_00025180);
+    D_00031B30->SetInterface(1, D_0002516C);
+    sceVshCommonUtil_741C9BE1(1, &b, 1);
+    D_000246FC = b;
+    func_0000FF48();
+    vsh::SetButtonNavigationString_Enter(vsh::GetString_Enter((Locale) -1));
+    vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1));
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_000033B4);
+#endif
 #endif
 
 #if FW_VERSION >= 280
@@ -2235,21 +2353,11 @@ INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002F240);
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002F238);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 namespace paf { void Sleep(int ms); }
 
 void func_00003720(void) {
-    while (D_00031B84 != NULL) {
-        paf::Sleep(100);
-    }
-}
-#endif
-
-#if FW_VERSION == 152
-namespace paf { void Sleep(int ms); }
-
-void func_00003720(void) {
-    while (D_00026908 != NULL) {
+    while (D_000248E8 != NULL) {
         paf::Sleep(100);
     }
 }
@@ -2760,7 +2868,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00005834);
 
 #if FW_VERSION >= 280
 void func_00005870(void) {
-    struct Unk_D_00031B84 *temp_s0;
+    PhotoTask *temp_s0;
 
     if ((D_00031B84 == NULL) || (D_00031B84->unk50 == 0)) {
         func_0000608C((s32) D_00031B84);
@@ -2772,7 +2880,7 @@ void func_00005870(void) {
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
 void func_00005870(void) {
-    struct Unk_D_00031B84 *temp_s0;
+    PhotoTask *temp_s0;
 
     if ((D_00031B84 == NULL) || (D_00031B84->unk4C == 0)) {
         func_0000608C((s32) D_00031B84);

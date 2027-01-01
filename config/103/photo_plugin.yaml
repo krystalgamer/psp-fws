@@ -88,7 +88,7 @@ segments:
       - [0x2475C, .rodata, photo_plugin_017178]
       - [0x25698, .rodata, photo_plugin_00FC54]
       - [0x25750, .rodata, photo_plugin_01359C]
-      - [0x25F88, .rodata, photo_plugin_016DB4]
+      - [0x25F68, .rodata, photo_plugin_016DB4]
       - [0x25FF0, .rodata, photo_plugin_02BC40]
       - [0x2604C, .rodata, photo_plugin_01B53C]
       - [0x26090, .rodata, photo_plugin_01C544]

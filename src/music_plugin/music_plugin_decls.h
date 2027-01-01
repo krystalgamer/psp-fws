@@ -292,6 +292,7 @@ public:
 class PhXmList : public PhWidget {
 public:
     static const char *WidgetType();
+    void AnimIconMove(int, vec4 const &, float, float);
     void AnimIconPlay(int, float);
     void AnimIconStop(int);
     void DeleteItem(int, float);

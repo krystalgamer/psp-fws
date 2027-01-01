@@ -913,7 +913,6 @@ extern "C" s32 func_0001AB24(Reader1AB24 *reader, const u16 *name) {
 }
 #endif
 
-
 #if FW_VERSION < 201
 s32 func_0001A1FC(MusicMainObj *arg0, MusicMainObj *arg1) {
     s32 var_v1;
@@ -1242,7 +1241,6 @@ u32 func_0001AA60(MusicMainObj *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-
 extern "C" u32 func_0001B44C(MusicMainObj *arg0) {
     return arg0->unk80 != 0;
 }

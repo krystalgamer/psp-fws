@@ -56,7 +56,6 @@ struct Obj_4FD94 {
 };
 #endif
 
-
 #if FW_VERSION < 201
 void Obj_4FD94::Method_4FD94() {
     s32 prev = 2;
@@ -417,7 +416,6 @@ extern "C" s32 func_0005031C(struct Self5031C *obj) {
     }
     return 0;
 }
-
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

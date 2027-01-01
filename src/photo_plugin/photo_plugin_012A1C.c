@@ -192,8 +192,6 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_012A1C", D_0002FE38);
 #if FW_VERSION >= 280
 INCLUDE_RODATA("nonmatchings/photo_plugin_012A1C", D_0002FE68);
 
-
-
 INCLUDE_RODATA("nonmatchings/photo_plugin_012A1C", D_00030740);
 #endif
 
@@ -201,8 +199,6 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_012A1C", D_00030740);
 INCLUDE_RODATA("nonmatchings/photo_plugin_012A1C", D_0002FE50);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_012A1C", D_0002FE68);
-
-
 #endif
 
 #if FW_VERSION >= 201

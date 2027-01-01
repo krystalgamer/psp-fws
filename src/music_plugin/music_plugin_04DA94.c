@@ -424,7 +424,6 @@ extern "C" s32 func_0004E628(char *a0, s32 a1) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-
 INCLUDE_RODATA("nonmatchings/music_plugin_04DA94", D_00060968);
 #endif
 

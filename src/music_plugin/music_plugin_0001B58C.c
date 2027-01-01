@@ -67,41 +67,28 @@ extern "C" s32 func_0001BA54(void *);
 #endif
 
 #if FW_VERSION < 152
+/* the directory name of the path in buf, cut off there (NULL: not a path of this kind, or an empty name) */
 extern "C" char *func_0001B780(Class_0005CFA0 *arg0) {
-    char *r;
     if (func_0001BA54(arg0) == 0) {
-        r = 0;
-        goto done;
+        return 0;
     }
     sce_paf_private_strcpy(arg0->unk408, (char *)arg0->buf);
-    {
-        s8 *p = sce_paf_private_strrchr((s32)arg0->unk408, 0x2F);
-        if (p == 0) {
-            r = 0;
-            goto done;
-        }
-        *p = 0;
-        s8 *q = sce_paf_private_strrchr((s32)arg0->unk408, 0x2F);
-        if (q == 0) {
-            goto last;
-        }
-        q++;
-        s32 c = *q;
-        r = (char *)q;
-        if (c == 0) {
-            r = 0;
-        }
+    s8 *p = sce_paf_private_strrchr((s32)arg0->unk408, 0x2F);
+    if (p == 0) {
+        return 0;
     }
-done:
-    return r;
-last:
-    r = arg0->unk408;
-    goto done;
+    *p = 0;
+    s8 *q = sce_paf_private_strrchr((s32)arg0->unk408, 0x2F);
+    if (q == 0) {
+        return arg0->unk408;
+    }
+    q++;
+    return *q != 0 ? (char *) q : 0;
 }
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0001B58C", func_0001BD54);
+INCLUDE_ASM("nonmatchings/music_plugin_0001B58C", func_0001B780);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
