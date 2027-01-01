@@ -686,11 +686,7 @@ s32 SuTable10::Method_8FEC(s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_utility_100_886C", func_00009010);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 SuTable10::Load(s32 first, s32 max, s32 (*isCanceled)(s32), s32 job) {
     s32 n;
     s32 ret;
@@ -699,7 +695,11 @@ s32 SuTable10::Load(s32 first, s32 max, s32 (*isCanceled)(s32), s32 job) {
         delete[] this->buf;
         this->buf = 0;
     }
+#if FW_VERSION == 152
+    n = this->count > max ? max : this->count;
+#else
     n = max > this->count ? this->count : max;
+#endif
     buf = new SuEntry34[n];
     this->buf = buf;
     ret = -100;

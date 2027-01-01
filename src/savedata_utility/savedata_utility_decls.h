@@ -3444,7 +3444,7 @@ void func_00012504(SuUtilFlag51_250 *arg0, s8 arg1);
 s32 func_000125A0(SuRdr *p, void *buf, s32 unused2, s32 unused3);
 void func_000126C0(void *arg0, s32 arg1);
 struct SdMgr12714;
-void func_00012714(struct SdMgr12714 *mgr, s32 job, s32 state);
+void func_00012714(struct SdMgr12714 *mgr, void *job, s32 state);
 s32 func_000127D8(SuRdr *arg0);
 s32 func_00012848(s32, s32, s32, s32, s32);
 void func_00012928(struct Unk_func_00012928_0 *arg0);

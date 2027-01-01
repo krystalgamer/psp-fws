@@ -1750,7 +1750,7 @@ s32 func_00006E18(SdPreviewLoader *o) {
     r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (M2C_UNK *) func_0000B580, o, -1, -1, (M2C_UNK *) func_00006DFC);
     func_000126C0((void *) r, o->jobId);
-    func_00012714((struct SdMgr12714 *)o->owner->jobMgr, o->jobId, 3);
+    func_00012714((struct SdMgr12714 *)o->owner->jobMgr, (void *) o->jobId, 3);
     return 1;
 }
 #endif
@@ -2645,7 +2645,7 @@ void func_00007E0C(s32 a, SuListPage *self, s32 job, s32 flag) {
     s32 idx;
     void *obj;
     Class_00025348 *c;
-    func_00012714((struct SdMgr12714 *)self->ctx->jobMgr, job, 3);
+    func_00012714((struct SdMgr12714 *)self->ctx->jobMgr, (void *) job, 3);
     q = (SuPageCtx *)(self->ctx);
     if (q->unk51 != 0) {
         return;
