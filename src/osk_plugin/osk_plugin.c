@@ -2584,22 +2584,6 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C110);
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C118);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000DD88);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000DDC8);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C128);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C170);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C188);
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C010);
 
@@ -2747,7 +2731,192 @@ static inline void ShowWidget(const char *name, bool show) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern const char D_0000C03C[];
+extern const char D_0000C118[];
+extern const char D_0000C050[];
+extern const char D_0000C110[];
+extern const char D_0000C100[];
+extern const char D_0000C0F4[];
+extern const char D_0000C0E4[];
+extern const char D_0000C0D8[];
+extern const char D_0000C0CC[];
+extern const char D_0000C0B8[];
+extern const char D_0000C070[];
+extern const char D_0000C0AC[];
+extern const char D_0000C07C[];
+extern const char D_0000C064[];
+extern const char D_0000DC64[];
+extern const char D_0000DC84[];
+extern const char D_0000DC90[];
+extern const char D_0000DCE4[];
+extern const char D_0000DCC0[];
+extern const char D_0000DCC8[];
+extern const char D_0000DCD4[];
+extern const char D_0000DD08[];
+extern "C" void func_00001A0C(void);
+extern "C" void func_00001D68(void);
+extern "C" void func_00005114(void *arg, s32 page, s32 a, s32 b, s32 c, s32 d);
+
+static inline void HideKey(const char *name) {
+    paf::PhWidget *w = D_0000F140->FindWidget(name);
+    if (w != 0) {
+        w->unk1FE = 0;
+        w->unk1FF = 0;
+        w->UpdateCameras();
+    }
+}
+
+static inline void ShowKey(const char *name) {
+    paf::PhWidget *w = D_0000F140->FindWidget(name);
+    if (w != 0) {
+        w->ShowFade(100.0f, true, 0);
+    }
+}
+
+/* shows the keys for the language and the current input page */
+extern "C" void func_000014CC(s32 page) {
+    func_00001A0C();
+    func_00001D68();
+    s32 changed = 1, a = 1, b = 1, c = 1;     /* the same code as in func_00005114, every condition true */
+    paf::PhWidget *w;
+    ShowKey((const char *) D_0000C03C);
+    if (D_00015FB4 == 0) {
+        w = D_0000F140->FindWidget((const char *) D_0000C118);
+    } else if (D_00015FB4 == 1) {
+        w = D_0000F140->FindWidget((const char *) D_0000C050);
+    } else if (D_00015FB4 == 2) {
+        w = D_0000F140->FindWidget((const char *) D_0000C110);
+    } else if (D_00015FB4 == 3) {
+        w = D_0000F140->FindWidget((const char *) D_0000C100);
+    } else if (D_00015FB4 == 4) {
+        w = D_0000F140->FindWidget((const char *) D_0000C0F4);
+    } else if (D_00015FB4 == 5) {
+        w = D_0000F140->FindWidget((const char *) D_0000C0E4);
+    } else if (D_00015FB4 == 6) {
+        w = D_0000F140->FindWidget((const char *) D_0000C0D8);
+    } else if (D_00015FB4 == 7) {
+        w = D_0000F140->FindWidget((const char *) D_0000C0CC);
+    } else if (D_00015FB4 == 8) {
+        w = D_0000F140->FindWidget((const char *) D_0000C0B8);
+    } else {
+        w = D_0000F140->FindWidget((const char *) D_0000C050);
+    }
+    if (w != 0) {
+        w->ShowFade(100.0f, true, 0);
+    }
+    ShowKey((const char *) D_0000C064);
+    if (D_0000F291 != 0) {
+        ShowKey((const char *) D_0000C070);
+    } else {
+        ShowKey((const char *) D_0000C0AC);
+    }
+    switch (D_00015FB0) {
+    case 0:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000C07C);
+            ShowKey((const char *) D_0000C064);
+        }
+        if (a != 0) {
+            ShowKey((const char *) &D_0000C08C);
+        }
+        if (b != 0) {
+            ShowKey((const char *) &D_0000DC54);
+        }
+        break;
+    case 1:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DC64);
+            ShowKey((const char *) D_0000C064);
+        }
+        if (a != 0) {
+            ShowKey((const char *) &D_0000DC74);
+        }
+        if (b != 0) {
+            ShowKey((const char *) &D_0000DC54);
+        }
+        break;
+    case 2:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DC84);
+            ShowKey((const char *) D_0000DC90);
+        }
+        if (a != 0) {
+            if (c != 0) {
+                ShowKey((const char *) &D_0000DC9C);
+                ShowKey((const char *) &D_0000C09C);
+            } else {
+                ShowKey((const char *) &D_0000C170);
+                ShowKey((const char *) &D_0000C09C);
+            }
+        }
+        break;
+    case 3:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DCE4);
+            ShowKey((const char *) D_0000DC90);
+        }
+        if (b != 0) {
+            if (c != 0) {
+                ShowKey((const char *) &D_0000DCF4);
+                ShowKey((const char *) &D_0000DC54);
+            } else {
+                ShowKey((const char *) &D_0000C188);
+                ShowKey((const char *) &D_0000DC54);
+            }
+        }
+        break;
+    case 4:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DCC0);
+            ShowKey((const char *) D_0000DCC8);
+        }
+        if (a != 0) {
+            ShowKey((const char *) &D_0000C09C);
+        }
+        break;
+    case 5:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DCD4);
+            ShowKey((const char *) D_0000DCC8);
+        }
+        if (b != 0) {
+            ShowKey((const char *) &D_0000DC54);
+        }
+        break;
+    case 14:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DD08);
+            ShowKey((const char *) D_0000DC90);
+        }
+        if (a != 0) {
+            if (c != 0) {
+                ShowKey((const char *) &D_0000DC9C);
+                ShowKey((const char *) &D_0000C09C);
+            } else {
+                ShowKey((const char *) &D_0000C170);
+                ShowKey((const char *) &D_0000C09C);
+            }
+        }
+        break;
+    }
+    func_00005114(0, page, 1, 0, 0, 1);
+}
+
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C128);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C170);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C188);
+#elif FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000014CC);
 #endif
 
@@ -5905,19 +6074,7 @@ void func_00003F24(OskWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E608);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E644);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E648);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E684);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_000120FC);
 
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012110);
@@ -5942,7 +6099,216 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000059C8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00005114);
+/* switches the keyboard to an input page: hides the keys of the old page, shows those of the new one and its status icons
+   (a: the full-width one, b: the half-width one, c: small letters off) */
+extern "C" void func_00005114(void *arg, s32 page, s32 a, s32 b, s32 c, s32 d) {
+    s32 changed = 0;
+    paf::PhWidget *w;
+    if (D_00015FB0 != page) {
+        changed = 1;
+        func_00002120();
+        if (D_00015FB4 == 0) {
+            w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) D_0000C118);
+        } else if (D_00015FB4 == 1) {
+            w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) D_0000C050);
+        } else if (D_00015FB4 == 2) {
+            w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) D_0000C110);
+        } else if (D_00015FB4 == 3) {
+            w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) D_0000C100);
+        } else if (D_00015FB4 == 4) {
+            w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) D_0000C0F4);
+        } else if (D_00015FB4 == 5) {
+            w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) D_0000C0E4);
+        } else if (D_00015FB4 == 6) {
+            w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) D_0000C0D8);
+        } else if (D_00015FB4 == 7) {
+            w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) D_0000C0CC);
+        } else if (D_00015FB4 == 8) {
+            w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) D_0000C0B8);
+        } else {
+            w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) D_0000C050);
+        }
+        if (w != 0) {
+            w->unk1FE = 0;
+            w->unk1FF = 0;
+            w->UpdateCameras();
+        }
+        if (D_0000F291 != 0) {
+            HideKey((const char *) D_0000C070);
+        } else {
+            HideKey((const char *) D_0000C0AC);
+        }
+        switch (D_00015FB0) {
+        case 0:
+            HideKey((const char *) D_0000C07C);
+        hide_c064:
+            HideKey((const char *) D_0000C064);
+            break;
+        case 1:
+            HideKey((const char *) D_0000DC64);
+            goto hide_c064;
+        case 2:
+            HideKey((const char *) D_0000DC84);
+        hide_dc90:
+            HideKey((const char *) D_0000DC90);
+            break;
+        case 3:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+            HideKey((const char *) D_0000DCE4);
+            goto hide_dc90;
+        case 4:
+            HideKey((const char *) D_0000DCC0);
+        hide_dcc8:
+            HideKey((const char *) D_0000DCC8);
+            break;
+        case 5:
+            HideKey((const char *) D_0000DCD4);
+            goto hide_dcc8;
+        case 14:
+            HideKey((const char *) D_0000DD08);
+            goto hide_dc90;
+        }
+    }
+    func_00001D68();
+    D_00015FB0 = page;
+    if (D_0000F290 == 0) {
+        func_000035EC(D_0000F140->FindWidget(D_00015F90));
+    }
+    if (D_00015FB4 == 0) {
+        ShowKey((const char *) D_0000C118);
+    } else if (D_00015FB4 == 1) {
+        ShowKey((const char *) D_0000C050);
+    } else if (D_00015FB4 == 2) {
+        ShowKey((const char *) D_0000C110);
+    } else if (D_00015FB4 == 3) {
+        ShowKey((const char *) D_0000C100);
+    } else if (D_00015FB4 == 4) {
+        ShowKey((const char *) D_0000C0F4);
+    } else if (D_00015FB4 == 5) {
+        ShowKey((const char *) D_0000C0E4);
+    } else if (D_00015FB4 == 6) {
+        ShowKey((const char *) D_0000C0D8);
+    } else if (D_00015FB4 == 7) {
+        ShowKey((const char *) D_0000C0CC);
+    } else if (D_00015FB4 == 8) {
+        ShowKey((const char *) D_0000C0B8);
+    } else {
+        ShowKey((const char *) D_0000C050);
+    }
+    if (D_0000F291 != 0) {
+        ShowKey((const char *) D_0000C070);
+    } else {
+        ShowKey((const char *) D_0000C0AC);
+    }
+    switch (D_00015FB0) {
+    case 0:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000C07C);
+            ShowKey((const char *) D_0000C064);
+        }
+        if (a != 0) {
+            ShowKey((const char *) &D_0000C08C);
+        }
+        if (b != 0) {
+            ShowKey((const char *) &D_0000DC54);
+        }
+        break;
+    case 1:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DC64);
+            ShowKey((const char *) D_0000C064);
+        }
+        if (a != 0) {
+            ShowKey((const char *) &D_0000DC74);
+        }
+        if (b != 0) {
+            ShowKey((const char *) &D_0000DC54);
+        }
+        break;
+    case 2:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DC84);
+            ShowKey((const char *) D_0000DC90);
+        }
+        if (a != 0) {
+            if (c != 0) {
+                ShowKey((const char *) &D_0000DC9C);
+                ShowKey((const char *) &D_0000C09C);
+            } else {
+                ShowKey((const char *) &D_0000C170);
+                ShowKey((const char *) &D_0000C09C);
+            }
+        }
+        break;
+    case 3:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DCE4);
+            ShowKey((const char *) D_0000DC90);
+        }
+        if (b != 0) {
+            if (c != 0) {
+                ShowKey((const char *) &D_0000DCF4);
+                ShowKey((const char *) &D_0000DC54);
+            } else {
+                ShowKey((const char *) &D_0000C188);
+                ShowKey((const char *) &D_0000DC54);
+            }
+        }
+        break;
+    case 4:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DCC0);
+            ShowKey((const char *) D_0000DCC8);
+        }
+        if (a != 0) {
+            ShowKey((const char *) &D_0000C09C);
+        }
+        break;
+    case 5:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DCD4);
+            ShowKey((const char *) D_0000DCC8);
+        }
+        if (b != 0) {
+            ShowKey((const char *) &D_0000DC54);
+        }
+        break;
+    case 14:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DD08);
+            ShowKey((const char *) D_0000DC90);
+        }
+        if (b != 0) {
+            if (c != 0) {
+                ShowKey((const char *) &D_0000DCF4);
+                ShowKey((const char *) &D_0000DC54);
+            } else {
+                ShowKey((const char *) &D_0000C188);
+                ShowKey((const char *) &D_0000DC54);
+            }
+        }
+        break;
+    }
+}
+
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_000120FC);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012110);
 #endif
 
 #if FW_VERSION < 150
