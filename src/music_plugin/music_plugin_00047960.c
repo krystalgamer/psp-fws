@@ -244,8 +244,8 @@ extern "C" s32 func_00047C28(Oma47C28 *obj) {
             obj->unk8064 = 0x96B2;
             return obj->unk8064;
         }
-        obj->unk803C = (u32)func_0001E0C8((u8 *)(p + 4));
-        s32 codec = func_0001E000((u8 *)(p + 0x20));
+        obj->unk803C = (u32)func_0001E0C8(p + 4);
+        s32 codec = func_0001E000(p + 0x20);
         u32 dataSize = (u32)func_000562E8((MusicIoBuf8000 *)obj->base4) - obj->unk803C - obj->unk8038;
         switch (codec) {
         case 0x4002900:
@@ -303,7 +303,114 @@ extern "C" s32 func_00047C28(Oma47C28 *obj) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00047C28);
+extern "C" s32 func_00047C28(Oma47C28 *obj) {
+    if (!func_000562D0((MusicIoBuf8000 *)obj->base4)) {
+        return (s32)0x80041005;
+    }
+    if (obj->unk8064 < 0) {
+        return obj->unk8064;
+    }
+    switch (obj->unk8040) {
+    case 0xF0000000U: {
+        obj->unk8040 = 0xF0000002U;
+        s32 status;
+        u8 *p = func_000564A0(obj->base4, 0, 3, 0, &status);
+        if (status != 0x1000) {
+            obj->unk8064 = func_00047784(obj, status);
+            return obj->unk8064;
+        }
+        u32 magic = (u32)func_0001E064((u8 *)p);
+        if (magic == 0x656133 || magic == 0x494433) {
+            u8 *ver = func_000564A0(obj->base4, 3, 2, 0, &status);
+            if (status != 0x1000) {
+                obj->unk8064 = func_00047784(obj, status);
+                return obj->unk8064;
+            }
+            if (func_0001E0C8((u8 *)ver) != 0x300) {
+                obj->unk8064 = 0x96B2;
+                return obj->unk8064;
+            }
+            p = func_000564A0(obj->base4, 6, 4, 0, &status);
+            if (status != 0x1000) {
+                obj->unk8064 = func_00047784(obj, status);
+                return obj->unk8064;
+            }
+            obj->unk8038 = (u32)func_0004AFCC(p);
+            u32 rem = obj->unk8038 & 0xF;
+            if (rem != 0) {
+                obj->unk8038 = (obj->unk8038 - rem) + 0x10;
+            }
+            if (obj->unk8038 != 0) {
+                obj->unk8064 = func_00048124(obj);
+                if (obj->unk8064 < 0) {
+                    return obj->unk8064;
+                }
+            }
+        } else if (magic != 0x454133) {
+            obj->unk8064 = 0x96B2;
+            return obj->unk8064;
+        }
+        p = func_000564A0(obj->base4, obj->unk8038, 0x24, 0, &status);
+        if (status != 0x1000) {
+            obj->unk8064 = func_00047784(obj, status);
+            return obj->unk8064;
+        }
+        obj->unk803C = (u32)func_0001E0C8(p + 4);
+        s32 codec = func_0001E000(p + 0x20);
+        u32 dataSize = (u32)func_000562E8((MusicIoBuf8000 *)obj->base4) - obj->unk803C - obj->unk8038;
+        switch (codec) {
+        case 0x4002900:
+            obj->unk8044 = 44100;
+            obj->unk8048 = 0x1000;
+            obj->unk8050 = 0x400;
+            obj->unk8054 = dataSize / obj->unk8048;
+            obj->unk804C = (u32)(((u64)((s64)(s32)dataSize * 1000)) / (obj->unk8044 * 4));
+            obj->unk8060 = ((f32)obj->unk8050 * 1000.0f) / (f32)obj->unk8044;
+            break;
+        case 0x10028B9:
+            obj->unk8044 = 44100;
+            obj->unk8048 = 0x5D0;
+            obj->unk8050 = 0x800;
+            obj->unk8054 = dataSize / obj->unk8048;
+            obj->unk804C = (u32)(((u64)(obj->unk8054 * obj->unk8050) * 1000) / obj->unk8044);
+            obj->unk8060 = ((f32)obj->unk8050 * 1000.0f) / (f32)obj->unk8044;
+            sce_paf_private_memcpy(obj->unk805C, p + 0x22, 2);
+            break;
+        case 0x100282E:
+            obj->unk8044 = 44100;
+            obj->unk8048 = 0x178;
+            obj->unk8050 = 0x800;
+            obj->unk8054 = dataSize / obj->unk8048;
+            obj->unk804C = (u32)(((u64)(obj->unk8054 * obj->unk8050) * 1000) / obj->unk8044);
+            obj->unk8060 = ((f32)obj->unk8050 * 1000.0f) / (f32)obj->unk8044;
+            sce_paf_private_memcpy(obj->unk805C, p + 0x22, 2);
+            break;
+        case 0x0002030:
+            obj->unk8044 = 44100;
+            obj->unk8048 = 0x180;
+            obj->unk8050 = 0x400;
+            obj->unk8054 = dataSize / obj->unk8048;
+            obj->unk804C = (u32)(((u64)(obj->unk8054 * obj->unk8050) * 1000) / obj->unk8044);
+            obj->unk8060 = ((f32)obj->unk8050 * 1000.0f) / (f32)obj->unk8044;
+            break;
+        case 0x4002901:
+        default:
+            obj->unk8040 = 0xF0000001U;
+            obj->unk8064 = 0x96B2;
+            return obj->unk8064;
+        }
+        obj->unk8040 = (u32)codec;
+        obj->unk8068 = 0;
+        return obj->unk8064;
+    }
+    case 0xF0000001U:
+        return 0x96B2;
+    case 0xF0000002U:
+        return 0x96B2;
+    default:
+        return 0;
+    }
+}
 #endif
 
 #if FW_VERSION < 201

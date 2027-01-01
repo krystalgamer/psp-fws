@@ -535,33 +535,7 @@ extern "C" s32 func_00013D08(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 152
-extern "C" s32 func_000154B8(s32);
-
-extern "C" s32 func_00013EA0(s32 item) {
-    if (item == 0) {
-        return 3;
-    }
-    return func_000154B8(func_00017BA8(D_00061FB4, item));
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000154B8);
-#endif
-
-#if FW_VERSION == 150
-extern "C" s32 func_000154B8(s32);
-
-extern "C" s32 func_00013EA0(s32 item) {
-    if (item == 0) {
-        return 3;
-    }
-    return func_000154B8(func_00017BA8(D_00061FB4, item));
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000154B8);
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_000154B8(s32);
 
 extern "C" s32 func_00013EA0(s32 item) {

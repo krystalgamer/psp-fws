@@ -266,13 +266,7 @@ s32 Obj1BE08::Method_1BD04() {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C4A8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C518);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C4A8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C518);

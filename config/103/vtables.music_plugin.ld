@@ -252,6 +252,7 @@ func_00036448 = _ZN14Class_0005E7989FindEntryEi;
 func_00036598 = _ZN14Class_0005E7989GetStringEiPci;
 _ZN14Class_0005E7184ReadEi = func_00035B4C;
 __divdi3 = func_00058090;
+__udivdi3 = func_00058090;
 _ZN14Class_0005E7184OpenEPKc = func_00035A8C;
 _ZN14Class_0005E7C84LoadEv = func_0003676C;
 _ZN14Class_0005E7185CloseEv = func_00035B00;

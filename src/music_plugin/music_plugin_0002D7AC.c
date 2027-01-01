@@ -2286,15 +2286,7 @@ extern "C" s32 func_00030B04(void) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00030D10);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00030D10);
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00030D10);
 #endif
 
@@ -2870,11 +2862,7 @@ extern "C" void *func_00031C94(s32 *arg0, s32 arg1) {
 extern "C" void func_00031E7C(s32 *, s32, s32, s32);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00031D20);
-#endif
-
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 void *Obj31D20::Method_31D20(s32 a1) {
     s32 t = this->f64;
     if (t == 0) return 0;
@@ -2892,10 +2880,9 @@ void *Obj31D20::Method_31D20(s32 a1) {
     case 0x10028FF:
     case 0x4002900: {
         void *p = 0;
+        s32 rate = 0xAC44;
         if (a1 == 1) {
-            p = ::operator new(0x18);
-            typedef void (*Ctor31E7CFn)(void *, s64);
-            ((Ctor31E7CFn)func_00031E7C)(p, 0xAC44LL);
+            p = new Class_0005E528_b2(rate);
         }
         return p;
     }

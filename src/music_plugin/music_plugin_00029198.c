@@ -27,6 +27,7 @@ s32 func_00024FAC(void) {
 #if FW_VERSION < 201
 extern "C" s32 sce_paf_private_toupper(s32);
 extern "C" s32 sce_paf_private_look_ctype_table(s32);
+extern "C" s32 func_00024FD0(const char *s);
 #endif
 
 #if FW_VERSION < 152
@@ -104,8 +105,7 @@ extern "C" s32 func_000250E4(s32 dir, char *out) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 152
 extern "C" s32 func_000250E4(s32 dir, char *out) {
     char buf[0x80];
     MsfDirent ent;
@@ -119,25 +119,10 @@ extern "C" s32 func_000250E4(s32 dir, char *out) {
     }
     return ret;
 }
-#else
-#if FW_VERSION == 150
-extern "C" s32 func_000250E4(s32 dir, char *out) {
-    char buf[0x80];
-    MsfDirent ent;
-    s32 ret;
-    ent.priv = 0;
-    while ((ret = sceIoDread(dir, &ent)) > 0) {
-        if (func_00024FD0(ent.name) != 0) {
-            sce_paf_private_sprintf(out, "%s/%s", GetMsfDir(buf), ent.name);
-            break;
-        }
-    }
-    return ret;
-}
-#else
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000250E4);
-#endif
-#endif
 #endif
 
 #if FW_VERSION < 201

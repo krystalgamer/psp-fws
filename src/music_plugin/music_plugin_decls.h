@@ -292,6 +292,7 @@ public:
 class PhXmList : public PhWidget {
 public:
     static const char *WidgetType();
+    void AnimIconMove(int, vec4 const &, float, float);
     void AnimIconPlay(int, float);
     void AnimIconStop(int);
     void DeleteItem(int, float);
@@ -7207,7 +7208,11 @@ extern "C" void func_00011290(s32 arg0);
 extern "C" void func_000113E8(s32 arg0);
 extern "C" s32 func_00011CF4(s32 arg0);
 extern "C" s32 func_00003E74(s32 arg0);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" void func_00007B24(paf::PhWidget *w, s32 arg1, void *arg2);
+#else
 extern "C" void func_00007B24(s32 arg0);
+#endif
 extern "C" void func_00004B6C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2);
 struct WgtVirtE1A8;
 extern "C" void func_0000E1A8(void *arg0, struct WgtVirtE1A8 *arg1);
