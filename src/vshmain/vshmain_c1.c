@@ -6162,7 +6162,24 @@ extern "C" Str_0000F020 func_0000B0F0(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000B158);
+/* the title of the disc item of a bar column (the parameter becomes the kind of the item) */
+extern "C" Str_0000F020 func_0000B158(s32 column) {
+    switch (column) {
+    case 2:
+        column = VM_UMD_MUSIC;
+        break;
+    case 4:
+        column = VM_UMD_GAME;
+        break;
+    case 3:
+        column = VM_UMD_VIDEO;
+        break;
+    default:
+        column = -0x3F2;
+        break;
+    }
+    return func_00011B04(D_0003089C, column);
+}
 
 void func_0000B1BC(bool on) {
     if (!on) {
