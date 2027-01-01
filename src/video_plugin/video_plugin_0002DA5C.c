@@ -1842,7 +1842,11 @@ public:
 /* a picture made of two textures, drawn in strips of 128 pixels */
 class VidStripPrim : public paf::PhSPrim {
 public:
-    struct Vtx { f32 u, v, x, y, z; } vtx[16];          /* 0xB4; ten for tex, the rest for tex1 */
+    struct Vtx {
+        f32 u, v, x, y, z;
+        void SetU(f32 a) { u = a; }
+        void SetV(f32 a) { v = a; }
+    } vtx[16];                  /* 0xB4; ten for tex, the rest for tex1 */
     s32 n0;                     /* 0x1F4 */
     s32 n1;
     paf::SurfaceRCPtr<paf::Surface> tex1;       /* 0x1FC */
@@ -1969,9 +1973,17 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000310E4);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031BF8);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031D44);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031E28);
+VidStripPrim::VidStripPrim(paf::PhSRender &render)
+    : paf::PhSPrim(render), n0(0), n1(0), tex1(0), uv0(0.0f, 0.0f, 1.0f, 1.0f), uv1(0.0f, 0.0f, 1.0f, 1.0f) {
+    for (s32 i = 0; i < 16; i++) {
+        vtx[i].y = (i & 1) ? -0.5f : 0.5f;
+        vtx[i].z = 0.0f;
+        vtx[i].SetU(0.0f);
+        vtx[i].x = 0.0f;
+        vtx[i].SetV((i & 1) ? 1.0f : 0.0f);
+    }
+    vtx[0].x = vtx[1].x = -0.5f;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031F0C);
 
