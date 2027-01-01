@@ -1359,7 +1359,19 @@ void func_00012010(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_0001418C);
+extern "C" void func_0001418C(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
+    vec4 size;
+    w->vfunc94(0x12, size.x);
+    paf::PhWidget *text = D_000308BC->FindWidget(D_0002B250);
+    if (text != 0) {
+        float x = 470.0f - size.x - 20.0f;
+        if (x < 0.0f) {
+            x = 0.0f;
+        }
+        text->vfunc58(vec4(x, size.y, 1.0f, 1.0f));
+        text->KillTimerCB(0x1000004);
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1599,7 +1611,16 @@ void func_000121C4(void) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_000121C4);
+extern "C" s32 D_0001DF38;
+extern "C" void func_000121C4(void) {
+    if (++D_0001DF38 == 1) {
+        D_0001AA08 = 0;
+        D_0001DF78->ShowFade(100.0f, 1, 0);
+        D_0001DF78->SetInterval(100, 66.666603f, func_0001EE94, 0);
+        func_0001EE94(D_0001DF78, 0, 0, 0);
+        D_0001DF7C->ShowFade(100.0f, 1, 0);
+    }
+}
 #endif
 
 #if FW_VERSION == 103
@@ -1631,7 +1652,14 @@ void func_000122A4(void) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_000122A4);
+extern "C" s32 D_0001DF38;
+extern "C" void func_000122A4(void) {
+    if (--D_0001DF38 == 0) {
+        D_0001DF78->HideFade(100.0f, 1, 0);
+        D_0001DF7C->HideFade(100.0f, 1, 0);
+        D_0001DF78->KillTimerCB(100);
+    }
+}
 #endif
 
 #if FW_VERSION == 103
@@ -2084,7 +2112,17 @@ void func_00017F64(s32 arg0) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_0001523C);
+/* show or hide a digit pair */
+extern "C" void func_0001523C(bool on) {
+    if (on) {
+        SetCameraFlags(D_0001DF70, true);
+        SetCameraFlags(D_0001DF74, true);
+    } else {
+        SetCameraFlags(D_0001DF70, false);
+        SetCameraFlags(D_0001DF74, false);
+    }
+    func_0001296C();
+}
 #endif
 
 #if FW_VERSION == 103
@@ -2104,7 +2142,17 @@ extern "C" void func_0001523C(u8 on) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_000152D0);
+/* show or hide a digit pair */
+extern "C" void func_000152D0(bool on) {
+    if (on) {
+        SetCameraFlags(D_0001DF68, true);
+        SetCameraFlags(D_0001DF6C, true);
+    } else {
+        SetCameraFlags(D_0001DF68, false);
+        SetCameraFlags(D_0001DF6C, false);
+    }
+    func_0001296C();
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

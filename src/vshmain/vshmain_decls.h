@@ -1681,6 +1681,16 @@ typedef vsh::ContentInfo VmMainContent;
 #endif
 #endif
 
+#ifdef __cplusplus
+/* how many items column `col` of a bar has (-1: no such column) */
+static inline s32 NumItems(paf::PhXmBar *bar, s32 col) {
+    if (col >= 0 && col < bar->numColumns) {
+        return ColAt(bar->columns, col)->unk330;
+    }
+    return -1;
+}
+#endif
+
 #if FW_VERSION < 201
 #ifdef __cplusplus
 /* the VSH main object (constructed by func_00009630; 0x128 bytes in 1.00, 0x178 in 1.02, 0x17C in 1.03,
@@ -3487,6 +3497,10 @@ struct VmPlayIface {
     void *unk0;
     void (*unk4)(void);
     void (*unk8)(void);
+};
+/* interface 1 of the auth plugin */
+struct VmLockIface {
+    void (*open)(s32 kind, void (*done)(s32 result), s32 item);
 };
 struct VmPluginIface {
     void *unk0;

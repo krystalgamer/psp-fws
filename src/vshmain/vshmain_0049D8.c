@@ -373,7 +373,14 @@ void func_00002A34(void) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00002AA0);
+extern "C" s32 D_0001D9A4, D_0001D9A8, D_0001D9AC, D_0001D9B0;
+void func_00002AA0(void) {
+    vsh::PowerLock lock;
+    D_0001D9A4 = func_00002750("flash0:/kd/usbstor.prx", 0);
+    D_0001D9A8 = func_00002750("flash0:/kd/usbstormgr.prx", 0);
+    D_0001D9AC = func_00002750("flash0:/kd/usbstorms.prx", 0);
+    D_0001D9B0 = func_00002750("flash0:/kd/usbstorboot.prx", 0);
+}
 
 extern "C" s32 D_0001D9A4;
 extern "C" s32 D_0001D9A8;
@@ -406,7 +413,19 @@ void func_00002A34(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00002A70);
+/* (names inferred) a fatal error: 1 if `code` is one of the 0x8008xxxx errors, else 2 */
+extern "C" void func_00002A70(u32 code) {
+    s32 state;
+    if (code - 0x80080000 <= 0xFFFF) {
+        state = sceKernelSuspendDispatchThread();
+        D_0001D9B8 = 1;
+        sceKernelResumeDispatchThread(state);
+    } else {
+        state = sceKernelSuspendDispatchThread();
+        D_0001D9B8 = 2;
+        sceKernelResumeDispatchThread(state);
+    }
+}
 
 void func_00002AC8(s32 arg0) {
     s32 temp_a0;
@@ -1568,7 +1587,23 @@ s32 func_00003A3C(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000039D4);
+extern "C" bool D_0001DD60;
+/* power callback: tell the vsh about suspend and resume */
+extern "C" s32 func_000039D4(s32 count, s32 status, void *arg) {
+    sce_paf_private_printf("power callback : 0x%x\n", status);
+    if (status & 0x40000) {
+        sce_paf_private_printf("send resume completed event\n", status);
+        D_0001DD60 = false;
+        PhiPostSystemEvent(0x403, 0, 0);
+    } else if (status & 0x20000) {
+        if (!D_0001DD60) {
+            sce_paf_private_printf("send resume start event\n", status);
+            D_0001DD60 = true;
+            PhiPostSystemEvent(0x402, 0, 0);
+        }
+    }
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001A440);
 
@@ -1595,11 +1630,29 @@ s32 func_00003A3C(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000039D4);
+extern "C" bool D_0001DD60;
+/* power callback: tell the vsh about suspend and resume */
+extern "C" s32 func_000039D4(s32 count, s32 status, void *arg) {
+    sce_paf_private_printf("power callback : 0x%x\n", status);
+    if (status & 0x40000) {
+        sce_paf_private_printf("send resume completed event\n", status);
+        D_0001DD60 = false;
+        PhiPostSystemEvent(0x403, 0, 0);
+    } else if (status & 0x20000) {
+        if (!D_0001DD60) {
+            sce_paf_private_printf("send resume start event\n", status);
+            D_0001DD60 = true;
+            PhiPostSystemEvent(0x402, 0, 0);
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", sceVshCommonUtil_B55DCA45);
+void *sceVshCommonUtil_B55DCA45(void) {
+    return &D_0001DAB4;
+}
 
 extern "C" void func_00003AA0(s32 idx, const void *src, s32 len) {
     sce_paf_private_memcpy((u8 *)&D_0001DAB4 + (idx << 6), src, len);
@@ -1778,7 +1831,6 @@ extern "C" s32 func_00003B6C(const char *path) {
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00003BBC);
 
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001A268);
 #endif
 
 #if FW_VERSION == 100
@@ -1895,7 +1947,20 @@ extern "C" void func_00003E94(void) {
     sce_paf_private_free();
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00003EB0);
+extern "C" s32 vshChkregCheckRegion(s32, s32);
+extern "C" s32 func_00003EB0(u32 mask) {
+    s32 regions[4] = { 0, 1, 2, 15 };
+    for (s32 i = 0; i < 4; i++) {
+        s32 r = vshChkregCheckRegion(0, regions[i]);
+        if (r == 1) {
+            r = mask & (r << regions[i]);
+            if (r) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -2995,7 +3060,28 @@ s32 func_000060EC(void) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_0000605C);
+/* interface 1 of the system plugin: told when the hold switch moves */
+struct VmHoldIface {
+    void *unk0[41];
+    void (*hold)(s32 on);
+};
+extern "C" u32 D_0001DEE4;
+/* read the pad; report a change of the hold switch */
+extern "C" u32 func_0000605C(void) {
+    vshCtrlReadBufferPositive(&D_0001A9B0, 1);
+    u32 buttons = D_0001A9B0.buttons;
+    if ((buttons & 0x20000) != (D_0001DEE4 & 0x20000)) {
+        paf::View *view = (paf::View *) paf::View::Find("system_plugin");
+        if (view != 0) {
+            VmHoldIface *iface = (VmHoldIface *) view->GetInterface(1);
+            if (iface != 0) {
+                iface->hold((buttons >> 17) & 1);
+            }
+        }
+    }
+    D_0001DEE4 = buttons;
+    return buttons;
+}
 #endif
 
 #if FW_VERSION == 100

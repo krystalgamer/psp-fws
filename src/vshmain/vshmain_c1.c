@@ -307,7 +307,27 @@ INCLUDE_ASM("nonmatchings/vshmain_c1", func_000065D0);
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_000067B8);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000698C);
+extern "C" void func_0000840C(s32);
+/* back in the bar */
+extern "C" void func_0000698C(void) {
+    func_0000FC50(D_0003089C, 0);
+    func_0000E204(D_0003089C, 0);
+    D_0003089C->xmbar->SetFocus(0, 0);
+    if (D_0003089C->unk28 == D_0003089C->unkB8->unk60()) {
+#if FW_VERSION == 102
+        D_0003089C->xmbar->SetFocus(0, 0);
+#endif
+        paf::PhXmBar *bar = D_0003089C->xmbar;
+        float time = 200.0f;
+        bar->SetTopAlpha(1.0f, time, 0.0f);
+        func_0000840C(12);
+    } else {
+        paf::PhXmBar *bar = D_0003089C->xmbar;
+        float time = 200.0f;
+        bar->SetTopAlpha(1.0f, time, 0.0f);
+        func_0000840C(12);
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001790C);
 
@@ -1127,7 +1147,19 @@ INCLUDE_ASM("nonmatchings/vshmain_c1", func_000076A0);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_000078CC);
+extern "C" s32 D_0001DEF4;
+extern "C" const float D_0001A618; /* 16.0f */
+extern "C" void func_000078CC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    if (D_0003089C->slotCount == 0) { if (D_0001DEF4 >= 9) {
+        D_0001DEF4 = 0;
+        w->KillTimerCB(0x74);
+        func_0001AC5C(D_0003089C);
+        float interval = D_0001A618;
+    w->SetInterval(0x75, interval, func_000065EC, 0);
+        return;
+    } } 
+        D_0001DEF4++;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -1865,7 +1897,34 @@ void func_0000726C(s32 arg) {
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000726C);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00008BE8);
+extern "C" void func_00008C8C(s32 result);
+/* the auth plugin was loaded: ask for the password */
+extern "C" void func_00008BE8(paf::View *view) {
+    if (view != 0) {
+        VmLockIface *iface = (VmLockIface *) view->GetInterface(1);
+        if (iface != 0) {
+            s32 kind;
+            switch (D_0003089C->unk38) {
+            case 1:
+                kind = 1;
+                break;
+            case 2:
+                kind = 2;
+                break;
+            case 3:
+                kind = 3;
+                break;
+            default:
+                kind = 0;
+                break;
+            }
+            D_0003089C->unk2C |= 4;
+            iface->open(kind, func_00008C8C, D_0003089C->unk38);
+        }
+    }
+    while (func_0000FC50(D_0003089C, 0) > 0) {
+    }
+}
 
 extern "C" void func_0000DF1C(void *a, Unk_D_0003089C *m);
 extern "C" s32 func_0000F448(Unk_D_0003089C *m);
@@ -1983,7 +2042,22 @@ void func_000075C0(paf::PhWidget *w, VmBarEvent *ev) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_000075C0);
+extern "C" void func_000093E8(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+extern "C" void func_0000EE64(Unk_D_0003089C *m);
+/* the bar's focus moved to another column or item */
+void func_000075C0(paf::PhWidget *w, VmBarEvent *ev) {
+    func_00013080(0);
+    w->KillTimerCB(0x6F);
+    if (func_0000D5F4(D_0003089C) != 0) {
+        func_0000EE64(D_0003089C);
+        paf::PhXmBar *bar = D_0003089C->xmbar;
+        float t = D_00017918;
+        bar->CloseOff(ev->unk14, ev->unk18, t, 0.0f);
+    }
+    if (func_00015B4C(D_0003089C) != 0 && D_0003089C->unkB8->unk58() != 0) {
+        w->SetTimeout(0x6F, D_0001791C, func_000093E8, 0);
+    }
+}
 #endif
 
 #if FW_VERSION < 150
@@ -2845,9 +2919,6 @@ INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000726C);
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
 extern "C" void func_00009530(s32 result);
-struct VmLockIface {
-    void (*open)(s32 kind, void (*done)(s32 result), s32 item);
-};
 /* the parental lock plugin was loaded: open its dialog */
 extern "C" void func_00009450(paf::View *view) {
     while (func_0001228C(D_0003089C, 0) > 0) {
@@ -3203,9 +3274,6 @@ INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000726C);
 
 #if FW_VERSION == 150
 extern "C" void func_00009530(s32 result);
-struct VmLockIface {
-    void (*open)(s32 kind, void (*done)(s32 result), s32 item);
-};
 /* the parental lock plugin was loaded: open its dialog */
 extern "C" void func_00009450(paf::View *view) {
     while (func_0001228C(D_0003089C, 0) > 0) {
@@ -3811,7 +3879,29 @@ extern "C" void func_0000AE84(s32 column, s32 type, float time) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000A4A0);
+/* start (or stop, for the value 99.9) an item's icon animation */
+extern "C" void func_0000A4A0(s32 idx, s32 mode, float f) {
+    s32 item = 0;
+    switch (mode) {
+    case 0:
+        break;
+    case 1:
+        item = NumItems(D_0003089C->xmbar, idx) - 1;
+        break;
+    default:
+        return;
+    }
+    if (f == D_00029C94) {
+        D_0003089C->xmbar->AnimIconStop(idx, item);
+        if (D_0003089C->unk70 != 0) {
+            D_0003089C->unk70->PlayAnimIcon(false);
+        }
+        D_0003089C->unk102_54 = 0;
+    } else {
+        D_0003089C->xmbar->AnimIconPlay(idx, item, f);
+        D_0003089C->unk102_54 = (idx << 16) & item;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3821,13 +3911,7 @@ void func_00008AD0(s32 idx, s32 mode, float f) {
         if (mode != 1) {
             return;
         }
-        paf::PhXmBar *bar = D_0003089C->xmbar;
-        if (idx >= 0 && idx < bar->numColumns) {
-            item = (*(paf::PhXmBar **) ((u8 *) bar->columns + (idx << 2)))->unk330;
-        } else {
-            item = -1;
-        }
-        item--;
+        item = NumItems(D_0003089C->xmbar, idx) - 1;
     }
     if (f == D_00029C94) {
         D_0003089C->xmbar->AnimIconStop(idx, item);
