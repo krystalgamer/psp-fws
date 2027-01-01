@@ -14,6 +14,48 @@ extern "C" s32 func_0001FB04(s32 a, s32 b);
 extern const char D_00048630[];
 
 #if FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_000188C8", D_00063EA4);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_000188C8", D_00063EB0);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_000188C8", D_00063EE0);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_000188C8", D_00063EF0);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_000188C8", D_00063EF4);
+#endif
+
+#if FW_VERSION < 201
+extern "C" void func_00040AE8(void *, void *);
+extern "C" u8 D_00063F38[];
+extern "C" u8 D_00063EE0[];
+
+extern "C" void func_000187F8(s32 *a0, s32 a1) {
+    s32 tmp[4];
+    a0[0] = (s32) D_00063F38;
+    a0[1] = a1;
+    a0[2] = 0;
+    func_00019404((VecHeader *)(a0 + 3), tmp);
+    void *p = operator new(0xAC8 + LAYOUT_150_P4);
+    func_00040AE8(p, D_00063EE0);
+    a0[7] = (s32) p;
+}
+
+extern "C" void func_0001D9C0(s32 *a0, s32 a1) {
+    s32 tmp[4];
+    a0[0] = (s32) D_00063F38;
+    a0[1] = a1;
+    a0[2] = 0;
+    func_00019404((VecHeader *)(a0 + 3), tmp);
+    void *p = operator new(0xAC8 + LAYOUT_150_P4);
+    func_00040AE8(p, D_00063EE0);
+    a0[7] = (s32) p;
+}
+#endif
+
+#if FW_VERSION < 201
 extern "C" void func_00018A1C(void *);
 
 Class_00063F38::~Class_00063F38() {

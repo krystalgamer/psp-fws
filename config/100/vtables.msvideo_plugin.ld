@@ -361,3 +361,4 @@ func_00020180 = _ZN11MsvAvFilter12Method_20180EP8VidFrame;
 func_00020B70 = _ZN11MsvAvFilter12Method_20B70Eiii;
 func_00010CF8 = _ZN10Panel10A3012Method_10CF8Ev;
 func_00024508 = _ZN9MsvPlayer4NextEv;
+func_00009498 = _ZN14Class_00062180C1Ev;

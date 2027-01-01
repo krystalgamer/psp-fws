@@ -826,8 +826,6 @@ extern "C" void func_00019E38(paf::PhWidget *, paf::PhTimer *timer, int id, void
 #endif
 
 #if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00063EB0);
-
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00063EE0);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00063EF0);
