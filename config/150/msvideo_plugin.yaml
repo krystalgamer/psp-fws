@@ -59,6 +59,7 @@ segments:
       - [0x4E0C, c, msvideo_plugin_00522C]
       - [0x69D4, c, msvideo_plugin_00005E1C]
       - [0x941C, c, msvideo_plugin_00008718]
+      - [0xD7CC, c, msvideo_plugin_0000D74C]
       - [0xE4BC, c, msvideo_plugin_0000C8E0]
       - [0x13B14, c, msvideo_plugin_00011B54]
       - [0x13B1C, c, msvideo_plugin_00015E28]
@@ -87,7 +88,6 @@ segments:
       - [0x29434, c, msvideo_plugin_030680]
       - [0x29E70, c, msvideo_plugin_0310BC]
       - [0x2B634, c, msvideo_plugin_032F68]
-      - [0x2B79C, c, msvideo_plugin_033090]
       - [0x2BD90, c, msvideo_plugin_0331B4]
       - [0x2EA50, c, msvideo_plugin_037A18]
       - [0x2EEE8, c, msvideo_plugin_038660]
@@ -115,7 +115,8 @@ segments:
       - [0x42C34, c, msvideo_plugin_100_4F3E4]
       - [0x4400C, c, msvideo_plugin_0567A0]
       - [0x443F0, c, msvideo_plugin_040D1C]
-      - [0x44440, c, msvideo_plugin_05B564]
+      - [0x44440, c, msvideo_plugin_040DA8]
+      - [0x45148, c, msvideo_plugin_05B564]
       - [0x46C9C, c, msvideo_plugin_05D5C4]
       - [0x46D20, c, msvideo_plugin_crtend]
       - { start: 0x48218, type: asm, name: fini, linker_section: .fini }
@@ -132,6 +133,10 @@ segments:
       - { start: 0x48D6C, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x491DC, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x49410, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x49418, type: .rodata, name: msvideo_plugin_00008718, linker_section: .ctors }
+      - { start: 0x4941C, type: rodata, name: ctors_b, linker_section: .ctors }
+      - { start: 0x49430, type: .rodata, name: msvideo_plugin_040DA8, linker_section: .ctors }
+      - { start: 0x49434, type: rodata, name: ctors_c, linker_section: .ctors }
       - { start: 0x49438, type: rodata, name: dtors, linker_section: .dtors }
       - { start: 0x49448, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x4944C, type: rodata, name: eh_frame, linker_section: .eh_frame }
@@ -140,7 +145,8 @@ segments:
       - [0x49A30, .rodata, msvideo_plugin_00522C]
       - [0x49BBC, .rodata, msvideo_plugin_00005E1C]
       - [0x4A208, .rodata, msvideo_plugin_00008718]
-      - [0x4A60C, .rodata, msvideo_plugin_0000C8E0]
+      - [0x4A60C, .rodata, msvideo_plugin_0000D74C]
+      - [0x4A680, .rodata, msvideo_plugin_0000C8E0]
       - [0x4AD1C, .rodata, msvideo_plugin_00018700]
       - [0x4B624, .rodata, msvideo_plugin_0001A998]
       - [0x4B708, .rodata, msvideo_plugin_100_63EB0Dtor]
@@ -156,7 +162,8 @@ segments:
       - [0x4C790, .rodata, msvideo_plugin_0310BC]
       - [0x4C868, .rodata, msvideo_plugin_0567A0]
       - [0x4CAA8, .rodata, msvideo_plugin_040D1C]
-      - [0x4CAB4, .rodata, msvideo_plugin_05B564]
+      - [0x4CAB4, .rodata, msvideo_plugin_040DA8]
+      - [0x4CB28, .rodata, msvideo_plugin_05B564]
       - { start: 0x4CBFC, type: prxpad, order: .rodata }
   - name: msvideo_plugin_seg1
     type: code
@@ -165,6 +172,10 @@ segments:
     bss_size: 0x34C9C
     subsegments:
       - [0x4CC00, data, msvideo_plugin_data]
-      - { start: 0x4CE94, type: bss, vram: 0x4CE40 }
+      - { start: 0x4CE94, type: bss, vram: 0x4CE40, name: bss_4CE40 }
+      - { start: 0x4CE94, type: .bss, vram: 0x4D040, name: msvideo_plugin_00008718 }
+      - { start: 0x4CE94, type: bss, vram: 0x4D050, name: bss_4D050 }
+      - { start: 0x4CE94, type: .bss, vram: 0x81A8C, name: msvideo_plugin_040DA8 }
+      - { start: 0x4CE94, type: bss, vram: 0x81AB0, name: bss_81AB0 }
   - [0x4CE94, bin, elf_trailer]
   - [0x6667C]

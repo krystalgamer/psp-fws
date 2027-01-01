@@ -191,21 +191,9 @@ extern "C" {
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_00030040(VidPrimObj *obj) {
     void *m420 = &obj->surf420;
-#if FW_VERSION == 103
-    void *m424 = &obj->frame424_103;
-    void *frame = ::operator new(0x78);
-    new (frame) paf::Surface(0x1E0, 0x110, (ImageMode)3, (ImageOrder)1, true, 1, 0, 0);
-    func_00004FD4((s32)m424, (s32)frame);
-    void *pixels = obj->frame424_103->Lock();
-    void *surf = ::operator new(0x78);
-    new (surf) paf::Surface(0x100, 0x1E1, (ImageMode)3, (ImageOrder)1, false, 1, pixels, 0);
-    func_00004FD4((s32)m420, (s32)surf);
-    obj->frame424_103->Unlock();
-#else
     void *surf = ::operator new(0x78);
     new (surf) paf::Surface(0x100, 0x1E1, (ImageMode)3, (ImageOrder)1, false, 1, 0, 0);
     func_00004FD4((s32)m420, (s32)surf);
-#endif
     func_0002FFE0(obj);
     sceMpegBaseCscInit(0x100);
     obj->flag428 = false;
@@ -1072,9 +1060,6 @@ struct SnapObj31740 {
     paf::PhWidget *widget4;
     u8 pad8[0x41C + PER_FW(0, 0x6D0, 0x830, 0x830)];
     paf::Surface *surf424;
-#if FW_VERSION >= 103
-    s32 unk428_103;
-#endif
     u8 taken428;
     void Method_31740();
 };
@@ -1087,14 +1072,7 @@ void SnapObj31740::Method_31740() {
         paf::Surface *dst = this->surf424;
         if (__builtin_expect(dst != 0, 0)) {
             s32 page = surf.ptr->GetActivePage((paf::Surface::PageMode)1);
-#if FW_VERSION >= 103 && FW_VERSION < 201
-            s32 err = dst->Copy(0, surf, page);
-            if (err != 0) {
-                sce_paf_private_printf("Copy() returns %d\n", err);
-            }
-#else
             dst->Copy(0, surf, page);
-#endif
             this->taken428 = 1;
         }
     }

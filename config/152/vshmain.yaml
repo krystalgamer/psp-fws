@@ -66,6 +66,7 @@ segments:
       - [0x18C90, c, vshmain_e]
       - [0x19824, c, vshmain_pm]
       - [0x1A1F0, c, vshmain_f]
+      - [0x1ADB0, c, vshmain_g]
       - [0x1B1D8, c, vshmain_crtend]
       - { start: 0x1B230, type: asm, name: fini, linker_section: .fini }
       - { start: 0x1B24C, type: asm, name: sceStub, linker_section: .sceStub.text }
@@ -106,6 +107,7 @@ segments:
       - [0x1F218, .rodata, vshmain_e]
       - [0x1F564, .rodata, vshmain_pm]
       - [0x1F640, .rodata, vshmain_f]
+      - [0x1F8C0, .rodata, vshmain_g]
   - name: vshmain_seg1
     type: code
     start: 0x1F910

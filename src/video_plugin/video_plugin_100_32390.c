@@ -68,16 +68,6 @@ struct PhAppear32710 : public paf::PhAppear {
 #endif
 
 #if FW_VERSION == 100
-#if FW_VERSION >= 150 && FW_VERSION < 201
-Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
-    : PhWidget(parent, appear ? appear : new PhAppear32710(this)),
-      m4B0(0), m4B4(0.0f), m4B8(0.0f),
-      c4C0(1.0f, 1.0f, 1.0f, 1.0f),
-      c4D0(1.0f, 1.0f, 1.0f, 0.5f),
-      c4E0(0.5f, 0.5f, 0.5f, 1.0f),
-      c4F0(0.5f, 0.5f, 0.5f, 0.5f),
-      m500(0), m504(0), m508_150(1), b508(true), b509(true), m50C(0.0f), m510(0) {
-#else
 Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
     : PhWidget(parent, appear ? appear : new PhAppear32710(this)),
       m4B0(0), m4B4(0.0f), m4B8(0.0f),
@@ -86,7 +76,6 @@ Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
       c4E0(0.5f, 0.5f, 0.5f, 1.0f),
       c4F0(0.5f, 0.5f, 0.5f, 0.5f),
       m500(0), m504(0), b508(true), b509(true), m50C(0.0f), m510(0) {
-#endif
     flags |= 0x590;
     for (s32 i = 0; i < 19; i++) {
         Class_00044AA8 *btn = new Class_00044AA8(this, new paf::PhAppearBtnShadow(0), i);
@@ -179,7 +168,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_000448D8);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_000448E4);
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
     : PhWidget(parent, appear ? appear : new PhAppear32710(this)),
       m4B0(0), m4B4(0.0f), m4B8(0.0f),
@@ -188,16 +176,6 @@ Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
       c4E0(0.5f, 0.5f, 0.5f, 1.0f),
       c4F0(0.5f, 0.5f, 0.5f, 0.5f),
       m500(0), m504(0), m508_150(1), b508(true), b509(true), m50C(0.0f), m510(0) {
-#else
-Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
-    : PhWidget(parent, appear ? appear : new PhAppear32710(this)),
-      m4B0(0), m4B4(0.0f), m4B8(0.0f),
-      c4C0(1.0f, 1.0f, 1.0f, 1.0f),
-      c4D0(1.0f, 1.0f, 1.0f, 0.5f),
-      c4E0(0.5f, 0.5f, 0.5f, 1.0f),
-      c4F0(0.5f, 0.5f, 0.5f, 0.5f),
-      m500(0), m504(0), b508(true), b509(true), m50C(0.0f), m510(0) {
-#endif
     flags |= 0x590;
     for (s32 i = 0; i < 19; i++) {
         Class_00044AA8 *btn = new Class_00044AA8(this, new paf::PhAppearBtnShadow(0), i);
@@ -995,11 +973,7 @@ void func_00033B80(VideoDispRect *arg0, u32 arg1) {
     }
 }
 
-#if FW_VERSION == 100
 void func_00033BAC(VideoDispRect *arg0, s32 arg1) {
-#else
-void func_00033BAC(VideoDispRect *arg0, s32 arg1, s32 arg2) {
-#endif
     arg0->unk504 = arg1;
     func_00033DA4(arg0);
 }
@@ -1957,11 +1931,7 @@ s32 func_00034BB8(s32 arg0) {
     var_v0 = D_00046378;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) (0x20)));
-#if FW_VERSION < 201
         new ((void *) (temp_v0)) Class_00044E20((s32) (arg0));
-#else
-        func_00034C5C((s32 *) temp_v0, arg0);
-#endif
         D_00046378 = temp_v0;
         var_v0 = temp_v0;
     }
@@ -2473,11 +2443,7 @@ extern "C" s32 func_00035950(VidQueOwner_14 *);
 s32 func_00035950(VidQueOwner_14 *a) {
     a->mutex.Lock();
     volatile s32 *q = (volatile s32 *)((u8 *)a + (0x108 + LAYOUT_103_P20 + LAYOUT_150_M20));
-#if FW_VERSION == 103
     a->unk78 = (s32)((u8 *)a + (0x60 + LAYOUT_103_P20 + LAYOUT_150_M20));
-#else
-    a->unk64 = (s32)((u8 *)a + (0x60 + LAYOUT_103_P20 + LAYOUT_150_M20));
-#endif
     *((u8 *)a + (0x5C + LAYOUT_103_P4 + LAYOUT_150_M4)) = 1;
     *(s32 *)((u8 *)a + (0x54 + LAYOUT_103_P4 + LAYOUT_150_M4)) = 0;
     *(s32 *)((u8 *)a + (0x60 + LAYOUT_103_P20 + LAYOUT_150_M20)) = 0;

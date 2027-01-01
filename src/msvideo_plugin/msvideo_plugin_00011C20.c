@@ -206,14 +206,105 @@ extern "C" s32 func_00016574(s32 arg0, s32 arg1) {
     return func_0001FFF4((struct O1FFF4 *)(arg0 + 0x40), (s32 *)arg1);
 #endif
 }
+
+extern s32 D_000495D8[];
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 D_0004CD6C[];
+#endif
+
+#if FW_VERSION < 201
+/* twin of Class_00043250::Method_1FD4C in video_plugin */
+struct Out12000 {
+    s32 mode;
+    s32 status;
+    s32 title;
+    s32 time;
+};
+
+struct MvPlayer12000 {
+    u8 pad0[0x40 + LAYOUT_103_P4];
+    MsvAvFilter m40;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u8 padAv[0x7A0 - 0x44 - sizeof(MsvAvFilter)];
+    void *dev;              /* 0x7A0 */
+#endif
+    s32 Method_12000(Out12000 *out);
+};
+
+// symbol: func_00012000
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00013F6C);
+extern "C" s32 D_0004CB3C[];
+s32 MvPlayer12000::Method_12000(Out12000 *out) {
+    if ((u32)(func_00028D54(this->dev) - 6) < 2) {
+        return 5;
+    }
+    if (out != NULL) {
+        MsvAvFilter *sub = &this->m40;
+        switch (sub->st60) {
+        case 0:
+            out->mode = 0;
+            func_0001FFF4((struct O1FFF4 *) sub, &out->time);
+            out->status = D_0004CB3C[func_0001FFBC(sub)];
+            break;
+        case 2:
+            out->mode = 1;
+            out->status = 0;
+            func_0001FFF4((struct O1FFF4 *) sub, &out->time);
+            break;
+        case 3:
+            out->mode = 2;
+            out->status = 0;
+            out->title = 0;
+            out->time = 0;
+            break;
+        case 1:
+            out->status = 1;
+            out->mode = 0;
+            func_0001FFF4((struct O1FFF4 *) sub, &out->time);
+            break;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00013F98_v150);
+s32 MvPlayer12000::Method_12000(Out12000 *out) {
+    if ((u32)(func_00028D54(this->dev) - 6) < 2) {
+        return 5;
+    }
+    if (out != NULL) {
+        MsvAvFilter *sub = &this->m40;
+        switch (sub->st60) {
+        case 0:
+            out->mode = 0;
+            func_0001FFF4((struct O1FFF4 *) sub, &out->time);
+            out->status = D_0004CD6C[func_0001FFBC(sub)];
+            break;
+        case 2:
+            out->mode = 1;
+            out->status = 0;
+            func_0001FFF4((struct O1FFF4 *) sub, &out->time);
+            break;
+        case 3:
+            out->mode = 2;
+            out->status = 0;
+            out->title = 0;
+            out->time = 0;
+            break;
+        case 1:
+            out->status = 1;
+            out->mode = 0;
+            func_0001FFF4((struct O1FFF4 *) sub, &out->time);
+            break;
+        }
+    }
+    return 0;
+}
 
 extern "C" s32 func_00020064(s32, s32);
 #endif
@@ -235,26 +326,6 @@ extern "C" s32 func_00014094(Obj134E8 *o, s32 *out) {
 }
 #endif
 
-#if FW_VERSION < 201
-extern s32 D_000495D8[];
-
-/* twin of Class_00043250::Method_1FD4C in video_plugin */
-struct Out12000 {
-    s32 mode;
-    s32 status;
-    s32 title;
-    s32 time;
-};
-
-struct MvPlayer12000 {
-    u8 pad0[0x40 + LAYOUT_103_P4];
-    MsvAvFilter m40;
-    s32 Method_12000(Out12000 *out);
-};
-
-// symbol: func_00012000
-#endif
-
 #if FW_VERSION == 100
 s32 MvPlayer12000::Method_12000(Out12000 *out) {
     if (out != NULL) {
@@ -262,18 +333,14 @@ s32 MvPlayer12000::Method_12000(Out12000 *out) {
         switch (sub->st60) {
         case 0:
             out->mode = 0;
-#if FW_VERSION < 103
             func_00020064((s32) sub, (s32) &out->title);
-#endif
             func_0001FFF4((struct O1FFF4 *) sub, &out->time);
             out->status = D_000495D8[func_0001FFBC(sub)];
             break;
         case 2:
             out->mode = 1;
             out->status = 0;
-#if FW_VERSION < 103
             func_00020064((s32) sub, (s32) &out->title);
-#endif
             func_0001FFF4((struct O1FFF4 *) sub, &out->time);
             break;
         case 3:
@@ -285,9 +352,7 @@ s32 MvPlayer12000::Method_12000(Out12000 *out) {
         case 1:
             out->status = 1;
             out->mode = 0;
-#if FW_VERSION < 103
             func_00020064((s32) sub, (s32) &out->title);
-#endif
             func_0001FFF4((struct O1FFF4 *) sub, &out->time);
             break;
         }
@@ -305,18 +370,12 @@ s32 MvPlayer12000::Method_12000(Out12000 *out) {
         switch (sub->st60) {
         case 0:
             out->mode = 0;
-#if FW_VERSION < 103
-            func_00020064((s32) sub, (s32) &out->title);
-#endif
             func_0001FFF4((struct O1FFF4 *) sub, &out->time);
             out->status = D_0004BF0C[func_0001FFBC(sub)];
             break;
         case 2:
             out->mode = 1;
             out->status = 0;
-#if FW_VERSION < 103
-            func_00020064((s32) sub, (s32) &out->title);
-#endif
             func_0001FFF4((struct O1FFF4 *) sub, &out->time);
             break;
         case 3:
@@ -328,9 +387,6 @@ s32 MvPlayer12000::Method_12000(Out12000 *out) {
         case 1:
             out->status = 1;
             out->mode = 0;
-#if FW_VERSION < 103
-            func_00020064((s32) sub, (s32) &out->title);
-#endif
             func_0001FFF4((struct O1FFF4 *) sub, &out->time);
             break;
         }

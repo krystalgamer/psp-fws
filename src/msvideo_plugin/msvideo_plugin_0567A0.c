@@ -1479,8 +1479,12 @@ s32 DirCtx40F20::Method_41828(u32 idx, u32 *out) {
 
 struct Ent44FDC { s32 w[8]; };
 struct Obj44FDC { u8 pad00[0xAB8]; Ent44FDC *ents; s32 unkABC; u32 count; s32 unkAC4; u32 cur; };
-struct Cur44FDC { u8 valid; Ent44FDC ent; };
-extern "C" Cur44FDC D_00081A8C;
+struct Cur44FDC {
+    u8 valid;
+    Ent44FDC ent;
+    Cur44FDC() : valid(0) { sce_paf_private_memset(&ent, 0, sizeof(ent)); }
+};
+extern Cur44FDC D_00081A8C;
 
 extern "C" void func_00044FDC(Obj44FDC *o, u32 idx) {
     if (o->ents != 0 && idx < o->count) {
@@ -1490,61 +1494,12 @@ extern "C" void func_00044FDC(Obj44FDC *o, u32 idx) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00045054);
+/* its constructor is this object's static initialiser */
+Cur44FDC D_00081A8C;
 
-void func_000450A8(void) {
-    func_00045054(1, 0xFFFF);
-}
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_0567A0", D_00065948);
 
-void func_000450C8(IntrusiveListHead *arg0) {
-    arg0->vptr = &D_00065A58;
-    arg0->count = 0;
-    arg0->head = NULL;
-}
-
-void func_0004188C(IntrusiveListHead *arg0) {
-    arg0->vptr = &D_00065A58;
-    arg0->count = 0;
-    arg0->head = NULL;
-}
-
-void func_000418A4(IntrusiveListHead *arg0) {
-    IntrusiveNode8 *temp_s0;
-    IntrusiveNode8 *var_v0;
-
-    arg0->vptr = &D_00065A58;
-    if (arg0->count != 0) {
-        var_v0 = arg0->head;
-        if (var_v0 != NULL) {
-            do {
-                temp_s0 = var_v0->next;
-                if (var_v0 != NULL) {
-                    operator delete((void *) (var_v0));
-                }
-                var_v0 = temp_s0;
-            } while (temp_s0 != NULL);
-        }
-    }
-}
-
-void func_000418FC(IntrusiveListHead *arg0) {
-    IntrusiveNode8 *temp_s0;
-    IntrusiveNode8 *var_v0;
-
-    arg0->vptr = &D_00065A58;
-    if (arg0->count != 0) {
-        var_v0 = arg0->head;
-        if (var_v0 != NULL) {
-            do {
-                temp_s0 = var_v0->next;
-                if (var_v0 != NULL) {
-                    operator delete((void *) (var_v0));
-                }
-                var_v0 = temp_s0;
-            } while (temp_s0 != NULL);
-        }
-    }
-}
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_0567A0", D_00049300);
 #endif
 
 #if FW_VERSION == 201

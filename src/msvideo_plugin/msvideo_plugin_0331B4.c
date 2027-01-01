@@ -979,9 +979,6 @@ s32 Ctx34A3C::Method_34A3C(const char *path) {
         return 1;
     }
     this->w194 = fd;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    this->w1AC_103 = func_00013974(path, &fd) != 0 ? this->w194 : fd;
-#endif
     if (func_00038890(this) != 0) goto err1;
     if (func_0002BAE0((VideoStateObj *) this->mp4, this->w194) != 0) goto err1;
     if (func_0002C304((VideoStateObj *)(this->mp4), (s32)&v54) != 0) goto err1;
@@ -1146,11 +1143,6 @@ s32 Obj34D10::Method_34D10() {
             if (trackInfo.w8 != 1) {
                 return 5;
             }
-#if FW_VERSION >= 103 && FW_VERSION < 201
-            if (func_00038A08(trackInfo.w4, this->mode.f4, 90000, (s32)&this->video.unk08_103) != 0) {
-                return 1;
-            }
-#endif
             if (func_0002C754((s32)stsd, (s32)&vidDesc) != 0) {
                 return 1;
             }
@@ -1173,21 +1165,9 @@ s32 Obj34D10::Method_34D10() {
             if (descCount >= 2) {
                 return 5;
             }
-#if FW_VERSION >= 103 && FW_VERSION < 201
-            s32 err = ((s32 (*)(void *, u32 *))func_0002C6A4)(this->video.table, &this->video.last);
-#if FW_VERSION == 103
-            D_00080388 = this->video.last;
-#else
-            D_00081288 = this->video.last;
-#endif
-            if (err != 0) {
-                return 1;
-            }
-#else
             if (((s32 (*)(void *, u32 *))func_0002C6A4)(this->video.table, &this->video.last) != 0) {
                 return 1;
             }
-#endif
             if (func_0002C620((s32)this->video.table, (s32 *)&this->video.timescale) != 0) {
                 return 1;
             }
@@ -1223,11 +1203,6 @@ s32 Obj34D10::Method_34D10() {
             if (trackInfo.w8 != 1) {
                 return 5;
             }
-#if FW_VERSION >= 103 && FW_VERSION < 201
-            if (func_00038A08(trackInfo.w4, this->mode.f4, 90000, (s32)&this->audio.unk08_103) != 0) {
-                return 1;
-            }
-#endif
             if (func_0002C780((s32)stsd, (s32)&audDesc) != 0) {
                 return 1;
             }
@@ -1257,14 +1232,7 @@ s32 Obj34D10::Method_34D10() {
         }
     }
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    if (func_000367D8(0, this->mode.f4, (s32)this->video.table, 0, &this->video.fC, 0, 0) != 0) {
-        return 1;
-    }
-    return func_0002E84C((Obj2E84C *)&this->video) != 0;
-#else
     return func_000367D8(0, this->mode.f4, (s32)this->video.table, 0, &this->video.fC, 0, 0) != 0;
-#endif
 }
 #endif
 
@@ -1518,10 +1486,6 @@ s32 Obj357D0::Method_357D0(s32 mode, u32 param) {
         case 3:
             s48.playing = 1;
             s30.playing = 1;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-            s48.f50 = 1;
-            s48.f54 = 1;
-#endif
             break;
         }
         break;
@@ -1538,10 +1502,6 @@ s32 Obj357D0::Method_357D0(s32 mode, u32 param) {
         case 3:
             s48.playing = 1;
             s30.playing = 1;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-            s48.f50 = 1;
-            s48.f54 = 1;
-#endif
             break;
         }
         break;
@@ -1592,9 +1552,7 @@ s32 Ctx34A3C::Method_34A3C(const char *path) {
         return 1;
     }
     this->w194 = fd;
-#if FW_VERSION >= 103 && FW_VERSION < 201
     this->w1AC_103 = func_00013974(path, &fd) != 0 ? this->w194 : fd;
-#endif
     if (func_00038890(this) != 0) goto err1;
     if (func_0002BAE0((VideoStateObj *) this->mp4, this->w194) != 0) goto err1;
     if (func_0002C304((VideoStateObj *)(this->mp4), (s32)&v54) != 0) goto err1;
@@ -2256,10 +2214,8 @@ s32 Obj357D0::Method_357D0(s32 mode, u32 param) {
         case 3:
             s48.playing = 1;
             s30.playing = 1;
-#if FW_VERSION >= 103 && FW_VERSION < 201
             s48.f50 = 1;
             s48.f54 = 1;
-#endif
             break;
         }
         break;
@@ -2276,10 +2232,8 @@ s32 Obj357D0::Method_357D0(s32 mode, u32 param) {
         case 3:
             s48.playing = 1;
             s30.playing = 1;
-#if FW_VERSION >= 103 && FW_VERSION < 201
             s48.f50 = 1;
             s48.f54 = 1;
-#endif
             break;
         }
         break;
@@ -2350,10 +2304,8 @@ s32 Obj357D0::Method_357D0(s32 mode, u32 param) {
         case 3:
             s48.playing = 1;
             s30.playing = 1;
-#if FW_VERSION >= 103 && FW_VERSION < 201
             s48.f50 = 1;
             s48.f54 = 1;
-#endif
             break;
         }
         break;
@@ -2370,10 +2322,8 @@ s32 Obj357D0::Method_357D0(s32 mode, u32 param) {
         case 3:
             s48.playing = 1;
             s30.playing = 1;
-#if FW_VERSION >= 103 && FW_VERSION < 201
             s48.f50 = 1;
             s48.f54 = 1;
-#endif
             break;
         }
         break;

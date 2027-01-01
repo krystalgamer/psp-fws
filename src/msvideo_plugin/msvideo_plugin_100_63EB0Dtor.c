@@ -919,9 +919,7 @@ void ObjCE9C::Method_1CE9C(WidC5D0 *parent) {
         this->pos100 = btn->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
     }
     func_0001D38C(this);
-#if FW_VERSION == 100
     w->parent->ReorderChildren(w, (const paf::PhWidget *)0, 0x20);
-#endif
     NamesCE9C names = *(const NamesCE9C *)D_00063D68;
     if (this->view == 0) return;
     for (int i = 0; i < 13; i++) {

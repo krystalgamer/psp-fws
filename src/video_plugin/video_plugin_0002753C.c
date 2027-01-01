@@ -553,9 +553,6 @@ struct VidInfo_28068 {
     u8 b2;
     u8 b3;
     s32 w[8];
-#if FW_VERSION >= 150
-    u8 pad_m24_150[8];
-#endif
     s32 m24;
     s32 m28;
     s32 w2c[3];
@@ -811,9 +808,7 @@ struct VidInfo_28068 {
     u8 b2;
     u8 b3;
     s32 w[8];
-#if FW_VERSION >= 150
     u8 pad_m24_150[8];
-#endif
     s32 m24;
     s32 m28;
     s32 w2c[3];
@@ -835,9 +830,7 @@ public:
     u8 pad4[0x3C + LAYOUT_103_P4];
     MsvSink *sink;
     CMutex m44;
-#if FW_VERSION >= 150
     CMutex mListLock;
-#endif
     u8 pad4C[4];
     s32 m50;
     s32 m54;

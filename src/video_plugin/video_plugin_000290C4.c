@@ -96,21 +96,6 @@ void func_0002B33C(Mp4PlaylistEntry *arg0) {
             var_a1 = var_s0;
         } while (var_s0 >= 0);
     }
-#if FW_VERSION == 100 || FW_VERSION >= 201
-    temp_s1 = &arg0->list304;
-    var_s0_2 = temp_s1->count - 1;
-    var_a1_2 = var_s0_2;
-    if (var_s0_2 >= 0) {
-        do {
-            operator delete((void *) (func_00025404((s32 **) temp_s1, var_a1_2)));
-            temp_a1_2 = var_s0_2;
-            var_s0_2 -= 1;
-            func_000252B0((PsLL *) temp_s1, temp_a1_2);
-            var_a1_2 = var_s0_2;
-        } while (var_s0_2 >= 0);
-    }
-    func_00024F10((s32 **) temp_s1);
-#endif
     func_0002A65C((s32 **) temp_s2);
 }
 #endif
@@ -491,20 +476,14 @@ s32 Mp4PlaylistMgr::Method_29694() {
     if (fd < 0) {
         err = 0xA;
     } else {
-#if FW_VERSION >= 103
         s32 r;
         while ((r = sceIoDread(fd, &dir)) > 0) {
-#else
-        while (sceIoDread(fd, &dir) > 0) {
-#endif
             u8 *entry = (u8 *)::operator new(0x104);
             *(s32 *)(entry + 0x100) = dir.size;
             sce_paf_private_strcpy((char *)entry, dir.name);
             func_0002A8E0(&list10C, (s32)entry);
         }
-#if FW_VERSION >= 103
         if (r < 0) err = 0xA;
-#endif
         if (fd >= 0) {
             sceIoDclose(fd);
         }
@@ -543,20 +522,14 @@ s32 Mp4PlaylistMgr::Method_29694() {
     if (fd < 0) {
         err = 0xA;
     } else {
-#if FW_VERSION >= 103
         s32 r;
         while ((r = sceIoDread(fd, &dir)) > 0) {
-#else
-        while (sceIoDread(fd, &dir) > 0) {
-#endif
             u8 *entry = (u8 *)::operator new(0x104);
             *(s32 *)(entry + 0x100) = dir.size;
             sce_paf_private_strcpy((char *)entry, dir.name);
             func_0002A8E0(&list10C, (s32)entry);
         }
-#if FW_VERSION >= 103
         if (r < 0) err = 0xA;
-#endif
         if (fd >= 0) {
             sceIoDclose(fd);
         }
@@ -617,20 +590,14 @@ s32 Mp4PlaylistMgr::Method_29694() {
     if (fd < 0) {
         err = 0xA;
     } else {
-#if FW_VERSION >= 103
         s32 r;
         while ((r = sceIoDread(fd, &dir)) > 0) {
-#else
-        while (sceIoDread(fd, &dir) > 0) {
-#endif
             u8 *entry = (u8 *)::operator new(0x104);
             *(s32 *)(entry + 0x100) = dir.size;
             sce_paf_private_strcpy((char *)entry, dir.name);
             func_0002A8E0(&list10C, (s32)entry);
         }
-#if FW_VERSION >= 103
         if (r < 0) err = 0xA;
-#endif
         if (fd >= 0) {
             sceIoDclose(fd);
         }
@@ -685,20 +652,12 @@ s32 Mp4PlaylistMgr::Method_29694() {
     if (fd < 0) {
         err = 0xA;
     } else {
-#if FW_VERSION >= 103
-        s32 r;
-        while ((r = sceIoDread(fd, &dir)) > 0) {
-#else
         while (sceIoDread(fd, &dir) > 0) {
-#endif
             u8 *entry = (u8 *)::operator new(0x104);
             *(s32 *)(entry + 0x100) = dir.size;
             sce_paf_private_strcpy((char *)entry, dir.name);
             func_0002A8E0(&list10C, (s32)entry);
         }
-#if FW_VERSION >= 103
-        if (r < 0) err = 0xA;
-#endif
         if (fd >= 0) {
             sceIoDclose(fd);
         }

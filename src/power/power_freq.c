@@ -1036,9 +1036,306 @@ INCLUDE_RODATA("nonmatchings/power_freq", D_000040A0);
 INCLUDE_RODATA("nonmatchings/power_freq", D_000040A4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/power_freq", _scePowerBatteryThread);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+static inline void _scePowerClearBatteryInfo(void) {
+#if FW_VERSION >= 150
+    s32 intr;
+#endif
 
+    if (g_Battery.batteryAvailabilityStatus != 0) {
+        g_Battery.batteryAvailabilityStatus = 0;
+        g_Battery.batteryStatus = 0;
+        g_Battery.batteryRemainingCapacity = -1;
+        g_Battery.batteryLifePercentage = -1;
+        g_Battery.batteryFullCapacity = -1;
+        g_Battery.minimumFullCapacity = -1;
+        g_Battery.limitTime = -1;
+        g_Battery.batteryTemp = -1;
+        g_Battery.batteryElec = -1;
+        g_Battery.batteryVoltage = -1;
+        _scePowerNotifyCallback(0x80, 0, 0);
+#if FW_VERSION >= 150
+        intr = sceKernelCpuSuspendIntr();
+        sceKernelSetEventFlag(g_Battery.batteryEventFlagId, 0x10000000);
+        sceKernelClearEventFlag(g_Battery.batteryEventFlagId, ~0x10000000);
+        sceKernelCpuResumeIntr(intr);
+#endif
+    }
+}
+
+s32 _scePowerBatteryThread(SceSize args, void *argp) {
+    u32 bits;
+    u32 timeout;
+    float innerTemp;
+    u32 supplyStatus;
+    u32 batStatus;
+    s32 remCap;
+    s32 fullCap;
+    s32 limitTime;
+    s32 temp;
+    s32 elec;
+    s32 volt;
+    u32 waitMask = 0x40000300;
+    s32 ret;
+    s32 isAcSupplied;
+
+    g_Battery.isFirstRound = 1;
+    g_Battery.workerThreadNextOp = 0;
+    g_Battery.isBatteryPollingSuspended = 0;
+    timeout = 0;
+
+    while (1) {
+        bits = 0;
+        if (timeout == 0) {
+            sceKernelPollEventFlag(g_Battery.batteryEventFlagId, waitMask | 0x80000000, 1, &bits);
+            ret = 0;
+        } else {
+            if (timeout == (u32)-1) {
+                ret = sceKernelWaitEventFlag(g_Battery.batteryEventFlagId, waitMask | 0x90000000, 1, &bits, NULL);
+            } else {
+                ret = sceKernelWaitEventFlag(g_Battery.batteryEventFlagId, waitMask | 0x90000000, 1, &bits, &timeout);
+            }
+            if ((bits & 0x10000000) && g_Battery.isFirstRound == 0) {
+                g_Battery.isFirstRound = 1;
+                g_Battery.workerThreadNextOp = 0;
+            }
+        }
+
+        if (ret < 0 && ret != (s32)0x800201A8) {
+            break;
+        }
+        if ((s32)bits < 0) {
+            break;
+        }
+        if (bits & 0x200) {
+            sceSysconPermitChargeBattery();
+            sceKernelClearEventFlag(g_Battery.batteryEventFlagId, ~0x200U);
+            sceKernelDelayThread(1500000);
+            if (!(bits & 0x40000000)) {
+                sceKernelDelayThread(1500000);
+                continue;
+            }
+        }
+        if (bits & 0x40000000) {
+            sceKernelClearEventFlag(g_Battery.batteryEventFlagId, ~0x40000000U);
+            waitMask = 0x60000100;
+            g_Battery.isBatteryPollingSuspended = 1;
+            timeout = (u32)-1;
+            continue;
+        }
+        if (bits & 0x20000000) {
+            sceKernelClearEventFlag(g_Battery.batteryEventFlagId, ~0x20000000U);
+            waitMask = 0x40000300;
+            g_Battery.workerThreadNextOp = 0;
+            g_Battery.isBatteryPollingSuspended = 0;
+            g_Battery.batteryAvailabilityStatus = 0;
+            timeout = 0;
+            continue;
+        }
+        if (bits & 0x100) {
+            sceSysconForbidChargeBattery();
+            sceKernelClearEventFlag(g_Battery.batteryEventFlagId, ~0x100U);
+        }
+
+        if (g_Battery.isBatteryPollingSuspended != 0) {
+            continue;
+        }
+
+        isAcSupplied = sceSysconIsAcSupplied();
+        timeout = 5000000;
+        if (g_Battery.batteryAvailabilityStatus == 0) {
+            if ((u32)(g_Battery.workerThreadNextOp - 3) < 8) {
+                g_Battery.workerThreadNextOp = 0;
+            }
+        } else if (g_Battery.batteryAvailabilityStatus == 1) {
+            timeout = 16000;
+        } else if (g_Battery.batteryAvailabilityStatus == 2) {
+#if FW_VERSION >= 150
+            s32 pct = func_00003814();
+#else
+            s32 cap;
+            s32 pct;
+
+            cap = g_Battery.batteryFullCapacity * 90 / 100;
+            if (cap < g_Battery.minimumFullCapacity)
+                cap = g_Battery.minimumFullCapacity * 95 / 100;
+            if (g_Battery.batteryRemainingCapacity <= g_Battery.forceSuspendCapacity) {
+                pct = 0;
+            } else {
+                if (g_Battery.batteryRemainingCapacity <= g_Battery.lowBatteryCapacity) {
+                    pct = (s32)((u32)(g_Battery.lowBatteryCapacity * (g_Battery.batteryRemainingCapacity - g_Battery.forceSuspendCapacity)) / (u32)(g_Battery.lowBatteryCapacity - g_Battery.forceSuspendCapacity) * 100) / g_Battery.batteryFullCapacity;
+                } else {
+                    pct = g_Battery.batteryRemainingCapacity * 100 / cap;
+                    if ((u32)pct < (u32)(g_Battery.lowBatteryCapacity * 100) / (u32)g_Battery.batteryFullCapacity)
+                        pct = (u32)(g_Battery.lowBatteryCapacity * 100) / (u32)g_Battery.batteryFullCapacity;
+                }
+                if (pct < 0)
+                    pct = 0;
+                else if (pct > 100)
+                    pct = 100;
+            }
+#endif
+
+            if (g_Battery.batteryLifePercentage != pct) {
+                g_Battery.batteryLifePercentage = pct;
+                _scePowerNotifyCallback(0x7F, pct | 0x80, 0);
+            } else {
+                g_Battery.batteryLifePercentage = pct;
+            }
+        }
+
+        if (g_Battery.isFirstRound != 0) {
+            timeout = 16000;
+        }
+        g_Battery.isAcSupplied = isAcSupplied;
+
+        switch (g_Battery.workerThreadNextOp) {
+        case 0:
+            if (g_Battery.innerTempStatus != 0) {
+                g_Battery.workerThreadNextOp = 1;
+            } else {
+                g_Battery.workerThreadNextOp = 2;
+                timeout = 0;
+            }
+            break;
+        case 1:
+            if (g_Battery.innerTempStatus != 0) {
+                ret = sceSyscon_driver_9C4E3CA9(&innerTemp);
+                if (ret == (s32)0x80250010) {
+                    g_Battery.innerTempStatus = 0;
+                } else if (ret >= 0) {
+                    g_Battery.innerTemp = innerTemp;
+                    g_Battery.innerTempStatus = 1;
+                }
+            }
+            g_Battery.workerThreadNextOp = 2;
+            break;
+        case 2:
+            ret = sceSysconGetPowerSupplyStatus(&supplyStatus);
+            if (ret < 0) {
+                break;
+            }
+            g_Battery.powerSupplyStatus = supplyStatus;
+            if (supplyStatus & 2) {
+                if (g_Battery.batteryAvailabilityStatus == 0) {
+                    g_Battery.batteryAvailabilityStatus = 1;
+                    timeout = 16000;
+                }
+                g_Battery.workerThreadNextOp = 4;
+            } else {
+                _scePowerClearBatteryInfo();
+                g_Battery.workerThreadNextOp = 0;
+                g_Battery.isFirstRound = 0;
+            }
+            break;
+        case 3:
+            break;
+        case 4:
+            ret = sceSysconBatteryGetStatusCap(&batStatus, &remCap);
+            if (ret < 0) {
+                _scePowerClearBatteryInfo();
+                break;
+            }
+            g_Battery.batteryRemainingCapacity = remCap;
+            g_Battery.batteryStatus = batStatus;
+            if ((u32)g_Battery.minimumFullCapacity < (u32)remCap) {
+                g_Battery.minimumFullCapacity = remCap;
+                if (g_Battery.powerSupplyStatus & 0x80) {
+                    g_Battery.batteryRemainingCapacity = remCap - 1;
+                }
+            }
+            g_Battery.workerThreadNextOp = 5;
+            break;
+        case 5:
+            ret = sceSysconBatteryGetFullCap(&fullCap);
+            if (ret < 0) {
+                _scePowerClearBatteryInfo();
+                break;
+            }
+            g_Battery.batteryFullCapacity = fullCap;
+            g_Battery.workerThreadNextOp = 6;
+            break;
+        case 6:
+            if (sceSysconIsAcSupplied() != 0) {
+                g_Battery.limitTime = -1;
+                g_Battery.workerThreadNextOp = 7;
+                timeout = 0;
+            } else {
+                ret = sceSysconBatteryGetLimitTime(&limitTime);
+                if (ret < 0) {
+                    _scePowerClearBatteryInfo();
+                    break;
+                }
+                g_Battery.limitTime = limitTime;
+                g_Battery.workerThreadNextOp = 7;
+            }
+            break;
+        case 7:
+            ret = sceSysconBatteryGetTemp(&temp);
+            if (ret < 0) {
+                _scePowerClearBatteryInfo();
+                break;
+            }
+            g_Battery.batteryTemp = temp;
+            g_Battery.workerThreadNextOp = 8;
+            break;
+        case 8:
+            ret = sceSysconBatteryGetElec(&elec);
+            if (ret < 0) {
+                _scePowerClearBatteryInfo();
+                break;
+            }
+            g_Battery.batteryElec = elec;
+            g_Battery.workerThreadNextOp = 9;
+            break;
+        case 9:
+            ret = sceSysconBatteryGetVolt(&volt);
+            if (ret < 0) {
+                _scePowerClearBatteryInfo();
+                break;
+            }
+            g_Battery.batteryVoltage = volt;
+            if (g_Battery.batteryAvailabilityStatus == 1) {
+                g_Battery.batteryAvailabilityStatus = 2;
+            }
+            g_Battery.workerThreadNextOp = 0;
+            g_Battery.isFirstRound = 0;
+            break;
+        }
+    }
+    return 0;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/power_freq", _scePowerBatteryThread);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* battery level in percent of the usable capacity */
+s32 func_00003814(void) {
+    s32 cap;
+    s32 ret;
+
+    cap = g_Battery.batteryFullCapacity * 90 / 100;
+    if (cap < g_Battery.minimumFullCapacity)
+        cap = g_Battery.minimumFullCapacity * 95 / 100;
+    if (g_Battery.batteryRemainingCapacity <= g_Battery.forceSuspendCapacity) {
+        ret = 0;
+    } else {
+        if (g_Battery.batteryRemainingCapacity <= g_Battery.lowBatteryCapacity) {
+            ret = (s32)((u32)(g_Battery.lowBatteryCapacity * (g_Battery.batteryRemainingCapacity - g_Battery.forceSuspendCapacity)) / (u32)(g_Battery.lowBatteryCapacity - g_Battery.forceSuspendCapacity) * 100) / g_Battery.batteryFullCapacity;
+        } else {
+            ret = g_Battery.batteryRemainingCapacity * 100 / cap;
+            if ((u32)ret < (u32)(g_Battery.lowBatteryCapacity * 100) / (u32)g_Battery.batteryFullCapacity)
+                ret = (u32)(g_Battery.lowBatteryCapacity * 100) / (u32)g_Battery.batteryFullCapacity;
+        }
+        if (ret < 0)
+            ret = 0;
+        else if (ret > 100)
+            ret = 100;
+    }
+    return ret;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/power_freq", func_00003814);
 #endif
 
@@ -1052,7 +1349,7 @@ s32 scePowerGetBusClockFrequency(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 102
 static inline void _scePowerClearBatteryInfo(void) {
     if (g_Battery.batteryAvailabilityStatus != 0) {
         g_Battery.batteryAvailabilityStatus = 0;
@@ -1083,6 +1380,9 @@ s32 _scePowerBatteryThread(SceSize args, void *argp) {
     s32 volt;
     u32 waitMask = 0x40000300;
     s32 ret;
+#if FW_VERSION >= 102
+    s32 isAcSupplied;
+#endif
 
     g_Battery.isBatteryPollingSuspended = 0;
     g_Battery.workerThreadNextOp = 0;
@@ -1105,6 +1405,7 @@ s32 _scePowerBatteryThread(SceSize args, void *argp) {
         if ((s32)bits < 0) {
             break;
         }
+#if FW_VERSION == 100
         if (bits & 0x100) {
             sceSysconForbidChargeBattery();
             sceKernelClearEventFlag(g_Battery.batteryEventFlagId, ~0x100U);
@@ -1113,6 +1414,17 @@ s32 _scePowerBatteryThread(SceSize args, void *argp) {
                 continue;
             }
         }
+#else
+        if (bits & 0x200) {
+            sceSysconPermitChargeBattery();
+            sceKernelClearEventFlag(g_Battery.batteryEventFlagId, ~0x200U);
+            sceKernelDelayThread(1500000);
+            if (!(bits & 0x40000000)) {
+                sceKernelDelayThread(1500000);
+                continue;
+            }
+        }
+#endif
         if (bits & 0x40000000) {
             sceKernelClearEventFlag(g_Battery.batteryEventFlagId, ~0x40000000U);
             waitMask = 0x60000100;
@@ -1129,16 +1441,26 @@ s32 _scePowerBatteryThread(SceSize args, void *argp) {
             timeout = 0;
             continue;
         }
+#if FW_VERSION == 100
         if (bits & 0x200) {
             sceSysconPermitChargeBattery();
             sceKernelClearEventFlag(g_Battery.batteryEventFlagId, ~0x200U);
             sceKernelDelayThread(1500000);
         }
+#else
+        if (bits & 0x100) {
+            sceSysconForbidChargeBattery();
+            sceKernelClearEventFlag(g_Battery.batteryEventFlagId, ~0x100U);
+        }
+#endif
 
         if (g_Battery.isBatteryPollingSuspended != 0) {
             continue;
         }
 
+#if FW_VERSION >= 102
+        isAcSupplied = sceSysconIsAcSupplied();
+#endif
         timeout = 5000000;
         if (g_Battery.batteryAvailabilityStatus == 0) {
             if ((u32)(g_Battery.workerThreadNextOp - 3) < 8) {
@@ -1170,8 +1492,17 @@ s32 _scePowerBatteryThread(SceSize args, void *argp) {
             } else {
                 g_Battery.batteryLifePercentage = pct;
             }
+#if FW_VERSION >= 102
+            /* the power supply was just plugged in: read its status again */
+            if (g_Battery.isAcSupplied == 0 && isAcSupplied == 1) {
+                g_Battery.workerThreadNextOp = 2;
+            }
+#endif
         }
 
+#if FW_VERSION >= 102
+        g_Battery.isAcSupplied = isAcSupplied;
+#endif
         switch (g_Battery.workerThreadNextOp) {
         case 0:
             if (g_Battery.innerTempStatus != 0) {
@@ -1285,8 +1616,6 @@ s32 _scePowerBatteryThread(SceSize args, void *argp) {
     }
     return 0;
 }
-#elif FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/power_freq", _scePowerBatteryThread);
 #endif
 
 #if FW_VERSION == 100
@@ -1556,7 +1885,7 @@ s32 _scePowerBatteryInit(void) {
     memset(&g_Battery, 0, sizeof(ScePowerBattery));
     name = "ScePowerBattery";
     g_Battery.innerTempStatus = -1;
-    g_Battery.unk20 = -1;
+    g_Battery.isAcSupplied = -1;
     g_Battery.batteryEventFlagId = sceKernelCreateEventFlag(name, 1, 0, NULL);
     thid = sceKernelCreateThread(name, (s32)&_scePowerBatteryThread, 0x40, 0x400, 1, NULL);
     g_Battery.workerThreadId = thid;
@@ -1573,7 +1902,7 @@ s32 _scePowerBatteryInit(void) {
     memset(&g_Battery, 0, 0x58);
     temp_v0 = "ScePowerBattery";
     g_Battery.innerTempStatus = -1;
-    g_Battery.unk24 = -1;
+    g_Battery.isAcSupplied = -1;
     g_Battery.batteryEventFlagId = sceKernelCreateEventFlag(temp_v0, 1U, 0U, NULL);
     temp_v0_2 = sceKernelCreateThread(temp_v0, (s32) &_scePowerBatteryThread, 0x40, 0x400U, 1U, NULL);
     g_Battery.workerThreadId = temp_v0_2;
@@ -1590,7 +1919,7 @@ s32 _scePowerBatteryInit(void) {
     memset(&g_Battery, 0, 0x58);
     temp_v0 = "ScePowerBattery";
     g_Battery.innerTempStatus = -1;
-    g_Battery.unk24 = -1;
+    g_Battery.isAcSupplied = -1;
     g_Battery.batteryEventFlagId = sceKernelCreateEventFlag(temp_v0, 1U, 0U, NULL);
     temp_v0_2 = sceKernelCreateThread(temp_v0, (s32) &_scePowerBatteryThread, 0x40, 0x800U, 1U, NULL);
     g_Battery.workerThreadId = temp_v0_2;
@@ -1660,7 +1989,7 @@ s32 _scePowerBatteryResume(void) {
     if (g_Battery.batteryForbidChargingNetCounter != 0) {
         flags |= 0x100;
     }
-    g_Battery.unk20 = -1;
+    g_Battery.isAcSupplied = -1;
     g_Battery.isBatteryPollingSuspended = 0;
     sceKernelClearEventFlag(g_Battery.batteryEventFlagId, ~0x200);
     sceKernelSetEventFlag(g_Battery.batteryEventFlagId, flags);
@@ -1687,7 +2016,7 @@ s32 _scePowerBatteryResume(void) {
         flags |= 0x100;
     }
     g_Battery.isBatteryPollingSuspended = 0;
-    g_Battery.unk24 = -1;
+    g_Battery.isAcSupplied = -1;
     g_Battery.batteryAvailabilityStatus = 0;
     sceKernelClearEventFlag(g_Battery.batteryEventFlagId, ~0x200);
     sceKernelSetEventFlag(g_Battery.batteryEventFlagId, flags);
