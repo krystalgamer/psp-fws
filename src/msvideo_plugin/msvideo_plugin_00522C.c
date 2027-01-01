@@ -7,6 +7,7 @@
 
 
 #include "common.h"
+#include "likely.h"
 #include "msvideo_plugin_decls.h"
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -513,17 +514,17 @@ extern "C" void func_0000519C(MsvPlayerCtrl *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000052A8(MsvToggle88 *arg0) {
-    if (arg0->active == 0) {
-        arg0->active = 1U;
-        arg0->state = 1;
+void func_000052A8(MsvPlayerCtrl *arg0) {
+    if (arg0->unk480 == 0) {
+        arg0->unk480 = 1U;
+        arg0->unk490 = 1;
     }
 }
 
-void func_000052C8(MsvToggle88 *arg0) {
-    if (arg0->active != 0) {
-        arg0->active = 0U;
-        arg0->state = 0;
+void func_000052C8(MsvPlayerCtrl *arg0) {
+    if (arg0->unk480 != 0) {
+        arg0->unk480 = 0U;
+        arg0->unk490 = 0;
     }
 }
 #endif
@@ -1081,7 +1082,37 @@ extern "C" void func_00006080(MsvPageCtl *obj) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 280
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" char D_0004CF24[];
+extern "C" void func_00005C28(void);
+extern "C" void func_0000CE8C(Unk_D_000663E8 *o, s32 arg1, void (*cb)(void));
+static inline const char *CStr6080(const VStr6080 &s) {
+    const char *p = s.s.buf;
+    return p;
+}
+/* opens the title under the cursor, or shows it if it is open already */
+extern "C" void func_00006080(MsvPageCtl *obj) {
+    vsh::BusyIcon_Inc();
+    s32 w = scePaf_BB3CBD19((s32)obj->view, (s32)D_000619EC, -1);
+    func_00000C38(w, 0x808, 0);
+    Unk_D_000663E8 *g = D_000663E8;
+    if (unlikely(g == 0)) return;
+    func_0000D820((O0D820 *)g, 0.5f);
+    s32 idx = g->selected;
+    if (idx < 0) return;
+    void *p = (void *) g->unk24;
+    if (p == 0) return;
+    VStr6080 path(D_00061A0C);
+    {
+        VStr6080 name = func_00019250(p, idx);
+        path.append(name.s.buf, name.s.len);
+    }
+    sce_paf_private_strcpy(D_0004CF24, path.s.buf);
+    func_0000CE8C(g, (s32) CStr6080(VStr6080(D_0004CF24) + D_00061A1C), func_00005C28);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006080);
 #endif
 

@@ -15,21 +15,28 @@ s32 func_0002E5BC(s32 arg0, s32 *arg1) {
     return ret;
 }
 
-extern "C" s32 func_0003522C(void *);
+extern "C" s32 func_0003522C(u32 *, s32, s32 *);
 #endif
 
-#if FW_VERSION < 152
-extern "C" s32 func_0002E5DC(u8 *a0, u32 a1) {
-    register s32 r __asm__("$7") = 0x2003; /* stand-in */
-    if (*(s32 *)(a0 + 0x180) != 0) {
-        r = 6;
-        if (a1 != 0) {
-            r = 0x2002;
-            if (*(u32 *)(a0 + 0x18C) >= a1) {
-                s32 t = func_0003522C(a0 + 0x180); r = t ? 0x2002 : 0;
-            }
-        }
+#if FW_VERSION < 201
+struct SampleSizes2E5DC {
+    u8 pad00[0x180];
+    u32 table;
+    u8 pad184[8];
+    u32 count;
+};
+/* size of sample `index` (counted from 1) */
+extern "C" s32 func_0002E5DC(SampleSizes2E5DC *track, u32 index, s32 *size) {
+    s32 result;
+    if (track->table == 0) {
+        result = 0x2003;
+    } else if (index == 0) {
+        result = 6;
+    } else if (track->count < index) {
+        result = 0x2002;
+    } else {
+        result = func_0003522C(&track->table, index, size) != 0 ? 0x2002 : 0;
     }
-    return r;
+    return result;
 }
 #endif

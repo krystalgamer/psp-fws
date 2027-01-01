@@ -90,7 +90,6 @@ struct S5DE98;
 struct S_1AB14;
 struct S_3684;
 struct S_3AC0C;
-struct S_3EFC;
 struct S_C06C;
 struct Self30E34;
 struct Stbl498A4;
@@ -3162,8 +3161,13 @@ typedef struct MsvPlayerCtrl {
     MsvOsdPanel *unk14;
     u8 unk18;
     u8 pad19[7];
+#ifdef __cplusplus
+    bool unk20;
+    bool unk21;
+#else
     u8 unk20;
     u8 unk21;
+#endif
     u8 pad22[0xA];
     s32 unk2C;
     long unk30;
@@ -3525,13 +3529,6 @@ typedef struct MsvXmList {
     s32 curIndex;
 } MsvXmList;
 
-typedef struct MsvToggle88 {
-    u8 pad0[0x88];
-    u8 active;
-    u8 pad89[3];
-    s32 state;
-} MsvToggle88;
-
 typedef struct MsvEvt8 {
     u8 pad0[8];
     u8 code8;
@@ -3587,7 +3584,7 @@ struct Unk_D_000663E8 {
     paf::SurfaceRCPtr<paf::Surface> tex180;
     u8 pad184[0x10];
     paf::SurfaceRCPtr<paf::Surface> tex194;
-    u8 pad198[4];
+    s32 unk198;                 /* style 6 of PhAppear::ShadowRender before the movie */
     s32 unk19C;
 #endif
 #else
@@ -7236,11 +7233,11 @@ s32 func_00003684(struct S_3684 *obj);
 #endif
 void func_00003868(MsvPlayerCtrl *);
 #if FW_VERSION == 103
-void func_000038B0(struct S3194 *obj);
+void func_000038B0(MsvPlayerCtrl *obj);
 #endif
 void func_00003928(void);
 #if FW_VERSION == 150 || FW_VERSION == 152
-void func_0000399C(struct S3194 *obj);
+void func_0000399C(MsvPlayerCtrl *obj);
 #endif
 #if FW_VERSION == 103
 s32 func_000039B4(struct Obj464C *obj, void (*cb)(void));
@@ -7263,9 +7260,9 @@ u8 func_00003E90(MsvPlayerCtrl *arg0);
 void func_00003E94(struct Unk_func_00003E94_0 *arg0);
 void func_00003E9C(VideoStateObj *arg0);
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00003EFC(struct S_3EFC *obj);
+void func_00003EFC(MsvPlayerCtrl *obj);
 #else
-s32 func_00003EFC(struct S_3EFC *obj);
+s32 func_00003EFC(MsvPlayerCtrl *obj);
 #endif
 void func_00003F70(MsvPlayerCtrl *arg0);
 s32 func_00003F78(VideoStateObj *arg0);
@@ -7320,8 +7317,8 @@ void func_00004F80(MsvPlayerCtrl *player);
 #endif
 s32 func_00005224(struct Unk_func_00005224_0 *arg0);
 void func_0000522C(s32 a);
-void func_000052A8(MsvToggle88 *arg0);
-void func_000052C8(MsvToggle88 *arg0);
+void func_000052A8(MsvPlayerCtrl *arg0);
+void func_000052C8(MsvPlayerCtrl *arg0);
 void func_00005320(s32 arg0, s32 arg1);
 void func_00005358(void);
 #if FW_VERSION < 201
@@ -7431,9 +7428,9 @@ void func_00009C08(s32);
 #endif
 void func_00009E70(s32 arg0, s32 arg1, s32 arg2);
 #if FW_VERSION < 201
-M2C_UNK func_0000A2E4(MsvPageCtl *obj, s32, struct EvA2E4 *ev, M2C_UNK);
+void func_0000A2E4(MsvPageCtl *obj, s32, struct EvA2E4 *ev, M2C_UNK);
 #else
-M2C_UNK func_0000A2E4(s32, s32, M2C_UNK, M2C_UNK);
+void func_0000A2E4(s32, s32, M2C_UNK, M2C_UNK);
 #endif
 void func_0000A7B4(s32, s32, s32, s32);
 void func_0000A820(s32 arg0);
@@ -7471,7 +7468,7 @@ void func_0000C94C(void);
 void func_0000C994(void);
 void func_0000C9D8(s32 **arg0);
 #if FW_VERSION < 201
-s32 func_0000C9E8(MsvPageCtl *obj, s32);
+s32 func_0000C9E8(struct Unk_D_000663E8 *, s32);
 #else
 s32 func_0000C9E8(s32, s32);
 #endif
@@ -7497,7 +7494,7 @@ void func_0000D938(Unk_D_000663E8 *o, s32 mode);
 #else
 M2C_UNK func_0000D938(Unk_D_000663E8 *, M2C_UNK);
 #endif
-void func_0000D944(MsvZoomCtrl *arg0, s32 arg1, s32 arg2);
+void func_0000D944(MsvZoomCtrl *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0000D9A0(MsvZoomCtrl *arg0);
 void func_0000D9D8(s32 a, s32 b);
 #if FW_VERSION < 201
@@ -7517,9 +7514,8 @@ s32 func_0000EB04(s32, s32, s32, s32, s32);
 void func_0000EB18(VideoStateObj *arg0, s32 arg1);
 s32 func_0000EC84(s32);
 void func_0000F1FC(struct Unk_func_0000F1FC_0 *arg0);
-void func_0000F258(MsvZoomCtrl *arg0);
 void func_0000F268(s32 **arg0);
-void func_0000F280_v150(MsvZoomCtrl *arg0);
+void func_0000F280_v150(MsvZoomCtrl *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_0000F290(s32, s32);
 s32 func_0000F2CC(void);
 s32 func_0000F384(void);
@@ -9166,7 +9162,7 @@ M2C_UNK func_0002E508(s32);
 s32 func_0002E540(s32, s32, s32);
 s32 func_0002E5BC(s32 arg0, s32 *arg1);
 #if FW_VERSION < 201
-s32 func_0002E5DC(u8 *a0, u32 a1);
+s32 func_0002E5DC(struct SampleSizes2E5DC *, u32, s32 *);
 #else
 s32 func_0002E5DC(s32);
 #endif
