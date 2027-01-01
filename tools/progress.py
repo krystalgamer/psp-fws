@@ -6,12 +6,15 @@
 Functions and sizes come from the build's symbol table (tmp/build/VER/MOD.elf,
 so build first: every sized function symbol in code, whatever TU or name it
 comes from); a function is asm when splat wrote it to
-tmp/asm/VER/MOD/nonmatchings (an INCLUDE_ASM entry for VER), C otherwise.
+tmp/asm/VER/MOD/nonmatchings (an INCLUDE_ASM entry for VER) or when it lies in a
+yaml `asm` segment (code not split into C yet; import stubs and .init/.fini are
+not functions of the module and are left out), C otherwise.
 Prints `ADDR SIZE NAME c|hw|asm` per function and a summary line. `hw` = asm tagged as
 original hand-written assembly in config/VER/handwritten.MOD.txt; a module is COMPLETE
 when every function is C or hw. --asm lists hw and asm.
 """
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -23,13 +26,28 @@ ROOT = Path(__file__).resolve().parent.parent
 def compiled_functions(build, mod):
     """Names of the functions cc1 emitted (`.ent` in the kept .c.s compiler output; INCLUDE_ASM code is only an
     .include there) for the C objects the module links."""
-    import re
     out = set()
     objs = sorted(set(re.findall(r"[^\s()]+\.c\.o", (build / f"{mod}.ld").read_text())))
     for o in objs:
         sf = ROOT / (o[:-2] + ".s")
         if sf.exists():
             out.update(re.findall(r"^\s*\.ent\s+(\S+)", sf.read_text(), re.M))
+    return out
+
+
+def segment_functions(ver, mod):
+    """Names of the functions in the yaml's whole-`asm` code segments ([0x.., asm, NAME] or the {..} form).
+    Segments with their own linker section (sceStub, .init, .fini) and import stubs (*stub) are not counted."""
+    out = set()
+    for ln in (ROOT / "config" / ver / f"{mod}.yaml").read_text().splitlines():
+        ln = ln.split("#")[0]
+        m = re.match(r"\s*- \[\s*0x[0-9A-Fa-f]+, asm, ([^\],\s]+)", ln) or \
+            re.match(r"\s*- \{.*\btype: asm\b.*\bname: ([^,\s}]+)", ln)
+        if not m or "linker_section" in ln or m[1].lower().endswith("stub"):
+            continue
+        sf = ROOT / "tmp/asm" / ver / mod / f"{m[1]}.s"
+        if sf.exists():
+            out.update(re.findall(r"^glabel (\S+)", sf.read_text(), re.M))
     return out
 
 
@@ -56,6 +74,7 @@ def main():
     # every sized function symbol of the executable sections (C functions of every TU, asm labels, C++
     # variants, macro-renamed newlib names); C = emitted by cc1 (see compiled_functions)
     asm_names = {p.stem for p in (ROOT / "tmp/asm" / a.version / a.module / "nonmatchings").glob("*/*.s")}
+    asm_names |= segment_functions(a.version, a.module)
     elf = ELFFile(open(elfp, "rb"))
     exe = {i for i, sec in enumerate(elf.iter_sections()) if sec["sh_flags"] & 0x4}
     byaddr = {}
