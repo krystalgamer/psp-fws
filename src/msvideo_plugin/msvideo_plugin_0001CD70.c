@@ -313,17 +313,11 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001CD70", D_00064400);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0001CD70", D_00064420);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00024A8C);
-#endif
-
 #if FW_VERSION < 201
 struct TaskParam24A8C { s32 w0; s32 name; s32 entry; s32 prio; s32 stack; s32 *out; };
 struct OswTaskParam;
 extern "C" s32 func_00025E50(OswTaskParam *);
-#endif
 
-#if FW_VERSION < 150
 bool CThread::Start(const char *name, int stack) {
     mutex.Lock();
     if (task == 0) {

@@ -319,15 +319,17 @@ struct Out18EF0 {
 };
 extern "C" s32 func_00041828(void *, s32, s32 *);
 extern "C" s32 func_0005A878(void *, s32, s32 *, s32 *, s32 *, s32 *);
-#endif
 
-#if FW_VERSION < 150
 bool Obj18EF0::Method_18EF0(s32 idx, Out18EF0 *out) {
     if (out == 0 || idx < 0 || idx >= this->vec.count || this->m1C == 0) return false;
     s32 id = this->vec[idx].w8;
     out->flags = 0;
     s32 a0, a4, a8, aC, a10;
+#if FW_VERSION >= 150
+    if (func_000416E0((MsvChapterList *)this->m1C, id, &a0, &a4, &a8, &aC, &a10, 0) != 0) {
+#else
     if (((s32 (*)(void *, s32, s32 *, s32 *, s32 *, s32 *, s32 *))func_000416E0)(this->m1C, id, &a0, &a4, &a8, &aC, &a10) != 0) {
+#endif
         out->w4 = a0;
         out->b8 = (u8)a4;
         out->b9 = (u8)a8;
@@ -372,10 +374,6 @@ struct Obj1E474 {
     VStr18AAC Method_1E474(s32 idx);
 };
 extern "C" char D_0004DFCC[];
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00018EF0);
 #endif
 
 #if FW_VERSION < 201

@@ -404,8 +404,13 @@ class CThread {
 public:
     bool Start(const char *name, int stack);
     s32 vptr_pad;
+#if FW_VERSION >= 150
+    s32 unk4_150;
+    s32 task;
+#else
     s32 task;
     s32 unk8;
+#endif
     CMutex mutex;
 };
 
