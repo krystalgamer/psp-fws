@@ -439,11 +439,35 @@ s32 func_0000EA18(void)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_0000FA1C);
+s32 func_0000FA1C(void)
+{
+    s32 tmpl = sceHttpCreateTemplate("PSPNetconf-agent/1.0.0 libhttp/1.0.0", 0, 1);
+
+    if (tmpl >= 0) {
+        if (sceHttpSetResolveTimeOut(tmpl, 3000000) < 0 || sceHttpSetConnectTimeOut(tmpl, 30000000) < 0 ||
+            sceHttpSetSendTimeOut(tmpl, 60000000) < 0 || sceHttpSetRecvTimeOut(tmpl, 60000000) < 0 ||
+            sceHttpDisableCookie(tmpl) < 0) {
+            return sceHttpDeleteTemplate(tmpl);
+        }
+    }
+    return tmpl;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netconf_plugin_00E274", func_0000F568);
+s32 func_0000F568(void)
+{
+    s32 tmpl = sceHttpCreateTemplate("PSPNetconf-agent/1.0.0 libhttp/1.0.0", 0, 1);
+
+    if (tmpl >= 0) {
+        if (sceHttpSetResolveTimeOut(tmpl, 3000000) < 0 || sceHttpSetConnectTimeOut(tmpl, 30000000) < 0 ||
+            sceHttpSetSendTimeOut(tmpl, 60000000) < 0 || sceHttpSetRecvTimeOut(tmpl, 60000000) < 0 ||
+            sceHttpDisableCookie(tmpl) < 0) {
+            return sceHttpDeleteTemplate(tmpl);
+        }
+    }
+    return tmpl;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -593,7 +617,7 @@ s32 func_0000ED7C(s32 arg0) {
     if (temp_v0 != 0) {
 
     } else {
-        sceNetEtherNtostr(&sp0, arg0);
+        sceNetEtherNtostr(&sp0, (char *) arg0);
     }
     return temp_v0;
 }

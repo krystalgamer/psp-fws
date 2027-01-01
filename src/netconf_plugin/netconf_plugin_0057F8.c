@@ -185,7 +185,22 @@ void func_000093E8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_00006170);
+extern "C" void func_00006170(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    s32 index = e->unkC;
+    s32 a = (index << 16) | 0xC8;
+    const wchar_t *fmt = (const wchar_t *) func_0000D230("msgnetconf_ch", -1);
+    if (index != 0) {
+        u16 num[8];
+
+        func_0000E2A8(D_0001D9C4[index], num, 6);
+        VWStr text = paf::FormatString(fmt, (const wchar_t *) num, 0, 0, 0, 0, 0, 0, 0, 0);
+        w->vfuncB0(&text, a);
+    } else {
+        VWStr text((const u16 *) func_0000D230("msgshare_auto", -1));
+        w->vfuncB0(&text, a);
+    }
+}
 #endif
 
 #if FW_VERSION < 150
@@ -337,7 +352,7 @@ void func_000097B8(NetconfPage *page)
 #if FW_VERSION == 102
 extern "C" void func_0000621C(void);
 
-extern "C" void func_00008EDC(void);
+extern "C" void func_00008EDC(s32 back);
 
 extern const char D_000121E8[]; /* "snd_system_ok" */
 

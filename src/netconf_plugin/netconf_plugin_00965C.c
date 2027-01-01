@@ -574,7 +574,23 @@ void func_00009FE0(s32 back)
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/netconf_plugin_00965C", func_00009FE0);
+extern const char D_00012A68[]; /* "snd_cancel" */
+
+extern "C" void func_00009FE0(s32 back)
+{
+    if (back == 0) {
+        func_0000D284(D_000129E8);
+        func_0000DBB0((const char *) &D_00011D5C, NETCONF_FADE_MS);
+    } else {
+        if (back == 1) {
+            func_0000D284(D_000129E8);
+        } else {
+            func_0000D284(D_00012A68);
+        }
+        func_0000DDA8(vec4(0.0f, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
+        func_000060D4();
+    }
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)

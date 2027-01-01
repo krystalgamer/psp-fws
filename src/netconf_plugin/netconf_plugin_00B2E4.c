@@ -72,7 +72,22 @@ extern "C" void func_0000C0D0(void)
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012030);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000C14C);
+extern "C" void func_0000C14C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_0000D284("snd_cancel");
+        paf::PhInfoList *l = (w->FindChild("ilist_status_apnet", 0) != 0 &&
+                              w->FindChild("ilist_status_apnet", 0)->vIsInherit(paf::PhInfoList::WidgetType()))
+                                 ? (paf::PhInfoList *) w->FindChild("ilist_status_apnet", 0) : 0;
+        if (l != 0) {
+            l->KillTimerCB(1);
+        }
+        func_0000B2CC(0);
+        func_00005BBC();
+        func_00001C4C(0);
+        func_0000DDA8(vec4(0.0f, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
+    }
+}
 #endif
 
 #if FW_VERSION == 103
@@ -94,7 +109,22 @@ extern "C" void func_0000BDC4(void)
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012030);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000BE40);
+extern "C" void func_0000BE40(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_0000D284("snd_cancel");
+        paf::PhInfoList *l = (w->FindChild("ilist_status_apnet", 0) != 0 &&
+                              w->FindChild("ilist_status_apnet", 0)->vIsInherit(paf::PhInfoList::WidgetType()))
+                                 ? (paf::PhInfoList *) w->FindChild("ilist_status_apnet", 0) : 0;
+        if (l != 0) {
+            l->KillTimerCB(1);
+        }
+        func_0000B2CC(0);
+        func_00005BBC();
+        func_00001C4C(0);
+        func_0000DDA8(vec4(0.0f, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
+    }
+}
 #endif
 
 #if FW_VERSION == 102
@@ -215,9 +245,7 @@ extern s32 D_00013ED0;
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001310C);
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00013110);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -239,9 +267,11 @@ void func_0000B478(paf::PhHandler *arg0) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern s32 D_00014418;
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2F0);
+#if FW_VERSION == 152
+#endif
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2F4);
+#if FW_VERSION == 152
+#endif
 
 void func_0000B478(paf::PhHandler *arg0) {
     s32 temp_v0;
@@ -406,11 +436,45 @@ s32 func_00016C30(s32 w, s32 a) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000C6D0);
+extern "C" int sce_paf_private_toupper(int c);
+
+extern "C" s32 func_0000C6D0(paf::PhWidget *w, s32 a)
+{
+    u8 info[0x80];
+    char addr[0x20];
+    s32 i;
+    s32 r = sceNetApctlGetInfo(1, (s32) info);
+
+    if (r == 0) {
+        sceNetEtherNtostr(info, addr);
+        for (i = 0; addr[i] != 0 && i < 0x20; i++) {
+            addr[i] = sce_paf_private_toupper(addr[i]);
+        }
+        r = func_000037E0(w, addr, sizeof(addr), a);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000C26C);
+extern "C" int sce_paf_private_toupper(int c);
+
+extern "C" s32 func_0000C26C(paf::PhWidget *w, s32 a)
+{
+    u8 info[0x80];
+    char addr[0x20];
+    s32 i;
+    s32 r = sceNetApctlGetInfo(1, (s32) info);
+
+    if (r == 0) {
+        sceNetEtherNtostr(info, addr);
+        for (i = 0; addr[i] != 0 && i < 0x20; i++) {
+            addr[i] = sce_paf_private_toupper(addr[i]);
+        }
+        r = func_000037E0(w, addr, sizeof(addr), a);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -421,7 +485,7 @@ s32 func_0000B8DC(s32 w, s32 a) {
 
     ret = sceNetApctlGetInfo(1, (s32) info);
     if (ret == 0) {
-        sceNetEtherNtostr(info, (s32) str);
+        sceNetEtherNtostr(info, str);
         ret = func_000037E0(w, str, 0x20, a);
     }
     return ret;

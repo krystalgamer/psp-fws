@@ -566,9 +566,16 @@ public:
 /* paf::View::InitParam, 1.00 layout (as sysconf's): the map destructor is func_00004DA0 */
 extern "C" void func_00004DA0(s32 arg0);
 struct NetconfPluginFuncs {
+#if FW_VERSION >= 103
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 unkC;
+#else
     void (*unk0)(void);
     void (*unk4)(void);
     void (*unk8)(void);
+#endif
 };
 class paf::View::InitParam {
 public:
@@ -578,7 +585,14 @@ public:
     }
     Str_000032BC name;
     Str_000032BC module;
+#if FW_VERSION >= 103
+    s32 unk18;                      /* the plugin's function table (not its third word), held in ints */
+    s32 unk1C;
+    s32 unk20;
+    s32 unk24;
+#else
     NetconfPluginFuncs iface;
+#endif
     Str_000032BC rco;
     s32 unk30;
     s32 unk34;
@@ -631,6 +645,7 @@ typedef struct SceUtilityOskParams {
 } SceUtilityOskParams;
 typedef struct NetconfOskState {
     u8 active;                      /* +0x00 */
+    u8 closing;                     /* +0x01 (1.02 on) */
     SceUtilityOskData data;         /* +0x04 */
     SceUtilityOskParams params;     /* +0x38 */
     NetconfOskDoneCb cb;            /* +0x78 */
@@ -1217,7 +1232,7 @@ extern u8 D_00012D98[0x80];
 #endif
 extern s32 D_00012EA0;
 extern s32 D_00012EFC;
-#if FW_VERSION < 150 && defined(__cplusplus)
+#if FW_VERSION < 201 && defined(__cplusplus)
 extern NetconfOskState D_00012F00;
 #else
 extern s8 D_00012F00;
@@ -2032,10 +2047,10 @@ s32 func_00004834(s32 arg0, s32 arg1);
 void func_0000489C(paf::PhWidget *arg0);
 #ifdef __cplusplus
 #if FW_VERSION != 103
-#if FW_VERSION < 103 || FW_VERSION >= 152
+#if FW_VERSION < 103 || FW_VERSION > 152
 void func_000048A0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION <= 152
 void func_000048A0(paf::PhWidget *w);
 #endif
 #endif
@@ -3045,7 +3060,7 @@ s32 sceNetApctlGetBSSDescIDList(s32, s32);
 s32 sceNetApctlGetInfo(s32, s32);
 s32 sceNetApctlGetState(s32 *state);
 s32 sceNetApctlScan(void);
-M2C_UNK sceNetEtherNtostr(void *, s32);
+void sceNetEtherNtostr(const void *mac, char *buf);
 s32 sceNetGetLocalEtherAddr(void *);
 s32 sceNetResolverInit(void);
 s32 sceNetResolverTerm(void);

@@ -6514,13 +6514,13 @@ s32 func_00003BFC(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_00001EB8(void) {
     D_00012F00.active = 0;
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 void func_00001EB8(void) {
     D_00012F00 = 0;
 }
@@ -6621,36 +6621,194 @@ s32 func_00001F50(const u16 *text, s32 size, s32 type, paf::PhWidget *w, Netconf
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 282
+#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150
+#define NC_OSK_HEAP 0x98800
+extern "C" void func_000024F0(paf::PhWidget *w, paf::PhTimer *t, int id, NetconfOskState *osk);
+#else
+#define NC_OSK_HEAP 0x89800
+extern "C" void func_000023E4(paf::PhWidget *w, paf::PhTimer *t, int id, NetconfOskState *osk);
+#endif
+
+s32 func_00001F50(const u16 *text, s32 size, s32 type, paf::PhWidget *w, NetconfOskDoneCb cb, const u16 *title) {
+    NetconfOskState *st = 0;
+
+    for (s32 i = 0; i < 1; i++) {
+        if (!(&D_00012F00)[i].active) {
+            st = &(&D_00012F00)[i];
+            break;
+        }
+    }
+    if (st == 0) {
+        return -1;
+    }
+    SceUtilityOskData *data = &st->data;
+    SceUtilityOskParams *params = &st->params;
+    sce_paf_private_memset(data, 0, sizeof(SceUtilityOskData));
+    data->unk00 = 1;
+    data->unk04 = 0;
+    data->language = 0;
+    data->unk0C = 0;
+    switch (type) {
+    case 0:
+        data->inputType = 0;
+        break;
+    case 1:
+        data->inputType = 1;
+        break;
+    case 2:
+        data->inputType = 0xF;
+        break;
+    default:
+        return -1;
+    }
+    data->lines = 1;
+    data->unk18 = 0;
+    data->desc = (u16 *) title;
+    data->inText = (u16 *) text;
+    data->outTextLength = size;
+    data->outText = (u16 *) text;
+    data->result = 0;
+    data->outTextLimit = size;
+
+    sce_paf_private_memset(params, 0, sizeof(SceUtilityOskParams));
+    func_000001C8(&params->base);
+    params->dataCount = 1;
+    params->data = data;
+
+    func_00000490();
+    func_00005C24(0);
+    func_00002C90(0);
+#if FW_VERSION >= 150
+    w->SetInterval(3, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000024F0, st);
+#else
+    w->SetInterval(3, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000023E4, st);
+#endif
+    paf::PhWidget *root = w->unk1D0;
+    if (root != 0) {
+        root->HideFade(NETCONF_FADE_MS, true, 0);
+    }
+    func_0000D024("page_osk_call", 0);
+
+    paf::View *v = paf::View::Find("osk");
+    if (v != 0) {
+        v->PageActivate(v->unk1C8);
+    } else {
+        paf::View::InitParam param;
+        param.name.Assign("osk");
+        param.module.Assign("netconf_plugin");
+        if (func_0000015C() != 0) {
+            paf::Module mod("osk_plugin", 0, 0);
+            NetconfPluginFuncs *iface = (NetconfPluginFuncs *) mod.GetInterface(1);
+#if FW_VERSION >= 103
+            param.unk18 = iface->unk0;
+            param.unk1C = iface->unk4;
+            param.unk24 = iface->unkC;
+#else
+            param.iface = *iface;
+#endif
+            param.rco.Assign("flash0:/vsh/resource/osk_utility.rco");
+        } else {
+            paf::Module mod("flash0:/vsh/module/osk_plugin.prx", 0, 0);
+            NetconfPluginFuncs *iface = (NetconfPluginFuncs *) mod.GetInterface(1);
+#if FW_VERSION >= 103
+            param.unk18 = iface->unk0;
+            param.unk1C = iface->unk4;
+            param.unk24 = iface->unkC;
+#else
+            param.iface = *iface;
+#endif
+            param.rco.Assign("flash0:/vsh/resource/osk_plugin.rco");
+            param.unk38 = NC_OSK_HEAP;
+        }
+        param.unk34 = 0x28;
+        param.map.Get(Str_000032BC("osk_param")) = VMapVal(0, (s32) params);
+        param.unk4C = 0xC;
+        paf::View::Load(param, 0);
+    }
+    st->active = 1;
+    st->closing = 0;
+    st->cb = cb;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001F50);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/netconf_plugin", D_00011958);
+#if FW_VERSION == 103
+#endif
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001195C);
+#if FW_VERSION == 103
+#endif
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001196C);
+#if FW_VERSION == 103
+#endif
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin", D_00011978);
+#if FW_VERSION == 103
+#endif
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin", D_000119A0_v102);
+#if FW_VERSION == 103
+#endif
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin", D_000119AC_v102);
+#if FW_VERSION == 103
+#endif
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin", D_000119D0);
+#if FW_VERSION == 103
+#endif
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin", D_000119F4);
+#if FW_VERSION == 103
+#endif
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin", D_000119F8);
+#if FW_VERSION == 103
+#endif
 
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_000023E4);
+extern "C" void func_000023E4(paf::PhWidget *w, paf::PhTimer *t, int id, NetconfOskState *osk)
+{
+    SceUtilityOskData *data = &osk->data;
+
+    if (data->result != 0) {
+        w->KillTimerCB(3);
+        func_00005A9C();
+        func_000004B4();
+        func_0000D180();
+        paf::PhWidget *root = w->unk1D0;
+        if (root != 0) {
+            root->ShowFade(NETCONF_FADE_MS, true, 0);
+        }
+        osk->active = 0;
+        osk->cb(w, (s32) t, id, data);
+    } else if (func_00000448() != 0 && osk->closing == 0) {
+        paf::View *view = paf::View::Find("osk");
+
+        if (view != 0) {
+            NetconfPluginFuncs *iface = (NetconfPluginFuncs *) view->GetInterface(1);
+
+            if (iface != 0) {
+                ((void (*)(void)) iface->unk4)();
+                osk->closing = 1;
+            }
+        }
+        w->KillTimerCB(3);
+        func_000004B4();
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 152
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_00011E28);
+#endif
+#endif
 
+#if FW_VERSION >= 152
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_00011E2C);
+#endif
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -6658,15 +6816,24 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001AC24);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 152
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_00011E3C);
+#endif
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/netconf_plugin", D_00011E48);
+#if FW_VERSION == 152
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 152
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_00011E70);
+#endif
+#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
@@ -6674,18 +6841,66 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin", D_0001AC64);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 152
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_00011E7C);
+#endif
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/netconf_plugin", D_00011EA0);
+#if FW_VERSION == 152
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 152
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_00011EC4);
+#endif
+#endif
 
+#if FW_VERSION >= 152
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/netconf_plugin", D_00011EC8);
+#endif
+#endif
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_000024F0(paf::PhWidget *w, paf::PhTimer *t, int id, NetconfOskState *osk)
+{
+    SceUtilityOskData *data = &osk->data;
+
+    if (data->result != 0) {
+        w->KillTimerCB(3);
+        func_00005A9C();
+        func_000004B4();
+        func_0000D180();
+        paf::PhWidget *root = w->unk1D0;
+        if (root != 0) {
+            root->ShowFade(NETCONF_FADE_MS, true, 0);
+        }
+        osk->active = 0;
+        osk->cb(w, (s32) t, id, data);
+    } else if (func_0000040C() != 0 && osk->closing == 0) {
+        paf::View *view = paf::View::Find("osk");
+
+        if (view != 0) {
+            NetconfPluginFuncs *iface = (NetconfPluginFuncs *) view->GetInterface(1);
+
+            if (iface != 0) {
+                ((void (*)(void)) iface->unk4)();
+                osk->closing = 1;
+            }
+        }
+        w->KillTimerCB(3);
+        func_000004B4();
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000024F0);
 #endif
 
@@ -7122,7 +7337,25 @@ VMapNode *VMap::FindNode(const Str_000032BC &key) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 201
+VMapNode *VMap::FindNode(const Str_000032BC &key) {
+    VMapNode *n = this->root;
+    VMapLess less;
+
+    while (n != 0) {
+        if (less(key, n->kv.key)) {
+            n = n->left;
+        } else if (less(n->kv.key, key)) {
+            n = n->right;
+        } else {
+            return n;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000271C);
 #endif
 
