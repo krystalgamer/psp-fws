@@ -2106,7 +2106,18 @@ void func_0000B8D0(VideoThumbWidget *arg0, s32 arg1) {
     arg0->unk340 = 1;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B8E0);
+struct Obj0B8E0 { u8 pad00[0x339]; u8 unk339; u8 pad33A[0xE]; u8 unk348; };
+
+extern "C" void func_0000B8E0(Class_00041598 *o, float x, float y, float z) {
+    if (x - (float)(s32)x != 0.0f || y - (float)(s32)y != 0.0f) {
+        ((Obj0B8E0 *)o)->unk348 = 0;
+    } else {
+        ((Obj0B8E0 *)o)->unk348 = 1;
+    }
+    ((paf::PhWidget *)o)->SetPos_ontimer(vec4(x, y, z, 1.0f), 0);
+    ((paf::PhHandler *)o)->KillTimerCB(0x1000001);
+    ((Obj0B8E0 *)o)->unk339 = 1;
+}
 
 extern "C" void func_0000B984(Class_00041598 *obj, float x, float y, float z) {
     vec4 v;

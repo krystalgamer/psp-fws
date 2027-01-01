@@ -675,15 +675,14 @@ extern "C" s32 func_00019B18(s32 *p, s32 a1, s32 a2, s32 a3, s32 a4, Msg28 m, u8
 }
 
 struct Arg19BA0 { s32 w[10]; };
-extern "C" s32 func_0000CCD8(void *, void *, s32, s32, s32, Arg19BA0 *, u8);
+extern "C" s32 func_0000CCD8(void *, void *, s32, s32, s32, Arg19BA0, u8);
 
-extern "C" s32 func_00019BA0(void **o, void *a1, s32 a2, s32 a3, s32 a4, Arg19BA0 *src, s32 flag) {
-    Arg19BA0 info = *src;
+extern "C" s32 func_00019BA0(void **o, void *a1, s32 a2, s32 a3, s32 a4, Arg19BA0 info, s32 flag) {
     u8 f = flag;
     if (*o == 0) {
         return 0;
     }
-    return func_0000CCD8(*o, a1, a2, a3, a4, &info, f);
+    return func_0000CCD8(*o, a1, a2, a3, a4, info, f);
 }
 #endif
 

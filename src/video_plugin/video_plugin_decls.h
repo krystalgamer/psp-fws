@@ -4386,7 +4386,7 @@ extern M2C_UNK D_00048F38;
 extern M2C_UNK D_00049618;
 extern s32 D_0004A708;
 extern volatile u8 D_0004A9E2;
-extern u8 D_0004A9FB;
+extern volatile u8 D_0004A9FB;
 extern VideoPlayerApp *D_0004AA04;
 extern void *D_0004AB58;
 extern s32 D_0004AB60;

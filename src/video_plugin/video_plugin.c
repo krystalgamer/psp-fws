@@ -2921,7 +2921,36 @@ extern "C" void func_000028D0(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00002968);
+struct Iface028D0;
+extern "C" void func_00002A2C(s32, s32, s32);
+extern "C" void func_00002BAC_v150(void);
+extern "C" void func_000021AC(void);
+extern const char D_00045BB0[];
+extern u8 D_0004A9E0;
+extern u8 D_0004A9F8;
+struct Dev02968 { void **vt; };
+struct Obj02968 { u8 pad00[8]; Dev02968 *dev; };
+extern void **D_0004AA08;
+
+extern "C" void func_00002968(void) {
+    if (D_00045A3C != 0) {
+        func_00001D88((Obj1D88 *)D_00045A3C, 1);
+    }
+    paf::View *v = (paf::View *)paf::View::Find(D_00045BB0);
+    if (v != 0) {
+        void **i = (void **)v->GetInterface(1);
+        if (i != 0) {
+            ((void (*)(s32))i[1])(1);
+        }
+    }
+    D_0004A9E0 = 1;
+    func_00002A2C(3, 1, 1);
+    func_00002BAC_v150();
+    ((void (*)(Dev02968 *))((Obj02968 *)D_0004AA08)->dev->vt[0xEC / 4])(((Obj02968 *)D_0004AA08)->dev);
+    func_000021AC();
+    ((void (*)(void))func_0000A3EC)();
+    D_0004A9F8 = 0;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00002A2C);
 
@@ -4247,7 +4276,25 @@ extern "C" bool func_00004714(void) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00004774);
+struct Job04774 { s32 arg; u8 done; u8 pad05[0x3F]; };
+extern "C" void func_000024D4(s32);
+extern "C" s32 func_00004818(void *);
+extern "C" void func_000049C4();
+
+extern "C" void func_00004774(s32 arg0) {
+    D_0004A9FB = 0;
+    if (D_0004A9E2 != 0) {
+        return;
+    }
+    Job04774 *job = (Job04774 *)sce_paf_private_malloc(sizeof(Job04774));
+    job->done = 0;
+    job->arg = arg0;
+    D_0004AA14 = Job_Start(0, (s32 *)func_00004818, (s32)job, -1, -1, func_000049C4);
+    if (D_0004AA14 == 0) {
+        func_000024D4(0);
+    }
+    D_0004A9FB = 1;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00004818);
 

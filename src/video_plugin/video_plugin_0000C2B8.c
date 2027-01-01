@@ -283,7 +283,24 @@ s32 func_0000C6DC(VideoStateObj *arg0, s32 * arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000DE34);
+struct Obj0DE34 { u8 pad00[0x18]; PlaneOwner12BF4 *unk18; u8 pad1C[0x20]; s32 unk3C; s32 unk40; u8 pad44[0xC]; s32 unk50; };
+extern "C" void func_0000D404(u8 *, s32, u8);
+extern "C" void func_00010F9C(PlayerHolder *);
+
+void func_0000DE34(VideoStateObj *arg0, s32 mode, s32 a2) {
+    if (mode == 1 && ((Obj0DE34 *)arg0)->unk50 == 0) {
+        ((Obj0DE34 *)arg0)->unk40 = ((Obj0DE34 *)arg0)->unk3C;
+        func_0000D404((u8 *)arg0, 0, 0);
+        func_00010F9C((PlayerHolder *)arg0);
+    } else if (mode == 0 && ((Obj0DE34 *)arg0)->unk50 == 1) {
+        func_0000D404((u8 *)arg0, ((Obj0DE34 *)arg0)->unk40, 0);
+        func_00010F9C((PlayerHolder *)arg0);
+    }
+    ((Obj0DE34 *)arg0)->unk50 = mode;
+    if (((Obj0DE34 *)arg0)->unk18 != 0) {
+        func_00012BF4(((Obj0DE34 *)arg0)->unk18, mode, a2);
+    }
+}
 #endif
 
 #if FW_VERSION == 100
