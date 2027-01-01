@@ -347,7 +347,7 @@ void paf::PhXmBar::ScrollLeft(float t, paf::PhEvent *ev) {
     }
     s32 oldItem = xm_cur_item((*(PafArray<paf::PhXmList *> *) &columns)[oldIdx]);
     vec4 pos;
-    pos.x = 0.0f - (float) (oldIdx - 1) * *(float *) ((u8 *) this + 0x33C);
+    pos.x = 0.0f - (float) (oldIdx - 1) * pitch;
     pos.y = 0.0f;
     pos.z = 0.0f;
     pos.w = XMBAR_F_1_L;
@@ -355,7 +355,7 @@ void paf::PhXmBar::ScrollLeft(float t, paf::PhEvent *ev) {
     pos.x = -pos.x;
     pos.y = 0.0f;
     xm_vC4((*(PafArray<paf::PhXmList *> *) &columns)[curList - 1], 0x1000001, t, 0.0f, 4, pos);
-    pos.x += *(float *) ((u8 *) this + 0x344) + *(float *) ((u8 *) this + 0x33C);
+    pos.x += gapLeft + pitch;
     xm_vC4((*(PafArray<paf::PhXmList *> *) &columns)[curList], 0x1000001, t, 0.0f, 4, pos);
     (*(PafArray<paf::PhXmList *> *) &columns)[curList]->FocusOut(t);
     (*(PafArray<paf::PhXmList *> *) &columns)[curList]->HideItems(t, 0.0f);
@@ -388,7 +388,7 @@ void paf::PhXmBar::ScrollRight(float t, paf::PhEvent *ev) {
     }
     s32 oldItem = xm_cur_item((*(PafArray<paf::PhXmList *> *) &columns)[oldIdx]);
     vec4 pos;
-    pos.x = 0.0f - (float) (oldIdx + 1) * *(float *) ((u8 *) this + 0x33C);
+    pos.x = 0.0f - (float) (oldIdx + 1) * pitch;
     pos.y = 0.0f;
     pos.z = 0.0f;
     pos.w = XMBAR_F_1_R;
@@ -396,7 +396,7 @@ void paf::PhXmBar::ScrollRight(float t, paf::PhEvent *ev) {
     pos.x = -pos.x;
     pos.y = 0.0f;
     xm_vC4((*(PafArray<paf::PhXmList *> *) &columns)[curList + 1], 0x1000001, t, 0.0f, 4, pos);
-    pos.x -= *(float *) ((u8 *) this + 0x340) + *(float *) ((u8 *) this + 0x33C);
+    pos.x -= gapRight + pitch;
     xm_vC4((*(PafArray<paf::PhXmList *> *) &columns)[curList], 0x1000001, t, 0.0f, 4, pos);
     (*(PafArray<paf::PhXmList *> *) &columns)[curList]->FocusOut(t);
     (*(PafArray<paf::PhXmList *> *) &columns)[curList]->HideItems(t, 0.0f);
@@ -434,7 +434,7 @@ void paf::PhXmBar::Redraw(int idx, int itemIdx) {
     }
     paf::PhWidget *bar = *(paf::PhWidget **) ((u8 *) this + 0x330);
     vec4 pos;
-    pos.x = 0.0f - (float) idx * *(float *) ((u8 *) this + 0x33C);
+    pos.x = 0.0f - (float) idx * pitch;
     pos.y = 0.0f;
     pos.z = 0.0f;
     pos.w = XMBAR_F_1_RD;
@@ -444,12 +444,12 @@ void paf::PhXmBar::Redraw(int idx, int itemIdx) {
     curList = idx;
     for (s32 i = 0; i < numColumns; i++) {
         s32 cur = curList;
-        float pitch = *(float *) ((u8 *) this + 0x33C);
-        pos.x = (float) cur * pitch - (float) (cur - i) * pitch;
+        float step = pitch;
+        pos.x = (float) cur * step - (float) (cur - i) * step;
         if (i < cur) {
-            pos.x -= *(float *) ((u8 *) this + 0x340);
+            pos.x -= gapRight;
         } else if (i > cur) {
-            pos.x += *(float *) ((u8 *) this + 0x344);
+            pos.x += gapLeft;
         }
         paf::PhXmList *list = (*(PafArray<paf::PhXmList *> *) &columns)[i];
         list->SetPos_ontimer(pos, 0);

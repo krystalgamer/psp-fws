@@ -1391,6 +1391,6 @@ func_0010B918 = _ZN17Appear_10B918_1506MethodEii;
 func_00105F98 = _ZN10Appear_1047SetSizeERK4vec4;
 func_000FDB34 = _ZN12Appear_FDA6011SetPrimTypeEi;
 func_000850D8 = _ZN9Obj_850D86UpdateEv;
-func_00087DA4 = _ZN14PhIPAddr_87DA46MethodEv;
+func_00087DA4 = _ZN3paf8PhIPAddr14CreateChildrenEv;
 _ZTV9SRender_D = D_0016EE58 - 8;
 _ZTV14AppearBg_87DA4 = D_00130148 - 8;

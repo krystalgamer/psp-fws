@@ -235,32 +235,19 @@ struct WidgetV_87DA4 : public paf::PhWidget {
     }
 };
 
-struct PhIPAddr_87DA4 {
-    u8 pad0[0x208];
-    float unk208;
-    u8 pad20C[4];
-    vec4 color210;
-    u8 pad220[0x348 - 0x220];
-    SRender_E1B4C sr;
-    paf::PhSText *digits[10];
-    paf::PhSText *dotTex;
-    WidgetV_87DA4 *bg;
-    WidgetV_87DA4 *focus;
-    paf::PhNumSpin *spins[4];
-    WidgetV_87DA4 *dots[3];
-    s32 Method();
-};
-
-s32 PhIPAddr_87DA4::Method() {
+s32 paf::PhIPAddr::CreateChildren() {
     WidgetV_87DA4 *bg = (WidgetV_87DA4 *)::operator new(0x330);
     AppearBg_87DA4 *app = new AppearBg_87DA4();
     func_0008A498(bg, this, app);
     this->bg = bg;
     bg->call6C(0xF, 0x20);
-    this->bg->call6C(0x19, 1);
-    this->bg->SetColor(this->color210);
-    this->bg->SetVisible(1, this->unk208);
-    this->bg->SetDisp(0, 0);
+    this->bg->vfunc6C(0x19, 1);
+    this->bg->SetColor(this->color);
+    this->bg->SetVisible(1, this->metaAlpha);
+    paf::PhWidget *shown = this->bg;
+    shown->unk1FE = 0;
+    shown->unk1FF = 0;
+    shown->UpdateCameras();
 
     WidgetV_87DA4 *focus = (WidgetV_87DA4 *)::operator new(0x340);
     func_00080E7C(focus, this, 0);
@@ -276,33 +263,33 @@ s32 PhIPAddr_87DA4::Method() {
     this->focus->SetCallBack(0x20006, (CbFn_87DA4)func_000E2F5C, this);
 
     paf::PhSText *dotTex = (paf::PhSText *)::operator new(0x1A0);
-    func_000765C0(dotTex, &this->sr, 0);
-    this->dotTex = dotTex;
+    func_000765C0(dotTex, this->render348, 0);
+    this->dotText = dotTex;
     ((void (*)(void *, s32, float))func_000CE8C4)(dotTex, 0x1B, 7.605f);
-    ((void (*)(void *, s32, s32))func_000CE7E4)(this->dotTex, 0xF, 0x70);
-    ((void (*)(void *, s32, s32))func_000CE7E4)(this->dotTex, 0xE, 0x30);
+    ((void (*)(void *, s32, s32))func_000CE7E4)(this->dotText, 0xF, 0x70);
+    ((void (*)(void *, s32, s32))func_000CE7E4)(this->dotText, 0xE, 0x30);
     {
         Str_87DA4 s(".");
-        ((s32 (*)(void *, void *))func_000CECE4)(this->dotTex, &s);
+        ((s32 (*)(void *, void *))func_000CECE4)(this->dotText, &s);
     }
 
     for (s32 i = 0; i < 3; i++) {
         WidgetV_87DA4 *dot = (WidgetV_87DA4 *)::operator new(0x330);
-        AppearDot_87DA4 *da = new AppearDot_87DA4(this->dotTex);
-        new (dot) paf::PhLabelText((paf::PhWidget *)this, (paf::PhAppear *)da);
+        AppearDot_87DA4 *da = new AppearDot_87DA4(this->dotText);
+        new (dot) paf::PhLabelText(this, (paf::PhAppear *)da);
         this->dots[i] = dot;
-        dot->SetColor(this->color210);
-        this->dots[i]->SetVisible(1, this->unk208);
+        dot->SetColor(this->color);
+        this->dots[i]->SetVisible(1, this->metaAlpha);
     }
 
     for (s32 i = 0; i < 10; i++) {
         paf::PhSText *t = (paf::PhSText *)::operator new(0x1A0);
-        func_000765C0(t, &this->sr, 0);
+        func_000765C0(t, this->render348, 0);
         this->digits[i] = t;
     }
 
     for (s32 i = 0; i < 4; i++) {
-        paf::PhNumSpin *sp = new paf::PhNumSpin((paf::PhWidget *)this, 0);
+        paf::PhNumSpin *sp = new paf::PhNumSpin(this, 0);
         this->spins[i] = sp;
         sp->Create(0, 255, true, 3, this->digits, 0);
         this->spins[i]->vfunc6C(0xE, 2);
@@ -338,7 +325,7 @@ s32 PhIPAddr_87DA4::Method() {
     this->focus->SetPos(*(const vec4 *)&D_00139870);
     this->focus->SetSize(*(const vec4 *)&D_00139860);
     this->bg->SetPos(*(const vec4 *)&D_00139870);
-    this->bg->call74(0x12, *(const vec4 *)&D_00139860);
+    this->bg->vfunc74(0x12, *(const vec4 *)&D_00139860);
 
     for (s32 i = 0; i < 4; i++) {
         this->spins[i]->SetCallBack(0x20005, (CbFn_87DA4)on_spin_up, this);
@@ -348,7 +335,7 @@ s32 PhIPAddr_87DA4::Method() {
         this->spins[i]->SetCallBack(0x180009, (CbFn_87DA4)on_spin_change, this);
     }
 
-    func_00088810((paf::PhIPAddr *) this);
+    func_00088810(this);
     return 0;
 }
 
