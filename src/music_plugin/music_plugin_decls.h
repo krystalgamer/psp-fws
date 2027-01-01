@@ -1476,10 +1476,21 @@ public:
     s32 f10;
     u8 *f14;
     RingEntry4E7BC *f18;
-    u8 *f1C;
-    u8 pad20[0x20];
+    u8 *f1C; /* 0x2000 bytes of silence */
+    volatile s32 f20;
+    volatile s32 f24;
+    volatile s32 f28; /* blocks queued */
+    volatile s32 f2C; /* silent blocks queued */
+    s32 f30;
+    s32 f34;
+    s32 f38;
+    s32 f3C;
     Class_0005E098 unk40;
     Class_00060C38 unk48;
+    u8 f90[0x1200];
+    RingEntry4E7BC f1290;
+    Class_000609C0_3();
+    Class_000609C0_3(s32 a1, s32 a2, s32 a3, s32 a4);
     virtual ~Class_000609C0_3();
     virtual void v0();
     virtual void v1();
@@ -7325,13 +7336,29 @@ s32 func_0004EE18(MusicMainObj *arg0);
 s32 func_0004EEC0(MusicMainObj *arg0);
 void func_0004EF00(MusicRingCtx *arg0, s32 arg1);
 s32 func_0004EF08(MusicRingCtx *arg0);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0004EF10(Class_000609C0_3 *obj);
+#else
 s32 func_0004EF10(Class_000609C0_2 *obj);
+#endif
 s32 func_0004EF64(MusicRingCtx *arg0);
 s32 func_0004EF74(MusicRingCtx *arg0);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0004EF84(Class_000609C0_3 *obj, s32);
+#else
 s32 func_0004EF84(struct S_4EF84 *obj, s32);
+#endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0004F050(struct Self4F050_150 *obj, struct Buf4F050 *buf);
+#else
 s32 func_0004F050(struct Self4F050 *obj, struct Buf4F050 *buf);
+#endif
 s32 func_0004F27C(struct S_4F27C *obj, s32);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0004F410(struct Self4F410_150 *obj, struct Elem4F410 *elem);
+#else
 s32 func_0004F410(struct Self4F410 *obj, struct Elem4F410 *elem);
+#endif
 void func_0004F59C(s32 arg0);
 void func_0004F5B8(s32 arg0);
 void func_0004F5D4(s32 arg0);
