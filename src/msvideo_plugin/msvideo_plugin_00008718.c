@@ -2112,10 +2112,6 @@ void func_0000BBA0(void) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-/* paf::View::StopSoundAll is not declared in paf.h */
-struct SystemView : public paf::View {
-    void StopSoundAll();
-};
 extern "C" {
 s32 func_0000D0D0(void);
 s32 func_000192F4(void *, s32);
@@ -2180,7 +2176,7 @@ extern "C" s32 func_0000C9E8(Unk_D_000663E8 *o, s32 mode) {
 #endif
         paf::View *view = paf::View::Find(D_00062484);
         if (view != 0) {
-            ((SystemView *) view)->StopSoundAll();
+            view->StopSoundAll();
         }
         paf::Framework *fw = paf::Framework::Instance();
         bool old = fw->f8C;

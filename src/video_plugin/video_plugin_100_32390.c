@@ -1979,7 +1979,7 @@ struct RCPtr349AC {
 };
 
 struct PoolHost349AC {
-    u8 pad0[0x1B4];
+    u8 pad0[PER_FW(0x1B4, 0x1B8, 0x1B8, 0x1B8)];
     paf::SurfacePool *pool1B4;
 };
 
@@ -2008,6 +2008,7 @@ struct Obj349AC {
     u8 pad18[8];
     RCPtr349AC surf20;
     void Method_349AC();
+    void ShowCapture(u8 opaque);
 };
 #endif
 
@@ -2107,12 +2108,35 @@ s32 func_000349A0(VideoThumbCtx *arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00036D2C);
-#endif
+#if FW_VERSION >= 103 && FW_VERSION < 201
+static inline bool HasSurface(const paf::SurfaceRCPtr<paf::Surface> &t) { return t.ptr != 0; }
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00038308);
+/* shows the captured picture of the screen behind the menu; faded for most menus (name inferred) */
+void Obj349AC::ShowCapture(u8 opaque) {
+    paf::PhScene *scene = (w14 != 0 && w14->vIsInherit(paf::PhScene::WidgetType())) ? (paf::PhScene *) w14 : 0;
+    if (scene == 0) {
+        return;
+    }
+    paf::SurfaceRCPtr<paf::Surface> surf(*(const paf::SurfaceRCPtr<paf::Surface> *) ((char *) scene->GetCamera(0) + 0x454));
+    paf::SurfaceRCPtr<paf::Surface> copy(0);
+    copy = ::new paf::Surface(f04->pool1B4, surf.ptr->width, surf.ptr->height, (ImageMode) surf.ptr->mode, (ImageOrder) 2, true, 1);
+    paf::Surface *s = copy.ptr;
+    if (HasSurface(copy) && surf.ptr != 0) {
+        s->Copy(0, surf, surf.ptr->GetActivePage((paf::Surface::PageMode) 0));
+    }
+    PlaneVt349AC *plane = (PlaneVt349AC *) w14->FindChild("video_screen_capture_plane", 0);
+    if (plane != 0 && HasSurface(copy)) {
+        plane->vA8(&copy, 0);
+        plane->v6C(7, 0x10);
+        if (opaque) {
+            plane->v70(0x14, 1.0f);
+        } else {
+            plane->v70(0x14, 0.3f);
+        }
+    }
+}
+
+extern const s32 kVtblHdr_49CDC[3] = { 0 };
 #endif
 
 #if FW_VERSION < 201
