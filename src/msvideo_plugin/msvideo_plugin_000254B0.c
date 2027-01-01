@@ -149,11 +149,11 @@ done:
 }
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION == 100
 extern const u32 D_00048EA4[3] = { 0, 0, 0 };
 #endif
 
+#if FW_VERSION < 201
 extern "C" void func_000257D8(u16 *a0, u16 *a1);
 #endif
 
@@ -445,15 +445,28 @@ void func_00028678(void) {
     D_00081240 = 0;
     D_00081242 = 0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000254B0", func_0002868C);
+extern "C" void func_0002868C(s16 *in, s16 *out) {
+    *out++ = (in[0] + D_00081240) >> 1;
+    *out++ = (in[1] + D_00081242) >> 1;
+    u32 i = 0;
+    s16 *p = in;
+    for (; i < 0x7FE; i += 2) {
+        *out++ = p[0];
+        *out++ = p[1];
+        *out++ = (p[0] + p[2]) >> 1;
+        *out++ = (p[1] + p[3]) >> 1;
+        p += 2;
+    }
+    s16 *last = in + 0x7FE;
+    out[0] = last[0];
+    out[1] = last[1];
+    D_00081240 = last[0];
+    D_00081242 = last[1];
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000254B0", func_00027B14);
-
 extern "C" char D_0004B7DC[];
 extern "C" u8 D_0007C340[];
 #endif
@@ -563,9 +576,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_000254B0", func_00027F54);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000254B0", func_00028ACC);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_0004C644);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_0004C660);

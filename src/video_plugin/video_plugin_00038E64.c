@@ -658,11 +658,11 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E798);
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E83C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003E9DC);
+
+extern "C" s32 func_0002E6C4(s32 *, s32, s32, s32);
 #endif
 
 #if FW_VERSION == 150
-extern "C" s32 func_0002E6C4(s32 *, s32, s32, s32);
-
 extern "C" s32 func_0003EBEC(EngineState *st) {
     func_0002C600((VideoStateObj *) st->cmdLock);
     if (st->state != 0) {
@@ -677,8 +677,6 @@ extern "C" s32 func_0003EBEC(EngineState *st) {
 #endif
 
 #if FW_VERSION == 152
-extern "C" s32 func_0002E6C4(s32 *, s32, s32, s32);
-
 extern "C" s32 func_0003EBEC(EngineState *st) {
     func_0002C600((VideoStateObj *) st->cmdLock);
     if (st->state != 0) {
@@ -692,447 +690,225 @@ extern "C" s32 func_0003EBEC(EngineState *st) {
 }
 #endif
 
-#if FW_VERSION == 150
-struct Au3C270;
-
-extern "C" {
-extern char D_00045018[], D_00045024[], D_00045030[], D_0004503C[], D_00045048[], D_00045054[], D_0004505C[];
-extern u8 *D_00045A6C;
-extern s32 D_000463A8;
-extern u8 *D_000463AC[3];
-void func_0003E79C(CThread *);
-void func_0003EED8(char *);
-s32 sceMpegQueryMemSize(s32);
-s32 sceMpegCreate(void *, void *, s32, void *, s32, s32, s32);
-s32 sceMpegInitAu(void *, s32, Au3C270 *);
-s32 sceMpeg_11CAB459(void *, s32 *, s32 *);
-}
-
-
-struct Base45158 {
-    Cx_00043A98 m04; u8 pad10[8];
-    Cx_00043A98 m18; u8 pad24[8];
-    Cx_00043A98 m2C; u8 pad38[8];
-    Cx_00043A98 m40; u8 pad4C[8];
-    Base45158() : m04(D_00045018), m18(D_00045018), m2C(D_00045018), m40(D_00045018) {}
-    virtual ~Base45158() {}
-    virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
-    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B();
-};
-
-
-class Class_00043FD0_NV {
-public:
-    virtual void w0(); virtual void w1(); virtual void w2();
-    virtual void w3(); virtual void w4();
-    Class_00043FD0_NV(M2C_UNK, M2C_UNK);
-    ~Class_00043FD0_NV();
-    u8 pad04[0x34];
-};
-
-
-class Class_00043FF0_NV {
-public:
-    virtual void z0(); virtual void z1(); virtual void z2();
-    ~Class_00043FF0_NV();
-};
-
-
-struct AvcBuf38E8C {
-    u8 pad0[0x14];
-    s32 f14;
-    u8 pad18[0xC];
-    void *au;
-    s32 mpeg;
-    u8 pad2C[0xC];
-};
-
-
-struct AtracBuf38E8C {
-    u8 pad0[0xC];
-    s32 fC;
-    void *au;
-    u8 pad14[8];
-};
-
-
-struct PcmBuf38E8C {
-    u8 pad0[0xC];
-    void *au;
-    s32 pad10;
-};
-
-
-struct Thread38E8C : public CThread {
-    u8 pad_t[0x54 - sizeof(CThread)];
-    void *ringbuf54;
-    u8 pad58[4];
-    u8 obj5C[0x10];
-    Thread38E8C() { func_0003E79C(this); }
-    void *GetRingBuf() { return ringbuf54; }
-};
-
-struct Obj3A400 {
-    u8 pad0[0x68];
-    u8 q68[0x34];
-    u8 lock9C[0x6D8];
-    volatile s32 m774;
-    volatile u32 m778;
-    s32 m77C;
-    s32 m780;
-    volatile u8 m784;
-    void Method_3A400(s32 a1, s32 a2, u32 cmd);
-};
-
-struct Sub3A518 {
-    virtual void v0();
-    virtual void v1();
-    virtual s32 v2(); /* +0x08 */
-    virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
-    virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10();
-    virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
-    virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
-    virtual s32 v23(); /* +0x5C */
-    virtual s32 v24(); /* +0x60 */
-};
-
-struct Obj3A518 {
-    u8 pad0[0x68];
-    u8 m68[0x2C];
-    Sub3A518 *m94;
-    u8 pad98[0xC];
-    s32 mA4;
-    s32 mA8;
-    s32 mAC;
-    s32 mB0;
-    s32 mB4;
-    s32 mB8;
-    s32 mBC;
-    s32 mC0;
-    s32 mC4;
-    u8 mC8;
-    u8 padC9[3];
-    u8 mCC[4];
-    s32 Method_3A518(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
-};
-
-struct Sub3A6B4 {
-    virtual void v0();
-    virtual void v1();
-    virtual s32 v8();       /* +0x8 (2) */
-    virtual void vC(s32);   /* +0xC (3) */
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8_(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual s32 v30(s32, s32 *); /* +0x30 (12) */
-    virtual void v13();
-    virtual s32 v38();      /* +0x38 (14) */
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
-    virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
-    virtual s32 v5C();      /* +0x5C (23) */
-    virtual void v60();     /* +0x60 (24) */
-};
-
-struct Obj3A6B4 {
-    u8 pad0[0x68];
-    u8 m68[0x2C];
-    Sub3A6B4 *m94;
-    u8 pad98[0xC];
-    s32 mA4;
-    s32 mA8;
-    s32 mAC;
-    s32 mB0;
-    s32 mB4;
-    s32 mB8;
-    s32 mBC;
-    s32 mC0;
-    s32 mC4;
-    bool mC8;
-    u8 padC9[3];
-    u8 mCC[0x10];
-    u8 padDC[0x788 - 0xDC];
-    s32 m788;
-    s32 m78C;
-    s32 m790;
-    s32 Method_3A6B4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, bool a9);
-};
-
-extern "C" s32 func_00022C18(s32, s32, s32);
-
-struct Obj3A8F8 {
-    u8 pad0[0x94 + LAYOUT_103_P4 + LAYOUT_150_M40];
-    void *p94;
-    u8 pad98[4];
-    u8 m9C[0x70 + LAYOUT_150_P24];
-    s32 w10C;
-    s32 w110;
-    bool b114;
-    u8 pad115[3];
-    s32 w118;
-    s32 w11C;
-    bool b120;
-    s32 Method_3A8F8(s32 idx, s32 a2);
-};
-
-s32 Obj3A8F8::Method_3A8F8(s32 idx, s32 a2) {
-    Obj3A8F8 *self = this;
-    s32 ret = 0;
-    s32 tmp[4];
-    func_0002C600((VideoStateObj *)((s32)&self->m9C));
-    switch (idx) {
-    case 0: {
-        ((s32 (*)(void *))(*(void ***)self->p94)[(0x5C + LAYOUT_103_P4) / 4])(self->p94);
-        ((s32 (*)(void *, s32, s32 *, s32 *))(*(void ***)self->p94)[0x24 / 4])(self->p94, a2, tmp, &self->w110);
-        s32 w = self->w110;
-        func_00022C18((s32)self->p94, w, (s32)&self->w10C);
-        self->b114 = true;
-        ((s32 (*)(void *))(*(void ***)self->p94)[(0x60 + LAYOUT_103_P4) / 4])(self->p94);
-        break;
-    }
-    case 1: {
-        ((s32 (*)(void *))(*(void ***)self->p94)[(0x5C + LAYOUT_103_P4) / 4])(self->p94);
-        ((s32 (*)(void *, s32, s32 *, s32 *))(*(void ***)self->p94)[0x24 / 4])(self->p94, a2, tmp, &self->w11C);
-        s32 w = self->w11C;
-        func_00022C18((s32)self->p94, w, (s32)&self->w118);
-        self->b120 = true;
-        ((s32 (*)(void *))(*(void ***)self->p94)[(0x60 + LAYOUT_103_P4) / 4])(self->p94);
-        break;
-    }
-    default:
-        ret = 1;
-        break;
-    }
-    func_0002C61C((VideoStateObj *)((s32)&self->m9C));
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 152
-struct Au3C270;
-
-extern "C" {
-extern char D_00045018[], D_00045024[], D_00045030[], D_0004503C[], D_00045048[], D_00045054[], D_0004505C[];
-extern u8 *D_00045A6C;
-extern s32 D_000463A8;
-extern u8 *D_000463AC[3];
-void func_0003E79C(CThread *);
-void func_0003EED8(char *);
-s32 sceMpegQueryMemSize(s32);
-s32 sceMpegCreate(void *, void *, s32, void *, s32, s32, s32);
-s32 sceMpegInitAu(void *, s32, Au3C270 *);
-s32 sceMpeg_11CAB459(void *, s32 *, s32 *);
-}
-
-
-struct Base45158 {
-    Cx_00043A98 m04; u8 pad10[8];
-    Cx_00043A98 m18; u8 pad24[8];
-    Cx_00043A98 m2C; u8 pad38[8];
-    Cx_00043A98 m40; u8 pad4C[8];
-    Base45158() : m04(D_00045018), m18(D_00045018), m2C(D_00045018), m40(D_00045018) {}
-    virtual ~Base45158() {}
-    virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
-    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B();
-};
-
-
-class Class_00043FD0_NV {
-public:
-    virtual void w0(); virtual void w1(); virtual void w2();
-    virtual void w3(); virtual void w4();
-    Class_00043FD0_NV(M2C_UNK, M2C_UNK);
-    ~Class_00043FD0_NV();
-    u8 pad04[0x34];
-};
-
-
-class Class_00043FF0_NV {
-public:
-    virtual void z0(); virtual void z1(); virtual void z2();
-    ~Class_00043FF0_NV();
-};
-
-
-struct AvcBuf38E8C {
-    u8 pad0[0x14];
-    s32 f14;
-    u8 pad18[0xC];
-    void *au;
-    s32 mpeg;
-    u8 pad2C[0xC];
-};
-
-
-struct AtracBuf38E8C {
-    u8 pad0[0xC];
-    s32 fC;
-    void *au;
-    u8 pad14[8];
-};
-
-
-struct PcmBuf38E8C {
-    u8 pad0[0xC];
-    void *au;
-    s32 pad10;
-};
-
-
-struct Thread38E8C : public CThread {
-    u8 pad_t[0x54 - sizeof(CThread)];
-    void *ringbuf54;
-    u8 pad58[4];
-    u8 obj5C[0x10];
-    Thread38E8C() { func_0003E79C(this); }
-    void *GetRingBuf() { return ringbuf54; }
-};
-
-struct Obj3A400 {
-    u8 pad0[0x68];
-    u8 q68[0x34];
-    u8 lock9C[0x6D8];
-    volatile s32 m774;
-    volatile u32 m778;
-    s32 m77C;
-    s32 m780;
-    volatile u8 m784;
-    void Method_3A400(s32 a1, s32 a2, u32 cmd);
-};
-
-struct Sub3A518 {
-    virtual void v0();
-    virtual void v1();
-    virtual s32 v2(); /* +0x08 */
-    virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
-    virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10();
-    virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
-    virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
-    virtual s32 v23(); /* +0x5C */
-    virtual s32 v24(); /* +0x60 */
-};
-
-struct Obj3A518 {
-    u8 pad0[0x68];
-    u8 m68[0x2C];
-    Sub3A518 *m94;
-    u8 pad98[0xC];
-    s32 mA4;
-    s32 mA8;
-    s32 mAC;
-    s32 mB0;
-    s32 mB4;
-    s32 mB8;
-    s32 mBC;
-    s32 mC0;
-    s32 mC4;
-    u8 mC8;
-    u8 padC9[3];
-    u8 mCC[4];
-    s32 Method_3A518(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
-};
-
-struct Sub3A6B4 {
-    virtual void v0();
-    virtual void v1();
-    virtual s32 v8();       /* +0x8 (2) */
-    virtual void vC(s32);   /* +0xC (3) */
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8_(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual s32 v30(s32, s32 *); /* +0x30 (12) */
-    virtual void v13();
-    virtual s32 v38();      /* +0x38 (14) */
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
-    virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
-    virtual s32 v5C();      /* +0x5C (23) */
-    virtual void v60();     /* +0x60 (24) */
-};
-
-struct Obj3A6B4 {
-    u8 pad0[0x68];
-    u8 m68[0x2C];
-    Sub3A6B4 *m94;
-    u8 pad98[0xC];
-    s32 mA4;
-    s32 mA8;
-    s32 mAC;
-    s32 mB0;
-    s32 mB4;
-    s32 mB8;
-    s32 mBC;
-    s32 mC0;
-    s32 mC4;
-    bool mC8;
-    u8 padC9[3];
-    u8 mCC[0x10];
-    u8 padDC[0x788 - 0xDC];
-    s32 m788;
-    s32 m78C;
-    s32 m790;
-    s32 Method_3A6B4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, bool a9);
-};
-
-extern "C" s32 func_00022C18(s32, s32, s32);
-
-struct Obj3A8F8 {
-    u8 pad0[0x94 + LAYOUT_103_P4 + LAYOUT_150_M40];
-    void *p94;
-    u8 pad98[4];
-    u8 m9C[0x70 + LAYOUT_150_P24];
-    s32 w10C;
-    s32 w110;
-    bool b114;
-    u8 pad115[3];
-    s32 w118;
-    s32 w11C;
-    bool b120;
-    s32 Method_3A8F8(s32 idx, s32 a2);
-};
-
-s32 Obj3A8F8::Method_3A8F8(s32 idx, s32 a2) {
-    Obj3A8F8 *self = this;
-    s32 ret = 0;
-    s32 tmp[4];
-    func_0002C600((VideoStateObj *)((s32)&self->m9C));
-    switch (idx) {
-    case 0: {
-        ((s32 (*)(void *))(*(void ***)self->p94)[(0x5C + LAYOUT_103_P4) / 4])(self->p94);
-        ((s32 (*)(void *, s32, s32 *, s32 *))(*(void ***)self->p94)[0x24 / 4])(self->p94, a2, tmp, &self->w110);
-        s32 w = self->w110;
-        func_00022C18((s32)self->p94, w, (s32)&self->w10C);
-        self->b114 = true;
-        ((s32 (*)(void *))(*(void ***)self->p94)[(0x60 + LAYOUT_103_P4) / 4])(self->p94);
-        break;
-    }
-    case 1: {
-        ((s32 (*)(void *))(*(void ***)self->p94)[(0x5C + LAYOUT_103_P4) / 4])(self->p94);
-        ((s32 (*)(void *, s32, s32 *, s32 *))(*(void ***)self->p94)[0x24 / 4])(self->p94, a2, tmp, &self->w11C);
-        s32 w = self->w11C;
-        func_00022C18((s32)self->p94, w, (s32)&self->w118);
-        self->b120 = true;
-        ((s32 (*)(void *))(*(void ***)self->p94)[(0x60 + LAYOUT_103_P4) / 4])(self->p94);
-        break;
-    }
-    default:
-        ret = 1;
-        break;
-    }
-    func_0002C61C((VideoStateObj *)((s32)&self->m9C));
-    return ret;
-}
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
+struct Au3C270;
+
+extern "C" {
+extern char D_00045018[], D_00045024[], D_00045030[], D_0004503C[], D_00045048[], D_00045054[], D_0004505C[];
+extern u8 *D_00045A6C;
+extern s32 D_000463A8;
+extern u8 *D_000463AC[3];
+void func_0003E79C(CThread *);
+void func_0003EED8(char *);
+s32 sceMpegQueryMemSize(s32);
+s32 sceMpegCreate(void *, void *, s32, void *, s32, s32, s32);
+s32 sceMpegInitAu(void *, s32, Au3C270 *);
+s32 sceMpeg_11CAB459(void *, s32 *, s32 *);
+}
+
+
+struct Base45158 {
+    Cx_00043A98 m04; u8 pad10[8];
+    Cx_00043A98 m18; u8 pad24[8];
+    Cx_00043A98 m2C; u8 pad38[8];
+    Cx_00043A98 m40; u8 pad4C[8];
+    Base45158() : m04(D_00045018), m18(D_00045018), m2C(D_00045018), m40(D_00045018) {}
+    virtual ~Base45158() {}
+    virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+    virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B();
+};
+
+
+class Class_00043FD0_NV {
+public:
+    virtual void w0(); virtual void w1(); virtual void w2();
+    virtual void w3(); virtual void w4();
+    Class_00043FD0_NV(M2C_UNK, M2C_UNK);
+    ~Class_00043FD0_NV();
+    u8 pad04[0x34];
+};
+
+
+class Class_00043FF0_NV {
+public:
+    virtual void z0(); virtual void z1(); virtual void z2();
+    ~Class_00043FF0_NV();
+};
+
+
+struct AvcBuf38E8C {
+    u8 pad0[0x14];
+    s32 f14;
+    u8 pad18[0xC];
+    void *au;
+    s32 mpeg;
+    u8 pad2C[0xC];
+};
+
+
+struct AtracBuf38E8C {
+    u8 pad0[0xC];
+    s32 fC;
+    void *au;
+    u8 pad14[8];
+};
+
+
+struct PcmBuf38E8C {
+    u8 pad0[0xC];
+    void *au;
+    s32 pad10;
+};
+
+
+struct Thread38E8C : public CThread {
+    u8 pad_t[0x54 - sizeof(CThread)];
+    void *ringbuf54;
+    u8 pad58[4];
+    u8 obj5C[0x10];
+    Thread38E8C() { func_0003E79C(this); }
+    void *GetRingBuf() { return ringbuf54; }
+};
+
+struct Obj3A400 {
+    u8 pad0[0x68];
+    u8 q68[0x34];
+    u8 lock9C[0x6D8];
+    volatile s32 m774;
+    volatile u32 m778;
+    s32 m77C;
+    s32 m780;
+    volatile u8 m784;
+    void Method_3A400(s32 a1, s32 a2, u32 cmd);
+};
+
+struct Sub3A518 {
+    virtual void v0();
+    virtual void v1();
+    virtual s32 v2(); /* +0x08 */
+    virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
+    virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10();
+    virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
+    virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
+    virtual s32 v23(); /* +0x5C */
+    virtual s32 v24(); /* +0x60 */
+};
+
+struct Obj3A518 {
+    u8 pad0[0x68];
+    u8 m68[0x2C];
+    Sub3A518 *m94;
+    u8 pad98[0xC];
+    s32 mA4;
+    s32 mA8;
+    s32 mAC;
+    s32 mB0;
+    s32 mB4;
+    s32 mB8;
+    s32 mBC;
+    s32 mC0;
+    s32 mC4;
+    u8 mC8;
+    u8 padC9[3];
+    u8 mCC[4];
+    s32 Method_3A518(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8);
+};
+
+struct Sub3A6B4 {
+    virtual void v0();
+    virtual void v1();
+    virtual s32 v8();       /* +0x8 (2) */
+    virtual void vC(s32);   /* +0xC (3) */
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8_(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual s32 v30(s32, s32 *); /* +0x30 (12) */
+    virtual void v13();
+    virtual s32 v38();      /* +0x38 (14) */
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
+    virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
+    virtual s32 v5C();      /* +0x5C (23) */
+    virtual void v60();     /* +0x60 (24) */
+};
+
+struct Obj3A6B4 {
+    u8 pad0[0x68];
+    u8 m68[0x2C];
+    Sub3A6B4 *m94;
+    u8 pad98[0xC];
+    s32 mA4;
+    s32 mA8;
+    s32 mAC;
+    s32 mB0;
+    s32 mB4;
+    s32 mB8;
+    s32 mBC;
+    s32 mC0;
+    s32 mC4;
+    bool mC8;
+    u8 padC9[3];
+    u8 mCC[0x10];
+    u8 padDC[0x788 - 0xDC];
+    s32 m788;
+    s32 m78C;
+    s32 m790;
+    s32 Method_3A6B4(s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, bool a9);
+};
+
+extern "C" s32 func_00022C18(s32, s32, s32);
+
+struct Obj3A8F8 {
+    u8 pad0[0x94 + LAYOUT_103_P4 + LAYOUT_150_M40];
+    void *p94;
+    u8 pad98[4];
+    u8 m9C[0x70 + LAYOUT_150_P24];
+    s32 w10C;
+    s32 w110;
+    bool b114;
+    u8 pad115[3];
+    s32 w118;
+    s32 w11C;
+    bool b120;
+    s32 Method_3A8F8(s32 idx, s32 a2);
+};
+
+s32 Obj3A8F8::Method_3A8F8(s32 idx, s32 a2) {
+    Obj3A8F8 *self = this;
+    s32 ret = 0;
+    s32 tmp[4];
+    func_0002C600((VideoStateObj *)((s32)&self->m9C));
+    switch (idx) {
+    case 0: {
+        ((s32 (*)(void *))(*(void ***)self->p94)[(0x5C + LAYOUT_103_P4) / 4])(self->p94);
+        ((s32 (*)(void *, s32, s32 *, s32 *))(*(void ***)self->p94)[0x24 / 4])(self->p94, a2, tmp, &self->w110);
+        s32 w = self->w110;
+        func_00022C18((s32)self->p94, w, (s32)&self->w10C);
+        self->b114 = true;
+        ((s32 (*)(void *))(*(void ***)self->p94)[(0x60 + LAYOUT_103_P4) / 4])(self->p94);
+        break;
+    }
+    case 1: {
+        ((s32 (*)(void *))(*(void ***)self->p94)[(0x5C + LAYOUT_103_P4) / 4])(self->p94);
+        ((s32 (*)(void *, s32, s32 *, s32 *))(*(void ***)self->p94)[0x24 / 4])(self->p94, a2, tmp, &self->w11C);
+        s32 w = self->w11C;
+        func_00022C18((s32)self->p94, w, (s32)&self->w118);
+        self->b120 = true;
+        ((s32 (*)(void *))(*(void ***)self->p94)[(0x60 + LAYOUT_103_P4) / 4])(self->p94);
+        break;
+    }
+    default:
+        ret = 1;
+        break;
+    }
+    func_0002C61C((VideoStateObj *)((s32)&self->m9C));
+    return ret;
+}
+
 s32 func_0003ED94(VideoWorkerCtrl *arg0, s32 arg1) {
     s32 var_v1;
 
@@ -1176,55 +952,29 @@ extern "C" s32 func_0003EDBC(EngineState *st, s32 a1, s32 a2) {
 }
 #endif
 
-#if FW_VERSION == 150
-struct VidMtx9C {
-    u8 pad0[0x9C + LAYOUT_103_P4 + LAYOUT_150_M40];
-    CMutex mutex;
-};
-
-
-extern "C" s32 func_0003AA88(VidMtx9C *a0, s32 *a1, s32 *a2);
-
-s32 func_0003AA88(VidMtx9C *a0, s32 *a1, s32 *a2) {
-    a0->mutex.Lock();
-    if (*((u8 *)a0 + (0x420 + LAYOUT_103_P4 + LAYOUT_150_M16)) != 0) {
-        s32 y = *(s32 *)((u8 *)a0 + (0xE8 + LAYOUT_103_P4 + LAYOUT_150_M16));
-        *a2 = *(s32 *)((u8 *)a0 + (0xEC + LAYOUT_103_P4 + LAYOUT_150_M16));
-        *a1 = y;
-    } else {
-        *a2 = 1;
-        *a1 = 0;
-    }
-    a0->mutex.Unlock();
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 152
-struct VidMtx9C {
-    u8 pad0[0x9C + LAYOUT_103_P4 + LAYOUT_150_M40];
-    CMutex mutex;
-};
-
-
-extern "C" s32 func_0003AA88(VidMtx9C *a0, s32 *a1, s32 *a2);
-
-s32 func_0003AA88(VidMtx9C *a0, s32 *a1, s32 *a2) {
-    a0->mutex.Lock();
-    if (*((u8 *)a0 + (0x420 + LAYOUT_103_P4 + LAYOUT_150_M16)) != 0) {
-        s32 y = *(s32 *)((u8 *)a0 + (0xE8 + LAYOUT_103_P4 + LAYOUT_150_M16));
-        *a2 = *(s32 *)((u8 *)a0 + (0xEC + LAYOUT_103_P4 + LAYOUT_150_M16));
-        *a1 = y;
-    } else {
-        *a2 = 1;
-        *a1 = 0;
-    }
-    a0->mutex.Unlock();
-    return 0;
-}
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
+struct VidMtx9C {
+    u8 pad0[0x9C + LAYOUT_103_P4 + LAYOUT_150_M40];
+    CMutex mutex;
+};
+
+
+extern "C" s32 func_0003AA88(VidMtx9C *a0, s32 *a1, s32 *a2);
+
+s32 func_0003AA88(VidMtx9C *a0, s32 *a1, s32 *a2) {
+    a0->mutex.Lock();
+    if (*((u8 *)a0 + (0x420 + LAYOUT_103_P4 + LAYOUT_150_M16)) != 0) {
+        s32 y = *(s32 *)((u8 *)a0 + (0xE8 + LAYOUT_103_P4 + LAYOUT_150_M16));
+        *a2 = *(s32 *)((u8 *)a0 + (0xEC + LAYOUT_103_P4 + LAYOUT_150_M16));
+        *a1 = y;
+    } else {
+        *a2 = 1;
+        *a1 = 0;
+    }
+    a0->mutex.Unlock();
+    return 0;
+}
+
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EEA8);
 
 s32 VideoStateObj::Method_3AB08(s32 *out) {
@@ -1259,49 +1009,7 @@ s32 VideoStateObj::Method_3AB08(s32 *out) {
     ((CMutex *)((u8 *) this + (0x9C + LAYOUT_103_P4 + LAYOUT_150_M40)))->Unlock();
     return 0;
 }
-#endif
 
-#if FW_VERSION == 150
-struct StreamInfo_3ABF0 {
-    s32 langHi;
-    s32 langLo;
-    s32 cur;
-    s32 total;
-    s32 extra;
-    u8 isFirst;
-};
-
-s32 VideoStateObj::Method_3ABF0(StreamInfo_3ABF0 *out) {
-    s32 ret = 0;
-    if (this->streamLang[1] == 0) {
-        ret = 0x501;
-        out->cur = 1;
-        out->total = 0;
-        out->langHi = 0;
-        out->langLo = 0;
-        out->isFirst = 0;
-    } else {
-#if FW_VERSION >= 103
-        s32 idx = (this->unk3C0 + 1) & 0xF;
-#else
-        s32 idx = this->unk3C0 + 1;
-#endif
-        if (this->streamLang[idx] == 0) {
-            idx = 0;
-        }
-        s32 n = idx + 1;
-        out->cur = n;
-        out->total = n;
-        out->langHi = ((u8 *)&this->streamLang[idx])[1];
-        out->isFirst = (idx == 0);
-        out->langLo = ((u8 *)&this->streamLang[idx])[0];
-    }
-    out->extra = 0x3031;
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 152
 struct StreamInfo_3ABF0 {
     s32 langHi;
     s32 langLo;
@@ -1534,11 +1242,11 @@ s32 func_0003F450(VideoCoreEngine *arg0, s32 arg1) {
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003F478);
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003F59C);
+
+extern "C" s32 func_0002E6C4(s32 *, s32, s32, s32);
 #endif
 
 #if FW_VERSION == 150
-extern "C" s32 func_0002E6C4(s32 *, s32, s32, s32);
-
 extern "C" s32 func_0003F6C0(EngineState *st, s32 *item) {
     func_0002C600((VideoStateObj *) st->cmdLock);
     EngineItemQueue *queue = &st->queue;
@@ -1565,8 +1273,6 @@ extern "C" s32 func_0003F6C0(EngineState *st, s32 *item) {
 #endif
 
 #if FW_VERSION == 152
-extern "C" s32 func_0002E6C4(s32 *, s32, s32, s32);
-
 extern "C" s32 func_0003F6C0(EngineState *st, s32 *item) {
     func_0002C600((VideoStateObj *) st->cmdLock);
     EngineItemQueue *queue = &st->queue;
@@ -2054,70 +1760,6 @@ struct StreamInfo_3ABF0 {
 };
 #endif
 
-#if FW_VERSION == 100
-s32 VideoStateObj::Method_3AB08(s32 *out) {
-    ((CMutex *)((u8 *) this + (0x9C + LAYOUT_103_P4 + LAYOUT_150_M40)))->Lock();
-    s32 i0 = *(s32 *)((u8 *) this + (0x3C0 + LAYOUT_103_P4 + LAYOUT_150_M16));
-    if (i0 != -1) {
-        u32 v = ((u32 *)((u8 *) this + (0x128 + LAYOUT_103_P4 + LAYOUT_150_M16)))[i0];
-        out[0] = (v >> 8) & 0xFF;
-        out[1] = v & 0xFF;
-    } else {
-        out[0] = 0;
-        out[1] = 0;
-    }
-    s32 i1 = *(s32 *)((u8 *) this + (0x3CC + LAYOUT_103_P4 + LAYOUT_150_M16));
-    if (i1 != -1) {
-        u32 v = ((u32 *)((u8 *) this + (0x14C + LAYOUT_103_P4 + LAYOUT_150_M16)))[i1];
-        out[2] = (v >> 8) & 0xFF;
-        out[3] = v & 0xFF;
-    } else {
-        out[2] = 0;
-        out[3] = 0;
-    }
-    s32 i2 = *(s32 *)((u8 *) this + (0x3D8 + LAYOUT_103_P4 + LAYOUT_150_M16));
-    if (i2 != -1) {
-        u32 v = ((u32 *)((u8 *) this + (0x16C + LAYOUT_103_P4 + LAYOUT_150_M16)))[i2];
-        out[4] = (v >> 8) & 0xFF;
-        out[5] = v & 0xFF;
-    } else {
-        out[4] = 0;
-        out[5] = 0;
-    }
-    ((CMutex *)((u8 *) this + (0x9C + LAYOUT_103_P4 + LAYOUT_150_M40)))->Unlock();
-    return 0;
-}
-
-s32 VideoStateObj::Method_3ABF0(StreamInfo_3ABF0 *out) {
-    s32 ret = 0;
-    if (this->streamLang[1] == 0) {
-        ret = 0x501;
-        out->cur = 1;
-        out->total = 0;
-        out->langHi = 0;
-        out->langLo = 0;
-        out->isFirst = 0;
-    } else {
-#if FW_VERSION >= 103
-        s32 idx = (this->unk3C0 + 1) & 0xF;
-#else
-        s32 idx = this->unk3C0 + 1;
-#endif
-        if (this->streamLang[idx] == 0) {
-            idx = 0;
-        }
-        s32 n = idx + 1;
-        out->cur = n;
-        out->total = n;
-        out->langHi = ((u8 *)&this->streamLang[idx])[1];
-        out->isFirst = (idx == 0);
-        out->langLo = ((u8 *)&this->streamLang[idx])[0];
-    }
-    out->extra = 0x3031;
-    return ret;
-}
-#endif
-
 #if FW_VERSION == 103
 s32 func_0003AA88(VidMtx9C *a0, s32 *a1, s32 *a2) {
     a0->mutex.Lock();
@@ -2134,7 +1776,9 @@ s32 func_0003AA88(VidMtx9C *a0, s32 *a1, s32 *a2) {
 }
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003D7E4);
+#endif
 
+#if FW_VERSION < 150
 s32 VideoStateObj::Method_3AB08(s32 *out) {
     ((CMutex *)((u8 *) this + (0x9C + LAYOUT_103_P4 + LAYOUT_150_M40)))->Lock();
     s32 i0 = *(s32 *)((u8 *) this + (0x3C0 + LAYOUT_103_P4 + LAYOUT_150_M16));
@@ -2197,9 +1841,6 @@ s32 VideoStateObj::Method_3ABF0(StreamInfo_3ABF0 *out) {
     return ret;
 }
 
-#endif
-
-#if FW_VERSION < 150
 s32 StreamTables::Method_3AC80(Out3AC80 *out) {
     s32 ret = 0;
     if (arr14C[0] == 0 || arr14C[1] == 0) {
@@ -4462,11 +4103,11 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003F7F8);
 s32 func_00020A48(void) {
     return 0;
 }
+
+extern "C" s32 func_0003F7F8(EngineState *);
 #endif
 
 #if FW_VERSION == 150
-extern "C" s32 func_0003F7F8(EngineState *);
-
 extern "C" s32 func_0003FA7C(EngineState *st, s32 mode) {
     s32 ret = 0xFF;
     if (mode < 0) {
@@ -4483,8 +4124,6 @@ extern "C" s32 func_0003FA7C(EngineState *st, s32 mode) {
 #endif
 
 #if FW_VERSION == 152
-extern "C" s32 func_0003F7F8(EngineState *);
-
 extern "C" s32 func_0003FA7C(EngineState *st, s32 mode) {
     s32 ret = 0xFF;
     if (mode < 0) {
@@ -4500,9 +4139,11 @@ extern "C" s32 func_0003FA7C(EngineState *st, s32 mode) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_0003FEE8(EngineState *);
+#endif
 
+#if FW_VERSION == 150
 extern "C" s32 func_0003FB18(EngineState *st, u32 events) {
     s32 ret = 0xFF;
     if (events & 0x100000) {
@@ -4525,8 +4166,6 @@ extern "C" s32 func_0003FB18(EngineState *st, u32 events) {
 #endif
 
 #if FW_VERSION == 152
-extern "C" s32 func_0003FEE8(EngineState *);
-
 extern "C" s32 func_0003FB18(EngineState *st, u32 events) {
     s32 ret = 0xFF;
     if (events & 0x100000) {
@@ -4601,7 +4240,20 @@ extern "C" bool func_0003FE60(EngineState *st) {
     return err == 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003FEE8);
+struct Obj3FEE8 {
+    u8 pad00[0xC0]; s32 evC0; u8 padC4[0x76C - 0xC4]; s32 fd; volatile s32 unk770; volatile s32 unk774; u8 pad778[0xA34 - 0x778]; s32 mpeg; u8 padA38[0xB10 - 0xA38]; s32 unkB10;
+};
+
+extern "C" s32 func_0003FEE8(EngineState *arg0) {
+    ((Obj3FEE8 *)arg0)->unk770 = 0;
+    ((Obj3FEE8 *)arg0)->unk774++;
+    func_0003EE18((S3EE18 *)&((Obj3FEE8 *)arg0)->unkB10);
+    sceMpegFlushAllStream(((Obj3FEE8 *)arg0)->mpeg);
+    func_0003D8E0((Obj3B394 *)arg0);
+    sceIoClose(((Obj3FEE8 *)arg0)->fd);
+    func_0002E758((VideoStateObj *)&((Obj3FEE8 *)arg0)->evC0, 1);
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003FF4C);
 
@@ -5286,17 +4938,19 @@ s32 func_0003F154(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 150
-void PrimHolder::DrawSelf() { draw(w); }
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00043E88);
+struct Dev43E88 { u8 pad00[0x54]; s32 fd; };
+
+extern "C" s32 func_00043E88(Dev43E88 *dev, s32 sector) {
+    s32 ret = 0;
+    if ((s32)sceIoLseek(dev->fd, (u32)(sector << 11), 0) < 0) {
+        ret = 9;
+    }
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00043EC4);
-#endif
 
-#if FW_VERSION == 150
 extern "C" {
 extern char D_00045018[], D_00045024[], D_00045030[], D_0004503C[], D_00045048[], D_00045054[], D_0004505C[];
 extern u8 *D_00045A6C;
@@ -5404,123 +5058,11 @@ struct Req3D364 {
     u8 pad8[0x1C];
     bool b24;
 };
-
-void PrimHolder::DrawSelf() { draw(w); }
-#endif
-
-#if FW_VERSION == 152
-extern "C" {
-extern char D_00045018[], D_00045024[], D_00045030[], D_0004503C[], D_00045048[], D_00045054[], D_0004505C[];
-extern u8 *D_00045A6C;
-extern s32 D_000463A8;
-extern u8 *D_000463AC[3];
-void func_0003E79C(CThread *);
-void func_0003EED8(char *);
-s32 sceMpegQueryMemSize(s32);
-s32 sceMpegCreate(void *, void *, s32, void *, s32, s32, s32);
-s32 sceMpegInitAu(void *, s32, Au3C270 *);
-s32 sceMpeg_11CAB459(void *, s32 *, s32 *);
-}
-
-
-struct FixedPoolAvc {
-    AvcBuf38E8C buf[3];
-    Cp_paf pool;
-    FixedPoolAvc() : pool((void *)buf, 3, sizeof(AvcBuf38E8C)) {}
-};
-
-struct FixedPoolAtrac {
-    AtracBuf38E8C buf[4];
-    Cp_paf pool;
-    FixedPoolAtrac() : pool((void *)buf, 4, sizeof(AtracBuf38E8C)) {}
-};
-
-struct FixedPoolPcm {
-    PcmBuf38E8C buf[2];
-    Cp_paf pool;
-    FixedPoolPcm() : pool((void *)buf, 2, sizeof(PcmBuf38E8C)) {}
-};
-
-
-class Class_000450B0 : public Base45158, public Class_00043FD0_NV, public Class_00043FF0_NV {
-public:
-    s32 state90;
-    s32 pad94;
-    s32 pad98;
-    Class_00044158 m9C;
-    u8 bufA4[0x28];
-    Class_00044158 mCC;
-    u8 padD4[0xC];
-    u8 bufE0[0x344];
-    u8 buf424[0x344];
-    s32 pad768;
-    s32 m76C;
-    s32 m770;
-    s32 m774;
-    s32 pad778;
-    s32 m77C;
-    s32 pad780;
-    s32 pad784;
-    s32 idx788[3];
-    u8 pad794[0xC];
-    FixedPoolAvc avcPool;
-    FixedPoolAtrac atracPool;
-    FixedPoolPcm pcmPool;
-    void *mpeg940;
-    u8 *mpegBuf944;
-    s32 mpegMemSize948;
-    u8 *ddrTop94C;
-    s32 pad950;
-    void *ringbuf954;
-    u8 buf958[0x24];
-    u8 buf97C[0x20];
-    u8 buf99C[0x80];
-    Thread38E8C thread;
-    Class_000450B0();
-    virtual ~Class_000450B0();
-};
-
-struct Dev3D364 {
-    virtual void v00();
-    virtual void v04();
-    virtual void v08();
-    virtual s32 v0C(u8);
-    virtual void v10();
-    virtual void v14();
-    virtual void v18(u32);
-    virtual void v1C(u32 *);
-    virtual void v20();
-    virtual void v24(u32, u32 *, u32 *);
-    virtual void v28(u32, s32, void *);
-    virtual void v2C(s32, void *);
-    virtual void v30();
-    virtual s32 v34(s32, u32 *, u32 *);
-    virtual s32 v38();
-};
-
-struct Obj3D364 {
-    u8 pad0[0x94];
-    Dev3D364 *m94;
-    const char *m98;
-    u8 pad9C[0x768 - 0x9C];
-    u32 m768;
-    s32 Method_3D364(struct Req3D364 *req, struct Out3D364 *out);
-};
-
-struct Req3D364 {
-    union {
-        u8 b0;
-        u32 w0;
-    };
-    u32 w4;
-    u8 pad8[0x1C];
-    bool b24;
-};
-
-void PrimHolder::DrawSelf() { draw(w); }
 #endif
 
 #if FW_VERSION < 201
+void PrimHolder::DrawSelf() { draw(w); }
+
 s32 func_0003F1E0(s32 arg0, s32 *arg1) {
     func_00004FD4(arg0 + 0x84, *arg1);
     return 0;

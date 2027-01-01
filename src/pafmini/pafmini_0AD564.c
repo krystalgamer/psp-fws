@@ -261,8 +261,8 @@ void func_000CF24C(u8 *a0) {
     }
     func_000C622C();
     func_000D35F0(D_00122258.unkA950, D_00122258.unk3D54, D_00122258.unk3F86);
-    func_000B3D88(D_00122258.unk3F86, D_00122258.unk3D54, &D_00122258.padA954[0x5AB0]);
-    D_00122258.padA954[0x5AB0 + D_00122258.unk3F86] = 0;
+    func_000B3D88(D_00122258.unk3F86, D_00122258.unk3D54, D_00122258.unk10404);
+    D_00122258.unk10404[D_00122258.unk3F86] = 0;
     if ((a0[0x5C] & 0x78) == 8) {
         func_000D3188(D_00122258.unkA950, (a0[0x5D] << 8) + a0[0x5E]);
     } else {
@@ -1596,12 +1596,8 @@ struct PafImeCtxD5820 {
     u32 *unkC;
 };
 extern void func_000D5820(struct PafImeCtxD5820 *);
-extern s32 func_000D7360(s32, void *);
-struct PafImeInitD2874 {
-    u32 unk0;
-    struct PafImeDictObj *unk4;
-};
-void *func_000D2874(s32 a0, s32 a1, struct PafImeInitD2874 *a2) {
+extern s32 func_000D7360(struct ImePredictParam *, void *);
+void *func_000D2874(struct ImePredictParam *a0, s32 a1, struct PafImeInitED *a2) {
     struct PafImeDictObj *obj = a2->unk4;
     s32 r;
     if (obj == NULL || a2->unk0 == 0) {

@@ -44,7 +44,102 @@ template <> paf::SurfaceRCPtr<Rc_0000F510>::SurfaceRCPtr(Rc_0000F510 *p);
 /* the module's instance of the paf smart pointer for paf::Surface (textures; explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
+#endif
 
+#if FW_VERSION < 201
+void func_0001ECA8(void) {
+    D_000308BC->paf::View::PageClose((char const*) (&D_0002AD58));
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/vshmain_d2", func_00014EF0);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_ASM("nonmatchings/vshmain_d2", func_00012430);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002AD3C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002AD58);
+
+INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002AD68);
+
+INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002AD80);
+
+INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002AD84);
+
+INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002AD9C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002ADBC);
+#endif
+
+#if FW_VERSION < 201
+extern const u16 D_0002AD80[];
+extern const u16 D_0002AD84[];
+extern const u16 D_0002AD9C[];
+extern const u16 D_0002ADBC[];
+extern const u16 D_0002ADD4[];
+struct VshDateFmt {
+    s32 date;
+    s32 time;
+};
+#endif
+
+#if FW_VERSION == 100
+void func_000104F4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    u16 buf[100];
+    paf::DateTime now = paf::DateTime::Now();
+    const u16 *fmt = D_0002AD80;
+    VshDateFmt *df = (VshDateFmt *) &PRX_ZERO;
+
+    switch (df->time) {
+    case 0:
+    case 1:
+        switch (df->date) {
+        case 0:
+            fmt = D_0002ADBC;
+            break;
+        case 1:
+            fmt = D_0002ADD4;
+            break;
+        }
+        break;
+    case 2:
+        switch (df->date) {
+        case 0:
+            fmt = D_0002AD84;
+            break;
+        case 1:
+            fmt = D_0002AD9C;
+            break;
+        }
+        break;
+    }
+    now.Format((wchar_t *) buf, 100, (const wchar_t *) fmt);
+    Str_0000F020 text;
+    text = buf;
+    w->vfuncB0(&text, 0);
+}
+
+INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002AD3C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002AD58);
+
+INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002AD68);
+
+INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002AD80);
+
+INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002AD84);
+
+INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002AD9C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002ADBC);
+#endif
+
+#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/vshmain_d2", D_0002ADD4);
 #endif
 

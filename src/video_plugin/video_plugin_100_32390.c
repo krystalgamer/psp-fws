@@ -165,7 +165,6 @@ Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
     label->vfunc70(0x1B, 8.19f);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00032A90);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -222,7 +221,6 @@ Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
     label->vfunc70(0x1B, 8.19f);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_000364B4);
 #endif
 
 #if FW_VERSION == 152
@@ -230,7 +228,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00035C5C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00032710);
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00036364);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -1895,9 +1892,7 @@ s32 func_00034610(s32 arg0) {
 
 Class_00044DF0_2::Class_00044DF0_2(s32 a1) : Class_00042AE0(a1, (s32)&D_00044D98, 0, 3), unk20(0) {
 }
-#endif
 
-#if FW_VERSION == 103
 Class_00044DF0_2::~Class_00044DF0_2() {
     D_00046374 = 0;
 }
@@ -1926,40 +1921,13 @@ s32 func_000349A0(VideoThumbCtx *arg0) {
     arg0->plane = NULL;
     return 1;
 }
+#endif
 
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00036D2C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-Class_00044DF0_2::~Class_00044DF0_2() {
-    D_00046374 = 0;
-}
-
-void func_00034938(VideoThumbCtx *arg0) {
-    paf::PhWidget *temp_v0;
-    paf::PhWidget *temp_v0_2;
-
-    temp_v0 = arg0->parent;
-    if (__builtin_expect(temp_v0 != NULL, 0)) {
-        temp_v0_2 = (paf::PhWidget *) temp_v0->FindChild("video_home_menu_plane", 0);
-        arg0->plane = temp_v0_2;
-        if (temp_v0_2 != NULL) {
-            temp_v0_2->unk1FE = 0;
-            temp_v0_2->unk1FF = 0;
-            temp_v0_2->UpdateCameras();
-        }
-    }
-}
-
-void func_00034998(void) {
-
-}
-
-s32 func_000349A0(VideoThumbCtx *arg0) {
-    arg0->plane = NULL;
-    return 1;
-}
-
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00038308);
 #endif
 
@@ -2276,7 +2244,7 @@ Class_00044EB8::Class_00044EB8()
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 Class_00044EB8::~Class_00044EB8() {
     u8 *q = (u8 *) m68 + 0x10;
     for (s32 i = 3; i >= 0; i--) {
@@ -2285,7 +2253,9 @@ Class_00044EB8::~Class_00044EB8() {
         if (__builtin_expect(p != 0, 0)) sce_paf_private_free((s32)p);
     }
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_000279E4(s32 arg0) {
     D_00045B94 = arg0;
 }
@@ -2312,15 +2282,6 @@ extern "C" s32 func_00035860(s32 owner, s32 a1, s32 a2, AtItem39450 **item) {
 #endif
 
 #if FW_VERSION == 103
-Class_00044EB8::~Class_00044EB8() {
-    u8 *q = (u8 *) m68 + 0x10;
-    for (s32 i = 3; i >= 0; i--) {
-        void *p = *(void **) q;
-        q += 0x28;
-        if (__builtin_expect(p != 0, 0)) sce_paf_private_free((s32)p);
-    }
-}
-
 void func_00028A14(s32 arg0) {
     D_00045B98 = arg0;
 }
@@ -2349,122 +2310,7 @@ struct Node60_35644 {
     u8 pad1C[4];
     long unk20;
 };
-#endif
 
-#if FW_VERSION == 103 || FW_VERSION == 152
-/* an ATRAC access unit queued for decoding */
-struct AtracAu_35AA8 {
-    bool hasTime;
-    u8 pad1[3];
-    u32 time;               /* 0x4 */
-    long unk8;
-    u8 padC[4];
-    void *au;               /* 0x10 */
-};
-#endif
-
-#if FW_VERSION == 103
-struct Sink40_35644 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual s32 v21(); virtual void v22();
-    virtual void Put(Node60_35644 *);
-};
-
-struct Q_35644 {
-    Node60_35644 **data;
-    u8 pad4[4];
-    volatile u32 count;
-    volatile u32 cap;
-    s32 m10;
-    u8 pad14[4];
-    CMutex mtx;
-    Node60_35644 *Alloc() {
-        Node60_35644 *f;
-        mtx.Lock();
-        if (count < cap) {
-            f = data[count++];
-        } else {
-            f = NULL;
-        }
-        mtx.Unlock();
-        return f;
-    }
-    void Remove(Node60_35644 *val) {
-        mtx.Lock();
-        for (u32 i = 0; i < count; i++) {
-            if (data[i] == val) {
-                Node60_35644 *last = data[count - 1];
-                count--;
-                data[i] = last;
-                data[count] = val;
-                break;
-            }
-        }
-        mtx.Unlock();
-    }
-    bool Full() const { return count >= cap; }
-    void Clear() { count = 0; }
-};
-
-class Obj35644 {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
-    virtual void vfunc1C(Node60_35644 *);
-    u8 pad4[0x3C];
-    Sink40_35644 *sink;
-    CMutex mtx;
-    u8 pad4C[4];
-    u32 unk50;
-    u32 unk54;
-    u32 unk58;              /* time of the next frame */
-    bool unk5C;
-    bool unk5D;
-    u8 pad5E[2];
-    Node60_35644 *head;
-    Node60_35644 **tail;
-    u8 pad68[0xA0];
-    Q_35644 q;
-    u8 queue[0x14];         /* 0x128, output queue */
-    void *mpeg;             /* 0x13C */
-    void Method_35644(u32 cmd, s32 a2, s32 a3, Node60_35644 *item);
-    s32 Method_35AA8(AtracAu_35AA8 *pkt);
-};
-
-struct Slot35888 {
-    void *buf;
-    long f4;
-    long f8;
-    long fC;
-    u8 pad[0x18];
-};
-
-struct Obj35888 {
-#if FW_VERSION == 103
-    u8 pad0[0x48];
-#else
-    u8 pad0[0x44 + PER_FW(0, 0x14, 4, 4)];
-#endif
-    s32 lock;
-    u8 pad48[4 + PER_FW(0, 0, 8, 8)];
-    bool inited;
-#if FW_VERSION == 103
-    u8 pad4D[0x3B];
-#else
-    u8 pad4D[0x2B];
-#endif
-    Slot35888 slots[4];
-    u8 pad118[0x24];
-    s32 mpeg;
-    s32 Method_35888();
-};
-#endif
-
-#if FW_VERSION == 150
 /* an ATRAC access unit queued for decoding */
 struct AtracAu_35AA8 {
     bool hasTime;
@@ -2573,110 +2419,7 @@ struct Obj35888 {
     s32 mpeg;
     s32 Method_35888();
 };
-#endif
 
-#if FW_VERSION == 152
-struct Sink40_35644 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual s32 v21(); virtual void v22();
-    virtual void Put(Node60_35644 *);
-};
-
-struct Q_35644 {
-    Node60_35644 **data;
-    u8 pad4[4];
-    volatile u32 count;
-    volatile u32 cap;
-    s32 m10;
-    u8 pad14[4];
-    CMutex mtx;
-    Node60_35644 *Alloc() {
-        Node60_35644 *f;
-        mtx.Lock();
-        if (count < cap) {
-            f = data[count++];
-        } else {
-            f = NULL;
-        }
-        mtx.Unlock();
-        return f;
-    }
-    void Remove(Node60_35644 *val) {
-        mtx.Lock();
-        for (u32 i = 0; i < count; i++) {
-            if (data[i] == val) {
-                Node60_35644 *last = data[count - 1];
-                count--;
-                data[i] = last;
-                data[count] = val;
-                break;
-            }
-        }
-        mtx.Unlock();
-    }
-    bool Full() const { return count >= cap; }
-    void Clear() { count = 0; }
-};
-
-class Obj35644 {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
-    virtual void vfunc1C(Node60_35644 *);
-    u8 pad4[0x3C];
-    Sink40_35644 *sink;
-    CMutex mtx;
-    u8 pad4C[4];
-    u32 unk50;
-    u32 unk54;
-    u32 unk58;              /* time of the next frame */
-    bool unk5C;
-    bool unk5D;
-    u8 pad5E[2];
-    Node60_35644 *head;
-    Node60_35644 **tail;
-    u8 pad68[0xA0];
-    Q_35644 q;
-    u8 queue[0x14];         /* 0x128, output queue */
-    void *mpeg;             /* 0x13C */
-    void Method_35644(u32 cmd, s32 a2, s32 a3, Node60_35644 *item);
-    s32 Method_35AA8(AtracAu_35AA8 *pkt);
-};
-
-struct Slot35888 {
-    void *buf;
-    long f4;
-    long f8;
-    long fC;
-    u8 pad[0x18];
-};
-
-struct Obj35888 {
-#if FW_VERSION == 103
-    u8 pad0[0x48];
-#else
-    u8 pad0[0x44 + PER_FW(0, 0x14, 4, 4)];
-#endif
-    s32 lock;
-    u8 pad48[4 + PER_FW(0, 0, 8, 8)];
-    bool inited;
-#if FW_VERSION == 103
-    u8 pad4D[0x3B];
-#else
-    u8 pad4D[0x2B];
-#endif
-    Slot35888 slots[4];
-    u8 pad118[0x24];
-    s32 mpeg;
-    s32 Method_35888();
-};
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 Obj35888::Method_35888() {
     s32 esSize;
     s32 outSize;
@@ -2706,7 +2449,33 @@ s32 Obj35888::Method_35888() {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00039364);
+struct Node39364 { u8 pad00[0x20]; Node39364 *next; };
+struct Dev39364 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C(); virtual void v10();
+    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
+    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38();
+    virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C(); virtual void v60();
+    virtual void v64(Node39364 *);
+};
+struct Obj39364 { u8 pad00[0x44]; Dev39364 *dev; s32 mtx48[2]; s32 mtx50[2]; u8 pad58[4]; s32 unk5C; s32 unk60; u8 pad64[8]; Node39364 *head; Node39364 **tail; };
+
+extern "C" s32 func_00039364(Obj39364 *o) {
+    func_0002C600((VideoStateObj *)o->mtx48);
+    o->unk5C = 0;
+    o->unk60 = 0;
+    func_0002C600((VideoStateObj *)o->mtx50);
+    while (o->head != 0) {
+        Node39364 *n = o->head;
+        o->head = n->next;
+        o->dev->v64(n);
+    }
+    o->head = 0;
+    o->tail = &o->head;
+    func_0002C61C((VideoStateObj *)o->mtx50);
+    func_0002C61C((VideoStateObj *)o->mtx48);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103

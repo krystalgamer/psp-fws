@@ -39,16 +39,29 @@ Class_000636E0_2::~Class_000636E0_2() {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020B1C);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001518C);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_00015A40(s32 idx, s32 *out) {
+    struct Ent15A40 { s32 unk0; s32 unk4; s32 unk8; s32 unkC; u8 pad10[0x2C]; };
+    extern Ent15A40 D_0004D4C0[2];
+    s32 found = 0;
+    Ent15A40 *e = &D_0004D4C0[idx];
+    if ((u32)idx < 2 && e->unkC >= 0) {
+        *out = (s32)e;
+        found = 1;
+    }
+    return found;
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000151CC);
-#endif
+struct Ent15A40 { s32 unk0; s32 unk4; s32 unk8; s32 unkC; u8 pad10[0x2C]; };
+extern "C" Ent15A40 D_0004D4C0[2];
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00015A40);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00015A80);
+extern "C" s32 func_00015A80(void) {
+    for (s32 i = 0; i < 2; i++) {
+        sce_paf_private_memset(&D_0004D4C0[i], 0, sizeof(Ent15A40));
+        D_0004D4C0[i].unk4 = 0;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -287,9 +300,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00018A04);
 
 #if FW_VERSION < 201
 extern "C" s32 func_00018B7C(s32 a0);
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 func_00018B7C(s32 a0) {
     s32 *buf;
     s32 r;
@@ -308,7 +319,7 @@ s32 func_00018B7C(s32 a0) {
 }
 #endif
 
-#if FW_VERSION == 103 || FW_VERSION == 201
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00018B7C);
 #endif
 
@@ -350,7 +361,83 @@ extern "C" s32 func_00018BB0(u8 *dst, u32 len, s32 id) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION >= 103 && FW_VERSION < 152
+struct Stream18BB0 { u8 *buf; s32 unk4; u32 pos; s32 fd; s32 unk10; u32 filePos; u32 prevPos; s32 unk1C; u32 end; };
+extern "C" s32 func_00015A40(s32, s32 *);
+extern "C" s32 func_000157E4(Stream18BB0 *, u32);
+
+extern "C" s32 func_00018BB0(u8 *dst, s32 len, s32 id) {
+    Stream18BB0 *st = 0;
+    s32 total = 0;
+    if (func_00015A40(id, (s32 *)&st) == 0) {
+        return 0;
+    }
+    while (len != 0) {
+        u32 chunk;
+        if (st->pos + len > st->end) {
+            chunk = st->end - st->pos;
+        } else {
+            chunk = len;
+        }
+        sce_paf_private_memcpy(dst, st->buf + st->pos, chunk);
+        total += chunk;
+        len -= chunk;
+        dst += chunk;
+        st->pos += chunk;
+        if (st->pos == 0x4000) {
+            st->filePos += 0x4000;
+            if (func_000157E4(st, st->filePos) < 0) {
+                st->filePos = st->prevPos;
+                return -1;
+            }
+            st->pos = 0;
+        } else if (st->pos == st->end) {
+            return total;
+        }
+    }
+    return total;
+}
+#endif
+
+#if FW_VERSION == 152
+struct Stream18BB0 { u8 *buf; s32 unk4; u32 pos; s32 fd; s32 unk10; u32 filePos; u32 prevPos; s32 unk1C; u32 end; };
+extern "C" s32 func_00015A40(s32, s32 *);
+extern "C" s32 func_000157E4(Stream18BB0 *, u32);
+
+extern "C" s32 func_00018BB0(u8 *dst, s32 len, s32 id) {
+    Stream18BB0 *st = 0;
+    s32 total = 0;
+    if (func_00015A40(id, (s32 *)&st) == 0) {
+        return 0;
+    }
+    while (len != 0) {
+        u32 chunk;
+        if (st->pos + len > st->end) {
+            chunk = st->end - st->pos;
+        } else {
+            chunk = len;
+        }
+        sce_paf_private_memcpy(dst, st->buf + st->pos, chunk);
+        len -= chunk;
+        total += chunk;
+        dst += chunk;
+        st->pos += chunk;
+        if (st->pos == 0x4000) {
+            st->filePos += 0x4000;
+            if (func_000157E4(st, st->filePos) < 0) {
+                st->filePos = st->prevPos;
+                return -1;
+            }
+            st->pos = 0;
+        } else if (st->pos == st->end) {
+            return total;
+        }
+    }
+    return total;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00018BB0);
 #endif
 

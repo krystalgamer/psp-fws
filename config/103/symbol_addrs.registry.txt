@@ -135,3 +135,5 @@ sceKernelCreateVpl = 0x00006F94; // type:func
 sceKernelUtilsSha1Digest = 0x00006FBC; // type:func
 func_00001EC4 = 0x00001E30; // type:func
 regClearOpenedCategories = 0x00001CC8; // type:func
+func_00001608 = 0x00001978; // type:func
+func_00002F10 = 0x000035B4; // type:func
