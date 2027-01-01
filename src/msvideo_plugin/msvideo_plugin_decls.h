@@ -8387,7 +8387,7 @@ void func_0001D340(s32 arg0, s32 arg1, s32 arg2);
 #endif
 void func_0001D368(s32 arg0, s32 arg1);
 void func_0001D384(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0001D38C(MsvOsdPanel *arg0);
 #else
 M2C_UNK func_0001D38C(...);

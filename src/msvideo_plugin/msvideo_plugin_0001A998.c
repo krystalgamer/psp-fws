@@ -993,7 +993,85 @@ void Dlg1BCA0::Method_1BCA0(const u16 *text, u32 flags, s32 cb) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001BCA0);
+void Dlg1BCA0::Method_1BCA0(const u16 *text, u32 flags, s32 cb) {
+    if (!this->active) {
+        return;
+    }
+    s32 type;
+    switch (flags & 0xF0) {
+    case 0x10:
+        type = 4;
+        break;
+    case 0x20:
+        type = 0;
+        break;
+    default:
+        type = ((flags & 1) != 0) ? 2 : 3;
+        break;
+    }
+#if FW_VERSION >= 150
+    s32 opt1;
+    if ((flags & 8) != 0) {
+        switch (flags & 0xC00) {
+        case 0:
+            opt1 = 5;
+            break;
+        case 0x800:
+            opt1 = 2;
+            break;
+        case 0x400:
+            opt1 = 8;
+            break;
+        }
+    } else {
+        switch (flags & 0xC00) {
+        case 0:
+            opt1 = 4;
+            break;
+        case 0x800:
+            opt1 = 0;
+            break;
+        case 0x400:
+            opt1 = 7;
+            break;
+        }
+    }
+#else
+    s32 opt1;
+    if ((flags & 8) != 0) {
+        opt1 = (flags & 0x400) != 0 ? 2 : 5;
+    } else {
+        opt1 = (flags & 0x400) != 0 ? 0 : 4;
+    }
+#endif
+    s32 opt2 = 0;
+    if ((flags & 0x100) != 0) {
+        opt2 = 1;
+    }
+    if (this->w24 != 0) {
+        paf::PhWidget *w = this->w24;
+        if ((flags & 0x200) != 0) {
+            w->unk1FE = 1;
+            w->unk1FF = 1;
+            w->UpdateCameras();
+        } else {
+            w->unk1FE = 0;
+            w->unk1FF = 0;
+            w->UpdateCameras();
+        }
+    }
+    paf::PhWidget *scene = (this->scene != 0 && this->scene->vIsInherit(paf::PhScene::WidgetType())) ? this->scene : 0;
+    this->dlg = sceVshCommonGui_1A6F3382(scene, VWStr1BCA0(text), type, func_0001BC68, opt1, opt2, this);
+    if ((flags & 1) != 0) {
+        vsh::ShowButtonNavigation_Back(true);
+    }
+    if ((flags & 2) != 0) {
+        vsh::ShowButtonNavigation_Enter(true);
+    }
+    this->res = -1;
+    this->cb = cb;
+    this->b30 = true;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1043,8 +1121,3 @@ s32 func_0001C08C(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_00017044);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001C1FC);
-#endif

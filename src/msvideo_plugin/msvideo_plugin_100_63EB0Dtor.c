@@ -878,19 +878,11 @@ extern "C" s32 func_0001CDA0(MsvPlayMarks *a, s32 mode) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0001CE70(s32 arg0) {
     func_0001D38C((MsvOsdPanel *)arg0);
     func_0001D8E4(arg0);
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-void func_0001CE70(s32 arg0) {
-    func_0001D38C();
-    func_0001D8E4(arg0);
-}
-
 #endif
 
 #if FW_VERSION < 201
@@ -904,22 +896,22 @@ struct NamesCE9C { const char *n[13]; };
 #endif
 
 #if FW_VERSION < 201
-#if FW_VERSION >= 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_100_63EB0Dtor", func_0001CE9C);
-#else
 void ObjCE9C::Method_1CE9C(WidC5D0 *parent) {
     WidC5D0 *w = (WidC5D0 *)parent->FindChild(D_00063D9C, 0);
     if (w == 0) return;
-    WidC5D0 *btn = (w->FindChild(D_00063DB4, 0) != 0 &&
-                    w->FindChild(D_00063DB4, 0)->vIsInherit(paf::PhButton::WidgetType()) != 0)
-                   ? (WidC5D0 *)w->FindChild(D_00063DB4, 0) : 0;
-    this->unk74 = btn;
-    if (__builtin_expect(btn != 0, 0)) {
+    WidC5D0 *btn = this->unk74 = (w->FindChild(D_00063DB4, 0) != 0 &&
+                                  w->FindChild(D_00063DB4, 0)->vIsInherit(paf::PhButton::WidgetType()) != 0)
+                                 ? (WidC5D0 *)w->FindChild(D_00063DB4, 0) : 0;
+    if (this->unk74 != 0) {
         btn->flags &= 0xFFFF000F;
         this->pos100 = btn->GetPos((paf::PhWidget *)0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
     }
     func_0001D38C(this);
+#if FW_VERSION < 103
     w->parent->ReorderChildren(w, (const paf::PhWidget *)0, 0x20);
+#else
+    paf::PhWidget *const &base = w;     /* unused since the reordering went away: reproduces the original source */
+#endif
     NamesCE9C names = *(const NamesCE9C *)D_00063D68;
     if (this->view == 0) return;
     for (int i = 0; i < 13; i++) {
@@ -935,7 +927,6 @@ void ObjCE9C::Method_1CE9C(WidC5D0 *parent) {
         }
     }
 }
-#endif
 #endif
 
 #if FW_VERSION < 201
