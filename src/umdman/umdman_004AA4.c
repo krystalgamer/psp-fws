@@ -1317,7 +1317,60 @@ end:
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/umdman_004AA4", sceUmdExecAllocateFromReadCmd);
+s32 sceUmdExecAllocateFromReadCmd(SceUmdDrive *drive, void *param) {
+    s8 buf[0x10];
+    volatile SceAtaCmdState state;
+    s32 stat;
+    s32 ret;
+
+    if (drive == NULL || drive->ataDrive == NULL)
+        return 0x80010016;
+    ret = func_000090CC(drive);
+    if (ret != 0)
+        return ret;
+    func_00007C30_v100(drive->ataDrive->driveId, &stat);
+    ret = func_00007CA8_v100(drive->ataDrive->driveId, stat);
+    if (ret != 0)
+        goto end;
+    if (drive->ataDrive->unk8 != 0xB0)
+        goto end;
+    ret = func_00005358(0xF0, drive);
+    if (ret != 0)
+        goto end;
+    {
+        s32 st = stat;
+        volatile SceAtaCmdState *s = &state;
+        SceAtaDrive *ata = drive->ataDrive;
+        ret = 0x80010016;
+        state.unk0 = 0xF0;
+        if (ata == NULL || s == NULL)
+            goto end;
+        ata->cmdState = (SceAtaCmdState *)s;
+        s->unkC = (u32)buf;
+        ata->cmdState->driveStat = st;
+    }
+    ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, 0xF0, param);
+    if (ret != 0) {
+        if (ret == (s32)0x8001006E) {
+            sceAtaDoSoftResetBit();
+        }
+        goto end;
+    }
+    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, 2);
+    if (ret != 0) {
+        if (ret == (s32)0x8001006E) {
+            sceAtaDoSoftResetBit();
+        }
+        goto end;
+    }
+    ret = 0x80211022;
+    if (buf[0] != 0x47 && buf[0] != 8)
+        goto end;
+    ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, 2);
+end:
+    sceUmdMan_driver_815AA6D3(drive);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2988,7 +3041,53 @@ end:
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/umdman_004AA4", sceUmdExecSetAreaLimitCmd);
+s32 sceUmdExecSetAreaLimitCmd(SceUmdDrive *drive, void *param) {
+    volatile SceAtaCmdState state;
+    s32 stat;
+    s32 ret;
+
+    ret = 0x80010016;
+    if (drive == NULL || drive->ataDrive == NULL || param == NULL)
+        return ret;
+    ret = sceUmdManSyncState();
+    if (ret != 0)
+        return ret;
+    ret = func_000090CC(drive);
+    if (ret != 0)
+        return ret;
+    func_00007C30_v100(drive->ataDrive->driveId, &stat);
+    ret = func_00007CA8_v100(drive->ataDrive->driveId, stat);
+    if (ret != 0)
+        goto cmd_err;
+    if (drive->ataDrive->unk8 != 0xB0)
+        goto end;
+    ret = func_00005358(248, drive);
+    if (ret != 0)
+        goto end;
+    {
+        s32 st = stat;
+        ret = 0x80010016;
+        if (drive->ataDrive != NULL) {
+            drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
+            state.unkC = 0;
+            drive->ataDrive->cmdState->driveStat = st;
+            ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x2000, 0, 0, 248, param);
+            if (ret != 0) {
+            cmd_err:
+                if (ret == (s32)0x8001006E) {
+                    sceAtaDoSoftResetBit();
+                }
+                goto end;
+            }
+            ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, 0);
+            if (ret != 0)
+                goto cmd_err;
+        }
+    }
+end:
+    sceUmdMan_driver_815AA6D3(drive);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3616,7 +3715,60 @@ INCLUDE_ASM("nonmatchings/umdman_004AA4", sceUmdExecSetStreamingCmd);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/umdman_004AA4", sceUmdExecSetStreamingCmd);
+s32 sceUmdExecSetStreamingCmd(SceUmdDrive *drive, u16 *param, void *buf) {
+    volatile SceAtaCmdState state;
+    s32 stat;
+    s32 dipsw;
+    s32 ret;
+    SceAtaDrive *ata;
+
+    if (drive == NULL || drive->ataDrive == NULL || param == NULL || buf == NULL)
+        return 0x80010016;
+    ret = sceUmdManSyncState();
+    if (ret != 0)
+        return ret;
+    ret = func_000090CC(drive);
+    if (ret != 0)
+        return ret;
+    dipsw = sceKernelDipswAll();
+    if ((dipsw & 0x10000) != 0) {
+        ret = func_00002774();
+        if (ret < 0)
+            goto release;
+    }
+    func_00007C30_v100(drive->ataDrive->driveId, &stat);
+    ret = func_00007CA8_v100(drive->ataDrive->driveId, stat);
+    if (ret != 0)
+        goto end;
+    ata = drive->ataDrive;
+    if (ata->unk8 == 0xB0)
+        goto end;
+    ata->protocol = 4;
+    ret = umdSetCmdState(ata, &state, buf, stat);
+    if (ret != 0)
+        goto end;
+    ret = sceAtaExecPacketCmd(ata, 1, 0x8000, 0, 0, 0xB6, param);
+    if (ret != 0) {
+        if (ret == (s32)0x8001006E) {
+            sceAtaDoSoftResetBit();
+        }
+        goto end;
+    }
+    ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param[3]);
+    if (ret != 0) {
+        if (ret == (s32)0x8001006E) {
+            sceAtaDoSoftResetBit();
+        }
+        goto end;
+    }
+    ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, param[3]);
+end:
+    if ((dipsw & 0x10000) != 0)
+        func_0000279C();
+release:
+    sceUmdMan_driver_815AA6D3(drive);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3712,7 +3864,59 @@ out:
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/umdman_004AA4", sceUmdExecAdjustDataCmd);
+s32 sceUmdExecAdjustDataCmd(s32 cmd, SceUmdDrive *drive, u16 *param, void *buf) {
+    volatile SceAtaCmdState state;
+    s32 stat;
+    s32 ret;
+    SceAtaDrive *ata;
+
+    ret = 0x80010016;
+    if (drive == NULL || drive->ataDrive == NULL || param == NULL || buf == NULL)
+        return ret;
+    ret = func_000090CC(drive);
+    if (ret != 0)
+        return ret;
+    func_00007C30_v100(drive->ataDrive->driveId, &stat);
+    ret = func_00007CA8_v100(drive->ataDrive->driveId, stat);
+    if (ret != 0)
+        goto end;
+    ata = drive->ataDrive;
+    if (ata->unk8 != 0xB0)
+        goto end;
+    if (cmd == 0xFC)
+        ata->protocol = 2;
+    else if (cmd == 0xFD)
+        ata->protocol = 4;
+    else
+        return 0x80010016;
+    {
+        s32 st = stat;
+        ret = 0x80010016;
+        if (ata != NULL) {
+            ata->cmdState = (SceAtaCmdState *)&state;
+            state.unkC = (u32)buf;
+            ata->cmdState->driveStat = st;
+            ret = sceAtaExecPacketCmd(drive->ataDrive, 1, 0x8000, 0, 0, cmd, param);
+            if (ret != 0) {
+                if (ret == (s32)0x8001006E) {
+                    sceAtaDoSoftResetBit();
+                }
+                goto end;
+            }
+            ret = sceAtaAccessDataPort(drive->ataDrive, drive->ataDrive->protocol, 2, param[1]);
+            if (ret != 0) {
+                if (ret == (s32)0x8001006E) {
+                    sceAtaDoSoftResetBit();
+                }
+                goto end;
+            }
+        }
+    }
+end:
+    sceUmdMan_driver_815AA6D3(drive);
+out:
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -3851,9 +4055,89 @@ end:
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/umdman_004AA4", func_00009154);
+s32 func_00009154(SceUmdDrive *drive, void *buf, u32 size) {
+    volatile SceAtaCmdState state;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/umdman_004AA4", func_00009298);
+    if (drive == NULL || drive->ataDrive == NULL || buf == NULL)
+        return 0x80010016;
+    ret = func_000090CC(drive);
+    if (ret != 0)
+        return ret;
+    ret = func_00007CA8_v100(drive->ataDrive->driveId, 1);
+    if (ret != 0)
+        goto end;
+    ret = func_00005358(3, drive);
+    if (ret != 0)
+        goto end;
+    ret = 0x80010016;
+    if (drive->ataDrive != NULL) {
+        drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
+        state.unkC = (u32)buf;
+        drive->ataDrive->cmdState->driveStat = 1;
+        ret = sceAtaExecPacketCmdIE(drive->ataDrive, 1, 0x2000, 0, 0, 3, &size);
+        if (ret != 0) {
+            if (ret == (s32)0x8001006E) {
+                sceAtaDoSoftResetBit();
+            }
+            goto end;
+        }
+        ret = sceAtaAccessDataPortIE(drive->ataDrive, drive->ataDrive->protocol, 2, size);
+        if (ret != 0) {
+            if (ret == (s32)0x8001006E) {
+                sceAtaDoSoftResetBit();
+            }
+            goto end;
+        }
+        ret = sceAtaCheckPacketCmdCompleteIE(drive->ataDrive, size);
+    }
+end:
+    sceUmdMan_driver_815AA6D3(drive);
+    return ret;
+}
+
+s32 func_00009298(SceUmdDrive *drive, SceUmdRead10Param *param, void *buf) {
+    volatile SceAtaCmdState state;
+    s32 stat = 1;
+    s32 ret;
+
+    if (drive == NULL || drive->ataDrive == NULL || drive->ataDrive->driveId < 0 || param == NULL || buf == NULL)
+        return 0x80010016;
+    ret = func_000090CC(drive);
+    if (ret != 0)
+        return ret;
+    ret = func_00005358(173, drive);
+    if (ret != 0)
+        goto end;
+    drive->ataDrive->byteLimit = sceAtaGetByteLimitCount(param->sectors);
+    ret = 0x80010016;
+    if (drive->ataDrive != NULL) {
+        drive->ataDrive->cmdState = (SceAtaCmdState *)&state;
+        state.unkC = (u32)buf;
+        drive->ataDrive->cmdState->driveStat = stat;
+        ret = sceAtaExecPacketCmdIE(drive->ataDrive, 1, drive->ataDrive->byteLimit, 0, 0, 173, param);
+        if (ret != 0)
+            goto end;
+        ret = sceAtaAccessDataPortIE(drive->ataDrive, drive->ataDrive->protocol, 2, 4);
+        if (ret != 0) {
+            if (ret == (s32)0x8001006E) {
+                sceAtaDoSoftResetBit();
+            }
+            goto end;
+        }
+        ret = sceAtaAccessDataPortIE(drive->ataDrive, drive->ataDrive->protocol, 2, param->sectors);
+        if (ret != 0) {
+            if (ret == (s32)0x8001006E) {
+                sceAtaDoSoftResetBit();
+            }
+            goto end;
+        }
+        ret = sceAtaCheckPacketCmdCompleteIE(drive->ataDrive, param->sectors);
+    }
+end:
+    sceUmdMan_driver_815AA6D3(drive);
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
