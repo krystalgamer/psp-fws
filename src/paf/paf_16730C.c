@@ -8,11 +8,10 @@
 
 #if FW_VERSION == 151 || (FW_VERSION >= 200 && FW_VERSION < 270)
 void sceRegRemoveKey(void) {
-
 }
 #endif
 
-#if FW_VERSION == 150 || FW_VERSION == 152 || FW_VERSION >= 270
+#if FW_VERSION >= 270
 INCLUDE_ASM("nonmatchings/paf_16730C", sceRegRemoveKey);
 #endif
 

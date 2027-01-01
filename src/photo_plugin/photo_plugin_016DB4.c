@@ -126,7 +126,59 @@ u32 PhExif::ReadIfd(u32 off, const u8 *base) {
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION < 201
+PhExif *func_0002BF84(const char *path) {
+    void *fp = sce_paf_private_fopen(path, "rb");
+    PhExif *exif;
+
+    if (fp == 0) {
+        return 0;
+    }
+    u8 soi[2];
+    sce_paf_private_fread(soi, 2, 1, fp);
+    if (((soi[0] << 8) | soi[1]) != 0xFFD8) {
+        sce_paf_private_fclose(fp);
+        return 0;
+    }
+    exif = 0;
+    u8 w[2];
+    s32 ret;
+    for (;;) {
+        ret = sce_paf_private_fread(w, 2, 1, fp);
+        if (ret != 1) {
+            break;
+        }
+        s32 marker = (w[0] << 8) | w[1];
+        ret = sce_paf_private_fread(w, 2, 1, fp);
+        if (ret != 1) {
+            break;
+        }
+        s32 len = ((w[0] << 8) | w[1]) - 2;
+        if (marker == 0xFFE1 && len >= 15) {
+            s32 pos = sce_paf_private_ftell(fp);
+            u8 *data = new u8[len];
+            ret = sce_paf_private_fread(data, 1, len, fp);
+            if (ret != len) {
+                break;
+            }
+            exif = new PhExif(pos, data, ret);
+            delete[] data;
+            break;
+        }
+        ret = sce_paf_private_fseek(fp, len, 1);
+        if (ret != 0) {
+            break;
+        }
+        if (marker == 0xFFDA) {
+            break;
+        }
+    }
+    sce_paf_private_fclose(fp);
+    return exif;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_0002BF84);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -149,21 +201,21 @@ PhExif::PhExif(s32 pos, const u8 *data) : big(1), tiffPos(pos + 6) {
     }
 }
 
-extern "C" void func_0001918C(PhTagMap *m);
+extern "C" void func_0002CB84(PhTagMap *m);
 
 PhExif::~PhExif() {
-    func_0001918C(&map);
-    func_0001918C(&map2);
+    func_0002CB84(&map);
+    func_0002CB84(&map2);
 }
 
-extern "C" PhMapVal *func_00019210(s32 key, PhIntMap *m);
+extern "C" PhMapVal *func_0002CC08(s32 key, PhIntMap *m);
 
 PhMapVal *PhExif::Find(s32 key) {
-    return func_00019210(key, &map);
+    return func_0002CC08(key, &map);
 }
 
 PhMapVal *PhExif::Find2(s32 key) {
-    return func_00019210(key, &map2);
+    return func_0002CC08(key, &map2);
 }
 
 u32 PhExif::ReadIfd(u32 off, const u8 *base, PhTagMap *m) {
@@ -179,7 +231,7 @@ u32 PhExif::ReadIfd(u32 off, const u8 *base, PhTagMap *m) {
         p += 2;
         s32 count = func_0002CB04(p, 4, big);
         p += 4;
-        if (func_00019210(tag, m) != NULL) {
+        if (func_0002CC08(tag, m) != NULL) {
             p += 4;
             continue;
         }
@@ -190,7 +242,7 @@ u32 PhExif::ReadIfd(u32 off, const u8 *base, PhTagMap *m) {
     return func_0002CB04(p, 4, big);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_00017388);
+INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_0002C658);
 #endif
 
 #if FW_VERSION < 150
@@ -247,16 +299,10 @@ PhMapVal::PhMapVal(s32 type, s32 count, const u8 *p, const u8 *base, u8 big) {
 }
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_00018F88);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_00018F34);
-#endif
-
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_0002C288);
+INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", _ZN6PhExifC2EiPKhi);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", _ZN6PhExifC1EiPKhi);
 
 extern "C" void func_0002CB84(PhTagMap *m);
 
@@ -450,9 +496,16 @@ extern "C" PhMapVal *&func_000177B4(PhIntMap *m, const s32 &key) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_0001918C);
+extern "C" void func_0002CB84(PhTagMap *m) {
+    PhMapIt it((PhIntMapNode *) func_0002CCEC((void **) m));
 
-extern "C" PhMapVal *func_00019210(s32 key, PhIntMap *m) {
+    for (; it != PhMapIt(0); it++) {
+        delete it.Value();
+    }
+    func_0002CD94(m);
+}
+
+extern "C" PhMapVal *func_0002CC08(s32 key, PhIntMap *m) {
     PhMapIt it = PhMapFind(m, key);
 
     if (it != PhMapIt(NULL)) {
@@ -463,7 +516,18 @@ extern "C" PhMapVal *func_00019210(s32 key, PhIntMap *m) {
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION < 201
+extern "C" void func_0002CB84(PhTagMap *m) {
+    PhMapIt it((PhIntMapNode *) func_0002CCEC((void **) m));
+
+    for (; it != PhMapIt(0); it++) {
+        delete it.Value();
+    }
+    func_0002CD94(m);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_0002CB84);
+#endif
 
 extern "C" PhMapVal *func_0002CC08(s32 key, PhIntMap *m) {
     PhMapIt it = PhMapFind(m, key);

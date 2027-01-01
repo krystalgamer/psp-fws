@@ -14,7 +14,7 @@ typedef struct {
     u32 size;
     u32 unk4;
     u32 unk8;
-#if FW_VERSION == 102 || FW_VERSION == 103
+#if FW_VERSION != 100
     u32 unk8b;
 #endif
     u32 unkC;
@@ -38,7 +38,7 @@ typedef struct {
     u32 flags;
     SceInitVshArgs defArgs;
 } SceInitVshParam;
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 typedef char chk_SceInitVshParam[(sizeof(SceInitVshParam) == 0x44) ? 1 : -1];
 #endif
 
@@ -113,12 +113,22 @@ typedef struct {
 #endif
 } SceVshChunk;
 
+/* init.c state (names inferred) */
 typedef struct {
-    s32 apitype;
-    u8 pad4[0x20];
-    char *fileName;
-    s32 hasFile;
-    char file[0x100];
+    s32 apitype; /* 0x000 */
+    SceInitBootMod mod; /* 0x004: copy of the module that is being started */
+    char *fileName; /* 0x024 */
+    s32 hasFile; /* 0x028 */
+    char file[0x100]; /* 0x02C: path of the configuration file */
+    SceInitVshParam vshParam; /* 0x12C */
+#if FW_VERSION == 152
+    s32 appType; /* 0x170 */
+    s32 unk174;
+#endif
+#if FW_VERSION >= 150
+    u32 *cbList; /* 0x170 (1.52: 0x178): callbacks of sceKernelSetInitCallback, pairs of address and gp */
+    u32 *cbEnd;
+#endif
 } SceInitGlobal;
 
 typedef struct {
@@ -133,23 +143,11 @@ extern char D_0000213C[];
 extern s32 D_00002248[];
 extern s32 D_000023B0;
 extern s32 D_000023D4;
-typedef struct {
-    s32 apitype;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-} SceInitApitype;
-
-extern SceInitApitype D_00002450;
 extern s32 D_00002520;
-extern s32 D_00002620;
-extern s32 D_00002644;
+extern SceInitGlobal g_init;
 extern char D_0000297C[];
 extern char D_000029C4[];
 extern s32 D_00002B30;
-extern u32 *D_00002E10;
-extern u32 *D_00002E14;
-extern SceInitVshParam g_vshParam;
 
 M2C_UNK Kprintf(const char *, ...);
 s32 func_00001208(void);
@@ -165,7 +163,7 @@ SceInitMod *sceKernelFindModuleByAddress(void *addr);
 void *sceKernelGetBlockHeadAddr(SceUID id);
 s32 sceKernelGetChunk(s32 arg0);
 s32 sceKernelInitApitype(void);
-s32 sceKernelInitFileName(void);
+char *sceKernelInitFileName(void);
 s32 sceKernelLoadModuleBootInitConfig(const char *path, s32 flags, void *opt);
 s32 sceKernelQueryMemoryPartitionInfo(s32 pid, SceSysmemPartitionInfo *info);
 s32 sceKernelRegisterChunk(u32 chunkId, s32 blockId);

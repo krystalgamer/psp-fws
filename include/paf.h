@@ -865,10 +865,24 @@ public:
     s32 unk330;                 /* 0x330 */
     s32 unk334;                 /* 0x334 */
     s32 octets[4];              /* 0x338 */
+#ifdef PAF_INTERNAL
+    s32 CreateChildren();       /* name inferred */
+    u8 render348[0x14];         /* 0x348: the PhSRender of the digits */
+    PhSText *digits[10];        /* 0x35C */
+    PhSText *dotText;           /* 0x384 */
+    PhWidget *bg;               /* 0x388 */
+    PhWidget *focus;            /* 0x38C */
+    PhSpin *spins[4];           /* 0x390 */
+    PhWidget *dots[3];          /* 0x3A0 */
+#if FW_VERSION == 100
+    u8 unk3AC[4];
+#endif
+#else
     u8 pad348[0x48];
     PhSpin *spins[4];           /* 0x390 */
 #if FW_VERSION == 100
     u8 unk3A0[0x10];
+#endif
 #endif
 };
 
@@ -932,7 +946,14 @@ public:
     s32 unk330;
     s32 numColumns;
     s32 curList;
+#ifdef PAF_INTERNAL
+    float pitch;                /* 0x33C: distance between two columns (80.0f) */
+    float gapRight;             /* 0x340 (5.0f) */
+    float gapLeft;              /* 0x344 (5.0f) */
+    u8 unk348[0x360 - 0x348];
+#else
     u8 unk33C[0x360 - 0x33C];
+#endif
     PhXmBar **columns;
 };
 

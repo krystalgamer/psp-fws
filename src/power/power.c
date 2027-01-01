@@ -922,26 +922,14 @@ s32 _scePowerOffThread(SceSize args, void *argp) {
 #endif
         if (g_PowerSwitchV.curHardwarePowerSwitchRequest == 1 ||
             g_PowerSwitchV.curSoftwarePowerSwitchRequest == 1) {
-#if FW_VERSION >= 150
-            func_00000CF4(0);
-#else
             _scePowerSuspendOperation(0);
-#endif
         } else if (g_PowerSwitchV.curHardwarePowerSwitchRequest == 2 ||
                    g_PowerSwitchV.curSoftwarePowerSwitchRequest == 2 ||
                    g_PowerSwitchV.curSoftwarePowerSwitchRequest == 3) {
             if (g_PowerSwitchV.curSoftwarePowerSwitchRequest == 3) {
-#if FW_VERSION >= 150
-                func_00000CF4(2);
-#else
                 _scePowerSuspendOperation(2);
-#endif
             } else {
-#if FW_VERSION >= 150
-                func_00000CF4(1);
-#else
                 _scePowerSuspendOperation(1);
-#endif
             }
             g_PowerSwitchV.curHardwarePowerSwitchRequest = 0;
             g_PowerSwitchV.curSoftwarePowerSwitchRequest = 0;
@@ -1005,11 +993,7 @@ INCLUDE_RODATA("nonmatchings/power", D_00004CF0);
 INCLUDE_ASM("nonmatchings/power", func_00000F08);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/power", func_00000CF4);
-#endif
-
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void _scePowerResumePoint(ScePowerResumeInfo *arg);
 void sceSuspendForKernel_B2C9640B(s32) __attribute__((noreturn));
 s32 sceSuspendForKernel_67B59042(s32);
@@ -1034,7 +1018,309 @@ s32 sceSysconCtrlLED(s32, s32);
 s32 sceKernelUtilsSha1Digest(const void *, u32, void *);
 u64 sceSysregGetFuseId(void);
 #endif
+#if FW_VERSION >= 150
+s32 sceSysconCtrlTachyonWDT(s32);
+s32 sceDisplayGetAccumulatedHcount(void);
+s32 sceDisplayAdjustAccumulatedHcount(s32);
+#endif
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* gives the volatile memory back: unmaps it for the user and signals its semaphore */
+static inline s32 powerVolatileMemRelease(void) {
+    s32 ret;
+    s32 intr;
+    u32 oldK1;
+
+    oldK1 = shiftK1Noreorder();
+    sceKernelDcacheWritebackInvalidateRange(sceKernelGetMEeDramSaveAddr(), 0x200000);
+    sceKernelDcacheWritebackInvalidateRange(sceKernelGetAWeDramSaveAddr(), 0x200000);
+    intr = sceKernelCpuSuspendIntr();
+    sceKernelSetDdrMemoryProtection(sceKernelGetMEeDramSaveAddr(), 0x200000, 0);
+    sceKernelSetDdrMemoryProtection(sceKernelGetAWeDramSaveAddr(), 0x200000, 0);
+    ret = sceKernelSignalSema(g_PowerSwitch.volatileMemorySemaId, 1);
+    g_PowerSwitch.unk1C = 0;
+    sceKernelCpuResumeIntrWithSync(intr);
+    setK1(oldK1);
+    return ret;
+}
+
+s32 _scePowerSuspendOperation(s32 mode) {
+    SceSysEventSuspendParam suspParam;
+    SceSysEventResumeParam resParam;
+    u8 key[8];
+    u32 digest[5];
+    u32 wakeupCond;
+    u32 pspClock;
+    s32 queryRes;
+    void *queryHdl;
+    s32 phase1Res;
+    SceSysEventHandler *phase1Hdl;
+    u32 resumePtr;
+    s32 resPhase1Res;
+    void *resPhase1Hdl;
+    s32 busyCount;
+    s32 ledMode;
+    s32 ledState;
+    s32 tick;
+    s32 watchDog;
+    s32 hcount;
+    s32 accHcount;
+    s32 intr;
+    union {
+        u64 value;
+        u32 words[2];
+    } fuseId;
+    s32 ret;
+    s32 i;
+
+    __builtin_memset(&suspParam, 0, sizeof(suspParam));
+    __builtin_memset(&resParam, 0, sizeof(resParam));
+    suspParam.size = sizeof(suspParam);
+    resParam.size = sizeof(resParam);
+    wakeupCond = g_PowerSwitch.wakeupCondition;
+    suspParam.pWakeupCond = &wakeupCond;
+
+    if (mode == 0) {
+        suspParam.mode = 0;
+    } else if (mode == 1) {
+        suspParam.mode = 1;
+    } else {
+        suspParam.mode = 1;
+    }
+    sceSysconReadClock(&pspClock);
+
+    intr = sceKernelCpuSuspendIntr();
+    queryHdl = NULL;
+    queryRes = 0;
+    ret = sceKernelSysEventDispatch(0xFF00, 0x100, "query", &suspParam, &queryRes, 1, &queryHdl);
+    if (ret < 0) {
+        sceKernelSysEventDispatch(0xFF00, 0x101, "query", &suspParam, NULL, 0, NULL);
+        sceKernelCpuResumeIntr(intr);
+        return ret;
+    }
+    sceKernelSysEventDispatch(0xFF00, 0x102, "query", &suspParam, NULL, 0, NULL);
+    sceKernelCpuResumeIntr(intr);
+
+    for (i = 15; i >= 0; i--) {
+        sceKernelSysEventDispatch(0xFF00, 0x200 + i, "phase2", &suspParam, NULL, 0, NULL);
+    }
+    if (mode == 0) {
+        _scePowerNotifyCallback(0, 0x80000, 0);
+    } else {
+        _scePowerNotifyCallback(0, 0x10000, 0);
+    }
+#if FW_VERSION == 150
+    ledMode = scePowerGetLedOffTiming();
+    if (ledMode == 0) {
+        ledMode = 3;
+    }
+#else
+    /* the test result goes through the shared ret in 1.51/1.52 only */
+    ret = scePowerGetLedOffTiming();
+    ledMode = ret;
+    ret = ret == 0;
+    if (ret) {
+        ledMode = 3;
+    }
+#endif
+    if (ledMode == 1) {
+        sceSysconCtrlLED(2, 0);
+    }
+#if FW_VERSION >= 152
+    func_00000D20((u16)scePowerGetForceSuspendCapacity());
+#else
+    func_000016D8((u16)scePowerGetForceSuspendCapacity());
+#endif
+
+    intr = sceKernelCpuSuspendIntr();
+    sceKernelSysEventDispatch(0xFF00, 0x400, "phase1", &suspParam, NULL, 0, NULL);
+    busyCount = 0;
+    ledState = 0;
+    tick = 0;
+    while (1) {
+        phase1Hdl = NULL;
+        phase1Res = 0;
+        sceKernelCpuResumeIntr(intr);
+        sceKernelDelayThread(10000);
+        if (ledMode == 3) {
+            /* blink the power LED while waiting, and arm the watchdog when it takes too long */
+            watchDog = scePowerGetWatchDog();
+            if (watchDog != 0 && watchDog < tick / 100) {
+                sceSysconCtrlLED(2, 1);
+                sceSysconCtrlTachyonWDT(5);
+                ledMode = 2;
+            }
+            tick++;
+            if ((mode == 0 && tick % 40 == 0) || (mode == 1 && tick % 15 == 0)) {
+                ledState ^= 1;
+                sceSysconCtrlLED(2, ledState);
+            }
+        }
+        sceKernelSysEventDispatch(0xFF00, 0x401, "phase1", &suspParam, NULL, 0, NULL);
+        intr = sceKernelCpuSuspendIntr();
+        ret = sceKernelSysEventDispatch(0xFF00, 0x402, "phase1", &suspParam, &phase1Res, 1, &phase1Hdl);
+        if (ret < 0) {
+            busyCount++;
+            if (busyCount == 500) {
+                busyCount = 0;
+                if (phase1Hdl != NULL) {
+                    Kprintf("%s Busy: 0x%08X, 0x%08X, %08X\n", phase1Hdl->name, ret, phase1Hdl, phase1Res);
+                }
+            }
+        } else if (g_PowerSwitch.numPowerLocksKernel != 0) {
+            busyCount++;
+            if (busyCount == 500) {
+                busyCount = 0;
+                Kprintf("Kernel Power Lock\n");
+            }
+            ret = -1;
+        } else if (g_PowerSwitchV.unk1C != 0) {
+            busyCount++;
+            if (busyCount == 500) {
+                busyCount = 0;
+                Kprintf("Volatile Memory Lock\n");
+            }
+            ret = -1;
+        }
+        if (ret >= 0) {
+            break;
+        }
+    }
+
+    hcount = sceDisplayGetCurrentHcount();
+    accHcount = sceDisplayGetAccumulatedHcount();
+    suspParam.suspendTime = sceKernelGetSystemTimeWide();
+    sceKernelSysEventDispatch(0xFF00, 0x1000, "freeze", &suspParam, NULL, 0, NULL);
+    if (ledMode == 3) {
+        sceSysconCtrlLED(2, 1);
+    }
+    ret = scePowerVolatileMemTryLock(0, NULL, NULL);
+    if (ret < 0) {
+        while (1) {
+        }
+    }
+    if (mode == 0) {
+        _scePowerOffCommon(1);
+    } else {
+        _scePowerOffCommon(0);
+    }
+
+    for (i = 15; i >= 0; i--) {
+        sceKernelSysEventDispatch(0xFF00, 0x4000 + i, "phase0", &suspParam, NULL, 0, NULL);
+    }
+
+    sceKernelDcacheWritebackAll();
+    /* the resume code jumps through two instructions at a pseudo-random address, which depends on the digest of
+       the scratch pad key and the fuse id; the address is stored scrambled with the same digest */
+    sceSysconReadScratchPad(0x10, key, sizeof(key));
+    sceKernelUtilsSha1Digest(key, sizeof(key), digest);
+    fuseId.value = sceSysregGetFuseId();
+    digest[0] ^= fuseId.words[0];
+    digest[1] ^= fuseId.words[1];
+    sceKernelUtilsSha1Digest(digest, 0x14, digest);
+    /* rotates and mixes the time with the digest; the result is an 8-byte aligned address in 0x89000000..0x89FFFFF8 */
+    resumePtr = __builtin_allegrex_rotr(sceKernelGetSystemTimeLow(), 4) ^ digest[0];
+    resumePtr = __builtin_allegrex_rotr(resumePtr, 5) ^ digest[1];
+    resumePtr = __builtin_allegrex_rotr(resumePtr, 7) ^ digest[3];
+    resumePtr = (resumePtr & 0x00FFFFF8) | 0x89000000;
+    g_Resume.savedCode[0] = *(u32 *)resumePtr;
+    g_Resume.savedCode[1] = *(u32 *)(resumePtr + 4);
+    *(u32 *)resumePtr = 0x0C000000 | __builtin_allegrex_ext((u32)_scePowerResumePoint, 2, 26); /* jal _scePowerResumePoint */
+    *(u32 *)(resumePtr + 4) = 0; /* nop */
+    resumePtr ^= digest[0] ^ digest[1] ^ digest[2] ^ digest[3] ^ digest[4];
+    sceSysconWriteScratchPad(0xC, &resumePtr, sizeof(resumePtr));
+    g_Resume.pllOutSelect = sceSysregPllGetOutSelect();
+    g_Resume.powerDownCounter = sceDdrGetPowerDownCounter();
+    _scePowerFreqSuspend();
+
+    __builtin_memcpy(g_Resume.scratchpad, (void *)0xA0010000, 0x4000);
+    __builtin_memcpy(g_Resume.hwResetVector, (void *)0xBFC00000, 0x1000);
+
+    sceKernelDispatchSuspendHandlers(0);
+    g_PowerSwitchV.powerLockForUserShouldForceWait = 0;
+
+    switch (mode) {
+    case 0:
+        sceSysconPowerStandby();
+        while (1) {
+        }
+    case 1:
+        ret = sceSuspendForKernel_67B59042(0);
+        if (ret == 0) {
+            sceSysconPowerSuspend(wakeupCond);
+            while (1) {
+            }
+        }
+        break;
+    case 2:
+        ret = sceSuspendForKernel_67B59042(0);
+        if (ret == 0) {
+            __builtin_memset(&g_Resume.resumeInfo, 0, sizeof(g_Resume.resumeInfo));
+            g_Resume.resumeInfo.suspendClock = pspClock;
+            g_Resume.resumeInfo.unk4[0] = 0;
+            g_Resume.resumeInfo.unk4[1] = 0;
+            g_Resume.resumeInfo.unk4[3] = 0;
+            __builtin_memcpy((void *)0xBFC00000, g_Resume.hwResetVector, 0x1000);
+            g_PowerSwitch.resumeCount++;
+            sceSuspendForKernel_B2C9640B(1);
+        }
+        break;
+    }
+
+    sceKernelDispatchResumeHandlers(0);
+    __builtin_memcpy((void *)0xA0010000, g_Resume.scratchpad, 0x4000);
+    _scePowerFreqResume(0);
+    sceDdrSetPowerDownCounter(g_Resume.powerDownCounter);
+
+    resParam.pResumeInfo = &g_Resume.resumeInfo;
+    resParam.suspendTime = suspParam.suspendTime;
+    resParam.elapsedTime = (u64)(g_Resume.resumeInfo.suspendClock - pspClock) * 500000ULL;
+
+    for (i = 0; i < 16; i++) {
+        sceKernelSysEventDispatch(0xFF0000, 0x10000 + i, "phase0", &resParam, NULL, 0, NULL);
+    }
+
+    _scePowerFreqResume(1);
+    powerVolatileMemRelease();
+    sceKernelClearEventFlag(g_PowerSwitch.eventId, ~0x73);
+    _scePowerNotifyCallback(0x10000, 0x20000, 0);
+    scePowerTick(0);
+    while (!sceDisplayIsVblank()) {
+    }
+    while (sceDisplayIsVblank()) {
+    }
+    while (sceDisplayGetCurrentHcount() < hcount) {
+    }
+    sceDisplayAdjustAccumulatedHcount(accHcount);
+    sceKernelSysEventDispatch(0xFF0000, 0x40000, "melt", &resParam, NULL, 0, NULL);
+    sceKernelCpuResumeIntr(intr);
+
+#if FW_VERSION >= 152
+    func_00000D20((u16)scePowerGetLowBatteryCapacity());
+#else
+    func_000016D8((u16)scePowerGetLowBatteryCapacity());
+#endif
+
+    sceKernelSysEventDispatch(0xFF0000, 0x100000, "phase1", &resParam, NULL, 0, NULL);
+    while (1) {
+        resPhase1Hdl = NULL;
+        resPhase1Res = 0;
+        sceKernelSysEventDispatch(0xFF0000, 0x100001, "phase1", &resParam, NULL, 0, NULL);
+        ret = sceKernelSysEventDispatch(0xFF0000, 0x100002, "phase1", &resParam, &resPhase1Res, 1, &resPhase1Hdl);
+        if (ret >= 0) {
+            break;
+        }
+        sceKernelDelayThread(5000);
+    }
+
+    sceKernelSysEventDispatch(0xFF0000, 0x400000, "completed", &resParam, NULL, 0, NULL);
+    _scePowerNotifyCallback(0x20000, 0, 0x40000);
+    return 0;
+}
+#endif
+
+#if FW_VERSION < 150
 s32 _scePowerSuspendOperation(s32 mode) {
     SceSysEventSuspendParam suspParam;
     SceSysEventResumeParam resParam;
@@ -1504,21 +1790,7 @@ s32 scePowerRebootStart(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 scePowerVolatileMemUnlock(void) {
-    s32 ret;
-    s32 intr;
-    u32 oldK1;
-
-    oldK1 = shiftK1Noreorder();
-    sceKernelDcacheWritebackInvalidateRange(sceKernelGetMEeDramSaveAddr(), 0x200000);
-    sceKernelDcacheWritebackInvalidateRange(sceKernelGetAWeDramSaveAddr(), 0x200000);
-    intr = sceKernelCpuSuspendIntr();
-    sceKernelSetDdrMemoryProtection(sceKernelGetMEeDramSaveAddr(), 0x200000, 0);
-    sceKernelSetDdrMemoryProtection(sceKernelGetAWeDramSaveAddr(), 0x200000, 0);
-    ret = sceKernelSignalSema(g_PowerSwitch.volatileMemorySemaId, 1);
-    g_PowerSwitch.unk1C = 0;
-    sceKernelCpuResumeIntrWithSync(intr);
-    setK1(oldK1);
-    return ret;
+    return powerVolatileMemRelease();
 }
 #endif
 

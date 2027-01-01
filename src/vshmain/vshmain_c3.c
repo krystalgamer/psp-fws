@@ -19,6 +19,17 @@ template <> void paf::MiconRCPtr<Mp_00009514>::AddRef();
 template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p);
 
 #if FW_VERSION < 201
+namespace paf {
+Str_0000F020 FormatString(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);
+}
+extern "C" {
+extern const char D_0002AC54[];
+}
+static inline const u16 *str_buf(const Str_0000F020 &x) { return x.buf; }
+static inline Str_0000F020 &str_assign(Str_0000F020 &dst, const Str_0000F020 &src) { return dst = src; }
+#endif
+
+#if FW_VERSION < 201
 template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator=(Mp_00009514 *p);
 #endif
 
@@ -691,7 +702,96 @@ INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC2C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0001437C);
+#if FW_VERSION == 152
+extern "C" VmBarItem *func_0000CB1C(Unk_D_0003089C *m);
+/* title and parental level of the focused title */
+extern "C" void func_0001437C(paf::PhWidget *list) {
+    Str_0000F020 title;
+    s32 level;
+    VmBarItem *item = func_0000CB1C(D_0003089C);
+    if (item == 0) {
+        return;
+    }
+    switch (item->unk0) {
+    case 0xB:
+    case 0xD:
+        title = func_00011B04(D_0003089C, 1);
+        level = D_0003089C->disc.unk102_30;
+        break;
+    case 0xE:
+        title = func_00011B04(D_0003089C, 5);
+        level = D_0003089C->disc.unk102_48;
+        break;
+    case 0x12:
+        title = func_00011B04(D_0003089C, 9);
+        level = D_0003089C->disc.unk14;
+        break;
+    default:
+        return;
+    }
+    list->vfuncB0(&title, 0xC9);
+    Str_0000F020 text;
+    if (level == 0) {
+        text = scePaf_BB3CBD19(D_00020E80, D_0002AC2C, -1);
+    } else {
+        u16 buf[8];
+        if (level >= 10) {
+            buf[0] = level / 10 + 0x30;
+            buf[1] = level % 10 + 0x30;
+            buf[2] = 0;
+        } else {
+            buf[0] = (u16) level + 0x30;
+            buf[1] = 0;
+        }
+        str_assign(text, paf::FormatString((const wchar_t *) scePaf_BB3CBD19(D_00020E80, "msgshare_info_level", -1), (const wchar_t *) buf, 0, 0, 0, 0, 0, 0, 0, 0));
+    }
+    {
+        Str_0000F020 s(str_buf(text));
+        list->vfuncB0(&s, 0x100C9);
+    }
+}
+#else
+/* title and parental level of the focused title */
+extern "C" void func_0001437C(paf::PhWidget *list) {
+    Str_0000F020 title;
+    s32 level;
+    switch (D_0003089C->xmbar->curList) {
+    case 2:
+        title = func_00011B04(D_0003089C, 1);
+        level = D_0003089C->disc.unk102_30;
+        break;
+    case 3:
+        title = func_00011B04(D_0003089C, 4);
+        level = D_0003089C->disc.unk102_48;
+        break;
+    case 4:
+    default:
+        title = func_00011B04(D_0003089C, 8);
+        level = D_0003089C->disc.unk14;
+        break;
+    }
+    list->vfuncB0(&title, 0xC9);
+    Str_0000F020 text;
+    if (level == 0) {
+        text = scePaf_BB3CBD19(D_00020E80, D_0002AC2C, -1);
+    } else {
+        u16 buf[8];
+        if (level >= 10) {
+            buf[0] = level / 10 + 0x30;
+            buf[1] = level % 10 + 0x30;
+            buf[2] = 0;
+        } else {
+            buf[0] = (u16) level + 0x30;
+            buf[1] = 0;
+        }
+        str_assign(text, paf::FormatString((const wchar_t *) scePaf_BB3CBD19(D_00020E80, "msgshare_info_level", -1), (const wchar_t *) buf, 0, 0, 0, 0, 0, 0, 0, 0));
+    }
+    {
+        Str_0000F020 s(str_buf(text));
+        list->vfuncB0(&s, 0x100C9);
+    }
+}
+#endif
 #endif
 
 #if FW_VERSION < 103
@@ -703,7 +803,32 @@ INCLUDE_RODATA("nonmatchings/vshmain_c3", D_000186C8);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000F8EC);
+/* leave the page: move the bar back */
+extern "C" void func_0000F8EC(paf::PhWidget *w) {
+    float time;
+
+    if (D_0003089C->unk70 != 0 && D_0003089C->unk70->unk28 == 1) {
+        return;
+    }
+    if (D_0003089C->unk58 > 0) {
+        return;
+    }
+    {
+        vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
+        time = 200.0f;
+        D_0003089C->xmbar->IconMove(v, time, 0.0f, false);
+    }
+    if (D_0003089C->unk70 != 0) {
+        sceVshCommonGui_61A1FA3A(D_0003089C->unk70, time, 0.0f);
+    }
+    {
+        vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
+        w->SetAnim(0x1000003, time, 0.0f, 4, v);
+    }
+    w->SetTimeout(0x378, time, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000FA0C, 0);
+    vsh::ShowButtonNavigation_Back(false);
+    vsh::SetButtonNavigationString_Back((const wchar_t *) D_0001A9D4.buf);
+}
 #endif
 
 #if FW_VERSION == 103
@@ -766,7 +891,47 @@ INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC20);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c3", D_0002AC2C);
 
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_00011B4C);
+extern "C" Str_0000F020 func_0000F520(Unk_D_0003089C *m, s32 kind);
+/* title and parental level of the focused title */
+extern "C" void func_00011B4C(paf::PhWidget *list) {
+    Str_0000F020 title;
+    s32 level;
+    switch (D_0003089C->xmbar->curList) {
+    case 2:
+        title = func_0000F520(D_0003089C, 1);
+        level = D_0003089C->disc.unk102_30;
+        break;
+    case 3:
+        title = func_0000F520(D_0003089C, 4);
+        level = D_0003089C->disc.unk102_48;
+        break;
+    case 4:
+    default:
+        title = func_0000F520(D_0003089C, 8);
+        level = D_0003089C->disc.unk14;
+        break;
+    }
+    list->vfuncB0(&title, 0xC9);
+    Str_0000F020 text;
+    if (level == 0) {
+        text = scePaf_BB3CBD19(D_0001DEE8, D_0002AC2C, -1);
+    } else {
+        u16 buf[8];
+        if (level >= 10) {
+            buf[0] = level / 10 + 0x30;
+            buf[1] = level % 10 + 0x30;
+            buf[2] = 0;
+        } else {
+            buf[0] = (u16) level + 0x30;
+            buf[1] = 0;
+        }
+        str_assign(text, paf::FormatString((const wchar_t *) scePaf_BB3CBD19(D_0001DEE8, "msgshare_info_level", -1), (const wchar_t *) buf, 0, 0, 0, 0, 0, 0, 0, 0));
+    }
+    {
+        Str_0000F020 s(str_buf(text));
+        list->vfuncB0(&s, 0x100C9);
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/vshmain_c3", D_000186C8);
 #endif
@@ -871,18 +1036,47 @@ extern "C" void func_0000FA40(paf::PhInfoList *list) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_00011910);
-#endif
-
-#if FW_VERSION < 201
-namespace paf {
-Str_0000F020 FormatString(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);
+extern "C" Str_0000F020 func_0000F520(Unk_D_0003089C *m, s32 kind);
+/* title and parental level of the focused title */
+extern "C" void func_00011910(paf::PhWidget *list) {
+    Str_0000F020 title;
+    s32 level;
+    switch (D_0003089C->xmbar->curList) {
+    case 2:
+        title = func_0000F520(D_0003089C, 1);
+        level = D_0003089C->disc.unk102_30;
+        break;
+    case 3:
+        title = func_0000F520(D_0003089C, 4);
+        level = D_0003089C->disc.unk102_48;
+        break;
+    case 4:
+    default:
+        title = func_0000F520(D_0003089C, 8);
+        level = D_0003089C->disc.unk14;
+        break;
+    }
+    list->vfuncB0(&title, 0xC9);
+    Str_0000F020 text;
+    if (level == 0) {
+        text = scePaf_BB3CBD19(D_0001DEE8, D_0002AC2C, -1);
+    } else {
+        u16 buf[8];
+        if (level >= 10) {
+            buf[0] = level / 10 + 0x30;
+            buf[1] = level % 10 + 0x30;
+            buf[2] = 0;
+        } else {
+            buf[0] = (u16) level + 0x30;
+            buf[1] = 0;
+        }
+        str_assign(text, paf::FormatString((const wchar_t *) scePaf_BB3CBD19(D_0001DEE8, D_0002AC54, -1), (const wchar_t *) buf, 0, 0, 0, 0, 0, 0, 0, 0));
+    }
+    {
+        Str_0000F020 s(str_buf(text));
+        list->vfuncB0(&s, 0x100C9);
+    }
 }
-extern "C" {
-extern const char D_0002AC54[];
-}
-static inline const u16 *str_buf(const Str_0000F020 &x) { return x.buf; }
-static inline Str_0000F020 &str_assign(Str_0000F020 &dst, const Str_0000F020 &src) { return dst = src; }
 #endif
 
 #if FW_VERSION == 100

@@ -52,7 +52,11 @@ namespace vsh {
 namespace paf {
 class PhXmList : public PhWidget {
 public:
+#if FW_VERSION < 103
     int UpdateItems();
+#else
+    void UpdateItems(void);
+#endif
     int BlinkStart(float);
     void DeleteItem(int item, float time);
     static const char *WidgetType();
@@ -62,13 +66,18 @@ public:
     void InsertItem(int);
     void AnimIconStop(int item);
     void AnimIconPlay(int item, float t);
+    void AnimIconMove(int item, const vec4 &pos, float dx, float dy);
     int SelectIn(float, float, float);
     int SetItemNum(int);
     int Redraw(int);
     int FocusGlobal(float);
     int FocusLocal(float);
     void FocusIn(float);
+#if FW_VERSION < 103
     int SelectOut(float);
+#else
+    void SelectOut(float);
+#endif
     int FocusOut(float);
     void SetOtherItemAlpha(float, float, float);
     void SetInfoImageAlpha(float, float, float);
@@ -870,6 +879,20 @@ public:
 
 /* the interface returned by func_00012DE4 (a table of callbacks; real type unknown) */
 #ifdef __cplusplus
+#if FW_VERSION >= 150 && FW_VERSION < 201
+typedef struct PhotoMode {
+    void (*cb)(s32 state);
+    void *unk4[2];
+    void (*Start)(s32 a, s32 b); /* +0xC */
+    void *unk10;
+    s32 (*Query)(s32 a); /* +0x14 */
+    float (*SetTime)(float t); /* +0x18: returns the previous one */
+    void (*Done)(s32 a); /* +0x1C */
+    void *unk20;
+    void (*Fade)(s32 a, s32 b, float t); /* +0x24 */
+    vec4 (*GetPos)(s32 which); /* +0x28 */
+} PhotoMode;
+#else
 typedef struct PhotoMode {
     void (*cb)(s32 state);
     void *unk4[5];
@@ -878,6 +901,7 @@ typedef struct PhotoMode {
     void (*Fade)(s32 a, s32 b, float t); /* +0x20 */
     vec4 (*GetPos)(s32 which); /* +0x24 */
 } PhotoMode;
+#endif
 #else
 typedef struct PhotoMode {
     void (*cb)(s32 state);
@@ -1258,11 +1282,20 @@ struct Unk_D_00031B40 {
 #endif
     s32 unk4;
     s32 unk8;
+#if FW_VERSION < 103
     s32 unkC;
     s32 unk10;
-    s32 unk14;
+    s32 unk14;                  /* rotation in quarter turns */
     s32 unk18;
-#if FW_VERSION >= 103
+#else
+#ifdef __cplusplus
+    paf::PhWidget *image;       /* +0xC: the widget showing the image */
+#else
+    void *image;
+#endif
+    s32 unkC;                   /* +0x10 */
+    s32 unk10;                  /* +0x14 */
+    s32 unk14;                  /* +0x18: rotation in quarter turns */
     u8 unk1C_103;               /* new in 1.03: the flags below moved up by one */
 #endif
     u8 unk1C;
@@ -2516,7 +2549,7 @@ public:
 #if FW_VERSION == 103
 extern "C" s32 func_0001AE3C(struct Obj1B780 *o, void *job);
 extern "C" s32 func_0001AEF0(PhVObj *o, void *job);
-extern "C" void func_0001AAB8(s32 arg0);
+extern "C" void func_0001B3FC(s32 arg0);
 extern "C" void func_0001AD34(PhAsyncLoader *o);
 extern "C" void func_0001AF3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #elif FW_VERSION >= 150 && FW_VERSION < 201
@@ -2690,7 +2723,11 @@ extern "C" s32 func_0000372C(const VStr *str, const char *s, u32 pos, u32 n);
 
 #ifdef __cplusplus
 struct PhViewer3C40;
+#if FW_VERSION == 100
 extern "C" void func_00003C40(struct PhViewer3C40 *v);
+#else
+extern "C" void func_00003C40(struct Unk_D_00031B40 *v);
+#endif
 extern "C" void func_00007EA8(struct Unk_D_00031B40 *v);
 #endif
 
@@ -2715,6 +2752,9 @@ struct PhListPage {
 };
 #if FW_VERSION < 201
 extern "C" void func_0000CC30(PhListPage *pg, bool anim, vec4 pos);
+#if FW_VERSION >= 103
+extern "C" void func_0000C734(PhListPage *pg, bool refocus);
+#endif
 #endif
 #endif
 
@@ -2723,6 +2763,7 @@ extern "C" void func_0000CC30(PhListPage *pg, bool anim, vec4 pos);
 struct PhDelReq {
     paf::PhXmList *list;
     s32 refresh;
+    u8 keep;                    /* +0x8 (1.03+): the item stays in the list */
 };
 extern char D_0002266C[];
 extern "C" void func_0000ED4C(s32 r, PhDelReq *q);
@@ -2800,8 +2841,7 @@ struct PhVec2f {
 #endif
 
 #ifdef __cplusplus
-/* typed view of sce_paf_private_strcmp (the m2c prototype is kept for old callers) */
-extern "C" s32 sce_paf_private_strcmp(s32 *, M2C_UNK *);
+extern "C" s32 sce_paf_private_strcmp(const char *, const char *);
 #endif
 
 #ifdef __cplusplus
@@ -2817,7 +2857,7 @@ Str_0000389C PhSub(const Str_0000389C *s, s32 pos, s32 n);
 /* string equality with a first-character test (the flag is kept in a register: these units are -fno-gcse) */
 static inline bool PhStrEq(const char *a, const char *b) {
     s32 r = 0;
-    if (*a == *b && ((s32 (*)(const char *, const char *))sce_paf_private_strcmp)(a, b) == 0) {
+    if (*a == *b && sce_paf_private_strcmp(a, b) == 0) {
         r = 1;
     }
     return r;
@@ -2896,7 +2936,7 @@ public:
     virtual void v20();
     virtual void v24();
     virtual void v28();
-#if FW_VERSION >= 103
+#if FW_VERSION == 103
     virtual void v2C();
 #endif
     virtual int HasFile();          /* +0x2C, 1.03: +0x30 */
@@ -2906,6 +2946,35 @@ public:
 
 #ifdef __cplusplus
 extern "C" vec4 func_000086F0(struct Unk_D_00031B40 *o);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" void func_0001D144(struct Unk_D_00031B40 *v);
+extern "C" void func_0001D298(struct Unk_D_00031B40 *v);
+#endif
+/* page and list names of the photo lists */
+extern const char D_00023ED4[], D_00023FA4[], D_00023FB8[], D_00023FC4[], D_00023FD4[], D_00023FE0[];
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" void func_0000C7A0(struct PhListView *v, class PhAsyncLoader *items, const char *page, const char *name);
+extern "C" void func_0000E904(struct PhListOwner2 *o, bool anim);
+extern "C" void func_0000EF5C(paf::PhXmList *list);
+extern "C" void func_0000F034(struct PhListOwner2 *o, class PhAsyncLoader *items, bool slide);
+extern "C" void func_0000F9E0(struct PhListPage *pg);
+extern "C" void func_000100B8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+extern "C" paf::PhWidget *func_00020678(const char *page, float time);
+extern "C" s32 sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, const char *plane, s32 flags, const char *list, const char *list2);
+extern "C" s32 sceVshCommonGui_614630E6(paf::View *view, const char *page, const char *plane, s32 flags, const char *list, const char *list2, s32 f);
+#endif
+#if FW_VERSION >= 103
+/* the viewer (D_00031B40): widget position, view limits, redraw, guide texts, zoom factor */
+extern "C" vec4 func_00018148(const struct Unk_D_00031B40 *o);
+extern "C" void func_000181D4(struct Unk_D_00031B40 *o);
+extern "C" void func_000186D0(struct Unk_D_00031B40 *o, const char *name);
+extern "C" void func_00019258(struct Unk_D_00031B40 *o);
+extern "C" vec4 func_0001D3FC(struct Unk_D_00031B40 *o);
+extern "C" float func_0001DBA4(struct Unk_D_00031B40 *o);
+extern "C" void func_0001C954(struct Unk_D_00031B40 *o, s32 kind, u8 fwd);
+extern "C" void func_0001C5A0(struct Unk_D_00031B40 *o);
+extern "C" void func_000179B4(struct Unk_D_00031B40 *v);
+#endif
 /* an object with the name of its image widget at +0x20 (real class unknown) */
 struct PhNamedView {
     u8 unk0[0x20];
@@ -3507,7 +3576,6 @@ public:
 };
 extern "C" void func_0000D2F4(PhListOwner2 *o, s32 unused, const PhItemPos *ip);
 extern "C" void func_0000F3EC(PhListOwner2 *o, s32 a, const PhItemPos *ip, s32 d);
-extern char D_00023FE0[];
 #endif
 
 #ifdef __cplusplus
@@ -4239,7 +4307,6 @@ extern char D_00023DE0[];
 extern char D_00023E04[];
 extern char D_00023F40[];
 extern char D_00023FA8[];
-extern M2C_UNK D_00023FC4;
 extern char D_00024240[];
 extern char D_00024244[];
 extern char D_00024250[];
@@ -4248,7 +4315,7 @@ extern float D_00024318;
 extern M2C_UNK D_00024550;
 extern char D_000245C0[];
 extern char D_000245D0[];
-extern u8 D_000246FC;
+extern bool D_000246FC;                 /* enlarge small images to the whole screen */
 extern s8 D_0002470C;
 extern u8 D_0002470D;
 extern void *D_00024738;
@@ -4278,12 +4345,10 @@ extern u8 D_0002553E;
 #if FW_VERSION >= 103 && FW_VERSION < 201
 extern const char D_00023E28[];
 extern u8 D_0002552D;
-extern u8 D_0002671D;
 extern u8 D_0002672C;
 extern u8 D_0002672D;
 extern u8 D_00031C5C;
 extern u8 D_00031C5D;
-void func_0000E66C(s32 p);
 void func_000109A0(s32 a0, s32 a1, s32 a2, const char *page);
 void func_00010A0C(void *arg);
 void func_00011010(void *arg);
@@ -4331,7 +4396,7 @@ extern char D_00030234[];
 extern s32 D_000302C8;
 extern char D_0003055C[];
 extern s32 D_000305F4;
-extern s32 D_00030680;
+extern const char D_00030680[], D_0003068C[], D_00030698[];
 extern M2C_UNK D_0003075C;
 extern char D_00030818[];
 extern char D_000308D0[];
@@ -4533,7 +4598,9 @@ VStrN func_0000394C(const VStr *s, s32 pos, s32 n);
 #endif
 s32 func_00003A1C(s32);
 #if FW_VERSION == 103
-void func_00003AF4(PhViewer3C40 *viewer);
+#if FW_VERSION == 100
+void func_00003C40(PhViewer3C40 *viewer);
+#endif
 #endif
 void func_00003BA4(s32 arg0, s32 arg1);
 s32 func_00003C90(PhotoObj *arg0);
@@ -4541,7 +4608,7 @@ void func_00003D94(struct Unk_func_00003D94_0 *arg0, s32 arg1);
 #if FW_VERSION != 103
 void func_00003DB0(struct Unk_func_00003DB0_0 *arg0, s32 arg1);
 #else
-void func_00003DB0(struct Unk_D_00031B40 *v);
+void func_000179B4(struct Unk_D_00031B40 *v);
 #endif
 void func_00003DCC(struct Unk_func_00003DCC_0 *arg0);
 void func_00003E14(struct Unk_func_00003E14_0 *arg0);
@@ -4572,18 +4639,12 @@ void func_00004460(PhotoObj *arg0);
 #endif
 s32 func_000044A8(s32, s32, s32);
 M2C_UNK func_0000457C(...);
-#if FW_VERSION == 103
-M2C_UNK func_000045D4(void *);
-#endif
 #ifdef __cplusplus
 vec4 func_000045F4(const PhNamedGroup *o);
 #endif
 s32 func_0000464C(PhotoObj *arg0);
 void func_00004690(struct Unk_D_00031B40 *o);
 M2C_UNK func_000049D4(...);
-#if FW_VERSION == 103
-M2C_UNK func_00004AB0(void *, M2C_UNK);
-#endif
 void func_00004ADC(PhotoVtVer260P4 ***arg0);
 void func_00004B2C(struct Unk_D_00031B40 *arg0, const char *name);
 void func_00004CA4(void);
@@ -4601,9 +4662,6 @@ s32 func_0000529C(s32, s32, s32);
 M2C_UNK func_00005468(void *);
 void func_00005534(struct Unk_D_00031B40 *arg0);
 void func_00005580(void);
-#if FW_VERSION == 103
-M2C_UNK func_00005608(void *);
-#endif
 void func_00005870(void);
 s32 func_0000608C(s32);
 void func_00006BF4(void ***);
@@ -4690,17 +4748,25 @@ paf::PhInfoList *func_0000A49C(PhInfoOwner *o);
 #endif
 void func_0000A52C(PhotoObj *arg0, PhotoVt **arg1);
 void func_0000A550(PhotoObj *arg0, PhotoVt **arg1);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000A584(PhotoObj *obj);
 #else
 s32 func_0000A584(PhotoObj *obj, s32 arg1);
 #endif
 void func_0000A5B4(void);
+#if FW_VERSION < 201
+void func_0000A5E4(PhotoObj *obj);
+#else
 s32 func_0000A5E4(s32);
+#endif
 #if FW_VERSION == 100
 void func_0000A810(PhotoObj *obj);
 #else
+#if FW_VERSION < 201
+void func_0000A810(PhotoObj *obj);
+#else
 M2C_UNK func_0000A810(PhotoObj *obj);
+#endif
 #endif
 void func_0000A8B0(PhotoObj *arg0, PhotoVt **arg1);
 void func_0000A91C(PhotoObj *arg0);
@@ -4753,12 +4819,7 @@ s32 func_0000C2A8(struct ItemC2A8 *item, bool a1, bool a2, s32 a3);
 #endif
 void func_0000C3E0(struct Unk_func_0000C3E0_0 *arg0);
 void func_0000C450(struct Unk_func_0000C450_0 *arg0);
-struct PhC488Ctx;
-#if FW_VERSION == 100
-void func_0000C488(struct PhC488Ctx *);
-#else
-void func_0000C488(void *);
-#endif
+void func_0000C488(struct PhListOwner2 *);
 #if FW_VERSION == 100 && defined(__cplusplus)
 void func_0000C548(bool f);
 #else
@@ -4790,7 +4851,9 @@ void func_0000CD38(PhListPage *pg, bool anim);
 void func_0000CD38(s32 p, s32 a);
 #endif
 void func_0000CE48(PhotoObj *arg0);
+#if FW_VERSION >= 150
 void func_0000CEB8(PhotoFlags *arg0);
+#endif
 void func_0000D128(struct Unk_func_0000D128_0 *arg0);
 M2C_UNK func_0000D160(void *);
 void func_0000D1D4(struct PhListPage *pg);
@@ -4864,7 +4927,11 @@ void func_0000F680(void *p, u8 a);
 void func_0000F680(void);
 #endif
 #ifdef __cplusplus
+#if FW_VERSION < 103 || FW_VERSION >= 201
 void func_0000F6C0(PhListHolder *h);
+#else
+void func_0000F6C0(PhListHolder *h, bool anim);
+#endif
 #endif
 #ifdef __cplusplus
 void func_0000F7C0(PhWidgetHolder *h, float x);
@@ -5028,7 +5095,7 @@ M2C_UNK func_00017678(...);
 #if FW_VERSION < 201
 s32 func_000176C0(PhotoObj *arg0);
 #endif
-void func_00017A3C(void);
+void func_00017A3C(struct Unk_D_00031B40 *v);
 void func_00017AA0(struct Unk_func_00017AA0_0 *arg0);
 void func_00017AD4(struct Unk_D_00031B40 *arg0, s32 arg1);
 #if FW_VERSION == 100
@@ -5039,12 +5106,10 @@ M2C_UNK func_00017B5C(Unk_D_00031B40 *, M2C_UNK);
 void func_00017DC4(struct PhNotifyNode *n);
 void func_00017ECC(struct Unk_D_00031B40 *, s32);
 void func_000181BC(void **arg0, s32 arg1, s32 arg2);
-M2C_UNK func_000181D4(void *);
 void func_000182F8(struct Unk_D_00031B40 *arg0);
 void func_000182F8_v100(PhotoObj *obj);
 void func_000183B8(struct Unk_D_00031B40 *p, const char *name, u8 on, u8 a, s32 b);
 s32 func_00018610(s32);
-M2C_UNK func_000186D0(void *, M2C_UNK);
 void func_00018AE0(VecHeader *arg0);
 #if FW_VERSION == 103 && defined(__cplusplus)
 extern "C" void func_00018B64(struct Owner1AC08 *o);
@@ -5057,9 +5122,8 @@ s32 func_00018CFC(PhotoDateTime *arg0, PhotoDateTime *arg1);
 #if FW_VERSION < 201
 void func_00018E38(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #endif
-void func_000191D0(void);
+void func_000191D0(struct Unk_D_00031B40 *v);
 void func_000191E0(s32 obj);
-M2C_UNK func_00019258(void *);
 #if FW_VERSION < 201
 void func_000193F8(PhotoObj *obj_2);
 #endif
@@ -5132,11 +5196,16 @@ void func_0001B8BC(void);
 #ifdef __cplusplus
 VStrC func_0001BA0C(PhStrObj *o);
 #endif
+#if FW_VERSION < 103 || FW_VERSION >= 201
 s32 func_0001BD20(s32);
+#else
+void func_0001BD20(struct Unk_D_00031B84 *obj);
+#endif
 void func_0001BDB4(struct Unk_func_0001BDB4_0 *arg0, s32 arg1);
-struct Obj1BE10;
 #if FW_VERSION == 100
-s32 func_0001BE10(struct Obj1BE10 *);
+s32 func_0001BE10(struct Unk_D_00031B40 *);
+#elif FW_VERSION >= 103 && FW_VERSION < 201
+void func_0001BE10(struct Unk_D_00031B40 *);
 #else
 s32 func_0001BE10(s32);
 #endif
@@ -5178,10 +5247,12 @@ void func_0001D0BC(s32 arg0);
 void func_0001D0D8(s32 arg0);
 #if FW_VERSION == 100
 void func_0001D144(void *v);
-#else
+#elif FW_VERSION >= 201
 s32 func_0001D144(void *v);
 #endif
+#if FW_VERSION < 103 || FW_VERSION >= 201
 M2C_UNK func_0001D298(...);
+#endif
 void func_0001D8DC(void **arg0, s32 arg1, s32 arg2);
 #if FW_VERSION < 271 && defined(__cplusplus)
 void func_0001DABC(s32 unused, bool on);
@@ -5569,7 +5640,7 @@ s32 sce_paf_private_sprintf(char *buf, const char *fmt, ...);
 f32 sce_paf_private_sqrtf(f32 x);
 char *sce_paf_private_strcat(char *d, const char *s);
 char *sce_paf_private_strchr(const char *s, int c);
-s32 sce_paf_private_strcmp(s32 *, M2C_UNK *);
+s32 sce_paf_private_strcmp(const char *, const char *);
 M2C_UNK sce_paf_private_strcpy(s32);
 /* the same with both arguments (the one-argument callers forward their second argument) */
 s32 sce_paf_private_strlen(s32);
