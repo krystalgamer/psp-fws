@@ -500,6 +500,7 @@ public:
 };
 class PSJSHeap {
 public:
+    ~PSJSHeap();
     static void private_free(void*);
     static void *private_malloc(u32);
 };
@@ -4301,7 +4302,7 @@ extern s32 D_00045A88;
 extern u8 D_000488A0;
 extern u8 D_000488A1;
 #elif FW_VERSION == 150 || FW_VERSION == 152
-extern u8 D_0004A9E3;
+extern volatile u8 D_0004A9E3;
 extern u8 D_0004A9FC;
 extern u8 D_0004A9FD;
 #endif
@@ -4384,7 +4385,7 @@ extern s32 D_00048A14;
 extern M2C_UNK D_00048F38;
 extern M2C_UNK D_00049618;
 extern s32 D_0004A708;
-extern u8 D_0004A9E2;
+extern volatile u8 D_0004A9E2;
 extern u8 D_0004A9FB;
 extern VideoPlayerApp *D_0004AA04;
 extern void *D_0004AB58;

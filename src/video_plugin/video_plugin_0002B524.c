@@ -379,104 +379,55 @@ void func_0002C22C(void) {
 }
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0002B524", D_000440B8);
-#endif
 
-#if FW_VERSION == 150
 struct TaskParam2C234 { s32 w0; s32 name; s32 entry; s32 prio; s32 stack; s32 *out; };
 
 extern "C" s32 func_0002D5D0(struct OswTaskParam *);
-#endif
 
-#if FW_VERSION < 150 || FW_VERSION == 152
-struct TaskParam2C234 { s32 w0; s32 name; s32 entry; s32 prio; s32 stack; s32 *out; };
-extern "C" s32 func_0002D5D0(struct OswTaskParam *);
+bool CThread::Start(const char *name, int stack) {
+    mutex.Lock();
+    if (task == 0) {
+        TaskParam2C234 p;
+        p.w0 = (s32) this;
+        p.name = (s32) name;
+        p.entry = (s32) func_0002C200;
+        p.prio = 0x10;
+        p.stack = stack;
+        p.out = &task;
+        if (func_0002D5D0((OswTaskParam *)&p) != 0) {
+            func_0002C76C((M2C_UNK *) __PRETTY_FUNCTION__, (M2C_UNK *) "VideoCore/Shell/System/CThread.cpp", 0x32, (M2C_UNK *) "task start error!\n");
+        }
+        func_0002D914(task);
+    }
+    func_0002C3F0((s32) this, 0);
+    mutex.Unlock();
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-bool CThread::Start(const char *name, int stack) {
-    mutex.Lock();
-    if (task == 0) {
-        TaskParam2C234 p;
-        p.w0 = (s32) this;
-        p.name = (s32) name;
-        p.entry = (s32) func_0002C200;
-        p.prio = 0x10;
-        p.stack = stack;
-        p.out = &task;
-        if (func_0002D5D0((OswTaskParam *)&p) != 0) {
-            func_0002C76C((M2C_UNK *) __PRETTY_FUNCTION__, (M2C_UNK *) "VideoCore/Shell/System/CThread.cpp", 0x32, (M2C_UNK *) "task start error!\n");
-        }
-        func_0002D914(task);
-    }
-    func_0002C3F0((s32) this, 0);
-    mutex.Unlock();
-    return 0;
-}
-
 s32 func_0002C310(s32 *a) { s32 r = 0; s32 o = a[2]; if (o) { func_0002D828(o); a[2] = 0; r = 1; } return r; }
-
-s32 func_0002C358(s32 *arg0) {
-    s32 r = 0;
-#if FW_VERSION < 150
-    s32 p = arg0[1];
-#else
-    s32 p = arg0[2];
-#endif
-    if (p) {
-        func_0002D8B0(p);
-        r = 1;
-    }
-    return r;
-}
 #endif
 
 #if FW_VERSION < 150
-bool CThread::Start(const char *name, int stack) {
-    mutex.Lock();
-    if (task == 0) {
-        TaskParam2C234 p;
-        p.w0 = (s32) this;
-        p.name = (s32) name;
-        p.entry = (s32) func_0002C200;
-        p.prio = 0x10;
-        p.stack = stack;
-        p.out = &task;
-        if (func_0002D5D0((OswTaskParam *)&p) != 0) {
-            func_0002C76C((M2C_UNK *) __PRETTY_FUNCTION__, (M2C_UNK *) "VideoCore/Shell/System/CThread.cpp", 0x32, (M2C_UNK *) "task start error!\n");
-        }
-        func_0002D914(task);
-    }
-    func_0002C3F0((s32) this, 0);
-    mutex.Unlock();
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 103
 s32 func_0002C310(s32 *a) { s32 r = 0; s32 o = a[1]; if (o) { func_0002D828(o); a[1] = 0; r = 1; } return r; }
-#endif
-
-#if FW_VERSION == 100
-s32 func_0002C310(s32 *a) { s32 r = 0; s32 o = a[1]; if (o) { func_0002D828(o); a[1] = 0; r = 1; } return r; }
-#endif
-
-#if FW_VERSION < 150
-s32 func_0002C358(s32 *arg0) {
-    s32 r = 0;
-#if FW_VERSION < 150
-    s32 p = arg0[1];
-#else
-    s32 p = arg0[2];
-#endif
-    if (p) {
-        func_0002D8B0(p);
-        r = 1;
-    }
-    return r;
-}
 #endif
 
 #if FW_VERSION < 201
+s32 func_0002C358(s32 *arg0) {
+    s32 r = 0;
+#if FW_VERSION < 150
+    s32 p = arg0[1];
+#else
+    s32 p = arg0[2];
+#endif
+    if (p) {
+        func_0002D8B0(p);
+        r = 1;
+    }
+    return r;
+}
+
 s32 func_0002C390(s32 *arg0) {
     s32 r = 0;
 #if FW_VERSION < 150
@@ -563,7 +514,20 @@ s32 func_0003F0D0(s32 *a0, s32 a1, s32 a2, s32 a3) {
     return r == 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002E624);
+extern "C" s32 func_0002E624(VideoStateObj *ev, s32 pattern, s32 mode, s32 timeout, s32 *out) {
+    s32 dummy;
+    s32 r;
+
+    if (out == 0) {
+        out = &dummy;
+    }
+    if (timeout == -1) {
+        r = func_0002CA68(ev->unk04, pattern, mode, out);
+    } else {
+        r = func_0002CAC4(ev->unk04, pattern, mode, timeout, out);
+    }
+    return r == 0;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
@@ -578,9 +542,7 @@ Class_00045238::Class_00045238(void *arg1) {
     func_0002CA10(this->evfId, 0U);
 
 }
-#endif
 
-#if FW_VERSION == 150
 Class_00045238::~Class_00045238() {
     func_0002C9E4(this->evfId);
 }
@@ -592,8 +554,23 @@ s32 func_0003F0D0(s32 *a0, s32 a1, s32 a2, s32 a3) {
     else r = func_0002CAC4(a0[1], a1, a2, a3, &buf);
     return r == 0;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002B524", func_0002E704_v150);
+#if FW_VERSION == 150
+extern "C" s32 func_0002E704_v150(VideoStateObj *ev, s32 pattern, s32 mode, s32 timeout, s32 *out) {
+    s32 dummy;
+    s32 r;
+
+    if (out == 0) {
+        out = &dummy;
+    }
+    if (timeout == -1) {
+        r = func_0002CA68(ev->unk04, pattern, mode, out);
+    } else {
+        r = func_0002CAC4(ev->unk04, pattern, mode, timeout, out);
+    }
+    return r == 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -607,18 +584,6 @@ s32 func_0002E778(VideoStateObj *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 103
-Class_00045238::~Class_00045238() {
-    func_0002C9E4(this->evfId);
-}
-
-s32 func_0003F0D0(s32 *a0, s32 a1, s32 a2, s32 a3) {
-    s32 buf;
-    s32 r;
-    if (a3 == -1) r = func_0002CA68(a0[1], a1, a2, &buf);
-    else r = func_0002CAC4(a0[1], a1, a2, a3, &buf);
-    return r == 0;
-}
-
 s32 func_0002DC44(VideoStateObj *arg0, u32 arg1) {
     return func_0002CA10(arg0->unk04, arg1) == 0;
 }
@@ -1429,7 +1394,7 @@ extern "C" s32 func_0002D914(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 sceKernelWakeupThread(s32);
 
 extern "C" s32 func_0002F06C(s32 arg0) {
@@ -1454,62 +1419,6 @@ extern "C" s32 func_0002F06C(s32 arg0) {
     done:
     return r;
 }
-#endif
 
-#if FW_VERSION == 150
-extern "C" s32 sceKernelWakeupThread(s32);
-
-extern "C" s32 func_0002F06C(s32 arg0) {
-    s32 x;
-    s32 obj = func_0002D4DC(arg0, (s32) &x);
-    s32 r;
-    if (obj != 0) {
-        if (*(u8 *) (obj + 0x38) == 0) { r = -5; goto done; }
-        if (sceKernelResumeThread(*(s32 *) (obj + 0x34)) != 0) { r = -5; goto done; }
-        s32 err = sceKernelWakeupThread(*(s32 *) (obj + 0x34));
-        r = -5;
-        if (err != 0) goto done;
-        r = 0;
-    } else {
-#if FW_VERSION >= 103 && FW_VERSION < 201
-        func_0002C76C((s32 *) "OSW_ER osw_task_release(long unsigned int)", D_0004432C, 0x10B, D_00044388);
-#else
-        func_0002C76C((s32 *) "OSW_ER osw_task_release(long unsigned int)", D_0004432C, 0x109, D_00044388);
-#endif
-        r = 0;
-    }
-    done:
-    return r;
-}
-#endif
-
-#if FW_VERSION == 152
-extern "C" s32 sceKernelWakeupThread(s32);
-
-extern "C" s32 func_0002F06C(s32 arg0) {
-    s32 x;
-    s32 obj = func_0002D4DC(arg0, (s32) &x);
-    s32 r;
-    if (obj != 0) {
-        if (*(u8 *) (obj + 0x38) == 0) { r = -5; goto done; }
-        if (sceKernelResumeThread(*(s32 *) (obj + 0x34)) != 0) { r = -5; goto done; }
-        s32 err = sceKernelWakeupThread(*(s32 *) (obj + 0x34));
-        r = -5;
-        if (err != 0) goto done;
-        r = 0;
-    } else {
-#if FW_VERSION >= 103 && FW_VERSION < 201
-        func_0002C76C((s32 *) "OSW_ER osw_task_release(long unsigned int)", D_0004432C, 0x10B, D_00044388);
-#else
-        func_0002C76C((s32 *) "OSW_ER osw_task_release(long unsigned int)", D_0004432C, 0x109, D_00044388);
-#endif
-        r = 0;
-    }
-    done:
-    return r;
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0002DA3C(void) { sceKernelDelayThread(1); return 0; }
 #endif

@@ -980,9 +980,7 @@ extern "C" void func_0000D404(u8 *arg0, s32 arg1) {
 #endif
     }
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0000D464(s32 arg0, s32 arg1) {
     sce_paf_private_memcpy(arg0 + (0x50 + LAYOUT_150_P4), arg1, (0x11 + LAYOUT_150_P16));
 }
@@ -1135,7 +1133,19 @@ void func_0000D56C(VideoPlayerCtrl *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D650);
+struct Dev0D650 { void **vt; };
+struct Obj0D650 { u8 pad00[8]; Dev0D650 *dev; u8 pad0C[0x38]; s32 unk44; };
+
+s32 func_0000D650(s32 arg0) {
+    s32 ret = 2;
+    if (((Obj0D650 *)arg0)->dev != 0) {
+        ret = ((s32 (*)(Dev0D650 *, s32, s32))((Obj0D650 *)arg0)->dev->vt[0x2C / 4])(((Obj0D650 *)arg0)->dev, 2, 1);
+        if (ret == 0) {
+            ((Obj0D650 *)arg0)->unk44 = 1;
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1255,7 +1265,7 @@ extern "C" s32 func_0000D7FC(struct S0D7FC *obj) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 struct CoreIfD9F8 {
     virtual void v0();
     virtual void v1();
@@ -1291,7 +1301,9 @@ struct CoreIfD9F8 {
     virtual void v31();
     virtual s32 v32(u32 *pos, u32 *sub);
 };
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 struct ResumeD9F8 {
     s32 state;
     s32 sub;
@@ -1314,42 +1326,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000F1BC);
 #endif
 
 #if FW_VERSION == 103
-struct CoreIfD9F8 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual s32 v28(s32 mode);
-    virtual s32 v29(s32 mode);
-    virtual void v30();
-    virtual void v31();
-    virtual s32 v32(u32 *pos, u32 *sub);
-};
-
 struct CoreD9F8 {
     s32 m0, m4;
     CoreIfD9F8 *m8;
@@ -2608,21 +2584,16 @@ s32 func_0000EC94(s32 arg0, s32 arg1) {
     }
     return x;
 }
+
+extern const float D_00041E00;
+
+extern const float D_00041E04;
 #endif
 
 #if FW_VERSION == 150
-extern const float D_00041E00;
-
-extern const float D_00041E04;
-
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00046D64);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00046D68);
-#endif
-
-#if FW_VERSION < 150 || FW_VERSION == 152
-extern const float D_00041E00;
-extern const float D_00041E04;
 #endif
 
 #if FW_VERSION == 152
@@ -2636,7 +2607,16 @@ extern "C" float func_0000ECD8(s32 a) {
     return (float)(u32)func_0000EC0C(a) * D_00041E00 / D_00041E04;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_000106E4);
+struct Dev106E4 { void **vt; };
+struct Obj106E4 { u8 pad00[8]; Dev106E4 *dev; };
+
+extern "C" void func_000106E4(Obj106E4 *o) {
+    s32 busy[4];
+    if (o->dev != 0 && ((s32 (*)(Dev106E4 *, s32 *))o->dev->vt[0x100 / 4])(o->dev, busy) == 0 && busy[0] != 0) {
+        return;
+    }
+    func_0001073C((VideoStateObj *)o);
+}
 
 s32 func_0001073C(VideoStateObj *arg0) {
     s32 var_v0;
@@ -3382,67 +3362,7 @@ void func_0000FAB0(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION == 103
-extern "C" M2C_UNK D_00041DB8[];
-
-extern "C" const u16 D_00041DD8[];
-
-struct S0FACC {
-    u32 f0;
-    s32 f4;
-    u8 p8[0xC];
-    void *f14;
-    void Method_FACC();
-};
-
-void S0FACC::Method_FACC() {
-    S0FACC *self = this;
-    s32 mode = func_0000E92C((VideoStateObj *)((s32)self)) + 1;
-    if (mode >= 3) mode = 0;
-    ((VideoStateObj *)self)->SetVolumeLevel(mode);
-    u16 buf[16];
-    if (mode == 0) {
-        sce_paf_private_swprintf(buf, 16, D_00041C58, scePaf_BB3CBD19(self->f4, D_00041DB8, -1));
-    } else {
-        sce_paf_private_swprintf(buf, 16, D_00041DD8, mode);
-    }
-    if (self->f14 != 0) {
-        ((void (*)(void *, s32, u16 *))func_0000AC14)(self->f14, 7, buf);
-    }
-}
-#endif
-
-#if FW_VERSION == 150
-extern "C" M2C_UNK D_00041DB8[];
-
-extern "C" const u16 D_00041DD8[];
-
-struct S0FACC {
-    u32 f0;
-    s32 f4;
-    u8 p8[0xC];
-    void *f14;
-    void Method_FACC();
-};
-
-void S0FACC::Method_FACC() {
-    S0FACC *self = this;
-    s32 mode = func_0000E92C((VideoStateObj *)((s32)self)) + 1;
-    if (mode >= 3) mode = 0;
-    ((VideoStateObj *)self)->SetVolumeLevel(mode);
-    u16 buf[16];
-    if (mode == 0) {
-        sce_paf_private_swprintf(buf, 16, D_00041C58, scePaf_BB3CBD19(self->f4, D_00041DB8, -1));
-    } else {
-        sce_paf_private_swprintf(buf, 16, D_00041DD8, mode);
-    }
-    if (self->f14 != 0) {
-        ((void (*)(void *, s32, u16 *))func_0000AC14)(self->f14, 7, buf);
-    }
-}
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" M2C_UNK D_00041DB8[];
 
 extern "C" const u16 D_00041DD8[];
@@ -4136,51 +4056,11 @@ struct Obj6AD4 {
 extern const char kFailed10608[0x24];
 #endif
 
-#if FW_VERSION == 100
-extern "C" s32 func_00010608(paf::View *view) {
-    D_00045A7C = view;
-#if FW_VERSION == 103
-    if (view->res54 != 0) {
-#else
-    if (view->resource != 0) {
-#endif
-        view->unk1D4 = (void *)func_000103C8;
-#if FW_VERSION < 103
-        view->pageActivated = (void (*)(paf::View *, void *))func_00010550;
-#endif
-        view->pageClosed = (void (*)(paf::View *, void *))func_000105D0;
-        D_00045A80 = (PageCtl *)func_0000FE78((s32) view);
-        s32 v;
-        {
-            paf::View::Argument a = view->GetArg("video_player");
-            v = a;
-            ((Str_00001834 *)a.str)->~Str_00001834();
-        }
-        D_00045A84 = (void *)v;
-        s32 core;
-        {
-            paf::View::Argument a = view->GetArg("video_core");
-            v = a;
-            ((Str_00001834 *)a.str)->~Str_00001834();
-        }
-        core = v;
-        {
-            paf::View::Argument a = view->GetArg("video_plane");
-            v = a;
-            ((Str_00001834 *)a.str)->~Str_00001834();
-        }
-        D_00045A8C = (s32)new Obj6AD4(view, D_00045A84, v, core);
-        D_00045A88 = D_00045A78;
-        D_00045A94 = 0;
-    } else {
-        sce_paf_private_printf(kFailed10608);
-    }
-}
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern const char kFailed10608[0x24];
+#endif
 
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_00010608(paf::View *view) {
     D_00045A7C = view;
 #if FW_VERSION == 103
@@ -4268,10 +4148,6 @@ extern "C" s32 func_00010608(paf::View *view) {
 }
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00044E84);
-#endif
-
-#if FW_VERSION == 100
-extern const char kFailed10608[0x24] = "Failed to load resource!!\n";
 #endif
 
 #if FW_VERSION < 201
@@ -4409,7 +4285,7 @@ extern "C" void func_00010DC4(paf::PhWidget *, paf::PhTimer *timer, int id, void
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041F08);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 struct Sub10160 {
     s32 f0;
     s32 f4;
@@ -4473,10 +4349,18 @@ struct Evt10160 {
 };
 
 struct KO10E4C;
+#endif
+
+#if FW_VERSION == 103
 extern "C" s32 func_00010E4C(KO10E4C *, paf::PhEvent *);
 extern "C" void func_00011CA8(void);
+#endif
 
+#if FW_VERSION < 201
 struct K10E4C { float v; float pad[3]; };
+#endif
+
+#if FW_VERSION < 150
 extern "C" const K10E4C D_00041F20 = {500.0f, {0, 0, 0}};
 struct KO10E4C {
     virtual void v0();
@@ -4527,75 +4411,6 @@ s32 KO10E4C::Method_10E4C(paf::PhEvent *ev) {
 #endif
 
 #if FW_VERSION == 150
-struct Sub10160 {
-    s32 f0;
-    s32 f4;
-};
-
-struct VObj10160 {
-    virtual void v0();
-    virtual void v4();
-    virtual void v8();
-    virtual void vC();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void v4C();
-    virtual void v50();
-    virtual void v54();
-    virtual void v58();
-    virtual void v5C();
-    virtual void v60();
-    virtual void v64();
-    virtual void v68();
-    virtual void v6C();
-    virtual void v70();
-    virtual void v74();
-    virtual void v78();
-    virtual void v7C();
-    virtual void v80();
-    virtual void v84();
-    virtual void v88();
-    virtual void v8C();
-    virtual void v90();
-    virtual void v94();
-    virtual void v98();
-    virtual void v9C();
-    virtual void vA0();
-    virtual void vA4();
-    virtual void vA8();
-    virtual void vAC();
-    virtual void vB0();
-    virtual void vB4();
-    virtual void vB8(s32, s32);
-};
-
-struct Evt10160 {
-    s32 f0;
-    u32 f4;
-    union {
-        u8 key;
-        u32 code;   /* the key in the low byte, the flags above it */
-    };
-};
-
-
-struct KO10E4C;
-
-struct K10E4C { float v; float pad[3]; };
-
 extern "C" const K10E4C D_00046E88;
 
 struct KO10E4C {
@@ -4650,75 +4465,6 @@ s32 KO10E4C::Method_10E4C(paf::PhEvent *ev) {
 #endif
 
 #if FW_VERSION == 152
-struct Sub10160 {
-    s32 f0;
-    s32 f4;
-};
-
-struct VObj10160 {
-    virtual void v0();
-    virtual void v4();
-    virtual void v8();
-    virtual void vC();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void v4C();
-    virtual void v50();
-    virtual void v54();
-    virtual void v58();
-    virtual void v5C();
-    virtual void v60();
-    virtual void v64();
-    virtual void v68();
-    virtual void v6C();
-    virtual void v70();
-    virtual void v74();
-    virtual void v78();
-    virtual void v7C();
-    virtual void v80();
-    virtual void v84();
-    virtual void v88();
-    virtual void v8C();
-    virtual void v90();
-    virtual void v94();
-    virtual void v98();
-    virtual void v9C();
-    virtual void vA0();
-    virtual void vA4();
-    virtual void vA8();
-    virtual void vAC();
-    virtual void vB0();
-    virtual void vB4();
-    virtual void vB8(s32, s32);
-};
-
-struct Evt10160 {
-    s32 f0;
-    u32 f4;
-    union {
-        u8 key;
-        u32 code;   /* the key in the low byte, the flags above it */
-    };
-};
-
-
-struct KO10E4C;
-
-struct K10E4C { float v; float pad[3]; };
-
 extern "C" const K10E4C D_00046CA8;
 
 struct KO10E4C {
@@ -4772,57 +4518,6 @@ s32 KO10E4C::Method_10E4C(paf::PhEvent *ev) {
 }
 #endif
 
-#if FW_VERSION == 100
-struct K10E4C { float v; float pad[3]; };
-extern "C" const K10E4C D_00041F20 = {500.0f, {0, 0, 0}};
-struct KO10E4C {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    u32 flags;
-    paf::PhWidget *w;
-    s32 Method_10E4C(paf::PhEvent *ev);
-};
-extern "C" void func_00010DC4(paf::PhWidget *, paf::PhTimer *, int, void *);
-
-s32 KO10E4C::Method_10E4C(paf::PhEvent *ev) {
-    KO10E4C *self = this;
-    s32 r = 1;
-    s32 ret = 0;
-    u32 k = ev->unk8;
-    if (!((k >> 8) & 0x80)) {
-        u32 f = self->flags;
-        ret = 1;
-        if (!(f & 0xF)) {
-            switch (k & 0xFF) {
-            case 0x50:
-                self->v2();
-                break;
-#if FW_VERSION < 150
-            case 0x51:
-                self->v3();
-                break;
-#endif
-            case 0x52:
-                self->flags = f | 1;
-                if (self->w != 0) self->w->SetTimeout(0x3000008, D_00041F20.v, func_00010DC4, self);
-                break;
-            case 0x53:
-                self->flags = f | 4;
-                if (self->w != 0) self->w->SetTimeout(0x3000009, D_00041F20.v, func_00010DC4, self);
-                break;
-            default:
-                r = 0;
-                break;
-            }
-            ret = r;
-        }
-    }
-    return ret;
-}
-#endif
-
 #if FW_VERSION < 201
 struct Ev_10F58 {
     u8 pad0[8];
@@ -4837,149 +4532,55 @@ struct Obj_10F58 {
 };
 #endif
 
-#if FW_VERSION < 150
-extern "C" s32 func_00010F58(struct Obj_10F58 *obj, struct Ev_10F58 *ev) {
-    s32 ret = 1;
-    switch (ev->key) {
-        case 0x52:
-            if (obj->handler != 0) {
-                obj->handler->KillTimerCB(0x3000008);
-            }
-            if (obj->flags & 1) {
-                if (obj->flags & 2) {
-#if FW_VERSION >= 150
-                    func_000116B4();
-                    func_00013398(0);
-#endif
-                    obj->v20();
-                } else {
-                    obj->v10();
-                }
-            }
-            obj->flags &= ~3U;
-            break;
-        case 0x53:
-            if (obj->handler != 0) {
-                obj->handler->KillTimerCB(0x3000009);
-            }
-            if (obj->flags & 4) {
-                if (obj->flags & 8) {
-#if FW_VERSION >= 150
-                    func_000116B4();
-                    func_00013398(0);
-#endif
-                    obj->v24();
-                } else {
-                    obj->v14();
-                }
-            }
-            obj->flags &= ~0xCU;
-            break;
-        default:
-            ret = 0;
-            break;
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 struct KO10E4C;
-
-extern "C" s32 func_00010F58(struct Obj_10F58 *obj, struct Ev_10F58 *ev) {
-    s32 ret = 1;
-    switch (ev->key) {
-        case 0x52:
-            if (obj->handler != 0) {
-                obj->handler->KillTimerCB(0x3000008);
-            }
-            if (obj->flags & 1) {
-                if (obj->flags & 2) {
-#if FW_VERSION >= 150
-                    func_000116B4();
-                    func_00013398(0);
-#endif
-                    obj->v20();
-                } else {
-                    obj->v10();
-                }
-            }
-            obj->flags &= ~3U;
-            break;
-        case 0x53:
-            if (obj->handler != 0) {
-                obj->handler->KillTimerCB(0x3000009);
-            }
-            if (obj->flags & 4) {
-                if (obj->flags & 8) {
-#if FW_VERSION >= 150
-                    func_000116B4();
-                    func_00013398(0);
-#endif
-                    obj->v24();
-                } else {
-                    obj->v14();
-                }
-            }
-            obj->flags &= ~0xCU;
-            break;
-        default:
-            ret = 0;
-            break;
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION == 152
-struct KO10E4C;
-
-extern "C" s32 func_00010F58(struct Obj_10F58 *obj, struct Ev_10F58 *ev) {
-    s32 ret = 1;
-    switch (ev->key) {
-        case 0x52:
-            if (obj->handler != 0) {
-                obj->handler->KillTimerCB(0x3000008);
-            }
-            if (obj->flags & 1) {
-                if (obj->flags & 2) {
-#if FW_VERSION >= 150
-                    func_000116B4();
-                    func_00013398(0);
-#endif
-                    obj->v20();
-                } else {
-                    obj->v10();
-                }
-            }
-            obj->flags &= ~3U;
-            break;
-        case 0x53:
-            if (obj->handler != 0) {
-                obj->handler->KillTimerCB(0x3000009);
-            }
-            if (obj->flags & 4) {
-                if (obj->flags & 8) {
-#if FW_VERSION >= 150
-                    func_000116B4();
-                    func_00013398(0);
-#endif
-                    obj->v24();
-                } else {
-                    obj->v14();
-                }
-            }
-            obj->flags &= ~0xCU;
-            break;
-        default:
-            ret = 0;
-            break;
-    }
-    return ret;
-}
 #endif
 
 #if FW_VERSION < 201
+extern "C" s32 func_00010F58(struct Obj_10F58 *obj, struct Ev_10F58 *ev) {
+    s32 ret = 1;
+    switch (ev->key) {
+        case 0x52:
+            if (obj->handler != 0) {
+                obj->handler->KillTimerCB(0x3000008);
+            }
+            if (obj->flags & 1) {
+                if (obj->flags & 2) {
+#if FW_VERSION >= 150
+                    func_000116B4();
+                    func_00013398(0);
+#endif
+                    obj->v20();
+                } else {
+                    obj->v10();
+                }
+            }
+            obj->flags &= ~3U;
+            break;
+        case 0x53:
+            if (obj->handler != 0) {
+                obj->handler->KillTimerCB(0x3000009);
+            }
+            if (obj->flags & 4) {
+                if (obj->flags & 8) {
+#if FW_VERSION >= 150
+                    func_000116B4();
+                    func_00013398(0);
+#endif
+                    obj->v24();
+                } else {
+                    obj->v14();
+                }
+            }
+            obj->flags &= ~0xCU;
+            break;
+        default:
+            ret = 0;
+            break;
+    }
+    return ret;
+}
+
 void func_00011068(VideoStateObj *arg0) {
     s32 temp_v0;
 
@@ -5129,7 +4730,10 @@ void func_000112DC(VideoStateObj *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012F20);
+extern "C" void func_00012F20(void) {
+    DispatchLock lock;
+    D_0004A9FD = 1;
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00012F60);
 
@@ -5356,25 +4960,9 @@ s32 func_00011774(s32 a0, s32 a1, s32 a2) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION == 152
 s32 func_0001188C(void) { s32 r = -1; if (D_00045AB0 != 0) { r = D_00045AB0->unk28; } return r; }
-#endif
 
-#if FW_VERSION == 150
-s32 func_0001188C(void) { s32 r = -1; if (D_00045AB0 != 0) { r = D_00045AB0->unk28; } return r; }
-#endif
-
-#if FW_VERSION == 103
-s32 func_0001188C(void) { s32 r = -1; if (D_00045AB0 != 0) { r = D_00045AB0->unk28; } return r; }
-#endif
-
-#if FW_VERSION == 100
-s32 func_0001188C(void) { s32 r = -1; if (D_00045AB0 != 0) { r = D_00045AB0->unk28; } return r; }
-#endif
-
-#if FW_VERSION < 201
 extern "C" void func_000118A8(s32 a0) {
     PageCtl *o = D_00045AB0;
     if (__builtin_expect(o != 0, 0)) {
@@ -6046,46 +5634,11 @@ extern float D_0004583C;
 extern "C" void func_000339C4(void *, s32);
 #endif
 
-#if FW_VERSION == 100
-extern "C" void func_000122CC(VideoOsdCtrl *arg0) {
-    VideoDispRect *temp_v0;
-    s32 var_a1;
-    s32 temp_v0_2;
-
-    temp_v0 = arg0->dispRect;
-    if (temp_v0 != NULL) {
-        var_a1 = arg0->unk30;
-        if (var_a1 < 0) {
-            var_a1 = 6;
-        }
-        func_000339C4(temp_v0, var_a1);
-    }
-    temp_v0_2 = (s32) arg0->player;
-#if FW_VERSION >= 150 && FW_VERSION < 201
-    if (temp_v0_2 != 0) {
-        s32 pos;
-        if (func_0000E84C(temp_v0_2) == 1 || (pos = func_0001073C((VideoStateObj *) arg0->player)) == 0) {
-            func_00012BF4((PlaneOwner12BF4 *) arg0, func_0000C7A0(arg0->player), 1);
-        } else {
-            func_00012B90((struct O12B90 *) arg0, pos);
-            func_00012BF4((PlaneOwner12BF4 *) arg0, func_0000C7A0(arg0->player), 0);
-        }
-    }
-#else
-    if (temp_v0_2 != 0 && func_0000ED38(temp_v0_2) != 0) {
-        func_00012B90((struct O12B90 *) arg0, func_0000ED38((s32) arg0->player));
-        func_00012BF4((s32) arg0, func_0000C7A0(arg0->player));
-    }
-#endif
-    if (arg0->dispRect != NULL) {
-        func_00033AA0(arg0->dispRect, (VideoQuad4 *)(&D_00045AC0), (VideoQuad4 *)(&D_00045AD0), (VideoQuad4 *)(&D_00045AE0), (VideoQuad4 *)(&D_00045AF0));
-    }
-}
-#endif
-
 #if FW_VERSION == 103
 extern "C" s32 func_0000C7A0(VideoPlayerCtrl *);
+#endif
 
+#if FW_VERSION < 150
 extern "C" void func_000122CC(VideoOsdCtrl *arg0) {
     VideoDispRect *temp_v0;
     s32 var_a1;
@@ -6144,9 +5697,7 @@ s32 func_00012394(VideoOsdCtrl *arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0001429C);
-#endif
 
-#if FW_VERSION == 150
 struct KO10E4C;
 
 extern "C" s32 func_00010E4C(KO10E4C *, paf::PhEvent *);
@@ -6173,101 +5724,6 @@ struct Evt126E4 {
     };
 };
 
-
-extern "C" void func_000025F8(u8);
-
-extern "C" void func_000145C8(void *arg0, Evt126E4 *evt) {
-    if ((evt->code >> 8) & 0x80) {
-        return;
-    }
-    VideoOsdCtrl *g = D_00045B04;
-    if (g == 0 || g->player == 0 || g->unk38 != 0) {
-        return;
-    }
-    if (g->unk2C != 0 && func_00010E4C((KO10E4C *) g->unk2C, (paf::PhEvent *) evt) != 0) {
-        VideoOsdCtrl *g2 = D_00045B04;
-        if ((((Sub2C_126E4 *) g2->unk2C)->f4 & 5) != 0 && g2->dispRect != 0) {
-            ((paf::PhDispatcher *) g2->dispRect)->SetEventIgnore(0x90, 0.0f, true);
-        }
-        return;
-    }
-    s32 player = (s32) D_00045B04->player;
-    func_000116B4();
-    switch (evt->key) {
-    case 27:
-    case 28:
-        if (D_00045B04->unk10 != 0) {
-            func_00011D70();
-        }
-        break;
-    case 5:
-    case 6:
-#if FW_VERSION >= 103 && FW_VERSION < 201
-        if (D_00045B04->unk28 != 0 && ((VideoPlayerApp *) D_00045B04->unk28)->appBusy) {
-            break;
-        }
-        CLOSE_OSD(0);
-        ((void (*)(void))func_000025F8)();
-#else
-        CLOSE_OSD(0);
-        func_000025F8(1);
-#endif
-        break;
-    case 7:
-        CLOSE_OSD(0);
-        if (func_0000D48C(player) == 0) {
-            if (func_0000E84C(player) == 0) {
-                func_0000D6FC((struct ObjD6FC *)player);
-            } else {
-                func_0000D56C(player);
-            }
-            func_0000D4C8(player);
-        }
-        break;
-    case 29:
-        CLOSE_OSD(0);
-        if (func_0000FD34() != 0) {
-            func_00011D70();
-        }
-        break;
-    case 30:
-        CLOSE_OSD(0);
-        func_0000E170(player);
-        break;
-    case 31:
-        CLOSE_OSD(0);
-        func_0000E02C(player);
-        break;
-    }
-}
-#endif
-
-#if FW_VERSION == 152
-struct KO10E4C;
-
-extern "C" s32 func_00010E4C(KO10E4C *, paf::PhEvent *);
-
-extern "C" void func_000025F8(u8);
-
-struct Evt123E4 {
-    s32 f0;
-    s32 f4;
-    s32 cmd;
-};
-
-struct Sub2C_126E4 {
-    s32 f0;
-    s32 f4;
-};
-
-struct Evt126E4 {
-    s32 f0;
-    s32 f4;
-    union {
-        u8 key;
-        u32 code;   /* the key in the low byte, the flags above it */
-    };
-};
 
 extern "C" void func_000025F8(u8);
 
@@ -6782,59 +6238,25 @@ extern "C" void func_00012A00(void *a0, Ev12A00 *ev, Obj12A00 *self) {
 extern "C" void func_00012B54(s32 a0, s32 *a1);
 #endif
 
-#if FW_VERSION < 150
-void func_00012B54(s32 a0, s32 *a1) {
-    if (a1[0] & 8) {
-#if FW_VERSION >= 150
-        if (*(s32 *)(a0 + 0x24) != 0) {
-            func_00012B90((struct O12B90 *)a0, a1[4]);
-            bool on = func_0000E84C(*(struct Obj0E84C **)(a0 + 0x24)) != 0;
-            func_00012BF4((PlaneOwner12BF4 *)a0, func_0000C7A0(*(VideoPlayerCtrl **)(a0 + 0x24)), on);
-        }
-#else
-        if (*(s32 *)(a0 + 0x24) != 0) func_00012B90(a0, a1[4]);
-#endif
-    }
-}
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_0000C7A0(VideoPlayerCtrl *);
-
-void func_00012B54(s32 a0, s32 *a1) {
-    if (a1[0] & 8) {
-#if FW_VERSION >= 150
-        if (*(s32 *)(a0 + 0x24) != 0) {
-            func_00012B90((struct O12B90 *)a0, a1[4]);
-            bool on = func_0000E84C(*(struct Obj0E84C **)(a0 + 0x24)) != 0;
-            func_00012BF4((PlaneOwner12BF4 *)a0, func_0000C7A0(*(VideoPlayerCtrl **)(a0 + 0x24)), on);
-        }
-#else
-        if (*(s32 *)(a0 + 0x24) != 0) func_00012B90(a0, a1[4]);
-#endif
-    }
-}
-#endif
-
-#if FW_VERSION == 152
-extern "C" s32 func_0000C7A0(VideoPlayerCtrl *);
-
-void func_00012B54(s32 a0, s32 *a1) {
-    if (a1[0] & 8) {
-#if FW_VERSION >= 150
-        if (*(s32 *)(a0 + 0x24) != 0) {
-            func_00012B90((struct O12B90 *)a0, a1[4]);
-            bool on = func_0000E84C(*(struct Obj0E84C **)(a0 + 0x24)) != 0;
-            func_00012BF4((PlaneOwner12BF4 *)a0, func_0000C7A0(*(VideoPlayerCtrl **)(a0 + 0x24)), on);
-        }
-#else
-        if (*(s32 *)(a0 + 0x24) != 0) func_00012B90(a0, a1[4]);
-#endif
-    }
-}
 #endif
 
 #if FW_VERSION < 201
+void func_00012B54(s32 a0, s32 *a1) {
+    if (a1[0] & 8) {
+#if FW_VERSION >= 150
+        if (*(s32 *)(a0 + 0x24) != 0) {
+            func_00012B90((struct O12B90 *)a0, a1[4]);
+            bool on = func_0000E84C(*(struct Obj0E84C **)(a0 + 0x24)) != 0;
+            func_00012BF4((PlaneOwner12BF4 *)a0, func_0000C7A0(*(VideoPlayerCtrl **)(a0 + 0x24)), on);
+        }
+#else
+        if (*(s32 *)(a0 + 0x24) != 0) func_00012B90(a0, a1[4]);
+#endif
+    }
+}
+
 struct O12B90 { u8 p[0x20]; void *w20; s32 w24; };
 
 void func_00012B90(struct O12B90 *o, s32 a1) {
@@ -6918,11 +6340,13 @@ extern "C" const paf::EventFunctionEntry D_00048564[];
 
 #if FW_VERSION == 150
 extern "C" const paf::EventFunctionEntry D_0004A674[];
-extern "C" PageCtl *D_0004AB5C;
 #endif
 
 #if FW_VERSION == 152
 extern "C" const paf::EventFunctionEntry D_0004A494[];
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" PageCtl *D_0004AB5C;
 #endif
 

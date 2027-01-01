@@ -2745,3 +2745,4 @@ _ZN14Class_00044588C1Ev = 0x0002FFA0; // type:func
 _ZN14Class_00040F88C2Ei = 0x00000450; // type:func
 _ZN14Class_00040F88C1Ei = 0x000004A8; // type:func
 _ZN14Class_00040F8810UpdateNameEv = 0x000005D4; // type:func
+D_0004A24C = 0x0004A06C;
