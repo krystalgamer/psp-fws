@@ -303,7 +303,6 @@ extern char D_0000A86C[];
 extern s32 D_0000AA2C;
 extern s32 D_0000AA3C;
 extern s32 D_0000AA4C;
-extern s32 D_0000AA6C;
 extern s32 D_0000AD2C;
 extern s32 D_0000AD4C;
 extern s32 D_0000AD8C;
