@@ -200,7 +200,53 @@ extern "C" s32 func_00037238(VidPlayerThread *th, s32 a1) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00037238);
+/* VidPlayerThread with the 1.03+ layout */
+struct VidPlayer37238 {
+    u8 pad0[0x14];
+    CMsgQue que;
+    u8 pad38[0xC];
+    s32 p44, p48;
+    u8 pad4C[0x5C - 0x4C];
+    CMutex mutex;
+    u8 pad[0x6C - 0x5C - sizeof(CMutex)];
+    volatile s32 state6C;
+    u8 pad70[0x14];
+    volatile u8 b84;
+    u8 pad85[3];
+    volatile s32 w88;
+    volatile u8 b8C;
+    volatile u8 b8D;
+    u8 pad8E[0xA];
+    u8 m98[8];
+    u8 padA0[0xEC - 0xA0];
+    volatile s32 wEC;
+    volatile s32 wF0;
+    u8 padF4;
+    volatile u8 bF5;
+};
+
+extern "C" s32 func_00037238(VidPlayer37238 *th, s32 a1) {
+    CMsg m;
+    th->mutex.Lock();
+    th->state6C = a1;
+    sce_paf_private_memset(th->m98, 0, 8);
+    th->b84 = 1;
+    th->wEC = -1;
+    th->wF0 = 0x7FFFFFFF;
+    th->bF5 = 0;
+    if (a1 == 2) {
+        th->b8C = 0;
+        th->b8D = 0;
+    }
+    th->w88 = 0;
+    th->mutex.Unlock();
+    m.type = 1;
+    m.arg0 = 0;
+    m.arg1 = 0;
+    m.arg2 = 0;
+    th->que.Push(&m);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -217,19 +263,23 @@ struct Obj372F0 {
     volatile s32 st60;
     u8 pad64[0x14 + PER_FW(0, 0, -0x10, -0x10)];
 #if FW_VERSION >= 150
-    s32 w74_150;
+    volatile s32 w74_150;
     s32 w78_150;
-    s32 w7C_150;
+    volatile s32 w7C_150;
     s32 w80_150;
 #endif
     volatile u8 b78;
     u8 pad79[3];
-    s32 w7C;
+    volatile s32 w7C;
 #if FW_VERSION >= 103
     u8 pad8C_103;
     volatile u8 b8D_103;
     u8 pad8E_103;
+#if FW_VERSION >= 150
+    volatile u8 b82;
+#else
     u8 b82;
+#endif
     u8 pad83[8];
 #else
     u8 pad80[2];
@@ -250,10 +300,6 @@ extern "C" s32 func_000372F0(Obj372F0 *o, u8 flag) {
     o->b78 = 0;
 #if FW_VERSION == 103
     o->b8D_103 = 0;
-#elif FW_VERSION >= 150
-    o->b78 = 0;
-    o->b8D_103 = 0;
-    o->b82 = flag;
 #endif
     o->w7C = 0;
     o->wC8 = 0;
@@ -263,8 +309,6 @@ extern "C" s32 func_000372F0(Obj372F0 *o, u8 flag) {
     sce_paf_private_memset(o->z90, 0, 0x38);
 #if FW_VERSION == 103
     func_0002DC44((VideoStateObj *)o->evf64_103, 1);
-#elif FW_VERSION >= 150
-    func_0002E758((VideoStateObj *)o->evf64_103, 1);
 #endif
     o->mtx58.Unlock();
     return 0;
@@ -272,7 +316,22 @@ extern "C" s32 func_000372F0(Obj372F0 *o, u8 flag) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_000372F0);
+extern "C" s32 func_000372F0(Obj372F0 *o, u8 flag) {
+    o->mtx58.Lock();
+    o->st60 = 3;
+    o->b78 = 0;
+    o->b8D_103 = 0;
+    o->b82 = flag;
+    o->w7C = 0;
+    o->wC8 = 0;
+    o->w74_150 = 0;
+    o->w7C_150 = 0;
+    sce_paf_private_memset(o->z88, 0, 8);
+    sce_paf_private_memset(o->z90, 0, 0x38);
+    func_0002E758((VideoStateObj *)o->evf64_103, 1);
+    o->mtx58.Unlock();
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150

@@ -75,7 +75,7 @@ Class_00043FA8::~Class_00043FA8() {
 void func_0002B754(...) {
 }
 
-Class_00043FD0::Class_00043FD0(M2C_UNK arg1, M2C_UNK arg2) {
+Class_00043FD0::Class_00043FD0(M2C_UNK arg1, M2C_UNK arg2) : Class_00044140((const char *) arg1) {
 #if FW_VERSION >= 103
     func_0002B36C((s32 *) &this->que, 0x20, arg1, arg2);
 #else
@@ -467,12 +467,12 @@ s32 func_0002C3F0(s32 arg0, s32 arg1) {
     return 0;
 }
 
-Class_00044140::Class_00044140(const char *) {
+Class_00044140::Class_00044140() {
     func_0002C660((s32) this + 0xC);
     this->threadId = 0;
 }
 
-Class_00044140::Class_00044140() {
+Class_00044140::Class_00044140(const char *) {
     func_0002C6B0((s32) this + 0xC);
     this->threadId = 0;
 }

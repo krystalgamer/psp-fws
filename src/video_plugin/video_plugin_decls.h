@@ -494,6 +494,7 @@ class PSJSExec {
 public:
     int FinalizeExecSync();
     int RegistExec(void (*)(void *, void *, void *, bool), void *, void *, void *, bool);
+    int RegistExecTopPriority(void (*)(void *, void *, void *, bool), void *, void *, void *, bool);
     int RegistFinalExecWithClearSync(void (*)(void *, void *, void *, bool), void *, void *, void *);
     int Resume(void (*)(void *, void *, void *, bool), void *, void *, void *);
     void Suspend(void (*)(void *, void *, void *, bool), void *, void *, void *);
@@ -1573,7 +1574,7 @@ extern "C" char D_00049D98[];
 class Class_00043B98 : public Class_00043FD0, public Class_00043FF0 {
 public:
     s32 unk3C;
-    bool IsBusy() const { return unk58; } /* name inferred */
+    bool IsBusy() const { return unk58 != 0; } /* name inferred */
     s32 GetErr() const { return unk3C; }
     VidQueOwner_14 *m40;
     VidQueOwner_14 *m44;
@@ -1583,13 +1584,15 @@ public:
 #endif
     u8 unk50;
     u8 pad51[3];
-    s32 unk54;
 #if FW_VERSION >= 103
+    volatile s32 unk54;
     volatile bool unk58;
+    volatile bool unk59;
 #else
+    s32 unk54;
     bool unk58;
-#endif
     bool unk59;
+#endif
     u8 pad5A[2];
     AvPicNode *unk5C;           /* picture queue */
     AvPicNode **unk60;
@@ -1764,6 +1767,27 @@ public:
     virtual ~Class_00045238();
 };
 #if FW_VERSION < 201
+#if FW_VERSION >= 150
+class Class_00045218 : public Class_00044140 {
+public:
+    u8 lockC[8];                /* the lock of Class_00044140 */
+    s32 unk14;
+    Class_00044158 m3C;
+    Class_00044158 m44;
+    Class_00045238 m4C;
+    void *m54;
+    s32 m58;
+    Cx_00043A98 m5C;
+    u8 pad44[0x4C - 0x38 - sizeof(Cx_00043A98)];
+    s32 m70;
+    u8 m74;
+    u8 pad51[0x1F];
+    s32 m88;
+    s32 m8C;
+    Class_00045218();
+    virtual ~Class_00045218();
+};
+#else
 class Class_00045218 : public Class_00043FD0 {
 public:
     s32 unk38;
@@ -1788,12 +1812,18 @@ public:
 };
 #endif
 #endif
+#endif
 
 #if defined(__cplusplus) && FW_VERSION < 201
 class Class_00044F70 : public Class_00043FD0, public Class_00043FF0 {
 public:
     u32 m3C;
     s32 GetErr() const { return (s32)m3C; }
+#if FW_VERSION >= 150
+    bool IsAudible() const { return m5F_103 != 0; } /* name inferred */
+#elif FW_VERSION == 103
+    bool IsAudible() const { return audible_103 != 0; } /* name inferred */
+#endif
     VidQueOwner_14 *m40;
     Class_00044158 m44;
     Class_00044158 m4C;
@@ -1815,7 +1845,7 @@ public:
     volatile u32 m74;
     volatile u32 m78;
 #if FW_VERSION == 103
-    bool audible_103;           /* name inferred */
+    volatile bool audible_103;          /* name inferred */
     u8 pad7D_103[3];
 #endif
     AvOutBlock *m7C;
@@ -2064,13 +2094,13 @@ public:
     virtual void v6();
     virtual s32 v7(s32, s32);
     virtual void v8(s32 *, s32 *);
-    virtual s32 v9(HdlInfo9 *);
 #if FW_VERSION >= 103
     virtual void v9_103();
 #endif
 #if FW_VERSION >= 150
     virtual void v9_150();
 #endif
+    virtual s32 v9(HdlInfo9 *);
     virtual s32 v10(HdlInfo10 *);
     virtual s32 v11(HdlInfo10 *);
     virtual s32 v12(HdlInfo12 *);

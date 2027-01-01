@@ -1620,7 +1620,7 @@ extern "C" s32 func_00009290(const PSJSContext &ctx, const PSJSValue &selfVal, s
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_00009360(const PSJSContext &ctx, const PSJSValue &selfVal, s32 a2, s32 argc, PSJSValue *argv, void *retVal) {
     if (!selfVal.IsClass((const unsigned short *)((const u16 *)&D_00041338))) {
         (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "Controller.prototype.changeResource()")));
@@ -1642,15 +1642,20 @@ extern "C" s32 func_00009360(const PSJSContext &ctx, const PSJSValue &selfVal, s
             }
             buf[8] = 0;
             res = ((bool (*)(void *, const char *))func_00007BDC)(obj->p20, buf);
+#if FW_VERSION >= 150
+            if (res) {
+                obj->p1C->exec.RegistExecTopPriority((ExecCb_896C) func_0000A478, obj, 0, 0, false);
+            }
+#elif FW_VERSION == 103
+            if (res) {
+                obj->p1C->exec.RegistExecTopPriority((ExecCb_896C) func_0000A36C, obj, 0, 0, false);
+            }
+#endif
         }
     }
     (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJSValueImpl::NewFromPool(ctx, (bool)(res))));
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009360);
 #endif
 
 #if FW_VERSION < 201

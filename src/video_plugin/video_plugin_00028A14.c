@@ -978,9 +978,23 @@ void func_0002A76C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_00029E20);
+extern char D_00043B38[], D_00043B48[], D_00043B58[], D_00043B68[];
 
-INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_00029ED0);
+Class_00043B98::Class_00043B98()
+    : Class_00043FD0((M2C_UNK) D_00043B48, (M2C_UNK) D_00043B38),
+      m48(D_00043B58),
+      m74(D_00043B68) {
+    unk60 = &unk5C;
+    unk68 = &unk64;
+    unk50 = 0;
+    unk54 = 0;
+    unk5C = 0;
+    unk64 = 0;
+    unk6C = 0;
+    unk70 = 0;
+    unk59 = true;
+    unk3C = 0;
+}
 
 Class_00043B98::~Class_00043B98() {
 }
@@ -1001,9 +1015,24 @@ INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_0002A110);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_0002A788);
+extern char D_00043B38[], D_00043B48[], D_00043B58[], D_00043B68[];
 
-INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_0002A844);
+Class_00043B98::Class_00043B98()
+    : Class_00043FD0((M2C_UNK) D_00043B48, (M2C_UNK) D_00043B38),
+      m48(D_00043B58),
+      mListLock(D_00043B68),
+      m74(D_000489D0) {
+    unk60 = &unk5C;
+    unk68 = &unk64;
+    unk50 = 0;
+    unk54 = 0;
+    unk5C = 0;
+    unk64 = 0;
+    unk6C = 0;
+    unk70 = 0;
+    unk59 = false;
+    unk3C = 0;
+}
 
 Class_00043B98::~Class_00043B98() {
 }
