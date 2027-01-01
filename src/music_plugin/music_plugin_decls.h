@@ -3489,9 +3489,31 @@ typedef struct MusicEngineState {
     s32 unk58;
     s32 unk5C;
 #if FW_VERSION >= 103
-    s32 unk60;
+    void *unk60;
 #endif
 } MusicEngineState;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* the play-list commands of the engine */
+typedef struct MusicListCmd {
+    s32 *list; /* three words for each track */
+    s32 count;
+    s32 unk8;
+    s32 unkC;
+    u32 mode;
+    u8 pad14[0x10];
+    void *unk24;
+} MusicListCmd;
+#if FW_VERSION == 103
+#define MUSIC_SET_LIST func_0003A7AC
+#define MUSIC_SET_TRACK func_0003B574
+#elif FW_VERSION == 150
+#define MUSIC_SET_LIST func_0003B7E4
+#define MUSIC_SET_TRACK func_0003C5F4
+#else
+#define MUSIC_SET_LIST func_0003B42C
+#define MUSIC_SET_TRACK func_0003C224
+#endif
+#endif
 
 /* creation parameters of the OS-layer event flags / semaphores */
 typedef struct MusicOsParam {
@@ -3596,7 +3618,7 @@ typedef struct MusicRpcInfo {
     s32 unk24;
     s32 unk28;
 #if FW_VERSION >= 103
-    s32 unk2C;
+    void *unk2C;
 #endif
 } MusicRpcInfo;
 #if FW_VERSION < 103
@@ -5504,7 +5526,7 @@ typedef struct MusicCodecOps {
     s32 (*getCur)(s32 *);
     s32 (*seek)(s32, s32 *);
 #if FW_VERSION >= 103
-    void (*fn24)(void);
+    void (*fn24)(s32);
 #endif
 } MusicCodecOps;
 extern MusicCodecOps *D_0006306C;
@@ -6685,7 +6707,7 @@ void func_00036944(s32 **arg0);
 s32 func_000369C0(s32 code, MusicCmd *cmd, MusicRpcRes *res);
 s32 func_00036B8C(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3);
 #if FW_VERSION <= 152
-s32 func_000370F0(s32 arg0, s32 arg1, s32 *arg2, s32 arg3);
+s32 func_000370F0(s32 arg0, s32 arg1, s32 *arg2, MusicRpcInfo *arg3);
 #endif
 #if FW_VERSION <= 152
 s32 func_00037354(MusicCmd *, s32, s32 *, MusicRpcRes *);
@@ -6705,7 +6727,7 @@ s32 func_000376FC(MusicMainObj *arg0, s32 arg1, s32 * arg2, M2C_UNK arg3);
 s32 func_00037984(s32 arg0, s32 arg1, s32 *arg2, s32 arg3);
 #endif
 #if FW_VERSION <= 152
-s32 func_000379E4(s32 arg0, s32 arg1, s32 *arg2, s32 arg3);
+s32 func_000379E4(MusicCmd *arg0, s32 arg1, s32 *arg2, MusicRpcInfo *arg3);
 #endif
 s32 func_00037BC0(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3);
 s32 func_00037BE8(s32 arg0, s32 arg1, s32 *arg2, M2C_UNK arg3);
@@ -6733,7 +6755,7 @@ s32 func_00038D48(s32, s32);
 #if FW_VERSION <= 152
 s32 func_00038EFC(void);
 #endif
-void func_00038F5C(s32 *, s32);
+void func_00038F5C(MusicRpcInfo *, s32);
 s32 func_000394F8(s32 dir, s32 mode, s32 start, s32 *event, s32 stopEvent, s32 errorEvent, MusicRpcRes *res);
 s32 func_00039210(s32 arg0);
 s32 func_000396B4(s32 *, M2C_UNK);

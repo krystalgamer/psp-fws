@@ -2627,7 +2627,7 @@ MusicRpcHandler func_0001F468(s32 id, const MusicRpcEntry *e) {
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00016CD8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0001F4A4(MusicRpcRes res, s32 code) {
     MusicRpcEvent ev;
 
@@ -2644,6 +2644,9 @@ s32 func_0001F4A4(MusicRpcRes res, s32 code) {
         ev.info.unk20 = res.info.unk20;
         ev.info.unk24 = res.info.unk24;
         ev.info.unk28 = res.info.unk28;
+#if FW_VERSION >= 103
+        ev.info.unk2C = res.info.unk2C;
+#endif
         ((void (*)(MusicRpcEvent *))D_00062098)(&ev);
     }
     switch (func_0002E54C()) {
@@ -2656,10 +2659,6 @@ s32 func_0001F4A4(MusicRpcRes res, s32 code) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F4A4);
 #endif
 
 #if FW_VERSION < 260

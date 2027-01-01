@@ -460,3 +460,4 @@ func_0001F2F4 = _ZN13TrackPos1EBEC7MatchesEP14TrackNode1EBEC;
 func_0001F600 = _ZN14Class_0005D138C2Ev;
 func_0001E1A8 = _ZN14Class_0005D138C1Ev;
 pafCriticalSection = 0x00000000;
+func_0001744C = _ZN9List1744C4FindEi;

@@ -78,10 +78,12 @@ struct MsfDirent {
     void *priv;
 };
 
+#if FW_VERSION < 152
 /* no return value when the call succeeds (the callers still get buf): reproduces the original source */
 static inline char *GetMsfDir(char *buf) {
     if (func_00024F0C(buf) == 0) return buf;
 }
+#endif
 
 /* path of the next XXXXXXXX.MSF file of an open directory; returns the result of sceIoDread */
 #endif

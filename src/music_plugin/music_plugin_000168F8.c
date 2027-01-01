@@ -713,7 +713,21 @@ INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_00017C64);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_0001744C);
+Iter1744C List1744C::Find(s32 key) {
+    if (func_000172D0((u8 *) this, key) == 0) {
+        return Iter1744C(0);
+    }
+    Iter1744C it = this->end();
+    while (!(it-- == this->begin())) {
+        if (*it == key) {
+            break;
+        }
+    }
+    if (*it == key) {
+        return it;
+    }
+    return Iter1744C(0);
+}
 #endif
 
 #if FW_VERSION == 150

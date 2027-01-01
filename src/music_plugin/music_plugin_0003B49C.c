@@ -516,7 +516,33 @@ extern "C" s32 func_0003BD78(PathObj3BD78 *arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003BD78);
+extern "C" s32 func_0003E870(const char *path);
+extern "C" s32 func_00033D30(const char *path);
+struct PathObj3BD78 {
+    u8 unk0[0x10];
+    char *path;         /* +0x10, 0: the buffer below */
+    char buf[4];
+};
+
+extern "C" s32 func_0003BD78(PathObj3BD78 *arg0) {
+    s32 r = 0x8000FFFF;
+    char *p = arg0->path;
+    if (!p) p = arg0->buf;
+    if (p) {
+        if (func_0003E870(p)) {
+            s32 err = func_00033D30(p);
+            if (err < 0) {
+                r = 0x80070005;
+            } else {
+                err = sceIoRemove(p);
+                r = err < 0 ? 0x80070005 : 0;
+            }
+        } else {
+            r = 0;
+        }
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 201
