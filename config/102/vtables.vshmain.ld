@@ -87,3 +87,6 @@ sceVshCommonGui_5D36BCE6 = _ZN3vsh11ContentInfo4InfoEff;
 /* "tex_playing" and "tex_playing_shadow", literals of the C constructor that the assembly of func_0000CAFC also uses */
 D_0002A558 = 0x0001B148;
 D_0002A564 = 0x0001B154;
+sceVshCommonGui_61A1FA3A = _ZN3vsh11ContentInfo4MenuEff;
+sceVshCommonGui_01B60A5C = _ZN3vsh11ContentInfo4HomeEff;
+func_00017E44 = vsh_3E00F3B4;

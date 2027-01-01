@@ -4299,12 +4299,12 @@ extern void *D_00045A80;
 extern void *D_00045A84;
 extern s32 D_00045A88;
 #if FW_VERSION == 103
-extern u8 D_000488A0;
-extern u8 D_000488A1;
+extern volatile u8 D_000488A0;
+extern volatile u8 D_000488A1;
 #elif FW_VERSION == 150 || FW_VERSION == 152
 extern volatile u8 D_0004A9E3;
-extern u8 D_0004A9FC;
-extern u8 D_0004A9FD;
+extern volatile u8 D_0004A9FC;
+extern volatile u8 D_0004A9FD;
 #endif
 extern s32 D_00045A8C;
 #if FW_VERSION < 201 && defined(__cplusplus)
@@ -5449,9 +5449,9 @@ void func_000220E8(Mp4StreamCtx *arg0, s32 arg1);
 void func_000220E8(Mp4StreamCtx *arg0);
 #endif
 void func_00022110(Mp4StreamCtx *arg0, s32 arg1, s32 arg2);
-s32 func_0002217C(s32, s32);
+s32 func_0002217C(struct Obj1F784 *a, u32 *out);
 void func_000221DC(Mp4StreamCtx *arg0, s32 arg1, s32 arg2, s32 arg3);
-s32 func_00022294(s32, s32);
+s32 func_00022294(struct Obj1F890 *a, u32 *out);
 s32 func_00022340(s32);
 void func_00022548(Mp4StreamCtx *arg0, s32 arg1);
 s32 func_0002258C(VideoCoreFlag *arg0);

@@ -478,13 +478,31 @@ s32 func_000222F8(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00022308);
+extern const char D_0005D3F0[], D_0005D408[];
+extern "C" s32 D_00065B84;
+
+extern "C" s32 func_00022308(s32 arg0) {
+    s32 bits = 0x10;
+    if (arg0 != 0) {
+        bits = 0x20;
+    }
+    if (func_000204EC(D_00065B84, bits) != 0) {
+        func_00024D58(D_0005D3F0, 0x83, "ms_au_cr_dec_exe_cb", D_0005D408);
+    }
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00021498", D_0005D3F0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00021498", D_0005D408);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00022368);
+extern "C" s32 func_00022368(void) {
+    s32 info;
+    if (func_00020564(&info, D_00065B84, 0x30, 0x11, -1) != 0) {
+        func_00024D58(D_0005D3F0, 0xA5, "ms_au_cr_dec_exe_cb_wait", "A_CB10");
+    }
+    return (info & 0x10) ? 0 : 0x9609;
+}
 
 extern "C" s32 D_00061800, D_00061804, D_00061808, D_0006180C, D_00061810, D_00061814, D_00061818, D_0006181C, D_00061820;
 
@@ -754,7 +772,48 @@ extern "C" s32 func_000231CC(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
     return func_000248FC(r);
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00023290);
+extern "C" s32 func_00023804(s8 *);
+extern "C" void *sce_paf_private_memmove(void *, const void *, u32);
+extern "C" s32 func_00023A2C(s32 *, void *, const char *, s32);
+extern "C" s32 func_00024D58(const void *, s32, const char *, const char *);
+extern const char D_0005D494[];
+extern const char D_0005D4B8[];
+extern const char D_0005D458[];
+
+extern "C" s32 func_00023290(char *arg0, char *arg1) {
+    static const char fn[] = "ms_au_file_read_head_page";
+    s8 idx;
+    FileEnt22F24 *e;
+    s32 r = func_00023778((s32)arg0, &idx);
+    if (r == 0) {
+        e = (FileEnt22F24 *) ((char *) &D_000620E0 + idx * 0x138);
+        func_000208E8(e->sema, -1);
+        sce_paf_private_memmove(arg1, e->page, 0x400);
+        func_0002088C(e->sema);
+    } else {
+        r = func_00023804(&idx);
+        if (r == 0) {
+            e = (FileEnt22F24 *) ((char *) &D_000620E0 + idx * 0x138);
+            func_000208E8(e->sema, -1);
+            r = func_00023A2C(&e->fd, (char *)e + 0x110, arg0, 4);
+            if (r == 0) {
+                sce_paf_private_strncpy((s32)e, (s32)arg0, 0x100);
+                e->pad0[0xFF] = 0;
+                e->size = 0;
+                e->buf = (s32)arg1;
+                func_00023E58(e->fd, &e->c0, 0x400);
+                if (((s32 (*)(s32))func_00023BFC)(e->fd) != 0) {
+                    func_00024D58(D_0005D458, 0x3AD, fn, D_0005D4B8);
+                }
+                e->pad0[0] = 0;
+            }
+            if (func_0002088C(e->sema) != 0) {
+                func_00024D58(D_0005D458, 0x3B5, fn, D_0005D494);
+            }
+        }
+    }
+    return func_000248FC(r);
+}
 
 extern "C" s32 func_00023778(const char *, s8 *);
 extern "C" s32 func_000248FC(s32);

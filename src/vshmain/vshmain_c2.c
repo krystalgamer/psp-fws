@@ -2324,9 +2324,8 @@ void func_0000FC8C(Unk_D_0003089C *m) {
 /* close the error dialog */
 extern "C" s32 func_0000FCC8(Unk_D_0003089C *m) {
     if (m->unk55 != 0) {
-        vsh::MessageDialog *dlg = m->unk150_330;
-        if (unlikely(dlg != 0)) {
-            dlg->HideDelete();
+        if (m->unk150_330 != 0) {
+            m->unk150_330->HideDelete();
             m->unk150_330 = 0;
             func_0000FDE0(0, m);
             return 1;
@@ -2359,9 +2358,8 @@ extern "C" s32 func_0000FD24(Unk_D_0003089C *m) {
 s32 func_0000FD84(Unk_D_0003089C *m) {
     s32 ret = 0;
     if (m->unk55 != 0) {
-        vsh::MessageDialog *dlg = m->unk150_334;
-        if (unlikely(dlg != 0)) {
-            dlg->HideDelete();
+        if (m->unk150_334 != 0) {
+            m->unk150_334->HideDelete();
             m->unk150_334 = 0;
             func_0000FDE0(0, m);
             ret = 1;
@@ -2528,9 +2526,8 @@ extern "C" void func_0000DF1C(void *a, Unk_D_0003089C *m);
 /* close the dialog of error 9 */
 extern "C" void func_0000DEC8(Unk_D_0003089C *m) {
     if (m->unk55 != 0) {
-        vsh::MessageDialog *dlg = m->unk150_334;
-        if (unlikely(dlg != 0)) {
-            dlg->HideDelete();
+        if (m->unk150_334 != 0) {
+            m->unk150_334->HideDelete();
             m->unk150_334 = 0;
             func_0000DF1C(0, m);
         }
@@ -2950,30 +2947,13 @@ void func_0000D5B0(Unk_D_0003089C *m) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_0001AC5C(Unk_D_0003089C *m) {
-    void *content = *(void **)((u8 *)m + 0xA8);
-
-    if (unlikely(content != 0)) {
-        sceVshCommonGui_57F57F40(content);
-        operator delete(content);
-        *(void **)((u8 *)m + 0xA8) = 0;
+    if (m->unk70 != 0) {
+        delete m->unk70;
+        m->unk70 = 0;
     }
-    *((u8 *)m + 0x388) = 0;
-    func_0000DD94(m);
-}
-#endif
-
-#if FW_VERSION == 152
-void func_0001AC5C(Unk_D_0003089C *m) {
-    void *content = *(void **)((u8 *)m + 0xAC);
-
-    if (unlikely(content != 0)) {
-        sceVshCommonGui_57F57F40(content);
-        operator delete(content);
-        *(void **)((u8 *)m + 0xAC) = 0;
-    }
-    *((u8 *)m + 0x38C) = 0;
+    m->unk11C = 0;
     func_0000DD94(m);
 }
 #endif
@@ -4181,9 +4161,8 @@ extern "C" void func_0000DF1C(void *a, Unk_D_0003089C *m);
 /* close the dialog of error 9 */
 extern "C" void func_0000DEC8(Unk_D_0003089C *m) {
     if (m->unk55 != 0) {
-        vsh::MessageDialog *dlg = m->unk150_334;
-        if (unlikely(dlg != 0)) {
-            dlg->HideDelete();
+        if (m->unk150_334 != 0) {
+            m->unk150_334->HideDelete();
             m->unk150_334 = 0;
             func_0000DF1C(0, m);
         }
@@ -4564,7 +4543,13 @@ extern "C" Str_0000F020 func_0000F520(Unk_D_0003089C *m, s32 kind) {
     return Str_0000F020(scePaf_BB3CBD19(m->view, D_0002AA00, -1));
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F608);
+extern "C" s32 func_0000F608(Unk_D_0003089C *m) {
+    if (m->unkB8->unk5C() == 2) {
+        m->unk102_84 = m->unkB8->unk64();
+        func_0001E5E4(&m->dims);
+    }
+    return 0;
+}
 
 /* create or reset the texture set for the focused bar item and choose what to load for it */
 extern "C" void func_0000F664(Unk_D_0003089C *m) {

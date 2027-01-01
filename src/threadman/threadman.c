@@ -5585,7 +5585,60 @@ err_intr:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+SceUID sceKernelCreateMbx(const char *name, u32 attr, void *opt) {
+    SceSysmemUidCB *uid;
+    SceMbx *mbx;
+    SceWaitQ *wq;
+    s32 intr;
+    s32 ret;
+    s32 uidAttr;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+
+    if (!k1PtrOk(name)) {
+        goto err_addr;
+    }
+    if (!k1StaBufOk(opt, 4)) {
+err_addr:
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (attr & ~0x5FFU) {
+        setK1(oldK1);
+        return 0x80020191;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (k1IsUserMode()) {
+        uidAttr = 0xFF;
+    } else {
+        uidAttr = attr & 0xFF;
+    }
+    ret = sceKernelCreateUID(g_threadmanInfo.uidMbxType, name, uidAttr, &uid);
+    if (ret != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return ret;
+    }
+    mbx = UID_CB_TO_DATA(uid, g_threadmanInfo.uidMbxType, SceMbx);
+    wq = UID_CB_TO_DATA(uid, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    ret = uid->uid;
+    mbx->opt = opt;
+    wq->attr = attr;
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x47, ra, 1, ret);
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", sceKernelCreateMbx);
 #endif
 
@@ -6263,7 +6316,94 @@ err_intr:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+SceUID sceKernelCreateMsgPipe(const char *name, s32 part, u32 attr, s32 size, void *opt) {
+    SceSysmemPartitionInfo info;
+    SceSysmemUidCB *uid;
+    void *buf = NULL;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+    s32 intr;
+    SceUID memid;
+    s32 ret;
+    s32 uidAttr;
+    SceMsgPipe *mpp;
+    SceWaitQ *wq;
+
+    if (!k1PtrOk(name)) {
+        goto err_addr;
+    }
+    if (!k1StaBufOk(opt, 4)) {
+    err_addr:
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (attr & ~0x51FFU) {
+        setK1(oldK1);
+        return 0x80020191;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    info.size = sizeof(info);
+    ret = sceKernelQueryMemoryPartitionInfo(part, &info);
+    if (ret != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return ret;
+    }
+    if (k1IsUserMode() && (info.attr & 3) != 3) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    memid = 0;
+    if (size != 0) {
+        memid = sceKernelAllocPartitionMemory(part, "threadman mpipe", __builtin_allegrex_ext(attr, 14, 1), size, NULL);
+        if (memid <= 0) {
+            sceKernelCpuResumeIntr(intr);
+            setK1(oldK1);
+            return 0x80020190;
+        }
+        buf = sceKernelGetBlockHeadAddr(memid);
+    }
+    if (k1IsUserMode()) {
+        uidAttr = 0xFF;
+    } else {
+        uidAttr = attr & 0xFF;
+    }
+    ret = sceKernelCreateUID(g_threadmanInfo.uidMsgPipeType, name, uidAttr, &uid);
+    if (ret != 0) {
+        if (memid > 0) {
+            sceKernelFreePartitionMemory(memid);
+        }
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return ret;
+    }
+    mpp = UID_CB_TO_DATA(uid, g_threadmanInfo.uidMsgPipeType, SceMsgPipe);
+    wq = UID_CB_TO_DATA(uid, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    ret = uid->uid;
+    mpp->unk0 = opt;
+    wq->attr = attr;
+    mpp->readPtr = buf;
+    mpp->bufSize = size;
+    mpp->writePtr = buf;
+    mpp->usedSize = 0;
+    mpp->buf = buf;
+    mpp->unk4 = 0;
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x4F, ra, 1, ret);
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", sceKernelCreateMsgPipe);
 #endif
 
@@ -7387,7 +7527,86 @@ SceUID sceKernelCreateVpl(const char *name, s32 part, u32 attr, SceSize size, vo
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 151 && FW_VERSION < 201
+SceUID sceKernelCreateVpl(const char *name, s32 part, u32 attr, SceSize size, void *opt) {
+    SceSysmemPartitionInfo pinfo;
+    SceSysmemUidCB *uid;
+    void *ra = getRa();
+    u32 oldK1 = shiftK1Noreorder();
+    SceVpl *vpl;
+    SceWaitQ *wq;
+    SceUID heapId;
+    SceUID vplId;
+    s32 intr;
+    s32 ret;
+    s32 uidAttr;
+
+    if (!k1PtrOk(name) || !k1StaBufOk(opt, 4)) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    /* unlikely(): only these three tests fix the register order */
+    if (unlikely(sceKernelIsIntrContext())) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (attr & ~0x41FFU) {
+        setK1(oldK1);
+        return 0x80020191;
+    }
+    if (size == 0) {
+        setK1(oldK1);
+        return 0x800201B7;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    pinfo.size = sizeof(pinfo);
+    ret = sceKernelQueryMemoryPartitionInfo(part, &pinfo);
+    if (ret != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return ret;
+    }
+    if (k1IsUserMode() && (pinfo.attr & 3) != 3) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    if (k1IsUserMode()) {
+        uidAttr = 0xFF;
+    } else {
+        uidAttr = attr & 0xFF;
+    }
+    ret = sceKernelCreateUID(g_threadmanInfo.uidVplType, name, uidAttr, &uid);
+    if (unlikely(ret != 0)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return ret;
+    }
+    vpl = UID_CB_TO_DATA(uid, g_threadmanInfo.uidVplType, SceVpl);
+    wq = UID_CB_TO_DATA(uid, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    vplId = uid->uid;
+    heapId = sceKernelCreateHeap(part, size, (attr >> 13) & 2, name);
+    vpl->heapId = heapId;
+    if (unlikely(heapId <= 0)) {
+        s32 ok = sceKernelDeleteUID(vplId) == 0;
+        thvplAssert(ok, D_00014E78, __FUNCTION__, 0x5E);
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x80020190;
+    }
+    vpl->poolSize = sceKernelHeapTotalFreeSize(heapId);
+    vpl->opt = opt;
+    wq->attr = attr;
+    if (g_threadmanInfo.logHandler != NULL) {
+        g_threadmanInfo.logHandler(0x59, ra, 1, vplId);
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return vplId;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", sceKernelCreateVpl);
 #endif
 
@@ -7936,7 +8155,7 @@ s32 func_00009918(void) {
 }
 #endif
 
-#if FW_VERSION < 150 || (FW_VERSION >= 151 && FW_VERSION < 201)
+#if FW_VERSION < 201
 SceUID sceKernelCreateFpl(const char *name, s32 part, u32 attr, SceSize size, s32 blocks, void *opt) {
     SceSysmemPartitionInfo pinfo;
     SceSysmemUidCB *uid;
@@ -7990,7 +8209,11 @@ SceUID sceKernelCreateFpl(const char *name, s32 part, u32 attr, SceSize size, s3
         setK1(oldK1);
         return 0x80020190;
     }
+#if FW_VERSION < 150
     memId = sceKernelAllocPartitionMemory(part, name, (attr >> 14) & 1, stride * blocks, NULL);
+#else
+    memId = sceKernelAllocPartitionMemory(part, name, __builtin_allegrex_ext(attr, 14, 1), stride * blocks, NULL);
+#endif
     if (memId <= 0) {
         sceKernelFreeHeapMemory(g_threadmanInfo.heapId, info);
         sceKernelCpuResumeIntr(intr);
@@ -8034,7 +8257,7 @@ SceUID sceKernelCreateFpl(const char *name, s32 part, u32 attr, SceSize size, s3
 }
 #endif
 
-#if FW_VERSION == 150 || (FW_VERSION >= 201 && FW_VERSION < 282)
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", sceKernelCreateFpl);
 #endif
 

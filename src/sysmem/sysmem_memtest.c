@@ -1,5 +1,7 @@
 /* 1.5x object: control block checks and dumps; boundary from the order of its literals in .rodata */
-/* cflags[151,152]: -O2 -frename-registers -mext */
+/* cflags[150,151,152]: -O2 -frename-registers -mext */
+/* -mext at 1.50 (rule 8z-1): SysMemDump/SysMemDumpTail have a compiler-made `ext` scheduled between the other
+   field reads; __builtin_allegrex_ext puts it elsewhere, and the other five functions match with the flag too */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "k1.h"
@@ -52,9 +54,6 @@ s32 sceKernelSysMemCheckCtlBlk(void) {
     return errors;
 }
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/sysmem_memtest", sceKernelSysMemDump);
-#else
 void sceKernelSysMemDump(void) {
     SceSysmemMemoryPartition *part;
     SceSysmemCtlBlk *ctl;
@@ -71,7 +70,6 @@ void sceKernelSysMemDump(void) {
         }
     }
 }
-#endif
 
 INCLUDE_RODATA("nonmatchings/sysmem_memtest", D_0000ECFC);
 
@@ -85,9 +83,6 @@ void sceKernelSysMemDumpBlock(void) {
     }
 }
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/sysmem_memtest", sceKernelSysMemDumpTail);
-#else
 void sceKernelSysMemDumpTail(void) {
     SceSysmemMemoryPartition *part;
     SceSysmemCtlBlk *ctl;
@@ -108,7 +103,6 @@ void sceKernelSysMemDumpTail(void) {
         }
     }
 }
-#endif
 
 s32 func_0000AA28(s32 arg0, s32 arg1) {
     D_0000FB84 = arg0;

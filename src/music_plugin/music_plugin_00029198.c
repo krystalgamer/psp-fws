@@ -78,10 +78,12 @@ struct MsfDirent {
     void *priv;
 };
 
+#if FW_VERSION < 152
 /* no return value when the call succeeds (the callers still get buf): reproduces the original source */
 static inline char *GetMsfDir(char *buf) {
     if (func_00024F0C(buf) == 0) return buf;
 }
+#endif
 
 /* path of the next XXXXXXXX.MSF file of an open directory; returns the result of sceIoDread */
 #endif
@@ -6842,7 +6844,43 @@ extern "C" s32 func_000294DC(MusicStreamState *arg0, u8 arg1) {
     return r;
 }
 #else
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000294DC);
+extern "C" s32 func_000294DC(MusicStreamState *arg0, u8 arg1) {
+    s32 r = 0;
+    s32 cnt = arg0->unk140;
+    s32 idx = arg0->unk144;
+    if (arg1 == 0) {
+        cnt--;
+        if (arg0->dir == 0) {
+            idx++;
+        } else {
+            idx--;
+        }
+    }
+    if (cnt > 0) {
+        MusicAuMsg *msg;
+        if (func_0002A5E4(&msg, 0x44, D_0005D9C8, 0x827) != 0) {
+            func_00024D58(D_0005D9C8, 0x828, "ms_au_start_ms_read_task", D_0005DA20);
+        }
+        msg->u.read.path = arg0->path;
+        msg->u.read.dir = arg0->dir;
+        msg->u.read.cur = cnt;
+        msg->u.read.next = idx;
+        msg->u.read.last = arg0->unk13C;
+        if (arg1 == 0) {
+            msg->u.read.cur = arg0->unk140 - 1;
+            s32 v = arg0->unk144;
+            msg->u.read.next = (arg0->dir == 0) ? (v + 1) : (v - 1);
+        } else {
+            msg->u.read.cur = arg0->unk140;
+            msg->u.read.next = arg0->unk144;
+        }
+        r = func_000266EC(0xC025, D_000617D4, 1, 0, msg);
+        if (r == 0) {
+            D_00062BF4.flags |= 0x10;
+        }
+    }
+    return r;
+}
 #endif
 
 extern "C" s32 func_00029630(MusicMainObj *arg0) {

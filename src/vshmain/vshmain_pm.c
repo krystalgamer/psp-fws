@@ -47,7 +47,7 @@ PageManager::PageManager(int n) {
 // symbol: _ZN11PageManager4InitEPN3paf4ViewE
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void PageManager::Init(paf::View *v) {
     view = v;
     unk8 = (paf::View *) paf::View::Find("system_plugin");
@@ -59,14 +59,14 @@ void PageManager::Init(paf::View *v) {
         callbacks = (PmCallbacks *) ((paf::View *) unkC)->GetInterface(1);
     }
     unk1C = 0;
+#if FW_VERSION == 103
+    unk18 = (s32) view->res54;    /* 1.03: the resource handle is at 0x54 */
+#else
     unk18 = (s32) view->resource;
+#endif
     unk1C = 0;
     func_00023B28(&pages);
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_pm", _ZN11PageManager4InitEPN3paf4ViewE);
 #endif
 
 #if FW_VERSION < 201

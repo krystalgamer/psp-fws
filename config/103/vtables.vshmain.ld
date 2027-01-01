@@ -100,3 +100,7 @@ D_0001A740 = D_0001DB08;
 /* "tex_playing" and "tex_playing_shadow", literals of the C constructor that the assembly of func_0000CAFC also uses */
 D_0002A558 = 0x0001B330;
 D_0002A564 = 0x0001B33C;
+scePaf_A6F1DBDD = 0;
+sceVshCommonGui_01B60A5C = _ZN3vsh11ContentInfo4HomeEff;
+func_000122D4 = _Z13func_000122D4PN3paf8PhWidgetEPNS_7PhEventEPv;
+func_00017E44 = vsh_3E00F3B4;

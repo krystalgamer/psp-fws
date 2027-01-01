@@ -1379,7 +1379,21 @@ void func_00020FC4(const paf::SurfaceRCPtr<paf::Surface> &tex, const u16 *s1, co
     D_0001AA00 = 1;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00014450);
+extern "C" const char D_0001BC80[], D_0002B2B0[], D_0002B274[];
+/* slide the info bar in or out */
+extern "C" void func_00014450(bool on) {
+    if (D_000308BC->PageRoot(D_0002AD58) == 0) {
+        return;
+    }
+    paf::PhWidget *bar = D_000308BC->FindWidget(D_0002B274);
+    if (on) {
+        D_000308BC->PlayAnimSequence(bar, D_0001BC80);
+    } else {
+        D_000308BC->PlayAnimSequence(bar, D_0002B2B0);
+    }
+    D_0001AA00 = 0;
+    func_00020E2C(1, 100.0f);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2148,7 +2162,20 @@ void func_00012EB8(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00015544);
+extern "C" void func_000121C4(void);
+extern "C" void func_000122A4(void);
+/* the memory stick came or went */
+extern "C" void func_00015544(void *a, paf::PhEvent *ev) {
+    if (*(u16 *)&ev->type == 0x400) {
+        s32 cur = ev->unkC;
+        s32 old = ev->unk10;
+        if (old != 1 && cur == 1) {
+            func_000121C4();
+        } else if (old == 1 && cur != 1) {
+            func_000122A4();
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_000155B8);
 #endif

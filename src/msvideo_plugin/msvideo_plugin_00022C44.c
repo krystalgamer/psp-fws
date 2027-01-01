@@ -310,11 +310,7 @@ extern "C" s32 func_00023408(MsvQueOwner_18700 *);
 s32 func_00023408(MsvQueOwner_18700 *a) {
     a->mutex.Lock();
     volatile s32 *q = (volatile s32 *)((u8 *)a + (0x108 + LAYOUT_103_P20));
-#if FW_VERSION >= 103
-    a->unk78 = (s32)((u8 *)a + (0x60 + LAYOUT_103_P20));
-#else
     a->unk64 = (s32)((u8 *)a + (0x60 + LAYOUT_103_P20));
-#endif
     a->reserved = 1;
     *(s32 *)((u8 *)a + (0x54 + LAYOUT_103_P4)) = 0;
     *(s32 *)((u8 *)a + (0x60 + LAYOUT_103_P20)) = 0;
@@ -532,11 +528,7 @@ extern "C" s32 func_00023408(MsvQueOwner_18700 *);
 s32 func_00023408(MsvQueOwner_18700 *a) {
     a->mutex.Lock();
     volatile s32 *q = (volatile s32 *)((u8 *)a + (0x108 + LAYOUT_103_P20));
-#if FW_VERSION >= 103
     a->unk78 = (s32)((u8 *)a + (0x60 + LAYOUT_103_P20));
-#else
-    a->unk64 = (s32)((u8 *)a + (0x60 + LAYOUT_103_P20));
-#endif
     a->reserved = 1;
     *(s32 *)((u8 *)a + (0x54 + LAYOUT_103_P4)) = 0;
     *(s32 *)((u8 *)a + (0x60 + LAYOUT_103_P20)) = 0;

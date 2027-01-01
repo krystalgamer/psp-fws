@@ -440,7 +440,9 @@ void func_00029C78(void) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00029690", func_0002B0D8);
+extern "C" s32 func_0002B0D8(u8 arg0) {
+    return D_00062D54.state != (arg0 != 1) ? 0x960E : 0;
+}
 #endif
 
 #if FW_VERSION < 152

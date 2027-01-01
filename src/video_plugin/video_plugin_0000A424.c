@@ -28,12 +28,7 @@ s32 func_0000A424(s32 arg0) {
 
     var_v0 = D_00045A74;
     if (var_v0 == 0) {
-#if FW_VERSION == 100
         temp_v0 = (s32) new Class_00041910(arg0);
-#else
-        temp_v0 = ((s32) operator new((unsigned int) (0x110)));
-        func_0000A584(temp_v0, arg0);
-#endif
         D_00045A74 = temp_v0;
         var_v0 = temp_v0;
     }
@@ -1439,22 +1434,14 @@ static inline __attribute__((always_inline)) void ctorBF64_body(ObjBF64 *a0, s32
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0000D4D4(s32 arg0, u8 arg1) {
-#else
-s32 func_0000D4D4(s32 arg0) {
-#endif
     s32 temp_v0;
     s32 var_v0;
 
     var_v0 = D_00045A78;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) PER_FW(0x64, 0x6C, 0x80, 0x80)));
-#if FW_VERSION >= 103 && FW_VERSION < 201
         func_0000D62C(temp_v0, arg0, arg1);
-#else
-        func_0000D62C(temp_v0, arg0);
-#endif
         D_00045A78 = temp_v0;
         var_v0 = temp_v0;
     }
@@ -1467,22 +1454,14 @@ INCLUDE_ASM("nonmatchings/video_plugin_0000A424", func_0000D62C);
 #endif
 
 #if FW_VERSION == 103
-#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0000D368(s32 arg0, u8 arg1) {
-#else
-s32 func_0000D368(s32 arg0) {
-#endif
     s32 temp_v0;
     s32 var_v0;
 
     var_v0 = D_00045A78;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) PER_FW(0x64, 0x6C, 0x80, 0x80)));
-#if FW_VERSION >= 103 && FW_VERSION < 201
         func_0000D4BC(temp_v0, arg0, arg1);
-#else
-        func_0000D4BC(temp_v0, arg0);
-#endif
         D_00045A78 = temp_v0;
         var_v0 = temp_v0;
     }
@@ -1540,43 +1519,25 @@ VWStr &VWStr::Assign(const u16 *s, s32 n) {
     return *this;
 }
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" s32 func_0000BF00(s32 arg0, u8 arg1) {
-#else
 s32 func_0000BF00(s32 arg0) {
-#endif
     s32 temp_v0;
     s32 var_v0;
 
     var_v0 = D_00045A78;
     if (var_v0 == 0) {
         temp_v0 = ((s32) operator new((unsigned int) PER_FW(0x64, 0x6C, 0x80, 0x80)));
-#if FW_VERSION >= 103 && FW_VERSION < 201
-        func_0000C050(temp_v0, arg0, arg1);
-#else
         func_0000C050(temp_v0, arg0);
-#endif
         D_00045A78 = temp_v0;
         var_v0 = temp_v0;
     }
     return var_v0;
 }
 
-#if FW_VERSION >= 103
-extern "C" void func_0000BF64(ObjBF64 *a0, s32 a1, u8 a2) {
-    ctorBF64_body(a0, a1, a2);
-#else
 extern "C" void func_0000BF64(ObjBF64 *a0, s32 a1) {
     ctorBF64_body(a0, a1);
-#endif
 }
 
-#if FW_VERSION >= 103
-extern "C" void func_0000C050(s32 a0, s32 a1, u8 a2) {
-    ctorBF64_body((ObjBF64 *)a0, a1, a2);
-#else
 extern "C" void func_0000C050(s32 a0, s32 a1) {
     ctorBF64_body((ObjBF64 *)a0, a1);
-#endif
 }
 #endif

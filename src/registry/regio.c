@@ -1,10 +1,10 @@
 /* compiler[271]: 1.9.2 */
-/* cflags[271]: -O2 -fno-thread-jumps -mext */
+/* cflags[271]: -O2 -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
-/* cflags[282,300,301,302,303]: -O2 -fno-thread-jumps -mext */
-/* cflags[310,311,330,340,350,351,352]: -O2 -fno-thread-jumps -mext */
-/* cflags[152]: -O2 -fno-thread-jumps -mext */
-/* cflags[100-151,201-303]: -O2 -fno-thread-jumps */
+/* cflags[282,300,301,302,303]: -O2 -mext */
+/* cflags[310,311,330,340,350,351,352]: -O2 -mext */
+/* cflags[152]: -O2 -mext */
+/* cflags[100-151,201-303]: -O2 */
 #include "common.h"
 #include "k1.h"
 #include "registry_decls.h"
@@ -112,11 +112,17 @@ s32 regRemoveFile(const char *name) {
     s32 ret;
 
     path = regAlloc(0x108);
-    ret = -11;
-    if (path != NULL) {
-        sprintf(path, D_000066DC, D_00006F8C, name);
-        ret = (sceIoRemove(path) < 0) ? -5 : 0;
+    if (path == NULL) {
+        ret = -11;
+        goto end;
     }
+    sprintf(path, D_000066DC, D_00006F8C, name);
+    if (sceIoRemove(path) < 0) {
+        ret = -5;
+        goto end;
+    }
+    ret = 0;
+end:
     if (path != NULL)
         regFree(path);
     return ret;
@@ -129,13 +135,15 @@ s32 regRemoveFile(const char *name) {
     s32 ret;
 
     path = regAlloc(0x108);
-    ret = -11;
-    if (path == NULL)
+    if (path == NULL) {
+        ret = -11;
         goto end;
+    }
     sprintf(path, D_000066DC, D_00006F8C, name);
-    ret = -5;
-    if (sceIoRemove(path) < 0)
+    if (sceIoRemove(path) < 0) {
+        ret = -5;
         goto end;
+    }
     ret = sceIoDevctl(D_00006F8C, 0x5802, NULL, 0, NULL, 0);
     if (ret < 0)
         ret = 0x80084E2B;
@@ -232,15 +240,18 @@ s32 regStatFile(const char *name, u32 *size) {
     s32 ret;
 
     path = regAlloc(0x108);
-    ret = -11;
-    if (path != NULL) {
-        ret = -10;
-        sprintf(path, D_000066DC, D_00006F8C, name);
-        if (sceIoGetstat(path, &st) >= 0) {
-            size[0] = st.st_size; size[1] = 0;
-            ret = 0;
-        }
+    if (path == NULL) {
+        ret = -11;
+        goto end;
     }
+    sprintf(path, D_000066DC, D_00006F8C, name);
+    if (sceIoGetstat(path, &st) < 0) {
+        ret = -10;
+        goto end;
+    }
+    size[0] = st.st_size; size[1] = 0;
+    ret = 0;
+end:
     if (path != NULL) {
 #if FW_VERSION >= 201
         memset(path, 0, 0x108);
@@ -256,15 +267,18 @@ s32 regStatFile(const char *name, u32 *size) {
     s32 ret;
 
     path = regAlloc(0x108);
-    ret = -11;
-    if (path != NULL) {
-        ret = -10;
-        sprintf(path, D_000066DC, D_00006F8C, name);
-        if (sceIoGetstat(path, &st) >= 0) {
-            size[0] = st.st_size; size[1] = 0;
-            ret = 0;
-        }
+    if (path == NULL) {
+        ret = -11;
+        goto end;
     }
+    sprintf(path, D_000066DC, D_00006F8C, name);
+    if (sceIoGetstat(path, &st) < 0) {
+        ret = -10;
+        goto end;
+    }
+    size[0] = st.st_size; size[1] = 0;
+    ret = 0;
+end:
     if (path != NULL) {
         memset(path, 0, 0x108);
         regFree(path);

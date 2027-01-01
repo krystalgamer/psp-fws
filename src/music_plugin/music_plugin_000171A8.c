@@ -1,5 +1,5 @@
 /* cflags: -O2 -fno-reorder-blocks -ffunction-sections */
-/* cflags[100]: -O2 -ffunction-sections -fno-cse-skip-blocks */
+/* cflags[100]: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -137,18 +137,15 @@ Iter1744C List1744C::Find(s32 key) {
         return Iter1744C(0);
     }
     Iter1744C it = this->end();
-    for (;;) {
-        if (it-- == this->begin()) {
-            break;
-        }
+    while (!(it-- == this->begin())) {
         if (*it == key) {
             break;
         }
     }
-    if (*it != key) {
-        return Iter1744C(0);
+    if (*it == key) {
+        return it;
     }
-    return it;
+    return Iter1744C(0);
 }
 
 s32 S_174E0::Erase(Iter1744C *it) {
