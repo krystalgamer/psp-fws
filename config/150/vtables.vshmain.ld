@@ -97,6 +97,10 @@ func_0000F3AC = func_000119BC;
 D_0001AA38 = D_00020F54;
 D_0001A740 = D_000207DC;
 _ZN3vsh11ContentInfoD1Ev = sceVshCommonGui_57F57F40;
+_ZN3vsh11ContentInfo8SetMovieERKN3paf10MiconRCPtrINS1_13MovieResourceEEEb = sceVshCommonGui_C4D809CB;
+_ZN3vsh11ContentInfo8SetMusicERKN3paf10MiconRCPtrINS1_13MusicResourceEEE = sceVshCommonGui_72C75A14;
+_ZN3vsh11ContentInfo4ShowEff = sceVshCommonGui_1BCCB74A;
+_ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1ERKS2_ = func_00013894;
 _ZN3vsh11ContentInfo10SetTextureERKN3paf12SurfaceRCPtrINS1_7SurfaceEEEi = sceVshCommonGui_566AA22F;
 /* "tex_playing" and "tex_playing_shadow", literals of the C constructor that the assembly of func_0000FF5C also uses */
 D_0002A558 = 0x0001DED8;

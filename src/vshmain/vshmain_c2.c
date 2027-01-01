@@ -3092,76 +3092,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A91C);
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A930);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A950);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E208);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E218);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E22C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E240);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E260);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A960);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A970);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A980);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E4DC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9B0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9C0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9E0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E2FC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9F4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E310);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA00);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA0C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E340);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E350);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E59C);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A990);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9B0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9C0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9E0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E2FC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9F4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E310);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA00);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA0C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E340);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E350);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -3785,8 +3715,157 @@ extern "C" void func_0000FEB8(Unk_D_0003089C *m, s32 kind) {
     m->unk70 = new vsh::ContentInfo(flags, m->view->FindWidget(D_0002A930), m->view->FindWidget(D_0002A950));
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FF5C);
+void sceVshCommonGui_B97EAE7A(void *, const Str_0000F020 &, s32);
+extern "C" s32 func_0000F448(Unk_D_0003089C *m);
+extern "C" s32 func_000119BC(Unk_D_0003089C *m, s32 kind);
+extern "C" void func_0000FEB8(Unk_D_0003089C *m, s32 kind);
+extern "C" Str_0000F020 func_00011B04(Unk_D_0003089C *m, s32 kind);
+extern "C" VmBarItem *func_0000CB1C(Unk_D_0003089C *m);
+/* show the information panel of the disc: its icon, pictures and sound, or the parental lock pictures */
+extern "C" void func_0000FF5C(Unk_D_0003089C *m) {
+    s32 kind = func_0000F448(m);
+    func_0000FEB8(m, kind);
+    if (m->unk70 != 0 && m->unk70->unk2C) {
+        return;
+    }
+    if (m->unk70 != 0) {
+        m->unk70->SetType(func_000119BC(m, kind) ? 0x100 : 0x1000, 0);
+    }
+    if (m->unk70 != 0) {
+        m->unk70->InitPos();
+    }
+    if (!func_000119BC(m, kind)) {
+        m->unk70->SetMovie(paf::MiconRCPtr<paf::MovieResource>(0), false);
+        m->unk70->SetMusic(paf::MiconRCPtr<paf::MusicResource>(0));
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 0);
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 1);
+        m->unk70->SetTexture(m->view->GetTexture("tex_parental"), 2);
+        m->unk70->SetTexture(m->view->GetTexture("tex_fcs_parental"), 3);
+        m->unk70->SetTexture(m->view->GetTexture("tex_sdw_parental"), 5);
+        m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A688), 6);
+        m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A694), 7);
+        sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020(scePaf_BB3CBD19(m->view, "msgshare_error_parental_lock", -1)), 8);
+        sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020(scePaf_BB3CBD19(m->view, "msgshare_umd", -1)), 9);
+    } else {
+        paf::SurfaceRCPtr<paf::Surface> tex(0);
+        switch (m->unk34) {
+        case 1:
+        case 4:
+        default:
+            m->unk70->SetMovie(paf::MiconRCPtr<paf::MovieResource>(0), false);
+            m->unk70->SetMusic(paf::MiconRCPtr<paf::MusicResource>(0));
+            tex = m->unkC0->unk20.ptr;
+            break;
+        case 0:
+            m->unk70->SetMovie(m->unkC0->unk24, true);
+            m->unk70->SetMusic(m->unkC0->unk28);
+            tex = (m->unkC0->unk24.ptr ? m->view->GetTexture("tex_transparent") : m->unkC0->unk20).ptr;
+            break;
+        case 2:
+            m->unk70->SetMovie(m->unkC0->unk24, false);
+            m->unk70->SetMusic(paf::MiconRCPtr<paf::MusicResource>(0));
+            tex = (m->unkC0->unk24.ptr ? m->view->GetTexture("tex_transparent") : m->unkC0->unk20).ptr;
+            break;
+        case 3:
+            m->unk70->SetMovie(m->unkC0->unk24, false);
+            m->unk70->SetMusic(m->unkC0->unk28);
+            tex = (m->unkC0->unk24.ptr ? m->view->GetTexture("tex_transparent") : m->unkC0->unk20).ptr;
+            break;
+        }
+        m->unk70->SetTexture(tex, 2);
+        m->unk70->SetTexture(m->unkC0->unk18, 0);
+        m->unk70->SetTexture(m->unkC0->unk1C, 1);
+#if FW_VERSION < 152
+        m->unk70->SetTexture(m->unkC0->unk20, 2); /* again, without the choice above; gone in 1.52 */
 #endif
+        m->unk70->SetTexture(m->unk5C->GetTexture("tex_3x3_focus"), 3);
+        m->unk70->SetTexture(m->unk5C->GetTexture("tex_3x3_shadow"), 5);
+        if (m->unkC0->unk1C.ptr == NULL && m->unkC0->unk18.ptr == NULL) {
+            m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A688), 6);
+            m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A694), 7);
+            sceVshCommonGui_B97EAE7A(m->unk70, func_00011B04(m, kind), 8);
+            sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020(scePaf_BB3CBD19(m->view, "msgshare_umd", -1)), 9);
+        } else {
+            m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 6);
+            m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 7);
+            sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020((const u16 *) NULL), 8);
+            sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020((const u16 *) NULL), 9);
+        }
+    }
+    m->unk70->Show(150.0f, 0.0f);
+    m->unk70->SetAnimIcon(m->unk5C->GetTexture(D_0002A558), m->unk5C->GetTexture(D_0002A564));
+    if (func_0000CB1C(m)->unk0 == m->unk102_54) {
+        m->unk70->PlayAnimIcon(true);
+    }
+    if (m->unk70->unk150_2C == 2) {
+        if (m->unk70->unk28 == 0x1000) {
+            s32 col = m->xmbar->curList;
+            m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), false, false, 200.0f, 0.0f);
+        } else {
+            s32 col = m->xmbar->curList;
+            m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), false, true, 200.0f, 0.0f);
+        }
+    } else if (m->unk70->unk28 == 0x1000) {
+        s32 col = m->xmbar->curList;
+        m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), false, false, 200.0f, 0.0f);
+    } else {
+        s32 col = m->xmbar->curList;
+        m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), true, true, 200.0f, 0.0f);
+    }
+    m->unk11C = 1;
+}
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9B0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9C0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9E0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E2FC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9F4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E310);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA00);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA0C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E340);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E350);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E59C);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9B0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9C0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9E0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E2FC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9F4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E310);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA00);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA0C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E340);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E350);
+#endif
+
 
 #if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
 void func_0000D354(Unk_D_0003089C *m) {
