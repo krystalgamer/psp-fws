@@ -1542,6 +1542,7 @@ extern "C" void func_0000B028(s32 mode, s32 a, s32 b, s32 c);
 #endif
 #ifdef __cplusplus
 extern char D_00015F84[];
+extern char D_00015F90[];
 extern s32 D_00015FB0;
 extern s32 D_00015FB4;
 #endif
