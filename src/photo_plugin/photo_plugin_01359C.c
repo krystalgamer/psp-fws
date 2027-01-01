@@ -659,7 +659,7 @@ s32 func_00021390(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 103
-extern "C" s32 func_00014A18(s32 arg0, s32 arg1, s32 arg2);
+extern "C" bool func_00014A18(struct Self136B8 *obj, s32 dir, bool wrapOrAuto);
 
 s32 func_00021390(s32 arg0, s32 arg1) {
     if (func_00014A18(arg0, arg1, 0) != 0) {
@@ -680,7 +680,7 @@ s32 func_00021390(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" s32 func_0002291C(s32 arg0, s32 arg1, s32 arg2);
+extern "C" bool func_0002291C(struct Self136B8 *obj, s32 dir, bool wrapOrAuto);
 
 s32 func_00021390(s32 arg0, s32 arg1) {
     if (func_0002291C(arg0, arg1, 0) != 0) {
@@ -738,10 +738,17 @@ struct View214B8 {
 };
 
 struct Item214B8 {
+#if FW_VERSION < 103
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
     virtual s32 v10();
     u8 pad[0x10];
     View214B8 *view14;
+#else
+    virtual void v0(); virtual void v4(); virtual void v8();
+    virtual s32 vC();
+    u8 pad4[0xC];
+    View214B8 *view10;
+#endif
 };
 
 struct Arr214B8 {
@@ -1242,7 +1249,7 @@ s32 func_00022604(s32 s_, void *item_) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_000178E0(struct Unk_D_00031B40 *v, PhItem *it, s32 dir);
+extern "C" void func_000178E0(struct Unk_D_00031B40 *v, PhItem *it, bool fwd);
 extern "C" void func_000039A8_v150(Class_000245B8_2 *v, PhItem *it);
 extern "C" void func_0002468C(void *s, s32 item);
 extern "C" void func_000247D4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
@@ -1336,18 +1343,6 @@ void func_00022734(PhListModel *s, s32 item) {
 INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00022734);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_0002291C);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00022D9C);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00014A18);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00014E94);
-#endif
-
 #if FW_VERSION < 201
 struct VWAlloc136B8 { ~VWAlloc136B8() {} };
 struct WStr136B8 {
@@ -1367,10 +1362,28 @@ struct Self136B8 {
     Item214B8 *prev4;
     struct Vec136B8 : Arr214B8 { Item214B8 *&operator[](u32 n) { return data[n]; } } arr;
     u8 pad10[8];
+#if FW_VERSION < 103
     u8 unk18;
     u8 pad19[7];
+#else
+    u8 unk18;
+    u8 unk19;
+    u8 pad1A[6];
+#endif
     paf::PhXmList *list20;
 };
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_0002291C);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00022D9C);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00014A18);
+
+INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00014E94);
 #endif
 
 #if FW_VERSION == 100
@@ -2886,8 +2899,8 @@ void func_00025968(PhPlaneList *arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00025968(void) {
-    func_00025984();
+extern "C" void func_00025968(PhPlaneList *arg0) {
+    func_00025984(arg0);
 }
 #endif
 
@@ -2901,7 +2914,22 @@ void func_00025984(PhPlaneList *o) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01359C", func_00025984);
+#if FW_VERSION == 103
+extern "C" void func_00017B14(s32 status, struct Image25028 *img, struct Self16250 *obj);
+#define PLANE_LIST_CB func_00017B14
+#else
+extern "C" void func_000259F8(s32 status, struct Image25028 *img, struct Self16250 *obj);
+#define PLANE_LIST_CB func_000259F8
+#endif
+
+void func_00025984(PhPlaneList *o) {
+    o->plane = func_00007000(o->unk4, 0);
+    if (o->list != 0) {
+        func_00027044(o->list);
+        o->list = 0;
+    }
+    o->list = func_00027600((Holder27600 *)o->plane, 0x34, 0x34, 0, (void *) PLANE_LIST_CB, o, 1);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

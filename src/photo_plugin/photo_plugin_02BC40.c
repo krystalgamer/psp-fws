@@ -1748,7 +1748,15 @@ extern "C" void func_0001AF3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AF78);
+extern "C" void func_0001B53C_v103(struct Unk_D_00031B84 *obj);
+extern "C" void func_0001C0B8(void ***);
+
+extern "C" void func_0001AF78(void) {
+    if (D_00026908 == NULL || D_00026908->unk5C == 0) {
+        func_0001B53C_v103(D_00026908);
+        D_00026908->unk5C = Job_Start(0, func_0001C0B8, NULL, -1, -1, (M2C_UNK *) func_0001C0F8);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019544);
 

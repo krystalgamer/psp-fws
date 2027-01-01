@@ -792,9 +792,11 @@ extern "C" void func_00000B78(paf::PhWidget *w) {
         }
     }
 }
-#else
-#if FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern const char D_0002E57C[];
+
 extern "C" void func_00000B78(paf::PhWidget *w) {
     float tw = 226.0f;
     paf::PhText *t = PHOTO_WIDGET_CAST(paf::PhText, w);
@@ -816,9 +818,10 @@ extern "C" void func_00000B78(paf::PhWidget *w) {
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00000B78);
 #endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/photo_plugin", func_00000B78);
 #endif
 
 void func_00000D2C(paf::PhHandler *arg0) {
@@ -858,10 +861,12 @@ extern "C" void func_00000D80(paf::PhWidget *w) {
         a->SetSize(vec4(x + tw + 6.0f, s.y, s.z, 1.0f));
     }
 }
-#else
+#endif
+
 #if FW_VERSION == 150
 extern const char D_0002E594[];
 extern const char D_0002E5A8[];
+
 extern "C" void func_00000D80(paf::PhWidget *w) {
     float tw = 0.0f;
     paf::PhText *t = PHOTO_WIDGET_CAST(paf::PhText, w);
@@ -882,10 +887,12 @@ extern "C" void func_00000D80(paf::PhWidget *w) {
         a->SetSize(vec4(x + tw + 6.0f, s.y, s.z, 1.0f));
     }
 }
-#else
+#endif
+
 #if FW_VERSION == 152
 extern const char D_0002E5A8[];
 extern const char D_0002E594[];
+
 extern "C" void func_00000D80(paf::PhWidget *w) {
     float tw = 0.0f;
     paf::PhText *t = PHOTO_WIDGET_CAST(paf::PhText, w);
@@ -906,10 +913,10 @@ extern "C" void func_00000D80(paf::PhWidget *w) {
         a->SetSize(vec4(x + tw + 6.0f, s.y, s.z, 1.0f));
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000D80);
-#endif
-#endif
 #endif
 
 void func_00000EBC(paf::PhHandler *arg0) {
@@ -1491,6 +1498,7 @@ extern "C" void func_00001CC4(paf::PhWidget *w) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern const char D_0002E5DC[];
+
 extern "C" void func_00001CC4(paf::PhWidget *w) {
     w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 1.0f));
     w->KillTimerCB(0x1000002);
@@ -1520,16 +1528,18 @@ void func_000020B8(paf::PhWidget *w) {
     w->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.7f));
     func_00001BB0((s32) w->name, 0.6f);
 }
-#else
-#if FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_000020B8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 {
     w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.7f));
     w->KillTimerCB(0x1000002);
 }
-#else
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000020B8);
 #endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/photo_plugin", func_000020B8);
 #endif
 
 #if FW_VERSION == 100
@@ -1916,7 +1926,7 @@ struct PhV94 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 extern "C" void func_00002B98(PhV94 *arg0) {
     vec4 v0;
     arg0->v94(0x12, v0);

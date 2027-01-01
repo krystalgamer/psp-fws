@@ -5746,7 +5746,7 @@ void func_0000DBD0(PhListOwner2 *o) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_000178E0(struct Unk_D_00031B40 *v, PhItem *it, s32 dir);
+extern "C" void func_000178E0(struct Unk_D_00031B40 *v, PhItem *it, bool fwd);
 extern "C" void func_000039A8_v150(Class_000245B8_2 *v, PhItem *it);
 #endif
 

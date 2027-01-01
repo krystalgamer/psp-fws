@@ -175,7 +175,17 @@ extern "C" VStrN func_0001DD68(PhNamed *o) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001DE20);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001E028);
+extern "C" void *sce_paf_private_memset(void *dst, int c, u32 n);
+extern "C" s32 sceIoChstat(const char *path, PhIoStat *stat, s32 bits);
+
+extern "C" s32 func_0001E028(const char *path) {
+    PhIoStat st;
+
+    sce_paf_private_memset(&st, 0, sizeof(st));
+    st.st_mode = 0777;
+    sceIoChstat(path, &st, 1);
+    return sceIoRemove(path);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001E078);
 

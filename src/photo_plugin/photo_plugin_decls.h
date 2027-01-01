@@ -1291,6 +1291,10 @@ struct Unk_D_00031B84 {
     u8 pad0[0x4C];
     s32 unk4C;
     s32 unk50;
+#if FW_VERSION == 103
+    u8 pad54[8];
+    s32 unk5C;
+#endif
 };
 
 struct Unk_Unk_func_0000EE0C_0_0 {
@@ -4288,7 +4292,7 @@ extern s32 D_00026714;
 extern u8 D_0002672E;
 extern s8 D_0002672F;
 extern s32 D_000268E0;
-extern s32 D_00026908;
+extern struct Unk_D_00031B84 *D_00026908;
 extern func_ptr D_0002E4E4[];
 extern char D_0002E540[];
 extern char D_0002E570[];
@@ -4394,7 +4398,7 @@ extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-b
 void func_00000180(s32 widget, PhotoEvent *event);
 void func_00000B78(paf::PhWidget *w);
 void func_00000D80(paf::PhWidget *w);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00002B98(struct PhV94 *);
 #else
 extern M2C_UNK func_00002B98;
@@ -5368,10 +5372,12 @@ s32 func_00025948(PhotoObj *arg0);
 s32 func_00025950(PhotoObj *arg0);
 #if FW_VERSION == 100
 void func_00025968(PhPlaneList *arg0);
+#elif FW_VERSION < 201
+extern "C" void func_00025968(PhPlaneList *arg0);
 #else
 void func_00025968(void);
 #endif
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00025984(PhPlaneList *o);
 #else
 M2C_UNK func_00025984(...);
