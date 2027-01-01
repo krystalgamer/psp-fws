@@ -1150,7 +1150,6 @@ INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000E8034);
 
 #if FW_VERSION < 200
 struct ObjEE1BC;
-extern u8 D_00172864[];
 u16 *func_000EE1BC(struct ObjEE1BC *);
 void func_000E8034(s32, s32);
 void func_000E2CEC(s32);
@@ -1228,7 +1227,7 @@ void func_000E844C(void) {
             D_00162460.unk6DA0 = 0;
             D_00162460.unk6DA2 = 0;
             D_00162460.unk6DA4 = 0;
-            s32 len = ((s32 (*)(u8 *))func_000CE918)(D_00172864);
+            s32 len = func_000CE918(D_00162460.unk10404);
             if (len > 0) {
                 D_00162460.unk6D9A = 1;
                 D_00162460.unk6D9C = len;
@@ -1812,15 +1811,14 @@ void func_000E9F04(void) {
 #if FW_VERSION < 200
 void func_000E0EEC(void);
 void func_000EDE48(void *, u16);
-extern u8 D_00172864[];
 void func_000E9F0C(u8 *a0) {
     if (a0 == NULL) {
         return;
     }
     func_000E0EEC();
     func_000EE2B0(D_00162460.unkA950, D_00162460.unk3D54, D_00162460.unk3F86);
-    func_000CEA48(D_00162460.unk3F86, D_00162460.unk3D54, D_00172864);
-    D_00162460.padA954[0x5AB0 + D_00162460.unk3F86] = 0;
+    func_000CEA48(D_00162460.unk3F86, D_00162460.unk3D54, D_00162460.unk10404);
+    D_00162460.unk10404[D_00162460.unk3F86] = 0;
     if ((a0[0x5C] & 0x78) == 8) {
         func_000EDE48(D_00162460.unkA950, (a0[0x5D] << 8) + a0[0x5E]);
     } else {
@@ -2894,12 +2892,8 @@ struct PafImeCtxF04E0 {
     u32 *unkC;
 };
 void func_000F04E0(struct PafImeCtxF04E0 *);
-s32 func_000F2020(s32, void *);
-struct PafImeInitED {
-    u32 unk0;
-    struct PafImeDictObj *unk4;
-};
-void *func_000ED534(s32 a0, s32 a1, struct PafImeInitED *a2) {
+s32 func_000F2020(struct ImePredictParam *, void *);
+void *func_000ED534(struct ImePredictParam *a0, s32 a1, struct PafImeInitED *a2) {
     struct PafImeDictObj *obj = a2->unk4;
     if (obj == NULL || a2->unk0 == 0) {
         return NULL;
