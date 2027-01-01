@@ -1054,7 +1054,11 @@ namespace vsh {
 void BusyIcon_Inc();
 }
 extern "C" void sceVshCommonGui_01B60A5C(s32 gui, float time, float delay);
+#if FW_VERSION < 150
 extern "C" s32 func_00000ED0(struct Obj0ED0 *a0, s32 a1);
+#else
+extern "C" s32 func_00000ED0(SuPageCtx *ctx, s32 job);
+#endif
 extern "C" void func_00000F54(s32 err, SuPageCtx *ctx, s32 job, s32 res);
 #endif
 
@@ -1142,7 +1146,11 @@ struct SdHost0DC0 {
     virtual void v28();
     virtual paf::View *GetModuleView();
 };
+#if FW_VERSION < 150
 struct SdIface0DC0 { void *fn[9]; vec4 (*GetPos)(s32 which); };
+#else
+struct SdIface0DC0 { void *fn[10]; vec4 (*GetPos)(s32 which); };
+#endif
 #endif
 
 #if FW_VERSION < 150

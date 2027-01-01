@@ -1924,6 +1924,9 @@ typedef struct SuTable10 {
 #endif
     SuEntry34 *buf;
     SuEntry34 *items;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    u8 *used;       /* 0x18: one "used" flag per entry */
+#endif
 #ifdef __cplusplus
 #if FW_VERSION == 100
     s32 Load(s32 x, s32 n0);
@@ -2530,7 +2533,11 @@ extern M2C_UNK func_00008F6C;
 extern s32 func_0000C728;
 extern M2C_UNK func_0000E2F8;
 extern M2C_UNK func_0000E34C;
+#ifdef __cplusplus
+extern "C" void func_0000E950(s32 answer, struct SuPageCtx *ctx);
+#else
 extern M2C_UNK func_0000E950;
+#endif
 extern M2C_UNK xp_D_0001FD24;
 extern const char xp_D_0001FDAC[];
 extern const char xp_D_0001FDB8[];  /* "%s/%s/%s" */

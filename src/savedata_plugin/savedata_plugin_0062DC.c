@@ -17,7 +17,11 @@ extern "C" {
     void func_000065FC(s32);
     void func_0000E500(void *, s32);
     void func_0000DB9C(paf::PhWidget *, paf::PhTimer *, s32, void *);
+#if FW_VERSION < 150
     void func_00006688(s32, struct Obj6688 *, s32, u32);
+#else
+    void func_00006688(s32, SuPageCtx *, s32, u32);
+#endif
 }
 
 extern "C" void func_00004670(void *pg, void *o, s32 z);
@@ -226,22 +230,10 @@ extern "C" void func_00006688(s32 a0, Obj6688 *self, s32 a2, u32 code) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006688);
 
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_000080E0(SuPageCtx *, s32);
-extern "C" void func_00007510(s32 arg0, SuPageCtx *ctx) {
-    if (ctx != 0) {
-        func_00010260(ctx->unk2C);
-        func_000080E0(ctx, 0);
-    }
-}
 #endif
 
 #if FW_VERSION < 201
-/* a wide string that starts empty or from a text */
 struct WStrPl {
     Str_000020C4 s;
     WStrPl(const VAlloc &a = VAlloc()) {
@@ -269,11 +261,33 @@ static inline void OpenDialog150(SuAskDialog *dlg, paf::PhWidget *parent, const 
 static inline void OpenDialog(SuAskDialog *dlg, paf::PhWidget *parent, const WStrPl &msg, s32 kind, s32 cb, s32 a5, s32 a6, SuPageCtx *ctx) {
     func_0000D7B0((s32) dlg, (s32) parent, (s32) &msg, kind, cb, a5, a6, (s32) ctx);
 }
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006688);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_000080E0(SuPageCtx *, s32);
+extern "C" void func_00007510(s32 arg0, SuPageCtx *ctx) {
+    if (ctx != 0) {
+        func_00010260(ctx->unk2C);
+        func_000080E0(ctx, 0);
+    }
+}
+#endif
+
+#if FW_VERSION < 201
+/* a wide string that starts empty or from a text */
 
 extern "C" void func_000080E0(SuPageCtx *, s32);
 extern "C" void func_000076E0(s32, struct Obj76E0 *a1);
 extern "C" void func_00009868(s32 arg0, VWStr *arg1, s32 arg2, s32 arg3);
+#if FW_VERSION < 150
 extern "C" void func_00006A64(s32, struct Obj6A64 *, s32, u32);
+#else
+extern "C" void func_00006A64(s32, SuPageCtx *, s32, u32);
+#endif
 extern M2C_UNK D_00022200;
 
 /* answer of the copy-ask dialog (mode 1 or 2): show the progress text and start the job, or go back */
