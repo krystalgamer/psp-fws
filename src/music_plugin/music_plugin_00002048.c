@@ -1163,7 +1163,20 @@ extern "C" void func_00003168(paf::PhXmList *list, bool on) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003398);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003978);
+extern s32 D_00061358, D_00064084, D_00064088, D_0006408C;
+extern "C" void func_00003978(s32 mode) {
+    if (mode == 1) {
+        D_00061358 = 2;
+        D_00064084 = 8;
+        D_00064088 = 5;
+        D_0006408C = 0xB;
+    } else if (mode == 2) {
+        D_00061358 = 1;
+        D_00064084 = 7;
+        D_00064088 = 4;
+        D_0006408C = 0xA;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2620,15 +2633,45 @@ extern "C" void func_00004C00(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005314);
+extern const char D_0005E708_v103[];
+extern "C" void func_00005314(paf::PhWidget *w) {
+    paf::PhXmList *list = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
+    list->SetItemType(4, 0xFFFF);
+    scePaf_98A6C193(list,
+        D_00061E00->GetTexture(D_0005E708_v103),
+        D_00061E00->GetTexture(D_000020AC),
+        vec4(-27.0f, 18.0f, 0.0f, 1.0f),
+        vec4(-1.0f, -1.0f, -1.0f, -1.0f),
+        0x3C, 0x1E);
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005320);
+extern const char D_0005E708_v103[];
+extern "C" void func_00005320(paf::PhWidget *w) {
+    paf::PhXmList *list = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
+    list->SetItemType(4, 0xFFFF);
+    scePaf_98A6C193(list,
+        D_00061E00->GetTexture(D_0005E708_v103),
+        D_00061E00->GetTexture(D_000020AC),
+        vec4(-27.0f, 18.0f, 0.0f, 1.0f),
+        vec4(-1.0f, -1.0f, -1.0f, -1.0f),
+        0x3C, 0x1E);
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000054F4);
+extern const char D_0005E708_v103[];
+extern "C" void func_000054F4(paf::PhWidget *w) {
+    paf::PhXmList *list = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
+    list->SetItemType(4, 0xFFFF);
+    scePaf_98A6C193(list,
+        D_00061E00->GetTexture(D_0005E708_v103),
+        D_00061E00->GetTexture(D_000020AC),
+        vec4(-27.0f, 18.0f, 0.0f, 1.0f),
+        vec4(-1.0f, -1.0f, -1.0f, -1.0f),
+        0x3C, 0x1E);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -6732,7 +6775,46 @@ extern "C" void func_0000A9BC(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000A9BC);
+extern "C" void func_0000A9BC(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
+    switch (ev->unk8 & 0xFF) {
+    case 0x1A:
+        if (D_00061E2C != 0) {
+            D_00061E2C = 0;
+        } else {
+            const char *name = w->name;
+            if (sce_paf_private_strcmp(name, (const char *) &D_0005C474) == 0 || sce_paf_private_strcmp(name, (const char *) &D_0005AE24) == 0) {
+                func_0001C604((MusicPlayerObj *) D_00061E1C);
+                D_00064B31 = 0;
+            }
+        }
+        break;
+    case 0x52:
+    case 0x53:
+        if (D_00061E2C != 0) {
+            switch (ev->unk8 & 0xFF) {
+            case 0x52:
+                func_0001C594((MusicPlayerObj *) D_00061E1C);
+                break;
+            case 0x53:
+                func_0001C5CC((MusicPlayerObj *) D_00061E1C);
+                break;
+            }
+            D_00061E2C = 0;
+        } else {
+            switch (ev->unk8 & 0xFF) {
+            case 0x52:
+                func_0001C604((MusicPlayerObj *) D_00061E1C);
+                D_00064B31 = 0;
+                break;
+            case 0x53:
+                func_0001C604((MusicPlayerObj *) D_00061E1C);
+                D_00064B31 = 0;
+                break;
+            }
+        }
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION < 201
