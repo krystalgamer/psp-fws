@@ -780,7 +780,7 @@ public:
     s32 HandleFocusSwitchEvent(PhEvent *);
     int HandleFocusOutEvent(PhEvent *);
     int SetFocus(PhEvent *, bool);
-#if defined(PAF_INTERNAL) && FW_VERSION == 100
+#if defined(PAF_INTERNAL) && FW_VERSION <= 152
     u8 unk330[0x10];
 #endif
 };

@@ -1118,9 +1118,9 @@ paf::PhClock::PhClock(paf::PhWidget *parent) : paf::PhWidget(parent, 0) {
     this->unk360 = 1;
     new (this->f364) VStr_DC0FC();
     new (this->f370) VStr_DC0FC();
-    new (this->sr) SRender_DC0FC();
+    new (&this->sr) SRender_DC0FC();
     this->flags |= 0x590;
-    this->unk3C8 = 0;
+    this->focus = 0;
     for (s32 i = 0; i < 7; i++) {
         this->order[i] = i;
     }
@@ -1133,14 +1133,14 @@ INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf7PhClockC1EPNS_8PhWidgetE);
 
 #if FW_VERSION < 200
 paf::PhClock::~PhClock() {
-    void **p = this->digits;
+    PhSText **p = this->digits;
     for (s32 i = 9; i >= 0; i--) {
         func_000CE0A8(*p);
         p++;
     }
     func_000CE0A8(this->slashTex);
     func_000CE0A8(this->colonTex);
-    *(void **) this->sr = (void *) &D_0016EE58;
+    this->sr.vt = (void *) &D_0016EE58;
     if (this->f364 != 0) {
         u8 *e = this->f370 + 0xC;
         u8 *b = this->f364;
