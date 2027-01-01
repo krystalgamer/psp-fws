@@ -50,6 +50,8 @@ struct ObjC2B8 {
 #endif
 
 #if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041904);
+
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041910);
 #endif
 
@@ -439,6 +441,8 @@ s32 ObjC8A8::Method_C7A8(s32 a1, s32 a2, s32 a3, s32 a4, S28_C8A8 s, bool flag) 
     }
     return 2;
 }
+
+INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041904);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041910);
 
@@ -1551,6 +1555,8 @@ extern "C" s32 func_0000F4C8(PlayerHolder *holder) {
     }
     return r;
 }
+
+INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041904);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041910);
 #endif

@@ -166,12 +166,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002753C", D_00048918);
 INCLUDE_RODATA("nonmatchings/video_plugin_0002753C", D_00043AD0);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/video_plugin_0002753C", D_00043ADC);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_0002753C", D_00043B00);
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" {
 void func_00020D20(s32);
@@ -1040,7 +1034,7 @@ extern "C" const u32 D_00046908_pad[2] = { 0, 0 };
 INCLUDE_RODATA("nonmatchings/video_plugin_0002753C", D_00043B00);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 struct VidPicture;
 
 struct AvcDetail2;
@@ -1156,15 +1150,9 @@ VidPicture *MsvPlayer::Next() {
     return pic;
 }
 
-extern "C" const u32 D_00048950_pad[2] = { 0, 0 };
-
-INCLUDE_RODATA("nonmatchings/video_plugin_0002753C", D_00043B00);
-#endif
-
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_0002753C", func_0002A1D8);
-
 INCLUDE_ASM("nonmatchings/video_plugin_0002753C", func_0002A4E0);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
@@ -1191,4 +1179,10 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002753C", func_00029C38_v103);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_0002753C", func_0002A54C);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" const u32 D_00048950_pad[2] = { 0, 0 };
+
+INCLUDE_RODATA("nonmatchings/video_plugin_0002753C", D_00043B00);
 #endif
