@@ -1792,13 +1792,22 @@ public:
     s32 m58;
     Cx_00043A98 m5C;
     u8 pad44[0x4C - 0x38 - sizeof(Cx_00043A98)];
-    s32 m70;
-    u8 m74;
-    u8 pad51[0x1F];
-    s32 m88;
-    s32 m8C;
+    volatile s32 m70;           /* set while a request is being read */
+    volatile u8 m74;            /* stop request */
+    u8 pad51[3];
+    volatile s32 fd;
+    s32 curPos;                 /* the request being read */
+    s32 curLen;
+    s32 curNext;
+    s32 reqPos;                 /* the next request */
+    s32 reqLen;
+    s32 reqNext;
+    volatile s32 m88;           /* number of the last request, in the upper half */
+    volatile s32 m8C;           /* number of the request being read */
     Class_00045218();
     virtual ~Class_00045218();
+    void *GetRingBuf() { return m54; }
+    void Run43A00();
     s32 Method_3EE18();
 };
 #else
@@ -5523,7 +5532,7 @@ void func_00021E8C(Mp4StreamCtx *arg0);
 #endif
 void func_00021EB4(Mp4StreamCtx *arg0);
 void func_00021EDC(Mp4StreamCtx *arg0);
-void func_00021F04(Mp4StreamCtx *arg0);
+s32 func_00021F04(Mp4StreamCtx *arg0);
 void func_00021F2C(Mp4StreamCtx *arg0);
 void func_00021FC4(Mp4StreamCtx *arg0);
 void func_00021FEC(Mp4StreamCtx *arg0, s32 arg1);
