@@ -1905,7 +1905,7 @@ s32 sceKernelLoadExec(const char *file, LoadExecParam *param)
     setK1(k1);
     return ret;
 }
-#else
+#elif FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/loadexec", sceKernelLoadExec);
 #endif
 
@@ -1941,6 +1941,72 @@ static inline s32 runLoadExec152(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4) {
     sceKernelStartThread(thid, sizeof(args), args);
     ret = sceKernelWaitThreadEnd(thid, NULL);
     sceKernelExitThread(0);
+    return ret;
+}
+
+extern char D_00002A9C[];
+
+/* "vsh" is not accepted as a key */
+static inline void setExecKey(LoadExecOpt *opt, const char *key) {
+    const char *r = NULL;
+
+    if (key != NULL) {
+        s32 isVsh = strncmp(key, D_00002FB0, 3) == 0;
+
+        r = isVsh ? NULL : key;
+    }
+    opt->key = r;
+}
+
+s32 sceKernelLoadExec(const char *file, LoadExecParam *param)
+{
+    LoadExecOpt opt;
+    s32 ret;
+    u32 k1;
+
+    k1 = shiftK1Noreorder();
+    if (sceKernelIsIntrContext() != 0) {
+        ret = 0x80020064;
+        goto out;
+    }
+    if (!k1IsUserMode()) {
+        ret = 0x80020149;
+        goto out;
+    }
+    if (file == NULL) {
+        ret = 0x800200D3;
+        goto out;
+    }
+    if (param != NULL) {
+        if (k1IsUserMode() && (s32)((u32)param | ((u32)param + 0x10)) < 0) {
+            ret = 0x800200D3;
+            goto out;
+        }
+        if (param->key != NULL && k1IsUserMode() && (s32)param->key < 0) {
+            ret = 0x800200D3;
+            goto out;
+        }
+    }
+    opt.size = sizeof(opt);
+    opt.unk20 = 0x10000;
+    opt.unk10 = 0;
+    opt.unk14 = 0;
+    opt.path = NULL;
+    opt.unk1C = 0;
+    if (param != NULL) {
+        opt.args = param->args;
+        opt.argp = param->argp;
+        setExecKey(&opt, param->key);
+    } else {
+        opt.args = 0;
+        opt.argp = NULL;
+        opt.key = NULL;
+    }
+    if (opt.key == NULL)
+        opt.key = D_00002A9C;
+    ret = runLoadExec152(0x110, 0, (s32)file, (s32)&opt, 0);
+out:
+    setK1(k1);
     return ret;
 }
 
