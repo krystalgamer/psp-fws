@@ -2251,7 +2251,88 @@ s32 func_00007E18(s32 cmd, s32 a2) {
     return ret;
 }
 #else
-INCLUDE_ASM("nonmatchings/umdman_spk", func_00007E18);
+s32 func_00007E18(s32 cmd, s32 a2) {
+    u32 unk;
+    u32 outBits;
+    u32 timeout;
+    u32 stat;
+    s32 timer;
+    s32 ret = 0;
+    u32 cnt;
+
+    func_00005F0C(&unk);
+    switch (cmd) {
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 9:
+    case 12:
+        timeout = 3000000;
+        ret = sceKernelWaitEventFlag(D_00012C00, 0x430, 1, &outBits, &timeout);
+        if (ret != 0) {
+            return 0x10B1;
+        }
+        goto check_stat;
+    case 8:
+    case 10:
+        if (cmd != 8) {
+            cnt = *(volatile u32 *)0xBDF00090;
+            if (cnt >= 0x2000) {
+                if (cnt <= 0xFFFF) {
+                    timer = func_0000C174(60000000);
+                } else if (cnt <= 0x1FFFF) {
+                    timer = func_0000C174(90000000);
+                } else if (cnt <= 0x3FFFF) {
+                    timer = func_0000C174(120000000);
+                } else if (cnt <= 0x7FFFF) {
+                    timer = func_0000C174(150000000);
+                } else {
+                    timer = func_0000C174(180000000);
+                }
+            } else {
+                timer = func_0000C174(30000000);
+            }
+        } else {
+            timer = func_0000C174(30000000);
+        }
+    retry:
+        timeout = 1000000;
+        if (func_0000A920() == 1) {
+            goto timed_out;
+        }
+        ret = sceKernelWaitEventFlag(D_00012C00, 0x430, 1, &outBits, &timeout);
+        if (!(outBits & 0x420)) {
+            if (ret != 0) {
+                if (ret == (s32)0x800201A8 && (*(volatile u8 *)0xBD70000E & 1)) {
+                    func_0000C118(timer);
+                    return 0x100F;
+                }
+                goto retry;
+            }
+            func_0000C118(timer);
+        } else {
+            func_0000C118(timer);
+            return 0x1020;
+        }
+    check_stat:
+        ret = func_000087C4(&stat);
+        if (stat != 0) {
+            return ret;
+        }
+        break;
+    case 1:
+        sceKernelWaitEventFlag(D_00012C00, 0x430, 1, &outBits, NULL);
+        ret = func_000087C4(&stat);
+        break;
+    }
+    return ret;
+timed_out:
+    func_00005E08();
+    return 0x8001006E;
+}
 #endif
 
 s32 func_000081EC(void *buf) {
