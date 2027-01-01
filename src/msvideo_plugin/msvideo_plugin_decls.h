@@ -469,15 +469,25 @@ public:
 
 class MsvQueOwner_32F68 {
 public:
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual s32 v20(s32 *, s32 *);
     s32 Post_000285D4(s32 a1);
     s32 Post_00032F9C(s32 a1, s32 a2, s32 a3);
     s32 Post_00032FEC(s32 a1);
+    s32 Post_00033030();
     s32 Post_00033090();
     s32 Post_000330CC(s32 a1, s32 a2);
     s32 Post_00033114(s32 a1);
     s32 Post_000339D8(s32 a1, s32 a2);
     s32 Post_00033A10(s32 a1);
-    u8 unk0[0x68];
+    u8 unk4[0x64];
     CMsgQue que;
 #if FW_VERSION >= 150
     u8 unk8C[0x2A4 - 0x8C];
@@ -10325,6 +10335,35 @@ struct Obj134E8 { u8 pad00[0x44]; s32 m44; u8 pad48[0x7A0 - 0x48]; Dev134E8 *dev
     Listener134E8 *listener; u8 pad9B4[0xA20 - 0x9B4]; Class_000493E0 ev; bool bA28; s32 wA2C; };
 extern "C" s32 func_0001452C(Obj134E8 *, s32);
 extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
+#endif
+
+#if FW_VERSION < 201 && defined(__cplusplus)
+/* a page of the page registry (func_0000E98C and the functions after it) */
+struct PageItemEFE4 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3(); /* +0x0C */
+    virtual void v4(); /* +0x10 */
+    virtual void v5();
+    virtual void v6(); /* +0x18 */
+    virtual void v7();
+    virtual void v8();
+    virtual s32 v9(); /* +0x24 */
+    virtual void v10(); /* +0x28 */
+    u8 pad4[0xC];
+    u8 unk10;
+    u8 pad11[3];
+    u8 *unk14;
+    u8 m18;
+    u8 pad19[3];
+    s32 layer;
+    u8 IsVisible() {
+        if (!unk10) return 0;
+        return unk14 ? unk14[0x1FE] : unk10;
+    }
+    PageItemEFE4 *Method_EFE4();
+};
 #endif
 
 #endif

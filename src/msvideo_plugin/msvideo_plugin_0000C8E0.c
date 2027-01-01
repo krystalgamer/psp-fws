@@ -890,32 +890,6 @@ static inline void stopSubC9E8(MsvPageCtl *sub) {
     }
 }
 
-struct PageItemEFE4 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3(); /* +0x0C */
-    virtual void v4(); /* +0x10 */
-    virtual void v5();
-    virtual void v6(); /* +0x18 */
-    virtual void v7();
-    virtual void v8();
-    virtual s32 v9(); /* +0x24 */
-    virtual void v10(); /* +0x28 */
-    u8 pad4[0xC];
-    u8 unk10;
-    u8 pad11[3];
-    u8 *unk14;
-    u8 m18;
-    u8 pad19[3];
-    s32 layer;
-    u8 IsVisible() {
-        if (!unk10) return 0;
-        return unk14 ? unk14[0x1FE] : unk10;
-    }
-    PageItemEFE4 *Method_EFE4();
-};
-
 struct PageAC7C : public PageItemEFE4 {
     void Close() {
         if (this->unk10 && this->v9() != 0) {
@@ -1235,12 +1209,6 @@ Class_00062748::Class_00062748(s32 b, s32 c) : Class_00062640(b, (s32)&D_0006267
 Class_00062138::~Class_00062138() {
     D_000663F8 = NULL;
 }
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_0000C8E0", D_00062600);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_0000C8E0", D_00062608);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_0000C8E0", D_00062640);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0000C8E0", D_00062670);
 #endif
