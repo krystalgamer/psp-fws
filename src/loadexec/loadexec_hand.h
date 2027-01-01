@@ -24,7 +24,7 @@ extern u8 D_00002FD4[];
 
 typedef struct {
     char *path;
-    u32 buf;
+    void *buf;
     s32 size;
 } LoadExecFile;
 
