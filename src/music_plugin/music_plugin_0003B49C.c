@@ -3102,7 +3102,28 @@ extern "C" u16 *func_00042330(UrlName3C3BC *path) {
     return path->name;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0004238C);
+/* the file name part of an url: behind the drive's ':' and the last '/' (NULL: none) */
+extern "C" u16 *func_0004238C(UrlName3C3BC *path, u16 *url) {
+    if (url == NULL) {
+        return NULL;
+    }
+    u16 *s = url;
+    u16 *p = func_00042590(s, ':');
+    if (p != NULL) {
+        s = p + 1;
+        if (*s == 0) {
+            return NULL;
+        }
+    }
+    p = func_00042590(s, '/');
+    if (p != NULL) {
+        s = p + 1;
+        if (*s == 0) {
+            return NULL;
+        }
+    }
+    return s;
+}
 
 extern "C" u16 *func_00042330(UrlName3C3BC *path);
 extern "C" u16 *func_00042590(u16 *str, u16 c);
@@ -3519,7 +3540,28 @@ extern "C" u16 *func_00042330(UrlName3C3BC *path) {
     return path->name;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0004238C);
+/* the file name part of an url: behind the drive's ':' and the last '/' (NULL: none) */
+extern "C" u16 *func_0004238C(UrlName3C3BC *path, u16 *url) {
+    if (url == NULL) {
+        return NULL;
+    }
+    u16 *s = url;
+    u16 *p = func_00042590(s, ':');
+    if (p != NULL) {
+        s = p + 1;
+        if (*s == 0) {
+            return NULL;
+        }
+    }
+    p = func_00042590(s, '/');
+    if (p != NULL) {
+        s = p + 1;
+        if (*s == 0) {
+            return NULL;
+        }
+    }
+    return s;
+}
 
 extern "C" u16 *func_00042330(UrlName3C3BC *path);
 extern "C" u16 *func_00042590(u16 *str, u16 c);

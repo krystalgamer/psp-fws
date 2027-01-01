@@ -272,6 +272,7 @@ extern "C++" {
 namespace vsh {
     int BusyIcon_Inc();
     int BusyIcon_Dec();
+    int Infobar_IsOpened();
     void Infobar_Close();
     void Infobar_Close(bool);
     int ShowButtonNavigation_Back(bool);
@@ -310,13 +311,14 @@ public:
     void IconSize(int, vec4 const &, float, float);
     void ItemScale(int, vec4 const &, float, float);
     void PlayerStart(float);
+    void PlayerStart(float, float, vec4 const &);
     void PlayerEnd(float);
     int Redraw(int);
     void ReleaseLabel(int, int);
     void SelectIn(float, float, float);
     void SetFocusItemAlpha(float, float, float);
     void SetInfoImageAlpha(float, float, float);
-    void SetItemNum(int);
+    int SetItemNum(int);
     void SetItemType(int, int);
     void SetLabelAlpha(float, float, float);
     void SetOtherItemAlpha(float, float, float);
@@ -5846,7 +5848,7 @@ void func_000011A0(void);
 M2C_UNK func_000011C4(M2C_UNK, M2C_UNK);
 void func_00001250(void);
 void func_00001270(void);
-void func_000012F0(void *arg0, const u16 *arg1);
+void *func_000012F0(void *arg0, const u16 *arg1);
 #if FW_VERSION < 201 && defined(__cplusplus)
 void func_00003600(paf::PhXmList *arg0);
 #endif
