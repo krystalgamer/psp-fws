@@ -6,188 +6,11 @@
 #include "likely.h"
 #include "savedata_plugin_decls.h"
 
-#if FW_VERSION < 201
-namespace vsh {
-void FormatFileSizeString(wchar_t *buf, int size, unsigned int bytes);
-}
-extern char D_00020A64[];
-extern const char D_00020AB0[];
-struct SdPage5358 { const char *name; s32 len; s32 cap; };
-struct SdStack5358 { u8 pad0[0x20]; SdPage5358 *items; s32 count; };
-
-/* show the free space text, but only while the page on top is the list page */
-#endif
-
-#if FW_VERSION < 201
-extern "C" void func_00005358(paf::PhWidget *w, SuPageCtx *o, s32 size);
-
-extern "C" void func_000052DC(paf::PhWidget *w, s32 a, s32 b, SuPageCtx *obj) {
-    SuListPage *l = obj->pageMgr;
-    SdPreviewLoader *x = l->unk50;
-    if (obj->unk51 != 0) {
-        w->KillTimerCB(0xCB);
-        return;
-    }
-    if (func_0000CA3C((SuStateObj *)(x)) == 0) {
-        return;
-    }
-    func_00005358(w, obj, x->unk18);
-    w->KillTimerCB(0xCB);
-}
-#endif
-
-#if FW_VERSION == 100
-extern "C" void func_00005358(paf::PhWidget *w, SuPageCtx *o, s32 size) {
-    u16 text[0x100];
-    if (o == 0) {
-        return;
-    }
-    SdStack5358 *st = (SdStack5358 *)o->host;
-    s32 last = st->count - 1;
-    s32 off = last * sizeof(SdPage5358);
-    const char *top = ((SdPage5358 *) ((u8 *) st->items + off))->name;
-    if (top != 0 && sce_paf_private_strcmp(top, D_00020AB0) != 0) {
-        return;
-    }
-    if (o->unk51 != 0) {
-        w->KillTimerCB(0xCB);
-        return;
-    }
-    vsh::FormatFileSizeString((wchar_t *) text, 0x100, size);
-    paf::PhWidget *c = (paf::PhWidget *) w->FindChild(D_00020A64, 0);
-    {
-        struct { Str_000020C4 s; s32 pad[6]; } sp;
-        sp.s.buf = (u16 *) &PRX_ZERO;
-        sp.s.len = 0;
-        sp.s.Assign((const u16 *) text);
-        c->vfuncB0(&sp, 0x500C9);
-    }
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00005358);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021DF0);
-#endif
-
-#if FW_VERSION < 201
-extern char D_00020A64[];
-extern "C" void func_000054FC(paf::PhWidget *w, SuPageCtx *o, u8 flag);
-#endif
-
-#if FW_VERSION < 150
-extern "C" void func_00005464(paf::PhWidget *w, s32 a, s32 b, SuPageCtx *o) {
-    paf::PhWidget *c;
-    if (o == 0) {
-        w->KillTimerCB(0xD2);
-        return;
-    }
-    if (o->unk51 != 0) {
-        w->KillTimerCB(0xD2);
-        return;
-    }
-    c = w->FindChild(D_00020A64, 0);
-    if (c == 0) {
-        w->KillTimerCB(0xD2);
-        return;
-    }
-    if ((c->unk10 >> 12) & 1) return;
-    func_000054FC(w, o, 1);
-    w->KillTimerCB(0xD2);
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00005464);
-#endif
-
-#if FW_VERSION == 100
-extern "C" void func_000054FC(paf::PhWidget *w, SuPageCtx *o, u8 flag) {
-    paf::PhWidget *c;
-    if (o == 0) return;
-    if (o->unk51 != 0) {
-        w->KillTimerCB(0xD2);
-        return;
-    }
-    c = (paf::PhWidget *) w->FindChild(D_00020A64, 0);
-    if (c == 0) {
-        w->KillTimerCB(0xD2);
-        return;
-    }
-    if (flag != 0) {
-        c->ShowFade(200.0f, 1, 0);
-    } else {
-        c->HideFade(200.0f, 1, 0);
-    }
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000054FC);
-#endif
-
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00020AF8);
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 sce_paf_private_swprintf(void *, s32, const void *, ...);
-#endif
-
-namespace paf {
-Str_000020C4 FormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4,
-                          const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9);
-}
-
-#if FW_VERSION < 201
-extern "C" void func_00006080(s32 arg0, VWStr *arg1, s32 arg2) {
-    u16 sp10[8];
-    sce_paf_private_swprintf(sp10, 5, D_00021DF0, arg2);
-    Str_000020C4 s = paf::FormatString((const wchar_t *) arg0, (const wchar_t *) sp10, 0, 0, 0, 0, 0, 0, 0, 0);
-    *arg1 = *(VWStr *) &s;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0000D7B0(SpDlg103 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    ((SuStateObj *)arg0)->unk18 = arg4;
-    ((SpPageFlags *)arg0)->unk1C = 0;
-    func_0000E840((SuStateObj *)arg0, arg1, arg2, arg3, (s32) &func_0000E950, arg5, arg6, arg7);
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-void func_00005630(s32 *arg0, s32 *arg1) {
-    *arg0 = *arg1;
-    func_00002144(arg0);
-}
-#endif
-
-#if FW_VERSION == 100
-template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const SurfaceRCPtr &o) : ptr(o.ptr) {
-    AddRef();
-}
-#endif
-
-#if FW_VERSION < 201
-VWStr &VWStr::operator=(const VWStr &o) {
-    if (this->buf != (u16 *) &PRX_ZERO) {
-        sce_paf_private_free2(this->buf);
-    }
-    if (o.len == 0) {
-        this->buf = (u16 *) &PRX_ZERO;
-        this->len = 0;
-    } else {
-        this->buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
-        this->len = o.len;
-        sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(u16));
-    }
-    return *this;
-}
-
 static inline s32 junk() {
     s32 x;
     return x;
@@ -236,8 +59,6 @@ extern "C" void func_00005854(s32 a, u32 code, s32 *out) {
     }
     *out = 2;
 }
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021DF0);
 #endif
 
 #if FW_VERSION < 201
@@ -589,7 +410,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000222D8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000062B8(void) {
+void func_000062B8(void *arg0, void *arg1, SuPageCtx *arg2) {
 
 }
 #endif

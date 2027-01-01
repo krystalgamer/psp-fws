@@ -5631,7 +5631,7 @@ void Obj11F1C::Method_11F1C() {
     Obj11F1C *self = this;
     BtnTbl11F1C tbl = D_000424E4;
     self->m24 = (void *)D_00045A78;
-    self->m28 = D_00045B84;
+    self->m28 = (s32)D_00045B84;
     self->m2C = ((s32 (*)(void))func_00010DB8)();
     self->m14->SetCallBack(0x10001, (PhCb11F1C)func_000126E4, self);
     self->m14->SetCallBack(0x10002, (PhCb11F1C)func_000128B0, self);

@@ -51,8 +51,14 @@ INCLUDE_ASM("nonmatchings/savedata_utility_016E94", func_000117A8);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_utility_016E94", func_00010870);
-
+extern "C" s32 func_00010870(Class_00025348 *o) {
+    for (VList::iterator it = o->list.begin(); it != o->list.end(); it++) {
+        if (func_0000BA10((SuStateObj *) *it) == 0 && ((SuStateObj *) *it)->unk08 != 1) {
+            return 0;
+        }
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 250

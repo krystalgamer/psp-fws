@@ -19,7 +19,8 @@ for those versions (FW numbers, ranges inclusive):
                                              (--cst prints fix_old_gas.py's --no-merge for them)
 
 Without either compiler header, a module binary whose .comment names a single
-psp-gcc release we have a cc1 for (KNOWN) uses that cc1.
+psp-gcc release we have a cc1 for (KNOWN) uses that cc1; the 1.51/1.52 modules
+of mostly 1.8.0 and some 1.5.1 objects use 1.8.3.
 """
 import re
 import sys
@@ -45,11 +46,12 @@ ROOT = Path(__file__).resolve().parent.parent
 # psp-gcc release named in a binary's .comment -> cc1 we have for it
 KNOWN = {"1.3.1": "1.3.1", "1.5.1": "1.5.1", "1.5.1.internal": "1.5.1",
          "1.6.1": "1.6.1", "1.6.1.internal": "1.6.1",
-         # psp-gcc 1.8.x generates 1.7.1's code (psp-compiler-ground FINDINGS; 1.8.4 checked
-         # against every 1.51/1.52 C file built with 1.7.1: identical)
-         "1.7.1": "1.7.1", "1.7.1.internal": "1.7.1", "1.8.0": "1.7.1", "1.8.0.internal": "1.7.1",
-         "1.8.1.internal": "1.7.1", "1.8.2.internal": "1.7.1", "1.8.3": "1.7.1",
-         "1.8.3.internal": "1.7.1", "1.8.4": "1.7.1", "1.8.4.internal": "1.7.1",
+         "1.7.1": "1.7.1", "1.7.1.internal": "1.7.1",
+         # psp-gcc 1.8.x: 1.7.1's code except for 32 more allocatable registers (the VFPU's), which raise
+         # loop.c's limit for moving invariants out of a loop.  cc1-1.8.3 is psp-compiler-ground 524ed40's
+         # gcc1.8.3_src; there is no 1.8.0 source, and its 1.8.4 tree generates the same code.
+         "1.8.0": "1.8.3", "1.8.0.internal": "1.8.3", "1.8.1.internal": "1.8.3", "1.8.2.internal": "1.8.3",
+         "1.8.3": "1.8.3", "1.8.3.internal": "1.8.3", "1.8.4": "1.8.3", "1.8.4.internal": "1.8.3",
          # psp-gcc 1.9.2 = gcc 3.3.6 (built from psp-compiler-ground gcc1.9.2_src); 1.10.x-1.12.x
          # generate the same code (2.80-3.52 kernel modules verified; -mext comes from the cflags)
          "1.9.2": "1.9.2", "1.9.2.internal": "1.9.2",
@@ -64,7 +66,13 @@ def from_comment(mod, ver):
     prx = ROOT / "tmp/baserom" / str(ver) / f"{mod}.prx"
     if not mod or not prx.exists():
         return None
-    rel = set(re.findall(rb"\+allegrex-[\d.]+-psp-(\d+(?:\.\d+)*(?:\.internal)?)", prx.read_bytes()))
+    objs = re.findall(rb"\+allegrex-[\d.]+-psp-(\d+(?:\.\d+)*(?:\.internal)?)", prx.read_bytes())
+    rel = set(objs)
+    # 1.51/1.52 VSH plugins: 1.8.0 objects plus a few 1.5.1 ones from the prebuilt libraries (crt, libc);
+    # library units name their compiler themselves
+    old = sum(r.startswith(b"1.5.1") for r in objs)
+    if str(ver) in ("151", "152") and old * 2 < len(objs) and all(r.startswith((b"1.5.1", b"1.8.0")) for r in rel):
+        return "1.8.3"
     cc = {KNOWN.get(r.decode()) for r in rel}
     return cc.pop() if len(cc) == 1 and None not in cc else None
 

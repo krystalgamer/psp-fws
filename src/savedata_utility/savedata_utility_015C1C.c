@@ -26,12 +26,21 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_000252A0);
 INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_000252A8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_00010360);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000F118);
+#if FW_VERSION >= 102 && FW_VERSION < 250
+s32 func_0000E72C(SuStateObj *arg0) {
+    s32 r;
+    if (arg0->unk08 == 0) {
+        return -1;
+    }
+    if (MsInserted() == 0) {
+        return 0x80101001;
+    }
+    r = func_000130FC(arg0->unk04);
+    if (r != 0) {
+        return r;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -86,14 +95,10 @@ void Class_000252B8::Print() {
 /* 2.50-2.60: the class is built -O2 but this splat TU is -Os (the real TU starts at the
    C2 ctor), so it stays asm/m2c there */
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 250
 void Class_000252B8::Print() {
     sce_paf_private_printf("CFileSd\n");
 }
-#endif
-
-#if FW_VERSION == 201
-INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_000252B85PrintEv);
 #endif
 
 #if FW_VERSION < 282
@@ -122,12 +127,13 @@ INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", _ZN14Class_0001FC80D0Ev);
 INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_0001FBD0);
 #endif
 
-#if FW_VERSION != 271
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 250
 /* offset-to-top and RTTI words of the Class_000252B8 vtable */
+
 INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_000252AC);
 #endif
 
+#if FW_VERSION != 271
 INCLUDE_RODATA("nonmatchings/savedata_utility_015C1C", D_000252B8);
 #endif
 
@@ -189,7 +195,7 @@ s32 SdPreviewLoader::LoadEntries2(SuTable10 * t) {
     void *w;
 
     func_00015834((SdSaveEntry *) item);
-    name = (VStr *) ((u8 *) item + 4);
+    name = (VStr *) &((SdSaveEntry *) item)->name;
     name->Assign((const char *) func_000098BC(t, curIndex));
     func_0000B978((SuStateObj *)(this), 2);
     w = owner->jobMgr;
@@ -245,7 +251,32 @@ s32 func_0000EBF4(Class_0001FC80 *obj, s32 job) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000EBF4);
+s32 func_0000EBF4(Class_0001FC80 *obj, s32 job) {
+    s32 r;
+    if (obj == 0) {
+        return -1;
+    }
+    if (Job_isCanceled(job) != 0) {
+        return -2;
+    }
+    func_0000B978((SuStateObj *)(obj), 4);
+    if (obj->unk1C == 0) {
+        return -1;
+    }
+    r = obj->unk1C->vC();
+    if (r != 0) {
+        return r;
+    }
+    if (func_000159B8((SdSaveEntry *)obj->unk1C) != 0) {
+    if (func_0000C868(obj->owner, &obj->tex, (void *)obj->unk1C->unkA20, obj->unk1C->unkA28, 0) == 0) {
+        obj->tex = 0;
+    }
+    func_0000E618((SdSaveParam *)(obj->unk1C));
+    } else {
+        obj->tex = 0;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -279,7 +310,38 @@ bad:
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_015C1C", func_0000ECD0);
+extern "C" void func_0000ECD0(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
+    paf::PhXmList *w;
+    s32 lo, hi, idx;
+    void (*cb)(void *, void *);
+    if (loader == 0) return;
+    func_00012714((struct SdMgr12714 *)loader->owner->jobMgr, a2, 3);
+    if (loader->owner->unk51 != 0) {
+        loader->nextIndex = -1;
+        goto bad;
+    }
+    if (loader->nextIndex != -1) goto bad;
+    if (a0 != 0) goto bad;
+    if (a3 == 0) {
+        func_0000B978((SuStateObj *)(loader), 8);
+    } else if (a3 != -2) {
+        func_0000B978((SuStateObj *)(loader), 0x10);
+    } else {
+        goto bad;
+    }
+    if (loader->cb28 == 0) return;
+    cb = loader->cb28;
+    w = loader->owner->list;
+    idx = loader->curIndex;
+    hi = w->curIndex;
+    lo = w->unk338;
+    if (idx < hi - lo) return;
+    if (hi + (w->unk334 - lo) - 1 < idx) return;
+    cb(loader->owner, loader);
+    return;
+bad:
+    func_0000B978((SuStateObj *) loader, 0x10);
+}
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282

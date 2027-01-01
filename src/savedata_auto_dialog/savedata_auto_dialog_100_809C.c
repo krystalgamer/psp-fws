@@ -49,6 +49,7 @@ void func_0000809C(s32 a0, SuPageCtx *arg1) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00009404(s32 a, s32 b, s32 c, SuPageCtx *o);
+
 extern "C" void func_0000809C(s32 a0, SuPageCtx *arg1) {
     void **o;
     s32 page;
@@ -150,9 +151,6 @@ extern "C" void func_0000817C(struct Sd817C *o) {
     o->unk58 = 4;
     ((SuPageCtx *)o)->unk102_60 = 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_00008D84);
 
@@ -747,14 +745,14 @@ s32 func_00008D54(u8 *arg0, paf::PhWidget *arg1, s32 a2) {
             s32 r = ((s32 (*)(void))arg2->fn5C)();
             ev.unkC = r;
             ev.unk10 = r;
-            func_00008FC8(arg1, &ev, arg0);
+            func_00008FC8(arg1, &ev, (Ctx_8FC8 *) arg0);
         }
         if (arg0[0x1D] & 2) {
             ev.type = (ev.type & 0xFFFF0000) | 0x400;
             s32 r = ((s32 (*)(void))arg2->fn58)();
             ev.unkC = r;
             ev.unk10 = r;
-            func_00008FC8(arg1, &ev, arg0);
+            func_00008FC8(arg1, &ev, (Ctx_8FC8 *) arg0);
         }
     }
     return 0;
@@ -851,7 +849,9 @@ s32 func_00008F64(SuStateObj *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_00009C2C);
+extern "C" bool func_00009C2C(void) {
+    return MsInserted() != 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -889,8 +889,7 @@ extern "C" s32 func_000141C8(void);
 #endif
 
 #if FW_VERSION < 103
-void func_00008FC8(paf::PhWidget *, paf::PhEvent *evt, void *userData) {
-    Ctx_8FC8 *ctx = (Ctx_8FC8 *)userData;
+void func_00008FC8(paf::PhWidget *, paf::PhEvent *evt, Ctx_8FC8 *ctx) {
     u16 type = evt->type;
     if (ctx == 0) return;
     if (type != 0x401) return;
@@ -937,7 +936,53 @@ void func_00008FC8(paf::PhWidget *, paf::PhEvent *evt, void *userData) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_00008FC8);
+extern "C" void func_00008FC8(paf::PhWidget *, paf::PhEvent *evt, Ctx_8FC8 *ctx) {
+    u16 type = evt->type;
+    if (ctx == 0) return;
+    if (type != 0x401) return;
+    if ((ctx->b1D & 1) == 0) return;
+    switch (evt->unkC) {
+        case 0:
+            ctx->f8->b51 = true;
+            if (evt->unk10 == 2) {
+                ctx->b4 = false;
+                func_0000A59C((SuStateObj *)(ctx->f8->f14), 0x80101003);
+            } else {
+                func_0000A59C((SuStateObj *)(ctx->f8->f14), 0x80101001);
+            }
+            break;
+        case 1:
+            break;
+        case 3:
+            func_0000A59C((SuStateObj *)(ctx->f8->f14), 0x8010100C);
+            break;
+        case 2: {
+            ctx->b4 = true;
+            if (func_00014714(&ctx->fC, &ctx->f18, &ctx->f10, &ctx->f14) < 0) return;
+            ctx->b1C = 0;
+            s32 r = func_00014148();
+            if (r == 1) {
+                ctx->b1C |= 1;
+            } else if (r < 0) {
+                return;
+            }
+            r = func_00014224();
+            if (r == 1) {
+                ctx->b1C |= 2;
+            } else if (r < 0) {
+                return;
+            }
+            r = func_000141C8();
+            if (r == 1) {
+                ctx->b1C |= 4;
+            } else if (r < 0) {
+                return;
+            }
+            func_0000A59C((SuStateObj *)(ctx->f8->f14), 0x80101004);
+            break;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1280,8 +1325,88 @@ s32 func_00009784(Obj_9784 *obj, const char *dir, const char (*names)[0x14]) {
 }
 #endif
 
+#if FW_VERSION == 103
+extern "C" s32 func_00014EB0(SuEntry34 *out, s32 max, s32 first, s32 (*isCanceled)(s32), s32 job);
+#endif
+
+#if FW_VERSION == 102
+extern "C" s32 func_00014EB0(SuEntry34 *out, s32 max, s32 first, s32 (*isCanceled)(s32), s32 job);
+#endif
+
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_00009784);
+extern "C" s32 func_00009784(Obj_9784 *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job) {
+    s32 count = 0;
+    s32 i;
+    for (i = 0; i < 0x400; i++) {
+        if (names[i][0] == 0) break;
+        count++;
+    }
+    DirEnt_9784 *dirBuf = new DirEnt_9784[0x800];
+    if (dirBuf == 0) return -0x64;
+    s32 r = func_00014EB0((SuEntry34 *)dirBuf, 0x800, 0, isCanceled, job);
+    if (r < 0) {
+        if (r == 0x80010002) {
+            r = 0;
+        } else {
+            delete[] dirBuf;
+            return r;
+        }
+    }
+    s32 nDir = r;
+    obj->fC = new DirEnt_9784[count];
+    if (obj->fC == 0) {
+        if (dirBuf != 0) delete[] dirBuf;
+        return -0x64;
+    }
+    obj->f14 = new bool[count];
+    if (obj->f14 == 0) {
+        if (dirBuf != 0) delete[] dirBuf;
+        if (obj->fC != 0) delete[] obj->fC;
+        obj->fC = 0;
+        return -0x64;
+    }
+#if FW_VERSION >= 150
+    obj->unk150_0C = 0;
+#endif
+    for (i = 0; i < count; i++) {
+        char full[0x20];
+        r = func_000147F4((s32)dir, (s32)names[i], (s32)full, 0x20);
+        if (r < 0) {
+            if (dirBuf != 0) delete[] dirBuf;
+            return r;
+        }
+        s32 j;
+        for (j = 0; j < nDir; j++) {
+            if (dirBuf[j].name[0] == full[0]) {
+#if FW_VERSION >= 150
+                if (sce_paf_private_strncmp(dirBuf[j].name, full, sce_paf_private_strlen((s32)dirBuf[j].name)) == 0) {
+#else
+                if (sce_paf_private_strncmp(dirBuf[j].name, full, sce_paf_private_strlen((s32)full)) == 0) {
+#endif
+                    break;
+                }
+            }
+        }
+        if (j == nDir) {
+            obj->f14[i] = false;
+#if FW_VERSION >= 150
+            obj->unk150_0C++;    /* names without a directory */
+#endif
+            sce_paf_private_memset(obj->fC[i].info, 0, 0x10);
+            obj->fC[i].origName = names[i];
+            sce_paf_private_memcpy(&obj->fC[i], full, 0x20);
+        } else {
+            obj->f14[i] = true;
+            sce_paf_private_memcpy(&obj->fC[i], &dirBuf[j], sizeof(DirEnt_9784));
+            obj->fC[i].origName = names[i];
+        }
+    }
+    if (dirBuf != 0) delete[] dirBuf;
+    obj->f8 = count;
+    obj->f10 = obj->fC;
+    obj->b5 = true;
+    return count;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1362,7 +1487,53 @@ s32 func_00009A68(Obj_9A68 *obj, const char *dir, const char (*names)[0x14]) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_00009A68);
+extern "C" s32 func_00009A68(Obj_9A68 *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job) {
+    s32 count = 0;
+    s32 matched;
+    s32 i;
+    for (i = 0; i < 0x400; i++) {
+        if (names[i][0] == 0) break;
+        count++;
+    }
+    DirEnt_9A68 *dirBuf = new DirEnt_9A68[0x800];
+    if (dirBuf == 0) return -0x64;
+    s32 r = func_00014EB0((SuEntry34 *)dirBuf, 0x800, 0, isCanceled, job);
+    if (r < 0) {
+        delete[] dirBuf;
+        return r;
+    }
+    s32 nDir = r;
+    obj->fC = new DirEnt_9A68[count];
+    if (obj->fC == 0) {
+        delete[] dirBuf;
+        return -0x64;
+    }
+    matched = 0;
+    for (i = 0; i < count; i++) {
+        char full[0x20];
+        r = func_000147F4((s32)dir, (s32)names[i], (s32)full, 0x20);
+        if (r < 0) {
+            if (dirBuf != 0) delete[] dirBuf;
+            return r;
+        }
+        for (s32 j = 0; j < nDir; j++) {
+            if (dirBuf[j].name[0] == full[0]) {
+                s32 len1 = sce_paf_private_strlen((s32)dirBuf[j].name);
+                s32 len2 = sce_paf_private_strlen((s32)full);
+                if (len1 == len2 && sce_paf_private_strncmp(dirBuf[j].name, full, len1) == 0) {
+                    sce_paf_private_memcpy(&obj->fC[matched], &dirBuf[j], sizeof(DirEnt_9A68));
+                    obj->fC[matched].origName = names[i];
+                    matched++;
+                }
+            }
+        }
+    }
+    if (dirBuf != 0) delete[] dirBuf;
+    obj->b5 = true;
+    obj->f10 = obj->fC;
+    obj->f8 = matched;
+    return matched;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -2057,32 +2228,9 @@ extern "C" void func_0000AF2C(s32 a, struct SuAB4C *p, s32 b, s32 flag) {
 
 #if FW_VERSION == 103
 extern "C" void InputDevice_PspPad_Unlock(void);
-
-extern "C" void func_0000AF2C(s32 a, struct SuAB4C *p, s32 b, s32 flag) {
-    if (p) {
-        SuAB4CVec *v = &p->vec;
-        if (flag == 0) {
-            s32 n = v->count - 1;
-            if (n >= 0) {
-                SuAB4CEnt *e = &v->data[n];
-                if (e->fn) {
-                    e->fn(e->a, e->b);
-                }
-                func_0000B7A8((SuStateObj *)(v));
-                p->unk38 = 0;
-            }
-        }
-        InputDevice_PspPad_Unlock();
-        SuPageCtx *ctx = (SuPageCtx *)p->unk4;
-        ctx->unk51 = 0;
-        if (ctx->unk102_54 != 0) {
-            ((void (*)(SuPageCtx *))ctx->vptr->fn10)(ctx);
-        }
-    }
-}
 #endif
 
-#if FW_VERSION == 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_0000AF2C(s32 a, struct SuAB4C *p, s32 b, s32 flag) {
     if (p) {
         SuAB4CVec *v = &p->vec;

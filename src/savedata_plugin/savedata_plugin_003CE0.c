@@ -1,5 +1,10 @@
-/* cflags: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
+/* cst: unmerged */
+/* cst4[102]: first */
+/* cst4[103]: first */
+/* cst4[150]: first */
+/* cst4[152]: first */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "likely.h"
@@ -26,15 +31,6 @@ template <> void paf::MiconRCPtr<Mp_00005B94>::AddRef();
 template <> paf::MiconRCPtr<Mp_00005B94>::MiconRCPtr(Mp_00005B94 *p);
 
 /* up to func_00003E68 these are still functions of savedata_plugin_002D00's object (emitted after its static initialiser) */
-#if FW_VERSION == 102
-/* alignment and header words of the next vtable */
-INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00021034_v102);
-#endif
-
-#if FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00021DD0);
-#endif
-
 #if FW_VERSION < 201
 extern "C" s32 sceVshCommonGui_566AA22F(s32 gui, paf::SurfaceRCPtr<paf::Surface> *tex, s32 n);
 
@@ -320,13 +316,11 @@ struct Obj4158 {
 };
 
 extern char D_00020A40[];
-extern const float D_00020AC4;
-extern const float D_00020AC8;
-extern const float D_00020ACC;
 #endif
 
 #if FW_VERSION == 100
 extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o) {
+    const float time = 200.0f;
     if (o == 0) {
         return 0;
     }
@@ -367,7 +361,7 @@ extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o) {
         if (likely(o->f20->f58 != 0)) {
             func_000040D0((SuStateObj *)o->f20->f58);
         }
-        o->list38->SetLabelAlpha(D_00020AC8, D_00020AC4, 0.0f);
+        o->list38->SetLabelAlpha(1.0f, time, 0.0f);
         XmListVt4158 *lw = (XmListVt4158 *)o->list38;
         lw->SetTexV(SurfRC4158(0), (item->idx10 << 16) | 0xA);
         return 1;
@@ -398,7 +392,7 @@ extern "C" s32 func_00004158(paf::PhWidget *w, struct Obj4158 *o) {
     }
     s32 idx58 = s58->idx10;
     if (idx58 == o->list38->GetFocus()) {
-        w->SetInterval(0xC8, D_00020ACC, func_0000459C, o);
+        w->SetInterval(0xC8, 16.0f, func_0000459C, o);
         return 1;
     }
     return 0;
@@ -462,12 +456,6 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00020AB0);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00021DF0);
 
-INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00020AC4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00020AC8);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00020ACC);
-
 static inline bool rc_ok_4670(const paf::SurfaceRCPtr<paf::Surface> &t) { return t.ptr != NULL; }
 extern char D_00020A40[];
 extern "C" void sceVshCommonGui_9C50A821(void *, float, float);
@@ -516,12 +504,9 @@ struct PhXmListV4670 : public paf::PhXmList {
         ((void (*)(void *, const paf::SurfaceRCPtr<paf::Surface> &, s32)) (*(void ***) this)[0xA8 / 4])(this, t, a);
     }
 };
-struct KF200_4670 { float v; };
-struct KF1_4670 { float v; };
-extern const KF200_4670 kF200_4670 = { 200.0f };
-extern const KF1_4670 kF1_4670 = { 1.0f };
 
 extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
+    const float time = 200.0f;
     if (o == NULL) {
         return;
     }
@@ -545,11 +530,11 @@ extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
         if (p1c != NULL) {
             if (p1c->f10 != 1 || (o->b50 != 0 && p1c->bA30 != 0 && o->b50 < p1c->bA30)) {
                 if (mode == 0) {
-                    xl->SetLabelAlpha(kF1_4670.v, kF200_4670.v, 0.0f);
+                    xl->SetLabelAlpha(1.0f, time, 0.0f);
                     ((PhXmListV4670 *) o->xl)->SetTexA8(paf::SurfaceRCPtr<paf::Surface>(NULL), 10);
                     void *c = o->p20->p58->p1C;
                     if (c != NULL) {
-                        sceVshCommonGui_4016357A(c, kF200_4670.v, 0.0f);
+                        sceVshCommonGui_4016357A(c, time, 0.0f);
                     }
                     return;
                 }
@@ -559,15 +544,15 @@ extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
     void *c = o->p20->p58->p1C;
     if (c != NULL) {
         if (mode == 0) {
-            sceVshCommonGui_1BCCB74A(c, kF200_4670.v, 0.0f);
+            sceVshCommonGui_1BCCB74A(c, time, 0.0f);
         } else if (mode == 1) {
-            sceVshCommonGui_4016357A(c, kF200_4670.v, 0.0f);
+            sceVshCommonGui_4016357A(c, time, 0.0f);
         } else {
-            sceVshCommonGui_9C50A821(c, kF200_4670.v, 0.0f);
+            sceVshCommonGui_9C50A821(c, time, 0.0f);
         }
     }
     if (mode == 0) {
-        o->xl->SetLabelAlpha(kF1_4670.v, kF200_4670.v, 0.0f);
+        o->xl->SetLabelAlpha(1.0f, time, 0.0f);
         paf::SurfaceRCPtr<paf::Surface> tex = o->host->GetView()->GetTexture(D_00020A40);
         if (rc_ok_4670(tex)) {
             ((PhXmListV4670 *) o->xl)->SetTexA8(tex, 10);
@@ -575,7 +560,7 @@ extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
         return;
     } else {
         func_000049E4(w, (Ctx49E4 *)o, 0);
-        o->xl->SetLabelAlpha(0.0f, kF200_4670.v, 0.0f);
+        o->xl->SetLabelAlpha(0.0f, time, 0.0f);
         ((PhXmListV4670 *) o->xl)->SetTexA8(paf::SurfaceRCPtr<paf::Surface>(NULL), 10);
     }
 }
@@ -740,7 +725,6 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_003CE0", func_00005500);
 #endif
 
 #if FW_VERSION < 201
-extern const float D_00020AE8;
 extern "C" void sceVshCommonGui_1BCCB74A(void *gui, float time, float delay);
 #endif
 
@@ -758,11 +742,10 @@ extern "C" void func_00004CE0(paf::PhWidget * w, paf::PhTimer * t, int id, SuPag
     void *g = ((SpVolatile20 *)o)->unk20;
     void *h = ((SuPageCtx *)(g))->unk58;
     g = ((SuListItem *)(h))->entry;
-    sceVshCommonGui_1BCCB74A(g, D_00020AE8, 0.0f);
+    sceVshCommonGui_1BCCB74A(g, 200.0f, 0.0f);
     w->KillTimerCB(0xD4);
 }
 
-INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00020AE8);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -807,8 +790,6 @@ extern "C" void func_00004DB8(paf::PhWidget * w, paf::PhTimer * t, s32 b, SuPage
 
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/savedata_plugin_003CE0", func_000050E0);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00021084);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00020A4C);
 
@@ -907,9 +888,9 @@ extern char D_00020A70[];
 extern char D_00020A84[];
 extern char D_00020A98[];
 extern "C" Item4E58 *func_00012D18(void *);
-extern "C" void func_00006080(const u16 *, VWStr *, u8);
-extern "C" void func_000052DC(paf::PhWidget *, paf::PhTimer *, s32, void *);
-extern "C" void func_00005464(paf::PhWidget *, paf::PhTimer *, s32, void *);
+extern "C" void func_00006080(const u16 *fmt, VWStr *out, s32 n);
+extern "C" void func_000052DC(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageCtx *obj);
+extern "C" void func_00005464(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageCtx *o);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
@@ -983,8 +964,6 @@ after_text:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00021FE4);
-
 INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00020A4C);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00020A40);
@@ -993,8 +972,6 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00022004);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00021084);
-
 INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00020A4C);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00020A40);
@@ -1012,4 +989,174 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00020A70);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00020A84);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00020A98);
+#endif
+
+#if FW_VERSION < 201
+namespace vsh {
+void FormatFileSizeString(wchar_t *buf, int size, unsigned int bytes);
+}
+extern char D_00020A64[];
+extern const char D_00020AB0[];
+struct SdPage5358 { const char *name; s32 len; s32 cap; };
+struct SdStack5358 { u8 pad0[0x20]; SdPage5358 *items; s32 count; };
+
+/* show the free space text, but only while the page on top is the list page */
+#endif
+
+#if FW_VERSION < 201
+extern "C" void func_00005358(paf::PhWidget *w, SuPageCtx *o, s32 size);
+
+extern "C" void func_000052DC(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageCtx *obj) {
+    SuListPage *l = obj->pageMgr;
+    SdPreviewLoader *x = l->unk50;
+    if (obj->unk51 != 0) {
+        w->KillTimerCB(0xCB);
+        return;
+    }
+    if (func_0000CA3C((SuStateObj *)(x)) == 0) {
+        return;
+    }
+    func_00005358(w, obj, x->unk18);
+    w->KillTimerCB(0xCB);
+}
+#endif
+
+#if FW_VERSION == 100
+extern "C" void func_00005358(paf::PhWidget *w, SuPageCtx *o, s32 size) {
+    u16 text[0x100];
+    if (o == 0) {
+        return;
+    }
+    SdStack5358 *st = (SdStack5358 *)o->host;
+    s32 last = st->count - 1;
+    s32 off = last * sizeof(SdPage5358);
+    const char *top = ((SdPage5358 *) ((u8 *) st->items + off))->name;
+    if (top != 0 && sce_paf_private_strcmp(top, D_00020AB0) != 0) {
+        return;
+    }
+    if (o->unk51 != 0) {
+        w->KillTimerCB(0xCB);
+        return;
+    }
+    vsh::FormatFileSizeString((wchar_t *) text, 0x100, size);
+    paf::PhWidget *c = (paf::PhWidget *) w->FindChild(D_00020A64, 0);
+    {
+        struct { Str_000020C4 s; s32 pad[6]; } sp;
+        sp.s.buf = (u16 *) &PRX_ZERO;
+        sp.s.len = 0;
+        sp.s.Assign((const u16 *) text);
+        c->vfuncB0(&sp, 0x500C9);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_plugin_003CE0", func_00005358);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00021DF0);
+#endif
+
+#if FW_VERSION < 201
+extern char D_00020A64[];
+extern "C" void func_000054FC(paf::PhWidget *w, SuPageCtx *o, u8 flag);
+#endif
+
+#if FW_VERSION < 150
+extern "C" void func_00005464(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageCtx *o) {
+    paf::PhWidget *c;
+    if (o == 0) {
+        w->KillTimerCB(0xD2);
+        return;
+    }
+    if (o->unk51 != 0) {
+        w->KillTimerCB(0xD2);
+        return;
+    }
+    c = w->FindChild(D_00020A64, 0);
+    if (c == 0) {
+        w->KillTimerCB(0xD2);
+        return;
+    }
+    if ((c->unk10 >> 12) & 1) return;
+    func_000054FC(w, o, 1);
+    w->KillTimerCB(0xD2);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/savedata_plugin_003CE0", func_00005464);
+#endif
+
+#if FW_VERSION < 201
+extern "C" void func_000054FC(paf::PhWidget *w, SuPageCtx *o, u8 flag) {
+    paf::PhWidget *c;
+    if (o == 0) return;
+    if (o->unk51 != 0) {
+        w->KillTimerCB(0xD2);
+        return;
+    }
+    c = (paf::PhWidget *) w->FindChild(D_00020A64, 0);
+    if (c == 0) {
+        w->KillTimerCB(0xD2);
+        return;
+    }
+    if (flag != 0) {
+        c->ShowFade(200.0f, 1, 0);
+    } else {
+        c->HideFade(200.0f, 1, 0);
+    }
+}
+#endif
+
+#if FW_VERSION < 201
+extern "C" s32 sce_paf_private_swprintf(void *, s32, const void *, ...);
+#endif
+
+#if FW_VERSION < 201
+extern "C" void func_00006080(const u16 *fmt, VWStr *out, s32 n) {
+    u16 num[8];
+    sce_paf_private_swprintf(num, 5, D_00021DF0, n);
+    Str_000020C4 s = paf::FormatString((const wchar_t *) fmt, (const wchar_t *) num, 0, 0, 0, 0, 0, 0, 0, 0);
+    *out = *(VWStr *) &s;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000D7B0(SpDlg103 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+    ((SuStateObj *)arg0)->unk18 = arg4;
+    ((SpPageFlags *)arg0)->unk1C = 0;
+    func_0000E840((SuStateObj *)arg0, arg1, arg2, arg3, (s32) &func_0000E950, arg5, arg6, arg7);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+void func_00005630(s32 *arg0, s32 *arg1) {
+    *arg0 = *arg1;
+    func_00002144(arg0);
+}
+#endif
+
+#if FW_VERSION == 100
+template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const SurfaceRCPtr &o) : ptr(o.ptr) {
+    AddRef();
+}
+#endif
+
+#if FW_VERSION < 201
+VWStr &VWStr::operator=(const VWStr &o) {
+    if (this->buf != (u16 *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = (u16 *) &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = (u16 *) sce_paf_private_malloc2((o.len + 1) << 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(u16));
+    }
+    return *this;
+}
 #endif

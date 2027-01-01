@@ -466,8 +466,19 @@ extern "C" M2C_UNK func_00019370(struct O19370 *o, s32 idx, s32 mode) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001B700);
+struct Ent1B700 { s32 unk0; s32 unk4; u32 unk8; };
+struct Obj1B700 { u8 pad00[0xC]; Ent1B700 *tab; s32 count; u8 pad14[8]; struct Obj44FDC *unk1C; };
+extern "C" void func_00044FDC(struct Obj44FDC *, u32);
 
+extern "C" void func_0001B700(Obj1B700 *o, s32 idx) {
+    if (o->unk1C != 0 && idx >= 0 && idx < o->count) {
+        Ent1B700 *e = o->tab + idx;
+        func_00044FDC(o->unk1C, e->unk8);
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001B764);
 #endif
 

@@ -1653,7 +1653,7 @@ s32 SuStateObj::CompareEntry(SuStateObj *p) {
     if (r != 0) {
         goto err;
     }
-    func_00000974((SdSaveEntry *) this, (SuSfoData *) ((u8 *) p + 0x80));
+    func_00000974((SdSaveEntry *) this, (SuSfoData *) &p->unk80);
     return p->unk78;
 err:
     if (r == 0x80083015) {

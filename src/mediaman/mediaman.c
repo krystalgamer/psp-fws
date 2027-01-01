@@ -1727,7 +1727,73 @@ s32 func_000015A0(s32 mode) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/mediaman", func_00001758);
+s32 func_00001758(s32 mode) {
+    s32 ret = 0;
+    s32 dip;
+    s32 cbid;
+    s32 i;
+    u32 oldGp;
+
+    dip = sceKernelDipswAll();
+    cbid = sceUmdGetDetectUMDCallBackId();
+    if (dip & 0x10000) {
+        SceUmdCbState *st = &D_00002980;
+
+        if (st->activateFunc != NULL) {
+            oldGp = st->activateGp;
+            oldGp = pspSetGpMem(oldGp);
+            ret = ((s32 (*)(void *))st->activateFunc)(st->activateArg);
+            pspSetGp(oldGp);
+        }
+        sceKernelSetEventFlag(D_00002B60, 0x40000);
+        if (ret < 0) {
+            if (ret == 0x80210003 || ret == 0x802110A0 || ret == 0x802110A1) {
+                sceUmdClearDriveStatus(0x12);
+                sceUmdSetDriveStatus(9);
+                sceKernelNotifyCallback(cbid, 9);
+            } else {
+                sceUmdClearDriveStatus(0x10);
+                sceUmdSetDriveStatus(8);
+                sceKernelNotifyCallback(cbid, 8);
+            }
+            return ret;
+        }
+        return ret;
+    }
+    for (i = 0; i < D_00002980.insertCount; i++) {
+        if (D_00002980.slotState[0][i] == 0x10) {
+            if (D_00002980.slotFunc[0][i] != 0) {
+                oldGp = pspSetGpMem(D_00002980.slotGp[0][i]);
+                ret = ((s32 (*)(s32, s32))D_00002980.slotFunc[0][i])(mode, D_00002980.slotArg[0][i]);
+                pspSetGp(oldGp);
+            }
+            if (mode == 0x100) {
+                sceKernelSetEventFlag(D_00002B60, 0x40000);
+            } else if (mode == 2) {
+                sceKernelSetEventFlag(D_00002B60, 0x10000);
+            }
+            if (ret == 0 && i == 0) {
+                sceKernelNotifyCallback(cbid, 0x12);
+            } else if (ret < 0) {
+                if (ret == 0x80210003 || ret == 0x802110A0) {
+                    sceUmdClearDriveStatus(0x12);
+                    sceUmdSetDriveStatus(9);
+                    sceKernelNotifyCallback(cbid, 9);
+                } else if (ret == 0x802110A1) {
+                    sceUmdClearDriveStatus(0x12);
+                    sceUmdSetDriveStatus(9);
+                    sceKernelNotifyCallback(cbid, 9);
+                } else {
+                    sceUmdClearDriveStatus(0x10);
+                    sceUmdSetDriveStatus(8);
+                    sceKernelNotifyCallback(cbid, 8);
+                }
+                return ret;
+            }
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 102

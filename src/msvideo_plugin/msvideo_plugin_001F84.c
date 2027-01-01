@@ -1131,9 +1131,53 @@ extern "C" void func_00002DE0(struct C2D *t) {
         func_00015A80();
     }
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002D1C);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+struct Player02D1C {
+    u8 pad00[0x10]; VideoStateObj *unk10; u8 pad14[0x24]; s32 unk38; s32 unk3C; s32 unk40; u8 pad44[8];
+    u8 unk4C; u8 unk4D; u8 unk4E; u8 unk4F; s32 unk50; s32 unk54; u8 pad58[0x28]; s32 unk80; s32 unk84; u8 pad88[4]; s32 unk8C;
+};
+extern "C" s32 D_0004CF20;
 
+extern "C" void func_00002D1C(Player02D1C *o) {
+    o->unk38 = 0;
+    func_00003F70((MsvPlayerCtrl *)o);
+    o->unk3C = D_0004CF20;
+    if (o->unk10 != 0) {
+        s32 mode = 0;
+        switch (o->unk3C) {
+        case 0:
+            mode = 0;
+            break;
+        case 1:
+            mode = 1;
+            break;
+        case 2:
+            mode = 2;
+            break;
+        case 3:
+            mode = 3;
+            break;
+        }
+        func_0000EB18(o->unk10, mode);
+    }
+    ((void (*)(void *, s32))func_00004C04)(o, o->unk38);
+    o->unk40 = 0;
+    o->unk80 = 0;
+    o->unk84 = 0;
+    o->unk4C = 0;
+    o->unk4D = 0;
+    o->unk4E = 0;
+    o->unk4F = 0;
+    o->unk50 = 0;
+    o->unk54 = 0;
+    o->unk8C = 0;
+    func_000052C8((MsvToggle88 *)o);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002DD4);
 
 s32 S36E8::Method_36E8(Out36E8 *out) {

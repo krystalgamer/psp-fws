@@ -76,6 +76,9 @@ public:
     virtual void v8();
     virtual s32 vC();
     u8 pad4[0xA1C];
+#if FW_VERSION == 102
+    u8 padA20_102[0x10];
+#endif
     s32 unkA20;
     s32 unkA24;
     s32 unkA28;
@@ -100,24 +103,6 @@ struct ListElem12 {
     s32 a, b, c;
     ~ListElem12();
 };
-struct VListSpliceIter {
-    VListNode *node;
-    VListSpliceIter(const VListSpliceIter &o) : node(o.node) {}
-    ~VListSpliceIter() {}
-    VListSpliceIter operator++(int) {
-        VListSpliceIter tmp(*this);
-        node = node->next;
-        return tmp;
-    }
-    VListSpliceIter operator--(int) {
-        VListSpliceIter tmp(*this);
-        node = node->prev;
-        return tmp;
-    }
-    bool operator!=(const VListSpliceIter &o) const {
-        return node != o.node;
-    }
-};
 class VList {
 public:
     class iterator;
@@ -128,7 +113,6 @@ public:
     void Clear();
     iterator erase(iterator pos);
     void splice(iterator pos, VList &x, iterator first, iterator last, s32 n);
-    void Splice(VListSpliceIter pos, VList &other, VListSpliceIter first, VListSpliceIter last, u32 count);
 
     class iterator {
     public:
@@ -148,6 +132,11 @@ public:
         iterator operator++(int) {
             iterator t = *this;
             node = node->next;
+            return t;
+        }
+        iterator operator--(int) {
+            iterator t = *this;
+            node = node->prev;
             return t;
         }
         iterator operator--() {
@@ -1166,7 +1155,7 @@ typedef struct SuTable10 {
 #if FW_VERSION == 100
     s32 Load(s32 x, s32 n0);
 #else
-    s32 Load(s32 x, s32 n0, s32 a3 = 0, s32 a4 = 0);
+    s32 Load(s32 first, s32 max, s32 (*isCanceled)(s32) = 0, s32 job = 0);
 #endif
 #endif
 } SuTable10;
@@ -2147,7 +2136,7 @@ s32 func_00008E48(SuStateObj *arg0, u32 arg1);
 #endif
 s32 func_00008E80(SuStateObj *x);
 s32 func_00008F64(SuStateObj *arg0);
-void func_00008FC8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_00008FC8(paf::PhWidget *w, paf::PhEvent *e, struct Ctx_8FC8 *ctx);
 s32 func_00009020(s32 h, u8 *buf);
 void func_00009204(s32);
 void func_00009220(SuEntryTable *arg0);
@@ -2181,7 +2170,15 @@ s32 func_00009668(s32, s32, s32, M2C_UNK);
 void func_00009724(s32 **arg0, s32 arg1);
 s32 func_0000974C(SuStateObj *arg0, s32 arg1);
 struct Obj_9784;
+#if FW_VERSION == 102
+s32 func_00009784(Obj_9784 *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job);
+#else
+#if FW_VERSION == 103
+s32 func_00009784(Obj_9784 *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job);
+#else
 s32 func_00009784(struct Obj_9784 *obj, const char *dir, const char (*names)[0x14]);
+#endif
+#endif
 s32 func_000097E8(s32, s32, s32);
 s32 func_0000983C(...);
 s32 func_000098BC(...);

@@ -83,6 +83,9 @@ public:
     virtual void v8();
     virtual s32 vC();
     u8 pad4[0xA1C];
+#if FW_VERSION == 102
+    u8 padA20_102[0x10];
+#endif
     s32 unkA20;
     s32 unkA24;
     s32 unkA28;
@@ -103,24 +106,6 @@ public:
     ~VAlloc() {}
 };
 /* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
-struct VListSpliceIter {
-    VListNode *node;
-    VListSpliceIter(const VListSpliceIter &o) : node(o.node) {}
-    ~VListSpliceIter() {}
-    VListSpliceIter operator++(int) {
-        VListSpliceIter tmp(*this);
-        node = node->next;
-        return tmp;
-    }
-    VListSpliceIter operator--(int) {
-        VListSpliceIter tmp(*this);
-        node = node->prev;
-        return tmp;
-    }
-    bool operator!=(const VListSpliceIter &o) const {
-        return node != o.node;
-    }
-};
 class VList {
 public:
     class iterator;
@@ -131,7 +116,6 @@ public:
     void Clear();
     iterator erase(iterator pos);
     void splice(iterator pos, VList &x, iterator first, iterator last, s32 n);
-    void Splice(VListSpliceIter pos, VList &other, VListSpliceIter first, VListSpliceIter last, u32 count);
 
     class iterator {
     public:
@@ -151,6 +135,11 @@ public:
         iterator operator++(int) {
             iterator t = *this;
             node = node->next;
+            return t;
+        }
+        iterator operator--(int) {
+            iterator t = *this;
+            node = node->prev;
             return t;
         }
         iterator operator--() {
@@ -1930,10 +1919,17 @@ typedef struct SuTable10 {
     u8 ready;
     u8 pad06[2];
     s32 count;
+#if FW_VERSION >= 150
+    s32 unk150_0C;
+#endif
     SuEntry34 *buf;
     SuEntry34 *items;
 #ifdef __cplusplus
+#if FW_VERSION == 100
     s32 Load(s32 x, s32 n0);
+#else
+    s32 Load(s32 first, s32 max, s32 (*isCanceled)(s32) = 0, s32 job = 0);
+#endif
 #endif
 } SuTable10;
 
@@ -2750,8 +2746,8 @@ void func_000061E0(SpPageFlags *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s3
 #if FW_VERSION < 201
 void func_0000625C(s32 arg0, s32 arg1, SuPageCtx *arg2);
 #endif
-#if FW_VERSION < 150
-void func_000062B8(void *arg0, void *arg1, s32 arg2);
+#if FW_VERSION < 201
+void func_000062B8(void *arg0, void *arg1, SuPageCtx *arg2);
 #else
 void func_000062B8(void);
 #endif
@@ -2797,7 +2793,7 @@ void func_00008494(SuPageCtx *arg0);
 void func_000086E8(void);
 void func_00008770(void *arg0);
 void func_0000878C(void *arg0);
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_00008804(void *arg0, void *arg1, SuPageCtx *arg2);
 #else
 void func_00008804(void);
@@ -2851,7 +2847,7 @@ void func_00009C14(void *arg0);
 s32 func_00009C20(SuStateObj *arg0);
 M2C_UNK func_00009C30(...);
 void func_00009C38(void);
-void func_00009C84(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_00009C84(paf::PhWidget *w, paf::PhEvent *e, struct Ctx_9C84 *ctx);
 #if FW_VERSION < 201
 void func_00009CC8(s32 arg0, s32 arg1, SuPageCtx *arg2);
 #endif
@@ -2870,7 +2866,15 @@ void func_00009E38(M2C_UNK **arg0);
 s32 func_00009EC0(s32);
 s32 func_00009F20(s32 arg0, SuStateObj *arg1, s32 arg2);
 #if FW_VERSION < 201
+#if FW_VERSION != 102
+#if FW_VERSION != 103
+#if FW_VERSION != 150
+#if FW_VERSION != 152
 s32 func_00009F38(SuEntryTable *arg0);
+#endif
+#endif
+#endif
+#endif
 #else
 s32 func_00009F38(s32 a0, s32 arg1);
 #endif
@@ -3254,7 +3258,11 @@ void func_000139B8(SuStateObj *arg0, M2C_UNK arg1, void * arg2);
 s32 func_000139C4(SuRdr *arg0);
 void func_00013A3C(paf::PhWidget * w, paf::PhEvent * e, SuStateObj *o);
 s32 func_00013B3C(SuRdr *p);
+#if FW_VERSION == 103
+s32 func_00013C44(SuRdr *p, void *buf);
+#else
 s32 func_00013C44(SuRdr *p, void *buf, s32 c, s32 d);
+#endif
 s32 func_00013DE0(SuRdr *p, void *buf, s32 unused2, s32 unused3);
 s32 func_00014218(SuRdr *p);
 s32 func_00013C24(struct Unk_func_00013C24_0 *arg0, struct Unk_func_00013C24_1 *arg1);

@@ -1709,7 +1709,7 @@ void func_00009CC8(s32 arg0, s32 arg1, SuPageCtx *arg2) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00009CC8);
 
-void func_00008804(void) {
+void func_00008804(void *arg0, void *arg1, SuPageCtx *arg2) {
 
 }
 
