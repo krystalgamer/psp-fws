@@ -55,10 +55,6 @@ D_000029C4 = 0x000029B4; // rom:0x2A34
 D_00002A88 = 0x00002A78; // rom:0x2AF8
 D_00002B30 = 0x00002B20;
 D_00002248 = 0x00002B28;
-D_00002620 = 0x00002C90;
-D_00002644 = 0x00002CB4;
-D_00002E10 = 0x00002E00;
-D_00002E14 = 0x00002E04;
 func_00000488 = 0x0000013C; // type:func rom:0x1BC
 func_000006CC = 0x000006C4; // type:func rom:0x744
 func_00001088 = 0x00001080; // type:func rom:0x1100
@@ -69,3 +65,4 @@ func_00001784 = 0x0000177C; // type:func rom:0x17FC
 func_00001BB4 = 0x00001BAC; // type:func rom:0x1C2C
 func_00001E80 = 0x00001E78; // type:func rom:0x1EF8
 // shared names (tools/add_version.py) end
+g_init = 0x00002C90; // size:0x178
