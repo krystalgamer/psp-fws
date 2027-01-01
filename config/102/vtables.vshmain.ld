@@ -93,3 +93,5 @@ func_00017E44 = vsh_3E00F3B4;
 D_0001DD60 = D_0001DAB0;
 D_0001E1A8 = D_0001DEFC;
 func_000093E8 = func_00007AE4;
+_ZN3paf12PhXmList840C9ArrowMoveERK4vec4ff = _ZN3paf8PhXmList9ArrowMoveERK4vec4ff;
+_ZN3paf12PhXmList840C13SetArrowAlphaEfff = _ZN3paf8PhXmList13SetArrowAlphaEfff;

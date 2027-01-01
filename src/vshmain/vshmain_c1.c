@@ -369,86 +369,6 @@ extern "C" void func_0000717C(void) {
 }
 #endif
 
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D5B0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D5B4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D5B8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D5BC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D5C0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D5C4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D5C8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017914);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017918);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001791C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029BF8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C34);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C38);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C3C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C40);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C44);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C4C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C50);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C54);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D5FC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C5C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C60);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C64);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C68);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C6C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D614);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C70);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C74);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D620);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D624);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C80);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C84);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D630);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C8C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C94);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C98);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C9C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029CA0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029CA4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029CA8);
-
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D650);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D65C);
@@ -816,80 +736,9 @@ extern "C" void func_0000698C(void) {
     }
 }
 
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A608);
+#endif
 
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A60C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A610);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A614);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A618);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A61C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A620);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017914);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017918);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001791C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029BF8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029BFC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C00);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C3C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017938);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C40);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C44);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C4C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C50);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C54);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A658);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C5C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C60);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C64);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C68);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017964);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C6C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A674);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C70);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017970);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C74);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A684);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C80);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C84);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A690);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C8C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C94);
-
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C98);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029C9C);
@@ -906,7 +755,7 @@ extern "C" void sceVshCommonUtil_7EEFA381(Str_0000F020 *text, s32 err);
 extern "C" void func_0000DF1C(void *a, Unk_D_0003089C *m);
 /* open the error dialog of a start that failed. kind 0: region check, 1: PARAM.SFO check, 2: load error */
 extern "C" void func_00006A70(s32 kind, s32 code) {
-    D_0003089C->unk55 = 1;
+    D_0003089C->unk55 = true;
     Str_0000F020 text;
     if (kind == 0) {
         switch (code) {
@@ -918,6 +767,7 @@ extern "C" void func_00006A70(s32 kind, s32 code) {
             text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_wrong_region_disc_game", -1);
             break;
         default:
+        cancel:
             func_0000DF1C(0, D_0003089C);
             return;
         }
@@ -925,8 +775,7 @@ extern "C" void func_00006A70(s32 kind, s32 code) {
         switch (code) {
         case SFO_CHECK_OK:
         case SFO_CHECK_PARENTAL:
-            func_0000DF1C(0, D_0003089C);
-            return;
+            goto cancel;
         case SFO_CHECK_ERROR:
             text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_content_corrupted_game", -1);
             break;
@@ -937,8 +786,7 @@ extern "C" void func_00006A70(s32 kind, s32 code) {
             text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_notload_disc", -1);
             break;
         default:
-            func_0000DF1C(0, D_0003089C);
-            return;
+            goto cancel;
         }
     } else if (kind == 2) {
         text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_game_start", -1);
@@ -1032,7 +880,7 @@ extern "C" void sceVshCommonUtil_7EEFA381(Str_0000F020 *text, s32 err);
 extern "C" void func_0000DF1C(void *a, Unk_D_0003089C *m);
 /* open the error dialog of a start that failed. kind 0: region check, 1: PARAM.SFO check, 2: load error */
 extern "C" void func_00006A70(s32 kind, s32 code) {
-    D_0003089C->unk55 = 1;
+    D_0003089C->unk55 = true;
     Str_0000F020 text;
     if (kind == 0) {
         switch (code) {
@@ -1044,6 +892,7 @@ extern "C" void func_00006A70(s32 kind, s32 code) {
             text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_wrong_region_disc_game", -1);
             break;
         default:
+        cancel:
             func_0000DF1C(0, D_0003089C);
             return;
         }
@@ -1051,8 +900,7 @@ extern "C" void func_00006A70(s32 kind, s32 code) {
         switch (code) {
         case SFO_CHECK_OK:
         case SFO_CHECK_PARENTAL:
-            func_0000DF1C(0, D_0003089C);
-            return;
+            goto cancel;
         case SFO_CHECK_ERROR:
             text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_content_corrupted_game", -1);
             break;
@@ -1063,8 +911,7 @@ extern "C" void func_00006A70(s32 kind, s32 code) {
             text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_notload_disc", -1);
             break;
         default:
-            func_0000DF1C(0, D_0003089C);
-            return;
+            goto cancel;
         }
     } else if (kind == 2) {
         text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_game_start", -1);
@@ -1219,7 +1066,7 @@ extern "C" void func_0000BCA8(Unk_D_0003089C *);
 
 #if FW_VERSION == 100
 void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
-    *(bool *)&D_0003089C->unk54 = true;
+    D_0003089C->unk54 = true;
     ((XmBarFC30 *)D_0003089C->xmbar)->vfuncB8(0, 0);
     func_0000CA04(D_0003089C);
     if (D_0003089C->unk55 != 0) {
@@ -1245,7 +1092,6 @@ void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" const float D_0001D5B0, D_0001D5B4; /* ?, 1000.0f */
 extern "C" void func_0000FEB8(Unk_D_0003089C *, s32);
 extern "C" void func_0000A71C(s32);
 extern "C" void func_00007480(paf::PhWidget *, paf::PhTimer *, int, void *);
@@ -1257,9 +1103,9 @@ extern "C" s32 func_0000A1AC(s32);
 void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
     if (D_0003089C->unk56 && !D_0003089C->unk54) {
         paf::PhXmBar *bar = D_0003089C->xmbar;
-        bar->SetInterval(0x78, D_0001D5B0, func_00007480, bar);
+        bar->SetInterval(0x78, 16.66f, func_00007480, bar);
     }
-    *(bool *) &D_0003089C->unk54 = true;
+    D_0003089C->unk54 = true;
     if (!D_0003089C->unk55) {
         ((XmBarFC30 *) D_0003089C->xmbar)->vfuncB8(0, 0);
     }
@@ -1274,7 +1120,7 @@ void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
     }
     if (func_00015B4C(D_0003089C) != 0 && D_0003089C->unkB8->unk58() != 0 && D_0003089C->unk56 && !D_0003089C->unk55) {
         if (!VmPlaying_fc30(D_0003089C->unk70)) {
-            D_0003089C->xmbar->SetTimeout(0x6F, D_0001D5B4, func_00009D4C, 0);
+            D_0003089C->xmbar->SetTimeout(0x6F, 1000.0f, func_00009D4C, 0);
         }
     }
     if (*(u8 *) &D_0003089C->disc == 1) {
@@ -1289,7 +1135,6 @@ void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
 }
 #else
 #if FW_VERSION == 103
-extern "C" const float D_0001A608, D_0001A60C; /* ?, 1000.0f */
 extern "C" void func_0000DFC0(Unk_D_0003089C *, s32);
 extern "C" void func_0000840C(s32);
 extern "C" void func_00006C54(paf::PhWidget *, paf::PhTimer *, int, void *);
@@ -1301,9 +1146,9 @@ extern "C" s32 func_00009778(s32);
 void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
     if (D_0003089C->unk102_68 && !D_0003089C->unk54) {
         paf::PhXmBar *bar = D_0003089C->xmbar;
-        bar->SetInterval(0x78, D_0001A608, func_00006C54, bar);
+        bar->SetInterval(0x78, 16.66f, func_00006C54, bar);
     }
-    *(bool *) &D_0003089C->unk54 = true;
+    D_0003089C->unk54 = true;
     if (!D_0003089C->unk55) {
         ((XmBarFC30 *) D_0003089C->xmbar)->vfuncB8(0, 0);
     }
@@ -1314,7 +1159,7 @@ void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
     }
     if (func_00015B4C(D_0003089C) != 0 && D_0003089C->unkB8->unk58() != 0 && D_0003089C->unk102_68 && !D_0003089C->unk55) {
         if (!VmPlaying_fc30(D_0003089C->unk70)) {
-            D_0003089C->xmbar->SetTimeout(0x6F, D_0001A60C, func_000093E8, 0);
+            D_0003089C->xmbar->SetTimeout(0x6F, 1000.0f, func_000093E8, 0);
         }
     }
     if (*(u8 *) &D_0003089C->disc == 1) {
@@ -1329,7 +1174,6 @@ void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
 }
 #else
 extern const char D_0001A6C4[]; /* "%s %d\n" */
-extern "C" const float D_0001A608, D_0001A60C; /* ?, 1000.0f */
 extern "C" void func_0000DFC0(Unk_D_0003089C *, s32);
 extern "C" void func_0000840C(s32);
 extern "C" void func_00006C4C(paf::PhWidget *, paf::PhTimer *, int, void *);
@@ -1342,9 +1186,9 @@ void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
     static const char function[] = "OnXmbActivate"; /* __FUNCTION__ of the original */
     if (D_0003089C->unk102_68 && !D_0003089C->unk54) {
         paf::PhXmBar *bar = D_0003089C->xmbar;
-        bar->SetInterval(0x78, D_0001A608, func_00006C4C, bar);
+        bar->SetInterval(0x78, 16.66f, func_00006C4C, bar);
     }
-    *(bool *) &D_0003089C->unk54 = true;
+    D_0003089C->unk54 = true;
     sce_paf_private_printf("##################Top Activate!! %d###############\n", D_0003089C->unk24);
     if (!D_0003089C->unk55) {
         ((XmBarFC30 *) D_0003089C->xmbar)->vfuncB8(0, 0);
@@ -1357,7 +1201,7 @@ void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
     if (func_00015B4C(D_0003089C) != 0 && D_0003089C->unk102_68 && !D_0003089C->unk55) {
         sce_paf_private_printf(D_0001A6C4, function, 0x1E0);
         if (!VmPlaying_fc30(D_0003089C->unk70)) {
-            D_0003089C->xmbar->SetTimeout(0x6F, D_0001A60C, func_00007AE4, 0);
+            D_0003089C->xmbar->SetTimeout(0x6F, 1000.0f, func_00007AE4, 0);
         }
     }
     if (*(u8 *) &D_0003089C->disc == 1) {
@@ -1878,7 +1722,6 @@ void func_00007E94(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 #if FW_VERSION >= 150 && FW_VERSION < 152
-extern "C" const float D_0001D5B8, D_0001D5BC; /* 200.0f, 16.0f */
 extern "C" void func_00008100(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 extern "C" void func_00009248(void);
 extern "C" void func_00010C90(Unk_D_0003089C *);
@@ -1909,7 +1752,7 @@ extern "C" void func_00007EC4(s32 kind, s32 mode) {
         paf::PhXmBar *bar = D_0003089C->xmbar;
         s32 column = bar->curList;
         s32 item = bar->GetFocusedItemIndex(-1);
-        float time = D_0001D5B8;
+        float time = 200.0f;
         D_0003089C->xmbar->CloseOff(column, item, time, 0.0f);
     }
     func_00010F30(D_0003089C);
@@ -1922,10 +1765,9 @@ extern "C" void func_00007EC4(s32 kind, s32 mode) {
         m->unk54 = 0;
         func_0001228C(m, 1);
     }
-    D_0003089C->xmbar->SetInterval(0x74, D_0001D5BC, func_00008100, 0);
+    D_0003089C->xmbar->SetInterval(0x74, 16.0f, func_00008100, 0);
 }
 #else
-extern "C" const float D_0001D5B8, D_0001D5BC; /* 200.0f, 16.0f */
 extern "C" void func_00008100(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 extern "C" void func_00009248(void);
 extern "C" void func_00010C90(Unk_D_0003089C *);
@@ -1956,7 +1798,7 @@ extern "C" void func_00007EC4(s32 kind, s32 mode) {
         paf::PhXmBar *bar = D_0003089C->xmbar;
         s32 column = bar->curList;
         s32 item = bar->GetFocusedItemIndex(-1);
-        float time = D_0001D5B8;
+        float time = 200.0f;
         D_0003089C->xmbar->CloseOff(column, item, time, 0.0f);
     }
     func_00010F30(D_0003089C);
@@ -1969,14 +1811,13 @@ extern "C" void func_00007EC4(s32 kind, s32 mode) {
         m->unk54 = 0;
         func_0001228C(m, 1);
     }
-    D_0003089C->xmbar->SetInterval(0x74, D_0001D5BC, func_00008100, 0);
+    D_0003089C->xmbar->SetInterval(0x74, 16.0f, func_00008100, 0);
 }
 #endif
 
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" const float D_0001D5C0; /* 16.0f */
 /* wait while slots are in use, the bar items' textures are freed, at most nine ticks */
 extern "C" void func_00008100(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     if (D_0003089C->slotCount == 0) { if (D_00020E88 >= 9) {
@@ -1985,7 +1826,7 @@ extern "C" void func_00008100(paf::PhWidget *w, paf::PhTimer *t, int id, void *a
         func_0001228C(D_0003089C, 0);
         func_0001AC5C(D_0003089C);
         func_0001228C(D_0003089C, 1);
-        float interval = D_0001D5C0;
+        float interval = 16.0f;
     w->SetInterval(0x75, interval, func_000065EC, 0);
         return;
     } } 
@@ -2116,7 +1957,6 @@ extern "C" void func_00007664(void) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 #if FW_VERSION == 102
-extern "C" const float D_0001A610, D_0001A614; /* 200.0f, 16.0f */
 extern "C" void func_000078CC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 extern "C" void func_000089F4(void);
 extern "C" void func_0000EC78(Unk_D_0003089C *);
@@ -2144,7 +1984,7 @@ extern "C" void func_000076A0(s32 kind, s32 mode) {
         paf::PhXmBar *bar = D_0003089C->xmbar;
         s32 column = bar->curList;
         s32 item = bar->GetFocusedItemIndex(-1);
-        float time = D_0001A610;
+        float time = 200.0f;
         D_0003089C->xmbar->CloseOff(column, item, time, 0.0f);
     }
     func_0000D844(D_0003089C);
@@ -2152,10 +1992,9 @@ extern "C" void func_000076A0(s32 kind, s32 mode) {
         D_0003089C->unk56 = 0;
         vsh::OptionMenu::Close(D_0001A9C0, D_00029E20, 0);
     }
-    D_0003089C->xmbar->SetInterval(0x74, D_0001A614, func_000078CC, 0);
+    D_0003089C->xmbar->SetInterval(0x74, 16.0f, func_000078CC, 0);
 }
 #else
-extern "C" const float D_0001A610, D_0001A614; /* 200.0f, 16.0f */
 extern "C" void func_000078CC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 extern "C" void func_00008A98(void);
 extern "C" void func_0000EE64(Unk_D_0003089C *);
@@ -2183,7 +2022,7 @@ extern "C" void func_000076A0(s32 kind, s32 mode) {
         paf::PhXmBar *bar = D_0003089C->xmbar;
         s32 column = bar->curList;
         s32 item = bar->GetFocusedItemIndex(-1);
-        float time = D_0001A610;
+        float time = 200.0f;
         D_0003089C->xmbar->CloseOff(column, item, time, 0.0f);
     }
     func_0000D844(D_0003089C);
@@ -2192,7 +2031,7 @@ extern "C" void func_000076A0(s32 kind, s32 mode) {
         vsh::OptionMenu::Close(D_0001A9C0, D_00029E20, 0);
     }
     func_0000FC50(D_0003089C, 1);
-    D_0003089C->xmbar->SetInterval(0x74, D_0001A614, func_000078CC, 0);
+    D_0003089C->xmbar->SetInterval(0x74, 16.0f, func_000078CC, 0);
 }
 #endif
 
@@ -2200,13 +2039,12 @@ extern "C" void func_000076A0(s32 kind, s32 mode) {
 
 #if FW_VERSION == 102
 extern "C" s32 D_0001DEF4;
-extern "C" const float D_0001A618; /* 16.0f */
 extern "C" void func_000078CC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     if (D_0003089C->slotCount == 0) { if (D_0001DEF4 >= 9) {
         D_0001DEF4 = 0;
         w->KillTimerCB(0x74);
         func_0001AC5C(D_0003089C);
-        float interval = D_0001A618;
+        float interval = 16.0f;
     w->SetInterval(0x75, interval, func_000065EC, 0);
         return;
     } } 
@@ -2215,7 +2053,6 @@ extern "C" void func_000078CC(paf::PhWidget *w, paf::PhTimer *t, int id, void *a
 #endif
 
 #if FW_VERSION == 103
-extern "C" const float D_0001A618; /* 16.0f */
 /* wait while slots are in use, the bar items' textures are freed, at most nine ticks */
 extern "C" void func_000078CC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     if (D_0003089C->slotCount == 0) { if (D_0001E1A0 >= 9) {
@@ -2224,7 +2061,7 @@ extern "C" void func_000078CC(paf::PhWidget *w, paf::PhTimer *t, int id, void *a
         func_0000FC50(D_0003089C, 0);
         func_0001AC5C(D_0003089C);
         func_0000FC50(D_0003089C, 1);
-        float interval = D_0001A618;
+        float interval = 16.0f;
     w->SetInterval(0x75, interval, func_000065EC, 0);
         return;
     } } 
@@ -2308,14 +2145,14 @@ extern "C" void func_00008978(paf::View *view) {
             switch (D_0003089C->unk124) {
             case 0: {
                 D_0003089C->unkBC->unk18(13);
-                float time = D_00017914;
+                float time = 200.0f;
                 D_0003089C->unkB8->unk34(0, time);
                 iface->unk4();
                 break;
             }
             case 1: {
                 D_0003089C->unkBC->unk18(13);
-                float time = D_00017914;
+                float time = 200.0f;
                 D_0003089C->unkB8->unk34(0, time);
                 iface->unk8();
                 break;
@@ -2501,7 +2338,6 @@ extern "C" void func_00008834(void) {
 
 extern "C" const char D_0001AC3C[];
 extern "C" void func_000089F4(void);
-extern "C" const float D_00017914; /* 200.0f */
 /* the player plugin of the disc was loaded: start it (1: resume) */
 extern "C" void func_000088A4(paf::View *view) {
     if (D_0003089C->disc.unk4 == D_0003089C->unkB8->unk60() && view != 0) {
@@ -2510,7 +2346,7 @@ extern "C" void func_000088A4(paf::View *view) {
             switch (D_0003089C->unk124) {
             case 0: {
                 D_0003089C->unkBC->unk18(13);
-                float time = D_00017914;
+                float time = 200.0f;
                 D_0003089C->unkB8->unk34(0, time);
                 sce_paf_private_printf(D_0001AC3C, "LoadGamePlugin_Finished", 0x51A, func_0000FC50(D_0003089C, 1));
                 iface->unk4();
@@ -2518,7 +2354,7 @@ extern "C" void func_000088A4(paf::View *view) {
             }
             case 1: {
                 D_0003089C->unkBC->unk18(13);
-                float time = D_00017914;
+                float time = 200.0f;
                 D_0003089C->unkB8->unk34(0, time);
                 sce_paf_private_printf(D_0001AC3C, "LoadGamePlugin_Finished", 0x521, func_0000FC50(D_0003089C, 1));
                 iface->unk8();
@@ -2947,7 +2783,35 @@ void func_0000726C(s32 arg) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000726C);
+extern "C" void func_00008BE8(paf::View *view);
+/* ask for the parental lock password: activate or load the auth plugin (`arg`: what it is for) */
+void func_0000726C(s32 arg) {
+    func_0000FC50(D_0003089C, 1);
+    D_0003089C->unk55 = true;
+    D_0003089C->unk38 = arg;
+    paf::View *view = (paf::View *) paf::View::Find("auth_plugin");
+    if (view != 0) {
+        view->PageActivate(view->unk1C8);
+        return;
+    }
+    paf::Module mod("flash0:/vsh/module/auth_plugin.prx", 0, 0);
+    VmPluginIface *iface = (VmPluginIface *) mod.GetInterface(1);
+    paf::View::InitParam param;
+
+    param.name = "auth_plugin";
+    param.module = D_000179DC;
+    param.callbacks.unk0 = iface->unk0;
+    param.callbacks.unk4 = iface->unk4;
+#if FW_VERSION >= 103
+    param.callbacks.unk8 = iface->unkC;
+#else
+    param.callbacks.unk8 = iface->unk8;
+#endif
+    param.rco = "flash0:/vsh/resource/auth_plugin.rco";
+    param.unk34 = 0x30;
+    param.unk4C = 0xC;
+    paf::View::Load(param, func_00008BE8);
+}
 
 extern "C" void func_00008C8C(s32 result);
 /* the auth plugin was loaded: ask for the password */
@@ -3084,11 +2948,19 @@ void func_000075C0(paf::PhWidget *w, VmBarEvent *ev) {
         func_0000D5B0(D_0003089C);
 #endif
         paf::PhXmBar *bar = D_0003089C->xmbar;
+#if FW_VERSION >= 102
+        float t = 80.0f;
+#else
         float t = D_00017918;
+#endif
         bar->CloseOff(ev->unk14, ev->unk18, t, 0.0f);
     }
     if (func_00015B4C(D_0003089C) != 0) {
+#if FW_VERSION >= 102
+        w->SetTimeout(0x6F, 1000.0f, func_00007AE4, 0);
+#else
         w->SetTimeout(0x6F, D_0001791C, func_00007AE4, 0);
+#endif
     }
 }
 #endif
@@ -3103,11 +2975,11 @@ void func_000075C0(paf::PhWidget *w, VmBarEvent *ev) {
     if (func_0000D5F4(D_0003089C) != 0) {
         func_0000EE64(D_0003089C);
         paf::PhXmBar *bar = D_0003089C->xmbar;
-        float t = D_00017918;
+        float t = 80.0f;
         bar->CloseOff(ev->unk14, ev->unk18, t, 0.0f);
     }
     if (func_00015B4C(D_0003089C) != 0 && D_0003089C->unkB8->unk58() != 0) {
-        w->SetTimeout(0x6F, D_0001791C, func_000093E8, 0);
+        w->SetTimeout(0x6F, 1000.0f, func_000093E8, 0);
     }
 }
 #endif
@@ -3851,7 +3723,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A3F4);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" const float D_00029BF8, D_00029BFC, D_00029C00; /* 200.0f, 1.0f, 400.0f */
 #if FW_VERSION == 103
 extern "C" void func_0000F9D0(Unk_D_0003089C *);
 extern const char D_0001A7B4[]; /* "page_topmenu" */
@@ -3872,7 +3743,7 @@ extern "C" s32 func_00009778(s32 kind) {
             if (D_0001A9C0->PageRoot("page_info") != 0) {
                 vsh::SetButtonNavigationString_Back((const wchar_t *) scePaf_BB3CBD19(D_0003089C->unk5C, "msgsystem_back", -1));
                 vsh::ShowButtonNavigation_Back(true);
-                float time = D_00029BF8;
+                float time = 200.0f;
                 D_0003089C->xmbar->SetTopAlpha(0.0f, time, 0.0f);
                 D_0003089C->xmbar->SetOtherItemAlpha(0.0f, time, 0.0f);
             }
@@ -3892,10 +3763,10 @@ extern "C" s32 func_00009778(s32 kind) {
         return 0;
     case 5:
         if (func_00015A70(D_0003089C)) {
-            float a = D_00029BF8;
-            float b = D_00029BFC;
+            float a = 200.0f;
+            float b = 1.0f;
             D_0003089C->xmbar->SetTopAlpha(b, a, 0.0f);
-            float c = D_00029C00;
+            float c = 400.0f;
             D_0003089C->xmbar->ShowLabel(D_0003089C->xmbar->curList, a, c);
             switch (func_0000A82C(D_0003089C)->unk0) {
             case 10:
@@ -3926,7 +3797,7 @@ extern "C" s32 func_00009778(s32 kind) {
                 sceVshCommonGui_7B52F0E6(D_0001A9C0, D_00029E20, "plane_optionmenu", flag, "mlist_optionmenu", 0);
             }
             if (D_0003089C->unk70 != 0) {
-                sceVshCommonGui_61A1FA3A(D_0003089C->unk70, D_00029BF8, 0.0f);
+                sceVshCommonGui_61A1FA3A(D_0003089C->unk70, 200.0f, 0.0f);
             }
             D_0001A9C0->PageActivate(D_00029E20);
         }
@@ -4016,10 +3887,10 @@ extern "C" s32 func_00009778(s32 kind) {
         return 0;
     case 5:
         if (func_00015A70(D_0003089C)) {
-            float a = D_00029BF8;
-            float b = D_00029BFC;
+            float a = 200.0f;
+            float b = 1.0f;
             D_0003089C->xmbar->SetTopAlpha(b, a, 0.0f);
-            float c = D_00029C00;
+            float c = 400.0f;
             D_0003089C->xmbar->ShowLabel(D_0003089C->xmbar->curList, a, c);
             switch (func_0000A82C(D_0003089C)->unk0) {
             case 10:
@@ -4048,7 +3919,7 @@ extern "C" s32 func_00009778(s32 kind) {
                 sceVshCommonGui_7B52F0E6(D_0001A9C0, D_00029E20, "plane_optionmenu", flag, "mlist_optionmenu", 0);
             }
             if (D_0003089C->unk70 != 0) {
-                sceVshCommonGui_61A1FA3A(D_0003089C->unk70, D_00029BF8, 0.0f);
+                sceVshCommonGui_61A1FA3A(D_0003089C->unk70, 200.0f, 0.0f);
             }
             D_0001A9C0->PageActivate(D_00029E20);
         }
@@ -4221,7 +4092,6 @@ void func_000090AC(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" const float D_00017914; /* 200.0f */
 extern "C" void func_00009248(void);
 /* the player plugin of the disc was loaded: start it (1: resume) */
 extern "C" void func_00009114(paf::View *view) {
@@ -4231,7 +4101,7 @@ extern "C" void func_00009114(paf::View *view) {
             switch (D_0003089C->unk124) {
             case 0: {
                 D_0003089C->unkBC->unk1C(13);
-                float time = D_00017914;
+                float time = 200.0f;
                 D_0003089C->unkB8->unk34(0, time);
                 D_0003089C->unk150_9C = 1;
                 iface->unk4();
@@ -4239,7 +4109,7 @@ extern "C" void func_00009114(paf::View *view) {
             }
             case 1: {
                 D_0003089C->unkBC->unk1C(13);
-                float time = D_00017914;
+                float time = 200.0f;
                 D_0003089C->unkB8->unk34(0, time);
                 D_0003089C->unk150_9C = 1;
                 iface->unk8();
@@ -4352,7 +4222,31 @@ INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001DADC);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000726C);
+extern "C" void func_00009450(paf::View *view);
+/* ask for the parental lock password: activate or load the auth plugin (`arg`: what it is for) */
+void func_0000726C(s32 arg) {
+    func_0001228C(D_0003089C, 1);
+    D_0003089C->unk55 = true;
+    D_0003089C->unk38 = arg;
+    paf::View *view = (paf::View *) paf::View::Find("auth_plugin");
+    if (view != 0) {
+        view->PageActivate(view->unk1C8);
+        return;
+    }
+    paf::Module mod("flash0:/vsh/module/auth_plugin.prx", 0, 0);
+    VmPluginIface *iface = (VmPluginIface *) mod.GetInterface(1);
+    paf::View::InitParam param;
+
+    param.name = "auth_plugin";
+    param.module = D_000179DC;
+    param.callbacks.unk0 = iface->unk0;
+    param.callbacks.unk4 = iface->unk4;
+    param.callbacks.unk8 = iface->unkC;
+    param.rco = "flash0:/vsh/resource/auth_plugin.rco";
+    param.unk34 = 0x30;
+    param.unk4C = 0xC;
+    paf::View::Load(param, func_00009450);
+}
 
 #endif
 
@@ -4693,7 +4587,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A3E4);
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A3F4);
 
 #if FW_VERSION == 151
-extern "C" const float D_00029BF8, D_00029C34, D_00029C38; /* 16.66f, 200.0f, 1.0f */
 extern "C" s32 func_00004378(void);
 extern "C" void func_00007480(paf::PhWidget *, paf::PhTimer *, int, void *);
 extern "C" void func_0000FA78(Unk_D_0003089C *m, s32 err, s32);
@@ -4704,7 +4597,7 @@ extern "C" s32 func_0000A1AC(s32 kind) {
     case 2: {
         if (!D_0003089C->unk54) {
             paf::PhXmBar *bar = D_0003089C->xmbar;
-            bar->SetInterval(0x78, D_00029BF8, func_00007480, bar);
+            bar->SetInterval(0x78, 16.66f, func_00007480, bar);
         }
         Unk_D_0003089C *m = D_0003089C;
         m->unk54 = 1;
@@ -4725,8 +4618,8 @@ extern "C" s32 func_0000A1AC(s32 kind) {
         return 0;
     case 4:
         if (func_00015A70(D_0003089C)) {
-            float a = D_00029C34;
-            float b = D_00029C38;
+            float a = 200.0f;
+            float b = 1.0f;
             D_0003089C->xmbar->SetTopAlpha(b, a, 0.0f);
             D_0003089C->xmbar->ShowLabel(D_0003089C->xmbar->curList, a, 0.0f);
             s32 item = func_0000CB1C(D_0003089C)->unk0;
@@ -4815,7 +4708,6 @@ extern "C" s32 func_0000A1AC(s32 kind) {
     return 0;
 }
 #else
-extern "C" const float D_00029BF8, D_00029C34, D_00029C38; /* 16.66f, 200.0f, 1.0f */
 extern "C" s32 func_00004378(void);
 extern "C" void func_00007480(paf::PhWidget *, paf::PhTimer *, int, void *);
 extern "C" void func_0000FA78(Unk_D_0003089C *m, s32 err, s32);
@@ -4826,7 +4718,7 @@ extern "C" s32 func_0000A1AC(s32 kind) {
     case 2: {
         if (!D_0003089C->unk54) {
             paf::PhXmBar *bar = D_0003089C->xmbar;
-            bar->SetInterval(0x78, D_00029BF8, func_00007480, bar);
+            bar->SetInterval(0x78, 16.66f, func_00007480, bar);
         }
         Unk_D_0003089C *m = D_0003089C;
         m->unk54 = 1;
@@ -4847,8 +4739,8 @@ extern "C" s32 func_0000A1AC(s32 kind) {
         return 0;
     case 4:
         if (func_00015A70(D_0003089C)) {
-            float a = D_00029C34;
-            float b = D_00029C38;
+            float a = 200.0f;
+            float b = 1.0f;
             D_0003089C->xmbar->SetTopAlpha(b, a, 0.0f);
             D_0003089C->xmbar->ShowLabel(D_0003089C->xmbar->curList, a, 0.0f);
             s32 item = func_0000CB1C(D_0003089C)->unk0;
@@ -4952,7 +4844,31 @@ extern "C" void func_0000A4E4(void) {
 #if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001DBCC);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000726C);
+extern "C" void func_00009450(paf::View *view);
+/* ask for the parental lock password: activate or load the auth plugin (`arg`: what it is for) */
+void func_0000726C(s32 arg) {
+    func_0001228C(D_0003089C, 1);
+    D_0003089C->unk55 = true;
+    D_0003089C->unk38 = arg;
+    paf::View *view = (paf::View *) paf::View::Find("auth_plugin");
+    if (view != 0) {
+        view->PageActivate(view->unk1C8);
+        return;
+    }
+    paf::Module mod("flash0:/vsh/module/auth_plugin.prx", 0, 0);
+    VmPluginIface *iface = (VmPluginIface *) mod.GetInterface(1);
+    paf::View::InitParam param;
+
+    param.name = "auth_plugin";
+    param.module = D_000179DC;
+    param.callbacks.unk0 = iface->unk0;
+    param.callbacks.unk4 = iface->unk4;
+    param.callbacks.unk8 = iface->unkC;
+    param.rco = "flash0:/vsh/resource/auth_plugin.rco";
+    param.unk34 = 0x30;
+    param.unk4C = 0xC;
+    paf::View::Load(param, func_00009450);
+}
 
 #endif
 
@@ -5288,7 +5204,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A3E4);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A3F4);
 
-extern "C" const float D_00029BF8, D_00029C34, D_00029C38; /* 16.66f, 200.0f, 1.0f */
 extern "C" s32 func_00004378(void);
 extern "C" void func_00007480(paf::PhWidget *, paf::PhTimer *, int, void *);
 extern "C" void func_0000FA78(Unk_D_0003089C *m, s32 err, s32);
@@ -5299,7 +5214,7 @@ extern "C" s32 func_0000A1AC(s32 kind) {
     case 2: {
         if (!D_0003089C->unk54) {
             paf::PhXmBar *bar = D_0003089C->xmbar;
-            bar->SetInterval(0x78, D_00029BF8, func_00007480, bar);
+            bar->SetInterval(0x78, 16.66f, func_00007480, bar);
         }
         Unk_D_0003089C *m = D_0003089C;
         m->unk54 = 1;
@@ -5320,8 +5235,8 @@ extern "C" s32 func_0000A1AC(s32 kind) {
         return 0;
     case 4:
         if (func_00015A70(D_0003089C)) {
-            float a = D_00029C34;
-            float b = D_00029C38;
+            float a = 200.0f;
+            float b = 1.0f;
             D_0003089C->xmbar->SetTopAlpha(b, a, 0.0f);
             D_0003089C->xmbar->ShowLabel(D_0003089C->xmbar->curList, a, 0.0f);
             s32 item = func_0000CB1C(D_0003089C)->unk0;
@@ -5507,18 +5422,6 @@ s32 func_0000837C(s32 kind) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" float D_0001F66C;
-
-extern "C" float func_0000A70C(float v) {
-    float prev = D_0001F66C;
-    D_0001F66C = v;
-    return prev;
-}
-
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000A71C);
-#endif
-
 #if FW_VERSION < 201
 namespace paf {
 struct PhXmList840C : public PhXmList {
@@ -5534,6 +5437,115 @@ struct PhXmBar840C {
         return *(PhXmList840C **)((char *)lists + (curList << 2));
     }
 };
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" float D_0001F66C;
+
+extern "C" float func_0000A70C(float v) {
+    float prev = D_0001F66C;
+    D_0001F66C = v;
+    return prev;
+}
+
+extern "C" float D_0001F66C; /* how long the animations of the bar take */
+extern "C" void func_0000A71C(s32 mode) {
+    if (D_0003089C->unk150_9C) {
+        return;
+    }
+    switch (mode) {
+    case 0:
+        D_0003089C->xmbar->SetTopLabelAlpha(1.0f, D_0001F66C, 0.0f);
+        D_0003089C->xmbar->SetAnim(0x1000001, D_0001F66C, 0.0f, 4, vec4(-130.0f, 0.0f, 0.0f, 1.0f));
+        D_0003089C->xmbar->SelectOut(D_0001F66C);
+        D_0003089C->xmbar->IconMove(vec4(0.0f, 0.0f, 0.0f, 1.0f), D_0001F66C * 0.5f, 0.0f, false);
+        break;
+    case 1:
+        D_0003089C->xmbar->SetTopLabelAlpha(1.0f, D_0001F66C, 0.0f);
+        D_0003089C->xmbar->SetAnim(0x1000001, D_0001F66C, 0.0f, 4, vec4(-190.0f, 0.0f, 0.0f, 1.0f));
+        D_0003089C->xmbar->SelectIn(D_0001F66C, 48.0f, 0.0f);
+        D_0003089C->xmbar->IconMove(vec4(0.0f, 0.0f, 0.0f, 1.0f), D_0001F66C * 0.5f, 0.0f, false);
+        ((paf::PhXmBar840C *)D_0003089C->xmbar)->CurList()->ArrowMove(vec4(48.0f, 0.0f, 0.0f, 1.0f), D_0001F66C, 0.0f);
+        break;
+    case 2:
+        D_0003089C->xmbar->SetTopLabelAlpha(0.0f, D_0001F66C, 0.0f);
+        D_0003089C->xmbar->SetAnim(0x1000001, D_0001F66C, 0.0f, 4, vec4(-240.0f, 0.0f, 0.0f, 1.0f));
+        D_0003089C->xmbar->SelectIn(D_0001F66C, 48.0f, 0.0f);
+        ((paf::PhXmBar840C *)D_0003089C->xmbar)->CurList()->ArrowMove(vec4(38.0f, 0.0f, 0.0f, 1.0f), D_0001F66C, 0.0f);
+        break;
+    case 3:
+        func_0000A71C(2);
+        D_0003089C->xmbar->SetTopLabelAlpha(0.0f, 160.0f, D_0001F66C / 5.0f);
+        D_0003089C->xmbar->IconMove(vec4(-40.0f, 0.0f, 0.0f, 1.0f), D_0001F66C, 0.0f, false);
+        ((paf::PhXmBar840C *)D_0003089C->xmbar)->CurList()->ArrowMove(vec4(8.0f, 0.0f, 0.0f, 1.0f), D_0001F66C, (D_0001F66C + D_0001F66C) / 5.0f);
+        break;
+    case 4:
+        D_0003089C->xmbar->SelectIn(0.0f, 48.0f, 0.0f);
+        D_0003089C->xmbar->SetAnim(0x1000001, D_0001F66C, 0.0f, 4, vec4(-280.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    case 5:
+        D_0003089C->xmbar->SelectIn(0.0f, 38.0f, 0.0f);
+        D_0003089C->xmbar->SetAnim(0x1000001, D_0001F66C, 0.0f, 4, vec4(-270.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    case 6:
+        ((paf::PhXmBar840C *)D_0003089C->xmbar)->CurList()->BlinkEnd(10.0f);
+        D_0003089C->xmbar->SetOtherTopAlpha(0.5f, D_0001F66C, 0.0f);
+        D_0003089C->xmbar->SetOtherItemAlpha(0.5f, D_0001F66C, 0.0f);
+        D_0003089C->xmbar->SetAnim(0x1000001, D_0001F66C, 0.0f, 4, vec4(-165.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    case 7:
+        D_0003089C->xmbar->SetTopLabelAlpha(0.0f, D_0001F66C * 4.0f / 5.0f, D_0001F66C / 5.0f);
+        D_0003089C->xmbar->SetAnim(0x1000001, D_0001F66C, 0.0f, 4, vec4(-240.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    case 8:
+        D_0003089C->xmbar->SetTopLabelAlpha(0.0f, D_0001F66C * 4.0f / 5.0f, D_0001F66C / 5.0f);
+        D_0003089C->xmbar->SetAnim(0x1000001, D_0001F66C, 0.0f, 4, vec4(-290.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    case 9:
+        D_0003089C->xmbar->SetAnim(0x1000001, D_0001F66C, 0.0f, 4, vec4(-260.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    case 10:
+        D_0003089C->xmbar->SetAnim(0x1000001, D_0001F66C, 0.0f, 4, vec4(-330.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    case 11:
+        D_0003089C->xmbar->SetAnim(0x1000001, D_0001F66C, 0.0f, 4, vec4(-287.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    case 12:
+        D_0003089C->xmbar->ShowFade(D_0001F66C, 0.0f);
+        if (D_0003089C->unk48 != 0 && D_0003089C->unk48 != 6) {
+            ((paf::PhXmBar840C *)D_0003089C->xmbar)->CurList()->SetArrowAlpha(1.0f, D_0001F66C, 0.0f);
+            if (D_0003089C->unk48 == 3) {
+                func_0000A71C(3);
+            }
+        } else {
+            ((paf::PhXmBar840C *)D_0003089C->xmbar)->CurList()->SetArrowAlpha(0.0f, 0.0f, 0.0f);
+        }
+        return;
+    case 13:
+        D_0003089C->xmbar->HideFade(D_0001F66C, 0.0f);
+        if (D_0003089C->unk48 != 0 && D_0003089C->unk48 != 6) {
+            float time = D_0001F66C;
+            ((paf::PhXmBar840C *)D_0003089C->xmbar)->CurList()->SetArrowAlpha(0.0f, time, 0.0f);
+        }
+        return;
+    case 14:
+        D_0003089C->xmbar->SetFade(0.2f, D_0001F66C, 0.0f);
+        if (D_0003089C->unk48 != 0 && D_0003089C->unk48 != 6) {
+            float time = D_0001F66C;
+            ((paf::PhXmBar840C *)D_0003089C->xmbar)->CurList()->SetArrowAlpha(0.0f, time, 0.0f);
+        }
+        return;
+    case 15: {
+        paf::PhXmBar *bar = D_0003089C->xmbar;
+        float time = D_0001F66C;
+        bar->SetOtherItemAlpha(0.0f, time, 0.0f);
+        return;
+    }
+    default:
+        return;
+    }
+    D_0003089C->unk48 = mode;
 }
 #endif
 
@@ -5620,7 +5632,95 @@ extern "C" void func_0000840C(s32 mode) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000840C);
+extern "C" void func_0000840C(s32 mode) {
+    switch (mode) {
+    case 0:
+        D_0003089C->xmbar->SetTopLabelAlpha(1.0f, 200.0f, 0.0f);
+        D_0003089C->xmbar->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-130.0f, 0.0f, 0.0f, 1.0f));
+        D_0003089C->xmbar->SelectOut(200.0f);
+        D_0003089C->xmbar->IconMove(vec4(0.0f, 0.0f, 0.0f, 1.0f), 100.0f, 0.0f, false);
+        break;
+    case 1:
+        D_0003089C->xmbar->SetTopLabelAlpha(1.0f, 200.0f, 0.0f);
+        D_0003089C->xmbar->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-190.0f, 0.0f, 0.0f, 1.0f));
+        D_0003089C->xmbar->SelectIn(200.0f, 48.0f, 0.0f);
+        D_0003089C->xmbar->IconMove(vec4(0.0f, 0.0f, 0.0f, 1.0f), 100.0f, 0.0f, false);
+        ((paf::PhXmBar840C *)D_0003089C->xmbar)->CurList()->ArrowMove(vec4(48.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+        break;
+    case 2:
+        D_0003089C->xmbar->SetTopLabelAlpha(0.0f, 200.0f, 0.0f);
+        D_0003089C->xmbar->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-240.0f, 0.0f, 0.0f, 1.0f));
+        D_0003089C->xmbar->SelectIn(200.0f, 48.0f, 0.0f);
+        ((paf::PhXmBar840C *)D_0003089C->xmbar)->CurList()->ArrowMove(vec4(38.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+        break;
+    case 3:
+        func_0000840C(2);
+        D_0003089C->xmbar->SetTopLabelAlpha(0.0f, 160.0f, 40.0f);
+        D_0003089C->xmbar->IconMove(vec4(-40.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f, false);
+        ((paf::PhXmBar840C *)D_0003089C->xmbar)->CurList()->ArrowMove(vec4(8.0f, 0.0f, 0.0f, 1.0f), 200.0f, 80.0f);
+        break;
+    case 4:
+        D_0003089C->xmbar->SelectIn(0.0f, 48.0f, 0.0f);
+        D_0003089C->xmbar->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-280.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    case 5:
+        D_0003089C->xmbar->SelectIn(0.0f, 38.0f, 0.0f);
+        D_0003089C->xmbar->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-270.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    case 6:
+        ((paf::PhXmBar840C *)D_0003089C->xmbar)->CurList()->BlinkEnd(10.0f);
+        D_0003089C->xmbar->SetOtherTopAlpha(0.5f, 200.0f, 0.0f);
+        D_0003089C->xmbar->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
+        D_0003089C->xmbar->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-165.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    case 7:
+        D_0003089C->xmbar->SetTopLabelAlpha(0.0f, 160.0f, 40.0f);
+        D_0003089C->xmbar->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-240.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    case 8:
+        D_0003089C->xmbar->SetTopLabelAlpha(0.0f, 160.0f, 40.0f);
+        D_0003089C->xmbar->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-290.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    case 9:
+        D_0003089C->xmbar->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-260.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    case 10:
+        D_0003089C->xmbar->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-330.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    case 11:
+        D_0003089C->xmbar->SetAnim(0x1000001, 200.0f, 0.0f, 4, vec4(-287.0f, 0.0f, 0.0f, 1.0f));
+        break;
+    case 12:
+        D_0003089C->xmbar->ShowFade(200.0f, 0.0f);
+        if (D_0003089C->unk48 != 0 && D_0003089C->unk48 != 6) {
+            ((paf::PhXmBar840C *)D_0003089C->xmbar)->CurList()->SetArrowAlpha(1.0f, 200.0f, 0.0f);
+            if (D_0003089C->unk48 == 3) {
+                func_0000840C(3);
+            }
+        } else {
+            ((paf::PhXmBar840C *)D_0003089C->xmbar)->CurList()->SetArrowAlpha(0.0f, 0.0f, 0.0f);
+        }
+        return;
+    case 13:
+        D_0003089C->xmbar->HideFade(200.0f, 0.0f);
+        if (D_0003089C->unk48 != 0 && D_0003089C->unk48 != 6) {
+            ((paf::PhXmBar840C *)D_0003089C->xmbar)->CurList()->SetArrowAlpha(0.0f, 200.0f, 0.0f);
+        }
+        return;
+    case 14:
+        D_0003089C->xmbar->SetFade(0.2f, 200.0f, 0.0f);
+        if (D_0003089C->unk48 != 0 && D_0003089C->unk48 != 6) {
+            ((paf::PhXmBar840C *)D_0003089C->xmbar)->CurList()->SetArrowAlpha(0.0f, 200.0f, 0.0f);
+        }
+        return;
+    case 15:
+        D_0003089C->xmbar->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
+        return;
+    default:
+        return;
+    }
+    D_0003089C->unk48 = mode;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -5630,7 +5730,6 @@ s32 func_00013780(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" const float D_00029C94; /* 99.9f */
 /* play (or stop, time 99.9) the icon animation of a disc item */
 extern "C" void func_0000AE84(s32 column, s32 type, float time) {
     s32 id;
@@ -5669,7 +5768,7 @@ extern "C" void func_0000AE84(s32 column, s32 type, float time) {
     if (index < 0) {
         return;
     }
-    if (time == D_00029C94) {
+    if (time == 99.9f) {
         D_0003089C->xmbar->AnimIconStop(column, index);
         if (D_0003089C->unk70 != 0 && type == 0) {
             D_0003089C->unk70->PlayAnimIcon(false);
@@ -5695,7 +5794,7 @@ extern "C" void func_0000A4A0(s32 idx, s32 mode, float f) {
     default:
         return;
     }
-    if (f == D_00029C94) {
+    if (f == 99.9f) {
         D_0003089C->xmbar->AnimIconStop(idx, item);
         if (D_0003089C->unk70 != 0) {
             D_0003089C->unk70->PlayAnimIcon(false);
@@ -5753,26 +5852,26 @@ vec4 func_00014154(s32 kind) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 vec4 func_00014154(s32 kind) {
-    vec4 pos(0.0f, 0.0f, 0.0f, D_00029C98);
+    vec4 pos(0.0f, 0.0f, 0.0f, 1.0f);
 
     switch (kind) {
     case 0:
-        pos.x = D_00029C9C;
+        pos.x = -110.0f;
         break;
     case 1:
     case 3:
-        pos.x = D_00029CA0;
+        pos.x = -94.0f;
         break;
     case 2:
-        pos.x = D_00029CA4;
+        pos.x = -104.0f;
         break;
     case 4:
-        pos.x = D_00029CA8;
+        pos.x = -148.0f;
         break;
     case 5:
         break;
     case 6:
-        pos = D_0003089C->xmbar->GetPos(0, vec4(0.0f, 0.0f, 0.0f, D_00029C98));
+        pos = D_0003089C->xmbar->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
         break;
     }
     return pos;
@@ -5810,7 +5909,14 @@ void func_0000B1BC(bool on) {
     func_00012304(D_0003089C, on);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000B1F8);
+/* set the button bits of the main object, give the bar the focus back */
+extern "C" void func_0000B1F8(void) {
+    Unk_D_0003089C *m = D_0003089C;
+    m->unk24 |= 0xA;
+    m->unk55 = false;
+    m->xmbar->SetFocus(0, false);
+    vsh::ShowButtonNavigation_Back(false);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
