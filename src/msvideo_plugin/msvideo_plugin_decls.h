@@ -90,7 +90,6 @@ struct S5DE98;
 struct S_1AB14;
 struct S_3684;
 struct S_3AC0C;
-struct S_3EFC;
 struct S_C06C;
 struct Self30E34;
 struct Stbl498A4;
@@ -3529,13 +3528,6 @@ typedef struct MsvXmList {
     u8 pad334[8];
     s32 curIndex;
 } MsvXmList;
-
-typedef struct MsvToggle88 {
-    u8 pad0[0x88];
-    u8 active;
-    u8 pad89[3];
-    s32 state;
-} MsvToggle88;
 
 typedef struct MsvEvt8 {
     u8 pad0[8];
@@ -7241,11 +7233,11 @@ s32 func_00003684(struct S_3684 *obj);
 #endif
 void func_00003868(MsvPlayerCtrl *);
 #if FW_VERSION == 103
-void func_000038B0(struct S3194 *obj);
+void func_000038B0(MsvPlayerCtrl *obj);
 #endif
 void func_00003928(void);
 #if FW_VERSION == 150 || FW_VERSION == 152
-void func_0000399C(struct S3194 *obj);
+void func_0000399C(MsvPlayerCtrl *obj);
 #endif
 #if FW_VERSION == 103
 s32 func_000039B4(struct Obj464C *obj, void (*cb)(void));
@@ -7268,9 +7260,9 @@ u8 func_00003E90(MsvPlayerCtrl *arg0);
 void func_00003E94(struct Unk_func_00003E94_0 *arg0);
 void func_00003E9C(VideoStateObj *arg0);
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00003EFC(struct S_3EFC *obj);
+void func_00003EFC(MsvPlayerCtrl *obj);
 #else
-s32 func_00003EFC(struct S_3EFC *obj);
+s32 func_00003EFC(MsvPlayerCtrl *obj);
 #endif
 void func_00003F70(MsvPlayerCtrl *arg0);
 s32 func_00003F78(VideoStateObj *arg0);
@@ -7325,8 +7317,8 @@ void func_00004F80(MsvPlayerCtrl *player);
 #endif
 s32 func_00005224(struct Unk_func_00005224_0 *arg0);
 void func_0000522C(s32 a);
-void func_000052A8(MsvToggle88 *arg0);
-void func_000052C8(MsvToggle88 *arg0);
+void func_000052A8(MsvPlayerCtrl *arg0);
+void func_000052C8(MsvPlayerCtrl *arg0);
 void func_00005320(s32 arg0, s32 arg1);
 void func_00005358(void);
 #if FW_VERSION < 201

@@ -871,9 +871,9 @@ s32 func_00003CB8(MsvPlayerCtrl *);
 void func_00003CB8(MsvPlayerCtrl *);
 #endif
 #if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_00004440(s32 *, s32);
+s32 func_00004440(MsvPlayerCtrl *, s32);
 #else
-void func_00004440(s32 *, s32);
+void func_00004440(MsvPlayerCtrl *, s32);
 #endif
 }
 
@@ -922,7 +922,7 @@ s32 Obj299C::Method_299C() {
                 if (evA.err != 0) {
                     func_00005794((s32)this);
                     this->unk40 = 0;
-                    func_00003EFC((s32)this);
+                    func_00003EFC(this);
                     this->unk4C = 1;
                     return 0;
                 }
@@ -959,7 +959,7 @@ s32 Obj299C::Method_299C() {
                         func_00003CB8(this);
                         break;
                     case 7:
-                        func_00004440((s32 *)this, 0);
+                        func_00004440(this, 0);
                         break;
                     }
                     this->unk44 = 0;
@@ -1240,7 +1240,7 @@ s32 Obj299C::Method_299C() {
                 done = func_00003CB8(this);
                 break;
             case 7:
-                done = func_00004440((s32 *)this, 0);
+                done = func_00004440(this, 0);
                 break;
             default:
                 done = 1;
@@ -1270,9 +1270,9 @@ s32 Obj299C::Method_299C() {
             s32 evType = evA.type;
             if (hasA != 0) {
                 if (evA.err != 0) {
-                    func_0000519C((MsvToggle88 *)this);
+                    func_0000519C(this);
                     this->unk40 = 0;
-                    func_00003EFC((S_3EFC *)this);
+                    func_00003EFC(this);
                     this->unk4C = 1;
                     this->unk50 = evA.err;
                     return 0;
@@ -1286,7 +1286,7 @@ s32 Obj299C::Method_299C() {
                     this->unk484 = 0;
                 }
                 if (evA.type == 2 && evA.sub == 1) {
-                    func_0000519C((MsvToggle88 *)this);
+                    func_0000519C(this);
                     this->unk40 = 0;
                     func_00002F8C(this);
                     if (this->unk20 != 0 && this->unk14 != 0) {
@@ -1301,7 +1301,7 @@ s32 Obj299C::Method_299C() {
                 }
                 this->unk4D = 0;
                 if (evA.type == 2 && evA.sub == 0) {
-                    func_0000519C((MsvToggle88 *)this);
+                    func_0000519C(this);
                     this->unk40 = 0;
                     if (this->unk38 == 1) {
                         this->Method_3798();
@@ -1320,11 +1320,11 @@ s32 Obj299C::Method_299C() {
                     (this->unk40 == 0xC && evA.type == 1) ||
                     (this->unk40 == 0xA && evA.type == 1) ||
                     (this->unk40 == 1 && evA.type == 1)) {
-                    func_0000519C((MsvToggle88 *)this);
+                    func_0000519C(this);
                     clearState = 1;
                 }
                 if (evType == 3 && this->unk40 == 3) {
-                    func_0000519C((MsvToggle88 *)this);
+                    func_0000519C(this);
                     if (this->unk4C != 0) {
                         this->unk4C = 0;
                         ret = this->unk50 == 0x601 ? 3 : 2;
@@ -1374,7 +1374,7 @@ s32 Obj299C::Method_299C() {
                     if (this->unk44 != 0) {
                         switch (this->unk44) {
                         case 1:
-                            func_000038B0((S3194 *)this);
+                            func_000038B0(this);
                             this->unk44 = 0;
                             break;
                         case 5:
@@ -1392,7 +1392,7 @@ s32 Obj299C::Method_299C() {
                             }
                             break;
                         case 7:
-                            if (func_00004440((s32 *)this, 0) != 0) {
+                            if (func_00004440(this, 0) != 0) {
                                 this->unk44 = 0;
                             } else {
                                 this->unk54 = 0x78;
@@ -1428,7 +1428,7 @@ end:
     sceKernelPowerTick(0);
     if (this->unk490 != 0) {
         if ((u32)++this->unk490 >= 0xB5) {
-            func_0000519C((MsvToggle88 *)this);
+            func_0000519C(this);
             if (this->unk40 == 2 && this->cb47C != 0) {
                 this->cb47C();
                 this->cb47C = 0;
@@ -1696,7 +1696,7 @@ extern "C" void func_00002D1C(Player02D1C *o) {
     o->unk50 = 0;
     o->unk54 = 0;
     o->unk8C = 0;
-    func_000052C8((MsvToggle88 *)o);
+    func_000052C8((MsvPlayerCtrl *)o);
 }
 
 extern "C" {
@@ -1737,7 +1737,7 @@ s32 Obj299C::Method_299C() {
                 done = func_00003CB8(this);
                 break;
             case 7:
-                done = func_00004440((s32 *)this, 0);
+                done = func_00004440(this, 0);
                 break;
             default:
                 done = 1;
@@ -1767,7 +1767,7 @@ s32 Obj299C::Method_299C() {
             s32 evType = evA.type;
             if (hasA != 0) {
                 if (evA.err != 0) {
-                    func_000052C8((MsvToggle88 *)this);
+                    func_000052C8(this);
                     this->unk40 = 0;
                     this->unk50 = evA.err;
                     if (this->unk4D != 0) {
@@ -1775,7 +1775,7 @@ s32 Obj299C::Method_299C() {
                         this->unk4C = 0;
                         return evA.err == 0x601 ? 3 : 2;
                     }
-                    func_00003EFC((S_3EFC *)this);
+                    func_00003EFC(this);
                     this->unk4C = 1;
                     return 0;
                 }
@@ -1788,7 +1788,7 @@ s32 Obj299C::Method_299C() {
                     this->unk484 = 0;
                 }
                 if (evA.type == 2 && evA.sub == 1) {
-                    func_000052C8((MsvToggle88 *)this);
+                    func_000052C8(this);
                     this->unk40 = 0;
                     func_000036EC(this);
                     if (this->unk20 != 0 && this->unk14 != 0) {
@@ -1803,7 +1803,7 @@ s32 Obj299C::Method_299C() {
                 }
                 this->unk4E = 0;
                 if (evA.type == 2 && evA.sub == 0) {
-                    func_000052C8((MsvToggle88 *)this);
+                    func_000052C8(this);
                     this->unk40 = 0;
                     if (this->unk38 == 1) {
                         this->Method_3798();
@@ -1822,12 +1822,12 @@ s32 Obj299C::Method_299C() {
                     (this->unk40 == 0xC && evA.type == 1) ||
                     (this->unk40 == 0xA && evA.type == 1) ||
                     (this->unk40 == 1 && evA.type == 1)) {
-                    func_000052C8((MsvToggle88 *)this);
+                    func_000052C8(this);
                     clearState = 1;
                 }
                 if (evType == 3 && this->unk4D != 0) {
                     this->unk4D = 0;
-                    func_000052C8((MsvToggle88 *)this);
+                    func_000052C8(this);
                     if (this->unk4C != 0) {
                         this->unk4C = 0;
                         ret = this->unk50 == 0x601 ? 3 : 2;
@@ -1877,7 +1877,7 @@ s32 Obj299C::Method_299C() {
                     if (this->unk44 != 0) {
                         switch (this->unk44) {
                         case 1:
-                            func_0000399C((S3194 *)this);
+                            func_0000399C(this);
                             this->unk44 = 0;
                             break;
                         case 5:
@@ -1895,7 +1895,7 @@ s32 Obj299C::Method_299C() {
                             }
                             break;
                         case 7:
-                            if (func_00004440((s32 *)this, 0) != 0) {
+                            if (func_00004440(this, 0) != 0) {
                                 this->unk44 = 0;
                             } else {
                                 this->unk54 = 0x78;
@@ -1933,7 +1933,7 @@ end:
     }
     if (this->unk490 != 0) {
         if ((u32)++this->unk490 >= 0xB5) {
-            func_000052C8((MsvToggle88 *)this);
+            func_000052C8(this);
             if (this->unk40 == 2 && this->cb47C != 0) {
                 this->cb47C();
                 this->cb47C = 0;
@@ -2273,28 +2273,28 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00003AB0);
 #if FW_VERSION == 103
 extern "C" void func_0000517C(MsvPlayerCtrl *);
 
-extern "C" void func_000038B0(struct S3194 *obj) {
+extern "C" void func_000038B0(MsvPlayerCtrl *obj) {
     if (MSV_PLAYER_BUSY(obj)) {
         return;
     }
-    if (((Obj4208 *)obj)->m8 == 0) {
+    if (obj->iface08 == 0) {
         return;
     }
-    if (((MsvPlayerCtrl *)obj)->unk38 == 1 && ((MsvPlayerCtrl *)obj)->unk4D) {
-        ((MsvPlayerCtrl *)obj)->unk44 = 1;
+    if (obj->unk38 == 1 && obj->unk4D) {
+        obj->unk44 = 1;
         func_00003AB0((struct S3AB0 *)obj, 0);
         return;
     }
-    ((Obj4208 *)obj)->m8->vAC();
+    ((Core4208 *) obj->iface08)->vAC();
     s32 mode, speed;
-    if (((Obj4208 *)obj)->m8->v80(&mode, &speed) == 0 && mode != 2 && ((Obj4208 *)obj)->m8->v7C(2, 1) == 0) {
-        if (((MsvPlayerCtrl *)obj)->unk20 && ((Obj4208 *)obj)->m14 != 0) {
-            func_0001CDA0((struct MsvPlayMarks *)(((Obj4208 *)obj)->m14), 0);
+    if (((Core4208 *) obj->iface08)->v80(&mode, &speed) == 0 && mode != 2 && ((Core4208 *) obj->iface08)->v7C(2, 1) == 0) {
+        if (obj->unk20 && obj->unk14 != 0) {
+            func_0001CDA0((struct MsvPlayMarks *) obj->unk14, 0);
         }
-        ((Obj4208 *)obj)->m40 = 1;
-        func_0000517C((MsvPlayerCtrl *)obj);
+        obj->unk40 = 1;
+        func_0000517C(obj);
     }
-    ((Obj4208 *)obj)->m8->vB0();
+    ((Core4208 *) obj->iface08)->vB0();
 }
 
 struct Player39B4 { u8 pad00[0x2C]; s32 unk2C; s32 unk30; u8 pad34[0xC]; long unk40; u8 pad44[4]; s32 unk48; u8 pad4C[0x43C]; void (*unk488)(void); };
@@ -2388,28 +2388,28 @@ extern "C" void func_00003AB0(struct S3AB0 *obj, u8 arg1) {
 
 extern "C" void func_0000517C(MsvPlayerCtrl *);
 
-extern "C" void func_0000399C(struct S3194 *obj) {
+extern "C" void func_0000399C(MsvPlayerCtrl *obj) {
     if (MSV_PLAYER_BUSY(obj)) {
         return;
     }
-    if (((Obj4208 *)obj)->m8 == 0) {
+    if (obj->iface08 == 0) {
         return;
     }
-    if (((MsvPlayerCtrl *)obj)->unk38 == 1 && ((MsvPlayerCtrl *)obj)->unk4E) {
-        ((MsvPlayerCtrl *)obj)->unk44 = 1;
+    if (obj->unk38 == 1 && obj->unk4E) {
+        obj->unk44 = 1;
         func_00003AB0((struct S3AB0 *)obj, 0);
         return;
     }
-    ((Obj4208 *)obj)->m8->vAC();
+    ((Core4208 *) obj->iface08)->vAC();
     s32 mode, speed;
-    if (((Obj4208 *)obj)->m8->v80(&mode, &speed) == 0 && mode != 2 && ((Obj4208 *)obj)->m8->v7C(2, 1) == 0) {
-        if (((MsvPlayerCtrl *)obj)->unk20 && ((Obj4208 *)obj)->m14 != 0) {
-            func_0001CDA0((struct MsvPlayMarks *)(((Obj4208 *)obj)->m14), 0);
+    if (((Core4208 *) obj->iface08)->v80(&mode, &speed) == 0 && mode != 2 && ((Core4208 *) obj->iface08)->v7C(2, 1) == 0) {
+        if (obj->unk20 && obj->unk14 != 0) {
+            func_0001CDA0((struct MsvPlayMarks *) obj->unk14, 0);
         }
-        ((Obj4208 *)obj)->m40 = 1;
-        func_0000517C((MsvPlayerCtrl *)obj);
+        obj->unk40 = 1;
+        func_0000517C(obj);
     }
-    ((Obj4208 *)obj)->m8->vB0();
+    ((Core4208 *) obj->iface08)->vB0();
 }
 
 struct Player39B4 { u8 pad00[0x2C]; s32 unk2C; s32 unk30; u8 pad34[0xC]; long unk40; u8 pad44[4]; s32 unk48; u8 pad4C[0x38]; void (*unk84)(void); };
@@ -2529,44 +2529,27 @@ struct W8_3EFC {
 #endif
     virtual s32 vF8(u32 *);
 };
-struct S_3EFC {
-    u8 pad0[8];
-    W8_3EFC *w8;
-    void *iface0C;
-    s32 unk10;
-    void *p14;
-    u8 pad18[0x24];
-    s32 w3C;
-    s32 w40;
-    s32 w44;
-    u32 w48;
-    u8 b4C;
-    u8 b4D;
-    u8 pad4E[2];
-    u8 pad50[0x400 + LAYOUT_103_P8];
-    u32 w450;
-};
 #endif
 
 #if FW_VERSION == 100
-s32 func_00003EFC(struct S_3EFC *obj) {
-    if (obj->w8 != 0) {
-        obj->w8->vAC();
+s32 func_00003EFC(MsvPlayerCtrl *obj) {
+    if (obj->iface08 != 0) {
+        ((W8_3EFC *) obj->iface08)->vAC();
         u32 buf[4];
-        if (obj->w8->vF8(buf) == 0) {
-            if (buf[3] >= obj->w48 - 90000) {
-                obj->w450 = (u32) -1;
+        if (((W8_3EFC *) obj->iface08)->vF8(buf) == 0) {
+            if (buf[3] >= obj->unk48 - 90000) {
+                obj->unk450 = (u32) -1;
             } else {
-                obj->w450 = buf[3];
+                obj->unk450 = buf[3];
             }
         }
-        if (obj->w8->v70(0) == 0) {
-            if (obj->p14 != 0) {
-                func_0001CDA0((struct MsvPlayMarks *)((s32) obj->p14), 1);
+        if (((W8_3EFC *) obj->iface08)->v70(0) == 0) {
+            if (obj->unk14 != 0) {
+                func_0001CDA0((struct MsvPlayMarks *) obj->unk14, 1);
             }
-            obj->w40 = 3;
+            obj->unk40 = 3;
         }
-        obj->w8->vB0();
+        ((W8_3EFC *) obj->iface08)->vB0();
     }
 }
 #endif
@@ -2584,12 +2567,12 @@ extern "C" void func_0001C8A4(s32, s32);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_0000399C(struct S3194 *);
+extern "C" void func_0000399C(MsvPlayerCtrl *);
 extern "C" s32 func_00003AA0(struct Obj464C *, void (*)(void));
 #endif
 
 #if FW_VERSION == 103
-extern "C" void func_000038B0(struct S3194 *);
+extern "C" void func_000038B0(MsvPlayerCtrl *);
 extern "C" s32 func_000039B4(struct Obj464C *, void (*)(void));
 #endif
 
@@ -2623,37 +2606,37 @@ void func_00003E9C(VideoStateObj *arg0) {
 #if FW_VERSION == 103
 extern "C" M2C_UNK sceKernelDelayThread(s32);
 /* stops the movie and remembers where it was; a busy decoder is asked up to ten times */
-extern "C" void func_00003EFC(struct S_3EFC *obj) {
-    if (obj->b4C) return;
-    if (obj->w8 != 0) {
-        obj->w8->vAC();
+extern "C" void func_00003EFC(MsvPlayerCtrl *obj) {
+    if (obj->unk4C) return;
+    if (obj->iface08 != 0) {
+        ((W8_3EFC *) obj->iface08)->vAC();
         u32 buf[4];
-        if (obj->w8->vF8(buf) == 0) {
-            if (buf[3] >= obj->w48 - 90000) {
-                obj->w450 = (u32) -1;
+        if (((W8_3EFC *) obj->iface08)->vF8(buf) == 0) {
+            if (buf[3] >= obj->unk48 - 90000) {
+                obj->unk450 = (u32) -1;
             } else {
-                obj->w450 = buf[3];
+                obj->unk450 = buf[3];
             }
         }
-        s32 r = obj->w8->v70(0);
+        s32 r = ((W8_3EFC *) obj->iface08)->v70(0);
         if (r == 0) {
-            if (obj->p14 != 0) {
-                func_0001CDA0((struct MsvPlayMarks *) obj->p14, 1);
+            if (obj->unk14 != 0) {
+                func_0001CDA0((struct MsvPlayMarks *) obj->unk14, 1);
             }
-            obj->w40 = 3;
+            obj->unk40 = 3;
         }
-        obj->w8->vB0();
+        ((W8_3EFC *) obj->iface08)->vB0();
         if (r != 0) {
             s32 n = 0;
             while (n < 10 && r == 8) {
                 n++;
-                r = obj->w8->v20(0);
+                r = ((W8_3EFC *) obj->iface08)->v20(0);
                 sceKernelDelayThread(1000);
             }
             if (n < 10) {
-                obj->w40 = 3;
-                if (obj->p14 != 0) {
-                    func_0001CDA0((struct MsvPlayMarks *) obj->p14, 1);
+                obj->unk40 = 3;
+                if (obj->unk14 != 0) {
+                    func_0001CDA0((struct MsvPlayMarks *) obj->unk14, 1);
                 }
             }
         }
@@ -2665,48 +2648,48 @@ extern "C" void func_00003EFC(struct S_3EFC *obj) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_000099E8(void *, void *);
 /* stops the movie and remembers where it was; a busy decoder is asked up to ten times */
-extern "C" void func_00003EFC(struct S_3EFC *obj) {
-    if (obj->b4D) return;
-    if (obj->b4C) return;
-    if (obj->w8 != 0) {
-        obj->w8->vAC();
+extern "C" void func_00003EFC(MsvPlayerCtrl *obj) {
+    if (obj->unk4D) return;
+    if (obj->unk4C) return;
+    if (obj->iface08 != 0) {
+        ((W8_3EFC *) obj->iface08)->vAC();
         u32 pos;
-        if (obj->iface0C != 0 && (func_000099E8(obj->iface0C, &pos), pos < obj->w48 - 90000)) {
+        if (obj->iface0C != 0 && (func_000099E8(obj->iface0C, &pos), pos < obj->unk48 - 90000)) {
             D_0004CE9C.pos = pos;
         } else {
             D_0004CE9C.pos = -1;
         }
-        D_0004CE9C.unk84 = obj->w3C;
-        s32 r = obj->w8->v70(0);
+        D_0004CE9C.unk84 = obj->unk3C;
+        s32 r = ((W8_3EFC *) obj->iface08)->v70(0);
         if (r == 0) {
-            obj->b4D = 1;
-            if (obj->p14 != 0) {
-                func_0001CDA0((struct MsvPlayMarks *) obj->p14, 1);
+            obj->unk4D = 1;
+            if (obj->unk14 != 0) {
+                func_0001CDA0((struct MsvPlayMarks *) obj->unk14, 1);
             }
-            obj->w40 = 3;
+            obj->unk40 = 3;
         }
-        obj->w8->vB0();
+        ((W8_3EFC *) obj->iface08)->vB0();
         if (r != 0) {
             u32 n = 0;
             while (n < 10 && r == 8) {
                 s32 st[4];
                 n++;
-                r = obj->w8->v20(0);
+                r = ((W8_3EFC *) obj->iface08)->v20(0);
                 ((s32 (*)(s32, s32 *)) func_00005684)((s32) obj, st);
                 func_000056C0((s32) obj);
             }
             if (n < 10) {
                 if (r == 0) {
-                    obj->b4D = 1;
-                    obj->w40 = 3;
-                    if (obj->p14 != 0) {
-                        func_0001CDA0((struct MsvPlayMarks *) obj->p14, 1);
+                    obj->unk4D = 1;
+                    obj->unk40 = 3;
+                    if (obj->unk14 != 0) {
+                        func_0001CDA0((struct MsvPlayMarks *) obj->unk14, 1);
                     }
                 }
             }
         }
     }
-    func_000052C8((MsvToggle88 *) obj);
+    func_000052C8(obj);
 }
 #endif
 
@@ -2860,18 +2843,18 @@ extern "C" void func_000044D4(Obj4208 *obj, s32 a1);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" s32 func_00004440(s32 *a0, s32 a1);
+extern "C" s32 func_00004440(MsvPlayerCtrl *a0, s32 a1);
 #endif
 
 #if FW_VERSION == 100
-extern "C" void func_00004440(s32 *a0, s32 a1);
+extern "C" void func_00004440(MsvPlayerCtrl *a0, s32 a1);
 
-void func_00004440(s32 *a0, s32 a1) {
-    Core4208 *o = (Core4208 *) a0[2];
+void func_00004440(MsvPlayerCtrl *a0, s32 a1) {
+    Core4208 *o = (Core4208 *) a0->iface08;
     if (__builtin_expect(o != 0, 0)) {
         o->vAC();
         func_000044D4((Obj4208 *) a0, a1);
-        ((Core4208 *) a0[2])->vB0();
+        ((Core4208 *) a0->iface08)->vB0();
     }
 }
 #endif
@@ -3066,16 +3049,16 @@ extern "C" void func_00003684(struct S_3684 *obj) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_00004440(s32 *a0, s32 a1) {
+s32 func_00004440(MsvPlayerCtrl *a0, s32 a1) {
     if (MSV_PLAYER_BUSY(a0)) {
         return 0;
     }
     s32 ret = 0;
-    Core4208 *o = (Core4208 *) a0[2];
+    Core4208 *o = (Core4208 *) a0->iface08;
     if (__builtin_expect(o != 0, 0)) {
         o->vAC();
         ret = func_000044D4((Obj4208 *) a0, a1);
-        ((Core4208 *) a0[2])->vB0();
+        ((Core4208 *) a0->iface08)->vB0();
     }
     return ret;
 }

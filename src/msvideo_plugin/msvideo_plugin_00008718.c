@@ -2221,7 +2221,7 @@ extern "C" void func_0000BDC0(Unk_D_000663E8 *o, s32 mode) {
     if (mode != 2) {
         if (o->unk24 != 0 && o->unk20 != 0) {
             if (o->unk30 >= 0) {
-                func_00003EFC((struct S_3EFC *) o->unk20);
+                func_00003EFC((MsvPlayerCtrl *) o->unk20);
             }
             Info5A70 info;
             func_00018EF0((void *) o->unk24, o->selected, &info);
@@ -2298,7 +2298,7 @@ extern "C" void func_0000BDC0(Unk_D_000663E8 *o, s32 mode) {
     if (mode != 2 && mode != 3) {
         if (o->unk24 != 0 && o->unk20 != 0) {
             if (o->unk30 >= 0) {
-                func_00003EFC((struct S_3EFC *) o->unk20);
+                func_00003EFC((MsvPlayerCtrl *) o->unk20);
             }
             Info5A70 info;
             func_00018EF0((void *) o->unk24, o->selected, &info);
@@ -3572,7 +3572,7 @@ extern "C" void func_0000D2D0(Unk_D_000663E8 *o, u32 cmd) {
         case 1:
         default:
             if (o->flag34) {
-                func_0000399C((struct S3194 *) o->unk20);
+                func_0000399C((MsvPlayerCtrl *) o->unk20);
             } else {
                 func_00002D1C((struct Player02D1C *) o->unk20);
                 if (cmd == 1) {
@@ -3583,7 +3583,7 @@ extern "C" void func_0000D2D0(Unk_D_000663E8 *o, u32 cmd) {
             }
             break;
         case 3:
-            func_0000399C((struct S3194 *) o->unk20);
+            func_0000399C((MsvPlayerCtrl *) o->unk20);
             break;
         case 2:
             func_00003E9C((VideoStateObj *) o->unk20);
@@ -3783,7 +3783,7 @@ extern "C" void func_0000CB44(Unk_D_000663E8 *o, u32 cmd) {
         case 1:
         default:
             if (o->flag34) {
-                func_000038B0((struct S3194 *) o->unk20);
+                func_000038B0((MsvPlayerCtrl *) o->unk20);
             } else {
                 if (cmd == 1) {
                     func_00002CF8((Obj02954 *) o->unk20);

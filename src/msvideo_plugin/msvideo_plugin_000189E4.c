@@ -1133,12 +1133,12 @@ s32 Obj_1FB04::Method_1FB04(Ev_1FB04 *ev) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00003AA0(struct Obj464C *, void (*)(void));
-extern "C" void func_0000399C(struct S3194 *);
+extern "C" void func_0000399C(MsvPlayerCtrl *);
 #endif
 
 #if FW_VERSION == 103
 extern "C" s32 func_000039B4(struct Obj464C *, void (*)(void));
-extern "C" void func_000038B0(struct S3194 *);
+extern "C" void func_000038B0(MsvPlayerCtrl *);
 #endif
 
 #if FW_VERSION < 201
@@ -1224,9 +1224,9 @@ void func_0001FCF4(VideoStateObj *arg0) {
         temp_v0_2 = func_00004B24(temp_v0);
         if (temp_v0_2 == 4) {
 #if FW_VERSION >= 150
-            func_0000399C((struct S3194 *) arg0->unk0C);
+            func_0000399C((MsvPlayerCtrl *) arg0->unk0C);
 #elif FW_VERSION >= 103
-            func_000038B0((struct S3194 *) arg0->unk0C);
+            func_000038B0((MsvPlayerCtrl *) arg0->unk0C);
 #else
             func_00003194(arg0->unk0C);
 #endif
