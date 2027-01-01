@@ -1050,31 +1050,190 @@ s32 Class_00043250_Sub::Method_38488(s32 mode, s32 a2, s32 a3) {
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003C70C);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003C864);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003CB18);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003CC60);
+void Class_00043250_Sub::Method_3878C(u8 backward) {
+    s32 start = this->mE0;
+    start += !backward;
+    AvPicNode *st = this->m88.pic;
+    if (st == 0) st = &this->m90;
+    s32 id = st->unk18;
+    this->m4C->v5C();
+    if (start < 0) {
+        start = 0;
+    }
+    s32 n = this->m4C->v48(id);
+    Arg_38CFC *ent;
+    if (backward) {
+        for (s32 i = start; i >= 0; i--) {
+            if (this->m4C->v54(id, i, (void **)&ent) != 0) {
+                continue;
+            }
+            if (ent->f10 < st->unk1C) {
+                break;
+            }
+            if (ent->f0 == 5) {
+                this->mDC = this->m4C->v5C_103(i);
+                if ((u32)this->mDC >= 2 && this->f50 != NULL) {
+                    this->f50->v14(this->mDC - 1);
+                }
+                this->Method_38BE8((Arg_38BE8 *)ent);
+            } else if (ent->f0 == 0x10) {
+                this->Method_38CFC(ent);
+            }
+            if (i > 0) {
+                this->mE0 = i - 1;
+            }
+        }
+    } else {
+        for (s32 i = start; i < n; i++) {
+            u32 lim = st->unk1C + ((u32)st->unk24 * 0xBBB) / 2 - 1;
+            if (this->m4C->v54(id, i, (void **)&ent) != 0) {
+                continue;
+            }
+            if (ent->f10 >= lim) {
+                break;
+            }
+            if (ent->f0 == 5) {
+                this->mDC = this->m4C->v5C_103(i);
+                if (this->f50 != NULL) {
+                    this->f50->v14(this->mDC);
+                }
+                this->Method_38BE8((Arg_38BE8 *)ent);
+            } else if (ent->f0 == 0x10) {
+                this->Method_38CFC(ent);
+            }
+            this->mE0 = i;
+        }
+    }
+    this->m4C->v60();
+}
 #endif
 
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003C70C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003C864);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003CB18);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003CC60);
 #endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B02C);
+#endif
 
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B184);
+#if FW_VERSION >= 103 && FW_VERSION < 152
+void Class_00043250_Sub::Method_3878C(u8 backward) {
+    s32 i = this->mE0;
+    i += !backward;
+    AvPicNode *st = this->m88.pic;
+    if (st == 0) st = &this->m90;
+    s32 id = st->unk18;
+    this->m4C->v5C();
+    if (i < 0) {
+        i = 0;
+    }
+    s32 n = this->m4C->v48(id);
+    Arg_38CFC *ent;
+    if (backward) {
+        for (; i >= 0; i--) {
+            if (this->m4C->v54(id, i, (void **)&ent) != 0) {
+                continue;
+            }
+            if (ent->f10 < st->unk1C) {
+                break;
+            }
+            if (ent->f0 == 5) {
+                this->mDC = this->m4C->v5C_103(i);
+                if ((u32)this->mDC >= 2 && this->f50 != NULL) {
+                    this->f50->v14(this->mDC - 1);
+                }
+                this->Method_38BE8((Arg_38BE8 *)ent);
+            } else if (ent->f0 == 0x10) {
+                this->Method_38CFC(ent);
+            }
+            if (i > 0) {
+                this->mE0 = i - 1;
+            }
+        }
+    } else {
+        for (; i < n; i++) {
+            u32 lim = st->unk1C + ((u32)st->unk24 * 0xBBB) / 2 - 1;
+            if (this->m4C->v54(id, i, (void **)&ent) != 0) {
+                continue;
+            }
+            if (ent->f10 >= lim) {
+                break;
+            }
+            if (ent->f0 == 5) {
+                this->mDC = this->m4C->v5C_103(i);
+                if (this->f50 != NULL) {
+                    this->f50->v14(this->mDC);
+                }
+                this->Method_38BE8((Arg_38BE8 *)ent);
+            } else if (ent->f0 == 0x10) {
+                this->Method_38CFC(ent);
+            }
+            this->mE0 = i;
+        }
+    }
+    this->m4C->v60();
+}
+#endif
 
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B438);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void Class_00043250_Sub::Method_3893C() {
+    AvPicNode *st = this->m88.pic;
+    if (st == 0) st = &this->m90;
+    s32 id = st->unk18;
+    u32 lim = st->unk1C + ((u32)st->unk24 * 0xBBB) / 2;
+    this->m4C->v5C();
+    s32 n = this->m4C->v48(id);
+    for (s32 i = 0; i < n; i++) {
+        Ent_3893C *ent;
+        if (this->m4C->v54(id, i, (void **)&ent) != 0) {
+            continue;
+        }
+        if (ent->f10 < st->unk1C) {
+            this->mE0 = i;
+            continue;
+        }
+        if (ent->f10 >= lim) {
+            break;
+        }
+        if (ent->f0 == 0x10 && ent->f10 >= st->unk1C) {
+            this->Method_38CFC((Arg_38CFC *)ent);
+        }
+        this->mE0 = i;
+        continue;       /* redundant: reproduces the original source */
+    }
+    this->m4C->v60();
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B580);
+void Class_00043250_Sub::Method_38A9C() {
+    AvPicNode *st = this->m88.pic;
+    if (st == 0) st = &this->m90;
+    this->m4C->v5C();
+    s32 num = this->m4C->v38();
+    u32 lim = st->unk1C + ((u32)st->unk24 * 0xBBB) / 2;
+    for (s32 n = num; n != 0; n--) {
+        s32 a;
+        u32 b;
+        if (__builtin_expect(this->m4C->v34(n, &a, &b) == 0, 0)) {
+            if (a == st->unk18 && b <= lim) {
+                if (this->mDC != n) {
+                    this->mDC = n;
+                    if (this->f50 != 0) {
+                        this->f50->v14(this->mDC);
+                    }
+                }
+                    if (b >= st->unk1C) {
+                        Arg_38BE8 *info;
+                        this->m4C->v40(n, (void **)&info);
+                        this->Method_38BE8(info);
+                    }
+                this->m4C->v60();
+                return;
+            }
+        }
+    }
+    this->mDC = 1;
+    this->m4C->v60();
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1121,21 +1280,6 @@ void Class_00043250_Sub::Method_3865C(s32 arg1, AvPicNode *pic, s32 arg3) {
 #endif
 
 #if FW_VERSION < 201
-struct Ent_3893C {
-    s32 f0;
-    u8 pad4[0xC];
-    u32 f10;
-};
-struct Arg_38BE8 {
-    s32 f0;
-    s32 f4;
-    s32 f8;
-    s32 fC;
-    s32 f10;
-    s32 f14;
-    s32 f18;
-    char name[0x18];
-};
 struct Out_38BE8 {
     long f0;
     s32 f4;
@@ -1263,18 +1407,6 @@ void Class_00043250_Sub::Method_38BE8(Arg_38BE8 *arg) {
 #endif
 
 #if FW_VERSION == 103
-struct Arg_38CFC {
-    s32 f0;
-    s32 f4;
-    s32 f8;
-    s32 fC;
-    s32 f10;
-    s32 f14;
-    s32 f18;
-    char name[0x18];
-};
-
-
 struct Out_38CFC {
     long f0;
     s32 f4;
@@ -1290,17 +1422,6 @@ extern "C" s32 func_000378D4(Class_00043250_Sub *);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
-struct Arg_38CFC {
-    s32 f0;
-    s32 f4;
-    s32 f8;
-    s32 fC;
-    s32 f10;
-    s32 f14;
-    s32 f18;
-    char name[0x18];
-};
-
 struct Out_38CFC {
     long f0;
     s32 f4;
@@ -1349,7 +1470,18 @@ void Class_00043250_Sub::Method_38CFC(Arg_38CFC *arg) {
     cb->fn(cb->a4, cb->a8, &out);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B938);
+/* index of the chapter mark that `key` belongs to (name inferred) */
+extern "C" s32 func_0003B938(Class_00043250_Sub *o, Arg_38BE8 *key) {
+    Arg_38BE8 *e[4];
+    s32 n = o->m4C->v38();
+    for (u32 i = 1; i <= (u32)n; i++) {
+        o->m4C->v40(i, (void **)e);
+        if (key->f8 == e[0]->f8 && key->f10 == e[0]->f10) {
+            return i;
+        }
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 201

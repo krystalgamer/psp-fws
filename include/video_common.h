@@ -957,7 +957,7 @@ public:
     virtual s32 v54(s32, s32, void **);
     virtual void v58();
 #if FW_VERSION >= 103 && FW_VERSION < 201
-    virtual void v5C_103();
+    virtual s32 v5C_103(s32);
 #endif
     virtual s32 v5C();
     virtual s32 v60();

@@ -1980,6 +1980,31 @@ public:
     virtual void v24();
 };
 #if FW_VERSION < 201
+struct Ent_3893C {
+    s32 f0;
+    u8 pad4[0xC];
+    u32 f10;
+};
+struct Arg_38BE8 {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    char name[0x18];
+};
+struct Arg_38CFC {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+    s32 f18;
+    char name[0x18];
+};
 struct Class_00043250_Sub {
     u8 pad00[0x40 + LAYOUT_103_P4];
     Class_00043B98 *m40;
@@ -2017,8 +2042,12 @@ struct Class_00043250_Sub {
     volatile unsigned long mD4;
     volatile s32 mD8;
     volatile s32 mDC;
+#if FW_VERSION >= 103
+    volatile s32 mE0;
+#else
     s32 mE0;
-    u8 padE4;
+#endif
+    volatile bool mE4;
     volatile u8 mE5;
     u8 padE6[2];
     volatile s32 mE8;
@@ -2042,7 +2071,11 @@ struct Class_00043250_Sub {
     s32 Method_37A98(VidFrame *out);
     s32 Method_38488(s32 mode, s32 a2, s32 a3);
     void Method_3865C(s32 arg1, AvPicNode *pic, s32 arg3);
+#if FW_VERSION >= 103
+    void Method_3878C(u8 backward);
+#else
     void Method_3878C();
+#endif
     void Method_3893C();
     void Method_38A9C();
     void Method_38BE8(struct Arg_38BE8 *arg);
