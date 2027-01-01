@@ -1270,7 +1270,9 @@ typedef struct VmMainC0Item {
 
 /* interface 1 of the main object's unk5C view */
 typedef struct VmMainIfaceB8 {
-    void *unk0[20];
+    void *unk0[13];
+    void (*unk34)(s32 a, float time);
+    void *unk38[6];
     void (*unk50)(void);
     void (*unk54)(void);
     s32 (*unk58)(void);
@@ -1733,8 +1735,8 @@ struct Unk_D_0003089C {
     u8 unk150_71;
     s32 unk150_74[5];
     s32 unk150_88[5];
-    u8 unk150_9C;
-    u8 unk150_9D;
+    bool unk150_9C;
+    bool unk150_9D;
 #endif
     paf::View *unk5C;
     paf::PhXmBar *xmbar;    /* 1.00: 0x60 */
@@ -3035,7 +3037,11 @@ void func_00007E44(s32 arg0);
 void func_00007EA0(s32 id);
 s32 func_00007EC4(s32, s32);
 s32 func_00007F34(s32 kind);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00008224(s32 id, s32 arg);
+#else
 void func_00008224(void);
+#endif
 void func_000082CC(s32 a, s32 b);
 s32 func_00008304(s32 kind);
 s32 func_0000837C(s32 kind);

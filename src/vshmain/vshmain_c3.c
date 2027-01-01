@@ -1188,7 +1188,7 @@ void func_0000FE40(paf::PhWidget *w) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 201) && !(FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000FE40);
 #endif
 

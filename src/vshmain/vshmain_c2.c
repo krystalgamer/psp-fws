@@ -584,9 +584,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E350);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E59C);
 
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E360);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E364);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -687,20 +684,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA0C);
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E340);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E350);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E360);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E364);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA1C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA2C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA3C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA48);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA4C);
 
 #endif
 #endif
@@ -1441,9 +1424,36 @@ Str_00003E3C func_0000B058(Unk_D_0003089C *m, const char *name) {
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D4C4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if (FW_VERSION >= 150 && FW_VERSION < 201) && !(FW_VERSION >= 150 && FW_VERSION < 152)
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D4C8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 152
+extern "C" s32 func_00010DFC(Unk_D_0003089C *m);
+/* focus the bar item of the inserted disc */
+extern "C" void func_0000D4C8(Unk_D_0003089C *m, s32) {
+    s32 item = -1;
+    s32 column = -1;
+    if (m->disc.unk102_8 & 0x100) {
+        item = func_0000A620(m, 8);
+        column = 4;
+    } else if (m->disc.unk102_8 & 0x400) {
+        item = func_0000A620(m, 4);
+        column = 3;
+    } else if (m->disc.unk102_8 & 0x200) {
+        item = func_0000A620(m, 1);
+        column = 2;
+    }
+    if (column >= 0 && item >= 0) {
+        if (func_00010DFC(m) != 0) {
+            func_000172DC(m, column, item);
+            m->unk24 |= 4;
+        } else if (m->unk54 != 0 && func_00015B4C(m) != 0) {
+            m->xmbar->SetTimeout(0x6F, 1000.0f, func_00009D4C, 0);
+        }
+    }
+    m->unk150_70 = 1;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2584,6 +2594,9 @@ void func_0000D560(Unk_D_0003089C *m) {
     }
 }
 
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00010C90);
 #endif
 
@@ -3093,7 +3106,32 @@ extern "C" s32 func_00011084(u8 *m) {
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_000110E0);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00011664);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* read the titles "TITLE_0" to "TITLE_11" of the disc's parameters */
+extern "C" void func_00011664(Unk_D_0003089C *m, VmDiscInfo *info, void *sfo) {
+    u16 buf[0x40];
+    Str_00003E3C key;
+    for (s32 i = 0; i < 12; i++) {
+        key = "TITLE_";
+        s32 tens = i / 10;
+        if (tens != 0) {
+            key.Append(1, tens + '0');
+        }
+        key.Append(1, i % 10 + '0');
+        if (sceVshCommonUtil_3088B748(sfo, key.buf, buf, sizeof(buf)) == 0) {
+            info->lines[i].unk0 = true;
+            info->lines[i].str = buf;
+        } else {
+            info->lines[i].unk0 = false;
+            info->lines[i].str = (const u16 *) L"";
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 extern "C" void func_000117A8(VshMainVer152 *arg0) {
     arg0->unk38A = 0;
@@ -3106,8 +3144,45 @@ extern "C" void func_000117A8(VshMainVer152 *arg0) {
     arg0->unkC4 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000117CC);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* no disc: default titles, parental level 11 and firmware 1.00 */
+extern "C" void func_000117CC(Unk_D_0003089C *m, VmDiscInfo *info) {
+    info->unk0 = false;
+    info->unk1 = false;
+    info->unk4 = 0;
+    info->unk102_8 = 0;
+    info->title = scePaf_BB3CBD19(m->view, D_0002AA00, -1);
+    info->unk14 = 0;
+    info->unk18 = 11;
+    info->unk102_20 = 0;
+    info->title2 = scePaf_BB3CBD19(m->view, D_0002AA00, -1);
+    info->unk102_30 = 0;
+    info->unk102_34 = 11;
+    info->unk150_38 = 100;
+    info->unk102_38 = 0;
+    info->title3 = scePaf_BB3CBD19(m->view, D_0002AA00, -1);
+    info->unk102_48 = 0;
+    info->unk102_4C = 11;
+    info->unk150_54 = 100;
+    info->unk102_50 = 0;
+    info->unk1C = scePaf_BB3CBD19(m->view, D_0002AA00, -1);
+    info->unk150_6C = 100;
+    info->unk28 = false;
+    for (s32 i = 0; i < 11; i++) {
+        info->lines[i].unk0 = false;
+        info->lines[i].str = (const u16 *) L"";
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA1C);
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA2C);
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA3C);
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA48);
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA4C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

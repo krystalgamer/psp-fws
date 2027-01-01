@@ -1342,8 +1342,21 @@ void func_00020FC4(const paf::SurfaceRCPtr<paf::Surface> &tex, const u16 *s1, co
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00017058);
+extern "C" const char D_0001EB04[], D_0002B2B0[], D_0002B274[];
+/* slide the info bar in or out */
+extern "C" void func_00017058(bool on) {
+    if (D_000308BC->PageRoot(D_0002AD58) == 0) {
+        return;
+    }
+    paf::PhWidget *bar = D_000308BC->FindWidget(D_0002B274);
+    if (on) {
+        D_000308BC->PlayAnimSequence(bar, D_0001EB04);
+    } else {
+        D_000308BC->PlayAnimSequence(bar, D_0002B2B0);
+    }
+    D_0001AA00 = 0;
+    func_00020E2C(1, 100.0f);
+}
 #endif
 
 #if FW_VERSION < 201
