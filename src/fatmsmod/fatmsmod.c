@@ -667,8 +667,8 @@ s32 func_00000134(void) {
     }
     D_000193E0 = 0x1001;
     D_00019500 = 0;
-    memset(&g_mountInfo, 0, sizeof(g_mountInfo));
-    g_mountInfo.unit = -1;
+    memset(&g_mountInfo[0], 0, sizeof(g_mountInfo[0]));
+    g_mountInfo[0].unit = -1;
     func_000039E8();
     sceKernelCpuResumeIntr(intr);
 
@@ -1181,7 +1181,7 @@ s32 add_drive_name(char *buf, const char *name, s32 unit) {
     if (unit != 0) {
         return 0x80020001;
     }
-    if (g_mountInfo.unit != 0) {
+    if (g_mountInfo[0].unit != 0) {
         Kprintf("prfile_mod.c:%s:unit No Fail\n", "add_drive_name");
         return 0x80020001;
     }
@@ -1371,7 +1371,7 @@ s32 add_drive_name(char *buf, const char *name, s32 unit) {
     if (unit != 0) {
         return 0x80020001;
     }
-    if (g_mountInfo.unit != 0) {
+    if (g_mountInfo[0].unit != 0) {
         Kprintf("prfile_mod.c:%s:unit No Fail\n", "add_drive_name");
         return 0x80020001;
     }
@@ -2840,12 +2840,12 @@ s32 func_00001FA4(SceIoIob *iob, const char *fsName, const char *blockDev, s32 m
         return 0x80010013;
     }
 
-    g_mountInfo.unit = 0;
+    g_mountInfo[0].unit = 0;
     drvName = func_000045F4();
     while (*blockDev == ' ') {
         blockDev++;
     }
-    strcpy(g_mountInfo.devName, blockDev);
+    strcpy(g_mountInfo[0].devName, blockDev);
 
     i = 1;
     do {
@@ -2854,22 +2854,22 @@ s32 func_00001FA4(SceIoIob *iob, const char *fsName, const char *blockDev, s32 m
         }
         if (*blockDev != *drvName) {
             Kprintf("prfile_mod.c:%s:%s: Unsupport!!\n", "df_mount", blockDev);
-            g_mountInfo.unit = -1;
+            g_mountInfo[0].unit = -1;
             return 0x80020325;
         }
         drvName++;
         blockDev++;
     } while (i++ < 0x40);
     if (i > 0x40) {
-        g_mountInfo.unit = -1;
-        g_mountInfo.devName[0] = '\0';
+        g_mountInfo[0].unit = -1;
+        g_mountInfo[0].devName[0] = '\0';
         return 0x80010016;
     }
 
     if ((func_00004600() & 1) && !(mode & 1)) {
         Kprintf("prfile_mod.c:%s:app flag: !RDONLY\n", "df_mount");
-        g_mountInfo.unit = -1;
-        g_mountInfo.devName[0] = '\0';
+        g_mountInfo[0].unit = -1;
+        g_mountInfo[0].devName[0] = '\0';
         return 0x80010001;
     }
 
@@ -2881,7 +2881,7 @@ s32 func_00001FA4(SceIoIob *iob, const char *fsName, const char *blockDev, s32 m
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00001FA4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/fatmsmod", func_00002778);
 #endif
 
@@ -2911,15 +2911,50 @@ s32 df_umount(SceIoIob *iob) {
         return 0;
     }
     func_00003A34(0, 0x1022);
-    memset(&g_mountInfo, 0, sizeof(g_mountInfo));
-    g_mountInfo.unit = -1;
+    memset(&g_mountInfo[0], 0, sizeof(g_mountInfo[0]));
+    g_mountInfo[0].unit = -1;
     sceKernelCpuResumeIntr(intr);
     return 0;
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/fatmsmod", df_umount);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150
+s32 func_00002778(SceIoIob *iob) {
+#else
+s32 df_umount(SceIoIob *iob) {
+#endif
+    s32 intr;
+    s32 unit;
+    FatmsMountInfo *info;
+
+    if (check_reload_status(0, NULL) < 0) {
+        Kprintf(STR_DRIVER_DELETED, "df_umount");
+        return 0x80010013;
+    }
+    if (iob->i_unit != 0) {
+        return 0x80010013;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (D_00019500 == 0) {
+        sceKernelCpuResumeIntr(intr);
+        return 0;
+    }
+    if (*func_000045F4() == 0) {
+        unit = 0;
+        func_00003A34(unit, 0x1022);
+    }
+    D_00019500--;
+    if (D_00019500 > 0) {
+        sceKernelCpuResumeIntr(intr);
+        return 0;
+    }
+    info = &g_mountInfo[unit]; /* uninitialised read when a device name is set: reproduces the original source */
+    memset(info, 0, sizeof(FatmsMountInfo));
+    info->unit = -1;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201

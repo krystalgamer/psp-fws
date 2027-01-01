@@ -1436,7 +1436,100 @@ s32 func_00008230(const char *s) {
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_0000CFDC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 201
+static inline s32 isEndOfName(const u8 *p) {
+    return p[0] == 0 && p[1] == 0;
+}
+
+/* Appends the 13 characters of a long-name entry to out, converted to the local code set, and to the UTF-16 name
+ * in D_0002952C. The text already present in both buffers is put back behind the new characters. */
+void func_00008274(u8 *ent, u8 *out, s8 lower, s8 *done) {
+    u8 mb[2];
+    u8 buf[0x100];
+    u8 wbuf[0x200];
+    u8 *start;
+    u8 *wp;
+    s32 len;
+    s32 wlen;
+    s32 n;
+    s32 wn;
+    s32 i;
+    u8 *base;
+
+    len = func_00004E68(out);
+    if (func_0000A7C0(out) != 0 && *out == 5) {
+        *out = 0xE5;
+    }
+    base = ent;
+    func_00007718(buf, out, len);
+    wlen = func_00008230((const char *)D_0002952C);
+    wp = (u8 *)D_0002952C;
+    func_00007718(wbuf, (u8 *)D_0002952C, wlen);
+    wn = wlen;
+    start = out;
+    func_0000793C((u8 *)D_0002952C, 0, sizeof(D_0002952C));
+    n = len;
+    func_0000793C(start, 0, 0x100);
+    for (i = 0; i < 13; i++) {
+        u8 lo;
+        u8 hi;
+
+        ent = base;
+        ent += D_00024BE0[i];
+        if (isEndOfName(ent)) {
+            break;
+        }
+        lo = ent[0];
+        hi = ent[1];
+        *wp++ = lo;
+        *wp++ = hi;
+        wn += 2;
+        switch (D_0001B128) {
+        case 1:
+            func_0001A620(lo, hi, &mb[0], &mb[1]);
+            break;
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+            func_00010C6C(lo, hi, &mb[0], &mb[1]);
+            break;
+        }
+        if (mb[1] == 0) {
+            if (lower == 0) {
+                *out++ = func_00004BBC(mb[0]);
+            } else {
+                *out++ = mb[0];
+            }
+            n++;
+        } else {
+            if (mb[0] == 0xE5 && i == 0) {
+                mb[0] = 5;
+            }
+            *out++ = mb[0];
+            *out++ = mb[1];
+            n += 2;
+        }
+    }
+    if (n < 0x100 && *done == 0) {
+        func_00007718(out, buf, len);
+        out[len] = 0;
+    } else {
+        *start = 0;
+        *done = 1;
+    }
+    if (wn < 0x1FF && *done == 0) {
+        func_00007718(wp, wbuf, wlen);
+        wp[wlen] = 0;
+        wp[wlen + 1] = 0;
+    } else {
+        D_0002952C[0] = 0;
+        *done = 1;
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/fatmsmod_prfile", func_00008274);
 #endif
 

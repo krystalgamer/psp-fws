@@ -728,7 +728,7 @@ extern s32 D_0004139C;
 extern M2C_UNK D_00042A80;
 extern s8 PRX_ZERO;
 extern s32 g_autoAssignRes; /* result of the last auto assign */
-extern FatmsMountInfo g_mountInfo;
+extern FatmsMountInfo g_mountInfo[1];
 extern SceUID g_msStubMbx;
 
 s32 FcpSendMsg(SceMsStubMsg *msg);
