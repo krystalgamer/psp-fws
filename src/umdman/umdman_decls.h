@@ -796,11 +796,11 @@ s32 func_0000AB38(void);
 s32 func_0000AC10(void);
 #endif
 void func_0000AC20(s32 arg0);
-s32 func_0000AD24(s32 arg0, s32 arg1, s32 arg2);
+s32 func_0000AD24(s32 arg0, s32 *arg1, s32 arg2);
 void func_0000AD5C(u32 flag);
 void func_0000AD78(void);
 s32 func_0000ADBC(void);
-s32 func_0000ADF0(s32, s32, s32);
+s32 func_0000ADF0(s32 intr, s32 *arg1, s32 arg2);
 void func_0000AEA4(s32 arg0);
 void func_0000AF0C(u32 arg0);
 s32 func_0000AF24(SceUmdDrive *drive, u8 *param);
@@ -929,8 +929,7 @@ static inline u32 pspGetGp(void) {
 }
 static inline u32 pspSetGp(u32 gp) {
     u32 old;
-    asm volatile("move %0, $gp" : "=r"(old));
-    asm volatile("move $gp, %0" : : "r"(gp));
+    asm volatile("move %0, $gp\n\tmove $gp, %1" : "=&r"(old) : "r"(gp) : "memory");
     return old;
 }
 s32 sceAtaAccessDataPort(SceAtaDrive *drive, u32 timeout, s32 mode, u32 size);
@@ -1232,6 +1231,9 @@ extern u32 D_00018740[3];
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0000E894(SceSize args, void *argp);
+s32 func_0000C410(s32 prio);
+s32 func_0000E3CC(s32 prio);
+s32 func_0000EAC4(s32 prio);
 #endif
 
 #if FW_VERSION == 152
@@ -1287,6 +1289,10 @@ extern char D_00010660[]; /* "umdman: " */
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 152
+extern s32 D_00010F50; /* last disc present state, -1: unknown */
+extern s32 D_00010F54; /* copy of D_0001878C */
+#endif
 extern s32 D_00018794; /* last disc present state, -1: unknown */
 #endif
 

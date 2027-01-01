@@ -102,12 +102,6 @@ Arr_00005A44::~Arr_00005A44() {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00005A84);
-
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00006AD4);
-#endif
-
 #if FW_VERSION < 201
 struct A2_5A84;
 struct A4_5A84;
@@ -197,9 +191,19 @@ struct PsjsVal5A84 {
 };
 
 struct View5A84 {
+#if FW_VERSION >= 103
+    u8 pad0[0xEC];
+    void *ctx;
+    u8 padF0[0xC];
+    PsjsVal5A84 valFC;
+    u8 pad100[8];
+    PsjsVal5A84 val108;
+    u8 pad10C[0x10];
+#else
     u8 pad0[0xE8];
     void *ctx;
     u8 padEC[0x2C];
+#endif
     PsjsVal5A84 global;
 };
 
@@ -207,32 +211,96 @@ struct Obj5A84 {
     PsjsVal5A84 v00;
     PsjsVal5A84 v04;
     PsjsVal5A84 v08;
+#if FW_VERSION >= 103
+    PsjsVal5A84 v0C_103;
+#endif
     PsjsVal5A84 v0C;
     PsjsVal5A84 v10;
     PsjsVal5A84 v14;
     PsjsVal5A84 v18;
     PsjsName5A84 n0;  PsjsName5A84 n1;  PsjsName5A84 n2;  PsjsName5A84 n3;
     PsjsName5A84 n4;  PsjsName5A84 n5;  PsjsName5A84 n6;  PsjsName5A84 n7;
-    PsjsName5A84 n8;  PsjsName5A84 n9;  PsjsName5A84 n10; PsjsName5A84 n11;
+    PsjsName5A84 n8;  PsjsName5A84 n9;
+#if FW_VERSION < 150
+    PsjsName5A84 n10;
+#endif
+    PsjsName5A84 n11;
     PsjsName5A84 n12; PsjsName5A84 n13; PsjsName5A84 n14; PsjsName5A84 n15;
     PsjsName5A84 n16; PsjsName5A84 n17; PsjsName5A84 n18; PsjsName5A84 n19;
     PsjsName5A84 n20; PsjsName5A84 n21; PsjsName5A84 n22; PsjsName5A84 n23;
     PsjsName5A84 n24; PsjsName5A84 n25; PsjsName5A84 n26; PsjsName5A84 n27;
     PsjsName5A84 n28; PsjsName5A84 n29; PsjsName5A84 n30;
+#if FW_VERSION >= 103
+    PsjsName5A84 n31;
+#endif
     A2_5A84 *f98;
     View5A84 *f9C;
     A4_5A84 *fA0;
+#if FW_VERSION < 103
     s32 fA4;
     s32 fA8;
+#endif
     bool fAC;
+#if FW_VERSION >= 103
+#endif
+#if FW_VERSION >= 150
+    bool fAD_150;
+#endif
+#if FW_VERSION >= 103
+    s32 fB0_103;
+#endif
 
     Obj5A84(View5A84 *view, A2_5A84 *a2, void *a3, A4_5A84 *a4);
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION == 103
+extern "C" void func_00009224(s32 arg0);
+extern "C" void func_000097E8(void *, void *, void *, void *, void *);
+extern const u16 D_0004436C[];
+extern u8 D_000486A0[];
+extern u8 D_000481B8[];
+extern "C" NameEntry5A84 D_00048158[];
+extern "C" NameEntry5A84 D_00048198[];
+#define HEAP_EMPTY_CB func_00009224
+#define INIT_SCRIPT_OBJ func_000097E8
+#define NAME_31 D_0004436C
+#define METHODS_0C D_000486A0
+#define METHODS_14 D_000481B8
+#define GLOBAL_FUNCS D_00048158
+#define FUNCS_FC D_00048198
+#elif FW_VERSION >= 150
+extern "C" void func_000092CC(void *arg0);
+extern "C" void func_000098CC(void *, void *, void *, void *, void *);
+extern const u16 D_00046328[];
+extern u8 D_0004A7B0[];
+extern u8 D_0004A2C8[];
+extern "C" NameEntry5A84 D_0004A268[];
+extern "C" NameEntry5A84 D_0004A2A8[];
+#define HEAP_EMPTY_CB func_000092CC
+#define INIT_SCRIPT_OBJ func_000098CC
+#define NAME_31 D_00046328
+#define METHODS_0C D_0004A7B0
+#define METHODS_14 D_0004A2C8
+#define GLOBAL_FUNCS D_0004A268
+#define FUNCS_FC D_0004A2A8
+#else
+#define HEAP_EMPTY_CB func_00007EDC
+#define INIT_SCRIPT_OBJ func_000083B8
+#define METHODS_0C D_00045840
+#define METHODS_14 D_00045358
+#define GLOBAL_FUNCS D_00045318
+#endif
+
 Obj5A84::Obj5A84(View5A84 *view, A2_5A84 *a2, void *a3, A4_5A84 *a4)
+#if FW_VERSION >= 150
+    : f98(a2), f9C(view), fA0(a4), fAC(false), fAD_150(false), fB0_103(0)
+#elif FW_VERSION >= 103
+    : f98(a2), f9C(view), fA0(a4), fAC(false), fB0_103(0)
+#else
     : f98(a2), f9C(view), fA0(a4), fA4(0x343), fA8(0x1E4), fAC(false)
+#endif
 {
     PsjsVal5A84 *pv0C = &v0C;
     PsjsVal5A84 *pv14 = &v14;
@@ -240,7 +308,7 @@ Obj5A84::Obj5A84(View5A84 *view, A2_5A84 *a2, void *a3, A4_5A84 *a4)
     if (view->ctx == 0) {
         return;
     }
-    ctx->SetHeapIsEmptyCallback((void (*)(void *))func_00007EDC, (void *)(a2));
+    ctx->SetHeapIsEmptyCallback((void (*)(void *)) HEAP_EMPTY_CB, (void *)(a2));
     *pv0C = PSJS_BuildValueImpl_Object(*ctx);
     *pv14 = PSJS_BuildValueImpl_Object(*ctx);
 
@@ -254,7 +322,9 @@ Obj5A84::Obj5A84(View5A84 *view, A2_5A84 *a2, void *a3, A4_5A84 *a4)
     n7  = PsjsName5A84(ctx, D_00041094, 0x0B);
     n8  = PsjsName5A84(ctx, D_000410AC, 0x0B);
     n9  = PsjsName5A84(ctx, D_000410C4, 0x0E);
+#if FW_VERSION < 150
     n10 = PsjsName5A84(ctx, D_000410E4, 0x0C);
+#endif
     n11 = PsjsName5A84(ctx, D_00041100, 0x09);
     n12 = PsjsName5A84(ctx, D_00041114, 0x0C);
     n13 = PsjsName5A84(ctx, D_00041130, 0x0A);
@@ -275,28 +345,36 @@ Obj5A84::Obj5A84(View5A84 *view, A2_5A84 *a2, void *a3, A4_5A84 *a4)
     n28 = PsjsName5A84(ctx, D_00041284, 0x10);
     n29 = PsjsName5A84(ctx, D_000412A8, 0x06);
     n30 = PsjsName5A84(ctx, D_000412B8, 0x10);
+#if FW_VERSION >= 103
+    n31 = PsjsName5A84(ctx, NAME_31, 0x08);
+#endif
 
-    scePaf_DBD69B7B(ctx, pv0C, D_00045840);
-    scePaf_DBD69B7B(ctx, pv14, D_00045358);
+    scePaf_DBD69B7B(ctx, pv0C, METHODS_0C);
+    scePaf_DBD69B7B(ctx, pv14, METHODS_14);
 
-    void *o1 = PSJSObject::operator new(0x4C);
+    void *o1 = PSJSObject::operator new(PER_FW(0x4C, 0x58, 0x58, 0x58));
     func_00018A64(o1, view, a3, this, a2, a4);
     PSJSValueImpl *imp1 = PSJSValueImpl::NewFromPool(*ctx, (PSJSObject *)(o1));
     v10 = imp1;
     ctx->RegistGlobal(D_000412DC, imp1);
 
-    void *o2 = PSJSObject::operator new(0x40);
-    func_000083B8(o2, view, this, a2, a4);
+    void *o2 = PSJSObject::operator new(PER_FW(0x40, 0x44, 0x44, 0x44));
+    INIT_SCRIPT_OBJ(o2, view, this, a2, a4);
     PSJSValueImpl *imp2 = PSJSValueImpl::NewFromPool(*ctx, (PSJSObject *)(o2));
     v18 = imp2;
     ctx->RegistGlobal(D_000412E8, imp2);
 
     ctx->SetUserData((void *)(this));
 
-    view->global.GetAttr(ctx, PsjsName5A84(ctx, D_00045318[0].str, D_00045318[0].len), &v00);
-    view->global.GetAttr(ctx, PsjsName5A84(ctx, D_00045318[1].str, D_00045318[1].len), &v04);
-    view->global.GetAttr(ctx, PsjsName5A84(ctx, D_00045318[2].str, D_00045318[2].len), &v08);
-    scePaf_DBD69B7B(ctx, &view->global, D_00045318);
+    view->global.GetAttr(ctx, PsjsName5A84(ctx, GLOBAL_FUNCS[0].str, GLOBAL_FUNCS[0].len), &v00);
+    view->global.GetAttr(ctx, PsjsName5A84(ctx, GLOBAL_FUNCS[1].str, GLOBAL_FUNCS[1].len), &v04);
+    view->global.GetAttr(ctx, PsjsName5A84(ctx, GLOBAL_FUNCS[2].str, GLOBAL_FUNCS[2].len), &v08);
+    scePaf_DBD69B7B(ctx, &view->global, GLOBAL_FUNCS);
+#if FW_VERSION >= 103
+    view->valFC.GetAttr(ctx, PsjsName5A84(ctx, FUNCS_FC[0].str, FUNCS_FC[0].len), &v0C_103);
+    scePaf_DBD69B7B(ctx, &view->valFC, FUNCS_FC);
+    scePaf_DBD69B7B(ctx, &view->val108, FUNCS_FC);
+#endif
 }
 #endif
 
@@ -1236,22 +1314,21 @@ extern "C" s32 func_00008534(PSJSObj8534 *arg0, const psjsname &name, PSJSValue 
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000085D0);
-#endif
-
 #if FW_VERSION < 201
 struct Names85D0 {
-    u8 pad0[0x78];
+    u8 pad0[0x78 + SYM_103_P1 * 4];
     s32 n78;
     s32 n7C;
     s32 n80;
     u8 pad84[0xC];
     s32 n90;
     s32 n94;
+#if FW_VERSION >= 103
+    s32 n98;
+#endif
 };
 struct CtxHolder85D0 {
-    u8 pad0[0xE8];
+    u8 pad0[PER_FW(0xE8, 0xEC, 0xEC, 0xEC)];
     s32 ctx;
 };
 struct Obj85D0 {
@@ -1265,13 +1342,16 @@ struct Obj85D0 {
     PSJSValue m34;
     PSJSValue m38;
     PSJSValue m3C;
+#if FW_VERSION >= 103
+    PSJSValue m40;
+#endif
     void Method_85D0(const s32 *name, const PSJSValue *val);
 };
 struct VidPsjsObj896C;
 extern "C" s32 func_0000896C(s32, VidPsjsObj896C *);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void Obj85D0::Method_85D0(const s32 *name, const PSJSValue *val) {
     Names85D0 *n = this->m20;
     s32 k = *name;
@@ -1307,7 +1387,11 @@ void Obj85D0::Method_85D0(const s32 *name, const PSJSValue *val) {
         } else {
             func_0001830C((s32)this->m24, 0, 0, 0);
         }
+#if FW_VERSION >= 103
+    } else if (k == n->n94) {
+#else
     } else if (__builtin_expect(k == n->n94, 1)) {
+#endif
         this->m3C.Assign(*(const PSJSContext *)(&this->m1C->ctx), val->impl);
         if (val->IsClass((const unsigned short *)(PSJS_ClassType_ScriptFunc())) ||
             val->IsClass((const unsigned short *)(PSJS_ClassType_NativeFunc()))) {
@@ -1315,11 +1399,17 @@ void Obj85D0::Method_85D0(const s32 *name, const PSJSValue *val) {
         } else {
             func_0001830C((s32)this->m24, 7, 0, 0);
         }
+#if FW_VERSION >= 103
+    } else if (__builtin_expect(k == n->n98, 1)) {
+        this->m40.Assign(*(const PSJSContext *)(&this->m1C->ctx), val->impl);
+#endif
     } else {
         ((PSJSObject *)(this))->SetAttr(*(const psjsname *)(name), *(const PSJSValue *)(val));
     }
 }
+#endif
 
+#if FW_VERSION == 100
 extern "C" void func_00008854(PSJSObj8534 *arg0, const psjsname &name) {
     s32 *tbl = arg0->tbl;
     s32 id = name.impl;

@@ -1393,7 +1393,216 @@ M2C_UNK *func_0000998C(void) {
     return &D_0000EC30;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_spk", func_00006F58);
+void func_00006F58(s64 arg) {
+    s32 id;
+
+    if (arg < 0) {
+        switch ((s32)arg) {
+        case 0x0:
+            id = 0x10;
+            break;
+        case 0x1:
+            id = 0x11;
+            break;
+        case 0x2:
+            id = 0x12;
+            break;
+        case 0x3:
+            id = 0x13;
+            break;
+        case 0x4:
+            id = 0x14;
+            break;
+        case 0x5:
+            id = 0x15;
+            break;
+        case 0x6:
+            id = 0x16;
+            break;
+        case 0x7:
+            id = 0x17;
+            break;
+        case 0x8:
+            id = 0x18;
+            break;
+        case 0x9:
+            id = 0x19;
+            break;
+        case 0xA:
+            id = 0x1A;
+            break;
+        case 0xF:
+            id = 0x1F;
+            break;
+        case 0x10:
+            id = 0x40;
+            break;
+        case 0x11:
+            id = 0x41;
+            break;
+        case 0x12:
+            id = 0x42;
+            break;
+        case 0x13:
+            id = 0x43;
+            break;
+        case 0x14:
+            id = 0x44;
+            break;
+        case 0x15:
+            id = 0x45;
+            break;
+        case 0x16:
+            id = 0x46;
+            break;
+        case 0x17:
+            id = 0x47;
+            break;
+        case 0x18:
+            id = 0x48;
+            break;
+        case 0x19:
+            id = 0x49;
+            break;
+        case 0x1A:
+            id = 0x4A;
+            break;
+        case 0x1F:
+            id = 0x4F;
+            break;
+        case 0x20:
+            id = 0x20;
+            break;
+        case 0x21:
+            id = 0x21;
+            break;
+        case 0x22:
+            id = 0x22;
+            break;
+        case 0x23:
+            id = 0x23;
+            break;
+        case 0x24:
+            id = 0x24;
+            break;
+        case 0x25:
+            id = 0x25;
+            break;
+        case 0x26:
+            id = 0x26;
+            break;
+        case 0x27:
+            id = 0x27;
+            break;
+        case 0x28:
+            id = 0x28;
+            break;
+        case 0x29:
+            id = 0x29;
+            break;
+        case 0x2A:
+            id = 0x2A;
+            break;
+        case 0x2F:
+            id = 0x2F;
+            break;
+        case 0x30:
+            id = 0x100;
+            break;
+        case 0x31:
+            id = 0x101;
+            break;
+        case 0x32:
+            id = 0x102;
+            break;
+        case 0x33:
+            id = 0x103;
+            break;
+        case 0x34:
+            id = 0x104;
+            break;
+        case 0x35:
+            id = 0x105;
+            break;
+        case 0x36:
+            id = 0x106;
+            break;
+        case 0x37:
+            id = 0x107;
+            break;
+        case 0x38:
+            id = 0x108;
+            break;
+        case 0x39:
+            id = 0x109;
+            break;
+        case 0x3A:
+            id = 0x10A;
+            break;
+        case 0x3F:
+            id = 0x10F;
+            break;
+        case 0x40:
+            id = 0x200;
+            break;
+        case 0x41:
+            id = 0x201;
+            break;
+        case 0x42:
+            id = 0x202;
+            break;
+        case 0x43:
+            id = 0x203;
+            break;
+        case 0x44:
+            id = 0x204;
+            break;
+        case 0x45:
+            id = 0x205;
+            break;
+        case 0x46:
+            id = 0x206;
+            break;
+        case 0x47:
+            id = 0x207;
+            break;
+        case 0x48:
+            id = 0x208;
+            break;
+        case 0x49:
+            id = 0x209;
+            break;
+        case 0x4A:
+            id = 0x20A;
+            break;
+        case 0x4F:
+            id = 0x20F;
+            break;
+        case 0x1000000F:
+            id = 0x100F;
+            break;
+        case 0x1000001F:
+            id = 0x200F;
+            break;
+        case 0x1000002F:
+            id = 0x400F;
+            break;
+        case 0x1000003F:
+            id = 0x1000F;
+            break;
+        case 0x1000004F:
+            id = 0x2000F;
+            break;
+        case 0x20000000:
+            id = 0x8F;
+            break;
+        default:
+            id = 0;
+            break;
+        }
+        func_00007328(id);
+    }
+}
 
 void func_00007328(s32 arg0) {
     s32 temp_a0;
@@ -1961,7 +2170,170 @@ s32 func_00007F24(u32 *stat, u32 *out) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/umdman_spk", func_00007E18);
+#if FW_VERSION < 152
+s32 func_00007E18(s32 cmd, s32 a2) {
+    u32 unk;
+    u32 outBits;
+    u32 timeout;
+    u32 stat;
+    s32 timer;
+    s32 ret = 0;
+    u32 cnt;
+
+    func_00005F0C(&unk);
+    switch (cmd) {
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 9:
+    case 12:
+        timeout = 3000000;
+        ret = sceKernelWaitEventFlag(D_00012C00, 0x430, 1, &outBits, &timeout);
+        if (ret != 0) {
+            return 0x802110B1;
+        }
+        goto check_stat;
+    case 8:
+    case 10:
+        if (cmd != 8) {
+            cnt = *(volatile u32 *)0xBDF00090;
+            if (cnt >= 0x2000) {
+                if (cnt <= 0xFFFF) {
+                    timer = func_0000C174(60000000);
+                } else if (cnt <= 0x1FFFF) {
+                    timer = func_0000C174(90000000);
+                } else if (cnt <= 0x3FFFF) {
+                    timer = func_0000C174(120000000);
+                } else if (cnt <= 0x7FFFF) {
+                    timer = func_0000C174(150000000);
+                } else {
+                    timer = func_0000C174(180000000);
+                }
+            } else {
+                timer = func_0000C174(30000000);
+            }
+        } else {
+            timer = func_0000C174(30000000);
+        }
+    retry:
+        timeout = 1000000;
+        if (func_0000A920() == 1) {
+            return 0x8001006E;
+        }
+        ret = sceKernelWaitEventFlag(D_00012C00, 0x430, 1, &outBits, &timeout);
+        if (!(outBits & 0x420)) {
+            if (ret != 0) {
+                if (ret == (s32)0x800201A8 && (*(volatile u8 *)0xBD70000E & 1)) {
+                    func_0000C118(timer);
+                    return 0x8021100F;
+                }
+                goto retry;
+            }
+            func_0000C118(timer);
+        } else {
+            func_0000C118(timer);
+            return 0x80211020;
+        }
+    check_stat:
+        ret = func_000087C4(&stat);
+        if (stat != 0) {
+            return ret;
+        }
+        break;
+    case 1:
+        sceKernelWaitEventFlag(D_00012C00, 0x430, 1, &outBits, NULL);
+        ret = func_000087C4(&stat);
+        break;
+    }
+    return ret;
+}
+#else
+s32 func_00007E18(s32 cmd, s32 a2) {
+    u32 unk;
+    u32 outBits;
+    u32 timeout;
+    u32 stat;
+    s32 timer;
+    s32 ret = 0;
+    u32 cnt;
+
+    func_00005F0C(&unk);
+    switch (cmd) {
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 9:
+    case 12:
+        timeout = 3000000;
+        ret = sceKernelWaitEventFlag(D_00012C00, 0x430, 1, &outBits, &timeout);
+        if (ret != 0) {
+            return 0x10B1;
+        }
+        goto check_stat;
+    case 8:
+    case 10:
+        if (cmd != 8) {
+            cnt = *(volatile u32 *)0xBDF00090;
+            if (cnt >= 0x2000) {
+                if (cnt <= 0xFFFF) {
+                    timer = func_0000C174(60000000);
+                } else if (cnt <= 0x1FFFF) {
+                    timer = func_0000C174(90000000);
+                } else if (cnt <= 0x3FFFF) {
+                    timer = func_0000C174(120000000);
+                } else if (cnt <= 0x7FFFF) {
+                    timer = func_0000C174(150000000);
+                } else {
+                    timer = func_0000C174(180000000);
+                }
+            } else {
+                timer = func_0000C174(30000000);
+            }
+        } else {
+            timer = func_0000C174(30000000);
+        }
+    retry:
+        timeout = 1000000;
+        if (func_0000A920() == 1) {
+            goto timed_out;
+        }
+        ret = sceKernelWaitEventFlag(D_00012C00, 0x430, 1, &outBits, &timeout);
+        if (!(outBits & 0x420)) {
+            if (ret != 0) {
+                if (ret == (s32)0x800201A8 && (*(volatile u8 *)0xBD70000E & 1)) {
+                    func_0000C118(timer);
+                    return 0x100F;
+                }
+                goto retry;
+            }
+            func_0000C118(timer);
+        } else {
+            func_0000C118(timer);
+            return 0x1020;
+        }
+    check_stat:
+        ret = func_000087C4(&stat);
+        if (stat != 0) {
+            return ret;
+        }
+        break;
+    case 1:
+        sceKernelWaitEventFlag(D_00012C00, 0x430, 1, &outBits, NULL);
+        ret = func_000087C4(&stat);
+        break;
+    }
+    return ret;
+timed_out:
+    func_00005E08();
+    return 0x8001006E;
+}
+#endif
 
 s32 func_000081EC(void *buf) {
     u8 reply[0x10];

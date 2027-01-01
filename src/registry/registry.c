@@ -6,6 +6,7 @@
 /* cflags[103,150,152,201,250,260,271,282,300,301,302,303]: -O2 */
 #include "common.h"
 #include "k1.h"
+#include "k1_buf.h"
 #include "registry_decls.h"
 
 #define IS_USER_ADDR(p) (((u32)(p) >> 31) ^ 1)
@@ -2599,7 +2600,97 @@ end:
 #endif
 
 #if FW_VERSION >= 152
+#if FW_VERSION < 201
+s32 sceRegRemoveCategory(s32 hive, const char *path)
+{
+    char parent[0x101];
+    char name[0x1B];
+    SceRegIndexEntry *cat;
+    SceRegIndexEntry *pcat;
+    SceRegHive *h;
+    SceRegIregHeader *hdr;
+    s32 parentIdx;
+    s32 ret;
+    s32 res;
+    s32 ok; /* always 0; 1.52 only matches when some checks compare with it */
+    u32 oldK1 = shiftK1();
+
+    res = sceKernelWaitSema(g_semaId, 1, NULL);
+    if (res != 0) {
+        ret = 0x80082733;
+        goto end;
+    }
+    if (path == NULL) {
+        ret = 0x80082738;
+        goto end;
+    }
+    cat = NULL;
+    ok = 0;
+    memset(parent, 0, sizeof(parent));
+    memset(name, 0, sizeof(name));
+    if (k1IsUserMode() && (s32)path < 0) {
+        ret = 0x8008273B;
+        goto end;
+    }
+    h = regGetHive(hive);
+    if (h == NULL) {
+        ret = 0x80082715;
+        goto end;
+    }
+    hdr = h->ireg;
+    ret = func_00002C3C(path, parent, name);
+    if (ret != ok)
+        goto end;
+    parentIdx = func_00001E2C(parent, hdr->blockCount, NULL);
+    ret = func_000045A8(parent, hdr, &parentIdx);
+    if (ret != 0)
+        goto end;
+    ret = func_00002630(hive, hdr, parentIdx, func_00001E2C(path, hdr->blockCount, NULL), name, &cat);
+    if (ret != 0) {
+        ret = 0x80082718;
+        goto end;
+    }
+    ret = func_00002D14(0, h, cat);
+    if (ret != 0) {
+        func_00002350(cat);
+        goto end;
+    }
+    regAddOpenCategory(hive, cat);
+    ret = func_00003318(cat);
+    if (ret != 0)
+        goto end;
+    if (parentIdx == 0)
+        goto remove;
+    pcat = (SceRegIndexEntry *)((u8 *)hdr + hdr->entriesOffset) + parentIdx;
+    regAddOpenCategory(hive, pcat);
+    ret = func_00002D14(0, h, pcat);
+    if (ret != 0) {
+        func_00002350(pcat);
+        goto end;
+    }
+    func_00004778(pcat, name);
+    regSetCatDirty(pcat);
+    regSetHiveDirty(hive);
+    func_00002350(pcat);
+remove:
+    func_00003594(hive, cat, hdr);
+    regSetHiveDirty(hive);
+    if (g_openMode == 0)
+        regFlushHive(hive);
+    func_00003604(cat);
+    ret = 0;
+end:
+    if (res == ok) {
+        res = sceKernelSignalSema(g_semaId, 1);
+        if (res != 0)
+            ret = 0x80082734;
+    }
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/registry", sceRegRemoveCategory);
+#endif
 #endif
 
 #if FW_VERSION < 152
@@ -4459,7 +4550,64 @@ end:
 #endif
 
 #if FW_VERSION >= 152
+#if FW_VERSION < 201
+s32 sceRegSetKeyValue(SceRegIndexEntry *cat, const char *name, const void *buf, s32 size) {
+    SceRegKeyEntry *k;
+    void *data;
+    s32 res;
+    s32 ret;
+    u32 oldK1 = shiftK1();
+
+    res = sceKernelWaitSema(g_semaId, 1, NULL);
+    if (res != 0) {
+        ret = 0x80082733;
+        goto end;
+    }
+    if (!k1PtrOk((const void *)size) || !k1DynBufOk(buf, size)) {
+        printf("Error: SetKeyValue(), invalid address=0x%x, keyname='%s'\n", buf, name);
+        ret = 0x8008273B;
+        goto end;
+    }
+    if (regIsCategoryOpen(cat) == NULL) {
+        ret = 0x8008272E;
+        goto end;
+    }
+    k = regFindKey(cat, name, &data);
+    if (k == NULL) {
+        ret = 0x8008271D;
+        goto end;
+    }
+    switch (k->type) {
+    case 2:
+        k->value = *(u32 *)buf;
+        break;
+    case 3:
+    case 4:
+        if ((s32)(((k->value >> 16) & 0xFF) << 5) < size) {
+            ret = 0x80082729;
+            goto end;
+        }
+        k->value = (k->value & 0xFFFF0000) | (size & 0xFFFF);
+        memcpy(data, buf, size);
+        break;
+    default:
+        ret = 0x8008271C;
+        goto end;
+    }
+    regSetCatDirty(cat);
+    ret = 0;
+end:
+    if (res == 0) {
+        res = sceKernelSignalSema(g_semaId, 1);
+        if (res != 0)
+            ret = 0x80082734;
+    }
+    setK1(oldK1);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/registry", sceRegSetKeyValue);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 271

@@ -722,7 +722,7 @@ s32 func_0000C1B8(void) {
     return D_00019ABC;
 }
 
-s32 func_0000AD24(s32 arg0, s32 arg1, s32 arg2) {
+s32 func_0000AD24(s32 arg0, s32 *arg1, s32 arg2) {
     s32 temp_v0;
 
     temp_v0 = func_0000ADF0(arg0, arg1, arg2);
@@ -757,7 +757,116 @@ s32 func_0000ADBC(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_gpio", func_0000ADF0);
+s32 func_0000ADF0(s32 intr, s32 *arg1, s32 arg2) {
+    u32 stat;
+    s32 ret;
+
+    func_00005F0C(&stat);
+    if (stat & 2) {
+        func_00007B80(2);
+        ret = sceKernelCallSubIntrHandler(intr, 2, *arg1, arg2);
+        if (ret != 0) {
+            Kprintf("%sERROR: %s: sceKernelCallSubIntrHandler(%x)\n", &D_0000FDB0, "sceUmdManIntrCallSubIntr", ret);
+            func_00007B10(2);
+            return ret;
+        }
+        func_00007B10(2);
+    }
+    if (stat & 0x10) {
+        func_00007B80(0x10);
+        ret = sceKernelCallSubIntrHandler(intr, 3, *arg1, arg2);
+        if (ret != 0) {
+            Kprintf("%sERROR: %s: sceKernelCallSubIntrHandler(%x)\n", &D_0000FDB0, "sceUmdManIntrCallSubIntr", ret);
+            func_00007B10(0x10);
+            return ret;
+        }
+        func_00007B10(0x10);
+    }
+    if (stat & 0x20) {
+        func_00007B80(0x20);
+        ret = sceKernelCallSubIntrHandler(intr, 4, *arg1, arg2);
+        if (ret != 0) {
+            Kprintf("%sERROR: %s: sceKernelCallSubIntrHandler(%x)\n", &D_0000FDB0, "sceUmdManIntrCallSubIntr", ret);
+            func_00007B10(0x20);
+            return ret;
+        }
+        func_00007B10(0x20);
+    }
+    if (stat & 0x40) {
+        func_00007B80(0x40);
+        ret = sceKernelCallSubIntrHandler(intr, 5, *arg1, arg2);
+        if (ret != 0) {
+            Kprintf("%sERROR: %s: sceKernelCallSubIntrHandler(%x)\n", &D_0000FDB0, "sceUmdManIntrCallSubIntr", ret);
+            func_00007B10(0x40);
+            return ret;
+        }
+        func_00007B10(0x40);
+    }
+    if (stat & 0x80) {
+        func_00007B80(0x80);
+        ret = sceKernelCallSubIntrHandler(intr, 6, *arg1, arg2);
+        if (ret != 0) {
+            Kprintf("%sERROR: %s: sceKernelCallSubIntrHandler(%x)\n", &D_0000FDB0, "sceUmdManIntrCallSubIntr", ret);
+            func_00007B10(0x80);
+            return ret;
+        }
+        func_00007B10(0x80);
+    }
+    if (stat & 0x20000) {
+        func_00007B80(0x20000);
+        func_00007B10(0x20000);
+        ret = sceKernelCallSubIntrHandler(intr, 7, *arg1, arg2);
+        if (ret != 0) {
+            Kprintf("%sERROR: %s: sceKernelCallSubIntrHandler(%x)\n", &D_0000FDB0, "sceUmdManIntrCallSubIntr", ret);
+            func_00007B10(0x20000);
+            return ret;
+        }
+        func_00007B10(0x20000);
+    }
+    if (stat & 0x40000) {
+        func_00007B80(0x40000);
+        func_00007B10(0x40000);
+        ret = sceKernelCallSubIntrHandler(intr, 7, *arg1, arg2);
+        if (ret != 0) {
+            Kprintf("%sERROR: %s: sceKernelCallSubIntrHandler(%x)\n", &D_0000FDB0, "sceUmdManIntrCallSubIntr", ret);
+            func_00007B10(0x40000);
+            return ret;
+        }
+        func_00007B10(0x40000);
+    }
+    if (stat & 0x80000) {
+        func_00007B80(0x80000);
+        ret = sceKernelCallSubIntrHandler(intr, 7, *arg1, arg2);
+        if (ret != 0) {
+            Kprintf("%sERROR: %s: sceKernelCallSubIntrHandler(%x)\n", &D_0000FDB0, "sceUmdManIntrCallSubIntr", ret);
+            func_00007B10(0x80000);
+            return ret;
+        }
+        func_00007B10(0x80000);
+    }
+    if (stat & 1) {
+        func_00007B80(1);
+        ret = sceKernelCallSubIntrHandler(intr, 1, *arg1, arg2);
+        if (ret != 0) {
+            Kprintf("%sERROR: %s: sceKernelCallSubIntrHandler(%x)\n", &D_0000FDB0, "sceUmdManIntrCallSubIntr", ret);
+            func_00007B10(1);
+            return ret;
+        }
+        func_00007B10(1);
+        return 0;
+    }
+    if (stat & 0x10000) {
+        func_00007B80(0x10000);
+        ret = sceKernelCallSubIntrHandler(intr, 7, *arg1, arg2);
+        if (ret != 0) {
+            Kprintf("%sERROR: %s: sceKernelCallSubIntrHandler(%x)\n", &D_0000FDB0, "sceUmdManIntrCallSubIntr", ret);
+            func_00007B10(0x10000);
+            return ret;
+        }
+        func_00007B10(0x10000);
+    }
+    return 0;
+}
 
 #if FW_VERSION == 150
 s32 module_reboot_before(void) {

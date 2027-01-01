@@ -57,7 +57,138 @@ M2C_UNK *func_0000B634(void) {
     return &D_0000FCC0;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_lpn", func_00008F04);
+#if FW_VERSION < 152
+#define sceUmdManSPKRestart func_000076F8
+#endif
+
+/* switch the UMD drive power: 1 and -1 on, anything else off */
+s32 func_00008F04(s32 mode, s32 arg) {
+    volatile u8 status;
+    SceUmdDrive *drive;
+    s32 prio;
+    s32 thid;
+    s32 ret;
+    s32 usec;
+
+    prio = sceKernelGetThreadCurrentPriority();
+    thid = sceKernelGetThreadId();
+    sceKernelChangeThreadPriority(thid, 8);
+    if (mode == 1) {
+        ret = sceAtaIsUmdDrive();
+        if (ret != 0) {
+#if FW_VERSION >= 152
+            func_0000A5BC();
+            sceUmdManLPNNegateWakeup();
+#endif
+            if (sceSysconGetLeptonPowerCtrl() == 1) {
+                func_00009C78(1);
+                goto end;
+            }
+            ret = sceSysconCtrlLeptonPower(1);
+            if (ret < 0) {
+                goto err;
+            }
+            ret = sceClockgenLeptonClkEnable();
+            if (ret < 0) {
+                goto err;
+            }
+            ret = sceSysconResetDevice(2, 0);
+            if (ret < 0) {
+                goto err;
+            }
+        }
+        sceUmdSetDriveStatus(8);
+        sceAtaEnableClkIo(0x80);
+        if (sceAtaIsDvdDrive() != 0) {
+            sceUmdManSPKRestart(0xC0);
+        } else {
+            sceUmdManSPKRestart(0xB0);
+        }
+        sceAta_driver_4D225674();
+        sceAtaAhbSetupBus();
+        if (sceAtaIsUmdDrive() != 0) {
+            sceKernelDelayThread(300000);
+        } else {
+            sceKernelDelayThread(2000);
+            for (;;) {
+                status = *(volatile u8 *)0xBD70000E;
+                if (!(status & 0x80)) {
+                    break;
+                }
+                sceKernelDelayThread(1);
+            }
+        }
+        sceAtaWaitBusBusy1();
+        func_00009C78(1);
+        if (sceAtaIsUmdDrive() != 0) {
+            func_0000A4CC();
+            if (func_0000D2D0() == 1) {
+                func_000016C8(0xFD, sceUmdManGetUmdDrive(0));
+            }
+        }
+    } else if (mode == -1) {
+        ret = sceAtaIsUmdDrive();
+        if (ret != 0 && sceSysconGetLeptonPowerCtrl() != 1) {
+            ret = sceSysconCtrlLeptonPower(1);
+            if (ret < 0) {
+                goto err;
+            }
+            ret = sceClockgenLeptonClkEnable();
+            if (ret < 0) {
+                goto err;
+            }
+            ret = sceSysconResetDevice(2, 0);
+            if (ret < 0) {
+                goto err;
+            }
+        }
+        func_00009C78(1);
+    } else {
+        drive = sceUmdManGetUmdDrive(0);
+        if (drive == NULL) {
+            return 0x80010016;
+        }
+        ret = sceAtaIsUmdDrive();
+        if (ret != 0 && sceSysconGetLeptonPowerCtrl() == 0) {
+            func_00009C78(0);
+            goto end;
+        }
+        if (*(volatile u32 *)0xBD600010 != 0 && func_00002714() != 0) {
+#if FW_VERSION >= 152
+            sceUmdManChangePowerMode(drive, 0x100);
+#else
+            if (sceAtaIsUmdDrive() != 0) {
+                sceUmdManChangePowerMode(drive, 0x100);
+            }
+#endif
+            if (sceAtaIsUmdDrive() != 0) {
+                sceUmdManLPNNegateWakeup();
+                func_0000A604();
+#if FW_VERSION >= 152
+                func_0000A574();
+#endif
+            }
+            sceAta_driver_4222D6F3();
+        } else if (sceAtaIsUmdDrive() != 0) {
+            func_0000A604();
+            func_0000A574();
+        }
+        sceAtaDisableClkIo(0x80);
+        if (sceAtaIsUmdDrive() != 0) {
+            sceSysconResetDevice(2, 1);
+            sceClockgenLeptonClkDisable();
+            sceSysconCtrlLeptonPower(0);
+        }
+        func_00009C78(0);
+        func_0000BA48(0);
+    }
+end:
+    sceKernelChangeThreadPriority(thid, prio);
+    return 0;
+err:
+    sceKernelChangeThreadPriority(thid, prio);
+    return ret;
+}
 
 s32 sceUmdManGetPowerStat(s32 driveNo) {
     SceUmdDrive *drive;
