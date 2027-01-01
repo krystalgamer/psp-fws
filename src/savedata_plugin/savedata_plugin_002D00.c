@@ -123,7 +123,6 @@ L_reset:
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-#if FW_VERSION >= 150 && FW_VERSION < 201
 /* take the pictures, the movie and the sound out of the panel */
 void func_000040D0(SuStateObj *obj) {
     if (obj->unk1C == 0) {
@@ -142,9 +141,6 @@ void func_000040D0(SuStateObj *obj) {
         sceVshCommonGui_72C75A14(obj->unk1C, &m);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_002D00", func_000040D0);
-#endif
 #endif
 
 #if FW_VERSION < 103
@@ -321,7 +317,7 @@ extern "C" s32 func_00004DE4(struct Obj4DE4 *obj, s32 job) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0000EA70(s32 a, void *out, void *data, s32 size, s32 mode);
 extern "C" s32 func_00004DE4(struct Obj4DE4 *obj, s32 job) {
     Buf4DE4 tmp;

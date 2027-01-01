@@ -719,7 +719,7 @@ extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" const char D_00022004[]; /* "tex_line_s" */
 /* fade the panel and the line under the focused row in (0), out (1) or away (2) */
 extern "C" void func_00004670(paf::PhWidget *w, Obj4670 *o, s32 mode) {
@@ -1230,7 +1230,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00020A4C);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00020A40);
 
-INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00021744_v103);
+INCLUDE_RODATA("nonmatchings/savedata_plugin_003CE0", D_00022004);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -1305,7 +1305,6 @@ extern "C" void func_00005358(paf::PhWidget *w, SuPageCtx *o, s32 size) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00005358(paf::PhWidget *w, SuPageCtx *o, s32 size) {
     u16 text[0x100];
     if (o == 0) {
@@ -1335,9 +1334,6 @@ extern "C" void func_00005358(paf::PhWidget *w, SuPageCtx *o, s32 size) {
         c->vfuncB0(&sp, 0x500C9);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_003CE0", func_00005358);
-#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201

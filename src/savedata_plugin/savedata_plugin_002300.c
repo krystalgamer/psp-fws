@@ -91,26 +91,6 @@ extern "C" void func_0000279C(paf::PhWidget *w, paf::PhEvent *ev) {
     }
 }
 
-extern "C" void func_0000293C(paf::PhWidget *w, paf::PhEvent *ev, void *node) {
-    paf::PhMenuList *list = (w != NULL && w->vIsInherit(paf::PhMenuList::WidgetType())) ? (paf::PhMenuList *) w : NULL;
-    if (list == NULL) return;
-    s32 item = ev->unkC;
-    u8 work[0x10];
-    s32 lang = paf::Framework::Instance()->unk90;
-    s32 res = ((SdHost2554 *) D_00022EE0->host)->GetResource();
-    s32 child;
-    const u16 *str;
-    s32 len;
-    PAF_Resource_DOMGetNodeChildByPos(res, (s32) node, item, &child);
-    PAF_Resource_ResolveRefWString(res, PAF_Resource_DOMGetNodeData(child), lang, work, &str, &len);
-    {
-        struct { Str_000020C4 s; s32 pad[6]; } sp;
-        sp.s.buf = (u16 *) &PRX_ZERO;
-        sp.s.len = 0;
-        sp.s.Assign(str);
-        list->vfuncB0(&sp, (item << 16) | 0xC8);
-    }
-}
 #endif
 
 #if FW_VERSION < 201
@@ -147,8 +127,27 @@ extern "C" void func_000023EC(paf::PhWidget *w, paf::PhEvent *ev) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000025F0);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+extern "C" void func_0000293C(paf::PhWidget *w, paf::PhEvent *ev, void *node) {
+    paf::PhMenuList *list = (w != NULL && w->vIsInherit(paf::PhMenuList::WidgetType())) ? (paf::PhMenuList *) w : NULL;
+    if (list == NULL) return;
+    s32 item = ev->unkC;
+    u8 work[0x10];
+    s32 lang = paf::Framework::Instance()->unk90;
+    s32 res = ((SdHost2554 *) D_00022EE0->host)->GetResource();
+    s32 child;
+    const u16 *str;
+    s32 len;
+    PAF_Resource_DOMGetNodeChildByPos(res, (s32) node, item, &child);
+    PAF_Resource_ResolveRefWString(res, PAF_Resource_DOMGetNodeData(child), lang, work, &str, &len);
+    {
+        struct { Str_000020C4 s; s32 pad[6]; } sp;
+        sp.s.buf = (u16 *) &PRX_ZERO;
+        sp.s.len = 0;
+        sp.s.Assign(str);
+        list->vfuncB0(&sp, (item << 16) | 0xC8);
+    }
+}
 #endif
 
 #if FW_VERSION == 100

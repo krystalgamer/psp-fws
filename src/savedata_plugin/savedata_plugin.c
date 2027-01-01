@@ -1235,20 +1235,11 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000DC0);
 #endif
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" s32 func_00000F3C(s32 job) {
-    if (unlikely(job == 0)) {
-        return 1;
-    }
-    return Job_isCanceled(job) != 0;
-}
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000010A0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 extern "C" s32 func_000010A0(s32 job) {
     if (unlikely(job == 0)) {
         return 1;
@@ -1417,12 +1408,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000F54);
 #endif
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_000011B0);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 260
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 extern "C" s32 func_000010A0(s32 job);
 /* the job that reads the rest of the entries */
 extern "C" s32 func_00001340(SuPageCtx *ctx, s32 job) {
@@ -1431,9 +1417,10 @@ extern "C" s32 func_00001340(SuPageCtx *ctx, s32 job) {
     }
     return ctx->table->Load(0, 0x800, func_000010A0, job);
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001340);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001340);
 #endif
 
 #if FW_VERSION >= 260 && FW_VERSION < 282
@@ -1537,7 +1524,6 @@ extern char D_00020800[];
 extern const float kFade_1258;
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" extern const char D_00021A1C[];
 extern "C" void func_00006A08(SuListPage *page);
@@ -1561,11 +1547,17 @@ extern "C" void func_000013A0(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
     SuListPage *page = ctx->pageMgr;
     func_00006A08(page);
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000013A0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000150C);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_00001498(SuPageCtx *ctx);
 /* empty every visible row, the panel and the texts next to the list */
 extern "C" void func_00001498(SuPageCtx *ctx) {
@@ -1620,7 +1612,9 @@ extern "C" void func_00001498(SuPageCtx *ctx) {
     func_0000FE74((struct ObjFD8C *) ctx->unk2C, page);
     func_0000FC10(ctx->unk2C, page);
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001498);
 #endif
 
@@ -1651,9 +1645,10 @@ extern "C" void func_00001820(SuPageCtx *ctx, s32 err) {
     }
     ctx->list->ShowFade(200.0f, true, 0);
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001820);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001820);
 #endif
 
 #if FW_VERSION == 100
@@ -1715,16 +1710,17 @@ extern "C" void func_0000150C(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
 }
 #endif
 
-#if FW_VERSION == 103 || FW_VERSION >= 282
+#if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000150C);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000012E4);
+#endif
 
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001610);
 #endif
-
 
 #if FW_VERSION == 100
 void Obj1258::Method_1258(s32 err) {
@@ -1894,7 +1890,7 @@ void func_00001E88(void) {
 #endif
 
 #if (FW_VERSION >= 102 && FW_VERSION < 201) || FW_VERSION >= 282
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 extern "C" void func_0000692C(SuListPage *page, paf::PhWidget *root);
 /* the focus of the list moved: load the details of the entry */
 void func_00001E90(s32 arg0, SuStateObj *arg1) {
@@ -2443,7 +2439,7 @@ extern "C" void func_00002638(s32 a, SuEventArg *ev) {
     func_0000273C(d);
 }
 #else
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 /* leave the context menu */
 extern "C" void func_00002638(s32 a, SuEventArg *ev) {
     if ((ev->flags >> 8) & 0x80) return;
