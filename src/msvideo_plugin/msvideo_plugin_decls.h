@@ -2028,6 +2028,9 @@ struct Base38_47548 {
     virtual void b38_v72(); virtual void b38_v73(); virtual void b38_v74(); virtual void b38_v75();
     virtual void b38_v76(); virtual void b38_v77(); virtual void b38_v78(); virtual void b38_v79();
     virtual void b38_v80();
+#if FW_VERSION >= 103
+    virtual void b38_v81_103();
+#endif
     ~Base38_47548() {}
 };
 struct Class_00064420_Base {
@@ -2068,6 +2071,10 @@ public:
     Class_00065060 m770;
     VirtDel47548 *f7AC;
     Class_000644E8 m7B0;
+#if FW_VERSION >= 103
+    u8 pad7F0_103[0xA20 - 0x7F0];
+    Class_000493E0 mA20_103;
+#endif
     volatile s32 f7B8;
     u8 m7BC[0x58];
     bool f814;
