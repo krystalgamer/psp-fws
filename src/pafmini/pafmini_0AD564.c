@@ -51,7 +51,6 @@ s16 func_000CEB9C(s32 arg0) {
     return var_a0;
 }
 
-s32 func_000CEC1C(u8, u8);
 s32 func_000CEBC0(s16 mode, u8 c1, u8 c2) {
     if (mode == 0 && c2 == 0xDE && c1 == 0xB3) {
         return 1;
@@ -638,7 +637,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000CF65C);
 #endif
 
 #if FW_VERSION < 200
-s32 func_000CF678(u8 *a0, u8 *a1, s16 a2, s16 a3) {
+s16 func_000CF678(u8 *a0, u8 *a1, s16 a2, s16 a3) {
     s16 i;
     for (i = 0; i < a2; i++) {
         if (i >= a3) {
@@ -656,7 +655,240 @@ s32 func_000CF678(u8 *a0, u8 *a1, s16 a2, s16 a3) {
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000CF678);
 #endif
 
+#if FW_VERSION < 200
+s16 func_000CF6DC(u8 *a0, s16 a1, struct ImeWordDict *a2, struct ImeWordPart *a3) {
+    u32 off;
+    u8 *base;
+    u32 size;
+    s16 *idxTbl;
+    s16 ret;
+    s16 idx;
+    s16 cmp;
+    u8 *keyPtr;
+    u8 *prevKeyPtr;
+    u8 prevKeyBuf[0x20];
+    s16 prevKeyLen;
+    s16 keyLen;
+    s16 isUserDict;
+
+    ret = -1;
+    base = a2->base;
+    if (a2->fd == -2 && base == 0) {
+        return ret;
+    }
+    if (a2 == &D_00122258.userDict) {
+        isUserDict = 1;
+        if (a2->fd != -2) {
+            a2->fd = -2;
+        }
+    } else {
+        isUserDict = 0;
+    }
+    idx = 0;
+    off = 0;
+    size = a2->size;
+    prevKeyPtr = 0;
+    keyPtr = 0;
+    prevKeyBuf[0] = 0;
+    prevKeyLen = 0;
+    idxTbl = a2->index;
+    if (a1 <= 0 || a1 >= 0x11) {
+        return ret;
+    }
+    cmp = -1;
+    if (a2->targetIdx == 0 || a2->targetIdx <= a2->curIdx) {
+        if (a2->index != 0) {
+            s32 startOff;
+            a2->curIdx = 0;
+            a2->curOff = 0;
+            startOff = -1;
+            if (isUserDict) {
+                startOff = idxTbl[a0[0]];
+            } else {
+                u8 *mapTbl = (u8 *)a2->index - 0x100;
+                startOff = idxTbl[mapTbl[a0[0]]];
+            }
+            if (startOff == -1) {
+                return ret;
+            }
+            if ((u32)startOff < a2->size) {
+                off = startOff;
+            }
+        }
+    } else if (a2->targetIdx > a2->curIdx) {
+        off = a2->curOff;
+        idx = a2->curIdx + 1;
+        if (!isUserDict) {
+            keyPtr = prevKeyPtr = a2->savedKeyPtr;
+            prevKeyLen = keyLen = a2->savedKeyLen;
+            cmp = a2->savedCmp;
+        }
+    }
+    while (off < size) {
+        u32 locOff;
+        s32 match;
+        s16 recLen;
+        s16 flag;
+        s16 rawKeyLen;
+        u8 hdr;
+        if (a2->fd != -2) {
+            s16 rlen;
+            if (off >= a2->bufStart && off < a2->bufStart + a2->bufLen) {
+                rlen = a2->buf[off - a2->bufStart] + 1;
+            } else {
+                rlen = 0x80;
+            }
+            if (off + rlen > a2->size) {
+                rlen = a2->size - off;
+            }
+            if (off >= a2->bufStart && off + rlen <= a2->bufStart + a2->bufLen) {
+                base = a2->buf + (off - a2->bufStart);
+            } else {
+                if (a2->file.seek(a2->fd, a2->fileOff + off, 0) == -1) {
+                    return -1;
+                }
+                rlen = a2->file.read(a2->fd, a2->buf, a2->bufCap);
+                if (rlen <= 0) {
+                    return -1;
+                }
+                base = a2->buf;
+                a2->bufStart = off;
+                a2->bufLen = rlen;
+            }
+            locOff = 0;
+        } else {
+            locOff = off;
+        }
+        off++;
+        recLen = base[locOff++];
+        flag = (((u16)recLen >> 7) ^ 1) & 1;
+        recLen &= ~0x80;
+        if (recLen <= 0) {
+            return ret;
+        }
+        hdr = base[locOff];
+        rawKeyLen = keyLen = hdr & 0x1F;
+        if (keyLen < 0 || keyLen >= 0x11) {
+            return ret;
+        }
+        if (keyLen == 0) {
+            off += recLen;
+            continue;
+        }
+        if (keyLen == 1 && base[locOff + 1] == 0xFF) {
+            if (isUserDict) {
+                break;
+            }
+            rawKeyLen = keyLen;
+            keyPtr = prevKeyPtr;
+            keyLen = prevKeyLen;
+        } else {
+            keyPtr = base + locOff + 1;
+            if (D_00122258.unk1118A != 0) {
+                u8 keyTmp[0x20];
+                s32 pen;
+                cmp = 1;
+                if (keyLen < 0x11) {
+                    func_000B3D88(keyLen, keyPtr, keyTmp);
+                    keyTmp[keyLen] = 0;
+                    match = func_000D8054(a0, keyTmp, 0, &pen);
+                    if (match > 0 && pen > 0) {
+                        cmp = 0;
+                    } else if (D_00122258.unk1118A == 2 && match > 0) {
+                        cmp = 0;
+                    }
+                }
+            } else {
+                cmp = func_000CF678(a0, keyPtr, a1, keyLen);
+            }
+            if (a2->fd != -2) {
+                func_000B3D88(keyLen, keyPtr, prevKeyBuf);
+                prevKeyPtr = prevKeyBuf;
+            } else {
+                prevKeyPtr = keyPtr;
+            }
+            prevKeyLen = keyLen;
+        }
+        if (cmp == 0) {
+            s16 n;
+            if (isUserDict) {
+                n = 6;
+            } else {
+                n = flag ? base[locOff + recLen - 1] : 1;
+            }
+            if (n <= 0 || n >= 0x22) {
+                break;
+            }
+            a2->curIdx = idx;
+            a2->curOff = off + recLen;
+            a2->savedKeyLen = prevKeyLen;
+            if (a2->fd != -2) {
+                if (rawKeyLen != 1 || base[locOff + 1] != 0xFF) {
+                    func_000B3D88(prevKeyLen, prevKeyBuf, a2->savedKey);
+                    a2->savedKeyPtr = a2->savedKey;
+                }
+            } else {
+                a2->savedKeyPtr = prevKeyPtr;
+            }
+            a2->savedCmp = cmp;
+            idx++;
+            if (idx > a2->targetIdx) {
+                u8 *entry;
+                u8 *valDst;
+                s16 valLen;
+                valLen = 0;
+                a3->score = n;
+                a3->unk02 = 0;
+                a3->unk04[0] = a3->unk04[1] = a3->unk04[2] = 0;
+                entry = a3->entry;
+                valDst = entry + 1;
+                if (keyLen > 0) {
+                    a3->unk04[0] = keyPtr[0];
+                }
+                if (keyLen >= 2) {
+                    a3->unk04[1] = keyPtr[1];
+                }
+                if (keyLen >= 3) {
+                    a3->unk04[2] = keyPtr[2];
+                }
+                if (keyLen >= 4) {
+                    entry[0] = keyLen - 3;
+                    func_000B3D88((s16)(keyLen - 3), (keyPtr + 3), entry + 1);
+                    valDst += keyLen - 3;
+                } else {
+                    entry[0] = 0;
+                }
+                valLen = (u16)recLen - (u16)rawKeyLen - (u16)flag - 1;
+                if (isUserDict) {
+                    valLen = func_000D1150(keyPtr, keyLen, hdr, base + (locOff + rawKeyLen) + 1, valLen, valDst);
+                } else if (hdr & 0xE0) {
+                    valLen = func_000D1150(keyPtr, keyLen, hdr, base + (locOff + rawKeyLen) + 1, valLen, valDst);
+                } else {
+                    valLen = func_000B68EC((s32)(base + locOff - 1), keyPtr, keyLen, valLen, base + (locOff + rawKeyLen) + 1, valDst);
+                }
+                valDst[valLen] = 0;
+                a2->targetIdx = idx;
+                ret = 1;
+                break;
+            }
+        } else {
+            if (cmp < 0) {
+                break;
+            }
+            if (keyPtr == 0) {
+                break;
+            }
+            if (keyPtr[0] > a0[0]) {
+                break;
+            }
+        }
+        off += recLen;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000CF6DC);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -888,7 +1120,75 @@ u32 func_000D02A4(void) {
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D02A4);
 #endif
 
+#if FW_VERSION < 200
+s16 func_000D02BC(s32 a0, s16 a1, u8 *a2, u8 *a3, s32 a4) {
+    s16 ret;
+    u8 buf[0x20];
+    s32 idx;
+    u32 total;
+    u8 *base;
+    s16 recLen;
+    s16 keyLen;
+    s16 valLen;
+    s16 flag;
+    u8 hdr;
+
+    if (D_00122258.userDict.size == 0 || D_00122258.userDict.base == 0) {
+        return -1;
+    }
+    ret = -1;
+    idx = 0;
+    base = D_00122258.userDict.base;
+    total = D_00122258.userDict.size;
+    while (D_00122258.userDict.curOff < total) {
+        recLen = base[D_00122258.userDict.curOff++];
+        flag = (((u16)recLen >> 7) ^ 1) & 1;
+        recLen &= ~0x80;
+        if (recLen <= 0) {
+            return ret;
+        }
+        hdr = base[D_00122258.userDict.curOff++];
+        keyLen = hdr & 0x1F;
+        if (keyLen < 0) {
+            return ret;
+        }
+        if (keyLen == 0) {
+            D_00122258.userDict.curOff = D_00122258.userDict.curOff + recLen - 1;
+            continue;
+        }
+        if (a0 != -1) {
+            if (idx++ == a0) {
+                D_00122258.userDict.curOff -= 2;
+                return (D_00122258.userDict.curOff < total) ? 1 : ret;
+            }
+            D_00122258.userDict.curOff = D_00122258.userDict.curOff + recLen - 1;
+            continue;
+        }
+        func_000B3D88(keyLen, (base + D_00122258.userDict.curOff), buf);
+        buf[keyLen] = 0;
+        D_00122258.userDict.curOff += keyLen;
+        valLen = (u16)recLen - (u16)keyLen - (u16)flag - 1;
+        if (a3 != 0) {
+            valLen = func_000D1150(buf, keyLen, hdr, base + D_00122258.userDict.curOff, valLen, a3);
+            a3[valLen] = 0;
+        }
+        D_00122258.userDict.curOff = D_00122258.userDict.curOff + (recLen - keyLen - flag) - 1;
+        if (a2 != 0) {
+            if (a1 != 0) {
+                keyLen = D_00122258.unk15B0 = func_000B43FC(1, (s32)buf, keyLen, (s32)a2);
+            } else {
+                func_000B3D88(keyLen, buf, a2);
+            }
+            a2[keyLen] = 0;
+        }
+        ret = 1;
+        break;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D02BC);
+#endif
 
 #if FW_VERSION < 200
 s32 func_000D04B0(s16 a0) {
@@ -1350,12 +1650,181 @@ void func_000D1E48(void) {
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D1E48);
 #endif
 
-INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D1EA4);
+#if FW_VERSION < 200
+void func_000D1EA4(void) {
+    s16 pos;
+    s16 outLen;
+    s16 cursor;
+    s16 under;
+    s16 oldLen;
 
+    cursor = 0;
+    if (D_00122258.unk1919 != 0) {
+        return;
+    }
+    if (D_00122258.unk191A != 0) {
+        D_00122258.unk191A = 0;
+    }
+    pos = 0;
+    under = 0;
+    if (D_00122258.unk18D6 == 8) {
+        func_000B4038(0, 0, D_00122258.unk18BE, &D_00122258.unk1C94[pos], &outLen);
+        pos += (D_00122258.unk18F6 = outLen);
+        cursor = pos;
+        func_000B4038(0, D_00122258.unk18BE, D_00122258.unk18C8 - D_00122258.unk18BE, &D_00122258.unk1C94[pos], &outLen);
+        pos += outLen;
+        if (D_00122258.unk18C0 != 0) {
+            func_000B3D88(D_00122258.unk18C2, D_00122258.unk1D64, &D_00122258.unk1C94[pos]);
+        }
+        pos += D_00122258.unk18C2;
+    } else {
+        D_00122258.unk190E = -1;
+        if (D_00122258.unk18D6 >= 2) {
+            func_000B3D88(D_00122258.unk18C2, D_00122258.unk1D64, &D_00122258.unk1C94[pos]);
+            pos += D_00122258.unk18C2;
+            cursor = pos;
+        } else if (D_00122258.unk18D6 < 2) {
+            func_000B4038(0, 0, D_00122258.unk18BE, &D_00122258.unk1C94[pos], &outLen);
+            pos += outLen;
+            if (D_00122258.unk18BE != D_00122258.unk3F86) {
+                func_000B4038(0, D_00122258.unk18BE, D_00122258.unk3F86 - D_00122258.unk18BE, &D_00122258.unk1C94[pos], &outLen);
+                if (D_00122258.unk18BA == 0 || D_00122258.unk18BC == D_00122258.unk18BA) {
+                    cursor = pos;
+                    D_00122258.unk1A88 = 1;
+                    if (func_000CEB68((s8)D_00122258.unk1C94[pos] << 8) != 0) {
+                        D_00122258.unk1A88 = 2;
+                    }
+                }
+                pos += outLen;
+            } else {
+                if (D_00122258.unk18BA == 0 || D_00122258.unk18BC == D_00122258.unk18BA) {
+                    cursor = pos;
+                    D_00122258.unk1A88 = 0;
+                    if (pos != 0 && D_00122258.unk41F2 != 0) {
+                        D_00122258.unk1C94[pos] = 0x5F;
+                        under = 1;
+                    }
+                }
+            }
+        }
+    }
+    if (D_00122258.unk190E == -1) {
+        D_00122258.unk190E = (D_00122258.unk1910 = cursor);
+    }
+    D_00122258.unk1912 = cursor;
+    D_00122258.unk1916 = D_00122258.unk18D6;
+    D_00122258.unk1918 = 1;
+    oldLen = D_00122258.unk18EE;
+    D_00122258.unk18EE = pos;
+    pos += under;
+    D_00122258.unk1914 = pos;
+    if (pos != 0 || oldLen != 0) {
+        D_00122258.unk1C94[pos] = 0;
+        func_000D24A4(D_00122258.unk1C94);
+        D_00122258.unk1A84 |= 0x100;
+        if ((D_00122258.unk1A8A = pos) != 0) {
+            func_000B3D88(pos, D_00122258.unk1C94, D_00122258.unk1AC0);
+        }
+    }
+    if (cursor > pos) {
+        cursor = pos;
+    }
+    D_00122258.unk1A86 = cursor;
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D1EA4);
+#endif
+
+#if FW_VERSION < 200
+s16 func_000D213C(s16 start, s16 len, u16 limit) {
+    s16 rest;
+    s16 kind;
+    u8 *p;
+    u8 c0;
+    u8 c1;
+    s16 wide;
+    s16 orig;
+    s16 keyRun;
+    s16 outRun;
+    u16 width;
+    s16 pos;
+    s16 run;
+
+    keyRun = 0;
+    outRun = 0;
+    width = 0;
+    pos = 0;
+    while (pos < len) {
+        kind = D_00122258.unk3DBA[start + pos];
+        run = 0;
+        do {
+            if (pos + ++run >= len) {
+                break;
+            }
+        } while (kind == D_00122258.unk3DBA[start + pos + run]);
+        orig = kind;
+        if ((kind & 0x80) == 0) {
+            kind = D_00122258.unk41EE & 0xF0E;
+        }
+        if ((kind & 4) || (kind & 0x30)) {
+            p = &D_00122258.unk4054[(s16)D_00122258.unk3F8A[start + pos]];
+            keyRun = run;
+            if (start + pos + run == D_00122258.unk3F86) {
+                outRun = D_00122258.unk3F88 - D_00122258.unk3F8A[start + pos];
+            } else {
+                outRun = D_00122258.unk3F8A[start + pos + run] - D_00122258.unk3F8A[start + pos];
+            }
+        } else {
+            p = &D_00122258.unk3D54[start + pos];
+        }
+        if ((orig & 0x80) == 0 && (D_00122258.unk41EE & 4)) {
+            pos += keyRun;
+            run = outRun;
+        } else {
+            pos += run;
+        }
+        if ((kind & 8) || (kind & 0x30)) {
+            width += run;
+            if (width > limit) {
+                if ((D_00122258.unk41EE & 4) && (orig & 0x80) == 0) {
+                    return func_000D23B4(keyRun, pos, limit);
+                }
+                pos -= (u16)(width - limit);
+                return pos;
+            }
+        } else {
+            wide = 0;
+            if ((kind & 2) == 0 && (kind & 4) == 0) {
+                wide++;
+            }
+            rest = run;
+            do {
+                c0 = *p++;
+                c1 = *p++;
+                rest -= 2;
+                if (func_000CEBC0(wide, c0, c1) == 0) {
+                    p--;
+                    rest++;
+                }
+                width += 2;
+                if (width > limit) {
+                    if ((D_00122258.unk41EE & 4) && (orig & 0x80) == 0) {
+                        return func_000D23B4(keyRun, pos, limit);
+                    }
+                    pos = pos - rest - 1;
+                    return pos;
+                }
+            } while (rest > 0);
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D213C);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-s16 func_000D23B4(const u8 *a0, const u8 *a1, s16 a2) {
+s16 func_000D23B4(s16 a0, s16 a1, s16 a2) {
     s16 best = a1 - a0;
     s16 i = best;
     while (1) {
