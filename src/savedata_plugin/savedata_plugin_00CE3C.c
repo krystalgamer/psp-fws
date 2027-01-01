@@ -2084,16 +2084,44 @@ s32 func_0000CB90_v150(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000CB98);
-#endif
-
 #if FW_VERSION < 201
 extern "C" s32 InputDevice_PspPad_Unlock(void);
 struct SuAB4CEnt { void (*fn)(s32, s32); s32 a; s32 b; };
 struct SuAB4CVec { SuAB4CEnt *data; s32 count; s32 cap; };
 struct SuAB4CIn { u8 pad[0x51]; u8 unk51; };
 struct SuAB4C { u8 pad[4]; SuAB4CIn *unk4; u8 pad8[0x20]; SuAB4CVec vec; u8 pad34[4]; s32 unk38; };
+#endif
+
+#if (FW_VERSION >= 150 && FW_VERSION < 250) && !(FW_VERSION >= 150 && FW_VERSION < 201)
+INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000CB98);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* unk102_54 bit 0: hide requested, bit 1: created (names inferred) */
+static inline bool Visible(SuPageCtx *c) { return (c->unk102_54 & 1) == 0; }
+static inline s32 Created(SuPageCtx *c) { return (c->unk102_54 & 2); }
+extern "C" void func_0000CB98(s32 a, struct SuAB4C *p, s32 b, s32 flag) {
+    if (p != NULL) {
+        if (flag == 0) {
+            SuAB4CVec *v = &p->vec;
+            s32 n = v->count - 1;
+            if (n >= 0) {
+                SuAB4CEnt *e = &v->data[n];
+                if (e->fn) {
+                    e->fn(e->a, e->b);
+                }
+                func_0000C3F4((SuStateObj *) v);
+            }
+        }
+        SuPageCtx *ctx = (SuPageCtx *) p->unk4;
+        if (Created(ctx) && Visible(ctx)) {
+            ((void (*)(SuPageCtx *)) ctx->vptr->fn10)(ctx);
+        }
+        ((void (*)(void)) InputDevice_PspPad_Unlock)();
+        func_00012C88(p->unk4, 0);
+        p->unk38 = 0;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2220,7 +2248,11 @@ void func_0000CB34(SuStateObj *arg0) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_0000CB98(s32 a, struct SuAB4C *p, s32 b, s32 flag);
+#endif
+
+#if FW_VERSION < 201
 void func_0000BDF0(SuJobCtx *o, void (*fn)(void *, void *), void *a, void *b) {
     Vec12 *v = (Vec12 *) ((u8 *) o + 0x28);
     s32 last = o->unk0C - 1;
@@ -2230,7 +2262,11 @@ void func_0000BDF0(SuJobCtx *o, void (*fn)(void *, void *), void *a, void *b) {
         return;
     }
     if (o->unk04->unk51 == 0) {
+#if FW_VERSION >= 150
+        func_00012C88(o->unk04, 1);
+#else
         o->unk04->unk51 = 1;
+#endif
     }
     InputDevice_PspPad_Lock();
     if (last < 0) {
@@ -2251,11 +2287,17 @@ void func_0000BDF0(SuJobCtx *o, void (*fn)(void *, void *), void *a, void *b) {
         p->a = a;
         p->b = b;
     }
+#if FW_VERSION >= 152
+    o->unk38 = Job_Start(0, (s32 *) func_0000CB80, o, -1, -1, (s32 *) &func_0000CB98);
+#elif FW_VERSION >= 150
+    o->unk38 = Job_Start(0, (s32 *) func_0000CB90_v150, o, -1, -1, (s32 *) &func_0000CB98);
+#else
     o->unk38 = Job_Start(0, (s32 *) func_0000B9D8, o, -1, -1, (s32 *) &func_0000BB78);
+#endif
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000BDF0);
 #endif
 

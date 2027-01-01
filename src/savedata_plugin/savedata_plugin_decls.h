@@ -3531,7 +3531,7 @@ vsh::MessageDialog *sceVshCommonGui_10906D79(s32, s32, s32, s32, s32, s32, s32);
 vsh::MessageDialog *sceVshCommonGui_1A6F3382(s32, s32, s32, s32, s32, s32, s32);
 M2C_UNK sceVshCommonGui_35D57A35(s32, s32, M2C_UNK, M2C_UNK);
 s32 sceVshCommonGui_7B52F0E6(s32, s32, s32, s32, s32, s32);
-s32 sceVshCommonGui_614630E6(s32, s32, s32, s32, s32, s32, s32);
+void sceVshCommonGui_614630E6(s32, s32, s32, s32, s32, s32, s32);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 struct SdDevSpace;
 s32 func_0000A9D4(SdDevSpace *o);
