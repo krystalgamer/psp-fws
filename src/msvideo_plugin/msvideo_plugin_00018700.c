@@ -40,24 +40,41 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020B1C);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+/* a buffered file: two 16 KB buffers, the current one is mirrored in buf/bufPos/end */
+struct StreamBuf {
+    u8 *data;
+    u32 filePos;                /* -1: empty */
+    s32 len;
+};
+struct Stream18BB0 {
+    u8 *buf;
+    s32 unk4;
+    u32 pos;                    /* in the buffer */
+    s32 fd;
+    u32 bufPos;
+    u32 filePos;
+    u32 prevPos;
+    u32 fileSize;
+    u32 end;
+    StreamBuf bufs[2];
+};
+extern "C" Stream18BB0 D_0004D4C0[2];
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_00015A40(s32 idx, s32 *out) {
-    struct Ent15A40 { s32 unk0; s32 unk4; s32 unk8; s32 unkC; u8 pad10[0x2C]; };
-    extern Ent15A40 D_0004D4C0[2];
     s32 found = 0;
-    Ent15A40 *e = &D_0004D4C0[idx];
-    if ((u32)idx < 2 && e->unkC >= 0) {
+    Stream18BB0 *e = &D_0004D4C0[idx];
+    if ((u32)idx < 2 && e->fd >= 0) {
         *out = (s32)e;
         found = 1;
     }
     return found;
 }
 
-struct Ent15A40 { s32 unk0; s32 unk4; s32 unk8; s32 unkC; u8 pad10[0x2C]; };
-extern "C" Ent15A40 D_0004D4C0[2];
-
 extern "C" s32 func_00015A80(void) {
     for (s32 i = 0; i < 2; i++) {
-        sce_paf_private_memset(&D_0004D4C0[i], 0, sizeof(Ent15A40));
+        sce_paf_private_memset(&D_0004D4C0[i], 0, sizeof(Stream18BB0));
         D_0004D4C0[i].unk4 = 0;
     }
     return 0;
@@ -122,7 +139,45 @@ extern "C" s32 func_00013974(const char *path, s32 *outIdx) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00013974);
+/* opens a movie on a free stream, 0 = ok */
+extern "C" s32 func_00016098(Stream18BB0 *st, u32 pos);
+extern "C" u8 D_0004D540[2][0x4000];
+extern "C" u8 D_00055540[2][0x4000];
+extern "C" s32 func_00013974(const char *path, s32 *outIdx) {
+    Stream18BB0 *e = 0;
+    if (path == 0) return 1;
+    s32 i;
+    for (i = 0; i < 2; i++) {
+        if (D_0004D4C0[i].unk4 == 0) {
+            e = &D_0004D4C0[i];
+            *outIdx = i;
+            break;
+        }
+    }
+    if (e == 0) return 1;
+    sce_paf_private_memset(D_0004D540[i], 0, 0x4000);
+    sce_paf_private_memset(D_00055540[i], 0, 0x4000);
+    e->fd = sceIoOpen(path, 1, 0);
+    if (e->fd < 0) return 1;
+    Stat13974 st;
+    if (sceIoGetstat(path, &st) != 0) return 1;
+    e->buf = 0;
+    e->pos = 0;
+    e->bufPos = -1;
+    e->fileSize = (s32) st.size;
+    e->end = 0;
+    e->bufs[0].data = D_0004D540[i];
+    e->bufs[0].filePos = -1;
+    e->bufs[1].filePos = -1;
+    e->bufs[0].len = 0;
+    e->bufs[1].data = D_00055540[i];
+    e->bufs[1].len = 0;
+    e->prevPos = -1;
+    e->filePos = 0;
+    if (func_00016098(e, 0) < 0) return 1;
+    e->unk4 = 1;
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 201
@@ -283,24 +338,6 @@ extern "C" s32 func_00013AF0(s32 id, s32 offset, s16 whence) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-/* a buffered file: two 16 KB buffers, the current one is mirrored in buf/bufPos/end */
-struct StreamBuf {
-    u8 *data;
-    u32 filePos;                /* -1: empty */
-    s32 len;
-};
-struct Stream18BB0 {
-    u8 *buf;
-    s32 unk4;
-    u32 pos;                    /* in the buffer */
-    s32 fd;
-    u32 bufPos;
-    u32 filePos;
-    u32 prevPos;
-    u32 fileSize;
-    u32 end;
-    StreamBuf bufs[2];
-};
 extern "C" s32 func_00015A40(s32, s32 *);
 extern "C" s32 func_000157E4(Stream18BB0 *, u32);
 
@@ -688,18 +725,31 @@ struct VWStrLocal_13FB0 {
     s32 unk08[6];
 };
 
+/* the part of the page that is used here */
+struct Page13FB0 {
+    s32 unk0;
+    s32 view;
+    u8 pad8[0xC];
+    paf::PhWidget *root;
+};
+
+#if FW_VERSION >= 150
+extern "C" Pair_13FB0 D_0004CDB4[7];
+extern "C" s32 InputDevice_PspPad_GetKeyAssign(void);
+#else
 extern "C" Pair_13FB0 D_00049620[7];
+#endif
 #endif
 
 #if FW_VERSION < 150
-extern "C" void func_00013FB0(u8 *o) {
-    if (*(paf::PhWidget **) (o + 0x14) == 0 || *(s32 *) (o + 4) == 0) {
+extern "C" void func_00013FB0(Page13FB0 *o) {
+    if (o->root == 0 || o->view == 0) {
         return;
     }
     for (u32 i = 0; i < 7; i++) {
-        paf::PhWidget *w = (paf::PhWidget *) (*(paf::PhWidget **) (o + 0x14))->FindChild(D_00049620[i].widget, 0);
+        paf::PhWidget *w = o->root->FindChild(D_00049620[i].widget, 0);
         if (w != 0) {
-            const u16 *msg = (const u16 *) scePaf_BB3CBD19(*(s32 *) (o + 4), (s32) D_00049620[i].msg, -1);
+            const u16 *msg = (const u16 *) scePaf_BB3CBD19(o->view, (s32) D_00049620[i].msg, -1);
             VWStrLocal_13FB0 text;
             text.str.Assign(msg);
             w->vfuncB0(&text.str, 0);
@@ -709,7 +759,23 @@ extern "C" void func_00013FB0(u8 *o) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00013FB0);
+extern "C" void func_00013FB0(Page13FB0 *o) {
+    if (o->root == 0 || o->view == 0) {
+        return;
+    }
+    /* enter and cancel change places */
+    bool swap = InputDevice_PspPad_GetKeyAssign() == 1;
+    for (u32 i = 0; i < 7; i++) {
+        paf::PhWidget *w = o->root->FindChild(D_0004CDB4[i].widget, 0);
+        if (w != 0) {
+            const char *id = swap && (i == 2 || i == 3) ? D_0004CDB4[5 - i].msg : D_0004CDB4[i].msg;
+            const u16 *msg = (const u16 *) scePaf_BB3CBD19(o->view, (s32) id, -1);
+            VWStrLocal_13FB0 text;
+            text.str.Assign(msg);
+            w->vfuncB0(&text.str, 0);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 201
@@ -773,7 +839,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000190BC);
 #if FW_VERSION < 201
 void func_00019100(struct Unk_func_00019100_0 *arg0) {
     arg0->unk20 = func_000028A8(arg0->unk4);
-    func_00013FB0((s32) arg0);
+    func_00013FB0((struct Page13FB0 *) arg0);
 }
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00018700", D_00047504);

@@ -1372,7 +1372,7 @@ public:
     u8 unk3A9;                                  /* 0x3A9 (1.00) */
     u8 unk3AA[2];
     float labelOffset;                          /* 0x3AC (1.00) */
-    s32 unk3B0;
+    float unk3B0;                               /* 0x3B0 (1.00) */
     int HandleKeyEvent(paf::PhEvent *);
     s32 HandleFocusSwitch(paf::PhEvent *);
     s32 SetVisibleRange(s32, s32);

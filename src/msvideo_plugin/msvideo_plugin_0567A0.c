@@ -413,6 +413,27 @@ extern "C" void func_00040AE8(Ob40A5C *o, const char *s) {
 }
 #endif
 
+#if FW_VERSION < 201
+struct Dirent_40C6C {
+    u32 attr;
+    u8 pad04[0x54];
+    char name[0x100];
+    void *priv;
+    u8 pad15C[4];
+};
+struct Obj_40C6C {
+    s32 f00;
+    const char *path;
+    s32 f08;
+    s32 f0C;
+    u32 bits[32];
+    void Method_40C6C();
+};
+extern "C" s32 sceIoDopen(const char *);
+extern "C" s32 sceIoDread(s32, void *);
+extern "C" s32 sceIoDclose(s32);
+#endif
+
 #if FW_VERSION == 152
 Class_00049300::~Class_00049300() {
     if (this->unkAB8) {
@@ -421,7 +442,23 @@ Class_00049300::~Class_00049300() {
     ((Str_000069E4 *) this->pad4)->~Str_000069E4();
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00040C6C);
+void Obj_40C6C::Method_40C6C() {
+    s32 dfd = sceIoDopen(this->path);
+    if (dfd < 0) return;
+    Dirent_40C6C dir;
+    u8 extra[0x110];
+    dir.priv = extra;
+    while (sceIoDread(dfd, &dir) > 0) {
+        if (dir.attr & 0x1000) {
+            s32 n = func_00040D1C(this, dir.name);
+            if (n != 0) {
+                u32 idx = n - 100;
+                this->bits[idx >> 5] |= (1 << (idx & 0x1F));
+            }
+        }
+    }
+    sceIoDclose(dfd);
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -1088,7 +1125,76 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_0005A1D0);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00040F20);
+struct DirEntry40F20 {
+    u8 type;
+    u8 ch;
+    u16 dir_num;
+    u16 idx;
+    u16 num;
+    u32 unk8;
+    u8 pad[0x10];
+    u32 unk1C;
+};
+
+
+struct DirCtx40F20 {
+    u32 unk0;
+    const char *base_path;
+    u8 pad[0xAB0];
+    DirEntry40F20 *entries;
+    u32 unkABC;
+    u32 count;
+    s32 Method_40F20(s32 dir_num, u32 skip);
+    char *FormatPath(u32 idx, char *out, u32 out_len);
+    s32 Method_41828(u32 idx, u32 *out);
+};
+
+extern "C" {
+extern char D_0008128C[];
+s32 sce_paf_private_sprintf(char *, const char *, ...);
+}
+
+s32 DirCtx40F20::Method_40F20(s32 dir_num, u32 skip) {
+    struct {
+        u32 mode;
+        u8 stat_rest[0x54];
+        char d_name[0x100];
+        void *d_private;
+        u32 dummy;
+    } dir;
+    u8 priv[0x110];
+
+    if (this->entries == 0) {
+        return 0;
+    }
+    sce_paf_private_sprintf(D_0008128C, "%s/%03dMNV01", this->base_path, dir_num);
+    s32 dfd = sceIoDopen(D_0008128C);
+    s32 count = 0;
+    if (dfd >= 0) {
+        dir.d_private = priv;
+        while (sceIoDread(dfd, &dir) > 0 && this->count < 0x400) {
+            if ((dir.mode & 0x2000) != 0) {
+                s32 num = func_00040D6C(this, dir.d_name);
+                if (num != 0) {
+                    if (skip == 0) {
+                        DirEntry40F20 *e = &this->entries[this->count];
+                        e->type = 1;
+                        e->idx = count++;
+                        e->num = num;
+                        e->dir_num = dir_num;
+                        e->ch = dir.d_name[3];
+                        e->unk1C = 0;
+                        this->count++;
+                    } else {
+                        skip--;
+                    }
+                }
+            }
+        }
+        sceIoDclose(dfd);
+    }
+    return count;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_0004105C);
 
@@ -1124,30 +1230,6 @@ extern "C" s32 func_00044A74(Ent44FDC *a, Ent44FDC *b) {
     }
     return 0;
 }
-
-struct DirEntry40F20 {
-    u8 type;
-    u8 ch;
-    u16 dir_num;
-    u16 idx;
-    u16 num;
-    u32 unk8;
-    u8 pad[0x10];
-    u32 unk1C;
-};
-
-
-struct DirCtx40F20 {
-    u32 unk0;
-    const char *base_path;
-    u8 pad[0xAB0];
-    DirEntry40F20 *entries;
-    u32 unkABC;
-    u32 count;
-    s32 Method_40F20(s32 dir_num, u32 skip);
-    char *FormatPath(u32 idx, char *out, u32 out_len);
-    s32 Method_41828(u32 idx, u32 *out);
-};
 
 extern "C" {
 extern char D_00052D5C[];
@@ -1768,24 +1850,6 @@ Class_00049300::~Class_00049300() {
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-struct Dirent_40C6C {
-    u32 attr;
-    u8 pad04[0x54];
-    char name[0x100];
-    void *priv;
-    u8 pad15C[4];
-};
-struct Obj_40C6C {
-    s32 f00;
-    const char *path;
-    s32 f08;
-    s32 f0C;
-    u32 bits[32];
-    void Method_40C6C();
-};
-extern "C" s32 sceIoDopen(const char *);
-extern "C" s32 sceIoDread(s32, Dirent_40C6C *);
-extern "C" s32 sceIoDclose(s32);
 #endif
 
 #if FW_VERSION < 152

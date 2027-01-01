@@ -10,7 +10,8 @@
 #if FW_VERSION == 103
 extern "C" {
 void func_00011A38(s32);
-void func_00011B44(s32);
+struct Player12380;
+
 void func_00012A40(s32);
 void func_00013570(s32);
 void func_0001361C(s32);
@@ -172,8 +173,8 @@ extern "C" void func_000146C8(s32 arg0) {
     func_00011A38(arg0 - PAF_BASE_SIZE);
 }
 
-extern "C" void func_000146E4(s32 arg0) {
-    func_00011B44(arg0 - PAF_BASE_SIZE);
+extern "C" void func_000146E4(s32 arg0, s32 arg1) {
+    func_00012380((struct Player12380 *) (arg0 - PAF_BASE_SIZE), (s32 *) arg1);
 }
 
 extern "C" void func_00014700(s32 arg0, s32 arg1) {
@@ -207,7 +208,7 @@ void func_00014F7C(s32 arg0, s32 arg1) {
 }
 
 void func_00014F98(s32 arg0, s32 arg1) {
-    func_00012380(arg0 - 0x3C, arg1);
+    func_00012380((struct Player12380 *) (arg0 - 0x3C), (s32 *) arg1);
 }
 
 void func_00014FB4(s32 arg0, s32 arg1) {

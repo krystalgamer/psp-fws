@@ -292,7 +292,7 @@ Class_00025068::Class_00025068(Str_0000389C path, s32 x) : Class_00024F30(path, 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EB30);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F038);
+INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EDF8);
 
 extern "C" PhSortKey func_0001EF68(struct PhSortItem *it) {
     Str_0000389C dir = it->Parent()->GetName();

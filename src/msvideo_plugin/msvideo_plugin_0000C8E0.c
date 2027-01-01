@@ -5,6 +5,7 @@
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"
+#include "likely.h"
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0001FD6C(void *);
@@ -834,7 +835,15 @@ struct ObjC83C {
     u8 f58;
 };
 
-struct Obj0D3AC;
+/* what the player pages have in common */
+struct Obj0D3AC {
+    u8 pad00[0x14];
+    paf::PhWidget *root14;
+    u8 pad18[8];
+    s32 f20;
+    paf::PhWidget *h;           /* the picture */
+    void Method_D3AC(u8 b);
+};
 extern "C" void func_0000D3AC(Obj0D3AC *, u8);
 
 struct SubObjC9E8 {
@@ -954,7 +963,6 @@ struct ObjAE30 {
     void Method_AE30(u8 flag);
 };
 struct FwAE30 { u8 pad0[0x8C]; u8 m8C; };
-struct Obj0D3AC;
 extern "C" void func_0000D3AC(Obj0D3AC *, u8);
 
 struct PhXmList_B0AC {
@@ -1351,7 +1359,71 @@ void SelfF630::Method_F630() {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_0000F630);
+/* the page that shows the movie (the object 1.00 calls SelfF630) */
+struct PageF630 : public Obj0D3AC {
+    paf::PhWidget *degrade28;
+    void *obj2C;
+    bool b30;
+    bool b31;
+    bool b32;
+    bool b33;
+    bool b34;
+    void Method_F630();
+};
+struct EvF82C;
+struct EvF9D4;
+extern "C" {
+extern const float D_00062728;
+extern const float D_0006272C;
+extern const float D_00062730;
+void func_0000F82C(void *, EvF82C *);
+void func_0000F9D4(void *, EvF9D4 *);
+void func_0000D200(void);
+void func_0000D2A4(void);
+}
+extern const char kVideoPlaneDegrade_F630[] = "video_plane_degrade";
+extern const char kVideoPlane_F630[] = "videoPlane";
+
+void PageF630::Method_F630() {
+    this->b30 = false;
+    this->b31 = false;
+    this->b32 = false;
+    this->b33 = false;
+    this->b34 = false;
+    Class_00047050 *plane = new Class_00047050(this->root14, 0);
+    this->h = plane;
+    if (unlikely(plane != 0)) {
+        ((VStr *) &plane->name)->Assign(kVideoPlane_F630);
+        vec4 sz;
+        sz.x = D_00062728;
+        sz.y = D_0006272C;
+        sz.z = 0.0f;
+        sz.w = D_00062730;
+        paf::PhWidget *p = this->h;
+        p->vfunc58(sz);
+        p->KillTimerCB(0x1000004);
+        this->h->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000F82C, this);
+        this->h->SetCallBack(0x10002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000F9D4, this);
+        this->h->SetCallBack(0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000FB04, this);
+        this->h->SetCallBack(0x80002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000D200, this);
+        this->h->SetCallBack(0x80003, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_0000D2A4, this);
+    }
+    paf::PhWidget *deg = this->root14->FindChild(kVideoPlaneDegrade_F630, 0);
+    this->degrade28 = deg;
+    if (unlikely(deg != 0)) {
+        deg->parent->ReorderChildren(deg, 0, 0x20);
+        paf::PhWidget *d = this->degrade28;
+        d->unk1FE = 0;
+        d->unk1FF = 0;
+        d->UpdateCameras();
+    }
+    func_0000D3AC(this, 0);
+    if (this->f20 != 0) {
+        this->obj2C = func_00019DB8((s32) this->root14, this->f20);
+    } else {
+        this->obj2C = 0;
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1891,10 +1963,10 @@ void func_0000B6DC(MsvHostCtrl *arg0) {
     }
 }
 
-void func_0000D344(struct Unk_D_000663E8 *arg0, s32 arg1) {
+void func_0000D344(struct PageD344 *arg0, s32 arg1) {
     MsvZoomCtrl *temp_v0;
 
-    temp_v0 = arg0->zoom2C;
+    temp_v0 = arg0->zoom;
     if (temp_v0 != NULL) {
         temp_v0->unk340 = arg1;
     }
@@ -1936,11 +2008,6 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0000C8E0", D_00062730);
 
 extern const float D_00046F98;
 extern const float D_00046F9C[3];
-struct Obj0D3AC {
-    u8 p0[0x24];
-    paf::PhWidget *h;
-    void Method_D3AC(u8 b);
-};
 
 void Obj0D3AC::Method_D3AC(u8 b) {
     paf::PhWidget *h = this->h;
@@ -3096,6 +3163,7 @@ void func_00023564(s32, s32);
 Class_00047548::Class_00047548(const char *path)
     : Class_00064400((s32) &D_00062EF8, (s32) &D_00062EE8),
       m7B0(D_00062F08),
+
 #if FW_VERSION == 103
       mA20_103(D_00049D84) {
 #else
@@ -3467,6 +3535,7 @@ struct Obj12274 {
     s32 chapter;
 };
 extern "C" s32 func_0001FFF4(struct O1FFF4 *, s32 *);
+
 /* where playback is now */
 extern "C" s32 func_00011A38(Obj12274 *o, u32 *out) {
     s32 r = func_0001FFF4((struct O1FFF4 *)o->m44, (s32 *)&o->pos);
@@ -3492,7 +3561,67 @@ extern "C" s32 func_00011A38(Obj12274 *o, u32 *out) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00011B44);
+struct Mark12380 {
+    s32 title;
+    u32 pos;
+    s32 chapter;
+};
+struct Dec12380 {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void SetMark(s32 end, s32 pos);
+};
+struct Player12380 {
+    u8 pad00[0x44];
+    u8 m44[0x7A0 - 0x44];
+    Dec12380 *dec;
+    u8 pad7A4[0x7E4 - 0x7A4];
+    Reader12274 *reader;
+    u8 pad7E8[0x998 - 0x7E8];
+    Mark12380 from;
+    Mark12380 to;
+};
+
+/* second mark of an A-B repeat: takes the position of now, puts the two marks in order and starts to repeat */
+extern "C" s32 func_00012380(Player12380 *o, s32 *out) {
+    s32 r = func_0001FFF4((struct O1FFF4 *)o->m44, (s32 *)&o->to.pos);
+    if (r == 0) {
+        r = func_00020064((s32)o->m44, (s32)&o->to.title);
+        if (r == 0) {
+            o->reader->v60();
+            o->to.chapter = 1;
+            for (s32 n = o->reader->v38(); n > 0; n--) {
+                u32 start;
+                o->reader->v30(n, &start);
+                if (o->to.pos >= start) {
+                    o->to.chapter = n;
+                    break;
+                }
+            }
+            o->reader->v64();
+        }
+    }
+    if (r == 0) {
+        if (o->from.pos > o->to.pos) {
+            Mark12380 tmp = o->to;
+            o->to = o->from;
+            o->from = tmp;
+        }
+        if (out != 0) {
+            *out = o->to.pos;
+        }
+        r = func_0001FC0C((MsvAvFilter *)o->m44, 3, o->from.pos, o->to.pos);
+        if (r != 0) {
+            return r;
+        }
+        o->dec->SetMark(0, o->from.pos);
+        o->dec->SetMark(1, o->to.pos);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION == 150
@@ -3598,7 +3727,67 @@ extern "C" s32 func_00012274(Obj12274 *o, u32 *out) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00012380);
+struct Mark12380 {
+    s32 title;
+    u32 pos;
+    s32 chapter;
+};
+struct Dec12380 {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void SetMark(s32 end, s32 pos);
+};
+struct Player12380 {
+    u8 pad00[0x44];
+    u8 m44[0x7A0 - 0x44];
+    Dec12380 *dec;
+    u8 pad7A4[0x7E4 - 0x7A4];
+    Reader12274 *reader;
+    u8 pad7E8[0x998 - 0x7E8];
+    Mark12380 from;
+    Mark12380 to;
+};
+
+/* second mark of an A-B repeat: takes the position of now, puts the two marks in order and starts to repeat */
+extern "C" s32 func_00012380(Player12380 *o, s32 *out) {
+    s32 r = func_0001FFF4((struct O1FFF4 *)o->m44, (s32 *)&o->to.pos);
+    if (r == 0) {
+        r = func_00020064((s32)o->m44, (s32)&o->to.title);
+        if (r == 0) {
+            o->reader->v60();
+            o->to.chapter = 1;
+            for (s32 n = o->reader->v38(); n > 0; n--) {
+                u32 start;
+                o->reader->v30(n, &start);
+                if (o->to.pos >= start) {
+                    o->to.chapter = n;
+                    break;
+                }
+            }
+            o->reader->v64();
+        }
+    }
+    if (r == 0) {
+        if (o->from.pos > o->to.pos) {
+            Mark12380 tmp = o->to;
+            o->to = o->from;
+            o->from = tmp;
+        }
+        if (out != 0) {
+            *out = o->to.pos;
+        }
+        r = func_0001FC0C((MsvAvFilter *)o->m44, 3, o->from.pos, o->to.pos);
+        if (r != 0) {
+            return r;
+        }
+        o->dec->SetMark(0, o->from.pos);
+        o->dec->SetMark(1, o->to.pos);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -5872,7 +6061,9 @@ extern "C" s32 func_00012D34(struct Obj117C4 *obj, s32 mode, s32 speed) {
 extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
 extern "C" s32 func_0001452C(Obj134E8 *, s32);
 extern "C" s32 func_00022614(s32);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00013598(struct Obj117C4 *obj, s32 mode, s32 speed) {
     Tbl4_15CE8 tbl = D_000630EC;
     s32 curMode, curSpeed;
@@ -5979,10 +6170,6 @@ extern "C" s32 func_00013598(struct Obj117C4 *obj, s32 mode, s32 speed) {
     }
     return ret;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00013598);
 #endif
 
 #if FW_VERSION == 100
