@@ -54,26 +54,26 @@ Str_000012C0::~Str_000012C0() {
 #endif
 
 #if FW_VERSION == 100
-void func_000012F0(void *arg0, const u16 *arg1) {
+void *func_000012F0(void *arg0, const u16 *arg1) {
     s32 var_v0;
 
     var_v0 = 0;
     if (arg1 != 0) {
         var_v0 = sce_paf_private_wcslen(arg1);
     }
-    ((VWStr178 *) arg0)->Assign(arg1, var_v0);
+    return ((VWStr178 *) arg0)->Assign(arg1, var_v0);
 }
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_000012F0(void *arg0, const u16 *arg1) {
+void *func_000012F0(void *arg0, const u16 *arg1) {
     s32 var_v0;
 
     var_v0 = 0;
     if (arg1 != 0) {
         var_v0 = sce_paf_private_wcslen(arg1);
     }
-    func_0000150C(arg0, arg1, var_v0);
+    return (void *) func_0000150C(arg0, arg1, var_v0);
 }
 #endif
 
