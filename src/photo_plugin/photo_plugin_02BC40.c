@@ -1436,7 +1436,7 @@ extern "C" void func_0001AF3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 extern "C" s32 func_0001C0B8(void);
 
-extern "C" void func_0001AF78(void) {
+extern "C" void func_0001B8BC(void) {
     if (D_000248E8 == NULL || D_000248E8->unk5C == 0) {
         func_0001BD20((PhTwoLists *) D_000248E8);
         D_000248E8->unk5C = Job_Start(0, (void (*)(void ***)) func_0001C0B8, NULL, -1, -1, (M2C_UNK *) func_0001C0F8);

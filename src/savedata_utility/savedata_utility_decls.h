@@ -3265,6 +3265,9 @@ void func_0000C258(void *arg0, s32 arg1);
 void func_0000C294(M2C_UNK **arg0);
 void func_0000C2A4(M2C_UNK **arg0);
 s32 func_0000C370(SuListPage *o, u8 flag);
+#if FW_VERSION < 150
+extern "C" s32 func_0000B554(SuStateObj *arg0);
+#endif
 s32 func_0000C620(SuStateObj *arg0);
 s32 func_0000C698(void);
 void func_0000C69C(s32 arg0);

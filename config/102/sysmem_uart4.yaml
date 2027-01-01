@@ -52,7 +52,11 @@ segments:
     start: 0x80
     vram: 0x0
     subsegments:
-      - [0x80, asm, sysmem_uart4]
+      - [0x80, c, sysmem_uart4]
+      - [0x4084, c, sysmem_uart4_lowheap]
+      - [0x43DC, c, sysmem_uart4_uid]
+      - [0x7430, c, sysmem_uart4_kdebug]
+      - [0x7E64, c, sysmem_uart4_main]
       - { start: 0x944C, type: prxpad, order: .text }
       - { start: 0x9450, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
       - { start: 0x9454, type: rodata, name: lib_ent, linker_section: .lib.ent }
@@ -61,7 +65,10 @@ segments:
       - { start: 0x94CC, type: rodata, name: lib_stub_btm, linker_section: .lib.stub.btm }
       - { start: 0x94D0, type: rodata, name: module_info, linker_section: .rodata.sceModuleInfo }
       - { start: 0x9504, type: rodata, name: resident, linker_section: .rodata.sceResident }
-      - [0x98A0, rodata, sysmem_uart4]
+      - [0x98A0, .rodata, sysmem_uart4]
+      - [0xA768, .rodata, sysmem_uart4_uid]
+      - [0xA818, .rodata, sysmem_uart4_kdebug]
+      - [0xAA74, .rodata, sysmem_uart4_main]
       - { start: 0xAE24, type: prxpad, order: .rodata }
   - name: sysmem_uart4_seg1
     type: code

@@ -1,0 +1,1 @@
+strlen  # newlib-1.12.0 libc/machine/mips/strlen.c is one inline-asm block (addiu $2,$4,1 / 1: lbu / bnez / addiu / jr / subu)

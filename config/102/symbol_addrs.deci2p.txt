@@ -415,6 +415,7 @@ g_kprintf = 0x00018FB0; // size:0x6C
 g_deci2p = 0x0001901C; // size:0x60C
 g_interHandlers = 0x00019628; // size:0x8
 g_relay = 0x00019630; // size:0x8048
+g_kdbgFlag = 0x0002167C; // size:0x4
 g_modInfo = 0x00021680; // size:0x28
 g_sload = 0x000216A8; // size:0x294
 g_hostFiles = 0x00021940; // size:0x200

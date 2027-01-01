@@ -405,12 +405,14 @@ typedef struct DbgpHdr {
 } DbgpHdr;
 
 typedef struct DbgpPacket {
-    union {
-        struct DbgpPacket *next; /* in the free list */
-        DbgpHdr hdr;
-    } u;
+    DbgpHdr hdr;
     u8 data[0x500 - sizeof(DbgpHdr)];
 } DbgpPacket;
+
+/* an unused packet */
+typedef struct DbgpFree {
+    struct DbgpFree *next;
+} DbgpFree;
 
 /* argument of the group functions */
 typedef struct DbgpRequest {
@@ -435,7 +437,7 @@ typedef struct Dbgp {
     s32 sock;
     u32 flag;
     s32 error;
-    DbgpPacket *free;
+    DbgpFree *free;
     s32 recvCnt;
     s32 recvLen;
     u32 skip;
@@ -445,6 +447,28 @@ typedef struct Dbgp {
     s32 sendLen;
     DbgpPacket *sendPacket;
 } Dbgp;
+
+/* registers saved by the exception handler */
+typedef struct KdbgRegs {
+    unsigned long gpr[32];
+    unsigned long hi; /* 0x80 */
+    unsigned long lo;
+    unsigned long unk88[2];
+    unsigned long breakCode; /* 0x90, instruction >> 4 */
+    unsigned long unk94[6];
+    unsigned long status; /* 0xAC */
+    unsigned long cause; /* 0xB0 */
+    unsigned long epc; /* 0xB4 */
+    unsigned long unkB8[4];
+    unsigned long errorEpc; /* 0xC8 */
+    unsigned long fcr0; /* 0xCC */
+    unsigned long fcr31;
+} KdbgRegs;
+
+extern KdbgRegs g_kdbgRegs;
+
+/* a saved register by its index in KdbgRegs */
+#define KDBG_SAVED_REG(no) (((unsigned long *)&g_kdbgRegs)[no])
 
 extern Dbgp g_dbgp;
 extern DbgpGroup g_dbgpGroups[4];

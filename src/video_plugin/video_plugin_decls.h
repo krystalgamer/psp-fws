@@ -4574,7 +4574,7 @@ extern M2C_UNK func_000017D0;
 extern M2C_UNK func_00001888;
 extern M2C_UNK func_00001B80;
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00002EC0(s32, s32);
+s32 func_00002EC0(s32 err, bool notify);
 void func_0000D62C(s32 a0, s32 a1, u8 a2);
 s32 func_00004268(void);
 void func_0000F7D8(u8 *);
@@ -6024,8 +6024,13 @@ s32 func_00028320(s32, s32, s32);
 #else
 s32 func_00028320(struct ClipIndex *, s32 idx, struct ClipInfo **out);
 #endif
+#if FW_VERSION < 103 || FW_VERSION >= 201
 s32 func_00028394(s32, s32, s32, s32);
 s32 func_00028468(s32, s32, s32, s32, s32);
+#else
+s32 func_00028394(struct ClipIndex *, s32 id, s32 nth, struct ClipInfo **out);
+s32 func_00028468(struct ClipIndex *, s32 id, s32 any, s32 nth, struct ClipInfo **out);
+#endif
 #if FW_VERSION == 152
 void func_0002857C(VideoStateObj *arg0);
 #endif

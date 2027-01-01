@@ -44,6 +44,7 @@
  },
  "types": {
   "SceMeChBuf": "typedef struct {\n    u8 unk0[0x24];\n    s32 buf0;\n    s32 buf1;\n} SceMeChBuf; /* 0x2C per-channel entry (176BBE07) */",
+  "SceMeVideoCtx": "typedef struct {\n    s32 version;\n    s32 unk04;\n    s32 error;\n    s32 unk0C;\n    s32 *unk10;\n    s32 unk14[2];\n    s32 unk1C;\n    s32 unk20;\n    long unk24;\n    s32 unk28;\n    SceMeChBuf *channels;\n    s32 unk30;\n    s32 unk34;\n    s32 unk38;\n    s32 numChannels;\n} SceMeVideoCtx; /* codec context of the video calls */",
   "MeAtrac3Param": "/* sample rate and frame size of the ATRAC3 modes */\ntypedef struct {\n    long a;\n    s32 b;\n} MeAtrac3Param;"
  },
  "vars": {

@@ -922,6 +922,7 @@ typedef struct Mp4PlaylistMgr {
     PsLL list10C;
     PsLL list118;
     PsLL list124;
+    char magic[8];              /* 0x130, version of the playlist file */
 #ifdef __cplusplus
     s32 Method_29320(u8 *a1);
     s32 Method_2957C(const void *key, s32 *out);

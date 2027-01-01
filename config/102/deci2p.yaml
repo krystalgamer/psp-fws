@@ -60,6 +60,7 @@ segments:
       - [0x52E4, c, deci2p_dcmp]
       - [0x6048, c, deci2p_tty]
       - [0x715C, c, deci2p_uartif]
+      - [0x8384, asm, deci2p_uart3]
       - [0x83A0, c, deci2p_kprintf]
       - [0x86D8, c, deci2p_main]
       - [0x87E4, c, deci2p]
