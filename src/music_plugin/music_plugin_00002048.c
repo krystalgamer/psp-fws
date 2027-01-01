@@ -909,27 +909,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020AC);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000021EC);
 
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BB70);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BB88);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BBB0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BBD4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BBF4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BC3C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BC5C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BC84);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BCA0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BCCC);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BCEC);
 #endif
 
 #if FW_VERSION == 152
@@ -1367,7 +1346,78 @@ extern "C" void func_00003E94(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003E94);
+// music_plugin_00002048.c:1301
+extern "C" s32 sceVshCommonUtil_7EEFA381(void *, s32);
+extern "C" void func_00003E94(s32 arg0, s32 arg1) {
+    WStr3E94 msg((const u16 *) D_000021EC);
+    switch (arg1) {
+    case (s32) 0x80040004:
+    case (s32) 0x80070005:
+    case 0x96C2:
+    case 0x96C3:
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgmusic_error_playback", -1));
+        sceVshCommonUtil_7EEFA381(&msg, arg1 | 0x80040000);
+        break;
+    case (s32) 0x8000FFFF:
+    case (s32) 0x80041006:
+    case (s32) 0x80041007:
+    case (s32) 0x80070057:
+    case 0x9609:
+    case 0x9620:
+    case 0x96B2:
+    case 0x96B3:
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgshare_error_content_corrupted_music", -1));
+        break;
+    case (s32) 0x80041001:
+    case 0x9617:
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgmusic_error_playback_cannot_open", -1));
+        break;
+    case (s32) 0x80040A04:
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgmusic_error_playback_folder", -1));
+        break;
+    case (s32) 0x80040A03:
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgmusic_error_playback_no_track", -1));
+        break;
+    case (s32) 0x800496C4:
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgmusic_error_playback_limited", -1));
+        break;
+    case 0x9621:
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgmusic_error_playback_unsupported_ms", -1));
+        break;
+    case 0x96A7:
+    case 0x96B1:
+    case 0x96C0:
+    case 0x96C1:
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgmusic_error_playback_mg", -1));
+        break;
+    case 0x9625:
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgmusic_error_playback_unsupported_data", -1));
+        break;
+    case 0x96B7:
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgmusic_error_playback_expired", -1));
+        break;
+    case 0x96B4:
+        msg.Assign((const u16 *) scePaf_BB3CBD19(D_00061DFC, "msgmusic_error_playback_remaining", -1));
+        break;
+    default:
+        func_0000B7E8(func_00014020(D_00061E14));
+        return;
+    }
+    if (D_000613D0 >= 0) {
+        func_000032EC(*(s32 *) (arg0 + 4), 1, 0.3f);
+        func_000032EC((s32) D_0005B8AC, D_000613D0 + 1, 0.3f);
+    }
+#if FW_VERSION >= 150
+    D_00061E08->fn1C(0xE);
+#else
+    D_00061E08->fn18(0xE);
+#endif
+    if (D_00061E38 != 0) {
+        D_00061E38->HideDelete();
+    }
+    D_00061E38 = (vsh::MessageDialog *)sceVshCommonGui_1A6F3382(arg0, (s32)&msg, 2, (s32)func_0000B304, 7, 0, arg0);
+    vsh::ShowButtonNavigation_Back(true);
+}
 #endif
 
 #if FW_VERSION < 201
