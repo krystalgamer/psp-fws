@@ -122,7 +122,21 @@ extern "C" s32 func_000250E4(s32 dir, char *out) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_000250E4);
+extern "C" s32 func_000250E4(s32 dir, char *out) {
+    char buf[0x80];
+    char *msfDir = buf;
+    MsfDirent ent;
+    s32 ret;
+    ent.priv = 0;
+    while ((ret = sceIoDread(dir, &ent)) > 0) {
+        if (func_00024FD0(ent.name) != 0) {
+            func_00024F0C(buf);
+            sce_paf_private_sprintf(out, "%s/%s", msfDir, ent.name);
+            break;
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201

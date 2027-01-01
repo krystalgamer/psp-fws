@@ -1284,8 +1284,69 @@ void *Obj3D2C8::Method_3D094(s32 mode) {
 }
 #endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+struct Track40320 {
+    u8 pad0[0x10];
+    const char *longPath;
+    char path[4];
+#if FW_VERSION < 150
+    u8 pad18[0x40];
+#else
+    u8 pad18[0x44];
+#endif
+    s32 unk5C;                  /* (+0x58 before 1.50) */
+    const char *GetPath() { return longPath != 0 ? longPath : path; }
+};
+struct Obj40320 {
+#if FW_VERSION < 150
+    u8 pad0[0x6C];
+#else
+    u8 pad0[0x70];
+#endif
+    Track40320 **tracks;
+    s32 trackCount;
+    u8 pad78[0x10];
+    Class_0005E538_b2 *cover;   /* +0x88 (+0x84 before 1.50) */
+};
+
+struct Obj41068 {
+#if FW_VERSION < 150
+    u8 pad0[0x84];
+#else
+    u8 pad0[0x88];
+#endif
+    Class_0005E538_b2 *cover;
+    s32 pictureIndex;
+};
+#endif
+
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003FEE8);
+/* the cover picture of an album: the one in its first track (an empty one if that has none) */
+extern "C" void *func_0003FEE8(Obj40320 *obj, s32 type) {
+    if (obj->cover == 0 && obj->trackCount != 0) {
+        Track40320 *track = obj->tracks[0];
+        if (track != 0 && track->unk5C == 1) {
+            s32 size = -1;
+            s32 offset = -1;
+            if (func_0003EA5C((Track3EE3C *) track, &size, &offset) >= 0 && size > 0 && offset >= 0) {
+                obj->cover = new Class_0005E538_b2((s32) track->GetPath(), sce_paf_private_strlen((s32) track->GetPath()), 0xF0, offset, size);
+            } else {
+                obj->cover = new Class_0005E538_b2(0, 0, 0, 0, -1);
+            }
+        }
+    }
+    Class_0005E538_b2 *copy;
+    if (type == 6) {
+        if (obj->cover != 0 && obj->cover->buf != 0) {
+            copy = new Class_0005E538_b2(*obj->cover);
+        } else {
+            copy = 0;
+        }
+    } else {
+        copy = 0;
+    }
+    return copy;
+}
 
 /* the system's code page */
 #if FW_VERSION < 152
@@ -1453,7 +1514,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0004062C);
 extern "C" void *func_00040A90(u8 *, s32);
 struct Obj40F4C;
 extern "C" void *func_00040AF4(Obj40F4C *, s32);
-extern "C" void *func_00040C08(void *, s32);
+extern "C" void *func_00040C08(Obj41068 *, s32);
 
 extern "C" void *func_00040A20(void *obj, s32 arg1, s32 type) {
     switch (type) {
@@ -1462,7 +1523,7 @@ extern "C" void *func_00040A20(void *obj, s32 arg1, s32 type) {
     case 9:
         return func_00040AF4((Obj40F4C *) obj, arg1);
     case 8:
-        return func_00040C08(obj, arg1);
+        return func_00040C08((Obj41068 *) obj, arg1);
     }
     return 0;
 }
@@ -1541,7 +1602,29 @@ extern "C" void *func_00040AF4(Obj40F4C *a0, s32 type) {
     return res;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00040C08);
+struct Node41164;
+extern "C" void *func_00040D04(Node41164 *node, s32 index, s32 type, s32 size);
+
+/* the cover picture of an entry (an empty one if it has none) */
+extern "C" void *func_00040C08(Obj41068 *obj, s32 type) {
+    if (obj->cover == 0 && obj->pictureIndex > 0) {
+        obj->cover = (Class_0005E538_b2 *) func_00040D04((Node41164 *) obj, obj->pictureIndex, 6, 8);
+        if (obj->cover == 0) {
+            obj->cover = new Class_0005E538_b2(0, 0, 0, 0, -1);
+        }
+    }
+    Class_0005E538_b2 *copy;
+    if (type == 6) {
+        if (obj->cover != 0 && obj->cover->buf != 0) {
+            copy = new Class_0005E538_b2(*obj->cover);
+        } else {
+            copy = 0;
+        }
+    } else {
+        copy = 0;
+    }
+    return copy;
+}
 
 #if FW_VERSION < 150
 #define READ_COVER_41164 func_0003C528
@@ -1731,7 +1814,32 @@ void func_00041044(MusicMainObj *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00040320);
+/* the cover picture of an album: the one in its first track (an empty one if that has none) */
+extern "C" void *func_00040320(Obj40320 *obj, s32 type) {
+    if (obj->cover == 0 && obj->trackCount != 0) {
+        Track40320 *track = obj->tracks[0];
+        if (track != 0 && track->unk5C == 1) {
+            s32 size = -1;
+            s32 offset = -1;
+            if (func_0003EE3C((Track3EE3C *) track, &size, &offset) >= 0 && size > 0 && offset >= 0) {
+                obj->cover = new Class_0005E538_b2((s32) track->GetPath(), sce_paf_private_strlen((s32) track->GetPath()), 0xF0, offset, size);
+            } else {
+                obj->cover = new Class_0005E538_b2(0, 0, 0, 0, -1);
+            }
+        }
+    }
+    Class_0005E538_b2 *copy;
+    if (type == 6) {
+        if (obj->cover != 0 && obj->cover->buf != 0) {
+            copy = new Class_0005E538_b2(*obj->cover);
+        } else {
+            copy = 0;
+        }
+    } else {
+        copy = 0;
+    }
+    return copy;
+}
 
 /* the system's code page */
 #if FW_VERSION < 152
@@ -1868,7 +1976,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00040A80);
 extern "C" void *func_00040EE8(u8 *, s32);
 struct Obj40F4C;
 extern "C" void *func_00040F4C(Obj40F4C *, s32);
-extern "C" void *func_00041068(void *, s32);
+extern "C" void *func_00041068(Obj41068 *, s32);
 
 extern "C" void *func_00040E78(void *obj, s32 arg1, s32 type) {
     switch (type) {
@@ -1877,7 +1985,7 @@ extern "C" void *func_00040E78(void *obj, s32 arg1, s32 type) {
     case 9:
         return func_00040F4C((Obj40F4C *) obj, arg1);
     case 8:
-        return func_00041068(obj, arg1);
+        return func_00041068((Obj41068 *) obj, arg1);
     }
     return 0;
 }
@@ -1956,7 +2064,29 @@ extern "C" void *func_00040F4C(Obj40F4C *a0, s32 type) {
     return res;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041068);
+struct Node41164;
+extern "C" void *func_00041164(Node41164 *node, s32 index, s32 type, s32 size);
+
+/* the cover picture of an entry (an empty one if it has none) */
+extern "C" void *func_00041068(Obj41068 *obj, s32 type) {
+    if (obj->cover == 0 && obj->pictureIndex > 0) {
+        obj->cover = (Class_0005E538_b2 *) func_00041164((Node41164 *) obj, obj->pictureIndex, 6, 8);
+        if (obj->cover == 0) {
+            obj->cover = new Class_0005E538_b2(0, 0, 0, 0, -1);
+        }
+    }
+    Class_0005E538_b2 *copy;
+    if (type == 6) {
+        if (obj->cover != 0 && obj->cover->buf != 0) {
+            copy = new Class_0005E538_b2(*obj->cover);
+        } else {
+            copy = 0;
+        }
+    } else {
+        copy = 0;
+    }
+    return copy;
+}
 
 #if FW_VERSION < 150
 #define READ_COVER_41164 func_0003C528
@@ -2149,7 +2279,32 @@ void func_000414C4(MusicMainObj *arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003F218);
+/* the cover picture of an album: the one in its first track (an empty one if that has none) */
+extern "C" void *func_0003F218(Obj40320 *obj, s32 type) {
+    if (obj->cover == 0 && obj->trackCount != 0) {
+        Track40320 *track = obj->tracks[0];
+        if (track != 0 && track->unk5C == 1) {
+            s32 size = -1;
+            s32 offset = -1;
+            if (func_0003DD28((Track3EE3C *) track, &size, &offset) >= 0 && size > 0 && offset >= 0) {
+                obj->cover = new Class_0005E538_b2((s32) track->GetPath(), sce_paf_private_strlen((s32) track->GetPath()), 0x90, offset, size);
+            } else {
+                obj->cover = new Class_0005E538_b2(0, 0, 0, 0, -1);
+            }
+        }
+    }
+    Class_0005E538_b2 *copy;
+    if (type == 6) {
+        if (obj->cover != 0 && obj->cover->buf != 0) {
+            copy = new Class_0005E538_b2(*obj->cover);
+        } else {
+            copy = 0;
+        }
+    } else {
+        copy = 0;
+    }
+    return copy;
+}
 
 extern "C" const char *func_0003D164(const char *path) {
     const char *p = (const char *) sce_paf_private_strrchr((s32) path, ':');
@@ -2360,7 +2515,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003D5A8);
 extern "C" void *func_0003D9AC(u8 *, s32);
 struct Obj40F4C;
 extern "C" void *func_0003DA10(Obj40F4C *, s32);
-extern "C" void *func_0003FF3C(void *, s32);
+extern "C" void *func_0003FF3C(Obj41068 *, s32);
 
 extern "C" void *func_0003FD4C(void *obj, s32 arg1, s32 type) {
     switch (type) {
@@ -2369,7 +2524,7 @@ extern "C" void *func_0003FD4C(void *obj, s32 arg1, s32 type) {
     case 9:
         return func_0003DA10((Obj40F4C *) obj, arg1);
     case 8:
-        return func_0003FF3C(obj, arg1);
+        return func_0003FF3C((Obj41068 *) obj, arg1);
     }
     return 0;
 }
@@ -2448,7 +2603,29 @@ extern "C" void *func_0003DA10(Obj40F4C *a0, s32 type) {
     return res;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003FF3C);
+struct Node41164;
+extern "C" void *func_00040038(Node41164 *node, s32 index, s32 type, s32 size);
+
+/* the cover picture of an entry (an empty one if it has none) */
+extern "C" void *func_0003FF3C(Obj41068 *obj, s32 type) {
+    if (obj->cover == 0 && obj->pictureIndex > 0) {
+        obj->cover = (Class_0005E538_b2 *) func_00040038((Node41164 *) obj, obj->pictureIndex, 6, 8);
+        if (obj->cover == 0) {
+            obj->cover = new Class_0005E538_b2(0, 0, 0, 0, -1);
+        }
+    }
+    Class_0005E538_b2 *copy;
+    if (type == 6) {
+        if (obj->cover != 0 && obj->cover->buf != 0) {
+            copy = new Class_0005E538_b2(*obj->cover);
+        } else {
+            copy = 0;
+        }
+    } else {
+        copy = 0;
+    }
+    return copy;
+}
 
 #if FW_VERSION < 150
 #define READ_COVER_41164 func_0003C528

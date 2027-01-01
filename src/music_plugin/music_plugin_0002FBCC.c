@@ -169,6 +169,13 @@ extern "C" s32 func_0002FFEC(s32 arg0) {
 #if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_0002FBCC", D_0005E380);
 
+/* one 16-bit stereo sample, byte by byte */
+struct PcmFrame {
+    u8 leftLo;
+    s8 leftHi;
+    u8 rightLo;
+    s8 rightHi;
+};
 struct E30;
 struct Slot30020 {
     s32 pad[4];
@@ -185,7 +192,7 @@ extern s32 D_00063038;
 extern s32 D_0006303C;
 extern E30 *D_00063040;
 extern s32 D_00063044[];
-extern s32 D_00063058;
+extern PcmFrame *D_00063058[];
 extern s32 D_00063060;
 extern s32 D_00063064;
 extern s32 D_00063068;
@@ -224,12 +231,12 @@ extern "C" s32 func_00030020(s32 arg0, s32 *arg1) {
     if (D_00063040 == 0) {
         return 0xA1FAFFD;
     }
-    ((void **) &D_00063058)[0] = sce_paf_private_malloc(0x1000);
-    if (((void **) &D_00063058)[0] == 0) {
+    D_00063058[0] = (PcmFrame *) sce_paf_private_malloc(0x1000);
+    if (D_00063058[0] == 0) {
         return 0xA1FAFFD;
     }
-    ((void **) &D_00063058)[1] = sce_paf_private_malloc(0x1000);
-    if (((void **) &D_00063058)[1] == 0) {
+    D_00063058[1] = (PcmFrame *) sce_paf_private_malloc(0x1000);
+    if (D_00063058[1] == 0) {
         return 0xA1FAFFD;
     }
     for (s32 i = 0; i < 16; i++) {
@@ -275,16 +282,16 @@ extern "C" s32 func_00030020(s32 arg0, s32 *arg1) {
     if (D_00063040 == 0) {
         return 0xA1FAFFD;
     }
-    ((void **) &D_00063058)[0] = sce_paf_private_malloc(0x1000);
-    if (((void **) &D_00063058)[0] == 0) {
+    D_00063058[0] = (PcmFrame *) sce_paf_private_malloc(0x1000);
+    if (D_00063058[0] == 0) {
         return 0xA1FAFFD;
     }
-    ((void **) &D_00063058)[1] = sce_paf_private_malloc(0x1000);
-    if (((void **) &D_00063058)[1] == 0) {
+    D_00063058[1] = (PcmFrame *) sce_paf_private_malloc(0x1000);
+    if (D_00063058[1] == 0) {
         return 0xA1FAFFD;
     }
-    ((void **) &D_00063058)[2] = sce_paf_private_malloc(0x1000);
-    if (((void **) &D_00063058)[2] == 0) {
+    D_00063058[2] = (PcmFrame *) sce_paf_private_malloc(0x1000);
+    if (D_00063058[2] == 0) {
         return 0xA1FAFFD;
     }
     for (s32 i = 0; i < 16; i++) {
@@ -310,7 +317,7 @@ extern "C" s32 D_00063038;
 extern "C" s32 D_0006303C;
 extern "C" E30 *D_00063040;
 extern "C" s32 D_00063044[];
-extern "C" s32 D_00063058;
+extern "C" PcmFrame *D_00063058[];
 extern "C" s32 sceKernelTerminateDeleteThread(s32);
 extern "C" s32 sceKernelDeleteSema(s32);
 extern "C" s32 sceKernelDeleteEventFlag(s32);
@@ -324,8 +331,8 @@ extern "C" s32 func_000301C4(s32 a0) {
         return 0xA1FAFFC;
     }
     sce_paf_private_free(D_00063040);
-    sce_paf_private_free(((void **)&D_00063058)[0]);
-    sce_paf_private_free(((void **)&D_00063058)[1]);
+    sce_paf_private_free(D_00063058[0]);
+    sce_paf_private_free(D_00063058[1]);
     s32 r = sceKernelTerminateDeleteThread(D_00063034);
     if (r != 0) return func_00030DE4(r);
     r = sceKernelDeleteSema(D_00063038);
@@ -348,9 +355,9 @@ extern "C" s32 func_000301C4(s32 a0) {
         return 0xA1FAFFC;
     }
     sce_paf_private_free(D_00063040);
-    sce_paf_private_free(((void **)&D_00063058)[0]);
-    sce_paf_private_free(((void **)&D_00063058)[1]);
-    sce_paf_private_free(((void **)&D_00063058)[2]);
+    sce_paf_private_free(D_00063058[0]);
+    sce_paf_private_free(D_00063058[1]);
+    sce_paf_private_free(D_00063058[2]);
     s32 r = sceKernelTerminateDeleteThread(D_00063034);
     if (r != 0) return func_00030DE4(r);
     r = sceKernelDeleteSema(D_00063038);
@@ -375,9 +382,9 @@ extern "C" s32 func_000301C4(s32 a0) {
         vshVaudioChRelease();
     }
     sce_paf_private_free(D_00063040);
-    sce_paf_private_free(((void **)&D_00063058)[0]);
-    sce_paf_private_free(((void **)&D_00063058)[1]);
-    sce_paf_private_free(((void **)&D_00063058)[2]);
+    sce_paf_private_free(D_00063058[0]);
+    sce_paf_private_free(D_00063058[1]);
+    sce_paf_private_free(D_00063058[2]);
     s32 r = sceKernelTerminateDeleteThread(D_00063034);
     if (r != 0) return func_00030DE4(r);
     r = sceKernelDeleteSema(D_00063038);
@@ -466,7 +473,7 @@ extern "C" s32 func_00030354(s32 arg0) {
         return func_00030DE4(r);
     }
     if (info.curPat == 0x1001) {
-        vshVaudioOutputBlocking(0x8000, ((void **) &D_00063058)[D_00063068]);
+        vshVaudioOutputBlocking(0x8000, D_00063058[D_00063068]);
         D_00063068 ^= 1;
     }
     return 0;
@@ -511,7 +518,7 @@ extern "C" s32 func_00030354(s32 arg0) {
         return func_00030DE4(r);
     }
     if (info.curPat == 0x1001) {
-        vshVaudioOutputBlocking(0x8000, ((void **) &D_00063058)[2]);
+        vshVaudioOutputBlocking(0x8000, D_00063058[2]);
     }
     return 0;
 }
@@ -615,7 +622,7 @@ extern "C" s32 func_00030618(s32 arg0) {
         return func_00030DE4(r);
     }
     if (info.currPattern == 0x1001) {
-        vshVaudioOutputBlocking(0x8000, ((void **) &D_00063058)[D_00063068]);
+        vshVaudioOutputBlocking(0x8000, D_00063058[D_00063068]);
         D_00063068 ^= 1;
     }
     return 0;
@@ -673,7 +680,7 @@ extern "C" s32 func_00030618(s32 arg0) {
         return func_00030DE4(r);
     }
     if (info.currPattern == 0x1001) {
-        vshVaudioOutputBlocking(0x8000, ((void **) &D_00063058)[2]);
+        vshVaudioOutputBlocking(0x8000, D_00063058[2]);
     }
     return 0;
 }
@@ -740,7 +747,7 @@ extern "C" s32 func_0003082C(void) {
             }
         }
         sceKernelSignalSema(D_00063038, 1);
-        vshVaudioOutputBlocking(0x8000, ((void **) &D_00063058)[D_00063068]);
+        vshVaudioOutputBlocking(0x8000, D_00063058[D_00063068]);
         D_00063068 ^= 1;
     }
     return 0;
@@ -804,7 +811,7 @@ extern "C" s32 func_0003082C(void) {
             }
         }
         sceKernelSignalSema(D_00063038, 1);
-        vshVaudioOutputBlocking(0x8000, ((void **) &D_00063058)[D_00063068]);
+        vshVaudioOutputBlocking(0x8000, D_00063058[D_00063068]);
     }
     return 0;
 }
@@ -831,7 +838,7 @@ extern "C" s32 func_00030A84(void) {
     return sum;
 }
 
-extern s32 D_00063058;
+extern PcmFrame *D_00063058[];
 extern s32 D_00063068;
 extern "C" void *sce_paf_private_memmove(void *, const void *, u32);
 
@@ -846,7 +853,7 @@ extern "C" s32 func_00030B04(void) {
         i++;
         if (D_00063040[idx].e != 0 && D_00063044[2] == D_00063040[idx].a) {
             if (filled + D_00063040[idx].b <= 0x400) {
-                sce_paf_private_memcpy(((u8 **) &D_00063058)[D_00063068] + filled * 4, D_00063040[idx].c, D_00063040[idx].b * 4);
+                sce_paf_private_memcpy(D_00063058[D_00063068] + filled, D_00063040[idx].c, D_00063040[idx].b * 4);
                 filled += D_00063040[idx].b;
                 D_00063040[idx].e = 0;
                 D_00063040[idx].b = 0;
@@ -854,13 +861,13 @@ extern "C" s32 func_00030B04(void) {
                 ((void (*)(void *)) D_00063040[idx].d)(D_00063040[idx].c);
             } else {
                 u32 take = (0x400 - filled) * 4;
-                sce_paf_private_memcpy(((u8 **) &D_00063058)[D_00063068] + filled * 4, D_00063040[idx].c, take);
+                sce_paf_private_memcpy(D_00063058[D_00063068] + filled, D_00063040[idx].c, take);
                 sce_paf_private_memmove(D_00063040[idx].c, (u8 *) D_00063040[idx].c + take, (D_00063040[idx].b + filled - 0x400) * 4);
                 D_00063040[idx].b = D_00063040[idx].b + filled - 0x400;
                 break;
             }
         } else {
-            sce_paf_private_memset(((u8 **) &D_00063058)[D_00063068] + filled * 4, 0, (0x400 - filled) * 4);
+            sce_paf_private_memset(D_00063058[D_00063068] + filled, 0, (0x400 - filled) * 4);
             more = D_00063040[idx].e != 0;
             break;
         }
@@ -871,12 +878,27 @@ extern "C" s32 func_00030B04(void) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002FBCC", func_00030D10);
-#endif
+/* fades the first half of the current PCM buffer out and silences the rest */
+extern "C" void func_00030D10(void) {
+    for (s32 i = 0; i < 0x400; i++) {
+        s32 l = (D_00063058[D_00063068][i].leftHi << 8) + D_00063058[D_00063068][i].leftLo;
+        s32 r = (D_00063058[D_00063068][i].rightHi << 8) + D_00063058[D_00063068][i].rightLo;
 
-#if FW_VERSION < 201
-extern s32 D_00063058;
-extern s32 D_00063068;
+        if (i < 0x200) {
+            l = l * (0x400 - i * 2) / 0x400;
+            r = r * (0x400 - i * 2) / 0x400;
+            D_00063058[D_00063068][i].leftLo = l;
+            D_00063058[D_00063068][i].leftHi = l >> 8;
+            D_00063058[D_00063068][i].rightLo = r;
+            D_00063058[D_00063068][i].rightHi = r >> 8;
+        } else {
+            D_00063058[D_00063068][i].leftLo = 0;
+            D_00063058[D_00063068][i].leftHi = 0;
+            D_00063058[D_00063068][i].rightLo = 0;
+            D_00063058[D_00063068][i].rightHi = 0;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -887,15 +909,15 @@ extern "C" void func_00030D10(void) {
         n = i + 1;
         s32 sq;
         sq = n * n; i = n;
-        u8 *p = (u8 *)((s32)off + (s32)((u8 **)&D_00063058)[D_00063068]);
+        u8 *p = (u8 *)((s32)off + (s32)D_00063058[D_00063068]);
         s32 av = (s32)((((s8 *)p)[1] << 8) + p[0]);
         s32 bv = (s32)((((s8 *)p)[3] << 8) + p[2]);
         s32 a = av / sq;
         s32 b = bv / sq;
         p[0] = (u8)a;
-        ((u8 *)((s32)off + (s32)((u8 **)&D_00063058)[D_00063068]))[1] = (u8)(a >> 8);
-        ((u8 *)((s32)off + (s32)((u8 **)&D_00063058)[D_00063068]))[2] = (u8)b;
-        ((u8 *)((s32)off + (s32)((u8 **)&D_00063058)[D_00063068]))[3] = (u8)(b >> 8);
+        ((u8 *)((s32)off + (s32)D_00063058[D_00063068]))[1] = (u8)(a >> 8);
+        ((u8 *)((s32)off + (s32)D_00063058[D_00063068]))[2] = (u8)b;
+        ((u8 *)((s32)off + (s32)D_00063058[D_00063068]))[3] = (u8)(b >> 8);
     } while (n < 0x400);
 }
 #endif
