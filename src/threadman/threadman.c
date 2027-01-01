@@ -7113,12 +7113,160 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelReceiveMsgPipe);
 INCLUDE_ASM("nonmatchings/threadman", sceKernelReceiveMsgPipeCB);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/threadman", func_00007750);
-#endif
+#if FW_VERSION == 151 || FW_VERSION == 152
+s32 func_00007750(SceUID mppid, void *message, SceSize size, s32 waitMode, s32 *resultSize, s32 *timeout) {
+    SceKernelSysClock clock;
+    SceSysmemUidCB *uid;
+    SceSysmemUidCB *cb;
+    SceMsgPipe *mpp;
+    SceWaitQ *wq;
+    SceThread *thread;
+    SceThread *waiter;
+    s32 intr;
+    SceThread *next;
+    s32 ret;
+    s32 resched;
+    s32 blocked;
+    SceSize total = size;
+    SceSize freeSize;
+    SceSize len;
+    s32 moved;
+    void *ra = getRa();
+    s32 isCB = getCbFlag();
+    u32 oldK1 = shiftK1Noreorder();
 
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/threadman", func_00007750);
+    ret = 0x800200D3;
+    if (!k1DynBufOk(message, size) || !k1StaBufOk(resultSize, 4) || !k1StaBufOk(timeout, 4)) {
+        setK1(oldK1);
+        return ret;
+    }
+    if (waitMode & ~1) {
+        setK1(oldK1);
+        return 0x80020195;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    if (intr == 0 || g_threadmanInfo.dispatchDisabled != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201A7;
+    }
+    func_000124A0();
+    if (sceKernelGetUIDcontrolBlockWithType(mppid, g_threadmanInfo.uidMsgPipeType, &uid) != 0) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x8002019E;
+    }
+    cb = uid;
+    if (k1IsUserMode() && !(cb->attr & 4)) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800200D1;
+    }
+    mpp = UID_CB_TO_DATA(cb, g_threadmanInfo.uidMsgPipeType, SceMsgPipe);
+    thread = g_threadmanInfo.currentThread;
+    wq = UID_CB_TO_DATA(cb, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    if (mpp->bufSize != 0 && size > mpp->bufSize) {
+        sceKernelCpuResumeIntr(intr);
+        setK1(oldK1);
+        return 0x800201BC;
+    }
+    if (isCB) {
+        if (g_threadmanInfo.logHandler != NULL)
+            g_threadmanInfo.logHandler(0x55, ra, 4, mppid, message, size, waitMode);
+    } else {
+        if (g_threadmanInfo.logHandler != NULL)
+            g_threadmanInfo.logHandler(0x54, ra, 4, mppid, message, size, waitMode);
+    }
+    if (timeout != NULL)
+        func_0000B7F4(&clock, *timeout);
+    do {
+        if (isCB && thread->unk58 != 0)
+            func_00001FC4(intr);
+        resched = 0;
+        blocked = 0;
+        if (mpp->unk4 == 2) {
+            if (!(wq->attr & 0x1000)) {
+                blocked = 1;
+            } else {
+                waiter = wq->waitQueue.next;
+                if (wq->unk4 != 0 || thread->currentPriority >= waiter->currentPriority) {
+                    blocked = 1;
+                }
+            }
+        }
+        if (!blocked) {
+            if (mpp->usedSize != 0) {
+                freeSize = mpp->usedSize < size ? mpp->usedSize : size;
+                func_000086E4(mpp, message, freeSize);
+                message = (u8 *)message + freeSize;
+                size -= freeSize;
+            }
+            next = wq->waitQueue.next;
+            while (mpp->unk4 == 1 && wq->numWaitThreads > 0) {
+                waiter = next;
+                next = waiter->next;
+                moved = 0;
+                if (size != 0) {
+                    freeSize = waiter->wait.mpp.size < size ? waiter->wait.mpp.size : size;
+                    memcpy(message, waiter->wait.mpp.buf, freeSize);
+                    waiter->wait.mpp.buf += freeSize;
+                    size -= freeSize;
+                    waiter->wait.mpp.size -= freeSize;
+                    message = (u8 *)message + freeSize;
+                    moved = 1;
+                }
+                freeSize = mpp->bufSize - mpp->usedSize;
+                len = waiter->wait.mpp.size > freeSize ? freeSize : waiter->wait.mpp.size;
+                if ((waiter->wait.mpp.mode == 1 && len > 0)
+                    || (waiter->wait.mpp.mode == 0 && len == waiter->wait.mpp.size)) {
+                    func_0000860C(mpp, waiter->wait.mpp.buf, len);
+                    moved = 1;
+                    waiter->wait.mpp.size -= len;
+                }
+                if (waiter->wait.mpp.resultSize != NULL)
+                    *waiter->wait.mpp.resultSize = waiter->wait.mpp.total - waiter->wait.mpp.size;
+                if ((waiter->wait.mpp.mode == 1 && moved) || waiter->wait.mpp.size == 0) {
+                    wq->unk4 = 0;
+                    resched += func_00000268(waiter);
+                } else {
+                    wq->unk4 = 1;
+                    break;
+                }
+            }
+        }
+        if (resultSize != NULL)
+            *resultSize = total - size;
+        if ((waitMode != 1 || total != size) && (waitMode != 0 || size == 0)) {
+            ret = 0;
+            break;
+        }
+        mpp->unk4 = 2;
+        thread->wait.mpp.buf = message;
+        resched = 0;
+        thread->wait.mpp.size = size;
+        thread->wait.mpp.total = total;
+        thread->wait.mpp.resultSize = resultSize;
+        thread->wait.mpp.mode = waitMode;
+        wq->unk4 = total != size;
+        thread->unk54 = isCB;
+        ret = func_000000B0(uid, 8, (wq->attr & 0x1000) ? 0x100 : 0, &clock, timeout);
+        message = thread->wait.mpp.buf;
+        size = thread->wait.mpp.size;
+        if (wq->numWaitThreads == 0)
+            mpp->unk4 = 0;
+    } while (isCB && ret == 0x800201AB);
+    if (resched != 0) {
+        g_threadmanInfo.nextThread = NULL;
+        func_000007F4(0, intr);
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 150
@@ -9666,7 +9814,7 @@ void func_0000AB04(void) {
 #if FW_VERSION < 201
 static inline u32 tmSwapGp(u32 gp) {
     u32 old;
-    __asm__ __volatile__("move %0, $gp\n\tmove $gp, %1" : "=&r"(old) : "r"(gp));
+    __asm__ __volatile__("move %0, $gp\n\tmove $gp, %1" : "=r"(old) : "r"(gp) : "memory");
     return old;
 }
 
@@ -12301,7 +12449,50 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelSetSysClockAlarm);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 201
+/* a delay UID from the free list, or a new one */
+static inline SceSysmemUidCB *allocDelay(void) {
+    SceThread *uid; /* the UID block, typed like the queue links (shown by the store order) */
+    SceThread *node;
+
+    if (g_threadmanInfo.unk5B8 > 0) {
+        node = g_threadmanInfo.unk5C4.next;
+        g_threadmanInfo.unk5B8--;
+        node->next->prev = node->prev;
+        node->prev->next = node->next;
+        uid = (SceThread *)UID_DATA_TO_CB(node, g_threadmanInfo.uidTimerType);
+    } else if (sceKernelCreateUID(g_threadmanInfo.uidDelayType, D_0001679C, 0, (SceSysmemUidCB **)&uid) != 0) {
+        return NULL;
+    }
+    return (SceSysmemUidCB *)uid;
+}
+
+s32 func_0000BDC8(u32 *clock, void *handler, void *arg) {
+    SceSysmemUidCB *cb;
+    u32 *timer;
+    void **delay;
+    u64 t = ((u64)clock[1] << 32) + clock[0];
+
+    if ((s64)(t - func_0000B634()) < 0) {
+        return 0x800201A8;
+    }
+    cb = allocDelay();
+    if (cb == NULL) {
+        return 0x80020190;
+    }
+    delay = UID_CB_TO_DATA(cb, g_threadmanInfo.uidDelayType, void *);
+    timer = UID_CB_TO_DATA(cb, g_threadmanInfo.uidTimerType, u32);
+    timer[2] = clock[0];
+    timer[3] = clock[1];
+    delay[0] = handler;
+    delay[1] = arg;
+    func_0000B258(timer);
+    timerUpdate();
+    return cb->uid;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman", func_0000BDC8);
+#endif
 #endif
 
 #if FW_VERSION == 150
@@ -12998,7 +13189,40 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelGetThreadKTLS);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 201
+s32 func_0000E7A8(SceThread *thread) {
+    s32 pending = 0;
+    s32 i;
+    s32 intr;
+
+    for (i = 0; i < 16; i++) {
+        void *block = thread->ktls[i];
+        SceKTLSSlot *slot;
+        if (block == NULL)
+            continue;
+        slot = &g_threadmanInfo.ktls[i];
+        if (slot->destructor != NULL) {
+            u32 gp;
+
+            if (thread != g_threadmanInfo.currentThread) {
+                pending = 1;
+                continue;
+            }
+            gp = tmSwapGp(slot->gp);
+            slot->destructor(block, slot->arg);
+            tmRestoreGp(gp);
+        }
+        sceKernelFreeHeapMemory(g_threadmanInfo.heapId, block);
+        intr = sceKernelCpuSuspendIntr();
+        thread->ktls[i] = NULL;
+        slot->count--;
+        sceKernelCpuResumeIntr(intr);
+    }
+    return pending;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman", func_0000E7A8);
+#endif
 #endif
 
 #if FW_VERSION < 282
