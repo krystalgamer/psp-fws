@@ -257,14 +257,11 @@ INCLUDE_ASM("nonmatchings/paf_0E3294", func_000E32CC);
 extern "C" s32 func_000E3704(void **arg0, s32 arg1, s32 arg2);
 
 extern "C" s32 func_000E3704(void **arg0, s32 arg1, s32 arg2) {
-    register s32 m __asm__("$3"); /* stand-in */
-    s32 temp_s0;
-    ((void (*)(void))func_000F0E94)();
-    m = ~0xF0;
-    temp_s0 = arg2 & m;
+    func_000F0E94((char *) arg0, arg1, arg2);
     if (arg1 == 0xE) {
-        ((paf::PhWidget *) arg0)->SetStyle(8, 0xE, temp_s0);
-        ((paf::PhWidget *) arg0)->SetStyle(0xA, 0xE, temp_s0 | 0x30);
+        s32 style = arg2 & ~0xF0;
+        ((paf::PhWidget *) arg0)->SetStyle(8, 0xE, style);
+        ((paf::PhWidget *) arg0)->SetStyle(0xA, 0xE, style | 0x30);
     }
     return 0;
 }
