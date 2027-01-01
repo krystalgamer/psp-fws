@@ -504,3 +504,4 @@ func_0002B548 = func_0002AA88;
 func_0003DA40 = _ZN12StreamTables12Method_3AC80EP8Out3AC80;
 func_0003AE08 = _ZN12StreamTables12Method_3AE08EP8Out3AC80;
 func_0003DC84 = _ZN12StreamTables12Method_3AEB0EP8Out3AC80;
+func_0000279C = func_0000236C;
