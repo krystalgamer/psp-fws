@@ -340,9 +340,27 @@ s32 sceKernelDispatchSuspendHandlers(s32 unk) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/sysmem_sysevent", sceKernelDispatchResumeHandlers);
+s32 sceKernelDispatchResumeHandlers(s32 unk) {
+    s32 gp;
+    s32 old;
+    s32 i;
+
+    __asm__ __volatile__("move %0, $gp" : "=r"(gp));
+    for (i = 31; i >= 0; i--) {
+        if (g_resumeHandlers[i].handler != NULL) {
+            __asm__ __volatile__("move %0, $gp\n\tmove $gp, %1" : "=&r"(old) : "r"(g_resumeHandlers[i].gp) : "memory");
+            g_resumeHandlers[i].handler(unk, g_resumeHandlers[i].param);
+        }
+    }
+    __asm__ __volatile__("move %0, $gp\n\tmove $gp, %1" : "=&r"(old) : "r"(gp));
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/sysmem_sysevent", func_00006C70);
 
 INCLUDE_ASM("nonmatchings/sysmem_sysevent", func_000089F4);
+
+INCLUDE_ASM("nonmatchings/sysmem_sysevent", func_00006E8C);
 
 INCLUDE_ASM("nonmatchings/sysmem_sysevent", func_00008CDC);
 
