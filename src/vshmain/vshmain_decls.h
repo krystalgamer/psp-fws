@@ -1442,9 +1442,11 @@ public:
         u8 unkC[0x50 - 0xC];
     };
     Framework(const InitParam &p);
-    static int Instance();
+    static Framework *Instance();
     ~Framework();
-    u8 unk0[0x94];
+    u8 unk0[0x8C];
+    bool soundOn;               /* 0x8C: the operation sounds */
+    s32 language;               /* 0x90 */
     int Begin(int);
     int Run(int);
     int End(int);

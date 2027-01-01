@@ -2444,7 +2444,7 @@ s32 func_00007F34(s32 kind) {
             D_0003089C->xmbar->SetTopAlpha(1.0f, a, 0.0f);
             D_0003089C->xmbar->ShowLabel(D_0003089C->xmbar->curList, 200.0f, 400.0f);
             if (func_000163A0(D_0003089C) == 7) {
-                if (*(s32 *) (paf::Framework::Instance() + 0x90) == 1) {
+                if (paf::Framework::Instance()->language == 1) {
                     flag = 1;
                 }
             }
