@@ -910,13 +910,17 @@ INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005CD1C);
 INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005CD2C);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014634);
-
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00014994);
+#if FW_VERSION == 100
+#define LABEL_X -159.0f
+#define TITLE_W 395.0f
+#define ARTIST_W 325.0f
+#else
+#define LABEL_X -164.0f
+#define TITLE_W 398.0f
+#define ARTIST_W 339.0f
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 Class_0005CDA0::Class_0005CDA0(paf::PhWidget *parent, paf::PhAppear *appear)
     : paf::PhWidget(parent, appear) {
     unk334 = 0.0f;
@@ -927,9 +931,9 @@ Class_0005CDA0::Class_0005CDA0(paf::PhWidget *parent, paf::PhAppear *appear)
     paf::PhWidget *l2 = (paf::PhWidget *) operator new(0x330);
     new (l2) paf::PhLabelText(this, NULL);
     unk33C = l2;
-    *(u32 *) ((u8 *) this + 0x14) |= 0x100;
-    unk338->vfunc74(0x10, vec4(-159.0f, 4.0f, 0.0f, 1.0f));
-    unk338->vfunc74(0x12, vec4(395.0f, 0.0f, 0.0f, 1.0f));
+    flags |= 0x100;
+    unk338->vfunc74(0x10, vec4(LABEL_X, 4.0f, 0.0f, 1.0f));
+    unk338->vfunc74(0x12, vec4(TITLE_W, 0.0f, 0.0f, 1.0f));
     unk338->vfunc6C(0xE, 0x31);
     unk338->vfunc6C(0xF, 0x20);
     unk338->vfunc70(0x1B, 8.19f);
@@ -937,8 +941,8 @@ Class_0005CDA0::Class_0005CDA0(paf::PhWidget *parent, paf::PhAppear *appear)
     unk338->vfunc74(0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
     unk338->vfunc74(0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
     unk338->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
-    unk33C->vfunc74(0x10, vec4(-159.0f, -5.0f, 0.0f, 1.0f));
-    unk33C->vfunc74(0x12, vec4(325.0f, 0.0f, 0.0f, 1.0f));
+    unk33C->vfunc74(0x10, vec4(LABEL_X, -5.0f, 0.0f, 1.0f));
+    unk33C->vfunc74(0x12, vec4(ARTIST_W, 0.0f, 0.0f, 1.0f));
     unk33C->vfunc6C(0xE, 0x11);
     unk33C->vfunc6C(0xF, 0x20);
     unk33C->vfunc70(0x1B, 6.43f);
@@ -1222,8 +1226,8 @@ extern const float D_0005CD94[];
 #endif
 
 #if FW_VERSION < 150
-extern "C" void func_00015568(u8 *arg0, const vec4 &arg1) {
-    *(vec4 *)(arg0 + 0x210) = clamp4(arg1, 0.0f, D_0005CD94[0]);
+extern "C" void func_00015568(paf::PhWidget *w, const vec4 &color) {
+    w->color = clamp4(color, 0.0f, D_0005CD94[0]);
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005CD94);

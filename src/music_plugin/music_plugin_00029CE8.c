@@ -1,3 +1,4 @@
+/* cflags[150,152]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -6,6 +7,8 @@
 #include "music_plugin_playlist.h"
 
 #if FW_VERSION < 201
+vec4 clamp4(const vec4 &, float, float);
+extern const float D_0005CD94[];
 extern char D_0005D9C8[];
 extern char D_0005DA70[];
 extern char D_0005DA64[];
@@ -726,28 +729,87 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_00061F28);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_00061F38);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002BCE4);
+Class_0005CDA0::Class_0005CDA0(paf::PhWidget *parent, paf::PhAppear *appear)
+    : paf::PhWidget(parent, appear) {
+    unk334 = 0.0f;
+    unk330 = 0;
+    paf::PhWidget *l1 = (paf::PhWidget *) operator new(0x330);
+    new (l1) paf::PhLabelText(this, NULL);
+    unk338 = l1;
+    paf::PhWidget *l2 = (paf::PhWidget *) operator new(0x330);
+    new (l2) paf::PhLabelText(this, NULL);
+    unk33C = l2;
+    flags |= 0x100;
+    unk338->vfunc74(0x10, vec4(-165.0f, 4.0f, 0.0f, 1.0f));
+    unk338->vfunc74(0x12, vec4(398.0f, 0.0f, 0.0f, 1.0f));
+    unk338->vfunc6C(0xE, 0x31);
+    unk338->vfunc6C(0xF, 0x20);
+    unk338->vfunc70(0x1B, 8.19f);
+    unk338->vfunc6C(0x24, 1);
+    unk338->vfunc74(0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    unk338->vfunc74(0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    unk338->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    unk33C->vfunc74(0x10, vec4(-165.0f, -5.0f, 0.0f, 1.0f));
+    unk33C->vfunc74(0x12, vec4(339.0f, 0.0f, 0.0f, 1.0f));
+    unk33C->vfunc6C(0xE, 0x11);
+    unk33C->vfunc6C(0xF, 0x20);
+    unk33C->vfunc70(0x1B, 6.43f);
+    unk33C->vfunc6C(0x24, 1);
+    unk33C->vfunc74(0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    unk33C->vfunc74(0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    unk33C->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002C044);
-
-Class_00062628::~Class_00062628() {
+Class_0005CDA0::~Class_0005CDA0() {
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002C42C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002C778);
+int Class_0005CDA0::SetStyle(int id, int style, bool value) {
+    switch (id) {
+    case 1:
+        return unk338->vfunc68(style, value);
+    case 2:
+        return unk33C->vfunc68(style, value);
+    }
+    return paf::PhWidget::SetStyle(id, style, value);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002C7E4);
+int Class_0005CDA0::SetStyle(int id, int style, int value) {
+    switch (id) {
+    case 1:
+        return unk338->vfunc6C(style, value);
+    case 2:
+        return unk33C->vfunc6C(style, value);
+    }
+    return paf::PhWidget::SetStyle(id, style, value);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002C84C);
+int Class_0005CDA0::SetStyle(int id, int style, float value) {
+    switch (id) {
+    case 1:
+        return unk338->vfunc70(style, value);
+    case 2:
+        return unk33C->vfunc70(style, value);
+    }
+    return paf::PhWidget::SetStyle(id, style, value);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002C8A8);
+int Class_0005CDA0::SetStyle(int id, int style, vec4 const & value) {
+    switch (id) {
+    case 1:
+        return unk338->vfunc74(style, value);
+    case 2:
+        return unk33C->vfunc74(style, value);
+    }
+    return paf::PhWidget::SetStyle(id, style, value);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002C910);
 
-extern "C" void func_0002CCC8(Class_00062628 *arg0, s32 arg1) {
-    arg0->label338->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
-    arg0->label33C->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
+extern "C" void func_0002CCC8(Class_0005CDA0 *arg0, s32 arg1) {
+    arg0->unk338->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
+    arg0->unk33C->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002CD08);
@@ -756,7 +818,11 @@ s32 func_0002CE18(MusicMainObj *arg0) {
     return arg0->unk1D4;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002CE20);
+extern "C" void func_0002CE20(paf::PhWidget *w, const vec4 &color) {
+    w->color = clamp4(color, 0.0f, D_0005CD94[0]);
+}
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_0005CD94);
 
 s32 func_0002CE74(MusicMainObj *arg0, s32 arg1) {
     arg0->unk1EC = arg1;
@@ -794,28 +860,87 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_00062590);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_000625A0);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002BF58);
+Class_0005CDA0::Class_0005CDA0(paf::PhWidget *parent, paf::PhAppear *appear)
+    : paf::PhWidget(parent, appear) {
+    unk334 = 0.0f;
+    unk330 = 0;
+    paf::PhWidget *l1 = (paf::PhWidget *) operator new(0x330);
+    new (l1) paf::PhLabelText(this, NULL);
+    unk338 = l1;
+    paf::PhWidget *l2 = (paf::PhWidget *) operator new(0x330);
+    new (l2) paf::PhLabelText(this, NULL);
+    unk33C = l2;
+    flags |= 0x100;
+    unk338->vfunc74(0x10, vec4(-165.0f, 4.0f, 0.0f, 1.0f));
+    unk338->vfunc74(0x12, vec4(398.0f, 0.0f, 0.0f, 1.0f));
+    unk338->vfunc6C(0xE, 0x31);
+    unk338->vfunc6C(0xF, 0x20);
+    unk338->vfunc70(0x1B, 8.19f);
+    unk338->vfunc6C(0x24, 1);
+    unk338->vfunc74(0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    unk338->vfunc74(0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    unk338->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+    unk33C->vfunc74(0x10, vec4(-165.0f, -5.0f, 0.0f, 1.0f));
+    unk33C->vfunc74(0x12, vec4(339.0f, 0.0f, 0.0f, 1.0f));
+    unk33C->vfunc6C(0xE, 0x11);
+    unk33C->vfunc6C(0xF, 0x20);
+    unk33C->vfunc70(0x1B, 6.43f);
+    unk33C->vfunc6C(0x24, 1);
+    unk33C->vfunc74(0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    unk33C->vfunc74(0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    unk33C->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.0f));
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002C2B8);
-
-Class_00062628::~Class_00062628() {
+Class_0005CDA0::~Class_0005CDA0() {
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002C6A0);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002C9EC);
+int Class_0005CDA0::SetStyle(int id, int style, bool value) {
+    switch (id) {
+    case 1:
+        return unk338->vfunc68(style, value);
+    case 2:
+        return unk33C->vfunc68(style, value);
+    }
+    return paf::PhWidget::SetStyle(id, style, value);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002CA58);
+int Class_0005CDA0::SetStyle(int id, int style, int value) {
+    switch (id) {
+    case 1:
+        return unk338->vfunc6C(style, value);
+    case 2:
+        return unk33C->vfunc6C(style, value);
+    }
+    return paf::PhWidget::SetStyle(id, style, value);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002CAC0);
+int Class_0005CDA0::SetStyle(int id, int style, float value) {
+    switch (id) {
+    case 1:
+        return unk338->vfunc70(style, value);
+    case 2:
+        return unk33C->vfunc70(style, value);
+    }
+    return paf::PhWidget::SetStyle(id, style, value);
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002CB1C);
+int Class_0005CDA0::SetStyle(int id, int style, vec4 const & value) {
+    switch (id) {
+    case 1:
+        return unk338->vfunc74(style, value);
+    case 2:
+        return unk33C->vfunc74(style, value);
+    }
+    return paf::PhWidget::SetStyle(id, style, value);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002CB84);
 
-extern "C" void func_0002CF70(Class_00062628 *arg0, s32 arg1) {
-    arg0->label338->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
-    arg0->label33C->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
+extern "C" void func_0002CF70(Class_0005CDA0 *arg0, s32 arg1) {
+    arg0->unk338->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
+    arg0->unk33C->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002CFB0);
@@ -824,7 +949,11 @@ s32 func_00015560(MusicMainObj *arg0) {
     return arg0->unk1D4;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002D0C8);
+extern "C" void func_0002D0C8(paf::PhWidget *w, const vec4 &color) {
+    w->color = clamp4(color, 0.0f, D_0005CD94[0]);
+}
+
+INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_0005CD94);
 
 s32 func_0002D11C(MusicMainObj *arg0, s32 arg1) {
     arg0->unk1EC = arg1;
