@@ -1,7 +1,7 @@
 /* lang: c++ */
 /* compiler[100,150]: 1.5.1 */
-/* compiler[151]: 1.7.1 */
-/* compiler[152]: 1.7.1 */
+/* compiler[151]: 1.8.3 */
+/* compiler[152]: 1.8.3 */
 #include "common.h"
 #include "paf_decls.h"
 

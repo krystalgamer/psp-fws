@@ -5481,11 +5481,10 @@ extern char D_0016ED2C[];
 s32 func_0003FC88(s32, s32, void **, s32 *);
 #if FW_VERSION >= 151
 s32 func_00034764(s32, s32, s32, u16 *, void **, s32 *);
-s32 func_00035BAC(s32, s32, void **, u16 *, void **, s32 *);
 #else
 s32 func_00035188(s32, s32, s32, u16 *, void **, s32 *);
-s32 func_00036828(s32, s32, void **, u16 *, void **, s32 *);
 #endif
+s32 func_00036828(s32, s32, void **, u16 *, void **, s32 *);
 void func_0000ADD8(void *);
 s32 func_0004222C(void *, u32, void *, s32);
 void *func_00151EE4(s32);
@@ -5547,11 +5546,7 @@ s32 View_B5AC::Method(s32 node) {
         func_00035188(this->f50, (s32) this->f58, node, &t10, &data, &size);
 #endif
     } else {
-#if FW_VERSION >= 151
-        func_00035BAC(this->f50, node, &handle, &t12, &data, &size);
-#else
         func_00036828(this->f50, node, &handle, &t12, &data, &size);
-#endif
         g1.fn = (void (*)(void *)) func_0000ADB8;
         g1.arg = handle;
     }

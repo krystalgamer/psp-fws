@@ -1,4 +1,5 @@
 /* compiler[150]: 1.5.1 */
+/* compiler[151]: 1.6.1 */
 /* cflags[151]: -O2 -fno-merge-constants */
 /* SDK gim_picture.o (cc1 1.5.1), after psp-compiler-ground decomp_src/umdt/graphics_model/gim_picture.c */
 #include "common.h"

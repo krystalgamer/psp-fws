@@ -1,4 +1,5 @@
-/* compiler[100,150,151,152]: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
+/* compiler[151,152]: 1.8.3 */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[100,150,151,152]: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
@@ -61,5 +62,11 @@ extern "C" void func_00065DC8(V_65DC8 *a, int n) {
     }
     a->d = nd;
     a->cap = n;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_00080CD4(void) {
+    func_00068F38();
 }
 #endif

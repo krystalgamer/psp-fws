@@ -33,21 +33,27 @@ Class_00021DA8::Class_00021DA8(s32 owner) : Class_00022578(owner), tex(0), unk24
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_002D00", func_00002DB8);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_002D00", func_00003108);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_002D00", func_000031F8);
-#endif
-
 #if FW_VERSION < 201
 extern "C" void sceVshCommonGui_57F57F40(void *);
 #endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+Class_00021DA8::~Class_00021DA8() {
+    func_00005A64(&tex, 0);
+    func_00005ADC(&unk24, 0);
+    func_00005B38(&unk28, 0);
+    void *panel = gui;
+    if (unlikely(panel != 0)) {
+        sceVshCommonGui_57F57F40(panel);
+        operator delete(panel);
+        gui = 0;
+    }
+}
+#endif
+
 #if FW_VERSION < 103
 Class_00021DA8::~Class_00021DA8() {
-    void *p = *(void **)&pad18[4];
+    void *p = gui;
     if (p != 0) goto L_del;
 L_cont:
     func_00005A64(&tex, 0);
@@ -57,7 +63,7 @@ L_cont:
 L_del:
     sceVshCommonGui_57F57F40(p);
     operator delete(p);
-    *(void **)&pad18[4] = 0;
+    gui = 0;
     goto L_cont;
 }
 #endif
@@ -109,7 +115,6 @@ L_reset:
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-#if FW_VERSION >= 150 && FW_VERSION < 201
 /* take the pictures, the movie and the sound out of the panel */
 void func_000040D0(SuStateObj *obj) {
     if (obj->unk1C == 0) {
@@ -128,9 +133,6 @@ void func_000040D0(SuStateObj *obj) {
         sceVshCommonGui_72C75A14(obj->unk1C, &m);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_002D00", func_000040D0);
-#endif
 #endif
 
 #if FW_VERSION < 103
@@ -307,7 +309,7 @@ extern "C" s32 func_00004DE4(struct Obj4DE4 *obj, s32 job) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0000EA70(s32 a, void *out, void *data, s32 size, s32 mode);
 extern "C" s32 func_00004DE4(struct Obj4DE4 *obj, s32 job) {
     Buf4DE4 tmp;
@@ -391,7 +393,97 @@ extern "C" s32 func_00004DE4(struct Obj4DE4 *obj, s32 job) {
     return 0;
 }
 #else
-INCLUDE_ASM("nonmatchings/savedata_plugin_002D00", func_00004DE4);
+extern "C" s32 sceKernelWaitSema(s32 id, s32 count, void *timeout);
+extern "C" s32 sceKernelSignalSema(s32 id, s32 count);
+extern PafMutex D_000221B8;
+/* holds the mutex for a scope */
+class PafLock {
+public:
+    PafLock(PafMutex &m) : mutex(&m) { sceKernelWaitSema(mutex->id, 1, 0); }
+    ~PafLock() { sceKernelSignalSema(mutex->id, 1); }
+private:
+    PafMutex *mutex;
+};
+extern "C" s32 func_0000EA70(s32 a, void *out, void *data, s32 size, s32 mode);
+extern "C" s32 func_00004DE4(struct Obj4DE4 *obj, s32 job) {
+    Buf4DE4 tmp;
+    u32 iconSize;
+    if (obj == 0) {
+        return 0;
+    }
+    iconSize = 0;
+    func_0000C9A4((SuStateObj *)(obj), 4);
+    if (Job_isCanceled(job) != 0) {
+        return -1;
+    }
+    if (obj->f18 == 0) {
+        return -1;
+    }
+    sce_paf_private_memset(&tmp, 0, sizeof(tmp));
+    if (func_00012568(obj->f18, 2, (s32 *)&iconSize) >= 0 && iconSize <= 0xF9FFF) {
+        PafLock lock(D_000221B8);
+        tmp.size = iconSize;
+        tmp.buf = new u8[iconSize];
+        if (tmp.buf == 0) {
+            return -1;
+        }
+        if (func_00017FD4((s32)obj->f18, (SuStateObj *)&tmp, 2) <= 0) {
+            goto fail;
+        }
+        if (func_0000EA70(obj->f04, &obj->f20, tmp.buf, tmp.size, 1) == 0) {
+            func_00005A64(&obj->f20, 0);
+        }
+        if (tmp.buf != 0) {
+            delete[] tmp.buf;
+            tmp.buf = 0;
+        }
+    }
+    if (Job_isCanceled(job) != 0) {
+        return -1;
+    }
+    func_00005ADC(&obj->f24, 0);
+    obj->f2C = 0;
+    sce_paf_private_memset(&tmp, 0, sizeof(tmp));
+    if (func_00012568(obj->f18, 1, (s32 *)&obj->f2C) >= 0 && iconSize <= 0x7CFFF && obj->f2C <= 0x7CFFF) {
+        tmp.size = obj->f2C;
+        tmp.buf = new u8[obj->f2C];
+        if (tmp.buf == 0) {
+            return 0;
+        }
+        if (func_00017FD4((s32)obj->f18, (SuStateObj *)&tmp, 1) <= 0) {
+            goto fail;
+        }
+        Micon4DE4 *m = new Micon4DE4(&D_00020A08, tmp.buf, tmp.size);
+        func_00005ADC(&obj->f24, (s32)m);
+        if (tmp.buf != 0) {
+            delete[] tmp.buf;
+            tmp.buf = 0;
+        }
+    }
+    func_00005B38(&obj->f28, 0);
+    obj->f30 = 0;
+    sce_paf_private_memset(&tmp, 0, sizeof(tmp));
+    if (func_00012568(obj->f18, 3, (s32 *)&obj->f30) >= 0 && obj->f30 + obj->f2C <= 0x7CFFF) {
+        tmp.size = obj->f30;
+        tmp.buf = new u8[obj->f30];
+        if (tmp.buf == 0) {
+            return 0;
+        }
+        if (func_00017FD4((s32)obj->f18, (SuStateObj *)&tmp, 3) <= 0) {
+            goto fail;
+        }
+        Micon4DE4 *m = new Micon4DE4(&D_00021DC0, tmp.buf, tmp.size);
+        func_00005B38(&obj->f28, (s32)m);
+        if (tmp.buf != 0) {
+            delete[] tmp.buf;
+            tmp.buf = 0;
+        }
+    }
+    return 0;
+fail:
+    delete[] tmp.buf;
+    return -1;
+}
 #endif
 #endif
 
@@ -539,7 +631,201 @@ extern "C" void func_000036F8(s32 arg0, struct Obj36F8 *arg1, s32 arg2, s32 arg3
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_002D00", func_000036F8);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* end of the loading job: hand the movie and the sound to the panel */
+extern "C" void func_000036F8(s32 cancelled, struct Obj36F8 *o, s32 job, s32 result) {
+    if (o == 0) {
+        return;
+    }
+    if (unlikely(o->f04->f51 != 0)) {
+        func_0000E554((struct SdMgrE554 *) o->f04->f18, (void *) job, 3);
+        o->f14 = -1;
+        func_00005ADC(&o->f24, 0);
+        func_00005B38(&o->f28, 0);
+        func_0000C9A4((SuStateObj *) o, 0x10);
+        return;
+    }
+    func_0000E554((struct SdMgrE554 *) o->f04->f18, (void *) job, 3);
+    if (cancelled != 0) {
+        if (o->f14 == -1) {
+            set_icon_a_36F8(o->f04->f20->f58->f1C, paf::MiconRCPtr<Mp_00005B94>(0), 1);
+            set_icon_b_36F8(o->f04->f20->f58->f1C, paf::MiconRCPtr<Mp_00005BC4>(0));
+            func_0000F280((Class_00022578 *) o);
+            func_00005ADC(&o->f24, 0);
+            func_00005B38(&o->f28, 0);
+            func_0000C9A4((SuStateObj *) o, 0x10);
+        } else {
+            func_0000C9A4((SuStateObj *) o, 1);
+        }
+        return;
+    }
+    if (o->f14 != -1) {
+        func_0000C9A4((SuStateObj *) o, 1);
+        return;
+    }
+    Sub38_36F8 *list = o->f04->f38;
+    s32 focus = list->f330 != 0 ? list->f33C : -1;
+    if (o->f10 == focus && o->f1C != 0) {
+        paf::View *v = o->f04->f1C->v24();
+        paf::PhWidget *root = (paf::PhWidget *) v->PageRoot((const char *) func_0000FB1C(o->f04->f30, 0));
+        if (root != NULL) {
+            root->KillTimerCB(0xD3);
+            root->KillTimerCB(0xC8);
+            root->SetInterval(0xD3, 16.67f, func_000040B0, o->f04);
+        }
+        if (o->f30 != 0) {
+            if (o->f2C + o->f30 <= 0x7CFFFU) {
+                paf::MiconRCPtr<Mp_00005B94> *movie = &o->f24;
+                if (movie->ptr != NULL && ((Icon36F8 *) movie->ptr)->f08 != 0) {
+                    sceVshCommonGui_C4D809CB(o->f1C, movie, 0);
+                }
+                if (o->f28.ptr != NULL) {
+                    if (o->f24.ptr == NULL) {
+                        paf::MiconRCPtr<Mp_00005B94> m(0);
+                        sceVshCommonGui_C4D809CB(o->f1C, &m, 0);
+                    }
+                    paf::MiconRCPtr<Mp_00005BC4> *sound = &o->f28;
+                    if (((Icon36F8 *) sound->ptr)->f08 != 0) {
+                        sceVshCommonGui_72C75A14(o->f1C, sound);
+                    }
+                }
+            } else {
+                paf::MiconRCPtr<Mp_00005B94> *movie = &o->f24;
+                if (movie->ptr != NULL && ((Icon36F8 *) movie->ptr)->f08 != 0) {
+                    sceVshCommonGui_C4D809CB(o->f1C, movie, 1);
+                }
+                {
+                    paf::MiconRCPtr<Mp_00005BC4> m(0);
+                    sceVshCommonGui_72C75A14(o->f1C, &m);
+                }
+            }
+        } else if (o->f2C - 1 > 0x7CFFEU) {
+            {
+                paf::MiconRCPtr<Mp_00005B94> m(0);
+                sceVshCommonGui_C4D809CB(o->f1C, &m, 1);
+            }
+            {
+                paf::MiconRCPtr<Mp_00005BC4> m(0);
+                sceVshCommonGui_72C75A14(o->f1C, &m);
+            }
+        } else {
+            paf::MiconRCPtr<Mp_00005B94> *movie = &o->f24;
+            if (movie->ptr != NULL && ((Icon36F8 *) movie->ptr)->f08 != 0) {
+                sceVshCommonGui_C4D809CB(o->f1C, movie, 1);
+            }
+            {
+                paf::MiconRCPtr<Mp_00005BC4> m(0);
+                sceVshCommonGui_72C75A14(o->f1C, &m);
+            }
+        }
+    }
+    func_00005ADC(&o->f24, 0);
+    func_00005B38(&o->f28, 0);
+    if (result == 0) {
+        func_0000C9A4((SuStateObj *) o, 8);
+    } else {
+        func_0000C9A4((SuStateObj *) o, 0x10);
+    }
+}
+#else
+/* end of the loading job: hand the movie and the sound to the panel */
+extern "C" void func_000036F8(s32 cancelled, struct Obj36F8 *o, s32 job, s32 result) {
+    if (o == 0) {
+        return;
+    }
+    func_0000E554((struct SdMgrE554 *) o->f04->f18, (void *) job, 3);
+    if (unlikely(o->f04->f51 != 0)) {
+        o->f14 = -1;
+        func_00005ADC(&o->f24, 0);
+        func_00005B38(&o->f28, 0);
+        func_0000C9A4((SuStateObj *) o, 0x10);
+        return;
+    }
+    if (cancelled != 0) {
+        if (o->f14 == -1) {
+            set_icon_a_36F8(o->f04->f20->f58->f1C, paf::MiconRCPtr<Mp_00005B94>(0), 1);
+            set_icon_b_36F8(o->f04->f20->f58->f1C, paf::MiconRCPtr<Mp_00005BC4>(0));
+            func_0000F280((Class_00022578 *) o);
+            func_00005ADC(&o->f24, 0);
+            func_00005B38(&o->f28, 0);
+            func_0000C9A4((SuStateObj *) o, 0x10);
+        } else {
+            func_0000C9A4((SuStateObj *) o, 1);
+        }
+        return;
+    }
+    if (o->f14 != -1) {
+        func_0000C9A4((SuStateObj *) o, 1);
+        return;
+    }
+    if (result == 0) {
+        func_0000C9A4((SuStateObj *) o, 8);
+    } else {
+        func_0000C9A4((SuStateObj *) o, 0x10);
+    }
+    if (o->f1C == 0) {
+        return;
+    }
+    Sub38_36F8 *list = o->f04->f38;
+    s32 focus = list->f330 != 0 ? list->f33C : -1;
+    if (o->f10 == focus) {
+        paf::View *v = o->f04->f1C->v24();
+        paf::PhWidget *root = (paf::PhWidget *) v->PageRoot((const char *) func_0000FB1C(o->f04->f30, 0));
+        if (root != NULL) {
+            root->KillTimerCB(0xD3);
+            root->KillTimerCB(0xC8);
+            root->SetInterval(0xD3, 16.0f, func_000040B0, o->f04);
+        }
+        if (o->f30 != 0) {
+            if (o->f2C + o->f30 <= 0x7CFFFU) {
+                paf::MiconRCPtr<Mp_00005B94> *movie = &o->f24;
+                if (movie->ptr != NULL && ((Icon36F8 *) movie->ptr)->f08 != 0) {
+                    sceVshCommonGui_C4D809CB(o->f1C, movie, 0);
+                }
+                if (o->f28.ptr != NULL) {
+                    if (o->f24.ptr == NULL) {
+                        paf::MiconRCPtr<Mp_00005B94> m(0);
+                        sceVshCommonGui_C4D809CB(o->f1C, &m, 0);
+                    }
+                    paf::MiconRCPtr<Mp_00005BC4> *sound = &o->f28;
+                    if (((Icon36F8 *) sound->ptr)->f08 != 0) {
+                        sceVshCommonGui_72C75A14(o->f1C, sound);
+                    }
+                }
+            } else {
+                paf::MiconRCPtr<Mp_00005B94> *movie = &o->f24;
+                if (movie->ptr != NULL && ((Icon36F8 *) movie->ptr)->f08 != 0) {
+                    sceVshCommonGui_C4D809CB(o->f1C, movie, 1);
+                }
+                {
+                    paf::MiconRCPtr<Mp_00005BC4> m(0);
+                    sceVshCommonGui_72C75A14(o->f1C, &m);
+                }
+            }
+        } else if (o->f2C - 1 > 0x7CFFEU) {
+            {
+                paf::MiconRCPtr<Mp_00005B94> m(0);
+                sceVshCommonGui_C4D809CB(o->f1C, &m, 1);
+            }
+            {
+                paf::MiconRCPtr<Mp_00005BC4> m(0);
+                sceVshCommonGui_72C75A14(o->f1C, &m);
+            }
+        } else {
+            paf::MiconRCPtr<Mp_00005B94> *movie = &o->f24;
+            if (movie->ptr != NULL && ((Icon36F8 *) movie->ptr)->f08 != 0) {
+                sceVshCommonGui_C4D809CB(o->f1C, movie, 1);
+            }
+            {
+                paf::MiconRCPtr<Mp_00005BC4> m(0);
+                sceVshCommonGui_72C75A14(o->f1C, &m);
+            }
+        }
+    }
+    func_00005ADC(&o->f24, 0);
+    func_00005B38(&o->f28, 0);
+}
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -575,6 +861,10 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_002D00", func_00003A40);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002D00", D_00021DA8_hdr);
+#endif
+
 INCLUDE_RODATA("nonmatchings/savedata_plugin_002D00", D_00021DA8);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_002D00", D_00021DC0);

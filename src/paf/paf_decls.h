@@ -1166,6 +1166,15 @@ public:
 struct PafWStr;
 namespace paf {
 #if FW_VERSION <= 152
+/* a spin whose values are labels (name inferred; the AM/PM field of PhClock) */
+class PhLabelSpin : public PhSpin {
+public:
+    PhLabelSpin(PhWidget *parent, PhAppear *appear);
+    int SetCount(int count, bool loop);
+    u8 unk674[4];
+    struct { void **data; u32 count; u32 cap; s32 unkC; } labels;   /* 0x678 */
+    u8 unk688[8];
+};
 class PhClock : public PhWidget {
 public:
     struct datetime_t { u16 year; u8 month, day, hour, min, sec, pad; };
@@ -1177,6 +1186,18 @@ public:
     int GetTime(paf::PhClock::datetime_t&);
     s32 SetTime(paf::PhClock::datetime_t const&);
     int SetDateFormat(int);
+    void SetFormat(int, int);
+    s32 SetAmPmStr(const PafWStr &am, const PafWStr &pm);
+#if FW_VERSION >= 150 /* (names guessed) */
+    s32 SetStyleInt(int style, int val);
+    s32 SetField(u32 field, s32 val);
+    s32 GetField(u32 field, s32 *out);
+    s32 ClampDateTime();
+    int ReleaseFocus_150(bool flag);
+    void SetColor_150(const vec4 &c);
+    s32 HandleFocusSwitch(paf::PhEvent *ev);
+    s32 SyncSpins();
+#endif
     s32 unk330;
     s32 unk334;
     s32 order[7];
@@ -1190,17 +1211,14 @@ public:
     u8 f364[0xC];
     u8 f370[0xC];
     datetime_t dt;
-    u8 sr[0x14];
-    void *digits[10];
-    void *slashTex;
-    void *colonTex;
-    s32 unk3C8;
-    PhWidget *sep0;
-    PhWidget *sep1;
-    u8 pad3D4[8];
-    PhWidget *widgets[3];
-    u8 unk3E8[0xC];
-    PhWidget *ampm;                             /* 0x3F4 */
+    PhSRender sr;
+    PhSText *digits[10];
+    PhSText *slashTex;
+    PhSText *colonTex;
+    PhButton *focus;                            /* 0x3C8 (1.00), 0x3CC (1.5x) */
+    PhLabelText *seps[4];
+    PhNumSpin *spins[6];                        /* year, month, day, hour, minute, second */
+    PhLabelSpin *ampm;
 };
 #else
 class PhClock {

@@ -74,16 +74,10 @@ void func_00011160(SuStateObj *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION < 103 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION < 201
 s32 func_0001351C(s32 arg0) {
     return ((Vec12 *) (arg0 + 0x20))->back().unk0;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_0001351C);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_011004", func_00011D98);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

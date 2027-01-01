@@ -1,4 +1,5 @@
-/* compiler[100,150,151,152]: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
+/* compiler[151,152]: 1.8.3 */
 /* lang: c++ */
 /* cflags[100,150,151,152]: -O2 */
 /* cflags: -O2 -frename-registers */
