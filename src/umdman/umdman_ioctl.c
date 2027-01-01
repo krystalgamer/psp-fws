@@ -211,7 +211,109 @@ end:
     return ret;
 }
 #endif
+
+#if FW_VERSION < 201
+/* wake the drive up and wait until it accepts commands; the result tells
+   whether a disc is present */
+s32 func_0000CAAC(s32 driveNo) {
+    SceUmdDrive *drive;
+    u8 sense[0x12];
+    s32 alarm;
+    s32 ret;
+    s32 key;
+    s32 asc;
+
+    if (func_00002714() == 0) {
+        drive = sceUmdManStart(driveNo);
+        if (drive == NULL)
+            return 0x8021100B;
+        sceAtaScanDevice(drive->ataDrive);
+        sceAtaSelectDevice((s8)driveNo);
+        drive->ataDrive->driveId = driveNo;
+        sceAta_driver_C144826E(func_00001CAC);
+    }
+    drive = sceUmdManGetUmdDrive(driveNo);
+    if (drive == NULL || drive->ataDrive == NULL)
+        return 0x80010016;
+    if (sceUmdManGetIntrStateFlag() & 1) {
+        drive->unk10 = 0x20;
+        drive->unkC = 0x10;
+        return 0x802110A0;
+    }
+    if (sceUmdManGetIntrStateFlag() & 0xC)
+        return 0x80010001;
+    func_0000272C(1);
+    sceAtaWaitBusBusyIE();
+    (void)*(volatile u8 *)0xBD70000E;
+    sceAtaDoSoftResetBit();
+    sceKernelDelayThread(10000);
+    sceUmdManLPNAssertWakeup();
+    sceKernelDelayThread(10000);
+    func_0000272C(0);
+    alarm = sceUmdManSetAlarm(5000000);
+    for (;;) {
+        memset(sense, 0, sizeof(sense));
+        if (sceUmdManGetIntrStateFlag() & 0xD) {
+            sceUmdManLPNNegateWakeup();
+            drive->unk10 = 0x20;
+            drive->unkC = 0x10;
+            ret = 0x802110A0;
+            break;
+        }
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            sceAtaWaitBusBusyIE();
+            (void)*(volatile u8 *)0xBD70000E;
+            sceAtaDoSoftResetBit();
+            alarm = sceUmdManSetAlarm(5000000);
+        }
+        func_00001A9C(drive);
+        sceKernelDelayThread(50000);
+        func_000053F4(drive, sense, 0x12);
+        key = sense[2] & 0xF;
+        asc = sense[12];
+        if (key == 9 && asc == 5) {
+            ret = 0x80211009;
+            break;
+        }
+        if (key == 4 && asc == 8) {
+            ret = 0x802110B1;
+            break;
+        }
+        if (key == 2 && (asc == 0x3A || asc == 4)) {
+            if (likely(sceUmdManMediaPresent(0) != 0)) {
+                drive->unk10 = 0x10;
+                drive->unkC = 0x20;
+                sceKernelDelayThread(50000);
+                continue;
+            }
+            goto noMedia;
+        }
+        ret = 0;
+        goto done;
+    noMedia:
+        sceUmdManLPNNegateWakeup();
+        drive->unk10 = 0x20;
+        drive->unkC = 0x10;
+        ret = 0x802110A0;
+        break;
+    }
+done:
+    sceUmdManCancelAlarm(alarm);
+    sceAtaWaitBusBusyIE();
+    (void)*(volatile u8 *)0xBD70000E;
+    sceAtaDoSoftResetBit();
+    if (func_00002714() == 0) {
+        ret = func_00007A74();
+        if (ret != 0)
+            return 0xC021A007;
+        func_00008D94(drive);
+        func_00001BD8(1);
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman_ioctl", func_0000CAAC);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0000CD98(s32 driveNo) {
@@ -494,7 +596,177 @@ s32 func_0000D2E8(void) {
     return (temp_s0 >> 0x1A) & 1;
 }
 
+#if FW_VERSION < 201
+#define BE24(p, i) (((p)[i] << 16) | ((p)[(i) + 1] << 8) | (p)[(i) + 2])
+
+#if FW_VERSION >= 152
+#define LAST_SECTOR 1
+#else
+#define LAST_SECTOR (-1)
+#endif
+
+/* spin the disc up, read its physical format into the disc info and allocate
+   the readable area */
+s32 func_0000D330(void) {
+    SceUmdRead10Param cmd;
+    SceUmdAllocParam alloc;
+#if FW_VERSION >= 152
+    u8 buf[0x24];
+#else
+    u8 buf[0x20];
+#endif
+    UmdManDiscInfo *info;
+    SceUmdDrive *drive;
+    s32 alarm;
+    s32 key;
+    s32 ret;
+
+    info = sceUmdManGetUmdDiscInfo();
+    drive = sceUmdManGetUmdDrive(0);
+    if (drive == NULL)
+        return 0x80010016;
+    cmd.lba = 0;
+    cmd.sectors = sizeof(buf);
+    cmd.unkA = 0;
+    cmd.unkE = 0;
+    cmd.unkD = 0;
+    cmd.unkB = 0;
+    cmd.unkC = 0;
+    cmd.unkF = 0;
+    memset(buf, 0, sizeof(buf));
+    alarm = sceUmdManSetAlarm(20000000);
+    for (;;) {
+        if (sceUmdManMediaPresent(0) == 0) {
+            drive->unk10 = 0x20;
+            drive->unkC = 0x10;
+            sceUmdManCancelAlarm(alarm);
+            sceAtaWaitBusBusyIE();
+            (void)*(volatile u8 *)0xBD70000E;
+            sceAtaDoSoftResetBit();
+            return 0x802110A0;
+        }
+        drive->unk10 = 0x10;
+        drive->unkC = 0x20;
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            sceAtaWaitBusBusyIE();
+            (void)*(volatile u8 *)0xBD70000E;
+            sceAtaDoSoftResetBit();
+            return 0x802110B1;
+        }
+        ret = sceUmdExecReadUMDStructureCmd(drive, &cmd, buf);
+        if (ret == 0) {
+            if ((s8)buf[4] < 0)
+                break;
+            sceKernelDelayThread(1000);
+        } else {
+            if (ret == 0xC021A004)
+                continue;
+            if (ret == 0x8021100F) {
+                sceKernelDelayThread(100);
+                func_000053F4(drive, drive->sense, 0x12);
+                key = drive->sense[2] & 0xF;
+                if (key == 9 && drive->sense[12] == 5) {
+                    sceUmdManCancelAlarm(alarm);
+                    sceAtaWaitBusBusyIE();
+                    (void)*(volatile u8 *)0xBD70000E;
+                    sceAtaDoSoftResetBit();
+                    return 0x80210001;
+                }
+                if ((key == 2 && drive->sense[12] == 0x3A) || sceUmdManMediaPresent(0) == 0) {
+                    drive->unk10 = 0x20;
+                    drive->unkC = 0x10;
+                    sceUmdManCancelAlarm(alarm);
+                    sceAtaWaitBusBusyIE();
+                    (void)*(volatile u8 *)0xBD70000E;
+                    sceAtaDoSoftResetBit();
+                    return 0x802110A0;
+                }
+                sceKernelDelayThread(1000);
+            } else {
+                sceKernelDelayThread(1000);
+            }
+        }
+    }
+    sceUmdManCancelAlarm(alarm);
+    info->partVersion = buf[4] & 0xF;
+    info->bookType = buf[4] >> 4;
+    info->trackPath = (buf[6] >> 4) & 1;
+    info->density = buf[7];
+    info->numLayers = (buf[6] >> 5) & 3;
+    info->unk6C = (buf[22] << 8) | buf[17];
+    if (info->numLayers != 0) {
+        s32 sector;
+
+        /* ret and key double as scratch sector numbers here */
+        if (info->trackPath != 0) {
+            s32 last0;
+
+            alloc.unk6 = 4;
+            memset(&alloc, 0, 6);
+            last0 = BE24(buf, 17);
+            ret = ~last0 & 0xFFFFFF;
+            sector = BE24(buf, 13) & 0xFFFFFF;
+            info->unk70 = last0 - 0x30000;
+            info->unk74 = info->unk70 + (sector - ret) + LAST_SECTOR;
+        } else {
+            alloc.unk6 = 2;
+            memset(&alloc, 0, 6);
+            info->unk74 = BE24(buf, 13);
+            sector = ~info->unk74 & 0xFFFFFF;
+            key = BE24(buf, 13) & 0xFFFFFF;
+            info->unk70 = info->unk74 - 0x30000;
+            info->unk74 = info->unk70 + (key - sector) + LAST_SECTOR;
+        }
+    } else {
+        alloc.unk6 = 1;
+        memset(&alloc, 0, 6);
+        info->unk70 = info->unk74 = BE24(buf, 13) - 0x30000;
+    }
+    alarm = sceUmdManSetAlarm(28000000);
+    for (;;) {
+        if (sceUmdManMediaPresent(0) == 0) {
+            sceKernelDelayThread(2000000);
+            func_0000272C(1);
+            sceKernelDelayThread(10000);
+            sceUmdManLPNAssertWakeup();
+            sceKernelDelayThread(10000);
+            func_0000272C(0);
+            sceUmdManLPNNegateWakeup();
+            drive->unk10 = 0x20;
+            drive->unkC = 0x10;
+            ret = 0x802110A0;
+            sceAtaWaitBusBusyIE();
+            (void)*(volatile u8 *)0xBD70000E;
+            sceAtaDoSoftResetBit();
+            break;
+        }
+        drive->unk10 = 0x10;
+        drive->unkC = 0x20;
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            sceAtaWaitBusBusyIE();
+            (void)*(volatile u8 *)0xBD70000E;
+            sceAtaDoSoftResetBit();
+            ret = 0x802110B1;
+            break;
+        }
+        ret = sceUmdExecAllocateFromReadCmd(drive, &alloc);
+        if (ret == 0)
+            break;
+        if (ret == 0x8021100F) {
+            sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+            if ((drive->sense[2] & 0xF) == 9 && drive->sense[12] == 5) {
+                ret = 0x802110B1;
+                break;
+            }
+        }
+        sceKernelDelayThread(1000);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman_ioctl", func_0000D330);
+#endif
 
 s32 func_0000D850(void) {
     SceUmdDrive *drive;
