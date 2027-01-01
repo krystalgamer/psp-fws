@@ -335,7 +335,7 @@ func_00013A4C = 0x00014530; // type:func rom:0x145B0
 func_00013AC4 = 0x000145A8; // type:func rom:0x14628
 D_00015A14_v152 = 0x00015A14; // rom:0x15A94
 D_00015E00_v152 = 0x00015E00; // rom:0x15E80
-func_00000544_v152 = 0x00000544; // type:func rom:0x5C4
+func_00000544_v150 = 0x00000544; // type:func rom:0x5C4
 // shared names (tools/add_version.py) end
 func_00000268 = 0x0000022C; // type:func
 func_000007F4 = 0x00000A38; // type:func
