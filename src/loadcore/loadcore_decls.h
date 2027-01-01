@@ -276,7 +276,7 @@ typedef char chk_SceModule[(sizeof(SceModule) == (FW_VERSION >= 150 ? 0xC4 : 0xC
 
 /* loadcore's control block (sceKernelQueryLoadCoreCB), 1.00 layout */
 typedef struct {
-    SceResidentLibrary *registeredLibs; /* 0x0 */
+    void *registeredLibs; /* 0x0: SceResidentLibrary list (not typed as one: its stores do not alias lib->next) */
     u32 unk4;
     u32 unk8;
     u32 unkC;
@@ -341,6 +341,7 @@ extern SceResidentLibrary g_LoadCoreLibEntries[30]; /* g_LoadCoreLibEntries */
 extern SceStubLibrary g_LoadCoreLibStubs[90]; /* g_LoadCoreLibStubs */
 extern SceSysmemUidCB *g_ModuleType; /* g_ModuleType */
 extern SceSysCallEntryTable *g_freeSysEnt;
+extern s32 g_syscallNotReady; /* name inferred */
 extern SceLoadCore g_loadCore; /* g_loadCore */
 extern SceSysCallEntryTable *g_pSysEntControl; /* g_pSysEntControl */
 extern SceSysCallEntryTable initialSysEntTable[60]; /* initialSysEntTable */
@@ -363,7 +364,7 @@ s32 func_00000488(s32 numEntries);
 SceSysCallEntryTable *func_00000570(u32 addr);
 void func_00000674(s32 arg0, s32 arg1);
 void func_00000690(s32 arg0, s32 arg1);
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
 void func_000006AC(u32 *relocs, u32 value, s32 arg2);
 #else
 s32 func_000006AC(u32 *relocs, u32 value, s32 arg2);
@@ -371,15 +372,15 @@ s32 func_000006AC(u32 *relocs, u32 value, s32 arg2);
 void func_00000764(s32 arg0, s32 arg1, s32 arg2);
 s32 func_00000770(void);
 void func_00000784(s32 arg0, s32 arg1);
-s32 func_000007A4(s32, s32, s32, s32);
 s32 func_000007D0(void);
 void func_00000800(s32 arg0, s32 arg1, s32 arg2);
 void func_00000820(s32 arg0, s32 arg1);
 s32 func_00000840(s32, s32, s32, s32);
-#if FW_VERSION == 151
-void func_00000898(u32 *, u32, s32);
-#endif
+#if FW_VERSION < 152
 s32 func_000008D0(SceResidentLibraryEntryTable *arg0, SceStubLibraryEntryTable *arg1, s32 arg2);
+#else
+s32 func_000008D0(SceResidentLibraryEntryTable *arg0, SceStubLibraryEntryTable *arg1, s32 arg2, s32 arg3);
+#endif
 void func_00000A7C(u32 *src, u32 *dst, s32 n);
 s32 func_00000AAC(SceResidentLibrary *a, SceResidentLibrary *b);
 s32 func_00000ACC(SceResidentLibrary *a, SceResidentLibrary *b);
@@ -392,7 +393,7 @@ void func_00000B98(SceStubLibrary *stub, SceStubLibraryEntryTable *ent);
 SceUID func_00000C08(void);
 void func_00000CC0(SceStubLibrary *stub);
 s32 func_00000EF4(s32, s32);
-#if FW_VERSION < 150
+#if FW_VERSION <= 152
 s32 func_000014F8(SceResidentLibraryEntryTable *, s32);
 #else
 s32 func_000014F8(s32, s32);
@@ -459,6 +460,7 @@ s32 func_00005858(s32 arg0);
 s32 func_00005894(s32 arg0);
 s32 func_000058D0(s32 arg0);
 s32 func_00005998(s32 arg0);
+s32 func_00005C5C(void); /* handler of the undefined-syscall number */
 void func_00005E20(void);
 s32 func_000061AC(SceSysmemUidCB *type, const char *name, s32 k1, SceSysmemUidCB **cb);
 s32 func_000061BC(SceUID uid, SceSysmemUidCB *type, SceSysmemUidCB **cb);

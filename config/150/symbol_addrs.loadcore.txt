@@ -124,3 +124,5 @@ func_00001D1C = 0x00001560; // type:func
 func_00002284 = 0x00001770; // type:func
 func_0000305C = 0x00004210; // type:func
 func_00003290 = 0x000028B4; // type:func
+loadCoreKernelLib = 0x000064A4;
+g_syscallNotReady = 0x000075B0; // size:0x4
