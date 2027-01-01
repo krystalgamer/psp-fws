@@ -60,7 +60,7 @@ segments:
       - [0x5CF4, c, vshmain_boot]
       - [0x6A98, c, vshmain_c1]
       - [0xB534, c, vshmain_c2]
-      - [0x13370, c, vshmain_c3]
+      - [0x13504, c, vshmain_c3]
       - [0x148D4, c, vshmain_d]
       - [0x149E4, c, vshmain_d1]
       - [0x14EA4, c, vshmain_d2]

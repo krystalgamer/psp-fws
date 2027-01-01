@@ -113,6 +113,7 @@ D_000203F4 = D_00020304;
 D_00020614 = D_00020524;
 D_00020724 = D_00020634;
 _ZN3vsh11ContentInfoD1Ev = sceVshCommonGui_57F57F40;
+_ZN3vsh11ContentInfo10SetTextureERKN3paf12SurfaceRCPtrINS1_7SurfaceEEEi = sceVshCommonGui_566AA22F;
 /* "tex_playing" and "tex_playing_shadow", literals of the C constructor that the assembly of func_0000FF5C also uses */
 D_0002A558 = 0x0001DDE8;
 D_0002A564 = 0x0001DDF4;

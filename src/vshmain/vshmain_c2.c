@@ -1760,7 +1760,7 @@ func_0000E12C(m);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_0000E1D4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+extern "C" void func_0000E1D4(paf::PhWidget *w, paf::PhTimer *t, s32 n, Unk_D_0003089C *m);
 extern "C" void func_000117CC(Unk_D_0003089C *m, VmDiscInfo *info);
 /* shrink the icon of bar item `id` to nothing */
 static inline void ShrinkIcon(Unk_D_0003089C *m, s32 id, s32 column) {
@@ -1821,10 +1821,10 @@ extern "C" void func_0000DE90(Unk_D_0003089C *m) {
     }
     func_00012304(m, true);
     m->unk2C |= 0x200;
-    m->xmbar->SetTimeout(0x72, 200.0f, func_0000E1D4, m);
+    m->xmbar->SetTimeout(0x72, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000E1D4, m);
 }
 
-extern "C" void func_0000E1D4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+extern "C" void func_0000E1D4(paf::PhWidget *w, paf::PhTimer *t, s32 n, Unk_D_0003089C *m);
 extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *);
 
 extern "C" s32 func_0000E12C(Unk_D_0003089C *arg0) {
@@ -1843,9 +1843,82 @@ extern "C" s32 func_0000E180(Unk_D_0003089C *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000E1D4);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000E474);
+extern "C" void sceVshCommonGui_B97EAE7A(void *, const Str_0000F020 &, s32);
+/* take the item of kind `id` out of the list of a bar column (uses the iterator `it` of the function) */
+#define VM_ERASE_ITEM(list, id) \
+    it = (list).begin(); \
+    while (it != (list).end()) { \
+        if ((*it)->unk0 == (id)) { \
+            ((VListEraseFn) func_0000F22C)(&(list), it); \
+            break; \
+        } \
+        it++; \
+    }
+/* the icons of the removed disc's items are gone: remove the items themselves */
+extern "C" void func_0000E1D4(paf::PhWidget *w, paf::PhTimer *t, s32 n, Unk_D_0003089C *m) {
+    VmDiscInfo info = m->unk150_1F8;
+    VListIter it(0);
+    if (m->unk70 != 0) {
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 2);
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 3);
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 5);
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 6);
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 7);
+        sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020((const u16 *) NULL), 8);
+        sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020((const u16 *) NULL), 9);
+        sceVshCommonGui_4016357A(m->unk70, 0.0f, 0.0f);
+        func_0000E8B4((VshMainObj *) m);
+    }
+    if (info.unk102_8 & 0x20) {
+        s32 id;
+        if (info.unk102_38 == 1) {
+            id = 13;
+        } else {
+            id = 11;
+        }
+        m->xmbar->CloseOff(2, func_00016208(m, id, 2), 0.0f, 0.0f);
+        m->xmbar->DeleteItem(2, func_00016208(m, id, 2), 0.0f);
+        VM_ERASE_ITEM(m->lists[2], id)
+    }
+    if (info.unk102_8 & 0x40) {
+#if FW_VERSION == 152
+        s32 column;
+        if (info.unk102_50 == 8) {
+            column = 2;
+        } else {
+            column = 3;
+        }
+        m->xmbar->CloseOff(column, func_00016208(m, 14, column), 0.0f, 0.0f);
+        m->xmbar->DeleteItem(column, func_00016208(m, 14, column), 0.0f);
+        VM_ERASE_ITEM(m->lists[column], 14)
+#else
+        m->xmbar->CloseOff(3, func_00016208(m, 14, 3), 0.0f, 0.0f);
+        m->xmbar->DeleteItem(3, func_00016208(m, 14, 3), 0.0f);
+        VM_ERASE_ITEM(m->lists[3], 14)
+#endif
+    }
+    if ((info.unk102_8 & 0x10) && (info.unk102_8 & 0x80)) {
+        m->xmbar->CloseOff(4, func_00016208(m, 18, 4), 0.0f, 0.0f);
+        m->xmbar->DeleteItem(4, func_00016208(m, 18, 4), 0.0f);
+        VM_ERASE_ITEM(m->lists[4], 18)
+        m->xmbar->DeleteItem(4, func_00016208(m, 20, 4), 0.0f);
+        VM_ERASE_ITEM(m->lists[4], 20)
+    } else if (info.unk102_8 & 0x10) {
+        m->xmbar->CloseOff(4, func_00016208(m, 18, 4), 0.0f, 0.0f);
+        m->xmbar->DeleteItem(4, func_00016208(m, 18, 4), 0.0f);
+        VM_ERASE_ITEM(m->lists[4], 18)
+    } else if (info.unk102_8 & 0x80) {
+        m->xmbar->DeleteItem(4, func_00016208(m, 20, 4), 0.0f);
+        VM_ERASE_ITEM(m->lists[4], 20)
+    }
+    if (vsh::OptionMenu::IsOpen()) {
+        ((paf::PhXmList *) ColAt(m->xmbar->columns, m->xmbar->curList))->BlinkEnd(0.0f);
+    }
+    m->unk11D = false;
+    m->unk2C &= ~0x200;
+    func_00012304(m, 0);
+}
+#undef VM_ERASE_ITEM
 
 void func_0000E8B4(VshMainObj *arg0) {
     if ((u32) (arg0->unk5C - 7) < 3U) {
@@ -2711,7 +2784,59 @@ extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_000308
     func_00012304(m, 0);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000EFBC);
+extern const char D_0002A6A4[];
+extern const u16 D_0002A6B8[];
+extern "C" extern char D_0002A688[];
+extern "C" extern char D_0002A694[];
+/* fill in the icons and texts of bar item `idx` of column `col` (the disc update item shows the title of the system language) */
+extern "C" void func_0000EFBC(Unk_D_0003089C *m, s32 col, s32 idx, VmBarItem *item_) {
+    if (m->xmbar == 0) return;
+    if (col > m->xmbar->numColumns) return;
+    if (idx > NumItems(m->xmbar, col)) return;
+    if (m->view == 0) return;
+    VmBarItem *item = item_;
+    if (item_ == 0) {
+        VListIter it = m->ListAt(col).begin();
+        advance_it(it, idx);
+        item = *it;
+    }
+    if (item->unk18 != 0) {
+        m->xmbar->vfunc6C((col << 24) | (idx << 16) | 0x30, 2);
+        m->xmbar->SetTexture(m->unk5C->GetTexture(D_0002A688), (col << 24) | (idx << 16) | 0xA);
+        m->xmbar->SetTexture(m->unk5C->GetTexture(D_0002A694), (col << 24) | (idx << 16) | 0xB);
+    } else {
+        m->xmbar->vfunc6C((col << 24) | (idx << 16) | 0x30, 1);
+        m->xmbar->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), (col << 24) | (idx << 16) | 0xA);
+        m->xmbar->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), (col << 24) | (idx << 16) | 0xB);
+        { Str_0000F020 s((const u16 *) NULL); m->xmbar->vfuncB0(&s, (col << 24) | (idx << 16) | 0x5); }
+    }
+    m->xmbar->SetTexture(m->view->GetTexture(item->tex1A), (col << 24) | (idx << 16));
+    m->xmbar->SetTexture(m->view->GetTexture(item->tex32), (col << 24) | (idx << 16) | 0xE);
+    m->xmbar->SetTexture(m->view->GetTexture(item->tex4A), (col << 24) | (idx << 16) | 0x7);
+    if (item->unk0 == 0x14) {
+        if (m->disc.lines[paf::Framework::Instance()->language].unk0) {
+            Str_0000F020 s(m->disc.lines[paf::Framework::Instance()->language].str.buf);
+            m->xmbar->vfuncB0(&s, (col << 24) | (idx << 16) | 0x4);
+        } else {
+            Str_0000F020 s(m->disc.unk1C.buf);
+            m->xmbar->vfuncB0(&s, (col << 24) | (idx << 16) | 0x4);
+        }
+    } else {
+        Str_0000F020 s(scePaf_BB3CBD19(m->view, item->label62, -1));
+        m->xmbar->vfuncB0(&s, (col << 24) | (idx << 16) | 0x4);
+    }
+    if ((item->unk0 == 0xA) | (item->unk0 == 0xC) || item->unk0 == 0xF || item->unk0 == 0x13) {
+        u16 size[8];
+        vsh::FormatFreeSize_KB(reinterpret_cast<wchar_t *>(size), 8, func_0000D914(m));
+        Str_0000F020 s(scePaf_BB3CBD19(m->view, D_0002A6A4, -1));
+        s.Append(D_0002A6B8, sce_paf_private_wcslen((s32) D_0002A6B8));
+        s.Append(size, sce_paf_private_wcslen((s32) size));
+        {
+            Str_0000F020 t(s.buf);
+            m->xmbar->vfuncB0(&t, (col << 24) | (idx << 16) | 0x5);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
