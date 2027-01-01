@@ -653,7 +653,36 @@ extern "C" void func_000124CC(s32 status, struct Image124CC *img, paf::PhWidget 
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_000124CC);
+#if FW_VERSION == 103
+#define PHOTO_POOL_124CC D_0002675C
+#else
+#define PHOTO_POOL_124CC D_0002556C
+#endif
+extern "C" paf::SurfacePool *PHOTO_POOL_124CC;
+
+extern "C" void func_000124CC(s32 status, struct Image124CC *img, paf::PhWidget *w) {
+    if (status != 0) {
+        return;
+    }
+    if (w != 0) {
+        paf::Image::ImageBuffer ibuf = img->ToBuffer(true);
+
+        const paf::ImageInfo *info = &img->info2C;
+        paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
+        paf::SurfacePool *pool = PHOTO_POOL_124CC;
+        paf::ImageExtent ext = info->ext;
+        new (surf) paf::Surface(
+            pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+
+        ImageOrder order = info->order;
+        s32 pitch = surf->PixelsToBytes(img->GetSize().w);
+        surf->Copy(0, ibuf.ptr, order, pitch);
+
+        w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), 0);
+        ((void (*)(paf::PhWidget *, const vec4 &)) (*(void ***) w)[0x50 / 4])(w, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+        w->KillTimerCB(0x1000002);
+    }
+}
 #endif
 
 #if FW_VERSION < 201
