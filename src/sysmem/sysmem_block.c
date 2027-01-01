@@ -652,7 +652,26 @@ INCLUDE_ASM("nonmatchings/sysmem_block", func_00004554);
 
 INCLUDE_ASM("nonmatchings/sysmem_block", func_000046D4);
 
-INCLUDE_ASM("nonmatchings/sysmem_block", func_000049E0);
+void func_000049E0(SceSysmemLowheap *lh, u32 size) {
+    u32 nblocks, cnt;
+    SceSysmemLowheapBlock *first, *end;
+
+    if (lh == NULL || size < 0x29) {
+        return;
+    }
+    nblocks = (size - sizeof(SceSysmemLowheap)) / sizeof(SceSysmemLowheapBlock);
+    cnt = nblocks - 1;
+    first = (SceSysmemLowheapBlock *)(lh + 1);
+    end = first + nblocks - 1;
+    lh->addr = (u32)lh - 1;
+    lh->size = size;
+    lh->firstBlock = (u32)first;
+    lh->busyBlocks = 0;
+    first->next = end;
+    first->count = cnt;
+    end->next = first;
+    end->count = 0;
+}
 
 s32 func_00004A38(SceSysmemLowheap *lowh) {
     if (lowh == NULL || lowh->addr != (u32)lowh - 1) {

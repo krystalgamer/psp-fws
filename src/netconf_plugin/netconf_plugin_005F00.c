@@ -3,7 +3,6 @@
 /* cst: unmerged */
 /* cst-include: pool */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
-#define VSH_HIDEDELETE_VOID 1
 #include "common.h"
 #include "netconf_plugin_decls.h"
 

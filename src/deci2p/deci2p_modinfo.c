@@ -60,7 +60,7 @@ s32 func_0000D6B0(Dbgp *dbgp) {
 void func_0000D750(DbgpRequest *req) {
     DbgpPacket *packet = req->packet;
 
-    switch (packet->u.hdr.type) {
+    switch (packet->hdr.type) {
     case MODINFO_LIST:
     case MODINFO_MEMORY:
         req->len = sizeof(DbgpHdr);
@@ -69,20 +69,20 @@ void func_0000D750(DbgpRequest *req) {
         req->len = sizeof(DbgpHdr) + sizeof(SceUID);
         break;
     default:
-        packet->u.hdr.result = MODINFO_RESULT_INVALID;
+        packet->hdr.result = MODINFO_RESULT_INVALID;
         break;
     }
 }
 
 void func_0000D794(DbgpRequest *req) {
-    req->packet->u.hdr.type |= 1;
-    req->packet->u.hdr.result = MODINFO_RESULT_TOO_LARGE;
+    req->packet->hdr.type |= 1;
+    req->packet->hdr.result = MODINFO_RESULT_TOO_LARGE;
 }
 
 void func_0000D7B4(DbgpRequest *req) {
     ModInfo *mi = req->opt;
 
-    switch (req->packet->u.hdr.type) {
+    switch (req->packet->hdr.type) {
     case MODINFO_LIST:
         func_0000DA34(mi);
         break;
@@ -100,7 +100,7 @@ void func_0000D830(DbgpRequest *req) {
     ModInfo *mi = req->opt;
     SceModule *module;
     MemBlock *block;
-    DbgpHdr *hdr = &packet->u.hdr;
+    DbgpHdr *hdr = &packet->hdr;
 
     switch (hdr->type) {
     case MODINFO_LIST_REPLY:
@@ -159,17 +159,17 @@ void func_0000D9EC(DbgpRequest *req) {
     DbgpPacket *packet = req->packet;
     s32 len;
 
-    switch (packet->u.hdr.type) {
+    switch (packet->hdr.type) {
     case MODINFO_MODULE_REPLY:
-        len = packet->u.hdr.deci2p.len;
+        len = packet->hdr.deci2p.len;
         break;
     case MODINFO_LIST_REPLY:
     case MODINFO_MEMORY_REPLY:
         len = sizeof(DbgpHdr);
         break;
     default:
-        req->len = packet->u.hdr.deci2p.len;
-        packet->u.hdr.result = MODINFO_RESULT_INVALID;
+        req->len = packet->hdr.deci2p.len;
+        packet->hdr.result = MODINFO_RESULT_INVALID;
         return;
     }
     req->len = len;
@@ -177,19 +177,19 @@ void func_0000D9EC(DbgpRequest *req) {
 
 /* list of the user modules */
 void func_0000DA34(ModInfo *mi) {
-    DbgpHdr *hdr = &mi->dbgp->request->u.hdr;
+    DbgpHdr *hdr = &mi->dbgp->request->hdr;
     SceModule *module;
     s32 textAddr;
 
     hdr->type = MODINFO_LIST_REPLY;
     hdr->deci2p.len = sizeof(DbgpHdr);
-    mi->dbgp->request->u.hdr.result = 0;
+    mi->dbgp->request->hdr.result = 0;
     module = sceKernelQueryLoadCoreCB()->modules;
     while (module != NULL) {
         textAddr = module->textAddr;
         module = module->next;
         if (textAddr >= 0) {
-            mi->dbgp->request->u.hdr.deci2p.len += sizeof(SceUID);
+            mi->dbgp->request->hdr.deci2p.len += sizeof(SceUID);
         }
     }
     mi->cnt = 0;
@@ -198,17 +198,17 @@ void func_0000DA34(ModInfo *mi) {
 
 /* information on a module */
 void func_0000DAC0(ModInfo *mi) {
-    DbgpHdr *hdr = &mi->dbgp->request->u.hdr;
+    DbgpHdr *hdr = &mi->dbgp->request->hdr;
     DbgpHdr *reply;
     SceModule *module;
     ModuleInfo *info;
 
     hdr->type = MODINFO_MODULE_REPLY;
     hdr->deci2p.len = sizeof(DbgpHdr) + sizeof(SceUID);
-    mi->dbgp->request->u.hdr.result = 0;
+    mi->dbgp->request->hdr.result = 0;
     module = func_0000EDD0(((ModInfoMsg *)mi->dbgp->request)->id);
     if (module != NULL) {
-        reply = &mi->dbgp->request->u.hdr;
+        reply = &mi->dbgp->request->hdr;
         reply->deci2p.len = 0x39;
         if (module->modName != NULL) {
             reply->deci2p.len += strlen(module->modName);
@@ -229,13 +229,13 @@ void func_0000DAC0(ModInfo *mi) {
             strcpy(info->name, module->modName);
         }
     } else {
-        mi->dbgp->request->u.hdr.result = MODINFO_RESULT_NOT_FOUND;
+        mi->dbgp->request->hdr.result = MODINFO_RESULT_NOT_FOUND;
     }
 }
 
 /* list of the memory blocks */
 void func_0000DC14(ModInfo *mi) {
-    DbgpHdr *hdr = &mi->dbgp->request->u.hdr;
+    DbgpHdr *hdr = &mi->dbgp->request->hdr;
     DbgpHdr *reply;
     s32 cnt;
 
@@ -246,10 +246,10 @@ void func_0000DC14(ModInfo *mi) {
     mi->module = sceKernelQueryLoadCoreCB()->modules;
     cnt = mi->block.addr;
     if (cnt > 0) {
-        reply = &mi->dbgp->request->u.hdr;
+        reply = &mi->dbgp->request->hdr;
         reply->result = 0;
         reply->deci2p.len += cnt * sizeof(s32) + 4;
     } else {
-        mi->dbgp->request->u.hdr.result = MODINFO_RESULT_FAILED;
+        mi->dbgp->request->hdr.result = MODINFO_RESULT_FAILED;
     }
 }

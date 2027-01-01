@@ -9,6 +9,23 @@ typedef struct {
     s32 buf0;
     s32 buf1;
 } SceMeChBuf; /* 0x2C per-channel entry (176BBE07) */
+typedef struct {
+    s32 version;
+    s32 unk04;
+    s32 error;
+    s32 unk0C;
+    s32 *unk10;
+    s32 unk14[2];
+    s32 unk1C;
+    s32 unk20;
+    long unk24;
+    s32 unk28;
+    SceMeChBuf *channels;
+    s32 unk30;
+    s32 unk34;
+    s32 unk38;
+    s32 numChannels;
+} SceMeVideoCtx; /* codec context of the video calls */
 
 /* sample rate and frame size of the ATRAC3 modes */
 typedef struct {
