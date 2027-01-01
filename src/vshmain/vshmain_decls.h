@@ -205,7 +205,7 @@ typedef struct VshMainObj {
     u8 pad31[0x1B];
     s32 unk4C;
     u8 pad50[0x4];
-    u8 unk54;
+    bool unk54;
     u8 pad55[0x3];
     s32 unk58;
     s32 unk5C;
@@ -1773,8 +1773,8 @@ struct Unk_D_0003089C {
 #if FW_VERSION == 152
     s32 unk152_64;
 #endif
-    u8 unk54;
-    u8 unk55;
+    bool unk54;
+    bool unk55;
 #if FW_VERSION >= 102 && FW_VERSION < 150
     s32 unk102_68;
 #endif

@@ -755,7 +755,7 @@ extern "C" void sceVshCommonUtil_7EEFA381(Str_0000F020 *text, s32 err);
 extern "C" void func_0000DF1C(void *a, Unk_D_0003089C *m);
 /* open the error dialog of a start that failed. kind 0: region check, 1: PARAM.SFO check, 2: load error */
 extern "C" void func_00006A70(s32 kind, s32 code) {
-    D_0003089C->unk55 = 1;
+    D_0003089C->unk55 = true;
     Str_0000F020 text;
     if (kind == 0) {
         switch (code) {
@@ -767,6 +767,7 @@ extern "C" void func_00006A70(s32 kind, s32 code) {
             text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_wrong_region_disc_game", -1);
             break;
         default:
+        cancel:
             func_0000DF1C(0, D_0003089C);
             return;
         }
@@ -774,8 +775,7 @@ extern "C" void func_00006A70(s32 kind, s32 code) {
         switch (code) {
         case SFO_CHECK_OK:
         case SFO_CHECK_PARENTAL:
-            func_0000DF1C(0, D_0003089C);
-            return;
+            goto cancel;
         case SFO_CHECK_ERROR:
             text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_content_corrupted_game", -1);
             break;
@@ -786,8 +786,7 @@ extern "C" void func_00006A70(s32 kind, s32 code) {
             text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_notload_disc", -1);
             break;
         default:
-            func_0000DF1C(0, D_0003089C);
-            return;
+            goto cancel;
         }
     } else if (kind == 2) {
         text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_game_start", -1);
@@ -881,7 +880,7 @@ extern "C" void sceVshCommonUtil_7EEFA381(Str_0000F020 *text, s32 err);
 extern "C" void func_0000DF1C(void *a, Unk_D_0003089C *m);
 /* open the error dialog of a start that failed. kind 0: region check, 1: PARAM.SFO check, 2: load error */
 extern "C" void func_00006A70(s32 kind, s32 code) {
-    D_0003089C->unk55 = 1;
+    D_0003089C->unk55 = true;
     Str_0000F020 text;
     if (kind == 0) {
         switch (code) {
@@ -893,6 +892,7 @@ extern "C" void func_00006A70(s32 kind, s32 code) {
             text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_wrong_region_disc_game", -1);
             break;
         default:
+        cancel:
             func_0000DF1C(0, D_0003089C);
             return;
         }
@@ -900,8 +900,7 @@ extern "C" void func_00006A70(s32 kind, s32 code) {
         switch (code) {
         case SFO_CHECK_OK:
         case SFO_CHECK_PARENTAL:
-            func_0000DF1C(0, D_0003089C);
-            return;
+            goto cancel;
         case SFO_CHECK_ERROR:
             text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_content_corrupted_game", -1);
             break;
@@ -912,8 +911,7 @@ extern "C" void func_00006A70(s32 kind, s32 code) {
             text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_notload_disc", -1);
             break;
         default:
-            func_0000DF1C(0, D_0003089C);
-            return;
+            goto cancel;
         }
     } else if (kind == 2) {
         text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_game_start", -1);
@@ -1068,7 +1066,7 @@ extern "C" void func_0000BCA8(Unk_D_0003089C *);
 
 #if FW_VERSION == 100
 void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
-    *(bool *)&D_0003089C->unk54 = true;
+    D_0003089C->unk54 = true;
     ((XmBarFC30 *)D_0003089C->xmbar)->vfuncB8(0, 0);
     func_0000CA04(D_0003089C);
     if (D_0003089C->unk55 != 0) {
@@ -1107,7 +1105,7 @@ void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
         paf::PhXmBar *bar = D_0003089C->xmbar;
         bar->SetInterval(0x78, 16.66f, func_00007480, bar);
     }
-    *(bool *) &D_0003089C->unk54 = true;
+    D_0003089C->unk54 = true;
     if (!D_0003089C->unk55) {
         ((XmBarFC30 *) D_0003089C->xmbar)->vfuncB8(0, 0);
     }
@@ -1150,7 +1148,7 @@ void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
         paf::PhXmBar *bar = D_0003089C->xmbar;
         bar->SetInterval(0x78, 16.66f, func_00006C54, bar);
     }
-    *(bool *) &D_0003089C->unk54 = true;
+    D_0003089C->unk54 = true;
     if (!D_0003089C->unk55) {
         ((XmBarFC30 *) D_0003089C->xmbar)->vfuncB8(0, 0);
     }
@@ -1190,7 +1188,7 @@ void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *) {
         paf::PhXmBar *bar = D_0003089C->xmbar;
         bar->SetInterval(0x78, 16.66f, func_00006C4C, bar);
     }
-    *(bool *) &D_0003089C->unk54 = true;
+    D_0003089C->unk54 = true;
     sce_paf_private_printf("##################Top Activate!! %d###############\n", D_0003089C->unk24);
     if (!D_0003089C->unk55) {
         ((XmBarFC30 *) D_0003089C->xmbar)->vfuncB8(0, 0);
@@ -2785,7 +2783,35 @@ void func_0000726C(s32 arg) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000726C);
+extern "C" void func_00008BE8(paf::View *view);
+/* ask for the parental lock password: activate or load the auth plugin (`arg`: what it is for) */
+void func_0000726C(s32 arg) {
+    func_0000FC50(D_0003089C, 1);
+    D_0003089C->unk55 = true;
+    D_0003089C->unk38 = arg;
+    paf::View *view = (paf::View *) paf::View::Find("auth_plugin");
+    if (view != 0) {
+        view->PageActivate(view->unk1C8);
+        return;
+    }
+    paf::Module mod("flash0:/vsh/module/auth_plugin.prx", 0, 0);
+    VmPluginIface *iface = (VmPluginIface *) mod.GetInterface(1);
+    paf::View::InitParam param;
+
+    param.name = "auth_plugin";
+    param.module = D_000179DC;
+    param.callbacks.unk0 = iface->unk0;
+    param.callbacks.unk4 = iface->unk4;
+#if FW_VERSION >= 103
+    param.callbacks.unk8 = iface->unkC;
+#else
+    param.callbacks.unk8 = iface->unk8;
+#endif
+    param.rco = "flash0:/vsh/resource/auth_plugin.rco";
+    param.unk34 = 0x30;
+    param.unk4C = 0xC;
+    paf::View::Load(param, func_00008BE8);
+}
 
 extern "C" void func_00008C8C(s32 result);
 /* the auth plugin was loaded: ask for the password */
@@ -4196,7 +4222,31 @@ INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001DADC);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000726C);
+extern "C" void func_00009450(paf::View *view);
+/* ask for the parental lock password: activate or load the auth plugin (`arg`: what it is for) */
+void func_0000726C(s32 arg) {
+    func_0001228C(D_0003089C, 1);
+    D_0003089C->unk55 = true;
+    D_0003089C->unk38 = arg;
+    paf::View *view = (paf::View *) paf::View::Find("auth_plugin");
+    if (view != 0) {
+        view->PageActivate(view->unk1C8);
+        return;
+    }
+    paf::Module mod("flash0:/vsh/module/auth_plugin.prx", 0, 0);
+    VmPluginIface *iface = (VmPluginIface *) mod.GetInterface(1);
+    paf::View::InitParam param;
+
+    param.name = "auth_plugin";
+    param.module = D_000179DC;
+    param.callbacks.unk0 = iface->unk0;
+    param.callbacks.unk4 = iface->unk4;
+    param.callbacks.unk8 = iface->unkC;
+    param.rco = "flash0:/vsh/resource/auth_plugin.rco";
+    param.unk34 = 0x30;
+    param.unk4C = 0xC;
+    paf::View::Load(param, func_00009450);
+}
 
 #endif
 
@@ -4794,7 +4844,31 @@ extern "C" void func_0000A4E4(void) {
 #if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001DBCC);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000726C);
+extern "C" void func_00009450(paf::View *view);
+/* ask for the parental lock password: activate or load the auth plugin (`arg`: what it is for) */
+void func_0000726C(s32 arg) {
+    func_0001228C(D_0003089C, 1);
+    D_0003089C->unk55 = true;
+    D_0003089C->unk38 = arg;
+    paf::View *view = (paf::View *) paf::View::Find("auth_plugin");
+    if (view != 0) {
+        view->PageActivate(view->unk1C8);
+        return;
+    }
+    paf::Module mod("flash0:/vsh/module/auth_plugin.prx", 0, 0);
+    VmPluginIface *iface = (VmPluginIface *) mod.GetInterface(1);
+    paf::View::InitParam param;
+
+    param.name = "auth_plugin";
+    param.module = D_000179DC;
+    param.callbacks.unk0 = iface->unk0;
+    param.callbacks.unk4 = iface->unk4;
+    param.callbacks.unk8 = iface->unkC;
+    param.rco = "flash0:/vsh/resource/auth_plugin.rco";
+    param.unk34 = 0x30;
+    param.unk4C = 0xC;
+    paf::View::Load(param, func_00009450);
+}
 
 #endif
 
@@ -5835,7 +5909,14 @@ void func_0000B1BC(bool on) {
     func_00012304(D_0003089C, on);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000B1F8);
+/* set the button bits of the main object, give the bar the focus back */
+extern "C" void func_0000B1F8(void) {
+    Unk_D_0003089C *m = D_0003089C;
+    m->unk24 |= 0xA;
+    m->unk55 = false;
+    m->xmbar->SetFocus(0, false);
+    vsh::ShowButtonNavigation_Back(false);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

@@ -1606,9 +1606,51 @@ extern "C" s32 func_0000D828(Unk_D_0003089C *m, s32 column) {
 }
 #endif
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D898);
+/* may the focused item of `column` start by itself (1.50+: the auto start flag of the column is 2)? */
+extern "C" s32 func_0000D898(Unk_D_0003089C *m, s32 column) {
+    s32 on = 0;
+    do {
+        if (m->unk150_88[column] != 2) {
+            break;
+        }
+        if (!m->unk150_71) {
+            break;
+        }
+        on = 1;
+        if (column != m->xmbar->curList) {
+            return on;
+        }
+        if (!m->unk54) {
+            break;
+        }
+        if (m->unk2C & 0x200) {
+            break;
+        }
+        if (!m->unk57) {
+            return on;
+        }
+    } while (0);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D908);
+extern "C" void func_00010F30(Unk_D_0003089C *m);
+/* the kinds of bar items that stand for a disc / for a memory stick (names inferred) */
+static inline s32 IsDiscItem(s32 kind) { return kind == 0x12 || kind == 0xE; }
+static inline s32 IsStickItem(s32 kind) { return kind == 0xA || kind == 0xC; }
+/* note for every column where its focused item comes from: 1 disc, 2 memory stick, 3 neither */
+extern "C" void func_0000D908(Unk_D_0003089C *m) {
+    func_00010F30(m);
+    for (s32 i = 0; i < 5; i++) {
+        const s32 &kind = m->unk150_74[i];
+        if (IsDiscItem(kind) || kind == 0xB || kind == 0xD) {
+            m->unk150_88[i] = 1;
+        } else if (IsStickItem(kind) || kind == 0xF || kind == 0x13) {
+            m->unk150_88[i] = 2;
+        } else {
+            m->unk150_88[i] = 3;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -1717,7 +1759,41 @@ void func_0000E8B4(VshMainObj *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CB0C);
+extern "C" VmBarItem D_0001D688;
+extern "C" void func_000174C0(Unk_D_0003089C *m, s32 column, s32 idx, VmBarItem *item);
+/* a game disc was inserted: add its item to the game column, keep the column scrolled to where it was */
+extern "C" void func_0000CB0C(Unk_D_0003089C *m) {
+    if (m->unk11D) {
+        if (m->disc.unk0) {
+            m->disc.unk0 = 0;
+        }
+        return;
+    }
+    /* `while` instead of `if`: only a loop that runs once reproduces the original */
+    while (!m->unk11D) {
+        m->unk11D = true;
+    }
+    if (m->disc.unk102_8 & 0x10) {
+        s32 column = 4;
+        s32 idx = 1;
+        func_000174C0(m, column, idx, &D_0001D688);
+#if FW_VERSION >= 103
+        if (m->xmbar->curList != column || (!(m->unk2C & 0x200) && m->unk54 && !vsh::OptionMenu::IsOpen())) {
+#else
+        if (m->xmbar->curList != column || (m->unk54 && !vsh::OptionMenu::IsOpen())) {
+#endif
+            while (m->xmbar->GetFocusedItemIndex(column) < idx) {
+                ((paf::PhXmList *) ColAt(m->xmbar->columns, column))->ScrollDown(200.0f, 0);
+            }
+            while (m->xmbar->GetFocusedItemIndex(column) > idx) {
+                ((paf::PhXmList *) ColAt(m->xmbar->columns, column))->ScrollUp(200.0f, 0);
+            }
+        }
+        if (column == m->xmbar->curList && vsh::OptionMenu::IsOpen()) {
+            ((paf::PhXmList *) ColAt(m->xmbar->columns, column))->BlinkEnd(0.0f);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 103
