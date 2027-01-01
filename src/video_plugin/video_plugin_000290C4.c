@@ -1465,9 +1465,9 @@ extern "C" s32 func_0002A810(struct PsLL *l, s32 i) {
         func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = TMpsInfo*]", (s32 *) &D_00043C3C, 0x53, (s32 *) &D_00043C60);
         r = 0;
     } else {
-    register PsLN *n __asm__("$2") = l->head; /* stand-in */
-    PsLN *p = n;
+    PsLN *n = l->head;
     c = n->next;
+    PsLN *p = n;
     if (i == 0) {
         v = n->v;
         delete n;
@@ -1572,9 +1572,9 @@ extern "C" s32 func_0002AAC8(PsLL *l, s32 i) {
         func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = TClip*]", (s32 *) &D_00043C3C, 0x53, (s32 *) &D_00043C60);
         r = 0;
     } else {
-    register PsLN *n __asm__("$2") = l->head; /* stand-in */
-    PsLN *p = n;
+    PsLN *n = l->head;
     c = n->next;
+    PsLN *p = n;
     if (i == 0) {
         v = n->v;
         delete n;
@@ -1602,9 +1602,9 @@ extern "C" s32 func_0002AB98(struct PsLL *l, s32 i) {
         func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = TPlayList*]", (s32 *) &D_00043C3C, 0x53, (s32 *) &D_00043C60);
         r = 0;
     } else {
-    register PsLN *n __asm__("$2") = l->head; /* stand-in */
-    PsLN *p = n;
+    PsLN *n = l->head;
     c = n->next;
+    PsLN *p = n;
     if (i == 0) {
         v = n->v;
         delete n;
@@ -1658,9 +1658,9 @@ s32 PsLL_2ACFC::Remove(s32 i) {
         func_0002C76C((s32 *) "T CItemList<T>::Remove(int) [with T = sceUmdvSequenceInfo_Stream*]", (s32 *) &D_00043C3C, 0x53, (s32 *) &D_00043C60);
         r = 0;
     } else {
-    register PsLN *n __asm__("$2") = l->head; /* stand-in */
-    PsLN *p = n;
+    PsLN *n = l->head;
     c = n->next;
+    PsLN *p = n;
     if (i == 0) {
         v = n->v;
         delete n;
@@ -1707,9 +1707,9 @@ extern "C" s32 func_0002AE50(struct PsLL *l, s32 i) {
         func_0002C76C((s32 *) D_00043EE4, (s32 *) &D_00043C3C, 0x53, (s32 *) &D_00043C60);
         r = 0;
     } else {
-    register PsLN *n __asm__("$2") = l->head; /* stand-in */
-    PsLN *p = n;
+    PsLN *n = l->head;
     c = n->next;
+    PsLN *p = n;
     if (i == 0) {
         v = n->v;
         delete n;

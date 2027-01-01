@@ -300,13 +300,17 @@ void func_000362FC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
+struct Sink36328 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5();
+    virtual s32 v6();   /* +0x18 */
+};
+
 extern "C" s32 func_00036328(Class_00044F70 *a0) {
     Class_00044158 *p = &a0->m44;
     func_0002C600((VideoStateObj *)(p));
-    register s32 one __asm__("$2") = 1; /* stand-in */
-    register char *o __asm__("$5") = (char *)a0->m40; /* stand-in */
-    a0->m5D = one;
-    (*(void (**)(char *))(*(char **)o + 0x18))(o);
+    *(volatile bool *) &a0->m5D = true;
+    ((Sink36328 *) a0->m40)->v6();
     func_0002C61C((VideoStateObj *)(p));
     return 0;
 }

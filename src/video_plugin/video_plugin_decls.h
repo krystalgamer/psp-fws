@@ -5407,7 +5407,7 @@ s32 func_00020634(u8 *a, struct Blk34 *b);
 s32 func_000205D4(s32, s32);
 s32 func_00020634(s32, struct Blk34 *b);
 #endif
-s32 func_000206DC(char *a0, s32 *a1);
+s32 func_000206DC(struct Obj206DC *obj, s32 *a1);
 void func_00020758(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
 void func_0002087C(Class_00043250 *, s32, s32, s32);

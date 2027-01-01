@@ -1130,9 +1130,9 @@ extern "C" s32 func_0002D374(PsLL *l, s32 i) {
         func_0002C76C((s32 *) D_000442B0, (s32 *) &D_00044288, 0x53, (s32 *) &D_000442AC);
         r = 0;
     } else {
-    register PsLN *n __asm__("$2") = l->head; /* stand-in */
-    PsLN *p = n;
+    PsLN *n = l->head;
     c = n->next;
+    PsLN *p = n;
     if (i == 0) {
         v = n->v;
         delete n;
