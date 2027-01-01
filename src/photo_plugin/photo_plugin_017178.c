@@ -8999,7 +8999,68 @@ void func_0000D9C8(PhListOwner2 *o) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0000D9C8);
+void func_0000D9C8(PhListOwner2 *o) {
+    if (o->items->state < 4) {
+        InputDevice_PspPad_Lock();
+        vsh::BusyIcon_Inc();
+        o->busy = true;
+        func_0000529C((s32) o->items, (s32) func_0000D990, (s32) o);
+        return;
+    }
+    PhItem *it = func_0000EE48(o);
+    if (it == NULL) {
+        return;
+    }
+    PhItem *sel = NULL;
+    PhItem *cur;
+    if (it->IsBusy() != 0) {
+        if (it->state < 4) {
+            InputDevice_PspPad_Lock();
+            vsh::BusyIcon_Inc();
+            o->busy = true;
+            func_0000529C((s32) it, (s32) func_0000D990, (s32) o);
+            return;
+        }
+        if (it->v14() == 0) {
+            Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00023D70, -1));
+            func_00010424((s32) &msg, 0);
+            return;
+        }
+        cur = it;
+    } else {
+        sel = it;
+        cur = (PhItem *) it->data;
+        switch (func_0001A984((PhFmtItem *) sel)) {
+        case -1: {
+            Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00023DB8, -1));
+            func_00010424((s32) &msg, 0);
+            return;
+        }
+        case -2:
+        default: {
+            Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00023D94, -1));
+            func_00010424((s32) &msg, 0);
+            return;
+        }
+        case 2:
+        case 3:
+            break;
+        }
+    }
+    if (cur == NULL) {
+        return;
+    }
+    if (PhGetSlideShow() != NULL) {
+        func_00020F80(0, 1);
+    }
+    func_00020EB8((s32) cur, sel);
+    if (D_00031DE0 != NULL) {
+        func_0000C548(false);
+    } else {
+        Str_000038CC msg(scePaf_BB3CBD19(D_00031B30, D_00023D50, -1));
+        func_00010424((s32) &msg, 0);
+    }
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

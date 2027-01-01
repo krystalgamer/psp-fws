@@ -291,6 +291,9 @@ extern "C" s32 func_0002008C(const char *name) {
 #if FW_VERSION >= 103 && FW_VERSION < 201
 #if FW_VERSION == 103
 PhDcimDir::PhDcimDir(Str_0000389C p) : PhDirBase(p) {
+#else
+PhDcimDir::PhDcimDir(Str_0000389C p, s32 job) : PhDirBase(p) {
+#endif
     PhIoDirent dent;
     PhIoStat st;
     u8 priv[0x110];
@@ -303,9 +306,22 @@ PhDcimDir::PhDcimDir(Str_0000389C p) : PhDirBase(p) {
         return;
     }
     while (sceIoDread(dfd, pd) > 0) {
+#if FW_VERSION == 103
         Str_0000389C full = func_0001FCCC(p.buf, pd->d_name);
         st = pd->d_stat;
         const char *shortName = (const char *) pd->d_private;
+#else
+        const char *shortName = (const char *) pd->d_private;
+        Str_0000389C full = func_0001FCCC(p.buf, shortName);
+        st = pd->d_stat;
+        if (job == 0) {
+            goto running;
+        }
+        if (Job_isCanceled(job) != 0) {
+            break;
+        }
+    running:
+#endif
         if ((st.st_mode & 0x1000) != 0) {
             s32 num = func_0002008C(shortName);
             if (num > 0) {
@@ -319,7 +335,11 @@ PhDcimDir::PhDcimDir(Str_0000389C p) : PhDirBase(p) {
                         unique = false;
                     }
                 }
+#if FW_VERSION == 103
                 PhDcfDir *dcf = new PhDcfDir(full, num);
+#else
+                PhDcfDir *dcf = new PhDcfDir(full, num, job);
+#endif
                 if (!unique) {
                     dcf->SetUnique(false);
                 }
@@ -333,11 +353,6 @@ PhDcimDir::PhDcimDir(Str_0000389C p) : PhDirBase(p) {
     }
     sceIoDclose(dfd);
 }
-#else
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020184);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020424);
-#endif
 
 extern "C" s32 func_000206C4(const char *name) {
     s32 i;
