@@ -30,28 +30,73 @@ void func_000005D4(s32);
 void func_00000174(s32 isLowBattery);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION > 152
 INCLUDE_ASM("nonmatchings/power", scePowerInit);
+#elif FW_VERSION >= 150
+s32 scePowerInit(void) {
+    ScePowerLeaf leaf;
+    u16 p0, p1;
+    s32 tachyonVoltage = -1;
+    s32 ddrVoltage = -1;
+
+    _scePowerSwInit();
+    _scePowerBatteryInit();
+    _scePowerFreqInit();
+    if (sceIdStorageLookup(4, 0, &leaf, sizeof(leaf)) < 0) {
+        g_Power.watchDog = 0;
+        g_Power.isWlanSuppressChargingEnabled = 0;
+        g_Power.backlightMaximumWlanActive = 0;
+        g_Power.ledOffTiming = 0;
+        p0 = 0x48;
+        p1 = 0xD8;
+#if FW_VERSION >= 152
+        func_00000D20(0xD8);
+#endif
+    } else {
+        g_Power.watchDog = leaf.watchDog & 0x7F;
+        g_Power.isWlanSuppressChargingEnabled = leaf.isWlanSuppressChargingEnabled;
+        g_Power.backlightMaximumWlanActive = leaf.backlightMaximumWlanActive;
+        g_Power.ledOffTiming = leaf.ledOffTiming;
+        p0 = leaf.forceSuspendCapacity;
+        p1 = leaf.lowBatteryCapacity;
+        if (leaf.tachyonVoltage < 0)
+            tachyonVoltage = (leaf.tachyonVoltage & 0x7F) << 8;
+        if (leaf.ddrVoltage < 0)
+            ddrVoltage = (leaf.ddrVoltage & 0x7F) << 8;
+    }
+    _scePowerBatterySetParam(p0, p1);
+    scePowerSetTachyonVoltage(tachyonVoltage, ddrVoltage);
+    g_Power.isLowBattery = sceSysconIsLowBattery();
+    if (g_Power.isLowBattery == 1)
+        g_Power.curPowerStateForCallbackArg |= 0x100;
+    if (sceSysconIsAcSupplied())
+        g_Power.curPowerStateForCallbackArg |= 0x1000;
+    _scePowerIdleInit();
+    sceSysconSetAcSupplyCallback(_scePowerAcSupplyCallback, 0);
+    sceSysconSetLowBatteryCallback(func_00000174, 0);
+    sceKernelRegisterSysEventHandler(&g_PowerSysEv);
+    return 0;
+}
 #elif FW_VERSION == 102 || FW_VERSION == 103
 s32 scePowerInit(void) {
-    u8 buf[0x200];
+    ScePowerLeaf leaf;
     u16 p0, p1;
 
     _scePowerSwInit();
     _scePowerBatteryInit();
-    if (sceIdStorageLookup(4, 0, buf, sizeof(buf)) < 0) {
+    if (sceIdStorageLookup(4, 0, &leaf, sizeof(leaf)) < 0) {
         g_Power.isWlanSuppressChargingEnabled = 0;
         g_Power.backlightMaximumWlanActive = 0;
         p0 = 0xD8;
         p1 = 0xD8;
     } else {
-        g_Power.isWlanSuppressChargingEnabled = buf[0x19];
-        g_Power.backlightMaximumWlanActive = buf[0x1E];
+        g_Power.isWlanSuppressChargingEnabled = leaf.isWlanSuppressChargingEnabled;
+        g_Power.backlightMaximumWlanActive = leaf.backlightMaximumWlanActive;
 #if FW_VERSION >= 103
-        g_Power.ledOffTiming = buf[0x1F];
+        g_Power.ledOffTiming = leaf.ledOffTiming;
 #endif
-        p0 = *(u16 *)&buf[0x1A];
-        p1 = *(u16 *)&buf[0x1C];
+        p0 = leaf.forceSuspendCapacity;
+        p1 = leaf.lowBatteryCapacity;
     }
     _scePowerBatterySetParam(p0, p1);
     _scePowerFreqInit();
@@ -68,16 +113,16 @@ s32 scePowerInit(void) {
 }
 #else
 s32 scePowerInit(void) {
-    u8 buf[0x200];
+    ScePowerLeaf leaf;
 
     _scePowerSwInit();
     _scePowerBatteryInit();
-    if (sceIdStorageLookup(4, 0, buf, sizeof(buf)) < 0) {
+    if (sceIdStorageLookup(4, 0, &leaf, sizeof(leaf)) < 0) {
         g_Power.isWlanSuppressChargingEnabled = 0;
         _scePowerBatterySetParam(0xD8, 0xD8);
     } else {
-        g_Power.isWlanSuppressChargingEnabled = buf[0x19];
-        _scePowerBatterySetParam(*(u16 *)&buf[0x1A], *(u16 *)&buf[0x1C]);
+        g_Power.isWlanSuppressChargingEnabled = leaf.isWlanSuppressChargingEnabled;
+        _scePowerBatterySetParam(leaf.forceSuspendCapacity, leaf.lowBatteryCapacity);
     }
     _scePowerFreqInit();
     _scePowerIdleInit();

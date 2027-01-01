@@ -171,6 +171,7 @@ typedef struct {
     s32 batteryRemainingCapacity; /* 0x2C */
     s32 batteryFullCapacity; /* 0x30 */
     u32 unk34;
+    u8 unk38[0x1C];
 #endif
 } ScePowerResumeInfo;
 
@@ -265,6 +266,20 @@ typedef struct {
 #if FW_VERSION == 201
 typedef char chk_ScePower[(sizeof(ScePower) == 0x110) ? 1 : -1];
 #endif
+
+/* idstorage leaf 4: battery and power parameters (names inferred from their use in scePowerInit) */
+typedef struct {
+    u8 unk0[0x18];
+    u8 watchDog; /* 0x18, low 7 bits */
+    u8 isWlanSuppressChargingEnabled; /* 0x19 */
+    u16 forceSuspendCapacity; /* 0x1A */
+    u16 lowBatteryCapacity; /* 0x1C */
+    u8 backlightMaximumWlanActive; /* 0x1E */
+    u8 ledOffTiming; /* 0x1F */
+    s8 tachyonVoltage; /* 0x20, negative when set, volts in the low 7 bits */
+    s8 ddrVoltage; /* 0x21 */
+    u8 unk22[0x1DE];
+} ScePowerLeaf;
 
 typedef struct SceSysEventHandler {
     s32 size;
