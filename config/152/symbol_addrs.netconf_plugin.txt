@@ -1133,3 +1133,4 @@ D_00013E94_v152 = 0x00013E94;
 D_00011FB8 = 0x00013164;
 D_000131D8 = 0x000143B8;
 D_000131DC = 0x000143BC;
+D_000121A8_pool = 0x000121A8; // type:f32 the pool entry of a function the linker dropped

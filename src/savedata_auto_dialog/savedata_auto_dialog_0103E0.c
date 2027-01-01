@@ -240,7 +240,42 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0103E0", D_00020128);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0103E0", D_00020138);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00010A34);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" s32 func_0001156C(s32, s32);
+extern "C" s32 func_00010A34(struct C10A34 *obj, s32 arg1) {
+    obj->f04.Assign(D_00020128);
+    obj->f38 = 0;
+    obj->f20 = 0;
+    obj->f2C = 0;
+    obj->f1C = new Class_000200D0(8);
+    if (obj->f1C == 0) return 0;
+    func_000101B4((s32)obj->f1C, arg1, 0);
+    obj->f18 = new Class_0001FE50((s32)obj);
+    if (obj->f18 == 0) return 0;
+    obj->f30 = new Class_0001FFD8();
+    if (obj->f30 == 0) return 0;
+    obj->f28 = new Class_0001FDF8();
+    if (obj->f28 == 0) return 0;
+    sce_paf_private_memset(obj->cb, 0, 0x10);
+    obj->cb[0] = (void *)func_0000BBF8;
+    obj->cb[1] = (void *)func_0000BC14;
+    obj->cb[2] = (void *)func_0000BC30;
+    obj->cb[3] = (void *)sce_paf_private_printf;
+    func_0001151C((SuStateObj *)obj->cb);
+    if (func_0001156C(5, 0x800) < 0) return 0;
+    if (obj->v3() == 0) return 0;
+    u8 *p = ((C10A34_1C *)obj->f1C)->v9();
+    obj->f4C = ((paf::View *) p)->unk1B4;
+    s32 level = 0;
+    vshRegSysconfGetParentalLockLevel(&level);
+    obj->f50 = (u8)level;
+    return 1;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_0001177C);
 

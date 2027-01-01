@@ -1,5 +1,6 @@
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
+/* compiler[152]: 1.5.1 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "likely.h"
@@ -19,7 +20,16 @@ s32 func_000189DC(const char *path) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_utility_0189DC", func_000189DC);
+extern "C" s32 func_000189DC(const char *path) {
+    u8 stat[0x58];
+    s32 ret;
+
+    ret = sceIoGetstat(path, stat);
+    if (ret < 0) {
+        return ret;
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 250
@@ -175,11 +185,206 @@ s32 func_00012368(const char *name, s32 chunk) {
     return (s32) p;
 }
 
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_0189DC", func_00014100);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_00014100(SuRdr *p, void *buf) {
+    SuRdr save;
+    char dir[0xE0];
+    char path[0x100];
+    SceIoStat st;
+    s32 fd;
+    s32 n;
+    s32 r;
+
+    if (p == NULL) {
+        return 0x80084002;
+    }
+    sce_paf_private_memcpy(&save, p, sizeof(save));
+    sce_paf_private_sprintf(dir, D_00025464, D_00025458, p->dir);
+    if (p->size == p->pos) {
+        func_00012E54(p, dir);
+        sce_paf_private_sprintf(path, D_00025464, dir, p->file);
+        r = sceIoGetstat(path, &st);
+        if (r != 0) {
+            goto restore;
+        }
+        p->size = (s32) st.st_size;
+        p->pos = 0;
+        p->unk120++;
+    } else {
+        sce_paf_private_sprintf(path, D_00025464, dir, p->file);
+    }
+    if (p->pos == 0) {
+        sceIoGetstat(path, p->fileStat);
+    }
+    fd = sceIoOpen(path, 1, 0x124);
+    if (fd < 0) {
+        r = fd;
+        goto restore;
+    }
+    sceIoLseek(fd, p->pos, 0);
+    p->len = __builtin_allegrex_min(p->size - p->pos, p->chunk);
+    n = sceIoRead(fd, buf, p->len);
+    sceIoClose(fd);
+    if (n != p->chunk) {
+        p->len = n;
+    }
+    p->count++;
+    return p->len;
+restore:
+    if (p != NULL) {
+        sce_paf_private_memcpy(p, &save, sizeof(save));
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_0189DC", func_000142B8);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_000142B8(SuRdr *p, void *buf, s32 unused2, s32 unused3) {
+    SuRdr save;
+    char dir[0xE0];
+    char path[0x100];
+    s32 fd;
+    s32 n;
+    s32 r;
+
+    if (p == NULL) {
+        return 0x80084002;
+    }
+    sce_paf_private_memcpy(&save, p, sizeof(save));
+    if (p->unk120 == 1 && p->pos == 0) {
+        const char *base = "ms0:/PSP";
+        if (func_000189DC(base) != 1) {
+            r = sceIoMkdir(base, 0x1FF);
+            if (r != 0) {
+                goto restore;
+            }
+        }
+        base = D_00025458;
+        if (func_000189DC(base) != 1) {
+            r = sceIoMkdir(base, 0x1FF);
+            if (r != 0) {
+                goto restore;
+            }
+        }
+        if (func_00012FE8(base, "_COPY_", (s32) p->name2, 0x20) != 0) {
+            r = 0x80082106;
+            goto restore;
+        }
+        sce_paf_private_sprintf(dir, D_00025464, D_00025458, p->name2);
+        sce_paf_private_sprintf(path, D_00025464, dir, p->file);
+        r = sceIoMkdir(dir, 0x1FF);
+        if (r != 0) {
+            goto restore;
+        }
+    } else {
+        sce_paf_private_sprintf(dir, D_00025464, D_00025458, p->name2);
+        sce_paf_private_sprintf(path, D_00025464, dir, p->file);
+    }
+    r = func_000189DC(path);
+    if (r != 1) {
+        fd = sceIoOpen(path, 0x202, 0x1FF);
+        if (fd < 0) {
+            r = fd;
+            goto restore;
+        }
+    } else {
+        fd = sceIoOpen(path, 0x102, 0x1FF);
+        if (fd < 0) {
+            r = fd;
+            goto restore;
+        }
+        r = sceIoLseek(fd, 0, 2);
+        if (r < 0) {
+            sceIoClose(fd);
+            goto restore;
+        }
+    }
+    n = sceIoWrite(fd, buf, p->len);
+    sceIoClose(fd);
+    if (n != p->len) {
+        p->len = n;
+    }
+    p->pos += p->len;
+    if (p->size == p->pos) {
+        sceIoChstat(path, p->fileStat, 0x7F);
+    }
+    p->count++;
+    return n;
+restore:
+    if (p != NULL) {
+        sce_paf_private_memcpy(p, &save, sizeof(save));
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_0189DC", func_00014540);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_00014540(SuRdr *arg0) {
+    char src[0xE0];
+    char dst[0xE0];
+    char tmp[0x20];
+    SceIoStat st;
+    const char *name;
+    s32 renamed;
+    s32 r;
+
+    if (arg0 == NULL) {
+        return 0x8008400D;
+    }
+    if (func_00012C64(arg0) != 0) {
+        name = arg0->dir;
+        renamed = 0;
+        r = func_000138D0((s32) name);
+        if (r == 1) {
+            func_00012F88((s32) tmp, 0x20);
+            sce_paf_private_sprintf(src, D_00025464, D_00025458, name);
+            sce_paf_private_sprintf(dst, D_00025464, D_00025458, tmp);
+            st.st_mode = 0x11FF;
+            sceIoChstat(src, &st, 1);
+            r = sceIoRename(src, dst);
+            renamed = 1;
+            if (r != 0) {
+                goto out;
+            }
+        }
+        sce_paf_private_sprintf(src, D_00025464, D_00025458, arg0->name2);
+        sce_paf_private_sprintf(dst, D_00025464, D_00025458, name);
+        r = sceIoRename(src, dst);
+        if (r != 0) {
+            goto out;
+        }
+        if (renamed) {
+            r = func_000130FC((s32) tmp);
+            if (r != 0) {
+                goto out;
+            }
+        }
+        sceIoChstat(dst, arg0->dirStat, 0x7F);
+    }
+    r = 0;
+out:
+    if (arg0 != NULL) {
+        func_00017678((s32) arg0);
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
 
 extern "C" s32 func_000146E0(SuRdr *p) {
     char path[0xE0];
@@ -192,7 +397,51 @@ extern "C" s32 func_000146E0(SuRdr *p) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_utility_0189DC", func_00014738);
+extern "C" s32 func_00014738(SuRdr *p) {
+    char dir[0xE0];
+    char path[0x100];
+    const char *name;
+    s32 r;
+
+    if (p == NULL) {
+        return 0x80084002;
+    }
+    if (p->count & 1) {
+        name = p->name2;
+    } else {
+        name = p->dir;
+    }
+    if (p->unk120 == 1 && p->pos == 0 && (p->count & 1)) {
+    } else {
+        if (p->count & 1) {
+            sce_paf_private_sprintf(dir, D_00025464, D_00025458, name);
+            r = func_000189DC(dir);
+            if (r != 1) {
+                return -2;
+            }
+            return 1;
+        }
+    }
+    if (p->count & 1) {
+        if (p->unk120 == 1 && p->pos > 0) {
+            sce_paf_private_sprintf(path, D_0001FEF0, D_00025458, p->name2, p->file);
+            r = func_00011FF4(path, p->pos);
+            if (r != 1) {
+                return 0;
+            }
+        }
+    } else {
+        if (p->unk120 == 0 || p->pos == 0) {
+            return 1;
+        }
+        sce_paf_private_sprintf(path, D_0001FEF0, D_00025458, p->dir, p->file);
+        r = func_000189DC(path);
+        if (r != 1) {
+            return 0;
+        }
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION == 150
@@ -660,7 +909,9 @@ extern "C" s32 func_00015498(SuEntry34 *out, s32 max, s32 first, s32 (*isCancele
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_utility_0189DC", func_00015628);
+extern "C" s32 func_00015628(s32 arg0) {
+    return (-(func_00018E3C(arg0) == 1) & 0x7FF7CFEC) - 0x7FF7CFEC;
+}
 #endif
 
 #if FW_VERSION == 150
@@ -691,7 +942,24 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_0189DC", D_0002005C);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_utility_0189DC", func_00013970);
+extern "C" s32 func_00013970(const char *pDirName, const char *pFileName) {
+    char path[0x100];
+
+    if (pDirName == NULL) {
+        sce_paf_private___assert(D_0002005C, 0x60F, "sceSdIsExistFile", D_000254C4);
+    }
+    if (pFileName == NULL) {
+        sce_paf_private___assert(D_0002005C, 0x610, "sceSdIsExistFile", "pFileName != NULL");
+    }
+    sce_paf_private_sprintf(path, D_0001FEF0, D_00025458, pDirName, pFileName);
+    if (func_000189DC(path) != 1) {
+        if (func_00013D7C((const u8 *) pFileName) < 0) {
+            return -1;
+        }
+        return 0;
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION == 150

@@ -2,7 +2,7 @@
 /* compiler[151]: 1.6.1 */
 /* compiler[150]: 1.6.1 */
 /* cflags[100]: -O2 -mno-split-addresses */
-/* cflags[150,151]: -O2 -frename-registers -fno-builtin -mno-split-addresses */
+/* cflags[150,151]: -O2 -frename-registers -fno-builtin -mno-split-addresses */ /* -fno-builtin: constant string compares stay real strcmp calls */
 #include "common.h"
 #include "reboot_decls.h"
 

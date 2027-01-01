@@ -215,7 +215,34 @@ INCLUDE_RODATA("nonmatchings/netplay_server_utility_o2a", D_000043B8);
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/netplay_server_utility_o2a", func_00001B50);
+s32 func_00001B50(void) {
+    s32 ret = 0x80410B03;
+
+    D_000046A0.unk0 = -1;
+    sce_paf_private_memset(&D_00003E30, 0, 6);
+    sce_paf_private_memset(D_00003E38, 0, 0x80);
+    D_00003E2C = 0;
+    D_00004600 = 0;
+    D_00004310 = 0;
+    D_00004314 = 0;
+    void (*handler)(s32, s32) = func_00002060;
+    const char *fmt = "failed init server (ret=0x%x)\n";
+    sce_paf_private_memset(&D_000046A0, 0, 0x10);
+    D_00003EB8 = 0;
+    if (sceWlanGetSwitchState() == 0) {
+        goto out;
+    }
+    ret = sceNetAdhocctlAddInternalHandler(handler, 0);
+    if (ret < 0) {
+        goto out;
+    }
+    ret = sceNetAdhocDownloadInitServer(0x2000);
+    if (ret != 0) {
+        sce_paf_private_printf(fmt, ret);
+    }
+out:
+    return ret;
+}
 
 s32 func_000021D4(s32 arg0, s32 arg1) {
     s32 ret;

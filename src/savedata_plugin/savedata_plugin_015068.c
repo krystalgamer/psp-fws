@@ -1,5 +1,6 @@
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
+/* compiler[152]: 1.5.1 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "likely.h"
@@ -19,7 +20,16 @@ s32 func_00015068(const char *path) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_plugin_015068", func_00015068);
+extern "C" s32 func_00015068(const char *path) {
+    u8 stat[0x58];
+    s32 ret;
+
+    ret = sceIoGetstat(path, stat);
+    if (ret < 0) {
+        return ret;
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 201

@@ -249,6 +249,7 @@ class Module:
 
     def _cpp_views(self):
         """Preprocessed text of every source file for every other version sharing it."""
+        import fwmodel as FM
         from concurrent.futures import ThreadPoolExecutor
         me = FB.fwnum(self.ver)
         jobs = [(f, v) for f in self.files if f.exists() for v in self.fwvers if v != me]
@@ -258,7 +259,7 @@ class Module:
             r = subprocess.run(["cpp", "-P", "-nostdinc", f"-I{ROOT / 'include'}", f"-I{self.srcdir}",
                                 f"-I{ROOT / 'src'}", f"-DFW_VERSION={v}", str(f)], capture_output=True, text=True)
             return fv, r.stdout + r.stderr
-        with ThreadPoolExecutor(int(os.environ.get("AD_CPP_JOBS", "6"))) as ex:
+        with ThreadPoolExecutor(int(os.environ.get("AD_CPP_JOBS", FM.jobs(6)))) as ex:
             return dict(ex.map(one, jobs))
 
     def snapshot_others(self):

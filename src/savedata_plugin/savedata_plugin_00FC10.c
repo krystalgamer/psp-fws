@@ -1011,9 +1011,29 @@ struct Param10C74 {
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000EB50);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000E6A0);
+#endif
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000E8B8);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+// savedata_auto_dialog 103 savedata_auto_dialog_00C6BC func_0000DA54
+extern "C" void func_0000E6A0(paf::View *view, paf::PhWidget *widget, s32 idx) {
+    widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
+    widget->SetTexture(view->GetTexture((const char *) &D_000210EC), idx << 16);
+    widget->SetTexture(view->GetTexture((const char *) &D_000210FC), (idx << 16) | 7);
+    widget->SetTexture(view->GetTexture((const char *) &D_00021110), (idx << 16) | 0xE);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+// savedata_auto_dialog 103 savedata_auto_dialog_00C6BC func_0000DA54
+extern "C" void func_0000E8B8(paf::View *view, paf::PhWidget *widget, s32 idx) {
+    widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
+    widget->SetTexture(view->GetTexture((const char *) &D_00021124), idx << 16);
+    widget->SetTexture(view->GetTexture((const char *) &D_00021138), (idx << 16) | 7);
+    widget->SetTexture(view->GetTexture((const char *) &D_0002114C), (idx << 16) | 0xE);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000EAD0);
 #endif

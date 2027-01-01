@@ -432,7 +432,7 @@ public:
 #if FW_VERSION < 150
 extern "C" s32 func_0000EAF0(SysconfPageMgr *mgr, s32 index, s32 flags);
 #elif FW_VERSION < 201
-extern "C" s32 func_0000EAF0(s32, s32, s32, s32);
+extern "C" s32 func_0000EAF0(SysconfPageMgr *mgr, s32 index, s32 flags, s32 focus);
 #endif
 /* func_0000DFD8 for the callers that leave the time in $f12 as it is */
 #endif
@@ -1027,6 +1027,11 @@ extern paf::PhWidget *g_sysconfWidget16678;
 extern u16 D_00015250[0x40];
 extern SysconfOskData D_000152D0;
 extern SceUtilityOskParams D_00015304;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern u16 D_0001667C[0x40];
+extern SysconfOskData D_000166FC;
+extern SceUtilityOskParams D_00016730;
+#endif
 extern s32 D_00015344;
 #ifdef __cplusplus
 extern SysconfStrTable D_00015348;

@@ -77,6 +77,25 @@ def splice(text, name, keep, body, fv):
     return "".join(out)
 
 
+def emitted_ok(f, old, new, name, body, fv, got):
+    """Safety check of a re-emitted file: every version keeps its other code, line for line (GOT: versions
+    whose INCLUDE_ASM line became the C)."""
+    a, b = FM.active(old, fv), FM.active(new, fv)
+    inc = re.compile(r'INCLUDE_ASM\("[^"]+", ' + re.escape(name) + r'\);$')
+    c = FM.active(body, fv)
+    for v in fv:
+        if v in got:
+            n = len(c[v])
+            k = next((i for i in range(len(b[v])) if b[v][i:i + n] == c[v]), None)
+            ok = k is not None and b[v][:k] + b[v][k + n:] == [x for x in a[v] if not inc.match(x)]
+        else:
+            ok = a[v] == b[v]
+        if not ok:
+            print(f"{f.name}: re-emitting the file for {name} would change other code of {v}; not written")
+            return False
+    return True
+
+
 def build(v, mod):
     r = subprocess.run(["make", f"VERSION={v}", f"MODULE={mod}"], cwd=ROOT, capture_output=True, text=True)
     return ": OK" in r.stdout + r.stderr, r.stdout + r.stderr
@@ -99,7 +118,7 @@ def main():
         # the shared source must build in every version before anything is inserted
         from concurrent.futures import ThreadPoolExecutor
         vs = sharing_versions(a.ver, a.module) if os.environ.get("HAND_ONLY_VER") != "1" else [a.ver]
-        with ThreadPoolExecutor(int(os.environ.get("HAND_JOBS", "4"))) as ex:
+        with ThreadPoolExecutor(int(os.environ.get("HAND_JOBS", FM.jobs()))) as ex:
             res = dict(zip(vs, ex.map(lambda v: build(v, a.module), vs)))
 
         def first_err(out):
@@ -317,12 +336,17 @@ def one(a, cfile, decls, keep_proto=False, exclude=frozenset()):
         for i in reversed(ks):
             ents.insert(i, FM.Entry(ents[i].vers, "cfunc", name, FM.simplify_fw(body, ents[i].vers)))
             ents[i + 1].vers = frozenset()
-        f.write_text(FM.emit(ents, fv))
+        new = FM.emit(ents, fv)
+        if not emitted_ok(f, orig[f], new, name, body, fv, cand):
+            for p, t in orig.items():
+                p.write_text(t)
+            return None
+        f.write_text(new)
     keep, drop, fails = [], [], {}
     # versions build into their own tmp/build/<v>: build them in parallel
     from concurrent.futures import ThreadPoolExecutor
     allv = [(n, v) for n in sorted(cand) for v in byfw[n]]
-    with ThreadPoolExecutor(int(os.environ.get("HAND_JOBS", "4"))) as ex:
+    with ThreadPoolExecutor(int(os.environ.get("HAND_JOBS", FM.jobs()))) as ex:
         res = dict(zip(allv, ex.map(lambda nv: (False, "excluded (shared regress)") if nv[1] in exclude
                                     else build(nv[1], a.module), allv)))
     for n in sorted(cand):

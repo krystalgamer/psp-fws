@@ -104,7 +104,20 @@ void func_00009324(paf::PhWidget *w)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_00009324);
+void func_00009324(paf::PhWidget *w)
+{
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
+    s32 ch;
+    s32 i;
+
+    l->vfunc6C(0x30, 0);
+    func_00019130(1, &ch);
+    for (i = 0; i < 4; i++) {
+        if (ch == D_0001D9C4[i]) {
+            l->SetSelected(i);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -172,7 +185,22 @@ void func_000093E8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_00006170);
+extern "C" void func_00006170(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    s32 index = e->unkC;
+    s32 a = (index << 16) | 0xC8;
+    const wchar_t *fmt = (const wchar_t *) func_0000D230("msgnetconf_ch", -1);
+    if (index != 0) {
+        u16 num[8];
+
+        func_0000E2A8(D_0001D9C4[index], num, 6);
+        VWStr text = paf::FormatString(fmt, (const wchar_t *) num, 0, 0, 0, 0, 0, 0, 0, 0);
+        w->vfuncB0(&text, a);
+    } else {
+        VWStr text((const u16 *) func_0000D230("msgshare_auto", -1));
+        w->vfuncB0(&text, a);
+    }
+}
 #endif
 
 #if FW_VERSION < 150
@@ -322,9 +350,9 @@ void func_000097B8(NetconfPage *page)
 #endif
 
 #if FW_VERSION == 102
-extern "C" void func_0000621C(void);
+extern "C" void func_0000621C(s32 back);
 
-extern "C" void func_00008EDC(void);
+extern "C" void func_00008EDC(s32 back);
 
 extern const char D_000121E8[]; /* "snd_system_ok" */
 
@@ -337,7 +365,7 @@ void func_000097B8(NetconfPage *page)
         VWStrLocal msg;
 
         msg.str.Assign(title);
-        sceVshCommonGui_1A6F3382(root, &msg.str, 0, func_0000621C, 4, 1, 0);
+        sceVshCommonGui_1A6F3382(root, &msg.str, 0, (void (*)(void)) func_0000621C, 4, 1, 0);
     }
     func_0000D284(D_000121E8);
     func_00002C90(3);
@@ -394,7 +422,26 @@ void func_000062DC(s32 back)
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_0000621C);
+extern const char D_00012230[]; /* "snd_cancel" */
+
+extern "C" void func_0000621C(s32 back)
+{
+    if (back == 0) {
+        func_0000D284(D_0001216C);
+        func_00005C24(0);
+        func_00002C90(0);
+        func_00005BBC();
+        func_00001C4C(1);
+        func_0000D92C(NETCONF_FADE_MS);
+    } else {
+        if (back == 1) {
+            func_0000D284(D_0001216C);
+        } else {
+            func_0000D284(D_00012230);
+        }
+        func_0000DDA8(vec4(0.0f, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
+    }
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)

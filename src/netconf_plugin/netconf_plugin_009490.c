@@ -50,7 +50,24 @@ void func_00009490(s32 job, NetconfJobResult *res, s32 arg, s32 err)
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/netconf_plugin_009490", func_00009490);
+extern "C" s32 func_0000434C(s32 v);
+
+void func_00009490(s32 job, NetconfJobResult *res, s32 arg, s32 err)
+{
+    vsh::BusyIcon_Dec();
+    func_000004B4();
+    if (err == 0) {
+        func_0000434C(res->unk4);
+        if (func_0000941C()) {
+            ((void (*)(s32))func_0000C0F0)(res->unk4);
+            func_0000DBB0("page_saved_apnet", NETCONF_FADE_MS);
+        } else {
+            func_0000D9FC(NETCONF_FADE_MS);
+        }
+    } else {
+        func_00008860("msgshare_error_internal", 0x80110404, res->unk8, 0);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -140,10 +157,6 @@ void func_00009550(paf::PhWidget *w, paf::PhEvent *e, void *arg)
         func_0000D9FC(NETCONF_FADE_MS);
     }
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/netconf_plugin_009490", D_00012E78);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

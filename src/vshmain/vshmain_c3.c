@@ -1188,8 +1188,23 @@ void func_0000FE40(paf::PhWidget *w) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if (FW_VERSION >= 102 && FW_VERSION < 201) && !(FW_VERSION >= 150 && FW_VERSION < 201)
 INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000FE40);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* fade out the error panel and set the back button again */
+extern "C" void func_0000FE40(paf::PhWidget *w) {
+    func_0001228C(D_0003089C, 1);
+    if ((u8) w->KillTimerCB(0x7A)) {
+        func_0001228C(D_0003089C, 0);
+    }
+    float time = 200.0f;
+    w->SetAnim(0x1000003, time, 0.0f, 4, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    w->SetTimeout(0x7A, time, func_0000FEF8, 0);
+    vsh::ShowButtonNavigation_Back(false);
+    vsh::SetButtonNavigationString_Back((const wchar_t *) D_0001A9D4.buf);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1217,7 +1232,7 @@ void func_0000FEF8(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) {
     }
     D_0001A9C0->PageClose(D_0002AC20);
     func_00014D54_v150((paf::PhWidget *) D_0001A9C0->PageRoot(D_000186C8), 0, 0);
-    func_0001228C((s32) D_0003089C, 0);
+    func_0001228C(D_0003089C, 0);
 }
 #endif
 

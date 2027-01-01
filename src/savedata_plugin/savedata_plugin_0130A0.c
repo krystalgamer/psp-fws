@@ -149,8 +149,17 @@ Class_00022B58::~Class_00022B58() {
     func_00013604((SuArrM *)((s32) ((u8 *) this + 0x20)));
 }
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00012210);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00012210(Class_00022B58 *arg0, s32 arg1, const char *page) {
+    func_00018C8C((s32 *) arg0, arg1);
+    if (page != NULL) {
+        func_00018DC4(arg0, page);
+    }
+}
 #endif
 
 #if FW_VERSION >= 282

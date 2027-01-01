@@ -358,6 +358,7 @@ s32 sceImposeEnd(void);
 s32 sceImposeGetSpecialButtonMode(void);
 s32 sceImposeGetStatus(void);
 s32 sceImposeReadSpecialButton(void);
+s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
 s32 sceImposeSetHomePopup(s32 arg0);
 s32 sceImposeSetStatus(s32 status);
 s32 sceImposeSetUMDPopup(s32 arg0);
