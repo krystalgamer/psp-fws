@@ -3689,7 +3689,7 @@ void func_00036BB4(struct Unk_func_00036BB4_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_00036BD4(MsvReadMode *arg0, MsvReadTrack *arg1, long *out) {
     u32 info[12];
     u32 delta;
@@ -3697,6 +3697,7 @@ extern "C" s32 func_00036BD4(MsvReadMode *arg0, MsvReadTrack *arg1, long *out) {
     u32 flag;
     u32 out3c;
     u32 ts;
+    s32 ret;
     *out = 0;
     sample = arg1->cur.sample;
     u32 cur_ts = arg1->cur.time;
@@ -3704,7 +3705,7 @@ extern "C" s32 func_00036BD4(MsvReadMode *arg0, MsvReadTrack *arg1, long *out) {
         return 0;
     }
     while (sample < arg1->cur.sample + 5 && sample <= arg1->last) {
-        s32 ret = func_00036EF0((s32)arg1->table, sample, 0, info);
+        ret = func_00036EF0((s32)arg1->table, sample, 0, info);
         if (ret != 0) {
             return ret;
         }
@@ -3715,7 +3716,7 @@ extern "C" s32 func_00036BD4(MsvReadMode *arg0, MsvReadTrack *arg1, long *out) {
         *out = 1;
         return 0;
     }
-    s32 ret = func_000361F4(arg0->speed, arg1->timescale, &delta);
+    ret = func_000361F4(arg0->speed, arg1->timescale, &delta);
     if (ret != 0) {
         return ret;
     }
@@ -3759,7 +3760,7 @@ extern "C" s32 func_00036BD4(MsvReadMode *arg0, MsvReadTrack *arg1, long *out) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00036BD4);
 #endif
 

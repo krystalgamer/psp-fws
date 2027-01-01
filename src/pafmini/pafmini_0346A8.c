@@ -1539,7 +1539,81 @@ void PhSRender_5558C::Setup() {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 200
+void PhSRender_5558C::Setup() {
+    s32 filter = (s32) flags >> 16;
+    u32 a = filter & 0xFFFF;
+    if (a == 0x111) {
+        sceGuTexFilter(7, 1);
+    } else {
+        s32 minFilter = 0;
+        s32 magFilter = 0;
+        if (filter & 1) {
+            magFilter = 1;
+        }
+        if (filter & 0x10) {
+            if (filter & 0x100) {
+                minFilter = 7;
+            } else if (filter & 0x200) {
+                minFilter = 1;
+            } else {
+                minFilter = 5;
+            }
+        } else {
+            if (filter & 0x100) {
+                minFilter = 6;
+            } else if (!(filter & 0x200)) {
+                minFilter = 4;
+            }
+        }
+        sceGuTexFilter(minFilter, magFilter);
+    }
+    u32 f = flags;
+    a = f & 0xFF;
+    a >>= 4;
+    a ^= 1;
+    a &= 1;
+    sceGuTexFunc(f & 1, a);
+    a = blendMode;
+    switch (a) {
+    case 2:
+        sceGuBlendFunc(0, 2, 10, 0, -1);
+        break;
+    case 3:
+        sceGuBlendFunc(2, 2, 10, 0, -1);
+        break;
+    case 7:
+        sceGuBlendFunc(0, 10, 0, 0, 0);
+        break;
+    case 9:
+        sceGuBlendFunc(2, 1, 10, 0, -1);
+        break;
+    case 0:
+    case 1:
+    case 4:
+    case 5:
+    case 6:
+    case 8:
+    default:
+        sceGuBlendFunc(0, 2, 3, 0, 0);
+        break;
+    }
+    s32 g = (s32)flags >> 8;
+    if (g & 1) {
+        if (g & 0x40) {
+            sceGuTexWrap(1, 1);
+        } else if (g & 0x10) {
+            sceGuTexWrap(1, 0);
+        } else if (g & 0x20) {
+            sceGuTexWrap(0, 1);
+        }
+    } else {
+        sceGuTexWrap(0, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", func_0005558C);
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -6613,7 +6687,44 @@ struct TimerIter_150 {
 } __attribute__((aligned(16)));
 #endif
 
+#if FW_VERSION < 200
+extern "C" void ***func_00044880(void ***, void *, void **);
+extern "C" void func_0005D8F8(s32);
+
+int paf::PhHandler::KillTimerCB(int id) {
+    if ((unk10 >> 16) & 1) {
+        return 0;
+    }
+    if (id == 0x1000007) {
+        id = 0x1000006;
+    }
+    PhTimerList *list = &this->timers;
+    PhTimerNode *head = list->head;
+    TimerIter_150 it(head);
+    while (!(it++ == TimerIter_150(head->prev))) {
+        if (id == it.p->id) {
+            bool isCurrent = it.p == this->curTimer;
+            if (isCurrent) {
+                TimerIter_150 next;
+                TimerIter_150 pos(it);
+                ((void (*)(TimerIter_150 *, PhTimerList *, TimerIter_150 *)) func_00044880)(&next, list, &pos);
+                this->curTimer = next.p;
+            } else {
+                TimerIter_150 next;
+                TimerIter_150 pos(it);
+                ((void (*)(TimerIter_150 *, PhTimerList *, TimerIter_150 *)) func_00044880)(&next, list, &pos);
+            }
+            if (list->count == 0) {
+                ((void (*)(PhHandler *)) func_0005D8F8)(this);
+            }
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf9PhHandler11KillTimerCBEi);
+#endif
 
 #if FW_VERSION < 200
 s32 paf::PhHandler::IsTimerCB(s32 id) {

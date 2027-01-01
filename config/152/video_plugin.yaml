@@ -56,6 +56,7 @@ segments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, video_plugin]
       - [0x6880, c, video_plugin_005814]
+      - [0xBB08, c, video_plugin_0000A3EC]
       - [0xBB40, c, video_plugin_0000A424]
       - [0xD978, c, video_plugin_0000C2B8]
       - [0x15890, c, video_plugin_100_138B4]

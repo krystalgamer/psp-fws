@@ -5953,7 +5953,95 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_000424C0);
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_000424CC);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_000424E4);
+#endif
 
+#if FW_VERSION < 201
+struct BtnDesc11F1C {
+    const char *tex;
+    const char *label;
+    const char *focusTex;
+};
+
+struct BtnTbl11F1C {
+    BtnDesc11F1C d[19];
+};
+
+struct VAlloc11F1C {
+    ~VAlloc11F1C() {}
+};
+
+struct WStr11F1C {
+    VWStr str;
+    s32 cap;
+    WStr11F1C(const u16 *t, const VAlloc11F1C &a = VAlloc11F1C()) {
+        str.buf = (u16 *)&PRX_ZERO;
+        str.len = 0;
+        ((WStr11F1C &(*)(WStr11F1C *, const u16 *))func_0000BDFC)(this, t);
+    }
+};
+
+struct TbWid11F1C : public paf::PhWidget {
+    void SetTex(const paf::SurfaceRCPtr<paf::Surface> &t, s32 idx) {
+        ((void (*)(TbWid11F1C *, const paf::SurfaceRCPtr<paf::Surface> &, s32))(*(void ***)this)[0xA8 / 4])(this, t, idx);
+    }
+    void SetText(const WStr11F1C &s, s32 idx) {
+        ((void (*)(TbWid11F1C *, const WStr11F1C &, s32))(*(void ***)this)[0xB0 / 4])(this, s, idx);
+    }
+};
+
+struct Evt123E4;
+struct Evt126E4;
+struct Ev12A00;
+struct Obj12A00;
+extern "C" {
+void func_00032710(void *, void *, s32);
+void func_000126E4(void *, Evt126E4 *);
+void func_000128B0(s32, s32);
+void func_000123E4(void *, Evt123E4 *);
+void func_00012A00(void *, Ev12A00 *, Obj12A00 *);
+void func_0000015C(void *, s32);
+}
+
+struct Toolbar11F1C {
+    u8 pad[0x520];
+    Toolbar11F1C(void *parent, s32 arg) {
+        ((void (*)(Toolbar11F1C *, void *, s32))func_00032710)(this, parent, arg);
+    }
+};
+
+struct Obj11F1C {
+    u8 pad0[4];
+    paf::View *view4;
+    u8 pad8[0xC];
+    paf::PhWidget *m14;
+    u8 pad18[8];
+    TbWid11F1C *m20;
+    void *m24;
+    s32 m28;
+    s32 m2C;
+    u8 pad30[4];
+    u8 b34;
+    u8 b35;
+    u8 b36;
+    u8 pad37;
+    s32 m38;
+    void Method_11F1C();
+};
+
+extern "C" {
+extern const BtnTbl11F1C D_000424E4;
+extern const f32 D_000426C4;
+extern const f32 D_000426C8;
+extern const f32 D_000426CC;
+void func_00033114(void *);
+void func_00033178(void *);
+s32 sce_paf_private_sprintf(char *, const char *, ...);
+}
+
+typedef void (*PhCb11F1C)(paf::PhWidget *, paf::PhEvent *, void *);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00011F1C);
 #endif
 
@@ -6053,92 +6141,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_000424C0);
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_000424CC);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_000424E4);
-#endif
-
-#if FW_VERSION < 201
-struct BtnDesc11F1C {
-    const char *tex;
-    const char *label;
-    const char *focusTex;
-};
-
-struct BtnTbl11F1C {
-    BtnDesc11F1C d[19];
-};
-
-struct VAlloc11F1C {
-    ~VAlloc11F1C() {}
-};
-
-struct WStr11F1C {
-    VWStr str;
-    s32 cap;
-    WStr11F1C(const u16 *t, const VAlloc11F1C &a = VAlloc11F1C()) {
-        str.buf = (u16 *)&PRX_ZERO;
-        str.len = 0;
-        ((WStr11F1C &(*)(WStr11F1C *, const u16 *))func_0000BDFC)(this, t);
-    }
-};
-
-struct TbWid11F1C : public paf::PhWidget {
-    void SetTex(const paf::SurfaceRCPtr<paf::Surface> &t, s32 idx) {
-        ((void (*)(TbWid11F1C *, const paf::SurfaceRCPtr<paf::Surface> &, s32))(*(void ***)this)[0xA8 / 4])(this, t, idx);
-    }
-    void SetText(const WStr11F1C &s, s32 idx) {
-        ((void (*)(TbWid11F1C *, const WStr11F1C &, s32))(*(void ***)this)[0xB0 / 4])(this, s, idx);
-    }
-};
-
-struct Evt123E4;
-struct Evt126E4;
-struct Ev12A00;
-struct Obj12A00;
-extern "C" {
-void func_00032710(void *, void *, s32);
-void func_000126E4(void *, Evt126E4 *);
-void func_000128B0(s32, s32);
-void func_000123E4(void *, Evt123E4 *);
-void func_00012A00(void *, Ev12A00 *, Obj12A00 *);
-void func_0000015C(void *, s32);
-}
-
-struct Toolbar11F1C {
-    u8 pad[0x520];
-    Toolbar11F1C(void *parent, s32 arg) {
-        ((void (*)(Toolbar11F1C *, void *, s32))func_00032710)(this, parent, arg);
-    }
-};
-
-struct Obj11F1C {
-    u8 pad0[4];
-    paf::View *view4;
-    u8 pad8[0xC];
-    paf::PhWidget *m14;
-    u8 pad18[8];
-    TbWid11F1C *m20;
-    void *m24;
-    s32 m28;
-    s32 m2C;
-    u8 pad30[4];
-    u8 b34;
-    u8 b35;
-    u8 b36;
-    u8 pad37;
-    s32 m38;
-    void Method_11F1C();
-};
-
-extern "C" {
-extern const BtnTbl11F1C D_000424E4;
-extern const f32 D_000426C4;
-extern const f32 D_000426C8;
-extern const f32 D_000426CC;
-void func_00033114(void *);
-void func_00033178(void *);
-s32 sce_paf_private_sprintf(char *, const char *, ...);
-}
-
-typedef void (*PhCb11F1C)(paf::PhWidget *, paf::PhEvent *, void *);
 #endif
 
 #if FW_VERSION == 100

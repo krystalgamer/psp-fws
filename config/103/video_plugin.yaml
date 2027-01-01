@@ -56,6 +56,7 @@ segments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, video_plugin]
       - [0x672C, c, video_plugin_005814]
+      - [0xB9D8, c, video_plugin_0000A3EC]
       - [0xBA10, c, video_plugin_0000A424]
       - [0xD7F8, c, video_plugin_0000C2B8]
       - [0x15394, c, video_plugin_100_138B4]
@@ -106,7 +107,7 @@ segments:
       - [0x46208, .rodata, video_plugin_000214F0]
       - [0x46930, .rodata, video_plugin_0002753C]
       - [0x469C8, .rodata, video_plugin_00028A14]
-      - [0x46A28, .rodata, video_plugin_000290C4]
+      - [0x46A20, .rodata, video_plugin_000290C4]
       - [0x46D90, .rodata, video_plugin_0002B164]
       - [0x46DB8, .rodata, video_plugin_0002B524]
       - [0x47290, .rodata, video_plugin_0002DA5C]
