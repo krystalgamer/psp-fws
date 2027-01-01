@@ -43,7 +43,6 @@ func_0001D944 = _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_;
 _ZN3paf12SurfaceRCPtrINS_7SurfaceEE6AddRefEv = func_00013BE8;
 func_000135B0 = _ZN12Str_00003E3C6AppendEPKcj;
 func_0001392C = _ZN12Str_00003E3C6AppendEjc;
-_ZN14Unk_D_0003089CD1Ev = func_00015394;
 func_00006654 = func_00007EC4;
 func_000081A8 = func_000065EC;
 D_0001A9D0 = D_00020E8C;
@@ -98,4 +97,7 @@ func_0000F448 = func_00011A58;
 func_0000F3AC = func_000119BC;
 D_0001AA38 = D_00020F54;
 D_0001A740 = D_000207DC;
-_ZN14Unk_D_0003089CC1EPN3paf4ViewEPNS0_7PhXmBarE = func_0000B9D4;
+_ZN3vsh11ContentInfoD1Ev = sceVshCommonGui_57F57F40;
+/* "tex_playing" and "tex_playing_shadow", literals of the C constructor that the assembly of func_0000FF5C also uses */
+D_0002A558 = 0x0001DED8;
+D_0002A564 = 0x0001DEE4;

@@ -1,6 +1,7 @@
 /* lang: c++ */
+/* cst: unmerged */
 /* compiler[151,152]: 1.5.1 */
-/* cflags: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "vshmain_decls.h"
