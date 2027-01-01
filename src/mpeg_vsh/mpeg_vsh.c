@@ -2884,19 +2884,19 @@ s32 func_00004D20(MvRingBuf *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 void func_00005250(AuNode *node);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 extern const u8 D_00007C04[];
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 extern s32 sceMpegBasePESpacketCopy(AuNode *nodes);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 typedef struct PesNode {
     s32 addr;
     s32 unk4;
@@ -2940,7 +2940,7 @@ s32 func_000057A4(SceMpeg *mp, u8 *src, s32 size, SceMpegAu *au) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION == 152
+#if FW_VERSION >= 102 && FW_VERSION < 201
 s32 func_00004D2C(SceMpeg *mp, MpegStream *stream, u32 kind, SceMpegAu *au) {
     SceMpegAuInfo auInfo;
     s32 count;
@@ -3224,7 +3224,7 @@ finish:
 }
 #endif
 
-#if FW_VERSION == 150 || (FW_VERSION >= 201 && FW_VERSION < 260)
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/mpeg_vsh", func_00004D2C);
 #endif
 
@@ -3291,21 +3291,14 @@ end:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-typedef struct SceMpegPesLli {
-    u32 src;
-    u32 dst;
-    struct SceMpegPesLli *next;
-    u32 attr;
-} SceMpegPesLli;
-void sceKernelDcacheWritebackInvalidateRange(const void *addr, u32 size);
-
-void func_00005250(SceMpegPesLli *lli) {
+void func_00005250(AuNode *node) {
     s32 i;
+
     for (i = 0; i < 100; i++) {
-        sceKernelDcacheWritebackInvalidateRange((void *)lli->src, lli->attr & 0xFFF);
-        if (lli->next == NULL)
+        sceKernelDcacheWritebackInvalidateRange((void *)node->addr, node->size & 0xFFF);
+        if (node->next == NULL)
             break;
-        lli = lli->next;
+        node = node->next;
     }
 }
 #endif
