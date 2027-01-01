@@ -3,8 +3,8 @@
 /* cst[100,103,150,152]: unmerged */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
-/* paf::View::defaultSound is only declared in the library's own view of the class */
-#define PAF_INTERNAL 1
+/* this unit sets paf::View::defaultSound */
+#define PAF_VIEW_DEFAULT_SOUND 1
 #include "common.h"
 #include "photo_plugin_decls.h"
 
