@@ -4354,7 +4354,24 @@ void func_00007554(s32 arg0, VshMainObj *arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000961C);
+extern "C" void func_00010C90(Unk_D_0003089C *m);
+/* the bar's focus moved to another column or item */
+extern "C" void func_0000961C(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
+    func_00013080(0);
+    w->KillTimerCB(0x6F);
+    if (ev->unk14 == ev->unkC && ev->unk14 == 4 && ev->unk18 == 1) {
+        D_0003089C->unk150_88[4] = 0;
+    }
+    if (func_0000D5F4(D_0003089C) != 0) {
+        func_00010C90(D_0003089C);
+        D_0003089C->xmbar->CloseOff(ev->unk14, ev->unk18, 80.0f, 0.0f);
+    }
+    /* `while`, not `if`: the loop is left after one pass; an `if` loads D_0003089C's address twice */
+    while (D_0003089C->unk54 != 0 && func_00015B4C(D_0003089C) != 0 && D_0003089C->unkB8->unk58() != 0) {
+        w->SetTimeout(0x6F, 1000.0f, func_00009D4C, 0);
+        break;
+    }
+}
 
 s32 func_000120FC(s32 mode) {
     s32 view = 0;
@@ -4397,7 +4414,103 @@ s32 func_000120FC(s32 mode) {
     return view;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00009810);
+extern "C" void func_0000D908(Unk_D_0003089C *);
+extern "C" void func_0000EB60(Unk_D_0003089C *);
+extern "C" void func_0000DE90(Unk_D_0003089C *);
+extern "C" void func_0000FA78(Unk_D_0003089C *m, s32 err, s32);
+/* media events of the disc drive (0x400) and the memory stick (0x401): old and new content type */
+extern "C" void func_00009810(paf::PhEvent *ev) {
+    if (D_0003089C->unk150_9C) {
+        return;
+    }
+    if (*(u16 *) &ev->type == 0x400) {
+        if (ev->unkC == ev->unk10) {
+            return;
+        }
+        switch (ev->unkC) {
+        case 0:
+            if (!(D_0003089C->unk24 & 1)) {
+                if (sceUmdCheckMedium() <= 0) {
+                    D_0003089C->unk150_70 = true;
+                    D_0003089C->unk24 |= 0x20;
+                    D_0003089C->unk2C |= 1;
+                    func_0000D908(D_0003089C);
+                    D_0003089C->unk150_9D = false;
+                } else if (D_0003089C->unk150_9D) {
+                    D_0003089C->unk150_9D = false;
+                } else {
+                    func_0000D908(D_0003089C);
+                    D_0003089C->unk150_9D = true;
+                }
+                func_00013080(1);
+                func_0000DE90(D_0003089C);
+            }
+            break;
+        case 1:
+            break;
+        case 2:
+        case 4:
+            func_0000FA78(D_0003089C, 4, 0);
+            break;
+        case 3:
+        case 5:
+        case 6:
+        case 7:
+        default: {
+            Unk_D_0003089C *m = D_0003089C;
+            /* a loop that runs once: only this form keeps the second load of D_0003089C below */
+            for (s32 i = 0; i < 1; i++) {
+                if (!(m->unk24 & 1)) {
+                    m->unk24 |= 0x10;
+                }
+            }
+            m->unk2C |= 0x100;
+            m->disc.unk102_8 = ev->unkC;
+            D_0003089C->unk44 = D_0003089C->unkB8->unk60();
+            func_00007CDC(1);
+            break;
+        }
+        case 8:
+            func_0000FA78(D_0003089C, 6, 0);
+            break;
+        }
+        D_0003089C->unk24 |= 0x100;
+        D_0003089C->unk24 &= ~1;
+    } else if (*(u16 *) &ev->type == 0x401) {
+        if (ev->unkC == ev->unk10) {
+            return;
+        }
+        switch (ev->unkC) {
+        case 0:
+            func_00013080(2);
+            func_00013080(3);
+            if (IsMsInserted() > 0) {
+                D_0003089C->unk150_71 = true;
+                if (D_0003089C->unk150_9D) {
+                    D_0003089C->unk150_9D = false;
+                } else {
+                    func_0000D908(D_0003089C);
+                    D_0003089C->unk150_9D = true;
+                }
+            } else {
+                D_0003089C->unk150_71 = false;
+                D_0003089C->unk2C |= 2;
+                func_0000D908(D_0003089C);
+                D_0003089C->unk150_9D = false;
+            }
+            func_0000EB60(D_0003089C);
+            break;
+        case 1:
+            break;
+        case 2:
+            func_00007CDC(2);
+            break;
+        case 3:
+            func_0000FA78(D_0003089C, 0xC, 0);
+            break;
+        }
+    }
+}
 
 #endif
 
@@ -4974,7 +5087,24 @@ void func_00007554(s32 arg0, VshMainObj *arg1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000961C);
+extern "C" void func_00010C90(Unk_D_0003089C *m);
+/* the bar's focus moved to another column or item */
+extern "C" void func_0000961C(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
+    func_00013080(0);
+    w->KillTimerCB(0x6F);
+    if (ev->unk14 == ev->unkC && ev->unk14 == 4 && ev->unk18 == 1) {
+        D_0003089C->unk150_88[4] = 0;
+    }
+    if (func_0000D5F4(D_0003089C) != 0) {
+        func_00010C90(D_0003089C);
+        D_0003089C->xmbar->CloseOff(ev->unk14, ev->unk18, 80.0f, 0.0f);
+    }
+    /* `while`, not `if`: the loop is left after one pass; an `if` loads D_0003089C's address twice */
+    while (D_0003089C->unk54 != 0 && func_00015B4C(D_0003089C) != 0 && D_0003089C->unkB8->unk58() != 0) {
+        w->SetTimeout(0x6F, 1000.0f, func_00009D4C, 0);
+        break;
+    }
+}
 
 s32 func_000120FC(s32 mode) {
     s32 view = 0;
@@ -5017,7 +5147,103 @@ s32 func_000120FC(s32 mode) {
     return view;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00009810);
+extern "C" void func_0000D908(Unk_D_0003089C *);
+extern "C" void func_0000EB60(Unk_D_0003089C *);
+extern "C" void func_0000DE90(Unk_D_0003089C *);
+extern "C" void func_0000FA78(Unk_D_0003089C *m, s32 err, s32);
+/* media events of the disc drive (0x400) and the memory stick (0x401): old and new content type */
+extern "C" void func_00009810(paf::PhEvent *ev) {
+    if (D_0003089C->unk150_9C) {
+        return;
+    }
+    if (*(u16 *) &ev->type == 0x400) {
+        if (ev->unkC == ev->unk10) {
+            return;
+        }
+        switch (ev->unkC) {
+        case 0:
+            if (!(D_0003089C->unk24 & 1)) {
+                if (sceUmdCheckMedium() <= 0) {
+                    D_0003089C->unk150_70 = true;
+                    D_0003089C->unk24 |= 0x20;
+                    D_0003089C->unk2C |= 1;
+                    func_0000D908(D_0003089C);
+                    D_0003089C->unk150_9D = false;
+                } else if (D_0003089C->unk150_9D) {
+                    D_0003089C->unk150_9D = false;
+                } else {
+                    func_0000D908(D_0003089C);
+                    D_0003089C->unk150_9D = true;
+                }
+                func_00013080(1);
+                func_0000DE90(D_0003089C);
+            }
+            break;
+        case 1:
+            break;
+        case 2:
+        case 4:
+            func_0000FA78(D_0003089C, 4, 0);
+            break;
+        case 3:
+        case 5:
+        case 6:
+        case 7:
+        default: {
+            Unk_D_0003089C *m = D_0003089C;
+            /* a loop that runs once: only this form keeps the second load of D_0003089C below */
+            for (s32 i = 0; i < 1; i++) {
+                if (!(m->unk24 & 1)) {
+                    m->unk24 |= 0x10;
+                }
+            }
+            m->unk2C |= 0x100;
+            m->disc.unk102_8 = ev->unkC;
+            D_0003089C->unk44 = D_0003089C->unkB8->unk60();
+            func_00007CDC(1);
+            break;
+        }
+        case 8:
+            func_0000FA78(D_0003089C, 6, 0);
+            break;
+        }
+        D_0003089C->unk24 |= 0x100;
+        D_0003089C->unk24 &= ~1;
+    } else if (*(u16 *) &ev->type == 0x401) {
+        if (ev->unkC == ev->unk10) {
+            return;
+        }
+        switch (ev->unkC) {
+        case 0:
+            func_00013080(2);
+            func_00013080(3);
+            if (IsMsInserted() > 0) {
+                D_0003089C->unk150_71 = true;
+                if (D_0003089C->unk150_9D) {
+                    D_0003089C->unk150_9D = false;
+                } else {
+                    func_0000D908(D_0003089C);
+                    D_0003089C->unk150_9D = true;
+                }
+            } else {
+                D_0003089C->unk150_71 = false;
+                D_0003089C->unk2C |= 2;
+                func_0000D908(D_0003089C);
+                D_0003089C->unk150_9D = false;
+            }
+            func_0000EB60(D_0003089C);
+            break;
+        case 1:
+            break;
+        case 2:
+            func_00007CDC(2);
+            break;
+        case 3:
+            func_0000FA78(D_0003089C, 0xC, 0);
+            break;
+        }
+    }
+}
 
 #endif
 
