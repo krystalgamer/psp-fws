@@ -1349,7 +1349,7 @@ s32 scePowerGetBusClockFrequency(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 102
 static inline void _scePowerClearBatteryInfo(void) {
     if (g_Battery.batteryAvailabilityStatus != 0) {
         g_Battery.batteryAvailabilityStatus = 0;
@@ -1380,6 +1380,9 @@ s32 _scePowerBatteryThread(SceSize args, void *argp) {
     s32 volt;
     u32 waitMask = 0x40000300;
     s32 ret;
+#if FW_VERSION >= 102
+    s32 isAcSupplied;
+#endif
 
     g_Battery.isBatteryPollingSuspended = 0;
     g_Battery.workerThreadNextOp = 0;
@@ -1402,6 +1405,7 @@ s32 _scePowerBatteryThread(SceSize args, void *argp) {
         if ((s32)bits < 0) {
             break;
         }
+#if FW_VERSION == 100
         if (bits & 0x100) {
             sceSysconForbidChargeBattery();
             sceKernelClearEventFlag(g_Battery.batteryEventFlagId, ~0x100U);
@@ -1410,6 +1414,17 @@ s32 _scePowerBatteryThread(SceSize args, void *argp) {
                 continue;
             }
         }
+#else
+        if (bits & 0x200) {
+            sceSysconPermitChargeBattery();
+            sceKernelClearEventFlag(g_Battery.batteryEventFlagId, ~0x200U);
+            sceKernelDelayThread(1500000);
+            if (!(bits & 0x40000000)) {
+                sceKernelDelayThread(1500000);
+                continue;
+            }
+        }
+#endif
         if (bits & 0x40000000) {
             sceKernelClearEventFlag(g_Battery.batteryEventFlagId, ~0x40000000U);
             waitMask = 0x60000100;
@@ -1426,16 +1441,26 @@ s32 _scePowerBatteryThread(SceSize args, void *argp) {
             timeout = 0;
             continue;
         }
+#if FW_VERSION == 100
         if (bits & 0x200) {
             sceSysconPermitChargeBattery();
             sceKernelClearEventFlag(g_Battery.batteryEventFlagId, ~0x200U);
             sceKernelDelayThread(1500000);
         }
+#else
+        if (bits & 0x100) {
+            sceSysconForbidChargeBattery();
+            sceKernelClearEventFlag(g_Battery.batteryEventFlagId, ~0x100U);
+        }
+#endif
 
         if (g_Battery.isBatteryPollingSuspended != 0) {
             continue;
         }
 
+#if FW_VERSION >= 102
+        isAcSupplied = sceSysconIsAcSupplied();
+#endif
         timeout = 5000000;
         if (g_Battery.batteryAvailabilityStatus == 0) {
             if ((u32)(g_Battery.workerThreadNextOp - 3) < 8) {
@@ -1467,8 +1492,17 @@ s32 _scePowerBatteryThread(SceSize args, void *argp) {
             } else {
                 g_Battery.batteryLifePercentage = pct;
             }
+#if FW_VERSION >= 102
+            /* the power supply was just plugged in: read its status again */
+            if (g_Battery.isAcSupplied == 0 && isAcSupplied == 1) {
+                g_Battery.workerThreadNextOp = 2;
+            }
+#endif
         }
 
+#if FW_VERSION >= 102
+        g_Battery.isAcSupplied = isAcSupplied;
+#endif
         switch (g_Battery.workerThreadNextOp) {
         case 0:
             if (g_Battery.innerTempStatus != 0) {
@@ -1582,8 +1616,6 @@ s32 _scePowerBatteryThread(SceSize args, void *argp) {
     }
     return 0;
 }
-#elif FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/power_freq", _scePowerBatteryThread);
 #endif
 
 #if FW_VERSION == 100
@@ -1853,7 +1885,7 @@ s32 _scePowerBatteryInit(void) {
     memset(&g_Battery, 0, sizeof(ScePowerBattery));
     name = "ScePowerBattery";
     g_Battery.innerTempStatus = -1;
-    g_Battery.unk20 = -1;
+    g_Battery.isAcSupplied = -1;
     g_Battery.batteryEventFlagId = sceKernelCreateEventFlag(name, 1, 0, NULL);
     thid = sceKernelCreateThread(name, (s32)&_scePowerBatteryThread, 0x40, 0x400, 1, NULL);
     g_Battery.workerThreadId = thid;
@@ -1957,7 +1989,7 @@ s32 _scePowerBatteryResume(void) {
     if (g_Battery.batteryForbidChargingNetCounter != 0) {
         flags |= 0x100;
     }
-    g_Battery.unk20 = -1;
+    g_Battery.isAcSupplied = -1;
     g_Battery.isBatteryPollingSuspended = 0;
     sceKernelClearEventFlag(g_Battery.batteryEventFlagId, ~0x200);
     sceKernelSetEventFlag(g_Battery.batteryEventFlagId, flags);
