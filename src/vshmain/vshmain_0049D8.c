@@ -2234,20 +2234,6 @@ struct RegEF3D {
 #endif
 };
 
-/* result of checking a PARAM.SFO */
-enum {
-    SFO_CHECK_OK,
-#if FW_VERSION >= 150
-    SFO_CHECK_NO_DISC,
-#endif
-    SFO_CHECK_ERROR,
-    SFO_CHECK_OLD_SYSTEM,
-    SFO_CHECK_NOT_BOOTABLE,
-    SFO_CHECK_PARENTAL,
-    SFO_CHECK_REGION,
-    SFO_CHECK_UPDATER_EQUAL,
-    SFO_CHECK_UPDATER_OLDER
-};
 #if FW_VERSION >= 150
 #define SFO_GET_INT func_000041C4
 #define SFO_FREE func_00003C94

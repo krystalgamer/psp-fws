@@ -1185,6 +1185,21 @@ typedef char chk_VmDiscInfo[(sizeof(VmDiscInfo) == 0x130) ? 1 : -1];
 #endif
 #endif
 
+/* result of checking a PARAM.SFO */
+enum {
+    SFO_CHECK_OK,
+#if FW_VERSION >= 150
+    SFO_CHECK_NO_DISC,
+#endif
+    SFO_CHECK_ERROR,
+    SFO_CHECK_OLD_SYSTEM,
+    SFO_CHECK_NOT_BOOTABLE,
+    SFO_CHECK_PARENTAL,
+    SFO_CHECK_REGION,
+    SFO_CHECK_UPDATER_EQUAL,
+    SFO_CHECK_UPDATER_OLDER
+};
+
 /* interface 1 of the plugin view D_0001A814 */
 typedef struct VmIface1A814 {
     void *unk0;

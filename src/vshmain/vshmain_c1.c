@@ -244,7 +244,53 @@ INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D650);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001D65C);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_000072A4);
+extern "C" void sceVshCommonUtil_7EEFA381(Str_0000F020 *text, s32 err);
+extern "C" void func_0000FDE0(void *a, Unk_D_0003089C *m);
+/* open the error dialog of a start that failed. kind 0: region check, 1: PARAM.SFO check, 2: load error */
+extern "C" void func_000072A4(s32 kind, s32 code) {
+    D_0003089C->unk55 = 1;
+    Str_0000F020 text;
+    if (kind == 0) {
+        switch (code) {
+        case 2:
+        case 4:
+            text = scePaf_BB3CBD19(D_00020E80, "msgshare_error_invalid_disc", -1);
+            break;
+        case 8:
+            text = scePaf_BB3CBD19(D_00020E80, "msgshare_error_wrong_region_disc_game", -1);
+            break;
+        default:
+            func_0000FDE0(0, D_0003089C);
+            return;
+        }
+    } else if (kind == 1) {
+        switch (code) {
+        case SFO_CHECK_OK:
+        case SFO_CHECK_PARENTAL:
+            func_0000FDE0(0, D_0003089C);
+            return;
+        case SFO_CHECK_ERROR:
+            text = scePaf_BB3CBD19(D_00020E80, "msgshare_error_content_corrupted_game", -1);
+            break;
+        case SFO_CHECK_OLD_SYSTEM:
+            text = scePaf_BB3CBD19(D_00020E80, "msgshare_error_update_require", -1);
+            break;
+        case SFO_CHECK_NOT_BOOTABLE:
+            text = scePaf_BB3CBD19(D_00020E80, "msgshare_error_notload_disc", -1);
+            break;
+        default:
+            func_0000FDE0(0, D_0003089C);
+            return;
+        }
+    } else if (kind == 2) {
+        text = scePaf_BB3CBD19(D_00020E80, "msgshare_error_game_start", -1);
+        sceVshCommonUtil_7EEFA381(&text, code);
+    }
+    Unk_D_0003089C *m = D_0003089C;
+    m->unk150_330 = sceVshCommonGui_1A6F3382(m->xmbar->unk1D0, text, 2, (void *) func_0000FDE0, 7, 0, m);
+    vsh::SetButtonNavigationString_Back((const wchar_t *) scePaf_BB3CBD19(D_0003089C->unk5C, "msgsystem_back", -1));
+    vsh::ShowButtonNavigation_Back(true);
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007480);
 #endif
@@ -419,7 +465,53 @@ INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029CA8);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00006A70);
+extern "C" void sceVshCommonUtil_7EEFA381(Str_0000F020 *text, s32 err);
+extern "C" void func_0000DF1C(void *a, Unk_D_0003089C *m);
+/* open the error dialog of a start that failed. kind 0: region check, 1: PARAM.SFO check, 2: load error */
+extern "C" void func_00006A70(s32 kind, s32 code) {
+    D_0003089C->unk55 = 1;
+    Str_0000F020 text;
+    if (kind == 0) {
+        switch (code) {
+        case 2:
+        case 4:
+            text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_invalid_disc", -1);
+            break;
+        case 8:
+            text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_wrong_region_disc_game", -1);
+            break;
+        default:
+            func_0000DF1C(0, D_0003089C);
+            return;
+        }
+    } else if (kind == 1) {
+        switch (code) {
+        case SFO_CHECK_OK:
+        case SFO_CHECK_PARENTAL:
+            func_0000DF1C(0, D_0003089C);
+            return;
+        case SFO_CHECK_ERROR:
+            text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_content_corrupted_game", -1);
+            break;
+        case SFO_CHECK_OLD_SYSTEM:
+            text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_update_require", -1);
+            break;
+        case SFO_CHECK_NOT_BOOTABLE:
+            text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_notload_disc", -1);
+            break;
+        default:
+            func_0000DF1C(0, D_0003089C);
+            return;
+        }
+    } else if (kind == 2) {
+        text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_game_start", -1);
+        sceVshCommonUtil_7EEFA381(&text, code);
+    }
+    Unk_D_0003089C *m = D_0003089C;
+    m->unk150_330 = sceVshCommonGui_1A6F3382(m->xmbar->unk1D0, text, 2, (void *) func_0000DF1C, 7, 0, m);
+    vsh::SetButtonNavigationString_Back((const wchar_t *) scePaf_BB3CBD19(D_0003089C->unk5C, "msgsystem_back", -1));
+    vsh::ShowButtonNavigation_Back(true);
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_00006C54);
 #endif
@@ -429,21 +521,53 @@ INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A6B0);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A6C4);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00006A70);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A6E8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A6F8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A720);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A73C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A764);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A784);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A7A0);
+extern "C" void sceVshCommonUtil_7EEFA381(Str_0000F020 *text, s32 err);
+extern "C" void func_0000DF1C(void *a, Unk_D_0003089C *m);
+/* open the error dialog of a start that failed. kind 0: region check, 1: PARAM.SFO check, 2: load error */
+extern "C" void func_00006A70(s32 kind, s32 code) {
+    D_0003089C->unk55 = 1;
+    Str_0000F020 text;
+    if (kind == 0) {
+        switch (code) {
+        case 2:
+        case 4:
+            text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_invalid_disc", -1);
+            break;
+        case 8:
+            text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_wrong_region_disc_game", -1);
+            break;
+        default:
+            func_0000DF1C(0, D_0003089C);
+            return;
+        }
+    } else if (kind == 1) {
+        switch (code) {
+        case SFO_CHECK_OK:
+        case SFO_CHECK_PARENTAL:
+            func_0000DF1C(0, D_0003089C);
+            return;
+        case SFO_CHECK_ERROR:
+            text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_content_corrupted_game", -1);
+            break;
+        case SFO_CHECK_OLD_SYSTEM:
+            text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_update_require", -1);
+            break;
+        case SFO_CHECK_NOT_BOOTABLE:
+            text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_notload_disc", -1);
+            break;
+        default:
+            func_0000DF1C(0, D_0003089C);
+            return;
+        }
+    } else if (kind == 2) {
+        text = scePaf_BB3CBD19(D_0001A9C0, "msgshare_error_game_start", -1);
+        sceVshCommonUtil_7EEFA381(&text, code);
+    }
+    Unk_D_0003089C *m = D_0003089C;
+    m->unk150_330 = sceVshCommonGui_1A6F3382(m->xmbar->unk1D0, text, 2, (void *) func_0000DF1C, 7, 0, m);
+    vsh::SetButtonNavigationString_Back((const wchar_t *) scePaf_BB3CBD19(D_0003089C->unk5C, "msgsystem_back", -1));
+    vsh::ShowButtonNavigation_Back(true);
+}
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A7B4);
 
@@ -727,20 +851,6 @@ void func_0000FE28(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A6E8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A6F8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A720);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A73C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A764);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A784);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A7A0);
-
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A7B4);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A808);
@@ -2661,7 +2771,256 @@ INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A3F4);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00009778);
+extern "C" const float D_00029BF8, D_00029BFC, D_00029C00; /* 200.0f, 1.0f, 400.0f */
+#if FW_VERSION == 103
+extern "C" void func_0000F9D0(Unk_D_0003089C *);
+extern const char D_0001A7B4[]; /* "page_topmenu" */
+/* run the selected entry; the kinds from 7 on open the information page */
+extern "C" s32 func_00009778(s32 kind) {
+    switch (kind) {
+    case 0:
+    case 1:
+        break;
+    case 2:
+        D_0003089C->unk50 = 1;
+        func_0000F9D0(D_0003089C);
+        if (!D_0003089C->unk56) {
+            func_000095E4(3);
+            D_0001A9C0->PageActivate(D_0001A7B4);
+        } else {
+            func_0000840C(6);
+            if (D_0001A9C0->PageRoot("page_info") != 0) {
+                vsh::SetButtonNavigationString_Back((const wchar_t *) scePaf_BB3CBD19(D_0003089C->unk5C, "msgsystem_back", -1));
+                vsh::ShowButtonNavigation_Back(true);
+                float time = D_00029BF8;
+                D_0003089C->xmbar->SetTopAlpha(0.0f, time, 0.0f);
+                D_0003089C->xmbar->SetOtherItemAlpha(0.0f, time, 0.0f);
+            }
+        }
+        return 0;
+    case 3:
+        D_0003089C->unk50 = D_0003089C->unk4C;
+        func_000095E4(3);
+        func_0000840C(0);
+        func_0000840C(0xC);
+        D_0001A9C0->PageActivate(D_0001A7B4);
+        return 0;
+    case 4:
+        D_0003089C->unk50 = 1;
+        func_000095E4(3);
+        D_0003089C->unk2C |= 0x40;
+        return 0;
+    case 5:
+        if (func_00015A70(D_0003089C)) {
+            float a = D_00029BF8;
+            float b = D_00029BFC;
+            D_0003089C->xmbar->SetTopAlpha(b, a, 0.0f);
+            float c = D_00029C00;
+            D_0003089C->xmbar->ShowLabel(D_0003089C->xmbar->curList, a, c);
+            switch (func_0000A82C(D_0003089C)->unk0) {
+            case 10:
+            case 12:
+            case 15:
+            case 19:
+                D_0003089C->unk102_30 = 1;
+                break;
+            case 11:
+            case 13:
+            case 14:
+            case 18:
+                D_0003089C->unk102_30 = 0;
+                break;
+            case 16:
+            case 17:
+                break;
+            }
+            s32 flag = 0;
+            if (func_000163A0(D_0003089C) == 8 && paf::Framework::Instance()->language == 1) {
+                flag = 1;
+            } else if (func_000163A0(D_0003089C) == 7 && paf::Framework::Instance()->language == 1) {
+                flag = 1;
+            }
+            if (D_0003089C->unk70 != 0 && D_0003089C->unk70->unk28 == 1) {
+                vsh::OptionMenu::Show();
+            } else {
+                sceVshCommonGui_7B52F0E6(D_0001A9C0, D_00029E20, "plane_optionmenu", flag, "mlist_optionmenu", 0);
+            }
+            if (D_0003089C->unk70 != 0) {
+                sceVshCommonGui_61A1FA3A(D_0003089C->unk70, D_00029BF8, 0.0f);
+            }
+            D_0001A9C0->PageActivate(D_00029E20);
+        }
+        return 0;
+    case 6: {
+        func_0000FC50(D_0003089C, 1);
+        s32 n = func_00003E7C();
+        func_0000FC50(D_0003089C, 0);
+        switch (n) {
+        case SFO_CHECK_ERROR:
+            func_0000DC50(D_0003089C, 0, 0);
+            break;
+        case SFO_CHECK_OK:
+            func_000074D0(0xE, 0);
+            break;
+        case SFO_CHECK_OLD_SYSTEM:
+            func_0000DC50(D_0003089C, 7, 0);
+            break;
+        case SFO_CHECK_NOT_BOOTABLE:
+            func_0000DC50(D_0003089C, 3, 0);
+            break;
+        case SFO_CHECK_PARENTAL:
+            D_0003089C->unk3C = 0xE;
+            D_0003089C->unk40 = 0;
+            func_0000726C(1);
+            break;
+        }
+        return 0;
+    }
+    }
+    paf::PhXmBar *bar;
+    switch (kind) {
+    case 8:
+    case 10:
+    case 12:
+    case 13:
+        D_0003089C->unk102_30 = 0;
+        break;
+    case 7:
+    case 9:
+    case 11:
+    case 14:
+        bar = D_0003089C->xmbar;
+        D_0003089C->unk102_30 = 1;
+        bar->KillTimerCB(0x6F);
+        break;
+    default:
+        return 0;
+    }
+    D_0001A9C0->PageOpen("page_info", 0, 0);
+    D_0001A9C0->PageActivate("page_info");
+    return 0;
+}
+#else
+extern const char D_0001A7B4[]; /* "page_topmenu" */
+/* run the selected entry; the kinds from 7 on open the information page */
+extern "C" s32 func_00009778(s32 kind) {
+    switch (kind) {
+    case 0:
+    case 1:
+        break;
+    case 2:
+        D_0003089C->unk50 = 1;
+        if (!D_0003089C->unk56) {
+            func_00007CDC(3);
+            D_0001A9C0->PageActivate(D_0001A7B4);
+        } else {
+            func_0000840C(6);
+            if (D_0001A9C0->PageRoot("page_info") != 0) {
+                vsh::SetButtonNavigationString_Back((const wchar_t *) scePaf_BB3CBD19(D_0003089C->unk5C, "msgsystem_back", -1));
+                vsh::ShowButtonNavigation_Back(true);
+                func_0000840C(0xD);
+            }
+        }
+        return 0;
+    case 3:
+        D_0003089C->unk50 = D_0003089C->unk4C;
+        func_00007CDC(3);
+        func_0000840C(0);
+        func_0000840C(0xC);
+        D_0001A9C0->PageActivate(D_0001A7B4);
+        return 0;
+    case 4:
+        D_0003089C->unk50 = 1;
+        func_00007CDC(3);
+        D_0003089C->unk2C |= 0x40;
+        return 0;
+    case 5:
+        if (func_00015A70(D_0003089C)) {
+            float a = D_00029BF8;
+            float b = D_00029BFC;
+            D_0003089C->xmbar->SetTopAlpha(b, a, 0.0f);
+            float c = D_00029C00;
+            D_0003089C->xmbar->ShowLabel(D_0003089C->xmbar->curList, a, c);
+            switch (func_0000A82C(D_0003089C)->unk0) {
+            case 10:
+            case 12:
+            case 15:
+            case 19:
+                D_0003089C->unk102_30 = 1;
+                break;
+            case 11:
+            case 13:
+            case 14:
+            case 18:
+                D_0003089C->unk102_30 = 0;
+                break;
+            case 16:
+            case 17:
+                break;
+            }
+            s32 flag = 0;
+            if (func_000163A0(D_0003089C) == 8 && paf::Framework::Instance()->language == 1) {
+                flag = 1;
+            }
+            if (D_0003089C->unk70 != 0 && D_0003089C->unk70->unk28 == 1) {
+                vsh::OptionMenu::Show();
+            } else {
+                sceVshCommonGui_7B52F0E6(D_0001A9C0, D_00029E20, "plane_optionmenu", flag, "mlist_optionmenu", 0);
+            }
+            if (D_0003089C->unk70 != 0) {
+                sceVshCommonGui_61A1FA3A(D_0003089C->unk70, D_00029BF8, 0.0f);
+            }
+            D_0001A9C0->PageActivate(D_00029E20);
+        }
+        return 0;
+    case 6: {
+        s32 n = func_00003E7C();
+        switch (n) {
+        case SFO_CHECK_ERROR:
+            func_0000DC50(D_0003089C, 0, 0);
+            break;
+        case SFO_CHECK_OK:
+            func_000074D0(0xE, 0);
+            break;
+        case SFO_CHECK_OLD_SYSTEM:
+            func_0000DC50(D_0003089C, 7, 0);
+            break;
+        case SFO_CHECK_NOT_BOOTABLE:
+            func_0000DC50(D_0003089C, 3, 0);
+            break;
+        case SFO_CHECK_PARENTAL:
+            D_0003089C->unk3C = 0xE;
+            D_0003089C->unk40 = 0;
+            func_0000726C(1);
+            break;
+        }
+        return 0;
+    }
+    }
+    paf::PhXmBar *bar;
+    switch (kind) {
+    case 8:
+    case 10:
+    case 12:
+    case 13:
+        D_0003089C->unk102_30 = 0;
+        break;
+    case 7:
+    case 9:
+    case 11:
+    case 14:
+        bar = D_0003089C->xmbar;
+        D_0003089C->unk102_30 = 1;
+        bar->KillTimerCB(0x6F);
+        break;
+    default:
+        return 0;
+    }
+    D_0001A9C0->PageOpen("page_info", 0, 0);
+    D_0001A9C0->PageActivate("page_info");
+    return 0;
+}
+#endif
 
 extern "C" void func_00009B78(void) {
     Unk_D_0003089C *m = D_0003089C;
