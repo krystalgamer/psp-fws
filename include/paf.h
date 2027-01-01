@@ -487,6 +487,9 @@ public:
     static const char *WidgetType();
 };
 
+#if defined(PAF_SPRIM_CLASS) && FW_VERSION <= 152
+#include "paf_sprim.h"
+#else
 class PhSRender {
 public:
 #if FW_VERSION == 100
@@ -549,6 +552,7 @@ public:
     int Sprite(PhWidget const*, int, int, vec4 const&);
     void SetupMatrix(PhWidget const*);
 };
+#endif
 
 struct PhListRow {
     PhWidget **data;

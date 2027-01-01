@@ -2,6 +2,9 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#if FW_VERSION >= 103 && FW_VERSION < 201
+#define PAF_SPRIM_CLASS 1
+#endif
 #include "video_plugin_decls.h"
 
 extern PsLL D_00045B9C;
@@ -1813,14 +1816,152 @@ done:
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030EA0);
+struct VidPrimObj;
+extern "C" {
+void sceGuColor(u32);
+void sceGumPushMatrix(void);
+void sceGumPopMatrix(void);
+void sceGumDrawArray(s32 prim, s32 vtype, s32 count, const void *indices, const void *vertices);
+}
+vec4 operator*(const vec4 &a, const vec4 &b);
+vec4 &operator*=(vec4 &a, float f);
+
+/* the names of these three classes and of their methods are inferred */
+
+/* up to four quads of six vertices, drawn one by one */
+class VidQuadPrim : public paf::PhSPrim {
+public:
+    u32 n;                      /* 0xB4 */
+    struct Vtx { f32 u, v, nx, ny, nz, x, y, z; } vtx[24];
+    VidQuadPrim(paf::PhSRender &render);
+    void SetQuads(u32 count);
+    s32 Draw(const paf::PhWidget *w, s32 idx, const vec4 &inCol);
+};
+
+#if FW_VERSION >= 150
+/* a picture made of two textures, drawn in strips of 128 pixels */
+class VidStripPrim : public paf::PhSPrim {
+public:
+    struct Vtx { f32 u, v, x, y, z; } vtx[16];          /* 0xB4; ten for tex, the rest for tex1 */
+    s32 n0;                     /* 0x1F4 */
+    s32 n1;
+    paf::SurfaceRCPtr<paf::Surface> tex1;       /* 0x1FC */
+    vec4 uv0;
+    vec4 uv1;
+    VidStripPrim(paf::PhSRender &render);
+    virtual int Render(const paf::PhWidget *w, const vec4 &inCol);
+};
+#endif
+
+/* draws the video */
+class VidScreen : public paf::PhSAppear {
+public:
+    u8 pad1C[4];
+    vec4 color;                 /* 0x20 */
+    paf::PhSPrim prim30;
+    VidQuadPrim quads;          /* 0xF0 */
+    paf::SurfaceRCPtr<paf::Surface> tex4B0;
+    paf::PhSPrim prim4C0;
+#if FW_VERSION >= 150
+    VidStripPrim picture;       /* 0x580 */
+#else
+    paf::PhSPrim picture;
+#endif
+    paf::SurfaceRCPtr<paf::Surface> texA;
+    paf::SurfaceRCPtr<paf::Surface> texB;
+    paf::SurfaceRCPtr<Rc_00005294> data;
+    paf::PhSPrim primB0;        /* 0x7B0 */
+    paf::PhSPrim primB1;
+    paf::PhSPrim primB2;
+    paf::PhSPrim primB3;
+    paf::PhSPrim primB4;
+    paf::PhSPrim primB5;
+    s32 iC30;
+    s32 iC34;
+    s32 iC38;
+    s32 iC3C;
+    bool bC40;
+    bool bC41;
+    bool bC42;
+    bool bC43;
+    bool bC44;
+    s32 iC48;
+    s32 iC4C;
+    paf::SurfaceRCPtr<paf::Surface> texC50;
+    paf::SurfaceRCPtr<paf::Surface> texC54;
+    paf::SurfaceRCPtr<paf::Surface> texC58;
+    bool bC5C;
+    u8 padC5D[0x103];
+    s32 iD60;
+    u8 padD64[0x30];
+    s32 iD94[10];
+    u8 padDBC[0x38];
+    s32 iDF4;
+    s32 iDF8;
+    void *pDFC;
+    void *pE00;
+    void *pE04;
+    void *pE08;
+    void *pE0C;
+    void *pE10;
+    void *pE14;
+    void *pE18;
+#if FW_VERSION >= 150
+    static s32 count;
+#endif
+    void DrawPicture();
+    void OnDrawn();
+    void ClearLastLine();
+    int CreateSurfaces();
+    VidScreen(paf::PhWidget *w);
+    virtual ~VidScreen();
+    virtual void SetSize(const vec4 &size);
+    virtual int SetTexture(const paf::SurfaceRCPtr<paf::Surface> &tex, int idx);
+    virtual void Draw();
+};
+
+VidQuadPrim::VidQuadPrim(paf::PhSRender &render) : paf::PhSPrim(render) {
+    n = 4;
+    SetQuads(4);
+}
+
+s32 VidQuadPrim::Draw(const paf::PhWidget *w, s32 idx, const vec4 &inCol) {
+    if (!visible) {
+skip:
+        if ((w->unk204 & 7) != 0) {
+            flags |= 0x0205C000;
+        }
+        return 1;
+    }
+    vec4 col;
+    col = inCol * color;
+    col.w *= alpha;
+    if (col.w < 0.03f) {
+        goto skip;
+    }
+    u16 mode = render->f8;
+    if (mode == 3 || mode == 9) {
+        col *= col.w;
+    }
+    u32 abgr = (s32) (col.x * 255.0f);
+    abgr |= (s32) (col.y * 255.0f) << 8;
+    abgr |= (s32) (col.z * 255.0f) << 16;
+    abgr |= (s32) (col.w * 255.0f) << 24;
+    sceGuColor(abgr);
+    render->SetupTexture(tex, uv);
+    sceGumPushMatrix();
+    SetupMatrix(w);
+    sceGumDrawArray(4, 0x1E3, 6, 0, &vtx[idx * 6]);
+    sceGumPopMatrix();
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000310E4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000319F8);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031A3C);
-
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031BF8);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031D44);
@@ -1829,43 +1970,76 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031E28);
 
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031F0C);
 
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0003233C);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030EE4);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030F28);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000310E4);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00031230);
+static inline bool HasSurface(const paf::SurfaceRCPtr<paf::Surface> &t) { return t.ptr != 0; }
+int VidStripPrim::Render(const paf::PhWidget *w, const vec4 &inCol) {
+    if (!visible) {
+skip:
+        if ((w->unk204 & 7) != 0) {
+            flags |= 0x0205C000;
+        }
+        return 1;
+    }
+    vec4 col;
+    col = inCol * color;
+    col.w *= alpha;
+    if (col.w < 0.03f) {
+        goto skip;
+    }
+    if (!HasSurface(tex)) {
+        return 1;
+    }
+    u16 mode = render->f8;
+    if (mode == 3 || mode == 9) {
+        col *= col.w;
+    }
+    u32 abgr = (s32) (col.x * 255.0f);
+    abgr |= (s32) (col.y * 255.0f) << 8;
+    abgr |= (s32) (col.z * 255.0f) << 16;
+    abgr |= (s32) (col.w * 255.0f) << 24;
+    sceGuColor(abgr);
+    sceGumPushMatrix();
+    SetupMatrix(w);
+    render->SetupTexture(tex, uv0);
+    sceGumDrawArray(4, 0x183, n0, 0, vtx);
+    if (HasSurface(tex1)) {
+        render->SetupTexture(tex1, uv1);
+        sceGumDrawArray(4, 0x183, n1, 0, &vtx[10]);
+    }
+    sceGumPopMatrix();
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002F7A4);
+VidScreen::VidScreen(paf::PhWidget *w)
+    : paf::PhSAppear(w), color(1.0f, 1.0f, 1.0f, 1.0f), prim30(render), quads(render), tex4B0(0), prim4C0(render),
+      picture(render), texA(0), texB(0), data(0), primB0(render), primB1(render),
+      primB2(render), primB3(render), primB4(render), primB5(render),
+      iC30(0), iC34(0), iC38(0), iC3C(-1), bC40(false), bC41(false), bC42(false), bC43(false), bC44(true), iC48(0), iC4C(0),
+      texC50(0), texC54(0), texC58(0), bC5C(false), iD60(0) {
+    iD94[0] = 0;
+    iD94[1] = 0;
+    iD94[2] = 0;
+    iD94[3] = 0;
+    iD94[4] = 0;
+    iD94[5] = 0;
+    iD94[6] = 0;
+    iD94[7] = 0;
+    iD94[8] = 0;
+    iD94[9] = 0;
+    CreateSurfaces();
+#if FW_VERSION >= 150
+    count++;
 #endif
+}
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_000326F4);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", _ZN16Class_000446E8_3D2Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", _ZN16Class_000446E8_3D1Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", _ZN16Class_000446E8_3D0Ev);
+VidScreen::~VidScreen() {
+#if FW_VERSION >= 150
+    if (count != 0) {
+        count--;
+    }
 #endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", _ZN16Class_000446E8_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", _ZN16Class_000446E8_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", _ZN16Class_000446E8_2D0Ev);
-#endif
-
-#if FW_VERSION == 150
-extern char D_000446E8[];
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
@@ -1873,114 +2047,14 @@ struct VidPrimObj;
 #endif
 
 #if FW_VERSION == 150
-extern "C" s32 func_00030040(VidPrimObj *);
 
-struct Render2F654 {
-    void *vt;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-};
-
-struct Obj2F654 {
-    void *vt0;
-    void *unk4;
-    Render2F654 render;
-    u8 pad1C[4];
-    Vec4_2F654 col;
-    u8 prim0[0xC0];
-    s32 rcF0;
-    u8 padF4[0xC];
-    u8 prim[4][0xC0];
-    s32 unk400;
-    s32 unk404;
-    s32 unk408;
-    s32 unk40C;
-    u8 unk410;
-    u8 unk411;
-    u8 unk412;
-    u8 unk413;
-    u8 unk414;
-    u8 pad415[3];
-    s32 unk418;
-    s32 unk41C;
-    s32 rc420;
-    s32 rc424;
-    u8 unk428;
-    u8 pad429[0x107];
-    s32 unk530;
-    u8 pad534[0x30];
-    s32 unk564;
-    s32 unk568;
-    s32 unk56C;
-    s32 unk570;
-    s32 unk574;
-    s32 unk578;
-    s32 unk57C;
-    s32 unk580;
-    s32 unk584;
-    s32 unk588;
-    void InitC2(void *arg1);
-    void InitC1(void *arg1);
-};
-
-static inline __attribute__((always_inline)) void init_2F654(Obj2F654 *self, void *arg1) {
-    self->unk4 = arg1;
-    Render2F654 *r = &self->render;
-    r->vt = &D_00044830;
-    r->unkC = 0x1110140;
-    r->unk4 = 1;
-    r->unk8 = 1;
-    r->unk10 = 0;
-    Vec4_2F654 *c = &self->col;
-    c->x = 1.0f;
-    c->y = 1.0f;
-    c->z = 1.0f;
-    c->w = 1.0f;
-    self->vt0 = &D_000446E8;
-    new ((void *)(&self->prim0)) paf::PhSPrim(*(paf::PhSRender *)(r));
-    func_00004D64(&self->rcF0, 0);
-    new ((void *)(&self->prim[0])) paf::PhSPrim(*(paf::PhSRender *)(r));
-    new ((void *)(&self->prim[1])) paf::PhSPrim(*(paf::PhSRender *)(r));
-    new ((void *)(&self->prim[2])) paf::PhSPrim(*(paf::PhSRender *)(r));
-    new ((void *)(&self->prim[3])) paf::PhSPrim(*(paf::PhSRender *)(r));
-    self->unk400 = 0;
-    self->unk404 = 0;
-    self->unk408 = 0;
-    self->unk40C = -1;
-    self->unk410 = 0;
-    self->unk411 = 0;
-    self->unk412 = 0;
-    self->unk413 = 0;
-    self->unk414 = 1;
-    self->unk418 = 0;
-    self->unk41C = 0;
-    func_00004D64(&self->rc420, 0);
-    func_00004D64(&self->rc424, 0);
-    self->unk428 = 0;
-    self->unk530 = 0;
-    self->unk564 = 0;
-    self->unk568 = 0;
-    self->unk56C = 0;
-    self->unk570 = 0;
-    self->unk574 = 0;
-    self->unk578 = 0;
-    self->unk57C = 0;
-    self->unk580 = 0;
-    self->unk584 = 0;
-    self->unk588 = 0;
-    func_00030040((VidPrimObj *) self);
-}
-#endif
-
-#if FW_VERSION == 152
-struct VidPrimObj;
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" void func_0002FFE0(VidPrimObj *a0) {
-    s32 *p = (s32 *)a0->surf420->Lock();
+extern "C" s32 sceMpegBaseCscInit(s32);
+
+void VidScreen::ClearLastLine() {
+    s32 *p = (s32 *) texC50.ptr->Lock();
     if (p != 0) {
         s32 i = 0xBF;
         p += 0xF000;
@@ -1989,163 +2063,26 @@ extern "C" void func_0002FFE0(VidPrimObj *a0) {
             *p++ = 0;
         } while (i != -1);
     }
-    a0->surf420->Unlock();
-    a0->flag414 = 0;
-}
-#endif
-
-#if FW_VERSION == 103
-extern char D_000446E8[];
-
-struct VidPrimObj;
-
-extern "C" s32 func_00030040(VidPrimObj *);
-
-
-
-
-struct Render2F654 {
-    void *vt;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-};
-
-
-struct Obj2F654 {
-    void *vt0;
-    void *unk4;
-    Render2F654 render;
-    u8 pad1C[4];
-    Vec4_2F654 col;
-    u8 prim0[0xC0];
-    s32 rcF0;
-    u8 padF4[0xC];
-    u8 prim[4][0xC0];
-    s32 unk400;
-    s32 unk404;
-    s32 unk408;
-    s32 unk40C;
-    u8 unk410;
-    u8 unk411;
-    u8 unk412;
-    u8 unk413;
-    u8 unk414;
-    u8 pad415[3];
-    s32 unk418;
-    s32 unk41C;
-    s32 rc420;
-    s32 rc424;
-    u8 unk428;
-    u8 pad429[0x107];
-    s32 unk530;
-    u8 pad534[0x30];
-    s32 unk564;
-    s32 unk568;
-    s32 unk56C;
-    s32 unk570;
-    s32 unk574;
-    s32 unk578;
-    s32 unk57C;
-    s32 unk580;
-    s32 unk584;
-    s32 unk588;
-    void InitC2(void *arg1);
-    void InitC1(void *arg1);
-};
-
-
-static inline __attribute__((always_inline)) void init_2F654(Obj2F654 *self, void *arg1) {
-    self->unk4 = arg1;
-    Render2F654 *r = &self->render;
-    r->vt = &D_00044830;
-    r->unkC = 0x1110140;
-    r->unk4 = 1;
-    r->unk8 = 1;
-    r->unk10 = 0;
-    Vec4_2F654 *c = &self->col;
-    c->x = 1.0f;
-    c->y = 1.0f;
-    c->z = 1.0f;
-    c->w = 1.0f;
-    self->vt0 = &D_000446E8;
-    new ((void *)(&self->prim0)) paf::PhSPrim(*(paf::PhSRender *)(r));
-    func_00004D64(&self->rcF0, 0);
-    new ((void *)(&self->prim[0])) paf::PhSPrim(*(paf::PhSRender *)(r));
-    new ((void *)(&self->prim[1])) paf::PhSPrim(*(paf::PhSRender *)(r));
-    new ((void *)(&self->prim[2])) paf::PhSPrim(*(paf::PhSRender *)(r));
-    new ((void *)(&self->prim[3])) paf::PhSPrim(*(paf::PhSRender *)(r));
-    self->unk400 = 0;
-    self->unk404 = 0;
-    self->unk408 = 0;
-    self->unk40C = -1;
-    self->unk410 = 0;
-    self->unk411 = 0;
-    self->unk412 = 0;
-    self->unk413 = 0;
-    self->unk414 = 1;
-    self->unk418 = 0;
-    self->unk41C = 0;
-    func_00004D64(&self->rc420, 0);
-    func_00004D64(&self->rc424, 0);
-    self->unk428 = 0;
-    self->unk530 = 0;
-    self->unk564 = 0;
-    self->unk568 = 0;
-    self->unk56C = 0;
-    self->unk570 = 0;
-    self->unk574 = 0;
-    self->unk578 = 0;
-    self->unk57C = 0;
-    self->unk580 = 0;
-    self->unk584 = 0;
-    self->unk588 = 0;
-    func_00030040((VidPrimObj *) self);
+    texC50.ptr->Unlock();
+    bC44 = false;
 }
 
-
-extern "C" void func_0002FFE0(VidPrimObj *a0);
-
-extern "C" {
-s32 sceMpegBaseCscInit(s32);
-}
-
-extern "C" s32 func_00030040(VidPrimObj *obj) {
-    void *m420 = &obj->surf420;
-    void *m424 = &obj->frame424_103;
-    void *frame = ::operator new(0x78);
-    new (frame) paf::Surface(0x1E0, 0x110, (ImageMode)3, (ImageOrder)1, true, 1, 0, 0);
-    func_00004FD4((s32)m424, (s32)frame);
-    void *pixels = obj->frame424_103->Lock();
-    void *surf = ::operator new(0x78);
-    new (surf) paf::Surface(0x100, 0x1E1, (ImageMode)3, (ImageOrder)1, false, 1, pixels, 0);
-    func_00004FD4((s32)m420, (s32)surf);
-    obj->frame424_103->Unlock();
-    func_0002FFE0(obj);
+int VidScreen::CreateSurfaces() {
+    paf::SurfaceRCPtr<paf::Surface> &tex = texC50;
+    paf::SurfaceRCPtr<paf::Surface> &frame = texC54;
+    frame = ::new paf::Surface(0x1E0, 0x110, (ImageMode) 3, (ImageOrder) 1, true, 1, 0, 0);
+    void *pixels = texC54.ptr->Lock();
+    tex = ::new paf::Surface(0x100, 0x1E1, (ImageMode) 3, (ImageOrder) 1, false, 1, pixels, 0);
+    texC54.ptr->Unlock();
+    ClearLastLine();
     sceMpegBaseCscInit(0x100);
-    obj->flag428 = false;
-    vec4 v;
-    vec4 *p = &v;
-    f32 z = 0.0f;
-    f32 h = 135.0f;
-    f32 o = 1.0f;
-    p->x = z; p->y = h; p->z = z; p->w = o;
-    obj->prim280.SetStyle(0x10, *(const vec4 *)(p));
-    f32 w = 480.0f;
-    f32 t = 2.0f;
-    p->x = w; p->y = t; p->z = z; p->w = o;
-    obj->prim280.SetStyle(0x12, *(const vec4 *)(p));
-    p->x = z; p->y = -135.0f; p->z = z; p->w = o;
-    obj->prim340.SetStyle(0x10, *(const vec4 *)(p));
-    p->x = w; p->y = t; p->z = z; p->w = o;
-    obj->prim340.SetStyle(0x12, *(const vec4 *)(p));
+    bC5C = false;
+    primB0.SetStyle(0x10, vec4(0.0f, 135.0f, 0.0f, 1.0f));
+    primB0.SetStyle(0x12, vec4(480.0f, 2.0f, 0.0f, 1.0f));
+    primB1.SetStyle(0x10, vec4(0.0f, -135.0f, 0.0f, 1.0f));
+    primB1.SetStyle(0x12, vec4(480.0f, 2.0f, 0.0f, 1.0f));
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030040);
 #endif
 
 #if FW_VERSION == 103
@@ -2153,14 +2090,14 @@ extern "C" {
 void func_00033284(void *);
 }
 
-void VideoStateObj::Method_301A4(vec4 *v) {
-    *(vec4 *) &this->unk20 = *v;
-    bool full = (v->x == 480.0f && v->y == 272.0f);
-    this->unk412 = full;
-    paf::PhHandler *h = (paf::PhHandler *) this->unk04;
+void VidScreen::SetSize(const vec4 &size) {
+    color = size;
+    bool full = (size.x == 480.0f && size.y == 272.0f);
+    bC42 = full;
+    paf::PhHandler *h = owner;
     if (__builtin_expect(h != 0, 0)) {
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-        ev.unkC = (this->unk412 != 0);
+        ev.unkC = (bC42 != 0);
         h->DoCallBack(0x80005, &ev);
     }
     func_00033284(this);
@@ -2172,14 +2109,14 @@ extern "C" {
 void func_00034720(void *);
 }
 
-void VideoStateObj::Method_301A4(vec4 *v) {
-    *(vec4 *) &this->unk20 = *v;
-    bool full = (v->x == 480.0f && v->y == 272.0f);
-    this->unk412 = full;
-    paf::PhHandler *h = (paf::PhHandler *) this->unk04;
+void VidScreen::SetSize(const vec4 &size) {
+    color = size;
+    bool full = (size.x == 480.0f && size.y == 272.0f);
+    bC42 = full;
+    paf::PhHandler *h = owner;
     if (__builtin_expect(h != 0, 0)) {
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-        ev.unkC = (this->unk412 != 0);
+        ev.unkC = (bC42 != 0);
         h->DoCallBack(0x80005, &ev);
     }
     func_00034720(this);
@@ -2187,376 +2124,145 @@ void VideoStateObj::Method_301A4(vec4 *v) {
 #endif
 
 #if FW_VERSION == 152
-extern char D_000446E8[];
-
 struct VidPrimObj;
 
-extern "C" s32 func_00030040(VidPrimObj *);
 
 
 
-struct Render2F654 {
-    void *vt;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-};
-
-
-struct Obj2F654 {
-    void *vt0;
-    void *unk4;
-    Render2F654 render;
-    u8 pad1C[4];
-    Vec4_2F654 col;
-    u8 prim0[0xC0];
-    s32 rcF0;
-    u8 padF4[0xC];
-    u8 prim[4][0xC0];
-    s32 unk400;
-    s32 unk404;
-    s32 unk408;
-    s32 unk40C;
-    u8 unk410;
-    u8 unk411;
-    u8 unk412;
-    u8 unk413;
-    u8 unk414;
-    u8 pad415[3];
-    s32 unk418;
-    s32 unk41C;
-    s32 rc420;
-    s32 rc424;
-    u8 unk428;
-    u8 pad429[0x107];
-    s32 unk530;
-    u8 pad534[0x30];
-    s32 unk564;
-    s32 unk568;
-    s32 unk56C;
-    s32 unk570;
-    s32 unk574;
-    s32 unk578;
-    s32 unk57C;
-    s32 unk580;
-    s32 unk584;
-    s32 unk588;
-    void InitC2(void *arg1);
-    void InitC1(void *arg1);
-};
-
-
-static inline __attribute__((always_inline)) void init_2F654(Obj2F654 *self, void *arg1) {
-    self->unk4 = arg1;
-    Render2F654 *r = &self->render;
-    r->vt = &D_00044830;
-    r->unkC = 0x1110140;
-    r->unk4 = 1;
-    r->unk8 = 1;
-    r->unk10 = 0;
-    Vec4_2F654 *c = &self->col;
-    c->x = 1.0f;
-    c->y = 1.0f;
-    c->z = 1.0f;
-    c->w = 1.0f;
-    self->vt0 = &D_000446E8;
-    new ((void *)(&self->prim0)) paf::PhSPrim(*(paf::PhSRender *)(r));
-    func_00004D64(&self->rcF0, 0);
-    new ((void *)(&self->prim[0])) paf::PhSPrim(*(paf::PhSRender *)(r));
-    new ((void *)(&self->prim[1])) paf::PhSPrim(*(paf::PhSRender *)(r));
-    new ((void *)(&self->prim[2])) paf::PhSPrim(*(paf::PhSRender *)(r));
-    new ((void *)(&self->prim[3])) paf::PhSPrim(*(paf::PhSRender *)(r));
-    self->unk400 = 0;
-    self->unk404 = 0;
-    self->unk408 = 0;
-    self->unk40C = -1;
-    self->unk410 = 0;
-    self->unk411 = 0;
-    self->unk412 = 0;
-    self->unk413 = 0;
-    self->unk414 = 1;
-    self->unk418 = 0;
-    self->unk41C = 0;
-    func_00004D64(&self->rc420, 0);
-    func_00004D64(&self->rc424, 0);
-    self->unk428 = 0;
-    self->unk530 = 0;
-    self->unk564 = 0;
-    self->unk568 = 0;
-    self->unk56C = 0;
-    self->unk570 = 0;
-    self->unk574 = 0;
-    self->unk578 = 0;
-    self->unk57C = 0;
-    self->unk580 = 0;
-    self->unk584 = 0;
-    self->unk588 = 0;
-    func_00030040((VidPrimObj *) self);
-}
 
 extern "C" {
 void func_00034720(void *);
 }
 
-void VideoStateObj::Method_301A4(vec4 *v) {
-    *(vec4 *) &this->unk20 = *v;
-    bool full = (v->x == 480.0f && v->y == 272.0f);
-    this->unk412 = full;
-    paf::PhHandler *h = (paf::PhHandler *) this->unk04;
+void VidScreen::SetSize(const vec4 &size) {
+    color = size;
+    bool full = (size.x == 480.0f && size.y == 272.0f);
+    bC42 = full;
+    paf::PhHandler *h = owner;
     if (__builtin_expect(h != 0, 0)) {
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-        ev.unkC = (this->unk412 != 0);
+        ev.unkC = (bC42 != 0);
         h->DoCallBack(0x80005, &ev);
     }
     func_00034720(this);
 }
 #endif
 
-#if FW_VERSION == 150
-struct Obj30294 {
-    u8 pad0[0x4B0];
-    u8 sF0[0x7A8];
-    u8 s424[0x19C];
-    s32 f5C4;
-    s32 f5C8;
-    void *f5CC;
-    void *f5D0;
-    void *f5D4;
-    void *f5D8;
-    void *f5DC;
-    void *f5E0;
-    void *f5E4;
-    void *f5E8;
-};
-#endif
-
-#if FW_VERSION == 152
-extern "C" s32 func_00030040(VidPrimObj *);
-
-
-
-
-struct Obj30294 {
-    u8 pad0[0xF0 + PER_FW(0, 0x3C0, 0x3C0, 0x3C0)];
-    u8 sF0[0x334 + PER_FW(0, 0x314, 0x474, 0x474)];
-    u8 s424[0x1A0 - LAYOUT_103_P4];
-    s32 f5C4;
-    s32 f5C8;
-    void *f5CC;
-    void *f5D0;
-    void *f5D4;
-    void *f5D8;
-    void *f5DC;
-    void *f5E0;
-    void *f5E4;
-    void *f5E8;
-};
-
-extern "C" s32 func_00030294(struct Obj30294 *obj, s32 surf_v, s32 mode) {
-    paf::Surface **surf = (paf::Surface **)surf_v;
-    if (mode == 0) {
-        func_00004FD4((s32)obj->sF0, (s32)*surf);
-    } else if (mode == 2) {
-        func_00004FD4((s32)obj->s424, (s32)*surf);
-        u32 p = (u32)(*surf)->Lock();
+#if FW_VERSION >= 103 && FW_VERSION < 201
+int VidScreen::SetTexture(const paf::SurfaceRCPtr<paf::Surface> &tex, int idx) {
+    if (idx == 0) {
+        tex4B0 = tex.ptr;
+    } else if (idx == 2) {
+        texC58 = tex.ptr;
+        u32 p = (u32) tex.ptr->Lock();
         if (p == 0) {
             return 0;
         }
         if ((p & 0xF) != 0) {
             p = (p - (p & 0xF)) + 0x10;
         }
-        obj->f5CC = (void *)p;
+        pDFC = (void *) p;
         p += 0x15900;
-        obj->f5D0 = (void *)p;
+        pE00 = (void *) p;
         p += 0x14A00;
-        obj->f5DC = (void *)p;
+        pE0C = (void *) p;
         p += 0xAC80;
-        obj->f5E0 = (void *)p;
-        obj->f5D4 = obj->f5CC;
-        obj->f5D8 = obj->f5D0;
-        obj->f5E4 = obj->f5DC;
-        obj->f5E8 = obj->f5E0;
-        paf::Surface *s = *surf;
-        obj->f5C4 = 1;
-        obj->f5C8 = 1;
+        pE10 = (void *) p;
+        pE04 = pDFC;
+        pE08 = pE00;
+        pE14 = pE0C;
+        pE18 = pE10;
+        paf::Surface *s = tex.ptr;
+        iDF4 = 1;
+        iDF8 = 1;
         s->Unlock();
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION == 103
-struct Obj30294 {
-    u8 pad0[0xF0 + PER_FW(0, 0x3C0, 0x3C0, 0x3C0)];
-    u8 sF0[0x334 + PER_FW(0, 0x314, 0x474, 0x474)];
-    u8 s424[0x1A0 - LAYOUT_103_P4];
-    s32 f5C4;
-    s32 f5C8;
-    void *f5CC;
-    void *f5D0;
-    void *f5D4;
-    void *f5D8;
-    void *f5DC;
-    void *f5E0;
-    void *f5E4;
-    void *f5E8;
+struct Frame_3057C;
+struct Sub_3057C {
+    Frame_3057C *frame;
+    s32 unk04;
+    s32 idx;
+    u32 state;
 };
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
-extern "C" s32 func_00030294(struct Obj30294 *obj, s32 surf_v, s32 mode) {
-    paf::Surface **surf = (paf::Surface **)surf_v;
-    if (mode == 0) {
-        func_00004FD4((s32)obj->sF0, (s32)*surf);
-    } else if (mode == 2) {
-        func_00004FD4((s32)obj->s424, (s32)*surf);
-        u32 p = (u32)(*surf)->Lock();
-        if (p == 0) {
-            return 0;
-        }
-        if ((p & 0xF) != 0) {
-            p = (p - (p & 0xF)) + 0x10;
-        }
-        obj->f5CC = (void *)p;
-        p += 0x15900;
-        obj->f5D0 = (void *)p;
-        p += 0x14A00;
-        obj->f5DC = (void *)p;
-        p += 0xAC80;
-        obj->f5E0 = (void *)p;
-        obj->f5D4 = obj->f5CC;
-        obj->f5D8 = obj->f5D0;
-        obj->f5E4 = obj->f5DC;
-        obj->f5E8 = obj->f5E0;
-        paf::Surface *s = *surf;
-        obj->f5C4 = 1;
-        obj->f5C8 = 1;
-        s->Unlock();
-    }
-    return 0;
-}
-#endif
+struct Widget_3057C {
+    u8 pad00[0x1D0];
+    paf::PhScene *scene;
+    u8 pad1D4[0x168];
+    s32 mode33C;
+    bool unk340;
+    u8 pad341[7];
+    bool unk348;
+    Sub_3057C picture;          /* 0x34C */
+};
 
-#if FW_VERSION == 103
-struct C3049C;
 extern "C" {
-    extern s32 D_000453A8;
-    s32 sceKernelGetThreadCurrentPriority(void);
-    s32 sceKernelChangeThreadPriority(s32, s32);
-    void func_0003057C(struct Obj_3057C *, struct Sub_3057C *);
-    void func_00031828(struct Render31828 *, struct SubWrap31828 *);
-    void func_0003049C(C3049C *);
+extern const char *D_000453A8;  /* name of the video widget class */
+s32 sceKernelGetThreadCurrentPriority(void);
+s32 sceKernelChangeThreadPriority(s32, s32);
+void func_0003057C(VidScreen *, Sub_3057C *);
+#if FW_VERSION >= 150
+void func_00035050(VidScreen *, Sub_3057C *);
+#define DRAW_FRAME func_00035050
+#else
+void func_00031828(VidScreen *, Sub_3057C *);
+#define DRAW_FRAME func_00031828
+#endif
 }
 
-extern "C" void func_00030378(u8 *o) {
-    if (*(void **)(o + 4) == 0) {
+void VidScreen::Draw() {
+    if (owner == 0) {
         return;
     }
+#if FW_VERSION >= 150
+    if ((owner->unk204 & 7) != 0) {
+        primB0.flags |= 0x0205C000;
+        primB1.flags |= 0x0205C000;
+        prim30.flags |= 0x0205C000;
+        quads.flags |= 0x0205C000;
+        prim4C0.flags |= 0x0205C000;
+        picture.flags |= 0x0205C000;
+        primB2.flags |= 0x0205C000;
+        primB3.flags |= 0x0205C000;
+        primB4.flags |= 0x0205C000;
+        primB5.flags |= 0x0205C000;
+    }
+#endif
     s32 prio = sceKernelGetThreadCurrentPriority();
     if (prio > 0) {
         if (sceKernelChangeThreadPriority(0, 0x10) != 0) {
             prio = 0;
         }
     }
-    paf::PhWidget *w = *(paf::PhWidget **)(o + 4);
-    if (((s32 (*)(paf::PhWidget *, s32))(*(void ***)w)[0])(w, D_000453A8)) {
-        paf::PhWidget *w2 = *(paf::PhWidget **)(o + 4);
+    if (owner->vIsInherit(D_000453A8)) {
+        paf::PhWidget *w = owner;
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
-        w2->DoCallBack(0x80002, &ev);
-        u8 *sub = (u8 *)w2 + 0x34C;
-        if (sub != 0 && *(s32 *)(sub + 0xC) != 2) {
-            func_0003057C((Obj_3057C *)o, (Sub_3057C *)sub);
-            func_00031828((Render31828 *)o, (SubWrap31828 *)sub);
+        w->DoCallBack(0x80002, &ev);
+        Sub_3057C *sub = &((Widget_3057C *) w)->picture;
+        if (sub != 0 && sub->state != 2) {
+            func_0003057C(this, sub);
+            DRAW_FRAME(this, sub);
         } else {
-            func_0003049C((C3049C *)o);
+            DrawPicture();
         }
     }
     if (prio > 0) {
         sceKernelChangeThreadPriority(0, prio);
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030378);
-#endif
-
-#if FW_VERSION == 150
-struct C3049C;
-extern "C" {
-    extern s32 D_000453A8;
-    s32 sceKernelGetThreadCurrentPriority(void);
-    s32 sceKernelChangeThreadPriority(s32, s32);
-    void func_0003057C(struct Obj_3057C *, struct Sub_3057C *);
-    void func_00031828(struct Render31828 *, struct SubWrap31828 *);
-    void func_0003049C(C3049C *);
-}
-
-struct C3049C { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; vec4 color; u8 pad30[0xD0 + PER_FW(0, 0x3C0, 0x3C0, 0x3C0)]; paf::PhSPrim prim; };
-extern "C" void func_0003050C(s32 *a0);
-
-extern "C" void func_0003049C(C3049C *a) {
-    a->prim.SetStyle(0x12, a->color);
+void VidScreen::DrawPicture() {
+    prim4C0.SetStyle(0x12, color);
     vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
-    a->prim.Render(a->w, v);
-    func_0003050C((s32 *)a);
-}
-#endif
-
-#if FW_VERSION == 152
-struct C3049C;
-
-extern "C" {
-extern s32 D_000453A8;
-s32 sceKernelGetThreadCurrentPriority(void);
-s32 sceKernelChangeThreadPriority(s32, s32);
-void func_0003057C(struct Obj_3057C *, struct Sub_3057C *);
-void func_00031828(struct Render31828 *, struct SubWrap31828 *);
-void func_0003049C(C3049C *);
+    prim4C0.Render(owner, v);
+    OnDrawn();
 }
 
-
-struct C3049C { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; vec4 color; u8 pad30[0xD0 + PER_FW(0, 0x3C0, 0x3C0, 0x3C0)]; paf::PhSPrim prim; };
-
-extern "C" void func_0003050C(s32 *a0);
-
-extern "C" void func_0003049C(C3049C *a) {
-    a->prim.SetStyle(0x12, a->color);
-    vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
-    a->prim.Render(a->w, v);
-    func_0003050C((s32 *)a);
-}
-#endif
-
-#if FW_VERSION == 103
-extern "C" s32 func_00030040(VidPrimObj *);
-
-extern "C" {
-extern s32 D_000453A8;
-s32 sceKernelGetThreadCurrentPriority(void);
-s32 sceKernelChangeThreadPriority(s32, s32);
-void func_0003057C(struct Obj_3057C *, struct Sub_3057C *);
-void func_00031828(struct Render31828 *, struct SubWrap31828 *);
-void func_0003049C(C3049C *);
-}
-
-
-struct C3049C { u8 pad0[4]; paf::PhWidget *w; u8 pad8[0x18]; vec4 color; u8 pad30[0xD0 + PER_FW(0, 0x3C0, 0x3C0, 0x3C0)]; paf::PhSPrim prim; };
-
-extern "C" void func_0003050C(s32 *a0);
-
-extern "C" void func_0003049C(C3049C *a) {
-    a->prim.SetStyle(0x12, a->color);
-    vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
-    a->prim.Render(a->w, v);
-    func_0003050C((s32 *)a);
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" void func_0003050C(s32 *a0) {
-    paf::PhHandler *h = (paf::PhHandler *)a0[1];
+void VidScreen::OnDrawn() {
+    paf::PhHandler *h = owner;
     if (h) {
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
         h->DoCallBack(0x80003, &ev);
@@ -2567,14 +2273,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0003057C);
 #endif
 
 #if FW_VERSION == 150
-struct C3049C;
 extern "C" {
-    extern s32 D_000453A8;
     s32 sceKernelGetThreadCurrentPriority(void);
     s32 sceKernelChangeThreadPriority(s32, s32);
-    void func_0003057C(struct Obj_3057C *, struct Sub_3057C *);
-    void func_00031828(struct Render31828 *, struct SubWrap31828 *);
-    void func_0003049C(C3049C *);
 }
 
 struct Item2C_3057C {
@@ -2601,23 +2302,6 @@ struct Frame_3057C {
     u8 pad14[0x18];
     Item2C_3057C *arr2C;
     Meta_3057C *meta30;
-};
-
-struct Sub_3057C {
-    Frame_3057C *frame;
-    s32 unk04;
-    s32 idx;
-    u32 state;
-};
-
-struct Widget_3057C {
-    u8 pad00[0x1D0];
-    paf::PhScene *scene;
-    u8 pad1D4[0x168];
-    s32 mode33C;
-    bool unk340;
-    u8 pad341[7];
-    bool unk348;
 };
 
 struct Obj_3057C {
@@ -2899,16 +2583,6 @@ struct Frame_3057C {
 };
 
 
-struct Widget_3057C {
-    u8 pad00[0x1D0];
-    paf::PhScene *scene;
-    u8 pad1D4[0x168];
-    s32 mode33C;
-    bool unk340;
-    u8 pad341[7];
-    bool unk348;
-};
-
 
 struct Obj_3057C {
     u32 unk00;
@@ -2970,12 +2644,8 @@ struct Frame_30D98 {
 
 #if FW_VERSION == 152
 extern "C" {
-extern s32 D_000453A8;
 s32 sceKernelGetThreadCurrentPriority(void);
 s32 sceKernelChangeThreadPriority(s32, s32);
-void func_0003057C(struct Obj_3057C *, struct Sub_3057C *);
-void func_00031828(struct Render31828 *, struct SubWrap31828 *);
-void func_0003049C(C3049C *);
 }
 
 struct Item2C_3057C {
@@ -3007,16 +2677,6 @@ struct Frame_3057C {
     Meta_3057C *meta30;
 };
 
-
-struct Widget_3057C {
-    u8 pad00[0x1D0];
-    paf::PhScene *scene;
-    u8 pad1D4[0x168];
-    s32 mode33C;
-    bool unk340;
-    u8 pad341[7];
-    bool unk348;
-};
 
 
 struct Obj_3057C {
@@ -3164,12 +2824,8 @@ struct Frame_30D98 {
 };
 
 extern "C" {
-extern s32 D_000453A8;
 s32 sceKernelGetThreadCurrentPriority(void);
 s32 sceKernelChangeThreadPriority(s32, s32);
-void func_0003057C(struct Obj_3057C *, struct Sub_3057C *);
-void func_00031828(struct Render31828 *, struct SubWrap31828 *);
-void func_0003049C(C3049C *);
 }
 #endif
 
@@ -3438,13 +3094,6 @@ extern "C" void func_00031E38(u8 arg0) {
 #endif
 
 #if FW_VERSION == 103
-struct Sub_3057C {
-    Frame_3057C *frame;
-    s32 unk04;
-    s32 idx;
-    u32 state;
-};
-
 extern "C" s32 func_00031E38(u8 a0);
 #endif
 

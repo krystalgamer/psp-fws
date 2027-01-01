@@ -2390,14 +2390,14 @@ Class_00041668::~Class_00041668() {
 }
 
 extern "C" int func_0000A378(paf::PhWidget *arg0, const char *arg1) {
-    if (D_000453A8 == (s32) arg1) {
+    if (D_000453A8 == arg1) {
         return 1;
     }
     return arg0->paf::PhWidget::IsInherit(arg1);
 }
 
 s32 func_0000A3A4(void) {
-    return D_000453A8;
+    return (s32) D_000453A8;
 }
 
 void func_0000A3B0(void) {
