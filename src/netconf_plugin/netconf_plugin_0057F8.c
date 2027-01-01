@@ -104,7 +104,20 @@ void func_00009324(paf::PhWidget *w)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_00009324);
+void func_00009324(paf::PhWidget *w)
+{
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
+    s32 ch;
+    s32 i;
+
+    l->vfunc6C(0x30, 0);
+    func_00019130(1, &ch);
+    for (i = 0; i < 4; i++) {
+        if (ch == D_0001D9C4[i]) {
+            l->SetSelected(i);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 201

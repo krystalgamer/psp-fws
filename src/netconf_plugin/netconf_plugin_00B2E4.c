@@ -12,6 +12,34 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o);
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000C038(NetconfDoneCb arg0) {
+    if (arg0 != NULL) {
+        D_00013DCC = arg0;
+        return;
+    }
+    D_00013DCC = func_00017788;
+}
+
+NetconfDoneCb func_0000C05C(void) {
+    return D_00013DCC;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_0000BC0C(NetconfDoneCb arg0) {
+    if (arg0 != NULL) {
+        D_00013888 = arg0;
+        return;
+    }
+    D_00013888 = func_00017788;
+}
+
+extern "C" NetconfDoneCb func_0000BC30(void) {
+    return D_00013888;
+}
+#endif
+
 #if FW_VERSION < 201
 void func_0000B2E4(void)
 {

@@ -608,7 +608,21 @@ void func_00003610(paf::PhWidget *w, s32 index, const u16 **text)
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/netconf_plugin_002BD0", func_00003610);
+void func_00003610(paf::PhWidget *w, s32 index, const u16 **text)
+{
+    u8 work;
+    s32 page;
+    s32 node;
+    s32 child;
+    s32 len;
+    s32 res = func_0000D204()->res54;
+
+    PAF_Resource_GetPageNodeByID(res, (w->unk1D0)->pageId, &page);
+    PAF_Resource_DOMGetNodeChildByID(res, page, w->name, &node);
+    PAF_Resource_DOMGetNodeChildByPos(res, node, index, &child);
+    s32 data = PAF_Resource_DOMGetNodeData(child);
+    PAF_Resource_ResolveRefString(res, data, paf::Framework::Instance()->locale, &work, text, &len);
+}
 #endif
 
 #if FW_VERSION < 201

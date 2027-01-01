@@ -172,7 +172,25 @@ void func_00008914(paf::PhWidget *w)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_008810", func_00008914);
+#if FW_VERSION >= 150
+#define NC_REQ D_0001437C
+#elif FW_VERSION >= 103
+#define NC_REQ D_0001402C
+#else
+#define NC_REQ D_00013E3C
+#endif
+
+void func_00008914(paf::PhWidget *w)
+{
+    VWStrLocal msg;
+
+    msg.str.Assign((const u16 *) func_0000D230(NC_REQ.msg, -1));
+    if (NC_REQ.unk08 < 0) {
+        sceVshCommonUtil_7EEFA381(&msg.str, NC_REQ.unk08);
+    }
+    sceVshCommonGui_1A6F3382(w->unk1D0, &msg.str, 2, (void (*)(void)) NC_REQ.done, NC_REQ.unk10, 0, 0);
+    func_00002C90(2);
+}
 #endif
 
 #if FW_VERSION < 103

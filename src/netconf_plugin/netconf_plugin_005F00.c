@@ -673,7 +673,33 @@ void func_0000C0EC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000C0EC);
+void func_0000C0EC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
+    s32 sel = l->unk6D0;
+    s32 info[0x20];
+
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_0000D284(D_0001DA48);
+        switch (sel) {
+        case 0:
+            info[0] = 0;
+            func_00001088(4, info);
+            func_0000DCA0(D_0001DD08, 2, vec4(-NETCONF_SLIDE_X, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
+            break;
+        case 1:
+            info[0] = sel;
+            func_00001088(4, info);
+            func_0000DCA0(D_0001DD1C, 2, vec4(-NETCONF_SLIDE_X, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
+            break;
+        case 2:
+            info[0] = sel;
+            func_00001088(4, info);
+            func_0000DCA0(D_0001DCF4, 2, vec4(-NETCONF_SLIDE_X, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
+            break;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 152
@@ -681,7 +707,33 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000BEE8);
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000C03C);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000C0EC);
+void func_0000C0EC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
+    s32 sel = l->unk6D0;
+    s32 info[0x20];
+
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_0000D284(D_0001DA48);
+        switch (sel) {
+        case 0:
+            info[0] = 0;
+            func_00001088(4, info);
+            func_0000DCA0(D_0001DD08, 2, vec4(-NETCONF_SLIDE_X, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
+            break;
+        case 1:
+            info[0] = sel;
+            func_00001088(4, info);
+            func_0000DCA0(D_0001DD1C, 2, vec4(-NETCONF_SLIDE_X, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
+            break;
+        case 2:
+            info[0] = sel;
+            func_00001088(4, info);
+            func_0000DCA0(D_0001DCF4, 2, vec4(-NETCONF_SLIDE_X, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
+            break;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -730,7 +782,28 @@ void func_0000C2A8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000C2A8);
+void func_0000C2A8(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
+    s32 sel = l->unk6D0;
+    s32 info[0x20];
+
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_0000D284(D_0001DA48);
+        switch (sel) {
+        case 0:
+            info[0] = 0;
+            func_00001088(8, info);
+            func_0000DCA0(D_0001DD44, 2, vec4(-NETCONF_SLIDE_X, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
+            break;
+        case 1:
+            info[0] = sel;
+            func_00001088(8, info);
+            func_0000DCA0(D_0001DD30, 2, vec4(-NETCONF_SLIDE_X, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
+            break;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -956,7 +1029,13 @@ void func_0000C5E4(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000C5E4);
+void func_0000C5E4(void) {
+#if FW_VERSION >= 102
+    NC_KEY_FLAG = 0;
+#endif
+    func_00005C24(0);
+    func_00002C90(5);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1073,7 +1152,13 @@ void func_0000C87C(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000C87C);
+void func_0000C87C(void) {
+#if FW_VERSION >= 102
+    NC_KEY_FLAG = 0;
+#endif
+    func_00005C24(0);
+    func_00002C90(5);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1442,7 +1527,25 @@ void func_0000D0F0(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_0000D0F0);
+void func_0000D0F0(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    paf::PhMenuList *l = paf::WidgetCast<paf::PhMenuList>(w);
+    s32 sel = l->unk6D0;
+    s32 info[0x20];
+
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_0000D284(D_0001DA48);
+        if (sel == 1) {
+            info[0] = sel;
+            func_00001088(0xD, info);
+            func_0000DCA0(D_0001DDE4, 2, vec4(-NETCONF_SLIDE_X, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
+        } else if (sel == 0) {
+            info[0] = 0;
+            func_00001088(0xD, info);
+            func_0000DCA0(D_0001DCE0, 2, vec4(-NETCONF_SLIDE_X, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 201

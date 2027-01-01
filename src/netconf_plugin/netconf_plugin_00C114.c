@@ -44,7 +44,7 @@ extern "C" void func_00009074(const char *msg, paf::PhWidget *w, s32 kind, s32 c
 
 extern "C" s32 D_00014358;
 
-extern "C" s32 D_000140D4;
+extern "C" volatile s32 D_000140D4;
 
 void func_0000C114(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     s32 r;
@@ -70,7 +70,7 @@ extern "C" void func_000092E0(const char *msg, paf::PhWidget *w, s32 kind, s32 c
 
 extern "C" s32 D_00014358;
 
-extern "C" s32 D_00014424;
+extern "C" volatile s32 D_00014424;
 
 void func_0000C114(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     s32 r;
@@ -96,7 +96,7 @@ extern "C" void func_000092E0(const char *msg, paf::PhWidget *w, s32 kind, s32 c
 
 extern "C" s32 D_00014358;
 
-extern "C" s32 D_00014384;
+extern "C" volatile s32 D_00014384;
 
 void func_0000C114(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     s32 r;
@@ -152,7 +152,61 @@ void func_0000C21C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_0000C21C);
+/* last connection error and the countdown of its timer */
+#if FW_VERSION >= 150
+#define NC_LAST_ERROR D_00014420
+extern "C" void func_000093C0(void);
+#if FW_VERSION >= 152
+extern "C" volatile s32 D_00014384;
+#define NC_COUNTDOWN  D_00014384
+#else
+extern "C" volatile s32 D_00014424;
+#define NC_COUNTDOWN  D_00014424
+#endif
+#elif FW_VERSION >= 103
+#define NC_LAST_ERROR D_00013ED8
+#define NC_COUNTDOWN  D_000140D4
+extern "C" void func_00009138(void);
+#else
+#define NC_LAST_ERROR D_000131A0
+#define NC_COUNTDOWN  D_000131A4
+#endif
+
+void func_0000C21C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    s32 mask = 0x12;
+    s32 st;
+
+    if (func_0000015C() != 0) {
+        mask = 0x1A;
+    }
+    st = func_00004484(0x1A);
+    if ((st & mask) != 0) {
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Dec();
+        func_000004B4();
+        if ((st & 2) != 0) {
+            func_0000D024("page_testing_http", 0);
+        } else {
+#if FW_VERSION >= 150
+            func_000093C0();
+#elif FW_VERSION >= 103
+            func_00009138();
+#endif
+            NC_LAST_ERROR = func_00001DB0();
+            func_0000DBB0(D_0001F338, NETCONF_FADE_MS);
+        }
+    } else if (NC_COUNTDOWN != 0) {
+        NC_COUNTDOWN = NC_COUNTDOWN - 1;
+        if (NC_COUNTDOWN == 0) {
+            w->KillTimerCB(1);
+            vsh::BusyIcon_Dec();
+            func_000004B4();
+            NC_LAST_ERROR = 0x80110482;
+            func_0000D024(D_0001F368, 0);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -171,10 +225,6 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F550);
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F564);
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F5C8);
-#endif
-
 #if FW_VERSION < 103
 void func_00017D6C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
@@ -191,8 +241,6 @@ void func_00017D6C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 #if FW_VERSION == 103
 extern "C" void func_00009138(void);
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F5C8);
-
 void func_00017D6C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0) {
@@ -208,8 +256,6 @@ void func_00017D6C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_000093C0(void);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F5C8);
 
 void func_00017D6C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
@@ -383,7 +429,37 @@ void func_00017F68(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_00017F68);
+extern "C" s32 func_0000D6C8(void);
+extern "C" s32 func_0000DB5C_v150(void);
+extern "C" s32 func_0000DAC4(void);
+
+void func_00017F68(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    s32 r;
+
+    func_00005C24(0);
+    func_00002C90(0);
+    r = func_00001CFC();
+    if (r == 0) {
+        func_00000490();
+        vsh::BusyIcon_Inc();
+        w->SetInterval(1, 1000.0f, func_00018030, 0);
+    } else {
+#if FW_VERSION >= 150
+        func_000093C0();
+        D_00014420 = r;
+#if FW_VERSION >= 152
+        func_0000DAC4();
+#else
+        func_0000DB5C_v150();
+#endif
+#else
+        func_00009138();
+        D_00013ED8 = r;
+        func_0000D6C8();
+#endif
+        func_0000DBB0(D_0001F338, NETCONF_FADE_MS);
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -614,7 +690,6 @@ extern s32 D_0001390C;
 
 extern s32 D_00013EE0[2];
 
-
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F42C);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00C114", D_0001F438);
@@ -842,7 +917,24 @@ void func_00018A7C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_00018A7C);
+void func_00018A7C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_0000D284(D_0001F42C);
+        paf::PhInfoList *l = (w->FindChild(D_0001F550, 0) != 0 &&
+                              w->FindChild(D_0001F550, 0)->vIsInherit(paf::PhInfoList::WidgetType()))
+                                 ? (paf::PhInfoList *) w->FindChild(D_0001F550, 0) : 0;
+        if (l != 0) {
+            l->KillTimerCB(1);
+        }
+#if FW_VERSION >= 150
+        func_0000C038(0);
+#else
+        func_0000BC0C(0);
+#endif
+        func_0000DBB0(D_0001F564, NETCONF_FADE_MS);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

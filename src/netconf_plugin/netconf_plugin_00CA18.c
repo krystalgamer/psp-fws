@@ -79,7 +79,30 @@ s32 func_0000CB30(void *arg)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CB30);
+s32 func_0000CB30(void *arg)
+{
+    const char *name;
+    paf::PhScene *root;
+
+    if (D_000131C4.count == 0 || D_000131C0 == 0) {
+        return -1;
+    }
+    name = D_000131C4.top().name;
+    root = D_000131C0->PageRoot(name);
+    if (root != 0) {
+        D_000131C0->PageActivate(name);
+        root->unk1FE = 1;
+        root->unk1FF = 1;
+        root->UpdateCameras();
+    } else {
+        D_000131C0->PageOpen(name, 0, 0);
+        if (D_000131C0->PageRoot(name) == 0) {
+            return -1;
+        }
+        D_000131C0->PageActivate(name);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 152

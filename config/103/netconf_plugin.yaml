@@ -69,7 +69,7 @@ segments:
       - [0x9ED8, c, netconf_plugin_009490]
       - [0xA0C4, c, netconf_plugin_00965C]
       - [0xABE4, c, netconf_plugin_00A118]
-      - [0xBDDC, c, netconf_plugin_00B2E4]
+      - [0xBDAC, c, netconf_plugin_00B2E4]
       - [0xCCD0, c, netconf_plugin_00C114]
       - [0xD6C8, c, netconf_plugin_00CA18]
       - [0xDCFC, c, netconf_plugin_100_D024]

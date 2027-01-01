@@ -267,7 +267,17 @@ void func_0000D7E0(void *arg)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000D7E0);
+void func_0000D7E0(void *arg)
+{
+    if (D_000131C4.count != 0) {
+        paf::PhWidget *p = func_0000D2EC((paf::PhWidget *) D_000131C0->PageRoot(D_000131C4.top().name));
+
+        p->SetAnim(0x1000003, D_000131E0.time, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+        p->SetPos_ontimer(D_000131E0.color * -1.0f, 0);
+        p->KillTimerCB(0x1000001);
+        p->SetAnim(0x1000001, D_000131E0.time, 0.0f, 4, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    }
+}
 #endif
 
 #if FW_VERSION < 201
