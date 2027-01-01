@@ -2001,7 +2001,114 @@ s32 func_000A2358(u8 *src, s32 srcW, s32 srcH, SceFontGlyphImage *img, s32 clipX
     return 0;
 }
 #else
-INCLUDE_ASM("nonmatchings/pafmini_0A26F0", func_000A2358);
+s32 func_000A2358(u8 *src, s32 srcW, s32 srcH, SceFontGlyphImage *img, s32 clipX, s32 clipY, u32 clipW, u32 clipH) {
+    u32 hi, lo, c;
+    s32 y0, x0, frac;
+    u8 *d;
+    u8 *dst;
+    u8 *line;
+    s32 bottom, left, top, right;
+    s32 row, col;
+    s32 nibble;     /* 1: the right pixel of the byte */
+    s32 xByte;
+    s32 done;
+    y0 = img->yPos64 >> 6;
+    x0 = img->xPos64 >> 6;
+    d = img->buffer;
+    d += y0 * img->bytesPerLine + (img->xPos64 >> 7);
+    dst = d;
+    top = clipY < 0 ? 0 : clipY;
+    line = src;
+    frac = img->xPos64 % 64;
+    if (frac < 0) {
+        frac += 64;
+    }
+    bottom = clipY + clipH;
+    if (img->bufHeight < (u32) bottom) {
+        bottom = img->bufHeight;
+    }
+    left = clipX < 0 ? 0 : clipX;
+    right = clipX + clipW > img->bufHeight ? img->bufWidth : clipX + clipW;
+    for (row = 0; row < srcH; row++) {
+        done = 0;
+        src = line;
+        d = dst;
+        nibble = x0 % 2;
+        if (nibble < 0) {
+            nibble = -nibble;
+        }
+        xByte = x0 >> 1;
+        if (y0 + row >= top && y0 + row < bottom) {
+            for (col = 0; done == 0 && col < srcW; col++) {
+                if (xByte >= 0 && x0 + col >= left && x0 + col < right) {
+                    c = *src++;
+                    hi = (frac * c) >> 6;
+                    switch (nibble) {
+                    case 0:
+                    default:
+                        lo = (*d & 0xF) + (c - hi);
+                        if (lo >= 16) {
+                            lo = 15;
+                        }
+                        *d = (*d & ~0xF) | lo;
+                        hi += (*d & 0xF0u) >> 4;
+                        if (hi >= 16) {
+                            hi = 15;
+                        }
+                        *d = (*d & 0xF) | (hi << 4);
+                        break;
+                    case 1:
+                        lo = ((*d & 0xF0u) >> 4) + (c - hi);
+                        if (lo >= 16) {
+                            lo = 15;
+                        }
+                        *d = (*d & 0xF) | (lo << 4);
+                        d++;
+                        if (xByte + 1 < img->bytesPerLine) {
+                            hi += *d & 0xF;
+                            if (hi >= 16) {
+                                hi = 15;
+                            }
+                            *d = (*d & ~0xF) | hi;
+                        }
+                        xByte++;
+                        break;
+                    }
+                } else if (x0 + col >= right) {
+                    break;
+                } else {
+                    c = *src++;
+                    hi = (frac * c) >> 6;
+                    switch (nibble) {
+                    case 0:
+                        break;
+                    case 1:
+                        d++;
+                        if (x0 + col + 1 >= img->bufWidth) {
+                            done = 1;
+                        } else {
+                            if (xByte + 1 >= 0 && xByte + 1 < img->bytesPerLine) {
+                                hi += *d & 0xF;
+                                if (hi >= 16) {
+                                    hi = 15;
+                                }
+                                *d = (*d & ~0xF) | hi;
+                            }
+                            xByte++;
+                        }
+                        break;
+                    }
+                }
+                nibble ^= 1;
+            }
+        } else if (y0 + row >= bottom) {
+            break;
+        }
+        line += srcW;
+        dst += img->bytesPerLine;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200

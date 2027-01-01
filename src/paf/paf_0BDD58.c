@@ -738,7 +738,7 @@ void func_000C1CA0(struct Unk_func_000C1CA0_0 *arg0, s32 *arg1, s32 arg2) {
     arg0->unk60 = arg2;
 }
 
-#if FW_VERSION >= 152
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0BDD58", _ZN3paf7PhSPrim11SetupMatrixEPKNS_8PhWidgetE);
 #endif
 
@@ -763,7 +763,7 @@ struct W_69A64 {
 };
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 200
 s32 W_69A64::Method(char *parent) {
     if ((this->flags & 0x205C000) == 0 && (*(u32 *) (parent + 0x204) & 7) == 0) {
         sceGumLoadMatrix(this->mat);
@@ -1231,7 +1231,7 @@ struct Ctx_C2614 {
 };
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 200
 s32 Prim_C2614::Draw(Ctx_C2614 *ctx) {
     if ((this->flags04 & 0x0205C000) == 0 && (ctx->flags204 & 7) == 0) {
         sceGumLoadMatrix(&this->mat70);

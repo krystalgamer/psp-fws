@@ -477,3 +477,5 @@ func_00018ED4 = func_00018DD8;
 func_00018F0C = func_00018E10;
 func_0001C9EC = _ZN8Obj1C9EC7SetModeEi;
 func_0001D378 = _ZN8Obj1D37812Method_1D378Ev;
+_ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1ERKS2_ = func_00012F80;
+func_0005A4B4 = _ZN9Seek5AB0C7RequestEiii;

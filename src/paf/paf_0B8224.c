@@ -720,7 +720,7 @@ struct FmtWStr_B95A0 {
 namespace paf {
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 FmtWStr_B95A0 FormatString(
     const wchar_t *fmt,
     const wchar_t *a1, const wchar_t *a2, const wchar_t *a3,
@@ -762,7 +762,7 @@ FmtWStr_B95A0 FormatString(
 }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0B8224", _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_);
 #endif
 

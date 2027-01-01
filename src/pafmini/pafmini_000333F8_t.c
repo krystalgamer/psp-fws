@@ -1122,7 +1122,7 @@ s32 func_00010E38(struct Unk_func_00010E38_0 *arg0) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 INCLUDE_RODATA("nonmatchings/pafmini_000333F8_t", D_000D1AC0);
 #endif
 
@@ -1130,8 +1130,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_000333F8_t", D_000D1AC0);
 struct IoStat_35F3C {
     u32 mode;
     u32 attr;
-    u32 sizeLo;
-    u32 sizeHi;
+    s64 size;
     u8 pad10[0x48];
 };
 extern "C" {
@@ -1174,12 +1173,12 @@ extern "C" s32 func_00035858(void *path, u32 mode, u32 isCph, void **outBuf, u32
         if (sceIoGetstat((const char *)path, &st) != 0) goto fail_handle;
     }
 
-    fileSize = st.sizeLo;
+    fileSize = (u32)st.size;
     if (mode == 0) {
         buf = (void *)sce_paf_private_malloc(fileSize);
         readSize = fileSize;
         if (buf == 0) { err = -3; goto fail_buf; }
-        if (sceIoRead((s32)handle, buf, st.sizeLo) < 0) { err = -2; goto fail_buf; }
+        if (sceIoRead((s32)handle, buf, (u32)st.size) < 0) { err = -2; goto fail_buf; }
         sceIoClose((s32)handle);
         handle = (void *)-1;
     } else {
@@ -1221,7 +1220,83 @@ fail_cph:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00035858);
+extern "C" s32 func_00035858(void *path, u32 mode, u32 isCph, void **outBuf, u32 *outSize, u32 *outHandle, u32 *outFileSize) {
+    u32 hdr[0x28];
+    IoStat_35F3C st;
+    char *cphPath = 0;
+    void *handle;
+    void *buf;
+    u32 readSize;
+    u32 fileSize;
+    s32 err;
+
+    if (isCph == 1) {
+        u32 len = sce_paf_private_strlen((const char *)path) + sce_paf_private_strlen("cph:") + 1;
+        cphPath = (char *)sce_paf_private_malloc(len);
+        if (cphPath == 0) { err = -3; goto fail_cph; }
+        sce_paf_private_snprintf(cphPath, len, "%s%s", "cph:", path);
+    }
+
+    if (isCph == 1) {
+        handle = (void *)sceIoOpen(cphPath, 1, 0x1FF);
+        if ((s32)handle < 0) { err = -1; goto fail_handle; }
+        sceIoIoctl((s32)handle, 0x4000001, D_000D1AC0, 0x10, 0, 0);
+        err = sceIoGetstat(cphPath, &st);
+        if (err != 0) { err = -2; goto fail_handle; }
+    } else {
+        handle = (void *)sceIoOpen((const char *)path, 1, 0x1FF);
+        if ((s32)handle < 0) { err = -1; goto fail_handle; }
+        err = sceIoGetstat((const char *)path, &st);
+        if (err != 0) { err = -2; goto fail_handle; }
+    }
+
+    fileSize = st.size;
+    if (mode == 0) {
+        buf = (void *)sce_paf_private_malloc(fileSize);
+        readSize = fileSize;
+        if (buf == 0) { err = -3; goto fail_buf; }
+        err = sceIoRead((s32)handle, buf, (u32)st.size);
+        if (st.size != err) { err = -2; goto fail_buf; }
+        sceIoClose((s32)handle);
+        handle = (void *)-1;
+    } else {
+        if ((s32)sceIoLseek((s32)handle, (s64)0x10, 0) < 0) { err = -1; goto fail_handle; }
+        err = sceIoRead((s32)handle, hdr, 0x94);
+        if (err != 0x94) { err = -2; goto fail_handle; }
+        if ((s32)sceIoLseek((s32)handle, (s64)0, 0) < 0) { err = -1; goto fail_handle; }
+        readSize = hdr[14] + hdr[15];
+        buf = (void *)sce_paf_private_malloc(readSize);
+        err = sceIoRead((s32)handle, buf, readSize);
+        if (err != readSize) { err = -2; goto fail_buf; }
+    }
+
+    if (cphPath != 0) {
+        sce_paf_private_free(cphPath);
+    }
+    *outSize = readSize;
+    *outBuf = buf;
+    *outFileSize = fileSize;
+    *outHandle = (u32)handle;
+    return 0;
+
+fail_buf:
+    if (buf != 0) {
+        sce_paf_private_free(buf);
+    }
+fail_handle:
+    if (handle != 0) {
+        sceIoClose((s32)handle);
+    }
+fail_cph:
+    if (cphPath != 0) {
+        sce_paf_private_free(cphPath);
+    }
+    *outSize = 0;
+    *outBuf = 0;
+    *outFileSize = 0;
+    *outHandle = 0;
+    return err;
+}
 #endif
 
 #if FW_VERSION < 201
