@@ -409,19 +409,7 @@ void func_0000DDA8(const vec4 &color, float time) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DE28);
-
-void func_0000DEB8(void) {
-    func_0000DE28(1, 0xFFFF);
-}
-
-void func_0000DED8(void) {
-    func_0000DE28(0, 0xFFFF);
-}
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* this TU's globals (.bss 0x131C0-0x13208, in definition order); the page stack and the transition are
    constructed and destroyed by its static initialization (func_0000DE28, called by _GLOBAL__I/_D
    func_0000DEB8/func_0000DED8 from .ctors/.dtors) */

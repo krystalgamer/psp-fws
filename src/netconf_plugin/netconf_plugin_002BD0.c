@@ -48,7 +48,15 @@ void func_00002BD0(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_002BD0", func_00002F6C);
+extern "C" s32 func_00002F6C(void)
+{
+    if ((D_000142F0 & 0x80) != 0) {
+        func_00002C90(0);
+        vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) paf::Framework::Instance()->locale));
+        D_000142EC = 0;
+        D_000142F0 = 0;
+    }
+}
 #endif
 
 #if FW_VERSION == 103
@@ -108,7 +116,15 @@ void func_00002C68(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netconf_plugin_002BD0", func_00002E60);
+extern "C" void func_00002E60(void)
+{
+    if ((D_00013DB0 & 0x80) != 0) {
+        func_00002C90(0);
+        vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) paf::Framework::Instance()->locale));
+        D_0001307C = 0;
+        D_00013DB0 = 0;
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -664,11 +680,35 @@ s32 func_000037E0(paf::PhWidget *w, const char *s, s32 n, s32 a)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_002BD0", func_00003C34);
+extern "C" int sce_paf_private_toupper(int c);
+
+extern "C" void func_00003C34(paf::PhWidget *w, s32 a)
+{
+    char addr[0x14];
+    s32 i;
+
+    ((s32 (*)(char *, s32)) func_0000ED7C)(addr, sizeof(addr) - 1);
+    for (i = 0; addr[i] != 0 && i < 0x13; i++) {
+        addr[i] = sce_paf_private_toupper(addr[i]);
+    }
+    func_000037E0(w, addr, 0x13, a);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netconf_plugin_002BD0", func_00003A94);
+extern "C" int sce_paf_private_toupper(int c);
+
+extern "C" void func_00003A94(paf::PhWidget *w, s32 a)
+{
+    char addr[0x14];
+    s32 i;
+
+    ((s32 (*)(char *, s32)) func_0000ED7C)(addr, sizeof(addr) - 1);
+    for (i = 0; addr[i] != 0 && i < 0x13; i++) {
+        addr[i] = sce_paf_private_toupper(addr[i]);
+    }
+    func_000037E0(w, addr, 0x13, a);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -703,19 +743,7 @@ s32 func_00006538(paf::PhWidget *w, s32 v, s32 a)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_002BD0", func_00006668);
-
-void func_00003B24(void) {
-    func_00006668(1, 0xFFFF);
-}
-
-void func_00003B44(void) {
-    func_00006668(0, 0xFFFF);
-}
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* static-init globals (the module's icon and title; func_00006668/3B24/3B44 are their init/destroy and end
    this object; the string methods and SurfaceRCPtr instances that follow are netconf_plugin_003B64.c) */
 paf::SurfaceRCPtr<paf::Surface> D_0002065C;

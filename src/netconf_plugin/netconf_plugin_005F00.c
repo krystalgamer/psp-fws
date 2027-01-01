@@ -1856,11 +1856,34 @@ void func_0000E3B8(NetconfPage *page)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_000092E0);
+void func_000093A4(void);
+
+extern "C" void func_000092E0(const char *msg, paf::PhWidget *w, s32 kind, NetconfDoneCb cb)
+{
+    paf::PhWidget *root = w->unk1D0;
+
+    D_0001437C.msg = msg;
+    D_0001437C.unk14 = kind;
+    D_0001437C.done = cb;
+    D_0001437C.unk0C = 0;
+    D_0001437C.unk08 = 0;
+    D_0001437C.unk04 = 0;
+    D_0001437C.unk10 = 0;
+    {
+        const u16 *text = (const u16 *) func_0000D230(msg, -1);
+        VWStrLocal s;
+
+        s.str.Assign(text);
+        D_0001437C.dialog = sceVshCommonGui_1A6F3382(root, &s.str, D_0001437C.unk14, (void (*)(void)) D_0001437C.done, D_0001437C.unk10, 1, &D_0001437C);
+    }
+    if (D_0001437C.dialog != 0) {
+        D_0001437C.dialog->SetDeleteHandler((void (*)(void *)) func_000093A4, &D_0001437C);
+    }
+}
 
 void func_000093A4(void) {
-    if (D_0001437C.unk1C != 0) {
-        D_0001437C.unk1C = 0;
+    if (D_0001437C.dialog != 0) {
+        D_0001437C.dialog = 0;
     }
 }
 
@@ -1885,13 +1908,36 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_00008EDC);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_00009074);
+void func_0000916C(void);
+
+extern "C" void func_00009074(const char *msg, paf::PhWidget *w, s32 kind, NetconfDoneCb cb)
+{
+    paf::PhWidget *root = w->unk1D0;
+
+    D_0001402C.msg = msg;
+    D_0001402C.unk14 = kind;
+    D_0001402C.done = cb;
+    D_0001402C.unk0C = 0;
+    D_0001402C.unk08 = 0;
+    D_0001402C.unk04 = 0;
+    D_0001402C.unk10 = 0;
+    {
+        const u16 *text = (const u16 *) func_0000D230(msg, -1);
+        VWStrLocal s;
+
+        s.str.Assign(text);
+        D_0001402C.dialog = sceVshCommonGui_1A6F3382(root, &s.str, D_0001402C.unk14, (void (*)(void)) D_0001402C.done, D_0001402C.unk10, 1, &D_0001402C);
+    }
+    if (D_0001402C.dialog != 0) {
+        D_0001402C.dialog->SetDeleteHandler((void (*)(void *)) func_0000916C, &D_0001402C);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/netconf_plugin_005F00", func_00009138);
 
 void func_0000916C(void) {
-    if (D_0001402C.unk1C != 0) {
-        D_0001402C.unk1C = 0;
+    if (D_0001402C.dialog != 0) {
+        D_0001402C.dialog = 0;
     }
 }
 #endif

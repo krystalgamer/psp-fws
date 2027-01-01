@@ -244,7 +244,7 @@ typedef struct NetconfReq13108 {
 #endif
     NetconfDoneCb done;     /* +0x10, +0x14 (1.02), +0x18 (1.03 on) */
 #if FW_VERSION >= 103
-    s32 unk1C;
+    vsh::MessageDialog *dialog; /* +0x1C the open dialog */
 #endif
 } NetconfReq13108;
 
@@ -728,7 +728,14 @@ public:
 enum Locale {};
 extern "C++" {
 namespace vsh {
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
+class RebootLock {
+public:
+    RebootLock();
+    ~RebootLock();
+};
+#endif
+#if FW_VERSION < 201
     const wchar_t *GetString_Back(Locale);
     const wchar_t *GetString_Enter(Locale);
     const wchar_t *GetString_Option(Locale);
@@ -3055,7 +3062,7 @@ M2C_UNK sceUtilityGetSystemParamInt(M2C_UNK, s32);
 int sceUtilitySetNetParam(int param, const void *data);
 M2C_UNK sceUtilitySetNetParamLatestID(...);
 int sceUtilitySetSystemParamInt(int id, int value);
-s32 sceVshCommonGui_1A6F3382(paf::PhWidget *root, VWStr *msg, s32 type, void (*cb)(void), s32 a, s32 b, s32 c);
+vsh::MessageDialog *sceVshCommonGui_1A6F3382(paf::PhWidget *root, VWStr *msg, s32 type, void (*cb)(void), s32 a, s32 b, void *user);
 M2C_UNK sceVshCommonGui_7B52F0E6(s32, M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK);
 s32 sceVshCommonGui_D4353F96(paf::SurfaceRCPtr<paf::Surface> tex, const u16 *title, const u16 *text);
 M2C_UNK sceVshCommonUtil_0587F20C(M2C_UNK *, s32, s32);

@@ -54,7 +54,21 @@ void func_0000B2E4(void)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000C0D0);
+extern s32 D_00014418;
+
+extern "C" void func_0000C0D0(void)
+{
+    if (D_00014418 == 0) {
+        if (func_0000B2D8() != 0) {
+            func_0000D284("snd_system_ok");
+        }
+    } else {
+        func_0000B2CC(0);
+        func_0000DBB0((const char *) &D_00012030, NETCONF_FADE_MS);
+    }
+    func_00005C24(0);
+    func_00002C90(2);
+}
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012030);
 
@@ -62,7 +76,21 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000C14C);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000BDC4);
+extern s32 D_00013ED0;
+
+extern "C" void func_0000BDC4(void)
+{
+    if (D_00013ED0 == 0) {
+        if (func_0000B2D8() != 0) {
+            func_0000D284("snd_system_ok");
+        }
+    } else {
+        func_0000B2CC(0);
+        func_0000DBB0((const char *) &D_00012030, NETCONF_FADE_MS);
+    }
+    func_00005C24(0);
+    func_00002C90(2);
+}
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012030);
 
@@ -70,7 +98,17 @@ INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000BE40);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000BCA4);
+extern s32 D_00013ED0;
+
+extern "C" void func_0000BCA4(void)
+{
+    if (D_00013ED0 != 0) {
+        func_0000B2CC(0);
+        func_0000DBB0((const char *) &D_00012030, NETCONF_FADE_MS);
+    }
+    func_00005C24(0);
+    func_00002C90(2);
+}
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012030);
 
@@ -177,8 +215,6 @@ extern s32 D_00013ED0;
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00013108);
-
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001310C);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00013110);
@@ -202,8 +238,6 @@ void func_0000B478(paf::PhHandler *arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern s32 D_00014418;
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001346C);
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2F0);
 
@@ -275,7 +309,71 @@ void func_0000B500(paf::PhWidget *w)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000B500);
+#if FW_VERSION >= 152
+extern NetconfStatusEntry D_00013D30[];
+#define NC_STATUS_ROWS  D_00013D30
+#elif FW_VERSION >= 150
+extern NetconfStatusEntry D_00013DD0[];
+#define NC_STATUS_ROWS  D_00013DD0
+#elif FW_VERSION >= 103
+extern NetconfStatusEntry D_00013A7C[];
+#define NC_STATUS_ROWS  D_00013A7C
+#else
+extern NetconfStatusEntry D_0001388C[];
+#define NC_STATUS_ROWS  D_0001388C
+#endif
+#if FW_VERSION >= 150
+extern s32 D_00014418;
+#define NC_STATUS_ERROR D_00014418
+#else
+#define NC_STATUS_ERROR D_00013ED0
+#endif
+
+void func_0000B500(paf::PhWidget *w)
+{
+    paf::PhInfoList *list = paf::WidgetCast<paf::PhInfoList>(w);
+    s32 info[0x20];
+    s32 n = 0xD;
+    s32 r = sceNetApctlGetInfo(0xD, (s32) info);
+    s32 ok;
+    s32 i;
+
+    if (r == 0 && info[0] == 1) {
+        NC_STATUS_ROWS[13].name = 0;
+        NC_STATUS_ROWS[13].func = func_000171C0;
+        NC_STATUS_ROWS[14].name = 0;
+        NC_STATUS_ROWS[14].func = func_000172A8;
+        n = 0xF;
+    }
+    if (func_0000B2D8() != 0) {
+        NC_STATUS_ROWS[n].name = D_0001F1D8;
+        NC_STATUS_ROWS[n].func = func_000174C0;
+        n++;
+    }
+    list->SetItemNum(n);
+    list->vfunc80(1, 0x1B, 7.6049995f);
+    list->vfunc84(0x65, 0x12, vec4(200.0f, 0.0f, 0.0f, 1.0f));
+    list->vfunc80(0x65, 0x20, 2.0f);
+    list->SetStyle(0x65, 0x21, true);
+    ok = r == 0;
+    for (i = 0; i < n && ok; i++) {
+        NetconfStatusEntry *e = &NC_STATUS_ROWS[i];
+
+        if (e->name != 0) {
+            VWStr s((const u16 *) func_0000D230(e->name, -1));
+            w->vfuncB0(&s, (i << 16) | 0xC8);
+        }
+        if (e->func != 0) {
+            r = e->func(w, (i << 16) | 0xC9);
+            ok = r == 0;
+        }
+    }
+    NC_STATUS_ERROR = r;
+    if (r >= 0) {
+        w->SetStyle(0x100C9, 0x21, false);
+        w->SetInterval(1, 3000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000B478, 0);
+    }
+}
 #endif
 
 #if FW_VERSION < 201

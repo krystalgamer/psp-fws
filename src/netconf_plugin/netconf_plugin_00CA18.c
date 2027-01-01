@@ -106,19 +106,51 @@ s32 func_0000CB30(void *arg)
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000DAC4);
+extern "C" s32 func_0000DAC4(void)
+{
+    if (D_000131C4.count == 0 || D_000131C0 == 0) {
+        return -1;
+    }
+    D_000131C0->PageClose(D_000131C4.top().name);
+    func_0000DFB4(&D_000131C4);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000DB5C_v150);
+extern "C" s32 func_0000DB5C_v150(void)
+{
+    if (D_000131C4.count == 0 || D_000131C0 == 0) {
+        return -1;
+    }
+    D_000131C0->PageClose(D_000131C4.top().name);
+    func_0000DFB4(&D_000131C4);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CC04);
+extern "C" s32 func_0000CC04(void)
+{
+    if (D_000131C4.count == 0 || D_000131C0 == 0) {
+        return -1;
+    }
+    D_000131C0->PageClose(D_000131C4.top().name);
+    func_0000DFB4(&D_000131C4);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000D6C8);
+extern "C" s32 func_0000D6C8(void)
+{
+    if (D_000131C4.count == 0 || D_000131C0 == 0) {
+        return -1;
+    }
+    D_000131C0->PageClose(D_000131C4.top().name);
+    func_0000DFB4(&D_000131C4);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100

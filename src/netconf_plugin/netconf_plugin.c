@@ -5,16 +5,6 @@
 #include "common.h"
 #include "netconf_plugin_decls.h"
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-namespace vsh {
-class RebootLock {
-public:
-    RebootLock();
-    ~RebootLock();
-};
-}
-#endif
-
 /* 1.00 registers ordinary handlers, later versions internal ones (LinkDiscoverSkip removes an adhocctl one) */
 #if FW_VERSION == 100
 #define ADHOCCTL_ADD_HANDLER(func, arg) sceNetAdhocctlAddHandler(func, arg)
@@ -10003,8 +9993,8 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_00010C5C);
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 void func_000093A4(void) {
-    if (D_0001437C.unk1C != 0) {
-        D_0001437C.unk1C = 0;
+    if (D_0001437C.dialog != 0) {
+        D_0001437C.dialog = 0;
     }
 }
 #endif

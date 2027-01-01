@@ -54,7 +54,23 @@ INCLUDE_RODATA("nonmatchings/netconf_plugin_008A64", D_0001E458);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_008A64", func_00008B9C);
+extern "C" void sceVshCommonGui_614630E6(paf::View *view, const char *page, const char *plane, s32 wide, const char *list, s32 a, s32 b);
+
+void func_00008B9C(void)
+{
+    paf::View *view = (paf::View *) func_0000D204();
+
+    switch (paf::Framework::Instance()->locale) {
+    case 1:
+    case 8:
+        sceVshCommonGui_614630E6(view, (const char *) &D_0001E458, "plane_option_apnet", 1, (const char *) &D_0001E468, 0, 0);
+        break;
+    default:
+        sceVshCommonGui_614630E6(view, (const char *) &D_0001E458, "plane_option_apnet", 0, (const char *) &D_0001E468, 0, 0);
+        break;
+    }
+    D_0001315C = 1;
+}
 #endif
 
 #if FW_VERSION < 150

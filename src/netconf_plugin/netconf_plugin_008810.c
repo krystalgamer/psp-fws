@@ -56,7 +56,7 @@ void func_00011718(const char *msg, NetconfDoneCb cb)
     } else {
         D_0001402C.done = func_000089C0;
     }
-    D_0001402C.unk1C = 0;
+    D_0001402C.dialog = 0;
     func_0000D024(D_0001E43C, 0);
 }
 #endif
@@ -74,7 +74,7 @@ void func_00011718(const char *msg, NetconfDoneCb cb)
     } else {
         D_0001437C.done = func_000089C0;
     }
-    D_0001437C.unk1C = 0;
+    D_0001437C.dialog = 0;
     func_0000D024(D_0001E43C, 0);
 }
 
@@ -90,7 +90,7 @@ void func_00009458(const char *msg, s32 b, s32 c, NetconfDoneCb cb)
     } else {
         D_0001437C.done = func_000089C0;
     }
-    D_0001437C.unk1C = 0;
+    D_0001437C.dialog = 0;
     func_0000D024(D_0001E43C, 0);
 }
 #endif
@@ -125,7 +125,7 @@ void func_00009058(const char *msg, s32 b, s32 c, NetconfDoneCb cb)
     } else {
         D_0001402C.done = func_000089C0;
     }
-    D_0001402C.unk1C = 0;
+    D_0001402C.dialog = 0;
     func_0000D024(D_0001E43C, 0);
 }
 #endif

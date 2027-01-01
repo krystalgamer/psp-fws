@@ -90,7 +90,13 @@ segments:
       - { start: 0x100F0, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0x10310, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x105A0, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0x105A4, type: .rodata, name: netconf_plugin_002BD0, linker_section: .ctors }
+      - { start: 0x105A8, type: .rodata, name: netconf_plugin_100_D024, linker_section: .ctors }
+      - { start: 0x105AC, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0x105B0, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0x105B4, type: .rodata, name: netconf_plugin_002BD0, linker_section: .dtors }
+      - { start: 0x105B8, type: .rodata, name: netconf_plugin_100_D024, linker_section: .dtors }
+      - { start: 0x105BC, type: rodata, name: dtors_end, linker_section: .dtors }
       - { start: 0x105C0, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0x105C4, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x105C8, .rodata, netconf_plugin]
@@ -120,6 +126,10 @@ segments:
     bss_size: 0x8E4
     subsegments:
       - [0x131B0, data, netconf_plugin_data]
-      - { start: 0x13998, type: bss, vram: 0x13920 }
+      - { start: 0x13998, type: bss, vram: 0x13920, name: bss_13920 }
+      - { start: 0x13998, type: .bss, vram: 0x13DB8, name: netconf_plugin_002BD0 }
+      - { start: 0x13998, type: bss, vram: 0x13DD4, name: bss_13DD4 }
+      - { start: 0x13998, type: .bss, vram: 0x13EF0, name: netconf_plugin_100_D024 }
+      - { start: 0x13998, type: bss, vram: 0x13F38, name: bss_13F38 }
   - [0x13998, bin, elf_trailer]
   - [0x1E168]
