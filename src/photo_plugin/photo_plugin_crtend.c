@@ -260,13 +260,10 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_crtend", D_00025100);
 INCLUDE_RODATA("nonmatchings/photo_plugin_crtend", D_00025118);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_crtend", D_00025130);
-
 #endif
 
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/photo_plugin_crtend", D_00025020);
-
-
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

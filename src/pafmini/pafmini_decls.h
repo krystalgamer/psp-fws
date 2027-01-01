@@ -9802,6 +9802,10 @@ void func_0009182C(struct Unk_func_0009182C_0 *arg0);
 struct Pool_91848;
 struct Node_91848;
 s32 func_00091848(struct Pool_91848 *, struct Node_91848 *, void *);
+#elif FW_VERSION <= 152
+struct AllocAB40C_150;
+struct FreeNodeAB40C_150;
+s32 func_00091848(struct AllocAB40C_150 *, struct FreeNodeAB40C_150 *, u32);
 #else
 s32 func_00091848(s32, s32, s32);
 #endif

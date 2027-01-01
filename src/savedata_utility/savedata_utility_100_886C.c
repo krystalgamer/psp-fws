@@ -323,39 +323,15 @@ extern "C" bool func_0000A41C(void) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 250
 /* free space, sector and cluster figures of the memory stick */
 extern "C" s32 func_00013A90(long *a, long *b, SuDevCount *c, s32 *d);
-struct SdDevSpace {
-    void *vptr;
-    s32 unk4;
-    s32 unk8;
-    long unkC;
-    SuDevCount unk10;
-    s32 unk14;
-    long unk18;
-};
-
 extern "C" s32 func_0000A46C_v150(SdDevSpace *o) {
     return func_00013A90(&o->unkC, &o->unk18, &o->unk10, &o->unk14);
 }
 #endif
 
 #if FW_VERSION == 152
-struct SdDevSpace {
-    void *vptr;
-    s32 unk4;
-    s32 unk8;
-    long unkC;
-    SuDevCount unk10;
-    s32 unk14;
-    long unk18;
-};
-
-extern "C" s32 func_0000A448(SdDevSpace *o) {
-    return func_00013A90(&o->unkC, &o->unk18, &o->unk10, &o->unk14);
-}
-
 extern "C" void func_00008BE8(paf::PhWidget *, paf::PhEvent *evt, Ctx_8BE8 *ctx) {
     u16 type = evt->type;
     if (ctx == 0) return;
@@ -383,7 +359,7 @@ extern "C" void func_00008BE8(paf::PhWidget *, paf::PhEvent *evt, Ctx_8BE8 *ctx)
         case 2: {
             ctx->b4 = true;
 #if FW_VERSION >= 150
-            if (func_0000A448((SdDevSpace *) ctx) < 0) return;
+            if (func_0000A46C_v150((SdDevSpace *) ctx) < 0) return;
 #else
             if (func_00013A90(&ctx->fC, &ctx->f18, &ctx->f10, &ctx->f14) < 0) return;
 #endif
@@ -860,11 +836,104 @@ s32 func_000091D4(const u16 *p, const u16 *q)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_100_886C", func_0000AB64);
+/* the entry of the list with the save name `name`, 0 if there is none */
+extern "C" s32 func_0000AB64(SuTable10 *t, const char *name, s32 size) {
+    s32 i;
+    if (name == 0 || size == 0) {
+        return 0x80103008;
+    }
+    for (i = 0; i < size; i++) {
+        if (name[i] == 0) {
+            break;
+        }
+    }
+    if (i == size) {
+        return 0x80103008;
+    }
+    s32 len = i;
+    for (i = 0; i < t->count; i++) {
+        if (t->buf[i].unk30 != 0 && sce_paf_private_strncmp((const char *) t->buf[i].unk30, name, len) == 0) {
+            return i;
+        }
+    }
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/savedata_utility_100_886C", func_0000AC58);
+/* the newest (or oldest) entry of the list; `used`: for the oldest, only entries with the flag count */
+extern "C" s32 func_0000AC58(SuTable10 *t, bool newest, bool used) {
+    s32 ret = 0;
+    SuEntry34 *best;
+    s32 i;
+    if (t->buf == 0) {
+        return ret;
+    }
+    if (t->count == 0) {
+        return ret;
+    }
+    s32 want = newest ? 1 : -1;
+    if (used && !newest) {
+        if (t->count == t->unk150_0C) {
+            return ret;
+        }
+        for (i = 0; i < t->count; i++) {
+            if (t->used[i] != 0) {
+                break;
+            }
+        }
+        best = &t->buf[i];
+        for (; i < t->count; i++) {
+            if (t->used[i] == 0) {
+                continue;
+            }
+            SuEntry34 *e = &t->buf[i];
+            s32 r = func_000091D4((const u16 *) best->mtime, (const u16 *) e->mtime);
+            if (r == want) {
+                best = e;
+            } else if (r == 0 && func_00009188(best->name, e->name) == want) {
+                best = &t->buf[i];
+            }
+        }
+    } else {
+        if (used && t->count == t->unk150_0C) {
+            return ret;
+        }
+        best = t->buf;
+        for (i = 1; i < t->count; i++) {
+            SuEntry34 *e = &t->buf[i];
+            s32 r = func_000091D4((const u16 *) best->mtime, (const u16 *) e->mtime);
+            if (r == want) {
+                best = e;
+            } else if (r == 0 && func_00009188(best->name, e->name) == want) {
+                best = &t->buf[i];
+            }
+        }
+    }
+    ret = best - t->buf;
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/savedata_utility_100_886C", func_0000AE40);
+/* the first (or last) entry of the list whose "used" flag is `value` */
+extern "C" s32 func_0000AE40(SuTable10 *t, bool forward, bool value) {
+    u8 *flags = t->used;
+    if (flags == 0) {
+        return 0;
+    }
+    s32 i;
+    if (forward) {
+        for (i = 0; i < t->count; i++) {
+            if (flags[i] == value) {
+                return i;
+            }
+        }
+    } else {
+        for (i = t->count; i > 0; i--) {
+            if (flags[i - 1] == value) {
+                return i - 1;
+            }
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 250

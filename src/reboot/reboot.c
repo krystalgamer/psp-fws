@@ -1,6 +1,6 @@
 /* compiler[151]: 1.6.1 */
 /* compiler[150]: 1.6.1 */
-/* cflags[150,151]: -O2 -frename-registers -mno-split-addresses */
+/* cflags[150,151]: -O2 -frename-registers -fno-builtin -mno-split-addresses */ /* -fno-builtin: func_00000AF4 passes the key to a real strcmp call, as in loadexec */
 /* cflags[100]: -O2 -mno-split-addresses */
 #include "common.h"
 #include "reboot_decls.h"
@@ -653,7 +653,106 @@ INCLUDE_ASM("nonmatchings/reboot", func_00000700);
 
 INCLUDE_ASM("nonmatchings/reboot", func_00000784);
 
-INCLUDE_ASM("nonmatchings/reboot", func_00000AF4);
+typedef struct {
+    char *path;
+    void *buf;
+    s32 size;
+} RebootFile;
+
+extern char D_0001917C[];
+u32 func_00004B70(void *buf, u32 size);
+
+/* copies the word at SRC to DST, skipping leading blanks; returns how far the source advanced */
+static inline s32 getToken(char *dst, const char *src, s32 len)
+{
+    s32 i;
+
+    for (i = 0; i < len; i++) {
+        if (*src == ' ' || *src == '\t')
+            src++;
+        else
+            break;
+    }
+    goto check;
+    do {
+        if (!((look_ctype_table(*src) & 7) || *src == '.' || *src == '/' || *src == ':' || *src == '-' || *src == '_'))
+            break;
+        *dst++ = *src++;
+        i++;
+    check:;
+    } while (i < len);
+    *dst = '\0';
+    return i;
+}
+
+s32 func_00000AF4(RebootFile *info, const char *key, char *conf, char *path)
+{
+    s32 foundConf = 0;
+    s32 foundPath = 0;
+    char *p;
+    char *end;
+
+    p = (char *)info->buf;
+    info->size = func_00004B70(p, info->size);
+    end = p + info->size;
+    while (p < end) {
+        goto check_text;
+        do {
+            p++;
+        check_text:;
+        } while (p < end && *p >= 0x20);
+    skip_eol:
+        if (p < end && *p < 0x20) {
+            p++;
+            goto skip_eol;
+        }
+    }
+
+    p = (char *)info->buf;
+    while (p < end) {
+        if (*p != '#') {
+            s32 pct = 0;
+
+            for (;;) {
+                if (*p == '%') {
+                    p++;
+                    pct++;
+                    continue;
+                }
+                break;
+            }
+            p += getToken(D_0001917C, p, 0x100);
+            if (strcmp(D_0001917C, key) == 0) {
+                if (pct != 0) {
+                    if (foundPath)
+                        goto check_done;
+                    p += getToken(path, p, 0x100);
+                    foundPath = 1;
+                } else {
+                    if (foundConf)
+                        goto check_done;
+                    p += getToken(conf, p, 0x100);
+                    foundConf = 1;
+                }
+            check_done:
+                if (foundConf && foundPath)
+                    goto done;
+            }
+        }
+    next_line:
+        if (p < end && *p >= 0x20) {
+            p++;
+            goto next_line;
+        }
+    next_eol:
+        if (p < end && *p < 0x20) {
+            p++;
+            goto next_eol;
+        }
+    }
+done:
+    return 0;
+}
 #endif
 
 INCLUDE_RODATA("nonmatchings/reboot", D_0001484C);

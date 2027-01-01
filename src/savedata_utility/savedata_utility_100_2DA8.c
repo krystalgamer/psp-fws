@@ -309,30 +309,231 @@ extern "C" void func_00002E18(paf::PhWidget *w, paf::PhTimer *t, int a, Obj3498 
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_RODATA("nonmatchings/savedata_utility_100_2DA8", D_0002161C);
+#if FW_VERSION < 250
+extern "C" {
+extern char D_0001F584[];
+s32 InputDevice_PspPad_Unlock(void);
+void func_00014E34(void *, void *, s32);
+}
 
-INCLUDE_RODATA("nonmatchings/savedata_utility_100_2DA8", D_000245E4);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_100_2DA8", D_0002474C);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_100_2DA8", D_0001F584);
-
-INCLUDE_RODATA("nonmatchings/savedata_utility_100_2DA8", D_0001F598);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/savedata_utility_100_2DA8", D_0002167C);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/savedata_utility_100_2DA8", D_0002168C);
+struct Item3498 {
+    u8 pad0[0x10];
+    s32 idx10;
+    u8 pad14[8];
+    void *unk1C;
+};
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_100_2DA8", func_000032F0);
+extern "C" s32 sceUtility_private_19461966(void);
+extern "C" s32 func_00006AC4(SuStateObj *, void *);
+extern "C" s32 func_00006C30(void *, void *, s32 *, s32, s32);
+extern "C" s32 func_000032F0(Su30FC *o, s32 job) {
+    if (o == NULL) {
+        return -1;
+    }
+    s32 focus = o->unk38->GetFocus();
+    Su30FCItem *item = (Su30FCItem *) func_00016C7C((Class_00025348 *) o->unk20, focus);
+    if (item == NULL) {
+        return -1;
+    }
+    Su30FCCtx *ctx = item->unk1C;
+    if (ctx == NULL) {
+        return -1;
+    }
+    if (Job_isCanceled(job)) {
+        return 0;
+    }
+    if (sceUtility_private_19461966() != 0) {
+        return 0x80103009;
+    }
+    vsh::RebootLock rebootLock;
+    vsh::PowerLock powerLock(0);
+    if (func_000008C0(o) != 2 && func_000008C0(o) != 4) {
+        u8 flags = o->unk24->unk1C;
+        if ((flags >> 2) & 1) {
+            return (s32) 0x80101008;
+        }
+        if (flags & 1) {
+            return (s32) 0x80101005;
+        }
+        if ((flags >> 1) & 1) {
+            return (s32) 0x80101009;
+        }
+    }
+    s32 ret;
+    switch (func_000008C0(o)) {
+        case 2:
+            return func_00006AC4((SuStateObj *) ctx, o->unk54);
+        case 4: {
+            ret = func_00006AC4((SuStateObj *) ctx, o->unk54);
+            if (ret == 0) {
+                const char *name = (const char *) func_0000936C(o->unk28, item->unk10);
+                sce_paf_private_memcpy(o->unk54 + 0x4C, name, sce_paf_private_strlen((s32) name));
+            }
+            return ret;
+        }
+        case 3:
+        case 5: {
+            s32 sp10 = 0;
+            s32 sret = func_00006C30(ctx, o->unk54, &sp10, 0, 0);
+            if (sp10 != 0) {
+                o->unk20->unk68 = sp10;
+            }
+            if (sret > 0) {
+                if (func_000008C0(o) == 5) {
+                    const char *name = (const char *) func_0000936C(o->unk28, item->unk10);
+                    sce_paf_private_memcpy(o->unk54 + 0x4C, name, sce_paf_private_strlen((s32) name));
+                }
+                Su30FCItem *cur = (Su30FCItem *) func_00016CE0((Class_00024FA8 *) o->unk20);
+                if (cur == NULL) {
+                    return -1;
+                }
+                SdPreviewLoader *w50 = (SdPreviewLoader *) o->unk20->unk50;
+                if (w50 == NULL) {
+                    return -1;
+                }
+                func_0000E818((SuStateObj *)(ctx), 1);
+                func_00008F58((SuEntryTable *)o->unk28, item->unk10);
+                func_0000C7B0((SuC7B0Self *)o, (SuC7B0Item *)item);
+                w50->CalcDirSize((s32) o, cur->unk1C->unk4, cur->unk10);
+            }
+            return sret;
+        }
+        case 6:
+        case 7: {
+            if (Job_isCanceled(job)) {
+                return -1;
+            }
+            ret = func_00016A78((Class_00025348 *) o->unk20, focus);
+            if (ret < 0) {
+                return ret;
+            }
+            void *w28 = o->unk28;
+            func_000098EC((SuEntryTable *)w28, o->unk38->GetFocus());
+            return 0;
+        }
+        case 0:
+        case 1:
+        default:
+            return 0;
+    }
+}
 
-INCLUDE_ASM("nonmatchings/savedata_utility_100_2DA8", func_0000368C);
+extern "C" s32 func_00009918(s32 err);
+extern "C" void func_0000A46C_v150(SuDialogFlag *o);
+extern "C" void func_00001D20(SuPageCtx *arg0, u32 err);
+extern "C" void func_00003E04(SuPageCtx *arg0, u32 err);
+extern "C" void func_0000368C(s32 a0, Obj3498 *obj, s32 job, s32 res) {
+    func_0000233C(0);
+    if (obj == 0) return;
+    ((Class_00025288 *) obj->unk2C)->SetBusy(false);
+    func_0000C824((SuStateObj *) obj->unk2C);
+    s32 err = 0;
+    if (res < 0) {
+        err = func_00009918(res);
+    }
+    ((SuPageCtx *) obj)->unk150_64 = err;
+    if (obj->unk51 != 0) {
+        func_00012714((struct SdMgr12714 *) obj->unk18, (void *) job, 3);
+        return;
+    }
+    func_00012714((struct SdMgr12714 *) obj->unk18, (void *) job, 3);
+    if (a0 != 0) return;
+    s32 mode = func_000008C0(obj);
+    if (mode == 6 || mode == 7) {
+        paf::PhWidget *root = (paf::PhWidget *) obj->unk1C->GetView24()->PageRoot((const char *) &D_0002458C);
+        if (root != 0) {
+            func_0000A46C_v150(((SuPageCtx *) obj)->unk24);
+            func_00005F30(root, (SuPageCtx *) obj, true);
+        }
+    }
+    if (err < 0) {
+        if (err == -1) return;
+        if (!MsInserted()) return;
+        switch (func_000008C0(obj)) {
+        case 6:
+        case 7: {
+            paf::PhXmList *l = obj->list38;
+            l->ItemScale(obj->GetFocus(), vec4(1.0f, 1.0f, 1.0f, 1.0f), 200.0f, 0.0f);
+            if (err != (s32) 0x80101005 && err != (s32) 0x80101008 && err != (s32) 0x80101009) {
+                Item3498 *it = (Item3498 *) func_00016CE0((Class_00024FA8 *) obj->unk20);
+                if (it == 0) return;
+                func_0000E818((SuStateObj *) it->unk1C, 2);
+                paf::PhWidget *root = (paf::PhWidget *) obj->unk1C->GetView24()->PageRoot((const char *) &D_0002458C);
+                if (root != 0) {
+                    ((SuPageCtx *) obj)->QueuePreview((SdPreviewLoader *) it);
+                    paf::PhText *t = (paf::PhText *) obj->list38;
+                    {
+                        WStr3498 empty(0);
+                        t->vfuncB0(&empty, (it->idx10 << 16) | 5);
+                    }
+                    func_00014E34(obj, it->unk1C, it->idx10);
+                    func_0000CC04(root, (SuCC04Obj *) obj);
+                }
+                func_0000BE0C((SuJobCtx *) obj->unk14, err, (void *) func_00003E04);
+            } else {
+                SuJobCtx *m = (SuJobCtx *) obj->unk14;
+                obj->state58 = 7;
+                func_0000BE0C(m, err, (void *) func_00001D20);
+            }
+            break;
+        }
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        default: {
+            SuJobCtx *m = (SuJobCtx *) obj->unk14;
+            obj->state58 = 7;
+            func_0000BE0C(m, err, (void *) func_00001D20);
+            break;
+        }
+        }
+        return;
+    }
+    obj->state58 = 4;
+    WStr3498 msg((const u16 *) &D_000245A4);
+    switch (func_000008C0(obj)) {
+    case 2:
+    case 4:
+        msg.Assign((const u16 *) scePaf_BB3CBD19((s32) obj->unk1C->GetView24(), (M2C_UNK *) "msgsavedata_cmn_loaded", -1));
+        break;
+    case 3:
+    case 5: {
+        msg.Assign((const u16 *) scePaf_BB3CBD19((s32) obj->unk1C->GetView24(), (M2C_UNK *) "msgsavedata_cmn_saved", -1));
+        paf::PhWidget *p = (paf::PhWidget *) obj->unk1C->GetView24()->PageRoot((const char *) &D_0002458C);
+        if (p != 0) {
+            void *it = func_00016CE0((Class_00024FA8 *) obj->unk20);
+            if (it != 0) {
+                ((SuPageCtx *) obj)->QueuePreview((SdPreviewLoader *) it);
+            }
+            func_00004E20(p, (Obj4E20 *) obj);
+        }
+        break;
+    }
+    case 6:
+    case 7: {
+        D_000225C4 = true;
+        msg.Assign((const u16 *) scePaf_BB3CBD19((s32) obj->unk1C->GetView24(), (M2C_UNK *) "msgshare_deleted", -1));
+        obj->list38->HideItems(0.0f, 0.0f);
+        ((SuAskDialog *) obj->unk2C)->unk10 = 0;
+        paf::PhWidget *p = (paf::PhWidget *) obj->unk1C->GetView24()->PageRoot((const char *) &D_0002458C);
+        if (p == 0) return;
+        func_0000D154(p, (SuPageCtx *) obj, 0);
+        break;
+    }
+    default:
+        break;
+    }
+    paf::PhWidget *root = (paf::PhWidget *) obj->unk1C->GetView24()->PageRoot((const char *) &D_0002458C);
+    if (root == 0) return;
+    func_000142C4(2, true);
+    paf::PhWidget *w = root->unk1D0;
+    s32 d2c = obj->unk2C;
+    obj->state58 = 6;
+    func_0000C784((SuUtilDlg103 *) d2c, (s32) w, (s32) &msg, 2, (s32) func_000038C8, 5, 0, (s32) obj);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -466,21 +667,6 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_100_2DA8", D_000245E4);
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_2DA8", D_0002474C);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_2DA8", D_0001F584);
-#endif
-
-#if FW_VERSION < 250
-extern "C" {
-extern char D_0001F584[];
-s32 InputDevice_PspPad_Unlock(void);
-void func_00014E34(void *, void *, s32);
-}
-
-struct Item3498 {
-    u8 pad0[0x10];
-    s32 idx10;
-    u8 pad14[8];
-    void *unk1C;
-};
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

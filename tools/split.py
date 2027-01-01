@@ -298,7 +298,10 @@ def cst4_asm_floats(asm_dir: Path, src_dir: Path):
                 size = 8 if data[0] == ".double" else 4
                 f.write_text(text.replace(".section .rodata\n", f'.pushsection .rodata.cst{size},"aM",@progbits,{size}\n', 1)
                              + ".popsection\n")
-        for f in unit.glob("func_*.s"):
+        # every asm function whatever its name (func_*, sce*, mangled C++ names); D_*.s are the INCLUDE_RODATA files
+        for f in unit.glob("*.s"):
+            if f.name.startswith("D_"):
+                continue
             text = f.read_text()
 
             def blk(m):

@@ -1924,6 +1924,9 @@ typedef struct SuTable10 {
 #endif
     SuEntry34 *buf;
     SuEntry34 *items;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    u8 *used;       /* 0x18: one "used" flag per entry */
+#endif
 #ifdef __cplusplus
 #if FW_VERSION == 100
     s32 Load(s32 x, s32 n0);
@@ -2466,6 +2469,9 @@ extern M2C_UNK D_00021E38;
 extern M2C_UNK D_00021FAC;
 extern M2C_UNK D_00022070;
 extern M2C_UNK D_00022088;
+extern M2C_UNK D_0002221C;
+extern M2C_UNK D_00020DB4;
+extern M2C_UNK D_00022378_v150;
 extern s8 D_000221AC;
 extern s32 D_00022270;
 #if FW_VERSION < 201
@@ -2530,7 +2536,11 @@ extern M2C_UNK func_00008F6C;
 extern s32 func_0000C728;
 extern M2C_UNK func_0000E2F8;
 extern M2C_UNK func_0000E34C;
+#ifdef __cplusplus
+extern "C" void func_0000E950(s32 answer, struct SuPageCtx *ctx);
+#else
 extern M2C_UNK func_0000E950;
+#endif
 extern M2C_UNK xp_D_0001FD24;
 extern const char xp_D_0001FDAC[];
 extern const char xp_D_0001FDB8[];  /* "%s/%s/%s" */
@@ -3120,7 +3130,7 @@ struct ObjFD8C;
 s32 func_0000FD8C(struct ObjFD8C *, s32, s32);
 void func_0001009C(void);
 void func_00010104(u8 mask, bool on);
-s32 func_0000F778(void *dlg, s32 a);
+void func_0000F778(void *dlg, s32 a);
 void func_00010184(struct Unk_func_00010184_0 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
 void func_00010224(struct Unk_func_00010184_0 *arg0);
 void func_00010260(void *arg0);

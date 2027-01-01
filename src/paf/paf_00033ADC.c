@@ -12,8 +12,8 @@ struct __attribute__((packed)) ResNode {
     u32 unk8;
     u32 unkC;
     u8 unk10[8];
-    u32 firstChild;
-    u32 parent;
+    u32 unk18;
+    u32 unk1C;
     u8 unk20[0x10];
     u32 data;
 };
@@ -35,14 +35,14 @@ struct __attribute__((packed)) ResBlock {
 
 #if FW_VERSION <= 152
 extern "C" s32 func_00033ADC(ResNode *node, u8 **out) {
-    u32 off = node->parent;
+    u32 off = node->unk1C;
     if (off) { *out = (u8 *) node - off; return 0; }
     *out = 0;
     return -0x74;
 }
 
 extern "C" s32 func_00033B24(ResNode *node, u8 **out) {
-    u32 off = node->firstChild;
+    u32 off = node->unk18;
     if (off) { *out = (u8 *) node - off; return 0; }
     *out = 0;
     return -0x75;
@@ -50,10 +50,11 @@ extern "C" s32 func_00033B24(ResNode *node, u8 **out) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" s32 func_0003594C(s32 res, const char *id, u8 *strtab, u8 **out, s32 nodeType);
 extern "C" s32 func_000345D0(s32 a0, s32 a1, s32 *out) {
     s32 sp0;
     u8 *p = func_00033B9C(a0);
-    s32 r = func_000364B0(a0, a1, p, (s32)&sp0, 0x800);
+    s32 r = func_0003594C(a0, (const char *) a1, p, (u8 **) &sp0, 0x800);
     if (r == 0) {
         *out = sp0;
         return 0;

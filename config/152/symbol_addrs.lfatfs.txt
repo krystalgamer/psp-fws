@@ -298,3 +298,5 @@ lflash_read_only_mode = 0x000094D0; // type:func
 D_0000D61C = 0x0000EA8C;
 D_0000D624 = 0x0000EA94;
 D_0000D62C = 0x0000EA9C;
+create_file = 0x00007AF8; // type:func rom:0x7B78
+func_000073B0 = 0x00007F24; // type:func rom:0x7FA4

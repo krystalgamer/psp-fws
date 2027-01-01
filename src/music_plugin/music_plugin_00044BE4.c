@@ -202,8 +202,6 @@ extern "C" u32 func_00045148(s32 a0, s32 a1, s32 a2) {
 }
 #endif
 
-
-
 #if FW_VERSION < 201
 extern Deletable_45250 *D_00063128;
 extern "C" {

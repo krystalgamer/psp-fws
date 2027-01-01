@@ -114,10 +114,29 @@ void func_000115D8(M2C_UNK **arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_000115E8);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* takes the "photo" block of the fixed memory: 2.5 MB for the surfaces, the rest for the heap */
+void func_0000FF48(void) {
+    s32 mem = vsh::FixedAlloc::Instance()->Lock(D_000245C0);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011690);
+    if (__builtin_expect(mem != 0, 1)) {
+        s32 size = vsh::FixedAlloc::Instance()->unk4;
+        D_0002556C = new paf::SurfacePool((void *) mem, 0x280000, 0);
+        D_00024738 = (void *) Heap_Create(0, size - 0x280400, mem + 0x280100);
+    }
+}
+
+extern "C" void func_00011690(void) {
+    if (D_00024738 != NULL) {
+        Heap_Destroy(D_00024738);
+        D_00024738 = NULL;
+        vsh::FixedAlloc::Instance()->Unlock(D_000245C0);
+    }
+    if (D_0002556C != NULL) {
+        delete D_0002556C;
+        D_0002556C = NULL;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -130,16 +149,11 @@ void func_0000FF48(void) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_0000FF48);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011690);
-#endif
-
 #if FW_VERSION < 201
 /* iterator over the image cache */
 struct PhImgMapIt {
     VMapNode *n;
+    PhImgMapIt() {}
     PhImgMapIt(VMapNode *p) : n(p) {}
     ~PhImgMapIt() {}
     bool operator!=(const PhImgMapIt &o) const { return n != o.n; }
@@ -246,7 +260,7 @@ struct Key11910 {
 struct JobArg11910 {
     Key11910 *key;
     void (*cb)(s32, paf::Image *, void *);
-    s32 unk8;
+    paf::Image *img;
     void *cbArg;
     u8 a7;
 };
@@ -267,7 +281,7 @@ extern "C" s32 func_00011910(const char *path, s32 a1, s32 a2, const Quad &q, bo
     if (it != PhImgMapIt(0)) goto found;
     {
         JobArg11910 *ja = new JobArg11910;
-        ja->unk8 = 0;
+        ja->img = NULL;
         ja->cbArg = cbArg;
         ja->cb = cb;
         ja->key = key;
@@ -286,7 +300,41 @@ found:
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011910);
+extern "C" s32 func_00011910(const char *path, s32 a1, s32 a2, const Quad &q, bool a4, void *cb_, void *cbArg, bool a7) {
+    void (*cb)(s32, paf::Image *, void *) = (void (*)(s32, paf::Image *, void *)) cb_;
+
+    Key11910 *key = new Key11910();
+    key->path = new char[sce_paf_private_strlen((s32) path) + 1];
+    ((char *(*)(char *, const char *)) sce_paf_private_strcpy)(key->path, path);
+    key->q = *(const Rect11910 *) &q;
+    key->a4 = a4;
+    key->a1 = a1;
+    key->a2 = a2;
+    PhImgMapIt it = ((PhImgMapIt (*)(void *, Key11910 *)) func_00012CB4)(&D_0002554C, key);
+    if (it != PhImgMapIt(0)) goto found;
+    {
+        JobArg11910 *ja = new JobArg11910;
+        ja->img = NULL;
+        ja->cbArg = cbArg;
+        ja->cb = cb;
+        ja->key = key;
+        ja->a7 = a7;
+        s32 job = (s32) Job_Start(0, (void (*)(void ***)) func_00012230, ja, -1, -1, (M2C_UNK *) func_00010C18);
+        ((void (*)(void *, const s32 *)) func_00012CEC)(&D_00025558, &job);
+        return job;
+    }
+found:
+    paf::Image *img = it.Value();
+    if (cb != NULL) {
+        if (a7) {
+            cb(0, img, cbArg);
+        } else {
+            cb(0, img->Copy(), cbArg);
+        }
+    }
+    delete (PhJobBuf *) key;
+    return 0;
+}
 
 extern "C" s32 func_000113AC(s32 a, s32 b, s32 c, Quad q, s32 x, bool f) {
     return func_000118C0(a, b, c, q, (void *) func_000124CC, x, f);
@@ -392,7 +440,39 @@ s32 func_00011C94(PhNamedHolder *o, void *cb, s32 x, bool f) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011C94);
+/* loads an item's image at a size that fits 512 x 512 */
+s32 func_00011C94(PhNamedHolder *o, void *cb, s32 x, bool f) {
+    if (o == NULL) {
+        return 0;
+    }
+    paf::ImageExtent e = ((PhOrientItem *) o)->GetSize();
+    if (e.w <= 0 || e.h <= 0) {
+        return 0;
+    }
+    switch (((PhOrientItem *) o)->GetOrient()) {
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        break;
+    case 5:
+    case 6:
+    case 7:
+    case 8: {
+        s32 t = e.w;
+        e.w = e.h;
+        e.h = t;
+        break;
+    }
+    }
+    s32 w = e.w / 2;
+    s32 h = e.h / 2;
+    while (w > 512 || h > 512) {
+        w /= 2;
+        h /= 2;
+    }
+    return func_000118C0((s32) o->Entry()->GetName().buf, w, h, ZeroQuad(), cb, x, f);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -574,14 +654,43 @@ s32 func_00012230(PhotoObj *arg0, s32 arg1) {
     arg0->unk08 = temp_v0;
     return temp_v0 == 0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00012270);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011B44);
+/* a decoding job is done: keep the image in the cache (at most 2 MB in all, the oldest ones go) and call the owner */
+extern "C" void func_00010C18(s32 r, JobArg11910 *q, s32 job, s32 arg) {
+    func_00011848(job);
+    PhImgMapIt it = ((PhImgMapIt (*)(void *, Key11910 *)) func_00012CB4)(&D_0002554C, q->key);
+    if (!(it != PhImgMapIt(0)) && q->img != NULL && q->a7) {
+        s32 size = q->img->ToBuffer(true).size;
+        if (size < 0x200000) {
+            s32 total = 0;
+            for (PhImgMapIt i((VMapNode *) func_00012B74((void **) &D_0002554C)); i != PhImgMapIt(0); i++) {
+                total += i.Value()->ToBuffer(true).size;
+            }
+            while (0x200000 - size < total) {
+                PhImgMapIt first; /* the oldest image */
+                first = PhImgMapIt((VMapNode *) func_00012B74((void **) &D_0002554C));
+                if (first.Value() != NULL) {
+                    total -= first.Value()->ToBuffer(true).size;
+                    delete first.Value();
+                }
+                ((void (*)(void *, VMapPair *)) func_00012D60)(&D_0002554C, &first.n->kv);
+            }
+            ((VMap *) &D_0002554C)->Insert(VMapPair(*(PhFileEntry *) q->key, q->img));
+        }
+    }
+    void *x = q->cbArg != NULL ? q->cbArg : (void *) job;
+    if (r == 0) {
+        if (q->cb != NULL) {
+            q->cb(arg, q->img, x);
+        }
+    } else {
+        if (q->cb != NULL) {
+            q->cb(1, NULL, x);
+        }
+    }
+    delete (PhJobBuf *) q->key;
+    delete q;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -624,17 +733,6 @@ struct Image124CC : public paf::Image {
         return e;
     }
 };
-#endif
-
-#if FW_VERSION < 201
-#if FW_VERSION >= 103
-#if FW_VERSION == 103
-#define PHOTO_POOL_124CC D_0002675C
-#else
-#define PHOTO_POOL_124CC D_0002556C
-#endif
-extern "C" paf::SurfacePool *PHOTO_POOL_124CC;
-#endif
 
 extern "C" void func_000124CC(s32 status, struct Image124CC *img, paf::PhWidget *w) {
     if (status != 0) {
@@ -646,9 +744,9 @@ extern "C" void func_000124CC(s32 status, struct Image124CC *img, paf::PhWidget 
         const paf::ImageInfo *info = &img->info2C;
         paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
 #if FW_VERSION < 103
-        void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
+        void *pool = D_00031B30->unk1B4;
 #else
-        paf::SurfacePool *pool = PHOTO_POOL_124CC;
+        paf::SurfacePool *pool = D_0002556C;
 #endif
         paf::ImageExtent ext = info->ext;
         new (surf) paf::Surface(
@@ -962,7 +1060,6 @@ struct RbTree_12F24 {
     s32 count;
 };
 
-
 extern "C" void func_00013244(RbTree_12F24 *tree, RbNode_12F24 *x, RbNode_12F24 *p);
 #endif
 
@@ -977,12 +1074,10 @@ struct RbNode_12F24 {
     inline void setColor(s32 c) { color = c; }
 };
 
-
 struct RbTree_12F24 {
     RbNode_12F24 *root;
     s32 count;
 };
-
 
 extern "C" void func_00013244(RbTree_12F24 *tree, RbNode_12F24 *x, RbNode_12F24 *p);
 #endif
@@ -992,7 +1087,6 @@ struct RbTree_12F24 {
     RbNode_12F24 *root;
     s32 count;
 };
-
 
 extern "C" void func_00013244(RbTree_12F24 *tree, RbNode_12F24 *x, RbNode_12F24 *p);
 #endif
@@ -1123,30 +1217,12 @@ VMapNode *VMap::InsertNode(const VMapPair &kv, bool *inserted) {
 }
 
 extern "C" void func_0001359C(M2C_UNK **arg0, M2C_UNK *arg1);
-#endif
 
-#if FW_VERSION == 103
 static inline bool rbIsBlack_13244(const RbNode_12F24 *n) {
     if (n == 0) return true;
     return n->color == 0;
 }
-#endif
 
-#if FW_VERSION == 150
-static inline bool rbIsBlack_13244(const RbNode_12F24 *n) {
-    if (n == 0) return true;
-    return n->color == 0;
-}
-#endif
-
-#if FW_VERSION == 152
-static inline bool rbIsBlack_13244(const RbNode_12F24 *n) {
-    if (n == 0) return true;
-    return n->color == 0;
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_00013244(RbTree_12F24 *tree, RbNode_12F24 *x, RbNode_12F24 *p) {
     while (p != 0 && rbIsBlack_13244(x)) {
         RbNode_12F24 *w;

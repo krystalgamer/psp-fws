@@ -815,7 +815,7 @@ void FontSlot_100::Release() {
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_000C6198);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION <= 152
 s32 FontObj_100::GetKey(s32 mode, float f) {
     Param6DA1C p;
     s32 out;
@@ -837,14 +837,14 @@ s32 FontObj_100::GetKey(s32 mode, float f) {
     p.f18 = 0;
     p.f1A = 2;
     s32 r = func_000B9A44(D_001A5B34, &p, &out);
-    if (r >= 0 && out == 0) {
-        return r;
+    if (r < 0 || out != 0) {
+        r = 0;
     }
-    return 0;
+    return r;
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0C52B8", func_0006DA1C);
 #endif
 

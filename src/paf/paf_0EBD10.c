@@ -1,4 +1,5 @@
 /* compiler[100]: 1.5.1 */
+/* compiler[151,152]: 1.8.3 */
 /* lang: c++ */
 /* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[151]: -O2 -ffunction-sections -fno-merge-constants */
@@ -783,7 +784,7 @@ void PhNumSpin100::SetColor(const vec4 &col) {
 }
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 150
+#if FW_VERSION <= 152
 struct Str_91600 {
     u16 *ptr;
     u32 len;

@@ -732,7 +732,7 @@ extern "C" s32 func_0011FECC(Pool_11FECC *p, Node_11FECC *a, void *b) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_11E928", func_0011FECC);
 #endif
 
@@ -756,6 +756,22 @@ struct AllocC5EC0 {
     s32 sema;
 };
 struct Surf_C5EC0 { s32 Method(s32 align_, s32 size_); };
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" s32 func_0011FECC(AllocC5EC0 *p, FreeNodeC5EC0 *a, u32 size) {
+    SemaLockC5EC0 lock(&p->sema);
+    if (a != 0 && size != 0) {
+        p->head.prev = a;
+        p->head.next = a;
+        a->prev = &p->head;
+        a->next = &p->head;
+        p->endPtr = (u8 *) a + size;
+        a->size = size;
+        p->pad4 = size;
+        p->freeBytes = size;
+    }
+}
 #endif
 
 #if FW_VERSION < 151

@@ -119,7 +119,8 @@ struct ImageAttr {
 };
 struct ImageInfo {
     ImageExtent ext;
-    u8 pad8[0x30];
+    u8 pad8[0x2C];
+    s32 format;                 /* +0x34: an ImageFormat */
     ImageMode mode;
     ImageOrder order;
     ImageExtent GetExt() const { return ext; }
@@ -133,6 +134,7 @@ public:
     int SetSubRect(const ImageRect &r);
     int SetCancelFunc(bool (*)(void *), void *);
     Image *Rotation90(int n);
+    Image *Copy();
     int Load(bool b);
     ImageBuffer ToBuffer(bool b);
     static int GetErrorType();
@@ -154,11 +156,12 @@ class FixedAlloc {
 public:
     u8 pad0[0x4];
     s32 unk4;
+    static FixedAlloc *Instance();
     int Lock(char const*);
     int Unlock(char const*);
 };
 }
-#if FW_VERSION > 103
+#if FW_VERSION >= 201
 extern "C++" {
 namespace vsh {
     RetByValue SetButtonNavigationString_Back(wchar_t const*);
@@ -916,7 +919,9 @@ public:
     virtual void vfunc00();
     virtual void Term(); /* +0x4 */
     virtual void vfunc08();
+#if FW_VERSION < 150 || FW_VERSION >= 201
     virtual void vfunc0C();
+#endif
     virtual s32 vfunc10();
     virtual u32 v14();
     virtual void vfunc18();
@@ -926,6 +931,11 @@ public:
     virtual void v28();
     u8 pad04[0x24];
     s32 state;
+    u8 pad2C[0x20];
+    s32 unk4C;
+    s32 unk50;
+    u8 pad54[8];
+    s32 unk5C;
 };
 #endif
 
@@ -1029,12 +1039,18 @@ Str_0000389C PhPathTailOf(Class_00024FA8 *self, Str_0000389C path);
 /* vtable _ZTV14Class_00024FA8 is data (vptr = label - 8 + 8) */
 class Class_00024FA8 : public Class_00025008 {
 public:
+#if FW_VERSION < 150 || FW_VERSION >= 201
     Class_00024FA8(Str_0000389C path, s32 x)
         : Class_00025008(PhPathTailOf(this, path), x), name2(path), unk28(0), unk2C(-1), unk30(0), unk34(0), unk38(0) {}
+#endif
     virtual ~Class_00024FA8();
     void Cleanup();
     VStrN PathTailOf(const Str_0000389C *path);
+#if FW_VERSION < 150 || FW_VERSION >= 201
     Str_0000389C name2;         /* +0x1C */
+#else
+    const char *name2;          /* +0x18 */
+#endif
     s32 unk28;
     s32 unk2C;
     s32 unk30;
@@ -1317,16 +1333,6 @@ struct Unk_D_00031B40 {
     void HideOverlay();
     void UpdateInfoBar();
     void ShowOverlay(float alpha);
-#endif
-};
-
-struct Unk_D_00031B84 {
-    u8 pad0[0x4C];
-    s32 unk4C;
-    s32 unk50;
-#if FW_VERSION == 103
-    u8 pad54[8];
-    s32 unk5C;
 #endif
 };
 
@@ -2178,7 +2184,7 @@ public:
 struct VMapPair {
     PhFileEntry entry;
     paf::Image *img;
-    VMapPair(const PhFileEntry &e, paf::Image *i) : entry(e), img(i) {}
+    VMapPair(const PhFileEntry &e, paf::Image *const &i) : entry(e), img(i) {}
     VMapPair(const VMapPair &o) : entry(o.entry), img(o.img) {}
     ~VMapPair();
 };
@@ -2313,7 +2319,11 @@ struct PhBufTree {
 #if FW_VERSION == 100
 extern "C" void func_00012C1C(PhBufTree *t);
 #endif
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" void func_00010C18(s32 r, struct JobArg11910 *q, s32 job, s32 arg);
+#else
 extern "C" void func_00010C18(s32 r, PhJobReq *q, s32 job, s32 arg);
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -2508,6 +2518,9 @@ struct PhLoaderWaiter {
     void (*cb)(PhAsyncLoader *l, s32 result, s32 arg);
     s32 arg;
     PhLoaderWaiter *next;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    ~PhLoaderWaiter();
+#endif
 };
 /* an object loaded by a job, with waiters (real class unknown) */
 class PhAsyncLoader {
@@ -2549,13 +2562,13 @@ public:
 #if FW_VERSION == 103
 extern "C" s32 func_0001AE3C(struct Obj1B780 *o, void *job);
 extern "C" s32 func_0001AEF0(PhVObj *o, void *job);
-extern "C" void func_0001B3FC(s32 arg0);
+extern "C" void func_0001B3FC(PhAsyncLoader *o);
 extern "C" void func_0001AD34(PhAsyncLoader *o);
 extern "C" void func_0001AF3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 #elif FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_0001B780(struct Obj1B780 *o, void *job);
 extern "C" s32 func_0001B834(PhVObj *o, void *job);
-extern "C" void func_0001B3FC(s32 arg0);
+extern "C" void func_0001B3FC(PhAsyncLoader *o);
 extern "C" void func_0001B678(PhAsyncLoader *o);
 extern "C" void func_0001B7F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern "C" void func_0001B880(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -2700,7 +2713,7 @@ namespace vsh {
 extern "C++" {
 namespace vsh {
     Str_000038CC SetButtonNavigationString_Enter(const wchar_t *s);
-#if FW_VERSION <= 103
+#if FW_VERSION < 201
     Str_000038CC SetButtonNavigationString_Back(const wchar_t *s);
 #endif
 }
@@ -2711,8 +2724,13 @@ struct PhHostIface {
     void (*Attach)(paf::View *v);   /* +0x1C */
     void (*Show)(paf::View *v);     /* +0x20 */
 };
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern char D_00025180[];
+extern char D_0002516C[];
+#else
 extern char D_0002432C[];
 extern char D_0002431C[];
+#endif
 s32 sceVshCommonUtil_741C9BE1(s32 a, void *buf, s32 n);
 extern "C" void func_000033B4(paf::View *v);
 #endif
@@ -2821,12 +2839,15 @@ public:
     virtual void v0C();
     virtual void v10();
     virtual void v14();
+#if FW_VERSION < 150 || FW_VERSION >= 201
     virtual void v18();
     virtual void v1C();
+#endif
 #if FW_VERSION < 103
     virtual void v20();
 #endif
-    virtual PhNamed *Parent();      /* +0x24, 1.03: +0x20 */
+    virtual PhNamed *Parent();      /* +0x24, 1.03: +0x20, 1.50: +0x18 */
+    const char *name;
 };
 /* PhSize with a ctor (returned by value through it) */
 struct PhSizeC : PhSize {
@@ -2894,10 +2915,14 @@ public:
     virtual void v14();
     virtual void v18();
     virtual void v1C();
+#if FW_VERSION < 103 || FW_VERSION >= 201
     virtual int GetOrient();          /* +0x20 */
     virtual void v24();
     virtual void v28();
-    virtual paf::Image *OpenImage();  /* +0x2C */
+#else
+    virtual void v20();
+#endif
+    virtual paf::Image *OpenImage();  /* +0x2C, 1.03: +0x24 */
 };
 #endif
 
@@ -3012,8 +3037,12 @@ public:
     virtual PhBufRef GetThumb();    /* +0x10 */
 };
 struct PhThumbOwner {
+#if FW_VERSION < 103 || FW_VERSION >= 201
     u8 unk0[0x54];
-    PhThumbEntry *entry;            /* +0x54 */
+#else
+    u8 unk0[0x50];
+#endif
+    PhThumbEntry *entry;            /* +0x54, 1.03: +0x50 */
 };
 #endif
 
@@ -3206,16 +3235,18 @@ public:
     PhOwned *child;             /* +0x14 */
     Arr_0001F8C4 items;         /* +0x18 */
 #if FW_VERSION >= 103
-    u8 unk28;
+    bool unk28;
 #endif
 };
 /* vtable _ZTV16Class_000250E8_2 is data (vptr = label - 8 + 8) */
 class Class_000250E8_2 : public Class_000250D0 {
 public:
+    Class_000250E8_2(s32 x);
     virtual ~Class_000250E8_2();
-    s32 unk08;                  /* +0x08 */
+    s32 unk10;                  /* +0x08 */
     PhOwned *child;             /* +0x0C */
     Arr_0001F8C4 items;         /* +0x10 */
+    bool unk28;                 /* +0x20 */
 };
 #endif
 
@@ -3378,6 +3409,10 @@ struct PhListOwner2 {
 struct PhListView : public PhotoListener {
     paf::PhXmList *list;
     PhItemList *items;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    u8 unk0C[8];
+    bool busy;                  /* +0x14: input locked while the items load */
+#endif
     void OnItemEvent(s32 x, void *ev, s32 y);
 };
 #endif
@@ -3414,8 +3449,12 @@ extern "C" PhSortKey func_0001EF68(struct PhSortItem *it);
 extern "C" s32 func_0001D3F8(void **a, void **b);
 /* an object with a sortable list at +0x3C (real class unknown) */
 struct PhSortOwner {
+#if FW_VERSION < 150 || FW_VERSION >= 201
     u8 unk0[0x28];
-    s32 unk28;
+#else
+    u8 unk0[0x1C];
+#endif
+    s32 unk28;                  /* 1.50: +0x1C */
     u8 unk2C[0x10];
     Arr_0001E1E4 items;         /* +0x3C */
 };
@@ -3443,9 +3482,26 @@ extern "C" bool func_0001DC34(PhEntryUser *u);
 
 #ifdef __cplusplus
 /* an owner of Class_000250E8 entries at +0x10 (real class unknown) */
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* has the job a scan runs in (0: none) been canceled? (only the "likely" form of the test matches) */
+#define PH_JOB_CANCELED(job) (__builtin_expect((job) != 0, 1) && Job_isCanceled(job) != 0)
+/* a folder of the DCF tree (the 1.50 class has a smaller base) */
+#if FW_VERSION < 150
+typedef Class_000250E8 PhFolderEntry;
+#else
+typedef Class_000250E8_2 PhFolderEntry;
+#endif
+#endif
 struct PhEntryOwner {
+#if FW_VERSION < 150 || FW_VERSION >= 201
     u8 unk0[0x10];
-    PArr_00018B30 entries;      /* +0x10 */
+#else
+    u8 unk0[4];
+#endif
+    PArr_00018B30 entries;      /* +0x10, 1.50: +0x4 */
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    PhFolderEntry *&At(u32 i) { return ((PhFolderEntry **) entries.data)[i]; }
+#endif
 };
 extern "C" Class_000250E8 *func_0001EDA4(PhEntryOwner *o, s32 a);
 #endif
@@ -3516,9 +3572,15 @@ struct PhArrOwner {
 #if FW_VERSION >= 103 && FW_VERSION < 201
     u8 unk18;
     u8 unk19;
-    u8 pad1A[6];
+    bool unk1A;
+    s32 mode1C;
+    paf::PhXmList *list20;
 #endif
 };
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" void func_000121D8(PhArrOwner *o);
+extern "C" void func_0002468C(struct Self136B8 *obj, s32 item);
+#endif
 extern "C" void func_000225C8(PhArrOwner *o);
 #endif
 
@@ -4322,7 +4384,6 @@ extern void *D_00024738;
 extern s32 D_000247D8;
 extern s32 D_000248C0;
 extern char D_00024E80[];
-extern const char D_00024E84[];
 extern char D_00024E88[];
 extern M2C_UNK D_00024E8C;
 extern char D_00024E98[];
@@ -4352,9 +4413,7 @@ extern u8 D_00031C5D;
 void func_000109A0(s32 a0, s32 a1, s32 a2, const char *page);
 void func_00010A0C(void *arg);
 void func_00011010(void *arg);
-void func_000133A0(s32 q);
 void func_0002080C(s32 a0, s32 a1, s32 a2, const char *page);
-void func_000212B0(s32 q);
 #endif
 extern bool D_0002553F;
 #ifdef __cplusplus
@@ -4365,9 +4424,11 @@ extern s32 D_00026714;
 extern u8 D_0002672E;
 extern bool D_0002672F;
 extern s32 D_000268E0;
-extern struct Unk_D_00031B84 *D_00026908;
 extern func_ptr D_0002E4E4[];
 extern char D_0002E540[];
+#if FW_VERSION == 103
+extern const char D_00023E70[]; /* "snd_decide" */
+#endif
 extern char D_0002E570[];
 extern char D_0002EDE4[];
 extern char D_0002EDFC[];
@@ -4427,7 +4488,10 @@ extern void *D_00031B3C;
 extern struct Unk_D_00031B40 *D_00031B40;
 extern s32 D_00031B44;
 extern PhotoTask *D_00031B48;
-extern struct Unk_D_00031B84 *D_00031B84;
+extern PhotoTask *D_00031B84;
+#if defined(__cplusplus) && FW_VERSION >= 103 && FW_VERSION < 201
+extern paf::SurfacePool *D_0002556C; /* the pool of the thumbnail surfaces */
+#endif
 extern u8 D_00031BB9;
 extern s8 D_00031BE4;
 extern s32 D_00031BE8;
@@ -4815,7 +4879,7 @@ void func_0000BFBC(s32 arg0, PhotoFlags *arg1);
 #if FW_VERSION == 100
 s32 func_0000C2A8(struct ItemC2A8 *item, bool a1, bool a2, s32 a3);
 #else
-s32 func_0000C2A8(struct ItemC2A8 *item, bool a1, bool a2, s32 a3);
+s32 func_0000C2A8(struct ItemC2A8 *item, bool a1, bool a2, bool a3);
 #endif
 void func_0000C3E0(struct Unk_func_0000C3E0_0 *arg0);
 void func_0000C450(struct Unk_func_0000C450_0 *arg0);
@@ -4936,7 +5000,7 @@ void func_0000F6C0(PhListHolder *h, bool anim);
 #ifdef __cplusplus
 void func_0000F7C0(PhWidgetHolder *h, float x);
 #endif
-void func_0000F87C(PhotoFlags *arg0);
+void func_0000F87C(PhListView *v);
 void func_0000FAD4(s32 a0, s32 a1, s32 a2, const char *page);
 void func_0000FE80(void);
 void func_0000FE88(void);
@@ -4998,7 +5062,9 @@ void func_00012094(s32 *arg0);
 s32 func_000120D0(s32 arg0);
 void func_00012108(PhotoObj *obj, u8 notify);
 s32 func_00012174(s32);
+#if FW_VERSION < 103 || FW_VERSION >= 201
 void func_000121D8(PhotoObj *obj);
+#endif
 s32 func_00012230(PhotoObj *arg0, s32 arg1);
 void func_0001262C(s32 arg0, M2C_UNK arg1);
 M2C_UNK func_00012674(M2C_UNK);
@@ -5158,8 +5224,8 @@ void func_0001A8A8(PhLoadable *o, void (*cb)(s32 result, s32 arg), s32 arg);
 s32 func_0001A8A8(s32, s32, s32);
 #endif
 struct PhFmtItem;
-#if FW_VERSION == 100
-s32 func_0001A984(struct PhFmtItem *);
+#if FW_VERSION < 201
+extern "C" s32 func_0001A984(struct PhFmtItem *);
 #else
 s32 func_0001A984(s32);
 #endif
@@ -5199,7 +5265,7 @@ VStrC func_0001BA0C(PhStrObj *o);
 #if FW_VERSION < 103 || FW_VERSION >= 201
 s32 func_0001BD20(s32);
 #else
-void func_0001BD20(struct Unk_D_00031B84 *obj);
+void func_0001BD20(PhotoTask *obj);
 #endif
 void func_0001BDB4(struct Unk_func_0001BDB4_0 *arg0, s32 arg1);
 #if FW_VERSION == 100
@@ -5418,7 +5484,7 @@ void func_00021EC4(PhListOwner *obj);
 s32 func_00021F20(s32);
 s32 func_00021FDC(s32, s32);
 s32 func_00022604(s32, void *);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00022734(PhListModel *s, s32 item);
 #else
 s32 func_00022734(s32, s32);
@@ -5642,6 +5708,9 @@ char *sce_paf_private_strcat(char *d, const char *s);
 char *sce_paf_private_strchr(const char *s, int c);
 s32 sce_paf_private_strcmp(const char *, const char *);
 M2C_UNK sce_paf_private_strcpy(s32);
+int sce_paf_private_toupper(int c);
+int sce_paf_private_tolower(int c);
+extern const char D_00024E9C[], D_00024EA4[], D_00024EA8[];
 /* the same with both arguments (the one-argument callers forward their second argument) */
 s32 sce_paf_private_strlen(s32);
 int sce_paf_private_strncmp(const char *a, const char *b, u32 n);

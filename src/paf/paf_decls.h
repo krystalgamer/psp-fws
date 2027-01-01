@@ -13343,6 +13343,10 @@ void func_0011FEB0(struct Unk_func_0011FEB0_0 *arg0);
 struct Pool_11FECC;
 struct Node_11FECC;
 s32 func_0011FECC(struct Pool_11FECC *, struct Node_11FECC *, void *);
+#elif FW_VERSION <= 152
+struct AllocC5EC0;
+struct FreeNodeC5EC0;
+s32 func_0011FECC(struct AllocC5EC0 *, struct FreeNodeC5EC0 *, u32);
 #else
 s32 func_0011FECC(s32, s32, s32);
 #endif

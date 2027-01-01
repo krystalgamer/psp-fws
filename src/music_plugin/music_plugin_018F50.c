@@ -885,12 +885,32 @@ s32 Obj1A128::SetPath(const char *s) {
 }
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001AB24);
-#endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+struct Reader1AB24 {
+    u8 pad0[0x58];
+    u16 *name;
+};
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_0001AA28);
+extern "C" s32 func_0001AB24(Reader1AB24 *reader, const u16 *name) {
+    if (name == NULL) {
+        return 0x80070057;
+    }
+    s32 len = 0;
+    for (const u16 *p = name; *p != 0; p++) {
+        len++;
+    }
+    if (reader->name != NULL) {
+        delete[] reader->name;
+        reader->name = NULL;
+    }
+    reader->name = new u16[len + 1];
+    if (reader->name == NULL) {
+        return 0x8007000E;
+    }
+    sce_paf_private_memcpy(reader->name, name, len * 2);
+    reader->name[len] = 0;
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1221,7 +1241,6 @@ u32 func_0001AA60(MusicMainObj *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-
 extern "C" u32 func_0001B44C(MusicMainObj *arg0) {
     return arg0->unk80 != 0;
 }

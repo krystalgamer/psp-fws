@@ -14,7 +14,6 @@
 #define PAFMINI_OWN_func_00032D6C
 #define PAFMINI_OWN_func_00032D88
 #define PAFMINI_OWN_func_00032DA4
-#define PAFMINI_OWN_func_00035DCC
 #define PAFMINI_OWN_sce_paf_private_snprintf
 #define PAFMINI_OWN_sce_paf_private_strcmp
 #include "pafmini_decls.h"
@@ -32,7 +31,6 @@ extern "C" s32 func_00032D50(u32 arg0);
 extern "C" void func_00032D6C(void* arg0);
 extern "C" void func_00032D88(u32 arg0);
 extern "C" void func_00032DA4(void* arg0);
-extern "C" s32 func_00035DCC(s32, s32, s32, s32, s32);
 extern "C" M2C_UNK sce_paf_private_strcmp(s32, s32);
 
 struct StrBuf_c_str {
@@ -1194,7 +1192,7 @@ extern "C" int PAF_Resource_DOMGetNodeChildByID(s32 ctx, u8 *node, const char *i
     {
         u8 *strtab = (u8 *)func_000334B8(ctx);
         u8 *cur;
-        if (func_00035DCC(ctx, (s32)id, (s32)strtab, (s32)&cur, PAF_Resource_DOMGetNodeType((struct Unk_scePaf_D6CD39AF_0 *)node)) == 0) {
+        if (func_00035268(ctx, id, strtab, &cur, PAF_Resource_DOMGetNodeType((struct Unk_scePaf_D6CD39AF_0 *)node)) == 0) {
             goto found;
         }
         {
@@ -1329,7 +1327,37 @@ extern "C" int PAF_Resource_DOMGetNodeNext(u8 *p, s32 *out) {
 }
 
 extern "C" s32 func_00033488(struct ResNode *node);
-INCLUDE_ASM("nonmatchings/pafmini_031030", PAF_Resource_DOMGetNodeChildByID);
+extern "C" int PAF_Resource_DOMGetNodeChildByID(s32 ctx, u8 *node, const char *id, s32 *out) {
+    s32 ret;
+    u8 *cur;
+    if (func_00033488((struct ResNode *)node) == 0) {
+        ret = -0x67;
+        goto err;
+    }
+    {
+        u8 *strtab = (u8 *)func_000334B8(ctx);
+        if (func_00035268(ctx, id, strtab, &cur, PAF_Resource_DOMGetNodeType((struct Unk_scePaf_D6CD39AF_0 *)node)) != 0) {
+            cur = node + ((DomNode_336BC *)node)->firstChild;
+            for (;;) {
+                const char *s = (const char *)(strtab + ((DomNode_336BC *)cur)->nameOff);
+                if (id != NULL && s != NULL && *id == *s && sce_paf_private_strcmp(id, s) == 0) {
+                    break;
+                }
+                u32 step = ((DomNode_336BC *)cur)->next;
+                if (step == 0) {
+                    ret = -0x69;
+                    goto err;
+                }
+                cur += step;
+            }
+        }
+        *out = (s32)cur;
+        return 0;
+    }
+err:
+    *out = 0;
+    return ret;
+}
 
 extern "C" s32 func_00032F50(DomNode_336BC *arg0);
 extern "C" int PAF_Resource_DOMGetNodeChildByPos(s32 unused, u8 *node, s32 pos_i, s32 *out) {
