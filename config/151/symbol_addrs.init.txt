@@ -66,3 +66,6 @@ func_00001BB4 = 0x00001BAC; // type:func rom:0x1C2C
 func_00001E80 = 0x00001E78; // type:func rom:0x1EF8
 // shared names (tools/add_version.py) end
 g_init = 0x00002C90; // size:0x178
+D_00002B34 = 0x00002B24;
+D_00002B78 = 0x00002B68;
+D_00002C78 = 0x00002C68;
