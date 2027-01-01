@@ -326,8 +326,12 @@ static inline s32 IsMsInserted(const char *dev) {
     return out == 1;
 }
 
-/* job: check the target media and run the auto load (mode 0), save (mode 1) or size query (mode 8) */
 
+
+
+
+
+/* job: check the target media and run the auto load (mode 0), save (mode 1) or size query (mode 8) */
 s32 func_000001B0(SdSaveParam *p) {
     if (p == 0) {
         return 0x80103002;
@@ -636,8 +640,44 @@ void func_0000037C(paf::View *view) {
 }
 #endif
 
+#if FW_VERSION == 103
+extern "C" s32 func_0001156C(u8 count, u16 size);
+#endif
+
+#if FW_VERSION == 102
+extern "C" s32 func_0001156C(u8 count, u16 size);
+#endif
+
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000037C);
+extern "C" void func_0000037C(paf::View *view) {
+    D_000209FC = (paf::View *) view;
+    paf::View *sys = (paf::View *) paf::View::Find("system_plugin");
+    if (sys != 0) {
+        SuViewHooks *hooks = (SuViewHooks *) sys->GetInterface(1);
+        if (hooks != 0) {
+            hooks->unk1C(view);
+            hooks->unk20(view);
+        }
+    }
+    {
+        paf::View::Argument arg = D_000209FC->GetArg("common_dialog_param");
+        D_00020A04 = (SuDlgParam *) (int) arg;
+        Str_0000053C &s = *(Str_0000053C *) arg.str;
+        s.~Str_0000053C();
+    }
+    if (D_00020A04 != 0 && D_00020A04->mode < 0) {
+        D_00020A04->result = 0x80110300;
+        D_00020A01 = 1;
+    }
+    view->SetInterface(1, D_00020898);
+    sce_paf_private_memset(&D_00020A08, 0, sizeof(D_00020A08));
+    D_00020A08.alloc = (void *(*)(u32)) func_0000BBF8;
+    D_00020A08.unk4 = (void *) func_0000BC14;
+    D_00020A08.unk8 = (void *) func_0000BC30;
+    D_00020A08.printf = (s32 (*)(const char *, ...)) sce_paf_private_printf;
+    func_0001151C((SuStateObj *) &D_00020A08);
+    func_0001156C(5, 0x800);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -850,8 +890,12 @@ void func_000008FC(void) {
 #if FW_VERSION == 152
 extern "C" s32 func_00014714(long *, long *, u32 *, s32 *);
 
-/* free space of the memory stick; two clusters stay reserved */
 
+
+
+
+
+/* free space of the memory stick; two clusters stay reserved */
 s32 func_00000954(void) {
     s32 r = func_00014714((long *) &D_0001083C, (long *) &D_00010848, (u32 *) &D_00010840, (s32 *) &D_00010864);
 
@@ -872,8 +916,12 @@ s32 func_00000954(void) {
 #if FW_VERSION == 150
 extern "C" s32 func_00014714(long *, long *, u32 *, s32 *);
 
-/* free space of the memory stick; two clusters stay reserved */
 
+
+
+
+
+/* free space of the memory stick; two clusters stay reserved */
 s32 func_00000954(void) {
     s32 r = func_00014714((long *) &D_0001083C, (long *) &D_00010848, (u32 *) &D_00010840, (s32 *) &D_00010844);
 
@@ -1420,9 +1468,58 @@ s32 func_00000654(SdSaveParam *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000007C4);
+extern "C" s32 func_000007C4(const char *name, SdSaveParam *param) {
+    s32 r;
+    SuBufHdr *buf;
+    if (MsInserted() == 0) {
+        return 0x80101001;
+    }
+    r = func_00014BE0(name, 0);
+    buf = (SuBufHdr *) r;
+    if (r < 0 || buf == 0) {
+        goto err;
+    }
+    r = func_0000189C(param, 0);
+    if (r < 0) {
+        goto err_free;
+    }
+    r = func_000007A0(param, (s32) buf, (s32) name, 0, 0);
+    if (r < 0) {
+        goto err_free;
+    }
+    func_0000A734(buf);
+    return 0;
+err_free:
+    func_0000A734(buf);
+err:
+    if (MsInserted() == 0) {
+        return 0x80101003;
+    }
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000908);
+extern "C" s32 func_00000908(SuStateObj *arg0, void *arg1) {
+    s32 r = func_00014BE0((const char *) arg0->unk04, 0);
+    SuBufHdr *buf;
+    buf = (SuBufHdr *) r;
+    if (r < 0 || buf == 0) {
+        goto err;
+    }
+    r = func_0000189C((SdSaveParam *) arg1, 0);
+    if (r < 0) {
+        goto err_free;
+    }
+    r = func_000007A0((SdSaveParam *) arg1, (s32) buf, arg0->unk04, 0, 0);
+    if (r < 0) {
+        goto err_free;
+    }
+    func_0000A734(buf);
+    return 0;
+err_free:
+    func_0000A734(buf);
+err:
+    return r;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1483,7 +1580,6 @@ s32 func_00000AF4(void *ctx) {
 }
 
 /* size of the save data `o->msData` names */
-
 s32 func_00000B6C(SdSaveParam *o) {
     char dir[0x20];
     s32 r;
@@ -1643,7 +1739,23 @@ void func_0000099C(SdSaveEntry *o, SdSaveParam *x, u16 *src) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000C48);
+extern "C" s32 func_00001244(const char *dirName, SdSaveParam *param, s32 *outNeeded);
+extern "C" s32 func_00000C48(SuStateObj *arg0, SdSaveParam *param, s32 *outNeeded) {
+    if (MsInserted() == 0) {
+        return 0x80101001;
+    }
+    s32 r = func_00001244((const char *) arg0->unk04, param, outNeeded);
+    if (r != 0) {
+        goto failed;
+    }
+    func_00000974((SdSaveEntry *) arg0, (SuSfoData *) param->title);
+    return param->dataBufSize;
+failed:
+    if (r == 0x80083015) {
+        return 0x80103008;
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1902,16 +2014,156 @@ zero:
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_00020174);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001244);
-#endif
-
 #if FW_VERSION < 201
 extern "C" s32 func_00014714(long *, long *, u32 *, s32 *);
 extern "C" s32 func_00011834(const char *, s32, const char *, u16);
 extern "C" s32 func_00015A90(s32, const char *, void *, u32, s32, s32);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" s32 func_00014DF4(const char *from, const char *to);
+extern "C" s32 func_00014A7C(const char *dir, const char *name);
+/* save PARAM: needs *outNeeded more clusters (0x80101002), else writes to a temporary directory and renames it */
+extern "C" s32 func_00001244(const char *dirName, SdSaveParam *param, s32 *outNeeded) {
+    char tmpDir[0x20];
+    u32 secSize;
+    u32 secPerClust;
+    s32 freeClust;
+    u32 totalClust;
+    s32 r;
+    s32 fd;
+    if (param == NULL || dirName == NULL) {
+        return -1;
+    }
+    if (outNeeded != NULL) {
+        *outNeeded = 0;
+    }
+    func_00014714((long *) &secSize, (long *) &secPerClust, (u32 *) &freeClust, (s32 *) &totalClust);
+    u32 clustSize = secSize * secPerClust;
+    sce_paf_private_memset(tmpDir, 0, 0x20);
+    if (func_00014554((s32) dirName) != 0) {
+        u32 mask = 0;
+        s32 need;
+        if (param->overwrite == 0) {
+            need = func_00000A9C((s32) dirName, param, clustSize, &mask);
+        } else {
+            need = func_00000BC0((s32) dirName, param, clustSize, &mask);
+        }
+        need += (func_00012FC0() + clustSize - 1) / clustSize;
+        u32 oldSize = 0;
+        func_00008724(dirName, "PARAM.SFO", &oldSize);
+        if (oldSize != 0) {
+            need -= (oldSize + clustSize - 1) / clustSize;
+        }
+        need += (param->dataSize + clustSize - 1) / clustSize;
+        oldSize = 0;
+        func_00008724(dirName, param->fileName, &oldSize);
+        if (oldSize != 0) {
+            need -= (oldSize + clustSize - 1) / clustSize;
+        }
+        if (need > 0) {
+            s32 lack = need;
+            if (freeClust - 2 >= 0) {
+                lack = need - (freeClust - 2);
+            }
+            if (lack > 0) {
+                if (outNeeded != NULL) {
+                    *outNeeded = lack;
+                }
+                return 0x80101002;
+            }
+        }
+        if (func_00013C3C((s32) tmpDir, 0x20) != 0) {
+            return 0x80102003;
+        }
+        r = func_00014DF4(dirName, tmpDir);
+        if (r != 0) {
+            goto err;
+        }
+        func_00014A7C(tmpDir, "PARAM.SFO");
+        func_00014A7C(tmpDir, param->fileName);
+        if (mask & 1) {
+            func_00000F60(tmpDir, (s32 *) &param->icon0, 0);
+        }
+        if (mask & 2) {
+            func_00000F60(tmpDir, (s32 *) &param->icon1, 1);
+        }
+        if (mask & 4) {
+            func_00000F60(tmpDir, (s32 *) &param->pic1, 2);
+        }
+        if (mask & 8) {
+            func_00000F60(tmpDir, (s32 *) &param->snd0, 3);
+        }
+        r = func_00011834(tmpDir, (s32) dirName, param->title, 0x200);
+        fd = r;
+        if (r < 0) {
+            goto err;
+        }
+        if (r == 0) {
+            goto err;
+        }
+        s32 w = func_00015A90(r, param->fileName, param->dataBuf, param->dataSize, 0, 0);
+        if (w < 0) {
+            r = w;
+            goto err_close;
+        }
+        func_0000A734(r);
+        r = func_00014DF4(tmpDir, dirName);
+        if (r == 0) {
+            return 0;
+        }
+        goto err;
+    }
+    r = func_0001232C(param, clustSize, 1);
+    if (r < 0) {
+        goto err;
+    }
+    if ((u32) r / clustSize != 0) {
+        s32 lack = freeClust - 2 < 0 ? (u32) r / clustSize : (u32) r / clustSize - (freeClust - 2);
+        if (lack > 0) {
+            if (outNeeded != NULL) {
+                *outNeeded = lack;
+            }
+            return 0x80101002;
+        }
+    }
+    r = func_00013BDC((s32) tmpDir, 0x20);
+    if (r != 0) {
+        goto err;
+    }
+    r = func_00011834(tmpDir, (s32) dirName, param->title, 0x200);
+    fd = r;
+    if (r < 0) {
+        goto err;
+    }
+    if (r == 0) {
+        goto err;
+    }
+    func_00000F60(tmpDir, (s32 *) &param->icon0, 0);
+    func_00000F60(tmpDir, (s32 *) &param->icon1, 1);
+    func_00000F60(tmpDir, (s32 *) &param->pic1, 2);
+    func_00000F60(tmpDir, (s32 *) &param->snd0, 3);
+    r = func_00015A90(r, param->fileName, param->dataBuf, param->dataSize, 0, 0);
+    if (r < 0) {
+        goto err_close;
+    }
+    func_0000A734(fd);
+    r = func_00014DF4(tmpDir, dirName);
+    if (r == 0) {
+        return 0;
+    }
+    goto err;
+err_close:
+    func_0000A734(fd);
+err:
+    if (r == (s32) 0x80083015) {
+        return 0x80103008;
+    }
+    if (((r >> 16) & 0xFFF) == 0x22 && MsInserted() == 0) {
+        return 0x80101003;
+    }
+    return 0x80102003;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2080,7 +2332,6 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_00010204);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 /* write the save data `param` describes into directory `dirName` */
-
 s32 func_000015B0(const char *dirName, SdSaveParam *param, s32 *outNeeded) {
     char tmpDir[0x20];
     u32 secSize;
@@ -2396,8 +2647,19 @@ s32 func_00001870(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001BF4);
+#endif
+
+#if FW_VERSION == 103
+extern "C" void func_00001BF4(SuPageCtx *arg0) {
+    bool on = true;
+    arg0->unk102_54 = on;
+    if (arg0->unk58 == on) {
+        arg0->unk102_54 = 0;
+        func_0000B1A4(arg0->jobMgr, (void (*)(void *, void *)) func_00001EC8, arg0, (void *) 0x8010300B);
+    }
+}
 #endif
 
 #if FW_VERSION < 150
@@ -2474,9 +2736,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_000201C8_v102);
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001F618);
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_00001B9C(Obj1B9C *obj, s32 *ev) {
     if (obj == 0) {
         return;

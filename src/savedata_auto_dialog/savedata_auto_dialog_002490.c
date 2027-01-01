@@ -108,9 +108,7 @@ struct WStr3390 {
 };
 
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
-#endif
 
-#if FW_VERSION < 150
 struct ViewHost2A98 {
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
     virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20();
@@ -180,17 +178,12 @@ extern "C" {
 s32 func_0000E0B4(void *, void *, s32);
 s32 func_0000E180(void *, void *, s32);
 }
-#endif
 
-#if FW_VERSION < 150
 /* the page's item list (o->0x38) */
 static inline paf::PhXmList *List2EE4(SuPageCtx *o) { return o->list; }
 
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
-#endif
 
-
-#if FW_VERSION < 150
 void func_00002490(void) {
     func_000101B4(D_00020A20->host, (s32) D_00020A1C, (s32) "page_listdata");
 }
@@ -248,6 +241,9 @@ extern char D_000208B4[];
 
 
 
+
+
+
 /* module start: hook the system plugin, read the dialog parameters and create the dialog */
 extern "C" void func_00002540(paf::View *view) {
     D_00020A1C = (paf::View *) view;
@@ -293,7 +289,67 @@ extern "C" void func_00002540(paf::View *view) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_002490", func_00002540);
+extern "C" extern u8 D_00021344[];
+extern "C" extern const paf::EventFunctionEntry D_00021354[];
+
+extern "C" void func_00002540(paf::View *view) {
+    D_00020A1C = (paf::View *) view;
+    paf::View *sys = (paf::View *) paf::View::Find("system_plugin");
+    if (sys != 0) {
+        SuViewHooks *hooks = (SuViewHooks *) sys->GetInterface(1);
+        if (hooks != 0) {
+            hooks->unk1C(view);
+            hooks->unk20(view);
+        }
+    }
+    SuDlgParam *param;
+    {
+        paf::View::Argument arg = D_00020A1C->GetArg("common_dialog_param");
+        param = (SuDlgParam *) (s32) arg;
+        Str_0000053C &s = *(Str_0000053C *) arg.str;
+        s.~Str_0000053C();
+    }
+#if FW_VERSION >= 150
+    if (param->unk0 == 0x5DC) {
+        func_0000A108(1);
+    } else if (param->unk0 == 0x5C8) {
+        func_0000A108(0);
+    }
+#endif
+    if (param != 0 && param->mode >= 8) {
+        param->result = 0x80110300;
+    } else {
+        paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+        Class_000201C8_v102 *dlg = new Class_000201C8_v102();
+        D_00020A20 = (SuPageCtx *) dlg;
+        if (likely(dlg != 0)) {
+            if (dlg->vfunc08(view, param) == 0) goto fail;
+            view->SetEventHandler(D_00021354);
+            view->SetInterface(1, D_00021344);
+#if FW_VERSION == 102
+            if (func_00001870(D_00020A20) == 2 || func_00001870(D_00020A20) == 3) {
+                view->unkA8 = 0;
+            }
+#else
+            view->unkA8 = 0;
+#endif
+#if FW_VERSION >= 150
+            func_0000A230((SuStateObj *) D_00020A20->unk24);
+#endif
+            return;
+        }
+    fail:
+        s32 mode = param->mode;
+        if (mode == 2 || mode == 4) {
+            param->result = 0x8011030B;
+        } else if (mode == 3 || mode == 5) {
+            param->result = 0x8011038B;
+        } else if ((u32) (mode - 6) < 2) {
+            param->result = 0x8011034B;
+        }
+    }
+    D_00020A25 = 1;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -336,6 +392,9 @@ public:
     Class_000243B0();
     virtual ~Class_000243B0();
 };
+
+
+
 
 
 /* module start: hook the system plugin, read the dialog parameters and create the dialog */
@@ -446,7 +505,36 @@ s32 func_00002888(SuPageCtx *obj, SdPreviewLoader *obj2) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_002490", func_00002888);
+/* (re)load the icon of an entry into its list item */
+extern "C" s32 func_00002888(SuPageCtx *ctx, SdPreviewLoader *loader) {
+    if (ctx == 0) return 0;
+    if (ctx->unk51 != 0) return 0;
+    paf::PhXmList *list = ctx->list;
+    if (list == 0) return 0;
+    paf::View *view = ctx->host->GetView24();
+    if (view == 0) return 0;
+    SdSaveParam *param = (SdSaveParam *) loader->item;
+    if (param == 0) return 0;
+    SdPreviewLoader *icon = loader;
+    if (loader == 0) return 0;
+    s32 type = param->unk10;
+    if (type == 2) {
+        func_0000DA54(view, list, loader->curIndex);
+        return 1;
+    }
+    if (ctx->unk50 != 0 && param->unkA30 != 0 && ctx->unk50 < param->unkA30) {
+        func_0000DC6C(view, list, loader->curIndex);
+        return 1;
+    }
+    if (type == 3) {
+        SdPreviewLoader *def = (SdPreviewLoader *) ctx->pageMgr->unk58;
+        if (def != 0) icon = def;
+        func_0000DE84(view, (void * *) list, loader->curIndex, (u8 *) ((paf::SurfaceRCPtr<paf::Surface> *) &icon->unk24));
+        return 1;
+    }
+    func_0000DE84(view, (void * *) list, loader->curIndex, (u8 *) ((paf::SurfaceRCPtr<paf::Surface> *) &loader->unk24));
+    return 1;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -625,9 +713,7 @@ extern "C" s32 func_00002A98(paf::PhWidget *w, SuPageCtx *o) {
     w->SetInterval(0xC8, 16.0f, func_00002E08, o);
     return 1;
 }
-#endif
 
-#if FW_VERSION < 150
 void func_00002E08(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
     const char *r;
     SuWidget *c;
@@ -652,9 +738,7 @@ void func_00002E08(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o) {
     func_00002EE4(w, (SuPageCtx *) o, 1);
     w->KillTimerCB(0xC8);
 }
-#endif
 
-#if FW_VERSION < 150
 extern "C" void func_00002EE4(paf::PhWidget *w, SuPageCtx *obj, bool show) {
     vec4 col;
     paf::PhWidget *c;
@@ -761,9 +845,7 @@ extern "C" void func_00002EE4(paf::PhWidget *w, SuPageCtx *obj, bool show) {
 
     }
 }
-#endif
 
-#if FW_VERSION < 150
 void func_00003328(paf::PhHandler *arg0) {
     arg0->paf::PhHandler::KillTimerCB(0xDC);
     arg0->paf::PhHandler::KillTimerCB(0xCC);
@@ -773,9 +855,7 @@ void func_0000335C(paf::PhHandler *arg0) {
     arg0->paf::PhHandler::KillTimerCB(0xC9);
     arg0->paf::PhHandler::KillTimerCB(0xCA);
 }
-#endif
 
-#if FW_VERSION < 150
 extern "C" void func_00003390(paf::PhWidget *w, Obj3390 *o) {
     if (o == 0) {
         return;
@@ -976,9 +1056,7 @@ extern "C" void func_00003820(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCt
         }
     }
 }
-#endif
 
-#if FW_VERSION < 150
 /* fade the item's detail texts in (sel == 1: opaque) */
 void func_00003924(paf::PhWidget *w, SuPageCtx *obj, u8 sel) {
     char *name;
@@ -1023,9 +1101,7 @@ void func_00003924(paf::PhWidget *w, SuPageCtx *obj, u8 sel) {
     }
     return;
 }
-#endif
 
-#if FW_VERSION < 150
 Str_00003AAC::~Str_00003AAC() {
     if (this->buf != (u16 *)&PRX_ZERO) {
         sce_paf_private_free2(this->buf);
@@ -1105,4 +1181,3 @@ VWStr &VWStr::Assign(const u16 *s, s32 n) {
     return *this;
 }
 #endif
-

@@ -1783,7 +1783,7 @@ void func_00000340(void);
 u8 func_0000034C(void);
 void func_00000358(void);
 void func_00000364(void);
-#if defined(__cplusplus) && (FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201))
+#if defined(__cplusplus) && FW_VERSION < 201
 void func_0000037C(paf::View *view);
 #else
 void func_0000037C(void);

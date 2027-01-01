@@ -509,6 +509,9 @@ struct SdCFE4Host {
 struct SdCFE4Info {
     u8 pad0[0x10];
     s32 unk10;
+#if FW_VERSION == 102
+    paf::DateTime date14;
+#endif
     u8 pad14[0x908];
     u16 buf91C[0x80];
     s32 unkA1C;
@@ -666,7 +669,97 @@ extern "C" void func_0000CFE4(paf::PhWidget *w, SdCFE4Obj *o) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000CFE4);
+extern "C" void func_0000CFE4(paf::PhWidget *w, SdCFE4Obj *o) {
+    Class_00020098Ex *l = (Class_00020098Ex *)o->unk20;
+    s32 idx = -1;
+    if (o->unk38->unk330 != 0) {
+        idx = o->unk38->unk33C;
+    }
+    SdCFE4Item *item = (SdCFE4Item *)func_0000FC80(l, idx);
+    SdCFE4Info *info = item->info;
+    if (info == NULL) {
+        return;
+    }
+    PhTextCFE4 *c;
+    const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)o->unk1C->GetView(), (M2C_UNK *)"msgshare_info_none", -1);
+    if (info->unk10 == 2 || (o->unk50 != 0 && info->unkA30 != 0 && o->unk50 < info->unkA30)) {
+        const char *name = (const char *)func_0000C5D0((SuKeyTable *)o->unk30, 5);
+        if (name != NULL) {
+            c = (PhTextCFE4 *)w->FindChild(name, 0);
+            if (c != NULL) {
+                WStrCFE4 ws(txt);
+                c->SetText(ws, 0);
+            }
+        }
+        WStrCFE4 dateStr;
+        const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->unk1C->GetView(), (M2C_UNK *)"msgshare_info_none", -1);
+        if (info->unk10 != 2) {
+#if FW_VERSION == 102
+            const paf::DateTime *entry = &info->date14;
+#else
+            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->unk28, item->id);
+#endif
+            if (entry != NULL) {
+                func_0000D694(entry, scePaf_BB3CBD19((s32)o->unk1C->GetView(), D_0001AD3C, -1), &dateStr.s);
+                dateTxt = dateStr.s.buf;
+            }
+        }
+        name = (const char *)func_0000C5D0((SuKeyTable *)o->unk30, 7);
+        if (name != NULL) {
+            c = (PhTextCFE4 *)w->FindChild(name, 0);
+            if (c != NULL) {
+                WStrCFE4 ws(dateTxt);
+                c->SetText(ws, 0);
+            }
+        }
+    } else {
+        if (info->unk10 == 1 && info->unkA1C > 0) {
+            txt = info->buf91C;
+        }
+        const char *name = (const char *)func_0000C5D0((SuKeyTable *)o->unk30, 5);
+        if (name != NULL) {
+            c = (PhTextCFE4 *)w->FindChild(name, 0);
+            if (c != NULL) {
+                WStrCFE4 ws(txt);
+                c->SetText(ws, 0);
+            }
+        }
+        WStrCFE4 dateStr;
+        const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->unk1C->GetView(), (M2C_UNK *)"msgshare_info_none", -1);
+        if (info->unk10 != 2) {
+#if FW_VERSION == 102
+            const paf::DateTime *entry = &info->date14;
+#else
+            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->unk28, item->id);
+#endif
+            if (entry != NULL) {
+                func_0000D694(entry, scePaf_BB3CBD19((s32)o->unk1C->GetView(), D_0001AD3C, -1), &dateStr.s);
+                dateTxt = dateStr.s.buf;
+            }
+        }
+        name = (const char *)func_0000C5D0((SuKeyTable *)o->unk30, 7);
+        if (name != NULL) {
+            c = (PhTextCFE4 *)w->FindChild(name, 0);
+            if (c != NULL) {
+                WStrCFE4 ws(dateTxt);
+                c->SetText(ws, 0);
+            }
+        }
+    }
+    u16 sizeBuf[0x100];
+    vsh::FormatFileSizeString((wchar_t *)sizeBuf, 0x100, o->unk20->unk50->size18);
+    const char *name = (const char *)func_0000C5D0((SuKeyTable *)o->unk30, 6);
+    if (name != NULL) {
+        c = (PhTextCFE4 *)w->FindChild(name, 0);
+        if (c != NULL) {
+            WStrCFE4 ws(sizeBuf);
+            c->SetText(ws, 0);
+        }
+    }
+    w->KillTimerCB(0xC9);
+    float dt = D_0001FFB4;
+    w->SetInterval(0xC9, dt, func_0000D468, o);
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1379,7 +1472,7 @@ void func_0000E7E0(SdSaveEntry *arg0)
     arg0->subTitleLen = 0;
     arg0->unkA30 = 0;
 #if FW_VERSION == 102
-    sce_paf_private_memset(arg0->pad14_102, 0, 0x10);
+    sce_paf_private_memset(arg0->date14, 0, 0x10);
 #endif
 }
 
@@ -1426,9 +1519,39 @@ s32 func_0000E870(SdSaveEntry *obj) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000F314);
+/* read the modification date of the entry's directory */
+extern "C" paf::DateTime *func_0000F314(SdSaveEntry *obj) {
+    paf::DateTime *date = (paf::DateTime *) obj->date14;
+    func_00011E08(obj->name, date);
+    return date;
+}
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000E870);
+extern "C" s32 func_0000E870(SdSaveEntry *obj) {
+    s32 ret;
+    if (obj->name[0] == '_') {
+        obj->state = 2;
+        return 0x80102006;
+    }
+    func_0000F314(obj);
+    ret = 0;
+    if (obj->sfoHandle == 0) {
+        ret = func_00014BE0(obj->name, 0);
+        if (ret < 0) {
+            obj->state = 2;
+            return ret;
+        }
+        if (ret == 0) {
+            return 0x80102000;
+        }
+        obj->sfoHandle = ret;
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    func_0000E900(obj);
+    obj->state = 1;
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -2032,6 +2155,9 @@ s32 func_0000FBC8(Class_00020098Ex *o, s32 idx)
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_0000F600(SuStateObj *o);
+
+
+
 
 
 
