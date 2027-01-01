@@ -2322,15 +2322,60 @@ extern "C" void func_000046B8(void) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004B30);
+extern "C" void func_00005140(s32 arg0, struct Msg5140 *msg);
+extern "C" void func_00004C00(paf::PhWidget *, paf::PhEvent *, void *);
+extern "C" void func_0000606C(paf::PhWidget *w);
+extern const char D_0005FEA0[];
+extern const char D_0005BD2C[];
+extern "C" void func_00004B30(paf::PhWidget *w, paf::PhEvent *ev, void *arg2) {
+    w->vfunc54(1, 0.0f);
+    w->KillTimerCB(0x1000003);
+    w->SetCallBack(0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_00005140, arg2);
+    w->SetCallBack(0x10001, func_00004C00, arg2);
+    paf::PhXmList *list = WIDGET_CAST_2840(paf::PhXmList, w->GetChild(1));
+    list->SetCallBack(0x20001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_0000606C, 0);
+    list->SetTexture(D_00061E00->GetTexture(D_0005BD2C), 0x1C);
+    list->SetTexture(D_00061E00->GetTexture(D_0005FEA0), 0x1D);
+    D_00061E44 = w->vIsInherit(paf::PhScene::WidgetType()) ? (paf::PhScene *) w : 0;
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004B38);
+extern "C" void func_00005140(s32 arg0, struct Msg5140 *msg);
+extern "C" void func_00004C00(paf::PhWidget *, paf::PhEvent *, void *);
+extern "C" void func_0000606C(paf::PhWidget *w);
+extern const char D_00060508[];
+extern const char D_0005BD2C[];
+extern "C" void func_00004B38(paf::PhWidget *w, paf::PhEvent *ev, void *arg2) {
+    w->vfunc54(1, 0.0f);
+    w->KillTimerCB(0x1000003);
+    w->SetCallBack(0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_00005140, arg2);
+    w->SetCallBack(0x10001, func_00004C00, arg2);
+    paf::PhXmList *list = WIDGET_CAST_2840(paf::PhXmList, w->GetChild(1));
+    list->SetCallBack(0x20001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_0000606C, 0);
+    list->SetTexture(D_00061E00->GetTexture(D_0005BD2C), 0x1C);
+    list->SetTexture(D_00061E00->GetTexture(D_00060508), 0x1D);
+    D_00061E44 = w->vIsInherit(paf::PhScene::WidgetType()) ? (paf::PhScene *) w : 0;
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004CC4);
+extern "C" void func_00005140(s32 arg0, struct Msg5140 *msg);
+extern "C" void func_00004C00(paf::PhWidget *, paf::PhEvent *, void *);
+extern "C" void func_0000606C(paf::PhWidget *w);
+extern const char D_0005E928[];
+extern const char D_0005BD2C[];
+extern "C" void func_00004CC4(paf::PhWidget *w, paf::PhEvent *ev, void *arg2) {
+    w->vfunc54(1, 0.0f);
+    w->KillTimerCB(0x1000003);
+    w->SetCallBack(0x80004, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_00005140, arg2);
+    w->SetCallBack(0x10001, func_00004C00, arg2);
+    paf::PhXmList *list = WIDGET_CAST_2840(paf::PhXmList, w->GetChild(1));
+    list->SetCallBack(0x20001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *)) func_0000606C, 0);
+    list->SetTexture(D_00061E00->GetTexture(D_0005BD2C), 0x1C);
+    list->SetTexture(D_00061E00->GetTexture(D_0005E928), 0x1D);
+    D_00061E44 = w->vIsInherit(paf::PhScene::WidgetType()) ? (paf::PhScene *) w : 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -2903,7 +2948,23 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000059A8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005D78);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005EF8);
+extern "C" void func_0000BBE4(void);
+static inline void moveIcon(paf::PhXmList *list, s32 i, const vec4 &pos) {
+    list->AnimIconMove(i, pos, 100.0f, 0.0f);
+}
+extern "C" void func_00005EF8(paf::PhWidget *w, paf::PhEvent *ev) {
+    if (func_00014020((void *) D_00061E14) != 1) {
+        return;
+    }
+    paf::PhXmList *list = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
+    s32 idx = ev->unkC;
+    s32 item = func_00016850(D_00061E34, D_00061E14, idx);
+    func_000046B8();
+    func_0000BBE4();
+    list->SetTimeout(0, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00005894, (void *) item);
+    moveIcon(list, ev->unk10, vec4(-30.0f, 21.0f, 0.0f, 1.0f));
+    moveIcon(list, idx, vec4(-50.0f, 41.0f, 0.0f, 1.0f));
+}
 #endif
 
 #if FW_VERSION == 150
@@ -2911,7 +2972,23 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000059B4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005D84);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005F04);
+extern "C" void func_0000BBE4(void);
+static inline void moveIcon(paf::PhXmList *list, s32 i, const vec4 &pos) {
+    list->AnimIconMove(i, pos, 100.0f, 0.0f);
+}
+extern "C" void func_00005F04(paf::PhWidget *w, paf::PhEvent *ev) {
+    if (func_00014020((void *) D_00061E14) != 1) {
+        return;
+    }
+    paf::PhXmList *list = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
+    s32 idx = ev->unkC;
+    s32 item = func_00016850(D_00061E34, D_00061E14, idx);
+    func_000046B8();
+    func_0000BBE4();
+    list->SetTimeout(0, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00005894, (void *) item);
+    moveIcon(list, ev->unk10, vec4(-30.0f, 21.0f, 0.0f, 1.0f));
+    moveIcon(list, idx, vec4(-50.0f, 41.0f, 0.0f, 1.0f));
+}
 #endif
 
 #if FW_VERSION == 103
@@ -2919,7 +2996,23 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005B84);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005F54);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000060D4);
+extern "C" void func_0000BBE4(void);
+static inline void moveIcon(paf::PhXmList *list, s32 i, const vec4 &pos) {
+    list->AnimIconMove(i, pos, 100.0f, 0.0f);
+}
+extern "C" void func_000060D4(paf::PhWidget *w, paf::PhEvent *ev) {
+    if (func_00014020((void *) D_00061E14) != 1) {
+        return;
+    }
+    paf::PhXmList *list = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
+    s32 idx = ev->unkC;
+    s32 item = func_00016850(D_00061E34, D_00061E14, idx);
+    func_000046B8();
+    func_0000BBE4();
+    list->SetTimeout(0, 1000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00005894, (void *) item);
+    moveIcon(list, ev->unk10, vec4(-30.0f, 21.0f, 0.0f, 1.0f));
+    moveIcon(list, idx, vec4(-50.0f, 41.0f, 0.0f, 1.0f));
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
