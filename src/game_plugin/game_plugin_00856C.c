@@ -416,11 +416,6 @@ s32 func_000089DC(void) {
 #endif
 
 #if FW_VERSION < 200
-#if FW_VERSION == 152
-#define GP_ITEM_TABLE D_00012AF4
-#else
-#define GP_ITEM_TABLE D_000116D4
-#endif
 #if FW_VERSION >= 150
 s32 func_000089E4(s32 arg0)
 #else
@@ -434,12 +429,12 @@ s32 func_000089E4(void)
     D_00012AEC = arg0;
 #endif
     D_000116D0 = 0;
-    GP_ITEM_TABLE = (s32) sce_paf_private_malloc(0x2000);
+    D_000116D4 = (s32) sce_paf_private_malloc(0x2000);
     ret = 0x801085EB;
-    if (GP_ITEM_TABLE == 0) {
+    if (D_000116D4 == 0) {
         goto end;
     }
-    sce_paf_private_memset((void *) GP_ITEM_TABLE, 0, 0x2000);
+    sce_paf_private_memset((void *) D_000116D4, 0, 0x2000);
     ret = 0;
 end:
     return ret;
@@ -454,9 +449,9 @@ s32 func_00008EB0(void) {
 
     D_000116CC = -1;
     for (i = 0; i < 0x800; i++) {
-        if (((void **) GP_ITEM_TABLE)[i] != 0) {
-            sce_paf_private_free(((void **) GP_ITEM_TABLE)[i]);
-            ((void **) GP_ITEM_TABLE)[i] = 0;
+        if (((void **) D_000116D4)[i] != 0) {
+            sce_paf_private_free(((void **) D_000116D4)[i]);
+            ((void **) D_000116D4)[i] = 0;
         }
     }
     for (i = 0; i < D_000116D0; i++) {
@@ -465,9 +460,9 @@ s32 func_00008EB0(void) {
             D_000116D8_v100[i] = 0;
         }
     }
-    if (GP_ITEM_TABLE != 0) {
-        sce_paf_private_free((void *) GP_ITEM_TABLE);
-        GP_ITEM_TABLE = 0;
+    if (D_000116D4 != 0) {
+        sce_paf_private_free((void *) D_000116D4);
+        D_000116D4 = 0;
     }
     if (D_000116D8_v100 != 0) {
         sce_paf_private_free(D_000116D8_v100);
@@ -558,7 +553,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_00856C", func_00008E14);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
-#if FW_VERSION == 150
+#if FW_VERSION < 200
 extern "C" s32 func_00008FDC(s32 *outCount) {
     SceIoDirent dir;
     s32 ret = (s32)0x801085FE;

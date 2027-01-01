@@ -275,7 +275,7 @@ INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00009E14);
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00009E94);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" s32 sceIoChstat(const char *, SceIoStat *, s32);
 
 extern "C" s32 func_00009FDC(const char *path, s32 depth) {
@@ -325,7 +325,7 @@ extern "C" s32 func_00009FDC(const char *path, s32 depth) {
     }
     return 0;
 }
-#elif FW_VERSION >= 152 && FW_VERSION < 271
+#elif FW_VERSION >= 200 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/game_plugin_00968C", func_00009FDC);
 #endif
 
