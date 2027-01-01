@@ -2526,7 +2526,21 @@ void MsvAvFilter::Method_213E4(Arg_213E4 *arg) {
     cb->fn(cb->a4, cb->a8, &out);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00023518);
+struct Ent23518 { s32 unk0, unk4, unk8, unkC, unk10; };
+struct Dev23518 { void **vt; };
+struct Obj23518 { u8 pad00[0x50]; Dev23518 *dev; };
+
+extern "C" s32 func_00023518(Obj23518 *o, Ent23518 *key) {
+    Ent23518 *e[4];
+    s32 n = ((s32 (*)(Dev23518 *))o->dev->vt[0x38 / 4])(o->dev);
+    for (u32 i = 1; i <= (u32)n; i++) {
+        ((void (*)(Dev23518 *, s32, Ent23518 **))o->dev->vt[0x40 / 4])(o->dev, i, e);
+        if (key->unk8 == e[0]->unk8 && key->unk10 == e[0]->unk10) {
+            return i;
+        }
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 201

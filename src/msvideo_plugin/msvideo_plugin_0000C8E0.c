@@ -4177,13 +4177,58 @@ extern "C" s32 func_00012F14(struct ChapterSelf1121C *obj) {
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_000130A0);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_000131F8);
+struct Dev134E8 { void **vt; };
+struct Obj134E8 { u8 pad00[0x44]; s32 m44; u8 pad48[0x7A0 - 0x48]; Dev134E8 *dev; u8 pad7A4[0x7F0 - 0x7A4]; s32 mode; u8 pad7F4[0xA20 - 0x7F4]; Class_000493E0 ev; };
+extern "C" s32 func_0001452C(Obj134E8 *, s32);
+extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
+
+extern "C" s32 func_000131F8(Obj134E8 *o) {
+    if (func_0001452C(o, 2) == 0) {
+        return 8;
+    }
+    if (func_0002024C(&o->ev, 1, 1, 0) == 0) {
+        return 8;
+    }
+    switch (o->mode) {
+    case -3:
+    case -2:
+    case -1:
+    case 3:
+        ((s32 (*)(Dev134E8 *, s32, s32))o->dev->vt[0x1C / 4])(o->dev, 0, 1);
+        break;
+    }
+    s32 r = func_0001FD6C(&o->m44);
+    if (r == 0) {
+        o->mode = 0;
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_000132A4);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_000133C8);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_000134E8);
+extern "C" s32 func_000134E8(Obj134E8 *o) {
+    if (func_0001452C(o, 1) == 0) {
+        return 8;
+    }
+    if (func_0002024C(&o->ev, 1, 1, 0) == 0) {
+        return 8;
+    }
+    switch (o->mode) {
+    case -3:
+    case -2:
+    case -1:
+    case 3:
+        ((s32 (*)(Dev134E8 *, s32, s32))o->dev->vt[0x1C / 4])(o->dev, 0, 1);
+        break;
+    }
+    s32 r = func_0001FE14((s32)&o->m44);
+    if (r == 0) {
+        o->mode = 1;
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 201

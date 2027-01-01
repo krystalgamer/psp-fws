@@ -1583,7 +1583,26 @@ s32 Obj357D0::Method_357D0(s32 mode, u32 param) {
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00034A3C);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_000296D0);
+struct Obj296D0 { s32 unk0; u8 pad04[0x1A4]; s32 fd1A8; s32 fd1AC; };
+
+s32 func_000296D0(Obj2A8E4 *arg0) {
+    if (arg0 == 0) {
+        return 1;
+    }
+    if (((Obj296D0 *)arg0)->unk0 != 0) {
+        ((void (*)(s32))func_000389A4)(((Obj296D0 *)arg0)->unk0);
+    }
+    ((Obj296D0 *)arg0)->unk0 = 0;
+    if (((Obj296D0 *)arg0)->fd1A8 >= 0 && func_00018954(((Obj296D0 *)arg0)->fd1A8) != 0) {
+        return 1;
+    }
+    if (((Obj296D0 *)arg0)->fd1AC >= 0 && ((Obj296D0 *)arg0)->fd1AC != ((Obj296D0 *)arg0)->fd1A8 && func_00018954(((Obj296D0 *)arg0)->fd1AC) != 0) {
+        return 1;
+    }
+    ((Obj296D0 *)arg0)->fd1A8 = -1;
+    ((Obj296D0 *)arg0)->fd1AC = -1;
+    return 0;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00034D10);
 #endif

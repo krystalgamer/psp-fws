@@ -3446,7 +3446,8 @@ struct Unk_D_000663E8 {
     u8 pad44[0x158];
 #endif
     s32 unk19C;
-    u8 pad1A0[8];
+    u8 pad1A0[4];
+    s32 unk1A4;
     s32 unk1A8;
     MsvZoomCtrl *zoom1AC;
     u8 locked1B0;
@@ -7527,7 +7528,9 @@ void func_00013474(s32 a);
 void func_00013490(s32 a, s32 b, s8 c);
 void func_000134B0(s32 a);
 void func_000134CC(s32 a);
+#if FW_VERSION == 100 || FW_VERSION >= 201
 void func_000134E8(s32 a);
+#endif
 void func_00013504(s32 a);
 void func_00013520(s32 arg0);
 void func_0001353C(s32 arg0);

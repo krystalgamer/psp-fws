@@ -762,7 +762,7 @@ void func_00000718() {
 }
 #endif
 
-#if (FW_VERSION >= 103 && FW_VERSION < 152) || (FW_VERSION >= 201 && FW_VERSION < 300)
+#if FW_VERSION >= 201 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000718);
 #endif
 
@@ -784,11 +784,29 @@ extern "C" void func_000006C4(void) {
         }
     }
 }
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000718);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" void func_00000718() {
+    if (D_00065DF8 == 0) {
+        return;
+    }
+    if (D_000496A4 != 0) {
+        func_0000D69C((Unk_D_000663E8 *)D_000496A4);
+    }
+    func_000006C4();
+    MsvPageCtl *p = D_00065DF8;
+    if (!p->f10) {
+        p->v8();
+        p->f10 = true;
+        p->v20();
+    }
+    if (p->f18 && func_0000EF10(p) == 0) {
+        p->v28();
+        p->v18();
+    }
+}
+
 extern "C" void func_0000D658(void *);
 extern "C" void func_00000718();
 #endif

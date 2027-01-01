@@ -3667,9 +3667,81 @@ void func_00011BD4(VideoStateObj *arg0) {
         ((paf::PhHandler *) (arg0->unk14))->paf::PhHandler::SetCallBack(0x10002, (void (*)(paf::PhWidget*, paf::PhEvent*, void*)) (&func_00010074), (void*) ((s32) arg0));
     }
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_00011C70);
+#if FW_VERSION == 150
+struct W11C70 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
+    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
+    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74();
+    virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4();
+    virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4();
+    virtual s32 vB8(s32, s32);
+};
+struct View11C70 { u8 pad00[0x1CC]; void *page; };
+struct Obj11C70 { u8 pad00[4]; paf::View *view; u8 pad08[0x1C]; void *page; void *focus; u8 pad2C[4]; u8 unk30; };
 
+extern "C" void func_00011C70(Obj11C70 *o) {
+    if (o->unk30 == 0) {
+        if (o->page != 0) {
+            o->view->PageActivate(o->page);
+        } else {
+            void *page = ((View11C70 *)o->view)->page;
+            if (page != 0) {
+                o->view->PageActivate(page);
+            }
+        }
+        if (o->focus != 0) {
+            paf::PhWidget *w = o->view->GetWidget(o->focus);
+            if (w != 0) {
+                ((W11C70 *)w)->vB8(0, 0);
+            }
+            o->focus = 0;
+        }
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+struct W11C70 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
+    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
+    virtual void v48(); virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C(); virtual void v70(); virtual void v74();
+    virtual void v78(); virtual void v7C(); virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C(); virtual void vA0(); virtual void vA4();
+    virtual void vA8(); virtual void vAC(); virtual void vB0(); virtual void vB4();
+    virtual s32 vB8(s32, s32);
+};
+struct View11C70 { u8 pad00[0x1CC]; void *page; };
+struct Obj11C70 { u8 pad00[4]; paf::View *view; u8 pad08[0x1C]; void *page; void *focus; u8 pad2C[4]; u8 unk30; };
+
+extern "C" void func_00011C70(Obj11C70 *o) {
+    if (o->unk30 == 0) {
+        if (o->page != 0) {
+            o->view->PageActivate(o->page);
+        } else {
+            void *page = ((View11C70 *)o->view)->page;
+            if (page != 0) {
+                o->view->PageActivate(page);
+            }
+        }
+        if (o->focus != 0) {
+            paf::PhWidget *w = o->view->GetWidget(o->focus);
+            if (w != 0) {
+                ((W11C70 *)w)->vB8(0, 0);
+            }
+            o->focus = 0;
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" bool func_00011D04(void) {
     return D_00045A94 <= 0;
 }
