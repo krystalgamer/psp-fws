@@ -5596,10 +5596,10 @@ extern s32 D_0006312C;
 extern s32 D_00063134;
 extern s32 D_00063BE8;
 #if FW_VERSION == 103
-extern s32 D_00064B14;
+extern s32 D_00061E14;
 #endif
 #if FW_VERSION == 103
-extern s32 D_00064B18;
+extern s32 D_00061E18;
 #endif
 #if FW_VERSION == 103
 extern s32 D_00064B28;

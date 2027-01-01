@@ -2842,7 +2842,34 @@ s32 func_0001F92C(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 func_0001F92C(void) {
+    MusicRpcRes res;
+    s32 before;
+    s32 after;
+    s32 ret;
+    s32 save;
+
+    before = func_0002E54C();
+    sce_paf_private_memset(&res, 0, sizeof(res));
+    func_0002E000(&res);
+    after = func_0002E54C();
+    if ((before == 8 || before == 0x13 || before == 0x17) && after == 2) {
+        save = res.info.unk0;
+        res.info.unk0 = 3;
+        ret = func_0001F4A4(res, 6);
+        res.info.unk0 = save;
+    } else {
+        ret = func_0001F4A4(res, 6);
+    }
+    if (before != after && (after == 1 || after == 2)) {
+        ret = func_0001F4A4(res, 0x16);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F92C);
 #endif
 

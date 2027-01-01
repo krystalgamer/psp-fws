@@ -3383,11 +3383,11 @@ extern "C" void func_000072C0(paf::PhWidget *w) {
 #endif
 
 #if FW_VERSION == 103
-extern "C" s32 D_00064B14;
-extern "C" s32 D_00064B18;
+extern "C" s32 D_00061E14;
+extern "C" s32 D_00061E18;
 
 extern "C" void func_000072C0(paf::PhWidget *w) {
-    s32 idx = func_00016850(D_00061E34, D_00064B14, D_00064B18);
+    s32 idx = func_00016850(D_00061E34, D_00061E14, D_00061E18);
     s32 n = func_000175A0(D_00061E34, idx);
     if (n > 0) {
         PhMenuList72C0 *ml = cast_menu_list_72C0(w);
@@ -3484,7 +3484,20 @@ extern "C" void func_000075C0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000075C0);
+extern "C" void func_000075C0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
+    paf::PhMenuList *list = (arg0 != NULL && arg0->vIsInherit(paf::PhMenuList::WidgetType())) ? (paf::PhMenuList *) arg0 : (paf::PhMenuList *) 0;
+    s32 idx = arg1->unkC;
+    s32 folder = func_00016850(D_00061E34, D_00061E14, D_00061E18);
+    s32 item = func_000177DC(D_00061E34, (void *)folder, idx);
+    const char *label = ((const char *(*)(s32)) func_00003434)(item);
+    s32 id = (idx << 16) | 0xC8;
+    list->vfuncB0(&WStr4200(label), id);
+    if (func_000140C0(item) != 0) {
+        list->SetShowState(id, 2);
+    } else {
+        list->SetShowState(id, 1);
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -7144,9 +7157,9 @@ extern "C" extern bool D_00064B35;
 extern "C" s32 func_00010C84(void) {
     Track10C84 *tr;
     if (D_00064100 >= 0) {
-        tr = (Track10C84 *) func_00016850(D_00061E34, D_00064B14, D_00064B18);
+        tr = (Track10C84 *) func_00016850(D_00061E34, D_00061E14, D_00061E18);
     } else {
-        tr = (Track10C84 *) D_00064B14;
+        tr = (Track10C84 *) D_00061E14;
     }
     s32 r = func_00017BA8(D_00061E34, (s32) tr);
     if (r != 0) {
@@ -7185,7 +7198,7 @@ extern "C" s32 func_00010C84(void) {
         break;
     case 2:
         if (func_000140FC(tr, D_00064B28) == 0) {
-            r = func_0001BE08(D_00061E1C, D_00064B14, &p, 1, (s32) tr, 1);
+            r = func_0001BE08(D_00061E1C, D_00061E14, &p, 1, (s32) tr, 1);
             s32 idx = func_0001C370((struct Obj1C1A0 *) D_00061E1C);
             D_00061E20 = idx;
             if (r != 0) {

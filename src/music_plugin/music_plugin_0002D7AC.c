@@ -1843,7 +1843,47 @@ extern "C" s32 func_00030354(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00030354);
+extern "C" s32 func_00030354(s32 arg0) {
+    EfInfo30354 info;
+    s32 waitThreads;
+    if (((D_00063044[0] != 1) | (arg0 != 1))) {
+        return 0x0A1FAFFC;
+    }
+    info.size = 0x34;
+    s32 r = sceKernelReferEventFlagStatus(D_0006303C, (SceKernelEventFlagInfo *) &info);
+    if (r != 0) {
+        return func_00030DE4(r);
+    }
+    if ((info.curPat & 0x1000) == 0) {
+        return 0x0A1FAFFF;
+    }
+    r = sceKernelWaitSema(D_00063038, 1, 0);
+    if (r != 0) {
+        return func_00030DE4(r);
+    }
+    D_00063068 = 2; /* the buffer for the fade-out */
+    r = sceKernelClearEventFlag(D_0006303C, ~0x1000U);
+    if (r != 0) {
+        r = sceKernelSignalSema(D_00063038, 1);
+        return func_00030DE4(r);
+    }
+    if (info.curPat == 0x1001) {
+        func_00030B04();
+        func_00030D10();
+    }
+    r = sceKernelCancelSema(D_00063038, 0, &waitThreads);
+    if (r != 0) {
+        return func_00030DE4(r);
+    }
+    r = sceKernelSignalSema(D_00063038, 1);
+    if (r != 0) {
+        return func_00030DE4(r);
+    }
+    if (info.curPat == 0x1001) {
+        vshVaudioOutputBlocking(0x8000, ((void **) &D_00063058)[2]);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1952,7 +1992,60 @@ extern "C" s32 func_00030618(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00030618);
+extern "C" s32 func_00030618(s32 arg0) {
+    SceKernelEventFlagInfo info;
+    s32 numWait;
+    if (((D_00063044[0] != 1) | (arg0 != 1))) {
+        return 0x0A1FAFFC;
+    }
+    if (D_00063044[4] <= 0) {
+        return 0x0A1FAFFE;
+    }
+    s32 r = sceKernelWaitSema(D_00063038, 1, 0);
+    if (r != 0) {
+        return func_00030DE4(r);
+    }
+    D_00063068 = 2; /* the buffer for the fade-out */
+    info.size = sizeof(info);
+    r = sceKernelReferEventFlagStatus(D_0006303C, &info);
+    if (r != 0) {
+        return func_00030DE4(r);
+    }
+    r = sceKernelClearEventFlag(D_0006303C, ~1U);
+    if (r != 0) {
+        r = sceKernelSignalSema(D_00063038, 1);
+        return func_00030DE4(r);
+    }
+    if (info.currPattern == 0x1001) {
+        func_00030B04();
+        func_00030D10();
+    }
+    s32 i = 0;
+    do {
+        s32 k = (D_00063064 + i) % 16;
+        E30 *e = (E30 *) (k * 20 + (s32) D_00063040);
+        if (e->e != 0) {
+            ((void (*)(void *)) e->d)(e->c);
+            ((E30 *) (k * 20 + (s32) D_00063040))->e = 0;
+        }
+        i++;
+    } while (i < 16);
+    D_00063044[4] = 0;
+    D_00063060 = 0;
+    D_00063064 = 0;
+    r = sceKernelCancelSema(D_00063038, 0, &numWait);
+    if (r != 0) {
+        return func_00030DE4(r);
+    }
+    r = sceKernelSignalSema(D_00063038, 1);
+    if (r != 0) {
+        return func_00030DE4(r);
+    }
+    if (info.currPattern == 0x1001) {
+        vshVaudioOutputBlocking(0x8000, ((void **) &D_00063058)[2]);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -2024,7 +2117,66 @@ extern "C" s32 func_0003082C(void) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0003082C);
+extern "C" s32 func_0003082C(void) {
+    u32 pat;
+    s32 ret;
+    s32 avail;
+    while (D_00063044[0] != 0) {
+        ret = sceKernelWaitEventFlag(D_0006303C, 0x1001, 0, &pat, 0);
+        if (ret != 0) {
+            continue;
+        }
+        ret = sceKernelWaitSema(D_00063038, 1, 0);
+        if (ret != 0) {
+            continue;
+        }
+        if (D_00063068 == 0) {
+            D_00063068 = 1;
+        } else {
+            D_00063068 = 0;
+        }
+        if (D_00063040[D_00063064].e != 0 && D_00063044[2] != D_00063040[D_00063064].a) {
+            if (D_00063044[2] != -1) {
+                ret = vshVaudioChRelease();
+                if (ret < 0) {
+                    sceKernelSignalSema(D_00063038, 1);
+                    continue;
+                }
+            }
+            ret = vshVaudioChReserve(D_00063044[3], D_00063040[D_00063064].a, 2);
+            if (ret < 0) {
+                sceKernelSignalSema(D_00063038, 1);
+                continue;
+            }
+            D_00063044[2] = D_00063040[D_00063064].a;
+        }
+        u32 cnt = D_00063040[D_00063064].b;
+        if (cnt > 0x400) {
+            func_00030B04();
+        } else if (cnt == 0x400) {
+            ret = func_00030B04();
+            avail = func_00030A84();
+            if (avail == 0) {
+                if (ret == 0) {
+                    sceKernelClearEventFlag(D_0006303C, ~1U);
+                }
+                func_00030D10();
+            }
+        } else {
+            avail = func_00030A84();
+            ret = func_00030B04();
+            if (avail <= 0x400) {
+                if (ret == 0) {
+                    sceKernelClearEventFlag(D_0006303C, ~1U);
+                }
+                func_00030D10();
+            }
+        }
+        sceKernelSignalSema(D_00063038, 1);
+        vshVaudioOutputBlocking(0x8000, ((void **) &D_00063058)[D_00063068]);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
