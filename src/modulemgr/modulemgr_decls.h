@@ -83,6 +83,12 @@ typedef struct {
     u32 text_size;
     u32 data_size;
     u32 bss_size;
+#if FW_VERSION >= 150
+    u16 attribute;
+    u8 version[2];
+    char modName[27];
+    char terminal;
+#endif
 } SceKernelModuleInfo;
 
 typedef struct {
@@ -98,7 +104,7 @@ typedef struct {
     SceUID stackMpid;
 } SceKernelThreadOptParam;
 
-#if FW_VERSION < 150
+#if FW_VERSION < 152
 typedef struct {
     u8 unk0[4];
     s32 modeAttribute;
@@ -151,7 +157,7 @@ typedef struct SceModule {
     void *moduleBootstart;
     s32 (*moduleRebootBefore)(void *arg);
 #if FW_VERSION >= 150
-    s32 moduleRebootPhase;
+    s32 (*moduleRebootPhase)(s32 phase, void *arg);
 #endif
     u32 entryAddr;
     u32 gpValue;
@@ -398,7 +404,11 @@ s32 func_0000631C(SceModLoadCtx *arg0);
 #endif
 void *memcpy(void *dst, const void *src, SceSize n);
 void *memset(void *s, s32 c, SceSize n);
+#if FW_VERSION >= 150 && FW_VERSION < 152
+s32 module_reboot_before(void);
+#else
 void module_reboot_before(void);
+#endif
 s32 module_reboot_phase(void);
 s32 sceIoClose(SceUID fd);
 s32 sceIoIoctl(SceUID fd, u32 cmd, void *indata, s32 inlen, void *outdata, s32 outlen);

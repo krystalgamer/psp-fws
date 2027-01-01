@@ -582,7 +582,7 @@ s32 func_00124BD8(void) {
     return 0;
 }
 
-s32 func_000CD8B4(struct PafImeEngine *eng) {
+s32 func_000CD8B4(struct PafImeObj *eng) {
     struct PafImeCtx *temp_s0;
 
     temp_s0 = eng->ime;
@@ -611,7 +611,7 @@ s32 func_000CD8B4(struct PafImeEngine *eng) {
     return 0;
 }
 
-s32 func_000CD978(struct PafImeEngine *arg0, s16 arg1) {
+s32 func_000CD978(struct PafImeObj *arg0, s16 arg1) {
     s32 temp_a0;
 
     temp_a0 = (s32) arg0->ime;
@@ -795,7 +795,6 @@ INCLUDE_ASM("nonmatchings/paf_100_C9190", func_000CDD28);
 extern "C" {
 void func_000E9F0C(u8 *);
 extern AtokDicEntry_150 D_0012D0DC[5];
-s32 func_000E9D64(s32, s32, void *);
 }
 s32 AtokEngine_150::GetDicList(long *outCount, u32 **outLens, char **outBuf) {
     s32 count;

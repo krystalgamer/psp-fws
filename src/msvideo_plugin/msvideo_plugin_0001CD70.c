@@ -114,21 +114,12 @@ extern "C" s32 func_0002439C(struct Q2B610 *q, struct Item2B610 *in) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0001D070);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_000244A4);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_000643D8::~Class_000643D8() {
     func_000252D4(this->unk4);
 }
 
 /* debug printf, compiled out */
-#endif
-
-#if FW_VERSION < 201
 void func_0001D0D4(...) {
 }
 
@@ -159,28 +150,22 @@ Class_00064400::~Class_00064400() {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00024670);
-
-void func_000246F0(void) {
-
-}
-#endif
-
 #if FW_VERSION < 201
 extern const char D_000643E0[];
 
 /* thread entry: handle messages until one of type 0 arrives */
-#endif
 
-#if FW_VERSION == 100
 void Class_00064400::vf0() {
     CMsg msg;
 
     for (;;) {
         this->que.Pop(&msg);
         if (msg.type == 0) {
+#if FW_VERSION >= 150
+            func_0001D0D4(D_000643E0, func_000263B0(this->unk8));
+#else
             func_0001D0D4(D_000643E0, func_000263B0(this->unk4));
+#endif
             break;
         }
         this->vf4(msg.type, msg.arg0, msg.arg1, msg.arg2);
@@ -189,9 +174,7 @@ void Class_00064400::vf0() {
 
 void Class_00064400::vf4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00025F58(s32);
 extern "C" s32 func_000246F8(Class_00064400 *a0);
 
@@ -1599,7 +1582,7 @@ extern "C" s32 sceKernelChangeThreadPriority(s32, s32);
 extern s32 D_0006471C[];
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" s32 func_000263E8(s32 arg0, s32 arg1) {
     s32 x;
     s32 obj = func_00025D5C(arg0, (s32) &x);
@@ -1613,10 +1596,6 @@ extern "C" s32 func_000263E8(s32 arg0, s32 arg1) {
     func_000267E4((s32) "OSW_ER osw_task_set_priority(long unsigned int, long unsigned int)", (s32) &D_000646AC, (0x15D + LAYOUT_103_P2), (s32) D_0006471C);
     return -5;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_000263E8);
 #endif
 
 #if FW_VERSION < 201

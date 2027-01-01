@@ -298,7 +298,33 @@ s32 func_0000A7DC(paf::PhWidget *w, s32 a)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000A7DC);
+#if FW_VERSION >= 152
+#define NC_MASK_TEXT D_00013120_v152
+extern const u16 D_00013120_v152[]; /* "********" */
+#else
+#define NC_MASK_TEXT D_000131C0_v150
+extern const u16 D_000131C0_v150[]; /* "********" */
+#endif
+
+s32 func_0000A7DC(paf::PhWidget *w, s32 a)
+{
+    u32 info[0x20];
+    s32 r;
+
+    r = func_00000F18(2, info);
+    if (r == 0) {
+        if (info[0] - 1 < 2) {
+            VWStrLocal s;
+            s.str.Assign(NC_MASK_TEXT);
+            r = w->vfuncB0(&s.str, a);
+        } else {
+            VWStrLocal s;
+            s.str.Assign(NULL);
+            r = w->vfuncB0(&s.str, a);
+        }
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -379,7 +405,40 @@ s32 func_0000A98C(paf::PhWidget *w, s32 a)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000A98C);
+#if FW_VERSION >= 152
+extern const u16 D_00013120_v152[]; /* "********" */
+#define NC_MASK_TEXT D_00013120_v152
+#else
+extern const u16 D_000131C0_v150[]; /* "********" */
+#define NC_MASK_TEXT D_000131C0_v150
+#endif
+
+s32 func_0000A98C(paf::PhWidget *w, s32 a)
+{
+    u32 info[0x20];
+    s32 r;
+
+    r = func_00000F18(4, info);
+    if (r == 0) {
+        if (info[0] == 2) {
+            if (func_00001878(0xC) != 0) {
+                VWStrLocal s;
+                s.str.Assign(NC_MASK_TEXT);
+                r = w->vfuncB0(&s.str, a);
+            } else {
+                VWStrLocal s;
+                s.str.Assign(NULL);
+                r = w->vfuncB0(&s.str, a);
+            }
+        } else {
+            const u16 *t = (const u16 *) func_0000D230(D_00011F88, -1);
+            VWStrLocal s;
+            s.str.Assign(t);
+            r = w->vfuncB0(&s.str, a);
+        }
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -658,34 +717,6 @@ void func_0000B2CC(s32 arg0) {
 
 s32 func_0000B2D8(void) {
     return D_00013194;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_0000C038(NetconfDoneCb arg0) {
-    if (arg0 != NULL) {
-        D_00013DCC = arg0;
-        return;
-    }
-    D_00013DCC = func_00017788;
-}
-
-NetconfDoneCb func_0000C05C(void) {
-    return D_00013DCC;
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-void func_0000BC0C(NetconfDoneCb arg0) {
-    if (arg0 != NULL) {
-        D_00013888 = arg0;
-        return;
-    }
-    D_00013888 = func_00017788;
-}
-
-extern "C" NetconfDoneCb func_0000BC30(void) {
-    return D_00013888;
 }
 #endif
 

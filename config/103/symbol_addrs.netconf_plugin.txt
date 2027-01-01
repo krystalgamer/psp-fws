@@ -1052,3 +1052,4 @@ D_00011F64 = 0x00012E4C;
 D_00012408 = 0x00013318;
 D_00012B14 = 0x00013A30;
 D_00012B40 = 0x00013A60;
+D_00011EEC_pool = 0x00011EEC; // type:f32 the pool entry of a function the linker dropped

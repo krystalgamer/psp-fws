@@ -2271,7 +2271,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B2AA4);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
-s32 func_000B2B88(struct PafImeEngine *eng, s32 arg1, s32 arg2, s32 arg3) {
+s32 func_000B2B88(struct PafImeObj *eng, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_v0;
 
     func_000B3804((s32) eng, arg1, arg2, arg3);
@@ -2291,7 +2291,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B2B88);
 #endif
 
 #if FW_VERSION == 100
-s32 func_000AE410(struct PafImeEngine *arg0) {
+s32 func_000AE410(struct PafImeObj *arg0) {
     return arg0->unk608;
 }
 #endif
@@ -2301,7 +2301,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_0009628C);
 
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00096410);
 
-s32 func_000964F0(struct PafImeEngine *eng, s32 arg1, s32 arg2, s32 arg3) {
+s32 func_000964F0(struct PafImeObj *eng, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_v0;
 
     func_0009716C((s32) eng, arg1, arg2, arg3);
@@ -2321,7 +2321,7 @@ s32 func_00096554(void) {
 }
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
-s32 func_000B2BF4(struct PafImeEngine *eng) {
+s32 func_000B2BF4(struct PafImeObj *eng) {
     struct PafImeCtx *temp_s0;
 
     temp_s0 = eng->ime;
@@ -2350,7 +2350,7 @@ s32 func_000B2BF4(struct PafImeEngine *eng) {
     return 0;
 }
 
-s32 func_000B2CB8(struct PafImeEngine *arg0, s16 arg1) {
+s32 func_000B2CB8(struct PafImeObj *arg0, s16 arg1) {
     s32 temp_a0;
 
     temp_a0 = (s32) arg0->ime;
@@ -2770,7 +2770,6 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B3068);
 extern "C" {
 void func_000CF24C(u8 *);
 extern AtokDicEntry_150 D_0010116C[5];
-s32 func_000CF0A4(s32, s32, void *);
 }
 s32 AtokEngine_150::GetDicList(long *outCount, u32 **outLens, char **outBuf) {
     s32 count;

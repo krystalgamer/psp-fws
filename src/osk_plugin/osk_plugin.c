@@ -12,6 +12,31 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 /* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 
+#if FW_VERSION >= 102 && FW_VERSION < 201
+static inline void OskShowWidget(const char *name) {
+    paf::PhWidget *w = D_0000F140->FindWidget(name);
+    if (w != 0) {
+        w->ShowFade(300.0f, true, 0);
+    }
+}
+
+static inline void OskHideWidget(const char *name) {
+    paf::PhWidget *w = D_0000F140->FindWidget(name);
+    if (w != 0) {
+        w->HideFade(300.0f, true, 0);
+    }
+}
+
+static inline void OskDisableWidget(const char *name) {
+    paf::PhWidget *w = D_0000F140->FindWidget(name);
+    if (w != 0) {
+        w->unk1FE = 0;
+        w->unk1FF = 0;
+        w->UpdateCameras();
+    }
+}
+#endif
+
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000000);
 #endif
@@ -81,14 +106,15 @@ s32 module_stop(void) {
 }
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" {
 extern float D_000160D4;
 extern float D_000160D8;
 extern float D_000160DC;
 }
 #endif
+
+#if FW_VERSION < 201
 void func_0000015C(paf::View *view) {
     D_0000F140 = view;
     paf::View *parent = (paf::View *) paf::View::Find(D_00011720);
@@ -376,11 +402,7 @@ void func_0000025C(paf::View *view)
     }
 
     D_0000F16C = 0;
-#if FW_VERSION < 150
     D_0000F0B0.e.unk0 = 0;
-#else
-    D_0000F0B0 = 0;
-#endif
     func_00000790();
     if (param != 0) {
         D_0000F164 = 1;
@@ -446,7 +468,9 @@ void func_000003A8(void)
     D_0000F168->base.result = 2;
     func_00004A18();
 }
-#elif FW_VERSION == 103
+#endif
+
+#if FW_VERSION == 103
 void func_000003A8(void) {
     if (D_00010450 == 0) {
         if (D_0000F144 != 0) {
@@ -459,7 +483,9 @@ void func_000003A8(void) {
         func_00004A18();
     }
 }
-#elif FW_VERSION >= 150 && FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_000003A8(void) {
     if (D_000160F0 == 0) {
         if (D_0000F144 != 0) {
@@ -474,7 +500,9 @@ void func_000003A8(void) {
         func_00004A18();
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000003A8);
 #endif
 
@@ -597,9 +625,7 @@ void func_00000468(paf::PhHandler *arg0) {
 
 #if FW_VERSION == 100 || FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0001175C);
-#endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0001176C);
 #endif
 
@@ -619,21 +645,15 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011414);
 
 #if FW_VERSION == 100 || FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011778);
-#endif
 
-#if FW_VERSION == 100 || FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011788);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 260)
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C008);
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 260)
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C010);
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 260)
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C020);
 #endif
 
@@ -643,21 +663,13 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C02C);
 
 #if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 260)
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C03C);
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 260)
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C050);
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 260)
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C064);
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 260)
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C070);
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 260)
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C07C);
 #endif
 
@@ -667,13 +679,9 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C08C);
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000DC64);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000DC84);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000DC90);
 #endif
 
@@ -683,25 +691,15 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C09C);
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000DCC0);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000DCC8);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000DCD4);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000F8E4);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000DCE4);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000DD08);
 #endif
 
@@ -741,33 +739,19 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000F940);
 
 #if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 260)
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C0B8);
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 260)
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C0CC);
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 260)
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C0D8);
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 260)
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C0E4);
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 260)
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C0F4);
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 260)
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C100);
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 260)
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C110);
-#endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 201 && FW_VERSION < 260)
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C118);
 #endif
 
@@ -857,13 +841,9 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000FB90);
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C138);
-#endif
 
-#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C148);
-#endif
 
-#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C15C);
 #endif
 
@@ -923,9 +903,7 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011794);
 
 #if (FW_VERSION >= 201 && FW_VERSION < 260) || FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011814);
-#endif
 
-#if (FW_VERSION >= 201 && FW_VERSION < 260) || FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0001181C);
 #endif
 
@@ -941,37 +919,21 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011844);
 
 #if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011854);
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0001185C);
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011868);
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011870);
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0001187C);
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011888);
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011894);
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_000118A0);
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_000118AC);
 #endif
 
@@ -1291,45 +1253,25 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011AEC);
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E094);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E0AC);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E0C4);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E0E4);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E104);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E120);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E140);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E158);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E16C);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E17C);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E18C);
 #endif
 
@@ -1339,9 +1281,7 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_000118C0);
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E1AC);
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E1B8);
 #endif
 
@@ -1363,17 +1303,11 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_000118E8);
 
 #if (FW_VERSION >= 201 && FW_VERSION < 260) || FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_000118F4);
-#endif
 
-#if (FW_VERSION >= 201 && FW_VERSION < 260) || FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011908);
-#endif
 
-#if (FW_VERSION >= 201 && FW_VERSION < 260) || FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011914);
-#endif
 
-#if (FW_VERSION >= 201 && FW_VERSION < 260) || FW_VERSION >= 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011920);
 #endif
 
@@ -2104,17 +2038,11 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_000128CC);
 
 #if (FW_VERSION >= 201 && FW_VERSION < 260) || FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121C0);
-#endif
 
-#if (FW_VERSION >= 201 && FW_VERSION < 260) || FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121C4);
-#endif
 
-#if (FW_VERSION >= 201 && FW_VERSION < 260) || FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121C8);
-#endif
 
-#if (FW_VERSION >= 201 && FW_VERSION < 260) || FW_VERSION == 282
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121CC);
 #endif
 
@@ -2261,17 +2189,11 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00007320);
 
 #if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121F8);
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_000121FC);
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012200);
-#endif
 
-#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012204);
 #endif
 
@@ -2286,27 +2208,44 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011D54);
 #endif
 
 /* the "input topic" label, its name and width, and "the osk is closing" */
+
 #if FW_VERSION == 100
 #define OSK_TOPIC_NAME D_0001175C
 #define OSK_TOPIC D_0000F2B0
 #define OSK_TOPIC_W D_0000F320
-#elif FW_VERSION < 150
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 #define OSK_TOPIC_NAME "text11"
 #define OSK_TOPIC D_00010454
+#endif
+
 #if FW_VERSION == 102
 #define OSK_TOPIC_W D_000104C0
-#else
+#endif
+
+#if FW_VERSION == 103
 #define OSK_TOPIC_W D_00010710
 #endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 #define OSK_CLOSING D_00010450
-#else
+#endif
+
+#if FW_VERSION >= 150
 #define OSK_TOPIC_NAME "text11"
 #define OSK_TOPIC D_000160F4
+#endif
+
 #if FW_VERSION == 152
 #define OSK_TOPIC_W D_000160C0
-#else
+#endif
+
+#if FW_VERSION == 150 || FW_VERSION >= 201
 #define OSK_TOPIC_W D_00016100
 #endif
+
+#if FW_VERSION >= 150
 #define OSK_CLOSING D_000160F0
 #endif
 
@@ -2353,14 +2292,15 @@ void func_00000664(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
     }
     OSK_TOPIC->SetCallBack(0x2000C, func_00000500, 0);
 }
-#elif FW_VERSION < 260
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000500);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00000664);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 /* show the topic of input field `idx` */
 extern "C" void func_00000750(s32 idx)
 {
@@ -2373,9 +2313,10 @@ extern "C" void func_00000750(s32 idx)
         D_000160F4->SetTimeout(0xF, time, func_00000664, 0);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00000750);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/osk_plugin", func_00000750);
 #endif
 
 #if FW_VERSION < 150
@@ -2434,6 +2375,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00000914);
 #endif
 
 /* clears the "fade is running" flag */
+
 #if FW_VERSION < 150
 #define OSK_FADE_DONE func_00001154
 #else
@@ -2480,7 +2422,9 @@ void func_00000A98(s32 n)
     D_0000F218->SetAnim(0x1000004, 300.0f, 0.0f, 4, vec4(D_0000F260.x, (D_0000F260.y + D_0000F2A4) * 1.2, D_0000F260.z, 1.0f));
     D_0000F20C->SetTimeout(0xB, 300.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000010D8, 0);
 }
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 extern const char D_0001176C[] = "text1";
 extern const char D_00011778[] = "txtbase1";
 extern const char D_00011788[] = "txtwaku1";
@@ -2713,8 +2657,9 @@ void func_00001188(void) {
         D_000160E0 = 0;
     }
 }
+#endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_000011A4(void)
 {
     D_0000F290 = 1;
@@ -2727,9 +2672,10 @@ extern "C" void func_000011A4(void)
     }
 #endif
 }
-#else
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000011A4);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/osk_plugin", func_000011A4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2745,9 +2691,7 @@ extern "C" void func_0000125C(void)
     }
 #endif
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00001244(void)
 {
     D_0000F290 = 1;
@@ -2768,7 +2712,9 @@ void func_000012F4(void)
         D_0000F330->SetFocus(0, false);
     }
 }
-#elif FW_VERSION >= 201 && FW_VERSION < 260
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00001244);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000012F4);
@@ -2788,8 +2734,9 @@ static inline void ShowWidget(const char *name, bool show) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000014CC);
+#endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern const char D_0000C03C[];
 extern const char D_0000C118[];
 extern const char D_0000C050[];
@@ -2813,6 +2760,7 @@ extern const char D_0000DD08[];
 extern const char D_0000DCC0[];
 extern const char D_0000DCD4[];
 extern const char D_0000C128[];
+
 extern "C" void func_00001A0C(void) {
     ShowWidget(D_0000C03C, false);
     ShowWidget(D_0000C118, false);
@@ -2838,17 +2786,15 @@ extern "C" void func_00001A0C(void) {
     ShowWidget(D_0000DCD4, false);
     ShowWidget(D_0000C128, false);
 }
-#else
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00001A0C);
-#endif
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/osk_plugin", func_00001A0C);
+
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00001F38);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00001D68(void) {
     paf::PhWidget *temp_v0;
     paf::PhWidget *temp_v0_2;
@@ -2907,11 +2853,13 @@ extern "C" void func_00001D68(void) {
         temp_v0_8->paf::PhWidget::UpdateCameras();
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00001D68);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00001EA8(paf::PhWidget *w, const char *name, VWStr *str) {
     if (D_000160F0 == 0) {
         paf::PhWidget *child = w->FindChild(name, 0);
@@ -2920,10 +2868,13 @@ extern "C" void func_00001EA8(paf::PhWidget *w, const char *name, VWStr *str) {
         }
     }
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00001EA8);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00001F14);
 
 void func_00001B34(void) {
@@ -2935,8 +2886,7 @@ void func_00001B34(void) {
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00002ABC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00002120(void)
 {
     s32 i;
@@ -2999,9 +2949,10 @@ extern "C" void func_00002120(void)
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00002120);
 #endif
+
+#if FW_VERSION == 201
+INCLUDE_ASM("nonmatchings/osk_plugin", func_00002120);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
@@ -3030,13 +2981,13 @@ void func_00002A6C(paf::PhWidget *w)
         w->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
     }
 }
-#elif FW_VERSION >= 201 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000029E8);
-
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00002A6C);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/osk_plugin", func_000029E8);
+
+INCLUDE_ASM("nonmatchings/osk_plugin", func_00002A6C);
+
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003230);
 #endif
 
@@ -3062,13 +3013,13 @@ void func_00002B8C(paf::PhWidget *w)
         w->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.2f));
     }
 }
-#elif FW_VERSION >= 201 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00002AF0);
-
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00002B8C);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/osk_plugin", func_00002AF0);
+
+INCLUDE_ASM("nonmatchings/osk_plugin", func_00002B8C);
+
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003374);
 #endif
 
@@ -3169,7 +3120,9 @@ void func_00002FD0(paf::PhWidget *w)
         w->SetColor(vec4(0.47f, 0.47f, 0.47f, 1.0f));
     }
 }
-#elif FW_VERSION >= 201 && FW_VERSION < 260
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00002C7C);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00002CF8);
@@ -3189,10 +3142,39 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00002FD0);
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003044);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00003974(s32 arg);
+void func_00003340(OskWidget *w, s32 idx)
+{
+    D_00016040 = D_0000F140->FindWidget(D_0000D528[idx].sw);
+    D_00016044 = D_0000F140->FindWidget(D_0000D528[idx].base);
+    D_00016048 = D_0000F140->FindWidget(D_0000D528[idx].fcs);
+    if (D_00016040 == 0 || D_00016044 == 0 || D_00016048 == 0) {
+        return;
+    }
+    D_00015FD0 = D_00016040->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    D_00015FE0 = D_00016044->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    D_00015FF0 = D_00016048->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    D_00016000 = ((OskWidget *) D_00016040)->GetUnk320();
+    D_00016010 = ((OskWidget *) D_00016044)->GetUnk320();
+    D_00016030 = ((OskWidget *) D_00016048)->GetUnk320();
+    D_00016040->SetAnim(0x1000001, 50.0f, 0.0f, 4, vec4(D_00015FD0.x + 1.0f, D_00015FD0.y - 1.0f, D_00015FD0.z, 1.0f));
+    D_00016044->SetAnim(0x1000001, 50.0f, 0.0f, 4, vec4(D_00015FE0.x + 1.0f, D_00015FE0.y - 1.0f, D_00015FE0.z, 1.0f));
+    D_00016048->SetAnim(0x1000001, 50.0f, 0.0f, 4, vec4(D_00015FF0.x + 1.0f, D_00015FF0.y - 1.0f, D_00015FF0.z, 1.0f));
+    D_00016040->SetAnim(0x1000004, 50.0f, 0.0f, 4, D_00016000 * 0.95f);
+    D_00016044->SetAnim(0x1000004, 50.0f, 0.0f, 4, D_00016010 * 0.95f);
+    D_00016048->SetAnim(0x1000004, 50.0f, 0.0f, 4, D_00016030 * 0.95f);
+    D_00016040->SetTimeout(0xC, 50.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00003974, 0);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003340);
+#endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00003788(s32 arg, s32 idx)
 {
     D_00016040->SetAnim(0x1000001, 50.0f, 0.0f, 4, vec4(D_00015FD0.x, D_00015FD0.y, D_00015FD0.z, 1.0f));
@@ -3207,11 +3189,13 @@ extern "C" void func_00003788(s32 arg, s32 idx)
     D_00016040->SetTimeout(0xD, 70.0f, func_000010D8, 0);
 #endif
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003788);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00003974(s32 arg)
 {
     s8 kind = func_00004FB4(D_00015F84);
@@ -3224,9 +3208,10 @@ extern "C" void func_00003974(s32 arg)
         }
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00003974);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/osk_plugin", func_00003974);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 260)
@@ -3251,33 +3236,75 @@ static inline bool OskIsMode(s32 mode, s32 a, s32 b)
 }
 
 /* index of the current label of a key kind: the shift, page and size keys show the mode they switch from */
-#if FW_VERSION == 150
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00003A34(s32 id)
 {
     s32 mode = D_00015FB0;
 
     if (id == 6) {
-        return mode == 0 ? 0
-             : mode == 1 ? 1
-             : mode == 2 ? 2
-             : (OskIsMode(mode, 3, 6) || OskIsMode(mode, 7, 8) || OskIsMode(mode, 9, 10)
-                || OskIsMode(mode, 11, 12) || mode == 13) ? 3
-             : mode == 14 ? 4
-             : mode == 4 ? 5
-             : mode == 5 ? 6 : 0;
+        if (mode == 0) {
+            return 0;
+        }
+        if (mode == 1) {
+            return 1;
+        }
+        if (mode == 2) {
+            return 2;
+        }
+        if (OskIsMode(mode, 3, 6) || OskIsMode(mode, 7, 8) || OskIsMode(mode, 9, 10)
+            || OskIsMode(mode, 11, 12) || mode == 13) {
+            return 3;
+        }
+        if (mode == 14) {
+            return 4;
+        }
+        if (mode == 4) {
+            return 5;
+        }
+        if (mode == 5) {
+            return 6;
+        }
+        return 0;
     } else if (id == 0x14) {
-        return D_00015FB4 == 0 ? 0
-             : D_00015FB4 == 1 ? 1
-             : D_00015FB4 == 2 ? 2
-             : D_00015FB4 == 3 ? 3
-             : D_00015FB4 == 4 ? 4
-             : D_00015FB4 == 5 ? 5
-             : D_00015FB4 == 6 ? 6
-             : D_00015FB4 == 7 ? 7
-             : D_00015FB4 == 8 ? 8
-             : D_00015FB4 == 9 ? 9
-             : D_00015FB4 == 10 ? 10
-             : D_00015FB4 == 11 ? 11 : 0;
+        if (D_00015FB4 == 0) {
+            return 0;
+        }
+        if (D_00015FB4 == 1) {
+            return 1;
+        }
+        if (D_00015FB4 == 2) {
+            return 2;
+        }
+        if (D_00015FB4 == 3) {
+            return 3;
+        }
+        if (D_00015FB4 == 4) {
+            return 4;
+        }
+        if (D_00015FB4 == 5) {
+            return 5;
+        }
+        if (D_00015FB4 == 6) {
+            return 6;
+        }
+        if (D_00015FB4 == 7) {
+            return 7;
+        }
+        if (D_00015FB4 == 8) {
+            return 8;
+        }
+        if (D_00015FB4 == 9) {
+            return 9;
+        }
+        if (D_00015FB4 == 10) {
+            return 10;
+        }
+        if (D_00015FB4 == 11) {
+            return 11;
+        }
+        return 0;
     } else if (id == 0xA) {
         return 0;
     } else if (id == 0xB) {
@@ -3285,15 +3312,13 @@ extern "C" s32 func_00003A34(s32 id)
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00003A34);
-#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003BDC);
+#endif
 
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00003FDC(OskWidget *w, paf::PhEvent *e, void *arg) {
     if (D_000160F0 != 0) {
         return;
@@ -3301,10 +3326,13 @@ extern "C" void func_00003FDC(OskWidget *w, paf::PhEvent *e, void *arg) {
     func_00006A74(D_00015F80, (float) e->unkC, (float) e->unk10);
     func_000086C8(D_0000F144, D_00015F80->dir, D_00015F80->x, D_00015F80->y);
 }
-#else
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003FDC);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 260
 void func_00004044(void) {
     if (D_000160F0 == 0) {
         D_00015F80->y = 0;
@@ -3353,9 +3381,7 @@ void func_00001244(void)
     }
 #endif
 }
-#endif
 
-#if FW_VERSION < 150
 void func_000012F4(void)
 {
     D_0000F290 = 0;
@@ -3433,7 +3459,6 @@ extern const char D_0000C110[];
 extern const char D_0000C118[];
 extern const char D_0000C128[];
 
-
 extern "C" void func_000015B0(void) {
     ShowWidget(D_0000C03C, false);
     ShowWidget(D_0000C050, false);
@@ -3510,9 +3535,7 @@ void func_000017EC(void) {
         temp_v0_8->paf::PhWidget::UpdateCameras();
     }
 }
-#endif
 
-#if FW_VERSION < 150
 void func_0000192C(paf::PhWidget *root, const char *name, const VWStr *text)
 {
 #if FW_VERSION >= 102
@@ -3529,7 +3552,8 @@ void func_0000192C(paf::PhWidget *root, const char *name, const VWStr *text)
 #endif
 
 /* longest text when the caller gives no limit */
-#if FW_VERSION < 102
+
+#if FW_VERSION == 100
 #define OSK_MAX_TEXT 0x800
 #else
 #define OSK_MAX_TEXT 0x200
@@ -3586,9 +3610,7 @@ void func_00001988(SceUtilityOskParams *param, u32 idx) {
         D_0000F144->unk47C = 0;
     }
 }
-#endif
 
-#if FW_VERSION < 150
 void func_00001B34(void) {
     sce_paf_private_strcmp();
 }
@@ -3821,62 +3843,8 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_000120F4);
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E234);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E208);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E3C8);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E248);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E408);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E5C8);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E608);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E644);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E648);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E684);
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000D388);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000D5E8);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000D728);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000D868);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000D39C);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000D4DC);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000D61C);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_000120FC);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012110);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E6D0);
 #endif
 
 #if FW_VERSION == 100
@@ -4197,7 +4165,7 @@ void func_0000273C(paf::PhWidget *w)
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00002B8C);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 102
+#if FW_VERSION < 103
 void func_000027A4(paf::PhWidget *root)
 {
 #if FW_VERSION == 102
@@ -4218,7 +4186,28 @@ void func_000027A4(paf::PhWidget *root)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00002C20);
+void func_00002C20(OskWidget *w, s32 idx)
+{
+    D_0000F200 = D_0000F140->FindWidget(D_0000D528[idx].sw);
+    D_0000F204 = D_0000F140->FindWidget(D_0000D528[idx].base);
+    D_0000F208 = D_0000F140->FindWidget(D_0000D528[idx].fcs);
+    if (D_0000F200 == 0 || D_0000F204 == 0 || D_0000F208 == 0) {
+        return;
+    }
+    D_0000F190 = D_0000F200->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    D_0000F1A0 = D_0000F204->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    D_0000F1B0 = D_0000F208->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    D_0000F1C0 = ((OskWidget *) D_0000F200)->GetUnk320();
+    D_0000F1D0 = ((OskWidget *) D_0000F204)->GetUnk320();
+    D_0000F1F0 = ((OskWidget *) D_0000F208)->GetUnk320();
+    D_0000F200->SetAnim(0x1000001, 50.0f, 0.0f, 4, vec4(D_0000F190.x + 1.0f, D_0000F190.y - 1.0f, D_0000F190.z, 1.0f));
+    D_0000F204->SetAnim(0x1000001, 50.0f, 0.0f, 4, vec4(D_0000F1A0.x + 1.0f, D_0000F1A0.y - 1.0f, D_0000F1A0.z, 1.0f));
+    D_0000F208->SetAnim(0x1000001, 50.0f, 0.0f, 4, vec4(D_0000F1B0.x + 1.0f, D_0000F1B0.y - 1.0f, D_0000F1B0.z, 1.0f));
+    D_0000F200->SetAnim(0x1000004, 50.0f, 0.0f, 4, D_0000F1C0 * 0.95f);
+    D_0000F204->SetAnim(0x1000004, 50.0f, 0.0f, 4, D_0000F1D0 * 0.95f);
+    D_0000F208->SetAnim(0x1000004, 50.0f, 0.0f, 4, D_0000F1F0 * 0.95f);
+    D_0000F200->SetTimeout(0xC, 50.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00002EE8, 0);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -4258,9 +4247,7 @@ void func_00002D00(s32 arg, s32 idx)
     D_0000F200->SetTimeout(0xD, 70.0f, func_00002F9C, 0);
 #endif
 }
-#endif
 
-#if FW_VERSION < 150
 void func_00002EE8(s32 arg)
 {
     s8 kind = func_00004FB4(D_0000F14C);
@@ -4414,7 +4401,9 @@ void func_0000326C(s32 arg0) {
         func_00004A18();
     }
 }
-#elif FW_VERSION >= 201 && FW_VERSION < 260
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000326C);
 #endif
 
@@ -4452,7 +4441,69 @@ void func_000032F0(OskWidget *w, paf::PhEvent *e, void *arg)
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000032F0);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" const char D_000120F4[];
+extern "C" const char D_0000E234[];
+extern "C" const char D_0000E1AC[];
+
+void func_0000338C(void) {
+    if (D_000160F0 != 0) {
+        return;
+    }
+    paf::View *view = paf::View::Find(D_00011720);
+    func_0000125C();
+    OskDisableWidget(D_000118F4);
+    OskDisableWidget(D_00011908);
+    OskDisableWidget(D_00011914);
+    OskDisableWidget(D_00011920);
+    D_0000F140->PageOpen(D_00011F64, 0, 1);
+    D_0000F140->PageActivate(D_00011F64);
+    sceVshCommonGui_D4353F96(D_0000F140->GetTexture(D_000120F4), (const u16 *) scePaf_BB3CBD19(D_0000F140, D_0000E234, -1), 0);
+    if (view != 0) {
+        view->PlaySound(D_0000E1AC);
+    }
+    {
+        void *s;
+        new ((void *) &s) RetByValue(vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1)));
+        ((VWStr *) &s)->~VWStr();
+    }
+    vsh::ShowButtonNavigation_Back(true);
+    paf::PhAppear::ShadowRender()->SetStyle(6, D_000160EC);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" const char D_000120F4[];
+extern "C" const char D_0000D388[];
+extern "C" const char D_0000D300[];
+
+void func_0000338C(void) {
+    if (D_00010450 != 0) {
+        return;
+    }
+    paf::View *view = paf::View::Find(D_00011720);
+    func_00001194();
+    OskDisableWidget(D_000118F4);
+    OskDisableWidget(D_00011908);
+    OskDisableWidget(D_00011914);
+    OskDisableWidget(D_00011920);
+    D_0000F140->PageOpen(D_00011F64, 0, 1);
+    D_0000F140->PageActivate(D_00011F64);
+    sceVshCommonGui_D4353F96(D_0000F140->GetTexture(D_000120F4), (const u16 *) scePaf_BB3CBD19(D_0000F140, D_0000D388, -1), 0);
+    if (view != 0) {
+        view->PlaySound(D_0000D300);
+    }
+    {
+        void *s;
+        new ((void *) &s) RetByValue(vsh::SetButtonNavigationString_Back(vsh::GetString_Back((Locale) -1)));
+        ((VWStr *) &s)->~VWStr();
+    }
+    vsh::ShowButtonNavigation_Back(true);
+    paf::PhAppear::ShadowRender()->SetStyle(6, D_0001044C);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000338C);
 #endif
 
@@ -4535,8 +4586,7 @@ void func_000034C0(void)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
-#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 201
 extern "C" void func_000034C0(void)
 {
     paf::PhWidget *w;
@@ -4577,9 +4627,10 @@ extern "C" void func_000034C0(void)
         v->PlaySound((const char *) &D_000118CC);
     }
 }
-#else
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000034C0);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/osk_plugin", func_000034C0);
 #endif
 
 #if FW_VERSION < 260
@@ -4588,32 +4639,67 @@ s32 func_000035CC(OskWidget *w, s32 key, void *arg) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION < 150
+#define OSK_KEY_COUNT 0x50
+#define OSK_CUR_KEY D_0000F158
+#define OSK_CUR_MODE D_0000F178
+#else
+#define OSK_KEY_COUNT 0x70
+#define OSK_CUR_KEY D_00015F90
+#define OSK_CUR_MODE D_00015FB0
+#endif
+
 struct OskPal35EC {
     vec4 v[10];
 };
 
 static inline void osk_set_color_35ec(s8 i, float r, float g, float b, float a) {
+#if FW_VERSION < 150
     OskKeyDef *k = &D_0000D528[i + func_00002FA8(D_0000D528[i].kind)];
+#else
+    OskKeyDef *k = &D_0000D528[i + func_00003A34(D_0000D528[i].kind)];
+#endif
     paf::PhWidget *btn = (paf::PhWidget *) D_0000F140->FindWidget(k->base);
+#if FW_VERSION >= 102
+    if (btn == 0) {
+        return;
+    }
+#endif
     btn->SetColor(vec4(r, g, b, a));
 }
 
 void func_000035EC(OskWidget *w) {
     float a = 1.0f;
-    s8 kind = func_00004FB4(w->name);
+#if FW_VERSION >= 102
     s32 done = 0;
+    if (w == 0) {
+        return;
+    }
+#endif
+    s8 kind = func_00004FB4(w->name);
+#if FW_VERSION < 102
+    s32 done = 0;
+#endif
     s8 i;
 
-    for (i = 0; i < 0x50; i++) {
+    for (i = 0; i < OSK_KEY_COUNT; i++) {
         if (func_00004FE8(kind, D_0000D528[i].fcs) == 0) {
-            sce_paf_private_strcpy(D_0000F158, w->name);
+            sce_paf_private_strcpy(OSK_CUR_KEY, w->name);
             float r, g, b;
             switch (D_0000D528[i].index) {
+#if FW_VERSION < 150
             case 0:
             case 1:
             case 10:
-            case 11: {
+            case 11:
+#else
+            case 0:
+            case 1:
+            case 31:
+            case 32:
+#endif
+            {
                 OskPal35EC *p = (OskPal35EC *) &D_0000F0B0;
                 r = p->v[2].x - 0.25f; if (r < 0.0f) r = 0.0f;
                 g = p->v[2].y - 0.20f; if (g < 0.0f) g = 0.0f;
@@ -4621,10 +4707,18 @@ void func_000035EC(OskWidget *w) {
                 osk_set_color_35ec(i, r, g, b, a);
                 break;
             }
+#if FW_VERSION < 150
             case 2:
             case 3:
             case 4:
-            case 5: {
+            case 5:
+#else
+            case 9:
+            case 10:
+            case 18:
+            case 19:
+#endif
+            {
                 OskPal35EC *p = (OskPal35EC *) &D_0000F0B0;
                 r = p->v[8].x - 0.20f; if (r < 0.0f) r = 0.0f;
                 g = p->v[8].y - 0.10f; if (g < 0.0f) g = 0.0f;
@@ -4632,10 +4726,18 @@ void func_000035EC(OskWidget *w) {
                 osk_set_color_35ec(i, r, g, b, a);
                 break;
             }
+#if FW_VERSION < 150
             case 6:
             case 7:
             case 8:
-            case 9: {
+            case 9:
+#else
+            case 27:
+            case 28:
+            case 29:
+            case 30:
+#endif
+            {
                 OskPal35EC *p = (OskPal35EC *) &D_0000F0B0;
                 r = p->v[3].x - 0.15f; if (r < 0.0f) r = 0.0f;
                 g = p->v[3].y - 0.15f; if (g < 0.0f) g = 0.0f;
@@ -4643,13 +4745,23 @@ void func_000035EC(OskWidget *w) {
                 osk_set_color_35ec(i, r, g, b, a);
                 break;
             }
+#if FW_VERSION < 150
             case 66:
             case 67:
             case 68:
             case 69:
             case 70:
-            case 71: {
-                if (D_0000F178 == 4 || D_0000F178 == 5) {
+            case 71:
+#else
+            case 96:
+            case 97:
+            case 98:
+            case 99:
+            case 101:
+            case 102:
+#endif
+            {
+                if (OSK_CUR_MODE == 4 || OSK_CUR_MODE == 5) {
                     OskPal35EC *p = (OskPal35EC *) &D_0000F0B0;
                     r = p->v[2].x - 0.10f; if (r < 0.0f) r = 0.0f;
                     g = p->v[2].y - 0.10f; if (g < 0.0f) g = 0.0f;
@@ -4663,7 +4775,12 @@ void func_000035EC(OskWidget *w) {
                 osk_set_color_35ec(i, r, g, b, a);
                 break;
             }
+#if FW_VERSION < 150
             case 78:
+#else
+            case 110:
+#endif
+#if FW_VERSION < 102
                 if (D_0000F291 == 1) {
                     OskPal35EC *p = (OskPal35EC *) &D_0000F0B0;
                     r = p->v[2].x - 0.25f; if (r < 0.0f) r = 0.0f;
@@ -4672,7 +4789,27 @@ void func_000035EC(OskWidget *w) {
                     osk_set_color_35ec(i, r, g, b, a);
                     break;
                 }
+#else
+                if (D_0000F291 != 1) {
+                    OskPal35EC *p = (OskPal35EC *) &D_0000F0B0;
+                    r = p->v[4].x - 0.10f; if (r < 0.0f) r = 0.0f;
+                    g = p->v[4].y - 0.10f; if (g < 0.0f) g = 0.0f;
+                    b = p->v[4].z - 0.0f;  if (b < 0.0f) b = 0.0f;
+                    osk_set_color_35ec(i, r, g, b, a);
+                } else {
+                    OskPal35EC *p = (OskPal35EC *) &D_0000F0B0;
+                    r = p->v[2].x - 0.25f; if (r < 0.0f) r = 0.0f;
+                    g = p->v[2].y - 0.20f; if (g < 0.0f) g = 0.0f;
+                    b = p->v[2].z - 0.0f;  if (b < 0.0f) b = 0.0f;
+                    osk_set_color_35ec(i, r, g, b, a);
+                }
+                break;
+#endif
+#if FW_VERSION < 150
             case 79:
+#else
+            case 111:
+#endif
             default: {
                 OskPal35EC *p = (OskPal35EC *) &D_0000F0B0;
                 r = p->v[4].x - 0.10f; if (r < 0.0f) r = 0.0f;
@@ -4691,7 +4828,7 @@ void func_000035EC(OskWidget *w) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000035EC);
 #endif
 
@@ -4714,14 +4851,214 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00003AFC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000042FC);
+void func_000042FC(OskWidget *w)
+{
+    s8 kind;
+    s32 found;
+    s32 i;
+
+    if (D_00010450 != 0) {
+        return;
+    }
+    kind = func_00004FB4(w->name);
+    found = 0;
+    i = 0;
+    do {
+        if (func_00004FE8(kind, D_0000D528[i].fcs) == 0) {
+            paf::PhWidget *k;
+            switch (D_0000D528[i].index) {
+            case 0:
+            case 1:
+            case 10:
+            case 11:
+            case 66:
+            case 67:
+            case 68:
+            case 69:
+            case 70:
+            case 71:
+                {
+                    OskKeyDef *d = &D_0000D528[i + func_00002FA8(D_0000D528[i].kind)];
+                    k = (paf::PhWidget *) D_0000F140->FindWidget(d->base);
+                }
+                if (k != 0) {
+                    vec4 c = D_0000F0D0;
+                    k->SetColor(c);
+                }
+                break;
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+                {
+                    OskKeyDef *d = &D_0000D528[i + func_00002FA8(D_0000D528[i].kind)];
+                    k = (paf::PhWidget *) D_0000F140->FindWidget(d->base);
+                }
+                if (k != 0) {
+                    vec4 c = D_0000F130;
+                    k->SetColor(c);
+                }
+                break;
+            case 6:
+            case 7:
+            case 8:
+            case 9:
+                {
+                    OskKeyDef *d = &D_0000D528[i + func_00002FA8(D_0000D528[i].kind)];
+                    k = (paf::PhWidget *) D_0000F140->FindWidget(d->base);
+                }
+                if (k != 0) {
+                    vec4 c = D_0000F0E0;
+                    k->SetColor(c);
+                }
+                break;
+            case 78:
+                {
+                    OskKeyDef *d = &D_0000D528[i + func_00002FA8(D_0000D528[i].kind)];
+                    k = (paf::PhWidget *) D_0000F140->FindWidget(d->base);
+                }
+                if (D_0000F291 == 1) {
+                    if (k != 0) {
+                        vec4 c = D_0000F0D0;
+                        k->SetColor(c);
+                    }
+                } else {
+                    if (k != 0) {
+                        vec4 c = D_0000F0F0;
+                        k->SetColor(c);
+                    }
+                }
+                break;
+            case 79:
+            default:
+                {
+                    OskKeyDef *d = &D_0000D528[i + func_00002FA8(D_0000D528[i].kind)];
+                    k = (paf::PhWidget *) D_0000F140->FindWidget(d->base);
+                }
+                if (k != 0) {
+                    vec4 c = D_0000F0F0;
+                    k->SetColor(c);
+                }
+                break;
+            }
+            found = 1;
+        }
+        if (found == 1) {
+            break;
+        }
+        i++;
+    } while (i < 0x50);
+    w->SetAnim(0x1000002, 40.0f, 0.0f, 3, vec4(0.0f, 0.0f, 0.0f, 0.0f));
+}
 #endif
 
 #if FW_VERSION == 250
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00005810);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00004B30(paf::PhWidget *w)
+{
+    s8 kind;
+    s32 found;
+    s32 i;
+
+    if (D_000160F0 != 0) {
+        return;
+    }
+    kind = func_00004FB4(w->name);
+    found = 0;
+    i = 0;
+    do {
+        if (func_00004FE8(kind, D_0000D528[i].fcs) == 0) {
+            paf::PhWidget *k;
+            switch (D_0000D528[i].index) {
+            case 0:
+            case 1:
+            case 31:
+            case 32:
+            case 96:
+            case 97:
+            case 98:
+            case 99:
+            case 101:
+            case 102:
+                {
+                    OskKeyDef *d = &D_0000D528[i + func_00003A34(D_0000D528[i].kind)];
+                    k = (paf::PhWidget *) D_0000F140->FindWidget(d->base);
+                }
+                if (k != 0) {
+                    vec4 c = D_0000F0D0;
+                    k->SetColor(c);
+                }
+                break;
+            case 9:
+            case 10:
+            case 18:
+            case 19:
+                {
+                    OskKeyDef *d = &D_0000D528[i + func_00003A34(D_0000D528[i].kind)];
+                    k = (paf::PhWidget *) D_0000F140->FindWidget(d->base);
+                }
+                if (k != 0) {
+                    vec4 c = D_0000F130;
+                    k->SetColor(c);
+                }
+                break;
+            case 27:
+            case 28:
+            case 29:
+            case 30:
+                {
+                    OskKeyDef *d = &D_0000D528[i + func_00003A34(D_0000D528[i].kind)];
+                    k = (paf::PhWidget *) D_0000F140->FindWidget(d->base);
+                }
+                if (k != 0) {
+                    vec4 c = D_0000F0E0;
+                    k->SetColor(c);
+                }
+                break;
+            case 110:
+                {
+                    OskKeyDef *d = &D_0000D528[i + func_00003A34(D_0000D528[i].kind)];
+                    k = (paf::PhWidget *) D_0000F140->FindWidget(d->base);
+                }
+                if (D_0000F291 == 1) {
+                    if (k != 0) {
+                        vec4 c = D_0000F0D0;
+                        k->SetColor(c);
+                    }
+                } else {
+                    if (k != 0) {
+                        vec4 c = D_0000F0F0;
+                        k->SetColor(c);
+                    }
+                }
+                break;
+            case 111:
+            default:
+                {
+                    OskKeyDef *d = &D_0000D528[i + func_00003A34(D_0000D528[i].kind)];
+                    k = (paf::PhWidget *) D_0000F140->FindWidget(d->base);
+                }
+                if (k != 0) {
+                    vec4 c = D_0000F0F0;
+                    k->SetColor(c);
+                }
+                break;
+            }
+            found = 1;
+        }
+        if (found == 1) {
+            break;
+        }
+        i++;
+    } while (i < 0x70);
+    w->SetAnim(0x1000002, 40.0f, 0.0f, 3, vec4(0.0f, 0.0f, 0.0f, 0.0f));
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00004B30);
 #endif
 
@@ -4899,12 +5236,325 @@ void func_00003F24(OskWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00003F24);
+#if FW_VERSION == 150
+extern "C" s32 func_000086D0(OskEdit *o, s32 key);
+extern "C" const char D_0000E1B8[];
+extern "C" OskRepeat *D_00015F78;
+extern "C" const char D_0000E1AC[];
+extern "C" s32 D_00015FA4;
+extern "C" void func_00001F14(SceUtilityOskParams *p, u32 idx);
+
+void func_00003F24(OskWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (D_000160F0 != 0) {
+        return;
+    }
+    u32 key = (u8)e->unk8;
+    s32 r = func_000086D0(D_0000F144, key);
+    paf::View *view = paf::View::Find(D_00011720);
+
+    if (r == 0) {
+        if (key == 0x1B) {
+            func_000032F0(w, e, arg);
+        }
+    } else {
+        switch (key) {
+        case 29:
+            func_000057A8(D_00015F78);
+            D_0000F140->PlaySound(D_0000E1B8);
+            break;
+        case 30:
+        case 31:
+            view->PlaySound((const char *) D_00011730);
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+            view->PlaySound((const char *) D_00011730);
+            break;
+        case 27:
+            if (view != 0) {
+                view->PlaySound((const char *) &D_000118CC);
+            }
+            break;
+        case 26:
+        case 28:
+            D_0000F140->PlaySound((const char *) &D_000118C0);
+            break;
+        case 6:
+        case 7:
+            D_0000F140->PlaySound((const char *) &D_000118C0);
+            break;
+        }
+    }
+    if (*(u8 *) &D_0000F2A9 != 0) {
+        func_000032F0(w, e, arg);
+        return;
+    }
+    if (*(u8 *) &D_0000F2A8 != 0) {
+        func_000040E8(0, 0);
+        func_00004AE8(D_00015FA4, 1);
+        u32 n = D_00015FA4 + 1;
+        D_00015FA4 = n;
+        if (n < D_0000F168->dataCount) {
+            D_0000F2A8 = 0;
+            func_00001F14(D_0000F168, n);
+        } else {
+            func_00004A18();
+            paf::View *v = paf::View::Find(D_00011720);
+            if (v != 0) {
+                v->PlaySound(D_0000E1AC);
+            }
+        }
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" s32 func_000086D0(OskEdit *o, s32 key);
+extern "C" const char D_0000E1B8[];
+extern "C" OskRepeat *D_0000F148;
+extern "C" const char D_0000E1AC[];
+extern "C" s32 D_0000F16C;
+extern "C" void func_00001F14(SceUtilityOskParams *p, u32 idx);
+
+void func_00003F24(OskWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (D_000160F0 != 0) {
+        return;
+    }
+    u32 key = (u8)e->unk8;
+    s32 r = func_000086D0(D_0000F144, key);
+    paf::View *view = paf::View::Find(D_00011720);
+
+    if (r == 0) {
+        if (key == 0x1B) {
+            func_000032F0(w, e, arg);
+        }
+    } else {
+        switch (key) {
+        case 29:
+            func_000057A8(D_0000F148);
+            D_0000F140->PlaySound(D_0000E1B8);
+            break;
+        case 30:
+        case 31:
+            view->PlaySound((const char *) D_00011730);
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+            view->PlaySound((const char *) D_00011730);
+            break;
+        case 27:
+            if (view != 0) {
+                view->PlaySound((const char *) &D_000118CC);
+            }
+            break;
+        case 26:
+        case 28:
+            D_0000F140->PlaySound((const char *) &D_000118C0);
+            break;
+        case 6:
+        case 7:
+            D_0000F140->PlaySound((const char *) &D_000118C0);
+            break;
+        }
+    }
+    if (*(u8 *) &D_0000F2A9 != 0) {
+        func_000032F0(w, e, arg);
+        return;
+    }
+    if (*(u8 *) &D_0000F2A8 != 0) {
+        func_000040E8(0, 0);
+        func_00004AE8(D_0000F16C, 1);
+        u32 n = D_0000F16C + 1;
+        D_0000F16C = n;
+        if (n < D_0000F168->dataCount) {
+            D_0000F2A8 = 0;
+            func_00001F14(D_0000F168, n);
+        } else {
+            func_00004A18();
+            paf::View *v = paf::View::Find(D_00011720);
+            if (v != 0) {
+                v->PlaySound(D_0000E1AC);
+            }
+        }
+    }
+}
+#endif
+
+#if FW_VERSION == 103
+extern "C" s32 func_00007B80(OskEdit *o, s32 key);
+extern "C" const char D_0000D30C[];
+extern "C" OskRepeat *D_0000F148;
+extern "C" const char D_0000D300[];
+extern "C" s32 D_0000F16C;
+extern "C" void func_00001988(SceUtilityOskParams *p, u32 idx);
+
+void func_00003F24(OskWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (D_00010450 != 0) {
+        return;
+    }
+    u32 key = (u8)e->unk8;
+    s32 r = func_00007B80(D_0000F144, key);
+    paf::View *view = paf::View::Find(D_00011720);
+
+    if (r == 0) {
+        if (key == 0x1B) {
+            func_000032F0(w, e, arg);
+        }
+    } else {
+        switch (key) {
+        case 29:
+            func_000057A8(D_0000F148);
+            D_0000F140->PlaySound(D_0000D30C);
+            break;
+        case 30:
+        case 31:
+            view->PlaySound((const char *) D_00011730);
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+            view->PlaySound((const char *) D_00011730);
+            break;
+        case 27:
+            if (view != 0) {
+                view->PlaySound((const char *) &D_000118CC);
+            }
+            break;
+        case 26:
+        case 28:
+            D_0000F140->PlaySound((const char *) &D_000118C0);
+            break;
+        case 6:
+            D_0000F140->PlaySound((const char *) &D_000118C0);
+            break;
+        }
+    }
+    if (*(u8 *) &D_0000F2A9 != 0) {
+        func_000032F0(w, e, arg);
+        return;
+    }
+    if (*(u8 *) &D_0000F2A8 != 0) {
+        func_000040E8(0, 0);
+        func_00004AE8(D_0000F16C, 1);
+        u32 n = D_0000F16C + 1;
+        D_0000F16C = n;
+        if (n < D_0000F168->dataCount) {
+            D_0000F2A8 = 0;
+            func_00001988(D_0000F168, n);
+        } else {
+            func_00004A18();
+            paf::View *v = paf::View::Find(D_00011720);
+            if (v != 0) {
+                v->PlaySound(D_0000D300);
+            }
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/osk_plugin", func_0000489C);
+extern "C" s32 func_00007B80(OskEdit *o, s32 key);
+extern "C" const char D_0000D30C[];
+extern "C" OskRepeat *D_0000F148;
+extern "C" const char D_0000D300[];
+extern "C" s32 D_0000F16C;
+extern "C" void func_00001988(SceUtilityOskParams *p, u32 idx);
+
+void func_00003F24(OskWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (D_00010450 != 0) {
+        return;
+    }
+    u32 key = (u8)e->unk8;
+    s32 r = func_00007B80(D_0000F144, key);
+    paf::View *view = paf::View::Find(D_00011720);
+
+    if (r == 0) {
+        if (key == 0x1B) {
+            func_000032F0(w, e, arg);
+        }
+    } else {
+        switch (key) {
+        case 29:
+            func_000057A8(D_0000F148);
+            D_0000F140->PlaySound(D_0000D30C);
+            break;
+        case 30:
+        case 31:
+            view->PlaySound((const char *) D_00011730);
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+            view->PlaySound((const char *) D_00011730);
+            break;
+        case 27:
+            if (view != 0) {
+                view->PlaySound((const char *) &D_000118CC);
+            }
+            break;
+        case 26:
+        case 28:
+            D_0000F140->PlaySound((const char *) &D_000118C0);
+            break;
+        }
+    }
+    if (*(u8 *) &D_0000F2A9 != 0) {
+        func_000032F0(w, e, arg);
+        return;
+    }
+    if (*(u8 *) &D_0000F2A8 != 0) {
+        func_000040E8(0, 0);
+        func_00004AE8(D_0000F16C, 1);
+        u32 n = D_0000F16C + 1;
+        D_0000F16C = n;
+        if (n < D_0000F168->dataCount) {
+            D_0000F2A8 = 0;
+            func_00001988(D_0000F168, n);
+        } else {
+            func_00004A18();
+            paf::View *v = paf::View::Find(D_00011720);
+            if (v != 0) {
+                v->PlaySound(D_0000D300);
+            }
+        }
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E608);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E644);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E648);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E684);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_000120FC);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012110);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E6D0);
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/osk_plugin", func_00003F24);
 #endif
 
 #if FW_VERSION < 260
@@ -5116,12 +5766,13 @@ extern "C" void func_00004118(s32 arg0, s32 page, s32 a, s32 b, s32 c) {
         break;
     }
 }
-#elif FW_VERSION == 103
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00004118);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
-#if FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern s32 D_00010318;
 extern s32 D_0001031C;
 extern s32 D_00010320;
@@ -5129,6 +5780,7 @@ extern u8 D_000102DC;
 extern "C" s32 InputDevice_PspPad_IsAnalogMode(void);
 extern "C" void InputDevice_PspPad_EnableAnalog(void);
 extern "C" void InputDevice_PspPad_EnableAnalogThreshold(s32);
+
 extern "C" void func_000048D8(void)
 {
     D_0000F140->PageOpen(D_000120FC, 1, 0);
@@ -5154,7 +5806,9 @@ extern "C" void func_000048D8(void)
     w->SetCallBack(0x10006, func_000037C4, 0);
     D_0001030C->SetCallBack(0x10007, func_0000382C, 0);
 }
-#elif FW_VERSION < 201
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 D_00015FB8;
 extern "C" s32 D_00015FBC;
 extern "C" s32 D_00015FC0;
@@ -5163,6 +5817,7 @@ extern "C" u8 D_000160D0;
 extern "C" s32 InputDevice_PspPad_IsAnalogMode(void);
 extern "C" void InputDevice_PspPad_EnableAnalog(void);
 extern "C" void InputDevice_PspPad_EnableAnalogThreshold(s32);
+
 extern "C" void func_000048D8(void)
 {
     D_0000F140->PageOpen(D_000120FC, 1, 0);
@@ -5188,9 +5843,10 @@ extern "C" void func_000048D8(void)
     w->SetCallBack(0x10006, func_00003FDC, 0);
     D_00015FAC->SetCallBack(0x10007, func_00004044, 0);
 }
-#else
-INCLUDE_ASM("nonmatchings/osk_plugin", func_000048D8);
 #endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/osk_plugin", func_000048D8);
 #endif
 
 #if FW_VERSION == 100
@@ -5241,7 +5897,25 @@ void func_00004998(void)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00005248);
+extern "C" void InputDevice_PspPad_DisableAnalog(void);
+
+extern "C" void func_00005248(void) {
+    if (D_000102DC != 0) {
+        InputDevice_PspPad_DisableAnalog();
+    }
+    D_0001030C->flags &= ~0x20;
+    func_0000515C();
+    vsh::ShowButtonNavigation_Enter(D_00010318 != 0);
+    vsh::ShowButtonNavigation_Back(D_0001031C != 0);
+    vsh::ShowButtonNavigation_Option(D_00010320 != 0);
+    paf::PhWidget *root = D_0000F140->PageRoot(D_000120FC);
+    if (D_0000F164 != 0 && root != 0) {
+        root->SetTimeout(0x10, 100.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00004998, D_0000F140);
+    } else {
+        ((void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00004998)(0, 0, 0, D_0000F140);
+    }
+    D_00010450 = 1;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -5257,18 +5931,61 @@ void func_00004998(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00005B20);
+#if FW_VERSION == 150
+extern "C" void InputDevice_PspPad_DisableAnalog(void);
+
+extern "C" void func_00005B20(void) {
+    if (D_00015F7C != 0) {
+        InputDevice_PspPad_DisableAnalog();
+    }
+    D_00015FAC->flags &= ~0x20;
+    func_0000515C();
+    vsh::ShowButtonNavigation_Enter(D_00015FB8 != 0);
+    vsh::ShowButtonNavigation_Back(D_00015FBC != 0);
+    vsh::ShowButtonNavigation_Option(D_00015FC0 != 0);
+    paf::PhWidget *root = D_0000F140->PageRoot(D_000120FC);
+    if (D_00015F9C != 0 && root != 0) {
+        root->SetTimeout(0x10, 100.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00004998, D_0000F140);
+    } else {
+        ((void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00004998)(0, 0, 0, D_0000F140);
+    }
+    D_000160F0 = 1;
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" void InputDevice_PspPad_DisableAnalog(void);
+
+extern "C" void func_00005B20(void) {
+    if (D_00015F7C != 0) {
+        InputDevice_PspPad_DisableAnalog();
+    }
+    D_00015FAC->flags &= ~0x20;
+    func_0000515C();
+    vsh::ShowButtonNavigation_Enter(D_00015FB8 != 0);
+    vsh::ShowButtonNavigation_Back(D_00015FBC != 0);
+    vsh::ShowButtonNavigation_Option(D_00015FC0 != 0);
+    paf::PhWidget *root = D_0000F140->PageRoot(D_000120FC);
+    if (D_0000F164 != 0 && root != 0) {
+        root->SetTimeout(0x10, 100.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00004998, D_0000F140);
+    } else {
+        ((void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00004998)(0, 0, 0, D_0000F140);
+    }
+    D_000160F0 = 1;
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/osk_plugin", func_00005B20);
+
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00004A18);
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION >= 102
+#if FW_VERSION >= 102 && FW_VERSION < 201
 extern "C" void func_00005248(void);
 #endif
+
+#if FW_VERSION < 201
 void func_00004A18(void) {
     OskRepeat *temp_s0_2;
 
@@ -5303,9 +6020,7 @@ void func_00004A18(void) {
 #endif
     D_0000F168 = 0;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_00004AE8(u32 idx, u8 ok) {
     if (idx >= D_0000F168->dataCount) {
         return;
@@ -5357,10 +6072,44 @@ void func_00004C24(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00005598);
+extern "C" void func_00005598(s32 arg0, s32 show) {
+    if (D_00010450 != 0) {
+        return;
+    }
+    if (show) {
+        OskShowWidget(D_00011854);
+        OskShowWidget(D_0001185C);
+        OskShowWidget(D_00011868);
+        OskShowWidget(D_00011870);
+    } else {
+        OskHideWidget(D_00011854);
+        OskHideWidget(D_0001185C);
+        OskHideWidget(D_00011868);
+        OskHideWidget(D_00011870);
+    }
+}
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00005E70(s32 arg0, s32 show) {
+    if (D_000160F0 != 0) {
+        return;
+    }
+    if (show) {
+        OskShowWidget(D_00011854);
+        OskShowWidget(D_0001185C);
+        OskShowWidget(D_00011868);
+        OskShowWidget(D_00011870);
+    } else {
+        OskHideWidget(D_00011854);
+        OskHideWidget(D_0001185C);
+        OskHideWidget(D_00011868);
+        OskHideWidget(D_00011870);
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00005E70);
 #endif
 
@@ -5396,7 +6145,51 @@ void func_00004DE0(s32 arg0, s32 show)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00004DE0(s32 arg0, s32 show) {
+    if (D_000160F0 != 0) {
+        return;
+    }
+    if (D_0000F2A1 == 0) {
+        show = 0;
+    }
+    if (show) {
+        OskShowWidget(D_0001187C);
+        OskShowWidget(D_00011888);
+        OskShowWidget(D_00011894);
+        OskShowWidget(D_000118A0);
+    } else {
+        OskHideWidget(D_0001187C);
+        OskHideWidget(D_00011888);
+        OskHideWidget(D_00011894);
+        OskHideWidget(D_000118A0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" void func_00004DE0(s32 arg0, s32 show) {
+    if (D_00010450 != 0) {
+        return;
+    }
+    if (D_0000F2A1 == 0) {
+        show = 0;
+    }
+    if (show) {
+        OskShowWidget(D_0001187C);
+        OskShowWidget(D_00011888);
+        OskShowWidget(D_00011894);
+        OskShowWidget(D_000118A0);
+    } else {
+        OskHideWidget(D_0001187C);
+        OskHideWidget(D_00011888);
+        OskHideWidget(D_00011894);
+        OskHideWidget(D_000118A0);
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00004DE0);
 #endif
 
@@ -5486,16 +6279,19 @@ void func_00006B90(paf::Module *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
-/* static-init globals: a 0x288-byte object whose implicit constructor (0x5364) only
-   runs its members' empty inline constructors, then a surface pointer and two strings */
+#if FW_VERSION < 201
+/* static-init globals: a 0x288-byte object (0x298 in 1.02, 0x238 in 1.50) whose implicit constructor (0x5364)
+   only runs its members' empty inline constructors, then a surface pointer and two strings */
+
 Class_0000F0B0 D_0000F0B0;
+
 paf::SurfaceRCPtr<paf::Surface> D_0000F338;
+
 VWStr D_0000F33C(D_00012110);
 VWStr D_0000F348(D_00012110);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00005244);
 
 void func_00005364(void) {
@@ -5509,9 +6305,7 @@ void func_0000536C(void) {
 void func_0000538C(void) {
     func_00005244(0, 0xFFFF);
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 260
 Str_000053AC::~Str_000053AC() {
     if (this->buf != &PRX_ZERO) {
         sce_paf_private_free2(this->buf);
