@@ -267,7 +267,7 @@ typedef struct TdbgAlarm {
 typedef struct TdbgVTimer {
     SceUID id;
     char name[32];
-    s32 active;
+    long active;
     u32 baseLow;
     u32 baseHigh;
     u32 currentLow;
@@ -1408,7 +1408,28 @@ void func_00005038(Tdbg *tdbg) {
     func_00005170(tdbg, 11);
 }
 
-INCLUDE_ASM("nonmatchings/deci2p_tdbg", func_00005064);
+void func_00005064(Tdbg *tdbg) {
+    SceKernelVTimerInfo status;
+    DbgpHdr *hdr = &tdbg->dbgp->request->hdr;
+    TdbgVTimer *info;
+
+    hdr->type = 0x93;
+    hdr->deci2p.len = sizeof(DbgpHdr) + sizeof(TdbgVTimer);
+    info = (TdbgVTimer *)tdbg->dbgp->request->data;
+    status.size = sizeof(status);
+    if (sceKernelReferVTimerStatus(info->id, &status) == 0x800201BE) {
+        tdbg->dbgp->request->hdr.result = TDBG_RESULT_NOT_FOUND;
+    } else {
+        copyMemory(info->name, status.name, sizeof(info->name));
+        info->active = status.active;
+        /* both halves are the low word: reproduces the original source */
+        info->baseHigh = info->baseLow = status.base.low;
+        info->currentHigh = info->currentLow = status.current.low;
+        info->scheduleHigh = info->scheduleLow = status.schedule.low;
+        info->handler = (u32)status.handler;
+        info->common = (u32)status.common;
+    }
+}
 
 void func_00005170(Tdbg *tdbg, s32 type) {
     SceUID ids[TDBG_MAX_ID];
