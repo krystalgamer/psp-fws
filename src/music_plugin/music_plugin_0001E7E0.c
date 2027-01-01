@@ -334,6 +334,7 @@ extern "C" s32 func_00016660(s32, s32);
 
 #if FW_VERSION == 103
 extern "C" s32 func_00015580(s32 arg0);
+
 extern "C" s32 func_0001CFA0(MusicMainObj *arg0, s32 arg1) {
     s32 i = 0;
     s32 a = func_0001689C(arg0->unk04, arg1);
@@ -413,8 +414,126 @@ extern "C" s32 func_0001D144(s32 *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D1F4);
+#if FW_VERSION == 150
+/* this module's instance of the paf smart pointer (explicit specializations, defined below) */
+struct Obj1D1F4 {
+    virtual ~Obj1D1F4();
+    u32 pad04[3];
+    s64 val;
+};
+
+
+struct Evt1D1F4 {
+#if FW_VERSION < 150
+    u8 pad[0x58];
+#else
+    u8 pad[0x5C];
+#endif
+    s32 type;
+};
+
+
+struct Self1D1F4 {
+    u32 f00;
+    s32 f04;
+    s32 Method_1D1F4(Evt1D1F4 *evt);
+};
+
+s32 Self1D1F4::Method_1D1F4(Evt1D1F4 *evt) {
+    s32 ret = -1;
+    switch (evt->type) {
+        case 1:
+            ret = 1;
+            break;
+        case 2:
+            ret = 0;
+            break;
+        case 4: {
+            Obj1D1F4 *o = (Obj1D1F4 *)func_00015A00(this->f04, (s32)evt, 1, 5, 0);
+            if (o == 0) {
+                ret = -1;
+                break;
+            }
+            switch (o->val) {
+                case 0: ret = 3; break;
+                case 1: ret = 4; break;
+                case 2: ret = 5; break;
+                default: ret = -1; break;
+            }
+            if (o != 0) {
+                delete o;
+            }
+            break;
+        }
+        case 0:
+        case 3:
+        default:
+            ret = -1;
+            break;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 152
+/* this module's instance of the paf smart pointer (explicit specializations, defined below) */
+struct Obj1D1F4 {
+    virtual ~Obj1D1F4();
+    u32 pad04[3];
+    s64 val;
+};
+
+
+struct Evt1D1F4 {
+#if FW_VERSION < 150
+    u8 pad[0x58];
+#else
+    u8 pad[0x5C];
+#endif
+    s32 type;
+};
+
+
+struct Self1D1F4 {
+    u32 f00;
+    s32 f04;
+    s32 Method_1D1F4(Evt1D1F4 *evt);
+};
+
+s32 Self1D1F4::Method_1D1F4(Evt1D1F4 *evt) {
+    s32 ret = -1;
+    switch (evt->type) {
+        case 1:
+            ret = 1;
+            break;
+        case 2:
+            ret = 0;
+            break;
+        case 4: {
+            Obj1D1F4 *o = (Obj1D1F4 *)func_00015A00(this->f04, (s32)evt, 1, 5, 0);
+            if (o == 0) {
+                ret = -1;
+                break;
+            }
+            switch (o->val) {
+                case 0: ret = 3; break;
+                case 1: ret = 4; break;
+                case 2: ret = 5; break;
+                default: ret = -1; break;
+            }
+            if (o != 0) {
+                delete o;
+            }
+            break;
+        }
+        case 0:
+        case 3:
+        default:
+            ret = -1;
+            break;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -429,7 +548,7 @@ extern "C" s32 func_0001D1B0(MusicMainObj *arg0) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
 struct Obj1D1F4 {
@@ -452,9 +571,7 @@ struct Self1D1F4 {
     s32 f04;
     s32 Method_1D1F4(Evt1D1F4 *evt);
 };
-#endif
 
-#if FW_VERSION < 150
 s32 Self1D1F4::Method_1D1F4(Evt1D1F4 *evt) {
     s32 ret = -1;
     switch (evt->type) {
