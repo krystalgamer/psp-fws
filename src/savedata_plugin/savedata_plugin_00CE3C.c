@@ -319,7 +319,18 @@ s32 func_000098B8(SdSaveParam *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 260
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 func_000098B8(SdSaveParam *arg0) {
+    char path[0x20];
+    s32 err = 0x80102000;
+    if (func_00013EBC(arg0->unkA38, path, 0x20) < 0) return err;
+    err = func_000142E8(path);
+    if (err < 0) err = 0x80102000; else err = 0;
+    return err;
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_000098B8);
+#endif
 #endif
 
 /* header words of the vtable at D_00022488 */

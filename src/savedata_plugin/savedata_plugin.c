@@ -1162,7 +1162,53 @@ void func_00000B18(SuPageCtx *obj, s32 err) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000B18);
+extern "C" s32 func_00000ED0(SuPageCtx *ctx, s32 job);
+extern "C" void sceVshCommonGui_01B60A5C(s32 gui, float time, float delay);
+extern "C" void func_00000F54(s32 err, SuPageCtx *ctx, s32 job, s32 res);
+extern "C" void func_00001498(SuPageCtx *o);
+extern "C" void func_00001610(SuPageCtx *o, s32 err);
+extern "C" void func_00004BD8(void *o);
+/* an event of the memory stick or the job: 0x8010xxxx codes */
+void func_00000B18(SuPageCtx *obj, s32 err) {
+    if (obj == 0) {
+        return;
+    }
+    paf::PhWidget *page = (paf::PhWidget *) obj->host->GetView24()->PageRoot((const char *) &D_0002197C);
+    if (page == 0) {
+        return;
+    }
+    switch (err) {
+    case 0x80101001:
+    case 0x80101003:
+        if (obj->unk52 == 0) {
+            func_00004670(page, obj, 1);
+            func_00005E68((SuJobCtx *)obj->pageMgr, obj->list->unk334);
+        }
+        func_00001610(obj, 0x80101001);
+        break;
+    case 0x80101004:
+    case 0x80101017: {
+        if (func_0000C164((SuStateObj *) obj->jobMgr) == 0) {
+            return;
+        }
+        if (err == (s32) 0x80101017) {
+            func_00004670(page, obj, 1);
+            func_00005E68((SuJobCtx *)obj->pageMgr, obj->list->unk334);
+            func_00001498(obj);
+        }
+        obj->unk52 = 0;
+        func_00003234(obj->pageMgr->unk58, (s32) page);
+        func_00004BD8(obj);
+        sceVshCommonGui_01B60A5C(obj->pageMgr->unk58->unk1C, 200.0f, 0.0f);
+        vsh::BusyIcon_Inc();
+        void *jm = obj->jobMgr;
+        s32 job = Job_Start(0, (M2C_UNK *) func_00000ED0, D_00022EE0, -1, -1, (M2C_UNK *) func_00000F54);
+        func_0000E500(jm, job);
+        func_0000E554((struct SdMgrE554 *)obj->jobMgr, (void *) job, 2);
+        break;
+    }
+    }
+}
 #endif
 
 #if FW_VERSION == 282
@@ -1668,7 +1714,36 @@ extern "C" void func_0000150C(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 100
+s32 func_00001124(SuStateObj *arg0, s32 job) {
+    if (Job_isCanceled(job) != 0) {
+        sce_paf_private_printf(D_000207D4, D_000207C4, 0x167);
+        return -1;
+    }
+    return ((SuTable10 *)arg0->unk28)->Load(0, 0x800);
+}
+#endif
+
+#if FW_VERSION < 103
+extern "C" const char D_00021A1C[];
+/* list-refresh job done: hand the list widget to the page */
+extern "C" void func_0000150C(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
+    vsh::BusyIcon_Dec();
+    func_0000E554((struct SdMgrE554 *) ctx->jobMgr, (void *) job, 3);
+    if (ctx->unk51 != 0) return;
+    if (err != 0) return;
+    if (res < 0) return;
+    paf::PhWidget *root = (paf::PhWidget *) ctx->host->GetView24()->PageRoot((const char *) &D_0002197C);
+    paf::PhWidget *w = root->FindChild(D_00021A1C, 0);
+    if (w != NULL) {
+        ctx->pageMgr->v10(w);
+        SuListPage *page = ctx->pageMgr;
+        func_00006048(page);
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
 extern "C" void func_00001498(SuPageCtx *ctx);
 /* empty every visible row, the panel and the texts next to the list */
 extern "C" void func_00001498(SuPageCtx *ctx) {
@@ -1698,10 +1773,12 @@ extern "C" void func_00001498(SuPageCtx *ctx) {
             paf::PhXmList *list = ctx->list;
             list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), row | 0xA);
         }
+#if FW_VERSION >= 103
         {
             paf::PhXmList *list = ctx->list;
             list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), row | 0xB);
         }
+#endif
         {
             paf::PhXmList *list = ctx->list;
             VWStr1258 empty(0);
@@ -1762,16 +1839,6 @@ extern "C" void func_00001820(SuPageCtx *ctx, s32 err) {
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001820);
 #endif
 
-#if FW_VERSION == 100
-s32 func_00001124(SuStateObj *arg0, s32 job) {
-    if (Job_isCanceled(job) != 0) {
-        sce_paf_private_printf(D_000207D4, D_000207C4, 0x167);
-        return -1;
-    }
-    return ((SuTable10 *)arg0->unk28)->Load(0, 0x800);
-}
-#endif
-
 #if FW_VERSION >= 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001060);
 
@@ -1800,25 +1867,6 @@ s32 func_00001478(struct Unk_func_00001478_0 *arg0, s32 arg1) {
 
 #if FW_VERSION < 201
 extern "C" const char D_00021A1C[];
-
-/* list-refresh job done: hand the list widget to the page */
-#endif
-
-#if FW_VERSION < 103
-extern "C" void func_0000150C(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
-    vsh::BusyIcon_Dec();
-    func_0000E554((struct SdMgrE554 *) ctx->jobMgr, (void *) job, 3);
-    if (ctx->unk51 != 0) return;
-    if (err != 0) return;
-    if (res < 0) return;
-    paf::PhWidget *root = (paf::PhWidget *) ctx->host->GetView24()->PageRoot((const char *) &D_0002197C);
-    paf::PhWidget *w = root->FindChild(D_00021A1C, 0);
-    if (w != NULL) {
-        ctx->pageMgr->v10(w);
-        SuListPage *page = ctx->pageMgr;
-        func_00006048(page);
-    }
-}
 #endif
 
 #if FW_VERSION >= 282
@@ -1827,12 +1875,8 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000150C);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_000012E4);
-#endif
-
-#if FW_VERSION == 102
-extern "C" void func_000012E4(SuPageCtx *ctx);
-#define EMPTY func_000012E4
+extern "C" void func_00001498(SuPageCtx *ctx);
+#define EMPTY func_00001498
 #else
 extern "C" void func_00001498(SuPageCtx *ctx);
 #define EMPTY func_00001498

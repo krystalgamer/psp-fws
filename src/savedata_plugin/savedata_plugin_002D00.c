@@ -393,7 +393,97 @@ extern "C" s32 func_00004DE4(struct Obj4DE4 *obj, s32 job) {
     return 0;
 }
 #else
-INCLUDE_ASM("nonmatchings/savedata_plugin_002D00", func_00004DE4);
+extern "C" s32 sceKernelWaitSema(s32 id, s32 count, void *timeout);
+extern "C" s32 sceKernelSignalSema(s32 id, s32 count);
+extern PafMutex D_000221B8;
+/* holds the mutex for a scope */
+class PafLock {
+public:
+    PafLock(PafMutex &m) : mutex(&m) { sceKernelWaitSema(mutex->id, 1, 0); }
+    ~PafLock() { sceKernelSignalSema(mutex->id, 1); }
+private:
+    PafMutex *mutex;
+};
+extern "C" s32 func_0000EA70(s32 a, void *out, void *data, s32 size, s32 mode);
+extern "C" s32 func_00004DE4(struct Obj4DE4 *obj, s32 job) {
+    Buf4DE4 tmp;
+    u32 iconSize;
+    if (obj == 0) {
+        return 0;
+    }
+    iconSize = 0;
+    func_0000C9A4((SuStateObj *)(obj), 4);
+    if (Job_isCanceled(job) != 0) {
+        return -1;
+    }
+    if (obj->f18 == 0) {
+        return -1;
+    }
+    sce_paf_private_memset(&tmp, 0, sizeof(tmp));
+    if (func_00012568(obj->f18, 2, (s32 *)&iconSize) >= 0 && iconSize <= 0xF9FFF) {
+        PafLock lock(D_000221B8);
+        tmp.size = iconSize;
+        tmp.buf = new u8[iconSize];
+        if (tmp.buf == 0) {
+            return -1;
+        }
+        if (func_00017FD4((s32)obj->f18, (SuStateObj *)&tmp, 2) <= 0) {
+            goto fail;
+        }
+        if (func_0000EA70(obj->f04, &obj->f20, tmp.buf, tmp.size, 1) == 0) {
+            func_00005A64(&obj->f20, 0);
+        }
+        if (tmp.buf != 0) {
+            delete[] tmp.buf;
+            tmp.buf = 0;
+        }
+    }
+    if (Job_isCanceled(job) != 0) {
+        return -1;
+    }
+    func_00005ADC(&obj->f24, 0);
+    obj->f2C = 0;
+    sce_paf_private_memset(&tmp, 0, sizeof(tmp));
+    if (func_00012568(obj->f18, 1, (s32 *)&obj->f2C) >= 0 && iconSize <= 0x7CFFF && obj->f2C <= 0x7CFFF) {
+        tmp.size = obj->f2C;
+        tmp.buf = new u8[obj->f2C];
+        if (tmp.buf == 0) {
+            return 0;
+        }
+        if (func_00017FD4((s32)obj->f18, (SuStateObj *)&tmp, 1) <= 0) {
+            goto fail;
+        }
+        Micon4DE4 *m = new Micon4DE4(&D_00020A08, tmp.buf, tmp.size);
+        func_00005ADC(&obj->f24, (s32)m);
+        if (tmp.buf != 0) {
+            delete[] tmp.buf;
+            tmp.buf = 0;
+        }
+    }
+    func_00005B38(&obj->f28, 0);
+    obj->f30 = 0;
+    sce_paf_private_memset(&tmp, 0, sizeof(tmp));
+    if (func_00012568(obj->f18, 3, (s32 *)&obj->f30) >= 0 && obj->f30 + obj->f2C <= 0x7CFFF) {
+        tmp.size = obj->f30;
+        tmp.buf = new u8[obj->f30];
+        if (tmp.buf == 0) {
+            return 0;
+        }
+        if (func_00017FD4((s32)obj->f18, (SuStateObj *)&tmp, 3) <= 0) {
+            goto fail;
+        }
+        Micon4DE4 *m = new Micon4DE4(&D_00021DC0, tmp.buf, tmp.size);
+        func_00005B38(&obj->f28, (s32)m);
+        if (tmp.buf != 0) {
+            delete[] tmp.buf;
+            tmp.buf = 0;
+        }
+    }
+    return 0;
+fail:
+    delete[] tmp.buf;
+    return -1;
+}
 #endif
 #endif
 

@@ -633,6 +633,46 @@ extern "C" void func_00006A64(s32 cancelled, SuPageCtx *ctx, s32 job, u32 code) 
 #endif
 #endif
 
+#if FW_VERSION == 102
+extern "C" void func_0001130C(void *, const char *);
+/* the job that saves the save data under the focus */
+extern "C" s32 func_000078EC(SuPageCtx *ctx, s32 job) {
+    if (ctx == 0) {
+        return -1;
+    }
+    Class_000227B8Ex *page = (Class_000227B8Ex *) ctx->pageMgr;
+    SuListItem *item = (SuListItem *) func_00012CB4(page, ListFocus(ctx->list));
+    if (item == 0) {
+        return -1;
+    }
+    SdSaveEntry *entry = item->entry;
+    if (entry == 0) {
+        return -1;
+    }
+    if (ctx->unk24->unk1C & 1) {
+        return 0x80105005;
+    }
+    if (Job_isCanceled(job) != 0) {
+        return -1;
+    }
+    s32 a, b;
+    func_0000978C(entry, &a, &b);
+    if (b == 1) {
+        const char *path = entry->name;
+        struct StrP { Str_00011150 s; u8 pad[1]; } s;
+        func_0001130C(&s, path);
+        if (func_0000AA28((void *) entry->name) != 0) {
+            return 0x80102102;
+        }
+        if (func_00009B04((SuStateObj *) ctx->unk24, ctx->pageMgr->unk50->unk18) == 0) {
+            return 0x80105002;
+        }
+    }
+    vsh::PowerLock lock;
+    return func_000096D8((SdSaveParam *) entry);
+}
+#endif
+
 #if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_0001130C(void *, const char *);
 /* the job that saves the save data under the focus */
@@ -730,7 +770,6 @@ extern "C" s32 func_00007630(SuPageCtx *ctx, s32 job) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007114);
 #endif
 
 #if FW_VERSION < 201
@@ -1966,7 +2005,6 @@ extern "C" void func_000080E0(SuPageCtx *obj, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_000080E0(SuPageCtx *obj, s32 arg1) {
     func_00010104(3, 0);
     if (obj == 0) return;
@@ -1975,7 +2013,11 @@ extern "C" void func_000080E0(SuPageCtx *obj, s32 arg1) {
     if (p == 0) return;
     SdSaveEntry *entry = p->entry;
     if (entry == 0) return;
+#if FW_VERSION == 102
+    vsh::PowerLock lock;
+#else
     vsh::PowerLock lock(0);
+#endif
     func_0000CE64(entry);
     obj->host->vslot1C();
     func_000111EC((s32)obj->host);
@@ -1987,9 +2029,6 @@ extern "C" void func_000080E0(SuPageCtx *obj, s32 arg1) {
     }
     func_00001E10(1);
 }
-#else
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_000080E0);
-#endif
 #endif
 
 #if FW_VERSION == 100
