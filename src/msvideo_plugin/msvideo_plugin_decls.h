@@ -797,9 +797,17 @@ public:
     bool b4C;
     bool b4D;
     bool b4E;
+#if FW_VERSION >= 150
     bool b4F;
-    u8 pad50[0x450 - 0x50];
+#endif
+#if FW_VERSION >= 103
+    s32 unk50_103;
+    s32 unk54_103;
+#endif
+#if FW_VERSION < 150
+    char path[0x400];
     s32 unk450;
+#endif
     s32 unk454;
     s32 unk458;
     s32 unk45C;
@@ -810,8 +818,14 @@ public:
     s32 unk470;
     s32 unk474;
     s32 unk478;
+#if FW_VERSION >= 103
+    s32 unk484_103;
+#endif
     s32 unk47C;
     u8 b480;
+#if FW_VERSION >= 103
+    s32 unk490_103;
+#endif
 };
 #endif
 
@@ -1096,7 +1110,7 @@ public:
     s32 unk28;
     s32 unk2C;
     s32 unk30;
-    s8 unk34;
+    bool unk34;
     s8 unk35;
     u8 pad36[0x1A];
     s32 unk50;
@@ -1342,8 +1356,13 @@ public:
     s32 unk7C;
     s32 unk80;
     s32 unk84;
+#if FW_VERSION >= 103
+    paf::SurfaceRCPtr<paf::Surface> arr88[13];
+    paf::SurfaceRCPtr<paf::Surface> arrBC[13];
+#else
     SurfPtr_63EB0 arr88[13];
     SurfPtr_63EB0 arrBC[13];
+#endif
     s32 unkF0;
     Class_00063EB0(s32 arg1, s32 arg2);
 #endif
@@ -3147,7 +3166,7 @@ struct MsvAvFilter {
     volatile s32 mD8;
     volatile s32 mDC;
     s32 mE0;
-    u8 padE4;
+    volatile bool mE4;
     volatile u8 mE5;
     u8 padE6[2];
     volatile s32 mE8;
@@ -6672,6 +6691,12 @@ extern s32 D_0004E4DC;
 extern volatile s32 D_0004E4F8;
 extern s32 D_0004E510;
 extern s32 D_0004E514;
+#if FW_VERSION == 103
+extern s32 D_0007BB04;
+#endif
+#if FW_VERSION == 150 || FW_VERSION == 152
+extern s32 D_0007CA04;
+#endif
 extern s32 D_0004E518;
 extern s32 D_0004E51C;
 extern s32 D_0004E520;
@@ -7136,10 +7161,16 @@ void func_00004C84(s32);
 void func_00004D48(struct Unk_func_00004D48_0 *arg0);
 s32 func_00004D50(struct Unk_func_00004D50_0 *arg0);
 s32 func_00004D58(s32 arg0);
+#if FW_VERSION == 103
+void func_00004E50(MsvPlayerCtrl *player);
+#endif
 u8 func_00004F0C(struct Unk_func_00004F0C_0 *arg0);
 u8 func_00004F14(struct Unk_func_00004F14_0 *arg0);
 u8 func_00004F1C(struct Unk_func_00004F1C_0 *arg0);
 u8 func_00004F24(struct Unk_func_00004F24_0 *arg0);
+#if FW_VERSION == 150
+void func_00004F80(MsvPlayerCtrl *player);
+#endif
 s32 func_00005224(struct Unk_func_00005224_0 *arg0);
 void func_0000522C(s32 a);
 void func_000052A8(MsvToggle88 *arg0);
@@ -7278,7 +7309,7 @@ void func_0000B6DC(MsvHostCtrl *arg0);
 void func_0000B6DC(struct Unk_func_0000B6DC_0 *arg0);
 #endif
 void func_0000B70C(struct Unk_func_0000B70C_0 *arg0, s32 arg1, s32 arg2);
-s32 func_0000B728(struct Unk_D_000663E8 *arg0);
+s32 func_0000B728(struct Class_00062608 *arg0);
 void func_0000B890(void);
 void func_0000BB58(void);
 void func_0000BBA0(void);
@@ -9882,7 +9913,7 @@ struct MsvInfo {
     u8 b3;
     AvTrickMode unk04;
     AvTrickSpeed unk08;
-    s32 unk0C;
+    long unk0C;
     s32 unk10;
     s32 unk14;
     s32 unk18;
@@ -9987,7 +10018,7 @@ struct VidPicture {
     bool b1;
     AvTrickMode unk04;
     AvTrickSpeed unk08;
-    s32 unk0C;
+    long unk0C;
     s32 unk10;
     s32 unk14;
     s32 unk18;
@@ -10049,7 +10080,7 @@ public:
     s32 m58;
     s32 m5C;
     u32 m60;
-    u8 b64;
+    bool b64;
     u8 pad64b[3];
     s32 m68;
     s32 m6C;
@@ -10069,6 +10100,7 @@ public:
     MsvItem **tail;
     u8 pad108[0x38];
     MsvQueue q;
+    Cx_00064AD8 outQue;
     s32 SubmitItem(VidPicture *item);
     void Method_23CE0(u32 cmd, s32 a2, s32 a3, MsvItem *item);
     s32 Method_241CC();
@@ -10095,7 +10127,7 @@ extern "C" s32 func_000384CC(AvcDecoder *, AvcPicture *);
 class MsvPlayer2 : public MsvPlayer {
 public:
     virtual VidPicture *Next();
-    u8 pad160[0x174 - 0x140 - sizeof(MsvQueue)];
+    u8 pad16C[0x174 - 0x140 - sizeof(MsvQueue) - sizeof(Cx_00064AD8)];
     s32 f174;                   /* display time of a picture, in fields */
     s32 f178;                   /* the same outside trick play, from the frame rate */
     s32 Method_25F04(MsvInfo *info);

@@ -389,6 +389,12 @@ s32 Class_00064B30::Method_21C34(s32 count) {
             if (block == NULL) {
                 break;
             }
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            if (block->unk01) {
+                count = 0;
+                break;
+            }
+#endif
             count--;
             m80 = block->next;
             if (m80 == NULL) {
@@ -406,6 +412,11 @@ s32 Class_00064B30::Method_21C34(s32 count) {
         } else if (m80 != NULL) {
             AvOutBlock *head = m80;
             AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, true };
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            if (head->unk01) {
+                event.unk00 += 1502;
+            }
+#endif
             m88.Method_247F4((s32)&event);
         }
     }
@@ -627,9 +638,103 @@ s32 func_00021BF0(MsvWorkerA *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021C34);
+#if FW_VERSION == 150
+s32 Class_00064B30::Method_21C34(s32 count) {
+    m44.Lock();
+    if (m64 == 3 || m64 == 0) {
+        m64 = 4;
+    }
+    if (m64 == 1 || m64 == 4 || m64 == 2) {
+        while (count != 0) {
+            AvOutBlock *block = m80;
+            if (block == NULL) {
+                break;
+            }
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            if (block->unk01) {
+                count = 0;
+                break;
+            }
+#endif
+            count--;
+            m80 = block->next;
+            if (m80 == NULL) {
+                m84 = &m80;
+            }
+            m40->Post_000234EC((s32)block);
+            D_0007CA04++;
+        }
+        if (m7C != NULL) {
+            m40->Post_000234EC((s32)m7C);
+            m7C = NULL;
+        }
+        if (count != 0) {
+            m6C = count;
+        } else if (m80 != NULL) {
+            AvOutBlock *head = m80;
+            AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, true };
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            if (head->unk01) {
+                event.unk00 += 1502;
+            }
+#endif
+            m88.Method_247F4((s32)&event);
+        }
+    }
+    m44.Unlock();
+    return 0;
+}
+#endif
 
+#if FW_VERSION == 152
+s32 Class_00064B30::Method_21C34(s32 count) {
+    m44.Lock();
+    if (m64 == 3 || m64 == 0) {
+        m64 = 4;
+    }
+    if (m64 == 1 || m64 == 4 || m64 == 2) {
+        while (count != 0) {
+            AvOutBlock *block = m80;
+            if (block == NULL) {
+                break;
+            }
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            if (block->unk01) {
+                count = 0;
+                break;
+            }
+#endif
+            count--;
+            m80 = block->next;
+            if (m80 == NULL) {
+                m84 = &m80;
+            }
+            m40->Post_000234EC((s32)block);
+            D_0004E514++;
+        }
+        if (m7C != NULL) {
+            m40->Post_000234EC((s32)m7C);
+            m7C = NULL;
+        }
+        if (count != 0) {
+            m6C = count;
+        } else if (m80 != NULL) {
+            AvOutBlock *head = m80;
+            AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, true };
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            if (head->unk01) {
+                event.unk00 += 1502;
+            }
+#endif
+            m88.Method_247F4((s32)&event);
+        }
+    }
+    m44.Unlock();
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00021D98(MsvWorkerA *arg0) {
     arg0->unk3C = 0;
     arg0->unk38 = 0;
@@ -769,7 +874,51 @@ s32 func_00021BF0(MsvWorkerA *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021C34);
+s32 Class_00064B30::Method_21C34(s32 count) {
+    m44.Lock();
+    if (m64 == 3 || m64 == 0) {
+        m64 = 4;
+    }
+    if (m64 == 1 || m64 == 4 || m64 == 2) {
+        while (count != 0) {
+            AvOutBlock *block = m80;
+            if (block == NULL) {
+                break;
+            }
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            if (block->unk01) {
+                count = 0;
+                break;
+            }
+#endif
+            count--;
+            m80 = block->next;
+            if (m80 == NULL) {
+                m84 = &m80;
+            }
+            m40->Post_000234EC((s32)block);
+            D_0007BB04++;
+        }
+        if (m7C != NULL) {
+            m40->Post_000234EC((s32)m7C);
+            m7C = NULL;
+        }
+        if (count != 0) {
+            m6C = count;
+        } else if (m80 != NULL) {
+            AvOutBlock *head = m80;
+            AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, true };
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            if (head->unk01) {
+                event.unk00 += 1502;
+            }
+#endif
+            m88.Method_247F4((s32)&event);
+        }
+    }
+    m44.Unlock();
+    return 0;
+}
 
 s32 func_00021D98(MsvWorkerA *arg0) {
     arg0->unk3C = 0;

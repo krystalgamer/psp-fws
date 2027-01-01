@@ -452,7 +452,9 @@ Class_00061910::Class_00061910(s32 arg) {
     unk14 = 0;
     b18 = 0;
     unk1C = -1;
+#if FW_VERSION < 150
     unk450 = -1;
+#endif
     b20 = 0;
     b21 = 0;
     unk24 = 0;
@@ -470,10 +472,23 @@ Class_00061910::Class_00061910(s32 arg) {
     b4C = 0;
     b4D = 0;
     b4E = 0;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    b4F = 0;
+#endif
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    unk50_103 = 0;
+    unk54_103 = 0;
+    unk484_103 = 0;
+#endif
     unk47C = 0;
     b480 = 0;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    unk490_103 = 0;
+#endif
     unk30 = 0;
-    b4F = 0;
+#if FW_VERSION < 150
+    path[0] = 0;
+#endif
     unk454 = 0;
     unk458 = 0;
     unk45C = 0;
@@ -883,9 +898,64 @@ struct Out36E8 {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000290C);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002A14);
+Class_00061910::Class_00061910(s32 arg) {
+    unk4 = arg;
+    unk8 = 0;
+    s32 *o = (s32 *) operator new(0x40);
+    func_00009498(o);
+    unkC = o;
+    unk10 = 0;
+    unk14 = 0;
+    b18 = 0;
+    unk1C = -1;
+#if FW_VERSION < 150
+    unk450 = -1;
+#endif
+    b20 = 0;
+    b21 = 0;
+    unk24 = 0;
+    unk28 = 0;
+    unk2C = -1;
+    b34 = 1;
+    b35 = 1;
+    b36 = 1;
+    b37 = 1;
+    unk38 = 0;
+    unk3C = 0;
+    unk40 = 0;
+    unk44 = 0;
+    unk48 = 0;
+    b4C = 0;
+    b4D = 0;
+    b4E = 0;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    b4F = 0;
+#endif
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    unk50_103 = 0;
+    unk54_103 = 0;
+    unk484_103 = 0;
+#endif
+    unk47C = 0;
+    b480 = 0;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    unk490_103 = 0;
+#endif
+    unk30 = 0;
+#if FW_VERSION < 150
+    path[0] = 0;
+#endif
+    unk454 = 0;
+    unk458 = 0;
+    unk45C = 0;
+    unk460 = 0;
+    unk464 = 1;
+    unk468 = 2;
+    unk46C = 0;
+    unk470 = 0;
+    unk474 = 0;
+    unk478 = 0;
+}
 
 extern s32 D_0004C018;
 
@@ -1131,9 +1201,7 @@ extern "C" void func_00002DE0(struct C2D *t) {
         func_00015A80();
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 struct Player02D1C {
     u8 pad00[0x10]; VideoStateObj *unk10; u8 pad14[0x24]; s32 unk38; s32 unk3C; s32 unk40; u8 pad44[8];
     u8 unk4C; u8 unk4D; u8 unk4E; u8 unk4F; s32 unk50; s32 unk54; u8 pad58[0x28]; s32 unk80; s32 unk84; u8 pad88[4]; s32 unk8C;
@@ -1175,9 +1243,7 @@ extern "C" void func_00002D1C(Player02D1C *o) {
     o->unk8C = 0;
     func_000052C8((MsvToggle88 *)o);
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002DD4);
 
 s32 S36E8::Method_36E8(Out36E8 *out) {

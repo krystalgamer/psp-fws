@@ -257,6 +257,11 @@ void Obj18D88::Method_18D88(s32 idx) {
     if (this->f1C != 0) {
         func_000414B8(this->f1C, item);
     }
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    if (this->vec[idx].b != 0) {
+        operator delete[]((void *)this->vec[idx].b);
+    }
+#endif
     Iter18D88 it = this->vec.begin();
     for (s32 i = idx; i > 0; i--) {
         ++it;
@@ -277,7 +282,24 @@ extern "C" u16 *sce_paf_private_wcscpy(u16 *, const u16 *);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00018AAC);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001B058);
+void Obj18D88::Method_18D88(s32 idx) {
+    if (idx < 0 || idx >= this->vec.size()) return;
+    s32 item = this->vec[idx].c;
+    if (this->f1C != 0) {
+        func_000414B8(this->f1C, item);
+    }
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    if (this->vec[idx].b != 0) {
+        operator delete[]((void *)this->vec[idx].b);
+    }
+#endif
+    Iter18D88 it = this->vec.begin();
+    for (s32 i = idx; i > 0; i--) {
+        ++it;
+    }
+    this->vec.erase(it);
+    func_000189E4((VideoStateObj *)((s32)this));
+}
 #endif
 
 #if FW_VERSION < 201
@@ -476,9 +498,7 @@ extern "C" void func_0001B700(Obj1B700 *o, s32 idx) {
         func_00044FDC(o->unk1C, e->unk8);
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001B764);
 #endif
 

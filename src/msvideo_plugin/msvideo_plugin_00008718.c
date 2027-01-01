@@ -846,45 +846,51 @@ void func_0000A9AC(struct Unk_D_000663E8 *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000B728);
-#endif
-
-#if FW_VERSION == 100
-s32 func_0000B728(struct Unk_D_000663E8 *arg0) {
-    s32 temp_a0;
-
-    temp_a0 = arg0->unk20;
-    if ((temp_a0 != 0) && (arg0->unk30 >= 0)) {
-        func_00003EFC(temp_a0);
+#if FW_VERSION < 201
+s32 func_0000B728(Class_00062608 *list) {
+    if (list->unk20 != 0 && list->unk30 >= 0) {
+        func_00003EFC(list->unk20);
     }
-    if (arg0->flag34 == 0) {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    func_0000D69C((struct Unk_D_000663E8 *)list);
+#endif
+    if (list->unk34 == 0) {
 
     } else {
         func_00001AD0(0, 1);
     }
-    arg0->list28 = 0;
-    arg0->unk30 = -1;
-    func_0000E7B0((s32) ((u8 *) arg0 + 0x15C), 0);
-    func_0000E7B0((s32) ((u8 *) arg0 + 0x160), 0);
-    func_0000E7B0((s32) ((u8 *) arg0 + 0x164), 0);
-    func_0000E7B0((s32) ((u8 *) arg0 + 0x168), 0);
-    func_0000E7B0((s32) ((u8 *) arg0 + 0x16C), 0);
-    func_0000E7B0((s32) ((u8 *) arg0 + 0x170), 0);
-    func_0000E7B0((s32) ((u8 *) arg0 + 0x174), 0);
-    func_0000E7B0((s32) ((u8 *) arg0 + 0x178), 0);
-    func_0000E7B0((s32) ((u8 *) arg0 + 0x17C), 0);
-    func_0000E7B0((s32) ((u8 *) arg0 + 0x180), 0);
-    func_0000E7B0((s32) ((u8 *) arg0 + 0x184), 0);
-    func_0000E7B0((s32) ((u8 *) arg0 + 0x188), 0);
-    func_0000E7B0((s32) ((u8 *) arg0 + 0x18C), 0);
-    func_0000E7B0((s32) ((u8 *) arg0 + 0x190), 0);
-    func_0000E7B0((s32) ((u8 *) arg0 + 0x194), 0);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    if (list->unk24 != 0) {
+        delete (Del24_62608 *) list->unk24;
+        list->unk24 = 0;
+    }
+#endif
+    list->unk28 = 0;
+    list->unk30 = -1;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    list->unk1A8_103 = 0;
+#endif
+    func_0000E7B0((s32)&list->rc15C, 0);
+    func_0000E7B0((s32)&list->rc160, 0);
+    func_0000E7B0((s32)&list->rc164, 0);
+    func_0000E7B0((s32)&list->rc168, 0);
+    func_0000E7B0((s32)&list->rc16C, 0);
+    func_0000E7B0((s32)&list->rc170, 0);
+    func_0000E7B0((s32)&list->rc174, 0);
+    func_0000E7B0((s32)&list->rc178, 0);
+    func_0000E7B0((s32)&list->rc17C, 0);
+    func_0000E7B0((s32)&list->rc180, 0);
+    func_0000E7B0((s32)&list->rc184, 0);
+    func_0000E7B0((s32)&list->rc188, 0);
+    func_0000E7B0((s32)&list->rc18C, 0);
+    func_0000E7B0((s32)&list->rc190, 0);
+    func_0000E7B0((s32)&list->rc194, 0);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    func_0000E7B0((s32)&list->rc198_150, 0);
+#endif
     return 1;
 }
-#endif
 
-#if FW_VERSION < 201
 void func_0000B890(void) {
 
 }
