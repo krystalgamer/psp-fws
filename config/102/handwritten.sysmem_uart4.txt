@@ -1,0 +1,11 @@
+# same hand-written functions as 1.00 sysmem (config/100/handwritten.sysmem.txt)
+func_00007364  # frameless loader of $8-$15 from $24 (helper of the context code)
+suspendIntr  # mfie/mtie .word + nop padding
+resumeIntr  # mtie .word + nop padding
+resumeIntrWithSync  # sync;nop;sync + mtie .word
+func_000093C0  # mfie .word; jr
+sceSuspendForKernel_B2C9640B  # moves a0->a1, loads a0 and `j` into another function
+sceSuspendForKernel_67B59042  # loads a0 and `j` into the middle of another function
+func_00006F6C  # context save: sw $26/$27, cfc1, 32x swc1, 32x mfc0/cfc0, bal func_00007160, jr $25
+func_00007188  # context restore: lw $26/$27, ctc1, 32x lwc1, 32x mtc0/ctc0, bal func_00007364
+func_00007160  # frameless store of $8-$15 through $24 (helper of the context code)
