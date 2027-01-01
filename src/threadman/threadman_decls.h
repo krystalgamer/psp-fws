@@ -727,12 +727,12 @@ typedef struct SceDeferredDelete {
 
 typedef struct SceThreadmanInfo {
     SceThread *currentThread; /* 0x000 */
-    SceThread *nextThread; /* 0x004 */
-    u32 readyPriorityMask[4]; /* 0x008: bit n set = readyQueue[n] not empty */
+    void *nextThread; /* 0x004: not typed like the queue links (func_0000F13C, 1.50) */
+    unsigned long readyPriorityMask[4]; /* 0x008: bit n set = readyQueue[n] not empty */
     SceThreadQueue readyQueue[128]; /* 0x018 */
     s32 dispatchDisabled; /* 0x418 */
 #if FW_VERSION < 150
-    void *vfpuContext; /* 0x41C: context loaded in the VFPU */
+    struct SceThreadContext *vfpuContext; /* 0x41C: context loaded in the VFPU (type shown by the reloads around its stores) */
     s32 vfpuKernelMode; /* 0x420 */
     u32 (*getSystemTimeLow)(void); /* 0x424 */
     SceKernelSysClock lastSwitchTime; /* 0x428: when the current thread started running */
@@ -802,7 +802,7 @@ typedef struct SceThreadmanInfo {
     /* 1.50-3.20: same uid type block as 1.00 (Mutex added in 2.70) */
 #if FW_VERSION < 282
 #if FW_VERSION < 201
-    void *vfpuContext; /* 0x41C */
+    struct SceThreadContext *vfpuContext; /* 0x41C */
     s32 vfpuKernelMode; /* 0x420 */
     u32 (*getSystemTimeLow)(void); /* 0x424 */
 #else

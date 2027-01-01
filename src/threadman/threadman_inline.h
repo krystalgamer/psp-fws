@@ -107,6 +107,30 @@ static inline s32 isUserPtr(const void *p) {
     return ((u32)p >> 31) ^ 1;
 }
 
+#if FW_VERSION < 201
+/* number of trailing zero bits; $v1 is the scratch register (it stays $v1 from 1.50 on, where the compiler renames the others) */
+static inline s32 countTrailingZeros(u32 x) {
+    s32 n;
+
+    __asm__ __volatile__("bitrev $3, %1\n\tclz %0, $3" : "=r"(n) : "r"(x) : "$3");
+    return n;
+}
+
+/* most urgent priority that has a ready thread, 128 if none */
+static inline s32 firstReadyPriority(void) {
+    u32 i;
+
+    for (i = 0; i < 4; i++) {
+        u32 mask = g_threadmanInfo.readyPriorityMask[i];
+
+        if (mask != 0) {
+            return countTrailingZeros(mask) + i * 32;
+        }
+    }
+    return 128;
+}
+#endif
+
 /* SCE assert: one inline helper per original source file (each object has its own format string);
    the inlined __FILE__/__FUNCTION__ arguments are loaded before the test. Compiled out in 2.01+. */
 #define THREADMAN_DEFINE_ASSERT(name, fmt) \
