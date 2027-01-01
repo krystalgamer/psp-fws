@@ -30,7 +30,7 @@ Class_00060CE8_2::Class_00060CE8_2()
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/music_plugin_0516C8", D_00060C2C);
 #endif
 

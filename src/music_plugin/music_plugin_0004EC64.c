@@ -134,8 +134,10 @@ s32 func_0004EF08(MusicRingCtx *arg0) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 103
 extern "C" void func_00030618(s32);
+#elif FW_VERSION < 201
+extern "C" s32 func_00030618(s32);
 #endif
 
 #if FW_VERSION == 100
@@ -197,7 +199,17 @@ extern "C" s32 func_0004EF10(Class_000609C0_2 *obj) {
     func_0002DC98((s32)&obj->unk34);
 }
 #else
-INCLUDE_ASM("nonmatchings/music_plugin_0004EC64", func_0004EF10);
+extern "C" s32 func_0004EF10(Class_000609C0_3 *obj) {
+    func_0002DC5C((volatile s32 *) &obj->unk40);
+    obj->f24 = 0;
+    obj->f20 = -1;
+    obj->f3C = -1;
+    if (func_00030618(obj->f34) == 0) {
+        obj->f2C = 0;
+        obj->f28 = 0;
+    }
+    func_0002DC98((s32) &obj->unk40);
+}
 #endif
 #endif
 
@@ -508,9 +520,135 @@ extern "C" s32 func_0004F410(struct Self4F410 *obj, struct Elem4F410 *elem) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0004EC64", func_0004EF84);
+extern "C" s32 func_0004EF84(Class_000609C0_3 *obj, s32 out_i) {
+    RingEntry4E7BC **out = (RingEntry4E7BC **) out_i;
+    if (obj->f14 == 0 || obj->f18 == 0) {
+        return 4;
+    }
+    if (obj->f30 == 0) {
+        *out = 0;
+        return -1;
+    }
+    func_0002DC5C((volatile s32 *) &obj->unk40);
+    if (obj->f24 < 0) {
+        func_0002DC98((s32) &obj->unk40);
+        *out = 0;
+        return 0x42;
+    }
+    if (obj->f2C + obj->f28 >= 16) {
+        func_0002DC98((s32) &obj->unk40);
+        *out = 0;
+        return 0x42;
+    }
+    if (obj->f24 >= obj->f10) {
+        func_0002DC98((s32) &obj->unk40);
+        *out = 0;
+        return -1;
+    }
+    *out = &obj->f18[obj->f24];
+    func_0002DC98((s32) &obj->unk40);
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004EC64", func_0004F050);
+struct Self4F050_150 {
+    u8 pad0[0x10];
+    s32 count;   /* 0x10 */
+    s32 unk14;   /* 0x14 */
+    Buf4F050 *bufs; /* 0x18 */
+    s32 silence; /* 0x1C */
+    volatile s32 head;    /* 0x20 */
+    volatile s32 tail;    /* 0x24 */
+    volatile s32 queued;  /* 0x28 */
+    volatile s32 queuedSilence; /* 0x2C */
+    s32 active;  /* 0x30 */
+    s32 ch;      /* 0x34 */
+    Listener4F050 *listener; /* 0x38 */
+    s32 lastTime; /* 0x3C */
+    s32 lock;    /* 0x40 */
+};
+
+extern "C" s32 func_0004F050(Self4F050_150 *obj, struct Buf4F050 *buf) {
+    if (buf == 0) {
+        return 0xF1;
+    }
+    if (obj->unk14 == 0 || obj->bufs == 0) {
+        return 4;
+    }
+    if (obj->active == 0) {
+        return -1;
+    }
+    if (obj->tail >= obj->count) {
+        return -1;
+    }
+    u32 diff = (u8 *) buf - (u8 *) obj->bufs;
+    if (diff % sizeof(Buf4F050) != 0) {
+        return 0xF1;
+    }
+    s32 idx = (s32) (buf - obj->bufs);
+    if (idx >= obj->count) {
+        return 0xF1;
+    }
+    func_0002DC5C((volatile s32 *) &obj->lock);
+    if (idx != obj->tail) {
+        func_0002DC98((s32) &obj->lock);
+        return 0x44;
+    }
+    s32 lead = 0;
+    if (obj->count == idx + 1) {
+        if (obj->head == 0) {
+            obj->tail = -1;
+        } else {
+            obj->tail = 0;
+            if (obj->head < 0) {
+                obj->head = idx;
+                if (buf->samples <= 0x1000) {
+                    lead = 1;
+                }
+            }
+        }
+    } else if (obj->head == idx + 1) {
+        obj->tail = -1;
+    } else {
+        obj->tail++;
+        if (obj->head < 0) {
+            obj->head = idx;
+            if (buf->samples <= 0x1000) {
+                lead = 1;
+            }
+        }
+    }
+    func_0002DC98((s32) &obj->lock);
+    s32 rate = buf->rate;
+    s32 samples = buf->samples;
+    s32 data = buf->data;
+    if (lead) {
+        s32 r = func_000304BC(obj->ch, rate, 0x2000, obj->silence, (s32) func_0004E784);
+        if (r != 0) {
+            if (__builtin_expect(r != 0x0A1FAFFA, 1)) {
+                return -1;
+            }
+        } else {
+            obj->queuedSilence++;
+        }
+    }
+    s32 r = func_000304BC(obj->ch, rate, samples, data, (s32) func_0004E784);
+    if (r != 0) {
+        if (r != 0x0A1FAFFA) {
+            return -1;
+        }
+    } else {
+        obj->queued++;
+    }
+    if (obj->listener != 0) {
+        if (obj->lastTime < 0) {
+            obj->listener->v8((s32) buf->time);
+        } else if (obj->lastTime / 1000 != (s32) buf->time / 1000) {
+            obj->listener->v8((s32) buf->time);
+        }
+    }
+    obj->lastTime = (s32) buf->time;
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 150
@@ -553,7 +691,71 @@ s32 func_0004F27C(S_4F27C_150 *obj, s32 out_i) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004EC64", func_00053400);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004EC64", func_0004F410);
+struct Self4F410_150 {
+    u8 pad0[8];
+    Cb4F410 *cb;
+    s32 padC;
+    s32 count;
+    void *unk14;
+    Elem4F410 *elems;
+    s32 unk1C;
+    volatile s32 head;
+    volatile s32 tail;
+    volatile s32 queued;
+    volatile s32 queuedSilence;
+    Sem4F410 *sem;
+    u8 pad34[0x40 - 0x34];
+    volatile s32 lock;
+};
+
+extern "C" s32 func_0004F410(Self4F410_150 *obj, struct Elem4F410 *elem) {
+    if (obj->unk14 == 0 || obj->elems == 0) {
+        return 4;
+    }
+    if (obj->sem == 0) {
+        return -1;
+    }
+    if (obj->head >= obj->count) {
+        return -1;
+    }
+    u32 diff = (u32) elem - (u32) obj->elems;
+    if (diff % 40 != 0) {
+        return 0xF1;
+    }
+    s32 idx = elem - obj->elems;
+    if (idx >= obj->count) {
+        return 0xF1;
+    }
+    func_0002DC5C(&obj->lock);
+    if (idx != obj->head) {
+        func_0002DC98((s32) &obj->lock);
+        return 0x44;
+    }
+    if (obj->count == idx + 1) {
+        if (obj->tail == 0) {
+            obj->head = -1;
+        } else {
+            obj->head = 0;
+            if (obj->tail < 0) {
+                obj->tail = idx;
+            }
+        }
+    } else if (obj->tail == idx + 1) {
+        obj->head = -1;
+    } else {
+        obj->head++;
+        if (obj->tail < 0) {
+            obj->tail = idx;
+        }
+    }
+    obj->queued--;
+    if (obj->head < 0 && obj->cb != 0) {
+        obj->cb->v8(3, obj, 0);
+    }
+    func_0002DC98((s32) &obj->lock);
+    obj->sem->Signal();
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 152
@@ -596,5 +798,69 @@ s32 func_0004F27C(S_4F27C_150 *obj, s32 out_i) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004EC64", func_00052D78);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004EC64", func_0004F410);
+struct Self4F410_150 {
+    u8 pad0[8];
+    Cb4F410 *cb;
+    s32 padC;
+    s32 count;
+    void *unk14;
+    Elem4F410 *elems;
+    s32 unk1C;
+    volatile s32 head;
+    volatile s32 tail;
+    volatile s32 queued;
+    volatile s32 queuedSilence;
+    Sem4F410 *sem;
+    u8 pad34[0x40 - 0x34];
+    volatile s32 lock;
+};
+
+extern "C" s32 func_0004F410(Self4F410_150 *obj, struct Elem4F410 *elem) {
+    if (obj->unk14 == 0 || obj->elems == 0) {
+        return 4;
+    }
+    if (obj->sem == 0) {
+        return -1;
+    }
+    if (obj->head >= obj->count) {
+        return -1;
+    }
+    u32 diff = (u32) elem - (u32) obj->elems;
+    if (diff % 40 != 0) {
+        return 0xF1;
+    }
+    s32 idx = elem - obj->elems;
+    if (idx >= obj->count) {
+        return 0xF1;
+    }
+    func_0002DC5C(&obj->lock);
+    if (idx != obj->head) {
+        func_0002DC98((s32) &obj->lock);
+        return 0x44;
+    }
+    if (obj->count == idx + 1) {
+        if (obj->tail == 0) {
+            obj->head = -1;
+        } else {
+            obj->head = 0;
+            if (obj->tail < 0) {
+                obj->tail = idx;
+            }
+        }
+    } else if (obj->tail == idx + 1) {
+        obj->head = -1;
+    } else {
+        obj->head++;
+        if (obj->tail < 0) {
+            obj->tail = idx;
+        }
+    }
+    obj->queued--;
+    if (obj->head < 0 && obj->cb != 0) {
+        obj->cb->v8(3, obj, 0);
+    }
+    func_0002DC98((s32) &obj->lock);
+    obj->sem->Signal();
+    return 0;
+}
 #endif
