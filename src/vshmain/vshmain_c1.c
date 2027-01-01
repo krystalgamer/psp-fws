@@ -3123,7 +3123,56 @@ s32 func_00013780(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000AE84);
+extern "C" const float D_00029C94; /* 99.9f */
+/* play (or stop, time 99.9) the icon animation of a disc item */
+extern "C" void func_0000AE84(s32 column, s32 type, float time) {
+    s32 id;
+    id = 0;
+    switch (column) {
+    case 1:
+        if (type == 1) {
+            id = 10;
+        }
+        break;
+    case 2:
+        if (type == 0) {
+#if FW_VERSION == 152
+            id = D_0003089C->unk4C == 7 ? 13 : 11;
+#else
+            id = D_0003089C->disc.unk102_38 == 1 ? 13 : 11;
+#endif
+        } else if (type == 1) {
+            id = 12;
+        }
+        break;
+    case 3:
+        if (type == 0) {
+            id = 14;
+#if FW_VERSION == 152
+            column = D_0003089C->unk152_64;
+#endif
+        } else if (type == 1) {
+            id = 15;
+        }
+        break;
+    default:
+        return;
+    }
+    s32 index = func_00016208(D_0003089C, id, column);
+    if (index < 0) {
+        return;
+    }
+    if (time == D_00029C94) {
+        D_0003089C->xmbar->AnimIconStop(column, index);
+        if (D_0003089C->unk70 != 0 && type == 0) {
+            D_0003089C->unk70->PlayAnimIcon(false);
+        }
+        D_0003089C->unk102_54 = -1;
+    } else {
+        D_0003089C->xmbar->AnimIconPlay(column, index, time);
+        D_0003089C->unk102_54 = id;
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

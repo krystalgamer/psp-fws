@@ -1544,32 +1544,84 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DB58);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DE90);
+extern "C" void func_0000E1D4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+extern "C" void func_000117CC(Unk_D_0003089C *m, VmDiscInfo *info);
+/* shrink the icon of bar item `id` to nothing */
+static inline void ShrinkIcon(Unk_D_0003089C *m, s32 id, s32 column) {
+    m->xmbar->IconSize(column, func_00016208(m, id, column), vec4(0.0f, 0.0f, 0.0f, 0.0f), 200.0f, 0.0f);
+}
+/* the disc was removed: close its panels and remove its items */
+extern "C" void func_0000DE90(Unk_D_0003089C *m) {
+    if (!m->unk11D) {
+        return;
+    }
+    if (func_00010DF4() == 0) {
+        m->disc.unk0 = 1;
+        return;
+    }
+    m->disc.unk0 = 0;
+    m->unk150_1F8 = m->disc;
+    func_000117CC(m, &m->disc);
+    func_00011DE4((VshMainVer152 *) m);
+    if (m->unk70 != 0) {
+        m->unk70->DeleteMotion(200.0f, 0.0f);
+        sceVshCommonGui_4016357A(m->unk70, 200.0f, 0.0f);
+    }
+    paf::PhWidget *page = m->view->PageRoot(D_0002A66C);
+    if (page != 0 && m->unk102_30 == 1) {
+        func_0000FE40(page, 0, 0);
+    } else {
+        page = m->view->PageRoot(D_0002A678);
+        if (page != 0 && m->unk102_30 == 1) {
+            func_00014D54_v150(page, 0, 0);
+        }
+    }
+    if (m->unk150_1F8.unk102_8 & 0x20) {
+        if (m->unk150_1F8.unk102_38 == 1) {
+            ShrinkIcon(m, 13, 2);
+        } else {
+            ShrinkIcon(m, 11, 2);
+        }
+    }
+    if (m->unk150_1F8.unk102_8 & 0x40) {
+#if FW_VERSION == 152
+        if (m->unk150_1F8.unk102_50 == 8) {
+            ShrinkIcon(m, 14, 2);
+        } else {
+            ShrinkIcon(m, 14, 3);
+        }
+#else
+        ShrinkIcon(m, 14, 3);
+#endif
+    }
+    if (m->unk150_1F8.unk102_8 & 0x10) {
+        ShrinkIcon(m, 18, 4);
+    }
+    if (m->unk150_1F8.unk102_8 & 0x80) {
+        ShrinkIcon(m, 20, 4);
+    }
+    func_00012304(m, true);
+    m->unk2C |= 0x200;
+    m->xmbar->SetTimeout(0x72, 200.0f, func_0000E1D4, m);
+}
+#endif
 
-extern "C" void func_0000E1D4(void *, s32, s32, void *);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+
+extern "C" void func_0000E1D4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
 extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *);
 
 extern "C" s32 func_0000E12C(Unk_D_0003089C *arg0) {
-#if FW_VERSION == 152
-    if ((*(paf::PhHandler **)((u8 *)arg0 + 0xA8))->KillTimerCB(0x72) != 0) {
-        func_0000E1D4(*(void **)((u8 *)arg0 + 0xA8), 0, 0, arg0);
-#else
     if (arg0->xmbar->KillTimerCB(0x72) != 0) {
-        func_0000E1D4((void *)arg0->xmbar, 0, 0, arg0);
-#endif
+        func_0000E1D4(arg0->xmbar, 0, 0, arg0);
         return 1;
     }
     return 0;
 }
 
 extern "C" s32 func_0000E180(Unk_D_0003089C *arg0) {
-#if FW_VERSION == 152
-    if ((*(paf::PhHandler **)((u8 *)arg0 + 0xA8))->KillTimerCB(0x73) != 0) {
-        func_0000BEB0(*(paf::PhWidget **)((u8 *)arg0 + 0xA8), 0, 0, arg0);
-#else
     if (arg0->xmbar->KillTimerCB(0x73) != 0) {
         func_0000BEB0(arg0->xmbar, 0, 0, arg0);
-#endif
         return 1;
     }
     return 0;
@@ -1980,10 +2032,77 @@ void func_0000C4DC(Unk_D_0003089C *m) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000184DC);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000EB60);
+extern "C" s32 func_0000D898(Unk_D_0003089C *m, s32 column);
+extern "C" VmBarItem D_000201D4[], D_000202E4[], D_0002047C[], D_0002069C[];
+static inline paf::PhXmBar *Column(paf::PhXmBar *bar, s32 i) {
+    paf::PhXmBar **c = bar->columns;
+    c += i;
+    return *c;
+}
+/* number of items in a bar column, -1 if there is no such column */
+static inline s32 ItemNum(paf::PhXmBar *bar, s32 column) {
+    return column >= 0 && column < bar->numColumns ? Column(bar, column)->unk330 : -1;
+}
+/* append the memory stick items to the bar and scroll the columns to their end */
+void func_000184DC(Unk_D_0003089C *m) {
+    func_0000E180(m);
+    if (m->unk11E && m->unk74) {
+        m->unk74 = 0;
+    } else if (!m->unk11E) {
+        m->unk11E = 1;
+        func_000174C0(m, 1, ItemNum(m->xmbar, 1), D_000201D4);
+        func_000174C0(m, 2, ItemNum(m->xmbar, 2), D_000202E4);
+        func_000174C0(m, 3, ItemNum(m->xmbar, 3), D_0002047C);
+        func_000174C0(m, 4, ItemNum(m->xmbar, 4), D_0002069C);
+    }
+    for (s32 i = 0; i < 5; i++) {
+        if (func_0000D898(m, i)) {
+            s32 last = ItemNum(m->xmbar, i) - 1;
+            m->xmbar->GetFocusedItemIndex(i);
+            ((paf::PhXmList *) Column(m->xmbar, i))->SetInsertedItemPos(last, last);
+            while (m->xmbar->GetFocusedItemIndex(i) < last) {
+                ((paf::PhXmList *) Column(m->xmbar, i))->ScrollDown(200.0f, 0);
+            }
+            while (last < m->xmbar->GetFocusedItemIndex(i)) {
+                ((paf::PhXmList *) Column(m->xmbar, i))->ScrollUp(200.0f, 0);
+            }
+            m->unk150_88[i] = 0;
+        }
+    }
+    m->unk150_71 = 0;
+    func_0000C4DC(m);
+}
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* the memory stick was removed: close its panels and remove its items */
+extern "C" void func_0000EB60(Unk_D_0003089C *m) {
+    if (!m->unk11E) {
+        return;
+    }
+    if (func_00010DEC() == 0) {
+        m->unk74 = 1;
+        return;
+    }
+    m->unk74 = 0;
+    paf::PhWidget *page = m->view->PageRoot(D_0002A66C);
+    if (page != 0 && m->unk102_30 == 2) {
+        func_0000FE40(page, 0, 0);
+    } else {
+        page = m->view->PageRoot(D_0002A678);
+        if (page != 0 && m->unk102_30 == 2) {
+            func_00014D54_v150(page, 0, 0);
+        }
+    }
+    ShrinkIcon(m, 10, 1);
+    ShrinkIcon(m, 12, 2);
+    ShrinkIcon(m, 15, 3);
+    ShrinkIcon(m, 19, 4);
+    func_00012304(m, true);
+    m->unk11E = 0;
+    m->xmbar->SetTimeout(0x73, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000BEB0, m);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2597,7 +2716,18 @@ void func_0000D560(Unk_D_0003089C *m) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00010C90);
+extern "C" void sceVshCommonGui_566AA22F(void *, const paf::SurfaceRCPtr<paf::Surface> &, s32);
+/* clear the information panel's pictures and slide it away */
+extern "C" void func_00010C90(Unk_D_0003089C *m) {
+    if (m->unk70 == 0 || !m->unk11C) {
+        return;
+    }
+    sceVshCommonGui_566AA22F(m->unk70, paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 2);
+    sceVshCommonGui_566AA22F(m->unk70, paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 3);
+    sceVshCommonGui_566AA22F(m->unk70, paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 5);
+    sceVshCommonGui_4016357A(m->unk70, 110.0f, 0.0f);
+    func_0000E8B4((VshMainObj *) m);
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
@@ -4435,7 +4565,237 @@ s32 VmMainC0::GetFlag(s32 i) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+extern "C" void *func_0000EEE0(Str_00003E3C path, s32 *outSize, s32 maxSize);
+
+s32 VmMainC0::LoadTexture(s32 kind, Str_00003E3C path, s32 maxSize) {
+    flags[kind] = 1;
+    paf::SurfaceRCPtr<paf::Surface> surf(0);
+    paf::ImageExtent size;
+    paf::ImageBuffer image;
+    SceIoStat st;
+    image.pixels = 0;
+    image.unk4 = 0;
+    s32 fileSize = 0;
+    s32 ret;
+    void *data = 0;
+    paf::Image *img = 0;
+
+    ret = 0;
+#if FW_VERSION >= 102
+    if (pixels[kind] == 0) {
+        surf = 0;
+        flags[kind] = 0;
+        ret = -0x3F6;
+        goto store;
+    }
+#endif
+    if (sceIoGetstat(path.buf, &st) != 0) {
+        surf = 0;
+        flags[kind] = 0;
+        ret = -0x3F4;
+        goto store;
+    }
+    if (st.st_size > maxSize) {
+        surf = 0;
+        flags[kind] = 0;
+        ret = -0x3F5;
+        goto store;
+    }
+    data = func_0000EEE0(path, &fileSize, -1);
+    if (data == 0) {
+        surf = 0;
+        flags[kind] = 0;
+        ret = -0x3F4;
+        goto freeData;
+    }
+    img = paf::Image::Open(data, fileSize, 0, (paf::ImageFormat) 1);
+    if (img == 0) {
+        surf = 0;
+        flags[kind] = 0;
+        ret = -0x3F6;
+        goto freeImage;
+    }
+    {
+        paf::ImageAttr *attr = &img->attr;
+        size = img->GetExtent();
+        image = img->ToBuffer(true);
+        u16 align = attr->align;
+#if FW_VERSION >= 102
+        if (pixels[kind] == 0) {
+            surf = 0;
+            flags[kind] = 0;
+            ret = -0x3F6;
+            goto freeImage;
+        }
+#endif
+        paf::SurfaceRCPtr<paf::Surface> &tex = surf;
+        void *mem = ::operator new(0x78);
+        ImageMode mode = attr->mode;
+        tex = ::new (mem) paf::Surface(size.w, size.h, mode, (ImageOrder) 2, false, img->GetBufferSize().h, pixels[kind], 0);
+        paf::Surface *sp = surf.ptr;
+        if (sp == 0) {
+            surf = 0;
+            flags[kind] = 0;
+            ret = -0x3F6;
+            goto freeImage;
+        }
+        ImageOrder order = attr->order;
+        s32 pitch = (sp->PixelsToBytes(size.w) + align - 1) / align * align;
+        sp->Copy(0, image.pixels, order, pitch);
+        if ((u32) (attr->mode - 4) < 4) {
+            paf::ImageBuffer clutData = img->ToCLUTBuffer(true);
+            if (clutData.pixels == 0) {
+                surf = 0;
+                flags[kind] = 0;
+                ret = -0x3F6;
+                goto freeImage;
+            }
+            paf::SurfaceRCPtr<paf::SurfaceCLUT> clut(0);
+            switch (img->clutMode) {
+            case 0:
+            case 1:
+            case 2: {
+                void *mem = ::operator new(sizeof(paf::SurfaceCLUT));
+                ImageMode mode = img->clutMode;
+                clut = ::new (mem) paf::SurfaceCLUT(clutPool, mode, (u32) clutData.unk4 >> 1);
+                break;
+            }
+            case 3: {
+                void *mem = ::operator new(sizeof(paf::SurfaceCLUT));
+                ImageMode mode = img->clutMode;
+                clut = ::new (mem) paf::SurfaceCLUT(clutPool, mode, (u32) clutData.unk4 >> 2);
+                break;
+            }
+            }
+            if (clut.ptr != 0) {
+                clut.ptr->Copy(clutData.pixels);
+                surf.ptr->AttachCLUT(clut);
+            } else {
+                surf = 0;
+                flags[kind] = 0;
+                ret = -0x3F6;
+                goto freeImage;
+            }
+        }
+    }
+freeImage:
+    if (img != 0) {
+        delete img;
+    }
+freeData:
+    if (data != 0) {
+        sce_paf_private_free(data);
+    }
+store:
+    switch (kind) {
+    case 0:
+        unk18 = surf;
+        break;
+    case 1:
+        unk1C = surf;
+        break;
+    case 2:
+        unk20 = surf;
+        break;
+    }
+    return ret;
+}
+
+struct MpObjECAC {
+    void *vtable;
+    s32 refCount;
+    void *data;
+    s32 heap;
+    u32 size;
+    MpObjECAC(void *vt, const char *path) : vtable(vt), refCount(0), data(0), heap(0), size(0) {
+        data = File_AllocLoad(path, 0, 0, (s32 *)&size, 0);
+        if (data == 0) {
+            heap = 0;
+            size = 0;
+        }
+    }
+};
+
+s32 VmMainC0::LoadMicon(s32 kind, const char **pathPtr, s32 maxSize) {
+    SceIoStat st;
+    switch (kind) {
+    case 4: {
+        const char *p = *pathPtr;
+        flags[4] = 1;
+        if (sceIoGetstat(p, &st) != 0) {
+            return -0x3F4;
+        }
+        if ((s64)maxSize < st.st_size) {
+            return -0x3F5;
+        }
+        paf::MiconRCPtr<Mp_000094E4> *slot = &unk24;
+        MpObjECAC *obj = new MpObjECAC(&D_0002ABE0, *pathPtr);
+        *slot = (Mp_000094E4 *)obj;
+        if (slot->ptr == 0) {
+            flags[kind] = 0;
+            return -0x3F6;
+        }
+        if (((MpObjECAC *)slot->ptr)->size > (u32)maxSize) {
+            *slot = 0;
+            return -0x3F5;
+        }
+        break;
+    }
+    case 5: {
+        const char *p = *pathPtr;
+        flags[5] = 1;
+        if (sceIoGetstat(p, &st) != 0) {
+            return -0x3F4;
+        }
+        if ((s64)maxSize < st.st_size) {
+            return -0x3F5;
+        }
+        paf::MiconRCPtr<Mp_00009514> *slot = &unk28;
+        MpObjECAC *obj = new MpObjECAC(&D_0002ABD0, *pathPtr);
+        *slot = (Mp_00009514 *)obj;
+        if (slot->ptr == 0) {
+            flags[kind] = 0;
+            return -0x3F6;
+        }
+        if (((MpObjECAC *)slot->ptr)->size > 0x7D000U) {
+            *slot = 0;
+            return -0x3F5;
+        }
+        break;
+    }
+    default:
+        return -0x3F3;
+    }
+    return 0;
+}
+
+extern "C" void *func_0000EEE0(Str_00003E3C path, s32 *outSize, s32 maxSize) {
+    SceIoStat st;
+    void *buf;
+    s32 fd;
+    s32 r;
+    *outSize = 0;
+    r = sceIoGetstat(path.buf, &st);
+    if (r != 0) return 0;
+    if (maxSize >= 0 && (s64) maxSize < (s64) st.st_size) return 0;
+    buf = (void *) sce_paf_private_malloc((s32) st.st_size);
+    if (buf == 0) return 0;
+    fd = sceIoOpen(path.buf, 1, 0x1FF);
+    if (fd >= 0) {
+        r = sceIoRead(fd, buf, (u32) st.st_size);
+        if (likely(r == (s32) st.st_size)) {
+            sceIoClose(fd);
+            *outSize = (s32) st.st_size;
+            return buf;
+        }
+    }
+    sce_paf_private_free(buf);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 /* padding after the float pool, then the offset-to-top/typeinfo words of the next object's data-only vtable (D_0002ABD0 - 8) */
 __asm__(".pushsection .rodata.cst4,\"aM\",@progbits,4\n.word 0, 0, 0\n.popsection\n");
 #endif

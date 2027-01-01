@@ -60,7 +60,7 @@ segments:
       - [0x2730, c, vshmain_0049D8]
       - [0x5D98, c, vshmain_c1]
       - [0x91A8, c, vshmain_c2]
-      - [0xE8DC, c, vshmain_c3]
+      - [0xF060, c, vshmain_c3]
       - [0x1008C, c, vshmain_d]
       - [0x10108, c, vshmain_d0]
       - [0x10170, c, vshmain_d1]
@@ -121,7 +121,7 @@ segments:
       - { start: 0x1A864, type: .bss, vram: 0x1A990, name: vshmain_0049D8 }
       - { start: 0x1A864, type: bss, vram: 0x1A99C, name: bss_1A99C }
       - { start: 0x1A864, type: .bss, vram: 0x1A9D4, name: vshmain_c3 }
-      - { start: 0x1A864, type: bss, vram: 0x1A9DC, name: bss_1A9DC }
+      - { start: 0x1A864, type: bss, vram: 0x1A9E0, name: bss_1A9E0 }
       - { start: 0x1A864, type: .bss, vram: 0x1AA14, name: vshmain_d2 }
       - { start: 0x1A864, type: bss, vram: 0x1AA38, name: bss_1AA38 }
   - [0x1A864, bin, elf_trailer]
