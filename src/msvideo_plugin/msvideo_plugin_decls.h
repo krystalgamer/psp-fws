@@ -10392,6 +10392,9 @@ struct PageItemEFE4 {
     void Show();
     void Reopen();
     void Refocus();
+    /* closes the page and hands the focus to the one below */
+    void Close();
+    void Hide();
 };
 #endif
 

@@ -140,6 +140,37 @@ inline void PageItemEFE4::Refocus() {
     }
 }
 
+extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *);
+
+inline void PageItemEFE4::Close() {
+    if (unk10 && v9() != 0) {
+        v3();
+        PageItemEFE4 *next = 0;
+        if (m18 && func_0000EF10(this) == 0) {
+            next = func_0000EFE4(this);
+        }
+        unk10 = 0;
+        unk14 = 0;
+        if (next != 0 && func_0000EF10(next) == 0) {
+            next->v10();
+            next->v6();
+        }
+    }
+}
+
+inline void PageItemEFE4::Hide() {
+    if (unk10) {
+        v5();
+        if (m18 && func_0000EF10(this) == 0) {
+            PageItemEFE4 *next = func_0000EFE4(this);
+            if (next != 0 && func_0000EF10(next) == 0) {
+                next->v10();
+                next->v6();
+            }
+        }
+    }
+}
+
 inline void PageItemEFE4::Reopen() {
     if (unk10) {
         v4();
@@ -2146,7 +2177,59 @@ extern "C" void func_0000C10C(void *arg0, void (*cb)(void)) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000C180);
+extern "C" {
+void func_0000BB58(void);
+void func_0000D5A4(void *, paf::PhEvent *, s32, s32);
+s32 func_00005248(s32);
+void func_0000BB50(ObjBB50 *, u8);
+struct Obj0D3AC; void func_0000D3AC(Obj0D3AC *, u8);
+void func_00002188(s32);
+void func_0000E98C(void);
+}
+/* leaves the player page: back to the list (or, with `flag`, only for the moment) */
+extern "C" void func_0000C180(Unk_D_000663E8 *o, u8 flag) {
+    if (o->sub50 != 0) {
+        if (flag) {
+            func_0000A9AC(o, (s32) func_0000BB58, 0);
+            func_0000D3AC((Obj0D3AC *) o->sub50, 1);
+        } else {
+            func_0000A9AC(o, 0, 0);
+            o->sub50->Close();
+            o->sub50->Hide();
+        }
+    }
+    if (o->sub54 != 0) {
+        func_0001CE70((s32) o->sub54);
+        o->sub54->Close();
+    }
+    if (o->shadowStyle >= 0) {
+        paf::PhAppear::ShadowRender()->SetStyle(6, o->shadowStyle);
+        o->shadowStyle = -1;
+    }
+    bool keep = flag || (o->unk1A8 == 1 && !o->m5B);
+    func_00001DA8(!o->flag34 && !o->unk1B9, flag ? 2 : 1, keep);
+    if (o->unk20 != 0) {
+        func_00005248(o->unk20);
+        if (flag) {
+            func_0000331C((MsvPlayerCtrl *) o->unk20);
+        }
+    }
+    o->m59 = 0;
+    paf::Framework::Instance()->f8C = o->m5A;
+    if (o->m5B) {
+        o->flag34 = flag;
+        func_00015A80();
+        func_0000E98C();
+        func_00002188(2);
+    } else if (flag || o->unk1A8 == 1) {
+        func_0000BB50((ObjBB50 *) o, flag);
+    } else if (o->unk14 != 0) {
+        func_0000D658(o);
+        ((paf::PhWidget *) o->unk14)->SetTimeout(0x300000E, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000D5A4, 0);
+    } else {
+        func_0000BB50((ObjBB50 *) o, 0);
+    }
+}
 #endif
 
 #if FW_VERSION == 150
@@ -2447,7 +2530,52 @@ void ObjAC7C::CloseDialogs() {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000BB4C);
+extern "C" {
+void func_0000B5E8(void);
+void func_0000D5A4(void *, paf::PhEvent *, s32, s32);
+s32 func_00005118(s32);
+void func_0000BB50(ObjBB50 *, u8);
+struct Obj0D3AC; void func_0000D3AC(Obj0D3AC *, u8);
+void func_00002188(s32);
+void func_0000E98C(void);
+}
+/* leaves the player page: back to the list (or, with `flag`, only for the moment) */
+extern "C" void func_0000BB4C(Unk_D_000663E8 *o, u8 flag) {
+    if (o->sub50 != 0) {
+        if (flag) {
+            func_0000A670((DispOwnerfunc_0000A670 *) o, (s32) func_0000B5E8);
+            func_0000D3AC((Obj0D3AC *) o->sub50, 1);
+        } else {
+            func_0000A670((DispOwnerfunc_0000A670 *) o, 0);
+            o->sub50->Close();
+            o->sub50->Hide();
+        }
+    }
+    if (o->sub54 != 0) {
+        func_0001CE70((s32) o->sub54);
+        o->sub54->Close();
+    }
+    if (o->shadowStyle >= 0) {
+        paf::PhAppear::ShadowRender()->SetStyle(6, o->shadowStyle);
+        o->shadowStyle = -1;
+    }
+    bool keep = (o->unk1A8 == 1 && !o->m5B) || flag;
+    func_00001DA8(o->flag34 ^ 1, flag ? 2 : 1, keep);
+    if (o->unk20 != 0) {
+        func_00005118(o->unk20);
+        if (flag) {
+            func_0000331C((MsvPlayerCtrl *) o->unk20);
+        }
+    }
+    o->m59 = 0;
+    paf::Framework::Instance()->f8C = o->m5A;
+    if (o->unk1A8 == 1 || !o->m5B) {
+        func_0000BB50((ObjBB50 *) o, flag);
+    } else {
+        func_0000E98C();
+        func_00002188(2);
+    }
+}
 
 /* takes the title under the cursor off the list; 1 = it was the one being played */
 extern "C" s32 func_000092BC(void);
@@ -3140,7 +3268,7 @@ extern "C" void func_0000CFD4(void) {
 }
 
 extern "C" void func_0000BBA0(void);
-extern "C" void func_0000C180(Unk_D_000663E8 *, s32);
+extern "C" void func_0000C180(Unk_D_000663E8 *, u8);
 
 extern "C" void func_0000D008(Unk_D_000663E8 *o) {
     if (o->unk10 == 0) {
