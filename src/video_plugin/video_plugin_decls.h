@@ -1920,7 +1920,7 @@ public:
     volatile s32 fD4;
     u8 padD8[4];
     volatile s32 fDC, fE0;
-    u8 padE4;
+    volatile bool fE4;
     volatile bool fE5;
     u8 padE6[2];
     volatile s32 fE8;
@@ -2152,18 +2152,18 @@ struct HdlInfo12 { s32 f0, f4, f8, fC; long f10; u8 f14; u8 pad15[PER_FW(0x1F, 0
 class Class_00043250_Hdl {
 public:
     virtual ~Class_00043250_Hdl();
-    virtual void v2();
-    virtual void v3();
+#if FW_VERSION >= 150
+    virtual void v3_150();
+#endif
+    virtual s32 v2(s32, s32, s32, s32, s32, s32, s32, s32);
+    virtual s32 v3(s32, s32, s32, s32, s32, s32, s32, s32, bool);
     virtual void v4();
     virtual void v5();
     virtual void v6();
     virtual s32 v7(s32, s32);
-    virtual void v8(s32 *, s32 *);
+    virtual s32 v8(s32 *, s32 *);
 #if FW_VERSION >= 103
-    virtual void v9_103();
-#endif
-#if FW_VERSION >= 150
-    virtual void v9_150();
+    virtual s32 v9_103(s32 key, u32 *out);
 #endif
     virtual s32 v9(HdlInfo9 *);
     virtual s32 v10(HdlInfo10 *);
@@ -2189,7 +2189,7 @@ struct Out20308 { s32 f0, f4, f8, fC, f10; u8 f14; s32 f18; };
 class Class_00043250_Hdl2 {
 public:
     virtual ~Class_00043250_Hdl2();
-    virtual void v2();
+    virtual s32 v2();
     virtual void v3();
     virtual void v4();
     virtual void v5();
@@ -2212,7 +2212,7 @@ public:
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual void v3(Class_00043250_Evt *);
+    virtual s32 v3(Class_00043250_Evt *);
 };
 
 /* vtable _ZTV14Class_00043250 is data (vptr = label - 8 + 8); a second vtable (this - 0x38) holds the thunks */

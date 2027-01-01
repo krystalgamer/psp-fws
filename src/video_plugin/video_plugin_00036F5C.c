@@ -455,34 +455,194 @@ s32 func_00037524(Class_00043250_Sub *arg0, s32 arg1, M2C_UNK arg2, M2C_UNK arg3
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B2AC);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_0002E6C4(s32 *, s32, s32, s32);
+extern "C" s32 func_000363C8(s32);
 
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B3C4);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B4D0);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B5E0);
+extern "C" s32 func_00039C2C(Class_00043250_Sub *o) {
+    s32 r = 0;
+    if (func_0002E6C4(o->evf64_103, 1, 0x11, 0) == 0) {
+        return 8;
+    }
+    o->mtx58.Lock();
+    switch (o->m60) {
+    case 0:
+        o->m60 = VID_PAUSED_2;
+        o->m80 = 0;
+        o->m80_103 = false;
+#if FW_VERSION >= 150
+        if (likely(o->m90.unk04 == AV_TRICK_NONE)) {
+            o->m7C = 1;
+        } else {
+            o->m7C = 0;
+        }
+#else
+        o->m7C = 1;
 #endif
+        func_000363C8((s32)o->m44);
+        o->m70 = 0;
+        o->mC8 = 0;
+        /* fall through */
+    case 1:
+        o->m60 = VID_PAUSED_2;
+        if (o->m80 != 0) {
+            o->m80 = 0;
+            o->m80_103 = false;
+        }
+        break;
+    case 2:
+        r = 2;
+        break;
+    case 3:
+        r = 2;
+        break;
+    default:
+        r = 1;
+        break;
+    }
+    o->mtx58.Unlock();
+    if (r != 0) {
+        func_0002E758((VideoStateObj *) o->evf64_103, 1);
+    }
+    return r;
+}
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B2AC);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B3C4);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B4D0);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B5E0);
+extern "C" s32 func_00039D34(Class_00043250_Sub *o) {
+    s32 r = 0;
+    if (func_0002E6C4(o->evf64_103, 1, 0x11, 0) == 0) {
+        return 8;
+    }
+    o->mtx58.Lock();
+    if (o->mE5 != 0) {
+        r = 2;
+    } else {
+        if ((u32)(o->m60 - 1) < 2) {
+            if (o->m80 != 0) {
+                o->m80 = 0;
+                o->m80_103 = false;
+            }
+        } else {
+            o->m80 = 0;
+            o->m80_103 = false;
+#if FW_VERSION >= 150
+            if (likely(o->m90.unk04 == AV_TRICK_NONE)) {
+                o->m7C = 1;
+            } else {
+                o->m7C = 0;
+            }
+#else
+            o->m7C = 1;
 #endif
+            func_000363C8((s32)o->m44);
+            o->m70 = 0;
+            o->mC8 = 0;
+        }
+        o->m60 = VID_PAUSED_2;
+    }
+    o->mtx58.Unlock();
+    if (r != 0) {
+        func_0002E758((VideoStateObj *) o->evf64_103, 1);
+    }
+    return r;
+}
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00039C2C);
+extern "C" s32 func_00039E2C(Class_00043250_Sub *o) {
+    s32 r = 0;
+    if (func_0002E6C4(o->evf64_103, 1, 0x11, 0) == 0) {
+        return 8;
+    }
+    o->mtx58.Lock();
+    if (o->mE5 != 0) {
+        r = 2;
+    } else {
+        switch (o->m60) {
+        case 1:
+            r = 2;
+            break;
+        case 2:
+            o->m60 = VID_PAUSED_1;
+            o->mD8 = 100;
+            break;
+        case 0:
+            o->m60 = VID_PAUSED_1;
+            o->m80 = 0;
+            o->m80_103 = false;
+#if FW_VERSION >= 150
+            if (likely(o->m90.unk04 == AV_TRICK_NONE)) {
+                o->m7C = 1;
+            } else {
+                o->m7C = 0;
+            }
+#else
+            o->m7C = 1;
+#endif
+            func_000363C8((s32)o->m44);
+            o->m70 = 0;
+            o->mC8 = 0;
+            o->mD8 = 0;
+            break;
+        }
+    }
+    o->mtx58.Unlock();
+    if (r != 0) {
+        func_0002E758((VideoStateObj *) o->evf64_103, 1);
+    }
+    return r;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00039D34);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00039E2C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00039F2C);
+extern "C" s32 func_00039F2C(Class_00043250_Sub *o, s32 a1, s32 a2) {
+    u8 notify = a1;
+    u8 back = a2;
+    s32 r = 0;
+    if (func_0002E6C4(o->evf64_103, 1, 0x11, 0) == 0) {
+        return 8;
+    }
+    o->mtx58.Lock();
+    if (o->mE5 != 0 && back == 0) {
+        r = 2;
+    } else if (o->mE4 && back != 0) {
+        r = 2;
+    } else if (o->mE5 != 0 && back != 0) {
+        if (o->m60 == VID_PAUSED_2) {
+            o->m60 = VID_PLAYING;
+            o->mE5 = 0;
+            if (notify != 0) {
+                func_0002E758((VideoStateObj *) o->evf64_103, 1);
+            }
+        }
+    } else {
+        switch (o->m60) {
+        case 0:
+            r = 2;
+            break;
+        case 1:
+            if (notify == 0) {
+                o->m78 = 1;
+            } else {
+                func_000366F0((s32)o->m44);
+                func_0002E758((VideoStateObj *) o->evf64_103, 1);
+            }
+            o->mE4 = false;
+            o->m60 = VID_PLAYING;
+            break;
+        case 2:
+            if (notify == 0) {
+                o->m78 = 1;
+            } else {
+                func_000366F0((s32)o->m44);
+                func_0002E758((VideoStateObj *) o->evf64_103, 1);
+            }
+            o->mE4 = false;
+            o->m60 = VID_PLAYING;
+            break;
+        }
+    }
+    o->mtx58.Unlock();
+    if (r != 0) {
+        func_0002E758((VideoStateObj *) o->evf64_103, 1);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
