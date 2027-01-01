@@ -7442,7 +7442,6 @@ s32 func_000B3EF0(u8 *, u8 *);
 void func_000C56F0(void);
 void func_000C622C(void);
 void func_000B6274(s32);
-void func_000C6AF0(void);
 s32 func_000B54A0(s32, s32);
 void func_000BBB74(void);
 void func_000BBC44(void);
@@ -7455,11 +7454,9 @@ void func_000C3204(void);
 void func_000C1D08(s32);
 void func_000A9C20(void);
 void func_000AA284(void);
-void func_000C685C(void);
 void func_000B9628(void);
 void func_000BA188(void);
 s32 func_000B8720(void);
-void func_000B6840(void);
 void func_000C9C54(void);
 void func_000C729C(u16);
 #endif
@@ -7793,7 +7790,56 @@ s32 func_000B44EC(u8 c1, u8 c2) {
     return (c1 >= 0xCA && c1 < 0xCF);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B4540);
+s16 func_000B4540(u16 code) {
+    s16 i;
+    s16 base;
+    u8 *p;
+
+    D_00122258.unk4054[0x97] = 0;
+    for (i = 0; (u16)D_000F5B64[i] != 0; i += 2) {
+        if ((u16)D_000F5B64[i] == code) {
+            return D_000F5B64[i + 1];
+        }
+    }
+retry:
+    i = 0;
+    while ((u8)(code >> 8) != D_000DB3A4[i]) {
+        i++;
+        if (i >= 3) {
+            if (D_00122258.unk4054[0x97] == 1) {
+                return -1;
+            }
+            D_00122258.unk4054[0x97] = 1;
+            code = (u8)(code >> 8) | ((code & 0xFF) << 8);
+            goto retry;
+        }
+    }
+    p = &D_000F5B94[D_000DB3A8[i]];
+    i = -2;
+    do {
+        i += 2;
+        if (p[i] == 0) {
+            if (code >= 0x2030 && code < 0x207B) {
+                return (code & 0xFF) + 0x2300;
+            }
+            if (D_00122258.unk4054[0x97] == 1) {
+                return -1;
+            }
+            D_00122258.unk4054[0x97] = 1;
+            code = (u8)(code >> 8) + ((code & 0xFF) << 8);
+            goto retry;
+        }
+    } while (p[i] == 0xFF || (code & 0xFF) != p[i]);
+    if (&p[i] >= D_000F5BE6) {
+        base = 0x2500;
+    } else {
+        base = 0x2100;
+    }
+    if (base == 0x2500 && D_00122258.unk4054[0x97] == 1) {
+        base = 0x2400;
+    }
+    return p[i + 1] + base;
+}
 
 u8 func_000B4758(u8 c);
 
@@ -7815,7 +7861,64 @@ u8 func_000B4758(u8 c) {
     return c;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B4788);
+s16 func_000B4788(u8 *src, s16 n, u8 *dst, s16 max, s16 mode) {
+    s16 i;
+    s16 j;
+    u16 t;
+    u8 c;
+    u8 d;
+
+    D_00122258.unkA92C = 0;
+    j = 0;
+    for (i = 0; i <= n && j < max; i++) {
+        c = src[i];
+        if (c == 0) {
+            dst[j] = c;
+            break;
+        }
+        t = c << 8;
+        if (func_000CEB68(t)) {
+            i++;
+            c = src[i];
+            t = t + c;
+            t = func_000CED08(t);
+            t = func_000CAE24(t);
+            if ((s16)t == -1) {
+                if (mode == 0) {
+                    return -1;
+                }
+                if (mode == 1) {
+                    break;
+                }
+                if (j > n - 2) {
+                    break;
+                }
+                dst[j] = src[i - 1];
+                j++;
+                dst[j] = src[i];
+                j++;
+                continue;
+            }
+            c = t;
+            d = (t & 0xFF00) >> 8;
+            if (d != 0x20) {
+                dst[j] = c;
+                j++;
+                c = d;
+            }
+        }
+        D_00122258.unkA92C++;
+        if (c < 0x20) {
+            if (mode == 0) {
+                return -1;
+            }
+            break;
+        }
+        dst[j] = c;
+        j++;
+    }
+    return j;
+}
 
 void func_000B49E8(void *);
 s32 func_000B4C2C(void *);
@@ -7972,7 +8075,46 @@ s32 func_000B5228(void) {
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B5228);
 #endif
 
+#if FW_VERSION < 200
+s32 func_000B52AC(void) {
+    s16 i;
+    u8 a[4];
+    u8 b[2];
+
+    for (i = 3; i >= 0; i--) {
+        a[i] = D_00122258.unk4106[i] & D_00122258.unk410C_arr[i];
+    }
+    for (i = 1; i >= 0; i--) {
+        b[i] = D_00122258.pad410A[i] & D_00122258.unk4110_arr[i];
+    }
+    if (a[2] != 0 || a[3] != 0) {
+        if (((a[3] & 0x60) && (b[0] + b[1]) != 0) || ((a[3] & 0x9F) + a[2]) != 0) {
+            if ((a[3] & 2) && (D_00122258.pad410A[0] & 0xF)) {
+                if (b[0] & 0xF) {
+                    return 1;
+                }
+                return 0;
+            }
+            if (D_00122258.unk40F0 == 0 && (D_00122258.unk410C_nv & 1) && a[2] == 0) {
+                return 0;
+            }
+            if (a[2] & 1) {
+                if ((!(D_00122258.unk410D_nv & 0x10) && (D_00122258.unk40EE & D_00122258.unk410D_nv)) || (a[2] & 0xFE) || a[3]) {
+                    return 1;
+                }
+                return 0;
+            }
+            if (D_00122258.unk40F6 != 0 && (D_00122258.unk4106[0] & 2) != (D_00122258.unk410C_nv & 2)) {
+                return 0;
+            }
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B52AC);
+#endif
 
 #if FW_VERSION < 200
 void func_000B5440(void) {
@@ -8208,9 +8350,61 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B5B0C);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B5B2C);
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B66C8);
+#if FW_VERSION < 200
+s16 func_000B66C8(s16 mode, u8 *str, s16 no) {
+    s16 ret;
+    s16 r;
+    u8 attr[16];
+    s16 i;
+    s16 first;
+    s16 last;
 
+    ret = -1;
+    if (no != -1) {
+        first = no;
+        last = no;
+    } else {
+        first = 0;
+        last = D_00122258.unk42BC - 1;
+    }
+    func_000B3D68(attr, 4);
+    for (i = first; i <= last; i++) {
+        r = func_000D05D8(mode, str, &D_00122258.dicts[i], 0);
+        if (ret == -1 || r != -1) {
+            if (r != -1) {
+                func_000B7A34(D_00122258.unk410C_arr, attr);
+                if (ret != 1) {
+                    ret = r;
+                }
+            }
+            if (no == -1 && mode != 2 && r != -1) {
+                D_00122258.unk42BE = i;
+                break;
+            }
+        }
+    }
+    func_000B3D88(4, attr, D_00122258.unk410C_arr);
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B66C8);
+#endif
+
+#if FW_VERSION < 200
+void func_000B6840(void) {
+    s32 i;
+    for (i = 0; i < D_00122258.unk42BC; i++) {
+        if (D_00122258.dicts[i].fd != -1 && D_00122258.dicts[i].fd != -2) {
+            if (D_00122258.dicts[i].closeFn != 0) {
+                D_00122258.dicts[i].closeFn(D_00122258.dicts[i].fd);
+            }
+            D_00122258.dicts[i].fd = -1;
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B6840);
+#endif
 
 #if FW_VERSION < 200
 s16 func_000B68EC(s32 unused, u8 *src, s16 len, s16 max, u8 *code, u8 *dst) {
@@ -8565,7 +8759,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B77A4);
 
 #if FW_VERSION < 200
 extern u8 D_0012C264[];
-s32 func_000B78AC(s32);
 s32 func_000B781C(u16 a0) {
     s16 len = D_00122258.unk14->unk30 + 0x11;
     s32 off = D_00122258.unkCC[D_00122258.unkFE].offset + D_00122258.unkCC[D_00122258.unkFE].size;
@@ -8580,7 +8773,50 @@ s32 func_000B781C(u16 a0) {
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B781C);
 #endif
 
+#if FW_VERSION < 200
+s32 func_000B78AC(u8 *p) {
+    s16 i;
+    s16 j;
+
+    j = 0;
+    i = 0;
+    if (D_00122258.unkFC == 1) {
+        while (1) {
+            D_00122258.padE8[i] = p[j];
+            if (i >= 17) {
+                D_00122258.padE8[0] = 0;
+                goto fail;
+            }
+            if ((D_00122258.padE8[i] & 0xE0) == 0) {
+                D_00122258.padE8[i] = D_00122258.unk14->endChar;
+                j--;
+                break;
+            }
+            i++;
+            j++;
+        }
+        i++;
+        j++;
+    }
+    D_00122258.padE8[i] = 0;
+    D_00122258.unkE0 = (p[j] & 0xF) + 1;
+    j++;
+    if (p[j - 1] & 0x10) {
+        D_00122258.unkE0 += p[j] << 4;
+        j++;
+    }
+    if (D_00122258.unkE0 > 0x800) {
+        goto fail;
+    }
+    D_00122258.unkE4 = p + j;
+    return 0;
+fail:
+    D_00122258.unkE0 = 0;
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B78AC);
+#endif
 
 #if FW_VERSION < 200
 void func_000B79C0(void) {
@@ -9016,7 +9252,6 @@ s32 func_000B8DF0(void);
 s32 func_000B8D30(void);
 s32 func_000B8D8C(void);
 void func_000B8808(void);
-void func_000B85F8(void);
 s32 func_000B84E8(void) {
     if (D_00122258.unk15D4 == 1) {
         return 1;
@@ -9053,7 +9288,28 @@ s32 func_000B84E8(void) {
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B84E8);
 #endif
 
+#if FW_VERSION < 200
+void func_000B85F8(void) {
+    s16 c;
+    s16 i;
+
+    if (D_00122258.unk18 != 0) {
+        func_000B3D88(0xB0, D_00122258.unk18, D_00122258.unk1C);
+    }
+    D_00122258.unk4110_arr[3] = 0;
+    for (c = 0xB1; c < 0xDD; c++) {
+        D_00122258.unk4110_arr[2] = c;
+        if (func_000D0590(2, (s32)&D_00122258.unk4110_arr[2]) == 1) {
+            func_000B7A34(D_00122258.unk410C_arr, &D_00122258.unk1C[(c - 0xB1) * 4]);
+        }
+        for (i = 0; i < D_00122258.unk42BC; i++) {
+            func_000B7A34(&D_00122258.dicts[i].attrs[(c - 0xB1) * 4], &D_00122258.unk1C[(c - 0xB1) * 4]);
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B85F8);
+#endif
 
 #if FW_VERSION < 200
 s32 func_000B8720(void) {
@@ -9307,12 +9563,59 @@ s32 func_000B8DF0(void) {
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B8DF0);
 #endif
 
+#if FW_VERSION < 200
+s16 func_000B8E3C(void) {
+    s16 ret = -1;
+    s16 i;
+    s16 off;
+    s16 no;
+
+    if (D_00122258.unk3F76 & 0x4000) {
+        if ((s16)(D_00122258.unk3F78 & 0x8000)) {
+            D_00122258.userDict.targetIdx = D_00122258.unk3F76 & 0x1FF;
+            if (func_000D0590(4, (s32)D_00122258.unk417E_buf) == -1) {
+                goto end;
+            }
+        } else if (D_00122258.unk3F78 & 0x4000) {
+            no = D_00122258.unk3F78 & 0xFF;
+            D_00122258.dicts[no].targetIdx = D_00122258.unk3F76 & 0x1FF;
+            if (func_000B66C8(4, D_00122258.unk417E_buf, no) == -1) {
+                goto end;
+            }
+        } else {
+            D_00122258.unk4134 = D_00122258.unk3F76 & 0x1FF;
+            if (func_000B950C(4, D_00122258.unk417E_buf) == -1) {
+                goto end;
+            }
+        }
+        D_00122258.unk410C_nv &= ~0x10;
+        func_000B3C80(D_00122258.unk418F_buf, D_00122258.unk4138_arr);
+    } else {
+        D_00122258.unk4176 = D_00122258.unk3F76 & 0x1FF;
+        D_00122258.unk4132 = 0;
+        if (func_000B7380(2, D_00122258.unk417E_buf) != 1) {
+            goto end;
+        }
+        off = 0;
+        for (i = 0; i <= (s16)D_00122258.unk4176 && off < D_00122258.unkE0; i++) {
+            func_000B760C();
+            off += func_000B6CEC(D_00122258.unk417E_buf, D_00122258.unkE4 + off);
+        }
+    }
+    if (func_000B974C() != 0) {
+        goto end;
+    }
+    ret = 0;
+end:
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B8E3C);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B8FD0);
 
 #if FW_VERSION < 200
-s32 func_000B974C(void);
 s32 func_000B94C0(s32);
 s32 func_000B925C(void) {
     D_00122258.pad410A[2] = 0x10;
@@ -9331,10 +9634,84 @@ s32 func_000B925C(void) {
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B925C);
 #endif
 
+#if FW_VERSION < 200
+s32 func_000B92C8(s16 kind) {
+    s16 r;
+    s32 t;
+    u8 b1;
+    u8 b2;
+    u8 attr[4];
+
+    if ((kind == 2 && (D_00122258.unk3F76 & 0x1000)) || (kind == 3 && (D_00122258.unk3F76 & 0x2000))) {
+        return 0;
+    }
+    D_00122258.unk4176 = D_00122258.unk3F76 & 0x1FF;
+    D_00122258.unkDE_nv = 0;
+    D_00122258.unkDC_nv = 0;
+    func_000B3C80(&D_00122258.unk4110_arr[2], D_00122258.unk417E_buf);
+    D_00122258.unk15D6 = 1;
+    func_000B3D68(attr, 4);
+    D_00122258.unk40FA_nv = 3;
+    t = func_000B950C(2, &D_00122258.unk4110_arr[2]);
+    if (t == 1) {
+        func_000B3D88(4, D_00122258.unk410C_arr, attr);
+    }
+    D_00122258.unk40FA_nv = 2;
+    r = func_000B6F7C();
+    if (r == 1) {
+        func_000B7A34(D_00122258.unk410C_arr, attr);
+    }
+    if (t == 1) {
+        r = 1;
+    }
+    D_00122258.unk40FA_nv = 6;
+    D_00122258.unk42BE = D_00122258.unk42C0;
+    D_00122258.dicts[D_00122258.unk42BE].targetIdx = D_00122258.unk4176;
+    t = func_000B6F7C();
+    if (t == 1) {
+        func_000B7A34(D_00122258.unk410C_arr, attr);
+        r = 1;
+    }
+    b1 = attr[1];
+    b2 = attr[2];
+    D_00122258.unk15D6 = 0;
+    if (r != 1) {
+        return -1;
+    }
+    switch (kind) {
+        case 0:
+            if (b2 & 8) {
+                return 0;
+            }
+            break;
+        case 1:
+            if ((b2 & 1) && (b1 & 8)) {
+                return 0;
+            }
+            break;
+        case 2:
+            if (b2 & 0x10) {
+                return 0;
+            }
+            break;
+        case 3:
+            if (b2 & 4) {
+                return 0;
+            }
+            break;
+        case 4:
+            if ((b2 & 1) && (b1 & 4)) {
+                return 0;
+            }
+            break;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B92C8);
+#endif
 
 #if FW_VERSION < 200
-void func_000B9E80(void *, s16);
 s32 func_000B94C0(s32 a0) {
     if ((a0 & 1) != 0) {
         u16 n = D_00122258.unk3F7C;
@@ -9634,7 +10011,45 @@ done:
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B9DCC);
 #endif
 
+#if FW_VERSION < 200
+s32 func_000B9E80(u8 *str, s16 attr) {
+    s16 i;
+    s16 start;
+    u16 len;
+
+    if (D_00122258.unk42B0 == 0) {
+        D_00122258.unk42B6 = 0;
+        D_00122258.unk42BA = 0;
+        D_00122258.unk42B8 = 0;
+        return -1;
+    }
+    len = func_000B3C58(str);
+    if (len < 2) {
+        return 0;
+    }
+    func_000B9DCC(0, str);
+again:
+    if (D_00122258.unk42B6 != 0) {
+        D_00122258.unk42B6++;
+    }
+    i = D_00122258.unk42B6;
+    start = i;
+    if (i + len + 3 > D_00122258.unk42B4) {
+        D_00122258.unk42BA = i - 1;
+        D_00122258.unk42B6 = 0;
+        goto again;
+    }
+    func_000B3D88(len, str, D_00122258.unk42B0 + i);
+    i += len;
+    D_00122258.unk42B0[i++] = attr;
+    D_00122258.unk42B0[i] = i - start + 1;
+    D_00122258.unk42B6 = i;
+    func_000BA1DC();
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B9E80);
+#endif
 
 #if FW_VERSION < 200
 s32 func_000BA130(u8 *, u8 *);
@@ -9856,7 +10271,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BA690);
 #endif
 
 #if FW_VERSION < 200
-s32 func_000BAC94(void);
 s32 func_000BA7B8(s16 a0) {
     s32 ret = -1;
     if (a0 == 1) {
@@ -9881,9 +10295,97 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BA7B8);
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BA88C);
 
-INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BAC94);
+#if FW_VERSION < 200
+s16 func_000BAC94(void) {
+    s16 i;
+    u8 a[6];
 
+    for (i = 0; i < 4; i++) {
+        a[i] = D_00122258.unk4106[i] & D_00122258.unk410C_arr[i];
+    }
+    for (i = 0; i < 2; i++) {
+        a[4 + i] = D_00122258.pad410A[i] & D_00122258.unk4110_arr[i];
+    }
+    if (a[2] != 0 || a[3] != 0) {
+        if (((a[3] & 0x60) && (a[4] + a[5]) != 0) || ((a[3] & 0x9F) + a[2]) != 0) {
+            if ((a[3] & 2) && (D_00122258.pad410A[0] & 0xF)) {
+                if (a[4] & 0xF) {
+                    return 1;
+                }
+                return -1;
+            }
+            if (D_00122258.unk40F0 == 0 && (D_00122258.unk410C_nv & 1) && a[2] == 0) {
+                return -1;
+            }
+            if (a[2] & 1) {
+                if ((!(D_00122258.unk410D_nv & 0x10) && (D_00122258.unk410D_nv & D_00122258.unk40EE)) || (a[2] & 0xFE) || a[3]) {
+                    return 1;
+                }
+                return -1;
+            }
+            if (D_00122258.unk40F6 != 0 && (D_00122258.unk4106[0] & 2) != (D_00122258.unk410C_nv & 2)) {
+                return -1;
+            }
+            return 1;
+        }
+    }
+    return -1;
+}
+#else
+INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BAC94);
+#endif
+
+#if FW_VERSION < 200
+s32 func_000BAE30(void) {
+    s16 r;
+    s16 t;
+
+    D_00122258.unk417A = 0;
+    D_00122258.unk4132 = 0;
+    t = func_000BB26C(0x80);
+    if (t == 1) {
+        switch (D_00122258.unk40FA_nv) {
+            case 1:
+                if (func_000BB26C(0x100) == 1) {
+                    func_000B3E04(D_000DB3C4, D_00122258.unk40FE);
+                } else {
+                    func_000B3E04(D_000DB3B8[0], D_00122258.unk40FE);
+                }
+                r = 1;
+                break;
+            case 2:
+                if (D_00122258.unk4176 != 0) {
+                    r = -1;
+                    break;
+                }
+                D_00122258.unk417A = D_00122258.unk40F4 - D_00122258.unk40F2 + 1;
+                func_000B4038(1, D_00122258.unk40F2, D_00122258.unk417A, D_00122258.unk4138_arr, &D_00122258.unk417C_nv);
+                D_00122258.unk4138_arr[D_00122258.unk417C_nv] = 0;
+                func_000B3D68(D_00122258.unk4110_arr, 2);
+                if (func_000BB26C(0x100) == 1) {
+                    func_000B3E04(D_000DB3C4, D_00122258.unk410C_arr);
+                } else {
+                    func_000B3E04(D_000DB3B8[0], D_00122258.unk410C_arr);
+                }
+                r = func_000BAC94();
+                break;
+            case 3:
+                r = -1;
+                break;
+            default:
+                r = -1;
+                break;
+        }
+        return r;
+    }
+    if (t == -1) {
+        return 0;
+    }
+    return -1;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BAE30);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern const u8 D_000DB3B8[][4];
@@ -9899,7 +10401,29 @@ void func_000BAF84(s16 idx) {
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BAF84);
 #endif
 
+#if FW_VERSION < 200
+s32 func_000BB004(void) {
+    s16 pos;
+
+    if (D_00122258.unk114A == 0 && D_00122258.best[D_00122258.unk10E8].unk08 != 0x10) {
+        if ((D_00122258.unk114C = func_000BB0EC()) > 0) {
+            pos = D_000F6250[D_00122258.unk114C - 1];
+            if (pos < D_00122258.unk1146 &&
+                (D_00122258.unk10E8 == 1 || D_00122258.best[1].unk02 < (u8)(D_00122258.best[D_00122258.unk10E8].unk02 + pos))) {
+                D_00122258.unk1144 = pos;
+                D_00122258.unk10F2 = 0;
+                D_00122258.unk114A++;
+                return 1;
+            }
+        } else {
+            D_00122258.unk114C = 0;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BB004);
+#endif
 
 #if FW_VERSION < 200
 s16 func_000BB19C(void);
@@ -9958,7 +10482,7 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BB19C);
 #endif
 
 #if FW_VERSION < 200
-s32 func_000BB26C(s32 a0_i) {
+s16 func_000BB26C(s32 a0_i) {
     s16 a0 = (s16)a0_i;
     s16 res = 0;
     s16 i;
@@ -10026,7 +10550,40 @@ void func_000BB434(s32 arg0) {
 #endif
 }
 
+#if FW_VERSION < 200
+s16 func_000BB450(void) {
+    s16 i;
+    s16 worst;
+    s16 ret;
+    u8 score;
+
+    worst = i = ret = D_00122258.unk1156;
+    score = D_00122258.index[i].unk02;
+    while (1) {
+        if (i >= D_00122258.unk1158) {
+            if (worst == D_00122258.unk10EA) {
+                worst++;
+            }
+            func_000B3D68((u8 *)&D_00122258.index[worst], sizeof(struct ImeIndexEntry));
+            ret = worst;
+            break;
+        }
+        if (D_00122258.index[i].unk00 == 0) {
+            func_000B3D68((u8 *)&D_00122258.index[i], sizeof(struct ImeIndexEntry));
+            ret = i;
+            break;
+        }
+        if (D_00122258.index[i].unk02 < score && i != D_00122258.unk10EA) {
+            worst = i;
+            score = D_00122258.index[i].unk02;
+        }
+        i++;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BB450);
+#endif
 
 #if FW_VERSION < 200
 s32 func_000BB5EC(s16);
@@ -10120,7 +10677,64 @@ s32 func_000BB6D4(u8 *arg0, u8 *arg1) {
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BB6D4);
 #endif
 
+#if FW_VERSION < 200
+s16 func_000BB734(s16 mode) {
+    u8 buf[0x40];
+    s16 pos;
+    s16 lo;
+    s16 hi;
+    s16 mid;
+    s32 r;
+    s16 found;
+    s16 size;
+    u8 *p;
+
+    p = 0;
+    func_000B3D88(D_00122258.unk40F4 - D_00122258.unk40F2 + 1, D_00122258.unk3D54 + D_00122258.unk40F2, buf);
+    buf[D_00122258.unk40F4 - D_00122258.unk40F2 + 1] = 0;
+    size = 4;
+    if (mode == 1) {
+        size += 2;
+    }
+    mid = 0;
+    lo = D_000F62C4[mode];
+    hi = D_000F62C4[mode + 1] - 1;
+    found = -1;
+    while (lo <= hi) {
+        mid = (lo + hi) >> 1;
+        p = D_000F7A58 + D_000DE3C4[mid];
+        r = func_000BB668(buf, p, &pos);
+        if (r < 0) {
+            hi = mid - 1;
+        } else if (r > 0) {
+            lo = mid + 1;
+        } else {
+            found = 1;
+            break;
+        }
+    }
+    if (found == -1) {
+        D_00122258.unk116C = -1;
+        if (lo < 0x19A && func_000BB6D4(buf, &D_000F7A58[D_000DE3C4[lo]]) == 0) {
+            found = 0;
+        }
+    } else {
+        found = p[pos] & 0xF;
+        func_000B3D88(size * found, p + pos + 1, D_00122258.unk116E);
+        if (mid != hi) {
+            D_00122258.unk116C = -1;
+            if (func_000BB6D4(buf, &D_000F7A58[D_000DE3C4[mid + 1]]) == 0) {
+                D_00122258.unk116C = 0;
+            }
+        } else {
+            D_00122258.unk116C = -1;
+        }
+    }
+    return found;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BB734);
+#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BB94C);
 
@@ -10305,7 +10919,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000BCFA0);
 s32 func_000BDE3C(s16, u8 *, s16);
 s32 func_000BA88C(s16, s16, s16);
 void func_000BDFB8(void);
-s32 func_000BAC94(void);
 s32 func_000BD238(s16 a0) {
     if (func_000BDE3C(1, (u8 *)&D_00122258.slots368[D_00122258.unk10EA], a0) == 0) {
         return 0;
@@ -11090,8 +11703,8 @@ void func_000C1268(s16 a0) {
     *(s16 *)(D_00122258.pad1164 + 0) = 0;
     D_00122258.unk1162 = -2;
     *(s16 *)D_00122258.pad4136 = -2;
-    D_00122258.unk6D3A = -2;
-    D_00122258.unk6D3C = 0;
+    D_00122258.userDict.unk1E = -2;
+    D_00122258.userDict.targetIdx = 0;
     for (i = 0; i < D_00122258.unk42BC; i++) {
         u8 *p = (u8 *)&D_00122258 + i * 0x78;
         *(s16 *)(p + 0x42E2) = 0;
@@ -11796,9 +12409,9 @@ void func_000C2C38(void) {
     D_00122258.unk3D4A = (u8)D_00122258.unk24D8;
     func_000B3C80(D_00122258.unk249A, D_00122258.unk155A_arr);
     func_000B3D88(4, &D_00122258.unk119C[8], D_00122258.unk3D46);
-    func_000B3D88(4, &D_00122258.unk119C[14], &D_00122258.pad6D3E[0x56]);
+    func_000B3D88(4, &D_00122258.unk119C[14], &D_00122258.unk6D94[0]);
     if (D_00122258.unk119C[14] & 8) {
-        D_00122258.pad6D3E[0x59] = D_00122258.unk119C[13];
+        D_00122258.unk6D94[3] = D_00122258.unk119C[13];
     }
     D_00122258.unk3D4B = D_00122258.unk119C[2] - D_00122258.unk119C[6];
     if (D_00122258.unk3D4B != 0) {
@@ -12072,7 +12685,34 @@ void func_000C52DC(const u8 *a0) {
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C52DC);
 #endif
 
+#if FW_VERSION < 200
+s16 func_000C540C(s16 arg0, s16 left, s16 right) {
+    s16 ret = 0;
+
+    if (arg0 != 0) {
+        if (func_000C5588(left) != 0 && func_000C5588(right) != 0) {
+            ret = 1;
+        } else if (left == right && func_000C5588(right) == 0) {
+            ret = 1;
+        } else if ((right == 0x16 || right == 0x19) && left != 5) {
+            ret = 1;
+        } else if (right == 0x17 && (left != 0xA && left != 0xE)) {
+            ret = 1;
+        } else if (right < 2) {
+            ret = 1;
+        } else if ((right == 0x18 || right == 0x19) && func_000C5588(left) == 0 && left < 0x18) {
+            ret = 1;
+        } else if (left == 0x12 || left == 0x14) {
+            ret = 1;
+        }
+    } else if (right == 8 || right == 0x11 || right == 0x13 || right == 0 || right == 1 || right >= 0x19) {
+        ret = 1;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C540C);
+#endif
 
 #if FW_VERSION < 200
 s32 func_000C5588(s16 a0) {
@@ -12525,10 +13165,10 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C61B4);
 #endif
 
 void func_000C622C(void) {
-    D_00122258.unk417E = 0;
-    D_00122258.unk3E88 = 0;
-    D_00122258.unk3E86 = 0;
+    D_00122258.unk3E88_nv = 0;
+    D_00122258.unk3E86_nv = 0;
     D_00122258.unk3F76 = 0;
+    D_00122258.unk417E_buf[0] = 0;
     func_000C62A8();
 }
 
@@ -12803,7 +13443,42 @@ void func_000C6854(void) {
 
 }
 
+#if FW_VERSION < 200
+void func_000C685C(void) {
+    s16 state = D_00122258.unk41F4;
+
+    D_00122258.unk41F4 = 0;
+    if (state != 5) {
+        if (D_00122258.unk41E4 <= 0) {
+            func_000C6AF0();
+            return;
+        }
+        if (state != 2) {
+            if (state != 5) {
+                if (state == 4) {
+                    func_000CD78C();
+                    D_00122258.unk1A84 |= 0x100;
+                }
+                func_000C6AF0();
+                return;
+            }
+        }
+    }
+    if (D_00122258.unk18DC != 1) {
+        D_00122258.unk18EE = 1;
+        func_000D1EA4();
+        D_00122258.unk1A84 |= 0x100;
+        func_000C6AF0();
+    } else {
+        D_00122258.unk1ABC->unk2 = D_00122258.unk18D0;
+        func_000C6D70();
+        func_000C69CC();
+        D_00122258.unk1A84 |= 0x100;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C685C);
+#endif
 
 void func_000AA284(void) {
     D_00122258.unk18D0 = D_00122258.unk1ABC->unk2;
@@ -12903,7 +13578,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C6AF0);
 #endif
 
 #if FW_VERSION < 200
-void func_000C6AF0(void);
 void func_000C6B30(void) {
     s16 key = D_00122258.unk18D0;
     if (key == 0x111 || key == 0x118) {
@@ -12958,7 +13632,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C6BE8);
 #endif
 
 #if FW_VERSION < 200
-void func_000C6AF0(void);
 void func_000C6C94(void) {
     s16 i = 0;
     s16 cnt = 0;
@@ -12978,7 +13651,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C6C94);
 #endif
 
 #if FW_VERSION < 200
-void func_000C6AF0(void);
 void func_000C6D34(void) {
     D_00122258.unk1AB0 = D_00122258.unk165B;
     D_00122258.unk1AB8 = D_00122258.unk168E;
@@ -13499,7 +14171,38 @@ end:
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C7DF8);
 #endif
 
+#if FW_VERSION < 200
+void func_000C7E7C(void) {
+    s16 i;
+    s16 pos;
+
+    if (D_00122258.unk41F1 != 0) {
+        return;
+    }
+    if (D_00122258.unk18EA != 0) {
+        D_00122258.unk24DA = D_00122258.unk24DC = D_00122258.unk23C4[D_00122258.unk18C0];
+        D_00122258.unk18EA = 0;
+        func_000C264C(0);
+        i = D_00122258.unk18C0;
+        if (i < 0xB) {
+            func_000B3E04(&D_00122258.unk162E[i * 4], D_00122258.unk3D4E);
+        }
+        func_000C264C(1);
+    }
+again:
+        D_00122258.unk24DE = pos = D_00122258.unk3F86;
+        D_00122258.unk3D52 = 0;
+        D_00122258.unk18FE = func_000C27F0();
+        if (D_00122258.unk18FE & 2) {
+            func_000CB09C();
+        }
+    if (pos < D_00122258.unk3F86) {
+        goto again;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C7E7C);
+#endif
 
 #if FW_VERSION < 200
 void func_000C7F60(s16 a0) {
@@ -13645,7 +14348,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000C8218);
 #endif
 
 #if FW_VERSION < 200
-s32 func_000D213C(s32, s16, u16);
 s32 func_000CBF8C(void);
 void func_000CB504(s16);
 void func_000C8378(s32 a0) {
