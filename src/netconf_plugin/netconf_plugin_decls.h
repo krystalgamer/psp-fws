@@ -1777,7 +1777,11 @@ s32 func_00000D08(s32 arg0);
 #if FW_VERSION <= 152
 s32 func_00000D18(void);
 #endif
+#if FW_VERSION == 103
+s32 func_00000D34(void);
+#else
 void func_00000D34(void);
+#endif
 s32 func_00000D50(s32 *out);
 s32 func_00000D84(void);
 s32 func_00000DE0(s32 arg0);
@@ -2115,7 +2119,7 @@ M2C_UNK func_000056A8(M2C_UNK);
 #if FW_VERSION < 150
 void func_00005798(void);
 #else
-s32 func_00005798(void);
+void func_00005798(void);
 #endif
 s32 func_000059FC(s32);
 void func_00005A14(void);
@@ -2485,7 +2489,7 @@ s32 func_00009D48(paf::PhWidget *w, s32 index, s32 a);
 #endif
 s32 func_00009D74(void);
 s32 func_00009D84(void);
-void func_00009E30(s32 w, s32 index, s32 a);
+s32 func_00009E30(s32 w, s32 index, s32 a);
 s32 func_00009E7C(void);
 s32 func_00009FC8(s32 arg0);
 void func_00009FE0(s32 back);

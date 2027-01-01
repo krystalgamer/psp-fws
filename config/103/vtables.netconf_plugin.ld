@@ -20,7 +20,6 @@ func_00006928 = _Z13func_00006928PN3paf8PhWidgetE;
 func_00008200 = _Z13func_00008200P8NcWidget;
 func_00004504 = _Z13func_00004504PN3paf8PhWidgetEPNS_7PhEventEPv;
 func_000046EC = _Z13func_000046ECPN3paf8PhWidgetE;
-func_00004F80 = _Z13func_00004F80i;
 func_000062DC = _Z13func_000062DCi;
 func_00009A40 = _Z13func_00009A40P11NetconfPage;
 func_00009BC4 = _Z13func_00009BC4i;

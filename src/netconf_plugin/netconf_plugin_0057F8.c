@@ -350,7 +350,7 @@ void func_000097B8(NetconfPage *page)
 #endif
 
 #if FW_VERSION == 102
-extern "C" void func_0000621C(void);
+extern "C" void func_0000621C(s32 back);
 
 extern "C" void func_00008EDC(s32 back);
 
@@ -365,7 +365,7 @@ void func_000097B8(NetconfPage *page)
         VWStrLocal msg;
 
         msg.str.Assign(title);
-        sceVshCommonGui_1A6F3382(root, &msg.str, 0, func_0000621C, 4, 1, 0);
+        sceVshCommonGui_1A6F3382(root, &msg.str, 0, (void (*)(void)) func_0000621C, 4, 1, 0);
     }
     func_0000D284(D_000121E8);
     func_00002C90(3);
@@ -422,7 +422,26 @@ void func_000062DC(s32 back)
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/netconf_plugin_0057F8", func_0000621C);
+extern const char D_00012230[]; /* "snd_cancel" */
+
+extern "C" void func_0000621C(s32 back)
+{
+    if (back == 0) {
+        func_0000D284(D_0001216C);
+        func_00005C24(0);
+        func_00002C90(0);
+        func_00005BBC();
+        func_00001C4C(1);
+        func_0000D92C(NETCONF_FADE_MS);
+    } else {
+        if (back == 1) {
+            func_0000D284(D_0001216C);
+        } else {
+            func_0000D284(D_00012230);
+        }
+        func_0000DDA8(vec4(0.0f, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
+    }
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)

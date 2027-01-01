@@ -858,7 +858,33 @@ void func_0000C6C0(s32 job, s32 a, s32 b, s32 err)
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/netconf_plugin_00C114", func_0000C6C0);
+extern s32 D_0001390C;
+extern "C" void func_0000D348(void);
+
+void func_0000C6C0(s32 job, s32 a, s32 b, s32 err)
+{
+    func_0000EB9C(D_00012BD8);
+    D_00012BD8 = -1;
+    func_0000EB2C(D_0001390C);
+    D_0001390C = -1;
+    func_0000EA18();
+    vsh::BusyIcon_Dec();
+    func_000004B4();
+    if (D_000131B4 == 1) {
+        if (err == 0) {
+            func_0000B2CC(1);
+        } else if (err == 2) {
+            func_0000B2CC(2);
+        }
+        func_0000CC04();
+        func_0000BC0C(func_0000D348);
+        func_0000DBB0(D_0001F484, NETCONF_FADE_MS);
+    } else {
+        func_0000CC04();
+        func_0000DBB0(D_0001F438, NETCONF_FADE_MS);
+    }
+    D_000131B4 = 0;
+}
 #endif
 
 #if FW_VERSION < 201

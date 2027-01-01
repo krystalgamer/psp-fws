@@ -298,7 +298,33 @@ s32 func_0000A7DC(paf::PhWidget *w, s32 a)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00A118", func_0000A7DC);
+#if FW_VERSION >= 152
+#define NC_MASK_TEXT D_00013120_v152
+extern const u16 D_00013120_v152[]; /* "********" */
+#else
+#define NC_MASK_TEXT D_000131C0_v150
+extern const u16 D_000131C0_v150[]; /* "********" */
+#endif
+
+s32 func_0000A7DC(paf::PhWidget *w, s32 a)
+{
+    u32 info[0x20];
+    s32 r;
+
+    r = func_00000F18(2, info);
+    if (r == 0) {
+        if (info[0] - 1 < 2) {
+            VWStrLocal s;
+            s.str.Assign(NC_MASK_TEXT);
+            r = w->vfuncB0(&s.str, a);
+        } else {
+            VWStrLocal s;
+            s.str.Assign(NULL);
+            r = w->vfuncB0(&s.str, a);
+        }
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 201

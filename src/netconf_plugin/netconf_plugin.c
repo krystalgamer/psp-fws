@@ -3805,7 +3805,92 @@ s32 func_00000540(void) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000540);
+extern NetconfPluginIface *D_00013E94;
+
+s32 func_00000540(void) {
+    s32 ret = 0;
+
+    if (func_0000015C() != 0) {
+        switch (func_0000D2BC()) {
+        case 0:
+        case 1:
+            if (func_00001C24() != 0) {
+                ret = (s32) 0x80110402;
+            }
+            if (ret == 0) {
+                if (func_00000D18() != 0) {
+                    ret = (s32) 0x80110400;
+                }
+            }
+            break;
+        case 2:
+            if (func_0000354C() != 0) {
+                ret = (s32) 0x80110403;
+                goto end;
+            }
+            {
+                NetconfName8 name;
+
+                if (func_00000254(&name) == 0) {
+                    ret = (s32) 0x80110401;
+                    goto end;
+                }
+            }
+            break;
+        default:
+            break;
+        }
+    } else {
+        paf::View *v = paf::View::Find(D_0001CCC8);
+        if (v != 0) {
+            NetconfPluginIface *iface = (NetconfPluginIface *) v->GetInterface(1);
+            if (iface != 0) {
+                if (iface->unk84() != 0) {
+                    ret = (s32) 0x80110480;
+                } else if (iface->unk94() != 0) {
+                    ret = (s32) 0x80110402;
+                }
+            }
+        } else {
+            ret = (s32) 0x80110400;
+        }
+        switch (func_0000D2BC()) {
+        case 3: {
+                paf::View *tv = paf::View::Find("topmenu_plugin");
+                if (tv != 0) {
+                    D_00013E94 = (NetconfPluginIface *) tv->GetInterface(1);
+                    if (D_00013E94 != 0) {
+                        D_00013E94->unk1C(0xd);
+                    }
+                } else {
+                    ret = (s32) 0x80110400;
+                }
+            }
+        case 0:
+        case 1:
+        case 2:
+            if (ret == 0) {
+                if (func_00000D18() != 0) {
+                    ret = (s32) 0x80110400;
+                }
+                if (ret == 0) {
+                    if (func_00001C24() != 0) {
+                        ret = (s32) 0x80110402;
+                    }
+                }
+            }
+            break;
+        default:
+            break;
+        }
+    }
+    if (ret == 0) {
+        func_00002BD0();
+        func_00001EB8();
+    }
+end:
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -4168,7 +4253,50 @@ void func_0000090C(paf::View *view)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_0000090C);
+#if FW_VERSION >= 152
+extern const paf::EventFunctionEntry D_000135D8;
+extern u8 D_00013CF0[];
+#define NC_EVENT_FUNCS D_000135D8
+#define NC_INTERFACE   D_00013CF0
+#else
+extern const paf::EventFunctionEntry D_00013678;
+extern u8 D_00013D90[];
+#define NC_EVENT_FUNCS D_00013678
+#define NC_INTERFACE   D_00013D90
+#endif
+
+void func_0000090C(paf::View *view)
+{
+    paf::View *sys = paf::View::Find(D_0001CCC8);
+
+    if (sys != 0) {
+        NetconfPluginIface *iface = (NetconfPluginIface *) sys->GetInterface(1);
+
+        if (iface != 0) {
+            iface->unk1C(view);
+            iface->unk20(view);
+        }
+    }
+    view->SetEventHandler(&NC_EVENT_FUNCS);
+    view->SetInterface(1, NC_INTERFACE);
+    D_000203E4 = (s32) view;
+    s32 param;
+    {
+        paf::View::Argument arg = view->GetArg("common_dialog_param");
+        param = arg;
+        Str_000032BC &s = *(Str_000032BC *) arg.str;
+        s.~Str_000032BC();
+    }
+    D_00012C18 = (SceUtilityNetconfParams *) param;
+    {
+        paf::View::Argument arg = view->GetArg("result");
+        D_00020404 = (NetconfCallback) (int) arg;
+        Str_000032BC &s = *(Str_000032BC *) arg.str;
+        s.~Str_000032BC();
+    }
+    D_00012C14 = 1;
+    func_00001C4C(0);
+}
 
 void func_00000A10(void)
 {
@@ -4691,7 +4819,10 @@ void func_00000D34(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00000D34);
+extern "C" s32 func_00000D34(void)
+{
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
@@ -5712,7 +5843,28 @@ s32 func_000019B0(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_000019B0(void)
+{
+    char addr[0x80];
+
+    func_00000F18(5, addr);
+    if (func_00001878(5) == 0 || sce_paf_private_strncmp(addr, D_00010C90, 0x10) == 0) {
+        return 0;
+    }
+    func_00000F18(6, addr);
+    if (func_00001878(6) == 0 || sce_paf_private_strncmp(addr, D_00010C90, 0x10) == 0) {
+        return 0;
+    }
+    func_00000F18(7, addr);
+    if (func_00001878(7) == 0 || sce_paf_private_strncmp(addr, D_00010C90, 0x10) == 0) {
+        return 0;
+    }
+    return func_00001954();
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/netconf_plugin", func_000019B0);
 #endif
 
@@ -5846,7 +5998,25 @@ void func_00001B98(s32 oldState, s32 newState, s32 event, s32 error, void *arg)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001B98);
+void func_00001B98(s32 oldState, s32 newState, s32 event, s32 error, void *arg)
+{
+    switch (event) {
+    case 6:
+        D_000204C8 |= 0x10;
+        break;
+    case 7:
+        D_000204C8 |= 8;
+        break;
+    }
+    if (oldState == 1 && newState == 0) {
+        D_000204C8 |= 1;
+    } else if (newState == 4) {
+        D_000204C8 |= 2;
+    } else if (event == 5 && newState == 0) {
+        D_000204C8 |= 4;
+    }
+    D_00012EFC = error;
+}
 #endif
 
 #if FW_VERSION == 201
@@ -6033,7 +6203,25 @@ INCLUDE_ASM("nonmatchings/netconf_plugin", func_000038E8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin", func_00001D9C);
+void func_00001D9C(s32 oldState, s32 newState, s32 event, s32 error, void *arg)
+{
+    switch (event) {
+    case 6:
+        D_000204C8 |= 0x10;
+        break;
+    case 7:
+        D_000204C8 |= 8;
+        break;
+    }
+    if (oldState == 1 && newState == 0) {
+        D_000204C8 |= 1;
+    } else if (newState == 4) {
+        D_000204C8 |= 2;
+    } else if (event == 5 && newState == 0) {
+        D_000204C8 |= 4;
+    }
+    D_00012EFC = error;
+}
 #endif
 
 #if FW_VERSION < 150
