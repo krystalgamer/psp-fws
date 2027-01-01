@@ -2353,7 +2353,7 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020C48);
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_00C6BC", D_00020090);
 #endif
 
-#if FW_VERSION == 100 || FW_VERSION == 103
+#if FW_VERSION < 150
 void func_0000FECC(s32 a, s32 b, s32 c, Class_0001F9F8 *o)
 {
     s32 idx = -1;
@@ -2367,12 +2367,6 @@ void func_0000FECC(s32 a, s32 b, s32 c, Class_0001F9F8 *o)
         ((SdPreviewLoader *) o->unk50)->Start((SuPageCtx *) o->owner, ((SdSaveEntry *) (*it)->unk1C)->name, first);
     }
 }
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_00010A54);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000FECC);
 #endif
 
 #if FW_VERSION == 103
