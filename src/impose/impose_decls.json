@@ -63,6 +63,7 @@
   "sceImposeGetSpecialButtonMode": "s32 sceImposeGetSpecialButtonMode(void);",
   "sceImposeGetStatus": "s32 sceImposeGetStatus(void);",
   "sceImposeReadSpecialButton": "s32 sceImposeReadSpecialButton(void);",
+  "sceIoLseek": "s64 sceIoLseek(s32 fd, s64 offset, s32 whence);",
   "sceImposeSetHomePopup": "s32 sceImposeSetHomePopup(s32 arg0);",
   "sceImposeSetStatus": "s32 sceImposeSetStatus(s32 status);",
   "sceImposeSetUMDPopup": "s32 sceImposeSetUMDPopup(s32 arg0);",
