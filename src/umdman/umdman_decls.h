@@ -1231,6 +1231,9 @@ extern u32 D_00018740[3];
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0000E894(SceSize args, void *argp);
+s32 func_0000C410(s32 prio);
+s32 func_0000E3CC(s32 prio);
+s32 func_0000EAC4(s32 prio);
 #endif
 
 #if FW_VERSION == 152
