@@ -51,7 +51,8 @@ typedef struct SdSaveParam {
     SdFileData pic1;
     SdFileData snd0;
     struct SdNewData *newData;
-    u8 pad5C8[8];
+    s32 focus;                  /* 0x5C8: which entry of the list gets the focus first */
+    s32 unk5CC;
     void *msFree;
     SdMsData *msData;
     SdUsedSize *dataUsed;
@@ -271,7 +272,8 @@ typedef struct SuJobCtx {
     s32 unk1C;
     u8 unk20;
     u8 unk21;
-    u8 pad22[6];
+    u8 pad22[2];
+    struct SuFlagEntry *unk24;
     s32 unk28;
     s32 unk2C;
     u8 pad30[8];
@@ -315,8 +317,8 @@ typedef struct SuDialogFlag {
     u8 unk04;
     u8 pad05[7];
     s32 unk0C;                  /* bytes per sector */
-    u8 unk10;
-    u8 pad11[7];
+    s32 unk10;                  /* free clusters */
+    s32 unk14;
     s32 unk18;                  /* sectors per cluster */
     u8 unk1C;
     u8 pad1D[3];
@@ -450,7 +452,7 @@ public:
     virtual void vslot30();         /* +0x30 */
     virtual void vslot34();         /* +0x34 */
     virtual void vslot38();         /* +0x38 */
-    virtual void vslot3C();         /* +0x3C */
+    virtual paf::PhWidget *vslot3C(); /* +0x3C */
     virtual void vslot40();         /* +0x40 */
     virtual void vslot44(const void *); /* +0x44 */
     virtual void vslot48();         /* +0x48 */
@@ -490,7 +492,7 @@ struct SuListPage {
     virtual void v0();
     virtual void v4();
     virtual void v8();
-    virtual void vC();
+    virtual void vC(paf::PhWidget *w);
     virtual void v10(paf::PhWidget *w);
     s32 unk04;
     u8 pad08[4];
@@ -513,9 +515,9 @@ struct SuAskDialog {
     u8 pad0[0x10];
 #if FW_VERSION >= 150 && FW_VERSION < 201
     s32 unk103_10;
-    s32 unk150_14;
-    s32 unk150_18;
-    u8 unk150_1C;
+    s32 unk150_14;              /* the button that closed it */
+    void (*unk150_18)(s32 answer, struct SuPageCtx *ctx);
+    bool unk150_1C;             /* only while a memory stick is inserted */
 #elif FW_VERSION >= 103
     s32 unk103_10;
 #endif

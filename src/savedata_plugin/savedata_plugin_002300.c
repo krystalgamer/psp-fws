@@ -168,5 +168,19 @@ extern "C" void func_00002C38(paf::PhWidget *w) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_00002C38);
+extern "C" void func_00002C38(paf::PhWidget *w) {
+    SuPageCtx *o = D_00022EE0;
+    if (o == 0) {
+        return;
+    }
+    func_00010104(2, 1);
+    func_00001E10(0);
+    o->list->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
+    o->list->InfoEnter(200.0f, 0.0f);
+    paf::PhXmList *l = o->list;
+    l->IconMove(l->GetFocus(), vec4(-80.0f, 85.0f, 0.0f, 1.0f), 200.0f, 0.0f, true);
+    sceVshCommonGui_5D36BCE6(((Sd2C38_20 *)o->pageMgr)->unk58->gui, 200.0f, 0.0f);
+    func_00004D70(w, o);
+    func_00004C98(w, o);
+}
 #endif

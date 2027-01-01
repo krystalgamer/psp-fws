@@ -37,7 +37,7 @@ extern "C" void func_00001BD8(SuPageCtx *arg0, void *);
 extern "C" void func_00001D20(SuPageCtx *arg0, u32 err);
 extern "C" void func_00001DE0(SuPageCtx *arg0, u32 err);
 extern "C" void func_00001C4C(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
-extern "C" void func_00001C80(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+extern "C" void func_00001C80(paf::PhWidget *w, paf::PhTimer *t, int n, SuPageCtx *ctx);
 extern "C" s32 func_00009C04(u32 err, s32 mode);
 extern "C" void func_000009A8(SuPageCtx *arg0, s32 result);
 extern "C" void func_00000D40(void);
@@ -184,7 +184,7 @@ extern "C" void func_00001C4C(paf::PhWidget *w, paf::PhTimer *t, int n, void *ar
         return;
     }
     if (w != 0) {
-        w->SetInterval(0x1FA, 16.0f, func_00001C80, arg);
+        w->SetInterval(0x1FA, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00001C80, arg);
     }
 }
 
