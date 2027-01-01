@@ -920,7 +920,7 @@ extern "C" void func_0001BCA0(void *, s32, s32, void (*)(void));
 #if FW_VERSION == 100
 extern "C" void func_00000C38(s32 a0, s32 a1, void (*a2)(void)) {
 #if FW_VERSION >= 103 && FW_VERSION < 201
-    if (D_00065E04 != 0 && D_0004C014 != 0) {
+    if (D_00065E04 != 0 && D_00065E14_103 != 0) {
 #else
     if (D_00065E04 != 0) {
 #endif

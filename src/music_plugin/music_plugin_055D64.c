@@ -12,16 +12,24 @@
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 /* the strings are with the vtables: "UMDFileParserBaseEventCondVar" and "UMDFileParserBaseEventLock" */
+#endif
+
 #if FW_VERSION == 103
 #define UMD_PARSER_COND_NAME D_00063DB0
 #define UMD_PARSER_LOCK_NAME D_00063DD0
-#elif FW_VERSION == 150
+#endif
+
+#if FW_VERSION == 150
 #define UMD_PARSER_COND_NAME D_00065A90
 #define UMD_PARSER_LOCK_NAME D_00065AB0
-#else
+#endif
+
+#if FW_VERSION == 152
 #define UMD_PARSER_COND_NAME D_00065428
 #define UMD_PARSER_LOCK_NAME D_00065448
 #endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" char UMD_PARSER_COND_NAME[];
 extern "C" const char UMD_PARSER_LOCK_NAME[];
 
@@ -31,9 +39,7 @@ Class_000610E0::Class_000610E0()
 Class_000610E0::Class_000610E0(const VStr &s)
     : unk8004(-1), unk8008(-1), name(s), unk8018(-1), unk801C(-1), unk8020(0), unk8024(0), unk8028(0), unk802C(0x400000), evf(UMD_PARSER_COND_NAME), sema(UMD_PARSER_LOCK_NAME) {
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 Class_000610E0::~Class_000610E0() {
 }
 #endif
@@ -48,21 +54,87 @@ Class_000610E0::Class_000610E0(const VStr &s)
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005620C);
+#if FW_VERSION < 201
+struct Str56128 {
+    void *data;
+    s32 len;
+    s32 cap;
+    void *c_str() const { return data; }
+};
 
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005629C);
+struct Stat56128 {
+    s32 mode;
+    s32 attr;
+    s32 size;
+    s32 sizeHi;
+    u8 pad10[0x30];
+    s32 f40;
+    u8 pad44[0x1C];
+};
+
+struct Self56128 {
+    void *vptr;
+#if FW_VERSION == 100
+    u8 buf[0x8000];
+#else
+    u8 buf[0x20000];        /* the fields below are 0x18000 further on */
+#endif
+    volatile s32 f8004;     /* file position of buf, -1 = empty */
+    volatile s32 f8008;     /* bytes in buf */
+    Str56128 path;
+    volatile s32 fd;
+    volatile s32 size;
+    volatile s32 f8020;
+    volatile s32 f8024;
+    volatile s32 f8028;
+    s32 Open();
+    volatile s32 f802C;
+    s32 f8030;
+    void Method_56198();
+    void Method_56314(s32 a1, s32 a2, s32 a3);
+    void *Method_564A0(s32 offset, s32 len, s32 whence, s32 *outErr);
+};
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 Self56128::Open() {
+    Self56128 *self = this;
+    Stat56128 st;
+    s32 ret = sceIoGetstat(self->path.c_str(), &st);
+    if (ret < 0) {
+        self->size = -1;
+        return ret;
+    }
+    self->size = st.size;
+#if FW_VERSION == 100
+    self->f8020 = st.f40;
+#else
+    self->f8020 = st.f40 + 1;
+#endif
+    self->fd = sceIoOpen(self->path.c_str(), 1, 0x100);
+    return self->fd;
+}
+
+s32 func_0005629C(MusicIoBuf8000 *arg0) {
+    s32 ret = -1;
+
+    if (arg0->fd >= 0) {
+        ret = sceIoClose(arg0->fd);
+        arg0->fd = -1;
+    }
+    return ret;
+}
 
 u32 func_000562D0(MusicIoBuf8000 *arg0) {
-    return (u32) ~(*(s32 *)((u8 *)arg0 + 0x20018)) >> 0x1F;
+    return (u32) ~(arg0->fd) >> 0x1F;
 }
 
 s32 func_000562E8(MusicIoBuf8000 *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x2001C);
+    return arg0->unk801C;
 }
 
 s32 func_000562F8(MusicIoBuf8000 *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x20004);
+    return arg0->unk8004;
 }
 
 s32 func_00056308(s32 arg0) {
@@ -75,7 +147,38 @@ INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_00058FF4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_000590E4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_00059568);
+struct UMDFileParser_56900 {
+#if FW_VERSION == 100
+    u8 pad0[0x8018];
+#else
+    u8 pad0[0x20018];
+#endif
+    volatile s32 fd;
+    s32 Method_56900(u32 off, s32 size, s32 whence, void *buf, s32 *status);
+};
+
+s32 UMDFileParser_56900::Method_56900(u32 off, s32 size, s32 whence, void *buf, s32 *status) {
+    s32 w;
+    if (whence == 0) {
+        w = 0;
+    } else if (whence == 1) {
+        w = 2;
+    } else {
+        *status = 0x10FF;
+        return -1;
+    }
+    if (sceIoLseek(this->fd, off, w) < 0) {
+        *status = 0x1004;
+        return -1;
+    }
+    s32 r = sceIoRead(this->fd, buf, size);
+    if (r < 0) {
+        *status = 0x1003;
+        return -1;
+    }
+    *status = 0x1000;
+    return r;
+}
 #endif
 
 #if FW_VERSION == 150
@@ -83,7 +186,38 @@ INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005AB0C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005ABFC);
 
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005B080);
+struct UMDFileParser_56900 {
+#if FW_VERSION == 100
+    u8 pad0[0x8018];
+#else
+    u8 pad0[0x20018];
+#endif
+    volatile s32 fd;
+    s32 Method_56900(u32 off, s32 size, s32 whence, void *buf, s32 *status);
+};
+
+s32 UMDFileParser_56900::Method_56900(u32 off, s32 size, s32 whence, void *buf, s32 *status) {
+    s32 w;
+    if (whence == 0) {
+        w = 0;
+    } else if (whence == 1) {
+        w = 2;
+    } else {
+        *status = 0x10FF;
+        return -1;
+    }
+    if (sceIoLseek(this->fd, off, w) < 0) {
+        *status = 0x1004;
+        return -1;
+    }
+    s32 r = sceIoRead(this->fd, buf, size);
+    if (r < 0) {
+        *status = 0x1003;
+        return -1;
+    }
+    *status = 0x1000;
+    return r;
+}
 #endif
 
 #if FW_VERSION == 152
@@ -91,7 +225,38 @@ INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005A4B4);
 
 INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005A5A4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005AA20);
+struct UMDFileParser_56900 {
+#if FW_VERSION == 100
+    u8 pad0[0x8018];
+#else
+    u8 pad0[0x20018];
+#endif
+    volatile s32 fd;
+    s32 Method_56900(u32 off, s32 size, s32 whence, void *buf, s32 *status);
+};
+
+s32 UMDFileParser_56900::Method_56900(u32 off, s32 size, s32 whence, void *buf, s32 *status) {
+    s32 w;
+    if (whence == 0) {
+        w = 0;
+    } else if (whence == 1) {
+        w = 2;
+    } else {
+        *status = 0x10FF;
+        return -1;
+    }
+    if (sceIoLseek(this->fd, off, w) < 0) {
+        *status = 0x1004;
+        return -1;
+    }
+    s32 r = sceIoRead(this->fd, buf, size);
+    if (r < 0) {
+        *status = 0x1003;
+        return -1;
+    }
+    *status = 0x1000;
+    return r;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -203,42 +368,6 @@ void func_00056160(s32 arg0) {
 #endif
 
 #if FW_VERSION < 201
-struct Str56128 {
-    void *data;
-    s32 len;
-    s32 cap;
-    void *c_str() const { return data; }
-};
-
-struct Stat56128 {
-    s32 mode;
-    s32 attr;
-    s32 size;
-    s32 sizeHi;
-    u8 pad10[0x30];
-    s32 f40;
-    u8 pad44[0x1C];
-};
-
-struct Self56128 {
-    void *vptr;
-    u8 buf[0x8000];
-    volatile s32 f8004;     /* file position of buf, -1 = empty */
-    volatile s32 f8008;     /* bytes in buf */
-    Str56128 path;
-    volatile s32 fd;
-    volatile s32 size;
-    volatile s32 f8020;
-    volatile s32 f8024;
-    volatile s32 f8028;
-    s32 Open();
-    volatile s32 f802C;
-    s32 f8030;
-    void Method_56198();
-    void Method_56314(s32 a1, s32 a2, s32 a3);
-    void *Method_564A0(s32 offset, s32 len, s32 whence, s32 *outErr);
-};
-
 extern "C" {
 extern volatile u8 D_00063138;
 extern volatile s32 D_00061CD4;
@@ -271,7 +400,11 @@ s32 Self56128::Open() {
         return ret;
     }
     self->size = st.size;
+#if FW_VERSION == 100
     self->f8020 = st.f40;
+#else
+    self->f8020 = st.f40 + 1;
+#endif
     self->fd = sceIoOpen(self->path.c_str(), 1, 0x100);
     return self->fd;
 }
@@ -484,17 +617,17 @@ void *Self56128::Method_564A0(s32 offset, s32 len, s32 whence, s32 *outErr) {
     func_0002DC98((s32) &D_00063144);
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 struct UMDFileParser_56900 {
+#if FW_VERSION == 100
     u8 pad0[0x8018];
+#else
+    u8 pad0[0x20018];
+#endif
     volatile s32 fd;
     s32 Method_56900(u32 off, s32 size, s32 whence, void *buf, s32 *status);
 };
-#endif
 
-#if FW_VERSION == 100
 s32 UMDFileParser_56900::Method_56900(u32 off, s32 size, s32 whence, void *buf, s32 *status) {
     s32 w;
     if (whence == 0) {

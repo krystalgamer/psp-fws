@@ -68,6 +68,16 @@ struct PhAppear32710 : public paf::PhAppear {
 #endif
 
 #if FW_VERSION == 100
+#if FW_VERSION >= 150 && FW_VERSION < 201
+Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
+    : PhWidget(parent, appear ? appear : new PhAppear32710(this)),
+      m4B0(0), m4B4(0.0f), m4B8(0.0f),
+      c4C0(1.0f, 1.0f, 1.0f, 1.0f),
+      c4D0(1.0f, 1.0f, 1.0f, 0.5f),
+      c4E0(0.5f, 0.5f, 0.5f, 1.0f),
+      c4F0(0.5f, 0.5f, 0.5f, 0.5f),
+      m500(0), m504(0), m508_150(1), b508(true), b509(true), m50C(0.0f), m510(0) {
+#else
 Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
     : PhWidget(parent, appear ? appear : new PhAppear32710(this)),
       m4B0(0), m4B4(0.0f), m4B8(0.0f),
@@ -76,6 +86,7 @@ Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
       c4E0(0.5f, 0.5f, 0.5f, 1.0f),
       c4F0(0.5f, 0.5f, 0.5f, 0.5f),
       m500(0), m504(0), b508(true), b509(true), m50C(0.0f), m510(0) {
+#endif
     flags |= 0x590;
     for (s32 i = 0; i < 19; i++) {
         Class_00044AA8 *btn = new Class_00044AA8(this, new paf::PhAppearBtnShadow(0), i);
@@ -172,9 +183,44 @@ INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_000448E4);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00035DAC);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00032710);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
+    : PhWidget(parent, appear ? appear : new PhAppear32710(this)),
+      m4B0(0), m4B4(0.0f), m4B8(0.0f),
+      c4C0(1.0f, 1.0f, 1.0f, 1.0f),
+      c4D0(1.0f, 1.0f, 1.0f, 0.5f),
+      c4E0(0.5f, 0.5f, 0.5f, 1.0f),
+      c4F0(0.5f, 0.5f, 0.5f, 0.5f),
+      m500(0), m504(0), m508_150(1), b508(true), b509(true), m50C(0.0f), m510(0) {
+#else
+Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
+    : PhWidget(parent, appear ? appear : new PhAppear32710(this)),
+      m4B0(0), m4B4(0.0f), m4B8(0.0f),
+      c4C0(1.0f, 1.0f, 1.0f, 1.0f),
+      c4D0(1.0f, 1.0f, 1.0f, 0.5f),
+      c4E0(0.5f, 0.5f, 0.5f, 1.0f),
+      c4F0(0.5f, 0.5f, 0.5f, 0.5f),
+      m500(0), m504(0), b508(true), b509(true), m50C(0.0f), m510(0) {
+#endif
+    flags |= 0x590;
+    for (s32 i = 0; i < 19; i++) {
+        Class_00044AA8 *btn = new Class_00044AA8(this, new paf::PhAppearBtnShadow(0), i);
+        btns[i] = btn;
+        btn->SetCallBack(0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00032B88, this);
+        btns[i]->SetCallBack(0x10001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00032BF4, this);
+        btns[i]->SetCallBack(0x10002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00032C24, this);
+        func_00033C20((Obj_33C20 *)this, i, 0);
+        btns[i]->SetCallBack(0x20001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00032CB0, this);
+        btns[i]->SetCallBack(0x20002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00032D44, this);
+        btns[i]->vfunc6C(0xF, 0xFF);
+    }
+    paf::PhText *txt = new (::operator new(0x340)) paf::PhText(this, 0);
+    label = txt;
+    txt->SetPos(vec4(0.0f, -64.0f, 0.0f, 1.0f));
+    label->vfunc6C(0xF, 0xFF);
+    label->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    label->vfunc70(0x1B, 8.19f);
+}
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_000364B4);
 #endif
@@ -1063,7 +1109,7 @@ void func_00033B80(VideoDispRect *arg0, u32 arg1) {
 #endif
 
 #if FW_VERSION == 103
-void func_00033BAC(VideoDispRect *arg0, s32 arg1, s32 arg2) {
+void func_00033BAC(VideoDispRect *arg0, s32 arg1) {
     arg0->unk504 = arg1;
     func_00033DA4(arg0);
 }
@@ -2203,13 +2249,21 @@ Class_00044E58::~Class_00044E58() {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
+Class_00044EB8::Class_00044EB8()
+    : Class_00043FD0((M2C_UNK)D_00044E80, (M2C_UNK)D_00044E70),
+      m44(D_00044E90), mListLock(D_00049D98),
+      m108((char *)m68, 4, 0x28), m128(D_00044EA0) {
+#else
 Class_00044EB8::Class_00044EB8()
     : Class_00043FD0((M2C_UNK)D_00044E80, (M2C_UNK)D_00044E70),
       m44(D_00044E90),
-
       m108((char *)m68, 4, 0x28), m128(D_00044EA0) {
+#endif
+#if FW_VERSION < 150
     f5C = 1;
+#endif
     f64 = &f60;
     f4C = 0;
     f50 = 0;
@@ -2223,10 +2277,6 @@ Class_00044EB8::Class_00044EB8()
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_000351A8);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_000352C8);
-
 Class_00044EB8::~Class_00044EB8() {
     u8 *q = (u8 *) m68 + 0x10;
     for (s32 i = 3; i >= 0; i--) {
@@ -2253,10 +2303,11 @@ void func_00039014(VideoListHead *arg0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00039034);
 
-extern "C" s32 func_00039450(s32, s32, s32, AtItem39450 *);
+struct Worker39450;
+extern "C" s32 func_00039450(struct Worker39450 *, s32, s32, AtItem39450 *);
 
 extern "C" s32 func_00035860(s32 owner, s32 a1, s32 a2, AtItem39450 **item) {
-    return func_00039450(owner, (*item)->pts, (*item)->size, *item);
+    return func_00039450((struct Worker39450 *) owner, (*item)->pts, (*item)->size, *item);
 }
 #endif
 
@@ -2281,7 +2332,9 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00037A30);
 s32 func_00035860(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
     return func_000359F8(arg0, arg3[0], arg3[1], arg3[2]);
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 /* a decoded audio frame (names from use only) */
 struct Node60_35644 {
     bool b0;
@@ -2296,7 +2349,122 @@ struct Node60_35644 {
     u8 pad1C[4];
     long unk20;
 };
+#endif
 
+#if FW_VERSION == 103 || FW_VERSION == 152
+/* an ATRAC access unit queued for decoding */
+struct AtracAu_35AA8 {
+    bool hasTime;
+    u8 pad1[3];
+    u32 time;               /* 0x4 */
+    long unk8;
+    u8 padC[4];
+    void *au;               /* 0x10 */
+};
+#endif
+
+#if FW_VERSION == 103
+struct Sink40_35644 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual s32 v21(); virtual void v22();
+    virtual void Put(Node60_35644 *);
+};
+
+struct Q_35644 {
+    Node60_35644 **data;
+    u8 pad4[4];
+    volatile u32 count;
+    volatile u32 cap;
+    s32 m10;
+    u8 pad14[4];
+    CMutex mtx;
+    Node60_35644 *Alloc() {
+        Node60_35644 *f;
+        mtx.Lock();
+        if (count < cap) {
+            f = data[count++];
+        } else {
+            f = NULL;
+        }
+        mtx.Unlock();
+        return f;
+    }
+    void Remove(Node60_35644 *val) {
+        mtx.Lock();
+        for (u32 i = 0; i < count; i++) {
+            if (data[i] == val) {
+                Node60_35644 *last = data[count - 1];
+                count--;
+                data[i] = last;
+                data[count] = val;
+                break;
+            }
+        }
+        mtx.Unlock();
+    }
+    bool Full() const { return count >= cap; }
+    void Clear() { count = 0; }
+};
+
+class Obj35644 {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual void vfunc1C(Node60_35644 *);
+    u8 pad4[0x3C];
+    Sink40_35644 *sink;
+    CMutex mtx;
+    u8 pad4C[4];
+    u32 unk50;
+    u32 unk54;
+    u32 unk58;              /* time of the next frame */
+    bool unk5C;
+    bool unk5D;
+    u8 pad5E[2];
+    Node60_35644 *head;
+    Node60_35644 **tail;
+    u8 pad68[0xA0];
+    Q_35644 q;
+    u8 queue[0x14];         /* 0x128, output queue */
+    void *mpeg;             /* 0x13C */
+    void Method_35644(u32 cmd, s32 a2, s32 a3, Node60_35644 *item);
+    s32 Method_35AA8(AtracAu_35AA8 *pkt);
+};
+
+struct Slot35888 {
+    void *buf;
+    long f4;
+    long f8;
+    long fC;
+    u8 pad[0x18];
+};
+
+struct Obj35888 {
+#if FW_VERSION == 103
+    u8 pad0[0x48];
+#else
+    u8 pad0[0x44 + PER_FW(0, 0x14, 4, 4)];
+#endif
+    s32 lock;
+    u8 pad48[4 + PER_FW(0, 0, 8, 8)];
+    bool inited;
+#if FW_VERSION == 103
+    u8 pad4D[0x3B];
+#else
+    u8 pad4D[0x2B];
+#endif
+    Slot35888 slots[4];
+    u8 pad118[0x24];
+    s32 mpeg;
+    s32 Method_35888();
+};
+#endif
+
+#if FW_VERSION == 150
 /* an ATRAC access unit queued for decoding */
 struct AtracAu_35AA8 {
     bool hasTime;
@@ -2390,10 +2558,10 @@ struct Obj35888 {
 #if FW_VERSION == 103
     u8 pad0[0x48];
 #else
-    u8 pad0[0x44 + LAYOUT_103_P20 + LAYOUT_150_M8];
+    u8 pad0[0x44 + PER_FW(0, 0x14, 4, 4)];
 #endif
     s32 lock;
-    u8 pad48[4];
+    u8 pad48[4 + PER_FW(0, 0, 8, 8)];
     bool inited;
 #if FW_VERSION == 103
     u8 pad4D[0x3B];
@@ -2405,7 +2573,110 @@ struct Obj35888 {
     s32 mpeg;
     s32 Method_35888();
 };
+#endif
 
+#if FW_VERSION == 152
+struct Sink40_35644 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual s32 v21(); virtual void v22();
+    virtual void Put(Node60_35644 *);
+};
+
+struct Q_35644 {
+    Node60_35644 **data;
+    u8 pad4[4];
+    volatile u32 count;
+    volatile u32 cap;
+    s32 m10;
+    u8 pad14[4];
+    CMutex mtx;
+    Node60_35644 *Alloc() {
+        Node60_35644 *f;
+        mtx.Lock();
+        if (count < cap) {
+            f = data[count++];
+        } else {
+            f = NULL;
+        }
+        mtx.Unlock();
+        return f;
+    }
+    void Remove(Node60_35644 *val) {
+        mtx.Lock();
+        for (u32 i = 0; i < count; i++) {
+            if (data[i] == val) {
+                Node60_35644 *last = data[count - 1];
+                count--;
+                data[i] = last;
+                data[count] = val;
+                break;
+            }
+        }
+        mtx.Unlock();
+    }
+    bool Full() const { return count >= cap; }
+    void Clear() { count = 0; }
+};
+
+class Obj35644 {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual void vfunc1C(Node60_35644 *);
+    u8 pad4[0x3C];
+    Sink40_35644 *sink;
+    CMutex mtx;
+    u8 pad4C[4];
+    u32 unk50;
+    u32 unk54;
+    u32 unk58;              /* time of the next frame */
+    bool unk5C;
+    bool unk5D;
+    u8 pad5E[2];
+    Node60_35644 *head;
+    Node60_35644 **tail;
+    u8 pad68[0xA0];
+    Q_35644 q;
+    u8 queue[0x14];         /* 0x128, output queue */
+    void *mpeg;             /* 0x13C */
+    void Method_35644(u32 cmd, s32 a2, s32 a3, Node60_35644 *item);
+    s32 Method_35AA8(AtracAu_35AA8 *pkt);
+};
+
+struct Slot35888 {
+    void *buf;
+    long f4;
+    long f8;
+    long fC;
+    u8 pad[0x18];
+};
+
+struct Obj35888 {
+#if FW_VERSION == 103
+    u8 pad0[0x48];
+#else
+    u8 pad0[0x44 + PER_FW(0, 0x14, 4, 4)];
+#endif
+    s32 lock;
+    u8 pad48[4 + PER_FW(0, 0, 8, 8)];
+    bool inited;
+#if FW_VERSION == 103
+    u8 pad4D[0x3B];
+#else
+    u8 pad4D[0x2B];
+#endif
+    Slot35888 slots[4];
+    u8 pad118[0x24];
+    s32 mpeg;
+    s32 Method_35888();
+};
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 Obj35888::Method_35888() {
     s32 esSize;
     s32 outSize;
@@ -2435,8 +2706,6 @@ s32 Obj35888::Method_35888() {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00035888);
-
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00039364);
 #endif
 
@@ -2474,7 +2743,32 @@ s32 func_000359B4(VideoWorkerCtrl *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00039450);
+/* 39450: puts the node behind the last one of the list */
+
+struct Worker39450 {
+    u8 pad0[0x14];
+    CMsgQue que;
+    u8 pad38[0x50 - 0x38];
+    CMutex mutex;
+    u8 pad_mx[0x70 - 0x50 - 8];
+    AtItem39450 **tail;
+};
+
+extern "C" s32 func_00039450(Worker39450 *w, s32 a1, s32 a2, AtItem39450 *node) {
+    w->mutex.Lock();
+    *w->tail = node;
+    w->tail = &node->next;
+    node->next = 0;
+    w->mutex.Unlock();
+    CMsg msg;
+
+    msg.type = 4;
+    msg.arg0 = 0;
+    msg.arg1 = 0;
+    msg.arg2 = 0;
+    w->que.Push(&msg);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103

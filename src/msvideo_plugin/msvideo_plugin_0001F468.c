@@ -182,9 +182,16 @@ extern "C" s32 func_00027090(MsvPlayerThread *th, s32 a1) {
     th->mutex.Lock();
     *(s32 *)((u8 *)th + (0x60 + LAYOUT_103_P4)) = a1;
     sce_paf_private_memset((u8 *)th + (0x88 + LAYOUT_103_P4), 0, 8);
+#if FW_VERSION < 103
     *(s32 *)((u8 *)th + (0xE0 + LAYOUT_103_P4)) = 0x7FFFFFFF;
+#endif
     *(volatile u8 *)((u8 *)th + (0x78 + LAYOUT_103_P4)) = 1;
+#if FW_VERSION < 103
     *(volatile s32 *)((u8 *)th + (0xDC + LAYOUT_103_P4)) = -1;
+#else
+    *(volatile s32 *)((u8 *)th + (0xDC + LAYOUT_103_P4)) = -1;
+    *(volatile s32 *)((u8 *)th + (0xE0 + LAYOUT_103_P4)) = 0x7FFFFFFF;
+#endif
     *(volatile u8 *)((u8 *)th + (0xE5 + LAYOUT_103_P4)) = 0;
     if (a1 == 2) *(volatile u8 *)((u8 *)th + (0x80 + LAYOUT_103_P4)) = 0;
     *(volatile s32 *)((u8 *)th + (0x7C + LAYOUT_103_P4)) = 0;
@@ -471,7 +478,7 @@ struct V1FFF4 {
     virtual s32 v10(s32 a, s32 b, s32 *out);
 };
 struct A1FFF4 { u8 p[0x18]; s32 w18; s32 w1C; };
-struct O1FFF4 { u8 p[0x4C]; V1FFF4 *w4C; u8 q[0x38]; A1FFF4 *w88; u8 r[0x1C]; s32 wA8; s32 wAC; };
+struct O1FFF4 { u8 p[0x4C + LAYOUT_103_P4]; V1FFF4 *w4C; u8 q[0x38]; A1FFF4 *w88; u8 r[0x1C]; s32 wA8; s32 wAC; };
 #endif
 
 #if FW_VERSION == 100

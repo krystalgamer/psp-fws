@@ -623,7 +623,36 @@ s32 func_000271E8(VideoWorkerCtrl *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00029030);
+/* 29030: puts the node behind the last one of the list */
+struct Node29030 {
+    u8 pad0[0x14];
+    Node29030 *next;
+};
+
+struct Worker29030 {
+    u8 pad0[0x14];
+    CMsgQue que;
+    u8 pad38[0x50 - 0x38];
+    CMutex mutex;
+    u8 pad_mx[0x60 - 0x50 - 8];
+    Node29030 **tail;
+};
+
+extern "C" s32 func_00029030(Worker29030 *w, Node29030 *node) {
+    w->mutex.Lock();
+    *w->tail = node;
+    w->tail = &node->next;
+    node->next = 0;
+    w->mutex.Unlock();
+    CMsg msg;
+
+    msg.type = 4;
+    msg.arg0 = 0;
+    msg.arg1 = 0;
+    msg.arg2 = 0;
+    w->que.Push(&msg);
+    return 0;
+}
 
 s32 VidQueOwner_14::Post_00028000(s32 a1) {
     CMsg msg;

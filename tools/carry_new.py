@@ -51,7 +51,7 @@ def main():
         for v,n in w: J.append((int(v),n,t.strip('\n')+'\n',u))
     for v in {j[0] for j in J}|{j[3] for j in J}: L.ver(mod,v); L.relocs(mod,v)
     for u,v in {(j[3],j[0]) for j in J}: H.symmap(mod,u,v)
-    with Pool(12) as p: R=p.map(job,J,chunksize=1)
+    with Pool(4) as p: R=p.map(job,J,chunksize=1)
     by={}; HD={}
     for (v,n,t),r,i,ov in R:
         ok=r is not None and r[0]==0 and not any(x[0] in('BAD','LIT','NEW') for x in i)

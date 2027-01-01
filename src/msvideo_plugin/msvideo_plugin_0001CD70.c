@@ -2030,8 +2030,225 @@ extern "C" s32 func_0001FA70(MsvPlayerThread_103 *o, s32, s32, s32, s32, s32);
 extern "C" s32 func_0001FB50(MsvPlayerThread_103 *o, s32, s32, s32, s32);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0002701C);
+#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00027090);
+#if FW_VERSION == 103
+struct V4C_26E08 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9();
+    virtual s32 v28(s32, s32, s32 *);
+    virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38();
+    virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48();
+    virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58();
+    virtual s32 v5C();
+    virtual s32 v60();
+};
+
+
+struct V50_26E08 {
+    virtual void v0(); virtual void v1();
+    virtual s32 v8();
+    virtual void vC(); virtual void v10(); virtual void v14();
+    virtual s32 v18(s32);
+};
+
+
+struct Sub88_26E08 {
+    u8 pad0[0x14];
+    s32 f14;
+    s32 f18;
+    s32 f1C;
+};
+
+
+struct Obj26E08 {
+    u8 pad0[0x44];
+    void *f44;
+    u8 pad48[4];
+    V4C_26E08 *f4C;
+    V50_26E08 *f50;
+    u8 pad54[0xC];
+    volatile s32 f60;
+    u8 pad64[0x14];
+    volatile u8 f78;
+    u8 pad79[7];
+    volatile u8 f80;
+    u8 pad81[7];
+    Sub88_26E08 *f88;
+    u8 pad8C[0xA4 - 0x8C];
+    s32 fA4;
+    u8 padA8[0xC8 - 0xA8];
+    volatile s32 fC8;
+    volatile u32 fCC;
+    volatile s32 fD0;
+    volatile u32 fD4;
+    volatile s32 fD8;
+    s32 Method_20064(s32 *out);
+};
+
+struct MsvPlayerThread {
+    u8 pad0[0x14];
+    CMsgQue que;
+    u8 pad38[0x20 + LAYOUT_103_P4];
+    CMutex mutex;
+};
+#endif
+
+#if FW_VERSION == 150
+struct V4C_26E08 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9();
+    virtual s32 v28(s32, s32, s32 *);
+    virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38();
+    virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48();
+    virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58();
+    virtual s32 v5C();
+    virtual s32 v60();
+};
+
+
+struct V50_26E08 {
+    virtual void v0(); virtual void v1();
+    virtual s32 v8();
+    virtual void vC(); virtual void v10(); virtual void v14();
+    virtual s32 v18(s32);
+};
+
+
+struct Sub88_26E08 {
+    u8 pad0[0x14];
+    s32 f14;
+    s32 f18;
+    s32 f1C;
+};
+
+
+struct Obj26E08 {
+    u8 pad0[0x44];
+    void *f44;
+    u8 pad48[4];
+    V4C_26E08 *f4C;
+    V50_26E08 *f50;
+    u8 pad54[0xC];
+    volatile s32 f60;
+    u8 pad64[0x14];
+    volatile u8 f78;
+    u8 pad79[7];
+    volatile u8 f80;
+    u8 pad81[7];
+    Sub88_26E08 *f88;
+    u8 pad8C[0xA4 - 0x8C];
+    s32 fA4;
+    u8 padA8[0xC8 - 0xA8];
+    volatile s32 fC8;
+    volatile u32 fCC;
+    volatile s32 fD0;
+    volatile u32 fD4;
+    volatile s32 fD8;
+    s32 Method_20064(s32 *out);
+};
+
+struct MsvPlayerThread {
+    u8 pad0[0x14];
+    CMsgQue que;
+    u8 pad38[0x20 + LAYOUT_103_P4];
+    CMutex mutex;
+};
+#endif
+
+#if FW_VERSION == 152
+
+struct V4C_26E08 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9();
+    virtual s32 v28(s32, s32, s32 *);
+    virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38();
+    virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48();
+    virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58();
+    virtual s32 v5C();
+    virtual s32 v60();
+};
+
+
+struct V50_26E08 {
+    virtual void v0(); virtual void v1();
+    virtual s32 v8();
+    virtual void vC(); virtual void v10(); virtual void v14();
+    virtual s32 v18(s32);
+};
+
+
+struct Sub88_26E08 {
+    u8 pad0[0x14];
+    s32 f14;
+    s32 f18;
+    s32 f1C;
+};
+
+
+struct Obj26E08 {
+    u8 pad0[0x44];
+    void *f44;
+    u8 pad48[4];
+    V4C_26E08 *f4C;
+    V50_26E08 *f50;
+    u8 pad54[0xC];
+    volatile s32 f60;
+    u8 pad64[0x14];
+    volatile u8 f78;
+    u8 pad79[7];
+    volatile u8 f80;
+    u8 pad81[7];
+    Sub88_26E08 *f88;
+    u8 pad8C[0xA4 - 0x8C];
+    s32 fA4;
+    u8 padA8[0xC8 - 0xA8];
+    volatile s32 fC8;
+    volatile u32 fCC;
+    volatile s32 fD0;
+    volatile u32 fD4;
+    volatile s32 fD8;
+    s32 Method_20064(s32 *out);
+};
+
+struct MsvPlayerThread {
+    u8 pad0[0x14];
+    CMsgQue que;
+    u8 pad38[0x20 + LAYOUT_103_P4];
+    CMutex mutex;
+};
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_00027090(MsvPlayerThread *th, s32 a1) {
+    CMsg m;
+    th->mutex.Lock();
+    *(s32 *)((u8 *)th + (0x60 + LAYOUT_103_P4)) = a1;
+    sce_paf_private_memset((u8 *)th + (0x88 + LAYOUT_103_P4), 0, 8);
+#if FW_VERSION < 103
+    *(s32 *)((u8 *)th + (0xE0 + LAYOUT_103_P4)) = 0x7FFFFFFF;
+#endif
+    *(volatile u8 *)((u8 *)th + (0x78 + LAYOUT_103_P4)) = 1;
+#if FW_VERSION < 103
+    *(volatile s32 *)((u8 *)th + (0xDC + LAYOUT_103_P4)) = -1;
+#else
+    *(volatile s32 *)((u8 *)th + (0xDC + LAYOUT_103_P4)) = -1;
+    *(volatile s32 *)((u8 *)th + (0xE0 + LAYOUT_103_P4)) = 0x7FFFFFFF;
+#endif
+    *(volatile u8 *)((u8 *)th + (0xE5 + LAYOUT_103_P4)) = 0;
+    if (a1 == 2) *(volatile u8 *)((u8 *)th + (0x80 + LAYOUT_103_P4)) = 0;
+    *(volatile s32 *)((u8 *)th + (0x7C + LAYOUT_103_P4)) = 0;
+    th->mutex.Unlock();
+    m.type = 1;
+    m.arg0 = 0;
+    m.arg1 = 0;
+    m.arg2 = 0;
+    th->que.Push(&m);
+    return 0;
+}
 
 extern "C" s32 func_0002715C(Obj2715C_103 *o, u8 flag) {
     o->mtx5C.Lock();
@@ -2098,9 +2315,9 @@ s32 func_0001FC0C(MsvAvFilter *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg1 == 2) {
         if (temp_s0 == 0) {
             temp_v0 = arg0->sink;
-            ((M2C_UNK (*)(VideoPluginVt **, M2C_UNK, s32))(*temp_v0)->fn14)(temp_v0, 0, arg0->unkB4);
+            ((M2C_UNK (*)(VideoPluginVt **, M2C_UNK, s32))(*temp_v0)->fn14)(temp_v0, 0, arg0->mEC);
             temp_a0 = arg0->sink;
-            ((M2C_UNK (*)(VideoPluginVt **, M2C_UNK, s32))(*temp_a0)->fn14)(temp_a0, 1, arg0->unkC4);
+            ((M2C_UNK (*)(VideoPluginVt **, M2C_UNK, s32))(*temp_a0)->fn14)(temp_a0, 1, arg0->mFC);
         }
     }
     func_000250F0((VideoStateObj *)(temp_s4));
@@ -2243,23 +2460,23 @@ extern "C" s32 func_0001FF88(s32 arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0001FFBC(MsvAvFilter *arg0) {
-    MsvDimPair *temp_v0;
+    AvPicNode *temp_v0;
 
-    temp_v0 = arg0->dimPtr;
+    temp_v0 = arg0->m88.pic;
     if (temp_v0 != NULL) {
         return temp_v0->unk04;
     }
-    return arg0->f94;
+    return arg0->m90.unk04;
 }
 
 s32 func_0001FFD8(MsvAvFilter *arg0) {
-    MsvDimPair *temp_v0;
+    AvPicNode *temp_v0;
 
-    temp_v0 = arg0->dimPtr;
+    temp_v0 = arg0->m88.pic;
     if (temp_v0 != NULL) {
         return temp_v0->unk08;
     }
-    return arg0->f98;
+    return arg0->m90.unk08;
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0001FFF4);
@@ -2286,7 +2503,7 @@ s32 Obj26E08_103::Method_20064(s32 *out) {
 
 s32 func_0002011C(MsvAvFilter *arg0, s32 *arg1) {
     if (arg1 != NULL) {
-        *arg1 = arg0->unkA4;
+        *arg1 = arg0->mDC;
     }
     return 0;
 }
@@ -2353,35 +2570,35 @@ s32 func_0002359C(VideoStateObj *arg0, s32 arg1) {
 }
 
 s32 MsvAvFilter::Method_20B70(s32 mode, s32 a2, s32 a3) {
-    mEC = mode;
+    mE8 = mode;
     if (mode == 3) {
         f4C->v5C();
-        unkB4 = a2;
-        f4C->v24(a2, &mF8, &mF4);
-        mFC = true;
-        unkC4 = a3;
-        f4C->v24(a3, &m108, &m104);
-        m10C = true;
+        mEC = a2;
+        f4C->v24(a2, &mF4, &mF0);
+        mF8 = true;
+        mFC = a3;
+        f4C->v24(a3, &m104, &m100);
+        m108 = true;
         f4C->v60();
-        m110 = 0;
+        m10C = 0;
     } else if (mode == 2) {
         f4C->v5C();
-        m110 = unkA4;
-        f4C->v30(unkA4, &unkB4);
-        f4C->v34(unkA4, &mF8, &mF4);
-        mFC = true;
-        if (f4C->v38() == unkA4) {
-            f4C->v1C(&unkC4);
+        m10C = mDC;
+        f4C->v30(mDC, &mEC);
+        f4C->v34(mDC, &mF4, &mF0);
+        mF8 = true;
+        if (f4C->v38() == mDC) {
+            f4C->v1C(&mFC);
         } else {
-            f4C->v30(unkA4 + 1, &unkC4);
+            f4C->v30(mDC + 1, &mFC);
         }
-        unkC4 -= 0xBBB;
-        f4C->v24(unkC4, &m108, &m104);
-        m10C = true;
+        mFC -= 0xBBB;
+        f4C->v24(mFC, &m104, &m100);
+        m108 = true;
         f4C->v60();
     } else {
-        mFC = false;
-        m10C = false;
+        mF8 = false;
+        m108 = false;
     }
     return 0;
 }
@@ -2397,23 +2614,23 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00023CC4);
 
 #if FW_VERSION == 103
 s32 func_0001FFBC(MsvAvFilter *arg0) {
-    MsvDimPair *temp_v0;
+    AvPicNode *temp_v0;
 
-    temp_v0 = arg0->dimPtr;
+    temp_v0 = arg0->m88.pic;
     if (temp_v0 != NULL) {
         return temp_v0->unk04;
     }
-    return arg0->f94;
+    return arg0->m90.unk04;
 }
 
 s32 func_0001FFD8(MsvAvFilter *arg0) {
-    MsvDimPair *temp_v0;
+    AvPicNode *temp_v0;
 
-    temp_v0 = arg0->dimPtr;
+    temp_v0 = arg0->m88.pic;
     if (temp_v0 != NULL) {
         return temp_v0->unk08;
     }
-    return arg0->f98;
+    return arg0->m90.unk08;
 }
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0001FFF4);
@@ -2440,7 +2657,7 @@ s32 Obj26E08_103::Method_20064(s32 *out) {
 
 s32 func_0002011C(MsvAvFilter *arg0, s32 *arg1) {
     if (arg1 != NULL) {
-        *arg1 = arg0->unkA4;
+        *arg1 = arg0->mDC;
     }
     return 0;
 }
@@ -2507,35 +2724,35 @@ extern "C" s32 func_00022A24(VideoStateObj *arg0, s32 arg1) {
 }
 
 s32 MsvAvFilter::Method_20B70(s32 mode, s32 a2, s32 a3) {
-    mEC = mode;
+    mE8 = mode;
     if (mode == 3) {
         f4C->v5C();
-        unkB4 = a2;
-        f4C->v24(a2, &mF8, &mF4);
-        mFC = true;
-        unkC4 = a3;
-        f4C->v24(a3, &m108, &m104);
-        m10C = true;
+        mEC = a2;
+        f4C->v24(a2, &mF4, &mF0);
+        mF8 = true;
+        mFC = a3;
+        f4C->v24(a3, &m104, &m100);
+        m108 = true;
         f4C->v60();
-        m110 = 0;
+        m10C = 0;
     } else if (mode == 2) {
         f4C->v5C();
-        m110 = unkA4;
-        f4C->v30(unkA4, &unkB4);
-        f4C->v34(unkA4, &mF8, &mF4);
-        mFC = true;
-        if (f4C->v38() == unkA4) {
-            f4C->v1C(&unkC4);
+        m10C = mDC;
+        f4C->v30(mDC, &mEC);
+        f4C->v34(mDC, &mF4, &mF0);
+        mF8 = true;
+        if (f4C->v38() == mDC) {
+            f4C->v1C(&mFC);
         } else {
-            f4C->v30(unkA4 + 1, &unkC4);
+            f4C->v30(mDC + 1, &mFC);
         }
-        unkC4 -= 0xBBB;
-        f4C->v24(unkC4, &m108, &m104);
-        m10C = true;
+        mFC -= 0xBBB;
+        f4C->v24(mFC, &m104, &m100);
+        m108 = true;
         f4C->v60();
     } else {
-        mFC = false;
-        m10C = false;
+        mF8 = false;
+        m108 = false;
     }
     return 0;
 }
@@ -2558,7 +2775,7 @@ void MsvAvFilter::Method_212D0(Arg_212D0 *arg) {
     this->f4C->v28(arg->f8, arg->f10, &out.f4);
     sce_paf_private_strncpy(out.name, arg->name, arg->f4);
     if (arg->f4 < 0x18) out.name[arg->f4] = 0;
-    out.f20 = this->unkA4;
+    out.f20 = this->mDC;
     out.f24 = (this->st60 == VID_PAUSED_2);
     switch (this->st60) {
         case 0: out.f28 = D_00049668[func_0001FFBC(this)]; break;

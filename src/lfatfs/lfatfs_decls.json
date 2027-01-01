@@ -44,7 +44,7 @@
     "df_rename": "s32 df_rename(SceIoIob *iob, const char *oldname);",
     "df_rmdir": "s32 df_rmdir(SceIoIob *iob, char *name);",
     "disk_read": "s32 disk_read(UFatUnit *unit, void *buf, s32 sector, s32 count);",
-    "func_00000000": "#if FW_VERSION < 201\ns32 func_00000000(u8 *ent, UFatUnit *unit, const char *path, s32 startClus, s32 *parentClus, s32 *dirOff, s32 *lfnOff);\n#else\ns32 func_00000000(s32 arg0);\n#endif",
+    "func_00000000": "#if FW_VERSION == 152\ns32 func_00000000(SceIoIob *iob, u8 *ent, UFatUnit *unit, const char *path, s32 startClus, s32 *parentClus, s32 *dirOff, s32 *lfnOff);\n#elif FW_VERSION < 201\ns32 func_00000000(u8 *ent, UFatUnit *unit, const char *path, s32 startClus, s32 *parentClus, s32 *dirOff, s32 *lfnOff);\n#else\ns32 func_00000000(s32 arg0);\n#endif",
     "func_00000000_v310": "s32 func_00000000_v310(s32 arg0);",
     "func_00000000_v311": "s32 func_00000000_v311(s32 arg0);",
     "func_00000000_v330": "s32 func_00000000_v330(s32 arg0);",

@@ -70,7 +70,7 @@ extern "C" s32 func_00016F20(char *a0, s32 *a1) {
 }
 
 void func_000179EC(s32 arg0, s32 arg1) {
-    func_00021DC0(arg0 + (0x200 + LAYOUT_103_P12), arg1);
+    func_00021DC0((MsvVolume21DC0 *)(arg0 + (0x200 + LAYOUT_103_P12)), arg1);
 }
 
 struct MixParam { s32 w[10]; };

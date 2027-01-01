@@ -884,7 +884,12 @@ typedef struct SceThreadmanInfo {
         u8 buf[0x84];
     } tmpInfo; /* refer-status scratch buffer (0x660 in 1.00) */
 #if FW_VERSION < 282
+#if FW_VERSION < 201
+    u8 unkTmpEnd[THREADMAN_TIMERINTR_OFF - THREADMAN_UID_OFF - THREADMAN_NUM_UID * 4 - 0x2C - 0x88];
+    s32 unk6E4; /* 0x728 (0x6E4 in 1.00) */
+#else
     u8 unkTmpEnd[THREADMAN_TIMERINTR_OFF - THREADMAN_UID_OFF - THREADMAN_NUM_UID * 4 - 0x2C - 0x84];
+#endif
     s32 unk6E8; /* system timer interrupt number (0x6E8 in 1.00) */
 #if FW_VERSION >= 152 && FW_VERSION < 201
     s32 profilerMode; /* 1 per-thread, 2 global (sceKernelRefer*Profiler) */

@@ -262,7 +262,66 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0002154C", D_00064B00);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0002154C", D_00064B10);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_0002194C);
+void Class_00064B30::vf4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
+    switch (type) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 8:
+    case 10:
+    default:
+        break;
+    case 7:
+        m44.Lock();
+        m44.Unlock();
+        break;
+    case 9:
+        m44.Lock();
+        if (m64 != 0) {
+            m44.Unlock();
+            return;
+        }
+        while (m80 != NULL) {
+            AvOutBlock *block = m80;
+            m80 = block->next;
+            if (m80 == NULL) {
+                m84 = &m80;
+            }
+            m44.Unlock();
+            vshVaudioOutputBlocking(m70, block->data);
+            m44.Lock();
+            if (m7C != NULL) {
+                m40->Post_000234EC((s32)m7C);
+            }
+            m7C = block;
+            if (m64 != 0) {
+                break;
+            }
+        }
+        if (m64 == 1) {
+            if (m80 != NULL) {
+                AvOutBlock *head = m80;
+                AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, false };
+                m88.Method_247F4((s32)&event);
+            }
+        } else if (m64 == 2) {
+            m84 = &m80;
+            m6C = -1;
+            m80 = NULL;
+            m7C = NULL;
+        } else if (m64 == 4) {
+            m64 = 1;
+        } else {
+            m64 = 3;
+        }
+        m44.Unlock();
+        break;
+    }
+}
 
 extern "C" void func_00021ADC(s32 a0, s32 a1, s32 a2, s32 a3) {
     if (!a2) {
@@ -372,16 +431,15 @@ extern "C" const s32 D_00064B1C[3];
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00021DC0(char *a0, u32 a1) {
+extern "C" s32 func_00021DC0(MsvVolume21DC0 *a0, u32 a1) {
     s32 t[3];
     s32 r = 0;
     t[0] = D_00064B1C[0]; t[1] = D_00064B1C[1]; t[2] = D_00064B1C[2];
     if (a1 < 3) {
         s32 v = (t[a1] << 15) >> 4;
-        volatile s32 *w = (volatile s32 *)(a0 + LAYOUT_103_P4);
-        w[0x1C] = v;
-        w[0x1D] = w[0x1C];
-        w[0x1E] = w[0x1D];
+        a0->vol[0] = v;
+        a0->vol[1] = a0->vol[0];
+        a0->vol[2] = a0->vol[1];
     } else {
         r = 1;
     }
@@ -391,19 +449,34 @@ extern "C" s32 func_00021DC0(char *a0, u32 a1) {
 
 #if FW_VERSION < 201
 extern "C" s32 func_00023408(void *);
-extern "C" s32 func_00021E2C(MsvQueOwner_18700 *);
+/* a stage of the player: its sink, its lock and the queue of the buffers which go through it */
+struct MsvStage21E2C {
+    u8 pad0[0x40 + PER_FW(0, 4, 4, 4)];
+    void *sink;
+    CMutex mutex;
+    u8 pad4C[0x14];
+    s32 unk60;
+    s32 state;
+    u8 pad68[4];
+    s32 unk6C;
+    u8 pad70[0xC];
+    s32 unk7C;
+    s32 head;
+    s32 *tail;
+};
+extern "C" s32 func_00021E2C(MsvStage21E2C *);
 #endif
 
 #if FW_VERSION == 100
-s32 func_00021E2C(MsvQueOwner_18700 *a) {
+s32 func_00021E2C(MsvStage21E2C *a) {
     a->mutex.Lock();
-    func_00023408(*(void **)((u8 *)a + 0x40));
-    *(s32 *)((u8 *)a + 0x84) = (s32)((u8 *)a + 0x80);
-    a->unk64 = 2;
-    *(s32 *)((u8 *)a + 0x6C) = -1;
-    *(s32 *)((u8 *)a + 0x80) = 0;
-    *(s32 *)((u8 *)a + 0x7C) = 0;
-    *(s32 *)((u8 *)a + 0x60) = 0;
+    func_00023408(a->sink);
+    a->tail = &a->head;
+    a->state = 2;
+    a->unk6C = -1;
+    a->head = 0;
+    a->unk7C = 0;
+    a->unk60 = 0;
     a->mutex.Unlock();
     return 0;
 }
@@ -568,32 +641,6 @@ s32 func_00021DA8(volatile s32 *a) {
     a[0x78 / 4] = a[0x7C / 4];
     return 0;
 }
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021DC0);
-
-s32 func_00021E2C(MsvQueOwner_18700 *a) {
-    a->mutex.Lock();
-    func_00023408(*(void **)((u8 *)a + 0x44));
-    *(s32 *)((u8 *)a + 0x88) = (s32)((u8 *)a + 0x84);
-    *(s32 *)((u8 *)a + 0x68) = 2;
-    *(s32 *)((u8 *)a + 0x70) = -1;
-    *(s32 *)((u8 *)a + 0x84) = 0;
-    *(s32 *)((u8 *)a + 0x80) = 0;
-    *(s32 *)((u8 *)a + 0x64) = 0;
-    a->mutex.Unlock();
-    return 0;
-}
-
-s32 MsvQueOwner_18700::Post_00021E98() {
-    CMsg msg;
-
-    msg.type = 7;
-    msg.arg0 = 0;
-    msg.arg1 = 0;
-    msg.arg2 = 0;
-    que.Push(&msg);
-    return 0;
-}
 #endif
 
 #if FW_VERSION == 103
@@ -626,7 +673,66 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0002154C", D_00064B00);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0002154C", D_00064B10);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_0002194C);
+void Class_00064B30::vf4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
+    switch (type) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 8:
+    case 10:
+    default:
+        break;
+    case 7:
+        m44.Lock();
+        m44.Unlock();
+        break;
+    case 9:
+        m44.Lock();
+        if (m64 != 0) {
+            m44.Unlock();
+            return;
+        }
+        while (m80 != NULL) {
+            AvOutBlock *block = m80;
+            m80 = block->next;
+            if (m80 == NULL) {
+                m84 = &m80;
+            }
+            m44.Unlock();
+            vshVaudioOutputBlocking(m70, block->data);
+            m44.Lock();
+            if (m7C != NULL) {
+                m40->Post_000234EC((s32)m7C);
+            }
+            m7C = block;
+            if (m64 != 0) {
+                break;
+            }
+        }
+        if (m64 == 1) {
+            if (m80 != NULL) {
+                AvOutBlock *head = m80;
+                AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, false };
+                m88.Method_247F4((s32)&event);
+            }
+        } else if (m64 == 2) {
+            m84 = &m80;
+            m6C = -1;
+            m80 = NULL;
+            m7C = NULL;
+        } else if (m64 == 4) {
+            m64 = 1;
+        } else {
+            m64 = 3;
+        }
+        m44.Unlock();
+        break;
+    }
+}
 
 extern "C" void func_00021ADC(s32 a0, s32 a1, s32 a2, s32 a3) {
     if (!a2) {
@@ -676,19 +782,62 @@ s32 func_00021DA8(volatile s32 *a) {
     a[0x78 / 4] = a[0x7C / 4];
     return 0;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021DC0);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_00021DC0(MsvVolume21DC0 *a0, u32 a1) {
+    s32 t[3];
+    s32 r = 0;
+    t[0] = D_00064B1C[0]; t[1] = D_00064B1C[1]; t[2] = D_00064B1C[2];
+    if (a1 < 3) {
+        s32 v = (t[a1] << 15) >> 4;
+        a0->vol[0] = v;
+        a0->vol[1] = a0->vol[0];
+        a0->vol[2] = a0->vol[1];
+    } else {
+        r = 1;
+    }
+    return r;
+}
+#endif
 
-s32 func_00021E2C(MsvQueOwner_18700 *a) {
-    ((CMutex *)((u8 *)a + 0x48))->Lock();
-    func_00023408(*(void **)((u8 *)a + 0x44));
-    *(s32 *)((u8 *)a + 0x88) = (s32)((u8 *)a + 0x84);
-    *(s32 *)((u8 *)a + 0x68) = 2;
-    *(s32 *)((u8 *)a + 0x70) = -1;
-    *(s32 *)((u8 *)a + 0x84) = 0;
-    *(s32 *)((u8 *)a + 0x80) = 0;
-    *(s32 *)((u8 *)a + 0x64) = 0;
-    ((CMutex *)((u8 *)a + 0x48))->Unlock();
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00021E2C(MsvStage21E2C *a) {
+    a->mutex.Lock();
+    func_00023408(a->sink);
+    a->tail = &a->head;
+    a->state = 2;
+    a->unk6C = -1;
+    a->head = 0;
+    a->unk7C = 0;
+    a->unk60 = 0;
+    a->mutex.Unlock();
+    return 0;
+}
+
+s32 MsvQueOwner_18700::Post_00021E98() {
+    CMsg msg;
+
+    msg.type = 7;
+    msg.arg0 = 0;
+    msg.arg1 = 0;
+    msg.arg2 = 0;
+    que.Push(&msg);
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
+s32 func_00021E2C(MsvStage21E2C *a) {
+    a->mutex.Lock();
+    func_00023408(a->sink);
+    a->tail = &a->head;
+    a->state = 2;
+    a->unk6C = -1;
+    a->head = 0;
+    a->unk7C = 0;
+    a->unk60 = 0;
+    a->mutex.Unlock();
     return 0;
 }
 

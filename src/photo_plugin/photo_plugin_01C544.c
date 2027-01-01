@@ -163,7 +163,9 @@ VStrC func_0001E5D8(const PhStrHolder *h) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001E5D8);
+Str_0000389C func_0001E5D8(const PhStrHolder *h) {
+    return Str_0000389C(h->str.buf);
+}
 
 Class_00025020_2::~Class_00025020_2() {
 }
@@ -285,8 +287,9 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EDF8);
 #if FW_VERSION < 150
 Class_00025068::Class_00025068(Str_0000389C path, s32 x) : Class_00024F30(path, x) {
 }
+#endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EB30);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F038);
@@ -300,7 +303,6 @@ extern "C" PhSortKey func_0001EF68(struct PhSortItem *it) {
 }
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F2A4);
-#endif
 #endif
 
 #if FW_VERSION == 100
@@ -354,6 +356,7 @@ void PhScanCtx::Scan() {
 }
 
 // symbol: func_0001D1F4
+
 void func_0001D1F4(PhSortOwner *o) {
     Arr_0001E1E4 *arr = &o->items;
     u32 n = arr->count;
@@ -373,6 +376,7 @@ void func_0001D1F4(PhSortOwner *o) {
 }
 
 // symbol: func_0001EF68
+
 /* (folder number, file number) parsed from the names */
 PhSortKey func_0001EF68(struct PhSortItem *it) {
     Str_0000389C dir = it->Parent()->GetName();
@@ -388,9 +392,11 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001EF68);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F06C);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F178);
+Str_0000389C PhTitleOf(Class_00024FE0 *o);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F25C);
+Class_00025040::Class_00025040(Class_00024FE0 *c, s32 x)
+    : Class_00024FE0(PhTitleOf(c), x), child(c) {
+}
 
 extern "C" s32 func_0001F340(PhEntryUser *u) {
     s32 total = u->GetFileSize((const char **) &u->entry->child->GetName());
@@ -404,9 +410,17 @@ extern "C" s32 func_0001F340(PhEntryUser *u) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F428);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001F570);
+/* true for a file without the owner's write permission bit */
+extern "C" s32 func_0001F570(void *path) {
+    PhIoStat st;
+    s32 ret = 1;
 
-extern "C" s32 func_0001F570(void *arg0);
+    if (sceIoGetstat((const char *) path, &st) != 0 || (st.st_mode & 0x80)) {
+        ret = 0;
+    }
+    return ret;
+}
+
 extern "C" bool func_0001F5AC(PhEntryUser *u) {
     if (u->entry != 0) {
         if (func_0001F570(u->entry->child->GetName().buf) != 0) {
@@ -462,6 +476,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01C544", D_00026158);
 
 #if FW_VERSION == 100
 // symbol: func_0001D3F8
+
 s32 func_0001D3F8(void **a, void **b) {
     void *bo = *b;
     PhSortKey x = func_0001EF68(*a);
@@ -478,7 +493,6 @@ s32 func_0001D3F8(void **a, void **b) {
     }
     return y.lo < x.lo;
 }
-
 #endif
 
 #if FW_VERSION < 150
@@ -601,18 +615,7 @@ Str_0000389C Item1D690::GetTag(u32 tag) {
     }
     return Str_0000389C(D_00024168);
 }
-#endif
 
-#if FW_VERSION == 103
-
-
-
-
-
-
-#endif
-
-#if FW_VERSION < 150
 void func_0001D8DC(void **arg0, s32 arg1, s32 arg2) {
     void **temp_v0;
 
@@ -627,6 +630,7 @@ void func_0001D8DC(void **arg0, s32 arg1, s32 arg2) {
 
 #if FW_VERSION == 100
 // symbol: func_0001D924
+
 u16 PhOrientItem2::GetOrient2() {
     Class_000250D0 *s = info->state;
 
@@ -645,6 +649,7 @@ u16 PhOrientItem2::GetOrient2() {
 }
 
 // symbol: func_0001D9C8
+
 s32 func_0001D9C8(PhEntryUser *u) {
     s32 total = u->GetFileSize((const char **) &u->entry->child->GetName());
     Arr_0001F8C4 list(u->entry->items);
@@ -710,6 +715,7 @@ s32 func_0001DBF8(void *arg0) {
 }
 
 // symbol: func_0001DC34
+
 bool func_0001DC34(PhEntryUser *u) {
     if (u->entry != 0) {
         if (func_0001DBF8(u->entry->child->GetName().buf) != 0) {
@@ -797,9 +803,17 @@ extern "C" s32 func_0001D9C8(PhEntryUser *u) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001DAB0);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01C544", func_0001FA80);
+/* true for a file without the owner's write permission bit */
+extern "C" s32 func_0001FA80(void *path) {
+    PhIoStat st;
+    s32 ret = 1;
 
-extern "C" s32 func_0001FA80(void *arg0);
+    if (sceIoGetstat((const char *) path, &st) != 0 || (st.st_mode & 0x80)) {
+        ret = 0;
+    }
+    return ret;
+}
+
 extern "C" bool func_0001DC34(PhEntryUser *u) {
     if (u->entry != 0) {
         if (func_0001FA80(u->entry->child->GetName().buf) != 0) {
@@ -874,9 +888,12 @@ __asm__(".section .rodata\n.space 12\n.previous");
 #if FW_VERSION >= 103 && FW_VERSION < 201
 /* 8-byte header (offset-to-top, RTTI) of the vtable that starts the next object's rodata, after its
    alignment word in 1.00/1.03 */
-#if FW_VERSION < 150
-extern const u32 D_000261E0_vtbl_hdr[3] = { 0, 0, 0 };
-#else
-extern const u32 D_00025040_vtbl_hdr[2] = { 0, 0 };
 #endif
+
+#if FW_VERSION == 103
+extern const u32 D_000261E0_vtbl_hdr[3] = { 0, 0, 0 };
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern const u32 D_00025040_vtbl_hdr[2] = { 0, 0 };
 #endif

@@ -19,43 +19,23 @@ struct VStrTmp5FD60 {
         func_00001340((s32)this, (s32)s);
     }
 };
-#endif
 
-#if FW_VERSION == 100
 Class_0005FD60::Class_0005FD60() : base4() {
     Class_0005FD60((const VStr &)VStrTmp5FD60(0));
     s32 unused[2];
 }
-#elif FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_0004733C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000473C0);
-#endif
-
-#if FW_VERSION < 201
 Class_0005FD60::Class_0005FD60(const VStr &s)
     : base4(s), unk8038(0), unk803C(0), unk8040(0xF0000000), unk8044(0), unk8048(0), unk804C(0),
       unk8054(0), unk8058(0), unk8060(0), unk8064(0) {}
-#endif
 
-#if FW_VERSION < 201
 Class_0005FD60::~Class_0005FD60() {
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_000475A0(s32 arg0) {
     return func_0005620C((Self56128 *)(arg0 + 4));
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_000475A0(s32 arg0) {
-    return func_0005620C((Self56128 *)(arg0 + 4));
-}
-#endif
-
-#if FW_VERSION < 201
 void func_000475BC(s32 arg0) {
     func_0005629C((MusicIoBuf8000 *)(arg0 + 4));
 }
@@ -67,8 +47,12 @@ void func_000475D8(s32 arg0) {
 struct S_475F4 {
     s32 w0;
     s32 w4;
+#if FW_VERSION == 100
     u8 pad8[0x8040];
-    volatile s32 w8048;
+#else
+    u8 pad8[0x2004C];
+#endif
+    volatile s32 w8048;     /* 1.03 and later: +0x20054 */
     s32 Method_475F4(s32 mode, s32 a2, s32 a3);
     s32 CheckReady();
 };
@@ -82,13 +66,13 @@ s32 S_475F4::Method_475F4(s32 mode, s32 a2, s32 a3) {
     }
     switch (mode) {
     case 0:
-        func_00056314(&this->w4, 0, 0, 0);
+        func_00056314(&this->w4, MU_SEEK_MODE(0), 0, 0);
         return 1;
     case 1:
-        func_00056314(&this->w4, 1, a2 * this->w8048, a3 * this->w8048);
+        func_00056314(&this->w4, MU_SEEK_MODE(1), a2 * this->w8048, a3 * this->w8048);
         return 1;
     case 2:
-        func_00056314(&this->w4, 2, a2 * this->w8048, a3 * this->w8048);
+        func_00056314(&this->w4, MU_SEEK_MODE(2), a2 * this->w8048, a3 * this->w8048);
         return 1;
     default:
         return 0;
@@ -96,8 +80,73 @@ s32 S_475F4::Method_475F4(s32 mode, s32 a2, s32 a3) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_04733C", func_000475F4);
+#if FW_VERSION == 103
+extern "C" void func_00058FF4(void *, s32, s32, s32);
+
+s32 S_475F4::Method_475F4(s32 mode, s32 a2, s32 a3) {
+    if (CheckReady() < 0) {
+        return 0;
+    }
+    switch (mode) {
+    case 0:
+        func_00058FF4(&this->w4, MU_SEEK_MODE(0), 0, 0);
+        return 1;
+    case 1:
+        func_00058FF4(&this->w4, MU_SEEK_MODE(1), a2 * this->w8048, a3 * this->w8048);
+        return 1;
+    case 2:
+        func_00058FF4(&this->w4, MU_SEEK_MODE(2), a2 * this->w8048, a3 * this->w8048);
+        return 1;
+    default:
+        return 0;
+    }
+}
+#endif
+
+#if FW_VERSION == 150
+extern "C" void func_0005AB0C(void *, s32, s32, s32);
+
+s32 S_475F4::Method_475F4(s32 mode, s32 a2, s32 a3) {
+    if (CheckReady() < 0) {
+        return 0;
+    }
+    switch (mode) {
+    case 0:
+        func_0005AB0C(&this->w4, MU_SEEK_MODE(0), 0, 0);
+        return 1;
+    case 1:
+        func_0005AB0C(&this->w4, MU_SEEK_MODE(1), a2 * this->w8048, a3 * this->w8048);
+        return 1;
+    case 2:
+        func_0005AB0C(&this->w4, MU_SEEK_MODE(2), a2 * this->w8048, a3 * this->w8048);
+        return 1;
+    default:
+        return 0;
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" void func_0005A4B4(void *, s32, s32, s32);
+
+s32 S_475F4::Method_475F4(s32 mode, s32 a2, s32 a3) {
+    if (CheckReady() < 0) {
+        return 0;
+    }
+    switch (mode) {
+    case 0:
+        func_0005A4B4(&this->w4, MU_SEEK_MODE(0), 0, 0);
+        return 1;
+    case 1:
+        func_0005A4B4(&this->w4, MU_SEEK_MODE(1), a2 * this->w8048, a3 * this->w8048);
+        return 1;
+    case 2:
+        func_0005A4B4(&this->w4, MU_SEEK_MODE(2), a2 * this->w8048, a3 * this->w8048);
+        return 1;
+    default:
+        return 0;
+    }
+}
 #endif
 
 #if FW_VERSION < 201
