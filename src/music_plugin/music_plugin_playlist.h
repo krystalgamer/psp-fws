@@ -70,12 +70,22 @@ static inline MusicDeviceNode *GetDevice(Class_0005CF20 *node) {
 
 /* created by func_00000180, deleted by func_000020C4 */
 struct MusicDatabase {
+#if FW_VERSION >= 103
+    u8 pad0[0x860];
+#else
     u8 pad0[0x858];
+#endif
     MusicDatabase(s32 lang, s32 a, s32 b, s32 c);
     ~MusicDatabase();
 };
 struct MusicPlayer {
+#if FW_VERSION >= 150
+    u8 pad4[0x18 - 4];
+#elif FW_VERSION >= 103
+    u8 pad4[0x124 - 4];
+#else
     u8 pad4[0x420 - 4];
+#endif
     MusicPlayer(MusicDatabase *database);
     virtual ~MusicPlayer();
 };

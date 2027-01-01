@@ -216,6 +216,14 @@ typedef struct {
     u8 pad26[2];
 } SceWlanWakeUp;
 
+/* system event handler parameter: +0x04 in the resume events, +0x10 in the suspend query (0x100) */
+typedef struct {
+    u32 unk0;
+    u32 *resume;                /* 0x04 */
+    u32 unk8[2];
+    u32 *busy;                  /* 0x10 bit 0x10: keep the WLAN power on */
+} SceWlanSysEventParam;
+
 /* background scan request for the wake-up network (command 0x204) */
 typedef struct {
     u32 unk0;
@@ -1362,6 +1370,8 @@ extern SceWlanMsg D_0002A820;
 extern SceWlanMsg D_0002A83C;
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern SceWlanMsg D_0002A858;
+extern s32 D_0002A7F4; /* low battery when the suspend started */
+extern SceWlanWakeUp D_0002A7F8; /* 1.50: D_0002A038 */
 #endif
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern u16 D_0002A880;

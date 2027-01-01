@@ -5,72 +5,9 @@
 #include "common.h"
 #include "k1.h"
 #include "wlan_decls.h"
+#include "wlan_bus.h"
 
 #if FW_VERSION < 150
-static inline void waitBusReady(SceWlanBus *bus, u32 timeout) {
-    u32 bits;
-    s32 intr;
-    u32 st;
-
-    intr = sceKernelCpuSuspendIntr();
-    st = *bus->statusReg;
-    sceKernelCpuResumeIntrWithSync(intr);
-    if ((st & 0x4000) == 0) {
-        sceKernelWaitEventFlag(bus->evf, 4, 1, &bits, (timeout != 0) ? &timeout : NULL);
-        sceKernelClearEventFlag(bus->evf, ~4);
-    }
-}
-
-static inline s32 waitBusDone(SceWlanBus *bus, u32 timeout) {
-    u32 bits;
-    s32 intr;
-    u32 st;
-    s32 ret;
-
-    intr = sceKernelCpuSuspendIntr();
-    st = *bus->statusReg;
-    sceKernelCpuResumeIntrWithSync(intr);
-    if ((st & 0x1000) == 0) {
-        ret = sceKernelWaitEventFlag(bus->evf, 2, 1, &bits, (timeout != 0) ? &timeout : NULL);
-        sceKernelClearEventFlag(bus->evf, ~2);
-        if (ret == (s32)0x800201A8)
-            return -1;
-        intr = sceKernelCpuSuspendIntr();
-        st = *bus->statusReg;
-        sceKernelCpuResumeIntrWithSync(intr);
-    }
-    if (st & 0x200)
-        return -2;
-    if (st & 0x100)
-        return -1;
-    return 0;
-}
-
-static inline u32 readBusData(SceWlanBus *bus) {
-    s32 intr = sceKernelCpuSuspendIntr();
-    u32 val = *bus->reg10;
-    sceKernelCpuResumeIntrWithSync(intr);
-    return val;
-}
-
-static inline void writeBusData(SceWlanBus *bus, u32 val) {
-    s32 intr = sceKernelCpuSuspendIntr();
-    *bus->reg10 = val;
-    sceKernelCpuResumeIntrWithSync(intr);
-}
-
-static inline void maskBusCtrl(SceWlanBus *bus, u32 mask) {
-    s32 intr = sceKernelCpuSuspendIntr();
-    *bus->reg &= mask;
-    sceKernelCpuResumeIntrWithSync(intr);
-}
-
-static inline void writeBusCmd(SceWlanBus *bus, u32 cmd) {
-    s32 intr = sceKernelCpuSuspendIntr();
-    *bus->cmdReg = cmd;
-    sceKernelCpuResumeIntrWithSync(intr);
-}
-
 /* Read the chip's status byte; an interface error is retried up to six times. */
 s32 func_000091D4(SceWlanBus *bus, u8 *out) {
     u32 pkt[4];
@@ -317,4 +254,66 @@ SceWlanMac *func_00007F30(SceWlanSoftc *sc) {
     }
     return mac;
 }
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/wlan_000091D4", func_000091D4);
+
+INCLUDE_ASM("nonmatchings/wlan_000091D4", func_00009468);
+
+#if FW_VERSION == 150
+s32 func_000097DC(SceWlanBus *bus, u32 *out, u32 cmd) {
+    s32 ret = 0;
+    s32 r;
+
+    setBusCtrl(bus, 0xA00);
+
+    if (waitBusIdle(bus) < 0) {
+        ret = -1;
+        goto out;
+    }
+
+    maskBusCtrl(bus, ~0x100);
+    writeBusCmd(bus, cmd | 0x4000);
+    waitBusReady(bus, 1000);
+    out[0] = readBusData(bus);
+    waitBusReady(bus, 1000);
+    out[1] = readBusData(bus);
+
+    r = waitBusDone(bus, 1000);
+    if (r != 0) {
+        if (r == -2)
+            goto out;
+        if (r == -1)
+            ret = -1;
+    }
+
+    setBusCtrl(bus, 0x800);
+out:
+    return ret;
+}
+#else
+INCLUDE_ASM("nonmatchings/wlan_000091D4", func_000097DC);
+#endif
+
+INCLUDE_ASM("nonmatchings/wlan_000091D4", func_00007C78);
+
+s32 func_00008AF8(SceWlanBus *bus, u32 *data, s32 unused) {
+    setBusCtrl(bus, 0xA00);
+    if (waitBusIdle(bus) < 0)
+        return -1;
+    setBusCtrl(bus, 0x100);
+    if (waitBusCmdEnd(bus) < 0)
+        return -1;
+    writeBusCmd(bus, 0x9007);
+    waitBusReady(bus, 1000);
+    writeBusData(bus, data[0]);
+    waitBusReady(bus, 1000);
+    writeBusData(bus, data[1]);
+    return 0;
+}
+
+INCLUDE_ASM("nonmatchings/wlan_000091D4", func_00008CC8);
+
+INCLUDE_ASM("nonmatchings/wlan_000091D4", func_00008FBC);
 #endif
