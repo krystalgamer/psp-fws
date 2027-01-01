@@ -968,6 +968,8 @@ struct VMapVal {
     Str_00003E3C str;
     VMapVal(Type a) : unk0(a), str(Str_00003E3C::kNoAlloc) {}
     VMapVal(Type a, s32 b) : unk0(a), unk4(b), str(VAlloc()) {}
+    VMapVal(s32 v, const VAlloc &a = VAlloc()) : unk0(Int), unk4(v) {}
+    VMapVal(const char *s, const VAlloc &a = VAlloc()) : unk0(String) { str = s; }
     VMapVal() : unk0((Type) 0), unk4(0), str(Str_00003E3C::kNoAlloc) {}
 };
 #endif
@@ -3099,7 +3101,7 @@ void func_00006530(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 void func_000065EC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 #endif
 void func_00006654(s32, s32);
-void func_00006764(s32 a, s32 b);
+void LoadPlugin_Exec(s32 kind, s32 mode); /* name from its __FUNCTION__ string at 1.02 */
 #if FW_VERSION < 201
 s32 func_0000FC50(Unk_D_0003089C *m, s32 a);
 #endif
@@ -3133,11 +3135,7 @@ extern "C" void func_00007EC4(s32 kind, s32 mode);
 s32 func_00007EC4(s32, s32);
 #endif
 s32 func_00007F34(s32 kind);
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00008224(s32 id, s32 arg);
-#else
 void func_00008224(void);
-#endif
 void func_000082CC(s32 a, s32 b);
 s32 func_00008304(s32 kind);
 s32 func_0000837C(s32 kind);

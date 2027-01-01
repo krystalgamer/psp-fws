@@ -1436,7 +1436,7 @@ extern "C" void func_0000743C(void *a, VmEv7C5C *ev) {
     }
 }
 
-extern "C" void func_00007A9C(s32 a, s32 b);
+extern "C" void LoadPlugin_Exec(s32 a, s32 b);
 extern "C" void func_00007614(s32 arg0);
 extern "C" s32 func_0000DB3C(Unk_D_0003089C *m, s32 a, s32 b);
 /* run entry `item` of the menu `kind` once the disc may be used */
@@ -1449,7 +1449,7 @@ void func_000074D0(s32 kind, s32 item) {
     D_0003089C->unk120 = kind;
     D_0003089C->unk124 = item;
     if (kind == 1) {
-        func_00007A9C(1, item);
+        LoadPlugin_Exec(1, item);
         return;
     }
     if (kind != 14) {
@@ -1672,7 +1672,7 @@ void func_00007CF0(s32 kind, s32 item) {
     D_0003089C->unk120 = kind;
     D_0003089C->unk124 = item;
     if (kind == 1) {
-        func_00008224(1, item);
+        LoadPlugin_Exec(1, item);
         return;
     }
     if (kind != 14) {
@@ -1903,7 +1903,7 @@ extern "C" void func_0000743C(void *a, VmEv7C5C *ev) {
     }
 }
 
-extern "C" void func_000079C4(s32 a, s32 b);
+extern "C" void LoadPlugin_Exec(s32 a, s32 b);
 extern "C" void func_00007614(s32 arg0);
 extern "C" s32 func_0000DB3C(Unk_D_0003089C *m, s32 a, s32 b);
 /* run entry `item` of the menu `kind` once the disc may be used */
@@ -1916,7 +1916,7 @@ void func_000074D0(s32 kind, s32 item) {
     D_0003089C->unk120 = kind;
     D_0003089C->unk124 = item;
     if (kind == 1) {
-        func_000079C4(1, item);
+        LoadPlugin_Exec(1, item);
         return;
     }
     if (kind != 14) {
@@ -2105,7 +2105,7 @@ void func_000065EC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 #elif FW_VERSION >= 150 && FW_VERSION < 152
         func_0001228C(D_0003089C, 0);
 #endif
-        func_00006764(D_0003089C->unk120, D_0003089C->unk124);
+        LoadPlugin_Exec(D_0003089C->unk120, D_0003089C->unk124);
     } else {
         D_0001A9D0++;
     }
@@ -2116,15 +2116,364 @@ void func_000065EC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029E20);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_000179DC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029E30);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION == 102
+#define BAR_TICK func_00006C4C
+#define PLUGIN_LOADED func_00008834
+#define GAME_PLUGIN_LOADED func_000088A4
+#define PLUGIN_REFUSED func_000089F4
+#define BAR_LOCK func_0000FC50
+#elif FW_VERSION == 103
+#define BAR_TICK func_00006C54
+#define PLUGIN_LOADED func_00008908
+#define GAME_PLUGIN_LOADED func_00008978
+#define PLUGIN_REFUSED func_00008A98
+#define BAR_LOCK func_0000FC50
+#else
+#define BAR_TICK func_00007480
+#define PLUGIN_LOADED func_000090AC
+#define GAME_PLUGIN_LOADED func_00009114
+#define PLUGIN_REFUSED func_00009248
+#define BAR_LOCK func_0001228C
+#endif
+extern "C" void BAR_TICK(paf::PhWidget *, paf::PhTimer *, int, void *);
+extern "C" void PLUGIN_LOADED(void);
+extern "C" void GAME_PLUGIN_LOADED(paf::View *view);
+extern "C" void PLUGIN_REFUSED(void);
+static inline void SetArg(VMap &m, const char *key, s32 v) {
+    Str_00003E3C k;
+    k = key;
+    m[k] = VMapVal(v);
+}
+static inline void SetArg(VMap &m, const char *key, const char *s) {
+    Str_00003E3C k;
+    k = key;
+    m[k] = VMapVal(s);
+}
+static inline void CopyPtr(void *&dst, void *const &src) { dst = src; }
+/* take over the callbacks of a plugin; which ones and in which order differs from plugin to plugin */
+#if FW_VERSION == 102
+typedef VmViewCallbacks PluginCallbacks;
+#define CLOSE_CB unk8
+#else
+typedef VmPluginIface PluginCallbacks;
+#define CLOSE_CB unkC
+#endif
+static inline void CopyCallbacks(VmViewCallbacks &dst, const PluginCallbacks &src) {
+    CopyPtr(dst.unk0, src.unk0);
+    CopyPtr(dst.unk4, src.unk4);
+    CopyPtr(dst.unk8, src.CLOSE_CB);
+}
+static inline void CopyCallbacksPhoto(VmViewCallbacks &dst, const PluginCallbacks &src) {
+    CopyPtr(dst.unk0, src.unk0);
+    CopyPtr(dst.unk4, src.unk4);
+#if FW_VERSION >= 103
+    CopyPtr(dst.unk103_8, src.unk8);
+#endif
+    CopyPtr(dst.unk8, src.CLOSE_CB);
+}
+static inline void CopyCallbacksMsVideo(VmViewCallbacks &dst, const PluginCallbacks &src) {
+    CopyPtr(dst.unk0, src.unk0);
+    CopyPtr(dst.unk8, src.CLOSE_CB);
+    CopyPtr(dst.unk4, src.unk4);
+}
+static inline void CopyCallbacksVideo(VmViewCallbacks &dst, const PluginCallbacks &src) {
+    CopyPtr(dst.unk0, src.unk0);
+    CopyPtr(dst.unk8, src.CLOSE_CB);
+    CopyPtr(dst.unk4, src.unk4);
+#if FW_VERSION >= 150
+    CopyPtr(dst.unk103_8, src.unk8);
+#endif
+}
+static inline paf::View *FindPlugin(const char *name) { return (paf::View *) paf::View::Find(name); }
+#if FW_VERSION >= 103
+#define CLEAR_BUSY(m) (m)->unk2C &= ~0x200
+#else
+#define CLEAR_BUSY(m)
+#endif
+/* the interface of a plugin: open, resume, ... with the mode */
+struct PluginIface { s32 (*f0)(s32); void (*f4)(void); void (*f8)(void); s32 (*fC)(s32); };
+/* the plugin is already loaded: run entry `n` of its interface, give the bar its focus back */
+#define START(fn) static inline void Start_##fn(const char *name, s32 mode) { \
+    paf::View *v = FindPlugin(name); \
+    if (v != 0) { \
+        PluginIface *iface = (PluginIface *) v->GetInterface(1); \
+        if (iface != 0) { \
+            iface->fn(mode); \
+            D_0003089C->xmbar->KillTimerCB(0x78); \
+        } \
+        func_0000E204(D_0003089C, 0); \
+        BAR_LOCK(D_0003089C, 0); \
+        CLEAR_BUSY(D_0003089C); \
+    } \
+}
+START(f0)
+START(fC)
+#define LOAD(prx_, rco_, mode_, prio_, heap_, flag4C_, done_) do { \
+    paf::Module mod(prx_, 0, 0); \
+    PluginCallbacks *iface = (PluginCallbacks *) mod.GetInterface(1); \
+    paf::View::InitParam param; \
+    param.name = name; \
+    param.module = "topmenu_plugin"; \
+    CopyCallbacks(param.callbacks, *iface); \
+    param.rco = rco_; \
+    if (heap_ != 0) param.unk38 = heap_; \
+    if (prio_ != 0) param.unk34 = prio_; \
+    SetArg(param.map, "action", mode_); \
+    param.unk4C = flag4C_; \
+    paf::View::Load(param, (void (*)(paf::View *)) done_); \
+} while (0)
+/* open the plugin of entry `kind` (1 top menu, 2 settings, 3 network, 4 update, 5 photo, 6 music, 7/8 video, 9 video on
+   memory stick, 10 saved data, 11 netplay, 14 game); `mode`: what it is to do. A loaded plugin is only started. */
+extern "C" void LoadPlugin_Exec(s32 kind_, s32 mode) {
+    s32 kind = kind_;
+#if FW_VERSION == 152
+    if ((kind == 6 && (mode == 2 || mode == 3)) || (kind == 8 && (mode == 0 || mode == 1)) || (kind == 7 && (mode == 3 || mode == 4)) || (kind == 14 && (mode == 0 || mode == 1))) {
+#else
+    if ((kind == 6 && (mode == 2 || mode == 3)) || (kind == 8 && (mode == 0 || mode == 1 || mode == 3 || mode == 4)) || (kind == 14 && (mode == 0 || mode == 1))) {
+#endif
+        if (D_0003089C->disc.unk4 != D_0003089C->unkB8->unk60()) {
+            PLUGIN_REFUSED();
+            return;
+        }
+    } else if (kind == 5 || (kind == 6 && (mode == 0 || mode == 1)) || (kind == 14 && mode == 2)) {
+        if (D_0003089C->unk102_84 != D_0003089C->unkB8->unk64()) {
+            PLUGIN_REFUSED();
+            return;
+        }
+    }
+    const char *name;
+#if FW_VERSION == 152
+    if (kind == 8) {
+        if (D_0003089C->disc.unk102_50 == 8) {
+            D_0003089C->unk152_64 = 2;
+        } else {
+            D_0003089C->unk152_64 = 3;
+        }
+    }
+#endif
+    switch ((u32) kind) {
+    case 0:
+    case 13:
+    default:
+        PLUGIN_REFUSED();
+        return;
+    case 1:
+        Start_f0("topmenu_plugin", mode);
+        D_0003089C->xmbar->SetInterval(0x78, 16.66f, BAR_TICK, D_0003089C->xmbar);
+        return;
+    case 2:
+        name = "sysconf_plugin";
+        if (FindPlugin(name) != 0) {
+            Start_f0(name, mode);
+        } else {
+            paf::Module mod("flash0:/vsh/module/sysconf_plugin.prx", 0, 0);
+            PluginCallbacks *iface = (PluginCallbacks *) mod.GetInterface(1);
+            paf::View::InitParam param;
+            param.name = name;
+            param.module = "topmenu_plugin";
+            CopyCallbacks(param.callbacks, *iface);
+            param.rco = "flash0:/vsh/resource/sysconf_plugin.rco";
+#if FW_VERSION == 102
+            param.unk38 = 0x100000;
+#else
+            param.unk38 = 0x120000;
+#endif
+            param.unk34 = 0x31;
+            SetArg(param.map, "action", mode);
+            param.unk4C = 0xC;
+            paf::View::Load(param, (void (*)(paf::View *)) PLUGIN_LOADED);
+        }
+        break;
+    case 3:
+        name = "netconf_plugin";
+        if (FindPlugin(name) != 0) {
+            Start_fC(name, mode);
+        } else {
+            paf::Module mod("flash0:/vsh/module/netconf_plugin.prx", "netconf_plugin_main", 1);
+            PluginCallbacks *iface = (PluginCallbacks *) mod.GetInterface(1);
+            paf::View::InitParam param;
+            param.name = name;
+            param.module = "topmenu_plugin";
+            CopyCallbacks(param.callbacks, *iface);
+            param.rco = "flash0:/vsh/resource/netconf_dialog.rco";
+            param.unk38 = 0x4000;
+            param.unk34 = 0x62;
+            SetArg(param.map, "action", mode);
+            param.unk4C = 0xD;
+            paf::View::Load(param, (void (*)(paf::View *)) PLUGIN_LOADED);
+        }
+        break;
+    case 4:
+        name = "update_plugin";
+        if (FindPlugin(name) != 0) {
+            Start_f0(name, mode);
+        } else {
+            LOAD("flash0:/vsh/module/update_plugin.prx", "flash0:/vsh/resource/update_plugin.rco", mode, 0, 0, 0xF, PLUGIN_LOADED);
+        }
+        break;
+    case 5:
+        name = "photo_plugin";
+        if (FindPlugin(name) != 0) {
+            Start_f0(name, mode);
+        } else {
+            paf::Module mod("flash0:/vsh/module/photo_plugin.prx", 0, 0);
+            PluginCallbacks *iface = (PluginCallbacks *) mod.GetInterface(1);
+            paf::View::InitParam param;
+            param.name = name;
+            param.module = "topmenu_plugin";
+            CopyCallbacksPhoto(param.callbacks, *iface);
+            param.rco = "flash0:/vsh/resource/photo_plugin.rco";
+            param.unk38 = 0x80000;
+            SetArg(param.map, "action", mode);
+            param.unk4C = 0xC;
+            paf::View::Load(param, (void (*)(paf::View *)) PLUGIN_LOADED);
+        }
+        break;
+    case 6:
+        name = "music_plugin";
+        if (FindPlugin(name) != 0) {
+            Start_f0(name, mode);
+        } else {
+            LOAD("flash0:/vsh/module/music_plugin.prx", "flash0:/vsh/resource/music_plugin.rco", mode, 0, 0xC0000, 0xC, PLUGIN_LOADED);
+        }
+        break;
+    case 7:
+    case 8:
+        name = "video_plugin";
+        if (FindPlugin(name) != 0) {
+            Start_f0(name, mode);
+        } else {
+            paf::Module mod("flash0:/vsh/module/video_plugin.prx", 0, 0);
+            PluginCallbacks *iface = (PluginCallbacks *) mod.GetInterface(1);
+            paf::View::InitParam param;
+            param.name = name;
+            param.module = "topmenu_plugin";
+            CopyCallbacksVideo(param.callbacks, *iface);
+            param.rco = "flash0:/vsh/resource/video_plugin.rco";
+            param.unk38 = 0x100000;
+            SetArg(param.map, "action", mode);
+            SetArg(param.map, "umd_title", "UMD VIDEO - \x83^\x83" "C\x83g\x83\x8b -" /* Shift-JIS, "title" */);
+            param.unk4C = 0xC;
+            paf::View::Load(param, (void (*)(paf::View *)) PLUGIN_LOADED);
+        }
+        break;
+    case 9:
+        name = "msvideo_plugin";
+        if (FindPlugin(name) != 0) {
+            Start_f0(name, mode);
+        } else {
+            paf::Module mod("flash0:/vsh/module/msvideo_plugin.prx", 0, 0);
+            PluginCallbacks *iface = (PluginCallbacks *) mod.GetInterface(1);
+            paf::View::InitParam param;
+            param.name = name;
+            param.module = "topmenu_plugin";
+            CopyCallbacksMsVideo(param.callbacks, *iface);
+            param.rco = "flash0:/vsh/resource/msvideo_plugin.rco";
+            param.unk38 = 0xC0000;
+            SetArg(param.map, "action", mode);
+            param.unk4C = 0xC;
+            paf::View::Load(param, (void (*)(paf::View *)) PLUGIN_LOADED);
+        }
+        break;
+    case 10:
+        name = "savedata_plugin";
+        if (FindPlugin(name) != 0) {
+            Start_fC(name, mode);
+        } else {
+            LOAD("flash0:/vsh/module/savedata_plugin.prx", "flash0:/vsh/resource/savedata_plugin.rco", mode, 0, 0x200000, 0xC, PLUGIN_LOADED);
+        }
+        break;
+    case 11:
+        name = "netplay_client_plugin";
+        if (FindPlugin(name) != 0) {
+            Start_fC(name, mode);
+        } else {
+            LOAD("flash0:/vsh/module/netplay_client_plugin.prx", "flash0:/vsh/resource/netplay_plugin.rco", mode, 0, 0x4000, 0xC, PLUGIN_LOADED);
+        }
+        break;
+    case 12:
+        break;
+    case 14: {
+        name = "game_plugin";
+        paf::View *v = FindPlugin(name);
+        if (v != 0) {
+            switch (mode) {
+            case 0:
+            case 1: {
+                PluginIface *iface = (PluginIface *) v->GetInterface(1);
+                if (iface != 0) {
+                    if (mode == 0) {
+#if FW_VERSION >= 150
+                        D_0003089C->unkBC->unk1C(13);
+#else
+                        D_0003089C->unkBC->unk18(13);
+#endif
+                        float time = 200.0f;
+                        D_0003089C->unkB8->unk34(0, time);
+#if FW_VERSION == 102
+                        sce_paf_private_printf("%s %d  lock%d\n", __FUNCTION__, 0x481, BAR_LOCK(D_0003089C, 1));
+#elif FW_VERSION >= 150
+                        D_0003089C->unk150_9C = true;
+#endif
+                        iface->f4();
+#if FW_VERSION >= 103
+                        D_0003089C->xmbar->KillTimerCB(0x78);
+#endif
+                        return;
+                    } else if (mode == 1) {
+#if FW_VERSION >= 150
+                        D_0003089C->unkBC->unk1C(13);
+#else
+                        D_0003089C->unkBC->unk18(13);
+#endif
+                        float time = 200.0f;
+                        D_0003089C->unkB8->unk34(0, time);
+#if FW_VERSION == 102
+                        sce_paf_private_printf("%s %d  lock%d\n", __FUNCTION__, 0x488, BAR_LOCK(D_0003089C, 1));
+#elif FW_VERSION >= 150
+                        D_0003089C->unk150_9C = true;
+#endif
+                        iface->f8();
+#if FW_VERSION >= 103
+                        D_0003089C->xmbar->KillTimerCB(0x78);
+#endif
+                        return;
+                    }
+                }
+                break;
+            }
+            case 2:
+                Start_f0(name, mode);
+                break;
+            default:
+                PLUGIN_REFUSED();
+                return;
+            }
+        } else {
+            paf::Module mod("flash0:/vsh/module/game_plugin.prx", 0, 0);
+            PluginCallbacks *iface = (PluginCallbacks *) mod.GetInterface(1);
+            paf::View::InitParam param;
+            param.name = name;
+            param.module = "topmenu_plugin";
+            CopyCallbacks(param.callbacks, *iface);
+            param.rco = "flash0:/vsh/resource/game_plugin.rco";
+            SetArg(param.map, "action", mode);
+            param.unk4C = 0xC;
+            if (mode == 2) {
+                paf::View::Load(param, (void (*)(paf::View *)) PLUGIN_LOADED);
+            } else {
+                paf::View::Load(param, GAME_PLUGIN_LOADED);
+            }
+        }
+        break;
+    }
+    }
+    D_0003089C->unk4C = kind;
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007A9C);
-
 extern "C" void func_00008908(void) {
     func_0000E204(D_0003089C, 0);
     func_0000FC50(D_0003089C, 0);
@@ -2185,146 +2534,9 @@ extern "C" void func_00008A98(void) {
     D_0003089C->unk2C |= 0x20;
 }
 
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029EA8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017A64);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017A78);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029EB8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029EE0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017AD8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029EF0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F18);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017B38);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F28);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F50);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017B94);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F60);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F88);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017BF0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F98);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029FC0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029FCC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029FE4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017C70);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029FF4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A01C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017CD0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A02C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A058);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017D3C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A070);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A098);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017DA0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A0A4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001AFF8);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_000079C4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_000179DC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029E30);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029E40);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017A24);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017A4C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029EA8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017A64);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017A78);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029EB8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029EE0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017AD8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029EF0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F18);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017B38);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F28);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F50);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017B94);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F60);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F88);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017BF0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F98);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029FC0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029FCC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029FE4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017C70);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029FF4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A01C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017CD0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A02C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A058);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017D3C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A070);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A098);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001AC3C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017DA0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A0A4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001AC98);
-
 extern "C" void func_00008834(void) {
     func_0000E204(D_0003089C, 0);
     func_0000FC50(D_0003089C, 0);
@@ -2336,7 +2548,6 @@ extern "C" void func_00008834(void) {
     sce_paf_private_printf("####LoadPlugin_Finished####\n");
 }
 
-extern "C" const char D_0001AC3C[];
 extern "C" void func_000089F4(void);
 /* the player plugin of the disc was loaded: start it (1: resume) */
 extern "C" void func_000088A4(paf::View *view) {
@@ -2348,7 +2559,7 @@ extern "C" void func_000088A4(paf::View *view) {
                 D_0003089C->unkBC->unk18(13);
                 float time = 200.0f;
                 D_0003089C->unkB8->unk34(0, time);
-                sce_paf_private_printf(D_0001AC3C, "LoadGamePlugin_Finished", 0x51A, func_0000FC50(D_0003089C, 1));
+                sce_paf_private_printf("%s %d  lock%d\n", "LoadGamePlugin_Finished", 0x51A, func_0000FC50(D_0003089C, 1));
                 iface->unk4();
                 return;
             }
@@ -2356,7 +2567,7 @@ extern "C" void func_000088A4(paf::View *view) {
                 D_0003089C->unkBC->unk18(13);
                 float time = 200.0f;
                 D_0003089C->unkB8->unk34(0, time);
-                sce_paf_private_printf(D_0001AC3C, "LoadGamePlugin_Finished", 0x521, func_0000FC50(D_0003089C, 1));
+                sce_paf_private_printf("%s %d  lock%d\n", "LoadGamePlugin_Finished", 0x521, func_0000FC50(D_0003089C, 1));
                 iface->unk8();
                 return;
             }
@@ -2389,7 +2600,7 @@ extern "C" void func_000089F4(void) {
 // symbol: func_00006654
 void func_00006654(s32 mode, s32 arg) {
     if (mode == 1) {
-        func_00006764(mode, arg);
+        LoadPlugin_Exec(mode, arg);
         return;
     }
     func_00013080(0);
@@ -2413,75 +2624,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029DC0);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029E20);
 
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_000179DC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029E30);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029E40);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017A24);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017A4C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029EA8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017A64);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017A78);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029EB8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029EE0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017AD8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029EF0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F18);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017B38);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F28);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F50);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017B94);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F60);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F88);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017BF0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F98);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029FC0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029FCC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029FE4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017C70);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029FF4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A01C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017CD0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A02C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A058);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017D3C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A070);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A098);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017DA0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A0A4);
 #endif
 
 #if FW_VERSION < 201
@@ -2508,41 +2650,6 @@ struct B8_6764 {
 };
 
 extern "C" {
-extern const char D_000179DC[];
-extern const char D_00017A24[];
-extern const char D_00017A4C[];
-extern const char D_00017A64[];
-extern const char D_00017A78[];
-extern const char D_00017AD8[];
-extern const char D_00017B38[];
-extern const char D_00017B94[];
-extern const char D_00017BF0[];
-extern const char D_00017C70[];
-extern const char D_00017CD0[];
-extern const char D_00017D3C[];
-extern const char D_00017DA0[];
-extern const char D_00029E30[];
-extern const char D_00029E40[];
-extern const char D_00029EA8[];
-extern const char D_00029EB8[];
-extern const char D_00029EE0[];
-extern const char D_00029EF0[];
-extern const char D_00029F18[];
-extern const char D_00029F28[];
-extern const char D_00029F50[];
-extern const char D_00029F60[];
-extern const char D_00029F88[];
-extern const char D_00029F98[];
-extern const char D_00029FC0[];
-extern const char D_00029FCC[];
-extern const char D_00029FE4[];
-extern const char D_00029FF4[];
-extern const char D_0002A01C[];
-extern const char D_0002A02C[];
-extern const char D_0002A058[];
-extern const char D_0002A070[];
-extern const char D_0002A098[];
-extern const char D_0002A0A4[];
 
 Arg6764 *func_00003E88(VMap *, const Str_00003E3C *);
 }
@@ -2600,19 +2707,19 @@ static inline void activatePluginC(const char *name, s32 arg1) {
     VmViewCallbacks *iface = (VmViewCallbacks *)mod.GetInterface(1); \
     paf::View::InitParam param; \
     param.name = name_; \
-    param.module = D_000179DC; \
+    param.module = "topmenu_plugin"; \
     param.callbacks = *iface; \
     param.rco = rco_; \
     if (heap_ != 0) param.unk38 = heap_; \
     if (prio_ != 0) param.unk34 = prio_; \
-    setArgInt6764(param.map, D_00017A4C, arg1_); \
+    setArgInt6764(param.map, "action", arg1_); \
     param.unk4C = flag4C_; \
     paf::View::Load(param, (void (*)(paf::View *))func_0000722C); \
 } while (0)
 #endif
 
 #if FW_VERSION == 100
-void func_00006764(s32 id_, s32 arg1) {
+void LoadPlugin_Exec(s32 id_, s32 arg1) {
     u32 id = (u32)id_;
     const char *name;
     switch (id) {
@@ -2621,123 +2728,123 @@ void func_00006764(s32 id_, s32 arg1) {
     default:
         return;
     case 1:
-        activatePlugin0(D_000179DC, arg1);
+        activatePlugin0("topmenu_plugin", arg1);
         return;
     case 2:
-        name = D_00029E30;
+        name = "sysconf_plugin";
         if (FindView6764(name) != NULL) {
             activatePlugin0(name, arg1);
         } else {
-            LOAD_PLUGIN_6764(name, D_00029E40, D_00017A24, arg1, 0x63, 0x100000, 0xC);
+            LOAD_PLUGIN_6764(name, "flash0:/vsh/module/sysconf_plugin.prx", "flash0:/vsh/resource/sysconf_plugin.rco", arg1, 0x63, 0x100000, 0xC);
         }
         break;
     case 3:
-        name = D_00029EA8;
+        name = "netconf_plugin";
         if (FindView6764(name) != NULL) {
             activatePluginC(name, arg1);
         } else {
-            paf::Module *mod = new paf::Module(D_00017A78, D_00017A64, 1);
+            paf::Module *mod = new paf::Module("flash0:/vsh/module/netconf_plugin.prx", "netconf_plugin_main", 1);
             VmViewCallbacks *iface = (VmViewCallbacks *)mod->GetInterface(1);
             paf::View::InitParam param;
             param.name = name;
-            param.module = D_000179DC;
+            param.module = "topmenu_plugin";
             param.callbacks = *iface;
-            param.rco = D_00029EB8;
+            param.rco = "flash0:/vsh/resource/netconf_dialog.rco";
             param.unk34 = 0x62;
-            setArgInt6764(param.map, D_00017A4C, arg1);
+            setArgInt6764(param.map, "action", arg1);
             param.unk4C = 0xD;
             paf::View::Load(param, (void (*)(paf::View *))func_0000722C);
         }
         break;
     case 4:
-        name = D_00029EE0;
+        name = "update_plugin";
         if (FindView6764(name) != NULL) {
             activatePlugin0(name, arg1);
         } else {
-            LOAD_PLUGIN_6764(name, D_00017AD8, D_00029EF0, arg1, 0, 0, 0xF);
+            LOAD_PLUGIN_6764(name, "flash0:/vsh/module/update_plugin.prx", "flash0:/vsh/resource/update_plugin.rco", arg1, 0, 0, 0xF);
         }
         break;
     case 5:
-        name = D_00029F18;
+        name = "photo_plugin";
         if (FindView6764(name) != NULL) {
             activatePlugin0(name, arg1);
         } else {
-            LOAD_PLUGIN_6764(name, D_00017B38, D_00029F28, arg1, 0, 0x300000, 0xC);
+            LOAD_PLUGIN_6764(name, "flash0:/vsh/module/photo_plugin.prx", "flash0:/vsh/resource/photo_plugin.rco", arg1, 0, 0x300000, 0xC);
         }
         break;
     case 6:
-        name = D_00029F50;
+        name = "music_plugin";
         if (FindView6764(name) != NULL) {
             activatePlugin0(name, arg1);
         } else {
-            LOAD_PLUGIN_6764(name, D_00017B94, D_00029F60, arg1, 0, 0x100000, 0xC);
+            LOAD_PLUGIN_6764(name, "flash0:/vsh/module/music_plugin.prx", "flash0:/vsh/resource/music_plugin.rco", arg1, 0, 0x100000, 0xC);
         }
         break;
     case 7:
-        name = D_00029F88;
+        name = "video_plugin";
         if (FindView6764(name) != NULL) {
             activatePlugin0(name, arg1);
         } else {
-            paf::Module mod(D_00017BF0, 0, 0);
+            paf::Module mod("flash0:/vsh/module/video_plugin.prx", 0, 0);
             VmViewCallbacks *iface = (VmViewCallbacks *)mod.GetInterface(1);
             paf::View::InitParam param;
             param.name = name;
-            param.module = D_000179DC;
+            param.module = "topmenu_plugin";
             ((void **)&param.callbacks)[0] = ((void **)iface)[0];
             ((void **)&param.callbacks)[2] = ((void **)iface)[2];
             ((void **)&param.callbacks)[1] = ((void **)iface)[1];
-            param.rco = D_00029F98;
+            param.rco = "flash0:/vsh/resource/video_plugin.rco";
             param.unk38 = 0x100000;
-            setArgInt6764(param.map, D_00017A4C, arg1);
-            setArgStr6764(param.map, D_00029FC0, D_00029FCC);
+            setArgInt6764(param.map, "action", arg1);
+            setArgStr6764(param.map, "umd_title", "UMD VIDEO - \x83^\x83" "C\x83g\x83\x8b -" /* Shift-JIS, "title" */);
             param.unk4C = 0xC;
             paf::View::Load(param, (void (*)(paf::View *))func_0000722C);
         }
         break;
     case 8:
-        name = D_00029FE4;
+        name = "msvideo_plugin";
         if (FindView6764(name) != NULL) {
             activatePlugin0(name, arg1);
         } else {
-            paf::Module mod(D_00017C70, 0, 0);
+            paf::Module mod("flash0:/vsh/module/msvideo_plugin.prx", 0, 0);
             VmViewCallbacks *iface = (VmViewCallbacks *)mod.GetInterface(1);
             paf::View::InitParam param;
             param.name = name;
-            param.module = D_000179DC;
+            param.module = "topmenu_plugin";
             ((void **)&param.callbacks)[0] = ((void **)iface)[0];
             ((void **)&param.callbacks)[2] = ((void **)iface)[2];
             ((void **)&param.callbacks)[1] = ((void **)iface)[1];
-            param.rco = D_00029FF4;
+            param.rco = "flash0:/vsh/resource/msvideo_plugin.rco";
             param.unk38 = 0x200000;
-            setArgInt6764(param.map, D_00017A4C, arg1);
+            setArgInt6764(param.map, "action", arg1);
             param.unk4C = 0xC;
             paf::View::Load(param, (void (*)(paf::View *))func_0000722C);
         }
         break;
     case 9:
-        name = D_0002A01C;
+        name = "savedata_plugin";
         if (FindView6764(name) != NULL) {
             activatePluginC(name, arg1);
         } else {
-            LOAD_PLUGIN_6764(name, D_00017CD0, D_0002A02C, arg1, 0, 0x200000, 0xC);
+            LOAD_PLUGIN_6764(name, "flash0:/vsh/module/savedata_plugin.prx", "flash0:/vsh/resource/savedata_plugin.rco", arg1, 0, 0x200000, 0xC);
         }
         break;
     case 10:
-        name = D_0002A058;
+        name = "netplay_client_plugin";
         if (FindView6764(name) != NULL) {
             activatePluginC(name, arg1);
         } else {
-            LOAD_PLUGIN_6764(name, D_00017D3C, D_0002A070, arg1, 0, 0x200000, 0xC);
+            LOAD_PLUGIN_6764(name, "flash0:/vsh/module/netplay_client_plugin.prx", "flash0:/vsh/resource/netplay_plugin.rco", arg1, 0, 0x200000, 0xC);
         }
         break;
     case 11:
         break;
     case 13:
-        name = D_0002A098;
+        name = "game_plugin";
         if (FindView6764(name) != NULL) {
             activatePlugin0(name, arg1);
         } else {
-            LOAD_PLUGIN_6764(name, D_00017DA0, D_0002A0A4, arg1, 0, 0x300000, 0xC);
+            LOAD_PLUGIN_6764(name, "flash0:/vsh/module/game_plugin.prx", "flash0:/vsh/resource/game_plugin.rco", arg1, 0, 0x300000, 0xC);
         }
         break;
     }
@@ -2773,7 +2880,7 @@ void func_0000726C(s32 arg) {
     paf::View::InitParam param;
 
     param.name = D_0002A178;
-    param.module = D_000179DC;
+    param.module = "topmenu_plugin";
     param.callbacks = *iface;
     param.rco = "flash0:/vsh/resource/auth_plugin.rco";
     param.unk34 = 0x31;
@@ -2799,7 +2906,7 @@ void func_0000726C(s32 arg) {
     paf::View::InitParam param;
 
     param.name = "auth_plugin";
-    param.module = D_000179DC;
+    param.module = "topmenu_plugin";
     param.callbacks.unk0 = iface->unk0;
     param.callbacks.unk4 = iface->unk4;
 #if FW_VERSION >= 103
@@ -2991,53 +3098,53 @@ s32 func_000120FC(s32 mode) {
     if (mode != 1 && D_0003089C->unk4C != mode) {
         switch (D_0003089C->unk4C) {
         case 2:
-            view = paf::View::Find(D_00029E30);
+            view = paf::View::Find("sysconf_plugin");
             break;
         case 3:
-            view = paf::View::Find(D_00029EA8);
+            view = paf::View::Find("netconf_plugin");
             break;
         case 4:
-            view = paf::View::Find(D_00029EE0);
+            view = paf::View::Find("update_plugin");
             break;
         case 5:
-            view = paf::View::Find(D_00029F18);
+            view = paf::View::Find("photo_plugin");
             break;
         case 6:
-            view = paf::View::Find(D_00029F50);
+            view = paf::View::Find("music_plugin");
             break;
         case 7:
 #if FW_VERSION >= 102
         case 8:
 #endif
-            view = paf::View::Find(D_00029F88);
+            view = paf::View::Find("video_plugin");
             break;
 #if FW_VERSION >= 102
         case 9:
 #else
         case 8:
 #endif
-            view = paf::View::Find(D_00029FE4);
+            view = paf::View::Find("msvideo_plugin");
             break;
 #if FW_VERSION >= 102
         case 10:
 #else
         case 9:
 #endif
-            view = paf::View::Find(D_0002A01C);
+            view = paf::View::Find("savedata_plugin");
             break;
 #if FW_VERSION >= 102
         case 11:
 #else
         case 10:
 #endif
-            view = paf::View::Find(D_0002A058);
+            view = paf::View::Find("netplay_client_plugin");
             break;
 #if FW_VERSION >= 102
         case 14:
 #else
         case 13:
 #endif
-            view = paf::View::Find(D_0002A098);
+            view = paf::View::Find("game_plugin");
             break;
         }
     }
@@ -4076,8 +4183,6 @@ void func_00008224(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00008224);
-
 void func_000090AC(void) {
     func_0000E204(D_0003089C, 0);
     func_0001228C(D_0003089C, 0);
@@ -4152,73 +4257,6 @@ extern "C" void func_00009248(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029EA8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017A64);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017A78);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029EB8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029EE0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017AD8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029EF0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F18);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017B38);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F28);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F50);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017B94);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F60);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F88);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017BF0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029F98);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029FC0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029FCC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029FE4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017C70);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029FF4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A01C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017CD0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A02C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A058);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017D3C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A070);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A098);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00017DA0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0002A0A4);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001DE00);
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001DADC);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
@@ -4238,7 +4276,7 @@ void func_0000726C(s32 arg) {
     paf::View::InitParam param;
 
     param.name = "auth_plugin";
-    param.module = D_000179DC;
+    param.module = "topmenu_plugin";
     param.callbacks.unk0 = iface->unk0;
     param.callbacks.unk4 = iface->unk4;
     param.callbacks.unk8 = iface->unkC;
@@ -4324,35 +4362,35 @@ s32 func_000120FC(s32 mode) {
     if (mode != 1 && D_0003089C->unk4C != mode) {
         switch (D_0003089C->unk4C) {
         case 2:
-            view = paf::View::Find(D_00029E30);
+            view = paf::View::Find("sysconf_plugin");
             break;
         case 3:
-            view = paf::View::Find(D_00029EA8);
+            view = paf::View::Find("netconf_plugin");
             break;
         case 4:
-            view = paf::View::Find(D_00029EE0);
+            view = paf::View::Find("update_plugin");
             break;
         case 5:
-            view = paf::View::Find(D_00029F18);
+            view = paf::View::Find("photo_plugin");
             break;
         case 6:
-            view = paf::View::Find(D_00029F50);
+            view = paf::View::Find("music_plugin");
             break;
         case 7:
         case 8:
-            view = paf::View::Find(D_00029F88);
+            view = paf::View::Find("video_plugin");
             break;
         case 9:
-            view = paf::View::Find(D_00029FE4);
+            view = paf::View::Find("msvideo_plugin");
             break;
         case 10:
-            view = paf::View::Find(D_0002A01C);
+            view = paf::View::Find("savedata_plugin");
             break;
         case 11:
-            view = paf::View::Find(D_0002A058);
+            view = paf::View::Find("netplay_client_plugin");
             break;
         case 14:
-            view = paf::View::Find(D_0002A098);
+            view = paf::View::Find("game_plugin");
             break;
         }
     }
@@ -4842,8 +4880,6 @@ extern "C" void func_0000A4E4(void) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001DBCC);
-
 extern "C" void func_00009450(paf::View *view);
 /* ask for the parental lock password: activate or load the auth plugin (`arg`: what it is for) */
 void func_0000726C(s32 arg) {
@@ -4860,7 +4896,7 @@ void func_0000726C(s32 arg) {
     paf::View::InitParam param;
 
     param.name = "auth_plugin";
-    param.module = D_000179DC;
+    param.module = "topmenu_plugin";
     param.callbacks.unk0 = iface->unk0;
     param.callbacks.unk4 = iface->unk4;
     param.callbacks.unk8 = iface->unkC;
@@ -4946,35 +4982,35 @@ s32 func_000120FC(s32 mode) {
     if (mode != 1 && D_0003089C->unk4C != mode) {
         switch (D_0003089C->unk4C) {
         case 2:
-            view = paf::View::Find(D_00029E30);
+            view = paf::View::Find("sysconf_plugin");
             break;
         case 3:
-            view = paf::View::Find(D_00029EA8);
+            view = paf::View::Find("netconf_plugin");
             break;
         case 4:
-            view = paf::View::Find(D_00029EE0);
+            view = paf::View::Find("update_plugin");
             break;
         case 5:
-            view = paf::View::Find(D_00029F18);
+            view = paf::View::Find("photo_plugin");
             break;
         case 6:
-            view = paf::View::Find(D_00029F50);
+            view = paf::View::Find("music_plugin");
             break;
         case 7:
         case 8:
-            view = paf::View::Find(D_00029F88);
+            view = paf::View::Find("video_plugin");
             break;
         case 9:
-            view = paf::View::Find(D_00029FE4);
+            view = paf::View::Find("msvideo_plugin");
             break;
         case 10:
-            view = paf::View::Find(D_0002A01C);
+            view = paf::View::Find("savedata_plugin");
             break;
         case 11:
-            view = paf::View::Find(D_0002A058);
+            view = paf::View::Find("netplay_client_plugin");
             break;
         case 14:
-            view = paf::View::Find(D_0002A098);
+            view = paf::View::Find("game_plugin");
             break;
         }
     }
