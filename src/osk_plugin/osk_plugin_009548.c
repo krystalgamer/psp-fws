@@ -10,13 +10,32 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000AE78);
-
 extern "C" {
 extern s32 D_00016140;
-extern s32 D_00015E34[];
+extern s32 D_00016188;
+extern OskStrList *D_00015E34[];
 extern s32 D_00015DF8[];
 void func_0000EDB8(u8 *, s32, s32);
+}
+
+extern "C" void func_0000AE78(void *ctx, const OskHostFuncs *funcs)
+{
+    if (D_00016140 < 0) {
+        return;
+    }
+    if (D_00016140++ > 0) {
+        return;
+    }
+    D_0001D780 = ctx;
+    D_0000F364 = *funcs;
+    for (s32 i = 0; i < 15; i++) {
+        func_0000B700(D_00015E34[i], D_00015DF8[i]);
+    }
+    D_00016190 = D_00015E34[0];
+    D_0000F390 = 0;
+    D_0000F394 = 0;
+    D_00016188 = 0;
+    func_00009F7C();
 }
 
 extern "C" void func_0000AF80(void) {
@@ -36,7 +55,13 @@ void func_0000B01C(s32 arg0) {
     D_0001617C = arg0;
 }
 
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B028);
+extern "C" void func_0000B028(s32 mode, s32 a, s32 b, s32 c)
+{
+    func_00009FD8();
+    D_00016190 = D_00015E34[mode];
+    D_00016188 = mode;
+    func_00009F7C();
+}
 
 s32 func_0000B074(void) {
     return D_00016168;
@@ -228,13 +253,32 @@ INCLUDE_RODATA("nonmatchings/osk_plugin_009548", D_00013094);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000AE78);
-
 extern "C" {
 extern s32 D_00016140;
-extern s32 D_00015E34[];
+extern s32 D_00016188;
+extern OskStrList *D_00015E34[];
 extern s32 D_00015DF8[];
 void func_0000EDB8(u8 *, s32, s32);
+}
+
+extern "C" void func_0000AE78(void *ctx, const OskHostFuncs *funcs)
+{
+    if (D_00016140 < 0) {
+        return;
+    }
+    if (D_00016140++ > 0) {
+        return;
+    }
+    D_0001D780 = ctx;
+    D_0000F364 = *funcs;
+    for (s32 i = 0; i < 15; i++) {
+        func_0000B700(D_00015E34[i], D_00015DF8[i]);
+    }
+    D_00016190 = D_00015E34[0];
+    D_0000F390 = 0;
+    D_0000F394 = 0;
+    D_00016188 = 0;
+    func_00009F7C();
 }
 
 extern "C" void func_0000AF80(void) {
@@ -254,7 +298,13 @@ void func_0000B01C(s32 arg0) {
     D_0001617C = arg0;
 }
 
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B028);
+extern "C" void func_0000B028(s32 mode, s32 a, s32 b, s32 c)
+{
+    func_00009FD8();
+    D_00016190 = D_00015E34[mode];
+    D_00016188 = mode;
+    func_00009F7C();
+}
 
 s32 func_0000B074(void) {
     return D_00016168;
@@ -1447,9 +1497,77 @@ INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_00009C7C);
 
 #if FW_VERSION == 150 || FW_VERSION == 152
 
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B59C);
+s32 func_0000B59C(OskStrList *l)
+{
+    s32 i;
+    s32 n = 0;
+    const u16 *p = l->wsrc;
 
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_0000B700);
+    while (1) {
+        if (*p != 0) {
+            n++;
+        } else if (p[1] == 0) {
+            break;
+        }
+        p++;
+    }
+    l->count = n;
+    l->witems = (const u16 **) D_0000F364.Alloc(D_0001D780, n * 4);
+    i = 0;
+    n = 0;
+    while (1) {
+        if (l->wsrc[i] != 0) {
+            l->witems[n++] = &l->wsrc[i];
+        } else if (l->wsrc[i + 1] == 0) {
+            break;
+        }
+        i++;
+    }
+    p = l->wsrc2;
+    n = 0;
+    while (1) {
+        if (*p == 0 && p[1] == 0) {
+            n++;
+            if (p[2] == 0) {
+                break;
+            }
+        }
+        p++;
+    }
+    l->count2 = n;
+    l->witems2 = (const u16 **) D_0000F364.Alloc(D_0001D780, n * 4);
+    l->witems2[0] = l->wsrc2;
+    i = 0;
+    n = 0;
+    while (1) {
+        if (l->wsrc2[i] == 0 && l->wsrc2[i + 1] == 0) {
+            n++;
+            if (l->wsrc2[i + 2] == 0) {
+                break;
+            }
+            l->witems2[n] = &l->wsrc2[i + 2];
+        }
+        i++;
+    }
+    return 0;
+}
+
+s32 func_0000B700(OskStrList *lists, s32 n)
+{
+    s32 i;
+
+    for (i = 0; i < n; i++) {
+        if (lists[i].src == 0 && lists[i].wsrc == 0) {
+            lists[i].count = 0;
+            lists[i].count2 = 0;
+        } else if (lists[i].src != 0) {
+            func_00009C7C(&lists[i]);
+        } else {
+            func_0000B59C(&lists[i]);
+        }
+    }
+    return 0;
+}
 
 void func_0000B788(OskStrList *lists, s32 n)
 {

@@ -132,3 +132,8 @@ regFree = 0x0000732C; // type:func rom:0x73AC
 // shared names (tools/add_version.py) end
 g_initialized = 0x00007830;
 g_openMode = 0x00007850;
+func_00001608 = 0x00001A0C; // type:func
+regCloseFile = 0x00006EF0; // type:func
+regFlushHive = 0x000008BC; // type:func
+func_00001FD0 = 0x00002064; // type:func
+func_000045A8 = 0x000045B8; // type:func

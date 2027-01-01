@@ -136,14 +136,50 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005420);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00004F80);
+#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005030);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+struct MsvRange5030 { u8 pad00[0x24]; u32 start; u32 end; };
+extern "C" s32 func_00004380(VideoStateObj *);
+
+extern "C" s32 func_00005030(MsvPlayerCtrl *arg0, s32 arg1, s32 arg2) {
+    s32 ret = 0;
+    if (__builtin_expect(!MSV_PLAYER_BUSY(arg0), 1)) {
+        if (func_00004380((VideoStateObj *)arg0) == 2) {
+            u32 pos;
+            if (arg0->iface08 != 0 && ((s32 (*)(void *, s32, u32 *))((void **)*arg0->iface08)[0x128 / 4])(arg0->iface08, arg1, &pos) == 0) {
+                if (pos < ((MsvRange5030 *)arg0)->start || pos > ((MsvRange5030 *)arg0)->end) {
+                    func_00005420(arg0);
+                }
+            }
+        }
+        ret = func_00004720(arg0, arg1, arg2);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00004E50);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00004F00);
+struct MsvRange5030 { u8 pad00[0x24]; u32 start; u32 end; };
+extern "C" s32 func_00004380(VideoStateObj *);
+
+extern "C" s32 func_00004F00(MsvPlayerCtrl *arg0, s32 arg1, s32 arg2) {
+    s32 ret = 0;
+    if (__builtin_expect(!MSV_PLAYER_BUSY(arg0), 1)) {
+        if (func_00004380((VideoStateObj *)arg0) == 2) {
+            u32 pos;
+            if (arg0->iface08 != 0 && ((s32 (*)(void *, s32, u32 *))((void **)*arg0->iface08)[0x128 / 4])(arg0->iface08, arg1, &pos) == 0) {
+                if (pos < ((MsvRange5030 *)arg0)->start || pos > ((MsvRange5030 *)arg0)->end) {
+                    func_00005420(arg0);
+                }
+            }
+        }
+        ret = func_00004720(arg0, arg1, arg2);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1047,9 +1083,6 @@ extern "C" void func_00006628(void);
 namespace vsh { void BusyIcon_Dec(); }
 
 /* show the result dialog of the job (mode 0: ok) */
-#endif
-
-#if FW_VERSION < 201
 extern "C" void func_000064E8(VideoStateObj *obj, s32 arg1) {
     u32 mode = arg1;
     vsh::BusyIcon_Dec();

@@ -109,7 +109,7 @@ sceKernelIcacheInvalidateAll = 0x00005B58; // type:func
 // shared names (tools/add_version.py) begin
 D_0000602C = 0x00006340; // rom:0x63C0
 D_00006060 = 0x0000637C; // rom:0x63FC
-D_00005AF0 = 0x00006680;
+modMgrCB = 0x00006680;
 func_00000000 = 0x000000BC; // type:func rom:0x13C
 func_000004B0 = 0x000004CC; // type:func rom:0x54C
 func_00001540 = 0x00001600; // type:func rom:0x1680

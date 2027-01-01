@@ -534,37 +534,25 @@ void func_0001821C(MusicMainListNode **arg0) {
 void func_00018274(s32 arg0) {
     func_00018710(arg0);
 }
-#endif
 
-#if FW_VERSION == 100
 void func_00018290(s32 arg0) {
     func_0001871C((void *) arg0);
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00018290(s32 arg0) {
-    func_0001871C();
 }
 #endif
 
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018B50);
 
-void ***func_00018574(void ***arg0, MusicMainList *arg1, void **arg2) {
-    void **temp_s0;
-    MusicListLink *temp_v1;
-    MusicListLink *next;
-
-    temp_v1 = (MusicListLink *)*arg2;
-    temp_s0 = temp_v1->prev;
-    *temp_s0 = temp_v1->next;
-    next = (MusicListLink *)temp_v1->next;
-    next->prev = temp_s0;
-    sce_paf_private_free2(temp_v1);
-    *arg0 = temp_s0;
-    arg1->count -= 1;
-    return arg0;
+MusicListIter func_00018574(MusicList *arg1, MusicListIter arg2) {
+    MusicListIter r;
+    MusicListLink *n = (MusicListLink *)arg2.node;
+    void **next = n->prev;
+    *next = n->next;
+    ((MusicListLink *)n->next)->prev = next;
+    sce_paf_private_free2(n);
+    r.node = next;
+    arg1->size = arg1->size - 1;
+    return r;
 }
 
 extern "C" void func_000185DC(MusicList *arg0, s32 *arg1) {
@@ -608,8 +596,8 @@ void func_00018710(MusicMainObj *arg0) {
     arg0->unk04 = 0;
 }
 
-s32 func_0001871C(void) {
-    return func_00018CB4();
+void func_0001871C(void *arg0) {
+    func_00018CB4(arg0);
 }
 
 s32 *func_000187D8(s32 *arg0, s32 arg1, s32 arg2) {
@@ -625,6 +613,7 @@ struct RbNode {
     RbNode *right;
     u32 key;
 };
+
 extern "C" s32 func_00018A84(s32 arg0, s32 arg1) {
     RbNode *n = *(RbNode **)arg0;
     RbNode *r;
@@ -647,7 +636,54 @@ extern "C" s32 func_00018A84(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_000191C8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018CB4);
+/* the map's value: two surfaces; 1.00's two strings are gone */
+struct Val18AD4 {
+    s32 unk00[5];
+    paf::SurfaceRCPtr<paf::Surface> surf1;  /* +0x14 */
+    paf::SurfaceRCPtr<paf::Surface> surf2;  /* +0x18 */
+    inline ~Val18AD4() {
+        surf1 = 0;
+        surf2 = 0;
+    }
+};
+
+struct RbNode_18AD4 {
+    RbNode_18AD4 *parent;
+    RbNode_18AD4 *left;
+    RbNode_18AD4 *right;
+    s32 key;
+    Val18AD4 val;
+};
+
+struct RbTree_18AD4 {
+    RbNode_18AD4 *root;
+    s32 count;
+};
+
+extern "C" void func_00018CB4(struct RbTree_18AD4 *tree) {
+    RbNode_18AD4 *n = (RbNode_18AD4 *) func_00019878((void **) tree);
+    while (n != 0) {
+        if (n->left != 0) {
+            n = n->left;
+        } else if (n->right != 0) {
+            n = n->right;
+        } else {
+            RbNode_18AD4 *p = n->parent;
+            if (p != 0) {
+                if (p->left == n) {
+                    p->left = 0;
+                } else {
+                    p->right = 0;
+                }
+            }
+            n->val.~Val18AD4();
+            sce_paf_private_free2(n);
+            n = p;
+        }
+    }
+    tree->root = 0;
+    tree->count = 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_000194B0);
 #endif
@@ -655,20 +691,16 @@ INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_000194B0);
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018C4C);
 
-void ***func_00018574(void ***arg0, MusicMainList *arg1, void **arg2) {
-    void **temp_s0;
-    MusicListLink *temp_v1;
-    MusicListLink *next;
-
-    temp_v1 = (MusicListLink *)*arg2;
-    temp_s0 = temp_v1->prev;
-    *temp_s0 = temp_v1->next;
-    next = (MusicListLink *)temp_v1->next;
-    next->prev = temp_s0;
-    sce_paf_private_free2(temp_v1);
-    *arg0 = temp_s0;
-    arg1->count -= 1;
-    return arg0;
+MusicListIter func_00018574(MusicList *arg1, MusicListIter arg2) {
+    MusicListIter r;
+    MusicListLink *n = (MusicListLink *)arg2.node;
+    void **next = n->prev;
+    *next = n->next;
+    ((MusicListLink *)n->next)->prev = next;
+    sce_paf_private_free2(n);
+    r.node = next;
+    arg1->size = arg1->size - 1;
+    return r;
 }
 
 extern "C" void func_000185DC(MusicList *arg0, s32 *arg1) {
@@ -712,8 +744,8 @@ void func_00018710(MusicMainObj *arg0) {
     arg0->unk04 = 0;
 }
 
-s32 func_0001871C(void) {
-    return func_00018CB4();
+void func_0001871C(void *arg0) {
+    func_00018CB4(arg0);
 }
 
 s32 *func_000187D8(s32 *arg0, s32 arg1, s32 arg2) {
@@ -729,6 +761,7 @@ struct RbNode {
     RbNode *right;
     u32 key;
 };
+
 extern "C" s32 func_00018A84(s32 arg0, s32 arg1) {
     RbNode *n = *(RbNode **)arg0;
     RbNode *r;
@@ -751,7 +784,54 @@ extern "C" s32 func_00018A84(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_000192C4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018CB4);
+/* the map's value: two surfaces; 1.00's two strings are gone */
+struct Val18AD4 {
+    s32 unk00[5];
+    paf::SurfaceRCPtr<paf::Surface> surf1;  /* +0x14 */
+    paf::SurfaceRCPtr<paf::Surface> surf2;  /* +0x18 */
+    inline ~Val18AD4() {
+        surf1 = 0;
+        surf2 = 0;
+    }
+};
+
+struct RbNode_18AD4 {
+    RbNode_18AD4 *parent;
+    RbNode_18AD4 *left;
+    RbNode_18AD4 *right;
+    s32 key;
+    Val18AD4 val;
+};
+
+struct RbTree_18AD4 {
+    RbNode_18AD4 *root;
+    s32 count;
+};
+
+extern "C" void func_00018CB4(struct RbTree_18AD4 *tree) {
+    RbNode_18AD4 *n = (RbNode_18AD4 *) func_00019974((void **) tree);
+    while (n != 0) {
+        if (n->left != 0) {
+            n = n->left;
+        } else if (n->right != 0) {
+            n = n->right;
+        } else {
+            RbNode_18AD4 *p = n->parent;
+            if (p != 0) {
+                if (p->left == n) {
+                    p->left = 0;
+                } else {
+                    p->right = 0;
+                }
+            }
+            n->val.~Val18AD4();
+            sce_paf_private_free2(n);
+            n = p;
+        }
+    }
+    tree->root = 0;
+    tree->count = 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_000195AC);
 #endif
@@ -759,20 +839,16 @@ INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_000195AC);
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00019E6C);
 
-void ***func_00018574(void ***arg0, MusicMainList *arg1, void **arg2) {
-    void **temp_s0;
-    MusicListLink *temp_v1;
-    MusicListLink *next;
-
-    temp_v1 = (MusicListLink *)*arg2;
-    temp_s0 = temp_v1->prev;
-    *temp_s0 = temp_v1->next;
-    next = (MusicListLink *)temp_v1->next;
-    next->prev = temp_s0;
-    sce_paf_private_free2(temp_v1);
-    *arg0 = temp_s0;
-    arg1->count -= 1;
-    return arg0;
+MusicListIter func_00018574(MusicList *arg1, MusicListIter arg2) {
+    MusicListIter r;
+    MusicListLink *n = (MusicListLink *)arg2.node;
+    void **next = n->prev;
+    *next = n->next;
+    ((MusicListLink *)n->next)->prev = next;
+    sce_paf_private_free2(n);
+    r.node = next;
+    arg1->size = arg1->size - 1;
+    return r;
 }
 
 extern "C" void func_000185DC(MusicList *arg0, s32 *arg1) {
@@ -816,8 +892,8 @@ void func_00018710(MusicMainObj *arg0) {
     arg0->unk04 = 0;
 }
 
-s32 func_0001871C(void) {
-    return func_00018CB4();
+void func_0001871C(void *arg0) {
+    func_00018CB4(arg0);
 }
 
 s32 *func_000187D8(s32 *arg0, s32 arg1, s32 arg2) {
@@ -833,6 +909,7 @@ struct RbNode {
     RbNode *right;
     u32 key;
 };
+
 extern "C" s32 func_00018A84(s32 arg0, s32 arg1) {
     RbNode *n = *(RbNode **)arg0;
     RbNode *r;
@@ -855,7 +932,54 @@ extern "C" s32 func_00018A84(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_0001A4E4);
 
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018CB4);
+/* the map's value: two surfaces; 1.00's two strings are gone */
+struct Val18AD4 {
+    s32 unk00[5];
+    paf::SurfaceRCPtr<paf::Surface> surf1;  /* +0x14 */
+    paf::SurfaceRCPtr<paf::Surface> surf2;  /* +0x18 */
+    inline ~Val18AD4() {
+        surf1 = 0;
+        surf2 = 0;
+    }
+};
+
+struct RbNode_18AD4 {
+    RbNode_18AD4 *parent;
+    RbNode_18AD4 *left;
+    RbNode_18AD4 *right;
+    s32 key;
+    Val18AD4 val;
+};
+
+struct RbTree_18AD4 {
+    RbNode_18AD4 *root;
+    s32 count;
+};
+
+extern "C" void func_00018CB4(struct RbTree_18AD4 *tree) {
+    RbNode_18AD4 *n = (RbNode_18AD4 *) func_0001AB94((void **) tree);
+    while (n != 0) {
+        if (n->left != 0) {
+            n = n->left;
+        } else if (n->right != 0) {
+            n = n->right;
+        } else {
+            RbNode_18AD4 *p = n->parent;
+            if (p != 0) {
+                if (p->left == n) {
+                    p->left = 0;
+                } else {
+                    p->right = 0;
+                }
+            }
+            n->val.~Val18AD4();
+            sce_paf_private_free2(n);
+            n = p;
+        }
+    }
+    tree->root = 0;
+    tree->count = 0;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_0001A7CC);
 #endif

@@ -1084,7 +1084,38 @@ void func_00000D74(s32 a0, paf::PhWidget *w, s32 a2, s32 err) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/netplay_server_utility_b", func_00000E6C);
+s32 func_00000E6C(paf::PhWidget *w) {
+    paf::PhScene *scene = NSU_WIDGET_CAST(paf::PhScene, w);
+    NsuWStrLocal msg(scePaf_BB3CBD19(D_00003D10, "msgnetplay_cmn_sending", -1));
+    s32 ret;
+
+    D_00003D20 = (vsh::MessageDialog *) sceVshCommonGui_1A6F3382(scene, &msg.str, 4, (void (*)(void)) func_00000898, 4, 0, (s32) scene);
+    sceVshCommonGui_9F196654(D_00003D20, D_00003D1C);
+    ret = func_000023BC(1);
+    if (g_nsu_abort == 1) {
+        return ret;
+    }
+    if (ret == (s32) 0x80410C0A) {
+        return 0x80410C0A;
+    }
+    if (ret != 0) {
+        func_00001104(scene, ret, 0);
+        return ret;
+    }
+    if (scene != 0) {       /* identical arms: reproduces the original code (the tested value is inferred) */
+        ret = func_0000248C(g_nsu_size, D_00003D0C->unk44, D_00003D0C->unk48);
+    } else {
+        ret = func_0000248C(g_nsu_size, D_00003D0C->unk44, D_00003D0C->unk48);
+    }
+    if (ret == (s32) 0x80410C0A) {
+        return 0x80410C0A;
+    }
+    if (ret != 0) {
+        func_00001104(scene, ret, 0);
+        return ret;
+    }
+    return 0;
+}
 
 void func_00000FD8(s32 a0, paf::PhWidget *w, s32 a2, s32 err) {
     if (err == 0) {

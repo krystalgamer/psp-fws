@@ -89,12 +89,19 @@ struct ImeRingEntry {
 
 /* inflection state of one candidate word */
 struct ImeMorph {
-    u8 unk00[2];
+    u8 unk00;
+    u8 unk01;
     u8 unk02;
-    u8 unk03[4];
+    u8 unk03;
+    u8 unk04;
+    u8 unk05;
+    u8 unk06;
     u8 unk07;
     u8 unk08;
-    u8 unk09[4];
+    u8 unk09;
+    u8 unk0A;
+    u8 unk0B;
+    u8 unk0C;
     s8 unk0D;
     u8 unk0E;
     u8 unk0F;
@@ -107,15 +114,11 @@ struct ImeIndexEntry {
     u8 unk02;
     u8 unk03;
     u8 unk04;
-    u8 unk05;
-    u8 unk06;
+    u8 unk05[2];
     u8 unk07;
     u8 unk08;
     u8 unk09[3];
-    u8 unk0C;
-    u8 unk0D;
-    u8 unk0E;
-    u8 unk0F;
+    u8 unk0C[4]; /* attribute bytes */
     u8 unk10;
     u8 unk11;
     s8 unk12;
@@ -146,6 +149,27 @@ struct ImeWord {
     u8 readingLen;
     u8 partCount;
     u16 key;
+};
+
+/* neighbour candidate: the first 20 bytes of an ImeIndexEntry, its number over the last two */
+struct ImeLink {
+    u8 unk00;
+    u8 unk01;
+    u8 unk02;
+    u8 unk03;
+    union {
+        struct {
+            u8 unk04;
+            u8 unk05;
+        };
+        u16 unk04_w;
+    };
+    u8 unk06;
+    u8 unk07;
+    u8 unk08[4];
+    u8 unk0C;
+    u8 unk0D[5];
+    s16 no;
 };
 
 /* conversion work area */
@@ -256,6 +280,14 @@ struct PafImeDict {
 };
 
 /* word dictionary: records in memory (fd == -2) or in a file behind a read buffer, with the search position */
+/* file access callbacks supplied by the caller */
+struct ImeFileOps {
+    s32 (*open)(s32 id, s32 mode);
+    void (*close)(s32 fd);
+    s32 (*seek)(s32 fd, s32 off, s32 whence);
+    s32 (*read)(s32 fd, u8 *buf, u32 len);
+};
+
 struct ImeWordDict {
     u32 wideIndex; /* index holds 32-bit offsets */
     u8 *base;
@@ -269,25 +301,88 @@ struct ImeWordDict {
     s16 targetIdx;
     u8 pad22[0x02];
     u8 *attrs; /* 4 attribute bytes per character from 0xB1 on */
-    u8 pad28[0x04];
+    u8 *leadSlots; /* index slot by leading character */
     u8 savedKey[0x10];
     u8 *savedKeyPtr;
     s16 savedKeyLen;
     s16 savedCmp;
-    u8 pad44[0x04];
-    void (*closeFn)(s32);
-    s32 (*seekFn)(s32, u32, s32);
-    s32 (*readFn)(s32, u8 *, u32);
-    u32 unk54;
+    struct ImeFileOps file;
+    s32 fileId;
     s32 fd;
     u8 *buf;
-    u32 bufCap;
-    u8 pad64[0x08];
+    s32 bufCap;
+    u8 *attrBuf;
+    u8 *leadBuf;
     u32 fileOff;
     u32 bufStart;
     u32 bufLen;
 };
 typedef char chk_ImeWordDict[(sizeof(struct ImeWordDict) == 0x78) ? 1 : -1];
+
+/* file backed resource, either opened (fd) or in memory (fd == -2) */
+struct ImeFile {
+    s32 id;
+    s32 fd;
+    s32 base;
+    s32 size;
+    s32 pos;
+};
+
+struct ImeDictParam {
+    s32 fileId; /* -1 = in memory */
+    s32 size;
+    u8 *data;
+    struct ImeFileOps *file;
+};
+
+struct ImeBufParam {
+    u32 size;
+    u8 *data;
+};
+
+struct ImePredictRange {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+
+struct ImeInitParam {
+    s32 fileId;
+    s32 size;
+    u8 *data;
+    struct ImeFileOps *file;
+    s16 dictCount;
+    struct ImeDictParam *dicts;
+    struct ImeBufParam bufs[2];
+    s32 userSize;
+    u8 *userData;
+    s32 workSize;
+    u8 *work;
+    struct ImePredictRange range;
+    struct ImeFileOps *unk44;
+    s32 unk48;
+    s32 unk4C;
+    s32 unk50;
+    s32 unk54;
+};
+
+struct ImePredictParam {
+    struct ImePredictRange range;
+    struct ImeFileOps file;
+    s32 unk1C;
+};
+
+/* set-up block of the prediction object */
+struct PafImeInitED {
+    u32 unk0;
+    struct PafImeDictObj *unk4;
+    s32 workSize;
+    u8 *work;
+    s32 unk10;
+    u8 *unk14;
+    s32 unk18;
+    s32 unk1C;
+};
 
 /* search modes tried in order, -1 terminated */
 struct ImeModeList {
