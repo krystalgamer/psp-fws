@@ -293,7 +293,121 @@ s32 func_0000EFB0(void) {
     return sceIoAddDrv(&g_fileDrv) >= 0;
 }
 
-INCLUDE_ASM("nonmatchings/deci2p_file", func_0000F114);
+void func_0000F114(s32 event, s32 param, FileUnit *unit) {
+    u8 tmp[16];
+    u8 *p; /* data to send, or where to receive */
+    u8 *end;
+    s32 n;
+    s32 r;
+
+    switch (event) {
+    case DECI2P_WRITE:
+        if (unit->sendCnt < unit->sendLen) {
+            unit->sendCnt += sceDeci2pExSend(unit->sock, (u8 *)&unit->send + unit->sendCnt, unit->sendLen - unit->sendCnt);
+            break;
+        }
+        n = unit->sendCnt - unit->sendLen;
+        if (unit->buf2 == NULL) {
+            p = (u8 *)unit->buf1 + n;
+            n = unit->len1 - n;
+        } else if (n < unit->len1) {
+            p = (u8 *)unit->buf1 + n;
+            n = unit->len1 - n;
+            if (n >= 8U) {
+                n &= ~7;
+            } else {
+                copyMemory(tmp, p, n);
+                r = 8 - n;
+                r = __builtin_allegrex_min(r, unit->len2);
+                p = tmp;
+                copyMemory(tmp + n, unit->buf2, r);
+                n += r;
+            }
+        } else {
+            n -= unit->len1;
+            p = (u8 *)unit->buf2 + n;
+            n = unit->len2 - n;
+        }
+        if ((u32)p & 3) {
+            if (n > 8U) {
+                n = 8;
+            }
+            copyMemory(tmp, p, n);
+            p = tmp;
+        }
+        unit->sendCnt += sceDeci2pExSend(unit->sock, p, n);
+        break;
+    case DECI2P_READ:
+        if (unit->recvCnt < unit->recvLen) {
+            unit->recvCnt += sceDeci2pExRecv(unit->sock, (u8 *)&unit->recv + unit->recvCnt, unit->recvLen - unit->recvCnt);
+            break;
+        }
+        if (unit->phase == FILE_PHASE_RECV && unit->replyCode != unit->recv.code) {
+            sceDeci2pExPanic("Unexpected packet comming 0x%02x\n", unit->replyCode);
+            func_000110F8(&unit->recv);
+            unit->phase = FILE_PHASE_SKIP;
+            unit->recv.param[0] = 5;
+        }
+        if (unit->phase == FILE_PHASE_RECV && unit->anyLen == 0 && unit->recvLen + unit->recvBufLen < unit->recv.deci2p.len) {
+            sceDeci2pExPanic("Unexpected size packet comming.\n");
+            unit->phase = FILE_PHASE_SKIP;
+            unit->recv.param[0] = 5;
+        }
+        if (unit->phase == FILE_PHASE_RECV) {
+            p = (u8 *)unit->recvBuf + unit->recvCnt - unit->recvLen;
+            end = (u8 *)unit->recvBuf + unit->recvBufLen;
+            n = unit->recv.deci2p.len - unit->recvCnt;
+            if (p < end) {
+                if (p + n > end) {
+                    n -= end - p;
+                }
+                if (((u32)p & 3) || n < 4) {
+                    if (n > 8U) {
+                        n = 8;
+                    }
+                    n = sceDeci2pExRecv(unit->sock, tmp, n);
+                    copyMemory(p, tmp, n);
+                } else {
+                    n &= ~3;
+                    n = sceDeci2pExRecv(unit->sock, p, n);
+                }
+            } else {
+                if (n > 8U) {
+                    n = 8;
+                }
+                n = sceDeci2pExRecv(unit->sock, tmp, n);
+            }
+            unit->recvCnt += n;
+        } else if (unit->phase == FILE_PHASE_SKIP) {
+            sceDeci2pExRecv(unit->sock, tmp, 8);
+        } else {
+            sceDeci2pExPanic("Unexpected phase %d.\n", unit->phase);
+            func_000110F8(&unit->recv);
+        }
+        break;
+    case DECI2P_READDONE:
+        unit->debug = param;
+        unit->phase = FILE_PHASE_IDLE;
+        sceDeci2pExSetEventFlag(unit->sock, unit->evfid, 1);
+        break;
+    case DECI2P_WRITEDONE:
+        unit->phase = FILE_PHASE_RECV;
+        break;
+    case DECI2P_CHSTATUS:
+        if (unit->debug & FILE_DEBUG_EVENT) {
+            sceDeci2pExPanic("Unsupported event 0x%x.\n", event);
+        }
+        break;
+    default:
+        sceDeci2pExPanic("Unknown event 0x%x.\n", event);
+        break;
+    case DECI2P_ERROR:
+        unit->recv.param[0] = 5;
+        unit->phase = FILE_PHASE_IDLE;
+        sceDeci2pExSetEventFlag(unit->sock, unit->evfid, 1);
+        break;
+    }
+}
 
 s32 func_0000F5CC(void) {
     return 0;
