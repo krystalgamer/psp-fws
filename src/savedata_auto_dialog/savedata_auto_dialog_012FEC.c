@@ -8,13 +8,13 @@
 
 template <> paf::SurfaceRCPtr<Rc_0000E65C> &paf::SurfaceRCPtr<Rc_0000E65C>::operator=(Rc_0000E65C *p);
 
-template <> paf::SurfaceRCPtr<Rc_00003B4C> &paf::SurfaceRCPtr<Rc_00003B4C>::operator=(Rc_00003B4C *p);
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 
 /* the module's instance of the paf smart pointer for Rc_0000E65C (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 
-/* the module's instance of the paf smart pointer for Rc_00003B4C (explicit specializations, defined below) */
-template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
+/* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 
 #if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_012FEC", D_0001AE90);
@@ -206,7 +206,79 @@ restore:
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_00013DA4);
+extern "C" s32 func_00013DA4(SuRdr *p, void *buf, s32 unused2, s32 unused3) {
+    SuRdr save;
+    char dir[0xE0];
+    char path[0x100];
+    s32 fd;
+    s32 n;
+    s32 r;
+    if (p == NULL) {
+        return 0x80084002;
+    }
+    sce_paf_private_memcpy(&save, p, sizeof(save));
+    if (p->unk120 == 1 && p->pos == 0) {
+        const char *base = "ms0:/PSP";
+        if (func_00009330(base) != 1) {
+            r = sceIoMkdir(base, 0x1FF);
+            if (r != 0) {
+                goto restore;
+            }
+        }
+        base = D_0001AE90;
+        if (func_00009330(base) != 1) {
+            r = sceIoMkdir(base, 0x1FF);
+            if (r != 0) {
+                goto restore;
+            }
+        }
+        if (func_00013C6C(base, "_COPY_", (s32) p->name2, 0x20) != 0) {
+            r = 0x80082106;
+            goto restore;
+        }
+        sce_paf_private_sprintf(dir, D_0001AF08, D_0001AE90, p->name2);
+        sce_paf_private_sprintf(path, D_0001AF08, dir, p->file);
+        r = sceIoMkdir(dir, 0x1FF);
+        if (r != 0) {
+            goto restore;
+        }
+    } else {
+        sce_paf_private_sprintf(dir, D_0001AF08, D_0001AE90, p->name2);
+        sce_paf_private_sprintf(path, D_0001AF08, dir, p->file);
+    }
+    r = func_00009330(path);
+    if (r != 1) {
+        fd = sceIoOpen(path, 0x202, 0x1FF);
+        if (fd < 0) {
+            r = fd;
+            goto restore;
+        }
+    } else {
+        fd = sceIoOpen(path, 0x102, 0x1FF);
+        if (fd < 0) {
+            r = fd;
+            goto restore;
+        }
+        r = sceIoLseek(fd, 0, 2);
+        if (r < 0) {
+            sceIoClose(fd);
+            goto restore;
+        }
+    }
+    n = sceIoWrite(fd, buf, p->len);
+    sceIoClose(fd);
+    if (n != p->len) {
+        p->len = n;
+    }
+    p->pos += p->len;
+    p->count++;
+    return n;
+restore:
+    if (p != NULL) {
+        sce_paf_private_memcpy(p, &save, sizeof(save));
+    }
+    return r;
+}
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_012FEC", D_00020400);
 #endif

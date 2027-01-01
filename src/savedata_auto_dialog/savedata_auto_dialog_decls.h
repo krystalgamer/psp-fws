@@ -27,7 +27,7 @@ struct SaveDirEntry;
 struct Sd2738;
 struct Sd6A1C;
 struct Sd817C;
-struct SdAuto372C;
+struct SuA720;
 struct Sd_C524;
 struct SfoCtx14E0C;
 struct SuAB4C;
@@ -201,6 +201,8 @@ public:
     void DeleteItem(int, float);
     void HideItems(float, float);
     void ItemScale(int, const vec4 &, float, float);
+    /* the focused item, -1 when the list is empty */
+    s32 GetFocus() const { return itemCount != 0 ? curIndex : -1; }
     s32 itemCount;
     s32 unk334;
     s32 unk338;
@@ -343,16 +345,8 @@ public:
 /* vtable _ZTV14Class_0001F988 is data (vptr = label - 8 + 8) */
 class Class_0001F988 : public Class_0001FE30 {
 public:
+    Class_0001F988(s32 arg1, s32 arg2);
     virtual ~Class_0001F988();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_0001F988_2 is data (vptr = label - 8 + 8) */
-class Class_0001F988_2 : public Class_0001FE30 {
-public:
-    Class_0001F988_2(s32 arg1, s32 arg2);
-    virtual ~Class_0001F988_2();
     virtual void vfunc_last();
 };
 #endif
@@ -479,25 +473,8 @@ public:
     s32 unk64;
     s32 unk68;
 #if FW_VERSION >= 102 && FW_VERSION < 150
-    s32 unk102_6C;
-#endif
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_0001F9F8_2 is data (vptr = label - 8 + 8) */
-class Class_0001F9F8_2 : public Class_00020098 {
-public:
-    virtual ~Class_0001F9F8_2();
-    u8 pad48[0x8];
-    s32 unk50;
-    s32 unk54;
-    s32 unk58;
-    s32 unk5C;
-    s32 unk60;
-    s32 unk64;
-    s32 unk68;
     s32 unk6C;
+#endif
 };
 #endif
 
@@ -1157,6 +1134,7 @@ typedef struct SuTable10 {
 #else
     s32 Load(s32 first, s32 max, s32 (*isCanceled)(s32) = 0, s32 job = 0);
 #endif
+    s32 Method_8FEC(s32 n);
 #endif
 } SuTable10;
 
@@ -1206,9 +1184,7 @@ typedef struct Class_0001F5F8 Class_0001F5F8;
 typedef struct Class_0001F5F8_2 Class_0001F5F8_2;
 typedef struct Class_0001F790 Class_0001F790;
 typedef struct Class_0001F988 Class_0001F988;
-typedef struct Class_0001F988_2 Class_0001F988_2;
 typedef struct Class_0001F9F8 Class_0001F9F8;
-typedef struct Class_0001F9F8_2 Class_0001F9F8_2;
 typedef struct Class_0001FA18 Class_0001FA18;
 typedef struct Class_0001FA18_2 Class_0001FA18_2;
 typedef struct Class_0001FDE0 Class_0001FDE0;
@@ -1290,20 +1266,6 @@ struct Class_0001F988 {
     s32 unk34;
     s32 unk38;
 };
-struct Class_0001F988_2 {
-    void *vptr;
-    u8 unk4[0x10];
-    s32 unk14;
-    s32 unk18;
-    s32 unk1C;
-    u8 unk20;
-    u8 unk21;
-    u8 pad22[0x2];
-    u8 unk24[0xC];
-    s32 unk30;
-    s32 unk34;
-    s32 unk38;
-};
 struct Class_0001F9F8 {
     void *vptr;
     s32 unk4;
@@ -1318,13 +1280,6 @@ struct Class_0001F9F8 {
     s32 unk60;
     s32 unk64;
     s32 unk68;
-};
-struct Class_0001F9F8_2 {
-    void *vptr;
-    s32 unk4;
-    s32 unk8;
-    u8 padC[0x8];
-    s32 unk14;
 };
 struct Class_0001FA18 {
     void *vptr;
@@ -1934,7 +1889,7 @@ extern "C" void func_00002234(SuPageCtx *arg0, void *);
 void func_000022D0(SuPageCtx *arg0, u32 err);
 s32 func_00002744(u32 err, s32 mode);
 void func_00002AD0(u8 on);
-s32 func_000064F0(SuListPage *page);
+bool func_000064F0(class Class_0001F9F8 *o);
 void func_00006838(void);
 void func_000069F0(s32 err, SuPageCtx *o, s32 job, s32 res);
 void func_00008E2C(SuPageCtx *arg0, s32 mode);
@@ -1964,11 +1919,11 @@ void func_00002828(M2C_UNK **arg0);
 void func_00002850(s32 **arg0);
 void func_00002A08(paf::PhWidget * w, paf::PhTimer * t, int a, SuPageCtx *o);
 struct SdCtx2A98;
-s32 func_00002A98(paf::PhWidget *w, struct SdCtx2A98 *o);
+s32 func_00002A98(paf::PhWidget *w, SuPageCtx *o);
 s32 func_00002FAC(s32 arg0, u32 arg1);
 void func_00003328(paf::PhHandler *arg0);
 void func_0000335C(paf::PhHandler *arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00003924(paf::PhWidget *w, SuPageCtx *obj, u8 sel);
 #else
 s32 func_00003924(s32, s32, s32);
@@ -2142,7 +2097,7 @@ void func_00009204(s32);
 void func_00009220(SuEntryTable *arg0);
 s32 func_00009278(struct SuSfoWrap *obj, const char *key, void **val, s32 *len);
 #if FW_VERSION >= 102 && FW_VERSION < 150
-s32 func_0000927C(void *arg0, s32 canceled, s32 job);
+s32 func_0000927C(SuEntryTable *arg0, s32 (*isCanceled)(s32), s32 job);
 #elif FW_VERSION != 100
 s32 func_0000927C(s32);
 #endif
@@ -3032,4 +2987,6 @@ struct Obj1B9C {
     Sub54_1B9C *m54;
     s32 state58;
 };
+#include "savedata_page.h"
+
 #endif

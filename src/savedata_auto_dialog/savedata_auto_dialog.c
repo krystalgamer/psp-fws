@@ -12,13 +12,13 @@
 
 template <> paf::SurfaceRCPtr<Rc_0000E65C> &paf::SurfaceRCPtr<Rc_0000E65C>::operator=(Rc_0000E65C *p);
 
-template <> paf::SurfaceRCPtr<Rc_00003B4C> &paf::SurfaceRCPtr<Rc_00003B4C>::operator=(Rc_00003B4C *p);
+template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 
 /* the module's instance of the paf smart pointer for Rc_0000E65C (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 
-/* the module's instance of the paf smart pointer for Rc_00003B4C (explicit specializations, defined below) */
-template <> void paf::SurfaceRCPtr<Rc_00003B4C>::AddRef();
+/* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
+template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 
 #if FW_VERSION >= 350
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00000000);
@@ -2361,7 +2361,7 @@ s32 SuPageCtx::StartJob(s32 arg1, s32 arg2) {
         return 0;
     }
     func_0000CA7C(0);
-    o = new Class_0001F988_2((s32) this, (s32) this->jobMgr);
+    o = new Class_0001F988((s32) this, (s32) this->jobMgr);
     this->unk14 = (s32) o;
     return o != 0;
 }
@@ -3081,7 +3081,6 @@ extern const u16 D_0001F73C[];
 /* the page's item list (o->0x38) */
 static inline paf::PhXmList *List2EE4(SuPageCtx *o) { return o->list; }
 
-extern "C" s32 sd_get_mode_3390(void *);
 namespace vsh {
 void FormatFileSizeString(wchar_t *, int, unsigned int);
 }
@@ -3163,20 +3162,6 @@ struct WStr3390 {
     }
 };
 
-struct SdAuto372C_38 {
-    u8 pad[0x330]; s32 unk330; u8 pad2[8]; s32 unk33C;
-    inline s32 GetFocus() { return unk330 != 0 ? unk33C : -1; }
-};
-struct SdAuto372C_Item { u8 pad[0x10]; s32 unk10; };
-struct SdAuto372C_20 { u8 pad[0x50]; SdAuto372C_Item *unk50; };
-struct SdAuto372C {
-    u8 pad0[0x20];
-    SdAuto372C_20 *unk20;
-    u8 pad24[0x14];
-    SdAuto372C_38 *unk38;
-    u8 pad3C[0x15];
-    u8 unk51;
-};
 extern "C" void func_00003390(paf::PhWidget *, struct Obj3390 *);
 
 extern "C" void sceVshCommonUtil_7EEFA381(void *, s32);
