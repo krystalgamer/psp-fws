@@ -617,7 +617,8 @@ typedef struct SceHttpReq {
     SceSize send_size;      /* 0x40 */
     s32 unk44;              /* 0x44 */
     s32 unk48;              /* 0x48 */
-    u8 unk4C[HTTP_REQ_V(0x58, 0x5C, 0x5C) - 0x4C];
+    s32 unk4C;              /* 0x4C (1.02+: 1.00's unk48) */
+    u8 unk50[HTTP_REQ_V(0x58, 0x5C, 0x5C) - 0x50];
     s32 from_cache;         /* 0x58 (1.02/1.03: 0x5C) */
 #if FW_VERSION >= 103
     s32 unk5C;              /* 1.03: 0x60 */
