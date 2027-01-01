@@ -3988,7 +3988,52 @@ extern "C" void func_00002BAC(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_00003988);
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_0000363C);
+extern "C" s32 func_00002690(void);
+#endif
+
+#if FW_VERSION == 150
+extern "C" s32 func_00002CFC(s32 mode);
+#endif
+
+#if FW_VERSION == 152
+extern "C" s32 func_00002CFC(s32 mode);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_0000363C(paf::View *v) {
+#if FW_VERSION == 103
+    D_0004889F = 0;
+    if (D_00048882 != 0) return;
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+    D_0004A9FB = 0;
+    if (D_0004A9E2 != 0) return;
+#endif
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    if (((VideoStateObj *) v)->unkEC == 0 || func_0000808C() == 0) {
+#if FW_VERSION == 103
+        func_00002C04(0x80108701, 0);
+#else
+        func_00002EC0(0x80108701, 0);
+#endif
+        return;
+    }
+    D_00045A1C = 1;
+    paf::View::Argument a = v->GetArg(D_000025EC);
+    s32 r = a;
+    ((Str_00001834 *)a.str)->~Str_00001834();
+    func_00002CFC(r);
+#else
+    if (*(s32 *)((char *)v + 0xE8) != 0 && func_0000808C() != 0) {
+        D_00045A1C = 1;
+        paf::View::Argument a = v->GetArg(D_000025EC);
+        s32 r = a;
+        ((Str_00001834 *)a.str)->~Str_00001834();
+        func_00002CFC(r);
+        return;
+    }
+    func_00002690();
+#endif
+}
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00004268(void) {
@@ -4314,9 +4359,7 @@ extern "C" void func_00004774(s32 arg0) {
 INCLUDE_ASM("nonmatchings/video_plugin", func_00004818);
 
 INCLUDE_ASM("nonmatchings/video_plugin", func_000049C4);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00004774(s32);
 
 extern "C" void func_00004D38(paf::View *view) {
@@ -4324,9 +4367,7 @@ extern "C" void func_00004D38(paf::View *view) {
     func_00004774(a);
     ((Str_00001834 *)a.str)->~Str_00001834();
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00004D78(void) {
     paf::View *temp_v0;
     VideoPluginVt *temp_v0_2;

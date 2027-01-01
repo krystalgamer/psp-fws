@@ -1435,7 +1435,11 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
         break;
     case 5:
     case 6:
+#if FW_VERSION >= 150 && FW_VERSION < 201
+        func_00001980(1);
+#else
         func_000014C0(1);
+#endif
         break;
     case 0x1A:
         func_00000480();
@@ -1447,10 +1451,12 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
         func_00000480();
         func_000004F8();
         break;
+#if FW_VERSION < 150
     case 0x1E:
         func_00000480();
         func_0000464C(m20);
         break;
+#endif
     default:
         ev->w4 = (ev->w4 & 0xFFF0FFFFu) | 0x40000u;
         break;
@@ -1536,8 +1542,186 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
 }
 #endif
 
+#if FW_VERSION == 150
+extern "C" s32 func_0001F9F8(void *, void *);
+
+
+extern "C" void func_00000480(void);
+
+extern "C" void func_0000464C(struct Obj464C *obj);
+
+struct EvF82C;
+
+struct EvF9D4;
+
+struct WidgetD448;
+
+extern "C" {
+extern const float D_00062728;
+extern const float D_0006272C;
+extern const float D_00062730;
+void func_0000D518(WidgetD448 *, paf::PhWidget *, paf::PhAppear *);
+void func_0002031C(s32, s32, s32);
+void *func_00019DB8(s32, s32);
+void func_0000F82C(void *, EvF82C *);
+void func_0000F9D4(void *, EvF9D4 *);
+void func_0000D200(void);
+void func_0000D2A4(void);
+}
+
+extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
+    u32 w8 = *(u32 *)&ev->b8;
+    if ((w8 >> 8) & 0x80) return;
+    Unk_D_000663F8 *g = D_000663F8;
+    if (g == 0 || g->unk20 == 0) return;
+    if (g->flag34 != 0) return;
+    if (g->flag35 != 0) return;
+    if (g->unk30 != 0 && func_0001F9F8(g->unk30, ev) != 0) return;
+    s32 m20 = D_000663F8->unk20;
+    s32 playing = func_00004B24(m20);
+    switch (ev->b8) {
+    case 7:
+        func_00000480();
+        if (playing == 0) {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            ((void (*)(s32, s32)) func_00003AA0)(m20, 0);
+#else
+            func_00003AA0(m20);
+#endif
+        } else {
+            func_0000399C(m20);
+        }
+        break;
+    case 3:
+        func_00000480();
+        func_00004208((struct Obj4208 *)m20, 0);
+        D_000663F8->flag35 = 1;
+        break;
+    case 4:
+        func_00000480();
+        func_00003684(m20);
+        D_000663F8->flag34 = 1;
+        break;
+    case 5:
+    case 6:
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_0000F82C);
+        func_00001980(1);
+#else
+        func_000014C0(1);
+#endif
+        break;
+    case 0x1A:
+        func_00000480();
+        if (playing != 0) {
+            func_0000399C(m20);
+        }
+        break;
+    case 0x1C:
+        func_00000480();
+        func_000004F8();
+        break;
+#if FW_VERSION < 150
+    case 0x1E:
+        func_00000480();
+        func_0000464C(m20);
+        break;
+#endif
+    default:
+        ev->w4 = (ev->w4 & 0xFFF0FFFFu) | 0x40000u;
+        break;
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" s32 func_0001F9F8(void *, void *);
+
+
+extern "C" void func_00000480(void);
+
+extern "C" void func_0000464C(struct Obj464C *obj);
+
+struct EvF82C;
+
+struct EvF9D4;
+
+struct WidgetD448;
+
+extern "C" {
+extern const float D_00062728;
+extern const float D_0006272C;
+extern const float D_00062730;
+void func_0000D518(WidgetD448 *, paf::PhWidget *, paf::PhAppear *);
+void func_0002031C(s32, s32, s32);
+void *func_00019DB8(s32, s32);
+void func_0000F82C(void *, EvF82C *);
+void func_0000F9D4(void *, EvF9D4 *);
+void func_0000D200(void);
+void func_0000D2A4(void);
+}
+
+extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
+    u32 w8 = *(u32 *)&ev->b8;
+    if ((w8 >> 8) & 0x80) return;
+    Unk_D_000663F8 *g = D_000663F8;
+    if (g == 0 || g->unk20 == 0) return;
+    if (g->flag34 != 0) return;
+    if (g->flag35 != 0) return;
+    if (g->unk30 != 0 && func_0001F9F8(g->unk30, ev) != 0) return;
+    s32 m20 = D_000663F8->unk20;
+    s32 playing = func_00004B24(m20);
+    switch (ev->b8) {
+    case 7:
+        func_00000480();
+        if (playing == 0) {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            ((void (*)(s32, s32)) func_00003AA0)(m20, 0);
+#else
+            func_00003AA0(m20);
+#endif
+        } else {
+            func_0000399C(m20);
+        }
+        break;
+    case 3:
+        func_00000480();
+        func_00004208((struct Obj4208 *)m20, 0);
+        D_000663F8->flag35 = 1;
+        break;
+    case 4:
+        func_00000480();
+        func_00003684(m20);
+        D_000663F8->flag34 = 1;
+        break;
+    case 5:
+    case 6:
+#if FW_VERSION >= 150 && FW_VERSION < 201
+        func_00001980(1);
+#else
+        func_000014C0(1);
+#endif
+        break;
+    case 0x1A:
+        func_00000480();
+        if (playing != 0) {
+            func_0000399C(m20);
+        }
+        break;
+    case 0x1C:
+        func_00000480();
+        func_000004F8();
+        break;
+#if FW_VERSION < 150
+    case 0x1E:
+        func_00000480();
+        func_0000464C(m20);
+        break;
+#endif
+    default:
+        ev->w4 = (ev->w4 & 0xFFF0FFFFu) | 0x40000u;
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1628,25 +1812,6 @@ extern "C" void func_0000F9D4(void *a0, EvF9D4 *ev) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-struct EvF82C;
-
-struct EvF9D4;
-
-struct WidgetD448;
-
-extern "C" {
-extern const float D_00062728;
-extern const float D_0006272C;
-extern const float D_00062730;
-void func_0000D518(WidgetD448 *, paf::PhWidget *, paf::PhAppear *);
-void func_0002031C(s32, s32, s32);
-void *func_00019DB8(s32, s32);
-void func_0000F82C(void *, EvF82C *);
-void func_0000F9D4(void *, EvF9D4 *);
-void func_0000D200(void);
-void func_0000D2A4(void);
-}
-
 extern "C" void func_0000F9D4(void *a0, EvF9D4 *ev) {
     Unk_D_000663F8 *g = D_000663F8;
     if (g == 0 || g->unk20 == 0) return;
@@ -3713,44 +3878,6 @@ extern "C" s32 func_0001121C(struct ChapterSelf1121C *obj) {
     }
     return ret;
 }
-
-extern "C" s32 func_0001139C(struct ChapterSelf1121C *obj) {
-    s32 ret = 0x102;
-    ChapterSub1121C *sub = &obj->f40;
-    if (sub->f60 != 3) {
-        u32 title, chap;
-        ret = func_00020064((s32) sub, (s32) &title);
-        if (ret == 0) {
-            ret = func_0002011C((MsvAvFilter *) sub, (s32 *) &chap);
-            if (ret == 0) {
-                if (chap >= obj->f7AC->v38()) {
-                    ret = 0x102;
-                }
-                if (ret == 0) {
-                    chap++;
-                    ChapterDst1121C dst;
-                    ChapterInfo1121C src;
-                    ret = obj->f76C->v24(&src);
-                    if (ret == 0) {
-                        dst.f0 = src.f0;
-                        dst.f4 = src.f4;
-                        dst.f8 = src.f8;
-                        dst.fC = src.fC;
-                        dst.f1C = src.f14;
-                        dst.f10 = (src.f8 != 0);
-                        dst.f14 = 2;
-                        dst.f18 = src.f10;
-                        dst.f20 = (src.f10 != 0) ? (s32) obj->Get1D0() : 0;
-                    }
-                    if (ret == 0) {
-                        ret = obj->v6C(title, chap, 0, obj->f7B8 == 0, &dst);
-                    }
-                }
-            }
-        }
-    }
-    return ret;
-}
 #endif
 
 #if FW_VERSION == 103
@@ -3840,9 +3967,54 @@ extern "C" s32 func_0001121C(struct ChapterSelf1121C *obj) {
     }
     return ret;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_0001139C);
+#if FW_VERSION < 150
+extern "C" s32 func_0001139C(struct ChapterSelf1121C *obj) {
+    s32 ret = 0x102;
+    ChapterSub1121C *sub = &obj->f40;
+    s32 state = sub->f60;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    obj->bA28 = true;
+    obj->wA2C = 0;
+#endif
+    if (state != 3) {
+        u32 title, chap;
+        ret = func_00020064((s32) sub, (s32) &title);
+        if (ret == 0) {
+            ret = func_0002011C((MsvAvFilter *) sub, (s32 *) &chap);
+            if (ret == 0) {
+                if (chap >= obj->f7AC->v38()) {
+                    ret = 0x102;
+                }
+                if (ret == 0) {
+                    chap++;
+                    ChapterDst1121C dst;
+                    ChapterInfo1121C src;
+                    ret = obj->f76C->v24(&src);
+                    if (ret == 0) {
+                        dst.f0 = src.f0;
+                        dst.f4 = src.f4;
+                        dst.f8 = src.f8;
+                        dst.fC = src.fC;
+                        dst.f1C = src.f14;
+                        dst.f10 = (src.f8 != 0);
+                        dst.f14 = 2;
+                        dst.f18 = src.f10;
+                        dst.f20 = (src.f10 != 0) ? (s32) obj->Get1D0() : 0;
+                    }
+                    if (ret == 0) {
+                        ret = obj->v6C(title, chap, 0, obj->f7B8 == 0, &dst);
+                    }
+                }
+            }
+        }
+    }
+    return ret;
+}
+#endif
 
+#if FW_VERSION == 103
 extern "C" s32 func_000131F8(Obj134E8 *o) {
     if (func_0001452C(o, 2) == 0) {
         return 8;
@@ -4205,7 +4377,48 @@ extern "C" s32 func_00012F14(struct ChapterSelf1121C *obj) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_000130A0);
+extern "C" s32 func_000130A0(struct ChapterSelf1121C *obj) {
+    s32 ret = 0x102;
+    ChapterSub1121C *sub = &obj->f40;
+    s32 state = sub->f60;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    obj->bA28 = true;
+    obj->wA2C = 0;
+#endif
+    if (state != 3) {
+        u32 title, chap;
+        ret = func_00020064((s32) sub, (s32) &title);
+        if (ret == 0) {
+            ret = func_0002011C((MsvAvFilter *) sub, (s32 *) &chap);
+            if (ret == 0) {
+                if (chap >= obj->f7AC->v38()) {
+                    ret = 0x102;
+                }
+                if (ret == 0) {
+                    chap++;
+                    ChapterDst1121C dst;
+                    ChapterInfo1121C src;
+                    ret = obj->f76C->v24(&src);
+                    if (ret == 0) {
+                        dst.f0 = src.f0;
+                        dst.f4 = src.f4;
+                        dst.f8 = src.f8;
+                        dst.fC = src.fC;
+                        dst.f1C = src.f14;
+                        dst.f10 = (src.f8 != 0);
+                        dst.f14 = 2;
+                        dst.f18 = src.f10;
+                        dst.f20 = (src.f10 != 0) ? (s32) obj->Get1D0() : 0;
+                    }
+                    if (ret == 0) {
+                        ret = obj->v6C(title, chap, 0, obj->f7B8 == 0, &dst);
+                    }
+                }
+            }
+        }
+    }
+    return ret;
+}
 
 extern "C" s32 func_000131F8(Obj134E8 *o) {
     if (func_0001452C(o, 2) == 0) {
