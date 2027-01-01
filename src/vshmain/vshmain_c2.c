@@ -14,24 +14,24 @@
 
 template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::operator=(Rc_0000F510 *p);
 
-/* the module's instance of the paf smart pointer for Mp_00009514 (explicit specializations, defined below) */
-template <> void paf::MiconRCPtr<Mp_00009514>::AddRef();
-template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p);
+/* the module's instance of the paf smart pointer for paf::MusicResource (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<paf::MusicResource>::AddRef();
+template <> paf::MiconRCPtr<paf::MusicResource>::MiconRCPtr(paf::MusicResource *p);
 
 #if FW_VERSION < 201
 template <class T> static inline s32 MiconVal(T *p) {
     return p != 0 ? ((VshMainObj *)p)->unk10 : 0;
 }
 
-template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator=(Mp_00009514 *p);
+template <> paf::MiconRCPtr<paf::MusicResource> &paf::MiconRCPtr<paf::MusicResource>::operator=(paf::MusicResource *p);
 #endif
 
-/* the module's instance of the paf smart pointer for Mp_000094E4 (explicit specializations, defined below) */
-template <> void paf::MiconRCPtr<Mp_000094E4>::AddRef();
-template <> paf::MiconRCPtr<Mp_000094E4>::MiconRCPtr(Mp_000094E4 *p);
+/* the module's instance of the paf smart pointer for paf::MovieResource (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<paf::MovieResource>::AddRef();
+template <> paf::MiconRCPtr<paf::MovieResource>::MiconRCPtr(paf::MovieResource *p);
 
 #if FW_VERSION < 201
-template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator=(Mp_000094E4 *p);
+template <> paf::MiconRCPtr<paf::MovieResource> &paf::MiconRCPtr<paf::MovieResource>::operator=(paf::MovieResource *p);
 #endif
 
 /* the module's instance of the paf smart pointer for Rc_0000F510 (explicit specializations, defined below) */
@@ -3074,9 +3074,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018444);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018458);
 
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B490);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
 #endif
 
 #if FW_VERSION == 103
@@ -3374,8 +3371,8 @@ extern const char D_00018430[];
 extern const char D_00018444[];
 extern const char D_00018458[];
 
-void sceVshCommonGui_C4D809CB(void *, const paf::MiconRCPtr<Mp_000094E4> &, s32);
-void sceVshCommonGui_72C75A14(void *, const paf::MiconRCPtr<Mp_00009514> &);
+void sceVshCommonGui_C4D809CB(void *, const paf::MiconRCPtr<paf::MovieResource> &, s32);
+void sceVshCommonGui_72C75A14(void *, const paf::MiconRCPtr<paf::MusicResource> &);
 void sceVshCommonGui_566AA22F(void *, const paf::SurfaceRCPtr<paf::Surface> &, s32);
 void sceVshCommonGui_B97EAE7A(void *, const Str_0000F020 &, s32);
 void scePaf_78192717(void *, s32, s32, s32, float, float);
@@ -3395,8 +3392,8 @@ void func_0000CAFC(Unk_D_0003089C *m) {
     s32 ver;
     sceVshCommonUtil_5A3449D5(&ver);
     if (ver < lim && ver != 0) {
-        sceVshCommonGui_C4D809CB(m->unk70, paf::MiconRCPtr<Mp_000094E4>(0), 0);
-        sceVshCommonGui_72C75A14(m->unk70, paf::MiconRCPtr<Mp_00009514>(0));
+        sceVshCommonGui_C4D809CB(m->unk70, paf::MiconRCPtr<paf::MovieResource>(0), 0);
+        sceVshCommonGui_72C75A14(m->unk70, paf::MiconRCPtr<paf::MusicResource>(0));
         sceVshCommonGui_566AA22F(m->unk70, paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 0);
         sceVshCommonGui_566AA22F(m->unk70, paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 1);
         sceVshCommonGui_566AA22F(m->unk70, m->view->GetTexture(D_0002A990), 2);
@@ -3418,8 +3415,8 @@ void func_0000CAFC(Unk_D_0003089C *m) {
             break;
         case 1:
         default:
-            sceVshCommonGui_C4D809CB(m->unk70, paf::MiconRCPtr<Mp_000094E4>(0), 0);
-            sceVshCommonGui_72C75A14(m->unk70, paf::MiconRCPtr<Mp_00009514>(0));
+            sceVshCommonGui_C4D809CB(m->unk70, paf::MiconRCPtr<paf::MovieResource>(0), 0);
+            sceVshCommonGui_72C75A14(m->unk70, paf::MiconRCPtr<paf::MusicResource>(0));
             break;
         }
         sceVshCommonGui_566AA22F(m->unk70, m->unkC0->unk18, 0);
@@ -3455,7 +3452,84 @@ void func_0000CAFC(Unk_D_0003089C *m) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CAFC);
+void sceVshCommonGui_B97EAE7A(void *, const Str_0000F020 &, s32);
+extern "C" s32 func_0000F448(Unk_D_0003089C *m);
+extern "C" s32 func_0000F3AC(Unk_D_0003089C *m, s32 kind);
+extern "C" void func_0000DFC0(Unk_D_0003089C *m, s32 kind);
+extern "C" Str_0000F020 func_0000F520(Unk_D_0003089C *m, s32 kind);
+/* show the information panel of the disc: its icon, pictures and sound, or the parental lock pictures */
+void func_0000CAFC(Unk_D_0003089C *m) {
+    s32 kind = func_0000F448(m);
+    func_0000DFC0(m, kind);
+    if (m->unk70 != 0 && m->unk70->unk2C) {
+        return;
+    }
+    if (m->unk70 != 0) {
+        m->unk70->SetType(func_0000F3AC(m, kind) ? 0x100 : 0x1000, 0);
+    }
+    if (m->unk70 != 0) {
+        m->unk70->InitPos();
+    }
+    if (!func_0000F3AC(m, kind)) {
+        m->unk70->SetMovie(paf::MiconRCPtr<paf::MovieResource>(0), false);
+        m->unk70->SetMusic(paf::MiconRCPtr<paf::MusicResource>(0));
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 0);
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 1);
+        m->unk70->SetTexture(m->view->GetTexture(D_0002A990), 2);
+        m->unk70->SetTexture(m->view->GetTexture(D_00018430), 3);
+        m->unk70->SetTexture(m->view->GetTexture(D_00018444), 5);
+        m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A688), 6);
+        m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A694), 7);
+        sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020(scePaf_BB3CBD19(m->view, D_00018458, -1)), 8);
+        sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020(scePaf_BB3CBD19(m->view, D_0002A980, -1)), 9);
+    } else {
+        switch (m->unk34) {
+        case 1:
+        case 4:
+        default:
+            m->unk70->SetMovie(paf::MiconRCPtr<paf::MovieResource>(0), false);
+            m->unk70->SetMusic(paf::MiconRCPtr<paf::MusicResource>(0));
+            break;
+        case 0:
+            m->unk70->SetMovie(m->unkC0->unk24, true);
+            m->unk70->SetMusic(m->unkC0->unk28);
+            break;
+        case 2:
+            m->unk70->SetMovie(m->unkC0->unk24, false);
+            m->unk70->SetMusic(paf::MiconRCPtr<paf::MusicResource>(0));
+            break;
+        case 3:
+            m->unk70->SetMovie(m->unkC0->unk24, false);
+            m->unk70->SetMusic(m->unkC0->unk28);
+            break;
+        }
+        m->unk70->SetTexture(m->unkC0->unk18, 0);
+        m->unk70->SetTexture(m->unkC0->unk1C, 1);
+        m->unk70->SetTexture(m->unkC0->unk20, 2);
+        m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A960), 3);
+        m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A970), 5);
+        if (m->unkC0->unk1C.ptr == NULL && m->unkC0->unk18.ptr == NULL) {
+            m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A688), 6);
+            m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A694), 7);
+            sceVshCommonGui_B97EAE7A(m->unk70, func_0000F520(m, kind), 8);
+            sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020(scePaf_BB3CBD19(m->view, D_0002A980, -1)), 9);
+        } else {
+            m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 6);
+            m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 7);
+            sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020((const u16 *) NULL), 8);
+            sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020((const u16 *) NULL), 9);
+        }
+    }
+    m->unk70->Show(150.0f, 0.0f);
+    m->unk70->SetAnimIcon(m->unk5C->GetTexture(D_0002A558), m->unk5C->GetTexture(D_0002A564));
+    if (m->xmbar->curList == (u16) m->unk102_54 && m->xmbar->GetFocusedItemIndex(m->xmbar->curList) == m->unk102_54) {
+        m->unk70->PlayAnimIcon(true);
+    }
+    if (m->unk70->unk28 == 2) { if (m->unk70->unk24 == 0x1000) { s32 col = m->xmbar->curList; m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), false, false, 200.0f, 0.0f); } else { s32 col = m->xmbar->curList; m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), false, true, 200.0f, 0.0f); } } else if (m->unk70->unk24 == 0x1000) { s32 col = m->xmbar->curList; m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), false, false, 200.0f, 0.0f); } else { s32 col = m->xmbar->curList; m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), true, true, 200.0f, 0.0f); }
+    m->unk11C = 1;
+}
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
 #endif
 
 #if FW_VERSION < 201
@@ -3575,7 +3649,7 @@ extern "C" void func_00010C90(Unk_D_0003089C *m) {
 u8 func_0000D5F4(Unk_D_0003089C *m) {
     u8 ret = 0;
     if (m->unk70 != NULL) {
-        ret = m->unk70->unk2C[0];
+        ret = m->unk70->unk2C;
     }
     return ret;
 }
@@ -4899,7 +4973,84 @@ extern "C" void func_0000DFC0(Unk_D_0003089C *m, s32 kind) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CAFC);
+void sceVshCommonGui_B97EAE7A(void *, const Str_0000F020 &, s32);
+extern "C" s32 func_0000F448(Unk_D_0003089C *m);
+extern "C" s32 func_0000F3AC(Unk_D_0003089C *m, s32 kind);
+extern "C" void func_0000DFC0(Unk_D_0003089C *m, s32 kind);
+extern "C" Str_0000F020 func_0000F520(Unk_D_0003089C *m, s32 kind);
+/* show the information panel of the disc: its icon, pictures and sound, or the parental lock pictures */
+void func_0000CAFC(Unk_D_0003089C *m) {
+    s32 kind = func_0000F448(m);
+    func_0000DFC0(m, kind);
+    if (m->unk70 != 0 && m->unk70->unk2C) {
+        return;
+    }
+    if (m->unk70 != 0) {
+        m->unk70->SetType(func_0000F3AC(m, kind) ? 0x100 : 0x1000, 0);
+    }
+    if (m->unk70 != 0) {
+        m->unk70->InitPos();
+    }
+    if (!func_0000F3AC(m, kind)) {
+        m->unk70->SetMovie(paf::MiconRCPtr<paf::MovieResource>(0), false);
+        m->unk70->SetMusic(paf::MiconRCPtr<paf::MusicResource>(0));
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 0);
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 1);
+        m->unk70->SetTexture(m->view->GetTexture(D_0002A990), 2);
+        m->unk70->SetTexture(m->view->GetTexture(D_00018430), 3);
+        m->unk70->SetTexture(m->view->GetTexture(D_00018444), 5);
+        m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A688), 6);
+        m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A694), 7);
+        sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020(scePaf_BB3CBD19(m->view, D_00018458, -1)), 8);
+        sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020(scePaf_BB3CBD19(m->view, D_0002A980, -1)), 9);
+    } else {
+        switch (m->unk34) {
+        case 1:
+        case 4:
+        default:
+            m->unk70->SetMovie(paf::MiconRCPtr<paf::MovieResource>(0), false);
+            m->unk70->SetMusic(paf::MiconRCPtr<paf::MusicResource>(0));
+            break;
+        case 0:
+            m->unk70->SetMovie(m->unkC0->unk24, true);
+            m->unk70->SetMusic(m->unkC0->unk28);
+            break;
+        case 2:
+            m->unk70->SetMovie(m->unkC0->unk24, false);
+            m->unk70->SetMusic(paf::MiconRCPtr<paf::MusicResource>(0));
+            break;
+        case 3:
+            m->unk70->SetMovie(m->unkC0->unk24, false);
+            m->unk70->SetMusic(m->unkC0->unk28);
+            break;
+        }
+        m->unk70->SetTexture(m->unkC0->unk18, 0);
+        m->unk70->SetTexture(m->unkC0->unk1C, 1);
+        m->unk70->SetTexture(m->unkC0->unk20, 2);
+        m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A960), 3);
+        m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A970), 5);
+        if (m->unkC0->unk1C.ptr == NULL && m->unkC0->unk18.ptr == NULL) {
+            m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A688), 6);
+            m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A694), 7);
+            sceVshCommonGui_B97EAE7A(m->unk70, func_0000F520(m, kind), 8);
+            sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020(scePaf_BB3CBD19(m->view, D_0002A980, -1)), 9);
+        } else {
+            m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 6);
+            m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 7);
+            sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020((const u16 *) NULL), 8);
+            sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020((const u16 *) NULL), 9);
+        }
+    }
+    m->unk70->Show(150.0f, 0.0f);
+    m->unk70->SetAnimIcon(m->unk5C->GetTexture(D_0002A558), m->unk5C->GetTexture(D_0002A564));
+    if (m->xmbar->curList == (u16) m->unk102_54 && m->xmbar->GetFocusedItemIndex(m->xmbar->curList) == m->unk102_54) {
+        m->unk70->PlayAnimIcon(true);
+    }
+    if (m->unk70->unk28 == 2) { if (m->unk70->unk24 == 0x1000) { s32 col = m->xmbar->curList; m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), false, false, 200.0f, 0.0f); } else { s32 col = m->xmbar->curList; m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), false, true, 200.0f, 0.0f); } } else if (m->unk70->unk24 == 0x1000) { s32 col = m->xmbar->curList; m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), false, false, 200.0f, 0.0f); } else { s32 col = m->xmbar->curList; m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), true, true, 200.0f, 0.0f); }
+    m->unk11C = 1;
+}
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
 
 void func_0000D354(Unk_D_0003089C *m) {
     s32 col = m->xmbar->curList;
@@ -4939,7 +5090,7 @@ extern "C" void func_0000EC78(Unk_D_0003089C *m) {
 u8 func_0000D5F4(Unk_D_0003089C *m) {
     u8 ret = 0;
     if (m->unk70 != NULL) {
-        ret = m->unk70->unk2C[0];
+        ret = m->unk70->unk2C;
     }
     return ret;
 }
@@ -6062,9 +6213,9 @@ s32 VmMainC0::LoadMicon(s32 kind, const char **pathPtr, s32 maxSize) {
         if ((s64)maxSize < st.st_size) {
             return -0x3F5;
         }
-        paf::MiconRCPtr<Mp_000094E4> *slot = &unk24;
+        paf::MiconRCPtr<paf::MovieResource> *slot = &unk24;
         MpObjECAC *obj = new MpObjECAC(&D_0002ABE0, *pathPtr);
-        *slot = (Mp_000094E4 *)obj;
+        *slot = (paf::MovieResource *)obj;
         if (slot->ptr == 0) {
             flags[kind] = 0;
             return -0x3F6;
@@ -6084,9 +6235,9 @@ s32 VmMainC0::LoadMicon(s32 kind, const char **pathPtr, s32 maxSize) {
         if ((s64)maxSize < st.st_size) {
             return -0x3F5;
         }
-        paf::MiconRCPtr<Mp_00009514> *slot = &unk28;
+        paf::MiconRCPtr<paf::MusicResource> *slot = &unk28;
         MpObjECAC *obj = new MpObjECAC(&D_0002ABD0, *pathPtr);
-        *slot = (Mp_00009514 *)obj;
+        *slot = (paf::MusicResource *)obj;
         if (slot->ptr == 0) {
             flags[kind] = 0;
             return -0x3F6;

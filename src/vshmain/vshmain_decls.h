@@ -1552,6 +1552,13 @@ namespace vsh {
     void RaiseFatalError(FatalErrorType);
 }
 }
+extern "C++" {
+namespace paf {
+template <class T> class MiconRCPtr;
+class MovieResource;
+class MusicResource;
+}
+}
 namespace vsh {
 class ContentInfo {
 public:
@@ -1564,7 +1571,8 @@ public:
 #if FW_VERSION >= 150 && FW_VERSION < 201
     s32 unk150_2C;
 #endif
-    u8 unk2C[0x60 - 0x2C];
+    bool unk2C;
+    u8 unk2D[0x60 - 0x2D];
 #if FW_VERSION >= 150 && FW_VERSION < 201
     u8 unk150_64[0xC];
 #endif
@@ -1579,6 +1587,10 @@ public:
     void Hide(float time, float delay);
     void Full(float time, float delay);
     void Half(float time, float delay);
+    void Show(float time, float delay);
+    void SetMovie(const paf::MiconRCPtr<paf::MovieResource> &movie, bool loop);
+    void SetMusic(const paf::MiconRCPtr<paf::MusicResource> &music);
+    void SetAnimIcon(const paf::SurfaceRCPtr<paf::Surface> &icon, const paf::SurfaceRCPtr<paf::Surface> &shadow);
     ~ContentInfo();
 #endif
 };
@@ -1621,15 +1633,13 @@ public:
 #endif
 
 #ifdef __cplusplus
-/* a paf::MiconPointee-derived resource held by paf::MiconRCPtr (real class unknown; AddRef func_000094E4) */
-class Mp_000094E4 : public paf::MiconPointee {
+/* the two kinds of paf::MiconPointee held by paf::MiconRCPtr (names from ContentInfo's exported methods) */
+namespace paf {
+class MovieResource : public MiconPointee {
 };
-#endif
-
-#ifdef __cplusplus
-/* a paf::MiconPointee-derived resource held by paf::MiconRCPtr (real class unknown; AddRef func_00009514) */
-class Mp_00009514 : public paf::MiconPointee {
+class MusicResource : public MiconPointee {
 };
+}
 #endif
 
 #ifdef __cplusplus
@@ -1674,8 +1684,8 @@ struct VmMainC0 {
     paf::SurfaceRCPtr<paf::Surface> unk18;  /* 0x00 */
     paf::SurfaceRCPtr<paf::Surface> unk1C;
     paf::SurfaceRCPtr<paf::Surface> unk20;
-    paf::MiconRCPtr<Mp_000094E4> unk24;     /* 0x0C */
-    paf::MiconRCPtr<Mp_00009514> unk28;
+    paf::MiconRCPtr<paf::MovieResource> unk24;     /* 0x0C */
+    paf::MiconRCPtr<paf::MusicResource> unk28;
     s32 unk0;                               /* 0x14 */
     paf::SurfacePool *clutPool;
     void *pixels[3];                        /* 0x1C: texture buffers of 0x7F800, 0x38400 and 0xB400 bytes */
@@ -1690,8 +1700,8 @@ struct VmMainC0 {
     paf::SurfaceRCPtr<paf::Surface> unk18;
     paf::SurfaceRCPtr<paf::Surface> unk1C;
     paf::SurfaceRCPtr<paf::Surface> unk20;
-    paf::MiconRCPtr<Mp_000094E4> unk24;
-    paf::MiconRCPtr<Mp_00009514> unk28;
+    paf::MiconRCPtr<paf::MovieResource> unk24;
+    paf::MiconRCPtr<paf::MusicResource> unk28;
 #endif
 #if FW_VERSION >= 102
     VmMainC0(paf::SurfacePool *pool);
@@ -1802,8 +1812,8 @@ struct Unk_D_0003089C {
     paf::PhXmBar *xmbar;    /* 1.00: 0x60 */
 #if FW_VERSION == 100
     s32 unk64;
-    paf::MiconRCPtr<Mp_000094E4> unk68;
-    paf::MiconRCPtr<Mp_00009514> unk6C;
+    paf::MiconRCPtr<paf::MovieResource> unk68;
+    paf::MiconRCPtr<paf::MusicResource> unk6C;
 #endif
     VmMainContent *unk70;
     bool unk74;
