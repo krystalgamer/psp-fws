@@ -20,22 +20,10 @@ PArr_00018B30 *func_0002108C(PArr_00018B30 *ret, const PhArrAt10 *src) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-struct FlagItem21120 {
-    u8 pad0[0x20];
-    bool flag;
-};
-struct FlagList21120 {
-    void *vptr;
-    FlagItem21120 **items;
-    u32 count;
-    u8 padC[8];
-    bool flag;
-};
-
-extern "C" void func_00021120(FlagList21120 *o, bool on) {
-    o->flag = on;
-    for (u32 i = 0; i < o->count; i++) {
-        o->items[i]->flag = o->flag;
+void PhDcfDir::SetUnique(bool on) {
+    unique = on;
+    for (u32 i = 0; i < files.Size(); i++) {
+        files.At(i)->unk28 = unique;
     }
 }
 
@@ -89,22 +77,10 @@ inline Class_00024EC8::~Class_00024EC8() {
 #endif
 
 #if FW_VERSION == 103
-struct FlagItem21120 {
-    u8 pad0[0x28];
-    bool flag;
-};
-struct FlagList21120 {
-    u8 pad0[0x10];
-    FlagItem21120 **items;
-    u32 count;
-    u8 pad18[8];
-    bool flag;
-};
-
-extern "C" void func_00021768(FlagList21120 *o, bool on) {
-    o->flag = on;
-    for (u32 i = 0; i < o->count; i++) {
-        o->items[i]->flag = o->flag;
+void PhDcfDir::SetUnique(bool on) {
+    unique = on;
+    for (u32 i = 0; i < files.Size(); i++) {
+        files.At(i)->unk28 = unique;
     }
 }
 #endif
@@ -417,7 +393,38 @@ u32 func_00020738(const u8 *p, s32 n, u8 big) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 100
+/* the D2/D1 pair */
+PhOwnedMap::~PhOwnedMap() {
+    PhMapIt it((PhIntMapNode *) func_0002CCEC((void **) this));
+
+    for (; it != PhMapIt(0); it++) {
+        delete it.Value();
+    }
+    func_0002CD94(this);
+}
+
+u32 func_00020738(const u8 *p, s32 n, u8 big) {
+    u32 v = *p++;
+    s32 i;
+
+    if (big) {
+        for (i = 0; i < n - 1; i++) {
+            v = (v << 8) | *p++;
+        }
+    } else {
+        u32 mask = 0xFF;
+
+        for (i = 0; i < n - 1; i++) {
+            mask <<= 8;
+            v |= ((s8) *p++ << ((i + 1) * 8)) & mask;
+        }
+    }
+    return v;
+}
+#endif
+
+#if FW_VERSION < 201
 /* two path strings, constructed and destroyed by this TU's static initialization (func_000216C4, called by
    _GLOBAL__I/_D func_00021790/func_000217B0 from .ctors/.dtors) */
 Str_0000389C D_00025728("/");

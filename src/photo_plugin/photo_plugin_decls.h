@@ -57,6 +57,7 @@ public:
 #else
     void UpdateItems(void);
 #endif
+    void UpdateItem(int);
     int BlinkStart(float);
     void DeleteItem(int item, float time);
     static const char *WidgetType();
@@ -1154,21 +1155,37 @@ public:
 
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00025020 is data (vptr = label - 8 + 8) */
+#if FW_VERSION < 150 || FW_VERSION >= 201
 class Class_00025020 : public Class_000250D0 {
 public:
     Class_00025020(Str_0000389C n, s32 v) : Class_000250D0(n), unk20(v) {}
     virtual ~Class_00025020();
     s32 unk20;
 };
-/* the two kinds of DCF image file (unk20 0 / 1; real classes unknown) */
-class Class_00025130 : public Class_00025020 {
+typedef Class_00025020 PhDcfImage;
+#else
+class Class_00025020 : public Class_000250D0 {
 public:
-    Class_00025130(Str_0000389C n) : Class_00025020(n, 0) {}
+    Class_00025020(Str_0000389C n) : Class_000250D0(n) {}
+    virtual ~Class_00025020();
+};
+class Class_00025148 : public Class_00025020 {
+public:
+    Class_00025148(Str_0000389C n, s32 v) : Class_00025020(n), unk20(v) {}
+    virtual ~Class_00025148();
+    s32 unk20;                  /* +0x08 */
+};
+typedef Class_00025148 PhDcfImage;
+#endif
+/* the two kinds of DCF image file (unk20 0 / 1; real classes unknown) */
+class Class_00025130 : public PhDcfImage {
+public:
+    Class_00025130(Str_0000389C n) : PhDcfImage(n, 0) {}
     virtual ~Class_00025130();
 };
-class Class_00025118 : public Class_00025020 {
+class Class_00025118 : public PhDcfImage {
 public:
-    Class_00025118(Str_0000389C n) : Class_00025020(n, 1) {}
+    Class_00025118(Str_0000389C n) : PhDcfImage(n, 1) {}
     virtual ~Class_00025118();
 };
 /* any other file of a DCF folder */
@@ -1980,6 +1997,7 @@ public:
     Arr_0001F994(const Arr_0001F994 &o);
     ~Arr_0001F994();
     u32 Size() const { return count; }
+    s32 Count() const { return count; }
     class Class_000250E8 *&At(u32 i) { return ((class Class_000250E8 **) data)[i]; }
 };
 #endif
@@ -2113,33 +2131,60 @@ public:
 /* the directory tree of the memory stick photos: a node keeps its path (the ctors take it by value) */
 class PhDirBase {
 public:
+#if FW_VERSION < 150 || FW_VERSION >= 201
     Str_0000389C path;
     PhDirBase(Str_0000389C p, const VAlloc &a = VAlloc()) : path(p) {}
+#else
+    PhDirBase(Str_0000389C p) {}        /* the path is no longer kept */
+#endif
 };
-/* the DCIM directory: its DCF folders and files */
+/* the DCIM directory: its DCF folders and files (job: the scan job, which may be canceled) */
 class PhDcimDir : public PhDirBase {
 public:
+#if FW_VERSION < 150 || FW_VERSION >= 201
     PhDcimDir(Str_0000389C p);
-    Arr_0001FA64 folders;       /* +0x0C */
+#else
+    PhDcimDir(Str_0000389C p, s32 job);
+#endif
+    Arr_0001FA64 folders;       /* +0x0C (+0x00 from 1.50) */
     Arr_0001FAA4 files;         /* +0x1C */
 };
-typedef char chk_PhDcimDir[(sizeof(PhDcimDir) == 0x2C) ? 1 : -1];
 /* the root: the DCIM directory below it */
 class PhRootDir : public PhDirBase {
 public:
+#if FW_VERSION < 150 || FW_VERSION >= 201
     PhRootDir(Str_0000389C p);
-    PhDcimDir *dcim;            /* +0x0C */
+#else
+    PhRootDir(Str_0000389C p, s32 job);
+#endif
+    PhDcimDir *dcim;            /* +0x0C (+0x00 from 1.50) */
 };
 /* a DCF folder ("100MSDCF"): its image files (the ctor scans the directory) */
 class PhDcfDir : public PhDirBase {
 public:
+#if FW_VERSION < 103 || FW_VERSION >= 201
     PhDcfDir(Str_0000389C p);
+#elif FW_VERSION < 150
+    PhDcfDir(Str_0000389C p, s32 num);
+#else
+    PhDcfDir(Str_0000389C p, s32 num, s32 job);
+#endif
+    Class_000250E8 *GetEntry(const char *name);
     Arr_0001FAA4 GetFiles() const;
-    s32 unkC;
-    Arr_0001F994 files;         /* +0x10 */
+#if FW_VERSION >= 103
+    void SetUnique(bool on);
+#endif
+    s32 num;                    /* the folder number (1.03 on) */
+    Arr_0001F994 files;         /* +0x10 (+0x04 from 1.50) */
+#if FW_VERSION >= 103
+    bool unique;                /* no other folder or file has the same number */
+#endif
 };
+#if FW_VERSION == 100
+typedef char chk_PhDcimDir[(sizeof(PhDcimDir) == 0x2C) ? 1 : -1];
 typedef char chk_PhDcfDir[(sizeof(PhDcfDir) == 0x20) ? 1 : -1];
 typedef char chk_PhRootDir[(sizeof(PhRootDir) == 0x10) ? 1 : -1];
+#endif
 extern Str_0000389C D_00024904;
 #endif
 
@@ -3441,7 +3486,6 @@ struct PhEntryOwner {
     PhFolderEntry *&At(u32 i) { return ((PhFolderEntry **) entries.data)[i]; }
 #endif
 };
-extern "C" Class_000250E8 *func_0001EDA4(PhEntryOwner *o, s32 a);
 #endif
 
 #ifdef __cplusplus

@@ -260,7 +260,7 @@ void func_0002D1F0(void) {
 INCLUDE_ASM("nonmatchings/photo_plugin_crtend", func_0002D7DC);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 /* alignment word and 8-byte header (offset-to-top, RTTI) of the vtable */
 extern const u32 D_000250D0_vtbl_hdr[3] = { 0, 0, 0 };
 #endif
