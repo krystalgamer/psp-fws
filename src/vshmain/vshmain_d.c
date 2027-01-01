@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* cflags: -O2 -ffunction-sections -fno-merge-constants */
+/* cst: unmerged */
+/* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "vshmain_decls.h"
@@ -69,44 +70,66 @@ s32 func_0001E5E4(VshDims *info) {
 }
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/vshmain_d", func_00014958);
-
-INCLUDE_ASM("nonmatchings/vshmain_d", func_000149B0);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
-extern "C" s32 func_00014958(u32 *info, u32 *out) {
-    if (info == 0) {
-        return -0x425;
-    }
-    u32 clusters = info[0];
-    if (clusters < 2) {
-        clusters = 0;
-    } else {
-        clusters -= 2;
-    }
-    *out = (clusters * (((s32)info[4] * (s32)info[3]) / 128)) >> 3;
-    return 0;
-}
-
-extern "C" s32 func_000149B0(u32 *info, u32 *out) {
-    if (info == 0) {
-        return -0x425;
-    }
-    u32 clusters = info[1];
-    if (clusters < 2) {
-        clusters = 0;
-    } else {
-        clusters -= 2;
-    }
-    *out = (clusters * (((s32)info[4] * (s32)info[3]) / 128)) >> 3;
-    return 0;
-}
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_d", func_00011EC0);
+/* capacity of the memory stick in KB; the first two clusters are reserved (names inferred) */
+extern "C" s32 func_00011EC0(VshDims *info, s32 *out) {
+    if (info == 0) {
+        return -0x425;
+    }
+    u32 clusters = info->maxClusters;
+    if (clusters >= 2) {
+        clusters -= 2;
+    } else {
+        clusters = 0;
+    }
+    *out = clusters * (info->sectorCount * info->sectorSize / 128) / 8;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_d", func_00011F18);
+/* free space of the memory stick in KB */
+extern "C" s32 func_00011F18(VshDims *info, s32 *out) {
+    if (info == 0) {
+        return -0x425;
+    }
+    u32 clusters = info->freeClusters;
+    if (clusters >= 2) {
+        clusters -= 2;
+    } else {
+        clusters = 0;
+    }
+    *out = clusters * (info->sectorCount * info->sectorSize / 128) / 8;
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* capacity of the memory stick in KB; the first two clusters are reserved (names inferred) */
+extern "C" s32 func_00014958(VshDims *info, s32 *out) {
+    if (info == 0) {
+        return -0x425;
+    }
+    u32 clusters = info->maxClusters;
+    if (clusters >= 2) {
+        clusters -= 2;
+    } else {
+        clusters = 0;
+    }
+    *out = clusters * (info->sectorCount * info->sectorSize / 128) / 8;
+    return 0;
+}
+
+/* free space of the memory stick in KB */
+extern "C" s32 func_000149B0(VshDims *info, s32 *out) {
+    if (info == 0) {
+        return -0x425;
+    }
+    u32 clusters = info->freeClusters;
+    if (clusters >= 2) {
+        clusters -= 2;
+    } else {
+        clusters = 0;
+    }
+    *out = clusters * (info->sectorCount * info->sectorSize / 128) / 8;
+    return 0;
+}
 #endif

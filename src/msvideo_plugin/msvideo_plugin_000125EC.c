@@ -272,41 +272,43 @@ s32 func_00012AD0(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00014C28);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00014374);
-#endif
-
 #if FW_VERSION < 201
+#if FW_VERSION >= 103
+extern "C" void func_00014C28(s32 arg0) {
+#else
 void func_00017DB8(s32 arg0) {
-    ((Class_00047548 *) (arg0 - 0x3C))->Class_00047548::~Class_00047548();
+#endif
+    ((Class_00047548 *) (arg0 - (PAF_BASE_SIZE + 4)))->Class_00047548::~Class_00047548();
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00012AF4);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION >= 103
+void func_00017DB8(s32 arg0) {
+#else
 void func_00012AF4(s32 arg0) {
-    ((Class_00047548 *) (arg0 - (0x38 + LAYOUT_103_P8)))->Class_00047548::~Class_00047548();
+#endif
+    ((Class_00047548 *) (arg0 - PAF_BASE_SIZE))->Class_00047548::~Class_00047548();
 }
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION >= 103
+void func_00012AF4(s32 arg0) {
+#else
 void func_00017E40(s32 arg0) {
-    _ZN14Class_00047548D0Ev(arg0 - 0x3C);
+#endif
+    _ZN14Class_00047548D0Ev(arg0 - (PAF_BASE_SIZE + 4));
+}
+
+#if FW_VERSION >= 103
+void func_00017E40(s32 arg0) {
+#else
+void func_00012B2C(s32 arg0) {
+#endif
+    _ZN14Class_00047548D0Ev(arg0 - PAF_BASE_SIZE);
 }
 #endif
 
 #if FW_VERSION == 100
-void func_00012B2C(s32 arg0) {
-    _ZN14Class_00047548D0Ev(arg0 - 0x38);
-}
-
 void func_00012B48(s32 arg0, s32 arg1) {
     func_0000FFF0(arg0 - 0x38, arg1);
 }

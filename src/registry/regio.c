@@ -75,7 +75,7 @@ INCLUDE_ASM("nonmatchings/regio", regOpenFile);
 #endif
 
 #if FW_VERSION == 150
-s32 func_00006EF0(s32 arg0) {
+s32 regCloseFile(s32 arg0) {
     s32 ret = -1;
 
     if (sceIoClose(arg0) >= 0) {
@@ -91,7 +91,7 @@ s32 func_00006EF0(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
-s32 func_00006EF0(s32 arg0) {
+s32 regCloseFile(s32 arg0) {
     s32 var_v1;
 
     var_v1 = -1;
@@ -123,7 +123,32 @@ s32 regRemoveFile(const char *name) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 regRemoveFile(const char *name) {
+    char *path;
+    s32 ret;
+
+    path = regAlloc(0x108);
+    ret = -11;
+    if (path == NULL)
+        goto end;
+    sprintf(path, D_000066DC, D_00006F8C, name);
+    ret = -5;
+    if (sceIoRemove(path) < 0)
+        goto end;
+    ret = sceIoDevctl(D_00006F8C, 0x5802, NULL, 0, NULL, 0);
+    if (ret < 0)
+        ret = 0x80084E2B;
+    else
+        ret = 0;
+end:
+    if (path != NULL)
+        regFree(path);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/regio", regRemoveFile);
 #endif
 

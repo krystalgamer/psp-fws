@@ -90,7 +90,7 @@
     "_sceHttpMallocInternal": "void *_sceHttpMallocInternal(SceSize size);",
     "_sceHttpReallocInternal": "void *_sceHttpReallocInternal(void *ptr, SceSize size);",
     "_try_build_header": "int _try_build_header(SceUChar8 **out, SceHttpReq *request);",
-    "_try_connect": "int _try_connect(SceHttpConn *con);",
+    "_try_connect": "#if FW_VERSION < 102\nint _try_connect(SceHttpConn *con);\n#else\nint _try_connect(SceHttpReq *req);\n#endif",
     "_try_resolve_hostname": "int _try_resolve_hostname(SceHttpConn *connection);",
     "d2i_PrivateKey": "extern void d2i_PrivateKey(void);",
     "func_000031DC": "s32 func_000031DC(SceHttpReq *arg0);",

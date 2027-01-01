@@ -18,6 +18,24 @@ struct SdStack5358 { u8 pad0[0x20]; SdPage5358 *items; s32 count; };
 /* show the free space text, but only while the page on top is the list page */
 #endif
 
+#if FW_VERSION < 201
+extern "C" void func_00005358(paf::PhWidget *w, SuPageCtx *o, s32 size);
+
+extern "C" void func_000052DC(paf::PhWidget *w, s32 a, s32 b, SuPageCtx *obj) {
+    SuListPage *l = obj->pageMgr;
+    SdPreviewLoader *x = l->unk50;
+    if (obj->unk51 != 0) {
+        w->KillTimerCB(0xCB);
+        return;
+    }
+    if (func_0000CA3C((SuStateObj *)(x)) == 0) {
+        return;
+    }
+    func_00005358(w, obj, x->unk18);
+    w->KillTimerCB(0xCB);
+}
+#endif
+
 #if FW_VERSION == 100
 extern "C" void func_00005358(paf::PhWidget *w, SuPageCtx *o, s32 size) {
     u16 text[0x100];
@@ -869,4 +887,20 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000065CC);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000063BC);
 
+#endif
+
+#if FW_VERSION < 201
+extern "C" s32 func_00003A40(SdPreviewLoader *);
+#endif
+
+#if FW_VERSION == 100
+extern "C" void func_000061EC(paf::PhWidget *w, s32 a, s32 b, SuPageCtx *o) {
+    if (o == NULL) { w->KillTimerCB(0x78); return; }
+    if (func_0000BC04((SuStateObj *)(((SuPageCtx *)(((SuListPage *)(o))->ctx))->jobMgr)) != 0) { w->KillTimerCB(0x78); return; }
+    if (func_00003A40((SdPreviewLoader *)o->unk58) == 0) { w->KillTimerCB(0x78); return; }
+}
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00020CB0);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00020CB8);
 #endif

@@ -20,19 +20,13 @@ s32 func_00005814(VideoStateObj *arg0) {
 extern "C++" { vec4 clamp4(vec4 const &, float, float); }
 
 extern "C" const float D_00040E88[PER_FW(4, 3, 3, 3)];
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_0000581C(void *arg0, vec4 const &v) {
     *(vec4 *)((u8 *)arg0 + 0x210) = clamp4(v, 0.0f, D_00040E88[0]);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" const float D_00040E88[PER_FW(4, 3, 3, 3)] = {1.0f};
-#endif
 
-#if FW_VERSION < 201
 s32 func_00005870(VideoStateObj *arg0, s32 arg1) {
     arg0->unk1EC = arg1;
     return 0;
@@ -450,11 +444,22 @@ INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009084);
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000091F4);
 
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000092CC);
+extern "C" s32 func_0001A9A0(void *, s32);
 
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000931C);
+extern "C" void func_000092CC(void *arg0) {
+    DispatchLock lock;
+    func_0001A9A0(arg0, 0x80108702);
+}
+#endif
 
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000093A0);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+struct Del0931C { virtual ~Del0931C(); };
+extern "C" Del0931C *D_0004AA24;
+
+extern "C" s32 D_0004AA28;
+extern "C" PSJSHeap *D_0004AA2C;
+
+extern "C" s32 D_0004AA30;
 #endif
 
 #if FW_VERSION == 103
@@ -481,10 +486,33 @@ INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00008FEC);
 
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009154);
 
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009224);
+s32 func_000188E8(s32, s32);
+extern "C" void func_00009224(s32 arg0) {
+    DispatchLock lock;
+    func_000188E8(arg0, 0x80108702);
+}
+#endif
 
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_00009264);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" void func_0000931C(void) {
+    if (D_0004AA24 != 0) {
+        delete D_0004AA24;
+        D_0004AA24 = 0;
+    }
+    if (D_0004AA2C != 0) {
+        delete D_0004AA2C;
+        D_0004AA2C = 0;
+    }
+    D_0004AA28 = 0;
+    D_0004AA30 = 0;
+}
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000093A0);
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/video_plugin_005814", func_000092E8);
 #endif
 
@@ -507,297 +535,7 @@ extern "C" s32 func_00007FE4(void *node) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION == 150
-struct Page7C74 {
-    u8 pad[0x24];
-    void *node;
-};
-
-struct PSJSUserData { u8 pad0[4]; PSJSValue cb4; PSJSValue cb8; };
-
-extern "C" s32 func_00007FE4(void *node);
-
-struct Obj808C {
-    u8 pad0[0x50 + LAYOUT_103_P4];
-    void *m50;
-    s32 Method_808C();
-};
-
-extern "C" s32 PAF_Resource_DOMGetNodeTable(void *, s32, void **);
-
-extern "C" s32 PAF_Resource_DOMGetNodeFirstChild(void *, void **);
-
-extern "C" s32 PAF_Resource_DOMGetNodeNext(void *, void **);
-
-extern "C" s32 PAF_Resource_DOMGetNodeType(void *);
-
-extern "C" u8 *PAF_Resource_DOMGetNodeData(void *);
-
-extern "C" s32 func_00007FE4(void *);
-
-s32 Obj808C::Method_808C() {
-    void *res = this->m50;
-    if (res != 0) {
-        void *t400, *n400;
-        if (PAF_Resource_DOMGetNodeTable(res, 0x400, &t400) == 0) {
-            PAF_Resource_DOMGetNodeFirstChild(t400, &n400);
-            while (n400 != 0) {
-                if (PAF_Resource_DOMGetNodeType(n400) != 0x401) return 0;
-                u8 *d = PAF_Resource_DOMGetNodeData(n400);
-                s32 v = (d[1] << 8) | d[0];
-                switch (v) {
-                case 0:
-                case 1:
-                case 4:
-                    break;
-                default:
-                    return 0;
-                }
-                PAF_Resource_DOMGetNodeNext(n400, &n400);
-            }
-        }
-        void *t900, *n900;
-        if (PAF_Resource_DOMGetNodeTable(res, 0x900, &t900) == 0) {
-            PAF_Resource_DOMGetNodeFirstChild(t900, &n900);
-            while (n900 != 0) {
-                void *c900;
-                PAF_Resource_DOMGetNodeFirstChild(n900, &c900);
-                while (c900 != 0) {
-                    s32 ty = PAF_Resource_DOMGetNodeType(c900);
-                    if (ty < 0x902 || ty > 0x90B) return 0;
-                    PAF_Resource_DOMGetNodeNext(c900, &c900);
-                }
-                PAF_Resource_DOMGetNodeNext(n900, &n900);
-            }
-        }
-        void *t800, *n800;
-        if (PAF_Resource_DOMGetNodeTable(res, 0x800, &t800) == 0) {
-            PAF_Resource_DOMGetNodeFirstChild(t800, &n800);
-            while (n800 != 0) {
-                if (PAF_Resource_DOMGetNodeType(n800) != 0x801) return 0;
-                void *c800;
-                PAF_Resource_DOMGetNodeFirstChild(n800, &c800);
-                while (c800 != 0) {
-                    if (func_00007FE4(c800) == 0) return 0;
-                    PAF_Resource_DOMGetNodeNext(c800, &c800);
-                }
-                PAF_Resource_DOMGetNodeNext(n800, &n800);
-            }
-        }
-    }
-    return 1;
-}
-#endif
-
-#if FW_VERSION == 152
-struct Page7C74 {
-    u8 pad[0x24];
-    void *node;
-};
-
-struct PSJSUserData { u8 pad0[4]; PSJSValue cb4; PSJSValue cb8; };
-
-extern "C" s32 func_00007FE4(void *node);
-
-struct Obj808C {
-    u8 pad0[0x50 + LAYOUT_103_P4];
-    void *m50;
-    s32 Method_808C();
-};
-
-extern "C" s32 PAF_Resource_DOMGetNodeTable(void *, s32, void **);
-
-extern "C" s32 PAF_Resource_DOMGetNodeFirstChild(void *, void **);
-
-extern "C" s32 PAF_Resource_DOMGetNodeNext(void *, void **);
-
-extern "C" s32 PAF_Resource_DOMGetNodeType(void *);
-
-extern "C" u8 *PAF_Resource_DOMGetNodeData(void *);
-
-extern "C" s32 func_00007FE4(void *);
-
-s32 Obj808C::Method_808C() {
-    void *res = this->m50;
-    if (res != 0) {
-        void *t400, *n400;
-        if (PAF_Resource_DOMGetNodeTable(res, 0x400, &t400) == 0) {
-            PAF_Resource_DOMGetNodeFirstChild(t400, &n400);
-            while (n400 != 0) {
-                if (PAF_Resource_DOMGetNodeType(n400) != 0x401) return 0;
-                u8 *d = PAF_Resource_DOMGetNodeData(n400);
-                s32 v = (d[1] << 8) | d[0];
-                switch (v) {
-                case 0:
-                case 1:
-                case 4:
-                    break;
-                default:
-                    return 0;
-                }
-                PAF_Resource_DOMGetNodeNext(n400, &n400);
-            }
-        }
-        void *t900, *n900;
-        if (PAF_Resource_DOMGetNodeTable(res, 0x900, &t900) == 0) {
-            PAF_Resource_DOMGetNodeFirstChild(t900, &n900);
-            while (n900 != 0) {
-                void *c900;
-                PAF_Resource_DOMGetNodeFirstChild(n900, &c900);
-                while (c900 != 0) {
-                    s32 ty = PAF_Resource_DOMGetNodeType(c900);
-                    if (ty < 0x902 || ty > 0x90B) return 0;
-                    PAF_Resource_DOMGetNodeNext(c900, &c900);
-                }
-                PAF_Resource_DOMGetNodeNext(n900, &n900);
-            }
-        }
-        void *t800, *n800;
-        if (PAF_Resource_DOMGetNodeTable(res, 0x800, &t800) == 0) {
-            PAF_Resource_DOMGetNodeFirstChild(t800, &n800);
-            while (n800 != 0) {
-                if (PAF_Resource_DOMGetNodeType(n800) != 0x801) return 0;
-                void *c800;
-                PAF_Resource_DOMGetNodeFirstChild(n800, &c800);
-                while (c800 != 0) {
-                    if (func_00007FE4(c800) == 0) return 0;
-                    PAF_Resource_DOMGetNodeNext(c800, &c800);
-                }
-                PAF_Resource_DOMGetNodeNext(n800, &n800);
-            }
-        }
-    }
-    return 1;
-}
-#endif
-
-#if FW_VERSION == 150
-struct Impl7C74 {
-    s32 w0;
-    s32 type;
-    Page7C74 *page;
-};
-
-struct Val7C74 {
-    Impl7C74 *impl;
-    Page7C74 *GetPage() const { return (impl != 0 && impl->type == 9) ? impl->page : 0; }
-};
-
-struct CtxHolder8290 {
-    u8 pad0[0xE8 + LAYOUT_103_P4];
-    PSJSContext ctx;
-};
-
-struct Arg2_8290 {
-    u8 pad0[0x14 + LAYOUT_103_P4];
-    PSJSValue val14;
-};
-
-struct PSJSValInit : public PSJSValue {
-    PSJSValInit() { impl = 0; }
-    using PSJSValue::operator=;
-};
-
-class Class_00041460 : public PSJSObject {
-public:
-    u8 pad4[0x10];
-    PSJSValue val14;
-    s32 unk18;
-    CtxHolder8290 *unk1C;
-    Arg2_8290 *unk20;
-    s32 unk24;
-    s32 unk28;
-    PSJSValInit v2C;
-    PSJSValInit v30;
-    PSJSValInit v34;
-    PSJSValInit v38;
-    PSJSValInit v3C;
-#if FW_VERSION >= 103
-    PSJSValInit v40;
-#endif
-    Class_00041460(CtxHolder8290 *a1, Arg2_8290 *a2, s32 a3, s32 a4);
-};
-
-Class_00041460::Class_00041460(CtxHolder8290 *a1, Arg2_8290 *a2, s32 a3, s32 a4)
-    : PSJSObject(a1->ctx), unk1C(a1), unk20(a2), unk24(a3), unk28(a4)
-{
-    val14 = a2->val14;
-    v2C = PSJSValueImpl::NewFromPool(a1->ctx);
-    v30 = PSJSValueImpl::NewFromPool(a1->ctx);
-    v34 = PSJSValueImpl::NewFromPool(a1->ctx);
-    v38 = PSJSValueImpl::NewFromPool(a1->ctx);
-    v3C = PSJSValueImpl::NewFromPool(a1->ctx);
-#if FW_VERSION >= 103
-    v40 = PSJSValueImpl::NewFromPool(a1->ctx);
-#endif
-}
-#endif
-
-#if FW_VERSION == 152
-struct Impl7C74 {
-    s32 w0;
-    s32 type;
-    Page7C74 *page;
-};
-
-struct Val7C74 {
-    Impl7C74 *impl;
-    Page7C74 *GetPage() const { return (impl != 0 && impl->type == 9) ? impl->page : 0; }
-};
-
-struct CtxHolder8290 {
-    u8 pad0[0xE8 + LAYOUT_103_P4];
-    PSJSContext ctx;
-};
-
-struct Arg2_8290 {
-    u8 pad0[0x14 + LAYOUT_103_P4];
-    PSJSValue val14;
-};
-
-struct PSJSValInit : public PSJSValue {
-    PSJSValInit() { impl = 0; }
-    using PSJSValue::operator=;
-};
-
-class Class_00041460 : public PSJSObject {
-public:
-    u8 pad4[0x10];
-    PSJSValue val14;
-    s32 unk18;
-    CtxHolder8290 *unk1C;
-    Arg2_8290 *unk20;
-    s32 unk24;
-    s32 unk28;
-    PSJSValInit v2C;
-    PSJSValInit v30;
-    PSJSValInit v34;
-    PSJSValInit v38;
-    PSJSValInit v3C;
-#if FW_VERSION >= 103
-    PSJSValInit v40;
-#endif
-    Class_00041460(CtxHolder8290 *a1, Arg2_8290 *a2, s32 a3, s32 a4);
-};
-
-Class_00041460::Class_00041460(CtxHolder8290 *a1, Arg2_8290 *a2, s32 a3, s32 a4)
-    : PSJSObject(a1->ctx), unk1C(a1), unk20(a2), unk24(a3), unk28(a4)
-{
-    val14 = a2->val14;
-    v2C = PSJSValueImpl::NewFromPool(a1->ctx);
-    v30 = PSJSValueImpl::NewFromPool(a1->ctx);
-    v34 = PSJSValueImpl::NewFromPool(a1->ctx);
-    v38 = PSJSValueImpl::NewFromPool(a1->ctx);
-    v3C = PSJSValueImpl::NewFromPool(a1->ctx);
-#if FW_VERSION >= 103
-    v40 = PSJSValueImpl::NewFromPool(a1->ctx);
-#endif
-}
-#endif
-
-#if FW_VERSION == 103
 struct Page7C74 {
     u8 pad[0x24];
     void *node;
@@ -2057,9 +1795,7 @@ INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041490);
 extern "C" u32 D_00045A64;
 extern "C" u32 D_00045A68;
 extern "C" u32 D_00045A6C;
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_000097DC(void) {
     if (D_00045A58 == 0) {
         u32 base = (u32)vsh::FixedAlloc::Instance()->Lock((const char *)&D_00041490);
@@ -2136,9 +1872,7 @@ void func_000098C8(void) {
         D_00045A60 = 0;
     }
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00009920(s32 size_s) {
     u32 size = (u32)size_s;
     if (D_00045A58 != 0) {
@@ -2167,26 +1901,25 @@ extern "C" s32 func_00009920(s32 size_s) {
         return 0;
     }
 }
-#endif
 
-#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_00041520);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_005814", D_0004152C);
-#endif
 
-#if FW_VERSION < 201
 struct Appear9AD4 { u8 pad[PER_FW(0x5F0, 0xCC0, 0xE20, 0xE20)]; };
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_000326F4(Appear9AD4 *, void *);
 #define CONSTRUCT_9AD4 func_000326F4
-#else
+#endif
+
+#if FW_VERSION < 150
 extern "C" void func_0002F7A4(Appear9AD4 *, void *);
 #define CONSTRUCT_9AD4 func_0002F7A4
 #endif
+
+#if FW_VERSION < 201
 static inline paf::PhAppear *makeAppear9AD4(void *self, paf::PhAppear *appear) {
     if (appear == 0) {
         Appear9AD4 *a = (Appear9AD4 *)::operator new(sizeof(Appear9AD4));
@@ -2195,9 +1928,7 @@ static inline paf::PhAppear *makeAppear9AD4(void *self, paf::PhAppear *appear) {
     }
     return appear;
 }
-#endif
 
-#if FW_VERSION < 201
 Class_00041598::Class_00041598(paf::PhWidget *parent, paf::PhAppear *appear)
     : paf::PhWidget(parent, makeAppear9AD4(this, appear)) {
     this->unk334 = 0.0f;
@@ -2230,9 +1961,7 @@ Class_00041598::~Class_00041598() {
     this->KillTimerCB(0x01000009);
     this->KillTimerCB(0x0100000A);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_00009CB4(paf::PhHandler *arg0, paf::PhEvent *arg1, u32 arg2) {
     if (arg1->unk1C == 2) {
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
@@ -2380,9 +2109,24 @@ void func_0000B8D0(VideoThumbWidget *arg0, s32 arg1) {
     arg0->unk33C = arg1;
     arg0->unk340 = 1;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B8E0);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+struct Obj0B8E0 { u8 pad00[0x339]; u8 unk339; u8 pad33A[0xE]; u8 unk348; };
 
+extern "C" void func_0000B8E0(Class_00041598 *o, float x, float y, float z) {
+    if (x - (float)(s32)x != 0.0f || y - (float)(s32)y != 0.0f) {
+        ((Obj0B8E0 *)o)->unk348 = 0;
+    } else {
+        ((Obj0B8E0 *)o)->unk348 = 1;
+    }
+    ((paf::PhWidget *)o)->SetPos_ontimer(vec4(x, y, z, 1.0f), 0);
+    ((paf::PhHandler *)o)->KillTimerCB(0x1000001);
+    ((Obj0B8E0 *)o)->unk339 = 1;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0000B984(Class_00041598 *obj, float x, float y, float z) {
     vec4 v;
     v.x = x;
@@ -2395,8 +2139,6 @@ extern "C" void func_0000B984(Class_00041598 *obj, float x, float y, float z) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B7BC);
-
 extern "C" void func_0000B860(Class_00041598 *obj, float x, float y, float z) {
     vec4 v;
     v.x = x;
@@ -2453,4 +2195,3 @@ s32 func_0000A3EC(void) {
     }
 }
 #endif
-
