@@ -1761,7 +1761,7 @@ s32 SdPreviewLoader::LoadEntries2(SuTable10 * t) {
     w = this->owner->jobMgr;
     this->jobId = Job_Start(0, (void (*)()) func_0000EFD4, (s32) this, -1, -1, (s32 (*)(s32)) func_0000F0B0);
     func_0000AFC4(w, this->jobId);
-    func_0000B084((struct SdMgrB084 *)this->owner->jobMgr, this->jobId, 2);
+    func_0000B084((struct SdMgrB084 *)this->owner->jobMgr, (void *) this->jobId, 2);
     return 1;
 }
 #endif
@@ -1808,7 +1808,7 @@ extern "C" void func_0000F0B0(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
     paf::PhXmList *w;
     s32 lo, hi, idx;
     void (*cb)(void *, void *);
-    func_0000B084((struct SdMgrB084 *)loader->owner->jobMgr, a2, 3);
+    func_0000B084((struct SdMgrB084 *)loader->owner->jobMgr, (void *) a2, 3);
     if (loader->nextIndex != -1) goto bad;
     if (a0 != 0) goto bad;
     if (a3 == 0) {
@@ -1866,7 +1866,7 @@ extern "C" void func_0000F0B0(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
     s32 lo, hi, idx;
     void (*cb)(void *, void *);
     if (loader == 0) return;
-    func_0000B084((struct SdMgrB084 *)loader->owner->jobMgr, a2, 3);
+    func_0000B084((struct SdMgrB084 *)loader->owner->jobMgr, (void *) a2, 3);
     if (loader->owner->unk51 != 0) {
         loader->nextIndex = -1;
         goto bad;
@@ -1917,7 +1917,7 @@ s32 func_0000F198(SdPreviewLoader *o) {
     r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (void (*)()) func_0000EFD4, (s32) o, -1, -1, (s32 (*)(s32)) func_0000F0B0);
     func_0000AFC4((void *) r, o->jobId);
-    func_0000B084((struct SdMgrB084 *)o->owner->jobMgr, o->jobId, 3);
+    func_0000B084((struct SdMgrB084 *)o->owner->jobMgr, (void *) o->jobId, 3);
     return 1;
 }
 

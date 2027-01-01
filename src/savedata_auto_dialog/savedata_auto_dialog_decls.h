@@ -2927,7 +2927,7 @@ extern "C" void func_0000C1B0(s32 arg0, SdPreviewLoader *arg1, s32 arg2, s32 arg
 extern "C" void func_0000C1B0();
 #endif
 struct SdMgrB084;
-extern "C" void func_0000B084(struct SdMgrB084 *mgr, s32 job, s32 state);
+extern "C" void func_0000B084(struct SdMgrB084 *mgr, void *job, s32 state);
 extern "C" void InputDevice_PspPad_Lock(void);
 extern "C" void InputDevice_PspPad_Unlock(void);
 #if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
