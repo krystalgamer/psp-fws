@@ -917,7 +917,7 @@ void func_00000BF0(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
 extern "C" void func_0001BCA0(void *, s32, s32, void (*)(void));
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00000C38(s32 a0, s32 a1, void (*a2)(void)) {
 #if FW_VERSION >= 103 && FW_VERSION < 201
     if (D_00065E04 != 0 && D_00065E14_103 != 0) {
@@ -940,7 +940,7 @@ extern "C" void func_00000C38(s32 a0, s32 a1, void (*a2)(void)) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 300
+#if FW_VERSION >= 201 && FW_VERSION < 300
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00000C38);
 #endif
 
@@ -3099,21 +3099,34 @@ void func_00001C30(VideoPluginVt **arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001C30);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00001A44(s32 mode) {
+#if FW_VERSION >= 150
+    if (!D_00065E15_150) {
+        return;
+    }
+#elif FW_VERSION == 103
+    if (!D_00065E14_103) {
+        return;
+    }
+#endif
     paf::View *v = (paf::View *) paf::View::Find(D_000615CC);
     if (v != 0) {
         MvOsdIface *i = (MvOsdIface *) v->GetInterface(1);
         if (i != 0) {
             i->unk0(mode);
             i->unk20(3, 1, mode == 3 ? 0.5f : 99.9f);
+#if FW_VERSION >= 150
+            D_00065E14_103 = false;
+            if (mode == 2) {
+                D_00065E15_150 = false;
+            }
+#elif FW_VERSION == 103
+            D_00065E14_103 = false;
+#endif
         }
     }
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001A44);
 #endif
 
 #if FW_VERSION < 201
@@ -3142,12 +3155,22 @@ void func_00001AD0(u8 show, s32 mode) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001DA8);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin", func_00001DB8);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" void func_00001DA8(u8 show, s32 mode, u8 arg2) {
+    func_00001AD0(show, mode);
+    paf::View *v = (paf::View *) paf::View::Find(D_000615CC);
+    if (v != 0) {
+        MvOsdIface *i = (MvOsdIface *) v->GetInterface(1);
+        if (i != 0) {
+            if (D_00065E14_103) {
+                i->unk18(12);
+            }
+            if (arg2 != 0) {
+                i->unkC(3, i->unk14(3));
+            }
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 100
