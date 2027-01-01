@@ -205,7 +205,7 @@ typedef struct VshMainObj {
     u8 pad31[0x1B];
     s32 unk4C;
     u8 pad50[0x4];
-    u8 unk54;
+    bool unk54;
     u8 pad55[0x3];
     s32 unk58;
     s32 unk5C;
@@ -1231,7 +1231,7 @@ typedef struct VmBarItem {
     s32 unk10;
     s32 unk14;
 #if FW_VERSION >= 102
-    u8 unk18_102;
+    bool unk18_102;
 #endif
     u8 unk18;
     u8 unk19;
@@ -1773,8 +1773,8 @@ struct Unk_D_0003089C {
 #if FW_VERSION == 152
     s32 unk152_64;
 #endif
-    u8 unk54;
-    u8 unk55;
+    bool unk54;
+    bool unk55;
 #if FW_VERSION >= 102 && FW_VERSION < 150
     s32 unk102_68;
 #endif
@@ -1785,14 +1785,14 @@ struct Unk_D_0003089C {
 #endif
     bool unk57;
 #if FW_VERSION >= 150
-    u8 unk150_68;
+    bool unk150_68;
 #endif
     s32 unk58;
 #if FW_VERSION == 103
-    u8 unk103_74;
+    bool unk103_74;
 #elif FW_VERSION >= 150
-    u8 unk150_70;
-    u8 unk150_71;
+    bool unk150_70;
+    bool unk150_71;
     s32 unk150_74[5];
     s32 unk150_88[5];
     bool unk150_9C;
@@ -1806,7 +1806,7 @@ struct Unk_D_0003089C {
     paf::MiconRCPtr<Mp_00009514> unk6C;
 #endif
     VmMainContent *unk70;
-    u8 unk74;
+    bool unk74;
 #if FW_VERSION >= 102
     s32 unk102_84;
 #endif
@@ -1829,7 +1829,7 @@ struct Unk_D_0003089C {
 #else
     VList lists[5];
 #endif
-    u8 unk11C;
+    bool unk11C;
     bool unk11D;
     bool unk11E;
     s32 unk120;
