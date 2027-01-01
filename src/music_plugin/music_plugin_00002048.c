@@ -726,7 +726,13 @@ extern "C" void func_000030DC(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000030DC);
+extern "C" void func_000030DC(s32 arg0, float red) {
+    const float t = 200.0f;
+    paf::PhScene *w = D_00061DFC->PageRoot((char const *) arg0);
+    if (w) {
+        w->SetAnim(0x1000003, t, 0.0f, 0, vec4(red, 0.0f, 0.0f, 1.0f));
+    }
+}
 #endif
 
 #if FW_VERSION < 150

@@ -496,7 +496,13 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00021498", D_0005D3F0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00021498", D_0005D408);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00021498", func_00022368);
+extern "C" s32 func_00022368(void) {
+    s32 info;
+    if (func_00020564(&info, D_00065B84, 0x30, 0x11, -1) != 0) {
+        func_00024D58(D_0005D3F0, 0xA5, "ms_au_cr_dec_exe_cb_wait", "A_CB10");
+    }
+    return (info & 0x10) ? 0 : 0x9609;
+}
 
 extern "C" s32 D_00061800, D_00061804, D_00061808, D_0006180C, D_00061810, D_00061814, D_00061818, D_0006181C, D_00061820;
 

@@ -2558,10 +2558,6 @@ s32 Class_0005E500_2::Method_31164() {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0003169C);
-#endif
-
 #if FW_VERSION < 201
 struct Obj31D20 {
 #if FW_VERSION >= 150
@@ -2588,6 +2584,40 @@ extern "C" void *func_00031ABC(u8 *, s32);
 extern "C" void *func_00031C28(char *, s32);
 extern "C" void *func_00031C94(s32 *, s32);
 extern "C" void *func_00031D20(Obj31D20 *, s32);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION == 150
+#define GET_4_3169C func_00033F78
+#else
+#define GET_4_3169C func_00033C38
+#endif
+extern "C" void *GET_4_3169C(u8 *, s32);
+
+void *Obj31D20::Method_3169C(s32 a1, s32 cmd) {
+    switch (cmd) {
+        case 1:
+            return func_000317CC((u8 *) this, a1);
+        case 3:
+            return func_00031830((u8 *) this, a1);
+        case 4:
+            return GET_4_3169C((u8 *) this, a1);
+        case 5:
+            return func_00031894((u8 *) this, a1);
+        case 8:
+            return func_00031C94((s32 *) this, a1);
+        case 9:
+            return func_00031C28((char *) this, a1);
+        case 10:
+            return func_00031ABC((u8 *) this, a1);
+        case 13:
+            return func_000319AC((u8 *) this, a1);
+        case 14:
+            return Method_31D20(a1);
+        default:
+            return 0;
+    }
+}
 #endif
 
 #if FW_VERSION < 150

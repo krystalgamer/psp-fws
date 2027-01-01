@@ -2620,7 +2620,29 @@ s32 func_0001F3EC(MusicRpcMsg *msg) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 260
+#if FW_VERSION >= 152 && FW_VERSION < 201
+s32 func_0001F3EC(MusicRpcMsg *msg) {
+    s32 err;
+    s32 r;
+    s32 ret;
+
+    err = 0;
+    if (msg->unkC == 1 && msg->unk10 == 1) {
+        err = func_000210E0(msg->unk8);
+    }
+    r = func_000210E0((s32) msg);
+    ret = r;
+    if (err != 0) {
+        ret = err;
+    }
+    if (err == 0 && r == 0) {
+        ret = 0;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F3EC);
 #endif
 
