@@ -55,6 +55,8 @@ segments:
     subsegments:
       - [0x80, c, wlan]
       - [0x70B8, c, wlan_00006B04]
+      - [0x79F8, c, wlan_000091D4]
+      - [0x8B70, c, wlan_0000806C]
       - [0x9118, c, wlan_000086E0]
       - [0x9BFC, c, wlan_9810]
       - [0x115FC, c, wlan_00011160]
