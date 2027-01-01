@@ -225,12 +225,6 @@ extern "C" void func_00001E88(u8 on) {
     }
 }
 
-extern "C" s32 func_00001F04(s32 job) {
-    if (unlikely(job == 0)) {
-        return 1;
-    }
-    return Job_isCanceled(job) != 0;
-}
 #endif
 
 #if FW_VERSION == 100
@@ -695,16 +689,6 @@ extern "C" void func_0000233C(u8 on) {
         InputDevice_PspPad_Unlock();
         D_00020F38 = 0;
     }
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-
-extern "C" s32 func_000023B8(s32 job) {
-    if (unlikely(job == 0)) {
-        return 1;
-    }
-    return Job_isCanceled(job) != 0;
 }
 #endif
 
