@@ -730,14 +730,14 @@ class Class_00049058 {
 public:
     virtual ~Class_00049058();
 #if FW_VERSION < 201
-    u8 pad04[0x8C];
+    u8 pad04[0x8C + LAYOUT_103_P4];
     s32 unk90;
     MsvReader *reader;
     s32 pad98;
     MsvPoolQueue q0;            /* video */
     u8 padC0[0x1A0 - sizeof(MsvPoolQueue)];
     MsvPoolQueue q1;            /* audio */
-    u8 pad25C[0x134];
+    u8 pad25C[PER_FW(0x134, 0x68, 0x68, 0x68)];
     bool first;                 /* the header block is still to be sent */
     s32 Method_287E0();
 #endif
@@ -8767,19 +8767,33 @@ M2C_UNK func_0002A87C(s32);
 struct Obj2A8E4;
 void func_0002A8E4(Obj2A8E4 *);
 M2C_UNK func_0002AC58(s32);
+#if FW_VERSION == 103
+s32 func_0002AC6C(Class_00049058 *arg0);
+#endif
 #if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_0002AC8C(Class_00049058 *arg0, s32 arg1, s32 arg2);
 #endif
 #if FW_VERSION == 103
 #endif
 M2C_UNK func_0002ACA4(s32);
+#if FW_VERSION == 103
+s32 func_0002ACAC(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+#endif
 void func_0002ADF4(s32 arg0);
 void func_0002AE10(s32 arg0);
 void func_0002AE2C(s32 arg0);
 M2C_UNK func_0002B044(s32);
+#if FW_VERSION >= 103 && FW_VERSION < 201 && defined(__cplusplus)
+s32 func_0002B054(Class_00049058 *arg0);
+#else
 s32 func_0002B054(MsvPoolPair *arg0);
+#endif
 M2C_UNK func_0002B0C0(s32);
+#if FW_VERSION >= 103 && FW_VERSION < 201 && defined(__cplusplus)
+s32 func_0002B100(Class_00049058 *arg0);
+#else
 s32 func_0002B100(VideoStateObj *arg0);
+#endif
 void func_0002B144(s32 arg0);
 void func_0002B150(struct Unk_func_0002B150_0 *arg0);
 s32 func_0002B368(VideoStateObj *arg0);
@@ -8787,9 +8801,21 @@ M2C_UNK func_0002B37C(s32);
 s32 func_0002B5D4(struct Unk_func_0002B5D4_0 *arg0);
 s32 func_0002B638(void **arg0);
 s32 func_0002B6C8(void **arg0);
+#if FW_VERSION >= 103 && FW_VERSION < 201 && defined(__cplusplus)
+s32 func_0002B7E4(Class_00049058 *arg0);
+#else
 s32 func_0002B7E4(VideoStateObj *arg0);
+#endif
+#if FW_VERSION >= 103 && FW_VERSION < 201 && defined(__cplusplus)
+s32 func_0002B804(Class_00049058 *arg0, s32 arg1, s32 arg2);
+#else
 s32 func_0002B804(VideoStateObj *arg0, s32 arg1, s32 arg2);
+#endif
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 func_0002B824(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+#else
 void func_0002B824(void *arg0, s32 arg1, s32 arg2);
+#endif
 s32 func_0002B980(struct Unk_func_0002B980_0 *arg0, struct Unk_func_0002B980_1 *arg1);
 s32 func_0002BA14(s32 arg0, VideoStateObj *arg1);
 s32 func_0002BAE0(VideoStateObj *arg0, s32 arg1);
@@ -8797,8 +8823,16 @@ void func_0002BB18(struct Unk_func_0002BB18_0 *arg0, s32 arg1);
 void func_0002BB70(s32 arg0);
 void func_0002BB8C(s32 arg0);
 void func_0002BBA8(s32 arg0);
+#if FW_VERSION >= 103 && FW_VERSION < 201 && defined(__cplusplus)
+s32 func_0002BBCC(Class_00049058 *arg0);
+#else
 s32 func_0002BBCC(MsvPoolPair *arg0);
+#endif
+#if FW_VERSION >= 103 && FW_VERSION < 201 && defined(__cplusplus)
+s32 func_0002BC78(Class_00049058 *arg0);
+#else
 s32 func_0002BC78(VideoStateObj *arg0);
+#endif
 s32 func_0002BE98(VideoStateObj *arg0);
 s32 func_0002BEBC(VideoStateObj *arg0);
 s32 func_0002BEE0(VideoStateObj *arg0);
@@ -8896,6 +8930,11 @@ M2C_UNK func_0002CBF0(s32);
 M2C_UNK func_0002CC7C(s32);
 void func_0002CD10(s32 arg0);
 void func_0002CD1C(struct Unk_func_0002CD1C_0 *arg0);
+#if FW_VERSION == 103
+s32 func_0002C1E8(struct Obj29B9C *, u32);
+#elif FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0002CD60(struct Obj29B9C *, u32);
+#endif
 s32 func_0002CFE4(s32, s32, s32);
 M2C_UNK func_0002D1D0(s32);
 struct Outer2D26C;
