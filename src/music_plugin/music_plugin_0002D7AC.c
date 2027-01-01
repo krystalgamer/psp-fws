@@ -2344,20 +2344,17 @@ Class_0005E500_2::~Class_0005E500_2() {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00031164);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0003169C);
-#endif
-
 extern "C" s32 func_000363AC(void *arg0);
 
 #if FW_VERSION < 201
 extern "C" void func_000322B4(void *, s32);
 extern "C" {
+#if FW_VERSION < 103
 s32 func_0002C124(MusicDeviceNode *device, Class_0005E078 *text, Class_0005D078 **out);
+#else
+s32 func_0002DEC4(Class_0005E078 *text); /* the number of the picture track, 0: none */
+s32 func_0002DD3C(MusicDeviceNode *device, s32 track, Class_0005D078 **out);
+#endif
 }
 /* a text of 0x80 bytes, always terminated */
 static inline char *cutText(Class_0005E078 *entry) {
@@ -2369,7 +2366,11 @@ static inline char *cutText(Class_0005E078 *entry) {
 /* read the texts of a UMD track (title, artist, genre, picture) from the disc's 04CNTINF.DAT */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00031164);
+#endif
+
+#if FW_VERSION < 152
 s32 Class_0005E500_2::Method_31164() {
     MusicDeviceNode *device = GetDevice(this);
     if (device == 0) {
@@ -2477,7 +2478,14 @@ s32 Class_0005E500_2::Method_31164() {
                 break;
             case 'DTCH':
                 if (unk78 == 0 && device->unk80 == 2) {
+#if FW_VERSION < 103
                     func_0002C124(device, entry, &unk78);
+#else
+                    s32 track = func_0002DEC4(entry);
+                    if (track > 0) {
+                        func_0002DD3C(device, track, &unk78);
+                    }
+#endif
                 }
                 break;
             default:
@@ -2501,6 +2509,10 @@ s32 Class_0005E500_2::Method_31164() {
     }
     return 0;
 }
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0003169C);
 #endif
 
 #if FW_VERSION < 201
@@ -3163,10 +3175,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0002D7AC", D_0005E5B8);
 INCLUDE_RODATA("nonmatchings/music_plugin_0002D7AC", D_0005E5BC);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00032768);
-#endif
-
 #if FW_VERSION < 201
 struct Arr33AA8;
 extern "C" {
@@ -3180,7 +3188,17 @@ s32 func_0003B1B0(Class_0005CF20 *track);
 /* list the music of a device: the HIFI playlists, or all in one node if the lists do not agree; then /PSP/MUSIC */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00032768);
+#endif
+
+#if FW_VERSION < 150
+#if FW_VERSION < 103
+typedef Class_0005F6E8 GroupNode32768;
+#else
+typedef Class_0005F6E8_2 GroupNode32768;
+#endif
+
 s32 Class_00062130_b3::Method_32768(s32 flags) {
     DeviceLock lock((SceUID *) unk84);
     if ((flags & 2) == 0) {
@@ -3205,7 +3223,7 @@ s32 Class_00062130_b3::Method_32768(s32 flags) {
                     char groupPath[0x410];
                     added = 1;
                     for (u32 i = 0; i < groupIds.arr.count; i++) {
-                        Class_0005F6E8 *node = new Class_0005F6E8();
+                        GroupNode32768 *node = new GroupNode32768();
                         if (node != 0) {
                             s32 id = *groupIds.At(i);
                             sce_paf_private_sprintf(groupPath, format, id);
@@ -3232,6 +3250,11 @@ s32 Class_00062130_b3::Method_32768(s32 flags) {
         Class_0005CFA0 path((s32) GetPath());
         const char *musicPath = func_0001B66C(&path, "/PSP/MUSIC");
         SceIoStat st;
+#if FW_VERSION >= 103
+        if (musicPath != 0) {
+            unk88 = sce_paf_private_strlen((s32) musicPath);
+        }
+#endif
         if (musicPath != 0 && sceIoGetstat(musicPath, &st) == 0) {
             s32 dir = sceIoDopen(musicPath);
             if (dir >= 0) {
@@ -3371,28 +3394,6 @@ s32 func_00032CEC(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00032CF8);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00035944);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00035AE0);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00035CC8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00035E60);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00034CC4);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00034E5C);
-#endif
-
 #if FW_VERSION < 201
 struct Item32CF8 {
     virtual void v00();
@@ -3408,10 +3409,17 @@ struct Item32CF8 {
     virtual s32 v28();
     u8 pad04[0xC];
     const char *p10;
+#if FW_VERSION < 150
     char buf14[0x44];
+#else
+    char buf14[0x48];
+#endif
     s32 f58;
     u8 pad5C[0x24];
     s32 f80;
+#if FW_VERSION >= 103
+    s32 unk84_103;
+#endif
     const char *f84;
     const char *path() const { return p10 != NULL ? p10 : buf14; }
 };
@@ -3459,7 +3467,11 @@ struct Arr6C : public Arr_0001AEA8 {
 struct Self32CF8 {
     u8 pad0[0x10];
     const char *p10;
+#if FW_VERSION < 150
     char buf14[0x48];
+#else
+    char buf14[0x4C];
+#endif
     Arr32CF8 arr5C;
     u8 pad68[4];
     Arr6C arr6C;
@@ -3498,7 +3510,18 @@ struct Mgr32CF8 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00032CF8);
+#endif
+
+#if FW_VERSION < 152
+#if FW_VERSION < 103
+#define SELECT_32CF8 (-1)
+#define GPLIST_32CF8 D_0005E5FC
+#else
+#define SELECT_32CF8 0x7FFFFFFF
+#define GPLIST_32CF8 "/HIFI/GPLIST.MSF"
+#endif
 s32 Self32CF8::Method_32CF8(Item32CF8 *child, u8 force) {
     if (child == NULL) {
         return 0x80070057;
@@ -3510,7 +3533,7 @@ s32 Self32CF8::Method_32CF8(Item32CF8 *child, u8 force) {
             s32 n;
             switch (child->f58) {
             case 2: {
-                child->v14(-1);
+                child->v14(SELECT_32CF8);
                 s32 ids[0x190];
                 const char *paths[0x191];
                 s32 cnt = 0;
@@ -3528,7 +3551,7 @@ s32 Self32CF8::Method_32CF8(Item32CF8 *child, u8 force) {
                 paths[cnt] = NULL;
                 const char *p1 = this->path();
                 Mgr32CF8 mgr(p1);
-                const char *f = func_0001B66C(&mgr, D_0005E5FC);
+                const char *f = func_0001B66C(&mgr, GPLIST_32CF8);
                 if (f == NULL) {
                     return 0x8000FFFF;
                 }
@@ -3577,7 +3600,7 @@ s32 Self32CF8::Method_32CF8(Item32CF8 *child, u8 force) {
                     if (r < 0) return r;
                     if (r != 0) return 0x80040002;
                 }
-                child->v14(-1);
+                child->v14(SELECT_32CF8);
                 s32 ids[0x190];
                 const char *paths[0x191];
                 s32 cnt = 0;
@@ -3618,7 +3641,7 @@ s32 Self32CF8::Method_32CF8(Item32CF8 *child, u8 force) {
                     }
                 }
             done3:
-                child->v14(-1);
+                child->v14(SELECT_32CF8);
                 return r;
             }
             case 4: {
@@ -3663,6 +3686,24 @@ s32 Self32CF8::Method_32CF8(Item32CF8 *child, u8 force) {
     }
     return 0x80004005;
 }
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00035944);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00035AE0);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00035CC8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00035E60);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00034CC4);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00034E5C);
 #endif
 
 #if FW_VERSION < 201
@@ -3957,6 +3998,13 @@ extern const s32 kVtblHdr_5E618[2] = { 0, 0 };
 #endif
 
 #if FW_VERSION < 201
+/* the first two words of the vtable */
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/music_plugin_0002D7AC", D_00061268);
+#elif FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/music_plugin_0002D7AC", D_00062F28);
+#endif
+
 INCLUDE_RODATA("nonmatchings/music_plugin_0002D7AC", D_0005E618);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_0002D7AC", D_0005E670);

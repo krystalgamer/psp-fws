@@ -2288,6 +2288,9 @@ public:
     virtual ~Class_00062130_b3();
 #if FW_VERSION <= 152
     s32 Method_32768(s32 flags);
+#if FW_VERSION == 103
+    s32 unk88;
+#endif
 #endif
 };
 #endif
