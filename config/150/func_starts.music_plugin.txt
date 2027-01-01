@@ -273,7 +273,6 @@ func_0002CB18 = 0x0002F70C; // type:func
 func_0002D58C = 0x000301CC; // type:func
 func_0002D724 = 0x00030364; // type:func
 _ZN14Class_0005E7C8C2Ev = 0x00039038; // type:func
-func_0003EB38 = 0x000427C8; // type:func
 func_0003F2D0 = 0x00042F60; // type:func
 func_0003F328 = 0x00042FB8; // type:func
 func_0003FF60 = 0x00043BF0; // type:func

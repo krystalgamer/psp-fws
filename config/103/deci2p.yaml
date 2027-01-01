@@ -79,16 +79,16 @@ segments:
       - { start: 0x11540, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x11708, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - [0x117F4, .rodata, deci2p_dbgp]
-      - [0x11908, rodata, deci2p_tdbg_rodata]
+      - [0x11908, .rodata, deci2p_tdbg]
       - [0x121A0, .rodata, deci2p_dcmp]
       - [0x12690, .rodata, deci2p_tty]
       - [0x1277C, .rodata, deci2p_uartif]
       - [0x12A78, .rodata, deci2p_kprintf]
       - [0x12AB4, .rodata, deci2p_main]
       - [0x12AF0, .rodata, deci2p]
-      - [0x130B4, rodata, deci2p_kdebug_rodata]
-      - [0x13374, rodata, deci2p_sload_rodata]
-      - [0x13604, rodata, deci2p_file_rodata]
+      - [0x130B4, .rodata, deci2p_kdebug]
+      - [0x13374, .rodata, deci2p_sload]
+      - [0x13604, .rodata, deci2p_file]
       - { start: 0x13BA4, type: prxpad, order: .rodata }
   - name: deci2p_seg1
     type: code
@@ -97,10 +97,13 @@ segments:
     bss_size: 0xDE50
     subsegments:
       - [0x13BB0, data, deci2p_entry_data]
+      - [0x13BB4, .data, deci2p_tdbg]
       - [0x13BD0, .data, deci2p_tty]
       - [0x13C3C, .data, deci2p_uartif]
       - [0x13CA8, .data, deci2p_main]
-      - [0x13D24, data, deci2p_kdebug_data]
+      - [0x13D24, .data, deci2p_kdebug]
+      - [0x13DF4, .data, deci2p_modinfo]
+      - [0x13E10, .data, deci2p_file]
       - { start: 0x14074, type: bss, vram: 0x14000 }
   - [0x14074, bin, elf_trailer]
   - [0x1C32C]

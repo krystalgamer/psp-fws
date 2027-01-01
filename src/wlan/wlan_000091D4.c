@@ -257,9 +257,73 @@ SceWlanMac *func_00007F30(SceWlanSoftc *sc) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/wlan_000091D4", func_000091D4);
+s32 func_000091D4(SceWlanBus *bus, u8 *out) {
+    u32 pkt[4];
+    s32 ret = 0;
+    s32 tries = 0;
+    s32 r;
 
-INCLUDE_ASM("nonmatchings/wlan_000091D4", func_00009468);
+    *out = 0;
+    for (;;) {
+        setBusCtrl(bus, 0xA00);
+        if (waitBusIdle(bus) < 0) {
+            ret = -1;
+            break;
+        }
+
+        maskBusCtrl(bus, ~0x100);
+        writeBusCmd(bus, 0x7001);
+
+        waitBusReady(bus, 1000);
+        pkt[0] = readBusData(bus);
+        waitBusReady(bus, 1000);
+        pkt[1] = readBusData(bus);
+
+        r = waitBusDone(bus, 1000);
+        if (r == 0)
+            break;
+        if (r == -1 && tries++ >= 6) {
+            ret = -1;
+            break;
+        }
+    }
+    *out = *(u8 *)pkt;
+    return ret;
+}
+
+s32 func_00009468(SceWlanBus *bus, u8 *a1, u8 *a2, u8 *a3, u8 *a4) {
+    u8 pkt[16];
+    s32 ret = 0;
+    s32 r;
+
+    setBusCtrl(bus, 0xA00);
+    if (waitBusIdle(bus) < 0) {
+        ret = -1;
+        goto out;
+    }
+    setBusCtrl(bus, 0x100);
+
+    pkt[0] = (a1 != NULL) ? *a1 : 0;
+    pkt[1] = (a2 != NULL) ? *a2 : 0;
+    pkt[2] = (a3 != NULL) ? *a3 : 0;
+    pkt[3] = (a4 != NULL) ? *a4 : 0;
+
+    writeBusCmd(bus, 0x8004);
+    waitBusReady(bus, 1000);
+    writeBusData(bus, *(u32 *)pkt);
+    waitBusReady(bus, 1000);
+    writeBusData(bus, 0);
+
+    r = waitBusDone(bus, 1000);
+    if (r != 0) {
+        if (r == -2)
+            goto out;
+        if (r == -1)
+            ret = -1;
+    }
+out:
+    return ret;
+}
 
 #if FW_VERSION == 150
 s32 func_000097DC(SceWlanBus *bus, u32 *out, u32 cmd) {
@@ -296,7 +360,39 @@ out:
 INCLUDE_ASM("nonmatchings/wlan_000091D4", func_000097DC);
 #endif
 
-INCLUDE_ASM("nonmatchings/wlan_000091D4", func_00007C78);
+s32 func_00007C78(SceWlanBus *bus, u32 *data, u32 cmd) {
+    s32 ret = 0;
+    s32 r;
+
+    setBusCtrl(bus, 0xA00);
+    if (waitBusIdle(bus) < 0) {
+        ret = -1;
+        goto out;
+    }
+    setBusCtrl(bus, 0x100);
+    if (waitBusCmdEnd(bus) < 0) {
+        ret = -1;
+        goto out;
+    }
+    writeBusCmd(bus, cmd | 0xB000);
+
+    waitBusReady(bus, 1000);
+    writeBusData(bus, data[0]);
+    waitBusReady(bus, 1000);
+    writeBusData(bus, data[1]);
+
+    r = waitBusDone(bus, 1000);
+    if (r != 0) {
+        if (r == -2)
+            goto out;
+        if (r == -1)
+            ret = -1;
+    }
+
+    setBusCtrl(bus, 0x800);
+out:
+    return ret;
+}
 
 s32 func_00008AF8(SceWlanBus *bus, u32 *data, s32 unused) {
     setBusCtrl(bus, 0xA00);
@@ -313,7 +409,53 @@ s32 func_00008AF8(SceWlanBus *bus, u32 *data, s32 unused) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/wlan_000091D4", func_00008CC8);
+s32 func_00008CC8(SceWlanBus *bus, u8 *buf, u32 len) {
+    s32 i;
+    s32 n;
+    u32 w[2];
 
-INCLUDE_ASM("nonmatchings/wlan_000091D4", func_00008FBC);
+    setBusCtrl(bus, 0xA00);
+    if (waitBusIdle(bus) < 0)
+        return -1;
+    maskBusCtrl(bus, ~0x100);
+    writeBusCmd(bus, len | 0x5000);
+    n = (len >> 3) + ((len & 7) != 0);
+    for (i = 0; i < n; i++) {
+        waitBusReady(bus, 1000);
+        w[0] = readBusData(bus);
+        waitBusReady(bus, 1000);
+        w[1] = readBusData(bus);
+        *(SceWlanBytes4 *)&buf[i * 8] = *(SceWlanBytes4 *)&w[0];
+        *(SceWlanBytes4 *)&buf[i * 8 + 4] = *(SceWlanBytes4 *)&w[1];
+    }
+    return len;
+}
+
+typedef struct {
+    s8 b[8];
+} WlanB8;
+
+s32 func_00008FBC(SceWlanBus *bus, u8 *buf, u32 val) {
+    s32 i;
+    s32 n;
+    union {
+        u32 w[2];
+        WlanB8 b8;
+    } u;
+
+    setBusCtrl(bus, 0xA00);
+    if (waitBusIdle(bus) < 0)
+        return -1;
+    setBusCtrl(bus, 0x100);
+    writeBusCmd(bus, val | 0xA000);
+    n = (val >> 3) + 1;
+    for (i = 0; i < n; i++) {
+        u.b8 = *(WlanB8 *)&buf[i * 8];
+        waitBusReady(bus, 1000);
+        writeBusData(bus, u.w[0]);
+        waitBusReady(bus, 1000);
+        writeBusData(bus, u.w[1]);
+    }
+    return 0;
+}
 #endif

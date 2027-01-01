@@ -566,13 +566,13 @@ s32 func_0000A77C(void) {
     return ret;
 }
 
-void sceUmdManCancelAlarm(s32 arg0) {
+s32 sceUmdManCancelAlarm(s32 arg0) {
     s32 temp_a0;
 
     temp_a0 = sceKernelCpuSuspendIntr();
     D_0000FE10 = 0;
     sceKernelCpuResumeIntr(temp_a0);
-    sceKernelCancelAlarm(arg0);
+    return sceKernelCancelAlarm(arg0);
 }
 
 void func_0000C118(s32 arg0) {

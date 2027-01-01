@@ -25,6 +25,7 @@ typedef struct Deci2pHdr {
 #define DECI2P_PROTO_DCMP 0x1
 #define DECI2P_PROTO_TTY 0x310
 #define DECI2P_PROTO_DBGP 0x340
+#define DECI2P_PROTO_SLOAD 0x350
 
 /* events passed to the socket handlers */
 enum {
@@ -69,20 +70,18 @@ void *func_000000A0(void *dst, const void *src, u32 size); /* copy words */
 void *func_0000011C(void *dst, s32 val, u32 size); /* fill words */
 
 static inline void clearMemory(void *p, s32 size) {
-    u8 *q;
-    s32 i;
-
     if (p == NULL) {
         return;
     }
-    q = p;
-    i = size;
-    if ((u32)p & 3) {
-        for (; i > 0; i--) {
+    if (((u32)p & 3) == 0) {
+        func_0000011C(p, 0, size);
+    } else {
+        u8 *q = p;
+        s32 i;
+
+        for (i = size; i > 0; i--) {
             *q++ = 0;
         }
-    } else {
-        func_0000011C(p, 0, size);
     }
 }
 
@@ -375,22 +374,19 @@ s32 func_0000DD5C(void);
 s32 func_0000EFB0(void);
 
 static inline void copyMemory(void *dst, const void *src, s32 size) {
-    u8 *d;
-    const u8 *s;
-    s32 i;
-
     if (dst == NULL) {
         return;
     }
-    d = dst;
-    s = src;
-    i = size;
-    if (((u32)dst | (u32)src | size) & 3) {
-        for (; i > 0; i--) {
+    if ((((u32)dst | (u32)src | size) & 3) == 0) {
+        func_000000A0(dst, src, size);
+    } else {
+        u8 *d = dst;
+        const u8 *s = src;
+        s32 i;
+
+        for (i = size; i > 0; i--) {
             *d++ = *s++;
         }
-    } else {
-        func_000000A0(dst, src, size);
     }
 }
 
@@ -398,12 +394,13 @@ static inline void copyMemory(void *dst, const void *src, s32 size) {
 
 typedef struct DbgpHdr {
     Deci2pHdr deci2p;
-    u8 type;
+    u8 id;
     u8 group;
+    u8 type;
     u8 code;
-    u8 result;
-    u8 overflow; /* set: skip the rest of the packet */
-    u8 unk0D[3];
+    u8 result; /* not 0: error, the rest of the packet is skipped */
+    u8 count;
+    u16 unused;
     u32 unk10;
 } DbgpHdr;
 
@@ -461,5 +458,71 @@ s32 func_00002184(Dbgp *dbgp);
 s32 func_0000ACF0(Dbgp *dbgp);
 s32 func_0000D6B0(Dbgp *dbgp);
 void func_0000B38C(void);
+
+/* ---- module lists, shared by deci2p_modinfo.c and deci2p_sload.c ---- */
+
+typedef struct SceModule {
+    struct SceModule *next;
+    u16 attribute;
+    u8 version[2];
+    char modName[27];
+    char terminal;
+    u16 status; /* 0x24 */
+    u16 padding;
+    SceUID secId; /* 0x28 */
+    SceUID modId;
+    u32 unk30[12];
+    u32 entryAddr; /* 0x60 */
+    u32 gpValue;
+    s32 textAddr; /* 0x68, negative: kernel module */
+    SceSize textSize;
+    SceSize dataSize;
+    SceSize bssSize;
+} SceModule;
+
+typedef struct SceStubList {
+    struct SceStubList *next;
+} SceStubList;
+
+typedef struct SceLoadCoreCB {
+    u32 unk00[4];
+    SceStubList stubs; /* 0x10 */
+    SceModule *modules; /* 0x14 */
+    u32 count; /* 0x18 */
+} SceLoadCoreCB;
+
+/* a block of the system memory; the low bits of the address tell its use in the replies */
+typedef struct MemBlock {
+    s32 addr;
+    u32 flag;
+    u32 unk08[2];
+} MemBlock;
+
+#define MEMBLOCK_ALL 0x1
+#define MEMBLOCK_FREE 0x2
+#define MEMBLOCK_KERNEL 0x4
+#define MEMBLOCK_STUB 0x8
+
+/* a module in a reply */
+typedef struct ModuleInfo {
+    u8 version[2];
+    u16 status;
+    u32 textAddr;
+    SceSize textSize;
+    SceSize dataSize;
+    SceSize bssSize;
+    u32 entryAddr;
+    u32 gpValue;
+    u32 unk1C;
+    char name[1];
+} ModuleInfo;
+
+SceLoadCoreCB *sceKernelQueryLoadCoreCB(void);
+s32 sceKernelGetSysMemoryInfo(s32 type, s32 first, MemBlock *info);
+SceSize strlen(const char *s);
+char *strcpy(char *dst, const char *src);
+
+SceModule *func_0000EDD0(SceUID id); /* find a module */
+s32 func_0000EE2C(SceLoadCoreCB *cb, u32 addr); /* 0 when a stub list starts at the address */
 
 #endif

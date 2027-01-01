@@ -1624,6 +1624,12 @@ public:
     virtual void v2();
     s32 Method_28DB0(AvSyncOut *out);
     void AddNode(AvSyncNode *node);
+#if FW_VERSION >= 103
+    void AddPicture(AvPicNode *pic);
+#endif
+#if FW_VERSION >= 150
+    s32 Flush();                /* name inferred */
+#endif
     void SetPictureSource(class Class_00043B00 *src);
     void SetNodeSource(class Class_00043A60 *src);
 };
@@ -1887,6 +1893,9 @@ public:
     virtual void v4(s32 type, s32 arg0, s32 arg1, s32 arg2);
     virtual void v2();
     s32 Method_36454(s32 count);
+#if FW_VERSION >= 150
+    s32 Flush();                        /* name inferred */
+#endif
     s32 Method_36790(AvOutBlock *block);
 };
 class Class_00044FE8 : public Class_00043FD0, public Class_00043FF0 {
@@ -1917,7 +1926,7 @@ public:
     volatile s32 fD4;
     u8 padD8[4];
     volatile s32 fDC, fE0;
-    u8 padE4;
+    volatile bool fE4;
     volatile bool fE5;
     u8 padE6[2];
     volatile s32 fE8;
@@ -2015,7 +2024,7 @@ struct Class_00043250_Sub {
     VidCallback *f54;           /* three of them */
     CMutex mtx58;
 #if FW_VERSION >= 103
-    u8 pad_103[8];
+    s32 evf64_103[2];
 #endif
     volatile VidPlayState m60;
     s32 m64;
@@ -2027,11 +2036,11 @@ struct Class_00043250_Sub {
     u8 pad79[3];
     volatile s32 m7C;
     volatile u8 m80;
+#if FW_VERSION >= 103
+    volatile bool m80_103;
+#endif
     u8 m81;
     bool m82;
-#if FW_VERSION >= 103
-    bool m82_103;
-#endif
     volatile u8 m83;
     s32 m84;
     AvSyncOut m88;              /* taken from m40 */
@@ -2149,18 +2158,18 @@ struct HdlInfo12 { s32 f0, f4, f8, fC; long f10; u8 f14; u8 pad15[PER_FW(0x1F, 0
 class Class_00043250_Hdl {
 public:
     virtual ~Class_00043250_Hdl();
-    virtual void v2();
-    virtual void v3();
+#if FW_VERSION >= 150
+    virtual void v3_150();
+#endif
+    virtual s32 v2(s32, s32, s32, s32, s32, s32, s32, s32);
+    virtual s32 v3(s32, s32, s32, s32, s32, s32, s32, s32, bool);
     virtual void v4();
     virtual void v5();
     virtual void v6();
     virtual s32 v7(s32, s32);
-    virtual void v8(s32 *, s32 *);
+    virtual s32 v8(s32 *, s32 *);
 #if FW_VERSION >= 103
-    virtual void v9_103();
-#endif
-#if FW_VERSION >= 150
-    virtual void v9_150();
+    virtual s32 v9_103(s32 key, u32 *out);
 #endif
     virtual s32 v9(HdlInfo9 *);
     virtual s32 v10(HdlInfo10 *);
@@ -2186,19 +2195,22 @@ struct Out20308 { s32 f0, f4, f8, fC, f10; u8 f14; s32 f18; };
 class Class_00043250_Hdl2 {
 public:
     virtual ~Class_00043250_Hdl2();
-    virtual void v2();
+    virtual s32 v2();
     virtual void v3();
     virtual void v4();
     virtual void v5();
     virtual void v6();
     virtual void v7();
-    virtual void v8();
+    virtual s32 v8(u32 *, s32);
     virtual void v9();
     virtual void v10();
     virtual void v11();
     virtual s32 v12(s32, s32 *);
     virtual void v13();
     virtual u32 v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
+    virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
+    virtual void v23(); virtual void v24(); virtual void v25();
 };
 
 struct Class_00043250_Evt { s32 kind; s32 b; s32 c; s32 d; s32 e; s32 f; };
@@ -2209,7 +2221,7 @@ public:
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual void v3(Class_00043250_Evt *);
+    virtual s32 v3(Class_00043250_Evt *);
 };
 
 /* vtable _ZTV14Class_00043250 is data (vptr = label - 8 + 8); a second vtable (this - 0x38) holds the thunks */
@@ -4836,7 +4848,12 @@ void func_0000A36C(s32 a0, s32 a1, s32 a2, u8 released);
 #endif
 s32 func_0000A3A4(void);
 void func_0000A3B0(void);
+#ifdef FUNC_0000A3EC_DEFINED_HERE
+void func_0000A3EC(void);
+#else
+/* returns nothing, but most callers only match with an int-returning prototype; 11350 and 1A1C4 only without */
 s32 func_0000A3EC(void);
+#endif
 s32 func_0000A424(s32 arg0);
 void func_0000AD98(void);
 void func_0000AEA4(void);

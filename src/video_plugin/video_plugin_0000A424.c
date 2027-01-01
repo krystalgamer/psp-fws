@@ -21,7 +21,7 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0000A424", D_00041598);
 INCLUDE_RODATA("nonmatchings/video_plugin_0000A424", D_00041668);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0000A424(s32 arg0) {
     s32 temp_v0;
     s32 var_v0;
@@ -36,27 +36,7 @@ s32 func_0000A424(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-s32 func_0000A424(s32 arg0) {
-    s32 temp_v0;
-    s32 var_v0;
-
-    var_v0 = D_00045A74;
-    if (var_v0 == 0) {
-        temp_v0 = ((s32) operator new((unsigned int) (0x110)));
-        func_0000A584(temp_v0, arg0);
-        D_00045A74 = temp_v0;
-        var_v0 = temp_v0;
-    }
-    return var_v0;
-}
-
-INCLUDE_ASM("nonmatchings/video_plugin_0000A424", func_0000A488);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0000A424", func_0000A584);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 inline RcPtr_paf::RcPtr_paf() {
     func_00004D64((s32)this, 0);
 }
@@ -66,7 +46,7 @@ inline RcPtr_paf::RcPtr_paf() {
 extern const char D_00041670[];
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_00041910::Class_00041910(s32 arg1)
     : Class_00042AE0(arg1, (s32)D_00041670, 0, 0),
       f20(0), f24(0), f28(0), f50(0),
@@ -273,10 +253,6 @@ void ObjA934::Method_A934() {
 #endif
 
 #if FW_VERSION == 103
-inline RcPtr_paf::RcPtr_paf() {
-    func_00004D64((s32)this, 0);
-}
-
 struct VAllocAC14 {
     ~VAllocAC14() {}
 };

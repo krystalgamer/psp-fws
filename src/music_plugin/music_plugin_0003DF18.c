@@ -452,8 +452,6 @@ Class_0005F7C8::Class_0005F7C8() : unk2C(0), unk30(0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003EB38);
-
 Class_0005F7C8::Class_0005F7C8() {
     this->unk2C = 0;
     this->unk30 = 0;
@@ -657,19 +655,13 @@ Class_0005F860::Class_0005F860(s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 Class_0005F860::Class_0005F860(const Class_0005F860 &o) {
     s32 t = (s32)operator new(0x4184);
     s32 v = ((s32 (*)(s32))func_000405EC)(((MusicMainObj *)&o)->unk04);
     func_000402E0(t, v);
     this->unk4 = t;
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003F440);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0003DF18", func_0003F4A4);
 #endif
 
 #if FW_VERSION < 150

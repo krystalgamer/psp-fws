@@ -52,7 +52,11 @@ segments:
     start: 0x80
     vram: 0x0
     subsegments:
-      - [0x80, asm, syscon_legacy]
+      - [0x80, c, syscon_legacy]
+      - [0x400, c, syscon_legacy_intr]
+      - [0xD00, c, syscon_legacy_cmd]
+      - [0x172C, c, syscon_legacy_ctrl]
+      - [0x1984, c, syscon_legacy_dev]
       - { start: 0x38F4, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x39EC, type: prxpad, order: .text }
       - { start: 0x39F0, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
@@ -64,7 +68,8 @@ segments:
       - { start: 0x3AC0, type: rodata, name: module_info, linker_section: .rodata.sceModuleInfo }
       - { start: 0x3AF4, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x3F68, type: rodata, name: nid, linker_section: .rodata.sceNid }
-      - [0x3FE4, rodata, syscon_legacy]
+      - [0x3FE4, .rodata, syscon_legacy_cmd]
+      - [0x4018, .rodata, syscon_legacy_dev]
   - name: syscon_legacy_seg1
     type: code
     start: 0x4030

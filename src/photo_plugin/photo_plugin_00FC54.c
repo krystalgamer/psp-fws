@@ -67,9 +67,34 @@ s32 func_00011334(const Str_0000389C *s, const char *sub, s32 pos, s32 n) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_000113F8);
+/* the substring of n characters at pos (n -1: the rest) */
+extern "C" Str_000038CC func_000113F8(const VWStr *s, s32 pos, s32 n) {
+    if (n == -1) {
+        n = s->len - pos;
+    }
+    return Str_000038CC(s->buf + pos, n);
+}
 
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011454);
+extern "C" s32 sce_paf_private_wcsncmp(const u16 *a, const u16 *b, u32 n);
+/* the last place of sub (n characters) at or before pos, -1: none */
+extern "C" s32 func_00011454(const VWStr *s, const u16 *sub, s32 pos, s32 n) {
+    if (n == 0) {
+        u32 len = s->len;
+        return (u32) pos < len ? pos : len;
+    }
+    if ((u32) n <= (u32) s->len) {
+        u32 i = s->len - n;
+        if ((u32) pos < i)
+            i = pos;
+        for (const u16 *p = s->buf + i; ; p--) {
+            if (*sub == *p && sce_paf_private_wcsncmp(p, sub, n) == 0)
+                return p - s->buf;
+            if (p == s->buf)
+                break;
+        }
+    }
+    return -1;
+}
 
 void func_00011520(void **arg0) {
     PhotoObj *temp_a0;
