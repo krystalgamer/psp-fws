@@ -338,9 +338,6 @@ struct PageItemEFE4;
 extern "C" s32 func_0000EF10(struct PageItemEFE4 *);
 
 /* leave the page: hide the back button, close the panel and resume the page below */
-#endif
-
-#if FW_VERSION < 201
 extern "C" s32 func_0000762C(void) {
     Unk_D_000663E8 *panel = D_000663E8;
     MsvPageCtl *page = D_00065FB8;
@@ -717,7 +714,7 @@ extern "C" void func_00007B78(void *a0, Ev7B78 *ev) {
 extern "C" const u32 D_00048E78_pad[2] = { 0, 0 };
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0000C864(S_B3E0 *, float);
 
 extern "C" void func_00007B78(void *a0, Ev7B78 *ev) {
@@ -753,47 +750,13 @@ extern "C" void func_00007B78(void *a0, Ev7B78 *ev) {
             break;
     }
 }
+#endif
 
+#if FW_VERSION == 150
 extern "C" const u32 D_00049C70_pad[2] = { 0, 0 };
 #endif
 
 #if FW_VERSION == 152
-extern "C" void func_0000C864(S_B3E0 *, float);
-
-extern "C" void func_00007B78(void *a0, Ev7B78 *ev) {
-    if (((ev->unk8 >> 8) & 0x80) != 0) {
-        return;
-    }
-    s32 code = ev->unkC;
-    if (D_00065FB8 == 0 || D_00065FB8->view == 0) {
-        return;
-    }
-    switch (code) {
-        case 0:
-            if (D_00065FB8->f20 != 0) {
-                if (func_0000C83C((void *)D_00065FB8->f20) != 0) {
-                    CLOSE_DLG_7B78((s32)D_00065FB8);
-                }
-                func_0000C9E8(D_00065FB8->f20, 1);
-            }
-            break;
-        case 1:
-            PAUSE_DLG_7B78((s32)D_00065FB8);
-            func_00001ED0(0);
-            OPEN_DLG_7B78(D_00065FB0);
-            break;
-        case 2:
-            func_00007B40();
-            OPEN_DLG_7B78(D_00065FB4);
-            PAUSE_DLG_7B78((s32)D_00065FB8);
-            func_00001ED0(0);
-            if (D_00065FB8->f20 != 0) {
-                func_0000C864((S_B3E0 *)D_00065FB8->f20, 200.0f);
-            }
-            break;
-    }
-}
-
 extern "C" const u32 D_00049A40_pad[2] = { 0, 0 };
 #endif
 
@@ -1493,7 +1456,7 @@ extern "C" void func_00008CD8(s32 arg0, s32 *arg1) {
 #if FW_VERSION == 103
 extern "C" void func_00004B54(s32);
 
-extern "C" void func_00004564(s32);
+extern "C" s32 func_00004564(s32);
 
 extern "C" void func_00008CD8(s32 arg0, s32 *arg1) {
     MsvDispState *g = D_00065FC0;
@@ -1601,118 +1564,17 @@ extern "C" void func_00008CD8(s32 arg0, s32 *arg1) {
 
 #if FW_VERSION == 150
 extern "C" void func_00004C84(s32);
-
-extern "C" void func_00004694(s32);
-
-extern "C" void func_00008CD8(s32 arg0, s32 *arg1) {
-    MsvDispState *g = D_00065FC0;
-    if (g == NULL) {
-        return;
-    }
-    s32 p = g->unk20;
-    if (p == 0) {
-        return;
-    }
-    switch (arg1[2]) {
-    case 3:
-        func_00000AD0();
-        func_00000480();
-#if FW_VERSION >= 103 && FW_VERSION < 201
-        if (func_000007F0() == 0) {
-            break;
-        }
-        func_000005A4();
-#else
-        func_000007F0();
-        func_000005A4();
 #endif
-        break;
-    case 0:
-        func_00000480();
-        if (func_00004134((MsvPlayerCtrl *) p) == 0) {
-            func_000001DC(2);
-        } else {
-            func_00000AD0();
-            func_000005A4();
-            func_00001198();
-        }
-        break;
-    case 1:
-        func_00000AD0();
-        func_00004C84(p);
-        break;
-    case 2:
-        func_00000AD0();
-        func_00000480();
-        func_00000234();
-        break;
-    case 4:
-        func_00000480();
-        func_00000AD0();
-        func_0000464C(p);
-        break;
-    case 5:
-        func_00000AD0();
-        func_00004208((struct Obj4208 *)p, 0);
-        D_00065FC0->flags34 |= 2;
-        break;
-    case 6:
-        func_00000AD0();
-        func_00003684(p);
-        D_00065FC0->flags34 |= 1;
-        break;
-    case 7:
-        func_00000AD0();
-        func_00000480();
-        func_00003CB8(p);
-        break;
-    case 8:
-        func_00000AD0();
-        func_00000480();
-        func_00004694(p);
-        break;
-    case 9:
-        func_00000AD0();
-        func_00000480();
-        func_0000399C(p);
-        break;
-    case 10:
-        func_00000AD0();
-        func_00000480();
-        if (func_00004B24(p) == 2) {
-            func_0000399C(p);
-        } else {
-#if FW_VERSION >= 103 && FW_VERSION < 201
-            ((void (*)(s32, s32)) func_00003AA0)(p, 0);
-#else
-            func_00003AA0(p);
-#endif
-        }
-        break;
-    case 11:
-        func_00000AD0();
-        func_00000480();
-        func_00003EFC(p);
-        break;
-    case 12:
-        func_00000480();
-        func_00000AD0();
-        func_00005264((void *) p);
-        break;
-    case 13:
-        func_00000AD0();
-        func_00000480();
-        func_00005420(p);
-        break;
-    }
-}
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_00004694(s32);
 #endif
 
 #if FW_VERSION == 152
-extern "C" void func_00004694(s32);
-
 extern "C" void func_00004C84(s32);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00008CD8(s32 arg0, s32 *arg1) {
     MsvDispState *g = D_00065FC0;
     if (g == NULL) {
@@ -2113,6 +1975,7 @@ Class_00062138_4::~Class_00062138_4() {
 
 extern "C" s32 sceKernelCreateSema(void *, u32, s32, s32, void *);
 extern s32 D_00062168;
+
 Class_00062180::Class_00062180() : f4(0) {
     slot[0].used = 0;
     slot[0].value = 0;
@@ -2277,10 +2140,6 @@ s32 func_00009AC8(void) {
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00005E1C", func_00009004);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00005E1C", func_000090B0);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00005E1C", func_00009120);
 #endif
 
 #if FW_VERSION == 152
@@ -2291,10 +2150,31 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00005E1C", func_00009180);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00005E1C", func_000091A0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00005E1C", func_0000924C);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+struct Ent0924C { s32 key; u8 pad04[0x18]; s32 job; };
+extern "C" Ent0924C D_0004D050[32];
+extern "C" void Job_Cancel(s32, s32);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00005E1C", func_000092BC);
+extern "C" void func_0000924C(s32 key) {
+    for (s32 i = 0; i < 32; i++) {
+        if (D_0004D050[i].key == key && D_0004D050[i].job != 0) {
+            Job_Cancel(0, D_0004D050[i].job);
+            D_0004D050[i].job = 0;
+        }
+    }
+}
+
+extern "C" s32 func_000092BC(void) {
+    s32 n = 0;
+    for (s32 i = 0; i < 32; i++) {
+        if (D_0004D050[i].job != 0) {
+            Job_Cancel(0, D_0004D050[i].job);
+            n++;
+            D_0004D050[i].job = 0;
+        }
+    }
+    return n;
+}
 #endif
 
 #if FW_VERSION == 100
