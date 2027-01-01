@@ -1184,7 +1184,75 @@ struct Self54508 {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00052EF0", func_000542D4);
+void Self542D4::Method_542D4(Msg542D4 msg) {
+    switch (msg.type) {
+    case 0x20001:
+    case 0x20003:
+    case 0x20004:
+    case 0x20005:
+    case 0x20006:
+        break;
+    case 0x20002: {
+        s32 pos = this->unk14->v1C();
+        if (pos < 0) {
+            pos = this->unk154;
+        }
+        if (this->unk1C != 0) {
+            switch (this->state20) {
+            case 0x200:
+                this->unk1C->vC(pos, 0);
+                break;
+            case 0x220:
+                if (this->unkC != 0) {
+                    this->unkC->v14();
+                }
+                if (this->unk14 != 0) {
+                    this->unk14->v20();
+                }
+                this->unk1C->vC(pos, 0);
+                this->unk1C->v18(0);
+                break;
+            case 0x240:
+                if (this->unkC != 0) {
+                    this->unkC->v14();
+                }
+                if (this->unk14 != 0) {
+                    this->unk14->v20();
+                }
+                this->unk1C->vC(pos, 0);
+                this->unk1C->v20(0x21);
+                break;
+            case 0x1220:
+                if (this->unkC != 0) {
+                    this->unkC->v14();
+                }
+                if (this->unk14 != 0) {
+                    this->unk14->v20();
+                }
+                this->unk1C->vC(pos, this->unk13C);
+                this->unk1C->v18(this->unk13C);
+                break;
+            }
+        }
+        this->state20 = 1;
+        break;
+    }
+    case 0xFFFFFFFFU:
+        this->unk13C = msg.arg4;
+        switch (this->state20) {
+        case 0x200:
+            this->state20 = 0x1200;
+            break;
+        case 0x220:
+            this->state20 = 0x1220;
+            break;
+        case 0x240:
+            this->state20 = 0x1240;
+            break;
+        }
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION < 201
