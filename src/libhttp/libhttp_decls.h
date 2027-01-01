@@ -831,7 +831,7 @@ extern s32 D_0000F1B4;
 extern s32 D_0000F1B8; /* 1.50: D_0000DD28 */
 #endif
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern struct SceHttpMd5Entry *D_0000F1BC[16]; /* 1.50: D_0000DCCC.md5_table */
+extern struct SceHttpMd5Entry *volatile D_0000F1BC[16]; /* 1.50: D_0000DCCC.md5_table */
 #endif
 extern s32 D_0000F1FC;
 extern SceHttpReq D_0000F200;
@@ -983,7 +983,7 @@ int func_000057F8(SceHttpReq *req);
 s32 func_0000584C(s32);
 s32 func_00005CAC(SceHttpReqObj *obj);
 void func_00005CD0(void *arg0, void *arg1);
-s32 func_00005D20(s32);
+void func_00005D20(SceHttpReq *req);
 u32 func_00005DE0(u32 size);
 s32 func_00005EF4(s32);
 int func_000060F8(SceHttpReq *req, void *buf, SceSize len, int flags);

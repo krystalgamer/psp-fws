@@ -19,7 +19,8 @@ typedef struct {
     s32 cache_used;
     struct SceHttpCacheEntry *cache_list;
 } SceHttpCacheState;
-#define HTTP_G_CACHE (*(SceHttpCacheState *)&D_0000F590)
+/* volatile: every access loads the full address instead of folding the offset */
+#define HTTP_G_CACHE (*(volatile SceHttpCacheState *)&D_0000F590)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1566,7 +1567,28 @@ void __HttpI64toa(char **pStr, const SceUInt64 val) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/libhttp_api", sceHttpEndCache);
+int sceHttpEndCache(void) {
+    SceHttpCacheEntry *p;
+    SceHttpCacheEntry *next;
+    int ret = 0;
+
+    if (HTTP_G_CACHE.cache_inited != 1) {
+        ret = 0x80431001;
+    } else {
+        p = HTTP_G_CACHE.cache_list;
+        while (p != NULL) {
+            next = p->next;
+            func_0000B98C(p);
+            _sceHttpFreeInternal(p);
+            p = next;
+        }
+        HTTP_G_CACHE.cache_inited = 0;
+        HTTP_G_CACHE.cache_list = NULL;
+        HTTP_G_CACHE.cache_size = 0;
+        HTTP_G_CACHE.cache_used = 0;
+    }
+    return ret;
+}
 
 void func_00007DC4(const char *key, SceHttpMd5Entry **out);
 
@@ -1587,15 +1609,15 @@ void func_0000B710(SceHttpReq *req) {
     }
     intr = sceKernelSuspendDispatchThread();
     p = HTTP_G_CACHE.cache_list;
-    if (p == NULL) {
-        goto empty;
+    if (p != NULL) {
+        while (p->next != NULL) {
+            p = p->next;
+        }
+        p->next = entry;
+        entry->prev = p;
+    } else {
+        HTTP_G_CACHE.cache_list = entry;
     }
-    while (p->next != NULL) {
-        p = p->next;
-    }
-    p->next = entry;
-    entry->prev = p;
-back:
     req->cache_entry = NULL;
     func_0000CD64(intr);
     func_00007DC4(req->cache_key, &m);
@@ -1625,11 +1647,6 @@ back:
         func_0000B874(old);
     }
     return;
-empty: /* asm barriers keep the block out of line */
-    __asm__ volatile("");
-    HTTP_G_CACHE.cache_list = entry;
-    __asm__ volatile("");
-    goto back;
 }
 
 int func_0000B874(SceHttpCacheEntry *entry) {
@@ -1652,7 +1669,21 @@ int func_0000B874(SceHttpCacheEntry *entry) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/libhttp_api", func_0000B8F8);
+int func_0000B8F8(u32 size) { /* drops unused cache entries until size bytes are free */
+    SceHttpCacheEntry *p = HTTP_G_CACHE.cache_list;
+    SceHttpCacheEntry *next;
+    u32 freed = 0;
+
+    while (p != NULL && freed < size) {
+        next = p->next;
+        if (p->reference_counter == 0 && p->status != 1) {
+            p->status = 1;
+            freed += func_0000B874(p);
+        }
+        p = next;
+    }
+    return freed;
+}
 
 int func_0000B98C(SceHttpCacheEntry *entry) {
     int sum = 0;
@@ -1688,15 +1719,15 @@ s32 func_0000BA58(void) {
 }
 
 s32 func_0000BA64(void) {
-    return M2C_VFIELD(&D_0000F590, s32, 8);
+    return HTTP_G_CACHE.cache_size;
 }
 
 s32 func_0000BA74(void) {
-    return M2C_VFIELD(&D_0000F590, s32, 0xC);
+    return HTTP_G_CACHE.cache_used;
 }
 
 void func_0000BA84(s32 arg0) {
-    M2C_VFIELD(&D_0000F590, s32, 0xC) = (s32) (M2C_VFIELD(&D_0000F590, s32, 0xC) + arg0);
+    HTTP_G_CACHE.cache_used += arg0;
 }
 
 s32 func_0000BA9C(SceHttpMd5Entry *m) {

@@ -9500,7 +9500,7 @@ s32 func_00005778(s32 arg0) {
                 temp_v0_4 = func_0000584C(arg0);
                 var_s0 = temp_v0_4;
                 if (temp_v0_4 >= 0) {
-                    func_00005D20(arg0);
+                    func_00005D20((SceHttpReq *)arg0);
                 }
             }
         }
@@ -9568,7 +9568,67 @@ s32 func_00005CAC(SceHttpReqObj *obj) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/libhttp", func_00005D20);
+void func_00005D20(SceHttpReq *req) {
+    SceHttpConn *conn;
+    SceHttpCacheEntry *ce;
+    SceSize need;
+    SceSize cl;
+
+    if (req->status != 2 && req->tmpl.cache == 1 && req->res.response_code == 304) {
+        req->res.content_length = req->cache_md5->cache->size08;
+        req->unk44 = 0;
+        req->res.has_content_length = 1;
+        req->from_cache = 1;
+        return;
+    }
+    if (req->status == 2)
+        return;
+    if (func_0000BA58() != 1)
+        return;
+    if (req->redirect_con != NULL)
+        conn = req->redirect_con;
+    else
+        conn = req->connection;
+    if (req->res.has_content_length != 1)
+        return;
+    if (conn->protocol == 1)
+        return;
+    if (req->res.content_length > 0xFFFFFFFFULL)
+        goto end;
+    cl = (SceSize)req->res.content_length;
+    need = cl + req->res_header_size + sizeof(SceHttpCacheEntry);
+    if (func_0000BA64() < need)
+        goto end;
+    if (func_0000BA64() < func_0000BA74() + need) {
+        if ((u32)func_0000B8F8(need) < need)
+            return;
+    }
+    ce = _sceHttpMallocInternal(sizeof(SceHttpCacheEntry));
+    if (ce == NULL)
+        return;
+    memset(ce, 0, sizeof(SceHttpCacheEntry));
+    ce->buf18 = _sceHttpMallocInternal(req->res_header_size);
+    if (ce->buf18 == NULL)
+        goto err;
+    ce->buf1C = _sceHttpMallocInternal(cl);
+    if (ce->buf1C == NULL)
+        goto err;
+    memcpy(ce->buf18, req->res_header_buf, req->res_header_size);
+    ce->size0C = req->res_header_size;
+    ce->size08 = cl;
+    ce->unk14 = 0;
+    if (func_0000CE0C(&ce->tick) < 0)
+        goto err;
+    req->cache_entry = ce;
+    func_0000BA84(need);
+end:
+    return;
+err:
+    if (ce != NULL) {
+        func_0000B98C(ce);
+        _sceHttpFreeInternal(ce);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/libhttp", func_00005EF4);
 #endif
@@ -10860,7 +10920,33 @@ INCLUDE_ASM("nonmatchings/libhttp", func_0000E064);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/libhttp", func_00007C58);
+void func_00007C58(void) {
+    SceHttpMd5Entry *e;
+    SceHttpMd5Entry *next;
+    int i;
+
+    for (i = 0; i < 16; i++) {
+        e = D_0000F1BC[i];
+        while (e != NULL) {
+            if (e->unk30 != NULL) {
+                _sceHttpFreeInternal(e->unk30);
+                e->unk30 = NULL;
+            }
+            if (e->value != NULL) {
+                _sceHttpFreeInternal(e->value);
+                e->value = NULL;
+            }
+            if (e->key != NULL) {
+                _sceHttpFreeInternal(e->key);
+                e->key = NULL;
+            }
+            next = e->next;
+            _sceHttpFreeInternal(e);
+            e = next;
+        }
+        D_0000F1BC[i] = NULL;
+    }
+}
 
 void func_00007D38(SceHttpConnObj *arg0) {
     s32 temp_a0;
