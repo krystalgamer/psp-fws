@@ -1092,9 +1092,38 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00040F20);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_0004105C);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00044988);
+extern "C" void func_00044988(Obj44FDC *o) {
+    u32 i;
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00044A74);
+    if (D_00081A8C.valid) {
+        for (i = 0; i < o->found; i++) {
+            Ent44FDC *e = &o->ents[i];
+            if (e->dir == D_00081A8C.ent.dir && e->num == D_00081A8C.ent.num && e->kind == D_00081A8C.ent.kind
+                && e->unk1C == D_00081A8C.ent.unk1C && e->unk8 == D_00081A8C.ent.unk8 && e->unkC == D_00081A8C.ent.unkC
+                && e->year == D_00081A8C.ent.year && e->day == D_00081A8C.ent.day && e->hour == D_00081A8C.ent.hour
+                && e->min == D_00081A8C.ent.min && e->sec == D_00081A8C.ent.sec) {
+                o->cur = i;
+                break;
+            }
+        }
+        if (i >= o->found) {
+            D_00081A8C.valid = 0;
+        }
+    }
+}
+
+/* sort order of the movies: directory, file number, kind */
+extern "C" s32 func_00044A74(Ent44FDC *a, Ent44FDC *b) {
+    if (a && b) {
+        if (a->dir < b->dir) return -1;
+        if (a->dir > b->dir) return 1;
+        if (a->num < b->num) return -1;
+        if (a->num > b->num) return 1;
+        if (a->kind < b->kind) return -1;
+        if (a->kind > b->kind) return 1;
+    }
+    return 0;
+}
 
 struct DirEntry40F20 {
     u8 type;
@@ -1476,15 +1505,6 @@ s32 DirCtx40F20::Method_41828(u32 idx, u32 *out) {
     }
     return 0;
 }
-
-struct Ent44FDC { s32 w[8]; };
-struct Obj44FDC { u8 pad00[0xAB8]; Ent44FDC *ents; s32 unkABC; u32 count; s32 unkAC4; u32 cur; };
-struct Cur44FDC {
-    u8 valid;
-    Ent44FDC ent;
-    Cur44FDC() : valid(0) { sce_paf_private_memset(&ent, 0, sizeof(ent)); }
-};
-extern Cur44FDC D_00081A8C;
 
 extern "C" void func_00044FDC(Obj44FDC *o, u32 idx) {
     if (o->ents != 0 && idx < o->count) {

@@ -2091,9 +2091,9 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_0005DEF0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002B790);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002EC70);
+INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002DD3C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002EDF8);
+INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002DEC4);
 
 s32 Self2C38C_150::Method_2C38C() {
     for (VecIter2C38C_150 it = this->vec.begin(); it != this->vec.end(); it++) {

@@ -1780,7 +1780,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00037164", func_00039074);
 #endif
 
 #if FW_VERSION == 152
-s32 func_0003BA84(s32 arg0) {
+s32 func_00039210(s32 arg0) {
     return ((arg0 ^ 5) != 0) ? arg0 : 1;
 }
 #endif

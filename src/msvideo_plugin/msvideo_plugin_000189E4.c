@@ -204,12 +204,15 @@ struct Iter18D88 {
     ~Iter18D88() {}
     Iter18D88 operator+(s32 n) const { Iter18D88 a(*this); a.p += n; return Iter18D88(a.p); }
     void operator++() { p++; }
+    Iter18D88 operator++(int) { Iter18D88 old = *this; p++; return old; }
+    bool operator==(const Iter18D88 &o) const { return p == o.p; }
+    E18D88 &operator*() const { return *p; }
 };
 typedef Iter18D88 (*Erase18D88Fn)(void *, Iter18D88, Iter18D88);
 struct V_195C8;
 struct It_194A8;
 extern "C" It_194A8 func_000194A8(V_195C8 *, const It_194A8 &, const It_194A8 &);
-extern "C" void func_000414B8(s32, s32);
+extern "C" void func_000414B8(struct Obj44FDC *, s32);
 struct Vec18D88 {
     E18D88 *data;
     s32 count;
@@ -218,6 +221,7 @@ struct Vec18D88 {
     s32 size() const { return count; }
     E18D88 &operator[](s32 i) { return data[i]; }
     Iter18D88 begin() { return Iter18D88(data); }
+    Iter18D88 end() { return Iter18D88(data + count); }
     Iter18D88 erase(Iter18D88 pos) {
         return ((Erase18D88Fn)func_000194A8)(this, pos, pos + 1);
     }
@@ -225,8 +229,11 @@ struct Vec18D88 {
 struct Obj18D88 {
     s32 f0, f4, f8;
     Vec18D88 vec;
-    s32 f1C;
+    struct Obj44FDC *f1C;
     void Method_18D88(s32 idx);
+#if FW_VERSION >= 150
+    s32 FindCurrent();
+#endif
 };
 #endif
 
@@ -581,7 +588,26 @@ extern "C" void func_0001B700(Obj1B700 *o, s32 idx) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001B764);
+/* position in the list of the directory's current movie, -1 if it has none */
+s32 Obj18D88::FindCurrent() {
+    s32 ret = -1;
+
+    if (this->f1C != 0 && this->f1C->cur != -1) {
+        s32 cur = this->f1C->cur;
+        s32 i = 0;
+        Iter18D88 it;
+        it = this->vec.begin();
+        while (!(it == this->vec.end())) {
+            if ((*it).c == cur) {
+                ret = i;
+                break;
+            }
+            i++;
+            it++;
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201
