@@ -536,7 +536,7 @@ PhPair2010C Class_000250D0::GetPair() {
         PhMapVal *mn = PhMapGetI(self->map2, 0x927C);
         if (mn != NULL) {
             const char *s = (const char *) func_0002CAFC((struct Unk_func_0002CAFC_0 *) mn);
-            if (sce_paf_private_strcmp((s32 *) s, (M2C_UNK *) "SONY DSC ") == 0) {
+            if (sce_paf_private_strcmp((const char *) s, "SONY DSC ") == 0) {
                 PhOwnedMap *m = new PhOwnedMap();
                 s += 0xC;
                 func_0001FFE4(m, 0, (const u8 *) s, 0);

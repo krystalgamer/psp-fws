@@ -885,33 +885,52 @@ static void func_001201F0(int ch, short *out, short *src)
 	}
 }
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", sceRegExit);
+/* empty registry functions linked into .text (not import stubs; those are in .sceStub.text) */
+void sceRegExit(void) {
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", sceRegOpenRegistry);
+void sceRegOpenRegistry(void) {
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", sceRegCloseRegistry);
+void sceRegCloseRegistry(void) {
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", sceRegRemoveRegistry);
+void sceRegRemoveRegistry(void) {
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", sceRegOpenCategory);
+void sceRegOpenCategory(void) {
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", sceRegCloseCategory);
+void sceRegCloseCategory(void) {
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", sceRegFlushRegistry);
+void sceRegFlushRegistry(void) {
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", sceRegFlushCategory);
+void sceRegFlushCategory(void) {
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", sceRegCreateKey);
+void sceRegCreateKey(void) {
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", sceRegSetKeyValue);
+void sceRegSetKeyValue(void) {
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", sceRegGetKeyInfo);
+void sceRegGetKeyInfo(void) {
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", sceRegGetKeyValue);
+void sceRegGetKeyValue(void) {
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", sceRegGetKeysNum);
+void sceRegGetKeysNum(void) {
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", sceRegGetKeys);
+void sceRegGetKeys(void) {
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libwave", sceRegRemoveCategory);
+void sceRegRemoveCategory(void) {
+}
+
+void sceRegRemoveKey(void) {
+}
 #endif

@@ -5,8 +5,8 @@
 #include "common.h"
 #include "vshmain_decls.h"
 
-/* Memory stick audio key set-up, the allocators and the version reader. At 1.51/1.52 this object is built with the
-   1.8 compiler (movz/movn), unlike vshmain_f before it (1.5.1, branches). */
+/* Memory stick audio key set-up, the allocators and the version reader. Its strings are pooled apart
+   from those of vshmain_f before it. */
 
 #if FW_VERSION < 201
 s32 vsh_3E00F3B4(void) {

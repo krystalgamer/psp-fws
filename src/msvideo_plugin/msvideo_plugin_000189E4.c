@@ -1995,17 +1995,26 @@ public:
     MsvMovieWidget *widget;
     u8 pad08[0x28];
     vec4 size;
+#if FW_VERSION >= 103
+    paf::PhSPrim prims[7]; /* 0: movie, 1-4: borders, 5: last picture, 6: black screen */
+    u32 width;
+    u32 height;
+    s32 unk588;
+    Rc2888_E7B0 *frame;
+    s32 unk590;
+    paf::SurfaceRCPtr<paf::Surface> back;
+    bool backValid;
+    bool backStale;
+#else
     paf::PhSPrim prims[6]; /* 0: movie, 1-4: borders, 5: last picture */
     u32 width;
     u32 height;
     s32 unk4C8;
     Rc2888_E7B0 *frame;
-#if FW_VERSION >= 103
-    u8 pad4D0_103[0xC4];
-#endif
     paf::SurfaceRCPtr<paf::Surface> back;
     bool backValid;
     bool backStale;
+#endif
     inline void DrawSprite(s32 n) {
         paf::PhWidget *w = widget;
         vec4 col = w->color;
@@ -2013,6 +2022,11 @@ public:
         prims[n].Sprite(w, 480, 272, col);
     }
     void Method_1B858();
+#if FW_VERSION >= 103
+    void DrawPicture(MsvPictureSlot *slot);
+    void DrawCopy();
+    void DrawBlack();
+#endif
     void Method_1C260();
     void Method_1C384();
 };
@@ -2197,18 +2211,7 @@ extern "C" s32 func_0001B7A4(MsvMovieRenderer *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001B7A4);
-#endif
-
 #if FW_VERSION < 201
-void func_0001B834(VideoStateObj *arg0, VideoQuad4 *arg1) {
-    arg0->unk30 = arg1->w[0];
-    arg0->unk34 = arg1->w[1];
-    arg0->unk38 = arg1->w[2];
-    arg0->unk3C = arg1->w[3];
-}
-
 struct SceMpegBaseCscParam {
     s32 bufferHeight16;
     s32 bufferWidth16;
@@ -2223,6 +2226,45 @@ struct SceMpegBaseCscParam {
     s32 height;
     s32 width;
 };
+#if FW_VERSION >= 103
+/* a copy of the picture on screen: its parameters and the planes of both halves */
+extern "C" {
+extern SceMpegBaseCscParam D_0005DAA0;
+extern u8 D_0005DAD0[0xA500]; /* y */
+extern u8 D_00067FD0[0x2940]; /* cr */
+extern u8 D_0006A910[0x2940]; /* cb */
+extern u8 D_0006D250[0xA500]; /* y2 */
+extern u8 D_00077750[0x2940]; /* cr2 */
+extern u8 D_0007A090[0x2940]; /* cb2 */
+}
+extern "C" s32 sceMpegBaseYCrCbCopyVme(SceMpegBaseCscParam *dst, SceMpegBaseCscParam *src, s32 mode);
+#endif
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_0001B7A4(MsvMovieRenderer *arg0) {
+    arg0->prims[5].SetStyle(0x12, vec4(480.0f, 272.0f, 0.0f, 1.0f));
+    arg0->prims[5].SetStyle(0x10, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    D_0005DAA0.y = D_0005DAD0;
+    D_0005DAA0.cr = D_00067FD0;
+    D_0005DAA0.cb = D_0006A910;
+    D_0005DAA0.y2 = D_0006D250;
+    D_0005DAA0.cr2 = D_00077750;
+    D_0005DAA0.cb2 = D_0007A090;
+    D_0005DAA0.unk08 = 0;
+    D_0005DAA0.unk0C = 1;
+    return 1;
+}
+#endif
+
+#if FW_VERSION < 201
+void func_0001B834(VideoStateObj *arg0, VideoQuad4 *arg1) {
+    arg0->unk30 = arg1->w[0];
+    arg0->unk34 = arg1->w[1];
+    arg0->unk38 = arg1->w[2];
+    arg0->unk3C = arg1->w[3];
+}
+
 extern "C" {
 s32 sceMpegBaseCscVme(void *, void *, s32, SceMpegBaseCscParam *);
 s32 sceKernelGetThreadCurrentPriority(void);
@@ -2447,19 +2489,83 @@ s32 func_0001C340(s32 a0, s32 *a1, s32 a2) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001B858);
+/* draw the current picture; without one, a black screen */
+void MsvMovieRenderer::Method_1B858() {
+    if (widget == NULL) {
+        return;
+    }
+    if (widget->vIsInherit((const char *) D_000495C8) != 0) {
+        MsvMovieWidget *scr = widget;
+        paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+        scr->DoCallBack(0x80002, &ev);
+        MsvPictureSlot *slot = &scr->slot;
+        if (slot == NULL || slot->state == 2) {
+            DrawBlack();
+        } else {
+            DrawPicture(slot);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001E094);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001E618);
+/* draw the copied picture in four strips */
+void MsvMovieRenderer::DrawCopy() {
+    Method_1C384();
+    func_0000E7B0((s32) &prims[0].tex, frame);
+    u8 *dst = (u8 *) ((paf::Surface *) prims[0].tex)->Lock();
+    s32 r = sceMpegBaseCscVme(dst, dst + ((height >> 1) << 11), 0x200, &D_0005DAA0);
+    if (r != 0) {
+        sce_paf_private_printf((M2C_UNK *) D_00063F88, r);
+    }
+    ((paf::Surface *) prims[0].tex)->Unlock();
+    vec4 pos(prims[0].pos);
+    vec4 quarter(size.x * 0.25f, size.y, size.z, 1.0f);
+    prims[0].SetStyle(0x12, quarter);
+    s32 strip = width >> 2;
+    pos.x = -prims[0].size.x * 0.5f * 3.0f;
+    s32 u = 0;
+    for (s32 i = 0; i < 4; i++) {
+        prims[0].SetStyle(0x10, pos);
+        SET_PRIM_UV(prims[0], (float) u, 0.0f, (float) strip, (float) (s32) height);
+        DrawSprite(0);
+        pos.x += prims[0].size.x;
+        u += strip;
+    }
+    func_0001C3F4(0);
+}
 #endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001D570);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001DAF0);
+/* draw the copied picture in four strips */
+void MsvMovieRenderer::DrawCopy() {
+    func_0000E7B0((s32) &prims[0].tex, frame);
+    u8 *dst = (u8 *) ((paf::Surface *) prims[0].tex)->Lock();
+    s32 r = sceMpegBaseCscVme(dst, dst + ((height >> 1) << 11), 0x200, &D_0005DAA0);
+    if (r != 0) {
+        sce_paf_private_printf((M2C_UNK *) D_00063F88, r);
+    }
+    ((paf::Surface *) prims[0].tex)->Unlock();
+    vec4 pos(prims[0].pos);
+    vec4 quarter(size.x * 0.25f, size.y, size.z, 1.0f);
+    prims[0].SetStyle(0x12, quarter);
+    s32 strip = width >> 2;
+    pos.x = -prims[0].size.x * 0.5f * 3.0f;
+    s32 u = 0;
+    for (s32 i = 0; i < 4; i++) {
+        prims[0].SetStyle(0x10, pos);
+        SET_PRIM_UV(prims[0], (float) u, 0.0f, (float) strip, (float) (s32) height);
+        DrawSprite(0);
+        pos.x += prims[0].size.x;
+        u += strip;
+    }
+    func_0001C3F4(0);
+    Method_1C384();
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -2489,11 +2595,9 @@ s32 func_0001C340(s32 arg0, s32 *arg1, s32 arg2) {
     return 0;
 }
 
-struct Obj1E970 { s32 unk0; paf::PhWidget *widget; u8 pad08[0x28]; vec4 color; u8 pad40[0x4C0 - 0x40]; paf::PhSPrim prim; };
-
-extern "C" void func_0001E970(Obj1E970 *o) {
-    o->prim.SetStyle(0x12, o->color);
-    o->prim.Render(o->widget, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+void MsvMovieRenderer::DrawBlack() {
+    prims[6].SetStyle(0x12, size);
+    prims[6].Render(widget, vec4(0.0f, 0.0f, 0.0f, 1.0f));
 }
 #endif
 

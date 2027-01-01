@@ -276,6 +276,9 @@ typedef struct VshMainVer150 {
     s32 unkC0; s32 unkC4; s32 unkC8; s32 unkCC;
     s32 unkD0; s32 unkD4; s32 unkD8; s32 unkDC;
     s32 unkE0; s32 unkE4;
+#if FW_VERSION == 103
+    s32 unkE8;
+#endif
 } VshMainVer150;
 
 typedef struct VshMainVer150_48 {
@@ -1185,6 +1188,21 @@ typedef char chk_VmDiscInfo[(sizeof(VmDiscInfo) == 0x130) ? 1 : -1];
 #endif
 #endif
 
+/* result of checking a PARAM.SFO */
+enum {
+    SFO_CHECK_OK,
+#if FW_VERSION >= 150
+    SFO_CHECK_NO_DISC,
+#endif
+    SFO_CHECK_ERROR,
+    SFO_CHECK_OLD_SYSTEM,
+    SFO_CHECK_NOT_BOOTABLE,
+    SFO_CHECK_PARENTAL,
+    SFO_CHECK_REGION,
+    SFO_CHECK_UPDATER_EQUAL,
+    SFO_CHECK_UPDATER_OLDER
+};
+
 /* interface 1 of the plugin view D_0001A814 */
 typedef struct VmIface1A814 {
     void *unk0;
@@ -1346,7 +1364,11 @@ typedef struct VmThemeJob {
     s32 unkC;
 } VmThemeJob;
 
+#if FW_VERSION == 100
 typedef s32 (*VmUmdInfoFunc)(s32 *a, s32 *b);
+#else
+typedef s32 (*VmUmdInfoFunc)(s32 media, s32 *usable);
+#endif
 
 /* theme mode and its variant (1-12: the month); names inferred */
 typedef enum VmThemeId {
@@ -1555,6 +1577,8 @@ public:
     ContentInfo(int type, paf::PhWidget *page, paf::PhWidget *icon);
     void SetTexture(const paf::SurfaceRCPtr<paf::Surface> &tex, int kind);
     void Hide(float time, float delay);
+    void Full(float time, float delay);
+    void Half(float time, float delay);
     ~ContentInfo();
 #endif
 };
@@ -1626,6 +1650,23 @@ typedef struct VmIface2BC4 {
 static inline paf::PhXmBar *&ColAt(paf::PhXmBar **c, s32 i) {
     return c[i];
 }
+
+/* the bar, seen through the vtable slot +0xB8 (open the focused column) */
+struct XmBarFC30 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v44(); virtual void v45();
+    virtual s32 vfuncB8(s32, s32);
+};
 
 /* the main object's unkC0 (1.00): three textures and two micon resources (ctor func_0000E30C) */
 struct VmMainC0 {
@@ -2829,7 +2870,7 @@ extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-b
 void func_0000155C(void);
 extern M2C_UNK func_0000436C;
 void func_00007E94(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_0000FC30(paf::PhWidget *, paf::PhEvent *, void *);
 #else
 extern M2C_UNK func_0000FC30;
@@ -3074,7 +3115,13 @@ s32 func_00007BE0(s32 arg0, s32 arg1);
 void func_00007CDC(s32 id);
 void func_00007E44(s32 arg0);
 void func_00007EA0(s32 id);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#ifdef __cplusplus
+extern "C" void func_00007EC4(s32 kind, s32 mode);
+#endif
+#else
 s32 func_00007EC4(s32, s32);
+#endif
 s32 func_00007F34(s32 kind);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00008224(s32 id, s32 arg);
@@ -3465,7 +3512,9 @@ s32 func_00014EBC(void);
 #else
 void func_00014EBC(s32 arg0);
 #endif
+#if FW_VERSION < 150 || FW_VERSION >= 201
 s32 func_00014EF0(s32 a, s32 kind);
+#endif
 s32 func_00014F74(s32 count, s32 status, void *arg);
 #if FW_VERSION < 201
 void func_0001505C(s32 arg0);
@@ -3894,6 +3943,8 @@ void sceVshCommonGui_4016357A(void *p, f32 a, f32 b);
 void sceVshCommonGui_57F57F40(VmMainContent *c);
 #endif
 void sceVshCommonGui_61A1FA3A(void *p, f32 a, f32 b);
+void sceVshCommonGui_F4FD56D2(void *p, f32 a, f32 b);
+void sceVshCommonGui_16DA723A(void *p, f32 a, f32 b);
 s32 sceVshCommonGui_68778E5A(void);
 s32 sceVshCommonGui_7B52F0E6(paf::View *view, const char *page, const char *plane, s32 flags, const char *list, s32 e);
 s32 sceVshCommonUtil_0F553311(VmSfo *sfo);
@@ -3904,7 +3955,11 @@ s32 sceVshCommonUtil_5A3449D5(void *out);
 M2C_UNK sceVshCommonUtil_7A17D5B8(...);
 void sceVshCommonUtil_9E7D761E(VmSfo *sfo, const char *path);
 void *sceVshCommonUtil_B55DCA45(void);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceVshCommonUtil_C403411C(s32 language, s32 brightness);
+#else
 s32 sceVshCommonUtil_C403411C(void);
+#endif
 M2C_UNK sce_paf_private_acosf(...);
 M2C_UNK sce_paf_private_bsearch(...);
 M2C_UNK sce_paf_private_cosf(...);

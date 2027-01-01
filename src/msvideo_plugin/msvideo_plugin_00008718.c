@@ -30,7 +30,7 @@ struct S460C {
 #if FW_VERSION == 100
 s32 func_000056C0(s32 a);
 
-s32 func_000056F8(s32 a);
+void func_000056F8(s32 a);
 #endif
 
 #if FW_VERSION < 201
@@ -132,6 +132,61 @@ struct Obj5D00 {
 };
 struct PageItemEFE4;
 extern "C" s32 func_0000EF10(struct PageItemEFE4 *);
+
+inline void PageItemEFE4::Refocus() {
+    if (m18 && func_0000EF10(this) == 0) {
+        v10();
+        v6();
+    }
+}
+
+extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *);
+
+inline void PageItemEFE4::Close() {
+    if (unk10 && v9() != 0) {
+        v3();
+        PageItemEFE4 *next = 0;
+        if (m18 && func_0000EF10(this) == 0) {
+            next = func_0000EFE4(this);
+        }
+        unk10 = 0;
+        unk14 = 0;
+        if (next != 0 && func_0000EF10(next) == 0) {
+            next->v10();
+            next->v6();
+        }
+    }
+}
+
+inline void PageItemEFE4::Hide() {
+    if (unk10) {
+        v5();
+        if (m18 && func_0000EF10(this) == 0) {
+            PageItemEFE4 *next = func_0000EFE4(this);
+            if (next != 0 && func_0000EF10(next) == 0) {
+                next->v10();
+                next->v6();
+            }
+        }
+    }
+}
+
+inline void PageItemEFE4::Reopen() {
+    if (unk10) {
+        v4();
+        Refocus();
+    }
+}
+
+inline void PageItemEFE4::Show() {
+    if (!unk10) {
+        v2();
+        unk10 = true;
+        v8();
+    }
+    Refocus();
+}
+
 extern "C" void func_0000D7B8(VideoStateObj *, float);
 extern "C" void func_00000C38(s32, s32, void (*)(void));
 
@@ -695,11 +750,48 @@ struct SurfPtrAD88 {
     }
 };
 
+#if FW_VERSION >= 103
+struct Player2031C {
+    u8 pad0[0x348];
+    s32 f348;
+};
+#endif
 struct SelfAD88 {
     u8 pad0[0x4];
     paf::View *view;
     u8 pad8[0xC];
     paf::PhWidget *f14;
+#if FW_VERSION >= 103
+    u8 pad18[8];
+    s32 f20;
+    s32 f24;
+    paf::PhXmList *f28;
+    u8 pad2C[8];
+    u8 f34;
+    u8 pad35[0x24];
+    u8 f59;
+    u8 pad5A;
+    u8 f5B;
+    u8 f5C;
+    u8 pad5D[0x103];
+#if FW_VERSION >= 150
+    SurfPtrAD88 tex[16];
+    u8 pad1A0[8];
+    s32 f1A8;
+#else
+    SurfPtrAD88 tex[15];
+    u8 pad19C[8];
+    s32 f1A4;
+#endif
+    Player2031C *f1AC;
+#if FW_VERSION >= 150
+    u8 pad1B0[2];
+    bool f1B2;
+    u8 pad1B3[6];
+    u8 f1B9;
+    void Method_A8AC();
+#endif
+#else
     u8 pad18[0xC];
     s32 f24;
     paf::PhXmList *f28;
@@ -707,6 +799,7 @@ struct SelfAD88 {
     u8 f5B;
     u8 pad5C[0x100];
     SurfPtrAD88 tex[15];
+#endif
     void Method_AD88();
 };
 
@@ -767,15 +860,98 @@ void SelfAD88::Method_AD88() {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_0006258C);
+extern "C" {
+void func_0002031C(s32, s32, s32);
+#if FW_VERSION >= 150
+void func_0000CF30(void *, paf::PhEvent *);
+#else
+void func_0000C844(void *, paf::PhEvent *);
+#endif
+}
 
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062590);
+#if FW_VERSION >= 150
+void SelfAD88::Method_AD88() {
+    this->tex[0] = this->view->GetTexture("tex_unknown");
+    this->tex[1] = this->view->GetTexture("tex_unknown_shadow");
+    this->tex[2] = this->view->GetTexture("tex_unknown_focus");
+    this->tex[3] = this->view->GetTexture("tex_broken");
+    this->tex[4] = this->view->GetTexture("tex_broken_shadow");
+    this->tex[5] = this->view->GetTexture("tex_broken_focus");
+    this->tex[6] = this->view->GetTexture("tex_playing");
+    this->tex[7] = this->view->GetTexture("tex_playing_shadow");
+    this->tex[8] = this->view->GetTexture("tex_focus");
+    this->tex[9] = this->view->GetTexture("tex_shadow");
+    this->tex[10] = this->view->GetTexture("tex_loading");
+    this->tex[11] = this->view->GetTexture("tex_loading_shadow");
+    this->tex[12] = this->view->GetTexture("tex_loading_focus");
+    this->tex[13] = this->view->GetTexture("tex_focus_line");
+    this->tex[14] = this->view->GetTexture("tex_focus_line_shadow");
+    this->tex[15] = this->view->GetTexture("tex_default_thumb");
 
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062594);
+    if (this->f14 != NULL) {
+        this->f28 = WIDGET_CAST_AD88(this->f14->FindChild("msvideo_list", 0));
+        if (this->f28 != NULL) {
+            this->f28->SetItemType(6, 0xFFFF);
+            this->f28->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000BFB4, NULL);
+            vec4 pos(-47.0f, 21.0f, 0.0f, 1.0f);
+            vec4 col(-1.0f, -1.0f, -1.0f, -1.0f);
+            scePaf_98A6C193(this->f28, this->tex[6], this->tex[7], pos, col, 0x3C, 0x1E);
+        }
+        this->f14->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000CF30, NULL);
+        Player2031C *p = (Player2031C *) ::operator new(0x350);
+        func_0002031C((s32) p, (s32) this->f14, 0);
+        this->f1AC = p;
+        if (p != 0) {
+            p->f348 = this->f20;
+        }
+    }
+    Method_A8AC();
+}
+#else
+void SelfAD88::Method_AD88() {
+    this->tex[0] = this->view->GetTexture("tex_unknown");
+    this->tex[1] = this->view->GetTexture("tex_unknown_shadow");
+    this->tex[2] = this->view->GetTexture("tex_unknown_focus");
+    this->tex[3] = this->view->GetTexture("tex_broken");
+    this->tex[4] = this->view->GetTexture("tex_broken_shadow");
+    this->tex[5] = this->view->GetTexture("tex_broken_focus");
+    this->tex[6] = this->view->GetTexture("tex_playing");
+    this->tex[7] = this->view->GetTexture("tex_playing_shadow");
+    this->tex[8] = this->view->GetTexture("tex_focus");
+    this->tex[9] = this->view->GetTexture("tex_shadow");
+    this->tex[10] = this->view->GetTexture("tex_loading");
+    this->tex[11] = this->view->GetTexture("tex_loading_shadow");
+    this->tex[12] = this->view->GetTexture("tex_focus_line");
+    this->tex[13] = this->view->GetTexture("tex_focus_line_shadow");
+    this->tex[14] = this->view->GetTexture("tex_default_thumb");
 
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062598);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000AD88);
+    this->f5C = 0;
+    if (this->f14 != NULL) {
+        this->f28 = WIDGET_CAST_AD88(this->f14->FindChild("msvideo_list", 0));
+        if (this->f28 != NULL) {
+            this->f28->SetItemType(6, 0xFFFF);
+            this->f28->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000BFB4, NULL);
+            vec4 pos(-47.0f, 21.0f, 0.0f, 1.0f);
+            vec4 col(-1.0f, -1.0f, -1.0f, -1.0f);
+            scePaf_98A6C193(this->f28, this->tex[6], this->tex[7], pos, col, 0x3C, 0x1E);
+        }
+        this->f14->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000C844, NULL);
+        Player2031C *p = (Player2031C *) ::operator new(0x350);
+        func_0002031C((s32) p, (s32) this->f14, 0);
+        this->f1AC = p;
+        if (p != 0) {
+            p->f348 = this->f20;
+        }
+    }
+    s32 list = (s32) ::operator new(0x20);
+    func_0001D9C0(list, this->view);
+    this->f1A4 = -1;
+    this->f24 = list;
+    this->f5B = 0;
+    this->f59 = 0;
+    this->f34 = 0;
+}
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -820,21 +996,21 @@ extern "C" s32 D_0004D450;
 extern "C" s32 D_0004D454;
 
 /* starts over with an empty title list */
-extern "C" void func_0000A8AC(struct Unk_D_000663E8 *o) {
-    if (o->unk24 != 0) {
-        delete (List1D9C0 *) o->unk24;
-        o->unk24 = 0;
+void SelfAD88::Method_A8AC() {
+    if (f24 != 0) {
+        delete (List1D9C0 *) f24;
+        f24 = 0;
     }
     func_00015A80();
-    List1D9C0 *list = new List1D9C0(o->unk4);
-    o->unk1A8 = -1;
-    o->unk24 = (s32) list;
-    o->unk1B9 = 0;
-    o->unk5C = 0;
-    o->flag34 = 0;
-    o->m5B = 0;
-    o->m59 = 0;
-    o->unk1B2 = false;
+    List1D9C0 *list = new List1D9C0((s32) view);
+    f1A8 = -1;
+    f24 = (s32) list;
+    f1B9 = 0;
+    f5C = 0;
+    f34 = 0;
+    f5B = 0;
+    f59 = 0;
+    f1B2 = false;
     D_0004D454 = 0;
     D_0004D450 = 0;
 }
@@ -931,7 +1107,41 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062330);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000A7E0);
+extern "C" void func_0000BD10(struct ObjBD10 *, f32);
+struct Page0A7E0 : public PageItemEFE4 {
+    s32 unk20;
+    s32 f24;
+    paf::PhXmList *list28;
+    u8 pad2C[4];
+    s32 f30;
+    u8 f34;
+    u8 pad35[0x26];
+    bool f5B;
+    u8 pad5C[0x151];
+    u8 f1AD;
+    bool IsOpen() const { return unk10; }
+};
+extern "C" void func_0000A7E0(Page0A7E0 *o) {
+    if (!o->IsOpen()) {
+        o->Show();
+        if (o->f24 != 0) {
+            func_00018A14((VideoStateObj *)o->f24, (s32)o);
+            func_00018AAC(o->f24);
+        }
+    }
+    if (!o->f5B) {
+        if (o->list28 != 0) {
+            if (o->f34) {
+                o->list28->Redraw(o->f30);
+            } else if (o->f1AD) {
+                s32 cur = o->list28->GetFocus();
+                o->list28->Redraw(cur < 0 ? 0 : cur);
+            }
+            o->f1AD = 0;
+        }
+        func_0000BD10((ObjBD10 *)o, 200.0f);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1796,7 +2006,43 @@ extern "C" void func_0000BD88(s32 arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000B848);
+extern "C" {
+VStr6080 func_0001E474(void *, s32);
+s32 func_00002B08(void *, char *, s32);
+s32 func_00005730(s32, s32);
+bool func_00018EF0(void *, s32, void *);
+void func_0000D28C(void *, paf::PhEvent *, s32, s32);
+}
+void func_0000D69C(struct Unk_D_000663E8 *);
+/* ends the wait before a title is played: starts the title that was selected */
+extern "C" void func_0000BDC0(Unk_D_000663E8 *o, s32 mode) {
+    if (mode != 2) {
+        if (o->unk24 != 0 && o->unk20 != 0) {
+            if (o->unk30 >= 0) {
+                func_00003EFC((struct S_3EFC *) o->unk20);
+            }
+            Info5A70 info;
+            func_00018EF0((void *) o->unk24, o->selected, &info);
+            s32 start = info.unk1C;
+            VStr6080 path = func_0001E474((void *) o->unk24, o->selected);
+            mode = func_00005730(o->unk20, (s32) path.s.buf) != 0;
+            if (func_00002B08((void *) o->unk20, path.s.buf, start) == 0) {
+                paf::Framework::Instance()->f8C = o->m5A;
+                func_0000D938(o, 2);
+                func_00002DE0((struct C2D *) o->unk20, 1);
+                func_0000D69C(o);
+                return;
+            }
+            o->unk30 = o->selected;
+        }
+    }
+    if (o->flag34 != 0) {
+        o->flag34 = 0;
+    }
+    if (o->unk14 != 0) {
+        ((paf::PhWidget *) o->unk14)->SetTimeout(0x300000C, 20.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000D28C, (void *) mode);
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1836,7 +2082,48 @@ struct ObjAC7C {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000BDC0);
+extern "C" {
+VStr6080 func_0001E474(void *, s32);
+void func_00002CB0(void *, char *, s32);
+s32 func_00005730(s32, s32);
+bool func_00018EF0(void *, s32, void *);
+void func_0000D604(void *, paf::PhEvent *);
+void func_0001B700(struct Obj1B700 *, s32);
+void func_0000D28C(void *, paf::PhEvent *, s32, s32);
+}
+/* ends the wait before a title is played: starts the title that was selected */
+extern "C" void func_0000BDC0(Unk_D_000663E8 *o, s32 mode) {
+    if (mode != 2 && mode != 3) {
+        if (o->unk24 != 0 && o->unk20 != 0) {
+            if (o->unk30 >= 0) {
+                func_00003EFC((struct S_3EFC *) o->unk20);
+            }
+            Info5A70 info;
+            func_00018EF0((void *) o->unk24, o->selected, &info);
+            s32 start = info.unk1C;
+            VStr6080 path = func_0001E474((void *) o->unk24, o->selected);
+            mode = func_00005730(o->unk20, (s32) path.s.buf) != 0;
+            if (((s32 (*)(void *, char *, s32)) func_00002CB0)((void *) o->unk20, path.s.buf, start) == 0) {
+                paf::Framework::Instance()->f8C = o->m5A;
+                func_00002DE0((struct C2D *) o->unk20);
+                if (o->unk14 != 0) {
+                    func_0000D658(o);
+                    ((paf::PhWidget *) o->unk14)->SetTimeout(0x300000E, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000D604, 0);
+                }
+                o->unk1B9 = 0;
+                return;
+            }
+            o->unk30 = o->selected;
+            func_0001B700((struct Obj1B700 *) o->unk24, o->selected);
+        }
+    }
+    if (o->flag34 != 0) {
+        o->flag34 = 0;
+    }
+    if (o->unk14 != 0) {
+        ((paf::PhWidget *) o->unk14)->SetTimeout(0x300000C, 20.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000D28C, (void *) mode);
+    }
+}
 #endif
 
 #if FW_VERSION == 150
@@ -1890,7 +2177,59 @@ extern "C" void func_0000C10C(void *arg0, void (*cb)(void)) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000C180);
+extern "C" {
+void func_0000BB58(void);
+void func_0000D5A4(void *, paf::PhEvent *, s32, s32);
+s32 func_00005248(s32);
+void func_0000BB50(ObjBB50 *, u8);
+struct Obj0D3AC; void func_0000D3AC(Obj0D3AC *, u8);
+void func_00002188(s32);
+void func_0000E98C(void);
+}
+/* leaves the player page: back to the list (or, with `flag`, only for the moment) */
+extern "C" void func_0000C180(Unk_D_000663E8 *o, u8 flag) {
+    if (o->sub50 != 0) {
+        if (flag) {
+            func_0000A9AC(o, (s32) func_0000BB58, 0);
+            func_0000D3AC((Obj0D3AC *) o->sub50, 1);
+        } else {
+            func_0000A9AC(o, 0, 0);
+            o->sub50->Close();
+            o->sub50->Hide();
+        }
+    }
+    if (o->sub54 != 0) {
+        func_0001CE70((s32) o->sub54);
+        o->sub54->Close();
+    }
+    if (o->shadowStyle >= 0) {
+        paf::PhAppear::ShadowRender()->SetStyle(6, o->shadowStyle);
+        o->shadowStyle = -1;
+    }
+    bool keep = flag || (o->unk1A8 == 1 && !o->m5B);
+    func_00001DA8(!o->flag34 && !o->unk1B9, flag ? 2 : 1, keep);
+    if (o->unk20 != 0) {
+        func_00005248(o->unk20);
+        if (flag) {
+            func_0000331C((MsvPlayerCtrl *) o->unk20);
+        }
+    }
+    o->m59 = 0;
+    paf::Framework::Instance()->f8C = o->m5A;
+    if (o->m5B) {
+        o->flag34 = flag;
+        func_00015A80();
+        func_0000E98C();
+        func_00002188(2);
+    } else if (flag || o->unk1A8 == 1) {
+        func_0000BB50((ObjBB50 *) o, flag);
+    } else if (o->unk14 != 0) {
+        func_0000D658(o);
+        ((paf::PhWidget *) o->unk14)->SetTimeout(0x300000E, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000D5A4, 0);
+    } else {
+        func_0000BB50((ObjBB50 *) o, 0);
+    }
+}
 #endif
 
 #if FW_VERSION == 150
@@ -1994,8 +2333,10 @@ void func_0000A820(s32 arg0) {
 
 #if FW_VERSION < 201
 extern "C" s32 func_000192F4(void *, s32);
+#if FW_VERSION == 100
 extern "C" void func_0001E474(void *, void *, s32);
 extern "C" void func_00002CB0(void *, char *, s32);
+#endif
 struct Obj0D3AC;
 extern "C" void func_0000D3AC(Obj0D3AC *, u8);
 extern "C" void func_00002908(void *);
@@ -2189,9 +2530,85 @@ void ObjAC7C::CloseDialogs() {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000BB4C);
+extern "C" {
+void func_0000B5E8(void);
+void func_0000D5A4(void *, paf::PhEvent *, s32, s32);
+s32 func_00005118(s32);
+void func_0000BB50(ObjBB50 *, u8);
+struct Obj0D3AC; void func_0000D3AC(Obj0D3AC *, u8);
+void func_00002188(s32);
+void func_0000E98C(void);
+}
+/* leaves the player page: back to the list (or, with `flag`, only for the moment) */
+extern "C" void func_0000BB4C(Unk_D_000663E8 *o, u8 flag) {
+    if (o->sub50 != 0) {
+        if (flag) {
+            func_0000A670((DispOwnerfunc_0000A670 *) o, (s32) func_0000B5E8);
+            func_0000D3AC((Obj0D3AC *) o->sub50, 1);
+        } else {
+            func_0000A670((DispOwnerfunc_0000A670 *) o, 0);
+            o->sub50->Close();
+            o->sub50->Hide();
+        }
+    }
+    if (o->sub54 != 0) {
+        func_0001CE70((s32) o->sub54);
+        o->sub54->Close();
+    }
+    if (o->shadowStyle >= 0) {
+        paf::PhAppear::ShadowRender()->SetStyle(6, o->shadowStyle);
+        o->shadowStyle = -1;
+    }
+    bool keep = (o->unk1A8 == 1 && !o->m5B) || flag;
+    func_00001DA8(o->flag34 ^ 1, flag ? 2 : 1, keep);
+    if (o->unk20 != 0) {
+        func_00005118(o->unk20);
+        if (flag) {
+            func_0000331C((MsvPlayerCtrl *) o->unk20);
+        }
+    }
+    o->m59 = 0;
+    paf::Framework::Instance()->f8C = o->m5A;
+    if (o->unk1A8 == 1 || !o->m5B) {
+        func_0000BB50((ObjBB50 *) o, flag);
+    } else {
+        func_0000E98C();
+        func_00002188(2);
+    }
+}
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000BE98);
+/* takes the title under the cursor off the list; 1 = it was the one being played */
+extern "C" s32 func_000092BC(void);
+struct Obj18D88 { void Method_18D88(s32 idx); };
+extern "C" s32 func_0000BE98(Unk_D_000663E8 *o) {
+    s32 ret = 0;
+    if (o->list28 != 0) {
+        s32 idx = ((paf::PhXmList *)o->list28)->GetFocus();
+        if (idx >= 0) {
+            if (o->unk30 >= 0) {
+                if (idx == o->unk30) {
+                    ((paf::PhXmList *)o->list28)->AnimIconStop(idx);
+                    ret = 1;
+                    o->unk30 = -1;
+                } else if (idx < o->unk30) {
+                    ((paf::PhXmList *)o->list28)->AnimIconStop(o->unk30);
+                    o->unk30--;
+                    ((paf::PhXmList *)o->list28)->AnimIconPlay(o->unk30, 0.5f);
+                }
+            }
+            ((paf::PhXmList *)o->list28)->DeleteItem_timer(idx);
+            if (o->unk24 != 0) {
+                ((Obj18D88 *) o->unk24)->Method_18D88(idx);
+            }
+            func_000092BC();
+            if (o->m58 == 0) {
+                ((paf::PhXmList *)o->list28)->Redraw(idx);
+                ((paf::PhXmList *)o->list28)->FocusIn(0.0f);
+            }
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -2241,7 +2658,7 @@ void ObjAE30::Method_AE30(u8 flag) {
         } else {
             this->m50->Close();
         }
-        func_0000D344((struct Unk_D_000663E8 *) this->m50, 0);
+        func_0000D344((struct PageD344 *) this->m50, 0);
     }
     if (this->m54 != 0) {
         func_0001CE70((s32)this->m54);
@@ -2851,7 +3268,7 @@ extern "C" void func_0000CFD4(void) {
 }
 
 extern "C" void func_0000BBA0(void);
-extern "C" void func_0000C180(Unk_D_000663E8 *, s32);
+extern "C" void func_0000C180(Unk_D_000663E8 *, u8);
 
 extern "C" void func_0000D008(Unk_D_000663E8 *o) {
     if (o->unk10 == 0) {
@@ -2933,7 +3350,7 @@ extern "C" void func_0000D1E4(void *arg0, paf::PhEvent *ev, s32 arg2, s32 arg3) 
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" void func_0000D2D0(Unk_D_000663E8 *, s32);
+extern "C" void func_0000D2D0(Unk_D_000663E8 *, u32);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2943,7 +3360,63 @@ extern "C" void func_0000D28C(void *arg0, paf::PhEvent *ev, s32 arg2, s32 arg3) 
     }
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000D2D0);
+extern "C" {
+void func_00001ED0(u8 show);
+void func_0000BAAC(s32 mode);
+void func_00003798(MsvPlayerCtrl *);
+void func_00003948(MsvPlayerCtrl *obj);
+s32 func_0000EF10(struct PageItemEFE4 *);
+void func_00002D1C(struct Player02D1C *o);
+void func_0000D69C(struct Unk_D_000663E8 *);
+struct Obj0D3AC; void func_0000D3AC(Obj0D3AC *, u8);
+}
+extern "C" void func_0000D2D0(Unk_D_000663E8 *o, u32 cmd) {
+    o->unk1B9 = 0;
+    func_0000D69C(o);
+    func_00001ED0(1);
+    func_0000BC20(0.0f, (MsvPageCtl *) o);
+    if (o->sub50 != 0) {
+        o->sub50->Show();
+        o->sub50->Reopen();
+        func_0000D3AC((Obj0D3AC *) o->sub50, 0);
+    }
+    if (o->sub54 != 0) {
+        o->sub54->Show();
+    }
+    if (o->unk20 != 0) {
+        func_00003310((MsvPlayerCtrl *) o->unk20);
+        sceKernelDelayThread(150000);
+        func_000056F8(o->unk20);
+        if (o->shadowStyle < 0) {
+            paf::PhAppear::ShadowRender()->GetStyle(6, o->shadowStyle);
+        }
+        paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+        func_0000A9AC(o, (s32) func_0000BAAC, 0);
+        switch (cmd) {
+        case 0:
+        case 1:
+        default:
+            if (o->flag34) {
+                func_0000399C((struct S3194 *) o->unk20);
+            } else {
+                func_00002D1C((struct Player02D1C *) o->unk20);
+                if (cmd == 1) {
+                    func_00003948((MsvPlayerCtrl *) o->unk20);
+                } else {
+                    func_00003798((MsvPlayerCtrl *) o->unk20);
+                }
+            }
+            break;
+        case 3:
+            func_0000399C((struct S3194 *) o->unk20);
+            break;
+        case 2:
+            func_00003E9C((VideoStateObj *) o->unk20);
+            break;
+        }
+        o->m59 = 1;
+    }
+}
 
 extern "C" void func_0000BB50(ObjBB50 *, u8);
 
@@ -3096,7 +3569,62 @@ extern "C" void func_0000D28C(void *arg0, paf::PhEvent *ev, s32 arg2, s32 arg3) 
     }
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000CB44);
+extern "C" {
+void func_00001ED0(u8 show);
+void func_0000B53C(s32 mode);
+struct Obj02954;
+void func_00002CF8(struct Obj02954 *);
+void func_00002954(struct Obj02954 *);
+void func_00003798(MsvPlayerCtrl *);
+void func_00003948(MsvPlayerCtrl *obj);
+s32 func_0000EF10(struct PageItemEFE4 *);
+void func_00002D1C(struct Player02D1C *o);
+void func_0000D69C(struct Unk_D_000663E8 *);
+struct Obj0D3AC; void func_0000D3AC(Obj0D3AC *, u8);
+}
+extern "C" void func_0000CB44(Unk_D_000663E8 *o, u32 cmd) {
+    func_0000D69C(o);
+    func_00001ED0(1);
+    func_0000BC20(0.0f, (MsvPageCtl *) o);
+    if (o->sub50 != 0) {
+        o->sub50->Show();
+        o->sub50->Reopen();
+        func_0000D3AC((Obj0D3AC *) o->sub50, 0);
+    }
+    if (o->sub54 != 0) {
+        o->sub54->Show();
+    }
+    if (o->unk20 != 0) {
+        func_00003310((MsvPlayerCtrl *) o->unk20);
+        sceKernelDelayThread(150000);
+        func_000056F8(o->unk20);
+        if (o->shadowStyle < 0) {
+            paf::PhAppear::ShadowRender()->GetStyle(6, o->shadowStyle);
+        }
+        paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+        func_0000A670((DispOwnerfunc_0000A670 *) o, (s32) func_0000B53C);
+        switch (cmd) {
+        case 0:
+        case 1:
+        default:
+            if (o->flag34) {
+                func_000038B0((struct S3194 *) o->unk20);
+            } else {
+                if (cmd == 1) {
+                    func_00002CF8((Obj02954 *) o->unk20);
+                } else {
+                    func_00002954((Obj02954 *) o->unk20);
+                }
+                func_00003948((MsvPlayerCtrl *) o->unk20);
+            }
+            break;
+        case 2:
+            func_00003E9C((VideoStateObj *) o->unk20);
+            break;
+        }
+        o->m59 = 1;
+    }
+}
 
 extern "C" void func_0000CE04(void *arg0) {
     if (!((Unk_D_000663E8 *)arg0)->locked1B0) {

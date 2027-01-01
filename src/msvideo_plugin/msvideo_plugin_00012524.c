@@ -38,11 +38,55 @@ s32 func_0001254C(s32 arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00012524", func_00013C78);
+/* shuttle: whether `dir` has been held long enough to count as another step */
+extern "C" s32 func_0001452C(Obj134E8 *o, s32 dir) {
+    u32 limit = 22;
+
+    if (o->mode == 3 && dir == 3) {
+        limit = 3;
+    } else if (o->mode == -3 && dir == -3) {
+        limit = 3;
+    } else if (o->mode == -3) {
+        limit = 25;
+    }
+    if (o->bA28 == 1) {
+        if ((u32) o->wA2C < limit) {
+            return 0;
+        }
+        o->bA28 = 1;
+        o->wA2C = 0;
+        return 1;
+    }
+    o->bA28 = 1;
+    o->wA2C = 0;
+    return 1;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00012524", func_0001452C);
+/* shuttle: whether `dir` has been held long enough to count as another step */
+extern "C" s32 func_0001452C(Obj134E8 *o, s32 dir) {
+    u32 limit = 22;
+
+    if (o->mode == 3 && dir == 3) {
+        limit = 3;
+    } else if (o->mode == -3 && dir == -3) {
+        limit = 3;
+    } else if (o->mode == -3) {
+        limit = 25;
+    }
+    if (o->bA28 == 1) {
+        if ((u32) o->wA2C < limit) {
+            return 0;
+        }
+        o->bA28 = 1;
+        o->wA2C = 0;
+        return 1;
+    }
+    o->bA28 = 1;
+    o->wA2C = 0;
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 201
