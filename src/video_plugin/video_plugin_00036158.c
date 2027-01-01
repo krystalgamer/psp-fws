@@ -516,7 +516,6 @@ s32 Class_00044F70::Method_36454(s32 count) {
 #endif
 
 #if FW_VERSION == 103
-
 s32 Class_00044F70::Method_36454(s32 count) {
     m44.Lock();
     if (m64 == 3 || m64 == 0) {
@@ -610,7 +609,26 @@ s32 func_0003664C(Class_00044F70 *a) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_0003A244);
+s32 Class_00044F70::Flush() {
+    m44.Lock();
+    m64 = 2;
+    m6C = -1;
+    m60 = 0;
+    AvOutBlock *block = m80;
+    while (block != NULL) {
+        AvOutBlock *cur = block;
+        block = block->next;
+        m40->Post_00035A34((s32)cur);
+    }
+    m80 = NULL;
+    m84 = &m80;
+    if (m7C != NULL) {
+        m40->Post_00035A34((s32)m7C);
+        m7C = NULL;
+    }
+    m44.Unlock();
+    return 0;
+}
 
 struct Obj3A2E4 {
     u8 pad0[0x63];

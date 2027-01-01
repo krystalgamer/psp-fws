@@ -1627,6 +1627,9 @@ public:
 #if FW_VERSION >= 103
     void AddPicture(AvPicNode *pic);
 #endif
+#if FW_VERSION >= 150
+    s32 Flush();                /* name inferred */
+#endif
     void SetPictureSource(class Class_00043B00 *src);
     void SetNodeSource(class Class_00043A60 *src);
 };
@@ -1890,6 +1893,9 @@ public:
     virtual void v4(s32 type, s32 arg0, s32 arg1, s32 arg2);
     virtual void v2();
     s32 Method_36454(s32 count);
+#if FW_VERSION >= 150
+    s32 Flush();                        /* name inferred */
+#endif
     s32 Method_36790(AvOutBlock *block);
 };
 class Class_00044FE8 : public Class_00043FD0, public Class_00043FF0 {
@@ -2195,13 +2201,16 @@ public:
     virtual void v5();
     virtual void v6();
     virtual void v7();
-    virtual void v8();
+    virtual s32 v8(u32 *, s32);
     virtual void v9();
     virtual void v10();
     virtual void v11();
     virtual s32 v12(s32, s32 *);
     virtual void v13();
     virtual u32 v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
+    virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
+    virtual void v23(); virtual void v24(); virtual void v25();
 };
 
 struct Class_00043250_Evt { s32 kind; s32 b; s32 c; s32 d; s32 e; s32 f; };
@@ -4839,7 +4848,12 @@ void func_0000A36C(s32 a0, s32 a1, s32 a2, u8 released);
 #endif
 s32 func_0000A3A4(void);
 void func_0000A3B0(void);
+#ifdef FUNC_0000A3EC_DEFINED_HERE
+void func_0000A3EC(void);
+#else
+/* returns nothing, but most callers only match with an int-returning prototype; 11350 and 1A1C4 only without */
 s32 func_0000A3EC(void);
+#endif
 s32 func_0000A424(s32 arg0);
 void func_0000AD98(void);
 void func_0000AEA4(void);

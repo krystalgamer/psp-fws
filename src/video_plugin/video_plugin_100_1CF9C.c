@@ -1919,6 +1919,7 @@ struct Demux206DC {
 #if FW_VERSION >= 150
     virtual void v18_150();
 #endif
+    /* stream selection (names inferred) */
     virtual s32 SetVideo(s32);
     virtual s32 SetAudio(s32);
     virtual s32 SetSubtitle(s32);
@@ -2390,9 +2391,15 @@ struct Engine21018 {
     ClipEnd21018 next;      /* 0x7E4 */
     ClipEnd21018 current;   /* 0x818 */
     bool repeat;            /* 0x84C */
-    u8 pad84D[0x15F];
+    u8 pad84D[0x14B];
+    s32 repeatPos;          /* 0x998 */
+    u8 pad99C[0x10];
     Class_00043250_Obs *obs;
     Class_00043250_Sub *Engine() { return (Class_00043250_Sub *) engine; }
+    Class_00043B98 *Sync() { return (Class_00043B98 *) sync; }
+    Class_00044F70 *Output() { return (Class_00044F70 *) output; }
+    s32 SavePosition(ClipEnd21018 *dst);
+    void OnCommand(s32 cmd);
     /* names as in 1.00 (Class_00043250) */
     s32 Method_1F088();
     s32 Method_1F0FC(s32 mode);
@@ -2409,7 +2416,6 @@ s32 func_00039C2C(Class_00043250_Sub *);
 s32 func_00039D34(Class_00043250_Sub *);
 s32 func_00039E2C(Class_00043250_Sub *);
 s32 func_00039F2C(Class_00043250_Sub *, s32, s32);
-s32 func_00022D38(Engine21018 *, ClipEnd21018 *);
 s32 func_00038BE0(s32 *, s32);
 #if FW_VERSION >= 150
 void func_00029E1C(s32 *);
@@ -2476,7 +2482,7 @@ s32 Engine21018::StartPlayAt(s32 title, s32 pos, s32 startMode, s32 playMode, S4
         self->next.valid = false;
         break;
     case 1:
-        func_00022D38(self, &self->next);
+        self->SavePosition(&self->next);
         self->current.valid = false;
         break;
     case 2:
@@ -2485,7 +2491,7 @@ s32 Engine21018::StartPlayAt(s32 title, s32 pos, s32 startMode, s32 playMode, S4
         break;
     case 0:
     default:
-        func_00022D38(self, &self->current);
+        self->SavePosition(&self->current);
         break;
     }
     Class_00043250_Sub *sub40 = self->Engine();
@@ -2601,7 +2607,7 @@ s32 Engine21018::StartPlay(s32 title, s32 chapter, s32 startMode, s32 playMode, 
     Engine21018 *self = this;
     switch (startMode) {
     case 1:
-        func_00022D38(self, &self->next);
+        self->SavePosition(&self->next);
         self->current.valid = false;
         break;
     case 2:
@@ -2610,7 +2616,7 @@ s32 Engine21018::StartPlay(s32 title, s32 chapter, s32 startMode, s32 playMode, 
         break;
     case 0:
     default:
-        func_00022D38(self, &self->current);
+        self->SavePosition(&self->current);
         break;
     }
     Class_00043250_Sub *sub40 = self->Engine();
@@ -2938,7 +2944,7 @@ s32 Engine21018::Method_1F0FC(s32 which) {
     }
     switch (which) {
     case 1:
-        func_00022D38(o, &o->next);
+        o->SavePosition(&o->next);
         if (!o->repeat) {
             o->current.valid = false;
         }
@@ -2949,7 +2955,7 @@ s32 Engine21018::Method_1F0FC(s32 which) {
         break;
     case 0:
     default:
-        func_00022D38(o, &o->current);
+        o->SavePosition(&o->current);
         break;
     }
     ev.kind = 3;
@@ -3024,12 +3030,12 @@ s32 Engine21018::Method_1F1F8(s32 which) {
         ret = func_00039C2C(PLAY_ENGINE);
         if (PLAY_OK(ret)) {
 #if FW_VERSION >= 150
-            func_00022D38(o, &o->next);
+            o->SavePosition(&o->next);
             o->current.valid = false;
             o->mode = 0;
 #else
             o->mode = 0;
-            func_00022D38(o, &o->next);
+            o->SavePosition(&o->next);
             o->current.valid = false;
 #endif
         }
@@ -4001,12 +4007,53 @@ void func_00020758(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0002328C);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* a queued command: 1 = the end of a stop, 2 = repeat */
+void Engine21018::OnCommand(s32 cmd) {
+    Engine21018 *self = this;
+    S40 param = D_0004321C;
+    s32 title, pos;
+    s32 r;
+    switch (cmd) {
+    case 1:
+        sceKernelDelayThread(0x104AD);
+        func_0002E758((VideoStateObj *) self->evf, 1);
+        break;
+    case 2: {
+        Class_00043250_Sub *engine = self->Engine();
+        s32 repeat = engine->mE8;
+        if (repeat == 2) {
+            r = func_0003797C(engine, &title);
+            if (r == 0) {
+                s32 chapter = engine->m10C;
+                r = func_0003790C(engine, &pos);
+                if (r == 0) {
+                    ((Class_00043250 *) self)->v46();
+#if FW_VERSION >= 150
+                    func_0002E6C4(self->evf, 1, 0x11, 0);
 #endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00022A90);
+                    r = self->StartPlay(title, chapter, 0, 0, param);
+                    ((Class_00043250 *) self)->v47();
+                    if (r == 0) {
+                        if (self->obs != 0) {
+                            Class_00043250_Evt ev = { 1, title, chapter, pos, repeat, 0 };
+                            self->obs->v3(&ev);
+                        }
+                    }
+                }
+            }
+        } else if (repeat == 3) {
+            r = func_0003797C(engine, &title);
+            if (r == 0) {
+                ((Class_00043250 *) self)->v46();
+                self->StartPlayAt(title, self->repeatPos, 0, 0, param);
+                ((Class_00043250 *) self)->v47();
+            }
+        }
+        break;
+    }
+    }
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -4043,25 +4090,68 @@ void Class_00043250::Method_2087C(s32 a1, s32 a2, s32 a3) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_000234B8);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* remembers the position being played in *dst */
+s32 Engine21018::SavePosition(ClipEnd21018 *dst) {
+    Engine21018 *self = this;
+    ClipEnd21018 clip;
+    HdlInfo9 in;
+    u32 pos;
+    s32 r = func_0003790C(self->Engine(), &clip.param.w[9]);
+    if (r == 0) {
+        r = self->dev->v9(&in);
+        if (r == 0) {
+            clip.param.w[0] = in.f0;
+            clip.param.w[1] = in.f4;
+            clip.param.w[2] = in.f8;
+            clip.param.w[3] = in.fC;
+            clip.param.w[7] = in.f14;
+            clip.param.w[6] = in.f10;
+            clip.param.w[4] = (in.f8 != 0) ? (s32) self->Output()->IsAudible() : 0;
+            clip.param.w[5] = 2;
+            clip.param.w[8] = (in.f10 != 0) ? (s32) self->Sync()->IsBusy() : 0;
+        }
+        if (r == 0) {
+            r = func_0003797C(self->Engine(), &clip.title);
+            if (r == 0) {
+                self->titles->v24();
+                r = self->titles->v8(&pos, clip.title);
+                self->titles->v25();
+                if (r != 0) {
+                    if (pos > 0xBBB) {
+                        pos -= 0xBBB;
+                    }
+                    if (pos < (u32) clip.param.w[9]) {
+                        clip.param.w[9] = pos;
+                    }
+                }
+                if (r == 0) {
+                    clip.state = (self->mode != 0) ? PLAY_STATE_21018_PAUSE : (PlayState21018) self->mode;
+                }
+                if (r == 0) {
+                    *dst = clip;
+                    dst->valid = true;
+                }
+            }
+        }
+    }
+    return r;
+}
+#endif
 
+#if FW_VERSION == 152
 extern "C" s32 func_00023688(void) {
     return 0;
 }
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00023548_v150);
-
 extern "C" s32 func_00023718(void) {
     return 0;
 }
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00022D38);
-
 extern "C" s32 func_00022F08(void) {
     return 0;
 }

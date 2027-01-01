@@ -8,6 +8,7 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "video_plugin_decls.h"
+#include "likely.h"
 
 #if FW_VERSION == 100
 void func_0002753C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -726,7 +727,279 @@ void func_00029910_v150(VideoListHead *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002753C", func_00029930);
+struct MsvItem {
+    u8 p0;
+    bool b1;
+    u8 pad2[0xA];
+    s32 mC;
+    s32 m10;
+    u8 pad14[0x10];
+    s32 m24;                /* values for m60/m68, in fields */
+    s32 m28;
+    u8 pad2C_150[8];
+    union {
+        u32 flags;
+        u8 done;
+    };
+    u8 pad30[4];
+    MsvItem *next;
+    bool NotDone() const { return !(done & 1); }
+};
+
+
+struct MsvQueue {
+    s32 *data;
+    u8 pad4[4];
+    volatile unsigned long count;
+    volatile u32 cap;
+    s32 m10;
+    u8 pad14[4];
+    CMutex mtx;
+    void Remove(s32 val) {
+        for (u32 i = 0; i < count; i++) {
+            if (data[i] == val) {
+                s32 v = data[i];
+                u32 n = count;
+                count--;
+                u32 c = count;
+                data[i] = data[n - 1];
+                data[c] = v;
+                break;
+            }
+        }
+    }
+    bool Full() const { return count >= cap; }
+    void *Acquire() {
+        mtx.Lock();
+        void *item;
+        if (count < cap) {
+            item = (void *)data[count++];
+        } else {
+            item = NULL;
+        }
+        mtx.Unlock();
+        return item;
+    }
+    void Release(void *item) {
+        mtx.Lock();
+        Remove((s32)item);
+        mtx.Unlock();
+    }
+};
+
+
+class MsvSink {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v19_103();
+    virtual void v19_150();
+    virtual void v20(long);
+    virtual void v21();
+    virtual s32 Put(MsvItem *it);
+};
+
+
+struct VidInfo_28068 {
+    u8 p0;
+    u8 b1;
+    u8 b2;
+    u8 b3;
+    s32 w[8];
+    u8 pad_m24_150[8];
+    s32 m24;
+    s32 m28;
+    s32 w2c[3];
+};
+
+struct VidPicture;
+
+class MsvPlayer {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual s32 Accept(MsvItem *it);
+    virtual VidPicture *Next();
+    virtual s32 Start(s32 *out);
+    u8 pad4[0x3C + LAYOUT_103_P4];
+    MsvSink *sink;
+    CMutex m44;
+    CMutex mListLock;
+    u8 pad4C[4];
+    s32 m50;
+    s32 m54;
+    s32 m58;
+    s32 m5C;
+    u32 m60;
+    bool b64;
+    u8 pad64b[3];
+    s32 m68;
+    s32 m6C;
+    s32 m70;
+    s32 m74;
+    u32 m78;
+    bool b7C;
+    bool b7D;
+    u8 pad7E[2];
+    VidInfo_28068 cur;
+    VidInfo_28068 info;
+    MsvItem *head;
+    MsvItem **tail;
+    u8 pad108[0x38];
+    MsvQueue q;
+    Cx_00043A98 outQue;
+    void Method_279F8(u32 cmd, s32 a2, s32 a3, MsvItem *item);
+    s32 Method_27EE4();
+    s32 Method_28068(VidInfo_28068 *info);
+    s32 Method_28594(VidPicture *item);
+};
+
+void MsvPlayer::Method_279F8(u32 cmd, s32 a2, s32 a3, MsvItem *item) {
+    switch (cmd) {
+    case 4: {
+        this->m44.Lock();
+        MsvQueue *q = &this->q;
+        if (!q->Full()) {
+            this->mListLock.Lock();
+            MsvItem *first = this->head;
+            if (first != 0 && first->NotDone() && first->b1) {
+                this->Start(&this->m6C);
+                MsvItem *it = this->head;
+                s32 v = this->m6C;
+                u32 f = it->flags;
+                this->m70 = v;
+                it->flags = f | 1;
+            }
+            this->mListLock.Unlock();
+            if (this->m70 > 0) {
+                do {
+                    if (q->Full()) {
+                        break;
+                    }
+                    VidPicture *pic = this->Next();
+                    if (pic == 0) {
+                        break;
+                    }
+                    Method_28594(pic);
+                    if (this->m50 == 0) {
+                        this->Start(0);
+                    }
+                } while (this->m70 > 0);
+            } else {
+                this->mListLock.Lock();
+                MsvItem *n = this->head;
+                if (n != 0) {
+                    this->head = n->next;
+                    if (this->head == 0) {
+                        this->tail = &this->head;
+                    }
+                    this->mListLock.Unlock();
+                    if (n->b1) {
+                        if (this->m50 == 0) {
+                            this->m50 = 1;
+                            q->count = 0;
+                        }
+                        this->m60 = n->m24 * 2;
+                        this->m68 = n->m28 * 2;
+                        this->Accept(n);
+                    } else if (this->m50 != 0) {
+                        this->Accept(n);
+                    }
+                    this->sink->Put(n);
+                } else {
+                    this->mListLock.Unlock();
+                }
+            }
+        }
+        this->m44.Unlock();
+        break;
+    }
+    case 5: {
+        this->m44.Lock();
+        MsvQueue *q = &this->q;
+        this->q.mtx.Lock();
+        q->Remove(a2);
+        q->mtx.Unlock();
+        while (1) {
+            this->mListLock.Lock();
+            MsvItem *first = this->head;
+            if (first != 0 && first->NotDone() && first->b1) {
+                this->Start(&this->m6C);
+                MsvItem *it = this->head;
+                s32 v = this->m6C;
+                u32 f = it->flags;
+                this->m70 = v;
+                it->flags = f | 1;
+            }
+            this->mListLock.Unlock();
+            if (q->Full()) {
+                break;
+            }
+            if (this->m70 > 0) {
+                VidPicture *pic = this->Next();
+                if (pic != 0) {
+                    Method_28594(pic);
+                    if (this->m50 == 0) {
+                        this->Start(0);
+                    }
+                }
+                break;
+            }
+            this->mListLock.Lock();
+            MsvItem *n = this->head;
+            if (n == 0) {
+                this->mListLock.Unlock();
+                break;
+            }
+            this->head = n->next;
+            if (this->head == 0) {
+                this->tail = &this->head;
+            }
+            this->mListLock.Unlock();
+            if (this->b7D && !n->b1) {
+                this->sink->Put(n);
+            } else {
+                if (n->b1) {
+                    this->m60 = n->m24 * 2;
+                    this->m68 = n->m28 * 2;
+                    this->m50 = 1;
+                    this->Accept(n);
+                } else if (this->m50 != 0) {
+                    this->Accept(n);
+                }
+                this->sink->Put(n);
+            }
+        }
+        this->m44.Unlock();
+        break;
+    }
+    case 0:
+    default:
+        break;
+    }
+}
 
 extern "C" s32 func_00029F44(AvOwner29F44 *, s32, s32, AvItem29F44 *);
 
@@ -771,7 +1044,30 @@ s32 MsvPlayer::Method_27EE4() {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002753C", func_00029E1C);
+s32 MsvPlayer::Method_27EE4() {
+    this->m44.Lock();
+    this->b7D = true;
+    this->m78 = 0xBBB;
+    this->m74 = 4;
+    this->m50 = 0;
+    this->b7C = false;
+    this->m60 = 0;
+    this->m68 = 0;
+    this->m54 = 0;
+    this->m58 = 0;
+    this->m70 = 0;
+    this->mListLock.Lock();
+    while (this->head != 0) {
+        MsvItem *it = this->head;
+        this->head = it->next;
+        this->sink->Put(it);
+    }
+    this->tail = &this->head;
+    this->mListLock.Unlock();
+    this->Start(0);
+    this->m44.Unlock();
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -857,155 +1153,6 @@ extern "C" s32 func_00028594(MsvPlayer *, MsvItem *);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-struct MsvItem {
-    u8 p0;
-    bool b1;
-    u8 pad2[0xA];
-    s32 mC;
-    s32 m10;
-    u8 pad14[0x14];
-    s32 m28;
-    union {
-        u32 flags;
-        u8 done;
-    };
-    u8 pad30[4];
-    MsvItem *next;
-    bool NotDone() const { return !(done & 1); }
-};
-
-
-struct MsvQueue {
-    s32 *data;
-    u8 pad4[4];
-    volatile unsigned long count;
-    volatile u32 cap;
-    s32 m10;
-    u8 pad14[4];
-    CMutex mtx;
-    void Remove(s32 val) {
-        for (u32 i = 0; i < count; i++) {
-            if (data[i] == val) {
-                s32 v = data[i];
-                u32 n = count;
-                count--;
-                u32 c = count;
-                data[i] = data[n - 1];
-                data[c] = v;
-                break;
-            }
-        }
-    }
-    bool Full() const { return count >= cap; }
-    void *Acquire() {
-        mtx.Lock();
-        void *item;
-        if (count < cap) {
-            item = (void *)data[count++];
-        } else {
-            item = NULL;
-        }
-        mtx.Unlock();
-        return item;
-    }
-    void Release(void *item) {
-        mtx.Lock();
-        Remove((s32)item);
-        mtx.Unlock();
-    }
-};
-
-
-class MsvSink {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual s32 Put(MsvItem *it);
-};
-
-
-struct VidInfo_28068 {
-    u8 p0;
-    u8 b1;
-    u8 b2;
-    u8 b3;
-    s32 w[8];
-    u8 pad_m24_150[8];
-    s32 m24;
-    s32 m28;
-    s32 w2c[3];
-};
-
-struct VidPicture;
-
-class MsvPlayer {
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual s32 Accept(MsvItem *it);
-    virtual VidPicture *Next();
-    virtual s32 Start(s32 *out);
-    u8 pad4[0x3C + LAYOUT_103_P4];
-    MsvSink *sink;
-    CMutex m44;
-    CMutex mListLock;
-    u8 pad4C[4];
-    s32 m50;
-    s32 m54;
-    s32 m58;
-    s32 m5C;
-    u32 m60;
-    u8 b64;
-    u8 pad64b[3];
-    s32 m68;
-    s32 m6C;
-    s32 m70;
-    s32 m74;
-    u32 m78;
-    bool b7C;
-    bool b7D;
-    u8 pad7E[2];
-    VidInfo_28068 cur;
-    VidInfo_28068 info;
-    s32 mF0;
-    s32 mF4;
-    MsvItem *mF8;
-    s32 mFC;
-    MsvItem *head;
-    MsvItem **tail;
-    u8 pad108[0x38 + LAYOUT_150_M16];
-    MsvQueue q;
-    void Method_279F8(u32 cmd, s32 a2, s32 a3, MsvItem *item);
-    s32 Method_27EE4();
-    s32 Method_28068(VidInfo_28068 *info);
-    s32 Method_28594(MsvItem *item);
-};
-
-
 extern "C" s32 func_00028594(MsvPlayer *, MsvItem *);
 
 extern "C" s32 sceMpegAvcDecode(s32, s32, s32, s32, s32 *);
@@ -1182,7 +1329,7 @@ struct VidPicture {
     u8 b1;
     long unk04;
     long unk08;
-    s32 unk0C;
+    long unk0C;
     s32 unk10;
     s32 unk14;
     long unk18;
@@ -1286,7 +1433,6 @@ VidPicture *MsvPlayer::Next() {
 }
 #endif
 
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 sceMpegAvcDecodeStop(void *, s32, s32, s32 *);
 
@@ -1371,7 +1517,52 @@ s32 MsvPlayer::Method_28594(VidPicture *item) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002753C", func_0002A54C);
+s32 MsvPlayer::Method_28594(VidPicture *item) {
+    s32 ret = 1;
+    if (item->unk04 == 0) {
+        item->unk0C = 0;
+        if (this->b64) {
+            if (this->m60 < this->m78) {
+                item->unk0C = this->cur.w[2];
+                item->b0 = 1;
+                this->m60 = 0;
+                this->cur.w[2] = 0;
+                this->b64 = 0;
+            } else {
+                MsvQueue *q = &this->q;
+                q->mtx.Lock();
+                q->Remove((s32)item);
+                q->mtx.Unlock();
+                this->m60 -= this->m78;
+                ret = 0;
+            }
+        }
+        if (this->b64) return ret;
+        if (this->m68 != 0) {
+            if (this->m68 <= this->m78) {
+                long pos = item->unk10;
+                this->m50 = 0;
+                this->m68 = 0;
+                this->sink->v20(pos);
+                item->b1 = 1;
+                this->mListLock.Lock();
+                while (this->head != 0) {
+                    MsvItem *it = this->head;
+                    this->head = it->next;
+                    this->sink->Put(it);
+                }
+                this->tail = &this->head;
+                this->mListLock.Unlock();
+            } else {
+                this->m68 -= this->m78;
+            }
+        }
+        this->outQue.Method_2BF9C((s32)item);
+    } else {
+        this->outQue.Method_2BF9C((s32)item);
+    }
+    return ret;
+}
 
 extern "C" const u32 D_00048950_pad[2] = { 0, 0 };
 

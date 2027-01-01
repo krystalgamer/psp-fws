@@ -9,6 +9,7 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "video_plugin_decls.h"
+#include "likely.h"
 
 #if FW_VERSION == 100
 void func_00028A14(s32 arg0) {
@@ -1114,7 +1115,41 @@ void func_0002AA88(VideoListHead *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_0002AAA8);
+void Class_00043B98::v4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
+    if (type == 1) {
+        m48.Lock();
+        mListLock.Lock();
+        AvPicNode *pic = unk5C;
+        if (pic != NULL) {
+            while (unk54 != 0 && !pic->unk01) {
+            unk54--;
+            if (pic->unk00) {
+                unk54 = 0;
+                break;
+            } else {
+                unk5C = pic->next;
+                unk59 = false;
+                m40->Post_00028F68((s32)pic);
+                pic = unk5C;
+                if (pic == NULL) {
+                    unk60 = &unk5C;
+                    break;
+                }
+            }
+            }
+        }
+        if (pic != NULL && likely(!unk59)) {
+            AvPicEvent event = { pic->unk1C, pic->unk24, pic->unk10, pic->unk04, pic->unk00 };
+            unk59 = true;
+            mListLock.Unlock();
+            m48.Unlock();
+            m74.Method_2BF9C((s32)&event);
+            return;
+        }
+        mListLock.Unlock();
+        m48.Unlock();
+    }
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -1154,7 +1189,36 @@ s32 VidQueOwner_14::Post_00028C9C() {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_00028A14", func_0002ACBC);
+s32 Class_00043B98::Flush() {
+    CMsg msg;   /* never used, only its stack space shows */
+    m48.Lock();
+    unk54 = 0;
+    unk59 = false;
+    mListLock.Lock();
+    for (AvPicNode *pic = unk5C; pic != NULL; pic = pic->next) {
+        m40->Post_00028F68((s32)pic);
+    }
+    AvSyncNode *node = unk64;
+    unk5C = NULL;
+    while (node != NULL) {
+        m44->Post_00028000((s32)node);
+        node = node->next;
+    }
+    unk64 = NULL;
+    unk60 = &unk5C;
+    unk68 = &unk64;
+    if (unk6C != NULL) {
+        m40->Post_00028F68((s32)unk6C);
+    }
+    unk6C = NULL;
+    if (unk70 != NULL) {
+        m44->Post_00028000((s32)unk70);
+    }
+    unk70 = NULL;
+    mListLock.Unlock();
+    m48.Unlock();
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

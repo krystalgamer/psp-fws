@@ -608,3 +608,6 @@ func_0002136C = _ZN11Engine2101812Method_1F2E8Ev;
 func_00021438 = _ZN11Engine210188SetSpeedEii;
 func_00020430 = _ZN11Engine2101811StartPlayAtEiiii3S40;
 func_00020924 = _ZN11Engine210189StartPlayEiiii3S40;
+func_00022D38 = _ZN11Engine2101812SavePositionEP12ClipEnd21018;
+func_00022A90 = _ZN11Engine210189OnCommandEi;
+func_0002C334 = func_0002B874;

@@ -63,6 +63,7 @@ struct Demux16F20 {
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16();
+    /* stream selection (names inferred) */
     virtual s32 SetVideo(s32);
     virtual s32 SetAudio(s32);
     virtual s32 SetSubtitle(s32);
