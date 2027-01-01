@@ -113,9 +113,33 @@ INCLUDE_ASM("nonmatchings/reboot_001CB4", func_00002050);
 
 INCLUDE_ASM("nonmatchings/reboot_001CB4", func_00002294);
 
-INCLUDE_ASM("nonmatchings/reboot_001CB4", func_00002938);
+/* memset */
+void *func_00002938(void *dst, s32 c, u32 n) {
+    if (dst != NULL) {
+        u8 *p;
 
-INCLUDE_ASM("nonmatchings/reboot_001CB4", func_00002964);
+        c = (u8)c;
+        p = dst;
+        while (n != 0) {
+            n--;
+            *p++ = c;
+        }
+    }
+    return dst;
+}
+
+/* the same with words; N counts words */
+u32 *func_00002964(u32 *dst, u32 c, u32 n) {
+    if (dst != NULL) {
+        u32 *p = dst;
+
+        while (n != 0) {
+            n--;
+            *p++ = c;
+        }
+    }
+    return dst;
+}
 
 void *func_0000298C(void *dst, const void *src, s32 n) {
     u8 *d;
