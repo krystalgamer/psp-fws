@@ -4580,6 +4580,7 @@ extern volatile bool D_00048880; /* the top menu shows the background of the UMD
 extern volatile u8 D_0004889D;
 extern volatile u8 D_0004889E;
 extern s32 D_000488AC;
+extern VideoPlayerApp *D_000488A8;
 void func_0000D4BC(s32 a0, s32 a1, u8 a2);
 extern volatile u8 D_0004889F;
 #endif
@@ -5264,7 +5265,7 @@ void func_00018740(bool all);
 void func_000187D4(VideoPlayerApp *arg0);
 void func_000187F8(VideoPlayerApp *arg0);
 #if FW_VERSION == 103
-s32 func_00002C04(s32, s32);
+s32 func_00002C04(s32, bool);
 #endif
 s32 func_0001883C(s32, s32);
 void func_000188C8(void);

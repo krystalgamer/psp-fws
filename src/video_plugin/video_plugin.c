@@ -1193,7 +1193,11 @@ void func_00000F6C(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin", func_00000F6C);
+void func_00000F6C(void) {
+    if (D_000488AC != 0 && (D_000488A8 == NULL || D_000488A8->unk90 == 0)) {
+        func_0000D980((void **)D_000488AC, 0, 1, 1);
+    }
+}
 #endif
 
 #if FW_VERSION < 250
@@ -2626,7 +2630,34 @@ s32 func_000020C0(s32 arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00002124);
+extern "C" void *func_0000D368(s32, u8);
+extern "C" s32 func_0000C2B8(ObjC2B8 *, s32, s32);
+extern "C" void func_00017828(void *, void *, s32, s32, s32);
+extern "C" void func_0000E934(void *, s32);
+extern "C" void func_00001A80(s32, s32);
+/* creates the player and the application object for it */
+extern "C" s32 func_00002124(s32 arg0, s32 arg1, s32 arg2, s32 volume, u8 arg4) {
+    s32 ret = 0;
+    {
+        vsh::PowerLock lock(0);
+        D_000488AC = (s32) func_0000D368((s32) D_00045A30, arg4);
+        if (D_000488AC != 0) {
+            ret = func_0000C2B8((ObjC2B8 *) D_000488AC, arg1, arg2);
+            if (ret != 0) {
+                return ret;
+            }
+            ((Obj1F68 *) D_000488AC)->Set(D_00045A3C, (s32) D_00045A74, (s32) D_00045B04);
+            func_0000E934((void *) D_000488AC, volume);
+        }
+    }
+    if (D_00045A3C != 0) {
+        func_00001A80((s32) D_00045A3C, D_000488AC);
+    }
+    void *app = operator new(0x94);
+    func_00017828(app, (void *) D_000488AC, arg0, arg1, arg2);
+    D_000488A8 = (VideoPlayerApp *) app;
+    return ret;
+}
 
 void func_00002084(paf::PhAppear *arg0) {
     s32 temp_s0;
@@ -2659,7 +2690,7 @@ void func_00002084(paf::PhAppear *arg0) {
     func_000098C8();
 }
 
-extern "C" void func_00004028(void (*)(const char *), s32);
+extern "C" void func_00004028(void (*)(const char *), bool);
 extern "C" void func_00004A04(void);
 extern s32 D_0004888C;
 
@@ -3576,7 +3607,55 @@ extern "C" s32 func_00002B14(u32 err) {
     return 0x801087FF;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00002C04);
+extern "C" bool func_00004474(void);
+extern const char D_00043BCC[];
+extern "C" void sceVshCommonUtil_7EEFA381(VWStr *, s32);
+struct ErrIface {
+    void *unk00[6];
+    void (*unk18)(s32 event);
+};
+/* stops the player and shows the message for the error */
+s32 func_00002C04(s32 err, bool notify) {
+    if (D_00048882 != 0) {
+        return 0;
+    }
+    if (func_00004474() == 0) {
+        return 0;
+    }
+    func_0000A3EC();
+    if (D_000488AC != 0) {
+        if (func_0000D48C((VideoStateObj *) D_000488AC) == 0) {
+            if (func_0000E84C((Obj0E84C *) D_000488AC) != 1) {
+                func_0000EDE0((CoreD9F8 *) D_000488AC);
+            }
+            func_0000D4C8((VideoStateObj *) D_000488AC);
+        }
+        func_0000D8CC((VideoPlayerCtrl *) D_000488AC);
+    }
+    if (notify) {
+        paf::View *sys = (paf::View *) paf::View::Find((const char *) &D_0004095C);
+        if (sys != 0) {
+            ErrIface *i = (ErrIface *) sys->GetInterface(1);
+            if (i != 0) {
+                i->unk18(14);
+            }
+        }
+    }
+    func_0000260C();
+    s32 cb = (s32) func_00002674;
+    if (!notify) cb = (s32) func_00002AF8;
+    if (err == 0) {
+        func_00011774(scePaf_BB3CBD19((s32) D_00045A30, (s32) &D_00040AA8, -1), 1, cb);
+    } else {
+        const u16 *msg = (const u16 *) scePaf_BB3CBD19((s32) D_00045A30, (s32) D_00043BCC, -1);
+        VWStr text;
+        u16 code[8];           /* unused, but the stack frame has room for it */
+        text.Assign(msg);
+        sceVshCommonUtil_7EEFA381(&text, err);
+        func_00011774((s32) text.buf, 1, cb);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 271
@@ -3629,7 +3708,24 @@ s32 func_00002718(s32 a0, char *a1, s32 a2) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin", func_00002E04);
+extern "C" s32 sceIoOpen(const char *, s32, s32);
+extern "C" s32 sceIoClose(s32);
+extern const char D_00040AC4[];
+extern "C" s32 func_0000277C(const char *p, s32 a1, s32 a2) {
+    vsh::PowerLock lock(0);
+    s32 r = 0;
+    s32 fd = sceIoOpen(p, 1, 0);
+    if (fd < 0) return fd;
+    if (sce_paf_private_strcmp(p, D_00040AC4) == 0) {
+        r = func_00002718(fd, (char *)a1, a2);
+        if (r != 0) {
+            sceIoClose(fd);
+            return r;
+        }
+    }
+    sceIoClose(fd);
+    return r;
+}
 
 extern "C" s32 func_0000277C(const char *, s32, s32);
 extern const char D_00040AC4[], D_00040AD8[], D_00040AF8[], D_00045C40[], D_00045C50[];
@@ -3901,12 +3997,174 @@ extern "C" s32 func_00002874(s32 lang, char *outPath, s32 outSize) {
 }
 #endif
 
+#if FW_VERSION < 201
+struct ResumeBuf3_3A6C {
+    u8 data[0x30];
+    u8 flag;
+    u8 pad[3];
+};
+
+#endif
+
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin", func_00002874);
+extern const char D_00043C30[];
+extern "C" s32 func_00002874(s32 lang, const char *dir, char *outPath, s32 outSize) {
+    char name[13] = {0};
+    Dirent2874 ent;
+    Dirent2874 *p = &ent;
+    s32 found = 0;
+    vsh::PowerLock lock(0);
+    sce_paf_private_memset(p, 0, sizeof(ent));
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_0000327C);
+    s32 dfd = sceIoDopen(dir);
+    if (dfd < 0) {
+        return dfd;
+    }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_000033B4);
+    while (1) {
+        if (sceIoDread(dfd, p) <= 0) {
+            break;
+        }
+        sce_paf_private_sprintf(name, D_00040B14, sce_paf_private_toupper((char) ((u16) lang >> 8)), sce_paf_private_toupper((char) lang));
+        if (sce_paf_private_strcmp(name, p->d_name) == 0) {
+            sce_paf_private_snprintf(outPath, outSize, D_00043C30, dir, p->d_name);
+            found = 5;
+            outPath[outSize - 1] = '\0';
+            break;
+        }
+        sce_paf_private_sprintf(name, D_00040B24, sce_paf_private_toupper((char) ((u16) lang >> 8)), sce_paf_private_toupper((char) lang));
+        if (sce_paf_private_strcmp(name, p->d_name) == 0) {
+            sce_paf_private_snprintf(outPath, outSize, D_00043C30, dir, p->d_name);
+            found = 5;
+            outPath[outSize - 1] = '\0';
+            continue;
+        }
+        if (found >= 5) {
+            continue;
+        }
+        sce_paf_private_sprintf(name, D_00040B34, sce_paf_private_toupper((char) ((u16) lang >> 8)), sce_paf_private_toupper((char) lang));
+        if (sce_paf_private_strcmp(name, p->d_name) == 0) {
+            sce_paf_private_snprintf(outPath, outSize, D_00043C30, dir, p->d_name);
+            found = 4;
+            outPath[outSize - 1] = '\0';
+            continue;
+        }
+        sce_paf_private_sprintf(name, D_00040B4C, sce_paf_private_toupper((char) ((u16) lang >> 8)), sce_paf_private_toupper((char) lang));
+        if (sce_paf_private_strcmp(name, p->d_name) == 0) {
+            sce_paf_private_snprintf(outPath, outSize, D_00043C30, dir, p->d_name);
+            found = 4;
+            outPath[outSize - 1] = '\0';
+            continue;
+        }
+        if (found >= 3) {
+            continue;
+        }
+        if (sce_paf_private_strcmp(D_00040B5C, p->d_name + 2) == 0) {
+            sce_paf_private_snprintf(outPath, outSize, D_00043C30, dir, p->d_name);
+            found = 3;
+            outPath[outSize - 1] = '\0';
+            continue;
+        }
+        if (found >= 2) {
+            continue;
+        }
+        if (sce_paf_private_strcmp(D_00040B68, p->d_name + 2) == 0) {
+            sce_paf_private_snprintf(outPath, outSize, D_00043C30, dir, p->d_name);
+            found = 2;
+            outPath[outSize - 1] = '\0';
+            continue;
+        }
+    }
+    s32 r = sceIoDclose(dfd);
+    if (found == 0) {
+        r = -1;
+    }
+    return r;
+}
+
+namespace vsh {
+class RebootSafeMemory {
+public:
+    enum Block { BLOCK_0 };
+    static void GetBlock(Block id, void *buf, unsigned int size);
+    static void SetBlock(Block id, void *buf, unsigned int size);
+};
+}
+/* record 2 of the resume data; 3 is a ResumeBuf3_3A6C, 4 to 7 are the parts of the position */
+struct ResumeHdr327C {
+    s32 order;              /* repeat mode */
+    char discId[0x14];
+    s32 arg;
+    s32 kind;
+    u8 valid;
+};
+#define RSM(n) ((vsh::RebootSafeMemory::Block)(n))
+extern "C" s32 func_0000E8CC(s32, void *, s32 *);
+extern "C" s32 func_0000E890(s32, ResumeBuf3_3A6C *);
+extern "C" void func_0000D404(void **, s32);
+extern "C" s32 sce_paf_private_memcmp(const void *, const void *, u32);
+/* saves the position of the player */
+extern "C" void func_0000327C(void) {
+    ResumeBuf3_3A6C buf3;
+    u8 buf4[0x100];
+    ResumeHdr327C hdr;
+    s32 arg;
+    if (D_000488AC == 0) {
+        return;
+    }
+    arg = 0;
+    if (((s32 (*)(s32, void *)) func_0000D30C)(D_000488AC, &buf3) == 0 && func_0000E8CC(D_000488AC, buf4, &arg) == 0) {
+    hdr.order = func_0000D3FC((VideoStateObj *) D_000488AC);
+    hdr.arg = arg;
+    sce_paf_private_memcpy(hdr.discId, (void *) func_0000D484(D_000488AC), 0x11);
+    hdr.kind = func_0000E9D4((VideoStateObj *) D_000488AC);
+    hdr.valid = 1;
+    vsh::RebootSafeMemory::SetBlock(RSM(2), &hdr, sizeof(hdr));
+    vsh::RebootSafeMemory::SetBlock(RSM(3), &buf3, sizeof(buf3));
+    vsh::RebootSafeMemory::SetBlock(RSM(4), buf4, 0x40);
+    vsh::RebootSafeMemory::SetBlock(RSM(5), buf4 + 0x40, 0x40);
+    vsh::RebootSafeMemory::SetBlock(RSM(6), buf4 + 0x80, 0x40);
+    vsh::RebootSafeMemory::SetBlock(RSM(7), buf4 + 0xC0, 0x40);
+    } else {
+        hdr.order = func_0000D3FC((VideoStateObj *) D_000488AC);
+        hdr.kind = 2;
+        hdr.valid = 1;
+        vsh::RebootSafeMemory::SetBlock(RSM(2), &hdr, sizeof(hdr));
+    }
+}
+
+/* continues where the same content was left the last time */
+extern "C" void func_000033B4(const char *id) {
+    ResumeHdr327C hdr;
+    ResumeBuf3_3A6C buf3;
+    u8 buf4[0x40];
+    u8 buf5[0x40];
+    u8 buf6[0x40];
+    u8 buf7[0x40];
+    if (D_000488AC == 0) {
+        return;
+    }
+    hdr.valid = 0;
+    vsh::RebootSafeMemory::GetBlock(RSM(2), &hdr, sizeof(hdr));
+    if (hdr.valid == 1) {
+        func_0000D404((void **) D_000488AC, hdr.order);
+        if (sce_paf_private_memcmp(id, hdr.discId, 4) == 0 && hdr.kind == func_0000E9D4((VideoStateObj *) D_000488AC)) {
+            s32 arg = hdr.arg;
+            vsh::RebootSafeMemory::GetBlock(RSM(3), &buf3, sizeof(buf3));
+            vsh::RebootSafeMemory::GetBlock(RSM(4), buf4, sizeof(buf4));
+            vsh::RebootSafeMemory::GetBlock(RSM(5), buf5, sizeof(buf5));
+            vsh::RebootSafeMemory::GetBlock(RSM(6), buf6, sizeof(buf6));
+            vsh::RebootSafeMemory::GetBlock(RSM(7), buf7, sizeof(buf7));
+            if (func_0000E890(D_000488AC, &buf3) == 0) {
+                if (((s32 (*)(s32, void *, s32)) func_0000D384)(D_000488AC, buf4, arg) != 0) {
+                    buf3.flag = 0;
+                    func_0000E890(D_000488AC, &buf3);
+                }
+            }
+        }
+    }
+    func_0000D464(D_000488AC, (s32) id);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -4249,13 +4507,36 @@ extern "C" void func_0000363C(paf::View *v) {
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000363C);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin", func_00004028);
-#endif
-
 #if FW_VERSION < 201
 class PSJSPageTable { public: static void PageCloseAll(paf::View *); };
 extern const char D_00040A4C[];
+#endif
+
+#if FW_VERSION == 103
+extern s32 D_0004887C;
+extern "C" void func_00011508(void);
+/* closes the UMD page; the player must not run while it is unloaded */
+extern "C" void func_00004028(void (*done)(const char *), bool locked) {
+    paf::View *v = (paf::View *)paf::View::Find(D_00040A4C);
+    if (v != 0) {
+        if (D_000488A8 != 0) {
+            if (func_000183E0((VideoCallbackTable *)D_000488A8, 3) != 0) {
+                func_00018454((Obj18454 *)D_000488A8, 3, 0);
+            } else {
+                ((PSJSExec *)(((s32) paf::View::Find(D_00040A4C)) + 0xF4))->PSJSExec::FinalizeExecSync();
+            }
+            func_00018398((VideoCallbackTable *)D_000488A8);
+        }
+        func_00011508();
+        if (locked) {
+            DispatchLock lock;
+            paf::View::Unload(v, done);
+        } else {
+            paf::View::Unload(v, done);
+        }
+        D_0004887C = 2;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -4277,7 +4558,9 @@ extern "C" void func_000036BC(void) {
 extern "C" s32 sceVshCommonUtil_8727574A(void *, s32 *);
 extern "C" void *memset(void *, s32, u32);
 extern "C" VMapVal &func_00004DF0(VMap *, const VStr &);
+#if FW_VERSION == 100
 extern "C" s32 func_00002874(s32, char *, s32);
+#endif
 extern "C" void func_0000464C(s32, s32, s32 *);
 extern "C" void func_00010768(void);
 extern "C" s32 func_00007F48(void);
@@ -4330,7 +4613,7 @@ extern const char D_00043D2C[], D_00043D48[];
 extern VideoPlayerApp *D_000488A8;
 #define OPEN_MENU_VIEW func_00003764
 #define OPEN_REGISTRY vshRegSysconfOpenRegistry
-#define FIND_RESOURCE ((s32 (*)(s32, const char *, char *, s32)) func_00002874)
+#define FIND_RESOURCE func_00002874
 #define RESOURCE_AUDIO D_00043D2C
 #define RESOURCE_VIDEO D_00043D48
 #define SHOW_ERROR func_00002C04(0, 0)
@@ -4419,12 +4702,6 @@ struct ResumeHdr3A6C {
     u8 id[0x14];
     s32 unk18;
     u8 valid;
-    u8 pad[3];
-};
-
-struct ResumeBuf3_3A6C {
-    u8 data[0x30];
-    u8 flag;
     u8 pad[3];
 };
 
@@ -5290,7 +5567,52 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000407C);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin", func_00004F0C);
+extern "C" void vsh_58925420(void);
+extern "C" void func_0000327C(void);
+
+extern const char D_00043CC0[];
+struct Iface43BC {
+    u8 pad0[0x20];
+    void (*fn20)(s32, s32, float);
+    void (*fn24)(s32, float);
+};
+/* the UMD page was closed: stops the player and goes back to the menu */
+extern "C" void func_000043BC(void) {
+    if (D_000488AC != 0) {
+        if (func_0000D48C((VideoStateObj *) D_000488AC) == 0) {
+            if (func_0000E84C((Obj0E84C *) D_000488AC) != 1) {
+                func_0000D9F8((CoreD9F8 *) D_000488AC, 0, 0, 1);
+            }
+            func_0000D4C8((VideoStateObj *) D_000488AC);
+        }
+    }
+    func_00004028((void (*)(const char *)) func_00003F9C, true);
+    func_0000327C();
+    ((void (*)(void)) func_00002084)();
+    D_00045A30 = 0;
+    paf::View *v = (paf::View *) paf::View::Find(D_00043CC0);
+    if (v != 0) {
+        DispatchLock lock;
+        paf::View::Unload(v, (void (*)(const char *)) func_00003F9C);
+    }
+    vsh_58925420();
+    D_0004887C = 0;
+    v = (paf::View *) paf::View::Find((const char *) &D_0004095C);
+    if (v != 0) {
+        Iface43BC *iface = (Iface43BC *) v->GetInterface(1);
+        if (iface != 0) {
+            iface->fn20(3, 0, 99.9f);
+            iface->fn20(2, 0, 99.9f);
+        }
+    }
+    v = (paf::View *) paf::View::Find((const char *) &D_00040A98);
+    if (v != 0) {
+        Iface43BC *iface = (Iface43BC *) v->GetInterface(1);
+        if (iface != 0) {
+            iface->fn24(1, 0.0f);
+        }
+    }
+}
 
 extern "C" void func_000045E0(s32 a0, u16 *a1) {
     u32 type = a1[2];
@@ -5532,7 +5854,9 @@ struct ResumeInfo43BC {
     u8 f1C;
     u8 pad1D[3];
 };
+#endif
 
+#if FW_VERSION == 100
 struct Iface43BC {
     u8 pad0[0x20];
     void (*fn20)(s32, s32, float);
