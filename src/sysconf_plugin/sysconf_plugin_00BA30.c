@@ -1672,21 +1672,21 @@ s32 func_0000EAF0(SysconfPageMgr *mgr, s32 index, s32 flags)
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 sceVshCommonGui_614630E6(void *view, const char *page, const char *title, s32 flags, const char *list, s32 a5, s32 focus);
-extern "C" s32 func_0000EAF0(s32 arg0, s32 index, s32 flags, s32 focus)
+extern "C" s32 func_0000EAF0(SysconfPageMgr *mgr, s32 index, s32 flags, s32 focus)
 {
     u8 f = (u8)focus;
-    const char *page = func_0000E898((SysconfPageMgr *)arg0, index);
-    const char *title = func_0000E938((SysconfPageMgr *)arg0, index);
-    const char *list = func_0000E9EC((SysconfPageMgr *)arg0, index);
+    const char *page = func_0000E898(mgr, index);
+    const char *title = func_0000E938(mgr, index);
+    const char *list = func_0000E9EC(mgr, index);
 
     if (list == 0) {
-        sceVshCommonGui_614630E6(((SysconfPageMgr *)arg0)->view, page, title, flags, 0, 0, 0);
+        sceVshCommonGui_614630E6(mgr->view, page, title, flags, 0, 0, 0);
     } else if (sce_paf_private_strstr(list, "mlist") == 0) {
-        sceVshCommonGui_614630E6(((SysconfPageMgr *)arg0)->view, page, title, flags, 0, 0, 0);
+        sceVshCommonGui_614630E6(mgr->view, page, title, flags, 0, 0, 0);
     } else {
-        sceVshCommonGui_614630E6(((SysconfPageMgr *)arg0)->view, page, title, flags, list, 0, f);
+        sceVshCommonGui_614630E6(mgr->view, page, title, flags, list, 0, f);
     }
-    ((SysconfPageMgr *)arg0)->menuPage.Assign(page);
+    mgr->menuPage.Assign(page);
     return 0;
 }
 /* two unreferenced empty strings follow "mlist" in 1.50-1.52 */
