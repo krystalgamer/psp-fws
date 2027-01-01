@@ -396,7 +396,7 @@ struct WStr17F9C {
     WStr17F9C(const u16 *p, const Alloc17F9C &a = Alloc17F9C()) {
         ptr = &PRX_ZERO;
         len = 0;
-        ((void *(*)(void *, const u16 *))func_000012F0)(this, p);
+        func_000012F0(this, p);
     }
     ~WStr17F9C() {}
 };

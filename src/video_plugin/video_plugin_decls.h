@@ -1850,6 +1850,8 @@ public:
 #endif
 
 #if defined(__cplusplus) && FW_VERSION < 201
+/* state of the audio output (Class_00044F70.m64); names inferred, only the values are known */
+enum AudioOutState { AOUT_STATE_0, AOUT_STATE_1, AOUT_STATE_2, AOUT_STATE_3, AOUT_STATE_4 };
 class Class_00044F70 : public Class_00043FD0, public Class_00043FF0 {
 public:
     u32 m3C;
@@ -1873,7 +1875,7 @@ public:
     u8 pad5E[2];
 #endif
     u32 m60;
-    u32 m64;
+    AudioOutState m64;
     u32 m68;
     volatile s32 m6C;
     volatile u32 m70;
@@ -2050,7 +2052,7 @@ struct Class_00043250_Sub {
     volatile long mD0;
     volatile unsigned long mD4;
     volatile s32 mD8;
-    volatile s32 mDC;
+    volatile long mDC;
 #if FW_VERSION >= 103
     volatile s32 mE0;
 #else
@@ -2548,22 +2550,6 @@ public:
     Rc446E8 *rc420;
     Rc446E8 *rc424;
     virtual ~Class_000446E8();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_000446E8_2 is data (vptr = label - 8 + 8) */
-class Class_000446E8_2 {
-public:
-    virtual ~Class_000446E8_2();
-};
-#endif
-
-#ifdef __cplusplus
-/* vtable _ZTV16Class_000446E8_3 is data (vptr = label - 8 + 8) */
-class Class_000446E8_3 {
-public:
-    virtual ~Class_000446E8_3();
 };
 #endif
 
@@ -3891,8 +3877,6 @@ typedef struct Class_00044158 Class_00044158;
 typedef struct Class_000442F0 Class_000442F0;
 typedef struct Class_00044588 Class_00044588;
 typedef struct Class_000446E8 Class_000446E8;
-typedef struct Class_000446E8_2 Class_000446E8_2;
-typedef struct Class_000446E8_3 Class_000446E8_3;
 typedef struct Class_000446E8_4 Class_000446E8_4;
 typedef struct Class_00044780 Class_00044780;
 typedef struct Class_00044818 Class_00044818;
@@ -4144,12 +4128,6 @@ struct Class_00044588 {
     s32 unk8;
 };
 struct Class_000446E8 {
-    void *vptr;
-};
-struct Class_000446E8_2 {
-    void *vptr;
-};
-struct Class_000446E8_3 {
     void *vptr;
 };
 struct Class_000446E8_4 {
@@ -4406,7 +4384,7 @@ extern M2C_UNK D_000452E8;
 extern u8 D_00045304[];
 #endif
 extern s32 D_00045308;
-extern s32 D_000453A8;
+extern const char *D_000453A8;
 extern M2C_UNK D_00045924;
 extern s32 D_0004595C;
 extern s32 D_00045994;

@@ -3759,8 +3759,10 @@ void func_00083B28(Oo_3B28 *, float *, int, B_3B28 *);
 void func_00099C88(Obj_99C88 *, Ev_99C88 *);
 void func_00099E84(Obj_99C88 *, Ev_99C88 *);
 }
-extern "C" void func_0009C550(void);
-extern "C" void func_0009D81C(void);
+struct A3_B7210;
+extern "C" void func_0009C550(W_AnimApp *, A1_AnimT *, s32, A3_B7210 *);
+struct Obj_B84DC; struct Data_B84DC;
+extern "C" void func_0009D81C(Obj_B84DC *, Ev_81944 *, s32, Data_B84DC *);
 
 /* from 1.50 on the animations after 0x1000018 moved up by one */
 #define XMANIM_150_P1 (FW_VERSION >= 150 ? 1 : 0)
@@ -4766,7 +4768,27 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0008275C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 200
+struct A3_B7210 {
+    u8 pad[0x760];
+    vec4 v760;
+    vec4 v770;
+};
+extern "C" void func_0009C550(W_AnimApp *a0, A1_AnimT *a1, s32 a2, A3_B7210 *a3) {
+    float t = a1->t;
+    float s = 1.0f - t;
+    const vec4 &va = a3->v760;
+    const vec4 &vb = a3->v770;
+    paf::PhAppear *app1 = (paf::PhAppear *)a0->app;
+    app1->SetStyle(8, 0x10, va * s + vb * t);
+    paf::PhAppear *app2 = (paf::PhAppear *)a0->app;
+    app2->SetStyle(9, 0x10, va * s + vb * t + vec4(3.0f, -3.0f, 0.0f, 1.0f));
+    paf::PhAppear *app3 = (paf::PhAppear *)a0->app;
+    app3->SetStyle(0x3A, va * s + vb * t);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009C550);
+#endif
 #endif
 
 #if FW_VERSION == 282
@@ -5152,7 +5174,69 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00083B28);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 200
+struct Appear_B84DC {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24();
+    virtual s32 SetStyle(s32, s32, const vec4 &);                           /* +0x28 */
+    virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38();
+    virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48();
+    virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58();
+    virtual void v5C(); virtual void v60(); virtual void v64(); virtual void v68();
+    virtual void v6C(); virtual void v70();
+    virtual s32 GetTexture(paf::SurfaceRCPtr<paf::Surface> &, s32);         /* +0x74 */
+    u8 pad04[0x2C0 - 4];
+    s32 style2C0[1];
+};
+struct Obj_B84DC {
+    u8 pad0[0x1E8];
+    Appear_B84DC *app;
+    Appear_B84DC *GetAppear() { return app; }
+};
+struct Data_B84DC {
+    u8 pad0[0x7C0];
+    float scale0;
+    float scale1;
+};
+/* scales the item icon: the three texture layers keep their own size, or 144x80 for kind 3 */
+extern "C" void func_0009D81C(Obj_B84DC *obj, Ev_81944 *ev, s32, Data_B84DC *d) {
+    float t = ev->f10;
+    float scale = d->scale0 * (1.0f - t) + d->scale1 * t;
+    paf::SurfaceRCPtr<paf::Surface> tex;
+    obj->GetAppear()->GetTexture(tex, 0);
+    bool valid = tex.ptr != 0;
+    if (valid) {
+        vec4 size;
+        s32 kind;
+        ((s32 (*)(s32 *, s32, s32 *))func_0003DEDC)(obj->GetAppear()->style2C0, 0x19, &kind);
+        if (kind == 3) {
+            size = vec4(144.0f, 80.0f, 0.0f, 1.0f) * scale;
+            obj->GetAppear()->SetStyle(0, 0x12, size);
+            obj->GetAppear()->SetStyle(0xE, 0x12, size + vec4(16.0f, 16.0f, 0.0f, 1.0f));
+            obj->GetAppear()->SetStyle(7, 0x12, size + vec4(40.0f, 40.0f, 0.0f, 1.0f));
+        } else {
+            obj->GetAppear()->GetTexture(tex, 0);
+            size = vec4(146.0f, 82.0f, 0.0f, 1.0f);
+            if (tex.ptr->width == size.x && tex.ptr->height == size.y) {
+                obj->GetAppear()->SetStyle(0, 0x12, size * scale);
+            }
+            obj->GetAppear()->GetTexture(tex, 0xE);
+            size = vec4(154.0f, 94.0f, 0.0f, 1.0f);
+            if (tex.ptr->width == size.x && tex.ptr->height == size.y) {
+                obj->GetAppear()->SetStyle(0xE, 0x12, size * scale);
+            }
+            obj->GetAppear()->GetTexture(tex, 7);
+            size = vec4(182.0f, 118.0f, 0.0f, 1.0f);
+            if (tex.ptr->width == size.x && tex.ptr->height == size.y) {
+                obj->GetAppear()->SetStyle(7, 0x12, size * scale);
+            }
+        }
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009D81C);
+#endif
 #endif
 
 #if FW_VERSION < 201

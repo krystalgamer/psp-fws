@@ -481,3 +481,4 @@ func_0001C9EC = _ZN8Obj1C9EC7SetModeEi;
 func_0001D378 = _ZN8Obj1D37812Method_1D378Ev;
 _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1ERKS2_ = func_00012F80;
 func_0005AB0C = _ZN9Seek5AB0C7RequestEiii;
+_ZN8TrackIdsC1ERK12TrackIdAlloc = func_00013548;

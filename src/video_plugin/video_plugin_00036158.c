@@ -43,7 +43,7 @@ Class_00044F70::Class_00044F70()
     m70 = 0x8000;
     m84 = &m80;
     m74 = 0x8000;
-    m64 = 2;
+    m64 = AOUT_STATE_2;
     m78 = 0x8000;
     m5D = 0;
     m3C = 0;
@@ -67,7 +67,7 @@ Class_00044F70::Class_00044F70()
     m70 = 0x8000;
     m84 = &m80;
     m74 = 0x8000;
-    m64 = 2;
+    m64 = AOUT_STATE_2;
     m78 = 0x8000;
     m5D = 0;
     m3C = 0;
@@ -80,7 +80,7 @@ Class_00044F70::Class_00044F70()
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 Class_00044F70::~Class_00044F70() {
-    m64 = 2;
+    m64 = AOUT_STATE_2;
     sceKernelDelayThread(47000);
     func_00036A38((s32) this);
 }
@@ -147,7 +147,7 @@ void Class_00044F70::v4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
         break;
     case 9:
         m44.Lock();
-        if (m64 != 0) {
+        if (m64 != AOUT_STATE_0) {
             m44.Unlock();
             return;
         }
@@ -164,25 +164,25 @@ void Class_00044F70::v4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
                 m40->Post_00035A34((s32)m7C);
             }
             m7C = block;
-            if (m64 != 0) {
+            if (m64 != AOUT_STATE_0) {
                 break;
             }
         }
-        if (m64 == 1) {
+        if (m64 == AOUT_STATE_1) {
             if (m80 != NULL) {
                 AvOutBlock *head = m80;
                 AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, false };
                 m88.Method_2BF9C((s32)&event);
             }
-        } else if (m64 == 2) {
+        } else if (m64 == AOUT_STATE_2) {
             m84 = &m80;
             m6C = -1;
             m80 = NULL;
             m7C = NULL;
-        } else if (m64 == 4) {
-            m64 = 1;
+        } else if (m64 == AOUT_STATE_4) {
+            m64 = AOUT_STATE_1;
         } else {
-            m64 = 3;
+            m64 = AOUT_STATE_3;
         }
         m44.Unlock();
         break;
@@ -248,7 +248,7 @@ void Class_00044F70::v4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
         break;
     case 9:
         m44.Lock();
-        if (m64 != 0) {
+        if (m64 != AOUT_STATE_0) {
             m44.Unlock();
             return;
         }
@@ -256,7 +256,7 @@ void Class_00044F70::v4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
             AvOutBlock *block = m80;
             if (block->unk00) {
                 if (!m5E_103) {
-                    m64 = 1;
+                    m64 = AOUT_STATE_1;
                     break;
                 }
                 m5E_103 = false;
@@ -272,11 +272,11 @@ void Class_00044F70::v4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
                 m40->Post_00035A34((s32)m7C);
             }
             m7C = block;
-            if (m64 != 0) {
+            if (m64 != AOUT_STATE_0) {
                 break;
             }
         }
-        if (m64 == 1) {
+        if (m64 == AOUT_STATE_1) {
             if (m80 != NULL) {
                 AvOutBlock *head = m80;
                 AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, false };
@@ -285,7 +285,7 @@ void Class_00044F70::v4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
                 }
                 m88.Method_2BF9C((s32)&event);
             }
-        } else if (m64 == 2) {
+        } else if (m64 == AOUT_STATE_2) {
             m84 = &m80;
             m6C = -1;
             m80 = NULL;
@@ -294,10 +294,10 @@ void Class_00044F70::v4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
                 m40->Post_00035A34((s32)m7C);
                 m7C = NULL;
             }
-        } else if (m64 == 4) {
-            m64 = 1;
+        } else if (m64 == AOUT_STATE_4) {
+            m64 = AOUT_STATE_1;
         } else {
-            m64 = 3;
+            m64 = AOUT_STATE_3;
         }
         m44.Unlock();
         break;
@@ -329,7 +329,7 @@ void Class_00044F70::v4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
         break;
     case 9:
         m44.Lock();
-        if (m64 != 0) {
+        if (m64 != AOUT_STATE_0) {
             m44.Unlock();
             return;
         }
@@ -346,25 +346,25 @@ void Class_00044F70::v4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
                 m40->Post_00035A34((s32)m7C);
             }
             m7C = block;
-            if (m64 != 0) {
+            if (m64 != AOUT_STATE_0) {
                 break;
             }
         }
-        if (m64 == 1) {
+        if (m64 == AOUT_STATE_1) {
             if (m80 != NULL) {
                 AvOutBlock *head = m80;
                 AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, false };
                 m88.Method_2BF9C((s32)&event);
             }
-        } else if (m64 == 2) {
+        } else if (m64 == AOUT_STATE_2) {
             m84 = &m80;
             m6C = -1;
             m80 = NULL;
             m7C = NULL;
-        } else if (m64 == 4) {
-            m64 = 1;
+        } else if (m64 == AOUT_STATE_4) {
+            m64 = AOUT_STATE_1;
         } else {
-            m64 = 3;
+            m64 = AOUT_STATE_3;
         }
         m44.Unlock();
         break;
@@ -409,7 +409,7 @@ extern "C" s32 func_000363C8(Class_00044F70 *a0);
 s32 func_000363C8(Class_00044F70 *a0) {
     s32 o = (s32)&a0->m44;
     func_0002C600((VideoStateObj *)(o));
-    a0->m64 = 1;
+    a0->m64 = AOUT_STATE_1;
     func_0002C61C((VideoStateObj *)(o));
     return 0;
 }
@@ -419,7 +419,7 @@ s32 func_00036410(Class_00044F70 *arg0) {
 
     temp_s1 = (s32)&arg0->m44;
     func_0002C600((VideoStateObj *)(temp_s1));
-    arg0->m64 = 0;
+    arg0->m64 = AOUT_STATE_0;
     func_0002C61C((VideoStateObj *)(temp_s1));
     return 0;
 }
@@ -430,10 +430,10 @@ s32 func_00036410(Class_00044F70 *arg0) {
 
 s32 Class_00044F70::Method_36454(s32 count) {
     m44.Lock();
-    if (m64 == 3 || m64 == 0) {
-        m64 = 4;
+    if (m64 == AOUT_STATE_3 || m64 == AOUT_STATE_0) {
+        m64 = AOUT_STATE_4;
     }
-    if (m64 == 1 || m64 == 4 || m64 == 2) {
+    if (m64 == AOUT_STATE_1 || m64 == AOUT_STATE_4 || m64 == AOUT_STATE_2) {
         while (count != 0) {
             AvOutBlock *block = m80;
             if (block == NULL) {
@@ -468,10 +468,10 @@ s32 Class_00044F70::Method_36454(s32 count) {
 s32 Class_00044F70::Method_36454(s32 count) {
     bool posted = false;
     m44.Lock();
-    if (m64 == 3 || m64 == 0) {
-        m64 = 4;
+    if (m64 == AOUT_STATE_3 || m64 == AOUT_STATE_0) {
+        m64 = AOUT_STATE_4;
     }
-    if (m64 == 1 || m64 == 4 || m64 == 2) {
+    if (m64 == AOUT_STATE_1 || m64 == AOUT_STATE_4 || m64 == AOUT_STATE_2) {
         while (count != 0) {
             AvOutBlock *block = m80;
             if (block == NULL) {
@@ -518,10 +518,10 @@ s32 Class_00044F70::Method_36454(s32 count) {
 #if FW_VERSION == 103
 s32 Class_00044F70::Method_36454(s32 count) {
     m44.Lock();
-    if (m64 == 3 || m64 == 0) {
-        m64 = 4;
+    if (m64 == AOUT_STATE_3 || m64 == AOUT_STATE_0) {
+        m64 = AOUT_STATE_4;
     }
-    if (m64 == 1 || m64 == 4 || m64 == 2) {
+    if (m64 == AOUT_STATE_1 || m64 == AOUT_STATE_4 || m64 == AOUT_STATE_2) {
         while (count != 0) {
             AvOutBlock *block = m80;
             if (block == NULL) {
@@ -598,7 +598,7 @@ s32 func_0003664C(Class_00044F70 *a) {
     a->m44.Lock();
     func_00035950(a->m40);
     a->m84 = &a->m80;
-    a->m64 = 2;
+    a->m64 = AOUT_STATE_2;
     a->m6C = -1;
     a->m80 = NULL;
     a->m7C = NULL;
@@ -611,7 +611,7 @@ s32 func_0003664C(Class_00044F70 *a) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 Class_00044F70::Flush() {
     m44.Lock();
-    m64 = 2;
+    m64 = AOUT_STATE_2;
     m6C = -1;
     m60 = 0;
     AvOutBlock *block = m80;
@@ -728,16 +728,16 @@ s32 Class_00044F70::Method_36790(AvOutBlock *block) {
             sent = 1;
         } else if (D_00046388 >= 2) {
             D_00046388--;
-        } else if (m64 == 3 && !m80->unk00) {
+        } else if (m64 == AOUT_STATE_3 && !m80->unk00) {
             CMsg msg;
-            m64 = 0;
+            m64 = AOUT_STATE_0;
             msg.type = 9;
             msg.arg0 = 0;
             msg.arg1 = 0;
             msg.arg2 = 0;
             que.Push(&msg);
         }
-        if (!sent && block == m80 && m64 == 1) {
+        if (!sent && block == m80 && m64 == AOUT_STATE_1) {
             AvOutEvent event = { block->unk04, block->unk0C, block->unk20, block->unk08, true, false };
             m88.Method_2BF9C((s32)&event);
         }
@@ -778,16 +778,16 @@ s32 Class_00044F70::Method_36790(AvOutBlock *block) {
             sent = 1;
         } else if (D_00046388 >= 2) {
             D_00046388--;
-        } else if (m64 == 3 && !m80->unk00) {
+        } else if (m64 == AOUT_STATE_3 && !m80->unk00) {
             CMsg msg;
-            m64 = 0;
+            m64 = AOUT_STATE_0;
             msg.type = 9;
             msg.arg0 = 0;
             msg.arg1 = 0;
             msg.arg2 = 0;
             que.Push(&msg);
         }
-        if (!sent && block == m80 && m64 == 1) {
+        if (!sent && block == m80 && m64 == AOUT_STATE_1) {
             AvOutEvent event = { block->unk04, block->unk0C, block->unk20, block->unk08, true, false };
             m88.Method_2BF9C((s32)&event);
         }
@@ -798,7 +798,40 @@ s32 Class_00044F70::Method_36790(AvOutBlock *block) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_00036158", func_00036790);
+s32 Class_00044F70::Method_36790(AvOutBlock *block) {
+    m44.Lock();
+    if (m6C > 0) {
+        if (!block->unk00) {
+            m6C = m6C - 1;
+            m40->Post_00035A34((s32)block);
+            m44.Unlock();
+            return 0;
+        }
+        m6C = -1;
+    } else if (m6C == 0) {
+        m6C = -1;
+        block->unk00 = true;
+    }
+    *m84 = block;
+    m84 = &block->next;
+    block->next = NULL;
+    if (block == m80 && block->unk00) {
+        AvOutEvent event = { block->unk04, block->unk0C, block->unk20, block->unk08, true, false };
+        m5E_103 = true;
+        m64 = AOUT_STATE_1;
+        m88.Method_2BF9C((s32)&event);
+    } else if (m64 == AOUT_STATE_3) {
+        CMsg msg;
+        m64 = AOUT_STATE_0;
+        msg.type = 9;
+        msg.arg0 = 0;
+        msg.arg1 = 0;
+        msg.arg2 = 0;
+        que.Push(&msg);
+    }
+    m44.Unlock();
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

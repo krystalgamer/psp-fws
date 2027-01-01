@@ -1765,12 +1765,7 @@ inline PafViewIter PafViewVec::erase(PafViewIter it) {
 #if FW_VERSION < 201
 struct JobArg_102C { void *a; void *b; };
 extern "C" void InputDevice_PspPad_Lock(void);
-extern "C" void func_0000B054(s32 *);
 #if FW_VERSION >= 150
-struct View_102C {
-    void PageCloseAll();
-    void StopSoundAll();
-};
 extern "C" void func_000048D0(void *);
 #endif
 extern "C" void Job_Start(s32, void *, void *, s32, s32, void *);
@@ -1782,12 +1777,12 @@ void Unk_D_000E15A8::ExecCb(void *view, void (*cb)(const char *)) {
     CritLock_14E4 lock;
     InputDevice_PspPad_Lock();
     InputDevice_PspHprm_Lock();
-    ((View_102C *) view)->PageCloseAll();
-    ((View_102C *) view)->StopSoundAll();
+    ((paf::View *) view)->PageCloseAll();
+    ((paf::View *) view)->StopSoundAll();
 #else
     DispatchLock_102C lock;
     InputDevice_PspPad_Lock();
-    func_0000B054((s32 *) view);
+    ((paf::View *) view)->StopSoundAll();
 #endif
     for (PafViewIter it = vec.begin(); it != vec.end(); it++) {
         if (view == *it) {
@@ -3102,6 +3097,9 @@ struct View_2990;
 s32 func_00009F68(View_2990 *);
 s32 func_000335A8(void *, const char *, void **, u32 *);
 s32 func_00009350(void *, void *, u32);
+void func_0000B98C(View_2990 *);
+void func_0000B7E4(View_2990 *);
+void func_0000B880(View_2990 *);
 void func_0000B638(View_2990 *);
 void func_0000B558(View_2990 *);
 s32 func_00035640(void *, s32, s32, void **, u32 *);
@@ -3121,6 +3119,9 @@ struct ViewArg_2990 {
     u32 f18;
     u32 f1C;
     u32 f20;
+#if FW_VERSION >= 150
+    u32 f24_150;
+#endif
     void *f24;
     s32 f28;
     u32 f2C;
@@ -3149,15 +3150,15 @@ struct View_2990 {
     u32 cb1C;
     u32 f20;
     u32 f24;
+#if FW_VERSION >= 150
+    u32 f28_150;
+#endif
     void *f28;
     u8 f2C[0x0C];
     u8 f38[0x0C];
     u8 f44[0x0C];
-#if FW_VERSION >= 150
-    u32 pad50_150;
-#endif
     void *res;
-    u32 f54, f58, f5C;
+    void *f54, *f58, *f5C;         /* node tables 0x400, 0x500, 0x600 */
     u32 f60[12];
     u32 f90[22];
     u32 fE8;
@@ -3181,7 +3182,7 @@ struct View_2990 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 View_2990::View_2990(const ViewArg_2990 *arg) {
     f00 = 0;
     new (&f04) Str_2990(&arg->f00);
@@ -3190,6 +3191,9 @@ View_2990::View_2990(const ViewArg_2990 *arg) {
     cb1C = arg->f18;
     f20 = arg->f1C;
     f24 = arg->f20;
+#if FW_VERSION >= 150
+    f28_150 = arg->f24_150;
+#endif
     ((void (*)(void *, const Alloc2990<int> &))func_0000A724)(&f2C, Alloc2990<int>());
     ((void (*)(void *, const Alloc2990<short> &))func_0000A75C)(&f38, Alloc2990<short>());
     ((void (*)(void *, const Alloc2990<char> &))func_0000A794)(&f44, Alloc2990<char>());
@@ -3233,7 +3237,11 @@ View_2990::View_2990(const ViewArg_2990 *arg) {
     ((void (*)(void *, const Alloc2990<long> &))func_0000A7EC)(&f1A4, Alloc2990<long>());
     poolMem = NULL;
     pool = NULL;
+#if FW_VERSION >= 150
+    func_000025CC((struct PafRbTree *)&f1B8, (struct PafRbTree *)&arg->f40);
+#else
     func_00001CE0((struct PafRbTree *)&f1B8, (struct PafRbTree *)&arg->f40);
+#endif
     f1C4 = arg->f4C;
     f1E0 = arg->f30;
     f1C8 = NULL;
@@ -3262,16 +3270,34 @@ View_2990::View_2990(const ViewArg_2990 *arg) {
         }
     } else if (arg->f28 != 0) {
         u32 tmp50;
+#if FW_VERSION >= 150
+        if (((void (**(*)(void))(void)) func_0000FCF0)()[5] != 0) {
+            ((void (**(*)(void))(void)) func_0000FCF0)()[5]();
+        }
+#endif
         s32 err = func_00035640(arg->f24, 1, 0, &res, &tmp50);
+#if FW_VERSION >= 150
+        if (((void (**(*)(void))(void)) func_0000FCF0)()[6] != 0) {
+            ((void (**(*)(void))(void)) func_0000FCF0)()[6]();
+        }
+#endif
         if (err != 0) {
             sce_paf_private_printf(D_000D1388, arg->f24, err);
         }
     }
 
     if (res != NULL) {
+#if FW_VERSION >= 150
+        func_0000B98C(this);
+#else
         func_0000B638(this);
+#endif
         if (res != NULL && (f1C4 & 0xC) == 0xC) {
+#if FW_VERSION >= 150
+            func_0000B7E4(this);
+#else
             func_0000B558(this);
+#endif
             void *tbl;
             if (PAF_Resource_DOMGetNodeTable((s32)res, 0x400, (s32 *)&tbl) == 0) {
                 void *nd;
@@ -3281,8 +3307,22 @@ View_2990::View_2990(const ViewArg_2990 *arg) {
                     PAF_Resource_DOMGetNodeNext((s32)nd, (s32 *)&nd);
                 }
             }
+#if FW_VERSION >= 150
+            func_0000B880(this);
+#else
             ((void (*)(void *))func_0000B590)(this);
+#endif
+#if FW_VERSION >= 150
+            if (((void (**(*)(void))(void)) func_0000FCF0)()[5] != 0) {
+                ((void (**(*)(void))(void)) func_0000FCF0)()[5]();
+            }
+#endif
             ((void (*)(void *))func_00010E38)(res);
+#if FW_VERSION >= 150
+            if (((void (**(*)(void))(void)) func_0000FCF0)()[6] != 0) {
+                ((void (**(*)(void))(void)) func_0000FCF0)()[6]();
+            }
+#endif
         }
         if (res != NULL) {
             void *tbl;
@@ -3309,36 +3349,45 @@ View_2990::View_2990(const ViewArg_2990 *arg) {
         }
     }
 
+#if FW_VERSION >= 150
+    /* variable reused for unrelated values (rule 13): keeps hasJs in $s1 */
+    poolSize = 0;
+#else
     int hasJs = 0;
+#endif
     if (res != NULL) {
         void *jsData;
         u32 jsSize;
         if (func_000335A8(res, D_000D1380, &jsData, &jsSize) == 0) {
             if (func_00009350(this, jsData, jsSize) != 0) {
+#if FW_VERSION >= 150
+                poolSize = 1;
+#else
                 hasJs = 1;
+#endif
             }
         }
     }
     if (cb1C != 0) {
         ((void (*)(void *))cb1C)(this);
     }
+#if FW_VERSION >= 150
+    if (poolSize) {
+#else
     if (hasJs) {
+#endif
         func_00009F68(this);
     }
     f00 = 1;
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_00002990);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini", func_0000355C);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini", func_00002F4C);
 #endif
 
 #if FW_VERSION < 201
@@ -6297,13 +6346,11 @@ INCLUDE_ASM("nonmatchings/pafmini", func_00009F74);
 #endif
 
 #if FW_VERSION < 200
-extern "C" void func_0000B054(s32 *a0);
-
-extern "C" void func_0000B054(s32 *a0) {
+void paf::View::StopSoundAll() {
     s32 sp0;
     s32 sp4;
-    if (a0[(0x50 + PAF_P4_150) / 4] == 0) return;
-    if (PAF_Resource_DOMGetNodeTable(a0[(0x50 + PAF_P4_150) / 4], 0x600, &sp0) != 0) return;
+    if (this->resource == 0) return;
+    if (PAF_Resource_DOMGetNodeTable(this->resource, 0x600, &sp0) != 0) return;
     PAF_Resource_DOMGetNodeFirstChild(sp0, (s32) &sp4);
     while (sp4 != 0) {
         ((void(*)(void *,s32))func_00002128)((void *) D_000E15A8, sp4);
@@ -6496,59 +6543,50 @@ struct Ctx_B7E4 {
     void (*lock)(void);
     void (*unlock)(void);
 };
-struct View_B7E4 {
-    u8 pad00[0x54];
-    void *res;
-    void *f58;
-    void *f5C;
-    void *f60;
-    u8 pad64[0x1E4 - 0x64];
-    s32 f1E4;
-};
 
-extern "C" void func_0000B7E4(View_B7E4 *p) {
+extern "C" void func_0000B7E4(View_2990 *p) {
     u32 sz;
-    if (p->f1E4 != 0) return;
+    if (p->f1E0 != 0) return;
     if (((Ctx_B7E4 *(*)(void))func_0000FCF0)()->lock != NULL) {
         ((Ctx_B7E4 *(*)(void))func_0000FCF0)()->lock();
     }
-    func_0003635C((Res_11418 *)p->res, 0x400, &p->f58, &sz);
+    func_0003635C((Res_11418 *)p->res, 0x400, &p->f54, &sz);
     if (((Ctx_B7E4 *(*)(void))func_0000FCF0)()->unlock != NULL) {
         ((Ctx_B7E4 *(*)(void))func_0000FCF0)()->unlock();
     }
 }
 
-extern "C" void func_0000B880(View_B7E4 *p) {
-    if (p->f1E4 != 0) return;
+extern "C" void func_0000B880(View_2990 *p) {
+    if (p->f1E0 != 0) return;
+    ((void (*)(void *))func_00011C1C)(p->f54);
+    p->f54 = 0;
+}
+
+extern "C" void func_0000B8B8(View_2990 *p) {
+    u32 sz;
+    if (p->f1E0 != 0) return;
+    if (((Ctx_B7E4 *(*)(void))func_0000FCF0)()->lock != NULL) {
+        ((Ctx_B7E4 *(*)(void))func_0000FCF0)()->lock();
+    }
+    func_0003635C((Res_11418 *)p->res, 0x500, &p->f58, &sz);
+    if (((Ctx_B7E4 *(*)(void))func_0000FCF0)()->unlock != NULL) {
+        ((Ctx_B7E4 *(*)(void))func_0000FCF0)()->unlock();
+    }
+}
+
+extern "C" void func_0000B954(View_2990 *p) {
+    if (p->f1E0 != 0) return;
     ((void (*)(void *))func_00011C1C)(p->f58);
     p->f58 = 0;
 }
 
-extern "C" void func_0000B8B8(View_B7E4 *p) {
+extern "C" void func_0000B98C(View_2990 *p) {
     u32 sz;
-    if (p->f1E4 != 0) return;
+    if (p->f1E0 != 0) return;
     if (((Ctx_B7E4 *(*)(void))func_0000FCF0)()->lock != NULL) {
         ((Ctx_B7E4 *(*)(void))func_0000FCF0)()->lock();
     }
-    func_0003635C((Res_11418 *)p->res, 0x500, &p->f5C, &sz);
-    if (((Ctx_B7E4 *(*)(void))func_0000FCF0)()->unlock != NULL) {
-        ((Ctx_B7E4 *(*)(void))func_0000FCF0)()->unlock();
-    }
-}
-
-extern "C" void func_0000B954(View_B7E4 *p) {
-    if (p->f1E4 != 0) return;
-    ((void (*)(void *))func_00011C1C)(p->f5C);
-    p->f5C = 0;
-}
-
-extern "C" void func_0000B98C(View_B7E4 *p) {
-    u32 sz;
-    if (p->f1E4 != 0) return;
-    if (((Ctx_B7E4 *(*)(void))func_0000FCF0)()->lock != NULL) {
-        ((Ctx_B7E4 *(*)(void))func_0000FCF0)()->lock();
-    }
-    func_0003635C((Res_11418 *)p->res, 0x600, &p->f60, &sz);
+    func_0003635C((Res_11418 *)p->res, 0x600, &p->f5C, &sz);
     if (((Ctx_B7E4 *(*)(void))func_0000FCF0)()->unlock != NULL) {
         ((Ctx_B7E4 *(*)(void))func_0000FCF0)()->unlock();
     }
