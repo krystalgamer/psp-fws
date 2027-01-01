@@ -29,7 +29,7 @@ void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
         w = p->jobMgr;
         this->jobId = Job_Start(0, (M2C_UNK *) func_0000BD50, this, -1, -1, (M2C_UNK *) func_0000BDD0);
         func_000126C0(w, this->jobId);
-        func_00012714((struct SdMgr12714 *)this->owner->jobMgr, this->jobId, 2);
+        func_00012714((struct SdMgr12714 *)this->owner->jobMgr, (void *) this->jobId, 2);
     }
 }
 
@@ -88,7 +88,7 @@ void func_0000BDD0(s32 arg0, Class_00025160 *arg1, s32 arg2, s32 arg3) {
     if (arg1 == NULL) {
         return;
     }
-    func_00012714((struct SdMgr12714 *)arg1->owner->jobMgr, arg2, 3);
+    func_00012714((struct SdMgr12714 *)arg1->owner->jobMgr, (void *) arg2, 3);
     if (arg1->owner->unk51 != 0) {
         arg1->Reset();
         arg1->unk14 = -1;
@@ -136,7 +136,7 @@ s32 func_00013960(SdPreviewLoader *obj, s32 arg1) {
     job = Job_Start(0, (M2C_UNK *) func_0000BD50, obj, -1, -1, (M2C_UNK *) func_0000BDD0);
     obj->jobId = job;
     func_000126C0(w, job);
-    func_00012714((struct SdMgr12714 *)obj->owner->jobMgr, obj->jobId, 2);
+    func_00012714((struct SdMgr12714 *)obj->owner->jobMgr, (void *) obj->jobId, 2);
     return 1;
 }
 

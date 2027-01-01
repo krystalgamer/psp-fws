@@ -184,7 +184,7 @@ extern "C" void func_00006688(s32 a0, Obj6688 *self, s32 a2, u32 code) {
     if (self == 0) {
         return;
     }
-    func_0000E554((struct SdMgrE554 *) self->f18, a2, 3);
+    func_0000E554((struct SdMgrE554 *) self->f18, (void *) a2, 3);
     if (self->f51 != 0) {
         return;
     }
@@ -313,7 +313,7 @@ extern "C" void func_00007B18(s32 cancel, SuPageCtx *ctx) {
             void *jobMgr = ctx->jobMgr;
             D_00021CB0 = Job_Start(0, (M2C_UNK *) func_00007CB4, ctx, -1, -1, (M2C_UNK *) func_00006A64);
             func_0000E500(jobMgr, D_00021CB0);
-            func_0000E554((struct SdMgrE554 *) ctx->jobMgr, D_00021CB0, 2);
+            func_0000E554((struct SdMgrE554 *) ctx->jobMgr, (void *) D_00021CB0, 2);
         }
     } else {
         func_000080E0(ctx, 0);
@@ -407,7 +407,7 @@ extern "C" void func_00006A64(s32 a0, Obj6A64 *self, s32 a2, u32 code) {
     }
     func_0000D850(self->f2C);
     D_00021CB0 = 0;
-    func_0000E554((struct SdMgrE554 *)self->f18, a2, 3);
+    func_0000E554((struct SdMgrE554 *)self->f18, (void *) a2, 3);
     if (self->f51 != 0) {
         return;
     }
@@ -626,7 +626,7 @@ extern "C" void func_00006D58(s32 cancelled, Obj72F0 *self, s32 job, u32 err) {
     }
     D_00021CB0 = 0;
     func_0000D850(self->unk2C);
-    func_0000E554((struct SdMgrE554 *)self->unk18, job, 3);
+    func_0000E554((struct SdMgrE554 *)self->unk18, (void *) job, 3);
     if (self->unk51 != 0) {
         return;
     }
@@ -751,7 +751,7 @@ extern "C" void func_00007050(s32 arg0, Obj72F0 *arg1) {
         void *obj18 = arg1->unk18;
         s32 job = Job_Start(0, (s32 *)func_00006B8C, arg1, -1, -1, (s32 *)func_00006D58);
         func_0000E500(obj18, job);
-        func_0000E554((struct SdMgrE554 *)arg1->unk18, job, 2);
+        func_0000E554((struct SdMgrE554 *)arg1->unk18, (void *) job, 2);
         ((Str_000020C4 *)&sp)->~Str_000020C4();
     } else if (sp24 == 1) {
 #if FW_VERSION >= 103
@@ -883,7 +883,7 @@ extern "C" void func_00008AC8(s32 cancel, SuPageCtx *ctx) {
         void *jobMgr = ctx->jobMgr;
         s32 job = Job_Start(0, (M2C_UNK *) func_00006CD4, ctx, -1, -1, (M2C_UNK *) func_00006D58);
         func_0000E500(jobMgr, job);
-        func_0000E554((struct SdMgrE554 *) ctx->jobMgr, job, 2);
+        func_0000E554((struct SdMgrE554 *) ctx->jobMgr, (void *) job, 2);
     } else {
         func_000065FC(0);
         func_000081E4(ctx, 0);
@@ -1203,7 +1203,7 @@ void func_00007C24(s32 cancel, SuPageCtx *ctx) {
                     void *jobMgr = ctx->jobMgr;
                     s32 job = Job_Start(0, (M2C_UNK *) func_00007E9C, ctx, -1, -1, (M2C_UNK *) func_000092F0);
                     func_0000E500(jobMgr, job);
-                    func_0000E554((struct SdMgrE554 *) ctx->jobMgr, job, 2);
+                    func_0000E554((struct SdMgrE554 *) ctx->jobMgr, (void *) job, 2);
                 }
             }
         } else {
@@ -1257,7 +1257,7 @@ void func_00007C24(s32 cancel, SuPageCtx *ctx) {
                     void *jobMgr = ctx->jobMgr;
                     s32 job = Job_Start(0, (M2C_UNK *) func_00007E9C, ctx, -1, -1, (M2C_UNK *) func_000092F0);
                     func_0000E500(jobMgr, job);
-                    func_0000E554((struct SdMgrE554 *) ctx->jobMgr, job, 2);
+                    func_0000E554((struct SdMgrE554 *) ctx->jobMgr, (void *) job, 2);
                 }
             }
         } else {
@@ -1311,7 +1311,7 @@ void func_00007C24(s32 cancel, SuPageCtx *ctx) {
                     void *jobMgr = ctx->jobMgr;
                     s32 job = Job_Start(0, (M2C_UNK *) func_00007E9C, ctx, -1, -1, (M2C_UNK *) func_000092F0);
                     func_0000E500(jobMgr, job);
-                    func_0000E554((struct SdMgrE554 *) ctx->jobMgr, job, 2);
+                    func_0000E554((struct SdMgrE554 *) ctx->jobMgr, (void *) job, 2);
                 }
             }
         } else {
@@ -1368,7 +1368,7 @@ extern "C" void func_000092F0(s32 a0, Obj6A64 *self, s32 a2, u32 code) {
     }
     func_00010104(2, 1);
     func_0000D850(self->f2C);
-    func_0000E554((struct SdMgrE554 *)self->f18, a2, 3);
+    func_0000E554((struct SdMgrE554 *)self->f18, (void *) a2, 3);
     if (self->f51 != 0) {
         return;
     }
@@ -1411,7 +1411,7 @@ extern "C" void func_000092F0(s32 a0, Obj6A64 *o, s32 a2, u32 code) {
     func_0000F778((void *) o->f2C, 0);
     func_00010104(2, 1);
     func_0000D850(o->f2C);
-    func_0000E554((struct SdMgrE554 *)o->f18, a2, 3);
+    func_0000E554((struct SdMgrE554 *)o->f18, (void *) a2, 3);
     if (o->f51 != 0) {
         return;
     }
@@ -2187,7 +2187,7 @@ extern "C" void func_00009FA8(s32 cancel, SuPageCtx *ctx) {
         void *w = ctx->jobMgr;
         s32 job = Job_Start(0, (M2C_UNK *) func_00008C80, ctx, -1, -1, (M2C_UNK *) func_00008E44);
         func_0000E500(w, job);
-        func_0000E554((struct SdMgrE554 *) ctx->jobMgr, job, 2);
+        func_0000E554((struct SdMgrE554 *) ctx->jobMgr, (void *) job, 2);
         vsh::BusyIcon_Inc();
     } else {
         paf::PhXmList *l = ctx->list;

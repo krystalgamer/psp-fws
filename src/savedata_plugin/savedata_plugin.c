@@ -1087,7 +1087,7 @@ void func_00000B18(SuPageCtx *obj, s32 err) {
             job = Job_Start(0, (M2C_UNK *) func_00000ED0, D_00022EE0, -1, -1, (M2C_UNK *) func_00000F54);
             func_0000E500(jm, job);
         }
-        func_0000E554((struct SdMgrE554 *)obj->jobMgr, job, 2);
+        func_0000E554((struct SdMgrE554 *)obj->jobMgr, (void *) job, 2);
         break;
     }
     }
@@ -1228,7 +1228,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000ED0);
 #if FW_VERSION < 201
 /* the job manager keeps a state per job (2: running, 3: finished) */
 static inline void SetJobState(void *jobMgr, s32 job, s32 state) {
-    func_0000E554((struct SdMgrE554 *) jobMgr, job, state);
+    func_0000E554((struct SdMgrE554 *) jobMgr, (void *) job, state);
 }
 
 static inline void FadeInList(paf::PhXmList *list, float time) {
@@ -1362,7 +1362,7 @@ extern "C" const char D_00021A1C[];
 #if FW_VERSION < 103
 extern "C" void func_0000150C(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
     vsh::BusyIcon_Dec();
-    func_0000E554((struct SdMgrE554 *) ctx->jobMgr, job, 3);
+    func_0000E554((struct SdMgrE554 *) ctx->jobMgr, (void *) job, 3);
     if (ctx->unk51 != 0) return;
     if (err != 0) return;
     if (res < 0) return;

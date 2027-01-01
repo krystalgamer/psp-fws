@@ -1036,7 +1036,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000608C);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_000071BC(const char *dirName, SdSaveParam *param, s32 *outNeeded);
 
-extern "C" s32 func_00006BC0(SuStateObj *arg0, SdSaveParam *param, s32 *outNeeded) {
+extern "C" s32 func_00006BC0(SuStateObj *arg0, SdSaveParam *param, s32 *outNeeded, s32, s32) {
     if (MsInserted() == 0) {
         return 0x80101001;
     }
@@ -1750,7 +1750,7 @@ s32 func_00006E18(SdPreviewLoader *o) {
     r = (s32)p->jobMgr;
     o->jobId = Job_Start(0, (M2C_UNK *) func_0000B580, o, -1, -1, (M2C_UNK *) func_00006DFC);
     func_000126C0((void *) r, o->jobId);
-    func_00012714((struct SdMgr12714 *)o->owner->jobMgr, o->jobId, 3);
+    func_00012714((struct SdMgr12714 *)o->owner->jobMgr, (void *) o->jobId, 3);
     return 1;
 }
 #endif
@@ -2645,7 +2645,7 @@ void func_00007E0C(s32 a, SuListPage *self, s32 job, s32 flag) {
     s32 idx;
     void *obj;
     Class_00025348 *c;
-    func_00012714((struct SdMgr12714 *)self->ctx->jobMgr, job, 3);
+    func_00012714((struct SdMgr12714 *)self->ctx->jobMgr, (void *) job, 3);
     q = (SuPageCtx *)(self->ctx);
     if (q->unk51 != 0) {
         return;

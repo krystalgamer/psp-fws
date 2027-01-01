@@ -625,7 +625,7 @@
     "func_00012504": "void func_00012504(void *arg0, s8 arg1);",
     "func_000125A0": "s32 func_000125A0(SuRdr *p, void *buf, s32 unused2, s32 unused3);",
     "func_000126C0": "void func_000126C0(void *arg0, s32 arg1);",
-    "func_00012714": "void func_00012714(void *w, s32 job, s32 n);",
+    "func_00012714": "void func_00012714(void *w, void *job, s32 n);",
     "func_000127D8": "s32 func_000127D8(s32 arg0);",
     "func_00012848": "s32 func_00012848(s32, s32, s32, s32, s32);",
     "func_00012928": "void func_00012928(struct Unk_func_00012928_0 *arg0);",

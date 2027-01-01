@@ -168,7 +168,7 @@ extern "C" void func_00000D40(void) {
     void *jobMgr = D_000205B0->jobMgr;
     s32 job = Job_Start(0, (M2C_UNK *) func_00000E3C, D_000205B0, -1, -1, (M2C_UNK *) func_00000F80);
     func_000126C0(jobMgr, job);
-    func_00012714((struct SdMgr12714 *) D_000205B0->jobMgr, job, 2);
+    func_00012714((struct SdMgr12714 *) D_000205B0->jobMgr, (void *) job, 2);
 }
 #endif
 
@@ -200,7 +200,7 @@ extern "C" void func_00000DC4(void) {
     void *jobMgr = D_000205B0->jobMgr;
     s32 job = Job_Start(0, (M2C_UNK *) func_00000E3C, D_000205B0, -1, -1, (M2C_UNK *) func_00000F7C);
     func_000126C0(jobMgr, job);
-    func_00012714((struct SdMgr12714 *) D_000205B0->jobMgr, job, 2);
+    func_00012714((struct SdMgr12714 *) D_000205B0->jobMgr, (void *) job, 2);
 }
 #endif
 
@@ -218,7 +218,7 @@ void func_00000D7C(void) {
     void *jobMgr = D_000205B0->jobMgr;
     s32 job = Job_Start(0, (M2C_UNK *) func_00000E3C, D_000205B0, -1, -1, (M2C_UNK *) func_00000EA4);
     func_000126C0(jobMgr, job);
-    func_00012714((struct SdMgr12714 *) D_000205B0->jobMgr, job, 2);
+    func_00012714((struct SdMgr12714 *) D_000205B0->jobMgr, (void *) job, 2);
 }
 #endif
 
@@ -255,10 +255,10 @@ extern "C" void func_00000F80(s32 err, SuPageCtx *o, s32 job, s32 res) {
     }
     func_0000E8C0((SuStateObj *) o->unk2C, 0);
     if (o->unk51 != 0) {
-        func_00012714((struct SdMgr12714 *) o->jobMgr, job, 3);
+        func_00012714((struct SdMgr12714 *) o->jobMgr, (void *) job, 3);
         return;
     }
-    func_00012714((struct SdMgr12714 *) o->jobMgr, job, 3);
+    func_00012714((struct SdMgr12714 *) o->jobMgr, (void *) job, 3);
     if (err != 0) return;
     if (res < 0) {
         if (res == (s32) 0x80101001) {
@@ -298,7 +298,7 @@ extern "C" void func_00000F7C(s32 err, SuPageCtx *o, s32 job, s32 res) {
 #if FW_VERSION >= 103
     func_0000E8C0((SuStateObj *) o->unk2C, 0);
 #endif
-    func_00012714((struct SdMgr12714 *) o->jobMgr, job, 3);
+    func_00012714((struct SdMgr12714 *) o->jobMgr, (void *) job, 3);
     if (o->unk51 != 0) return;
     if (err != 0) return;
     if (res < 0) {
@@ -342,7 +342,7 @@ struct Su0EA4 {
 #if FW_VERSION == 100
 extern "C" void func_00000EA4(s32 err, Su0EA4 *o, s32 job, s32 res) {
     void *j = o->unk18;
-    func_00012714((struct SdMgr12714 *)j, job, 3);
+    func_00012714((struct SdMgr12714 *)j, (void *) job, 3);
     if (o->unk51 != 0) return;
     if (err != 0) return;
     if (res < 0) {

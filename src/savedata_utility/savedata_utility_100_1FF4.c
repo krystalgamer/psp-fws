@@ -330,6 +330,10 @@ extern const float D_0002456C;
 
 
 
+
+
+
+
 /* save mode: one new-data item, then ask to save (mode 2) or to overwrite (mode 1) */
 s32 func_000024F0(struct Sd2248 *o, s32 a, s32 b) {
     o->unk38->SetItemType(7, 0xFFFF);
@@ -743,7 +747,7 @@ s32 func_00002B34(struct Sd2738 *o, s32 a, s32 b) {
     void *w = ((SuPageCtx *)(o))->jobMgr;
     s32 job = Job_Start(0, (s32 *) func_00002C84, o, -1, -1, (s32 *) func_00002CD0);
     func_000126C0(w, job);
-    func_00012714((struct SdMgr12714 *)((SuPageCtx *)(o))->jobMgr, job, 2);
+    func_00012714((struct SdMgr12714 *)((SuPageCtx *)(o))->jobMgr, (void *) job, 2);
     return 0;
 }
 #endif
@@ -765,7 +769,36 @@ s32 func_00002C84(SuPageCtx *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_100_1FF4", func_00002D00);
+extern "C" void func_00002D00(s32 result, SuPageCtx *o, s32 job, s32 code) {
+    if (o == 0) {
+        return;
+    }
+    func_0000E8C0((SuStateObj *) o->unk2C, 0);
+    if (o->unk51 != 0) {
+        func_00012714((struct SdMgr12714 *)o->jobMgr, (void *) job, 3);
+        return;
+    }
+    func_00012714((struct SdMgr12714 *)o->jobMgr, (void *) job, 3);
+    if (result != 0) {
+        return;
+    }
+    paf::PhWidget *root;
+    if (code < 0) {
+        o->unk58 = 7;
+    } else {
+        func_000142C4(3, 1);
+        root = (paf::PhWidget *) o->host->GetView24()->PageRoot((const char *)&D_00024494);
+        if (root != 0) {
+            goto has_root;
+        }
+    }
+    o->unk58 = 4;
+    return;
+has_root:
+    o->pageMgr->v10(root);
+    func_00008210(o->pageMgr);
+    o->unk58 = 4;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_100_1FF4", func_00002E00);
 
@@ -774,8 +807,73 @@ void func_00002F68(void) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_100_1FF4", func_0000311C);
+#if FW_VERSION == 102
+extern "C" void func_0000311C(s32 result, SuPageCtx *o, s32 job, s32 code) {
+#if FW_VERSION == 102
+    vsh::BusyIcon_Dec();
+#endif
+    if (o == 0) {
+        return;
+    }
+#if FW_VERSION >= 103
+    func_0000E8C0((SuStateObj *) o->unk2C, 0);
+#endif
+    func_00012714((struct SdMgr12714 *)o->jobMgr, (void *) job, 3);
+    if (o->unk51 != 0) {
+        return;
+    }
+    if (result != 0) {
+        return;
+    }
+    paf::PhWidget *root;
+    if (code < 0) {
+        o->unk58 = 7;
+    } else {
+        func_000142C4(3, 1);
+        root = (paf::PhWidget *) o->host->GetView24()->PageRoot((const char *)&D_00024494);
+        if (root != 0) {
+            goto has_root;
+        }
+    }
+    o->unk58 = 4;
+    return;
+has_root:
+    o->pageMgr->v10(root);
+    func_00008210(o->pageMgr);
+    o->unk58 = 4;
+}
+#endif
+
+#if FW_VERSION == 103
+extern "C" void func_0000311C(s32 result, SuPageCtx *o, s32 job, s32 code) {
+    if (o == 0) {
+        return;
+    }
+    func_0000E8C0((SuStateObj *) o->unk2C, 0);
+    func_00012714((struct SdMgr12714 *)o->jobMgr, (void *) job, 3);
+    if (o->unk51 != 0) {
+        return;
+    }
+    if (result != 0) {
+        return;
+    }
+    paf::PhWidget *root;
+    if (code < 0) {
+        o->unk58 = 7;
+    } else {
+        func_000142C4(3, 1);
+        root = (paf::PhWidget *) o->host->GetView24()->PageRoot((const char *)&D_00024494);
+        if (root != 0) {
+            goto has_root;
+        }
+    }
+    o->unk58 = 4;
+    return;
+has_root:
+    o->pageMgr->v10(root);
+    func_00008210(o->pageMgr);
+    o->unk58 = 4;
+}
 #endif
 
 #if FW_VERSION < 250
@@ -814,7 +912,7 @@ struct Su2CD0 {
 void func_00002CD0(s32 arg0, Su2CD0 *o, s32 arg2, s32 arg3) {
     void *root;
     void *j = o->unk18;
-    func_00012714((struct SdMgr12714 *)j, arg2, 3);
+    func_00012714((struct SdMgr12714 *)j, (void *) arg2, 3);
     if (o->unk51 != 0) {
         return;
     }
