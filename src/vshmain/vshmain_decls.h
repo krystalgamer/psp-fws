@@ -1298,7 +1298,7 @@ typedef struct VmMainIfaceB8 {
 
 /* interface 1 of the main object's view */
 typedef struct VmMainIfaceBC {
-    void (*unk0)(s32 a);
+    s32 (*unk0)(s32 a);
     void (*unk4)(void);
     void *unk8[4];
     void (*unk18)(s32 a);

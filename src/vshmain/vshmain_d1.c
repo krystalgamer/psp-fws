@@ -45,14 +45,6 @@ void func_0001E734(paf::PhHandler *arg0) {
 #endif
 
 #if FW_VERSION == 152
-extern const struct { char s[12]; } __attribute__((packed, aligned(4))) s_snd_cancel = { "snd_cancel" };
-
-INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0002ACB4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0002ACC4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0002ACD4);
-
 void func_00014A8C(void) {
     VmBarItem *cur;
 
@@ -74,14 +66,6 @@ void func_00014D94(void) {
 #endif
 
 #if FW_VERSION == 151
-extern const struct { char s[12]; } __attribute__((packed, aligned(4))) s_snd_cancel = { "snd_cancel" };
-
-INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0002ACB4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0002ACC4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0002ACD4);
-
 void func_00014A8C(void) {
     VmBarItem *cur;
 
@@ -99,14 +83,6 @@ void func_00014A8C(void) {
 #endif
 
 #if FW_VERSION == 150
-extern const struct { char s[12]; } __attribute__((packed, aligned(4))) s_snd_cancel = { "snd_cancel" };
-
-INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0002ACB4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0002ACC4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0002ACD4);
-
 void func_00014A8C(void) {
     VmBarItem *cur;
 
@@ -192,8 +168,8 @@ void func_000122D4(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
             sceVshCommonGui_01B60A5C(D_0003089C->unk70, 200.0f, 0.0f);
         }
         D_0003089C->unk56 = 0;
-        vsh::OptionMenu::Close(D_0001DEE8, D_0002ACB4, 0);
-        D_0001DEE8->PageActivate(D_0002ACC4);
+        vsh::OptionMenu::Close(D_0001DEE8, "page_optionmenu", 0);
+        D_0001DEE8->PageActivate("page_topmenu");
     }
 }
 #endif
@@ -210,24 +186,14 @@ void func_00010208(void) {
 }
 #endif
 
-#if FW_VERSION < 103
-INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0002ACB4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0002ACC4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0002ACD4);
-#endif
-
 #if FW_VERSION == 100
-INCLUDE_RODATA("nonmatchings/vshmain_d1", D_00018768);
-
 void func_00010210(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
     if (!((ev->unk8 >> 8) & 0x80)) {
         if (D_0003089C->unk70 != 0) {
             sceVshCommonGui_01B60A5C(D_0003089C->unk70, 200.0f, 0.0f);
         }
-        vsh::OptionMenu::Close(D_0001A9C0, D_0002ACB4, 0);
-        D_0001A9C0->PageActivate(D_0002ACC4);
+        vsh::OptionMenu::Close(D_0001A9C0, "page_optionmenu", 0);
+        D_0001A9C0->PageActivate("page_topmenu");
     }
 }
 #endif
@@ -239,8 +205,8 @@ void func_00010210(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
             sceVshCommonGui_01B60A5C(D_0003089C->unk70, 200.0f, 0.0f);
         }
         D_0003089C->unk56 = 0;
-        vsh::OptionMenu::Close(D_0001DEE8, D_0002ACB4, 0);
-        D_0001DEE8->PageActivate(D_0002ACC4);
+        vsh::OptionMenu::Close(D_0001DEE8, "page_optionmenu", 0);
+        D_0001DEE8->PageActivate("page_topmenu");
     }
 }
 #endif
@@ -248,13 +214,13 @@ void func_00010210(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00010210(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
     if (!((ev->unk8 >> 8) & 0x80) && D_0003089C->unk58 <= 0) {
-        D_0003089C->unk5C->PlaySound(s_snd_cancel.s);
+        D_0003089C->unk5C->PlaySound("snd_cancel");
         if (D_0003089C->unk70 != 0) {
             sceVshCommonGui_01B60A5C(D_0003089C->unk70, 200.0f, 0.0f);
         }
         D_0003089C->unk57 = 0;
-        vsh::OptionMenu::Close(D_00020E80, D_0002ACB4, 0);
-        D_00020E80->PageActivate(D_0002ACC4);
+        vsh::OptionMenu::Close(D_00020E80, "page_optionmenu", 0);
+        D_00020E80->PageActivate("page_topmenu");
     }
 }
 #endif
@@ -282,18 +248,48 @@ void func_0001E92C(paf::PhWidget *w, VmListItem *item) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0002ACB4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0002ACC4);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION < 150
+#define VM_CURRENT_ITEM func_0000A82C
+#define VM_ITEM_LABEL func_0000C208
+#define VM_EXEC_MENU func_000074D0
+#define VM_LABEL_INFO 6
+extern "C" VmItemLabel *func_0000C208(Unk_D_0003089C *m, VmBarItem *item, s32 idx);
+#else
+#define VM_CURRENT_ITEM func_0000CB1C
+#define VM_ITEM_LABEL func_0000CEFC
+#define VM_EXEC_MENU func_00007CF0
+#define VM_LABEL_INFO 5
+extern "C" VmItemLabel *func_0000CEFC(Unk_D_0003089C *m, VmBarItem *item, s32 idx);
 #endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_d1", func_000121D4);
+/* an item of the option menu was selected: 0x121D4 at 1.02/1.03, 0x14C74 at 1.50-1.52 */
+#if FW_VERSION < 150
+extern "C" void func_000121D4(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
+#else
+extern "C" void func_00014C74(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
 #endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_d1", func_00014C74);
+    /* a loop that runs once: its counter is the callee-saved register the function saves but never uses */
+    for (s32 i = 0; i < 1; i++) {
+        if (D_0003089C->unk58 > 0) {
+            return;
+        }
+    }
+    VmItemLabel *label = VM_ITEM_LABEL(D_0003089C, VM_CURRENT_ITEM(D_0003089C), ev->unkC);
+    if (label == 0 || label->unk1C == -1) {
+        return;
+    }
+    if (label->unk102_18) {
+        D_0003089C->unk5C->PlaySound("snd_decide");
+    }
+#if FW_VERSION < 150
+    vsh::OptionMenu::Hide();
+#endif
+    if (label->unk18 == 1 && label->unk1C == VM_LABEL_INFO) {
+        D_0003089C->unkBC->unk0(VM_LABEL_INFO);
+    } else {
+        VM_EXEC_MENU(label->unk18, label->unk1C);
+    }
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
@@ -301,7 +297,7 @@ extern "C" void func_00014DF8(paf::PhWidget *w, paf::PhTimer *t, int n, void *ar
 extern "C" void func_00014CB0(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
     func_0001228C(D_0003089C, 1);
     D_0003089C->unk150_68 = 1;
-    vsh::OptionMenu::Close(D_00020E80, D_0002ACB4, 0);
+    vsh::OptionMenu::Close(D_00020E80, "page_optionmenu", 0);
     if ((u8) w->KillTimerCB(0x7B)) {
         func_0001228C(D_0003089C, 0);
     }
@@ -314,7 +310,7 @@ extern "C" void func_00014DF8(paf::PhWidget *w, paf::PhTimer *t, int n, void *ar
 extern "C" void func_00014D54_v150(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
     func_0001228C(D_0003089C, 1);
     D_0003089C->unk150_68 = 1;
-    vsh::OptionMenu::Close(D_00020E80, D_0002ACB4, 0);
+    vsh::OptionMenu::Close(D_00020E80, "page_optionmenu", 0);
     if ((u8) w->KillTimerCB(0x7B)) {
         func_0001228C(D_0003089C, 0);
     }
@@ -328,7 +324,7 @@ extern "C" void func_00014DF8(paf::PhWidget *w, paf::PhTimer *t, int n, void *ar
     if (D_0003089C->unk70 != 0) {
         sceVshCommonGui_01B60A5C(D_0003089C->unk70, 0.0f, 0.0f);
     }
-    D_0001A9C0->PageActivate(D_0002ACC4);
+    D_0001A9C0->PageActivate("page_topmenu");
     Unk_D_0003089C *m = D_0003089C;
     m->unk150_68 = 0;
     func_0001228C(m, 0);
@@ -343,7 +339,7 @@ static inline s32 VmEventItem(paf::PhEvent *ev) { return ev->unkC; }
 
 #if FW_VERSION == 100
 void func_00010328(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
-    sce_paf_private_printf(D_0002ACD4, ev->unkC);
+    sce_paf_private_printf("mlist getvalue : %d\n", ev->unkC);
     s32 r = func_000166FC(D_0003089C, VmEventItem(ev));
     if (r != -1) {
         func_00006378(func_00016814(D_0003089C, VmEventItem(ev)), r);
@@ -352,7 +348,7 @@ void func_00010328(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
 }
 
 void func_0001EA7C(paf::PhWidget *w) {
-    vsh::OptionMenu::Close(D_0001A9C0, D_0002ACB4, 0);
+    vsh::OptionMenu::Close(D_0001A9C0, "page_optionmenu", 0);
     w->SetTimeout(0x378, 200.0f, func_00010400, 0);
 }
 #endif
@@ -362,7 +358,7 @@ extern "C" void func_00010400(paf::PhWidget *w, paf::PhTimer *t, int n, void *ar
 void func_0001EA7C(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
     func_0000FC50(D_0003089C, 1);
     D_0003089C->unk57 = 1;
-    vsh::OptionMenu::Close(D_0001DEE8, D_0002ACB4, 0);
+    vsh::OptionMenu::Close(D_0001DEE8, "page_optionmenu", 0);
     w->SetTimeout(0x378, 200.0f, func_00010400, 0);
 }
 #endif
@@ -372,8 +368,8 @@ void func_00010400(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
     if (D_0003089C->unk70 != 0) {
         sceVshCommonGui_01B60A5C(D_0003089C->unk70, 0.0f, 0.0f);
     }
-    D_0001A9C0->PageClose(D_00018768);
-    D_0001A9C0->PageActivate(D_0002ACC4);
+    D_0001A9C0->PageClose("page_info");
+    D_0001A9C0->PageActivate("page_topmenu");
 }
 #endif
 
@@ -383,7 +379,7 @@ extern "C" void func_00010400(paf::PhWidget *w, paf::PhTimer *t, int n, void *ar
     if (D_0003089C->unk70 != 0) {
         sceVshCommonGui_01B60A5C(D_0003089C->unk70, 0.0f, 0.0f);
     }
-    D_0001A9C0->PageActivate(D_0002ACC4);
+    D_0001A9C0->PageActivate("page_topmenu");
     Unk_D_0003089C *m = D_0003089C;
     m->unk57 = 0;
     func_0000FC50(m, 0);
