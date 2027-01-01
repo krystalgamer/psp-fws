@@ -2943,10 +2943,177 @@ extern "C" void func_000050F0(paf::PhWidget *arg0, paf::PhEvent *arg1) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000059A8);
+#if FW_VERSION < 201
+/* the icon jobs of the list rows, waiting for their turn */
+struct WgtVirtC63C;
+struct Job12C63C {
+    void *item;
+    WgtVirtC63C *list;
+    s32 idx;
+};
+struct Node63C4 {
+    Node63C4 *prev;
+    Node63C4 *next;
+    Job12C63C *val;
+};
+struct Iter63C4 {
+    Node63C4 *p;
+    Iter63C4() : p(0) {}
+    Iter63C4(Node63C4 *x) : p(x) {}
+    ~Iter63C4() {}
+    bool operator!=(const Iter63C4 &o) const { return p != o.p; }
+    Job12C63C *&operator*() { return p->val; }
+    Iter63C4 operator++(int) { Iter63C4 tmp(*this); p = p->next; return tmp; }
+};
+/* allocator of a list, empty */
+template <class T> struct ListAlloc {
+    u8 pad[0x10];
+    ListAlloc() {}
+};
+struct List63C4 {
+    Node63C4 *head;
+    u32 size;
+    s32 unk8;
+    List63C4(const ListAlloc<Job12C63C *> &a = ListAlloc<Job12C63C *>());
+    ~List63C4();
+    Iter63C4 begin() { return Iter63C4(head->next); }
+    Iter63C4 end() { return Iter63C4(head); }
+};
+extern "C" s32 D_00061DEC;
+extern "C" List63C4 D_00061DC0;
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005D78);
+struct JobArg64B4;
+struct LNode_6764 { LNode_6764 *prev; LNode_6764 *next; s32 *data; };
+struct IterIcon {
+    LNode_6764 *p;
+    IterIcon() : p(0) {}
+    IterIcon(LNode_6764 *x) : p(x) {}
+    ~IterIcon() {}
+    bool operator!=(const IterIcon &o) const { return p != o.p; }
+    JobArg64B4 *operator*() { return (JobArg64B4 *) p->data; }
+    IterIcon operator++(int) { IterIcon tmp(*this); p = p->next; return tmp; }
+};
+struct List64B4 {
+    LNode_6764 *head;
+    s32 count;
+    s32 unk8;
+    List64B4(const ListAlloc<s32 *> &a = ListAlloc<s32 *>());
+    ~List64B4();
+    IterIcon begin() { return IterIcon(head->next); }
+    IterIcon end() { return IterIcon(head); }
+};
+extern s32 D_00061DF0;
+extern List64B4 D_00061DCC;
+
+struct JobArg64B4 {
+    void *item;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    V16_64B4 v16;
+};
+#endif
+
+#if FW_VERSION == 100
+#define MP_JOB_6764 D_00061DF0
+#define MP_LIST_6764 D_00061DCC
+#endif
+
+#if FW_VERSION == 103
+extern "C" s32 D_00064AF4;
+extern "C" List64B4 D_00064ACC;
+#define MP_JOB_6764 D_00064AF4
+#define MP_LIST_6764 D_00064ACC
+#endif
+
+#if FW_VERSION == 150
+extern "C" s32 D_000667F4;
+extern "C" List64B4 D_000667CC;
+#define MP_JOB_6764 D_000667F4
+#define MP_LIST_6764 D_000667CC
+#endif
+
+#if FW_VERSION == 152
+extern "C" s32 D_00066174;
+extern "C" List64B4 D_0006614C;
+#define MP_JOB_6764 D_00066174
+#define MP_LIST_6764 D_0006614C
+#endif
+
+#if FW_VERSION == 152
+#if FW_VERSION == 103
+#define SHOW_TRACK_59B4 func_0000D180
+#elif FW_VERSION == 150
+#define SHOW_TRACK_59B4 func_0000D09C
+#else
+#define SHOW_TRACK_59B4 func_0000D064
+#endif
+struct WgtVirtC63C;
+extern "C" const char D_0005BE24[];
+extern "C" void func_0000C63C(s32, WgtVirtC63C *, s32);
+extern "C" void SHOW_TRACK_59B4(s32, WgtVirtC63C *, s32);
+/* fills a row of the list: clears its icons, then the track's or the group's own texts */
+extern "C" void func_000059A8(paf::PhWidget *arg0, paf::PhEvent *arg1) {
+    paf::PhXmList *list = (arg0 != 0 && arg0->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) arg0 : 0;
+    s32 idx = arg1->unkC;
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x11);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x14);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x12);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x15);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x13);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x16);
+    list->vfunc84((idx << 16) | 1, 0x17, vec4(0.0f, 0.0f, 1.0f, 1.0f));
+    list->SetStyle((idx << 16) | 1, 6, 3);
+    if (list->itemCount < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
+        list->vfunc6C((idx << 16) | 0x30, FW_VERSION == 103 ? 4 : 6);
+        list->vfuncB0(&Str3600((const char *) scePaf_BB3CBD19(D_00061DFC, D_0005BE24, -1)), (idx << 16) | 4);
+        return;
+    }
+    s32 item = func_00016850(D_00061E34, D_00061E14, idx);
+    switch (((Track10C84 *) item)->type4) {
+    case 1:
+        SHOW_TRACK_59B4(item, (WgtVirtC63C *) list, idx);
+        break;
+    case 2:
+        func_0000C63C(item, (WgtVirtC63C *) list, idx);
+        break;
+    }
+}
+
+#if FW_VERSION == 103
+#define ERASE_ROW_5D84 func_0001457C
+#define ERASE_ICON_5D84 func_000145E4
+#elif FW_VERSION == 150
+#define ERASE_ROW_5D84 func_000144B4
+#define ERASE_ICON_5D84 func_0001451C
+#else
+#define ERASE_ROW_5D84 func_000143D8
+#define ERASE_ICON_5D84 func_00014440
+#endif
+extern "C" void ***ERASE_ROW_5D84(void ***, MusicMainList *, void **);
+extern "C" void ***ERASE_ICON_5D84(void ***, MusicMainList *, void **);
+/* a row left the screen: drops the jobs that are still waiting for it */
+extern "C" void func_00005D78(paf::PhWidget *w, paf::PhEvent *ev) {
+    paf::PhXmList *list = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
+    s32 idx = ev->unkC;
+    for (Iter63C4 it = D_00061DC0.begin(); it != D_00061DC0.end();) {
+        if (list == (paf::PhXmList *) (*it)->list && idx == (*it)->idx) {
+            operator delete(*it);
+            it = ((Iter63C4 (*)(List63C4 *, Iter63C4)) ERASE_ROW_5D84)(&D_00061DC0, it);
+        } else {
+            it++;
+        }
+    }
+    for (IterIcon it = MP_LIST_6764.begin(); it != MP_LIST_6764.end();) {
+        if (list == (paf::PhXmList *) (*it)->f4 && idx == (*it)->f8) {
+            func_00017C30(D_00061E34, (s32) (*it)->item, 0x40);
+            operator delete(*it);
+            it = ((IterIcon (*)(List64B4 *, IterIcon)) ERASE_ICON_5D84)(&MP_LIST_6764, it);
+        } else {
+            it++;
+        }
+    }
+}
 
 extern "C" void func_0000BBE4(void);
 static inline void moveIcon(paf::PhXmList *list, s32 i, const vec4 &pos) {
@@ -2968,9 +3135,79 @@ extern "C" void func_00005EF8(paf::PhWidget *w, paf::PhEvent *ev) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000059B4);
+#if FW_VERSION == 103
+#define SHOW_TRACK_59B4 func_0000D180
+#elif FW_VERSION == 150
+#define SHOW_TRACK_59B4 func_0000D09C
+#else
+#define SHOW_TRACK_59B4 func_0000D064
+#endif
+struct WgtVirtC63C;
+extern "C" const char D_0005BE24[];
+extern "C" void func_0000C63C(s32, WgtVirtC63C *, s32);
+extern "C" void SHOW_TRACK_59B4(s32, WgtVirtC63C *, s32);
+/* fills a row of the list: clears its icons, then the track's or the group's own texts */
+extern "C" void func_000059B4(paf::PhWidget *arg0, paf::PhEvent *arg1) {
+    paf::PhXmList *list = (arg0 != 0 && arg0->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) arg0 : 0;
+    s32 idx = arg1->unkC;
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x11);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x14);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x12);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x15);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x13);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x16);
+    list->vfunc84((idx << 16) | 1, 0x17, vec4(0.0f, 0.0f, 1.0f, 1.0f));
+    list->SetStyle((idx << 16) | 1, 6, 3);
+    if (list->itemCount < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
+        list->vfunc6C((idx << 16) | 0x30, FW_VERSION == 103 ? 4 : 6);
+        list->vfuncB0(&Str3600((const char *) scePaf_BB3CBD19(D_00061DFC, D_0005BE24, -1)), (idx << 16) | 4);
+        return;
+    }
+    s32 item = func_00016850(D_00061E34, D_00061E14, idx);
+    switch (((Track10C84 *) item)->type4) {
+    case 1:
+        SHOW_TRACK_59B4(item, (WgtVirtC63C *) list, idx);
+        break;
+    case 2:
+        func_0000C63C(item, (WgtVirtC63C *) list, idx);
+        break;
+    }
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005D84);
+#if FW_VERSION == 103
+#define ERASE_ROW_5D84 func_0001457C
+#define ERASE_ICON_5D84 func_000145E4
+#elif FW_VERSION == 150
+#define ERASE_ROW_5D84 func_000144B4
+#define ERASE_ICON_5D84 func_0001451C
+#else
+#define ERASE_ROW_5D84 func_000143D8
+#define ERASE_ICON_5D84 func_00014440
+#endif
+extern "C" void ***ERASE_ROW_5D84(void ***, MusicMainList *, void **);
+extern "C" void ***ERASE_ICON_5D84(void ***, MusicMainList *, void **);
+/* a row left the screen: drops the jobs that are still waiting for it */
+extern "C" void func_00005D84(paf::PhWidget *w, paf::PhEvent *ev) {
+    paf::PhXmList *list = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
+    s32 idx = ev->unkC;
+    for (Iter63C4 it = D_00061DC0.begin(); it != D_00061DC0.end();) {
+        if (list == (paf::PhXmList *) (*it)->list && idx == (*it)->idx) {
+            operator delete(*it);
+            it = ((Iter63C4 (*)(List63C4 *, Iter63C4)) ERASE_ROW_5D84)(&D_00061DC0, it);
+        } else {
+            it++;
+        }
+    }
+    for (IterIcon it = MP_LIST_6764.begin(); it != MP_LIST_6764.end();) {
+        if (list == (paf::PhXmList *) (*it)->f4 && idx == (*it)->f8) {
+            func_00017C30(D_00061E34, (s32) (*it)->item, 0x40);
+            operator delete(*it);
+            it = ((IterIcon (*)(List64B4 *, IterIcon)) ERASE_ICON_5D84)(&MP_LIST_6764, it);
+        } else {
+            it++;
+        }
+    }
+}
 
 extern "C" void func_0000BBE4(void);
 static inline void moveIcon(paf::PhXmList *list, s32 i, const vec4 &pos) {
@@ -2992,9 +3229,79 @@ extern "C" void func_00005F04(paf::PhWidget *w, paf::PhEvent *ev) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005B84);
+#if FW_VERSION == 103
+#define SHOW_TRACK_59B4 func_0000D180
+#elif FW_VERSION == 150
+#define SHOW_TRACK_59B4 func_0000D09C
+#else
+#define SHOW_TRACK_59B4 func_0000D064
+#endif
+struct WgtVirtC63C;
+extern "C" const char D_0005BE24[];
+extern "C" void func_0000C63C(s32, WgtVirtC63C *, s32);
+extern "C" void SHOW_TRACK_59B4(s32, WgtVirtC63C *, s32);
+/* fills a row of the list: clears its icons, then the track's or the group's own texts */
+extern "C" void func_00005B84(paf::PhWidget *arg0, paf::PhEvent *arg1) {
+    paf::PhXmList *list = (arg0 != 0 && arg0->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) arg0 : 0;
+    s32 idx = arg1->unkC;
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x11);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x14);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x12);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x15);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x13);
+    list->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), (idx << 16) | 0x16);
+    list->vfunc84((idx << 16) | 1, 0x17, vec4(0.0f, 0.0f, 1.0f, 1.0f));
+    list->SetStyle((idx << 16) | 1, 6, 3);
+    if (list->itemCount < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
+        list->vfunc6C((idx << 16) | 0x30, FW_VERSION == 103 ? 4 : 6);
+        list->vfuncB0(&Str3600((const char *) scePaf_BB3CBD19(D_00061DFC, D_0005BE24, -1)), (idx << 16) | 4);
+        return;
+    }
+    s32 item = func_00016850(D_00061E34, D_00061E14, idx);
+    switch (((Track10C84 *) item)->type4) {
+    case 1:
+        SHOW_TRACK_59B4(item, (WgtVirtC63C *) list, idx);
+        break;
+    case 2:
+        func_0000C63C(item, (WgtVirtC63C *) list, idx);
+        break;
+    }
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005F54);
+#if FW_VERSION == 103
+#define ERASE_ROW_5D84 func_0001457C
+#define ERASE_ICON_5D84 func_000145E4
+#elif FW_VERSION == 150
+#define ERASE_ROW_5D84 func_000144B4
+#define ERASE_ICON_5D84 func_0001451C
+#else
+#define ERASE_ROW_5D84 func_000143D8
+#define ERASE_ICON_5D84 func_00014440
+#endif
+extern "C" void ***ERASE_ROW_5D84(void ***, MusicMainList *, void **);
+extern "C" void ***ERASE_ICON_5D84(void ***, MusicMainList *, void **);
+/* a row left the screen: drops the jobs that are still waiting for it */
+extern "C" void func_00005F54(paf::PhWidget *w, paf::PhEvent *ev) {
+    paf::PhXmList *list = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
+    s32 idx = ev->unkC;
+    for (Iter63C4 it = D_00061DC0.begin(); it != D_00061DC0.end();) {
+        if (list == (paf::PhXmList *) (*it)->list && idx == (*it)->idx) {
+            operator delete(*it);
+            it = ((Iter63C4 (*)(List63C4 *, Iter63C4)) ERASE_ROW_5D84)(&D_00061DC0, it);
+        } else {
+            it++;
+        }
+    }
+    for (IterIcon it = MP_LIST_6764.begin(); it != MP_LIST_6764.end();) {
+        if (list == (paf::PhXmList *) (*it)->f4 && idx == (*it)->f8) {
+            func_00017C30(D_00061E34, (s32) (*it)->item, 0x40);
+            operator delete(*it);
+            it = ((IterIcon (*)(List64B4 *, IterIcon)) ERASE_ICON_5D84)(&MP_LIST_6764, it);
+        } else {
+            it++;
+        }
+    }
+}
 
 extern "C" void func_0000BBE4(void);
 static inline void moveIcon(paf::PhXmList *list, s32 i, const vec4 &pos) {
@@ -3087,48 +3394,6 @@ void func_000058D8(s32 *arg0) {
     func_00017104(D_00061E34, (struct Obj17104 *)*arg0);
 }
 
-struct Job12C63C;
-struct Node63C4 {
-    Node63C4 *prev;
-    Node63C4 *next;
-    Job12C63C *val;
-};
-struct Iter63C4 {
-    Node63C4 *p;
-    Iter63C4() : p(0) {}
-    Iter63C4(Node63C4 *x) : p(x) {}
-    ~Iter63C4() {}
-    bool operator!=(const Iter63C4 &o) const { return p != o.p; }
-    Job12C63C *&operator*() { return p->val; }
-    Iter63C4 operator++(int) { Iter63C4 tmp(*this); p = p->next; return tmp; }
-};
-/* allocator of a list, empty */
-template <class T> struct ListAlloc {
-    u8 pad[0x10];
-    ListAlloc() {}
-};
-struct List63C4 {
-    Node63C4 *head;
-    u32 size;
-    s32 unk8;
-    List63C4(const ListAlloc<Job12C63C *> &a = ListAlloc<Job12C63C *>());
-    ~List63C4();
-    Iter63C4 begin() { return Iter63C4(head->next); }
-    Iter63C4 end() { return Iter63C4(head); }
-};
-extern "C" s32 D_00061DEC;
-extern "C" List63C4 D_00061DC0;
-
-struct LNode_6764 { LNode_6764 *prev; LNode_6764 *next; s32 *data; };
-struct List64B4 {
-    LNode_6764 *head;
-    s32 count;
-    s32 unk8;
-    List64B4(const ListAlloc<s32 *> &a = ListAlloc<s32 *>());
-    ~List64B4();
-};
-extern s32 D_00061DF0;
-extern List64B4 D_00061DCC;
 
 extern "C" s32 func_000130D8(void *, const void *);
 extern "C" s32 sce_paf_private_wcscmp(const u16 *, const u16 *);
@@ -3174,11 +3439,6 @@ struct SurfC63C {
     s32 h;
 };
 
-struct Job12C63C {
-    void *item;
-    WgtVirtC63C *list;
-    s32 idx;
-};
 
 struct Job32C63C {
     void *item;
@@ -3392,13 +3652,6 @@ extern "C" s32 func_00006450(s32 *arg0, s32 arg1) {
     return 0;
 }
 
-struct JobArg64B4 {
-    void *item;
-    s32 f4;
-    s32 f8;
-    s32 fC;
-    V16_64B4 v16;
-};
 extern "C" void func_0000ECC8(struct ItemECC8 *, paf::PhWidget *, s32, paf::SurfaceRCPtr<paf::Surface>);
 extern "C" void func_000131D0(void *);
 extern "C" s32 Job_Start(s32, void *, void *, s32, s32, void *);
@@ -3447,41 +3700,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000064B4);
 #endif
 
 #if FW_VERSION < 201
-struct LIter_6764 {
-    LNode_6764 *node;
-    LIter_6764(LNode_6764 *n) : node(n) {}
-    LIter_6764(const LIter_6764 &o) : node(o.node) {}
-    ~LIter_6764() {}
-    LIter_6764 operator++(int) { LIter_6764 t(*this); node = node->next; return t; }
-    bool operator!=(const LIter_6764 &o) const { return node != o.node; }
-    s32 *&operator*() const { return node->data; }
-};
-#endif
-
-#if FW_VERSION == 100
-#define MP_JOB_6764 D_00061DF0
-#define MP_LIST_6764 D_00061DCC
-#endif
-
-#if FW_VERSION == 103
-extern "C" s32 D_00064AF4;
-extern "C" List64B4 D_00064ACC;
-#define MP_JOB_6764 D_00064AF4
-#define MP_LIST_6764 D_00064ACC
-#endif
-
-#if FW_VERSION == 150
-extern "C" s32 D_000667F4;
-extern "C" List64B4 D_000667CC;
-#define MP_JOB_6764 D_000667F4
-#define MP_LIST_6764 D_000667CC
-#endif
-
-#if FW_VERSION == 152
-extern "C" s32 D_00066174;
-extern "C" List64B4 D_0006614C;
-#define MP_JOB_6764 D_00066174
-#define MP_LIST_6764 D_0006614C
 #endif
 
 #if FW_VERSION < 201
@@ -3490,13 +3708,13 @@ extern "C" void func_00006764(void) {
         Job_Cancel2(0, MP_JOB_6764);
         MP_JOB_6764 = 0;
     }
-    for (LIter_6764 it(MP_LIST_6764.head->next); it != LIter_6764(MP_LIST_6764.head); it++) {
+    for (IterIcon it(MP_LIST_6764.head->next); it != IterIcon(MP_LIST_6764.head); it++) {
 #if FW_VERSION == 100
-        func_00017D58(D_00061E34, **it, 0);
-        register LNode_6764 *t __asm__("$3") = it.node;
+        func_00017D58(D_00061E34, (s32) (*it)->item, 0);
+        register LNode_6764 *t __asm__("$3") = it.p;
         operator delete(t->data);
 #else
-        func_00017C30(D_00061E34, **it, 0x40);
+        func_00017C30(D_00061E34, (s32) (*it)->item, 0x40);
         operator delete(*it);
 #endif
     }
@@ -9143,7 +9361,80 @@ extern "C" s32 func_00010C84(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00010C84);
+#if FW_VERSION == 150
+#define SHOW_PROGRESS_10C84 func_000106BC
+#else
+#define SHOW_PROGRESS_10C84 func_000105E0
+#endif
+extern "C" void SHOW_PROGRESS_10C84(s32, s32);
+extern "C" void func_0001BD04(MusicPlayerObj *);
+extern "C" s32 func_000140FC(Track10C84 *, s32);
+extern "C" s32 func_0001C518(MusicPlayerObj *, s32, Param10C84 *, s32, s32, s32, s32);
+extern "C" void func_000101A8(void);
+extern "C" s32 func_00010C84(void) {
+    Track10C84 *tr;
+    if (D_000613D0 >= 0) {
+        tr = (Track10C84 *) func_00016850(D_00061E34, D_00061E14, D_00061E18);
+    } else {
+        tr = (Track10C84 *) D_00061E14;
+    }
+    s32 r = func_00017BA8(D_00061E34, (s32) tr);
+    if (r != 0) {
+        return r;
+    }
+    if (D_00061E1C->unk14 == 0) {
+        func_0001BD04(D_00061E1C);
+        u8 *fw = (u8 *) paf::Framework::Instance();
+        u8 prev = fw[0x8C];
+        fw[0x8C] = 0;
+        *(u8 *) &D_00061E32 = prev;
+        ((u8 *) paf::Framework::Instance())[0x8C] = *(u8 *) &D_00061E32;
+    }
+    Param10C84 p;
+    p.f0 = 0;
+    p.f4 = 0;
+    p.f8 = 5;
+    switch (tr->type4) {
+    case 1:
+        if (func_0001415C((s32) tr) == 0) {
+            r = func_0001C518(D_00061E1C, (s32) tr, &p, 0, 0, 1, 1);
+            s32 idx = func_0001C370((struct Obj1C1A0 *) D_00061E1C);
+            D_00061E20 = idx;
+            if (r != 0) {
+                if (idx == 0) {
+                    func_0001C4A8(D_00061E1C);
+                }
+                return r;
+            }
+            D_00061E24 = p.f0;
+            D_00064B33 = 1;
+        }
+        break;
+    case 2:
+        if (func_000140FC(tr, D_00061E24) == 0) {
+            r = func_0001C518(D_00061E1C, D_00061E14, &p, 1, (s32) tr, 1, 1);
+            s32 idx = func_0001C370((struct Obj1C1A0 *) D_00061E1C);
+            D_00061E20 = idx;
+            if (r != 0) {
+                if (idx == 0) {
+                    func_0001C4A8(D_00061E1C);
+                }
+                return r;
+            }
+            D_00061E24 = p.f0;
+            D_00064B33 = 1;
+        }
+        break;
+    }
+    func_000101A8();
+    if (D_00064B33 != 0) {
+        SHOW_PROGRESS_10C84(func_00016774(D_00061E34, D_00061E20, D_00061E24), p.f4);
+        D_00061E48->SetTimeout(1, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000A90C, 0);
+    } else {
+        func_0001C410(D_00061E1C);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
