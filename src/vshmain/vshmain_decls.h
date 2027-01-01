@@ -276,6 +276,9 @@ typedef struct VshMainVer150 {
     s32 unkC0; s32 unkC4; s32 unkC8; s32 unkCC;
     s32 unkD0; s32 unkD4; s32 unkD8; s32 unkDC;
     s32 unkE0; s32 unkE4;
+#if FW_VERSION == 103
+    s32 unkE8;
+#endif
 } VshMainVer150;
 
 typedef struct VshMainVer150_48 {
@@ -3112,7 +3115,13 @@ s32 func_00007BE0(s32 arg0, s32 arg1);
 void func_00007CDC(s32 id);
 void func_00007E44(s32 arg0);
 void func_00007EA0(s32 id);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+#ifdef __cplusplus
+extern "C" void func_00007EC4(s32 kind, s32 mode);
+#endif
+#else
 s32 func_00007EC4(s32, s32);
+#endif
 s32 func_00007F34(s32 kind);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00008224(s32 id, s32 arg);

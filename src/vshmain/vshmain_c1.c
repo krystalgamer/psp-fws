@@ -1877,7 +1877,101 @@ void func_00007E94(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007EC4);
+#if FW_VERSION >= 150 && FW_VERSION < 152
+extern "C" const float D_0001D5B8, D_0001D5BC; /* 200.0f, 16.0f */
+extern "C" void func_00008100(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+extern "C" void func_00009248(void);
+extern "C" void func_00010C90(Unk_D_0003089C *);
+extern "C" void func_00010F30(Unk_D_0003089C *);
+/* open the entry of kind `kind`; `mode`: how. The medium must still be the one of the focused item */
+extern "C" void func_00007EC4(s32 kind, s32 mode) {
+    if (kind == 1) {
+        return;
+    }
+    if ((kind == 6 && (mode == 2 || mode == 3)) || (kind == 8 && (mode == 0 || mode == 1 || mode == 3 || mode == 4)) || (kind == 14 && (mode == 0 || mode == 1))) {
+        if (D_0003089C->disc.unk4 != D_0003089C->unkB8->unk60()) {
+            func_00009248();
+            return;
+        }
+    } else if (kind == 5 || (kind == 6 && (mode == 0 || mode == 1)) || (kind == 14 && mode == 2)) {
+        if (D_0003089C->unk102_84 != D_0003089C->unkB8->unk64()) {
+            func_00009248();
+            return;
+        }
+    }
+    D_0003089C->unk54 = 0;
+    func_00013080(0);
+    D_0003089C->xmbar->KillTimerCB(0x6F);
+    if (func_0000D5F4(D_0003089C) != 0) {
+        func_00010C90(D_0003089C);
+    }
+    {
+        paf::PhXmBar *bar = D_0003089C->xmbar;
+        s32 column = bar->curList;
+        s32 item = bar->GetFocusedItemIndex(-1);
+        float time = D_0001D5B8;
+        D_0003089C->xmbar->CloseOff(column, item, time, 0.0f);
+    }
+    func_00010F30(D_0003089C);
+    if (vsh::OptionMenu::IsOpen() && kind != 1 && mode != 5) {
+        D_0003089C->unk57 = 0;
+        vsh::OptionMenu::Close(D_00020E80, D_00029E20, D_00029DC0);
+    }
+    {
+        Unk_D_0003089C *m = D_0003089C;
+        m->unk54 = 0;
+        func_0001228C(m, 1);
+    }
+    D_0003089C->xmbar->SetInterval(0x74, D_0001D5BC, func_00008100, 0);
+}
+#else
+extern "C" const float D_0001D5B8, D_0001D5BC; /* 200.0f, 16.0f */
+extern "C" void func_00008100(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+extern "C" void func_00009248(void);
+extern "C" void func_00010C90(Unk_D_0003089C *);
+extern "C" void func_00010F30(Unk_D_0003089C *);
+/* open the entry of kind `kind`; `mode`: how. The medium must still be the one of the focused item */
+extern "C" void func_00007EC4(s32 kind, s32 mode) {
+    if (kind == 1) {
+        return;
+    }
+    if ((kind == 6 && (mode == 2 || mode == 3)) || (kind == 8 && (mode == 0 || mode == 1)) || (kind == 7 && (mode == 3 || mode == 4)) || (kind == 14 && (mode == 0 || mode == 1))) {
+        if (D_0003089C->disc.unk4 != D_0003089C->unkB8->unk60()) {
+            func_00009248();
+            return;
+        }
+    } else if (kind == 5 || (kind == 6 && (mode == 0 || mode == 1)) || (kind == 14 && mode == 2)) {
+        if (D_0003089C->unk102_84 != D_0003089C->unkB8->unk64()) {
+            func_00009248();
+            return;
+        }
+    }
+    D_0003089C->unk54 = 0;
+    func_00013080(0);
+    D_0003089C->xmbar->KillTimerCB(0x6F);
+    if (func_0000D5F4(D_0003089C) != 0) {
+        func_00010C90(D_0003089C);
+    }
+    {
+        paf::PhXmBar *bar = D_0003089C->xmbar;
+        s32 column = bar->curList;
+        s32 item = bar->GetFocusedItemIndex(-1);
+        float time = D_0001D5B8;
+        D_0003089C->xmbar->CloseOff(column, item, time, 0.0f);
+    }
+    func_00010F30(D_0003089C);
+    if (vsh::OptionMenu::IsOpen() && kind != 1 && mode != 5) {
+        D_0003089C->unk57 = 0;
+        vsh::OptionMenu::Close(D_00020E80, D_00029E20, D_00029DC0);
+    }
+    {
+        Unk_D_0003089C *m = D_0003089C;
+        m->unk54 = 0;
+        func_0001228C(m, 1);
+    }
+    D_0003089C->xmbar->SetInterval(0x74, D_0001D5BC, func_00008100, 0);
+}
+#endif
 
 #endif
 

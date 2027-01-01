@@ -803,7 +803,32 @@ INCLUDE_RODATA("nonmatchings/vshmain_c3", D_000186C8);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000F8EC);
+/* leave the page: move the bar back */
+extern "C" void func_0000F8EC(paf::PhWidget *w) {
+    float time;
+
+    if (D_0003089C->unk70 != 0 && D_0003089C->unk70->unk28 == 1) {
+        return;
+    }
+    if (D_0003089C->unk58 > 0) {
+        return;
+    }
+    {
+        vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
+        time = 200.0f;
+        D_0003089C->xmbar->IconMove(v, time, 0.0f, false);
+    }
+    if (D_0003089C->unk70 != 0) {
+        sceVshCommonGui_61A1FA3A(D_0003089C->unk70, time, 0.0f);
+    }
+    {
+        vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
+        w->SetAnim(0x1000003, time, 0.0f, 4, v);
+    }
+    w->SetTimeout(0x378, time, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000FA0C, 0);
+    vsh::ShowButtonNavigation_Back(false);
+    vsh::SetButtonNavigationString_Back((const wchar_t *) D_0001A9D4.buf);
+}
 #endif
 
 #if FW_VERSION == 103
