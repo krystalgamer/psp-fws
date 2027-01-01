@@ -798,7 +798,6 @@ end:
     return ret;
 }
 
-#if FW_VERSION < 152
 s32 sceUmdExecReadMKICmd(SceUmdDrive *drive, void *param, s32 sectors, void *buf) {
     SceUmdSpkParam spk;
     volatile SceAtaCmdState state;
@@ -823,7 +822,7 @@ s32 sceUmdExecReadMKICmd(SceUmdDrive *drive, void *param, s32 sectors, void *buf
     }
     size = sectors << 11;
     ret = func_00005358(0xF1, drive);
-    if (ret != 0) {
+    if (unlikely(ret != 0)) {
         goto out;
     }
     {
@@ -900,9 +899,6 @@ out:
     func_00005338(drive, ret);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/umdman_exec", sceUmdExecReadMKICmd);
-#endif
 
 s32 sceUmdExecTestCmd(s32 cmd, SceUmdDrive *drive, u32 *param, void *buf) {
     volatile SceAtaCmdState state;
