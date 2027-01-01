@@ -2829,3 +2829,9 @@ s32 func_001067B8(struct Unk_func_001067B8_0 *arg0, M2C_UNK arg1, M2C_UNK arg2) 
     return var_v1;
 }
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019C1F8);
+
+INCLUDE_RODATA("nonmatchings/paf_101AC0", D_0019C290);
+#endif

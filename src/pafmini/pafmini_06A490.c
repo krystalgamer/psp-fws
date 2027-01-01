@@ -7230,3 +7230,9 @@ s32 func_00078134(struct Unk_func_00078134_0 *arg0, M2C_UNK arg1, M2C_UNK arg2) 
     return var_v1;
 }
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000D9FA8);
+
+INCLUDE_RODATA("nonmatchings/pafmini_06A490", D_000DA040);
+#endif
