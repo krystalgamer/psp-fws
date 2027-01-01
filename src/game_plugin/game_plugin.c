@@ -123,7 +123,7 @@ struct PageCb015C {
 };
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 200
 extern "C" s32 func_0000015C(s32 *out) {
 #if FW_VERSION == 100
     sceVshCommonUtil_5A3449D5(&GP_LOCK_LEVEL);

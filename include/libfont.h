@@ -30,8 +30,8 @@ typedef struct SceFontStyle {
     u16 languageCode;
     u16 regionCode;
     u16 countryCode;
-    char fontName[64];
-    char fontFileName[64];
+    u8 fontName[64];
+    u8 fontFileName[64];
     u32 attributes;
     u32 expire;
 } SceFontStyle;
@@ -250,7 +250,8 @@ typedef struct FontHandle {
     SceFontCharInfo glyph;
 } FontHandle;
 
-typedef struct FontLib {
+/* parameters of sceFontNewLib */
+typedef struct SceFontNewLibParams {
     void *userData;
     s32 numFonts;
     SceFontCacheSystem *cache;
@@ -262,6 +263,10 @@ typedef struct FontLib {
     s32 (*seek)(void *userData, void *stream, u32 offset);
     s32 (*error)(void *userData, void *stream);
     s32 (*ioFinish)(void *userData);
+} SceFontNewLibParams;
+
+typedef struct FontLib {
+    SceFontNewLibParams param;
     FontHandle *handles;
     FontFile *files;
     u16 numOpenHandles;
@@ -282,6 +287,35 @@ enum {
     FONT_OPEN_USER_FILE_MEMORY = 3,
     FONT_OPEN_ADDRESS = 4
 };
+
+#ifdef PAF_LIBFONT_OWN
+/* registry and file calls of the font list */
+typedef struct SceRegParam {
+    u32 regtype;
+    char name[256];
+    u32 namelen;
+    u32 unk108;
+    u32 unk10C;
+} SceRegParam;
+
+s32 sceRegOpenRegistry(SceRegParam *param, s32 mode, u32 *hReg);
+s32 sceRegCloseRegistry(u32 hReg);
+s32 sceRegOpenCategory(u32 hReg, const char *name, s32 mode, u32 *hCat);
+s32 sceRegCloseCategory(u32 hCat);
+s32 sceRegGetKeyInfo(u32 hCat, const char *name, u32 *hKey, u32 *type, u32 *size);
+s32 sceRegGetKeyValue(u32 hCat, u32 hKey, void *buf, u32 size);
+
+typedef struct SceFontIoStat {
+    u32 mode;
+    u32 attr;
+    s64 size;
+    u8 unk10[0x50];
+} SceFontIoStat;
+
+s32 sceIoGetstat(const char *path, SceFontIoStat *stat);
+s32 sceIoRead(s32 fd, void *buf, u32 size);
+s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
+#endif
 
 typedef char chk_SceFontStyle[sizeof(SceFontStyle) == 0xA8 ? 1 : -1];
 typedef char chk_SceFontInfo[sizeof(SceFontInfo) == 0x108 ? 1 : -1];

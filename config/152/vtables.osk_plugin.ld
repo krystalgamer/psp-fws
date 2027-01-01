@@ -19,3 +19,5 @@ func_0000338C = _Z13func_0000338Cv;
 func_00004B30 = _Z13func_00004B30PN3paf8PhWidgetE;
 func_00003340 = _Z13func_00003340P9OskWidgeti;
 _ZN7OskEditC1EPN3paf4ViewEPviiiPFvS3_iEPFvS3_iiiiiES5_S5_S5_S5_ = func_000078E4;
+func_000068F4 = _ZN7OskEdit11SetLanguageEi;
+func_00003044 = _Z13func_00003044PN3paf8PhWidgetE;

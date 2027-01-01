@@ -1,6 +1,5 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
-/* compiler[150]: 1.7.1 */
 #include "common.h"
 #include "pafmini_decls.h"
 
@@ -195,7 +194,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00090D00);
 extern u16 D_000E2124;
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 151 && FW_VERSION < 201)
+#if FW_VERSION < 201
 extern "C" s32 func_000AC5B0(const u8 **pp) {
     const u8 *p = *pp;
     u8 c = *p++;
@@ -250,20 +249,16 @@ extern "C" s32 func_000AC5B0(const u8 **pp) {
 }
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AC5B0);
-#endif
-
 #if FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AEE44);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" s32 func_000AC72C(const u8 **pp, u16 fb) {
 #elif FW_VERSION >= 151 && FW_VERSION < 200
 extern "C" s32 func_000AEE44(const u8 **pp, u16 fb) {
 #endif
-#if FW_VERSION == 100 || (FW_VERSION >= 151 && FW_VERSION < 200)
+#if FW_VERSION < 200
     const u8 *p = *pp;
     u8 c = *p++;
     u16 ret;
@@ -317,10 +312,6 @@ extern "C" s32 func_000AEE44(const u8 **pp, u16 fb) {
 }
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AC72C);
-#endif
-
 #if FW_VERSION == 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00092B34);
 #endif
@@ -360,7 +351,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00092C04);
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00092C4C);
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 151 && FW_VERSION < 200)
+#if FW_VERSION < 200
 extern "C" void func_000AC988(u8 **dstp, u32 code) {
     u16 ch = code;
     s32 ok = func_000AC274(ch);
@@ -397,7 +388,7 @@ extern "C" void func_000AC988(u8 **dstp, u32 code) {
 }
 #endif
 
-#if FW_VERSION == 150 || (FW_VERSION >= 200 && FW_VERSION < 282)
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AC988);
 #endif
 
@@ -468,7 +459,7 @@ static inline u32 lookup_acb44(u16 code, u32 fb) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 151
 extern "C" u32 func_000ACB44(u32 code, u32 fb) {
     u16 c = (u16)code;
     if (D_000E2128 != 0) {
@@ -506,7 +497,7 @@ extern "C" u32 func_000ACB44(u32 code, u32 fb) {
     }
     return 0;
 }
-#elif FW_VERSION == 150 || FW_VERSION == 200
+#elif FW_VERSION == 200
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000ACB44);
 #endif
 
@@ -2267,7 +2258,54 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_0009621C);
 #if FW_VERSION >= 150 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B2920);
 
+#if FW_VERSION < 200
+extern "C" s32 func_000B3540(AtokEngine_150 *engine);
+extern "C" s32 func_000B2AA4(AtokEngine_150 *engine) {
+    AtokState_150 *st;
+
+    if (D_000E2220 == NULL) {
+        D_000E2220 = (struct Unk_D_000E2220 *) engine;
+    }
+    st = (AtokState_150 *) engine->alloc(engine, sizeof(AtokState_150));
+    engine->st = st;
+    if (st != NULL) {
+        goto init;
+    }
+    engine->stSize = 0;
+    return 1;
+init:
+    st->buf2C = NULL;
+    engine->stSize = sizeof(AtokState_150);
+    st->ptr1C = st->buf44;
+    st->ptrC = st->buf144;
+    st->ptr14 = st->buf2C4;
+    st->ptr24 = st->buf244;
+    st->len1 = 0;
+    st->f10 = 0;
+    st->f20 = 0;
+    st->f0 = 0;
+    st->f2 = 0;
+    st->f4 = 0;
+    st->f6 = 0;
+    st->f8 = 0;
+    st->f28 = 0;
+    engine->st->f30 = 0;
+    engine->st->f32 = 0;
+    engine->st->f34 = 0;
+    engine->st->f36 = 0;
+    engine->st->f38 = 0;
+    engine->st->f3A = 0;
+    engine->st->f3C = 0;
+    engine->st->f3E = 0;
+    engine->st->f40 = 0;
+    engine->st->f42 = 0;
+    st->len2 = 0;
+    func_000B3540(engine);
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B2AA4);
+#endif
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 282
@@ -2287,7 +2325,22 @@ s32 func_000B2B88(struct PafImeObj *eng, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B2B88);
+s32 func_000B2B88(struct PafImeObj *eng, s32 arg1, s32 arg2, s32 arg3) {
+    s32 ime;
+
+    func_000B3804((s32) eng, arg1, arg2, arg3);
+    ime = (s32) eng->ime;
+    if (ime != 0) {
+        eng->free_fn((s32) eng, ime);
+        eng->ime = NULL;
+        eng->unkDC0 = 0;
+    }
+    if ((void *) D_000E2220 != eng) {
+        return 0;
+    }
+    D_000E2220 = NULL;
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2614,35 +2667,9 @@ s32 func_0009671C(struct PafJpegDecObj *arg0) {
 }
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-struct AtokState_150 {
-    u16 f0, f2, f4, f6, f8;
-    s16 len1;
-    u8 *ptrC;
-    u8 pad10[8];
-    s16 len2;
-    u16 pad1A;
-    u8 *ptr1C;
-    u32 pad20;
-    u8 *ptr24;
-    u16 f28;
-    u16 pad2A;
-    u32 f2C;
-    s16 f30, f32, f34, f36, f38, f3A, f3C, f3E, f40, f42;
-};
 struct AtokDicEntry_150 {
     u8 unk0[0x1F];
     char name[0x45];
-};
-struct AtokEngine_150 {
-    u8 pad0[0xCC];
-    void *(*alloc)(void *, s32);
-    void (*free)(void *, void *);
-    u8 padD4[0xCE8];
-    AtokState_150 *st;
-    s32 GetCompStr(char *out, s32 outSize, s32 *outPos, s32 *outLen);
-    s32 GetDicList(long *outCount, u32 **outLens, char **outBuf);
-    s32 GetConvStr(s32 buf1Size, char *outBuf1, s32 *outLen1, s32 buf2Size, char *outBuf2, s32 *outLen2, s32 *out36, s32 *out34);
-    s32 GetCursor(s32 *o1, s32 *o2);
 };
 
 s32 AtokEngine_150::GetCompStr(char *out, s32 outSize, s32 *outPos, s32 *outLen) {
@@ -2764,7 +2791,26 @@ s32 func_000969A0(struct PafJpegDecObj *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 200
+extern "C" s32 func_000B3068(AtokEngine_150 *engine, s32 no, char *buf, s32 *len) {
+    AtokState_150 *st = engine->st;
+    s32 ret = 0;
+    *len = 0;
+    *buf = 0;
+    if (engine->st->f3C4 != 7) {
+        return -1;
+    }
+    st->buf2C = (AtokState_150 *) buf;
+    if (func_000972A8((s32) st, 0x109, 0x10D, no, (s32) &engine->st->f3C4) != 0) {
+        ret = -1;
+    } else if (st->buf2C != 0) {
+        *len = st->f28;
+    }
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B3068);
+#endif
 
 #if FW_VERSION < 200
 extern "C" {
@@ -2929,7 +2975,101 @@ INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB1EC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 200
+extern u8 D_000FD56C[];
+extern void *D_000FD568;
+extern void *D_000FD564;
+extern void *D_000FD560;
+extern void *D_000FD55C;
+extern void *D_000FD558;
+extern void *D_000FD554;
+extern "C" {
+void *File_AllocLoad(void *, s32, s32, u32 *, s32);
+s32 func_000972F8(const char *path, s32 mode);
+s32 func_00097380(s32 fd, s32 offset, s32 whence);
+}
+extern "C" s32 func_000B3540(AtokEngine_150 *engine) {
+    ImeInitParam param;
+    s32 version[4];
+    ImeFileOps io;
+    u32 size;
+
+    func_000ED940(func_000D9E88(), version);
+    bool load = version[0] > 0x26E1DE;
+    io.open = func_000972F8;
+    io.close = func_00097348;
+    io.seek = func_00097380;
+    io.read = func_00097418;
+    sce_paf_private_memset(&param, 0xFF, sizeof(param));
+    func_000974AC(&D_000DB1EC, D_000FD56C, 0x3C00);
+
+    param.fileId = (s32) "flash0:/dic/atokp.dic";
+    D_000FD554 = 0;
+    param.data = 0;
+    if (load) {
+        param.data = (u8 *) (D_000FD554 = File_AllocLoad((void *) param.fileId, 0, 0, &size, 0));
+    }
+    if (param.data != 0) {
+        param.fileId = -1;
+        param.size = size;
+    } else {
+        param.size = 0;
+    }
+    param.file = &io;
+
+    if (engine->fDC8 != 0) {
+        param.range.unk0 = (s32) "flash0:/dic/apotp.dic";
+        D_000FD558 = 0;
+        param.range.unk8 = 0;
+        if (load) {
+            param.range.unk8 = (s32) (D_000FD558 = File_AllocLoad((void *) param.range.unk0, 0, 0, &size, 0));
+        }
+        if (param.range.unk8 != 0) {
+            param.range.unk0 = -1;
+            param.range.unk4 = size;
+        } else {
+            param.range.unk4 = 0;
+        }
+        param.unk44 = &io;
+    } else {
+        param.range.unk0 = -1;
+        param.range.unk8 = (s32) "";
+        param.range.unk4 = 0;
+        param.unk44 = 0;
+    }
+
+    u8 *p = D_000FD56C;
+    param.bufs[0].data = p;
+    param.bufs[0].size = 0x400;
+    p += 0x1000;
+    param.bufs[1].data = p;
+    param.bufs[1].size = 0x400;
+    p += 0x400;
+    param.userData = p;
+    param.userSize = 0x800;
+    p += 0x800;
+    param.work = p;
+    param.workSize = 0x2000;
+    param.dictCount = 0;
+    param.dicts = 0;
+    param.unk50 = 1;
+    param.unk54 = 0xB;
+
+    if (func_000B4954(&param) != -1) {
+        func_000972A8((s32) engine->st, 0x108, 0, 0, 0);
+        func_000972A8((s32) engine->st, 0x107, 0, 1, 0);
+        func_000972A8((s32) engine->st, 0x104, 0, 0, 0);
+        func_000972A8((s32) engine->st, 0x113, 0, 1, 0);
+        func_000972A8((s32) engine->st, 0x101, 0, 0, 0);
+        func_000972A8((s32) engine->st, 0x11, 0, 0x1E, 0);
+        func_000972A8((s32) engine->st, 0x17, 0, 1, 0);
+        func_000972A8((s32) engine->st, 0x112, 0, 0, 0);
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000B3540);
+#endif
 #endif
 
 #if FW_VERSION == 250
@@ -2940,26 +3080,7 @@ INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000D9614);
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000D79EC);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000F5B6C);
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000F3DAC);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000F5B2C);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 200
-extern char D_000FD56C[];
-extern void *D_000FD568;
-extern void *D_000FD564;
-extern void *D_000FD560;
-extern void *D_000FD55C;
-extern void *D_000FD558;
-extern void *D_000FD554;
 extern "C" s32 func_000B3804(s32 a0, s32 a1, s32 a2, s32 a3) {
     ((void (*)(s32))func_00098334)(a0);
     if (a1 == 0) {
@@ -3091,7 +3212,20 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000972A8);
 INCLUDE_RODATA("nonmatchings/pafmini_000AC228", D_000DB234);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern "C" s32 func_000972F8(const char *path, s32 mode) {
+    if (mode != 1) {
+        return -1;
+    }
+    s32 fd = D_000E2220->open(D_000E2220, path, "rb");
+    if (fd == 0) {
+        return -1;
+    }
+    return fd;
+}
+
+extern const char k_atok_ver[0x30] = "ATOK Engine Ver00.00 Tue Sep 21 21:56:42 2004";
+#elif FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000972F8);
 #endif
 
@@ -3171,7 +3305,16 @@ s32 func_000AF50C(void *arg0, void *arg1, u32 arg2) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_000AF50C);
+s32 func_000AF50C(void *arg0, void *arg1, u32 arg2) {
+    s32 fd = sceIoOpen((const char *) arg0, 0x602, 0x180);
+    s32 written = 0;
+    if (fd >= 0) {
+        written = sceIoWrite((u32) fd, arg1, arg2);
+        sceIoClose(fd);
+    }
+    bool failed = written < (s32) arg2;
+    return -(s32) failed;
+}
 #endif
 
 #if FW_VERSION < 150 || FW_VERSION >= 282

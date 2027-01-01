@@ -7,7 +7,9 @@
 #include "common.h"
 
 #ifdef __cplusplus
+#ifndef PAF_NO_PRAGMA_INTERFACE     /* a unit that emits its own inline members defines this */
 #pragma interface
+#endif
 #if defined(PAF_INTERNAL) && FW_VERSION <= 152
 struct PafRef;              /* paf_widget_data.h */
 struct PafWidgetData;

@@ -2,6 +2,14 @@
 #ifndef PAF_IME_H
 #define PAF_IME_H
 
+/* file callbacks supplied by the host */
+struct ImeFileOps {
+    s32 (*open)(s32 id, s32 mode);
+    void (*close)(s32 fd);
+    s32 (*seek)(s32 fd, s32 off, s32 whence);
+    s32 (*read)(s32 fd, u8 *buf, u32 len);
+};
+
 /* one index entry of a dictionary file */
 struct ImeDictIndex {
     u32 offset;
@@ -11,7 +19,9 @@ struct ImeDictIndex {
 
 /* dictionary image in memory */
 struct ImeDictImage {
-    u8 unk0[0x10];
+    u8 unk0;
+    u8 flags;
+    u8 unk2[0x0E];
     struct ImeDictIndex index[1];
 };
 
@@ -77,10 +87,7 @@ struct ImeDictFile {
     struct ImeDictImage *image;
     s32 fd;
     s32 unk8;
-    s32 unkC;
-    s32 (*close)(s32);
-    s32 (*seek)(s32, s32, s32);
-    s32 (*read)(s32, void *, s32);
+    struct ImeFileOps file;
     u32 size;
     struct ImeDictIndex index[0x262];
     u16 indexCount;
@@ -91,6 +98,15 @@ struct ImeDictFile {
     struct ImeDictWordCache wordCache; /* 0x1F7C */
     u32 headKey; /* 0x207C */
     u32 head[3];
+};
+
+/* file header of a prediction dictionary */
+struct ImeDictFileHead {
+    u8 endian; /* 0x80: big endian */
+    u8 flags;
+    u8 unk2[0x0C];
+    u16 indexCount;
+    u8 unk10[0x0C];
 };
 
 /* learning-data ring buffer */
@@ -321,13 +337,6 @@ struct PafImeDict {
 
 /* word dictionary: records in memory (fd == -2) or in a file behind a read buffer, with the search position */
 /* file access callbacks supplied by the caller */
-struct ImeFileOps {
-    s32 (*open)(s32 id, s32 mode);
-    void (*close)(s32 fd);
-    s32 (*seek)(s32 fd, s32 off, s32 whence);
-    s32 (*read)(s32 fd, u8 *buf, u32 len);
-};
-
 struct ImeWordDict {
     u32 wideIndex; /* index holds 32-bit offsets */
     u8 *base;
@@ -408,7 +417,7 @@ struct ImeInitParam {
     s32 size;
     u8 *data;
     struct ImeFileOps *file;
-    s16 dictCount;
+    s32 dictCount;
     struct ImeDictParam *dicts;
     struct ImeBufParam bufs[2];
     s32 userSize;

@@ -5764,3 +5764,5 @@ png_gamma_shift = 0x001256C4; // size:0x20
 png_decompress_msg = 0x001256E4; // size:0x20
 D_00138D4C = 0x001266BC;
 _ZN3paf17PhAppearBtnShadowC2EPKNS_8PhWidgetE = 0x000A2D70; // type:func
+D_00138BF0 = 0x00126560; // size:0xB4
+D_0013B918 = 0x001292D8; // size:0xA8

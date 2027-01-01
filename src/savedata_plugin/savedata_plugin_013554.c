@@ -121,7 +121,79 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_013554", D_000228D4);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_013554", D_000228DC);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00013DE0);
+extern "C" s32 func_00013DE0(SuRdr *p, void *buf, s32 unused2, s32 unused3) {
+    SuRdr save;
+    char dir[0xE0];
+    char path[0x100];
+    s32 fd;
+    s32 n;
+    s32 r;
+    if (p == NULL) {
+        return 0x80084002;
+    }
+    sce_paf_private_memcpy(&save, p, sizeof(save));
+    if (p->unk120 == 1 && p->pos == 0) {
+        const char *base = "ms0:/PSP";
+        if (func_00015068(base) != 1) {
+            r = sceIoMkdir(base, 0x1FF);
+            if (r != 0) {
+                goto restore;
+            }
+        }
+        base = D_000228C8;
+        if (func_00015068(base) != 1) {
+            r = sceIoMkdir(base, 0x1FF);
+            if (r != 0) {
+                goto restore;
+            }
+        }
+        if (func_000141D4(base, "_COPY_", (s32) p->name2, 0x20) != 0) {
+            r = 0x80082106;
+            goto restore;
+        }
+        sce_paf_private_sprintf(dir, D_000228D4, D_000228C8, p->name2);
+        sce_paf_private_sprintf(path, D_000228D4, dir, p->file);
+        r = sceIoMkdir(dir, 0x1FF);
+        if (r != 0) {
+            goto restore;
+        }
+    } else {
+        sce_paf_private_sprintf(dir, D_000228D4, D_000228C8, p->name2);
+        sce_paf_private_sprintf(path, D_000228D4, dir, p->file);
+    }
+    r = func_00015068(path);
+    if (r != 1) {
+        fd = sceIoOpen(path, 0x202, 0x1FF);
+        if (fd < 0) {
+            r = fd;
+            goto restore;
+        }
+    } else {
+        fd = sceIoOpen(path, 0x102, 0x1FF);
+        if (fd < 0) {
+            r = fd;
+            goto restore;
+        }
+        r = sceIoLseek(fd, 0, 2);
+        if (r < 0) {
+            sceIoClose(fd);
+            goto restore;
+        }
+    }
+    n = sceIoWrite(fd, buf, p->len);
+    sceIoClose(fd);
+    if (n != p->len) {
+        p->len = n;
+    }
+    p->pos += p->len;
+    p->count++;
+    return n;
+restore:
+    if (p != NULL) {
+        sce_paf_private_memcpy(p, &save, sizeof(save));
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -993,6 +1065,9 @@ fail:
 extern "C" s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
 
 
+
+
+
 /* rename a save data directory and stamp the new one with the current time */
 extern "C" s32 func_000157D8(const char *oldName, const char *newName) {
     char src[0xE0];
@@ -1018,7 +1093,64 @@ extern "C" s32 func_000157D8(const char *oldName, const char *newName) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_000148EC);
+extern "C" s32 sceIoRmdir(const char *path);
+extern "C" s32 sceIoChstat(const char *path, void *st, s32 bits);
+extern "C" s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
+extern "C" s32 func_000148EC(const char *path, s32 depth) {
+    char sub[0x100];
+    SceIoDirent ent;
+    s32 dfd;
+    s32 r;
+    sce_paf_private_memset(sub, 0, 0xF3);
+    sce_paf_private_memset(&ent, 0, sizeof(ent));
+    if (unlikely(depth >= 3)) {
+        return 0x8008300A;
+    }
+    dfd = sceIoDopen(path);
+    if (dfd < 0) {
+        return dfd;
+    }
+    while ((r = sceIoDread(dfd, &ent)) != 0) {
+        if (r < 0) {
+fail:
+            sceIoDclose(dfd);
+            return r;
+        }
+        if ((u32) (sce_paf_private_strlen(path) + sce_paf_private_strlen(ent.d_name) + 1) >= 0xF4) {
+            return 0x8008300A;
+        }
+        sce_paf_private_sprintf(sub, D_000228D4, path, ent.d_name);
+        if (ent.d_stat.st_mode & 0x1000) {
+            if (sce_paf_private_strncmp(ent.d_name, ".", 2) != 0 &&
+                sce_paf_private_strncmp(ent.d_name, "..", 3) != 0) {
+                r = func_000148EC(sub, depth + 1);
+                if (r != 0) {
+                    goto fail;
+                }
+            }
+        }
+        if (ent.d_stat.st_mode & 0x2000) {
+            SceIoStat st;
+            sce_paf_private_memset(&st, 0, sizeof(st));
+            st.st_mode = 0x1FF;
+            sceIoChstat(sub, &st, 1);
+            r = sceIoRemove(sub);
+            if (r != 0) {
+                goto fail;
+            }
+        }
+    }
+    r = sceIoDclose(dfd);
+    if (r < 0) {
+        return r;
+    }
+    SceIoStat st;
+    sce_paf_private_memset(&st, 0, sizeof(st));
+    st.st_mode = 0x1FF;
+    sceIoChstat(path, &st, 1);
+    r = sceIoRmdir(path);
+    return r < 0 ? r : 0;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -1083,6 +1215,9 @@ fail:
 }
 
 extern "C" s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
+
+
+
 
 
 /* rename a save data directory and stamp the new one with the current time */

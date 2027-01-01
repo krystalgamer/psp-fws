@@ -7257,7 +7257,7 @@ extern "C" FontHandle *func_0009F7AC(FontLib *lib, const char *name, s32 mode, s
         break;
     }
     if (openMode == FONT_OPEN_USER_FILE) {
-        if (lib->open == NULL || lib->close == NULL || lib->read == NULL || lib->seek == NULL) {
+        if (lib->param.open == NULL || lib->param.close == NULL || lib->param.read == NULL || lib->param.seek == NULL) {
             *err = SCE_FONT_ERROR_ARG;
             return NULL;
         }
@@ -7546,7 +7546,7 @@ extern "C" FontHandle *func_000A04BC(FontLib *lib, s32 index, const char *name, 
         *err = SCE_FONT_ERROR_INVALID_LIBID;
         return NULL;
     }
-    if (lib->numOpenHandles >= (u32)lib->numFonts) {
+    if (lib->numOpenHandles >= (u32)lib->param.numFonts) {
         *err = SCE_FONT_ERROR_TOO_MANY_OPEN;
         return NULL;
     }
@@ -7566,7 +7566,7 @@ extern "C" FontHandle *func_000A05D8(FontLib *lib);
 
 extern "C" FontHandle *func_000A05D8(FontLib *lib) {
     s32 i;
-    for (i = 0; i < lib->numFonts; i++) {
+    for (i = 0; i < lib->param.numFonts; i++) {
         if (lib->handles[i].used == 0) {
             lib->numOpenHandles++;
             return &lib->handles[i];
@@ -7757,17 +7757,17 @@ extern "C" s32 func_000A1A7C(FontHandle *font, u16 charCode, s32 shadow) {
             return 0;
         }
     }
-    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
+    if (font->file->cacheEnabled != 0 && font->file->lib->param.cache != NULL) {
         s32 hash;
-        font->file->lib->cache->lock(font->file->lib->cache->instance);
+        font->file->lib->param.cache->lock(font->file->lib->param.cache->instance);
         key.font = (void *)font->file->fontIndex;
         key.hSize = font->file->header.hSize;
         key.charCode = font->charCode;
         key.shadow = shadow;
         hash = func_000A41B4(&key);
-        slot = font->file->lib->cache->find(font->file->lib->cache->instance, hash, &key, &found);
+        slot = font->file->lib->param.cache->find(font->file->lib->param.cache->instance, hash, &key, &found);
         if (found == 0) {
-            if (font->file->lib->cache->writeKey(font->file->lib->cache->instance, slot, &key) < 0) {
+            if (font->file->lib->param.cache->writeKey(font->file->lib->param.cache->instance, slot, &key) < 0) {
                 slot = NULL;
             }
         }
@@ -7782,11 +7782,11 @@ extern "C" s32 func_000A1A7C(FontHandle *font, u16 charCode, s32 shadow) {
         goto error;
     }
     if (font->packed != NULL) {
-        font->file->lib->free(font->file->lib->userData, font->packed);
+        font->file->lib->param.free(font->file->lib->param.userData, font->packed);
         font->packed = NULL;
     }
     if (font->image != NULL) {
-        font->file->lib->free(font->file->lib->userData, font->image);
+        font->file->lib->param.free(font->file->lib->param.userData, font->image);
         font->image = NULL;
     }
     if (shadow == 0) goto character;
@@ -7800,26 +7800,26 @@ extern "C" s32 func_000A1A7C(FontHandle *font, u16 charCode, s32 shadow) {
         goto done;
     }
 error:
-    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
-        font->file->lib->cache->unlock(font->file->lib->cache->instance);
+    if (font->file->cacheEnabled != 0 && font->file->lib->param.cache != NULL) {
+        font->file->lib->param.cache->unlock(font->file->lib->param.cache->instance);
     }
     return err;
 done:
-    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
-        font->file->lib->cache->unlock(font->file->lib->cache->instance);
+    if (font->file->cacheEnabled != 0 && font->file->lib->param.cache != NULL) {
+        font->file->lib->param.cache->unlock(font->file->lib->param.cache->instance);
     }
     return 0;
 seek_error:
-    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
-        font->file->lib->cache->unlock(font->file->lib->cache->instance);
+    if (font->file->cacheEnabled != 0 && font->file->lib->param.cache != NULL) {
+        font->file->lib->param.cache->unlock(font->file->lib->param.cache->instance);
     }
     return SCE_FONT_ERROR_FILESEEK;
 character:
-    font->packed = (u8 *)font->file->lib->alloc(font->file->lib->userData, size - headerSize);
+    font->packed = (u8 *)font->file->lib->param.alloc(font->file->lib->param.userData, size - headerSize);
     if (font->packed == NULL) {
         goto memory_error;
     }
-    font->image = (u8 *)font->file->lib->alloc(font->file->lib->userData, font->glyph.bitmapWidth * font->glyph.bitmapHeight);
+    font->image = (u8 *)font->file->lib->param.alloc(font->file->lib->param.userData, font->glyph.bitmapWidth * font->glyph.bitmapHeight);
     if (font->image == NULL) {
         goto memory_error;
     }
@@ -7833,13 +7833,13 @@ character:
         goto error;
     }
     if (slot != NULL && found == 0) {
-        font->file->lib->cache->writeShadowHeader(font->file->lib->cache->instance, slot, PM_FONT_DUMMY_A1A7C, 0);
-        font->file->lib->cache->writeShadowBody(font->file->lib->cache->instance, slot, PM_FONT_DUMMY_A1A7C, 0);
+        font->file->lib->param.cache->writeShadowHeader(font->file->lib->param.cache->instance, slot, PM_FONT_DUMMY_A1A7C, 0);
+        font->file->lib->param.cache->writeShadowBody(font->file->lib->param.cache->instance, slot, PM_FONT_DUMMY_A1A7C, 0);
     }
     goto done;
 memory_error:
-    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
-        font->file->lib->cache->unlock(font->file->lib->cache->instance);
+    if (font->file->cacheEnabled != 0 && font->file->lib->param.cache != NULL) {
+        font->file->lib->param.cache->unlock(font->file->lib->param.cache->instance);
     }
     return SCE_FONT_ERROR_OUT_OF_MEMORY;
 }
@@ -7968,11 +7968,11 @@ extern "C" s32 func_000A2964(FontHandle *font) {
     glyph->pad39 = 0;
     glyph->shadowFlags = 0;
     if (font->packed != NULL) {
-        font->file->lib->free(font->file->lib->userData, font->packed);
+        font->file->lib->param.free(font->file->lib->param.userData, font->packed);
         font->packed = NULL;
     }
     if (font->image != NULL) {
-        font->file->lib->free(font->file->lib->userData, font->image);
+        font->file->lib->param.free(font->file->lib->param.userData, font->image);
         font->image = NULL;
     }
     return 0;
@@ -7992,7 +7992,7 @@ extern "C" s32 func_000A2F60(FontHandle *font, void *buf, s32 size, void *slot, 
     }
     cached = 0;
     if (slot != NULL && found != 0) {
-        if (font->file->lib->cache->readShadowBody(font->file->lib->cache->instance, slot, buf) >= 0) {
+        if (font->file->lib->param.cache->readShadowBody(font->file->lib->param.cache->instance, slot, buf) >= 0) {
             cached = 1;
         }
     }
@@ -8004,7 +8004,7 @@ extern "C" s32 func_000A2F60(FontHandle *font, void *buf, s32 size, void *slot, 
             return SCE_FONT_ERROR_FILEREAD;
         }
         if (slot != NULL && found == 0) {
-            font->file->lib->cache->writeShadowBody(font->file->lib->cache->instance, slot, buf, size);
+            font->file->lib->param.cache->writeShadowBody(font->file->lib->param.cache->instance, slot, buf, size);
         }
     }
     return 0;
@@ -8018,7 +8018,7 @@ extern "C" s32 func_000A3080(FontHandle *font, s32 size, u8 hasDim, u8 hasXAdjus
     u8 *buf;
     s32 cached = 0;
     if (slot != NULL && found != 0) {
-        if (font->file->lib->cache->readCharBody(font->file->lib->cache->instance, slot, font->packed) >= 0) {
+        if (font->file->lib->param.cache->readCharBody(font->file->lib->param.cache->instance, slot, font->packed) >= 0) {
             cached = 1;
         }
     }
@@ -8030,7 +8030,7 @@ extern "C" s32 func_000A3080(FontHandle *font, s32 size, u8 hasDim, u8 hasXAdjus
             return SCE_FONT_ERROR_FILEREAD;
         }
         if (slot != NULL && found == 0) {
-            font->file->lib->cache->writeCharBody(font->file->lib->cache->instance, slot, font->packed, size);
+            font->file->lib->param.cache->writeCharBody(font->file->lib->param.cache->instance, slot, font->packed, size);
         }
     }
     buf = font->packed;

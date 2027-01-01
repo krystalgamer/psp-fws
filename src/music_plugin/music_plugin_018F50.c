@@ -725,10 +725,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_018F50", D_0005CE88);
 INCLUDE_RODATA("nonmatchings/music_plugin_018F50", D_0005CE98);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_018F50", func_00019E44);
-#endif
-
 #if FW_VERSION < 201
 struct Sub19E44 {
     s32 w0, w4;
@@ -741,12 +737,18 @@ struct Obj19E44 {
     s32 Scan();
 };
 struct Obj1A128;
+#if FW_VERSION < 150
 extern "C" void func_0002A90C(void *);
+#elif FW_VERSION == 150
+extern "C" void func_0002D458(void *);
+#else
+extern "C" void func_0002D1B0(void *);
+#endif
 extern "C" s32 func_0001A128(Obj1A128 *, const char *);
 extern "C" s32 func_00019F0C(u8 *, s32);
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 Obj19E44::Scan() {
     Obj19E44 *self = this;
     static const char s_umd_audio[] = "/UMD_AUDIO";
@@ -757,7 +759,13 @@ s32 Obj19E44::Scan() {
     s32 r = func_0002C894((MusicMainObj *)(self));
     if (r < 0) return r;
     Sub19E44 *s = (Sub19E44 *)operator new(MU_SUB19E44_SIZE);
+#if FW_VERSION < 150
     func_0002A90C(s);
+#elif FW_VERSION == 150
+    func_0002D458(s);
+#else
+    func_0002D1B0(s);
+#endif
     if (__builtin_expect(s == 0, 1)) return (s32)0x8007000E;
     self->sub = s;
     func_0001A128((Obj1A128 *)s, (const char *)&self->mC);

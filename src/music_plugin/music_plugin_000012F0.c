@@ -43,22 +43,14 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
     }
     return *this;
 }
-
-#if FW_VERSION >= 152
-INCLUDE_ASM("nonmatchings/music_plugin_000012F0", func_00014338);
-#endif
 #endif
 
-#if FW_VERSION < 152
-#if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/music_plugin_000012F0", func_00014414);
-#endif
-#endif
-
-#if FW_VERSION < 150
-#if FW_VERSION >= 103
-INCLUDE_ASM("nonmatchings/music_plugin_000012F0", func_000144DC);
-#endif
+#if FW_VERSION >= 103 && FW_VERSION < 201
+Str_000012C0::~Str_000012C0() {
+    if (this->buf != &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
 #endif
 
 #if FW_VERSION == 100

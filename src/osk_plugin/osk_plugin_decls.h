@@ -91,7 +91,9 @@ typedef struct OskAnalog {
 #ifdef __cplusplus
 #include "paf.h"
 #include "vsh.h"
+#ifndef PAF_NO_PRAGMA_INTERFACE
 #pragma interface
+#endif
 extern "C" {
 #endif
 
@@ -163,7 +165,7 @@ vec4 operator*(const vec4 &v, float f);
 #define LAYOUT_250_P8 0
 #endif
 
-/* host callbacks copied by func_00009548 (1.00: D_0000F364, 0x24 bytes); first arg = D_0001D780 */
+/* host callbacks copied by func_00009548 (1.00: hostFuncs, 0x24 bytes); first arg = D_0001D780 */
 typedef struct OskHostFuncs {
     void *(*Alloc)(void *ctx, s32 size);                            /* +0x00 */
     void (*Free)(void *ctx, void *p);                               /* +0x04 */
@@ -376,6 +378,7 @@ struct OskEdit {
 #else
     OskEdit(paf::View *view, void *arg, s32 arg3, s32 type, s32 region, OskEditCb reset, OskModeCb mode, OskEditCb special,
             OskEditCb commit, OskEditCb scroll418, OskEditCb scroll410);
+    void SetLanguage(s32 language);         /* osk_plugin.c: func_000068F4 */
 #endif
     ~OskEdit();
     s32 unk000;                             /* +0x000 */
@@ -468,12 +471,14 @@ typedef char chk_SceUtilityOskData[(sizeof(SceUtilityOskData) == 0x34) ? 1 : -1]
 typedef char chk_SceUtilityOskParams[(sizeof(SceUtilityOskParams) == 0x40) ? 1 : -1];
 
 #ifdef __cplusplus
+#if FW_VERSION < 150 || FW_VERSION >= 201
 /* a string-like buffer (empty = the PRX_ZERO sentinel); only its D1 is in the binary */
 class Str_000053AC {
 public:
     char *buf;
     ~Str_000053AC();
 };
+#endif
 #endif
 
 struct Unk_D_0001D580 {
@@ -591,6 +596,27 @@ class VAlloc {
 public:
     ~VAlloc() {}
 };
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* the out-of-line members are defined at the end of osk_plugin.c */
+extern "C++" {
+template <class C>
+class VStr {
+public:
+    VStr(const VAlloc &a = VAlloc()) : buf((C *) &PRX_ZERO), len(0) {}
+    VStr(const C *s, const VAlloc &a = VAlloc()) : buf((C *) &PRX_ZERO), len(0) { Assign(s); }
+    ~VStr();
+    C *buf;
+    s32 len;
+    VAlloc alloc;
+    VStr &operator=(const VStr &o);
+    VStr &Assign(const C *s, s32 n);
+    VStr &Assign(const C *s);
+    const C *c_str() const { return buf; }
+};
+}
+typedef VStr<char> Str_000053AC;
+typedef VStr<u16> VWStr;
+#else
 class VWStr {
 public:
     VWStr(const VAlloc &a = VAlloc()) : buf((u16 *) &PRX_ZERO), len(0) {}
@@ -604,6 +630,7 @@ public:
     VWStr &Assign(const u16 *s);
     const u16 *c_str() const { return buf; }
 };
+#endif
 #endif
 
 #ifdef __cplusplus
@@ -770,18 +797,18 @@ public:
     u8 unk0;
 };
 
+#if FW_VERSION < 150
 class Class_0000F0B0 {
 public:
     Elem_0000F0B0 e;
 #if FW_VERSION == 100
     u32 unk4[0xA1];
-#elif FW_VERSION < 150
-    u32 unk4[0xA5];
 #else
-    u32 unk4[0x8D];
+    u32 unk4[0xA5];
 #endif
 };
 extern Class_0000F0B0 D_0000F0B0;
+#endif
 #else
 extern u8 D_0000F0B0;
 #endif
@@ -862,7 +889,7 @@ extern paf::SurfaceRCPtr<paf::Surface> D_0000F338;
 extern VWStr D_0000F33C;
 extern VWStr D_0000F348;
 extern s32 D_0000F360;
-extern OskHostFuncs D_0000F364;
+extern OskHostFuncs hostFuncs;       /* name inferred */
 extern const char *D_0000F388;
 extern s32 D_0000F38C;
 extern s32 D_0000F390;
