@@ -104,7 +104,7 @@ typedef struct {
     SceUID stackMpid;
 } SceKernelThreadOptParam;
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 typedef struct {
     u8 unk0[4];
     s32 modeAttribute;
@@ -123,7 +123,7 @@ typedef struct {
     s32 modType;
     u8 unk48[0xC];
     u32 isCompressed;
-    u8 unk58[2];
+    u16 modInfoAttribute;
     u16 execAttribute;
     SceSize decSize;
     u8 unk60[0x48];
@@ -238,7 +238,7 @@ typedef struct {
     u8 len;
     u8 vStubCount;
     u16 stubCount;
-    void *entryTable;
+    u32 *entryTable;
 } SceResidentLibraryEntryTable;
 
 typedef struct {
@@ -291,7 +291,10 @@ extern char D_000050D0[];
 extern char D_00005108[];
 extern char D_00005124[];
 extern char D_0000515C[];
-extern u32 D_00005AF0;
+extern char D_000057A0[];
+extern char D_000057D0[];
+extern char D_00005824[];
+extern char D_0000583C[];
 extern char D_00005B90[];
 extern char D_00005BBC[];
 extern char D_00005C14[];
