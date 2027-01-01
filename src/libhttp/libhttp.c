@@ -3767,7 +3767,125 @@ INCLUDE_ASM("nonmatchings/libhttp", sceHttpsDisableOption);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/libhttp", func_0000B944);
+int func_0000B944(SceHttpReq *req, int sock_id) {
+    SceHttpResHeader res;
+    SceUriElement100 elem;
+    SceSize size = 0;
+    SceHttpConn *con;
+    char *uri = NULL;
+    const char *version;
+    void *bio;
+    int ret;
+
+    if (req->redirect_con != NULL) {
+        con = req->redirect_con;
+    } else {
+        con = req->connection;
+    }
+    if (con->ssl != NULL) {
+        ret = SSL_reuse(con->ssl);
+        if (ret == 1)
+            return 0;
+        SSL_shutdown((s32)con->ssl);
+        SSL_clear((s32)con->ssl);
+        SSL_set_session((s32)con->ssl, 0);
+        SSL_set_bio((s32)con->ssl, 0, 0);
+        SSL_free((s32)con->ssl);
+        con->ssl = NULL;
+    }
+    if (con->ssl_ctx == NULL) {
+        con->ssl_ctx = SSL_CTX_new(SSLv3_client_method());
+        if (con->ssl_ctx == NULL) {
+            ret = 0x80431075;
+            goto err;
+        }
+        SSL_CTX_ctrl(con->ssl_ctx, 0x20, 0x2000FFFF, NULL);
+        SSL_CTX_set_verify(con->ssl_ctx, 5, NULL);
+        SSL_CTX_set_app_verify_cb(con->ssl_ctx, func_0000A094, con);
+        SSL_CTX_set_client_cert_cb(con->ssl_ctx, func_0000A67C);
+        sceSsl_lib_D5ABC603(con->ssl_ctx, 1);
+    }
+    if (con->tmpl.proxy_status == 1) {
+        memset(&elem, 0, sizeof(elem));
+        sceNetInetSend(sock_id, "CONNECT ", 8, 0);
+        elem.opaque = 1;
+        elem.hostname = con->hostname;
+        elem.port = con->port;
+        ret = sceUriBuild(NULL, &size, 0, &elem, 6);
+        if (ret < 0)
+            goto err;
+        uri = _sceHttpMallocInternal(size);
+        if (uri == NULL) {
+            ret = 0x80431022;
+            goto err;
+        }
+        ret = sceUriBuild(uri, NULL, size, &elem, 6);
+        if (ret < 0)
+            goto err;
+        ret = sceNetInetSend(sock_id, uri, strlen(uri), 0);
+        if (ret < 0) {
+            con->network_errno = sceNetInetGetErrno();
+            ret = 0x80431063;
+            goto err;
+        }
+        if (con->tmpl.http_ver == 0)
+            version = " HTTP/1.0\r\n\r\n";
+        else
+            version = " HTTP/1.1\r\n\r\n";
+        ret = sceNetInetSend(sock_id, version, 13, 0);
+        if (ret < 0) {
+            con->network_errno = sceNetInetGetErrno();
+            ret = 0x80431063;
+            goto err;
+        }
+        con->status = 3;
+        con->protocol = 0;
+        ret = func_000048D8(req);
+        con->status = 2;
+        con->protocol = 1;
+        if (ret < 0)
+            goto err;
+        ret = sceParseHttpStatusLine(req->res_header_buf, req->res_header_size, &res.http_major_ver, &res.http_minor_ver, &res.response_code, &res.reason_phrase, &res.reason_len);
+        if (ret < 0)
+            goto err;
+        if (res.response_code != 200) {
+            ret = 0x80431064;
+            goto err;
+        }
+        req->res_header_size = 0;
+    }
+    con->ssl = SSL_new(con->ssl_ctx);
+    if (con->ssl == NULL) {
+        ret = 0x80431075;
+        goto err;
+    }
+    bio = BIO_new_socket(sock_id, 0);
+    if (bio == NULL) {
+        ret = 0x80431075;
+        goto err;
+    }
+    SSL_set_bio((s32)con->ssl, (M2C_UNK)bio, (M2C_UNK)bio);
+    SSL_set_connect_state(con->ssl);
+    if (uri != NULL)
+        _sceHttpFreeInternal(uri);
+    return 0;
+err:
+    if (con->ssl != NULL) {
+        SSL_shutdown((s32)con->ssl);
+        SSL_clear((s32)con->ssl);
+        SSL_set_session((s32)con->ssl, 0);
+        SSL_set_bio((s32)con->ssl, 0, 0);
+        SSL_free((s32)con->ssl);
+        con->ssl = NULL;
+    }
+    if (con->ssl_ctx != NULL) {
+        SSL_CTX_free((s32)con->ssl_ctx);
+        con->ssl_ctx = NULL;
+    }
+    if (uri != NULL)
+        _sceHttpFreeInternal(uri);
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 300
