@@ -2330,12 +2330,21 @@ struct Vec4_2F654 {
 struct VidPrimObj {
     u8 pad0[4];
     paf::PhWidget *widget4;
-    u8 pad8[0x278 + PER_FW(0, 0x3D0, 0x830, 0x830)];
+#if FW_VERSION >= 103
+    u8 pad8[0x30];
+    paf::PhSRender *render38;
+    u8 pad3C[0xBC];
+    paf::PhSRender *renderF8;
+    u8 padFC[PER_FW(0, 0x650, 0x7B0, 0x7B0) - 0xFC];
+#else
+    u8 pad8[0x278];
+#endif
     paf::PhSPrim prim280;
     paf::PhSPrim prim340;
-    u8 pad400[0x10 + PER_FW(0, 0x300, 0, 0)];
+    u8 pad400[0x10 + PER_FW(0, 0x300, 0x300, 0x300)];
     u8 flag410;
-    u8 pad411[3];
+    u8 pad411[2];
+    u8 flag413;
     u8 flag414;
     u8 pad415[0xB];
     paf::Surface *surf420;
@@ -2344,7 +2353,7 @@ struct VidPrimObj {
 #endif
     u8 pad424[4];
     bool flag428;
-    u8 pad429[0x107];
+    u8 pad429[0x107 - PER_FW(0, 4, 0, 0)];
     s32 count530;
 };
 
