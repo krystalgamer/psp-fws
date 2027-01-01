@@ -1062,7 +1062,7 @@ PhIntMapNode *func_0002CD24(PhIntMapNode *n);
 class PhMapIt {
 public:
     PhMapIt(PhIntMapNode *p) : n(p) {}
-    PhMapIt(const PhMapIt &o) : n(o.n) {}
+    ~PhMapIt() {}
     bool operator!=(const PhMapIt &o) const {
         return n != o.n;
     }

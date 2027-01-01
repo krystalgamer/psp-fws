@@ -337,7 +337,7 @@ L50:
 
 #if FW_VERSION < 201
 struct Obj1FD6C {
-    u8 pad00[0x44];
+    u8 pad00[0x44 + LAYOUT_103_P4];
     s32 m44;
     u8 pad48[0x10];
     CMutex mtx58;
@@ -353,7 +353,8 @@ struct Obj1FD6C {
     volatile s32 mC8;
     u8 padCC[0xD8 - 0xCC];
     volatile s32 mD8;
-    u8 padDC[0xE5 - 0xDC];
+    u8 padDC[0xE4 - 0xDC];
+    volatile u8 mE4;
     volatile u8 mE5;
 };
 #endif
@@ -893,13 +894,25 @@ void MsvAvFilter::Method_20D44(s32 arg1, AvPicNode *pic, s32 arg3) {
         mode = 3;
         break;
     }
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    {
+#else
     if (this->f50 != NULL) {
+#endif
         s32 unk04 = pic->unk14;
         s32 frame = this->mDC;
         AvFrameEvent event = { mode, unk04, frame, 0, arg1, arg3 };
         this->f4C->v5C();
         this->f4C->v28(pic->unk18, pic->unk1C, &event.time);
         this->f4C->v60();
+#if FW_VERSION >= 103 && FW_VERSION < 201
+        if (event.time >= 3004u) {
+            this->mE4 = false;
+        } else {
+            this->mE4 = true;
+        }
+        if (this->f50 != NULL)
+#endif
         this->f50->v3(&event);
     }
 }

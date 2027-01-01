@@ -288,7 +288,7 @@ enum {
     FONT_OPEN_ADDRESS = 4
 };
 
-#ifdef PAF_LIBFONT_OWN
+#if defined(PAF_LIBFONT_OWN) || defined(PAFMINI_LIBFONT_OWN)
 /* registry and file calls of the font list */
 typedef struct SceRegParam {
     u32 regtype;
@@ -313,7 +313,9 @@ typedef struct SceFontIoStat {
 } SceFontIoStat;
 
 s32 sceIoGetstat(const char *path, SceFontIoStat *stat);
+#ifdef PAF_LIBFONT_OWN
 s32 sceIoRead(s32 fd, void *buf, u32 size);
+#endif
 s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
 #endif
 

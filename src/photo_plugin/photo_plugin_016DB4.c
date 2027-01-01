@@ -1,11 +1,10 @@
 /* lang: c++ */
-/* cflags: -O2 -ffunction-sections -fno-gcse */
-/* cflags[103]: -O2 -ffunction-sections */
+/* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "photo_plugin_decls.h"
 
-/* 1.00: the int-map/EXIF reader is an object of its own, built without -fgcse (17114/171A0 only match so) */
+/* 1.00: the int-map/EXIF reader is kept as a unit of its own (the split came from an -fno-gcse that is no longer needed, so it has no evidence of its own) */
 
 #if FW_VERSION == 100 || FW_VERSION == 103
 // symbol: func_0002BF84

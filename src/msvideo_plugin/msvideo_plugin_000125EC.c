@@ -139,10 +139,21 @@ struct Listener15EF0 {
 
 struct Obj15EF0 {
     u8 pad0[0x14];
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u8 f14[0x7DC];
+    volatile s32 f7B8;
+    u8 pad7F4[0x1BC];
+    Listener15EF0 *f978;
+    u8 pad9B4[0xA20 - 0x9B4];
+    Class_000493E0 ev;
+    u8 bA28;
+    s32 wA2C;
+#else
     u8 f14[0x7A4];
     volatile s32 f7B8;
     u8 pad7BC[0x1BC];
     Listener15EF0 *f978;
+#endif
     void Method_15EF0(s32 a1, s32 a2, s32 a3);
 };
 
@@ -205,11 +216,37 @@ struct S12994_Out {
 struct S12994_In {
     s32 f0, f4, f8, fC, f10, f14;
 };
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* movie reader shared with the decoder threads */
+struct Reader12994 {
+    virtual s32 v0(); virtual s32 v1(); virtual s32 v2(); virtual s32 v3();
+    virtual s32 v4(); virtual s32 v5(); virtual s32 v6(); virtual s32 v7();
+    virtual s32 v20(s32 *out, s32 pos); virtual s32 v9(); virtual s32 v10(); virtual s32 v11();
+    virtual s32 v12(); virtual s32 v13(); virtual s32 v14(); virtual s32 v15();
+    virtual s32 v16(); virtual s32 v17(); virtual s32 v18(); virtual s32 v19();
+    virtual s32 v20_(); virtual s32 v21(); virtual s32 v22(); virtual s32 v23();
+    virtual void Lock(); virtual void Unlock();
+};
+#endif
+
+#if FW_VERSION < 201
 struct MvPlayer12994 {
-    u8 pad0[0x40];
+    u8 pad0[0x40 + LAYOUT_103_P4];
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u8 m40[0x75C];
+#else
     u8 m40[0x72C];
+#endif
     V12994_Obj *m76C;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u8 pad7A4[0x40];
+    Reader12994 *reader;
+    u8 pad7E8[8];
+#else
     u8 pad770[0x48];
+#endif
     volatile s32 m7B8;
     u8 pad7BC[0x28];
     S12994_Out m7E4;
@@ -281,15 +318,217 @@ void MixObj::Method_12794(s32 mode) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00014060);
+extern "C" s32 func_00041F88_h(void *, s32);
+void Obj15EF0::Method_15EF0(s32 a1, s32 a2, s32 a3) {
+    switch (a2) {
+    case 0:
+        switch (a3) {
+        case 0:
+            this->f7B8 = 2;
+            this->bA28 = 1;
+            this->wA2C = 0;
+            break;
+        case 1:
+            break;
+        case 2:
+        case 3:
+            this->bA28 = 1;
+            this->f7B8 = 0;
+            this->wA2C = 0;
+            break;
+        }
+        break;
+    case 1: {
+        u32 msg[4];
+        if (a3 == 0) {
+            msg[0] = 1;
+        } else if (a3 == 1) {
+            msg[0] = 2;
+        }
+        msg[1] = 0;
+        msg[2] = 0;
+        msg[3] = 0;
+        func_00023ED0(this->f14, msg);
+        break;
+    }
+    case 2:
+        if (*(s32 *)a3 == 7) {
+            u32 ev[8];
+            ev[5] = 5;
+            if (this->f978 != 0) {
+                func_00041F88_h(&this->ev, 1);
+                this->f978->vC(&ev);
+            }
+        }
+        if (*(s32 *)a3 == 6) {
+            u32 ev[8];
+            ev[5] = 0x601;
+            if (this->f978 != 0) {
+                func_00041F88_h(&this->ev, 1);
+                this->f978->vC(&ev);
+            }
+        }
+        break;
+    }
+}
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00014914);
+#if FW_VERSION == 150
+extern "C" s32 func_000202E0(void *, s32);
+
+void Obj15EF0::Method_15EF0(s32 a1, s32 a2, s32 a3) {
+    switch (a2) {
+    case 0:
+        switch (a3) {
+        case 0:
+            this->f7B8 = 2;
+            this->bA28 = 1;
+            this->wA2C = 0;
+            break;
+        case 1:
+            break;
+        case 2:
+        case 3:
+            this->bA28 = 1;
+            this->f7B8 = 0;
+            this->wA2C = 0;
+            break;
+        }
+        break;
+    case 1: {
+        u32 msg[4];
+        if (a3 == 0) {
+            msg[0] = 1;
+        } else if (a3 == 1) {
+            msg[0] = 2;
+        }
+        msg[1] = 0;
+        msg[2] = 0;
+        msg[3] = 0;
+        func_00023ED0(this->f14, msg);
+        break;
+    }
+    case 2:
+        if (*(s32 *)a3 == 7) {
+            u32 ev[8];
+            ev[5] = 5;
+            if (this->f978 != 0) {
+                func_000202E0(&this->ev, 1);
+                this->f978->vC(&ev);
+            }
+        }
+        if (*(s32 *)a3 == 6) {
+            u32 ev[8];
+            ev[5] = 0x601;
+            if (this->f978 != 0) {
+                func_000202E0(&this->ev, 1);
+                this->f978->vC(&ev);
+            }
+        }
+        break;
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" s32 func_000202E0(void *, s32);
+
+void Obj15EF0::Method_15EF0(s32 a1, s32 a2, s32 a3) {
+    switch (a2) {
+    case 0:
+        switch (a3) {
+        case 0:
+            this->f7B8 = 2;
+            this->bA28 = 1;
+            this->wA2C = 0;
+            break;
+        case 1:
+            break;
+        case 2:
+        case 3:
+            this->bA28 = 1;
+            this->f7B8 = 0;
+            this->wA2C = 0;
+            break;
+        }
+        break;
+    case 1: {
+        u32 msg[4];
+        if (a3 == 0) {
+            msg[0] = 1;
+        } else if (a3 == 1) {
+            msg[0] = 2;
+        }
+        msg[1] = 0;
+        msg[2] = 0;
+        msg[3] = 0;
+        func_00023ED0(this->f14, msg);
+        break;
+    }
+    case 2:
+        if (*(s32 *)a3 == 7) {
+            u32 ev[8];
+            ev[5] = 5;
+            if (this->f978 != 0) {
+                func_000202E0(&this->ev, 1);
+                this->f978->vC(&ev);
+            }
+        }
+        if (*(s32 *)a3 == 6) {
+            u32 ev[8];
+            ev[5] = 0x601;
+            if (this->f978 != 0) {
+                func_000202E0(&this->ev, 1);
+                this->f978->vC(&ev);
+            }
+        }
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00012994);
+s32 MvPlayer12994::Method_12994() {
+    S12994_Out out;
+    S12994_In in;
+    s32 pos;
+    if (func_0001FFF4((struct O1FFF4 *)this->m40, (s32 *)&out.f2C) == 0) {
+        s32 r = this->m76C->v9(&in);
+        if (r == 0) {
+            out.f8 = in.f0;
+            out.fC = in.f4;
+            out.f10 = in.f8;
+            out.f14 = in.fC;
+            out.f24 = in.f14;
+            out.f18 = (in.f8 != 0);
+            out.f1C = 2;
+            out.f20 = in.f10;
+            out.f28 = (in.f10 != 0);
+        }
+        if (r == 0) {
+            r = func_00020064(this->m40, &out.f0);
+            if (r == 0) {
+                this->reader->Lock();
+                r = this->reader->v20(&pos, out.f0);
+                this->reader->Unlock();
+                if (r != 0) {
+                    pos -= 0xBBB;
+                    if ((u32)pos < (u32)out.f2C) {
+                        out.f2C = pos;
+                    }
+                }
+                if (r == 0) {
+                    out.f4 = (this->m7B8 != 0) ? 2 : this->m7B8;
+                }
+                if (r == 0) {
+                    this->m7E4 = out;
+                    this->m7E4.valid = 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201

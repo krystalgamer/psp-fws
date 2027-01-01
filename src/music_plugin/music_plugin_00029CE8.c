@@ -972,13 +972,28 @@ s32 func_0002CE74(MusicMainObj *arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002CE80);
+Class_0005F638::Class_0005F638(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
+    unk4 = 4;
+    unkC = a;
+    unk10 = b;
+    unk14 = c;
+    unk18 = d;
+    unk1C = e;
+    unk20 = f;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002CF18);
+Class_0005F638::Class_0005F638(const Class_0005F638 &o) {
+    unk4 = 4;
+    unkC = o.unkC;
+    unk10 = o.unk10;
+    unk14 = o.unk14;
+    unk18 = o.unk18;
+    unk1C = o.unk1C;
+    unk20 = o.unk20;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002CFB0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002D024);
+Class_0005F638::~Class_0005F638() {
+}
 #endif
 
 #if FW_VERSION == 150
@@ -1196,13 +1211,28 @@ s32 func_0002D11C(MusicMainObj *arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002D128);
+Class_0005F638::Class_0005F638(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f) {
+    unk4 = 4;
+    unkC = a;
+    unk10 = b;
+    unk14 = c;
+    unk18 = d;
+    unk1C = e;
+    unk20 = f;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002D1C0);
+Class_0005F638::Class_0005F638(const Class_0005F638 &o) {
+    unk4 = 4;
+    unkC = o.unkC;
+    unk10 = o.unk10;
+    unk14 = o.unk14;
+    unk18 = o.unk18;
+    unk1C = o.unk1C;
+    unk20 = o.unk20;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002D258_v150);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002D2CC);
+Class_0005F638::~Class_0005F638() {
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1263,7 +1293,7 @@ extern "C" void func_0002A90C(char *arg0) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150
 Class_0005DE90::~Class_0005DE90() {
 }
 #endif
@@ -1309,7 +1339,7 @@ extern "C" void func_0002D1B0(char *arg0) {
     *(s32 **)(arg0 + 0x88) = p;
 }
 
-Class_00062130::~Class_00062130() {
+Class_0005DE90::~Class_0005DE90() {
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_00061FC0);
@@ -1356,7 +1386,7 @@ extern "C" void func_0002D458(char *arg0) {
     *(s32 **)(arg0 + 0x88) = p;
 }
 
-Class_00062798::~Class_00062798() {
+Class_0005DE90::~Class_0005DE90() {
 }
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_00062628);
@@ -1611,10 +1641,6 @@ s32 Class_0005DE90::Method_2AA24(s32 flags) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00029CE8", func_0002AA24);
-#endif
-
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_0002CB60(s32 *arg0, s32 arg1);
 
@@ -1642,7 +1668,7 @@ static inline s32 GetBE16(const u8 *p) {
  * its test in front of it: these forms decide the order of the register allocation */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 s32 Class_0005DE90::Method_2AA24(s32 flags) {
     const char *name;
     s32 pos;

@@ -1226,9 +1226,7 @@ struct Obj8898 {
 };
 
 typedef void (*PhCb8898)(paf::PhWidget *, paf::PhEvent *, void *);
-#endif
 
-#if FW_VERSION < 152
 void Obj8898::Method_8898() {
     BtnTbl8898 tbl = D_00061F5C;
     this->m14->SetCallBack(0x10001, (PhCb8898)func_00008F8C, this);
@@ -1281,10 +1279,6 @@ void Obj8898::Method_8898() {
     this->m34 = 0;
     this->m28 = ((s32 (*)(void))func_00019E2C)();
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00005E1C", func_00008898);
 #endif
 
 #if FW_VERSION < 152

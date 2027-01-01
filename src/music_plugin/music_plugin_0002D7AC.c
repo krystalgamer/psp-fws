@@ -3591,6 +3591,25 @@ extern "C" It_33734 func_00033734(V_33734 *a, const It_33734 &first, const It_33
 }
 #endif
 
+#if FW_VERSION < 201
+struct VecIter_1B074 {
+    void **p;
+    VecIter_1B074() {}
+    VecIter_1B074(void **p_) : p(p_) {}
+    VecIter_1B074(const VecIter_1B074 &o) : p(o.p) {}
+    ~VecIter_1B074() {}
+    s32 operator-(const VecIter_1B074 &o) const { return p - o.p; }
+};
+
+struct Vec_1B074 {
+    void **data;
+    s32 size;
+    s32 cap;
+    VecIter_1B074 begin() { return VecIter_1B074(data); }
+    VecIter_1B074 Method_1B074(VecIter_1B074 pos, void *const &val);
+};
+#endif
+
 #if FW_VERSION == 152
 extern "C" void func_00035D94(PushArr *d, const PushArr *o) {
     typedef void *T;
@@ -3606,7 +3625,30 @@ extern "C" void func_00035D94(PushArr *d, const PushArr *o) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00035E24);
+VecIter_1B074 Vec_1B074::Method_1B074(VecIter_1B074 pos, void *const &val) {
+    s32 idx;
+    if (this->size == 0) {
+        idx = 0;
+    } else {
+        VecIter_1B074 b = this->begin();
+        VecIter_1B074 tmp;
+        idx = pos - b;
+    }
+    if (this->cap < this->size + 1) {
+        func_0001B324(this, this->cap + 10);
+    }
+    if (this->size > 0) {
+        void **p = this->data + this->size;
+        if (p != 0) *p = this->data[this->size - 1];
+        for (s32 i = this->size - 1; i > idx; i--) this->data[i] = this->data[i - 1];
+        this->data[idx] = val;
+    } else {
+        void **p = this->data;
+        if (p != 0) *p = val;
+    }
+    this->size++;
+    return VecIter_1B074(this->data + idx);
+}
 #endif
 
 #if FW_VERSION == 150
@@ -3624,7 +3666,30 @@ extern "C" void func_00036114_v150(PushArr *d, const PushArr *o) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_000361A4);
+VecIter_1B074 Vec_1B074::Method_1B074(VecIter_1B074 pos, void *const &val) {
+    s32 idx;
+    if (this->size == 0) {
+        idx = 0;
+    } else {
+        VecIter_1B074 b = this->begin();
+        VecIter_1B074 tmp;
+        idx = pos - b;
+    }
+    if (this->cap < this->size + 1) {
+        func_0001B324(this, this->cap + 10);
+    }
+    if (this->size > 0) {
+        void **p = this->data + this->size;
+        if (p != 0) *p = this->data[this->size - 1];
+        for (s32 i = this->size - 1; i > idx; i--) this->data[i] = this->data[i - 1];
+        this->data[idx] = val;
+    } else {
+        void **p = this->data;
+        if (p != 0) *p = val;
+    }
+    this->size++;
+    return VecIter_1B074(this->data + idx);
+}
 #endif
 
 #if FW_VERSION == 103
@@ -3642,7 +3707,30 @@ extern "C" void func_00035110(PushArr *d, const PushArr *o) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_000351A0);
+VecIter_1B074 Vec_1B074::Method_1B074(VecIter_1B074 pos, void *const &val) {
+    s32 idx;
+    if (this->size == 0) {
+        idx = 0;
+    } else {
+        VecIter_1B074 b = this->begin();
+        VecIter_1B074 tmp;
+        idx = pos - b;
+    }
+    if (this->cap < this->size + 1) {
+        func_0001B324(this, this->cap + 10);
+    }
+    if (this->size > 0) {
+        void **p = this->data + this->size;
+        if (p != 0) *p = this->data[this->size - 1];
+        for (s32 i = this->size - 1; i > idx; i--) this->data[i] = this->data[i - 1];
+        this->data[idx] = val;
+    } else {
+        void **p = this->data;
+        if (p != 0) *p = val;
+    }
+    this->size++;
+    return VecIter_1B074(this->data + idx);
+}
 #endif
 
 #if FW_VERSION < 201
