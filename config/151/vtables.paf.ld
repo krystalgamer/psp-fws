@@ -1359,3 +1359,12 @@ func_00097988 = _ZN16PhXmBar_StyleGet13GetStyleFloatEji;
 
 
 func_0002F318 = _ZN10psjsstringC2EPKt;
+func_00057000 = _ZN12BmpDec_570006MethodEP9Bmp_57000PhP10Info_57000PFiPvES5_;
+func_000E019C = _ZN9Obj_E019C6UpdateEv;
+func_0008BB34 = _ZN15PhListStyle_15012SetStyleBoolEiib;
+func_0008BDE8 = _ZN15PhListStyle_15011SetStyleIntEiii;
+func_0008C09C = _ZN15PhListStyle_15013SetStyleFloatEiif;
+func_0008C34C = _ZN15PhListStyle_15012SetStyleVec4EiiRK4vec4;
+func_0008C600 = _ZN15PhListStyle_15010SetTextureERN3paf12SurfaceRCPtrINS0_7SurfaceEEEi;
+func_0008D798 = _ZN18PhListLayout_8D7985Swap1Eii;
+func_0008B784 = _ZN10PhListView13UpdateVisibleEv;

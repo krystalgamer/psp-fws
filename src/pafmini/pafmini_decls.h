@@ -9414,7 +9414,9 @@ void func_00089354(struct PafAppearPrim20 * arg0, s32 arg1, float* arg2);
 void func_00089370(struct PafAppearPrim20 * arg0, s32 arg1, void* arg2);
 s32 func_000893C0(struct Unk_func_000893C0_0 *arg0, s32 arg1);
 void func_000893E8(struct PafAppearPrim20 * arg0, M2C_UNK arg1);
+#ifndef PAFMINI_LIBFONT_OWN
 s32 func_00089714(void);
+#endif
 void func_00089734(s32 arg0);
 void func_00089750(struct PafAppearPrim20 * arg0, s32 arg1, float arg2);
 void func_0008976C(struct PafAppearPrim20 * arg0, s32 arg1, void* arg2);
@@ -9770,24 +9772,42 @@ s32 func_0009E02C(s32);
 s32 func_0009E350(s32 *p);
 s32 func_0009E398(s32 *p);
 struct FontParams_9EA14;
+#ifndef PAFMINI_LIBFONT_OWN
 s32 func_0009EA14(const struct FontParams_9EA14 *, u32 *);
+#endif
+#ifndef PAFMINI_LIBFONT_OWN
 s32 func_0009ED0C(s32);
+#endif
 void func_0009EDA0(s32 arg0);
 #ifndef PAFMINI_LIBFONT_OWN
+#ifndef PAFMINI_LIBFONT_OWN
 s32 func_0009F8B8(struct Obj_9F8B8 *arg0);
+#endif
 #if FW_VERSION <= 152
+#ifndef PAFMINI_LIBFONT_OWN
 u8 *func_000A05D8(struct PafFontMgr *arg0);
 #endif
 #endif
+#endif
+#ifndef PAFMINI_LIBFONT_OWN
 s32 func_000A0774(struct PafFontSlotBuf *arg0);
+#endif
+#ifndef PAFMINI_LIBFONT_OWN
 s32 func_000A07F0(struct PafFontMgr *arg0);
+#endif
+#ifndef PAFMINI_LIBFONT_OWN
 s32 func_000A0854(s32 *p);
+#endif
 void func_000A1978(s16 arg0, s16 arg1, s16 arg2);
 void func_000A19B4(s16 arg0, s16 arg1, s16 arg2);
 void func_000A19F0(s16 arg0, s16 arg1, s16 arg2);
+#ifndef PAFMINI_LIBFONT_OWN
 s32 func_000A1A34(s32, s32, s32, s32);
+#endif
 void func_000A316C(s32 arg0);
+#ifndef PAFMINI_LIBFONT_OWN
 s32 func_000A3188(s32, s32);
+#endif
 s32 func_000A45F0(s32 arg0);
 s32 func_000A4638(u8 *arg0, s32 arg1);
 void func_000A4750(struct PafCond *arg0);
@@ -11173,18 +11193,30 @@ s32 scePaf_DB230BE1(paf::PhWidget *);
 int scePaf_DDA68BE8(void *, int, float, float, int, void *, void *);
 void scePaf_F577BC82(s32 arg0);
 void scePaf_F89014B3(struct Unk_scePaf_F89014B3_0 *arg0, s32 arg1);
+#ifndef PAFMINI_LIBFONT_OWN
 void sceRegCloseCategory(void);
+#endif
+#ifndef PAFMINI_LIBFONT_OWN
 void sceRegCloseRegistry(void);
+#endif
 void sceRegCreateKey(void);
 void sceRegExit(void);
 void sceRegFlushCategory(void);
 void sceRegFlushRegistry(void);
+#ifndef PAFMINI_LIBFONT_OWN
 void sceRegGetKeyInfo(void);
+#endif
+#ifndef PAFMINI_LIBFONT_OWN
 void sceRegGetKeyValue(void);
+#endif
 void sceRegGetKeys(void);
 void sceRegGetKeysNum(void);
+#ifndef PAFMINI_LIBFONT_OWN
 void sceRegOpenCategory(void);
+#endif
+#ifndef PAFMINI_LIBFONT_OWN
 void sceRegOpenRegistry(void);
+#endif
 void sceRegRemoveCategory(void);
 void sceRegRemoveKey(void);
 void sceRegRemoveRegistry(void);
@@ -11314,9 +11346,13 @@ void strlen(void);
 void strncpy(void);
 s32 zlibCompileFlags(void);
 
+#ifndef PAFMINI_LIBFONT_OWN
 void func_000CCCF0(s32, s32, void *);
+#endif
+#ifndef PAFMINI_LIBFONT_OWN
 #ifndef PAFMINI_LIBFONT_OWN
 s32 func_000A41B4(s32 a);
+#endif
 #endif
 extern s32 cur_matrix;
 void func_000F78F0(void);
@@ -11735,7 +11771,9 @@ extern const float D_000DAA8C;
 extern const float D_000DAA90;
 #endif
 #if (FW_VERSION < 201) && (FW_VERSION == 100)
+#ifndef PAFMINI_LIBFONT_OWN
 s32 func_0009EE28(u8 *, s32 *);
+#endif
 #endif
 #if FW_VERSION <= 152
 int sceKernelStartThread(int, int, void *);

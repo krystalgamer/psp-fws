@@ -1,7 +1,8 @@
 /* compiler[100]: 1.5.1 */
+/* compiler[151,152]: 1.8.3 */ /* .comment at 1.51/1.52: 201 objects from psp-gcc 1.8.0.internal */
 /* lang: c++ */
-/* cst[150]: unmerged */
-/* cflags[150]: -O2 -ffunction-sections */
+/* cst[150,151,152]: unmerged */
+/* cflags[150,151,152]: -O2 -ffunction-sections */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
@@ -381,19 +382,6 @@ struct PhSPrimC0 : public paf::PhSPrim {
 };
 #endif
 
-
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0011C4E4);
-INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0011C500);
-INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0011C51C);
-INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0011C538);
-INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0011C554);
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A61C);
-#endif
-
 #if FW_VERSION >= 150
 #if FW_VERSION < 200
 struct PhSRender_Lst {
@@ -742,7 +730,7 @@ extern "C" void func_000E50D4(char *t, s32 ***c) {
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E50D4);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 void PhListView::UpdateVisible() {
     float pos = this->scrollPos;
     s32 first = (s32) pos;
@@ -760,21 +748,33 @@ void PhListView::UpdateVisible() {
     this->firstVis = first;
     this->lastVis = last;
     if (oldFirst < first) {
-        s32 end = (oldLast >= first) ? (first - 1) : oldLast;
+        s32 end = first - 1;
+        if (oldLast < first) {
+            end = oldLast;
+        }
         func_0008FEC4(this, oldFirst, end);
         func_000E8348(this, oldFirst, 1.0f);
         func_000E8348(this, oldLast, 1.0f);
     } else if (last < oldLast) {
-        s32 start = (last >= oldFirst) ? (last + 1) : oldFirst;
+        s32 start = last + 1;
+        if (last < oldFirst) {
+            start = oldFirst;
+        }
         func_0008FEC4(this, start, oldLast);
         func_000E8348(this, oldFirst, 1.0f);
         func_000E8348(this, oldLast, 1.0f);
     }
     if (first < oldFirst) {
-        s32 end = (last < oldFirst) ? last : (oldFirst - 1);
+        s32 end = oldFirst - 1;
+        if (last < oldFirst) {
+            end = last;
+        }
         this->vD0(first, end);
     } else if (oldLast < last) {
-        s32 start = (oldLast < first) ? first : (oldLast + 1);
+        s32 start = oldLast + 1;
+        if (oldLast < first) {
+            start = first;
+        }
         this->vD0(start, last);
     }
     if (frac > 0.0f) {
@@ -791,7 +791,7 @@ void PhListView::UpdateVisible() {
     }
     paf::PhWidget::UpdateState();
 }
-#elif FW_VERSION >= 151 && FW_VERSION < 282
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008B784);
 #endif
 
@@ -934,8 +934,7 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000DFB88);
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000DFE5C);
 #endif
 
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 struct PhListGrpWrap_150 {
     PhListGroup *data;
     s32 count;
@@ -1198,12 +1197,6 @@ s32 PhListStyle_150::SetTexture(paf::SurfaceRCPtr<paf::Surface> &tex, s32 id) {
 
 #undef PHL150_GR
 #undef PHL150_GW
-#elif FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008BB34);
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008BDE8);
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008C09C);
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008C34C);
-INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008C600);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
@@ -1810,7 +1803,7 @@ void PhListLayout_8D5B8::PopBackCols(s32 n) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 struct PhListRow_8D798 {
     paf::PhWidget **data;
     u32 count;
@@ -1852,7 +1845,7 @@ void PhListLayout_8D798::Swap1(s32 from, s32 to) {
         DoCallBack(0x80001, &ev);
     }
 }
-#elif FW_VERSION >= 151 && FW_VERSION < 280
+#elif FW_VERSION >= 200 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_0008D798);
 #endif
 
@@ -1948,7 +1941,7 @@ INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E2060);
 INCLUDE_ASM("nonmatchings/paf_0E4304", func_000E7B58);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_RODATA("nonmatchings/paf_0E4304", D_0019A61C);
 #endif
 

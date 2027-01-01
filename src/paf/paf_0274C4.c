@@ -1,5 +1,6 @@
 /* lang: c++ */
 /* compiler[100]: 1.5.1 */
+/* compiler[151,152]: 1.8.3 */ /* .comment at 1.51/1.52: 201 objects from psp-gcc 1.8.0.internal */
 /* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[151]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
@@ -3711,7 +3712,7 @@ INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002B664);
 INCLUDE_ASM("nonmatchings/paf_0274C4", func_0002B7EC);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 extern "C" s32 func_0002B968(const PSJSContext &ctx, void *arg1, s32 arg2, s32 argc, PSJSValue *argv, PSJSValue *ret) {
     if (argc <= 0) {
         *ret = (PSJSValueImpl *) func_00030334((s32 *) &ctx, 7);

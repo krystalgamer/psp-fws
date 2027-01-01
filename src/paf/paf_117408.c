@@ -1,6 +1,7 @@
 /* lang: c++ */
 /* lang[150,151,152]: c */
 /* compiler[150]: 1.5.1 */
+/* compiler[151,152]: 1.8.3 */ /* .comment at 1.51/1.52: 201 objects from psp-gcc 1.8.0.internal */
 /* cst[150,151,152]: unmerged */
 /* cflags: -O2 -ffunction-sections */
 /* Rule 14: in 1.50-1.52 this TU is libfont (plain C, same object as 1.00 paf_100_B9D98.c):
@@ -347,7 +348,7 @@ s32 func_000B9A44(FontLib *lib, SceFontStyle *style, s32 *err) {
     return 0;
 }
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 s32 func_000B9D98(FontLib *lib, SceFontStyle *req, s32 *err) {
     float reqH = 0.0f;
     float reqV = 0.0f;
