@@ -363,7 +363,7 @@ s32 func_00000488(s32 numEntries);
 SceSysCallEntryTable *func_00000570(u32 addr);
 void func_00000674(s32 arg0, s32 arg1);
 void func_00000690(s32 arg0, s32 arg1);
-#if FW_VERSION < 150
+#if FW_VERSION < 151
 void func_000006AC(u32 *relocs, u32 value, s32 arg2);
 #else
 s32 func_000006AC(u32 *relocs, u32 value, s32 arg2);

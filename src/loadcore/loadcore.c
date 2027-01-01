@@ -640,6 +640,18 @@ s32 func_00000340(void) {
 }
 #endif
 
+#if FW_VERSION < 201
+static inline u32 read_u32_unaligned(void *p) {
+    u32 val;
+    __asm__ volatile("lwr %0, 0(%1)\n\tlwl %0, 3(%1)" : "=&r"(val) : "r"(p) : "memory");
+    return val;
+}
+
+static inline void write_u32_unaligned(void *p, u32 val) {
+    __asm__ volatile("swr %0, 0(%1)\n\tswl %0, 3(%1)" : : "r"(val), "r"(p) : "memory");
+}
+#endif
+
 #if FW_VERSION >= 152 && FW_VERSION < 282
 void func_00000764(s32 arg0, s32 arg1, s32 arg2) {
     func_000007A4(arg0, arg1, 0, arg2);
@@ -826,18 +838,6 @@ void func_00000674(s32 arg0, s32 arg1) {
 
 void func_00000690(s32 arg0, s32 arg1) {
     func_000008D0(arg0, arg1, 1);
-}
-#endif
-
-#if FW_VERSION < 201
-static inline u32 read_u32_unaligned(void *p) {
-    u32 val;
-    __asm__ volatile("lwr %0, 0(%1)\n\tlwl %0, 3(%1)" : "=&r"(val) : "r"(p) : "memory");
-    return val;
-}
-
-static inline void write_u32_unaligned(void *p, u32 val) {
-    __asm__ volatile("swr %0, 0(%1)\n\tswl %0, 3(%1)" : : "r"(val), "r"(p) : "memory");
 }
 #endif
 
