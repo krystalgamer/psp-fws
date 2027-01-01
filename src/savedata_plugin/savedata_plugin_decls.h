@@ -888,7 +888,8 @@ public:
     virtual ~Class_00021DA8();
     void Init();
 
-    u8 pad18[0x8];
+    u8 pad18[4];
+    void *gui;                              /* 0x1C */
     paf::SurfaceRCPtr<paf::Surface> tex;    /* 0x20 */
     paf::MiconRCPtr<Mp_00005B94> unk24;
     paf::MiconRCPtr<Mp_00005BC4> unk28;
@@ -2630,6 +2631,8 @@ s32 func_00000960(void *);
 s32 func_000009C8(s32, s32, s32);
 #elif FW_VERSION == 102
 s32 func_000009C8(s32 a, s32 b, s32 c);
+#elif FW_VERSION >= 103 && FW_VERSION < 201
+void func_000009C8(s32 a, SuEventArg *ev);
 #else
 s32 func_000009C8(s32, s32);
 #endif
@@ -2777,7 +2780,11 @@ void func_000069A0(M2C_UNK **arg0);
 void func_00006B04(void);
 void func_00006B0C(void);
 void func_00006CD8(SuStateObj *arg0, s32 arg1, s32 arg2);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00006CF8(paf::PhWidget *w, s32 a1, SuPageCtx *ctx);
+#else
 s32 func_00006CF8(s32, s32, s32);
+#endif
 void func_00006D50(struct Unk_func_00006D50_0 *arg0, M2C_UNK arg1);
 s32 func_00006D54(s32, s32);
 M2C_UNK func_00006DCC(s32, M2C_UNK);
@@ -2823,7 +2830,11 @@ void func_00009478(M2C_UNK **arg0);
 M2C_UNK func_0000947C(void *, M2C_UNK);
 void func_000094B0(M2C_UNK **arg0);
 void func_000094E8(M2C_UNK **arg0);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00009528(paf::PhWidget *w, s32 a1, SuPageCtx *ctx);
+#else
 s32 func_00009528(s32, s32, s32);
+#endif
 s32 func_00009574(SdSaveParam *a0);
 s32 func_000095E4(SuStateObj *arg0);
 s32 func_00009680(SdSaveParam *arg0);
@@ -3031,7 +3042,7 @@ void func_0000D7B0(SpDlg103 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
 void func_0000D7B8(M2C_UNK **arg0);
 void func_0000D7C8(M2C_UNK **arg0);
 void func_0000D7F0(...);
-s32 func_0000D850(SpDlg103 *arg0);
+void func_0000D850(SpDlg103 *arg0);
 s32 func_0000D8E8(s32 arg0);
 void func_0000D924(M2C_UNK **arg0);
 void func_0000D960(M2C_UNK **arg0);
@@ -3677,4 +3688,11 @@ struct Sd0B124 {
     s32 unkA40;
     s32 Method_B124(s32 a, s32 b);
 };
+#if defined(__cplusplus) && FW_VERSION < 201
+/* index of the focused entry, -1 when the list is empty */
+static inline s32 ListFocus(const paf::PhXmList *l) {
+    return l->itemCount != 0 ? l->curIndex : -1;
+}
+#endif
+
 #endif

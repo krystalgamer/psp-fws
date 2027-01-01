@@ -42,10 +42,55 @@ void func_000028C8(paf::PhWidget *w) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_0000279C);
+#if FW_VERSION < 201
+extern "C" {
+s32 PAF_Resource_DOMGetNodeChildByPos(s32 res, s32 node, s32 pos, s32 *child);
+s32 PAF_Resource_DOMGetNodeData(s32 node);
+s32 PAF_Resource_ResolveRefWString(s32 res, s32 data, s32 lang, void *work, const u16 **str, s32 *len);
+}
+struct SdHost2554 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
+    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
+    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
+    virtual s32 GetResource();
+};
+#endif
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_0000293C);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void *func_00000860(SuPageCtx *ctx);
+extern "C" void func_000008D0(Class_00021CA0 *o);
+extern "C" s32 func_0000A984(SuDialogFlag *o);
+extern "C" char D_00021B70[], D_00021B80[], D_00021B8C[];
+extern "C" void func_00004670(paf::PhWidget *w, struct Obj4670 *o, s32 x);
+/* an item of the context menu was chosen: open its page */
+extern "C" void func_0000279C(paf::PhWidget *w, paf::PhEvent *ev) {
+    if ((ev->unk8 >> 8) & 0x80) return;
+    if (func_0000A984(D_00022EE0->unk24) == 0) return;
+    s32 item = ev->unkC;
+    paf::PhMenuList *list = (w != NULL && w->vIsInherit(paf::PhMenuList::WidgetType())) ? (paf::PhMenuList *) w : NULL;
+    if (list->GetShowState((item << 16) | 0xC8) == 1) return;
+    paf::PhWidget *page = (paf::PhWidget *) D_00022EE0->host->GetView24()->PageRoot(D_00021B70);
+    if (page == 0) return;
+    func_00004670(page, (struct Obj4670 *) D_00022EE0, 2);
+    paf::PhXmList *list2 = D_00022EE0->list;
+    list2->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
+    func_00001E10(0);
+    func_00011208((s32) D_00022EE0->host);
+    switch (item) {
+    case 0:
+        func_000008D0((Class_00021CA0 *) D_00022EE0);
+        D_00022EE0->host->vslot54(D_00021B8C, 0);
+        break;
+    case 1:
+        D_00022EE0->host->vslot54(D_00021B8C, 1);
+        break;
+    case 2:
+        func_00000860(D_00022EE0);
+        D_00022EE0->host->vslot54(D_00021B80, 0);
+        break;
+    }
+}
+
 #endif
 
 #if FW_VERSION < 201
@@ -82,22 +127,27 @@ extern "C" void func_000023EC(paf::PhWidget *w, paf::PhEvent *ev) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_002300", func_000025F0);
-#endif
-
-#if FW_VERSION < 201
-extern "C" {
-s32 PAF_Resource_DOMGetNodeChildByPos(s32 res, s32 node, s32 pos, s32 *child);
-s32 PAF_Resource_DOMGetNodeData(s32 node);
-s32 PAF_Resource_ResolveRefWString(s32 res, s32 data, s32 lang, void *work, const u16 **str, s32 *len);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+extern "C" void func_0000293C(paf::PhWidget *w, paf::PhEvent *ev, void *node) {
+    paf::PhMenuList *list = (w != NULL && w->vIsInherit(paf::PhMenuList::WidgetType())) ? (paf::PhMenuList *) w : NULL;
+    if (list == NULL) return;
+    s32 item = ev->unkC;
+    u8 work[0x10];
+    s32 lang = paf::Framework::Instance()->unk90;
+    s32 res = ((SdHost2554 *) D_00022EE0->host)->GetResource();
+    s32 child;
+    const u16 *str;
+    s32 len;
+    PAF_Resource_DOMGetNodeChildByPos(res, (s32) node, item, &child);
+    PAF_Resource_ResolveRefWString(res, PAF_Resource_DOMGetNodeData(child), lang, work, &str, &len);
+    {
+        struct { Str_000020C4 s; s32 pad[6]; } sp;
+        sp.s.buf = (u16 *) &PRX_ZERO;
+        sp.s.len = 0;
+        sp.s.Assign(str);
+        list->vfuncB0(&sp, (item << 16) | 0xC8);
+    }
 }
-struct SdHost2554 {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10();
-    virtual void v14(); virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34();
-    virtual s32 GetResource();
-};
 #endif
 
 #if FW_VERSION == 100
