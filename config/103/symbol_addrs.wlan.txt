@@ -1,4 +1,5 @@
 // shared names (tools/add_version.py) begin
+D_0002A038 = 0x0002A1C8;
 D_00018A00 = 0x0001339C; // rom:0x1341C
 D_00018A3C = 0x000133D8; // rom:0x13458
 D_00018A48 = 0x000133E4; // rom:0x13464
