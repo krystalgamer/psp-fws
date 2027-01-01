@@ -1459,8 +1459,9 @@ public:
     CMsgQue que;
 #else
 #if FW_VERSION < 201
-    u8 padC[0xC];
+    u8 padC[8];
     CMsgQue que;
+    u8 pad38_103[4];
 #else
     u8 pad_[0x3C - sizeof(Class_000644C0)];
 #endif
