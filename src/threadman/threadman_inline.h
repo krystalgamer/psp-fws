@@ -16,6 +16,27 @@ static inline void *getGp(void) {
     return gp;
 }
 
+#if FW_VERSION >= 150
+/* loadcore's module structure, up to the gp value */
+typedef struct SceModuleGp {
+    u8 unk00[0x68];
+    u32 gpValue;
+} SceModuleGp;
+
+SceModuleGp *sceKernelFindModuleByAddress(const void *addr);
+
+/* gp of the module a function belongs to, 0 if there is none */
+static inline u32 moduleGp(const void *func) {
+    SceModuleGp *mod = sceKernelFindModuleByAddress(func);
+    u32 gp = 0;
+
+    if (mod != NULL) {
+        gp = mod->gpValue;
+    }
+    return gp;
+}
+#endif
+
 static inline u32 getSp(void) {
     u32 sp;
 

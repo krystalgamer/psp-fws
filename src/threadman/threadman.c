@@ -10013,7 +10013,7 @@ SceUID setAlarm(u64 clock, void *handler, void *common) {
     alarm->unk0 = k1IsUserMode() != 0;
     alarm->handler = handler;
     alarm->common = common;
-    alarm->gp = getGp();
+    alarm->gp = (u32)getGp();
     func_0000B258(timer);
     timerUpdate();
     sceKernelCpuResumeIntr(intr);
@@ -11992,7 +11992,43 @@ INCLUDE_ASM("nonmatchings/threadman", func_0000DF4C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 201
+SceUID setAlarm(u64 clock, void *handler, void *common) {
+    SceSysmemUidCB *cb;
+    SceTimer *timer;
+    SceAlarm *alarm;
+    s32 ret;
+    s32 intr;
+
+    if (!k1IsUserMode()) {
+        s32 u = IS_USER_ADDR(handler);
+        if (u)
+            return 0x800200D3;
+    }
+    intr = sceKernelCpuSuspendIntr();
+    ret = sceKernelCreateUID(g_threadmanInfo.uidAlarmType, "SceThreadmanAlarm", k1IsUserMode() ? 0xFF : 0, &cb);
+    if (ret != 0) {
+        sceKernelCpuResumeIntr(intr);
+        return ret;
+    }
+    alarm = UID_CB_TO_DATA(cb, g_threadmanInfo.uidAlarmType, SceAlarm);
+    timer = UID_CB_TO_DATA(cb, g_threadmanInfo.uidTimerType, SceTimer);
+    u64ToSysClock(&timer->time, clock + func_0000B634());
+    alarm->unk0 = k1IsUserMode() != 0;
+    alarm->handler = handler;
+    alarm->common = common;
+    alarm->gp = moduleGp(handler);
+    if (alarm->gp == 0) {
+        alarm->gp = (u32)getGp();
+    }
+    func_0000B258(timer);
+    timerUpdate();
+    sceKernelCpuResumeIntr(intr);
+    return cb->uid;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman", setAlarm);
+#endif
 #endif
 
 #if FW_VERSION < 282
@@ -12220,7 +12256,45 @@ s32 sceKernelAllocateKTLS(s32 size, void (*destructor)(void *block, void *arg), 
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION < 201
+s32 sceKernelAllocateKTLS(s32 size, void (*destructor)(void *block, void *arg), void *arg)
+{
+    void *ra = getRa();
+    u32 oldK1;
+    s32 intr;
+    s32 i;
+
+    if (sceKernelIsIntrContext())
+        return 0x80020064;
+    oldK1 = shiftK1();
+    intr = sceKernelCpuSuspendIntr();
+    for (i = 0; i < 16; i++) {
+        SceKTLSSlot *slot = &g_threadmanInfo.ktls[i];
+        if (slot->used == 0) {
+            slot->count = 0;
+            slot->size = size;
+            slot->destructor = destructor;
+            slot->arg = arg;
+
+            slot->gp = moduleGp(destructor);
+            if (slot->gp == 0) {
+                slot->gp = (u32)getGp();
+            }
+            slot->used = 1;
+            if (g_threadmanInfo.logHandler != NULL)
+                g_threadmanInfo.logHandler(0x8C, ra, 4, size, destructor, arg, i);
+            sceKernelCpuResumeIntr(intr);
+            setK1(oldK1);
+            return i;
+        }
+    }
+    sceKernelCpuResumeIntr(intr);
+    setK1(oldK1);
+    return 0x800201C1;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman", sceKernelAllocateKTLS);
+#endif
 #endif
 
 #if FW_VERSION < 270
@@ -16422,7 +16496,47 @@ INCLUDE_ASM("nonmatchings/threadman", sceKernelIsUserModeThread);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 201
+extern const char D_00015100[]; /* "\nThread (thid=0x%x) stack overflow\n Stack = 0x%x, Stack size = 0x%x, SP = 0x%x\n" */
+
+static inline void stackOverflow(SceThread *th, s32 kernel, s32 sp) {
+    s32 stack;
+    s32 size;
+
+    if (kernel) {
+        stack = (s32)th->kStack;
+        size = th->kStackSize;
+    } else {
+        stack = (s32)th->stack;
+        size = th->stackSize;
+    }
+    Kprintf(D_00015100, th->uid, stack, size, sp);
+    func_0000F378((SceSysmemUidCB *)((u8 *)th - (g_threadmanInfo.uidThreadType->size * 4)));
+}
+
+s32 func_000124A0(void) {
+    s32 rem;
+    SceThread *th = g_threadmanInfo.currentThread;
+
+    if ((s32)th->attr >= 0 && th->stack == NULL) {
+        return 0;
+    }
+    if ((s32)g_threadmanInfo.currentThread->attr < 0) {
+        rem = (s32)&rem - (s32)g_threadmanInfo.currentThread->kStack;
+    } else {
+        rem = (s32)&rem - (s32)g_threadmanInfo.currentThread->stack;
+    }
+    if (rem < 0x40) {
+        sceKernelCpuSuspendIntr();
+        SaveThreadContext(g_threadmanInfo.currentThread->context);
+        stackOverflow(g_threadmanInfo.currentThread, g_threadmanInfo.currentThread->attr >> 31, ((u32 *)g_threadmanInfo.currentThread->context)[29]);
+        func_000007F4(1, 1);
+    }
+    return rem;
+}
+#else
 INCLUDE_ASM("nonmatchings/threadman", func_000124A0);
+#endif
 
 s32 sceKernelCheckThreadKernelStack(void) {
     void *ra = getRa();

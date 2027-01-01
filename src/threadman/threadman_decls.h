@@ -467,7 +467,7 @@ typedef struct SceAlarm {
     u32 unk0;
     void *handler; /* 0x04 */
     void *common; /* 0x08 */
-    void *gp; /* 0x0C */
+    u32 gp; /* 0x0C */
 } SceAlarm;
 
 /* "Fpl" uid type data (partial) */
@@ -715,7 +715,7 @@ typedef struct SceKTLSSlot {
     void (*destructor)(void *block, void *arg); /* 0x0C */
     void *arg; /* 0x10 */
 #if FW_VERSION >= 150
-    u32 unk14;
+    u32 gp; /* 0x14: of the module with the destructor */
 #endif
 } SceKTLSSlot;
 
@@ -1290,7 +1290,7 @@ s32 sceKernelUSec2SysClock(u32 usec, SceKernelSysClock *clock);
 s64 sceKernelUSec2SysClockWide(u32 arg0);
 s32 sceKernelWakeupThread(SceUID thid);
 SceUID setAlarm(u64 clock, void *handler, void *common);
-void sysClockDivMod(void *quot, void *clock, u32 div, u32 *rem);
+void sysClockDivMod(SceKernelSysClock *quot, SceKernelSysClock *clock, u32 div, u32 *rem);
 void threadReturnStub(void);
 void timerUpdate(void);
 void wakeFirstWaitThread(SceSysmemUidCB *cb, s32 waitRet, s32 isIntr, s32 intr);
