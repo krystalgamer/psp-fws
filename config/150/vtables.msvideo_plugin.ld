@@ -554,3 +554,4 @@ func_0001C1FC = _ZN14Class_00063EB0C1Eii;
 func_0001CE9C = _ZN7ObjCE9C12Method_1CE9CEP7WidC5D0;
 _ZN10SystemView12StopSoundAllEv = _ZN3paf4View12StopSoundAllEv;
 func_00010CF8 = _ZN10Panel10A3012Method_10CF8Ev;
+func_00002DD4 = _ZN7Obj299C11Method_299CEv;

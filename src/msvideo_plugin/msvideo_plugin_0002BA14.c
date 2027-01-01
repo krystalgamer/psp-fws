@@ -14,6 +14,15 @@ s32 func_0002BA14(s32 arg0, VideoStateObj *arg1) {
     sceVideocodecReleaseEDRAM(arg0);
     return 0;
 }
+#elif FW_VERSION < 201
+s32 func_0002BA14(s32 arg0, VideoStateObj *arg1) {
+    s32 result = sceVideocodecDelete(arg0, arg1->unk10);
+    s32 released = sceVideocodecReleaseEDRAM(arg0);
+    if (result != 0) {
+        result = released;
+    }
+    return result;
+}
 #endif
 
 /* compiler[280-352]: 1.9.2 */

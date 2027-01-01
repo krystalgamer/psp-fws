@@ -3162,8 +3162,13 @@ typedef struct MsvPlayerCtrl {
     MsvOsdPanel *unk14;
     u8 unk18;
     u8 pad19[7];
+#ifdef __cplusplus
+    bool unk20;
+    bool unk21;
+#else
     u8 unk20;
     u8 unk21;
+#endif
     u8 pad22[0xA];
     s32 unk2C;
     long unk30;
@@ -9165,7 +9170,7 @@ M2C_UNK func_0002E508(s32);
 s32 func_0002E540(s32, s32, s32);
 s32 func_0002E5BC(s32 arg0, s32 *arg1);
 #if FW_VERSION < 201
-s32 func_0002E5DC(u8 *a0, u32 a1);
+s32 func_0002E5DC(struct SampleSizes2E5DC *, u32, s32 *);
 #else
 s32 func_0002E5DC(s32);
 #endif

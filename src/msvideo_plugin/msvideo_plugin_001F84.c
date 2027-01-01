@@ -3,6 +3,7 @@
 /* cflags[100,103,150,152]: -O2 -fno-merge-constants */
 /* cflags: -Os */
 #include "common.h"
+#include "likely.h"
 #include "msvideo_plugin_decls.h"
 
 /* the module's instance of the paf smart pointer for Rc_00002888 (explicit specializations, defined below) */
@@ -1211,7 +1212,232 @@ extern "C" void func_00002CF8(Obj02954 *o) {
     func_0000519C((s32)o);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002DA8);
+extern "C" {
+s32 func_00004564(s32);
+void func_00003948(MsvPlayerCtrl *);
+void func_00002F8C(MsvPlayerCtrl *);
+}
+/* has no return statement, uninitialised read: reproduces the original source (name inferred) */
+static inline bool PlayAgain2DD4(MsvPlayerCtrl *o) {
+    func_00003AB0((S3AB0 *) o, 0);
+}
+/* once per frame: the events of the player, the command that waits and the playback icon; 2 and 3 are errors */
+s32 Obj299C::Method_299C() {
+    s32 ret = 0;
+    EvA299C evA;
+    EvB299C evB;
+    if (this->iface08 == 0) {
+        return 2;
+    }
+    if (this->unk54 != 0) {
+        if (this->unk44 != 0) {
+            s32 done;
+            switch (this->unk44) {
+            case 5:
+                done = func_00004564((s32)this);
+                break;
+            case 6:
+                done = func_00003CB8(this);
+                break;
+            case 7:
+                done = func_00004440((s32 *)this, 0);
+                break;
+            default:
+                done = 1;
+                break;
+            }
+            if (done != 0) {
+                this->unk54 = 0;
+                this->unk44 = 0;
+            } else {
+                this->unk54--;
+            }
+        } else {
+            this->unk54 = 0;
+        }
+    }
+    if (this->iface0C != 0) {
+        s32 hasA = func_00009870((s32)this->iface0C, (s32)&evA);
+        s32 hasB = func_00009908((s32)this->iface0C, (s32)&evB);
+        s32 needUpdate = 0;
+        if (this->unk40 != 0xB && this->unk40 != 0xD) {
+            if (this->unk21 == 0 && this->unk20 != 0) {
+                needUpdate = 1;
+            }
+        }
+        if (hasA != 0 || (hasB != 0 || this->unk21 == 0)) {
+            s32 clearState = 0;
+            s32 evType = evA.type;
+            if (hasA != 0) {
+                if (evA.err != 0) {
+                    func_0000519C((MsvToggle88 *)this);
+                    this->unk40 = 0;
+                    func_00003EFC((S_3EFC *)this);
+                    this->unk4C = 1;
+                    this->unk50 = evA.err;
+                    return 0;
+                }
+                if (evA.type == 2 && this->unk40 == 2 && this->cb47C != 0) {
+                    this->cb47C();
+                    this->cb47C = 0;
+                }
+                if ((evA.type == 1 || evA.type == 2) && this->unk40 == 4 && this->unk484 != 0) {
+                    ((void (*)(void))this->unk484)();
+                    this->unk484 = 0;
+                }
+                if (evA.type == 2 && evA.sub == 1) {
+                    func_0000519C((MsvToggle88 *)this);
+                    this->unk40 = 0;
+                    func_00002F8C(this);
+                    if (this->unk20 != 0 && this->unk14 != 0) {
+                        if (this->unk38 == 0) {
+                            func_0001CDA0((struct MsvPlayMarks *)this->unk14, 2);
+                        }
+                        if (this->unk14->unk10 != 0 && this->unk14->unk70 == 6) {
+                            func_0001CBB4((struct WidgetSet1CBB4 *)this->unk14);
+                        }
+                    }
+                    goto end;
+                }
+                this->unk4D = 0;
+                if (evA.type == 2 && evA.sub == 0) {
+                    func_0000519C((MsvToggle88 *)this);
+                    this->unk40 = 0;
+                    if (this->unk38 == 1) {
+                        this->Method_3798();
+                    } else if (this->unk20 != 0 && this->unk14 != 0) {
+                        func_0001CDA0((struct MsvPlayMarks *)this->unk14, 2);
+                        if (this->unk14->unk10 != 0 && this->unk14->unk70 == 6) {
+                            func_0001CBB4((struct WidgetSet1CBB4 *)this->unk14);
+                        }
+                    }
+                    goto end;
+                }
+                if ((this->unk40 == 2 && evA.type == 2) ||
+                    (this->unk40 == 4 && (evA.type == 1 || evA.type == 2)) ||
+                    (this->unk40 == 0xD && (evA.type == 1 || evA.type == 2)) ||
+                    (this->unk40 == 0xB && evA.type == 1) ||
+                    (this->unk40 == 0xC && evA.type == 1) ||
+                    (this->unk40 == 0xA && evA.type == 1) ||
+                    (this->unk40 == 1 && evA.type == 1)) {
+                    func_0000519C((MsvToggle88 *)this);
+                    clearState = 1;
+                }
+                if (evType == 3 && this->unk40 == 3) {
+                    func_0000519C((MsvToggle88 *)this);
+                    if (this->unk4C != 0) {
+                        this->unk4C = 0;
+                        ret = this->unk50 == 0x601 ? 3 : 2;
+                    } else {
+                        this->unk50 = 0;
+                        ret = 1;
+                    }
+                }
+                if (this->unk20 != 0 && this->unk14 != 0) {
+                    if (hasA != 0) {
+                        if (evA.type == 2) {
+                            if (this->unk40 != 2 && this->unk40 != 0) {
+                                func_0001CDA0((struct MsvPlayMarks *)this->unk14, 2);
+                            }
+                        } else if (evA.type == 1) {
+                            if (evA.sub == 2 || evA.sub == 5) {
+                                if (this->unk14->unkF0 != 0) {
+                                    func_0001CDA0((struct MsvPlayMarks *)this->unk14, 0);
+                                }
+                                this->unk40 = 0;
+                            } else if (evA.sub == 3 || evA.sub == 4) {
+                                func_0001CDA0((struct MsvPlayMarks *)this->unk14, 0);
+                                this->unk40 = 0;
+                            } else if (this->unk40 == 4 || this->unk40 == 0xB || this->unk40 == 0xA) {
+                                func_0001CDA0((struct MsvPlayMarks *)this->unk14, 0);
+                            } else if (this->unk40 == 1 || this->unk40 == 0xB) {
+                                if (this->unk14->unkF0 != -1 && this->unk14->unkF0 != 0) {
+                                    func_0001CDA0((struct MsvPlayMarks *)this->unk14, 0);
+                                }
+                            }
+                        }
+                    }
+                    if (hasB != 0 && evB.f00 == 0 && this->unk38 != 0) {
+                        this->unk38 = 0;
+                        func_0001CDA0((struct MsvPlayMarks *)this->unk14, -1);
+                    }
+                    if (this->unk14->unk10 != 0 && this->unk14->unk70 == 6) {
+                        if (!((u32)(evType - 0x10) < 3) && !((u32)(evType - 0x20) < 3)) {
+                            func_0001CBB4((struct WidgetSet1CBB4 *)this->unk14);
+                        }
+                    }
+                    if (needUpdate != 0) {
+                        func_0001CDA0((struct MsvPlayMarks *)this->unk14, -1);
+                    }
+                }
+                if (clearState != 0) {
+                    if (this->unk44 != 0) {
+                        switch (this->unk44) {
+                        case 1:
+                            func_000038B0((S3194 *)this);
+                            this->unk44 = 0;
+                            break;
+                        case 5:
+                            if (func_00004564((s32)this) != 0) {
+                                this->unk44 = 0;
+                            } else {
+                                this->unk54 = 0x78;
+                            }
+                            break;
+                        case 6:
+                            if (func_00003CB8(this) != 0) {
+                                this->unk44 = 0;
+                            } else {
+                                this->unk54 = 0x78;
+                            }
+                            break;
+                        case 7:
+                            if (func_00004440((s32 *)this, 0) != 0) {
+                                this->unk44 = 0;
+                            } else {
+                                this->unk54 = 0x78;
+                            }
+                            break;
+                        case 10:
+                            if (unlikely(!PlayAgain2DD4(this))) {
+                                this->unk44 = 0;
+                            } else {
+                                this->unk54 = 0x78;
+                            }
+                            break;
+                        case 11:
+                            this->Method_3798();
+                            this->unk44 = 0;
+                            break;
+                        case 12:
+                            func_00003948(this);
+                            this->unk44 = 0;
+                            break;
+                        default:
+                            this->unk44 = 0;
+                            break;
+                        }
+                    }
+                    this->unk40 = 0;
+                }
+            }
+        }
+    }
+end:
+    this->unk21 = this->unk20;
+    sceKernelPowerTick(0);
+    if (this->unk490 != 0) {
+        if ((u32)++this->unk490 >= 0xB5) {
+            func_0000519C((MsvToggle88 *)this);
+            if (this->unk40 == 2 && this->cb47C != 0) {
+                this->cb47C();
+                this->cb47C = 0;
+                this->unk40 = 0;
+            }
+        }
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1473,7 +1699,250 @@ extern "C" void func_00002D1C(Player02D1C *o) {
     func_000052C8((MsvToggle88 *)o);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002DD4);
+extern "C" {
+s32 func_00004694(s32);
+void func_00003948(MsvPlayerCtrl *);
+void func_000036EC(MsvPlayerCtrl *);
+}
+struct Info2DD4 {
+    s32 paused;
+    s32 unk4[3];
+};
+struct W8_2DD4 : public W8_2CB0 {
+    virtual void vF4();
+    virtual void vF8();
+    virtual s32 vFC(Info2DD4 *info);
+};
+/* has no return statement, uninitialised read: reproduces the original source (name inferred) */
+static inline bool PlayAgain2DD4(MsvPlayerCtrl *o) {
+    func_00003AB0((S3AB0 *) o, 0);
+}
+/* once per frame: the events of the player, the command that waits and the playback icon; 2 and 3 are errors */
+s32 Obj299C::Method_299C() {
+    s32 ret = 0;
+    EvA299C evA;
+    Info2DD4 info;
+    EvB299C evB;
+    if (this->iface08 == 0) {
+        return 2;
+    }
+    if (this->unk54 != 0) {
+        if (this->unk44 != 0) {
+            s32 done;
+            switch (this->unk44) {
+            case 5:
+                done = func_00004694((s32)this);
+                break;
+            case 6:
+                done = func_00003CB8(this);
+                break;
+            case 7:
+                done = func_00004440((s32 *)this, 0);
+                break;
+            default:
+                done = 1;
+                break;
+            }
+            if (done != 0) {
+                this->unk54 = 0;
+                this->unk44 = 0;
+            } else {
+                this->unk54--;
+            }
+        } else {
+            this->unk54 = 0;
+        }
+    }
+    if (this->iface0C != 0) {
+        s32 hasA = func_00009870((s32)this->iface0C, (s32)&evA);
+        s32 hasB = func_00009908((s32)this->iface0C, (s32)&evB);
+        s32 needUpdate = 0;
+        if (this->unk40 != 0xB && this->unk40 != 0xD) {
+            if (this->unk21 == 0 && this->unk20 != 0) {
+                needUpdate = 1;
+            }
+        }
+        if (hasA != 0 || (hasB != 0 || this->unk21 == 0)) {
+            s32 clearState = 0;
+            s32 evType = evA.type;
+            if (hasA != 0) {
+                if (evA.err != 0) {
+                    func_000052C8((MsvToggle88 *)this);
+                    this->unk40 = 0;
+                    this->unk50 = evA.err;
+                    if (this->unk4D != 0) {
+                        this->unk4D = 0;
+                        this->unk4C = 0;
+                        return evA.err == 0x601 ? 3 : 2;
+                    }
+                    func_00003EFC((S_3EFC *)this);
+                    this->unk4C = 1;
+                    return 0;
+                }
+                if (evA.type == 2 && this->unk40 == 2 && this->cb47C != 0) {
+                    this->cb47C();
+                    this->cb47C = 0;
+                }
+                if ((evA.type == 1 || evA.type == 2) && this->unk40 == 4 && this->unk484 != 0) {
+                    ((void (*)(void))this->unk484)();
+                    this->unk484 = 0;
+                }
+                if (evA.type == 2 && evA.sub == 1) {
+                    func_000052C8((MsvToggle88 *)this);
+                    this->unk40 = 0;
+                    func_000036EC(this);
+                    if (this->unk20 != 0 && this->unk14 != 0) {
+                        if (this->unk38 == 0) {
+                            func_0001CDA0((struct MsvPlayMarks *)this->unk14, 2);
+                        }
+                        if (this->unk14->unk10 != 0 && this->unk14->unk70 == 6) {
+                            func_0001CBB4((struct WidgetSet1CBB4 *)this->unk14);
+                        }
+                    }
+                    goto end;
+                }
+                this->unk4E = 0;
+                if (evA.type == 2 && evA.sub == 0) {
+                    func_000052C8((MsvToggle88 *)this);
+                    this->unk40 = 0;
+                    if (this->unk38 == 1) {
+                        this->Method_3798();
+                    } else if (this->unk20 != 0 && this->unk14 != 0) {
+                        func_0001CDA0((struct MsvPlayMarks *)this->unk14, 2);
+                        if (this->unk14->unk10 != 0 && this->unk14->unk70 == 6) {
+                            func_0001CBB4((struct WidgetSet1CBB4 *)this->unk14);
+                        }
+                    }
+                    goto end;
+                }
+                if ((this->unk40 == 2 && evA.type == 2) ||
+                    (this->unk40 == 4 && (evA.type == 1 || evA.type == 2)) ||
+                    (this->unk40 == 0xD && (evA.type == 1 || evA.type == 2)) ||
+                    (this->unk40 == 0xB && evA.type == 1) ||
+                    (this->unk40 == 0xC && evA.type == 1) ||
+                    (this->unk40 == 0xA && evA.type == 1) ||
+                    (this->unk40 == 1 && evA.type == 1)) {
+                    func_000052C8((MsvToggle88 *)this);
+                    clearState = 1;
+                }
+                if (evType == 3 && this->unk4D != 0) {
+                    this->unk4D = 0;
+                    func_000052C8((MsvToggle88 *)this);
+                    if (this->unk4C != 0) {
+                        this->unk4C = 0;
+                        ret = this->unk50 == 0x601 ? 3 : 2;
+                    } else {
+                        this->unk50 = 0;
+                        ret = 1;
+                    }
+                }
+                if (this->unk20 != 0 && this->unk14 != 0) {
+                    if (hasA != 0) {
+                        if (evA.type == 2) {
+                            if (this->unk40 != 2 && this->unk40 != 0) {
+                                func_0001CDA0((struct MsvPlayMarks *)this->unk14, 2);
+                            }
+                        } else if (evA.type == 1) {
+                            if (evA.sub == 2 || evA.sub == 5) {
+                                if (this->unk14->unkF0 != 0) {
+                                    func_0001CDA0((struct MsvPlayMarks *)this->unk14, 0);
+                                }
+                                this->unk40 = 0;
+                            } else if (evA.sub == 3 || evA.sub == 4) {
+                                func_0001CDA0((struct MsvPlayMarks *)this->unk14, 0);
+                                this->unk40 = 0;
+                            } else if (this->unk40 == 4 || this->unk40 == 0xB || this->unk40 == 0xA) {
+                                func_0001CDA0((struct MsvPlayMarks *)this->unk14, 0);
+                            } else if (this->unk40 == 1 || this->unk40 == 0xB) {
+                                if (this->unk14->unkF0 != -1 && this->unk14->unkF0 != 0) {
+                                    func_0001CDA0((struct MsvPlayMarks *)this->unk14, 0);
+                                }
+                            }
+                        }
+                    }
+                    if (hasB != 0 && evB.f00 == 0 && this->unk38 != 0) {
+                        this->unk38 = 0;
+                        func_0001CDA0((struct MsvPlayMarks *)this->unk14, -1);
+                    }
+                    if (this->unk14->unk10 != 0 && this->unk14->unk70 == 6) {
+                        if (!((u32)(evType - 0x10) < 3) && !((u32)(evType - 0x20) < 3)) {
+                            func_0001CBB4((struct WidgetSet1CBB4 *)this->unk14);
+                        }
+                    }
+                    if (needUpdate != 0) {
+                        func_0001CDA0((struct MsvPlayMarks *)this->unk14, -1);
+                    }
+                }
+                if (clearState != 0) {
+                    if (this->unk44 != 0) {
+                        switch (this->unk44) {
+                        case 1:
+                            func_0000399C((S3194 *)this);
+                            this->unk44 = 0;
+                            break;
+                        case 5:
+                            if (func_00004694((s32)this) != 0) {
+                                this->unk44 = 0;
+                            } else {
+                                this->unk54 = 0x78;
+                            }
+                            break;
+                        case 6:
+                            if (func_00003CB8(this) != 0) {
+                                this->unk44 = 0;
+                            } else {
+                                this->unk54 = 0x78;
+                            }
+                            break;
+                        case 7:
+                            if (func_00004440((s32 *)this, 0) != 0) {
+                                this->unk44 = 0;
+                            } else {
+                                this->unk54 = 0x78;
+                            }
+                            break;
+                        case 10:
+                            if (unlikely(!PlayAgain2DD4(this))) {
+                                this->unk44 = 0;
+                            } else {
+                                this->unk54 = 0x78;
+                            }
+                            break;
+                        case 11:
+                            this->Method_3798();
+                            this->unk44 = 0;
+                            break;
+                        case 12:
+                            func_00003948(this);
+                            this->unk44 = 0;
+                            break;
+                        default:
+                            this->unk44 = 0;
+                            break;
+                        }
+                    }
+                    this->unk40 = 0;
+                }
+            }
+        }
+    }
+end:
+    this->unk21 = this->unk20;
+    if (((W8_2DD4 *) this->iface08)->vFC(&info) == 0 && info.paused == 0) {
+        sceKernelPowerTick(0);
+    }
+    if (this->unk490 != 0) {
+        if ((u32)++this->unk490 >= 0xB5) {
+            func_000052C8((MsvToggle88 *)this);
+            if (this->unk40 == 2 && this->cb47C != 0) {
+                this->cb47C();
+                this->cb47C = 0;
+                this->unk40 = 0;
+            }
+        }
+    }
+    return ret;
+}
 
 s32 S36E8::Method_36E8(Out36E8 *out) {
     s32 ret = 0;
