@@ -9228,7 +9228,7 @@ s32 func_0003A460(s32 a0, s32 a1);
 #else
 void func_0003A460(void);
 #endif
-s32 func_0003A47C(struct Obj3A47C *a0, s32, s32 *a2, s32, s32, s32 *a5);
+s32 func_0003A47C(struct Obj3A47C *a0, u32, s32 *a2, s32, s32, s32 *a5);
 #if FW_VERSION < 201
 s32 func_0003A540(struct Obj3A540 *a0, s32, s32, s32 *a3, s32);
 #else

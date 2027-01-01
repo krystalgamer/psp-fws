@@ -1739,7 +1739,31 @@ extern "C" void func_0001A698(void *a0, void *a1, u8 *obj) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+extern "C" void func_0001A698(void *a0, void *a1, u8 *obj) {
+    if (obj == 0 || obj[0x70] == 0) {
+        return;
+    }
+    u32 sec = 0;
+    u8 *h = *(u8 **)(obj + 0x34);
+    if (h != 0) {
+        u8 *m = *(u8 **)(obj + 0x38);
+        if (m != 0) {
+            u8 *s = *(u8 **)(obj + 0x3C);
+            if (s != 0) {
+                u32 v = *(u32 *)(s + 0x344) + (*(u32 *)(m + 0x344) + *(u32 *)(h + 0x344) * 60) * 60;
+                if (v > 0xBA69) {
+                    v = 0xBA69;
+                }
+                sec = v * 90000;
+            }
+        }
+    }
+    func_0001A72C((Ui19E54 *)obj, sec);
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001A698);
 #endif
 

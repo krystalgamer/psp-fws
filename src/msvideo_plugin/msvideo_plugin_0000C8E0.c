@@ -2364,9 +2364,67 @@ struct PhAppear1028C : public paf::PhAppear {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_0000DB20);
+struct SurfObjF630 {
+    virtual void v00();
+    virtual void v04();
+    s32 refcnt;
+    s32 mode08;
+    u8 pad0C[0xC];
+    s32 w18;
+    s32 h1C;
+    s32 order20;
+};
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_0001028C);
+struct RCPtrF630 {
+    bool ok() const { return p != 0; }
+    SurfObjF630 *p;
+    RCPtrF630(SurfObjF630 *q) { func_00002868((s32 *)this, (s32)q); }
+    RCPtrF630(s32 *src) { func_0000D428((s32 *)this, src); }
+    ~RCPtrF630() {
+        if (p != 0) {
+            if (--p->refcnt <= 0) {
+                p->v04();
+            }
+        }
+    }
+};
+
+
+struct WidgetF630 : public paf::PhWidget {
+    void SetSize(const vec4 &sz) {
+        this->vfunc58(sz);
+    }
+    void SetTex(const RCPtrF630 &rc, s32 slot) {
+        ((void (*)(paf::PhWidget *, const RCPtrF630 &, s32))(*(void ***)this)[0xA8 / 4])(this, rc, slot);
+    }
+};
+
+Class_000628C0::Class_000628C0(paf::PhWidget *parent, paf::PhAppear *appear)
+    : PhWidget(parent, appear ? appear : new PhAppear1028C(this)) {
+    flags |= 0x590;
+    m44C = 0;
+    m450 = 0;
+    m454 = 0;
+    m458 = 0;
+    m45C = 0;
+    for (s32 i = 0; i < 14; i++) {
+        Class_00062998 *btn = new Class_00062998(this, new paf::PhAppearBtnShadow(0));
+        btns[i] = btn;
+        btn->SetCallBack(0x80001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00010734, this);
+        btns[i]->SetCallBack(0x10002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_000107A0, this);
+        btns[i]->SetSize(vec4(32.0f, 32.0f, 1.0f, 1.0f));
+        btns[i]->SetColor(vec4(1.0f, 1.0f, 1.0f, 0.6f));
+        btns[i]->SetCallBack(0x20001, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_00010814, this);
+        btns[i]->SetCallBack(0x20002, (void (*)(paf::PhWidget *, paf::PhEvent *, void *))func_000108D0, this);
+        btns[i]->vfunc6C(0xF, 0xFF);
+    }
+    paf::PhText *txt = new (::operator new(0x340)) paf::PhText(this, 0);
+    label = txt;
+    txt->SetPos(vec4(0.0f, -64.0f, 0.0f, 1.0f));
+    label->vfunc6C(0xF, 0xFF);
+    label->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    label->vfunc70(0x1B, 8.19f);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_0000FAD8);
 #endif
@@ -2763,20 +2821,7 @@ static inline Item110C8 *cast_110C8(Item110C8 *it, Item110C8 *&slot) {
 }
 #endif
 
-#if FW_VERSION == 152
-struct SurfObjF630 {
-    virtual void v00();
-    virtual void v04();
-    s32 refcnt;
-    s32 mode08;
-    u8 pad0C[0xC];
-    s32 w18;
-    s32 h1C;
-    s32 order20;
-};
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 152
 struct RCPtrF630 {
     bool ok() const { return p != 0; }
     SurfObjF630 *p;
@@ -4294,7 +4339,9 @@ struct ViewF630 {
     u8 pad0[0x1B4];
     paf::SurfacePool *pool1B4;
 };
+#endif
 
+#if FW_VERSION == 150
 struct WidgetF630 : public paf::PhWidget {
     void SetSize(const vec4 &sz) {
         this->vfunc58(sz);
@@ -4303,7 +4350,9 @@ struct WidgetF630 : public paf::PhWidget {
         ((void (*)(paf::PhWidget *, const RCPtrF630 &, s32))(*(void ***)this)[0xA8 / 4])(this, rc, slot);
     }
 };
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 struct SelfF630 {
     u8 pad0[4];
     ViewF630 *view04;

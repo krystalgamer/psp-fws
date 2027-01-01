@@ -1200,7 +1200,26 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_0005A48C);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_0005A4D4);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 250
+#if FW_VERSION == 152
+extern "C" s32 func_0005A548(T5A *t, u32 i) {
+    s32 r = 2;
+    if (i < t->cnt) {
+        s32 f = t->tab[i].f & 0xF0;
+        r = 1;
+        if (f != 0x10) {
+            r = 0;
+            if (f > 0x10) goto two;
+            if (f != 0) {
+two:
+                r = 2;
+            }
+        }
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_0005A548);
 #endif
 

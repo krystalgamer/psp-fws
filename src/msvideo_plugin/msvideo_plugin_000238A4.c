@@ -336,9 +336,7 @@ void func_00023CCC(s32 arg0) {
 void func_00023CD8(s32 arg0) {
 
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
 void MsvPlayer::Method_23CE0(u32 cmd, s32 a2, s32 a3, MsvItem *item) {
     switch (cmd) {
     case 4: {
@@ -472,13 +470,7 @@ void MsvPlayer::Method_23CE0(u32 cmd, s32 a2, s32 a3, MsvItem *item) {
         break;
     }
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000238A4", func_00023CE0);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0002415C(s32 a, s32 b, s32 c, s32 *d) {
     func_000242AC(a, d[0], d[1], d[2]);
 }

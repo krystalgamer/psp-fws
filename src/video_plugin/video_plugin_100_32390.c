@@ -164,7 +164,6 @@ Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
     label->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
     label->vfunc70(0x1B, 8.19f);
 }
-
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -179,9 +178,7 @@ INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_000448C4);
 INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_000448D8);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_000448E4);
-#endif
 
-#if FW_VERSION == 150
 #if FW_VERSION >= 150 && FW_VERSION < 201
 Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
     : PhWidget(parent, appear ? appear : new PhAppear32710(this)),
@@ -220,14 +217,6 @@ Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
     label->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
     label->vfunc70(0x1B, 8.19f);
 }
-
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00035C5C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00032710);
-
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
