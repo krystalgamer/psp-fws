@@ -386,50 +386,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018158);
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A578);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B378);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A590);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A5D4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A5EC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A600);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A66C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A678);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A688);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A694);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6A4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6B8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6F0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A718);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A728);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000182A8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A738);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000182EC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A754);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A77C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A848);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A864);
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009D58);
 #endif
@@ -471,68 +427,16 @@ extern "C" void func_00009D58(Unk_D_0003089C *m) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E158);
+typedef VListIter (*VListEraseFn)(VList *, VListIter);
 
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E18C);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001DF20);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A590);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A5D4);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A5EC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A600);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A66C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A678);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A688);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A694);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6A4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6B8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001DFE4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6F0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A718);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A728);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000182A8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A738);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000182EC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A754);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A77C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E100);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E12C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E144);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A848);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A864);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+/* ask for the parental lock password (`dialog`: what it is for) before running a menu entry */
+static inline s32 AskPassword(Unk_D_0003089C *m, s32 kind, s32 state, s32 dialog) {
+    m->unk3C = kind;
+    m->unk40 = state;
+    func_0000726C(dialog);
+    return -0x7D5;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -602,10 +506,6 @@ s32 func_00015C24(Unk_D_0003089C *m, s32 col, s32 n) {
 #endif
 
 #if FW_VERSION < 201
-static inline s32 xmbar_item_count(paf::PhXmBar *bar, s32 col) {
-    if (col >= 0 && col < bar->numColumns) return (*(paf::PhXmBar **)((u32)bar->columns + (col << 2)))->unk330;
-    return -1;
-}
 static inline void advance_it(VListIter &it, s32 n) {
     for (; n > 0; n--) {
         it.node = it.node->next;
@@ -616,7 +516,7 @@ static inline void advance_it(VListIter &it, s32 n) {
 #if FW_VERSION < 150
 extern "C" s32 func_0000A548(Unk_D_0003089C *m, s32 col, s32 idx) {
     if (col < 0 || col >= m->xmbar->numColumns) return 0;
-    if (idx < 0 || idx >= xmbar_item_count(m->xmbar, m->xmbar->curList)) return 0;
+    if (idx < 0 || idx >= NumItems(m->xmbar, m->xmbar->curList)) return 0;
     if ((*(VList *)((char *)m->lists + ((col * 3) << 2))).count == 0) return 0;
     VListIter it = (*(VList *)((char *)m->lists + ((col * 3) << 2))).begin();
     advance_it(it, idx);
@@ -676,7 +576,54 @@ s32 func_0000A620(Unk_D_0003089C *m, s32 mode) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A620);
+/* the bar item a disc-dependent menu entry leads to, -1 if its content is missing */
+s32 func_0000A620(Unk_D_0003089C *m, s32 mode) {
+    switch (mode) {
+    case 0:
+        if (m->unk11E) {
+            return func_00016208(m, 10, 1);
+        }
+        goto none;
+    case 2:
+        if (m->unk11E) {
+            return func_00016208(m, 12, 2);
+        }
+        goto none;
+    case 3:
+        if (m->unk11D) {
+            return func_00016208(m, 13, 2);
+        }
+        goto none;
+    case 5:
+        if (m->unk11E) {
+            return func_00016208(m, 15, 3);
+        }
+        goto none;
+    case 6:
+        return func_00016208(m, 16, 4);
+    case 8:
+        if (m->unk11D && (m->disc.unk102_8 & 0x10)) {
+            return func_00016208(m, 18, 4);
+        }
+        goto none;
+    case 9:
+        if (m->unk11E) {
+            return func_00016208(m, 19, 4);
+        }
+        goto none;
+    case 7:
+    case 11:
+        return func_00016208(m, 17, 4);
+    case 1:
+    case 4:
+    case 10:
+        goto none;
+    default:
+        return -1;
+    }
+none:
+    return -1;
+}
 #endif
 
 #if FW_VERSION == 102
@@ -721,7 +668,7 @@ s32 func_0000A620(Unk_D_0003089C *m, s32 mode) {
 }
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A590);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A5D4);
@@ -764,9 +711,7 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A864);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000BED4);
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000BEE4);
 #endif
 
 #if FW_VERSION < 150
@@ -778,7 +723,7 @@ extern "C" s32 func_00016208(Unk_D_0003089C *m, s32 key, s32 col) {
         return -1;
     }
     s32 i = 0;
-    for (VListIter it = m->lists[col].begin(); it != m->lists[col].end() && i < xmbar_item_count(m->xmbar, col); it++, i++) {
+    for (VListIter it = m->lists[col].begin(); it != m->lists[col].end() && i < NumItems(m->xmbar, col); it++, i++) {
         if (((s32 *)(*it))[0] == key) {
             ret = i;
             break;
@@ -994,7 +939,33 @@ extern "C" void func_0000C7D4(Unk_D_0003089C *m) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000C864);
+extern "C" s32 D_0001E1A8;
+extern "C" void func_000093E8(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+/* move the bar step by step to the item `m->unk102_34` */
+extern "C" void func_0000C864(paf::PhXmBar *bar, paf::PhTimer *t, int id, Unk_D_0003089C *m) {
+    s32 target = m->unk102_34;
+    s32 col = target >> 16;
+    s32 item = target & 0xFFFF;
+
+    if (bar->curList == col) {
+        if (bar->GetFocusedItemIndex(-1) == item || D_0001E1A8 > 20) {
+            bar->KillTimerCB(0x70);
+            D_0001E1A8 = 0;
+            func_0000FC50(m, 0);
+            if (func_00015B4C(m) != 0) {
+                m->xmbar->SetTimeout(0x6F, 1000.0f, func_000093E8, 0);
+            }
+        } else if (bar->GetFocusedItemIndex(-1) < item) {
+            bar->ScrollDown(100.0f, 0);
+        } else {
+            bar->ScrollUp(100.0f, 0);
+        }
+    } else if (bar->curList < col) {
+        bar->ScrollRight(100.0f, 0);
+    } else {
+        bar->ScrollLeft(100.0f, 0);
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1108,7 +1079,7 @@ s32 func_00015C24(Unk_D_0003089C *m, s32 col, s32 n) {
 
 extern "C" s32 func_0000A548(Unk_D_0003089C *m, s32 col, s32 idx) {
     if (col < 0 || col >= m->xmbar->numColumns) return 0;
-    if (idx < 0 || idx >= xmbar_item_count(m->xmbar, m->xmbar->curList)) return 0;
+    if (idx < 0 || idx >= NumItems(m->xmbar, m->xmbar->curList)) return 0;
     if ((*(VList *)((char *)m->lists + ((col * 3) << 2))).count == 0) return 0;
     VListIter it = (*(VList *)((char *)m->lists + ((col * 3) << 2))).begin();
     advance_it(it, idx);
@@ -1116,7 +1087,162 @@ extern "C" s32 func_0000A548(Unk_D_0003089C *m, s32 col, s32 idx) {
     return (*it)->unk18;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A620);
+#if FW_VERSION >= 150 && FW_VERSION < 152
+/* the bar item a disc-dependent menu entry leads to, -1 if its content is missing */
+s32 func_0000A620(Unk_D_0003089C *m, s32 mode) {
+    switch (mode) {
+    case 0:
+        if (m->unk11E) {
+            return func_00016208(m, 10, 1);
+        }
+        goto none;
+    case 1:
+        if (m->unk11D && (m->disc.unk102_8 & 0x20)) {
+            return func_00016208(m, 11, 2);
+        }
+        goto none;
+    case 2:
+        if (m->unk11E) {
+            return func_00016208(m, 12, 2);
+        }
+        goto none;
+    case 3:
+        if (m->unk11D) {
+            return func_00016208(m, 13, 2);
+        }
+        goto none;
+    case 4:
+        if (m->unk11D && (m->disc.unk102_8 & 0x40)) {
+            return func_00016208(m, 14, 3);
+        }
+        goto none;
+    case 5:
+        if (m->unk11E) {
+            return func_00016208(m, 15, 3);
+        }
+        goto none;
+    case 6:
+        return func_00016208(m, 16, 4);
+    case 8:
+        if (m->unk11D && (m->disc.unk102_8 & 0x10)) {
+            return func_00016208(m, 18, 4);
+        }
+        goto none;
+    case 9:
+        if (m->unk11E) {
+            return func_00016208(m, 19, 4);
+        }
+        goto none;
+    case 10:
+        if (m->unk11D && (m->disc.unk102_8 & 0x80)) {
+            return func_00016208(m, 20, 4);
+        }
+        goto none;
+    case 7:
+    case 11:
+        return func_00016208(m, 17, 4);
+    default:
+        return -1;
+    }
+none:
+    return -1;
+}
+#else
+/* the bar item a disc-dependent menu entry leads to, -1 if its content is missing */
+s32 func_0000A620(Unk_D_0003089C *m, s32 mode) {
+    switch (mode) {
+    case 0:
+        if (m->unk11E) {
+            return func_00016208(m, 10, 1);
+        }
+        goto none;
+    case 1:
+        if (m->unk11D && (m->disc.unk102_8 & 0x20)) {
+            return func_00016208(m, 11, 2);
+        }
+        goto none;
+    case 2:
+        if (m->unk11E) {
+            return func_00016208(m, 12, 2);
+        }
+        goto none;
+    case 3:
+        if (m->unk11D) {
+            return func_00016208(m, 13, 2);
+        }
+        goto none;
+    case 4:
+        if (m->unk11D && (m->disc.unk102_8 & 0x40)) {
+            return func_00016208(m, 14, 2);
+        }
+        goto none;
+    case 5:
+        if (m->unk11D && (m->disc.unk102_8 & 0x40)) {
+            return func_00016208(m, 14, 3);
+        }
+        goto none;
+    case 6:
+        if (m->unk11E) {
+            return func_00016208(m, 15, 3);
+        }
+        goto none;
+    case 7:
+        return func_00016208(m, 16, 4);
+    case 9:
+        if (m->unk11D && (m->disc.unk102_8 & 0x10)) {
+            return func_00016208(m, 18, 4);
+        }
+        goto none;
+    case 10:
+        if (m->unk11E) {
+            return func_00016208(m, 19, 4);
+        }
+        goto none;
+    case 11:
+        if (m->unk11D && (m->disc.unk102_8 & 0x80)) {
+            return func_00016208(m, 20, 4);
+        }
+        goto none;
+    case 8:
+    case 12:
+        return func_00016208(m, 17, 4);
+    default:
+        return -1;
+    }
+none:
+    return -1;
+}
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E18C);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A590);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A5D4);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A5EC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A600);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A66C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A678);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A688);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A694);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6A4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6B8);
+#endif
 
 extern "C" s32 func_00016208(Unk_D_0003089C *m, s32 key, s32 col) {
     s32 ret = -1010;
@@ -1126,7 +1252,7 @@ extern "C" s32 func_00016208(Unk_D_0003089C *m, s32 key, s32 col) {
         return -1;
     }
     s32 i = 0;
-    for (VListIter it = m->lists[col].begin(); it != m->lists[col].end() && i < xmbar_item_count(m->xmbar, col); it++, i++) {
+    for (VListIter it = m->lists[col].begin(); it != m->lists[col].end() && i < NumItems(m->xmbar, col); it++, i++) {
         if (((s32 *)(*it))[0] == key) {
             ret = i;
             break;
@@ -1409,7 +1535,6 @@ extern "C" void func_0000D5E0(paf::PhXmBar *bar, paf::PhTimer *t, int n, Unk_D_0
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" void func_0000C864(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg);
 
 void func_000172DC(Unk_D_0003089C *m, s32 a, s32 b) {
     if (a < 0 || b < 0) {
@@ -1444,7 +1569,7 @@ void func_000174C0(Unk_D_0003089C *m, s32 col, s32 idx, VmBarItem *item) {
     if (bar->numColumns < col) {
         return;
     }
-    s32 n = col >= 0 && col < bar->numColumns ? (*(paf::PhXmBar **) ((u8 *) bar->columns + (col << 2)))->unk330 : -1;
+    s32 n = NumItems(bar, col);
     if (n < idx) {
         return;
     }
@@ -1580,7 +1705,37 @@ INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CB0C);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CDE0);
+extern "C" s32 func_0000F08C_v103(void);
+extern "C" void func_0000CF3C(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *);
+/* the disc was removed: close its panels and remove its item */
+extern "C" void func_0000CDE0(Unk_D_0003089C *m) {
+    if (!m->unk11D) {
+        return;
+    }
+    if (func_0000F08C_v103() == 0) {
+        m->disc.unk0 = 1;
+        return;
+    }
+    m->disc.unk0 = 0;
+    if (m->unk70 != 0) {
+        m->unk70->DeleteMotion(200.0f, 0.0f);
+    }
+    paf::PhWidget *page = m->view->PageRoot(D_0002A66C);
+    if (page != 0 && m->unk102_30 == 0) {
+        func_0000FE40(page, 0, 0);
+    } else {
+        page = m->view->PageRoot(D_0002A678);
+        if (page != 0 && m->unk102_30 == 0) {
+            func_0001EA7C(page, 0, 0);
+        }
+    }
+    if (m->disc.unk102_8 & 0x10) {
+        m->xmbar->IconSize(4, func_00016208(m, 18, 4), vec4(0, 0, 0, 0), 200.0f, 0.0f);
+    }
+    func_0000FCC8(m, true);
+    m->unk2C |= 0x200;
+    m->xmbar->SetTimeout(0x72, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000CF3C, m);
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CF3C);
 
@@ -1597,7 +1752,40 @@ extern "C" void func_0000D1A8(Unk_D_0003089C *m) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CC6C);
+extern "C" s32 func_0000EDF4(Unk_D_0003089C *);
+extern "C" void func_0000CE2C(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *);
+/* the disc was removed: close its panels and remove its item */
+extern "C" void func_0000CC6C(Unk_D_0003089C *m) {
+    if (!m->unk11D) {
+        return;
+    }
+    if (func_0000EDF4(m) == 0) {
+        m->disc.unk0 = 1;
+        return;
+    }
+    m->disc.unk0 = 0;
+    if (m->unk70 != 0) {
+        m->unk70->DeleteMotion(200.0f, 0.0f);
+    }
+    if (m->unk70 != 0) {
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 2);
+        m->unk70->Hide(0.0f, 180.0f);
+    }
+    paf::PhWidget *page = m->view->PageRoot(D_0002A66C);
+    if (page != 0 && m->unk102_30 == 0) {
+        func_0000FE40(page, 0, 0);
+    } else {
+        page = m->view->PageRoot(D_0002A678);
+        if (page != 0 && m->unk102_30 == 0) {
+            func_0001EA7C(page, 0, 0);
+        }
+    }
+    if (m->disc.unk102_8 & 0x10) {
+        m->xmbar->IconSize(4, func_00016208(m, 18, 4), vec4(0, 0, 0, 0), 200.0f, 0.0f);
+    }
+    func_0000FCC8(m, true);
+    m->xmbar->SetTimeout(0x72, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000CE2C, m);
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CE2C);
 
@@ -1612,7 +1800,7 @@ extern "C" void func_0000CF60(Unk_D_0003089C *m) {
         m->unk74 = 0;
     } else if (!m->unk11E) {
         m->unk11E = true;
-        func_000174C0(m, 4, xmbar_item_count(m->xmbar, 4), D_0001D710);
+        func_000174C0(m, 4, NumItems(m->xmbar, 4), D_0001D710);
     }
     func_0000C4DC(m);
 }
@@ -1726,7 +1914,6 @@ void func_0000B560(Unk_D_0003089C *m) {
 #endif
 
 #if FW_VERSION < 201
-typedef VListIter (*VListEraseFn)(VList *, VListIter);
 /* timer callback: takes the disc's entries out of the bar and the item lists.
    begin() goes through the parameter, everything else through its copy: reproduces the original source */
 #endif
@@ -1808,10 +1995,10 @@ extern VmBarItem D_0001A5F8[];
 extern "C" void func_000184DC(Unk_D_0003089C *m) {
     if (!m->unk11E) {
         *(bool *)&m->unk11E = true;
-        func_000174C0(m, 1, xmbar_item_count(m->xmbar, 1), D_0001A130);
-        func_000174C0(m, 2, xmbar_item_count(m->xmbar, 2), D_0001A240);
-        func_000174C0(m, 3, xmbar_item_count(m->xmbar, 3), D_0001A3D8);
-        func_000174C0(m, 4, xmbar_item_count(m->xmbar, 4), D_0001A5F8);
+        func_000174C0(m, 1, NumItems(m->xmbar, 1), D_0001A130);
+        func_000174C0(m, 2, NumItems(m->xmbar, 2), D_0001A240);
+        func_000174C0(m, 3, NumItems(m->xmbar, 3), D_0001A3D8);
+        func_000174C0(m, 4, NumItems(m->xmbar, 4), D_0001A5F8);
     }
     func_0000C4DC(m);
 }
@@ -1960,7 +2147,7 @@ extern char D_0002A694[];
 void func_0000C128(Unk_D_0003089C *m, s32 col, s32 idx, VmBarItem *item_) {
     if (m->xmbar == 0) return;
     if (col > m->xmbar->numColumns) return;
-    if (idx > xmbar_item_count(m->xmbar, col)) return;
+    if (idx > NumItems(m->xmbar, col)) return;
     if (m->view == 0) return;
     VmBarItem *item = item_;
     if (item_ == 0) {
@@ -2189,9 +2376,121 @@ void func_0000C4DC(Unk_D_0003089C *m) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F7B4);
+/* one line of the disc's version file: name, value and a third field */
+struct VmVersionEntry {
+    Str_00003E3C name;
+    Str_00003E3C value;
+    Str_00003E3C extra;
+};
+extern "C" void func_00005094(VmVersionEntry *e);
+extern "C" s32 sceVshCommonUtil_81B52E61(const char *s);
+static inline bool StrEq(const char *a, const char *b) {
+    return *a == *b && sce_paf_private_strcmp(a, b) == 0;
+}
+struct VmVersionFile {
+    VmVersionEntry entries[4];
+    VmVersionEntry &At(s32 i) { return entries[i]; }
+    bool Is(s32 i, const char *name) const { return StrEq(entries[i].name.buf, name); }
+};
+/* the system software version (read once from the "release" entry), -0x3ED if there is none */
+extern "C" s32 func_0000F7B4(Unk_D_0003089C *m) {
+    if (m->unk150_60 < 0) {
+        VmVersionFile file;
+        s32 i;
+        func_00005094(file.entries);
+        for (i = 0; i < 4; i++) {
+            if (file.Is(i, "release")) {
+                break;
+            }
+        }
+        if (i < 4) {
+            m->unk150_60 = sceVshCommonUtil_81B52E61(file.At(i).value.buf);
+        } else {
+            m->unk150_60 = -0x3ED;
+        }
+    }
+    return m->unk150_60;
+}
+#endif
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F8FC);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6F0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A718);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A728);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000182A8);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A738);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000182EC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A754);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A77C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E100);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E12C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E144);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A848);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A864);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+
+extern "C" s32 func_0000F7B4(Unk_D_0003089C *m);
+extern "C" s32 func_00011938(Unk_D_0003089C *m, s32 kind);
+extern "C" s32 func_000119BC(Unk_D_0003089C *m, s32 kind);
+extern "C" void func_0000FA78(Unk_D_0003089C *m, s32 err, s32);
+/* the video application (states 3 and 4) is menu entry 7 and disc content 5 from 1.52 on */
+#if FW_VERSION == 152
+enum { VM_ENTRY_VIDEO = 7, VM_UMD_GAME_APP = 5 };
+#else
+enum { VM_ENTRY_VIDEO = 8, VM_UMD_GAME_APP = 4 };
+#endif
+/* whether opening the disc application `kind` in `state` must wait for the password dialog */
+extern "C" s32 func_0000F8FC(Unk_D_0003089C *m, s32 kind, s32 state) {
+    if (kind == 6 && (state == 2 || state == 3)) {
+        if (!func_00011938(m, 1)) {
+            func_0000FA78(m, 8, 0);
+            return -0x7D6;
+        }
+        if (!func_000119BC(m, 1)) {
+            return AskPassword(m, kind, state, 3);
+        }
+    } else if (kind == VM_ENTRY_VIDEO && (state == 3 || state == 4)) {
+        if (!func_00011938(m, 3)) {
+            func_0000FA78(m, 8, 0);
+            return -0x7D6;
+        }
+        if (!func_000119BC(m, 3)) {
+            return AskPassword(m, kind, state, 2);
+        }
+    } else if (kind == 8 && (state == 0 || state == 1)) {
+        if (!func_00011938(m, VM_UMD_GAME_APP)) {
+            func_0000FA78(m, 8, 0);
+            return -0x7D6;
+        }
+        if (!func_000119BC(m, VM_UMD_GAME_APP)) {
+            return AskPassword(m, kind, state, 2);
+        }
+    } else if (kind == 14 && state == 1) {
+        if (func_0000F7B4(m) > m->disc.unk150_6C) {
+            func_0000FA78(m, 10, 0);
+            return -0x7D2;
+        }
+        if (m->disc.unk150_6C == func_0000F7B4(m)) {
+            func_0000FA78(m, 9, 0);
+            return -0x7D2;
+        }
+    }
+    return 0;
+}
 
 extern "C" const char D_000182A8[], D_000182EC[], D_0001E100[], D_0001E12C[], D_0001E144[], D_0001E18C[], D_0002A5D4[], D_0002A66C[], D_0002A6F0[], D_0002A718[], D_0002A728[], D_0002A738[], D_0002A754[], D_0002A77C[], D_0002A848[], D_0002A864[];
 
@@ -2373,12 +2672,6 @@ s32 func_0000FD84(Unk_D_0003089C *m) {
 extern "C" s32 func_0000F3AC(Unk_D_0003089C *m, s32 kind);
 extern "C" void func_0000DC50(Unk_D_0003089C *m, s32 err, s32);
 /* remember what to open after the password dialog `dialog` */
-static inline s32 AskPassword(Unk_D_0003089C *m, s32 kind, s32 state, s32 dialog) {
-    m->unk3C = kind;
-    m->unk40 = state;
-    func_0000726C(dialog);
-    return -0x7D5;
-}
 
 
 
@@ -2469,28 +2762,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018498);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9B0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B4E8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000184BC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA00);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA0C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA1C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA2C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA3C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA48);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA4C);
-
 extern "C" void func_0000DF1C(void *a, Unk_D_0003089C *m);
 /* interface 1 of the error view func_0000DE40 closes */
 struct VmDialogIface {
@@ -3001,7 +3272,29 @@ s32 func_00010DF4(void) {
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00010DFC);
+/* whether the information panel may be opened now */
+extern "C" s32 func_00010DFC(Unk_D_0003089C *m) {
+    s32 ret = 0;
+    if (m->unk150_70 == 0) {
+        return ret;
+    }
+    if (m->unk54 == 0) {
+        return ret;
+    }
+    func_0001228C(m, 1);
+    if (func_0001228C(m, 0) != 0 || !m->unk56 || m->resume.valid) {
+        return 0;
+    }
+    if (m->unk55 != 0) {
+        return 0;
+    }
+    if (m->view->PageRoot(D_0002A678) == 0 && m->view->PageRoot(D_0002A66C) == 0) {
+        ret = 1;
+    } else {
+        ret = 0;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3036,7 +3329,41 @@ s32 func_0000D60C(struct Unk_D_0003089C *m) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D60C);
+/* whether the focused item is not on the memory stick */
+s32 func_0000D60C(struct Unk_D_0003089C *m) {
+    if (m->unk57) {
+        return 0;
+    }
+    if (m->unk54 == 1) {
+        return 1;
+    }
+    s32 cur = m->unk30;
+    s32 item;
+    switch (cur >> 16) {
+    case 2:
+        return (cur & 0xFFFF) == 0xB;
+    case 3:
+        if ((cur & 0xFFFF) == 0xE && func_00016208(m, 0xF, 3) != 0) {
+            return 1;
+        }
+        break;
+    case 1:
+        break;
+    case 0:
+        return 1;
+    case 4:
+        item = cur & 0xFFFF;
+        if (item != 0x10) {
+            if (item != 0x11) {
+                return 0;
+            }
+        }
+        return 1;
+    }
+    return 0;
+}
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9B0);
 
 s32 func_0000F08C_v103(void) {
     return 1;
@@ -3266,7 +3593,55 @@ s32 func_0000D914(Unk_D_0003089C *m) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F100);
+extern "C" const char D_0002AA0C[];
+extern "C" s32 sceVshCommonUtil_EE5869D8(VmSfo *sfo, const char *key, s32 *out, s32 size);
+/* read the disc's content kind, title and parental level */
+extern "C" s32 func_0000F100(Unk_D_0003089C *m, VmDiscInfo *out) {
+    Str_00003E3C path;
+    u16 buf[0x40];
+    u8 unused[0x70];
+    if (m->disc.unk102_8 & 0x10) {
+        path = D_0002A5EC;
+        path.Append("PARAM.SFO", sce_paf_private_strlen("PARAM.SFO"));
+        VmSfo *sfo = (VmSfo *) operator new(0x10);
+        sceVshCommonUtil_9E7D761E(sfo, path.buf);
+        if (*(u8 *) sfo != 0) {
+            if (sceVshCommonUtil_3088B748(sfo, D_000184BC, buf, 0x80) == 0) {
+                out->title = buf;
+            } else {
+                Str_0000F020 *t = &out->title;
+                const u16 *s = scePaf_BB3CBD19(m->view, D_0002AA00, -1);
+                *t = s;
+            }
+            if (sceVshCommonUtil_EE5869D8(sfo, D_0002AA0C, &out->unk14, 4) != 0) {
+                out->unk14 = 0;
+            }
+            if (out->unk14 < 0) {
+                out->unk14 = 11;
+            }
+        }
+        sceVshCommonUtil_0F553311(sfo);
+        operator delete(sfo);
+    }
+    out->unk4 = m->unkB8->unk60();
+    return 0;
+}
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000184BC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA00);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA0C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA1C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA2C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA3C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA48);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA4C);
 #endif
 
 #if FW_VERSION < 201
@@ -4307,24 +4682,6 @@ extern "C" s32 func_0000EDF4(Unk_D_0003089C *m) {
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9B0);
 
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B4E8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000184BC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA00);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA0C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA1C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA2C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA3C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA48);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA4C);
-
 /* whether the bar may be shown: no page, menu or dialog above it */
 extern "C" s32 func_0000EE78(Unk_D_0003089C *m) {
     if (m->unk54 != 0 && m->unk102_68 != 0 && !m->resume.valid) {
@@ -4402,7 +4759,53 @@ s32 func_0000D914(Unk_D_0003089C *m) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F100);
+/* read the disc's content kind, title and parental level */
+extern "C" s32 func_0000F100(Unk_D_0003089C *m, VmDiscInfo *out) {
+    Str_00003E3C path;
+    u16 buf[0x40];
+    u8 unused[0x70];
+    if (m->disc.unk102_8 & 0x10) {
+        path = D_0002A5EC;
+        path.Append("PARAM.SFO", sce_paf_private_strlen("PARAM.SFO"));
+        VmSfo *sfo = (VmSfo *) operator new(0x10);
+        sceVshCommonUtil_9E7D761E(sfo, path.buf);
+        if (*(u8 *) sfo != 0) {
+            if (sceVshCommonUtil_3088B748(sfo, D_000184BC, buf, 0x80) == 0) {
+                out->title = buf;
+            } else {
+                Str_0000F020 *t = &out->title;
+                const u16 *s = scePaf_BB3CBD19(m->view, D_0002AA00, -1);
+                *t = s;
+            }
+            if (sceVshCommonUtil_EE5869D8(sfo, D_0002AA0C, &out->unk14, 4) != 0) {
+                out->unk14 = 0;
+            }
+            if (out->unk14 < 0) {
+                out->unk14 = 11;
+            }
+        }
+        sceVshCommonUtil_0F553311(sfo);
+        operator delete(sfo);
+    }
+    out->unk4 = m->unkB8->unk60();
+    return 0;
+}
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000184BC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA00);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA0C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA1C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA2C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA3C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA48);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA4C);
 
 void func_0000DC08(Unk_D_0003089C *obj) {
     obj->unk11E = 0;

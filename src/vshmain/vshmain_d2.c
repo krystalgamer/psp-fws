@@ -600,7 +600,16 @@ void func_000151CC(float x) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_000152A0);
+/* place the first digit pair at `x` if it is shown, then the second one */
+void func_000152A0(float x) {
+    if (D_00020F08->unk1FE) {
+        D_00020F08->SetPos(vec4(x, 124.0f, 0.0f, 1.0f));
+        D_00020F0C->SetPos(vec4(x + 7.0f, 122.0f, 0.0f, 1.0f));
+        func_000151CC(x - 18.0f);
+    } else {
+        func_000151CC(x);
+    }
+}
 
 #endif
 
@@ -718,7 +727,16 @@ void func_0001270C(float x) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_000127E0);
+/* place the first digit pair at `x` if it is shown, then the second one */
+void func_000127E0(float x) {
+    if (D_0001DF68->unk1FE) {
+        D_0001DF68->SetPos(vec4(x, 124.0f, 0.0f, 1.0f));
+        D_0001DF6C->SetPos(vec4(x + 7.0f, 122.0f, 0.0f, 1.0f));
+        func_0001270C(x - 18.0f);
+    } else {
+        func_0001270C(x);
+    }
+}
 
 #endif
 
@@ -1341,7 +1359,19 @@ void func_00012010(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_0001418C);
+extern "C" void func_0001418C(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
+    vec4 size;
+    w->vfunc94(0x12, size.x);
+    paf::PhWidget *text = D_000308BC->FindWidget(D_0002B250);
+    if (text != 0) {
+        float x = 470.0f - size.x - 20.0f;
+        if (x < 0.0f) {
+            x = 0.0f;
+        }
+        text->vfunc58(vec4(x, size.y, 1.0f, 1.0f));
+        text->KillTimerCB(0x1000004);
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1581,7 +1611,16 @@ void func_000121C4(void) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_000121C4);
+extern "C" s32 D_0001DF38;
+extern "C" void func_000121C4(void) {
+    if (++D_0001DF38 == 1) {
+        D_0001AA08 = 0;
+        D_0001DF78->ShowFade(100.0f, 1, 0);
+        D_0001DF78->SetInterval(100, 66.666603f, func_0001EE94, 0);
+        func_0001EE94(D_0001DF78, 0, 0, 0);
+        D_0001DF7C->ShowFade(100.0f, 1, 0);
+    }
+}
 #endif
 
 #if FW_VERSION == 103
@@ -1613,7 +1652,14 @@ void func_000122A4(void) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_000122A4);
+extern "C" s32 D_0001DF38;
+extern "C" void func_000122A4(void) {
+    if (--D_0001DF38 == 0) {
+        D_0001DF78->HideFade(100.0f, 1, 0);
+        D_0001DF7C->HideFade(100.0f, 1, 0);
+        D_0001DF78->KillTimerCB(100);
+    }
+}
 #endif
 
 #if FW_VERSION == 103
@@ -1961,7 +2007,63 @@ void func_00021F24(u32 n) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00021F24);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00021F24(u32 n) {
+    if (D_000308B8 == 0) {
+        return;
+    }
+    paf::PhScene *scene = D_000308B8->PageRoot(D_0002AE48);
+    paf::PhWidget *camera;
+    paf::PhWidget *target;
+    char anim[0x40];
+
+    if (scene == 0) {
+        return;
+    }
+    camera = scene->GetCamera(0);
+    target = D_000308B8->FindWidget(D_0002B448);
+    if (n == 0) {
+        camera->KillTimerCB(100);
+        return;
+    }
+    if (n >= 100) {
+        return;
+    }
+    sce_paf_private_snprintf(anim, sizeof(anim), D_0002B458, n);
+    D_000308B8->PlayAnimSequence(camera, anim);
+    sce_paf_private_snprintf(anim, sizeof(anim), D_0002B46C, n);
+    D_000308B8->PlayAnimSequence(target, anim);
+    camera->SetInterval(100, 33.3333f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00021ED8, target);
+}
+#else
+void func_00021F24(u32 n) {
+    if (D_000308B8 == 0) {
+        return;
+    }
+    paf::PhScene *scene = D_000308B8->PageRoot(D_0002AE48);
+    paf::PhWidget *camera;
+    paf::PhWidget *target;
+    char anim[0x40];
+
+    if (scene == 0) {
+        return;
+    }
+    camera = scene->GetCamera(0);
+    target = D_000308B8->FindWidget(D_0002B448);
+    if (n == 0) {
+        camera->KillTimerCB(100);
+        return;
+    }
+    if (n >= 100) {
+        return;
+    }
+    sce_paf_private_snprintf(anim, sizeof(anim), D_0002B458, n);
+    D_000308B8->PlayAnimSequence(camera, anim);
+    sce_paf_private_snprintf(anim, sizeof(anim), D_0002B46C, n);
+    D_000308B8->PlayAnimSequence(target, anim);
+    camera->SetInterval(100, 33.3333f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00021ED8, target);
+}
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2010,7 +2112,17 @@ void func_00017F64(s32 arg0) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_0001523C);
+/* show or hide a digit pair */
+extern "C" void func_0001523C(bool on) {
+    if (on) {
+        SetCameraFlags(D_0001DF70, true);
+        SetCameraFlags(D_0001DF74, true);
+    } else {
+        SetCameraFlags(D_0001DF70, false);
+        SetCameraFlags(D_0001DF74, false);
+    }
+    func_0001296C();
+}
 #endif
 
 #if FW_VERSION == 103
@@ -2030,7 +2142,17 @@ extern "C" void func_0001523C(u8 on) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_000152D0);
+/* show or hide a digit pair */
+extern "C" void func_000152D0(bool on) {
+    if (on) {
+        SetCameraFlags(D_0001DF68, true);
+        SetCameraFlags(D_0001DF6C, true);
+    } else {
+        SetCameraFlags(D_0001DF68, false);
+        SetCameraFlags(D_0001DF6C, false);
+    }
+    func_0001296C();
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -2069,7 +2191,17 @@ void func_000220D0(paf::View *view) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_000180C8);
+extern "C" u8 D_00020EF9, D_00020EFA;
+/* apply the current theme and the saved brightness */
+extern "C" void func_000180C8(void) {
+    if (D_0001A9F0 == 0) {
+        ((void (*)(void)) func_000109A8)();
+    } else {
+        func_000111F4(0, 0);
+    }
+    func_00020B98(D_00020EFA, 0.0f);
+    func_00020B08(D_00020EF9, 0.0f);
+}
 #endif
 
 #if FW_VERSION < 150

@@ -188,3 +188,4 @@ g_usbbdRegistered = 0x0000AE80;
 D_0000ACC0 = 0x0000AD00;
 func_0000305C = 0x000030D4; // type:func
 func_000062BC = 0x00006334; // type:func
+D_0000AA3C = 0x0000AA6C;

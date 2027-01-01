@@ -1826,7 +1826,7 @@ struct RbTree_18AD4 {
 extern "C" RbNode_18768 *func_00018768(RbNode_18768 *x);
 extern "C" void func_00018F50(RbTree_18AD4 *tree, RbNode_18AD4 *x, RbNode_18AD4 *p);
 
-extern "C" void func_0001A4E4(struct RbTree_18AD4 *tree, struct RbNode_18AD4 *z) {
+extern "C" void func_00018AD4(struct RbTree_18AD4 *tree, struct RbNode_18AD4 *z) {
     RbNode_18AD4 *y;
     RbNode_18AD4 *p;
     bool needFixup = false;

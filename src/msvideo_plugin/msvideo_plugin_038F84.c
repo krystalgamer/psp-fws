@@ -49,11 +49,11 @@ s32 func_00039020(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" s32 func_0002F860(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern "C" s32 func_0002F860(s32 arg0, s32 arg1, s32 arg2, u32 *arg3, s32 *arg4) {
     if (arg0 == 0) {
         return 4;
     }
-    return func_0003A540((struct Obj3A540 *) arg0, arg1, arg2, (s32 *) arg3, arg4);
+    return func_0003A540((struct Obj3A540 *) arg0, arg1, arg2, (s32 *) arg3, (s32) arg4);
 }
 #endif
 
@@ -67,11 +67,11 @@ s32 func_0002F88C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_00036E44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+extern "C" s32 func_00036E44(s32 arg0, s32 arg1, s32 arg2, u32 *arg3, s32 *arg4) {
     if (arg0 == 0) {
         return 4;
     }
-    return func_0003A540(arg0, arg1, arg2, arg3, arg4);
+    return func_0003A540(arg0, arg1, arg2, (s32) arg3, (s32) arg4);
 }
 
 s32 func_00036EF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {

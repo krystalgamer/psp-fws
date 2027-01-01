@@ -1102,7 +1102,7 @@ s32 func_0000CE0C(void)
 
 #if FW_VERSION == 152
 extern "C" s32 sceVshCommonUtil_9DF53F2F(void);
-extern "C" s32 func_000093CC(void)
+extern "C" s32 func_00009420(void)
 {
     s32 i = 0;
     s32 prev = SysIface()->unk64();

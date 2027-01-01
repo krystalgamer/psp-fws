@@ -1111,13 +1111,13 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001DBF0);
 #endif
 
 #if FW_VERSION == 150
-extern "C" s32 func_0001EB48(s32 arg) {
+extern "C" s32 func_0001DF68(s32 arg) {
     PlayerLock1EB48 lock;
     D_00061FEC = arg;
     return 0;
 }
 
-extern "C" s32 func_0001EB94(s32 arg) {
+extern "C" s32 func_0001DFA4(s32 arg) {
     PlayerLock1EB48 lock;
     D_00061FF0 = arg;
     D_00061FD9 = 1;
@@ -1127,13 +1127,13 @@ extern "C" s32 func_0001EB94(s32 arg) {
 #endif
 
 #if FW_VERSION == 152
-extern "C" s32 func_0001EA10(s32 arg) {
+extern "C" s32 func_0001DF68(s32 arg) {
     PlayerLock1EB48 lock;
     D_00061FEC = arg;
     return 0;
 }
 
-extern "C" s32 func_0001EA5C(s32 arg) {
+extern "C" s32 func_0001DFA4(s32 arg) {
     PlayerLock1EB48 lock;
     D_00061FF0 = arg;
     D_00061FD9 = 1;
@@ -1678,22 +1678,20 @@ extern "C" s32 func_0001E3D0(s32 arg0, s32 **arg1) {
 
 #if FW_VERSION == 103
 extern "C" void func_0001FCF8(MusicThreadCtrl *, s32, s32);
-extern "C" void func_0001FCC0(MusicThreadCtrl *);
 #endif
 
 #if FW_VERSION == 150
 extern "C" void func_0001F774(MusicThreadCtrl *, s32, s32);
-extern "C" void func_0001F73C(MusicThreadCtrl *);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
 void func_0001E42C(MusicThreadCtrl *arg0) {
 #if FW_VERSION == 103
     func_0001FCF8(arg0, 0x80, 0x800);
-    func_0001FCC0(arg0);
+    func_00056160(arg0);
 #else
     func_0001F774(arg0, 0x80, 0x800);
-    func_0001F73C(arg0);
+    func_00056160(arg0);
 #endif
 }
 #endif
@@ -1704,7 +1702,7 @@ extern "C" void func_0001F634(MusicThreadCtrl *, s32, s32);
 extern "C" void func_0001E42C(MusicThreadCtrl *arg0) {
 #if FW_VERSION == 103
     func_0001FCF8(arg0, 0x80, 0x800);
-    func_0001FCC0(arg0);
+    func_00056160(arg0);
 #else
     func_0001F634(arg0, 0x80, 0x800);
     func_0001F5FC_v152(arg0);
@@ -1713,18 +1711,17 @@ extern "C" void func_0001E42C(MusicThreadCtrl *arg0) {
 #endif
 
 #if FW_VERSION == 103
-extern "C" void func_0001FC88(MusicThreadCtrl *);
 
 extern "C" void func_0001FC54(MusicThreadCtrl *arg0) {
     func_0001FCF8(arg0, 0x80, 0x3F0);
-    func_0001FC88(arg0);
+    func_00056128(arg0);
 }
 
-void func_00056128(s32 arg0) {
+void func_00056128(void *arg0) {
     vshIoDevctl(&D_00061090, 0x01E080D4, 0, 0, 0, 0);
 }
 
-void func_00056160(s32 arg0) {
+void func_00056160(void *arg0) {
     vshIoDevctl(&D_00061090, 0x01E000D5, 0, 0, 0, 0);
 }
 
@@ -1758,18 +1755,17 @@ void func_0001FF0C(void) {
 
 #if FW_VERSION == 150
 extern "C" void func_0001F774(MusicThreadCtrl *, s32, s32);
-extern "C" void func_0001F704(MusicThreadCtrl *);
 
 extern "C" void func_0001F6D0(MusicThreadCtrl *arg0) {
     func_0001F774(arg0, 0x80, 0x3F0);
-    func_0001F704(arg0);
+    func_00056128(arg0);
 }
 
-void func_00056128(s32 arg0) {
+void func_00056128(void *arg0) {
     vshIoDevctl(&D_00061090, 0x01E080D4, 0, 0, 0, 0);
 }
 
-void func_00056160(s32 arg0) {
+void func_00056160(void *arg0) {
     vshIoDevctl(&D_00061090, 0x01E000D5, 0, 0, 0, 0);
 }
 

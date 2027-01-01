@@ -101,7 +101,6 @@ s32 func_000136B0(void) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00022260(s32, s32, M2C_UNK);
-extern "C" void func_000225C8(PhArrOwner *);
 #endif
 
 #if FW_VERSION < 201
@@ -137,7 +136,7 @@ void func_00020EB8(s32 arg0, void *arg1) {
 #if FW_VERSION < 150
             func_00013350(temp_s0);
 #else
-            func_000225C8((PhArrOwner *) temp_s0);
+            func_00013350((PhArrOwner *) temp_s0);
 #endif
             ::operator delete((void *)temp_s0);
             D_00031DE0 = 0;
@@ -1280,7 +1279,6 @@ s32 func_00022604(s32 s_, void *item_) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_000178E0(struct Unk_D_00031B40 *v, PhItem *it, bool fwd);
 extern "C" void func_000039A8_v150(Class_000245B8_2 *v, PhItem *it);
 extern "C" void func_0002468C(struct Self136B8 *obj, s32 item);
 extern "C" void func_000247D4(paf::PhWidget *w, paf::PhEvent *e, void *arg);
@@ -1296,7 +1294,7 @@ s32 func_00022604(s32 s_, void *item_) {
     }
     func_00021A70(s);
     if (__builtin_expect(D_00031B40 != NULL, 0)) {
-        func_000178E0(D_00031B40, (PhItem *) item, 1);
+        func_00003F04(D_00031B40, (PhItem *) item, 1);
     } else {
         Class_000245B8_2 *v = new Class_000245B8_2();
         D_00031B40 = (struct Unk_D_00031B40 *) v;

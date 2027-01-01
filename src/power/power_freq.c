@@ -1800,7 +1800,38 @@ s32 scePowerGetBatteryRemainCapacity(void) {
 INCLUDE_ASM("nonmatchings/power_freq", scePowerGetBatteryRemainCapacity);
 #endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 scePowerGetBatteryLifeTime(void) {
+    s32 time; /* the remaining capacity first, then the minutes it lasts */
+    s32 life;
+    s32 intr;
+
+    if (sceSysconIsAcSupplied()) {
+        return 0;
+    }
+    time = scePowerGetBatteryRemainCapacity();
+    if (time < 0) {
+        return time;
+    }
+    if ((u32)time < (u32)g_Battery.forceSuspendCapacity) {
+        return 0;
+    }
+    if (g_Battery.batteryElec >= 0) {
+        intr = sceKernelCpuSuspendIntr();
+        sceKernelSetEventFlag(g_Battery.batteryEventFlagId, 0x10000000);
+        sceKernelClearEventFlag(g_Battery.batteryEventFlagId, ~0x10000000);
+        sceKernelCpuResumeIntr(intr);
+        return 0x802B0101;
+    }
+    life = (time - g_Battery.forceSuspendCapacity) * 60;
+    life = (u32)life / (u32)-g_Battery.batteryElec;
+    time = life;
+    if (g_Battery.limitTime >= 0 && g_Battery.limitTime < life) {
+        time = g_Battery.limitTime;
+    }
+    return time < 1 ? 1 : time;
+}
+#elif FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/power_freq", scePowerGetBatteryLifeTime);
 #endif
 

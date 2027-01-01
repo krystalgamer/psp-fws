@@ -144,10 +144,8 @@ extern "C" Class_0005E548 *func_00048A6C(s32 *a0, s32 mode) {
 /* copy constructor of the pointer array (another object's instance in 1.50+) */
 #if FW_VERSION < 150
 #define VEC_COPY_48B1C func_0001B184
-#elif FW_VERSION < 152
-#define VEC_COPY_48B1C func_00041648
 #else
-#define VEC_COPY_48B1C func_000411B4
+#define VEC_COPY_48B1C func_0001AFE4
 #endif
 extern "C" void VEC_COPY_48B1C(void *, void *);
 extern "C" void *func_00031E7C(void *, u64);
@@ -206,7 +204,6 @@ extern "C" void *func_00048B1C(Obj48B1C *a0, s32 a1) {
 #endif
 
 #if FW_VERSION == 152
-extern "C" void func_000411B4(void *, void *);
 struct Obj48B1C_150 {
     u8 pad0[0x70];
     Vec48B1C vec;
@@ -238,7 +235,6 @@ s32 func_0004C3D4(void) {
 #endif
 
 #if FW_VERSION == 150
-extern "C" void func_00041648(void *, void *);
 struct Obj48B1C_150 {
     u8 pad0[0x70];
     Vec48B1C vec;
