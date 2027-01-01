@@ -123,9 +123,7 @@ public:
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(); virtual void v25();
-#if FW_VERSION >= 103
     virtual void v26();
-#endif
     virtual ~Class_00049100() {}
     Cx_00064AD8 c04;
     Cx_00064AD8 c18;
@@ -192,13 +190,8 @@ public:
     Class_00049058();
     Obj29B9C *p94;          /* +0x94 */
     s32 f98;                /* +0x98 */
-#if FW_VERSION >= 103
 #define NUM_AUDIO_49058 1
 #define MAX_USED_49058 1
-#else
-#define NUM_AUDIO_49058 4
-#define MAX_USED_49058 3
-#endif
     QBuf_49058 buf9C;       /* +0x9C..+0xBC */
     Item1_49058 items1[4];  /* +0xBC..+0x19C */
     Sub1_49058 subs1[4];    /* +0x19C..+0x1FC */
@@ -305,9 +298,7 @@ public:
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(); virtual void v25();
-#if FW_VERSION >= 103
     virtual void v26();
-#endif
     virtual ~Class_00049100() {}
     Cx_00064AD8 c04;
     Cx_00064AD8 c18;
@@ -374,13 +365,8 @@ public:
     Class_00049058();
     Obj29B9C *p94;          /* +0x94 */
     s32 f98;                /* +0x98 */
-#if FW_VERSION >= 103
 #define NUM_AUDIO_49058 1
 #define MAX_USED_49058 1
-#else
-#define NUM_AUDIO_49058 4
-#define MAX_USED_49058 3
-#endif
     QBuf_49058 buf9C;       /* +0x9C..+0xBC */
     Item1_49058 items1[4];  /* +0xBC..+0x19C */
     Sub1_49058 subs1[4];    /* +0x19C..+0x1FC */
@@ -472,10 +458,8 @@ struct Reader49058 {
 
 Class_00049058::~Class_00049058() {
     func_000250D4((VideoStateObj *)((s32)&lock394));
-#if FW_VERSION >= 103 && FW_VERSION < 201
     ((Reader49058 *)p90)->Close();
     func_0002B6C8((void **)f370);
-#endif
     func_0002B054(this);
     if (p94 != 0) {
         func_0002AC6C(this);
@@ -728,10 +712,8 @@ struct Reader49058 {
 
 Class_00049058::~Class_00049058() {
     func_000250D4((VideoStateObj *)((s32)&lock394));
-#if FW_VERSION >= 103 && FW_VERSION < 201
     ((Reader49058 *)p90)->Close();
     func_0002B6C8((void **)f370);
-#endif
     func_0002BBCC(this);
     if (p94 != 0) {
         func_0002B7E4(this);
@@ -754,10 +736,8 @@ struct Reader49058 {
 
 Class_00049058::~Class_00049058() {
     func_000250D4((VideoStateObj *)((s32)&lock394));
-#if FW_VERSION >= 103 && FW_VERSION < 201
     ((Reader49058 *)p90)->Close();
     func_0002B6C8((void **)f370);
-#endif
     func_0002BBCC(this);
     if (p94 != 0) {
         func_0002B7E4(this);
@@ -836,10 +816,6 @@ Class_00049058::Class_00049058()
 
 Class_00049058::~Class_00049058() {
     func_000250D4((VideoStateObj *)((s32)&lock394));
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    ((Reader49058 *)p90)->Close();
-    func_0002B6C8((void **)f370);
-#endif
     func_00028B6C(this);
     if (p94 != 0) {
         func_00028784(this);
@@ -971,13 +947,11 @@ void Class_00049058::Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4) {
             func_00033944(this);
             break;
         case 8: {
-#if FW_VERSION >= 103 && FW_VERSION < 201
             if (arg3 != 0) {
                 state36C = 7;
                 func_00033944(this);
                 break;
             }
-#endif
             s32 r = buf9C.MarkDone(arg2);
             if (r == 1) {
                 r = buf23C.MarkDone(arg2);
@@ -1039,13 +1013,11 @@ void Class_00049058::Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4) {
             Method_287E0();
             break;
         case 8:
-#if FW_VERSION >= 103 && FW_VERSION < 201
             if (arg3 != 0) {
                 state36C = 7;
                 func_00033944(this);
                 break;
             }
-#endif
             if (buf9C.MarkDone(arg2) == 0) {
                 while (buf9C.Method_3484C(&item, &v2, &v3) != 0) {
                     Method_28C5C(item, v2, v3);
@@ -1128,12 +1100,10 @@ void Class_00049058::Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4) {
             sce_paf_private_memset(&f3A0, 0xFF, 4);
         }
         break;
-#if FW_VERSION >= 103 && FW_VERSION < 201
     case 11:
         state36C = 7;
         func_00033944(this);
         break;
-#endif
     }
     lock394.Unlock();
 }
@@ -1227,13 +1197,11 @@ void Class_00049058::Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4) {
             func_00033944(this);
             break;
         case 8: {
-#if FW_VERSION >= 103 && FW_VERSION < 201
             if (arg3 != 0) {
                 state36C = 7;
                 func_00033944(this);
                 break;
             }
-#endif
             s32 r = buf9C.MarkDone(arg2);
             if (r == 1) {
                 r = buf23C.MarkDone(arg2);
@@ -1295,13 +1263,11 @@ void Class_00049058::Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4) {
             Method_287E0();
             break;
         case 8:
-#if FW_VERSION >= 103 && FW_VERSION < 201
             if (arg3 != 0) {
                 state36C = 7;
                 func_00033944(this);
                 break;
             }
-#endif
             if (buf9C.MarkDone(arg2) == 0) {
                 while (buf9C.Method_3484C(&item, &v2, &v3) != 0) {
                     Method_28C5C(item, v2, v3);
@@ -1384,12 +1350,10 @@ void Class_00049058::Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4) {
             sce_paf_private_memset(&f3A0, 0xFF, 4);
         }
         break;
-#if FW_VERSION >= 103 && FW_VERSION < 201
     case 11:
         state36C = 7;
         func_00033944(this);
         break;
-#endif
     }
     lock394.Unlock();
 }
@@ -1483,13 +1447,11 @@ void Class_00049058::Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4) {
             func_00033944(this);
             break;
         case 8: {
-#if FW_VERSION >= 103 && FW_VERSION < 201
             if (arg3 != 0) {
                 state36C = 7;
                 func_00033944(this);
                 break;
             }
-#endif
             s32 r = buf9C.MarkDone(arg2);
             if (r == 1) {
                 r = buf23C.MarkDone(arg2);
@@ -1551,13 +1513,11 @@ void Class_00049058::Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4) {
             Method_287E0();
             break;
         case 8:
-#if FW_VERSION >= 103 && FW_VERSION < 201
             if (arg3 != 0) {
                 state36C = 7;
                 func_00033944(this);
                 break;
             }
-#endif
             if (buf9C.MarkDone(arg2) == 0) {
                 while (buf9C.Method_3484C(&item, &v2, &v3) != 0) {
                     Method_28C5C(item, v2, v3);
@@ -1640,12 +1600,10 @@ void Class_00049058::Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4) {
             sce_paf_private_memset(&f3A0, 0xFF, 4);
         }
         break;
-#if FW_VERSION >= 103 && FW_VERSION < 201
     case 11:
         state36C = 7;
         func_00033944(this);
         break;
-#endif
     }
     lock394.Unlock();
 }
@@ -1796,13 +1754,6 @@ void Class_00049058::Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4) {
             func_00033944(this);
             break;
         case 8: {
-#if FW_VERSION >= 103 && FW_VERSION < 201
-            if (arg3 != 0) {
-                state36C = 7;
-                func_00033944(this);
-                break;
-            }
-#endif
             s32 r = buf9C.MarkDone(arg2);
             if (r == 1) {
                 r = buf23C.MarkDone(arg2);
@@ -1864,13 +1815,6 @@ void Class_00049058::Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4) {
             Method_287E0();
             break;
         case 8:
-#if FW_VERSION >= 103 && FW_VERSION < 201
-            if (arg3 != 0) {
-                state36C = 7;
-                func_00033944(this);
-                break;
-            }
-#endif
             if (buf9C.MarkDone(arg2) == 0) {
                 while (buf9C.Method_3484C(&item, &v2, &v3) != 0) {
                     Method_28C5C(item, v2, v3);
@@ -1953,12 +1897,6 @@ void Class_00049058::Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4) {
             sce_paf_private_memset(&f3A0, 0xFF, 4);
         }
         break;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    case 11:
-        state36C = 7;
-        func_00033944(this);
-        break;
-#endif
     }
     lock394.Unlock();
 }

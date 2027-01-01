@@ -22,13 +22,9 @@ struct Tail2189C {
 struct Elem2189C {
     u8 pad0[0x34];
     Inner2189C in;
-#if FW_VERSION < 103
-    u8 pad35[0xB];
-#else
     u8 pad35[0x13];
     Tail2189C tail;
     u8 pad4C[0x10];
-#endif
 };
 
 class V219 {

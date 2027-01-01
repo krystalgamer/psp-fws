@@ -9,24 +9,6 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C08);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C0C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C10);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C14);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C18);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C1C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C20);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00050C68", D_00060C24);
-#endif
-
 #if FW_VERSION < 201
 void func_00050C68(s32 arg0) {
     func_000509B4(arg0 - 4);
@@ -56,14 +38,6 @@ extern "C" void func_00050D8C(Obj50D8C *arg0) {
     arg0->p8 = z;
     arg0->p10 = z;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-#if FW_VERSION >= 150
-#if FW_VERSION >= 152
-INCLUDE_ASM("nonmatchings/music_plugin_00050C68", func_00050DA8);
-#endif
-#endif
 #endif
 
 #if FW_VERSION == 100
@@ -100,7 +74,7 @@ extern float D_00061CB8;
 /* returns 0xF1 for bad arguments, 0x45 when the output is too small */
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 s32 Class_00060C38::Method_50DA8(RingEntry4E7BC *in, RingEntry4E7BC *out) {
     if (in == NULL || out == NULL) {
         return 0xF1;

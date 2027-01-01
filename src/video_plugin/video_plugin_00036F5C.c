@@ -246,10 +246,8 @@ struct Obj372F0 {
 extern "C" s32 func_000372F0(Obj372F0 *o, u8 flag) {
     o->mtx58.Lock();
     o->st60 = 3;
-#if FW_VERSION == 100 || FW_VERSION == 103
     o->b82 = flag;
     o->b78 = 0;
-#endif
 #if FW_VERSION == 103
     o->b8D_103 = 0;
 #elif FW_VERSION >= 150
@@ -259,13 +257,8 @@ extern "C" s32 func_000372F0(Obj372F0 *o, u8 flag) {
 #endif
     o->w7C = 0;
     o->wC8 = 0;
-#if FW_VERSION >= 150
-    o->w74_150 = 0;
-    o->w7C_150 = 0;
-#else
     func_0003664C(o->p44);
     ((VidQueOwner_14 *)o->p40)->Post_00028C9C();
-#endif
     sce_paf_private_memset(o->z88, 0, 8);
     sce_paf_private_memset(o->z90, 0, 0x38);
 #if FW_VERSION == 103

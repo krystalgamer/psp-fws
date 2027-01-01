@@ -38,12 +38,8 @@ Class_00044F70::Class_00044F70()
       m88((const char *)D_00044F20) {
     m6C = -1;
     m5C = 0;
-#if FW_VERSION == 103
-    audible_103 = 1;
-#elif FW_VERSION >= 150 && FW_VERSION < 201
     m5E_103 = 0;
     m5F_103 = 1;
-#endif
     m70 = 0x8000;
     m84 = &m80;
     m74 = 0x8000;
@@ -142,11 +138,7 @@ void Class_00044F70::v4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
                 m84 = &m80;
             }
             m44.Unlock();
-#if FW_VERSION == 103
             vshVaudioOutputBlocking(audible_103 ? m70 : 0, block->data);
-#else
-            vshVaudioOutputBlocking(m70, block->data);
-#endif
             m44.Lock();
             if (m7C != NULL) {
                 m40->Post_00035A34((s32)m7C);
@@ -251,11 +243,7 @@ void Class_00044F70::v4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
                 m84 = &m80;
             }
             m44.Unlock();
-#if FW_VERSION == 103
-            vshVaudioOutputBlocking(audible_103 ? m70 : 0, block->data);
-#else
             vshVaudioOutputBlocking(m70, block->data);
-#endif
             m44.Lock();
             if (m7C != NULL) {
                 m40->Post_00035A34((s32)m7C);

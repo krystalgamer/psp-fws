@@ -356,6 +356,15 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00050D54);
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00050D8C);
 #endif
 
+/* the first two words of the vtable */
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/music_plugin_0004F644", D_00065398);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/music_plugin_0004F644", D_00064D30);
+#endif
+
 #if FW_VERSION >= 103 && FW_VERSION < 260
 INCLUDE_RODATA("nonmatchings/music_plugin_0004F644", D_000609C0);
 

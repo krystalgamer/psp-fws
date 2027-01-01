@@ -859,6 +859,9 @@ struct MusicPlayerEvent {
     s32 error;
     s32 unk28;
     s32 unk2C;
+#if FW_VERSION >= 103
+    s32 unk30;
+#endif
 };
 extern "C" {
 extern u8 D_00061FDD;
@@ -1075,10 +1078,6 @@ extern s32 D_00061FE8;
 /* player callback: keep the event and flag what func_0001D94C has to report */
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001DBF0);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
 namespace paf {
 class CriticalSection {
@@ -1091,12 +1090,24 @@ public:
 /* imported from paf: the loader fills in its address */
 extern "C" paf::CriticalSection pafCriticalSection;
 
-/* scoped lock of the player state; 1.00 stopped the dispatcher here and kept its state in the object */
+#endif
+
+#if FW_VERSION < 201
+/* scoped lock of the player state: 1.00 and 1.03 stop the dispatcher, 1.50 and 1.52 enter a critical section */
 struct PlayerLock1EB48 {
-    s32 unk0[4];
+    s32 state[4];
+#if FW_VERSION < 150
+    PlayerLock1EB48() { state[0] = sceKernelSuspendDispatchThread(); }
+    ~PlayerLock1EB48() { sceKernelResumeDispatchThread(state[0]); }
+#else
     PlayerLock1EB48() { pafCriticalSection.Enter(); }
     ~PlayerLock1EB48() { pafCriticalSection.Leave(); }
+#endif
 };
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001DBF0);
 #endif
 
 #if FW_VERSION == 150
@@ -1382,14 +1393,16 @@ void func_0001F360(void) {
 #endif
 
 #if FW_VERSION == 100
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_0001DBF0(const MusicPlayerEvent *arg0) {
     MusicPlayerEvent ev = *arg0;
     const MusicPlayerEvent *p = &ev; /* the original reads the copy both directly and through a pointer */
     s32 code;
     s32 err;
-    s32 sp[4];
+    PlayerLock1EB48 lock;
 
-    sp[0] = sceKernelSuspendDispatchThread();
     switch (ev.error) {
         case 0x500E:
         case 0x500F:
@@ -1397,7 +1410,6 @@ extern "C" s32 func_0001DBF0(const MusicPlayerEvent *arg0) {
         default:
             D_00061FF8 = *p;
             err = p->error;
-            sceKernelResumeDispatchThread(sp[0]);
             return err;
         case 0x5009:
         case 0x500A:
@@ -1408,7 +1420,6 @@ extern "C" s32 func_0001DBF0(const MusicPlayerEvent *arg0) {
             }
         check:
             if (code != 6) {
-                sceKernelResumeDispatchThread(sp[0]);
                 return 0;
             }
             break;
@@ -1493,7 +1504,6 @@ extern "C" s32 func_0001DBF0(const MusicPlayerEvent *arg0) {
     } else {
         D_00061FDE = 0;
     }
-    sceKernelResumeDispatchThread(sp[0]);
     return 0;
 }
 #endif
@@ -2610,7 +2620,29 @@ s32 func_0001F3EC(MusicRpcMsg *msg) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 260
+#if FW_VERSION >= 152 && FW_VERSION < 201
+s32 func_0001F3EC(MusicRpcMsg *msg) {
+    s32 err;
+    s32 r;
+    s32 ret;
+
+    err = 0;
+    if (msg->unkC == 1 && msg->unk10 == 1) {
+        err = func_000210E0(msg->unk8);
+    }
+    r = func_000210E0((s32) msg);
+    ret = r;
+    if (err != 0) {
+        ret = err;
+    }
+    if (err == 0 && r == 0) {
+        ret = 0;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F3EC);
 #endif
 
@@ -2627,7 +2659,7 @@ MusicRpcHandler func_0001F468(s32 id, const MusicRpcEntry *e) {
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_00016CD8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 func_0001F4A4(MusicRpcRes res, s32 code) {
     MusicRpcEvent ev;
 
@@ -2644,6 +2676,9 @@ s32 func_0001F4A4(MusicRpcRes res, s32 code) {
         ev.info.unk20 = res.info.unk20;
         ev.info.unk24 = res.info.unk24;
         ev.info.unk28 = res.info.unk28;
+#if FW_VERSION >= 103
+        ev.info.unk2C = res.info.unk2C;
+#endif
         ((void (*)(MusicRpcEvent *))D_00062098)(&ev);
     }
     switch (func_0002E54C()) {
@@ -2656,10 +2691,6 @@ s32 func_0001F4A4(MusicRpcRes res, s32 code) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F4A4);
 #endif
 
 #if FW_VERSION < 260
@@ -2752,7 +2783,24 @@ void func_0001F754(s32 msg) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void func_0002DEC8(s32, s32, s32, s32, MusicRpcRes *);
+
+void func_0001F754(s32 msg) {
+    MusicRpcRes res;
+    s32 v0, v1, v2, v3;
+
+    v0 = func_0001F5CC(msg + 6, 4);
+    v1 = func_0001F5CC(msg + 10, 4);
+    v2 = func_0001F5CC(msg + 14, 4);
+    v3 = func_0001F5CC(msg + 18, 4);
+    sce_paf_private_memset(&res, 0, sizeof(res));
+    func_0002DEC8(v0, v1, v2, v3, &res);
+    func_0001F4A4(res, 0x3);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F754);
 #endif
 
@@ -2826,7 +2874,34 @@ s32 func_0001F92C(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 func_0001F92C(void) {
+    MusicRpcRes res;
+    s32 before;
+    s32 after;
+    s32 ret;
+    s32 save;
+
+    before = func_0002E54C();
+    sce_paf_private_memset(&res, 0, sizeof(res));
+    func_0002E000(&res);
+    after = func_0002E54C();
+    if ((before == 8 || before == 0x13 || before == 0x17) && after == 2) {
+        save = res.info.unk0;
+        res.info.unk0 = 3;
+        ret = func_0001F4A4(res, 6);
+        res.info.unk0 = save;
+    } else {
+        ret = func_0001F4A4(res, 6);
+    }
+    if (before != after && (after == 1 || after == 2)) {
+        ret = func_0001F4A4(res, 0x16);
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F92C);
 #endif
 

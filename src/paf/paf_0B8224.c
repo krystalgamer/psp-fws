@@ -559,7 +559,7 @@ extern s32 D_0013814C[4];
 extern float D_00138148;
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_000B8F94(s32 *arg0) {
     if (D_001A52FC != 0) {
         return 1;

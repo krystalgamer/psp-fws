@@ -890,32 +890,6 @@ static inline void stopSubC9E8(MsvPageCtl *sub) {
     }
 }
 
-struct PageItemEFE4 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3(); /* +0x0C */
-    virtual void v4(); /* +0x10 */
-    virtual void v5();
-    virtual void v6(); /* +0x18 */
-    virtual void v7();
-    virtual void v8();
-    virtual s32 v9(); /* +0x24 */
-    virtual void v10(); /* +0x28 */
-    u8 pad4[0xC];
-    u8 unk10;
-    u8 pad11[3];
-    u8 *unk14;
-    u8 m18;
-    u8 pad19[3];
-    s32 layer;
-    u8 IsVisible() {
-        if (!unk10) return 0;
-        return unk14 ? unk14[0x1FE] : unk10;
-    }
-    PageItemEFE4 *Method_EFE4();
-};
-
 struct PageAC7C : public PageItemEFE4 {
     void Close() {
         if (this->unk10 && this->v9() != 0) {
@@ -1236,12 +1210,6 @@ Class_00062138::~Class_00062138() {
     D_000663F8 = NULL;
 }
 
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_0000C8E0", D_00062600);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_0000C8E0", D_00062608);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_0000C8E0", D_00062640);
-
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0000C8E0", D_00062670);
 #endif
 
@@ -1414,11 +1382,7 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
     case 7:
         func_00000480();
         if (playing == 0) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
-            ((void (*)(s32, s32)) func_00003238)(m20, 0);
-#else
             func_00003238(m20);
-#endif
         } else {
             func_00003194(m20);
         }
@@ -1435,11 +1399,7 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
         break;
     case 5:
     case 6:
-#if FW_VERSION >= 150 && FW_VERSION < 201
-        func_00001980(1);
-#else
         func_000014C0(1);
-#endif
         break;
     case 0x1A:
         func_00000480();
@@ -1451,12 +1411,10 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
         func_00000480();
         func_000004F8();
         break;
-#if FW_VERSION < 150
     case 0x1E:
         func_00000480();
         func_0000464C(m20);
         break;
-#endif
     default:
         ev->w4 = (ev->w4 & 0xFFF0FFFFu) | 0x40000u;
         break;
@@ -1498,11 +1456,7 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
     case 7:
         func_00000480();
         if (playing == 0) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
             ((void (*)(s32, s32)) func_000039B4)(m20, 0);
-#else
-            func_000039B4(m20);
-#endif
         } else {
             func_000038B0(m20);
         }
@@ -1583,11 +1537,7 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
     case 7:
         func_00000480();
         if (playing == 0) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
             ((void (*)(s32, s32)) func_00003AA0)(m20, 0);
-#else
-            func_00003AA0(m20);
-#endif
         } else {
             func_0000399C(m20);
         }
@@ -1604,11 +1554,7 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
         break;
     case 5:
     case 6:
-#if FW_VERSION >= 150 && FW_VERSION < 201
         func_00001980(1);
-#else
-        func_000014C0(1);
-#endif
         break;
     case 0x1A:
         func_00000480();
@@ -1620,12 +1566,6 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
         func_00000480();
         func_000004F8();
         break;
-#if FW_VERSION < 150
-    case 0x1E:
-        func_00000480();
-        func_0000464C(m20);
-        break;
-#endif
     default:
         ev->w4 = (ev->w4 & 0xFFF0FFFFu) | 0x40000u;
         break;
@@ -1674,11 +1614,7 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
     case 7:
         func_00000480();
         if (playing == 0) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
             ((void (*)(s32, s32)) func_00003AA0)(m20, 0);
-#else
-            func_00003AA0(m20);
-#endif
         } else {
             func_0000399C(m20);
         }
@@ -1695,11 +1631,7 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
         break;
     case 5:
     case 6:
-#if FW_VERSION >= 150 && FW_VERSION < 201
         func_00001980(1);
-#else
-        func_000014C0(1);
-#endif
         break;
     case 0x1A:
         func_00000480();
@@ -1711,12 +1643,6 @@ extern "C" void func_0000F82C(void *a0, EvF82C *ev) {
         func_00000480();
         func_000004F8();
         break;
-#if FW_VERSION < 150
-    case 0x1E:
-        func_00000480();
-        func_0000464C(m20);
-        break;
-#endif
     default:
         ev->w4 = (ev->w4 & 0xFFF0FFFFu) | 0x40000u;
         break;
@@ -1762,11 +1688,7 @@ extern "C" void func_0000F9D4(void *a0, EvF9D4 *ev) {
             }
         } else if (t == 5) {
             if (D_000663F8->flag38 != 0) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
-                ((void (*)(s32, s32)) func_00003238)(m20, 0);
-#else
                 func_00003238(m20);
-#endif
             }
         }
         D_000663F8->flag36 = 0;
@@ -1798,11 +1720,7 @@ extern "C" void func_0000F9D4(void *a0, EvF9D4 *ev) {
             }
         } else if (t == 5) {
             if (D_000663F8->flag38 != 0) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
                 ((void (*)(s32, s32)) func_000039B4)(m20, 0);
-#else
-                func_000039B4(m20);
-#endif
             }
         }
         D_000663F8->flag36 = 0;
@@ -1834,11 +1752,7 @@ extern "C" void func_0000F9D4(void *a0, EvF9D4 *ev) {
             }
         } else if (t == 5) {
             if (D_000663F8->flag38 != 0) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
                 ((void (*)(s32, s32)) func_00003AA0)(m20, 0);
-#else
-                func_00003AA0(m20);
-#endif
             }
         }
         D_000663F8->flag36 = 0;
@@ -3145,13 +3059,7 @@ Class_00047548::~Class_00047548() {
     if (f76C != 0) delete f76C;
     if (f7AC != 0) delete f7AC;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_000108CC);
-#endif
-
-#if FW_VERSION < 201
 extern char D_00062EE8[];
 extern char D_00062EF8[];
 extern char D_00062F08[];
@@ -3166,7 +3074,119 @@ extern char D_00062F94[];
 extern char D_00062FA8[];
 
 extern "C" void func_00027118(void *);
+#endif
+
+#if FW_VERSION == 100
 extern "C" void func_0002797C(void *);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" {
+#if FW_VERSION == 103
+extern char D_00049D84[];
+#else
+extern char D_0004AB8C[];
+#endif
+s32 func_0002797C(void *);
+s32 func_000202E0(void *, s32);
+void func_00023538(s32, s32);
+void func_00023564(s32, s32);
+}
+
+Class_00047548::Class_00047548(const char *path)
+    : Class_00064400((s32) &D_00062EF8, (s32) &D_00062EE8),
+      m7B0(D_00062F08),
+#if FW_VERSION == 103
+      mA20_103(D_00049D84) {
+#else
+      mA20_103(D_0004AB8C) {
+#endif
+    f7AC = 0;
+    f76C = 0;
+    f95C = 0;
+    f7B8 = 0;
+    f978 = 0;
+    f818 = 0;
+    func_000202E0(&mA20_103, 1);
+    m7E4.valid = false;
+    sce_paf_private_memset(m97C, 0, 0x24);
+    sce_paf_private_memset(m81C, 0, 0x134);
+    sce_paf_private_memset(m7BC, 0, 0x28);
+    sce_paf_private_memset(m998, 0, 0xC);
+    sce_paf_private_memset(m9A4, 0, 0xC);
+    sce_paf_private_memset(&m7E4, 0, sizeof(m7E4));
+    bA28 = false;
+    wA2C = 0;
+
+    void **p7ac = (void **) operator new(4);
+    *p7ac = D_00047808;
+    f7AC = (VirtDel47548 *) p7ac;
+
+    if ((u32) sce_paf_private_strlen(path) < 0x100) {
+        sce_paf_private_memcpy(f9A0, path, sce_paf_private_strlen(path));
+        f9A0[sce_paf_private_strlen(path)] = 0;
+    } else {
+        f9A0[0] = 0;
+    }
+
+    V76C_F7D4 *v76c = (V76C_F7D4 *) operator new(0x2F4);
+    func_00027118(v76c);
+    f76C = v76c;
+    if (__builtin_expect(v76c == 0, 1)) {
+        f95C = 0x302;
+        return;
+    }
+    m178.Start(D_00062F34, 0x8000);
+    m200.Start(D_00062F44, 0x8000);
+    m29C.Start(D_00062F54, 0x8000);
+    m418.Start(D_00062F64, 0x8000);
+    m558.Start(D_00062F74, 0x8000);
+    m40.Start(D_00062F84, 0x8000);
+    m770.Start(D_00062F94, 0x8000);
+    f76C->th54.Start(D_00062FA8, 0x8000);
+
+    if (func_0002797C(f76C) != 0) {
+        f95C = 5;
+        return;
+    }
+    func_0001D340((s32) GetB3C(), (s32) f76C->f3A8, 2);
+
+    if ((f95C = m40.GetErr()) != 0) goto done;
+    if ((f95C = m178.GetErr()) != 0) goto done;
+    if ((f95C = m29C.GetErr()) != 0) goto done;
+    if ((f95C = m200.GetErr()) != 0) goto done;
+    if ((f95C = m418.GetErr()) != 0) goto done;
+
+    f76C->v6C(&m770);
+    func_000266EC(&m770, f76C);
+    if (f76C->v64(f9A0) != 0) {
+        f95C = 1;
+        return;
+    }
+    func_00024324((MsvWorkerC *) &m29C, (s32) f76C);
+    func_0002801C((VideoStateObj *)(&m558), (s32) f76C);
+    func_00023534((MsvWorkerC *) &m418, (s32) f76C);
+    func_00022BBC((s32) &m178, (s32) &m29C);
+    func_00022BE4((s32) &m178, (s32) &m558);
+    func_0002214C((s32) &m200, (s32) &m418);
+    func_00023538((s32) &m40, (s32) &m178);
+    func_00023564((s32) &m40, (s32) &m200);
+    func_00020B00((s32) &m40, (s32) f76C);
+    func_00020B58((VideoStateObj *)(&m40), (s32) f7AC);
+    func_0002359C((VideoStateObj *)(&m40), (s32) m97C);
+    func_0001D340((s32) GetB3C(), (s32) &m40.m110, 0);
+    func_0001D340((s32) GetB3C(), (s32) &m40.m124, 1);
+
+    func_0001D800((VideoStateObj *)(&m178), 0x19);
+    func_0001D800((VideoStateObj *)(&m200), 0x8);
+    func_0001D800((VideoStateObj *)(&m29C), 0x17);
+    func_0001D800((VideoStateObj *)(&m418), 0x14);
+    func_0001D800((VideoStateObj *)(&m558), 0x19);
+    func_0001D800((VideoStateObj *)(&m40), 0x16);
+    func_0001D800((VideoStateObj *)(&f76C->th54), 0x12);
+    func_0001D800((VideoStateObj *)(&m770), 0x23);
+done:;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3248,15 +3268,9 @@ done:;
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00010D48);
-
 void func_000230E8(s32 arg0) {
     D_0004E51C = arg0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00011584);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -3430,14 +3444,160 @@ s32 func_000107F0(void **arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00011A38);
+extern "C" s32 func_00020064(s32, s32);
+
+struct Reader12274 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual s32 v30(s32 chapter, u32 *start);
+    virtual void v34();
+    virtual s32 v38();
+    virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48();
+    virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual s32 v60(); virtual s32 v64();
+};
+struct Obj12274 {
+    u8 pad00[0x44];
+    u8 m44[0x7E4 - 0x44];
+    Reader12274 *reader;    /* 0x7E4 */
+    u8 pad7E8[0x998 - 0x7E8];
+    s32 title;              /* 0x998 */
+    u32 pos;
+    s32 chapter;
+};
+extern "C" s32 func_0001FFF4(struct O1FFF4 *, s32 *);
+/* where playback is now */
+extern "C" s32 func_00011A38(Obj12274 *o, u32 *out) {
+    s32 r = func_0001FFF4((struct O1FFF4 *)o->m44, (s32 *)&o->pos);
+    if (r == 0) {
+        r = func_00020064((s32)o->m44, (s32)&o->title);
+        if (r == 0) {
+            o->reader->v60();
+            o->chapter = 1;
+            for (s32 n = o->reader->v38(); n > 0; n--) {
+                u32 start;
+                o->reader->v30(n, &start);
+                if (o->pos >= start) {
+                    o->chapter = n;
+                    break;
+                }
+            }
+            o->reader->v64();
+        }
+    }
+    if (out != 0) {
+        *out = o->pos;
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00011B44);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00012274);
+#if FW_VERSION == 150
+extern "C" s32 func_00020064(s32, s32);
 
+struct Reader12274 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual s32 v30(s32 chapter, u32 *start);
+    virtual void v34();
+    virtual s32 v38();
+    virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48();
+    virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual s32 v60(); virtual s32 v64();
+};
+struct Obj12274 {
+    u8 pad00[0x44];
+    u8 m44[0x7E4 - 0x44];
+    Reader12274 *reader;    /* 0x7E4 */
+    u8 pad7E8[0x998 - 0x7E8];
+    s32 title;              /* 0x998 */
+    u32 pos;
+    s32 chapter;
+};
+extern "C" s32 func_0001FFF4(struct O1FFF4 *, s32 *);
+
+/* where playback is now */
+extern "C" s32 func_00012274(Obj12274 *o, u32 *out) {
+    s32 r = func_0001FFF4((struct O1FFF4 *)o->m44, (s32 *)&o->pos);
+    if (r == 0) {
+        r = func_00020064((s32)o->m44, (s32)&o->title);
+        if (r == 0) {
+            o->reader->v60();
+            o->chapter = 1;
+            for (s32 n = o->reader->v38(); n > 0; n--) {
+                u32 start;
+                o->reader->v30(n, &start);
+                if (o->pos >= start) {
+                    o->chapter = n;
+                    break;
+                }
+            }
+            o->reader->v64();
+        }
+    }
+    if (out != 0) {
+        *out = o->pos;
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" s32 func_00020064(s32, s32);
+
+struct Reader12274 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual s32 v30(s32 chapter, u32 *start);
+    virtual void v34();
+    virtual s32 v38();
+    virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48();
+    virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual s32 v60(); virtual s32 v64();
+};
+struct Obj12274 {
+    u8 pad00[0x44];
+    u8 m44[0x7E4 - 0x44];
+    Reader12274 *reader;    /* 0x7E4 */
+    u8 pad7E8[0x998 - 0x7E8];
+    s32 title;              /* 0x998 */
+    u32 pos;
+    s32 chapter;
+};
+extern "C" s32 func_0001FFF4(struct O1FFF4 *, s32 *);
+
+/* where playback is now */
+extern "C" s32 func_00012274(Obj12274 *o, u32 *out) {
+    s32 r = func_0001FFF4((struct O1FFF4 *)o->m44, (s32 *)&o->pos);
+    if (r == 0) {
+        r = func_00020064((s32)o->m44, (s32)&o->title);
+        if (r == 0) {
+            o->reader->v60();
+            o->chapter = 1;
+            for (s32 n = o->reader->v38(); n > 0; n--) {
+                u32 start;
+                o->reader->v30(n, &start);
+                if (o->pos >= start) {
+                    o->chapter = n;
+                    break;
+                }
+            }
+            o->reader->v64();
+        }
+    }
+    if (out != 0) {
+        *out = o->pos;
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00012380);
 #endif
 
@@ -3547,7 +3707,13 @@ struct PlayObj10E3C {
     s32 StartPlay(s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param);
 };
 extern "C" s32 func_00012994(s32);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_00020064(s32, s32);
+#endif
+
+#if FW_VERSION < 201
 extern "C" void func_000227AC(char *a0);
 extern "C" void func_00021B08(void *);
 extern "C" s32 func_0002715C(s32, s32);
@@ -3563,12 +3729,6 @@ extern "C" s32 func_00041F88_h(void *, s32);
 
 s32 PlayObj10E3C::StartPlayAt(s32 title, s32 pos, s32 startMode, s32 playMode, S40 param) {
     PlayObj10E3C *self = this;
-#if FW_VERSION >= 150
-    if ((u32)(func_00028D54(self->v76c) - 6) < 2) {
-        sce_paf_private_printf((M2C_UNK *)"[CMD:play] Error demux state unavailable\n");
-        return 5;
-    }
-#endif
     self->bA28 = 1;
     self->wA2C = 0;
     if (title == 0) {
@@ -4136,21 +4296,15 @@ struct ChapterSelf1121C {
 
     inline bool Get1D0() const { return f1D0 != 0; }
 };
-
-extern "C" s32 func_00020064(s32, s32);
 #endif
 
 #if FW_VERSION == 100
+extern "C" s32 func_00020064(s32, s32);
+
 extern "C" s32 func_0001121C(struct ChapterSelf1121C *obj) {
     s32 ret = 0x101;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    obj->bA28 = 1;
-#endif
     ChapterSub1121C *sub = &obj->f40;
     s32 state = sub->f60;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    obj->wA2C = 0;
-#endif
     if (state != 3) {
         u32 title, chap, curTime, chapTime;
         ret = func_00020064((s32) sub, (s32) &title);
@@ -4232,14 +4386,10 @@ struct SelfF630 {
 
 extern "C" s32 func_0001121C(struct ChapterSelf1121C *obj) {
     s32 ret = 0x101;
-#if FW_VERSION >= 103 && FW_VERSION < 201
     obj->bA28 = 1;
-#endif
     ChapterSub1121C *sub = &obj->f40;
     s32 state = sub->f60;
-#if FW_VERSION >= 103 && FW_VERSION < 201
     obj->wA2C = 0;
-#endif
     if (state != 3) {
         u32 title, chap, curTime, chapTime;
         ret = func_00020064((s32) sub, (s32) &title);
@@ -4494,7 +4644,13 @@ skip:
 
 #if FW_VERSION < 201
 extern "C" s32 func_00012994(s32);
+#endif
+
+#if FW_VERSION == 100
 extern "C" s32 func_00020064(s32, s32);
+#endif
+
+#if FW_VERSION < 201
 extern "C" s32 func_0002715C(s32, s32);
 struct V1155C_76C {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -4687,12 +4843,10 @@ extern "C" s32 func_000202E0(void *, s32);
 
 s32 PlayObj10E3C::StartPlayAt(s32 title, s32 pos, s32 startMode, s32 playMode, S40 param) {
     PlayObj10E3C *self = this;
-#if FW_VERSION >= 150
     if ((u32)(func_00028D54(self->v76c) - 6) < 2) {
         sce_paf_private_printf((M2C_UNK *)"[CMD:play] Error demux state unavailable\n");
         return 5;
     }
-#endif
     self->bA28 = 1;
     self->wA2C = 0;
     if (title == 0) {
@@ -4827,12 +4981,10 @@ extern "C" s32 func_000202E0(void *, s32);
 
 s32 PlayObj10E3C::StartPlayAt(s32 title, s32 pos, s32 startMode, s32 playMode, S40 param) {
     PlayObj10E3C *self = this;
-#if FW_VERSION >= 150
     if ((u32)(func_00028D54(self->v76c) - 6) < 2) {
         sce_paf_private_printf((M2C_UNK *)"[CMD:play] Error demux state unavailable\n");
         return 5;
     }
-#endif
     self->bA28 = 1;
     self->wA2C = 0;
     if (title == 0) {
@@ -5249,14 +5401,10 @@ struct SelfF630 {
 
 extern "C" s32 func_00012F14(struct ChapterSelf1121C *obj) {
     s32 ret = 0x101;
-#if FW_VERSION >= 103 && FW_VERSION < 201
     obj->bA28 = 1;
-#endif
     ChapterSub1121C *sub = &obj->f40;
     s32 state = sub->f60;
-#if FW_VERSION >= 103 && FW_VERSION < 201
     obj->wA2C = 0;
-#endif
     if (state != 3) {
         u32 title, chap, curTime, chapTime;
         ret = func_00020064((s32) sub, (s32) &title);
@@ -5305,10 +5453,8 @@ extern "C" s32 func_000130A0(struct ChapterSelf1121C *obj) {
     s32 ret = 0x102;
     ChapterSub1121C *sub = &obj->f40;
     s32 state = sub->f60;
-#if FW_VERSION >= 103 && FW_VERSION < 201
     obj->bA28 = true;
     obj->wA2C = 0;
-#endif
     if (state != 3) {
         u32 title, chap;
         ret = func_00020064((s32) sub, (s32) &title);
@@ -5617,16 +5763,11 @@ struct Obj117C4 {
 extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
 extern "C" s32 func_0001452C(Obj134E8 *, s32);
 extern "C" s32 func_00021A9C(s32);
+
 extern "C" s32 func_00012D34(struct Obj117C4 *obj, s32 mode, s32 speed) {
     Tbl4_15CE8 tbl = D_000630EC;
     s32 curMode, curSpeed;
     s32 ret = 0;
-#if FW_VERSION >= 150
-    if ((u32)(func_00028D54(obj->f76C) - 6) < 2) {
-        sce_paf_private_printf((M2C_UNK *)"[CMD:setSpeed] Error demux state unavailable\n");
-        return 5;
-    }
-#endif
     if (func_0001452C((Obj134E8 *)obj, mode) == 0) {
         return 8;
     }
@@ -5736,12 +5877,10 @@ extern "C" s32 func_00013598(struct Obj117C4 *obj, s32 mode, s32 speed) {
     Tbl4_15CE8 tbl = D_000630EC;
     s32 curMode, curSpeed;
     s32 ret = 0;
-#if FW_VERSION >= 150
     if ((u32)(func_00028D54(obj->f76C) - 6) < 2) {
         sce_paf_private_printf((M2C_UNK *)"[CMD:setSpeed] Error demux state unavailable\n");
         return 5;
     }
-#endif
     if (func_0001452C((Obj134E8 *)obj, mode) == 0) {
         return 8;
     }

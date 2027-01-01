@@ -78,7 +78,17 @@ void Obj18A1C::Method_18A1C() {
 extern char D_0004DFCC[0x400];
 extern char D_00063EF0[];
 extern char D_00063EF4[];
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_0004105C(void *, s32);
+#endif
+
+#if FW_VERSION < 150
 extern "C" void func_0004105C(void *, s32);
+#endif
+
+#if FW_VERSION < 201
 extern "C" s32 func_000413A8(s32, s32, char *, s32);
 extern "C" s32 func_00019744(const char *);
 extern "C" s32 func_00019844(u16 *, s32);
@@ -143,7 +153,11 @@ struct Dir18AAC {
 struct Obj18AAC {
     u8 pad0[0x1C];
     Dir18AAC *dir;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    void Method_18AAC(void *job);
+#else
     void Method_18AAC();
+#endif
 };
 #endif
 
@@ -257,11 +271,6 @@ void Obj18D88::Method_18D88(s32 idx) {
     if (this->f1C != 0) {
         func_000414B8(this->f1C, item);
     }
-#if FW_VERSION >= 150 && FW_VERSION < 201
-    if (this->vec[idx].b != 0) {
-        operator delete[]((void *)this->vec[idx].b);
-    }
-#endif
     Iter18D88 it = this->vec.begin();
     for (s32 i = idx; i > 0; i--) {
         ++it;
@@ -279,20 +288,93 @@ extern "C" void func_000195C8(V_195C8 *, E_195C8 *);
 extern "C" u16 *sce_paf_private_wcscpy(u16 *, const u16 *);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00018AAC);
+#if FW_VERSION == 150
+extern "C" s32 Job_isCanceled(void *);
+extern "C" void func_00044988(void *);
 
+void Obj18AAC::Method_18AAC(void *job) {
+    WStr18AAC wdummy;
+    VStr18AAC fullPath;
+    if (this->dir != 0 && func_0004105C(this->dir, (s32) job) != 0) {
+        u32 n = this->dir->count;
+        for (u32 i = 0; i < n; i++) {
+            if (job != 0 && Job_isCanceled(job) != 0) {
+                return;
+            }
+            func_000413A8((s32) this->dir, (s32) i, D_0004DFCC, 0x400);
+            fullPath = this->dir->getPath() + D_00063EF0 + VStr18AAC(D_0004DFCC) + D_00063EF4;
+            s32 type = func_00019744(fullPath.s.buf);
+            if (type == 0) {
+                func_000414F8((u8 *) this->dir, i, 0);
+            } else if (type == 1) {
+                func_000414F8((u8 *) this->dir, i, 1);
+            } else {
+                func_000414F8((u8 *) this->dir, i, 2);
+            }
+            u16 titleBuf[0x80];
+            u16 *titlePtr = 0;
+            if (func_00019844(titleBuf, 0x80) > 0) {
+                titlePtr = titleBuf;
+            }
+            s32 extra;
+            if (func_00019914(&extra) != 0) {
+                func_00041678((MsvChapterList *)(this->dir), i, extra);
+            }
+            func_0001E1E4((u8 *) this, titlePtr, (s32) i);
+        }
+        func_00044988(this->dir);
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" s32 Job_isCanceled(void *);
+extern "C" void func_00044988(void *);
+void Obj18AAC::Method_18AAC(void *job) {
+    WStr18AAC wdummy;
+    VStr18AAC fullPath;
+    if (this->dir != 0 && func_0004105C(this->dir, (s32) job) != 0) {
+        u32 n = this->dir->count;
+        for (u32 i = 0; i < n; i++) {
+            if (job != 0 && Job_isCanceled(job) != 0) {
+                return;
+            }
+            func_000413A8((s32) this->dir, (s32) i, D_0004DFCC, 0x400);
+            fullPath = this->dir->getPath() + D_00063EF0 + VStr18AAC(D_0004DFCC) + D_00063EF4;
+            s32 type = func_00019744(fullPath.s.buf);
+            if (type == 0) {
+                func_000414F8((u8 *) this->dir, i, 0);
+            } else if (type == 1) {
+                func_000414F8((u8 *) this->dir, i, 1);
+            } else {
+                func_000414F8((u8 *) this->dir, i, 2);
+            }
+            u16 titleBuf[0x80];
+            u16 *titlePtr = 0;
+            if (func_00019844(titleBuf, 0x80) > 0) {
+                titlePtr = titleBuf;
+            }
+            s32 extra;
+            if (func_00019914(&extra) != 0) {
+                func_00041678((MsvChapterList *)(this->dir), i, extra);
+            }
+            func_0001E1E4((u8 *) this, titlePtr, (s32) i);
+        }
+        func_00044988(this->dir);
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 void Obj18D88::Method_18D88(s32 idx) {
     if (idx < 0 || idx >= this->vec.size()) return;
     s32 item = this->vec[idx].c;
     if (this->f1C != 0) {
         func_000414B8(this->f1C, item);
     }
-#if FW_VERSION >= 150 && FW_VERSION < 201
     if (this->vec[idx].b != 0) {
         operator delete[]((void *)this->vec[idx].b);
     }
-#endif
     Iter18D88 it = this->vec.begin();
     for (s32 i = idx; i > 0; i--) {
         ++it;
@@ -1606,20 +1688,12 @@ void Obj204D0::Method_204D0() {
             }
         }
         if (st != 0 && this->cb340 != 0) {
-#if FW_VERSION >= 103
-            this->cb340(st, this->user344);
-#else
             this->cb340(st == 2);
-#endif
         }
     }
 }
 
-#if FW_VERSION == 100
 void func_0001AA28(VecHeader *arg0, void *arg1) {
-#else
-void func_0001AA28(VecHeader *arg0) {
-#endif
     arg0->data = 0;
     arg0->count = 0;
     arg0->capacity = 0;
@@ -1643,11 +1717,7 @@ void Obj204D0::Method_204D0() {
             }
         }
         if (st != 0 && this->cb340 != 0) {
-#if FW_VERSION >= 103
             this->cb340(st, this->user344);
-#else
-            this->cb340(st == 2);
-#endif
         }
     }
 }
@@ -1670,11 +1740,7 @@ void Obj204D0::Method_204D0() {
             }
         }
         if (st != 0 && this->cb340 != 0) {
-#if FW_VERSION >= 103
             this->cb340(st, this->user344);
-#else
-            this->cb340(st == 2);
-#endif
         }
     }
 }
@@ -1849,10 +1915,8 @@ void Obj1AD68::Method_1AD68(s32 arg1) {
     self->unk599 = 0;
     func_00002868(&self->rc4D8, 0);
     func_0001B7A4((MsvMovieRenderer *)self);
-#if FW_VERSION >= 150
     /* a counter imported from paf */
     (*(s32 *)&PRX_ZERO)++;
-#endif
     void *lockSurf = operator new(0x78);
     new (lockSurf) paf::Surface(0x1E0, 0x110, (ImageMode)3, (ImageOrder)1, true, 1, 0, 0);
     func_0000E7B0((s32)&self->rc594, (s32)lockSurf);
@@ -2335,22 +2399,11 @@ void MsvMovieRenderer::Method_1C260() {
     paf::SurfaceRCPtr<paf::Surface> rc(cam->surface);
     if (rc.ptr != 0) {
         paf::Surface *dst = back.ptr;
-#if FW_VERSION >= 103
-        if (dst != 0) {
-            if (widget->metaAlpha == 1.0f) {
-                s32 page = rc.ptr->GetActivePage((paf::Surface::PageMode)1);
-                dst->Copy(0, rc, page);
-                backStale = 0;
-            }
-            backValid = 1;
-        }
-#else
         if (dst != 0 && widget->metaAlpha == 1.0f) {
             s32 page = rc.ptr->GetActivePage((paf::Surface::PageMode)1);
             dst->Copy(0, rc, page);
             backValid = 1;
         }
-#endif
     }
 }
 #endif
@@ -2390,7 +2443,6 @@ void MsvMovieRenderer::Method_1C260() {
     paf::SurfaceRCPtr<paf::Surface> rc(cam->surface);
     if (rc.ptr != 0) {
         paf::Surface *dst = back.ptr;
-#if FW_VERSION >= 103
         if (dst != 0) {
             if (widget->metaAlpha == 1.0f) {
                 s32 page = rc.ptr->GetActivePage((paf::Surface::PageMode)1);
@@ -2399,13 +2451,6 @@ void MsvMovieRenderer::Method_1C260() {
             }
             backValid = 1;
         }
-#else
-        if (dst != 0 && widget->metaAlpha == 1.0f) {
-            s32 page = rc.ptr->GetActivePage((paf::Surface::PageMode)1);
-            dst->Copy(0, rc, page);
-            backValid = 1;
-        }
-#endif
     }
 }
 
@@ -2740,14 +2785,8 @@ extern "C" void func_00024054(s32 *a0, s32 a1, s32 a2, s32 a3) {
     func_00025184(a0 + 7, a2);
     a0[6] = a1;
     a0[4] = (s32)operator new[](a1 * 16);
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    a0[9] = a3;
-    a0[1] = 0;
-    a0[5] = 0;
-#else
     a0[5] = 0;
     a0[1] = 0;
-#endif
 }
 #endif
 
@@ -2764,14 +2803,9 @@ extern "C" void func_00024054(s32 *a0, s32 a1, s32 a2, s32 a3) {
     func_00025184(a0 + 7, a2);
     a0[6] = a1;
     a0[4] = (s32)operator new[](a1 * 16);
-#if FW_VERSION >= 103 && FW_VERSION < 201
     a0[9] = a3;
     a0[1] = 0;
     a0[5] = 0;
-#else
-    a0[5] = 0;
-    a0[1] = 0;
-#endif
 }
 #endif
 

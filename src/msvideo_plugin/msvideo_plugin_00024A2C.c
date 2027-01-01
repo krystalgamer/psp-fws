@@ -32,9 +32,6 @@ Class_00064D88::Class_00064D88()
       m1E0((char *) m58, 2, 0xC4),
       m200(D_00064D5C) {
     f54 = &f50;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    f4D = 1;
-#endif
     f4C = 0;
     f50 = 0;
     *(s32 *) pad3C = 0;
