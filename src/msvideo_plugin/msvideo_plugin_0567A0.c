@@ -1196,7 +1196,111 @@ s32 DirCtx40F20::Method_40F20(s32 dir_num, u32 skip) {
     return count;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_0004105C);
+extern char PRX_ZERO;
+
+struct VAlloc4105C {
+    ~VAlloc4105C() {}
+};
+
+
+struct Str4105C {
+    Str_000069E4 s;
+    Str4105C(const VAlloc4105C & = VAlloc4105C()) { s.buf = &PRX_ZERO; s.len = 0; }
+    Str4105C(const Str4105C &o) {
+        s.buf = &PRX_ZERO;
+        s.len = 0;
+        (VStr &)s = (const VStr &)o.s;
+    }
+    Str4105C &operator=(const Str4105C &o) {
+        (VStr &)s = (const VStr &)o.s;
+        return *this;
+    }
+    Str4105C &Append(const char *src) {
+        return *(Str4105C *)&s.Append(src, sce_paf_private_strlen(src));
+    }
+    Str4105C operator+(const char *src) const {
+        return Str4105C(*this).Append(src);
+    }
+    const char *c_str() const { return s.buf; }
+};
+
+struct Entry4105C {
+    u8 b0;
+    u8 ch1;
+    u16 dir2;
+    u16 pad4;
+    u16 file6;
+    u8 pad8[0x18];
+};
+
+struct Obj4105C {
+    u32 pad0;
+    Str4105C baseStr4;
+    u8 padC[4];
+    s32 bitmap10[0x2AA];
+    Entry4105C *entriesAB8;
+    u32 padABC;
+    u32 wAC0;
+    u32 countAC4;
+    s32 wAC8;
+};
+
+struct IoStat4105C {
+    u32 mode;
+    u32 attr;
+    s32 size_lo;
+    s32 size_hi;
+    u8 pad10[0x20];
+    u16 m_year;
+    u16 m_month;
+    u16 m_day;
+    u16 m_hour;
+    u16 m_min;
+    u16 m_sec;
+    u8 pad3C[0x24];
+};
+
+extern "C" void func_00040C6C(void *);
+extern "C" s32 sceIoGetstat(const char *, void *);
+extern "C" void sce_paf_private_qsort(void *, u32, u32, s32 (*)(void *, void *));
+extern char D_0008144C[];
+extern "C" s32 Job_isCanceled(void *);
+extern "C" s32 func_00044A74(Ent44FDC *a, Ent44FDC *b);
+
+extern "C" s32 func_0004105C(Obj4105C *obj, void *job) {
+    func_00040C6C(obj);
+    obj->wAC8 = -1;
+    obj->wAC0 = 0;
+    obj->countAC4 = 0;
+    for (u32 dir = 100; dir < 1000; dir++) {
+        if (job != 0 && Job_isCanceled(job) != 0) {
+            return 0;
+        }
+        u32 bit = dir - 100;
+        u32 mask = 1u << (bit & 31);
+        if ((obj->bitmap10[bit >> 5] & mask) != 0) {
+            obj->countAC4 += ((DirCtx40F20 *) obj)->Method_40F20(dir, 0);
+        }
+    }
+
+    Str4105C path;
+    s32 fileSize = 0;
+    for (u32 i = 0; i < obj->countAC4; i++) {
+        if (job != 0 && Job_isCanceled(job) != 0) {
+            return 0;
+        }
+        sce_paf_private_sprintf(D_0008144C, "%03dMNV01/M4V%c%04d.MP4", obj->entriesAB8[i].dir2, obj->entriesAB8[i].ch1, obj->entriesAB8[i].file6);
+        path = (Str4105C(obj->baseStr4) + "/") + D_0008144C;
+        IoStat4105C st;
+        if (sceIoGetstat(path.c_str(), &st) == 0) {
+            fileSize = st.size_lo;
+            func_000415B4((Obj415B4 *) obj, i, st.m_year, st.m_month, st.m_day, st.m_hour, st.m_min, st.m_sec);
+        }
+        func_000416AC((MsvChapterList *) obj, i, fileSize);
+    }
+    sce_paf_private_qsort(obj->entriesAB8, obj->countAC4, 0x20, (s32 (*)(void *, void *)) func_00044A74);
+    return 1;
+}
 
 extern "C" void func_00044988(Obj44FDC *o) {
     u32 i;
@@ -1490,52 +1594,6 @@ s32 func_0005A7D4(struct Unk_func_0005A7D4_0 *arg0, u32 arg1, s32 *arg2, s32 *ar
 #endif
 
 #if FW_VERSION == 152
-struct VAlloc4105C {
-    ~VAlloc4105C() {}
-};
-
-
-struct Str4105C {
-    Str_000069E4 s;
-    Str4105C(const VAlloc4105C & = VAlloc4105C()) { s.buf = &PRX_ZERO; s.len = 0; }
-    Str4105C(const Str4105C &o) {
-        s.buf = &PRX_ZERO;
-        s.len = 0;
-        (VStr &)s = (const VStr &)o.s;
-    }
-    Str4105C &operator=(const Str4105C &o) {
-        (VStr &)s = (const VStr &)o.s;
-        return *this;
-    }
-    Str4105C &Append(const char *src) {
-        return *(Str4105C *)&s.Append(src, sce_paf_private_strlen(src));
-    }
-    Str4105C operator+(const char *src) const {
-        return Str4105C(*this).Append(src);
-    }
-};
-
-struct Entry4105C {
-    u8 b0;
-    u8 ch1;
-    u16 dir2;
-    u16 pad4;
-    u16 file6;
-    u8 pad8[0x18];
-};
-
-
-struct Obj4105C {
-    u32 pad0;
-    Str4105C baseStr4;
-    u8 padC[4];
-    s32 bitmap10[0x2AA];
-    Entry4105C *entriesAB8;
-    u32 padABC;
-    u32 wAC0;
-    u32 countAC4;
-};
-
 struct E5A878 { u8 p0[0xC]; u32 wC; u8 p10[0xC]; u32 w1C; };
 
 struct O5A878 { u8 p0[0xAB8]; E5A878 *arr; s32 padABC; u32 n; };
