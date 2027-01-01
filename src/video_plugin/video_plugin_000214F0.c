@@ -49,7 +49,7 @@ extern "C" void func_0002157C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_0002157C(s32 arg0, u32 arg1) {
-    func_0002087C((Class_00043250 *)(arg0 - 0x3C), arg1);
+    func_0001DB58((Class_00043250 *)(arg0 - 0x3C), arg1);
 }
 #endif
 
@@ -1032,23 +1032,29 @@ s32 func_000265C4(void) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00024364);
 #endif
 
-#if FW_VERSION == 150 || FW_VERSION == 260
+#if (FW_VERSION >= 150 && FW_VERSION < 201) || FW_VERSION == 260
 s32 func_00024364(VideoCoreStatus *arg0) {
     return arg0->unk99C;
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 152 && FW_VERSION < 260)
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 func_00021678(s32 arg0) {
+    return func_00024364((VideoCoreStatus *)(arg0 - 0x3C));
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 void func_00021678(s32 arg0) {
     func_00024364(arg0 - 0x3C);
 }
 #endif
 
-#if FW_VERSION == 150 || FW_VERSION == 260
+#if FW_VERSION == 260
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021678);
 #endif
 
@@ -4806,11 +4812,7 @@ void func_00025150(VideoStateObj *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00026528);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0002B4A4(s32 *, s32, ClipInfo *);
 
 extern "C" s32 func_00026D38(ClipIndex *index) {
