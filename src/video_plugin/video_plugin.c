@@ -3504,8 +3504,55 @@ extern "C" s32 func_00002DD0(u32 err) {
 INCLUDE_ASM("nonmatchings/video_plugin", func_00002DD0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin", func_00002EC0);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void sceVshCommonUtil_7EEFA381(VWStr *, s32);
+extern const char D_00045BD0[];
+extern void **D_0004AA08;
+struct ErrIface {
+    void *unk00[7];
+    void (*unk1C)(s32 event);
+};
+/* stops the player and shows the message for the error */
+s32 func_00002EC0(s32 err, bool notify) {
+    if (D_0004A9E2 != 0) {
+        return 0;
+    }
+    func_0000A3EC();
+    if (D_0004AA08 != 0) {
+        if (func_0000D48C((VideoStateObj *) D_0004AA08) == 0) {
+            if (func_0000E84C((Obj0E84C *) D_0004AA08) != 1) {
+                func_0000F1BC((CoreD9F8 *) D_0004AA08);
+            }
+            func_0000D4C8((VideoStateObj *) D_0004AA08);
+        }
+        func_0000D8CC((VideoPlayerCtrl *) D_0004AA08);
+    }
+    if (notify) {
+        paf::View *sys = (paf::View *) paf::View::Find((const char *) &D_0004095C);
+        if (sys != 0) {
+            ErrIface *i = (ErrIface *) sys->GetInterface(1);
+            if (i != 0) {
+                i->unk1C(14);
+            }
+        }
+    }
+    func_0000260C();
+    if (err == (s32) 0x80108782) {
+        func_00011774(scePaf_BB3CBD19((s32) D_00045A30, (s32) &D_00040AA8, -1), 1, (s32) func_00002674);
+    } else {
+        const u16 *msg = (const u16 *) scePaf_BB3CBD19((s32) D_00045A30, (s32) D_00045BD0, -1);
+        VWStr text;
+        u16 code[8];           /* unused, but the stack frame has room for it */
+        text.Assign(msg);
+        sceVshCommonUtil_7EEFA381(&text, err);
+        func_00011774((s32) text.buf, 1, (s32) func_00002674);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
