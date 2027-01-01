@@ -5117,7 +5117,42 @@ INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_00041F0C);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003EE18);
+#if FW_VERSION >= 150
+s32 Class_00045218::Method_3EE18() {
+    m44.Lock();
+    m3C.Lock();
+    if (m70 == 0) {
+        m3C.Unlock();
+    } else {
+        m74 = 1;
+        func_0002E758((VideoStateObj *) &m4C, 2);
+        m3C.Unlock();
+        func_0002E6C4((s32 *) &m4C, 1, 0x11, -1);
+    }
+    m44.Unlock();
+    return 0;
+}
+#else
+s32 Class_00045218::Method_3EE18() {
+    m44.Lock();
+    m3C.Lock();
+    if (m70 == 0) {
+        m3C.Unlock();
+    } else {
+        m74 = 1;
+        CMsg msg;
+        msg.type = 2;
+        msg.arg0 = 0;
+        msg.arg1 = 0;
+        msg.arg2 = 0;
+        que.Push(&msg);
+        m3C.Unlock();
+        func_0002DC04((s32 *) &m4C, 1, 0x11, -1);
+    }
+    m44.Unlock();
+    return 0;
+}
+#endif
 
 extern "C" s32 func_0003EC28(u8 *buf, s32 blocks, VidIoWorker *s);
 #endif

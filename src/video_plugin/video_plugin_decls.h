@@ -1786,6 +1786,7 @@ public:
     s32 m8C;
     Class_00045218();
     virtual ~Class_00045218();
+    s32 Method_3EE18();
 };
 #else
 class Class_00045218 : public Class_00043FD0 {
@@ -1809,6 +1810,9 @@ public:
 #endif
     Class_00045218();
     virtual ~Class_00045218();
+#if FW_VERSION >= 103
+    s32 Method_3EE18();
+#endif
 };
 #endif
 #endif
@@ -4465,7 +4469,7 @@ extern volatile u8 D_00048882;
 extern volatile u8 D_00048883;
 extern u8 D_0004889C;
 void func_0000D4BC(s32 a0, s32 a1, u8 a2);
-extern u8 D_0004889F;
+extern volatile u8 D_0004889F;
 #endif
 void func_0000363C(paf::View *v);
 s32 func_0000808C(void);
