@@ -4,6 +4,13 @@
 #include "common.h"
 #include "music_plugin_decls.h"
 
+/* copy constructor of the pointer array: a second instance in 1.00, one for the whole module since 1.03 */
+#if FW_VERSION < 103
+#define VEC_COPY_1B184 func_0001B184
+#else
+#define VEC_COPY_1B184 func_0001AFE4
+#endif
+
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
@@ -1255,7 +1262,7 @@ s32 func_0001AA6C(s32 arg0) {
 
 extern "C" {
 void func_0001AFE4(PushArr *, const PushArr *);
-void func_0001B184(PushArr *, const PushArr *);
+void VEC_COPY_1B184(PushArr *, const PushArr *);
 s32 func_0001AE14(s32);
 s32 sce_paf_private_strcmp(const char *, const char *);
 }
@@ -1280,7 +1287,7 @@ struct Vec1AA9C : public Arr_0001AEA8 {
     void PushBack(Item1AA9C *&x) { func_0001AEFC((PushArr *)this, (const s32 *) &x); }
 };
 struct Vec1AC18 : public Arr_0001AE54 {
-    Vec1AC18(const Vec1AC18 &o) { func_0001B184((PushArr *)this, (const PushArr *) &o); }
+    Vec1AC18(const Vec1AC18 &o) { VEC_COPY_1B184((PushArr *)this, (const PushArr *) &o); }
     ~Vec1AC18() { func_0001AE14((s32) this); }
     VecIter1AA9C begin() { return VecIter1AA9C(data); }
     VecIter1AA9C end() { return VecIter1AA9C(data + count); }
