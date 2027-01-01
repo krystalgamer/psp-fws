@@ -39,9 +39,128 @@ s32 func_00012368(const char *name, s32 chunk) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00012E7C);
+extern "C" s32 func_00012E7C(SuRdr *p, void *buf) {
+    SuRdr save;
+    char dir[0xE0];
+    char path[0x100];
+    SceIoStat st;
+    s32 fd;
+    s32 n;
+    s32 r;
+    if (p == NULL) {
+        return 0x80084002;
+    }
+    sce_paf_private_memcpy(&save, p, sizeof(save));
+    sce_paf_private_sprintf(dir, D_00025464, D_00025458, p->dir);
+    if (p->size == p->pos) {
+        func_00012E54(p, dir);
+        sce_paf_private_sprintf(path, D_00025464, dir, p->file);
+        r = sceIoGetstat(path, &st);
+        if (r != 0) {
+            goto restore;
+        }
+        p->size = (s32) st.st_size;
+        p->pos = 0;
+        p->unk120++;
+    } else {
+        sce_paf_private_sprintf(path, D_00025464, dir, p->file);
+    }
+    fd = sceIoOpen(path, 1, 0x124);
+    if (fd < 0) {
+        r = fd;
+        goto restore;
+    }
+    sceIoLseek(fd, p->pos, 0);
+    p->len = __builtin_allegrex_min(p->size - p->pos, p->chunk);
+    n = sceIoRead(fd, buf, p->len);
+    sceIoClose(fd);
+    if (n != p->chunk) {
+        p->len = n;
+    }
+    p->count++;
+    return p->len;
+restore:
+    if (p != NULL) {
+        sce_paf_private_memcpy(p, &save, sizeof(save));
+    }
+    return r;
+}
+#endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility_012368", func_00013018);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" s32 func_00013018(SuRdr *p, void *buf, s32 unused2, s32 unused3) {
+    SuRdr save;
+    char dir[0xE0];
+    char path[0x100];
+    s32 fd;
+    s32 n;
+    s32 r;
+    if (p == NULL) {
+        return 0x80084002;
+    }
+    sce_paf_private_memcpy(&save, p, sizeof(save));
+    if (p->unk120 == 1 && p->pos == 0) {
+        const char *base = "ms0:/PSP";
+        if (func_000189DC(base) != 1) {
+            r = sceIoMkdir(base, 0x1FF);
+            if (r != 0) {
+                goto restore;
+            }
+        }
+        base = D_00025458;
+        if (func_000189DC(base) != 1) {
+            r = sceIoMkdir(base, 0x1FF);
+            if (r != 0) {
+                goto restore;
+            }
+        }
+        if (func_00012FE8(base, "_COPY_", (s32) p->name2, 0x20) != 0) {
+            r = 0x80082106;
+            goto restore;
+        }
+        sce_paf_private_sprintf(dir, D_00025464, D_00025458, p->name2);
+        sce_paf_private_sprintf(path, D_00025464, dir, p->file);
+        r = sceIoMkdir(dir, 0x1FF);
+        if (r != 0) {
+            goto restore;
+        }
+    } else {
+        sce_paf_private_sprintf(dir, D_00025464, D_00025458, p->name2);
+        sce_paf_private_sprintf(path, D_00025464, dir, p->file);
+    }
+    r = func_000189DC(path);
+    if (r != 1) {
+        fd = sceIoOpen(path, 0x202, 0x1FF);
+        if (fd < 0) {
+            r = fd;
+            goto restore;
+        }
+    } else {
+        fd = sceIoOpen(path, 0x102, 0x1FF);
+        if (fd < 0) {
+            r = fd;
+            goto restore;
+        }
+        r = sceIoLseek(fd, 0, 2);
+        if (r < 0) {
+            sceIoClose(fd);
+            goto restore;
+        }
+    }
+    n = sceIoWrite(fd, buf, p->len);
+    sceIoClose(fd);
+    if (n != p->len) {
+        p->len = n;
+    }
+    p->pos += p->len;
+    p->count++;
+    return n;
+restore:
+    if (p != NULL) {
+        sce_paf_private_memcpy(p, &save, sizeof(save));
+    }
+    return r;
+}
 
 s32 func_000127D8(SuRdr *arg0) {
     char src[0xE0];
@@ -656,6 +775,12 @@ fail:
 }
 
 extern "C" s32 sceRtcGetCurrentClockLocalTime(ScePspDateTime *t);
+
+
+
+
+
+
 
 /* rename a save data directory and stamp the new one with the current time */
 extern "C" s32 func_00014064(const char *oldName, const char *newName) {

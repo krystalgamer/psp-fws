@@ -77,7 +77,7 @@ extern "C" void func_000039E4(s32 a, s32 b) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" void func_00003A80(s32 a, paf::PhEvent *ev) {
     SuPageCtx *d;
     s32 m;
@@ -94,10 +94,6 @@ extern "C" void func_00003A80(s32 a, paf::PhEvent *ev) {
         break;
     }
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_002D74", func_00003A80);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

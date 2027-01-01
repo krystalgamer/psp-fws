@@ -135,6 +135,7 @@ s32 func_0001DC68(PhotoObj *arg0) {
 }
 
 extern "C" s32 func_0001E028(const char *);
+
 extern "C" s32 func_0001DCB8(PhNamedHolder *o) {
     s32 e;
 
@@ -175,9 +176,26 @@ extern "C" VStrN func_0001DD68(PhNamed *o) {
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001DE20);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001E028);
+extern "C" void *sce_paf_private_memset(void *dst, int c, u32 n);
+extern "C" s32 sceIoChstat(const char *path, PhIoStat *stat, s32 bits);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001E078);
+extern "C" s32 func_0001E028(const char *path) {
+    PhIoStat st;
+
+    sce_paf_private_memset(&st, 0, sizeof(st));
+    st.st_mode = 0777;
+    sceIoChstat(path, &st, 1);
+    return sceIoRemove(path);
+}
+
+extern "C" s32 func_0001E078(const char *path) {
+    PhIoStat st;
+
+    sce_paf_private_memset(&st, 0, sizeof(st));
+    st.st_mode = 0777;
+    sceIoChstat(path, &st, 1);
+    return sceIoRmdir(path);
+}
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01B53C", D_00024E98);
 
@@ -293,9 +311,7 @@ Str_0000389C PhBaseName(Class_00024FE0 *o);
 Class_00023FE0_v100::Class_00023FE0_v100(Class_00024FE0 *c, s32 x)
     : Class_00024FE0(PhBaseName(c), x), child(c) {
 }
-#endif
 
-#if FW_VERSION < 150
 Class_00023FE0_v100::~Class_00023FE0_v100() {
     if (this->child != NULL) {
         delete this->child;
@@ -312,13 +328,12 @@ VStrC func_0001BA0C(PhStrObj *o) {
 #endif
 
 #if FW_VERSION == 103
-
 INCLUDE_RODATA("nonmatchings/photo_plugin_01B53C", D_00024E98);
-
 #endif
 
 #if FW_VERSION < 150
 // symbol: func_0001BA7C
+
 /* the image object of a file entry, created on first use by the file's extension */
 Class_00024FE0 *Class_00023FE0_v100::GetEntry() {
     Class_00023FE0_v100 *self = this;
@@ -456,9 +471,7 @@ Str_0000389C Item1BD2C::GetTag(s32 tag) {
     }
     return Str_0000389C(D_00024E98);
 }
-#endif
 
-#if FW_VERSION < 150
 s32 func_0001C054(PhotoVer103M4 *arg0) {
     void *sp0;
     s32 temp_s0;
@@ -472,10 +485,11 @@ s32 func_0001C054(PhotoVer103M4 *arg0) {
 }
 #endif
 
-#if FW_VERSION < 150
 #if FW_VERSION == 103
 extern "C" s32 func_0001DF9C(const char *);
 #endif
+
+#if FW_VERSION < 150
 s32 func_0001C0A4(PhNamedHolder *o) {
     s32 e;
 
@@ -582,7 +596,17 @@ s32 func_0001C3E0(PhotoVt **arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001DF9C);
+extern "C" void *sce_paf_private_memset(void *dst, int c, u32 n);
+extern "C" s32 sceIoChstat(const char *path, PhIoStat *stat, s32 bits);
+
+extern "C" s32 func_0001DF9C(const char *path) {
+    PhIoStat st;
+
+    sce_paf_private_memset(&st, 0, sizeof(st));
+    st.st_mode = 0777;
+    sceIoChstat(path, &st, 1);
+    return sceIoRemove(path);
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", sceIoRmdir);
 

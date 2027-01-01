@@ -320,7 +320,7 @@ s32 SuPageCtx::SetupList() {
     s32 lim;
     SdSaveParam *p = this->unk54;
 
-    n = func_00009A68((struct Obj_9A68 *)this->table, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])p->unk60);
+    n = func_00009A68((struct Obj_9A68 *)this->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60);
     if (n == 0) {
         return 0x80102101;
     }
@@ -421,7 +421,7 @@ s32 SuPageCtx::PopulateList() {
     SdSaveParam *p = this->unk54;
     SuDialogFlag *x;
 
-    n = func_00009784((struct Obj_9784 *)this->table, (const char *)((u8 *) p + 0x3C), (const char (*)[0x14])p->unk60);
+    n = func_00009784((struct Obj_9784 *)this->table, (const char *) p->titleId, (const char (*)[0x14])p->unk60);
     x = this->unk24;
     if (x->unk29 != 0 && x->unk20 == 1) {
         n = func_00008E80((SuStateObj *)x);
