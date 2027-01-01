@@ -5,6 +5,17 @@
 #include "music_plugin_decls.h"
 #include "music_plugin_playlist.h"
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* a URL and the file name taken from it */
+struct UrlName3C3BC {
+    void *vt;
+    u16 *url;
+    u16 *name;
+    s32 urlSize;                /* in characters */
+    s32 nameSize;
+};
+#endif
+
 #if FW_VERSION < 201
 struct DateTime3B588 {
     u16 year;
@@ -2083,7 +2094,7 @@ extern "C" s32 func_0003DB2C(PathItem_3DB2C *item) {
 struct S_3DDC0;
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 extern "C" void func_00033734(void *, void *, const void *, const void *);
 
@@ -2155,76 +2166,6 @@ struct Path_3DDC0 {
 };
 #endif
 
-#if FW_VERSION == 150
-extern "C" void func_00033734(void *, void *, const void *, const void *);
-
-typedef Iter3D2C8 (*Erase3D2C8Fn)(void *, Iter3D2C8, Iter3D2C8);
-
-struct Obj3DA10;
-
-
-struct Item3DBC0 {
-    void **vt;
-    s32 type4;
-    s32 f8;
-    void *fC;
-    const char *path10;
-    char path14[1];
-    const char *GetPath() const { return path10 != 0 ? path10 : path14; }
-    void Release() { ((void (*)(Item3DBC0 *)) vt[1])(this); }
-    s32 V10() { return ((s32 (*)(Item3DBC0 *)) vt[4])(this); }
-};
-
-struct Iter3DBC0 {
-    Item3DBC0 **p;
-    s32 pad[3];
-    Iter3DBC0() {}
-    Iter3DBC0(Item3DBC0 **q) : p(q) {}
-    Iter3DBC0(const Iter3DBC0 &o) : p(o.p) {}
-    bool operator!=(const Iter3DBC0 &o) const { return p != o.p; }
-    Iter3DBC0 &operator+=(s32 n) { p += n; return *this; }
-    Iter3DBC0 operator+(s32 n) const { Iter3DBC0 t(*this); return t += n; }
-    Iter3DBC0 operator++(int) { Iter3DBC0 t(*this); p++; return t; }
-    Item3DBC0 *operator*() const { return *p; }
-};
-
-struct Vec3DBC0 {
-    void *data;
-    s32 count;
-    Iter3DBC0 begin() { return Iter3DBC0((Item3DBC0 **) data); }
-    Iter3DBC0 end() { return Iter3DBC0((Item3DBC0 **) data + count); }
-    Iter3DBC0 Erase(Iter3DBC0 a, Iter3DBC0 b) {
-        Iter3DBC0 res;
-        func_00033734(&res, this, &a, &b);
-        return res;
-    }
-    Iter3DBC0 Erase(Iter3DBC0 pos) {
-        return Erase(pos, pos + 1);
-    }
-};
-
-struct Obj3DBC0 {
-    u8 pad0[0xC];
-    void *fC;
-    const char *path10;
-    char path14[0x58];
-    Vec3DBC0 vec;
-    const char *GetPath() const { return path10 != 0 ? path10 : path14; }
-};
-
-struct S_3DDC0 {
-    u8 pad0[0xC];
-    void *pC;
-    const char *p10;
-    char buf14[4];
-    s32 Method_3DDC0(s32 a1, s32 a2);
-};
-
-struct Path_3DDC0 {
-    Class_0005CFA0 path;
-    Path_3DDC0(const char *s) : path((s32) s) {}
-};
-#endif
 
 #if FW_VERSION == 103
 extern "C" s32 func_0003B014(void *);
@@ -2604,33 +2545,60 @@ void func_0003C3A4(s32 *arg0) {
 
 void func_0003C61C(s32 **arg0) {
     *arg0 = &D_0005F638;
-    func_0003C3BC();
+    func_0003C3BC((UrlName3C3BC *) arg0);
 }
 
 void func_0003C644(s32 **arg0) {
     *arg0 = &D_0005F638;
-    func_0003C3BC();
+    func_0003C3BC((UrlName3C3BC *) arg0);
 }
 
 void func_0003C66C(s32 **arg0) {
     *arg0 = &D_0005F638;
-    func_0003C3BC();
+    func_0003C3BC((UrlName3C3BC *) arg0);
     operator delete((void *) ((s32) arg0));
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003C3BC);
+extern "C" s32 func_0003C3BC(UrlName3C3BC *path) {
+    if (path->url != NULL) {
+        delete[] path->url;
+        path->url = NULL;
+    }
+    if (path->name != NULL) {
+        delete[] path->name;
+        path->name = NULL;
+    }
+    path->urlSize = 0;
+    path->nameSize = 0;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041D94);
+extern "C" s32 func_0004253C(const u16 *str);
 
-extern "C" u16 *func_000420D8(u16 *, s32);
-u16 *func_00041E78(void);
+extern "C" s32 func_0004224C(UrlName3C3BC *path, const u16 *url) {
+    func_0003C3BC(path);
+    if (url == NULL) {
+        return 0;
+    }
+    s32 size = func_0004253C(url) + 1;
+    path->url = new u16[size];
+    if (path->url == NULL) {
+        return 0x8007000E;
+    }
+    path->urlSize = size;
+    sce_paf_private_memcpy(path->url, url, size * 2);
+    return 0;
+}
 
-extern "C" s32 func_00041E28(void) {
-    u16 *s = func_00041E78();
+extern "C" u16 *func_00042590(u16 *str, u16 c);
+extern "C" u16 *func_00042330(UrlName3C3BC *path);
+
+extern "C" s32 func_000422E0(UrlName3C3BC *path) {
+    u16 *s = func_00042330(path);
     u16 *p;
 
     if (__builtin_expect(s != 0, 1)) {
-        p = func_000420D8(s, '.');
+        p = func_00042590(s, '.');
         if (p != NULL) {
             p += 1;
             if (*p != 0) {
@@ -2643,18 +2611,32 @@ extern "C" s32 func_00041E28(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041E78);
+extern "C" s32 func_00042478(UrlName3C3BC *path);
+extern "C" u16 *func_0004238C(UrlName3C3BC *path, u16 *url);
+extern "C" s32 func_000424F0(void *path, u16 *dst, s32 size, const u16 *src);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041ED4);
+extern "C" u16 *func_00042330(UrlName3C3BC *path) {
+    if (func_00042478(path) == 0) {
+        return NULL;
+    }
+    u16 *name = func_0004238C(path, path->url);
+    if (name == NULL) {
+        return NULL;
+    }
+    func_000424F0(path, path->name, path->nameSize, name);
+    return path->name;
+}
 
-u16 *func_00041E78(void);
-extern "C" u16 *func_000420D8(u16 *, s32);
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0004238C);
 
-extern "C" u16 *func_00041F54(void) {
-    u16 *s = func_00041E78();
+extern "C" u16 *func_00042330(UrlName3C3BC *path);
+extern "C" u16 *func_00042590(u16 *str, u16 c);
+
+extern "C" u16 *func_0004240C(UrlName3C3BC *path) {
+    u16 *s = func_00042330(path);
     u16 *r = 0;
     if (__builtin_expect(s != 0, 1)) {
-        u16 *p = func_000420D8(s, '.');
+        u16 *p = func_00042590(s, '.');
         if (__builtin_expect(p != 0, 1)) {
             *p = 0;
         }
@@ -2664,18 +2646,74 @@ extern "C" u16 *func_00041F54(void) {
 }
 
 s32 func_0003E844(s32 arg0) {
-    return func_00041E28() != 0;
+    return func_000422E0((UrlName3C3BC *) arg0) != 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041FC0);
+extern "C" s32 func_00042478(UrlName3C3BC *path) {
+    s32 ret = 1;
+    if (path->name == NULL) {
+        s32 size = path->urlSize;
+        path->name = new u16[size];
+        ret = 0;
+        if (path->name != NULL) {
+            path->nameSize = size;
+            sce_paf_private_memset(path->name, 0, size * 2);
+            ret = 1;
+        }
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00042038);
+extern "C" u16 *func_00042560(u16 *dst, const u16 *src, s32 n);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00042084_v152);
+extern "C" s32 func_000424F0(void *name, u16 *dst, s32 size, const u16 *src) {
+    func_00042560(dst, src, size - 1);
+    dst[size - 1] = 0;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_000420A8);
+extern "C" s32 func_0004253C(const u16 *str) {
+    s32 n = 0;
+    while (*str != 0) {
+        str++;
+        n++;
+    }
+    return n;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_000420D8);
+extern "C" u16 *func_00042560(u16 *dst, const u16 *src, s32 n) {
+    u16 *p = dst;
+    while (n > 0) {
+        u16 c = *src;
+        n--;
+        src++;
+        *p = c;
+        p++;
+        if (c == 0) {
+            break;
+        }
+    }
+    return dst;
+}
+
+/* the last c in str after its first character */
+extern "C" u16 *func_00042590(u16 *str, u16 c) {
+    if (str == NULL || *str == 0) {
+        return NULL;
+    }
+    u16 *p = str;
+    do {
+        p++;
+    } while (*p != 0);
+    p--;
+    while (p != str) {
+        if (*p == c) {
+            return p;
+        }
+        p--;
+    }
+    return NULL;
+}
 #endif
 
 #if FW_VERSION == 150
@@ -2900,29 +2938,56 @@ void func_0003C3A4(s32 *arg0) {
 
 void func_0003C61C(s32 **arg0) {
     *arg0 = &D_0005F638;
-    func_0003C3BC();
+    func_0003C3BC((UrlName3C3BC *) arg0);
 }
 
 void func_0003C644(s32 **arg0) {
     *arg0 = &D_0005F638;
-    func_0003C3BC();
+    func_0003C3BC((UrlName3C3BC *) arg0);
 }
 
 void func_0003C66C(s32 **arg0) {
     *arg0 = &D_0005F638;
-    func_0003C3BC();
+    func_0003C3BC((UrlName3C3BC *) arg0);
     operator delete((void *) ((s32) arg0));
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003C3BC);
+extern "C" s32 func_0003C3BC(UrlName3C3BC *path) {
+    if (path->url != NULL) {
+        delete[] path->url;
+        path->url = NULL;
+    }
+    if (path->name != NULL) {
+        delete[] path->name;
+        path->name = NULL;
+    }
+    path->urlSize = 0;
+    path->nameSize = 0;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0004224C);
+extern "C" s32 func_0004253C(const u16 *str);
 
-extern "C" u16 *func_00042590(u16 *, s32);
-u16 *func_00042330(void);
+extern "C" s32 func_0004224C(UrlName3C3BC *path, const u16 *url) {
+    func_0003C3BC(path);
+    if (url == NULL) {
+        return 0;
+    }
+    s32 size = func_0004253C(url) + 1;
+    path->url = new u16[size];
+    if (path->url == NULL) {
+        return 0x8007000E;
+    }
+    path->urlSize = size;
+    sce_paf_private_memcpy(path->url, url, size * 2);
+    return 0;
+}
 
-extern "C" s32 func_000422E0(void) {
-    u16 *s = func_00042330();
+extern "C" u16 *func_00042590(u16 *str, u16 c);
+extern "C" u16 *func_00042330(UrlName3C3BC *path);
+
+extern "C" s32 func_000422E0(UrlName3C3BC *path) {
+    u16 *s = func_00042330(path);
     u16 *p;
 
     if (__builtin_expect(s != 0, 1)) {
@@ -2939,15 +3004,29 @@ extern "C" s32 func_000422E0(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00042330);
+extern "C" s32 func_00042478(UrlName3C3BC *path);
+extern "C" u16 *func_0004238C(UrlName3C3BC *path, u16 *url);
+extern "C" s32 func_000424F0(void *path, u16 *dst, s32 size, const u16 *src);
+
+extern "C" u16 *func_00042330(UrlName3C3BC *path) {
+    if (func_00042478(path) == 0) {
+        return NULL;
+    }
+    u16 *name = func_0004238C(path, path->url);
+    if (name == NULL) {
+        return NULL;
+    }
+    func_000424F0(path, path->name, path->nameSize, name);
+    return path->name;
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0004238C);
 
-u16 *func_00042330(void);
-extern "C" u16 *func_00042590(u16 *, s32);
+extern "C" u16 *func_00042330(UrlName3C3BC *path);
+extern "C" u16 *func_00042590(u16 *str, u16 c);
 
-extern "C" u16 *func_0004240C(void) {
-    u16 *s = func_00042330();
+extern "C" u16 *func_0004240C(UrlName3C3BC *path) {
+    u16 *s = func_00042330(path);
     u16 *r = 0;
     if (__builtin_expect(s != 0, 1)) {
         u16 *p = func_00042590(s, '.');
@@ -2960,18 +3039,74 @@ extern "C" u16 *func_0004240C(void) {
 }
 
 s32 func_0003E844(s32 arg0) {
-    return func_000422E0() != 0;
+    return func_000422E0((UrlName3C3BC *) arg0) != 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00042478);
+extern "C" s32 func_00042478(UrlName3C3BC *path) {
+    s32 ret = 1;
+    if (path->name == NULL) {
+        s32 size = path->urlSize;
+        path->name = new u16[size];
+        ret = 0;
+        if (path->name != NULL) {
+            path->nameSize = size;
+            sce_paf_private_memset(path->name, 0, size * 2);
+            ret = 1;
+        }
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_000424F0);
+extern "C" u16 *func_00042560(u16 *dst, const u16 *src, s32 n);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0004253C);
+extern "C" s32 func_000424F0(void *name, u16 *dst, s32 size, const u16 *src) {
+    func_00042560(dst, src, size - 1);
+    dst[size - 1] = 0;
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00042560);
+extern "C" s32 func_0004253C(const u16 *str) {
+    s32 n = 0;
+    while (*str != 0) {
+        str++;
+        n++;
+    }
+    return n;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00042590);
+extern "C" u16 *func_00042560(u16 *dst, const u16 *src, s32 n) {
+    u16 *p = dst;
+    while (n > 0) {
+        u16 c = *src;
+        n--;
+        src++;
+        *p = c;
+        p++;
+        if (c == 0) {
+            break;
+        }
+    }
+    return dst;
+}
+
+/* the last c in str after its first character */
+extern "C" u16 *func_00042590(u16 *str, u16 c) {
+    if (str == NULL || *str == 0) {
+        return NULL;
+    }
+    u16 *p = str;
+    do {
+        p++;
+    } while (*p != 0);
+    p--;
+    while (p != str) {
+        if (*p == c) {
+            return p;
+        }
+        p--;
+    }
+    return NULL;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

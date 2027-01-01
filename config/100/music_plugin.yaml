@@ -79,7 +79,6 @@ segments:
       - [0x1C490, c, music_plugin_0001C410]
       - [0x1C724, c, music_plugin_0001C6A4]
       - [0x1C998, c, music_plugin_0001E7E0]
-      - [0x210DC, c, music_plugin_02105C]
       - [0x21114, c, music_plugin_021094]
       - [0x2118C, c, music_plugin_02110C]
       - [0x212EC, c, music_plugin_0002126C]

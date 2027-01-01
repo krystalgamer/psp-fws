@@ -940,7 +940,7 @@ extern "C" s32 func_0002C910(Class_0005CDA0 *obj, const struct Str1519C *str, s3
     return scePaf_DB230BE1(obj, str, a2);
 }
 
-extern "C" void func_0002CCC8(Class_0005CDA0 *arg0, s32 arg1) {
+extern "C" void func_0002CF70(Class_0005CDA0 *arg0, s32 arg1) {
     arg0->unk338->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
     arg0->unk33C->SetPrivateSurfacePool((paf::SurfacePool *)arg1);
 }
@@ -1342,7 +1342,7 @@ extern "C" void func_0002D1B0(char *arg0) {
 Class_0005DE90::~Class_0005DE90() {
 }
 
-INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_00061FC0);
+INCLUDE_RODATA("nonmatchings/music_plugin_00029CE8", D_00061FC0_v152);
 #endif
 
 #if FW_VERSION == 150
