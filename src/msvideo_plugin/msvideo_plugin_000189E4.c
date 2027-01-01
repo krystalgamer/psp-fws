@@ -1909,7 +1909,17 @@ void Obj1AD68::Method_1AD68(s32 arg1) {
 void Obj1AD68::Method_1AEA4(s32 arg1) {
     init_1AD68(this, arg1);
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 152
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001AD68);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001AEA4);
+#endif
+
+#if FW_VERSION < 201
 static inline void release_rc48360(Rc48360 *r) {
     if (r) {
         if (--r->cnt <= 0) r->vt[1](r);
@@ -1925,9 +1935,10 @@ static inline void destroy_prim48360(Class_00048360 *o, s32 idx) {
 }
 
 Class_00048360::~Class_00048360() {
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    if (PRX_ZERO_W != 0) {
-        PRX_ZERO_W--;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    /* a counter imported from paf */
+    if (*(s32 *)&PRX_ZERO != 0) {
+        (*(s32 *)&PRX_ZERO)--;
     }
 #endif
     release_rc48360(this->rc4D8);
@@ -1946,7 +1957,9 @@ Class_00048360::~Class_00048360() {
     *(void **)this = &D_00064118;
     this->vptr08 = &D_00062A70;
 }
+#endif
 
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00048218);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00063FA0);
@@ -1956,30 +1969,6 @@ extern "C" s32 func_0001B7A4(MsvMovieRenderer *arg0) {
     arg0->prims[5].SetStyle(0x10, vec4(0.0f, 0.0f, 0.0f, 1.0f));
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001AD68);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001AEA4);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", _ZN16Class_00048360_3D2Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", _ZN16Class_00048360_3D1Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", _ZN16Class_00048360_3D0Ev);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", _ZN16Class_00048360_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", _ZN16Class_00048360_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", _ZN16Class_00048360_2D0Ev);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

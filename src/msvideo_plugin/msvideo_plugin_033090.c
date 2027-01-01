@@ -60,7 +60,7 @@ s32 func_0002B7E4(Class_00049058 *arg0) {
 }
 
 s32 func_0002B804(Class_00049058 *arg0, s32 arg1, s32 arg2) {
-    func_0002CFE4((s32)arg0->reader, arg1, arg2);
+    func_0002CFE4((struct Obj29B9C *) arg0->reader, arg1, arg2);
     return 0;
 }
 #endif

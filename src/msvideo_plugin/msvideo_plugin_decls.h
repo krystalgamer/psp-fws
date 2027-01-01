@@ -621,6 +621,32 @@ struct MsvReadTrack {
 #endif
 };
 
+/* the same for the audio track */
+struct MsvReadAudio {
+#if FW_VERSION >= 103
+    void *table;
+    u32 timescale;
+    u32 unk08_103;
+    u32 last;
+#else
+    u32 timescale;
+    void *table;
+    u32 last;
+#endif
+    MsvReadTrack::Pos cur;
+    MsvReadTrack::Pos next;
+    s32 playing;
+    u32 pad28[2];
+};
+/* the read position of an open movie (start of the reader object) */
+struct MsvReadState {
+    MsvReadMode mode;
+    MsvReadTrack video;
+    MsvReadAudio audio;
+    u8 pad90[0x104];
+    s32 fd;                     /* 0x194, 0x1A8 from 1.03 on */
+};
+
 /* one video sample to read: its place in the file and how to show it */
 struct MsvVideoSample {
     s32 sample;
@@ -8941,7 +8967,11 @@ s32 func_0002C1E8(struct Obj29B9C *, u32);
 #elif FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0002CD60(struct Obj29B9C *, u32);
 #endif
+#if FW_VERSION >= 103 && FW_VERSION < 201 && defined(__cplusplus)
+s32 func_0002CFE4(struct Obj29B9C *, s32 mode, s32 speed);
+#else
 s32 func_0002CFE4(s32, s32, s32);
+#endif
 M2C_UNK func_0002D1D0(s32);
 struct Outer2D26C;
 s32 func_0002D26C(struct Outer2D26C *);
@@ -8953,6 +8983,9 @@ void func_0002D6C8(s32 arg0);
 void func_0002D6E4(s32 arg0);
 void func_0002D700(s32 arg0);
 s32 func_0002D71C(void);
+#if FW_VERSION == 103
+s32 func_0002D8B8(s32, s32, s32, s32, s32, u32 *, u32 *);
+#endif
 s16 func_0002D940(MsvSampleHdr *arg0);
 #if FW_VERSION < 201
 s32 func_0002D964(s32 a0, s32 *a1, s32 *a2);
@@ -9007,6 +9040,9 @@ void func_0002E17C(s32 arg0);
 s32 func_0002E310(struct Unk_func_00039644_0 *arg0, s32 *arg1);
 M2C_UNK func_0002E3EC(s32);
 s32 func_0002E414(struct Unk_func_0003969C_0 *arg0, s32 *arg1);
+#if FW_VERSION == 152
+s32 func_0002E430(s32, s32, s32, s32, s32, u32 *, u32 *);
+#endif
 s32 func_0002E4CC(struct Unk_func_000396F4_0 *arg0, s32 *arg1);
 #if FW_VERSION < 201
 s32 func_0002E4EC(u8 *a0, s32 a1);
