@@ -5262,7 +5262,53 @@ out:
     setK1(oldK1);
     return ret;
 }
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceRegGetKeys(SceRegIndexEntry *cat, char *buf, s32 num) {
+    s32 res;
+    s32 ret;
+    s32 i;
+    s32 size;
+    SceRegCatData *d;
+    SceRegKeyEntry *e;
+    u32 oldK1 = shiftK1();
+
+    res = sceKernelWaitSema(g_semaId, 1, NULL);
+    if (res != 0) {
+        ret = 0x80082733;
+        goto out;
+    }
+    size = num * 0x1B;
+    ret = (k1IsUserMode() && IS_USER_ADDR((u32)buf | size | ((u32)buf + size)) == 0) != 0;
+    if (ret != 0) {
+        ret = 0x8008273B;
+        goto out;
+    }
+    if (regIsCategoryOpen(cat) == NULL) {
+        ret = 0x8008272E;
+        goto out;
+    }
+    d = (SceRegCatData *)cat->opened->buf;
+    for (i = 0; i < num; i++) {
+        e = (SceRegKeyEntry *)d + i + 1;
+
+        memset(buf + i * 0x1B, 0, 0x1B);
+        memcpy(buf + i * 0x1B, e->name, 26);
+    }
+    ret = 0;
+out:
+    if (res == 0) {
+        res = sceKernelSignalSema(g_semaId, 1);
+        if (res != 0)
+            ret = 0x80082734;
+    }
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/registry", sceRegGetKeys);
 #endif
 
@@ -5513,10 +5559,23 @@ INCLUDE_ASM("nonmatchings/registry", func_000059A0);
 INCLUDE_ASM("nonmatchings/registry", func_00005284);
 #endif
 
-#if FW_VERSION < 103
+#if FW_VERSION <= 152
+/* everything up to the end of the bitmap */
 typedef struct __attribute__((packed)) {
+#if FW_VERSION >= 103
+    u8 b[0x1A];
+#else
     u8 b[0x16];
+#endif
 } SceRegCatHdr16;
+#endif
+
+#if FW_VERSION < 152
+#if FW_VERSION < 150
+#define CAT_BUF_SIZE(d) 0x800
+#else
+#define CAT_BUF_SIZE(d) ((d)->numBlocks << 9)
+#endif
 
 s32 func_00005340(SceRegCatData *d, SceRegKeyEntry *skip) {
     SceRegCatData *tmp;
@@ -5525,12 +5584,12 @@ s32 func_00005340(SceRegCatData *d, SceRegKeyEntry *skip) {
     s32 ret;
     s32 i;
 
-    tmp = regAlloc(0x800);
+    tmp = regAlloc(CAT_BUF_SIZE(d));
     if (tmp == NULL) {
         ret = 0x80082712;
         goto end;
     }
-    memset(tmp, 0, 0x800);
+    memset(tmp, 0, CAT_BUF_SIZE(d));
     *(SceRegCatHdr16 *)tmp = *(SceRegCatHdr16 *)d;
     tmp->unk6 = d->lastEntry - 1;
     tmp->numEntries = 1;
@@ -5593,8 +5652,6 @@ end:
     }
     return ret;
 }
-#elif FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/registry", func_00005340);
 #endif
 
 #if FW_VERSION >= 282
@@ -5618,7 +5675,7 @@ err:
     return 0x8008271C;
 }
 
-#if FW_VERSION < 103
+#if FW_VERSION <= 152
 s32 func_000058D8(SceRegIndexEntry *cat, SceRegCatData *d) {
     SceRegCatData *tmp;
     SceRegKeyEntry *src;
@@ -5663,8 +5720,8 @@ s32 func_000058D8(SceRegIndexEntry *cat, SceRegCatData *d) {
         case 3:
         case 4:
         {
-            u32 len = ((u8 *)src)[0x1E] << 5;
-            u8 *oldBuf = (u8 *)d + (((u8 *)src)[0x1F] << 5);
+            u8 *oldBuf = (u8 *)d + ((src->value >> 24) * 32);
+            u32 len = ((src->value >> 16) & 0xFF) << 5;
             s32 pos;
             s32 blocks;
             void *newBuf;
@@ -5674,7 +5731,7 @@ s32 func_000058D8(SceRegIndexEntry *cat, SceRegCatData *d) {
                 ret = 0x80082721;
                 goto end;
             }
-            dst->value = ((s8)pos << 24) | ((s8)blocks << 16) | ((((u8 *)src)[0x1D] << 8) | ((u8 *)src)[0x1C]);
+            dst->value = ((s8)pos << 24) | ((s8)blocks << 16) | (src->value & 0xFFFF);
             func_00005F74(dst, newBuf, src->name, oldBuf, len);
             tmp->bitmap[tmp->numEntries >> 3] |= (1 << (7 - (tmp->numEntries & 7)));
             tmp->unk6 -= (u16)blocks + 1;
@@ -5693,7 +5750,7 @@ end:
     }
     return ret;
 }
-#elif FW_VERSION >= 103 && FW_VERSION < 282
+#elif FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/registry", func_000058D8);
 #endif
 
