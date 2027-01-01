@@ -14,9 +14,9 @@
 
 template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::operator=(Rc_0000F510 *p);
 
-/* the module's instance of the paf smart pointer for Mp_00009514 (explicit specializations, defined below) */
-template <> void paf::MiconRCPtr<Mp_00009514>::AddRef();
-template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p);
+/* the module's instance of the paf smart pointer for paf::MusicResource (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<paf::MusicResource>::AddRef();
+template <> paf::MiconRCPtr<paf::MusicResource>::MiconRCPtr(paf::MusicResource *p);
 
 #if FW_VERSION < 201
 namespace paf {
@@ -30,15 +30,15 @@ static inline Str_0000F020 &str_assign(Str_0000F020 &dst, const Str_0000F020 &sr
 #endif
 
 #if FW_VERSION < 201
-template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator=(Mp_00009514 *p);
+template <> paf::MiconRCPtr<paf::MusicResource> &paf::MiconRCPtr<paf::MusicResource>::operator=(paf::MusicResource *p);
 #endif
 
-/* the module's instance of the paf smart pointer for Mp_000094E4 (explicit specializations, defined below) */
-template <> void paf::MiconRCPtr<Mp_000094E4>::AddRef();
-template <> paf::MiconRCPtr<Mp_000094E4>::MiconRCPtr(Mp_000094E4 *p);
+/* the module's instance of the paf smart pointer for paf::MovieResource (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<paf::MovieResource>::AddRef();
+template <> paf::MiconRCPtr<paf::MovieResource>::MiconRCPtr(paf::MovieResource *p);
 
 #if FW_VERSION < 201
-template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator=(Mp_000094E4 *p);
+template <> paf::MiconRCPtr<paf::MovieResource> &paf::MiconRCPtr<paf::MovieResource>::operator=(paf::MovieResource *p);
 #endif
 
 /* the module's instance of the paf smart pointer for Rc_0000F510 (explicit specializations, defined below) */
@@ -49,10 +49,6 @@ template <> paf::SurfaceRCPtr<Rc_0000F510>::SurfaceRCPtr(Rc_0000F510 *p);
 /* the module's instance of the paf smart pointer for paf::Surface (textures; explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_00013388);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -68,12 +64,12 @@ VList::VList(const VAlloc &) : count(0) {
 #if FW_VERSION == 100
 void func_0000EFE0(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
-    ((paf::MiconRCPtr<Mp_000094E4> *) arg0)->AddRef();
+    ((paf::MiconRCPtr<paf::MovieResource> *) arg0)->AddRef();
 }
 
 void func_0000F000(s32 *arg0, s32 arg1) {
     *arg0 = arg1;
-    ((paf::MiconRCPtr<Mp_00009514> *) arg0)->AddRef();
+    ((paf::MiconRCPtr<paf::MusicResource> *) arg0)->AddRef();
 }
 
 Str_0000F020::~Str_0000F020() {
@@ -192,7 +188,7 @@ void func_0000F360(s32 *arg0, s32 arg1) {
     func_0001D9BC();
 }
 
-template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p) : ptr(p) {
+template <> paf::MiconRCPtr<paf::MusicResource>::MiconRCPtr(paf::MusicResource *p) : ptr(p) {
     AddRef();
 }
 #endif
@@ -269,7 +265,7 @@ VWStr &VWStr::operator=(const VWStr &o) {
 #endif
 
 #if FW_VERSION < 201
-template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator=(Mp_000094E4 *p) {
+template <> paf::MiconRCPtr<paf::MovieResource> &paf::MiconRCPtr<paf::MovieResource>::operator=(paf::MovieResource *p) {
     if (this->ptr != p) {
         if (this->ptr != 0) {
             this->ptr->Release();
@@ -281,7 +277,7 @@ template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator
 }
 
 // symbol: func_0001D8C8
-template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator=(Mp_00009514 *p) {
+template <> paf::MiconRCPtr<paf::MusicResource> &paf::MiconRCPtr<paf::MusicResource>::operator=(paf::MusicResource *p) {
     if (this->ptr != p) {
         if (this->ptr != 0) {
             this->ptr->Release();
@@ -396,13 +392,13 @@ void func_00011194(void **arg0) {
 #endif
 
 #if FW_VERSION < 201
-template <> void paf::MiconRCPtr<Mp_000094E4>::AddRef() {
+template <> void paf::MiconRCPtr<paf::MovieResource>::AddRef() {
     if (this->ptr != 0) {
         this->ptr->AddRef();
     }
 }
 
-template <> void paf::MiconRCPtr<Mp_00009514>::AddRef() {
+template <> void paf::MiconRCPtr<paf::MusicResource>::AddRef() {
     if (this->ptr != 0) {
         this->ptr->AddRef();
     }
