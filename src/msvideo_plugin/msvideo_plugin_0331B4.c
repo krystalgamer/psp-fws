@@ -244,8 +244,8 @@ s32 func_0002BEE0(VideoStateObj *arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_00028E0C(VideoStateObj *arg0) {
-    func_0002D9F4((void *)arg0->unk98);
+s32 func_00028E0C(VideoStateObj *arg0) {
+    return func_0002D9F4((void *)arg0->unk98);
 }
 #endif
 

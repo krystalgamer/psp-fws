@@ -3479,15 +3479,7 @@ s32 func_00010980(void **arg0, s32 arg1) {
     (*(VideoPlayerVt **)arg0)->unlock((void *)arg0);
     return temp_s1;
 }
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00011DBC);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00012270);
-#endif
-
-#if FW_VERSION < 201
 struct VObj76C_10E3C {
     virtual void v0();
     virtual void v4();
@@ -3505,7 +3497,7 @@ struct VObj7AC_10E3C {
     virtual s32 v08();
 };
 struct Sub40_10E3C {
-    u8 pad0[0x60];
+    u8 pad0[0x60 + LAYOUT_103_P4];
     volatile s32 state;
     u8 pad64[0x84];
     s32 fE8;
@@ -3522,6 +3514,16 @@ struct SavedPlay_10E3C {
     bool valid; /* 0x30 */
 };
 struct PlayObj10E3C {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u8 pad0[0x44];
+    Sub40_10E3C sub40;
+    u8 pad134[0x180 - 0x44 - sizeof(Sub40_10E3C)];
+    u8 sub178[0x8C];        /* 0x180 */
+    u8 sub200[0x594];       /* 0x20C */
+    VObj76C_10E3C *v76c;
+    u8 pad7A4[0x40];
+    VObj7AC_10E3C *v7ac;    /* 0x7E4 */
+#else
     u8 pad0[0x40];
     Sub40_10E3C sub40;
     u8 pad12C[0x178 - 0x40 - sizeof(Sub40_10E3C)];
@@ -3530,10 +3532,17 @@ struct PlayObj10E3C {
     VObj76C_10E3C *v76c;
     u8 pad770[0x3C];
     VObj7AC_10E3C *v7ac;
+#endif
     u8 pad7B0[0x8];
     volatile s32 f7B8;
     u8 pad7BC[0x28];
     SavedPlay_10E3C saved;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u8 pad850[0xA20 - 0x81C - sizeof(SavedPlay_10E3C)];
+    Class_000493E0 ev;      /* 0xA20, set while a command is being carried out */
+    u8 bA28;
+    s32 wA2C;
+#endif
     s32 StartPlayAt(s32 title, s32 pos, s32 startMode, s32 playMode, S40 param);
     s32 StartPlay(s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param);
 };
@@ -3546,6 +3555,268 @@ extern "C" void func_00027090(void *, s32);
 extern "C" void func_000228E0(void *, s32);
 
 /* starts playback of a title at a position; startMode 3 resumes at the saved position */
+#endif
+
+#if FW_VERSION == 103
+extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
+extern "C" s32 func_00041F88_h(void *, s32);
+
+s32 PlayObj10E3C::StartPlayAt(s32 title, s32 pos, s32 startMode, s32 playMode, S40 param) {
+    PlayObj10E3C *self = this;
+#if FW_VERSION >= 150
+    if ((u32)(func_00028D54(self->v76c) - 6) < 2) {
+        sce_paf_private_printf((M2C_UNK *)"[CMD:play] Error demux state unavailable\n");
+        return 5;
+    }
+#endif
+    self->bA28 = 1;
+    self->wA2C = 0;
+    if (title == 0) {
+        return 1;
+    }
+    if (func_0002024C(&self->ev, 1, 0x11, 0) == 0) {
+        return 8;
+    }
+    switch (startMode) {
+    case 0:
+        break;
+    /* case 3 stands before 1 and 2: reproduces the original source */
+    case 3:
+        if (self->saved.valid) {
+            param = self->saved.param;
+            title = self->saved.title;
+            pos = self->saved.param.w[9];
+            playMode = self->saved.state == PLAY_STATE_10E3C_PLAY;
+        }
+        self->saved.valid = false;
+        break;
+    case 1:
+        func_00012994((s32) self);
+        break;
+    case 2:
+        self->saved.valid = false;
+        break;
+    }
+    Sub40_10E3C *sub40 = &self->sub40;
+    s32 curState = sub40->GetState();
+    if (title == 0 || self->v7ac->v08() < title) {
+        func_00041F88_h(&self->ev, 1);
+        return 1;
+    }
+    s32 curTitle;
+    if (curState == 3) {
+        curTitle = 1;
+    } else {
+        func_00020064((s32) sub40, (s32) &curTitle);
+    }
+    if (title == -1) {
+        title = curTitle;
+    }
+    if (pos == -1) {
+        if (title != curTitle || curState == 3) {
+            pos = 0;
+        } else {
+            func_0001FFF4((struct O1FFF4 *) sub40, &pos);
+        }
+    }
+    if (title != curTitle || curState == 3) {
+        if (param.w[4] == -1) {
+            param.w[4] = 1;
+        }
+        if (param.w[8] == -1) {
+            param.w[8] = 1;
+        }
+    }
+    s32 nextState;
+    s32 p48, p4C;
+    switch (playMode) {
+    case 0:
+        self->f7B8 = 2;
+        p4C = 1;
+        p48 = 0;
+        nextState = 0;
+        break;
+    case 1:
+        p4C = 1;
+        self->f7B8 = 0;
+        p48 = 0;
+        nextState = 2;
+        break;
+    case 2:
+        nextState = (curState == 2) ? 2 : 0;
+        self->v76c->v20(&p48, &p4C);
+        break;
+    default:
+        nextState = sub40->GetState();
+        break;
+    }
+    if (curState == 3) {
+        func_000227AC(self->sub178);
+        func_00021B08(self->sub200);
+    } else {
+        self->v76c->v10();
+        func_0002715C((s32) sub40, 0);
+    }
+    func_00027090(sub40, nextState);
+    self->v76c->v1C(p48, p4C);
+    param.w[0] = (u8) param.w[0];
+    param.w[1] = (u8) param.w[1];
+    param.w[2] = (u8) param.w[2];
+    param.w[3] = (u8) param.w[3];
+    param.w[6] = (u8) param.w[6];
+    param.w[7] = (u8) param.w[7];
+    if (title != curTitle || curState == 3) {
+        if ((param.w[0] << 8) + param.w[1] == 0xFFFF) {
+            param.w[1] = 0xFE;
+        }
+        if ((param.w[2] << 8) + param.w[3] == 0xFFFF) {
+            param.w[3] = 0xFE;
+        }
+        if ((param.w[6] << 8) + param.w[7] == 0xFFFF) {
+            param.w[7] = 0xFE;
+        }
+    }
+    if (param.w[8] != -1) {
+        func_000228E0(self->sub178, param.w[8] != 0);
+    }
+    if (self->v76c->v8(title, pos, param.w[0], param.w[1], param.w[2], param.w[3], param.w[6], param.w[7]) == 0) {
+        switch (param.w[4]) {
+        case -1:
+            break;
+        case 0:
+            func_00021D98((MsvWorkerA *) self->sub200);
+            break;
+        case 1:
+            func_00021DA8((volatile s32 *) self->sub200);
+            break;
+        }
+    } else {
+        func_00041F88_h(&self->ev, 1);
+    }
+    return 0;
+}
+
+extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
+extern "C" s32 func_00041F88_h(void *, s32);
+
+s32 PlayObj10E3C::StartPlay(s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param) {
+    PlayObj10E3C *self = this;
+    self->bA28 = 1;
+    self->wA2C = 0;
+    if (title == 0) {
+        return 1;
+    }
+    if (func_0002024C(&self->ev, 1, 0x11, 0) == 0) {
+        return 8;
+    }
+    switch (startMode) {
+    case 0:
+        break;
+    case 1:
+        func_00012994((s32) self);
+        break;
+    case 2:
+        self->saved.valid = false;
+        break;
+    }
+    Sub40_10E3C *sub40 = &self->sub40;
+    s32 curState = sub40->GetState();
+    if (title == 0 || self->v7ac->v08() < title) {
+        func_00041F88_h(&self->ev, 1);
+        return 1;
+    }
+    s32 curTitle;
+    if (curState == 3) {
+        curTitle = 1;
+    } else {
+        func_00020064((s32) sub40, (s32) &curTitle);
+    }
+    if (title == -1) {
+        title = curTitle;
+    }
+    if (chapter == -1) {
+        if (title != curTitle || curState == 3) {
+            chapter = 1;
+        } else {
+            func_0002011C((MsvAvFilter *) sub40, &chapter);
+        }
+    }
+    if (title != curTitle || curState == 3) {
+        if (param.w[4] == -1) {
+            param.w[4] = 1;
+        }
+        if (param.w[8] == -1) {
+            param.w[8] = 1;
+        }
+    }
+    s32 nextState;
+    s32 p48, p4C;
+    switch (playMode) {
+    case 0:
+        self->f7B8 = 2;
+        p4C = 1;
+        p48 = 0;
+        nextState = 0;
+        break;
+    case 1:
+        p4C = 1;
+        self->f7B8 = 0;
+        p48 = 0;
+        nextState = 2;
+        break;
+    case 2:
+        nextState = (curState == 2) ? 2 : 0;
+        self->v76c->v20(&p48, &p4C);
+        break;
+    default:
+        nextState = sub40->GetState();
+        break;
+    }
+    if (curState == 3) {
+        func_000227AC(self->sub178);
+        func_00021B08(self->sub200);
+    } else {
+        func_0002715C((s32) sub40, 0);
+    }
+    func_00027090(sub40, nextState);
+    self->v76c->v1C(p48, p4C);
+    param.w[0] = (u8) param.w[0];
+    param.w[1] = (u8) param.w[1];
+    param.w[2] = (u8) param.w[2];
+    param.w[3] = (u8) param.w[3];
+    param.w[6] = (u8) param.w[6];
+    param.w[7] = (u8) param.w[7];
+    if (title != curTitle || curState == 3) {
+        if ((param.w[0] << 8) + param.w[1] == 0xFFFF) {
+            param.w[1] = 0xFE;
+        }
+        if ((param.w[2] << 8) + param.w[3] == 0xFFFF) {
+            param.w[3] = 0xFE;
+        }
+        if ((param.w[6] << 8) + param.w[7] == 0xFFFF) {
+            param.w[7] = 0xFE;
+        }
+    }
+    if (param.w[8] != -1) {
+        func_000228E0(self->sub178, param.w[8] != 0);
+    }
+    s32 r = self->v76c->v0C(title, chapter, param.w[0], param.w[1], param.w[2], param.w[3], param.w[6], param.w[7], sub40->GetFE8() == 2);
+    if (r == 0) {
+        switch (param.w[4]) {
+        case -1:
+            break;
+        case 0:
+            func_00021D98((MsvWorkerA *) self->sub200);
+            break;
+        case 1:
+            func_00021DA8((volatile s32 *) self->sub200);
+            break;
+        }
+    } else {
+        func_00041F88_h(&self->ev, 1);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -4121,6 +4392,7 @@ extern "C" s32 func_00012A40(Obj134E8 *o, s32 a1) {
 extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
 extern "C" s32 func_0001452C(Obj134E8 *, s32);
 extern "C" s32 func_00021A9C(s32);
+
 extern "C" s32 func_000133C8(Obj134E8 *o, s32 a1) {
     s32 r;
     if (func_0001452C(o, 0) == 0) {
@@ -4409,11 +4681,535 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0000C8E0", D_00062F94);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0000C8E0", D_00062FA8);
 #endif
 
+#if FW_VERSION == 150
+extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
+extern "C" s32 func_000202E0(void *, s32);
+
+s32 PlayObj10E3C::StartPlayAt(s32 title, s32 pos, s32 startMode, s32 playMode, S40 param) {
+    PlayObj10E3C *self = this;
+#if FW_VERSION >= 150
+    if ((u32)(func_00028D54(self->v76c) - 6) < 2) {
+        sce_paf_private_printf((M2C_UNK *)"[CMD:play] Error demux state unavailable\n");
+        return 5;
+    }
+#endif
+    self->bA28 = 1;
+    self->wA2C = 0;
+    if (title == 0) {
+        return 1;
+    }
+    if (func_0002024C(&self->ev, 1, 0x11, 0) == 0) {
+        return 8;
+    }
+    switch (startMode) {
+    case 0:
+        break;
+    /* case 3 stands before 1 and 2: reproduces the original source */
+    case 3:
+        if (self->saved.valid) {
+            param = self->saved.param;
+            title = self->saved.title;
+            pos = self->saved.param.w[9];
+            playMode = self->saved.state == PLAY_STATE_10E3C_PLAY;
+        }
+        self->saved.valid = false;
+        break;
+    case 1:
+        func_00012994((s32) self);
+        break;
+    case 2:
+        self->saved.valid = false;
+        break;
+    }
+    Sub40_10E3C *sub40 = &self->sub40;
+    s32 curState = sub40->GetState();
+    if (title == 0 || self->v7ac->v08() < title) {
+        func_000202E0(&self->ev, 1);
+        return 1;
+    }
+    s32 curTitle;
+    if (curState == 3) {
+        curTitle = 1;
+    } else {
+        func_00020064((s32) sub40, (s32) &curTitle);
+    }
+    if (title == -1) {
+        title = curTitle;
+    }
+    if (pos == -1) {
+        if (title != curTitle || curState == 3) {
+            pos = 0;
+        } else {
+            func_0001FFF4((struct O1FFF4 *) sub40, &pos);
+        }
+    }
+    if (title != curTitle || curState == 3) {
+        if (param.w[4] == -1) {
+            param.w[4] = 1;
+        }
+        if (param.w[8] == -1) {
+            param.w[8] = 1;
+        }
+    }
+    s32 nextState;
+    s32 p48, p4C;
+    switch (playMode) {
+    case 0:
+        self->f7B8 = 2;
+        p4C = 1;
+        p48 = 0;
+        nextState = 0;
+        break;
+    case 1:
+        p4C = 1;
+        self->f7B8 = 0;
+        p48 = 0;
+        nextState = 2;
+        break;
+    case 2:
+        nextState = (curState == 2) ? 2 : 0;
+        self->v76c->v20(&p48, &p4C);
+        break;
+    default:
+        nextState = sub40->GetState();
+        break;
+    }
+    if (curState == 3) {
+        func_000227AC(self->sub178);
+        func_00021B08(self->sub200);
+    } else {
+        self->v76c->v10();
+        func_0002715C((s32) sub40, 0);
+    }
+    func_00027090(sub40, nextState);
+    self->v76c->v1C(p48, p4C);
+    param.w[0] = (u8) param.w[0];
+    param.w[1] = (u8) param.w[1];
+    param.w[2] = (u8) param.w[2];
+    param.w[3] = (u8) param.w[3];
+    param.w[6] = (u8) param.w[6];
+    param.w[7] = (u8) param.w[7];
+    if (title != curTitle || curState == 3) {
+        if ((param.w[0] << 8) + param.w[1] == 0xFFFF) {
+            param.w[1] = 0xFE;
+        }
+        if ((param.w[2] << 8) + param.w[3] == 0xFFFF) {
+            param.w[3] = 0xFE;
+        }
+        if ((param.w[6] << 8) + param.w[7] == 0xFFFF) {
+            param.w[7] = 0xFE;
+        }
+    }
+    if (param.w[8] != -1) {
+        func_000228E0(self->sub178, param.w[8] != 0);
+    }
+    if (self->v76c->v8(title, pos, param.w[0], param.w[1], param.w[2], param.w[3], param.w[6], param.w[7]) == 0) {
+        switch (param.w[4]) {
+        case -1:
+            break;
+        case 0:
+            func_00021D98((MsvWorkerA *) self->sub200);
+            break;
+        case 1:
+            func_00021DA8((volatile s32 *) self->sub200);
+            break;
+        }
+    } else {
+        func_000202E0(&self->ev, 1);
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
+extern "C" s32 func_000202E0(void *, s32);
+
+s32 PlayObj10E3C::StartPlayAt(s32 title, s32 pos, s32 startMode, s32 playMode, S40 param) {
+    PlayObj10E3C *self = this;
+#if FW_VERSION >= 150
+    if ((u32)(func_00028D54(self->v76c) - 6) < 2) {
+        sce_paf_private_printf((M2C_UNK *)"[CMD:play] Error demux state unavailable\n");
+        return 5;
+    }
+#endif
+    self->bA28 = 1;
+    self->wA2C = 0;
+    if (title == 0) {
+        return 1;
+    }
+    if (func_0002024C(&self->ev, 1, 0x11, 0) == 0) {
+        return 8;
+    }
+    switch (startMode) {
+    case 0:
+        break;
+    /* case 3 stands before 1 and 2: reproduces the original source */
+    case 3:
+        if (self->saved.valid) {
+            param = self->saved.param;
+            title = self->saved.title;
+            pos = self->saved.param.w[9];
+            playMode = self->saved.state == PLAY_STATE_10E3C_PLAY;
+        }
+        self->saved.valid = false;
+        break;
+    case 1:
+        func_00012994((s32) self);
+        break;
+    case 2:
+        self->saved.valid = false;
+        break;
+    }
+    Sub40_10E3C *sub40 = &self->sub40;
+    s32 curState = sub40->GetState();
+    if (title == 0 || self->v7ac->v08() < title) {
+        func_000202E0(&self->ev, 1);
+        return 1;
+    }
+    s32 curTitle;
+    if (curState == 3) {
+        curTitle = 1;
+    } else {
+        func_00020064((s32) sub40, (s32) &curTitle);
+    }
+    if (title == -1) {
+        title = curTitle;
+    }
+    if (pos == -1) {
+        if (title != curTitle || curState == 3) {
+            pos = 0;
+        } else {
+            func_0001FFF4((struct O1FFF4 *) sub40, &pos);
+        }
+    }
+    if (title != curTitle || curState == 3) {
+        if (param.w[4] == -1) {
+            param.w[4] = 1;
+        }
+        if (param.w[8] == -1) {
+            param.w[8] = 1;
+        }
+    }
+    s32 nextState;
+    s32 p48, p4C;
+    switch (playMode) {
+    case 0:
+        self->f7B8 = 2;
+        p4C = 1;
+        p48 = 0;
+        nextState = 0;
+        break;
+    case 1:
+        p4C = 1;
+        self->f7B8 = 0;
+        p48 = 0;
+        nextState = 2;
+        break;
+    case 2:
+        nextState = (curState == 2) ? 2 : 0;
+        self->v76c->v20(&p48, &p4C);
+        break;
+    default:
+        nextState = sub40->GetState();
+        break;
+    }
+    if (curState == 3) {
+        func_000227AC(self->sub178);
+        func_00021B08(self->sub200);
+    } else {
+        self->v76c->v10();
+        func_0002715C((s32) sub40, 0);
+    }
+    func_00027090(sub40, nextState);
+    self->v76c->v1C(p48, p4C);
+    param.w[0] = (u8) param.w[0];
+    param.w[1] = (u8) param.w[1];
+    param.w[2] = (u8) param.w[2];
+    param.w[3] = (u8) param.w[3];
+    param.w[6] = (u8) param.w[6];
+    param.w[7] = (u8) param.w[7];
+    if (title != curTitle || curState == 3) {
+        if ((param.w[0] << 8) + param.w[1] == 0xFFFF) {
+            param.w[1] = 0xFE;
+        }
+        if ((param.w[2] << 8) + param.w[3] == 0xFFFF) {
+            param.w[3] = 0xFE;
+        }
+        if ((param.w[6] << 8) + param.w[7] == 0xFFFF) {
+            param.w[7] = 0xFE;
+        }
+    }
+    if (param.w[8] != -1) {
+        func_000228E0(self->sub178, param.w[8] != 0);
+    }
+    if (self->v76c->v8(title, pos, param.w[0], param.w[1], param.w[2], param.w[3], param.w[6], param.w[7]) == 0) {
+        switch (param.w[4]) {
+        case -1:
+            break;
+        case 0:
+            func_00021D98((MsvWorkerA *) self->sub200);
+            break;
+        case 1:
+            func_00021DA8((volatile s32 *) self->sub200);
+            break;
+        }
+    } else {
+        func_000202E0(&self->ev, 1);
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 150
+extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
+extern "C" s32 func_000202E0(void *, s32);
+
+s32 PlayObj10E3C::StartPlay(s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param) {
+    PlayObj10E3C *self = this;
+    self->bA28 = 1;
+    self->wA2C = 0;
+    if (title == 0) {
+        return 1;
+    }
+    if (func_0002024C(&self->ev, 1, 0x11, 0) == 0) {
+        return 8;
+    }
+    switch (startMode) {
+    case 0:
+        break;
+    case 1:
+        func_00012994((s32) self);
+        break;
+    case 2:
+        self->saved.valid = false;
+        break;
+    }
+    Sub40_10E3C *sub40 = &self->sub40;
+    s32 curState = sub40->GetState();
+    if (title == 0 || self->v7ac->v08() < title) {
+        func_000202E0(&self->ev, 1);
+        return 1;
+    }
+    s32 curTitle;
+    if (curState == 3) {
+        curTitle = 1;
+    } else {
+        func_00020064((s32) sub40, (s32) &curTitle);
+    }
+    if (title == -1) {
+        title = curTitle;
+    }
+    if (chapter == -1) {
+        if (title != curTitle || curState == 3) {
+            chapter = 1;
+        } else {
+            func_0002011C((MsvAvFilter *) sub40, &chapter);
+        }
+    }
+    if (title != curTitle || curState == 3) {
+        if (param.w[4] == -1) {
+            param.w[4] = 1;
+        }
+        if (param.w[8] == -1) {
+            param.w[8] = 1;
+        }
+    }
+    s32 nextState;
+    s32 p48, p4C;
+    switch (playMode) {
+    case 0:
+        self->f7B8 = 2;
+        p4C = 1;
+        p48 = 0;
+        nextState = 0;
+        break;
+    case 1:
+        p4C = 1;
+        self->f7B8 = 0;
+        p48 = 0;
+        nextState = 2;
+        break;
+    case 2:
+        nextState = (curState == 2) ? 2 : 0;
+        self->v76c->v20(&p48, &p4C);
+        break;
+    default:
+        nextState = sub40->GetState();
+        break;
+    }
+    if (curState == 3) {
+        func_000227AC(self->sub178);
+        func_00021B08(self->sub200);
+    } else {
+        func_0002715C((s32) sub40, 0);
+    }
+    func_00027090(sub40, nextState);
+    self->v76c->v1C(p48, p4C);
+    param.w[0] = (u8) param.w[0];
+    param.w[1] = (u8) param.w[1];
+    param.w[2] = (u8) param.w[2];
+    param.w[3] = (u8) param.w[3];
+    param.w[6] = (u8) param.w[6];
+    param.w[7] = (u8) param.w[7];
+    if (title != curTitle || curState == 3) {
+        if ((param.w[0] << 8) + param.w[1] == 0xFFFF) {
+            param.w[1] = 0xFE;
+        }
+        if ((param.w[2] << 8) + param.w[3] == 0xFFFF) {
+            param.w[3] = 0xFE;
+        }
+        if ((param.w[6] << 8) + param.w[7] == 0xFFFF) {
+            param.w[7] = 0xFE;
+        }
+    }
+    if (param.w[8] != -1) {
+        func_000228E0(self->sub178, param.w[8] != 0);
+    }
+    s32 r = self->v76c->v0C(title, chapter, param.w[0], param.w[1], param.w[2], param.w[3], param.w[6], param.w[7], sub40->GetFE8() == 2);
+    if (r == 0) {
+        switch (param.w[4]) {
+        case -1:
+            break;
+        case 0:
+            func_00021D98((MsvWorkerA *) self->sub200);
+            break;
+        case 1:
+            func_00021DA8((volatile s32 *) self->sub200);
+            break;
+        }
+    } else {
+        func_000202E0(&self->ev, 1);
+    }
+    return r;
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
+extern "C" s32 func_000202E0(void *, s32);
+
+s32 PlayObj10E3C::StartPlay(s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param) {
+    PlayObj10E3C *self = this;
+    self->bA28 = 1;
+    self->wA2C = 0;
+    if (title == 0) {
+        return 1;
+    }
+    if (func_0002024C(&self->ev, 1, 0x11, 0) == 0) {
+        return 8;
+    }
+    switch (startMode) {
+    case 0:
+        break;
+    case 1:
+        func_00012994((s32) self);
+        break;
+    case 2:
+        self->saved.valid = false;
+        break;
+    }
+    Sub40_10E3C *sub40 = &self->sub40;
+    s32 curState = sub40->GetState();
+    if (title == 0 || self->v7ac->v08() < title) {
+        func_000202E0(&self->ev, 1);
+        return 1;
+    }
+    s32 curTitle;
+    if (curState == 3) {
+        curTitle = 1;
+    } else {
+        func_00020064((s32) sub40, (s32) &curTitle);
+    }
+    if (title == -1) {
+        title = curTitle;
+    }
+    if (chapter == -1) {
+        if (title != curTitle || curState == 3) {
+            chapter = 1;
+        } else {
+            func_0002011C((MsvAvFilter *) sub40, &chapter);
+        }
+    }
+    if (title != curTitle || curState == 3) {
+        if (param.w[4] == -1) {
+            param.w[4] = 1;
+        }
+        if (param.w[8] == -1) {
+            param.w[8] = 1;
+        }
+    }
+    s32 nextState;
+    s32 p48, p4C;
+    switch (playMode) {
+    case 0:
+        self->f7B8 = 2;
+        p4C = 1;
+        p48 = 0;
+        nextState = 0;
+        break;
+    case 1:
+        p4C = 1;
+        self->f7B8 = 0;
+        p48 = 0;
+        nextState = 2;
+        break;
+    case 2:
+        nextState = (curState == 2) ? 2 : 0;
+        self->v76c->v20(&p48, &p4C);
+        break;
+    default:
+        nextState = sub40->GetState();
+        break;
+    }
+    if (curState == 3) {
+        func_000227AC(self->sub178);
+        func_00021B08(self->sub200);
+    } else {
+        func_0002715C((s32) sub40, 0);
+    }
+    func_00027090(sub40, nextState);
+    self->v76c->v1C(p48, p4C);
+    param.w[0] = (u8) param.w[0];
+    param.w[1] = (u8) param.w[1];
+    param.w[2] = (u8) param.w[2];
+    param.w[3] = (u8) param.w[3];
+    param.w[6] = (u8) param.w[6];
+    param.w[7] = (u8) param.w[7];
+    if (title != curTitle || curState == 3) {
+        if ((param.w[0] << 8) + param.w[1] == 0xFFFF) {
+            param.w[1] = 0xFE;
+        }
+        if ((param.w[2] << 8) + param.w[3] == 0xFFFF) {
+            param.w[3] = 0xFE;
+        }
+        if ((param.w[6] << 8) + param.w[7] == 0xFFFF) {
+            param.w[7] = 0xFE;
+        }
+    }
+    if (param.w[8] != -1) {
+        func_000228E0(self->sub178, param.w[8] != 0);
+    }
+    s32 r = self->v76c->v0C(title, chapter, param.w[0], param.w[1], param.w[2], param.w[3], param.w[6], param.w[7], sub40->GetFE8() == 2);
+    if (r == 0) {
+        switch (param.w[4]) {
+        case -1:
+            break;
+        case 0:
+            func_00021D98((MsvWorkerA *) self->sub200);
+            break;
+        case 1:
+            func_00021DA8((volatile s32 *) self->sub200);
+            break;
+        }
+    } else {
+        func_000202E0(&self->ev, 1);
+    }
+    return r;
+}
+#endif
+
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_000125F8);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00012AD4);
-
 struct ViewF630 {
     u8 pad0[0x1B4];
     paf::SurfacePool *pool1B4;
@@ -4775,17 +5571,15 @@ extern "C" s32 func_000134E8(Obj134E8 *o) {
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0000C8E0", D_000630EC);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00012D34);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_0001FEC4(void *, s32, s32);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00013598);
+#if FW_VERSION == 100
+extern "C" s32 func_0001FEC4(void *, s32);
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_0001FEC4(void *, s32);
-
 struct V76C_117C4 {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6();
@@ -4794,18 +5588,262 @@ struct V76C_117C4 {
 };
 
 struct Sub117C4 {
-    u8 pad0[0x60];
+    u8 pad0[0x60 + LAYOUT_103_P4];
     u32 f60;
 };
 
 struct Obj117C4 {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u8 pad0[0x44];
+    Sub117C4 f40;
+    u8 padAC[0x7A0 - 0xAC];
+    V76C_117C4 *f76C;
+    u8 pad7A4[0x7F0 - 0x7A4];
+    volatile s32 f7B8;
+    u8 pad7F4[0xA20 - 0x7F4];
+    Class_000493E0 ev;
+#else
     u8 pad0[0x40];
     Sub117C4 f40;
     u8 padA4[0x76C - 0xA4];
     V76C_117C4 *f76C;
     u8 pad770[0x7B8 - 0x770];
     volatile s32 f7B8;
+#endif
 };
+#endif
+
+#if FW_VERSION == 103
+extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
+extern "C" s32 func_0001452C(Obj134E8 *, s32);
+extern "C" s32 func_00021A9C(s32);
+extern "C" s32 func_00012D34(struct Obj117C4 *obj, s32 mode, s32 speed) {
+    Tbl4_15CE8 tbl = D_000630EC;
+    s32 curMode, curSpeed;
+    s32 ret = 0;
+#if FW_VERSION >= 150
+    if ((u32)(func_00028D54(obj->f76C) - 6) < 2) {
+        sce_paf_private_printf((M2C_UNK *)"[CMD:setSpeed] Error demux state unavailable\n");
+        return 5;
+    }
+#endif
+    if (func_0001452C((Obj134E8 *)obj, mode) == 0) {
+        return 8;
+    }
+    if (func_0002024C(&obj->ev, 1, 1, 0) == 0) {
+        return 8;
+    }
+    obj->f76C->v20(&curMode, &curSpeed);
+    switch (mode) {
+    case 2: {
+        if (obj->f7B8 == -3 && func_0002BEBC((VideoStateObj *)obj->f76C) == 1) {
+            ret = 1;
+            break;
+        }
+        Sub117C4 *sub = &obj->f40;
+        if (sub->f60 == 1 || sub->f60 == 2) {
+            func_00024C48((s32)obj, 10000);
+            ret = func_0001FEC4(sub, 0, 0);
+        }
+        if (ret == 0 && curMode != 0) {
+            func_0001F788((VideoStateObj *)&obj->ev, 1);
+            obj->f76C->v1C(0, 1);
+        }
+        break;
+    }
+    case -3: {
+        Sub117C4 *sub = &obj->f40;
+        if (sub->f60 == 1 || sub->f60 == 2) {
+            ret = func_0001FEC4(sub, 1, 1);
+            obj->f7B8 = 2;
+        }
+        if (ret == 0) {
+            if ((u32)(speed - 1) < 3) {
+                u32 pos;
+                ret = func_0001FFF4((struct O1FFF4 *)sub, (s32 *)&pos);
+                u32 total = func_00028E0C((VideoStateObj *)obj->f76C);
+                if (ret == 0 && pos < 9000) {
+                    ret = 1;
+                } else if ((func_0002BE98((VideoStateObj *)obj->f76C) == 1 || func_0002B368((VideoStateObj *)obj->f76C) == 0) && speed >= 2) {
+                    ret = 1;
+                } else if (ret == 0 && total >= pos + 0x2331 && total <= pos + 0xD326) {
+                    ret = 1;
+                } else {
+                    obj->f76C->v1C(3, tbl.w[speed]);
+                }
+            } else {
+                ret = 1;
+            }
+        }
+        break;
+    }
+    case 0: {
+        Sub117C4 *sub = &obj->f40;
+        if (sub->f60 < 3) {
+            ret = func_00021A9C((s32) sub);
+        }
+        if (ret == 0 && curMode != 0) {
+            obj->f76C->v1C(0, 1);
+        }
+        break;
+    }
+    case 1: {
+        Sub117C4 *sub = &obj->f40;
+        if (sub->f60 < 3) {
+            ret = func_0001FE14((s32) sub);
+        }
+        if (ret == 0 && curMode != 0) {
+            obj->f76C->v1C(0, 1);
+        }
+        break;
+    }
+    case 3: {
+        Sub117C4 *sub = &obj->f40;
+        if (sub->f60 == 1 || sub->f60 == 2) {
+            ret = func_0001FEC4(sub, 1, 0);
+            if (ret == 0) {
+                obj->f7B8 = 2;
+            }
+        }
+        if (ret == 0) {
+            if ((u32)(speed - 1) >= 3) {
+                ret = 1;
+            } else if (func_0002BEBC((VideoStateObj *)obj->f76C) == 1) {
+                ret = 1;
+            } else {
+                obj->f76C->v1C(2, tbl.w[speed]);
+            }
+        }
+        break;
+    }
+    default:
+        ret = 1;
+        break;
+    }
+    if (ret == 0) {
+        obj->f7B8 = mode;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 150
+extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
+extern "C" s32 func_0001452C(Obj134E8 *, s32);
+extern "C" s32 func_00022614(s32);
+
+extern "C" s32 func_00013598(struct Obj117C4 *obj, s32 mode, s32 speed) {
+    Tbl4_15CE8 tbl = D_000630EC;
+    s32 curMode, curSpeed;
+    s32 ret = 0;
+#if FW_VERSION >= 150
+    if ((u32)(func_00028D54(obj->f76C) - 6) < 2) {
+        sce_paf_private_printf((M2C_UNK *)"[CMD:setSpeed] Error demux state unavailable\n");
+        return 5;
+    }
+#endif
+    if (func_0001452C((Obj134E8 *)obj, mode) == 0) {
+        return 8;
+    }
+    if (func_0002024C(&obj->ev, 1, 1, 0) == 0) {
+        return 8;
+    }
+    obj->f76C->v20(&curMode, &curSpeed);
+    switch (mode) {
+    case 2: {
+        if (obj->f7B8 == -3 && func_0002BEBC((VideoStateObj *)obj->f76C) == 1) {
+            ret = 1;
+            break;
+        }
+        Sub117C4 *sub = &obj->f40;
+        if (sub->f60 == 1 || sub->f60 == 2) {
+            func_00024C48((s32)obj, 10000);
+            ret = func_0001FEC4(sub, 0, 0);
+        }
+        if (ret == 0 && curMode != 0) {
+            func_0001F788((VideoStateObj *)&obj->ev, 1);
+            obj->f76C->v1C(0, 1);
+        }
+        break;
+    }
+    case -3: {
+        Sub117C4 *sub = &obj->f40;
+        if (sub->f60 == 1 || sub->f60 == 2) {
+            ret = func_0001FEC4(sub, 1, 1);
+            obj->f7B8 = 2;
+        }
+        if (ret == 0) {
+            if ((u32)(speed - 1) < 3) {
+                u32 pos;
+                ret = func_0001FFF4((struct O1FFF4 *)sub, (s32 *)&pos);
+                u32 total = func_00028E0C((VideoStateObj *)obj->f76C);
+                if (ret == 0 && pos < 9000) {
+                    ret = 1;
+                } else if ((func_0002BE98((VideoStateObj *)obj->f76C) == 1 || func_0002BEE0((VideoStateObj *)obj->f76C) == 0) && speed >= 2) {
+                    ret = 1;
+                } else if (ret == 0 && total >= pos + 0x2331 && total <= pos + 0xD326) {
+                    ret = 1;
+                } else {
+                    obj->f76C->v1C(3, tbl.w[speed]);
+                }
+            } else {
+                ret = 1;
+            }
+        }
+        break;
+    }
+    case 0: {
+        Sub117C4 *sub = &obj->f40;
+        if (sub->f60 < 3) {
+            ret = func_00022614((s32) sub);
+        }
+        if (ret == 0 && curMode != 0) {
+            obj->f76C->v1C(0, 1);
+        }
+        break;
+    }
+    case 1: {
+        Sub117C4 *sub = &obj->f40;
+        if (sub->f60 < 3) {
+            ret = func_0001FE14((s32) sub);
+        }
+        if (ret == 0 && curMode != 0) {
+            obj->f76C->v1C(0, 1);
+        }
+        break;
+    }
+    case 3: {
+        Sub117C4 *sub = &obj->f40;
+        if (sub->f60 == 1 || sub->f60 == 2) {
+            ret = func_0001FEC4(sub, 1, 0);
+            if (ret == 0) {
+                obj->f7B8 = 2;
+            }
+        }
+        if (ret == 0) {
+            if ((u32)(speed - 1) >= 3) {
+                ret = 1;
+            } else if (func_0002BEBC((VideoStateObj *)obj->f76C) == 1) {
+                ret = 1;
+            } else {
+                obj->f76C->v1C(2, tbl.w[speed]);
+            }
+        }
+        break;
+    }
+    default:
+        ret = 1;
+        break;
+    }
+    if (ret == 0) {
+        obj->f7B8 = mode;
+    }
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00013598);
 #endif
 
 #if FW_VERSION == 100

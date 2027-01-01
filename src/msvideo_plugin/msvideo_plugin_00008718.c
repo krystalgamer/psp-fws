@@ -1658,11 +1658,112 @@ extern "C" void func_0000BD88(s32 arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000B848);
 #endif
 
+#if FW_VERSION < 201
+struct PageItemEFE4 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3(); /* +0x0C */
+    virtual void v4(); /* +0x10 */
+    virtual void v5();
+    virtual void v6(); /* +0x18 */
+    virtual void v7();
+    virtual void v8();
+    virtual s32 v9(); /* +0x24 */
+    virtual void v10(); /* +0x28 */
+    u8 pad4[0xC];
+    u8 unk10;
+    u8 pad11[3];
+    u8 *unk14;
+    u8 m18;
+    u8 pad19[3];
+    s32 layer;
+    u8 IsVisible() {
+        if (!unk10) return 0;
+        return unk14 ? unk14[0x1FE] : unk10;
+    }
+    PageItemEFE4 *Method_EFE4();
+};
+
+struct PageAC7C : public PageItemEFE4 {
+    void Close() {
+        if (this->unk10 && this->v9() != 0) {
+            this->v3();
+            PageAC7C *next = 0;
+            if (this->m18 && func_0000EF10(this) == 0) {
+                next = (PageAC7C *)func_0000EFE4(this);
+            }
+            this->unk10 = 0;
+            this->unk14 = 0;
+            if (next != 0 && func_0000EF10(next) == 0) {
+                next->v10();
+                next->v6();
+            }
+        }
+    }
+};
+struct ObjAC7C {
+    u8 pad0[0x20];
+    s32 m20;
+    u8 pad24[0x10];
+    u8 m34;
+    u8 pad35[0x1B];
+    PageAC7C *m50;
+    PageAC7C *m54;
+    u8 m58;
+    u8 m59;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    void CloseDialogs(s32 arg1);
+#else
+    void CloseDialogs();
+#endif
+};
+#endif
+
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000BDC0);
+#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000BF34);
+#if FW_VERSION == 150
+extern "C" void func_0000C10C(void *arg0, void (*cb)(void));
 
+void ObjAC7C::CloseDialogs(s32 arg1) {
+    if (this->m50 != 0) {
+        this->m50->Close();
+    }
+    if (this->m54 != 0) {
+        this->m54->Close();
+    }
+    this->m59 = 0;
+    this->m34 = 0;
+    func_00001AD0(0, 1);
+    if (this->m20 != 0) {
+        func_0000A9AC((struct Unk_D_000663E8 *)this, (s32)func_0000C10C, arg1);
+        func_00003EFC(this->m20);
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" void func_0000C10C(void *arg0, void (*cb)(void));
+void ObjAC7C::CloseDialogs(s32 arg1) {
+    if (this->m50 != 0) {
+        this->m50->Close();
+    }
+    if (this->m54 != 0) {
+        this->m54->Close();
+    }
+    this->m59 = 0;
+    this->m34 = 0;
+    func_00001AD0(0, 1);
+    if (this->m20 != 0) {
+        func_0000A9AC((struct Unk_D_000663E8 *)this, (s32)func_0000C10C, arg1);
+        func_00003EFC(this->m20);
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0000C10C(void *arg0, void (*cb)(void)) {
     if (D_000663E8 != 0 && D_000663E8->unk20 != 0) {
         func_0000A9AC(D_000663E8, 0, 0);
@@ -1716,6 +1817,7 @@ extern "C" s32 func_0000C534(Unk_D_000663E8 *o) {
 extern "C" s32 func_000092BC(void);
 
 extern "C" void func_0001B058(s32, s32);
+
 extern "C" s32 func_0000C534(Unk_D_000663E8 *o) {
     s32 ret = 0;
     if (o->list28 != 0) {
@@ -1943,64 +2045,6 @@ extern "C" s32 func_0000C9E8(MsvPageCtl *obj, s32 mode) {
     paf::PhAppear::ShadowRender()->SetStyle(6, 3);
     return 1;
 }
-#endif
-
-#if FW_VERSION < 201
-struct PageItemEFE4 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3(); /* +0x0C */
-    virtual void v4(); /* +0x10 */
-    virtual void v5();
-    virtual void v6(); /* +0x18 */
-    virtual void v7();
-    virtual void v8();
-    virtual s32 v9(); /* +0x24 */
-    virtual void v10(); /* +0x28 */
-    u8 pad4[0xC];
-    u8 unk10;
-    u8 pad11[3];
-    u8 *unk14;
-    u8 m18;
-    u8 pad19[3];
-    s32 layer;
-    u8 IsVisible() {
-        if (!unk10) return 0;
-        return unk14 ? unk14[0x1FE] : unk10;
-    }
-    PageItemEFE4 *Method_EFE4();
-};
-
-struct PageAC7C : public PageItemEFE4 {
-    void Close() {
-        if (this->unk10 && this->v9() != 0) {
-            this->v3();
-            PageAC7C *next = 0;
-            if (this->m18 && func_0000EF10(this) == 0) {
-                next = (PageAC7C *)func_0000EFE4(this);
-            }
-            this->unk10 = 0;
-            this->unk14 = 0;
-            if (next != 0 && func_0000EF10(next) == 0) {
-                next->v10();
-                next->v6();
-            }
-        }
-    }
-};
-struct ObjAC7C {
-    u8 pad0[0x20];
-    s32 m20;
-    u8 pad24[0x10];
-    u8 m34;
-    u8 pad35[0x1B];
-    PageAC7C *m50;
-    PageAC7C *m54;
-    u8 m58;
-    u8 m59;
-    void CloseDialogs();
-};
 #endif
 
 #if FW_VERSION < 150

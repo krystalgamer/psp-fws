@@ -274,8 +274,8 @@ void func_00013014(s32 a, u8 b) { func_00011748_v100((Obj11748 *)(a - PAF_BASE_S
 #endif
 
 #if FW_VERSION == 103
-void func_000148D0(s32 arg0) {
-    func_00012D34(arg0 - PAF_BASE_SIZE);
+void func_000148D0(s32 arg0, s32 arg1, s32 arg2) {
+    func_00012D34((struct Obj117C4 *)(arg0 - PAF_BASE_SIZE), arg1, arg2);
 }
 
 void func_000148EC(s32 arg0) {
@@ -289,7 +289,7 @@ void func_00014908(s32 arg0) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00015184(s32 arg0, s32 arg1, s32 arg2) {
-    func_00013598(arg0 - 0x3C, arg1, arg2);
+    func_00013598((struct Obj117C4 *)(arg0 - 0x3C), arg1, arg2);
 }
 
 void func_000151A0(s32 arg0) {

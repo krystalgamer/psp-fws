@@ -370,7 +370,166 @@ extern "C" void func_0000230C(s32 arg0) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_0000230C);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 280
+#if FW_VERSION == 150
+static inline __attribute__((always_inline)) void DeletePage_24A8(MsvPageCtl *&page) {
+    MsvPageCtl *p = page;
+    if (p != NULL) {
+        if (__builtin_expect(p->f10 != false, 0)) {
+            if (p->v24() != 0) {
+                p->vC();
+                MsvPageCtl *next = NULL;
+                if (p->f18 != 0 && func_0000EF10(p) == 0) {
+                    next = func_0000EFE4(p);
+                }
+                p->f10 = false;
+                p->f14 = 0;
+                if (next != NULL && func_0000EF10(next) == 0) {
+                    next->v28();
+                    next->v18();
+                }
+            }
+        }
+        if (__builtin_expect(page != 0, 0)) {
+            delete page;
+        }
+        page = 0;
+    }
+}
+
+extern "C" {
+extern MsvPageCtl *D_0004CE68;
+}
+
+extern "C" void func_000024A8(void) {
+    func_000021FC();
+    DeletePage_24A8(D_000496A4);
+    DeletePage_24A8(D_0004CE68);
+    DEL_24A8(D_00065DEC);
+    DEL_24A8(D_00065DF0);
+    DEL_24A8(D_00065DF4);
+    DEL_24A8(D_00065DFC);
+    DEL_24A8(D_00065DF8);
+    DEL_24A8(D_00065E00);
+    if (__builtin_expect(D_00065E04 != NULL, 0)) {
+        delete D_00065E04;
+        D_00065E04 = NULL;
+    }
+    DEL_24A8(D_00065E08);
+    DEL_24A8(D_00065E0C);
+    DEL_24A8(D_0004CE90);
+    func_0000E914();
+    DEL_24A8(D_00065DE0);
+    D_00065DDC = 0;
+}
+#endif
+
+#if FW_VERSION == 152
+static inline __attribute__((always_inline)) void DeletePage_24A8(MsvPageCtl *&page) {
+    MsvPageCtl *p = page;
+    if (p != NULL) {
+        if (__builtin_expect(p->f10 != false, 0)) {
+            if (p->v24() != 0) {
+                p->vC();
+                MsvPageCtl *next = NULL;
+                if (p->f18 != 0 && func_0000EF10(p) == 0) {
+                    next = func_0000EFE4(p);
+                }
+                p->f10 = false;
+                p->f14 = 0;
+                if (next != NULL && func_0000EF10(next) == 0) {
+                    next->v28();
+                    next->v18();
+                }
+            }
+        }
+        if (__builtin_expect(page != 0, 0)) {
+            delete page;
+        }
+        page = 0;
+    }
+}
+
+extern "C" {
+extern MsvPageCtl *D_0004CE68;
+}
+
+extern "C" void func_000024A8(void) {
+    func_000021FC();
+    DeletePage_24A8(D_000496A4);
+    DeletePage_24A8(D_0004CE68);
+    DEL_24A8(D_00065DEC);
+    DEL_24A8(D_00065DF0);
+    DEL_24A8(D_00065DF4);
+    DEL_24A8(D_00065DFC);
+    DEL_24A8(D_00065DF8);
+    DEL_24A8(D_00065E00);
+    if (__builtin_expect(D_00065E04 != NULL, 0)) {
+        delete D_00065E04;
+        D_00065E04 = NULL;
+    }
+    DEL_24A8(D_00065E08);
+    DEL_24A8(D_00065E0C);
+    DEL_24A8(D_0004CE90);
+    func_0000E914();
+    DEL_24A8(D_00065DE0);
+    D_00065DDC = 0;
+}
+#endif
+
+#if FW_VERSION == 103
+static inline __attribute__((always_inline)) void DeletePage_24A8(MsvPageCtl *&page) {
+    MsvPageCtl *p = page;
+    if (p != NULL) {
+        if (__builtin_expect(p->f10 != false, 0)) {
+            if (p->v24() != 0) {
+                p->vC();
+                MsvPageCtl *next = NULL;
+                if (p->f18 != 0 && func_0000EF10(p) == 0) {
+                    next = func_0000EFE4(p);
+                }
+                p->f10 = false;
+                p->f14 = 0;
+                if (next != NULL && func_0000EF10(next) == 0) {
+                    next->v28();
+                    next->v18();
+                }
+            }
+        }
+        if (__builtin_expect(page != 0, 0)) {
+            delete page;
+        }
+        page = 0;
+    }
+}
+
+extern "C" {
+extern MsvPageCtl *D_0004BFE8;
+extern s32 D_0004C010;
+}
+extern "C" void func_000024A8(void) {
+    func_000021FC();
+    DeletePage_24A8(D_000496A4);
+    DeletePage_24A8(D_0004BFE8);
+    DEL_24A8(D_00065DEC);
+    DEL_24A8(D_00065DF0);
+    DEL_24A8(D_00065DF4);
+    DEL_24A8(D_00065DFC);
+    DEL_24A8(D_00065DF8);
+    DEL_24A8(D_00065E00);
+    if (__builtin_expect(D_00065E04 != NULL, 0)) {
+        delete D_00065E04;
+        D_00065E04 = NULL;
+    }
+    DEL_24A8(D_00065E08);
+    DEL_24A8(D_00065E0C);
+    DEL_24A8(D_0004C010);
+    func_0000E914();
+    DEL_24A8(D_00065DE0);
+    D_00065DDC = 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000024A8);
 #endif
 

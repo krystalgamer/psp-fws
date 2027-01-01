@@ -3219,7 +3219,11 @@ struct MsvAvFilter {
     volatile unsigned long mD4;
     volatile s32 mD8;
     volatile s32 mDC;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    volatile s32 mE0;
+#else
     s32 mE0;
+#endif
     volatile bool mE4;
     volatile u8 mE5;
     u8 padE6[2];
@@ -3244,7 +3248,11 @@ struct MsvAvFilter {
     s32 Method_20180(VidFrame *out);
     s32 Method_20B70(s32 mode, s32 a2, s32 a3);
     void Method_20D44(s32 arg1, AvPicNode *pic, s32 arg3);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    void Method_20E74(u8 backward);
+#else
     void Method_20E74();
+#endif
     void Method_21024();
     void Method_21184();
     void Method_212D0(struct Arg_212D0 *arg);
@@ -7553,7 +7561,11 @@ void func_00012CC0(s32 arg0, s32 arg1);
 void func_00012CDC(s32 a, u8 b);
 void func_00012CFC(s32 arg0, s32 arg1, s32 arg2);
 void func_00012D18(s32 arg0, s32 arg1, s32 arg2);
+#if FW_VERSION == 103
+s32 func_00012D34(struct Obj117C4 *obj, s32 mode, s32 speed);
+#else
 void func_00012D34(s32 arg0);
+#endif
 void func_00012DBC(s32 arg0, s32 arg1, s32 arg2);
 void func_00012DD8(s32 arg0, s32 arg1, s32 arg2);
 void func_00012DF4(s32 arg0, s32 arg1, s32 arg2);
@@ -7650,7 +7662,7 @@ void func_0001353C(s32 arg0);
 void func_00013558(s32 arg0);
 void func_00013574(s32 arg0, s32 arg1);
 void func_00013590(s32 arg0);
-s32 func_00013598(s32, s32, s32);
+s32 func_00013598(struct Obj117C4 *obj, s32 mode, s32 speed);
 void func_000135AC(s32 arg0);
 void func_000135C8(s32 arg0, s32 arg1);
 void func_00013600(s32 **arg0);
@@ -7737,7 +7749,7 @@ void func_000145D0(s32 arg0);
 s32 func_00014608(s32 arg0, s32 arg1);
 void func_00014820(s32 arg0);
 void func_0001483C(s32 arg0);
-void func_000148D0(s32 arg0);
+void func_000148D0(s32 arg0, s32 arg1, s32 arg2);
 void func_000148EC(s32 arg0);
 void func_00014908(s32 arg0);
 void func_00014990(s32 arg0);
@@ -8752,7 +8764,11 @@ u32 func_00028D38(struct MsvSink *);
 void func_00028D38(VideoStateObj *arg0);
 #endif
 s32 func_00028D54(void *arg0);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 func_00028E0C(VideoStateObj *arg0);
+#else
 void func_00028E0C(VideoStateObj *arg0);
+#endif
 void func_00028E28(s32 arg0);
 void func_00028E44(s32 arg0);
 void func_00028E60(s32 arg0);
@@ -9906,7 +9922,7 @@ void *sce_paf_private_malloc2(unsigned int size);
 void *sce_paf_private_memalign(unsigned int align, unsigned int size);
 void *sce_paf_private_memcpy(void *dst, const void *src, unsigned int n);
 M2C_UNK sce_paf_private_memset(void *, M2C_UNK, M2C_UNK);
-M2C_UNK sce_paf_private_printf(M2C_UNK *, s32);
+M2C_UNK sce_paf_private_printf(M2C_UNK *, ...);
 s32 sce_paf_private_strcmp(s32, s32);
 char *sce_paf_private_strcpy(char *, const char *);
 s32 sce_paf_private_strlen(s32);

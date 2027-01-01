@@ -1775,8 +1775,94 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00048218);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_00063FA0);
 #endif
 
+#if FW_VERSION < 201
+struct MsvMovieRenderer;
+extern char D_00048360[];
+extern "C" s32 func_0001B7A4(MsvMovieRenderer *);
+extern "C" void sceMpegBaseCscInit(s32);
+
+struct Render1AD68 {
+    void *vt;
+    long unk4;
+    long unk8;
+    long unkC;
+    long unk10;
+};
+
+struct Obj1AD68 {
+    void *vt0;
+    s32 unk4;
+    Render1AD68 render;
+    u8 pad1C[0x24];
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u8 prim[7][0xC0];
+#else
+    u8 prim[6][0xC0];
+#endif
+    s32 unk4C0;
+    s32 unk4C4;
+    s32 unk4C8;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    s32 rc58C;
+    s32 rc590;
+    s32 rc594;
+    bool unk598;
+    bool unk599;
+    u8 pad59A[2];
+#else
+    s32 rc4CC;
+    s32 rc4D0;
+    u8 unk4D4;
+    u8 pad4D5[3];
+#endif
+    s32 rc4D8;
+    void Method_1AD68(s32 arg1);
+    void Method_1AEA4(s32 arg1);
+};
+#endif
+
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001AD68);
+void Obj1AD68::Method_1AD68(s32 arg1) {
+    Obj1AD68 *self = this;
+    self->unk4 = arg1;
+    Render1AD68 *r = &self->render;
+    r->vt = &D_00062A70;
+    r->unkC = 0x1110140;
+    r->unk4 = 1;
+    r->unk8 = 1;
+    r->unk10 = 0;
+    self->vt0 = &D_00048360;
+    new ((void *)(&self->prim[0])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[1])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[2])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[3])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[4])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[5])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[6])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    self->unk4C0 = 0;
+    self->unk4C4 = 0;
+    self->unk4C8 = 0;
+    func_00002868(&self->rc58C, 0);
+    func_00002868(&self->rc590, 0);
+    func_00002868(&self->rc594, 0);
+    self->unk598 = 0;
+    self->unk599 = 0;
+    func_00002868(&self->rc4D8, 0);
+    func_0001B7A4((MsvMovieRenderer *)self);
+#if FW_VERSION >= 150
+    /* a counter imported from paf */
+    (*(s32 *)&PRX_ZERO)++;
+#endif
+    void *lockSurf = operator new(0x78);
+    new (lockSurf) paf::Surface(0x1E0, 0x110, (ImageMode)3, (ImageOrder)1, true, 1, 0, 0);
+    func_0000E7B0((s32)&self->rc594, (s32)lockSurf);
+    void *pixels = (void *)((paf::Surface *)self->rc594)->Lock();
+    void *surf = operator new(0x78);
+    new (surf) paf::Surface(0x200, 0xF0, (ImageMode)3, (ImageOrder)1, false, 1, pixels, 0);
+    func_0000E7B0((s32)&self->rc58C, (s32)surf);
+    ((paf::Surface *)self->rc594)->Unlock();
+    sceMpegBaseCscInit(0x200);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1840,37 +1926,9 @@ public:
     void Method_1C260();
     void Method_1C384();
 };
+#endif
 
-extern char D_00048360[];
-extern "C" s32 func_0001B7A4(MsvMovieRenderer *);
-extern "C" void sceMpegBaseCscInit(s32);
-
-struct Render1AD68 {
-    void *vt;
-    long unk4;
-    long unk8;
-    long unkC;
-    long unk10;
-};
-
-struct Obj1AD68 {
-    void *vt0;
-    s32 unk4;
-    Render1AD68 render;
-    u8 pad1C[0x24];
-    u8 prim[6][0xC0];
-    s32 unk4C0;
-    s32 unk4C4;
-    s32 unk4C8;
-    s32 rc4CC;
-    s32 rc4D0;
-    u8 unk4D4;
-    u8 pad4D5[3];
-    s32 rc4D8;
-    void Method_1AD68(s32 arg1);
-    void Method_1AEA4(s32 arg1);
-};
-
+#if FW_VERSION == 100
 static inline __attribute__((always_inline)) void init_1AD68(Obj1AD68 *self, s32 arg1) {
     self->unk4 = arg1;
     Render1AD68 *r = &self->render;
@@ -1899,9 +1957,7 @@ static inline __attribute__((always_inline)) void init_1AD68(Obj1AD68 *self, s32
     func_0000E7B0((s32)&self->rc4CC, (s32)surf);
     sceMpegBaseCscInit(0x200);
 }
-#endif
 
-#if FW_VERSION == 100
 void Obj1AD68::Method_1AD68(s32 arg1) {
     init_1AD68(this, arg1);
 }
@@ -1912,11 +1968,91 @@ void Obj1AD68::Method_1AEA4(s32 arg1) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001AD68);
+void Obj1AD68::Method_1AD68(s32 arg1) {
+    Obj1AD68 *self = this;
+    self->unk4 = arg1;
+    Render1AD68 *r = &self->render;
+    r->vt = &D_00062A70;
+    r->unkC = 0x1110140;
+    r->unk4 = 1;
+    r->unk8 = 1;
+    r->unk10 = 0;
+    self->vt0 = &D_00048360;
+    new ((void *)(&self->prim[0])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[1])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[2])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[3])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[4])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[5])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[6])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    self->unk4C0 = 0;
+    self->unk4C4 = 0;
+    self->unk4C8 = 0;
+    func_00002868(&self->rc58C, 0);
+    func_00002868(&self->rc590, 0);
+    func_00002868(&self->rc594, 0);
+    self->unk598 = 0;
+    self->unk599 = 0;
+    func_00002868(&self->rc4D8, 0);
+    func_0001B7A4((MsvMovieRenderer *)self);
+#if FW_VERSION >= 150
+    /* a counter imported from paf */
+    (*(s32 *)&PRX_ZERO)++;
+#endif
+    void *lockSurf = operator new(0x78);
+    new (lockSurf) paf::Surface(0x1E0, 0x110, (ImageMode)3, (ImageOrder)1, true, 1, 0, 0);
+    func_0000E7B0((s32)&self->rc594, (s32)lockSurf);
+    void *pixels = (void *)((paf::Surface *)self->rc594)->Lock();
+    void *surf = operator new(0x78);
+    new (surf) paf::Surface(0x200, 0xF0, (ImageMode)3, (ImageOrder)1, false, 1, pixels, 0);
+    func_0000E7B0((s32)&self->rc58C, (s32)surf);
+    ((paf::Surface *)self->rc594)->Unlock();
+    sceMpegBaseCscInit(0x200);
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001AEA4);
+void Obj1AD68::Method_1AEA4(s32 arg1) {
+    Obj1AD68 *self = this;
+    self->unk4 = arg1;
+    Render1AD68 *r = &self->render;
+    r->vt = &D_00062A70;
+    r->unkC = 0x1110140;
+    r->unk4 = 1;
+    r->unk8 = 1;
+    r->unk10 = 0;
+    self->vt0 = &D_00048360;
+    new ((void *)(&self->prim[0])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[1])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[2])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[3])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[4])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[5])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    new ((void *)(&self->prim[6])) paf::PhSPrim(*(paf::PhSRender *)(r));
+    self->unk4C0 = 0;
+    self->unk4C4 = 0;
+    self->unk4C8 = 0;
+    func_00002868(&self->rc58C, 0);
+    func_00002868(&self->rc590, 0);
+    func_00002868(&self->rc594, 0);
+    self->unk598 = 0;
+    self->unk599 = 0;
+    func_00002868(&self->rc4D8, 0);
+    func_0001B7A4((MsvMovieRenderer *)self);
+#if FW_VERSION >= 150
+    /* a counter imported from paf */
+    (*(s32 *)&PRX_ZERO)++;
+#endif
+    void *lockSurf = operator new(0x78);
+    new (lockSurf) paf::Surface(0x1E0, 0x110, (ImageMode)3, (ImageOrder)1, true, 1, 0, 0);
+    func_0000E7B0((s32)&self->rc594, (s32)lockSurf);
+    void *pixels = (void *)((paf::Surface *)self->rc594)->Lock();
+    void *surf = operator new(0x78);
+    new (surf) paf::Surface(0x200, 0xF0, (ImageMode)3, (ImageOrder)1, false, 1, pixels, 0);
+    func_0000E7B0((s32)&self->rc58C, (s32)surf);
+    ((paf::Surface *)self->rc594)->Unlock();
+    sceMpegBaseCscInit(0x200);
+}
 #endif
 
 #if FW_VERSION < 201
