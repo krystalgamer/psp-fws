@@ -410,3 +410,6 @@ D_0004C40C = 0x4c40c;
 D_0004B3CC = 0x4b3cc;
 s_msgbox_text = 0x0004B3CC;
 D_00049DE4 = 0x49de4;
+func_00024508 = _ZN9MsvPlayer4NextEv;
+func_00028318 = _ZThn60_N14Class_00064D88D1Ev;
+func_00028334 = _ZThn60_N14Class_00064D88D0Ev;

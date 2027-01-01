@@ -10,19 +10,15 @@
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_000254B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_000250C0(arg0 - PAF_BASE_SIZE, arg1, arg2, arg3);
 }
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_00064D88);
-#endif
 
-#if FW_VERSION < 201
 extern "C" void png_error(s32, s32);
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_000254CC(s32 a0, s32 a1, s32 a2) {
     s32 *p = *(s32 **)(a0 + 0x414);
     if ((u32)p[2] < (u32)(p[1] + a2)) {
@@ -36,9 +32,7 @@ extern "C" void func_000254CC(s32 a0, s32 a1, s32 a2) {
 }
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_00048E5C);
-#endif
 
-#if FW_VERSION < 201
 extern "C" {
 void *png_create_read_struct(const char *, void *, void *, void *);
 void *png_create_info_struct(void *);
@@ -84,9 +78,7 @@ struct PngDecodeOut {
     u32 pad4C;
     u32 bufSize;
 };
-#endif
 
-#if FW_VERSION == 100
 extern "C" s32 func_0002554C(const u8 *src, u8 *dst, u32 srcSize, PngDecodeOut *out) {
     PngReadCtx ctx;
     PngColor plte[16];
@@ -158,7 +150,9 @@ done:
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION == 100
 extern const u32 D_00048EA4[3] = { 0, 0, 0 };
+#endif
 
 extern "C" void func_000257D8(u16 *a0, u16 *a1);
 #endif
@@ -444,4 +438,153 @@ s32 Mv25AE4Obj::Method_25AE4(Mv25AE4In *in) {
     }
     return 0;
 }
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void func_00028678(void) {
+    D_00081240 = 0;
+    D_00081242 = 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000254B0", func_0002868C);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000254B0", func_00027B14);
+
+extern "C" char D_0004B7DC[];
+extern "C" u8 D_0007C340[];
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" char D_0004C644[];
+extern "C" u8 D_0007D240[];
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+Class_0004B7F8::Class_0004B7F8()
+
+#if FW_VERSION == 103
+    : m154(D_0004B7DC) {
+    sce_paf_private_memset(D_0007C340, 0, 0x4000);
+#else
+    : m154(D_0004C644) {
+    sce_paf_private_memset(D_0007D240, 0, 0x4000);
+#endif
+}
+
+extern "C" {
+s32 sceAudiocodecCheckNeedMem(void *, s32);
+s32 sceAudiocodecGetEDRAM(void *, s32);
+s32 sceAudiocodecInit(void *, s32);
+s32 sceAudiocodecReleaseEDRAM(void *);
+#if FW_VERSION == 103
+void func_00027B00(void);
+s32 func_0002B2F4(s32);
+extern u8 D_0007C340[];
+extern s32 D_0007C2C0[];
+#else
+void func_00028678(void);
+s32 func_0002BE6C(s32);
+extern u8 D_0007D240[];
+extern s32 D_0007D1C0[];
+#endif
+}
+
+Class_0004B7F8::~Class_0004B7F8() {
+    func_000250D4((VideoStateObj *) &this->m154);
+#if FW_VERSION == 103
+    sce_paf_private_memset(D_0007C340, 0, 0x4000);
+    sceAudiocodecReleaseEDRAM(D_0007C2C0);
+#else
+    sce_paf_private_memset(D_0007D240, 0, 0x4000);
+    sceAudiocodecReleaseEDRAM(D_0007D1C0);
+#endif
+    func_000250F0((VideoStateObj *) &this->m154);
+}
+
+s32 Class_0004B7F8::InitAudio() {
+    s32 ret = 0;
+
+    func_000250D4((VideoStateObj *) &this->m154);
+    if (!this->f4C) {
+        this->f4C = true;
+#if FW_VERSION == 103
+        s32 *buf = D_0007C2C0;
+        if (sceAudiocodecCheckNeedMem(buf, 0x1003) < 0) {
+            func_0002B2F4(this->pad40);
+        }
+        if (sceAudiocodecGetEDRAM(buf, 0x1003) < 0) {
+            func_0002B2F4(this->pad40);
+        }
+        buf[10] = 0x5DC0;
+        ret = sceAudiocodecInit(buf, 0x1003);
+        if (ret < 0) {
+            ret = sceAudiocodecReleaseEDRAM(buf);
+            func_0002B2F4(this->pad40);
+        }
+#else
+        s32 *buf = D_0007D1C0;
+        if (sceAudiocodecCheckNeedMem(buf, 0x1003) < 0) {
+            func_0002BE6C(this->pad40);
+        }
+        if (sceAudiocodecGetEDRAM(buf, 0x1003) < 0) {
+            func_0002BE6C(this->pad40);
+        }
+        buf[10] = 0x5DC0;
+        ret = sceAudiocodecInit(buf, 0x1003);
+        if (ret < 0) {
+            ret = sceAudiocodecReleaseEDRAM(buf);
+            func_0002BE6C(this->pad40);
+        }
+#endif
+        for (s32 i = 0; i < 4; i++) {
+            this->m68[i].f10 = (s32) sce_paf_private_memalign(0x40, 0x4000);
+            this->m68[i].f14 = 0x4000;
+            this->m68[i].f18 = 0x4000;
+            this->m68[i].f1C = 0;
+        }
+    }
+#if FW_VERSION == 103
+    func_00027B00();
+#else
+    func_00028678();
+#endif
+    func_000250F0((VideoStateObj *) &this->m154);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000254B0", func_00027F54);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_000254B0", func_00028ACC);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_0004C644);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_0004C660);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_0004C6A0);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_0004C6D8);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_0004C6E4);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_0004B7DC);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_0004B7F8);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_0004B838);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_0004B870);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_000254B0", D_0004B87C);
 #endif
