@@ -205,7 +205,7 @@ segments:
       - [0xECA28, .rodata, pafmini_02C5D0]
       - [0xECA64, .rodata, pafmini_031030]
       - [0xECCE0, .rodata, pafmini_000333F8_t]
-      - [0xECD30, rodata, pafmini_152_after_000333F8_t_rodata]
+      - [0xECD50, rodata, pafmini_152_after_000333F8_t_rodata]
       - [0xECD70, .rodata, pafmini_0371AC_t]
       - [0xECD90, rodata, pafmini_152_after_0371AC_t_rodata]
       - [0xECD90, .rodata, pafmini_019014]
@@ -288,6 +288,8 @@ segments:
     bss_size: 0x36A8C
     subsegments:
       - [0xFAF50, data, pafmini_data]
-      - { start: 0xFCA1C, type: bss, vram: 0xFC9A0 }
+      - { start: 0xFCA1C, type: bss, vram: 0xFC9A0, name: bss_FC9A0 }
+      - { start: 0xFCA1C, type: .bss, vram: 0xFD370, name: pafmini_08F018 }
+      - { start: 0xFCA1C, type: bss, vram: 0xFD390, name: bss_FD390 }
   - [0xFCA1C, bin, elf_trailer]
   - [0x14BEDE]

@@ -286,6 +286,8 @@ segments:
     bss_size: 0x36A8C
     subsegments:
       - [0xFAF10, data, pafmini_data]
-      - { start: 0xFC9DC, type: bss, vram: 0xFC960 }
+      - { start: 0xFC9DC, type: bss, vram: 0xFC960, name: bss_FC960 }
+      - { start: 0xFC9DC, type: .bss, vram: 0xFD330, name: pafmini_08F018 }
+      - { start: 0xFC9DC, type: bss, vram: 0xFD350, name: bss_FD350 }
   - [0xFC9DC, bin, elf_trailer]
   - [0x14BE96]
