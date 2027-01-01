@@ -179,7 +179,15 @@ public:
     u32 unk58;              /* time of the next frame */
     bool unk5C;
     bool unk5D;
-    u8 pad5E[2 + LAYOUT_103_P16];
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u8 pad5E[2];
+    u32 next50;             /* 0x64, values to set once nextItem is decoded */
+    u32 next54;
+    Node60_230FC *nextItem;
+    long nextPos;           /* 0x70, its unk8 */
+#else
+    u8 pad5E[2];
+#endif
     Node60_230FC *head;
     Node60_230FC **tail;
     u8 pad68[0xA0];
@@ -417,14 +425,78 @@ void func_000230F4(s32 arg0) {
 
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00022C44", func_000230FC);
+void Obj230FC::Method_230FC(u32 cmd, s32 a2, s32 a3, Node60_230FC *item) {
+    switch (cmd) {
+    case 0:
+        break;
+    case 4:
+        this->mtx.Lock();
+        if (a2 != 0 || a3 != 0) {
+            if (a2 != 0) {
+                this->next50 = a2;
+            } else {
+                this->next50 = 0;
+            }
+            if (a3 != 0) {
+                this->next54 = a3;
+            } else {
+                this->next54 = 0;
+            }
+            this->nextItem = item;
+            this->nextPos = item->unk8;
+        }
+        if (this->unk5C != 0 && item->b0 == 0) {
+            this->sink->Put(item);
+        } else {
+            if (item->b0 != 0) {
+                this->q.Clear();
+            }
+            if (this->q.Full() || this->head != 0) {
+                *this->tail = item;
+                this->tail = &item->next;
+                item->next = 0;
+            } else {
+                if (this->nextItem == item && this->nextPos == item->unk8) {
+                    this->nextItem = 0;
+                    this->unk50 = this->next50;
+                    this->unk54 = this->next54;
+                }
+                this->mtx.Unlock();
+                this->vfunc1C(item);
+                this->mtx.Lock();
+                this->sink->Put(item);
+            }
+        }
+        this->mtx.Unlock();
+        break;
+    case 5:
+        this->mtx.Lock();
+        this->q.Remove((Node60_230FC *)a2);
+        if (this->head != 0) {
+            Node60_230FC *n = this->head;
+            this->head = n->next;
+            if (this->head == 0) {
+                this->tail = &this->head;
+            }
+            if (this->nextItem == n && this->nextPos == n->unk8) {
+                this->nextItem = 0;
+                this->unk50 = this->next50;
+                this->unk54 = this->next54;
+            }
+            this->mtx.Unlock();
+            this->vfunc1C(n);
+            this->mtx.Lock();
+            this->sink->Put(n);
+        }
+        this->mtx.Unlock();
+        break;
+    }
+}
 
 void func_00023318(s32 a, s32 b, s32 c, s32 *d) {
     func_000234B0(a, d[0], d[1], d[2]);
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 struct Au23340 { void *buf; long size; long unk8; long unkC; u8 pad10[0x18]; };
 struct AuOwner23340 { u8 pad00[0x48]; s32 lock; u8 pad4C[4]; bool unk50; u8 pad51[0x3B]; Au23340 au[4]; u8 pad12C[0x24]; s32 mpeg; };
 extern "C" s32 sceMpegQueryAtracEsSize(s32, s32 *, s32 *);
@@ -454,9 +526,7 @@ extern "C" s32 func_00023340(AuOwner23340 *o) {
     func_000250F0((VideoStateObj *)&o->lock);
     return ret;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_00023408(MsvQueOwner_18700 *);
 
 s32 func_00023408(MsvQueOwner_18700 *a) {

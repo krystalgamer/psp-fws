@@ -220,9 +220,7 @@ struct Stsd3FBE8 {
 };
 struct O3FDD8;
 extern "C" void func_0003FDD8(O3FDD8 *, s32);
-#endif
 
-#if FW_VERSION < 152
 extern "C" void func_0003FBE8(Stsd3FBE8 *obj, Out3FBE8 *out) {
     func_0003F09C((s32)&D_00049194, (s32)obj, (s32)out);
     for (u32 i = 0; i < obj->count; i++) {
@@ -252,13 +250,7 @@ extern "C" void func_0003FBE8(Stsd3FBE8 *obj, Out3FBE8 *out) {
         }
     }
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_100_4F3E4", func_0003FBE8);
-#endif
-
-#if FW_VERSION < 201
 void func_000501C8(VideoStateObj *arg0, s32 arg1) {
     s32 temp_v1;
 
@@ -354,9 +346,7 @@ struct Atom4008C {
     u32 pad4[4];
     u32 *entries;
 };
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_0004008C(Atom4008C *atom, Writer503E4 *writer) {
     writer->err = 0;
     if (atom == 0) return 0x5001;
@@ -369,10 +359,7 @@ extern "C" s32 func_0004008C(Atom4008C *atom, Writer503E4 *writer) {
     if (writer->err != 0) return 0x5001;
     return 0;
 }
-#endif
 
-
-#if FW_VERSION < 201
 struct Ent50678 { u16 a; u16 pad; s32 b; u16 c; u16 d; u8 data[0x20]; };
 struct Ob50678 { s32 w0; s32 w4; u16 n; u16 pad; s32 pad2; Ent50678 *arr; };
 struct O505B0 { s32 f0; s32 f4; s32 arr[4]; s32 f18; u8 pad[0x10]; s32 f2C; };

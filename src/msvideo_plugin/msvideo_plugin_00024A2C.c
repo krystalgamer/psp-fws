@@ -89,7 +89,8 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024A2C", D_00064D5C);
 
 #if FW_VERSION < 201
 struct Node50_24F04 {
-    u8 pad0[0x10];
+    bool b0;
+    u8 pad1[0xF + LAYOUT_103_P4];
     Node50_24F04 *next;
 };
 struct Sink40_24F04 {
@@ -102,19 +103,34 @@ struct Sink40_24F04 {
     virtual void Put(Node50_24F04 *);
 };
 struct Q_24F04 {
-    s32 *data;
+    void **data;
     u8 pad4[4];
     volatile u32 count;
     volatile u32 cap;
     s32 m10;
     u8 pad14[4];
     CMutex mtx;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    void *Alloc() {
+        void *f;
+
+        mtx.Lock();
+        if (count < cap) {
+            f = data[count++];
+        } else {
+            f = 0;
+        }
+        mtx.Unlock();
+        return f;
+    }
+#else
     u8 pad20[8];
-    void Remove(s32 val) {
+#endif
+    void Remove(void *val) {
         mtx.Lock();
         for (u32 i = 0; i < count; i++) {
             if (data[i] == val) {
-                s32 v = data[i];
+                void *v = data[i];
                 u32 n = count;
                 count--;
                 u32 c = count;
@@ -129,10 +145,16 @@ struct Q_24F04 {
     void Clear() { count = 0; }
 };
 struct Obj24F04 {
-    u8 pad0[0x40];
+    u8 pad0[0x40 + LAYOUT_103_P4];
     Sink40_24F04 *sink;
     CMutex mtx;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u8 pad50;
+    bool b51;               /* drop the items up to the next one with b0 */
+    u8 pad52[2];
+#else
     u8 pad4C[4];
+#endif
     Node50_24F04 *head;
     Node50_24F04 **tail;
     u8 pad58[0x188];
@@ -164,7 +186,7 @@ void Obj24F04::Method_24F04(u32 cmd, Node50_24F04 *item) {
         break;
     case 5:
         this->mtx.Lock();
-        this->q.Remove((s32)item);
+        this->q.Remove(item);
         if (this->head != 0) {
             Node50_24F04 *n = this->head;
             this->head = n->next;
@@ -234,12 +256,136 @@ void func_00027CC0(MsvList54 *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00024A2C", func_00027CE0);
+#if FW_VERSION == 150
+extern "C" s32 func_00028048(struct Obj25244 *, struct Req25244 *);
+
+void Obj24F04::Method_24F04(u32 cmd, Node50_24F04 *item) {
+    switch (cmd) {
+    case 4:
+        this->mtx.Lock();
+        if (this->b51) {
+            if (!item->b0) {
+                this->mtx.Unlock();
+                break;
+            }
+            this->b51 = false;
+        }
+        if (this->q.Full() || this->head != 0) {
+            *this->tail = item;
+            this->tail = &item->next;
+            item->next = 0;
+        } else {
+            func_00028048((Obj25244 *)this, (Req25244 *)item);
+            this->sink->Put(item);
+        }
+        this->mtx.Unlock();
+        break;
+    case 5:
+        this->mtx.Lock();
+        this->q.Remove(item);
+        if (this->head != 0) {
+            Node50_24F04 *n = this->head;
+            this->head = n->next;
+            if (this->head == 0) {
+                this->tail = &this->head;
+            }
+            func_00028048((Obj25244 *)this, (Req25244 *)n);
+            this->sink->Put(n);
+        }
+        this->mtx.Unlock();
+        break;
+    case 0:
+        break;
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" s32 func_00028048(struct Obj25244 *, struct Req25244 *);
+
+void Obj24F04::Method_24F04(u32 cmd, Node50_24F04 *item) {
+    switch (cmd) {
+    case 4:
+        this->mtx.Lock();
+        if (this->b51) {
+            if (!item->b0) {
+                this->mtx.Unlock();
+                break;
+            }
+            this->b51 = false;
+        }
+        if (this->q.Full() || this->head != 0) {
+            *this->tail = item;
+            this->tail = &item->next;
+            item->next = 0;
+        } else {
+            func_00028048((Obj25244 *)this, (Req25244 *)item);
+            this->sink->Put(item);
+        }
+        this->mtx.Unlock();
+        break;
+    case 5:
+        this->mtx.Lock();
+        this->q.Remove(item);
+        if (this->head != 0) {
+            Node50_24F04 *n = this->head;
+            this->head = n->next;
+            if (this->head == 0) {
+                this->tail = &this->head;
+            }
+            func_00028048((Obj25244 *)this, (Req25244 *)n);
+            this->sink->Put(n);
+        }
+        this->mtx.Unlock();
+        break;
+    case 0:
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00024A2C", func_00027168);
+extern "C" s32 func_000274D0(struct Obj25244 *, struct Req25244 *);
+
+void Obj24F04::Method_24F04(u32 cmd, Node50_24F04 *item) {
+    switch (cmd) {
+    case 4:
+        this->mtx.Lock();
+        if (this->b51) {
+            if (!item->b0) {
+                this->mtx.Unlock();
+                break;
+            }
+            this->b51 = false;
+        }
+        if (this->q.Full() || this->head != 0) {
+            *this->tail = item;
+            this->tail = &item->next;
+            item->next = 0;
+        } else {
+            func_000274D0((Obj25244 *)this, (Req25244 *)item);
+            this->sink->Put(item);
+        }
+        this->mtx.Unlock();
+        break;
+    case 5:
+        this->mtx.Lock();
+        this->q.Remove((s32)item);
+        if (this->head != 0) {
+            Node50_24F04 *n = this->head;
+            this->head = n->next;
+            if (this->head == 0) {
+                this->tail = &this->head;
+            }
+            func_000274D0((Obj25244 *)this, (Req25244 *)n);
+            this->sink->Put(n);
+        }
+        this->mtx.Unlock();
+        break;
+    case 0:
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -248,9 +394,7 @@ void func_000250C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 extern "C" s32 func_000250DC(MsvQueOwner_18700 *a0);
-#endif
 
-#if FW_VERSION < 201
 s32 func_000250DC(MsvQueOwner_18700 *a0) {
     a0->mutex.Lock();
     *((u8 *)a0 + (0x4C + LAYOUT_103_P4)) = 1;
@@ -377,10 +521,15 @@ struct Pool25244 {
 };
 
 struct Obj25244 {
-    u8 pad0[0x1E0];
+    u8 pad0[0x1E0 + LAYOUT_103_P4];
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    Q_24F04 pool;
+    s32 q200;
+#else
     Pool25244 pool;
     u8 pad1FC[4];
     s32 q200;
+#endif
     s32 DecodeReq(struct Req25244 *req);
 };
 
@@ -390,6 +539,9 @@ struct Sub25244 {
 };
 
 struct Req25244 {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u32 w0;
+#endif
     u32 f00;
     u32 f04;
     u32 f08;
@@ -503,17 +655,73 @@ s32 func_0002801C(VideoStateObj *arg0, s32 arg1) {
     func_0001D340((s32) (((u8 *)arg0) + 0x3C), arg1 + 0x40, (s32) arg0);
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00024A2C", func_00028048);
-#endif
+s32 Obj25244::DecodeReq(Req25244 *req) {
+    Obj25244 *self = this;
+    u8 *clut = 0;
+    Item25244 *item;
+    Sub25244 *sub = req->f0C;
+    u8 *p = sub->f10;
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00024A2C", func_000274D0);
-#endif
+    item = (Item25244 *)self->pool.Alloc();
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+    item->f00 = req->f00;
+    item->f04 = req->f04;
+    item->fBC = req->f08;
+
+    u8 b = p[0xD];
+    s32 mode = (b & 2) ? 2 : 1;
+    item->f08 = mode;
+    s32 hasClut = b & 1;
+    u32 hi = p[0xD] >> 4;
+    p += 0xE;
+    item->f70 = hi;
+    item->f18 = hi;
+
+    item->f0C = (p[0] << 8) + p[1];
+    item->f0E = (p[2] << 8) + p[3];
+    p += 4;
+
+    u8 *p2;
+    if (mode == 2) {
+        item->f64 = (p[0] << 8) + p[1];
+        item->f66 = (p[2] << 8) + p[3];
+        p += 4;
+        p2 = sub->f10 + ((p[0] << 8) + p[1]);
+        p += 2;
+    } else {
+        item->f64 = 0;
+        p += 2;
+        p2 = 0;
+        item->f66 = 0;
+    }
+
+    if (hasClut != 0) {
+        clut = p;
+        p += 0x40;
+    }
+
+    s32 ret = func_0002554C((const u8 *)p, (u8 *)item->f5C, 0x29220, (struct PngDecodeOut *)&item->f10);
+    if (ret == 0 && item->f08 == 2) {
+        ret = func_0002554C((const u8 *)p2, (u8 *)item->fB4, 0x29220, (struct PngDecodeOut *)&item->f68);
+    }
+
+    if (hasClut != 0) {
+        sceMpeg_988E9E12(0x10, clut, item->f1C);
+        if (item->f08 == 2) {
+            sce_paf_private_memcpy(item->f74, item->f1C, 0x40);
+        }
+    }
+
+    for (s32 i = 0; i < 16; i++) {}
+    if (ret == 0) {
+        func_000247F4((s32)&self->q200, (s32)item);
+    } else {
+        self->pool.Remove(item);
+    }
+    return ret;
+}
+
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024A2C", D_00064D20);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00024A2C", D_00064D34);

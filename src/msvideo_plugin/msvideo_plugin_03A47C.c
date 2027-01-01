@@ -368,8 +368,7 @@ struct Obj3A47C {
 #endif
 
 #if FW_VERSION == 100
-extern "C" s32 func_0003A47C(struct Obj3A47C *a0, s32 a1_, s32 *a2, s32 a3, s32 a4, s32 *a5) {
-    u32 a1 = (u32)a1_;
+extern "C" s32 func_0003A47C(struct Obj3A47C *a0, u32 a1, s32 *a2, s32 a3, s32 a4, s32 *a5) {
     if (a3 == 0 && a1 == 0) {
         return 0x2005;
     }
@@ -508,7 +507,29 @@ struct Trk_2D800 {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03A47C", func_0003A47C);
+extern "C" s32 func_0003A47C(struct Obj3A47C *a0, u32 a1, s32 *a2, s32 a3, s32 a4, s32 *a5) {
+    if (a3 == 0 && a1 == 0) {
+        return 0x2005;
+    }
+    if (a3 == 0) {
+        a1--;
+    }
+    s32 r = func_0003DE90((s32)&a0->unk178, a1, (s32)a2, a4, (s32)a5, 1);
+    if (r == 7) {
+        return 0x2003;
+    }
+    if (r != 0) {
+        if (r == 0x1018 || r == 0x1019 || r == 0x101B) {
+            return 8;
+        }
+        return r;
+    }
+    if (a3 == 0) {
+        (*a5)++;
+    }
+    (*a2)++;
+    return 0;
+}
 
 extern "C" s32 func_0003A540(struct Obj3A540 *a0, s32 a1_, s32 a2, s32 *a3, s32 a4) {
     u32 a1 = (u32)a1_;
@@ -592,8 +613,7 @@ struct Obj2D8C0 {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
-extern "C" s32 func_0003A47C(struct Obj3A47C *a0, s32 a1_, s32 *a2, s32 a3, s32 a4, s32 *a5) {
-    u32 a1 = (u32)a1_;
+extern "C" s32 func_0003A47C(struct Obj3A47C *a0, u32 a1, s32 *a2, s32 a3, s32 a4, s32 *a5) {
     if (a3 == 0 && a1 == 0) {
         return 0x2005;
     }
