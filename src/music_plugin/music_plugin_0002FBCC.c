@@ -3144,7 +3144,6 @@ static inline s32 openTemp(char *path, const char *dir) {
     return fd;
 }
 
-#if FW_VERSION < 152
 extern "C" s32 func_00033DB0(const char *path, const u32 *delIds, s32 delCount) {
     s32 clearAll = 0;
     if (delCount == 0) {
@@ -3234,14 +3233,16 @@ extern "C" s32 func_00033DB0(const char *path, const u32 *delIds, s32 delCount) 
                 ret = 0x80070005;
             } else {
                 SceIoStat st;
-                if (sceIoGetstat(path, &st) < 0) {
+                s32 r = sceIoGetstat(path, &st);
+                if (r < 0) {
                     ret = 0x80070005;
                 } else {
                     if ((st.attr & 0x20) != 0) {
                         return ret;
                     }
                     st.attr |= 0x20;
-                    if (sceIoChstat(path, &st, 2) < 0) {
+                    r = sceIoChstat(path, &st, 2);
+                    if (r < 0) {
                         ret = 0x80070005;
                     }
                 }
@@ -3252,9 +3253,6 @@ extern "C" s32 func_00033DB0(const char *path, const u32 *delIds, s32 delCount) 
     sceIoRemove(tmpPath);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/music_plugin_0002FBCC", func_00033DB0);
-#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
