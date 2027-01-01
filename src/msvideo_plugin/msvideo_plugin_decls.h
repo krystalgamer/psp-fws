@@ -3563,9 +3563,15 @@ struct Unk_D_000663E8 {
 #ifdef __cplusplus
     u8 pad44[0x14];
     bool m58;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    u8 m59;
+    u8 pad5A;
+    u8 m5B;
+#else
     bool m59;
     u8 pad5A;
     bool m5B;
+#endif
     u8 unk5C;
 #if FW_VERSION >= 103 && FW_VERSION < 201
     u8 pad5D[0x123];
@@ -3595,7 +3601,11 @@ struct Unk_D_000663E8 {
     u8 unk1B1;
 #endif
 #if FW_VERSION >= 150
+#ifdef __cplusplus
+    bool unk1B2;
+#else
     u8 unk1B2;
+#endif
     u8 unk1B3;
     s32 unk1B4;
     u8 unk1B8;
@@ -7202,8 +7212,10 @@ void func_00002DE0(struct C2D *t);
 void func_00002F58(VideoStateObj *arg0);
 void func_00002F8C(MsvPlayerCtrl *arg0);
 s32 func_000030BC(MsvPlayerCtrl *arg0, s32 *arg1);
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern s32 D_00081288;            /* number of video samples of the open movie */
+#endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern s32 D_0004CF1C;            /* position saved for the next start, -1 = none */
 s32 func_00003880(void *arg0, s32 *out);
 #endif
@@ -7220,7 +7232,7 @@ void func_00003684(struct S_3684 *obj);
 #else
 s32 func_00003684(struct S_3684 *obj);
 #endif
-void func_00003868(void);
+void func_00003868(MsvPlayerCtrl *);
 #if FW_VERSION == 103
 void func_000038B0(struct S3194 *obj);
 #endif
@@ -7276,7 +7288,7 @@ float func_000049EC(s32 a0);
 #endif
 s32 func_00004B24(s32);
 #if FW_VERSION == 103
-void func_00004B54(s32);
+void func_00004B54(struct Obj464C *);
 #endif
 #if FW_VERSION == 100
 void func_00004C04(s32 arg0, s32 arg1);
@@ -7285,7 +7297,7 @@ void func_00004C04(s32 arg0);
 #endif
 u8 func_00004C5C(struct Unk_func_00004C5C_0 *arg0);
 #if FW_VERSION == 150 || FW_VERSION == 152
-void func_00004C84(s32);
+void func_00004C84(struct Obj464C *);
 #endif
 void func_00004D48(struct Unk_func_00004D48_0 *arg0);
 s32 func_00004D50(struct Unk_func_00004D50_0 *arg0);
@@ -9168,7 +9180,7 @@ void func_0002F1FC(s32 arg0);
 void func_0002F218(s32 arg0);
 M2C_UNK func_0002F2F4(s32);
 M2C_UNK func_0002F324(s32);
-s32 func_0002F860(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 func_0002F860(s32 arg0, s32 arg1, s32 arg2, u32 *arg3, s32 *arg4);
 s32 func_0002F88C(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0002F954(MsvPafWorker *arg0, s32 *arg1);
 void func_0002F994(s32 arg0);
@@ -9318,7 +9330,7 @@ s32 func_00036458(u32 *arg0, u32 arg1);
 s32 func_0003648C(s32 arg0);
 void func_00036BB4(struct Unk_func_00036BB4_0 *arg0);
 #if FW_VERSION < 201
-s32 func_00036E44(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 func_00036E44(s32 arg0, s32 arg1, s32 arg2, u32 *arg3, s32 *arg4);
 #endif
 #if FW_VERSION < 201
 s32 func_00036EF0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -10364,6 +10376,43 @@ struct PageItemEFE4 {
     }
     PageItemEFE4 *Method_EFE4();
 };
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201 && defined(__cplusplus)
+/* a movie of the MP_ROOT directory */
+struct Ent44FDC {
+    u8 flags;
+    u8 kind;
+    u16 dir;
+    u16 idx;
+    u16 num;
+    s32 unk8;
+    s32 unkC;
+    s32 unk10;
+    u16 year;
+    u8 month;
+    u8 day;
+    u8 hour;
+    u8 min;
+    u8 sec;
+    u8 unk1B;
+    s32 unk1C;
+};
+struct Obj44FDC {
+    u8 pad00[0xAB8];
+    Ent44FDC *ents;
+    s32 unkABC;
+    u32 count;
+    u32 found;
+    u32 cur;
+};
+/* the entry last selected with func_00044FDC; func_00044988 looks for it in the directory */
+struct Cur44FDC {
+    u8 valid;
+    Ent44FDC ent;
+    Cur44FDC() : valid(0) { sce_paf_private_memset(&ent, 0, sizeof(ent)); }
+};
+extern Cur44FDC D_00081A8C;
 #endif
 
 #endif

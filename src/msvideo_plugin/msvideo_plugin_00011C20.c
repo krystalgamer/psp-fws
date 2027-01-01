@@ -181,12 +181,70 @@ void func_00011F3C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_0001361C);
-#endif
+#if FW_VERSION >= 103 && FW_VERSION < 201
+struct St13EB0 {
+    long unk0;
+    s32 unk4;
+    s32 unk8;
+    u32 unkC;
+    s32 unk10;
+    s32 unk14;
+    u8 pad18[8];
+};
+struct Out13EB0 {
+    s32 unk0;
+    long unk4;
+    s32 unk8;
+    long unkC;
+    s32 unk10;
+    s32 mode;
+    long unk18;
+    long unk1C;
+    s32 unk20;
+    s32 pos[1];
+};
+struct Dev13EB0 {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual s32 GetState(St13EB0 *);
+};
+struct Obj13EB0 {
+    u8 pad0[0x44];
+    u8 unk44[0x198];
+    u8 unk1DC;
+    u8 pad1DD[0x7A0 - 0x1DD];
+    Dev13EB0 *dev;
+    s32 IsUnk1DC() const { return unk1DC != 0; }
+};
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00013EB0);
+/* fills in the state of the player; returns the result of reading the position */
+extern "C" s32 func_00013EB0(Obj13EB0 *o, Out13EB0 *out) {
+    St13EB0 st;
+    s32 ret = 1;
+
+    if (out != 0) {
+        if (o->dev->GetState(&st) == 0) {
+            out->unk0 = st.unk0;
+            out->unk18 = st.unk10;
+            out->unk4 = st.unk4;
+            out->unkC = st.unkC;
+            out->unk1C = st.unk14;
+            out->unk10 = st.unk8 != 0;
+            out->mode = 2;
+            out->unk8 = st.unk8;
+            out->unk20 = st.unk10 != 0 ? o->IsUnk1DC() : 0;
+        }
+        ret = func_0001FFF4((struct O1FFF4 *) o->unk44, out->pos);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100

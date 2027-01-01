@@ -1278,6 +1278,10 @@ struct Obj464C {
     s32 w450;
     Param464C param454;
     s32 w47C;
+#if FW_VERSION >= 103
+    s32 unk84;
+    u8 unk88;
+#endif
     s32 SeekTo(s32 a1, s32 a2);
     void Method_3798();
 };
@@ -1546,7 +1550,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00003948);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00003868(void) {
+void func_00003868(MsvPlayerCtrl *) {
     D_0004CE9C.path[0] = 0;
     D_0004CE9C.pos = -1;
 }
@@ -3304,12 +3308,38 @@ extern "C" void func_000041B4(struct Obj464C *obj) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00004B54);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00004C84);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* shows the text of the current picture size */
+extern "C" void func_00004C84(struct Obj464C *obj) {
+    if (obj->unk88 != 0 || obj->p10 == 0) return;
+    s32 mode = func_0000D194(obj->p10);
+    s32 str;
+    switch (mode) {
+        case 0:
+            str = scePaf_BB3CBD19(obj->p4, (s32)D_000617B4, -1);
+            obj->w3C = 0;
+            break;
+        case 1:
+            str = scePaf_BB3CBD19(obj->p4, (s32)D_000617D0, -1);
+            obj->w3C = mode;
+            break;
+        case 2:
+            str = scePaf_BB3CBD19(obj->p4, (s32)D_000461FC, -1);
+            obj->w3C = mode;
+            break;
+        case 3:
+            str = scePaf_BB3CBD19(obj->p4, (s32)D_000461E0, -1);
+            obj->w3C = mode;
+            break;
+        default:
+            obj->w3C = 0;
+            str = 0;
+            break;
+    }
+    if ((obj->p14 != 0) & (str != 0)) {
+        ((void (*)(s32, s32, s32))func_0001C8A4)(obj->p14, 5, str);
+    }
+}
 #endif
 
 #if FW_VERSION < 201
