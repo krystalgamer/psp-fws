@@ -4418,7 +4418,6 @@ extern s32 func_000076C0;
 extern M2C_UNK func_0000F304;
 extern M2C_UNK func_00011470;
 void func_0001AD40(s32 cancelled, PhJobRec *rec, s32 x, s32 status);
-extern s32 func_0001C96C;
 void func_00025028(s32 status, struct Image25028 *img, struct Self25028 *obj);
 extern M2C_UNK func_00026590;
 

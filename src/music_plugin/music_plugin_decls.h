@@ -6255,9 +6255,6 @@ void func_0001FC30(s32 msg);
 void func_0001FC54(MusicThreadCtrl *arg0);
 #endif
 void func_0001FC68(s32 msg);
-#if FW_VERSION == 103
-void func_0001FC88(MusicThreadCtrl *);
-#endif
 s32 func_0001FCBC(s32 arg0);
 s32 func_0001FCE8(s32 msg);
 #if FW_VERSION == 103
@@ -7492,8 +7489,8 @@ void func_00055D10(s32 arg0);
 void func_00055D2C(s32 arg0);
 void func_00055D48(s32 arg0);
 s32 func_00055FF4(s32);
-void func_00056128(s32 arg0);
-void func_00056160(s32 arg0);
+void func_00056128(void *arg0);
+void func_00056160(void *arg0);
 #if FW_VERSION <= 152
 #endif
 struct Self56128;

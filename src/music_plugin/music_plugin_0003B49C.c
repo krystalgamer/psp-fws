@@ -488,7 +488,7 @@ extern "C" s32 func_0003BD78(void *arg0) {
 #endif
 
 #if FW_VERSION == 152
-extern "C" s32 func_00041B84(const char *path);
+extern "C" s32 func_0003E870(const char *path);
 extern "C" s32 func_00033D30(const char *path);
 struct PathObj3BD78 {
     u8 unk0[0x10];
@@ -501,7 +501,7 @@ extern "C" s32 func_0003BD78(PathObj3BD78 *arg0) {
     char *p = arg0->path;
     if (!p) p = arg0->buf;
     if (p) {
-        if (func_00041B84(p)) {
+        if (func_0003E870(p)) {
             if (func_00033D30(p) < 0) {
                 r = 0x80070005;
             } else {
@@ -771,13 +771,13 @@ extern "C" {
     s32 func_0003B014(void *);
     void func_000414C4(MusicMainObj *, s32, s32);
     s32 func_000414F0_v150(void *, s32, s32);
-    void func_00041648(void *, void *);
+    void func_0001AFE4(PushArr *, const PushArr *);
     void func_00042010(MusicMainObj *, s32, s32);
 #elif FW_VERSION == 152
     s32 func_0003DC28(void *);
     void func_00041044(MusicMainObj *, s32, s32);
     s32 func_0004106C(void *, s32, s32);
-    void func_000411B4(void *, void *);
+    void func_0001AFE4(PushArr *, const PushArr *);
     void func_00041B5C(MusicMainObj *, s32, s32);
 #endif
 }
@@ -888,9 +888,9 @@ struct Vec3E500_150 {
 struct Guard3E500_150 {
     u8 buf[0x10];
 #if FW_VERSION == 150
-    Guard3E500_150(void *p) { func_00041648(this, p); }
+    Guard3E500_150(void *p) { func_0001AFE4((PushArr *) this, (const PushArr *) p); }
 #elif FW_VERSION == 152
-    Guard3E500_150(void *p) { func_000411B4(this, p); }
+    Guard3E500_150(void *p) { func_0001AFE4((PushArr *) this, (const PushArr *) p); }
 #endif
     ~Guard3E500_150() { func_0001AE14((s32)this); }
 };
@@ -1053,7 +1053,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003FEE8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0004006C);
 
-extern "C" s32 func_00041B84(const char *path);
+extern "C" s32 func_0003E870(const char *path);
 extern "C" s32 func_00041BA4(const char *path);
 extern "C" s32 func_00033D30(const char *path);
 extern "C" s32 sceIoRmdir(const char *path);
@@ -1068,7 +1068,7 @@ extern "C" s32 func_00040154(PathObj3D234 *arg0) {
     char *p = arg0->path;
     if (!p) p = arg0->buf;
     if (p) {
-        if (func_00041B84(p)) {
+        if (func_0003E870(p)) {
             if (func_00041BA4(p)) {
                 func_00033D30(p);
                 r = sceIoRmdir(p) < 0 ? 0x80070005 : 0;
@@ -1098,7 +1098,7 @@ s32 Obj3D2C8_150::Method_3D2C8(Item3D2C8_150 *target) {
     return (s32)0x80004005;
 }
 
-extern "C" s32 func_00041B84(const char *path);
+extern "C" s32 func_0003E870(const char *path);
 extern "C" s32 func_00033D30(const char *path);
 
 extern "C" s32 func_000402D0(MusicFileObj *arg0) {
@@ -1106,7 +1106,7 @@ extern "C" s32 func_000402D0(MusicFileObj *arg0) {
     char *p = arg0->path;
     if (p != 0) {
         if (*p != 0) {
-            if (func_00041B84(p) != 0) {
+            if (func_0003E870(p) != 0) {
                 if (func_00033D30(arg0->path) < 0) {
                     r = 0x80070005;
                 } else {
@@ -1428,7 +1428,7 @@ s32 Obj3D2C8_150::Method_3D2C8(Item3D2C8_150 *target) {
     return (s32)0x80004005;
 }
 
-extern "C" s32 func_0004071C(MusicFileObj *arg0) {
+extern "C" s32 func_0003D3B0(MusicFileObj *arg0) {
     s32 r;
     char *p = arg0->path;
     if (p != 0 && *p != 0) {
@@ -1840,7 +1840,7 @@ s32 Obj3D2C8::Method_3D2C8(Item3D2C8 *target) {
     return (s32)0x80004005;
 }
 
-extern "C" s32 func_0003F5FC(MusicFileObj *arg0) {
+extern "C" s32 func_0003D3B0(MusicFileObj *arg0) {
     s32 r;
     char *p = arg0->path;
     if (p != 0 && *p != 0) {
@@ -1874,7 +1874,7 @@ extern "C" {
     s32 func_0003B014(void *);
     void func_0003DD94(MusicMainObj *, s32, s32);
     s32 func_0003DDC0(void *, s32, s32);
-    void func_0001AFE4(void *, void *);
+    void func_0001AFE4(PushArr *, const PushArr *);
     void func_0003E844(MusicMainObj *, s32, s32);
 #elif FW_VERSION == 152
     s32 func_0003DC28(void *);
@@ -2679,7 +2679,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_000420D8);
 #endif
 
 #if FW_VERSION == 150
-extern "C" s32 func_000415AC(s32 *arg0) {
+extern "C" s32 func_0003DE7C(s32 *arg0) {
     static const char kGP[16] = "GP";
     s32 r = 0;
     s32 src = arg0[4];

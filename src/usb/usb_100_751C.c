@@ -5,7 +5,7 @@
 #include "k1.h"
 #include "usb_decls.h"
 
-#if FW_VERSION <= 150
+#if FW_VERSION < 201
 s32 func_0000751C(void) {
     s32 temp_v0;
 
@@ -120,7 +120,6 @@ INCLUDE_RODATA("nonmatchings/usb_100_751C", D_0000A48C);
 
 INCLUDE_RODATA("nonmatchings/usb_100_751C", D_0000A4C0);
 
-#if FW_VERSION <= 150
 static inline s32 k1RangeOk(const void *p, u32 sz) {
     if (!k1IsUserMode()) {
         return 1;
@@ -229,9 +228,6 @@ out:
     setK1(oldK1);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/usb_100_751C", sceUsbStart);
-#endif
 
 INCLUDE_RODATA("nonmatchings/usb_100_751C", D_0000A024);
 
@@ -245,7 +241,6 @@ INCLUDE_RODATA("nonmatchings/usb_100_751C", D_0000A5A4);
 
 INCLUDE_RODATA("nonmatchings/usb_100_751C", D_0000A5D4);
 
-#if FW_VERSION <= 150
 s32 sceUsbStop(const char *driverName, s32 size, void *args) {
     u32 timeout = 1000000;
     u32 oldK1;
@@ -332,9 +327,6 @@ out:
     setK1(oldK1);
     return ret;
 }
-#else
-INCLUDE_ASM("nonmatchings/usb_100_751C", sceUsbStop);
-#endif
 
 s32 sceUsbGetDrvList(u32 flag, SceUsbDrvList *list, s32 cnt) {
     u32 timeout = 1000000;

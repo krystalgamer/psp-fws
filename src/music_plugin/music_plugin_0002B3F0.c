@@ -594,7 +594,7 @@ extern "C" void *func_0002C690(s32 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0002B3F0", func_0002E2D4);
+INCLUDE_ASM("nonmatchings/music_plugin_0002B3F0", func_0002C690);
 #endif
 
 #if FW_VERSION < 150

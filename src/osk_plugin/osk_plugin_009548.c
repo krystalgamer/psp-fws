@@ -40,7 +40,7 @@ extern "C" void func_0000AE78(void *ctx, const OskHostFuncs *funcs)
     func_00009F7C();
 }
 
-extern "C" void func_0000AF80(void) {
+extern "C" void func_0000967C(void) {
     if (D_00016140 < 0) {
         return;
     }
@@ -283,7 +283,7 @@ extern "C" void func_0000AE78(void *ctx, const OskHostFuncs *funcs)
     func_00009F7C();
 }
 
-extern "C" void func_0000AF80(void) {
+extern "C" void func_0000967C(void) {
     if (D_00016140 < 0) {
         return;
     }
