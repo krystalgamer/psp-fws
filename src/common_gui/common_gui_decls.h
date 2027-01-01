@@ -34,6 +34,7 @@ typedef struct CgObj {
 
 #ifdef __cplusplus
 #include "paf.h"
+#define VSH_HIDEDELETE_VOID 1 /* until vsh.h has only the void form */
 #include "vsh.h"
 #pragma interface
 extern "C" {
