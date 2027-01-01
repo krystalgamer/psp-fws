@@ -256,90 +256,62 @@ extern "C" vec4 func_0008A700(vec4 const &a, vec4 const &b) {
 
 extern "C" float func_0008A758(float *v) { return sce_paf_private_sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]); }
 
-#include "pafmini_math.h"
 
-INCLUDE_RODATA("nonmatchings/pafmini_0A85C0", D_000F59C8);
+
+#include "pafmini_math.h"
 
 void func_0008D800(void) {
     func_0008D76C(1, 0xFFFF);
 }
-
-struct SurfBase_8D820 {
-    virtual void key_anchor();
-    u8 raw[0x74];
-    SurfBase_8D820(s32, s32, s32, s32, s32, s32, s32, s32);
-};
-struct Surf_8D820 : public SurfBase_8D820 {
-    void *f78;
-    s32 f7C;
-    bool f80;
-    Surf_8D820();
-};
-Surf_8D820::Surf_8D820() : SurfBase_8D820(0, 0, -1, 1, 1, 1, 0, 0), f78(0), f7C(0), f80(false) {
-}
-
-void func_000AC144(struct PafThreadObj *arg0) {
-    arg0->vtable = &D_000DB0D8;
-    if (arg0->unk80 == 0) {
-
-    } else {
-        func_000E5F94(0, 0, 0);
-    }
-    if (arg0->evflag > 0) {
-        sceKernelDeleteEventFlag(arg0->evflag);
-    }
-    func_000A8BE0((s32) arg0);
-}
-
-void func_0008D93C(struct PafThreadObj *arg0) {
-    arg0->vtable = &D_000DB0D8;
-    if (arg0->unk80 == 0) {
-
-    } else {
-        func_000E5F94(0, 0, 0);
-    }
-    if (arg0->evflag > 0) {
-        sceKernelDeleteEventFlag(arg0->evflag);
-    }
-    func_000A8BE0((s32) arg0);
-}
-
-INCLUDE_ASM("nonmatchings/pafmini_0A85C0", func_0008D9A8);
-
-INCLUDE_ASM("nonmatchings/pafmini_0A85C0", func_000AC290);
-
-INCLUDE_ASM("nonmatchings/pafmini_0A85C0", func_000A80E4);
-
-#include "pafmini_math.h"
 
 struct Surf8EB78;
 struct S_8ED90;
 struct Clut_8ED90;
 extern "C" s32 func_0008EB78(Surf8EB78 *, s32, s32);
 extern "C" s32 func_0008ED90(S_8ED90 *, Clut_8ED90 **);
+extern "C" void func_000AC710(s32 unused, s32 *arg0);
 
-struct SurfInit_A7FB8 {
-    void *vptr;
-    u8 pad4[0x74];
-    s32 unk78;
+struct SurfBase_8D820 {
+    virtual void key_anchor();
+    u8 raw[0x74];
+    SurfBase_8D820(s32, s32, s32, s32, s32, s32, s32, s32);
+    ~SurfBase_8D820();
+};
+/* the screen: two pages, a depth surface, and from 1.50 on a page flip on the vblank interrupt */
+struct Surf_8D820 : public SurfBase_8D820 {
+    s32 f78;
+    s32 vblankEvent;
+    bool vblankHandler;
+    Surf_8D820();
+    Surf_8D820(s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 a6);
+    virtual ~Surf_8D820();
 };
 
-static inline __attribute__((always_inline)) void init_A7FB8(SurfInit_A7FB8 *self, s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78) {
-    func_0008E13C(self, w, h, mode, 1, 1, numBuf, 0, 0);
-    self->vptr = &D_000DB0D8;
-    self->unk78 = unk78;
-    if (__builtin_expect(numBuf >= 2, 0)) {
-        func_0008EB78((Surf8EB78 *)self, 1, 1);
-    }
-    void *surf = operator new(0x78);
-    new (surf) paf::Surface(w, h, (ImageMode)depthMode, (ImageOrder)1, true, 1, 0, 0);
-    paf::SurfaceRCPtr<paf::Surface> tmp((paf::Surface *)surf);
-    func_0008ED90((S_8ED90 *)self, (Clut_8ED90 **)&tmp);
+Surf_8D820::Surf_8D820() : SurfBase_8D820(0, 0, -1, 1, 1, 1, 0, 0), f78(0), vblankEvent(0), vblankHandler(false) {
 }
 
-struct Surf_A7FB8 : SurfInit_A7FB8 { void Method(s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78); };
+Surf_8D820::~Surf_8D820() {
+    if (vblankHandler) {
+        func_000E5F94(0, 0, 0);
+    }
+    if (vblankEvent > 0) {
+        sceKernelDeleteEventFlag(vblankEvent);
+    }
+}
 
-struct Surf_A80E4 : SurfInit_A7FB8 { void Method(s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 unk78); };
+Surf_8D820::Surf_8D820(s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 a6)
+    : SurfBase_8D820(w, h, mode, 1, 1, numBuf, 0, 0), f78(a6) {
+    if (__builtin_expect(numBuf >= 2, 0)) {
+        func_0008EB78((Surf8EB78 *) this, 1, 1);
+    }
+    paf::SurfaceRCPtr<paf::Surface> depth(::new paf::Surface(w, h, (ImageMode) depthMode, (ImageOrder) 1, true, 1, 0, 0));
+    func_0008ED90((S_8ED90 *) this, (Clut_8ED90 **) &depth);
+    vblankEvent = sceKernelCreateEventFlag("SceVblankSync", 0x200, 0, 0);
+    vblankHandler = func_000E5F94(0, (s32) func_000AC710, (s32) this) == 0;
+}
+
+#include "pafmini_math.h"
+
 
 extern "C" void func_0008DE0C(struct PafSurfaceObj *arg0);
 extern "C" void sceGuSwapBuffers(void *);
@@ -1123,6 +1095,7 @@ Surface_Dtor::~Surface_Dtor() {
     node.Unlink();
 }
 
+extern const u32 k_vthdr_000DB0D8[2] = { 0, 0 };
 INCLUDE_RODATA("nonmatchings/pafmini_0A85C0", D_000DB0D8);
 
 struct Surf8EB78_150 {

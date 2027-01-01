@@ -41,6 +41,51 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011C02C);
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011C234);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" s32 func_0011D1FC(void *, s32, s32);
+extern "C" s32 func_0011D414(void *, const paf::SurfaceRCPtr<paf::Surface> &);
+extern "C" void func_000C73D0(s32 unused, s32 *arg0);
+
+struct SurfBase_11BEA4 {
+    virtual void key_anchor();
+    u8 raw[0x74];
+    SurfBase_11BEA4(s32, s32, s32, s32, s32, s32, s32, s32);
+    ~SurfBase_11BEA4();
+};
+/* the screen: two pages, a depth surface, and from 1.50 on a page flip on the vblank interrupt */
+struct Surf_11BEA4 : public SurfBase_11BEA4 {
+    s32 f78;
+    s32 vblankEvent;
+    bool vblankHandler;
+    Surf_11BEA4();
+    Surf_11BEA4(s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 a6);
+    virtual ~Surf_11BEA4();
+};
+
+Surf_11BEA4::Surf_11BEA4() : SurfBase_11BEA4(0, 0, -1, 1, 1, 1, 0, 0), f78(0), vblankEvent(0), vblankHandler(false) {
+}
+
+Surf_11BEA4::~Surf_11BEA4() {
+    if (vblankHandler) {
+        func_0010BEEC(0, 0, 0);
+    }
+    if (vblankEvent > 0) {
+        sceKernelDeleteEventFlag(vblankEvent);
+    }
+}
+
+Surf_11BEA4::Surf_11BEA4(s32 w, s32 h, s32 mode, s32 numBuf, s32 depthMode, s32 a6)
+    : SurfBase_11BEA4(w, h, mode, 1, 1, numBuf, 0, 0), f78(a6) {
+    if (__builtin_expect(numBuf >= 2, 0)) {
+        func_0011D1FC(this, 1, 1);
+    }
+    paf::SurfaceRCPtr<paf::Surface> depth(::new paf::Surface(w, h, (ImageMode) depthMode, (ImageOrder) 1, true, 1, 0, 0));
+    func_0011D414(this, depth);
+    vblankEvent = sceKernelCreateEventFlag("SceVblankSync", 0x200, 0, 0);
+    vblankHandler = func_0010BEEC(0, (s32) func_000C73D0, (s32) this) == 0;
+}
+#endif
+
 #if FW_VERSION < 200
 extern "C" s32 func_0011C3C8(s32 *arg0) {
     s32 r = 0x64;
@@ -562,6 +607,9 @@ INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D0B0);
 INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_0019D310);
 #endif
 
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern const u32 k_vthdr_0019D328[2] = { 0, 0 };
+#endif
 INCLUDE_RODATA("nonmatchings/paf_11BFC0", D_0019D328);
 
 #if FW_VERSION == 100
