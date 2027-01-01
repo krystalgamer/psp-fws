@@ -894,7 +894,54 @@ INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CAB44);
 
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CAB8C);
 
+#if FW_VERSION < 200
+s32 func_000CAE24(u16 code) {
+    u16 i;
+    u16 hi;
+    u8 *p;
+    u16 *tbl;
+
+    i = 0;
+    tbl = D_000DB27C;
+    while (tbl[i + 1] != 0) {
+        if (tbl[i + 1] == code) {
+            return (s16)tbl[i];
+        }
+        i += 2;
+    }
+    hi = code >> 8;
+    if (hi == 0x25 || hi == 0x24) {
+        p = D_000F5BE6;
+    } else if (hi == 0x21) {
+        p = D_000F5B94;
+    } else {
+        return func_000CAF5C(code);
+    }
+    while (1) {
+        if (*p == 0xFF) {
+            return func_000CAF5C(code);
+        }
+        if (*p++ != 0 && *p == (u8)code) {
+            p--;
+            break;
+        }
+        p++;
+    }
+    i = 0;
+    while (!(p < D_000F5B94 + D_000DB3A8[i])) {
+        i++;
+        if (i >= 3) {
+            break;
+        }
+    }
+    if (i != 0) {
+        i--;
+    }
+    return (s16)((D_000DB3A4[i] << 8) | *p);
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0ABE50", func_000CAE24);
+#endif
 
 #if FW_VERSION < 200
 s32 func_000CAF5C(u16 code) {

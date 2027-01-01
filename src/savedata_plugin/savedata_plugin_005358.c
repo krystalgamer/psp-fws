@@ -176,13 +176,8 @@ static inline s32 junk() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_00022070::Class_00022070() : Class_00021038(junk(), junk()) {
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
-Class_00022070::Class_00022070() {
 }
 #endif
 

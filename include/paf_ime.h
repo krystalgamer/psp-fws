@@ -100,6 +100,18 @@ struct ImeMorph {
     u8 unk0F;
 };
 
+/* entry of the learned-word index (PafImeEngine::unk368) */
+struct ImeIndexEntry {
+    u8 unk00[7];
+    u8 unk07;
+    u8 unk08;
+    u8 unk09[0x15];
+    u8 first; /* range in PafImeEngine::morphs, may wrap around */
+    u8 last;
+    u8 hasRange;
+    u8 unk21[3];
+};
+
 /* one part (stem or ending) of a candidate word */
 struct ImeWordPart {
     u16 score;
@@ -170,6 +182,15 @@ struct ImeSearch {
     struct ImeRing *ring;
     u32 resultSize;
     struct ImeResult *result;
+};
+
+/* the text typed so far */
+struct ImeInput {
+    s16 unk0;
+    u8 unk2;
+    u8 cursor;
+    u8 len;
+    u8 text[20];
 };
 
 /* one segment (bunsetsu) of the converted text */

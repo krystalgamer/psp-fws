@@ -282,6 +282,61 @@ def emit(entries, versions):
     return "".join(out).rstrip("\n") + "\n"
 
 
+def edit_lines(text, versions, fn):
+    """TEXT with fn(line, vers) in place of every non-preprocessor line; vers: the versions compiling the line
+    (conditions other than FW_VERSION tests count as true). Everything fn returns unchanged stays byte-identical,
+    unlike parse() + emit(), which re-groups the whole file."""
+    allv = frozenset(versions)
+    cur, stack, out = allv, [], []  # stack: (versions around the chain, versions left for #elif/#else or None)
+    for ln in text.splitlines(keepends=True):
+        m = re.match(r"^\s*#\s*(if|ifdef|ifndef|elif|else|endif)\b(.*)$", ln.rstrip("\n"))
+        if not m:
+            out.append(fn(ln, cur))
+            continue
+        out.append(ln)
+        d, cond = m[1], re.sub(r"/\*.*?\*/|//.*$", "", m[2]).strip()
+        if d.startswith("if"):
+            try:
+                vs = frozenset(v for v in cur if evaluate(cond, v)) if d == "if" and "FW_VERSION" in cond else None
+            except ValueError:
+                vs = None
+            stack.append((cur, None if vs is None else cur - vs))
+            cur = cur if vs is None else vs
+        elif not stack:
+            raise ValueError(f"#{d} without #if")
+        elif d == "endif":
+            cur = stack.pop()[0]
+        else:
+            outer, rest = stack[-1]
+            if rest is not None:
+                cur = frozenset(v for v in rest if evaluate(cond, v)) if d == "elif" else rest
+                stack[-1] = (outer, rest - cur)
+    if stack:
+        raise ValueError("#if without #endif")
+    return "".join(out)
+
+
+def active(text, versions):
+    """{version: its non-blank, non-preprocessor lines}: what an edit must keep for the versions it isn't about."""
+    res = {v: [] for v in versions}
+
+    def one(ln, vs):
+        if ln.strip():
+            for v in vs:
+                res[v].append(ln.strip())
+        return ln
+    edit_lines(text, versions, one)
+    return res
+
+
+def jobs(default=4):
+    """Parallel single-job builds a tool may run: what the caller allowed for regress.sh."""
+    import os
+    if "REGRESS_JOBS" in os.environ or "MAKE_JOBS" in os.environ:
+        return max(1, int(os.environ.get("REGRESS_JOBS", "1")) * int(os.environ.get("MAKE_JOBS", "1")))
+    return default
+
+
 def dedupe(entries):
     """Merge identical items compiled by disjoint version sets when no version
     of one compiles anything between them (each version's code is unchanged)."""

@@ -987,3 +987,4 @@ func_0000DB5C_v150 = 0x0000DB5C; // type:func rom:0xDBDC
 // shared names (tools/add_version.py) end
 D_00011F64 = 0x000131B0;
 D_00011FB8 = 0x00013204;
+D_00012248_pool = 0x00012248; // type:f32 the pool entry of a function the linker dropped

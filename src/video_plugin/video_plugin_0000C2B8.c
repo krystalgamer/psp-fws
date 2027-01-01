@@ -50,6 +50,8 @@ struct ObjC2B8 {
 #endif
 
 #if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041904);
+
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041910);
 #endif
 
@@ -439,6 +441,8 @@ s32 ObjC8A8::Method_C7A8(s32 a1, s32 a2, s32 a3, s32 a4, S28_C8A8 s, bool flag) 
     }
     return 2;
 }
+
+INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041904);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041910);
 
@@ -952,26 +956,30 @@ s32 func_0000D3C0(s32 *arg0) {
 s32 func_0000D3FC(VideoStateObj *arg0) {
     return arg0->unk3C;
 }
+#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern "C" void func_00001CB4(VideoCtrlHost *arg0, s32 arg1);
+
 extern "C" void func_0000D404(u8 *arg0, s32 arg1, u8 keep) {
 #else
 extern "C" void func_0000D404(u8 *arg0, s32 arg1) {
 #endif
     *(s32 *) (arg0 + 0x3C) = arg1;
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150
     if (keep) *(s32 *) (arg0 + 0x40) = arg1;
 #endif
     if (*(void **) (arg0 + 0x10) != 0) {
         s32 m;
         switch (arg1) { case 1: m = 1; break; case 2: m = 2; break; case 3: m = 3; break; case 0: default: m = 0; break; }
+#if FW_VERSION >= 150
+        func_00001CB4(*(void **) (arg0 + 0x10), m);
+#else
         func_00001AE8(*(void **) (arg0 + 0x10), m);
+#endif
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0000C2B8", func_0000D404);
 #endif
 
 #if FW_VERSION < 201
@@ -1551,6 +1559,8 @@ extern "C" s32 func_0000F4C8(PlayerHolder *holder) {
     }
     return r;
 }
+
+INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041904);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_0000C2B8", D_00041910);
 #endif

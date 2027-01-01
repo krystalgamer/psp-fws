@@ -1,0 +1,2929 @@
+/* cflags: -O2 -ffunction-sections */
+/* cst[100,103,150,152]: unmerged */
+/* cst-include: pool */
+/* lang: c++ */
+/* the object of Class_00062608 (the list page): strings, float pool, vtables */
+#define INCLUDE_ASM_FUNCTION_SECTIONS 1
+
+#include "common.h"
+#include "msvideo_plugin_decls.h"
+
+#if FW_VERSION < 201
+struct V460C {
+    void *f0[0x49 + LAYOUT_103_P4 / 4];
+    s32 (*v124)(void *, s32, u32 *);
+};
+struct S460C {
+    u8 p0[8];
+    V460C **f8;
+    u8 pC[0x18];
+    u32 f24;
+    u32 f28;
+#if FW_VERSION >= 103
+    s32 Method_460C(s32 a1, s32 a2);
+#else
+    void Method_460C(s32 a1, s32 a2);
+#endif
+};
+#endif
+
+#if FW_VERSION == 100
+s32 func_000056C0(s32 a);
+
+s32 func_000056F8(s32 a);
+#endif
+
+#if FW_VERSION == 103
+s32 func_00005730(s32 arg0, s32 arg1);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_00005730(s32 arg0, s32 arg1);
+#endif
+
+#if FW_VERSION == 100
+s32 func_00005730(s32 arg0, s32 arg1);
+#endif
+
+#if FW_VERSION < 201
+namespace paf {
+struct DateTime {
+    u16 year, month, day, hour, min, sec;
+    u32 usec;
+    s32 Format(wchar_t *, u32, const wchar_t *);
+};
+}
+#endif
+
+#if FW_VERSION == 100
+extern "C" {
+    extern const u16 D_00061944[];
+    extern const char D_0006194C[];
+    extern const char D_00061960[];
+    extern const char D_0006197C[];
+    bool func_00018EF0(void *, s32, void *);
+}
+#endif
+
+#if FW_VERSION < 201
+struct Str5A70 {
+    VWStr s;
+    s32 pad8[3];
+    Str5A70(const u16 *p) {
+        s.Assign(p);
+    }
+};
+struct DateTime5A70 : paf::DateTime {
+    DateTime5A70(u16 y, u16 mo, u16 d, u16 h, u16 mi, u16 s_, u32 us) {
+        year = y; month = mo; day = d; hour = h; min = mi; sec = s_; usec = us;
+    }
+};
+/* what the content list knows about one item (func_00018EF0); flags: 2 = date, 4 = playing time, 8 = file size */
+struct Info5A70 {
+    u32 flags;
+    s32 year;
+    u8 month;
+    u8 day;
+    u8 hour;
+    u8 min;
+    u32 size;
+    s32 playTime[3];            /* hours, minutes, seconds */
+    s32 unk1C;
+};
+struct Item5A70 {
+    u32 f0;
+    const u16 *f4;
+    u32 f8;
+};
+struct Vec5A70 {
+    Item5A70 *begin;
+    s32 count;
+    Item5A70 &operator[](s32 i) { return begin[i]; }
+};
+struct List5A70 {
+    u8 pad0[0xC];
+    Vec5A70 vec;
+};
+struct Global5A70 {
+    u8 pad0[0x24];
+    List5A70 *list;
+    u32 pad28;
+    s32 idx;
+};
+struct TextWidget5A70 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual void SetText(const Str5A70 &, s32);
+};
+struct Obj5A70 {
+    u32 pad0;
+    void *f4;
+    u8 pad8[0xC];
+    paf::PhWidget *f14;
+    u8 pad18[0x8];
+    TextWidget5A70 *f20;
+    TextWidget5A70 *f24;
+    TextWidget5A70 *f28;
+};
+
+struct Obj5D00 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28();
+};
+struct PageItemEFE4;
+extern "C" s32 func_0000EF10(struct PageItemEFE4 *);
+extern "C" void func_0000D7B8(VideoStateObj *, float);
+extern "C" void func_00000C38(s32, s32, void (*)(void));
+
+struct Page5E30 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3(); /* +0x0C */
+    virtual void v4(); /* +0x10 */
+    virtual void v5();
+    virtual void v6(); /* +0x18 */
+    virtual void v7();
+    virtual void v8();
+    virtual s32 v9(); /* +0x24 */
+    virtual void v10(); /* +0x28 */
+    u8 pad4[0xC];
+    u8 m10;
+    s32 m14;
+    u8 m18;
+};
+
+struct PageItemEFE4;
+extern "C" void func_0000D888(struct ObjD888 *o, bool a, float t);
+extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *);
+
+struct Alloc6080 { ~Alloc6080() {} };
+struct O0D820;
+extern "C" void func_0000D820(O0D820 *, f32);
+extern "C" void func_0000B950(struct Unk_D_000663E8 *, s32);
+
+struct VStr6080 {
+    Str_000069E4 s;
+    VStr6080() { s.buf = (char *)&PRX_ZERO; s.len = 0; }
+    VStr6080(const char *src, const Alloc6080 & = Alloc6080()) {
+        s.buf = (char *)&PRX_ZERO;
+        s.len = 0;
+        s.Assign(src);
+    }
+    VStr6080(const VStr6080 &o) {
+        s.buf = (char *)&PRX_ZERO;
+        s.len = 0;
+        (VStr &)s = (const VStr &)o.s;
+    }
+    VStr6080 &append(const char *b, s32 n) {
+        return *(VStr6080 *)&s.Append(b, n);
+    }
+    VStr6080 operator+(const char *b) const {
+        VStr6080 r(*this);
+        return r.append(b, sce_paf_private_strlen((s32)b));
+    }
+};
+#endif
+
+#if FW_VERSION == 100
+extern "C" VStr6080 func_00019250(void *, s32);
+#endif
+
+#if FW_VERSION < 201
+struct Obj6080 { s32 w0; s32 m4; };
+struct Glob6080 {
+    u8 pad0[0x24];
+    void *m24;
+    s32 m28;
+    s32 m2C;
+};
+
+struct Alloc51E0 { ~Alloc51E0() {} };
+
+struct Str51E0 {
+    Str_000069E4 s;
+    void init() { s.buf = (char *)&PRX_ZERO; s.len = 0; }
+    Str51E0(const Alloc51E0 & = Alloc51E0()) { init(); }
+    Str51E0(const char *src, const Alloc51E0 & = Alloc51E0()) {
+        s.buf = (char *)&PRX_ZERO;
+        s.len = 0;
+        s.Assign(src);
+    }
+    Str51E0(const Str51E0 &o) {
+        s.buf = (char *)&PRX_ZERO;
+        s.len = 0;
+        (VStr &)s = (const VStr &)o.s;
+    }
+    Str51E0 &operator=(const Str51E0 &o) {
+        (VStr &)s = (const VStr &)o.s;
+        return *this;
+    }
+    Str51E0 &append(const char *b) {
+        return *(Str51E0 *)&s.Append(b, sce_paf_private_strlen((s32)b));
+    }
+    Str51E0 operator+(const char *b) const {
+        return Str51E0(*this).append(b);
+    }
+};
+
+struct Panel64E8 { u8 pad[0x1FE]; u8 unk1FE; u8 unk1FF; };
+struct O0D820;
+extern "C" void func_0000D820(O0D820 *o, float f);
+
+struct S_B0AC;
+
+struct Dlg6628 {
+    void **vt;
+    u8 p4[0xC];
+    bool unk10;
+    u8 p11[3];
+    s32 unk14;
+    u8 unk18;
+};
+
+#define CLOSE_DLG_6628(ptr) do { \
+    Dlg6628 *d = (Dlg6628 *)(ptr); \
+    if (d != 0 && d->unk10 != 0) { \
+        typedef s32 (*Fn24)(Dlg6628 *); \
+        typedef void (*Fn0C)(Dlg6628 *); \
+        typedef void (*Fn28)(Dlg6628 *); \
+        typedef void (*Fn18)(Dlg6628 *); \
+        if (((Fn24)d->vt[0x24 / 4])(d) != 0) { \
+            ((Fn0C)d->vt[0x0C / 4])(d); \
+            Dlg6628 *next = 0; \
+            if (d->unk18 != 0) { \
+                if (func_0000EF10((struct PageItemEFE4 *)d) == 0) { \
+                    next = (Dlg6628 *)func_0000EFE4((PageItemEFE4 *)d); \
+                } \
+            } \
+            d->unk10 = 0; \
+            d->unk14 = 0; \
+            if (next != 0 && func_0000EF10((struct PageItemEFE4 *)next) == 0) { \
+                ((Fn28)next->vt[0x28 / 4])(next); \
+                ((Fn18)next->vt[0x18 / 4])(next); \
+            } \
+        } \
+    } \
+} while (0)
+
+extern "C" {
+    extern const u16 D_00061B08[];
+    extern const char D_00061B18[];
+    s32 func_00001FE0(u16 *, s32, s32, s32, s32);
+}
+
+#define CAST_INFOLIST(W) \
+    (((W) != 0 && ((paf::PhWidget *) (W))->vIsInherit(paf::PhInfoList::WidgetType())) ? (TextWidget5A70 *) (W) : (TextWidget5A70 *) 0)
+
+struct V762C {
+    void *f0[4];
+    void (*v10)(void *);
+    void *f14;
+    void (*v18)(void *);
+    void *f1C[3];
+    void (*v28)(void *);
+};
+struct S762C {
+    V762C *vt;
+    u8 p4[0xC];
+    bool f10;
+    u8 p11[7];
+    u8 f18;
+};
+extern "C" void func_0000D888(struct ObjD888 *o, bool a, float t);
+struct PageItemEFE4;
+extern "C" s32 func_0000EF10(struct PageItemEFE4 *);
+
+struct VAlloc7988 { ~VAlloc7988() {} };
+struct WStr6A14 {
+    VWStr s;
+    s32 unk8;
+    WStr6A14(const u16 *t, const VAlloc7988 &a = VAlloc7988()) {
+        s.Assign(t);
+    }
+};
+struct Obj7988 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual s32 vB0(const WStr6A14 &, u32);
+};
+struct Param7988 {
+    s32 unk0, unk4, unk8, unkC;
+};
+
+struct Sub7A00 {
+    u8 pad0[0x50];
+    s32 f50;
+};
+
+struct Glb7A00 {
+    s32 f0;
+    Sub7A00 *f4;
+};
+
+struct FwAE30;
+
+extern "C" void func_00007B40(void);
+
+struct Ev7B78 {
+    u32 unk0;
+    u32 unk4;
+    u32 unk8;
+    s32 unkC;
+};
+struct Dlg7B78 {
+    void **vt;
+    void *unk4;
+    u8 p8[8];
+    bool unk10;
+    u8 p11[3];
+    s32 unk14;
+    u8 unk18;
+    u8 p19[7];
+    void *unk20;
+};
+struct S_B3E0;
+extern "C" {
+void func_00007B40(void);
+void func_0000B3E0(S_B3E0 *, float);
+s32 func_0000C83C(struct ObjC83C *obj);
+}
+
+#define VCALL_7B78(obj, off) (((void (*)(void *))(obj)->vt[(off) / 4])(obj))
+#define VCALL_R_7B78(obj, off) (((s32 (*)(void *))(obj)->vt[(off) / 4])(obj))
+
+#define OPEN_DLG_7B78(ptr) do { \
+    Dlg7B78 *p = (Dlg7B78 *)(ptr); \
+    if (p != 0) { \
+        if (p->unk10 == 0) { \
+            VCALL_7B78(p, 0x08); \
+            p->unk10 = 1; \
+            VCALL_7B78(p, 0x20); \
+        } \
+        if (p->unk18 != 0 && func_0000EF10((struct PageItemEFE4 *)p) == 0) { \
+            VCALL_7B78(p, 0x28); \
+            VCALL_7B78(p, 0x18); \
+        } \
+    } \
+} while (0)
+
+#define PAUSE_DLG_7B78(ptr) do { \
+    Dlg7B78 *p = (Dlg7B78 *)(ptr); \
+    if (p->unk10 != 0) { \
+        VCALL_7B78(p, 0x14); \
+        if (p->unk18 != 0 && func_0000EF10((struct PageItemEFE4 *)p) == 0) { \
+            Dlg7B78 *n = (Dlg7B78 *)func_0000EFE4((PageItemEFE4 *)p); \
+            if (n != 0 && func_0000EF10((struct PageItemEFE4 *)n) == 0) { \
+                VCALL_7B78(n, 0x28); \
+                VCALL_7B78(n, 0x18); \
+            } \
+        } \
+    } \
+} while (0)
+
+#define CLOSE_DLG_7B78(ptr) do { \
+    Dlg7B78 *p = (Dlg7B78 *)(ptr); \
+    if (p->unk10 != 0 && VCALL_R_7B78(p, 0x24) != 0) { \
+        VCALL_7B78(p, 0x0C); \
+        Dlg7B78 *n = 0; \
+        if (p->unk18 != 0 && func_0000EF10((struct PageItemEFE4 *)p) == 0) { \
+            n = (Dlg7B78 *)func_0000EFE4((PageItemEFE4 *)p); \
+        } \
+        p->unk10 = 0; \
+        p->unk14 = 0; \
+        if (n != 0 && func_0000EF10((struct PageItemEFE4 *)n) == 0) { \
+            VCALL_7B78(n, 0x28); \
+            VCALL_7B78(n, 0x18); \
+        } \
+    } \
+} while (0)
+#endif
+
+#if FW_VERSION == 103
+extern "C" void func_0000C244(S_B3E0 *, float);
+#endif
+
+#if FW_VERSION == 150
+extern "C" void func_0000C864(S_B3E0 *, float);
+#endif
+
+#if FW_VERSION == 152
+extern "C" void func_0000C864(S_B3E0 *, float);
+#endif
+
+#if FW_VERSION < 201
+struct Ev7F20 { s32 w0, w4; u32 w8; };
+struct Obj7F20 {
+    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual void v3(); virtual void v4(); virtual void v5();
+    virtual void v6(); virtual void v7(); virtual void v8();
+    virtual s32 v9(); virtual void v10();
+    u8 pad4[0xC];
+    bool m10;
+    s32 m14;
+    bool m18;
+};
+
+struct PageItemEFE4;
+extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *);
+
+struct Entry8238 {
+    s32 unk0;
+    const u16 *title;
+    s32 unk8;
+};
+struct List8238 {
+    u8 pad0[0xC];
+    Entry8238 *items;
+    s32 count;
+    const u16 *GetAt(s32 i) {
+        Entry8238 *p = items;
+        p += i;
+        return p->title;
+    }
+};
+struct Global8238 {
+    u8 pad0[0x24];
+    List8238 *list;
+    s32 unk28;
+    s32 idx;
+};
+struct Obj8238 {
+    s32 unk0;
+    paf::View *view;
+    u8 pad8[0x1C];
+    s32 unk24;
+    void Method_8238();
+};
+
+struct Page6F5C {
+    virtual void v0(); virtual void v4(); virtual void v8();
+    virtual void vC();
+    virtual void v10(); virtual void v14();
+    virtual void v18();
+    virtual void v1C(); virtual void v20();
+    virtual s32 v24();
+    virtual void v28();
+    u8 pad4[0xC];
+    bool f10;
+    u8 pad11[3];
+    s32 f14;
+    bool f18;
+    u8 pad19[7];
+    s32 f20;
+};
+struct PageItemEFE4;
+extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *);
+
+struct Obj84A0 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual s32 v9(); virtual void v10();
+    u8 pad4[0xC];
+    bool m10;
+    paf::PhWidget *m14;
+    bool m18;
+    u8 pad19[7];
+    s32 m20;
+};
+struct PageItemEFE4;
+extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *);
+
+struct PageItemEFE4;
+extern "C" s32 func_0000EF10(struct PageItemEFE4 *);
+struct V8644 {
+    void *f0[2];
+    void (*v8)(void *);
+    void *fC[3];
+    void (*v18)(void *);
+    void *f1C;
+    void (*v20)(void *);
+    void *f24;
+    void (*v28)(void *);
+};
+struct S8644 {
+    V8644 *vt;
+    u8 p4[0xC];
+    bool f10;
+    u8 p11[7];
+    u8 f18;
+    u8 p19[7];
+    s32 f20;
+    void Method_8644();
+};
+
+struct BtnDesc8898 {
+    const char *tex;
+    const char *label;
+    const char *pad8;
+};
+
+struct BtnTbl8898 {
+    BtnDesc8898 d[14];
+};
+
+struct VAlloc8898 {
+    ~VAlloc8898() {}
+};
+
+struct WStr8898 {
+    VWStr s;
+    s32 cap;
+    WStr8898(const u16 *t, const VAlloc8898 &a = VAlloc8898()) {
+        s.Assign(t);
+    }
+};
+
+struct TbWid8898 : public paf::PhWidget {
+    void SetTex(const paf::SurfaceRCPtr<paf::Surface> &t, s32 idx) {
+        SetTexture(t, idx);
+    }
+};
+
+struct Ev8F8C;
+struct Ev9228;
+struct Obj9228;
+extern "C" {
+void func_0001028C(void *, void *, s32);
+void func_00010C94(paf::PhWidget *);
+void func_00010CF8(paf::PhWidget *);
+void func_00008F8C(void *, Ev8F8C *);
+void func_00009100(s32, s32);
+void func_00008CD8(s32, s32 *);
+void func_00009228(void *, Ev9228 *, Obj9228 *);
+extern const BtnTbl8898 D_00061F5C;
+s32 sce_paf_private_sprintf(char *, const char *, ...);
+}
+
+struct Toolbar8898 {
+    u8 pad[0x460];
+    Toolbar8898(void *parent, s32 arg) {
+        func_0001028C(this, parent, arg);
+    }
+};
+
+struct Obj8898 {
+    u8 pad0[4];
+    paf::View *view4;
+    u8 pad8[0xC];
+    paf::PhWidget *m14;
+    u8 pad18[0xC];
+    TbWid8898 *m24;
+    s32 m28;
+    u8 pad2C[4];
+    u8 b30;
+    u8 b31;
+    u8 b32;
+    u8 pad33;
+    s32 m34;
+    void Method_8898();
+};
+
+struct Obj8CD8 {
+    u8 pad0[0x20];
+    s32 f20;
+    u8 pad24[0x10];
+    u32 f34;
+};
+
+struct Ev8F8C { s32 w0, w4; u32 w8; };
+struct Sub8F8C { s32 w0; u32 w4; };
+struct G8F8C {
+    u8 pad0[0x10];
+    u8 m10;
+    u8 pad11[0xF];
+    s32 m20;
+    void *m24;
+    Sub8F8C *m28;
+    u8 pad2C[8];
+    s32 m34;
+};
+
+struct Ev9228 { s32 w0, w4, w8; };
+struct Obj9228 {
+    u8 pad0[0x10];
+    u8 m10;
+    u8 pad11[0xF];
+    s32 m20;
+    u8 pad24[0xC];
+    u8 m30;
+    u8 m31;
+    u8 m32;
+};
+struct G65FC0 { u8 pad[0x34]; u32 m34; };
+
+struct SemaLock95DC {
+    s32 *sema;
+    SemaLock95DC(s32 *s) : sema(s) { sceKernelWaitSema(*sema, 1, 0); }
+    ~SemaLock95DC() { sceKernelSignalSema(*sema, 1); }
+};
+
+struct Msg95DC {
+    u32 w[6];
+};
+
+struct Queue95DC {
+    s32 w0;
+    s32 seq;
+    Msg95DC msg;
+    bool flag20;
+    u8 pad21[0x1B];
+    s32 sema3C;
+    s32 Method_95DC(Msg95DC msg);
+};
+
+struct Mbox_func_000096A8 { s32 unk0; s32 count; u8 pad8[0x1C]; void *val; bool flag; u8 pad[0x13]; s32 sema; };
+
+struct Mbox_func_00009724 { s32 unk0; s32 count; u8 pad8[0x24]; s32 val; bool flag; u8 pad[0xB]; s32 sema; };
+
+struct Mbox_func_00009798 { s32 unk0; s32 count; u8 pad8[0x2C]; s32 val; bool flag; u8 pad[0x3]; s32 sema; };
+
+struct MboxBuf { s32 w[6]; };
+struct Mbox_func_00009870 { s32 unk0; s32 count; MboxBuf buf; bool flag; u8 pad21[0x1B]; s32 sema; };
+
+struct Mbox_func_00009908 { s32 unk0; s32 count; u8 pad8[0x1C]; s32 val; bool flag; u8 pad[0x13]; s32 sema; };
+
+struct Mbox_func_00009978 { s32 unk0; s32 count; u8 pad8[0x24]; s32 val; bool flag; u8 pad[0xB]; s32 sema; };
+
+struct Mbox_func_000099E8 { s32 unk0; s32 count; u8 pad8[0x2C]; s32 val; bool flag; u8 pad[0x3]; s32 sema; };
+#endif
+
+#if FW_VERSION == 100
+u8 *func_00008668(void);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000939C);
+#endif
+
+#if FW_VERSION < 150
+#if FW_VERSION >= 103 && FW_VERSION < 201
+Class_00062608::Class_00062608(s32 arg1, s32 arg2) : Class_00062138_B(arg1, (s32) &D_000621C8, 1, 2), unk20(arg2), unk24(0), unk28(0), unk2C(-1), unk30(-1), unk34(0), unk35(0), unk50(0), unk54(0), unk58(0), unk59(0), unk5A(0), unk5B(0), unk5C_103(0) {
+#else
+Class_00062608::Class_00062608(s32 arg1, s32 arg2) : Class_00062138_B(arg1, (s32) &D_000621C8, 1, 2), unk20(arg2), unk24(0), unk28(0), unk2C(-1), unk30(-1), unk34(0), unk35(0), unk50(0), unk54(0), unk58(0), unk59(0), unk5A(0), unk5B(0) {
+#endif
+    unk198 = -1;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    unk1A0_103 = 0;
+    unk1A4_103 = -1;
+    unk1A8_103 = 0;
+    unk1AC_103 = 0;
+    unk1AD_103 = 0;
+#endif
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_00009E70);
+#endif
+
+#if FW_VERSION < 150
+Class_00062608::~Class_00062608() {
+    D_000663E8 = 0;
+    if (unk24 != 0) {
+        delete (Del24_62608 *) unk24;
+        unk24 = 0;
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", _ZN16Class_00062608_2D2Ev);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", _ZN16Class_00062608_2D1Ev);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", _ZN16Class_00062608_2D0Ev);
+#endif
+
+#if FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000621C8);
+
+struct SurfPtrAD88 {
+    paf::Surface *ptr;
+    SurfPtrAD88 &operator=(const paf::SurfaceRCPtr<paf::Surface> &o) {
+        func_0000E7B0((s32)this, (s32)o.ptr);
+        return *this;
+    }
+};
+
+struct SelfAD88 {
+    u8 pad0[0x4];
+    paf::View *view;
+    u8 pad8[0xC];
+    paf::PhWidget *f14;
+    u8 pad18[0xC];
+    s32 f24;
+    paf::PhXmList *f28;
+    u8 pad2C[0x2F];
+    u8 f5B;
+    u8 pad5C[0x100];
+    SurfPtrAD88 tex[15];
+    void Method_AD88();
+};
+
+struct EvB9D4;
+struct Ev0BFB4;
+
+extern "C" {
+void func_0001D9C0(s32, paf::View *);
+void func_00018AAC(s32);
+void func_0000B9D4(void *, EvB9D4 *);
+void func_0000BFB4(void *, Ev0BFB4 *);
+void scePaf_98A6C193(paf::PhWidget *, const SurfPtrAD88 &, const SurfPtrAD88 &, const vec4 &, const vec4 &, s32, s32);
+}
+
+#define WIDGET_CAST_AD88(expr) \
+    ((expr) != 0 && (expr)->vIsInherit(paf::PhXmList::WidgetType()) ? (paf::PhXmList *)(expr) : (paf::PhXmList *)0)
+#endif
+
+#if FW_VERSION == 100
+void SelfAD88::Method_AD88() {
+    this->tex[0] = this->view->GetTexture("tex_unknown");
+    this->tex[1] = this->view->GetTexture("tex_unknown_shadow");
+    this->tex[2] = this->view->GetTexture("tex_unknown_focus");
+    this->tex[3] = this->view->GetTexture("tex_broken");
+    this->tex[4] = this->view->GetTexture("tex_broken_shadow");
+    this->tex[5] = this->view->GetTexture("tex_broken_focus");
+    this->tex[6] = this->view->GetTexture("tex_playing");
+    this->tex[7] = this->view->GetTexture("tex_playing_shadow");
+    this->tex[8] = this->view->GetTexture("tex_focus");
+    this->tex[9] = this->view->GetTexture("tex_shadow");
+    this->tex[10] = this->view->GetTexture("tex_loading");
+    this->tex[11] = this->view->GetTexture("tex_loading_shadow");
+    this->tex[12] = this->view->GetTexture("tex_focus_line");
+    this->tex[13] = this->view->GetTexture("tex_focus_line_shadow");
+    this->tex[14] = this->view->GetTexture("tex_default_thumb");
+
+    if (this->f14 != NULL) {
+        this->f28 = WIDGET_CAST_AD88(this->f14->FindChild("msvideo_list", 0));
+        if (this->f28 != NULL) {
+            this->f28->SetItemType(6, 0xFFFF);
+            this->f28->SetCallBack(0x10001, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000BFB4, NULL);
+            vec4 pos(-47.0f, 21.0f, 0.0f, 1.0f);
+            vec4 col(-1.0f, -1.0f, -1.0f, -1.0f);
+            scePaf_98A6C193(this->f28, this->tex[6], this->tex[7], pos, col, 0x3C, 0x1E);
+        }
+        this->f14->SetCallBack(0x80004, (void (*)(paf::PhWidget*, paf::PhEvent*, void*))func_0000B9D4, NULL);
+    }
+
+    s32 p = (s32)::operator new(0x20);
+    func_0001D9C0(p, this->view);
+    this->f24 = p;
+    if (p != 0) {
+        func_00018A14((VideoStateObj *)((void *)p), (s32)this);
+        func_00018AAC(this->f24);
+    }
+    this->f5B = 0;
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_0006258C);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062590);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062594);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062598);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_0006258C);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062590);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062594);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062598);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_0006258C);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062590);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062594);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062598);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000AD88);
+#endif
+
+#if FW_VERSION == 103
+void func_0000B6AC(MsvHostCtrl *arg0, s32 arg1, s32 arg2) {
+    s32 temp_v0;
+
+    temp_v0 = arg0->unk2C;
+    if (temp_v0 == 0) {
+
+    } else {
+        func_00020360((struct Obj20360 *) temp_v0, arg1, arg2);
+    }
+}
+
+void func_0000B6DC(MsvHostCtrl *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = arg0->unk2C;
+    if (temp_v0 == 0) {
+
+    } else {
+        func_000203F4(temp_v0);
+    }
+}
+
+struct DispOwnerfunc_0000A670 { u8 pad0[0x1A8]; struct Dispfunc_0000A670 { u8 pad0[0x340]; s32 mode; } *disp; };
+
+extern "C" void func_0000A670(DispOwnerfunc_0000A670 *owner, s32 mode) {
+    if (owner->disp != 0) {
+        owner->disp->mode = mode;
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000A8AC);
+
+void func_0000B6AC(MsvHostCtrl *arg0, s32 arg1, s32 arg2) {
+    s32 temp_v0;
+
+    temp_v0 = arg0->unk2C;
+    if (temp_v0 == 0) {
+
+    } else {
+        func_00020360((struct Obj20360 *) temp_v0, arg1, arg2);
+    }
+}
+
+void func_0000B6DC(MsvHostCtrl *arg0) {
+    s32 temp_v0;
+
+    temp_v0 = arg0->unk2C;
+    if (temp_v0 == 0) {
+
+    } else {
+        func_000203F4(temp_v0);
+    }
+}
+
+void func_0000A9AC(struct Unk_D_000663E8 *arg0, s32 arg1, s32 arg2) {
+    MsvZoomCtrl *temp_v0;
+
+    temp_v0 = arg0->zoom1AC;
+    if (temp_v0 != NULL) {
+        temp_v0->unk340 = arg1;
+        temp_v0->unk344 = arg2;
+    }
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000B728);
+#endif
+
+#if FW_VERSION == 100
+s32 func_0000B728(struct Unk_D_000663E8 *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = arg0->unk20;
+    if ((temp_a0 != 0) && (arg0->unk30 >= 0)) {
+        func_00003EFC(temp_a0);
+    }
+    if (arg0->flag34 == 0) {
+
+    } else {
+        func_00001AD0(0, 1);
+    }
+    arg0->list28 = 0;
+    arg0->unk30 = -1;
+    func_0000E7B0((s32) ((u8 *) arg0 + 0x15C), 0);
+    func_0000E7B0((s32) ((u8 *) arg0 + 0x160), 0);
+    func_0000E7B0((s32) ((u8 *) arg0 + 0x164), 0);
+    func_0000E7B0((s32) ((u8 *) arg0 + 0x168), 0);
+    func_0000E7B0((s32) ((u8 *) arg0 + 0x16C), 0);
+    func_0000E7B0((s32) ((u8 *) arg0 + 0x170), 0);
+    func_0000E7B0((s32) ((u8 *) arg0 + 0x174), 0);
+    func_0000E7B0((s32) ((u8 *) arg0 + 0x178), 0);
+    func_0000E7B0((s32) ((u8 *) arg0 + 0x17C), 0);
+    func_0000E7B0((s32) ((u8 *) arg0 + 0x180), 0);
+    func_0000E7B0((s32) ((u8 *) arg0 + 0x184), 0);
+    func_0000E7B0((s32) ((u8 *) arg0 + 0x188), 0);
+    func_0000E7B0((s32) ((u8 *) arg0 + 0x18C), 0);
+    func_0000E7B0((s32) ((u8 *) arg0 + 0x190), 0);
+    func_0000E7B0((s32) ((u8 *) arg0 + 0x194), 0);
+    return 1;
+}
+#endif
+
+#if FW_VERSION < 201
+void func_0000B890(void) {
+
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000AB30);
+#endif
+
+#if FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062330);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000A7E0);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000ACDC);
+#endif
+
+#if FW_VERSION < 201
+extern "C" void func_0000BD10(struct ObjBD10 *, f32);
+struct Obj9C08 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28();
+    u8 pad4[0xC];
+    bool b10;
+    u8 pad11[7];
+    u8 b18;
+    u8 pad19[0xF];
+    void *list28;
+    u8 pad2C[4];
+    s32 w30;
+    u8 b34;
+};
+#endif
+
+#if FW_VERSION == 100
+extern "C" void func_00009C08(MsvPageCtl *obj) {
+    if (!obj->f10) {
+        obj->v8();
+        obj->f10 = true;
+        obj->v20();
+    }
+    if (obj->f18) {
+        if (func_0000EF10((struct PageItemEFE4 *)obj) == 0) {
+            obj->v28();
+            obj->v18();
+        }
+    }
+    if (obj->list28 != 0 && obj->b34) {
+        obj->list28->Redraw(obj->w30);
+    }
+    func_0000BD10((ObjBD10 *)obj, 200.0f);
+}
+#endif
+
+#if FW_VERSION < 201
+extern "C" void func_0000BD10(struct ObjBD10 *, f32);
+struct ObjBB50 {
+    u8 pad0[0x28];
+    paf::PhXmList *unk28;
+    s32 unk2C;
+    s32 unk30;
+    u8 unk34;
+};
+#endif
+
+#if FW_VERSION == 100
+extern "C" void func_0000BB50(ObjBB50 *arg0, u8 arg1) {
+    arg0->unk34 = arg1;
+    if (arg0->unk28 != 0) {
+        arg0->unk28->Redraw(arg0->unk30);
+        if (arg1 != 0) {
+            f32 dur = 0.5f;
+            arg0->unk28->AnimIconPlay(arg0->unk30, dur);
+        } else {
+            arg0->unk28->AnimIconStop(arg0->unk30);
+            arg0->unk30 = -1;
+        }
+    }
+    func_0000BD10((ObjBD10 *)arg0, 0.0f);
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000BB50);
+#endif
+
+#if FW_VERSION < 201
+struct PageBC20 {
+    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual void vC(); virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C(); virtual void v20(); virtual s32 v24();
+    virtual void v28();
+    u8 pad4[0xC];
+    u8 f10;
+    u8 pad11[7];
+    u8 f18;
+    u8 pad19[0xF];
+    paf::PhXmList *list;
+    u8 pad2C[0x9];
+    u8 f35;
+};
+struct PageItemEFE4;
+extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *);
+
+extern "C" M2C_UNK func_0000BC20(float f, MsvPageCtl *obj) {
+    if (obj->f10 != 0) {
+        if (obj->list28 != 0) {
+            obj->list28->FocusOut(0.0f);
+            obj->list28->HideFade(f, true, 0);
+        }
+        if (obj->f10 != 0) {
+            obj->v14();
+            if (obj->f18 != 0 && func_0000EF10((struct PageItemEFE4 *)(obj)) == 0) {
+                MsvPageCtl *next = (MsvPageCtl *)func_0000EFE4((PageItemEFE4 *)obj);
+                if (next != 0 && func_0000EF10((struct PageItemEFE4 *)(next)) == 0) {
+                    next->v28();
+                    next->v18();
+                }
+            }
+        }
+        obj->b35 = 0;
+    }
+}
+
+extern "C" void func_0000BE28(struct ObjBE28 *, float);
+struct ObjBD10 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10();
+    u8 pad4[0xC];
+    bool m10;
+    s32 m14;
+    bool m18;
+    u8 pad19[0xF];
+    paf::PhXmList *m28;
+    void ShowList(float f);
+};
+
+void ObjBD10::ShowList(float f) {
+    ObjBD10 *self = this;
+    if (self->m10) {
+        self->v4();
+        if (self->m18 && func_0000EF10((struct PageItemEFE4 *)(self)) == 0) {
+            self->v10();
+            self->v6();
+        }
+    }
+    if (self->m28 != 0) {
+        self->m28->FocusIn(0.0f);
+        if (f != 0.0f) {
+            paf::PhWidget *w = (paf::PhWidget *)self->m28;
+            w->vfunc54(1, 0.0f);
+            w->KillTimerCB(0x1000003);
+        }
+        self->m28->ShowFade(f, true, 0);
+    }
+    func_0000BE28((ObjBE28 *)self, f);
+}
+
+extern "C" const char D_00062330[];
+struct ObjBE28 {
+    u8 pad[0x28];
+    paf::PhWidget *m28;
+    void MoveList(float f);
+};
+#endif
+
+#if FW_VERSION < 150
+void ObjBE28::MoveList(float f) {
+    ObjBE28 *self = this;
+    if (self->m28 == 0) return;
+    paf::View *v = (paf::View *)paf::View::Find(D_00062330);
+    if (v == 0) return;
+    void *iface = v->GetInterface(1);
+    if (iface == 0) return;
+    vec4 pos = (*(vec4 (**)(s32))((u8 *)iface + 0x24))(3);
+    if (f != 0.0f) {
+        vec4 p2;
+        p2.x = pos.x - 30.0f;
+        p2.y = pos.y;
+        p2.z = pos.z;
+        p2.w = 1.0f;
+        self->m28->SetPos(p2);
+        self->m28->SetAnim(0x1000001, (f * 170.0f) / 200.0f, (f * 30.0f) / 200.0f, 4, pos);
+    } else {
+        self->m28->SetPos(pos);
+    }
+    (*(void (**)(s32))((u8 *)iface + 0x18))(1);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000BE28);
+#endif
+
+#if FW_VERSION < 201
+struct Ev0BFB4 {
+    s32 f0;
+    u32 f4;
+    u32 f8;
+};
+
+struct Mgr0BFB4 {
+    u8 pad0[0x34];
+    u8 f34;
+};
+
+extern "C" void func_0000BFB4(void *arg0, Ev0BFB4 *ev) {
+    u32 code = ev->f8;
+    if ((code >> 8) & 0x80) {
+        return;
+    }
+    switch (code & 0xFF) {
+    case 4:
+    case 7:
+    case 80:
+        if (D_000663E8 != 0) {
+            func_0000C9E8((s32) D_000663E8, 1);
+        }
+        break;
+    case 5:
+    case 6:
+        if (D_000663E8 != 0 && D_000663E8->flag34 != 0) {
+            func_0000C9E8((s32) D_000663E8, 2);
+        }
+        break;
+    case 1:
+    case 2:
+        break;
+    case 0:
+    case 3:
+    default:
+        ev->f4 = (ev->f4 & 0xFFF0FFFF) | 0x40000;
+        break;
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062484);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062494);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624A0);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624B8);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624CC);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_0004A474);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062504);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_0006250C);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062510);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062528);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062550);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062578);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062484);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062494);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624A0);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624B8);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624CC);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_0004A474);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062504);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_0006250C);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062510);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062528);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062550);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062578);
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062484);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062494);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624A0);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624B8);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624CC);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062504);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_0006250C);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00046D64);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062510);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062528);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062550);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062578);
+#endif
+
+#if FW_VERSION == 100
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062484);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062494);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624A0);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624B8);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000624CC);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062504);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_0006250C);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00046D64);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062510);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062528);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062550);
+
+INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062578);
+#endif
+
+#if FW_VERSION < 201
+struct Ev_C06C {
+    s32 w0, w4;
+    u32 w8;
+    s32 wC;
+};
+
+struct S_C06C {
+    u8 pad0[0x2C];
+    s32 w2C;
+    u8 pad30[5];
+    u8 b35;
+    u8 pad36[0x22];
+    u8 b58;
+};
+
+extern "C" void func_0000C06C(MsvPageCtl *obj, s32 a1, struct Ev_C06C *ev, M2C_UNK a3) {
+    if ((ev->w8 >> 8) & 0x80) return;
+    s32 idx = ev->wC;
+    obj->unk2C = idx;
+    if (idx < 0) return;
+    if (obj->b58) return;
+    MsvPageCtl *p = D_00065FB8;
+    if (p != 0) {
+        if (!p->f10) {
+            p->v8();
+            p->f10 = true;
+            p->v20();
+        }
+        if (p->f18) {
+            if (func_0000EF10((struct PageItemEFE4 *)p) == 0) {
+                p->v28();
+                p->v18();
+            }
+        }
+    }
+    obj->b35 = 1;
+}
+
+extern char D_00062484[];
+extern char D_00062494[];
+#endif
+
+#if FW_VERSION == 103
+extern "C" void func_0000CE04(void *);
+extern "C" void func_0000C9F8(void *, void (*)(void), s32);
+extern "C" void func_0000AF60(void);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_0000D658(void *);
+extern "C" void func_0000D130(void *, void (*)(void), s32);
+extern "C" void func_0000B43C(void);
+#endif
+
+#if FW_VERSION < 201
+extern "C" void func_0000C14C(void *arg0, s32 arg1, s32 *arg2) {
+    paf::View *view;
+    if (((u32) arg2[2] >> 8) & 0x80) {
+        return;
+    }
+    view = (paf::View *) paf::View::Find(D_00062484);
+    if (view != NULL) {
+        view->PlaySound(D_00062494);
+    }
+#if FW_VERSION == 100
+    func_00002188(((MsvFlag34 *)arg0)->unk34 ? 3 : 2);
+#elif FW_VERSION == 103
+    func_0000CE04(arg0);
+    func_0000C9F8(arg0, func_0000AF60, 0);
+#else
+    func_0000D658(arg0);
+    func_0000D130(arg0, func_0000B43C, 0);
+#endif
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000AF60);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000B43C);
+#endif
+
+#if FW_VERSION < 201
+struct ItemA2E4 {
+    s32 unk0;
+    const u16 *title;
+    s32 unk8;
+};
+struct ListA2E4 {
+    u8 p0[0xC];
+    ItemA2E4 *items;
+    s32 count;
+    const u16 *GetAt(s32 i) {
+        ItemA2E4 *p = items;
+        p += i;
+        return p->title;
+    }
+};
+struct JobA2E4 {
+    s32 idx;
+    char path[0x100];
+};
+struct ObjA2E4 {
+    u8 p0[4];
+    s32 view;
+    u8 p8[0x1C];
+    ListA2E4 *list;
+    paf::PhXmList *xmlist;
+    u8 p2C[4];
+    s32 focus;
+    u8 p34[0x28];
+    u16 buf5C[0x80];
+    s32 s15C;
+    s32 s160;
+    s32 s164;
+    s32 s168;
+    s32 s16C;
+    s32 s170;
+    u8 p174[0x10];
+    s32 s184;
+    s32 s188;
+    s32 s18C;
+    s32 s190;
+};
+struct EvA2E4 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+    s32 idx;
+};
+
+struct ArgB7C4;
+extern "C" {
+    extern const char D_000624A0[];
+    extern const char D_000624B8[];
+    extern const char D_000624CC[];
+    s32 func_000192F4(void *, s32);
+    s32 func_0000DAF4(struct ObjDAF4 *);
+    void func_0000B7C4(void *, ArgB7C4 *, s32, s32);
+}
+
+static inline s32 vcallA8_a2e4(void *o, void *a1, s32 a2) {
+    return ((s32 (*)(void *, void *, s32))(*(void ***)o)[0xA8 / 4])(o, a1, a2);
+}
+static inline void vcallB0_a2e4(void *o, void *a1, s32 a2) {
+    ((void (*)(void *, void *, s32))(*(void ***)o)[0xB0 / 4])(o, a1, a2);
+}
+static inline void vcall6C_a2e4(void *o, s32 a1, s32 a2) {
+    ((void (*)(void *, s32, s32))(*(void ***)o)[0x6C / 4])(o, a1, a2);
+}
+#endif
+
+#if FW_VERSION == 100
+extern "C" M2C_UNK func_0000A2E4(MsvPageCtl *obj, s32 a1, struct EvA2E4 *ev, s32 a3) {
+    s32 idx = ev->idx;
+    ListA2E4 *list = (ListA2E4 *) obj->f24;
+    if (list != 0 && idx >= 0 && idx < list->count) {
+        switch (func_000192F4(list, idx)) {
+            case 0: {
+                s32 key = idx << 16;
+                vcallA8_a2e4(obj->list28, &obj->s184, key);
+                vcallA8_a2e4(obj->list28, &obj->s188, key | 0xE);
+                JobA2E4 *job = (JobA2E4 *) func_00008668();
+                if (job != 0) {
+                    job->idx = idx;
+                    {
+                        VStr6080 path = func_00019250((void *) obj->f24, idx);
+                        sce_paf_private_strcpy(job->path, path.s.buf);
+                    }
+                    Job_Start(0, (s32) func_0000DAF4, (s32) job, -1, -1, (s32) func_0000B7C4);
+                }
+                ListA2E4 *l = (ListA2E4 *) obj->f24;
+                const u16 *title = (idx < 0 || idx >= l->count) ? (const u16 *) 0 : l->GetAt(idx);
+                {
+                    WStr6A14 s(title != 0 ? title : (const u16 *) scePaf_BB3CBD19((s32) obj->view, (M2C_UNK *) D_000624B8, -1), VAlloc7988());
+                    vcallB0_a2e4(obj->list28, &s, key | 4);
+                }
+                Info5A70 info;
+                func_00018EF0((void *) obj->f24, idx, &info);
+                obj->FormatItemInfo(obj->buf5C, 0x100, &info);
+                {
+                    WStr6A14 s(obj->buf5C, VAlloc7988());
+                    vcallB0_a2e4(obj->list28, &s, key | 5);
+                }
+                vcallA8_a2e4(obj->list28, &obj->s18C, key | 0xA);
+                vcallA8_a2e4(obj->list28, &obj->s190, key | 0xB);
+                break;
+            }
+            case 1: {
+                s32 key = idx << 16;
+                vcallA8_a2e4(obj->list28, &obj->s15C, key);
+                vcallA8_a2e4(obj->list28, &obj->s160, key | 0xE);
+                vcallA8_a2e4(obj->list28, &obj->s164, key | 7);
+                vcall6C_a2e4(obj->list28, key | 0x30, 1);
+                const u16 *msg = (const u16 *) scePaf_BB3CBD19((s32) obj->view, (M2C_UNK *) D_000624CC, -1);
+                WStr6A14 s(msg, VAlloc7988());
+                vcallB0_a2e4(obj->list28, &s, key | 4);
+                break;
+            }
+            case 2:
+            default: {
+                s32 key = idx << 16;
+                vcallA8_a2e4(obj->list28, &obj->s168, key);
+                vcallA8_a2e4(obj->list28, &obj->s16C, key | 0xE);
+                vcallA8_a2e4(obj->list28, &obj->s170, key | 7);
+                vcall6C_a2e4(obj->list28, key | 0x30, 1);
+                const u16 *msg = (const u16 *) scePaf_BB3CBD19((s32) obj->view, (M2C_UNK *) D_000624A0, -1);
+                WStr6A14 s(msg, VAlloc7988());
+                vcallB0_a2e4(obj->list28, &s, key | 4);
+                break;
+            }
+        }
+        if (obj->w30 == idx) {
+            obj->list28->AnimIconPlay(obj->w30, 0.5f);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000A2E4);
+#endif
+
+#if FW_VERSION < 201
+extern "C" {
+    extern const u16 D_00062504[];
+    extern const u16 D_0006250C[];
+    void sce_paf_private_wcscpy(u16 *, const u16 *);
+    void sce_paf_private_wcsncpy(u16 *, const u16 *, u32);
+}
+
+/* date and playing time of an item, for the second line of the list */
+void MsvPageCtl::FormatItemInfo(u16 *out, u32 size, Info5A70 *info) {
+    if ((info->flags & 6) == 0) {
+        if (size >= 2) {
+            sce_paf_private_wcscpy(out, D_0006250C);
+        }
+        return;
+    }
+    DateTime5A70 dt(info->year, info->month, info->day, info->hour, info->min, 0, 0);
+    u32 len = dt.Format((wchar_t *)out, size, (const wchar_t *)D_00062504);
+    if (size - len < 2) {
+        return;
+    }
+    u16 *p = out + len;
+    *p++ = ' ';
+    if (info->flags & 4) {
+        func_00001FE0(p, size - (p - out), info->playTime[0], info->playTime[1], info->playTime[2]);
+    } else {
+        sce_paf_private_wcsncpy(p, D_0006250C, size - (p - out));
+    }
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000B4A4);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000BA08);
+#endif
+
+#if FW_VERSION == 100
+void func_0000A7B4(s32, s32, s32, s32) {
+
+}
+#endif
+
+#if FW_VERSION < 201
+struct ObjC83C {
+    u8 pad0[0x24];
+    void *f24;
+    paf::PhXmList *f28;
+    u8 pad2C[0x2C];
+    u8 f58;
+};
+
+extern "C" s32 func_0000C83C(struct ObjC83C *obj) {
+    if (obj->f58 != 0) {
+        return 0;
+    }
+    if (obj->f24 == NULL) {
+        return 0;
+    }
+    if (obj->f28 != NULL) {
+        s32 idx = obj->f28->GetFocus();
+        if (idx >= 0) {
+            if (func_000192F4(obj->f24, idx) == 0) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000B53C);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000B5E8);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000B634);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000C9E8);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000B810);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000B848);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000BAAC);
+
+void func_0000BB58(void) {
+    s32 temp_a0;
+
+    if (D_000663E8 != NULL) {
+        temp_a0 = D_000663E8->unk20;
+        if ((temp_a0 != 0) && (D_000663E8->m5B != 0)) {
+            func_00002DE0(temp_a0);
+        }
+    }
+}
+
+void func_0000BBA0(void) {
+    s32 temp_v0;
+
+    D_000663E8->unk1A8 = 2;
+    if (D_000663E8 != NULL) {
+        temp_v0 = D_000663E8->unk20;
+        if (temp_v0 != 0) {
+            func_00002DE0(temp_v0);
+        }
+    }
+    func_00015A80();
+    func_00001980(0);
+}
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000C9E8);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000BD88);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000BDC0);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000BF34);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000C10C);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000C180);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000C534);
+#endif
+
+#if FW_VERSION == 100
+void func_0000A820(s32 arg0) {
+    s32 temp_a0;
+    s32 temp_s0;
+    s32 temp_v0;
+
+    temp_s0 = arg0 & 0xFF;
+    if ((temp_s0 != 0) && (D_000663E8 != NULL)) {
+        temp_a0 = D_000663E8->unk24;
+        if (temp_a0 != 0) {
+            temp_v0 = D_000663E8->unk30;
+            if (temp_v0 >= 0) {
+                func_00019370(temp_a0, temp_v0, 2);
+            }
+        }
+    }
+    func_000014C0(0);
+    if (temp_s0 != 0) {
+        if (D_000663E8 == NULL) {
+
+        } else {
+            func_0000D938(D_000663E8, 1);
+        }
+    }
+}
+#endif
+
+#if FW_VERSION < 201
+extern "C" s32 func_000192F4(void *, s32);
+extern "C" void func_0001E474(void *, void *, s32);
+extern "C" void func_00002CB0(void *, char *, s32);
+struct Obj0D3AC;
+extern "C" void func_0000D3AC(Obj0D3AC *, u8);
+extern "C" void func_00002908(void *);
+extern "C" void func_00003948(MsvPlayerCtrl *obj);
+
+struct SubObjC9E8 {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    u8 pad04[0xC];
+    bool f10;
+    u8 pad11[0x7];
+    bool f18;
+};
+struct ObjC9E8 {
+    u8 pad0[0x20];
+    void *f20;
+    void *f24;
+    paf::PhXmList *f28;
+    s32 f2C;
+    s32 f30;
+    u8 f34;
+    u8 pad35[0x1B];
+    SubObjC9E8 *f50;
+    SubObjC9E8 *f54;
+    u8 f58;
+    u8 f59;
+    u8 f5A;
+    u8 pad5B[0x13D];
+    s32 f198;
+};
+struct StrC9E8 {
+    Str_000069E4 s;
+    s32 cap;
+};
+
+static inline void stopSubC9E8(MsvPageCtl *sub) {
+    if (!sub->f10) {
+        sub->v8();
+        sub->f10 = true;
+        sub->v20();
+    }
+    if (sub->f18) {
+        if (!((s32 (*)(MsvPageCtl *)) func_0000EF10)(sub)) {
+            sub->v28();
+            sub->v18();
+        }
+    }
+}
+#endif
+
+#if FW_VERSION == 100
+extern "C" s32 func_0000C9E8(MsvPageCtl *obj, s32 mode) {
+    if (obj->b58) {
+        return 0;
+    }
+
+    if (mode != 2 && obj->list28 != 0) {
+        s32 sel = (*(s32 *) ((u8 *) obj->list28 + 0x330) != 0) ? *(s32 *) ((u8 *) obj->list28 + 0x33C) : -1;
+        obj->unk2C = sel;
+        if (sel != obj->w30) {
+            if (obj->w30 >= 0) {
+                obj->list28->AnimIconStop(obj->w30);
+            }
+            s32 st = ((s32 (*)(void *, s32)) func_000192F4)((void *) obj->f24, sel);
+            if (st == 0) {
+                mode = 1;
+                s32 loaded = -1;
+                if (obj->f20 != 0) {
+                    if (obj->w30 >= 0) {
+                        ((void (*)(void *)) func_00003EFC)((void *) obj->f20);
+                    }
+                    if (obj->f24 == 0 || obj->list28 == 0) {
+                        ((void (*)(MsvPageCtl *, s32)) func_0000D938)(obj, 2);
+                        return 0;
+                    }
+                    if (sel >= 0) {
+                        Info5A70 info;
+                        func_00018EF0((void *) obj->f24, sel, &info);
+                        s32 flag = info.unk1C;
+                        StrC9E8 path;
+                        ((void (*)(StrC9E8 *, void *, s32)) func_0001E474)(&path, (void *) obj->f24, sel);
+                        if (path.s.len != 0) {
+                            if (!((s32 (*)(void *, char *)) func_00005730)((void *) obj->f20, path.s.buf)) {
+                                ((void (*)(void *, char *, s32)) func_00002CB0)((void *) obj->f20, path.s.buf, flag);
+                            }
+                            loaded = sel;
+                        }
+                    }
+                }
+                if (loaded < 0) {
+                    ((void (*)(MsvPageCtl *, s32)) func_0000D938)(obj, 2);
+                    return 0;
+                }
+                obj->w30 = loaded;
+            } else {
+                if (st == 1) {
+                    ((void (*)(MsvPageCtl *, s32)) func_0000D938)(obj, 0);
+                } else if (st == 2) {
+                    ((void (*)(MsvPageCtl *, s32)) func_0000D938)(obj, 1);
+                } else {
+                    ((void (*)(MsvPageCtl *, s32)) func_0000D938)(obj, 2);
+                }
+                return 0;
+            }
+        } else {
+            mode = 2;
+        }
+    }
+
+    ((void (*)(s32)) func_00001ED0)(1);
+    ((void (*)(MsvPageCtl *, f32)) func_0000BC20)(obj, 0.0f);
+    if (obj->b34) {
+        obj->b34 = 0;
+    }
+
+    if (obj->f50 != 0) {
+        stopSubC9E8(obj->f50);
+        ((void (*)(MsvPageCtl *, s32)) func_0000D3AC)(obj->f50, 0);
+    }
+    if (obj->f54 != 0) {
+        stopSubC9E8((MsvPageCtl *) obj->f54);
+    }
+
+    if (obj->f20 != 0) {
+        ((void (*)(void *)) func_00003310)((void *) obj->f20);
+        ((void (*)(void *)) func_000056C0)((void *) obj->f20);
+        switch (mode) {
+        case 2:
+            ((void (*)(void *)) func_00003E9C)((void *) obj->f20);
+            break;
+        case 1:
+        default:
+            if (obj->b34) {
+                ((void (*)(void *)) func_00003194)((void *) obj->f20);
+            } else {
+                ((void (*)(void *)) func_00002908)((void *) obj->f20);
+                ((void (*)(void *)) func_00003948)((void *) obj->f20);
+            }
+            break;
+        }
+    }
+
+    obj->b59 = 1;
+    paf::Framework *fw = paf::Framework::Instance();
+    bool old8C = fw->f8C;
+    fw->f8C = false;
+    obj->b5A = old8C;
+    if (obj->f50 != 0) {
+        ((void (*)(MsvPageCtl *, void *)) func_0000D344)(obj->f50, (void *) func_0000A820);
+    }
+    if (obj->f198 < 0) {
+        paf::PhAppear::ShadowRender()->GetStyle(6, obj->f198);
+    }
+    paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+    return 1;
+}
+#endif
+
+#if FW_VERSION < 201
+struct PageItemEFE4 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3(); /* +0x0C */
+    virtual void v4(); /* +0x10 */
+    virtual void v5();
+    virtual void v6(); /* +0x18 */
+    virtual void v7();
+    virtual void v8();
+    virtual s32 v9(); /* +0x24 */
+    virtual void v10(); /* +0x28 */
+    u8 pad4[0xC];
+    u8 unk10;
+    u8 pad11[3];
+    u8 *unk14;
+    u8 m18;
+    u8 pad19[3];
+    s32 layer;
+    u8 IsVisible() {
+        if (!unk10) return 0;
+        return unk14 ? unk14[0x1FE] : unk10;
+    }
+    PageItemEFE4 *Method_EFE4();
+};
+
+struct PageAC7C : public PageItemEFE4 {
+    void Close() {
+        if (this->unk10 && this->v9() != 0) {
+            this->v3();
+            PageAC7C *next = 0;
+            if (this->m18 && func_0000EF10(this) == 0) {
+                next = (PageAC7C *)func_0000EFE4(this);
+            }
+            this->unk10 = 0;
+            this->unk14 = 0;
+            if (next != 0 && func_0000EF10(next) == 0) {
+                next->v10();
+                next->v6();
+            }
+        }
+    }
+};
+struct ObjAC7C {
+    u8 pad0[0x20];
+    s32 m20;
+    u8 pad24[0x10];
+    u8 m34;
+    u8 pad35[0x1B];
+    PageAC7C *m50;
+    PageAC7C *m54;
+    u8 m58;
+    u8 m59;
+    void CloseDialogs();
+};
+#endif
+
+#if FW_VERSION == 100
+void ObjAC7C::CloseDialogs() {
+    ObjAC7C *self = this;
+    if (self->m50 != 0) {
+        self->m50->Close();
+    }
+    if (self->m54 != 0) {
+        self->m54->Close();
+    }
+    self->m59 = 0;
+    self->m34 = 0;
+    if (self->m20 != 0) {
+        func_00003EFC(self->m20);
+        func_00002DE0(self->m20);
+    }
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000AC7C);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000BB4C);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000BE98);
+#endif
+
+#if FW_VERSION < 201
+struct PageAE30 : public PageItemEFE4 {
+    void Close() {
+        if (this->unk10 && this->v9() != 0) {
+            this->v3();
+            PageAE30 *next = 0;
+            if (this->m18 && func_0000EF10(this) == 0) {
+                next = (PageAE30 *)func_0000EFE4(this);
+            }
+            this->unk10 = 0;
+            this->unk14 = 0;
+            if (next != 0 && func_0000EF10(next) == 0) {
+                next->v10();
+                next->v6();
+            }
+        }
+    }
+};
+struct ObjAE30 {
+    u8 pad0[0x20];
+    s32 m20;
+    u8 pad24[0x10];
+    u8 m34;
+    u8 pad35[0x1B];
+    PageAE30 *m50;
+    PageAE30 *m54;
+    u8 m58;
+    u8 m59;
+    u8 m5A;
+    u8 m5B;
+    u8 pad5C[0x198 - 0x5C];
+    s32 m198;
+    void Method_AE30(u8 flag);
+};
+struct FwAE30 { u8 pad0[0x8C]; u8 m8C; };
+struct Obj0D3AC;
+extern "C" void func_0000D3AC(Obj0D3AC *, u8);
+#endif
+
+#if FW_VERSION == 100
+void ObjAE30::Method_AE30(u8 flag) {
+    if (this->m50 != 0) {
+        if (flag) {
+            func_0000D3AC((Obj0D3AC *)this->m50, 1);
+        } else {
+            this->m50->Close();
+        }
+        func_0000D344((struct Unk_D_000663E8 *) this->m50, 0);
+    }
+    if (this->m54 != 0) {
+        func_0001CE70((s32)this->m54);
+        this->m54->Close();
+    }
+    if (this->m198 >= 0) {
+        paf::PhAppear::ShadowRender()->SetStyle(6, this->m198);
+        this->m198 = -1;
+    }
+    func_00001B80(this->m34 ^ 1, flag ? 2 : 1);
+    func_0000BB50((ObjBB50 *)this, flag);
+    if (this->m20 != 0) {
+        func_000056F8(this->m20);
+        if (flag) {
+            func_0000331C((MsvPlayerCtrl *)this->m20);
+            func_00003238(this->m20);
+        }
+    }
+    this->m59 = 0;
+    ((FwAE30 *)paf::Framework::Instance())->m8C = this->m5A;
+    if (this->m5B) {
+        func_00002188(2);
+        this->m5B = 0;
+    }
+}
+#endif
+
+#if FW_VERSION < 201
+struct PhXmList_B0AC {
+    u8 pad0[0x330];
+    s32 w330;
+    u8 pad334[8];
+    s32 w33C;
+    inline s32 GetCurIdx() { return w330 ? w33C : -1; }
+};
+struct S_B0AC {
+    u8 pad0[0x24];
+    void *p24;
+    paf::PhXmList *list28;
+    s32 w2C;
+    s32 w30;
+    u8 b34;
+    void Method_B0AC();
+};
+extern char D_00062484[];
+extern "C" void func_00018D88(void *, s32);
+#endif
+
+#if FW_VERSION == 100
+void S_B0AC::Method_B0AC() {
+    if (this->list28 == 0) {
+        return;
+    }
+    s32 idx = this->list28->GetFocus();
+    if (idx == this->w30) {
+        this->list28->AnimIconStop(idx);
+        if (this->b34 != 0) {
+            paf::View *v = paf::View::Find(D_00062484);
+            if (v != 0) {
+                void **iface = (void **) v->GetInterface(1);
+                if (iface != 0) {
+                    ((void (*)(s32, float)) iface[0x2C / 4])(1, 0.0f);
+                }
+            }
+        }
+        this->w30 = -1;
+    }
+    this->list28->DeleteItem_timer(idx);
+    if (this->p24 != 0) {
+        func_00018D88(this->p24, idx);
+    }
+}
+#endif
+
+#if FW_VERSION < 201
+extern char D_00046D64[];
+class ListB178 {
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26();
+    virtual void v6C(s32, s32);
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual void vB0(const WStr6A14 &, s32);
+};
+struct Sub24 { u8 pad0[0x10]; s32 w10; };
+struct ObjB178 {
+    u8 pad0[4];
+    s32 view;
+    u8 pad8[0x1C];
+    Sub24 *p24;
+    paf::PhXmList *list;
+    u8 pad2C[0x2C];
+    bool b58;
+};
+#endif
+
+#if FW_VERSION == 100
+extern "C" void func_0000B178(ObjB178 *a) {
+    if (a->list == 0 || a->p24 == 0) return;
+    a->list->SetItemNum(a->p24->w10);
+    if (a->p24->w10 == 0) {
+        if (a->list != 0) {
+            a->list->SetItemNum(1);
+            a->list->vfunc6C(0x30, 4);
+            WStr6A14 tmp((const u16 *)scePaf_BB3CBD19(a->view, (s32)D_00046D64, -1));
+            a->list->vfuncB0(&tmp, 4);
+        }
+        a->b58 = true;
+    } else {
+        a->b58 = false;
+    }
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000B178);
+#endif
+
+#if FW_VERSION < 201
+extern "C" const char D_00062330[];
+struct ObjD59C {
+    u8 pad[0x28];
+    paf::PhXmList *m28;
+};
+static inline vec4 mkvec4_D59C(float x, float y, float z, float w) {
+    vec4 v; v.x = x; v.y = y; v.z = z; v.w = w; return v;
+}
+
+extern "C" M2C_UNK func_0000D59C(struct ObjD59C *obj) {
+    if (__builtin_expect(obj->m28 != 0, 0)) {
+        obj->m28->FocusOut(0.0f);
+        obj->m28->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
+        vec4 pos = obj->m28->GetPos(0, mkvec4_D59C(0.0f, 0.0f, 0.0f, 1.0f));
+        pos.x = -144.0f;
+        obj->m28->SetAnim(0x1000001, 200.0f, 0.0f, 4, pos);
+    }
+    paf::View *v = (paf::View *)paf::View::Find(D_00062330);
+    if (v != 0) {
+        void *iface = v->GetInterface(1);
+        if (iface != 0) {
+            (*(void (**)(s32))((u8 *)iface + (0x18 + LAYOUT_150_P4)))((6 + LAYOUT_103_P1));
+        }
+    }
+}
+
+extern "C" void func_0000BE28(ObjBE28 *, f32);
+struct ObjD698 {
+    u8 pad0[0x28];
+    paf::PhXmList *unk28;
+    u8 pad2C[9];
+    u8 unk35;
+};
+
+M2C_UNK func_0000D698(struct ObjD698 *arg0) {
+    arg0->unk35 = 0;
+    func_0000BE28((ObjBE28 *)arg0, 200.0f);
+    if (arg0->unk28 != 0) {
+        arg0->unk28->SetLabelAlpha(1.0f, 200.0f, 0.0f);
+        arg0->unk28->SetOtherItemAlpha(1.0f, 1.0f, 0.0f);
+        arg0->unk28->FocusIn(0.0f);
+    }
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000C244);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000C864);
+#endif
+
+#if FW_VERSION < 201
+struct Vec4_B3E0 {
+    float x, y, z, w;
+    Vec4_B3E0(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+};
+struct PhXmList_B3E0 {
+    u8 pad0[0x330];
+    s32 w330;
+    u8 pad334[8];
+    s32 w33C;
+    inline s32 GetCurIdx() { return w330 ? w33C : -1; }
+};
+struct S_B3E0 {
+    u8 pad0[0x28];
+    paf::PhXmList *list28;
+    void Method_B3E0(float f);
+};
+#endif
+
+#if FW_VERSION == 100
+void S_B3E0::Method_B3E0(float f) {
+    if (this->list28 == 0) {
+        return;
+    }
+    this->list28->SetOtherItemAlpha(0.0f, f, 0.0f);
+    this->list28->SetLabelAlpha(0.0f, f, 0.0f);
+    s32 idx = this->list28->GetFocus();
+    Vec4_B3E0 v(-97.0f, 83.0f, 0.0f, 1.0f);
+    this->list28->IconMove(idx, *(const vec4 *)&v, f, v.z, true);
+}
+#endif
+
+#if FW_VERSION < 201
+extern "C" void func_0000D7B8(VideoStateObj *obj, f32 fparg0);
+
+void func_0000D7B8(VideoStateObj *obj, f32 fparg0) {
+    paf::PhXmList *temp_v0;
+
+    temp_v0 = (paf::PhXmList *)obj->unk28;
+    if (__builtin_expect(temp_v0 != NULL, 0)) {
+        temp_v0->SetOtherItemAlpha(0.0f, fparg0, 0.0f);
+        ((paf::PhXmList *)obj->unk28)->SetLabelAlpha(0.0f, fparg0, 0.0f);
+    }
+}
+
+struct O0D820 { u8 p[0x28]; paf::PhXmList *w28; };
+
+extern "C" void func_0000D820(O0D820 *o, float f) {
+    if (o->w28 != 0) {
+        s32 i = o->w28->GetFocus();
+        if (i >= 0) o->w28->ItemScale(i, vec4(f, f, f, 1.0f), 200.0f, 0.0f);
+    }
+}
+
+extern "C" {
+}
+struct ListD888 {
+    u8 pad0[0x330];
+    s32 m330;
+    u8 pad334[8];
+    s32 m33C;
+    inline s32 GetIdx() const { return m330 ? m33C : -1; }
+};
+struct ObjD888 {
+    u8 pad0[0x28];
+    paf::PhXmList *m28;
+    void SetFocusAlpha(bool arg1, float t);
+};
+
+void ObjD888::SetFocusAlpha(bool arg1, float t) {
+    paf::PhXmList *m28 = this->m28;
+    if (m28 != 0) {
+        if (arg1) {
+            this->m28->IconMove(m28->GetFocus(), vec4(0.0f, 0.0f, 0.0f, 1.0f), t, 0.0f, false);
+            m28 = this->m28;
+        }
+        m28->SetLabelAlpha(1.0f, t, t);
+        this->m28->SetOtherItemAlpha(0.5f, t, t);
+    }
+}
+
+void func_0000D938(Unk_D_000663E8 *o, s32 mode) {
+    s32 text;
+
+    switch (mode) {
+    case 1:
+        text = scePaf_BB3CBD19(o->unk4, (s32) D_00062550, -1);
+        break;
+    case 0:
+        text = scePaf_BB3CBD19(o->unk4, (s32) D_00062528, -1);
+        break;
+    case 2:
+        text = scePaf_BB3CBD19(o->unk4, (s32) D_00062510, -1);
+        break;
+    default:
+        return;
+    }
+    if (text == 0) {
+        return;
+    }
+    paf::View *sys = (paf::View *) paf::View::Find(D_00062330);
+    if (sys != 0) {
+        MvOsdIface *i = (MvOsdIface *) sys->GetInterface(1);
+        if (i != 0) {
+#if FW_VERSION == 100
+            i->unk18(12);
+#else
+            i->unk18(14);
+#endif
+        }
+    }
+    func_00000C38(text, (0x201 + LAYOUT_150_P1024), func_0000DA00);
+}
+
+void func_0000DA00(void) {
+    paf::View *sys = (paf::View *) paf::View::Find(D_00062330);
+    if (sys != 0) {
+        MvSysIface *i = (MvSysIface *) sys->GetInterface(1);
+        if (i != 0) {
+#if FW_VERSION >= 150
+            (*(void (**)(s32))((u8 *)i + 0x1C))(12);
+#elif FW_VERSION >= 103
+            i->unk18(12);
+#else
+            i->unk18(10);
+#endif
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000CB8C);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000CBB0);
+#endif
+
+#if FW_VERSION < 201
+extern char D_00062578[];
+extern "C" void *func_0001A300(const char *, s32, s32);
+
+struct ObjDAF4 {
+    s32 f00;
+    char name[0x14];
+    void *f18;
+    s32 LoadThumb();
+};
+
+s32 ObjDAF4::LoadThumb() {
+    ObjDAF4 *self = this;
+    if (D_000663E8 != NULL && self != NULL) {
+        if (sce_paf_private_strlen(self->name) != 0) {
+            char buf[(0x400 + LAYOUT_150_M768)];
+            sce_paf_private_sprintf(buf, D_00062578, self->name);
+            self->f18 = func_0001A300(buf, 0x48, 0x36);
+            if (self->f18 != NULL) {
+                return 0;
+            }
+        }
+    }
+    return -1;
+}
+
+struct ArgB7C4 {
+    s32 idx;
+    u8 pad4[0x14];
+    paf::Image *img18;
+};
+struct WidgetB7C4 : public paf::PhWidget {
+    void SetStyleInt(s32 a, s32 b, s32 c) {
+        ((s32 (*)(paf::PhWidget *, s32, s32, s32))(*(void ***)this)[0x1F])(this, a, b, c);
+    }
+};
+struct G663E8_B7C4 {
+    s32 m0;
+    s32 m4;
+    u8 pad8[0x20];
+    paf::PhWidget *m28;
+    u8 pad2C[0x150];
+    paf::SurfaceRCPtr<paf::Surface> tex17C;
+    paf::SurfaceRCPtr<paf::Surface> tex180;
+    u8 pad184[0x10];
+    paf::SurfaceRCPtr<paf::Surface> tex194;
+};
+extern "C" paf::SurfaceRCPtr<paf::Surface> func_0001A384(s32, paf::Image *);
+#endif
+
+#if FW_VERSION == 100
+extern "C" void func_0000B7C4(void *a0, ArgB7C4 *arg1, s32 a2, s32 a3) {
+    Unk_D_000663E8 *g = D_000663E8;
+    if (g != 0 && arg1 != 0) {
+        paf::PhWidget *w = (paf::PhWidget *) g->list28;
+        if (w == 0) return;
+        s32 idx = arg1->idx;
+        if (a3 == 0 && arg1->img18 != 0) {
+            paf::SurfaceRCPtr<paf::Surface> tex = func_0001A384(g->unk4, arg1->img18);
+            w->SetTexture(tex, idx << 16);
+        } else {
+            w->SetTexture(D_000663E8->tex194, idx << 16);
+        }
+        w->SetStyle((idx << 16) | 7, 0x19, 3);
+        w->SetTexture(D_000663E8->tex17C, (idx << 16) | 7);
+        w->SetStyle((idx << 16) | 0xE, 0x19, 3);
+        w->SetTexture(D_000663E8->tex180, (idx << 16) | 0xE);
+        if (arg1->img18 != 0) {
+            delete arg1->img18;
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000B7C4);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000CE8C);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000CF30);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000CFD4);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000D008);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000D0D0);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000D130);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000D1E4);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000D28C);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000D2D0);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000D5A4);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000D604);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000D658);
+
+void func_0000D69C(struct Unk_D_000663E8 *arg0) {
+    if (arg0->locked1B0 != 0) {
+        InputDevice_PspPad_Unlock();
+        InputDevice_PspHprm_Unlock();
+        arg0->locked1B0 = 0U;
+    }
+}
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000D6DC);
+
+void func_0000D72C(void) {
+    func_0000D6DC(1, 0xFFFF);
+}
+#endif
+
+#if FW_VERSION < 201
+extern "C" void func_0000AC7C(ObjAC7C *a);
+extern "C" s32 func_00005730(s32 a, s32 b);
+#endif
+
+#if FW_VERSION == 103
+extern "C" s32 func_00005730(s32 arg0, s32 arg1);
+#endif
+
+#if FW_VERSION < 150
+extern "C" void func_0000B950(struct Unk_D_000663E8 *arg0, s32 x) {
+    s32 a2 = arg0->unk30;
+    s32 a3;
+    MsvXmList *p;
+    if (a2 >= 0 && (p = arg0->list28, a3 = -1, p != 0)) {
+        if (p->itemCount != 0) a3 = p->curIndex;
+        if (a2 == a3) { func_0000AC7C((ObjAC7C *)arg0); return; }
+    }
+    s32 o = arg0->unk20;
+    if (o) {
+#if FW_VERSION == 103
+        if (func_00005730(o, x)) func_00002DE0(arg0->unk20, 1);
+#else
+        if (func_00005730(o, x)) func_00002DE0(arg0->unk20);
+#endif
+    }
+}
+#endif
+
+#if FW_VERSION == 103
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000C844);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000C8A0);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000C8D4);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000C998);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000C9F8);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000CA78);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000CB00);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000CB44);
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000CE04);
+
+void func_0000D69C(struct Unk_D_000663E8 *arg0) {
+    if (arg0->locked1B0 != 0) {
+        InputDevice_PspPad_Unlock();
+        InputDevice_PspHprm_Unlock();
+        arg0->locked1B0 = 0U;
+    }
+}
+
+INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000CE88);
+
+void func_0000D72C(void) {
+    func_0000D6DC(1, 0xFFFF);
+}
+#endif
+
+#if FW_VERSION < 201
+struct EvB9D4 { u32 w0; u16 m4; u16 m6; s32 m8; s32 mC; };
+struct PageB9D4 : public PageItemEFE4 {
+    s32 m20;
+    u8 pad24[0x35];
+    u8 m59;
+    u8 m5A;
+    bool m5B;
+    void Close() {
+        if (this->unk10 && this->v9() != 0) {
+            this->v3();
+            PageB9D4 *next = 0;
+            if (this->m18 && func_0000EF10(this) == 0) {
+                next = (PageB9D4 *)func_0000EFE4(this);
+            }
+            this->unk10 = 0;
+            this->unk14 = 0;
+            if (next != 0 && func_0000EF10(next) == 0) {
+                next->v10();
+                next->v6();
+            }
+        }
+    }
+};
+extern "C" void func_0000E98C(void);
+extern "C" void func_00002188(s32);
+#endif
+
+#if FW_VERSION == 100
+extern "C" void func_0000B9D4(void *a0, EvB9D4 *ev) {
+    if (D_000663E8 == 0) return;
+    if (ev->m4 != 0x401 || ev->mC != 0) return;
+    D_000663E8->m5B = true;
+    if (!D_000663E8->unk10) return;
+    if (D_0007E540 != 0) {
+        ((PageB9D4 *)D_0007E540)->Close();
+    }
+    if (D_000663E8->m59) {
+        ((PageB9D4 *)D_000663E8)->Close();
+    } else {
+        func_0000E98C();
+        func_00002188(2);
+    }
+    if (D_000663E8->unk20 != 0) {
+        func_00002DE0((struct C2D *)D_000663E8->unk20);
+    }
+}
+#endif
+
+#if FW_VERSION < 201
+struct Rc2888_E7B0 {
+    virtual ~Rc2888_E7B0();
+    s32 refCount;
+};
+struct Ptr2888_E7B0 {
+    Rc2888_E7B0 *ptr;
+    Ptr2888_E7B0 *Set(Rc2888_E7B0 *p);
+};
+
+Ptr2888_E7B0 *Ptr2888_E7B0::Set(Rc2888_E7B0 *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0) {
+            if (--this->ptr->refCount <= 0) {
+                delete this->ptr;
+            }
+        }
+        this->ptr = p;
+        ((paf::SurfaceRCPtr<Rc_00002888> *)this)->AddRef();
+    }
+    return this;
+}
+
+struct Alloc_E828 {};
+struct Arr_E828 {
+    Arr_0000F1BC arr;
+    Arr_E828(const Alloc_E828 &al = Alloc_E828()) {
+        ((void (*)(void *, const void *))func_0000F1FC)(this, &al);
+    }
+};
+
+extern "C" void func_0000E828(s32 n) {
+    if (D_000663F0 != 0) {
+        delete[] (Arr_E828 *) D_000663F0;
+        D_000663F0 = 0;
+        D_000663F4 = 0;
+    }
+    if (n > 0) {
+        D_000663F0 = (s32) new Arr_E828[n + 1];
+        D_000663F4 = n;
+    }
+}
+
+extern "C" void func_0000E914(void) {
+    if (D_000663F0 != 0) {
+        delete[] D_000663F0;
+        D_000663F0 = 0;
+    }
+    D_000663F4 = 0;
+}
+
+struct IterE98C {
+    s32 *ptr;
+    IterE98C() : ptr(0) {}
+    IterE98C(s32 *p) : ptr(p) {}
+    ~IterE98C() {}
+    IterE98C operator++(int) { IterE98C t = *this; ptr++; return t; }
+    bool operator!=(const IterE98C &o) const { return ptr != o.ptr; }
+    s32 operator*() const { return *ptr; }
+};
+struct PArrIterE98C : PArr_0000F20C {
+    s32 pad;
+    IterE98C begin() { return IterE98C(data); }
+    IterE98C end() { return IterE98C(data + count); }
+};
+struct PageE98C {
+    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual void vC();
+    virtual void v10(); virtual void v14();
+    virtual void v18();
+    virtual void v1C(); virtual void v20();
+    virtual s32 v24();
+    virtual void v28();
+    u8 pad4[0xC];
+    bool f10;
+    u8 pad11[3];
+    s32 f14;
+    bool f18;
+};
+struct PageItemEFE4;
+extern "C" PageItemEFE4 *func_0000EFE4(PageItemEFE4 *);
+
+extern "C" void func_0000E98C(void) {
+    IterE98C it;
+    for (s32 i = 0; i < D_000663F4 + 1; i++) {
+        for (it = ((PArrIterE98C *)D_000663F0)[i].begin();
+             it != ((PArrIterE98C *)D_000663F0)[i].end();
+             it++) {
+            PageE98C *p = (PageE98C *)*it;
+            if (p != 0 && p->f10) {
+                if (__builtin_expect(p->v24() != 0, 0)) {
+                    PageE98C *next = 0;
+                    p->vC();
+                    if (p->f18) {
+                        if (func_0000EF10((struct PageItemEFE4 *)(p)) == 0) {
+                            next = (PageE98C *)func_0000EFE4((PageItemEFE4 *)p);
+                        }
+                    }
+                    p->f10 = false;
+                    p->f14 = 0;
+                    if (next != 0) {
+                        if (__builtin_expect(func_0000EF10((struct PageItemEFE4 *)(next)) == 0, 1)) {
+                            next->v28();
+                            next->v18();
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+Class_00062640::Class_00062640(s32 arg1, s32 arg2, s32 arg3, s32 arg4) : unk4(arg1), unk8(arg2), unkC(0), unk10(0), unk14(0), unk18(arg3), unk1C(arg4) {
+    if (arg1 != 0) {
+        if (__builtin_expect(arg2 != 0, 1)) {
+            unkC = ((paf::View *) arg1)->GetPage((const char *) arg2);
+        }
+
+        if (D_000663F0 != 0) {
+            if (unk18 != 0 && unk1C >= 0 && unk1C < D_000663F4) {
+                ((PArr_0000F20C *) &D_000663F0[unk1C + 1])->PushBack((s32) this);
+            } else {
+                ((PArr_0000F20C *) D_000663F0)->PushBack((s32) this);
+            }
+        }
+    }
+}
+
+struct V_F280;
+struct It_F280 {
+    void **p;
+    It_F280(void **q) : p(q) {}
+    It_F280(const It_F280 &o) : p(o.p) {}
+    int operator-(const It_F280 &o) const { return p - o.p; }
+    It_F280 operator+(int n) const { return It_F280(p + n); }
+};
+extern "C" It_F280 func_0000F280(V_F280 *, const It_F280 &, const It_F280 &);
+struct Iter62640 {
+    s32 *ptr;
+    Iter62640() : ptr(0) {}
+    Iter62640(s32 *p) : ptr(p) {}
+    ~Iter62640() {}
+    Iter62640 operator++(int) { Iter62640 t = *this; ptr++; return t; }
+    Iter62640 operator+(s32 n) const { Iter62640 a(*this); a.ptr += n; return Iter62640(a.ptr); }
+    bool operator!=(const Iter62640 &o) const { return ptr != o.ptr; }
+    s32 operator*() const { return *ptr; }
+};
+typedef Iter62640 (*Erase2Fn62640)(void *, Iter62640, Iter62640);
+struct PArrErase62640 : PArr_0000F20C {
+    s32 pad;
+    Iter62640 begin() { return Iter62640(data); }
+    Iter62640 end() { return Iter62640(data + count); }
+    Iter62640 erase(Iter62640 pos) {
+        return ((Erase2Fn62640) func_0000F280)(this, pos, pos + 1);
+    }
+};
+
+Class_00062640::~Class_00062640() {
+    Iter62640 it;
+    if (D_000663F0 != 0) {
+        s32 idx;
+        if (unk18 != 0 && unk1C >= 0 && unk1C < D_000663F4) {
+            idx = unk1C + 1;
+        } else {
+            idx = 0;
+        }
+        for (it = ((PArrErase62640 *)D_000663F0)[idx].begin();
+             it != ((PArrErase62640 *)D_000663F0)[idx].end();
+             it++) {
+            if (*it == (s32)this) {
+                ((PArrErase62640 *)D_000663F0)[idx].erase(it);
+                break;
+            }
+        }
+    }
+}
+
+struct VecIterEFE4 {
+    PageItemEFE4 **p;
+    VecIterEFE4() : p(0) {}
+    VecIterEFE4(PageItemEFE4 **x) : p(x) {}
+    ~VecIterEFE4() {}
+    bool operator!=(const VecIterEFE4 &o) const { return p != o.p; }
+    PageItemEFE4 *&operator*() { return *p; }
+    VecIterEFE4 operator++(int) { VecIterEFE4 tmp(*this); p++; return tmp; }
+};
+struct LayerVecEFE4 {
+    PageItemEFE4 **data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    VecIterEFE4 begin() { return VecIterEFE4(data); }
+    VecIterEFE4 end() { return VecIterEFE4(data + count); }
+};
+struct MgrEFE4 {
+    u8 pad0[0x10];
+    LayerVecEFE4 layers[1];
+};
+
+extern "C" s32 func_0000EF10(PageItemEFE4 *obj) {
+    VecIterEFE4 it;
+    PageItemEFE4 *found = 0;
+    if (D_000663F0 != 0) {
+        s32 selfLayer = obj->layer;
+        if (selfLayer >= 0 && selfLayer < D_000663F4) {
+            s32 layer = D_000663F4 - 1;
+            while (layer > selfLayer) {
+                for (it = ((MgrEFE4 *) D_000663F0)->layers[layer].begin(); it != ((MgrEFE4 *) D_000663F0)->layers[layer].end(); it++) {
+                    if (*it != 0 && (*it)->IsVisible()) {
+                        found = *it;
+                        break;
+                    }
+                }
+                layer--;
+                if (found != 0) {
+                    break;
+                }
+            }
+        }
+    }
+    return (s32) found;
+}
+
+PageItemEFE4 *PageItemEFE4::Method_EFE4() {
+    s32 layer = this->layer;
+    VecIterEFE4 it;
+    PageItemEFE4 *found = 0;
+    while (layer >= 0 && found == 0) {
+        for (it = ((MgrEFE4 *) D_000663F0)->layers[layer].begin(); it != ((MgrEFE4 *) D_000663F0)->layers[layer].end(); it++) {
+            if (*it != 0 && *it != this && (*it)->IsVisible()) {
+                found = *it;
+                break;
+            }
+        }
+        layer--;
+    }
+    return found;
+}
+
+struct V_F280;
+struct It_F280;
+extern "C" It_F280 func_0000F280(V_F280 *, const It_F280 &, const It_F280 &);
+struct PageItemF0A4 {
+    u8 pad0[0xC];
+    s32 unkC;
+    u8 unk10;
+    u8 pad11[3];
+    u8 *unk14;
+    u8 unk18;
+    u8 pad19[3];
+    s32 layer;
+    void Method_F0A4(u8 flag);
+};
+struct VecIterF0A4 {
+    PageItemF0A4 **p;
+    VecIterF0A4() : p(0) {}
+    VecIterF0A4(PageItemF0A4 **x) : p(x) {}
+    ~VecIterF0A4() {}
+    bool operator!=(const VecIterF0A4 &o) const { return p != o.p; }
+    PageItemF0A4 *&operator*() { return *p; }
+    VecIterF0A4 operator++(int) { VecIterF0A4 tmp(*this); p++; return tmp; }
+    VecIterF0A4 operator+(s32 n) const { VecIterF0A4 a(*this); a.p += n; return VecIterF0A4(a.p); }
+};
+typedef VecIterF0A4 (*Erase2FnF0A4)(void *, VecIterF0A4, VecIterF0A4);
+struct LayerVecF0A4 {
+    PageItemF0A4 **data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    VecIterF0A4 begin() { return VecIterF0A4(data); }
+    VecIterF0A4 end() { return VecIterF0A4(data + count); }
+    VecIterF0A4 erase(VecIterF0A4 pos) {
+        return ((Erase2FnF0A4) func_0000F280)(this, pos, pos + 1);
+    }
+};
+
+void PageItemF0A4::Method_F0A4(u8 flag) {
+    if (this->unk18 == flag) return;
+    this->unk18 = flag;
+    if (this->unkC == 0) return;
+    if (D_000663F0 == 0) return;
+    s32 layer = this->layer;
+    if (layer < 0 || layer >= D_000663F4) return;
+    VecIterF0A4 it;
+    s32 src, dst;
+    if (flag) { src = 0; dst = layer + 1; }
+    else { src = layer + 1; dst = 0; }
+    for (it = ((LayerVecF0A4 *) D_000663F0)[src].begin(); it != ((LayerVecF0A4 *) D_000663F0)[src].end(); it++) {
+        if (*it == this) {
+            ((LayerVecF0A4 *) D_000663F0)[src].erase(it);
+            break;
+        }
+    }
+    s32 val = (s32) this;
+    ((PArr_0000F20C *) &((LayerVecF0A4 *) D_000663F0)[dst])->PushBack(val);
+}
+
+Arr_0000F1BC::~Arr_0000F1BC() {
+    VArrElem *p = this->data;
+
+    if (p != NULL) {
+        for (s32 i = this->count - 1; i >= 0; i--) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+    }
+}
+
+void func_0000F1FC(struct Unk_func_0000F1FC_0 *arg0) {
+    arg0->unk0 = 0;
+    arg0->unk4 = 0;
+    arg0->unk8 = 0;
+}
+
+void PArr_0000F20C::PushBack(const s32 &v) {
+    s32 *p;
+    s32 n;
+
+    if (this->capacity < this->count + 1) {
+        Reserve(this->capacity + 10);
+    }
+    n = this->count;
+    p = &this->data[n];
+    if (p != NULL) {
+        *p = v;
+    }
+    this->count = n + 1;
+}
+
+struct V_F280 { void **d; int n; int cap; };
+extern "C" void func_0000F36C(V_F280 *, int);
+extern "C" It_F280 func_0000F280(V_F280 *a, const It_F280 &first, const It_F280 &last);
+
+extern "C" It_F280 func_0000F280(V_F280 *a, const It_F280 &first, const It_F280 &last) {
+    typedef void *T;
+    It_F280 b(a->d);
+    int l = last - b;
+    int f = first - b;
+    int n = l - f;
+    for (int i = l; i < a->n; i++) {
+        a->d[f + (i - l)] = a->d[i];
+    }
+    for (int i = a->n - n; i < a->n; i++) {
+        a->d[i].~T();
+    }
+    a->n -= n;
+    if (a->n < a->cap - 20) {
+        func_0000F36C(a, a->cap - 10);
+    }
+    return It_F280(a->d) + f;
+}
+
+void PArr_0000F20C::Reserve(s32 n) {
+    PArr_0000F20C *a = this;
+    typedef void *T;
+
+    if (a->data == 0) {
+        a->data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
+        a->capacity = n;
+        return;
+    }
+    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
+    for (s32 i = 0; i < a->count; i++) {
+        T *src = &((T *) a->data)[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (s32 i = 0; i < a->count; i++) {
+        ((T *) a->data)[i].~T();
+    }
+    {
+        T *old = (T *) a->data;
+        sce_paf_private_free2(old);
+    }
+    a->data = (s32 *) nd;
+    a->capacity = n;
+}
+
+s32 func_0000F42C(s32 arg0, s32 arg1) {
+    s32 temp_v0;
+    s32 var_v0;
+
+    var_v0 = D_000663F8;
+    if (var_v0 == 0) {
+#if FW_VERSION >= 103
+        temp_v0 = ((s32) operator new((unsigned int) (0x3C)));
+#else
+        temp_v0 = ((s32) operator new((unsigned int) (0x40)));
+#endif
+        func_0000F51C((s32 *) temp_v0, arg0, arg1);
+        D_000663F8 = temp_v0;
+        var_v0 = temp_v0;
+    }
+    return var_v0;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern s32 D_00062670;
+#endif
+
+#if FW_VERSION == 100
+extern "C" s32 func_0000C8C4(void *arg0) { void *p = *(void **)((s32)arg0+0x24); void *r; if (p) { r = p; } else { r = 0; } return (s32)r; }
+
+extern s32 D_00062670;
+#endif

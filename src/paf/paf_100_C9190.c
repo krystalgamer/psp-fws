@@ -795,7 +795,6 @@ INCLUDE_ASM("nonmatchings/paf_100_C9190", func_000CDD28);
 extern "C" {
 void func_000E9F0C(u8 *);
 extern AtokDicEntry_150 D_0012D0DC[5];
-s32 func_000E9D64(s32, s32, void *);
 }
 s32 AtokEngine_150::GetDicList(long *outCount, u32 **outLens, char **outBuf) {
     s32 count;

@@ -1057,7 +1057,8 @@ public:
     s32 unk94;                      /* 0x94 (1.00) */
     s32 sound98;                    /* 0x98 (1.00; osk_plugin: a GetSound() handle) */
     s32 sound9C;                    /* 0x9C (1.00; osk_plugin: a GetSound() handle) */
-    u8 unkA0[0xA8 - 0xA0];
+    s32 unkA0;                      /* 0xA0 (1.00; vshmain 1.50: cleared by a plugin's load callback) */
+    u8 unkA4[4];
     s32 unkA8;                      /* 0xA8 (1.00; game_plugin: cleared on load) */
     u8 unkAC[0xB4 - 0xAC];
     s32 unkB4;                      /* 0xB4 (1.00; game_plugin: cleared on load) */

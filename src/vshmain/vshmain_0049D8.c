@@ -10,6 +10,22 @@ template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::oper
 template <> void paf::MiconRCPtr<Mp_00009514>::AddRef();
 template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p);
 
+/* a word shared with other threads, accessed with dispatching off */
+static inline s32 LockedGet(s32 *p) {
+    s32 st = sceKernelSuspendDispatchThread();
+    s32 v = *p;
+    sceKernelResumeDispatchThread(st);
+    return v;
+}
+static inline void LockedSet(s32 *p, s32 v) {
+    s32 st = sceKernelSuspendDispatchThread();
+    *p = v;
+    sceKernelResumeDispatchThread(st);
+}
+struct VmImposeIface {
+    void (*close)(s32 result, void (*done)(void));
+};
+
 #if FW_VERSION < 201
 void func_000049D8(struct Unk_func_000049D8_0 *arg0) {
     arg0->unk8 = arg0->unk4 = arg0->unk0 = 0;
@@ -423,7 +439,25 @@ void func_00002B18(s32 arg0) {
 
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00002B4C);
 
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00002B90);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00002B4C(void);
+extern "C" s32 D_00020948;
+/* close the impose plugin with the pending result */
+extern "C" void func_00002B90(void) {
+    s32 v = LockedGet(&D_00020948);
+    if (v != 0) {
+        paf::View *view = paf::View::Find("impose_plugin");
+        if (view != 0) {
+            VmImposeIface *iface = (VmImposeIface *) view->GetInterface(1);
+            if (iface != 0) {
+                iface->close(v, func_00002B4C);
+                LockedSet(&D_00020948, 0);
+            }
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -495,7 +529,25 @@ INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001C944);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00002C28);
+extern "C" void func_00002AFC(void);
+extern "C" s32 D_0001D9B8;
+/* close the impose plugin with the pending result */
+extern "C" void func_00002C28(void) {
+    s32 v = LockedGet(&D_0001D9B8);
+    if (v != 0) {
+        paf::View *view = paf::View::Find("impose_plugin");
+        if (view != 0) {
+            VmImposeIface *iface = (VmImposeIface *) view->GetInterface(1);
+            if (iface != 0) {
+                iface->close(v, func_00002AFC);
+                LockedSet(&D_0001D9B8, 0);
+            }
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 
 INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_00019C5C);
 #endif
@@ -980,7 +1032,26 @@ s32 module_stop(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", vsh_A0CBE1FE);
+/* set the code page of the memory stick's file names for the system language */
+extern "C" s32 vsh_A0CBE1FE(s32 language) {
+    s32 param;
+    sce_paf_private_memset(&param, 0, sizeof(param));
+    switch (language) {
+    case 0:
+        param = 1;
+        break;
+    case 1: case 2: case 3: case 4: case 5: case 6: case 7: case 8:
+        param = 4;
+        break;
+    case 9: case 10: case 11:
+        break;
+    }
+    s32 r = vshIoDevctl("fatmsOem0:", 0x02405852, &param, sizeof(param), 0, 0);
+    if (r != 0) {
+        sce_paf_private_printf("vshIoDevctl(SCE_PR_SET_CODEPAGE) failed - 0x%x\n", r);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1283,7 +1354,34 @@ extern "C" s32 func_00003B40(s32 a0, s32 flags, void *arg) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00003BB4);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 D_00020A48;
+extern "C" u8 D_00020A44;
+/* PspPsCode of the SDK */
+struct VmPsCode {
+    u16 companyCode;
+    u16 productCode;
+    u16 productSubCode;
+    u16 factoryCode;
+};
+extern "C" s32 vshChkregGetPsCode(VmPsCode *code);
+/* read the product code once; 4 (Europe) if the ID storage has none */
+extern "C" void func_00003BB4(void) {
+    VmPsCode code;
+    s32 r = vshChkregGetPsCode(&code);
+    if (r != 0) {
+        sce_paf_private_printf("vshChkregGetPsCode Error ret = 0x%x\n", r);
+        D_00020A48 = 4;
+    } else {
+        D_00020A48 = code.productCode;
+    }
+    D_00020A44 = 1;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 s32 vsh_7B9AA4D4(void) {
     if (D_00020A44 != 0) {
@@ -1392,7 +1490,7 @@ s32 func_00003AA8(s32 arg0, s32 arg1, void *arg2) {
 #endif
 
 #if FW_VERSION < 103
-s32 func_0000BB08(void *arg0) {
+s32 func_0000BB08(const char *arg0) {
     s32 temp_v0;
     s32 var_v0;
 
@@ -1408,16 +1506,80 @@ s32 func_0000BB08(void *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_0000BB08);
+#if FW_VERSION == 103
+extern "C" const char D_0001A440[], D_0001A44C[];
+/* remove a file of the flash and flush the drive's cache */
+extern "C" s32 func_0000BB08(const char *path) {
+    s32 r = sceIoRemove(path);
+    if (r < 0) {
+        if (r == (s32) 0x80010002) {
+            return 0;
+        }
+        sce_paf_private_printf("Error: sceIoRemove failed 0x%x\n", r);
+        return r;
+    }
+    r = vshIoDevctl(D_0001A440, 0x5802, 0, 0, 0, 0);
+    if (r < 0) {
+        sce_paf_private_printf(D_0001A44C, r);
+        return r;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" const char D_0001CDFC[], D_0001CE08[];
+/* remove a file of the flash and flush the drive's cache */
+extern "C" s32 func_0000BB08(const char *path) {
+    s32 r = sceIoRemove(path);
+    if (r < 0) {
+        if (r == (s32) 0x80010002) {
+            return 0;
+        }
+        sce_paf_private_printf("Error: sceIoRemove failed 0x%x\n", r);
+        return r;
+    }
+    r = vshIoDevctl(D_0001CDFC, 0x5802, 0, 0, 0, 0);
+    if (r < 0) {
+        sce_paf_private_printf(D_0001CE08, r);
+        return r;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00003D54);
+/* create a directory; one that exists already is no error */
+extern "C" s32 func_00003D54(const char *path) {
+    s32 r = sceIoMkdir(path, 0777);
+    if (r == (s32) 0x80280011) {
+        return 0;
+    }
+    if (r == (s32) 0x80010011) {
+        return 0;
+    }
+    if (r != 0) {
+        return r;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00003D60);
+/* create a directory; one that exists already is no error */
+extern "C" s32 func_00003D60(const char *path) {
+    s32 r = sceIoMkdir(path, 0777);
+    if (r == (s32) 0x80280011) {
+        return 0;
+    }
+    if (r == (s32) 0x80010011) {
+        return 0;
+    }
+    if (r != 0) {
+        return r;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1435,7 +1597,20 @@ void func_000040A8(s32 arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00003B88);
+/* create a directory; one that exists already is no error */
+extern "C" s32 func_00003B88(const char *path) {
+    s32 r = sceIoMkdir(path, 0777);
+    if (r == (s32) 0x80280011) {
+        return 0;
+    }
+    if (r == (s32) 0x80010011) {
+        return 0;
+    }
+    if (r != 0) {
+        return r;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1447,7 +1622,20 @@ INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001A10C);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00003B6C);
+/* create a directory; one that exists already is no error */
+extern "C" s32 func_00003B6C(const char *path) {
+    s32 r = sceIoMkdir(path, 0777);
+    if (r == (s32) 0x80280011) {
+        return 0;
+    }
+    if (r == (s32) 0x80010011) {
+        return 0;
+    }
+    if (r != 0) {
+        return r;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1476,7 +1664,7 @@ s32 func_00003B58(s32 flags) {
         }
     }
     if (flags & 2) {
-        ret = func_0000BB08((void *) "flash1:/dic/atokl0.dat");
+        ret = func_0000BB08("flash1:/dic/atokl0.dat");
         if (ret != 0) {
             return ret;
         }
@@ -1511,15 +1699,58 @@ void func_00003CB0(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000040FC);
+extern "C" s32 vshChkregCheckRegion(u32 umdRegion, u32 psp);
+/* the first product region of the table whose check succeeds: 1 if it is one of `mask` */
+extern "C" s32 func_000040FC(u32 mask) {
+    s32 regions[12] = { 15, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+    for (s32 i = 0; i < 12; i++) {
+        s32 r = vshChkregCheckRegion(0, regions[i]);
+        if (r == 1) {
+            r = mask & (r << regions[i]); if (r) {
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+#endif
 
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001CFC0);
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_00029580);
 
 INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_000295C4);
 
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000041C4);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* read the integer value `key` of a system file */
+extern "C" s32 func_000041C4(void *sf, const char *key, s32 *value) {
+    s32 index;
+    s32 a;
+    u32 type;
+    s32 size;
+    s32 r = sceSystemFileGetIndex(sf, key, &index);
+    if (r != 0) {
+        sce_paf_private_printf(D_00029580, r);
+        return r;
+    }
+    r = sceSystemFileGetIndexInfo(sf, index, &a, &type, &size);
+    if (r != 0) {
+        sce_paf_private_printf(D_000295C4, r);
+        return r;
+    }
+    if (type != 4 || size != 4) {
+        sce_paf_private_printf("value size check failed (value_size = %d, value_area_size=%d)\n", type, size);
+        return -1;
+    }
+    r = sceSystemFileGetValue(sf, index, value);
+    if (r != 0) {
+        sce_paf_private_printf(D_0002967C, r);
+        return r;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1535,7 +1766,36 @@ INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_00029580);
 
 INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_000295C4);
 
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00003FB0);
+#endif
+
+#if FW_VERSION == 103
+/* read the integer value `key` of a system file */
+extern "C" s32 func_00003FB0(void *sf, const char *key, s32 *value) {
+    s32 index;
+    s32 a;
+    u32 type;
+    s32 size;
+    s32 r = sceSystemFileGetIndex(sf, key, &index);
+    if (r != 0) {
+        sce_paf_private_printf(D_00029580, r);
+        return r;
+    }
+    r = sceSystemFileGetIndexInfo(sf, index, &a, &type, &size);
+    if (r != 0) {
+        sce_paf_private_printf(D_000295C4, r);
+        return r;
+    }
+    if (type != 4 || size != 4) {
+        sce_paf_private_printf("value size check failed (value_size = %d, value_area_size=%d)\n", type, size);
+        return -1;
+    }
+    r = sceSystemFileGetValue(sf, index, value);
+    if (r != 0) {
+        sce_paf_private_printf(D_0002967C, r);
+        return r;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 103
@@ -2280,7 +2540,31 @@ void func_00005504(void) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00005FAC);
 
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000061BC);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 sceVshCommonUtil_58234CB0(s32 mode);
+/* restore the default settings; 1 if nothing had to be done */
+extern "C" s32 func_000061BC(void) {
+    vsh::PowerLock lock(1);
+    s32 a[3];
+    s32 b[8];
+    vsh_741C9BE1(10, a, sizeof(a));
+    vsh_741C9BE1(0, b, sizeof(b));
+    s32 mode = 0;
+    if (a[0] != 0 || b[3] != 0) {
+        mode = 1;
+    }
+    s32 r = sceVshCommonUtil_58234CB0(mode);
+    if (r == (s32) 0x80082714) {
+        return 1;
+    }
+    if (r != 0) {
+        sce_paf_private_printf("vshRegSysconfUpdateRegistry() = %x\n", r);
+        return -1;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150

@@ -12,6 +12,34 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(const paf::SurfaceRCPtr<paf::Surface> &o);
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_0000C038(NetconfDoneCb arg0) {
+    if (arg0 != NULL) {
+        D_00013DCC = arg0;
+        return;
+    }
+    D_00013DCC = func_00017788;
+}
+
+NetconfDoneCb func_0000C05C(void) {
+    return D_00013DCC;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_0000BC0C(NetconfDoneCb arg0) {
+    if (arg0 != NULL) {
+        D_00013888 = arg0;
+        return;
+    }
+    D_00013888 = func_00017788;
+}
+
+extern "C" NetconfDoneCb func_0000BC30(void) {
+    return D_00013888;
+}
+#endif
+
 #if FW_VERSION < 201
 void func_0000B2E4(void)
 {
@@ -26,23 +54,91 @@ void func_0000B2E4(void)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000C0D0);
+extern s32 D_00014418;
+
+extern "C" void func_0000C0D0(void)
+{
+    if (D_00014418 == 0) {
+        if (func_0000B2D8() != 0) {
+            func_0000D284("snd_system_ok");
+        }
+    } else {
+        func_0000B2CC(0);
+        func_0000DBB0((const char *) &D_00012030, NETCONF_FADE_MS);
+    }
+    func_00005C24(0);
+    func_00002C90(2);
+}
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012030);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000C14C);
+extern "C" void func_0000C14C(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_0000D284("snd_cancel");
+        paf::PhInfoList *l = (w->FindChild("ilist_status_apnet", 0) != 0 &&
+                              w->FindChild("ilist_status_apnet", 0)->vIsInherit(paf::PhInfoList::WidgetType()))
+                                 ? (paf::PhInfoList *) w->FindChild("ilist_status_apnet", 0) : 0;
+        if (l != 0) {
+            l->KillTimerCB(1);
+        }
+        func_0000B2CC(0);
+        func_00005BBC();
+        func_00001C4C(0);
+        func_0000DDA8(vec4(0.0f, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
+    }
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000BDC4);
+extern s32 D_00013ED0;
+
+extern "C" void func_0000BDC4(void)
+{
+    if (D_00013ED0 == 0) {
+        if (func_0000B2D8() != 0) {
+            func_0000D284("snd_system_ok");
+        }
+    } else {
+        func_0000B2CC(0);
+        func_0000DBB0((const char *) &D_00012030, NETCONF_FADE_MS);
+    }
+    func_00005C24(0);
+    func_00002C90(2);
+}
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012030);
 
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000BE40);
+extern "C" void func_0000BE40(paf::PhWidget *w, paf::PhEvent *e, void *arg)
+{
+    if (((e->unk8 >> 8) & 0x80) == 0) {
+        func_0000D284("snd_cancel");
+        paf::PhInfoList *l = (w->FindChild("ilist_status_apnet", 0) != 0 &&
+                              w->FindChild("ilist_status_apnet", 0)->vIsInherit(paf::PhInfoList::WidgetType()))
+                                 ? (paf::PhInfoList *) w->FindChild("ilist_status_apnet", 0) : 0;
+        if (l != 0) {
+            l->KillTimerCB(1);
+        }
+        func_0000B2CC(0);
+        func_00005BBC();
+        func_00001C4C(0);
+        func_0000DDA8(vec4(0.0f, 0.0f, 0.0f, 1.0f), NETCONF_FADE_MS);
+    }
+}
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000BCA4);
+extern s32 D_00013ED0;
+
+extern "C" void func_0000BCA4(void)
+{
+    if (D_00013ED0 != 0) {
+        func_0000B2CC(0);
+        func_0000DBB0((const char *) &D_00012030, NETCONF_FADE_MS);
+    }
+    func_00005C24(0);
+    func_00002C90(2);
+}
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00012030);
 
@@ -149,11 +245,7 @@ extern s32 D_00013ED0;
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00013108);
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001310C);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_00013110);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -175,11 +267,11 @@ void func_0000B478(paf::PhHandler *arg0) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern s32 D_00014418;
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001346C);
+#if FW_VERSION == 152
+#endif
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2F0);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_00B2E4", D_0001F2F4);
+#if FW_VERSION == 152
+#endif
 
 void func_0000B478(paf::PhHandler *arg0) {
     s32 temp_v0;
@@ -247,7 +339,71 @@ void func_0000B500(paf::PhWidget *w)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000B500);
+#if FW_VERSION >= 152
+extern NetconfStatusEntry D_00013D30[];
+#define NC_STATUS_ROWS  D_00013D30
+#elif FW_VERSION >= 150
+extern NetconfStatusEntry D_00013DD0[];
+#define NC_STATUS_ROWS  D_00013DD0
+#elif FW_VERSION >= 103
+extern NetconfStatusEntry D_00013A7C[];
+#define NC_STATUS_ROWS  D_00013A7C
+#else
+extern NetconfStatusEntry D_0001388C[];
+#define NC_STATUS_ROWS  D_0001388C
+#endif
+#if FW_VERSION >= 150
+extern s32 D_00014418;
+#define NC_STATUS_ERROR D_00014418
+#else
+#define NC_STATUS_ERROR D_00013ED0
+#endif
+
+void func_0000B500(paf::PhWidget *w)
+{
+    paf::PhInfoList *list = paf::WidgetCast<paf::PhInfoList>(w);
+    s32 info[0x20];
+    s32 n = 0xD;
+    s32 r = sceNetApctlGetInfo(0xD, (s32) info);
+    s32 ok;
+    s32 i;
+
+    if (r == 0 && info[0] == 1) {
+        NC_STATUS_ROWS[13].name = 0;
+        NC_STATUS_ROWS[13].func = func_000171C0;
+        NC_STATUS_ROWS[14].name = 0;
+        NC_STATUS_ROWS[14].func = func_000172A8;
+        n = 0xF;
+    }
+    if (func_0000B2D8() != 0) {
+        NC_STATUS_ROWS[n].name = D_0001F1D8;
+        NC_STATUS_ROWS[n].func = func_000174C0;
+        n++;
+    }
+    list->SetItemNum(n);
+    list->vfunc80(1, 0x1B, 7.6049995f);
+    list->vfunc84(0x65, 0x12, vec4(200.0f, 0.0f, 0.0f, 1.0f));
+    list->vfunc80(0x65, 0x20, 2.0f);
+    list->SetStyle(0x65, 0x21, true);
+    ok = r == 0;
+    for (i = 0; i < n && ok; i++) {
+        NetconfStatusEntry *e = &NC_STATUS_ROWS[i];
+
+        if (e->name != 0) {
+            VWStr s((const u16 *) func_0000D230(e->name, -1));
+            w->vfuncB0(&s, (i << 16) | 0xC8);
+        }
+        if (e->func != 0) {
+            r = e->func(w, (i << 16) | 0xC9);
+            ok = r == 0;
+        }
+    }
+    NC_STATUS_ERROR = r;
+    if (r >= 0) {
+        w->SetStyle(0x100C9, 0x21, false);
+        w->SetInterval(1, 3000.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000B478, 0);
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -280,11 +436,45 @@ s32 func_00016C30(s32 w, s32 a) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000C6D0);
+extern "C" int sce_paf_private_toupper(int c);
+
+extern "C" s32 func_0000C6D0(paf::PhWidget *w, s32 a)
+{
+    u8 info[0x80];
+    char addr[0x20];
+    s32 i;
+    s32 r = sceNetApctlGetInfo(1, (s32) info);
+
+    if (r == 0) {
+        sceNetEtherNtostr(info, addr);
+        for (i = 0; addr[i] != 0 && i < 0x20; i++) {
+            addr[i] = sce_paf_private_toupper(addr[i]);
+        }
+        r = func_000037E0(w, addr, sizeof(addr), a);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/netconf_plugin_00B2E4", func_0000C26C);
+extern "C" int sce_paf_private_toupper(int c);
+
+extern "C" s32 func_0000C26C(paf::PhWidget *w, s32 a)
+{
+    u8 info[0x80];
+    char addr[0x20];
+    s32 i;
+    s32 r = sceNetApctlGetInfo(1, (s32) info);
+
+    if (r == 0) {
+        sceNetEtherNtostr(info, addr);
+        for (i = 0; addr[i] != 0 && i < 0x20; i++) {
+            addr[i] = sce_paf_private_toupper(addr[i]);
+        }
+        r = func_000037E0(w, addr, sizeof(addr), a);
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -295,7 +485,7 @@ s32 func_0000B8DC(s32 w, s32 a) {
 
     ret = sceNetApctlGetInfo(1, (s32) info);
     if (ret == 0) {
-        sceNetEtherNtostr(info, (s32) str);
+        sceNetEtherNtostr(info, str);
         ret = func_000037E0(w, str, 0x20, a);
     }
     return ret;
