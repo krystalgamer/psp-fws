@@ -319,7 +319,124 @@ s32 func_0000F658(SceIoIob *iob) {
 }
 
 /* open a file or a directory */
-INCLUDE_ASM("nonmatchings/deci2p_file", func_0000F674);
+s32 func_0000F674(SceIoIob *iob, s32 code, const char *name, s32 flags, s32 mode) {
+    FileReq req;
+    s32 fd;
+    s32 again;
+    s32 error;
+    s32 ret;
+    s32 intr;
+    s32 i;
+
+    switch ((flags >> 16) & 0xF) {
+    case 0x00000:
+        again = 0;
+        break;
+    case 0x10000:
+        again = 1;
+        break;
+    case 0x20000:
+        again = 2;
+        break;
+    case 0x30000:
+        again = 3;
+        break;
+    case 0x40000:
+        again = 4;
+        break;
+    case 0x50000:
+        again = 5;
+        break;
+    case 0x60000:
+        again = 6;
+        break;
+    case 0x70000:
+        again = 7;
+        break;
+    case 0x80000:
+        again = 8;
+        break;
+    case 0x90000:
+        again = 9;
+        break;
+    case 0xA0000:
+        again = 10;
+        break;
+    case 0xB0000:
+        again = 11;
+        break;
+    case 0xC0000:
+        again = 12;
+        break;
+    case 0xD0000:
+        again = 13;
+        break;
+    case 0xE0000:
+        again = 14;
+        break;
+    case 0xF0000:
+        again = 15;
+        break;
+    default:
+        again = 0;
+        break;
+    }
+retry:
+    if (iob->unit >= FILE_MAX_UNIT) {
+        ret = func_00010FC4(0x13);
+        goto check;
+    }
+    intr = func_00000000();
+    for (i = 0; i < FILE_MAX && g_hostFiles[i].iob != NULL; i++) {
+    }
+    if (i >= FILE_MAX) {
+        func_00000054(intr);
+        ret = func_00010FC4(0xC);
+        goto check;
+    }
+    iob->arg = &g_hostFiles[i];
+    g_hostFiles[i].iob = iob;
+    g_hostFiles[i].pos = 0;
+    func_00000054(intr);
+    clearMemory(&req, sizeof(req));
+    req.param[0] = flags & 0xFFFF;
+    if (flags & 0x200) {
+        req.param[0] |= mode << 16;
+    }
+    req.buf1 = (void *)name;
+    req.len1 = strlen(req.buf1) + 1;
+    req.recvBuf = &fd;
+    req.recvLen = sizeof(fd);
+    if (sceKernelWaitSema(g_fileUnits[iob->unit].semaid, 1, 0) < 0) {
+        ret = func_00010FC4(5);
+        goto check;
+    }
+    func_00010A64(iob->unit, &req, &g_fileOps[code / 2]);
+    sceKernelSignalSema(g_fileUnits[iob->unit].semaid, 1);
+    error = req.param[0];
+    if (error == 0 && req.recvLen == sizeof(fd)) {
+        g_hostFiles[i].fd = fd;
+        goto ok;
+    }
+    g_hostFiles[i].iob = NULL;
+    iob->arg = NULL;
+    if (error != 0) {
+        ret = func_00010FC4(error);
+        goto check;
+    }
+    ret = func_00010FC4(5);
+check:
+    if (ret == 0) {
+        goto ok;
+    }
+    if (again == 0) {
+        return ret;
+    }
+    again--;
+    goto retry;
+ok:
+    return 0;
+}
 
 /* close a file or a directory */
 s32 func_0000F9A4(SceIoIob *iob, s32 code) {
