@@ -536,12 +536,14 @@ typedef struct SceHttpConn {
     struct SceHttpConn *redirect_list; /* 0x14C */
     struct SceHttpConn *next; /* 0x150 */
     struct SceHttpConn *pre;  /* 0x154 */
-    u16 port;               /* 0x158 */
+    u16 port;               /* 0x158 (1.50: 0x160) */
+#if FW_VERSION >= 150
+    u8 unk162[2];
+#else
     u8 unk15A[0x164 - 0x15A];
-} SceHttpConn;
-#if FW_VERSION < 150
-typedef char chk_SceHttpConn[(sizeof(SceHttpConn) == 0x164) ? 1 : -1];
 #endif
+} SceHttpConn;
+typedef char chk_SceHttpConn[(sizeof(SceHttpConn) == 0x164) ? 1 : -1];
 
 /* 0x40-byte entry keyed by the MD5 of a string (func_00003E34); purpose unknown */
 typedef struct SceHttpMd5Entry {
@@ -1038,8 +1040,10 @@ void func_00009A38(void);
 s32 func_00009ADC(void);
 void func_00009DA0(SceHttpCookieEntry *cookie);
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00009E08(int template_id, const unsigned char *server_name, const char *username, const char *password,
-                  const unsigned char *scheme, unsigned short port, int keepalive, int is_redirect, int arg8);
+int func_00009E08(int template_id, const unsigned char *server_name, const unsigned char *scheme, const char *username,
+                  const char *password, unsigned short port, int keepalive, int option, SceHttpReq *req);
+int func_0000A0A0(int template_id, unsigned char *server_name, const unsigned char *scheme, const char *username,
+                  const char *password, unsigned short port, int keepalive, int option, SceHttpReq *req);
 #endif
 void func_00009E68(SceHttpCookieDomain *g);
 s32 func_0000A02C(s32);

@@ -786,11 +786,8 @@ INCLUDE_ASM("nonmatchings/libhttp_api", CreateRequest);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-int func_0000A0A0(int template_id, unsigned char *name, const char *username, const char *password,
-                  const unsigned char *scheme, unsigned short port, int keepalive, int is_redirect, int arg8);
-
-int func_00009E08(int template_id, const unsigned char *server_name, const char *username, const char *password,
-                  const unsigned char *scheme, unsigned short port, int keepalive, int is_redirect, int arg8) {
+int func_00009E08(int template_id, const unsigned char *server_name, const unsigned char *scheme, const char *username,
+                  const char *password, unsigned short port, int keepalive, int option, SceHttpReq *req) {
     int ret;
     unsigned char *name = NULL;
     SceSize len;
@@ -799,7 +796,7 @@ int func_00009E08(int template_id, const unsigned char *server_name, const char 
         ret = 0x80431001;
         goto out;
     }
-    if (is_redirect == 0) {
+    if (option == 0) {
         if (server_name == NULL) {
             ret = 0x804311FE;
             goto out;
@@ -812,7 +809,7 @@ int func_00009E08(int template_id, const unsigned char *server_name, const char 
         }
         memcpy(name, server_name, len);
     }
-    ret = func_0000A0A0(template_id, name, username, password, scheme, port, keepalive, is_redirect, arg8);
+    ret = func_0000A0A0(template_id, name, scheme, username, password, port, keepalive, option, req);
     if (ret >= 0)
         goto out;
 fail:
@@ -825,13 +822,177 @@ out:
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/libhttp_api", func_00009E08);
+int func_00009E08(int template_id, const unsigned char *server_name, const unsigned char *scheme, const char *username,
+                  const char *password, unsigned short port, int keepalive, int option, SceHttpReq *req) {
+    int ret;
+    SceSize len;
+    unsigned char *name = NULL;
+
+    ret = 0x80431001;
+    if (func_00008510() != 1)
+        goto out;
+    ret = 0x804311FE;
+    if (server_name == NULL)
+        goto out;
+    len = strlen((const char *)server_name) + 1;
+    name = _sceHttpMallocInternal(len);
+    if (name == NULL) {
+        ret = 0x80431022;
+        goto fail;
+    }
+    memcpy(name, server_name, len);
+    ret = func_0000A0A0(template_id, name, scheme, username, password, port, keepalive, option, req);
+fail:
+    if (ret < 0) {
+        if (name != NULL)
+            _sceHttpFreeInternal(name);
+    }
+out:
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/libhttp_api", CreateConnectionWithUrl);
+int CreateConnectionWithUrl(int template_id, const unsigned char *uri, int keepalive, int option, SceHttpReq *req) {
+    int ret;
+    SceSize size = 0;
+    SceUriElement100 elem = {0};
+    unsigned char *host = NULL;
+    unsigned char *buf = NULL;
+    SceSize len;
 
-INCLUDE_ASM("nonmatchings/libhttp_api", func_0000A0A0);
+    ret = sceUriParse(NULL, uri, NULL, &size, 0);
+    if (ret < 0)
+        return ret;
+    buf = _sceHttpMallocInternal(size);
+    if (buf == NULL) {
+        ret = 0x80431022;
+        goto fail;
+    }
+    sceUriParse(&elem, uri, buf, NULL, size);
+    if (elem.hostname != NULL) {
+        len = strlen(elem.hostname) + 1;
+        host = _sceHttpMallocInternal(len);
+        if (host == NULL) {
+            ret = 0x80431022;
+            goto fail;
+        }
+        memcpy(host, elem.hostname, len);
+    }
+    ret = func_0000A0A0(template_id, host, (const unsigned char *)elem.scheme, elem.username, elem.password, elem.port, keepalive, option, req);
+    if (ret < 0)
+        goto fail;
+    if (buf != NULL)
+        _sceHttpFreeInternal(buf);
+    return ret;
+fail:
+    if (buf != NULL)
+        _sceHttpFreeInternal(buf);
+    return ret;
+}
+
+int func_0000A0A0(int template_id, unsigned char *server_name, const unsigned char *scheme, const char *username, const char *password, unsigned short port, int keepalive, int option, SceHttpReq *req) {
+    SceHttpTmpl *tmpl;
+    SceHttpConn *con;
+    struct _SceHttpRecvBuf *rb;
+    int ret;
+    int intr;
+    unsigned char *user = NULL;
+    unsigned char *pass = NULL;
+    SceSize len;
+
+    ret = func_0000B068(scheme);
+    if (ret < 0) {
+        return ret;
+    }
+    con = _sceHttpMallocInternal(sizeof(SceHttpConn));
+    if (con == NULL) {
+        goto nomem;
+    }
+    memset(con, 0, sizeof(SceHttpConn));
+    rb = &con->recv_buf;
+    rb->byte_array = _sceHttpMallocInternal(1500);
+    if (rb->byte_array == NULL) {
+    nomem:
+        ret = 0x80431022;
+        goto fail;
+    }
+    rb->size = 1500;
+    memset(rb->byte_array, 0, con->recv_buf.size);
+    con->hostname = server_name;
+    con->port = port;
+    con->protocol = ret;
+    con->status = 0;
+    if (option == 1 || option == 2) {
+        if (req->connection->redirect_list != NULL) {
+            con->redirect_list = req->connection->redirect_list;
+        }
+        req->connection->redirect_list = con;
+        req->redirect_con = con;
+        ret = CopyHttpTmpl(&req->connection->tmpl, &con->tmpl);
+    } else {
+        if (username != NULL) {
+            len = strlen(username) + 1;
+            user = _sceHttpMallocInternal(len);
+            if (user == NULL) {
+                ret = 0x80431022;
+                goto fail;
+            }
+            memcpy(user, username, len);
+        }
+        if (password != NULL) {
+            len = strlen(password) + 1;
+            pass = _sceHttpMallocInternal(len);
+            if (pass == NULL) {
+                ret = 0x80431022;
+                goto fail;
+            }
+            memcpy(pass, password, len);
+        }
+        intr = sceKernelSuspendDispatchThread();
+        ret = func_0000AB3C(template_id, &tmpl);
+        if (tmpl != NULL) {
+            ret = CopyHttpTmpl(tmpl, &con->tmpl);
+            tmpl->reference_counter--;
+        }
+        func_0000CD64(intr);
+    }
+    if (ret < 0) {
+        goto fail;
+    }
+    if (user != NULL || pass != NULL) {
+        if (con->tmpl.username != NULL) {
+            _sceHttpFreeInternal(con->tmpl.username);
+        }
+        if (con->tmpl.password != NULL) {
+            _sceHttpFreeInternal(con->tmpl.password);
+        }
+        con->tmpl.username = (char *)user;
+        con->tmpl.password = (char *)pass;
+    }
+    con->tmpl.keep_alive = keepalive;
+#if FW_VERSION >= 152
+    if (option == 1 || option == 2)
+        return ret;
+#endif
+    ret = func_0000A4C0(con);
+    if (ret >= 0) {
+        return ret;
+    }
+
+fail:
+    if (con != NULL) {
+        if (con->recv_buf.byte_array != NULL) {
+            _sceHttpFreeInternal(con->recv_buf.byte_array);
+        }
+        _sceHttpFreeInternal(con);
+    }
+    if (user != NULL)
+        _sceHttpFreeInternal(user);
+    if (pass != NULL)
+        _sceHttpFreeInternal(pass);
+    return ret;
+}
 
 void func_0000A64C(SceHttpConn *con);
 
@@ -977,7 +1138,7 @@ void func_0000A64C(SceHttpConn *con) {
 }
 
 void func_0000A73C(void) {
-    memset(&D_0000F3A8, 0, 0x164); /* sizeof(SceHttpConn) here is 8 more: a 1.50 field is misplaced */
+    memset(&D_0000F3A8, 0, sizeof(SceHttpConn));
     D_0000F3A8.id = 0x1000000;
 }
 #endif
