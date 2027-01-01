@@ -398,8 +398,217 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BAFC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000020C4);
+// music_plugin_00002048.c:188
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern s32 D_00064084, D_00064088, D_0006408C;
+extern bool D_00064B1D;
+extern "C" float D_00064078;
+extern "C" float D_0006407C;
+extern u8 D_00064B1C;
+extern "C" u8 D_00064B31;
+extern u8 D_00064B33;
+extern s32 D_00064B3C;
+extern paf::SurfaceRCPtr<paf::Surface> D_00064C60;
+#if FW_VERSION >= 150
+extern paf::SurfaceRCPtr<paf::Surface> D_00066974;
+extern paf::SurfacePool *D_00066810;
+extern "C" void func_0001C4A8(MusicPlayerObj *);
+#endif
+
+extern "C" void func_000020C4(void) {
+    func_00007D04();
+    func_000046B8();
+    func_00006764();
+    func_000063C4();
+    func_0000A24C();
+    func_00009180();
+    if (D_00061E08 != 0) {
+#if FW_VERSION >= 150
+        D_00061E08->fn24(2, 1, 99.9f);
+        D_00061E08->fn24(2, 0, 99.9f);
+#else
+        D_00061E08->fn20(2, 1, 99.9f);
+        D_00061E08->fn20(2, 0, 99.9f);
+#endif
+    }
+    if (D_00061E04 != 0) {
+        if (((s32 (*)(void)) D_00061E04->f18)() == 0) {
+            D_00061E04->fnA8(9);
+            paf::PhAppear::ShadowRender()->SetStyle(6, 9);
+        } else {
+            D_00061E04->fnA8(3);
+            paf::PhAppear::ShadowRender()->SetStyle(6, 3);
+        }
+    }
+    if (D_000613D5 == 0) {
+        func_0001F980((void *) func_0001E318());
+    }
+    if (D_00061E1C != 0) {
+        MusicPlayMode mode;
+        mode.shuffle = func_0001C970(D_00061E1C) ^ 1;
+        mode.repeat = func_0001C7B4(D_00061E1C);
+        sceVshCommonUtil_2B8B7775(8, &mode, 8);
+        if (D_00061E1C->unk14 != 0) {
+#if FW_VERSION >= 150
+            func_0001C4A8(D_00061E1C);
+#else
+            func_0000166C(D_00061E1C);
+#endif
+            ((FwB608 *) paf::Framework::Instance())->unk8C = D_00061E32;
+        }
+        delete (MusicPlayer *) D_00061E1C;
+        D_00061E1C = 0;
+    }
+    if (D_00061E34 != 0) {
+        delete (MusicDatabase *) D_00061E34;
+        D_00061E34 = 0;
+    }
+    if (D_00061E10 != 0) {
+        delete (Class_0005CE98 *) D_00061E10;
+        D_00061E10 = 0;
+    }
+#if FW_VERSION >= 150
+    if (D_00066810 != 0) {
+        delete D_00066810;
+        D_00066810 = 0;
+    }
+#endif
+    func_00014540();
+    D_00061E4C[0] = (paf::Surface *) NULL;
+    D_00061E4C[1] = (paf::Surface *) NULL;
+    D_00061E4C[2] = (paf::Surface *) NULL;
+    D_00061E4C[3] = (paf::Surface *) NULL;
+    D_00061E4C[4] = (paf::Surface *) NULL;
+    D_00061E4C[5] = (paf::Surface *) NULL;
+    D_00061E4C[6] = (paf::Surface *) NULL;
+    D_00061E4C[7] = (paf::Surface *) NULL;
+    D_00061E4C[8] = (paf::Surface *) NULL;
+    D_00061E4C[9] = (paf::Surface *) NULL;
+    D_00061E74[0] = (paf::Surface *) NULL;
+    D_00061E74[1] = (paf::Surface *) NULL;
+    D_00061E74[2] = (paf::Surface *) NULL;
+    D_00061E74[3] = (paf::Surface *) NULL;
+    D_00061E74[4] = (paf::Surface *) NULL;
+    D_00061E74[5] = (paf::Surface *) NULL;
+    D_00061E74[6] = (paf::Surface *) NULL;
+    D_00061E74[7] = (paf::Surface *) NULL;
+    D_00061E74[8] = (paf::Surface *) NULL;
+    D_00061E74[9] = (paf::Surface *) NULL;
+    D_00061E9C[0] = (paf::Surface *) NULL;
+    D_00061E9C[1] = (paf::Surface *) NULL;
+    D_00061E9C[2] = (paf::Surface *) NULL;
+    D_00061E9C[3] = (paf::Surface *) NULL;
+    D_00061E9C[4] = (paf::Surface *) NULL;
+    D_00061E9C[5] = (paf::Surface *) NULL;
+    D_00061E9C[6] = (paf::Surface *) NULL;
+    D_00061E9C[7] = (paf::Surface *) NULL;
+    D_00061E9C[8] = (paf::Surface *) NULL;
+    D_00061E9C[9] = (paf::Surface *) NULL;
+    D_00061E9C[10] = (paf::Surface *) NULL;
+    D_00061E9C[11] = (paf::Surface *) NULL;
+    D_00061E9C[12] = (paf::Surface *) NULL;
+    D_00061E9C[13] = (paf::Surface *) NULL;
+    D_00061E9C[14] = (paf::Surface *) NULL;
+    D_00061E9C[15] = (paf::Surface *) NULL;
+    D_00061E9C[16] = (paf::Surface *) NULL;
+    D_00061E9C[17] = (paf::Surface *) NULL;
+    D_00061E9C[18] = (paf::Surface *) NULL;
+    D_00061E9C[19] = (paf::Surface *) NULL;
+    D_00061EEC[0] = (paf::Surface *) NULL;
+    D_00061EEC[1] = (paf::Surface *) NULL;
+    D_00061EEC[2] = (paf::Surface *) NULL;
+    D_00061EEC[3] = (paf::Surface *) NULL;
+    D_00061EEC[4] = (paf::Surface *) NULL;
+    D_00061EEC[5] = (paf::Surface *) NULL;
+    D_00061EEC[6] = (paf::Surface *) NULL;
+    D_00061EEC[7] = (paf::Surface *) NULL;
+    D_00061EEC[8] = (paf::Surface *) NULL;
+    D_00061EEC[9] = (paf::Surface *) NULL;
+    D_00061EEC[10] = (paf::Surface *) NULL;
+    D_00061EEC[11] = (paf::Surface *) NULL;
+    D_00061EEC[12] = (paf::Surface *) NULL;
+    D_00061EEC[13] = (paf::Surface *) NULL;
+    D_00061EEC[14] = (paf::Surface *) NULL;
+    D_00061EEC[15] = (paf::Surface *) NULL;
+    D_00061EEC[16] = (paf::Surface *) NULL;
+    D_00061EEC[17] = (paf::Surface *) NULL;
+    D_00061EEC[18] = (paf::Surface *) NULL;
+    D_00061EEC[19] = (paf::Surface *) NULL;
+    D_00061F3C = (paf::Surface *) NULL;
+    D_00061F40 = (paf::Surface *) NULL;
+    D_00061F44 = (paf::Surface *) NULL;
+    D_00061F48 = (paf::Surface *) NULL;
+    D_00061F4C = (paf::Surface *) NULL;
+    D_00061F50 = (paf::Surface *) NULL;
+    D_00061F54 = (paf::Surface *) NULL;
+    D_00064C60 = (paf::Surface *) NULL;
+    D_00061F58 = (paf::Surface *) NULL;
+    D_00061F5C = (paf::Surface *) NULL;
+    D_00061F60 = (paf::Surface *) NULL;
+#if FW_VERSION >= 150
+    D_00066974 = (paf::Surface *) NULL;
+#endif
+    D_00061F64 = (paf::Surface *) NULL;
+    D_00061F68 = (paf::Surface *) NULL;
+    D_00061F6C = (paf::Surface *) NULL;
+    D_00061F70 = (paf::Surface *) NULL;
+    D_00061F74 = (paf::Surface *) NULL;
+    D_00061F78 = (paf::Surface *) NULL;
+    D_00061F7C = (paf::Surface *) NULL;
+    D_00061F80 = (paf::Surface *) NULL;
+    D_00061F84 = (paf::Surface *) NULL;
+    D_00061F88 = (paf::Surface *) NULL;
+    D_00061F8C = (paf::Surface *) NULL;
+    D_00061F90 = (paf::Surface *) NULL;
+    D_00061E04 = 0;
+    D_00061E08 = 0;
+    D_00061E00 = 0;
+    D_00061DFC = 0;
+    D_00061E0C = 0;
+    D_00061E14 = 0;
+    D_00061E18 = 0;
+    D_000613D0 = -1;
+    D_000613D4 = 1;
+    D_000613D5 = 1;
+    D_000613D8 = 5;
+    D_00064078 = 22.0f;
+#if FW_VERSION >= 150
+    D_0006407C = 48.0f;
+#endif
+    D_00064B1C = 0;
+#if FW_VERSION < 150
+    D_00064B1D = 0;
+#endif
+    D_00061E30 = 0;
+    D_00061E20 = 0;
+    D_00061E24 = 0;
+    D_00061E28 = 0;
+    D_00061E2C = 0;
+    D_00064B31 = 0;
+    D_00061E2D = 0;
+    D_00064B33 = 0;
+    D_00061E31 = 0;
+    D_00061E32 = false;
+    D_00061E33 = 0;
+    D_00064B3C = 0;
+    D_00061E38 = 0;
+    D_00061E3C = 0;
+    D_00061E40 = 0;
+    D_00061E44 = 0;
+    D_00061E48 = 0;
+#if FW_VERSION < 150
+    D_0006407C = 48.0f;
+#endif
+    D_00061358 = 1;
+    D_00064084 = 7;
+    D_00064088 = 4;
+    D_0006408C = 10;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000029B8);
 #endif
 
@@ -454,7 +663,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BAE4);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BAFC);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000020C4);
+// music_plugin_00002048.c:188
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00002900);
 #endif
@@ -1181,9 +1390,7 @@ extern "C" void func_00003784(paf::PhXmList *arg0, s32 group) {
         }
     }
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 /* moves the icons of the visible rows to pos at once */
 extern "C" void func_0000400C(paf::PhXmList *list, const vec4 *pos) {
     s32 start = list->curIndex - list->unk338;
@@ -2579,8 +2786,83 @@ extern "C" void func_000050F0(paf::PhWidget *arg0, paf::PhEvent *arg1) {
 }
 #endif
 
+#if FW_VERSION < 201
+struct Item7B24 {
+    s32 f0;
+    s32 type4;
+#if FW_VERSION >= 150
+    u8 pad8[0x54];
+#else
+    u8 pad8[0x50];
+#endif
+    s32 sub58;
+};
+static inline bool isFolder(const Item7B24 *item) { return item->type4 == 1; }
+#endif
+
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000050F0);
+// music_plugin_00002048.c:2425
+#if FW_VERSION >= 150
+extern "C" s32 sceVshCommonGui_614630E6(s32, char *, char *, s32, char *, s32, s32);
+#endif
+
+extern "C" void func_000050F0(paf::PhWidget *arg0, paf::PhEvent *arg1) {
+    if ((arg1->unk8 >> 8) & 0x80) {
+        return;
+    }
+    paf::PhXmList *list = (arg0 != 0 && arg0->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) arg0 : 0;
+    if (list->itemCount < 2 && func_000166C4(D_00061E34, D_00061E14) <= 0) {
+        return;
+    }
+    D_00061E18 = list->itemCount != 0 ? list->curIndex : -1;
+    s32 mode = func_00014020((void *) D_00061E14);
+    list->FocusOut(200.0f);
+    list->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
+    list->SetInfoImageAlpha(0.5f, 200.0f, 0.0f);
+    list->SetOtherLabelAlpha(0.0f, 200.0f, 0.0f);
+    list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0].pos0 + D_00061D20[D_000613D0].pos4);
+    if (D_000613D0 > 0) {
+        list = WIDGET_CAST_50F0(paf::PhXmList, D_00061E44->GetChild(D_000613D0));
+        if (mode == 1) {
+            list->SetFocusItemAlpha(0.5f, 200.0f, 0.0f);
+        }
+        list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0 - 1].pos1 + D_00061D20[D_000613D0].pos4);
+#if FW_VERSION >= 150
+        D_00061E08->fn1C(D_0006408C);
+#else
+        D_00061E08->fn18(D_0006408C);
+#endif
+    } else {
+        if (mode == 1) {
+            list->AnimIconMove(D_00061E18, vec4(-32.0f, 48.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+        }
+#if FW_VERSION >= 150
+        D_00061E08->fn1C(D_00064084);
+#else
+        D_00061E08->fn18(D_00064084);
+#endif
+    }
+    Item7B24 *item = (Item7B24 *) func_00016850(D_00061E34, D_00061E14, D_00061E18);
+    const char *s1 = D_0005BD88;
+    const char *s2 = D_0005BD9C;
+    const char *s3 = D_0005BDB8;
+    if (isFolder(item) && item->sub58 == 5) {
+        s1 = D_0005BDCC;
+        s2 = D_0005BDE8;
+        s3 = D_0005BE08;
+    }
+    char b1[0x40];
+    char b2[0x40];
+    char b3[0x40];
+    char *r1 = func_000033C8(b1, (char *) s1, mode);
+    char *r2 = func_000033C8(b2, (char *) s2, mode);
+    char *r3 = func_000033C8(b3, (char *) s3, mode);
+#if FW_VERSION >= 150
+    sceVshCommonGui_614630E6((s32) D_00061DFC, r1, r2, 0, r3, 0, 0);
+#else
+    sceVshCommonGui_7B52F0E6((s32) D_00061DFC, r1, r2, 0, r3, 0);
+#endif
+}
 #endif
 
 #if FW_VERSION == 152
@@ -3579,30 +3861,107 @@ void func_0000DAB4(void *, paf::PhWidget *w);
 void func_0000773C(paf::PhWidget *w);
 }
 
-struct Item7B24 {
-    s32 f0;
-    s32 type4;
-    u8 pad8[0x50];
-    s32 sub58;
-};
 extern u8 D_00064B1C;
+
+struct Ev77B4 {
+    u32 f00;
+    u32 f04;
+    u32 f08;
+};
+struct Item77B4 {
+    u32 f00;
+    s32 type;
+#if FW_VERSION >= 150
+    u8 pad08[0x54];
+#else
+    u8 pad08[0x50];
+#endif
+    s32 f58;
+};
+struct Wgt77B4 {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
+    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
+    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
+    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
+    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
+    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
+    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
+    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
+    virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC();
+    virtual void vC0();
+    virtual s32 SetAnim(s32, s32, const vec4 &, float, float);
+};
+
+extern "C" {
+void func_00007D04();
+}
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00008318);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007B24);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+// music_plugin_00002048.c:3574
+extern "C" void func_000077B4(paf::PhWidget *wgt, Ev77B4 *ev, void *arg2) {
+    if (((ev->f08 >> 8) & 0x80) != 0) {
+        return;
+    }
+    func_00007D04();
+    D_00061DFC->PageClose(arg2);
+    Item77B4 *item = (Item77B4 *) func_00016850(D_00061E34, D_00061E14, D_00061E18);
+    D_00061DFC->PageActivate((void *) D_00061DFC->GetTopPage());
+    vsh::OptionMenu::Show();
+#if FW_VERSION >= 150
+    func_000032EC((s32) D_0005B8AC, D_000613D0, 1.0f);
+#else
+    func_0000314C((s32) D_0005B8AC, D_000613D0);
+#endif
+    paf::PhXmList *list = WIDGET_CAST_68D4(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
+    list->AnimIconMove(D_00061E18, vec4(-27.0f, 18.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+    bool isDir = (item->type == 1);
+    if (isDir) {
+        if (item->f58 == 5) {
+            paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x50);
+            if (surf.ptr != NULL) {
+                Surf68D4 *sp = (Surf68D4 *) surf.ptr;
+                list->IconSize(D_00061E18, vec4((float) sp->w, (float) sp->h, 0.0f, 1.0f), 200.0f, 0.0f);
+            } else {
+                Surf68D4 *sp = (Surf68D4 *) D_00061F68.ptr;
+                list->IconSize(D_00061E18, vec4((float) sp->w, (float) sp->h, 0.0f, 1.0f), 200.0f, 0.0f);
+            }
+            list->AnimIconMove(D_00061E18, vec4(-32.0f, 48.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+        }
+    } else if (func_00013EA0((s32) item) == 0) {
+        paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, 0x40);
+        bool hasSurf = (surf.ptr != NULL);
+        if (hasSurf) {
+            Surf68D4 *sp = (Surf68D4 *) surf.ptr;
+            list->IconSize(D_00061E18, vec4((float) sp->w * 0.53125f, (float) sp->h * 0.53125f, 0.0f, 1.0f), 200.0f, 0.0f);
+        }
+    }
+    list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0].pos0 + D_00061D20[D_000613D0].pos4);
+    list->SetLabelAlpha(1.0f, 200.0f, 200.0f);
+    list->SetOtherItemAlpha(0.5f, 200.0f, 200.0f);
+#if FW_VERSION < 150
+    func_00003168(list, 1);
+#endif
+#if FW_VERSION >= 150
+    D_00061E08->fn1C(0xC);
+#else
+    D_00061E08->fn18(0xC);
+#endif
+#if FW_VERSION < 150
+    D_00064B1C = 0;
+#endif
+    vsh::ShowButtonNavigation_Back(false);
+}
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00008334);
-
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007B24);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000084C4);
-
 extern "C" void func_00007B24(paf::PhWidget *w, s32 arg1, void *arg2) {
     w->vfunc54(1, 0.0f);
     w->KillTimerCB(0x1000003);
@@ -3647,40 +4006,6 @@ extern "C" void func_0000773C(paf::PhWidget *w) {
 }
 #endif
 
-#if FW_VERSION < 201
-struct Ev77B4 {
-    u32 f00;
-    u32 f04;
-    u32 f08;
-};
-struct Item77B4 {
-    u32 f00;
-    s32 type;
-    u8 pad08[0x50];
-    s32 f58;
-};
-struct Wgt77B4 {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6C();
-    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7C();
-    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8C();
-    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
-    virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
-    virtual void vB0(); virtual void vB4(); virtual void vB8(); virtual void vBC();
-    virtual void vC0();
-    virtual s32 SetAnim(s32, s32, const vec4 &, float, float);
-};
-
-extern "C" {
-void func_00007D04();
-}
-#endif
-
 #if FW_VERSION == 100
 extern "C" void func_000077B4(paf::PhWidget *wgt, Ev77B4 *ev, void *arg2) {
     if (((ev->f08 >> 8) & 0x80) != 0) {
@@ -3718,9 +4043,7 @@ extern "C" void func_000077B4(paf::PhWidget *wgt, Ev77B4 *ev, void *arg2) {
     D_00061E08->fn18(0xA);
     vsh::ShowButtonNavigation_Back(false);
 }
-#endif
 
-#if FW_VERSION == 100
 extern "C" void func_00007B24(s32 arg0) {
     Item7B24 *item = (Item7B24 *) func_00016850(D_00061E34, D_00061E14, D_00061E18);
     switch (item->type4) {
@@ -3911,9 +4234,17 @@ struct WStr7D44 {
 struct Entry7D44 {
     s32 f00;
     s32 type;
+#if FW_VERSION >= 150
+    u8 pad08[0x54];
+#else
     u8 pad08[0x50];
+#endif
     s32 f58;
+#if FW_VERSION >= 103
+    u8 pad5C[0x2C];
+#else
     u8 pad5C[0x28];
+#endif
     char *f84;
 };
 
@@ -4053,7 +4384,88 @@ extern "C" void func_00007D44(paf::PhWidget *arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007D44);
+// music_plugin_00002048.c:3861
+extern "C" const u16 *func_00016244(s32, s32);
+
+extern "C" void func_00007D44(paf::PhWidget *arg0) {
+    paf::PhScene *scene = WIDGET_CAST_7D44(paf::PhScene, arg0);
+    paf::PhWidget *panel = scene->FindChild(D_0005BF50, 0);
+    const float t = 200.0f;
+    panel->vfunc54(1, 0.0f);
+    panel->KillTimerCB(0x1000003);
+    panel->SetAnim(0x1000003, t, t, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+    Entry7D44 *entry = (Entry7D44 *)func_00016850(D_00061E34, D_00061E14, D_00061E18);
+
+    u16 buf[0x32];
+    WStr7D44 title;
+    paf::PhWidget *w = panel->GetChild(0);
+    title.Assign((const u16 *) func_00016244(D_00061E34, (s32) entry));
+    setLabel7D44(w, (title != ((const u16 *)D_000021EC)) ? WStr7D44(title) : WStr7D44((const u16 *)D_00061F94));
+
+    w = panel->GetChild(1);
+    bool isDir = (entry->type == 1);
+    if (isDir) {
+        vsh::BusyIcon_Inc();
+        JobArg7D44 *ja = new JobArg7D44;
+        ja->w1 = w;
+        ja->f08 = 0;
+        ja->entry = entry;
+        func_00017BC4(D_00061E34, (s32)ja->entry, 4);
+        D_00061DE4 = Job_Start(0, (s32 *)func_00007BC8, ja, -1, -1, (s32 *)func_00007C28);
+    } else {
+        DateObj7D44 *dtObj = (DateObj7D44 *)func_00015A00(D_00061E34, entry, 4, 0xC, 0);
+        if (dtObj != NULL) {
+            DateTime7D44 dt;
+            dt.year = dtObj->year;
+            dt.month = dtObj->month;
+            dt.day = dtObj->day;
+            dt.hour = dtObj->hour;
+            dt.minute = dtObj->minute;
+            dt.second = dtObj->second;
+            dt.microsecond = 0;
+            ((paf::DateTime *)&dt)->Format((wchar_t *)buf, 0x32, (const wchar_t *)D_000021F0);
+            setLabel7D44(w, WStr7D44(buf));
+            delete dtObj;
+        } else {
+            setLabel7D44(w, WStr7D44((const u16 *)D_00061F94));
+        }
+
+        w = panel->GetChild(2);
+        SizeObj7D44 *szObj = (SizeObj7D44 *)func_00015A00(D_00061E34, entry, 1, 9, 0);
+        if (szObj != NULL) {
+            ((s32 (*)(u16 *, s32, u64))&vsh::FormatFileSizeString)(buf, 0x32, szObj->size);
+            setLabel7D44(w, WStr7D44(buf));
+            delete szObj;
+        } else {
+            setLabel7D44(w, WStr7D44((const u16 *)D_00061F94));
+        }
+    }
+
+    WStr7D44 msg(((const u16 *)D_000021EC));
+    if (entry->type == 1) {
+        switch (entry->f58) {
+        case 1:
+        case 2:
+        case 3:
+            msg.Assign((const u16 *)scePaf_BB3CBD19(D_00061DFC, (void *)D_0005BFB0, -1));
+            break;
+        case 4:
+            if (entry->f84 != NULL && *entry->f84 != '\0') {
+                msg.Assign((const u16 *)scePaf_BB3CBD19(D_00061DFC, (void *)D_0005BF94, -1));
+            } else {
+                msg.Assign((const u16 *)scePaf_BB3CBD19(D_00061DFC, (void *)D_0005BF7C, -1));
+            }
+            break;
+        }
+    } else if (entry->type == 2) {
+        msg.Assign((const u16 *)scePaf_BB3CBD19(D_00061DFC, (void *)D_0005BF64, -1));
+    }
+
+    D_00061E33 = 0;
+    sceVshCommonGui_1A6F3382((s32)scene, (s32)&msg, 0, (s32)func_000082F8, 5, 1, (s32)scene);
+    vsh::ShowButtonNavigation_Enter(true);
+    vsh::ShowButtonNavigation_Back(true);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -4073,8 +4485,16 @@ void func_00007D04(void);
 s32 func_00013EA0(s32);
 void func_0000166C(MusicPlayerObj *);
 void sceKernelPowerLock(s32);
+#if FW_VERSION < 103
 s32 func_00008B9C(void);
+#else
+s32 func_00008B9C(struct JobArg82F8 *);
+#endif
+#if FW_VERSION < 103
 void func_00008D10(s32, paf::PhWidget *, s32, s32);
+#else
+void func_00008D10(s32, struct JobArg82F8 *, s32, s32);
+#endif
 }
 #endif
 
@@ -4121,7 +4541,84 @@ extern "C" void func_000082F8(s32 arg0, paf::PhWidget *arg1) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000082F8);
+// music_plugin_00002048.c:3971
+extern "C" void InputDevice_PspPad_Lock(void);
+extern "C" void InputDevice_PspPad_Unlock(void);
+
+/* what the delete job works on */
+struct JobArg82F8 {
+    s32 group;
+    paf::PhWidget *widget;
+    s32 index;
+};
+
+extern "C" void func_000082F8(s32 arg0, paf::PhWidget *arg1) {
+    func_00007D04();
+    switch (arg0) {
+    case 0: {
+        if (D_00061E1C->unk14 != 0) {
+#if FW_VERSION >= 150
+            func_0001C4A8(D_00061E1C);
+#else
+            func_0000166C(D_00061E1C);
+#endif
+            ((FwB608 *) paf::Framework::Instance())->unk8C = D_00061E32;
+            D_00061E48->KillTimerCB(0x3000000);
+            D_00061E48->KillTimerCB(1);
+            D_00061E48->SetTimeout(4, 0.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000099AC, 0);
+            D_000613D8 = 5;
+            D_00061E0C = 0;
+            D_00061E20 = 0;
+            D_00061E24 = 0;
+            D_00061E28 = 0;
+            D_00061E31 = 0;
+        }
+        D_00064B3C = sceVshCommonGui_1A6F3382((s32)arg1, (s32)&WStr4200((const char *)scePaf_BB3CBD19(D_00061DFC, (void *)D_000021F4, -1)), 3, 0, 2, 0, (s32)arg1);
+        vsh::BusyIcon_Inc();
+        sceKernelPowerLock(0);
+        JobArg82F8 *job = new JobArg82F8;
+        job->group = D_00061E14;
+        job->widget = arg1;
+        job->index = D_00061E18;
+        D_00061DF8 = Job_Start(0, (M2C_UNK *)func_00008B9C, job, -1, -1, (M2C_UNK *)func_00008D10);
+#if FW_VERSION >= 150
+        InputDevice_PspPad_Lock();
+#endif
+        break;
+    }
+    case -1:
+    case 1: {
+        D_00061DFC->PageClose(D_0005BF18);
+        Item7B24 *item = (Item7B24 *)func_00016850(D_00061E34, D_00061E14, D_00061E18);
+        D_00061DFC->PageActivate((void *)D_00061DFC->GetTopPage());
+        vsh::OptionMenu::Show();
+#if FW_VERSION >= 150
+        func_000032EC((s32)D_0005B8AC, D_000613D0, 1.0f);
+#else
+        func_0000314C((s32)D_0005B8AC, D_000613D0);
+#endif
+        paf::PhXmList *list = WCAST_82F8(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
+        list->AnimIconMove(D_00061E18, vec4(-27.0f, 18.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+        if (!isFolder(item) && func_00013EA0((s32)item) == 0) {
+            paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, (void *)item, 0, 0x40);
+            if (rc_ok_82f8(surf)) {
+                Surf82F8 *sp = (Surf82F8 *)surf.ptr;
+                list->IconSize(D_00061E18, vec4((float)sp->w * 0.53125f, (float)sp->h * 0.53125f, 0.0f, 1.0f), 200.0f, 0.0f);
+            }
+        }
+        list->SetLabelAlpha(1.0f, 200.0f, 200.0f);
+        list->SetOtherItemAlpha(0.5f, 200.0f, 200.0f);
+#if FW_VERSION >= 150
+        D_00061E08->fn1C(0xC);
+#else
+        D_00061E08->fn18(0xC);
+#endif
+        break;
+    }
+    }
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(false);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -4258,34 +4755,63 @@ extern "C" void func_000088B8(s32 code, paf::PhWidget *wgt) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000088B8);
+// music_plugin_00002048.c:4075
+extern "C" void func_000088B8(s32 code, paf::PhWidget *wgt) {
+    if (code == -1) {
+        D_00061DFC->PageClose(D_0005BF18);
+        Item7B24 *item = (Item7B24 *) func_00016850(D_00061E34, D_00061E14, D_00061E18);
+        D_00061DFC->PageActivate((void *) D_00061DFC->GetTopPage());
+        vsh::OptionMenu::Show();
+#if FW_VERSION >= 150
+        func_000032EC((s32) D_0005B8AC, D_000613D0, 1.0f);
+#else
+        func_0000314C((s32) D_0005B8AC, D_000613D0);
 #endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000982C);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009964);
+        paf::PhXmList *list = WIDGET_CAST_8698(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
+        list->UpdateItem(D_00061E18);
+        list->AnimIconMove(D_00061E18, vec4(-27.0f, 18.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+        if (!isFolder(item)) {
+            if (func_00013EA0((s32) item) == 0) {
+                paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, (void *) item, 0, 0x40);
+                bool hasSurf = (surf.ptr != NULL);
+                if (hasSurf) {
+                    Surf68D4 *sp = (Surf68D4 *) surf.ptr;
+                    float w = (float) sp->w;
+                    float h = (float) sp->h;
+                    vec4 sz1(w, h, 0.0f, 1.0f);
+                    vec4 sz2(w * 0.53125f, h * 0.53125f, 0.0f, 1.0f);
+                    list->IconSize(D_00061E18, sz1, 0.0f, 0.0f);
+                    list->IconSize(D_00061E18, sz2, 200.0f, 0.0f);
+                }
+            }
+        }
+        list->SetLabelAlpha(1.0f, 200.0f, 0.0f);
+        list->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
+#if FW_VERSION >= 150
+        D_00061E08->fn1C(0xC);
+#else
+        D_00061E08->fn18(0xC);
 #endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009858);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000099A0);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000099BC);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009B04);
+    }
+    vsh::ShowButtonNavigation_Back(false);
+}
 #endif
 
 #if FW_VERSION < 201
 struct Obj8B9C {
     s32 f0;
     s32 f4;
+#if FW_VERSION >= 150
+    u8 pad8[0x54];
+#else
     u8 pad8[0x50];
+#endif
     s32 f58;
+#if FW_VERSION >= 103
+    u8 pad5C[0x2C];
+#else
     u8 pad5C[0x28];
+#endif
     const char *f84;
 };
 
@@ -4301,41 +4827,42 @@ extern s32 D_00061E34;
 extern s32 D_00061E18;
 extern u8 D_00061E33;
 extern "C" s32 func_00014300(void);
+#if FW_VERSION < 103
 extern "C" s32 func_00016D58(s32, s32);
+#else
+extern "C" s32 func_00016D58(s32, s32 *, u8);
+#endif
 
 static inline bool has_str_8b9c(const char *s) {
     return s != NULL && s[0] != '\0';
 }
 #endif
 
-#if FW_VERSION == 100
-extern "C" s32 func_00008B9C(void) {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_00008B9C(JobArg82F8 *job) {
     ((void (*)(MusicPlayerObj *))func_0001BCE8)(D_00061E1C);
     s32 ret = func_00014300();
     if (ret != 0) {
         return ret;
     }
-    u8 flag = 0;
-    s32 p34 = D_00061E34;
-    s32 p18 = D_00061E18;
-    Obj8B9C *obj = (Obj8B9C *) func_00016850(p34, D_00061E14, p18);
-    func_00016D58(D_00061E34, (s32) obj);
-    if ((obj->f4 ^ 1) == 0 && obj->f58 == 4) {
-        flag = has_str_8b9c(obj->f84);
-    }
-    s32 before = func_000166C4(D_00061E34, D_00061E14);
-    ret = ((V1E14_8B9C *) D_00061E14)->v38(obj, D_00061E33);
-    s32 after = func_000166C4(D_00061E34, D_00061E14);
-    if (after < before) {
-        ret = 0;
-    }
-    if (ret != 0) {
-        s32 x = func_00017104(D_00061E34, (struct Obj17104 *) obj);
-        func_000168F8((struct Self168F8 *)D_00061E34, (struct Obj168F8 *) obj, x);
-    }
-    if (flag != 0) {
-        if (ret == (s32) 0x80040001) {
+    ret = 0x80004005;
+    Obj8B9C *obj = (Obj8B9C *) func_00016850(D_00061E34, job->group, job->index);
+    if (obj != 0) {
+        u8 flag = 0;
+        s32 before = func_000166C4(D_00061E34, job->group);
+        if ((obj->f4 ^ 1) == 0 && obj->f58 == 4) {
+            flag = has_str_8b9c(obj->f84);
+        }
+        func_00016D58(D_00061E34, (s32 *) obj, 0);
+        ret = ((V1E14_8B9C *) job->group)->v38(obj, D_00061E33);
+        s32 after = func_000166C4(D_00061E34, job->group);
+        if (after < before) {
             ret = 0;
+        }
+        if (flag != 0) {
+            if (ret == (s32) 0x80040001) {
+                ret = 0;
+            }
         }
     }
     return ret;
@@ -4386,7 +4913,132 @@ static inline void SetAlpha8D10(paf::PhWidget *w, float a, float dur, float dela
 }
 #endif
 
+#if FW_VERSION == 152
+extern "C" s32 sceVshCommonUtil_7EEFA381(void *, s32);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" void func_00008D10(s32 canceled, JobArg82F8 *job, s32, s32 res) {
+    func_0001BCCC((void *)D_00061E1C);
+    if (D_00064B3C != 0) {
+        ((vsh::MessageDialog *) D_00064B3C)->HideDelete();
+        D_00064B3C = 0;
+    }
+    vsh::BusyIcon_Dec();
+    sceKernelPowerUnlock(0);
+    if (canceled == 0) {
+        D_00061DF8 = 0;
+#if FW_VERSION >= 150
+        InputDevice_PspPad_Unlock();
+#endif
+        Str8D10 msg(&D_000021EC);
+        switch (res) {
+        case 0:
+            msg.Assign(scePaf_BB3CBD19(D_00061DFC, D_0005C0A0, -1));
+            break;
+        case (s32)0x80040001:
+            msg.Assign(scePaf_BB3CBD19(D_00061DFC, D_0005C084, -1));
+            break;
+        case (s32)0x80040002:
+            msg.Assign(scePaf_BB3CBD19(D_00061DFC, D_0005C060, -1));
+            break;
+        case 0x9628:
+        case 0x9630:
+            msg.Assign(scePaf_BB3CBD19(D_00061DFC, D_0005C008, -1));
+            break;
+        case 0x9629:
+            msg.Assign(scePaf_BB3CBD19(D_00061DFC, D_0005C040, -1));
+            break;
+        case 0x96A7:
+            msg.Assign(scePaf_BB3CBD19(D_00061DFC, D_0005C028, -1));
+            break;
+        case (s32)0x80040000:
+        default:
+            msg.Assign(scePaf_BB3CBD19(D_00061DFC, D_0005BFF4, -1));
+            sceVshCommonUtil_7EEFA381(&msg, res | 0x80040000);
+            break;
+        }
+        if (res == 0) {
+            SetAlpha8D10((paf::PhWidget *)job->widget->FindChild((const char *)&D_0005BF50, 0), 0.0f, 200.0f, 0.0f);
+            WCAST_8D10(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1))->ItemScale(job->index, vec4(0.0f, 0.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+            sceVshCommonGui_1A6F3382((s32)job->widget, (s32)&msg, 2, (s32)func_00008698, 5, 0, (s32)job->widget);
+        } else {
+            Item7B24 *item = (Item7B24 *) func_00016850(D_00061E34, job->group, job->index);
+            s32 x = func_00017104(D_00061E34, (struct Obj17104 *) item);
+            func_000168F8((struct Self168F8 *) D_00061E34, (struct Obj168F8 *) item, x);
+            func_00016310(D_00061E34, (void *) item, 0, 0x40);
+            if (res == (s32)0x80040002) {
+                paf::PhWidget *parent = job->widget;
+                D_00061E33 = 1;
+                sceVshCommonGui_1A6F3382((s32)parent, (s32)&msg, 0, (s32)func_000082F8, 5, 1, (s32)parent);
+                vsh::ShowButtonNavigation_Enter(true);
+            } else {
+                if (isFolder(item)) {
+                    paf::PhWidget *ch = (paf::PhWidget *) job->widget->FindChild((const char *)&D_0005BF50, 0)->GetChild(1);
+                    Info8D10 *info = (Info8D10 *)func_00015A00(D_00061E34, (s32) item, 1, 9, 0);
+                    if (info != 0) {
+                        u16 buf[0x32];
+                        ((void (*)(u16 *, s32, u64))&vsh::FormatFileSizeString)(buf, 0x32, info->size);
+                        {
+                            Str8D10 s(buf);
+                            ch->vfuncB0(&s, 0);
+                        }
+                        info->v4();
+                    } else {
+                        Str8D10 s((const void *)D_00061F94);
+                        ch->vfuncB0(&s, 0);
+                    }
+                }
+                sceVshCommonGui_1A6F3382((s32)job->widget, (s32)&msg, 2, (s32)func_000088B8, 8, 0, (s32)job->widget);
+            }
+        }
+        vsh::ShowButtonNavigation_Back(true);
+    }
+    delete job;
+}
+#endif
+
+#if FW_VERSION == 150
+extern "C" s32 sceVshCommonUtil_7EEFA381(void *, s32);
+#endif
+
+#if FW_VERSION == 103
+extern "C" s32 sceVshCommonUtil_7EEFA381(void *, s32);
+#endif
+
 #if FW_VERSION == 100
+extern "C" s32 func_00008B9C(void) {
+    ((void (*)(MusicPlayerObj *))func_0001BCE8)(D_00061E1C);
+    s32 ret = func_00014300();
+    if (ret != 0) {
+        return ret;
+    }
+    u8 flag = 0;
+    s32 p34 = D_00061E34;
+    s32 p18 = D_00061E18;
+    Obj8B9C *obj = (Obj8B9C *) func_00016850(p34, D_00061E14, p18);
+    func_00016D58(D_00061E34, (s32) obj);
+    if ((obj->f4 ^ 1) == 0 && obj->f58 == 4) {
+        flag = has_str_8b9c(obj->f84);
+    }
+    s32 before = func_000166C4(D_00061E34, D_00061E14);
+    ret = ((V1E14_8B9C *) D_00061E14)->v38(obj, D_00061E33);
+    s32 after = func_000166C4(D_00061E34, D_00061E14);
+    if (after < before) {
+        ret = 0;
+    }
+    if (ret != 0) {
+        s32 x = func_00017104(D_00061E34, (struct Obj17104 *) obj);
+        func_000168F8((struct Self168F8 *)D_00061E34, (struct Obj168F8 *) obj, x);
+    }
+    if (flag != 0) {
+        if (ret == (s32) 0x80040001) {
+            ret = 0;
+        }
+    }
+    return ret;
+}
+
 extern "C" void func_00008D10(s32 canceled, paf::PhWidget *parent, s32, s32 res) {
     func_0001BCCC((void *)D_00061E1C);
     if (D_00061E38 != 0) {
@@ -4465,27 +5117,11 @@ extern "C" void func_00009180(void) {
 }
 #endif
 
-#if FW_VERSION == 150
-extern s32 D_000667E8;
-extern "C" void InputDevice_PspPad_Unlock(void);
-
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00009180(void) {
-    if (D_000667E8 != 0) {
-        Job_Cancel2(0, D_000667E8);
-        D_000667E8 = 0;
-        InputDevice_PspPad_Unlock();
-    }
-}
-#endif
-
-#if FW_VERSION == 152
-extern s32 D_00066168;
-extern "C" void InputDevice_PspPad_Unlock(void);
-
-extern "C" void func_00009180(void) {
-    if (D_00066168 != 0) {
-        Job_Cancel2(0, D_00066168);
-        D_00066168 = 0;
+    if (D_00061DF8 != 0) {
+        Job_Cancel2(0, D_00061DF8);
+        D_00061DF8 = 0;
         InputDevice_PspPad_Unlock();
     }
 }
@@ -4600,7 +5236,7 @@ extern "C" void func_0000A6A4(paf::PhWidget *arg0);
 #else
 extern "C" void func_0000A55C(paf::PhWidget *arg0);
 extern "C" void func_0002CF70(Class_0005CDA0 *arg0, s32 arg1);
-extern s32 D_00066810;
+extern paf::SurfacePool *D_00066810;
 #endif
 extern const char D_0005E708_v103[];
 extern "C" void func_000091C0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
@@ -4666,7 +5302,7 @@ extern "C" void func_000091C0(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
     obj->parent->ReorderChildren(obj, xm, 0x10);
     func_00001340((s32) &obj->name, (s32)D_0005C140);
 #if FW_VERSION >= 150
-    func_0002CF70((Class_0005CDA0 *) obj, D_00066810);
+    func_0002CF70((Class_0005CDA0 *) obj, (s32) D_00066810);
 #endif
 
     vec4 col(1.0f, 1.0f, 1.0f, 1.0f);
@@ -6072,9 +6708,7 @@ extern "C" void func_0000AFB4(paf::PhWidget *arg0) {
     arg0->KillTimerCB(0x1000002);
     D_00064B31 = 0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 #if FW_VERSION >= 150
 extern "C" void func_000030DC(s32 page, float red);
 extern "C" void func_000032EC(s32 page, s32 idx, float red);
@@ -6323,7 +6957,57 @@ extern "C" void func_0000B3CC(void) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B3CC);
+// music_plugin_00002048.c:6168
+extern "C" float D_00064078;
+extern s32 D_00064088;
+extern "C" void func_0000B3CC(void) {
+    paf::PhWidget *root = (paf::PhWidget *) D_00061DFC->PageRoot((void *) D_00061DFC->GetTopPage());
+    vsh::OptionMenu::Close((paf::View *) D_00061DFC, root->name, D_0005B8AC);
+#if FW_VERSION >= 150
+    s32 type = func_00014020((void *) D_00061E14);
+#endif
+    paf::PhXmList *list = WIDGET_CAST_8698(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
+#if FW_VERSION >= 150
+    list->FocusIn(200.0f);
+    list->ArrowMove(vec4(D_00064078, 0.0f, 0.0f, 1.0f), 0.0f, 0.0f);
+#else
+    Item7B24 *item = 0;
+    if (func_000166C4(D_00061E34, D_00061E14) > 0) {
+        item = (Item7B24 *) func_00016850(D_00061E34, D_00061E14, D_00061E18);
+    }
+    s32 type = func_00014020(item);
+    list->FocusIn(0.0f);
+    list->ArrowMove(vec4(D_00064078, 0.0f, 0.0f, 1.0f), 0.0f, 0.0f);
+    if (item != 0 && isFolder(item)) {
+        list->vfunc84((D_00061E18 << 16) | 1, 0x10, vec4(-3.0f, -3.0f, 0.0f, 1.0f));
+    }
+#endif
+    list->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
+    list->SetInfoImageAlpha(1.0f, 200.0f, 0.0f);
+    list->SetOtherLabelAlpha(1.0f, 200.0f, 0.0f);
+    list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0].pos0);
+    if (D_000613D0 > 0) {
+        list = WIDGET_CAST_8698(paf::PhXmList, D_00061E44->GetChild(D_000613D0));
+        if (type == 1) {
+            list->SetFocusItemAlpha(1.0f, 200.0f, 0.0f);
+        }
+        list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0 - 1].pos1);
+#if FW_VERSION >= 150
+        D_00061E08->fn1C(D_00064088);
+#else
+        D_00061E08->fn18(D_00064088);
+#endif
+    } else {
+        if (type == 1) {
+            list->AnimIconMove(D_00061E18, vec4(-50.0f, 41.0f, 0.0f, 1.0f), 200.0f, 0.0f);
+        }
+#if FW_VERSION >= 150
+        D_00061E08->fn1C(D_00061358);
+#else
+        D_00061E08->fn18(D_00061358);
+#endif
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -6373,7 +7057,39 @@ extern "C" void func_0000B608(void) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
+// music_plugin_00002048.c:6209
+extern bool D_00064B1D;
+extern "C" void func_0000B608(void) {
+    func_0000166C((MusicPlayerObj *) D_00061E1C);
+    ((FwB608 *) paf::Framework::Instance())->unk8C = D_00061E32;
+    D_00061E48->KillTimerCB(0x3000000);
+    D_00061E48->KillTimerCB(1);
+    D_00061E48->SetTimeout(4, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000099AC, 0);
+    func_000030DC((s32) &D_0005C15C);
+    func_000030DC((s32) &D_0005C2C8);
+    if (D_00064B1D) {
+        func_0000F394();
+    } else {
+        for (s32 i = 0; i <= D_000613D0; i++) {
+            func_0000370C(WIDGET_CAST_B608(paf::PhXmList, D_00061E44->GetChild(i + 1)));
+        }
+        D_00061E08->fn20(2, 1, 99.9f);
+        D_00061E08->fn20(2, 0, 99.9f);
+        if (D_00061E14 == 0) {
+            D_00061E08->fn0(2);
+        }
+    }
+    D_000613D8 = 5;
+    D_00061E0C = 0;
+    D_00061E20 = 0;
+    D_00061E24 = 0;
+    D_00061E28 = 0;
+    D_00061E31 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000B608);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -6514,18 +7230,6 @@ extern "C" void func_0000BBE4(void) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000BC90);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000D064);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000BC90);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000D09C);
-#endif
-
 #if FW_VERSION < 201
 struct JobArg44DC;
 extern "C" {
@@ -6540,8 +7244,61 @@ s32 Job_Start(s32, void *, void *, s32, s32, void *);
 struct JobArgBC90 {
     void *a0;
     s32 a1, a2, a3, a4;
+    JobArgBC90() : a1(0), a2(0), a3(0), a4(0) {}
     JobArgBC90(void *x) : a0(x), a1(0), a2(0), a3(0), a4(0) {}
 };
+#endif
+
+#if FW_VERSION == 152
+// music_plugin_00002048.c:6410
+extern "C" void func_0000BC90(void *arg0) {
+    func_000046B8();
+    if (func_00015BAC(D_00061E34, (s32) arg0, 1) == 0) {
+        JobArgBC90 *j = new JobArgBC90;
+        j->a0 = arg0;
+        func_00017BC4(D_00061E34, (s32) arg0, 0x80);
+        D_00061DE8 = Job_Start(0, (void *) func_00004478, j, 0xFFFD8A96, -1, (void *) func_000044DC);
+    } else {
+        paf::SurfaceRCPtr<paf::Surface> tex = func_00016310(D_00061E34, arg0, 1, 0);
+        if (tex.ptr != 0) {
+            paf::PhWidget *w = D_00061E40;
+            w->SetTexture(tex, 0);
+            if (D_00061E30 == 0) {
+                func_0000BB6C();
+            }
+        } else {
+            func_0000BBE4();
+        }
+    }
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000D064);
+#endif
+
+#if FW_VERSION == 150
+// music_plugin_00002048.c:6410
+extern "C" void func_0000BC90(void *arg0) {
+    func_000046B8();
+    if (func_00015BAC(D_00061E34, (s32) arg0, 1) == 0) {
+        JobArgBC90 *j = new JobArgBC90;
+        j->a0 = arg0;
+        func_00017BC4(D_00061E34, (s32) arg0, 0x80);
+        D_00061DE8 = Job_Start(0, (void *) func_00004478, j, 0xFFFD8A96, -1, (void *) func_000044DC);
+    } else {
+        paf::SurfaceRCPtr<paf::Surface> tex = func_00016310(D_00061E34, arg0, 1, 0);
+        if (tex.ptr != 0) {
+            paf::PhWidget *w = D_00061E40;
+            w->SetTexture(tex, 0);
+            if (D_00061E30 == 0) {
+                func_0000BB6C();
+            }
+        } else {
+            func_0000BBE4();
+        }
+    }
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000D09C);
 #endif
 
 #if FW_VERSION == 100
@@ -7797,10 +8554,6 @@ extern "C" void func_000108B4(void) {
 extern "C" float D_00064078;
 extern "C" float D_0006407C;
 extern s32 D_00064088;
-#if FW_VERSION < 150
-static inline bool isFolder108B4(const Item7B24 *item) { return item->type4 == 1; }
-#endif
-
 extern "C" void func_000108B4(void) {
     D_000613D0++;
     s32 cur = func_00017AEC(D_00061E34, D_00061E14);
@@ -7851,7 +8604,7 @@ extern "C" void func_000108B4(void) {
     list->FocusIn(0.0f);
     list->ArrowMove(vec4(D_00064078, 0.0f, 0.0f, 1.0f), 0.0f, 0.0f);
 #if FW_VERSION < 150
-    if (item != 0 && isFolder108B4(item)) {
+    if (item != 0 && isFolder(item)) {
         list->vfunc84((cur << 16) | 1, 0x10, vec4(-3.0f, -3.0f, 0.0f, 1.0f));
     }
 #endif
@@ -7995,8 +8748,6 @@ extern "C" extern s32 D_000613D0;
 
 extern "C" extern u8 D_00064B33;
 
-extern "C" extern bool D_00064B35;
-
 extern "C" s32 func_00010C84(void) {
     Track10C84 *tr;
     if (D_000613D0 >= 0) {
@@ -8013,8 +8764,8 @@ extern "C" s32 func_00010C84(void) {
         u8 *fw = (u8 *) paf::Framework::Instance();
         u8 prev = fw[0x8C];
         fw[0x8C] = 0;
-        *(u8 *) &D_00064B35 = prev;
-        ((u8 *) paf::Framework::Instance())[0x8C] = *(u8 *) &D_00064B35;
+        *(u8 *) &D_00061E32 = prev;
+        ((u8 *) paf::Framework::Instance())[0x8C] = *(u8 *) &D_00061E32;
     }
     Param10C84 p;
     p.f0 = 0;
@@ -8231,9 +8982,7 @@ extern "C" void func_00011290(s32 arg0) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C874);
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C890);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C8AC);
@@ -8324,16 +9073,8 @@ extern "C" void func_000113E8(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00012B20);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00012BFC);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00012AE8);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00011558);
 #endif
 
 #if FW_VERSION < 201
@@ -8492,9 +9233,7 @@ extern "C" s32 func_00011A74(s32 arg0) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C9C4);
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C9D8);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C9EC);

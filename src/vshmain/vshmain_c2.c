@@ -2040,64 +2040,10 @@ extern "C" void func_0000CDE0(Unk_D_0003089C *m) {
 }
 
 extern "C" void func_0000F288(Unk_D_0003089C *m, VmDiscInfo *disc);
-/* 1.00 also removes the game sharing item (0x14) here. 1.02 and 1.03 no longer have it: the code for it was only
-   disabled, its stack slots are still in the frame (the contents of the disabled blocks are inferred from 1.00). */
-#define VM_GAME_SHARING 0
-/* the removed disc's item has shrunk: delete it.
-   begin() goes through the parameter, everything else through its copy: reproduces the original source */
+/* the removed disc's item has shrunk: delete it. Its frame also holds the temporaries of code that was compiled out
+   (1.00 and func_0000E1D4 at 1.50 remove item 0x14 as well); without that code it is 20 instructions off */
 extern "C" void func_0000F9D0(Unk_D_0003089C *m);
-extern "C" void func_0000CF3C(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *m) {
-    VListIter it(0);
-    Unk_D_0003089C *mgr = m;
-    s32 flags = mgr->disc.unk102_8;
-    if (mgr->unk70 != 0) {
-        mgr->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 2);
-        mgr->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 3);
-        mgr->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 5);
-        mgr->unk70->Hide(0.0f, 180.0f);
-    }
-    if (flags & 0x10) {
-        if (VM_GAME_SHARING) {
-            mgr->xmbar->IconSize(4, func_00016208(mgr, 0x14, 4), vec4(0.0f, 0.0f, 0.0f, 0.0f), 200.0f, 0.0f);
-            mgr->xmbar->DeleteItem(4, func_00016208(mgr, 0x14, 4), 0.0f);
-            it = m->lists[4].begin();
-            while (it != mgr->lists[4].end()) {
-                if ((*it)->unk0 == 0x14) {
-                    ((VListEraseFn) func_0000F22C)(&mgr->lists[4], it);
-                    break;
-                }
-                it++;
-            }
-        }
-        mgr->xmbar->CloseOff(4, func_00016208(mgr, 0x12, 4), 0.0f, 0.0f);
-        mgr->xmbar->DeleteItem(4, func_00016208(mgr, 0x12, 4), 0.0f);
-        it = m->lists[4].begin();
-        while (it != mgr->lists[4].end()) {
-            if ((*it)->unk0 == 0x12) {
-                ((VListEraseFn) func_0000F22C)(&mgr->lists[4], it);
-                break;
-            }
-            it++;
-        }
-    } else if (VM_GAME_SHARING) {
-        mgr->xmbar->DeleteItem(4, func_00016208(mgr, 0x14, 4), 0.0f);
-        it = m->lists[4].begin();
-        while (it != mgr->lists[4].end()) {
-            if ((*it)->unk0 == 0x14) {
-                ((VListEraseFn) func_0000F22C)(&mgr->lists[4], it);
-                break;
-            }
-            it++;
-        }
-    }
-    if (vsh::OptionMenu::IsOpen()) {
-        ((paf::PhXmList *) ColAt(mgr->xmbar->columns, mgr->xmbar->curList))->BlinkEnd(0.0f);
-    }
-    func_0000F288(mgr, &mgr->disc);
-    func_0000F9D0(mgr);
-    mgr->unk2C &= ~0x200;
-    func_0000FCC8(mgr, false);
-}
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CF3C);
 
 extern "C" void func_0000C4DC(Unk_D_0003089C *m);
 
@@ -2148,55 +2094,9 @@ extern "C" void func_0000CC6C(Unk_D_0003089C *m) {
 }
 
 extern "C" void func_0000F288(Unk_D_0003089C *m, VmDiscInfo *disc);
-/* 1.00 also removes the game sharing item (0x14) here. 1.02 and 1.03 no longer have it: the code for it was only
-   disabled, its stack slots are still in the frame (the contents of the disabled blocks are inferred from 1.00). */
-#define VM_GAME_SHARING 0
-/* the removed disc's item has shrunk: delete it.
-   begin() goes through the parameter, everything else through its copy: reproduces the original source */
-extern "C" void func_0000CE2C(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *m) {
-    VListIter it(0);
-    Unk_D_0003089C *mgr = m;
-    if (mgr->disc.unk102_8 & 0x10) {
-        if (VM_GAME_SHARING) {
-            mgr->xmbar->IconSize(4, func_00016208(mgr, 0x14, 4), vec4(0.0f, 0.0f, 0.0f, 0.0f), 200.0f, 0.0f);
-            mgr->xmbar->DeleteItem(4, func_00016208(mgr, 0x14, 4), 0.0f);
-            it = m->lists[4].begin();
-            while (it != mgr->lists[4].end()) {
-                if ((*it)->unk0 == 0x14) {
-                    ((VListEraseFn) func_0000F22C)(&mgr->lists[4], it);
-                    break;
-                }
-                it++;
-            }
-        }
-        mgr->xmbar->CloseOff(4, func_00016208(mgr, 0x12, 4), 0.0f, 0.0f);
-        mgr->xmbar->DeleteItem(4, func_00016208(mgr, 0x12, 4), 0.0f);
-        it = m->lists[4].begin();
-        while (it != mgr->lists[4].end()) {
-            if ((*it)->unk0 == 0x12) {
-                ((VListEraseFn) func_0000F22C)(&mgr->lists[4], it);
-                break;
-            }
-            it++;
-        }
-    } else if (VM_GAME_SHARING) {
-        mgr->xmbar->DeleteItem(4, func_00016208(mgr, 0x14, 4), 0.0f);
-        it = m->lists[4].begin();
-        while (it != mgr->lists[4].end()) {
-            if ((*it)->unk0 == 0x14) {
-                ((VListEraseFn) func_0000F22C)(&mgr->lists[4], it);
-                break;
-            }
-            it++;
-        }
-    }
-    if (vsh::OptionMenu::IsOpen()) {
-        ((paf::PhXmList *) ColAt(mgr->xmbar->columns, mgr->xmbar->curList))->BlinkEnd(0.0f);
-    }
-    func_0000F288(mgr, &mgr->disc);
-    func_0000DD94(mgr);
-    func_0000FCC8(mgr, false);
-}
+/* the removed disc's item has shrunk: delete it. Its frame also holds the temporaries of code that was compiled out
+   (1.00 and func_0000E1D4 at 1.50 remove item 0x14 as well); without that code it is 20 instructions off */
+INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CE2C);
 
 extern VmBarItem D_0001D710[];
 extern "C" void func_0000C4DC(Unk_D_0003089C *m);

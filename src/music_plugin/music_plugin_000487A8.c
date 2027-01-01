@@ -172,8 +172,8 @@ extern "C" Class_0005E548 *func_00048A6C(s32 *a0, s32 mode) {
 #endif
 
 #if FW_VERSION < 201
-/* copy constructor of the pointer array (another object's instance in 1.50+) */
-#if FW_VERSION < 150
+/* copy constructor of the pointer array: a second instance in 1.00, one for the whole module since 1.03 */
+#if FW_VERSION < 103
 #define VEC_COPY_48B1C func_0001B184
 #else
 #define VEC_COPY_48B1C func_0001AFE4

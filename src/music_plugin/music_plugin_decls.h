@@ -307,6 +307,7 @@ public:
     int Redraw(int);
     void ReleaseLabel(int, int);
     void SelectIn(float, float, float);
+    void SetFocusItemAlpha(float, float, float);
     void SetInfoImageAlpha(float, float, float);
     void SetItemNum(int);
     void SetItemType(int, int);
@@ -6243,8 +6244,8 @@ s32 func_0001F910(MusicMainObj *arg0);
 s32 func_0001F918(MusicMainObj *arg0);
 s32 func_0001F92C(void);
 void func_0001F960(MusicThreadCtrl *arg0);
-#if FW_VERSION == 150
-void func_0001F980(void);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void func_0001F980(void *arg0);
 #endif
 void func_0001F988(void);
 void func_0001F99C(MusicThreadCtrl *);
@@ -6270,9 +6271,6 @@ void func_0001FDF4(s32 msg);
 void func_0001FE6C(s32 msg);
 void func_0001FEA4(s32 msg);
 void func_0001FEF8(void);
-#if FW_VERSION == 103
-void func_0001F980(void);
-#endif
 void func_0001FF0C(void);
 s32 func_0001FF14(s32 msg);
 void func_0001FF84(s32 msg);

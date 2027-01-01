@@ -365,7 +365,26 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000226C8);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000226CC);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000E9D0);
+/* the confirmation dialog is gone: pass its answer on, unless it was about a memory stick that is no longer there */
+extern "C" void func_0000E9D0(paf::PhWidget *w, paf::PhTimer *t, int n, SuPageCtx *ctx) {
+    if (ctx == 0) {
+        return;
+    }
+    SuStateObj *jobMgr = (SuStateObj *) ctx->jobMgr;
+    if (func_0000BC04(jobMgr) != 0) {
+        return;
+    }
+    SuAskDialog *dlg = ctx->unk2C;
+    if (dlg->unk150_1C) {
+        if (!MsInserted()) {
+            return;
+        }
+        dlg = ctx->unk2C;
+    }
+    if (likely(dlg->unk150_18 != 0)) {
+        dlg->unk150_18(dlg->unk150_14, ctx);
+    }
+}
 #endif
 
 #if FW_VERSION == 152

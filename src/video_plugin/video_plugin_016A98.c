@@ -122,10 +122,6 @@ extern "C" void func_00018C64(bool all) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018D7C);
-#endif
-
 #if FW_VERSION == 100
 extern "C" void func_00016CD8(void) {
     Iter16CD8 it;
@@ -163,7 +159,35 @@ extern "C" void func_00018740(bool all) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018858);
+#define func_00018D7C func_00018858
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* the topmost open page; it is activated when it is not the active one */
+extern "C" PageCtl *func_00018D7C(void) {
+    PageCtl *found = 0;
+    Iter16CD8 it;
+    if (D_00045B70 != 0) {
+        for (s32 i = D_00045B74 - 1; i >= 0 && found == 0; i--) {
+            for (it = ((PArrIter *)D_00045B70)[i + 1].begin();
+                 it != ((PArrIter *)D_00045B70)[i + 1].end();
+                 it++) {
+                PageCtl *page = (PageCtl *) *it;
+                if (page != 0 && page->IsShown()) {
+                    found = (PageCtl *) *it;
+                    break;
+                }
+            }
+        }
+        if (found != 0 && !found->IsOpen()) {
+            found->v5();
+            if (found->view != 0 && found->page != 0) {
+                found->view->PageActivate(found->page);
+            }
+        }
+    }
+    return found;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -469,7 +493,7 @@ extern char D_00042AF8[];
 struct Class_00017430 {
     s32 unk0;
     s32 unk04_150;
-    u8 pad4[0x40];
+    char path[0x40];
     char unk44[4];
     char unk48[4];
     char unk4C[4];
@@ -514,7 +538,7 @@ extern char D_00042AF8[];
 struct Class_00017430 {
     s32 unk0;
     s32 unk04_150;
-    u8 pad4[0x40];
+    char path[0x40];
     char unk44[4];
     char unk48[4];
     char unk4C[4];
@@ -570,7 +594,7 @@ extern char D_00042AF8[];
 
 struct Class_00017430 {
     s32 unk0;
-    u8 pad4[0x40];
+    char path[0x40];
     char unk44[4];
     char unk48[4];
     char unk4C[4];
@@ -969,9 +993,68 @@ extern "C" u8 func_00017DEC(struct Obj17DEC *obj, const char *name) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019950);
+struct RcoDisc {
+    u8 pad0[0x68];
+    bool isAudio;
+    bool IsAudio() { return isAudio; }
+};
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019A84);
+/* finds the RCO of the UMD menu and marks the menu as opened */
+extern "C" u8 func_00019950(Class_00017430 *menu, const char *name) {
+    char buf[0x40];
+    if (menu->unk90) {
+        return 0;
+    }
+    memset(buf, 0, sizeof(buf));
+    if (menu->unk0 == 0) {
+        return 0;
+    }
+    if (sce_paf_private_strlen((s32) name) != 8) {
+        return 0;
+    }
+    sce_paf_private_snprintf(buf, sizeof(buf), "%s/%s%s",
+        ((RcoDisc *) menu->unk0)->IsAudio() ? "disc0:/UMD_AUDIO/RESOURCE" : "disc0:/UMD_VIDEO/RESOURCE", name, ".RCO");
+    buf[0x3F] = 0;
+    s32 fd = sceIoOpen(buf, 1, 0);
+    if (fd < 0) {
+        return 0;
+    }
+    sceIoClose(fd);
+    sce_paf_private_strncpy((s32) menu->path, (s32) buf, 0x40);
+    menu->path[0x3F] = 0;
+    s32 state = func_0000C7A0((VideoPlayerCtrl *) menu->unk0);
+    s32 mode = func_0000E84C((struct Obj0E84C *) menu->unk0);
+    if (state == 1 && (mode == 1 || mode == 2)) {
+        DispatchLock lock;
+        menu->unk90 = true;
+        return 1;
+    }
+    return 0;
+}
+
+extern "C" void func_00019B7C(s32 cancelled);
+/* closes the UMD menu; the view is unloaded by a job */
+extern "C" s32 func_00019A84(Class_00017430 *obj, u8 quiet) {
+    if (!obj->unk90) {
+        return 0;
+    }
+    {
+        DispatchLock lock;
+        if (quiet) {
+            obj->unk90 = 0;
+            return 1;
+        }
+        func_0000A3B0();
+        func_00018398((VideoCallbackTable *) obj);
+    }
+    if (Job_Start(0, (M2C_UNK *) func_00017F58, 0, -1, -1, (void (*)()) func_00019B7C) == 0) {
+        DispatchLock lock;
+        func_0000A3EC();
+        obj->unk90 = 0;
+        return 0;
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1006,7 +1089,16 @@ void func_0001801C(s32 arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019B7C);
+extern "C" void func_00019B7C(s32 cancelled) {
+    DispLock lock;
+    if (cancelled != 0) {
+        ((void (*)(void)) func_0000A3EC)();
+        D_00048A00->unk90 = 0;
+        return;
+    }
+    paf::View::Find((const char *)&D_00042B2C)->PageCloseAll();
+    paf::View::Unload(paf::View::Find((const char *)&D_00042B2C), func_000180A8);
+}
 
 extern "C" void func_000176E8(u8 a0);
 
@@ -1033,7 +1125,17 @@ void func_00018038(VideoStateObj *arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019C54);
+extern "C" void func_00019C54(VideoStateObj *arg0) {
+    D_00048A00->unk90 = 0;
+    if (arg0->unkEC == 0 || ((s32 (*)(VideoStateObj *)) func_0000808C)(arg0) == 0) {
+        func_00002C04(0x80108701, 0);
+        func_0000A3EC();
+    } else if (func_000183E0((VideoCallbackTable *) D_00048A00, 7) != 0) {
+        func_00018454((Obj18454 *) D_00048A00, 7, 0);
+    } else {
+        func_0000A3EC();
+    }
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1185,7 +1287,29 @@ extern "C" void func_000180A8(const char *) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019DD4);
+struct Holder19DD4 {
+    u8 pad0[0x2C];
+    struct Class_00040EB8 *p2C;
+};
+extern "C" void func_00001068(struct Class_00040EB8 *obj, s32 which, u8 on);
+
+extern "C" s32 func_00019DD4(VideoStateObj *obj) {
+    if (obj->unk00 != 0 && func_0000F5B8((VideoStateObj *) obj->unk00) == 1) {
+        if (func_000183E0((VideoCallbackTable *) obj, 1) != 0) {
+            func_00018454((Obj18454 *) obj, 1, 0);
+        }
+        return 0;
+    }
+    if (func_000183E0((VideoCallbackTable *) obj, 0) != 0) {
+        func_00018454((Obj18454 *) obj, 0, 0);
+        return 0;
+    }
+    if (obj->unk04 != 0) {
+        DispatchLock lock;
+        func_00001068(((Holder19DD4 *) obj->unk04)->p2C, 2, 1);
+    }
+    return 0;
+}
 
 INCLUDE_RODATA("nonmatchings/video_plugin_016A98", D_00042AC0);
 
@@ -1193,16 +1317,108 @@ INCLUDE_RODATA("nonmatchings/video_plugin_016A98", D_00042AE0);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_016A98", D_00042AF8);
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019EB0);
+struct RcoDisc {
+    u8 pad0[0x7C];
+    bool isAudio;
+    bool IsAudio() { return isAudio; }
+};
+struct RcoStat {
+    u32 mode;
+    u32 attr;
+    s64 size;
+    u8 unk10[0x48];
+};
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A0B8);
+/* finds the RCO of the UMD menu and marks the menu as opened */
+extern "C" u8 func_00019EB0(Class_00017430 *menu, const char *name) {
+    char buf[0x40];
+    if (menu->unk90) {
+        return 0;
+    }
+    memset(buf, 0, sizeof(buf));
+    if (menu->unk0 == 0) {
+        return 0;
+    }
+    if (sce_paf_private_strlen((s32) name) != 8) {
+        DispatchLock lock;
+        func_00002EC0(0x80108785, 0);
+        return 0;
+    }
+    sce_paf_private_snprintf(buf, sizeof(buf), "%s/%s%s",
+        ((RcoDisc *) menu->unk0)->IsAudio() ? "disc0:/UMD_AUDIO/RESOURCE" : "disc0:/UMD_VIDEO/RESOURCE", name, ".RCO");
+    buf[0x3F] = 0;
+    RcoStat st;
+    s32 fd = sceIoOpen(buf, 1, 0);
+    if (fd < 0) {
+        DispatchLock lock;
+        func_00002EC0(0x80108785, 0);
+        return 0;
+    }
+    sceIoClose(fd);
+    sce_paf_private_strncpy((s32) menu->path, (s32) buf, 0x40);
+    menu->path[0x3F] = 0;
+    sce_paf_private_memset(&st, 0, sizeof(st));
+    if (sceIoGetstat((s32) menu->path, (s32 *) &st) != 0) {
+        return 0;
+    }
+    if (st.size > 0x80000) {
+        DispatchLock lock;
+        func_00002EC0(0x80108786, 0);
+        return 0;
+    }
+    if (func_0000D48C((struct VideoStateObj *) menu->unk0) == 0) {
+        s32 state = func_0000C7A0((VideoPlayerCtrl *) menu->unk0);
+        s32 mode = func_0000E84C((struct Obj0E84C *) menu->unk0);
+        if (state == 1 && (mode == 1 || mode == 2)) {
+            DispatchLock lock;
+            if (func_00004714()) {
+                menu->unk90 = true;
+            }
+        }
+        func_0000D4C8((struct VideoStateObj *) menu->unk0);
+    }
+    return menu->unk90;
+}
+
+extern "C" void func_0001A1C4(s32 cancelled);
+/* closes the UMD menu; the view is unloaded by a job */
+extern "C" s32 func_0001A0B8(Class_00017430 *obj, u8 quiet) {
+    if (!obj->unk90) {
+        return 0;
+    }
+    {
+        DispatchLock lock;
+        if (quiet) {
+            obj->unk90 = 0;
+            return 1;
+        }
+        func_0000A3B0();
+        func_00018398((VideoCallbackTable *) obj);
+    }
+    if (Job_Start(0, (M2C_UNK *) func_00017F58, 0, -1, -1, (void (*)()) func_0001A1C4) == 0) {
+        DispatchLock lock;
+        func_0000A3EC();
+        obj->unk90 = 0;
+        return 0;
+    }
+    return 1;
+}
 
 s32 func_00017F58(void) {
     ((PSJSExec *) (((s32) paf::View::Find((char const*) (&D_00042B2C))) + (PAF_BASE_SIZE + 0xB8)))->PSJSExec::FinalizeExecSync();
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A1C4);
+extern "C" void func_0001A1C4(s32 cancelled) {
+    DispLock lock;
+    if (cancelled != 0) {
+        ((void (*)(void)) func_0000A3EC)();
+        D_0004AB60->unk90 = 0;
+        return;
+    }
+    paf::View::Find((const char *)&D_00042B2C)->PageCloseAll();
+    paf::View::Unload(paf::View::Find((const char *)&D_00042B2C), func_000180A8);
+}
 
 extern "C" void func_000176E8(u8 a0);
 
@@ -1215,7 +1431,17 @@ void func_0001801C(s32 arg0) {
     func_00010608((paf::View *) arg0);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001A2BC);
+extern "C" void func_0001A2BC(VideoStateObj *arg0) {
+    D_0004AB60->unk90 = 0;
+    if (arg0->unkEC == 0 || ((s32 (*)(VideoStateObj *)) func_0000808C)(arg0) == 0) {
+        func_00002EC0(0x80108701, 0);
+        func_0000A3EC();
+    } else if (func_000183E0((VideoCallbackTable *) D_0004AB60, 7) != 0) {
+        func_00018454((Obj18454 *) D_0004AB60, 7, 0);
+    } else {
+        func_0000A3EC();
+    }
+}
 
 void func_000180A0(void) {
 
@@ -1223,7 +1449,30 @@ void func_000180A0(void) {
 
 INCLUDE_RODATA("nonmatchings/video_plugin_016A98", D_00042B2C);
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_000180A8);
+extern "C" {
+VMapVal &func_00004DF0(VMap *, const VStr &);
+void func_00010768();
+s32 func_000093A0();
+}
+
+extern "C" void func_000180A8(const char *) {
+    DispLock lock;
+    paf::View::InitParam param;
+    param.name = (const char *)&D_00042B2C;
+    param.path = "video_plugin";
+    param.fn18 = func_0001801C;
+    param.fn1C = (void (*)(void *)) func_0001A2BC;
+    param.fn20 = func_00010768;
+    param.rco = ((Player180A8 *)D_0004AB60)->rco4;
+    param.f34 = 0x60;
+    param.f4C = 0xC;
+    ((MapVal180A8 &(*)(VMap *, const StrWrap180A8 &))func_00004DF0)(&param.map, StrWrap180A8("video_player")) = MapVal180A8((s32)D_0004AB60);
+    ((MapVal180A8 &(*)(VMap *, const StrWrap180A8 &))func_00004DF0)(&param.map, StrWrap180A8("video_core")) = MapVal180A8((s32)((Player180A8 *)D_0004AB60)->p0->core8);
+    ((MapVal180A8 &(*)(VMap *, const StrWrap180A8 &))func_00004DF0)(&param.map, StrWrap180A8("video_plane")) = MapVal180A8(func_00001008(((Player180A8 *)D_0004AB60)->plane4_150));
+    param.f38 = 0;
+    param.f3C = func_000093A0();
+    paf::View::Load(param, (void (*)(paf::View *))func_000180A0);
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1428,7 +1677,7 @@ void func_000188E8(void) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
 struct PSJSVal18908 {
     void *p;
     void assign(void *v) { (*(PSJSValue *)(this) = (PSJSValueImpl *)(v)); }
@@ -1451,6 +1700,41 @@ struct Obj18908 : public PSJSObject {
     PSJSVal18908 v44;
     s32 unk48;
     Obj18908(u8 *a1, s32 a2, u8 *a3, s32 a4, s32 a5);
+    virtual ~Obj18908();
+};
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+struct ScriptView18908 { u8 pad0[0xEC]; PSJSContext ctx; };
+struct Proto18908 { u8 pad0[0x10]; PSJSValue proto; };
+#if FW_VERSION == 103
+#define func_0001EC50 func_0001E540
+#endif
+extern "C" void func_0001EC50(PsjsList *list);
+struct JobListAlloc {};
+struct JobList : public PsjsList {
+    JobList(const JobListAlloc &a = JobListAlloc()) {
+        ((void (*)(PsjsList *, const JobListAlloc *)) func_0001EC50)(this, &a);
+    }
+};
+struct Obj18908 : public PSJSObject {
+    u8 pad4[0x10];
+    PSJSValue val14;
+    s32 unk18;
+    ScriptView18908 *unk1C;
+    s32 unk20;
+    Proto18908 *unk24;
+    s32 unk28;
+    s32 unk2C;
+    PSJSValue v30;
+    PSJSValue v34;
+    PSJSValue v38;
+    PSJSValue v3C;
+    PSJSValue v40;
+    PSJSValue v44;
+    s32 unk48;
+    JobList jobs;
+    Obj18908(ScriptView18908 *a1, s32 a2, Proto18908 *a3, s32 a4, s32 a5);
     virtual ~Obj18908();
 };
 #endif
@@ -1519,9 +1803,18 @@ s32 func_000188E8(s32 arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018908);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018A64);
+Obj18908::Obj18908(ScriptView18908 *a1, s32 a2, Proto18908 *a3, s32 a4, s32 a5)
+    : PSJSObject(a1->ctx), unk1C(a1), unk20(a2), unk24(a3), unk28(a4), unk2C(a5),
+      v30(0), v34(0), v38(0), v3C(0), v40(0), v44(0), unk48(-1) {
+    const PSJSContext &ctx = a1->ctx;
+    val14 = unk24->proto;
+    v30 = PSJSValueImpl::NewFromPool(ctx);
+    v34 = PSJSValueImpl::NewFromPool(ctx);
+    v38 = PSJSValueImpl::NewFromPool(ctx);
+    v3C = PSJSValueImpl::NewFromPool(ctx);
+    v40 = PSJSValueImpl::NewFromPool(ctx);
+    v44 = PSJSValueImpl::NewFromPool(ctx);
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1767,9 +2060,14 @@ struct DevInfoOut;
 struct DevInfoDev;
 extern "C" void func_0001A1F4(Dst_1A100 *, const Src_1A100 *);
 extern "C" void func_0001A690(Dst_1A5B0 *, const Src_1A5B0 *);
-extern "C" void func_00019584(char *, s32, s32, u8);
+#if FW_VERSION == 103
+#define OBJ_19584 struct Obj19584
+#else
+#define OBJ_19584 char
+#endif
+extern "C" void func_00019584(OBJ_19584 *, s32, s32, u8);
 extern "C" void func_000196A4(struct Obj196A4 *obj, s32, s32, u8);
-extern "C" void func_000197BC(char *, s32, s32, u8);
+extern "C" void func_000197BC(OBJ_19584 *, s32, s32, u8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1824,9 +2122,18 @@ extern "C" s32 func_0001A9A0(void *arg0, s32 err) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018908);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00018A64);
+Obj18908::Obj18908(ScriptView18908 *a1, s32 a2, Proto18908 *a3, s32 a4, s32 a5)
+    : PSJSObject(a1->ctx), unk1C(a1), unk20(a2), unk24(a3), unk28(a4), unk2C(a5),
+      v30(0), v34(0), v38(0), v3C(0), v40(0), v44(0), unk48(-1) {
+    const PSJSContext &ctx = a1->ctx;
+    val14 = unk24->proto;
+    v30 = PSJSValueImpl::NewFromPool(ctx);
+    v34 = PSJSValueImpl::NewFromPool(ctx);
+    v38 = PSJSValueImpl::NewFromPool(ctx);
+    v3C = PSJSValueImpl::NewFromPool(ctx);
+    v40 = PSJSValueImpl::NewFromPool(ctx);
+    v44 = PSJSValueImpl::NewFromPool(ctx);
+}
 
 s32 func_00018BC0(s32 arg0, s32 arg1) {
     return arg1 == (s32) &D_00042D2C;
@@ -2043,9 +2350,9 @@ extern "C" s32 func_0001939C(s32 a0, VidPsjsHolder *a1, void *a2) {
 
 #if FW_VERSION < 201
 extern "C" void func_0001AAC8(DevInfoOut *, DevInfoDev *);
-extern "C" void func_000198DC(char *, s32, s32, u8);
-extern "C" void func_000199FC(char *, s32, s32, u8);
-extern "C" void func_00019B1C(char *, s32, s32, u8);
+extern "C" void func_000198DC(OBJ_19584 *, s32, s32, u8);
+extern "C" void func_000199FC(OBJ_19584 *, s32, s32, u8);
+extern "C" void func_00019B1C(OBJ_19584 *, s32, s32, u8);
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -2189,7 +2496,7 @@ void func_00019D4C(VidPsjsHolder *a0, void *a1, void *a2, u8 a3) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100
 extern "C" void func_00019DD4(VidPsjsHolder *a0, void *a1, void *a2, u8 a3);
 #endif
 
@@ -2279,6 +2586,104 @@ void func_00019F6C(VidPsjsHolder *a0, void *a1, void *a2, u8 a3) {
 
 #if FW_VERSION < 201
 struct ResumeInfo1C268 { u32 w[10]; };
+#endif
+
+#if FW_VERSION < 201
+extern "C" s32 sceKernelSuspendDispatchThread(void);
+extern "C" s32 sceKernelResumeDispatchThread(s32);
+extern "C" void func_0000A254(void *, float, float, float);
+extern const float D_00043088;
+extern const float D_0004308C;
+extern const float D_00043090;
+
+struct StopSub1B4E8 { u8 pad[0xAC + LAYOUT_150_M4]; u8 bAC; bool bAD; };
+struct StopObj1B4E8 { u8 pad[0x1C]; VidPsjsView *p1C; void *p20; StopSub1B4E8 *p24; s32 *p28; DevInfoDev *p2C; u8 pad30[0x18]; s32 w48; PsjsList jobs; };
+struct StopImpl1B4E8 { s32 w0; s32 type; StopObj1B4E8 *obj; };
+struct StopVal1B4E8 { StopImpl1B4E8 *impl; };
+struct StopArg1B4E8 { s32 w0; bool b4; };
+struct PlayArg1AFE8 { s32 w0, w4, w8, wC; S28 s; };
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* requests to the player which have to wait for their turn (run by func_0001B6B8) */
+struct PlayJob : public VideoJob {
+    s32 toggle;                 /* play and pause only */
+    s32 w0;
+    s32 w4;
+    s32 w8;
+    s32 wC;
+    ResumeInfo1C268 info;
+#if FW_VERSION >= 150
+    bool flag;
+    PlayJob(s32 a8, bool r, bool f) : VideoJob(r), toggle(1), w8(a8), flag(f) {}
+    PlayJob(s32 a0, s32 a4, s32 a8, s32 aC, const ResumeInfo1C268 &i, bool r, bool f)
+        : VideoJob(r), toggle(0), w0(a0), w4(a4), w8(a8), wC(aC), info(i), flag(f) {}
+#else
+    PlayJob(s32 a8, bool r) : VideoJob(r), toggle(1), w8(a8) {}
+    PlayJob(s32 a0, s32 a4, s32 a8, s32 aC, const ResumeInfo1C268 &i, bool r)
+        : VideoJob(r), toggle(0), w0(a0), w4(a4), w8(a8), wC(aC), info(i) {}
+#endif
+    virtual ~PlayJob();
+    virtual s32 Run(void *owner);
+    virtual s32 Kind();
+};
+struct ResumeJob : public VideoJob {
+    ResumeInfo1C268 info;
+    ResumeJob(const ResumeInfo1C268 &i) : VideoJob(false), info(i) {}
+    virtual ~ResumeJob();
+    virtual s32 Run(void *owner);
+    virtual s32 Kind();
+};
+struct StreamJob : public VideoJob {
+    ResumeInfo1C268 info;
+    StreamJob(const ResumeInfo1C268 &i, bool r) : VideoJob(r), info(i) {}
+    virtual ~StreamJob();
+    virtual s32 Run(void *owner);
+    virtual s32 Kind();
+};
+struct StepJob : public VideoJob {
+#if FW_VERSION >= 150
+    bool flag;
+    StepJob(bool f) : VideoJob(false), flag(f) {}
+#else
+    StepJob() : VideoJob(false) {}
+#endif
+    virtual ~StepJob();
+    virtual s32 Run(void *owner);
+    virtual s32 Kind();
+};
+struct RestartJob : public VideoJob {
+#if FW_VERSION >= 150
+    bool flag;
+    RestartJob(bool f) : VideoJob(false), flag(f) {}
+#else
+    RestartJob() : VideoJob(false) {}
+#endif
+    virtual ~RestartJob();
+    virtual s32 Run(void *owner);
+    virtual s32 Kind();
+};
+struct StopJob : public VideoJob {
+    s32 mode;
+    bool flag;
+#if FW_VERSION >= 150
+    bool flag2;
+    StopJob(s32 m, bool f, bool f2) : VideoJob(false), mode(m), flag(f), flag2(f2) {}
+#else
+    StopJob(s32 m, bool f) : VideoJob(false), mode(m), flag(f) {}
+#endif
+    virtual ~StopJob();
+    virtual s32 Run(void *owner);
+    virtual s32 Kind();
+};
+
+#if FW_VERSION >= 150
+extern "C" void func_0001BE28(JobOwner *owner, VideoJob *job);
+#define QUEUE_JOB func_0001BE28
+#else
+extern "C" void func_0001B794(JobOwner *owner, VideoJob *job);
+#define QUEUE_JOB func_0001B794
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -2416,7 +2821,46 @@ extern "C" s32 func_00019494(s32 a0, VidPsjsHolder *a1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019584);
+struct NamesPSJS;
+extern "C" void func_0001A2E8(u8 *, PSJSContext const &, struct NamesPSJS *, PSJSValue *, s32 *);
+extern "C" void func_0001A770(u8 *, PSJSContext const &, struct NamesPSJS *, PSJSValue *, s32 *);
+extern "C" void func_0001ABF4(u8 *, PSJSContext const &, struct NamesPSJS *, PSJSValue *, s32 *);
+
+struct Obj19584 {
+    u8 pad0[0x18];
+    PSJSContext *ctx;
+    u8 pad1C[8];
+    struct { u8 pad[0x14]; PSJSValue val; } *p24;
+    u8 pad28[8];
+    PSJSValue fn30;
+    PSJSValue fn34;
+    PSJSValue fn38;
+    PSJSValue fn3C;
+    PSJSValue fn40;
+    PSJSValue fn44;
+    s32 time48;
+};
+
+/* calls one of the event functions of the MoviePlayer object with a new event object */
+#define PS_EXEC_EVENT(NAME, FN, SUB, DEL) \
+extern "C" void NAME(Obj19584 *obj, s32 arg1, s32 arg2, u8 flag) { \
+    if (flag) { \
+        PSJSValue self(obj->p24->val); \
+        PSJSContext const &ctx = *obj->ctx; \
+        PSJSValue arg = PSJS_BuildValue_TemporaryObject(ctx); \
+        SUB((u8 *)arg1, ctx, (struct NamesPSJS *)obj->p24, &arg, &obj->time48); \
+        PSJSValue ret; \
+        ret.impl = 0; \
+        PSJS_ExecFunc(ctx, obj->FN, self, 1, &arg, &ret); \
+        PSJS_RecycleValue_TemporaryObject(ctx, arg); \
+        obj->time48 = -1; \
+    } \
+    if (__builtin_expect(arg1 != 0, 1)) { \
+        DEL(arg1); \
+    } \
+}
+
+PS_EXEC_EVENT(func_00019584, fn30, func_0001A2E8, func_0001CA7C)
 
 struct NamesPSJS;
 
@@ -2427,22 +2871,6 @@ extern "C" void func_0001A770(u8 *, PSJSContext const &, struct NamesPSJS *, PSJ
 extern "C" void func_0001ABF4(u8 *, PSJSContext const &, struct NamesPSJS *, PSJSValue *, s32 *);
 
 #define PS_SELF_OFF 0x10
-
-#define PS_EXEC_CB2(NAME, OFF, SUB, DEL) \
-extern "C" void NAME(char *t, s32 p, s32 a2, u8 flag) { \
-    if (flag) { \
-        PSJSValue self(*(PSJSValue *)(*(char **)(t + 0x24) + PS_SELF_OFF)); \
-        PSJSContext const &ctx = **(PSJSContext **)(t + 0x18); \
-        PSJSValue arg = PSJS_BuildValue_TemporaryObject(ctx); \
-        SUB((u8 *)p, ctx, *(struct NamesPSJS **)(t + 0x24), &arg, (s32 *)(t + 0x48)); \
-        PSJSValue ret; \
-        ret.impl = 0; \
-        PSJS_ExecFunc(ctx, *(PSJSValue *)(t + OFF), self, 1, &arg, &ret); \
-        PSJS_RecycleValue_TemporaryObject(ctx, arg); \
-        *(s32 *)(t + 0x48) = -1; \
-    } \
-    if (__builtin_expect(p != 0, 1)) DEL(p); \
-}
 
 extern "C" void func_0001A52C(s32 *, const PSJSContext &, N1A52C *, PSJSValue *);
 
@@ -2472,13 +2900,13 @@ extern "C" void func_000196A4(struct Obj196A4 *obj, s32 arg1, s32 arg2, u8 flag)
     }
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_000197BC);
+PS_EXEC_EVENT(func_000197BC, fn38, func_0001A770, func_0001CAEC)
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_000198DC);
+PS_EXEC_EVENT(func_000198DC, fn3C, func_0001ABF4, func_0001CB24)
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_000199FC);
+PS_EXEC_EVENT(func_000199FC, fn40, func_0001ABF4, func_0001CB24)
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00019B1C);
+PS_EXEC_EVENT(func_00019B1C, fn44, func_0001ABF4, func_0001CB24)
 
 INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001B6B8);
 
@@ -2918,7 +3346,12 @@ s32 func_0001CD70(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001CD78);
+s32 PlayJob::Run(void *owner) {
+    if (toggle == 0) {
+        return ((s32 (*)(s32 *, s32, s32, s32, s32, ResumeInfo1C268, u8))func_00019BA0)(((StopObj1B4E8 *) owner)->p28, w0, w4, w8, wC, info, flag);
+    }
+    return func_00017C44(((StopObj1B4E8 *) owner)->p28, w8, flag);
+}
 
 const char *func_0001CE1C(void) {
     return "play";
@@ -2942,7 +3375,12 @@ const char *func_0001CE84(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001AE4C);
+s32 PlayJob::Run(void *owner) {
+    if (toggle == 0) {
+        return ((s32 (*)(s32 *, s32, s32, s32, s32, ResumeInfo1C268))func_00017B14)(((StopObj1B4E8 *) owner)->p28, w0, w4, w8, wC, info);
+    }
+    return func_00017C0C(((StopObj1B4E8 *) owner)->p28, w8);
+}
 
 extern "C" const char *func_0001C780(void) {
     return "play";
@@ -3041,22 +3479,6 @@ const char *func_0001CF60(void) {
 }
 #endif
 
-#if FW_VERSION < 201
-extern "C" s32 sceKernelSuspendDispatchThread(void);
-extern "C" s32 sceKernelResumeDispatchThread(s32);
-extern "C" void func_0000A254(void *, float, float, float);
-extern const float D_00043088;
-extern const float D_0004308C;
-extern const float D_00043090;
-
-struct StopSub1B4E8 { u8 pad[0xAC]; u8 bAC; };
-struct StopObj1B4E8 { u8 pad[0x1C]; VidPsjsView *p1C; void *p20; StopSub1B4E8 *p24; s32 *p28; DevInfoDev *p2C; u8 pad30[0x18]; s32 w48; };
-struct StopImpl1B4E8 { s32 w0; s32 type; StopObj1B4E8 *obj; };
-struct StopVal1B4E8 { StopImpl1B4E8 *impl; };
-struct StopArg1B4E8 { s32 w0; bool b4; };
-struct PlayArg1AFE8 { s32 w0, w4, w8, wC; S28 s; };
-#endif
-
 #if FW_VERSION == 100
 extern "C" s32 func_0001AFE8(const PSJSContext &ctx, const PSJSValue &thisVal, s32 a2, s32 argc, const PSJSValue *argv, void *retVal) {
     if (!thisVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
@@ -3138,9 +3560,111 @@ extern "C" s32 func_0001AFE8(const PSJSContext &ctx, const PSJSValue &thisVal, s
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001AFE8);
+extern "C" s32 func_0001AFE8(const PSJSContext &ctx, const PSJSValue &thisVal, s32 a2, s32 argc, const PSJSValue *argv, void *retVal) {
+    if (!thisVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+        (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.play()")));
+        return 0;
+    }
+    StopObj1B4E8 *obj = (thisVal.impl && thisVal.impl->type == 9) ? (StopObj1B4E8 *)thisVal.impl->obj : 0;
+    if (obj->p24->bAC) {
+        return 1;
+    }
+    s32 p0 = -1, p1 = -1, p2 = -1, p3 = -1, p4 = -1, p5 = -1, p6 = -1, p7 = -1, p8 = -1;
+    bool replace = false;
+    if (argc >= 1) {
+        p0 = argv[0].ToInt32();
+        if (p0 < -1 || p0 > 1) p0 = -1;
+        if (argc >= 2) {
+            p1 = argv[1].ToInt32();
+            if (p1 < -1 || p1 > 1) p1 = -1;
+            if (argc >= 3) {
+                p2 = argv[2].ToInt32();
+                if (p2 < -1) p2 = -1;
+                if (argc >= 4) {
+                    p3 = argv[3].ToInt32();
+                    if (p3 < -1) p3 = -1;
+                    if (argc >= 5) {
+                        p4 = argv[4].ToInt32();
+                        if (p4 < -2) p4 = -1;
+                        if (argc >= 6) {
+                            p5 = argv[5].ToInt32();
+                            if (p5 < -2) p5 = -1;
+                            if (argc >= 7) {
+                                p6 = argv[6].ToInt32();
+                                if (p6 < -1 || p6 > 3) p6 = -1;
+                                if (argc >= 8) {
+                                    p7 = argv[7].ToInt32();
+                                    if (p7 < -2) p7 = -1;
+                                    if (argc >= 9) {
+                                        p8 = argv[8].ToInt32();
+                                        if (p8 < -2 || p8 > 1) p8 = -1;
+                                        if (argc >= 10) {
+                                            replace = argv[9].ToBool();
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (argc < 3) {
+        DevInfoA info;
+        obj->p2C->vt->f0AC(obj->p2C);
+        s32 r = obj->p2C->vt->f0F8(obj->p2C, &info);
+        obj->p2C->vt->f0B0(obj->p2C);
+        if (r == 0 && ((info.w0 == 1 && p0 != 0) || (info.w0 == 0 && p0 == 1))) {
+            if (obj->jobs.count != 0 || func_00017C44(obj->p28, p1, obj->p24->bAD) == 8) {
+                QUEUE_JOB((JobOwner *)obj, new PlayJob(p1, replace, obj->p24->bAD));
+            }
+            return 1;
+        }
+    }
+    s32 mode;
+    if (p0 == 0) {
+        mode = 0;
+    } else {
+        mode = (p0 == 1) ? 1 : 2;
+    }
+    ResumeInfo1C268 info;
+    func_00019FF4(&info, p4, p5, p6, p7, p8, -1, -2);
+    if (obj->jobs.count != 0 || ((s32 (*)(s32 *, s32, s32, s32, s32, ResumeInfo1C268 *, u8))func_00019BA0)(obj->p28, p2, p3, p1, mode, &info, obj->p24->bAD) == 8) {
+        QUEUE_JOB((JobOwner *)obj, new PlayJob(p2, p3, p1, mode, info, replace, obj->p24->bAD));
+    }
+    return 1;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001D40C);
+extern "C" s32 func_0001D40C(const PSJSContext &ctx, const PSJSValue &thisVal, s32 a2, s32 argc, const PSJSValue *argv, void *retVal) {
+    if (!thisVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+        (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.resume()")));
+        return 0;
+    }
+    StopObj1B4E8 *obj = (thisVal.impl && thisVal.impl->type == 9) ? (StopObj1B4E8 *)thisVal.impl->obj : 0;
+    if (obj->p24->bAC) {
+        (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJSValueImpl::NewFromPool(ctx, -1)));
+        return 1;
+    }
+    s32 res = -1;
+    s32 r;
+    if (obj->jobs.count != 0) {
+        goto busy;
+    }
+    r = func_00017B94((s32)obj->p28, obj->p24->bAD);
+    if (r == 0) {
+        res = 0;
+    } else if (r == 8) {
+    busy:
+        struct { u8 pad0[0x30]; bool b30; } info;
+        if (func_00017A58(obj->p28, (s32 *)&info) == 0 && info.b30) {
+            QUEUE_JOB((JobOwner *)obj, new RestartJob(obj->p24->bAD));
+            res = 0;
+        }
+    }
+    (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJSValueImpl::NewFromPool(ctx, res)));
+    return 1;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3190,7 +3714,28 @@ extern "C" s32 func_0001B4E8(const PSJSContext &ctx, const PSJSValue &thisVal, s
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001B4E8);
+extern "C" s32 func_0001B4E8(const PSJSContext &ctx, const PSJSValue &thisVal, s32 a2, s32 argc, const PSJSValue *argv, void *retVal) {
+    if (!thisVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+        (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.stop()")));
+        return 0;
+    }
+    StopObj1B4E8 *obj = (thisVal.impl && thisVal.impl->type == 9) ? (StopObj1B4E8 *)thisVal.impl->obj : 0;
+    if (obj->p24->bAC) {
+        return 1;
+    }
+    s32 mode = -1;
+    bool flag = false;
+    if (argc > 0) {
+        mode = argv[0].ToInt32();
+        if (argc >= 2) {
+            flag = argv[1].ToBool();
+        }
+    }
+    if (obj->jobs.count != 0 || func_00019CE0(obj->p28, mode, flag, obj->p24->bAD) == 8) {
+        QUEUE_JOB((JobOwner *)obj, new StopJob(mode, flag, obj->p24->bAD));
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3212,7 +3757,20 @@ extern "C" s32 func_0001B634(const PSJSContext &ctx, const PSJSValue &thisVal, s
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001B634);
+extern "C" s32 func_0001B634(const PSJSContext &ctx, const PSJSValue &thisVal, s32 a2, s32 argc, const PSJSValue *argv, void *retVal) {
+    if (!thisVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+        (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.playStep()")));
+        return 0;
+    }
+    StopObj1B4E8 *obj = (thisVal.impl && thisVal.impl->type == 9) ? (StopObj1B4E8 *)thisVal.impl->obj : 0;
+    if (obj->p24->bAC) {
+        return 1;
+    }
+    if (obj->jobs.count != 0 || ((s32 (*)(s32 *, s32, u8))func_00017BD0)(obj->p28, 1, obj->p24->bAD) == 8) {
+        QUEUE_JOB((JobOwner *)obj, new StepJob(obj->p24->bAD));
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3256,7 +3814,47 @@ extern "C" s32 func_0001B72C(const PSJSContext &ctx, const PSJSValue &thisVal, s
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001B72C);
+extern "C" s32 func_0001B72C(const PSJSContext &ctx, const PSJSValue &thisVal, s32 a2, s32 argc, const PSJSValue *argv, void *retVal) {
+    if (!thisVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+        (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.changeStream()")));
+        return 0;
+    }
+    StopObj1B4E8 *obj = (thisVal.impl && thisVal.impl->type == 9) ? (StopObj1B4E8 *)thisVal.impl->obj : 0;
+    if (obj->p24->bAC) {
+        return 1;
+    }
+    s32 a0 = -1, a1 = -1, a2v = -1, a3 = -1, a4 = -1, a5 = -1;
+    bool replace = false;
+    if (argc > 0) {
+        a0 = argv[0].ToInt32();
+        if (argc >= 2) {
+            a1 = argv[1].ToInt32();
+            if (argc >= 3) {
+                a2v = argv[2].ToInt32();
+                if (argc >= 4) {
+                    a3 = argv[3].ToInt32();
+                    if (argc >= 5) {
+                        a4 = argv[4].ToInt32();
+                        if (argc >= 6) {
+                            if (argv[5].ToInt32() == 1) {
+                                a5 = obj->w48;
+                            }
+                            if (argc >= 7) {
+                                replace = argv[6].ToBool();
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    ResumeInfo1C268 info;
+    func_00019FF4(&info, a0, a1, a2v, a3, a4, a5, -1);
+    if (obj->jobs.count != 0 || ((s32 (*)(s32 *, ResumeInfo1C268 *))func_00017C80)(obj->p28, &info) == 8) {
+        QUEUE_JOB((JobOwner *)obj, new StreamJob(info, replace));
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -3414,7 +4012,35 @@ extern "C" s32 func_0001C268(const PSJSContext &ctx, const PSJSValue &thisVal, s
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001C268);
+extern "C" s32 func_0001C268(const PSJSContext &ctx, const PSJSValue &thisVal, s32 a2, s32 argc, PSJSValue *argv, void *retVal) {
+    if (!thisVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+        (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.changeResumeInfo()")));
+        return 0;
+    }
+    StopObj1B4E8 *obj = (thisVal.impl && thisVal.impl->type == 9) ? (StopObj1B4E8 *)thisVal.impl->obj : 0;
+    s32 p0 = -1, p1 = -1, p2 = -1, p3 = -1, p4 = -1;
+    if (argc > 0) {
+        p0 = argv[0].ToInt32();
+        if (argc >= 2) {
+            p1 = argv[1].ToInt32();
+            if (argc >= 3) {
+                p2 = argv[2].ToInt32();
+                if (argc >= 4) {
+                    p3 = argv[3].ToInt32();
+                    if (argc >= 5) {
+                        p4 = argv[4].ToInt32();
+                    }
+                }
+            }
+        }
+    }
+    ResumeInfo1C268 info;
+    func_00019FF4(&info, p0, p1, p2, p3, p4, 0, -1);
+    if (obj->jobs.count != 0 || func_00017CFC(obj->p28, (s32)&info) == 8) {
+        QUEUE_JOB((JobOwner *)obj, new ResumeJob(info));
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -3475,15 +4101,191 @@ const char *func_0001CF60(void) {
     return "changeResumeInfo";
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001AFE8);
+extern "C" s32 func_0001AFE8(const PSJSContext &ctx, const PSJSValue &thisVal, s32 a2, s32 argc, const PSJSValue *argv, void *retVal) {
+    if (!thisVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+        (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.play()")));
+        return 0;
+    }
+    StopObj1B4E8 *obj = (thisVal.impl && thisVal.impl->type == 9) ? (StopObj1B4E8 *)thisVal.impl->obj : 0;
+    if (obj->p24->bAC) {
+        return 1;
+    }
+    s32 p0 = -1, p1 = -1, p2 = -1, p3 = -1, p4 = -1, p5 = -1, p6 = -1, p7 = -1, p8 = -1;
+    bool replace = false;
+    if (argc >= 1) {
+        p0 = argv[0].ToInt32();
+        if (p0 < -1 || p0 > 1) p0 = -1;
+        if (argc >= 2) {
+            p1 = argv[1].ToInt32();
+            if (p1 < -1 || p1 > 1) p1 = -1;
+            if (argc >= 3) {
+                p2 = argv[2].ToInt32();
+                if (p2 < -1) p2 = -1;
+                if (argc >= 4) {
+                    p3 = argv[3].ToInt32();
+                    if (p3 < -1) p3 = -1;
+                    if (argc >= 5) {
+                        p4 = argv[4].ToInt32();
+                        if (p4 < -2) p4 = -1;
+                        if (argc >= 6) {
+                            p5 = argv[5].ToInt32();
+                            if (p5 < -2) p5 = -1;
+                            if (argc >= 7) {
+                                p6 = argv[6].ToInt32();
+                                if (p6 < -1 || p6 > 3) p6 = -1;
+                                if (argc >= 8) {
+                                    p7 = argv[7].ToInt32();
+                                    if (p7 < -2) p7 = -1;
+                                    if (argc >= 9) {
+                                        p8 = argv[8].ToInt32();
+                                        if (p8 < -2 || p8 > 1) p8 = -1;
+                                        if (argc >= 10) {
+                                            replace = argv[9].ToBool();
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if (argc < 3) {
+        DevInfoA info;
+        obj->p2C->vt->f0AC(obj->p2C);
+        s32 r = obj->p2C->vt->f0F8(obj->p2C, &info);
+        obj->p2C->vt->f0B0(obj->p2C);
+        if (r == 0 && ((info.w0 == 1 && p0 != 0) || (info.w0 == 0 && p0 == 1))) {
+            if (obj->jobs.count != 0 || func_00017C0C(obj->p28, p1) == 8) {
+                QUEUE_JOB((JobOwner *)obj, new PlayJob(p1, replace));
+            }
+            return 1;
+        }
+    }
+    s32 mode;
+    if (p0 == 0) {
+        mode = 0;
+    } else {
+        mode = (p0 == 1) ? 1 : 2;
+    }
+    ResumeInfo1C268 info;
+    func_00019FF4(&info, p4, p5, p6, p7, p8, -1, -2);
+    if (obj->jobs.count != 0 || ((s32 (*)(s32 *, s32, s32, s32, s32, ResumeInfo1C268 *))func_00017B14)(obj->p28, p2, p3, p1, mode, &info) == 8) {
+        QUEUE_JOB((JobOwner *)obj, new PlayJob(p2, p3, p1, mode, info, replace));
+    }
+    return 1;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001CD40);
+extern "C" s32 func_0001CD40(const PSJSContext &ctx, const PSJSValue &thisVal, s32 a2, s32 argc, const PSJSValue *argv, void *retVal) {
+    if (!thisVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+        (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.resume()")));
+        return 0;
+    }
+    StopObj1B4E8 *obj = (thisVal.impl && thisVal.impl->type == 9) ? (StopObj1B4E8 *)thisVal.impl->obj : 0;
+    if (obj->p24->bAC) {
+        (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJSValueImpl::NewFromPool(ctx, -1)));
+        return 1;
+    }
+    s32 res = -1;
+    s32 r;
+    if (obj->jobs.count != 0) {
+        goto busy;
+    }
+    r = ((s32 (*)(s32 *))func_00017B94)(obj->p28);
+    if (r == 0) {
+        res = 0;
+    } else if (r == 8) {
+    busy:
+        struct { u8 pad0[0x30]; bool b30; } info;
+        if (func_00017A58(obj->p28, (s32 *)&info) == 0 && info.b30) {
+            QUEUE_JOB((JobOwner *)obj, new RestartJob());
+            res = 0;
+        }
+    }
+    (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJSValueImpl::NewFromPool(ctx, res)));
+    return 1;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001B4E8);
+extern "C" s32 func_0001B4E8(const PSJSContext &ctx, const PSJSValue &thisVal, s32 a2, s32 argc, const PSJSValue *argv, void *retVal) {
+    if (!thisVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+        (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.stop()")));
+        return 0;
+    }
+    StopObj1B4E8 *obj = (thisVal.impl && thisVal.impl->type == 9) ? (StopObj1B4E8 *)thisVal.impl->obj : 0;
+    if (obj->p24->bAC) {
+        return 1;
+    }
+    s32 mode = -1;
+    bool flag = false;
+    if (argc > 0) {
+        mode = argv[0].ToInt32();
+        if (argc >= 2) {
+            flag = argv[1].ToBool();
+        }
+    }
+    if (obj->jobs.count != 0 || func_00017C44(obj->p28, mode, flag) == 8) {
+        QUEUE_JOB((JobOwner *)obj, new StopJob(mode, flag));
+    }
+    return 1;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001B634);
+extern "C" s32 func_0001B634(const PSJSContext &ctx, const PSJSValue &thisVal, s32 a2, s32 argc, const PSJSValue *argv, void *retVal) {
+    if (!thisVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+        (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.playStep()")));
+        return 0;
+    }
+    StopObj1B4E8 *obj = (thisVal.impl && thisVal.impl->type == 9) ? (StopObj1B4E8 *)thisVal.impl->obj : 0;
+    if (obj->p24->bAC) {
+        return 1;
+    }
+    if (obj->jobs.count != 0 || func_00017BD0(obj->p28, 1) == 8) {
+        QUEUE_JOB((JobOwner *)obj, new StepJob());
+    }
+    return 1;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001B72C);
+extern "C" s32 func_0001B72C(const PSJSContext &ctx, const PSJSValue &thisVal, s32 a2, s32 argc, const PSJSValue *argv, void *retVal) {
+    if (!thisVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+        (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.changeStream()")));
+        return 0;
+    }
+    StopObj1B4E8 *obj = (thisVal.impl && thisVal.impl->type == 9) ? (StopObj1B4E8 *)thisVal.impl->obj : 0;
+    if (obj->p24->bAC) {
+        return 1;
+    }
+    s32 a0 = -1, a1 = -1, a2v = -1, a3 = -1, a4 = -1, a5 = -1;
+    bool replace = false;
+    if (argc > 0) {
+        a0 = argv[0].ToInt32();
+        if (argc >= 2) {
+            a1 = argv[1].ToInt32();
+            if (argc >= 3) {
+                a2v = argv[2].ToInt32();
+                if (argc >= 4) {
+                    a3 = argv[3].ToInt32();
+                    if (argc >= 5) {
+                        a4 = argv[4].ToInt32();
+                        if (argc >= 6) {
+                            if (argv[5].ToInt32() == 1) {
+                                a5 = obj->w48;
+                            }
+                            if (argc >= 7) {
+                                replace = argv[6].ToBool();
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    ResumeInfo1C268 info;
+    func_00019FF4(&info, a0, a1, a2v, a3, a4, a5, -1);
+    if (obj->jobs.count != 0 || ((s32 (*)(s32 *, ResumeInfo1C268 *))func_00017C80)(obj->p28, &info) == 8) {
+        QUEUE_JOB((JobOwner *)obj, new StreamJob(info, replace));
+    }
+    return 1;
+}
 
 static inline void SetBoolPSJS(PSJSValue *obj, psjsname const &name, PSJSContext const &ctx, bool val) {
     obj->SetAttr(name, PSJSValue(PSJSValueImpl::NewFromPool(ctx, val)));
@@ -3577,7 +4379,35 @@ extern "C" s32 func_0001BEA8(const PSJSContext &ctx, const PSJSValue &thisVal, s
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001C268);
+extern "C" s32 func_0001C268(const PSJSContext &ctx, const PSJSValue &thisVal, s32 a2, s32 argc, PSJSValue *argv, void *retVal) {
+    if (!thisVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+        (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.changeResumeInfo()")));
+        return 0;
+    }
+    StopObj1B4E8 *obj = (thisVal.impl && thisVal.impl->type == 9) ? (StopObj1B4E8 *)thisVal.impl->obj : 0;
+    s32 p0 = -1, p1 = -1, p2 = -1, p3 = -1, p4 = -1;
+    if (argc > 0) {
+        p0 = argv[0].ToInt32();
+        if (argc >= 2) {
+            p1 = argv[1].ToInt32();
+            if (argc >= 3) {
+                p2 = argv[2].ToInt32();
+                if (argc >= 4) {
+                    p3 = argv[3].ToInt32();
+                    if (argc >= 5) {
+                        p4 = argv[4].ToInt32();
+                    }
+                }
+            }
+        }
+    }
+    ResumeInfo1C268 info;
+    func_00019FF4(&info, p0, p1, p2, p3, p4, 0, -1);
+    if (obj->jobs.count != 0 || func_00017CFC(obj->p28, (s32)&info) == 8) {
+        QUEUE_JOB((JobOwner *)obj, new ResumeJob(info));
+    }
+    return 1;
+}
 
 extern "C" s32 func_0001C468(const PSJSContext &ctx, const PSJSValue &thisVal, s32 a2, s32 argc, PSJSValue *argv, void *retVal) {
     if (!thisVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
@@ -3621,7 +4451,25 @@ extern "C" s32 func_0001C5A4(const PSJSContext &ctx, const PSJSValue &thisVal, s
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001E85C);
+extern "C" void func_0000B984(paf::PhWidget *w, float x, float y, float z);
+extern "C" s32 func_0001E85C(const PSJSContext &ctx, const PSJSValue &thisVal, s32 a2, s32 argc, PSJSValue *argv, void *retVal) {
+    if (!thisVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+        (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.setSize()")));
+        return 0;
+    }
+    float x = 0.0f;
+    float y = 0.0f;
+    if (argc > 0) {
+        x = (argv[0].ToFloat() * D_000430A4) / D_000430A8;
+        if (argc >= 2) {
+            y = (argv[1].ToFloat() * D_000430AC) / D_000430A4;
+        }
+    }
+    Obj1C5A4 *obj = (thisVal.impl && thisVal.impl->type == 9) ? (Obj1C5A4 *)thisVal.impl->obj : 0;
+    DispatchLock1C468 lock;
+    func_0000B984(obj->w20, x, y, 0.0f);
+    return 1;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -3652,7 +4500,25 @@ extern "C" s32 func_0001C760(const PSJSContext &ctx, const PSJSValue &thisVal, s
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001C760);
+extern "C" void func_0000B860(paf::PhWidget *w, float x, float y, float z);
+extern "C" s32 func_0001C760(const PSJSContext &ctx, const PSJSValue &thisVal, s32 a2, s32 argc, PSJSValue *argv, void *retVal) {
+    if (!thisVal.IsClass((const unsigned short *)((const u16 *)&D_00042D2C))) {
+        (*(PSJSValue *)(retVal) = (PSJSValueImpl *)(PSJS_BuildValueImpl_Error(ctx, (PSJS_EXCEPTION_TYPE)(PSJS_EX_5), "MoviePlayer.prototype.setSize()")));
+        return 0;
+    }
+    float x = 0.0f;
+    float y = 0.0f;
+    if (argc > 0) {
+        x = (argv[0].ToFloat() * D_000430A4) / D_000430A8;
+        if (argc >= 2) {
+            y = (argv[1].ToFloat() * D_000430AC) / D_000430A4;
+        }
+    }
+    Obj1C5A4 *obj = (thisVal.impl && thisVal.impl->type == 9) ? (Obj1C5A4 *)thisVal.impl->obj : 0;
+    DispatchLock1C468 lock;
+    func_0000B860(obj->w20, x, y, 0.0f);
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -4202,8 +5068,6 @@ INCLUDE_RODATA("nonmatchings/video_plugin_016A98", D_00046018);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/video_plugin_016A98", D_000430C8);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001CEC8);
 #endif
 
 #if FW_VERSION == 100
@@ -4219,19 +5083,30 @@ INCLUDE_RODATA("nonmatchings/video_plugin_016A98", D_000430C8);
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION >= 150
+extern "C" void func_0001FABC(void *, const char *);
+#define MODECONTROL_INIT func_0001FABC
+#elif FW_VERSION >= 103
+extern "C" void func_0001F3AC(void *, const char *);
+#define MODECONTROL_INIT func_0001F3AC
+#else
 extern "C" void func_0001D748(void *, const char *);
+#define MODECONTROL_INIT func_0001D748
+#endif
 struct Base1_1CEC8 : CThread {
-    u8 pad1[0x38 - sizeof(CThread)];
+    u8 pad1[PER_FW(0x38, 0x3C, 0x3C, 0x3C) - sizeof(CThread)];
 };
 struct Base2_1CEC8 {
-    u8 pad2[0x99C - 0x38];
+    u8 pad2[PER_FW(0x99C - 0x38, 0xA14 - 0x3C, 0xA20 - 0x3C, 0xA20 - 0x3C)];
 };
 struct ModeControl_1CEC8 : Base1_1CEC8, Base2_1CEC8 {
-    ModeControl_1CEC8(const char *path) { func_0001D748(this, path); }
+    ModeControl_1CEC8(const char *path) { MODECONTROL_INIT(this, path); }
 };
+#if FW_VERSION >= 103
+struct ModeControlVt { u8 pad0[0xFC]; s32 (*fFC)(void *); };
+struct ModeControlHead { ModeControlVt *vt; };
 #endif
 
-#if FW_VERSION == 100
 extern "C" Base2_1CEC8 *func_0001CEC8(s32 mode) {
     if (mode == 0) {
         D_00045B8C = new ModeControl_1CEC8("disc0:/UMD_VIDEO");
@@ -4241,7 +5116,14 @@ extern "C" Base2_1CEC8 *func_0001CEC8(s32 mode) {
         D_00045B8C = 0;
     }
     if (D_00045B8C != 0) {
+#if FW_VERSION >= 103
+        if (((ModeControlHead *)D_00045B8C)->vt->fFC(D_00045B8C) == 0) {
+            ((ModeControl_1CEC8 *)D_00045B8C)->Start("ModeControl", 0x8000);
+            func_0002C3C8((VideoStateObj *)D_00045B8C, 0x1E);
+        }
+#else
         ((ModeControl_1CEC8 *)D_00045B8C)->Start("ModeControl", 0x8000);
+#endif
     }
     return (ModeControl_1CEC8 *)D_00045B8C;
 }

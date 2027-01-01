@@ -139,9 +139,6 @@ extern "C" void func_0000EAD0(paf::View *view, paf::PhWidget *widget, s32 idx, p
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-struct SdXmList : public paf::PhXmList {
-    void IconSize(int idx, const vec4 &size, float time, float delay);
-};
 struct SdGui4140 { u8 pad0[0x28]; s32 state; };
 /* the icon of an entry in the list: the picture itself, or the one for broken or refused data */
 extern "C" s32 func_00004140(SuPageCtx *ctx, SdItem3F78 *item) {
@@ -176,7 +173,7 @@ extern "C" s32 func_00004140(SuPageCtx *ctx, SdItem3F78 *item) {
     }
     SuStateObj *panel = ctx->pageMgr->unk58;
     if (panel != 0 && ((SdGui4140 *) panel->unk1C)->state == 2) {
-        ((SdXmList *) ctx->list)->IconSize(item->id, vec4(72.0f, 40.0f, 0.0f, 1.0f), 0.0f, 0.0f);
+        ctx->list->IconSize(item->id, vec4(72.0f, 40.0f, 0.0f, 1.0f), 0.0f, 0.0f);
     }
     return 1;
 }

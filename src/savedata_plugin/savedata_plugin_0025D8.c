@@ -1,5 +1,6 @@
-/* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
+/* cflags: -O2 -ffunction-sections */
+/* cst[100,102,103,150,152]: unmerged */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "likely.h"
@@ -9,6 +10,102 @@ namespace paf {
 Str_000020C4 FormatString(const wchar_t *fmt, const wchar_t *a1, const wchar_t *a2, const wchar_t *a3, const wchar_t *a4,
                           const wchar_t *a5, const wchar_t *a6, const wchar_t *a7, const wchar_t *a8, const wchar_t *a9);
 }
+
+#if FW_VERSION < 201
+void func_000025D8(s32 arg0) {
+    func_000139B8((SuStateObj *)D_00022EE0, arg0, D_00022EE0);
+}
+
+void func_00002600(s32 arg0, SuEventArg *arg1) {
+    if ((arg1->flags >> 8) & 0x80) {
+
+    } else {
+        func_0000273C(D_00022EE0);
+    }
+}
+#endif
+
+#if FW_VERSION == 100
+extern "C" void func_00002638(s32 a, SuEventArg *ev) {
+    static const char fn[] = "OnContextMenu";
+    if ((ev->flags >> 8) & 0x80) return;
+    SuPageCtx *d = D_00022EE0;
+    sce_paf_private_printf("%s\n", fn);
+    d->host->GetView28()->PlaySound("snd_cancel");
+    func_0000273C(d);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 201
+/* leave the context menu */
+
+extern "C" void func_00002638(s32 a, SuEventArg *ev) {
+    if ((ev->flags >> 8) & 0x80) return;
+    SuPageCtx *d = D_00022EE0;
+    d->host->GetView28()->PlaySound("snd_cancel");
+    func_0000273C(d);
+}
+#endif
+
+#if FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0025D8", D_00021B5C);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0025D8", D_00021B70);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0025D8", D_00021B80);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0025D8", D_00021B8C);
+
+extern "C" void sceVshCommonGui_61A1FA3A(void *gui, float time, float delay);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+namespace vsh { struct ContentInfo { void Menu(float, float); }; }
+#endif
+
+#if FW_VERSION < 201
+extern "C" void func_000026A0(void) {
+    D_00022EE0->list->BlinkEnd(10.0f);
+    D_00022EE0->list->ShowItems(200.0f, 0.0f);
+    D_00022EE0->list->SetOtherItemAlpha(0.5f, 200.0f, 0.0f);
+    void *g = (void *)D_00022EE0->pageMgr->unk58->unk1C;
+#if FW_VERSION >= 102 && FW_VERSION < 150
+    if (g != 0) ((vsh::ContentInfo *)g)->Menu(200.0f, 0.0f);
+#else
+    if (g != 0) sceVshCommonGui_61A1FA3A(g, 200.0f, 0.0f);
+#endif
+}
+#endif
+
+#if FW_VERSION < 201
+extern "C" extern char D_00021B70[]; /* "page_listdata" */
+extern "C" void sceVshCommonGui_01B60A5C(void *gui, float time, float delay);
+
+static inline void DimOtherItems(paf::PhXmList *list, float alpha, float time) {
+    list->SetOtherItemAlpha(alpha, time, 0.0f);
+}
+
+/* close the context menu and go back to the list */
+extern "C" void func_0000273C(SuPageCtx *arg0) {
+    SuHost *host = arg0->host;
+    func_00011224((SuOptionMenu *) host, (s32) host->GetView24(), (s32) D_00021B5C, (s32) D_00021B70);
+    float t = 200.0f;
+    float one = 1.0f;
+    DimOtherItems(arg0->list, one, t);
+    DimOtherItems(arg0->list, one, t);
+    arg0->list->BlinkStart(0.0f);
+    arg0->list->SetAnim(0x1000001, t, 0.0f, 4, vec4(-148.0f, 0.0f, 0.0f, one));
+#if FW_VERSION < 150
+    sceVshCommonGui_01B60A5C((void *) arg0->pageMgr->unk58->unk1C, t, 0.0f);
+#else
+    void *gui = (void *) arg0->pageMgr->unk58->unk1C;
+    if (gui != 0) {
+        sceVshCommonGui_01B60A5C(gui, t, 0.0f);
+    }
+#endif
+    func_000022C8(3);
+}
+#endif
 
 #if FW_VERSION < 201
 /* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */

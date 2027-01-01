@@ -1905,6 +1905,32 @@ extern "C" s32 func_000205D4(s32 a0, S34 *a1) {
 struct Blk34 { s32 w[13]; };
 #endif
 
+#if FW_VERSION < 201
+/* the demuxer interface; the names of the three calls are guessed */
+struct Demux206DC {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16();
+#if FW_VERSION >= 103
+    virtual void v17_103();
+#endif
+#if FW_VERSION >= 150
+    virtual void v18_150();
+#endif
+    virtual s32 SetVideo(s32);
+    virtual s32 SetAudio(s32);
+    virtual s32 SetSubtitle(s32);
+};
+struct Obj206DC {
+    u8 pad0[0x764 + LAYOUT_103_P60 + LAYOUT_150_P12];
+    Demux206DC *demux;
+    u8 pad768[0x90C - 0x768 + LAYOUT_103_P120 - LAYOUT_103_P60];
+    s32 stream[3];
+};
+#endif
+
 #if FW_VERSION == 100
 extern "C" s32 func_00020634(u8 *a, struct Blk34 *b) {
     s32 r = 1;
@@ -1921,16 +1947,13 @@ extern "C" s32 func_00020634(u8 *a, struct Blk34 *b) {
     return r;
 }
 
-extern "C" s32 func_000206DC(char *a0, s32 *a1) {
-    s32 *s = a1;
-    register s32 t0 __asm__("$5") = s[0]; /* stand-in */
-    *(s32 *)(a0 + (0x90C + LAYOUT_103_P120 + LAYOUT_150_P12)) = t0;
-    *(s32 *)(a0 + (0x910 + LAYOUT_103_P120 + LAYOUT_150_P12)) = s[1];
-    *(s32 *)(a0 + (0x914 + LAYOUT_103_P120 + LAYOUT_150_P12)) = s[2];
-    register char *vt __asm__("$7") = **(char ***)(a0 + (0x764 + LAYOUT_103_P60 + LAYOUT_150_P12)); /* stand-in */
-    (*(void (**)(char *))(vt + (0x44 + LAYOUT_103_P4 + LAYOUT_150_P4)))(*(char **)(a0 + (0x764 + LAYOUT_103_P60 + LAYOUT_150_P12)));
-    (*(void (**)(char *, s32))(**(char ***)(a0 + (0x764 + LAYOUT_103_P60 + LAYOUT_150_P12)) + (0x48 + LAYOUT_103_P4 + LAYOUT_150_P4)))(*(char **)(a0 + (0x764 + LAYOUT_103_P60 + LAYOUT_150_P12)), *(s32 *)(a0 + (0x910 + LAYOUT_103_P120 + LAYOUT_150_P12)));
-    (*(void (**)(char *, s32))(**(char ***)(a0 + (0x764 + LAYOUT_103_P60 + LAYOUT_150_P12)) + (0x4C + LAYOUT_103_P4 + LAYOUT_150_P4)))(*(char **)(a0 + (0x764 + LAYOUT_103_P60 + LAYOUT_150_P12)), *(s32 *)(a0 + (0x914 + LAYOUT_103_P120 + LAYOUT_150_P12)));
+extern "C" s32 func_000206DC(Obj206DC *obj, s32 *stream) {
+    obj->stream[0] = stream[0];
+    obj->stream[1] = stream[1];
+    obj->stream[2] = stream[2];
+    obj->demux->SetVideo(obj->stream[0]);
+    obj->demux->SetAudio(obj->stream[1]);
+    obj->demux->SetSubtitle(obj->stream[2]);
     return 0;
 }
 
@@ -3361,7 +3384,15 @@ extern "C" s32 func_00020634(s32 a_i, struct Blk34 *b) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_000206DC);
+extern "C" s32 func_000206DC(Obj206DC *obj, s32 *stream) {
+    obj->stream[0] = stream[0];
+    obj->stream[1] = stream[1];
+    obj->stream[2] = stream[2];
+    obj->demux->SetVideo(obj->stream[0]);
+    obj->demux->SetAudio(obj->stream[1]);
+    obj->demux->SetSubtitle(obj->stream[2]);
+    return 0;
+}
 
 void func_00020758(s32 arg0, s32 arg1) {
     func_000365E0((Class_00044F70 *)(arg0 + (0x200 + LAYOUT_103_P24 + LAYOUT_150_P8)), arg1);
