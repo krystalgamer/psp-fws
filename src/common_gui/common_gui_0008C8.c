@@ -446,8 +446,8 @@ INCLUDE_ASM("nonmatchings/common_gui_0008C8", sceVshCommonGui_FE305D6D);
 #endif
 
 #if FW_VERSION < 350
-void vsh::MessageDialog::HideDelete() {
-    box->paf::MessageBox::HideDelete();
+int vsh::MessageDialog::HideDelete() {
+    return box->paf::MessageBox::HideDelete();
 }
 #endif
 
