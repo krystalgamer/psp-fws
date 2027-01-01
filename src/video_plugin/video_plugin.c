@@ -3634,7 +3634,26 @@ extern "C" void func_0000363C(paf::View *v) {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 271)
+#if FW_VERSION == 103
+extern s32 D_0004887C;
+extern "C" bool func_000094A0(void);
+extern "C" s32 func_0000364C(s32);
+extern "C" void func_0000363C(paf::View *v) {
+    D_0004889F = 0;
+    if (D_00048882 != 0) return;
+    if (((VideoStateObj *) v)->unkEC == 0 || func_000094A0() == 0) {
+        func_00002C04(0x80108701, 0);
+        return;
+    }
+    D_0004887C = 1;
+    paf::View::Argument a = v->GetArg(D_000025EC);
+    s32 r = a;
+    ((Str_00001834 *)a.str)->~Str_00001834();
+    func_0000364C(r);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin", func_0000363C);
 #endif
 
