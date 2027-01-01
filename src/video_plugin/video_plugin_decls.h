@@ -1766,6 +1766,27 @@ public:
     virtual ~Class_00045238();
 };
 #if FW_VERSION < 201
+#if FW_VERSION >= 150
+class Class_00045218 : public Class_00044140 {
+public:
+    u8 lockC[8];                /* the lock of Class_00044140 */
+    s32 unk14;
+    Class_00044158 m3C;
+    Class_00044158 m44;
+    Class_00045238 m4C;
+    void *m54;
+    s32 m58;
+    Cx_00043A98 m5C;
+    u8 pad44[0x4C - 0x38 - sizeof(Cx_00043A98)];
+    s32 m70;
+    u8 m74;
+    u8 pad51[0x1F];
+    s32 m88;
+    s32 m8C;
+    Class_00045218();
+    virtual ~Class_00045218();
+};
+#else
 class Class_00045218 : public Class_00043FD0 {
 public:
     s32 unk38;
@@ -1788,6 +1809,7 @@ public:
     Class_00045218();
     virtual ~Class_00045218();
 };
+#endif
 #endif
 #endif
 
