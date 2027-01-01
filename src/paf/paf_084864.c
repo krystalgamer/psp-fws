@@ -401,8 +401,7 @@ extern "C" s32 func_000DD220(void *, s32 year, s32 month) {
 
 INCLUDE_RODATA("nonmatchings/paf_084864", D_00199F84);
 
-/* paf::PhClock::SetFormat(int, int) */
-INCLUDE_ASM("nonmatchings/paf_084864", func_00085BB8);
+INCLUDE_ASM("nonmatchings/paf_084864", _ZN3paf7PhClock9SetFormatEii);
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
 s32 func_00084510(struct PafCameraObj *arg0, s32 *arg1, s32 *arg2) {

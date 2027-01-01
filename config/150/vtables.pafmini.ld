@@ -1283,5 +1283,4 @@ _Z17xmitem_init_7A5D0Pvi = _ZN9Obj_7A5D05Draw1Ei;
 scePaf_16033F84 = _ZN3paf7PhClock6CreateEPKNS0_10datetime_tEjRK7PafWStrS6_iif;
 _ZN3paf11PhLabelSpinC1EPNS_8PhWidgetEPNS_8PhAppearE = func_00075180;
 _ZN3paf11PhLabelSpin8SetCountEib = func_00075E44;
-_ZN3paf7PhClock9SetFormatEii = func_00071954;
 func_00055A94 = _ZN9Wdg_55A946MethodEPK4vec4;

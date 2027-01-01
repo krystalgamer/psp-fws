@@ -1415,4 +1415,3 @@ func_0003F0E8 = _ZN9Img_3F0E86MethodEP13BufInfo_3F0E8iPN3paf11ImageExtentEiPv;
 scePaf_16033F84 = _ZN3paf7PhClock6CreateEPKNS0_10datetime_tEjRK7PafWStrS6_iif;
 _ZN3paf11PhLabelSpinC1EPNS_8PhWidgetEPNS_8PhAppearE = func_0008923C;
 _ZN3paf11PhLabelSpin8SetCountEib = func_00089F00;
-_ZN3paf7PhClock9SetFormatEii = func_00085BB8;

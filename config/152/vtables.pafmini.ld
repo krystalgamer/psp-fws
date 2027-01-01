@@ -1286,7 +1286,6 @@ _Z17xmitem_init_7A5D0Pvi = _ZN9Obj_7A5D05Draw1Ei;
 scePaf_16033F84 = _ZN3paf7PhClock6CreateEPKNS0_10datetime_tEjRK7PafWStrS6_iif;
 _ZN3paf11PhLabelSpinC1EPNS_8PhWidgetEPNS_8PhAppearE = func_00075180;
 _ZN3paf11PhLabelSpin8SetCountEib = func_00075E44;
-_ZN3paf7PhClock9SetFormatEii = func_00071954;
 _ZTV14Class_000FEFB0 = D_000FEFB0 - 0x8;
 func_0002C6F8 = _ZN14Class_000FEFB0C2ERK11PSJSContextiht;
 func_0002C774 = _ZN14Class_000FEFB0C1ERK11PSJSContextiht;
