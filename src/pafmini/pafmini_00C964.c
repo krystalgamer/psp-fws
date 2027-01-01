@@ -1,5 +1,6 @@
 /* lang: c++ */
-/* compiler[100,150,151,152]: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
+/* compiler[151,152]: 1.8.3 */
 /* cflags: -O2 -ffunction-sections */
 /* cflags[100,150,151,152]: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -191,7 +192,7 @@ extern "C" void *func_0000CAB4(RbTree_CAB4 *tree, const void *kv_, bool *inserte
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 void RbTree_00CC38::Fn_0000CC38(RbNode_00CC38 *z) {
     RbNode_00CC38 *y;
     RbNode_00CC38 *p;

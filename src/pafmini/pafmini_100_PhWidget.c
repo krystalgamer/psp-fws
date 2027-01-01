@@ -3,8 +3,8 @@
 /* cst[100,150,151,152]: unmerged */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
-/* compiler[151]: 1.7.1 */
-/* compiler[152]: 1.7.1 */
+/* compiler[151]: 1.8.3 */
+/* compiler[152]: 1.8.3 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #define PAF_PHEVENT_INLINE_DTOR 1
@@ -1711,7 +1711,7 @@ s32 func_00055A8C(Class_000D8898 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern const u32 pafmini_phwidget_rodata_pad[2] __attribute__((section(".rodata.cst8"))) = {0, 0};
 #endif
 
@@ -1725,7 +1725,7 @@ struct Wdg_55A94 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void Wdg_55A94::Method(const vec4 *v) {
     this->unk210 = clamp4(*v, 0.0f, 1.0f);
 }

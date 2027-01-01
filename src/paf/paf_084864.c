@@ -51,8 +51,8 @@ paf::PhClock::PhClock(paf::PhWidget *parent) : paf::PhWidget(parent, 0) {
     unk364_150 = 0;
     new (f364) PhClockWStr_150(a);
     new (f370) PhClockWStr_150(a);
-    new (sr) PhClockSR_150();
-    unk3C8 = 0;
+    new (&sr) PhClockSR_150();
+    focus = 0;
     flags |= 0x590;
     for (s32 i = 0; i < 7; i++) {
         order[i] = i;
@@ -60,14 +60,14 @@ paf::PhClock::PhClock(paf::PhWidget *parent) : paf::PhWidget(parent, 0) {
 }
 
 paf::PhClock::~PhClock() {
-    void **p = this->digits;
+    PhSText **p = this->digits;
     for (s32 i = 9; i >= 0; i--) {
         func_000CE0A8(*p);
         p++;
     }
     func_000CE0A8(this->slashTex);
     func_000CE0A8(this->colonTex);
-    *(void **) this->sr = (void *) &D_0016EE58;
+    this->sr.vt = (void *) &D_0016EE58;
     if (this->f364 != 0) {
         u8 *e = this->f370 + 0xC;
         u8 *b = this->f364;
@@ -80,19 +80,142 @@ paf::PhClock::~PhClock() {
     }
 }
 
-INCLUDE_RODATA("nonmatchings/paf_084864", D_00199FA8);
+struct Info_DDEDC { s32 Method(s32 dir); };
+extern "C" void func_000DE398(s32 a, s32 b, Info_DDEDC *c);
+extern "C" void func_000DE3B8(s32 a, s32 b, Info_DDEDC *c);
+extern "C" void func_000DE438(s32, s32, s32, paf::PhHandler *h);
+typedef void (*ClockCb_150)(paf::PhWidget *, paf::PhEvent *, void *);
 
-INCLUDE_RODATA("nonmatchings/paf_084864", D_00199FAC);
+struct ClockStr_150 {
+    u16 *ptr;
+    u32 len;
+    u8 pad8[0x18];
+    ClockStr_150(const char *s) : ptr((u16 *)&D_001ABCF4), len(0) { ((s32 (*)(void *, const char *))func_0000C480)(this, s); }
+    ~ClockStr_150() { ((void (*)(void *))func_0000C450)(this); }
+};
+struct ClockSRender_150 : public paf::PhSRender {
+    ClockSRender_150(s32 mode = 0x1110140) {
+        vt = &D_0016EE58;
+        f4 = 1;
+        f8 = 1;
+        fC = mode;
+        f10 = 0;
+    }
+};
+/* the appearance of a label that shows a shared PhSText */
+struct ClockSepAppear_150 {
+    void *vt;
+    void *f4;
+    ClockSRender_150 sr;
+    paf::PhSText *stext;
+    bool owned;
+    ClockSepAppear_150(paf::PhSText *st) : f4(0) {
+        vt = &D_0019BC18;
+        paf::PhSText *t = st;
+        if (st == 0) {
+            t = new paf::PhSText(&sr, 0);
+        }
+        stext = t;
+        owned = (st == 0);
+    }
+};
 
-INCLUDE_RODATA("nonmatchings/paf_084864", D_0011BE58);
+int paf::PhClock::Create(const datetime_t *time, u32 flags, const PafWStr &am, const PafWStr &pm, int dateFormat, int timeFormat,
+                         float interval) {
+    if (this->unk330 != 0) {
+        return 0;
+    }
+    if (flags & 1) {
+        this->focus = new PhButton(this, 0);
+        this->focus->SetCallBack(0x80001, (ClockCb_150)func_000DE2B0, this);
+        this->focus->SetCallBack(0x80003, (ClockCb_150)func_000DE490, this);
+        this->focus->SetCallBack(0x20005, (ClockCb_150)func_000DE2D0, this);
+        this->focus->SetCallBack(0x20006, (ClockCb_150)func_000DE2FC, this);
+        this->focus->vfunc84(2, 0x10, vec4(0.0f, 6.0f, 0.0f, 1.0f));
+    }
 
-INCLUDE_RODATA("nonmatchings/paf_084864", D_00199FB4);
+    this->slashTex = new PhSText(&this->sr, 0);
+    this->slashTex->SetStyle(0x1B, 7.605f);
+    this->slashTex->SetStyle(0xE, 0x30);
+    this->slashTex->SetStyle(0xF, 0x70);
+    {
+        ClockStr_150 s("/");
+        this->slashTex->SetText(&s);
+    }
+    this->colonTex = new PhSText(&this->sr, 0);
+    this->colonTex->SetStyle(0x1B, 7.605f);
+    this->colonTex->SetStyle(0xE, 0x30);
+    this->colonTex->SetStyle(0xF, 0x70);
+    {
+        ClockStr_150 s(":");
+        this->colonTex->SetText(&s);
+    }
 
-INCLUDE_RODATA("nonmatchings/paf_084864", D_0011BE60);
+    this->seps[0] = new PhLabelText(this, (PhAppear *)new ClockSepAppear_150(this->slashTex));
+    this->seps[1] = new PhLabelText(this, (PhAppear *)new ClockSepAppear_150(this->slashTex));
+    this->seps[2] = new PhLabelText(this, (PhAppear *)new ClockSepAppear_150(this->colonTex));
+    this->seps[3] = new PhLabelText(this, (PhAppear *)new ClockSepAppear_150(this->colonTex));
+    for (s32 i = 0; i < 4; i++) {
+        this->seps[i]->SetPos(vec4(0.0f, 100.0f, 0.0f, 1.0f));
+        this->seps[i]->SetColor(this->color);
+        this->seps[i]->SetVisible(1, this->metaAlpha);
+        this->seps[i]->flags = 0;
+    }
 
-INCLUDE_RODATA("nonmatchings/paf_084864", D_0011BE64);
+    for (s32 i = 0; i < 10; i++) {
+        this->digits[i] = new PhSText(&this->sr, 0);
+    }
+    for (s32 i = 0; i < 6; i++) {
+        this->spins[i] = new PhNumSpin(this, 0);
+    }
+    this->ampm = new PhLabelSpin(this, 0);
 
-INCLUDE_ASM("nonmatchings/paf_084864", scePaf_16033F84);
+    this->spins[0]->Create(2000, 2099, true, 4, this->digits, 0);
+    this->spins[1]->Create(1, 12, true, 2, this->digits, 0);
+    this->spins[2]->Create(1, 31, true, 2, this->digits, 0);
+    this->spins[3]->Create(0, 23, true, 2, this->digits, 0);
+    this->spins[4]->Create(0, 59, true, 2, this->digits, 0);
+    this->spins[5]->Create(0, 59, true, 2, this->digits, 0);
+    this->ampm->SetCount(2, true);
+    SetAmPmStr(am, pm);
+
+    for (s32 i = 0; i < 6; i++) {
+        this->spins[i]->SetCallBack(0x20001, (ClockCb_150)func_000DE328, this);
+        this->spins[i]->SetCallBack(0x20005, (ClockCb_150)func_000DE398, this);
+        this->spins[i]->SetCallBack(0x20006, (ClockCb_150)func_000DE3B8, this);
+        this->spins[i]->SetCallBack(0x80002, (ClockCb_150)func_000DE3F8, this);
+        if (!(flags & 2) || this->focus != 0) {
+            this->spins[i]->SetCallBack(0x80003, (ClockCb_150)func_000DE3D8, this);
+        }
+        this->spins[i]->SetCallBack(0x80004, (ClockCb_150)func_000DE418, this);
+        this->spins[i]->SetCallBack(0x80007, (ClockCb_150)func_000DE490, this);
+        this->spins[i]->SetCallBack(0x80008, (ClockCb_150)func_000DE4BC, this);
+        this->spins[i]->SetCallBack(0x80009, (ClockCb_150)func_000DE4E8, this);
+        this->spins[i]->vfunc70(0x33, 11.0f);
+        this->spins[i]->vfunc80(10, 0x1B, 7.605f);
+    }
+
+    this->ampm->SetCallBack(0x20001, (ClockCb_150)func_000DE328, this);
+    this->ampm->SetCallBack(0x20005, (ClockCb_150)func_000DE398, this);
+    this->ampm->SetCallBack(0x20006, (ClockCb_150)func_000DE3B8, this);
+    this->ampm->SetCallBack(0x80002, (ClockCb_150)func_000DE3F8, this);
+    if (!(flags & 2) || this->focus != 0) {
+        this->ampm->SetCallBack(0x80003, (ClockCb_150)func_000DE3D8, this);
+    }
+    this->ampm->SetCallBack(0x80007, (ClockCb_150)func_000DE490, this);
+    this->ampm->SetCallBack(0x80008, (ClockCb_150)func_000DE4BC, this);
+    this->ampm->SetCallBack(0x80009, (ClockCb_150)func_000DE4E8, this);
+    this->ampm->vfunc80(10, 0x1B, 7.605f);
+    this->ampm->SetSize(vec4(18.0f, 0.0f, 0.0f, 1.0f));
+
+    SetInterval(0xFFFFFF, interval, (void (*)(PhWidget *, PhTimer *, s32, void *))func_000DE438, this);
+    this->unk330 = 1;
+    SetFormat(dateFormat, timeFormat);
+    this->unk35C = 0;
+    SetTime(*time);
+    SyncSpins();
+    return 0;
+}
 
 struct WDCD28_150 { void **vt; };
 struct ObjDCD28_150 {
@@ -124,33 +247,16 @@ extern "C" s32 func_000DCD28(ObjDCD28_150 *a0, void *a1, s32 a2) {
     return 1;
 }
 
-typedef s32 (*PhXmVf_150)(void *, s32, s32);
-struct PhClockMid_150 {
-    u8 pad0[0x330];
-    s32 unk330;
-    u8 pad334[0x28];
-    s32 unk35C;
-    s32 dirty360;
-    s32 unk364;
-    u8 str368[0xC];
-    u8 str374[0xC];
-    u8 pad380[0x3F8 - 0x380];
-    void *ampm3F8;
-    s32 SetAmPmStr(s32 a, s32 b);
-};
-s32 PhClockMid_150::SetAmPmStr(s32 a, s32 b) {
+s32 paf::PhClock::SetAmPmStr(const PafWStr &am, const PafWStr &pm) {
     s32 r = -1;
-    void *o;
 
     if (__builtin_expect(this->unk330 != 0, 1)) {
-        ((void (*)(u8 *, s32)) func_000CC8B0)(this->str368, b);
-        ((void (*)(u8 *, s32)) func_000CC8B0)(this->str374, a);
-        o = this->ampm3F8;
-        (*(PhXmVf_150 **) o)[0xB0 / 4](o, (s32) this->str368, 9);
-        o = this->ampm3F8;
-        (*(PhXmVf_150 **) o)[0xB0 / 4](o, (s32) this->str374, 0x10009);
+        ((void (*)(u8 *, const PafWStr &))func_000CC8B0)(this->f364, pm);
+        ((void (*)(u8 *, const PafWStr &))func_000CC8B0)(this->f370, am);
+        this->ampm->vfuncB0(this->f364, 9);
+        this->ampm->vfuncB0(this->f370, 0x10009);
         r = 1;
-        this->dirty360 = 1;
+        this->unk360 = 1;
     }
     return r;
 }
@@ -178,123 +284,100 @@ int paf::PhClock::GetTime(paf::PhClock::datetime_t &out) {
     return 0;
 }
 
-struct Spin_8593C {
-    u8 pad0[0x344];
-    s32 f344;
-};
-struct Clock_8593C {
-    u8 pad0[0x330];
-    s32 f330;
-    u8 pad334[0x28];
-    s32 f35C;
-    s32 dirty360;
-    u8 pad364[0x1C];
-    u16 year380;
-    u8 month382;
-    u8 day383;
-    u8 hour384;
-    u8 min385;
-    u8 sec386;
-    u8 pad387[0x71];
-    Spin_8593C *w3F8;
-    s32 SetField(u32 field, s32 val);
-    s32 GetField(u32 field, s32 *out);
-    s32 ClampDateTime();
-};
-s32 Clock_8593C::SetField(u32 field, s32 val) {
-    if (this->f330 == 0) {
+s32 paf::PhClock::SetField(u32 field, s32 val) {
+    if (this->unk330 == 0) {
         return -1;
     }
-    if (this->f35C != 0) {
+    if (this->unk35C != 0) {
         return -1;
     }
     switch (field) {
     case 0:
-        if (this->year380 == val) return 0;
-        this->year380 = (u16)val;
+        if (this->dt.year == val) return 0;
+        this->dt.year = (u16)val;
         break;
     case 1:
-        if (this->month382 == val) return 0;
-        this->month382 = (u8)val;
+        if (this->dt.month == val) return 0;
+        this->dt.month = (u8)val;
         break;
     case 2:
-        if (this->day383 == val) return 0;
-        this->day383 = (u8)val;
+        if (this->dt.day == val) return 0;
+        this->dt.day = (u8)val;
         break;
     case 3:
-        if (this->hour384 == val) return 0;
-        this->hour384 = (u8)val;
+        if (this->dt.hour == val) return 0;
+        this->dt.hour = (u8)val;
         break;
     case 4:
-        if (this->min385 == val) return 0;
-        this->min385 = (u8)val;
+        if (this->dt.min == val) return 0;
+        this->dt.min = (u8)val;
         break;
     case 5:
-        if (this->sec386 == val) return 0;
-        this->sec386 = (u8)val;
+        if (this->dt.sec == val) return 0;
+        this->dt.sec = (u8)val;
         break;
     default:
         return -1;
     }
     return this->ClampDateTime();
 }
-s32 Clock_8593C::GetField(u32 field, s32 *out) {
-    if (this->f330 == 0) {
+s32 paf::PhClock::GetField(u32 field, s32 *out) {
+    if (this->unk330 == 0) {
         return -1;
     }
     switch (field) {
-    case 0: *out = this->year380; break;
-    case 1: *out = this->month382; break;
-    case 2: *out = this->day383; break;
-    case 3: *out = this->hour384; break;
-    case 4: *out = this->min385; break;
-    case 5: *out = this->sec386; break;
-    case 6: *out = this->w3F8->f344; break;
+    case 0: *out = this->dt.year; break;
+    case 1: *out = this->dt.month; break;
+    case 2: *out = this->dt.day; break;
+    case 3: *out = this->dt.hour; break;
+    case 4: *out = this->dt.min; break;
+    case 5: *out = this->dt.sec; break;
+    case 6: *out = this->ampm->value; break;
     default: return -1;
     }
     return 0;
 }
 extern "C" s32 func_000DD220(void *, s32, s32);
-s32 Clock_8593C::ClampDateTime() {
+s32 paf::PhClock::ClampDateTime() {
     s32 ret = 1;
-    if (this->month382 > 12) {
-        this->month382 = 12;
+    if (this->dt.month > 12) {
+        this->dt.month = 12;
         ret = 2;
-    } else if (this->month382 == 0) {
-        this->month382 = 1;
-        ret = 2;
-    }
-    s32 maxDay = func_000DD220(this, this->year380, this->month382);
-    if (this->day383 > maxDay) {
-        this->day383 = (u8)maxDay;
+    } else if (this->dt.month == 0) {
+        this->dt.month = 1;
         ret = 2;
     }
-    if (this->hour384 > 23) {
-        this->hour384 = 23;
+    s32 maxDay = func_000DD220(this, this->dt.year, this->dt.month);
+    if (this->dt.day > maxDay) {
+        this->dt.day = (u8)maxDay;
         ret = 2;
     }
-    if (this->min385 > 59) {
-        this->min385 = 59;
+    if (this->dt.hour > 23) {
+        this->dt.hour = 23;
         ret = 2;
     }
-    if (this->sec386 > 59) {
-        this->sec386 = 59;
+    if (this->dt.min > 59) {
+        this->dt.min = 59;
         ret = 2;
     }
-    if ((u16)(this->year380 - 2000) >= 100U) {
-        if (this->year380 < 2000) {
-            this->year380 = 2000;
-        } else if (this->year380 >= 2100) {
-            this->year380 = 2099;
+    if (this->dt.sec > 59) {
+        this->dt.sec = 59;
+        ret = 2;
+    }
+    if ((u16)(this->dt.year - 2000) >= 100U) {
+        if (this->dt.year < 2000) {
+            this->dt.year = 2000;
+        } else if (this->dt.year >= 2100) {
+            this->dt.year = 2099;
         }
-        this->month382 = 1;
-        this->day383 = 1;
-        this->hour384 = 0;
-        this->min385 = 0;
-        this->sec386 = 0;
+        this->dt.month = 1;
+        this->dt.day = 1;
+        this->dt.hour = 0;
+        this->dt.min = 0;
+        this->dt.sec = 0;
         ret = 2;
     }
-    this->dirty360 = 1;
+    this->unk360 = 1;
     return ret;
 }
 
@@ -318,8 +401,7 @@ extern "C" s32 func_000DD220(void *, s32 year, s32 month) {
 
 INCLUDE_RODATA("nonmatchings/paf_084864", D_00199F84);
 
-/* paf::PhClock::SetFormat(int, int) */
-INCLUDE_ASM("nonmatchings/paf_084864", func_00085BB8);
+INCLUDE_ASM("nonmatchings/paf_084864", _ZN3paf7PhClock9SetFormatEii);
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
 s32 func_00084510(struct PafCameraObj *arg0, s32 *arg1, s32 *arg2) {
@@ -348,58 +430,34 @@ void func_000DD9C8(struct Unk_func_000DD9C8_0 *arg0) {
     }
 }
 
-struct Obj_841B0_150 : public paf::PhWidget {
-    s32 f330;
-    s32 focusIdx334;
-    u8 pad338[0x20];
-    s32 mode358;
-    s32 f35C;
-    s32 dirty360;
-    s32 f364;
-    u8 pad368[0x18];
-    u16 year380;
-    u8 month382;
-    u8 day383;
-    u8 hour384;
-    u8 min385;
-    u8 sec386;
-    u8 pad387[0x49];
-    paf::PhWidget *a3D0[4];
-    paf::PhSpin *a3E0[6];
-    paf::PhSpin *w3F8;
-    int ReleaseFocus_150(bool flag);
-    void SetColor_150(const vec4 &c);
-    s32 HandleFocusSwitch(paf::PhEvent *ev);
-    s32 SyncSpins();
-};
-int Obj_841B0_150::ReleaseFocus_150(bool flag) {
-    if (this->f35C != 0) {
+int paf::PhClock::ReleaseFocus_150(bool flag) {
+    if (this->unk35C != 0) {
         func_000DDFC8((s32)this, -1);
     }
     return paf::PhWidget::ReleaseFocus(flag);
 }
-void Obj_841B0_150::SetColor_150(const vec4 &c) {
+void paf::PhClock::SetColor_150(const vec4 &c) {
     this->color = clamp4(c, 0.0f, 1.0f);
-    if (this->f330 != 0) {
+    if (this->unk330 != 0) {
         for (s32 i = 0; i < 4; i++) {
-            ((paf::PhWidget *) this->a3D0[i])->vfunc50(c);
+            ((paf::PhWidget *) this->seps[i])->vfunc50(c);
         }
         for (s32 i = 0; i < 6; i++) {
-            ((paf::PhWidget *) this->a3E0[i])->vfunc50(c);
+            ((paf::PhWidget *) this->spins[i])->vfunc50(c);
         }
-        ((paf::PhWidget *) this->w3F8)->vfunc50(c);
+        ((paf::PhWidget *) this->ampm)->vfunc50(c);
     }
 }
-s32 Obj_841B0_150::HandleFocusSwitch(paf::PhEvent *ev) {
+s32 paf::PhClock::HandleFocusSwitch(paf::PhEvent *ev) {
     u8 key = ((u8 *)ev)[8];
     if (key == 3) {
-        if (this->focusIdx334 != 0) return 0;
+        if (this->unk334 != 0) return 0;
         goto check_right;
     }
     if (key == 4) {
     check_right:
-        if (this->focusIdx334 != 5 && this->mode358 == 1) return 0;
-        if (this->focusIdx334 != 6 && this->mode358 == 2) return 0;
+        if (this->unk334 != 5 && this->unk358 == 1) return 0;
+        if (this->unk334 != 6 && this->unk358 == 2) return 0;
     }
     return paf::PhWidget::HandleFocusSwitchEvent(ev);
 }
@@ -409,45 +467,35 @@ void func_000DDAF0(s32 arg0) {
     ((paf::PhWidget *) (arg0))->paf::PhWidget::UpdateState();
 }
 
-s32 Obj_841B0_150::SyncSpins() {
-    if (this->dirty360 == 0) return 0;
-    if (this->f330 == 0) return -1;
-    if (this->f35C != 0) return -1;
-    this->a3E0[0]->SetSelected(this->year380);
-    this->a3E0[1]->SetSelected(this->month382);
-    this->a3E0[2]->SetSelected(this->day383);
-    u8 h0 = this->hour384;
+s32 paf::PhClock::SyncSpins() {
+    if (this->unk360 == 0) return 0;
+    if (this->unk330 == 0) return -1;
+    if (this->unk35C != 0) return -1;
+    this->spins[0]->SetSelected(this->dt.year);
+    this->spins[1]->SetSelected(this->dt.month);
+    this->spins[2]->SetSelected(this->dt.day);
+    u8 h0 = this->dt.hour;
     s32 hour = h0;
-    if (this->mode358 == 2) {
+    if (this->unk358 == 2) {
         hour = hour % 12;
         if (hour == 0) hour = 12;
         if ((u32)h0 / 12 != 0) {
-            this->w3F8->SetSelected(0);
+            this->ampm->SetSelected(0);
         } else {
-            this->w3F8->SetSelected(1);
+            this->ampm->SetSelected(1);
         }
     }
-    this->a3E0[3]->SetSelected(hour);
-    this->a3E0[4]->SetSelected(this->min385);
-    this->a3E0[5]->SetSelected(this->sec386);
-    this->dirty360 = 0;
+    this->spins[3]->SetSelected(hour);
+    this->spins[4]->SetSelected(this->dt.min);
+    this->spins[5]->SetSelected(this->dt.sec);
+    this->unk360 = 0;
     return 1;
 }
 
-struct PhClock_SetStyle : paf::PhWidget {
-    u8 pad330[0x354 - 0x330];
-    s32 f354;
-    s32 f358;
-    u8 pad35C[8];
-    s32 f364;
-    s32 SetStyleInt(int style, int val);
-    void SetFormat(int, int);
-};
-
-s32 PhClock_SetStyle::SetStyleInt(int style, int val) {
+s32 paf::PhClock::SetStyleInt(int style, int val) {
     if (style == 0xE) {
-        this->f364 = val;
-        SetFormat(this->f354, this->f358);
+        this->unk364_150 = val;
+        SetFormat(this->dateFormat, this->unk358);
         return 0;
     }
     return paf::PhWidget::SetStyle(style, val);
@@ -711,10 +759,6 @@ void func_000DE328(struct PafMenuListVt **arg0, s32 arg1, struct PafMenuListVt *
 }
 
 extern "C" s32 func_000DD220(void *, s32, s32);
-struct Info_DDEDC { s32 Method(s32 dir); };
-extern "C" void func_000DE398(s32 a, s32 b, Info_DDEDC *c);
-extern "C" void func_000DE3B8(s32 a, s32 b, Info_DDEDC *c);
-extern "C" void func_000DE438(s32, s32, s32, paf::PhHandler *h);
 template<typename T>
 struct Vec_850D8 {
     T *data;

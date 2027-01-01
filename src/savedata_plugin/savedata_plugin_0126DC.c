@@ -499,7 +499,7 @@ void func_00010BE0(void **arg0) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
+#if FW_VERSION < 201
 void VList::Clear() {
     VListNode *n = head->next;
     while (n != head) {
@@ -513,8 +513,3 @@ void VList::Clear() {
 }
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_00010C38);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_0126DC", func_000112B4);
-#endif

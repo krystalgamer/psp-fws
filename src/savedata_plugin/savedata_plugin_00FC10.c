@@ -140,15 +140,12 @@ void func_0000D7B0(SpDlg103 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
 #endif
 
 #if FW_VERSION < 201
-s32 func_0000D850(SpDlg103 *arg0) {
-    vsh::MessageDialog *var_v0;
-
-    var_v0 = arg0->unk0C;
-    if (unlikely(var_v0 != NULL)) {
-        var_v0 = (vsh::MessageDialog *) var_v0->HideDelete();
+void func_0000D850(SpDlg103 *arg0) {
+    vsh::MessageDialog *dialog = arg0->unk0C;
+    if (unlikely(dialog != NULL)) {
+        dialog->HideDelete();
         arg0->unk0C = NULL;
     }
-    return (s32) var_v0;
 }
 
 void func_00010260(void *arg0) {
@@ -1459,7 +1456,27 @@ struct Param10C74 {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000EB50);
+extern "C" void func_0000EB50(s32, Ctx_E4B8 *ctx, s32 size) {
+    Class_000227B8Ex *mgr = ctx->f20;
+    s32 idx = ctx->f38->getIdx();
+    SuListItem *e = (SuListItem *) func_00012CB4(mgr, idx);
+    if (e == 0) return;
+    SdSaveEntry *d = e->entry;
+    if (d == 0) return;
+    if (d->state != 1) return;
+    if (ctx->b50 != 0 && d->unkA30 != 0 && ctx->b50 < d->unkA30) return;
+    s32 v = ctx->f1C->v24();
+    const paf::DateTime *info = (const paf::DateTime *) d->date14;
+    WStr_E4B8 str;
+    s32 lbl = scePaf_BB3CBD19(v, D_000210C4, -1);
+    func_00010268(info, lbl, (VWStr *) &str);
+    if (size != 0) {
+        u16 buf[0x100];
+        vsh::FormatFileSizeString((wchar_t *) buf, 0x100, size);
+        str += (D_000210E4 + WStr_E4B8(buf));
+    }
+    ctx->f38->setText(str, (e->id << 16) | 5);
+}
 #endif
 
 #if FW_VERSION == 103
@@ -1786,9 +1803,39 @@ s32 func_0000F4BC(SdSaveEntry *obj) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000FA3C);
+/* read the modification date of the entry's directory */
+extern "C" void *func_0000FA3C(SdSaveEntry *entry) {
+    func_00014358(entry->name, entry->date14);
+    return entry->date14;
+}
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000F4BC);
+extern "C" void *func_0000FA3C(SdSaveEntry *entry);
+extern "C" s32 func_0000F4BC(SdSaveEntry *obj) {
+    s32 ret;
+    if (obj->name[0] == '_') {
+        obj->state = 2;
+        return 0x80102006;
+    }
+    func_0000FA3C(obj);
+    ret = 0;
+    if (obj->sfoHandle == 0) {
+        ret = func_00015148(obj->name, 0);
+        if (ret < 0) {
+            obj->state = 2;
+            return ret;
+        }
+        if (ret == 0) {
+            return 0x80102000;
+        }
+        obj->sfoHandle = ret;
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    func_0000F54C(obj);
+    obj->state = 1;
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201

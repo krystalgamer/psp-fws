@@ -26,25 +26,6 @@ INCLUDE_RODATA("nonmatchings/paf_100_PhClock", D_0011BE64);
 #endif
 
 #if FW_VERSION == 100
-struct PhClockLayout_SDF {
-    u8 pad0[0x330];
-    s32 unk330;
-    s32 unk334;
-    s32 order0;
-    s32 order1;
-    s32 order2;
-    u8 pad344[0x354 - 0x344];
-    s32 dateFormat;
-    s32 unk358;
-    s32 unk35C;
-    s32 unk360;
-    u8 pad364[0x3CC - 0x364];
-    paf::PhWidget *sep0;
-    paf::PhWidget *sep1;
-    u8 pad3D4[0x3DC - 0x3D4];
-    paf::PhWidget *widgets[3];
-};
-
 static inline void setPosNow_SDF(paf::PhWidget *w, const vec4 &p) {
     w->SetPos_ontimer(p, 0);
     w->KillTimerCB(0x1000001);
@@ -88,19 +69,19 @@ int paf::PhClock::SetDateFormat(int fmt) {
     pos.y = 11.0f;
     pos.z = 0.0f;
     pos.w = 1.0f;
-    setPosNow_SDF(this->widgets[this->order[0]], pos);
+    setPosNow_SDF(this->spins[this->order[0]], pos);
 
     pos.x += (widths.v[this->order[0]] + 0.5f) * 11.0f * 0.5f;
-    setPosNow_SDF(this->sep0, pos);
+    setPosNow_SDF(this->seps[0], pos);
 
     pos.x += (widths.v[this->order[1]] + 0.5f) * 11.0f * 0.5f;
-    setPosNow_SDF(this->widgets[this->order[1]], pos);
+    setPosNow_SDF(this->spins[this->order[1]], pos);
 
     pos.x += (widths.v[this->order[1]] + 0.5f) * 11.0f * 0.5f;
-    setPosNow_SDF(this->sep1, pos);
+    setPosNow_SDF(this->seps[1], pos);
 
     pos.x += (widths.v[this->order[2]] + 0.5f) * 11.0f * 0.5f;
-    setPosNow_SDF(this->widgets[this->order[2]], pos);
+    setPosNow_SDF(this->spins[this->order[2]], pos);
 
     this->unk360 = 1;
     return 0;

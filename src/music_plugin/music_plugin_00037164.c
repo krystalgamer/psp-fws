@@ -1608,7 +1608,54 @@ extern "C" s32 func_00038D78(s32 idx) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00037164", func_00038D78);
+// music_plugin_00037164.c:1561
+extern "C" s32 func_00038D78(s32 idx) {
+    if (func_00038D18(idx) != 0) {
+        return 0;
+    }
+    if ((*(G63070_38D78 *)&D_00063070).codecType != -1) {
+        D_0006306C->term();
+    }
+    s32 mode = 0;
+    s32 type = (*(G63070_38D78 *)&D_00063070).tracks[idx - 1].type;
+    if ((u32)type >= 6) {
+        return 0x5004;
+    }
+    switch (type) {
+        case 0:
+            D_0006306C = &D_00061BC4;
+            (*(G63070_38D78 *)&D_00063070).codecType = 0;
+            break;
+        case 1:
+            D_0006306C = &D_00061BE8;
+            (*(G63070_38D78 *)&D_00063070).codecType = 1;
+            break;
+        case 2:
+        case 3:
+        case 4:
+        case 5: {
+            s32 t = (*(G63070_38D78 *)&D_00063070).tracks[idx - 1].type;
+            if (t == 2) {
+                mode = 0;
+            } else if (t == 3) {
+                mode = 0;
+            } else if (t == 4) {
+                mode = 2;
+            } else {
+                mode = 3;
+            }
+            (*(G63070_38D78 *)&D_00063070).codecType = (*(G63070_38D78 *)&D_00063070).tracks[idx - 1].type;
+            D_0006306C = &D_00061C0C;
+            break;
+        }
+    }
+    s32 r = D_0006306C->init((void *)func_00048918, (*(G63070_38D78 *)&D_00063070).f2C, mode);
+    if (r != 0) {
+        (*(G63070_38D78 *)&D_00063070).codecType = -1;
+        D_0006306C = 0;
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1758,7 +1805,79 @@ extern "C" void func_00039074(s32 cmd, s32 track, s32 maxTrack, s32 mode, s32 pl
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00037164", func_00039074);
+// music_plugin_00037164.c:1696
+extern "C" void func_00039074(s32 cmd, s32 track, s32 maxTrack, s32 mode, s32 playMode, s32 *outTrack, s32 *outPlayMode, s32 *outAction) {
+    *outTrack = track;
+    *outPlayMode = playMode;
+    *outAction = 0;
+    if (D_00063070.unk3C == 1) {
+        D_00063070.unk40 = cmd;
+        *outPlayMode = playMode;
+        *outAction = 1;
+        return;
+    }
+    if ((mode == 4 || mode == 5) && (cmd == 3 || cmd == 4)) {
+        if (mode == 4) {
+            mode = 1;
+        } else {
+            mode = 3;
+        }
+    }
+    if (mode == 5 && (cmd == 1 || cmd == 2)) {
+        mode = 4;
+    }
+    if (mode == 1) {
+        if (D_00063070.unk50 == 1 && (cmd == 2 || cmd == 4)) {
+            mode = 3;
+        } else if (D_00063070.unk50 == 2 && (cmd == 1 || cmd == 3)) {
+            mode = 3;
+        }
+    }
+    if (cmd == 1 || cmd == 3) {
+        if (cmd == 1 && mode == 4) {
+            *outAction = 4;
+            *outTrack = track;
+            *outPlayMode = 1;
+        } else if (track < maxTrack) {
+            *outAction = 4;
+            *outTrack = track + 1;
+            *outPlayMode = playMode;
+        } else if (mode == 3 || mode == 4) {
+            *outAction = 0;
+            *outPlayMode = 1;
+        } else if (mode == 1) {
+            *outAction = 2;
+            *outPlayMode = 1;
+        } else {
+            *outAction = 1;
+            *outPlayMode = 1;
+        }
+    } else {
+        if (cmd == 2 && mode == 4) {
+            *outAction = 4;
+            *outTrack = track;
+            *outPlayMode = 1;
+        } else if (track >= 2) {
+            *outAction = 4;
+            *outTrack = track - 1;
+            *outPlayMode = playMode;
+        } else if (cmd == 2) {
+            *outAction = 4;
+            *outTrack = 1;
+            *outPlayMode = 1;
+        } else if (mode == 3 || mode == 4) {
+            *outAction = 4;
+            *outTrack = 1;
+            *outPlayMode = 1;
+        } else if (mode == 1) {
+            *outAction = 3;
+            *outPlayMode = 1;
+        } else {
+            *outAction = 5;
+            *outPlayMode = 1;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 152
