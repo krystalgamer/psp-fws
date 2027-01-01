@@ -1,5 +1,5 @@
 /* lang: c */
-/* compiler[150]: 1.7.1 */
+/* compiler[150-152]: 1.3.1 */ /* prebuilt library: paf.prx .comment has 11 objects from psp-gcc 1.4.0.internal (same cc1 as 1.3.1) */
 /* cflags[150]: -O2 */
 /* cflags[151]: -O2 */
 /* cflags[152]: -O2 */
@@ -70,7 +70,6 @@ void func_00141D4C(void);
 void func_000E6BCC(s16, s16, s16);
 void func_000E7A74(void);
 void func_00139328(void);
-s32 func_000ECDFC(s32, s16, u16);
 s32 func_000E6C4C(void);
 void func_000E61C4(s16);
 void func_000E71A4(void);
@@ -84,7 +83,6 @@ s16 func_000E71D0(s16);
 s32 func_000ED2A4(u8);
 s32 func_000E98DC(u8, u8);
 void func_000E6838(void);
-void func_000E3578(void);
 void func_000E23F4(void) {
     struct PafImeCtx *p = D_00163F1C;
     p->unk28 = func_000E2428(p->unk2C, p->unk04);
@@ -221,7 +219,38 @@ end:
 INCLUDE_ASM("nonmatchings/paf_13A4D4", func_000E2AB8);
 #endif
 
+#if FW_VERSION < 200
+void func_000E2B3C(void) {
+    s16 i;
+    s16 pos;
+
+    if (D_00162460.unk41F1 != 0) {
+        return;
+    }
+    if (D_00162460.unk18EA != 0) {
+        D_00162460.unk24DA = D_00162460.unk24DC = D_00162460.unk23C4[D_00162460.unk18C0];
+        D_00162460.unk18EA = 0;
+        func_000DD30C(0);
+        i = D_00162460.unk18C0;
+        if (i < 0xB) {
+            func_000CEAC4(&D_00162460.unk162E[i * 4], D_00162460.unk3D4E);
+        }
+        func_000DD30C(1);
+    }
+again:
+        D_00162460.unk24DE = pos = D_00162460.unk3F86;
+        D_00162460.unk3D52 = 0;
+        D_00162460.unk18FE = func_000DD4B0();
+        if (D_00162460.unk18FE & 2) {
+            func_000E5D5C();
+        }
+    if (pos < D_00162460.unk3F86) {
+        goto again;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13A4D4", func_000E2B3C);
+#endif
 
 #if FW_VERSION < 200
 void func_000E2C20(s16 a0) {
@@ -317,7 +346,7 @@ INCLUDE_ASM("nonmatchings/paf_13A4D4", func_000E1158);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-void func_000E2ED8_v150(s16 mode, u8 *s, s16 n) {
+void func_000E2ED8_v150(s16 mode, u8 *s, s16 n, s16 unused) {
     s16 i;
     s16 len;
     u8 ch;
@@ -555,10 +584,81 @@ void func_000E3578(void) {
 INCLUDE_ASM("nonmatchings/paf_13A4D4", func_000E3578);
 #endif
 
+#if FW_VERSION < 200
+s32 func_000E1EB4(); /* not prototyped in this file: the key is passed as an int */
+void func_000E35D4(s16 ch, s16 temporary) {
+    u8 in[4];
+    u8 out[4];
+    s16 len;
+    s16 saved41F4;
+    s16 kind;
+    s16 saved41EE;
+    u16 ct; s32 key;
+    len = 1;
+    if (temporary == 0) {
+        kind = D_00162460.unk41EE;
+    } else {
+        kind = 0;
+    }
+    saved41EE = D_00162460.unk41EE;
+    if (func_000E9828(ch)) {
+        in[0] = ch >> 8;
+        in[1] = (u8)ch;
+        len = func_000CF448(in, 1, out, 2, 0);
+        if (len == -1) return;
+        if ((u16)ch >= 0x8340 && (u16)ch <= 0x8396) {
+            kind = 2;
+        } else if ((u16)ch >= 0x8260 && (u16)ch <= 0x829A) {
+            kind = 4;
+        } else {
+            kind = 1;
+            if ((u16)ch == 0x814A || (u16)ch == 0x814B) {
+                if (D_00162460.unk18BE > 0 && D_00162460.unk3DBA[D_00162460.unk18BE - 1] == 2) {
+                    kind = 2;
+                }
+            }
+        }
+    } else {
+        ct = func_000ED0DC((u8)ch);
+        if (ct & 1) {
+            kind = 2;
+        } else if (ct & 2) {
+            kind = 4;
+        } else {
+            kind = 1;
+        }
+        kind |= 8;
+        out[0] = (u8)ch;
+    }
+    key = out[0];
+    D_00162460.unk18D0 = key;
+    key = (s16)key;
+    if (func_000E1EB4(key) == -2) {
+
+        func_000E1C24();
+        return;
+    }
+    if (temporary != 0 && kind != 0) {
+        D_00162460.unk41EE = kind;
+    }
+    func_000E3578();
+    saved41F4 = D_00162460.unk41F4;
+    func_000E2108();
+    if (saved41F4 == 0 && (s16)D_00162460.unk41F4 != 0) {
+        saved41F4 = D_00162460.unk41F4;
+    }
+    if (len == 2) {
+        D_00162460.unk18D0 = out[1];
+        func_000E2108();
+    }
+    D_00162460.unk41F4 = saved41F4;
+    D_00162460.unk41EE = saved41EE;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13A4D4", func_000E35D4);
+#endif
 
 #if FW_VERSION < 200
-void func_000E35D4(s16, s32);
 
 void func_000E3780(void) {
     D_00162460.unk1919 = 1;
@@ -584,7 +684,7 @@ void func_000E3808(void) {
     struct PafImeSub *sub = D_00162460.unk1ABC;
     u8 *buf = (u8 *) sub->unk2C;
     s16 len = sub->unk28;
-    s32 flag = (sub->unk04 == 1);
+    s16 flag = (sub->unk04 == 1);
     if (buf == 0 || len == 0) {
         return;
     }

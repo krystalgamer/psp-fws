@@ -1961,14 +1961,6 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0000C8E0", D_00046FD8);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0000C8E0", D_00046FE4);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_0000C8E0", D_00049944);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_0000C8E0", D_0004A74C);
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
 struct AppearD448 { u8 pad[0x5A0]; };
 #endif
@@ -1989,7 +1981,7 @@ static inline paf::PhAppear *makeAppearD448(void *self, paf::PhAppear *appear) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_00047050::Class_00047050(paf::PhWidget *parent, paf::PhAppear *appear)
     : paf::PhWidget(parent, makeAppearD448(this, appear)) {
     this->unk330 = 0.0f;
@@ -2006,15 +1998,13 @@ Class_00047050::Class_00047050(paf::PhWidget *parent, paf::PhAppear *appear)
     this->SetColor(c);
 #if FW_VERSION >= 103 && FW_VERSION < 201
     this->unk34C = 2;
-    this->unk344 = 0;
     this->unk348 = 0;
+    this->unk344 = 0;
 #endif
 }
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_0000D518);
-
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_0000E6E8);
 #endif
 
@@ -4668,25 +4658,25 @@ void func_000119F0(void) {
 s32 func_000119F8(s32 a0, s32 a1) { s32 r; switch (a1) { case 2: r = 0; break; case 3: r = 2; break; case -3: r = 3; break; default: r = 0; break; } return r; }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 VideoStateObj::GetPlayMode(s32 *outA, s32 *outB) {
     Tbl4_15CE8 tbl = D_000630EC;
     if (outA == 0 || outB == 0) return 1;
-    u8 *sub = (u8 *) this + 0x40;
-    switch (*(s32 *)(sub + 0x60)) {
+    MsvAvFilter *sub = (MsvAvFilter *)((u8 *) this + PAF_BASE_SIZE + 8);
+    switch (sub->st60) {
     case 0:
-        switch (func_0001FFBC((MsvAvFilter *) sub)) {
+        switch (func_0001FFBC(sub)) {
         case 0:
             *outA = 2;
             *outB = 1;
             break;
         case 2:
             *outA = 3;
-            *outB = tbl.w[func_0001FFD8((MsvAvFilter *) sub)];
+            *outB = tbl.w[func_0001FFD8(sub)];
             break;
         case 3:
             *outA = -3;
-            *outB = tbl.w[func_0001FFD8((MsvAvFilter *) sub)];
+            *outB = tbl.w[func_0001FFD8(sub)];
             break;
         }
         break;
@@ -4702,8 +4692,4 @@ s32 VideoStateObj::GetPlayMode(s32 *outA, s32 *outB) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00015CE8);
 #endif

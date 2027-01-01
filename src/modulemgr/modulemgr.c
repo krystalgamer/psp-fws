@@ -3,6 +3,7 @@
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mext */
 /* cflags[100,102,103]: -O2 -fno-builtin */
+/* cflags[150,151]: -O2 -fno-builtin -frename-registers */
 /* cflags: -O2 -frename-registers */
 #include "common.h"
 #include "modulemgr_decls.h"
@@ -1450,7 +1451,59 @@ INCLUDE_RODATA("nonmatchings/modulemgr", D_0000505C);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/modulemgr", sceKernelLoadModuleVSH);
+SceUID sceKernelLoadModuleVSH(const char *path, s32 flags, SceKernelLMOption *option) {
+    SceModuleMgrParam modParams;
+    s32 oldK1;
+    SceUID fd;
+    s32 ret;
+
+    memset(&modParams, 0, sizeof(modParams));
+    oldK1 = shiftK1Noreorder();
+    if (path == NULL || (k1IsUserMode() && (s32)path < 0)) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (option != NULL && k1IsUserMode() && (s32)((u32)option | ((u32)option + sizeof(*option))) < 0) {
+        Kprintf(D_00005018, "sceKernelLoadModuleVSH");
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (k1IsUserMode() && sceKernelGetUserLevel() != 4) {
+        Kprintf(D_00005088, "sceKernelLoadModuleVSH");
+        setK1(oldK1);
+        return 0x80020149;
+    }
+    fd = sceIoOpen(path, 1, 0x1FF);
+    if (fd < 0) {
+        Kprintf(D_00005070, "sceKernelLoadModuleVSH", path, fd);
+        setK1(oldK1);
+        return fd;
+    }
+    ret = sceIoIoctl(fd, 0x8003, NULL, 0, NULL, 0);
+    if (ret < 0) {
+        Kprintf(D_0000504C, "sceKernelLoadModuleVSH", ret);
+        sceIoClose(fd);
+        setK1(oldK1);
+        return 0x80020146;
+    }
+    modParams.apiType = 0x20;
+    modParams.modeStart = CMD_LOAD_MODULE;
+    modParams.modeFinish = CMD_RELOCATE_MODULE;
+    modParams.fileBase = NULL;
+    modParams.fd = fd;
+    ret = func_000004B0(&modParams, option);
+    sceIoClose(fd);
+    setK1(oldK1);
+    if (ret < 0) {
+        Kprintf(D_0000505C, "sceKernelLoadModuleVSH", ret);
+        return ret;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 152
@@ -1460,11 +1513,132 @@ INCLUDE_RODATA("nonmatchings/modulemgr", D_00005088);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/modulemgr", sceKernelLoadModuleVSHPlain);
+SceUID sceKernelLoadModuleVSHPlain(const char *path, s32 flags, SceKernelLMOption *option) {
+    SceModuleMgrParam modParams;
+    s32 oldK1;
+    SceUID fd;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/modulemgr", sceKernelLoadModuleBufferUsbWlan);
+    memset(&modParams, 0, sizeof(modParams));
+    oldK1 = shiftK1Noreorder();
+    if (path == NULL || (k1IsUserMode() && (s32)path < 0)) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (option != NULL && k1IsUserMode() && (s32)((u32)option | ((u32)option + sizeof(*option))) < 0) {
+        Kprintf(D_00005018, "sceKernelLoadModuleVSHPlain");
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (k1IsUserMode() && sceKernelGetUserLevel() != 4) {
+        Kprintf("modulemgr.c:%s:This API for VSH Only\n", "sceKernelLoadModuleVSHPlain");
+        setK1(oldK1);
+        return 0x80020149;
+    }
+    fd = sceIoOpen(path, 1, 0x1FF);
+    if (fd < 0) {
+        Kprintf(D_00005070, "sceKernelLoadModuleVSHPlain", path, fd);
+        setK1(oldK1);
+        return fd;
+    }
+    if (k1IsUserMode()) {
+        ret = sceIoIoctl(fd, 0x8003, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            Kprintf("modulemgr.c:%s:SCE_IOCTL_PERMIT_LOADMODULE_VSH failed 0x%08x\n", "sceKernelLoadModuleVSHPlain", ret);
+            setK1(oldK1);
+            return 0x80020146;
+        }
+    }
+    modParams.apiType = 0;
+    modParams.modeStart = CMD_LOAD_MODULE;
+    modParams.modeFinish = CMD_RELOCATE_MODULE;
+    modParams.fileBase = NULL;
+    modParams.fd = fd;
+    ret = func_000004B0(&modParams, option);
+    sceIoClose(fd);
+    setK1(oldK1);
+    if (ret < 0) {
+        Kprintf(D_0000505C, "sceKernelLoadModuleVSHPlain", ret);
+        return ret;
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/modulemgr", sceKernelLoadModuleBufferVSH);
+SceUID sceKernelLoadModuleBufferUsbWlan(SceSize bufSize, void *buf, s32 flags, SceKernelLMOption *option) {
+    SceModuleMgrParam modParams;
+    s32 oldK1;
+    s32 ret;
+
+    memset(&modParams, 0, sizeof(modParams));
+    oldK1 = shiftK1Noreorder();
+    if (option != NULL && k1IsUserMode() && (s32)((u32)option | ((u32)option + sizeof(*option))) < 0) {
+        Kprintf(D_00005018, "sceKernelLoadModuleBufferUsbWlan");
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (k1IsUserMode() && (s32)((u32)buf | bufSize | ((u32)buf + bufSize)) < 0) {
+        Kprintf(D_00005018, "sceKernelLoadModuleBufferUsbWlan");
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (k1IsUserMode() && sceKernelGetUserLevel() != 2) {
+        Kprintf("modulemgr.c:%s:This API for USBWLAN only\n", "sceKernelLoadModuleBufferUsbWlan");
+        setK1(oldK1);
+        return 0x80020149;
+    }
+    modParams.apiType = 0x30;
+    modParams.modeStart = CMD_RELOCATE_MODULE;
+    modParams.modeFinish = CMD_RELOCATE_MODULE;
+    modParams.fileBase = buf;
+    modParams.fd = (SceUID)buf;
+    ret = func_000004B0(&modParams, option);
+    setK1(oldK1);
+    return ret;
+}
+
+SceUID sceKernelLoadModuleBufferVSH(SceSize bufSize, void *buf, s32 flags, SceKernelLMOption *option) {
+    SceModuleMgrParam modParams;
+    s32 oldK1;
+    s32 ret;
+
+    memset(&modParams, 0, sizeof(modParams));
+    oldK1 = shiftK1Noreorder();
+    if (option != NULL && k1IsUserMode() && (s32)((u32)option | ((u32)option + sizeof(*option))) < 0) {
+        Kprintf(D_00005018, "sceKernelLoadModuleBufferVSH");
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (k1IsUserMode() && (s32)((u32)buf | bufSize | ((u32)buf + bufSize)) < 0) {
+        Kprintf(D_00005018, "sceKernelLoadModuleBufferVSH");
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (k1IsUserMode() && sceKernelGetUserLevel() != 4) {
+        Kprintf(D_00005088, "sceKernelLoadModuleBufferVSH");
+        setK1(oldK1);
+        return 0x80020149;
+    }
+    modParams.apiType = 0x21;
+    modParams.modeStart = CMD_RELOCATE_MODULE;
+    modParams.modeFinish = CMD_RELOCATE_MODULE;
+    modParams.fileBase = buf;
+    modParams.fd = (SceUID)buf;
+    ret = func_000004B0(&modParams, option);
+    setK1(oldK1);
+    return ret;
+}
 
 s32 sceKernelStartModule(SceUID modId, SceSize argSize, void *argp, s32 *pStatus, SceKernelSMOption *option) {
     SceModuleMgrParam modParams;
@@ -1655,9 +1829,111 @@ s32 sceKernelStopUnloadSelfModule(SceSize argSize, void *argp, s32 *pStatus, Sce
 INCLUDE_ASM("nonmatchings/modulemgr", sceKernelStopUnloadSelfModule);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/modulemgr", sceKernelGetModuleIdList);
+#if FW_VERSION >= 150 && FW_VERSION < 152
+s32 sceKernelGetModuleIdList(SceUID *modIdList, SceSize size, s32 *idCount) {
+    s32 userModOnly = 0;
+    s32 oldK1;
+    s32 ret;
 
+    if (modIdList == NULL) {
+        return 0x8002006A;
+    }
+    if (idCount == NULL) {
+        return 0x8002006A;
+    }
+    oldK1 = shiftK1Noreorder();
+    if (k1IsUserMode()) {
+        userModOnly = 1;
+    }
+    if (k1IsUserMode() && (s32)((u32)modIdList | size | ((u32)modIdList + size)) < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (k1IsUserMode() && (s32)((u32)idCount | ((u32)idCount + sizeof(*idCount))) < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    ret = sceKernelGetModuleIdListForKernel(modIdList, size, idCount, userModOnly);
+    setK1(oldK1);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
+INCLUDE_ASM("nonmatchings/modulemgr", sceKernelGetModuleIdList);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+s32 sceKernelQueryModuleInfo(SceUID modId, SceKernelModuleInfo *info) {
+    u32 oldK1;
+    SceSize size;
+    SceModule *mod;
+    s32 i;
+
+    Kprintf("modulemgr.c:%s:(modid 0x%08x, pInfo 0x%08x), size=0x%08x\n", "sceKernelQueryModuleInfo", modId, info, info->size);
+    oldK1 = shiftK1Noreorder();
+    size = info->size;
+    if (k1IsUserMode() && (s32)((u32)info | size | ((u32)info + size)) < 0) {
+        setK1(oldK1);
+        Kprintf("modulemgr.c:%s:Illegal Address\n", "sceKernelQueryModuleInfo");
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        Kprintf("modulemgr.c:%s:IntrContext\n", "sceKernelQueryModuleInfo");
+        return 0x80020064;
+    }
+    mod = sceKernelFindModuleByUID(modId);
+    if (mod == NULL) {
+        Kprintf("modulemgr.c:%s:Unknown module [uid 0x%08x]\n", "sceKernelQueryModuleInfo", modId);
+        setK1(oldK1);
+        return 0x8002012E;
+    }
+    if (k1IsUserMode()) {
+        if (mod->attribute & 0x800) {
+            Kprintf("modulemgr.c:%s:VSH module\n", "sceKernelQueryModuleInfo");
+            setK1(oldK1);
+            return 0x8002014A;
+        }
+        if (!(mod->status & 0x100)) {
+            Kprintf("modulemgr.c:%s:kernel module\n", "sceKernelQueryModuleInfo");
+            setK1(oldK1);
+            return 0x8002014A;
+        }
+        if ((mod->status & 0xF) != 3) {
+            Kprintf("modulemgr.c:%s:status mismatch\n", "sceKernelQueryModuleInfo");
+            setK1(oldK1);
+            return 0x8002014A;
+        }
+        Kprintf("modulemgr.c:%s:relocated\n", "sceKernelQueryModuleInfo");
+    }
+    info->nsegment = mod->nSegment;
+    for (i = 0; i < 4; i++) {
+        info->segmentaddr[i] = mod->segmentAddr[i];
+        info->segmentsize[i] = mod->segmentSize[i];
+    }
+    info->entry_addr = mod->entryAddr;
+    info->gp_value = mod->gpValue;
+    info->text_addr = mod->textAddr;
+    info->text_size = mod->textSize;
+    info->data_size = mod->dataSize;
+    info->bss_size = mod->bssSize;
+    if (info->size == sizeof(*info)) {
+        Kprintf("modulemgr.c:%s:new version\n", "sceKernelQueryModuleInfo");
+        info->attribute = mod->attribute;
+        info->version[0] = mod->version[0];
+        info->version[1] = mod->version[1];
+        strncpy(info->modName, mod->modName, sizeof(mod->modName));
+        info->terminal = mod->terminal;
+    } else {
+        Kprintf("modulemgr.c:%s:old version\n", "sceKernelQueryModuleInfo");
+    }
+    setK1(oldK1);
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/modulemgr", sceKernelQueryModuleInfo);
 #endif
 
@@ -1665,7 +1941,33 @@ INCLUDE_ASM("nonmatchings/modulemgr", sceKernelQueryModuleInfo);
 INCLUDE_RODATA("nonmatchings/modulemgr", D_000050D0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 152
+SceUID sceKernelGetModuleId(void) {
+    u32 ra = (u32)getRa();
+    s32 oldK1 = shiftK1Noreorder();
+    SceModule *mod;
+    SceUID modId;
+
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (k1IsUserMode()) {
+        ra = ThreadManForKernel_DD55A192();
+    }
+    mod = sceKernelFindModuleByAddress(ra);
+    if (mod == NULL) {
+        Kprintf(D_000050D0, "sceKernelGetModuleId");
+        setK1(oldK1);
+        return 0x80020001;
+    }
+    modId = mod->modId;
+    setK1(oldK1);
+    return modId;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/modulemgr", sceKernelGetModuleId);
 #endif
 
@@ -1757,11 +2059,75 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 152
+s32 sceKernelRebootPhaseForKernel(s32 phase, void *arg) {
+    s32 count;
+    SceUID blk;
+    SceUID *list;
+    SceModule *mod;
+    s32 ret;
+    s32 i;
+
+    blk = sceKernelGetModuleListWithAlloc(&count);
+    if (blk < 0) {
+        Kprintf(D_0000515C, "sceKernelRebootPhaseForKernel", blk);
+        return blk;
+    }
+    list = sceKernelGetBlockHeadAddr(blk);
+    for (i = count; i > 0; i--) {
+        mod = sceKernelFindModuleByUID(list[i - 1]);
+        if (mod != NULL && (s32)mod->moduleRebootPhase != -1 && !(mod->status & 0x100)) {
+            mod->moduleRebootPhase(phase, arg);
+        }
+    }
+    ret = sceKernelFreePartitionMemory(blk);
+    if (ret < 0) {
+        Kprintf(D_00005108, "sceKernelRebootPhaseForKernel", list, ret);
+        return ret;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/modulemgr", sceKernelRebootPhaseForKernel);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 152
+s32 sceKernelRebootBeforeForKernel(void *arg) {
+    s32 count;
+    SceUID blk;
+    SceUID *list;
+    SceModule *mod;
+    s32 ret;
+    s32 i;
+
+    blk = sceKernelGetModuleListWithAlloc(&count);
+    if (blk < 0) {
+        Kprintf(D_0000515C, "sceKernelRebootBeforeForKernel", blk);
+        return blk;
+    }
+    list = sceKernelGetBlockHeadAddr(blk);
+    for (i = count; i > 0; i--) {
+        mod = sceKernelFindModuleByUID(list[i - 1]);
+        if (mod != NULL && (s32)mod->moduleRebootBefore != -1 && !(mod->status & 0x100)) {
+            mod->moduleRebootBefore(arg);
+        }
+    }
+    ret = sceKernelFreePartitionMemory(blk);
+    if (ret < 0) {
+        Kprintf(D_00005108, "sceKernelRebootBeforeForKernel", list, ret);
+        return ret;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/modulemgr", sceKernelRebootBeforeForKernel);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 282
 s32 module_reboot_phase(void) {
     return 0;
 }
@@ -4635,7 +5001,33 @@ SceUID sceKernelSearchModuleByAddress(u32 addr) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 152
+SceUID sceKernelGetModuleIdByAddress(u32 addr) {
+    s32 oldK1 = shiftK1Noreorder();
+    SceModule *mod;
+    SceUID modId;
+
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    if (k1IsUserMode() && (s32)addr < 0) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    mod = sceKernelFindModuleByAddress(addr);
+    if (mod == NULL) {
+        Kprintf(D_000050D0, "sceKernelGetModuleIdByAddress");
+        setK1(oldK1);
+        return 0x80020001;
+    }
+    modId = mod->modId;
+    setK1(oldK1);
+    return modId;
+}
+#endif
+
+#if FW_VERSION >= 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/modulemgr", sceKernelGetModuleIdByAddress);
 #endif
 
@@ -4876,7 +5268,6 @@ INCLUDE_RODATA("nonmatchings/modulemgr", D_000059CC);
 #if FW_VERSION >= 150 && FW_VERSION < 152
 INCLUDE_ASM("nonmatchings/modulemgr", func_0000296C);
 
-#if FW_VERSION == 150
 s32 func_00002D4C(SceModuleMgrParam *modParams, SceModule *mod, SceSize argSize, void *argp, s32 *pStatus) {
     s32 status;
 
@@ -4917,70 +5308,251 @@ s32 func_00002D4C(SceModuleMgrParam *modParams, SceModule *mod, SceSize argSize,
     }
     return status;
 }
-#else
-s32 func_00002D4C(SceModuleMgrParam *modParams, SceModule *mod, SceSize argSize, void *argp, s32 *pStatus) {
-    s32 status;
 
-    if ((mod->status & 0xF) != 3) {
-        Kprintf("modulemgr.c:%s:Illegal parameter: %d\n", "StartModule", mod->status & 0xF);
+s32 func_00002EFC(SceModuleMgrParam *modParams, SceModule *mod, s32 mode, SceUID callerModId, SceSize argSize, void *argp, s32 *pStatus) {
+    SceKernelThreadOptParam opt;
+    s32 ret = 0;
+    u32 gp;
+    void *entry;
+
+    __asm__ volatile("move %0, $28" : "=r"(gp));
+    switch ((u32)(mod->status & 0xF)) {
+    case 2:
+    case 3:
+        Kprintf("modulemgr.c:%s:Module not started\n", "StopModule");
+        return 0x80020134;
+    case 5:
+        break;
+    case 6:
+        Kprintf("modulemgr.c:%s:MCB_STATUS_STOPPING --- failed\n", "StopModule");
+        return 0x8002013F;
+    case 7:
+        Kprintf("modulemgr.c:%s:MCB_STATUS_STOPPED --- failed\n", "StopModule");
+        return 0x80020135;
+    default:
+        Kprintf("modulemgr.c:%s:Unknown status 0x%x\n", "StopModule", mod->status & 0xF);
         return 0x80020001;
     }
-    mod->status = (mod->status & ~0xF) | 4;
-    status = func_00000E7C(modParams, mod);
-    if (status < 0) {
-        Kprintf("modulemgr.c:%s:prologue_module failed: 0x%08x\n", "StartModule", status);
-        mod->status = (mod->status & ~0xF) | 3;
-        return status;
-    }
-    sceKernelDcacheWritebackAll();
-    if (mod->userModThid == -1) {
-        Kprintf("modulemgr.c:%s:Warning:There is no start thread\n", "StartModule");
-        status = 0;
-    } else {
+
+    entry = mod->moduleStop;
+    if ((s32)entry != -1) {
+        s32 prio;
+        SceSize stack;
+        u32 attr;
+        const char *name;
+
+        if (modParams->threadPriority != 0) {
+            prio = modParams->threadPriority;
+        } else if (mod->moduleStopThreadPriority != -1) {
+            prio = mod->moduleStopThreadPriority;
+        } else {
+            prio = 0x20;
+        }
+        if (modParams->stackSize != 0) {
+            stack = modParams->stackSize;
+        } else if (mod->moduleStopThreadStacksize != (SceSize)-1) {
+            stack = mod->moduleStopThreadStacksize;
+        } else {
+            stack = 0;
+        }
+        if (modParams->threadAttr != 0) {
+            attr = modParams->threadAttr;
+        } else if (mod->moduleStopThreadAttr != (u32)-1) {
+            attr = mod->moduleStopThreadAttr;
+        } else {
+            attr = 0;
+        }
+
+        if (mod->status & 0x100) {
+            name = "SceKernelModmgrUserStart";
+            if (stack == 0)
+                stack = 0x40000;
+            attr |= 0x80000000;
+        } else {
+            name = "SceKernelModmgrKernelStart";
+            if (stack == 0)
+                stack = 0x1000;
+        }
+
+        opt.size = sizeof(SceKernelThreadOptParam);
+        if (modParams->threadMpIdStack == 0) {
+            opt.stackMpid = 0;
+        } else {
+            opt.stackMpid = mod->mpIdData;
+        }
+
+        __asm__ volatile("move $28, %0" : : "r"(mod->gpValue));
+        mod->userModThid = sceKernelCreateThread(name, entry, prio, stack, attr, &opt);
+        __asm__ volatile("move $28, %0" : : "r"(gp));
+
+        if (mod->userModThid < 0) {
+            Kprintf("modulemgr.c:%s:sceKernelCreateThread failed 0x%08x\n", "StopModule", mod->userModThid);
+            return mod->userModThid;
+        }
+
         modMgrCB.userThreadId = mod->userModThid;
+        mod->status = ((mod->status >> 4) << 4) | 6;
         if (sceKernelStartThread(mod->userModThid, argSize, argp) == 0) {
-            status = sceKernelWaitThreadEnd(mod->userModThid, NULL);
-            if (status < 0) {
-                Kprintf("modulemgr.c:%s:Start failed: 0x%08x\n", "StartModule", status);
-            }
+            ret = sceKernelWaitThreadEnd(mod->userModThid, NULL);
         }
         modMgrCB.userThreadId = -1;
         sceKernelDeleteThread(mod->userModThid);
         mod->userModThid = -1;
+        sceKernelChangeThreadPriority(0, 0x20);
+        if (pStatus != NULL) {
+            *pStatus = ret;
+        }
     }
-    if (status == 0) {
-        mod->status = (mod->status & 0xFFF0) | 5;
-    } else {
-        func_00003DBC(mod);
-        mod->status = (mod->status & ~0xF) | 7;
-        func_00000000(mod);
-        mod->status = (mod->status & ~0xF) | 8;
+
+    switch (ret) {
+    case 0:
+        ret = func_00003DBC(mod);
+        if (ret < 0) {
+            Kprintf("modulemgr.c:%s:EpilogueModule failed 0x%08x\n", "StopModule", ret);
+            mod->status = ((mod->status >> 4) << 4) | 5;
+            return ret;
+        }
+        mod->status = ((mod->status >> 4) << 4) | 7;
+        return 0;
+    case 1:
+        ret = 0x80020136;
+    default:
+        mod->status = ((mod->status >> 4) << 4) | 5;
+        return ret;
     }
-    return status;
 }
-#endif
 
-INCLUDE_ASM("nonmatchings/modulemgr", func_00002EFC);
-
-INCLUDE_RODATA("nonmatchings/modulemgr", D_00005C3C);
-
-INCLUDE_RODATA("nonmatchings/modulemgr", D_00005C70);
-
-INCLUDE_RODATA("nonmatchings/modulemgr", D_00005CA0);
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/modulemgr", D_00005C90);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/modulemgr", D_00005CD0);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/modulemgr", func_00003210);
+static inline s32 LockSema(void) {
+    s32 ret = sceKernelWaitSema(modMgrCB.semaId, 1, NULL);
 
-INCLUDE_ASM("nonmatchings/modulemgr", func_0000340C);
+    if (ret < 0) {
+        Kprintf("modulemgr.c:%s:sceKernelWaitSema failed 0x%08x\n", "LockSema", ret);
+    }
+    return ret;
+}
+
+static inline s32 UnlockSema(void) {
+    s32 ret = sceKernelSignalSema(modMgrCB.semaId, 1);
+
+    if (ret < 0) {
+        Kprintf("modulemgr.c:%s:sceKernelSignalSema failed 0x%08x\n", "UnlockSema", ret);
+    }
+    return ret;
+}
+
+s32 func_00003210(SceModuleMgrParam *modParams) {
+    s32 result;
+    SceUID threadId;
+    s32 ret;
+
+    if (sceKernelIsIntrContext()) {
+        Kprintf("modulemgr.c:%s:SCE_KERNEL_ERROR_ILLEGAL_CONTEXT\n", "start_exe_thread");
+        return 0x80020064;
+    }
+    threadId = sceKernelGetThreadId();
+    if (threadId < 0) {
+        Kprintf("modulemgr.c:%s:mythid = 0x%08x\n", "start_exe_thread", threadId);
+        return threadId;
+    }
+    if (threadId == modMgrCB.userThreadId) {
+        Kprintf("module managaer busy.\n");
+        return 0x80020143;
+    }
+    modParams->pResult = &result;
+    modParams->eventId = modMgrCB.eventId;
+    ret = LockSema();
+    if (ret < 0) {
+        Kprintf("modulemgr.c:%s:wresult=0x%08x for 0x%x\n", "start_exe_thread", ret, modMgrCB.semaId);
+        Kprintf(D_00006D34, D_00004D48, "start_exe_thread", 0x8A2);
+        sceKernelAssert(0, 0);
+        return ret;
+    }
+    ret = sceKernelStartThread(modMgrCB.threadId, sizeof(SceModuleMgrParam), modParams);
+    if (ret < 0) {
+        Kprintf("modulemgr.c:%s:sceKernelStartThread failed: 0x%08x\n", "start_exe_thread", ret);
+    } else {
+        sceKernelWaitEventFlag(modMgrCB.eventId, 1, 0x11, NULL, NULL);
+    }
+    ret = UnlockSema();
+    if (ret < 0) {
+        Kprintf("modulemgr.c:%s:sceKernelSignalSema failed: 0x%08x\n", "start_exe_thread", ret);
+    }
+    return result;
+}
+
+s32 func_0000340C(SceUID fd, s32 apiType) {
+    s32 ret;
+
+    switch (apiType) {
+    case 0:
+        break;
+    case 0x110:
+        ret = sceIoIoctl(fd, 0x8010, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            Kprintf("modulemgr.c:%s:IOCTL_PERMIT(0x%08x) failed 0x%08x, 0x%08x\n", "LoadDeviceCheck", 0x8010, ret, 0x110);
+            return 0x80020146;
+        }
+        break;
+    case 0x120:
+    case 0x121:
+    case 0x122:
+        ret = sceIoIoctl(fd, 0x8012, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            Kprintf("modulemgr.c:%s:SCE_IOCTL_PERMIT_XXX(0x%08x) failed 0x%08x, 0x%08x\n", "LoadDeviceCheck", 0x8012, ret, apiType);
+            return 0x80020146;
+        }
+        break;
+    case 0x140:
+    case 0x141:
+    case 0x142:
+        ret = sceIoIoctl(fd, 0x8013, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            Kprintf("modulemgr.c:%s:SCE_IOCTL_PERMIT_XXX(0x%08x) failed 0x%08x, 0x%08x\n", "LoadDeviceCheck", 0x8013, ret, apiType);
+            return 0x80020146;
+        }
+        break;
+    case 0x20:
+        ret = sceIoIoctl(fd, 0x8003, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            Kprintf("modulemgr.c:%s:SCE_IOCTL_PERMIT_XXX(0x%08x) failed 0x%08x, 0x%08x\n", "LoadDeviceCheck", 0x8003, ret, 0x20);
+            return 0x80020146;
+        }
+        break;
+    case 0x10:
+        if (!k1IsUserMode()) {
+            break;
+        }
+        ret = sceIoIoctl(fd, 0x8001, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            Kprintf("modulemgr.c:%s:WARNING: %s(0x%08x) failed 0x%08x, 0x%08x\n", "LoadDeviceCheck", "SCE_IOCTL_PERMIT_LOADMODULE", 0x8001, ret, 0x10);
+            return 0x80020146;
+        }
+        break;
+    case 0x11:
+        ret = sceIoIoctl(fd, 0x8002, NULL, 0, NULL, 0);
+        if (ret < 0) {
+            Kprintf("modulemgr.c:%s:WARNING: %s(0x%08x) failed 0x%08x, 0x%08x\n", "LoadDeviceCheck", "SCE_IOCTL_PERMIT_LOADMODULE_MS", 0x8002, ret, 0x11);
+            return 0x80020146;
+        }
+        break;
+    case 0x30:
+        break;
+    case 0x50:
+        break;
+    case 0x100:
+        break;
+    case 0x130:
+    case 0x131:
+        break;
+    default:
+        Kprintf("modulemgr.c:%s:Unknown apitype 0x%08x\n", "LoadDeviceCheck", apiType);
+        return 0x80020001;
+    }
+    return 0;
+}
 
 extern char D_000050D0[];
 
@@ -5118,7 +5690,7 @@ s32 func_00000E7C(SceModuleMgrParam *param, SceModule *mod) {
     __asm__ volatile("move $28, %0" : : "r"(gp));
 
     if (mod->userModThid < 0) {
-        Kprintf(D_00005C3C, "PrologueModule", mod->userModThid);
+        Kprintf("modulemgr.c:%s:sceKernelCreateThread failed 0x%08x\n", "PrologueModule", mod->userModThid);
         return mod->userModThid;
     }
     return 0;
@@ -5223,7 +5795,7 @@ s32 func_00000E7C(SceModuleMgrParam *param, SceModule *mod) {
     __asm__ volatile("move $28, %0" : : "r"(gp));
 
     if (mod->userModThid < 0) {
-        Kprintf(D_00005C3C, "PrologueModule", mod->userModThid);
+        Kprintf("modulemgr.c:%s:sceKernelCreateThread failed 0x%08x\n", "PrologueModule", mod->userModThid);
         return mod->userModThid;
     }
     return 0;

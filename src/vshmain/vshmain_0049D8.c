@@ -226,7 +226,16 @@ void vsh_58925420(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", vsh_58925420);
+/* exit the running game: reload the flash and the media engine's firmware */
+extern "C" void vsh_58925420(void) {
+    vsh::PowerLock lock(0);
+    func_0000286C();
+    vshMeRpcLock();
+    func_00002750("flash0:/kd/mebooter.prx", 0);
+    vshMeRpcUnlock();
+    func_00002950();
+    D_00020930 = func_00002750("flash0:/kd/libatrac3plus.prx", 0);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2630,7 +2639,37 @@ INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001D534);
 
 INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00006294);
 
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00006470);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 D_00020E68;
+extern "C" void func_00001748(u32 status);
+extern "C" void func_00006294(void);
+/* boot sequence: register the exit callbacks, then start the disc of the last session or the menu */
+extern "C" void func_00006470(void) {
+    s32 resume[3];
+    s32 config[8];
+    s32 mode;
+    bool update = 0;
+    func_00023EF0(3, func_00001748, vsh_3E00F3B4, vsh_4A619A1D);
+    func_00015254(func_00006294);
+    vsh_2695A5B8(1);
+    vsh_741C9BE1(10, resume, sizeof(resume));
+    vsh_741C9BE1(0, config, sizeof(config));
+    if (resume[0] != 0 || config[3] != 0) {
+        update = 1;
+    }
+    resume[0] = 1;
+    vsh_2B8B7775(10, resume, sizeof(resume));
+    if (D_00020E68 == 1) {
+        mode = 2;
+    } else if (func_00005738() == 1) {
+        mode = 3;
+    } else {
+        mode = update ? 1 : 0;
+    }
+    func_000017C4(mode);
+}
 #endif
 
 #if FW_VERSION < 150
