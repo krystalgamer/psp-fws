@@ -2214,19 +2214,13 @@ s32 func_0001C340(s32 arg0, s32 *arg1, s32 arg2) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 struct Obj1E970 { s32 unk0; paf::PhWidget *widget; u8 pad08[0x28]; vec4 color; u8 pad40[0x4C0 - 0x40]; paf::PhSPrim prim; };
 
 extern "C" void func_0001E970(Obj1E970 *o) {
     o->prim.SetStyle(0x12, o->color);
     o->prim.Render(o->widget, vec4(0.0f, 0.0f, 0.0f, 1.0f));
 }
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001DE4C);
 #endif
 
 #if FW_VERSION < 201

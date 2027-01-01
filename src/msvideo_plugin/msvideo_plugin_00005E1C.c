@@ -2140,10 +2140,6 @@ s32 func_00009AC8(void) {
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00005E1C", func_00009004);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00005E1C", func_000090B0);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00005E1C", func_00009120);
 #endif
 
 #if FW_VERSION == 152
@@ -2154,7 +2150,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00005E1C", func_00009180);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00005E1C", func_000091A0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 struct Ent0924C { s32 key; u8 pad04[0x18]; s32 job; };
 extern "C" Ent0924C D_0004D050[32];
 extern "C" void Job_Cancel(s32, s32);

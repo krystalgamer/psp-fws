@@ -39,13 +39,7 @@ Class_000636E0_2::~Class_000636E0_2() {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00020B1C);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_0001518C);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000151CC);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_00015A40(s32 idx, s32 *out) {
     struct Ent15A40 { s32 unk0; s32 unk4; s32 unk8; s32 unkC; u8 pad10[0x2C]; };
     extern Ent15A40 D_0004D4C0[2];
