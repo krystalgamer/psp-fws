@@ -1528,17 +1528,21 @@ void MsvPageCtl::FormatItemInfo(u16 *out, u32 size, Info5A70 *info) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000B4A4);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 struct Obj0BA08 { u8 pad00[0x5B]; u8 unk5B; u8 unk5C; };
 struct Arg0BA08 { u8 pad00[0xC]; s32 unkC; };
 extern "C" void func_0000924C(s32);
 
 extern "C" void func_0000BA08(Obj0BA08 *o, s32 arg1, Arg0BA08 *item) {
-    if (!o->unk5C && !o->unk5B && item->unkC >= 0) {
+    if (o->unk5C) {
+        return;
+    }
+#if FW_VERSION >= 150
+    if (o->unk5B) {
+        return;
+    }
+#endif
+    if (item->unkC >= 0) {
         func_0000924C(item->unkC);
     }
 }

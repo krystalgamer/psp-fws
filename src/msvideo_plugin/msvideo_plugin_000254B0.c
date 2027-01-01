@@ -445,9 +445,7 @@ void func_00028678(void) {
     D_00081240 = 0;
     D_00081242 = 0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0002868C(s16 *in, s16 *out) {
     *out++ = (in[0] + D_00081240) >> 1;
     *out++ = (in[1] + D_00081242) >> 1;
@@ -469,8 +467,6 @@ extern "C" void func_0002868C(s16 *in, s16 *out) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000254B0", func_00027B14);
-
 extern "C" char D_0004B7DC[];
 extern "C" u8 D_0007C340[];
 #endif

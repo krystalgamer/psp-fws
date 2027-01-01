@@ -1959,7 +1959,7 @@ _ZN3vsh26ShowButtonNavigation_EnterEb = 0x00047CBC; // type:func rom:0x47D3C
 _ZN3vsh30SetButtonNavigationString_BackEPKw = 0x00047CC4; // type:func rom:0x47D44
 sceVshCommonGui_FE305D6D = 0x00047CD4; // type:func rom:0x47D54
 D_00048E5C_v103 = 0x00048E5C; // rom:0x48EDC
-func_00012994_v103 = 0x00012994; // type:func rom:0x12A14
+func_000131F8 = 0x00012994; // type:func rom:0x12A14
 func_0001BFF8_v103 = 0x0001BFF8; // type:func rom:0x1C078
 func_00047A1C_v103 = 0x00047A1C; // type:func rom:0x47A9C
 // shared names (tools/add_version.py) end

@@ -2105,7 +2105,9 @@ void func_0000B8D0(VideoThumbWidget *arg0, s32 arg1) {
     arg0->unk33C = arg1;
     arg0->unk340 = 1;
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 struct Obj0B8E0 { u8 pad00[0x339]; u8 unk339; u8 pad33A[0xE]; u8 unk348; };
 
 extern "C" void func_0000B8E0(Class_00041598 *o, float x, float y, float z) {
@@ -2118,7 +2120,9 @@ extern "C" void func_0000B8E0(Class_00041598 *o, float x, float y, float z) {
     ((paf::PhHandler *)o)->KillTimerCB(0x1000001);
     ((Obj0B8E0 *)o)->unk339 = 1;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0000B984(Class_00041598 *obj, float x, float y, float z) {
     vec4 v;
     v.x = x;
@@ -2131,8 +2135,6 @@ extern "C" void func_0000B984(Class_00041598 *obj, float x, float y, float z) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_005814", func_0000B7BC);
-
 extern "C" void func_0000B860(Class_00041598 *obj, float x, float y, float z) {
     vec4 v;
     v.x = x;

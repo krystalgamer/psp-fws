@@ -10073,4 +10073,11 @@ public:
 };
 #endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201 && defined(__cplusplus)
+struct Dev134E8 { void **vt; };
+struct Obj134E8 { u8 pad00[0x44]; s32 m44; u8 pad48[0x7A0 - 0x48]; Dev134E8 *dev; u8 pad7A4[0x7F0 - 0x7A4]; s32 mode; u8 pad7F4[0xA20 - 0x7F4]; Class_000493E0 ev; };
+extern "C" s32 func_0001452C(Obj134E8 *, s32);
+extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
+#endif
+
 #endif
