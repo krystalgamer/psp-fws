@@ -510,6 +510,7 @@ def scan_file(mod, v, path, only=None, srcs=(100, 103, 150, 152), verbose=0):
                 if not x: continue
                 x = re.sub(r'^extern\s+"C"\s+', '', x).strip().replace(a, b) if a != b else re.sub(r'^extern\s+"C"\s+', '', x).strip()
                 x = re.sub(r'\s+', ' ', x)
+                if hv and os.environ.get('CARRY_KEEP_PROTOS'): continue  # the version's own prototype wins
                 if (not hv or HD.nrm(x) != HD.nrm(hv[1])) and b not in ovr: ovr[b] = x
                 if b in ovr and HD.nrm(ovr[b]) == HD.nrm(x): ovof[i][b] = ovr[b]
             rep[i] = pre + [('f', txt)]

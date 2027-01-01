@@ -73,6 +73,6 @@ def main():
             else: E.insert(k,FM.Entry(frozenset({v}),'cfunc',n,t))
         Path(path).write_text(L.emit([e for e in E if e.vers],allv))
     for v,o in HD.items(): H.write(mod,v,o)
-    import ap
+    import carry_apply as ap
     for v,n,c in ALIAS: ap.ld_edit(mod,v,{c},[(n,c)])
 if __name__=='__main__': main()
