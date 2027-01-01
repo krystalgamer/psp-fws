@@ -7,6 +7,7 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "video_plugin_decls.h"
+#include "likely.h"
 
 #if FW_VERSION == 152
 void func_0002B2B0(s32 arg0, s32 arg1, s32 arg2) {
@@ -287,14 +288,6 @@ s32 func_000292F0(s32 arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029320);
-#endif
-
-#if FW_VERSION == 152
-s32 func_000294E0(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002E344)(a + 1); *a = r; if (r) return r; return 0; }
-#endif
-
 #if FW_VERSION < 201
 struct PsLL;
 extern "C" {
@@ -305,6 +298,67 @@ extern "C" {
     s32 func_0002A73C(PsLL *, s32);
     s32 func_0002E704(void *, s32, void *);
 }
+#endif
+
+#if FW_VERSION < 201
+extern "C" {
+    s32 func_0002E144(const char *, void *);
+    s32 func_0002E3F8(VideoStateObj *, s32 *);
+    void func_0002A9DC(IntrusiveListHead *);
+    s32 func_0002E408(void *, s32, void *);
+    s32 func_0002A9F4(PsLL *, s32);
+    extern const char D_00043BFC[];
+    extern const char D_00043C04[];
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 *func_0002B264(Mp4PlaylistMgr *, s32);
+s32 Mp4PlaylistMgr::Method_29320(u8 *a1) {
+    s32 count = 0;
+    s32 i;
+    if ((err = func_0002E4B8(a1, a1 + 8)) != 0) {
+        goto done;
+    }
+    if ((err = func_0002E5C4((s32 *)a1, &count)) != 0) {
+        goto done;
+    }
+    for (i = 0; i < count; i++) {
+        u8 *p = (u8 *)::operator new(0x38);
+        *(s32 *)(p + 0x34) = 0;
+        if ((err = func_0002E5FC(a1, i, p)) != 0) {
+            ::operator delete(p);
+            goto done;
+        }
+        s32 *sub = func_0002B264(this, (s32)(p + 4));
+        if (sub == 0) {
+            err = 0xA;
+            ::operator delete(p);
+            goto done;
+        }
+        s32 sz;
+        if ((err = Method_2957C(p + 4, &sz)) != 0) {
+            func_0002A108((s32)sub);
+            ::operator delete(sub);
+            ::operator delete(p);
+            goto done;
+        }
+        func_0002A20C((Mp4PlaylistObj *) sub, sz);
+        *(void **)(p + 0x34) = sub;
+        func_0002A73C((PsLL *)(a1 + 0x2F8), (s32)p);
+    }
+#if FW_VERSION == 103
+    err = func_0002FD88((s32 *)a1, (s32 *)(a1 + 0x304));
+#else
+    err = func_0003089C((s32 *)a1, (s32 *)(a1 + 0x304));
+#endif
+done:
+    return err;
+}
+#endif
+
+#if FW_VERSION == 152
+s32 func_000294E0(s32 *a) { s32 r = ((s32 (*)(s32 *))func_0002E344)(a + 1); *a = r; if (r) return r; return 0; }
 #endif
 
 #if FW_VERSION == 100
@@ -624,7 +678,47 @@ void func_0002AF00(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_00029910);
+s32 Mp4PlaylistMgr::Method_29910(const char *path) {
+    s32 count;
+    s32 i;
+    err = 0;
+    if (unlikely((err = func_0002E144(path, pad4)) != 0)) {
+        goto done;
+    }
+    if (unlikely((err = Method_29694()) != 0)) {
+        goto done;
+    }
+    func_0002E3B8((s32 *)pad4, magic);
+    if (sce_paf_private_memcmp(magic, D_00043BFC, 4) != 0 &&
+        sce_paf_private_memcmp(magic, D_00043C04, 4) != 0) {
+        err = 3;
+        goto done;
+    }
+    if (unlikely((err = func_0002E3F8((VideoStateObj *)pad4, &count)) != 0)) {
+        goto done;
+    }
+    for (i = 0; i < count; i++) {
+        u8 *p = (u8 *)::operator new(0x30C);
+        func_0002A9DC((IntrusiveListHead *)(p + 0x2F8));
+        if ((err = func_0002E408(pad4, i, p)) != 0) {
+            if (p != 0) {
+                func_000291A0((Mp4PlaylistEntry *)p);
+                ::operator delete(p);
+            }
+            goto done;
+        }
+        if ((err = Method_29320(p)) != 0) {
+            if (p != 0) {
+                func_000291A0((Mp4PlaylistEntry *)p);
+                ::operator delete(p);
+            }
+            goto done;
+        }
+        func_0002A9F4(&list118, (s32)p);
+    }
+done:
+    return err;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -674,18 +768,6 @@ s32 Mp4PlaylistMgr::Method_29694() {
 }
 #endif
 
-#if FW_VERSION < 201
-extern "C" {
-    s32 func_0002E144(const char *, void *);
-    s32 func_0002E3F8(VideoStateObj *, s32 *);
-    void func_0002A9DC(IntrusiveListHead *);
-    s32 func_0002E408(void *, s32, void *);
-    s32 func_0002A9F4(PsLL *, s32);
-    extern const char D_00043BFC[];
-    extern const char D_00043C04[];
-}
-#endif
-
 #if FW_VERSION == 100
 void Mp4PlaylistMgr::Method_29768(const char *path) {
     new ((void *)&list10C) Class_00043F60();
@@ -699,9 +781,9 @@ void Mp4PlaylistMgr::Method_29768(const char *path) {
     if (__builtin_expect((err = Method_29694()) != 0, 0)) {
         goto fail;
     }
-    func_0002E3B8((s32 *)pad4, (char *)((u8 *)this + 0x130));
-    if (sce_paf_private_memcmp((u8 *)this + 0x130, D_00043BFC, 4) != 0 &&
-        sce_paf_private_memcmp((u8 *)this + 0x130, D_00043C04, 4) != 0) {
+    func_0002E3B8((s32 *)pad4, magic);
+    if (sce_paf_private_memcmp(magic, D_00043BFC, 4) != 0 &&
+        sce_paf_private_memcmp(magic, D_00043C04, 4) != 0) {
         err = 3;
         goto fail;
     }
@@ -747,9 +829,9 @@ void Mp4PlaylistMgr::Method_29910(const char *path) {
     if (__builtin_expect((err = Method_29694()) != 0, 0)) {
         goto fail;
     }
-    func_0002E3B8((s32 *)pad4, (char *)((u8 *)this + 0x130));
-    if (sce_paf_private_memcmp((u8 *)this + 0x130, D_00043BFC, 4) != 0 &&
-        sce_paf_private_memcmp((u8 *)this + 0x130, D_00043C04, 4) != 0) {
+    func_0002E3B8((s32 *)pad4, magic);
+    if (sce_paf_private_memcmp(magic, D_00043BFC, 4) != 0 &&
+        sce_paf_private_memcmp(magic, D_00043C04, 4) != 0) {
         err = 3;
         goto fail;
     }
@@ -847,7 +929,7 @@ void func_00029C38(s32 arg0) {
 #if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 *func_00029CE8(s32 t, s32 name);
 
-extern "C" void func_0002A43C(Mp4PlaylistObj *, void *, void *);
+extern "C" s32 func_0002A43C(Mp4PlaylistObj *, void *, void *);
 
 extern "C" s32 func_0002AC68(PsLL *l, s32 v);
 
@@ -856,24 +938,18 @@ struct Playlist2B264 {
     Playlist2B264() { func_0002C334((VideoStateObj *) data); }
     ~Playlist2B264() { func_0002A108((s32) this); }
 };
-struct Cache2B264 {
-    s32 err;
-    u8 name[0x120];
-    PsLL list;              /* 0x124 */
-};
-
-extern "C" s32 *func_0002B264(Cache2B264 *cache, s32 name) {
-    s32 *found = func_00029CE8((s32) cache, name);
+extern "C" s32 *func_0002B264(Mp4PlaylistMgr *mgr, s32 name) {
+    s32 *found = func_00029CE8((s32) mgr, name);
     if (found != 0) {
         return found;
     }
     Playlist2B264 *fresh = new Playlist2B264;
-    cache->err = ((s32 (*)(Playlist2B264 *, s32, u8 *)) func_0002A43C)(fresh, name, cache->name);
-    if (cache->err != 0) {
+    mgr->err = func_0002A43C((Mp4PlaylistObj *) fresh, (void *) name, mgr->pad4);
+    if (mgr->err != 0) {
         delete fresh;
         return 0;
     }
-    func_0002AC68(&cache->list, (s32) fresh);
+    func_0002AC68((PsLL *) &mgr->list124, (s32) fresh);
     return (s32 *) fresh;
 }
 #endif
@@ -1378,7 +1454,66 @@ done:
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002A43C);
+extern "C" s32 func_0002A43C(Mp4PlaylistObj *arg0, void *arg1, void *arg2) {
+    s32 a, b, c, d;
+    s32 r;
+    Mp4PlaylistItem *q;
+    Mp4PlaylistItem **n;
+    void *p;
+    s32 i;
+    d = 0;
+    sce_paf_private_memcpy(arg0->name, arg1, 5);
+    arg0->nameNul = 0;
+    arg0->unk04 = 0;
+    arg0->unk08 = 0;
+    r = func_0002E8CC(arg1, arg2, &arg0->unk04, &a, &b);
+    arg0->err = r;
+    if (r != 0) goto done;
+    r = func_0002EA60(&arg0->unk04, arg0->magic);
+    arg0->err = r;
+    if (r != 0) goto done;
+    if (sce_paf_private_memcmp(arg0->magic, D_00043BFC, 4) != 0 &&
+        sce_paf_private_memcmp(arg0->magic, D_00043C04, 4) != 0) {
+        arg0->err = 3;
+        goto done;
+    }
+    r = func_0002EB28(&arg0->unk04, (MnvTitleInfo *) arg0->unk0C);
+    arg0->err = r;
+    if (r != 0) goto done;
+    p = operator new(0x1C);
+    new ((void *) ((s32) ((u8 *) p + 0x10))) Class_00043F30();
+    arg0->unk1C = p;
+    r = func_00029F7C((s32) arg0, p);
+    arg0->err = r;
+    if (r != 0) goto done;
+    r = func_0002EE78(&arg0->unk04, &c, a, b);
+    arg0->err = r;
+    if (r != 0) goto done;
+    r = func_0002EF04(&d, c, a, b);
+    arg0->err = r;
+    if (r != 0) goto done;
+    for (i = 0; i < c; i++) {
+        q = (Mp4PlaylistItem *) operator new(0xC);
+        r = func_0002EFD8(&arg0->unk04, i, d, a, b, q);
+        arg0->err = r;
+        if (r != 0) {
+            operator delete(q);
+            goto done;
+        }
+        if (q->unk8 > 0) {
+            n = (Mp4PlaylistItem **) operator new(4);
+            *n = q;
+            func_0002AF60(&arg0->list, (s32) n);
+        } else {
+            operator delete(q);
+        }
+    }
+    arg0->err = 0;
+done:
+    func_0002EFB8(d);
+    func_0002DFC8((void **) b);
+    return arg0->err;
+}
 #endif
 
 #if FW_VERSION < 201
