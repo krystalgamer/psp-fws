@@ -1400,3 +1400,4 @@ _ZN3paf7PhClock9SetFormatEii = func_00085BB8;
 func_0010A95C = _ZN13XmItem_10A95C6SetTexERK13TexPtr_10A95Ci;
 func_0010CCBC = _ZN14XmItemV_10CCBC8SetStyleEii;
 func_0010B918 = _ZN17Appear_10B918_1506MethodEii;
+func_00105F98 = _ZN10Appear_1047SetSizeERK4vec4;
