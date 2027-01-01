@@ -1032,10 +1032,6 @@ extern "C" s32 func_00046C20(MusicDecCtx *arg0) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00044BE4", func_00046C64);
-#endif
-
 #if FW_VERSION < 201
 extern "C" {
 extern s32 D_00061CA8;
@@ -1083,6 +1079,212 @@ struct Pkt46C64 {
     u8 pad15[0xB];
 };
 #endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 Self46C64::Method_46C64(Out46C64 *out) {
+    if (this->reader == 0) {
+        return 4;
+    }
+    if (out == 0) {
+        return 0xF1;
+    }
+
+    func_0002DC5C(&this->lock);
+    if (this->speed == 0) {
+        func_0002DC98((s32)&this->lock);
+        return 0xF1;
+    }
+    if (this->speed != this->curSpeed) {
+        if (this->speed == 1) {
+            func_000475F4(this->reader, 0, 0, 0);
+        } else if (this->speed > 0) {
+            func_000475F4(this->reader, 1, (this->speed - 1) * D_00061CA8, D_00061CA8);
+        } else if (this->speed < 0) {
+            func_000475F4(this->reader, 2, (this->speed - 1) * D_00061CA8, D_00061CA8);
+        }
+        this->curSpeed = this->speed;
+    }
+    func_0002DC98((s32)&this->lock);
+
+    Pkt46C64 pkt;
+    s32 err = -1;
+    pkt.f0 = out->f0;
+    pkt.f4 = out->f4;
+    s32 ok;
+
+    if (this->curTime < 0.0f) {
+        if (func_000477E0((MusicDec477E0 *)this->reader, &this->duration, &err) == 0) {
+            return err;
+        }
+        if (this->duration < 0) {
+            return 0x52;
+        }
+        if (this->curSpeed > 0) {
+            if (this->startMs >= 0) {
+                ok = func_00047960(this->reader, this->startMs, &pkt, &err);
+                if (ok != 0) {
+                    this->curTime = (float)this->startMs;
+                    this->step = pkt.frameMs;
+                    this->skipCount = 1;
+                }
+            } else {
+                ok = ((s32 (*)(void *, void *, s32 *))func_000478CC)(this->reader, &pkt, &err);
+                if (ok != 0) {
+                    this->curTime = 0.0f;
+                    this->step = pkt.frameMs;
+                }
+            }
+        } else {
+            if (this->endMs < 0) {
+                float f24 = 0.0f;
+                if (((s32 (*)(void *, float *, s32 *))func_00047858)(this->reader, &f24, &err) == 0) {
+                    return err;
+                }
+                u32 seekPos = (u32)((float)(u32)this->duration - (float)D_00061CA8 * f24);
+                ok = func_00047960(this->reader, (s32)seekPos, &pkt, &err);
+                if (ok != 0) {
+                    this->curTime = (float)(u32)this->duration - f24;
+                    this->step = pkt.frameMs;
+                    this->skipCount = 1;
+                }
+            } else {
+                if ((u32)this->duration < (u32)this->endMs) {
+                    out->outSize = 0;
+                    out->outFlag = 2;
+                    return 5;
+                }
+                float frame = 0.0f;
+                if (((s32 (*)(void *, float *, s32 *))func_00047858)(this->reader, &frame, &err) == 0) {
+                    return err;
+                }
+                u32 seekPos = (u32)((float)this->endMs - (float)D_00061CA8 * frame);
+                ok = func_00047960(this->reader, (s32)seekPos, &pkt, &err);
+                if (ok != 0) {
+                    this->curTime = (float)this->endMs;
+                    this->step = pkt.frameMs;
+                    this->skipCount = 1;
+                }
+            }
+        }
+    } else {
+        if (this->curSpeed > 0) {
+            if (this->endMs >= 0) {
+                if ((s32)this->curTime >= this->endMs) {
+                    out->outSize = 0;
+                    out->outFlag = 2;
+                    return 5;
+                }
+            } else if (this->curSpeed != 1 && (u32)(s32)this->curTime >= (u32)this->duration) {
+                out->outSize = 0;
+                out->outFlag = 2;
+                return 5;
+            }
+        } else {
+            if ((s32)this->curTime <= this->startMs) {
+                out->outSize = 0;
+                out->outFlag = 2;
+                return 5;
+            }
+        }
+
+        if (this->curSpeed == 1) {
+            ok = ((s32 (*)(void *, void *, s32 *))func_000478F0)(this->reader, &pkt, &err);
+            if (ok != 0) {
+                this->curTime += this->step;
+            }
+        } else {
+            s32 nextTime = -1;
+            if (this->skipCount < D_00061CA8) {
+                if (this->curSpeed > 0) {
+                    nextTime = (s32)(this->curTime + (float)this->curSpeed * this->step);
+                    if (this->endMs >= 0 && nextTime >= this->endMs) {
+                        out->outSize = 0;
+                        out->outFlag = 2;
+                        return 5;
+                    }
+                } else if (this->curSpeed < 0) {
+                    nextTime = (s32)(this->curTime + (float)this->curSpeed * this->step);
+                    if (nextTime <= this->startMs) {
+                        out->outSize = 0;
+                        out->outFlag = 2;
+                        return 5;
+                    }
+                }
+                ok = ((s32 (*)(void *, void *, s32 *))func_000478F0)(this->reader, &pkt, &err);
+                if (ok != 0) {
+                    this->curTime = (float)nextTime;
+                    if (this->curTime < 0.0f) {
+                        this->curTime = 0.0f;
+                    }
+                    this->skipCount++;
+                }
+            } else {
+                if (this->curSpeed > 0) {
+                    nextTime = (s32)(this->curTime + (float)this->curSpeed * this->step);
+                    if (this->endMs >= 0 && nextTime >= this->endMs) {
+                        out->outSize = 0;
+                        out->outFlag = 2;
+                        return 5;
+                    }
+                }
+                if (this->curSpeed < 0) {
+                    nextTime = (s32)(this->curTime + (float)this->curSpeed * this->step);
+                    if (nextTime <= this->startMs) {
+                        out->outSize = 0;
+                        out->outFlag = 2;
+                        return 5;
+                    }
+                }
+                ok = func_00047960(this->reader, nextTime, &pkt, &err);
+                if (ok != 0) {
+                    this->curTime = (float)nextTime;
+                    if (this->curTime < 0.0f) {
+                        this->curTime = 0.0f;
+                    }
+                    this->skipCount = 1;
+                }
+            }
+        }
+    }
+
+    if (ok == 0) {
+        if (err == 5) {
+            out->outSize = 0;
+            out->outFlag = 2;
+            return 5;
+        }
+        return err;
+    }
+
+    out->outRate = pkt.rate;
+    out->outSize = pkt.f4;
+    out->outTime = this->curTime;
+    out->outDur = (float)pkt.samples * 1000.0f / (float)pkt.rate;
+    switch (pkt.chMode) {
+    case 0:
+        out->outCh = 0;
+        break;
+    case 1:
+        out->outCh = 1;
+        break;
+    case 2:
+        out->outCh = 2;
+        break;
+    case 3:
+        out->outCh = 2;
+        break;
+    default:
+        return -1;
+    }
+    if (this->curSpeed == 1) {
+        out->outFlag = 0;
+    } else {
+        out->outFlag = 1;
+    }
+    return 0;
+}
+#endif
+
 
 #if FW_VERSION == 100
 s32 Self46C64::Method_46C64(Out46C64 *out) {
