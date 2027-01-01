@@ -6,6 +6,13 @@
 #include "likely.h"
 #include "music_common.h"
 
+/* the music database (struct MusicDatabase, music_plugin_playlist.h) */
+#ifdef MUSIC_DATABASE_PTR
+typedef struct MusicDatabase *MusicDbRef;
+#else
+typedef s32 MusicDbRef;
+#endif
+
 /* 1.00 -> later firmware differences of single functions */
 #if FW_VERSION == 100
 #define MU_CODEC_TYPE 0x1001
@@ -5349,7 +5356,7 @@ extern paf::View *D_00061DFC;
 extern paf::View *D_00061E00;
 extern s32 D_00061E14;
 extern MusicPlayerObj *D_00061E1C;
-extern s32 D_00061E34;
+extern MusicDbRef D_00061E34;
 extern vsh::MessageDialog *D_00061E3C;
 extern paf::PhWidget *D_00061E44;
 extern paf::PhWidget *D_00061E48;
@@ -5918,7 +5925,7 @@ void func_000138F0(MusicList *arg0);
 void func_0001392C(MusicMainListNode **arg0);
 void func_00013984(MusicMainListNode **arg0);
 void func_000139DC(MusicMainListNode **arg0);
-void func_00013A34(s32 arg0, s32 arg1, s32 arg2);
+void func_00013A34(MusicDbRef arg0, s32 arg1, s32 arg2);
 s32 func_00013F78(s32);
 s32 func_00014004(s32);
 s32 func_00014020(void *arg0);
@@ -5942,11 +5949,11 @@ s32 func_00014A68(s32, s32, s32, s32, s32);
 s32 func_00015560(MusicMainObj *arg0);
 s32 func_000155BC(MusicMainObj *arg0, s32 arg1);
 s32 func_000155C8(void);
-s32 func_00015A00(s32, s32, s32, s32, s32);
+s32 func_00015A00(MusicDbRef, s32, s32, s32, s32);
 #if FW_VERSION >= 103 && FW_VERSION < 201 && defined(__cplusplus)
 struct WStr15A64 func_00015A64(struct Obj155E8 *db, s32 item, s32 kind, s32 max);
 #else
-s32 func_00015A64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+s32 func_00015A64(MusicDbRef arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 #endif
 s32 func_00015B1C(void);
 s32 func_00015B4C(void);
@@ -5956,11 +5963,11 @@ s32 func_00016418(s32, struct Node35 *x);
 struct Node34;
 s32 func_000164F0(s32, struct Node34 *);
 s32 func_00016728(s32 arg0, s32 arg1, s32 arg2);
-s32 func_00016774(s32 arg0, s32 arg1, M2C_UNK arg2);
+s32 func_00016774(MusicDbRef arg0, s32 arg1, M2C_UNK arg2);
 s32 func_000167C0(s32 arg0, s32 arg1, M2C_UNK arg2);
 s32 func_0001680C(s32 arg0, s32 arg1, s32 arg2);
-s32 func_00016850(s32 arg0, s32 arg1, M2C_UNK arg2);
-s32 func_0001689C(s32 arg0, s32 arg1);
+s32 func_00016850(MusicDbRef arg0, s32 arg1, M2C_UNK arg2);
+s32 func_0001689C(MusicDbRef arg0, s32 arg1);
 struct Self168F8;
 struct Obj168F8;
 s32 func_000168F8(struct Self168F8 *, struct Obj168F8 *, s32);
@@ -5971,7 +5978,7 @@ s32 func_00016DC8(s32 arg0, s32 arg1);
 s32 func_00016DC8(s32 arg0, s32 arg1, u8 arg2);
 #endif
 struct Obj17104;
-s32 func_00017104(s32, struct Obj17104 *);
+s32 func_00017104(MusicDbRef, struct Obj17104 *);
 s32 func_000171A8(s32, struct Obj_171A8 *arg1, s32);
 #if FW_VERSION == 100 || FW_VERSION >= 152
 s32 func_0001744C(s32, struct List1744C *obj, s32);
@@ -5984,16 +5991,16 @@ s32 func_00016E18(s32 arg0, s32 *arg1, u8 arg2, s32 arg3);
 #else
 s32 func_00016E18(s32, s32, s32);
 #endif
-s32 func_00017BA8(s32 arg0, s32 arg1);
-s32 func_00017BC4(s32, s32, s32);
-s32 func_00017C30(s32, s32, s32);
+s32 func_00017BA8(MusicDbRef arg0, s32 arg1);
+s32 func_00017BC4(MusicDbRef, s32, s32);
+s32 func_00017C30(MusicDbRef, s32, s32);
 void func_00017CF0(s32 arg0, s32 arg1);
 void func_00017D0C(s32 arg0, s32 arg1);
-void func_00017D58(s32 arg0, s32 arg1, u8 arg2);
+void func_00017D58(MusicDbRef arg0, s32 arg1, u8 arg2);
 void func_00017D88(s32 arg0, s32 arg1);
 void func_00017DA4(s32 arg0, s32 arg1);
-void func_00017DC0(s32 arg0, s32 arg1);
-void func_00017DDC(s32 arg0, s32 arg1);
+void func_00017DC0(MusicDbRef arg0, s32 arg1);
+void func_00017DDC(MusicDbRef arg0, s32 arg1);
 s32 func_00017DF8(struct Self17DF8 *obj, struct Tag17DF8 *tag, s32);
 void func_00017F3C(s32 arg0, s32 arg1, void *arg2, s32 arg3);
 s32 func_00017F9C(s32, s32, s32, s32);
@@ -7158,7 +7165,7 @@ void func_0004B928(s32 arg0);
 s32 func_0004B9C0(MusicFlags *arg0);
 s32 func_000257B4(char *arg0);
 s32 func_00025864(s32 arg0);
-s32 func_00017D28(s32 arg0, s32 arg1, u8 arg2);
+s32 func_00017D28(MusicDbRef arg0, s32 arg1, u8 arg2);
 u8 func_0002CF84(void *arg0, s32 arg1);
 void func_0004C200(s32 *arg0);
 void func_0004C230(s32 *arg0, s32 arg1, s32 arg2);

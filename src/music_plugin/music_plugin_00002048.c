@@ -3,6 +3,7 @@
 /* cst[100,103,150,152]: unmerged */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#define MUSIC_DATABASE_PTR
 #include "music_plugin_decls.h"
 #include "music_plugin_playlist.h"
 
@@ -224,7 +225,7 @@ extern "C" void func_000020C4(void) {
         D_00061E1C = 0;
     }
     if (D_00061E34 != 0) {
-        delete (MusicDatabase *) D_00061E34;
+        delete D_00061E34;
         D_00061E34 = 0;
     }
     if (D_00061E10 != 0) {
@@ -462,7 +463,7 @@ extern "C" void func_000020C4(void) {
         D_00061E1C = 0;
     }
     if (D_00061E34 != 0) {
-        delete (MusicDatabase *) D_00061E34;
+        delete D_00061E34;
         D_00061E34 = 0;
     }
     if (D_00061E10 != 0) {
@@ -701,7 +702,7 @@ extern "C" {
 extern Ops61E08 *D_00061E08;
 extern s32 D_00061E10;
 extern s32 D_00061E14;
-extern s32 D_00061E34;
+extern MusicDbRef D_00061E34;
 extern u8 D_000613D4;
 extern u8 D_000613D5;
 extern s32 D_00061358;
@@ -720,6 +721,16 @@ void scePaf_98A6C193(paf::PhXmList *, const paf::SurfaceRCPtr<paf::Surface> &, c
 void func_00003434(u32 arg0);
 void *func_00013858(void *arg0);
 }
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* mark an item as used (or no longer used) by a running icon or jacket picture job */
+static inline void LockItem(MusicDbRef db, s32 item, bool jacket) {
+    func_00017BC4(db, item, jacket ? 0x80 : 0x40);
+}
+static inline void UnlockItem(MusicDbRef db, s32 item, bool jacket) {
+    func_00017C30(db, item, jacket ? 0x80 : 0x40);
+}
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -1245,7 +1256,7 @@ extern paf::SurfaceRCPtr<paf::Surface> D_00061F74;
 extern paf::SurfaceRCPtr<paf::Surface> D_00061F78;
 extern paf::SurfaceRCPtr<paf::Surface> D_00061F7C;
 extern paf::SurfaceRCPtr<paf::Surface> D_00061F80;
-s32 func_000166C4(s32, s32);
+s32 func_000166C4(MusicDbRef, s32);
 s32 func_0001415C(s32);
 s32 func_000140FC(Track10C84 *, s32);
 s32 func_00013EA0(s32);
@@ -1413,7 +1424,7 @@ extern "C" void func_0000400C(paf::PhXmList *list, const vec4 *pos) {
     }
 }
 
-extern "C" s32 func_00017BC4(s32 arg0, s32 arg1, s32 arg2);
+extern "C" s32 func_00017BC4(MusicDbRef arg0, s32 arg1, s32 arg2);
 
 /* mark the tracks of the visible rows (state bit 3) */
 extern "C" void func_0000409C(paf::PhXmList *list, s32 group) {
@@ -1438,7 +1449,7 @@ extern "C" void func_0000409C(paf::PhXmList *list, s32 group) {
     }
 }
 
-extern "C" s32 func_00017BC4(s32 arg0, s32 arg1, s32 arg2);
+extern "C" s32 func_00017BC4(MusicDbRef arg0, s32 arg1, s32 arg2);
 
 /* mark the tracks of the visible rows (state bit 3) */
 extern "C" void func_0000418C(paf::PhXmList *list, s32 group) {
@@ -1873,11 +1884,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C124);
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C140);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C15C);
-
-
-
-
-
 #endif
 
 #if FW_VERSION == 150
@@ -1970,11 +1976,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C124);
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C140);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C15C);
-
-
-
-
-
 #endif
 
 #if FW_VERSION == 103
@@ -2172,7 +2173,7 @@ extern "C" void func_00004408(paf::PhWidget *arg0) {
 }
 
 extern "C" s32 func_00004478(s32 *arg0, s32 arg1) {
-    *(V16_15C1C *)(arg0 + 1) = func_00015C1C(D_00061E34, arg0[0], 1, (void *)arg1, 0);
+    *(V16_15C1C *)(arg0 + 1) = func_00015C1C((Self15C1C *) D_00061E34, arg0[0], 1, (void *)arg1, 0);
     return 0;
 }
 
@@ -2188,9 +2189,9 @@ struct V16_64B4 {
     s32 f8;
     s32 fC;
 };
-extern "C" s32 func_00015BAC(s32, s32, s32);
-extern "C" s32 func_00016088(s32, void *, V16_64B4, u8);
-extern "C" paf::SurfaceRCPtr<paf::Surface> func_00016310(s32, void *, s32, s32);
+extern "C" s32 func_00015BAC(MusicDbRef, s32, s32);
+extern "C" s32 func_00016088(MusicDbRef, void *, V16_64B4, u8);
+extern "C" paf::SurfaceRCPtr<paf::Surface> func_00016310(MusicDbRef, void *, s32, s32);
 extern u8 D_00061E30;
 extern "C" void func_0000BB6C(void);
 extern "C" void func_0000BBE4(void);
@@ -2269,14 +2270,14 @@ extern "C" void func_000044DC(s32 status, JobArg44DC *arg) {
         }
         break;
     }
-    func_00017C30(D_00061E34, (s32) arg->item, 0x80);
+    UnlockItem(D_00061E34, (s32) arg->item, true);
     delete arg;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern u8 D_00061E30;
-extern "C" s32 func_00015BAC(s32, s32, s32);
+extern "C" s32 func_00015BAC(MusicDbRef, s32, s32);
 
 extern "C" void func_000044DC(s32 status, JobArg44DC *arg) {
     switch (status) {
@@ -2307,7 +2308,7 @@ extern "C" void func_000044DC(s32 status, JobArg44DC *arg) {
         }
         break;
     }
-    func_00017C30(D_00061E34, (s32) arg->item, 0x80);
+    UnlockItem(D_00061E34, (s32) arg->item, true);
     delete arg;
 }
 #endif
@@ -2406,10 +2407,10 @@ extern s32 D_000613D0;
 extern s32 D_00061358;
 extern Ops61E08 *D_00061E08;
 extern s32 D_0005BD48;
-void func_00017A80(s32, s32, s32);
+void func_00017A80(MusicDbRef, s32, s32);
 void func_00006764(void);
 void func_000063C4(void);
-s32 func_0001689C(s32, s32);
+s32 func_0001689C(MusicDbRef, s32);
 void func_000046B8(void);
 void func_0000BBE4(void);
 s32 func_0001415C(s32);
@@ -2590,7 +2591,7 @@ extern "C" {
 extern s32 D_000613D0;
 extern char D_0005BD54[];
 void func_000101A8(void);
-s32 func_000166C4(s32, s32);
+s32 func_000166C4(MusicDbRef, s32);
 s32 func_00010C84(void);
 void func_000108B4(void);
 void func_00003E94(s32, s32);
@@ -3020,24 +3021,24 @@ struct JobArg64B4 {
 #endif
 
 #if FW_VERSION == 103
-extern "C" s32 D_00064AF4;
-extern "C" List64B4 D_00064ACC;
-#define MP_JOB_6764 D_00064AF4
-#define MP_LIST_6764 D_00064ACC
+extern "C" s32 D_00061DF0;
+extern "C" List64B4 D_00061DCC;
+#define MP_JOB_6764 D_00061DF0
+#define MP_LIST_6764 D_00061DCC
 #endif
 
 #if FW_VERSION == 150
-extern "C" s32 D_000667F4;
-extern "C" List64B4 D_000667CC;
-#define MP_JOB_6764 D_000667F4
-#define MP_LIST_6764 D_000667CC
+extern "C" s32 D_00061DF0;
+extern "C" List64B4 D_00061DCC;
+#define MP_JOB_6764 D_00061DF0
+#define MP_LIST_6764 D_00061DCC
 #endif
 
 #if FW_VERSION == 152
-extern "C" s32 D_00066174;
-extern "C" List64B4 D_0006614C;
-#define MP_JOB_6764 D_00066174
-#define MP_LIST_6764 D_0006614C
+extern "C" s32 D_00061DF0;
+extern "C" List64B4 D_00061DCC;
+#define MP_JOB_6764 D_00061DF0
+#define MP_LIST_6764 D_00061DCC
 #endif
 
 #if FW_VERSION == 152
@@ -3051,7 +3052,7 @@ extern "C" List64B4 D_0006614C;
 struct WgtVirtC63C;
 extern "C" const char D_0005BE24[];
 extern "C" void func_0000C63C(s32, WgtVirtC63C *, s32);
-extern "C" void SHOW_TRACK_59B4(s32, WgtVirtC63C *, s32);
+extern "C" void SHOW_TRACK_59B4(struct ItemBDF4 *, WgtVirtC63C *, s32);
 /* fills a row of the list: clears its icons, then the track's or the group's own texts */
 extern "C" void func_000059A8(paf::PhWidget *arg0, paf::PhEvent *arg1) {
     paf::PhXmList *list = (arg0 != 0 && arg0->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) arg0 : 0;
@@ -3072,7 +3073,7 @@ extern "C" void func_000059A8(paf::PhWidget *arg0, paf::PhEvent *arg1) {
     s32 item = func_00016850(D_00061E34, D_00061E14, idx);
     switch (((Track10C84 *) item)->type4) {
     case 1:
-        SHOW_TRACK_59B4(item, (WgtVirtC63C *) list, idx);
+        SHOW_TRACK_59B4((ItemBDF4 *) item, (WgtVirtC63C *) list, idx);
         break;
     case 2:
         func_0000C63C(item, (WgtVirtC63C *) list, idx);
@@ -3106,7 +3107,7 @@ extern "C" void func_00005D78(paf::PhWidget *w, paf::PhEvent *ev) {
     }
     for (IterIcon it = MP_LIST_6764.begin(); it != MP_LIST_6764.end();) {
         if (list == (paf::PhXmList *) (*it)->f4 && idx == (*it)->f8) {
-            func_00017C30(D_00061E34, (s32) (*it)->item, 0x40);
+            UnlockItem(D_00061E34, (s32) (*it)->item, false);
             operator delete(*it);
             it = ((IterIcon (*)(List64B4 *, IterIcon)) ERASE_ICON_5D84)(&MP_LIST_6764, it);
         } else {
@@ -3145,7 +3146,7 @@ extern "C" void func_00005EF8(paf::PhWidget *w, paf::PhEvent *ev) {
 struct WgtVirtC63C;
 extern "C" const char D_0005BE24[];
 extern "C" void func_0000C63C(s32, WgtVirtC63C *, s32);
-extern "C" void SHOW_TRACK_59B4(s32, WgtVirtC63C *, s32);
+extern "C" void SHOW_TRACK_59B4(struct ItemBDF4 *, WgtVirtC63C *, s32);
 /* fills a row of the list: clears its icons, then the track's or the group's own texts */
 extern "C" void func_000059B4(paf::PhWidget *arg0, paf::PhEvent *arg1) {
     paf::PhXmList *list = (arg0 != 0 && arg0->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) arg0 : 0;
@@ -3166,7 +3167,7 @@ extern "C" void func_000059B4(paf::PhWidget *arg0, paf::PhEvent *arg1) {
     s32 item = func_00016850(D_00061E34, D_00061E14, idx);
     switch (((Track10C84 *) item)->type4) {
     case 1:
-        SHOW_TRACK_59B4(item, (WgtVirtC63C *) list, idx);
+        SHOW_TRACK_59B4((ItemBDF4 *) item, (WgtVirtC63C *) list, idx);
         break;
     case 2:
         func_0000C63C(item, (WgtVirtC63C *) list, idx);
@@ -3200,7 +3201,7 @@ extern "C" void func_00005D84(paf::PhWidget *w, paf::PhEvent *ev) {
     }
     for (IterIcon it = MP_LIST_6764.begin(); it != MP_LIST_6764.end();) {
         if (list == (paf::PhXmList *) (*it)->f4 && idx == (*it)->f8) {
-            func_00017C30(D_00061E34, (s32) (*it)->item, 0x40);
+            UnlockItem(D_00061E34, (s32) (*it)->item, false);
             operator delete(*it);
             it = ((IterIcon (*)(List64B4 *, IterIcon)) ERASE_ICON_5D84)(&MP_LIST_6764, it);
         } else {
@@ -3239,7 +3240,7 @@ extern "C" void func_00005F04(paf::PhWidget *w, paf::PhEvent *ev) {
 struct WgtVirtC63C;
 extern "C" const char D_0005BE24[];
 extern "C" void func_0000C63C(s32, WgtVirtC63C *, s32);
-extern "C" void SHOW_TRACK_59B4(s32, WgtVirtC63C *, s32);
+extern "C" void SHOW_TRACK_59B4(struct ItemBDF4 *, WgtVirtC63C *, s32);
 /* fills a row of the list: clears its icons, then the track's or the group's own texts */
 extern "C" void func_00005B84(paf::PhWidget *arg0, paf::PhEvent *arg1) {
     paf::PhXmList *list = (arg0 != 0 && arg0->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) arg0 : 0;
@@ -3260,7 +3261,7 @@ extern "C" void func_00005B84(paf::PhWidget *arg0, paf::PhEvent *arg1) {
     s32 item = func_00016850(D_00061E34, D_00061E14, idx);
     switch (((Track10C84 *) item)->type4) {
     case 1:
-        SHOW_TRACK_59B4(item, (WgtVirtC63C *) list, idx);
+        SHOW_TRACK_59B4((ItemBDF4 *) item, (WgtVirtC63C *) list, idx);
         break;
     case 2:
         func_0000C63C(item, (WgtVirtC63C *) list, idx);
@@ -3294,7 +3295,7 @@ extern "C" void func_00005F54(paf::PhWidget *w, paf::PhEvent *ev) {
     }
     for (IterIcon it = MP_LIST_6764.begin(); it != MP_LIST_6764.end();) {
         if (list == (paf::PhXmList *) (*it)->f4 && idx == (*it)->f8) {
-            func_00017C30(D_00061E34, (s32) (*it)->item, 0x40);
+            UnlockItem(D_00061E34, (s32) (*it)->item, false);
             operator delete(*it);
             it = ((IterIcon (*)(List64B4 *, IterIcon)) ERASE_ICON_5D84)(&MP_LIST_6764, it);
         } else {
@@ -3394,7 +3395,6 @@ void func_000058D8(s32 *arg0) {
     func_00017104(D_00061E34, (struct Obj17104 *)*arg0);
 }
 
-
 extern "C" s32 func_000130D8(void *, const void *);
 extern "C" s32 sce_paf_private_wcscmp(const u16 *, const u16 *);
 struct WStrC63C {
@@ -3438,7 +3438,6 @@ struct SurfC63C {
     s32 w;
     s32 h;
 };
-
 
 struct Job32C63C {
     void *item;
@@ -3501,18 +3500,18 @@ extern const u16 D_000021F8[];
 
 s32 func_00013A50(s32);
 s32 func_000141BC(s32);
-s32 func_000165FC(s32, s32);
-s32 func_00016660(s32, s32);
-s32 func_000177DC(s32, void *, s32);
-WStrC63C func_00015ACC(s32, s32);
-WStrC63C func_00015B3C(s32, s32);
+s32 func_000165FC(MusicDbRef, s32);
+s32 func_00016660(MusicDbRef, s32);
+s32 func_000177DC(MusicDbRef, void *, s32);
+WStrC63C func_00015ACC(MusicDbRef, s32);
+WStrC63C func_00015B3C(MusicDbRef, s32);
 s32 sce_paf_private_swprintf(u16 *, s32, const u16 *, ...);
 void func_00013390(List63C4 *);
 void func_000133EC(List63C4 *, Job12C63C **);
 void func_00012FA0(List32C63C *);
 void func_00012FFC(List32C63C *, Job32C63C **);
 s32 func_000172D0(u8 *, s32);
-s32 func_00015BAC(s32, s32, s32);
+s32 func_00015BAC(MusicDbRef, s32, s32);
 void func_0001307C(List63C4 *);
 s32 func_00013EA0(s32);
 s32 func_00014020(void *);
@@ -3648,7 +3647,7 @@ extern "C" void func_000063C4(void) {
 }
 
 extern "C" s32 func_00006450(s32 *arg0, s32 arg1) {
-    *(V16_15C1C *) (arg0 + 4) = func_00015C1C(D_00061E34, arg0[0], 0, (void *)arg1, arg0[3]);
+    *(V16_15C1C *) (arg0 + 4) = func_00015C1C((Self15C1C *) D_00061E34, arg0[0], 0, (void *)arg1, arg0[3]);
     return 0;
 }
 
@@ -3696,7 +3695,49 @@ extern "C" void func_000064B4(s32 status, JobArg64B4 *arg) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000064B4);
+#if FW_VERSION == 103
+#define SHOW_ICON_64B4 func_0001023C
+#elif FW_VERSION == 150
+#define SHOW_ICON_64B4 func_000100AC
+#else
+#define SHOW_ICON_64B4 func_0000FFD0
+#endif
+extern "C" void SHOW_ICON_64B4(struct ItemECC8 *, paf::PhWidget *, s32, paf::SurfaceRCPtr<paf::Surface>);
+extern "C" void func_000064B4(s32 status, JobArg64B4 *arg) {
+    switch (status) {
+    case 0:
+        D_00061DF0 = 0;
+        if (func_00015BAC(D_00061E34, (s32) arg->item, 0) == 0) {
+            { V16_64B4 v = arg->v16; func_00016088(D_00061E34, arg->item, v, 0); }
+            paf::SurfaceRCPtr<paf::Surface> sp = func_00016310(D_00061E34, arg->item, 0, arg->fC);
+            SHOW_ICON_64B4((ItemECC8 *)arg->item, (paf::PhWidget *)arg->f4, arg->f8, sp);
+        } else if (arg->v16.img != NULL) {
+            delete arg->v16.img;
+        }
+        while (D_00061DCC.count != 0) {
+            JobArg64B4 *next = (JobArg64B4 *) D_00061DCC.head->prev->data;
+            func_000131D0(&D_00061DCC);
+            if (func_00015BAC(D_00061E34, (s32) next->item, 0) == 0) {
+                D_00061DF0 = Job_Start(0, (void *) func_00006450, next, 0xFFFD8A95, -1, (void *) func_000064B4);
+                break;
+            }
+            UnlockItem(D_00061E34, (s32) next->item, false);
+            delete next;
+        }
+        break;
+    case 1:
+        break;
+    case 2:
+        if (func_00015BAC(D_00061E34, (s32) arg->item, 0) == 0) {
+            { V16_64B4 v = arg->v16; func_00016088(D_00061E34, arg->item, v, 0); }
+        } else if (arg->v16.img != NULL) {
+            delete arg->v16.img;
+        }
+        break;
+    }
+    UnlockItem(D_00061E34, (s32) arg->item, false);
+    delete arg;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -3714,7 +3755,7 @@ extern "C" void func_00006764(void) {
         register LNode_6764 *t __asm__("$3") = it.p;
         operator delete(t->data);
 #else
-        func_00017C30(D_00061E34, (s32) (*it)->item, 0x40);
+        UnlockItem(D_00061E34, (s32) (*it)->item, false);
         operator delete(*it);
 #endif
     }
@@ -3810,10 +3851,10 @@ extern const char D_0005BEF4[];
 extern const char D_0005BF18[];
 s32 PAF_Resource_DOMGetNodeChildByPos(s32, s32, s32, s32 *);
 s32 PAF_Resource_DOMGetNodeID(s32, s32);
-s32 func_000179E4(s32, s32);
+s32 func_000179E4(MusicDbRef, s32);
 void sceVshCommonGui_ADB52779(s32);
 s32 func_00014020(void *);
-paf::SurfaceRCPtr<paf::Surface> func_00016310(s32, void *, s32, s32);
+paf::SurfaceRCPtr<paf::Surface> func_00016310(MusicDbRef, void *, s32, s32);
 void func_0000ECC8(struct ItemECC8 *, paf::PhWidget *, s32, paf::SurfaceRCPtr<paf::Surface>);
 s32 func_00010C84(void);
 }
@@ -4010,7 +4051,7 @@ struct PhMenuList72C0 {
 };
 
 extern "C" {
-s32 func_000175A0(s32, s32);
+s32 func_000175A0(MusicDbRef, s32);
 }
 
 static inline PhMenuList72C0 *cast_menu_list_72C0(paf::PhWidget *w) {
@@ -4092,10 +4133,10 @@ extern "C" void func_000072C0(paf::PhWidget *w) {
 extern "C" {
 extern char D_0005BD54[];
 void sceVshCommonGui_ADB52779(s32);
-s32 func_00016850(s32, s32, s32);
-s32 func_000179E4(s32, s32);
+s32 func_00016850(MusicDbRef, s32, s32);
+s32 func_000179E4(MusicDbRef, s32);
 s32 func_0001415C(s32);
-void func_00017984(s32, s32, s32);
+void func_00017984(MusicDbRef, s32, s32);
 }
 
 static inline s32 v_is_inherit_7408(paf::PhWidget *w, const char *t) {
@@ -4140,8 +4181,8 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00007408);
 
 #if FW_VERSION < 201
 extern "C" {
-s32 func_00016850(s32, s32, s32);
-s32 func_000177DC(s32, void *, s32);
+s32 func_00016850(MusicDbRef, s32, s32);
+s32 func_000177DC(MusicDbRef, void *, s32);
 s32 func_000140C0(s32);
 }
 #endif
@@ -4198,7 +4239,7 @@ void func_000076D0(paf::PhWidget *arg0) {
 
 #if FW_VERSION < 201
 extern "C" {
-s32 func_00016850(s32, s32, s32);
+s32 func_00016850(MusicDbRef, s32, s32);
 void func_0000E1A8(void *, struct WgtVirtE1A8 *);
 void func_0000DCFC(void *, paf::PhWidget *w);
 void func_0000DAB4(void *, paf::PhWidget *w);
@@ -4477,7 +4518,7 @@ struct Arg1_7C28 {
     W4_7C28 *w4;
     s32 w8;
 };
-extern "C" void func_00017DDC(s32, s32);
+extern "C" void func_00017DDC(MusicDbRef, s32);
 extern const u16 *D_00061F94;
 extern "C" char PRX_ZERO;
 struct Alloc_7C28 { ~Alloc_7C28() {} };
@@ -4688,7 +4729,7 @@ extern "C" void func_00007D44(paf::PhWidget *arg0) {
     u16 buf[0x32];
     WStr7D44 title;
     paf::PhWidget *w = panel->GetChild(0);
-    title = ((WStr7D44 (*)(s32, void *, s32, s32))func_00015A64)(D_00061E34, entry, 1, 0x80);
+    title = ((WStr7D44 (*)(MusicDbRef, void *, s32, s32))func_00015A64)(D_00061E34, entry, 1, 0x80);
     setLabel7D44(w, (title != ((const u16 *)D_000021EC)) ? WStr7D44(title) : WStr7D44((const u16 *)D_00061F94));
 
     w = panel->GetChild(1);
@@ -4696,9 +4737,9 @@ extern "C" void func_00007D44(paf::PhWidget *arg0) {
     if (isDir) {
         vsh::BusyIcon_Inc();
         JobArg7D44 *ja = new JobArg7D44;
+        ja->entry = entry;
         ja->w1 = w;
         ja->f08 = 0;
-        ja->entry = entry;
         setLabel7D44(w, WStr7D44(((const u16 *)D_000021EC)));
         func_00017DC0(D_00061E34, (s32)ja->entry);
         D_00061DE4 = Job_Start(0, (s32 *)func_00007BC8, ja, -1, -1, (s32 *)func_00007C28);
@@ -4762,7 +4803,7 @@ extern "C" void func_00007D44(paf::PhWidget *arg0) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 // music_plugin_00002048.c:3861
-extern "C" const u16 *func_00016244(s32, s32);
+extern "C" const u16 *func_00016244(MusicDbRef, s32);
 
 extern "C" void func_00007D44(paf::PhWidget *arg0) {
     paf::PhScene *scene = WIDGET_CAST_7D44(paf::PhScene, arg0);
@@ -4784,9 +4825,9 @@ extern "C" void func_00007D44(paf::PhWidget *arg0) {
     if (isDir) {
         vsh::BusyIcon_Inc();
         JobArg7D44 *ja = new JobArg7D44;
+        ja->entry = entry;
         ja->w1 = w;
         ja->f08 = 0;
-        ja->entry = entry;
         func_00017BC4(D_00061E34, (s32)ja->entry, 4);
         D_00061DE4 = Job_Start(0, (s32 *)func_00007BC8, ja, -1, -1, (s32 *)func_00007C28);
     } else {
@@ -5012,7 +5053,7 @@ extern Ops61E08 *D_00061E08;
 extern const char D_0005BF18[];
 void func_0000B7E8(s32);
 void func_0000B3CC(void);
-s32 func_000166C4(s32, s32);
+s32 func_000166C4(MusicDbRef, s32);
 }
 #endif
 
@@ -5200,14 +5241,14 @@ struct V1E14_8B9C {
     virtual s32 v38(Obj8B9C *, u8);
 };
 
-extern s32 D_00061E34;
+extern MusicDbRef D_00061E34;
 extern s32 D_00061E18;
 extern u8 D_00061E33;
 extern "C" s32 func_00014300(void);
 #if FW_VERSION < 103
-extern "C" s32 func_00016D58(s32, s32);
+extern "C" s32 func_00016D58(MusicDbRef, s32);
 #else
-extern "C" s32 func_00016D58(s32, s32 *, u8);
+extern "C" s32 func_00016D58(MusicDbRef, s32 *, u8);
 #endif
 
 static inline bool has_str_8b9c(const char *s) {
@@ -5391,7 +5432,7 @@ extern "C" s32 func_00008B9C(void) {
         return ret;
     }
     u8 flag = 0;
-    s32 p34 = D_00061E34;
+    MusicDbRef p34 = D_00061E34;
     s32 p18 = D_00061E18;
     Obj8B9C *obj = (Obj8B9C *) func_00016850(p34, D_00061E14, p18);
     func_00016D58(D_00061E34, (s32) obj);
@@ -5965,27 +6006,7 @@ extern "C" void func_000097F8(s32 arg0, u32 *arg1) {
 #endif
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2B8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2C8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2D8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2F0);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2B8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2C8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2D8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2F0);
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2B8);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2C8);
@@ -6207,7 +6228,7 @@ extern "C" void func_00009BA8(paf::PhWidget *w, s32 arg1, s32 arg2, paf::PhXmLis
 
 #if FW_VERSION < 201
 extern "C" s32 func_00009C78(s32 *arg0, s32 arg1) {
-    *(V16_15C1C *) (arg0 + 2) = func_00015C1C(D_00061E34, arg0[0], 0, (void *)arg1, 0x40);
+    *(V16_15C1C *) (arg0 + 2) = func_00015C1C((Self15C1C *) D_00061E34, arg0[0], 0, (void *)arg1, 0x40);
     return 0;
 }
 
@@ -6295,7 +6316,59 @@ extern "C" void func_00009CDC(s32 status, IconJobArg *arg) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00009CDC);
+extern "C" void func_00009CDC(s32 status, IconJobArg *arg) {
+    switch (status) {
+    case 0:
+        D_00061DF4 = 0;
+        if (func_00015BAC(D_00061E34, (s32) arg->item, 0) == 0) {
+            { V16_64B4 v = arg->v16; func_00016088(D_00061E34, arg->item, v, 0); }
+            if (func_000140FC((Track10C84 *) arg->item, D_00061E24) != 0) {
+                paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, arg->item, 0, 0x40);
+                bool hasSurf = (surf.ptr != NULL);
+                if (hasSurf) {
+                    arg->icon->SetStyle(7, 0x19, 3);
+                    arg->icon->SetStyle(0xE, 0x19, 3);
+                    arg->icon->SetTexture(surf, 0);
+                    arg->icon->SetTexture(D_00061F84, 7);
+                    arg->icon->SetTexture(D_00061F88, 0xE);
+                    ((paf::PhXmItem *) arg->icon)->AnimIconMove(vec4(-26.0f, 40.0f, 0.0f, 1.0f), 0.0f, 0.0f);
+                    ((paf::PhXmItem *) arg->icon)->PlayerStart(0.0f, 0.0f, vec4(-99.0f, 96.0f, 0.0f, 1.0f));
+                    arg->icon->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 1);
+                    arg->icon->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 0x11);
+                    arg->icon->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 0x14);
+                    arg->icon->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 0x12);
+                    arg->icon->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 0x15);
+                    arg->icon->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 0x13);
+                    arg->icon->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 0x16);
+                }
+            }
+        } else if (arg->v16.img != NULL) {
+            delete arg->v16.img;
+        }
+        while (D_00061DD8.count != 0) {
+            IconJobArg *next = D_00061DD8.head->prev->data;
+            func_000132D8(&D_00061DD8);
+            if (func_00015BAC(D_00061E34, (s32) next->item, 0) == 0) {
+                D_00061DF4 = Job_Start(0, (void *) func_00009C78, next, 0xFFFD8A95, -1, (void *) func_00009CDC);
+                break;
+            }
+            UnlockItem(D_00061E34, (s32) next->item, false);
+            delete next;
+        }
+        break;
+    case 1:
+        break;
+    case 2:
+        if (func_00015BAC(D_00061E34, (s32) arg->item, 0) == 0) {
+            { V16_64B4 v = arg->v16; func_00016088(D_00061E34, arg->item, v, 0); }
+        } else if (arg->v16.img != NULL) {
+            delete arg->v16.img;
+        }
+        break;
+    }
+    UnlockItem(D_00061E34, (s32) arg->item, false);
+    delete arg;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -6316,24 +6389,24 @@ struct LIter_A24C {
 #endif
 
 #if FW_VERSION == 103
-extern "C" s32 D_00064AF8;
-extern "C" IconJobList D_00064AD8;
-#define MP_JOB_A24C D_00064AF8
-#define MP_LIST_A24C D_00064AD8
+extern "C" s32 D_00061DF4;
+extern "C" IconJobList D_00061DD8;
+#define MP_JOB_A24C D_00061DF4
+#define MP_LIST_A24C D_00061DD8
 #endif
 
 #if FW_VERSION == 150
-extern "C" s32 D_000667F8;
-extern "C" IconJobList D_000667D8;
-#define MP_JOB_A24C D_000667F8
-#define MP_LIST_A24C D_000667D8
+extern "C" s32 D_00061DF4;
+extern "C" IconJobList D_00061DD8;
+#define MP_JOB_A24C D_00061DF4
+#define MP_LIST_A24C D_00061DD8
 #endif
 
 #if FW_VERSION == 152
-extern "C" s32 D_00066178;
-extern "C" IconJobList D_00066158;
-#define MP_JOB_A24C D_00066178
-#define MP_LIST_A24C D_00066158
+extern "C" s32 D_00061DF4;
+extern "C" IconJobList D_00061DD8;
+#define MP_JOB_A24C D_00061DF4
+#define MP_LIST_A24C D_00061DD8
 #endif
 
 #if FW_VERSION < 201
@@ -6348,7 +6421,7 @@ extern "C" void func_0000A24C(void) {
         register LNode_A24C *t __asm__("$3") = it.node;
         operator delete(t->data);
 #else
-        func_00017C30(D_00061E34, (s32) (*it)->item, 0x40);
+        UnlockItem(D_00061E34, (s32) (*it)->item, false);
         operator delete(*it);
 #endif
     }
@@ -7350,7 +7423,7 @@ extern "C" void func_0000B014(paf::PhWidget *arg0) {
 
 #if FW_VERSION < 201
 extern u8 D_00061E30;
-extern "C" s32 func_00015BAC(s32, s32, s32);
+extern "C" s32 func_00015BAC(MusicDbRef, s32, s32);
 extern "C" void func_0000BB6C(void);
 #endif
 
@@ -7759,7 +7832,7 @@ extern "C" void func_0000BBE4(void) {
 struct JobArg44DC;
 extern "C" {
 extern s32 D_00061DE8;
-paf::SurfaceRCPtr<paf::Surface> func_00016310(s32, void *, s32, s32);
+paf::SurfaceRCPtr<paf::Surface> func_00016310(MusicDbRef, void *, s32, s32);
 #if FW_VERSION != 100
 void func_000044DC(s32 status, struct JobArg44DC *arg);
 #endif
@@ -7774,6 +7847,28 @@ struct JobArgBC90 {
 };
 #endif
 
+#if FW_VERSION < 201
+struct WStrDAB4;
+namespace paf {
+WStrDAB4 FormatString(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);
+}
+
+struct ItemBDF4 {
+#if FW_VERSION >= 150
+    u8 pad0[0x5C];
+#else
+    u8 pad0[0x58];
+#endif
+    s32 f58;
+#if FW_VERSION >= 103
+    u8 pad5C[0x2C];
+#else
+    u8 pad5C[0x28];
+#endif
+    char *f84;
+};
+#endif
+
 #if FW_VERSION == 152
 // music_plugin_00002048.c:6410
 extern "C" void func_0000BC90(void *arg0) {
@@ -7781,7 +7876,7 @@ extern "C" void func_0000BC90(void *arg0) {
     if (func_00015BAC(D_00061E34, (s32) arg0, 1) == 0) {
         JobArgBC90 *j = new JobArgBC90;
         j->a0 = arg0;
-        func_00017BC4(D_00061E34, (s32) arg0, 0x80);
+        LockItem(D_00061E34, (s32) arg0, true);
         D_00061DE8 = Job_Start(0, (void *) func_00004478, j, 0xFFFD8A96, -1, (void *) func_000044DC);
     } else {
         paf::SurfaceRCPtr<paf::Surface> tex = func_00016310(D_00061E34, arg0, 1, 0);
@@ -7797,7 +7892,131 @@ extern "C" void func_0000BC90(void *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000D064);
+extern "C" const u16 *func_00016244(MusicDbRef, s32);
+/* fills one list entry for a track group; an icon that is not loaded yet is left to a job */
+extern "C" void func_0000D064(ItemBDF4 *item, WgtVirtC63C *list, s32 idx) {
+    u16 buf[10];
+    WStrC63C str;
+    s32 iconSize = 0x40;
+    s32 count = func_000165FC(D_00061E34, (s32)item);
+    s32 rating = 20;
+#if FW_VERSION >= 150
+    if (func_00013EA0((s32)item) < 3U) {
+#else
+    if (func_00013EA0((s32)item) == 3) {
+        func_0000B7E8(func_00014020(item));
+        return;
+    }
+    {
+#endif
+        if (item->f58 == 5) {
+            iconSize = 0x50;
+            rating = func_000177DC(D_00061E34, item, func_000179E4(D_00061E34, (s32)item));
+        }
+        func_000012F0(&str, func_00016244(D_00061E34, (s32)item));
+        list->vB0((str != (const u16 *)D_000021EC) ? WStrC63C(str) : WStrC63C((const u16 *)D_00061F94), (idx << 16) | 4);
+        sce_paf_private_swprintf(buf, 10, D_000021F8, count);
+#if FW_VERSION >= 150
+        str = ((WStrC63C (*)(const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *))&paf::FormatString)((count == 1) ? D_00061FA0 : D_00061FA4, buf, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0);
+#else
+        str = ((WStrC63C (*)(const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *))&paf::FormatString)((count > 1) ? D_00061FA4 : D_00061FA0, buf, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0);
+#endif
+        list->vB0(str, (idx << 16) | 5);
+
+        if (func_00015BAC(D_00061E34, (s32)item, 0) == 0) {
+            Job32C63C *job;
+            if ((u32)D_00061DCC.count < 25) {
+                job = new Job32C63C();
+            } else {
+                job = (Job32C63C *)D_00061DCC.head->next->data;
+                func_00012FA0((List32C63C *)&D_00061DCC);
+                UnlockItem(D_00061E34, (s32)job->item, false);
+            }
+            job->item = item;
+            job->list = list;
+            job->idx = idx;
+            job->iconSize = iconSize;
+            LockItem(D_00061E34, (s32)item, false);
+            if (D_00061DF0 == 0) {
+                D_00061DF0 = Job_Start(0, (void *)func_00006450, job, 0xFFFD8A95, -1, (void *)func_000064B4);
+            } else {
+                func_00012FFC((List32C63C *)&D_00061DCC, &job);
+            }
+            if (item->f58 == 5) {
+                list->vA8(D_00061F60, idx << 16);
+#if FW_VERSION >= 150
+                list->vA8(D_00066974, (idx << 16) | 7);
+#else
+                list->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (idx << 16) | 7);
+#endif
+                list->vA8(D_00061F64, (idx << 16) | 0xE);
+            } else {
+                if (item->f58 == 4) {
+                    if (item->f84 != NULL && *item->f84 != '\0') {
+                        list->vA8(D_00061F54, idx << 16);
+                    } else {
+                        list->vA8(D_00061F50, idx << 16);
+                    }
+                } else {
+                    list->vA8(D_00061F4C, idx << 16);
+                }
+                list->vA8(D_00061F58, (idx << 16) | 7);
+                list->vA8(D_00061F5C, (idx << 16) | 0xE);
+            }
+        } else {
+            paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, iconSize);
+            if (item->f58 == 5) {
+                list->v7C((idx << 16) | 7, 0x19, 3);
+                list->v7C((idx << 16) | 0xE, 0x19, 3);
+                if (surf.ptr != NULL) {
+                    list->vA8(surf, idx << 16);
+                } else {
+                    list->vA8(D_00061F68, idx << 16);
+                }
+                list->vA8(D_00061F84, (idx << 16) | 7);
+                list->vA8(D_00061F88, (idx << 16) | 0xE);
+            } else {
+                if (surf.ptr != NULL) {
+                    list->vA8(D_00064C60, idx << 16);
+                    list->vA8(surf, (idx << 16) | 1);
+                    vec4 uv(0.0f, 0.0f, 1.0f, 1.0f);
+                    f32 width = (f32) surf.ptr->width;
+                    f32 height = (f32) surf.ptr->height;
+                    if (width < height) {
+                        uv.w = width / height;
+                        uv.y = (1.0 - uv.w) * 0.5;
+                    } else {
+                        uv.z = height / width;
+                        uv.x = (1.0 - uv.z) * 0.5;
+                    }
+                    list->v84((idx << 16) | 1, 0x17, uv);
+                    list->v84((idx << 16) | 1, 0x12, vec4(24.0f, 24.0f, 0.0f, 1.0f));
+                } else if (item->f58 == 4) {
+                    if (item->f84 != NULL && *item->f84 != '\0') {
+                        list->vA8(D_00061F54, idx << 16);
+                    } else {
+                        list->vA8(D_00061F50, idx << 16);
+                    }
+                } else {
+                    list->vA8(D_00061F4C, idx << 16);
+                }
+                list->vA8(D_00061F58, (idx << 16) | 7);
+                list->vA8(D_00061F5C, (idx << 16) | 0xE);
+            }
+        }
+        list->v84((idx << 16) | 1, 0x10, vec4(-3.0f, -3.0f, 0.0f, 1.0f));
+        list->v7C((idx << 16) | 1, 6, 1);
+        list->vA8(D_00061F8C, (idx << 16) | 0xA);
+        list->vA8(D_00061F90, (idx << 16) | 0xB);
+    }
+    list->vA8((rating < 20) ? D_00061E9C[rating] : paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (idx << 16) | 2);
+    list->vA8((rating < 20) ? D_00061EEC[rating] : paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (idx << 16) | 0xF);
+    if (func_0001415C((s32)item) != 0) {
+        ((paf::PhXmList *)list)->AnimIconPlay(idx, 0.5f);
+    } else {
+        ((paf::PhXmList *)list)->AnimIconStop(idx);
+    }
+}
 #endif
 
 #if FW_VERSION == 150
@@ -7807,7 +8026,7 @@ extern "C" void func_0000BC90(void *arg0) {
     if (func_00015BAC(D_00061E34, (s32) arg0, 1) == 0) {
         JobArgBC90 *j = new JobArgBC90;
         j->a0 = arg0;
-        func_00017BC4(D_00061E34, (s32) arg0, 0x80);
+        LockItem(D_00061E34, (s32) arg0, true);
         D_00061DE8 = Job_Start(0, (void *) func_00004478, j, 0xFFFD8A96, -1, (void *) func_000044DC);
     } else {
         paf::SurfaceRCPtr<paf::Surface> tex = func_00016310(D_00061E34, arg0, 1, 0);
@@ -7823,7 +8042,131 @@ extern "C" void func_0000BC90(void *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000D09C);
+extern "C" const u16 *func_00016244(MusicDbRef, s32);
+/* fills one list entry for a track group; an icon that is not loaded yet is left to a job */
+extern "C" void func_0000D09C(ItemBDF4 *item, WgtVirtC63C *list, s32 idx) {
+    u16 buf[10];
+    WStrC63C str;
+    s32 iconSize = 0x40;
+    s32 count = func_000165FC(D_00061E34, (s32)item);
+    s32 rating = 20;
+#if FW_VERSION >= 150
+    if (func_00013EA0((s32)item) < 3U) {
+#else
+    if (func_00013EA0((s32)item) == 3) {
+        func_0000B7E8(func_00014020(item));
+        return;
+    }
+    {
+#endif
+        if (item->f58 == 5) {
+            iconSize = 0x50;
+            rating = func_000177DC(D_00061E34, item, func_000179E4(D_00061E34, (s32)item));
+        }
+        func_000012F0(&str, func_00016244(D_00061E34, (s32)item));
+        list->vB0((str != (const u16 *)D_000021EC) ? WStrC63C(str) : WStrC63C((const u16 *)D_00061F94), (idx << 16) | 4);
+        sce_paf_private_swprintf(buf, 10, D_000021F8, count);
+#if FW_VERSION >= 150
+        str = ((WStrC63C (*)(const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *))&paf::FormatString)((count == 1) ? D_00061FA0 : D_00061FA4, buf, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0);
+#else
+        str = ((WStrC63C (*)(const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *))&paf::FormatString)((count > 1) ? D_00061FA4 : D_00061FA0, buf, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0);
+#endif
+        list->vB0(str, (idx << 16) | 5);
+
+        if (func_00015BAC(D_00061E34, (s32)item, 0) == 0) {
+            Job32C63C *job;
+            if ((u32)D_00061DCC.count < 25) {
+                job = new Job32C63C();
+            } else {
+                job = (Job32C63C *)D_00061DCC.head->next->data;
+                func_00012FA0((List32C63C *)&D_00061DCC);
+                UnlockItem(D_00061E34, (s32)job->item, false);
+            }
+            job->item = item;
+            job->list = list;
+            job->idx = idx;
+            job->iconSize = iconSize;
+            LockItem(D_00061E34, (s32)item, false);
+            if (D_00061DF0 == 0) {
+                D_00061DF0 = Job_Start(0, (void *)func_00006450, job, 0xFFFD8A95, -1, (void *)func_000064B4);
+            } else {
+                func_00012FFC((List32C63C *)&D_00061DCC, &job);
+            }
+            if (item->f58 == 5) {
+                list->vA8(D_00061F60, idx << 16);
+#if FW_VERSION >= 150
+                list->vA8(D_00066974, (idx << 16) | 7);
+#else
+                list->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (idx << 16) | 7);
+#endif
+                list->vA8(D_00061F64, (idx << 16) | 0xE);
+            } else {
+                if (item->f58 == 4) {
+                    if (item->f84 != NULL && *item->f84 != '\0') {
+                        list->vA8(D_00061F54, idx << 16);
+                    } else {
+                        list->vA8(D_00061F50, idx << 16);
+                    }
+                } else {
+                    list->vA8(D_00061F4C, idx << 16);
+                }
+                list->vA8(D_00061F58, (idx << 16) | 7);
+                list->vA8(D_00061F5C, (idx << 16) | 0xE);
+            }
+        } else {
+            paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, iconSize);
+            if (item->f58 == 5) {
+                list->v7C((idx << 16) | 7, 0x19, 3);
+                list->v7C((idx << 16) | 0xE, 0x19, 3);
+                if (surf.ptr != NULL) {
+                    list->vA8(surf, idx << 16);
+                } else {
+                    list->vA8(D_00061F68, idx << 16);
+                }
+                list->vA8(D_00061F84, (idx << 16) | 7);
+                list->vA8(D_00061F88, (idx << 16) | 0xE);
+            } else {
+                if (surf.ptr != NULL) {
+                    list->vA8(D_00064C60, idx << 16);
+                    list->vA8(surf, (idx << 16) | 1);
+                    vec4 uv(0.0f, 0.0f, 1.0f, 1.0f);
+                    f32 width = (f32) surf.ptr->width;
+                    f32 height = (f32) surf.ptr->height;
+                    if (width < height) {
+                        uv.w = width / height;
+                        uv.y = (1.0 - uv.w) * 0.5;
+                    } else {
+                        uv.z = height / width;
+                        uv.x = (1.0 - uv.z) * 0.5;
+                    }
+                    list->v84((idx << 16) | 1, 0x17, uv);
+                    list->v84((idx << 16) | 1, 0x12, vec4(24.0f, 24.0f, 0.0f, 1.0f));
+                } else if (item->f58 == 4) {
+                    if (item->f84 != NULL && *item->f84 != '\0') {
+                        list->vA8(D_00061F54, idx << 16);
+                    } else {
+                        list->vA8(D_00061F50, idx << 16);
+                    }
+                } else {
+                    list->vA8(D_00061F4C, idx << 16);
+                }
+                list->vA8(D_00061F58, (idx << 16) | 7);
+                list->vA8(D_00061F5C, (idx << 16) | 0xE);
+            }
+        }
+        list->v84((idx << 16) | 1, 0x10, vec4(-3.0f, -3.0f, 0.0f, 1.0f));
+        list->v7C((idx << 16) | 1, 6, 1);
+        list->vA8(D_00061F8C, (idx << 16) | 0xA);
+        list->vA8(D_00061F90, (idx << 16) | 0xB);
+    }
+    list->vA8((rating < 20) ? D_00061E9C[rating] : paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (idx << 16) | 2);
+    list->vA8((rating < 20) ? D_00061EEC[rating] : paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (idx << 16) | 0xF);
+    if (func_0001415C((s32)item) != 0) {
+        ((paf::PhXmList *)list)->AnimIconPlay(idx, 0.5f);
+    } else {
+        ((paf::PhXmList *)list)->AnimIconStop(idx);
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -7859,7 +8202,7 @@ extern "C" void func_0000BC90(void *arg0) {
         if (D_00061DE8 != 0) {
             Job_Cancel2(0, D_00061DE8);
         }
-        func_00017BC4(D_00061E34, (s32) j->a0, 0x80);
+        LockItem(D_00061E34, (s32) j->a0, true);
         D_00061DE8 = Job_Start(0, (void *) func_00004478, j, 0xFFFD8A96, -1, (void *) func_000044DC);
     } else {
         paf::SurfaceRCPtr<paf::Surface> tex = func_00016310(D_00061E34, arg0, 1, 0);
@@ -7875,21 +8218,131 @@ extern "C" void func_0000BC90(void *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000D180);
+extern "C" const u16 *func_00016244(MusicDbRef, s32);
+/* fills one list entry for a track group; an icon that is not loaded yet is left to a job */
+extern "C" void func_0000D180(ItemBDF4 *item, WgtVirtC63C *list, s32 idx) {
+    u16 buf[10];
+    WStrC63C str;
+    s32 iconSize = 0x40;
+    s32 count = func_000165FC(D_00061E34, (s32)item);
+    s32 rating = 20;
+#if FW_VERSION >= 150
+    if (func_00013EA0((s32)item) < 3U) {
+#else
+    if (func_00013EA0((s32)item) == 3) {
+        func_0000B7E8(func_00014020(item));
+        return;
+    }
+    {
 #endif
+        if (item->f58 == 5) {
+            iconSize = 0x50;
+            rating = func_000177DC(D_00061E34, item, func_000179E4(D_00061E34, (s32)item));
+        }
+        func_000012F0(&str, func_00016244(D_00061E34, (s32)item));
+        list->vB0((str != (const u16 *)D_000021EC) ? WStrC63C(str) : WStrC63C((const u16 *)D_00061F94), (idx << 16) | 4);
+        sce_paf_private_swprintf(buf, 10, D_000021F8, count);
+#if FW_VERSION >= 150
+        str = ((WStrC63C (*)(const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *))&paf::FormatString)((count == 1) ? D_00061FA0 : D_00061FA4, buf, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0);
+#else
+        str = ((WStrC63C (*)(const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *, const u16 *))&paf::FormatString)((count > 1) ? D_00061FA4 : D_00061FA0, buf, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0, (const u16 *)0);
+#endif
+        list->vB0(str, (idx << 16) | 5);
 
-#if FW_VERSION < 201
-struct WStrDAB4;
-namespace paf {
-WStrDAB4 FormatString(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);
+        if (func_00015BAC(D_00061E34, (s32)item, 0) == 0) {
+            Job32C63C *job;
+            if ((u32)D_00061DCC.count < 25) {
+                job = new Job32C63C();
+            } else {
+                job = (Job32C63C *)D_00061DCC.head->next->data;
+                func_00012FA0((List32C63C *)&D_00061DCC);
+                UnlockItem(D_00061E34, (s32)job->item, false);
+            }
+            job->item = item;
+            job->list = list;
+            job->idx = idx;
+            job->iconSize = iconSize;
+            LockItem(D_00061E34, (s32)item, false);
+            if (D_00061DF0 == 0) {
+                D_00061DF0 = Job_Start(0, (void *)func_00006450, job, 0xFFFD8A95, -1, (void *)func_000064B4);
+            } else {
+                func_00012FFC((List32C63C *)&D_00061DCC, &job);
+            }
+            if (item->f58 == 5) {
+                list->vA8(D_00061F60, idx << 16);
+#if FW_VERSION >= 150
+                list->vA8(D_00066974, (idx << 16) | 7);
+#else
+                list->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (idx << 16) | 7);
+#endif
+                list->vA8(D_00061F64, (idx << 16) | 0xE);
+            } else {
+                if (item->f58 == 4) {
+                    if (item->f84 != NULL && *item->f84 != '\0') {
+                        list->vA8(D_00061F54, idx << 16);
+                    } else {
+                        list->vA8(D_00061F50, idx << 16);
+                    }
+                } else {
+                    list->vA8(D_00061F4C, idx << 16);
+                }
+                list->vA8(D_00061F58, (idx << 16) | 7);
+                list->vA8(D_00061F5C, (idx << 16) | 0xE);
+            }
+        } else {
+            paf::SurfaceRCPtr<paf::Surface> surf = func_00016310(D_00061E34, item, 0, iconSize);
+            if (item->f58 == 5) {
+                list->v7C((idx << 16) | 7, 0x19, 3);
+                list->v7C((idx << 16) | 0xE, 0x19, 3);
+                if (surf.ptr != NULL) {
+                    list->vA8(surf, idx << 16);
+                } else {
+                    list->vA8(D_00061F68, idx << 16);
+                }
+                list->vA8(D_00061F84, (idx << 16) | 7);
+                list->vA8(D_00061F88, (idx << 16) | 0xE);
+            } else {
+                if (surf.ptr != NULL) {
+                    list->vA8(D_00064C60, idx << 16);
+                    list->vA8(surf, (idx << 16) | 1);
+                    vec4 uv(0.0f, 0.0f, 1.0f, 1.0f);
+                    f32 width = (f32) surf.ptr->width;
+                    f32 height = (f32) surf.ptr->height;
+                    if (width < height) {
+                        uv.w = width / height;
+                        uv.y = (1.0 - uv.w) * 0.5;
+                    } else {
+                        uv.z = height / width;
+                        uv.x = (1.0 - uv.z) * 0.5;
+                    }
+                    list->v84((idx << 16) | 1, 0x17, uv);
+                    list->v84((idx << 16) | 1, 0x12, vec4(24.0f, 24.0f, 0.0f, 1.0f));
+                } else if (item->f58 == 4) {
+                    if (item->f84 != NULL && *item->f84 != '\0') {
+                        list->vA8(D_00061F54, idx << 16);
+                    } else {
+                        list->vA8(D_00061F50, idx << 16);
+                    }
+                } else {
+                    list->vA8(D_00061F4C, idx << 16);
+                }
+                list->vA8(D_00061F58, (idx << 16) | 7);
+                list->vA8(D_00061F5C, (idx << 16) | 0xE);
+            }
+        }
+        list->v84((idx << 16) | 1, 0x10, vec4(-3.0f, -3.0f, 0.0f, 1.0f));
+        list->v7C((idx << 16) | 1, 6, 1);
+        list->vA8(D_00061F8C, (idx << 16) | 0xA);
+        list->vA8(D_00061F90, (idx << 16) | 0xB);
+    }
+    list->vA8((rating < 20) ? D_00061E9C[rating] : paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (idx << 16) | 2);
+    list->vA8((rating < 20) ? D_00061EEC[rating] : paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (idx << 16) | 0xF);
+    if (func_0001415C((s32)item) != 0) {
+        ((paf::PhXmList *)list)->AnimIconPlay(idx, 0.5f);
+    } else {
+        ((paf::PhXmList *)list)->AnimIconStop(idx);
+    }
 }
-
-struct ItemBDF4 {
-    u8 pad0[0x58];
-    s32 f58;
-    u8 pad5C[0x28];
-    char *f84;
-};
 #endif
 
 #if FW_VERSION == 100
@@ -8113,7 +8566,132 @@ extern "C" void func_0000C63C(s32 item, WgtVirtC63C *list, s32 idx) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000C63C);
+extern "C" void func_00005900(s32 status, Job12C63C *job, s32 arg2, s32 result);
+extern "C" const u16 *func_00016244(MusicDbRef, s32);
+extern "C" const u16 *func_00016290(MusicDbRef, s32);
+extern "C" s32 func_00017BC4(MusicDbRef, s32, s32);
+
+extern "C" void func_0000C63C(s32 item, WgtVirtC63C *list, s32 idx) {
+    WStrC63C str;
+    paf::SurfaceRCPtr<paf::Surface> surf((paf::Surface *)NULL);
+    s32 status = 0;
+    s32 rating = 0x14;
+
+    if (func_000172D0((u8 *)D_00061E34, item) == 0) {
+        Job12C63C *job;
+        if ((u32)D_00061DC0.size < 25) {
+            job = new Job12C63C;
+        } else {
+            job = D_00061DC0.head->next->val;
+            func_00013390(&D_00061DC0);
+        }
+        job->item = (void *)item;
+        job->list = list;
+        job->idx = idx;
+        if (D_00061DEC == 0) {
+            D_00061DEC = Job_Start(0, (void *)func_000058D8, job, 0xFFFD8A94, -1, (void *)func_00005900);
+        } else {
+            func_000133EC(&D_00061DC0, &job);
+        }
+    } else {
+        status = func_00013EA0(item);
+        if (status == 0) {
+            rating = func_00013A50(item);
+            func_000012F0(&str, func_00016244(D_00061E34, item));
+            list->vB0((str != (const u16 *)D_000021EC) ? WStrC63C(str) : WStrC63C((const u16 *)D_00061F94), (idx << 16) | 4);
+            func_000012F0(&str, func_00016290(D_00061E34, item));
+            list->vB0((str != (const u16 *)D_000021EC) ? WStrC63C(str) : WStrC63C((const u16 *)D_00061F94), (idx << 16) | 5);
+            if (func_00015BAC(D_00061E34, item, 0) == 0) {
+                Job32C63C *job;
+                if ((u32)D_00061DCC.count < 25) {
+                    job = new Job32C63C();
+                } else {
+                    job = (Job32C63C *)D_00061DCC.head->next->data;
+                    func_00012FA0((List32C63C *)&D_00061DCC);
+                    UnlockItem(D_00061E34, (s32)job->item, false);
+                }
+                job->item = (void *)item;
+                job->list = list;
+                job->idx = idx;
+                job->iconSize = 0x40;
+                LockItem(D_00061E34, item, false);
+                if (D_00061DF0 == 0) {
+                    D_00061DF0 = Job_Start(0, (void *)func_00006450, job, 0xFFFD8A95, -1, (void *)func_000064B4);
+                } else {
+                    func_00012FFC((List32C63C *)&D_00061DCC, &job);
+                }
+            } else {
+                surf = func_00016310(D_00061E34, (void *)item, 0, 0x40).ptr;
+            }
+        }
+    }
+
+    switch (status) {
+    case 0:
+        if (surf.ptr != NULL) {
+            list->v7C((idx << 16) | 7, 0x19, 3);
+            list->v7C((idx << 16) | 0xE, 0x19, 3);
+            list->vA8(surf, idx << 16);
+            list->vA8(D_00061F84, (idx << 16) | 7);
+            list->vA8(D_00061F88, (idx << 16) | 0xE);
+            {
+                SurfC63C *sp = (SurfC63C *)surf.ptr;
+                list->v84(idx << 16, 0x12, vec4((float)sp->w * 0.53125f, (float)sp->h * 0.53125f, 0.0f, 1.0f));
+            }
+        } else {
+            list->vA8(D_00061F3C, idx << 16);
+            list->vA8(D_00061F40, (idx << 16) | 1);
+            list->vA8(D_00061F44, (idx << 16) | 7);
+            list->vA8(D_00061F48, (idx << 16) | 0xE);
+            s32 trackNum = idx - func_00016660(D_00061E34, D_00061E14) + 1;
+            s32 d = trackNum % 10;
+            list->vA8(D_00061E4C[d], (idx << 16) | 0x11);
+            list->vA8(D_00061E74[d], (idx << 16) | 0x14);
+            d = (trackNum / 10) % 10;
+            list->vA8(D_00061E4C[d], (idx << 16) | 0x12);
+            list->vA8(D_00061E74[d], (idx << 16) | 0x15);
+            d = (trackNum / 100) % 10;
+            list->vA8(D_00061E4C[d], (idx << 16) | 0x13);
+            list->vA8(D_00061E74[d], (idx << 16) | 0x16);
+            s32 n = func_000141BC(trackNum);
+            s32 k = 3;
+            k <?= n;
+            list->v6C((idx << 16) | 0x31, k);
+        }
+        list->vA8(D_00061F8C, (idx << 16) | 0xA);
+        list->vA8(D_00061F90, (idx << 16) | 0xB);
+        break;
+    case 1:
+        list->v6C((idx << 16) | 0x30, 1);
+        list->vB0(WStrC63C((const u16 *)D_00061F98), (idx << 16) | 4);
+        list->vB0(WStrC63C((const u16 *)D_000021EC), (idx << 16) | 5);
+        list->vA8(D_00061F6C, idx << 16);
+        list->vA8(D_00061F70, (idx << 16) | 7);
+        list->vA8(D_00061F74, (idx << 16) | 0xE);
+        break;
+    case 2:
+        list->v6C((idx << 16) | 0x30, 1);
+        list->vB0(WStrC63C((const u16 *)D_00061F9C), (idx << 16) | 4);
+        list->vB0(WStrC63C((const u16 *)D_000021EC), (idx << 16) | 5);
+        list->vA8(D_00061F78, idx << 16);
+        list->vA8(D_00061F7C, (idx << 16) | 7);
+        list->vA8(D_00061F80, (idx << 16) | 0xE);
+        break;
+#if FW_VERSION < 150
+    case 3:
+        func_0000B7E8(func_00014020((void *)item));
+        return;
+#endif
+    }
+
+    list->vA8((rating < 20) ? D_00061E9C[rating] : paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (idx << 16) | 2);
+    list->vA8((rating < 20) ? D_00061EEC[rating] : paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), (idx << 16) | 0xF);
+    if (func_000140FC((Track10C84 *)item, D_00061E24) != 0) {
+        ((paf::PhXmList *)list)->AnimIconPlay(idx, 0.5f);
+    } else {
+        ((paf::PhXmList *)list)->AnimIconStop(idx);
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -8205,14 +8783,105 @@ extern "C" void func_0000D0C8(s32 item, WgtVirtC63C *icon, s32 trackNum) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000D0C8);
+extern "C" void func_00009CDC(s32 status, IconJobArg *arg);
+extern "C" const u16 *func_00016244(MusicDbRef, s32);
+extern "C" const u16 *func_00016290(MusicDbRef, s32);
+extern "C" void func_0000D0C8(s32 item, WgtVirtC63C *icon, s32 trackNum, float fade) {
+    WStrC63C str;
+    paf::SurfaceRCPtr<paf::Surface> surf((paf::Surface *)NULL);
+    WgtVirtC63C *text = (WgtVirtC63C *)D_00061E48->FindChild(D_0005C140, 0);
+
+#if FW_VERSION >= 150
+    s32 rating = 20;
+#endif
+    icon->v7C(7, 0x19, 0);
+    icon->v7C(0xE, 0x19, 0);
+    icon->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 1);
+    icon->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 0x11);
+    icon->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 0x14);
+    icon->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 0x12);
+    icon->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 0x15);
+    icon->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 0x13);
+    icon->vA8(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 0x16);
+
+#if FW_VERSION >= 150
+    if (func_00013EA0(item) < 3U) {
+    rating = func_00013A50(item);
+#else
+    if (func_00013EA0(item) == 3) {
+        func_0000B7E8(func_00014020((void *)item));
+        return;
+    }
+    s32 rating = func_00013A50(item);
+    {
+#endif
+    func_000012F0(&str, func_00016244(D_00061E34, item));
+    text->vB0((str != (const u16 *)D_000021EC) ? WStrC63C(str) : WStrC63C((const u16 *)D_00061F94), 1);
+    func_000012F0(&str, func_00016290(D_00061E34, item));
+    text->vB0((str != (const u16 *)D_000021EC) ? WStrC63C(str) : WStrC63C((const u16 *)D_00061F94), 2);
+
+    if (func_00015BAC(D_00061E34, item, 0) == 0) {
+        IconJobArg *job;
+        if (D_00061DD8.count < 5) {
+            job = new IconJobArg();
+        } else {
+            job = D_00061DD8.head->next->data;
+            func_0001346C(&D_00061DD8);
+            UnlockItem(D_00061E34, (s32)job->item, false);
+        }
+        job->item = (void *)item;
+        job->icon = (paf::PhWidget *)icon;
+        LockItem(D_00061E34, item, false);
+        if (D_00061DF4 == 0) {
+            D_00061DF4 = Job_Start(0, (void *)func_00009C78, job, 0xFFFD8A95, -1, (void *)func_00009CDC);
+        } else {
+            func_000134C8(&D_00061DD8, &job);
+        }
+    } else {
+        surf = func_00016310(D_00061E34, (void *)item, 0, 0x40).ptr;
+    }
+
+    if (surf.ptr != NULL) {
+        icon->v7C(7, 0x19, 3);
+        icon->v7C(0xE, 0x19, 3);
+        icon->vA8(surf, 0);
+        icon->vA8(D_00061F84, 7);
+        icon->vA8(D_00061F88, 0xE);
+        ((paf::PhXmItem *) icon)->AnimIconMove(vec4(-26.0f, 40.0f, 0.0f, 1.0f), 0.0f, 0.0f);
+        ((paf::PhXmItem *) icon)->PlayerStart(fade, 0.0f, vec4(-99.0f, 96.0f, 0.0f, 1.0f));
+    } else {
+        icon->vA8(D_00061F3C, 0);
+        icon->vA8(D_00061F40, 1);
+        icon->vA8(D_00061F44, 7);
+        icon->vA8(D_00061F48, 0xE);
+        s32 d = trackNum % 10;
+        icon->vA8(D_00061E4C[d], 0x11);
+        icon->vA8(D_00061E74[d], 0x14);
+        d = (trackNum / 10) % 10;
+        icon->vA8(D_00061E4C[d], 0x12);
+        icon->vA8(D_00061E74[d], 0x15);
+        d = (trackNum / 100) % 10;
+        icon->vA8(D_00061E4C[d], 0x13);
+        icon->vA8(D_00061E74[d], 0x16);
+        s32 n = func_000141BC(trackNum);
+        s32 k = 3;
+        k <?= n;
+        icon->v6C(0x31, k);
+        ((paf::PhXmItem *) icon)->AnimIconMove(vec4(-27.0f, 18.0f, 0.0f, 1.0f), 0.0f, 0.0f);
+        ((paf::PhXmItem *) icon)->PlayerStart(fade, 0.0f, vec4(-99.0f, 96.0f, 0.0f, 1.0f));
+    }
+    }
+
+    icon->vA8((rating < 20) ? D_00061E9C[rating] : paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 2);
+    icon->vA8((rating < 20) ? D_00061EEC[rating] : paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 0xF);
+}
 #endif
 
 #if FW_VERSION < 201
 extern "C" s32 func_000130D8(void *, const void *);
 extern "C" s32 sce_paf_private_wcscmp(const u16 *, const u16 *);
 extern "C" s32 sce_paf_private_swprintf(u16 *, s32, const u16 *, ...);
-extern "C" s32 func_000165FC(s32, s32);
+extern "C" s32 func_000165FC(MusicDbRef, s32);
 extern const char D_0005C6A4[];
 extern const u16 D_000021F8[];
 namespace vsh {
@@ -8267,7 +8936,7 @@ static inline s32 setTextDAB4(paf::PhWidget *w, const WStrDAB4 &s, s32 id) {
 extern "C" void func_0000DAB4(void *item, paf::PhWidget *w) {
     u16 buf[0x10];
     WStrDAB4 name;
-    name = ((WStrDAB4 (*)(s32, void *, s32, s32)) func_00015A64)(D_00061E34, item, 1, 0x80);
+    name = ((WStrDAB4 (*)(MusicDbRef, void *, s32, s32)) func_00015A64)(D_00061E34, item, 1, 0x80);
     setTextDAB4(w, (name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), 0xC9);
     s32 count = func_000165FC(D_00061E34, (s32) item);
     sce_paf_private_swprintf(buf, 10, D_000021F8, count);
@@ -8291,8 +8960,8 @@ extern "C" void func_0000DAB4(void *item, paf::PhWidget *w) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 // music_plugin_00002048.c:6231
-extern "C" const u16 *func_00016244(s32, s32);
-extern "C" s32 func_00017BC4(s32 arg0, s32 arg1, s32 arg2);
+extern "C" const u16 *func_00016244(MusicDbRef, s32);
+extern "C" s32 func_00017BC4(MusicDbRef arg0, s32 arg1, s32 arg2);
 extern "C" void func_0000DAB4(void *item, paf::PhWidget *w) {
     u16 buf[0x10];
     WStrDAB4 name;
@@ -8319,47 +8988,32 @@ extern "C" void func_0000DAB4(void *item, paf::PhWidget *w) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000DCFC);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000F538);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000FFD0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000105E0);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000DCFC);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000DCFC);
-#endif
-
-#if FW_VERSION < 201
-extern "C" s32 func_000178C0(s32, void *, s32);
-extern "C" s32 func_000177DC(s32, void *, s32);
+extern "C" s32 func_000178C0(MusicDbRef, void *, s32);
 extern const u16 D_0005C6C0[];
 extern const char D_0005C6D0[];
-namespace paf {
-    WStrDAB4 FormatString(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *,
-                          const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);
-}
-#endif
+extern "C" const u16 *func_00016244(MusicDbRef, s32);
+extern "C" const u16 *func_00016290(MusicDbRef, s32);
 
-#if FW_VERSION == 100
 extern "C" void func_0000DCFC(void *item, paf::PhWidget *w) {
     u16 buf[0x10];
     WStrDAB4 name;
     s32 info = func_000179E4(D_00061E34, (s32) item);
     s32 row = 0;
-    name = ((WStrDAB4 (*)(s32, void *, s32, s32)) func_00015A64)(D_00061E34, item, 1, 0x80);
+    func_000012F0(&name, func_00016244(D_00061E34, (s32) item));
     setTextDAB4(w, (name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
     row++;
-    name = ((WStrDAB4 (*)(s32, void *, s32, s32)) func_00015A64)(D_00061E34, item, 3, 0x80);
+    func_000012F0(&name, func_00016290(D_00061E34, (s32) item));
     setTextDAB4(w, (name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
     row++;
-    name = ((WStrDAB4 (*)(s32, void *, s32, s32)) func_00015A64)(D_00061E34, item, 4, 0x80);
+    name = ((WStrDAB4 (*)(MusicDbRef, void *, s32, s32)) func_00015A64)(D_00061E34, item, 4,
+#if FW_VERSION == 103
+        100
+#else
+        0x100
+#endif
+        );
+    w->SetStyle((row << 16) | 0xC9, 0x21, false);
+    w->SetStyle((row << 16) | 0xC9, 0x22, 1);
     setTextDAB4(w, (name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
     row++;
     s32 count = func_000165FC(D_00061E34, (s32) item);
@@ -8381,6 +9035,31 @@ extern "C" void func_0000DCFC(void *item, paf::PhWidget *w) {
     func_000012F0(&name, (const u16 *) codecStr);
     setTextDAB4(w, name, (row << 16) | 0xC9);
 }
+#endif
+
+#if FW_VERSION < 201
+struct ItemECC8 {
+    s32 f0;
+    s32 type;
+#if FW_VERSION >= 150
+    u8 pad[0x54];
+#else
+    u8 pad[0x50];
+#endif
+    s32 subType;
+    bool IsType1() const {
+        return type == 1;
+    }
+};
+struct WWidgetECC8 : public paf::PhWidget {
+    void SetStyleV(s32 a, s32 b, const vec4 &v) {
+        typedef void (*Fn)(paf::PhWidget *, s32, s32, const vec4 &);
+        ((Fn) (*(void ***) this)[0x84 / 4])(this, a, b, v);
+    }
+};
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F68;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F84;
+extern paf::SurfaceRCPtr<paf::Surface> D_00061F88;
 #endif
 
 #if FW_VERSION < 201
@@ -8417,17 +9096,16 @@ struct PropE1A8 {
     virtual void v00();
     virtual s32 v04();
     u8 pad04[8];
-    u16 f0C;
-    u16 pad0E;
+    s32 f0C;
     union {
         s32 i32;
         u64 u64v;
         struct {
-            u16 f10; u16 p12;
-            u16 f14; u16 p16;
-            u16 f18; u16 p1A;
-            u16 f1C; u16 p1E;
-            u16 f20; u16 p22;
+            s32 f10;
+            s32 f14;
+            s32 f18;
+            s32 f1C;
+            s32 f20;
         } dt;
     } val;
 };
@@ -8445,12 +9123,346 @@ extern const u16 D_000021F0[];
 extern const u16 D_000021F8[];
 }
 
-static inline WStrE1A8 call15A64(s32 a, void *b, s32 c, s32 d) {
-    return ((WStrE1A8 (*)(s32, void *, s32, s32))func_00015A64)(a, b, c, d);
+static inline WStrE1A8 call15A64(MusicDbRef a, void *b, s32 c, s32 d) {
+    return ((WStrE1A8 (*)(MusicDbRef, void *, s32, s32))func_00015A64)(a, b, c, d);
 }
 
 static inline const u16 *call3434(s32 codec) {
     return ((const u16 *(*)(s32))func_00003434)(codec);
+}
+#endif
+
+#if FW_VERSION == 152
+#if FW_VERSION == 103
+#define TEXT_MAX_E1A8 100
+#else
+#define TEXT_MAX_E1A8 0x100
+#endif
+extern "C" const u16 *func_00016244(MusicDbRef, s32);
+extern "C" const u16 *func_00016290(MusicDbRef, s32);
+extern "C" void func_0000F538(void *item, WgtVirtE1A8 *list) {
+    u16 buf[0x32];
+    WStrE1A8 str;
+    PropE1A8 *prop = NULL;
+    s32 kind = func_00014020(item);
+
+    s32 row = 0;
+    func_000012F0(&str, func_00016244(D_00061E34, (s32) item));
+    list->vB0((str != (const u16 *)D_000021EC) ? WStrE1A8(str) : WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+    row++;
+
+    func_000012F0(&str, func_00016290(D_00061E34, (s32) item));
+    list->vB0((str != (const u16 *)D_000021EC) ? WStrE1A8(str) : WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+
+    if (kind == 2) {
+        str = call15A64(D_00061E34, item, 2, TEXT_MAX_E1A8);
+        row++;
+        list->vB0((str != (const u16 *)D_000021EC) ? WStrE1A8(str) : WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+    }
+
+    str = call15A64(D_00061E34, item, 4, TEXT_MAX_E1A8);
+    row++;
+    ((paf::PhWidget *) list)->SetStyle((row << 16) | 0xC9, 0x21, false);
+    ((paf::PhWidget *) list)->SetStyle((row << 16) | 0xC9, 0x22, 1);
+    list->vB0((str != (const u16 *)D_000021EC) ? WStrE1A8(str) : WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+
+    if (kind == 2) {
+        prop = (PropE1A8 *)func_00015A00(D_00061E34, (s32)item, 1, 9, 0);
+        row++;
+        if (prop != NULL) {
+            ((s32 (*)(u16 *, s32, u64))&vsh::FormatFileSizeString)(buf, 0x32, prop->val.u64v);
+            list->vB0(WStrE1A8(buf), (row << 16) | 0xC9);
+            prop->v04();
+        } else {
+            list->vB0(WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+        }
+
+        prop = (PropE1A8 *)func_00015A00(D_00061E34, (s32)item, 4, 0xC, 0);
+        row++;
+        if (prop != NULL) {
+            DateTime7D44 dt;
+            dt.year = ((DateObj7D44 *) prop)->year;
+            dt.month = ((DateObj7D44 *) prop)->month;
+            dt.day = ((DateObj7D44 *) prop)->day;
+            dt.hour = ((DateObj7D44 *) prop)->hour;
+            dt.minute = ((DateObj7D44 *) prop)->minute;
+            dt.second = ((DateObj7D44 *) prop)->second;
+            dt.microsecond = 0;
+            ((paf::DateTime *)&dt)->Format((wchar_t *)buf, 0x32, (const wchar_t *)D_000021F0);
+            list->vB0(WStrE1A8(buf), (row << 16) | 0xC9);
+            prop->v04();
+        } else {
+            list->vB0(WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+        }
+    }
+
+    {
+        prop = (PropE1A8 *)func_00015A00(D_00061E34, (s32)item, 1, 0xD, 0);
+        row++;
+        if (prop != NULL) {
+            s32 total = prop->val.i32;
+            s32 min = (total / 60) % 60;
+            s32 hr = total / 3600;
+            s32 sec = total % 60;
+            if (hr > 0) {
+                const u16 *sH = scePaf_BB3CBD19(D_00061DFC, D_0005C6E4, -1);
+                const u16 *sM = scePaf_BB3CBD19(D_00061DFC, D_0005C6FC, -1);
+                const u16 *sS = scePaf_BB3CBD19(D_00061DFC, D_0005C714, -1);
+                sce_paf_private_swprintf(buf, 0x32, D_0005C730, hr, sH, min, sM, sec, sS);
+            } else {
+                const u16 *sM = scePaf_BB3CBD19(D_00061DFC, D_0005C6FC, -1);
+                const u16 *sS = scePaf_BB3CBD19(D_00061DFC, D_0005C714, -1);
+                sce_paf_private_swprintf(buf, 0x32, D_0005C780, min, sM, sec, sS);
+            }
+            list->vB0(WStrE1A8(buf), (row << 16) | 0xC9);
+            if (prop != NULL) {
+                prop->v04();
+            }
+        } else {
+            list->vB0(WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+        }
+    }
+
+    {
+        prop = (PropE1A8 *)func_00015A00(D_00061E34, (s32)item, 1, 0xE, 0);
+        row++;
+        if (prop != NULL) {
+            s32 br = prop->val.i32;
+            const u16 *sep = scePaf_BB3CBD19(D_00061DFC, D_0005C754, -1);
+            sce_paf_private_swprintf(buf, 0x32, D_0005C76C, br / 1000, sep, br % 1000);
+            str = ((WStrE1A8 (*)(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *))&paf::FormatString)(
+                (const wchar_t *)scePaf_BB3CBD19(D_00061DFC, D_0005C6D0, -1), (const wchar_t *)buf,
+                (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0,
+                (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0);
+            list->vB0(str, (row << 16) | 0xC9);
+            prop->v04();
+        } else {
+            list->vB0(WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+        }
+    }
+
+    {
+        s32 codec = func_00013A50((s32)item);
+        row++;
+        if (codec == 0x13) {
+            prop = (PropE1A8 *)func_00015A00(D_00061E34, (s32)item, 1, 0xA, 0);
+            if (prop != NULL) {
+                sce_paf_private_swprintf(buf, 0x32, D_000021F8, prop->val.i32 / 1000);
+                str = ((WStrE1A8 (*)(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *))&paf::FormatString)(
+                    (const wchar_t *)call3434(0x13), (const wchar_t *)buf,
+                    (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0,
+                    (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0);
+                list->vB0(str, (row << 16) | 0xC9);
+                prop->v04();
+            } else {
+                list->vB0(WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+            }
+        } else {
+            func_000012F0(&str, (const u16 *) call3434(codec));
+            list->vB0(str, (row << 16) | 0xC9);
+        }
+    }
+}
+
+/* shows the icon that a job has loaded for one list entry */
+extern "C" void func_0000FFD0(ItemECC8 *item, paf::PhWidget *widget, s32 idx, paf::SurfaceRCPtr<paf::Surface> surf) {
+    switch (item->type) {
+    case 1:
+        if (item->subType == 5) {
+            widget->SetStyle((idx << 16) | 7, 0x19, 3);
+            widget->SetStyle((idx << 16) | 0xE, 0x19, 3);
+            if (surf.ptr != NULL) {
+                widget->SetTexture(surf, idx << 16);
+            } else {
+                widget->SetTexture(D_00061F68, idx << 16);
+            }
+            widget->SetTexture(D_00061F84, (idx << 16) | 7);
+            widget->SetTexture(D_00061F88, (idx << 16) | 0xE);
+        } else if (surf.ptr != NULL) {
+            widget->SetTexture(D_00064C60, idx << 16);
+            widget->SetTexture(surf, (idx << 16) | 1);
+            vec4 uv(0.0f, 0.0f, 1.0f, 1.0f);
+            f32 width = (f32) surf.ptr->width;
+            f32 height = (f32) surf.ptr->height;
+            if (width < height) {
+                uv.w = width / height;
+                uv.y = (1.0 - uv.w) * 0.5;
+            } else {
+                uv.z = height / width;
+                uv.x = (1.0 - uv.z) * 0.5;
+            }
+            widget->vfunc84((idx << 16) | 1, 0x17, uv);
+            widget->vfunc84((idx << 16) | 1, 0x12, vec4(24.0f, 24.0f, 0.0f, 1.0f));
+        }
+        break;
+    case 2:
+        if (surf.ptr != NULL) {
+            s32 base = idx << 16;
+            widget->SetStyle(base | 7, 0x19, 3);
+            widget->SetStyle(base | 0xE, 0x19, 3);
+            widget->SetTexture(surf, base);
+            widget->SetTexture(D_00061F84, base | 7);
+            widget->SetTexture(D_00061F88, base | 0xE);
+            widget->vfunc84(base, 0x12, vec4((f32) surf.ptr->width * 0.53125f, (f32) surf.ptr->height * 0.53125f, 0.0f, 1.0f));
+            widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 1);
+            widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x11);
+            widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x14);
+            widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x12);
+            widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x15);
+            widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x13);
+            widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x16);
+        }
+        break;
+    }
+}
+
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000105E0);
+#endif
+
+#if FW_VERSION == 150
+extern "C" s32 func_000178C0(MusicDbRef, void *, s32);
+extern const u16 D_0005C6C0[];
+extern const char D_0005C6D0[];
+extern "C" const u16 *func_00016244(MusicDbRef, s32);
+extern "C" const u16 *func_00016290(MusicDbRef, s32);
+
+extern "C" void func_0000DCFC(void *item, paf::PhWidget *w) {
+    u16 buf[0x10];
+    WStrDAB4 name;
+    s32 info = func_000179E4(D_00061E34, (s32) item);
+    s32 row = 0;
+    func_000012F0(&name, func_00016244(D_00061E34, (s32) item));
+    setTextDAB4(w, (name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
+    row++;
+    func_000012F0(&name, func_00016290(D_00061E34, (s32) item));
+    setTextDAB4(w, (name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
+    row++;
+    name = ((WStrDAB4 (*)(MusicDbRef, void *, s32, s32)) func_00015A64)(D_00061E34, item, 4,
+#if FW_VERSION == 103
+        100
+#else
+        0x100
+#endif
+        );
+    w->SetStyle((row << 16) | 0xC9, 0x21, false);
+    w->SetStyle((row << 16) | 0xC9, 0x22, 1);
+    setTextDAB4(w, (name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
+    row++;
+    s32 count = func_000165FC(D_00061E34, (s32) item);
+    sce_paf_private_swprintf(buf, 10, D_000021F8, count);
+    setTextDAB4(w, WStrDAB4(buf), (row << 16) | 0xC9);
+    row++;
+    s32 bitrate = func_000178C0(D_00061E34, item, info);
+    if (bitrate > 0) {
+        sce_paf_private_swprintf(buf, 10, D_0005C6C0, bitrate / 1000, bitrate % 1000);
+        const u16 *fmt = scePaf_BB3CBD19(D_00061DFC, D_0005C6D0, -1);
+        name = paf::FormatString((const wchar_t *) fmt, (const wchar_t *) buf, 0, 0, 0, 0, 0, 0, 0, 0);
+        setTextDAB4(w, name, (row << 16) | 0xC9);
+    } else {
+        setTextDAB4(w, WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
+    }
+    row++;
+    s32 codec = func_000177DC(D_00061E34, item, info);
+    const u16 *codecStr = ((const u16 *(*)(s32)) func_00003434)(codec);
+    func_000012F0(&name, (const u16 *) codecStr);
+    setTextDAB4(w, name, (row << 16) | 0xC9);
+}
+#endif
+
+#if FW_VERSION == 103
+extern "C" s32 func_000178C0(MusicDbRef, void *, s32);
+extern const u16 D_0005C6C0[];
+extern const char D_0005C6D0[];
+extern "C" const u16 *func_00016244(MusicDbRef, s32);
+extern "C" const u16 *func_00016290(MusicDbRef, s32);
+
+extern "C" void func_0000DCFC(void *item, paf::PhWidget *w) {
+    u16 buf[0x10];
+    WStrDAB4 name;
+    s32 info = func_000179E4(D_00061E34, (s32) item);
+    s32 row = 0;
+    func_000012F0(&name, func_00016244(D_00061E34, (s32) item));
+    setTextDAB4(w, (name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
+    row++;
+    func_000012F0(&name, func_00016290(D_00061E34, (s32) item));
+    setTextDAB4(w, (name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
+    row++;
+    name = ((WStrDAB4 (*)(MusicDbRef, void *, s32, s32)) func_00015A64)(D_00061E34, item, 4,
+#if FW_VERSION == 103
+        100
+#else
+        0x100
+#endif
+        );
+    w->SetStyle((row << 16) | 0xC9, 0x21, false);
+    w->SetStyle((row << 16) | 0xC9, 0x22, 1);
+    setTextDAB4(w, (name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
+    row++;
+    s32 count = func_000165FC(D_00061E34, (s32) item);
+    sce_paf_private_swprintf(buf, 10, D_000021F8, count);
+    setTextDAB4(w, WStrDAB4(buf), (row << 16) | 0xC9);
+    row++;
+    s32 bitrate = func_000178C0(D_00061E34, item, info);
+    if (bitrate > 0) {
+        sce_paf_private_swprintf(buf, 10, D_0005C6C0, bitrate / 1000, bitrate % 1000);
+        const u16 *fmt = scePaf_BB3CBD19(D_00061DFC, D_0005C6D0, -1);
+        name = paf::FormatString((const wchar_t *) fmt, (const wchar_t *) buf, 0, 0, 0, 0, 0, 0, 0, 0);
+        setTextDAB4(w, name, (row << 16) | 0xC9);
+    } else {
+        setTextDAB4(w, WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
+    }
+    row++;
+    s32 codec = func_000177DC(D_00061E34, item, info);
+    const u16 *codecStr = ((const u16 *(*)(s32)) func_00003434)(codec);
+    func_000012F0(&name, (const u16 *) codecStr);
+    setTextDAB4(w, name, (row << 16) | 0xC9);
+}
+#endif
+
+#if FW_VERSION < 201
+extern "C" s32 func_000178C0(MusicDbRef, void *, s32);
+extern "C" s32 func_000177DC(MusicDbRef, void *, s32);
+extern const u16 D_0005C6C0[];
+extern const char D_0005C6D0[];
+namespace paf {
+    WStrDAB4 FormatString(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *,
+                          const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *);
+}
+#endif
+
+#if FW_VERSION == 100
+extern "C" void func_0000DCFC(void *item, paf::PhWidget *w) {
+    u16 buf[0x10];
+    WStrDAB4 name;
+    s32 info = func_000179E4(D_00061E34, (s32) item);
+    s32 row = 0;
+    name = ((WStrDAB4 (*)(MusicDbRef, void *, s32, s32)) func_00015A64)(D_00061E34, item, 1, 0x80);
+    setTextDAB4(w, (name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
+    row++;
+    name = ((WStrDAB4 (*)(MusicDbRef, void *, s32, s32)) func_00015A64)(D_00061E34, item, 3, 0x80);
+    setTextDAB4(w, (name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
+    row++;
+    name = ((WStrDAB4 (*)(MusicDbRef, void *, s32, s32)) func_00015A64)(D_00061E34, item, 4, 0x80);
+    setTextDAB4(w, (name != (const u16 *) D_000021EC) ? WStrDAB4(name) : WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
+    row++;
+    s32 count = func_000165FC(D_00061E34, (s32) item);
+    sce_paf_private_swprintf(buf, 10, D_000021F8, count);
+    setTextDAB4(w, WStrDAB4(buf), (row << 16) | 0xC9);
+    row++;
+    s32 bitrate = func_000178C0(D_00061E34, item, info);
+    if (bitrate > 0) {
+        sce_paf_private_swprintf(buf, 10, D_0005C6C0, bitrate / 1000, bitrate % 1000);
+        const u16 *fmt = scePaf_BB3CBD19(D_00061DFC, D_0005C6D0, -1);
+        name = paf::FormatString((const wchar_t *) fmt, (const wchar_t *) buf, 0, 0, 0, 0, 0, 0, 0, 0);
+        setTextDAB4(w, name, (row << 16) | 0xC9);
+    } else {
+        setTextDAB4(w, WStrDAB4((const u16 *) D_00061F94), (row << 16) | 0xC9);
+    }
+    row++;
+    s32 codec = func_000177DC(D_00061E34, item, info);
+    const u16 *codecStr = ((const u16 *(*)(s32)) func_00003434)(codec);
+    func_000012F0(&name, (const u16 *) codecStr);
+    setTextDAB4(w, name, (row << 16) | 0xC9);
 }
 #endif
 
@@ -8572,38 +9584,246 @@ extern "C" void func_0000E1A8(void *item, WgtVirtE1A8 *list) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000E1A8);
+#if FW_VERSION == 103
+#define TEXT_MAX_E1A8 100
+#else
+#define TEXT_MAX_E1A8 0x100
+#endif
+extern "C" const u16 *func_00016244(MusicDbRef, s32);
+extern "C" const u16 *func_00016290(MusicDbRef, s32);
+extern "C" void func_0000E1A8(void *item, WgtVirtE1A8 *list) {
+    u16 buf[0x32];
+    WStrE1A8 str;
+    PropE1A8 *prop = NULL;
+    s32 kind = func_00014020(item);
+
+    s32 row = 0;
+    func_000012F0(&str, func_00016244(D_00061E34, (s32) item));
+    list->vB0((str != (const u16 *)D_000021EC) ? WStrE1A8(str) : WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+    row++;
+
+    func_000012F0(&str, func_00016290(D_00061E34, (s32) item));
+    list->vB0((str != (const u16 *)D_000021EC) ? WStrE1A8(str) : WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+
+    if (kind == 2) {
+        str = call15A64(D_00061E34, item, 2, TEXT_MAX_E1A8);
+        row++;
+        list->vB0((str != (const u16 *)D_000021EC) ? WStrE1A8(str) : WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+    }
+
+    str = call15A64(D_00061E34, item, 4, TEXT_MAX_E1A8);
+    row++;
+    ((paf::PhWidget *) list)->SetStyle((row << 16) | 0xC9, 0x21, false);
+    ((paf::PhWidget *) list)->SetStyle((row << 16) | 0xC9, 0x22, 1);
+    list->vB0((str != (const u16 *)D_000021EC) ? WStrE1A8(str) : WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+
+    if (kind == 2) {
+        prop = (PropE1A8 *)func_00015A00(D_00061E34, (s32)item, 1, 9, 0);
+        row++;
+        if (prop != NULL) {
+            ((s32 (*)(u16 *, s32, u64))&vsh::FormatFileSizeString)(buf, 0x32, prop->val.u64v);
+            list->vB0(WStrE1A8(buf), (row << 16) | 0xC9);
+            prop->v04();
+        } else {
+            list->vB0(WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+        }
+
+        prop = (PropE1A8 *)func_00015A00(D_00061E34, (s32)item, 4, 0xC, 0);
+        row++;
+        if (prop != NULL) {
+            DateTime7D44 dt;
+            dt.year = ((DateObj7D44 *) prop)->year;
+            dt.month = ((DateObj7D44 *) prop)->month;
+            dt.day = ((DateObj7D44 *) prop)->day;
+            dt.hour = ((DateObj7D44 *) prop)->hour;
+            dt.minute = ((DateObj7D44 *) prop)->minute;
+            dt.second = ((DateObj7D44 *) prop)->second;
+            dt.microsecond = 0;
+            ((paf::DateTime *)&dt)->Format((wchar_t *)buf, 0x32, (const wchar_t *)D_000021F0);
+            list->vB0(WStrE1A8(buf), (row << 16) | 0xC9);
+            prop->v04();
+        } else {
+            list->vB0(WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+        }
+    }
+
+    {
+        prop = (PropE1A8 *)func_00015A00(D_00061E34, (s32)item, 1, 0xD, 0);
+        row++;
+        if (prop != NULL) {
+            s32 total = prop->val.i32;
+            s32 min = (total / 60) % 60;
+            s32 hr = total / 3600;
+            s32 sec = total % 60;
+            if (hr > 0) {
+                const u16 *sH = scePaf_BB3CBD19(D_00061DFC, D_0005C6E4, -1);
+                const u16 *sM = scePaf_BB3CBD19(D_00061DFC, D_0005C6FC, -1);
+                const u16 *sS = scePaf_BB3CBD19(D_00061DFC, D_0005C714, -1);
+                sce_paf_private_swprintf(buf, 0x32, D_0005C730, hr, sH, min, sM, sec, sS);
+            } else {
+                const u16 *sM = scePaf_BB3CBD19(D_00061DFC, D_0005C6FC, -1);
+                const u16 *sS = scePaf_BB3CBD19(D_00061DFC, D_0005C714, -1);
+                sce_paf_private_swprintf(buf, 0x32, D_0005C780, min, sM, sec, sS);
+            }
+            list->vB0(WStrE1A8(buf), (row << 16) | 0xC9);
+            if (prop != NULL) {
+                prop->v04();
+            }
+        } else {
+            list->vB0(WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+        }
+    }
+
+    {
+        prop = (PropE1A8 *)func_00015A00(D_00061E34, (s32)item, 1, 0xE, 0);
+        row++;
+        if (prop != NULL) {
+            s32 br = prop->val.i32;
+            const u16 *sep = scePaf_BB3CBD19(D_00061DFC, D_0005C754, -1);
+            sce_paf_private_swprintf(buf, 0x32, D_0005C76C, br / 1000, sep, br % 1000);
+            str = ((WStrE1A8 (*)(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *))&paf::FormatString)(
+                (const wchar_t *)scePaf_BB3CBD19(D_00061DFC, D_0005C6D0, -1), (const wchar_t *)buf,
+                (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0,
+                (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0);
+            list->vB0(str, (row << 16) | 0xC9);
+            prop->v04();
+        } else {
+            list->vB0(WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+        }
+    }
+
+    {
+        s32 codec = func_00013A50((s32)item);
+        row++;
+        if (codec == 0x13) {
+            prop = (PropE1A8 *)func_00015A00(D_00061E34, (s32)item, 1, 0xA, 0);
+            if (prop != NULL) {
+                sce_paf_private_swprintf(buf, 0x32, D_000021F8, prop->val.i32 / 1000);
+                str = ((WStrE1A8 (*)(const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *, const wchar_t *))&paf::FormatString)(
+                    (const wchar_t *)call3434(0x13), (const wchar_t *)buf,
+                    (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0,
+                    (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0, (const wchar_t *)0);
+                list->vB0(str, (row << 16) | 0xC9);
+                prop->v04();
+            } else {
+                list->vB0(WStrE1A8((const u16 *)D_00061F94), (row << 16) | 0xC9);
+            }
+        } else {
+            func_000012F0(&str, (const u16 *) call3434(codec));
+            list->vB0(str, (row << 16) | 0xC9);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000100AC);
+/* shows the icon that a job has loaded for one list entry */
+extern "C" void func_000100AC(ItemECC8 *item, paf::PhWidget *widget, s32 idx, paf::SurfaceRCPtr<paf::Surface> surf) {
+    switch (item->type) {
+    case 1:
+        if (item->subType == 5) {
+            widget->SetStyle((idx << 16) | 7, 0x19, 3);
+            widget->SetStyle((idx << 16) | 0xE, 0x19, 3);
+            if (surf.ptr != NULL) {
+                widget->SetTexture(surf, idx << 16);
+            } else {
+                widget->SetTexture(D_00061F68, idx << 16);
+            }
+            widget->SetTexture(D_00061F84, (idx << 16) | 7);
+            widget->SetTexture(D_00061F88, (idx << 16) | 0xE);
+        } else if (surf.ptr != NULL) {
+            widget->SetTexture(D_00064C60, idx << 16);
+            widget->SetTexture(surf, (idx << 16) | 1);
+            vec4 uv(0.0f, 0.0f, 1.0f, 1.0f);
+            f32 width = (f32) surf.ptr->width;
+            f32 height = (f32) surf.ptr->height;
+            if (width < height) {
+                uv.w = width / height;
+                uv.y = (1.0 - uv.w) * 0.5;
+            } else {
+                uv.z = height / width;
+                uv.x = (1.0 - uv.z) * 0.5;
+            }
+            widget->vfunc84((idx << 16) | 1, 0x17, uv);
+            widget->vfunc84((idx << 16) | 1, 0x12, vec4(24.0f, 24.0f, 0.0f, 1.0f));
+        }
+        break;
+    case 2:
+        if (surf.ptr != NULL) {
+            s32 base = idx << 16;
+            widget->SetStyle(base | 7, 0x19, 3);
+            widget->SetStyle(base | 0xE, 0x19, 3);
+            widget->SetTexture(surf, base);
+            widget->SetTexture(D_00061F84, base | 7);
+            widget->SetTexture(D_00061F88, base | 0xE);
+            widget->vfunc84(base, 0x12, vec4((f32) surf.ptr->width * 0.53125f, (f32) surf.ptr->height * 0.53125f, 0.0f, 1.0f));
+            widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 1);
+            widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x11);
+            widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x14);
+            widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x12);
+            widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x15);
+            widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x13);
+            widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x16);
+        }
+        break;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000106BC);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0001023C);
-#endif
-
-#if FW_VERSION < 201
-struct ItemECC8 {
-    s32 f0;
-    s32 type;
-    u8 pad[0x50];
-    s32 subType;
-    bool IsType1() const {
-        return type == 1;
+/* shows the icon that a job has loaded for one list entry */
+extern "C" void func_0001023C(ItemECC8 *item, paf::PhWidget *widget, s32 idx, paf::SurfaceRCPtr<paf::Surface> surf) {
+    switch (item->type) {
+    case 1:
+        if (item->subType == 5) {
+            widget->SetStyle((idx << 16) | 7, 0x19, 3);
+            widget->SetStyle((idx << 16) | 0xE, 0x19, 3);
+            if (surf.ptr != NULL) {
+                widget->SetTexture(surf, idx << 16);
+            } else {
+                widget->SetTexture(D_00061F68, idx << 16);
+            }
+            widget->SetTexture(D_00061F84, (idx << 16) | 7);
+            widget->SetTexture(D_00061F88, (idx << 16) | 0xE);
+        } else if (surf.ptr != NULL) {
+            widget->SetTexture(D_00064C60, idx << 16);
+            widget->SetTexture(surf, (idx << 16) | 1);
+            vec4 uv(0.0f, 0.0f, 1.0f, 1.0f);
+            f32 width = (f32) surf.ptr->width;
+            f32 height = (f32) surf.ptr->height;
+            if (width < height) {
+                uv.w = width / height;
+                uv.y = (1.0 - uv.w) * 0.5;
+            } else {
+                uv.z = height / width;
+                uv.x = (1.0 - uv.z) * 0.5;
+            }
+            widget->vfunc84((idx << 16) | 1, 0x17, uv);
+            widget->vfunc84((idx << 16) | 1, 0x12, vec4(24.0f, 24.0f, 0.0f, 1.0f));
+        }
+        break;
+    case 2:
+        if (surf.ptr != NULL) {
+            s32 base = idx << 16;
+            widget->SetStyle(base | 7, 0x19, 3);
+            widget->SetStyle(base | 0xE, 0x19, 3);
+            widget->SetTexture(surf, base);
+            widget->SetTexture(D_00061F84, base | 7);
+            widget->SetTexture(D_00061F88, base | 0xE);
+            widget->vfunc84(base, 0x12, vec4((f32) surf.ptr->width * 0.53125f, (f32) surf.ptr->height * 0.53125f, 0.0f, 1.0f));
+            widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 1);
+            widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x11);
+            widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x14);
+            widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x12);
+            widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x15);
+            widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x13);
+            widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) 0), base | 0x16);
+        }
+        break;
     }
-};
-struct WWidgetECC8 : public paf::PhWidget {
-    void SetStyleV(s32 a, s32 b, const vec4 &v) {
-        typedef void (*Fn)(paf::PhWidget *, s32, s32, const vec4 &);
-        ((Fn) (*(void ***) this)[0x84 / 4])(this, a, b, v);
-    }
-};
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F68;
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F84;
-extern paf::SurfaceRCPtr<paf::Surface> D_00061F88;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -8649,9 +9869,9 @@ extern "C" void func_0000F150(s32 item) {
     WStrDAB4 sub;
     s32 mode = func_00014020((void *) item);
     if (mode == 1) {
-        title = ((WStrDAB4 (*)(s32, s32, s32, s32)) func_00015A64)(D_00061E34, func_0001689C(D_00061E34, item), 1, 0x80);
+        title = ((WStrDAB4 (*)(MusicDbRef, s32, s32, s32)) func_00015A64)(D_00061E34, func_0001689C(D_00061E34, item), 1, 0x80);
     } else if (mode == 2) {
-        title = ((WStrDAB4 (*)(s32, s32, s32, s32)) func_00015A64)(D_00061E34, item, 2, 0x80);
+        title = ((WStrDAB4 (*)(MusicDbRef, s32, s32, s32)) func_00015A64)(D_00061E34, item, 2, 0x80);
     }
     sce_paf_private_swprintf(buf1, 5, D_000021F8, D_00061E24 + 1);
     s32 total = func_000165FC(D_00061E34, D_00061E20);
@@ -8664,8 +9884,8 @@ extern "C" void func_0000F150(s32 item) {
 #endif
 
 #if FW_VERSION == 103
-s32 func_00016244(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern "C" const u16 *func_00016244(s32, s32);
+s32 func_00016244(MusicDbRef arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern "C" const u16 *func_00016244(MusicDbRef, s32);
 extern "C" void func_0000F150(s32 item) {
     u16 buf1[8];
     u16 buf2[8];
@@ -8675,7 +9895,7 @@ extern "C" void func_0000F150(s32 item) {
     if (mode == 1) {
         func_000012F0(&title, func_00016244(D_00061E34, func_0001689C(D_00061E34, item)));
     } else if (mode == 2) {
-        title = ((WStrDAB4 (*)(s32, s32, s32, s32)) func_00015A64)(D_00061E34, item, 2, 0x64);
+        title = ((WStrDAB4 (*)(MusicDbRef, s32, s32, s32)) func_00015A64)(D_00061E34, item, 2, 0x64);
     }
     sce_paf_private_swprintf(buf1, 5, D_000021F8, D_00061E24 + 1);
     s32 total = func_000165FC(D_00061E34, D_00061E20);
@@ -8689,8 +9909,8 @@ extern "C" void func_0000F150(s32 item) {
 
 #if FW_VERSION == 150
 extern s32 D_00061E24;
-s32 func_00016244(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern "C" const u16 *func_00016244(s32, s32);
+s32 func_00016244(MusicDbRef arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern "C" const u16 *func_00016244(MusicDbRef, s32);
 extern "C" void func_0000F150(s32 item) {
     u16 buf1[8];
     u16 buf2[8];
@@ -8700,7 +9920,7 @@ extern "C" void func_0000F150(s32 item) {
     if (mode == 1) {
         func_000012F0(&title, func_00016244(D_00061E34, func_0001689C(D_00061E34, item)));
     } else if (mode == 2) {
-        title = ((WStrDAB4 (*)(s32, s32, s32, s32)) func_00015A64)(D_00061E34, item, 2, 0x100);
+        title = ((WStrDAB4 (*)(MusicDbRef, s32, s32, s32)) func_00015A64)(D_00061E34, item, 2, 0x100);
     }
     sce_paf_private_swprintf(buf1, 5, D_000021F8, D_00061E24 + 1);
     s32 total = func_000165FC(D_00061E34, D_00061E20);
@@ -8714,7 +9934,7 @@ extern "C" void func_0000F150(s32 item) {
 
 #if FW_VERSION == 152
 extern s32 D_00061E24;
-extern "C" const u16 *func_00016244(s32, s32);
+extern "C" const u16 *func_00016244(MusicDbRef, s32);
 extern "C" void func_0000F150(s32 item) {
     u16 buf1[8];
     u16 buf2[8];
@@ -8724,7 +9944,7 @@ extern "C" void func_0000F150(s32 item) {
     if (mode == 1) {
         func_000012F0(&title, func_00016244(D_00061E34, func_0001689C(D_00061E34, item)));
     } else if (mode == 2) {
-        title = ((WStrDAB4 (*)(s32, s32, s32, s32)) func_00015A64)(D_00061E34, item, 2, 0x100);
+        title = ((WStrDAB4 (*)(MusicDbRef, s32, s32, s32)) func_00015A64)(D_00061E34, item, 2, 0x100);
     }
     sce_paf_private_swprintf(buf1, 5, D_000021F8, D_00061E24 + 1);
     s32 total = func_000165FC(D_00061E34, D_00061E20);
@@ -8943,7 +10163,7 @@ extern s32 D_00061358;
 extern s32 D_00061E20;
 extern u8 D_00061E2C;
 
-paf::SurfaceRCPtr<paf::Surface> func_00016310(s32, void *, s32, s32);
+paf::SurfaceRCPtr<paf::Surface> func_00016310(MusicDbRef, void *, s32, s32);
 }
 #endif
 
@@ -9031,7 +10251,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000101A8);
 
 #if FW_VERSION < 201
 extern "C" {
-    s32 func_00017AEC(s32, s32);
+    s32 func_00017AEC(MusicDbRef, s32);
     s32 func_00003E74(s32);
     void func_00005894(paf::PhWidget *, paf::PhTimer *, s32, MusicMainObj *);
 }
@@ -9168,7 +10388,7 @@ void func_0001BD04(MusicPlayerObj *);
 s32 func_000140FC(Track10C84 *, s32);
 s32 func_0001BE08(MusicPlayerObj *, s32, Param10C84 *, s32, s32, s32);
 void func_000101A8(void);
-s32 func_00016774(s32, s32, s32);
+s32 func_00016774(MusicDbRef, s32, s32);
 }
 
 #define WCAST_10C84(typefn, expr) WIDGET_CAST_2840(paf::PhWidget, expr)
@@ -10113,7 +11333,7 @@ bool D_00061E32;
 
 u8 D_00061E33;
 
-s32 D_00061E34;
+MusicDbRef D_00061E34;
 
 vsh::MessageDialog *D_00061E38;
 
