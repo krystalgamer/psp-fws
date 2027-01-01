@@ -24,7 +24,7 @@ s32 func_0000FB88(s32 a0, s32 a1);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 extern "C" {
 void func_0000D504(struct ObjD6FC *a0);
 void func_0000E5C4(s32 a0);
@@ -33,7 +33,7 @@ void func_0000F848(struct ObjF848 *a0);
 }
 /* views of the player, defined with its methods in video_plugin_0000C2B8.c */
 struct S0FACC { void Method_FACC(); };
-struct ObjF43C { void Method_F43C(); };
+struct ObjF43C { void Method_F43C(); void Method_10E0C(); };
 struct ObjF5F8 { void Method_F5F8(); };
 #endif
 
@@ -2425,20 +2425,200 @@ s32 func_00012394(VideoOsdCtrl *arg0) {
 }
 #endif
 
+#if FW_VERSION < 201
+struct G45B04_123E4 {
+    u8 pad0[0x24];
+    s32 f24;
+    s32 f28;
+    u8 pad2C[0xC];
+    u32 f38;
+};
+#endif
+
+#if FW_VERSION < 201
+struct Evt123E4 {
+    s32 f0;
+    s32 f4;
+    s32 cmd;
+};
+#endif
+
+#if FW_VERSION < 201
+extern "C" void func_00011350(void);
+extern "C" void func_0001865C(s32);
+extern "C" void func_000185D0(s32);
+extern "C" void func_0001874C(s32);
+extern "C" void func_00000234(void);
+extern "C" void func_0000DDF8(struct ObjDDF8 *obj, s32);
+#endif
+
+#if FW_VERSION < 201
+/* the script function table of the video menu has other functions in each version */
+#if FW_VERSION >= 150
+extern "C" void func_00012F60(void);
+extern "C" void func_0001A8D0(s32);
+extern "C" void func_0001A938(s32);
+#define TOOLBAR_COMMAND func_0001429C
+#define START_UMD_MENU func_00012F60
+#define OPEN_AUDIO_MENU func_0001A8D0
+#define OPEN_ANGLE_MENU(t) func_0001A868((s32 *) (t))
+#define OPEN_SUBTITLE_MENU func_0001A938
+#define NEXT_SCREEN_MODE Method_10E0C
+#define MENU_BUSY(t) (((u8 *) (t))[0x94] != 0)
+#elif FW_VERSION == 103
+extern "C" void func_00012B3C(void);
+extern "C" s32 func_0001A268(VideoCallbackTable *);
+extern "C" s32 func_0001A2D0(VideoCallbackTable *);
+#define TOOLBAR_COMMAND func_00013DD0
+#define START_UMD_MENU func_00012B3C
+#define OPEN_AUDIO_MENU(t) func_0001A268((VideoCallbackTable *) (t))
+#define OPEN_ANGLE_MENU(t) func_0001A200((s32 *) (t))
+#define OPEN_SUBTITLE_MENU(t) func_0001A2D0((VideoCallbackTable *) (t))
+#define NEXT_SCREEN_MODE Method_F43C
+#define MENU_BUSY(t) (((u8 *) (t))[0x90] != 0)
+#else
+#define TOOLBAR_COMMAND func_000123E4
+#define OPEN_AUDIO_MENU func_0001865C
+#define OPEN_ANGLE_MENU func_000185D0
+#define OPEN_SUBTITLE_MENU func_0001874C
+#define NEXT_SCREEN_MODE Method_F43C
+#endif
+
+extern "C" void TOOLBAR_COMMAND(void *arg0, Evt123E4 *evt) {
+    if (D_00045B04 == 0) {
+        return;
+    }
+    s32 player = (s32) D_00045B04->player;
+    if (player == 0 || D_00045B04->unk28 == 0) {
+        return;
+    }
+    func_000116B4();
+    switch (evt->cmd) {
+    case 7:
+#if FW_VERSION >= 103
+        if (D_00045B04->unk28 != 0 && MENU_BUSY(D_00045B04->unk28)) {
+            break;
+        }
+        CLOSE_OSD(1);
+        START_UMD_MENU();
+#else
+        CLOSE_OSD(1);
+        func_00011350();
+#endif
+        func_00011D70();
+        break;
+    case 0:
+        CLOSE_OSD(0);
+        if (func_0000FD34() != 0) {
+            func_00011D70();
+        }
+        break;
+    case 1:
+        CLOSE_OSD(0);
+        OPEN_AUDIO_MENU(D_00045B04->unk28);
+        break;
+    case 2:
+        CLOSE_OSD(0);
+        OPEN_ANGLE_MENU(D_00045B04->unk28);
+        break;
+    case 3:
+        CLOSE_OSD(0);
+        OPEN_SUBTITLE_MENU(D_00045B04->unk28);
+        break;
+    case 4:
+        CLOSE_OSD(0);
+        ((S0FACC *) player)->Method_FACC();
+        break;
+    case 5:
+        ((ObjF43C *) player)->NEXT_SCREEN_MODE();
+        break;
+    case 6:
+        CLOSE_OSD(0);
+        func_00000234();
+        break;
+    case 8:
+        CLOSE_OSD(0);
+        func_0000E170(player);
+        break;
+    case 9:
+        CLOSE_OSD(0);
+        func_0000E02C(player);
+        break;
+    case 10:
+        CLOSE_OSD(0);
+        func_0000DBAC((struct ObjDBAC *)player, 0);
+        D_00045B04->unk38 |= 2;
+        break;
+    case 11:
+        CLOSE_OSD(0);
+        if (func_0000D48C(player) == 0) {
+            if (func_0000E84C(player) == 2) {
+                func_0000E770((void *) player);
+            } else {
+                func_0000DDF8(player, 0);
+            }
+            func_0000D4C8(player);
+        }
+        D_00045B04->unk38 |= 1;
+        break;
+    case 12:
+        CLOSE_OSD(0);
+        func_0000E708(player);
+        break;
+    case 13:
+        CLOSE_OSD(0);
+        func_0000E5C4(player);
+        break;
+    case 14:
+        CLOSE_OSD(0);
+        func_0000D504(player);
+        break;
+    case 15:
+        CLOSE_OSD(0);
+        if (func_0000D48C(player) == 0) {
+            if (func_0000E84C(player) == 2) {
+                func_0000D56C((void *) player);
+            } else {
+                func_0000D6FC((struct ObjD6FC *)player);
+            }
+            func_0000D4C8(player);
+        }
+        break;
+    case 16:
+#if FW_VERSION >= 103
+        if (D_00045B04->unk28 != 0 && MENU_BUSY(D_00045B04->unk28)) {
+            break;
+        }
+#endif
+#if FW_VERSION >= 150
+        func_00002474();
+#elif FW_VERSION == 103
+        CLOSE_OSD(0);
+        func_0000D980((void **) player, 0, 1, 1);
+#else
+        CLOSE_OSD(0);
+        func_0000D980((void **) player, 0);
+#endif
+        break;
+    case 17:
+        CLOSE_OSD(0);
+        ((ObjF5F8 *) player)->Method_F5F8();
+        break;
+    case 18:
+        CLOSE_OSD(0);
+        func_0000F848((ObjF848 *) player);
+        break;
+    }
+}
+#endif
+
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0000FD18", func_0001429C);
 
 struct KO10E4C;
 
 extern "C" s32 func_00010E4C(KO10E4C *, paf::PhEvent *);
 
 extern "C" void func_000025F8(void);
-
-struct Evt123E4 {
-    s32 f0;
-    s32 f4;
-    s32 cmd;
-};
 
 struct Sub2C_126E4 {
     s32 f0;
@@ -2513,147 +2693,6 @@ extern "C" void func_000145C8(void *arg0, Evt126E4 *evt) {
     case 31:
         CLOSE_OSD(0);
         func_0000E02C(player);
-        break;
-    }
-}
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_0000FD18", func_00013DD0);
-#endif
-
-#if FW_VERSION < 201
-struct G45B04_123E4 {
-    u8 pad0[0x24];
-    s32 f24;
-    s32 f28;
-    u8 pad2C[0xC];
-    u32 f38;
-};
-#endif
-
-#if FW_VERSION < 150
-struct Evt123E4 {
-    s32 f0;
-    s32 f4;
-    s32 cmd;
-};
-#endif
-
-#if FW_VERSION < 201
-extern "C" void func_00011350(void);
-extern "C" void func_0001865C(s32);
-extern "C" void func_000185D0(s32);
-extern "C" void func_0001874C(s32);
-extern "C" void func_00000234(void);
-extern "C" void func_0000DDF8(struct ObjDDF8 *obj, s32);
-#endif
-
-#if FW_VERSION == 100
-extern "C" void func_000123E4(void *arg0, Evt123E4 *evt) {
-    VideoOsdCtrl *g = D_00045B04;
-    if (g == 0) {
-        return;
-    }
-    s32 player = (s32) g->player;
-    if (player == 0 || g->unk28 == 0) {
-        return;
-    }
-    func_000116B4();
-    switch (evt->cmd) {
-    case 7:
-        CLOSE_OSD(1);
-        func_00011350();
-        func_00011D70();
-        break;
-    case 0:
-        CLOSE_OSD(0);
-        if (func_0000FD34() != 0) {
-            func_00011D70();
-        }
-        break;
-    case 1:
-        CLOSE_OSD(0);
-        func_0001865C(D_00045B04->unk28);
-        break;
-    case 2:
-        CLOSE_OSD(0);
-        func_000185D0(D_00045B04->unk28);
-        break;
-    case 3:
-        CLOSE_OSD(0);
-        func_0001874C(D_00045B04->unk28);
-        break;
-    case 4:
-        CLOSE_OSD(0);
-        ((S0FACC *) player)->Method_FACC();
-        break;
-    case 5:
-        ((ObjF43C *) player)->Method_F43C();
-        break;
-    case 6:
-        CLOSE_OSD(0);
-        func_00000234();
-        break;
-    case 8:
-        CLOSE_OSD(0);
-        func_0000E170(player);
-        break;
-    case 9:
-        CLOSE_OSD(0);
-        func_0000E02C(player);
-        break;
-    case 10:
-        CLOSE_OSD(0);
-        func_0000DBAC((struct ObjDBAC *)player, 0);
-        D_00045B04->unk38 |= 2;
-        break;
-    case 11:
-        CLOSE_OSD(0);
-        if (func_0000D48C(player) == 0) {
-            if (func_0000E84C(player) == 2) {
-                func_0000E770((void *) player);
-            } else {
-                func_0000DDF8(player, 0);
-            }
-            func_0000D4C8(player);
-        }
-        D_00045B04->unk38 |= 1;
-        break;
-    case 12:
-        CLOSE_OSD(0);
-        func_0000E708(player);
-        break;
-    case 13:
-        CLOSE_OSD(0);
-        func_0000E5C4(player);
-        break;
-    case 14:
-        CLOSE_OSD(0);
-        func_0000D504(player);
-        break;
-    case 15:
-        CLOSE_OSD(0);
-        if (func_0000D48C(player) == 0) {
-            if (func_0000E84C(player) == 2) {
-                func_0000D56C((void *) player);
-            } else {
-                func_0000D6FC((struct ObjD6FC *)player);
-            }
-            func_0000D4C8(player);
-        }
-        break;
-    case 16:
-        CLOSE_OSD(0);
-        func_0000D980((void **) player, 0);
-        break;
-    case 17:
-        CLOSE_OSD(0);
-        ((ObjF5F8 *) player)->Method_F5F8();
-        break;
-    case 18:
-        CLOSE_OSD(0);
-        func_0000F848((ObjF848 *) player);
         break;
     }
 }
