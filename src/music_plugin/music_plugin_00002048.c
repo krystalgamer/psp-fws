@@ -48,6 +48,9 @@ struct Ops61E08 {
     void (*fn1C)(s32);
 #endif
     void (*fn20)(s32, s32, float);
+#if FW_VERSION >= 150
+    void (*fn24)(s32, s32, float);
+#endif
 };
 extern Slot6Obj *D_00061E04;
 
@@ -908,7 +911,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005E708_v103);
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000020AC);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_000021EC);
-
 #endif
 
 #if FW_VERSION == 152
@@ -2211,7 +2213,71 @@ extern "C" void func_000047AC(paf::PhWidget *arg0, paf::PhEvent *e, void *arg2) 
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000047AC);
+// music_plugin_00002048.c:2117
+extern "C" float D_00064078;
+extern "C" void func_000047AC(paf::PhWidget *arg0, paf::PhEvent *e, void *arg2) {
+    if ((e->unk8 >> 8) & 0x80) {
+        return;
+    }
+    D_00061E00->PlaySound((const char *) &D_0005BD48);
+    List47AC *list = WCAST_47AC(List47AC, D_00061E44->GetChild(D_000613D0 + 1));
+    list->ReleaseLabel(0xFFFF, 0x18);
+    list->SetAnim(0x1000003, 100.0f, 0.0f, 4, vec4(0.0f, 0.0f, 0.0f, 0.0f));
+    list->FocusOut(100.0f);
+    func_0000370C(list);
+    func_00017A80(D_00061E34, D_00061E14, list->GetFocus());
+    func_00006764();
+    func_000063C4();
+    if (D_000613D0 > 0) {
+        list = WCAST_47AC(List47AC, D_00061E44->GetChild(D_000613D0));
+        list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0 - 1].pos0);
+        if (D_000613D0 >= 2) {
+            paf::PhWidget *prev2 = D_00061E44->GetChild(D_000613D0 - 1);
+            prev2->SetPos_ontimer(D_00061D20[D_000613D0 - 2].pos2, 0);
+            prev2->KillTimerCB(0x1000001);
+            prev2->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0 - 2].pos1);
+        } else {
+#if FW_VERSION >= 150
+            D_00061E08->fn1C(D_00061358);
+#else
+            D_00061E08->fn18(D_00061358);
+#endif
+        }
+        D_00061E14 = func_0001689C(D_00061E34, D_00061E14);
+        func_0000418C(list, D_00061E14);
+#if FW_VERSION >= 150
+        list->UpdateItems();
+        list->FocusIn(200.0f);
+        list->ArrowMove(vec4(D_00064078, 0.0f, 0.0f, 1.0f), 0.0f, 0.0f);
+#else
+        s32 focus = list->GetFocus();
+        list->UpdateItems();
+        list->FocusIn(0.0f);
+        list->ArrowMove(vec4(D_00064078, 0.0f, 0.0f, 1.0f), 0.0f, 0.0f);
+        list->vfunc84((focus << 16) | 1, 0x10, vec4(-3.0f, -3.0f, 0.0f, 1.0f));
+#endif
+        list->SetFocus(0, false);
+    } else {
+        func_000046B8();
+        func_0000BBE4();
+        list->KillTimerCB(0);
+        if (D_00061E1C->unk14 != 0) {
+            D_00061E08->fn0(3);
+            if (func_0001415C(D_00061E14) != 0) {
+                s32 r = func_00003E74(func_00014020((void *) D_00061E14));
+#if FW_VERSION >= 150
+                D_00061E08->fn24(2, r, 0.5f);
+#else
+                D_00061E08->fn20(2, r, 0.5f);
+#endif
+            }
+        } else {
+            D_00061E08->fn0(2);
+        }
+        D_00061E14 = 0;
+    }
+    D_000613D0--;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

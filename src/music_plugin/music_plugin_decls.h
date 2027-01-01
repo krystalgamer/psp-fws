@@ -295,6 +295,7 @@ public:
     void AnimIconMove(int, vec4 const &, float, float);
     void AnimIconPlay(int, float);
     void AnimIconStop(int);
+    void ArrowMove(vec4 const &, float, float);
     void DeleteItem(int, float);
     void FocusIn(float);
     void FocusOut(float);
