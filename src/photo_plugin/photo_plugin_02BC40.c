@@ -947,7 +947,7 @@ void PhAsyncLoader::When(void (*cb)(PhAsyncLoader *l, s32 result, s32 arg), s32 
             cb(this, Result(), arg);
         }
 #if FW_VERSION == 103
-        func_0001AAB8((s32) this);
+        func_0001B3FC((s32) this);
 #else
         func_0001B3FC((s32) this);
 #endif
@@ -982,7 +982,7 @@ void func_00005100(struct Unk_func_00003DCC_0 *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001AAB8);
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B3FC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1184,7 +1184,7 @@ extern "C" s32 func_0001B780(Obj1B780 *o, void *job) {
 #if FW_VERSION == 103
 extern "C" void func_0001B880(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg0 == 0 && arg3 == 1) {
-        func_0001AAB8(arg1);
+        func_0001B3FC(arg1);
     }
 }
 #endif
@@ -1226,12 +1226,11 @@ extern "C" void func_0001AF3C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-extern "C" void func_0001B53C_v103(struct Unk_D_00031B84 *obj);
 extern "C" s32 func_0001C0B8(void);
 
 extern "C" void func_0001AF78(void) {
     if (D_00026908 == NULL || D_00026908->unk5C == 0) {
-        func_0001B53C_v103(D_00026908);
+        func_0001BD20(D_00026908);
         D_00026908->unk5C = Job_Start(0, (void (*)(void ***)) func_0001C0B8, NULL, -1, -1, (M2C_UNK *) func_0001C0F8);
     }
 }
@@ -1244,9 +1243,9 @@ Class_000260E8::~Class_000260E8() {
     Cleanup(0);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B3F0);
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001BBD4);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B53C_v103);
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001BD20);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B680);
 #endif
@@ -1256,7 +1255,7 @@ void func_0001B8BC(void) {
     struct Unk_D_00031B84 *temp_s0;
 
     if ((D_00031B84 == NULL) || (D_00031B84->unk50 == 0)) {
-        func_0001BD20((s32) D_00031B84);
+        func_0001BD20(D_00031B84);
         temp_s0 = D_00031B84;
         temp_s0->unk50 = Job_Start(0, func_0001C92C, NULL, -1, -1, (M2C_UNK *) func_0001C0F8);
     }
@@ -1306,7 +1305,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C594);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001BE78);
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C6EC);
 
 struct Job1C92C {
     virtual void v0();
@@ -1361,7 +1360,7 @@ void func_0001C0F8(void) {
 
 #if FW_VERSION == 103
 static inline s32 PhStrCmp(const char *a, const char *b) {
-    return sce_paf_private_strcmp((s32 *) a, (M2C_UNK *) b);
+    return sce_paf_private_strcmp(a, b);
 }
 static inline s32 PhCompareName(PhNamed *a, PhNamed *b) {
     return PhStrCmp(a->GetName().buf, b->GetName().buf);
@@ -1380,7 +1379,7 @@ struct Named1C978 {
     Str_0000389C GetName() const { return Str_0000389C(name); }
 };
 static inline s32 PhStrCmp(const char *a, const char *b) {
-    return sce_paf_private_strcmp((s32 *) a, (M2C_UNK *) b);
+    return sce_paf_private_strcmp(a, b);
 }
 static inline s32 PhCompareName(Named1C978 *a, Named1C978 *b) {
     return PhStrCmp(a->GetName().buf, b->GetName().buf);
@@ -1447,7 +1446,7 @@ s32 func_0001CBF0(void) {
 #endif
 
 #if FW_VERSION == 103
-extern "C" void func_0001A84C(Class_00024F30 *, s32);
+extern "C" void func_0001CD50(Class_00024F30 *, s32);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1457,7 +1456,7 @@ extern "C" void func_0001CD50(Class_00024F30 *, s32);
 #if FW_VERSION >= 103 && FW_VERSION < 201
 Class_00024F30::~Class_00024F30() {
 #if FW_VERSION == 103
-    func_0001A84C(this, 1);
+    func_0001CD50(this, 1);
 #else
     func_0001CD50(this, 1);
 #endif
@@ -1465,7 +1464,7 @@ Class_00024F30::~Class_00024F30() {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001A84C);
+INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CD50);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2334,7 +2333,7 @@ s32 func_0001CBF0(void) {
 
 #if FW_VERSION < 201
 static inline s32 PhCmpNames(const char *x, const char *y) {
-    return ((s32 (*)(const char *, const char *))sce_paf_private_strcmp)(x, y);
+    return sce_paf_private_strcmp(x, y);
 }
 #endif
 

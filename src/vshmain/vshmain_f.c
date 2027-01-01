@@ -1,6 +1,5 @@
 /* lang: c++ */
 /* cst: unmerged */
-/* compiler[151,152]: 1.5.1 */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -335,19 +334,17 @@ extern "C" const char D_0001F37C[];
 extern "C" s32 func_0001A214(s32 state);
 /* a UMD wait job ended: -EBUSY style 0x80020321 is no result yet */
 extern "C" void func_0001A328(s32 a, s32 b, s32 c, s32 result) {
-    s32 state;
     if (b >= 3) {
         func_0001A214(0);
     }
     if (result == (s32) 0x80020321) {
         sce_paf_private_printf(D_0001F37C, result);
-        state = 0;
+        func_0001A214(0);
     } else if (result < 0) {
-        state = 2;
+        func_0001A214(2);
     } else {
-        state = result;
+        func_0001A214(result);
     }
-    func_0001A214(state);
 }
 #endif
 
@@ -365,16 +362,14 @@ extern "C" void func_00014E90(s32 a, s32 b, s32 c, s32 result) {
 extern "C" const char D_0001C6A4[];
 extern "C" s32 func_00014DF4(s32 state);
 extern "C" void func_00014E90(s32 a, s32 b, s32 c, s32 result) {
-    s32 state;
     if (result == (s32) 0x80020321) {
         sce_paf_private_printf(D_0001C6A4, result);
-        state = 0;
+        func_00014DF4(0);
     } else if (result < 0) {
-        state = 2;
+        func_00014DF4(2);
     } else {
-        state = result;
+        func_00014DF4(result);
     }
-    func_00014DF4(state);
 }
 #endif
 
@@ -389,16 +384,14 @@ void func_0001795C(s32 arg0) {
 extern "C" const char D_0001C6A4[];
 extern "C" s32 func_00014DF4(s32 state);
 extern "C" void func_00017A64(s32 a, s32 b, s32 c, s32 result) {
-    s32 state;
     if (result == (s32) 0x80020321) {
         sce_paf_private_printf(D_0001C6A4, result);
-        state = 0;
+        func_00014DF4(0);
     } else if (result < 0) {
-        state = 2;
+        func_00014DF4(2);
     } else {
-        state = result;
+        func_00014DF4(result);
     }
-    func_00014DF4(state);
 }
 #endif
 
@@ -486,16 +479,14 @@ void func_00014EBC(s32 arg0) {
 extern "C" const char D_0001F37C[];
 extern "C" s32 func_0001A214(s32 state);
 extern "C" void func_0001A3B8(s32 a, s32 b, s32 c, s32 result) {
-    s32 state;
     if (result == (s32) 0x80020321) {
         sce_paf_private_printf(D_0001F37C, result);
-        state = 0;
+        func_0001A214(0);
     } else if (result < 0) {
-        state = 2;
+        func_0001A214(2);
     } else {
-        state = result;
+        func_0001A214(result);
     }
-    func_0001A214(state);
 }
 #endif
 
@@ -554,7 +545,149 @@ void func_0001A594(s32 arg0) {
 
 INCLUDE_RODATA("nonmatchings/vshmain_f", D_0001F37C);
 
-INCLUDE_ASM("nonmatchings/vshmain_f", func_0001A5B0);
+extern "C" s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inSize, void *out, s32 outSize);
+extern "C" const char D_0002BA80[]; /* "disc0:/PSP_GAME/PARAM.SFO" */
+extern "C" const char D_0002BA9C[]; /* "param.sfo files don't exist.\n" */
+extern "C" const char D_0001F444[]; /* "mediatype mismatch : media(0x%x) != UMD_DATA.BIN(0x%x)\n" */
+extern "C" const char D_0001F47C[]; /* "open UMD_DATA.BIN failed - 0x%x\n" */
+extern "C" const char D_0001F4A0[]; /* "no known media type : 0x%x\n" */
+struct UmdFile {
+    void (*fn)(s32);
+    s32 fd;
+    UmdFile(void (*f)(s32), s32 d) : fn(f), fd(d) {}
+    ~UmdFile() {
+        if (fn != 0) {
+            fn(fd);
+        }
+    }
+};
+struct UmdMediaInfo {
+    s32 size;
+    s32 type;
+};
+/* what can be used of the inserted disc. 0x10/0x20/0x40: game, audio, video; 0x80: has an update;
+   0x100/0x200/0x400: the preferred one. small values are errors */
+s32 func_0001A5B0(void) {
+    UmdMediaInfo info;
+    s32 ret = sceIoDevctl("umd0:", 0x1F20001, 0, 0, &info, sizeof(info));
+    if (ret < 0) {
+        sce_paf_private_printf("sceIoDevctl failed : 0x%x\n", ret);
+        return ret;
+    }
+    s32 media = info.type;
+    if ((media & 0x7070) == 0) {
+        sce_paf_private_printf(D_0001F4A0, media);
+        return 2;
+    }
+    s32 usable = 0;
+    if (D_0001AAC0 != 0) {
+        D_0001AAC0(media, &usable);
+    }
+    if (usable == 0) {
+        return 8;
+    }
+    s32 kinds = media & 0x70;
+    if (media & 0x1000) {
+        kinds |= 0x10;
+    }
+    if (media & 0x2000) {
+        kinds |= 0x40;
+    }
+    if (media & 0x4000) {
+        kinds |= 0x20;
+    }
+    char data[0x30];
+    {
+        s32 fd = sceIoOpen("disc0:/UMD_DATA.BIN", 1, 0);
+        if (fd < 0) {
+            sce_paf_private_printf(D_0001F47C, fd);
+            return fd;
+        }
+        UmdFile file(func_0001A594, fd);
+        ret = sceIoRead(fd, data, sizeof(data));
+        if (ret < 0) {
+            return ret;
+        }
+        if (ret < (s32) sizeof(data)) {
+            return 2;
+        }
+    }
+    u32 first = 0;
+    s32 found = 0;
+    for (s32 i = 0x21; i < 0x2F; i++) {
+        switch (data[i]) {
+        case 'G':
+            if (first == 0 && (usable & 0x1010)) {
+                first = 'G';
+            }
+            found |= 0x10;
+            break;
+        case 'A':
+            if (first == 0 && (usable & 0x2040)) {
+                first = 'A';
+            }
+            found |= 0x40;
+            break;
+        case 'V':
+            if (first == 0 && (usable & 0x4020)) {
+                first = 'V';
+            }
+            found |= 0x20;
+            break;
+        }
+    }
+    if (kinds != found) {
+        sce_paf_private_printf(D_0001F444, kinds, found);
+        return 2;
+    }
+    s32 res = 0;
+    if (usable & 0x1010) {
+        res = 0x10;
+    }
+    if (usable & 0x2040) {
+        res |= 0x20;
+    }
+    if (usable & 0x4020) {
+        res |= 0x40;
+    }
+    switch (first) {
+    case 'G':
+        res |= 0x100;
+        break;
+    case 'A':
+        res |= 0x200;
+        break;
+    case 'V':
+        res |= 0x400;
+        break;
+    }
+    SceIoStat st;
+    bool update;
+    ret = sceIoGetstat("disc0:/PSP_GAME/SYSDIR/UPDATE/PARAM.SFO", &st);
+    if (ret == 0) {
+        update = true;
+        res |= 0x80;
+    } else if (ret == (s32) 0x80010002) {
+        update = false;
+    } else {
+        return ret;
+    }
+    if (res & 0x10) {
+        ret = sceIoGetstat(D_0002BA80, &st);
+        if (ret != 0) {
+            if (ret != (s32) 0x80010002) {
+                return ret;
+            }
+            res &= ~0x10;
+            res &= ~0x100;
+            if (!update) {
+                sce_paf_private_printf(D_0002BA9C, kinds, found);
+                return 4;
+            }
+        }
+    }
+    return res;
+}
 #endif
 
 #if FW_VERSION == 102
@@ -621,7 +754,294 @@ void func_0001795C(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_f", func_00017978);
+#if FW_VERSION == 102
+extern "C" s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inSize, void *out, s32 outSize);
+extern "C" const char D_0002BA80[]; /* "disc0:/PSP_GAME/PARAM.SFO" */
+extern "C" const char D_0002BA9C[]; /* "param.sfo files don't exist.\n" */
+extern "C" const char D_0001C520[]; /* "mediatype mismatch : media(0x%x) != UMD_DATA.BIN(0x%x)\n" */
+extern "C" const char D_0001C558[]; /* "open UMD_DATA.BIN failed - 0x%x\n" */
+extern "C" const char D_0001C7C8[]; /* "no known media type : 0x%x\n" */
+struct UmdFile {
+    void (*fn)(s32);
+    s32 fd;
+    UmdFile(void (*f)(s32), s32 d) : fn(f), fd(d) {}
+    ~UmdFile() {
+        if (fn != 0) {
+            fn(fd);
+        }
+    }
+};
+struct UmdMediaInfo {
+    s32 size;
+    s32 type;
+};
+/* what can be used of the inserted disc. 0x10/0x20/0x40: game, audio, video; 0x80: has an update;
+   0x100/0x200/0x400: the preferred one. small values are errors */
+extern "C" s32 func_00017978(s32) {
+    UmdMediaInfo info;
+    s32 ret = sceIoDevctl("umd0:", 0x1F20001, 0, 0, &info, sizeof(info));
+    if (ret < 0) {
+        sce_paf_private_printf("sceIoDevctl failed : 0x%x\n", ret);
+        return ret;
+    }
+    s32 media = info.type;
+    if ((media & 0x7070) == 0) {
+        return 2;
+    }
+    s32 usable = 0;
+    if (D_0001AAC0 != 0) {
+        D_0001AAC0(media, &usable);
+    }
+    if (usable == 0) {
+        return 8;
+    }
+    s32 kinds = media & 0x70;
+    if (media & 0x1000) {
+        kinds |= 0x10;
+    }
+    if (media & 0x2000) {
+        kinds |= 0x40;
+    }
+    if (media & 0x4000) {
+        kinds |= 0x20;
+    }
+    char data[0x30];
+    {
+        s32 fd = sceIoOpen("disc0:/UMD_DATA.BIN", 1, 0);
+        if (fd < 0) {
+            sce_paf_private_printf(D_0001C558, fd);
+            return fd;
+        }
+        UmdFile file(func_0001795C, fd);
+        ret = sceIoRead(fd, data, sizeof(data));
+        if (ret < 0) {
+            return ret;
+        }
+        if (ret < (s32) sizeof(data)) {
+            return 2;
+        }
+    }
+    u32 first = 0;
+    s32 found = 0;
+    for (s32 i = 0x21; i < 0x2F; i++) {
+        switch (data[i]) {
+        case 'G':
+            if (first == 0 && (usable & 0x1010)) {
+                first = 'G';
+            }
+            found |= 0x10;
+            break;
+        case 'A':
+            if (first == 0 && (usable & 0x2040)) {
+                first = 'A';
+            }
+            found |= 0x40;
+            break;
+        case 'V':
+            if (first == 0 && (usable & 0x4020)) {
+                first = 'V';
+            }
+            found |= 0x20;
+            break;
+        }
+    }
+    if (kinds != found) {
+        sce_paf_private_printf(D_0001C520, kinds, found);
+        return 2;
+    }
+    s32 res = 0;
+    if (usable & 0x1010) {
+        res = 0x10;
+    }
+    if (usable & 0x2040) {
+        res |= 0x20;
+    }
+    if (usable & 0x4020) {
+        res |= 0x40;
+    }
+    switch (first) {
+    case 'G':
+        res |= 0x100;
+        break;
+    case 'A':
+        res |= 0x200;
+        break;
+    case 'V':
+        res |= 0x400;
+        break;
+    }
+    SceIoStat st;
+    bool update;
+    ret = sceIoGetstat("disc0:/PSP_GAME/SYSDIR/UPDATE/PARAM.SFO", &st);
+    if (ret == 0) {
+        update = true;
+        res |= 0x80;
+    } else if (ret == (s32) 0x80010002) {
+        update = false;
+    } else {
+        return ret;
+    }
+    if (res & 0x10) {
+        ret = sceIoGetstat(D_0002BA80, &st);
+        if (ret != 0) {
+            if (ret != (s32) 0x80010002) {
+                return ret;
+            }
+            res &= ~0x10;
+            res &= ~0x100;
+            if (!update) {
+                sce_paf_private_printf(D_0002BA9C, kinds, found);
+                return 4;
+            }
+        }
+    }
+    return res;
+}
+#else
+extern "C" s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inSize, void *out, s32 outSize);
+extern "C" const char D_0002BA80[]; /* "disc0:/PSP_GAME/PARAM.SFO" */
+extern "C" const char D_0002BA9C[]; /* "param.sfo files don't exist.\n" */
+extern "C" const char D_0001C520[]; /* "mediatype mismatch : media(0x%x) != UMD_DATA.BIN(0x%x)\n" */
+extern "C" const char D_0001C558[]; /* "open UMD_DATA.BIN failed - 0x%x\n" */
+extern "C" const char D_0001C7C8[]; /* "no known media type : 0x%x\n" */
+struct UmdFile {
+    void (*fn)(s32);
+    s32 fd;
+    UmdFile(void (*f)(s32), s32 d) : fn(f), fd(d) {}
+    ~UmdFile() {
+        if (fn != 0) {
+            fn(fd);
+        }
+    }
+};
+struct UmdMediaInfo {
+    s32 size;
+    s32 type;
+};
+/* what can be used of the inserted disc. 0x10/0x20/0x40: game, audio, video; 0x80: has an update;
+   0x100/0x200/0x400: the preferred one. small values are errors */
+extern "C" s32 func_00017978(s32) {
+    UmdMediaInfo info;
+    s32 ret = sceIoDevctl("umd0:", 0x1F20001, 0, 0, &info, sizeof(info));
+    if (ret < 0) {
+        sce_paf_private_printf("sceIoDevctl failed : 0x%x\n", ret);
+        return ret;
+    }
+    s32 media = info.type;
+    if ((media & 0x7070) == 0) {
+        sce_paf_private_printf(D_0001C7C8, media);
+        return 2;
+    }
+    s32 usable = 0;
+    if (D_0001AAC0 != 0) {
+        D_0001AAC0(media, &usable);
+    }
+    if (usable == 0) {
+        return 8;
+    }
+    s32 kinds = media & 0x70;
+    if (media & 0x1000) {
+        kinds |= 0x10;
+    }
+    if (media & 0x2000) {
+        kinds |= 0x40;
+    }
+    if (media & 0x4000) {
+        kinds |= 0x20;
+    }
+    char data[0x30];
+    {
+        s32 fd = sceIoOpen("disc0:/UMD_DATA.BIN", 1, 0);
+        if (fd < 0) {
+            sce_paf_private_printf(D_0001C558, fd);
+            return fd;
+        }
+        UmdFile file(func_00017C3C, fd);
+        ret = sceIoRead(fd, data, sizeof(data));
+        if (ret < 0) {
+            return ret;
+        }
+        if (ret < (s32) sizeof(data)) {
+            return 2;
+        }
+    }
+    u32 first = 0;
+    s32 found = 0;
+    for (s32 i = 0x21; i < 0x2F; i++) {
+        switch (data[i]) {
+        case 'G':
+            if (first == 0 && (usable & 0x1010)) {
+                first = 'G';
+            }
+            found |= 0x10;
+            break;
+        case 'A':
+            if (first == 0 && (usable & 0x2040)) {
+                first = 'A';
+            }
+            found |= 0x40;
+            break;
+        case 'V':
+            if (first == 0 && (usable & 0x4020)) {
+                first = 'V';
+            }
+            found |= 0x20;
+            break;
+        }
+    }
+    if (kinds != found) {
+        sce_paf_private_printf(D_0001C520, kinds, found);
+        return 2;
+    }
+    s32 res = 0;
+    if (usable & 0x1010) {
+        res = 0x10;
+    }
+    if (usable & 0x2040) {
+        res |= 0x20;
+    }
+    if (usable & 0x4020) {
+        res |= 0x40;
+    }
+    switch (first) {
+    case 'G':
+        res |= 0x100;
+        break;
+    case 'A':
+        res |= 0x200;
+        break;
+    case 'V':
+        res |= 0x400;
+        break;
+    }
+    SceIoStat st;
+    bool update;
+    ret = sceIoGetstat("disc0:/PSP_GAME/SYSDIR/UPDATE/PARAM.SFO", &st);
+    if (ret == 0) {
+        update = true;
+        res |= 0x80;
+    } else if (ret == (s32) 0x80010002) {
+        update = false;
+    } else {
+        return ret;
+    }
+    if (res & 0x10) {
+        ret = sceIoGetstat(D_0002BA80, &st);
+        if (ret != 0) {
+            if (ret != (s32) 0x80010002) {
+                return ret;
+            }
+            res &= ~0x10;
+            res &= ~0x100;
+            if (!update) {
+                sce_paf_private_printf(D_0002BA9C, kinds, found);
+                return 4;
+            }
+        }
+    }
+    return res;
+}
+#endif
 #endif
 
 #if FW_VERSION == 100

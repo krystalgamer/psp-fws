@@ -215,3 +215,4 @@ D_000040A4 = 0x00004E0C;
 D_000040A0 = 0x00004E08;
 g_PowerHandler = 0x00004CF0;
 g_Resume = 0x00005040;
+_scePowerSuspendOperation = 0x00000CF4; // type:func

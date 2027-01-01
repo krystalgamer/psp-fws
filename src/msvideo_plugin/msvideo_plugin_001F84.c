@@ -1176,7 +1176,40 @@ extern "C" void func_00002954(Obj02954 *o) {
     func_0000519C((s32)o);
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002CF8);
+/* stop: back to the start state, the zoom mode stays */
+extern "C" void func_00002CF8(Obj02954 *o) {
+    o->unk38 = 0;
+    func_00003F70((MsvPlayerCtrl *)o);
+    if (o->unk10 != 0) {
+        s32 mode = 0;
+        switch (o->unk3C) {
+        case 0:
+            mode = 0;
+            break;
+        case 1:
+            mode = 1;
+            break;
+        case 2:
+            mode = 2;
+            break;
+        case 3:
+            mode = 3;
+            break;
+        }
+        func_0000E2DC(o->unk10, mode);
+    }
+    ((void (*)(s32, s32)) func_00004C04)((s32)o, o->unk38);
+    o->unk40 = 0;
+    o->unk484 = 0;
+    o->unk488 = 0;
+    o->unk4C = 0;
+    o->unk4D = 0;
+    o->unk4E = 0;
+    o->unk50 = 0;
+    o->unk54 = 0;
+    o->unk490 = 0;
+    func_0000519C((s32)o);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002DA8);
 #endif
@@ -1518,7 +1551,14 @@ void func_00002F8C(MsvPlayerCtrl *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_000036EC);
+extern "C" void func_000036EC(MsvPlayerCtrl *arg0) {
+    D_0004CF1C = -1;
+    arg0->unk4E = 1;
+    arg0->unk4F = 0;
+    if (arg0->unk38 == 1) {
+        func_00003AB0((s32) arg0, (u32)(arg0->unk14->unkF0 + 1) >= 2);
+    }
+}
 
 extern "C" void func_00003948(MsvPlayerCtrl *obj) {
     s32 pos;
@@ -1845,7 +1885,6 @@ stopped:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern s32 D_0004CF1C;
 
 extern "C" s32 func_00003880(void *arg0, s32 *out) {
     if (out == 0) {
@@ -2002,7 +2041,7 @@ void func_00003E9C(VideoStateObj *arg0) {
 struct W8_3EFC {
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual s32 v20(s32); virtual void v24(); virtual void v28(); virtual void v2C();
     virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C();
     virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4C();
     virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5C();
@@ -2016,18 +2055,26 @@ struct W8_3EFC {
     virtual void vCC(); virtual void vD0(); virtual void vD4(); virtual void vD8();
     virtual void vDC(); virtual void vE0(); virtual void vE4(); virtual void vE8();
     virtual void vEC(); virtual void vF0(); virtual void vF4();
+#if FW_VERSION == 103
+    virtual void vF8_103();
+#endif
     virtual s32 vF8(u32 *);
 };
 struct S_3EFC {
     u8 pad0[8];
     W8_3EFC *w8;
-    u8 padC[8];
+    void *iface0C;
+    s32 unk10;
     void *p14;
-    u8 pad18[0x28];
+    u8 pad18[0x24];
+    s32 w3C;
     s32 w40;
     s32 w44;
     u32 w48;
-    u8 pad4C[0x450 - 0x4C];
+    u8 b4C;
+    u8 b4D;
+    u8 pad4E[2];
+    u8 pad50[0x400 + LAYOUT_103_P8];
     u32 w450;
 };
 #endif
@@ -2102,7 +2149,96 @@ void func_00003E9C(VideoStateObj *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00003EFC);
+#endif
+
+#if FW_VERSION == 103
+extern "C" M2C_UNK sceKernelDelayThread(s32);
+/* stops the movie and remembers where it was; a busy decoder is asked up to ten times */
+extern "C" void func_00003EFC(struct S_3EFC *obj) {
+    if (obj->b4C) return;
+    if (obj->w8 != 0) {
+        obj->w8->vAC();
+        u32 buf[4];
+        if (obj->w8->vF8(buf) == 0) {
+            if (buf[3] >= obj->w48 - 90000) {
+                obj->w450 = (u32) -1;
+            } else {
+                obj->w450 = buf[3];
+            }
+        }
+        s32 r = obj->w8->v70(0);
+        if (r == 0) {
+            if (obj->p14 != 0) {
+                func_0001CDA0((struct MsvPlayMarks *) obj->p14, 1);
+            }
+            obj->w40 = 3;
+        }
+        obj->w8->vB0();
+        if (r != 0) {
+            s32 n = 0;
+            while (n < 10 && r == 8) {
+                n++;
+                r = obj->w8->v20(0);
+                sceKernelDelayThread(1000);
+            }
+            if (n < 10) {
+                obj->w40 = 3;
+                if (obj->p14 != 0) {
+                    func_0001CDA0((struct MsvPlayMarks *) obj->p14, 1);
+                }
+            }
+        }
+    }
+    func_0000519C((s32) obj);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_000099E8(void *, void *);
+/* stops the movie and remembers where it was; a busy decoder is asked up to ten times */
+extern "C" void func_00003EFC(struct S_3EFC *obj) {
+    if (obj->b4D) return;
+    if (obj->b4C) return;
+    if (obj->w8 != 0) {
+        obj->w8->vAC();
+        u32 pos;
+        if (obj->iface0C != 0 && (func_000099E8(obj->iface0C, &pos), pos < obj->w48 - 90000)) {
+            D_0004CE9C.pos = pos;
+        } else {
+            D_0004CE9C.pos = -1;
+        }
+        D_0004CE9C.unk84 = obj->w3C;
+        s32 r = obj->w8->v70(0);
+        if (r == 0) {
+            obj->b4D = 1;
+            if (obj->p14 != 0) {
+                func_0001CDA0((struct MsvPlayMarks *) obj->p14, 1);
+            }
+            obj->w40 = 3;
+        }
+        obj->w8->vB0();
+        if (r != 0) {
+            u32 n = 0;
+            while (n < 10 && r == 8) {
+                s32 st[4];
+                n++;
+                r = obj->w8->v20(0);
+                ((s32 (*)(s32, s32 *)) func_00005684)((s32) obj, st);
+                func_000056C0((s32) obj);
+            }
+            if (n < 10) {
+                if (r == 0) {
+                    obj->b4D = 1;
+                    obj->w40 = 3;
+                    if (obj->p14 != 0) {
+                        func_0001CDA0((struct MsvPlayMarks *) obj->p14, 1);
+                    }
+                }
+            }
+        }
+    }
+    func_000052C8((MsvToggle88 *) obj);
+}
 #endif
 
 #if FW_VERSION < 201

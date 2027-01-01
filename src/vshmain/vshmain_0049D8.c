@@ -1772,20 +1772,6 @@ extern "C" s32 func_00003D60(const char *path) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001CE5C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001CE64);
-
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001CE70);
-
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", _ZN3vsh12RemoveConfigEi);
-
-void func_000040A8(s32 arg0) {
-    sceIoClose(arg0);
-}
-#endif
-
 #if FW_VERSION == 103
 /* create a directory; one that exists already is no error */
 extern "C" s32 func_00003B88(const char *path) {
@@ -1801,14 +1787,6 @@ extern "C" s32 func_00003B88(const char *path) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001A0F8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001A100);
-
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001A10C);
 #endif
 
 #if FW_VERSION == 102
@@ -1828,9 +1806,125 @@ extern "C" s32 func_00003B6C(const char *path) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00003BBC);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+extern "C++" {
+namespace vsh {
+int RemoveConfig(int);
+}
+}
+/* file system of flash1, and the message of a failed sync: used by the functions above already */
+#if FW_VERSION >= 150
+#define FLASH1_FS D_0001CDFC
+#define SYNC_FAILED D_0001CE08
+#elif FW_VERSION >= 103
+#define FLASH1_FS D_0001A440
+#define SYNC_FAILED D_0001A44C
+#else
+#define FLASH1_FS "flashfat1:"
+#endif
+#if FW_VERSION >= 151
+#define MAKE_DIR func_00003D54
+#elif FW_VERSION >= 150
+#define MAKE_DIR func_00003D60
+#elif FW_VERSION >= 103
+#define MAKE_DIR func_00003B88
+#else
+#define MAKE_DIR func_00003B6C
+#endif
+#if FW_VERSION >= 150
+#define LOAD_FATFMT func_00002A40
+#define UNLOAD_FATFMT func_00002A80
+#else
+#define LOAD_FATFMT func_000029F8
+#define UNLOAD_FATFMT func_00002A34
+#endif
+extern "C" s32 vshLflashFatfmtStartFatfmt(s32 argc, char **argv);
+extern "C" s32 sceIoUnassign(const char *dev);
+extern "C" s32 sceIoAssign(const char *dev, const char *block, const char *fs, s32 mode, void *arg, s32 argSize);
+/* reset the settings. 1: the registry, 2: the dictionary of the kana input, 4: format flash1 */
+#if FW_VERSION >= 150
+int vsh::RemoveConfig(int flags) {
+    PowerLock lock(1);
+#else
+extern "C" s32 func_00003BBC(s32 flags) {
+#endif
+    s32 ret;
+    if (flags & 1) {
+        VmRegParam param;
+        sce_paf_private_memset(&param, 0, sizeof(param));
+        param.regtype = 1;
+        sce_paf_private_strcpy(param.name, "flash1:/registry/system");
+        param.namelen = sce_paf_private_strlen("flash1:/registry/system");
+        param.unk108 = 1;
+        param.unk10C = 1;
+        ret = sceRegRemoveRegistry(&param);
+        if (ret != 0) {
+            sce_paf_private_printf("Error: sceRegRemoveRegistry failed 0x%x\n", ret);
+            return ret;
+        }
+#if FW_VERSION >= 103
+        ret = vshIoDevctl(FLASH1_FS, 0x5802, 0, 0, 0, 0);
+        if (ret < 0) {
+            sce_paf_private_printf(SYNC_FAILED, ret);
+            return ret;
+        }
+#endif
+    }
+    if (flags & 2) {
+        ret = func_0000BB08("flash1:/dic/atokl0.dat");
+        if (ret != 0) {
+            return ret;
+        }
+    }
+    if (flags & 4) {
+        ret = sceIoUnassign("flash0:");
+        if (ret != 0) {
+            sce_paf_private_printf("sceIoUnassign failed - 0x%x\n", ret);
+        }
+        ret = sceIoUnassign("flash1:");
+        if (ret != 0) {
+            sce_paf_private_printf("sceIoUnassign failed - 0x%x\n", ret);
+        }
+        LOAD_FATFMT();
+        char *argv[2] = { "fatfmt", "lflash0:0,1" };
+        ret = vshLflashFatfmtStartFatfmt(2, argv);
+        if (ret != 0) {
+            sce_paf_private_printf("vshLflashFatfmtStartFatfmt returned - 0x%x\n", ret);
+        }
+        ret = sceIoAssign("flash0:", "lflash0:0,0", "flashfat0:", 0, 0, 0);
+        if (ret != 0) {
+            sce_paf_private_printf("sceIoAssign failed - 0x%x\n", ret);
+        }
+        ret = sceIoAssign("flash1:", "lflash0:0,1", FLASH1_FS, 0, 0, 0);
+        if (ret != 0) {
+            sce_paf_private_printf("sceIoAssign failed - 0x%x\n", ret);
+        }
+        ret = MAKE_DIR("flash1:/dic");
+        if (ret != 0) {
+            sce_paf_private_printf("sceIoMkdir failed - 0x%x\n", ret);
+        }
+        ret = MAKE_DIR("flash1:/registry");
+        if (ret != 0) {
+            sce_paf_private_printf("sceIoMkdir failed - 0x%x\n", ret);
+        }
+        ret = MAKE_DIR("flash1:/vsh");
+        if (ret != 0) {
+            sce_paf_private_printf("sceIoMkdir failed - 0x%x\n", ret);
+        }
+        ret = MAKE_DIR("flash1:/vsh/theme");
+        if (ret != 0) {
+            sce_paf_private_printf("sceIoMkdir failed - 0x%x\n", ret);
+        }
+        UNLOAD_FATFMT();
+    }
+    return 0;
+}
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_000040A8(s32 arg0) {
+    sceIoClose(arg0);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2140,20 +2234,6 @@ struct RegEF3D {
 #endif
 };
 
-/* result of checking a PARAM.SFO */
-enum {
-    SFO_CHECK_OK,
-#if FW_VERSION >= 150
-    SFO_CHECK_NO_DISC,
-#endif
-    SFO_CHECK_ERROR,
-    SFO_CHECK_OLD_SYSTEM,
-    SFO_CHECK_NOT_BOOTABLE,
-    SFO_CHECK_PARENTAL,
-    SFO_CHECK_REGION,
-    SFO_CHECK_UPDATER_EQUAL,
-    SFO_CHECK_UPDATER_OLDER
-};
 #if FW_VERSION >= 150
 #define SFO_GET_INT func_000041C4
 #define SFO_FREE func_00003C94
@@ -2180,11 +2260,6 @@ s32 func_00004378(void) {
     return var_s0;
 }
 
-extern "C++" {
-namespace vsh {
-int RemoveConfig(int);
-}
-}
 extern const char D_0001D15C[];
 extern const char D_0001D1C8[];
 extern const char D_0001D1A0[];
@@ -2591,7 +2666,6 @@ extern "C" s32 func_00003E7C(void) {
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern const char D_0001A3A4[];
 extern const char D_0001A3E8[];
-extern "C" void func_00003BBC(s32);
 extern "C" s32 func_00003E7C(void) {
     if (func_00014D54() == 4) {
         return SFO_CHECK_ERROR;
@@ -3348,541 +3422,4 @@ PmPageArray::~PmPageArray() {
         }
     }
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00005CC4);
-#endif
-
-#if FW_VERSION == 100
-void func_000053F0(void) {
-    func_0000B844();
-    D_0001A9A8 = func_000056B4();
-    func_0000557C();
-    paf::Framework::InitParam param;
-    param.unk0 = 1;
-    param.unk8 = 0x100000;
-    D_0001A98C = (s32)(new paf::Framework(param));
-    scePaf_78219D10((SceUID (*)(const char *, s32, SceKernelLMOption *))vshKernelLoadModuleVSH);
-    InputDevice_PspPad_SetDigitalHandler((void *)func_0000EB4C);
-    InputDevice_PspPad_SetAnalogHandler((void *)func_00005A04);
-    s32 sz1, sz2;
-    D_0001A9A0 = File_AllocLoad("flash0:/vsh/etc/jis2ucs.bin", 0, 0, &sz1, 0);
-    D_0001A9A4 = File_AllocLoad("flash0:/vsh/etc/ucs2jis.bin", 0, 0, &sz2, 0);
-    sceCccSetTable(D_0001A9A0, D_0001A9A4);
-    paf::DateTime dt = paf::DateTime::Now();
-    sce_paf_private_srand((dt.hour << 16) | (dt.minute << 8) | dt.second);
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000053F0);
-
-extern void *D_0001DEC8;
-extern void *D_0001DECC;
-#endif
-
-#if FW_VERSION < 201
-void func_00005504(void) {
-    s32 temp_s0;
-
-    temp_s0 = D_0001A98C;
-    if (temp_s0 != 0) {
-        delete (paf::Framework *) temp_s0;
-    }
-#if FW_VERSION >= 102 && FW_VERSION < 150
-    sce_paf_private_free(D_0001DEC8);
-    D_0001DEC8 = 0;
-    sce_paf_private_free(D_0001DECC);
-    D_0001DECC = 0;
-#else
-    sce_paf_private_free(D_0001A9A0);
-    D_0001A9A0 = 0;
-    sce_paf_private_free(D_0001A9A4);
-    D_0001A9A4 = 0;
-#endif
-    func_00003A3C();
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00005FAC);
-
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" s32 sceVshCommonUtil_58234CB0(s32 mode);
-/* restore the default settings; 1 if nothing had to be done */
-extern "C" s32 func_000061BC(void) {
-    vsh::PowerLock lock(1);
-    s32 a[3];
-    s32 b[8];
-    vsh_741C9BE1(10, a, sizeof(a));
-    vsh_741C9BE1(0, b, sizeof(b));
-    s32 mode = 0;
-    if (a[0] != 0 || b[3] != 0) {
-        mode = 1;
-    }
-    s32 r = sceVshCommonUtil_58234CB0(mode);
-    if (r == (s32) 0x80082714) {
-        return 1;
-    }
-    if (r != 0) {
-        sce_paf_private_printf("vshRegSysconfUpdateRegistry() = %x\n", r);
-        return -1;
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION < 150
-void func_0000557C(void) {
-    SceIoStat stat;
-    s32 fd;
-
-    sceIoMkdir("flash1:/registry", 0xFFF);
-    if (sceIoGetstat("flash1:/registry/init.dat", &stat) == 0) {
-        func_00005640();
-        D_0001A9A8 = 1;
-    }
-    if (D_0001A9A8 == 1) {
-        fd = sceIoOpen("flash1:/registry/init.dat", 0x203, 0xFFF);
-        if (fd > 0) {
-            sceIoWrite(fd, 0, 0);
-            sceIoClose(fd);
-        }
-        sceVshCommonUtil_C403411C();
-        sceIoRemove((void *) "flash1:/registry/init.dat");
-    }
-}
-
-s32 func_00005640(void) {
-    VmRegParam param;
-
-    sce_paf_private_memset(&param, 0, sizeof(param));
-    param.regtype = 1;
-    sce_paf_private_strcpy(param.name, D_000178C4);
-    param.namelen = sce_paf_private_strlen(D_000178C4);
-    param.unk108 = 1;
-    param.unk10C = 1;
-    return sceRegRemoveRegistry(&param) == 0 ? 0 : -1;
-}
-
-s32 func_000056B4(void) {
-    VmRegParam param;
-    s32 h;
-
-    sce_paf_private_memset(&param, 0, sizeof(param));
-    param.regtype = 1;
-    sce_paf_private_strcpy(param.name, D_000178C4);
-    param.namelen = sce_paf_private_strlen(D_000178C4);
-    param.unk108 = 1;
-    param.unk10C = 1;
-    return sceRegOpenRegistry(&param, 2, &h) == (s32) 0x80082714;
-}
-#endif
-
-#if FW_VERSION < 201
-s32 func_00005738(void) {
-    void *sp0;
-    return sceRtcGetCurrentTick(&sp0) != 0;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001D4FC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001D518);
-
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001D534);
-
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00006294);
-
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" s32 D_00020E68;
-extern "C" void func_00001748(u32 status);
-extern "C" void func_00006294(void);
-/* boot sequence: register the exit callbacks, then start the disc of the last session or the menu */
-extern "C" void func_00006470(void) {
-    s32 resume[3];
-    s32 config[8];
-    s32 mode;
-    bool update = 0;
-    func_00023EF0(3, func_00001748, vsh_3E00F3B4, vsh_4A619A1D);
-    func_00015254(func_00006294);
-    vsh_2695A5B8(1);
-    vsh_741C9BE1(10, resume, sizeof(resume));
-    vsh_741C9BE1(0, config, sizeof(config));
-    if (resume[0] != 0 || config[3] != 0) {
-        update = 1;
-    }
-    resume[0] = 1;
-    vsh_2B8B7775(10, resume, sizeof(resume));
-    if (D_00020E68 == 1) {
-        mode = 2;
-    } else if (func_00005738() == 1) {
-        mode = 3;
-    } else {
-        mode = update ? 1 : 0;
-    }
-    func_000017C4(mode);
-}
-#endif
-
-#if FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_000178C4);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001A570);
-
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001A58C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001A5A8);
-
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00005C74);
-#endif
-
-#if FW_VERSION == 100
-s32 func_00005758(s32 *a, s32 *b) {
-    s32 info[4];
-    s32 ret;
-
-    ret = vshIoDevctl("umd0:", 0x1E280DA, 0, 0, info, sizeof(info));
-    if (ret < 0) {
-        sce_paf_private_printf("vshIoDevctl failed : 0x%x\n", ret);
-        return ret;
-    }
-    *a = info[1];
-    *b = info[2];
-    return 0;
-}
-
-void func_0000E884(void) {
-    ((void (*)(s32, void (*)(void), s32 (*)(void), s32 (*)(void)))func_00023EF0)(3, func_00001870, vsh_3E00F3B4, vsh_4A619A1D);
-    func_00015254(func_00005758);
-    vsh_2695A5B8(1);
-    func_000017C4(D_0001A9A8 == 1 ? 1 : (func_00005738() == 1) * 2);
-}
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" s32 D_0001DED0;
-extern "C" void func_000016C8(u32 status);
-extern "C" void func_00005C74(void);
-/* boot sequence: register the exit callbacks, then start the disc of the last session or the menu */
-extern "C" void func_0000E884(void) {
-    s32 resume[3];
-    s32 mode;
-    func_00023EF0(3, func_000016C8, vsh_3E00F3B4, vsh_4A619A1D);
-    func_00015254(func_00005C74);
-    vsh_2695A5B8(1);
-    func_00003AC8(10, resume, sizeof(resume));
-    bool update = resume[0] != 0;
-    resume[0] = 1;
-    func_00003AA0(10, resume, sizeof(resume));
-    if (D_0001DED0 == 1) {
-        mode = 2;
-    } else if (func_00005738() == 1) {
-        mode = 3;
-    } else {
-        mode = update ? 1 : 0;
-    }
-    func_000017C4(mode);
-}
-#endif
-
-#if FW_VERSION < 201
-void func_00005864(void) {
-    func_00024048();
-}
-#endif
-
-#if FW_VERSION < 103
-s32 func_0000E934(u32 argsize, void *argp) {
-    func_000053F0();
-    func_0000E884();
-    D_0003087C = 1;
-    do {
-        D_0001A98C->Begin(1);
-        sce_paf_private_mtrim();
-        sce_paf_private_mtrim2();
-        D_0001A98C->Run(1);
-        func_00002C28();
-        sceKernelCheckCallback();
-        D_0001A98C->End(1);
-    } while (D_0003087C != 0);
-    func_00005864();
-    func_00005504();
-    func_00009D74();
-    func_0000377C();
-    func_00015838();
-    sceVshCommonUtil_107EDCD9();
-    sceVshCommonGui_68778E5A();
-    paf_fini();
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 103
-extern "C" s32 scePaf_A6F1DBDD;
-s32 func_0000E934(u32 argsize, void *argp) {
-    s32 last = 0;
-    s32 cur;
-
-    func_000053F0();
-    func_0000E884();
-    D_0003087C = 1;
-    do {
-        D_0001A98C->Begin(1);
-        sce_paf_private_mtrim();
-        sce_paf_private_mtrim2();
-        D_0001A98C->Run(1);
-        cur = scePaf_A6F1DBDD;
-        if (cur != last) {
-            last = cur;
-            func_00002AC8(1);
-        }
-        func_00002C28();
-        sceKernelCheckCallback();
-        D_0001A98C->End(1);
-    } while (D_0003087C != 0);
-    func_00005864();
-    func_00005504();
-    func_00009D74();
-    func_0000377C();
-    func_00015838();
-    sceVshCommonUtil_107EDCD9();
-    sceVshCommonGui_68778E5A();
-    paf_fini();
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_00005CC4(void);
-extern "C" void func_00006470(void);
-extern "C" void func_00002B90(void);
-/* a variable imported from scePaf */
-extern s32 scePaf_A6F1DBDD;
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_0000E934(u32 argsize, void *argp) {
-    s32 last = 0;
-    s32 cur;
-
-    func_00005CC4();
-    func_00006470();
-    D_0003087C = 1;
-    do {
-        D_0001A98C->Begin(1);
-        sce_paf_private_mtrim();
-        sce_paf_private_mtrim2();
-        D_0001A98C->Run(1);
-        cur = scePaf_A6F1DBDD;
-        if (cur != last) {
-            last = cur;
-            func_00002B18(1);
-        }
-        func_00002B90();
-        sceKernelCheckCallback();
-        D_0001A98C->End(1);
-    } while (D_0003087C != 0);
-    func_00005864();
-    func_00005504();
-    func_00009D74();
-    func_0000377C();
-    func_00015838();
-    sceVshCommonUtil_107EDCD9();
-    sceVshCommonGui_68778E5A();
-    paf_fini();
-    return 0;
-}
-#endif
-
-#if FW_VERSION < 201
-s32 func_0000EAB4(s32 a, s32 b) {
-    s32 tid = sceKernelCreateThread("SCE_VSH_GRAPHICS", func_0000E934, 0x20, 0x10000, 0, 0);
-
-    if (tid <= 0) {
-        return 1;
-    }
-    if (sceKernelStartThread(tid, 0, 0) != 0) {
-        sceKernelDeleteThread(tid);
-        return 1;
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 103
-s32 func_000060EC(void) {
-    vshCtrlReadBufferPositive(&D_0001A9B0, 1);
-    return D_0001A9B0.buttons;
-}
-#endif
-
-#if FW_VERSION == 102
-/* interface 1 of the system plugin: told when the hold switch moves */
-struct VmHoldIface {
-    void *unk0[41];
-    void (*hold)(s32 on);
-};
-extern "C" u32 D_0001DEE4;
-/* read the pad; report a change of the hold switch */
-extern "C" u32 func_0000605C(void) {
-    vshCtrlReadBufferPositive(&D_0001A9B0, 1);
-    u32 buttons = D_0001A9B0.buttons;
-    if ((buttons & 0x20000) != (D_0001DEE4 & 0x20000)) {
-        paf::View *view = (paf::View *) paf::View::Find("system_plugin");
-        if (view != 0) {
-            VmHoldIface *iface = (VmHoldIface *) view->GetInterface(1);
-            if (iface != 0) {
-                iface->hold((buttons >> 17) & 1);
-            }
-        }
-    }
-    D_0001DEE4 = buttons;
-    return buttons;
-}
-#endif
-
-#if FW_VERSION == 100
-s32 func_0000EB4C(void) {
-    vshCtrlReadBufferPositive(&D_0001A9B0, 1);
-    return D_0001A9B0.buttons;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_0000EB4C(void) {
-    vshCtrlReadBufferPositive(&D_00020E6C, 1);
-    D_00020E7C = D_00020E6C.buttons;
-    return D_00020E6C.buttons;
-}
-
-extern "C" s32 func_00006728(s32 *x, s32 *y) {
-    if ((D_00020E7C & 0x20000) != 0) {
-        *x = 0;
-        *y = 0;
-        return 0;
-    }
-    *x = D_00020E6C.lx - 0x80;
-    *y = D_00020E6C.ly - 0x80;
-    return 1;
-}
-#endif
-
-#if FW_VERSION < 150
-s32 func_00005A04(s32 *x, s32 *y) {
-    *x = D_0001A9B0.lx - 0x80;
-    *y = D_0001A9B0.ly - 0x80;
-    return 1;
-}
-#endif
-
-#if FW_VERSION < 201
-void func_0000EBD8(void) {
-    D_0003087C = 0;
-}
-
-void func_00005A38(void) {
-    sce_paf_private_sinf();
-}
-
-void func_00005A54(void) {
-    sce_paf_private_cosf();
-}
-
-void func_00005A70(void) {
-    sce_paf_private_sqrtf();
-}
-
-void func_00005A8C(s32 arg0) {
-    sce_paf_private_malloc(arg0);
-}
-
-void func_00005AA8(void) {
-    sce_paf_private_memalign();
-}
-
-void func_00005AC4(void) {
-#if FW_VERSION >= 102 && FW_VERSION < 150
-    ((void (*)(void))sce_paf_private_free)();
-#else
-    sce_paf_private_free();
-#endif
-}
-
-void func_00005AE0(void *arg0, void *arg1, s32 arg2) {
-    sce_paf_private_memcpy(arg0, arg1, arg2);
-}
-
-void func_00005AFC(s32 arg0, s32 arg1, s32 arg2) {
-    sce_paf_private_memset(arg0, arg1, arg2);
-}
-
-void func_00005B18(void) {
-    sce_paf_private_floorf();
-}
-
-void func_00005B34(void) {
-    sce_paf_private_acosf();
-}
-
-s32 func_00005B50(s32 a, ...) {
-    return 0;
-}
-
-void func_00005B7C(s32 arg0, s32 *arg1) {
-    sce_paf_private_strcpy(arg0, arg1);
-}
-
-void func_00005B98(void) {
-    sce_paf_private_memcmp();
-}
-
-void func_00005BB4(s32 *arg0) {
-    sce_paf_private_strlen(arg0);
-}
-
-s32 func_00005BD0(const char *a, const char *b) {
-    return sce_paf_private_strcmp(a, b);
-}
-
-void func_00005BEC(void) {
-    sce_paf_private_qsort();
-}
-
-void func_00005C08(void) {
-    sce_paf_private_bsearch();
-}
-
-s32 func_00005C24(char *buf, const char *fmt, ...) {
-    s32 ret;
-    __builtin_va_list ap;
-
-    __builtin_va_start(ap, fmt);
-    ret = sce_paf_private_vsprintf(buf, fmt, ap);
-    __builtin_va_end(ap);
-    return ret;
-}
-
-/* vsh::FixedAlloc, constructed and destroyed by this TU's static initialization (its ctor/dtor are defined elsewhere) */
-class VmFixedAllocG {
-public:
-    VmFixedAllocG(s32 n) {
-        func_000251F4((struct Unk_func_000251F4_0 *) this, n);
-    }
-    ~VmFixedAllocG() {
-        func_00025264((void **) this);
-    }
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-};
-VmFixedAllocG D_00030870(0x800000);
 #endif

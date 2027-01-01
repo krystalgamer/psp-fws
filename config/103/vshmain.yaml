@@ -57,6 +57,7 @@ segments:
       - [0xA4, c, vshmain]
       - [0x194C, c, vshmain_b]
       - [0x24E8, c, vshmain_0049D8]
+      - [0x5934, c, vshmain_boot]
       - [0x64B4, c, vshmain_c1]
       - [0xABF8, c, vshmain_c2]
       - [0x10E60, c, vshmain_c3]
@@ -82,13 +83,13 @@ segments:
       - { start: 0x198B0, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0x19B6C, type: rodata, name: ctors, linker_section: .ctors }
       - { start: 0x19B70, type: rodata, name: ctors_a, linker_section: .ctors }
-      - { start: 0x19B74, type: .rodata, name: vshmain_0049D8, linker_section: .ctors }
+      - { start: 0x19B74, type: .rodata, name: vshmain_boot, linker_section: .ctors }
       - { start: 0x19B78, type: .rodata, name: vshmain_c3, linker_section: .ctors }
       - { start: 0x19B7C, type: .rodata, name: vshmain_d2, linker_section: .ctors }
       - { start: 0x19B80, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0x19B84, type: rodata, name: dtors, linker_section: .dtors }
       - { start: 0x19B88, type: rodata, name: dtors_a, linker_section: .dtors }
-      - { start: 0x19B8C, type: .rodata, name: vshmain_0049D8, linker_section: .dtors }
+      - { start: 0x19B8C, type: .rodata, name: vshmain_boot, linker_section: .dtors }
       - { start: 0x19B90, type: .rodata, name: vshmain_c3, linker_section: .dtors }
       - { start: 0x19B94, type: .rodata, name: vshmain_d2, linker_section: .dtors }
       - { start: 0x19B98, type: rodata, name: dtors_end, linker_section: .dtors }
@@ -97,6 +98,7 @@ segments:
       - { start: 0x19BA4, type: prxpad, order: .rodata }
       - [0x19BA8, .rodata, vshmain]
       - [0x19E60, .rodata, vshmain_0049D8]
+      - [0x1A974, .rodata, vshmain_boot]
       - [0x1AA58, .rodata, vshmain_c1]
       - [0x1B3A0, .rodata, vshmain_c2]
       - [0x1B8A0, .rodata, vshmain_c3]
@@ -116,7 +118,7 @@ segments:
     subsegments:
       - [0x1C980, data, vshmain_data]
       - { start: 0x1DC34, type: bss, vram: 0x1DBC0, name: bss_1DBC0 }
-      - { start: 0x1DC34, type: .bss, vram: 0x1E168, name: vshmain_0049D8 }
+      - { start: 0x1DC34, type: .bss, vram: 0x1E168, name: vshmain_boot }
       - { start: 0x1DC34, type: bss, vram: 0x1E174, name: bss_1E174 }
       - { start: 0x1DC34, type: .bss, vram: 0x1E1B4, name: vshmain_c3 }
       - { start: 0x1DC34, type: bss, vram: 0x1E1C0, name: bss_1E1C0 }
