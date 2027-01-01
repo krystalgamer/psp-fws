@@ -1120,7 +1120,8 @@ extern "C" void *func_00077DC8(void *, u32, u32);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
-extern "C" void *func_00077FB8(void *, u32, u32);
+struct Ss_77DC8_150;
+extern "C" void *func_00077FB8(Ss_77DC8_150 *, u32, u32);
 #endif
 
 extern "C" Ss_4CE60 *func_000D15A0(Ss_4CE60 *t, s32 pos, const u16 *s, s32 n);
@@ -1183,7 +1184,7 @@ extern "C" s32 func_000D0130(PhSText_D0130 *st, u32 pos, u32 len) {
 #if FW_VERSION == 150
         func_00077DC8(ws, pos, len);
 #else
-        func_00077FB8(ws, pos, len);
+        func_00077FB8((Ss_77DC8_150 *) ws, pos, len);
 #endif
         func_00076C80(st, pos, pos + len, -(s32) len);
     }
@@ -1215,7 +1216,7 @@ extern "C" s32 func_000D0244(PhSText_D0130 *st, u32 pos, u32 len, const WStr_D01
 #if FW_VERSION == 150
         func_00077DC8(ws, pos, len);
 #else
-        func_00077FB8(ws, pos, len);
+        func_00077FB8((Ss_77DC8_150 *) ws, pos, len);
 #endif
     }
     func_000D15A0((Ss_4CE60 *) ws, pos, str.data, str.len);
@@ -1736,13 +1737,9 @@ extern "C" Ss_4CE60 *func_000D15A0(Ss_4CE60 *t, s32 pos, const u16 *s, s32 n) {
     return t;
 }
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
-INCLUDE_ASM("nonmatchings/paf_0763B4", func_00077FB8);
-#endif
-
-#if FW_VERSION == 150
 struct Ss_77DC8_150 { u16 *d; s32 n; };
 
+#if FW_VERSION == 150
 static inline void *wstrErase_77DC8(Ss_77DC8_150 *t, u32 pos, u32 n) {
     u32 off = pos << 1;
     u32 len = t->n - pos;
@@ -1761,6 +1758,24 @@ static inline void *wstrErase_77DC8(Ss_77DC8_150 *t, u32 pos, u32 n) {
 
 extern "C" void *func_00077DC8(void *t, u32 pos, u32 n) {
     return wstrErase_77DC8((Ss_77DC8_150 *) t, pos, n);
+}
+#else
+extern "C" void *func_00077FB8(Ss_77DC8_150 *t, u32 pos, u32 n) {
+    u32 off = pos << 1;
+    u32 len = t->n - pos;
+    if (len < n) n = len;
+    u16 *buf = (u16 *)sce_paf_private_malloc2((t->n - n + 1) << 1);
+    s32 newlen = t->n - n;
+    sce_paf_private_memcpy(buf, t->d, off);
+    len -= n;
+    u32 end = pos + n;
+    n = end;
+    sce_paf_private_memcpy((char *) buf + off, (char *) ((n << 1) + (s32) t->d), len << 1);
+    buf[pos + len] = 0;
+    if (t->d != (u16 *)&D_001ABCF4) sce_paf_private_free2(t->d);
+    t->d = buf;
+    t->n = newlen;
+    return t;
 }
 #endif
 
