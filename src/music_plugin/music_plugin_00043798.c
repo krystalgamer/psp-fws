@@ -989,7 +989,8 @@ struct MuFile43B24 {
 struct Self43B24 {
     u8 pad0[0x14];
     volatile s32 lock;
-    u8 pad18[0x5C - 0x18];
+    u8 pad18[0x58 - 0x18];
+    MuFile43B24 *current;
     MuFile43B24 *file;
 };
 #endif

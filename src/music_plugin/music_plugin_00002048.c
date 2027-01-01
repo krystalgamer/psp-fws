@@ -2589,21 +2589,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000059A8);
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005D78);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005EF8);
-
-/* puts the icon of the focused row back to its place */
-extern "C" void func_0000606C(paf::PhWidget *w) {
-    if (func_00014020((void *) D_00061E14) == 1) {
-        paf::PhXmList *list = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
-        s32 idx = list->itemCount != 0 ? list->curIndex : -1;
-        list->AnimIconMove(idx, vec4(-50.0f, 41.0f, 0.0f, 1.0f), 0.0f, 0.0f);
-    }
-}
-
-extern "C" void func_0000CF0C(s32);
-
-extern "C" void func_00006118(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_0000CF0C(arg3);
-}
 #endif
 
 #if FW_VERSION == 150
@@ -2612,21 +2597,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000059B4);
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005D84);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005F04);
-
-/* puts the icon of the focused row back to its place */
-extern "C" void func_0000606C(paf::PhWidget *w) {
-    if (func_00014020((void *) D_00061E14) == 1) {
-        paf::PhXmList *list = (w != 0 && w->vIsInherit(paf::PhXmList::WidgetType())) ? (paf::PhXmList *) w : 0;
-        s32 idx = list->itemCount != 0 ? list->curIndex : -1;
-        list->AnimIconMove(idx, vec4(-50.0f, 41.0f, 0.0f, 1.0f), 0.0f, 0.0f);
-    }
-}
-
-extern "C" void func_0000CF44(s32);
-
-extern "C" void func_00006124(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_0000CF44(arg3);
-}
 #endif
 
 #if FW_VERSION == 103
@@ -2635,7 +2605,9 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005B84);
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00005F54);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000060D4);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 /* puts the icon of the focused row back to its place */
 extern "C" void func_0000606C(paf::PhWidget *w) {
     if (func_00014020((void *) D_00061E14) == 1) {
@@ -2647,8 +2619,8 @@ extern "C" void func_0000606C(paf::PhWidget *w) {
 
 extern "C" void func_0000BC90(void *);
 
-extern "C" void func_000062F4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_0000BC90((void *)arg3);
+extern "C" void func_00005894(paf::PhWidget *arg0, paf::PhTimer *arg1, int arg2, MusicMainObj *arg3) {
+    func_0000BC90((void *) arg3);
 }
 #endif
 
@@ -3464,7 +3436,30 @@ extern "C" void func_000072C0(paf::PhWidget *w) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000072C0);
+// music_plugin_00002048.c:3332
+extern "C" s32 scePaf_86926BB9(void *, s32);
+extern "C" void func_000072C0(paf::PhWidget *w) {
+    s32 idx = func_00016850(D_00061E34, D_00061E14, D_00061E18);
+    s32 n = func_000175A0(D_00061E34, idx);
+    if (n > 0) {
+        PhMenuList72C0 *ml = cast_menu_list_72C0(w);
+        scePaf_86926BB9(ml, 1);
+        ((paf::PhList *)ml)->SetItemNum(n);
+        ml->v80(3, 7.02f, 0x1B);
+        ((paf::PhList *)ml)->SetShadowRender((paf::PhSRender *) vsh::OptionMenu::ShadowRender());
+        if (paf::Framework::Instance()->unk90 == 8) {
+            ((paf::PhWidget *) ml)->vfunc58(vec4(195.0f, 0.0f, 1.0f, 1.0f));
+            ((paf::PhWidget *) ml)->KillTimerCB(0x1000004);
+            ((paf::PhWidget *) ml)->vfunc68(0x32, true);
+        }
+    } else {
+        paf::PhWidget *parent = w->unk1D0;
+        paf::PhList *ml = (parent->FindChild((const char *) &D_0005BE58, 0) != 0 &&
+                             parent->FindChild((const char *) &D_0005BE58, 0)->vIsInherit(paf::PhMenuList::WidgetType()))
+                            ? (paf::PhList *)parent->FindChild((const char *) &D_0005BE58, 0) : 0;
+        ml->SetShowState(0x100C8, 1);
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -4184,7 +4179,48 @@ extern "C" void func_00008698(s32 result, paf::PhWidget *w) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00008698);
+// music_plugin_00002048.c:4035
+extern "C" void func_00008698(s32 result, paf::PhWidget *w) {
+    if (result == -1) {
+        if (D_00061E33 != 0) {
+            func_0000B7E8(func_00014020((void *) D_00061E14));
+        } else {
+            D_00061DFC->PageClose(D_0005BF18);
+#if FW_VERSION >= 150
+            func_000032EC((s32) D_0005B8AC, D_000613D0, 1.0f);
+#else
+            D_00061DFC->PageActivate((void *) D_00061DFC->GetTopPage());
+            vsh::OptionMenu::Show();
+            func_0000314C((s32) D_0005B8AC, D_000613D0);
+#endif
+            paf::PhXmList *list = WIDGET_CAST_8698(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
+            s32 count = func_000166C4(D_00061E34, D_00061E14);
+            if (count > 0) {
+                if (count < list->itemCount) {
+                    list->DeleteItem(D_00061E18, 0.0f);
+                    list->UpdateItems();
+                    if (D_00061E18 >= count) {
+                        D_00061E18 = count - 1;
+                    }
+                } else {
+                    list->UpdateItem(D_00061E18);
+                }
+            } else {
+                list->SetItemNum(1);
+            }
+            float time = 200.0f;
+            list->SetLabelAlpha(1.0f, time, 0.0f);
+            list->SetOtherItemAlpha(0.5f, time, 0.0f);
+#if FW_VERSION >= 150
+            D_00061E08->fn1C(0xC);
+#else
+            D_00061E08->fn18(0xC);
+#endif
+            func_0000B3CC();
+        }
+    }
+    vsh::ShowButtonNavigation_Back(false);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -6479,13 +6515,13 @@ extern "C" void func_0000BBE4(void) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000CF0C);
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000BC90);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000D064);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000CF44);
+INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000BC90);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000D09C);
 #endif
@@ -7757,7 +7793,73 @@ extern "C" void func_000108B4(void) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000108B4);
+// music_plugin_00002048.c:7621
+extern "C" float D_00064078;
+extern "C" float D_0006407C;
+extern s32 D_00064088;
+#if FW_VERSION < 150
+static inline bool isFolder108B4(const Item7B24 *item) { return item->type4 == 1; }
+#endif
+
+extern "C" void func_000108B4(void) {
+    D_000613D0++;
+    s32 cur = func_00017AEC(D_00061E34, D_00061E14);
+    s32 count = func_000166C4(D_00061E34, D_00061E14);
+#if FW_VERSION < 150
+    Item7B24 *item = 0;
+    if (count > 0) {
+        item = (Item7B24 *) func_00016850(D_00061E34, D_00061E14, cur);
+    }
+#endif
+    paf::PhXmList *list = WIDGET_CAST_50F0(paf::PhXmList, D_00061E44->GetChild(D_000613D0 + 1));
+    if (D_000613D0 > 0) {
+        paf::PhXmList *prev = WIDGET_CAST_50F0(paf::PhXmList, D_00061E44->GetChild(D_000613D0));
+        prev->ReleaseLabel(0xFFFF, 0x18);
+        prev->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0 - 1].pos1);
+        prev->SelectIn(200.0f, D_0006407C, 6.0f);
+        prev->AnimIconStop(D_00061E18);
+        if (D_000613D0 >= 2) {
+            paf::PhWidget *prev2 = D_00061E44->GetChild(D_000613D0 - 1);
+            prev2->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0 - 1].pos2);
+        } else {
+#if FW_VERSION >= 150
+            D_00061E08->fn1C(D_00064088);
+#else
+            D_00061E08->fn18(D_00064088);
+#endif
+        }
+    } else {
+        s32 mode = func_00014020(D_00061E14);
+#if FW_VERSION >= 150
+        D_00061E08->fn1C(D_00061358);
+        D_00061E08->fn24(2, func_00003E74(mode), 99.9f);
+        if ((mode == 1) & (count > 0)) {
+            list->SetTimeout(0, 1000.0f, func_00005894, (void *) func_00016850(D_00061E34, D_00061E14, cur));
+        }
+#else
+        D_00061E08->fn18(D_00061358);
+        D_00061E08->fn20(2, func_00003E74(mode), 99.9f);
+        if ((item != 0) & (mode == 1)) {
+            list->SetTimeout(0, 1000.0f, func_00005894, (void *) item);
+        }
+#endif
+    }
+    list->SetItemNum(count > 1 ? count : 1);
+    if (cur > 0) {
+        list->Redraw(cur);
+    }
+    list->FocusIn(0.0f);
+    list->ArrowMove(vec4(D_00064078, 0.0f, 0.0f, 1.0f), 0.0f, 0.0f);
+#if FW_VERSION < 150
+    if (item != 0 && isFolder108B4(item)) {
+        list->vfunc84((cur << 16) | 1, 0x10, vec4(-3.0f, -3.0f, 0.0f, 1.0f));
+    }
+#endif
+    list->SetFocus(0, false);
+    list->SetPos(D_00061D20[D_000613D0].pos3);
+    list->SetAnim(0x1000001, 200.0f, 0.0f, 4, D_00061D20[D_000613D0].pos0);
+    list->SetAnim(0x1000003, 200.0f, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+}
 #endif
 
 #if FW_VERSION < 201
