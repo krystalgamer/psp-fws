@@ -280,7 +280,7 @@ extern "C" void func_000070BC(Obj5A70 *obj) {
     if (list == NULL) {
         return;
     }
-    s32 idx = (s32) g->zoom2C;
+    s32 idx = g->selected;
     func_00018EF0(list, idx, &info);
     {
         const u16 *title = (idx >= 0 && idx < list->vec.count) ? list->vec[idx].f4 : NULL;
@@ -872,7 +872,7 @@ void Obj8238::Method_8238() {
     Unk_D_000663E8 *g = D_000663E8;
     if (g != 0) {
         List8238 *list = (List8238 *) g->unk24;
-        s32 idx = (s32) g->zoom2C;
+        s32 idx = g->selected;
         if (list != 0) {
             u16 wbuf[0x100];
             Info5A70 info;

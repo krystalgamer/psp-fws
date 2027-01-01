@@ -43,7 +43,6 @@ func_000196A0 = _ZN14Class_000D1E30C1Ev;
 _ZN14Class_000FF5D8C2Ev = func_00013B68;
 func_0001A31C = _ZN14Class_000D1E74C2Ev;
 func_0001A34C = _ZN14Class_000D1E74C1Ev;
-
 _ZTVN3paf7PhMiconE = 0x000F32C0;
 func_0006158C = _ZN3paf7PhMiconC2EPNS_8PhWidgetEPNS_8PhAppearE;
 func_00025A58 = _ZN14Class_000FE988C1ERK11PSJSContext;
@@ -295,7 +294,6 @@ func_000DBA10 = func_000F0914;
 sce_paf_private_ferror = func_000F0970;
 func_0006CFE8 = _ZN3paf8PhXmList17DeleteItemTimerCBEPS0_;
 func_0006E650 = _ZN3paf8PhXmList11ShiftWindowEPNS_7PhEventE;
-_ZN3paf8PhXmList13DispatchEventEiiPNS_7PhEventE = func_000719FC;
 func_0006EE30 = _ZN3paf8PhXmList14SetXmStyleBoolEjb;
 func_00086110 = _ZN3paf8PhXmList14SetXmStyleVec4EjRK4vec4;
 func_0006F710 = _ZN3paf8PhXmList17SetXmItemStyleIntEjii;
@@ -872,12 +870,8 @@ func_0003E294 = _ZN9Obj_3E2946MethodEPvS0_;
 PhSPrim_C2 = _ZN3paf7PhSPrimC2ERNS_9PhSRenderE;
 PhSPrim_SetStyle = _ZN3paf7PhSPrim8SetStyleEii;
 PhSPrim_GetStyle = _ZNK3paf7PhSPrim8GetStyleEiRi;
-
 func_0000CB00 = _ZN11C0_0000CB0011Fn_0000CB00Eiii;
 func_0000CAD8 = _ZN11C0_0000CAD811Fn_0000CAD8Eiii;
-
-
-
 func_0005D4A0 = _ZN17IntList_5D4A0_1506RemoveEPi;
 func_0004A65C = _ZN14Owner4A65C_1506SubstrEPcjj;
 func_0001E694 = _ZN12S08_0003EB287SetPathEii;
@@ -922,7 +916,6 @@ func_0000F47C = _ZN8Res_F47C6MethodEiPtPmPj;
 func_00033D54 = _ZN9Res_33D546MethodEPKhPjS2_S2_S2_;
 func_000839C4 = _ZN14PhXmList_Focus13OnFocusSwitchEPN3paf7PhEventE;
 func_000703E0 = _ZN16PhXmList_CloseUp7CloseUpEibbf;
-func_0006C834 = _ZN15PhXmList_VisNum9SetVisNumEii;
 _ZTV13PhXmList_Ctor = D_000D98B8 - 8;
 _ZN15PhXmList_AppearC1EPN3paf8PhWidgetE = func_00084A54;
 func_0006BF14 = _ZN13PhXmList_CtorC2EPN3paf8PhWidgetEPNS0_8PhAppearE;
@@ -970,10 +963,8 @@ func_0005D32C = _ZN8Hd_5D32C4PushEPi;
 _ZTV14Class_000D7E70 = D_000D7E70 - 8;
 func_000510D4 = _ZN14Class_000D7E70D1Ev;
 func_00051128 = _ZN14Class_000D7E70D0Ev;
-
 func_0003B43C = _ZN9Obj_3B43C5ScaleEPiP9Img_3B43CS0_iiS0_;
 func_0003B378 = _ZN9Obj_3B37811ScaleFilterEiiiii;
-
 func_0008CFE0 = _ZN16Appear_8CFE0_1509UpdatePosEv;
 func_0008E568 = _ZN12Appear_8E5689UpdatePosEv;
 func_000A8A98 = _ZN14Surf_A8A98_1509SetStrideEi;
@@ -983,7 +974,6 @@ func_000AB080 = _ZN14Surf_AB080_1506MethodEPvS0_i;
 func_000AB2A0 = _ZN13Obj_AB2A0_150C2Ei;
 func_000AB2F4 = _ZN13Obj_AB2A0_150C1Ei;
 func_000AB580 = _ZN14Surf_AB580_1506MethodEP17FreeNodeAB580_150i;
-
 func_0005BF80 = _ZN10Info_5BF806MethodEi;
 func_0007527C = _ZN10Spin_7527C6UpdateEv;
 func_00057C30 = _ZN9Obj_57C304OnEvEP8Ev_57C30;
@@ -1087,11 +1077,8 @@ func_000AB394 = _ZN12Surface_DtorD1Ev;
 func_000AB4D8 = _ZN12Surface_DtorD0Ev;
 _ZTV12Surface_Dtor = D_001081C8 - 0x8;
 _ZTV17SurfBase_SurfDtor = D_000DB140 - 0x8;
-D_00106C98 = D_000F2768;
-
 func_0002EC34 = _ZN10psjsstringC2EPKt;
 func_00011E6C = _ZN3paf5ImageD2Ev;
-
 func_0000CDBC = _ZN11Action_CDBC3RunEv;
 func_0000E8B4 = _ZN15ModuleImpl_CtorC2EPKc;
 func_0000D438 = _ZN15ModuleImpl_CtorC1EPKc;
@@ -1160,3 +1147,4 @@ func_0007C2D8 = _ZN12XmItem_7C2D86SetTexERK12TexPtr_7C2D8i;
 func_0007E638 = _ZN13XmItemV_7E6388SetStyleEii;
 func_0007D294 = _ZN16Appear_7D294_1506MethodEii;
 func_00077914 = _ZN16Appear_76800_1507SetSizeERK4vec4;
+func_00073714 = _ZN12Appear_7364011SetPrimTypeEi;
