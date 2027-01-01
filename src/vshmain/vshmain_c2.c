@@ -1475,7 +1475,46 @@ Str_00003E3C func_0000B058(Unk_D_0003089C *m, const char *name) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D4C4);
+extern "C" const char D_0001E18C[]; /* "" */
+/* the path of `name` in the folder of the disc content the focused item belongs to */
+Str_00003E3C func_0000B058(Unk_D_0003089C *m, const char *name) {
+    Str_00003E3C path;
+    VmBarItem *item = func_0000CB1C(m);
+
+    if (item == 0) {
+        path = D_0001E18C;
+        return path;
+    }
+    switch (item->unk0) {
+    case 11:
+    case 13:
+        path = D_0002A590;
+        break;
+    case 14:
+        path = D_0002A600;
+        break;
+    case 18:
+        path = D_0002A5EC;
+        break;
+    default:
+        switch (m->xmbar->curList) {
+        case 2:
+            path = D_0002A590;
+            break;
+        case 3:
+            path = D_0002A600;
+            break;
+        case 4:
+            path = D_0002A5EC;
+            break;
+        default:
+            path = D_0001E18C;
+            return path;
+        }
+        break;
+    }
+    return *(Str_00003E3C *)&path.Append(name, sce_paf_private_strlen(name));
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -4564,7 +4603,141 @@ extern "C" s32 func_00011084(u8 *m) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000110E0);
+extern "C" s32 sceVshCommonUtil_EE5869D8(VmSfo *, const char *, s32 *, s32);
+extern "C" void func_00011664(Unk_D_0003089C *m, VmDiscInfo *info, void *sfo);
+extern "C" s32 sceVshCommonUtil_81B52E61(const char *s);
+extern const char D_0001E2FC[], D_0001E310[], D_0001E340[], D_0001E350[], D_0001E59C[]; /* "TITLE", "UPDATER_VER", "PSP_SYSTEM_VER", "VIDEO_CONTENTS", "MUSIC_VIDEO" */
+/* read the titles, parental levels and system versions of the disc's contents from their PARAM.SFO files */
+extern "C" s32 func_000110E0(Unk_D_0003089C *m, VmDiscInfo *out) {
+    Str_00003E3C path;
+    u16 buf[0x40];
+    char ver[0x10];
+    VmSfo *sfo;
+    if (m->disc.unk102_8 & 0x10) {
+        path = D_0002A5EC;
+        path.Append(D_0002A9E0, sce_paf_private_strlen(D_0002A9E0));
+        sfo = (VmSfo *) operator new(0x10);
+        sceVshCommonUtil_9E7D761E(sfo, path.buf);
+        if (*(u8 *) sfo != 0) {
+            if (sceVshCommonUtil_3088B748(sfo, D_0001E2FC, buf, 0x80) == 0) {
+                out->title = buf;
+            } else {
+                Str_0000F020 *t = &out->title;
+                const u16 *s = scePaf_BB3CBD19(m->view, D_0002AA00, -1);
+                *t = s;
+            }
+            if (sceVshCommonUtil_EE5869D8(sfo, D_0002AA0C, &out->unk14, 4) != 0) {
+                out->unk14 = 0;
+            }
+            if (out->unk14 < 0) {
+                out->unk14 = 11;
+            }
+        }
+        sceVshCommonUtil_0F553311(sfo);
+        operator delete(sfo);
+    }
+    if (m->disc.unk102_8 & 0x40) {
+        path = D_0002A600;
+        path.Append(D_0002A9E0, sce_paf_private_strlen(D_0002A9E0));
+        sfo = (VmSfo *) operator new(0x10);
+        sceVshCommonUtil_9E7D761E(sfo, path.buf);
+        if (*(u8 *) sfo != 0) {
+            if (sceVshCommonUtil_3088B748(sfo, D_0001E2FC, buf, 0x80) == 0) {
+                out->title3 = buf;
+            } else {
+                Str_0000F020 *t = &out->title3;
+                const u16 *s = scePaf_BB3CBD19(m->view, D_0002AA00, -1);
+                *t = s;
+            }
+            if (sceVshCommonUtil_EE5869D8(sfo, D_0002AA0C, &out->unk102_48, 4) != 0) {
+                out->unk102_48 = 0;
+            }
+            if (out->unk102_48 < 0) {
+                out->unk102_48 = 11;
+            }
+            s32 v;
+            if (sceVshCommonUtil_EE5869D8(sfo, D_0001E340, (s32 *) ver, 8) == 0 && (v = sceVshCommonUtil_81B52E61(ver)) != -0x42F) {
+                out->unk150_54 = v;
+            } else {
+                out->unk150_54 = 100;
+            }
+#if FW_VERSION == 152
+            if (m->disc.unk102_8 & 0x20) {
+                out->unk102_50 = 0;
+            } else if (sceVshCommonUtil_EE5869D8(sfo, D_0001E59C, &out->unk102_50, 4) != 0) {
+                out->unk102_50 = 0;
+            } else if (out->unk102_50 == 1) {
+                out->unk102_50 = 8;
+            } else {
+                out->unk102_50 = 0;
+            }
+#endif
+        }
+        sceVshCommonUtil_0F553311(sfo);
+        operator delete(sfo);
+    }
+    if (m->disc.unk102_8 & 0x20) {
+        path = D_0002A590;
+        path.Append(D_0002A9E0, sce_paf_private_strlen(D_0002A9E0));
+        sfo = (VmSfo *) operator new(0x10);
+        sceVshCommonUtil_9E7D761E(sfo, path.buf);
+        if (*(u8 *) sfo != 0) {
+            if (sceVshCommonUtil_3088B748(sfo, D_0001E2FC, buf, 0x80) == 0) {
+                out->title2 = buf;
+            } else {
+                Str_0000F020 *t = &out->title2;
+                const u16 *s = scePaf_BB3CBD19(m->view, D_0002AA00, -1);
+                *t = s;
+            }
+            if (sceVshCommonUtil_EE5869D8(sfo, D_0002AA0C, &out->unk102_30, 4) != 0) {
+                out->unk102_30 = 0;
+            }
+            if (out->unk102_30 < 0) {
+                out->unk102_30 = 11;
+            }
+            s32 v;
+            if (sceVshCommonUtil_EE5869D8(sfo, D_0001E340, (s32 *) ver, 8) == 0 && (v = sceVshCommonUtil_81B52E61(ver)) != -0x42F) {
+                out->unk150_38 = v;
+            } else {
+                out->unk150_38 = 100;
+            }
+            if (sceVshCommonUtil_EE5869D8(sfo, D_0001E350, &out->unk102_38, 4) != 0) {
+                out->unk102_38 = 0;
+            } else if (out->unk102_38 != 1) {
+                out->unk102_38 = 0;
+            }
+        }
+        sceVshCommonUtil_0F553311(sfo);
+        operator delete(sfo);
+    }
+    if (out->unk102_8 & 0x80) {
+        out->unk28 = true;
+        Str_00003E3C p; p = D_0002A9C0;
+        p.Append(D_0002A9E0, sce_paf_private_strlen(D_0002A9E0));
+        sfo = (VmSfo *) operator new(0x10);
+        sceVshCommonUtil_9E7D761E(sfo, p.buf);
+        if (*(u8 *) sfo != 0) {
+            if (sceVshCommonUtil_3088B748(sfo, D_0001E2FC, buf, 0x80) == 0) {
+                out->unk1C = buf;
+                p = D_0002A9C0;
+                p.Append(D_0002A9F4, sce_paf_private_strlen(D_0002A9F4));
+                SceIoStat st;
+                if (sceIoGetstat(p.buf, &st) == 0 && sceVshCommonUtil_EE5869D8(sfo, D_0001E310, (s32 *) ver, 8) == 0) {
+                    s32 v = sceVshCommonUtil_81B52E61(ver);
+                    if (v != -0x42F) {
+                        out->unk150_6C = v;
+                        func_00011664(m, out, sfo);
+                        out->unk28 = false;
+                    }
+                }
+            }
+        }
+        sceVshCommonUtil_0F553311(sfo);
+        operator delete(sfo);
+    }
+    out->unk4 = m->unkB8->unk60();
+    return 0;
+}
 
 /* read the titles "TITLE_0" to "TITLE_11" of the disc's parameters */
 extern "C" void func_00011664(Unk_D_0003089C *m, VmDiscInfo *info, void *sfo) {
