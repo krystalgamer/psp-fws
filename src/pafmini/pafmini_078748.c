@@ -196,21 +196,31 @@ void paf::PhAppearXmItem::SetDefaultLabelColor(vec4 const& v) {
     D_000E2000 = v;
 }
 
-#if FW_VERSION >= 150
 #if FW_VERSION >= 200
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000D9FA8);
 
 INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000DA040);
 #endif
-#else
+
+#if FW_VERSION <= 152
 extern "C" {
+#if FW_VERSION >= 150
+void func_0006235C(void *, void *, s32);
+#else
 void func_0006075C(void *, void *, s32);
+#endif
 void func_0003DDCC(void *, void *);
 }
 
 vec4 operator+(const vec4 &, const vec4 &);
 vec4 operator*(const vec4 &, const vec4 &);
 void xmitem_init_7A5D0(void *, s32);
+
+#if FW_VERSION >= 150
+#define SHADOW_RGB 0.9f
+#else
+#define SHADOW_RGB 0.5f
+#endif
 
 static inline vec4 mkv_788F8(float a, float b, float c, float d) {
     vec4 v;
@@ -246,9 +256,17 @@ struct PhSText_788F8 {
     float f130;
     u8 p134[0x148 - 0x134];
     float f148;
+#if FW_VERSION >= 150
+    u8 p14C[0x1A0 - 0x14C];
+#else
     u8 p14C[0x190 - 0x14C];
+#endif
     static void *operator new(u32 sz) { return (void *)(s32)::operator new(sz); }
+#if FW_VERSION >= 150
+    PhSText_788F8(void *sr, s32 a) { func_0006235C(this, sr, a); }
+#else
     PhSText_788F8(void *sr, s32 a) { func_0006075C(this, sr, a); }
+#endif
 };
 
 struct PhSPrim_788F8 {
@@ -263,7 +281,7 @@ struct PhSPrim_788F8 {
     u8 p50[0xC0 - 0x50];
     PhSPrim_788F8(void *sr) { new ((void *)(this)) paf::PhSPrim(*(paf::PhSRender *)(sr)); }
     void SetStyle(s32 k, const vec4 &v) { ((paf::PhSPrim *)(this))->SetStyle(k, *(const vec4 *)(&v)); }
-    void SetStyleI(s32 k, s32 v) { func_000550F4((s32)this, k, v); }
+    void SetStyleI(s32 k, s32 v) { ((paf::PhSPrim *)(this))->SetStyle((int) k, (int) v); }
 };
 
 struct PhSPrimExt_788F8 {
@@ -320,7 +338,7 @@ struct PhAppearXmItem_Ctor : public PhAppear_788F8 {
     void *pD50_1;
     PhSPrim_788F8 *pD50_2, *pD50_3, *pD50_4;
     void *pD50_5, *pD50_6, *pD50_7;
-    u8 pD70[0x7C0];
+    u8 pD70[0x7C0 + XMAPP_150_P10];
     bool f1530;
     u8 pad1531[3];
     s32 f1534;
@@ -387,7 +405,7 @@ PhAppearXmItem_Ctor::PhAppearXmItem_Ctor(void *own)
       f15E0(40.0f, 40.0f, 0.0f, 1.0f),
       f15F0(1.0f, 1.0f, 1.0f, 1.0f)
 {
-    sce_paf_private_memset(pD70, 0, 0x7C0);
+    sce_paf_private_memset(pD70, 0, sizeof(pD70));
     p1C0.SetStyle(0x12, mkv_788F8(17.0f, 17.0f, 0.0f, 1.0f));
     p1C0.SetStyle(0x10, f15C0);
     set_vec4_788F8(p1C0.f40, 1.0f, 1.0f, 1.0f, 0.0f);
@@ -395,17 +413,20 @@ PhAppearXmItem_Ctor::PhAppearXmItem_Ctor(void *own)
     p750.SetStyle(0x10, p1C0.f20 + mkv_788F8(2.0f, -2.0f, 0.0f, 1.0f));
     p750.f40 = p1C0.f40;
     p2C0.SetStyle(0x10, p20.f20 + f15B0);
-    p2C0.f40 = p20.f40 * mkv_788F8(0.5f, 0.5f, 0.5f, 1.0f);
+    p2C0.f40 = p20.f40 * mkv_788F8(SHADOW_RGB, SHADOW_RGB, SHADOW_RGB, 1.0f);
     p8D0.SetStyle(0x10, p20.f20);
     p8D0.f10 = 0;
     p680.SetStyle(0x10, pF0.f20 + f15B0);
-    p680.f40 = pF0.f40 * mkv_788F8(0.5f, 0.5f, 0.5f, 1.0f);
+    p680.f40 = pF0.f40 * mkv_788F8(SHADOW_RGB, SHADOW_RGB, SHADOW_RGB, 1.0f);
     if (p280) {
         ((s32 (*)(void *, s32, float))func_0004A184)(p280, 0x1B, 8.19f);
         ((s32 (*)(void *, s32, const void *))func_0004A290)(p280, 0x25, &D_000E2000);
         ((s32 (*)(void *, s32, const void *))func_0004A290)(p280, 0x26, &D_000E2000);
         ((s32 (*)(void *, s32, s32))func_0004A0A4)(p280, 0x24, 1);
         ((s32 (*)(void *, s32, s32))func_0004A0A4)(p280, 0xF, 0x20);
+#if FW_VERSION >= 150
+        ((s32 (*)(void *, s32, float))func_0004A184)(p280, 0x20, 1.0f);
+#endif
         ((s32 (*)(void *, s32, s32))func_0004A0A4)(p280, 0x22, 1);
         ((s32 (*)(void *, s32, s32))func_0004A0A4)(p280, 0xE, 0x41);
     }
@@ -444,7 +465,7 @@ PhAppearXmItem_Ctor::PhAppearXmItem_Ctor(void *own)
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000788F8);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00079088);

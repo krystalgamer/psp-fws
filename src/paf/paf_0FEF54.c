@@ -729,7 +729,11 @@ struct VidPlayer_FFD38 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+extern "C" s32 D_00126A0C;
+#endif
+
+#if FW_VERSION <= 152
 VidPlayer_FFD38::VidPlayer_FFD38(VidSrc_FFD38 **src, s32 flags) {
     VidSrc_FFD38 *vsrc = *src;
     f80 = 4;
@@ -769,6 +773,9 @@ VidPlayer_FFD38::VidPlayer_FFD38(VidSrc_FFD38 **src, s32 flags) {
     fDC = 0;
     fE0 = 0;
     fE4 = 0;
+#if FW_VERSION >= 150
+    D_00126A0C++;
+#endif
     if (func_00120A50(fB0, srcData) != 0) return;
     if (func_001213A0(fB0, 0, 0) != 0) return;
     if (func_00167DA0(fB0, &fE0) != 0) return;

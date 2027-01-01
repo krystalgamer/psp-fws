@@ -1278,3 +1278,7 @@ func_000AC290 = _ZN10Surf_8D820C2Eiiiiii;
 func_000A80E4 = _ZN10Surf_8D820C1Eiiiiii;
 func_0007A5D0 = _ZN9Obj_7A5D05Draw1Ei;
 func_0007BD44 = _ZN9Obj_7A5D05Draw3Ei;
+_ZTV19PhAppearXmItem_Ctor = D_000DA930 - 8;
+func_000788F8 = _ZN19PhAppearXmItem_CtorC2EPv;
+func_00079088 = _ZN19PhAppearXmItem_CtorC1EPv;
+_Z17xmitem_init_7A5D0Pvi = _ZN9Obj_7A5D05Draw1Ei;
