@@ -1546,7 +1546,62 @@ s32 Class_00043250_Sub::Method_38488(s32 mode, s32 a2, s32 a3) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003C70C);
+void Class_00043250_Sub::Method_3865C(s32 arg1, AvPicNode *pic, s32 arg3) {
+    s32 mode;
+    if (pic == 0) {
+        pic = &this->m90;
+    }
+    mode = 0x40;
+    switch (this->m60) {
+    case 0:
+        if (this->m90.unk14) {
+            if (this->m90.unk04 == AV_TRICK_2) {
+                mode = this->m90.unk08 + 15;
+            } else if (this->m90.unk04 == AV_TRICK_3) {
+                mode = this->m90.unk08 + 31;
+            } else {
+                mode = 1;
+            }
+        } else {
+            mode = 1;
+        }
+        break;
+    case 1:
+        break;
+    case 2:
+        mode = 2;
+        break;
+    case 3:
+        mode = 3;
+        break;
+    default:
+        mode = 3;
+        break;
+    }
+    {
+        AvFrameEvent event;
+        s32 frame, unk04;
+        event.time = 0;
+        frame = this->mDC;
+        unk04 = pic->unk14;
+        event.mode = mode;
+        event.unk04 = unk04;
+        event.frame = frame;
+        event.unk10 = arg1;
+        event.unk14 = arg3;
+        this->m4C->v5C();
+        this->m4C->v28(pic->unk18, pic->unk1C, &event.time);
+        this->m4C->v60();
+        if ((u32) event.time >= 3004) {
+            this->mE4 = false;
+        } else {
+            this->mE4 = true;
+        }
+        if (this->f50 != NULL) {
+            this->f50->v3(&event);
+        }
+    }
+}
 
 void Class_00043250_Sub::Method_3878C(u8 backward) {
     s32 start = this->mE0;
@@ -1606,12 +1661,63 @@ void Class_00043250_Sub::Method_3878C(u8 backward) {
 }
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003C70C);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B02C);
+#if FW_VERSION == 103 || FW_VERSION == 150
+void Class_00043250_Sub::Method_3865C(s32 arg1, AvPicNode *pic, s32 arg3) {
+    s32 mode;
+    if (pic == 0) {
+        pic = &this->m90;
+    }
+    mode = 0x40;
+    switch (this->m60) {
+    case 0:
+        if (this->m90.unk14) {
+            if (this->m90.unk04 == AV_TRICK_2) {
+                mode = this->m90.unk08 + 15;
+            } else if (this->m90.unk04 == AV_TRICK_3) {
+                mode = this->m90.unk08 + 31;
+            } else {
+                mode = 1;
+            }
+        } else {
+            mode = 1;
+        }
+        break;
+    case 1:
+        break;
+    case 2:
+        mode = 2;
+        break;
+    case 3:
+        mode = 3;
+        break;
+    default:
+        mode = 3;
+        break;
+    }
+    {
+        AvFrameEvent event;
+        s32 frame, unk04;
+        event.time = 0;
+        frame = this->mDC;
+        unk04 = pic->unk14;
+        event.mode = mode;
+        event.unk04 = unk04;
+        event.frame = frame;
+        event.unk10 = arg1;
+        event.unk14 = arg3;
+        this->m4C->v5C();
+        this->m4C->v28(pic->unk18, pic->unk1C, &event.time);
+        this->m4C->v60();
+        if ((u32) event.time >= 3004) {
+            this->mE4 = false;
+        } else {
+            this->mE4 = true;
+        }
+        if (this->f50 != NULL) {
+            this->f50->v3(&event);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152

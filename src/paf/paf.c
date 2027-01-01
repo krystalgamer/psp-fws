@@ -850,12 +850,7 @@ inline PafViewIter PafViewVec::erase(PafViewIter it) {
 #if FW_VERSION < 200
 struct JobArg_0F2C { void *a; void *b; };
 extern "C" void InputDevice_PspPad_Lock(void);
-extern "C" void func_0000B738(s32 *);
 #if FW_VERSION >= 150
-struct View_0F2C {
-    void PageCloseAll();
-    void StopSoundAll();
-};
 extern "C" void func_00004980(void *);
 #endif
 extern "C" void Job_Start(s32, void *, void *, s32, s32, void *);
@@ -867,12 +862,12 @@ void Unk_D_001A4E1C::ExecCb(void *view, void (*cb)(const char *)) {
     CritLock_10AC lock;
     InputDevice_PspPad_Lock();
     InputDevice_PspHprm_Lock();
-    ((View_0F2C *) view)->PageCloseAll();
-    ((View_0F2C *) view)->StopSoundAll();
+    ((paf::View *) view)->PageCloseAll();
+    ((paf::View *) view)->StopSoundAll();
 #else
     DispatchLock_0F2C lock;
     InputDevice_PspPad_Lock();
-    func_0000B738((s32 *) view);
+    ((paf::View *) view)->StopSoundAll();
 #endif
     for (PafViewIter it = vec.begin(); it != vec.end(); it++) {
         if (view == *it) {
@@ -5758,13 +5753,11 @@ INCLUDE_ASM("nonmatchings/paf", func_0000BAEC);
 #endif
 
 #if FW_VERSION < 200
-extern "C" void func_0000B738(s32 *a0);
-
-extern "C" void func_0000B738(s32 *a0) {
+void paf::View::StopSoundAll() {
     s32 sp0;
     s32 sp4;
-    if (a0[(0x50 + PAF_P4_150) / 4] == 0) return;
-    if (PAF_Resource_DOMGetNodeTable(a0[(0x50 + PAF_P4_150) / 4], 0x600, &sp0) != 0) return;
+    if (this->resource == 0) return;
+    if (PAF_Resource_DOMGetNodeTable(this->resource, 0x600, &sp0) != 0) return;
     PAF_Resource_DOMGetNodeFirstChild(sp0, (s32) &sp4);
     while (sp4 != 0) {
         ((void (*)(void *, s32))func_00001CF0)((void *) D_001A4E1C, sp4);

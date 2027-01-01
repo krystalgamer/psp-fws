@@ -6729,7 +6729,7 @@ Class_00041668::~Class_00041668() {
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 extern "C" int func_0000A378(paf::PhWidget *arg0, const char *arg1) {
-    if (D_000453A8 == (s32) arg1) {
+    if (D_000453A8 == arg1) {
         return 1;
     }
     return arg0->paf::PhWidget::IsInherit(arg1);
@@ -6742,7 +6742,7 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_0000A378);
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
 s32 func_0000A3A4(void) {
-    return D_000453A8;
+    return (s32) D_000453A8;
 }
 #endif
 

@@ -40,63 +40,6 @@ struct Obj155E8 {
 };
 #endif
 
-/* the double pool of the previous object (func_0000D180, func_0001023C; 1.50: func_0000D09C, func_000100AC;
-   1.52: func_0000D064, func_0000FFD0) */
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_000615E8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_000615EC);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_000615F0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_000615F4);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_000615F8);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_000615FC);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_00061600);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_00061604);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_00060F80);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_00060F84);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_00060F88);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_00060F8C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_00060F90);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_00060F94);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_00060F98);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_00060F9C);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005F950);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005F954);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005F958);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005F95C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005F960);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005F964);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005F968);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005F96C);
-#endif
-
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 template <> paf::SurfaceRCPtr<paf::Surface>::SurfaceRCPtr(paf::Surface *p);
@@ -1572,7 +1515,7 @@ extern "C" const u16 *func_00016244(MediaDb174A0 *db, s32 item) {
     return name;
 }
 
-extern "C" const u16 *func_000161A0(MediaDb174A0 *db, s32 item) {
+extern "C" const u16 *func_00016290(MediaDb174A0 *db, s32 item) {
     func_00016CEC((s32) db, item);
     const u16 *name = ((MediaInfo174A0 *) db->infos.FindOrInsert(&item))->name8;
     if (name == 0) {
@@ -1666,7 +1609,7 @@ extern "C" const u16 *func_00016244(MediaDb174A0 *db, s32 item) {
     return name;
 }
 
-extern "C" const u16 *func_000174EC(MediaDb174A0 *db, s32 item) {
+extern "C" const u16 *func_00016290(MediaDb174A0 *db, s32 item) {
     func_00016CEC((s32) db, item);
     const u16 *name = ((MediaInfo174A0 *) db->infos.FindOrInsert(&item))->name8;
     if (name == 0) {

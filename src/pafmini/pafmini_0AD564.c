@@ -1241,7 +1241,278 @@ s32 func_000D0590(s16 a0, s32 a1) {
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D0590);
 #endif
 
+#if FW_VERSION < 200
+s16 func_000D05D8(s16 mode, u8 *str, struct ImeWordDict *dict, s16 quiet) {
+    u8 attr[4];
+    u8 keyBuf[0x10];
+    u8 out[0x40];
+    u32 end;
+    s16 len;
+    s16 inMem;
+    s16 best;
+    s16 idx;
+    s32 cmp;
+    u8 *prevKey;
+    s16 prevKeyLen;
+    s16 flag;
+    s16 storedLen;
+    s16 outLen;
+    u8 *data;
+    u32 pos;
+    s32 *wideIndex;
+    s16 *index;
+    s32 recLen;
+    s16 keyLen;
+    u32 p;
+    u8 *rec;
+    u8 *key;
+    u8 head;
+    s32 off;
+    u32 next;
+
+    len = func_000B3C58(str);
+    data = dict->base;
+    best = -1;
+    inMem = 1;
+    if (data != D_00122258.userDict.base) {
+        inMem = 0;
+    }
+    if (inMem != 0 || dict->fd == -2) {
+        if (data == NULL) {
+            return -1;
+        }
+    }
+    keyBuf[0] = 0;
+    pos = 0;
+    end = dict->size;
+    idx = 0;
+    prevKey = NULL;
+    prevKeyLen = 0;
+    if (dict->wideIndex != 0) {
+        wideIndex = (s32 *)dict->index;
+        index = NULL;
+    } else {
+        index = dict->index;
+        wideIndex = NULL;
+    }
+    if (len <= 0 || len > 0x10) {
+        return best;
+    }
+    func_000B763C();
+    if (quiet == 0) {
+        if (mode == 2) {
+            func_000B3D68(attr, 4);
+        }
+    }
+    cmp = -1;
+    if (mode == 2 || dict->targetIdx == 0 || dict->curIdx >= dict->targetIdx) {
+        if (dict->index != NULL) {
+            dict->curIdx = 0;
+            dict->curOff = 0;
+            if (inMem != 0) {
+                if (dict->wideIndex != 0) {
+                    off = wideIndex[str[0]];
+                } else {
+                    off = index[str[0]];
+                }
+            } else {
+                u8 *slots = (u8 *)dict->index - 0x100;
+                if (dict->wideIndex != 0) {
+                    off = wideIndex[slots[str[0]]];
+                } else {
+                    off = index[slots[str[0]]];
+                }
+            }
+            if (off == -1) {
+                return -1;
+            }
+            if (off < dict->size) {
+                pos = off;
+            }
+        }
+    } else {
+        idx = dict->curIdx + 1;
+        pos = dict->curOff;
+        if (inMem == 0) {
+            prevKey = dict->savedKeyPtr;
+            prevKeyLen = dict->savedKeyLen;
+            cmp = dict->savedCmp;
+        }
+    }
+    while (pos < end) {
+        if (inMem == 0 && dict->fd != -2) {
+            s16 n;
+            if (pos >= dict->bufStart && pos < dict->bufStart + dict->bufLen) {
+                n = dict->buf[pos - dict->bufStart] + 1;
+            } else {
+                n = 0x80;
+            }
+            if (dict->size < pos + n) {
+                n = dict->size - pos;
+            }
+            if (pos >= dict->bufStart && pos + n <= dict->bufStart + dict->bufLen) {
+                data = dict->buf + (pos - dict->bufStart);
+            } else {
+                if (dict->file.seek(dict->fd, dict->fileOff + pos, 0) == -1) {
+                    return -1;
+                }
+                n = dict->file.read(dict->fd, dict->buf, dict->bufCap);
+                if (n <= 0) {
+                    return -1;
+                }
+                dict->bufLen = n;
+                dict->bufStart = pos;
+                data = dict->buf;
+            }
+            p = 0;
+        } else {
+            p = pos;
+        }
+        recLen = data[p];
+        pos++;
+        p++;
+        flag = !(recLen & 0x80);
+        recLen &= 0x7F;
+        if (recLen <= 0) {
+            return best;
+        }
+        rec = &data[p];
+        head = rec[0];
+        keyLen = head & 0x1F;
+        storedLen = keyLen;
+        if (keyLen < 0) {
+            return best;
+        }
+        if (keyLen == 0) {
+            pos += recLen;
+            continue;
+        }
+        if (keyLen == 1 && rec[1] == 0xFF) {
+            key = prevKey;
+            storedLen = 1;
+            if (key == NULL) {
+                return best;
+            }
+            keyLen = prevKeyLen;
+        } else {
+            if (mode == 2) {
+                cmp = func_000D10D4(str, &rec[1], len, keyLen);
+            } else {
+                cmp = func_000D10D4(&rec[1], str, keyLen, len);
+            }
+            key = &data[p + 1];
+            if (inMem == 0 && dict->fd != -2) {
+                func_000B3D88(keyLen, key, keyBuf);
+                prevKey = keyBuf;
+            } else {
+                prevKey = key;
+            }
+            prevKeyLen = keyLen;
+        }
+        if (cmp == 0) {
+            outLen = 0;
+            if (mode == 4) {
+                if (keyLen < len) {
+                    goto save;
+                }
+                best = 1;
+            } else if (mode == 2) {
+                if (len < keyLen) {
+                    if (best != 1) {
+                        best = 0;
+                    }
+                    goto save;
+                }
+                best = 1;
+            }
+            if (quiet != 0) {
+                if (mode != 2) {
+                    outLen = recLen - storedLen - flag - 1;
+                    outLen = func_000D1150(key, keyLen, head, &data[p + storedLen + 1], outLen, out);
+                }
+                D_00122258.unk410E_nv |= 8;
+                D_00122258.unk410F_nv |= 8;
+            } else {
+                D_00122258.unk4102 = flag != 0 ? data[p + recLen - 1] : 1;
+                func_000D1380();
+                if (mode == 2) {
+                    func_000B7A34(D_00122258.unk410C_arr, attr);
+                } else {
+                    outLen = recLen - storedLen - flag - 1;
+                    if (inMem == 0) {
+                        if (head & 0xE0) {
+                            outLen = func_000D1150(key, keyLen, head, &data[p + storedLen + 1], outLen, out);
+                        } else {
+                            outLen = func_000B68EC(rec - 1, key, keyLen, outLen, &data[p + storedLen + 1], out);
+                        }
+                    } else {
+                        outLen = func_000D1150(key, keyLen, head, &data[p + storedLen + 1], outLen, out);
+                    }
+                }
+            }
+            if (mode == 3) {
+                D_00122258.unk417C_nv = outLen;
+                best = pos;
+                D_00122258.unk417A = keyLen;
+                func_000B3D88(outLen, out, D_00122258.unk4138_arr);
+                D_00122258.unk4138_arr[D_00122258.unk417C_nv] = 0;
+            }
+        save:
+            dict->curIdx = idx;
+            next = pos + recLen;
+            dict->curOff = next;
+            if (inMem == 0) {
+                dict->savedKeyLen = prevKeyLen;
+                if (dict->fd != -2) {
+                    if (!(storedLen == 1 && rec[1] == 0xFF)) {
+                        func_000B3D88(prevKeyLen, keyBuf, dict->savedKey);
+                        dict->savedKeyPtr = dict->savedKey;
+                    }
+                } else {
+                    dict->savedKeyPtr = prevKey;
+                }
+                dict->savedCmp = cmp;
+            }
+            if (keyLen == len || mode != 4) {
+                if (quiet != 0) {
+                    if (idx < dict->targetIdx) {
+                        idx++;
+                        pos = next;
+                        continue;
+                    }
+                } else if (mode == 2) {
+                    goto count;
+                } else {
+                    if (idx < dict->targetIdx) {
+                        idx++;
+                        pos = next;
+                        continue;
+                    }
+                }
+                D_00122258.unk417C_nv = outLen;
+                func_000B3D88(outLen, out, D_00122258.unk4138_arr);
+                D_00122258.unk4138_arr[D_00122258.unk417C_nv] = 0;
+                dict->targetIdx = idx;
+                break;
+            count:
+                idx++;
+            }
+        } else {
+            if (key == NULL || str[0] < key[0]) {
+                break;
+            }
+            next = pos + recLen;
+        }
+        pos = next;
+    }
+    if (mode == 2 && quiet == 0) {
+        func_000B3D88(4, attr, D_00122258.unk410C_arr);
+    }
+    return best;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D05D8);
+#endif
 
 #if FW_VERSION < 200
 s32 func_000D0DD0(u8 *reading, u8 *word, s32 pos, s32 *index) {

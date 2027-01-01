@@ -298,7 +298,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_2F654", func_00030294);
 #if FW_VERSION < 201
 struct C3049C;
 extern "C" {
-    extern s32 D_000453A8;
+    extern const char *D_000453A8;
     s32 sceKernelGetThreadCurrentPriority(void);
     s32 sceKernelChangeThreadPriority(s32, s32);
     void func_0003057C(struct Obj_3057C *, struct Sub_3057C *);
@@ -319,7 +319,7 @@ extern "C" void func_00030378(u8 *o) {
         }
     }
     paf::PhWidget *w = *(paf::PhWidget **)(o + 4);
-    if (((s32 (*)(paf::PhWidget *, s32))(*(void ***)w)[0])(w, D_000453A8)) {
+    if (w->vIsInherit(D_000453A8)) {
         paf::PhWidget *w2 = *(paf::PhWidget **)(o + 4);
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
         w2->DoCallBack(0x80002, &ev);

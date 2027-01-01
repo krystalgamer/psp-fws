@@ -1363,14 +1363,14 @@ Str_000012C0::~Str_000012C0() {
     }
 }
 
-void func_000012F0(void *arg0, const u16 *arg1) {
+void *func_000012F0(void *arg0, const u16 *arg1) {
     s32 var_v0;
 
     var_v0 = 0;
     if (arg1 != 0) {
         var_v0 = sce_paf_private_wcslen(arg1);
     }
-    func_0000150C(arg0, arg1, var_v0);
+    return (void *) func_0000150C(arg0, arg1, var_v0);
 }
 
 void func_00001340(s32 arg0, s32 arg1) {
@@ -1776,7 +1776,7 @@ void func_00018290(s32 arg0) {
 #if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/music_plugin", func_00014338);
 
-void func_000012F0(void *arg0, const u16 *arg1) {
+void *func_000012F0(void *arg0, const u16 *arg1) {
     s32 var_v0;
 
     var_v0 = 0;

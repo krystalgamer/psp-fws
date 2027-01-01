@@ -5067,7 +5067,7 @@ s32 func_000064A8(SceHttpConn *con, void *buf, u32 len, s32 flags) {
     if (con->protocol != 1) {
         return sceNetInetRecv(con->sock_id, buf, len, flags);
     } else {
-        return func_0000B484((s32) con, (s32) buf, (s32) len);
+        return func_0000B484(con, buf, len);
     }
 }
 #endif
@@ -6356,13 +6356,66 @@ INCLUDE_ASM("nonmatchings/libhttp_api", func_000086B4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/libhttp_api", func_00008944);
+int func_00008944(SceHttpReq *req, s32 *size, int flags) {
+    u8 buf[16];
+    u8 c;
+    SceHttpConn *con;
+    int found = 0;
+    int i;
+    int ret;
+
+    if (req->redirect_con != NULL) {
+        con = req->redirect_con;
+    } else {
+        con = req->connection;
+    }
+    for (i = 0; i < 11; i++) {
+        ret = func_000086B4(req, (u8 *)&buf[i], 1, flags);
+        if (ret < 0) {
+            goto out;
+        }
+        if (ret == 0) {
+            goto closed;
+        }
+        if (buf[i] == ' ' || buf[i] == '\r') {
+            found = 1;
+            break;
+        }
+    }
+    if (found == 1) {
+        if (buf[i] == ' ') {
+            ret = func_0000AF68(req, flags);
+            if (ret < 0) {
+                goto out;
+            }
+        } else if (buf[i] == '\r') {
+            ret = func_000086B4(req, (u8 *)&c, 1, flags);
+            if (ret < 0) {
+                goto out;
+            }
+            if (ret == 0) {
+                goto closed;
+            }
+            if (c != '\n') {
+                goto closed;
+            }
+        }
+        buf[i] = 0;
+        *size = func_0000C114(buf, 0, 16);
+    }
+    return 0;
+closed:
+    ret = 0x80431064;
+    func_0000A64C(con);
+out:
+    return ret;
+}
 
 s32 func_00008AB8(SceHttpConnObj *arg0, void * arg1, u32 arg2, s32 arg3) {
     if (arg0->state != 1) {
         return sceNetInetRecv(arg0->sockOrFlag, arg1, arg2, arg3);
     }
-    return func_00005004((s32) arg0, (s32) arg1, (s32) arg2);
+    return func_00005004((SceHttpConn *)arg0, arg1, arg2);
 }
 
 int func_00008AF4(SceHttpConn *connection) {
@@ -6423,7 +6476,81 @@ end:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/libhttp_api", func_00008C5C);
+int func_00008C5C(SceHttpReq *req) {
+    SceHttpConn *con;
+    s32 sock;
+    s32 ret = 0;
+    s32 nbio;
+
+    if (req->redirect_con != NULL) {
+        con = req->redirect_con;
+    } else {
+        con = req->connection;
+    }
+    if (con->status == 2) {
+        if (con->resolved != 1) {
+            ret = func_00008AF4(con);
+            if (ret < 0) {
+                con->status = 0;
+                goto fail_sock;
+            }
+        }
+        sock = sceNetInetSocket(2, 1, 0);
+        if (sock < 0) {
+            goto net_err;
+        }
+        con->status = 2;
+        con->sock_id = sock;
+        ret = sceNetInetSetsockopt(sock, 0xFFFF, 0x1006, &con->tmpl.receive_timeo, 4);
+        if (ret < 0) {
+            goto net_err;
+        }
+        ret = sceNetInetSetsockopt(sock, 0xFFFF, 0x1005, &con->tmpl.send_timeo, 4);
+        if (ret < 0) {
+            goto net_err;
+        }
+        nbio = 1;
+        ret = sceNetInetSetsockopt(sock, 0xFFFF, 0x1009, &nbio, 4);
+        if (ret < 0) {
+            goto net_err;
+        }
+        ret = ConnectNonblock(sock, &con->sin, con->tmpl.connect_timeo);
+        if (ret == (s32)0x80431068) {
+            goto fail_sock;
+        }
+        if (ret < 0) {
+            goto net_err;
+        }
+        nbio = 0;
+        ret = sceNetInetSetsockopt(sock, 0xFFFF, 0x1009, &nbio, 4);
+        if (ret < 0) {
+        net_err:
+            ret = 0x80431063;
+            con->network_errno = sceNetInetGetErrno();
+            goto fail_status;
+        }
+        if (con->protocol == 1) {
+            ret = func_00004C44(req, sock);
+            if (ret < 0) {
+                func_0000B560(con, req);
+                ret = 0x80431075;
+                goto fail_status;
+            }
+        }
+        if (req->unk14 == 1 || req->unk14 == 4) {
+            con->status = 5;
+        } else {
+            con->status = 4;
+        }
+    }
+out:
+    return ret;
+fail_status:
+    con->status = 0;
+fail_sock:
+    con->sock_id = 0;
+    goto out;
+}
 
 s32 func_00008E24(SceHttpReq *req, s32 flags) {
     s32 ret;
@@ -6478,11 +6605,11 @@ end:
     return ret;
 }
 
-void func_00008F68(SceHttpConnObj *arg0, void * arg1, u32 arg2, s32 arg3) {
+s32 func_00008F68(SceHttpConnObj *arg0, void * arg1, u32 arg2, s32 arg3) {
     if (arg0->state != 1) {
         sceNetInetSend(arg0->sockOrFlag, arg1, arg2, arg3);
     } else {
-        func_000050DC((s32) arg0);
+        func_000050DC((SceHttpConn *)arg0);
     }
 }
 
@@ -7699,7 +7826,44 @@ void func_0000AF34(void) {
     D_0000F50C.id = 0;
 }
 
-INCLUDE_ASM("nonmatchings/libhttp_api", func_0000AF68);
+int func_0000AF68(SceHttpReq *req, int flags) {
+    u8 c;
+    SceHttpConn *con;
+    int cr = 0;
+    int done = 0;
+    int count = 0;
+    int ret;
+
+    if (req->redirect_con != NULL) {
+        con = req->redirect_con;
+    } else {
+        con = req->connection;
+    }
+    while (done != 1) {
+        ret = func_000086B4(req, &c, 1, flags);
+        if (ret < 0) {
+            goto out;
+        }
+        if (ret == 0) {
+            ret = 0x80431064;
+            func_0000A64C(con);
+            goto out;
+        }
+        count++;
+        if (cr == 1 && c == '\n') {
+            done = 1;
+        } else {
+            if (c == '\r') {
+                cr = 1;
+            } else {
+                cr = 0;
+            }
+        }
+    }
+    return count;
+out:
+    return ret;
+}
 #endif
 
 
@@ -8363,7 +8527,199 @@ void FreeHttpHederList(_SceHttpReqHeaderList *list) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/libhttp_api", func_0000C26C);
+#if FW_VERSION >= 152
+extern char D_0000F9E8[]; /* "http" */
+extern char D_0000F9F0[]; /* "https" */
+extern char D_0000F9F8[]; /* "/" */
+#endif
+
+#define BUILD_HDR_SET_LIT(s) do { \
+    total = sizeof(s) - 1; \
+    if (!calc_only) { \
+        func_0000BBF8(header, (s)); \
+    } \
+} while (0)
+
+#define BUILD_HDR_ADD_LIT(s) do { \
+    total += sizeof(s) - 1; \
+    if (!calc_only) { \
+        func_0000BBF8(header, (s)); \
+    } \
+} while (0)
+
+#define BUILD_HDR_ADD_DYN(s) do { \
+    total += func_0000BE38(s); \
+    if (!calc_only) { \
+        func_0000BBF8(header, (s)); \
+    } \
+} while (0)
+
+SceSize func_0000C26C(SceHttpReq *req, char *header, int calc_only) {
+    SceSize total;
+#if FW_VERSION >= 152
+    SceSize uri_size = 0;
+    SceUriElement100 elem;
+#endif
+    SceHttpConn *conn;
+    _SceHttpReqHeaderList *hdr;
+
+#if FW_VERSION >= 152
+    memset(&elem, 0, sizeof(elem));
+#endif
+    if (req->redirect_con != NULL) {
+        conn = req->redirect_con;
+    } else {
+        conn = req->connection;
+    }
+
+    switch (req->unk14) {
+    case 0:
+        BUILD_HDR_SET_LIT("GET");
+        break;
+    case 7:
+        BUILD_HDR_SET_LIT("CONNECT");
+        break;
+    case 5:
+        BUILD_HDR_SET_LIT("DELETE");
+        break;
+    case 2:
+        BUILD_HDR_SET_LIT("HEAD");
+        break;
+    case 3:
+        BUILD_HDR_SET_LIT("OPTIONS");
+        break;
+    case 1:
+        BUILD_HDR_SET_LIT("POST");
+        break;
+    case 4:
+        BUILD_HDR_SET_LIT("PUT");
+        break;
+    case 6:
+        BUILD_HDR_SET_LIT("TRACE");
+        break;
+    default:
+        total = 0;
+        goto done;
+    }
+
+    BUILD_HDR_ADD_LIT(" ");
+
+#if FW_VERSION >= 152
+    elem.hostname = conn->hostname;
+    elem.path = req->path;
+    elem.query = req->query;
+    elem.fragment = req->fragment;
+    elem.port = conn->port;
+    if (elem.path == NULL || elem.path[0] == '\0' || (strlen(elem.path) == 1 && (unsigned char)elem.path[0] == ' ')) {
+        elem.path = D_0000F9F8;
+    }
+
+    if (conn->tmpl.proxy_status == 1 && conn->tmpl.proxy_host != NULL && conn->protocol == 0) {
+        elem.scheme = D_0000F9E8;
+        sceUriBuild(NULL, &uri_size, 0, &elem, 0xCF);
+        total += uri_size;
+        if (!calc_only) {
+            sceUriBuild(header + strlen(header), NULL, uri_size, &elem, 0xCF);
+        }
+    } else {
+        elem.opaque = 1;
+        sceUriBuild(NULL, &uri_size, 0, &elem, 0xC8);
+        total += uri_size;
+        if (!calc_only) {
+            sceUriBuild(header + strlen(header), NULL, uri_size, &elem, 0xC8);
+        }
+    }
+#else
+    if (conn->tmpl.proxy_status == 1 && conn->tmpl.proxy_host != NULL) {
+        if (conn->protocol == 0) {
+            BUILD_HDR_ADD_LIT("http://");
+        } else {
+            BUILD_HDR_ADD_LIT("https://");
+        }
+        BUILD_HDR_ADD_DYN(conn->hostname);
+    }
+
+    if (*(u8 *)req->path == 0) {
+        BUILD_HDR_ADD_LIT("/");
+    } else {
+        BUILD_HDR_ADD_DYN(req->path);
+    }
+
+    if (req->query != NULL && req->query[0] != '\0') {
+        BUILD_HDR_ADD_DYN(req->query);
+    }
+
+    if (req->fragment != NULL && req->fragment[0] != '\0') {
+        BUILD_HDR_ADD_DYN(req->fragment);
+    }
+#endif
+
+    BUILD_HDR_ADD_LIT(" ");
+
+    total += 8;
+    if (!calc_only) {
+        if (conn->tmpl.http_ver == 0) {
+            func_0000BBF8(header, "HTTP/1.0");
+        } else {
+            func_0000BBF8(header, "HTTP/1.1");
+        }
+    }
+
+    BUILD_HDR_ADD_LIT("\r\n");
+
+    for (hdr = req->tmpl.header_list; hdr != NULL; hdr = hdr->next) {
+        BUILD_HDR_ADD_DYN((const char *)hdr->field_name);
+        BUILD_HDR_ADD_LIT(": ");
+        if (hdr->field_value != NULL) {
+            BUILD_HDR_ADD_DYN((const char *)hdr->field_value);
+        }
+        BUILD_HDR_ADD_LIT("\r\n");
+    }
+
+    if (req->auth_header_use != 0) {
+        BUILD_HDR_ADD_DYN(req->auth_header);
+        BUILD_HDR_ADD_LIT("\r\n");
+    }
+
+    if (req->cookie_header_use != 0) {
+        BUILD_HDR_ADD_LIT("Cookie: ");
+        BUILD_HDR_ADD_DYN(req->cookie_header);
+        BUILD_HDR_ADD_LIT("\r\n");
+    }
+
+    if (conn->tmpl.keep_alive != 0) {
+        if (conn->tmpl.proxy_host != NULL) {
+            BUILD_HDR_ADD_LIT("Proxy-Connection: Keep-Alive");
+        } else {
+            BUILD_HDR_ADD_LIT("Connection: Keep-Alive");
+        }
+    } else {
+        if (conn->tmpl.proxy_host != NULL) {
+            BUILD_HDR_ADD_LIT("Proxy-Connection: close");
+        } else {
+            BUILD_HDR_ADD_LIT("Connection: close");
+        }
+    }
+
+    BUILD_HDR_ADD_LIT("\r\n");
+
+    if (req->unk14 == 1 || req->unk14 == 4) {
+        char len_buf[21];
+        BUILD_HDR_ADD_LIT("Content-Length: ");
+        memset(len_buf, 0, sizeof(len_buf));
+        func_0000B4AC(len_buf, req->body_remaining);
+        BUILD_HDR_ADD_DYN(len_buf);
+        BUILD_HDR_ADD_LIT("\r\n");
+    }
+
+    total += 3;
+    if (!calc_only) {
+        func_0000BBF8(header, "\r\n");
+    }
+
+done:
+    return total;
+}
 
 int CopyHttpHeaderList(_SceHttpReqHeaderList **out, const _SceHttpReqHeaderList *src) {
     _SceHttpReqHeaderList *head;
@@ -8527,7 +8883,54 @@ end:
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/libhttp_api", func_0000D3BC);
+/* the "host:port" text of a connection, allocated */
+int func_0000D3BC(char **out, int protocol, const char *hostname, u16 port) {
+    SceUriElement100 elem;
+    SceSize size;
+    char *host;
+    char *text = NULL;
+    int ret;
+
+    memset(&elem, 0, sizeof(elem));
+    size = strlen(hostname) + 1;
+    host = _sceHttpMallocInternal(size);
+    if (host == NULL) {
+        ret = 0x80431022;
+        goto err;
+    }
+    strcpy(host, hostname);
+    elem.hostname = host;
+    if (protocol == 1) {
+        elem.scheme = D_0000F9F0;
+    } else {
+        elem.scheme = D_0000F9E8;
+    }
+    elem.port = port;
+    elem.opaque = 1;
+    ret = sceUriBuild(NULL, &size, 0, &elem, 6);
+    if (ret < 0) {
+        goto err;
+    }
+    text = _sceHttpMallocInternal(size);
+    if (text == NULL) {
+        goto err;
+    }
+    ret = sceUriBuild(text, NULL, size, &elem, 6);
+    if (ret < 0) {
+        goto err;
+    }
+    _sceHttpFreeInternal(host);
+    *out = text;
+    return 0;
+err:
+    if (host != NULL) {
+        _sceHttpFreeInternal(host);
+    }
+    if (text != NULL) {
+        _sceHttpFreeInternal(text);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
