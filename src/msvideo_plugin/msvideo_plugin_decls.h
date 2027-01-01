@@ -544,8 +544,14 @@ public:
     u32 pad04;
     void *vptr08;
     u8 pad0C[0x34];
+#if FW_VERSION >= 103
+    Prim48360 prims[7];
+    u8 pad580[0xC];
+    Rc48360 *rc58C;
+#else
     Prim48360 prims[6];
     u8 pad4C0[0xC];
+#endif
     Rc48360 *rc4CC;
     Rc48360 *rc4D0;
     u32 pad4D4;

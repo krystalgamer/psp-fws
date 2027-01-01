@@ -1925,9 +1925,18 @@ static inline void destroy_prim48360(Class_00048360 *o, s32 idx) {
 }
 
 Class_00048360::~Class_00048360() {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    if (PRX_ZERO_W != 0) {
+        PRX_ZERO_W--;
+    }
+#endif
     release_rc48360(this->rc4D8);
     release_rc48360(this->rc4D0);
     release_rc48360(this->rc4CC);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    release_rc48360(this->rc58C);
+    destroy_prim48360(this, 6);
+#endif
     destroy_prim48360(this, 5);
     destroy_prim48360(this, 4);
     destroy_prim48360(this, 3);

@@ -893,7 +893,252 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0310BC", D_00065084);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0310BC", D_00065090);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", func_00027A40);
+extern "C" {
+void func_00033944(Class_00049058 *);
+s32 func_0002CD60(Obj29B9C *, u32);
+s32 func_0003470C(QBuf_49058 *, s32);
+s32 func_000347C4(QBuf_49058 *);
+}
+
+void Class_00049058::Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4) {
+    void *item;
+    u32 v2;
+    u32 v3;
+
+    lock394.Lock();
+    switch (state36C) {
+    case 0:
+        break;
+    case 1:
+        if (cmd == 1) {
+            f98 = arg2;
+            func_000266CC(p90);
+            state36C = 2;
+            func_00033944(this);
+            func_0002BC78(this);
+        }
+        break;
+    case 2:
+        switch (cmd) {
+        case 1:
+            f98 = arg2;
+            break;
+        case 2:
+            func_0002B824(this, arg2, arg3, arg4);
+            break;
+        case 7:
+            if (arg2 != 0) {
+                state36C = 6;
+                func_00033944(this);
+                break;
+            }
+            if (func_0002CD60(p94, f98) == 0) {
+                state36C = 3;
+                func_00033944(this);
+                Method_287E0();
+            }
+            break;
+        case 0:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 8:
+            break;
+        }
+        break;
+    case 3:
+        func_000266CC(p90);
+        switch (cmd) {
+        case 1:
+            f98 = arg2;
+            if (func_0002CD60(p94, arg2) == 0) {
+                if (buf9C.CountState(1) != 0 || buf23C.CountState(1) != 0) {
+                    func_000266AC(p90);
+                    state36C = 5;
+                    func_00033944(this);
+                } else {
+                    func_0002BBCC(this);
+                    state36C = 3;
+                    Method_287E0();
+                    func_00033944(this);
+                }
+            }
+            break;
+        case 2:
+            func_0002B824(this, arg2, arg3, arg4);
+            state36C = 5;
+            func_00033944(this);
+            break;
+        case 8: {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            if (arg3 != 0) {
+                state36C = 7;
+                func_00033944(this);
+                break;
+            }
+#endif
+            s32 r = buf9C.MarkDone(arg2);
+            if (r == 1) {
+                r = buf23C.MarkDone(arg2);
+            }
+            if (r != 1) {
+                s32 ready = func_000347C4(&buf9C);
+                ready |= func_000347C4(&buf23C);
+                if (ready != 0) {
+                    state36C = 4;
+                    func_00033944(this);
+                    while (buf9C.Method_3484C(&item, &v2, &v3) != 0) {
+                        Method_28C5C(item, v2, v3);
+                        buf9C.MarkSent(item);
+                    }
+                    while (buf23C.Method_3484C(&item, &v2, &v3) != 0) {
+                        Method_338E8(item, v2, v3);
+                        buf23C.MarkSent(item);
+                    }
+                }
+            }
+            break;
+        }
+        case 0:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+            break;
+        }
+        break;
+    case 4:
+        switch (cmd) {
+        case 1:
+            f98 = arg2;
+            if (func_0002CD60(p94, arg2) == 0) {
+                if (buf9C.CountState(1) != 0 || buf23C.CountState(1) != 0) {
+                    state36C = 5;
+                    func_000266AC(p90);
+                    func_00033944(this);
+                } else {
+                    state36C = 3;
+                    func_0002BBCC(this);
+                    Method_287E0();
+                    func_00033944(this);
+                }
+            }
+            break;
+        case 2:
+            func_0002B824(this, arg2, arg3, arg4);
+            Method_287E0();
+            break;
+        case 5:
+            func_0003470C(&buf9C, arg2);
+            Method_287E0();
+            break;
+        case 6:
+            func_0003470C(&buf23C, arg2);
+            Method_287E0();
+            break;
+        case 8:
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            if (arg3 != 0) {
+                state36C = 7;
+                func_00033944(this);
+                break;
+            }
+#endif
+            if (buf9C.MarkDone(arg2) == 0) {
+                while (buf9C.Method_3484C(&item, &v2, &v3) != 0) {
+                    Method_28C5C(item, v2, v3);
+                    buf9C.MarkSent(item);
+                }
+            } else if (buf23C.MarkDone(arg2) == 0) {
+                while (buf23C.Method_3484C(&item, &v2, &v3) != 0) {
+                    Method_338E8(item, v2, v3);
+                    buf23C.MarkSent(item);
+                }
+            }
+            break;
+        case 0:
+        case 3:
+        case 4:
+        case 7:
+            break;
+        }
+        break;
+    case 5:
+        switch (cmd) {
+        case 1:
+            f98 = arg2;
+            if (func_0002CD60(p94, arg2) == 0) {
+                if (buf9C.CountState(1) != 0 || buf23C.CountState(1) != 0) {
+                    func_00033944(this);
+                } else {
+                    func_0002BBCC(this);
+                    state36C = 3;
+                    Method_287E0();
+                    func_00033944(this);
+                }
+            }
+            break;
+        case 2:
+            func_0002B824(this, arg2, arg3, arg4);
+            break;
+        case 8: {
+            s32 r = buf9C.MarkDone(arg2);
+            if (r == 1) {
+                r = buf23C.MarkDone(arg2);
+            }
+            if (r != 1) {
+                if (buf9C.CountState(1) != 0 || buf23C.CountState(1) != 0) {
+                    func_00033944(this);
+                } else {
+                    func_0002BBCC(this);
+                    func_000266CC(p90);
+                    state36C = 3;
+                    Method_287E0();
+                    func_00033944(this);
+                }
+            }
+            break;
+        }
+        case 0:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+            break;
+        }
+        break;
+    }
+    switch (cmd) {
+    case 9:
+        if (arg2 == 0) {
+            f39C = arg3;
+        }
+        if (arg2 == 1) {
+            f3A0 = arg3;
+        }
+        break;
+    case 10:
+        if (arg2 == 0) {
+            sce_paf_private_memset(&f39C, 0xFF, 4);
+        }
+        if (arg2 == 1) {
+            sce_paf_private_memset(&f3A0, 0xFF, 4);
+        }
+        break;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    case 11:
+        state36C = 7;
+        func_00033944(this);
+        break;
+#endif
+    }
+    lock394.Unlock();
+}
+
+extern "C" const u32 D_0004C5AC_pad[3] = { 0, 0, 0 };
 #endif
 
 #if FW_VERSION == 150
@@ -903,7 +1148,253 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0310BC", D_00065084);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0310BC", D_00065090);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", func_00027A40);
+extern "C" {
+void func_00033944(Class_00049058 *);
+s32 func_0002CD60(Obj29B9C *, u32);
+struct QBuf_49058;
+s32 func_0003470C(QBuf_49058 *, s32);
+s32 func_000347C4(QBuf_49058 *);
+}
+
+void Class_00049058::Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4) {
+    void *item;
+    u32 v2;
+    u32 v3;
+
+    lock394.Lock();
+    switch (state36C) {
+    case 0:
+        break;
+    case 1:
+        if (cmd == 1) {
+            f98 = arg2;
+            func_000266CC(p90);
+            state36C = 2;
+            func_00033944(this);
+            func_0002BC78(this);
+        }
+        break;
+    case 2:
+        switch (cmd) {
+        case 1:
+            f98 = arg2;
+            break;
+        case 2:
+            func_0002B824(this, arg2, arg3, arg4);
+            break;
+        case 7:
+            if (arg2 != 0) {
+                state36C = 6;
+                func_00033944(this);
+                break;
+            }
+            if (func_0002CD60(p94, f98) == 0) {
+                state36C = 3;
+                func_00033944(this);
+                Method_287E0();
+            }
+            break;
+        case 0:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 8:
+            break;
+        }
+        break;
+    case 3:
+        func_000266CC(p90);
+        switch (cmd) {
+        case 1:
+            f98 = arg2;
+            if (func_0002CD60(p94, arg2) == 0) {
+                if (buf9C.CountState(1) != 0 || buf23C.CountState(1) != 0) {
+                    func_000266AC(p90);
+                    state36C = 5;
+                    func_00033944(this);
+                } else {
+                    func_0002BBCC(this);
+                    state36C = 3;
+                    Method_287E0();
+                    func_00033944(this);
+                }
+            }
+            break;
+        case 2:
+            func_0002B824(this, arg2, arg3, arg4);
+            state36C = 5;
+            func_00033944(this);
+            break;
+        case 8: {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            if (arg3 != 0) {
+                state36C = 7;
+                func_00033944(this);
+                break;
+            }
+#endif
+            s32 r = buf9C.MarkDone(arg2);
+            if (r == 1) {
+                r = buf23C.MarkDone(arg2);
+            }
+            if (r != 1) {
+                s32 ready = func_000347C4(&buf9C);
+                ready |= func_000347C4(&buf23C);
+                if (ready != 0) {
+                    state36C = 4;
+                    func_00033944(this);
+                    while (buf9C.Method_3484C(&item, &v2, &v3) != 0) {
+                        Method_28C5C(item, v2, v3);
+                        buf9C.MarkSent(item);
+                    }
+                    while (buf23C.Method_3484C(&item, &v2, &v3) != 0) {
+                        Method_338E8(item, v2, v3);
+                        buf23C.MarkSent(item);
+                    }
+                }
+            }
+            break;
+        }
+        case 0:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+            break;
+        }
+        break;
+    case 4:
+        switch (cmd) {
+        case 1:
+            f98 = arg2;
+            if (func_0002CD60(p94, arg2) == 0) {
+                if (buf9C.CountState(1) != 0 || buf23C.CountState(1) != 0) {
+                    state36C = 5;
+                    func_000266AC(p90);
+                    func_00033944(this);
+                } else {
+                    state36C = 3;
+                    func_0002BBCC(this);
+                    Method_287E0();
+                    func_00033944(this);
+                }
+            }
+            break;
+        case 2:
+            func_0002B824(this, arg2, arg3, arg4);
+            Method_287E0();
+            break;
+        case 5:
+            func_0003470C(&buf9C, arg2);
+            Method_287E0();
+            break;
+        case 6:
+            func_0003470C(&buf23C, arg2);
+            Method_287E0();
+            break;
+        case 8:
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            if (arg3 != 0) {
+                state36C = 7;
+                func_00033944(this);
+                break;
+            }
+#endif
+            if (buf9C.MarkDone(arg2) == 0) {
+                while (buf9C.Method_3484C(&item, &v2, &v3) != 0) {
+                    Method_28C5C(item, v2, v3);
+                    buf9C.MarkSent(item);
+                }
+            } else if (buf23C.MarkDone(arg2) == 0) {
+                while (buf23C.Method_3484C(&item, &v2, &v3) != 0) {
+                    Method_338E8(item, v2, v3);
+                    buf23C.MarkSent(item);
+                }
+            }
+            break;
+        case 0:
+        case 3:
+        case 4:
+        case 7:
+            break;
+        }
+        break;
+    case 5:
+        switch (cmd) {
+        case 1:
+            f98 = arg2;
+            if (func_0002CD60(p94, arg2) == 0) {
+                if (buf9C.CountState(1) != 0 || buf23C.CountState(1) != 0) {
+                    func_00033944(this);
+                } else {
+                    func_0002BBCC(this);
+                    state36C = 3;
+                    Method_287E0();
+                    func_00033944(this);
+                }
+            }
+            break;
+        case 2:
+            func_0002B824(this, arg2, arg3, arg4);
+            break;
+        case 8: {
+            s32 r = buf9C.MarkDone(arg2);
+            if (r == 1) {
+                r = buf23C.MarkDone(arg2);
+            }
+            if (r != 1) {
+                if (buf9C.CountState(1) != 0 || buf23C.CountState(1) != 0) {
+                    func_00033944(this);
+                } else {
+                    func_0002BBCC(this);
+                    func_000266CC(p90);
+                    state36C = 3;
+                    Method_287E0();
+                    func_00033944(this);
+                }
+            }
+            break;
+        }
+        case 0:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+            break;
+        }
+        break;
+    }
+    switch (cmd) {
+    case 9:
+        if (arg2 == 0) {
+            f39C = arg3;
+        }
+        if (arg2 == 1) {
+            f3A0 = arg3;
+        }
+        break;
+    case 10:
+        if (arg2 == 0) {
+            sce_paf_private_memset(&f39C, 0xFF, 4);
+        }
+        if (arg2 == 1) {
+            sce_paf_private_memset(&f3A0, 0xFF, 4);
+        }
+        break;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    case 11:
+        state36C = 7;
+        func_00033944(this);
+        break;
+#endif
+    }
+    lock394.Unlock();
+}
+
+extern "C" const u32 D_0004C7DC_pad[3] = { 0, 0, 0 };
 #endif
 
 #if FW_VERSION == 103

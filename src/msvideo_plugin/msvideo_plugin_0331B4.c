@@ -1480,17 +1480,58 @@ struct Blk18_357D0 {
     u32 param;
     u32 w5;
 };
-struct Blk48_357D0 {
-    u32 w[13];
-    u16 h34;
-    u16 h36;
-    u32 w14[4];
+/* read position in the video and in the audio track; 1.03 added fields to both */
+struct TrackBlkV {
+#if FW_VERSION >= 103
+    u32 track;
+    u32 scale;
+    u32 w08;
+    u32 pos;
+    u32 w10[3];
+#else
+    u32 scale;
+    u32 track;
+    u32 pos;
+    u32 w0C[2];
+#endif
+    u32 sample;
+    u32 time;
+    u32 start;
+    u32 next;
+    u32 left;
+    u32 w30;
+    u32 frac;
+    u32 w38;
+    u16 h3C;
+    u16 h3E;
+    u32 w40[4];
+#if FW_VERSION >= 103
+    u32 w50;
+    u32 w54;
+#endif
 };
-struct Blk30_357D0 { u32 w[12]; };
+struct TrackBlkA {
+#if FW_VERSION >= 103
+    u32 track;
+    u32 scale;
+    u32 w08;
+    u32 pos;
+#else
+    u32 scale;
+    u32 track;
+    u32 pos;
+#endif
+    u32 w10[3];
+    u32 start;
+    u32 next;
+    u32 left;
+    u32 frac;
+    u32 w2C[2];
+};
 struct Obj357D0 {
     Blk18_357D0 b18;
-    Blk48_357D0 b48;
-    Blk30_357D0 b30;
+    TrackBlkV b48;
+    TrackBlkA b30;
     u8 pad90[0x104];
     s32 fd;
     s32 Method_357D0(s32 mode, u32 param);
@@ -1514,17 +1555,17 @@ s32 Obj357D0::Method_357D0(s32 mode, u32 param) {
     }
     u32 info[12];
     Blk18_357D0 s18;
-    Blk48_357D0 s48;
-    Blk30_357D0 s30;
+    TrackBlkV s48;
+    TrackBlkA s30;
     sce_paf_private_memcpy(&s18, &this->b18, sizeof(s18));
     sce_paf_private_memcpy(&s48, &this->b48, sizeof(s48));
     sce_paf_private_memcpy(&s30, &this->b30, sizeof(s30));
-    if (func_00036EF0(s48.w[1], s48.w[5], 0, (s32)info) != 0) {
+    if (func_00036EF0(s48.track, s48.sample, 0, (s32)info) != 0) {
         return 0;
     }
     s18.param = param;
-    s48.h34 = 0;
-    s48.w[12] = 0;
+    s48.h3C = 0;
+    s48.w38 = 0;
     s18.mode = mode;
     switch (this->b18.mode) {
     case 0:
@@ -1534,42 +1575,54 @@ s32 Obj357D0::Method_357D0(s32 mode, u32 param) {
         case 2:
             break;
         case 3:
-            s48.w[11] = 1;
-            s30.w[9] = 1;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            s48.w54 = 1;
+#endif
+            s48.frac = 1;
+            s30.frac = 1;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            s48.w50 = 1;
+#endif
             break;
         }
         break;
     case 2:
         switch (mode) {
         case 0:
-            if (func_0002B070(s48.w[9], s48.w[0], s18.w[1], s30.w[1], s30.w[0], &s30.w[6], &s30.w[8]) != 0) {
+            if (func_0002B070(s48.left, s48.scale, s18.w[1], s30.track, s30.scale, &s30.start, &s30.left) != 0) {
                 return 1;
             }
-            s30.w[7] = s30.w[6];
+            s30.next = s30.start;
             break;
         case 2:
             break;
         case 3:
-            s48.w[11] = 1;
-            s30.w[9] = 1;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            s48.w54 = 1;
+#endif
+            s48.frac = 1;
+            s30.frac = 1;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            s48.w50 = 1;
+#endif
             break;
         }
         break;
     case 3:
         switch (mode) {
         case 0:
-            s48.w[11] = 1;
-            s30.w[9] = 1;
-            s48.w[8] = s48.w[5] + 1;
-            s48.w[9] = s48.w[6] + info[2];
-            if (func_0002B070(s48.w[9], s48.w[0], s18.w[1], s30.w[1], s30.w[0], &s30.w[6], &s30.w[8]) != 0) {
+            s48.frac = 1;
+            s30.frac = 1;
+            s48.next = s48.sample + 1;
+            s48.left = s48.time + info[2];
+            if (func_0002B070(s48.left, s48.scale, s18.w[1], s30.track, s30.scale, &s30.start, &s30.left) != 0) {
                 return 1;
             }
-            s30.w[7] = s30.w[6];
+            s30.next = s30.start;
             break;
         case 2:
-            s48.w[11] = 1;
-            s30.w[9] = 1;
+            s48.frac = 1;
+            s30.frac = 1;
             break;
         case 3:
             break;
@@ -2011,24 +2064,10 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035FAC);
 
 #if FW_VERSION < 201
 struct Blk18_35FC0 { u32 w[6]; };
-/* the video and the audio track block; 1.03 added fields to both */
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-struct Blk48_35FC0 { u32 track; u32 w04[2]; u32 pos; u32 w10[5]; u32 start; u32 next; u32 left; u32 w30; u32 frac; u32 w38[8]; };
-struct Blk30_35FC0 { u32 track; u32 w04[2]; u32 pos; u32 w10[3]; u32 start; u32 next; u32 left; u32 frac; u32 w2C[2]; };
-#endif
-
-#if FW_VERSION == 100
-struct Blk48_35FC0 { u32 w00; u32 track; u32 pos; u32 w0C[4]; u32 start; u32 next; u32 left; u32 w28; u32 frac; u32 w30[6]; };
-struct Blk30_35FC0 { u32 w00; u32 track; u32 pos; u32 w0C[3]; u32 start; u32 next; u32 left; u32 frac; u32 w28[2]; };
-#endif
-
-#if FW_VERSION < 201
 struct Obj35FC0 {
     Blk18_35FC0 b18;
-    Blk48_35FC0 b48;
-    Blk30_35FC0 b30;
+    TrackBlkV b48;
+    TrackBlkA b30;
     u8 pad90[0x104];            /* to 0x194 / 0x1A8 */
     s32 fd;
     s32 Method_35FC0();
@@ -2042,8 +2081,8 @@ s32 Obj35FC0::Method_35FC0() {
     }
     u32 tmp0[12];
     Blk18_35FC0 s18;
-    Blk48_35FC0 s48;
-    Blk30_35FC0 s30;
+    TrackBlkV s48;
+    TrackBlkA s30;
     u32 spD0;
     sce_paf_private_memcpy(&s18, &this->b18, sizeof(s18));
     sce_paf_private_memcpy(&s48, &this->b48, sizeof(s48));
@@ -2116,8 +2155,8 @@ s32 Obj35FC0::Method_35FC0() {
     }
     u32 tmp0[12];
     Blk18_35FC0 s18;
-    Blk48_35FC0 s48;
-    Blk30_35FC0 s30;
+    TrackBlkV s48;
+    TrackBlkA s30;
     u32 spD0;
     sce_paf_private_memcpy(&s18, &this->b18, sizeof(s18));
     sce_paf_private_memcpy(&s48, &this->b48, sizeof(s48));

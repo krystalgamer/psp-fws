@@ -1278,7 +1278,7 @@ struct WidgetF630 : public paf::PhWidget {
         this->vfunc58(sz);
     }
     void SetTex(const RCPtrF630 &rc, s32 slot) {
-        ((void (*)(paf::PhWidget *, const RCPtrF630 &, s32))(*(void ***)this)[0xA8 / 4])(this, rc, slot);
+        this->SetTexture((const paf::SurfaceRCPtr<paf::Surface> &)rc, slot);
     }
 };
 struct SelfF630 {
@@ -2395,7 +2395,7 @@ struct WidgetF630 : public paf::PhWidget {
         this->vfunc58(sz);
     }
     void SetTex(const RCPtrF630 &rc, s32 slot) {
-        ((void (*)(paf::PhWidget *, const RCPtrF630 &, s32))(*(void ***)this)[0xA8 / 4])(this, rc, slot);
+        this->SetTexture((const paf::SurfaceRCPtr<paf::Surface> &)rc, slot);
     }
 };
 
@@ -3936,7 +3936,7 @@ struct WidgetF630 : public paf::PhWidget {
         this->vfunc58(sz);
     }
     void SetTex(const RCPtrF630 &rc, s32 slot) {
-        ((void (*)(paf::PhWidget *, const RCPtrF630 &, s32))(*(void ***)this)[0xA8 / 4])(this, rc, slot);
+        this->SetTexture((const paf::SurfaceRCPtr<paf::Surface> &)rc, slot);
     }
 };
 
@@ -4347,7 +4347,7 @@ struct WidgetF630 : public paf::PhWidget {
         this->vfunc58(sz);
     }
     void SetTex(const RCPtrF630 &rc, s32 slot) {
-        ((void (*)(paf::PhWidget *, const RCPtrF630 &, s32))(*(void ***)this)[0xA8 / 4])(this, rc, slot);
+        this->SetTexture((const paf::SurfaceRCPtr<paf::Surface> &)rc, slot);
     }
 };
 #endif
