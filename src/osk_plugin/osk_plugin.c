@@ -2,15 +2,30 @@
 /* cflags[100]: -O2 -ffunction-sections */
 /* cst[100,102,103,150,152]: unmerged */
 /* cst8[100,102,103,150,152]: first */
+/* cflags[150,152]: -O2 */
 /* cflags: -O2 -ffunction-sections */
+#if FW_VERSION != 150 && FW_VERSION != 152
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#else
+#define PAF_NO_PRAGMA_INTERFACE 1
+#endif
 #include "common.h"
 #include "osk_plugin_decls.h"
 
+#if FW_VERSION < 150 || FW_VERSION >= 201
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 
 /* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* the first static-init global (see D_0000F338 below); its type has no name: its implicit constructor is local */
+struct {
+    Elem_0000F0B0 e;
+    u32 unk4[0x8D];
+} D_0000F0B0;
+#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
 static inline void OskShowWidget(const char *name) {
@@ -2569,22 +2584,6 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C110);
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C118);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000DD88);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000DDC8);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C128);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C170);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C188);
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C010);
 
@@ -2732,7 +2731,192 @@ static inline void ShowWidget(const char *name, bool show) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern const char D_0000C03C[];
+extern const char D_0000C118[];
+extern const char D_0000C050[];
+extern const char D_0000C110[];
+extern const char D_0000C100[];
+extern const char D_0000C0F4[];
+extern const char D_0000C0E4[];
+extern const char D_0000C0D8[];
+extern const char D_0000C0CC[];
+extern const char D_0000C0B8[];
+extern const char D_0000C070[];
+extern const char D_0000C0AC[];
+extern const char D_0000C07C[];
+extern const char D_0000C064[];
+extern const char D_0000DC64[];
+extern const char D_0000DC84[];
+extern const char D_0000DC90[];
+extern const char D_0000DCE4[];
+extern const char D_0000DCC0[];
+extern const char D_0000DCC8[];
+extern const char D_0000DCD4[];
+extern const char D_0000DD08[];
+extern "C" void func_00001A0C(void);
+extern "C" void func_00001D68(void);
+extern "C" void func_00005114(void *arg, s32 page, s32 a, s32 b, s32 c, s32 d);
+
+static inline void HideKey(const char *name) {
+    paf::PhWidget *w = D_0000F140->FindWidget(name);
+    if (w != 0) {
+        w->unk1FE = 0;
+        w->unk1FF = 0;
+        w->UpdateCameras();
+    }
+}
+
+static inline void ShowKey(const char *name) {
+    paf::PhWidget *w = D_0000F140->FindWidget(name);
+    if (w != 0) {
+        w->ShowFade(100.0f, true, 0);
+    }
+}
+
+/* shows the keys for the language and the current input page */
+extern "C" void func_000014CC(s32 page) {
+    func_00001A0C();
+    func_00001D68();
+    s32 changed = 1, a = 1, b = 1, c = 1;     /* the same code as in func_00005114, every condition true */
+    paf::PhWidget *w;
+    ShowKey((const char *) D_0000C03C);
+    if (D_00015FB4 == 0) {
+        w = D_0000F140->FindWidget((const char *) D_0000C118);
+    } else if (D_00015FB4 == 1) {
+        w = D_0000F140->FindWidget((const char *) D_0000C050);
+    } else if (D_00015FB4 == 2) {
+        w = D_0000F140->FindWidget((const char *) D_0000C110);
+    } else if (D_00015FB4 == 3) {
+        w = D_0000F140->FindWidget((const char *) D_0000C100);
+    } else if (D_00015FB4 == 4) {
+        w = D_0000F140->FindWidget((const char *) D_0000C0F4);
+    } else if (D_00015FB4 == 5) {
+        w = D_0000F140->FindWidget((const char *) D_0000C0E4);
+    } else if (D_00015FB4 == 6) {
+        w = D_0000F140->FindWidget((const char *) D_0000C0D8);
+    } else if (D_00015FB4 == 7) {
+        w = D_0000F140->FindWidget((const char *) D_0000C0CC);
+    } else if (D_00015FB4 == 8) {
+        w = D_0000F140->FindWidget((const char *) D_0000C0B8);
+    } else {
+        w = D_0000F140->FindWidget((const char *) D_0000C050);
+    }
+    if (w != 0) {
+        w->ShowFade(100.0f, true, 0);
+    }
+    ShowKey((const char *) D_0000C064);
+    if (D_0000F291 != 0) {
+        ShowKey((const char *) D_0000C070);
+    } else {
+        ShowKey((const char *) D_0000C0AC);
+    }
+    switch (D_00015FB0) {
+    case 0:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000C07C);
+            ShowKey((const char *) D_0000C064);
+        }
+        if (a != 0) {
+            ShowKey((const char *) &D_0000C08C);
+        }
+        if (b != 0) {
+            ShowKey((const char *) &D_0000DC54);
+        }
+        break;
+    case 1:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DC64);
+            ShowKey((const char *) D_0000C064);
+        }
+        if (a != 0) {
+            ShowKey((const char *) &D_0000DC74);
+        }
+        if (b != 0) {
+            ShowKey((const char *) &D_0000DC54);
+        }
+        break;
+    case 2:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DC84);
+            ShowKey((const char *) D_0000DC90);
+        }
+        if (a != 0) {
+            if (c != 0) {
+                ShowKey((const char *) &D_0000DC9C);
+                ShowKey((const char *) &D_0000C09C);
+            } else {
+                ShowKey((const char *) &D_0000C170);
+                ShowKey((const char *) &D_0000C09C);
+            }
+        }
+        break;
+    case 3:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DCE4);
+            ShowKey((const char *) D_0000DC90);
+        }
+        if (b != 0) {
+            if (c != 0) {
+                ShowKey((const char *) &D_0000DCF4);
+                ShowKey((const char *) &D_0000DC54);
+            } else {
+                ShowKey((const char *) &D_0000C188);
+                ShowKey((const char *) &D_0000DC54);
+            }
+        }
+        break;
+    case 4:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DCC0);
+            ShowKey((const char *) D_0000DCC8);
+        }
+        if (a != 0) {
+            ShowKey((const char *) &D_0000C09C);
+        }
+        break;
+    case 5:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DCD4);
+            ShowKey((const char *) D_0000DCC8);
+        }
+        if (b != 0) {
+            ShowKey((const char *) &D_0000DC54);
+        }
+        break;
+    case 14:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DD08);
+            ShowKey((const char *) D_0000DC90);
+        }
+        if (a != 0) {
+            if (c != 0) {
+                ShowKey((const char *) &D_0000DC9C);
+                ShowKey((const char *) &D_0000C09C);
+            } else {
+                ShowKey((const char *) &D_0000C170);
+                ShowKey((const char *) &D_0000C09C);
+            }
+        }
+        break;
+    }
+    func_00005114(0, page, 1, 0, 0, 1);
+}
+
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C128);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C170);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000C188);
+#elif FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000014CC);
 #endif
 
@@ -2876,7 +3060,58 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00001EA8);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_000014CC(s32 arg0);
-extern "C" void func_000068F4(OskEdit *o, s32 language);
+extern "C" OskModeDef D_0001092C[];
+extern "C" void func_00007B28(OskEdit *o);
+#if FW_VERSION == 150
+extern "C" s32 func_00006B90_v150(OskEdit *o, s32 mode);
+#else
+extern "C" s32 func_00006B78(OskEdit *o, s32 mode);
+#endif
+
+/* selects the OSK language; 0 is the system language. Too large to be inlined: emitted behind the unit's own functions */
+inline void OskEdit::SetLanguage(s32 language)
+{
+    unk43C_150 = language;
+    if (language != 0) {
+        language_150 = language - 1;
+    } else {
+        language_150 = region_150;
+    }
+    switch (language_150) {
+    case 0:
+    case 1:
+        D_0001092C[4].keys = 7;
+        break;
+    case 2:
+        D_0001092C[4].keys = 9;
+        break;
+    case 3:
+        D_0001092C[4].keys = 13;
+        break;
+    case 4:
+        D_0001092C[4].keys = 8;
+        break;
+    case 5:
+        D_0001092C[4].keys = 10;
+        break;
+    case 6:
+        D_0001092C[4].keys = 11;
+        break;
+    case 7:
+        D_0001092C[4].keys = 12;
+        break;
+    default:
+        D_0001092C[4].keys = 7;
+        break;
+    }
+    func_00007B28(this);
+    func_00009C14();
+#if FW_VERSION == 150
+    func_00006B90_v150(this, func_00008210(this, -1));
+#else
+    func_00006B78(this, func_00008210(this, -1));
+#endif
+}
 extern "C" void func_00001F14(SceUtilityOskParams *param, u32 idx)
 {
     if (D_0000F168->data[idx].lines >= 2) {
@@ -2911,7 +3146,7 @@ extern "C" void func_00001F14(SceUtilityOskParams *param, u32 idx)
         func_00000750(idx);
     }
     D_0000F144->unk434 = D_0000F168->data[idx].inputType;
-    func_000068F4(D_0000F144, D_0000F168->data[idx].language);
+    D_0000F144->SetLanguage(D_0000F168->data[idx].language);
     s32 lines = __builtin_allegrex_min(D_0000F168->data[idx].lines, 50);
     D_0000F144->unk474_150 = (lines < 2);
     D_0000F144->unk474 = lines;
@@ -4023,7 +4258,54 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00002F64);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00002FD0);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 InputDevice_PspPad_GetKeyAssign(void);
+extern const char D_0000E094[];
+extern const char D_0000E0AC[];
+extern const char D_0000E0C4[];
+extern const char D_0000E0E4[];
+extern const char D_0000E104[];
+extern const char D_0000E120[];
+extern const char D_0000E140[];
+extern const char D_0000E158[];
+extern const char D_0000E16C[];
+extern const char D_0000E17C[];
+extern const char D_0000E18C[];
+/* the help bar: text colour, and the circle/cross button texts when the two buttons are swapped;
+   with a system language other than Japanese (0) the left-pad and line-direction help widgets are disabled */
+void func_00003044(paf::PhWidget *root)
+{
+    if (D_000160F0 != 0) {
+        return;
+    }
+    paf::PhWidget *w = (paf::PhWidget *) root->FindChild(D_000118B4, 0);
+
+    if (w != 0) {
+        w->SetColor(vec4(D_000160D4, D_000160D8, D_000160DC, 1.0f));
+    }
+    if (D_0000F168->base.buttonSwap == 1 || InputDevice_PspPad_GetKeyAssign() == 1) {
+        VWStr circle(scePaf_BB3CBD19(D_0000F140, D_0000E158, -1));
+        VWStr cross(scePaf_BB3CBD19(D_0000F140, D_0000E16C, -1));
+        paf::PhWidget *maru = (paf::PhWidget *) root->FindChild(D_0000E17C, 0);
+        paf::PhWidget *batsu = (paf::PhWidget *) root->FindChild(D_0000E18C, 0);
+        if (maru != 0 && cross.len != 0) {
+            maru->vfuncB0(&cross, 0);
+        }
+        if (batsu != 0 && circle.len != 0) {
+            batsu->vfuncB0(&circle, 0);
+        }
+    }
+    if (D_00015FB4 != 0) {
+        OskDisableWidget(D_0000E094);
+        OskDisableWidget(D_0000E0AC);
+        OskDisableWidget(D_0000E0C4);
+        OskDisableWidget(D_0000E0E4);
+        OskDisableWidget(D_0000E104);
+        OskDisableWidget(D_0000E120);
+        OskDisableWidget(D_0000E140);
+    }
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00003044);
 #endif
 
@@ -4393,7 +4675,35 @@ void func_0000273C(paf::PhWidget *w)
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00002B8C);
+extern const char D_0000D4F8[];     /* "msgosk_help_circle" */
+extern const char D_0000D50C[];     /* "msgosk_help_x" */
+extern const char D_0000D51C[];     /* "help_MARU_text" */
+extern const char D_0000D52C[];     /* "help_BATSU_text" */
+
+/* the help bar: text colour, and the circle/cross button texts when the two buttons are swapped */
+void func_00002B8C(paf::PhWidget *root)
+{
+    if (D_00010450 != 0) {
+        return;
+    }
+    paf::PhWidget *w = (paf::PhWidget *) root->FindChild(D_000118B4, 0);
+
+    if (w != 0) {
+        w->SetColor(vec4(D_0000F294, D_0000F298, D_0000F29C, 1.0f));
+    }
+    if (D_0000F164 != 0 && D_0000F168->base.buttonSwap == 1) {
+        VWStr circle(scePaf_BB3CBD19(D_0000F140, D_0000D4F8, -1));
+        VWStr cross(scePaf_BB3CBD19(D_0000F140, D_0000D50C, -1));
+        paf::PhWidget *maru = (paf::PhWidget *) root->FindChild(D_0000D51C, 0);
+        paf::PhWidget *batsu = (paf::PhWidget *) root->FindChild(D_0000D52C, 0);
+        if (maru != 0 && cross.len != 0) {
+            maru->vfuncB0(&cross, 0);
+        }
+        if (batsu != 0 && circle.len != 0) {
+            batsu->vfuncB0(&circle, 0);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 103
@@ -5764,26 +6074,10 @@ void func_00003F24(OskWidget *w, paf::PhEvent *e, void *arg)
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E608);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E644);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E648);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E684);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_000120FC);
 
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012110);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E6D0);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 260
@@ -5805,7 +6099,216 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_000059C8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00005114);
+/* switches the keyboard to an input page: hides the keys of the old page, shows those of the new one and its status icons
+   (a: the full-width one, b: the half-width one, c: small letters off) */
+extern "C" void func_00005114(void *arg, s32 page, s32 a, s32 b, s32 c, s32 d) {
+    s32 changed = 0;
+    paf::PhWidget *w;
+    if (D_00015FB0 != page) {
+        changed = 1;
+        func_00002120();
+        if (D_00015FB4 == 0) {
+            w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) D_0000C118);
+        } else if (D_00015FB4 == 1) {
+            w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) D_0000C050);
+        } else if (D_00015FB4 == 2) {
+            w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) D_0000C110);
+        } else if (D_00015FB4 == 3) {
+            w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) D_0000C100);
+        } else if (D_00015FB4 == 4) {
+            w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) D_0000C0F4);
+        } else if (D_00015FB4 == 5) {
+            w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) D_0000C0E4);
+        } else if (D_00015FB4 == 6) {
+            w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) D_0000C0D8);
+        } else if (D_00015FB4 == 7) {
+            w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) D_0000C0CC);
+        } else if (D_00015FB4 == 8) {
+            w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) D_0000C0B8);
+        } else {
+            w = (paf::PhWidget *) D_0000F140->FindWidget((const char *) D_0000C050);
+        }
+        if (w != 0) {
+            w->unk1FE = 0;
+            w->unk1FF = 0;
+            w->UpdateCameras();
+        }
+        if (D_0000F291 != 0) {
+            HideKey((const char *) D_0000C070);
+        } else {
+            HideKey((const char *) D_0000C0AC);
+        }
+        switch (D_00015FB0) {
+        case 0:
+            HideKey((const char *) D_0000C07C);
+        hide_c064:
+            HideKey((const char *) D_0000C064);
+            break;
+        case 1:
+            HideKey((const char *) D_0000DC64);
+            goto hide_c064;
+        case 2:
+            HideKey((const char *) D_0000DC84);
+        hide_dc90:
+            HideKey((const char *) D_0000DC90);
+            break;
+        case 3:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+            HideKey((const char *) D_0000DCE4);
+            goto hide_dc90;
+        case 4:
+            HideKey((const char *) D_0000DCC0);
+        hide_dcc8:
+            HideKey((const char *) D_0000DCC8);
+            break;
+        case 5:
+            HideKey((const char *) D_0000DCD4);
+            goto hide_dcc8;
+        case 14:
+            HideKey((const char *) D_0000DD08);
+            goto hide_dc90;
+        }
+    }
+    func_00001D68();
+    D_00015FB0 = page;
+    if (D_0000F290 == 0) {
+        func_000035EC(D_0000F140->FindWidget(D_00015F90));
+    }
+    if (D_00015FB4 == 0) {
+        ShowKey((const char *) D_0000C118);
+    } else if (D_00015FB4 == 1) {
+        ShowKey((const char *) D_0000C050);
+    } else if (D_00015FB4 == 2) {
+        ShowKey((const char *) D_0000C110);
+    } else if (D_00015FB4 == 3) {
+        ShowKey((const char *) D_0000C100);
+    } else if (D_00015FB4 == 4) {
+        ShowKey((const char *) D_0000C0F4);
+    } else if (D_00015FB4 == 5) {
+        ShowKey((const char *) D_0000C0E4);
+    } else if (D_00015FB4 == 6) {
+        ShowKey((const char *) D_0000C0D8);
+    } else if (D_00015FB4 == 7) {
+        ShowKey((const char *) D_0000C0CC);
+    } else if (D_00015FB4 == 8) {
+        ShowKey((const char *) D_0000C0B8);
+    } else {
+        ShowKey((const char *) D_0000C050);
+    }
+    if (D_0000F291 != 0) {
+        ShowKey((const char *) D_0000C070);
+    } else {
+        ShowKey((const char *) D_0000C0AC);
+    }
+    switch (D_00015FB0) {
+    case 0:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000C07C);
+            ShowKey((const char *) D_0000C064);
+        }
+        if (a != 0) {
+            ShowKey((const char *) &D_0000C08C);
+        }
+        if (b != 0) {
+            ShowKey((const char *) &D_0000DC54);
+        }
+        break;
+    case 1:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DC64);
+            ShowKey((const char *) D_0000C064);
+        }
+        if (a != 0) {
+            ShowKey((const char *) &D_0000DC74);
+        }
+        if (b != 0) {
+            ShowKey((const char *) &D_0000DC54);
+        }
+        break;
+    case 2:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DC84);
+            ShowKey((const char *) D_0000DC90);
+        }
+        if (a != 0) {
+            if (c != 0) {
+                ShowKey((const char *) &D_0000DC9C);
+                ShowKey((const char *) &D_0000C09C);
+            } else {
+                ShowKey((const char *) &D_0000C170);
+                ShowKey((const char *) &D_0000C09C);
+            }
+        }
+        break;
+    case 3:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DCE4);
+            ShowKey((const char *) D_0000DC90);
+        }
+        if (b != 0) {
+            if (c != 0) {
+                ShowKey((const char *) &D_0000DCF4);
+                ShowKey((const char *) &D_0000DC54);
+            } else {
+                ShowKey((const char *) &D_0000C188);
+                ShowKey((const char *) &D_0000DC54);
+            }
+        }
+        break;
+    case 4:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DCC0);
+            ShowKey((const char *) D_0000DCC8);
+        }
+        if (a != 0) {
+            ShowKey((const char *) &D_0000C09C);
+        }
+        break;
+    case 5:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DCD4);
+            ShowKey((const char *) D_0000DCC8);
+        }
+        if (b != 0) {
+            ShowKey((const char *) &D_0000DC54);
+        }
+        break;
+    case 14:
+        if (changed != 0) {
+            ShowKey((const char *) D_0000DD08);
+            ShowKey((const char *) D_0000DC90);
+        }
+        if (b != 0) {
+            if (c != 0) {
+                ShowKey((const char *) &D_0000DCF4);
+                ShowKey((const char *) &D_0000DC54);
+            } else {
+                ShowKey((const char *) &D_0000C188);
+                ShowKey((const char *) &D_0000DC54);
+            }
+        }
+        break;
+    }
+}
+
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_000120FC);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin", D_00012110);
 #endif
 
 #if FW_VERSION < 150
@@ -6472,7 +6975,7 @@ void func_0000503C(void)
     if (parent != 0) {
         OskParentIf *itf = (OskParentIf *) parent->GetInterface(1);
         if (itf != 0) {
-            D_0000F338 = itf->GetInfobarIcon();
+            D_0000F338 = itf->GetInfobarIcon().ptr;
             D_0000F33C = itf->GetInfobarTitle();
             D_0000F348 = itf->GetInfobarText();
         }
@@ -6516,7 +7019,9 @@ void func_00006B90(paf::Module *arg0) {
 /* static-init globals: a 0x288-byte object (0x298 in 1.02, 0x238 in 1.50) whose implicit constructor (0x5364)
    only runs its members' empty inline constructors, then a surface pointer and two strings */
 
+#if FW_VERSION < 150
 Class_0000F0B0 D_0000F0B0;
+#endif
 
 paf::SurfaceRCPtr<paf::Surface> D_0000F338;
 
@@ -8558,6 +9063,87 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_0000F970);
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000FB4C);
 
 INCLUDE_ASM("nonmatchings/osk_plugin", func_0000FBA4);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* out-of-line members of the string and smart-pointer templates: instantiated behind the unit's own functions */
+template <class C> static inline C *osk_str_alloc(u32 n) {
+    return (C *) sce_paf_private_malloc2(n * sizeof(C));
+}
+
+template <class C> VStr<C>::~VStr() {
+    if (this->buf != (C *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+}
+
+template <class C> VStr<C> &VStr<C>::Assign(const C *s) {
+    s32 n;
+
+    n = 0;
+    if (s != NULL) {
+        n = sce_paf_private_wcslen((s32) s);
+    }
+    return Assign(s, n);
+}
+
+template <class T> paf::SurfaceRCPtr<T>::SurfaceRCPtr(const paf::SurfaceRCPtr<T> &o) {
+    this->ptr = o.ptr;
+    AddRef();
+}
+
+template <class T> paf::SurfaceRCPtr<T>::SurfaceRCPtr(T *p) {
+    this->ptr = p;
+    AddRef();
+}
+
+template <class T> paf::SurfaceRCPtr<T> &paf::SurfaceRCPtr<T>::operator=(T *p) {
+    if (this->ptr != p) {
+        if (this->ptr != 0 && --this->ptr->refCount <= 0) {
+            delete this->ptr;
+        }
+        this->ptr = p;
+        AddRef();
+    }
+    return *this;
+}
+
+template <class C> VStr<C> &VStr<C>::operator=(const VStr<C> &o) {
+    if (this->buf != (C *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (o.len == 0) {
+        this->buf = (C *) &PRX_ZERO;
+        this->len = 0;
+    } else {
+        this->buf = osk_str_alloc<C>(o.len + 1);
+        this->len = o.len;
+        sce_paf_private_memcpy(this->buf, o.buf, (this->len + 1) * sizeof(C));
+    }
+    return *this;
+}
+
+template <class C> VStr<C> &VStr<C>::Assign(const C *s, s32 n) {
+    if (this->buf != (C *) &PRX_ZERO) {
+        sce_paf_private_free2(this->buf);
+    }
+    if (s != NULL && *s != 0) {
+        this->buf = osk_str_alloc<C>(n + 1);
+        this->len = n;
+        sce_paf_private_memcpy(this->buf, (void *) s, n * sizeof(C));
+        this->buf[n] = 0;
+        return *this;
+    }
+    this->buf = (C *) &PRX_ZERO;
+    this->len = 0;
+    return *this;
+}
+
+template <class T> void paf::SurfaceRCPtr<T>::AddRef() {
+    if (this->ptr != 0) {
+        this->ptr->refCount++;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
