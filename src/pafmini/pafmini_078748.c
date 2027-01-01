@@ -254,11 +254,13 @@ struct PhSText_788F8 {
     float f10;
     u8 p14[0x130 - 0x14];
     float f130;
+#if FW_VERSION >= 150
+    u8 p134[0x14C - 0x134];
+    float f148;                 /* 0x14C */
+    u8 p150[0x1A0 - 0x150];
+#else
     u8 p134[0x148 - 0x134];
     float f148;
-#if FW_VERSION >= 150
-    u8 p14C[0x1A0 - 0x14C];
-#else
     u8 p14C[0x190 - 0x14C];
 #endif
     static void *operator new(u32 sz) { return (void *)(s32)::operator new(sz); }
@@ -3900,11 +3902,11 @@ s32 Obj_7EEE4::SetAnim(s32 id, float delay, float duration, s32 curve, const vec
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007EEE4);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000999B8);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" vec4 &func_0008A568(vec4 &, const vec4 &);         /* operator+= */
 
 static inline void set4_9600C(vec4 &v, float a) {
@@ -4084,8 +4086,13 @@ s32 PhAppearXmItem_Ctor::InitAnim(s32 id, AnimRange *anim, const vec4 &to) {
         break;
     }
     case 0x100000C:
+#if FW_VERSION >= 150
+        set4_9600C(anim[0x2F].from, pF0.f10);
+        anim[0x2F].to = to;
+#else
         set4_9600C(anim[0x30].from, pF0.f10);
         anim[0x30].to = to;
+#endif
         break;
     case 0x100000E:
         set4_9600C(anim[0x00].from, p8D0.f10);
@@ -4168,26 +4175,54 @@ s32 PhAppearXmItem_Ctor::InitAnim(s32 id, AnimRange *anim, const vec4 &to) {
             func_0008A568(anim[0x2E].to, mkv_788F8(-8.0f, 0.0f, 0.0f, 1.0f));
             break;
         }
+#if FW_VERSION < 150
         anim[0x2F].from = p1C0.f20;
         anim[0x2F].to = to + f15C0;
+#endif
         break;
     case 0x1000014:
+#if FW_VERSION >= 150
+        anim[0x36].from = pC90.f20;
+        anim[0x36].to = mkv_788F8(34.0f - to.y, 0.0f, 0.0f, 1.0f);
+        anim[0x37].from = anim[0x37].to = pC90.f30;
+        anim[0x37].to.x = 305.0f + to.y;
+#else
         anim[0x37].from = pC90.f20;
         anim[0x37].to = mkv_788F8(-55.0f, 0.0f, 0.0f, 1.0f);
         anim[0x38].from = anim[0x38].to = pC90.f30;
         anim[0x38].to.x = 395.0f;
+#endif
         break;
     case 0x1000015:
+#if FW_VERSION >= 150
+        anim[0x38].from = pC90.f20;
+        anim[0x38].to = mkv_788F8(34.0f, 0.0f, 0.0f, 1.0f);
+        anim[0x39].from = anim[0x39].to = pC90.f30;
+        anim[0x39].to.x = 305.0f;
+#else
         anim[0x39].from = pC90.f20;
         anim[0x39].to = mkv_788F8(35.0f, 0.0f, 0.0f, 1.0f);
         anim[0x3A].from = anim[0x3A].to = pC90.f30;
         anim[0x3A].to.x = 305.0f;
+#endif
         break;
     case 0x1000018:
+#if FW_VERSION >= 150
+        anim[0x3A].from = p1C0.f40;
+        anim[0x3A].to = to;
+        break;
+    case 0x1000019:
+        anim[0x3B].from = p1C0.f20;
+#else
         anim[0x3B].from = p1C0.f40;
+#endif
         anim[0x3B].to = to;
         break;
+#if FW_VERSION >= 150
+    case 0x100001B: {
+#else
     case 0x100001A: {
+#endif
         if (anim[0x3C].from.x == 0.0f) {
             anim[0x3C].from.x = 1.0f;
         }
@@ -4200,9 +4235,17 @@ s32 PhAppearXmItem_Ctor::InitAnim(s32 id, AnimRange *anim, const vec4 &to) {
         anim[0x3C].to.y = 0.0f;
         break;
     }
+#if FW_VERSION >= 150
+    case 0x100001C:
+#else
     case 0x100001B:
+#endif
         break;
+#if FW_VERSION >= 150
+    case 0x100001E: {
+#else
     case 0x100001D: {
+#endif
         vec4 tmp;
         float ofs;
         float w = text_f148(p280);
@@ -4253,7 +4296,11 @@ s32 PhAppearXmItem_Ctor::InitAnim(s32 id, AnimRange *anim, const vec4 &to) {
         anim[0x3D].from.w = ofs;
         break;
     }
+#if FW_VERSION >= 150
+    case 0x100001F: {
+#else
     case 0x100001E: {
+#endif
         anim[0x3D].to.x = text_f148(p280);
         anim[0x3D].to.y = text_f148(p284);
         anim[0x3D].to.z = to.x;
@@ -4275,24 +4322,48 @@ s32 PhAppearXmItem_Ctor::InitAnim(s32 id, AnimRange *anim, const vec4 &to) {
         anim[0x3D].from.w = to.w;
         break;
     }
-    case 0x100001F:
-        anim[0x31].from = f1560;
-        anim[0x31].to = to;
-        break;
+#if FW_VERSION >= 150
     case 0x1000020:
-        anim[0x32].from = f1570;
-        anim[0x32].to = to;
+        anim[0x30].from = f1560;
+        anim[0x30].to = to;
         break;
     case 0x1000021:
+        anim[0x31].from = f1570;
+#else
+    case 0x100001F:
+        anim[0x31].from = f1560;
+#endif
+        anim[0x31].to = to;
+        break;
+#if FW_VERSION >= 150
+    case 0x1000022:
+        anim[0x32].from = f1580;
+#else
+    case 0x1000020:
+        anim[0x32].from = f1570;
+#endif
+        anim[0x32].to = to;
+        break;
+#if FW_VERSION >= 150
+    case 0x1000023:
+        anim[0x33].from = f1590;
+#else
+    case 0x1000021:
         anim[0x33].from = f1580;
+#endif
         anim[0x33].to = to;
         break;
+#if FW_VERSION < 150
     case 0x1000022:
         anim[0x34].from = f1590;
         anim[0x34].to = to;
         break;
     case 0x1000024:
+#endif
     case 0x1000025:
+#if FW_VERSION >= 150
+        anim[0x3E].from = to;
+#endif
         break;
     default:
         return -1;
@@ -4300,8 +4371,12 @@ s32 PhAppearXmItem_Ctor::InitAnim(s32 id, AnimRange *anim, const vec4 &to) {
     return 0;
 }
 
-/* alignment word, then the empty offset/typeinfo header of the vtable that follows */
+/* the empty offset/typeinfo header of the vtable that follows (1.00: after an alignment word) */
+#if FW_VERSION >= 150
+extern "C" const u32 pafmini_078748_rodata_pad[2] = {0, 0};
+#else
 extern "C" const u32 pafmini_078748_rodata_pad[3] = {0, 0, 0};
+#endif
 #endif
 
 #if FW_VERSION == 282
