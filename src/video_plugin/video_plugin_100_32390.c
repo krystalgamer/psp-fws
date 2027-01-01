@@ -165,7 +165,6 @@ Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
     label->vfunc70(0x1B, 8.19f);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00032A90);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -222,7 +221,6 @@ Class_000449D8::Class_000449D8(paf::PhWidget *parent, paf::PhAppear *appear)
     label->vfunc70(0x1B, 8.19f);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_000364B4);
 #endif
 
 #if FW_VERSION == 152
@@ -230,7 +228,6 @@ INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00035C5C);
 
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00032710);
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00036364);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

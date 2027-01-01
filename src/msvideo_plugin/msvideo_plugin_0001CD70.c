@@ -2204,8 +2204,23 @@ s32 func_0001FFD8(MsvAvFilter *arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0001FFF4);
+struct Dev1FFF4 { void **vt; };
+struct Pic1FFF4 { u8 pad00[0x18]; s32 unk18; s32 unk1C; };
+struct Obj1FFF4 { u8 pad00[0x50]; Dev1FFF4 *dev; u8 pad54[0x38]; Pic1FFF4 *pic; u8 pad90[0x18]; s32 unkA8; s32 unkAC; s32 unkB0; };
 
+extern "C" s32 func_0001FFF4(O1FFF4 *arg0, s32 *out) {
+    if (((Obj1FFF4 *)arg0)->pic != 0) {
+        ((s32 (*)(Dev1FFF4 *, s32, s32, s32 *))((Obj1FFF4 *)arg0)->dev->vt[0x28 / 4])(((Obj1FFF4 *)arg0)->dev, ((Obj1FFF4 *)arg0)->pic->unk18, ((Obj1FFF4 *)arg0)->pic->unk1C, out);
+    } else if (((Obj1FFF4 *)arg0)->unkA8 != 0) {
+        ((s32 (*)(Dev1FFF4 *, s32, s32, s32 *))((Obj1FFF4 *)arg0)->dev->vt[0x28 / 4])(((Obj1FFF4 *)arg0)->dev, ((Obj1FFF4 *)arg0)->unkAC, ((Obj1FFF4 *)arg0)->unkB0, out);
+    } else {
+        *out = 0;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 Obj26E08_103::Method_20064(s32 *out) {
     s32 ret = 0;
     if (this->f64 == 3 || out == NULL) {
@@ -2338,7 +2353,20 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00023CC4);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_0001FFF4);
+struct Dev1FFF4 { void **vt; };
+struct Pic1FFF4 { u8 pad00[0x18]; s32 unk18; s32 unk1C; };
+struct Obj1FFF4 { u8 pad00[0x50]; Dev1FFF4 *dev; u8 pad54[0x38]; Pic1FFF4 *pic; u8 pad90[0x18]; s32 unkA8; s32 unkAC; s32 unkB0; };
+
+extern "C" s32 func_0001FFF4(O1FFF4 *arg0, s32 *out) {
+    if (((Obj1FFF4 *)arg0)->pic != 0) {
+        ((s32 (*)(Dev1FFF4 *, s32, s32, s32 *))((Obj1FFF4 *)arg0)->dev->vt[0x28 / 4])(((Obj1FFF4 *)arg0)->dev, ((Obj1FFF4 *)arg0)->pic->unk18, ((Obj1FFF4 *)arg0)->pic->unk1C, out);
+    } else if (((Obj1FFF4 *)arg0)->unkA8 != 0) {
+        ((s32 (*)(Dev1FFF4 *, s32, s32, s32 *))((Obj1FFF4 *)arg0)->dev->vt[0x28 / 4])(((Obj1FFF4 *)arg0)->dev, ((Obj1FFF4 *)arg0)->unkAC, ((Obj1FFF4 *)arg0)->unkB0, out);
+    } else {
+        *out = 0;
+    }
+    return 0;
+}
 
 s32 Obj26E08_103::Method_20064(s32 *out) {
     s32 ret = 0;

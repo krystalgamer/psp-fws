@@ -7313,13 +7313,13 @@ M2C_UNK func_0000E740(M2C_UNK, M2C_UNK);
 void func_0000E790(void);
 s32 func_0000E7B0(s32, struct Rc2888_E7B0 *p);
 s32 func_0000EB04(s32, s32, s32, s32, s32);
-void func_0000EB18(VideoStateObj *arg0);
+void func_0000EB18(VideoStateObj *arg0, s32 arg1);
 s32 func_0000EC84(s32);
 void func_0000F1FC(struct Unk_func_0000F1FC_0 *arg0);
 void func_0000F258(MsvZoomCtrl *arg0);
 void func_0000F268(s32 **arg0);
 void func_0000F280_v150(MsvZoomCtrl *arg0);
-s32 func_0000F290(s32);
+void func_0000F290(s32, s32);
 s32 func_0000F2CC(void);
 s32 func_0000F384(void);
 s32 func_0000F390(s32 arg0);
@@ -9794,7 +9794,14 @@ struct E5A { u8 f; u8 pad[0x1F]; };
 struct T5A { u8 pad[0xAB8]; E5A *tab; u8 pad2[4]; u32 cnt; };
 extern "C" s32 func_0005A548(T5A *, u32);
 
+#if FW_VERSION >= 103
+struct Obj2A8E4 {
+    void *mp4; u8 p4[8]; s32 w0C, w10, w14; u8 p18[0x18]; s32 w28, w2C; u8 p38[4]; s32 w34, w38; u8 p44[8]; s32 w44, w48; u8 p54[0x14];
+    s32 w68_103, w6C_103; u8 p70[0x10]; s32 w6C, w70; u8 p88[4]; s32 w78, w7C; u8 p94[4]; s32 w84; u8 p9C[0x10C]; s32 w194, w1AC_103;
+};
+#else
 struct Obj2A8E4 { void *mp4; u8 p4[8]; s32 w0C, w10, w14; u8 p18[0x10]; s32 w28, w2C; u8 p30[4]; s32 w34, w38; u8 p3C[8]; s32 w44, w48; u8 p4C[0x10]; u32 m5C; u8 p60[0xC]; s32 w6C, w70; u8 p74[4]; s32 w78; s32 w7C; u8 p80[4]; s32 w84; u8 p88[0x10C]; s32 w194; };
+#endif
 
 struct B28 { s32 w[10]; };
 struct O11F58 { u8 p0[0x40]; u8 x40[0x77C]; B28 x7BC; };

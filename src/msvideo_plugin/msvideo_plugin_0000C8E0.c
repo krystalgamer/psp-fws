@@ -1712,14 +1712,14 @@ void func_0000FB04(s32 arg0, MsvEvt8 *arg1) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_0000EB18(VideoStateObj *arg0) {
+void func_0000EB18(VideoStateObj *arg0, s32 arg1) {
     s32 temp_v0;
 
     temp_v0 = arg0->unk24;
     if (temp_v0 == 0) {
 
     } else {
-        func_0000F290(temp_v0);
+        func_0000F290(temp_v0, arg1);
     }
 }
 #endif
@@ -1862,9 +1862,7 @@ struct Obj0D3AC {
     paf::PhWidget *h;
     void Method_D3AC(u8 b);
 };
-#endif
 
-#if FW_VERSION == 100
 void Obj0D3AC::Method_D3AC(u8 b) {
     paf::PhWidget *h = this->h;
     if (h != 0) {
@@ -1882,10 +1880,6 @@ void Obj0D3AC::Method_D3AC(u8 b) {
 
 extern const float D_00046F98 = 0.3f;
 extern const float D_00046F9C[3] = {1.0f, 0.0f, 0.0f};
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_0000D3AC);
 #endif
 
 #if FW_VERSION == 100
@@ -1942,13 +1936,7 @@ Class_00047050::Class_00047050(paf::PhWidget *parent, paf::PhAppear *appear)
     this->unk344 = 0;
 #endif
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_0000E6E8);
-#endif
-
-#if FW_VERSION < 201
 Class_00047050::~Class_00047050() {
     this->KillTimerCB(0x01000009);
     this->KillTimerCB(0x0100000A);
@@ -2029,7 +2017,12 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_0000EA54);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_0000F290);
+struct Obj0F290 { u8 pad00[0x338]; s32 unk338; u8 unk33C; };
+
+void func_0000F290(s32 arg0, s32 arg1) {
+    ((Obj0F290 *)arg0)->unk338 = arg1;
+    ((Obj0F290 *)arg0)->unk33C = 1;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -2257,10 +2250,6 @@ Class_000628C0::Class_000628C0(paf::PhWidget *parent, paf::PhAppear *appear)
     label->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
     label->vfunc70(0x1B, 8.19f);
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_0000E200);
 #endif
 
 #if FW_VERSION < 201

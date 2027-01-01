@@ -301,7 +301,29 @@ void func_00002254(paf::View *view) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 280
+#if FW_VERSION >= 150 && FW_VERSION < 201
+struct View02254 { u8 pad00[0xAC]; s32 unkAC; u8 padB0[0x10]; s32 unkC0; };
+extern const paf::EventFunctionEntry D_0004CB88[];
+extern u8 D_0004CD2C[];
+
+void func_00002254(paf::View *view) {
+    D_00065DDC = (s32) view;
+    paf::View *sys = (paf::View *) paf::View::Find(D_000615DC);
+    if (sys != 0) {
+        MvViewHooks *hooks = (MvViewHooks *) sys->GetInterface(1);
+        if (hooks != 0) {
+            hooks->unk1C(view);
+            hooks->unk20(view);
+        }
+    }
+    ((View02254 *)view)->unkC0 = 0;
+    ((View02254 *)view)->unkAC = 0;
+    view->SetEventHandler(D_0004CB88);
+    view->SetInterface(1, D_0004CD2C);
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002254);
 #endif
 

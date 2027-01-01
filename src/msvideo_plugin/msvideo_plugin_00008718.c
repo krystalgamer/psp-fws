@@ -790,17 +790,7 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062594);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062598);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_0006258C);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062590);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062594);
-
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062598);
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_0006258C);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062590);
@@ -1009,7 +999,27 @@ extern "C" void func_0000BB50(ObjBB50 *arg0, u8 arg1) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000BB50);
+extern "C" void func_0000BB50(ObjBB50 *arg0, u8 on) {
+    ((Unk_D_000663E8 *)arg0)->flag34 = on;
+    if (((Unk_D_000663E8 *)arg0)->list28 != 0) {
+        ((paf::PhXmList *)((Unk_D_000663E8 *)arg0)->list28)->Redraw(((Unk_D_000663E8 *)arg0)->unk30);
+        if (on) {
+            ((paf::PhXmList *)((Unk_D_000663E8 *)arg0)->list28)->AnimIconPlay(((Unk_D_000663E8 *)arg0)->unk30, 0.5f);
+        } else {
+            ((paf::PhXmList *)((Unk_D_000663E8 *)arg0)->list28)->AnimIconStop(((Unk_D_000663E8 *)arg0)->unk30);
+            ((Unk_D_000663E8 *)arg0)->unk30 = -1;
+        }
+    }
+    func_0000BD10((ObjBD10 *)arg0, 0.0f);
+    if (!on) {
+        if (((Unk_D_000663E8 *)arg0)->unk1A8 == 3) {
+            func_0000D938((Unk_D_000663E8 *)arg0, 0);
+        } else if (((Unk_D_000663E8 *)arg0)->unk1A8 == 2) {
+            func_0000D938((Unk_D_000663E8 *)arg0, 2);
+        }
+    }
+    ((Unk_D_000663E8 *)arg0)->unk1A8 = -1;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -2545,7 +2555,7 @@ extern "C" void func_0000D28C(void *arg0, paf::PhEvent *ev, s32 arg2, s32 arg3) 
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000D2D0);
 
-extern "C" void func_0000BB50(ObjBB50 *, bool);
+extern "C" void func_0000BB50(ObjBB50 *, u8);
 
 extern "C" void func_0000D5A4(void *arg0, paf::PhEvent *ev, s32 arg2, s32 arg3) {
     if (ev->unk1C == 2) {
