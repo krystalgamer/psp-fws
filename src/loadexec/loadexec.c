@@ -1490,7 +1490,7 @@ void func_00001148(LoadExecCtx *ctx, LoadExecArgs *a)
     ctx->nsegs++;
 }
 
-void func_00001250(u32 *opt)
+void func_00001250(LoadExecParamBody100 *param)
 {
     u32 addr;
     u32 i;
