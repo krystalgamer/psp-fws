@@ -1178,7 +1178,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0AD564", func_000D1400);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
-extern s32 func_000D2550(u8 *, s16, s16);
 extern s16 func_000D2788(u8 *, s32, s16);
 s32 func_000D14A0(u8 *a0, s16 *a1, u8 *a2) {
     u8 buf[0x30];

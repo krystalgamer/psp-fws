@@ -6305,10 +6305,12 @@ struct PafImeEngine {
             u8 unk162E[0x2D];
             u8 unk165B[0x33];
             u8 unk168E[0x34];
-            u8 unk16C2[0x190];
+            u8 unk16C2[0x64];
+            u8 unk1726[0x64]; /* converted keys, their kinds */
+            s16 unk178A[0x64];
         };
         struct {
-            u8 pad162E_u[0x2C];
+            u8 unk162E_rec[11][4];
             u8 unk165A[0x33];
             u8 unk168D[0x33];
             u16 unk16C0[0xC9];
@@ -6356,17 +6358,20 @@ struct PafImeEngine {
     u8 unk18FC;
     u8 pad18FD;
     s16 unk18FE;
-    u8 pad1900[0x04];
+    s16 unk1900;
+    s16 unk1902;
     u8 unk1904[0x06];
     s16 unk190A;
     s16 unk190C;
     s16 unk190E;
     s16 unk1910;
-    u8 pad1912[0x02];
+    s16 unk1912;
     s16 unk1914;
-    u8 pad1916[0x03];
+    u8 pad1916[0x02];
+    u8 unk1918;
     u8 unk1919;
-    u8 pad191A[0x02];
+    u8 unk191A;
+    u8 pad191B;
     u16 unk191C;
     u8 unk191E[0x32];
     u8 unk1950[0x0B];
@@ -6422,13 +6427,11 @@ struct PafImeEngine {
         };
         struct {
             u8 _pad1CFC[0x68];
-            s8 unk1D64[0x5C];
-            struct {
-                u8 unk0;
-                u8 b1;
-                u16 flags;
-                u8 pad4[0x8];
-            } unk1DC0[0x55];
+            u8 unk1D64[0x5C];
+            u8 pad1DC0[0x0C];
+            struct ImeClause clauses[0x54]; /* 0x1DCC */
+            u8 pad21BC[0xD8];
+            u8 unk2294[0x66];
         };
     };
     s16 unk22FA;
@@ -6441,6 +6444,12 @@ struct PafImeEngine {
         struct {
             u8 _pad23C4[0xD6];
             u8 unk249A[0x3E];
+        };
+        struct {
+            u8 _pad23C4_2[0x33];
+            u8 unk23F7[0x33];
+            u8 pad242A[0x3D];
+            u8 unk2467[0x33];
         };
     };
     s16 unk24D8;
@@ -6482,7 +6491,9 @@ struct PafImeEngine {
     u8 unk3F12[0x20];
     u8 unk3F32[0x3E];
     u16 unk3F70;
-    u8 pad3F72[0x04];
+    u8 unk3F72;
+    u8 pad3F73;
+    u16 unk3F74;
     s16 unk3F76;
     union {
         u8 pad3F78[0x04];
@@ -6609,9 +6620,10 @@ struct PafImeEngine {
     u8 unk41F6;
     u8 unk41F7;
     u8 unk41F8;
-    u8 pad41F9;
+    u8 unk41F9;
     s16 unk41FA[0x1E];
-    u8 pad4236[0x3C];
+    u8 unk4236[0x1E];
+    u8 unk4254[0x1E];
     u16 unk4272;
     union {
         u8 pad4274[0x28];
@@ -6622,7 +6634,14 @@ struct PafImeEngine {
             s16 unk427A;
             u8 *unk427C;
             u8 *unk4280;
-            void *unk4284;
+            struct ImeClause *unk4284;
+            s16 unk4288;
+            s16 unk428A;
+            u8 *unk428C;
+            u8 *unk4290;
+            s16 unk4294;
+            u8 unk4296;
+            u8 unk4297;
         };
     };
     u8 *unk429C;
@@ -11317,6 +11336,15 @@ s16 func_000CEF6C(s16 mode, u8 *src, s16 len, s32 unused, u8 *dst);
 s16 func_000CF0BC(s16 arg0, s32 arg1, s16 arg2, s32 arg3);
 #if FW_VERSION >= 150 && FW_VERSION < 200
 /* ATOK/IME prototypes (1.50-1.52) */
+s32 func_000E520C(void);
+s32 func_000E5804(void);
+void func_000D42E8(void);
+s32 func_000D3F1C(void);
+s32 func_000E584C(void);
+s32 func_000D4180(s32 a0);
+s32 func_000E5438(void);
+void func_000E5180(void);
+void func_000E4F38(s16 count, s16 after);
 s32 func_000D0160(struct ImeFile *file, s32 off);
 s16 func_000D30CC(void);
 void func_000D2C64(void);
@@ -11397,7 +11425,7 @@ s32 func_000E4CD0(void);
 void func_000E485C(s16 i);
 void func_000E8FE8(void);
 void func_000E8CF8(s16 mode);
-s32 func_000E4AE4(s16 mode);
+u8 func_000E4AE4(s16 no);
 s16 func_000D5F2C(s32 a0_i);
 extern const u8 D_0019D608[][4];
 extern const u8 D_0019D614[];

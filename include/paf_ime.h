@@ -319,6 +319,23 @@ struct ImeWordDict {
 };
 typedef char chk_ImeWordDict[(sizeof(struct ImeWordDict) == 0x78) ? 1 : -1];
 
+/* header of a word dictionary file */
+struct ImeDictHeader {
+    u32 magic; /* "DATA" */
+    u32 fileSize;
+    u32 unk08;
+    u8 pad0C[0x44];
+    u32 count;
+    u8 pad54[0x58];
+    u32 unkAC;
+    u32 attrOff;
+    u32 attrSize;
+    u32 indexOff;
+    u32 indexSize;
+    u32 wordOff;
+    u32 wordSize;
+};
+
 /* file backed resource, either opened (fd) or in memory (fd == -2) */
 struct ImeFile {
     s32 id;
@@ -390,6 +407,15 @@ struct ImeModeList {
 };
 
 /* one segment (bunsetsu) of the converted text */
+/* one clause of the converted text */
+struct ImeClause {
+    u8 outLen;
+    u8 keyLen;
+    u16 flags;
+    u16 unk4;
+    u8 pad6[0x06];
+};
+
 struct ImeSegment {
     u8 len;
     u8 rest;

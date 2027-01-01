@@ -7450,7 +7450,6 @@ extern u16 D_000DEB90[];
 void func_000C1D08(s32);
 void func_000A9C20(void);
 void func_000AA284(void);
-void func_000B9628(void);
 s32 func_000B8720(void);
 void func_000C9C54(void);
 void func_000C729C(u16);
@@ -9762,7 +9761,6 @@ INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B8E3C);
 INCLUDE_ASM("nonmatchings/pafmini_0AF598", func_000B8FD0);
 
 #if FW_VERSION < 200
-s32 func_000B94C0(s32);
 s32 func_000B925C(void) {
     D_00122258.pad410A[2] = 0x10;
     D_00122258.pad410A[5] = 8;

@@ -75,7 +75,6 @@ void func_000E61C4(s16);
 void func_000E71A4(void);
 void func_000E5C80(void);
 s32 func_000DD4B0(void);
-void func_000E5D5C(void);
 void func_000E71AC(void);
 void func_000E717C(void);
 s16 func_000E7228(s16);
