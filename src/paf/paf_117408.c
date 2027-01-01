@@ -1970,7 +1970,7 @@ extern u8 D_00127454[];
 #define PAF_FONT_DUMMY_BC530 D_00127450
 #define PAF_FONT_DUMMY_BC96C D_00127454
 #endif
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 s32 func_000BC530(FontHandle *font, u16 charCode, s32 shadow) {
     void *slot = NULL;
     s32 found = 0;
@@ -1979,7 +1979,12 @@ s32 func_000BC530(FontHandle *font, u16 charCode, s32 shadow) {
     SceFontCacheKey key;
 
     font->charCode = charCode;
+#if FW_VERSION == 150
     if (font->file->revision < 2) headerSize = 6; else headerSize = 8;
+#else
+    headerSize = 6;
+    if (font->file->revision >= 2) headerSize = 8;
+#endif
     offset = func_000BD364(font);
     if (offset == 0) {
         if (charCode >= 0x20) {
@@ -2319,10 +2324,11 @@ INCLUDE_ASM("nonmatchings/paf_117408", func_000BCE0C);
 #endif
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 s32 func_000BD15C(u8 *src, s32 srcW, s32 srcH, SceFontGlyphImage *img, s32 clipX, s32 clipY, u32 clipW, u32 clipH);
 
 s32 func_000BD15C(u8 *src, s32 srcW, s32 srcH, SceFontGlyphImage *img, s32 clipX, s32 clipY, u32 clipW, u32 clipH) {
+    u8 *line = src;
     u32 hi, c;
     s32 y0 = img->yPos64 >> 6;
     s32 frac = img->xPos64 % 64;
@@ -2332,10 +2338,17 @@ s32 func_000BD15C(u8 *src, s32 srcW, s32 srcH, SceFontGlyphImage *img, s32 clipX
     s32 bottom, top, right;
     s32 row, col;
     d += y0 * img->bytesPerLine + x0;
+#if FW_VERSION == 150
     dst = d;
     if (frac < 0) {
         frac += 64;
     }
+#else
+    if (frac < 0) {
+        frac += 64;
+    }
+    dst = d;
+#endif
     bottom = clipY + clipH;
     top = clipY < 0 ? 0 : clipY;
     if (img->bufHeight < (u32) bottom) {
@@ -2343,13 +2356,13 @@ s32 func_000BD15C(u8 *src, s32 srcW, s32 srcH, SceFontGlyphImage *img, s32 clipX
     }
     right = clipX + clipW > img->bufHeight ? img->bufWidth : clipX + clipW;
     for (row = 0; row < srcH; row++) {
-        u8 *s = src;
+        src = line;
         d = dst;
         if (y0 + row >= top && y0 + row < bottom) {
             for (col = 0; col < srcW; col++) {
                 if (x0 + col >= top && x0 + col < right) {
                     u32 v;
-                    c = *s++;
+                    c = *src++;
                     c |= c << 4;
                     hi = (frac * c) >> 6;
                     v = *d + (c - hi);
@@ -2369,7 +2382,7 @@ s32 func_000BD15C(u8 *src, s32 srcW, s32 srcH, SceFontGlyphImage *img, s32 clipX
                 } else if (x0 + col + 1 >= img->bufWidth) {
                     break;
                 } else {
-                    c = *s++;
+                    c = *src++;
                     d++;
                     c |= c << 4;
                     hi = (frac * c) >> 6;
@@ -2385,14 +2398,14 @@ s32 func_000BD15C(u8 *src, s32 srcW, s32 srcH, SceFontGlyphImage *img, s32 clipX
         } else if (y0 + row >= bottom) {
             break;
         }
-        src += srcW;
+        line += srcW;
         dst += img->bytesPerLine;
     }
     return 0;
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 151 && FW_VERSION < 200)
+#if FW_VERSION == 100
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BD15C);
 #endif
 

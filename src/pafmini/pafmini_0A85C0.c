@@ -1166,7 +1166,7 @@ s32 paf::Surface::GetActivePage(paf::Surface::PageMode mode) const {
     if (mode == 1) {
         return *(s32 *) ((u8 *) this + 0x50);
     }
-    return *(s32 *) ((u8 *) this + 0x4C);
+    return activePage;
 }
 
 s32 Surf_8EC24::Method(float f12, float f13, float f14, float f15) {
@@ -1215,7 +1215,7 @@ s32 S_8ED90::SetClut(Clut_8ED90 **clut) {
 }
 
 void func_000A91E4(void *arg0) {
-    func_0000AC60((s32) ((char *) arg0 + 0x6C), 0);
+    func_0000AC60((s32) &((S_8ED90 *) arg0)->f6C, 0);
 }
 
 int paf::Surface::AttachCLUT(paf::SurfaceRCPtr<paf::SurfaceCLUT> const &clut) {
@@ -1253,8 +1253,8 @@ INCLUDE_ASM("nonmatchings/pafmini_0A85C0", func_0008EF28);
 int paf::Surface::Lock() {
     PafSemaLock lock(&D_0010FC44);
 
-    if (*((u8 *) this + 0x54) == 0) {
-        *((u8 *) this + 0x54) = 1;
+    if (locked == 0) {
+        locked = 1;
         return func_0008F7F0(this, 0);
     }
     return 0;
@@ -2122,7 +2122,7 @@ s32 paf::SurfaceBase::PixelsToBytes(int cxxp1) const {
 }
 
 extern "C" s32 func_000AB700(void *arg0) {
-    u32 i = *(u32 *)((u8 *)arg0 + 8);
+    u32 i = ((paf::SurfaceBase *) arg0)->mode;
     s32 r = -1;
     if (i < 8U) {
         r = D_0010F070[i];

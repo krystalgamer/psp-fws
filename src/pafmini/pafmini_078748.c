@@ -2159,7 +2159,477 @@ s32 Appear_7D294::Method(s32 unused, s32 id) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007D294);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 200
+/* style interface shared by the drawing parts of an XMB item and the item itself */
+struct PhStyled_XM {
+    virtual void vfunc00();
+    virtual void vfunc04();
+    virtual void vfunc08();
+    virtual s32 SetStyle(s32 style, bool val);
+    virtual s32 SetStyle(s32 style, s32 val);
+    virtual s32 SetStyle(s32 style, float val);
+    virtual s32 SetStyle(s32 style, const vec4 &val);
+};
+
+struct PhSText_XM {
+    s32 SetStyle(s32 style, bool val);
+    s32 SetStyle(s32 style, s32 val);
+    s32 SetStyle(s32 style, float val);
+    s32 SetStyle(s32 style, const vec4 &val);
+};
+
+/* primitive with its own copies (0x3C0 bytes) */
+struct PhSPrimExt_XM : public paf::PhSPrim {
+    using paf::PhSPrim::SetStyle;
+    s32 SetStyle(s32 style, s32 val);
+    s32 GetStyle(s32 style, s32 &val);
+    u8 padC0[0x3C0 - 0xC0];
+};
+
+struct PhAppearXmItem_XM : public PhStyled_XM {
+    using PhStyled_XM::SetStyle;
+    virtual s32 SetStyle(s32 part, s32 style, bool val);
+    virtual s32 SetStyle(s32 part, s32 style, s32 val);
+    virtual s32 SetStyle(s32 part, s32 style, float val);
+    virtual s32 SetStyle(s32 part, s32 style, const vec4 &val);
+    virtual void vfunc2C();
+    virtual void vfunc30();
+    virtual void vfunc34();
+    virtual void vfunc38();
+    virtual s32 SetItemStyle(s32 part, s32 style, bool val);
+    virtual s32 SetItemStyle(s32 part, s32 style, s32 val);
+    virtual s32 SetItemStyle(s32 part, s32 style, float val);
+    virtual s32 SetItemStyle(s32 part, s32 style, const vec4 &val);
+
+    s32 SetPartStyle(s32 part, s32 style, bool val);
+    s32 SetPartStyle(s32 part, s32 style, s32 val);
+    s32 SetPartStyle(s32 part, s32 style, float val);
+    s32 SetPartStyle(s32 part, s32 style, const vec4 &val);
+    s32 SetPartStyleRaw(s32 part, s32 style, bool val);
+    s32 SetPartStyleRaw(s32 part, s32 style, s32 val);
+    s32 SetPartStyleRaw(s32 part, s32 style, float val);
+    s32 SetPartStyleRaw(s32 part, s32 style, const vec4 &val);
+    s32 IsTextDone();
+    s32 SetItemParam(s32 param, const vec4 &val);
+
+    u8 pad04[0x20 - 0x04];
+    paf::PhSPrim p20;
+    PhStyled_XM *pE0;
+    u8 padE4[0xC];
+    paf::PhSPrim pF0;
+    PhStyled_XM *p1B0;
+    u8 pad1B4[0xC];
+    paf::PhSPrim p1C0;
+    PhSText_XM *text280;
+    PhSText_XM *text284;
+    PhSText_XM *text288;
+    u8 pad28C[0x2C0 - 0x28C];
+    PhSPrimExt_XM p2C0;
+    paf::PhSPrim p680;
+    PhStyled_XM *p740;
+    u8 pad744[0xC];
+    paf::PhSPrim p750;
+    paf::PhSPrim p810;
+    PhSPrimExt_XM p8D0;
+    paf::PhSPrim pC90;
+    PhStyled_XM *pD50;
+    PhStyled_XM *pD54;
+    PhStyled_XM *pD58;
+    PhStyled_XM *pD5C;
+    PhStyled_XM *pD60;
+    PhStyled_XM *pD64;
+    PhStyled_XM *pD68;
+    PhStyled_XM *pD6C;
+    u8 padD70[0xDC0 - 0xD70];
+    vec4 colorDC0;
+    u8 padDD0[0xE20 - 0xDD0];
+    vec4 colorE20;
+    u8 padE30[0xE40 - 0xE30];
+    vec4 colorE40;
+    u8 padE50[0xE60 - 0xE50];
+    vec4 colorE60;
+    u8 padE70[0xF80 - 0xE70];
+    vec4 colorF80;
+    u8 padF90[0xFA0 - 0xF90];
+    vec4 colorFA0;
+    u8 padFB0[0x1000 - 0xFB0];
+    vec4 color1000;
+    u8 pad1010[0x1020 - 0x1010];
+    vec4 color1020;
+    u8 pad1030[0x1040 - 0x1030];
+    vec4 color1040;
+    u8 pad1050[0x11A0 - 0x1050];
+    vec4 color11A0;
+    u8 pad11B0[0x1540 - 0x11B0];
+    bool animating;
+    s32 state1544;
+    s32 mode;
+    u8 pad154C[0x1564 - 0x154C];
+    float scale1564;
+    float scale1568;
+    u8 pad156C[0x1570 - 0x156C];
+    vec4 param1570;
+    vec4 param1580;
+    vec4 param1590;
+    vec4 param15A0;
+    vec4 param15B0;
+    u8 pad15C0[0x15D0 - 0x15C0];
+    vec4 param15D0;
+    vec4 param15E0;
+    vec4 param15F0;
+    vec4 param1600;
+};
+typedef char chk_PhAppearXmItem_XM[(sizeof(PhAppearXmItem_XM) == 0x1610) ? 1 : -1];
+extern "C" const float D_000DA2F0; /* 0.8f */
+
+s32 PhAppearXmItem_XM::SetPartStyle(s32 part, s32 style, bool val) {
+    switch (part) {
+    case 0: p20.SetStyle(style, val); break;
+    case 1: if (pE0 != NULL) pE0->SetStyle(style, val); break;
+    case 2: pF0.SetStyle(style, val); break;
+    case 3: if (p1B0 != NULL) p1B0->SetStyle(style, val); break;
+    case 4: if (text280 != NULL) text280->SetStyle(style, val); break;
+    case 5: if (text284 != NULL) text284->SetStyle(style, val); break;
+    case 6: if (text288 != NULL) text288->SetStyle(style, val); break;
+    case 7: p8D0.SetStyle(style, val); break;
+    case 8: p1C0.SetStyle(style, val); break;
+    case 9: p750.SetStyle(style, val); break;
+    case 10: pC90.SetStyle(style, val); break;
+    case 11: p810.SetStyle(style, val); break;
+    case 12: if (pD50 != NULL) pD50->SetStyle(style, val); break;
+    case 13: if (pD54 != NULL) pD54->SetStyle(style, val); break;
+    case 14: p2C0.SetStyle(style, val); break;
+    case 15: p680.SetStyle(style, val); break;
+    case 16: if (p740 != NULL) p740->SetStyle(style, val); break;
+    case 17: if (pD58 != NULL) pD58->SetStyle(style, val); break;
+    case 18: if (pD5C != NULL) pD5C->SetStyle(style, val); break;
+    case 19: if (pD60 != NULL) pD60->SetStyle(style, val); break;
+    case 20: if (pD64 != NULL) pD64->SetStyle(style, val); break;
+    case 21: if (pD68 != NULL) pD68->SetStyle(style, val); break;
+    case 22: if (pD6C != NULL) pD6C->SetStyle(style, val); break;
+    default: return SetStyle(part, style, val);
+    }
+    return 0;
+}
+
+s32 PhAppearXmItem_XM::SetPartStyle(s32 part, s32 style, s32 val) {
+    switch (part) {
+    case 0: p20.SetStyle(style, val); break;
+    case 1: if (pE0 != NULL) pE0->SetStyle(style, val); break;
+    case 2: pF0.SetStyle(style, val); break;
+    case 3: if (p1B0 != NULL) p1B0->SetStyle(style, val); break;
+    case 4: if (text280 != NULL) text280->SetStyle(style, val); break;
+    case 5: if (text284 != NULL) text284->SetStyle(style, val); break;
+    case 6: if (text288 != NULL) text288->SetStyle(style, val); break;
+    case 7: p8D0.SetStyle(style, val); break;
+    case 8: p1C0.SetStyle(style, val); break;
+    case 9: p750.SetStyle(style, val); break;
+    case 10: pC90.SetStyle(style, val); break;
+    case 11: p810.SetStyle(style, val); break;
+    case 12: if (pD50 != NULL) pD50->SetStyle(style, val); break;
+    case 13: if (pD54 != NULL) pD54->SetStyle(style, val); break;
+    case 14: p2C0.SetStyle(style, val); break;
+    case 15: p680.SetStyle(style, val); break;
+    case 16: if (p740 != NULL) p740->SetStyle(style, val); break;
+    case 17: if (pD58 != NULL) pD58->SetStyle(style, val); break;
+    case 18: if (pD5C != NULL) pD5C->SetStyle(style, val); break;
+    case 19: if (pD60 != NULL) pD60->SetStyle(style, val); break;
+    case 20: if (pD64 != NULL) pD64->SetStyle(style, val); break;
+    case 21: if (pD68 != NULL) pD68->SetStyle(style, val); break;
+    case 22: if (pD6C != NULL) pD6C->SetStyle(style, val); break;
+    default: return SetStyle(part, style, val);
+    }
+    if (part == 0 && style == 0x19) {
+        p2C0.SetStyle(style, val);
+        p8D0.SetStyle(style, val);
+    } else if (part == 3 && style == 0x19) {
+        if (p1B0 != NULL) p1B0->SetStyle(style, val);
+        if (p740 != NULL) p740->SetStyle(style, val);
+    } else if (part == 0 && style == 0x18) {
+        p2C0.SetStyle(style, val);
+        p8D0.SetStyle(style, val);
+    } else if (part == 0 && style == 0x17) {
+        p2C0.SetStyle(style, val);
+        p8D0.SetStyle(style, val);
+    }
+    return 0;
+}
+
+s32 PhAppearXmItem_XM::SetPartStyle(s32 part, s32 style, float val) {
+    switch (part) {
+    case 0: p20.SetStyle(style, val); break;
+    case 1: if (pE0 != NULL) pE0->SetStyle(style, val); break;
+    case 2: pF0.SetStyle(style, val); break;
+    case 3: if (p1B0 != NULL) p1B0->SetStyle(style, val); break;
+    case 4: if (text280 != NULL) text280->SetStyle(style, val); break;
+    case 5: if (text284 != NULL) text284->SetStyle(style, val); break;
+    case 6: if (text288 != NULL) text288->SetStyle(style, val); break;
+    case 7: p8D0.SetStyle(style, val); break;
+    case 8: p1C0.SetStyle(style, val); break;
+    case 9: p750.SetStyle(style, val); break;
+    case 10: pC90.SetStyle(style, val); break;
+    case 11: p810.SetStyle(style, val); break;
+    case 12: if (pD50 != NULL) pD50->SetStyle(style, val); break;
+    case 13: if (pD54 != NULL) pD54->SetStyle(style, val); break;
+    case 14: p2C0.SetStyle(style, val); break;
+    case 15: p680.SetStyle(style, val); break;
+    case 16: if (p740 != NULL) p740->SetStyle(style, val); break;
+    case 17: if (pD58 != NULL) pD58->SetStyle(style, val); break;
+    case 18: if (pD5C != NULL) pD5C->SetStyle(style, val); break;
+    case 19: if (pD60 != NULL) pD60->SetStyle(style, val); break;
+    case 20: if (pD64 != NULL) pD64->SetStyle(style, val); break;
+    case 21: if (pD68 != NULL) pD68->SetStyle(style, val); break;
+    case 22: if (pD6C != NULL) pD6C->SetStyle(style, val); break;
+    default: return SetStyle(part, style, val);
+    }
+    return 0;
+}
+
+s32 PhAppearXmItem_XM::SetPartStyle(s32 part, s32 style, const vec4 &val) {
+    if (style == 0x12) {
+        switch (part) {
+        case 0: {
+            s32 blend;
+
+            colorDC0 = val * scale1564;
+            colorFA0 = val * scale1568;
+            p2C0.GetStyle(0x19, blend);
+            if (blend == 3) {
+                vec4 sum = val + param15E0;
+                SetItemStyle(14, 0x12, sum);
+            }
+            p8D0.GetStyle(0x19, blend);
+            if (blend == 3) {
+                vec4 sum = val + param15F0;
+                SetItemStyle(7, 0x12, sum);
+            }
+            if (state1544 == 0 && !animating) {
+                p20.SetStyle(0x12, colorFA0);
+                return 0;
+            }
+            break;
+        }
+        case 1:
+            colorE40 = val * scale1564;
+            color1020 = val * scale1568;
+            if (state1544 == 0 && !animating) {
+                if (pE0 != NULL) {
+                    pE0->SetStyle(0x12, color1020);
+                    return 0;
+                }
+            }
+            break;
+        case 7:
+            colorE20 = val * scale1564;
+            color1000 = val * scale1568;
+            if (state1544 == 0 && !animating) {
+                p8D0.SetStyle(0x12, color1000);
+                return 0;
+            }
+            break;
+        case 14:
+            colorE60 = val * scale1564;
+            color1040 = val * scale1568;
+            if (state1544 == 0 && !animating) {
+                p2C0.SetStyle(0x12, color1040);
+                return 0;
+            }
+            break;
+        }
+    } else if (style == 0x13 && part == 12) {
+        if (pD50 != NULL) {
+            colorF80 = val;
+            color11A0 = val;
+            colorF80.w = D_000DA2F0;
+            color11A0.w = 0.0f;
+            if (state1544 == 0) {
+                vec4 color(val.x, val.y, val.z, 0.0f);
+                pD50->SetStyle(style, color);
+            } else {
+                vec4 color(val.x, val.y, val.z, D_000DA2F0);
+                pD50->SetStyle(style, color);
+            }
+            return 0;
+        }
+    } else if (style == 0x10 && part == 8) {
+        vec4 pos = p20.pos + val;
+        return p1C0.SetStyle(style, pos);
+    } else if (style == 0x10 && part == 9) {
+        vec4 pos = p20.pos + val;
+        return p750.SetStyle(style, pos);
+    }
+
+    switch (part) {
+    case 0: p20.SetStyle(style, val); break;
+    case 1: if (pE0 != NULL) pE0->SetStyle(style, val); break;
+    case 2: pF0.SetStyle(style, val); break;
+    case 3: if (p1B0 != NULL) p1B0->SetStyle(style, val); break;
+    case 4: if (text280 != NULL) text280->SetStyle(style, val); break;
+    case 5: if (text284 != NULL) text284->SetStyle(style, val); break;
+    case 6: if (text288 != NULL) text288->SetStyle(style, val); break;
+    case 7: p8D0.SetStyle(style, val); break;
+    case 8: p1C0.SetStyle(style, val); break;
+    case 9: p750.SetStyle(style, val); break;
+    case 10: pC90.SetStyle(style, val); break;
+    case 11: p810.SetStyle(style, val); break;
+    case 12: if (pD50 != NULL) pD50->SetStyle(style, val); break;
+    case 13: if (pD54 != NULL) pD54->SetStyle(style, val); break;
+    case 14: p2C0.SetStyle(style, val); break;
+    case 15: p680.SetStyle(style, val); break;
+    case 16: if (p740 != NULL) p740->SetStyle(style, val); break;
+    case 17: if (pD58 != NULL) pD58->SetStyle(style, val); break;
+    case 18: if (pD5C != NULL) pD5C->SetStyle(style, val); break;
+    case 19: if (pD60 != NULL) pD60->SetStyle(style, val); break;
+    case 20: if (pD64 != NULL) pD64->SetStyle(style, val); break;
+    case 21: if (pD68 != NULL) pD68->SetStyle(style, val); break;
+    case 22: if (pD6C != NULL) pD6C->SetStyle(style, val); break;
+    default: return SetStyle(part, style, val);
+    }
+    return 0;
+}
+
+s32 PhAppearXmItem_XM::IsTextDone() {
+    if (mode != 2) return 1;
+    if (text280 != NULL && func_0004BE34((s32) text280) != 0) return 1;
+    return 0;
+}
+
+s32 PhAppearXmItem_XM::SetPartStyleRaw(s32 part, s32 style, bool val) {
+    switch (part) {
+    case 0: p20.SetStyle(style, val); break;
+    case 1: if (pE0 != NULL) pE0->SetStyle(style, val); break;
+    case 2: pF0.SetStyle(style, val); break;
+    case 3: if (p1B0 != NULL) p1B0->SetStyle(style, val); break;
+    case 4: if (text280 != NULL) text280->SetStyle(style, val); break;
+    case 5: if (text284 != NULL) text284->SetStyle(style, val); break;
+    case 6: if (text288 != NULL) text288->SetStyle(style, val); break;
+    case 7: p8D0.SetStyle(style, val); break;
+    case 8: p1C0.SetStyle(style, val); break;
+    case 9: p750.SetStyle(style, val); break;
+    case 10: pC90.SetStyle(style, val); break;
+    case 11: p810.SetStyle(style, val); break;
+    case 12: if (pD50 != NULL) pD50->SetStyle(style, val); break;
+    case 13: if (pD54 != NULL) pD54->SetStyle(style, val); break;
+    case 14: p2C0.SetStyle(style, val); break;
+    case 15: p680.SetStyle(style, val); break;
+    case 16: if (p740 != NULL) p740->SetStyle(style, val); break;
+    case 17: if (pD58 != NULL) pD58->SetStyle(style, val); break;
+    case 18: if (pD5C != NULL) pD5C->SetStyle(style, val); break;
+    case 19: if (pD60 != NULL) pD60->SetStyle(style, val); break;
+    case 20: if (pD64 != NULL) pD64->SetStyle(style, val); break;
+    case 21: if (pD68 != NULL) pD68->SetStyle(style, val); break;
+    case 22: if (pD6C != NULL) pD6C->SetStyle(style, val); break;
+    default: return SetStyle(part, style, val);
+    }
+    return 0;
+}
+
+s32 PhAppearXmItem_XM::SetPartStyleRaw(s32 part, s32 style, s32 val) {
+    switch (part) {
+    case 0: p20.SetStyle(style, val); break;
+    case 1: if (pE0 != NULL) pE0->SetStyle(style, val); break;
+    case 2: pF0.SetStyle(style, val); break;
+    case 3: if (p1B0 != NULL) p1B0->SetStyle(style, val); break;
+    case 4: if (text280 != NULL) text280->SetStyle(style, val); break;
+    case 5: if (text284 != NULL) text284->SetStyle(style, val); break;
+    case 6: if (text288 != NULL) text288->SetStyle(style, val); break;
+    case 7: p8D0.SetStyle(style, val); break;
+    case 8: p1C0.SetStyle(style, val); break;
+    case 9: p750.SetStyle(style, val); break;
+    case 10: pC90.SetStyle(style, val); break;
+    case 11: p810.SetStyle(style, val); break;
+    case 12: if (pD50 != NULL) pD50->SetStyle(style, val); break;
+    case 13: if (pD54 != NULL) pD54->SetStyle(style, val); break;
+    case 14: p2C0.SetStyle(style, val); break;
+    case 15: p680.SetStyle(style, val); break;
+    case 16: if (p740 != NULL) p740->SetStyle(style, val); break;
+    case 17: if (pD58 != NULL) pD58->SetStyle(style, val); break;
+    case 18: if (pD5C != NULL) pD5C->SetStyle(style, val); break;
+    case 19: if (pD60 != NULL) pD60->SetStyle(style, val); break;
+    case 20: if (pD64 != NULL) pD64->SetStyle(style, val); break;
+    case 21: if (pD68 != NULL) pD68->SetStyle(style, val); break;
+    case 22: if (pD6C != NULL) pD6C->SetStyle(style, val); break;
+    default: return SetStyle(part, style, val);
+    }
+    return 0;
+}
+
+s32 PhAppearXmItem_XM::SetPartStyleRaw(s32 part, s32 style, float val) {
+    switch (part) {
+    case 0: p20.SetStyle(style, val); break;
+    case 1: if (pE0 != NULL) pE0->SetStyle(style, val); break;
+    case 2: pF0.SetStyle(style, val); break;
+    case 3: if (p1B0 != NULL) p1B0->SetStyle(style, val); break;
+    case 4: if (text280 != NULL) text280->SetStyle(style, val); break;
+    case 5: if (text284 != NULL) text284->SetStyle(style, val); break;
+    case 6: if (text288 != NULL) text288->SetStyle(style, val); break;
+    case 7: p8D0.SetStyle(style, val); break;
+    case 8: p1C0.SetStyle(style, val); break;
+    case 9: p750.SetStyle(style, val); break;
+    case 10: pC90.SetStyle(style, val); break;
+    case 11: p810.SetStyle(style, val); break;
+    case 12: if (pD50 != NULL) pD50->SetStyle(style, val); break;
+    case 13: if (pD54 != NULL) pD54->SetStyle(style, val); break;
+    case 14: p2C0.SetStyle(style, val); break;
+    case 15: p680.SetStyle(style, val); break;
+    case 16: if (p740 != NULL) p740->SetStyle(style, val); break;
+    case 17: if (pD58 != NULL) pD58->SetStyle(style, val); break;
+    case 18: if (pD5C != NULL) pD5C->SetStyle(style, val); break;
+    case 19: if (pD60 != NULL) pD60->SetStyle(style, val); break;
+    case 20: if (pD64 != NULL) pD64->SetStyle(style, val); break;
+    case 21: if (pD68 != NULL) pD68->SetStyle(style, val); break;
+    case 22: if (pD6C != NULL) pD6C->SetStyle(style, val); break;
+    default: return SetStyle(part, style, val);
+    }
+    return 0;
+}
+
+s32 PhAppearXmItem_XM::SetPartStyleRaw(s32 part, s32 style, const vec4 &val) {
+    switch (part) {
+    case 0: p20.SetStyle(style, val); break;
+    case 1: if (pE0 != NULL) pE0->SetStyle(style, val); break;
+    case 2: pF0.SetStyle(style, val); break;
+    case 3: if (p1B0 != NULL) p1B0->SetStyle(style, val); break;
+    case 4: if (text280 != NULL) text280->SetStyle(style, val); break;
+    case 5: if (text284 != NULL) text284->SetStyle(style, val); break;
+    case 6: if (text288 != NULL) text288->SetStyle(style, val); break;
+    case 7: p8D0.SetStyle(style, val); break;
+    case 8: p1C0.SetStyle(style, val); break;
+    case 9: p750.SetStyle(style, val); break;
+    case 10: pC90.SetStyle(style, val); break;
+    case 11: p810.SetStyle(style, val); break;
+    case 12: if (pD50 != NULL) pD50->SetStyle(style, val); break;
+    case 13: if (pD54 != NULL) pD54->SetStyle(style, val); break;
+    case 14: p2C0.SetStyle(style, val); break;
+    case 15: p680.SetStyle(style, val); break;
+    case 16: if (p740 != NULL) p740->SetStyle(style, val); break;
+    case 17: if (pD58 != NULL) pD58->SetStyle(style, val); break;
+    case 18: if (pD5C != NULL) pD5C->SetStyle(style, val); break;
+    case 19: if (pD60 != NULL) pD60->SetStyle(style, val); break;
+    case 20: if (pD64 != NULL) pD64->SetStyle(style, val); break;
+    case 21: if (pD68 != NULL) pD68->SetStyle(style, val); break;
+    case 22: if (pD6C != NULL) pD6C->SetStyle(style, val); break;
+    default: return SetStyle(part, style, val);
+    }
+    return 0;
+}
+
+s32 PhAppearXmItem_XM::SetItemParam(s32 param, const vec4 &val) {
+    switch (param) {
+    case 50: param1570 = val; break;
+    case 51: param1580 = val; break;
+    case 52: param1590 = val; break;
+    case 53: param15A0 = val; break;
+    case 54: param15B0 = val; break;
+    case 55: break;
+    case 56: param1600 = val; break;
+    case 58: param15D0 = val; break;
+    case 57:
+    default: return SetStyle(param, val);
+    }
+    return 0;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00097060);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_000971B8);
@@ -2168,16 +2638,7 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_00097404);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0009755C);
 
-#if FW_VERSION >= 150 && FW_VERSION < 200
-extern "C" s32 func_00097B10(s32 *a0) {
-    if (a0[0x1548 / 4] != 2) return 1;
-    s32 p = a0[0x280 / 4];
-    if (p != 0 && ((s32 (*)(s32)) func_0004BE34)(p) != 0) return 1;
-    return 0;
-}
-#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00097B10);
-#endif
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00097B64);
 
