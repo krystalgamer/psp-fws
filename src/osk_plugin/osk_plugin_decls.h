@@ -185,6 +185,9 @@ struct OskIme {
     void (*unk14)(OskIme *self);            /* +0x14 */
     void (*Flush)(OskIme *self);            /* +0x18 */
     u8 unk1C[0x20 - 0x1C];
+#if FW_VERSION >= 102
+    u8 unk20_102[4];
+#endif
     void (*fn20)(OskIme *self);             /* +0x20 */
     void (*fn24)(OskIme *self);             /* +0x24 */
     u8 unk28[0x30 - 0x28];
@@ -198,9 +201,6 @@ struct OskIme {
     void (*fn4C)(OskIme *self);             /* +0x4C */
     void (*fn50)(OskIme *self);             /* +0x50 */
     void (*fn54)(OskIme *self);             /* +0x54 */
-#if FW_VERSION >= 102
-    void (*fn58_102)(OskIme *self);         /* +0x58 in >= 1.02 */
-#endif
     void (*Begin)(OskIme *self);            /* +0x58 */
     void (*GetRange)(OskIme *self, void *buf, s32 size, s32 *start, s32 *len); /* +0x5C */
     u8 unk60[0x68 - 0x60];

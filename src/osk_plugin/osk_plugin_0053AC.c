@@ -830,6 +830,9 @@ static inline void OskClearRanges(OskEdit *o) {
 static inline void OskClearCandidates(OskSub *s) {
     s->mode = -1;
     s->unk004 = -1;
+#if FW_VERSION >= 102
+    s->unk004_150 = 0;
+#endif
     s->text->EraseText(0, s->text->GetTextLength());
     func_000089A4(s);
 }
@@ -1142,81 +1145,9 @@ s32 func_0000664C(OskEdit *o, s32 key) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000E868);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000E8E8);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000E968);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000E9E8);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000E8A8);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000E928);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000E9A8);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000EA28);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000EAA8);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0001223C);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000D874);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000D8F4);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000D974);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000D9F4);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000DA74);
-
-INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0001223C);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_000086C8(OskEdit *o, s32 z, float x, float y) {
     return 1;
-}
-
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000086D0);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000090B0);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000091B0);
-
-extern "C" s32 func_000091B8(OskEdit *unused, VWStr *s) {
-    s32 len = s->len;
-    s32 count = 0;
-    if (len > 0) {
-        const u16 *p = s->buf;
-        s32 i = len;
-        do {
-            if (*p == 0xA) {
-                count++;
-            }
-            p++;
-            i--;
-        } while (i != 0);
-    }
-    return count;
-}
-
-extern "C" s32 func_000091F4(OskEdit *o, s32 pos) {
-    VWStr s;
-    scePaf_D1EE972C(o->text418, &s, pos, 1);
-    if (func_000091B8(o, &s) != 0) {
-        return 1;
-    }
-    return 0;
 }
 #endif
 
@@ -1224,37 +1155,55 @@ extern "C" s32 func_000091F4(OskEdit *o, s32 pos) {
 s32 func_00007B78(OskEdit *o, s32 z, float x, float y) {
     return 1;
 }
-
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00007B80);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008560);
-
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_00008660);
-
-extern "C" s32 func_00008668(void *arg0, OskCountWStr *s) {
-    s32 cnt = 0;
-    s32 i;
-    for (i = 0; i < s->len; i++) {
-        if (s->buf[i] == '\n') {
-            cnt++;
-        }
-    }
-    return cnt;
-}
-
-extern "C" s32 func_000086A4(OskEdit *o, s32 pos) {
-    VWStr s;
-    scePaf_D1EE972C(o->text418, &s, pos, 1);
-    if (func_00008668(o, (OskCountWStr *) &s) != 0) {
-        return 1;
-    }
-    return 0;
-}
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" void func_0000969C(OskSub *o, s32 n, const char *p);
+#elif FW_VERSION >= 150
+extern "C" void func_0000A1EC(OskSub *o, s32 n, const char *p);
+#endif
+
+static inline void OskUpdateCandidates(OskSub *s) {
+#if FW_VERSION < 102
+    s->UpdateCandidates();
+#else
+    if (s->unk004_150 != 0 || s->mode < 0) {
+        if (s->ime != 0) {
+            s->ime->GetCandidates(s->ime, 0x400, s->cands, &s->mode);
+            s->unk004_150 = 0;
+            if (s->mode == 0) {
+                s->enabled = 0;
+                return;
+            }
+#if FW_VERSION < 150
+            func_0000969C(s, s->mode, s->cands);
+#else
+            func_0000A1EC(s, s->mode, s->cands);
+#endif
+        }
+    }
+#endif
+}
+
+static inline void OskSetMode(OskEdit *o, s32 mode) {
+#if FW_VERSION == 150
+    func_00006B90_v150(o, mode);
+#elif FW_VERSION == 152
+    func_00006B78(o, mode);
+#else
+    func_00005684(o, mode);
+#endif
+}
+
 /* a pad button in the input field, by the same state */
+#if FW_VERSION < 102
 s32 func_00006EF0(OskEdit *o, u32 key) {
+#elif FW_VERSION < 150
+extern "C" s32 func_00007B80(OskEdit *o, u32 key) {
+#else
+extern "C" s32 func_000086D0(OskEdit *o, u32 key) {
+#endif
     s32 ret = 1;
 
     if (func_000065EC(o) < 0) {
@@ -1282,7 +1231,7 @@ s32 func_00006EF0(OskEdit *o, u32 key) {
             ret = 0;
             break;
         case 6:
-            func_00005684(o, func_00008210(o, o->unk438));
+            OskSetMode(o, func_00008210(o, o->unk438));
             break;
         case 7:
             ret = 0;
@@ -1327,7 +1276,7 @@ s32 func_00006EF0(OskEdit *o, u32 key) {
             OskCursorToEnd(o);
             OskClearRanges(o);
             func_00008408(o, o->unk454);
-            func_00005684(o, func_00008210(o, o->unk438));
+            OskSetMode(o, func_00008210(o, o->unk438));
             o->unk458 = 0;
             OskFinish(o);
             break;
@@ -1345,7 +1294,7 @@ s32 func_00006EF0(OskEdit *o, u32 key) {
             OskFinish(o);
             break;
         case 0x1C:
-            if (o->unk47C == 0 || D_0000E408[o->unk438].unk10 == 0) {
+            if (o->unk47C == 0 || OSK_MODES[o->unk438].unk10 == 0) {
                 o->unk458 = 0;
                 OskFinish(o);
                 OskInsertSpace(o);
@@ -1393,19 +1342,22 @@ s32 func_00006EF0(OskEdit *o, u32 key) {
         case 3:
             o->ime->fn40(o->ime);
             func_0000C404(o);
-            o->sub->UpdateCandidates();
+            OskUpdateCandidates(o->sub);
             OskSelectCandidate(o->sub, o->unk004);
             break;
         case 0x1C:
             o->ime->fn44(o->ime);
             func_0000C404(o);
-            o->sub->UpdateCandidates();
+            OskUpdateCandidates(o->sub);
             OskSelectCandidate(o->sub, o->unk004);
             break;
         case 5:
             ret = 0;
             break;
         case 6:
+#if FW_VERSION >= 102
+            OskClearCandidates(o->sub);
+#endif
             o->ime->fn24(o->ime);
             func_00009284(o);
             func_0000C404(o);
@@ -1415,11 +1367,14 @@ s32 func_00006EF0(OskEdit *o, u32 key) {
             OskClearRanges(o);
             func_0000B1C0(o, o->unk480);
             func_00008408(o, o->unk454);
-            func_00005684(o, func_00008210(o, o->unk438));
+            OskSetMode(o, func_00008210(o, o->unk438));
             o->unk458 = 0;
             OskFinish(o);
             break;
         case 7:
+#if FW_VERSION >= 102
+            OskClearCandidates(o->sub);
+#endif
             o->ime->fn24(o->ime);
             func_00009284(o);
             func_0000C404(o);
@@ -1450,22 +1405,38 @@ s32 func_00006EF0(OskEdit *o, u32 key) {
             break;
         }
         case 0x1B:
-        case 0x1D:
+        case 0x1D: {
+#if FW_VERSION >= 102
+            s32 n;
+            OskClearCandidates(o->sub);
+#endif
             o->ime->fn3C(o->ime);
             func_0000C404(o);
+#if FW_VERSION < 102
             OskSelectCandidate(o->sub, o->unk004);
+#else
+            n = o->unk004;
+            OskSelectCandidate(o->sub, n);
+#endif
             o->ime->Reset(o->ime);
+#if FW_VERSION < 102
             OskClearCandidates(o->sub);
             o->unk460 = o->unk464 = o->unk46C + o->unk470;
+#else
+            n = o->unk46C + o->unk470;
+            o->unk464 = n;
+            o->unk460 = n;
+#endif
             o->unk468 = 0;
             func_00008408(o, o->unk454);
             o->unk458 = 1;
             o->onReset(o->cbArg, 0);
             break;
+        }
         case 4:
             o->ime->fn44(o->ime);
             func_0000C404(o);
-            o->sub->UpdateCandidates();
+            OskUpdateCandidates(o->sub);
             OskSelectCandidate(o->sub, o->unk004);
             break;
         case 2:
@@ -1480,9 +1451,12 @@ s32 func_00006EF0(OskEdit *o, u32 key) {
         switch (key) {
         case 0x1A:
             o->ime->fn48(o->ime);
+#if FW_VERSION < 102
             func_0000C404(o);
+#endif
             o->unk458 = 0;
             break;
+#if FW_VERSION < 102
         case 1:
         case 3:
             o->ime->fn50(o->ime);
@@ -1493,6 +1467,13 @@ s32 func_00006EF0(OskEdit *o, u32 key) {
             o->ime->fn54(o->ime);
             func_0000C404(o);
             break;
+#else
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+            break;
+#endif
         case 0x1E:
         case 0x1F:
             ret = 0;
@@ -1508,7 +1489,9 @@ s32 func_00006EF0(OskEdit *o, u32 key) {
             break;
         case 0x1C:
             o->ime->fn4C(o->ime);
+#if FW_VERSION < 102
             func_0000C404(o);
+#endif
             if (func_0000C560(o)) {
                 func_00009C14();
                 o->unk484 = 0;
@@ -1521,7 +1504,71 @@ s32 func_00006EF0(OskEdit *o, u32 key) {
     o->unk454 = o->unk458;
     return ret;
 }
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000EAA8);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0001223C);
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000DA74);
+
+INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0001223C);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_000091B8(OskEdit *unused, VWStr *s) {
+    s32 len = s->len;
+    s32 count = 0;
+    if (len > 0) {
+        const u16 *p = s->buf;
+        s32 i = len;
+        do {
+            if (*p == 0xA) {
+                count++;
+            }
+            p++;
+            i--;
+        } while (i != 0);
+    }
+    return count;
+}
+
+extern "C" s32 func_000091F4(OskEdit *o, s32 pos) {
+    VWStr s;
+    scePaf_D1EE972C(o->text418, &s, pos, 1);
+    if (func_000091B8(o, &s) != 0) {
+        return 1;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" s32 func_00008668(void *arg0, OskCountWStr *s) {
+    s32 cnt = 0;
+    s32 i;
+    for (i = 0; i < s->len; i++) {
+        if (s->buf[i] == '\n') {
+            cnt++;
+        }
+    }
+    return cnt;
+}
+
+extern "C" s32 func_000086A4(OskEdit *o, s32 pos) {
+    VWStr s;
+    scePaf_D1EE972C(o->text418, &s, pos, 1);
+    if (func_00008668(o, (OskCountWStr *) &s) != 0) {
+        return 1;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000CAA8);
 
 INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000CAAC);
