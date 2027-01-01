@@ -156,13 +156,20 @@ void func_00010260(void *arg0) {
 #endif
 
 /* header words of the vtable at D_00022560 */
+
 #if FW_VERSION == 102
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000216D0);
-#elif FW_VERSION == 103
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00021D78);
-#elif FW_VERSION == 150
+#endif
+
+#if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00022560_hdr);
-#elif FW_VERSION == 152
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00022690);
 #endif
 
@@ -904,11 +911,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000FC00);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000FC10_v150);
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 201) && !(FW_VERSION == 150 || FW_VERSION == 152)
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000FE54);
-#endif
-
-#if FW_VERSION == 150 || FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 /* count the page's jobs in the busy icon */
 void Class_000226A0::SetBusy(bool on) {
     if (on) {
@@ -1008,9 +1011,36 @@ struct Param10C74 {
 };
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000EB50);
+#endif
 
+#if FW_VERSION == 103
+extern "C" const u16 D_00021DCC[];
+
+extern "C" void func_0000EB50(s32, Ctx_E4B8 *ctx, s32 size) {
+    Class_000227B8Ex *mgr = ctx->f20;
+    s32 idx = ctx->f38->getIdx();
+    Elem_E364 *e = (Elem_E364 *)func_00012CB4(mgr, idx);
+    if (e == 0) return;
+    Data_E364 *d = e->f1C;
+    if (d == 0) return;
+    if (d->f10 != 1) return;
+    if (ctx->b50 != 0 && d->bA30 != 0 && ctx->b50 < d->bA30) return;
+    s32 v = ctx->f1C->v24();
+    WStr_E4B8 str(D_00021DCC);
+    const paf::DateTime *info = (const paf::DateTime *) func_00009FB4(ctx->f28, e->f10);
+    if (info != 0) {
+        s32 lbl = scePaf_BB3CBD19(v, D_000210C4, -1);
+        func_00010268(info, lbl, (VWStr *)&str);
+    }
+    if (size != 0) {
+        u16 buf[0x100];
+        vsh::FormatFileSizeString((wchar_t *)buf, 0x100, size);
+        str += (D_000210E4 + WStr_E4B8(buf));
+    }
+    ctx->f38->setText(str, (e->f10 << 16) | 5);
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1021,9 +1051,7 @@ extern "C" void func_0000E6A0(paf::View *view, paf::PhWidget *widget, s32 idx) {
     widget->SetTexture(view->GetTexture((const char *) &D_000210FC), (idx << 16) | 7);
     widget->SetTexture(view->GetTexture((const char *) &D_00021110), (idx << 16) | 0xE);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 // savedata_auto_dialog 103 savedata_auto_dialog_00C6BC func_0000DA54
 extern "C" void func_0000E8B8(paf::View *view, paf::PhWidget *widget, s32 idx) {
     widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
@@ -1031,11 +1059,18 @@ extern "C" void func_0000E8B8(paf::View *view, paf::PhWidget *widget, s32 idx) {
     widget->SetTexture(view->GetTexture((const char *) &D_00021138), (idx << 16) | 7);
     widget->SetTexture(view->GetTexture((const char *) &D_0002114C), (idx << 16) | 0xE);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000EAD0);
+extern "C" void func_0000EAD0(paf::View *view, paf::PhWidget *widget, s32 idx, void *p) {
+    paf::SurfaceRCPtr<paf::Surface> &tex = *(paf::SurfaceRCPtr<paf::Surface> *)p;
+    if (tex.ptr == 0) {
+        tex = view->GetTexture(D_00021170).ptr;
+    }
+    widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
+    widget->SetStyle(idx << 16, 0x19, 3);
+    widget->SetTexture(tex, idx << 16);
+    widget->SetTexture(view->GetTexture(D_00021160), (idx << 16) | 7);
+    widget->SetTexture(view->GetTexture(D_00021168), (idx << 16) | 0xE);
+}
 #endif
 
 #if FW_VERSION == 103

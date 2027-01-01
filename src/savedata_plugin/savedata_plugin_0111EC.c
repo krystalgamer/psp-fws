@@ -208,10 +208,11 @@ extern "C" s32 func_00011AD4(u8 count, u16 reqSize);
 extern "C" s32 vshRegSysconfGetParentalLockLevel(s32 *);
 #endif
 
-#if FW_VERSION < 201
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00012210(void *, s32, s32);
 #endif
+
+#if FW_VERSION < 201
 extern "C" s32 func_00011840(struct C11840 *obj, s32 arg1) {
     func_0001130C(&obj->f04, D_00021330);
     obj->f38 = 0;
@@ -266,9 +267,6 @@ s32 func_00012C54(SpPageFlags *arg0) {
     return 1;
 }
 
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00012C64(SuStateObj *arg0, s32 flags) {
     if (flags == 0) {
         arg0->unk54 = 0;
@@ -279,7 +277,10 @@ extern "C" void func_00012C64(SuStateObj *arg0, s32 flags) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_0111EC", func_00012064);
+extern "C" s32 func_00012064(SuPageCtx *arg0) {
+    arg0->unk51 = 0; arg0->unk53 = 0; arg0->unk102_54 = 0;
+    return 1;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -305,9 +306,7 @@ void *func_00013CAC(u32 size) {
     }
     return D_00022F0C.alloc(size);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
 void *func_00013CD8(u32 align, u32 size) {
     if (D_00022F10 == NULL) {
         return 0;

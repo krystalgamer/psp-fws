@@ -95,7 +95,63 @@ struct Su30FCW20 {
     void *unk50;
     u8 pad54[0x14];
     s32 unk68;
+    void *unk6C;
 };
+
+#if FW_VERSION < 250
+struct Su30FCCtx {
+    u8 pad0[4];
+    s32 unk4;
+};
+
+struct Su30FCItem {
+    u8 pad0[0x10];
+    s32 unk10;
+    u8 pad14[8];
+    Su30FCCtx *unk1C;
+};
+
+struct Su30FCW24 {
+    u8 pad0[0x1C];
+    u8 unk1C;
+    u8 pad1D[3];
+    s32 unk20;
+    u8 pad24[5];
+    u8 unk29;
+};
+
+struct Su30FCList {
+    u8 pad0[0x330];
+    s32 unk330;
+    u8 pad334[8];
+    s32 unk33C;
+    inline s32 GetFocus() const {
+        return unk330 != 0 ? unk33C : -1;
+    }
+};
+
+struct Su30FC {
+    u8 pad0[0x20];
+    Su30FCW20 *unk20;
+    Su30FCW24 *unk24;
+    void *unk28;
+    u8 pad2C[0xC];
+    Su30FCList *unk38;
+    u8 pad3C[0x18];
+#if FW_VERSION >= 102
+    s32 unk102_54;
+#endif
+    u8 *unk54;
+};
+
+extern "C" {
+s32 su_5e74(void *ctx, void *p54);
+s32 su_611c(void *ctx, void *p54, s32 *out, s32 a3, s32 a4);
+void func_0000E818(SuStateObj *ctx, s32 flag);
+void func_00008F58(SuEntryTable *w28, s32 idx);
+void func_0000C7B0(struct SuC7B0Self *o, struct SuC7B0Item *item);
+}
+#endif
 
 struct Obj3498 {
     u8 pad0[0x14];
@@ -110,6 +166,10 @@ struct Obj3498 {
     u8 pad3C[0x15];
     u8 unk51;
     u8 pad52[6];
+
+#if FW_VERSION >= 102
+    s32 unk102_58;
+#endif
     long state58;
     s32 GetFocus() const { return list38->itemCount != 0 ? list38->curIndex : -1; }
 };
@@ -222,58 +282,6 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_2DA8", func_0000357C);
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_utility_100_2DA8", func_00003950);
-#endif
-
-#if FW_VERSION < 250
-struct Su30FCCtx {
-    u8 pad0[4];
-    s32 unk4;
-};
-
-struct Su30FCItem {
-    u8 pad0[0x10];
-    s32 unk10;
-    u8 pad14[8];
-    Su30FCCtx *unk1C;
-};
-
-struct Su30FCW24 {
-    u8 pad0[0x1C];
-    u8 unk1C;
-    u8 pad1D[3];
-    s32 unk20;
-    u8 pad24[5];
-    u8 unk29;
-};
-
-struct Su30FCList {
-    u8 pad0[0x330];
-    s32 unk330;
-    u8 pad334[8];
-    s32 unk33C;
-    inline s32 GetFocus() const {
-        return unk330 != 0 ? unk33C : -1;
-    }
-};
-
-struct Su30FC {
-    u8 pad0[0x20];
-    Su30FCW20 *unk20;
-    Su30FCW24 *unk24;
-    void *unk28;
-    u8 pad2C[0xC];
-    Su30FCList *unk38;
-    u8 pad3C[0x18];
-    u8 *unk54;
-};
-
-extern "C" {
-s32 su_5e74(void *ctx, void *p54);
-s32 su_611c(void *ctx, void *p54, s32 *out, s32 a3, s32 a4);
-void func_0000E818(SuStateObj *ctx, s32 flag);
-void func_00008F58(SuEntryTable *w28, s32 idx);
-void func_0000C7B0(struct SuC7B0Self *o, struct SuC7B0Item *item);
-}
 #endif
 
 #if FW_VERSION == 100

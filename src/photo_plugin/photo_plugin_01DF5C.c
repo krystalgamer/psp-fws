@@ -104,8 +104,9 @@ void Arr_0001FAE4::Clear() {
         this->capacity = 0;
     }
 }
+#endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void Arr_0001FB38::Clear() {
     VArrElem *p = this->data;
 
@@ -121,6 +122,7 @@ void Arr_0001FB38::Clear() {
 }
 #endif
 
+#if FW_VERSION < 201
 Class_00025068::~Class_00025068() {
 }
 
@@ -131,16 +133,12 @@ s32 func_0001FBEC(void) {
 s32 func_0001FBF4(void) {
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 Class_00025040::~Class_00025040() {
     delete child;
     child = NULL;
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_0001FCBC(PhotoVer150M8 *arg0) {
 #if FW_VERSION == 103
     return *(s32 *)((u8 *)arg0 + 0x50);
@@ -148,9 +146,7 @@ s32 func_0001FCBC(PhotoVer150M8 *arg0) {
     return arg0->unk54;
 #endif
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_0001FCC4(void) {
     return 2;
 }
@@ -173,9 +169,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0002008C);
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020184);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020424);
-#endif
 
-#if FW_VERSION == 150 || FW_VERSION == 152
 extern "C" s32 func_000206C4(const char *name) {
     s32 i;
     s32 n;
@@ -201,10 +195,18 @@ extern "C" s32 func_000206C4(const char *name) {
     }
     return -1;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_000207B0);
+extern const char D_000250A0[];
+
+extern "C" bool func_000207B0(const char *name) {
+    if (sce_paf_private_strlen((s32) name) != 12) {
+        return false;
+    }
+    if (sce_paf_private_strcmp((s32 *) (name + 9), (M2C_UNK *) D_000250A0) == 0 && name[0] != '_') {
+        return true;
+    }
+    return false;
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020818);
 #endif
@@ -344,7 +346,16 @@ extern "C" s32 func_000206C4(const char *name) {
     return -1;
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_00020D38);
+extern const char D_000250A0[];
+extern "C" bool func_00020D38(const char *name) {
+    if (sce_paf_private_strlen((s32) name) != 12) {
+        return false;
+    }
+    if (sce_paf_private_strcmp((s32 *) (name + 9), (M2C_UNK *) D_000250A0) == 0 && name[0] != '_') {
+        return true;
+    }
+    return false;
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01DF5C", func_0001EE54);
 

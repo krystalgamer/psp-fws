@@ -1812,7 +1812,52 @@ s32 func_000016C8(SceUmdDrive *drive, void *param) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 201
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_000016C8(s32 arg0, SceUmdDrive *drive) {
+    u16 buf[2];
+    void *data;
+    const char *ver;
+    s32 dipsw;
+    SceUID alarm;
+    s32 ret;
+
+    data = func_0000B634();
+    ver = (const char *)sceUmdManLPNGetVersion();
+    dipsw = sceKernelDipswAll();
+    if (drive == NULL) {
+        return 0x80010016;
+    }
+    if ((dipsw & 0x10000) == 0) {
+        goto check_ver;
+    }
+    return 0;
+check_ver:
+    if (strncmp(ver, "1.090", 5) != 0) {
+        return 0;
+    }
+    buf[1] = 0x100;
+    buf[0] = 0;
+    alarm = sceUmdManSetAlarm(12000000);
+    for (;;) {
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            ret = 0x8001006E;
+            break;
+        }
+        ret = sceUmdExecAdjustDataCmd(arg0, drive, buf, data);
+        if (ret == 0) {
+            break;
+        }
+        if (ret == (s32)0x8021100F) {
+            sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        }
+        sceKernelDelayThread(500);
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/umdman", func_000016C8);
 #endif
 
@@ -2771,7 +2816,41 @@ s32 func_00001D04(u32 a0, s32 a1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/umdman", func_00001D04);
+s32 func_00001D04(u32 a0, s32 a1) {
+    u32 outBits;
+    SceUID evf;
+
+    evf = sceUmd_0F7E578A();
+    if (a0 == 0x10000) {
+        sceUmdManSPKStopCmd();
+        func_0000255C(a1);
+        sceAtaSetIntrFlag(0x10);
+        sceAtaClearDriveStat(0, 0x10);
+        sceAtaSetDriveStat(0, 0x21);
+        sceUmdMan_driver_7E2A680C(0x10);
+        sceKernelClearEventFlag(D_0000EB60, ~0x10);
+        sceKernelSetEventFlag(D_0000EB60, 0x10);
+        sceUmdManSPKStopCmd();
+        sceKernelWaitEventFlag(D_0000EB60, 0x2000000, 1, &outBits, 0);
+        sceKernelClearEventFlag(D_0000EB60, ~0x2000000);
+        sceKernelClearEventFlag(evf, ~0x100000);
+    } else if (a0 == 0x20000) {
+        func_00002568(a1);
+        sceAtaSetIntrFlag(0x20);
+        sceAtaClearDriveStat(0, 0x10);
+        sceAtaSetDriveStat(0, 0x21);
+        sceUmdMan_driver_7E2A680C(0x20);
+        sceKernelClearEventFlag(D_0000EB60, ~0x10);
+        sceKernelClearEventFlag(D_0000EB70, ~2);
+        sceKernelSetEventFlag(D_0000EB60, 0x20);
+        sceKernelWaitEventFlag(D_0000EB60, 0x4000000, 1, &outBits, 0);
+        sceKernelClearEventFlag(D_0000EB60, ~0x4000000);
+        sceUmdManSPKStopCmd();
+        sceKernelSetEventFlag(evf, 0x200000);
+        func_00002550();
+    }
+    return D_0000EB10;
+}
 #endif
 
 #if FW_VERSION == 100
