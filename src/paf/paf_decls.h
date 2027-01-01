@@ -10969,9 +10969,13 @@ s32 func_000B8AE0(s32);
 s32 func_000B8C4C(void);
 s32 func_000B9280(void);
 #if FW_VERSION != 100
+#ifndef PAF_LIBFONT_OWN
 s32 func_000B94C8(s32, s32);
 #endif
+#endif
+#ifndef PAF_LIBFONT_OWN
 s32 func_000B97C0(s32);
+#endif
 void func_000B97D0(struct Unk_func_000B97D0_0 *arg0, s32 arg1);
 s32 func_000B9864(struct Vec_B9864 *, s32);
 struct Cnt_BA36C {
@@ -10993,8 +10997,12 @@ s32 func_000BA36C(struct Obj_BA36C *arg0);
 #if FW_VERSION == 100
 u8 *func_000BB08C(struct PafFontMgr *arg0);
 #endif
+#ifndef PAF_LIBFONT_OWN
 s32 func_000BB228(struct PafFontSlotBuf *arg0);
+#endif
+#ifndef PAF_LIBFONT_OWN
 s32 func_000BB2A4(struct PafFontMgr *arg0);
+#endif
 s32 func_000BC724(struct Unk_func_000BC724_0 *arg0);
 s32 func_000BC7A0(struct Unk_func_000BC7A0_0 *arg0);
 s32 func_000BCF98(struct Unk_func_000BCF98_0 *arg0, struct Unk_func_000BCF98_1 *arg1);
@@ -13170,7 +13178,7 @@ s32 func_00117478(void);
 s32 func_00117484(void);
 void func_001175B8(M2C_UNK **arg0);
 void func_001175E0(M2C_UNK **arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00117618(u8 *, u8);
 #else
 void func_00117618(struct Unk_func_00117618_0 *arg0, s32 arg1);
@@ -14071,18 +14079,30 @@ s32 scePaf_DB230BE1(paf::PhWidget *);
 int scePaf_DDA68BE8(void *, int, float, float, int, void *, void *);
 void scePaf_F577BC82(s32 arg0);
 void scePaf_F89014B3(struct Unk_scePaf_F89014B3_0 *arg0, s32 arg1);
+#ifndef PAF_LIBFONT_OWN
 void sceRegCloseCategory(s32 arg0);
+#endif
+#ifndef PAF_LIBFONT_OWN
 void sceRegCloseRegistry(void);
+#endif
 void sceRegCreateKey(void);
 void sceRegExit(void);
 void sceRegFlushCategory(void);
 void sceRegFlushRegistry(void);
+#ifndef PAF_LIBFONT_OWN
 void sceRegGetKeyInfo(void);
+#endif
+#ifndef PAF_LIBFONT_OWN
 void sceRegGetKeyValue(s32 arg0);
+#endif
 void sceRegGetKeys(void);
 void sceRegGetKeysNum(void);
+#ifndef PAF_LIBFONT_OWN
 void sceRegOpenCategory(s32 arg0);
+#endif
+#ifndef PAF_LIBFONT_OWN
 void sceRegOpenRegistry(void);
+#endif
 void sceRegRemoveCategory(void);
 void sceRegRemoveKey(void);
 void sceRegRemoveRegistry(void);
