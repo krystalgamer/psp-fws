@@ -653,11 +653,40 @@ const char *func_00024F00(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 260
+#if FW_VERSION < 201
+static inline const char *MsfDirFormat() {
+    return "%s%s";
+}
+
+static inline const char *MsfPathFormat() {
+    return "%s/%08X.MSF";
+}
+
+char *func_00024F0C(char *buf) {
+    sce_paf_private_sprintf(buf, MsfDirFormat(), func_00024EF4(), func_00024F00());
+    return buf;
+}
+
+static inline const char *MsfDir(char *buf) {
+    func_00024F0C(buf);
+    return buf;
+}
+
+/* the path of an MSF file */
+char *func_00024F5C(char *out, s32 id) {
+    char dir[128];
+    sce_paf_private_sprintf(out, MsfPathFormat(), MsfDir(dir), id);
+    return out;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_00024F0C);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_00024F5C);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 260
 s32 func_00024FAC(void) {
     char buf[128];
     func_00024F0C(buf);

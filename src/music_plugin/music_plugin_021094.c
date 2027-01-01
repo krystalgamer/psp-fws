@@ -31,15 +31,6 @@ void func_00021104(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-extern s32 D_000617D0;
-extern s32 D_000617F4;
-extern "C" void func_00024820(u16 *);
-extern "C" s32 func_0002A4FC(void);
-
-INCLUDE_ASM("nonmatchings/music_plugin_021094", func_0002110C);
-#endif
-
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_021094", func_0002110C);
 #endif

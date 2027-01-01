@@ -6445,7 +6445,21 @@ u8 func_000F033C(u8 *a0, u32 len) {
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F033C);
 #endif
 
+#if FW_VERSION < 200
+/* bitwise |: both halves are evaluated */
+#define IS_SJIS_LEAD(c) (((c) >= 0x81 && (c) <= 0x9F) || ((c) >= 0xE0 && (c) <= 0xFC))
+#define IS_SJIS_TRAIL(c) (((c) >= 0x40 && (c) <= 0x7E) | ((c) >= 0x80 && (c) <= 0xFC))
+/* kind of the byte at a1: 0 single, 1 lead, 2 trail, 3 bad trail */
+s32 func_000F03C4(u8 *a0, u32 a1) {
+    s32 pos = a1;
+    if (pos > 0 && func_000F0460(a0, pos - 1)) {
+        return IS_SJIS_TRAIL(a0[pos]) ? 2 : 3;
+    }
+    return IS_SJIS_LEAD(a0[pos]);
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_13BBE8", func_000F03C4);
+#endif
 
 #if FW_VERSION < 200
 s32 func_000F0460(u8 *a0, s32 a1) {

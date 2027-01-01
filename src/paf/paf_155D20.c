@@ -81,7 +81,18 @@ void func_00155F34(SceGmoPart *part) {
     D_001D77A0 = -1;
 }
 
-INCLUDE_ASM("nonmatchings/paf_155D20", func_00155F54);
+_Bool func_00155F54(int index) {
+    _Bool ret;
+    SceGmoChunk *chunk;
+    if (D_001D77A0 == index) { ret = 1; goto end; }
+    chunk = func_00155B04(D_001D7798, index);
+    if (chunk == 0) { ret = 0; goto end; }
+    D_001D779C = (SceGmoArraysHeader *)SCEGMO_CHUNK_ARGS(chunk);
+    D_001D77A0 = index;
+    ret = 1;
+end:
+    return ret;
+}
 
 void func_00155FD0(SceGmoDrawArrays *cmd) {
     SceGmoArraysHeader *arrays = D_001D779C;

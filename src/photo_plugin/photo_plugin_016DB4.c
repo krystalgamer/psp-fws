@@ -261,7 +261,30 @@ u32 PhExif::ReadIfd(u32 off, const u8 *base, PhTagMap *m) {
     return func_0002CB04(p, 4, big);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_0002C658);
+/* true for a picture with the (Sony) maker note's "1" in entry 0x1000 */
+s32 PhExif::HasSonyMark() {
+    s32 found = 0;
+    PhMapVal *note = Find(0x927C);
+
+    if (note != 0) {
+        const u8 *ifd = (const u8 *) func_0002CAFC((struct Unk_func_0002CAFC_0 *) note);
+        if (sce_paf_private_strcmp((const char *) ifd, "SONY DSC ") == 0) {
+            ifd += 12;
+            u8 order = big;
+
+            big = 0;
+            PhTagMap map;
+            ReadIfd(0, ifd, &map);
+            big = order;
+            PhMapVal *v = func_0002CC08(0x1000, &map);
+            if (v != 0 && *(const s8 *) func_0002CAFC((struct Unk_func_0002CAFC_0 *) v) == 1) {
+                found = 1;
+            }
+            func_0002CB84(&map);
+        }
+    }
+    return found;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -374,7 +397,30 @@ u32 PhExif::ReadIfd(u32 off, const u8 *base, s32 len, PhTagMap *m) {
     return func_0002CB04(p, 4, big);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_0002C658);
+/* true for a picture with the (Sony) maker note's "1" in entry 0x1000 */
+s32 PhExif::HasSonyMark() {
+    s32 found = 0;
+    PhMapVal *note = Find(0x927C);
+
+    if (note != 0) {
+        const u8 *ifd = (const u8 *) func_0002CAFC((struct Unk_func_0002CAFC_0 *) note);
+        if (sce_paf_private_strcmp((const char *) ifd, "SONY DSC ") == 0) {
+            ifd += 12;
+            u8 order = big;
+
+            big = 0;
+            PhTagMap map;
+            ReadIfd(0, ifd, -1, &map);
+            big = order;
+            PhMapVal *v = func_0002CC08(0x1000, &map);
+            if (v != 0 && *(const s8 *) func_0002CAFC((struct Unk_func_0002CAFC_0 *) v) == 1) {
+                found = 1;
+            }
+            func_0002CB84(&map);
+        }
+    }
+    return found;
+}
 
 PhMapVal::PhMapVal(s32 type, s32 count, const u8 *p, const u8 *base, s32 len, u8 big) {
     s32 size;

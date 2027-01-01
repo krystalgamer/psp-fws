@@ -2427,7 +2427,44 @@ struct TimerIter_150 {
 } __attribute__((aligned(16)));
 #endif
 
+#if FW_VERSION < 200
+extern "C" void ***func_000C8F80(void ***, void *, void **);
+extern "C" void func_00071B1C(s32);
+
+int paf::PhHandler::KillTimerCB(int id) {
+    if ((unk10 >> 16) & 1) {
+        return 0;
+    }
+    if (id == 0x1000007) {
+        id = 0x1000006;
+    }
+    PhTimerList *list = &this->timers;
+    PhTimerNode *head = list->head;
+    TimerIter_150 it(head);
+    while (!(it++ == TimerIter_150(head->prev))) {
+        if (id == it.p->id) {
+            bool isCurrent = it.p == this->curTimer;
+            if (isCurrent) {
+                TimerIter_150 next;
+                TimerIter_150 pos(it);
+                ((void (*)(TimerIter_150 *, PhTimerList *, TimerIter_150 *)) func_000C8F80)(&next, list, &pos);
+                this->curTimer = next.p;
+            } else {
+                TimerIter_150 next;
+                TimerIter_150 pos(it);
+                ((void (*)(TimerIter_150 *, PhTimerList *, TimerIter_150 *)) func_000C8F80)(&next, list, &pos);
+            }
+            if (list->count == 0) {
+                ((void (*)(PhHandler *)) func_00071B1C)(this);
+            }
+            return 1;
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0C52B8", _ZN3paf9PhHandler11KillTimerCBEi);
+#endif
 
 #if FW_VERSION < 200
 s32 paf::PhHandler::IsTimerCB(s32 id) {

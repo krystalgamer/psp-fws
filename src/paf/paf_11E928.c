@@ -742,19 +742,6 @@ struct SemaLockC5EC0 {
     SemaLockC5EC0(s32 *s) : p(s) { sceKernelWaitSema(*p, 1, 0); }
     ~SemaLockC5EC0() { sceKernelSignalSema(*p, 1); }
 };
-struct FreeNodeC5EC0 { u32 pad0; FreeNodeC5EC0 *prev; FreeNodeC5EC0 *next; u32 size; };
-struct AllocC5EC0 {
-    u32 align;
-    u32 pad4;
-#if FW_VERSION >= 150
-    u32 freeBytes;
-#endif
-    FreeNodeC5EC0 head;
-#if FW_VERSION >= 150
-    void *endPtr;
-#endif
-    s32 sema;
-};
 struct Surf_C5EC0 { s32 Method(s32 align_, s32 size_); };
 #endif
 
@@ -774,7 +761,7 @@ extern "C" s32 func_0011FECC(AllocC5EC0 *p, FreeNodeC5EC0 *a, u32 size) {
 }
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 s32 Surf_C5EC0::Method(s32 align_, s32 size_) {
     AllocC5EC0 *self = (AllocC5EC0 *)((s32)this);
     SemaLockC5EC0 lock(&self->sema);
@@ -784,10 +771,9 @@ s32 Surf_C5EC0::Method(s32 align_, s32 size_) {
     size_ = ((u32)size_ + minAlign - 1) & -minAlign;
     if ((u32)align_ < minAlign) align_ = minAlign;
     FreeNodeC5EC0 *head = &self->head;
-    u32 mask = -(u32)align_;
     for (; p != head; p = p->next) {
         if (p->size >= (u32)size_) {
-            FreeNodeC5EC0 *aligned = (FreeNodeC5EC0 *)(((u32)p + (u32)align_ - 1) & mask);
+            FreeNodeC5EC0 *aligned = (FreeNodeC5EC0 *)(((u32)p + (u32)align_ - 1) & -(u32)align_);
             u32 pad = (u32)(aligned - p);
             if (p->size >= (u32)size_ + pad) {
                 if (pad == 0) {
@@ -819,7 +805,7 @@ s32 Surf_C5EC0::Method(s32 align_, s32 size_) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_11E928", func_000C5EC0);
 #endif
 

@@ -689,7 +689,60 @@ s32 func_0004F27C(S_4F27C_150 *obj, s32 out_i) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004EC64", func_00053400);
+struct Entry53400 {
+    s32 id;
+    u8 pad4[0x24];
+};
+struct Sema53400 {
+    virtual void v0();
+    virtual void v4();
+    virtual s32 Wait();                     /* +0x08 */
+};
+struct Ring53400 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34();
+    virtual s32 Play(Entry53400 *entry);    /* +0x38 */
+    u8 pad4[0xC];
+    s32 spin;
+    u8 pad14[4];
+    Entry53400 *entries;
+    volatile s32 current;
+    volatile s32 index;
+    u8 pad24[8];
+    volatile s32 pending;
+    Sema53400 *sema;
+    u8 pad34[0xC];
+    volatile s32 lock;
+};
+extern "C" s32 func_00053400(Ring53400 *ring, s32 id) {
+    s32 ret;
+
+    func_0002DC5C(&ring->lock);
+    if (ring->current != id) {
+        if (ring->index >= 0) {
+            if (ring->entries[ring->index].id == id) {
+                volatile s32 index = ring->index;
+                func_0002DC98((s32) &ring->lock);
+                if (ring->Play(&ring->entries[index]) != 0) {
+                    return 0x8300;
+                }
+                return 0;
+            }
+            for (s32 i = 0; i < ring->spin; i++) {
+            }
+            func_0002DC98((s32) &ring->lock);
+            return 0x8300;
+        }
+        func_0002DC98((s32) &ring->lock);
+        return 0;
+    }
+    ring->pending--;
+    func_0002DC98((s32) &ring->lock);
+    ring->sema->Wait();
+    return 0;
+}
 
 struct Self4F410_150 {
     u8 pad0[8];
@@ -796,7 +849,60 @@ s32 func_0004F27C(S_4F27C_150 *obj, s32 out_i) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004EC64", func_00052D78);
+struct Entry53400 {
+    s32 id;
+    u8 pad4[0x24];
+};
+struct Sema53400 {
+    virtual void v0();
+    virtual void v4();
+    virtual s32 Wait();                     /* +0x08 */
+};
+struct Ring53400 {
+    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C();
+    virtual void v30(); virtual void v34();
+    virtual s32 Play(Entry53400 *entry);    /* +0x38 */
+    u8 pad4[0xC];
+    s32 spin;
+    u8 pad14[4];
+    Entry53400 *entries;
+    volatile s32 current;
+    volatile s32 index;
+    u8 pad24[8];
+    volatile s32 pending;
+    Sema53400 *sema;
+    u8 pad34[0xC];
+    volatile s32 lock;
+};
+extern "C" s32 func_00052D78(Ring53400 *ring, s32 id) {
+    s32 ret;
+
+    func_0002DC5C(&ring->lock);
+    if (ring->current != id) {
+        if (ring->index >= 0) {
+            if (ring->entries[ring->index].id == id) {
+                volatile s32 index = ring->index;
+                func_0002DC98((s32) &ring->lock);
+                if (ring->Play(&ring->entries[index]) != 0) {
+                    return 0x8300;
+                }
+                return 0;
+            }
+            for (s32 i = 0; i < ring->spin; i++) {
+            }
+            func_0002DC98((s32) &ring->lock);
+            return 0x8300;
+        }
+        func_0002DC98((s32) &ring->lock);
+        return 0;
+    }
+    ring->pending--;
+    func_0002DC98((s32) &ring->lock);
+    ring->sema->Wait();
+    return 0;
+}
 
 struct Self4F410_150 {
     u8 pad0[8];
