@@ -594,7 +594,58 @@ extern "C" void *func_0002C690(s32 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0002B3F0", func_0002C690);
+/* a list entry of the music list; it may stand for another one */
+struct Item2C690 {
+    u8 pad0[4];
+    s32 type4;
+    u8 pad8[4];
+    void *linkC;
+    u8 pad10[0x48];
+    s32 unk58;
+    u8 pad5C[0x24];
+    s32 unk80;
+    u8 pad84[0x1C];
+    s32 *cover;
+    s32 unkA4;
+    s32 pictureIndex;
+};
+extern "C" s32 func_0002DD3C(Item2C690 *, s32, s32 **);
+
+static inline Item2C690 *ResolveTrack(Item2C690 *item) {
+    if (item->linkC != 0) {
+        item = (Item2C690 *) func_00013858(item->linkC);
+    }
+    if (item != 0 && item->type4 == 1 && (item->unk58 ^ 0x80) == 0) {
+        return item;
+    }
+    return 0;
+}
+
+extern "C" void *func_0002C690(s32 *arg0, s32 arg1) {
+    Item2C690 *self = (Item2C690 *) arg0;
+    if (self->cover == 0 && self->pictureIndex > 0) {
+        Item2C690 *track = ResolveTrack(self);
+        if (track != 0 && track->unk80 == 2) {
+            func_0002DD3C(track, self->pictureIndex, &self->cover);
+        }
+    }
+    if (self->cover == 0) {
+        return 0;
+    }
+    s32 *t = 0;
+    if (arg1 == 6) {
+        s32 *n = (s32 *)operator new(0x24);
+        s32 *src = self->cover;
+        func_0003221C(n, src);
+        s32 d = src[7];
+        s32 e = src[8];
+        n[0] = (s32)&D_0005E538;
+        n[7] = d;
+        n[8] = e;
+        t = n;
+    }
+    return t;
+}
 #endif
 
 #if FW_VERSION < 150

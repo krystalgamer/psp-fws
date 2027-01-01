@@ -78,6 +78,20 @@ extern "C" s32 func_0004C150(void *arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
+#if FW_VERSION == 150
+extern "C" s32 func_0004C7B4_v150(void *arg0, s32 arg1, s32 arg2) {
+    switch (arg2) {
+    case 1:
+        return (*(s32 (***)(void *)) arg0)[21](arg0);
+    case 9:
+        return (*(s32 (***)(void *)) arg0)[22](arg0);
+    case 8:
+        return (*(s32 (***)(void *)) arg0)[23](arg0);
+    }
+    return 0;
+}
+#endif
+
 #if FW_VERSION >= 150 && FW_VERSION < 201
 /* where a track is: a path (long ones are allocated) or a URL */
 struct ItemLoc48A6C {
@@ -110,20 +124,6 @@ extern "C" Class_0005E548 *func_00048A6C(ItemLoc48A6C *a0, s32 mode) {
         }
     }
     return ret;
-}
-#endif
-
-#if FW_VERSION == 150
-extern "C" s32 func_0004C7B4_v150(void *arg0, s32 arg1, s32 arg2) {
-    switch (arg2) {
-    case 1:
-        return (*(s32 (***)(void *)) arg0)[21](arg0);
-    case 9:
-        return (*(s32 (***)(void *)) arg0)[22](arg0);
-    case 8:
-        return (*(s32 (***)(void *)) arg0)[23](arg0);
-    }
-    return 0;
 }
 #endif
 
