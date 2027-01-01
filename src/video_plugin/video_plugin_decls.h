@@ -621,6 +621,8 @@ struct PsjsList {
 struct VideoJob {
     bool pending;
     bool replaceable;
+    VideoJob(bool r) : pending(true), replaceable(r) {}
+    static void *operator new(unsigned int size);
     virtual ~VideoJob();
     virtual s32 Run(void *owner);
     virtual s32 Kind();
