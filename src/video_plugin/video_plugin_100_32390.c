@@ -110,7 +110,8 @@ extern "C" void func_00033558(struct Obj33558 *, s32, void *);
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00032390);
 
-INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_00044848);
+/* the rows of the control panel */
+extern "C" const PanelRow D_00044848[3] = { { 0, 7 }, { 8, 16 }, { 17, 18 } };
 
 INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_00044860);
 #endif
@@ -438,70 +439,7 @@ s32 Panel32EAC::Method_32EAC(Ev32EAC *ev) {
 }
 #endif
 
-#if FW_VERSION < 201
-extern "C" void func_00033178(paf::PhWidget *);
-#endif
-
-#if FW_VERSION == 100
-extern "C" void func_00033114(paf::PhWidget *w) {
-    w->SetSize(vec4(0.0f, 0.0f, 0.0f, 1.0f));
-    func_00033178(w);
-}
-#endif
-
-#if FW_VERSION < 201
-/* column offsets and grid positions of the 19 buttons */
-struct PanelX33178 { float v[3]; };
-struct PanelPos33178 { struct { float x, y; } p[19]; };
-extern "C" const PanelX33178 D_000448D8;
-extern "C" const PanelPos33178 D_000448E4;
-
-// symbol: func_00033178
-
-/* places the buttons and links each one to its neighbours */
-#endif
-
-#if FW_VERSION == 100
-void Class_000449D8::Method_33178() {
-    float w[3];
-    PanelX33178 x = D_000448D8;
-    PanelPos33178 pos = D_000448E4;
-    s32 i;
-    for (i = 0; i < 19; i++) {
-        Class_00044AA8 *btn = btns[i];
-        btn->SetPos_ontimer(vec4(pos.p[i].x * 32.0f, pos.p[i].y * 32.0f, 0.0f, 1.0f), 0);
-        btn->KillTimerCB(0x1000001);
-    }
-    for (i = 0; i < 3; i++) {
-        for (s32 k = D_00044848[i].lo; k <= D_00044848[i].hi; k++) {
-            float left = btns[k]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)).x - btns[k]->unk320.x * 0.5f;
-            if (k != D_00044848[i].lo) {
-                nav[k].left = k - 1;
-                left = (left + btns[k - 1]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)).x + btns[k - 1]->unk320.x * 0.5f) * 0.5f;
-            } else {
-                nav[k].left = D_00044848[i].hi;
-            }
-            if (k != D_00044848[i].hi) {
-                nav[k].right = k + 1;
-            } else {
-                nav[k].right = D_00044848[i].lo;
-            }
-            btns[k]->f344 = left;
-        }
-    }
-    m4B4 = 0.0f;
-    /* w is never set, uninitialised read: reproduces the original source */
-    m4B8 = (x.v[0] - x.v[2]) + w[0] * 0.5f + w[2] * 0.5f;
-    if (m4B0 < 19 && btns[m4B0] != 0) {
-        m50C = btns[m4B0]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)).x;
-    }
-}
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
-/* the rows of the control panel */
-extern "C" const PanelRow D_00044848[3];
-
 s32 Obj_32DE0::Method_32DE0(u32 idx) {
     Obj_32DE0 *self = this;
     if (idx >= 3) {
@@ -594,16 +532,60 @@ s32 Panel32EAC::Method_32EAC(Ev32EAC *ev) {
     }
     return 1;
 }
+#endif
+
+#if FW_VERSION < 201
+extern "C" void func_00033178(paf::PhWidget *);
 
 extern "C" void func_00033114(paf::PhWidget *w) {
     w->SetSize(vec4(0.0f, 0.0f, 0.0f, 1.0f));
     func_00033178(w);
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00033178);
-#endif
+/* column offsets and grid positions of the 19 buttons */
+struct PanelX33178 { float v[3]; };
+struct PanelPos33178 { struct { float x, y; } p[19]; };
+extern "C" const PanelX33178 D_000448D8;
+extern "C" const PanelPos33178 D_000448E4;
 
-#if FW_VERSION < 201
+// symbol: func_00033178
+
+/* places the buttons and links each one to its neighbours */
+void Class_000449D8::Method_33178() {
+    float w[3];
+    PanelX33178 x = D_000448D8;
+    PanelPos33178 pos = D_000448E4;
+    s32 i;
+    for (i = 0; i < 19; i++) {
+        Class_00044AA8 *btn = btns[i];
+        btn->SetPos_ontimer(vec4(pos.p[i].x * 32.0f, pos.p[i].y * 32.0f, 0.0f, 1.0f), 0);
+        btn->KillTimerCB(0x1000001);
+    }
+    for (i = 0; i < 3; i++) {
+        for (s32 k = D_00044848[i].lo; k <= D_00044848[i].hi; k++) {
+            float left = btns[k]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)).x - btns[k]->unk320.x * 0.5f;
+            if (k != D_00044848[i].lo) {
+                nav[k].left = k - 1;
+                left = (left + btns[k - 1]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)).x + btns[k - 1]->unk320.x * 0.5f) * 0.5f;
+            } else {
+                nav[k].left = D_00044848[i].hi;
+            }
+            if (k != D_00044848[i].hi) {
+                nav[k].right = k + 1;
+            } else {
+                nav[k].right = D_00044848[i].lo;
+            }
+            btns[k]->f344 = left;
+        }
+    }
+    m4B4 = 0.0f;
+    /* w is never set, uninitialised read: reproduces the original source */
+    m4B8 = (x.v[0] - x.v[2]) + w[0] * 0.5f + w[2] * 0.5f;
+    if (m4B0 < 19 && btns[m4B0] != 0) {
+        m50C = btns[m4B0]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)).x;
+    }
+}
+
 extern "C" void func_0003349C(paf::PhHandler *arg0, paf::PhEvent *arg1, u32 arg2) {
     if (arg1->unk1C == 2) {
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
@@ -1581,8 +1563,51 @@ s32 func_0003406C(void) {
 s32 func_00034078(s32 arg0) {
     return arg0 + 0x334;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00034080);
+#if FW_VERSION == 150
+extern "C" s32 InputDevice_PspPad_GetKeyAssign(void);
+
+extern "C" void func_00034080(u8 *o, s32 a1) {
+    paf::View *v = (paf::View *) paf::View::Find(D_00044D20);
+    paf::PhWidget *root = *(paf::PhWidget **) (o + 0x14);
+    if (root != 0 && v != 0) {
+        /* enter and cancel change places */
+        bool swap = InputDevice_PspPad_GetKeyAssign() == 1;
+        for (u32 i = 0; i < 9; i++) {
+            paf::PhWidget *w = (paf::PhWidget *) (*(paf::PhWidget **) (o + 0x14))->FindChild(D_000459A0[i].widget, 0);
+            if (w != 0) {
+                const char *id = swap && (i == 3 || i == 4) ? D_000459A0[7 - i].msg : D_000459A0[i].msg;
+                s32 msg = scePaf_BB3CBD19((s32) v, (M2C_UNK *) id, -1);
+                VWStrLocal_34080 text;
+                func_0000BDFC(&text.str, (const u16 *) msg);
+                w->vfuncB0(&text.str, 0);
+            }
+        }
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" s32 InputDevice_PspPad_GetKeyAssign(void);
+extern "C" void func_00034080(u8 *o, s32 a1) {
+    paf::View *v = (paf::View *) paf::View::Find(D_00044D20);
+    paf::PhWidget *root = *(paf::PhWidget **) (o + 0x14);
+    if (root != 0 && v != 0) {
+        /* enter and cancel change places */
+        bool swap = InputDevice_PspPad_GetKeyAssign() == 1;
+        for (u32 i = 0; i < 9; i++) {
+            paf::PhWidget *w = (paf::PhWidget *) (*(paf::PhWidget **) (o + 0x14))->FindChild(D_000459A0[i].widget, 0);
+            if (w != 0) {
+                const char *id = swap && (i == 3 || i == 4) ? D_000459A0[7 - i].msg : D_000459A0[i].msg;
+                s32 msg = scePaf_BB3CBD19((s32) v, (M2C_UNK *) id, -1);
+                VWStrLocal_34080 text;
+                func_0000BDFC(&text.str, (const u16 *) msg);
+                w->vfuncB0(&text.str, 0);
+            }
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -2212,65 +2237,7 @@ Class_00044EB8::~Class_00044EB8() {
         if (__builtin_expect(p != 0, 0)) sce_paf_private_free((s32)p);
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_000279E4(s32 arg0) {
-    D_00045B94 = arg0;
-}
-
-void func_00039014(VideoListHead *arg0) {
-    VideoNodeNext *var_v0;
-
-    var_v0 = (VideoNodeNext *)arg0->h6C;
-    if (var_v0 != NULL) {
-        do {
-            var_v0 = var_v0->n20;
-        } while (var_v0 != NULL);
-    }
-}
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00039034);
-
-struct Worker39450;
-extern "C" s32 func_00039450(struct Worker39450 *, s32, s32, AtItem39450 *);
-
-extern "C" s32 func_00035860(s32 owner, s32 a1, s32 a2, AtItem39450 **item) {
-    return func_00039450((struct Worker39450 *) owner, (*item)->pts, (*item)->size, *item);
-}
-#endif
-
-#if FW_VERSION == 103
-void func_00028A14(s32 arg0) {
-    D_00045B98 = arg0;
-}
-
-struct Node37A10 {
-    u8 pad0[0x18];
-    Node37A10 *next;
-};
-struct List37A10 {
-    u8 pad0[0x74];
-    Node37A10 *head;
-};
-
-extern "C" void func_00037A10(List37A10 *list) {
-    Node37A10 *node = list->head;
-    if (node != 0) {
-        do {
-            node = node->next;
-        } while (node != 0);
-    }
-}
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00037A30);
-
-s32 func_00035860(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
-    return func_000359F8(arg0, arg3[0], arg3[1], arg3[2]);
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 /* a decoded audio frame (names from use only) */
 struct Node60_35644 {
     bool b0;
@@ -2280,9 +2247,7 @@ struct Node60_35644 {
     long unk8;
     u32 rate;               /* 0xC, 48000 */
     void *buf;              /* 0x10 */
-    u8 pad14[4];
-    Node60_35644 *next;     /* 0x18 */
-    u8 pad1C[4];
+    u8 pad14[0xC];
     long unk20;
 };
 
@@ -2291,9 +2256,15 @@ struct AtracAu_35AA8 {
     bool hasTime;
     u8 pad1[3];
     u32 time;               /* 0x4 */
+#if FW_VERSION >= 150
+    long skip50;            /* values for unk50/unk54 */
+    long skip54;
+#endif
     long unk8;
     u8 padC[4];
     void *au;               /* 0x10 */
+    u8 pad14[4];
+    AtracAu_35AA8 *next;    /* 0x18 */
 };
 
 struct Sink40_35644 {
@@ -2302,8 +2273,12 @@ struct Sink40_35644 {
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual s32 v21(); virtual void v22();
-    virtual void Put(Node60_35644 *);
+    virtual void v20(); virtual void v20_103();
+#if FW_VERSION >= 150
+    virtual void v20_150();
+#endif
+    virtual s32 v21(long); virtual void v22();
+    virtual void Put(AtracAu_35AA8 *);
 };
 
 struct Q_35644 {
@@ -2346,27 +2321,215 @@ class Obj35644 {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6();
-    virtual void vfunc1C(Node60_35644 *);
-    u8 pad4[0x3C];
-    Sink40_35644 *sink;
+    virtual void vfunc1C(AtracAu_35AA8 *);
+    u8 pad4[0x40];
+    Sink40_35644 *sink;     /* 0x44 */
     CMutex mtx;
+#if FW_VERSION >= 150
+    CMutex listLock;
+#endif
     u8 pad4C[4];
     u32 unk50;
     u32 unk54;
     u32 unk58;              /* time of the next frame */
+#if FW_VERSION == 103
     bool unk5C;
+#endif
     bool unk5D;
-    u8 pad5E[2];
-    Node60_35644 *head;
-    Node60_35644 **tail;
+#if FW_VERSION == 103
+    u32 next50;             /* 0x64, values to set once nextItem is decoded */
+    u32 next54;
+    AtracAu_35AA8 *nextItem;
+    long nextPos;           /* 0x70, its unk8 */
+#endif
+    AtracAu_35AA8 *head;
+    AtracAu_35AA8 **tail;
     u8 pad68[0xA0];
     Q_35644 q;
-    u8 queue[0x14];         /* 0x128, output queue */
-    void *mpeg;             /* 0x13C */
-    void Method_35644(u32 cmd, s32 a2, s32 a3, Node60_35644 *item);
+    u8 queue[0x14];         /* output queue */
+    void *mpeg;
+    void Method_35644(u32 cmd, s32 a2, s32 a3, AtracAu_35AA8 *item);
     s32 Method_35AA8(AtracAu_35AA8 *pkt);
 };
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_000279E4(s32 arg0) {
+    D_00045B94 = arg0;
+}
+
+void func_00039014(VideoListHead *arg0) {
+    VideoNodeNext *var_v0;
+
+    var_v0 = (VideoNodeNext *)arg0->h6C;
+    if (var_v0 != NULL) {
+        do {
+            var_v0 = var_v0->n20;
+        } while (var_v0 != NULL);
+    }
+}
+
+void Obj35644::Method_35644(u32 cmd, s32 a2, s32 a3, AtracAu_35AA8 *item) {
+    switch (cmd) {
+    case 0:
+        break;
+    case 4:
+        this->mtx.Lock();
+        if (!this->q.Full() && this->head != 0) {
+            this->listLock.Lock();
+            AtracAu_35AA8 *n = this->head;
+            this->head = n->next;
+            if (this->head == 0) {
+                this->tail = &this->head;
+            }
+            this->listLock.Unlock();
+            if (n->hasTime) {
+                this->unk50 = n->skip50;
+                this->unk54 = n->skip54;
+            }
+            this->mtx.Unlock();
+            this->vfunc1C(n);
+            this->mtx.Lock();
+            this->sink->Put(n);
+        }
+        this->mtx.Unlock();
+        break;
+    case 5:
+        this->mtx.Lock();
+        this->q.Remove((Node60_35644 *)a2);
+        this->listLock.Lock();
+        if (this->head != 0) {
+            AtracAu_35AA8 *n = this->head;
+            this->head = n->next;
+            if (this->head == 0) {
+                this->tail = &this->head;
+            }
+            this->listLock.Unlock();
+            if (n->hasTime) {
+                this->unk50 = n->skip50;
+                this->unk54 = n->skip54;
+            }
+            this->mtx.Unlock();
+            this->vfunc1C(n);
+            this->mtx.Lock();
+            this->sink->Put(n);
+        } else {
+            this->listLock.Unlock();
+        }
+        this->mtx.Unlock();
+        break;
+    }
+}
+
+struct Worker39450;
+extern "C" s32 func_00039450(struct Worker39450 *, s32, s32, AtItem39450 *);
+
+extern "C" s32 func_00035860(s32 owner, s32 a1, s32 a2, AtItem39450 **item) {
+    return func_00039450((struct Worker39450 *) owner, (*item)->pts, (*item)->size, *item);
+}
+#endif
+
+#if FW_VERSION == 103
+void func_00028A14(s32 arg0) {
+    D_00045B98 = arg0;
+}
+
+struct Node37A10 {
+    u8 pad0[0x18];
+    Node37A10 *next;
+};
+struct List37A10 {
+    u8 pad0[0x74];
+    Node37A10 *head;
+};
+
+extern "C" void func_00037A10(List37A10 *list) {
+    Node37A10 *node = list->head;
+    if (node != 0) {
+        do {
+            node = node->next;
+        } while (node != 0);
+    }
+}
+
+void Obj35644::Method_35644(u32 cmd, s32 a2, s32 a3, AtracAu_35AA8 *item) {
+    switch (cmd) {
+    case 0:
+        break;
+    case 4: {
+        this->mtx.Lock();
+        AtracAu_35AA8 *n = item;
+        if (a2 != 0 || a3 != 0) {
+            if (a2 != 0) {
+                this->next50 = a2;
+            } else {
+                this->next50 = 0;
+            }
+            if (a3 != 0) {
+                this->next54 = a3;
+            } else {
+                this->next54 = 0;
+            }
+            this->nextItem = item;
+            this->nextPos = item->unk8;
+        }
+        if (this->unk5C != 0 && item->hasTime == 0) {
+            this->sink->Put(item);
+        } else if (this->q.Full()) {
+            *this->tail = item;
+            this->tail = &item->next;
+            item->next = 0;
+        } else {
+            if (this->head != 0) {
+                *this->tail = item;
+                this->tail = &item->next;
+                item->next = 0;
+                n = this->head;
+                this->head = n->next;
+            }
+            if (this->nextItem == n && this->nextPos == n->unk8) {
+                this->nextItem = 0;
+                this->unk50 = this->next50;
+                this->unk54 = this->next54;
+            }
+            this->mtx.Unlock();
+            this->vfunc1C(n);
+            this->mtx.Lock();
+            this->sink->Put(n);
+        }
+        this->mtx.Unlock();
+        break;
+    }
+    case 5:
+        this->mtx.Lock();
+        this->q.Remove((Node60_35644 *)a2);
+        if (this->head != 0) {
+            AtracAu_35AA8 *n = this->head;
+            this->head = n->next;
+            if (this->head == 0) {
+                this->tail = &this->head;
+            }
+            if (this->nextItem == n && this->nextPos == n->unk8) {
+                this->nextItem = 0;
+                this->unk50 = this->next50;
+                this->unk54 = this->next54;
+            }
+            this->mtx.Unlock();
+            this->vfunc1C(n);
+            this->mtx.Lock();
+            this->sink->Put(n);
+        }
+        this->mtx.Unlock();
+        break;
+    }
+}
+
+s32 func_00035860(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
+    return func_000359F8(arg0, arg3[0], arg3[1], arg3[2]);
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 struct Slot35888 {
     void *buf;
     long f4;
@@ -2546,9 +2709,160 @@ s32 func_00035A7C(VideoPafBase *arg0, s32 arg1) {
     func_0002B9C0((s32) ((u8 *)arg0 + PAF_BASE_SIZE), arg1 + 0x2C, (s32) arg0);
     return 0;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_32390", func_00035AA8);
+#if FW_VERSION == 103
+extern "C" s32 sceMpegAtracDecode(void *mpeg, void *au, void *buf, s32 init);
 
+extern "C" void func_0002BF9C(u8 *a0, s32);
+
+s32 Obj35644::Method_35AA8(AtracAu_35AA8 *pkt) {
+    void *au = pkt->au;
+
+    if (pkt == NULL) {
+        *(s32 *)pkt = 0;
+    } else if (au == NULL) {
+        *(s32 *)au = 0;
+    }
+    Node60_35644 *f = this->q.Alloc();
+    s32 init;
+    if (pkt->hasTime) {
+        this->unk5C = false;
+        init = 1;
+        f->time = pkt->time;
+        this->unk58 = pkt->time;
+        if (this->unk50 < 0xF00) {
+            this->unk50 = 0xF00;
+        }
+    } else {
+        this->unk58 += 0xF00;
+        f->time = this->unk58;
+        init = 0;
+    }
+    f->b1 = false;
+    f->rate = 48000;
+    f->b0 = pkt->hasTime;
+    f->unk8 = pkt->unk8;
+    f->unk20 = 0xF00;
+    if (sceMpegAtracDecode(this->mpeg, au, f->buf, init) != 0) {
+        this->q.Remove(f);
+        return 0;
+    }
+    if (this->unk50 < 0xBBB) {
+        if (this->unk5D) {
+            this->unk5D = false;
+            f->b0 = true;
+        }
+        if (this->unk54 != 0) {
+            if (this->unk54 <= 0xF00) {
+                f->b1 = true;
+                this->sink->v21(f->unk8);
+                while (this->head != NULL) {
+                    this->sink->Put(this->head);
+                    this->head = this->head->next;
+                }
+                this->tail = &this->head;
+                this->unk54 = 0;
+            } else {
+                this->unk54 -= 0xF00;
+            }
+            func_0002BF9C(this->queue, (s32)f);
+        }
+    } else {
+        this->unk5D = true;
+        this->q.Remove(f);
+        if (this->unk50 < 0xF00) {
+            this->unk50 = 0;
+        } else {
+            this->unk50 -= 0xF00;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 sceMpegAtracDecode(void *mpeg, void *au, void *buf, s32 init);
+#endif
+
+#if FW_VERSION == 150
+extern "C" void func_0002BF9C(u8 *a0, s32);
+#endif
+
+#if FW_VERSION == 152
+extern "C" void func_0002BF9C(u8 *a0, s32);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 Obj35644::Method_35AA8(AtracAu_35AA8 *pkt) {
+    void *au = pkt->au;
+
+    if (pkt == NULL) {
+        *(s32 *)pkt = 0;
+    } else if (au == NULL) {
+        *(s32 *)au = 0;
+    }
+    Node60_35644 *f = this->q.Alloc();
+    s32 init;
+    if (pkt->hasTime) {
+        init = 1;
+        f->time = pkt->time;
+        this->unk58 = pkt->time;
+        if (this->unk50 < 0xF00) {
+            this->unk50 = 0xF00;
+        }
+    } else {
+        this->unk58 += 0xF00;
+        f->time = this->unk58;
+        init = 0;
+    }
+    f->b1 = false;
+    f->rate = 48000;
+    f->b0 = pkt->hasTime;
+    f->unk8 = pkt->unk8;
+    f->unk20 = 0xF00;
+    if (sceMpegAtracDecode(this->mpeg, au, f->buf, init) != 0) {
+        this->q.Remove(f);
+        return 0;
+    }
+    if (this->unk50 < 0xBBB) {
+        if (this->unk5D) {
+            this->unk5D = false;
+            f->b0 = true;
+        }
+        if (this->unk54 != 0) {
+            if (this->unk54 <= 0xF00) {
+                f->b1 = true;
+                this->sink->v21(f->unk8);
+                this->listLock.Lock();
+                while (this->head != NULL) {
+                    this->sink->Put(this->head);
+                    this->head = this->head->next;
+                }
+                this->tail = &this->head;
+                this->listLock.Unlock();
+                this->unk54 = 0;
+            } else {
+                this->unk54 -= 0xF00;
+            }
+            func_0002BF9C(this->queue, (s32)f);
+        } else {
+            this->q.Remove(f);
+        }
+    } else {
+        this->unk5D = true;
+        this->q.Remove(f);
+        if (this->unk50 < 0xF00) {
+            this->unk50 = 0;
+        } else {
+            this->unk50 -= 0xF00;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_00044DF0);
 
 INCLUDE_RODATA("nonmatchings/video_plugin_100_32390", D_00044E08);

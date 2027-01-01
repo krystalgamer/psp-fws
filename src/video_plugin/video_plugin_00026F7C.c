@@ -9,6 +9,151 @@
 #include "common.h"
 #include "video_plugin_decls.h"
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
+struct Sub272D0 {
+    u8 pad0[0x10];
+    u8 *f10;
+};
+/* a coded subtitle picture */
+struct Node28D68 {
+    bool first;
+    u32 f00;
+    u32 f04;
+    u32 f08;
+    Sub272D0 *f0C;
+    Node28D68 *next;
+};
+struct Sink28D68 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24();
+#if FW_VERSION >= 150
+    virtual void v25();
+#endif
+    virtual void Put(Node28D68 *);
+};
+/* the free pictures, and behind them those in use */
+struct Pool28D68 {
+    void **data;
+    u8 pad04[4];
+    volatile u32 count;
+    volatile u32 cap;
+    s32 m10;
+    u8 pad14[4];
+    CMutex mtx;
+    void *Alloc() {
+        void *f;
+        mtx.Lock();
+        if (count < cap) {
+            f = data[count++];
+        } else {
+            f = 0;
+        }
+        mtx.Unlock();
+        return f;
+    }
+    void Remove(void *val) {
+        mtx.Lock();
+        for (u32 i = 0; i < count; i++) {
+            if (data[i] == val) {
+                void *v = data[i];
+                u32 n = count;
+                count--;
+                u32 c = count;
+                data[i] = data[n - 1];
+                data[c] = v;
+                break;
+            }
+        }
+        mtx.Unlock();
+    }
+    bool Full() const { return count >= cap; }
+    void Clear() { count = 0; }
+};
+struct Obj28D68 {
+    u8 pad00[0x44];
+    Sink28D68 *sink;
+    CMutex mtx;
+#if FW_VERSION >= 150
+    CMutex listMtx;
+    u8 pad58[4];
+#else
+    u8 pad50;
+    bool skip;              /* drop the nodes up to the next one with `first` */
+    u8 pad52[2];
+#endif
+    Node28D68 *head;
+    Node28D68 **tail;
+    u8 items[0x188];
+    Pool28D68 pool;
+    s32 done;
+    void Append(Node28D68 *n) {
+        *tail = n;
+        tail = &n->next;
+        n->next = 0;
+    }
+    /* decodes the first waiting picture */
+    void Next() {
+#if FW_VERSION >= 150
+        listMtx.Lock();
+#endif
+        Node28D68 *n = head;
+        if (n != 0) {
+            head = n->next;
+            if (head == 0) {
+                tail = &head;
+            }
+#if FW_VERSION >= 150
+            listMtx.Unlock();
+#endif
+            Method_2911C(n);
+            sink->Put(n);
+        }
+#if FW_VERSION >= 150
+        else {
+            listMtx.Unlock();
+        }
+#endif
+    }
+    void Method_28D68(u32 cmd, Node28D68 *item);
+#if FW_VERSION < 150
+    s32 Flush();
+#endif
+    s32 Method_2911C(Node28D68 *req);
+};
+struct Item272D0 {
+    u32 f00;
+    u32 f04;
+    s32 f08;
+    u16 f0C;
+    u16 f0E;
+    u32 f10;
+    u32 f14;
+    u32 f18;
+    u8 f1C[0x40];
+    void *f5C;
+    u32 f60;
+    u16 f64;
+    u16 f66;
+    u32 f68;
+    u32 f6C;
+    u32 f70;
+    u8 f74[0x40];
+    void *fB4;
+    u32 fB8;
+    u32 fBC;
+};
+extern "C" {
+s32 func_0002F3C8(void *, void *, u32, void *);
+void sceMpeg_988E9E12(s32, void *, void *);
+void func_0002BF9C(u8 *a0, s32);
+}
+#endif
+
 #if FW_VERSION == 103
 struct Inner2189C {
     ~Inner2189C() { func_00024F10((M2C_UNK **)this); }
@@ -179,7 +324,42 @@ extern "C" void func_00028510(ListOwnerfunc_00028510 *owner) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00028530);
+void Obj28D68::Method_28D68(u32 cmd, Node28D68 *item) {
+    switch (cmd) {
+    case 4: {
+        mtx.Lock();
+        Node28D68 *n = item;
+        if (skip) {
+            if (!item->first) {
+                mtx.Unlock();
+                break;
+            }
+            skip = false;
+        }
+        if (pool.Full()) {
+            Append(item);
+        } else {
+            if (head != 0) {
+                Append(item);
+                n = head;
+                head = n->next;
+            }
+            Method_2911C(item);     /* not `n`: reproduces the original source */
+            sink->Put(n);
+        }
+        mtx.Unlock();
+        break;
+    }
+    case 5:
+        mtx.Lock();
+        pool.Remove(item);
+        Next();
+        mtx.Unlock();
+        break;
+    case 0:
+        break;
+    }
+}
 
 void func_0002714C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     func_0002722C(arg0, arg3);
@@ -187,7 +367,15 @@ void func_0002714C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 s32 func_00027168(u8 *a) { u8 *p = a + (0x44 + LAYOUT_103_P4); ((void (*)(u8 *))func_0002C600)(p); a[(0x4C + LAYOUT_103_P4 + LAYOUT_150_P8)] = 1; ((void (*)(u8 *))func_0002C61C)(p); return 0; }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00028760);
+s32 Obj28D68::Flush() {
+    mtx.Lock();
+    head = 0;
+    tail = &head;
+    skip = true;
+    pool.Clear();
+    mtx.Unlock();
+    return 0;
+}
 
 s32 func_000271E8(VideoWorkerCtrl *arg0) {
     s32 temp_s1;
@@ -227,7 +415,70 @@ s32 func_000290F0(VideoStateObj *arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_000288A4);
+s32 Obj28D68::Method_2911C(Node28D68 *req) {
+    u8 *clut = 0;
+    Item272D0 *item;
+    Sub272D0 *sub = req->f0C;
+    u8 *p = sub->f10;
+
+    item = (Item272D0 *)pool.Alloc();
+
+    item->f00 = req->f00;
+    item->f04 = req->f04;
+    item->fBC = req->f08;
+
+    u8 b = p[0xD];
+    s32 mode = (b & 2) ? 2 : 1;
+    item->f08 = mode;
+    s32 hasClut = b & 1;
+    u32 hi = p[0xD] >> 4;
+    p += 0xE;
+    item->f70 = hi;
+    item->f18 = hi;
+
+    item->f0C = (p[0] << 8) + p[1];
+    item->f0E = (p[2] << 8) + p[3];
+    p += 4;
+
+    u8 *p2;
+    if (mode == 2) {
+        item->f64 = (p[0] << 8) + p[1];
+        item->f66 = (p[2] << 8) + p[3];
+        p += 4;
+        p2 = sub->f10 + ((p[0] << 8) + p[1]);
+        p += 2;
+    } else {
+        item->f64 = 0;
+        p += 2;
+        p2 = 0;
+        item->f66 = 0;
+    }
+
+    if (hasClut != 0) {
+        clut = p;
+        p += 0x40;
+    }
+
+    s32 ret = func_0002F3C8(p, item->f5C, 0x29220, &item->f10);
+    if (ret == 0 && item->f08 == 2) {
+        ret = func_0002F3C8(p2, item->fB4, 0x29220, &item->f68);
+    }
+
+    if (hasClut != 0) {
+        sceMpeg_988E9E12(0x10, clut, item->f1C);
+        if (item->f08 == 2) {
+            sce_paf_private_memcpy(item->f74, item->f1C, 0x40);
+        }
+    }
+
+    for (s32 i = 0; i < 16; i++) {}
+    if (ret == 0) {
+        func_0002BF9C((u8 *)&done, (s32)item);
+    } else {
+        pool.Remove(item);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -375,7 +626,26 @@ void func_00028D48(VideoListHead *arg0) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_00028D68);
+void Obj28D68::Method_28D68(u32 cmd, Node28D68 *item) {
+    switch (cmd) {
+    case 4: {
+        mtx.Lock();
+        if (!pool.Full()) {
+            Next();
+        }
+        mtx.Unlock();
+        break;
+    }
+    case 5:
+        mtx.Lock();
+        pool.Remove(item);
+        Next();
+        mtx.Unlock();
+        break;
+    case 0:
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -443,7 +713,7 @@ s32 func_000272A4(VideoStateObj *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION == 100
 struct Pool272D0 {
     void **items;
     u32 f04;
@@ -667,7 +937,70 @@ s32 func_000290F0(VideoStateObj *arg0, s32 arg1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00026F7C", func_0002911C);
+s32 Obj28D68::Method_2911C(Node28D68 *req) {
+    u8 *clut = 0;
+    Item272D0 *item;
+    Sub272D0 *sub = req->f0C;
+    u8 *p = sub->f10;
+
+    item = (Item272D0 *)pool.Alloc();
+
+    item->f00 = req->f00;
+    item->f04 = req->f04;
+    item->fBC = req->f08;
+
+    u8 b = p[0xD];
+    s32 mode = (b & 2) ? 2 : 1;
+    item->f08 = mode;
+    s32 hasClut = b & 1;
+    u32 hi = p[0xD] >> 4;
+    p += 0xE;
+    item->f70 = hi;
+    item->f18 = hi;
+
+    item->f0C = (p[0] << 8) + p[1];
+    item->f0E = (p[2] << 8) + p[3];
+    p += 4;
+
+    u8 *p2;
+    if (mode == 2) {
+        item->f64 = (p[0] << 8) + p[1];
+        item->f66 = (p[2] << 8) + p[3];
+        p += 4;
+        p2 = sub->f10 + ((p[0] << 8) + p[1]);
+        p += 2;
+    } else {
+        item->f64 = 0;
+        p += 2;
+        p2 = 0;
+        item->f66 = 0;
+    }
+
+    if (hasClut != 0) {
+        clut = p;
+        p += 0x40;
+    }
+
+    s32 ret = func_0002F3C8(p, item->f5C, 0x29220, &item->f10);
+    if (ret == 0 && item->f08 == 2) {
+        ret = func_0002F3C8(p2, item->fB4, 0x29220, &item->f68);
+    }
+
+    if (hasClut != 0) {
+        sceMpeg_988E9E12(0x10, clut, item->f1C);
+        if (item->f08 == 2) {
+            sce_paf_private_memcpy(item->f74, item->f1C, 0x40);
+        }
+    }
+
+    for (s32 i = 0; i < 16; i++) {}
+    if (ret == 0) {
+        func_0002BF9C((u8 *)&done, (s32)item);
+    } else {
+        pool.Remove(item);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

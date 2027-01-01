@@ -520,9 +520,45 @@ s32 paf::PhXmBar::SetBarStyleVec4(u32 style, vec4 const &v) {
 #endif
 
 #if FW_VERSION >= 151
-INCLUDE_ASM("nonmatchings/paf_099748", _ZN3paf7PhXmBar14SetBarStyleIntEji);
+s32 paf::PhXmBar::SetBarStyleInt(u32 style, s32 v) {
+    u32 id = style & 0xFFFF;
+    s32 ret;
+    if ((s32) id < 0x2F) {
+        ret = paf::PhWidget::SetStyle(id, v);
+    } else {
+        ret = -1;
+        if ((s32) id < 0x4F) {
+            u32 column = style >> 24;
+            u32 part = (style >> 16) & 0xFF;
+            if (part == 0xFF) {
+                part = 0xFFFF;
+            }
+            PhXmBar **child = columns + column;
+            ret = (*child)->vfunc6C((part << 16) | id, v);
+        }
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/paf_099748", _ZN3paf7PhXmBar15SetBarStyleVec4EjRK4vec4);
+s32 paf::PhXmBar::SetBarStyleVec4(u32 style, vec4 const &v) {
+    u32 id = style & 0xFFFF;
+    s32 ret;
+    if ((s32) id < 0x2F) {
+        ret = paf::PhWidget::SetStyle(id, v);
+    } else {
+        ret = -1;
+        if ((s32) id < 0x4F) {
+            u32 column = style >> 24;
+            u32 part = (style >> 16) & 0xFF;
+            if (part == 0xFF) {
+                part = 0xFFFF;
+            }
+            PhXmBar **child = columns + column;
+            ret = (*child)->vfunc74((part << 16) | id, v);
+        }
+    }
+    return ret;
+}
 #endif
 
 struct PhXmBar_StyleGet : paf::PhXmBar {
@@ -600,7 +636,25 @@ s32 paf::PhXmBar::SetBarStyleFloat(u32 style, float v) {
     return -1;
 }
 #else
-INCLUDE_ASM("nonmatchings/paf_099748", _ZN3paf7PhXmBar16SetBarStyleFloatEjf);
+s32 paf::PhXmBar::SetBarStyleFloat(u32 style, float v) {
+    u32 id = style & 0xFFFF;
+    s32 ret;
+    if ((s32) id < 0x2F) {
+        ret = paf::PhWidget::SetStyle(id, (s32) id);    /* not v: original slip */
+    } else {
+        ret = -1;
+        if ((s32) id < 0x4F) {
+            u32 column = style >> 24;
+            u32 part = (style >> 16) & 0xFF;
+            if (part == 0xFF) {
+                part = 0xFFFF;
+            }
+            PhXmBar **child = columns + column;
+            ret = (*child)->vfunc70((part << 16) | id, v);
+        }
+    }
+    return ret;
+}
 #endif
 
 void paf::PhXmBar::SelectIn(float a, float b, float c) {

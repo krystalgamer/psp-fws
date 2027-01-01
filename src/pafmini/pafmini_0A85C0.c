@@ -1221,7 +1221,107 @@ extern "C" s32 func_0008EE84(char *obj) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_0A85C0", func_0008EF28);
+struct FreeNodeAB40C_150 {
+    u32 pad0;
+    FreeNodeAB40C_150 *prev;
+    FreeNodeAB40C_150 *next;
+    u32 size;
+};
+struct AllocAB40C_150 {         /* the VRAM heap (D_000E20E8) */
+    u32 align;
+    u32 pad4;
+    u32 freeBytes;
+    FreeNodeAB40C_150 head;
+    void *endPtr;
+    s32 sema;
+};
+struct Pool_8EF28 {
+    u8 pad0[0x24];
+    u8 f24;
+    s32 Cleanup();
+};
+struct Surf_8EF28 {
+    u8 pad0[0x28];
+    s32 state28;
+    u8 pad2C[0x14];
+    s32 f40;
+    s32 f44;
+    s32 f48;
+    u8 pad4C[0xC];
+    void *f58;
+    s32 f5C;
+    void *f60;
+};
+extern "C" u8 *func_000AA6B8(u32);
+extern "C" void func_000A9C14(void *);
+extern "C" void func_000AB080(void *, void *, void *, s32);
+extern "C" void func_000A9CA4(int, LinkNode_FC30 *);
+
+extern "C" u32 sceKernelGetSystemTimeLow(void);
+
+static inline bool InHeap_8EF28(AllocAB40C_150 *heap, void *p) {
+    return !((u32) p < (u32) heap->head.next || (u32) p >= (u32) heap->endPtr);
+}
+static inline u32 FreeBytes_8EF28(AllocAB40C_150 *heap) {
+    return heap->freeBytes;
+}
+s32 Pool_8EF28::Cleanup() {
+    bool timeout = false;
+    PafSemaLock lk(&D_0010FC40);
+    u32 start = sceKernelGetSystemTimeLow();
+    if (!this->f24) {
+        return 0x65;
+    }
+    if (D_0010FC2C == this) {
+        bool avail = *(bool *) &D_000E20C8;
+        LinkNode_FC30 *n = D_0010FC30.b;
+        Surf_8EF28 *s;
+        for (; n != &D_0010FC30; n = n->b) {
+            if (n == &D_0010FC38) {
+                n = n->b;
+                D_0010FC38.a->b = D_0010FC38.b;
+                D_0010FC38.b->a = D_0010FC38.a;
+                break;
+            }
+            s = n ? (Surf_8EF28 *)((u8 *)n - 0x10) : 0;
+            if (s->state28 != 0) {
+                s->state28 = 1;
+            }
+            if (!timeout && s->state28 == 1 && s->f60 == 0 && *(bool *) &D_000E20C8
+                    && !InHeap_8EF28((AllocAB40C_150 *) &D_000E20E8, s->f58)
+                    && (u32) (s->f40 * s->f48) <= FreeBytes_8EF28((AllocAB40C_150 *) &D_000E20E8)) {
+                func_0008F824((struct PafSurfaceObj *)s);
+                if (s->f60 == 0) {
+                    func_000A9CA4(1, n->b);
+                    func_0008F824((struct PafSurfaceObj *)s);
+                    if (s->f60 == 0) {
+                        avail = false;
+                    }
+                }
+                {
+                    PafSemaLock lk2((s32 *)func_000AA6B8((u32)s->f60));
+                    if (s->f60 != 0) {
+                        func_000AB080(this, s->f60, s->f58, s->f40 * s->f48);
+                    }
+                    if (sceKernelGetSystemTimeLow() - start > 4000) {
+                        timeout = true;
+                    }
+                }
+            }
+        }
+        *(bool *) &D_000E20C8 = avail;
+        for (; n != &D_0010FC30; n = n->b) {
+            s = n ? (Surf_8EF28 *)((u8 *)n - 0x10) : 0;
+            if (s->state28 == 1) {
+                s->state28 = 2;
+                func_000A9C14(s);
+            } else if (s->state28 == 2) {
+                break;
+            }
+        }
+    }
+    return 0;
+}
 
 int paf::Surface::Lock() {
     PafSemaLock lock(&D_0010FC44);
@@ -1994,8 +2094,6 @@ void func_000AB364(struct PafSemaPool *arg0) {
     sceKernelDeleteSema(arg0->sema);
 }
 
-struct FreeNodeAB40C_150 { u32 pad0; FreeNodeAB40C_150 *prev; FreeNodeAB40C_150 *next; u32 size; };
-struct AllocAB40C_150 { u32 align; u32 pad4; u32 freeBytes; FreeNodeAB40C_150 head; void *endPtr; s32 sema; };
 extern "C" s32 func_00091848(AllocAB40C_150 *p, FreeNodeAB40C_150 *a, u32 size) {
     SemaLockAB40C lock(&p->sema);
     if (a != 0 && size != 0) {
@@ -2010,7 +2108,6 @@ extern "C" s32 func_00091848(AllocAB40C_150 *p, FreeNodeAB40C_150 *a, u32 size) 
     }
 }
 
-#if FW_VERSION == 150
 struct Surf_AB40C_150 { s32 Method(s32 align_, s32 size_); };
 s32 Surf_AB40C_150::Method(s32 align_, s32 size_) {
     AllocAB40C_150 *self = (AllocAB40C_150 *)((s32)this);
@@ -2021,10 +2118,9 @@ s32 Surf_AB40C_150::Method(s32 align_, s32 size_) {
     size_ = ((u32)size_ + minAlign - 1) & -minAlign;
     if ((u32)align_ < minAlign) align_ = minAlign;
     FreeNodeAB40C_150 *head = &self->head;
-    u32 mask = -(u32)align_;
     for (; p != head; p = p->next) {
         if (p->size >= (u32)size_) {
-            FreeNodeAB40C_150 *aligned = (FreeNodeAB40C_150 *)(((u32)p + (u32)align_ - 1) & mask);
+            FreeNodeAB40C_150 *aligned = (FreeNodeAB40C_150 *)(((u32)p + (u32)align_ - 1) & -(u32)align_);
             u32 pad = (u32)(aligned - p);
             if (p->size >= (u32)size_ + pad) {
                 if (pad == 0) {
@@ -2052,9 +2148,6 @@ s32 Surf_AB40C_150::Method(s32 align_, s32 size_) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("nonmatchings/pafmini_0A85C0", func_000AB40C);
-#endif
 
 struct FreeNodeAB580_150 { u32 pad0; FreeNodeAB580_150 *prev; FreeNodeAB580_150 *next; u32 size; };
 struct AllocAB580_150 { u32 align; u32 pad4; u32 freeBytes; FreeNodeAB580_150 head; void *endPtr; s32 sema; };

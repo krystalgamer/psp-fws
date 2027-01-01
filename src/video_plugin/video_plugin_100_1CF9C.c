@@ -190,7 +190,7 @@ extern "C" void func_0001DB58(Class_00043250 *t, u32 flags) {
         FLUSH_550((s32)&t->m550);
     if (flags & 0x40)
 #if FW_VERSION >= 150
-        t->m764->v2();
+        t->m764->v3_150();
 #elif FW_VERSION == 103
         func_0003CBF8((struct Obj3A028 *)t->m764);
 #else
@@ -424,7 +424,7 @@ struct PlayObj1E9DC {
 };
 extern "C" void func_00028C2C(char *a0);
 extern "C" void func_00036328(void *);
-extern "C" void func_000372F0(void *, s32);
+extern "C" s32 func_000372F0(void *, s32);
 extern "C" void func_00037238(void *, s32);
 extern "C" void func_00028D60(void *, s32);
 
@@ -883,7 +883,7 @@ skip:
 #endif
 
 #if FW_VERSION < 201
-extern "C" void func_000372F0(void *, s32);
+extern "C" s32 func_000372F0(void *, s32);
 #endif
 
 #if FW_VERSION == 100
@@ -1919,6 +1919,7 @@ struct Demux206DC {
 #if FW_VERSION >= 150
     virtual void v18_150();
 #endif
+    /* stream selection (names inferred) */
     virtual s32 SetVideo(s32);
     virtual s32 SetAudio(s32);
     virtual s32 SetSubtitle(s32);
@@ -2359,115 +2360,71 @@ extern "C" s32 func_00020A40(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s3
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00020B48);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* the player as seen by the functions below: the picture engine, its A/V device and two saved positions */
+enum PlayState21018 { PLAY_STATE_21018_PLAY = 0, PLAY_STATE_21018_PAUSE = 2 };
+struct ClipEnd21018 {
+    s32 title;
+    PlayState21018 state;
+    S40 param;              /* w[9] = position */
+    bool valid;
+};
+struct Engine21018 {
+    u8 pad00[0x44];
+    s32 engine[0x52];       /* 0x44 */
+#if FW_VERSION >= 150
+    s32 sync[0x25];         /* 0x18C */
+    s32 output[0x28];       /* 0x220 */
+    s32 picQueue[0x60];     /* 0x2C0 */
+    s32 atrac[0x53];        /* 0x440 */
+    s32 nodeQueue[0x88];    /* 0x58C */
+#else
+    s32 sync[0x23];         /* 0x18C */
+    s32 output[0x162];      /* 0x218 */
+#endif
+    Class_00043250_Hdl *dev;
+    Class_00043250_Hdl2 *titles;
+    u8 pad7A8[8];
+    s32 evf[2];
+    volatile s32 mode;      /* play mode, -3..3 */
+    u8 pad7BC[0x28];
+    ClipEnd21018 next;      /* 0x7E4 */
+    ClipEnd21018 current;   /* 0x818 */
+    bool repeat;            /* 0x84C */
+    u8 pad84D[0x14B];
+    s32 repeatPos;          /* 0x998 */
+    u8 pad99C[0x10];
+    Class_00043250_Obs *obs;
+    Class_00043250_Sub *Engine() { return (Class_00043250_Sub *) engine; }
+    Class_00043B98 *Sync() { return (Class_00043B98 *) sync; }
+    Class_00044F70 *Output() { return (Class_00044F70 *) output; }
+    s32 SavePosition(ClipEnd21018 *dst);
+    void OnCommand(s32 cmd);
+    /* names as in 1.00 (Class_00043250) */
+    s32 Method_1F088();
+    s32 Method_1F0FC(s32 mode);
+    s32 Method_1F1F8(s32 mode);
+    s32 Method_1F2E8();
+    s32 SetSpeed(s32 mode, s32 speed);
+    s32 StartPlay(s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param);
+    s32 StartPlayAt(s32 title, s32 pos, s32 startMode, s32 playMode, S40 param);
+};
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00021068);
-
-s32 ChapterSelf1EDBC::PrevChapter() {
-    ChapterSelf1EDBC *self = this;
-    s32 ret = 0x101;
-    ChapterSub1EDBC *sub = &self->f40;
-    if (sub->f60 != 3) {
-        u32 title, chap, curTime, chapTime;
-        ret = func_0003797C((Class_00043250_Sub *) sub, (s32 *) &title);
-        if (ret == 0) {
-            ret = func_00037A34((Class_00043250_Sub *) sub, (s32 *) &chap);
-            if (ret == 0) {
-                ret = func_0003790C((Class_00043250_Sub *) sub, (s32 *) &curTime);
-                if (ret == 0) {
-                    ret = self->f768->v30(chap, &chapTime);
-                    if (ret == 0) {
-                        if (curTime - chapTime <= 0x15F8F) {
-                            if (chap == 1) {
-                                ret = 0x101;
-                            } else {
-                                chap--;
-                            }
-                        }
-                        if (ret == 0) {
-                            ChapterDst1EDBC dst;
-                            ChapterInfo1EDBC src;
-                            ret = self->f764->v24(&src);
-                            if (ret == 0) {
-                                dst.f0 = src.f0;
-                                dst.f4 = src.f4;
-                                dst.f8 = src.f8;
-                                dst.fC = src.fC;
-                                dst.f18 = src.f10;
-                                dst.f1C = src.f14;
-                                dst.f10 = (src.f8 != 0) ? (s32) self->m200.IsAudible() : 0;
-                                dst.f14 = 2;
-                                dst.f20 = (src.f10 != 0) ? (s32) self->m178.IsBusy() : 0;
-                            }
-                            if (ret == 0) {
-                                ret = self->v6C(title, chap, 0, self->f774 == 0, &dst);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-    return ret;
+extern "C" {
+s32 func_0002E6C4(s32 *, s32, s32, s32);
+s32 func_00039C2C(Class_00043250_Sub *);
+s32 func_00039D34(Class_00043250_Sub *);
+s32 func_00039E2C(Class_00043250_Sub *);
+s32 func_00039F2C(Class_00043250_Sub *, s32, s32);
+s32 func_00038BE0(s32 *, s32);
+#if FW_VERSION >= 150
+void func_00029E1C(s32 *);
+void func_00028F50(s32 *);
+void func_0002ACBC(s32 *);
+void func_00039364(s32 *);
+void func_0003A244(s32 *);
+#endif
 }
-
-s32 ChapterSelf1EDBC::NextChapter() {
-    ChapterSelf1EDBC *self = this;
-    s32 ret = 0x102;
-    ChapterSub1EDBC *sub = &self->f40;
-    if (sub->f60 != 3) {
-        u32 title, chap;
-        ret = func_0003797C((Class_00043250_Sub *) sub, (s32 *) &title);
-        if (ret == 0) {
-            ret = func_00037A34((Class_00043250_Sub *) sub, (s32 *) &chap);
-            if (ret == 0) {
-                if (chap >= self->f768->v38()) {
-                    ret = 0x102;
-                }
-                if (ret == 0) {
-                    chap++;
-                    ChapterDst1EDBC dst;
-                    ChapterInfo1EDBC src;
-                    ret = self->f764->v24(&src);
-                    if (ret == 0) {
-                        dst.f0 = src.f0;
-                        dst.f4 = src.f4;
-                        dst.f8 = src.f8;
-                        dst.fC = src.fC;
-                        dst.f18 = src.f10;
-                        dst.f1C = src.f14;
-                        dst.f10 = (src.f8 != 0) ? (s32) self->m200.IsAudible() : 0;
-                        dst.f14 = 2;
-                        dst.f20 = (src.f10 != 0) ? (s32) self->m178.IsBusy() : 0;
-                    }
-                    if (ret == 0) {
-                        ret = self->v6C(title, chap, 0, self->f774 == 0, &dst);
-                    }
-                }
-            }
-        }
-    }
-    return ret;
-}
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_000217A0);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0002185C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_000219D8);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00021B3C_v150);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00021AAC);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00021BFC);
 #endif
 
 #if FW_VERSION == 103
@@ -2508,11 +2465,266 @@ extern "C" s32 func_00020328(PlayerEngineEvents *obj, s32 a1, s32 a2, s32 a3, s3
     }
     return ret;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00020430);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 Engine21018::StartPlayAt(s32 title, s32 pos, s32 startMode, s32 playMode, S40 param) {
+    Engine21018 *self = this;
+    switch (startMode) {
+    case 3:
+        if (self->next.valid) {
+            param = self->next.param;
+            title = self->next.title;
+            pos = self->next.param.w[9];
+            playMode = self->next.state == PLAY_STATE_21018_PLAY;
+        }
+        self->current = self->next;
+        self->next.valid = false;
+        break;
+    case 1:
+        self->SavePosition(&self->next);
+        self->current.valid = false;
+        break;
+    case 2:
+        self->next.valid = false;
+        self->current.valid = false;
+        break;
+    case 0:
+    default:
+        self->SavePosition(&self->current);
+        break;
+    }
+    Class_00043250_Sub *sub40 = self->Engine();
+    s32 curState = sub40->m60;
+    if (title == 0 || self->titles->v2() < title) {
+        return 1;
+    }
+    s32 curTitle;
+    if (curState == 3) {
+        curTitle = 1;
+    } else {
+        func_0003797C(sub40, &curTitle);
+    }
+    if (title == -1) {
+        title = curTitle;
+    }
+    if (pos == -1) {
+        if (title != curTitle || curState == 3) {
+            pos = 0;
+        } else {
+            func_0003790C(sub40, &pos);
+        }
+    }
+    if (title != curTitle || curState == 3) {
+        if (param.w[4] == -1) {
+            param.w[4] = 1;
+        }
+        if (param.w[8] == -1) {
+            param.w[8] = 1;
+        }
+    }
+    s32 nextState;
+    s32 p48, p4C;
+    switch (playMode) {
+    case 0:
+        self->mode = 2;
+        p4C = 1;
+        p48 = 0;
+        nextState = 0;
+        break;
+    case 1:
+        p4C = 1;
+        self->mode = 0;
+        p48 = 0;
+        nextState = 2;
+        break;
+    case 2:
+        nextState = (curState == 2) ? 2 : 0;
+        self->dev->v8(&p48, &p4C);
+        break;
+    default:
+        nextState = sub40->m60;
+        break;
+    }
+    if (curState == 3) {
+        func_00028C2C((char *) self->sync);
+        func_00036328(self->output);
+    } else {
+        self->dev->v4();
+        func_000372F0(sub40, 0);
+#if FW_VERSION >= 150
+        func_00029E1C(self->picQueue);
+        func_00028F50(self->nodeQueue);
+        func_0002ACBC(self->sync);
+        func_00039364(self->atrac);
+        func_0003A244(self->output);
+#endif
+    }
+    func_00037238(sub40, nextState);
+    self->dev->v7(p48, p4C);
+    param.w[0] = (u8) param.w[0];
+    param.w[1] = (u8) param.w[1];
+    param.w[2] = (u8) param.w[2];
+    param.w[3] = (u8) param.w[3];
+    param.w[6] = (u8) param.w[6];
+    param.w[7] = (u8) param.w[7];
+    if (title != curTitle || curState == 3) {
+        if ((param.w[0] << 8) + param.w[1] == 0xFFFF) {
+            param.w[1] = 0xFE;
+        }
+        if ((param.w[2] << 8) + param.w[3] == 0xFFFF) {
+            param.w[3] = 0xFE;
+        }
+        if ((param.w[6] << 8) + param.w[7] == 0xFFFF) {
+            param.w[7] = 0xFE;
+        }
+    }
+    if (param.w[8] != -1) {
+        func_00028D60(self->sync, param.w[8] != 0);
+    }
+    s32 ret = self->dev->v2(title, pos, param.w[0], param.w[1], param.w[2], param.w[3], param.w[6], param.w[7]);
+    if (ret == 0) {
+        switch (param.w[4]) {
+        case -1:
+            break;
+        case 0:
+            func_00038BE0(self->output, 0);
+            break;
+        case 1:
+            func_00038BE0(self->output, 1);
+            break;
+        }
+    } else if (ret == 0x601) {
+        if (self->obs != 0) {
+            Class_00043250_Evt ev = { 3, 0, 0, 0, 6, ret };
+            self->obs->v3(&ev);
+        }
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00020924);
+s32 Engine21018::StartPlay(s32 title, s32 chapter, s32 startMode, s32 playMode, S40 param) {
+    Engine21018 *self = this;
+    switch (startMode) {
+    case 1:
+        self->SavePosition(&self->next);
+        self->current.valid = false;
+        break;
+    case 2:
+        self->next.valid = false;
+        self->current.valid = false;
+        break;
+    case 0:
+    default:
+        self->SavePosition(&self->current);
+        break;
+    }
+    Class_00043250_Sub *sub40 = self->Engine();
+    s32 curState = sub40->m60;
+    if (title == 0 || self->titles->v2() < title) {
+        return 1;
+    }
+    s32 curTitle;
+    if (curState == 3) {
+        curTitle = 1;
+    } else {
+        func_0003797C(sub40, &curTitle);
+    }
+    if (title == -1) {
+        title = curTitle;
+    }
+    if (chapter == -1) {
+        if (title != curTitle || curState == 3) {
+            chapter = 1;
+        } else {
+            func_00037A34(sub40, &chapter);
+        }
+    }
+    if (title != curTitle || curState == 3) {
+        if (param.w[4] == -1) {
+            param.w[4] = 1;
+        }
+        if (param.w[8] == -1) {
+            param.w[8] = 1;
+        }
+    }
+    s32 nextState;
+    switch (playMode) {
+    case 0:
+        self->mode = 2;
+        nextState = 0;
+        break;
+    case 1:
+        self->mode = 0;
+        nextState = 2;
+        break;
+    case 2:
+        nextState = (curState == 2) ? 2 : 0;
+        break;
+    default:
+        nextState = sub40->m60;
+        break;
+    }
+    if (curState == 3) {
+        func_00028C2C((char *) self->sync);
+        func_00036328(self->output);
+    } else {
+#if FW_VERSION >= 150
+        self->dev->v4();
+#endif
+        func_000372F0(sub40, 0);
+#if FW_VERSION >= 150
+        func_00029E1C(self->picQueue);
+        func_00028F50(self->nodeQueue);
+        func_0002ACBC(self->sync);
+        func_00039364(self->atrac);
+        func_0003A244(self->output);
+#endif
+    }
+    func_00037238(sub40, nextState);
+    param.w[0] = (u8) param.w[0];
+    param.w[1] = (u8) param.w[1];
+    param.w[2] = (u8) param.w[2];
+    param.w[3] = (u8) param.w[3];
+    param.w[6] = (u8) param.w[6];
+    param.w[7] = (u8) param.w[7];
+    if (title != curTitle || curState == 3) {
+        if ((param.w[0] << 8) + param.w[1] == 0xFFFF) {
+            param.w[1] = 0xFE;
+        }
+        if ((param.w[2] << 8) + param.w[3] == 0xFFFF) {
+            param.w[3] = 0xFE;
+        }
+        if ((param.w[6] << 8) + param.w[7] == 0xFFFF) {
+            param.w[7] = 0xFE;
+        }
+    }
+    if (param.w[8] != -1) {
+        func_00028D60(self->sync, param.w[8] != 0);
+    }
+    s32 ret = self->dev->v3(title, chapter, param.w[0], param.w[1], param.w[2], param.w[3], param.w[6], param.w[7], sub40->mE8 == 2);
+    if (ret == 0) {
+        switch (param.w[4]) {
+        case -1:
+            break;
+        case 0:
+            func_00038BE0(self->output, 0);
+            break;
+        case 1:
+            func_00038BE0(self->output, 1);
+            break;
+        }
+    } else if (ret == 0x601) {
+        if (self->obs != 0) {
+            Class_00043250_Evt ev = { 3, 0, 0, 0, 6, ret };
+            self->obs->v3(&ev);
+        }
+    }
+    return ret;
+}
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 ChapterSelf1EDBC::PrevChapter() {
     ChapterSelf1EDBC *self = this;
     s32 ret = 0x101;
@@ -2599,16 +2811,412 @@ s32 ChapterSelf1EDBC::NextChapter() {
     }
     return ret;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00021018);
+#if FW_VERSION == 103
+s32 ChapterSelf1EDBC::PrevChapter() {
+    ChapterSelf1EDBC *self = this;
+    s32 ret = 0x101;
+    ChapterSub1EDBC *sub = &self->f40;
+    if (sub->f60 != 3) {
+        u32 title, chap, curTime, chapTime;
+        ret = func_0003797C((Class_00043250_Sub *) sub, (s32 *) &title);
+        if (ret == 0) {
+            ret = func_00037A34((Class_00043250_Sub *) sub, (s32 *) &chap);
+            if (ret == 0) {
+                ret = func_0003790C((Class_00043250_Sub *) sub, (s32 *) &curTime);
+                if (ret == 0) {
+                    ret = self->f768->v30(chap, &chapTime);
+                    if (ret == 0) {
+                        if (curTime - chapTime <= 0x15F8F) {
+                            if (chap == 1) {
+                                ret = 0x101;
+                            } else {
+                                chap--;
+                            }
+                        }
+                        if (ret == 0) {
+                            ChapterDst1EDBC dst;
+                            ChapterInfo1EDBC src;
+                            ret = self->f764->v24(&src);
+                            if (ret == 0) {
+                                dst.f0 = src.f0;
+                                dst.f4 = src.f4;
+                                dst.f8 = src.f8;
+                                dst.fC = src.fC;
+                                dst.f18 = src.f10;
+                                dst.f1C = src.f14;
+                                dst.f10 = (src.f8 != 0) ? (s32) self->m200.IsAudible() : 0;
+                                dst.f14 = 2;
+                                dst.f20 = (src.f10 != 0) ? (s32) self->m178.IsBusy() : 0;
+                            }
+                            if (ret == 0) {
+                                ret = self->v6C(title, chap, 0, self->f774 == 0, &dst);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_000210E0);
+s32 ChapterSelf1EDBC::NextChapter() {
+    ChapterSelf1EDBC *self = this;
+    s32 ret = 0x102;
+    ChapterSub1EDBC *sub = &self->f40;
+    if (sub->f60 != 3) {
+        u32 title, chap;
+        ret = func_0003797C((Class_00043250_Sub *) sub, (s32 *) &title);
+        if (ret == 0) {
+            ret = func_00037A34((Class_00043250_Sub *) sub, (s32 *) &chap);
+            if (ret == 0) {
+                if (chap >= self->f768->v38()) {
+                    ret = 0x102;
+                }
+                if (ret == 0) {
+                    chap++;
+                    ChapterDst1EDBC dst;
+                    ChapterInfo1EDBC src;
+                    ret = self->f764->v24(&src);
+                    if (ret == 0) {
+                        dst.f0 = src.f0;
+                        dst.f4 = src.f4;
+                        dst.f8 = src.f8;
+                        dst.fC = src.fC;
+                        dst.f18 = src.f10;
+                        dst.f1C = src.f14;
+                        dst.f10 = (src.f8 != 0) ? (s32) self->m200.IsAudible() : 0;
+                        dst.f14 = 2;
+                        dst.f20 = (src.f10 != 0) ? (s32) self->m178.IsBusy() : 0;
+                    }
+                    if (ret == 0) {
+                        ret = self->v6C(title, chap, 0, self->f774 == 0, &dst);
+                    }
+                }
+            }
+        }
+    }
+    return ret;
+}
+#endif
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00021234);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 Engine21018::Method_1F088() {
+    Engine21018 *o = this;
+#if FW_VERSION >= 150
+    Class_00043250_Sub *engine = o->Engine();
+    if (engine->m60 == VID_STOPPED) {
+        return 2;
+    }
+#endif
+    if (func_0002E6C4(o->evf, 1, 0x11, 0) == 0) {
+        return 8;
+    }
+#if FW_VERSION >= 150
+    o->dev->v7(0, 1);
+    s32 ret = func_00039D34(engine);
+#else
+    switch (o->mode) {
+    case -3:
+    case -2:
+    case -1:
+    case 3:
+        o->dev->v7(0, 1);
+        break;
+    }
+    s32 ret = func_00039D34(o->Engine());
+#endif
+    if (ret == 0) {
+        o->mode = 0;
+    } else {
+        func_0002E758((VideoStateObj *) o->evf, 1);
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0002136C);
+s32 Engine21018::Method_1F0FC(s32 which) {
+    Engine21018 *o = this;
+    Class_00043250_Evt ev;
+    if (func_0002E6C4(o->evf, 1, 1, 0) == 0) {
+        return 8;
+    }
+    switch (which) {
+    case 1:
+        o->SavePosition(&o->next);
+        if (!o->repeat) {
+            o->current.valid = false;
+        }
+        break;
+    case 2:
+        o->next.valid = false;
+        o->current.valid = false;
+        break;
+    case 0:
+    default:
+        o->SavePosition(&o->current);
+        break;
+    }
+    ev.kind = 3;
+    ev.f = 0;
+    s32 ret = func_0003790C(o->Engine(), &ev.d);
+    o->dev->v4();
+    if (ret == 0) {
+        ret = func_0003797C(o->Engine(), &ev.b);
+    } else {
+        ev.d = 0;
+    }
+    if (ret == 0) {
+        ret = func_00037A34(o->Engine(), &ev.c);
+    } else {
+        ev.b = 0;
+    }
+    if (ret != 0) {
+        ev.c = 0;
+    }
+    ev.e = 6;
+    func_000372F0(o->Engine(), 1);
+#if FW_VERSION >= 150
+    func_00029E1C(o->picQueue);
+    func_00028F50(o->nodeQueue);
+    func_0002ACBC(o->sync);
+    func_00039364(o->atrac);
+    func_0003A244(o->output);
+#endif
+    o->mode = 0;
+    if (o->obs != 0) {
+        o->obs->v3(&ev);
+    }
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00021438);
+s32 Engine21018::Method_1F1F8(s32 which) {
+    Engine21018 *o = this;
+    s32 ret;
+#if FW_VERSION >= 150
+    Class_00043250_Sub *engine = o->Engine();
+    if (engine->m60 == VID_STOPPED) {
+        return 2;
+    }
+#endif
+    if (func_0002E6C4(o->evf, 1, 0x11, 0) == 0) {
+        return 8;
+    }
+#if FW_VERSION >= 150
+    o->dev->v7(0, 1);
+#define PLAY_OK(r) ((r) == 0 || (r) == 2)
+#define PLAY_ENGINE engine
+#else
+    switch (o->mode) {
+    case -3:
+    case -2:
+    case -1:
+    case 3:
+        o->dev->v7(0, 1);
+        break;
+    }
+#define PLAY_OK(r) ((r) == 0)
+#define PLAY_ENGINE o->Engine()
+#endif
+    switch (which) {
+    case 0:
+        ret = func_00039C2C(PLAY_ENGINE);
+        if (PLAY_OK(ret)) {
+            o->mode = 0;
+        }
+        break;
+    case 1:
+        ret = func_00039C2C(PLAY_ENGINE);
+        if (PLAY_OK(ret)) {
+#if FW_VERSION >= 150
+            o->SavePosition(&o->next);
+            o->current.valid = false;
+            o->mode = 0;
+#else
+            o->mode = 0;
+            o->SavePosition(&o->next);
+            o->current.valid = false;
+#endif
+        }
+        break;
+    case 2:
+        ret = func_00039C2C(PLAY_ENGINE);
+        if (PLAY_OK(ret)) {
+            o->mode = 0;
+            o->next.valid = false;
+            o->current.valid = false;
+        }
+        break;
+    default:
+        ret = 1;
+        break;
+    }
+    if (ret != 0) {
+        func_0002E758((VideoStateObj *) o->evf, 1);
+    }
+    return ret;
+}
+
+s32 Engine21018::Method_1F2E8() {
+    Engine21018 *o = this;
+#if FW_VERSION >= 150
+    Class_00043250_Sub *engine = o->Engine();
+    if (engine->m60 == VID_STOPPED) {
+        return 2;
+    }
+#endif
+    if (func_0002E6C4(o->evf, 1, 0x11, 0) == 0) {
+        return 8;
+    }
+#if FW_VERSION >= 150
+    o->dev->v7(0, 1);
+    s32 ret = func_00039E2C(engine);
+#else
+    switch (o->mode) {
+    case -3:
+    case -2:
+    case -1:
+    case 3:
+        o->dev->v7(0, 1);
+        break;
+    }
+    s32 ret = func_00039E2C(o->Engine());
+#endif
+    if (ret == 0) {
+        o->mode = 1;
+    } else {
+        func_0002E758((VideoStateObj *) o->evf, 1);
+    }
+    return ret;
+}
+
+s32 Engine21018::SetSpeed(s32 mode, s32 speed) {
+    Engine21018 *o = this;
+    Tbl4 tbl = D_000431E0;
+    s32 ret = 0;
+    s32 cur;
+    s32 curSpeed;
+    s32 pos;
+    u32 len;
+    if (func_0002E6C4(o->evf, 1, 0x11, 0) == 0) {
+        return 8;
+    }
+    o->dev->v8(&cur, &curSpeed);
+    Class_00043250_Sub *engine = o->Engine();
+    s32 state = engine->m60;
+    if (state == VID_STOPPED) {
+        func_0002E758((VideoStateObj *) o->evf, 1);
+        return 2;
+    }
+    switch (mode) {
+    case 2:
+        switch (state) {
+        case 1:
+        case 2:
+            ret = func_00039F2C(engine, 0, 0);
+            break;
+        case 0:
+            if (cur == 0) {
+                ret = 2;
+            }
+            break;
+        }
+        if (ret == 0 && cur != 0) {
+            o->dev->v7(0, 1);
+        }
+        break;
+    case -3:
+        if (!engine->mE5) {
+            func_0003790C(engine, &pos);
+            o->dev->v9_103(2, &len);
+            if (pos >= len) {
+                func_0002E758((VideoStateObj *) o->evf, 1);
+                return 2;
+            }
+        }
+        switch (state) {
+        case 1:
+        case 2:
+            ret = func_00039F2C(engine, 1, 1);
+            o->mode = 2;
+            break;
+        case 3:
+            ret = 2;
+            break;
+        }
+        if (ret == 0) {
+            if (speed >= 1 && speed <= 3) {
+                o->dev->v7(3, tbl.w[speed]);
+            } else {
+                ret = 1;
+            }
+        }
+        break;
+    case 0:
+        switch (state) {
+        case 0:
+        case 1:
+        case 2:
+            ret = func_00039C2C(engine);
+            break;
+        }
+        if (ret == 0 && cur != 0) {
+            o->dev->v7(0, 1);
+        }
+        break;
+    case 1:
+        switch (state) {
+        case 0:
+        case 2:
+            ret = func_00039E2C(engine);
+            break;
+        case 1:
+            ret = 2;
+            break;
+        }
+        if (ret == 0 && cur != 0) {
+            o->dev->v7(0, 1);
+        }
+        break;
+    case 3:
+        func_0003790C(engine, &pos);
+        o->dev->v9_103(2, &len);
+        if (pos >= len) {
+            func_0002E758((VideoStateObj *) o->evf, 1);
+            return 2;
+        }
+        switch (state) {
+        case 1:
+        case 2:
+            ret = func_00039F2C(engine, 1, 0);
+            if (ret == 0) {
+                o->mode = 2;
+            }
+            break;
+        case 3:
+            ret = 2;
+            break;
+        }
+        if (ret == 0) {
+            if (speed >= 1 && speed <= 3) {
+                o->dev->v7(2, tbl.w[speed]);
+            } else {
+                ret = 1;
+            }
+        }
+        break;
+    default:
+        ret = 1;
+        break;
+    }
+    if (ret == 0) {
+        o->mode = mode;
+    } else {
+        func_0002E758((VideoStateObj *) o->evf, 1);
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -3399,12 +4007,53 @@ void func_00020758(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_0002328C);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* a queued command: 1 = the end of a stop, 2 = repeat */
+void Engine21018::OnCommand(s32 cmd) {
+    Engine21018 *self = this;
+    S40 param = D_0004321C;
+    s32 title, pos;
+    s32 r;
+    switch (cmd) {
+    case 1:
+        sceKernelDelayThread(0x104AD);
+        func_0002E758((VideoStateObj *) self->evf, 1);
+        break;
+    case 2: {
+        Class_00043250_Sub *engine = self->Engine();
+        s32 repeat = engine->mE8;
+        if (repeat == 2) {
+            r = func_0003797C(engine, &title);
+            if (r == 0) {
+                s32 chapter = engine->m10C;
+                r = func_0003790C(engine, &pos);
+                if (r == 0) {
+                    ((Class_00043250 *) self)->v46();
+#if FW_VERSION >= 150
+                    func_0002E6C4(self->evf, 1, 0x11, 0);
 #endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00022A90);
+                    r = self->StartPlay(title, chapter, 0, 0, param);
+                    ((Class_00043250 *) self)->v47();
+                    if (r == 0) {
+                        if (self->obs != 0) {
+                            Class_00043250_Evt ev = { 1, title, chapter, pos, repeat, 0 };
+                            self->obs->v3(&ev);
+                        }
+                    }
+                }
+            }
+        } else if (repeat == 3) {
+            r = func_0003797C(engine, &title);
+            if (r == 0) {
+                ((Class_00043250 *) self)->v46();
+                self->StartPlayAt(title, self->repeatPos, 0, 0, param);
+                ((Class_00043250 *) self)->v47();
+            }
+        }
+        break;
+    }
+    }
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -3441,25 +4090,68 @@ void Class_00043250::Method_2087C(s32 a1, s32 a2, s32 a3) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_000234B8);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* remembers the position being played in *dst */
+s32 Engine21018::SavePosition(ClipEnd21018 *dst) {
+    Engine21018 *self = this;
+    ClipEnd21018 clip;
+    HdlInfo9 in;
+    u32 pos;
+    s32 r = func_0003790C(self->Engine(), &clip.param.w[9]);
+    if (r == 0) {
+        r = self->dev->v9(&in);
+        if (r == 0) {
+            clip.param.w[0] = in.f0;
+            clip.param.w[1] = in.f4;
+            clip.param.w[2] = in.f8;
+            clip.param.w[3] = in.fC;
+            clip.param.w[7] = in.f14;
+            clip.param.w[6] = in.f10;
+            clip.param.w[4] = (in.f8 != 0) ? (s32) self->Output()->IsAudible() : 0;
+            clip.param.w[5] = 2;
+            clip.param.w[8] = (in.f10 != 0) ? (s32) self->Sync()->IsBusy() : 0;
+        }
+        if (r == 0) {
+            r = func_0003797C(self->Engine(), &clip.title);
+            if (r == 0) {
+                self->titles->v24();
+                r = self->titles->v8(&pos, clip.title);
+                self->titles->v25();
+                if (r != 0) {
+                    if (pos > 0xBBB) {
+                        pos -= 0xBBB;
+                    }
+                    if (pos < (u32) clip.param.w[9]) {
+                        clip.param.w[9] = pos;
+                    }
+                }
+                if (r == 0) {
+                    clip.state = (self->mode != 0) ? PLAY_STATE_21018_PAUSE : (PlayState21018) self->mode;
+                }
+                if (r == 0) {
+                    *dst = clip;
+                    dst->valid = true;
+                }
+            }
+        }
+    }
+    return r;
+}
+#endif
 
+#if FW_VERSION == 152
 extern "C" s32 func_00023688(void) {
     return 0;
 }
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00023548_v150);
-
 extern "C" s32 func_00023718(void) {
     return 0;
 }
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_100_1CF9C", func_00022D38);
-
 extern "C" s32 func_00022F08(void) {
     return 0;
 }

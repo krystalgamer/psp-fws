@@ -2409,12 +2409,4 @@ void func_0000A3B0(void) {
         InputDevice_PspHprm_Lock();
     }
 }
-
-s32 func_0000A3EC(void) {
-    if (D_00045A70 != 0) {
-        D_00045A70 = 0;
-        InputDevice_PspPad_Unlock();
-        InputDevice_PspHprm_Unlock();
-    }
-}
 #endif

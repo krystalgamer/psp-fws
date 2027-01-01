@@ -5222,7 +5222,48 @@ extern "C" s32 func_0004A140(Obj4A140 *obj) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 280
+#if FW_VERSION == 152
+extern "C" s32 func_0004A140(Obj4A140 *obj) {
+    if (obj == NULL || obj->m108 == NULL) {
+        return 7;
+    }
+    Sub4A140 *sub = obj->m108;
+    u32 diff = sub->m30->m0C - sub->m20;
+    u32 count = 1;
+    if (diff == 0) {
+        u32 sp0, sp4;
+        if (sub->m14 != sub->m00 + obj->mA0) {
+            func_0004B068((s32)obj, sub->m14, &sp0, &sp4);
+            count = 0;
+            for (u32 i = 0; i < obj->m108->m20; i++) {
+                func_0005CFDC(obj->m108->m1C, i, 0, (s32)&sp4);
+                if (sp4 >= sp0) {
+                    count = i;
+                    break;
+                }
+            }
+        } else {
+            count = sub->m20;
+        }
+        count += diff;
+        if (count >= 2) {
+            count = 1;
+        }
+        if (count == 0) {
+            return 0x5011;
+        }
+    }
+    for (u32 i = 0; i < count; i++) {
+        s32 r = func_0003BB74((s32)obj);
+        if (r != 0) {
+            return r;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_042460", func_0004A140);
 #endif
 

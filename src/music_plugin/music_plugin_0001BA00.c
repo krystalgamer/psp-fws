@@ -266,7 +266,25 @@ s32 Obj1BE08::Method_1BD04() {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C4A8);
+extern "C" s32 func_00018644(s32 db, s32 item, s32 mask);
+#if FW_VERSION < 152
+extern "C" s32 func_0001F2E8_v150(MusicMainObj *arg0, s32 arg1);
+#define PLAYER_STOP_1C4A8 func_0001F2E8_v150
+#else
+#define PLAYER_STOP_1C4A8 func_0001F1AC
+#endif
+/* closes the current group */
+extern "C" void func_0001C4A8(MusicPlayerObj *arg0) {
+    s32 db = arg0->unk04;
+
+    arg0->unk14 = 0;
+    if ((u8) func_00018644(db, arg0->unk08, 1) != 0) {
+        PLAYER_STOP_1C4A8((MusicMainObj *) &D_00066A74, (s32) D_00061FF0);
+        func_00017C30(arg0->unk04, arg0->unk08, 1);
+    }
+    arg0->unk08 = 0;
+    func_0001E880();
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C518);
 #endif

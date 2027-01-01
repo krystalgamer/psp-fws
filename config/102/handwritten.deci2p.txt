@@ -1,0 +1,54 @@
+func_00000000  # mfie/mtie, unfilled delay slots, no frame
+func_0000002C  # mtie, unfilled delay slots, no frame
+func_00000054  # mtie/sync, unfilled delay slots, no frame
+func_0000008C  # same hand-written file as the mfie/mtie stubs around it (function start padded with nops)
+func_00000094  # mfie, unfilled delay slots, no frame
+func_000000A0  # word copy with a trailing nop in every branch slot, in the hand-written mfie/mtie file
+func_0000011C  # word fill with a trailing nop in every branch slot, in the hand-written mfie/mtie file
+func_00000890  # sync, $at as an ordinary register, unfilled delay slots, no frame
+func_000008CC  # sync, $at as an ordinary register, unfilled delay slots, no frame
+func_0000090C  # sync, $at as an ordinary register, unfilled delay slots, no frame
+func_0000094C  # cfc0/eret/mtc0, uses $k0/$k1, $at as an ordinary register, unfilled delay slots, no frame
+func_00000A04  # uses $k0/$k1, $at as an ordinary register, unfilled delay slots, no frame
+func_00000AC0  # eret/mfc0/mtc0, no frame
+func_00000AE8  # ctc0/mfc0, unfilled delay slots, no frame
+func_00000B08  # sets a code register and jumps into the middle of the exception entry (func_00000B28)
+func_00000B18  # sets a code register and jumps into the middle of the exception entry (func_00000B28)
+func_00000B28  # cfc0/eret/mfc0/mtc0/sync, uses $k0/$k1, $at as an ordinary register, unfilled delay slots
+func_00000E3C  # computed-jump table: pairs of `b` + one coprocessor register move per register number, no frame
+func_00000F6C  # computed-jump table: pairs of `b` + one coprocessor register move per register number, no frame
+func_0000106C  # mfc0/mtc0, unfilled delay slots, no frame
+func_0000109C  # computed-jump table: pairs of `b` + one coprocessor register move per register number, no frame
+func_0000119C  # mfc0/mtc0, unfilled delay slots, no frame
+func_000011CC  # computed-jump table: pairs of `b` + one coprocessor register move per register number, no frame
+func_0000135C  # mfc0/mtc0, unfilled delay slots, no frame
+func_0000138C  # computed-jump table: pairs of `b` + one coprocessor register move per register number, no frame
+func_0000148C  # mfc0/mtc0, unfilled delay slots, no frame
+func_000014BC  # computed-jump table: pairs of `b` + one coprocessor register move per register number, no frame
+func_000015BC  # mfc0/mtc0, unfilled delay slots, no frame
+func_000015EC  # computed-jump table: pairs of `b` + one coprocessor register move per register number, no frame
+func_000016EC  # mfc0/mtc0, unfilled delay slots, no frame
+func_0000171C  # computed-jump table: pairs of `b` + one coprocessor register move per register number, no frame
+func_0000181C  # mfc0/mtc0, unfilled delay slots, no frame
+func_0000184C  # computed-jump table: pairs of `b` + one coprocessor register move per register number, no frame
+func_000018CC  # mfc0/mtc0, unfilled delay slots, no frame
+func_000018FC  # computed-jump table: pairs of `b` + one coprocessor register move per register number, no frame
+func_000019FC  # mfc0/mtc0, unfilled delay slots, no frame
+func_00001A2C  # computed-jump table: pairs of `b` + one coprocessor register move per register number, no frame
+func_00001B2C  # mfc0/mtc0, unfilled delay slots, no frame
+func_00001B5C  # computed-jump table: pairs of `b` + one coprocessor register move per register number, no frame
+func_00001C5C  # mfc0/mtc0, unfilled delay slots, no frame
+func_00001C8C  # computed-jump table: pairs of `b` + one coprocessor register move per register number, no frame
+func_00001D8C  # mfc0/mtc0, unfilled delay slots, no frame
+func_00001DBC  # computed-jump table: pairs of `b` + one coprocessor register move per register number, no frame
+func_00001E3C  # one instruction that falls through into func_00001E40
+func_00001E40  # ctc0/mfc0/mtc0, unfilled delay slots, no frame
+func_00001E68  # cfc0/ctc0, unfilled delay slots, no frame
+func_00001E7C  # cfc0/ctc0/mfc0/mtc0, uses $k0/$k1, $at as an ordinary register
+func_0000209C  # mfc0/mtc0, unfilled delay slots, no frame
+func_000020BC  # mfc0/mtc0, unfilled delay slots, no frame
+func_000020D8  # 0x7000003F (dret) in the return slot
+func_000020F0  # reads the debug registers (0x7000003D, mfdr) into $t0-$t7
+func_00002138  # writes the debug registers (0x7080003D, mtdr) from $t0-$t7
+func_00011180  # mtc0 $9 stub behind the compiled code
+func_0001118C  # mfc0 $9 stub behind the compiled code

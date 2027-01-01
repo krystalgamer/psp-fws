@@ -531,7 +531,87 @@ void PhSRender_69608::Setup() {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 200
+extern "C" {
+void func_00109C08(s32 min, s32 mag);    /* sceGuTexFilter */
+void func_00109C40(s32 tfx, s32 tcc);    /* sceGuTexFunc */
+void func_00109CD4(s32 u, s32 v);        /* sceGuTexWrap */
+}
+
+void PhSRender_69608::Setup() {
+    s32 filter = (s32) flags >> 16;
+    u32 a = filter & 0xFFFF;
+    if (a == 0x111) {
+        func_00109C08(7, 1);
+    } else {
+        s32 minFilter = 0;
+        s32 magFilter = 0;
+        if (filter & 1) {
+            magFilter = 1;
+        }
+        if (filter & 0x10) {
+            if (filter & 0x100) {
+                minFilter = 7;
+            } else if (filter & 0x200) {
+                minFilter = 1;
+            } else {
+                minFilter = 5;
+            }
+        } else {
+            if (filter & 0x100) {
+                minFilter = 6;
+            } else if (!(filter & 0x200)) {
+                minFilter = 4;
+            }
+        }
+        func_00109C08(minFilter, magFilter);
+    }
+    u32 f = flags;
+    a = f & 0xFF;
+    a >>= 4;
+    a ^= 1;
+    a &= 1;
+    func_00109C40(f & 1, a);
+    a = blendMode;
+    switch (a) {
+    case 2:
+        sceGuBlendFunc(0, 2, 10, 0, -1);
+        break;
+    case 3:
+        sceGuBlendFunc(2, 2, 10, 0, -1);
+        break;
+    case 7:
+        sceGuBlendFunc(0, 10, 0, 0, 0);
+        break;
+    case 9:
+        sceGuBlendFunc(2, 1, 10, 0, -1);
+        break;
+    case 0:
+    case 1:
+    case 4:
+    case 5:
+    case 6:
+    case 8:
+    default:
+        sceGuBlendFunc(0, 2, 3, 0, 0);
+        break;
+    }
+    s32 g = (s32)flags >> 8;
+    if (g & 1) {
+        if (g & 0x40) {
+            func_00109CD4(1, 1);
+        } else if (g & 0x10) {
+            func_00109CD4(1, 0);
+        } else if (g & 0x20) {
+            func_00109CD4(0, 1);
+        }
+    } else {
+        func_00109CD4(0, 0);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_0BDD58", func_00069608);
+#endif
 #endif
 
 #if FW_VERSION == 100

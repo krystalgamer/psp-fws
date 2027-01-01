@@ -294,7 +294,90 @@ struct PhNumSpin100 {
     int SetVisibleDigit(int n);
 };
 
-INCLUDE_ASM("nonmatchings/pafmini_07EF6C", func_0006443C);
+void PhNumSpin100::UpdateDigits() {
+    if (this->f348 != this->f344) {
+        s32 prevVal = (this->f348 == -1) ? this->f338 : this->f348;
+        s32 curVal = this->f344;
+        u32 prevDigits = this->f6E4[0].size();
+        u32 curDigits = this->f6E4[0].size();
+        float totalWidth = this->f354;
+        if (this->f676) {
+            prevDigits = 0;
+            {
+                s32 v = this->f348;
+                for (u32 i = 0; i < this->f6B4.size(); i++) {
+                    v /= 10;
+                    prevDigits++;
+                    if (v == 0) {
+                        break;
+                    }
+                }
+            }
+            curDigits = 0;
+            totalWidth = 0.0f;
+            {
+                s32 v = this->f344;
+                for (u32 i = 0; i < this->f6B4.size(); i++) {
+                    v /= 10;
+                    totalWidth += this->f6B4[i];
+                    curDigits++;
+                    if (v == 0) {
+                        break;
+                    }
+                }
+            }
+        }
+        float x;
+        x = 0.0f;
+        switch (this->f350 & 0xF) {
+        case 0:
+            x = totalWidth * 0.5f;
+            break;
+        case 1:
+            x = totalWidth;
+            break;
+        }
+        for (u32 i = 0; i < this->f6E4[0].size(); i++) {
+            u8 base = this->f6C4[i];
+            u8 prevD = prevVal % base;
+            u8 curD = curVal % base;
+            x -= this->f6B4[i];
+            if (prevD != curD || i >= prevDigits || this->f348 == -1) {
+                u8 oldSlot = this->f6D4[i];
+                u8 newSlot = this->f6D4[i] ^ 1;
+                ((void (*)(void *, s32))func_0007686C)(this->f6E4[newSlot][i], this->f68C[curD]);
+                if (this->f333 != 0) {
+                    vec4 pos = ((paf::PhWidget *)this->f6E4[oldSlot][i])->GetPos((paf::PhWidget *)0, mkv_EC398(0.0f, 0.0f, 0.0f, 1.0f));
+                    pos.y = 0.0f;
+                    this->f6E4[oldSlot][i]->SetPos(pos, 0);
+                    pos.y = 5.0f * (float)this->f34C;
+                    this->f6E4[oldSlot][i]->SetAnim(0x01000001, this->f358, 0.0f, 4, pos);
+                    this->f6E4[newSlot][i]->SetPos(mkv_EC398(x, -5.0f * (float)this->f34C, 0.0f, 1.0f), 0);
+                    this->f6E4[newSlot][i]->SetAnim(0x01000001, this->f358, 0.0f, 4, mkv_EC398(x, 0.0f, 0.0f, 1.0f));
+                    this->f6E4[oldSlot][i]->SetAnim(0x01000002, this->f358, 0.0f, 4, mkv_EC398(1.0f, 1.0f, 1.0f, 0.0f));
+                    this->f6E4[newSlot][i]->SetColor(mkv_EC398(1.0f, 1.0f, 1.0f, 0.0f));
+                    this->f6E4[newSlot][i]->SetAnim(0x01000002, this->f358, 0.0f, 4, mkv_EC398(1.0f, 1.0f, 1.0f, 1.0f));
+                } else {
+                    this->f6E4[newSlot][i]->SetPos(mkv_EC398(x, 0.0f, 0.0f, 1.0f), 0);
+                    this->f6E4[oldSlot][i]->SetColor(mkv_EC398(1.0f, 1.0f, 1.0f, 0.0f));
+                    this->f6E4[newSlot][i]->SetColor(mkv_EC398(1.0f, 1.0f, 1.0f, 1.0f));
+                }
+                this->f6D4[i] = newSlot;
+            } else {
+                if (prevDigits != curDigits) {
+                    this->f6E4[this->f6D4[i]][i]->SetPos(mkv_EC398(x, 0.0f, 0.0f, 1.0f), 0);
+                }
+            }
+            if (i >= curDigits) {
+                this->f6E4[this->f6D4[i]][i]->SetColor(mkv_EC398(1.0f, 1.0f, 1.0f, 0.0f));
+            }
+            u8 b2 = this->f6C4[i];
+            prevVal /= b2;
+            curVal /= b2;
+        }
+    }
+    func_00068CE0(this);
+}
 
 extern "C" void sceGumPushMatrix(void);
 extern "C" void sceGumScale(const void *);

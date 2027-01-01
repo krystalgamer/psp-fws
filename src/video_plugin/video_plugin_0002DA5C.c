@@ -238,10 +238,11 @@ INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_00044518);
 INCLUDE_RODATA("nonmatchings/video_plugin_0002DA5C", D_0004453C);
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION == 103
 #define D_00044540 D_000472F0
 #endif
+
+#if FW_VERSION < 201
 extern const char D_00044540[72] = "T CItemList<T>::Remove(int) [with T = taskManagementItem*]";
 
 extern "C" s32 func_0002DDEC(PsLL *l, s32 i) {
@@ -273,10 +274,7 @@ extern "C" s32 func_0002DDEC(PsLL *l, s32 i) {
     }
     return r;
 }
-#endif
 
-
-#if FW_VERSION < 201
 s32 func_0002DEBC(s32 arg0, s32 arg1) {
     s32 p;
     if (arg1 >= 0 && arg1 < *(s32 *) (arg0 + 4)) {
@@ -1491,9 +1489,240 @@ done:
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002F3C8);
+#if FW_VERSION == 150
+extern "C" {
+extern u8 *D_0004AB90[];
+extern u8 D_0004B310[];
+void func_0003143C(u8 *dst, u8 *src, s32 width, s32 height);
+}
 
+extern "C" s32 func_0002F3C8(const u8 *src, u8 *dst, u32 srcSize, PngDecodeOut *out) {
+    PngReadCtx ctx;
+    PngColor plte[16];
+    u8 trns[16];
+    PngClutMap map;
+    u32 width, height;
+    s32 bitDepth, colorType, interlace;
+    void *pltePtr;
+    s32 numPlte;
+    void *trnsPtr;
+    s32 numTrns;
+    void *trnsColor;
+    void *pngPtr;
+    void *infoPtr;
+    s32 ret = 0;
+
+    ctx.buf = src;
+    ctx.pos = 0;
+    ctx.size = srcSize;
+    ctx.err = 0;
+
+    pngPtr = png_create_read_struct("1.2.6", 0, 0, 0);
+    if (pngPtr == 0) {
+        return -1;
+    }
+    infoPtr = png_create_info_struct(pngPtr);
+    if (infoPtr == 0) {
+        ret = -1;
+        goto done;
+    }
+    if (sce_paf_private_setjmp(pngPtr) != 0) {
+        ret = -1;
+        goto done;
+    }
+    png_set_read_fn(pngPtr, &ctx, func_0002F348);
+    png_set_sig_bytes(pngPtr, 0);
+    png_read_info(pngPtr, infoPtr);
+    png_get_IHDR(pngPtr, infoPtr, &width, &height, &bitDepth, &colorType, &interlace, 0, 0);
+    out->width = width;
+    out->height = height;
+    png_set_packswap(pngPtr);
+    png_get_PLTE(pngPtr, infoPtr, &pltePtr, &numPlte);
+    sce_paf_private_memcpy(plte, pltePtr, numPlte * 3);
+    png_get_tRNS(pngPtr, infoPtr, &trnsPtr, &numTrns, &trnsColor);
+    sce_paf_private_memcpy(trns, trnsPtr, numTrns);
+    map = D_000445F8;
+    s32 i;
+    for (i = 0; i < 16; i++) {
+        s32 idx = map.v[i];
+        out->clut[i].r = plte[idx].r;
+        out->clut[i].g = plte[idx].g;
+        out->clut[i].b = plte[idx].b;
+        out->clut[i].a = trns[idx];
+    }
+    png_read_update_info(pngPtr, infoPtr);
+    {
+        u8 **rowPtrs = D_0004AB90;
+        for (i = 0; i < (s32)height; i++) {
+            rowPtrs[i] = D_0004B310 + ((width + 1) >> 1) * i;
+        }
+        png_read_image(pngPtr, rowPtrs);
+    }
+    png_read_end(pngPtr, infoPtr);
+done:
+    png_destroy_read_struct(&pngPtr, &infoPtr, 0);
+    out->bufSize = (height * width) >> 1;
+    func_0003143C(dst, D_0004B310, width, height);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" {
+extern u8 *D_0004A9B0[];
+extern u8 D_0004B130[];
+void func_0003143C(u8 *dst, u8 *src, s32 width, s32 height);
+}
+
+extern "C" s32 func_0002F3C8(const u8 *src, u8 *dst, u32 srcSize, PngDecodeOut *out) {
+    PngReadCtx ctx;
+    PngColor plte[16];
+    u8 trns[16];
+    PngClutMap map;
+    u32 width, height;
+    s32 bitDepth, colorType, interlace;
+    void *pltePtr;
+    s32 numPlte;
+    void *trnsPtr;
+    s32 numTrns;
+    void *trnsColor;
+    void *pngPtr;
+    void *infoPtr;
+    s32 ret = 0;
+
+    ctx.buf = src;
+    ctx.pos = 0;
+    ctx.size = srcSize;
+    ctx.err = 0;
+
+    pngPtr = png_create_read_struct("1.2.6", 0, 0, 0);
+    if (pngPtr == 0) {
+        return -1;
+    }
+    infoPtr = png_create_info_struct(pngPtr);
+    if (infoPtr == 0) {
+        ret = -1;
+        goto done;
+    }
+    if (sce_paf_private_setjmp(pngPtr) != 0) {
+        ret = -1;
+        goto done;
+    }
+    png_set_read_fn(pngPtr, &ctx, func_0002F348);
+    png_set_sig_bytes(pngPtr, 0);
+    png_read_info(pngPtr, infoPtr);
+    png_get_IHDR(pngPtr, infoPtr, &width, &height, &bitDepth, &colorType, &interlace, 0, 0);
+    out->width = width;
+    out->height = height;
+    png_set_packswap(pngPtr);
+    png_get_PLTE(pngPtr, infoPtr, &pltePtr, &numPlte);
+    sce_paf_private_memcpy(plte, pltePtr, numPlte * 3);
+    png_get_tRNS(pngPtr, infoPtr, &trnsPtr, &numTrns, &trnsColor);
+    sce_paf_private_memcpy(trns, trnsPtr, numTrns);
+    map = D_000445F8;
+    s32 i;
+    for (i = 0; i < 16; i++) {
+        s32 idx = map.v[i];
+        out->clut[i].r = plte[idx].r;
+        out->clut[i].g = plte[idx].g;
+        out->clut[i].b = plte[idx].b;
+        out->clut[i].a = trns[idx];
+    }
+    png_read_update_info(pngPtr, infoPtr);
+    {
+        u8 **rowPtrs = D_0004A9B0;
+        for (i = 0; i < (s32)height; i++) {
+            rowPtrs[i] = D_0004B130 + ((width + 1) >> 1) * i;
+        }
+        png_read_image(pngPtr, rowPtrs);
+    }
+    png_read_end(pngPtr, infoPtr);
+done:
+    png_destroy_read_struct(&pngPtr, &infoPtr, 0);
+    out->bufSize = (height * width) >> 1;
+    func_0003143C(dst, D_0004B130, width, height);
+    return ret;
+}
+#endif
+
+#if FW_VERSION == 103
+extern "C" {
+extern u8 *D_00048A30[];
+extern u8 D_000491B0[];
+void func_00030928(u8 *dst, u8 *src, s32 width, s32 height);
+}
+extern "C" s32 func_0002F3C8(const u8 *src, u8 *dst, u32 srcSize, PngDecodeOut *out) {
+    PngReadCtx ctx;
+    PngColor plte[16];
+    u8 trns[16];
+    PngClutMap map;
+    u32 width, height;
+    s32 bitDepth, colorType, interlace;
+    void *pltePtr;
+    s32 numPlte;
+    void *trnsPtr;
+    s32 numTrns;
+    void *trnsColor;
+    void *pngPtr;
+    void *infoPtr;
+    s32 ret = 0;
+
+    ctx.buf = src;
+    ctx.pos = 0;
+    ctx.size = srcSize;
+    ctx.err = 0;
+
+    pngPtr = png_create_read_struct("1.2.6", 0, 0, 0);
+    if (pngPtr == 0) {
+        return -1;
+    }
+    infoPtr = png_create_info_struct(pngPtr);
+    if (infoPtr == 0) {
+        ret = -1;
+        goto done;
+    }
+    if (sce_paf_private_setjmp(pngPtr) != 0) {
+        ret = -1;
+        goto done;
+    }
+    png_set_read_fn(pngPtr, &ctx, func_0002F348);
+    png_set_sig_bytes(pngPtr, 0);
+    png_read_info(pngPtr, infoPtr);
+    png_get_IHDR(pngPtr, infoPtr, &width, &height, &bitDepth, &colorType, &interlace, 0, 0);
+    out->width = width;
+    out->height = height;
+    png_set_packswap(pngPtr);
+    png_get_PLTE(pngPtr, infoPtr, &pltePtr, &numPlte);
+    sce_paf_private_memcpy(plte, pltePtr, numPlte * 3);
+    png_get_tRNS(pngPtr, infoPtr, &trnsPtr, &numTrns, &trnsColor);
+    sce_paf_private_memcpy(trns, trnsPtr, numTrns);
+    map = D_000445F8;
+    s32 i;
+    for (i = 0; i < 16; i++) {
+        s32 idx = map.v[i];
+        out->clut[i].r = plte[idx].r;
+        out->clut[i].g = plte[idx].g;
+        out->clut[i].b = plte[idx].b;
+        out->clut[i].a = trns[idx];
+    }
+    png_read_update_info(pngPtr, infoPtr);
+    {
+        u8 **rowPtrs = D_00048A30;
+        for (i = 0; i < (s32)height; i++) {
+            rowPtrs[i] = D_000491B0 + ((width + 1) >> 1) * i;
+        }
+        png_read_image(pngPtr, rowPtrs);
+    }
+    png_read_end(pngPtr, infoPtr);
+done:
+    png_destroy_read_struct(&pngPtr, &infoPtr, 0);
+    out->bufSize = (height * width) >> 1;
+    func_00030928(dst, D_000491B0, width, height);
+    return ret;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_00030EA0);
 #endif
 
