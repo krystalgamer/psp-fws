@@ -14,6 +14,7 @@
 /* cst4[151]: first */
 /* cst4[152]: first */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
+#define VSH_HIDEDELETE_VOID 1
 #include "common.h"
 #include "likely.h"
 #include "vshmain_decls.h"
@@ -66,9 +67,227 @@ extern "C" void func_00006AD4(paf::PhWidget *w) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00006B9C);
+extern "C" const char D_0001D650[]; /* "mscmhc0:" */
+/* whether a memory stick is inserted, < 0 on an error */
+static inline s32 IsMsInserted(void) {
+    s32 inserted;
+    s32 r = sceIoDevctl(D_0001D650, 0x02025806, 0, 0, &inserted, sizeof(inserted));
+    if (r < 0) {
+        return r;
+    }
+    return inserted == 1;
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00006E54);
+extern "C" void func_0000717C(void);
+extern "C" void func_00006E54(void);
+extern "C" void func_00009810(paf::PhEvent *ev);
+extern "C" void func_00007480(paf::PhWidget *, paf::PhTimer *, int, void *);
+/* timer: run the requests of unk24 one after the other, then start the timer of the bar */
+extern "C" void func_00006B9C(paf::PhWidget *w, paf::PhTimer *, int, void *) {
+    if (D_0003089C->unk24 & 1) {
+        if (D_0003089C->unkB8 != 0) {
+            paf::PhEvent ev;
+            ev.type = (ev.type & 0xFFFF0000) | 0x400;
+            ev.unkC = D_0003089C->unkB8->unk58();
+            ev.unk10 = 0;
+            func_00009810(&ev);
+            ev.type = (ev.type & 0xFFFF0000) | 0x401;
+            ev.unkC = D_0003089C->unkB8->unk5C();
+            ev.unk10 = 0;
+            func_00009810(&ev);
+        }
+        D_0003089C->unk24 |= 0x100;
+        D_0003089C->unk24 &= ~1;
+    }
+    if (D_0003089C->unk24 & 2) {
+        func_00012304(D_0003089C, 0);
+        D_0003089C->unk24 |= 0x200;
+        D_0003089C->unk24 &= ~2;
+    }
+    if ((D_0003089C->unk24 & 4) && D_0003089C->slotCount == 0) {
+        func_00006E54();
+        D_0003089C->unk24 |= 0x400;
+        D_0003089C->unk24 &= ~4;
+    }
+    if (D_0003089C->unk24 & 8) {
+        ((XmBarFC30 *) D_0003089C->xmbar)->vfuncB8(0, 0);
+        D_0003089C->unk24 |= 0x800;
+        D_0003089C->unk24 &= ~8;
+    }
+    if (D_0003089C->unk24 & 0x10) {
+        D_0003089C->unk24 &= ~0x10;
+    }
+    if (D_0003089C->unk24 & 0x20) {
+        if (func_0000FCC8(D_0003089C) == 0 && (D_0003089C->unk24 & 0x40)) {
+            D_0003089C->unk24 &= ~0x40;
+            func_0000717C();
+        }
+        D_0003089C->unk24 &= ~0x20;
+    }
+    if ((D_0003089C->unk24 & 0xF00) == 0xF00) {
+        w->KillTimerCB(0x77);
+        D_0003089C->unk56 = 1;
+        D_0003089C->unk24 &= ~0xF00;
+        D_0003089C->unk2C = 0;
+        w->SetInterval(0x78, 16.66f, func_00007480, D_0003089C->xmbar);
+        if (D_0003089C->unk24 & 0x40) {
+            D_0003089C->unk24 &= ~0x40;
+            func_0000717C();
+        }
+    }
+}
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+extern "C" void func_0000A71C(s32);
+extern "C" void func_00009D4C(paf::PhWidget *, paf::PhTimer *, int, void *);
+/* fill the bar after the start: the position of the last session, a game or video of the disc */
+extern "C" void func_00006E54(void) {
+    if (D_0003089C->resume.valid) {
+        Unk_D_0003089C *m = D_0003089C;
+        s32 column = m->resume.column;
+        m->resume.valid = 0;
+        s32 item = func_00016208(m, m->resume.item, column);
+        if (item != -0x3F2) {
+            D_0003089C->xmbar->Redraw(column, item);
+        } else {
+            D_0003089C->xmbar->Redraw(4, func_0000A620(D_0003089C, 0xB));
+        }
+        func_0000A71C(0xC);
+        paf::PhXmBar *bar = D_0003089C->xmbar;
+        float time = 200.0f;
+        bar->SetTopAlpha(1.0f, time, 0.0f);
+        D_0003089C->unk24 |= 8;
+        ((XmBarFC30 *) D_0003089C->xmbar)->vfuncB8(0, 0);
+        if (func_00015B4C(D_0003089C) != 0 && D_0003089C->unkB8->unk58() != 0) {
+            D_0003089C->xmbar->SetTimeout(0x6F, 1000.0f, func_00009D4C, 0);
+        }
+        if (sceUmdCheckMedium() > 0) {
+            D_0003089C->unk150_70 = 0;
+        }
+        if (IsMsInserted() > 0) {
+            D_0003089C->unk150_71 = 1;
+        }
+        if (D_0003089C->resume.item == 0x12) {
+            D_0003089C->unk150_88[4] = 1;
+        } else if (D_0003089C->resume.item == 0x13) {
+            D_0003089C->unk150_88[4] = 2;
+        }
+    } else if (D_0003089C->disc.unk102_8 & 0x100) {
+        D_0003089C->xmbar->Redraw(4, func_0000A620(D_0003089C, 8));
+        func_0000A71C(0xC);
+        paf::PhXmBar *bar = D_0003089C->xmbar;
+        float time = 200.0f;
+        bar->SetTopAlpha(1.0f, time, 0.0f);
+        D_0003089C->unk24 |= 8;
+        ((XmBarFC30 *) D_0003089C->xmbar)->vfuncB8(0, 0);
+        if (func_00015B4C(D_0003089C) != 0 && D_0003089C->unkB8->unk58() != 0) {
+            D_0003089C->xmbar->SetTimeout(0x6F, 1000.0f, func_00009D4C, 0);
+        }
+    } else if (D_0003089C->disc.unk102_8 & 0x400) {
+        D_0003089C->xmbar->Redraw(3, func_0000A620(D_0003089C, 4));
+        D_0003089C->xmbar->HideFade(0.0f, 0.0f);
+        D_0003089C->unk24 |= 0x40;
+        func_0001228C(D_0003089C, 1);
+        func_0000E204(D_0003089C, 1);
+    } else if (D_0003089C->disc.unk102_8 & 0x200) {
+        D_0003089C->xmbar->Redraw(2, func_0000A620(D_0003089C, 1));
+        D_0003089C->xmbar->HideFade(0.0f, 0.0f);
+        D_0003089C->unk24 |= 0x40;
+        func_0001228C(D_0003089C, 1);
+        func_0000E204(D_0003089C, 1);
+    } else {
+        D_0003089C->xmbar->Redraw(4, func_0000A620(D_0003089C, 0xB));
+        func_0000A71C(0xC);
+        paf::PhXmBar *bar = D_0003089C->xmbar;
+        float time = 200.0f;
+        bar->SetTopAlpha(1.0f, time, 0.0f);
+        D_0003089C->unk24 |= 8;
+        ((XmBarFC30 *) D_0003089C->xmbar)->vfuncB8(0, 0);
+        if (func_00015B4C(D_0003089C) != 0 && D_0003089C->unkB8->unk58() != 0) {
+            D_0003089C->xmbar->SetTimeout(0x6F, 1000.0f, func_00009D4C, 0);
+        }
+    }
+}
+#else
+extern "C" void func_0000A71C(s32);
+extern "C" void func_00009D4C(paf::PhWidget *, paf::PhTimer *, int, void *);
+/* fill the bar after the start: the position of the last session, a game or video of the disc */
+extern "C" void func_00006E54(void) {
+    if (D_0003089C->resume.valid) {
+        Unk_D_0003089C *m = D_0003089C;
+        s32 column = m->resume.column;
+        m->resume.valid = 0;
+        s32 item = func_00016208(m, m->resume.item, column);
+        if (item != -0x3F2) {
+            D_0003089C->xmbar->Redraw(column, item);
+        } else {
+            D_0003089C->xmbar->Redraw(4, func_0000A620(D_0003089C, 0xC));
+        }
+        func_0000A71C(0xC);
+        paf::PhXmBar *bar = D_0003089C->xmbar;
+        float time = 200.0f;
+        bar->SetTopAlpha(1.0f, time, 0.0f);
+        D_0003089C->unk24 |= 8;
+        ((XmBarFC30 *) D_0003089C->xmbar)->vfuncB8(0, 0);
+        if (func_00015B4C(D_0003089C) != 0 && D_0003089C->unkB8->unk58() != 0) {
+            D_0003089C->xmbar->SetTimeout(0x6F, 1000.0f, func_00009D4C, 0);
+        }
+        if (sceUmdCheckMedium() > 0) {
+            D_0003089C->unk150_70 = 0;
+        }
+        if (IsMsInserted() > 0) {
+            D_0003089C->unk150_71 = 1;
+        }
+        if (D_0003089C->resume.item == 0x12) {
+            D_0003089C->unk150_88[4] = 1;
+        } else if (D_0003089C->resume.item == 0x13) {
+            D_0003089C->unk150_88[4] = 2;
+        }
+    } else if (D_0003089C->disc.unk102_8 & 0x100) {
+        D_0003089C->xmbar->Redraw(4, func_0000A620(D_0003089C, 9));
+        func_0000A71C(0xC);
+        paf::PhXmBar *bar = D_0003089C->xmbar;
+        float time = 200.0f;
+        bar->SetTopAlpha(1.0f, time, 0.0f);
+        D_0003089C->unk24 |= 8;
+        ((XmBarFC30 *) D_0003089C->xmbar)->vfuncB8(0, 0);
+        if (func_00015B4C(D_0003089C) != 0 && D_0003089C->unkB8->unk58() != 0) {
+            D_0003089C->xmbar->SetTimeout(0x6F, 1000.0f, func_00009D4C, 0);
+        }
+    } else if (D_0003089C->disc.unk102_8 & 0x400) {
+        if (D_0003089C->disc.unk102_50 == 8) {
+            D_0003089C->xmbar->Redraw(2, func_0000A620(D_0003089C, 4));
+        } else {
+            D_0003089C->xmbar->Redraw(3, func_0000A620(D_0003089C, 5));
+        }
+        D_0003089C->xmbar->HideFade(0.0f, 0.0f);
+        D_0003089C->unk24 |= 0x40;
+        func_0001228C(D_0003089C, 1);
+        func_0000E204(D_0003089C, 1);
+    } else if (D_0003089C->disc.unk102_8 & 0x200) {
+        if (D_0003089C->disc.unk102_38 == 1) {
+            D_0003089C->xmbar->Redraw(2, func_0000A620(D_0003089C, 3));
+        } else {
+            D_0003089C->xmbar->Redraw(2, func_0000A620(D_0003089C, 1));
+        }
+        D_0003089C->xmbar->HideFade(0.0f, 0.0f);
+        D_0003089C->unk24 |= 0x40;
+        func_0001228C(D_0003089C, 1);
+        func_0000E204(D_0003089C, 1);
+    } else {
+        D_0003089C->xmbar->Redraw(4, func_0000A620(D_0003089C, 0xC));
+        func_0000A71C(0xC);
+        paf::PhXmBar *bar = D_0003089C->xmbar;
+        float time = 200.0f;
+        bar->SetTopAlpha(1.0f, time, 0.0f);
+        D_0003089C->unk24 |= 8;
+        ((XmBarFC30 *) D_0003089C->xmbar)->vfuncB8(0, 0);
+        if (func_00015B4C(D_0003089C) != 0 && D_0003089C->unkB8->unk58() != 0) {
+            D_0003089C->xmbar->SetTimeout(0x6F, 1000.0f, func_00009D4C, 0);
+        }
+    }
+}
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
 extern "C" void func_0000A71C(s32);
@@ -408,9 +627,172 @@ extern "C" void func_00005D88(paf::PhWidget *w) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_000065D0);
+#if FW_VERSION == 103
+extern "C" void func_0000DF1C(void *, Unk_D_0003089C *);
+extern "C" void func_000067B8(void);
+extern "C" void func_0000698C(void);
+extern "C" void func_00006C54(paf::PhWidget *, paf::PhTimer *, int, void *);
+/* timer: run the requests of unk24 one after the other, then start the timer of the bar */
+extern "C" void func_000065D0(paf::PhWidget *w, paf::PhTimer *, int, void *) {
+    if (D_0003089C->unk24 & 1) {
+        func_0000FCC8(D_0003089C, 0);
+        D_0003089C->unk24 |= 0x100;
+        D_0003089C->unk24 &= ~1;
+    }
+    if ((D_0003089C->unk24 & 2) && D_0003089C->slotCount == 0) {
+        func_000067B8();
+        D_0003089C->unk24 |= 0x200;
+        D_0003089C->unk24 &= ~2;
+    }
+    if (D_0003089C->unk24 & 4) {
+        ((XmBarFC30 *) D_0003089C->xmbar)->vfuncB8(0, 0);
+        D_0003089C->unk24 |= 0x400;
+        D_0003089C->unk24 &= ~4;
+    }
+    if (D_0003089C->unk24 & 0x10) {
+        if (D_0003089C->unk150_330 != 0) {
+            D_0003089C->unk150_330->HideDelete();
+            D_0003089C->unk150_330 = 0;
+            func_0000DF1C(0, D_0003089C);
+        } else if (D_0003089C->unk24 & 0x20) {
+            D_0003089C->unk24 &= ~0x20;
+            func_0000698C();
+        }
+        D_0003089C->unk24 &= ~0x10;
+    }
+    if ((D_0003089C->unk24 & 0x700) == 0x700) {
+        w->KillTimerCB(0x77);
+        D_0003089C->unk102_68 = 1;
+        D_0003089C->unk24 &= ~0x700;
+        D_0003089C->unk2C = 0;
+        w->SetInterval(0x78, 16.66f, func_00006C54, D_0003089C->xmbar);
+        if (D_0003089C->unk24 & 0x20) {
+            D_0003089C->unk24 &= ~0x20;
+            func_0000698C();
+        }
+    }
+}
+#else
+extern "C" void func_0000DF1C(void *, Unk_D_0003089C *);
+extern "C" void func_000067B8(void);
+extern "C" void func_0000698C(void);
+extern "C" void func_00006C4C(paf::PhWidget *, paf::PhTimer *, int, void *);
+/* timer: run the requests of unk24 one after the other, then start the timer of the bar */
+extern "C" void func_000065D0(paf::PhWidget *w, paf::PhTimer *, int, void *) {
+    if (D_0003089C->unk24 & 1) {
+        func_0000FCC8(D_0003089C, 0);
+        D_0003089C->unk24 |= 0x100;
+        D_0003089C->unk24 &= ~1;
+    }
+    if ((D_0003089C->unk24 & 2) && D_0003089C->slotCount == 0) {
+        func_000067B8();
+        D_0003089C->unk24 |= 0x200;
+        D_0003089C->unk24 &= ~2;
+    }
+    if (D_0003089C->unk24 & 4) {
+        ((XmBarFC30 *) D_0003089C->xmbar)->vfuncB8(0, 0);
+        D_0003089C->unk24 |= 0x400;
+        D_0003089C->unk24 &= ~4;
+    }
+    if (D_0003089C->unk24 & 0x10) {
+        if (D_0003089C->unk150_330 != 0) {
+            D_0003089C->unk150_330->HideDelete();
+            D_0003089C->unk150_330 = 0;
+            func_0000DF1C(0, D_0003089C);
+        } else if (D_0003089C->unk24 & 0x20) {
+            D_0003089C->unk24 &= ~0x20;
+            func_0000698C();
+        }
+        D_0003089C->unk24 &= ~0x10;
+    }
+    if ((D_0003089C->unk24 & 0x700) == 0x700) {
+        w->KillTimerCB(0x77);
+        D_0003089C->unk102_68 = 1;
+        D_0003089C->unk24 &= ~0x700;
+        D_0003089C->unk2C = 0;
+        w->SetInterval(0x78, 16.66f, func_00006C4C, D_0003089C->xmbar);
+        if (D_0003089C->unk24 & 0x20) {
+            D_0003089C->unk24 &= ~0x20;
+            func_0000698C();
+        }
+    }
+}
+#endif
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_000067B8);
+#if FW_VERSION == 103
+extern "C" void func_000093E8(paf::PhWidget *, paf::PhTimer *, int, void *);
+/* fill the game column of the bar: its focus, a disc or the memory stick */
+extern "C" void func_000067B8(void) {
+    if (D_0003089C->resume.valid) {
+        Unk_D_0003089C *m = D_0003089C;
+        s32 column = m->resume.column;
+        m->resume.valid = 0;
+        s32 item = func_00016208(m, m->resume.item, column);
+        if (item != -0x3F2) {
+            D_0003089C->xmbar->Redraw(column, item);
+        } else {
+            D_0003089C->xmbar->Redraw(4, func_0000A620(D_0003089C, 0xB));
+        }
+        func_0000840C(0xC);
+        float time = 200.0f;
+        D_0003089C->xmbar->SetTopAlpha(1.0f, time, 0.0f);
+        D_0003089C->unk24 |= 4;
+    } else if (D_0003089C->disc.unk102_8 & 0x100) {
+        D_0003089C->xmbar->Redraw(4, func_0000A620(D_0003089C, 8));
+        func_0000840C(0xC);
+        float time = 200.0f;
+        D_0003089C->xmbar->SetTopAlpha(1.0f, time, 0.0f);
+        D_0003089C->unk24 |= 4;
+    } else {
+        D_0003089C->xmbar->Redraw(4, func_0000A620(D_0003089C, 0xB));
+        func_0000840C(0xC);
+        float time = 200.0f;
+        D_0003089C->xmbar->SetTopAlpha(1.0f, time, 0.0f);
+        D_0003089C->unk24 |= 4;
+        if (func_00015B4C(D_0003089C) != 0 && D_0003089C->unkB8->unk58() != 0) {
+            D_0003089C->xmbar->SetTimeout(0x6F, 1000.0f, func_000093E8, 0);
+        }
+    }
+}
+#else
+extern const char D_0001A6B0[]; /* "SetStartFocusPos" */
+extern const char D_0001A6C4[]; /* "%s %d\n" */
+extern "C" void func_00007AE4(paf::PhWidget *, paf::PhTimer *, int, void *);
+/* fill the game column of the bar: its focus, a disc or the memory stick */
+extern "C" void func_000067B8(void) {
+    if (D_0003089C->resume.valid) {
+        Unk_D_0003089C *m = D_0003089C;
+        s32 column = m->resume.column;
+        m->resume.valid = 0;
+        s32 item = func_00016208(m, m->resume.item, column);
+        if (item != -0x3F2) {
+            D_0003089C->xmbar->Redraw(column, item);
+        } else {
+            D_0003089C->xmbar->Redraw(4, func_0000A620(D_0003089C, 0xB));
+        }
+        func_0000840C(0xC);
+        float time = 200.0f;
+        D_0003089C->xmbar->SetTopAlpha(1.0f, time, 0.0f);
+        D_0003089C->unk24 |= 4;
+    } else if (D_0003089C->disc.unk102_8 & 0x100) {
+        D_0003089C->xmbar->Redraw(4, func_0000A620(D_0003089C, 8));
+        func_0000840C(0xC);
+        float time = 200.0f;
+        D_0003089C->xmbar->SetTopAlpha(1.0f, time, 0.0f);
+        D_0003089C->unk24 |= 4;
+    } else {
+        D_0003089C->xmbar->Redraw(4, func_0000A620(D_0003089C, 0xB));
+        func_0000840C(0xC);
+        float time = 200.0f;
+        D_0003089C->xmbar->SetTopAlpha(1.0f, time, 0.0f);
+        D_0003089C->unk24 |= 4;
+        if (func_00015B4C(D_0003089C) != 0) {
+            sce_paf_private_printf(D_0001A6C4, D_0001A6B0, 0x127);
+            D_0003089C->xmbar->SetTimeout(0x6F, 1000.0f, func_00007AE4, 0);
+        }
+    }
+}
+#endif
 
 extern "C" void func_0000840C(s32);
 /* back in the bar */
@@ -799,16 +1181,6 @@ void func_0000FBA8(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00009810(paf::PhEvent *ev);
-extern "C" const char D_0001D650[]; /* "mscmhc0:" */
-/* whether a memory stick is inserted, < 0 on an error */
-static inline s32 IsMsInserted(void) {
-    s32 inserted;
-    s32 r = sceIoDevctl(D_0001D650, 0x02025806, 0, 0, &inserted, sizeof(inserted));
-    if (r < 0) {
-        return r;
-    }
-    return inserted == 1;
-}
 /* system events 0x400-0x403: UMD state and memory stick changes */
 void func_0000FBA8(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
     switch (ev->type & 0xFFFF) {
@@ -1076,7 +1448,7 @@ void func_0000FE28(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
 }
 #else
 #if FW_VERSION == 102
-extern "C" void func_0000726C_v102(s32 kind);
+extern "C" void func_0000726C_v102(u32 mode);
 extern "C" void func_000074D0(s32 kind, s32 item);
 extern "C" const char D_0001A808[];
 /* keys on the bar: 5 and 6 (moved) run the focused column, 7 and 0x50 decide the focused item */
@@ -1109,7 +1481,7 @@ void func_0000FE28(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
     }
 }
 #else
-extern "C" void func_0000730C(s32 kind);
+extern "C" void func_0000730C(u32 mode);
 extern "C" void func_000074D0(s32 kind, s32 item);
 extern "C" const char D_0001A808[];
 /* keys on the bar: 5 and 6 (moved) run the focused column, 7 and 0x50 decide the focused item */
@@ -1152,7 +1524,57 @@ INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A7B4);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A808);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000730C);
+extern "C" void func_000074D0(s32 kind, s32 item);
+/* run the command of the bar column `column`: close its items, put the cursor back */
+static inline void CloseFocused(void) {
+    paf::PhXmBar *bar = D_0003089C->xmbar;
+    s32 column = bar->curList;
+    s32 item = bar->GetFocusedItemIndex(-1);
+    D_0003089C->xmbar->CloseOff(column, item, 0.0f, 0.0f);
+}
+static inline void RedrawCur(void) {
+    s32 hi = D_0003089C->unk30;
+    s32 lo = hi & 0xFFFF;
+    hi >>= 16;
+    D_0003089C->xmbar->Redraw(hi, func_00016208(D_0003089C, lo, hi));
+}
+extern "C" void func_0000730C(u32 mode) {
+    s32 next;
+
+    switch (mode) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    default:
+        return;
+    case 5:
+        CloseFocused();
+        RedrawCur();
+        next = 2;
+        break;
+    case 6:
+        if (func_0001B030(D_0003089C, 6) == 2) {
+            D_0003089C->unk50 = 1;
+            return;
+        }
+        CloseFocused();
+        next = 4;
+        break;
+    case 7:
+    case 8:
+        CloseFocused();
+        RedrawCur();
+        next = 5;
+        break;
+    case 9:
+        CloseFocused();
+        next = 1;
+        break;
+    }
+    func_000074D0(mode, next);
+}
 
 extern "C" void func_00009810(paf::PhEvent *ev);
 extern "C" const char D_0001A808[];
@@ -1478,7 +1900,57 @@ extern "C" void func_00008100(paf::PhWidget *w, paf::PhTimer *t, int id, void *a
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000726C_v102);
+extern "C" void func_000074D0(s32 kind, s32 item);
+/* run the command of the bar column `column`: close its items, put the cursor back */
+static inline void CloseFocused(void) {
+    paf::PhXmBar *bar = D_0003089C->xmbar;
+    s32 column = bar->curList;
+    s32 item = bar->GetFocusedItemIndex(-1);
+    D_0003089C->xmbar->CloseOff(column, item, 0.0f, 0.0f);
+}
+static inline void RedrawCur(void) {
+    s32 hi = D_0003089C->unk30;
+    s32 lo = hi & 0xFFFF;
+    hi >>= 16;
+    D_0003089C->xmbar->Redraw(hi, func_00016208(D_0003089C, lo, hi));
+}
+extern "C" void func_0000726C_v102(u32 mode) {
+    s32 next;
+
+    switch (mode) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    default:
+        return;
+    case 5:
+        CloseFocused();
+        RedrawCur();
+        next = 2;
+        break;
+    case 6:
+        if (func_0001B030(D_0003089C, 6) == 2) {
+            D_0003089C->unk50 = 1;
+            return;
+        }
+        CloseFocused();
+        next = 4;
+        break;
+    case 7:
+    case 8:
+        CloseFocused();
+        RedrawCur();
+        next = 5;
+        break;
+    case 9:
+        CloseFocused();
+        next = 1;
+        break;
+    }
+    func_000074D0(mode, next);
+}
 
 extern "C" void func_00009810(paf::PhEvent *ev);
 extern "C" const char D_0001A808[];
@@ -1549,7 +2021,86 @@ extern "C" void func_00007664(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_000076A0);
+#if FW_VERSION == 102
+extern "C" const float D_0001A610, D_0001A614; /* 200.0f, 16.0f */
+extern "C" void func_000078CC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+extern "C" void func_000089F4(void);
+extern "C" void func_0000EC78(Unk_D_0003089C *);
+/* open the entry of kind `kind`; `mode`: how. The medium must still be the one of the focused item */
+extern "C" void func_000076A0(s32 kind, s32 mode) {
+    if (kind == 1) {
+        return;
+    }
+    if ((kind == 6 && (mode == 2 || mode == 3)) || (kind == 8 && (mode == 0 || mode == 1 || mode == 3 || mode == 4)) || (kind == 14 && (mode == 0 || mode == 1))) {
+        if (D_0003089C->disc.unk4 != D_0003089C->unkB8->unk60()) {
+            func_000089F4();
+            return;
+        }
+    } else if (kind == 5 || (kind == 6 && (mode == 0 || mode == 1)) || (kind == 14 && mode == 2)) {
+        if (D_0003089C->unk102_84 != D_0003089C->unkB8->unk64()) {
+            func_000089F4();
+            return;
+        }
+    }
+    D_0003089C->unk54 = 0;
+    func_00013080(0);
+    D_0003089C->xmbar->KillTimerCB(0x6F);
+    if (func_0000D5F4(D_0003089C) != 0) {
+        func_0000EC78(D_0003089C);
+        paf::PhXmBar *bar = D_0003089C->xmbar;
+        s32 column = bar->curList;
+        s32 item = bar->GetFocusedItemIndex(-1);
+        float time = D_0001A610;
+        D_0003089C->xmbar->CloseOff(column, item, time, 0.0f);
+    }
+    func_0000D844(D_0003089C);
+    if (vsh::OptionMenu::IsOpen() && kind != 1 && mode != 6) {
+        D_0003089C->unk56 = 0;
+        vsh::OptionMenu::Close(D_0001A9C0, D_00029E20, 0);
+    }
+    D_0003089C->xmbar->SetInterval(0x74, D_0001A614, func_000078CC, 0);
+}
+#else
+extern "C" const float D_0001A610, D_0001A614; /* 200.0f, 16.0f */
+extern "C" void func_000078CC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
+extern "C" void func_00008A98(void);
+extern "C" void func_0000EE64(Unk_D_0003089C *);
+/* open the entry of kind `kind`; `mode`: how. The medium must still be the one of the focused item */
+extern "C" void func_000076A0(s32 kind, s32 mode) {
+    if (kind == 1) {
+        return;
+    }
+    if ((kind == 6 && (mode == 2 || mode == 3)) || (kind == 8 && (mode == 0 || mode == 1 || mode == 3 || mode == 4)) || (kind == 14 && (mode == 0 || mode == 1))) {
+        if (D_0003089C->disc.unk4 != D_0003089C->unkB8->unk60()) {
+            func_00008A98();
+            return;
+        }
+    } else if (kind == 5 || (kind == 6 && (mode == 0 || mode == 1)) || (kind == 14 && mode == 2)) {
+        if (D_0003089C->unk102_84 != D_0003089C->unkB8->unk64()) {
+            func_00008A98();
+            return;
+        }
+    }
+    D_0003089C->unk54 = 0;
+    func_00013080(0);
+    D_0003089C->xmbar->KillTimerCB(0x6F);
+    if (func_0000D5F4(D_0003089C) != 0) {
+        func_0000EE64(D_0003089C);
+        paf::PhXmBar *bar = D_0003089C->xmbar;
+        s32 column = bar->curList;
+        s32 item = bar->GetFocusedItemIndex(-1);
+        float time = D_0001A610;
+        D_0003089C->xmbar->CloseOff(column, item, time, 0.0f);
+    }
+    func_0000D844(D_0003089C);
+    if (vsh::OptionMenu::IsOpen() && kind != 1 && mode != 6) {
+        D_0003089C->unk56 = 0;
+        vsh::OptionMenu::Close(D_0001A9C0, D_00029E20, 0);
+    }
+    func_0000FC50(D_0003089C, 1);
+    D_0003089C->xmbar->SetInterval(0x74, D_0001A614, func_000078CC, 0);
+}
+#endif
 
 #endif
 
