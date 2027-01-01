@@ -982,19 +982,43 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005BCEC);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003164);
+/* label style 0xD of the two text columns of every visible row */
+extern "C" void func_00003168(paf::PhXmList *list, bool on) {
+    s32 last = list->curIndex + (list->unk334 - list->unk338) - 1;
+    s32 i = list->curIndex - list->unk338;
+    for (; i <= last; i++) {
+        list->SetStyle((i << 16) | 4, 0xD, on);
+        list->SetStyle((i << 16) | 5, 0xD, on);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003224);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003168);
+/* label style 0xD of the two text columns of every visible row */
+extern "C" void func_00003168(paf::PhXmList *list, bool on) {
+    s32 last = list->curIndex + (list->unk334 - list->unk338) - 1;
+    s32 i = list->curIndex - list->unk338;
+    for (; i <= last; i++) {
+        list->SetStyle((i << 16) | 4, 0xD, on);
+        list->SetStyle((i << 16) | 5, 0xD, on);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003228);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000032D8);
+/* label style 0xD of the two text columns of every visible row */
+extern "C" void func_00003168(paf::PhXmList *list, bool on) {
+    s32 last = list->curIndex + (list->unk334 - list->unk338) - 1;
+    s32 i = list->curIndex - list->unk338;
+    for (; i <= last; i++) {
+        list->SetStyle((i << 16) | 4, 0xD, on);
+        list->SetStyle((i << 16) | 5, 0xD, on);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003398);
 
@@ -1054,6 +1078,7 @@ extern "C" void func_0000370C(paf::PhXmList *arg0) {
 struct Track10C84 {
     s32 unk0;
     s32 type4;
+    bool IsType1() const { return type4 == 1; }
 };
 extern "C" {
 extern s32 g_cur_dir;
@@ -1229,23 +1254,138 @@ extern "C" void func_00003784(paf::PhXmList *arg0, s32 group) {
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000400C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000409C);
+extern "C" s32 func_00017BC4(s32 arg0, s32 arg1, s32 arg2);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004188);
+/* mark the tracks of the visible rows (state bit 3) */
+extern "C" void func_0000409C(paf::PhXmList *list, s32 group) {
+    s32 count = func_000166C4(D_00061E34, group);
+    s32 start = list->curIndex - list->unk338;
+    if (start < 0) {
+        start = 0;
+    } else if (start >= count) {
+        start = count - 1;
+    }
+    s32 end = list->curIndex + (list->unk334 - list->unk338) - 1;
+    if (end < 0) {
+        end = 0;
+    } else if (end >= count) {
+        end = count - 1;
+    }
+    for (s32 i = start; i <= end; i++) {
+        s32 item = func_00016850(D_00061E34, group, i);
+        if (((Track10C84 *) item)->IsType1()) {
+            func_00017BC4(D_00061E34, item, 8);
+        }
+    }
+}
+
+extern "C" s32 func_00017BC4(s32 arg0, s32 arg1, s32 arg2);
+
+/* mark the tracks of the visible rows (state bit 3) */
+extern "C" void func_0000418C(paf::PhXmList *list, s32 group) {
+    s32 count = func_000166C4(D_00061E34, group);
+    s32 start = list->curIndex - list->unk338;
+    if (start < 0) {
+        start = 0;
+    } else if (start >= count) {
+        start = count - 1;
+    }
+    s32 end = list->curIndex + (list->unk334 - list->unk338) - 1;
+    if (end < 0) {
+        end = 0;
+    } else if (end >= count) {
+        end = count - 1;
+    }
+    for (s32 i = start; i <= end; i++) {
+        s32 item = func_00016850(D_00061E34, group, i);
+        if (((Track10C84 *) item)->IsType1()) {
+            func_00017C30(D_00061E34, item, 8);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000400C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000409C);
+extern "C" s32 func_00017BC4(s32 arg0, s32 arg1, s32 arg2);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000418C);
+/* mark the tracks of the visible rows (state bit 3) */
+extern "C" void func_0000409C(paf::PhXmList *list, s32 group) {
+    s32 count = func_000166C4(D_00061E34, group);
+    s32 start = list->curIndex - list->unk338;
+    if (start < 0) {
+        start = 0;
+    } else if (start >= count) {
+        start = count - 1;
+    }
+    s32 end = list->curIndex + (list->unk334 - list->unk338) - 1;
+    if (end < 0) {
+        end = 0;
+    } else if (end >= count) {
+        end = count - 1;
+    }
+    for (s32 i = start; i <= end; i++) {
+        s32 item = func_00016850(D_00061E34, group, i);
+        if (((Track10C84 *) item)->IsType1()) {
+            func_00017BC4(D_00061E34, item, 8);
+        }
+    }
+}
+
+extern "C" s32 func_00017BC4(s32 arg0, s32 arg1, s32 arg2);
+
+/* mark the tracks of the visible rows (state bit 3) */
+extern "C" void func_0000418C(paf::PhXmList *list, s32 group) {
+    s32 count = func_000166C4(D_00061E34, group);
+    s32 start = list->curIndex - list->unk338;
+    if (start < 0) {
+        start = 0;
+    } else if (start >= count) {
+        start = count - 1;
+    }
+    s32 end = list->curIndex + (list->unk334 - list->unk338) - 1;
+    if (end < 0) {
+        end = 0;
+    } else if (end >= count) {
+        end = count - 1;
+    }
+    for (s32 i = start; i <= end; i++) {
+        s32 item = func_00016850(D_00061E34, group, i);
+        if (((Track10C84 *) item)->IsType1()) {
+            func_00017C30(D_00061E34, item, 8);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 103
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000400C);
 
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000409C);
+extern "C" s32 func_00017BC4(s32 arg0, s32 arg1, s32 arg2);
+
+/* mark the tracks of the visible rows (state bit 3) */
+extern "C" void func_0000409C(paf::PhXmList *list, s32 group) {
+    s32 count = func_000166C4(D_00061E34, group);
+    s32 start = list->curIndex - list->unk338;
+    if (start < 0) {
+        start = 0;
+    } else if (start >= count) {
+        start = count - 1;
+    }
+    s32 end = list->curIndex + (list->unk334 - list->unk338) - 1;
+    if (end < 0) {
+        end = 0;
+    } else if (end >= count) {
+        end = count - 1;
+    }
+    for (s32 i = start; i <= end; i++) {
+        s32 item = func_00016850(D_00061E34, group, i);
+        if (((Track10C84 *) item)->IsType1()) {
+            func_00017BC4(D_00061E34, item, 8);
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00004318);
 #endif

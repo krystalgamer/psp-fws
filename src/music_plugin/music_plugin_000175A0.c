@@ -238,15 +238,47 @@ extern "C" s32 func_00017C30(s32 arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018644);
+extern "C" s32 func_00018C4C(u8 *list, s32 *item);
+
+/* whether item is known to the database and has state bit 0 set; always false without the mask */
+extern "C" u8 func_00018644(u8 *db, s32 item, s32 mask) {
+    if (item == 0 || func_000172D0(db, item) == 0) {
+        return 0;
+    }
+    s32 state = *(s32 *) (func_00018C4C(db + 0xC, &item) + 0x28);
+    if (mask != 0 && (state & 1)) {
+        return 1;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00018644);
+extern "C" s32 func_00018C4C(u8 *list, s32 *item);
+
+/* whether item is known to the database and has state bit 0 set; always false without the mask */
+extern "C" u8 func_00018644(u8 *db, s32 item, s32 mask) {
+    if (item == 0 || func_000172D0(db, item) == 0) {
+        return 0;
+    }
+    s32 state = *(s32 *) (func_00018C4C(db + 0xC, &item) + 0x28);
+    if (mask != 0 && (state & 1)) {
+        return 1;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_000175A0", func_00019894);
+extern "C" s32 func_00019E6C(u8 *list, s32 *item);
+
+/* whether item is known to the database and has state bits set */
+extern "C" u32 func_00019894(u8 *db, s32 item) {
+    if (item == 0 || func_000172D0(db, item) == 0) {
+        return 0;
+    }
+    return *(s32 *) (func_00019E6C(db + 0xC, &item) + 0x28) != 0;
+}
 #endif
 
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
