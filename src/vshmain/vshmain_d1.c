@@ -185,7 +185,17 @@ void func_000122CC(void) {
 
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_d1", func_000122D4);
+void func_000122D4(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
+    if (!((ev->unk8 >> 8) & 0x80) && D_0003089C->unk58 <= 0) {
+        D_0003089C->unk5C->PlaySound("snd_cancel");
+        if (D_0003089C->unk70 != 0) {
+            sceVshCommonGui_01B60A5C(D_0003089C->unk70, 200.0f, 0.0f);
+        }
+        D_0003089C->unk56 = 0;
+        vsh::OptionMenu::Close(D_0001DEE8, D_0002ACB4, 0);
+        D_0001DEE8->PageActivate(D_0002ACC4);
+    }
+}
 #endif
 
 #if FW_VERSION == 102
@@ -223,7 +233,16 @@ void func_00010210(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_d1", func_00010210);
+void func_00010210(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
+    if (!((ev->unk8 >> 8) & 0x80) && D_0003089C->unk58 <= 0) {
+        if (D_0003089C->unk70 != 0) {
+            sceVshCommonGui_01B60A5C(D_0003089C->unk70, 200.0f, 0.0f);
+        }
+        D_0003089C->unk56 = 0;
+        vsh::OptionMenu::Close(D_0001DEE8, D_0002ACB4, 0);
+        D_0001DEE8->PageActivate(D_0002ACC4);
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -273,10 +292,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0002ACC4);
 INCLUDE_ASM("nonmatchings/vshmain_d1", func_000121D4);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/vshmain_d1", D_0001B930);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/vshmain_d1", func_00014C74);
 #endif
@@ -309,10 +324,9 @@ extern "C" void func_00014D54_v150(paf::PhWidget *w, paf::PhEvent *ev, void *arg
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00014DF8(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
-    vsh::ContentInfo *info = D_0003089C->unk70;
     D_0003089C->unk57 = 0;
-    if (unlikely(info != 0)) {
-        sceVshCommonGui_01B60A5C(info, 0.0f, 0.0f);
+    if (D_0003089C->unk70 != 0) {
+        sceVshCommonGui_01B60A5C(D_0003089C->unk70, 0.0f, 0.0f);
     }
     D_0001A9C0->PageActivate(D_0002ACC4);
     Unk_D_0003089C *m = D_0003089C;
@@ -344,7 +358,13 @@ void func_0001EA7C(paf::PhWidget *w) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_d1", func_0001EA7C);
+extern "C" void func_00010400(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+void func_0001EA7C(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
+    func_0000FC50(D_0003089C, 1);
+    D_0003089C->unk57 = 1;
+    vsh::OptionMenu::Close(D_0001DEE8, D_0002ACB4, 0);
+    w->SetTimeout(0x378, 200.0f, func_00010400, 0);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -358,7 +378,16 @@ void func_00010400(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_d1", func_00010400);
+extern "C" void func_00010400(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    D_0003089C->unk56 = 0;
+    if (D_0003089C->unk70 != 0) {
+        sceVshCommonGui_01B60A5C(D_0003089C->unk70, 0.0f, 0.0f);
+    }
+    D_0001A9C0->PageActivate(D_0002ACC4);
+    Unk_D_0003089C *m = D_0003089C;
+    m->unk57 = 0;
+    func_0000FC50(m, 0);
+}
 #endif
 
 #if FW_VERSION < 201
