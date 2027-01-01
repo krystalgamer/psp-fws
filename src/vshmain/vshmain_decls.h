@@ -3946,7 +3946,11 @@ s32 sceVshCommonUtil_5A3449D5(void *out);
 M2C_UNK sceVshCommonUtil_7A17D5B8(...);
 void sceVshCommonUtil_9E7D761E(VmSfo *sfo, const char *path);
 void *sceVshCommonUtil_B55DCA45(void);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceVshCommonUtil_C403411C(s32 language, s32 brightness);
+#else
 s32 sceVshCommonUtil_C403411C(void);
+#endif
 M2C_UNK sce_paf_private_acosf(...);
 M2C_UNK sce_paf_private_bsearch(...);
 M2C_UNK sce_paf_private_cosf(...);
