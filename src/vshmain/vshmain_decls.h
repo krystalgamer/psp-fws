@@ -2379,7 +2379,7 @@ extern void (*D_0001AABC)(void);
 extern VmUmdInfoFunc D_0001AAC0;
 extern u8 D_0001AAC4;
 extern void *D_0001AAC8;
-extern M2C_UNK D_0001C944;
+extern const char D_0001C944[];
 extern s32 D_0001D990;
 extern s32 D_0001D994;
 extern s32 D_0001D998;
@@ -2440,8 +2440,31 @@ extern s32 D_00020944;
 extern s32 D_00020948;
 extern s32 D_0002094C;
 extern s32 D_0002094C_v151;
+#if FW_VERSION < 201
+extern VmLaunchParam D_00020950; /* parameters of the program to start */
+extern char D_00020974[0x80];    /* its path */
+/* or its image in memory (usb, wlan): buffer and size */
+#if FW_VERSION == 150
+extern void *D_000209F4, *D_000209F8;
+#define VM_LAUNCH_SIZE D_000209F8
+#define VM_LAUNCH_BUF D_000209F4
+#elif FW_VERSION == 151
+extern void *D_00020904, *D_00020908;
+#define VM_LAUNCH_SIZE D_00020908
+#define VM_LAUNCH_BUF D_00020904
+#elif FW_VERSION == 152
+extern void *D_00020CB4, *D_00020CB8;
+#define VM_LAUNCH_SIZE D_00020CB8
+#define VM_LAUNCH_BUF D_00020CB4
+#endif
+extern const char D_00019C5C[];
+s32 scePowerCancelRequest(void);
+s32 sceKernelPowerUnlock(s32);
+s32 vshDisplaySetHoldMode(s32);
+#else
 extern M2C_UNK D_00020950;
 extern s32 D_00020974;
+#endif
 extern s32 D_000209FC;
 extern s32 D_00020A00;
 extern s32 D_00020A3C;
@@ -3778,8 +3801,7 @@ M2C_UNK scePaf_0CC722C1(s32, M2C_UNK);
 M2C_UNK scePaf_0D3A3A55(s32, M2C_UNK);
 s32 scePaf_6DD28F44(void);
 s32 scePaf_701BF220(s32);
-#if FW_VERSION == 100
-void scePaf_78219D10(SceUID (*load)(const char *path, s32 flags, SceKernelLMOption *opt));
+#if FW_VERSION < 201
 s32 vshKernelLoadExecVSHDisk(const char *path, VmLaunchParam *param);
 s32 vshKernelLoadExecVSHDiscUpdater(const char *path, VmLaunchParam *param);
 s32 vshKernelLoadExecVSHMs1(const char *path, VmLaunchParam *param);
@@ -3789,6 +3811,12 @@ s32 vshKernelLoadExecBufferVSHUsbWlan(s32 size, void *buf, VmLaunchParam *param)
 s32 vshKernelExitVSHVSH(VmLaunchParam *param);
 s32 vshKernelLoadExecBufferVSHPlain(s32 size, void *buf, VmLaunchParam *param);
 s32 vshKernelLoadExec(const char *path, VmLaunchParam *param);
+s32 vshKernelLoadExecVSHDiscDebug(const char *path, VmLaunchParam *param);
+s32 vshKernelLoadExecBufferVSHUsbWlanDebug(s32 size, void *buf, VmLaunchParam *param);
+s32 sceKernelLoadExec(const char *path, VmLaunchParam *param);
+#endif
+#if FW_VERSION == 100
+void scePaf_78219D10(SceUID (*load)(const char *path, s32 flags, SceKernelLMOption *opt));
 void *sceVshCommonUtil_B55DCA45(void);
 #else
 s32 scePaf_78219D10(SceUID (*load)(const char *path, s32 flags, SceKernelLMOption *opt));
@@ -3807,16 +3835,13 @@ s32 scePowerUnregisterCallback(s32);
 s32 scePowerUnregitserCallback(M2C_UNK);
 s32 sceRegOpenRegistry(void *param, s32 mode, s32 *h);
 s32 sceRegRemoveRegistry(VmRegParam *param);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 s32 sceResmgr_9DC14891(void *buf, s32 size, s32 *outSize);
 s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 s32 sce_paf_private_sprintf(char *dst, const char *fmt, ...);
 s32 vshMSAudioInit(void);
 s32 vshMSAudioAuth(u32 *outId);
 s32 vshMSAudioCheckICV(void *bufInfo);
-#elif FW_VERSION < 201
-s32 sceResmgr_9DC14891(void *buf, s32 size, s32 *outSize);
-s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 #else
 void sceResmgr_9DC14891(void);
 #endif
@@ -3944,7 +3969,7 @@ void vsh_A3C7DF11(s32 a, s32 b, s32 c, s32 d);
 s32 vsh_A440D5AD(void);
 s32 vsh_B476E6EB(void);
 void vsh_B55C095C(const char *path);
-s32 vsh_B55DCA45(void);
+void *vsh_B55DCA45(void);
 u8 vsh_C335AEE1(void);
 void vsh_C7D1D06C(VshMainObj *arg0);
 void vsh_CA0FB42F(void);
