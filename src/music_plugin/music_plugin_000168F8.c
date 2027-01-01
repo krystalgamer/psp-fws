@@ -306,7 +306,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_00018880);
 
 struct List16FB8;
 
-
 struct Node16FB8 {
     Node16FB8 *prev;
     Node16FB8 *next;

@@ -1452,7 +1452,6 @@ extern "C" s32 MUSIC_SET_LIST(s32 count, s32 *list, u32 mode, void *arg3) {
 }
 #endif
 
-
 #if FW_VERSION == 100
 s32 func_00038CA8(s32 arg0, s32 arg1, u32 arg2) {
     s32 var_v1;
@@ -2099,7 +2098,6 @@ extern "C" void func_0003C5F4(s32 track) {
 
 #if FW_VERSION == 103
 extern "C" s32 func_00015CB8(void);
-
 
 extern "C" void func_0003B544(s32 arg0) {
     func_0001D230(func_00015CB8(), arg0);

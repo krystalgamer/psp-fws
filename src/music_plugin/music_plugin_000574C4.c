@@ -33,9 +33,6 @@ Class_00061148::Class_00061148(s32 arg1, s32 arg2, s32 arg3) {
 }
 #endif
 
-
-
-
 #if FW_VERSION < 201
 Class_00061148::~Class_00061148() {
 }
@@ -114,9 +111,6 @@ Class_00061158::Class_00061158(s32 arg1) {
 }
 #endif
 
-
-
-
 #if FW_VERSION < 201
 Class_00061158::~Class_00061158() {
 }
@@ -172,9 +166,6 @@ Class_00061188::Class_00061188(s32 arg1) {
     this->unk4 = arg1;
 }
 #endif
-
-
-
 
 #if FW_VERSION < 201
 Class_00061188::~Class_00061188() {

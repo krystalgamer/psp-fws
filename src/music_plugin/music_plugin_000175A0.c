@@ -253,7 +253,6 @@ extern "C" u8 func_00018644(u8 *db, s32 item, s32 mask) {
 }
 #endif
 
-
 #if FW_VERSION == 103
 extern "C" s32 func_00019E6C(u8 *list, s32 *item);
 

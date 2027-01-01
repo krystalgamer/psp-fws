@@ -30,27 +30,13 @@ Class_00061128::Class_00061128(s32 arg1, s32 arg2, s32 arg3) {
 }
 #endif
 
-
-
-
 #if FW_VERSION < 201
 Class_00061128::~Class_00061128() {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_00057054", D_00061108);
-
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/music_plugin_00057054", D_00061108);
-
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/music_plugin_00057054", D_00061108);
-
 #endif
 
 #if FW_VERSION == 100

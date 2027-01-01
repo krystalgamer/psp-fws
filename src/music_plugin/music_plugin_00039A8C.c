@@ -188,7 +188,6 @@ struct Obj39DD0 {
     s32 Method_39DD0();
 };
 
-
 static inline bool IsUmdRoot39DD0(Root39DD0 *node) {
     return node->f58 == 0x80;
 }
@@ -1412,6 +1411,6 @@ Class_0005F600::~Class_0005F600() {
 extern "C" const u32 D_0005F580_vtbl_hdr[3] = { 0, 0, 0 };
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" const u32 D_0005F580_vtbl_hdr[2] = { 0, 0 };
 #endif
