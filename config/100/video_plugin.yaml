@@ -57,6 +57,7 @@ segments:
       - [0xA4, c, video_plugin]
       - [0x5720, c, video_plugin_0056A0]
       - [0x5894, c, video_plugin_005814]
+      - [0xA46C, c, video_plugin_0000A3EC]
       - [0xA4A4, c, video_plugin_0000A424]
       - [0xC1BC, c, video_plugin_0000C13C]
       - [0xC338, c, video_plugin_0000C2B8]
