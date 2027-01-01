@@ -1873,6 +1873,9 @@ public:
     s32 m4180;
     Class_0005F880();
     Class_0005F880(const void *arg1);
+#if FW_VERSION >= 150
+    Class_0005F880(const Class_0005F880 &o);    /* func_0003FA6C */
+#endif
     virtual ~Class_0005F880();
     virtual void v0();
     virtual void v1();

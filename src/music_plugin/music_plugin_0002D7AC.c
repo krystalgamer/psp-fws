@@ -4837,7 +4837,7 @@ extern "C" s32 func_000357DC(const char *path, s32 depth) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION == 103 || FW_VERSION == 152
 extern const char *D_00064884[2];
 
 extern "C" s32 func_000357DC(const char *path, s32 depth) {
@@ -4939,10 +4939,6 @@ extern "C" s32 func_000357DC(const char *path, s32 depth) {
     func_00033D30(path);
     return sceIoRmdir(path) == 0 ? 0 : 0x80070005;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_000357DC);
 #endif
 
 #if FW_VERSION < 201
