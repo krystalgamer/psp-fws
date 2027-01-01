@@ -138,6 +138,92 @@ s32 sceUmdManInit(s32 mode) {
     func_00000270();
     return ret;
 }
+#elif FW_VERSION < 201
+static inline void umdInitDrives(void) {
+    s32 i;
+
+    for (i = 0; i < 2; i++) {
+        (&D_000187CC)[i].ataDrive = NULL;
+        (&D_000187CC)[i].unk4 = -1;
+        (&D_000187CC)[i].unkC = -1;
+        (&D_000187CC)[i].unk14 = -1;
+        (&D_000187CC)[i].unk10 = -1;
+        (&D_000187CC)[i].unk20b = 0;
+        (&D_000187CC)[i].unk24b = 0;
+        memset((&D_000187CC)[i].sense, 0, 0x18);
+    }
+}
+
+s32 sceUmdManInit(s32 mode) {
+    s32 ret;
+    s32 i;
+    s32 intr;
+
+    umdInitDrives();
+    if (mode == 0xB0) {
+        D_0000EB80 = 0;
+        ret = func_00008F04(-1, 0);
+        if (ret != 0) {
+            Kprintf("%sERROR: %s: _sceUmdManPowerOnOff(%x)\n", "umdman: ", "sceUmdManInit", ret);
+            return ret;
+        }
+        ret = func_00009E54();
+        if (ret < 0) {
+            Kprintf("%sERROR: %s: _sceUmdManGpioSetupInit(%x)\n", "umdman: ", "sceUmdManInit", ret);
+            goto power_off;
+        }
+        if (func_0000B620(0) != 0)
+            sceUmdManLPNAssertWakeup();
+        else
+            sceUmdManLPNNegateWakeup();
+        sceAtaEnableClkIo(0x80);
+        sceAtaAhbSetAtaBlock(1, 0x20, 0, 1, 1, 2);
+    } else if (mode == 0xC0) {
+        func_00009C78(1);
+        sceAtaEnableClkIo(0x80);
+        sceAtaAhbSetAtaBlock(1, 0x20, 0, 1, 1, 1);
+    } else {
+        return 0x80211005;
+    }
+    ret = func_00009D60();
+    if (ret != 0)
+        goto gpio_end;
+    ret = func_000055F4(mode);
+    if (ret != 0)
+        goto task_end;
+    if (mode == 0xB0) {
+        i = 1000000000;
+        for (;;) {
+            if (func_00008D08() != 0)
+                break;
+            if (i == 0) {
+                ret = 0x80211022;
+                func_00007B94();
+                goto task_end;
+            }
+            i--;
+        }
+        func_0000AB98();
+        func_00007660();
+    }
+    sceUmdRegisterMediaPresentCallBack(sceUmdManMediaPresent, NULL);
+    sceUmdRegisterActivateCallBack(func_0000B39C, NULL);
+    sceUmdRegisterDeactivateCallBack(func_0000B500, NULL);
+    sceUmdRegisterGetUMDInfoCallBack(sceUmdManGetDiscInfo, &D_0001884C);
+    sceAta_driver_638EEA14(func_0000B620);
+    intr = sceKernelCpuSuspendIntr();
+    D_000187C8 = 0x80210001;
+    sceKernelCpuResumeIntr(intr);
+    return 0;
+
+task_end:
+    func_0000AAC8();
+gpio_end:
+    func_0000A938();
+power_off:
+    func_00008F04(0, 0);
+    return ret;
+}
 #else
 INCLUDE_ASM("nonmatchings/umdman", sceUmdManInit);
 #endif
@@ -172,12 +258,6 @@ s32 func_000002AC(s32 stat) {
     return 0;
 }
 
-INCLUDE_RODATA("nonmatchings/umdman", D_0000F554);
-
-INCLUDE_RODATA("nonmatchings/umdman", D_0000F560);
-
-INCLUDE_RODATA("nonmatchings/umdman", D_0000F570);
-
 s32 func_000003B0(void) {
     SceUmdDrive *drive;
     volatile u8 stat;
@@ -201,7 +281,7 @@ s32 func_000003B0(void) {
     sceAtaWaitBusBusy1();
     drive = sceUmdManStart(0);
     if (drive == NULL) {
-        Kprintf("%sERROR: %s: sceUmdManStart\n", D_0000F554, "_sceUmdManInitTask");
+        Kprintf("%sERROR: %s: sceUmdManStart\n", "umdman: ", "_sceUmdManInitTask");
         return 0x8021100B;
     }
     sceAtaScanDevice(drive->ataDrive);
@@ -210,7 +290,7 @@ s32 func_000003B0(void) {
     if ((sceUmdManGetIntrStateFlag() & 4) == 0) {
         ret = func_00007A74();
         if (ret != 0) {
-            Kprintf("%sERROR: %s: sceUmdManStartStep0(%x)\n", D_0000F554, "_sceUmdManInitTask", ret);
+            Kprintf("%sERROR: %s: sceUmdManStartStep0(%x)\n", "umdman: ", "_sceUmdManInitTask", ret);
             return ret;
         }
         func_00008D94(drive);
@@ -218,7 +298,7 @@ s32 func_000003B0(void) {
     D_0000EB20 = 1;
     ret = func_0000BD00();
     if (ret < 0)
-        Kprintf("%sERROR: %s: cannot start DVD thread: 0x%08x\n", D_0000F554, "_sceUmdManInitTask", ret);
+        Kprintf("%sERROR: %s: cannot start DVD thread: 0x%08x\n", "umdman: ", "_sceUmdManInitTask", ret);
     if (func_0000B620(0) == 0)
         sceSysregAtaBusClockDisable();
     return 0;
@@ -459,7 +539,7 @@ s32 sceUmdManActivate(void) {
         sceKernelCpuResumeIntr(intr);
         ret = sceKernelWaitEventFlag(D_000187C0, 1, 1, NULL, NULL);
         if (ret < 0) {
-            Kprintf("%sERROR: %s: Waiting for end of DETECT task : 0x%08x\n", D_0000F554, "sceUmdManActivate", ret);
+            Kprintf("%sERROR: %s: Waiting for end of DETECT task : 0x%08x\n", "umdman: ", "sceUmdManActivate", ret);
             return ret;
         }
     } else {
@@ -523,20 +603,20 @@ SceUmdDrive *sceUmdManStart(s32 driveNo) {
 
     drive = sceUmdManGetUmdDrive(driveNo);
     if (drive == NULL) {
-        Kprintf("%sERROR: %s: sceUmdManGetUmdDrive()\n", D_0000F554, "sceUmdManStart");
+        Kprintf("%sERROR: %s: sceUmdManGetUmdDrive()\n", "umdman: ", "sceUmdManStart");
         return NULL;
     }
     ata = sceAtaStart(driveNo);
     drive->ataDrive = ata;
     if (ata == NULL) {
-        Kprintf("%sERROR: %s: sceAtaStart()\n", D_0000F554, "sceUmdManStart");
+        Kprintf("%sERROR: %s: sceAtaStart()\n", "umdman: ", "sceUmdManStart");
         return NULL;
     }
     *(u8 *)ata = driveNo;
     drive->ataDrive->unk8 |= func_000008D0();
     ret = sceAtaSetupAtaBlock(drive->ataDrive);
     if (ret != 0) {
-        Kprintf("%sERROR: %s: sceAtaSetupAtaBlock(%x)\n", D_0000F554, "sceUmdManStart", ret);
+        Kprintf("%sERROR: %s: sceAtaSetupAtaBlock(%x)\n", "umdman: ", "sceUmdManStart", ret);
         return NULL;
     }
     return drive;
@@ -1934,7 +2014,7 @@ s32 module_start(SceSize args, void *argp) {
     func_0000D2DC(0);
     ret = sceKernelCreateEventFlag("SceUmdManState", 0x201, 0, NULL);
     if (ret < 0) {
-        Kprintf("%sERROR: %s: cannot create event flag: 0x%x\n", D_0000F554, "sceUmdManEntry", ret);
+        Kprintf("%sERROR: %s: cannot create event flag: 0x%x\n", "umdman: ", "sceUmdManEntry", ret);
         return 1;
     }
     D_000187C0 = ret;
@@ -1943,11 +2023,11 @@ s32 module_start(SceSize args, void *argp) {
     else
         ret = sceUmdManInit(0xB0);
     if (ret != 0) {
-        Kprintf("%sERROR: %s: UmdMan Initialize Error: 0x%x\n", D_0000F554, "sceUmdManEntry", ret);
+        Kprintf("%sERROR: %s: UmdMan Initialize Error: 0x%x\n", "umdman: ", "sceUmdManEntry", ret);
         goto err_flag;
     }
     if (func_0000E784() < 0) {
-        Kprintf("%sERROR: %s: cannot start thread for remount\n", D_0000F554, "sceUmdManEntry");
+        Kprintf("%sERROR: %s: cannot start thread for remount\n", "umdman: ", "sceUmdManEntry");
         goto err_init;
     }
     if (func_0000D944(sceAtaIsDvdDrive() != 0 ? func_0000C184 : func_0000D00C, 0) < 0)
@@ -1995,7 +2075,7 @@ s32 module_start(SceSize args, void *argp) {
     func_0000D2DC(0);
     ret = sceKernelCreateEventFlag("SceUmdManState", 0x201, 0, NULL);
     if (ret < 0) {
-        Kprintf("%sERROR: %s: cannot create event flag: 0x%x\n", D_0000F554, "sceUmdManEntry", ret);
+        Kprintf("%sERROR: %s: cannot create event flag: 0x%x\n", "umdman: ", "sceUmdManEntry", ret);
         return 1;
     }
     D_000187C0 = ret;
@@ -2004,11 +2084,11 @@ s32 module_start(SceSize args, void *argp) {
     else
         ret = sceUmdManInit(0xB0);
     if (ret != 0) {
-        Kprintf("%sERROR: %s: UmdMan Initialize Error: 0x%x\n", D_0000F554, "sceUmdManEntry", ret);
+        Kprintf("%sERROR: %s: UmdMan Initialize Error: 0x%x\n", "umdman: ", "sceUmdManEntry", ret);
         goto err_flag;
     }
     if (func_0000E784() < 0) {
-        Kprintf("%sERROR: %s: cannot start thread for remount\n", D_0000F554, "sceUmdManEntry");
+        Kprintf("%sERROR: %s: cannot start thread for remount\n", "umdman: ", "sceUmdManEntry");
         goto err_init;
     }
     if (func_0000D944(sceAtaIsDvdDrive() != 0 ? func_0000C184 : func_0000D00C, 0) < 0)

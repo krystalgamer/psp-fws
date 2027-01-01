@@ -671,9 +671,238 @@ end:
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/umdman_exec", sceUmdExecRead10Cmd);
+/* result checks behind the steps of a transfer: a drive that went away (bus reads 0xFx) or that timed out */
+#if FW_VERSION < 152
+#define UMD_DRIVE_LOST(ret) \
+    func_00005E08();        \
+    ret = 0x802110D0;
+#else
+#define UMD_DRIVE_LOST(ret) ret = 0x802110D0;
+#endif
 
+#define UMD_CHECK_LOST(ret)                                \
+    if (ret == 0x8021100F) {                               \
+        if ((*(volatile u8 *)0xBD700001 & 0xF0) == 0xF0) { \
+            UMD_DRIVE_LOST(ret)                            \
+        }                                                  \
+    } else if (ret == 0x8001006E) {                        \
+        UMD_DRIVE_LOST(ret)                                \
+    }
+
+s32 sceUmdExecRead10Cmd(SceUmdDrive *drive, SceUmdRead10Param *param, void *a2, s32 a3, void *a4, void *a5, s32 a6) {
+    SceUmdSpkParam spk;
+    volatile SceAtaCmdState state;
+    s32 stat;
+    u32 reply;
+    s32 ret;
+    u32 bytes;
+    u32 xferBytes;
+    SceAtaDrive *ata;
+
+    if (drive == NULL || drive->ataDrive == NULL || param == NULL)
+        return 0x80010016;
+    ret = func_0000530C(drive);
+    if (ret != 0)
+        return ret;
+    func_00004EC8(drive->ataDrive->driveId, &stat);
+    ret = func_00004EFC(drive->ataDrive->driveId, stat);
+    if (ret != 0)
+        goto end;
+    ret = func_00005358(0x28, drive);
+    if (ret != 0)
+        goto end;
+    {
+        s32 st = stat;
+        volatile SceAtaCmdState *s = &state;
+        ata = drive->ataDrive;
+        ret = 0x80010016;
+        if (__builtin_expect(ata == NULL || s == NULL, 1))
+            goto end;
+        ata->cmdState = (SceAtaCmdState *)s;
+        s->unkC = (u32)a2;
+        ata->cmdState->driveStat = st;
+        s->unk0 = 0x28;
+    }
+    ret = sceAtaExecPacketCmd(ata, 1, 0x2000, 0, 0, 0x28, param);
+    if (ret != 0) {
+        if (ret == 0x8021100F) {
+            if ((*(volatile u8 *)0xBD700001 & 0xF0) == 0xF0 && sceUmdManGetReadyFlag() != 0) {
+                UMD_DRIVE_LOST(ret)
+            }
+        } else if (ret == 0x8001006E) {
+            ret = 0x802110D0;
+        }
+        goto end;
+    }
+    bytes = param->sectors << 11;
+    func_000053F0(10, &spk, a2, a3, a4, a5, a6);
+    {
+        SceAtaDrive *ata2 = drive->ataDrive;
+        if (ata2->unk8 == 0xB0) {
+            xferBytes = bytes + (param->sectors << 4);
+        } else if (ata2->unk8 == 0xC0) {
+            xferBytes = bytes;
+        } else {
+            Kprintf("%sERROR: %s: INVALID MODE [%x]!!\n", D_0000FB28, "sceUmdExecRead10Cmd", ata2->unk8);
+            ret = 0x80211005;
+            goto end;
+        }
+        ret = sceAtaCheckXferReady(ata2->driveId, 2, 8);
+    }
+    if (ret != 0) {
+        UMD_CHECK_LOST(ret)
+        goto end;
+    }
+    sceAta_driver_F61EAFC0();
+    sceAta_driver_E3E1EED7(1);
+    func_00007C3C(1);
+    ret = func_0000625C(10, xferBytes, &spk);
+    if (ret != 0) {
+        UMD_CHECK_LOST(ret)
+        goto end;
+    }
+    ret = func_00005CE4(10);
+    if (ret != 0) {
+#if FW_VERSION >= 152
+        func_00005E08();
+#endif
+        UMD_CHECK_LOST(ret)
+        goto end;
+    }
+    ret = func_00005EAC(10, &reply, a6);
+    if (ret != 0) {
+#if FW_VERSION >= 152
+        func_00005E08();
+#endif
+        UMD_CHECK_LOST(ret)
+        else {
+#if FW_VERSION < 152
+            func_00005E08();
+#endif
+            sceAtaDoSoftResetBit();
+        }
+        goto end;
+    }
+    ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, bytes);
+    if (ret != 0) {
+#if FW_VERSION >= 152
+        func_00005E08();
+#endif
+        UMD_CHECK_LOST(ret)
+        goto end;
+    }
+end:
+    func_00005338(drive, ret);
+    if (ret < 0)
+        sceKernelDelayThread(100);
+    return ret;
+}
+
+#if FW_VERSION < 152
+s32 sceUmdExecReadMKICmd(SceUmdDrive *drive, void *param, s32 sectors, void *buf) {
+    SceUmdSpkParam spk;
+    volatile SceAtaCmdState state;
+    u32 driveStat;
+    u32 endOut;
+    s32 ret;
+    SceAtaDrive *ataDrive;
+    SceAtaDrive *ataDrive2;
+    s32 size;
+
+    if (drive == NULL || drive->ataDrive == NULL || buf == 0 || param == NULL || sectors <= 0) {
+        return 0x80010016;
+    }
+    ret = func_0000530C(drive);
+    if (ret != 0) {
+        return ret;
+    }
+    func_00004EC8(drive->ataDrive->driveId, &driveStat);
+    ret = func_00004EFC(drive->ataDrive->driveId, driveStat);
+    if (ret != 0) {
+        goto out;
+    }
+    size = sectors << 11;
+    ret = func_00005358(0xF1, drive);
+    if (ret != 0) {
+        goto out;
+    }
+    {
+        volatile SceAtaCmdState *st = &state;
+        u32 statVal = driveStat;
+        ataDrive = drive->ataDrive;
+        if (__builtin_expect(ataDrive == NULL || st == NULL, 1)) {
+            ret = 0x80010016;
+            goto out;
+        }
+        ataDrive->cmdState = (SceAtaCmdState *)st;
+        st->unkC = (u32)buf;
+        ataDrive->cmdState->driveStat = statVal;
+        st->unk0 = 0xF1;
+    }
+    ret = sceAtaExecPacketCmd(ataDrive, 1, 0x2000, 0, 0, 0xF1, param);
+    if (ret != 0) {
+        UMD_CHECK_LOST(ret)
+        goto out;
+    }
+    func_000053F0(8, &spk, 0, size, buf, 0, 2);
+    ataDrive2 = drive->ataDrive;
+    if (ataDrive2->unk8 != 0xB0) {
+        ret = 0x80010016;
+        goto out;
+    }
+    {
+        s32 total = size + (sectors << 4);
+        ret = sceAtaCheckXferReady(ataDrive2->driveId, 2, 8);
+        if (ret != 0) {
+            UMD_CHECK_LOST(ret)
+            goto out;
+        }
+        sceAta_driver_F61EAFC0();
+        sceAta_driver_E3E1EED7(1);
+        func_00007C3C(1);
+        ret = func_0000625C(8, total, &spk);
+    }
+    if (ret != 0) {
+        UMD_CHECK_LOST(ret)
+        goto out;
+    }
+    ret = func_00005CE4(8);
+    if (ret != 0) {
+#if FW_VERSION >= 152
+        func_00005E08();
+#endif
+        UMD_CHECK_LOST(ret)
+        goto out;
+    }
+    ret = func_00005EAC(8, &endOut, 2);
+    if (ret != 0) {
+#if FW_VERSION >= 152
+        func_00005E08();
+#endif
+        UMD_CHECK_LOST(ret)
+        else {
+#if FW_VERSION < 152
+            func_00005E08();
+#endif
+            sceAtaDoSoftResetBit();
+        }
+        goto out;
+    }
+    ret = sceAtaCheckPacketCmdComplete(drive->ataDrive, 0x1000);
+    if (ret != 0) {
+#if FW_VERSION >= 152
+        func_00005E08();
+#endif
+        UMD_CHECK_LOST(ret)
+        goto out;
+    }
+out:
+    func_00005338(drive, ret);
+    return ret;
+}
+#else
 INCLUDE_ASM("nonmatchings/umdman_exec", sceUmdExecReadMKICmd);
+#endif
 
 s32 sceUmdExecTestCmd(s32 cmd, SceUmdDrive *drive, u32 *param, void *buf) {
     volatile SceAtaCmdState state;
