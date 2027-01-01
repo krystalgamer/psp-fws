@@ -6646,16 +6646,26 @@ extern char D_00043A34[];
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 Class_00043A60::Class_00043A60()
     : Class_00043FD0((M2C_UNK) D_00043A0C, (M2C_UNK) D_000439F8),
       m44(D_00043A20),
+#if FW_VERSION >= 150
+      mListLock(D_00043A34),
+#endif
 
       m1E0((char *) m58, 2, 0xC4),
 
+#if FW_VERSION >= 150
+      m200(D_00048894) {
+#else
       m200(D_00043A34) {
+#endif
     f54 = &f50;
     f4C = 0;
+#if FW_VERSION == 103
+    f4D = true;
+#endif
     f50 = 0;
     *(s32 *) pad3C = 0;
     sce_paf_private_memset(m58, 0, 0x188);
@@ -6664,12 +6674,6 @@ Class_00043A60::Class_00043A60()
         *(void **) ((char *) this + (0x10C + LAYOUT_103_P4 + LAYOUT_150_P8) + i * 0xC4) = sce_paf_private_memalign(0x40, 0x29220);
     }
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00026AD4);
-
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00026C1C);
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271

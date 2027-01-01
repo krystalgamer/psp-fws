@@ -1583,13 +1583,15 @@ public:
 #endif
     u8 unk50;
     u8 pad51[3];
-    s32 unk54;
 #if FW_VERSION >= 103
+    volatile s32 unk54;
     volatile bool unk58;
+    volatile bool unk59;
 #else
+    s32 unk54;
     bool unk58;
-#endif
     bool unk59;
+#endif
     u8 pad5A[2];
     AvPicNode *unk5C;           /* picture queue */
     AvPicNode **unk60;
