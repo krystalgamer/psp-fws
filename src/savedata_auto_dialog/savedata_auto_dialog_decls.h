@@ -761,16 +761,6 @@ struct SuCb12 {
 #endif
 
 /* the common dialog parameter block (only the fields used here) */
-#if FW_VERSION >= 150 && FW_VERSION < 201
-namespace vsh {
-class RebootLock {
-public:
-    RebootLock();
-    ~RebootLock();
-};
-}
-#endif
-
 typedef struct SuDlgParam {
     s32 unk0;
     u8 unk4[0x18];
@@ -1651,7 +1641,7 @@ typedef struct SdPoolBuf {
 } SdPoolBuf;
 extern s32 D_00020A2C;
 extern s32 D_00020A30;
-extern s8 D_000214A9;
+extern u8 D_000214A9;
 extern SuLog D_00047D24;
 extern void *(*D_00047D28)(u32 align, u32 size);
 extern s32 D_00047D2C;
@@ -1754,7 +1744,7 @@ s32 Job_isCanceled(s32);
 /* Class_0001FE30::~Class_0001FE30() declared in class */
 M2C_UNK func_00000000(...);
 void func_0000010C(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 s32 func_0000015C(SdSaveParam *p);
 #else
 void func_0000015C(void);
@@ -2405,7 +2395,7 @@ void func_000105F0(Class_000201C8 *arg0, s32 * arg1);
 void func_0001060C(...);
 void func_00010930(SuStateObj *arg0, paf::PhHandler * arg1, s32 arg2);
 void func_000109B4(paf::PhWidget * w, paf::PhEvent * e, SuStateObj *o);
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00010BE4(void);
 #else
 s32 func_00010BE4(s32 arg0);
@@ -2937,7 +2927,7 @@ extern "C" void func_0000C1B0(s32 arg0, SdPreviewLoader *arg1, s32 arg2, s32 arg
 extern "C" void func_0000C1B0();
 #endif
 struct SdMgrB084;
-extern "C" void func_0000B084(struct SdMgrB084 *mgr, s32 job, s32 state);
+extern "C" void func_0000B084(struct SdMgrB084 *mgr, void *job, s32 state);
 extern "C" void InputDevice_PspPad_Lock(void);
 extern "C" void InputDevice_PspPad_Unlock(void);
 #if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152

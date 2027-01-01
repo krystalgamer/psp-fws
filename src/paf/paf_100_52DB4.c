@@ -1,9 +1,8 @@
 /* compiler[100,150]: 1.5.1 */
+/* compiler[151,152]: 1.8.3 */ /* .comment at 1.51/1.52: 201 objects from psp-gcc 1.8.0.internal */
 /* cflags: -O2 -ffunction-sections */
 /* cflags[100,150,151,152]: -O2 -ffunction-sections */
 /* lang: c++ */
-/* compiler[151]: 1.7.1 */
-/* compiler[152]: 1.7.1 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"
@@ -783,7 +782,7 @@ struct Info_57000 {
 struct BmpDec_57000 { s32 Method(Bmp_57000 *bmp, u8 *dst, Info_57000 *info, s32 (*cb)(void *), void *cbArg); };
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 s32 BmpDec_57000::Method(Bmp_57000 *bmp, u8 *dst, Info_57000 *info, s32 (*cb)(void *), void *cbArg) {
     u8 *out;
     u32 w = info->w;
@@ -928,8 +927,6 @@ s32 BmpDec_57358::Method(Bmp_57358 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00057000);
-
 INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00057358);
 #endif
 

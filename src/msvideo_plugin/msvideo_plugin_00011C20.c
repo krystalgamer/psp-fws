@@ -214,14 +214,28 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00013F6C);
 
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00013F98_v150);
+
+extern "C" s32 func_00020064(s32, s32);
+#endif
+
+#if FW_VERSION < 150 || FW_VERSION == 152
+extern "C" s32 func_00020064(s32, s32);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_00014094);
+extern "C" s32 func_00014094(Obj134E8 *o, s32 *out) {
+    s32 ready = func_0002024C(&o->ev, 1, 1, 0);
+    s32 r = 1;
+    if (ready == 0) return 8;
+    if (out != 0) {
+        r = func_00020064((s32)&o->m44, (s32)out);
+        if (*out == 0) r = 6;
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_00020064(s32, s32);
 extern s32 D_000495D8[];
 
 /* twin of Class_00043250::Method_1FD4C in video_plugin */
@@ -324,10 +338,19 @@ s32 MvPlayer12000::Method_12000(Out12000 *out) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00011C20", func_000137E0);
+extern "C" s32 func_000137E0(Obj134E8 *o, s32 *out) {
+    s32 ready = func_0002024C(&o->ev, 1, 1, 0);
+    s32 r = 1;
+    if (ready == 0) return 8;
+    if (out != 0) {
+        r = func_00020064((s32)&o->m44, (s32)out);
+        if (*out == 0) r = 6;
+    }
+    return r;
+}
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150 || FW_VERSION == 152
 extern "C" s32 func_00020064(s32, s32);
 #endif
 

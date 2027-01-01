@@ -182,17 +182,10 @@ Class_0001F6D0::~Class_0001F6D0() {
 }
 #endif
 
-#if FW_VERSION == 152
-extern "C" void func_0000F564(paf::View *view, paf::PhWidget *widget, s32 idx);
-extern "C" void func_0000F718(paf::View *view, paf::PhWidget *widget, s32 idx, void *p, const vec4 &size);
-#endif
-
-#if FW_VERSION == 150
-extern "C" void func_0000F564(paf::View *view, paf::PhWidget *widget, s32 idx);
-extern "C" void func_0000F718(paf::View *view, paf::PhWidget *widget, s32 idx, void *p, const vec4 &size);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 250
+extern "C" void func_0000F564(paf::View *view, paf::PhWidget *widget, s32 idx);
+extern "C" void func_0000F718(paf::View *view, paf::PhWidget *widget, s32 idx, void *p, vec4 size);
+
 extern "C" s32 func_00004318(SuPageCtx *ctx, SdPreviewLoader *loader) {
     if (ctx == 0) return 0;
     if (ctx->unk51 != 0) return 0;

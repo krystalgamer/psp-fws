@@ -158,3 +158,4 @@ func_0000A0AC = _ZN9SuTable104LoadEiiPFiiEi;
 _ZN9SuTable1011Method_8FECEi = func_0000A088;
 func_0000CC00 = _ZN15SdPreviewLoader5StartEP9SuPageCtxPvi;
 _ZN12Str_00003AACD1Ev = _ZN12Str_000020C4D1Ev;
+_ZN10SdListE5545eraseE10SdIterE554 = func_0000CB0C;

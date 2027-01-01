@@ -1247,11 +1247,55 @@ extern "C" void func_0000FA5C(paf::View *view, paf::PhWidget *widget, s32 idx) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000FC00);
+extern "C" char D_00022788[];
+extern "C" char D_00022780[];
+extern "C" char D_00022790[];
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00022780);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00022788);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00022790);
+
+/* func_0000DAA4 with the icon scaled to SIZE */
+extern "C" void func_0000FC00(paf::View *view, paf::PhWidget *widget, s32 idx, void *p, vec4 size) {
+    paf::SurfaceRCPtr<paf::Surface> &tex = *(paf::SurfaceRCPtr<paf::Surface> *)p;
+    if (tex.ptr == 0) {
+        tex = view->GetTexture((const char *) &D_00022790).ptr;
+    }
+    widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
+    widget->SetStyle(idx << 16, 0x19, 3);
+    widget->SetTexture(tex, idx << 16);
+    widget->SetTexture(view->GetTexture((const char *) &D_00022780), (idx << 16) | 7);
+    widget->SetTexture(view->GetTexture((const char *) &D_00022788), (idx << 16) | 0xE);
+    widget->vfunc84(idx << 16, 0x12, size);
+}
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000FC10_v150);
+extern "C" char D_00022798[];
+extern "C" char D_00022790[];
+extern "C" char D_000227A0[];
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00022790);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_00022798);
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_00FC10", D_000227A0);
+
+/* func_0000DAA4 with the icon scaled to SIZE */
+extern "C" void func_0000FC10_v150(paf::View *view, paf::PhWidget *widget, s32 idx, void *p, vec4 size) {
+    paf::SurfaceRCPtr<paf::Surface> &tex = *(paf::SurfaceRCPtr<paf::Surface> *)p;
+    if (tex.ptr == 0) {
+        tex = view->GetTexture((const char *) &D_000227A0).ptr;
+    }
+    widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
+    widget->SetStyle(idx << 16, 0x19, 3);
+    widget->SetTexture(tex, idx << 16);
+    widget->SetTexture(view->GetTexture((const char *) &D_00022790), (idx << 16) | 7);
+    widget->SetTexture(view->GetTexture((const char *) &D_00022798), (idx << 16) | 0xE);
+    widget->vfunc84(idx << 16, 0x12, size);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

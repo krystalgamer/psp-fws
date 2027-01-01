@@ -94,6 +94,7 @@ inline void Class_00048C70::AddNode(AvSyncNode *node) {
 }
 
 // symbol: func_000225A8
+
 void Class_00048C70::vf4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
     switch (type) {
     case 0:
@@ -156,7 +157,7 @@ Class_00048C70::Class_00048C70()
       m74(D_00064B90) {
     unk60 = &unk5C;
     unk68 = &unk64;
-    pad59[0] = 1;
+    unk59 = true;
     unk50 = 0;
     unk54 = 0;
     unk5C = 0;
@@ -193,8 +194,6 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_000222C4", D_00064B70);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000222C4", D_00064B80);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000222C4", D_00064B90);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000222C4", func_000252A0);
 #endif
 
 #if FW_VERSION == 103
@@ -216,8 +215,77 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_000222C4", D_00064B70);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000222C4", D_00064B80);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000222C4", D_00064B90);
+#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000222C4", func_00024728);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* an item for the second queue arrived */
+inline void Class_00048C70::AddNode(AvSyncNode *node) {
+    m48.Lock();
+    *unk68 = node;
+    unk68 = &node->next;
+    node->next = NULL;
+    m48.Unlock();
+}
+
+/* queue the picture, or give it back while pictures are being skipped */
+inline __attribute__((always_inline)) void Class_00048C70::AddPicture(AvPicNode *pic) {
+    m48.Lock();
+    if (pic->unk00) {
+        unk54 = 0;
+        unk59 = false;
+    } else if (unk59) {
+        m48.Unlock();
+        return;
+    }
+    if (unk54 != 0 && !pic->unk01) {
+        unk54--;
+        m40->Post_000242E8((s32)pic);
+        m48.Unlock();
+        return;
+    }
+    *unk60 = pic;
+    unk60 = &pic->next;
+    pic->next = NULL;
+    m48.Unlock();
+    if (unk5C == pic) {
+        AvPicEvent event = { pic->unk1C, pic->unk24, pic->unk10, pic->unk04, pic->unk00 };
+        m74.Method_247F4((s32)&event);
+    }
+}
+
+void Class_00048C70::vf4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
+    switch (type) {
+    case 0:
+    case 1:
+    case 3:
+    case 4:
+    default:
+        break;
+    case 2:
+        m48.Lock();
+        m40->Method_241CC();
+        m44->Post_00025124();
+        unk54 = 0;
+        unk60 = &unk5C;
+        unk68 = &unk64;
+        unk59 = true;
+        unk5C = NULL;
+        unk64 = NULL;
+        unk6C = NULL;
+        unk70 = NULL;
+        m48.Unlock();
+        break;
+    case 5:
+        AddPicture((AvPicNode *)arg0);
+        break;
+    case 6:
+        AddNode((AvSyncNode *)arg0);
+        break;
+    }
+}
+
+/* the header (offset to top, RTTI) of the vtable D_00048C70 */
+extern const s32 D_00048C68_h[2] = {0, 0};
 #endif
 
 #if FW_VERSION < 201
@@ -231,30 +299,37 @@ void func_00022760(MsvQueOwner_18700 *arg0_, s32 arg1, s32 arg2, s32 arg3) {
         break;
     }
 }
+#endif
 
-#if FW_VERSION >= 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 struct MsvDemuxWorker {
     u8 pad0[0x4C];
     CMutex mutex;
 };
-#else
+#endif
+
+#if FW_VERSION == 100
 struct MsvDemuxWorker {
     u8 pad0[0x48];
     CMutex mutex;
 };
 #endif
 
+#if FW_VERSION < 201
 extern "C" s32 func_00024184(s32);
-#if FW_VERSION >= 150
-extern "C" s32 func_00027EBC(s32);
-#elif FW_VERSION >= 103
-extern "C" s32 func_00027344(s32);
-#else
-extern "C" s32 func_000250DC(s32);
 #endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_00027EBC(s32);
+#endif
+
+#if FW_VERSION == 103
+extern "C" s32 func_00027344(s32);
 #endif
 
 #if FW_VERSION == 100
+extern "C" s32 func_000250DC(s32);
+
 extern "C" s32 func_000227AC(MsvDemuxWorker *a0) {
     s32 r;
     a0->mutex.Lock();
@@ -266,10 +341,9 @@ extern "C" s32 func_000227AC(MsvDemuxWorker *a0) {
     a0->mutex.Unlock();
     return r;
 }
-#endif
 
-#if FW_VERSION == 100
 // symbol: func_0002281C
+
 s32 MsvQueOwner_18700::Post_0002281C() {
     CMsg msg;
 
@@ -293,9 +367,7 @@ s32 func_00022854(MsvDemuxWorker *a0) {
     a0->mutex.Unlock();
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 func_0002289C(MsvWorkerB *arg0) {
     void *temp_s1;
 
@@ -319,9 +391,7 @@ s32 func_000228E0(s32 a0, u8 a1) {
     func_000250F0((VideoStateObj *)(o));
     return 0;
 }
-#endif
 
-#if FW_VERSION == 100
 s32 Class_00048C70::Method_22930(AvSyncOut *out) {
     m48.Lock();
     if (unk5C == 0) {
@@ -376,6 +446,7 @@ s32 Class_00048C70::Method_22930(AvSyncOut *out) {
 }
 
 // symbol: func_00022AE8
+
 s32 MsvQueOwner_18700::Post_00022AE8(s32 a1) {
     CMsg msg;
 
@@ -388,6 +459,7 @@ s32 MsvQueOwner_18700::Post_00022AE8(s32 a1) {
 }
 
 // symbol: func_00022B24
+
 s32 MsvQueOwner_18700::Post_00022B24(s32 a1) {
     CMsg msg;
 
@@ -415,9 +487,6 @@ s32 func_00022B60(MsvDemuxWorker *a0) {
     a0->mutex.Unlock();
     return 0;
 }
-#endif
-
-#if FW_VERSION == 100
 
 void func_00022BBC(s32 arg0, s32 arg1) {
     s32 a = arg0 + 0x38;
@@ -500,17 +569,70 @@ s32 func_000228E0(s32 a0, u8 a1) {
     func_000250F0((VideoStateObj *)(o));
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000222C4", func_00025608);
-#endif
+s32 Class_00048C70::Method_22930(AvSyncOut *out) {
+    m48.Lock();
+    if (unk5C == 0) {
+        m48.Unlock();
+        return 3;
+    }
+    if (unk6C != 0) {
+        m40->Post_000242E8((s32)unk6C);
+        unk6C = 0;
+    }
+    unk6C = unk5C;
+    unk5C = unk6C->next;
+    if (unk5C == 0) {
+        unk60 = &unk5C;
+    }
+    if (unk6C->unk04 != 0) {
+        if (unk70 != 0) {
+            m44->Post_000251DC((s32)unk70);
+            unk70 = 0;
+        }
+        while (unk64 != 0) {
+            AvSyncNode *m = unk64;
+            unk64 = m->next;
+            m44->Post_000251DC((s32)m);
+            if (unk64 == 0) {
+                unk68 = &unk64;
+            }
+        }
+    } else {
+        while (unk64 != 0 && unk64->unk04 <= unk6C->unk1C) {
+            AvSyncNode *m = unk64;
+            unk64 = m->next;
+            m44->Post_000251DC((s32)m);
+            if (unk64 == 0) {
+                unk68 = &unk64;
+                break;
+            }
+        }
+    }
+    if (unk64 != 0 && unk64->unk00 <= unk6C->unk1C) {
+        if (unk70 != 0) {
+            m44->Post_000251DC((s32)unk70);
+        }
+        unk70 = unk64;
+        unk64 = unk70->next;
+        if (unk64 == 0) {
+            unk68 = &unk64;
+        }
+    }
+    if (unk70 != 0 && unk70->unk04 < unk6C->unk1C) {
+        m44->Post_000251DC((s32)unk70);
+        unk70 = 0;
+    }
+    out->pic = unk6C;
+    if (unk58) {
+        out->node = unk70;
+    } else {
+        out->node = 0;
+    }
+    m48.Unlock();
+    return 0;
+}
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000222C4", func_00024A90);
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 MsvQueOwner_18700::Post_00022AE8(s32 a1) {
     CMsg msg;
 

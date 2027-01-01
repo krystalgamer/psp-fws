@@ -150,6 +150,8 @@ struct Sd6A1C { u8 pad0[0x1C]; SdView642C *unk1C; SuListPage *unk20; u8 pad24[4]
 
 
 
+
+
 /* load mode: fill the list, focus the stored item and ask before loading */
 s32 func_00006A1C(struct Sd6A1C *o, s32 a, s32 b) {
     o->unk38->SetItemType(7, 0xFFFF);
@@ -251,6 +253,8 @@ extern const float D_0001FC1C;
 
 
 
+
+
 /* save mode: one new-data item, then ask to save (mode 2) or to overwrite (mode 1) */
 s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b) {
     o->unk38->SetItemType(7, 0xFFFF);
@@ -287,6 +291,8 @@ s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b) {
 extern "C" u16 D_0001FBD0[];
 extern const float D_0001FC18;
 extern const float D_0001FC1C;
+
+
 
 
 
@@ -621,7 +627,7 @@ s32 func_00007308(struct Sd2738 *o, s32 a, s32 b) {
     void *w = ((SuPageCtx *)(o))->jobMgr;
     s32 job = (s32) Job_Start(0, (void (*)()) func_00007458, (s32) o, -1, -1, (s32 (*)(s32)) func_000074A4);
     func_0000AFC4(w, job);
-    func_0000B084((struct SdMgrB084 *)((SuPageCtx *)(o))->jobMgr, job, 2);
+    func_0000B084((struct SdMgrB084 *)((SuPageCtx *)(o))->jobMgr, (void *) job, 2);
     return 0;
 }
 #endif
@@ -646,63 +652,74 @@ s32 func_00007458(SuStateObj *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_67C8", func_00007E30);
+#if FW_VERSION == 102
+extern "C" void func_00007E30(s32 result, SuPageCtx *o, s32 job, s32 code) {
+#if FW_VERSION == 102
+    vsh::BusyIcon_Dec();
+#endif
+    if (o == 0) {
+        return;
+    }
+#if FW_VERSION >= 103
+    func_0000E8C0((SuStateObj *) o->unk2C, 0);
+#endif
+    func_0000B084((struct SdMgrB084 *)o->jobMgr, (void *) job, 3);
+    if (o->unk51 != 0) {
+        return;
+    }
+    if (result != 0) {
+        return;
+    }
+    paf::PhWidget *root;
+    if (code < 0) {
+        o->unk58 = 7;
+    } else {
+        func_0000CAE4(3, 1);
+        root = (paf::PhWidget *) o->host->GetView24()->PageRoot((const char *)&D_0001ACB8);
+        if (root != 0) {
+            goto has_root;
+        }
+    }
+    o->unk58 = 4;
+    return;
+has_root:
+    o->pageMgr->v10(root);
+    func_000059E4(o->pageMgr);
+    o->unk58 = 4;
+}
 
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_67C8", D_0001FC30);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_67C8", D_0001FC40);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_67C8", D_0001FC44);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_67C8", D_0001FC5C);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_67C8", D_0001FC74);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_67C8", D_00020C28);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_67C8", D_00020C48);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_67C8", D_0001FCD4);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_67C8", D_0001FCEC);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_67C8", D_0001FD04);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_67C8", D_00020CAC);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_67C8", D_0002085C);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_67C8", D_0002087C);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_67C8", D_0001FCD4);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_67C8", D_0001FCEC);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_67C8", D_0001FD04);
-
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_100_67C8", D_000208E0);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-void func_0000757C(SuPageCtx *arg0) {
-    SuHost *o = arg0->host;
-    paf::PhWidget *page = o->GetView24()->PageRoot((const char *) &D_0001FC30);
-
-    if (page != NULL) {
-        page->SetInterval(0x1F4, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000075EC, (void *) arg0);
+extern "C" void func_00007E30(s32 result, SuPageCtx *o, s32 job, s32 code) {
+    if (o == 0) {
+        return;
     }
+    func_0000EDAC((SuStateObj *) o->unk2C, 0);
+    func_0000B084((struct SdMgrB084 *)o->jobMgr, (void *) job, 3);
+    if (o->unk51 != 0) {
+        return;
+    }
+    if (result != 0) {
+        return;
+    }
+    paf::PhWidget *root;
+    if (code < 0) {
+        o->unk58 = 7;
+    } else {
+        func_0000CAE4(3, 1);
+        root = (paf::PhWidget *) o->host->GetView24()->PageRoot((const char *)&D_0001ACB8);
+        if (root != 0) {
+            goto has_root;
+        }
+    }
+    o->unk58 = 4;
+    return;
+has_root:
+    o->pageMgr->v10(root);
+    func_000059E4(o->pageMgr);
+    o->unk58 = 4;
 }
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_67C8", func_000075EC);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_67C8", func_00008290);
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_67C8", func_00008664);
 #endif
 
 #if FW_VERSION < 201
@@ -741,7 +758,7 @@ struct Sd74A4 {
 extern "C" void func_000074A4(s32 arg0, Sd74A4 *o, s32 arg2, s32 arg3) {
     void *root;
     void *j = o->unk18;
-    func_0000B084((struct SdMgrB084 *)j, arg2, 3);
+    func_0000B084((struct SdMgrB084 *)j, (void *) arg2, 3);
     if (o->unk51 != 0) {
         return;
     }

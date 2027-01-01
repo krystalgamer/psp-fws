@@ -278,11 +278,7 @@ extern "C" s32 func_0001177C(SuPageCtx *arg0) {
 }
 #endif
 
-#if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_0103E0", func_00010BE4);
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00010BE4(void) {
 }
 #endif
