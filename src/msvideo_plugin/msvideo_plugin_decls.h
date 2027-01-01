@@ -7872,7 +7872,7 @@ void func_00018250(s32 arg0);
 void func_0001826C(s32 arg0);
 void func_00018288(s32 arg0);
 void func_0001828C(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void func_00018294(char *arg0, int arg1);
 #else
 void func_00018294(s32 arg0);
