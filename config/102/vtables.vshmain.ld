@@ -90,3 +90,6 @@ D_0002A564 = 0x0001B154;
 sceVshCommonGui_61A1FA3A = _ZN3vsh11ContentInfo4MenuEff;
 sceVshCommonGui_01B60A5C = _ZN3vsh11ContentInfo4HomeEff;
 func_00017E44 = vsh_3E00F3B4;
+D_0001DD60 = D_0001DAB0;
+D_0001E1A8 = D_0001DEFC;
+func_000093E8 = func_00007AE4;
