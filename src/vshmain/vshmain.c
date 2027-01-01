@@ -2124,7 +2124,24 @@ void func_00000DE4(s32 arg) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00000D7C);
+extern "C" void func_000004C4(void);
+extern "C" void func_00000414(void);
+extern "C" void func_000011B8(void);
+/* the background view is up */
+extern "C" void func_00000D7C(paf::View *view) {
+    D_0001D934 = view;
+    func_000011B8();
+    func_000005BC(&D_0003032C);
+    if (D_0001D938 == 1) {
+        func_000004C4();
+        func_00000550();
+        if (D_0001D980 != 0) {
+            func_00000414();
+        } else {
+            func_00000374();
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00000DFC);
 
@@ -2132,7 +2149,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00000FBC);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-extern "C" s32 func_000011B8(void);
+extern "C" void func_000011B8(void);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -2146,12 +2163,79 @@ extern "C" void func_0000117C(paf::View *arg0) {
     func_000011B8();
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_000011B8);
+#if FW_VERSION == 102
+extern "C" const char D_000199B8[], D_000199E0[], D_000199F0[];
+/* load the impose plugin */
+extern "C" void func_000011B8(void) {
+    if (D_0001D988 & 0x41) {
+        return;
+    }
+    paf::Module module(D_000199B8, 0, 0);
+    VmPluginIface *iface = (VmPluginIface *) module.GetInterface(1);
+    paf::View::InitParam param;
+
+    param.name = D_000199E0;
+    param.module = D_000285E4;
+    param.callbacks.unk0 = iface->unk0;
+    param.callbacks.unk4 = iface->unk4;
+    param.callbacks.unk8 = iface->unk8;
+    param.unk34 = 0;
+    param.unk38 = 0x26000;
+    param.rco = D_000199F0;
+    param.unk4C = 0xC;
+    paf::View::Load(param, 0);
+    D_0001D988 |= 0x40;
+}
+#else
+extern "C" const char D_000199B8[], D_000199E0[], D_000199F0[];
+/* load the impose plugin */
+extern "C" void func_000011B8(void) {
+    if (D_0001D988 & 0x41) {
+        return;
+    }
+    paf::Module module(D_000199B8, 0, 0);
+    VmPluginIface *iface = (VmPluginIface *) module.GetInterface(1);
+    paf::View::InitParam param;
+
+    param.name = D_000199E0;
+    param.module = D_000285E4;
+    param.callbacks.unk0 = iface->unk0;
+    param.callbacks.unk4 = iface->unk4;
+    param.callbacks.unk8 = iface->unkC;
+    param.unk34 = 0;
+    param.unk38 = 0x26000;
+    param.rco = D_000199F0;
+    param.unk4C = 0xC;
+    paf::View::Load(param, 0);
+    D_0001D988 |= 0x40;
+}
+#endif
 
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain", func_000012EC);
+extern "C" const char D_00019A18[], D_00019A3C[], D_00019A48[];
+extern "C" void func_000014E0(paf::View *view);
+/* load the auth plugin */
+extern "C" void func_000012EC(void) {
+    if (D_0001D988 & 0x80) {
+        return;
+    }
+    paf::Module module(D_00019A18, 0, 0);
+    VmPluginIface *iface = (VmPluginIface *) module.GetInterface(1);
+    paf::View::InitParam param;
+
+    param.name = D_00019A3C;
+    param.module = D_000285E4;
+    param.callbacks.unk0 = iface->unk0;
+    param.callbacks.unk4 = iface->unk4;
+    param.callbacks.unk8 = iface->unk8;
+    param.rco = D_00019A48;
+    param.unk34 = 0x30;
+    param.unk4C = 0xC;
+    paf::View::Load(param, func_000014E0);
+    D_0001D988 |= 0x80;
+}
 #endif
 
 #if FW_VERSION == 103
@@ -2294,7 +2378,23 @@ void func_00000DE4(s32 arg) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain", func_00000DAC);
+extern "C" void func_00000494(void);
+extern "C" void func_00000524(void);
+/* the background view is up */
+extern "C" void func_00000DAC(paf::View *view) {
+    D_000208B4 = view;
+    func_00001238();
+    func_000005BC(&D_0003032C);
+    if (D_000208B8 == 1) {
+        func_00000494();
+        func_00000524();
+        if (D_00020910 != 0) {
+            func_00000550();
+        } else {
+            func_00000374();
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/vshmain", func_00000E2C);
 
@@ -2713,7 +2813,30 @@ void func_000017C4(s32 mode) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain", func_000017C4);
+extern "C" s32 func_000007EC(s32, s32);
+extern "C" void func_0000097C(void);
+extern "C" s32 func_00000984(void);
+extern "C" void func_000009A4(void);
+extern "C" s32 func_000009AC(void);
+extern "C" void func_000009CC(void);
+extern "C" void func_000009FC(void);
+extern "C" void vsh_741C9BE1(s32 idx, void *dst, u32 len);
+void func_000017C4(s32 mode) {
+    s32 config[8];
+
+    D_000208B8 = mode;
+    D_0001D988 = 0;
+    vsh_741C9BE1(0, config, sizeof(config));
+    if (config[3] < 0) {
+        func_00000458(2, config[3]);
+    }
+    func_00003488();
+    func_0000010C(0);
+    Job_Start(0, func_000007EC, 0, -1, -1, (VmJobDoneFunc) func_0000097C);
+    Job_Start(0, (VmJobFunc) func_00000984, 0, -1, -1, (VmJobDoneFunc) func_000009A4);
+    Job_Start(0, (VmJobFunc) func_000009AC, 0, -1, -1, (VmJobDoneFunc) func_000009CC);
+    func_000009FC();
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150

@@ -388,7 +388,24 @@ s32 func_00014EF0(s32 a, s32 kind) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_f", func_00017B5C);
+extern "C" void func_00017924(s32 arg0, s32 arg1);
+extern "C" void func_000176D0(void);
+/* UMD drive status callback: start the matching wait job */
+extern "C" s32 func_00017B5C(s32 a, u32 status) {
+    if (status & 0x20) {
+        Job_Start(1, func_0002427C, 0, -1, -1, (VmJobDoneFunc) func_00014E90);
+    } else if (status & 2) {
+        Job_Start(1, func_0001766C, a, -1, -1, (VmJobDoneFunc) func_00017924);
+    } else if (status & 1) {
+        Job_Start(1, func_000176C8, 0, -1, -1, (VmJobDoneFunc) func_000176D0);
+    } else if ((status & 8) && sceUmdCheckMedium() > 0) {
+        Job_Start(1, func_0001795C, 0, -1, -1, (VmJobDoneFunc) func_00017A64);
+    } else if (D_0001AAB4 != 0) {
+        D_0001AAB4(D_0001AAA4);
+        D_0001AAB4 = 0;
+    }
+    return 0;
+}
 
 void func_00017C3C(s32 arg0) {
     sceIoClose(arg0);

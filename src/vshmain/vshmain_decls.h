@@ -3452,6 +3452,10 @@ enum VmUmdKind {
 #endif
 };
 /* interface 1 of a plugin module: the callbacks of its view */
+struct VmEv7C5C {
+    u8 pad0[0x10];
+    s32 unk10;
+};
 struct VmPluginIface {
     void *unk0;
     void *unk4;

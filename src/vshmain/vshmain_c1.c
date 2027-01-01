@@ -535,11 +535,35 @@ INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001A808);
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000730C);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000743C);
+extern "C" void func_00009810(paf::PhEvent *ev);
+extern "C" const char D_0001A808[];
+/* the bar's focused item was decided */
+extern "C" void func_0000743C(void *a, VmEv7C5C *ev) {
+    if (D_0003089C->unk58 > 0 || ev->unk10 < 0) {
+        return;
+    }
+    if (D_0003089C->xmbar != 0) {
+        VmBarItem *item = func_0000A82C(D_0003089C);
+        if (item != 0 && item->unk18_102) {
+            D_0003089C->unk5C->PlaySound(D_0001A808);
+        }
+        func_000074D0(item->unk4, item->unk8);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_000074D0);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007614);
+extern "C" void func_00007714(void);
+extern "C" void func_00007614(s32 arg0) {
+    s32 temp_v0;
+
+    temp_v0 = func_000120FC(arg0);
+    if (temp_v0 != 0) {
+        paf::View::Unload((paf::View *)temp_v0, (void (*)(const char *))&func_00007714);
+    } else {
+        func_00006654(D_0003089C->unk120, D_0003089C->unk124);
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -703,10 +727,6 @@ void func_00007BC8(s32 column) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" const char D_0001D770[];
-struct VmEv7C5C {
-    u8 pad0[0x10];
-    s32 unk10;
-};
 /* the bar's focused item was decided */
 extern "C" void func_00007C5C(void *a, VmEv7C5C *ev) {
     if (D_0003089C->unk58 > 0 || ev->unk10 < 0) {
@@ -812,11 +832,36 @@ extern "C" void func_00008100(paf::PhWidget *w, paf::PhTimer *t, int id, void *a
 #if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000726C_v102);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000743C);
+extern "C" void func_00009810(paf::PhEvent *ev);
+extern "C" const char D_0001A808[];
+/* the bar's focused item was decided */
+extern "C" void func_0000743C(void *a, VmEv7C5C *ev) {
+    if (D_0003089C->unk58 > 0 || ev->unk10 < 0) {
+        return;
+    }
+    if (D_0003089C->xmbar != 0) {
+        VmBarItem *item = func_0000A82C(D_0003089C);
+        if (item != 0 && item->unk18_102) {
+            D_0003089C->unk5C->PlaySound(D_0001A808);
+        }
+        func_000074D0(item->unk4, item->unk8);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_000074D0);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007614);
+extern "C" void func_00007664(void);
+extern "C" void func_000076A0(s32 a, s32 b);
+extern "C" void func_00007614(s32 arg0) {
+    s32 temp_v0;
+
+    temp_v0 = func_000120FC(arg0);
+    if (temp_v0 != 0) {
+        paf::View::Unload((paf::View *)temp_v0, (void (*)(const char *))&func_00007664);
+    } else {
+        func_000076A0(D_0003089C->unk120, D_0003089C->unk124);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007664);
 #endif
@@ -908,7 +953,24 @@ INCLUDE_ASM("nonmatchings/vshmain_c1", func_00008908);
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_00008978);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00008A98);
+extern "C" void func_0000CFF0(Unk_D_0003089C *m);
+extern "C" void func_0000CDE0(Unk_D_0003089C *m);
+extern "C" void func_0000DFC0(Unk_D_0003089C *m, s32 kind);
+extern "C" void func_00008A98(void) {
+    func_0000E204(D_0003089C, 0);
+    func_0000FC50(D_0003089C, 0);
+    Unk_D_0003089C *m = D_0003089C;
+    m->unk54 = 1;
+    m->unk2C &= ~0x200;
+    func_0000DFC0(m, 8);
+    if (D_0003089C->disc.unk0 == 1) {
+        func_0000CDE0(D_0003089C);
+    }
+    if (D_0003089C->unk74 == 1) {
+        func_0000CFF0(D_0003089C);
+    }
+    D_0003089C->unk2C |= 0x20;
+}
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_00029EA8);
 
@@ -1459,7 +1521,24 @@ INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000726C);
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_00008BE8);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00008C8C);
+extern "C" void func_0000DF1C(void *a, Unk_D_0003089C *m);
+extern "C" s32 func_0000F448(Unk_D_0003089C *m);
+extern "C" void func_0000F4C0(Unk_D_0003089C *m, s32 kind);
+/* the parental lock dialog was closed: 0 = unlocked, 1 and 2 = refused */
+extern "C" void func_00008C8C(s32 result) {
+    switch (result) {
+    case 0:
+        func_0000F4C0(D_0003089C, func_0000F448(D_0003089C));
+        D_0003089C->unk2C |= 0x30;
+        func_000074D0(D_0003089C->unk3C, D_0003089C->unk40);
+        break;
+    case 1:
+    case 2:
+        func_0000DF1C(0, D_0003089C);
+        break;
+    }
+    D_0003089C->unk55 = 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1681,7 +1760,13 @@ INCLUDE_ASM("nonmatchings/vshmain_c1", func_000090B0);
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_000092A8);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_000093E8);
+extern "C" void func_000093E8(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg) {
+    if (func_00015B4C(D_0003089C) == 0) {
+
+    } else if (D_0003089C->unkB8->unk58() != 0) {
+        func_00007CDC(0);
+    }
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_00009348);
 #endif
@@ -1815,7 +1900,18 @@ s32 func_00007BE0(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_000094F4);
+extern "C" void func_0000CB0C(Unk_D_0003089C *m);
+extern "C" void func_0000C7D4(Unk_D_0003089C *m, s32);
+extern "C" void func_000094F4(s32 a, s32 b, s32 c, s32 result) {
+    if (a == 0) { if (result == 0) {
+        if (D_0003089C->unk44 == D_0003089C->unkB8->unk60()) {
+            func_0000CB0C(D_0003089C);
+            func_0000C7D4(D_0003089C, 1);
+        }
+    } }
+    func_0000E204(D_0003089C, 0);
+    func_00013170(1);
+}
 #endif
 
 #if FW_VERSION == 102
@@ -1861,7 +1957,15 @@ void func_00012C84(s32 result, s32 b, s32 c, void *arg) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00012C84);
+void func_00012C84(s32 result, s32 b, s32 c, void *arg) {
+    if (result == 0) {
+        if (arg == NULL) {
+            func_0000C4DC(D_0003089C);
+        }
+    }
+    func_00013170(3);
+    sce_paf_private_printf("JobEnd TM_JOB_SET_MS_STRING\n");
+}
 #endif
 
 #if FW_VERSION == 100 || FW_VERSION == 103
@@ -3291,9 +3395,31 @@ INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000B1F8);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000A678);
+extern "C" Str_0000F020 func_0000F520(Unk_D_0003089C *m, s32 kind);
+/* the title of the focused column's disc content */
+extern "C" Str_0000F020 func_0000A678(void) {
+    s32 kind;
+    switch (D_0003089C->xmbar->curList) {
+    case 2:
+        kind = VM_UMD_MUSIC;
+        break;
+    case 3:
+        kind = VM_UMD_VIDEO;
+        break;
+    case 4:
+    default:
+        kind = VM_UMD_GAME;
+        break;
+    }
+    return func_0000F520(D_0003089C, kind);
+}
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000A6E0);
+extern "C" void func_0000A6E0(bool on) {
+    if (!on) {
+        D_0003089C->unk24 |= 1;
+    }
+    func_0000FCC8(D_0003089C, on);
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000A71C);
 #endif

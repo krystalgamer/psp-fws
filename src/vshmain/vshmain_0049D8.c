@@ -190,7 +190,29 @@ s32 func_00002950(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_000027F0);
+#if FW_VERSION == 102
+/* exit the running game: reload the flash and the media engine's firmware */
+extern "C" void func_000027F0(void) {
+    vsh::PowerLock lock;
+    func_0000286C();
+    vshMeRpcLock();
+    func_00002750("flash0:/kd/mebooter.prx", 0);
+    vshMeRpcUnlock();
+    func_00002950();
+    D_0001A87C = func_00002750("flash0:/kd/libatrac3plus.prx", 0);
+}
+#else
+/* exit the running game: reload the flash and the media engine's firmware */
+extern "C" void func_000027F0(void) {
+    vsh::PowerLock lock(0);
+    func_0000286C();
+    vshMeRpcLock();
+    func_00002750("flash0:/kd/mebooter.prx", 0);
+    vshMeRpcUnlock();
+    func_00002950();
+    D_0001A87C = func_00002750("flash0:/kd/libatrac3plus.prx", 0);
+}
+#endif
 
 void func_0000285C(void) {
 #if FW_VERSION == 102
@@ -2747,7 +2769,38 @@ s32 func_0000E934(u32 argsize, void *argp) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_0000E934);
+extern "C" s32 scePaf_A6F1DBDD;
+s32 func_0000E934(u32 argsize, void *argp) {
+    s32 last = 0;
+    s32 cur;
+
+    func_000053F0();
+    func_0000E884();
+    D_0003087C = 1;
+    do {
+        D_0001A98C->Begin(1);
+        sce_paf_private_mtrim();
+        sce_paf_private_mtrim2();
+        D_0001A98C->Run(1);
+        cur = scePaf_A6F1DBDD;
+        if (cur != last) {
+            last = cur;
+            func_00002AC8(1);
+        }
+        func_00002C28();
+        sceKernelCheckCallback();
+        D_0001A98C->End(1);
+    } while (D_0003087C != 0);
+    func_00005864();
+    func_00005504();
+    func_00009D74();
+    func_0000377C();
+    func_00015838();
+    sceVshCommonUtil_107EDCD9();
+    sceVshCommonGui_68778E5A();
+    paf_fini();
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
