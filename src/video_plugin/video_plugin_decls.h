@@ -6514,7 +6514,11 @@ void func_00039CB0(VideoListHead *arg0);
 s32 func_00039D7C(char *);
 void func_0003A01C(s32 arg0);
 void func_0003A028(struct Obj3A028 *obj);
+#if FW_VERSION >= 150
+void func_0003A110(struct Engine41E64 *obj);
+#else
 s32 func_0003A110(struct Obj3A110 *obj, s32, s32, s32);
+#endif
 #if FW_VERSION < 201
 struct Obj3A400;
 void func_0003A400(struct Obj3A400 *, s32, s32, u32);
@@ -6578,7 +6582,7 @@ s32 func_0003E6BC(void);
 s32 func_0003E6C4(void);
 s32 func_0003E6CC(void);
 s32 func_0003E6D4(void);
-void func_0003E798(struct EngineState *, s32, s32, u32);
+void func_0003E798(struct Engine41E64 *, s32, s32, u32);
 void func_0003EA2C(s32 arg0);
 void func_0003EA90(VideoMainObj *arg0);
 s32 func_0003EAEC(s32, s32);
