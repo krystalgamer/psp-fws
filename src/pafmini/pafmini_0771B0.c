@@ -392,16 +392,16 @@ s32 Obj_89F00::SetCount(s32 count, bool flag) {
         }
         ((s32 (*)(void *, s32, const vec4 *))func_000767EC)(this->vec[i], 0, &this->v210);
         {
-            void *p = this->vec[i];
+            paf::PhWidget *p = (paf::PhWidget *)this->vec[i];
             vec4 sc;
             sc.x = 1.0f; sc.y = 1.0f; sc.z = 1.0f; sc.w = 0.0f;
-            ((s32 (*)(void *, const vec4 &))(*(void ***)p)[0x50 / 4])(p, sc);
-            ((paf::PhWidget *)p)->KillTimerCB(0x1000002);
+            p->vfunc50(sc);
+            p->KillTimerCB(0x1000002);
         }
         {
             paf::PhWidget *p = (paf::PhWidget *)this->vec[i];
             float f = this->f208;
-            ((void (*)(void *, s32, float))(*(void ***)p)[0x54 / 4])(p, 1, f);
+            p->vfunc54(f, true);
             p->KillTimerCB(0x1000003);
         }
     }

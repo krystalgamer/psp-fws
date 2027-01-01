@@ -532,8 +532,8 @@ Class_000D8450::Class_000D8450(paf::PhWidget *parent, paf::PhAppear *appear) : p
 }
 
 Class_000D8450::~Class_000D8450() {
-    func_0005A984((s32) ((u8 *) this + 0x370));
-    func_00073454((s32) ((u8 *) this + 0x360));
+    func_0005A984((s32) (this->f370));
+    func_00073454((s32) (this->f360));
 }
 
 extern "C" s32 func_000718A8(void *, s32, s32);

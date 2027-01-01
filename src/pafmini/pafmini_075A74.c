@@ -364,8 +364,8 @@ s32 paf::PhIPAddr::CreateChildren() {
 }
 
 int paf::PhIPAddr::SetValue(unsigned char *s) {
-    s32 *slot = (s32 *) ((u8 *) this + 0x338);
-    s32 *last = (s32 *) ((u8 *) this + 0x344);
+    s32 *slot = this->octets;
+    s32 *last = &this->octets[3];
     u8 c = *s;
     int n;
     int d;
@@ -406,8 +406,8 @@ int paf::PhIPAddr::GetValue(unsigned char *buf, int size) {
     int len;
 
     func_00074754(this);
-    len = sce_paf_private_sprintf(str, "%u.%u.%u.%u", *(s32 *) ((u8 *) this + 0x338), *(s32 *) ((u8 *) this + 0x33C),
-                                  *(s32 *) ((u8 *) this + 0x340), *(s32 *) ((u8 *) this + 0x344));
+    len = sce_paf_private_sprintf(str, "%u.%u.%u.%u", this->octets[0], this->octets[1],
+                                  this->octets[2], this->octets[3]);
     if (len <= 0 || len >= size) {
         return -1;
     }
@@ -537,11 +537,11 @@ void func_0005C260(s32 arg0, paf::PhEvent *arg1, paf::PhHandler *arg2) {
 
 void Info_88CB4::Method(void *a0, paf::PhEvent *ev, paf::PhHandler *self) {
     if (func_0005BF74((Unk_func_000E2B10_0 *)self) != 0) return;
-    paf::PhWidget *w = *(paf::PhWidget **)((char *)self + 0x388);
+    paf::PhWidget *w = static_cast<paf::PhIPAddr *>(self)->bg;
     w->vfunc50(vec4(1.0f, 1.0f, 1.0f, 0.0f));
     w->KillTimerCB(0x1000002);
-    (*(paf::PhWidget **)((char *)self + 0x388))->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, vec4(1.0f, 1.0f, 1.0f, 1.0f));
-    paf::PhWidget *w2 = *(paf::PhWidget **)((char *)self + 0x388);
+    static_cast<paf::PhIPAddr *>(self)->bg->SetAnim(0x1000002, 600.0f, 0.0f, 0x400, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    paf::PhWidget *w2 = static_cast<paf::PhIPAddr *>(self)->bg;
     w2->unk1FE = 1;
     w2->unk1FF = 1;
     w2->UpdateCameras();

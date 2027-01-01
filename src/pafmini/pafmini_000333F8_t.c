@@ -941,19 +941,13 @@ extern "C" s32 func_00035858(void *, u32, u32, void **, u32 *, u32 *, u32 *);
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00035DCC);
 
-INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_0003602C);
+INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00035448);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00035DCC);
-#endif
 
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00034898_v151);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00034898_v152);
+INCLUDE_ASM("nonmatchings/pafmini_000333F8_t", func_00035448);
 #endif
 
 #if FW_VERSION < 201

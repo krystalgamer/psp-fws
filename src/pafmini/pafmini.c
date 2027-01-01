@@ -6385,7 +6385,7 @@ int paf::View::GetTopPage() const {
             if (*func_0000ED54(node) != 0) {
                 return node;
             }
-            func_00033440((u8 *) node, (u8 **) &node);
+            func_00033440((struct ResNode *) node, (u8 **) &node);
         }
     }
     return 0;

@@ -524,7 +524,7 @@ void PhListView::UpdateVisible() {
         float w = func_0007BE88(this);
         this->maxTextW334 = w;
         if (w > 0.0f) {
-            ((s32 (*)(void *, s32, s32, float))(*(void ***)this)[0x80 / 4])(this, 3, 0x14, 1.0f);
+            this->vfunc80(3, 0x14, 1.0f);
             ((void (*)(void *))func_0007C004)(this);
         }
     }
@@ -1306,7 +1306,7 @@ void paf::PhList::Redraw() {
 extern "C" void func_0007C764(void *, void *);
 struct PhList_8F9F8 : public paf::PhWidget {
     u8 pad330[0x34];
-    u32 f364;
+    s32 f364;
     u8 pad368[0x18];
     vec4 color380;
     u8 pad390[0x6B0 - 0x390];
@@ -1319,21 +1319,21 @@ void PhList_8F9F8::PushBackLabelText(s32 count) {
     for (u32 i = 0; i < this->rows.size(); i++) {
         for (s32 j = 0; j < count; j++) {
             paf::PhLabelText *lbl = new paf::PhLabelText(this->parent6B0, 0);
-            ((s32 (*)(void *, s32, u32))(*(void ***)lbl)[0x6C / 4])(lbl, 0xE, (this->f364 & ~0xF0) | 0x30);
-            ((s32 (*)(void *, s32, s32))(*(void ***)lbl)[0x6C / 4])(lbl, 0xF, 0x70);
-            ((s32 (*)(void *, s32, bool))(*(void ***)lbl)[0x68 / 4])(lbl, 0xD, false);
-            ((s32 (*)(void *, s32, float))(*(void ***)lbl)[0x70 / 4])(lbl, 0x1B, 7.605f);
-            ((s32 (*)(void *, s32, u32))(*(void ***)lbl)[0x6C / 4])(lbl, 0x24, this->f364 & ~0xFF0);
-            ((s32 (*)(void *, s32, const vec4 &))(*(void ***)lbl)[0x74 / 4])(lbl, 0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
-            ((s32 (*)(void *, s32, const vec4 &))(*(void ***)lbl)[0x74 / 4])(lbl, 0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            lbl->vfunc6C(0xE, (this->f364 & ~0xF0) | 0x30);
+            lbl->vfunc6C(0xF, 0x70);
+            lbl->vfunc68(0xD, false);
+            lbl->vfunc70(0x1B, 7.605f);
+            lbl->vfunc6C(0x24, this->f364 & ~0xFF0);
+            lbl->vfunc74(0x25, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+            lbl->vfunc74(0x26, vec4(1.0f, 1.0f, 1.0f, 1.0f));
             func_000767EC(lbl, 0, (s32)&this->color380);
             lbl->SetColor(vec4(1.0f, 1.0f, 1.0f, 1.0f));
             {
                 paf::PhWidget *p = lbl;
-                ((void (*)(void *, s32, float))(*(void ***)p)[0x54 / 4])(p, 1, this->metaAlpha);
+                p->vfunc54(this->metaAlpha, true);
                 p->KillTimerCB(0x1000003);
             }
-            ((void (*)(void *, s32))(*(void ***)lbl)[0x64 / 4])(lbl, 2);
+            lbl->vfunc64(2);
             func_0007C764(&this->rows[i], &lbl);
         }
     }
@@ -1384,7 +1384,7 @@ void PhListLayout_8D798::Swap1(s32 from, s32 to) {
             paf::PhWidget *w = this->rows[row][j];
             w->SetPos_ontimer(vec4(0.0f, y, 0.0f, 1.0f), 0);
             paf::PhWidget *w2 = this->rows[row][j];
-            ((void (*)(void *, s32, s32))(*(void ***)w2)[0x68 / 4])(w2, 0xD, 1);
+            w2->vfunc68(0xD, true);
         }
         ev.unkC = i;
         DoCallBack(0x80001, &ev);
@@ -1408,7 +1408,7 @@ void PhList_8FEC4::HideItems(s32 from, s32 to) {
         paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
         for (u32 j = 0; j < this->rows[row].items.size(); j++) {
             paf::PhLabelText *w = (paf::PhLabelText *)this->rows[row].items[j];
-            ((s32 (*)(void *, s32, bool))(*(void ***)w)[0x68 / 4])(w, 0xD, false);
+            w->vfunc68(0xD, false);
             ((paf::PhLabelText *)this->rows[row].items[j])->ReleaseSurface();
         }
         ev.unkC = i;
@@ -1485,16 +1485,16 @@ float PhList_900EC::CalcMaxTextWidth() {
     for (u32 i = 0; i < this->rows.size(); i++) {
         WStr_900EC ws;
         paf::PhWidget *w = (paf::PhWidget *)this->rows[i].items[0];
-        ((void (*)(void *, WStr_900EC &, s32))(*(void ***)w)[0xB4 / 4])(w, ws, 0);
+        w->vfuncB4(&ws, 0);
         if (ws != D_000D87F4) {
             paf::PhWidget *w2 = (paf::PhWidget *)this->rows[i].items[0];
-            if ((*(u32 *)((char *)w2 + 0x10) >> 12) & 1) {
+            if ((w2->unk10 >> 12) & 1) {
                 return 0.0f;
             }
         }
         vec4 sz;
         paf::PhWidget *w3 = (paf::PhWidget *)this->rows[i].items[0];
-        ((void (*)(void *, s32, vec4 &))(*(void ***)w3)[0x94 / 4])(w3, 0x12, sz);
+        w3->vfunc94(0x12, sz.x);
         if (maxW < sz.x) {
             maxW = sz.x;
         }

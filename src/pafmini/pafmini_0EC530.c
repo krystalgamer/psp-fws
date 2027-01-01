@@ -3,7 +3,7 @@
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 s32 func_000EC530(u8 *arg0) {
     u16 v = (arg0[0] << 8) | arg0[1];
     return (v % 31) == 0;

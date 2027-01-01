@@ -4,7 +4,7 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" int func_00049AA4(void *);
 int paf::Image::UnLoad() {
     int a = func_00049AA4((char *)this + 4);

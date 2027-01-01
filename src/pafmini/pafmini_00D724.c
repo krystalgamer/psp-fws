@@ -5,7 +5,7 @@
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct RbNode_D724 {
     RbNode_D724 *parent;
     RbNode_D724 *left;

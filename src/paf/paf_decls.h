@@ -10073,7 +10073,8 @@ M2C_UNK func_000331AC(...);
 #endif
 s32 func_000334DC(s32 arg0, s32 arg1);
 s32 func_000339F0(struct PafResBytes *arg0);
-s32 func_00033B6C(struct PafResBytes *arg0);
+struct ResNode;
+s32 func_00033B6C(struct ResNode *node);
 u8 *func_00033B9C(s32);
 #if FW_VERSION <= 152
 s32 func_00035FFC(u32 arg0);

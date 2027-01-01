@@ -5728,7 +5728,9 @@ public:
     unsigned short const *str;  /* 0x08 */
 };
 extern "C" {
+#ifndef PAFMINI_OWN_func_00031524
 psjsstring *func_00031524(psjsstring *, int);
+#endif
 void func_0002EFD4(s32 arg0);
 void func_00029E58(s32 arg0, s32 *arg1, s32 arg2);
 extern unsigned short D_000FF198[];
@@ -7926,20 +7928,30 @@ void func_000303B0(s32, PSJSValueImpl *);
 s32 func_00031854(void);
 s32 func_00031884(void);
 s32 func_000328BC(void);
+#ifndef PAFMINI_OWN_func_00032D50
 s32 func_00032D50(s32 arg0);
+#endif
+#ifndef PAFMINI_OWN_func_00032D6C
 void func_00032D6C(s32 arg0);
+#endif
+#ifndef PAFMINI_OWN_func_00032D88
 void func_00032D88(s32 arg0);
+#endif
+#ifndef PAFMINI_OWN_func_00032DA4
 void func_00032DA4(s32 arg0);
+#endif
 s32 func_00032DF8(s32 arg0, s32 arg1);
 s32 func_00032E00(s32 arg0, s32 arg1);
 s32 func_000330B8(s32 arg0);
 s32 func_0003330C(struct PafResBytes *arg0);
-s32 func_000333F8(u8 *p, u8 **out);
-s32 func_00033440(u8 *p, u8 **out);
-s32 func_00033488(struct PafResBytes *arg0);
+struct ResNode;
+struct Res;
+s32 func_000333F8(struct ResNode *node, u8 **out);
+s32 func_00033440(struct ResNode *node, u8 **out);
+s32 func_00033488(struct ResNode *node);
 u8 *func_000334B8(s32);
-s32 func_00033500(char *p, u32 *out);
-s32 func_00033554(char *p, u32 *out);
+s32 func_00033500(struct Res *res, u32 *out);
+s32 func_00033554(struct Res *res, u32 *out);
 s32 func_000337A4(void);
 void func_00033A7C(struct Unk_func_00033A7C_0 *arg0);
 void func_00033A88(struct Unk_func_00033A88_0 *arg0, M2C_UNK *arg1);
@@ -7968,7 +7980,9 @@ s32 func_00035168(struct Vec_35168 *, s32);
 s32 func_000355B0(void *arg0);
 s32 func_0003562C(void *arg0);
 s32 func_00035DC0(void *arg0, void *arg1);
+#ifndef PAFMINI_OWN_func_00035DCC
 s32 func_00035DCC(s32, s32, u8 *, s32, s32);
+#endif
 s32 func_00036B30(void *arg0, s32 *arg1);
 s32 func_00036B80(void *arg0, s32 *arg1);
 s32 func_00036CA8(void);
@@ -11572,7 +11586,9 @@ extern char D_000D7C38[];
 #endif
 extern M2C_UNK D_000D7690;
 char *PAF_Resource_DOMGetNodeID(s32 arg0, const u8 *arg1);
+#ifndef PAFMINI_OWN_sce_paf_private_strcmp
 int sce_paf_private_strcmp(const char *a, const char *b);
+#endif
 s32 func_0001ED90(s32 arg0);
 void func_0000FFCC(void *arg0, s32 arg1, s32 arg2);
 #if FW_VERSION >= 201 || !defined(PAFMINI_MAIN_OWN)
@@ -11583,9 +11599,13 @@ s32 *func_0000C1D4(s32 *arg0, s32 arg1, s32 *arg2);
 #endif
 #if FW_VERSION == 100
 struct DomNode_32FD8;
+#ifndef PAFMINI_OWN_func_00032FD8
 s32 func_00032FD8(struct DomNode_32FD8 *arg0, s32 *arg1);
+#endif
 #else
+#ifndef PAFMINI_OWN_func_00032FD8
 void func_00032FD8(s32 arg0, s32 *arg1);
+#endif
 #endif
 #if (FW_VERSION >= 201 && FW_VERSION < 282) && (FW_VERSION == 100)
 void func_000117E0(void *);
@@ -12806,7 +12826,9 @@ extern void *func_0008B328(void *);
 #else
 extern void func_0008B328(void);
 #endif
+#ifndef PAFMINI_OWN_sce_paf_private_snprintf
 extern int sce_paf_private_snprintf(char *buf, int n, const char *fmt, ...);
+#endif
 extern void func_000509A0(void *, void *);
 extern s32 func_00050A30(char *);
 #if FW_VERSION == 100
