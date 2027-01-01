@@ -335,3 +335,5 @@ D_0001379C = 0x00013D4C;
 func_00008CC8 = 0x0000868C; // type:func
 func_00008FBC = 0x000088CC; // type:func
 D_0002A0C2 = 0x0002A882;
+s_ledActive = 0x00013CB0; // size:0x14 (name inferred)
+s_ledGame = 0x00013CC4; // size:0x14 (name inferred)
