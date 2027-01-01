@@ -41,7 +41,14 @@ void func_0000A230(SuStateObj *arg0) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_utility_100_886C", func_0000A230);
+extern "C" void func_0000A230(SuStateObj *arg0) {
+    s32 var_v0 = func_00015CEC();
+    if (var_v0 < 0) {
+        arg0->unk20 = 1;
+    } else {
+        arg0->unk20 = var_v0;
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
@@ -268,7 +275,24 @@ void func_00008BE8(paf::PhWidget *, paf::PhEvent *evt, Ctx_8BE8 *ctx) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_utility_100_886C", func_0000A3B8);
+extern "C" s32 func_0000A3B8(SuStateObj *arg0) {
+    s32 r;
+    switch (arg0->unk28) {
+    case 0:
+        r = 0x80101081;
+        break;
+    case 1:
+        goto check;
+    case 2:
+        r = 0x80101081;
+        break;
+    default:
+    check:
+        if (arg0->unk2C & 0x10) { r = 0; } else { r = 0x80101088; }
+        break;
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION == 150
@@ -318,9 +342,75 @@ extern "C" s32 func_0000A46C_v150(SdDevSpace *o) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_utility_100_886C", func_0000A448);
+struct SdDevSpace {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+    long unkC;
+    SuDevCount unk10;
+    s32 unk14;
+    long unk18;
+};
 
-INCLUDE_ASM("nonmatchings/savedata_utility_100_886C", func_00008BE8);
+extern "C" s32 func_0000A448(SdDevSpace *o) {
+    return func_00013A90(&o->unkC, &o->unk18, &o->unk10, &o->unk14);
+}
+
+extern "C" void func_00008BE8(paf::PhWidget *, paf::PhEvent *evt, Ctx_8BE8 *ctx) {
+    u16 type = evt->type;
+    if (ctx == 0) return;
+    if (type != 0x401) return;
+    if ((ctx->b1D & 1) == 0) return;
+    switch (evt->unkC) {
+        case 0:
+#if FW_VERSION >= 150
+            func_00012504((SuUtilFlag51_250 *) ctx->f8, 1);
+#else
+            ctx->f8->b51 = true;
+#endif
+            if (evt->unk10 == 2) {
+                ctx->b4 = false;
+                func_0000A1BC((SuStateObj *)(ctx->f8->f14), 0x80101003);
+            } else {
+                func_0000A1BC((SuStateObj *)(ctx->f8->f14), 0x80101001);
+            }
+            break;
+        case 1:
+            break;
+        case 3:
+            func_0000A1BC((SuStateObj *)(ctx->f8->f14), 0x8010100C);
+            break;
+        case 2: {
+            ctx->b4 = true;
+#if FW_VERSION >= 150
+            if (func_0000A448((SdDevSpace *) ctx) < 0) return;
+#else
+            if (func_00013A90(&ctx->fC, &ctx->f18, &ctx->f10, &ctx->f14) < 0) return;
+#endif
+            ctx->b1C = 0;
+            s32 r = func_00018EE8();
+            if (r == 1) {
+                ctx->b1C |= 1;
+            } else if (r < 0) {
+                return;
+            }
+            r = func_00018FC4();
+            if (r == 1) {
+                ctx->b1C |= 2;
+            } else if (r < 0) {
+                return;
+            }
+            r = func_00018F68();
+            if (r == 1) {
+                ctx->b1C |= 4;
+            } else if (r < 0) {
+                return;
+            }
+            func_0000A1BC((SuStateObj *)(ctx->f8->f14), 0x80101004);
+            break;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 150
@@ -995,11 +1085,7 @@ s32 func_000093A4(Obj_93A4 *obj, const char *dir, const char (*names)[0x14], s32
 // symbol: func_0000966C
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_utility_100_886C", func_000093A4);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 250
 s32 func_000093A4(Obj_93A4 *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job) {
     s32 count = 0;
     s32 i;
@@ -1152,11 +1238,7 @@ s32 func_00009688(Obj_9688 *obj, const char *dir, const char (*names)[0x14]) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_utility_100_886C", func_00009688);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 152
+#if FW_VERSION >= 102 && FW_VERSION < 250
 s32 func_00009688(Obj_9688 *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job) {
     s32 count = 0;
     s32 matched;

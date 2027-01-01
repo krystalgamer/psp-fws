@@ -304,8 +304,8 @@ void Class_00024F10::vfunc_last() {
         unk4.Clear();
     }
     if (unk14 != (s32) 0x80101084) {
-        SuPageCtx *ctx = (SuPageCtx *) unk38;
-        if (ctx->unk102_54 != 0) {
+        SuPageCtx *ctx;
+        if ((ctx = (SuPageCtx *) unk38)->unk102_54 != 0) {
             ctx->unk102_54 = 0;
             func_0000ADC4((void *) unk34, (void (*)(void *, void *)) func_00001C0C, ctx, (void *) 0x8010300B);
         } else {
