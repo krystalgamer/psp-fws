@@ -484,8 +484,7 @@ struct VAllocW {
     ~VAllocW() {}
 };
 #if FW_VERSION < 201
-extern u16 PRX_ZERO_W;  /* the empty wide string: a symbol of its own, also at address 0 */
-#define STR_W_EMPTY (&PRX_ZERO_W)
+#define STR_W_EMPTY (&VWStr::empty)
 #define STR_W_ALLOC VAllocW
 #else
 #define STR_W_EMPTY ((u16 *) &PRX_ZERO)
@@ -495,6 +494,7 @@ class VWStr {
 public:
     u16 *buf;
     s32 len;
+    static u16 empty;       /* the empty string: never defined, so its address is 0 (name inferred) */
     VWStr &operator=(const VWStr &o);
     VWStr &Append(const u16 *s, s32 n);
     VWStr &Assign(const u16 *s, s32 n);

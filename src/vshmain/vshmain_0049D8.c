@@ -2170,7 +2170,7 @@ extern const char D_00029750[];
 extern const char D_0002975C[];
 extern const char D_00029774[];
 extern const char D_00029784[];
-extern const char D_00017708[];
+extern const char s_releaseKey[]; /* "release" (name inferred; the name decides register ties in its users) */
 extern const char D_0002978C[];
 extern const char D_0002979C[];
 extern const char D_000297AC[];
@@ -2308,7 +2308,7 @@ extern "C" s32 func_000043B0(void) {
         func_00005094((VerLine5094 *)entries);
         s32 i;
         for (i = 0; i < 4; i++) {
-            if ((entries[i].a.s.buf[0] == D_00017708[0] && sce_paf_private_strcmp(entries[i].a.s.buf, D_00017708) == 0) & 1) {
+            if ((entries[i].a.s.buf[0] == s_releaseKey[0] && sce_paf_private_strcmp(entries[i].a.s.buf, s_releaseKey) == 0) & 1) {
                 break;
             }
         }
@@ -2381,7 +2381,7 @@ INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_00029774);
 
 INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_00029784);
 
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_00017708);
+INCLUDE_RODATA("nonmatchings/vshmain_0049D8", s_releaseKey);
 
 INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0002978C);
 
@@ -2472,7 +2472,7 @@ extern "C" s32 vsh_71C15234(const char *path, bool updater) {
         func_00005094((VerLine5094 *)entries);
         s32 i;
         for (i = 0; i < 4; i++) {
-            if ((entries[i].a.s.buf[0] == D_00017708[0] && sce_paf_private_strcmp(entries[i].a.s.buf, D_00017708) == 0) & 1) {
+            if ((entries[i].a.s.buf[0] == s_releaseKey[0] && sce_paf_private_strcmp(entries[i].a.s.buf, s_releaseKey) == 0) & 1) {
                 break;
             }
         }
@@ -2602,7 +2602,7 @@ extern "C" s32 func_00003E7C(void) {
         func_00005094((VerLine5094 *)entries);
         s32 i;
         for (i = 0; i < 4; i++) {
-            if ((entries[i].a.s.buf[0] == D_00017708[0] && sce_paf_private_strcmp(entries[i].a.s.buf, D_00017708) == 0) & 1) {
+            if ((entries[i].a.s.buf[0] == s_releaseKey[0] && sce_paf_private_strcmp(entries[i].a.s.buf, s_releaseKey) == 0) & 1) {
                 break;
             }
         }
@@ -2715,7 +2715,7 @@ extern "C" s32 func_00003E7C(void) {
         func_00005094((VerLine5094 *)entries);
         s32 i;
         for (i = 0; i < 4; i++) {
-            if ((entries[i].a.s.buf[0] == D_00017708[0] && sce_paf_private_strcmp(entries[i].a.s.buf, D_00017708) == 0) & 1) {
+            if ((entries[i].a.s.buf[0] == s_releaseKey[0] && sce_paf_private_strcmp(entries[i].a.s.buf, s_releaseKey) == 0) & 1) {
                 break;
             }
         }
@@ -2800,7 +2800,7 @@ INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_00029774);
 
 INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_00029784);
 
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_00017708);
+INCLUDE_RODATA("nonmatchings/vshmain_0049D8", s_releaseKey);
 
 INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0002978C);
 #endif
@@ -2826,11 +2826,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_000297D8);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-#if FW_VERSION == 103
-extern const char D_0001D258[];
-INCLUDE_RODATA("nonmatchings/vshmain_0049D8", D_0001D258);
-#endif
-
 extern "C" s32 func_00004788(const char *path) {
     PbpHdr hdr;
     s32 fd = sceIoOpen(path, 1, 0);
@@ -2873,7 +2868,7 @@ extern "C" s32 func_00004788(const char *path) {
     err = sceSystemFileLoadAll((const char *) buf, &sfo);
     if (err != 0) {
         #if FW_VERSION >= 103
-        sce_paf_private_printf(D_0001D258, err);
+        sce_paf_private_printf("sceSystemFileLoadAll failed : 0x%x\n", err);
 #else
         sce_paf_private_printf(D_00029580, err);
 #endif
@@ -2912,7 +2907,7 @@ extern "C" s32 func_00004788(const char *path) {
         func_00005094((VerLine5094 *)entries);
         s32 i;
         for (i = 0; i < 4; i++) {
-            if ((entries[i].a.s.buf[0] == D_00017708[0] && sce_paf_private_strcmp(entries[i].a.s.buf, D_00017708) == 0) & 1) {
+            if ((entries[i].a.s.buf[0] == s_releaseKey[0] && sce_paf_private_strcmp(entries[i].a.s.buf, s_releaseKey) == 0) & 1) {
                 break;
             }
         }
@@ -2978,7 +2973,112 @@ extern "C" s32 func_00004788(const char *path) {
     return SFO_CHECK_OK;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_0049D8", func_00004F4C);
+/* check the PARAM.SFO at `path` (category, system version, parental level) */
+extern "C" s32 func_00004F4C(const char *path, const char *expectedCat) {
+    void *sfo;
+    s32 err = sceSystemFileLoadAll(path, &sfo);
+    if (err != 0) {
+        sce_paf_private_printf("sceSystemFileLoadAll failed : 0x%x\n", err);
+        return SFO_CHECK_ERROR;
+    }
+    GuardEF3D guard((void (*)(void *)) SFO_FREE, sfo);
+    s32 region;
+    if (SFO_GET_INT(sfo, D_0002973C, &region) != 0) {
+        return SFO_CHECK_ERROR;
+    }
+    if (CHECK_REGION(region) <= 0) {
+        return SFO_CHECK_REGION;
+    }
+    s32 bootable;
+    if (SFO_GET_INT(sfo, D_00029744, &bootable) != 0) {
+        return SFO_CHECK_ERROR;
+    }
+    char cat[4];
+    if (func_0000CBFC(sfo, D_00029750, cat, 4) != 0) {
+        return SFO_CHECK_ERROR;
+    }
+    if (cat[0] != expectedCat[0] || cat[1] != expectedCat[1] || cat[2] != expectedCat[2]) {
+        sce_paf_private_printf("CATEGORY(%s) != '%s'\n", cat, expectedCat);
+        return SFO_CHECK_ERROR;
+    }
+    char ver[8];
+    err = func_0000CBFC(sfo, D_00029774, ver, 8);
+    if (err != 0) {
+        if (err != (s32)0x80120005) {
+            return SFO_CHECK_ERROR;
+        }
+        sce_paf_private_strcpy(ver, D_00029784);
+    }
+    {
+        VerEntryEF3D entries[4];
+        func_00005094((VerLine5094 *)entries);
+        s32 i;
+        for (i = 0; i < 4; i++) {
+            if ((entries[i].a.s.buf[0] == s_releaseKey[0] && sce_paf_private_strcmp(entries[i].a.s.buf, s_releaseKey) == 0) & 1) {
+                break;
+            }
+        }
+        if (i >= 4) {
+            return SFO_CHECK_ERROR;
+        }
+        VerStrEF3D sysVer;
+        sysVer = entries[i].b;
+        if ((u32)sysVer.s.len < 4) {
+            return SFO_CHECK_ERROR;
+        }
+        const char *s = sysVer.s.buf;
+        if (s[0] < '0') goto L_badver;
+        if (s[0] > '9') goto L_badver;
+        if (s[1] != '.') goto L_badver;
+        if (s[2] < '0') goto L_badver;
+        if (s[2] > '9') goto L_badver;
+        if (s[3] < '0') goto L_badver;
+        if (s[3] > '9') goto L_badver;
+        {
+            s32 cur = (s[0] - '0') * 100 + (s[2] - '0') * 10 + (s[3] - '0');
+            s32 req = (ver[0] - '0') * 100 + (ver[2] - '0') * 10 + (ver[3] - '0');
+            if (cur < req) {
+                sce_paf_private_printf(D_0002978C);
+                return SFO_CHECK_OLD_SYSTEM;
+            }
+        }
+        goto L_verok;
+    L_badver:
+        return SFO_CHECK_ERROR;
+    L_verok:;
+    }
+    if (bootable != 1) {
+        return SFO_CHECK_NOT_BOOTABLE;
+    }
+    s32 level;
+    err = SFO_GET_INT(sfo, D_0002979C, &level);
+    if (err != 0) {
+        if (err != (s32)0x80120005) {
+            return SFO_CHECK_ERROR;
+        }
+        level = 0;
+    }
+    RegEF3D reg;
+    sceVshCommonUtil_2ACAD845(&reg, D_000297AC);
+    s32 sysLevel;
+    err = sceVshCommonUtil_63FFE887(&reg, D_000297C0, &sysLevel);
+    if (err != 0) {
+        sce_paf_private_printf(D_000297D8, err);
+        sysLevel = 0;
+    }
+    if (level < 0 || level > 11) {
+        level = 11;
+    }
+    if (sysLevel < 0) {
+        sysLevel = 0;
+    }
+    if (level != 0 && sysLevel != 0 && sysLevel < level) {
+        sceVshCommonUtil_98E57F6D(&reg);
+        return SFO_CHECK_PARENTAL;
+    }
+    sceVshCommonUtil_98E57F6D(&reg);
+    return SFO_CHECK_OK;
+}
 
 extern "C" void func_000054E4(void *m) {
     sce_paf_private_free(m);
@@ -3045,7 +3145,7 @@ extern "C" s32 vsh_C0CCA5B1(const char *path) {
         func_00005094((VerLine5094 *)entries);
         s32 i;
         for (i = 0; i < 4; i++) {
-            if ((entries[i].a.s.buf[0] == D_00017708[0] && sce_paf_private_strcmp(entries[i].a.s.buf, D_00017708) == 0) & 1) {
+            if ((entries[i].a.s.buf[0] == s_releaseKey[0] && sce_paf_private_strcmp(entries[i].a.s.buf, s_releaseKey) == 0) & 1) {
                 break;
             }
         }
@@ -3141,7 +3241,7 @@ extern "C" s32 vsh_EF3DAF7D(const char *path, const char *expectedCat) {
         func_00005094((VerLine5094 *)entries);
         s32 i;
         for (i = 0; i < 4; i++) {
-            if ((entries[i].a.s.buf[0] == D_00017708[0] && sce_paf_private_strcmp(entries[i].a.s.buf, D_00017708) == 0) & 1) {
+            if ((entries[i].a.s.buf[0] == s_releaseKey[0] && sce_paf_private_strcmp(entries[i].a.s.buf, s_releaseKey) == 0) & 1) {
                 break;
             }
         }
@@ -3243,7 +3343,7 @@ extern "C" s32 vsh_EF3DAF7D(const char *path, const char *expectedCat) {
         func_00005094((VerLine5094 *)entries);
         s32 i;
         for (i = 0; i < 4; i++) {
-            if ((entries[i].a.s.buf[0] == D_00017708[0] && sce_paf_private_strcmp(entries[i].a.s.buf, D_00017708) == 0) & 1) {
+            if ((entries[i].a.s.buf[0] == s_releaseKey[0] && sce_paf_private_strcmp(entries[i].a.s.buf, s_releaseKey) == 0) & 1) {
                 break;
             }
         }

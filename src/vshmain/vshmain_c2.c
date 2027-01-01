@@ -380,14 +380,43 @@ Unk_D_0003089C::~Unk_D_0003089C() {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018158);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A578);
-#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009D58);
+extern char colTexTable[];
+/* fill the bar: its fixed items, the textures and labels of the columns, the initial focus */
+extern "C" void func_00009D58(Unk_D_0003089C *m) {
+    s32 j;
+    m->xmbar->vfunc6C(0xFF0043, 1);
+    func_000174C0(m, 0, 0, &D_00019BE0[0]);
+    func_000174C0(m, 0, 1, &D_00019BE0[3]);
+    func_000174C0(m, 0, 2, &D_00019BE0[4]);
+    func_000174C0(m, 0, 3, &D_00019BE0[5]);
+    func_000174C0(m, 0, 4, &D_00019BE0[6]);
+    func_000174C0(m, 0, 5, &D_00019BE0[7]);
+    func_000174C0(m, 0, 6, &D_00019BE0[8]);
+    func_000174C0(m, 4, 0, &D_00019BE0[16]);
+    for (j = 0; j < m->xmbar->numColumns; j++) {
+        m->xmbar->SetTexture(m->view->GetTexture(colTexTable + j * 64), (j << 24) | 0x1E);
+        {
+            Str_0000F020 s(scePaf_BB3CBD19(m->view, colTexTable + j * 64 + 0x20, -1));
+            m->xmbar->vfuncB0(&s, (j << 24) | 0x27);
+        }
+        m->xmbar->SetTexture(m->unk5C->GetTexture("tex_arrow_left"), (j << 24) | 0x1C);
+        m->xmbar->SetTexture(m->unk5C->GetTexture("tex_arrow_left_shadow"), (j << 24) | 0x1D);
+        m->xmbar->SetTexture(m->view->GetTexture(colTexTable + j * 64 + 0x10), (j << 24) | 0x1F);
+    }
+    m->xmbar->SetFocusIndex(0, 2);
+    m->xmbar->SetFocusIndex(1, 0);
+    m->xmbar->SetFocusIndex(2, 0);
+    m->xmbar->SetFocusIndex(3, 0);
+    m->xmbar->SetFocusIndex(4, 1);
+    m->xmbar->HideFade(0.0f, 0.0f);
+    if (!m->resume.valid) {
+        m->resume.column = 4;
+        m->resume.item = 0x11;
+    }
+    func_0000FCC8(m, 1);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
