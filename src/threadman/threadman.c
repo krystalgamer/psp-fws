@@ -556,9 +556,51 @@ s32 func_00000544(SceSysmemUidCB *arg0, void * arg1) {
     return arg0->uid;
 }
 
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", func_00000868);
 
 INCLUDE_ASM("nonmatchings/threadman", func_0000095C);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+static inline s32 releaseAllWaitThreads(SceSysmemUidCB *cb, s32 waitRet) {
+    SceWaitQ *wq = UID_CB_TO_DATA(cb, g_threadmanInfo.uidWaitQType, SceWaitQ);
+    SceThread *next = wq->waitQueue.next;
+    s32 count = 0;
+
+    while (next != (SceThread *)&wq->waitQueue) {
+        SceThread *thread = next;
+
+        next = thread->next;
+        func_00000268(thread);
+        count++;
+        thread->waitRet = waitRet;
+    }
+    return count;
+}
+
+s32 func_00000868(SceSysmemUidCB *cb, SceSysmemUidCB *uidWithFunc, s32 funcId, void *ap) {
+    s32 count = releaseAllWaitThreads(cb, 0x800201B5);
+
+    sceKernelCallUIDObjCommonFunction(cb, uidWithFunc, funcId, ap);
+    if (count != 0) {
+        g_threadmanInfo.nextThread = NULL;
+        func_000007F4(0, 0);
+    }
+    return 0;
+}
+
+s32 func_0000095C(SceSysmemUidCB *cb) {
+    s32 count = releaseAllWaitThreads(cb, 0x800201A9);
+
+    if (count != 0) {
+        g_threadmanInfo.nextThread = NULL;
+        func_000007F4(0, 0);
+    }
+    return count;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -695,7 +737,77 @@ void func_000007F4(s32 release, s32 saveNow) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* $25 points here from 1.50 on: the counters stop while suspendCount is not 0 */
+typedef struct SceProfControl {
+    u32 *enableReg;
+    u32 enable; /* saved value of *enableReg */
+    s32 suspendCount;
+} SceProfControl;
+
+static inline SceProfControl *getProfControl(void) {
+    SceProfControl *ctl;
+
+    __asm__ __volatile__("cfc0 %0, $25" : "=r"(ctl));
+    return ctl;
+}
+
+static inline void tmProfilerSuspend(void) {
+    SceProfControl *ctl = getProfControl();
+
+    if (ctl != NULL) {
+        ctl->suspendCount++;
+        if (ctl->suspendCount == 1) {
+            ctl->enable = *ctl->enableReg;
+            *ctl->enableReg = 0;
+            __asm__ __volatile__("sync");
+        }
+    }
+}
+
+static inline void tmProfilerResume(void) {
+    SceProfControl *ctl = getProfControl();
+
+    if (ctl != NULL) {
+        if (ctl->suspendCount != 0) {
+            ctl->suspendCount--;
+            if (ctl->suspendCount == 0) {
+                *ctl->enableReg = ctl->enable;
+                __asm__ __volatile__("sync");
+            }
+        }
+    }
+}
+
+static inline void tmSetSwIntr(void) {
+    u32 cause;
+
+    __asm__ __volatile__("mfc0 %0, $13\n\tori %0, %0, 0x200\n\tmtc0 %0, $13" : "=&r"(cause));
+}
+
+void func_000007F4(s32 release, s32 saveNow) {
+    SceThread *th = g_threadmanInfo.currentThread;
+
+    if (release) {
+        th->preemptCount = &th->releaseCount;
+    } else {
+        th->preemptCount = &th->threadPreemptCount;
+    }
+    if (!saveNow) {
+        tmSetSwIntr();
+        sceKernelEnableIntr(0x41);
+    } else {
+        tmProfilerSuspend();
+        if (SaveThreadContext(th->context) == 0) {
+            ReturnToThread(func_0000F258(th->context));
+        }
+        th->unk54 = 0;
+        tmProfilerResume();
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/threadman", func_000007F4);
 #endif
 
