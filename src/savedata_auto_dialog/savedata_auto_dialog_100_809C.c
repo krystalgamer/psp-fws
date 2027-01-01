@@ -382,7 +382,7 @@ run:
         void *w18 = arg0->jobMgr;
         s32 job = Job_Start(0, (void (*)())&func_000087CC, (void *)arg0, -1, -1, (void (*)())&func_00008814);
         func_0000AFC4(w18, job);
-        func_0000B084((struct SdMgrB084 *)arg0->jobMgr, job, 2);
+        func_0000B084((struct SdMgrB084 *)arg0->jobMgr, (void *) job, 2);
         return;
     }
     case 6:
@@ -418,7 +418,7 @@ run:
         void *w18 = arg0->jobMgr;
         s32 job = Job_Start(0, (void (*)())&func_000087CC, (void *)arg0, -1, -1, (void (*)())&func_00008814);
         func_0000AFC4(w18, job);
-        func_0000B084((struct SdMgrB084 *)arg0->jobMgr, job, 2);
+        func_0000B084((struct SdMgrB084 *)arg0->jobMgr, (void *) job, 2);
         return;
     }
     case 6:
@@ -653,7 +653,7 @@ struct Sd8814 {
 #if FW_VERSION == 100
 extern "C" void func_00008814(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
     void *j = arg1->jobMgr;
-    func_0000B084((struct SdMgrB084 *)j, arg2, 3);
+    func_0000B084((struct SdMgrB084 *)j, (void *) arg2, 3);
     if (arg1->unk51 != 0) {
         return;
     }
@@ -693,7 +693,7 @@ show_dlg:
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00008814(s32 arg0, SuPageCtx *arg1, s32 arg2, s32 arg3) {
     void *j = arg1->jobMgr;
-    func_0000B084((struct SdMgrB084 *) j, arg2, 3);
+    func_0000B084((struct SdMgrB084 *) j, (void *) arg2, 3);
     if (arg1->unk51 != 0) {
         return;
     }
@@ -2337,7 +2337,7 @@ void func_0000AD70(s32 arg0) {
 
 #if FW_VERSION < 201
 struct SdEntryB084 {
-    s32 job;
+    void *job;
     s32 state;
     void (*cb)(s32, s32);
     s32 cbArg0;
@@ -2514,22 +2514,24 @@ void func_0000B014(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 #endif
 
-#if FW_VERSION == 100
-extern "C" void func_0000B084(SdMgrB084 *mgr, s32 job, s32 state) {
+#if FW_VERSION < 201
+extern "C" void func_0000B084(SdMgrB084 *mgr, void *job, s32 state) {
     SdIterB084 it;
     for (s32 i = 0; i < mgr->vec.size(); i++) {
-        it = mgr->vec.lists[i].begin();
-        for (;;) {
-            SdIterB084 e = mgr->vec.lists[i].end();
-            if (it == e) break;
-            if (it->job == job) goto L_hit;
-            it++;
-            continue;
-        L_hit:
+        it = mgr->vec[i].begin();
+        while (it != mgr->vec[i].end()) {
+            if (it->job != job) {
+                it++;
+                continue;
+            }
             it->state = state;
+#if FW_VERSION >= 102
+            if (it->state == 3 || it->state == 4 || it->state == 0) {
+#else
             if (it->state == 3 || it->state == 0) {
+#endif
                 if (it->cb != 0) it->cb(it->cbArg0, it->cbArg1);
-                it = mgr->vec.lists[i].erase(it);
+                it = mgr->vec[i].erase(it);
             } else {
                 it++;
             }
@@ -2539,8 +2541,6 @@ extern "C" void func_0000B084(SdMgrB084 *mgr, s32 job, s32 state) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_809C", func_0000B084);
-
 extern "C" void func_0000AF2C(s32 a, struct SuAB4C *p, s32 b, s32 flag);
 #endif
 

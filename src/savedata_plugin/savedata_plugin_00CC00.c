@@ -29,7 +29,7 @@ void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
         w = p->jobMgr;
         self->jobId = Job_Start(0, (M2C_UNK *) func_0000CD7C, self, -1, -1, (M2C_UNK *) func_0000CDFC);
         func_0000E500(w, self->jobId);
-        func_0000E554((struct SdMgrE554 *)self->owner->jobMgr, self->jobId, 2);
+        func_0000E554((struct SdMgrE554 *)self->owner->jobMgr, (void *) self->jobId, 2);
     }
 }
 
@@ -89,7 +89,7 @@ void func_0000CDFC(s32 arg0, Class_00022578 *arg1, s32 arg2, s32 arg3) {
     if (arg1 == NULL) {
         return;
     }
-    func_0000E554((struct SdMgrE554 *)arg1->owner->jobMgr, arg2, 3);
+    func_0000E554((struct SdMgrE554 *)arg1->owner->jobMgr, (void *) arg2, 3);
     if (arg1->owner->unk51 != 0) {
         func_0000F280(arg1);
         arg1->unk14 = -1;
@@ -135,7 +135,7 @@ s32 SdPreviewLoader::ClearSlot(s32 unused) {
     p = this->owner->jobMgr;
     this->jobId = Job_Start(0, (M2C_UNK *) func_0000CD7C, this, -1, -1, (M2C_UNK *) func_0000CDFC);
     func_0000E500(p, this->jobId);
-    func_0000E554((struct SdMgrE554 *)this->owner->jobMgr, this->jobId, 2);
+    func_0000E554((struct SdMgrE554 *)this->owner->jobMgr, (void *) this->jobId, 2);
     return 1;
 }
 #endif

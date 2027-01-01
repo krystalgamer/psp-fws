@@ -1,8 +1,7 @@
 /* compiler[100,150]: 1.5.1 */
+/* compiler[151,152]: 1.8.3 */ /* .comment at 1.51/1.52: 201 objects from psp-gcc 1.8.0.internal */
 /* cflags[100,150,151,152]: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
-/* compiler[151]: 1.7.1 */
-/* compiler[152]: 1.7.1 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #define PAF_PHEVENT_INLINE_DTOR 1
@@ -1442,7 +1441,7 @@ extern "C" void func_00073310(void *, float *, void *, s32 *);
 extern "C" void func_0007334C(void *, float *, void *, s32 *);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 Obj_59600::Update() {
     for (u32 i = 0; i < this->arr370.size(); i++) {
         for (u32 j = 0; j < this->arr370[i].size(); j++) {
@@ -1455,10 +1454,6 @@ s32 Obj_59600::Update() {
     }
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/pafmini_100_705E0", func_00059600);
 #endif
 
 #if FW_VERSION == 150

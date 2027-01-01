@@ -209,8 +209,131 @@ s32 func_0000015C(SdSaveParam *p) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_0000015C);
+#if FW_VERSION == 102
+extern "C" u8 D_00020A18;
+extern "C" s32 func_000007C4(const char *name, SdSaveParam *param);
+extern "C" s32 func_00001244(const char *dirName, SdSaveParam *param, s32 *outNeeded);
+extern "C" s32 func_0000015C(SdSaveParam *p) {
+    char key[0x20];
+    if (p == 0) {
+        return 0x80103002;
+    }
+    s32 r;
+    s32 e;
+    r = func_00009ECC((s32) p->titleId, (s32) p->saveName, (s32) key, 0x20);
+    if (r < 0) {
+        return r;
+    }
+    s32 mode = p->mode;
+    if (mode == 0) {
+        return func_000007C4(key, p);
+    }
+    if (mode != 1) {
+        return 0;
+    }
+    e = func_0000189C(p, &D_00020A18);
+    if (e < 0) {
+        return e;
+    }
+    vsh::RebootLock rebootLock;
+#if FW_VERSION >= 103
+    vsh::PowerLock powerLock(0);
+#else
+    vsh::PowerLock powerLock;
+#endif
+    e = func_000141C8();
+    if (e == 1) {
+        return 0x80101008;
+    }
+    if (e < 0) {
+        return e;
+    }
+    if (func_00014148() == 1) {
+        return 0x80101005;
+    }
+    if (func_00014224() == 1) {
+        return 0x80101009;
+    }
+    if (D_00020A18 != 0) {
+        if (sceUmdCheckMedium() == 0) {
+            return 0x80101081;
+        }
+        SdUmdInfo info;
+        sce_paf_private_memset(&info, 0, sizeof(info));
+        info.size = sizeof(info);
+        if (sceUmdGetDiscInfo(&info) != 0) {
+            return -1;
+        }
+        if ((info.type & 0x10) == 0) {
+            return 0x80101088;
+        }
+    }
+    return func_00001244(key, p, 0);
+}
+#endif
+
+#if FW_VERSION == 103
+extern "C" u8 D_00020A18;
+extern "C" s32 func_000007C4(const char *name, SdSaveParam *param);
+extern "C" s32 func_00001244(const char *dirName, SdSaveParam *param, s32 *outNeeded);
+
+extern "C" s32 func_0000015C(SdSaveParam *p) {
+    char key[0x20];
+    if (p == 0) {
+        return 0x80103002;
+    }
+    s32 r;
+    s32 e;
+    r = func_00009ECC((s32) p->titleId, (s32) p->saveName, (s32) key, 0x20);
+    if (r < 0) {
+        return r;
+    }
+    s32 mode = p->mode;
+    if (mode == 0) {
+        return func_000007C4(key, p);
+    }
+    if (mode != 1) {
+        return 0;
+    }
+    e = func_0000189C(p, &D_00020A18);
+    if (e < 0) {
+        return e;
+    }
+    vsh::RebootLock rebootLock;
+#if FW_VERSION >= 103
+    vsh::PowerLock powerLock(0);
+#else
+    vsh::PowerLock powerLock;
+#endif
+    e = func_000141C8();
+    if (e == 1) {
+        return 0x80101008;
+    }
+    if (e < 0) {
+        return e;
+    }
+    if (func_00014148() == 1) {
+        return 0x80101005;
+    }
+    if (func_00014224() == 1) {
+        return 0x80101009;
+    }
+    if (D_00020A18 != 0) {
+        if (sceUmdCheckMedium() == 0) {
+            return 0x80101081;
+        }
+        SdUmdInfo info;
+        sce_paf_private_memset(&info, 0, sizeof(info));
+        info.size = sizeof(info);
+        if (sceUmdGetDiscInfo(&info) != 0) {
+            return -1;
+        }
+        if ((info.type & 0x10) == 0) {
+            return 0x80101088;
+        }
+    }
+    return func_00001244(key, p, 0);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -325,6 +448,11 @@ static inline s32 IsMsInserted(const char *dev) {
     }
     return out == 1;
 }
+
+
+
+
+
 
 
 
@@ -507,8 +635,28 @@ void func_000002B4(s32 arg0, SuStateObj *obj, s32 arg2, s32 err) {
 }
 #endif
 
+#if FW_VERSION == 103
+extern "C" s32 func_00002458(s32 err);
+#endif
+
+#if FW_VERSION == 102
+extern "C" s32 func_00002458(s32 err);
+#endif
+
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_000002B4);
+extern "C" void func_000002B4(s32 arg0, SuStateObj *obj, s32 arg2, s32 err) {
+    if (D_000214A9 != 0) {
+        obj->unk1C = 2;
+        D_00020A00 = 0;
+        return;
+    }
+    if (err < 0) {
+        obj->unk1C = func_00002744(func_00002458(err), obj->unk30);
+    } else {
+        obj->unk1C = 0;
+    }
+    D_00020A00 = 0;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -895,6 +1043,11 @@ extern "C" s32 func_00014714(long *, long *, u32 *, s32 *);
 
 
 
+
+
+
+
+
 /* free space of the memory stick; two clusters stay reserved */
 s32 func_00000954(void) {
     s32 r = func_00014714((long *) &D_0001083C, (long *) &D_00010848, (u32 *) &D_00010840, (s32 *) &D_00010864);
@@ -915,6 +1068,11 @@ s32 func_00000954(void) {
 
 #if FW_VERSION == 150
 extern "C" s32 func_00014714(long *, long *, u32 *, s32 *);
+
+
+
+
+
 
 
 
@@ -1740,7 +1898,8 @@ void func_0000099C(SdSaveEntry *o, SdSaveParam *x, u16 *src) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_00001244(const char *dirName, SdSaveParam *param, s32 *outNeeded);
-extern "C" s32 func_00000C48(SuStateObj *arg0, SdSaveParam *param, s32 *outNeeded) {
+
+extern "C" s32 func_00000C48(SuStateObj *arg0, SdSaveParam *param, s32 *outNeeded, s32, s32) {
     if (MsInserted() == 0) {
         return 0x80101001;
     }
@@ -2012,9 +2171,7 @@ zero:
     }
     return r;
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00014714(long *, long *, u32 *, s32 *);
 extern "C" s32 func_00011834(const char *, s32, const char *, u16);
 extern "C" s32 func_00015A90(s32, const char *, void *, u32, s32, s32);
@@ -2023,6 +2180,11 @@ extern "C" s32 func_00015A90(s32, const char *, void *, u32, s32, s32);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_00014DF4(const char *from, const char *to);
 extern "C" s32 func_00014A7C(const char *dir, const char *name);
+
+
+
+
+
 /* save PARAM: needs *outNeeded more clusters (0x80101002), else writes to a temporary directory and renames it */
 extern "C" s32 func_00001244(const char *dirName, SdSaveParam *param, s32 *outNeeded) {
     char tmpDir[0x20];
@@ -2648,7 +2810,9 @@ s32 func_00001870(void *arg0) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00001BF4);
+extern "C" void func_00001BF4(SuPageCtx *arg0) {
+    arg0->unk102_54 = 1;
+}
 #endif
 
 #if FW_VERSION == 103

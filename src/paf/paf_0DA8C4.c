@@ -1,4 +1,5 @@
 /* compiler[100]: 1.5.1 */
+/* compiler[151,152]: 1.8.3 */ /* .comment at 1.51/1.52: 201 objects from psp-gcc 1.8.0.internal */
 /* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[151]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
@@ -3233,7 +3234,7 @@ void PhInfoList_Pool::SetPrivateSurfacePool(paf::SurfacePool *pool) {
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", _ZN3paf10PhInfoList21SetPrivateSurfacePoolEPNS_11SurfacePoolE);
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 200
 s32 Obj_E019C::Update() {
     for (u32 i = 0; i < this->arr370.size(); i++) {
         for (u32 j = 0; j < this->arr370[i].size(); j++) {
@@ -3248,7 +3249,7 @@ s32 Obj_E019C::Update() {
 }
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/paf_0DA8C4", func_000E019C);
 #endif
 

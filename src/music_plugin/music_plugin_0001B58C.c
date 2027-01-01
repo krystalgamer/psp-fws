@@ -60,72 +60,6 @@ rel_path:
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0001B58C", func_0001BD54);
-
-s32 func_0001B800(void) {
-    s32 s;
-    s8 *p;
-
-    s = func_0001B850();
-    if (__builtin_expect(s != 0, 1)) {
-        p = sce_paf_private_strrchr(s, '.');
-        if (p != NULL) {
-            p += 1;
-            if (*p != 0) {
-                return (s32)p;
-            }
-        }
-        p = 0;
-        return (s32)p;
-    }
-    return 0;
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001B58C", func_0001B850);
-
-s8 *func_0001B8B0(s32 arg0, s32 arg1) {
-    s32 var_a0;
-    s32 var_s0;
-    s8 *temp_v0;
-    s8 *temp_v0_2;
-
-    var_s0 = arg1;
-    temp_v0 = sce_paf_private_strrchr(arg1, 0x3A);
-    if (((temp_v0 == NULL) || (var_s0 = (s32) (temp_v0 + 1), var_a0 = 0, (temp_v0[1] != 0))) && ((temp_v0_2 = sce_paf_private_strrchr(var_s0, 0x2F), var_a0 = 0, (temp_v0_2 == NULL)) || (var_s0 = (s32) (temp_v0_2 + 1), (temp_v0_2[1] != 0)))) {
-        var_a0 = var_s0;
-    }
-    return (s8 *) var_a0;
-}
-
-s32 func_0001B920(s32 arg0) {
-    s32 temp_v0;
-    s32 var_v0;
-    s8 *temp_v0_2;
-
-    temp_v0 = func_0001B850();
-    var_v0 = 0;
-    if (__builtin_expect(temp_v0 != 0, 1)) {
-        temp_v0_2 = sce_paf_private_strrchr(temp_v0, 0x2E);
-        if (__builtin_expect(temp_v0_2 != NULL, 1)) {
-            *temp_v0_2 = 0;
-        }
-        var_v0 = temp_v0;
-    }
-    return var_v0;
-}
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001B58C", func_0001B96C);
-
-s32 func_0001B9C4(void) {
-    return func_0001B800() != 0;
-}
-
-void func_0001B9E4(s32 arg0) {
-    func_0001BA00(arg0, arg0 + 4);
-}
-#endif
-
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
 #if FW_VERSION < 201
@@ -166,12 +100,16 @@ last:
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
-s32 func_0001B800(void) {
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/music_plugin_0001B58C", func_0001BD54);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 func_0001B800(Class_0005CFA0 *path) {
     s32 s;
     s8 *p;
 
-    s = func_0001B850();
+    s = (s32) func_0001B850(path);
     if (__builtin_expect(s != 0, 1)) {
         p = sce_paf_private_strrchr(s, '.');
         if (p != NULL) {
@@ -186,7 +124,21 @@ s32 func_0001B800(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001B58C", func_0001B850);
+char *func_0001B850(Class_0005CFA0 *path) {
+    char *ret;
+    if (__builtin_expect(func_0001BA54(path) != 0, 1)) {
+        s8 *name = func_0001B8B0((s32) path, (s32) path->buf);
+        if (name != 0) {
+            func_0001BAB8((s32) path, (s32) path->unk408, 0x401, (s32) name);
+            ret = path->unk408;
+        } else {
+            ret = 0;
+        }
+    } else {
+        ret = 0;
+    }
+    return ret;
+}
 
 s8 *func_0001B8B0(s32 arg0, s32 arg1) {
     s32 var_a0;
@@ -202,12 +154,12 @@ s8 *func_0001B8B0(s32 arg0, s32 arg1) {
     return (s8 *) var_a0;
 }
 
-s32 func_0001B920(s32 arg0) {
+s32 func_0001B920(s32 path) {
     s32 temp_v0;
     s32 var_v0;
     s8 *temp_v0_2;
 
-    temp_v0 = func_0001B850();
+    temp_v0 = (s32) func_0001B850((Class_0005CFA0 *) path);
     var_v0 = 0;
     if (__builtin_expect(temp_v0 != 0, 1)) {
         temp_v0_2 = sce_paf_private_strrchr(temp_v0, 0x2E);
@@ -219,10 +171,26 @@ s32 func_0001B920(s32 arg0) {
     return var_v0;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001B58C", func_0001B96C);
+/* the directory part of the path */
+extern "C" char *func_0001B96C(Class_0005CFA0 *path) {
+    char *ret;
+    if (__builtin_expect(func_0001BA54(path) != 0, 1)) {
+        sce_paf_private_strcpy(path->unk408, (char *) path->buf);
+        s8 *slash = sce_paf_private_strrchr((s32) path->unk408, '/');
+        if (slash != 0) {
+            *slash = 0;
+            ret = path->unk408;
+        } else {
+            ret = 0;
+        }
+    } else {
+        ret = 0;
+    }
+    return ret;
+}
 
-s32 func_0001B9C4(void) {
-    return func_0001B800() != 0;
+s32 func_0001B9C4(Class_0005CFA0 *path) {
+    return func_0001B800(path) != 0;
 }
 
 void func_0001B9E4(s32 arg0) {

@@ -1,4 +1,4 @@
-/* cflags: -O2 -ffunction-sections -fno-gcse */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
