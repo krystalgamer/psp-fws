@@ -163,7 +163,86 @@ extern "C" s32 func_000509B4(struct Self509B4 *obj) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_000506B4", func_000509B4);
+// music_plugin_000506B4.c:98
+extern "C" s32 func_000509B4(struct Self509B4 *obj) {
+    if (obj->sink == 0) {
+        return 0xF1;
+    }
+    s32 err = obj->v14();
+    if (err != 0) {
+        func_0002DC5C((volatile s32 *) &obj->lock);
+        if (obj->cb != 0) {
+            obj->cb->v8(-1, obj->unk4, err);
+        }
+        if (func_0004FED0((MusicMainObj *)obj->unk4) != 0) {
+            func_0002D9D0(obj->cond, &obj->lock, 1, 0);
+        }
+        func_0002DC98((s32) &obj->lock);
+        return err;
+    }
+    void *buf = 0;
+    bool paused = false;
+#if FW_VERSION >= 150
+    bool first = true;
+#endif
+    for (;;) {
+        func_0002DC5C((volatile s32 *) &obj->lock);
+#if FW_VERSION < 150
+        if (func_0004FED0((MusicMainObj *) obj->unk4) == 0) {
+#else
+        if (!first && func_0004FED0((MusicMainObj *) obj->unk4) == 0) {
+#endif
+            break;
+        }
+        if (obj->sink->v20(&buf) == 0x42) {
+            func_0002D9D0(obj->cond, &obj->lock, 5, 0);
+            func_0002DC98((s32) &obj->lock);
+            continue;
+        }
+        func_0002DC98((s32) &obj->lock);
+        err = obj->v1C(buf);
+#if FW_VERSION >= 150
+        first = false;
+#endif
+        if (err == 0) {
+            if (paused) {
+                if (obj->cb != 0) {
+                    obj->cb->v8(4, obj->unk4, 0);
+                }
+                paused = false;
+            }
+            obj->sink->v24(buf);
+        } else {
+            func_0002DC5C((volatile s32 *) &obj->lock);
+            if (err == 5) {
+                if (!paused) {
+                    paused = true;
+                    if (obj->cb != 0) {
+                        obj->cb->v8(3, obj->unk4, 0);
+                    }
+                }
+            } else {
+                if (obj->cb != 0) {
+                    obj->cb->v8(-1, obj->unk4, err);
+                }
+            }
+            if (func_0004FED0((MusicMainObj *) obj->unk4) == 0) {
+                break;
+            }
+            func_0002D9D0(obj->cond, &obj->lock, 1, 0);
+            func_0002DC98((s32) &obj->lock);
+        }
+    }
+    func_0002DC98((s32) &obj->lock);
+    err = obj->v18();
+    if (err != 0) {
+        if (obj->cb != 0) {
+            obj->cb->v8(-1, obj->unk4, err);
+        }
+        return err;
+    }
+    return 0;
+}
 
 #endif
 

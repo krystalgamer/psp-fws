@@ -113,3 +113,5 @@ _ZN3vsh11ContentInfoD1Ev = sceVshCommonGui_57F57F40;
 D_0002A558 = 0x0001DDE8;
 D_0002A564 = 0x0001DDF4;
 _ZTVN3paf7PhEventE = D_0002A540 - 8;
+_ZN3paf12PhXmList840C9ArrowMoveERK4vec4ff = _ZN3paf8PhXmList9ArrowMoveERK4vec4ff;
+_ZN3paf12PhXmList840C13SetArrowAlphaEfff = _ZN3paf8PhXmList13SetArrowAlphaEfff;

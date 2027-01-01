@@ -617,7 +617,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001B4A4", func_0001F7E4);
 #if FW_VERSION == 201
 void func_0001F820(MusicThreadCtrl *arg0) {
     arg0->unk05 = 0;
-    func_0001F85C((s32) arg0);
+    func_0001F85C((MusicThreadCtrl *) arg0);
 }
 
 void func_0001F840(void) {

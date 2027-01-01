@@ -4212,7 +4212,69 @@ extern "C" s32 func_00033AA8(void *root, Arr33AA8 *outList, s32 *outTotal) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00033AA8);
+// music_plugin_0002D7AC.c:4150
+extern "C" s32 func_00033AA8(void *root, Arr33AA8 *outList, s32 *outTotal) {
+    Class_0005CFA0 path((s32) root);
+    const char *p = func_0001B66C(&path, D_0005E6A4);
+    if (p == NULL) {
+        return 0x8000FFFF;
+    }
+    SceIoStat st;
+    if (sceIoGetstat(p, &st) != 0) {
+        return 0x80070005;
+    }
+    if (st.size != 0x4000) {
+        return 1;
+    }
+    Class_0005E768 f;
+    s32 ret = f.Open(p);
+    s32 done = 0;
+    if (ret < 0) {
+        return ret;
+    }
+    ret = f.Class_0005E768::Load();
+    if (ret >= 0) {
+        ret = func_000361BC(&f, (Arr_00013558 *) outList);
+        f.Close();
+        if (ret >= 0) {
+            Class_0005CFA0 dir((s32) root);
+            const char *fmt = func_0001B66C(&dir, D_0005E6B8);
+            if (fmt != NULL) {
+                u32 ok = 0;
+                s32 total = 0;
+                for (u32 i = 0; i < outList->count; i++) {
+                    char buf[0x410];
+                    sce_paf_private_sprintf(buf, fmt, (*outList)[i]);
+                    Class_0005E738 pl;
+                    ret = pl.Open(buf);
+                    if (ret >= 0) {
+                        ret = pl.Class_0005E738::Load();
+                        if (ret >= 0) {
+                            Tracks33AA8 tracks;
+                            ret = func_00035EF0(&pl, &tracks.a);
+                            if (ret >= 0) {
+                                ok++;
+                                total += tracks.a.count;
+                            }
+                        }
+                        pl.Close();
+                    }
+                }
+                if (ok == outList->count) {
+                    done = 1;
+                    if (outTotal != NULL) {
+                        *outTotal = total;
+                    }
+                }
+            }
+        }
+    }
+    f.Close();
+    if (ret < 0) {
+        return ret;
+    }
+    return (done == 0) ? 1 : 0;
+}
 #endif
 
 #if FW_VERSION < 201

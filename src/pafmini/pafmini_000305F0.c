@@ -1192,13 +1192,13 @@ extern "C" int PAF_Resource_DOMGetNodeNext(u8 *p, s32 *out) {
 }
 
 #if FW_VERSION == 100
-extern "C" s32 func_00033488(struct PafResBytes *arg0);
+extern "C" s32 func_00033488(struct ResNode *node);
 extern "C" s32 func_00035268(s32 res, const char *id, u8 *strtab, u8 **out, s32 nodeType);
 
 extern "C" int PAF_Resource_DOMGetNodeChildByID(s32 res, u8 *node, char const *id, s32 *out) {
     u8 *cur;
     s32 ret;
-    if (func_00033488((struct PafResBytes *) node) == 0) {
+    if (func_00033488((struct ResNode *) node) == 0) {
         ret = -0x67;
         goto err;
     }
@@ -1244,7 +1244,7 @@ INCLUDE_ASM("nonmatchings/pafmini_000305F0", PAF_Resource_DOMGetNodeChildByID);
 extern "C" int PAF_Resource_DOMGetNodeChildByPos(int unused, u8 *node, int pos_i, s32 *out) {
     u32 pos = (u32)pos_i;
     s32 ret;
-    if (func_00033488((struct PafResBytes *) node) == 0) {
+    if (func_00033488((struct ResNode *) node) == 0) {
         ret = -0x67;
         goto err;
     }

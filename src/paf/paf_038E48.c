@@ -4,7 +4,7 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 Class_00171640::Class_00171640() {
 }
 #endif

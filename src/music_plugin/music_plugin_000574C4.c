@@ -19,7 +19,7 @@ extern "C" const u32 D_00065B20_vtbl_hdr[3] = { 0, 0, 0 };
 extern "C" const u32 D_00063E40_vtbl_hdr[3] = { 0, 0, 0 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152
 Class_00061148::Class_00061148() {
     this->unk4 = 0;
     this->unk8 = 0;
@@ -33,47 +33,8 @@ Class_00061148::Class_00061148(s32 arg1, s32 arg2, s32 arg3) {
 }
 #endif
 
-#if FW_VERSION == 152
-Class_00061148::Class_00061148() {
-    this->unk4 = 0;
-    this->unk8 = 0;
-    this->unkC = 0;
-}
 
-Class_00061148::Class_00061148(s32 arg1, s32 arg2, s32 arg3) {
-    this->unk4 = arg1;
-    this->unk8 = arg2;
-    this->unkC = arg3;
-}
-#endif
 
-#if FW_VERSION == 150
-Class_00061148::Class_00061148() {
-    this->unk4 = 0;
-    this->unk8 = 0;
-    this->unkC = 0;
-}
-
-Class_00061148::Class_00061148(s32 arg1, s32 arg2, s32 arg3) {
-    this->unk4 = arg1;
-    this->unk8 = arg2;
-    this->unkC = arg3;
-}
-#endif
-
-#if FW_VERSION == 103
-Class_00061148::Class_00061148() {
-    this->unk4 = 0;
-    this->unk8 = 0;
-    this->unkC = 0;
-}
-
-Class_00061148::Class_00061148(s32 arg1, s32 arg2, s32 arg3) {
-    this->unk4 = arg1;
-    this->unk8 = arg2;
-    this->unkC = arg3;
-}
-#endif
 
 #if FW_VERSION < 201
 Class_00061148::~Class_00061148() {
@@ -143,7 +104,7 @@ extern "C" s32 func_0005757C(struct Obj5757C *obj, s32 ms_, s32 a2, s32 *a3, s32
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152
 Class_00061158::Class_00061158() {
     this->unk4 = 0;
 }
@@ -153,35 +114,8 @@ Class_00061158::Class_00061158(s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 152
-Class_00061158::Class_00061158() {
-    this->unk4 = 0;
-}
 
-Class_00061158::Class_00061158(s32 arg1) {
-    this->unk4 = arg1;
-}
-#endif
 
-#if FW_VERSION == 150
-Class_00061158::Class_00061158() {
-    this->unk4 = 0;
-}
-
-Class_00061158::Class_00061158(s32 arg1) {
-    this->unk4 = arg1;
-}
-#endif
-
-#if FW_VERSION == 103
-Class_00061158::Class_00061158() {
-    this->unk4 = 0;
-}
-
-Class_00061158::Class_00061158(s32 arg1) {
-    this->unk4 = arg1;
-}
-#endif
 
 #if FW_VERSION < 201
 Class_00061158::~Class_00061158() {
@@ -229,7 +163,7 @@ Class_00061168::~Class_00061168() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152
 Class_00061188::Class_00061188() {
     this->unk4 = 0;
 }
@@ -239,35 +173,8 @@ Class_00061188::Class_00061188(s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 152
-Class_00061188::Class_00061188() {
-    this->unk4 = 0;
-}
 
-Class_00061188::Class_00061188(s32 arg1) {
-    this->unk4 = arg1;
-}
-#endif
 
-#if FW_VERSION == 150
-Class_00061188::Class_00061188() {
-    this->unk4 = 0;
-}
-
-Class_00061188::Class_00061188(s32 arg1) {
-    this->unk4 = arg1;
-}
-#endif
-
-#if FW_VERSION == 103
-Class_00061188::Class_00061188() {
-    this->unk4 = 0;
-}
-
-Class_00061188::Class_00061188(s32 arg1) {
-    this->unk4 = arg1;
-}
-#endif
 
 #if FW_VERSION < 201
 Class_00061188::~Class_00061188() {

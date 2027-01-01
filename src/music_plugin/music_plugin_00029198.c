@@ -198,7 +198,6 @@ end:
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-#if FW_VERSION == 103
 extern "C" s32 func_0002525C(s32 *out) {
     s32 val;
     s32 fd;
@@ -216,45 +215,6 @@ fail:
 end:
     return ret;
 }
-#else
-#if FW_VERSION == 150
-extern "C" s32 func_0002525C(s32 *out) {
-    s32 val;
-    s32 fd;
-    s32 ret;
-
-    *out = 1;
-    fd = ret = sceIoOpen("msstor0:", 1, 0);
-    if (fd < 0) goto fail;
-    ret = sceIoIoctl(fd, 0x02125008, 0, 0, &val, 4);
-    if (ret == 0) *out = val == 0;
-    sceIoClose(fd);
-    if (ret == 0) goto end;
-fail:
-    ret = 0x96A7;
-end:
-    return ret;
-}
-#else
-extern "C" s32 func_0002525C(s32 *out) {
-    s32 val;
-    s32 fd;
-    s32 ret;
-
-    *out = 1;
-    fd = ret = sceIoOpen("msstor0:", 1, 0);
-    if (fd < 0) goto fail;
-    ret = sceIoIoctl(fd, 0x02125008, 0, 0, &val, 4);
-    if (ret == 0) *out = val == 0;
-    sceIoClose(fd);
-    if (ret == 0) goto end;
-fail:
-    ret = 0x96A7;
-end:
-    return ret;
-}
-#endif
-#endif
 #endif
 
 #if FW_VERSION < 201
@@ -265,22 +225,21 @@ s32 func_00025300(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_00025348(char *path, s32 buf, s32 size) {
     s32 fd = sceIoOpen(path, 0x602, 0x21B6);
     s32 ret = 0x96A7;
     if (fd >= 0) {
-        s32 w = sceIoWrite(fd, (const void *)buf, size);
-        ret = w >> 31;
-        ret &= 0x96A7;
+        ret = sceIoWrite(fd, (const void *)buf, size);
+        if (ret >= 0) {
+            ret = 0;
+        } else {
+            ret = 0x96A7;
+        }
         sceIoClose(fd);
     }
     return ret;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00025348);
 #endif
 
 #if FW_VERSION < 201
@@ -1309,7 +1268,7 @@ extern "C" s32 func_00026CC4(u32 mask, u32 *outMask, void **outMsg) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION == 103 || FW_VERSION == 152
 extern "C" s32 func_00026B20(u32 mask, u32 *outMask, void **outMsg) {
     s32 tid;
     void *mbx;
@@ -1384,80 +1343,6 @@ extern "C" s32 func_00026CC4(u32 mask, u32 *outMask, void **outMsg) {
 }
 #endif
 
-#if FW_VERSION == 152
-extern "C" s32 func_00026B20(u32 mask, u32 *outMask, void **outMsg) {
-    s32 tid;
-    void *mbx;
-    u32 pat;
-    MusicRpcMsg *msg;
-    if (func_00020400(&tid) != 0) {
-        func_00024D58(D_0005D81C, 0x10D, "ms_au_rcv_msg", "A_MSG10");
-    }
-    u32 bit = func_00026F98(tid, (s32 *)&(mbx));
-    s32 ret;
-    s32 cont;
-    do {
-        cont = 0;
-        ret = func_00020564((s32 *)&pat, D_000617F0, mask, 1, -1);
-        pat &= mask;
-        if (ret != 0) {
-            *outMsg = 0;
-            pat = 0;
-            func_00024D58(D_0005D81C, 0x122, "ms_au_rcv_msg", "A_MSG11");
-        }
-        if (pat & bit) {
-            ret = func_00020CF8(&msg, (s32)mbx);
-            if (ret == 0) {
-                *outMsg = msg;
-            } else {
-                *outMsg = 0;
-            }
-            if (ret == (s32)0x800201A8) {
-                ret = func_00020528(D_000617F0, ~bit);
-                if (ret != 0) {
-                    func_00024D58(D_0005D81C, 0x139, "ms_au_rcv_msg", "A_MSG12");
-                }
-                cont = 1;
-            }
-        } else {
-            *outMsg = func_0002703C(pat);
-        }
-    } while (cont);
-    *outMask = pat & mask;
-    return ret;
-}
-
-extern "C" s32 func_00026CC4(u32 mask, u32 *outMask, void **outMsg) {
-    s32 tid;
-    void *mbx;
-    u32 pat;
-    MusicRpcMsg *msg;
-    if (func_00020400(&tid) != 0) {
-        func_00024D58(D_0005D81C, 0x167, "ms_au_prcv_msg", "A_MSG13");
-    }
-    u32 bit = func_00026F98(tid, (s32 *)&(mbx));
-    s32 ret = func_0002067C((s32 *)&pat, D_000617F0, mask, 1);
-    pat &= mask;
-    if (ret != 0 && ret != (s32)0x800201A8) {
-        func_00024D58(D_0005D81C, 0x172, "ms_au_prcv_msg", "A_MSG14");
-    }
-    if (ret == 0) {
-        if (pat & bit) {
-            ret = func_00020CF8(&msg, (s32)mbx);
-            *outMsg = msg;
-            if (ret == (s32)0x800201A8) {
-                func_00020528(D_000617F0, ~bit);
-            }
-        } else {
-            *outMsg = func_0002703C(pat);
-        }
-    } else {
-        *outMsg = 0;
-    }
-    *outMask = pat & mask;
-    return ret;
-}
-#endif
 
 #if FW_VERSION < 201
 #if FW_VERSION == 152

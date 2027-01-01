@@ -6,15 +6,16 @@
 #define PAF_OWN_func_0003F340
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
-static inline u32 mk4(u8 b0, u8 b1, u8 b2, u8 b3) {
-    return (b3 << 24) | ((b2 << 16) | ((b1 << 8) | b0));
-}
+#if FW_VERSION <= 152
+struct __attribute__((packed)) DomNode {
+    u8 unk0[8];
+    u32 data;
+};
 
 extern "C" char *PAF_Resource_DOMGetNodeData(const u8 *p) {
-    u32 o = mk4(p[8], p[9], p[10], p[11]);
+    u32 off = ((const DomNode *) p)->data;
     char *r = 0;
-    if (o) r = (char *) p + o;
+    if (off) r = (char *) p + off;
     return r;
 }
 

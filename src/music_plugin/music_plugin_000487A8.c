@@ -279,7 +279,7 @@ Class_0005FDD0::~Class_0005FDD0() {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152
 Class_0005FDF0::Class_0005FDF0() : unk4(0), unk8(TAG_STATE_UNREAD) {
 }
 
@@ -287,29 +287,8 @@ Class_0005FDF0::Class_0005FDF0(Class_00060948 *arg1) : unk4(arg1), unk8(TAG_STAT
 }
 #endif
 
-#if FW_VERSION == 152
-Class_0005FDF0::Class_0005FDF0() : unk4(0), unk8(TAG_STATE_UNREAD) {
-}
 
-Class_0005FDF0::Class_0005FDF0(Class_00060948 *arg1) : unk4(arg1), unk8(TAG_STATE_UNREAD) {
-}
-#endif
 
-#if FW_VERSION == 150
-Class_0005FDF0::Class_0005FDF0() : unk4(0), unk8(TAG_STATE_UNREAD) {
-}
-
-Class_0005FDF0::Class_0005FDF0(Class_00060948 *arg1) : unk4(arg1), unk8(TAG_STATE_UNREAD) {
-}
-#endif
-
-#if FW_VERSION == 103
-Class_0005FDF0::Class_0005FDF0() : unk4(0), unk8(TAG_STATE_UNREAD) {
-}
-
-Class_0005FDF0::Class_0005FDF0(Class_00060948 *arg1) : unk4(arg1), unk8(TAG_STATE_UNREAD) {
-}
-#endif
 
 #if FW_VERSION < 201
 Class_0005FDF0::~Class_0005FDF0() {
@@ -388,7 +367,7 @@ s32 Obj48D60::Method_48E5C(s32 *err) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || FW_VERSION == 103 || FW_VERSION == 150 || FW_VERSION == 152
 Class_0005FE00::Class_0005FE00() : unk4(0), unk8(0) {
 }
 
@@ -398,35 +377,8 @@ Class_0005FE00::Class_0005FE00(Class_00060948 *arg1, Class_0005FDF0 *arg2) {
 }
 #endif
 
-#if FW_VERSION == 152
-Class_0005FE00::Class_0005FE00() : unk4(0), unk8(0) {
-}
 
-Class_0005FE00::Class_0005FE00(Class_00060948 *arg1, Class_0005FDF0 *arg2) {
-    this->unk4 = arg1;
-    this->unk8 = arg2;
-}
-#endif
 
-#if FW_VERSION == 150
-Class_0005FE00::Class_0005FE00() : unk4(0), unk8(0) {
-}
-
-Class_0005FE00::Class_0005FE00(Class_00060948 *arg1, Class_0005FDF0 *arg2) {
-    this->unk4 = arg1;
-    this->unk8 = arg2;
-}
-#endif
-
-#if FW_VERSION == 103
-Class_0005FE00::Class_0005FE00() : unk4(0), unk8(0) {
-}
-
-Class_0005FE00::Class_0005FE00(Class_00060948 *arg1, Class_0005FDF0 *arg2) {
-    this->unk4 = arg1;
-    this->unk8 = arg2;
-}
-#endif
 
 #if FW_VERSION < 201
 Class_0005FE00::~Class_0005FE00() {

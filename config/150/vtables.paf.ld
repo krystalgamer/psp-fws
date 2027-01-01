@@ -1394,3 +1394,5 @@ func_000850D8 = _ZN9Obj_850D86UpdateEv;
 func_00087DA4 = _ZN3paf8PhIPAddr14CreateChildrenEv;
 _ZTV9SRender_D = D_0016EE58 - 8;
 _ZTV14AppearBg_87DA4 = D_00130148 - 8;
+func_00042EE4 = _ZN15VO_Holder_42EE45ResetEv;
+func_00052CB4 = _ZN12PngDec_52CB46DecodeEPhiPFiPvES1_;

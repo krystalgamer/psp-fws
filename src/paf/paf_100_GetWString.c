@@ -5,7 +5,7 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" s32 func_00033D50(s32, s32, s32, u16 *, s32 *);
 
 extern "C" s32 PAF_Resource_GetWString(s32 a0, s32 a1, s32 a2, u16 *str, s32 *out, s32 *len) {
