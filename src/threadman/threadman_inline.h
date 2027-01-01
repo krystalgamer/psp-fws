@@ -81,8 +81,12 @@ static inline void setSyscallFramePtr(SceThreadSyscallFrame **frame) {
     __asm__ __volatile__("ctc0 %0, $16" : : "r"(frame));
 }
 
-/* COP0 control register $25: the profiler registers, 0 = not profiling (see tmProfilerCtrl) */
+/* COP0 control register $25: the profiler registers (from 1.50: a control block), 0 = not profiling */
+#if FW_VERSION >= 150 && FW_VERSION < 201
+static inline void setProfilerRegs(SceProfControl *regs) {
+#else
 static inline void setProfilerRegs(SceProfRegs *regs) {
+#endif
     __asm__ __volatile__("ctc0 %z0, $25" : : "rJ"(regs));
 }
 
@@ -128,6 +132,77 @@ static inline s32 firstReadyPriority(void) {
         }
     }
     return 128;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_000007F4(s32 release, s32 saveNow);
+
+extern const char D_00015100[]; /* "\nThread (thid=0x%x) stack overflow\n Stack = 0x%x, Stack size = 0x%x, SP = 0x%x\n" */
+
+static inline void stackOverflow(SceThread *th, s32 kernel, s32 sp) {
+    s32 stack;
+    s32 size;
+
+    if (kernel) {
+        stack = (s32)th->kStack;
+        size = th->kStackSize;
+    } else {
+        stack = (s32)th->stack;
+        size = th->stackSize;
+    }
+    Kprintf(D_00015100, th->uid, stack, size, sp);
+    func_0000F378((SceSysmemUidCB *)((u8 *)th - (g_threadmanInfo.uidThreadType->size * 4)));
+}
+
+/* put a thread at the head of its ready queue */
+static inline void addReadyHead(SceThread *thread) {
+    u32 prio = thread->currentPriority;
+    u32 bit = 1 << (prio & 0x1F);
+    SceThread *pos = g_threadmanInfo.readyQueue[prio].next;
+
+    thread->next = pos;
+    thread->prev = pos->prev;
+    pos->prev = thread;
+    g_threadmanInfo.readyPriorityMask[prio >> 5] |= bit;
+    thread->prev->next = thread;
+}
+
+/* take a thread out of its ready queue */
+static inline void removeReady(SceThread *thread, u32 prio) {
+    SceThread *next = thread->next;
+    SceThread *prev = thread->prev;
+
+    if (next == prev) {
+        if (next != thread) {
+            g_threadmanInfo.readyPriorityMask[prio >> 5] &= ~(1 << (prio & 0x1F));
+        }
+    }
+    next->prev = prev;
+    thread->prev->next = next;
+}
+
+
+/* a thread became ready: switch to it if it is more urgent than the current one */
+static inline void makeReady(SceThread *thread, s32 intr) {
+    SceThread *cur = g_threadmanInfo.currentThread;
+
+    if (thread->currentPriority < cur->currentPriority && g_threadmanInfo.dispatchDisabled == 0) {
+        if (intr != 0) {
+            cur->status = THREAD_READY;
+            addReadyHead(cur);
+            thread->status = THREAD_RUNNING;
+            g_threadmanInfo.nextThread = thread;
+        } else {
+            thread->status = THREAD_READY;
+            func_0000F034(thread);
+            g_threadmanInfo.nextThread = NULL;
+        }
+        func_000007F4(0, intr);
+    } else {
+        thread->status = THREAD_READY;
+        func_0000F034(thread);
+    }
 }
 #endif
 

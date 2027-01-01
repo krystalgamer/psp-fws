@@ -450,6 +450,9 @@ typedef struct {
     void *vfpuContext; /* 0x78 */
     void *syscallRa; /* 0x7C */
     void *profiler; /* 0x80 */
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    void *syscallFrame; /* 0x84 */
+#endif
 } SceKernelThreadKInfo;
 
 typedef struct {
@@ -513,6 +516,16 @@ typedef struct SceThreadContext {
     u32 epc; /* 0x110 */
     u8 unk114[0x120 - 0x114];
 } SceThreadContext;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* block $25 points to from 1.50 on: the counters stop while suspendCount is not 0 */
+typedef struct SceProfControl {
+    u32 *enableReg;
+    u32 enable; /* saved value of *enableReg */
+    s32 suspendCount;
+    u32 unkC;
+    SceProfRegs regs; /* 0x10 */
+} SceProfControl;
+#endif
 /* saved state of the syscall the thread is in (partial) */
 typedef struct SceThreadSyscallFrame {
     u8 unk0[0x8];
@@ -666,7 +679,11 @@ typedef struct SceThread {
     void *vfpuContext;
     SceThreadSyscallFrame *unk100; /* 0x100 (<270) / 0x108 (270-280) / 0x110 (282) / 0x118 (300-303) / 0x11C (310-311) / 0x120 (330-340) / 0x128 (350+) */
     u32 kStackTop; /* 0x104 (<270): kernel $sp for syscalls and interrupts (COP0 control $15), 0 for a kernel thread */
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    SceProfControl *profiler; /* counters of this thread (profilerMode 1) */
+#else
     SceProfRegs *profiler; /* counters of this thread (profilerMode 1) */
+#endif
 } SceThread;
 
 typedef s32 (*SceThreadmanLogHandler)(s32 id, void *ra, s32 nargs, ...);
