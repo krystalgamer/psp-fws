@@ -45,6 +45,7 @@ struct StrWrap168F8 {
     }
 };
 
+#if FW_VERSION == 100
 struct VMapVal168F8 {
     bool f00;
     StrWrap168F8 s04;
@@ -68,6 +69,31 @@ struct VMapVal168F8 {
         surf28 = (paf::Surface *)0;
     }
 };
+#else
+struct VMapVal168F8 {
+    bool f00;
+    u8 *text0;
+    u8 *text1;
+    s32 size0;
+    s32 size1;
+    paf::SurfaceRCPtr<paf::Surface> surf0;
+    paf::SurfaceRCPtr<paf::Surface> surf1;
+    s32 f1C;
+    s32 f20;
+    s32 f24;
+    s32 f28;
+    inline VMapVal168F8() : f00(false), text0(0), text1(0), size0(0), size1(0), surf0(0), surf1(0) {
+        f1C = -1;
+        f20 = 0;
+        f24 = 0;
+        f28 = 0;
+    }
+    inline ~VMapVal168F8() {
+        surf0 = (paf::Surface *)0;
+        surf1 = (paf::Surface *)0;
+    }
+};
+#endif
 
 struct VMapPair {
     Obj168F8 *key;
@@ -127,7 +153,43 @@ extern "C" s32 func_000168F8(Self168F8 *obj, Obj168F8 *arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_000168F8);
+extern "C" s32 func_00018C4C(u8 *list, s32 *item);
+extern "C" u8 *func_00018954(u8 *, void *, s32);
+/* adds an item to the cache (or moves it to the front) and returns its result code */
+extern "C" s32 func_000168F8(Self168F8 *obj, Obj168F8 *arg1, s32 arg2) {
+    if (arg1 == NULL) {
+        return 0x80070057;
+    }
+
+    MusicListIter it = ((MusicListIter (*)(void *, void *))func_0001744C)(obj, arg1);
+    MusicListIter end;
+    end.node = 0;
+    if (it.node != end.node) {
+        func_00018574((MusicList *)obj, it);
+        func_000185DC((s32)obj, (s32)&arg1);
+        if (arg2 == (s32)0x80040A06) {
+            arg2 = ((VMapVal168F8 *) func_00018C4C((u8 *) &obj->map, (s32 *)&arg1))->f24;
+        } else {
+            func_00017B44((s32)obj, (s32)arg1, arg2);
+        }
+        return arg2;
+    }
+
+    if (obj->f4 > obj->f18) {
+        ((s32 (*)(void *)) func_00016FB8)(obj);
+    }
+    if (arg2 == (s32)0x80040A06) {
+        arg2 = func_00017104((s32)obj, (struct Obj17104 *)arg1);
+    }
+
+    VMapVal168F8 val;
+    val.text0 = func_00018954(obj->f24, arg1->vC(2, 1, 0), obj->f1C);
+    val.text1 = func_00018954(obj->f24, arg1->vC(2, 3, 0), obj->f1C);
+    func_000185DC((s32)obj, (s32)&arg1);
+    obj->map.Insert(VMapPair(arg1, val));
+    func_00017B44((s32)obj, (s32)arg1, arg2);
+    return arg2;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -164,7 +226,6 @@ struct Entry17464 {
     u8 *buf4;
     u8 *buf8;
 };
-extern "C" s32 func_00018C4C(u8 *list, s32 *item);
 extern "C" MusicListIter *func_00018F0C(MusicListIter *ret, MusicList *list, MusicListIter *first, MusicListIter *last);
 extern "C" s32 func_00017464(List17464 *list) {
     Iter17464 it = list->begin();
@@ -580,9 +641,14 @@ struct SurfCacheEntry {
 struct S_174E0 {
     Node1744C *head;
     u8 pad4[0x8];
+#if FW_VERSION == 100
     u8 mapC[0x828];
     s32 w834;
     s32 w838;
+#else
+    u8 mapC[0x830];
+    long used[2];           /* bytes of all entries, by SurfCacheEntry index */
+#endif
     Iter1744C begin() { return Iter1744C(head->next); }
     Iter1744C end() { return Iter1744C(head); }
     s32 Evict(s32 limit, u8 flag);
@@ -624,9 +690,14 @@ struct SurfCacheEntry {
 struct S_174E0 {
     Node1744C *head;
     u8 pad4[0x8];
+#if FW_VERSION == 100
     u8 mapC[0x828];
     s32 w834;
     s32 w838;
+#else
+    u8 mapC[0x830];
+    long used[2];           /* bytes of all entries, by SurfCacheEntry index */
+#endif
     Iter1744C begin() { return Iter1744C(head->next); }
     Iter1744C end() { return Iter1744C(head); }
     s32 Evict(s32 limit, u8 flag);
@@ -656,9 +727,14 @@ struct SurfCacheEntry {
 struct S_174E0 {
     Node1744C *head;
     u8 pad4[0x8];
+#if FW_VERSION == 100
     u8 mapC[0x828];
     s32 w834;
     s32 w838;
+#else
+    u8 mapC[0x830];
+    long used[2];           /* bytes of all entries, by SurfCacheEntry index */
+#endif
     Iter1744C begin() { return Iter1744C(head->next); }
     Iter1744C end() { return Iter1744C(head); }
     s32 Evict(s32 limit, u8 flag);
