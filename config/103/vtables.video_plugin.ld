@@ -633,3 +633,4 @@ func_0001F3AC = _ZN14Class_00043250C1EPKc;
 _ZN14Class_000441405StartEPKci = func_0002C234;
 func_00030BD8 = _ZN9VidScreen10DrawStripsEh;
 func_00036D2C = _ZN8Obj349AC11ShowCaptureEh;
+func_00000CEC = _ZN7Obj_CEC10Method_CECEv;

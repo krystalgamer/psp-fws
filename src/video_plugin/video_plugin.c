@@ -957,8 +957,91 @@ void Obj_CEC::Method_CEC() {
 }
 #endif
 
-#if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 250)
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/video_plugin", func_00000CEC);
+#endif
+
+#if FW_VERSION == 103
+extern volatile u8 D_00048885;
+extern volatile u8 D_00048886;
+extern "C" s32 D_00048894;
+extern "C" volatile u8 D_00048890;
+extern "C" {
+void func_00005104(void);
+void func_000051C0(void);
+void func_00005364(void);
+void func_000025B0(void);
+void func_00002770(void);
+void func_00011350(void);
+void func_00012BC8(void);
+}
+
+void Obj_CEC::Method_CEC() {
+    if (D_00048882) {
+        func_00005104();
+        return;
+    }
+    if (D_000488AC == 0) {
+        return;
+    }
+    s32 st = func_0000C40C((void *) D_000488AC);
+    if (!v1.empty()) {
+        s32 ev[8];
+        if (func_0000C6DC((VideoStateObj *)(D_000488AC), ev) != 0) {
+            flag350 = true;
+            It_CEC it;
+            for (it = v1.begin(); it != v1.end(); ) {
+                if (it->flag == 0 && it->cb != 0) {
+                    ((void (*)(void *, s32))it->cb)(ev, it->arg);
+                    if (it->flag != 0) {
+                        it = v1.erase(it);
+                        continue;
+                    }
+                }
+                it++;
+            }
+            while (!v2.empty()) {
+                it = v2.begin();
+                func_00004BBC((Vec12 *)&v1, (E12 *)&(*it));
+                v2.erase(it);
+            }
+            flag350 = false;
+        }
+    }
+    if (st == 0 && D_00048890) {
+        if (D_00048894 <= 0) {
+            func_0000A3EC();
+            D_00048890 = 0;
+            func_0000236C();
+        }
+        D_00048894--;
+    }
+    if (st == 2) {
+        if (D_0004889D) {
+            D_0004889D = 0;
+            func_00002770();
+        } else if (D_000488A0) {
+            D_000488A0 = 0;
+            func_00011350();
+        }
+    }
+    if (st == 1) {
+        if (D_00048886) {
+            func_00005364();
+        } else {
+            func_00002188(1);
+        }
+    }
+    if (D_00048885 && !D_00048886) {
+        func_000051C0();
+    }
+    if (D_0004889E) {
+        func_000025B0();
+    }
+    if (D_000488A1) {
+        func_00012BC8();
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -5228,15 +5311,99 @@ extern "C" void func_000045E0(s32 a0, u16 *a1) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00005104);
+extern "C" void func_0000F0CC(void *);
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_000051C0);
+extern "C" void func_00005104(void) {
+    if (D_0004889F) {
+        return;
+    }
+    if (D_000488AC != 0) {
+        switch (func_0000D980((void **) D_000488AC, 0, 1, 1)) {
+        case 0:
+            D_00048882 = 0;
+            return;
+        case 8:
+            func_0000F0CC((void *) D_000488AC);
+            func_0000D980((void **) D_000488AC, 0, 1, 1);
+            D_00048882 = 0;
+            return;
+        case 2:
+        default:
+            break;
+        }
+    }
+    D_00048882 = 0;
+    func_00002188(0);
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_0000524C);
+extern "C" void func_000051C0(void) {
+    if (D_000488AC == 0) {
+        D_00048885 = 0;
+        return;
+    }
+    switch (func_0000D980((void **) D_000488AC, 0, 1, 0)) {
+    case 0:
+        break;
+    case 8:
+        func_0000F0CC((void *) D_000488AC);
+        func_0000D980((void **) D_000488AC, 0, 1, 0);
+        break;
+    default:
+        return;
+    }
+    D_00048886 = 1;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_000052F8);
+struct App488A8 { ~App488A8() { func_00017928((s32) this); } };
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_00005364);
+/* job: deletes the player and the application */
+extern "C" s32 func_0000524C(void) {
+    if (D_00045A24 >= 0) {
+        paf::PhAppear::ShadowRender()->SetStyle(6, D_00045A24);
+        D_00045A24 = -1;
+    }
+    if (D_000488AC != 0) {
+        delete (PageCtl *) D_000488AC;
+        D_000488AC = 0;
+    }
+    if (D_000488A8 != 0) {
+        delete (App488A8 *) D_000488A8;
+        D_000488A8 = 0;
+    }
+    return 0;
+}
+
+extern volatile u8 D_00048881;
+extern volatile u8 D_00048884;
+extern "C" void func_0000AD98(void);
+
+/* the job of func_00005364 is done: starts the next content */
+extern "C" void func_000052F8(s32 canceled, s32 kind) {
+    func_0000AD98();
+    s32 arg = kind != 0 ? 3 : 0;
+    if (D_00048880) {
+        D_00048881 = 1;
+    }
+    func_000044D4(arg);
+    D_00048884 = 0;
+    D_00048885 = 0;
+    D_00048886 = 0;
+}
+
+extern "C" s32 func_0000524C(void);
+extern "C" void func_000052F8(s32, s32);
+extern "C" void func_0000327C(void);
+
+extern "C" void func_00005364(void) {
+    func_00018740(1);
+    func_00004028((void (*)(const char *)) func_00003F9C, 0);
+    func_0000327C();
+    s32 volume = 0;
+    if (D_000488AC != 0) {
+        volume = func_0000E9D4((VideoStateObj *) D_000488AC);
+    }
+    Job_Start(0, (s32 *) func_0000524C, volume, -1, -1, (void (*)()) func_000052F8);
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 271
