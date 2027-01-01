@@ -154,3 +154,7 @@ func_00007CB4 = _ZN9SuPageCtx13HandleJob7CB4Ei;
 func_00015B2C = _ZN9SdReadObj8ReadFileEPKcPvjii;
 func_00013C5C = func_00012064;
 func_0000FBF8 = _ZN14Class_000226A05ResetEv;
+func_0000A0AC = _ZN9SuTable104LoadEiiPFiiEi;
+_ZN9SuTable1011Method_8FECEi = func_0000A088;
+func_0000CC00 = _ZN15SdPreviewLoader5StartEP9SuPageCtxPvi;
+_ZN12Str_00003AACD1Ev = _ZN12Str_000020C4D1Ev;

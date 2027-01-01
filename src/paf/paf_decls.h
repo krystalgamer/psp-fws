@@ -6116,6 +6116,44 @@ struct PafImeCtx {
     s16 unk42;
 };
 
+#if defined(__cplusplus) && FW_VERSION >= 150 && FW_VERSION < 200
+/* state block of the input engine: string lengths and pointers, then the string buffers */
+struct AtokState_150 {
+    u16 f0, f2, f4, f6, f8;
+    s16 len1;
+    u8 *ptrC;
+    s16 f10;
+    u8 *ptr14;
+    s16 len2;
+    u8 *ptr1C;
+    s16 f20;
+    u8 *ptr24;
+    s16 f28;
+    AtokState_150 *buf2C; /* output string of a query; type inferred from the reload of AtokEngine_150::st after its store */
+    s16 f30, f32, f34, f36, f38, f3A, f3C, f3E, f40, f42;
+    u8 buf44[0x100];
+    u8 buf144[0x100];
+    u8 buf244[0x80];
+    u8 buf2C4[0x100];
+    s16 f3C4;
+};
+typedef char chk_AtokState_150[(sizeof(AtokState_150) == 0x3C8) ? 1 : -1];
+struct AtokEngine_150 {
+    u8 pad0[0xCC];
+    void *(*alloc)(void *, s32);
+    void (*free)(void *, void *);
+    u8 padD4[0xCE8];
+    AtokState_150 *st;
+    s32 stSize;
+    s32 fDC4;
+    s32 fDC8;
+    s32 GetCompStr(char *out, s32 outSize, s32 *outPos, s32 *outLen);
+    s32 GetDicList(long *outCount, u32 **outLens, char **outBuf);
+    s32 GetConvStr(s32 buf1Size, char *outBuf1, s32 *outLen1, s32 buf2Size, char *outBuf2, s32 *outLen2, s32 *out36, s32 *out34);
+    s32 GetCursor(s32 *o1, s32 *o2);
+};
+#endif
+
 /* IME object of the widget layer (not the ATOK work area) */
 struct PafImeObj {
     u8 pad0[0xD0];
@@ -10931,9 +10969,13 @@ s32 func_000B8AE0(s32);
 s32 func_000B8C4C(void);
 s32 func_000B9280(void);
 #if FW_VERSION != 100
+#ifndef PAF_LIBFONT_OWN
 s32 func_000B94C8(s32, s32);
 #endif
+#endif
+#ifndef PAF_LIBFONT_OWN
 s32 func_000B97C0(s32);
+#endif
 void func_000B97D0(struct Unk_func_000B97D0_0 *arg0, s32 arg1);
 s32 func_000B9864(struct Vec_B9864 *, s32);
 struct Cnt_BA36C {
@@ -10955,8 +10997,12 @@ s32 func_000BA36C(struct Obj_BA36C *arg0);
 #if FW_VERSION == 100
 u8 *func_000BB08C(struct PafFontMgr *arg0);
 #endif
+#ifndef PAF_LIBFONT_OWN
 s32 func_000BB228(struct PafFontSlotBuf *arg0);
+#endif
+#ifndef PAF_LIBFONT_OWN
 s32 func_000BB2A4(struct PafFontMgr *arg0);
+#endif
 s32 func_000BC724(struct Unk_func_000BC724_0 *arg0);
 s32 func_000BC7A0(struct Unk_func_000BC7A0_0 *arg0);
 s32 func_000BCF98(struct Unk_func_000BCF98_0 *arg0, struct Unk_func_000BCF98_1 *arg1);
@@ -11306,6 +11352,17 @@ s16 func_000CEF6C(s16 mode, u8 *src, s16 len, s32 unused, u8 *dst);
 s16 func_000CF0BC(s16 arg0, s32 arg1, s16 arg2, s32 arg3);
 #if FW_VERSION >= 150 && FW_VERSION < 200
 /* ATOK/IME prototypes (1.50-1.52) */
+s16 func_000E3930(u8 a0, u8 a1, u8 a2, u8 *dst);
+extern const u8 D_001A0E20[][2];
+void func_000E61C4(s16 a0);
+s32 func_000E2AB8(void);
+void func_000E2A60(void);
+s16 func_000E2428(u8 *buf, s16 size);
+struct ImeDictFile *func_000F2020(struct ImePredictParam *param, struct ImeDictFile *dict);
+s32 func_000F25E4(struct ImeDictFile *dict);
+void func_000F251C(struct ImeDictFile *p);
+s32 func_000F266C(void *a, void *b);
+s32 func_000CF614(void *p);
 s32 func_000F03C4(u8 *, u32);
 s32 func_000EF810(struct ImeSearch *search, u8 *key, u32 keyLen, u32 max, s32 maxNext, s32 maxOther);
 struct ImeListWord *func_000F29F4(struct ImeDictFile *a0, u32 a1, u32 a2);
@@ -12002,7 +12059,7 @@ void func_000E27E0(void);
 #else
 s32 func_000E27E0(void);
 #endif
-s32 func_000E283C(void);
+void func_000E283C(void);
 #ifdef __cplusplus
 void func_000E2878(paf::PhIPAddr *arg0);
 #else
@@ -12421,11 +12478,11 @@ void func_000F2050(struct Unk_func_000F2050_0 *arg0, s32 arg1, s32 arg2);
 void func_000F2074(struct Unk_func_000F2074_0 *arg0, s32 arg1, float farg0);
 void func_000F209C(struct Unk_func_000F209C_0 *arg0, s32 arg1, s32 arg2);
 void func_000F20C4(struct Unk_func_000F20C4_0 *arg0);
-s32 func_000F21CC(s32);
+s32 func_000F21CC(struct ImeDictFile *dict);
 u16 func_000F2224(struct ImeDictFile *dict);
 s32 func_000F24AC(s32 arg0, s32 arg1);
 s32 func_000F24BC(s32 *arg0, s32 arg1);
-s32 func_000F24EC(struct PafImeDictObj *arg0);
+s32 func_000F24EC(struct ImePredictParam *param);
 s32 func_000F2550(void *arg0, s32 pos, s32 len, void *buf);
 s32 func_000F2714(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000F2800(s16 arg0, u8 *arg1);
@@ -13121,7 +13178,7 @@ s32 func_00117478(void);
 s32 func_00117484(void);
 void func_001175B8(M2C_UNK **arg0);
 void func_001175E0(M2C_UNK **arg0);
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_00117618(u8 *, u8);
 #else
 void func_00117618(struct Unk_func_00117618_0 *arg0, s32 arg1);
@@ -14022,18 +14079,30 @@ s32 scePaf_DB230BE1(paf::PhWidget *);
 int scePaf_DDA68BE8(void *, int, float, float, int, void *, void *);
 void scePaf_F577BC82(s32 arg0);
 void scePaf_F89014B3(struct Unk_scePaf_F89014B3_0 *arg0, s32 arg1);
+#ifndef PAF_LIBFONT_OWN
 void sceRegCloseCategory(s32 arg0);
+#endif
+#ifndef PAF_LIBFONT_OWN
 void sceRegCloseRegistry(void);
+#endif
 void sceRegCreateKey(void);
 void sceRegExit(void);
 void sceRegFlushCategory(void);
 void sceRegFlushRegistry(void);
+#ifndef PAF_LIBFONT_OWN
 void sceRegGetKeyInfo(void);
+#endif
+#ifndef PAF_LIBFONT_OWN
 void sceRegGetKeyValue(s32 arg0);
+#endif
 void sceRegGetKeys(void);
 void sceRegGetKeysNum(void);
+#ifndef PAF_LIBFONT_OWN
 void sceRegOpenCategory(s32 arg0);
+#endif
+#ifndef PAF_LIBFONT_OWN
 void sceRegOpenRegistry(void);
+#endif
 void sceRegRemoveCategory(void);
 void sceRegRemoveKey(void);
 void sceRegRemoveRegistry(void);

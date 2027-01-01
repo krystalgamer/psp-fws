@@ -176,7 +176,48 @@ INCLUDE_RODATA("nonmatchings/music_plugin_055128", D_00063DD0);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_055128", func_0005526C);
+s32 Obj55150::Method_5526C(u8 *buf, s32 count) {
+    u8 *p = buf;
+    for (s32 i = 0; i < count; i++) {
+        p += 0x10;
+        u8 tag = p[0xF];
+        switch (tag) {
+            case 0:
+                return 1;
+            case 1:
+                return 1;
+            case 0x80:
+                if (func_000553B4((s32) this, (s32) p) != 0) {
+                    return 1;
+                }
+                break;
+            case 0x81:
+                if (func_000553B4((s32) this, (s32) p) != 0) {
+                    return 0;
+                }
+                break;
+            case 0x82:
+                if (func_000553B4((s32) this, (s32) p) == 0) {
+                    return 1;
+                }
+                break;
+            case 0x83:
+                if (func_000553B4((s32) this, (s32) p) == 0) {
+                    return 0;
+                }
+                break;
+            default:
+                if ((s8) tag < 0) {
+                    return 1;
+                }
+                if (__builtin_expect(func_000553B4((s32) this, (s32) p) == 0, 1)) {
+                    p += tag << 4;
+                }
+                break;
+        }
+    }
+    return 1;
+}
 
 extern const char D_00065318[0x38];
 

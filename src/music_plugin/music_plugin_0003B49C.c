@@ -3102,7 +3102,14 @@ Class_0005F860::~Class_0005F860() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_00041CBC);
+extern "C" Class_0005F860 *func_00041CBC(Class_0005F860 *arg0, Class_0005F860 *arg1) {
+    if (arg0->unk4) {
+        delete (Class_0005D078 *) arg0->unk4;
+        arg0->unk4 = 0;
+    }
+    arg0->unk4 = (s32) new Class_0005F880(*(const Class_0005F880 *) arg1->unk4);
+    return arg0;
+}
 
 s32 func_0003F6A0(MusicMainObj *arg0) {
     s32 temp_v0;

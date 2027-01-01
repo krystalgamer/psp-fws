@@ -284,6 +284,35 @@ s32 func_0000CE80(void)
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_00CA18", func_0000CF24);
+#if FW_VERSION < 201
+/* closes the topmost n pages of the stack (name inferred; inlined) */
+static inline void PopPages(s32 n)
+{
+    s32 i;
+
+    for (i = 0; i < n; i++) {
+        if (D_000131C4.count != 0) {
+            D_000131C0->PageClose(D_000131C4.top().name);
+            func_0000DFB4(&D_000131C4);
+        }
+    }
+}
+
+s32 func_0000CF24(const char *page)
+{
+    if (D_000131C0 == 0 || page == 0) {
+        return -1;
+    }
+    D_000131C0->PageOpen(page, 0, 0);
+    if (D_000131C0->PageRoot(page) == 0) {
+        return -1;
+    }
+    PopPages(1);
+    {
+        Str_000032BC s(page);
+        ((VStrArray *) &D_000131C4)->PushBack(*(const VStr *) &s);
+    }
+    D_000131C0->PageActivate(page);
+    return 0;
+}
 #endif

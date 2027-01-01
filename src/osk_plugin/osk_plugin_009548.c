@@ -4,10 +4,12 @@
 #include "common.h"
 #include "osk_plugin_decls.h"
 
+#if FW_VERSION < 150 || FW_VERSION >= 201
 template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::operator=(paf::Surface *p);
 
 /* the module's instance of the paf smart pointer for paf::Surface (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
+#endif
 
 #if FW_VERSION == 152
 extern "C" {
@@ -27,7 +29,7 @@ extern "C" void func_0000AE78(void *ctx, const OskHostFuncs *funcs)
         return;
     }
     D_0001D780 = ctx;
-    D_0000F364 = *funcs;
+    hostFuncs = *funcs;
     for (s32 i = 0; i < 15; i++) {
         func_0000B700(D_00015E34[i], D_00015DF8[i]);
     }
@@ -48,7 +50,7 @@ extern "C" void func_0000AF80(void) {
     for (s32 i = 0; i < 15; i++) {
         func_0000B788(D_00015E34[i], D_00015DF8[i]);
     }
-    func_0000EDB8((u8 *) &D_0000F364, 0, 0x24);
+    func_0000EDB8((u8 *) &hostFuncs, 0, 0x24);
 }
 
 void func_0000B01C(s32 arg0) {
@@ -270,7 +272,7 @@ extern "C" void func_0000AE78(void *ctx, const OskHostFuncs *funcs)
         return;
     }
     D_0001D780 = ctx;
-    D_0000F364 = *funcs;
+    hostFuncs = *funcs;
     for (s32 i = 0; i < 15; i++) {
         func_0000B700(D_00015E34[i], D_00015DF8[i]);
     }
@@ -291,7 +293,7 @@ extern "C" void func_0000AF80(void) {
     for (s32 i = 0; i < 15; i++) {
         func_0000B788(D_00015E34[i], D_00015DF8[i]);
     }
-    func_0000EDB8((u8 *) &D_0000F364, 0, 0x24);
+    func_0000EDB8((u8 *) &hostFuncs, 0, 0x24);
 }
 
 void func_0000B01C(s32 arg0) {
@@ -502,7 +504,7 @@ void func_00009548(void *ctx, const OskHostFuncs *funcs)
         return;
     }
     D_0001D780 = ctx;
-    D_0000F364 = *funcs;
+    hostFuncs = *funcs;
     func_0000E6A0(D_0000E48C, 0x15);
     func_0000E6A0(D_0000E684, 0x15);
     func_0000E6A0(D_0000E87C, 0x15);
@@ -532,7 +534,7 @@ void func_0000967C(void) {
     func_0000E7F0(D_0000EA74, 0x15);
     func_0000E7F0(D_0000EC6C, 0x15);
     func_0000E7F0(D_0000EE64, 0x15);
-    func_0000EDB8((u8 *) &D_0000F364, 0, sizeof(D_0000F364));
+    func_0000EDB8((u8 *) &hostFuncs, 0, sizeof(hostFuncs));
 }
 #endif
 
@@ -1149,7 +1151,7 @@ void func_000097E8(const char *str) {
         return;
     }
     char buf[0x20];
-    if (D_0000F364.cb20 != 0) {
+    if (hostFuncs.cb20 != 0) {
         func_0000ED64(buf, 0x20, (s32)str);
         str = buf;
     }
@@ -1420,7 +1422,7 @@ extern "C" const u16 *func_0000B37C(const u16 *s) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00009C7C(OskStrList *l)
 {
     s32 i = 0;
@@ -1445,7 +1447,7 @@ s32 func_00009C7C(OskStrList *l)
         i++;
     }
     l->count = n;
-    l->items = (const char **) D_0000F364.Alloc(D_0001D780, n * 4);
+    l->items = (const char **) hostFuncs.Alloc(D_0001D780, n * 4);
     i = 0;
     n = 0;
     while (1) {
@@ -1472,7 +1474,7 @@ s32 func_00009C7C(OskStrList *l)
         i++;
     }
     l->count2 = n;
-    l->items2 = (const char **) D_0000F364.Alloc(D_0001D780, n * 4);
+    l->items2 = (const char **) hostFuncs.Alloc(D_0001D780, n * 4);
     l->items2[0] = l->src2;
     i = 0;
     n = 0;
@@ -1491,8 +1493,6 @@ s32 func_00009C7C(OskStrList *l)
     }
     return 0;
 }
-#elif FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/osk_plugin_009548", func_00009C7C);
 #endif
 
 #if FW_VERSION == 150 || FW_VERSION == 152
@@ -1512,7 +1512,7 @@ s32 func_0000B59C(OskStrList *l)
         p++;
     }
     l->count = n;
-    l->witems = (const u16 **) D_0000F364.Alloc(D_0001D780, n * 4);
+    l->witems = (const u16 **) hostFuncs.Alloc(D_0001D780, n * 4);
     i = 0;
     n = 0;
     while (1) {
@@ -1535,7 +1535,7 @@ s32 func_0000B59C(OskStrList *l)
         p++;
     }
     l->count2 = n;
-    l->witems2 = (const u16 **) D_0000F364.Alloc(D_0001D780, n * 4);
+    l->witems2 = (const u16 **) hostFuncs.Alloc(D_0001D780, n * 4);
     l->witems2[0] = l->wsrc2;
     i = 0;
     n = 0;
@@ -1578,21 +1578,21 @@ void func_0000B788(OskStrList *lists, s32 n)
 
         if (l->src != 0) {
             if (l->items != 0) {
-                D_0000F364.Free(D_0001D780, l->items);
+                hostFuncs.Free(D_0001D780, l->items);
                 l->items = 0;
             }
             if (l->items2 != 0) {
-                D_0000F364.Free(D_0001D780, l->items2);
+                hostFuncs.Free(D_0001D780, l->items2);
                 l->items2 = 0;
             }
         }
         if (l->wsrc != 0) {
             if (l->witems != 0) {
-                D_0000F364.Free(D_0001D780, l->witems);
+                hostFuncs.Free(D_0001D780, l->witems);
                 l->witems = 0;
             }
             if (l->witems2 != 0) {
-                D_0000F364.Free(D_0001D780, l->witems2);
+                hostFuncs.Free(D_0001D780, l->witems2);
                 l->witems2 = 0;
             }
         }
@@ -1623,12 +1623,12 @@ void func_0000E7F0(OskStrList *lists, s32 n)
             continue;
         }
         if (l->items != 0) {
-            D_0000F364.Free(D_0001D780, l->items);
+            hostFuncs.Free(D_0001D780, l->items);
             l->items = 0;
         }
         l->count = 0;
         if (l->items2 != 0) {
-            D_0000F364.Free(D_0001D780, l->items2);
+            hostFuncs.Free(D_0001D780, l->items2);
             l->items2 = 0;
         }
         l->count2 = 0;
@@ -1658,8 +1658,8 @@ void func_00009F7C(void)
 #if FW_VERSION < 201
 void func_0000E8C4(s32 a, s32 b)
 {
-    if (D_0000F364.cb18 != 0) {
-        D_0000F364.cb18(D_0001D780, a, b);
+    if (hostFuncs.cb18 != 0) {
+        hostFuncs.cb18(D_0001D780, a, b);
     }
 }
 #endif
@@ -1669,32 +1669,32 @@ s32 func_00009FD8(void) {
     if (D_0000F388 == 0) {
         return 0;
     }
-    if (D_0000F364.cb0C == 0) {
+    if (hostFuncs.cb0C == 0) {
         return 0;
     }
-    if (D_0000F364.Convert != 0) {
+    if (hostFuncs.Convert != 0) {
         char buf[64];
-        return D_0000F364.cb0C(D_0001D780, func_0000A240(buf, 64, D_0000F388));
+        return hostFuncs.cb0C(D_0001D780, func_0000A240(buf, 64, D_0000F388));
     }
-    return D_0000F364.cb0C(D_0001D780, D_0000F388);
+    return hostFuncs.cb0C(D_0001D780, D_0000F388);
 }
 #elif FW_VERSION < 201
 s32 func_00009FD8(void) {
     s32 ret = 0;
 
-    if (D_0000F364.cb0C == 0) {
+    if (hostFuncs.cb0C == 0) {
         return 0;
     }
     {
         if (D_00016168 != 0) {
-            if (D_0000F364.Convert != 0) {
+            if (hostFuncs.Convert != 0) {
                 char buf[64];
-                ret = D_0000F364.cb0C(D_0001D780, func_0000A240(buf, 64, D_00016168));
+                ret = hostFuncs.cb0C(D_0001D780, func_0000A240(buf, 64, D_00016168));
             } else {
-                ret = D_0000F364.cb0C(D_0001D780, D_00016168);
+                ret = hostFuncs.cb0C(D_0001D780, D_00016168);
             }
         } else if (D_0001616C != 0) {
-            ret = D_0000F364.cb0C(D_0001D780, (const char *) D_0001616C);
+            ret = hostFuncs.cb0C(D_0001D780, (const char *) D_0001616C);
         }
     }
     return ret;
@@ -1704,7 +1704,7 @@ s32 func_00009FD8(void) {
 #if FW_VERSION == 100
 void func_0000EAD8(s32 a)
 {
-    OskHostFuncs *f = &D_0000F364;
+    OskHostFuncs *f = &hostFuncs;
     char buf[64];
 
     if (f->cb0C != 0) {
@@ -1714,8 +1714,8 @@ void func_0000EAD8(s32 a)
             f->cb0C(D_0001D780, D_0000E484);
         }
     }
-    if (D_0000F364.cb10 != 0) {
-        D_0000F364.cb10(D_0001D780, a);
+    if (hostFuncs.cb10 != 0) {
+        hostFuncs.cb10(D_0001D780, a);
     }
 }
 #elif FW_VERSION < 201
@@ -1726,7 +1726,7 @@ extern const char D_0000F408[];
 }
 void func_0000EAD8(s32 a)
 {
-    OskHostFuncs *f = &D_0000F364;
+    OskHostFuncs *f = &hostFuncs;
     char buf[64];
     const char *str = D_000101F0[D_0000F398] != 0 ? D_0000F408 : D_0000F404;
 
@@ -1737,8 +1737,8 @@ void func_0000EAD8(s32 a)
             f->cb0C(D_0001D780, str);
         }
     }
-    if (D_0000F364.cb10 != 0) {
-        D_0000F364.cb10(D_0001D780, a);
+    if (hostFuncs.cb10 != 0) {
+        hostFuncs.cb10(D_0001D780, a);
     }
 }
 #endif
@@ -1746,7 +1746,7 @@ void func_0000EAD8(s32 a)
 #if FW_VERSION < 201
 void func_0000EBB8(void)
 {
-    OskHostFuncs *f = &D_0000F364;
+    OskHostFuncs *f = &hostFuncs;
     char buf[64];
 
     if (f->cb0C != 0) {
@@ -1756,8 +1756,8 @@ void func_0000EBB8(void)
             f->cb0C(D_0001D780, D_0000E488);
         }
     }
-    if (D_0000F364.cb14 != 0) {
-        D_0000F364.cb14(D_0001D780);
+    if (hostFuncs.cb14 != 0) {
+        hostFuncs.cb14(D_0001D780);
     }
 }
 #endif
@@ -1767,29 +1767,29 @@ s32 func_0000A1B8(void) {
     if (D_0000F388 == 0) {
         return 0;
     }
-    if (D_0000F364.cb08 == 0) {
+    if (hostFuncs.cb08 == 0) {
         return 0;
     }
-    if (D_0000F364.Convert != 0) {
+    if (hostFuncs.Convert != 0) {
         char buf[64];
-        return D_0000F364.cb08(D_0001D780, func_0000A240(buf, 64, D_0000F388));
+        return hostFuncs.cb08(D_0001D780, func_0000A240(buf, 64, D_0000F388));
     }
-    return D_0000F364.cb08(D_0001D780, D_0000F388);
+    return hostFuncs.cb08(D_0001D780, D_0000F388);
 }
 #elif FW_VERSION < 201
 s32 func_0000A1B8(void) {
     s32 ret = 0;
 
-    if (D_0000F364.cb08 != 0) {
+    if (hostFuncs.cb08 != 0) {
         if (D_00016168 != 0) {
-            if (D_0000F364.Convert != 0) {
+            if (hostFuncs.Convert != 0) {
                 char buf[64];
-                ret = D_0000F364.cb08(D_0001D780, func_0000A240(buf, 64, D_00016168));
+                ret = hostFuncs.cb08(D_0001D780, func_0000A240(buf, 64, D_00016168));
             } else {
-                ret = D_0000F364.cb08(D_0001D780, D_00016168);
+                ret = hostFuncs.cb08(D_0001D780, D_00016168);
             }
         } else if (D_0001616C != 0) {
-            ret = D_0000F364.cb08(D_0001D780, (const char *) D_0001616C);
+            ret = hostFuncs.cb08(D_0001D780, (const char *) D_0001616C);
         }
     }
     return ret;
@@ -1799,8 +1799,8 @@ s32 func_0000A1B8(void) {
 #if FW_VERSION < 201
 char *func_0000A240(char *dst, s32 size, const char *src)
 {
-    if (D_0000F364.Convert != 0) {
-        D_0000F364.Convert(D_0001D780, dst, size, src);
+    if (hostFuncs.Convert != 0) {
+        hostFuncs.Convert(D_0001D780, dst, size, src);
     }
     return dst;
 }
@@ -1809,8 +1809,8 @@ char *func_0000A240(char *dst, s32 size, const char *src)
 #if FW_VERSION < 150
 void *func_0000ED64(void *a, s32 b, s32 c)
 {
-    if (D_0000F364.cb20 != 0) {
-        D_0000F364.cb20(D_0001D780, a, b, c);
+    if (hostFuncs.cb20 != 0) {
+        hostFuncs.cb20(D_0001D780, a, b, c);
     }
     return a;
 }

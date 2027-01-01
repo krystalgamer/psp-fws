@@ -501,7 +501,7 @@ INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BB9C);
 INCLUDE_RODATA("nonmatchings/sysconf_plugin_007578", D_0001BBAC);
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 201
 void func_000080C8(SysconfStrTable *t)
 {
     SysconfIoStat st;
@@ -584,10 +584,6 @@ void func_000080C8(SysconfStrTable *t)
         sce_paf_private_free(buf);
     }
 }
-#endif
-
-#if FW_VERSION >= 151 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/sysconf_plugin_007578", func_000080C8);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

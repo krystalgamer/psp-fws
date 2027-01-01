@@ -706,6 +706,9 @@ struct SuCC04Host {
 struct SuCC04Info {
     u8 pad0[0x10];
     s32 unk10;
+#if FW_VERSION == 102
+    paf::DateTime date14;
+#endif
     u8 pad14[0x908];
     u16 buf91C[0x80];
     s32 unkA1C;
@@ -863,7 +866,97 @@ extern "C" void func_0000CC04(paf::PhWidget *w, SuCC04Obj *o) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000CC04);
+extern "C" void func_0000CC04(paf::PhWidget *w, SuCC04Obj *o) {
+    Class_00025348 *l = (Class_00025348 *)o->unk20;
+    s32 idx = -1;
+    if (o->unk38->unk330 != 0) {
+        idx = o->unk38->unk33C;
+    }
+    SuCC04Item *item = (SuCC04Item *)func_00016C7C(l, idx);
+    SuCC04Info *info = item->info;
+    if (info == NULL) {
+        return;
+    }
+    PhTextCC04 *c;
+    const u16 *txt = (const u16 *)scePaf_BB3CBD19((s32)o->unk1C->GetView(), (M2C_UNK *)"msgshare_info_none", -1);
+    if (info->unk10 == 2 || (o->unk50 != 0 && info->unkA30 != 0 && o->unk50 < info->unkA30)) {
+        const char *name = (const char *)func_00013CDC((SuKeyTable *)o->unk30, 5);
+        if (name != NULL) {
+            c = (PhTextCC04 *)w->FindChild(name, 0);
+            if (c != NULL) {
+                WStrCC04 ws(txt);
+                c->SetText(ws, 0);
+            }
+        }
+        WStrCC04 dateStr;
+        const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->unk1C->GetView(), (M2C_UNK *)"msgshare_info_none", -1);
+        if (info->unk10 != 2) {
+#if FW_VERSION == 102
+            const paf::DateTime *entry = &info->date14;
+#else
+            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->unk28, item->id);
+#endif
+            if (entry != NULL) {
+                func_00014428(entry, scePaf_BB3CBD19((s32)o->unk1C->GetView(), D_0001FA84, -1), &dateStr.s);
+                dateTxt = dateStr.s.buf;
+            }
+        }
+        name = (const char *)func_00013CDC((SuKeyTable *)o->unk30, 7);
+        if (name != NULL) {
+            c = (PhTextCC04 *)w->FindChild(name, 0);
+            if (c != NULL) {
+                WStrCC04 ws(dateTxt);
+                c->SetText(ws, 0);
+            }
+        }
+    } else {
+        if (info->unk10 == 1 && info->unkA1C > 0) {
+            txt = info->buf91C;
+        }
+        const char *name = (const char *)func_00013CDC((SuKeyTable *)o->unk30, 5);
+        if (name != NULL) {
+            c = (PhTextCC04 *)w->FindChild(name, 0);
+            if (c != NULL) {
+                WStrCC04 ws(txt);
+                c->SetText(ws, 0);
+            }
+        }
+        WStrCC04 dateStr;
+        const u16 *dateTxt = (const u16 *)scePaf_BB3CBD19((s32)o->unk1C->GetView(), (M2C_UNK *)"msgshare_info_none", -1);
+        if (info->unk10 != 2) {
+#if FW_VERSION == 102
+            const paf::DateTime *entry = &info->date14;
+#else
+            const paf::DateTime *entry = (const paf::DateTime *)func_00008F18(o->unk28, item->id);
+#endif
+            if (entry != NULL) {
+                func_00014428(entry, scePaf_BB3CBD19((s32)o->unk1C->GetView(), D_0001FA84, -1), &dateStr.s);
+                dateTxt = dateStr.s.buf;
+            }
+        }
+        name = (const char *)func_00013CDC((SuKeyTable *)o->unk30, 7);
+        if (name != NULL) {
+            c = (PhTextCC04 *)w->FindChild(name, 0);
+            if (c != NULL) {
+                WStrCC04 ws(dateTxt);
+                c->SetText(ws, 0);
+            }
+        }
+    }
+    u16 sizeBuf[0x100];
+    vsh::FormatFileSizeString((wchar_t *)sizeBuf, 0x100, o->unk20->unk50->size18);
+    const char *name = (const char *)func_00013CDC((SuKeyTable *)o->unk30, 6);
+    if (name != NULL) {
+        c = (PhTextCC04 *)w->FindChild(name, 0);
+        if (c != NULL) {
+            WStrCC04 ws(sizeBuf);
+            c->SetText(ws, 0);
+        }
+    }
+    w->KillTimerCB(0xC9);
+    float dt = D_0001FB7C;
+    w->SetInterval(0xC9, dt, func_0000D088, o);
+}
 #endif
 
 #if FW_VERSION < 250
@@ -1135,8 +1228,31 @@ void func_0000D674(paf::View *view, paf::PhWidget *widget, s32 idx) {
     widget->SetTexture(view->GetTexture("tex_broken_data_f"), (idx << 16) | 7);
     widget->SetTexture(view->GetTexture("tex_broken_data_s"), (idx << 16) | 0xE);
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000F564);
+#if FW_VERSION == 150
+INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021C6C);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021C80);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021C94);
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021C5C);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021C70);
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021C84);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
+extern "C" void func_0000F564(paf::View *view, paf::PhWidget *widget, s32 idx) {
+    widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FAAC), (idx << 16) | 1);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FABC), (idx << 16) | 7);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FAD0), (idx << 16) | 0xE);
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000F718);
 
@@ -1543,7 +1659,12 @@ void func_0000E454(SdSaveParam *arg0) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000EE2C);
+/* read the modification date of the entry's directory */
+extern "C" paf::DateTime *func_0000EE2C(SdSaveEntry *obj) {
+    paf::DateTime *date = (paf::DateTime *) obj->date14;
+    func_00017CCC(obj->name, date);
+    return date;
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 250)
@@ -1578,7 +1699,33 @@ s32 func_0000E490(SdSaveEntry *obj) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000E490);
+extern "C" paf::DateTime *func_0000EE2C(SdSaveEntry *obj);
+extern "C" s32 func_0000E490(SdSaveEntry *obj) {
+    s32 ret;
+    if (obj->name[0] == '_') {
+        obj->state = 2;
+        return 0x80102006;
+    }
+    func_0000EE2C(obj);
+    ret = 0;
+    if (obj->sfoHandle == 0) {
+        ret = func_00013F5C(obj->name, 0);
+        if (ret < 0) {
+            obj->state = 2;
+            return ret;
+        }
+        if (ret == 0) {
+            return 0x80102000;
+        }
+        obj->sfoHandle = ret;
+        if (ret < 0) {
+            return ret;
+        }
+    }
+    func_0000E520(obj);
+    obj->state = 1;
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 250

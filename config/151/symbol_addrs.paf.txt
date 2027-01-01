@@ -6720,3 +6720,5 @@ png_decompress_msg = 0x00123864; // size:0x20
 D_00138D4C = 0x0012483C;
 D_0011B2DC_151_spin = 0x0011B2DC;
 _ZN3paf17PhAppearBtnShadowC2EPKNS_8PhWidgetE = 0x000A104C; // type:func
+D_00138BF0 = 0x001246E0; // size:0xB4
+D_0013B918 = 0x00127458; // size:0xA8

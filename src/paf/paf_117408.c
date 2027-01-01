@@ -46,9 +46,21 @@ s32 func_000BDE34(u8 *src, u8 *dst, s32 w, s32 h, u32 packing, s32 pos);
 void func_000BE0F4(SceFontMetricsF *dst, const SceFontMetrics26 *src);
 s32 func_000BE1EC(u8 *buf, s32 pos, s32 n);
 u32 func_000BE248(u8 *buf, s32 pos, u32 n);
+s32 func_000BB228(FontHandle *font);
+s32 func_000BB2A4(FontLib *lib);
+s32 func_000BB308(FontLib *lib);
+s32 func_000BD830(FontLib *lib, SceFontStyle *list, s32 count);
+s32 func_000BE5A0(void *path, u32 size, u32 *hRes, u32 *vRes);
+s32 func_000BE828(u32 *hReg);
+s32 func_000BE8A4(u32 hReg, s32 index, SceFontStyle *style);
+s32 func_000BEB2C(void);
+s32 func_000BE2C0(u8 bigEndian);
+void func_000BE334(u8 flag, u8 *out, u32 val);
+void func_000BE3A8(u8 flag, u8 *out, u16 val);
 void func_000BE408(u8 bigEndian, void *out, u32 val, u32 size);
 s32 func_000BE488(float a, float b);
 u32 func_000BE4C0(const SceFontStyle *style);
+void func_00167500(void *data, s32 len, u8 *digest);
 u32 func_000BEC68(SceFontCacheKey *key);
 FontMemStream *func_000BECB0(FontLib *lib, s32 mode, const char *path, void *addr, u32 size, s32 *err);
 s32 func_000BEEE4(FontLib *lib, s32 mode, FontMemStream *stream);
@@ -56,7 +68,6 @@ u32 func_000BEF7C(FontLib *lib, s32 mode, FontMemStream *stream, void *buf, u32 
 s32 func_000BF0B4(FontLib *lib, s32 mode, FontMemStream *stream, u32 offset);
 void *func_000C3244(s32 mode, FontMemStream *stream);
 s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
-s32 func_000BE2C0(u8);
 #ifdef __cplusplus
 }
 #endif
@@ -87,13 +98,163 @@ s32 func_0011744C(paf::PhWidget *arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION < 200
-#if FW_VERSION >= 151
-u32 func_000C083C(const SceFontStyle *style);
-#define font_style_mask func_000C083C
-#else
-#define font_style_mask func_000BE4C0
+#if FW_VERSION >= 150 && FW_VERSION < 200
+extern u8 D_00126520[64]; /* directory of the listed fonts */
+char *sce_paf_private_strncat(char *d, const char *s, u32 n);
+
+/* sceFontNewLib */
+FontLib *func_000B94C8(const SceFontNewLibParams *param, s32 *err) {
+    u32 hRes = 0;
+    u32 vRes = 0;
+    FontLib *lib;
+    u32 i;
+
+    if (D_00126520[0] == 0) {
+        func_000BE5A0(D_00126520, sizeof(D_00126520), &hRes, &vRes);
+        sce_paf_private_strncat((char *) D_00126520, "/", 1);
+    }
+    *err = 0;
+    if (param->alloc == NULL || param->free == NULL) {
+        *err = SCE_FONT_ERROR_ARG;
+        return NULL;
+    }
+    lib = param->alloc(param->userData, sizeof(FontLib));
+    if (lib == NULL) {
+        *err = SCE_FONT_ERROR_OUT_OF_MEMORY;
+        return NULL;
+    }
+    lib->param = *param;
+    if (lib->param.numFonts < 0 || lib->param.numFonts > 9) {
+        lib->param.numFonts = 9;
+    }
+    lib->hRes = (hRes != 0) ? (float) hRes : 128.0f;
+    lib->vRes = (vRes != 0) ? (float) vRes : 128.0f;
+    lib->altCharCode = '_';
+    lib->handles = lib->param.alloc(lib->param.userData, lib->param.numFonts * sizeof(FontHandle));
+    if (lib->handles == NULL) {
+        lib->param.free(param->userData, lib);
+        *err = SCE_FONT_ERROR_OUT_OF_MEMORY;
+        return NULL;
+    }
+    lib->files = lib->param.alloc(lib->param.userData, lib->param.numFonts * sizeof(FontFile));
+    if (lib->files == NULL) {
+        lib->param.free(param->userData, lib->handles);
+        lib->param.free(param->userData, lib);
+        *err = SCE_FONT_ERROR_OUT_OF_MEMORY;
+        return NULL;
+    }
+    lib->numListed = -1;
+    lib->numOpenFiles = 0;
+    lib->numOpenHandles = 0;
+    lib->fontList = NULL;
+    func_000B98DC(lib, err);
+    if (lib->numListed > 0) {
+        lib->fontList = lib->param.alloc(lib->param.userData, lib->numListed * sizeof(SceFontStyle));
+        if (lib->fontList == NULL) {
+            *err = SCE_FONT_ERROR_OUT_OF_MEMORY;
+            return NULL;
+        }
+        *err = func_000BD830(lib, lib->fontList, lib->numListed);
+    }
+    for (i = 0; i < lib->param.numFonts; i++) {
+        lib->handles[i].file = NULL;
+        lib->handles[i].used = 0;
+        lib->files[i].used = 0;
+        lib->files[i].refCount = 0;
+        lib->files[i].fontIndex = 0;
+        lib->files[i].dimTable = NULL;
+        lib->files[i].xAdjustTable = NULL;
+        lib->files[i].yAdjustTable = NULL;
+        lib->files[i].advanceTable = NULL;
+        lib->files[i].shadowMap = NULL;
+        lib->files[i].charMap = NULL;
+        lib->files[i].charPointers = NULL;
+    }
+    return lib;
+}
+
+/* sceFontDoneLib */
+s32 func_000B97C0(FontLib *lib) {
+    if (lib == NULL) {
+        return SCE_FONT_ERROR_INVALID_LIBID;
+    }
+    func_000BB2A4(lib);
+    if (lib->fontList != NULL) {
+        lib->param.free(lib->param.userData, lib->fontList);
+    }
+    return func_000BB308(lib);
+}
+
+/* sceFontSetResolution */
+s32 func_000BD710(FontLib *lib, float hRes, float vRes) {
+    if (lib == NULL) {
+        return SCE_FONT_ERROR_INVALID_LIBID;
+    }
+    if (hRes <= 0.0) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    if (vRes <= 0.0) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    lib->hRes = hRes;
+    lib->vRes = vRes;
+    return 0;
+}
+
+/* sceFontGetNumFontList */
+s32 func_000B98DC(FontLib *lib, s32 *err) {
+    s32 num = 0;
+
+    *err = 0;
+    if (lib == NULL) {
+        *err = SCE_FONT_ERROR_INVALID_LIBID;
+    } else if (lib->numListed >= 0) {
+        num = lib->numListed;
+    } else {
+        lib->numListed = func_000BEB2C();
+        num = lib->numListed;
+    }
+    return num;
+}
+
+/* sceFontGetFontList */
+s32 func_000BD830(FontLib *lib, SceFontStyle *list, s32 count) {
+    s32 err;
+    s32 num;
+    s32 i;
+    u32 hReg;
+
+    if (lib == NULL) {
+        return SCE_FONT_ERROR_INVALID_LIBID;
+    }
+    if (list == NULL) {
+        return SCE_FONT_ERROR_ARG;
+    }
+    num = func_000B98DC(lib, &err);
+    if (err != 0) {
+        return err;
+    }
+    if (num < count) {
+        count = num;
+    }
+    if (func_000BE828(&hReg) != 0) {
+        return SCE_FONT_ERROR_NO_FONT_LIST;
+    }
+    for (i = 0; i < count; i++) {
+        if (func_000BE8A4(hReg, i, list) != 0) {
+            func_00117D98(hReg);
+            return SCE_FONT_ERROR_NO_FONT_LIST;
+        }
+        list++;
+    }
+    if (func_00117D98(hReg) != 0) {
+        return SCE_FONT_ERROR_NO_FONT_LIST;
+    }
+    return 0;
+}
 #endif
+
+#if FW_VERSION < 200
 s32 func_000B9A44(FontLib *lib, SceFontStyle *style, s32 *err) {
     float my_fabs(float x) {
         if (x < 0.0f) return -x;
@@ -119,7 +280,7 @@ s32 func_000B9A44(FontLib *lib, SceFontStyle *style, s32 *err) {
         return 0;
     }
 
-    u32 mask = font_style_mask(style);
+    u32 mask = func_000BE4C0(style);
     float bestDiff = 4294967296.0f;
 
     if (mask & 1) {
@@ -207,7 +368,7 @@ s32 func_000B9D98(FontLib *lib, SceFontStyle *req, s32 *err) {
     if (*err != 0) {
         return 0;
     }
-    mask = font_style_mask(req);
+    mask = func_000BE4C0(req);
     if (mask & 0x1) {
         if (mask & 0x4) {
             reqH = req->hRes * req->fontH;
@@ -382,7 +543,7 @@ FontHandle *func_000BA260(FontLib *lib, const char *name, s32 mode, s32 *err) {
         break;
     }
     if (openMode == FONT_OPEN_USER_FILE) {
-        if (lib->open == NULL || lib->close == NULL || lib->read == NULL || lib->seek == NULL) {
+        if (lib->param.open == NULL || lib->param.close == NULL || lib->param.read == NULL || lib->param.seek == NULL) {
             *err = SCE_FONT_ERROR_ARG;
             return NULL;
         }
@@ -923,7 +1084,7 @@ FontHandle *func_000BAF70(FontLib *lib, s32 index, const char *name, void *addr,
         *err = SCE_FONT_ERROR_INVALID_LIBID;
         return NULL;
     }
-    if (lib->numOpenHandles >= (u32)lib->numFonts) {
+    if (lib->numOpenHandles >= (u32)lib->param.numFonts) {
         *err = SCE_FONT_ERROR_TOO_MANY_OPEN;
         return NULL;
     }
@@ -949,7 +1110,7 @@ FontHandle *func_000BB08C(FontLib *lib);
 
 FontHandle *func_000BB08C(FontLib *lib) {
     s32 i;
-    for (i = 0; i < lib->numFonts; i++) {
+    for (i = 0; i < lib->param.numFonts; i++) {
         if (lib->handles[i].used == 0) {
             lib->numOpenHandles++;
             return &lib->handles[i];
@@ -1013,31 +1174,31 @@ s32 func_000BB0D0(FontFile *file) {
     case 2:
     default:
         if (file->charPointers != NULL) {
-            file->lib->free(file->lib->userData, file->charPointers);
+            file->lib->param.free(file->lib->param.userData, file->charPointers);
             file->charPointers = NULL;
         }
         if (file->charMap != NULL) {
-            file->lib->free(file->lib->userData, file->charMap);
+            file->lib->param.free(file->lib->param.userData, file->charMap);
             file->charMap = NULL;
         }
         if (file->shadowMap != NULL) {
-            file->lib->free(file->lib->userData, file->shadowMap);
+            file->lib->param.free(file->lib->param.userData, file->shadowMap);
             file->shadowMap = NULL;
         }
         if (file->dimTable != NULL) {
-            file->lib->free(file->lib->userData, file->dimTable);
+            file->lib->param.free(file->lib->param.userData, file->dimTable);
             file->dimTable = NULL;
         }
         if (file->xAdjustTable != NULL) {
-            file->lib->free(file->lib->userData, file->xAdjustTable);
+            file->lib->param.free(file->lib->param.userData, file->xAdjustTable);
             file->xAdjustTable = NULL;
         }
         if (file->yAdjustTable != NULL) {
-            file->lib->free(file->lib->userData, file->yAdjustTable);
+            file->lib->param.free(file->lib->param.userData, file->yAdjustTable);
             file->yAdjustTable = NULL;
         }
         if (file->advanceTable != NULL) {
-            file->lib->free(file->lib->userData, file->advanceTable);
+            file->lib->param.free(file->lib->param.userData, file->advanceTable);
             file->advanceTable = NULL;
         }
         break;
@@ -1050,46 +1211,29 @@ s32 func_000BB0D0(FontFile *file) {
     return 0;
 }
 
-INCLUDE_RODATA("nonmatchings/paf_117408", D_001314E8);
 #else
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BB0D0);
 #endif
 
-s32 func_000BB228(struct PafFontSlotBuf *arg0) {
-    s32 temp_v0;
-    struct PafFontStreamAlloc *temp_v1;
-    struct PafFontStreamAlloc *temp_v1_2;
-
-    temp_v0 = arg0->buf8;
-    if (temp_v0 == 0) {
-
-    } else {
-        temp_v1 = arg0->owner->alloc;
-        temp_v1->free_fn(temp_v1->ctx, temp_v0);
+/* sceFontFlush: frees the glyph buffers of a handle */
+s32 func_000BB228(FontHandle *font) {
+    if (font->packed != NULL) {
+        font->file->lib->param.free(font->file->lib->param.userData, font->packed);
     }
-    arg0->buf8 = 0;
-    if (arg0->bufC == 0) {
-        arg0->bufC = 0;
-    } else {
-        temp_v1_2 = arg0->owner->alloc;
-        temp_v1_2->free_fn(temp_v1_2->ctx, arg0->bufC);
-        arg0->bufC = 0;
+    font->packed = NULL;
+    if (font->image != NULL) {
+        font->file->lib->param.free(font->file->lib->param.userData, font->image);
     }
+    font->image = NULL;
     return 0;
 }
 
-s32 func_000BB2A4(struct PafFontMgr *arg0) {
-    s32 var_s1;
-    s32 var_s2;
+/* closes all handles */
+s32 func_000BB2A4(FontLib *lib) {
+    s32 i;
 
-    var_s2 = 0;
-    if (arg0->count > 0) {
-        var_s1 = 0;
-        do {
-            var_s2 += 1;
-            func_000BA36C((s32) arg0->slots + var_s1);
-            var_s1 += 0x4C;
-        } while (var_s2 < arg0->count);
+    for (i = 0; i < lib->param.numFonts; i++) {
+        func_000BA36C(&lib->handles[i]);
     }
     return 0;
 }
@@ -1110,15 +1254,14 @@ s32 func_000BB308(s32 *p) {
 s32 func_000BB308(FontLib *lib);
 
 s32 func_000BB308(FontLib *lib) {
-    lib->free(lib->userData, lib->handles);
-    lib->free(lib->userData, lib->files);
-    lib->free(lib->userData, lib);
+    lib->param.free(lib->param.userData, lib->handles);
+    lib->param.free(lib->param.userData, lib->files);
+    lib->param.free(lib->param.userData, lib);
     return 0;
 }
 #endif
 
 #if FW_VERSION == 100
-extern const char D_001314E8[];
 extern "C" s32 func_000B98DC(void *, s32 *);
 struct Dat_BB35C {
     u8 pad0[0x44];
@@ -1129,7 +1272,7 @@ struct Dat_BB35C {
 u8 *Dat_BB35C::Method(s32 idx, s32 *out) {
     *out = 0;
     if (idx < 0 || idx >= func_000B98DC(this, out)) {
-        if (*out != 0) return (u8 *)D_001314E8;
+        if (*out != 0) return (u8 *)"";
         idx = 0;
     }
     return this->f44 + idx * 0xA8 + 0x60;
@@ -1142,8 +1285,6 @@ int sce_paf_private_strlen(const char *s);
 char *sce_paf_private_strncpy(char *d, const char *s, int n);
 char *sce_paf_private_strncat(char *d, const char *s, u32 n);
 
-extern char D_00138BB0[];           /* directory of the listed fonts */
-extern const char D_001314E8[];     /* "" */
 extern u8 D_0013B910[];
 extern u8 D_0013B914[];
 extern const float D_001316C0;      /* 1 / 64 */
@@ -1296,7 +1437,7 @@ s32 func_000BF0B4(FontLib *lib, s32 mode, FontMemStream *stream, u32 offset);
 char *func_000BB35C(FontLib *lib, s32 index, s32 *err) {
     *err = 0;
     if (index < 0 || index >= func_000B98DC(lib, err)) {
-        if (*err != 0) return (char *)D_001314E8;
+        if (*err != 0) return "";
         index = 0;
     }
     return lib->fontList[index].fontFileName;
@@ -1304,7 +1445,6 @@ char *func_000BB35C(FontLib *lib, s32 index, s32 *err) {
 #endif
 
 #if FW_VERSION < 200
-extern const char D_00126520[];
 
 FontFile *func_000BB3E0(FontLib *lib, s32 index, const char *name, void *addr, u32 size, s32 mode, s32 *err) {
     char path[0x80];
@@ -1314,7 +1454,7 @@ FontFile *func_000BB3E0(FontLib *lib, s32 index, const char *name, void *addr, u
     s32 ret;
 
     *err = 0;
-    if (lib->numOpenHandles >= (u32)lib->numFonts) {
+    if (lib->numOpenHandles >= (u32)lib->param.numFonts) {
         *err = SCE_FONT_ERROR_TOO_MANY_OPEN;
         return NULL;
     }
@@ -1353,7 +1493,7 @@ FontFile *func_000BB3E0(FontLib *lib, s32 index, const char *name, void *addr, u
         return NULL;
     }
 
-    for (i = 0; i < lib->numFonts; i++) {
+    for (i = 0; i < lib->param.numFonts; i++) {
         s32 matched;
         if (lib->files[i].used == 0) continue;
         if (mode != lib->files[i].openMode) continue;
@@ -1380,7 +1520,7 @@ FontFile *func_000BB3E0(FontLib *lib, s32 index, const char *name, void *addr, u
         }
     }
 
-    for (j = 0; j < lib->numFonts; j++) {
+    for (j = 0; j < lib->param.numFonts; j++) {
         if (lib->files[j].used == 0) {
             file = &lib->files[j];
             break;
@@ -1401,14 +1541,14 @@ FontFile *func_000BB3E0(FontLib *lib, s32 index, const char *name, void *addr, u
     case FONT_OPEN_LIST:
     case FONT_OPEN_LIST_MEMORY:
     default: {
-        u32 dirLen = sce_paf_private_strlen(D_00126520);
+        u32 dirLen = sce_paf_private_strlen((char *) D_00126520);
         u32 nameLen = sce_paf_private_strlen(func_000BB35C(lib, index, err));
         if (dirLen + nameLen >= 0x40) {
             *err = SCE_FONT_ERROR_INVALID_NAME;
             return NULL;
         }
         if (*err != 0) return NULL;
-        sce_paf_private_strncpy(path, D_00126520, 0x3F);
+        sce_paf_private_strncpy(path, (char *) D_00126520, 0x3F);
         path[0x7F] = 0;
         sce_paf_private_strncat(path, func_000BB35C(lib, index, err), 0x3F);
         if (*err != 0) return NULL;
@@ -1600,10 +1740,10 @@ s32 func_000BBD04(FontFile *file) {
     case 0:
     case 2:
     default:
-        file->dimTable = file->lib->alloc(file->lib->userData, file->header.dimTableLength * sizeof(PgfMetric));
-        file->xAdjustTable = file->lib->alloc(file->lib->userData, file->header.xAdjustTableLength * sizeof(PgfMetric));
-        file->yAdjustTable = file->lib->alloc(file->lib->userData, file->header.yAdjustTableLength * sizeof(PgfMetric));
-        file->advanceTable = file->lib->alloc(file->lib->userData, file->header.advanceTableLength * sizeof(PgfMetric));
+        file->dimTable = file->lib->param.alloc(file->lib->param.userData, file->header.dimTableLength * sizeof(PgfMetric));
+        file->xAdjustTable = file->lib->param.alloc(file->lib->param.userData, file->header.xAdjustTableLength * sizeof(PgfMetric));
+        file->yAdjustTable = file->lib->param.alloc(file->lib->param.userData, file->header.yAdjustTableLength * sizeof(PgfMetric));
+        file->advanceTable = file->lib->param.alloc(file->lib->param.userData, file->header.advanceTableLength * sizeof(PgfMetric));
         if (file->dimTable == NULL || file->xAdjustTable == NULL || file->yAdjustTable == NULL || file->advanceTable == NULL) {
             return SCE_FONT_ERROR_OUT_OF_MEMORY;
         }
@@ -1710,7 +1850,7 @@ s32 func_000C00AC(FontFile *file) {
     case 0:
     case 2:
     default:
-        file->shadowMap = file->lib->alloc(file->lib->userData, shadowSize);
+        file->shadowMap = file->lib->param.alloc(file->lib->param.userData, shadowSize);
         if (file->shadowMap == NULL) {
             return SCE_FONT_ERROR_OUT_OF_MEMORY;
         }
@@ -1724,7 +1864,7 @@ s32 func_000C00AC(FontFile *file) {
             ret = SCE_FONT_ERROR_FILEREAD;
             goto cleanup;
         }
-        file->charMap = file->lib->alloc(file->lib->userData, mapSize);
+        file->charMap = file->lib->param.alloc(file->lib->param.userData, mapSize);
         if (file->charMap == NULL) {
             ret = SCE_FONT_ERROR_OUT_OF_MEMORY;
             goto cleanup;
@@ -1737,7 +1877,7 @@ s32 func_000C00AC(FontFile *file) {
             ret = SCE_FONT_ERROR_FILEREAD;
             goto cleanup;
         }
-        file->charPointers = file->lib->alloc(file->lib->userData, pointerSize);
+        file->charPointers = file->lib->param.alloc(file->lib->param.userData, pointerSize);
         if (file->charPointers == NULL) {
             ret = SCE_FONT_ERROR_OUT_OF_MEMORY;
             goto cleanup;
@@ -1756,48 +1896,20 @@ s32 func_000C00AC(FontFile *file) {
     return 0;
 cleanup:
     if (file->shadowMap != NULL) {
-        file->lib->free(file->lib->userData, file->shadowMap);
+        file->lib->param.free(file->lib->param.userData, file->shadowMap);
         file->shadowMap = NULL;
     }
     if (file->charMap != NULL) {
-        file->lib->free(file->lib->userData, file->charMap);
+        file->lib->param.free(file->lib->param.userData, file->charMap);
         file->charMap = NULL;
     }
     if (file->charPointers != NULL) {
-        file->lib->free(file->lib->userData, file->charPointers);
+        file->lib->param.free(file->lib->param.userData, file->charPointers);
         file->charPointers = NULL;
     }
     return ret;
 }
 
-INCLUDE_RODATA("nonmatchings/paf_117408", D_0013153C);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131548);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131554);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_0013156C);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131578);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131584);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_0013158C);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131594);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_001315A4);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_001315B4);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_001315BC);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_001315C8);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_001315D0);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_001315DC);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_001315EC);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_001315F8);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131608);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131614);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131620);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131634);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131640);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_0013165C);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131668);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_0013167C);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_00131690);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_0011F0D8);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_0011F0EC);
-INCLUDE_RODATA("nonmatchings/paf_117408", D_001316B8);
 #endif
 
 #if FW_VERSION == 100
@@ -1818,16 +1930,16 @@ s32 func_000BC3B8(FontHandle *font, void *slot, s32 found) {
         return err;
     }
     if (font->packed != NULL) {
-        font->file->lib->free(font->file->lib->userData, font->packed);
+        font->file->lib->param.free(font->file->lib->param.userData, font->packed);
     }
-    font->packed = font->file->lib->alloc(font->file->lib->userData, size);
+    font->packed = font->file->lib->param.alloc(font->file->lib->param.userData, size);
     if (font->packed == NULL) {
         return SCE_FONT_ERROR_OUT_OF_MEMORY;
     }
     if (font->image != NULL) {
-        font->file->lib->free(font->file->lib->userData, font->image);
+        font->file->lib->param.free(font->file->lib->param.userData, font->image);
     }
-    font->image = font->file->lib->alloc(font->file->lib->userData, width * height);
+    font->image = font->file->lib->param.alloc(font->file->lib->param.userData, width * height);
     if (font->image == NULL) {
         return SCE_FONT_ERROR_OUT_OF_MEMORY;
     }
@@ -1878,17 +1990,17 @@ s32 func_000BC530(FontHandle *font, u16 charCode, s32 shadow) {
             return 0;
         }
     }
-    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
+    if (font->file->cacheEnabled != 0 && font->file->lib->param.cache != NULL) {
         s32 hash;
-        font->file->lib->cache->lock(font->file->lib->cache->instance);
+        font->file->lib->param.cache->lock(font->file->lib->param.cache->instance);
         key.font = (void *)font->file->fontIndex;
         key.hSize = font->file->header.hSize;
         key.charCode = font->charCode;
         key.shadow = shadow;
         hash = func_000BEC68(&key);
-        slot = font->file->lib->cache->find(font->file->lib->cache->instance, hash, &key, &found);
+        slot = font->file->lib->param.cache->find(font->file->lib->param.cache->instance, hash, &key, &found);
         if (found == 0) {
-            if (font->file->lib->cache->writeKey(font->file->lib->cache->instance, slot, &key) < 0) {
+            if (font->file->lib->param.cache->writeKey(font->file->lib->param.cache->instance, slot, &key) < 0) {
                 slot = NULL;
             }
         }
@@ -1903,11 +2015,11 @@ s32 func_000BC530(FontHandle *font, u16 charCode, s32 shadow) {
         goto error;
     }
     if (font->packed != NULL) {
-        font->file->lib->free(font->file->lib->userData, font->packed);
+        font->file->lib->param.free(font->file->lib->param.userData, font->packed);
         font->packed = NULL;
     }
     if (font->image != NULL) {
-        font->file->lib->free(font->file->lib->userData, font->image);
+        font->file->lib->param.free(font->file->lib->param.userData, font->image);
         font->image = NULL;
     }
     if (shadow == 0) goto character;
@@ -1921,26 +2033,26 @@ s32 func_000BC530(FontHandle *font, u16 charCode, s32 shadow) {
         goto done;
     }
 error:
-    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
-        font->file->lib->cache->unlock(font->file->lib->cache->instance);
+    if (font->file->cacheEnabled != 0 && font->file->lib->param.cache != NULL) {
+        font->file->lib->param.cache->unlock(font->file->lib->param.cache->instance);
     }
     return err;
 done:
-    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
-        font->file->lib->cache->unlock(font->file->lib->cache->instance);
+    if (font->file->cacheEnabled != 0 && font->file->lib->param.cache != NULL) {
+        font->file->lib->param.cache->unlock(font->file->lib->param.cache->instance);
     }
     return 0;
 seek_error:
-    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
-        font->file->lib->cache->unlock(font->file->lib->cache->instance);
+    if (font->file->cacheEnabled != 0 && font->file->lib->param.cache != NULL) {
+        font->file->lib->param.cache->unlock(font->file->lib->param.cache->instance);
     }
     return SCE_FONT_ERROR_FILESEEK;
 character:
-    font->packed = font->file->lib->alloc(font->file->lib->userData, size - headerSize);
+    font->packed = font->file->lib->param.alloc(font->file->lib->param.userData, size - headerSize);
     if (font->packed == NULL) {
         goto memory_error;
     }
-    font->image = font->file->lib->alloc(font->file->lib->userData, font->glyph.bitmapWidth * font->glyph.bitmapHeight);
+    font->image = font->file->lib->param.alloc(font->file->lib->param.userData, font->glyph.bitmapWidth * font->glyph.bitmapHeight);
     if (font->image == NULL) {
         goto memory_error;
     }
@@ -1954,13 +2066,13 @@ character:
         goto error;
     }
     if (slot != NULL && found == 0) {
-        font->file->lib->cache->writeShadowHeader(font->file->lib->cache->instance, slot, PAF_FONT_DUMMY_BC530, 0);
-        font->file->lib->cache->writeShadowBody(font->file->lib->cache->instance, slot, PAF_FONT_DUMMY_BC530, 0);
+        font->file->lib->param.cache->writeShadowHeader(font->file->lib->param.cache->instance, slot, PAF_FONT_DUMMY_BC530, 0);
+        font->file->lib->param.cache->writeShadowBody(font->file->lib->param.cache->instance, slot, PAF_FONT_DUMMY_BC530, 0);
     }
     goto done;
 memory_error:
-    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
-        font->file->lib->cache->unlock(font->file->lib->cache->instance);
+    if (font->file->cacheEnabled != 0 && font->file->lib->param.cache != NULL) {
+        font->file->lib->param.cache->unlock(font->file->lib->param.cache->instance);
     }
     return SCE_FONT_ERROR_OUT_OF_MEMORY;
 }
@@ -1996,17 +2108,17 @@ s32 func_000BC96C(FontHandle *font, u16 charCode) {
             return 0;
         }
     }
-    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
+    if (font->file->cacheEnabled != 0 && font->file->lib->param.cache != NULL) {
         s32 hash;
-        font->file->lib->cache->lock(font->file->lib->cache->instance);
+        font->file->lib->param.cache->lock(font->file->lib->param.cache->instance);
         key.font = (void *)font->file->fontIndex;
         key.hSize = font->file->header.hSize;
         key.charCode = font->charCode;
         key.shadow = 1;
         hash = func_000BEC68(&key);
-        slot = font->file->lib->cache->find(font->file->lib->cache->instance, hash, &key, &found);
+        slot = font->file->lib->param.cache->find(font->file->lib->param.cache->instance, hash, &key, &found);
         if (found == 0) {
-            if (font->file->lib->cache->writeKey(font->file->lib->cache->instance, slot, &key) < 0) {
+            if (font->file->lib->param.cache->writeKey(font->file->lib->param.cache->instance, slot, &key) < 0) {
                 slot = NULL;
             }
         }
@@ -2018,26 +2130,26 @@ s32 func_000BC96C(FontHandle *font, u16 charCode) {
     }
     err = func_000BD4D4(font, &hasDim, &hasXAdjust, &hasYAdjust, &hasAdvance, &packing, &size, slot, found);
     if (err != 0) {
-        if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
-            font->file->lib->cache->unlock(font->file->lib->cache->instance);
+        if (font->file->cacheEnabled != 0 && font->file->lib->param.cache != NULL) {
+            font->file->lib->param.cache->unlock(font->file->lib->param.cache->instance);
         }
         return err;
     }
     if (font->packed != NULL) {
-        font->file->lib->free(font->file->lib->userData, font->packed);
+        font->file->lib->param.free(font->file->lib->param.userData, font->packed);
     }
-    font->packed = font->file->lib->alloc(font->file->lib->userData, size - 8);
+    font->packed = font->file->lib->param.alloc(font->file->lib->param.userData, size - 8);
     if (font->packed == NULL) {
-        if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
-            font->file->lib->cache->unlock(font->file->lib->cache->instance);
+        if (font->file->cacheEnabled != 0 && font->file->lib->param.cache != NULL) {
+            font->file->lib->param.cache->unlock(font->file->lib->param.cache->instance);
         }
         return SCE_FONT_ERROR_OUT_OF_MEMORY;
     }
     bitPos = 0;
     err = func_000BDB34(font, size - 8, hasDim, hasXAdjust, hasYAdjust, hasAdvance, &bitPos, slot, found);
     if (err != 0) {
-        if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
-            font->file->lib->cache->unlock(font->file->lib->cache->instance);
+        if (font->file->cacheEnabled != 0 && font->file->lib->param.cache != NULL) {
+            font->file->lib->param.cache->unlock(font->file->lib->param.cache->instance);
         }
         return err;
     }
@@ -2049,8 +2161,8 @@ s32 func_000BC96C(FontHandle *font, u16 charCode) {
     shadow = func_000BE248(file->shadowMap, shadow * file->header.shadowMapBpe, file->header.shadowMapBpe);
     if (shadow == charCode) {
         err = func_000BC3B8(font, slot, found);
-        if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
-            font->file->lib->cache->unlock(font->file->lib->cache->instance);
+        if (font->file->cacheEnabled != 0 && font->file->lib->param.cache != NULL) {
+            font->file->lib->param.cache->unlock(font->file->lib->param.cache->instance);
         }
         return err;
     }
@@ -2059,11 +2171,11 @@ s32 func_000BC96C(FontHandle *font, u16 charCode) {
     flags[1] = font->glyph.pad39;
     shadowId = font->glyph.shadowId;
     if (slot != NULL && found == 0) {
-        font->file->lib->cache->writeShadowHeader(font->file->lib->cache->instance, slot, PAF_FONT_DUMMY_BC96C, 0);
-        font->file->lib->cache->writeShadowBody(font->file->lib->cache->instance, slot, PAF_FONT_DUMMY_BC96C, 0);
+        font->file->lib->param.cache->writeShadowHeader(font->file->lib->param.cache->instance, slot, PAF_FONT_DUMMY_BC96C, 0);
+        font->file->lib->param.cache->writeShadowBody(font->file->lib->param.cache->instance, slot, PAF_FONT_DUMMY_BC96C, 0);
     }
-    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
-        font->file->lib->cache->unlock(font->file->lib->cache->instance);
+    if (font->file->cacheEnabled != 0 && font->file->lib->param.cache != NULL) {
+        font->file->lib->param.cache->unlock(font->file->lib->param.cache->instance);
     }
     func_000BC530(font, shadow, 1);
     font->glyph.metrics = metrics;
@@ -2072,8 +2184,8 @@ s32 func_000BC96C(FontHandle *font, u16 charCode) {
     font->glyph.shadowId = shadowId;
     goto done;
 seek_error:
-    if (font->file->cacheEnabled != 0 && font->file->lib->cache != NULL) {
-        font->file->lib->cache->unlock(font->file->lib->cache->instance);
+    if (font->file->cacheEnabled != 0 && font->file->lib->param.cache != NULL) {
+        font->file->lib->param.cache->unlock(font->file->lib->param.cache->instance);
     }
     return SCE_FONT_ERROR_FILESEEK;
 done:
@@ -2328,11 +2440,11 @@ s32 func_000BD418(FontHandle *font) {
     glyph->pad39 = 0;
     glyph->shadowFlags = 0;
     if (font->packed != NULL) {
-        font->file->lib->free(font->file->lib->userData, font->packed);
+        font->file->lib->param.free(font->file->lib->param.userData, font->packed);
         font->packed = NULL;
     }
     if (font->image != NULL) {
-        font->file->lib->free(font->file->lib->userData, font->image);
+        font->file->lib->param.free(font->file->lib->param.userData, font->image);
         font->image = NULL;
     }
     return 0;
@@ -2366,7 +2478,7 @@ s32 func_000BD4D4(FontHandle *font, s32 *hasDim, s32 *hasXAdjust, s32 *hasYAdjus
 
     cached = 0;
     if (slot != NULL && found != 0) {
-        if (font->file->lib->cache->readCharHeader(font->file->lib->cache->instance, slot, buf) >= 0) {
+        if (font->file->lib->param.cache->readCharHeader(font->file->lib->param.cache->instance, slot, buf) >= 0) {
             cached = 1;
         }
     }
@@ -2378,7 +2490,7 @@ s32 func_000BD4D4(FontHandle *font, s32 *hasDim, s32 *hasXAdjust, s32 *hasYAdjus
             return SCE_FONT_ERROR_FILEREAD;
         }
         if (slot != NULL && found == 0) {
-            font->file->lib->cache->writeCharHeader(font->file->lib->cache->instance, slot, buf, len);
+            font->file->lib->param.cache->writeCharHeader(font->file->lib->param.cache->instance, slot, buf, len);
         }
     }
 
@@ -2450,7 +2562,7 @@ s32 func_000BD800(FontHandle *font, s32 *width, s32 *height, s32 *left, s32 *top
 
     cached = 0;
     if (slot != NULL && found != 0) {
-        if (font->file->lib->cache->readShadowHeader(font->file->lib->cache->instance, slot, buf) >= 0) {
+        if (font->file->lib->param.cache->readShadowHeader(font->file->lib->param.cache->instance, slot, buf) >= 0) {
             cached = 1;
         }
     }
@@ -2462,7 +2574,7 @@ s32 func_000BD800(FontHandle *font, s32 *width, s32 *height, s32 *left, s32 *top
             return SCE_FONT_ERROR_FILEREAD;
         }
         if (slot != NULL && found == 0) {
-            font->file->lib->cache->writeShadowHeader(font->file->lib->cache->instance, slot, buf, 6);
+            font->file->lib->param.cache->writeShadowHeader(font->file->lib->param.cache->instance, slot, buf, 6);
         }
     }
 
@@ -2497,7 +2609,7 @@ s32 func_000BDA14(FontHandle *font, void *buf, s32 size, void *slot, s32 found) 
     }
     cached = 0;
     if (slot != NULL && found != 0) {
-        if (font->file->lib->cache->readShadowBody(font->file->lib->cache->instance, slot, buf) >= 0) {
+        if (font->file->lib->param.cache->readShadowBody(font->file->lib->param.cache->instance, slot, buf) >= 0) {
             cached = 1;
         }
     }
@@ -2509,7 +2621,7 @@ s32 func_000BDA14(FontHandle *font, void *buf, s32 size, void *slot, s32 found) 
             return SCE_FONT_ERROR_FILEREAD;
         }
         if (slot != NULL && found == 0) {
-            font->file->lib->cache->writeShadowBody(font->file->lib->cache->instance, slot, buf, size);
+            font->file->lib->param.cache->writeShadowBody(font->file->lib->param.cache->instance, slot, buf, size);
         }
     }
     return 0;
@@ -2529,7 +2641,7 @@ s32 func_000BDB34(FontHandle *font, s32 size, u8 hasDim, u8 hasXAdjust, u8 hasYA
     u8 *buf;
     s32 cached = 0;
     if (slot != NULL && found != 0) {
-        if (font->file->lib->cache->readCharBody(font->file->lib->cache->instance, slot, font->packed) >= 0) {
+        if (font->file->lib->param.cache->readCharBody(font->file->lib->param.cache->instance, slot, font->packed) >= 0) {
             cached = 1;
         }
     }
@@ -2541,7 +2653,7 @@ s32 func_000BDB34(FontHandle *font, s32 size, u8 hasDim, u8 hasXAdjust, u8 hasYA
             return SCE_FONT_ERROR_FILEREAD;
         }
         if (slot != NULL && found == 0) {
-            font->file->lib->cache->writeCharBody(font->file->lib->cache->instance, slot, font->packed, size);
+            font->file->lib->param.cache->writeCharBody(font->file->lib->param.cache->instance, slot, font->packed, size);
         }
     }
     buf = font->packed;
@@ -2842,6 +2954,531 @@ void func_000BE3A8(u8 flag, u8 *out, u16 val) {
 #else
 INCLUDE_ASM("nonmatchings/paf_117408", func_000BE3A8);
 #endif
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_00117618(u8 *out, u8 val) {
+    *out = val;
+}
+
+void func_000BE408(u8 bigEndian, void *out, u32 val, u32 size) {
+    switch (size) {
+    case 1:
+        func_00117618(out, val);
+        break;
+    case 2:
+        func_000BE3A8(bigEndian, out, val);
+        break;
+    case 4:
+        func_000BE334(bigEndian, out, val);
+        break;
+    }
+}
+
+/* 1 if a and b are equal within 0.1 % */
+s32 func_000BE488(float a, float b) {
+    if (a < b) {
+        if (a / b > 0.999f) {
+            return 1;
+        }
+        return 0;
+    } else {
+        if (b / a > 0.999f) {
+            return 1;
+        }
+        return 0;
+    }
+}
+
+/* mask of the style members that are set */
+u32 func_000BE4C0(const SceFontStyle *style) {
+    u32 mask = 0;
+
+    if (style == NULL) {
+        return 0;
+    }
+    if (style->fontH > 0.0f) mask |= 0x1;
+    if (style->fontV > 0.0f) mask |= 0x2;
+    if (style->hRes > 0.0f) mask |= 0x4;
+    if (style->vRes > 0.0f) mask |= 0x8;
+    if (style->weight > 0.0f) mask |= 0x10;
+    if (style->familyCode != 0) mask |= 0x20;
+    if (style->style != 0) mask |= 0x40;
+    if (style->subStyle != 0) mask |= 0x80;
+    if (style->languageCode != 0) mask |= 0x100;
+    if (style->regionCode != 0) mask |= 0x200;
+    if (style->countryCode != 0) mask |= 0x400;
+    if (style->fontName[0] != 0) mask |= 0x800;
+    if (style->fontFileName[0] != 0) mask |= 0x1000;
+    return mask;
+}
+
+/* font directory and default resolution from the registry */
+s32 func_000BE5A0(void *path, u32 size, u32 *hRes, u32 *vRes) {
+    SceRegParam reg;
+    char cat[0x101];
+    char key[0x101];
+    char resCat[0x101];
+    char resKey[0x101];
+    u32 hReg;
+    u32 hCat;
+    u32 hKey;
+    u32 type;
+    u32 keySize;
+    u32 hResKey;
+    u32 resType;
+    u32 resSize;
+
+    sce_paf_private_memset(&reg, 0, sizeof(reg));
+    reg.regtype = 1;
+    sce_paf_private_strcpy(reg.name, "");
+    reg.namelen = 0;
+    reg.unk108 = 0;
+    reg.unk10C = 0;
+    if (sceRegOpenRegistry(&reg, 2, &hReg) != 0) {
+        return 0;
+    }
+
+    sce_paf_private_memset(cat, 0, sizeof(cat));
+    sce_paf_private_strcpy(cat, "/DATA/FONT");
+    if (sceRegOpenCategory(hReg, cat, 2, &hCat) != 0) {
+        sceRegCloseRegistry(hReg);
+        return 0;
+    }
+    sce_paf_private_memset(key, 0, sizeof(key));
+    sce_paf_private_strcpy(key, "path_name");
+    if (sceRegGetKeyInfo(hCat, key, &hKey, &type, &keySize) != 0) {
+        sceRegCloseCategory(hCat);
+        sceRegCloseRegistry(hReg);
+        return 0;
+    }
+    if (size < keySize) {
+        sceRegCloseCategory(hCat);
+        sceRegCloseRegistry(hReg);
+        return 0;
+    }
+    if (sceRegGetKeyValue(hCat, hKey, path, keySize) != 0) {
+        sceRegCloseCategory(hCat);
+        sceRegCloseRegistry(hReg);
+        return 0;
+    }
+    sceRegCloseCategory(hCat);
+
+    sce_paf_private_memset(resCat, 0, sizeof(resCat));
+    sce_paf_private_strcpy(resCat, "/SYSPROFILE/RESOLUTION");
+    if (sceRegOpenCategory(hReg, resCat, 2, &hCat) != 0) {
+        goto close_reg;
+    }
+    sce_paf_private_memset(resKey, 0, sizeof(resKey));
+    sce_paf_private_strcpy(resKey, "horizontal");
+    if (sceRegGetKeyInfo(hCat, resKey, &hResKey, &resType, &resSize) != 0) {
+        goto close_cat;
+    }
+    if (size < resSize) {
+        goto close_cat;
+    }
+    if (sceRegGetKeyValue(hCat, hResKey, hRes, resSize) != 0) {
+        *hRes = 0;
+        goto close_cat;
+    }
+    *hRes >>= 6;
+
+    sce_paf_private_memset(resKey, 0, sizeof(resKey));
+    sce_paf_private_strcpy(resKey, "vertical");
+    if (sceRegGetKeyInfo(hCat, resKey, &hResKey, &resType, &resSize) != 0) {
+        *hRes = 0;
+        goto close_cat;
+    }
+    if (size < resSize) {
+        goto close_cat;
+    }
+    if (sceRegGetKeyValue(hCat, hResKey, vRes, resSize) == 0) {
+        *vRes >>= 6;
+        sceRegCloseCategory(hCat);
+        sceRegCloseRegistry(hReg);
+        return 1;
+    }
+    *vRes = 0;
+close_cat:
+    sceRegCloseCategory(hCat);
+close_reg:
+    sceRegCloseRegistry(hReg);
+    return 0;
+}
+
+s32 func_000BE828(u32 *hReg) {
+    SceRegParam reg;
+
+    sce_paf_private_memset(&reg, 0, sizeof(reg));
+    reg.regtype = 1;
+    sce_paf_private_strcpy(reg.name, "");
+    reg.namelen = 0;
+    reg.unk108 = 0;
+    reg.unk10C = 0;
+    return (sceRegOpenRegistry(&reg, 2, hReg) != 0) ? SCE_FONT_ERROR_NO_FONT_LIST : 0;
+}
+
+/* names of the registry keys in D_00138BF0 */
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131584);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_0013158C);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131594);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315A4);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315B4);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315BC);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315C8);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315D0);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315DC);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315EC);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_001315F8);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131608);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131614);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131620);
+INCLUDE_RODATA("nonmatchings/paf_117408", D_00131634);
+
+/* how a registry value is stored in the style */
+enum {
+    FONT_REG_FLOAT = 0,
+    FONT_REG_STRING = 1,
+    FONT_REG_FLOAT2 = 2,
+    FONT_REG_U16 = 3
+};
+
+struct FontRegKey {
+    s32 kind;
+    const char *name;
+    void *dst;
+};
+extern struct FontRegKey D_00138BF0[15];
+extern SceFontStyle D_0013B918; /* filled through D_00138BF0 */
+
+s32 func_000BE8A4(u32 hReg, s32 index, SceFontStyle *style) {
+    char cat[0x101];
+    char key[0x101];
+    u32 hCat;
+    u32 hKey;
+    u32 type;
+    u32 size;
+    u32 val0;
+    u32 val2;
+    u32 val3;
+    s32 i;
+
+    sce_paf_private_memset(cat, 0, sizeof(cat));
+    sce_paf_private_sprintf(cat, "/DATA/FONT/PROPERTY/INFO%d", index);
+    if (sceRegOpenCategory(hReg, cat, 2, &hCat) != 0) {
+        sceRegCloseRegistry(hReg);
+        return SCE_FONT_ERROR_NO_FONT_LIST;
+    }
+    for (i = 0; i < 15; i++) {
+        s32 ret;
+
+        sce_paf_private_memset(key, 0, sizeof(key));
+        sce_paf_private_strcpy(key, D_00138BF0[i].name);
+        ret = sceRegGetKeyInfo(hCat, key, &hKey, &type, &size);
+        if (ret != 0) {
+            sceRegCloseCategory(hCat);
+            return SCE_FONT_ERROR_NO_FONT_LIST;
+        }
+        switch (D_00138BF0[i].kind) {
+        case FONT_REG_FLOAT:
+            if (size > 4) {
+                sceRegCloseCategory(hCat);
+                return SCE_FONT_ERROR_NO_FONT_LIST;
+            }
+            ret = sceRegGetKeyValue(hCat, hKey, &val0, size);
+            *(float *) D_00138BF0[i].dst = (float) val0 * (1.0f / 64.0f);
+            break;
+        case FONT_REG_STRING:
+            if (size > 0x40) {
+                sceRegCloseCategory(hCat);
+                return SCE_FONT_ERROR_NO_FONT_LIST;
+            }
+            ret = sceRegGetKeyValue(hCat, hKey, D_00138BF0[i].dst, size);
+            break;
+        case FONT_REG_FLOAT2:
+            if (size > 4) {
+                sceRegCloseCategory(hCat);
+                return SCE_FONT_ERROR_NO_FONT_LIST;
+            }
+            ret = sceRegGetKeyValue(hCat, hKey, &val2, size);
+            *(float *) D_00138BF0[i].dst = (float) val2 * (1.0f / 64.0f);
+            break;
+        case FONT_REG_U16:
+            if (size > 4) {
+                sceRegCloseCategory(hCat);
+                return SCE_FONT_ERROR_NO_FONT_LIST;
+            }
+            ret = sceRegGetKeyValue(hCat, hKey, &val3, size);
+            *(u16 *) D_00138BF0[i].dst = (u16) val3;
+            break;
+        }
+        if (ret != 0) {
+            sceRegCloseCategory(hCat);
+            return SCE_FONT_ERROR_NO_FONT_LIST;
+        }
+    }
+    *style = D_0013B918;
+    sceRegCloseCategory(hCat);
+    return 0;
+}
+
+s32 func_00117D98(s32 hReg) {
+    sceRegCloseRegistry(hReg);
+    return 0;
+}
+
+/* number of fonts listed in the registry */
+s32 func_000BEB2C(void) {
+    SceRegParam reg;
+    char cat[0x101];
+    char key[0x101];
+    u32 hReg;
+    u32 hCat;
+    u32 hKey;
+    u32 type;
+    u32 size;
+    s32 num;
+
+    sce_paf_private_memset(&reg, 0, sizeof(reg));
+    reg.regtype = 1;
+    sce_paf_private_strcpy(reg.name, "");
+    reg.namelen = 0;
+    reg.unk108 = 0;
+    reg.unk10C = 0;
+    if (sceRegOpenRegistry(&reg, 2, &hReg) != 0) {
+        return 0;
+    }
+    sce_paf_private_memset(cat, 0, sizeof(cat));
+    sce_paf_private_strcpy(cat, "/DATA/FONT");
+    if (sceRegOpenCategory(hReg, cat, 2, &hCat) != 0) {
+        sceRegCloseRegistry(hReg);
+        return 0;
+    }
+    sce_paf_private_memset(key, 0, sizeof(key));
+    sce_paf_private_strcpy(key, "num_fonts");
+    if (sceRegGetKeyInfo(hCat, key, &hKey, &type, &size) != 0) {
+        sceRegCloseCategory(hCat);
+        sceRegCloseRegistry(hReg);
+        return 0;
+    }
+    if (size > 4) {
+        sceRegCloseCategory(hCat);
+        sceRegCloseRegistry(hReg);
+        return 0;
+    }
+    if (__builtin_expect(sceRegGetKeyValue(hCat, hKey, &num, size) == 0, 0)) {
+        sceRegCloseCategory(hCat);
+        sceRegCloseRegistry(hReg);
+        return num;
+    }
+    sceRegCloseCategory(hCat);
+    sceRegCloseRegistry(hReg);
+    return 0;
+}
+
+u32 func_000BEC68(SceFontCacheKey *key) {
+    u8 digest[32];
+
+    func_00167500(key, sizeof(SceFontCacheKey), digest);
+    return digest[0] << 24 | digest[2] << 16 | digest[4] << 8 | digest[6];
+}
+
+/* opens a font; for the *_MEMORY modes the whole file is read behind the stream header */
+FontMemStream *func_000BECB0(FontLib *lib, s32 mode, const char *path, void *addr, u32 size, s32 *err) {
+    SceFontIoStat st;
+    FontMemStream *stream;
+
+    switch (mode) {
+    case FONT_OPEN_ADDRESS: {
+        FontMemStream *mem = lib->param.alloc(lib->param.userData, sizeof(FontMemStream));
+        if (mem == NULL) {
+            *err = SCE_FONT_ERROR_FILEOPEN;
+            return NULL;
+        }
+        mem->addr = addr;
+        mem->size = size;
+        mem->pos = 0;
+        return mem;
+    }
+    case FONT_OPEN_USER_FILE:
+        if (lib->param.open == NULL) {
+            *err = SCE_FONT_ERROR_FILEOPEN;
+            return NULL;
+        }
+        stream = lib->param.open(lib->param.userData, path, err);
+        break;
+    case FONT_OPEN_LIST_MEMORY:
+    case FONT_OPEN_USER_FILE_MEMORY: {
+        FontMemStream *mem;
+        s32 fd;
+        s32 opened = 0;
+
+        *err = 0;
+        if (sceIoGetstat(path, &st) != 0) {
+            *err = SCE_FONT_ERROR_FILEOPEN;
+            return NULL;
+        }
+        mem = lib->param.alloc(lib->param.userData, (u32) st.size + sizeof(FontMemStream));
+        if (mem == NULL) {
+            *err = SCE_FONT_ERROR_FILEOPEN;
+            return NULL;
+        }
+        fd = sceIoOpen((void *) path, 1, 0);
+        if (fd < 0) {
+            *err = SCE_FONT_ERROR_FILEOPEN;
+            stream = NULL;
+        } else {
+            stream = (FontMemStream *) fd;
+            opened = 1;
+        }
+        if (*err == 0) {
+            u32 n = sceIoRead((s32) stream, mem + 1, (u32) st.size);
+            if (n < st.size) {
+                *err = SCE_FONT_ERROR_FILEOPEN;
+            } else {
+                *err = 0;
+            }
+        }
+        if (opened != 0) {
+            if (sceIoClose((s32) stream) < 0) {
+                *err = SCE_FONT_ERROR_FILEOPEN;
+            }
+        }
+        if (*err != 0) {
+            lib->param.free(lib->param.userData, mem);
+            *err = SCE_FONT_ERROR_FILEOPEN;
+            return NULL;
+        }
+        mem->addr = mem + 1;
+        mem->size = st.size;
+        mem->pos = 0;
+        return mem;
+    }
+    case FONT_OPEN_LIST:
+    default: {
+        s32 fd = sceIoOpen((void *) path, 1, 0);
+        if (fd < 0) {
+            *err = SCE_FONT_ERROR_FILEOPEN;
+            stream = NULL;
+        } else {
+            *err = 0;
+            stream = (FontMemStream *) fd;
+        }
+        break;
+    }
+    }
+    return stream;
+}
+
+s32 func_000BEEE4(FontLib *lib, s32 mode, FontMemStream *stream) {
+    s32 ret;
+
+    switch (mode) {
+    case FONT_OPEN_LIST_MEMORY:
+    case FONT_OPEN_USER_FILE_MEMORY:
+    case FONT_OPEN_ADDRESS:
+        lib->param.free(lib->param.userData, stream);
+        ret = 0;
+        break;
+    case FONT_OPEN_LIST:
+    default:
+        ret = (sceIoClose((s32) stream) < 0) ? SCE_FONT_ERROR_FILECLOSE : 0;
+        break;
+    case FONT_OPEN_USER_FILE:
+        if (lib->param.close == NULL) {
+            return SCE_FONT_ERROR_FILECLOSE;
+        }
+        ret = lib->param.close(lib->param.userData, stream);
+        break;
+    }
+    return ret;
+}
+
+u32 func_000BEF7C(FontLib *lib, s32 mode, FontMemStream *stream, void *buf, u32 size, u32 count, s32 *err) {
+    u32 ret;
+
+    switch (mode) {
+    case FONT_OPEN_LIST_MEMORY:
+    case FONT_OPEN_USER_FILE_MEMORY:
+    case FONT_OPEN_ADDRESS: {
+        u32 n = size * count;
+        if (stream->size < stream->pos + n) {
+            *err = SCE_FONT_ERROR_FILEREAD;
+            ret = 0;
+        } else {
+            sce_paf_private_memcpy(buf, (u8 *) stream->addr + stream->pos, n);
+            *err = 0;
+            ret = count;
+            stream->pos += n;
+        }
+        break;
+    }
+    case FONT_OPEN_LIST:
+    default: {
+        u32 n = size * count;
+        u32 done = sceIoRead((s32) stream, buf, n);
+        if (done < n) {
+            *err = SCE_FONT_ERROR_FILEREAD;
+            ret = 0;
+        } else {
+            ret = done / size;
+            *err = 0;
+        }
+        break;
+    }
+    case FONT_OPEN_USER_FILE:
+        if (lib->param.read == NULL) {
+            *err = SCE_FONT_ERROR_FILEREAD;
+            ret = 0;
+        } else {
+            ret = lib->param.read(lib->param.userData, stream, buf, size, count, err);
+        }
+        break;
+    }
+    return ret;
+}
+
+s32 func_000BF0B4(FontLib *lib, s32 mode, FontMemStream *stream, u32 offset) {
+    s32 ret;
+
+    switch (mode) {
+    case FONT_OPEN_LIST_MEMORY:
+    case FONT_OPEN_USER_FILE_MEMORY:
+    case FONT_OPEN_ADDRESS:
+        if (offset <= stream->size) {
+            stream->pos = offset;
+            ret = 0;
+        } else {
+            ret = SCE_FONT_ERROR_FILESEEK;
+        }
+        break;
+    case FONT_OPEN_LIST:
+    default:
+        ret = (sceIoLseek((s32) stream, offset, 0) < 0) ? SCE_FONT_ERROR_FILESEEK : 0;
+        break;
+    case FONT_OPEN_USER_FILE:
+        if (lib->param.seek == NULL) {
+            return SCE_FONT_ERROR_FILESEEK;
+        }
+        ret = lib->param.seek(lib->param.userData, stream, offset);
+        break;
+    }
+    return ret;
+}
+
+/* current read address of a font in memory */
+void *func_000C3244(s32 mode, FontMemStream *stream) {
+    switch (mode) {
+    case FONT_OPEN_LIST_MEMORY:
+    case FONT_OPEN_USER_FILE_MEMORY:
+    case FONT_OPEN_ADDRESS:
+        return (u8 *) stream->addr + stream->pos;
+    case FONT_OPEN_LIST:
+    case FONT_OPEN_USER_FILE:
+    default:
+        return NULL;
+    }
+}
 #endif
 
 #if FW_VERSION == 282
