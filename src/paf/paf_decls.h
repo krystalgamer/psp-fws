@@ -11306,6 +11306,17 @@ s16 func_000CEF6C(s16 mode, u8 *src, s16 len, s32 unused, u8 *dst);
 s16 func_000CF0BC(s16 arg0, s32 arg1, s16 arg2, s32 arg3);
 #if FW_VERSION >= 150 && FW_VERSION < 200
 /* ATOK/IME prototypes (1.50-1.52) */
+s16 func_000E3930(u8 a0, u8 a1, u8 a2, u8 *dst);
+extern const u8 D_001A0E20[][2];
+void func_000E61C4(s16 a0);
+s32 func_000E2AB8(void);
+void func_000E2A60(void);
+s16 func_000E2428(u8 *buf, s16 size);
+struct ImeDictFile *func_000F2020(struct ImePredictParam *param, struct ImeDictFile *dict);
+s32 func_000F25E4(struct ImeDictFile *dict);
+void func_000F251C(struct ImeDictFile *p);
+s32 func_000F266C(void *a, void *b);
+s32 func_000CF614(void *p);
 s32 func_000F03C4(u8 *, u32);
 s32 func_000EF810(struct ImeSearch *search, u8 *key, u32 keyLen, u32 max, s32 maxNext, s32 maxOther);
 struct ImeListWord *func_000F29F4(struct ImeDictFile *a0, u32 a1, u32 a2);
@@ -12002,7 +12013,7 @@ void func_000E27E0(void);
 #else
 s32 func_000E27E0(void);
 #endif
-s32 func_000E283C(void);
+void func_000E283C(void);
 #ifdef __cplusplus
 void func_000E2878(paf::PhIPAddr *arg0);
 #else
@@ -12421,11 +12432,11 @@ void func_000F2050(struct Unk_func_000F2050_0 *arg0, s32 arg1, s32 arg2);
 void func_000F2074(struct Unk_func_000F2074_0 *arg0, s32 arg1, float farg0);
 void func_000F209C(struct Unk_func_000F209C_0 *arg0, s32 arg1, s32 arg2);
 void func_000F20C4(struct Unk_func_000F20C4_0 *arg0);
-s32 func_000F21CC(s32);
+s32 func_000F21CC(struct ImeDictFile *dict);
 u16 func_000F2224(struct ImeDictFile *dict);
 s32 func_000F24AC(s32 arg0, s32 arg1);
 s32 func_000F24BC(s32 *arg0, s32 arg1);
-s32 func_000F24EC(struct PafImeDictObj *arg0);
+s32 func_000F24EC(struct ImePredictParam *param);
 s32 func_000F2550(void *arg0, s32 pos, s32 len, void *buf);
 s32 func_000F2714(s32 arg0, s32 arg1, s32 arg2);
 s32 func_000F2800(s16 arg0, u8 *arg1);

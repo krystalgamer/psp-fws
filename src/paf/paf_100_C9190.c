@@ -665,10 +665,15 @@ struct AtokState_150 {
     u8 *ptr1C;
     u32 pad20;
     u8 *ptr24;
-    u16 f28;
+    s16 f28;
     u16 pad2A;
-    u32 f2C;
+    union {
+        u32 f2C;
+        char *buf2C;
+    };
     s16 f30, f32, f34, f36, f38, f3A, f3C, f3E, f40, f42;
+    u8 pad44[0x380];
+    s16 f3C4;
 };
 struct AtokDicEntry_150 {
     u8 unk0[0x1F];
@@ -680,6 +685,8 @@ struct AtokEngine_150 {
     void (*free)(void *, void *);
     u8 padD4[0xCE8];
     AtokState_150 *st;
+    s32 fDC0[2];
+    s32 fDC8;
     s32 GetCompStr(char *out, s32 outSize, s32 *outPos, s32 *outLen);
     s32 GetDicList(long *outCount, u32 **outLens, char **outBuf);
     s32 GetConvStr(s32 buf1Size, char *outBuf1, s32 *outLen1, s32 buf2Size, char *outBuf2, s32 *outLen2, s32 *out36, s32 *out34);
@@ -790,7 +797,22 @@ s32 func_00125024(struct PafJpegDecObj *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_C9190", func_000CDD28);
+extern "C" s32 func_000CDD28(AtokEngine_150 *engine, s32 no, char *buf, s32 *len) {
+    AtokState_150 *st = engine->st;
+    s32 ret = 0;
+    *len = 0;
+    *buf = 0;
+    if (engine->st->f3C4 != 7) {
+        return -1;
+    }
+    st->buf2C = buf;
+    if (func_0012592C((s32) st, 0x109, 0x10D, no, (s32) &engine->st->f3C4) != 0) {
+        ret = -1;
+    } else if (st->buf2C != 0) {
+        *len = st->f28;
+    }
+    return ret;
+}
 
 extern "C" {
 void func_000E9F0C(u8 *);
@@ -929,32 +951,103 @@ s32 AtokEngine_150::GetCursor(s32 *o1, s32 *o2) {
 
 INCLUDE_RODATA("nonmatchings/paf_100_C9190", D_0019D43C);
 
-INCLUDE_ASM("nonmatchings/paf_100_C9190", func_000CE200);
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/paf_100_C9190", D_0011FD14);
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/paf_100_C9190", D_0011D514_v151);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/paf_100_C9190", D_0011F394);
-#endif
-
-extern char D_001294DC[];
+extern u8 D_001294DC[];
 extern void *D_001294D8;
 extern void *D_001294D4;
 extern void *D_001294D0;
 extern void *D_001294CC;
 extern void *D_001294C8;
 extern void *D_001294C4;
+extern "C" {
+void *File_AllocLoad(void *, s32, s32, u32 *, s32);
+s32 func_0012597C(const char *path, s32 mode);
+s32 func_00125A04(s32 fd, s32 offset, s32 whence);
+}
+extern "C" s32 func_000CE200(AtokEngine_150 *engine) {
+    ImeInitParam param;
+    s32 version[4];
+    ImeFileOps io;
+    u32 size;
+
+    func_001083F0(func_000F4B48(), version);
+    bool load = version[0] > 0x26E1DE;
+    io.open = func_0012597C;
+    io.close = func_001259CC;
+    io.seek = func_00125A04;
+    io.read = func_00125A9C;
+    sce_paf_private_memset(&param, 0xFF, sizeof(param));
+    func_00125B30(&D_0019D43C, D_001294DC, 0x3C00);
+
+    param.fileId = (s32) "flash0:/dic/atokp.dic";
+    D_001294C4 = 0;
+    param.data = 0;
+    if (load) {
+        param.data = (u8 *) (D_001294C4 = File_AllocLoad((void *) param.fileId, 0, 0, &size, 0));
+    }
+    if (param.data != 0) {
+        param.fileId = -1;
+        param.size = size;
+    } else {
+        param.size = 0;
+    }
+    param.file = &io;
+
+    if (engine->fDC8 != 0) {
+        param.range.unk0 = (s32) "flash0:/dic/apotp.dic";
+        D_001294C8 = 0;
+        param.range.unk8 = 0;
+        if (load) {
+            param.range.unk8 = (s32) (D_001294C8 = File_AllocLoad((void *) param.range.unk0, 0, 0, &size, 0));
+        }
+        if (param.range.unk8 != 0) {
+            param.range.unk0 = -1;
+            param.range.unk4 = size;
+        } else {
+            param.range.unk4 = 0;
+        }
+        param.unk44 = &io;
+    } else {
+        param.range.unk0 = -1;
+        param.range.unk8 = (s32) "";
+        param.range.unk4 = 0;
+        param.unk44 = 0;
+    }
+
+    u8 *p = D_001294DC;
+    param.bufs[0].data = p;
+    param.bufs[0].size = 0x400;
+    p += 0x1000;
+    param.bufs[1].data = p;
+    param.bufs[1].size = 0x400;
+    p += 0x400;
+    param.userData = p;
+    param.userSize = 0x800;
+    p += 0x800;
+    param.work = p;
+    param.workSize = 0x2000;
+    param.dictCount = 0;
+    param.dicts = 0;
+    param.unk50 = 1;
+    param.unk54 = 0xB;
+
+    if (func_000CF614(&param) != -1) {
+        func_0012592C((s32) engine->st, 0x108, 0, 0, 0);
+        func_0012592C((s32) engine->st, 0x107, 0, 1, 0);
+        func_0012592C((s32) engine->st, 0x104, 0, 0, 0);
+        func_0012592C((s32) engine->st, 0x113, 0, 1, 0);
+        func_0012592C((s32) engine->st, 0x101, 0, 0, 0);
+        func_0012592C((s32) engine->st, 0x11, 0, 0x1E, 0);
+        func_0012592C((s32) engine->st, 0x17, 0, 1, 0);
+        func_0012592C((s32) engine->st, 0x112, 0, 0, 0);
+    }
+    return 0;
+}
+
 extern "C" s32 func_000CE4C4(s32 a0, s32 a1, s32 a2, s32 a3) {
     ((void (*)(s32))func_001269B8)(a0);
     if (a1 == 0) {
         if (__builtin_expect(a2 != 0, 1)) ((void (*)(void))a2)();
-        func_000C9FC0((char *)&D_0019D43C, D_001294DC, 0x3C00);
+        func_000C9FC0((char *)&D_0019D43C, (char *)D_001294DC, 0x3C00);
         if (__builtin_expect(a3 != 0, 1)) ((void (*)(void))a3)();
     }
     if (D_001294D8 != NULL) { sce_paf_private_free(D_001294D8); D_001294D8 = NULL; }
@@ -1074,7 +1167,19 @@ s32 func_0012592C(S972 *st, s32 a, s32 b, s32 c, u16 *out) {
     return st->e;
 }
 
-INCLUDE_ASM("nonmatchings/paf_100_C9190", func_0012597C);
+extern "C" s32 func_0012597C(const char *path, s32 mode) {
+    if (mode != 1) {
+        return -1;
+    }
+    s32 fd = D_001A7EE0->unkDC(D_001A7EE0, path, "rb");
+    if (fd == 0) {
+        return -1;
+    }
+    return fd;
+}
+
+extern const char k_atok_ver[0x30] = "ATOK Engine Ver00.00 Tue Sep 21 21:56:42 2004";
+
 
 
 #if FW_VERSION >= 151
@@ -1142,7 +1247,18 @@ extern "C" s32 func_000C9FC0(char *arg0, char *arg1, int arg2) {
     }
     return (var_s0 >= arg2) ? 0 : -1;
 }
-#elif FW_VERSION == 150 || (FW_VERSION >= 200 && FW_VERSION < 282)
+#elif FW_VERSION == 150
+s32 func_000C9FC0(char *path, char *buf, s32 len) {
+    s32 fd = sceIoOpen(path, 0x602, 0x180);
+    s32 written = 0;
+    if (fd >= 0) {
+        written = sceIoWrite((u32) fd, buf, len);
+        sceIoClose(fd);
+    }
+    bool failed = written < len;
+    return -(s32) failed;
+}
+#elif FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_100_C9190", func_000C9FC0);
 #endif
 #endif
