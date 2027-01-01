@@ -1035,11 +1035,7 @@ s32 SuTable10::Load(s32 x, s32 n0)
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000A0AC);
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00015C1C(SuEntry34 *out, s32 max, s32 first, s32 (*isCanceled)(s32), s32 job);
 
 s32 SuTable10::Load(s32 first, s32 max, s32 (*isCanceled)(s32), s32 job) {
@@ -1050,7 +1046,11 @@ s32 SuTable10::Load(s32 first, s32 max, s32 (*isCanceled)(s32), s32 job) {
         delete[] this->buf;
         this->buf = 0;
     }
+#if FW_VERSION == 152
+    n = this->count > max ? max : this->count;
+#else
     n = max > this->count ? this->count : max;
+#endif
     buf = new SuEntry34[n];
     this->buf = buf;
     ret = -100;
@@ -2573,7 +2573,7 @@ s32 func_0000B9D8(void) {
 
 #if FW_VERSION < 201
 struct SdEntryE554 {
-    s32 job;
+    void *job;
     s32 state;
     void (*cb)(s32, s32);
     s32 cbArg0;
@@ -2819,22 +2819,24 @@ void func_0000BC60(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000BC60);
 #endif
 
-#if FW_VERSION == 100
-extern "C" void func_0000E554(SdMgrE554 *mgr, s32 job, s32 state) {
+#if FW_VERSION < 201
+extern "C" void func_0000E554(SdMgrE554 *mgr, void *job, s32 state) {
     SdIterE554 it;
     for (s32 i = 0; i < mgr->vec.size(); i++) {
-        it = mgr->vec.lists[i].begin();
-        for (;;) {
-            SdIterE554 e = mgr->vec.lists[i].end();
-            if (it == e) break;
-            if (it->job == job) goto L_hit;
-            it++;
-            continue;
-        L_hit:
+        it = mgr->vec[i].begin();
+        while (it != mgr->vec[i].end()) {
+            if (it->job != job) {
+                it++;
+                continue;
+            }
             it->state = state;
+#if FW_VERSION >= 102
+            if (it->state == 3 || it->state == 4 || it->state == 0) {
+#else
             if (it->state == 3 || it->state == 0) {
+#endif
                 if (it->cb != 0) it->cb(it->cbArg0, it->cbArg1);
-                it = mgr->vec.lists[i].erase(it);
+                it = mgr->vec[i].erase(it);
             } else {
                 it++;
             }
