@@ -54,3 +54,16 @@ sceKernelPowerLock = 0x00002044; // type:func
 sceKernelPowerUnlock = 0x0000204C; // type:func
 sceKernelRegisterSysEventHandler = 0x00002054; // type:func
 sceKernelUnregisterSysEventHandler = 0x0000205C; // type:func
+// names of the shared idstorage.c (1.00 addresses)
+D_0000217C = 0x0000235C; // rom:0x23DC
+D_000021F0 = 0x000023D0; // rom:0x2450
+D_00002230 = 0x00002410;
+D_00002630 = 0x00002810;
+D_00006630 = 0x00006810; // size:0x4A4
+D_00006644 = 0x00006824;
+D_00006645 = 0x00006825;
+D_00006650 = 0x00006830;
+_sceIdStorageSysEventHandler = 0x000002B0; // type:func rom:0x330
+_sceIdStorageLockMutex = 0x00001C3C; // type:func rom:0x1CBC
+func_00001CA0 = 0x00001CAC; // type:func rom:0x1D2C
+_sceIdStorageFindKeyPos = 0x00001D2C; // type:func rom:0x1DAC
