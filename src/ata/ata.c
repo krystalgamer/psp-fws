@@ -2866,7 +2866,15 @@ void sceAtaAhbEnableIntr(u32 mask) {
 }
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void sceAtaAhbEnableIntr(u32 mask) {
+    __builtin_allegrex_sync();
+    ATA_AHB_REG(0x44) = ~mask & 0xFFFF0000;
+    __builtin_allegrex_sync();
+}
+#endif
+
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/ata", sceAtaAhbEnableIntr);
 #endif
 

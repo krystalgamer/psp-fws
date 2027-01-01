@@ -111,7 +111,6 @@ s32 func_0000BE7C(s32 driveNo, s32 arg1) {
 #if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/fordvd", func_0000BE7C);
 #endif
-
 s32 sceUmdMan_driver_77E6C03A(s32 cb, s32 arg) {
     s32 intr;
 
@@ -133,7 +132,75 @@ INCLUDE_RODATA("nonmatchings/fordvd", D_00010294);
 
 INCLUDE_RODATA("nonmatchings/fordvd", D_000102C8);
 
+#if FW_VERSION == 152
+s32 func_0000C000(void) {
+    u32 bits;
+    u32 timeout;
+    s32 evf;
+    s32 ret;
+
+    evf = func_00001B54();
+    timeout = 0;
+    for (;;) {
+        ret = sceKernelWaitEventFlag(evf, 0x10, 0x21, &bits, &timeout);
+        if (ret < 0) {
+            if (ret != 0x800201A8) {
+                Kprintf("%sERROR: %s: Fatal: failed to wait DVD event: 0x%08x\n", &D_00010288, "DVDThread", ret);
+                continue;
+            }
+        }
+        if (!(sceUmdManGetIntrStateFlag() & 4) && sceUmdManWaitSema() >= 0) {
+            if (D_00019B44 == 0) {
+                sceUmdManSignalSema();
+                timeout = 1000000;
+            } else {
+                func_0000BE7C(0, 1);
+                sceUmdManSignalSema();
+                timeout = 3300000;
+            }
+        } else {
+            timeout = 3300000;
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+s32 func_0000C000(void) {
+    u32 bits;
+    u32 timeout;
+    s32 evf;
+    s32 ret;
+
+    evf = func_00001B54();
+    timeout = 0;
+    for (;;) {
+        ret = sceKernelWaitEventFlag(evf, 0x10, 0x21, &bits, &timeout);
+        if (ret < 0) {
+            if (ret != 0x800201A8) {
+                Kprintf("%sERROR: %s: Fatal: failed to wait DVD event: 0x%08x\n", &D_00010288, "DVDThread", ret);
+                continue;
+            }
+        }
+        if (!(sceUmdManGetIntrStateFlag() & 4) && sceUmdManWaitSema() >= 0) {
+            if (D_00019B44 == 0) {
+                sceUmdManSignalSema();
+                timeout = 1000000;
+            } else {
+                func_0000BE7C(0);
+                sceUmdManSignalSema();
+                timeout = 3300000;
+            }
+        } else {
+            timeout = 3300000;
+        }
+    }
+}
+#endif
+
+#if FW_VERSION < 150 || FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/fordvd", func_0000C000);
+#endif
 
 #if FW_VERSION == 152
 s32 func_0000C66C(s32 arg);
@@ -177,7 +244,33 @@ s32 func_0000C0F8(s32 arg) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/fordvd", func_0000C66C);
+s32 func_0000C66C(s32 driveNo) {
+    SceUmdCdSpeedParam param;
+    SceUmdDrive *drive;
+    s32 alarm;
+    s32 ret;
+
+    drive = sceUmdManGetUmdDrive(driveNo);
+    if (drive == NULL)
+        return 0x80010016;
+    param.unk0 = 0;
+    param.unk1 = 1;
+    param.readSpeed = 1000;
+    param.writeSpeed = 1000;
+    alarm = sceUmdManSetAlarm(60000000);
+    for (;;) {
+        ret = sceUmdExecSetCDSpeedCmd(drive, &param);
+        if (ret == 0)
+            break;
+        sceUmdExecReqSenseCmd(drive, drive->sense, 0x12);
+        if (sceUmdManGetCommandTimerFlag() == 1) {
+            ret = 0x8001006E;
+            break;
+        }
+    }
+    sceUmdManCancelAlarm(alarm);
+    return ret;
+}
 #endif
 
 INCLUDE_ASM("nonmatchings/fordvd", func_0000C184);
