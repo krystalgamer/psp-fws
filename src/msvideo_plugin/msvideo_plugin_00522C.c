@@ -486,7 +486,7 @@ s32 func_00005730(s32 arg0, s32 arg1) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00005730(s32 arg0, s32 arg1) {
-    return sce_paf_private_strcmp(arg1, (s32) &D_0004CE9C) == 0;
+    return sce_paf_private_strcmp(arg1, (s32) D_0004CE9C.path) == 0;
 }
 #endif
 
@@ -580,9 +580,9 @@ void func_000048DC(s32 a) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00005320(s32 arg0, s32 arg1) {
     if ((arg1 == 0xFFFF) & (arg0 == 1)) {
-        M2C_VFIELD(&D_0004CE9C, s32, 0x80) = -1;
-        M2C_VFIELD(&D_0004CE9C, s32, 0x84) = 0;
-        M2C_VFIELD(&D_0004CE9C, s8, 0) = 0;
+        D_0004CE9C.pos = -1;
+        D_0004CE9C.unk84 = 0;
+        D_0004CE9C.path[0] = 0;
     }
 }
 
@@ -1085,18 +1085,6 @@ extern "C" void func_00006080(MsvPageCtl *obj) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00006080);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005AC0);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00005C28(void) {
-    Job_Start(0, &func_00005C64, &D_0004CF24, -1, -1, (M2C_UNK *)&func_000064B0);
-}
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00522C", func_00005C64);
-#endif
-
 #if FW_VERSION < 201
 struct Alloc51E0 { ~Alloc51E0() {} };
 extern const char D_00061A24[];
@@ -1129,6 +1117,80 @@ struct Str51E0 {
         return Str51E0(*this).append(b);
     }
 };
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+struct FileStat51E0 {
+    s32 mode;
+    u8 pad04[0x54];
+};
+extern "C" s32 sceIoChstat(const char *, FileStat51E0 *, s32);
+#endif
+
+#if FW_VERSION == 103
+extern "C" s32 func_000051E0(const char *path) {
+    if (path == NULL || path[0] == '\0') {
+        return 0;
+    }
+    Str51E0 s;
+    vsh::PowerLock lock(0);
+    s = Str51E0(path) + D_00061A1C;
+    FileStat51E0 st;
+    sce_paf_private_memset(&st, 0, sizeof(st));
+    st.mode = 0777;             /* make it deletable */
+    sceIoChstat(s.s.buf, &st, 1);
+    if (sceIoRemove(s.s.buf) != 0) {
+        return -1;
+    }
+    s = Str51E0(path) + D_00061A24;
+    s32 fd = sceIoOpen(s.s.buf, 1, 0);
+    if (fd >= 0) {
+        sceIoClose(fd);
+        FileStat51E0 st2;
+        sce_paf_private_memset(&st2, 0, sizeof(st2));
+        st2.mode = 0777;             /* make it deletable */
+        sceIoChstat(s.s.buf, &st2, 1);
+        if (sceIoRemove(s.s.buf) != 0) {
+            return -1;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+void func_00005C28(void) {
+    Job_Start(0, (M2C_UNK *)func_00005C64, (M2C_UNK *)D_0004CF24, -1, -1, (M2C_UNK *)&func_000064B0);
+}
+
+extern "C" s32 func_00005C64(const char *path) {
+    if (path == NULL || path[0] == '\0') {
+        return 0;
+    }
+    Str51E0 s;
+    vsh::PowerLock lock(0);
+    s = Str51E0(path) + D_00061A1C;
+    FileStat51E0 st;
+    sce_paf_private_memset(&st, 0, sizeof(st));
+    st.mode = 0777;             /* make it deletable */
+    sceIoChstat(s.s.buf, &st, 1);
+    if (sceIoRemove(s.s.buf) != 0) {
+        return -1;
+    }
+    s = Str51E0(path) + D_00061A24;
+    s32 fd = sceIoOpen(s.s.buf, 1, 0);
+    if (fd >= 0) {
+        sceIoClose(fd);
+        FileStat51E0 st2;
+        sce_paf_private_memset(&st2, 0, sizeof(st2));
+        st2.mode = 0777;             /* make it deletable */
+        sceIoChstat(s.s.buf, &st2, 1);
+        if (sceIoRemove(s.s.buf) != 0) {
+            return -1;
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100

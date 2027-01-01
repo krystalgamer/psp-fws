@@ -1493,6 +1493,7 @@ extern "C" s32 D_0004C544;
 extern "C" char D_0004A474[];
 extern "C" s32 func_00009004(void);
 extern "C" bool func_00018EF0(void *, s32, void *);
+
 extern "C" M2C_UNK func_0000A2E4(MsvPageCtl *obj, s32 a1, struct EvA2E4 *ev, s32 a3) {
     s32 idx = ev->idx;
     if (!obj->b5C) {
@@ -2645,6 +2646,9 @@ struct ArgB7C4 {
     s32 idx;
     u8 pad4[0x14];
     paf::Image *img18;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    s32 job;                /* 0x1C */
+#endif
 };
 struct WidgetB7C4 : public paf::PhWidget {
     void SetStyleInt(s32 a, s32 b, s32 c) {
@@ -2689,8 +2693,99 @@ extern "C" void func_0000B7C4(void *a0, ArgB7C4 *arg1, s32 a2, s32 a3) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000B7C4);
+#if FW_VERSION == 150
+extern "C" s32 D_0004D454;
+
+extern "C" void func_0000B7C4(void *a0, ArgB7C4 *arg1, s32 a2, s32 a3) {
+    D_0004D454--;
+    if (a0 == 0 && arg1 != 0) {
+        Unk_D_000663E8 *g = D_000663E8;
+        if (g != 0 && arg1->job != 0) {
+            paf::PhWidget *w = (paf::PhWidget *) g->list28;
+            if (w != 0) {
+                s32 idx = arg1->idx;
+                if (a3 == 0 && arg1->img18 != 0) {
+                    paf::SurfaceRCPtr<paf::Surface> tex = func_0001A384(g->unk4, arg1->img18);
+                    w->SetTexture(tex, idx << 16);
+                } else {
+                    w->SetTexture(D_000663E8->tex194, idx << 16);
+                }
+                w->SetStyle((idx << 16) | 7, 0x19, 3);
+                w->SetTexture(D_000663E8->tex17C, (idx << 16) | 7);
+                w->SetStyle((idx << 16) | 0xE, 0x19, 3);
+                w->SetTexture(D_000663E8->tex180, (idx << 16) | 0xE);
+            }
+            arg1->job = 0;
+        }
+    }
+    if (arg1 != 0 && arg1->img18 != 0) {
+        delete arg1->img18;
+        arg1->img18 = 0;
+    }
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" s32 D_0004D454;
+
+extern "C" void func_0000B7C4(void *a0, ArgB7C4 *arg1, s32 a2, s32 a3) {
+    D_0004D454--;
+    if (a0 == 0 && arg1 != 0) {
+        Unk_D_000663E8 *g = D_000663E8;
+        if (g != 0 && arg1->job != 0) {
+            paf::PhWidget *w = (paf::PhWidget *) g->list28;
+            if (w != 0) {
+                s32 idx = arg1->idx;
+                if (a3 == 0 && arg1->img18 != 0) {
+                    paf::SurfaceRCPtr<paf::Surface> tex = func_0001A384(g->unk4, arg1->img18);
+                    w->SetTexture(tex, idx << 16);
+                } else {
+                    w->SetTexture(D_000663E8->tex194, idx << 16);
+                }
+                w->SetStyle((idx << 16) | 7, 0x19, 3);
+                w->SetTexture(D_000663E8->tex17C, (idx << 16) | 7);
+                w->SetStyle((idx << 16) | 0xE, 0x19, 3);
+                w->SetTexture(D_000663E8->tex180, (idx << 16) | 0xE);
+            }
+            arg1->job = 0;
+        }
+    }
+    if (arg1 != 0 && arg1->img18 != 0) {
+        delete arg1->img18;
+        arg1->img18 = 0;
+    }
+}
+#endif
+
+#if FW_VERSION == 103
+extern "C" s32 D_0004C544;
+extern "C" void func_0000B7C4(void *a0, ArgB7C4 *arg1, s32 a2, s32 a3) {
+    D_0004C544--;
+    if (a0 == 0 && arg1 != 0) {
+        Unk_D_000663E8 *g = D_000663E8;
+        if (g != 0 && arg1->job != 0) {
+            paf::PhWidget *w = (paf::PhWidget *) g->list28;
+            if (w != 0) {
+                s32 idx = arg1->idx;
+                if (a3 == 0 && arg1->img18 != 0) {
+                    paf::SurfaceRCPtr<paf::Surface> tex = func_0001A384(g->unk4, arg1->img18);
+                    w->SetTexture(tex, idx << 16);
+                } else {
+                    w->SetTexture(D_000663E8->tex194, idx << 16);
+                }
+                w->SetStyle((idx << 16) | 7, 0x19, 3);
+                w->SetTexture(D_000663E8->tex17C, (idx << 16) | 7);
+                w->SetStyle((idx << 16) | 0xE, 0x19, 3);
+                w->SetTexture(D_000663E8->tex180, (idx << 16) | 0xE);
+            }
+            arg1->job = 0;
+        }
+    }
+    if (arg1 != 0 && arg1->img18 != 0) {
+        delete arg1->img18;
+        arg1->img18 = 0;
+    }
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

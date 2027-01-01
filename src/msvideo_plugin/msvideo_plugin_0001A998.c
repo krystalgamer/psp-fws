@@ -143,7 +143,27 @@ extern "C" W_1AC04 *func_0000EFE4(W_1AC04 *);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001AB14);
+void func_0001AB14(struct S_1AB14 *obj, s32 a1, void *a2, M2C_UNK a3) {
+    if (obj->w20 == 0) {
+        return;
+    }
+    if (obj->w34 != 0 && obj->w38 != 0 && obj->w3C != 0) {
+        u32 t = obj->w3C->w344 + (obj->w38->w344 + obj->w34->w344 * 60) * 60;
+        if (t > 0xBA69) {
+            t = 0xBA69;
+        }
+        t *= 90000;
+        if (((s32 (*)(void *, u32, s32)) func_000055AC)(obj->w20, t, (s32) func_0001B278) == 0) {
+            return;
+        }
+        obj->w74 = -1;
+    }
+    func_00019FCC(obj);
+    func_0001A078(obj);
+    if (obj->w14 != 0) {
+        obj->w14->vBC(1);
+    }
+}
 #endif
 
 #if FW_VERSION < 201

@@ -506,6 +506,7 @@ extern "C" {
 extern MsvPageCtl *D_0004BFE8;
 extern s32 D_0004C010;
 }
+
 extern "C" void func_000024A8(void) {
     func_000021FC();
     DeletePage_24A8(D_000496A4);
@@ -706,7 +707,14 @@ struct W8_2CB0 {
     virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9C();
     virtual void vA0(); virtual void vA4(); virtual void vA8(); virtual void vAC();
     virtual void vB0(); virtual void vB4();
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    virtual void vB8_103();
+#endif
     virtual s32 vB8(s32);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    virtual void vC0(); virtual void vC4(); virtual void vC8(); virtual void vCC(); virtual void vD0(); virtual void vD4(); virtual void vD8(); virtual void vDC(); virtual void vE0(); virtual void vE4(); virtual void vE8(); virtual void vEC();
+    virtual s32 vF0();      /* the decoder is not ready yet */
+#endif
 };
 struct S_2CB0 {
     u8 pad0[8];
@@ -717,9 +725,17 @@ struct S_2CB0 {
     u8 b4C;
     u8 b4D;
     u8 b4E;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    u8 b4F;
+    s32 w50;
+    s32 w54;
+    char buf58[0x400];
+    s32 w458;
+#else
     char buf4F[0x400];
     u8 pad44F;
     s32 w450;
+#endif
     s32 Method_2CB0(const char *path, s32 a2);
 };
 extern "C" char *sce_paf_private_strncpy(char *, const char *, s32);
@@ -1101,7 +1117,27 @@ Class_00061910_2::~Class_00061910_2() {
     D_0004C018 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002B08);
+extern "C" void func_0000519C(s32);
+s32 S_2CB0::Method_2CB0(const char *path, s32 a2) {
+    func_00002DE0((C2D *)this, 0);
+    this->w8 = (W8_2CB0 *) func_00012674((s32) path);
+    if (sce_paf_private_strcmp((s32) path, (s32) this->buf58) != 0) {
+        this->w458 = -1;
+    }
+    sce_paf_private_strncpy(this->buf58, path, sizeof(this->buf58));
+    this->buf58[0x3FF] = 0;
+    this->w48 = a2;
+    if (this->w8 != 0) {
+        this->w8->vB8(this->wC);
+    }
+    ((void (*)(void *, s32)) func_00004C04)(this, 0);
+    this->b4C = 0;
+    this->b4D = 0;
+    this->b4E = 0;
+    this->w50 = 0;
+    func_0000519C((s32)this);
+    return this->w8 != 0 && this->w8->vF0() == 0;
+}
 
 extern "C" void func_000151CC(void);
 
@@ -1322,7 +1358,31 @@ Class_00061910_3::~Class_00061910_3() {
     D_0004CE98 = 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00002CB0);
+s32 S_2CB0::Method_2CB0(const char *path, s32 a2) {
+    if (this->w8 != 0) {
+        this->w8->v4();
+        this->w8 = 0;
+        func_00015A80();
+    }
+    this->w8 = (W8_2CB0 *) func_00012674((s32) path);
+    if (sce_paf_private_strcmp((s32) path, (s32) D_0004CE9C.path) != 0) {
+        D_0004CE9C.pos = -1;
+    }
+    sce_paf_private_strncpy(D_0004CE9C.path, path, sizeof(D_0004CE9C.path));
+    D_0004CE9C.path[0x7F] = 0;
+    this->w48 = a2;
+    if (this->w8 != 0) {
+        this->w8->vB8(this->wC);
+    }
+    ((void (*)(void *, s32)) func_00004C04)(this, 0);
+    this->b4C = 0;
+    this->b4D = 0;
+    this->b4E = 0;
+    this->b4F = 0;
+    this->w50 = 0;
+    ((void (*)(void *)) func_000052C8)(this);
+    return this->w8 != 0 && this->w8->vF0() == 0;
+}
 
 extern "C" s32 func_00015A80(void);
 
@@ -1487,8 +1547,8 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_001F84", func_00003948);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00003868(void) {
-    ((MsvGlobalCE9C *)&D_0004CE9C)->unk00 = 0;
-    ((MsvGlobalCE9C *)&D_0004CE9C)->unk80 = -1;
+    D_0004CE9C.path[0] = 0;
+    D_0004CE9C.pos = -1;
 }
 #endif
 

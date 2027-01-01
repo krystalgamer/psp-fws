@@ -3557,16 +3557,19 @@ struct Unk_D_000663E8 {
     u8 pad5A;
     bool m5B;
     u8 unk5C;
-    u8 pad5D[0x11F + LAYOUT_103_M4 + LAYOUT_150_P4];
+    u8 pad5D[0x11F + LAYOUT_103_P4];
     paf::SurfaceRCPtr<paf::Surface> tex17C;
     paf::SurfaceRCPtr<paf::Surface> tex180;
-    u8 pad184[0x10];
+    u8 pad184[0x10 + LAYOUT_150_P4];
     paf::SurfaceRCPtr<paf::Surface> tex194;
+#if FW_VERSION < 103
     u8 pad198[4];
+    s32 unk19C;
+#endif
 #else
     u8 pad44[0x158];
-#endif
     s32 unk19C;
+#endif
     u8 pad1A0[4];
     s32 unk1A4;
     s32 unk1A8;
@@ -6779,8 +6782,14 @@ extern s32 D_0004CBC0;
 #if FW_VERSION >= 103 && FW_VERSION < 201
 extern MsvPageCtl *D_0004CE68;
 #endif
-extern M2C_UNK D_0004CE9C;
-extern s32 D_0004CF24;
+/* the title played last and where it was left */
+typedef struct LastTitle {
+    char path[0x80];
+    s32 pos;
+    s32 unk84;
+} LastTitle;
+extern LastTitle D_0004CE9C;
+extern char D_0004CF24[];
 extern s32 D_0004E4D8;
 #ifdef __cplusplus
 extern MsvObj19E38 *D_0004E4DC;
@@ -6996,7 +7005,7 @@ extern s32 D_000CD738;
 extern s32 D_000CD750;
 extern s32 D_000CD754;
 extern char PRX_ZERO; /* absolute 0: an undefined weak symbol's address (empty-buffer sentinel) */
-extern s32 func_00005C64;
+s32 func_00005C64(const char *path);
 extern M2C_UNK func_00006258;
 #if FW_VERSION < 201
 void func_000064B0(s32 a0, s32 a1, s32 a2, s32 a3);
