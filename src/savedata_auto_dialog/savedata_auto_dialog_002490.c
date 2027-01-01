@@ -71,8 +71,6 @@ extern "C" const char D_0001F708[20] = "common_dialog_param";
 extern char D_000208C4[];
 extern char D_000208B4[];
 
-
-
 /* module start: hook the system plugin, read the dialog parameters and create the dialog */
 
 extern "C" void func_00002540(paf::View *view) {
