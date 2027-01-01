@@ -552,7 +552,11 @@ s32 Class_00064B30::Method_21F70(AvOutBlock *block) {
         s32 sent = 0;
         if (block->unk00 && !block->unk01) {
             D_0004E514 = 2;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+        } else if (D_0004E514 == 1 || (D_0004E514 > 0 && block->unk01) || (block->unk00 && block->unk01)) {
+#else
         } else if (D_0004E514 == 1 || block->unk01) {
+#endif
             AvOutBlock *head = m80;
             AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, false };
             m88.Method_247F4((s32)&event);
@@ -1027,9 +1031,153 @@ s32 MsvQueOwner_18700::Post_00021F38() {
     que.Push(&msg);
     return 0;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021F70);
+#if FW_VERSION == 103
+s32 Class_00064B30::Method_21F70(AvOutBlock *block) {
+    m44.Lock();
+    if (m6C > 0) {
+        m6C = m6C - 1;
+        m40->Post_000234EC((s32)block);
+    } else {
+        if (m6C == 0) {
+            m6C = -1;
+            block->unk00 = true;
+        }
+        *m84 = block;
+        m84 = &block->next;
+        block->next = NULL;
+        s32 sent = 0;
+        if (block->unk00 && !block->unk01) {
+            D_0007BB04 = 2;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+        } else if (D_0007BB04 == 1 || (D_0007BB04 > 0 && block->unk01) || (block->unk00 && block->unk01)) {
+#else
+        } else if (D_0007BB04 == 1 || block->unk01) {
+#endif
+            AvOutBlock *head = m80;
+            AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, false };
+            m88.Method_247F4((s32)&event);
+            D_0007BB04 = -1;
+            sent = 1;
+        } else if (D_0007BB04 >= 2) {
+            D_0007BB04--;
+        } else if (m64 == 3 && !m80->unk00) {
+            CMsg msg;
+            m64 = 0;
+            msg.type = 9;
+            msg.arg0 = 0;
+            msg.arg1 = 0;
+            msg.arg2 = 0;
+            que.Push(&msg);
+        }
+        if (!sent && block == m80 && m64 == 1) {
+            AvOutEvent event = { block->unk04, block->unk0C, block->unk20, block->unk08, true, false };
+            m88.Method_247F4((s32)&event);
+        }
+    }
+    m44.Unlock();
+    return 0;
+}
+#endif
 
+#if FW_VERSION == 150
+s32 Class_00064B30::Method_21F70(AvOutBlock *block) {
+    m44.Lock();
+    if (m6C > 0) {
+        m6C = m6C - 1;
+        m40->Post_000234EC((s32)block);
+    } else {
+        if (m6C == 0) {
+            m6C = -1;
+            block->unk00 = true;
+        }
+        *m84 = block;
+        m84 = &block->next;
+        block->next = NULL;
+        s32 sent = 0;
+        if (block->unk00 && !block->unk01) {
+            D_0007CA04 = 2;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+        } else if (D_0007CA04 == 1 || (D_0007CA04 > 0 && block->unk01) || (block->unk00 && block->unk01)) {
+#else
+        } else if (D_0007CA04 == 1 || block->unk01) {
+#endif
+            AvOutBlock *head = m80;
+            AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, false };
+            m88.Method_247F4((s32)&event);
+            D_0007CA04 = -1;
+            sent = 1;
+        } else if (D_0007CA04 >= 2) {
+            D_0007CA04--;
+        } else if (m64 == 3 && !m80->unk00) {
+            CMsg msg;
+            m64 = 0;
+            msg.type = 9;
+            msg.arg0 = 0;
+            msg.arg1 = 0;
+            msg.arg2 = 0;
+            que.Push(&msg);
+        }
+        if (!sent && block == m80 && m64 == 1) {
+            AvOutEvent event = { block->unk04, block->unk0C, block->unk20, block->unk08, true, false };
+            m88.Method_247F4((s32)&event);
+        }
+    }
+    m44.Unlock();
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+s32 Class_00064B30::Method_21F70(AvOutBlock *block) {
+    m44.Lock();
+    if (m6C > 0) {
+        m6C = m6C - 1;
+        m40->Post_000234EC((s32)block);
+    } else {
+        if (m6C == 0) {
+            m6C = -1;
+            block->unk00 = true;
+        }
+        *m84 = block;
+        m84 = &block->next;
+        block->next = NULL;
+        s32 sent = 0;
+        if (block->unk00 && !block->unk01) {
+            D_0004E514 = 2;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+        } else if (D_0004E514 == 1 || (D_0004E514 > 0 && block->unk01) || (block->unk00 && block->unk01)) {
+#else
+        } else if (D_0004E514 == 1 || block->unk01) {
+#endif
+            AvOutBlock *head = m80;
+            AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, false };
+            m88.Method_247F4((s32)&event);
+            D_0004E514 = -1;
+            sent = 1;
+        } else if (D_0004E514 >= 2) {
+            D_0004E514--;
+        } else if (m64 == 3 && !m80->unk00) {
+            CMsg msg;
+            m64 = 0;
+            msg.type = 9;
+            msg.arg0 = 0;
+            msg.arg1 = 0;
+            msg.arg2 = 0;
+            que.Push(&msg);
+        }
+        if (!sent && block == m80 && m64 == 1) {
+            AvOutEvent event = { block->unk04, block->unk0C, block->unk20, block->unk08, true, false };
+            m88.Method_247F4((s32)&event);
+        }
+    }
+    m44.Unlock();
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0002214C(s32 arg0, s32 arg1) {
     s32 a = arg0 + 0x3C;
     *(s32 *)(arg0 + 0x44) = arg1;

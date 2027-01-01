@@ -2011,13 +2011,25 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035FAC);
 
 #if FW_VERSION < 201
 struct Blk18_35FC0 { u32 w[6]; };
-struct Blk48_35FC0 { u32 w[18]; };
-struct Blk30_35FC0 { u32 w[12]; };
+/* the video and the audio track block; 1.03 added fields to both */
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+struct Blk48_35FC0 { u32 track; u32 w04[2]; u32 pos; u32 w10[5]; u32 start; u32 next; u32 left; u32 w30; u32 frac; u32 w38[8]; };
+struct Blk30_35FC0 { u32 track; u32 w04[2]; u32 pos; u32 w10[3]; u32 start; u32 next; u32 left; u32 frac; u32 w2C[2]; };
+#endif
+
+#if FW_VERSION == 100
+struct Blk48_35FC0 { u32 w00; u32 track; u32 pos; u32 w0C[4]; u32 start; u32 next; u32 left; u32 w28; u32 frac; u32 w30[6]; };
+struct Blk30_35FC0 { u32 w00; u32 track; u32 pos; u32 w0C[3]; u32 start; u32 next; u32 left; u32 frac; u32 w28[2]; };
+#endif
+
+#if FW_VERSION < 201
 struct Obj35FC0 {
     Blk18_35FC0 b18;
     Blk48_35FC0 b48;
     Blk30_35FC0 b30;
-    u8 pad90[0x104];
+    u8 pad90[0x104];            /* to 0x194 / 0x1A8 */
     s32 fd;
     s32 Method_35FC0();
 };
@@ -2036,20 +2048,20 @@ s32 Obj35FC0::Method_35FC0() {
     sce_paf_private_memcpy(&s18, &this->b18, sizeof(s18));
     sce_paf_private_memcpy(&s48, &this->b48, sizeof(s48));
     sce_paf_private_memcpy(&s30, &this->b30, sizeof(s30));
-    s48.w[8] = s48.w[2];
-    s48.w[7] = s48.w[2];
-    s30.w[7] = s30.w[2];
-    s30.w[6] = s30.w[2];
-    s48.w[11] = 0;
-    s30.w[9] = 0;
-    if (((s32 (*)(u32, u32 *))func_0002C64C)(s48.w[1], &spD0) != 0) return 1;
-    if (func_00036EF0(s48.w[1], s48.w[2], 0, (s32)tmp0) != 0) return 1;
-    s48.w[9] = spD0 - tmp0[2];
-    if (((s32 (*)(u32, u32 *))func_0002C64C)(s30.w[1], &spD0) != 0) return 1;
-    if (func_00036EF0(s30.w[1], s30.w[2], 0, (s32)tmp0) != 0) return 1;
+    s48.next = s48.pos;
+    s48.start = s48.pos;
+    s30.next = s30.pos;
+    s30.start = s30.pos;
+    s48.frac = 0;
+    s30.frac = 0;
+    if (((s32 (*)(u32, u32 *))func_0002C64C)(s48.track, &spD0) != 0) return 1;
+    if (func_00036EF0(s48.track, s48.pos, 0, (s32)tmp0) != 0) return 1;
+    s48.left = spD0 - tmp0[2];
+    if (((s32 (*)(u32, u32 *))func_0002C64C)(s30.track, &spD0) != 0) return 1;
+    if (func_00036EF0(s30.track, s30.pos, 0, (s32)tmp0) != 0) return 1;
     s18.w[4] = 1;
     s18.w[3] = 0;
-    s30.w[8] = spD0 - tmp0[2];
+    s30.left = spD0 - tmp0[2];
     sce_paf_private_memcpy(&this->b18, &s18, sizeof(s18));
     sce_paf_private_memcpy(&this->b48, &s48, sizeof(s48));
     sce_paf_private_memcpy(&this->b30, &s30, sizeof(s30));
@@ -2098,7 +2110,37 @@ extern "C" s32 func_0002DA90(Track2DA34 *o) {
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00035FC0);
+s32 Obj35FC0::Method_35FC0() {
+    if (this == NULL || this->fd < 0) {
+        return 1;
+    }
+    u32 tmp0[12];
+    Blk18_35FC0 s18;
+    Blk48_35FC0 s48;
+    Blk30_35FC0 s30;
+    u32 spD0;
+    sce_paf_private_memcpy(&s18, &this->b18, sizeof(s18));
+    sce_paf_private_memcpy(&s48, &this->b48, sizeof(s48));
+    sce_paf_private_memcpy(&s30, &this->b30, sizeof(s30));
+    s48.next = s48.pos;
+    s48.start = s48.pos;
+    s30.next = s30.pos;
+    s30.start = s30.pos;
+    s48.frac = 0;
+    s30.frac = 0;
+    if (((s32 (*)(u32, u32 *))func_0002C64C)(s48.track, &spD0) != 0) return 1;
+    if (func_00036EF0(s48.track, s48.pos, 0, (s32)tmp0) != 0) return 1;
+    s48.left = spD0 - tmp0[2];
+    if (((s32 (*)(u32, u32 *))func_0002C64C)(s30.track, &spD0) != 0) return 1;
+    if (func_00036EF0(s30.track, s30.pos, 0, (s32)tmp0) != 0) return 1;
+    s18.w[4] = 1;
+    s18.w[3] = 0;
+    s30.left = spD0 - tmp0[2];
+    sce_paf_private_memcpy(&this->b18, &s18, sizeof(s18));
+    sce_paf_private_memcpy(&this->b48, &s48, sizeof(s48));
+    sce_paf_private_memcpy(&this->b30, &s30, sizeof(s30));
+    return 0;
+}
 
 extern "C" void func_0002A8E4(Obj2A8E4 *s) {
     sce_paf_private_memset(s, 0, sizeof(Obj2A8E4));

@@ -560,3 +560,5 @@ func_00026AB0 = _ZN9MsvPlayer10SubmitItemEP10VidPicture;
 func_00003798 = _ZN13MsvPlayerCtrl11Method_3798Ev;
 func_0000AC7C = _ZN7ObjAC7C12CloseDialogsEv;
 func_00034A3C = _ZN8Ctx34A3C12Method_34A3CEPKc;
+func_00021F70 = _ZN14Class_00064B3012Method_21F70EP10AvOutBlock;
+func_00035FC0 = _ZN8Obj35FC012Method_35FC0Ev;
