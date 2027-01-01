@@ -626,39 +626,15 @@ struct Image124CC : public paf::Image {
 };
 #endif
 
-#if FW_VERSION == 100
-extern "C" void func_000124CC(s32 status, struct Image124CC *img, paf::PhWidget *w) {
-    if (status != 0) {
-        return;
-    }
-    if (w != 0) {
-        paf::Image::ImageBuffer ibuf = img->ToBuffer(true);
-
-        const paf::ImageInfo *info = &img->info2C;
-        paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
-        void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
-        paf::ImageExtent ext = info->ext;
-        new (surf) paf::Surface(
-            (paf::SurfacePool *)pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
-
-        ImageOrder order = info->order;
-        s32 pitch = surf->PixelsToBytes(img->GetSize().w);
-        surf->Copy(0, ibuf.ptr, order, pitch);
-
-        w->SetTexture(paf::SurfaceRCPtr<paf::Surface>(surf), 0);
-        ((void (*)(paf::PhWidget *, const vec4 &)) (*(void ***) w)[0x50 / 4])(w, vec4(1.0f, 1.0f, 1.0f, 1.0f));
-        w->KillTimerCB(0x1000002);
-    }
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
+#if FW_VERSION >= 103
 #if FW_VERSION == 103
 #define PHOTO_POOL_124CC D_0002675C
 #else
 #define PHOTO_POOL_124CC D_0002556C
 #endif
 extern "C" paf::SurfacePool *PHOTO_POOL_124CC;
+#endif
 
 extern "C" void func_000124CC(s32 status, struct Image124CC *img, paf::PhWidget *w) {
     if (status != 0) {
@@ -669,10 +645,14 @@ extern "C" void func_000124CC(s32 status, struct Image124CC *img, paf::PhWidget 
 
         const paf::ImageInfo *info = &img->info2C;
         paf::Surface *surf = (paf::Surface *) ::operator new(0x78);
+#if FW_VERSION < 103
+        void *pool = *(void **) ((u8 *) D_00031B30 + 0x1B4);
+#else
         paf::SurfacePool *pool = PHOTO_POOL_124CC;
+#endif
         paf::ImageExtent ext = info->ext;
         new (surf) paf::Surface(
-            pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
+            (paf::SurfacePool *)pool, img->GetSize().w, ext.h, info->mode, (ImageOrder) 2, false, img->GetAttr().b);
 
         ImageOrder order = info->order;
         s32 pitch = surf->PixelsToBytes(img->GetSize().w);
