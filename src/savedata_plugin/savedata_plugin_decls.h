@@ -216,6 +216,7 @@ public:
     void InfoExit(float time, float delay);
     void IconMove(int item, const vec4 &pos, float time, float delay, bool flag);
     void Redraw(int);
+    void IconSize(int item, const vec4 &size, float time, float delay);
     void ItemScale(int item, const vec4 &scale, float time, float delay);
     /* the focused item, -1 when the list is empty */
     s32 GetFocus() const { return itemCount != 0 ? curIndex : -1; }
@@ -2454,7 +2455,11 @@ extern const char *const D_00021C54[];  /* file names */
 #if FW_VERSION < 201
 extern paf::View *D_00021C9C;
 #endif
+#if FW_VERSION == 103 /* here the store does not order the loads after it */
+extern bool D_00021CA4;
+#else
 extern s8 D_00021CA4;
+#endif
 extern s32 D_00021CA8;
 extern s32 D_00021CB0;
 extern s32 D_00021CB8;
@@ -2659,7 +2664,7 @@ s32 func_00001E10(s32);
 #endif
 void func_00001E88(void);
 void func_00001E90(s32 arg0, SuStateObj *arg1);
-void func_00001ED0(SuStateObj *arg0, s32 arg1);
+void func_00001ED0(struct SuPageCtx *ctx, s32 arg1);
 void func_00001F58(s32 arg0, SuEventArg *arg1);
 void func_0000206C(s32 arg0, struct Unk_func_0000206C_1 *arg1);
 s32 func_000020C4(s32);

@@ -945,7 +945,9 @@ extern "C" void func_00007798(s32, SuStateObj *);
 extern "C" void func_000080E0(SuPageCtx *, s32);
 extern "C" void func_000081E4(SuPageCtx *, s32);
 extern "C" void func_00008494(SuPageCtx *);
+#if FW_VERSION < 150
 extern "C" void func_00008AC8(s32, SuPageCtx *);
+#endif
 extern "C" void func_00008C2C(void *, void *);
 extern "C" s32 func_00008DC4(SuWidget *, SuPageCtx *);
 extern "C" void func_00009868(s32 arg0, VWStr *arg1, s32 arg2, s32 arg3);
@@ -991,6 +993,10 @@ struct Obj72F0 {
     u8 pad3C[0x15];
     u8 unk51;
 };
+#endif
+
+#if FW_VERSION == 103
+extern "C" s32 D_00023150;
 #endif
 
 #if FW_VERSION < 103
@@ -1075,7 +1081,7 @@ extern "C" void func_00006D58(s32 cancelled, Obj72F0 *self, s32 job, u32 err) {
 #if FW_VERSION >= 103 && FW_VERSION < 201
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0000C374(void *m, s32 result, s32 cb);
-extern "C" void func_00008AC8(s32 cancel, SuPageCtx *ctx);
+extern "C" s32 func_00008AC8(s32 cancel, SuPageCtx *ctx);
 extern "C" s32 func_0000A984(SuDialogFlag *o);
 /* the save job is done: say so, or ask or report what went wrong */
 extern "C" void func_00006D58(s32 cancelled, SuPageCtx *ctx, s32 job, u32 err) {
@@ -1148,14 +1154,79 @@ extern "C" void func_00006D58(s32 cancelled, SuPageCtx *ctx, s32 job, u32 err) {
     }
 }
 #else
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006D58);
+extern "C" void func_0000B22C(void *m, s32 result, s32 cb);
+extern "C" void func_00008AC8(s32 cancel, SuPageCtx *ctx);
+static inline void SetBusy(SuAskDialog *dlg, bool on) {
+    func_0000F778(dlg, on);
+}
+static inline void CloseDialog(SuAskDialog *dlg) { /* name inferred */
+    func_0000D850((s32) dlg);
+}
+/* the save job is done: say so, or ask or report what went wrong */
+extern "C" void func_00006D58(s32 cancelled, SuPageCtx *ctx, s32 job, u32 err) {
+    if (ctx == 0) {
+        return;
+    }
+    SetBusy(ctx->unk2C, false);
+    D_00021CB0 = 0;
+    CloseDialog(ctx->unk2C);
+    func_0000E554((struct SdMgrE554 *)ctx->jobMgr, (void *) job, 3);
+    if (ctx->unk51 != 0) {
+        return;
+    }
+    if (cancelled != 0) {
+        return;
+    }
+    paf::PhWidget *root = (paf::PhWidget *) ctx->host->GetView24()->PageRoot((const char *) &D_000221AC);
+    if (root == 0) {
+        return;
+    }
+    if (err == 0) {
+        Class_000227B8Ex *page = (Class_000227B8Ex *) ctx->pageMgr;
+        SuListItem *item = (SuListItem *) func_00012CB4(page, ListFocus(ctx->list));
+        void *data = item->entry;
+        if (func_0000CE9C((SdSaveParam *) data) != 0) {
+            func_00010104(2, 1);
+            func_000065FC(0x12);
+            func_0000CE64((SdSaveEntry *) data);
+            WStrPl msg((const u16 *) scePaf_BB3CBD19((s32) ctx->host->GetView24(), &D_00020DB4, -1));
+            OpenDialog(ctx->unk2C, root->unk1D0, msg, 2, (s32) func_00008C2C, 5, 0, ctx);
+        } else {
+            func_00008DC4((SuWidget *) root, ctx);
+        }
+        return;
+    }
+    switch (err) {
+    case 0x80102102: {
+        func_00010104(3, 1);
+        func_000065FC(6);
+        WStrPl msg((const u16 *) scePaf_BB3CBD19((s32) ctx->host->GetView24(), &D_0002221C, -1));
+        OpenDialog(ctx->unk2C, root->unk1D0, msg, 0, (s32) func_00008AC8, 5, 1, ctx);
+        break;
+    }
+    case 0x80101011:
+        func_00010104(1, 0);
+        func_000065FC(3);
+        func_0000B22C(ctx->unk14, 0x80101011, (s32) func_00009AB8);
+        break;
+    case 0x80105002:
+        func_00010104(1, 0);
+        func_000065FC(0x13);
+        func_0000B22C(ctx->unk14, 0x80105002, (s32) func_000086E8);
+        break;
+    case 0x80105005:
+        func_00010104(1, 0);
+        func_000065FC(0x13);
+        func_0000B22C(ctx->unk14, 0x80105005, (s32) func_00009B10);
+        break;
+    default:
+        func_00010104(1, 0);
+        func_000065FC(0x13);
+        func_0000B22C(ctx->unk14, 0x80101013, (s32) func_00008494);
+        break;
+    }
+}
 #endif
-#endif
-
-#if FW_VERSION == 103
-extern "C" s32 D_00023150;
-
-extern "C" void func_00006D58(s32 cancelled, Obj72F0 *o, s32 job, u32 err);
 #endif
 
 #if FW_VERSION < 150
@@ -1205,6 +1276,7 @@ extern "C" void func_00007050(s32 arg0, Obj72F0 *arg1) {
         func_0000E554((struct SdMgrE554 *)arg1->unk18, (void *) job, 2);
         ((Str_000020C4 *)&sp)->~Str_000020C4();
     } else if (sp24 == 1) {
+
 #if FW_VERSION >= 103
         if (arg1->unk24->unk4 == 0 || D_00023150 != 0) {
 #else
@@ -1404,7 +1476,32 @@ extern "C" void func_00008AC8(s32 cancel, SuPageCtx *ctx) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00008AC8);
+extern "C" s32 func_00007A48(SuPageCtx *ctx, s32 job);
+/* the copy question was answered. Declared with a result it never sets: the extra use of it at the end is needed for the match */
+extern "C" s32 func_00008AC8(s32 cancel, SuPageCtx *ctx) {
+    if (ctx != NULL) {
+        func_00010260(ctx->unk2C);
+        if (cancel == 0) {
+            func_00010104(3, 0);
+            paf::PhWidget *root = (paf::PhWidget *) ctx->host->GetView24()->PageRoot((const char *) &D_000221AC);
+            WStrPl msg;
+            Class_000227B8Ex *page = (Class_000227B8Ex *) ctx->pageMgr;
+            s32 a, b;
+            SuListItem *item = (SuListItem *) func_00012CB4(page, ListFocus(ctx->list));
+            func_0000978C(item->entry, &a, &b);
+            func_00009868(scePaf_BB3CBD19((s32) ctx->host->GetView24(), &D_0002223C, -1), &msg.s, b, a);
+            OpenDialog150(ctx->unk2C, root->unk1D0, msg, 3, 0, 2, 0, ctx);
+            func_0000F778(ctx->unk2C, 1);
+            void *jobMgr = ctx->jobMgr;
+            s32 job = Job_Start(0, (M2C_UNK *) func_00007A48, ctx, -1, -1, (M2C_UNK *) func_00006D58);
+            func_0000E500(jobMgr, job);
+            func_0000E554((struct SdMgrE554 *) ctx->jobMgr, (void *) job, 2);
+        } else {
+            func_000065FC(0);
+            func_000081E4(ctx, 0);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -2176,7 +2273,7 @@ void func_00008448(void *arg0) {
 void func_00008494(SuPageCtx *arg0) {
     if (arg0 != NULL) {
         func_00010260(arg0->unk2C);
-        func_00001ED0((SuStateObj *)(arg0), 0);
+        func_00001ED0(arg0, 0);
     }
 }
 #endif

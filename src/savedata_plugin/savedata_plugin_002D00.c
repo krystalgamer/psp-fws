@@ -857,7 +857,50 @@ extern "C" s32 func_00003A40(SdPreviewLoader *loader) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_002D00", func_00003A40);
+extern "C" void func_00004158(paf::PhWidget *w, SuPageCtx *ctx);
+extern "C" const char D_00021F54[]; /* "page_listdata" */
+/* the user's level is too low for the entry (names inferred); the hint is needed for the match */
+static inline s32 Refused(u8 level, SdSaveEntry *entry) {
+    if (level == 0) return 0;
+    if (unlikely(entry == 0)) return 0;
+    if (entry->unkA30 == 0) return 0;
+    return level < entry->unkA30;
+}
+/* start the loading job for the entry under the focus */
+extern "C" s32 func_00003A40(SdPreviewLoader *loader) {
+    s32 next = loader->nextIndex;
+    if (next == -1) {
+        if (loader->state != 1) return 0;
+    }
+    if (next != -1) {
+        loader->curIndex = next;
+        loader->nextIndex = -1;
+    }
+    Class_000227B8Ex *page = (Class_000227B8Ex *) loader->owner->pageMgr;
+    SuListItem *item = (SuListItem *) func_00012CB4(page, loader->owner->list->GetFocus());
+    if (item == 0) {
+        return 0;
+    }
+    if (func_0000CA3C((SuStateObj *) item) == 0) {
+        return 1;
+    }
+    SdSaveEntry *entry = item->entry;
+    if (Refused(loader->owner->unk50, entry) || entry->state == 2) {
+        func_0000C9A4((SuStateObj *) loader, 0x10);
+        paf::PhWidget *root = (paf::PhWidget *) loader->owner->host->GetView24()->PageRoot(D_00021F54);
+        if (root != 0) {
+            func_00004158(root, loader->owner);
+        }
+        return 0;
+    }
+    loader->unk18 = (s32) func_0000A958(loader->owner->table, loader->curIndex);
+    func_0000C9A4((SuStateObj *) loader, 2);
+    void *jobMgr = loader->owner->jobMgr;
+    loader->jobId = Job_Start(0, (M2C_UNK *) func_00004DE4, loader, -1, -1, (M2C_UNK *) func_000036F8);
+    func_0000E500(jobMgr, loader->jobId);
+    func_0000E554((struct SdMgrE554 *) loader->owner->jobMgr, (void *) loader->jobId, 2);
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 201

@@ -384,7 +384,20 @@ void func_000002A0(void) {
 #endif
 
 #if FW_VERSION == 103 || (FW_VERSION >= 201 && FW_VERSION < 282)
+#if FW_VERSION == 103
+extern "C" void func_00002354(void);
+void func_000002A0(void) {
+    if (D_00022EE0 == 0) {
+        return;
+    }
+    func_00002354();
+    SuPageCtx *g = D_00022EE0;
+    D_00021CA4 = false;
+    g->host->vslot54("page_listdata", 0);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000002A0);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -1064,7 +1077,9 @@ extern "C" s32 func_00000ED0(struct Obj0ED0 *a0, s32 a1);
 extern "C" s32 func_00000ED0(SuPageCtx *ctx, s32 job);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 102 || FW_VERSION == 103
+extern "C" s32 func_00000F54(s32 err, SuPageCtx *ctx, s32 job, s32 res);
+#elif FW_VERSION < 201
 extern "C" void func_00000F54(s32 err, SuPageCtx *ctx, s32 job, s32 res);
 #endif
 
@@ -1111,7 +1126,7 @@ extern "C" void func_00002354(void);
 #endif
 extern "C" void func_00001498(SuPageCtx *o);
 #if FW_VERSION < 150
-extern "C" void func_00001610(SuPageCtx *o, s32 err);
+extern "C" s32 func_00001610(SuPageCtx *o, s32 err);
 extern "C" void func_00004BD8(void *o);
 #else
 extern "C" void func_00001820(SuPageCtx *o, s32 err);
@@ -1181,7 +1196,7 @@ void func_00000B18(SuPageCtx *obj, s32 err) {
     }
 #if FW_VERSION >= 103
     case 0x8010100C:
-        func_00001ED0((SuStateObj *) obj, 0);
+        func_00001ED0(obj, 0);
         break;
 #endif
     }
@@ -1560,55 +1575,56 @@ extern "C" void func_00000F54(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
 }
 #endif
 
-#if FW_VERSION == 103
-extern "C" void func_00001610(SuPageCtx *ctx, s32 err);
+#if FW_VERSION == 102 || FW_VERSION == 103
+extern "C" s32 func_00001610(SuPageCtx *ctx, s32 err);
 extern "C" s32 func_00000DC0(paf::PhXmList *l, float t);
-/* the entry names are read: fill the list and go on with the rest, or report the error */
-
-extern "C" void func_00000F54(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
+/* the entry names are read: fill the list and go on with the rest, or report the error. Declared with a result that only
+   the error path passes on: the use of it at the end is needed for the match at 1.02 */
+extern "C" s32 func_00000F54(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
 #if FW_VERSION == 102
     vsh::BusyIcon_Dec();
 #else
     SetBusy(ctx->unk2C, false);
 #endif
     SetJobState(ctx->jobMgr, job, 3);
-    if (ctx->unk51 != 0) return;
-    if (err != 0) return;
-    if (res < 0) {
-        func_00001610(ctx, res);
-        return;
-    }
-    s32 n = func_00009FAC((SuStateObj *) D_00022EE0->table);
-    SuListPage *page = ctx->pageMgr;
-    n = __builtin_allegrex_min(n, ctx->list->unk334);
-    func_000103B8((SpJob3C_271 *) page, n);
-    ctx->list->SetItemType(7, 0xFFFF);
-    ctx->list->SetVisible(1, 0.0f);
-    paf::PhXmList *list = ctx->list;
-    list->SetItemNum(func_00009FAC((SuStateObj *) D_00022EE0->table));
-    FadeInList(ctx->list, 200.0f);
-    s32 row = ctx->pageMgr->unk04;
-    if (row != -1) {
-        if ((s32) ctx->unk54 == func_00000960(ctx)) {
-            ctx->list->Redraw(row);
+    if (ctx->unk51 == 0) {
+        if (err == 0) {
+            if (res < 0) {
+                return func_00001610(ctx, res);
+            }
+            s32 n = func_00009FAC((SuStateObj *) D_00022EE0->table);
+            SuListPage *page = ctx->pageMgr;
+            n = __builtin_allegrex_min(n, ctx->list->unk334);
+            func_000103B8((SpJob3C_271 *) page, n);
+            ctx->list->SetItemType(7, 0xFFFF);
+            ctx->list->SetVisible(1, 0.0f);
+            paf::PhXmList *list = ctx->list;
+            list->SetItemNum(func_00009FAC((SuStateObj *) D_00022EE0->table));
+            FadeInList(ctx->list, 200.0f);
+            s32 row = ctx->pageMgr->unk04;
+            if (row != -1) {
+                if ((s32) ctx->unk54 == func_00000960(ctx)) {
+                    ctx->list->Redraw(row);
+                }
+            }
+#if FW_VERSION == 102
+            vsh::BusyIcon_Inc();
+#else
+            SetBusy(ctx->unk2C, true);
+#endif
+            void *jobMgr = ctx->jobMgr;
+            s32 refreshJob = Job_Start(0, (M2C_UNK *) func_00001340, D_00022EE0, -1, -1, (M2C_UNK *) func_0000150C);
+            func_0000E500(jobMgr, refreshJob);
+            SetJobState(ctx->jobMgr, refreshJob, 2);
+            func_000022C8(3);
+            paf::PhXmList *shown = ctx->list;
+            func_00000DC0(shown, 200.0f);
         }
     }
-#if FW_VERSION == 102
-    vsh::BusyIcon_Inc();
-#else
-    SetBusy(ctx->unk2C, true);
-#endif
-    void *jobMgr = ctx->jobMgr;
-    s32 refreshJob = Job_Start(0, (M2C_UNK *) func_00001340, D_00022EE0, -1, -1, (M2C_UNK *) func_0000150C);
-    func_0000E500(jobMgr, refreshJob);
-    SetJobState(ctx->jobMgr, refreshJob, 2);
-    func_000022C8(3);
-    paf::PhXmList *shown = ctx->list;
-    func_00000DC0(shown, 200.0f);
 }
 #endif
 
-#if FW_VERSION == 102 || (FW_VERSION >= 201 && FW_VERSION < 282)
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000F54);
 #endif
 
@@ -1953,7 +1969,7 @@ extern "C" void func_00001498(SuPageCtx *ctx);
 extern "C" void func_00002338(void);
 /* show an error text in place of the list */
 
-extern "C" void func_00001610(SuPageCtx *ctx, s32 err) {
+extern "C" s32 func_00001610(SuPageCtx *ctx, s32 err) {
 #if FW_VERSION >= 103
     func_00002338();
 #endif

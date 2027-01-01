@@ -416,8 +416,6 @@ extern "C" void func_0000692C(SuListPage *page, paf::PhWidget *root) {
     root->SetTimeout(0x6E, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00006AD4, page);
 }
 
-extern "C" void func_00004670(void *pg, void *o, s32 z);
-extern "C" void func_00006AD4(paf::PhWidget *w, paf::PhTimer *t, int id, SuListPage *page);
 /* show the entry under the focus again */
 extern "C" void func_00006A08(SuListPage *page) {
     paf::PhWidget *root = page->ctx->host->GetView24()->PageRoot(D_00021F98);

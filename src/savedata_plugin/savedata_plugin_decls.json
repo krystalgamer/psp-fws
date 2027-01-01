@@ -1093,7 +1093,7 @@
     "D_00021C24": "extern const char *D_00021C24[];  /* SFO key names */",
     "D_00021C54": "extern const char *const D_00021C54[];  /* file names */",
     "D_00021C9C": "#if FW_VERSION < 201\nextern paf::View *D_00021C9C;\n#endif",
-    "D_00021CA4": "extern s8 D_00021CA4;",
+    "D_00021CA4": "#if FW_VERSION == 103 /* here the store does not order the loads after it */\nextern bool D_00021CA4;\n#else\nextern s8 D_00021CA4;\n#endif",
     "D_00021CA8": "extern s32 D_00021CA8;",
     "D_00021CB0": "extern s32 D_00021CB0;",
     "D_00021CB8": "extern s32 D_00021CB8;",

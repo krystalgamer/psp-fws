@@ -57,15 +57,23 @@ void func_000022C8(s32 arg0) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_001E10", func_00001ED0);
+/* leave the list: stop its page, drop the entry names and close the page */
+void func_00001ED0(SuPageCtx *ctx, s32 arg1) {
+    ctx->unk53 = true;
+    Class_00020CB8 *page = (Class_00020CB8 *) ctx->pageMgr;
+    func_00005EF8(page);
+    func_0000D214((SuEntryTable *) ctx->table);
+    ctx->host->vslot14(2);
+    func_000007B4(ctx);
+}
 #endif
 
 #if FW_VERSION == 100
-void func_00001ED0(SuStateObj *arg0, s32 arg1) {
-    func_00005EF8((Class_00020CB8 *)(arg0->unk20));
-    func_0000D214(arg0->unk28);
-    ((SuPageCtx *)arg0)->host->vslot14(2);
-    func_000007B4(arg0);
+void func_00001ED0(SuPageCtx *ctx, s32 arg1) {
+    func_00005EF8((Class_00020CB8 *) ctx->pageMgr);
+    func_0000D214((SuEntryTable *) ctx->table);
+    ctx->host->vslot14(2);
+    func_000007B4(ctx);
     ((paf::PhSRender *) (((s32) paf::PhAppear::ShadowRender())))->paf::PhSRender::SetStyle(6, 9);
 }
 #endif
@@ -75,12 +83,6 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_001E10", D_00021AE8);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-struct Sd1ED0 {
-    u8 pad00[0x1C];
-    SuHost *host;
-    u8 pad20[0x33];
-    bool flag53;
-};
 extern const char s_page_listdata[];
 extern const char s_page_context_menu[];
 extern const char s_page_operate[];
@@ -95,9 +97,9 @@ const char s_page_info[] = "page_info";
 extern "C" void func_000020FC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 extern "C" void func_000020C8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 
-extern "C" void func_00001ED0(SuStateObj *o, s32 unused) {
-    ((Sd1ED0 *) o)->flag53 = true;
-    paf::PhWidget *w = (paf::PhWidget *) ((Sd1ED0 *) o)->host->GetView24()->PageRoot(s_page_listdata);
+extern "C" void func_00001ED0(SuPageCtx *o, s32 unused) {
+    o->unk53 = true;
+    paf::PhWidget *w = (paf::PhWidget *) o->host->GetView24()->PageRoot(s_page_listdata);
     if (w != 0) {
         w->SetTimeout(0x1F5, 200.0f, func_000020C8, o);
     }
@@ -137,9 +139,9 @@ close:
 extern "C" void func_00002270(paf::PhWidget *w, paf::PhTimer *t, int id, SuPageCtx *ctx);
 extern "C" void func_0000223C(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg);
 
-extern "C" void func_00001ED0(SuStateObj *o, s32 unused) {
-    ((Sd1ED0 *) o)->flag53 = true;
-    paf::PhWidget *w = (paf::PhWidget *) ((Sd1ED0 *) o)->host->GetView24()->PageRoot(s_page_listdata);
+extern "C" void func_00001ED0(SuPageCtx *o, s32 unused) {
+    o->unk53 = true;
+    paf::PhWidget *w = (paf::PhWidget *) o->host->GetView24()->PageRoot(s_page_listdata);
     if (w != 0) {
         w->SetTimeout(0x1F5, 200.0f, func_0000223C, o);
     }

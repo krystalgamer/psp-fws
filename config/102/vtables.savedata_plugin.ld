@@ -161,7 +161,6 @@ func_0000692C = func_00005FCC;
 func_0000E924 = func_0000D7B0;
 func_00007900 = func_00008550;
 sceVshCommonGui_1BCCB74A = _ZN3vsh11ContentInfo4ShowEff;
-_ZN8SdXmList8IconSizeEiRK4vec4ff = _ZN3paf8PhXmList8IconSizeEiRK4vec4ff;
 sceVshCommonGui_4016357A = _ZN3vsh11ContentInfo4HideEff;
 sceVshCommonGui_9C50A821 = _ZN3vsh11ContentInfo6DeleteEff;
 _ZN3paf12SurfaceRCPtrINS_7SurfaceEEC1ERKS2_ = func_00005630;
