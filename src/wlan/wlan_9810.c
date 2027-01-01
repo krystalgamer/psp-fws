@@ -3524,55 +3524,7 @@ out:
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00010364(SceWlanMac *mac, s32 type, void *data) {
-    SceWlanMlmeSync *sync;
-    s32 flag = 0;
-    u32 timeout;
-    s32 ret;
-
-    sync = mac->sync;
-    if (type == (s32)0x80000002) {
-        sceKernelSignalSema(sync->buf->sema, 1);
-        ret = 0;
-        goto out;
-    }
-    if (sync->flags & 2)
-        func_00016F70(mac, type, &flag);
-    if (sync->flags & 4) {
-        timeout = 5000000;
-        sync->reqType = type;
-        sync->reqData = data;
-        sceKernelSetEventFlag(sync->evf34, 0x100);
-        ret = sceKernelWaitEventFlag(sync->evf34, 0x200, 1, NULL, &timeout);
-        sceKernelClearEventFlag(sync->evf34, ~0x300);
-        if (ret != 0) {
-            ret = -3;
-            goto out;
-        }
-        ret = sync->reqResult;
-    } else {
-        ret = func_0000FC6C(mac, type, data);
-    }
-    if (ret == 0)
-        ret = func_000122B8(mac, type, data);
-    if (ret != -2000 && flag != 0) {
-        u16 v[1];
-
-        v[0] = 1;
-        if (func_0000FC6C(mac, 0xC, v) == 0)
-            func_000122B8(mac, 0xC, v);
-    }
-    if (ret >= 0)
-        ret = 0;
-    else if (ret == -2)
-        ret = -3;
-    else if (ret == -2000)
-        ret = -5;
-    else
-        ret = -1;
-out:
-    return ret;
-}
+INCLUDE_ASM("nonmatchings/wlan_9810", func_00010364);
 #endif
 
 #if FW_VERSION == 152
