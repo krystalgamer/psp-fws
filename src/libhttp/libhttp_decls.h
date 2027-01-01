@@ -519,7 +519,13 @@ typedef struct SceHttpConn {
     char *hostname;         /* 0x30 (1.03: 0x2C) */
     s32 unk34;
     s32 resolved;           /* 0x38 (1.00; 1.50: 0x3C) cleared by sceHttpSetProxy */
-    u8 unk3C[(FW_VERSION == 103) ? 0xA4 - 0x38 : (FW_VERSION >= 150) ? 0xAC - 0x40 : 0xA4 - 0x3C];
+#if FW_VERSION == 103
+    u8 unk38[4];
+    s32 will_close;         /* 1.03: 0x3C no "Connection" header, or "close" */
+    u8 unk40[0xA4 - 0x40];
+#else
+    u8 unk3C[(FW_VERSION >= 150) ? 0xAC - 0x40 : 0xA4 - 0x3C];
+#endif
     SceHttpTmpl tmpl;       /* 0xA4 (1.50: 0xAC) */
     struct SceNetInetSockaddrIn sin; /* 0x128 */
     struct _SceHttpRecvBuf recv_buf; /* 0x138 (devkit layout) */
@@ -977,6 +983,13 @@ s32 func_00005D20(s32);
 u32 func_00005DE0(u32 size);
 s32 func_00005EF4(s32);
 int func_000060F8(SceHttpReq *req, void *buf, SceSize len, int flags);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+/* chunked transfer coding */
+int func_0000734C(SceHttpReq *req, s32 *size, int flags);           /* reads a chunk-size line */
+int func_00007520(SceHttpReq *req, int flags);                      /* reads up to the end of a line */
+int func_000062E8(SceHttpReq *req, u8 *buf, SceSize len, int flags); /* 1.02: body data of a chunked response */
+int func_000063E0(SceHttpReq *req, u8 *buf, SceSize len, int flags); /* 1.03: the same */
+#endif
 void *func_00006320(SceSize size);
 void func_00006380(SceHttpConn *con);
 void func_00006388(void *ptr);
