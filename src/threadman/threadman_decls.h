@@ -241,7 +241,7 @@ typedef struct SceThreadCbObj {
     s32 unk20; /* 0x20 */
     void *callback; /* 0x24 (Callback) */
     void *common; /* 0x28 (Callback) */
-    void *gp; /* 0x2C (Callback) */
+    u32 gp; /* 0x2C (Callback) */
 } SceThreadCbObj;
 
 typedef struct {
