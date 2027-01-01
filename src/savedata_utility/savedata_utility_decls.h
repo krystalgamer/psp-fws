@@ -3874,16 +3874,6 @@ extern "C" s32 func_0000EDB8(SdPreviewLoader *o);
 
 extern "C" s32 func_00006E18(SdPreviewLoader *o);
 
-#if defined(__cplusplus) && FW_VERSION >= 102 && FW_VERSION < 201
-namespace vsh {
-class RebootLock {
-public:
-    RebootLock();
-    ~RebootLock();
-};
-}
-#endif
-
 #include "savedata_page.h"
 
 #endif

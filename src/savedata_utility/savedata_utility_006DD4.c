@@ -1036,7 +1036,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000608C);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_000071BC(const char *dirName, SdSaveParam *param, s32 *outNeeded);
 
-extern "C" s32 func_00006BC0(SuStateObj *arg0, SdSaveParam *param, s32 *outNeeded) {
+extern "C" s32 func_00006BC0(SuStateObj *arg0, SdSaveParam *param, s32 *outNeeded, s32, s32) {
     if (MsInserted() == 0) {
         return 0x80101001;
     }
