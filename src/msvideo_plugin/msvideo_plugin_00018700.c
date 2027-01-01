@@ -720,9 +720,11 @@ void sceVshCommonGui_D4353F96(void *, s32, s32);
 #if FW_VERSION == 100
 void Self19134::Method_19134() {
     func_000002A4();
+#if FW_VERSION == 100
     if (this->f20 != 0) {
         func_00003238(this->f20);
     }
+#endif
     func_00000AD0();
     Unk_D_000663F8 *g = D_000663F8;
     if (g != 0 && g->w24 != 0) {
@@ -750,10 +752,142 @@ after_7e598:
         ((Str_00006A14 *)&tmp)->~Str_00006A14();
     }
     vsh::ShowButtonNavigation_Back(true);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    paf::PhAppear::ShadowRender()->SetStyle(6, 9);
+#endif
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 250
+#if FW_VERSION == 103
+void Self19134::Method_19134() {
+    func_000002A4();
+#if FW_VERSION == 100
+    if (this->f20 != 0) {
+        func_000039B4(this->f20);
+    }
+#endif
+    func_00000AD0();
+    Unk_D_000663F8 *g = D_000663F8;
+    if (g != 0 && g->w24 != 0) {
+        g->w24->HideFade(0.0f, true, 0);
+    }
+    if (D_0007E598 == 0) {
+        goto after_7e598;
+    }
+    func_0001CE70((s32) D_0007E598);
+after_7e598:
+    paf::View *v = (paf::View *) paf::View::Find(D_00047B88);
+    if (v != 0) {
+        void **iface = (void **) v->GetInterface(1);
+        if (iface != 0) {
+            ((void (*)(s32, float)) iface[0x2C / 4])(1, 0.0f);
+        }
+    }
+    if (this->view != 0) {
+        paf::SurfaceRCPtr<paf::Surface> tex = this->view->GetTexture("tex_help_bar_icon");
+        s32 w = scePaf_BB3CBD19((s32) this->view, (s32) D_000637B8, -1);
+        sceVshCommonGui_D4353F96(&tex, w, 0);
+    }
+    {
+        RetByValue tmp = vsh::SetButtonNavigationString_Back((const wchar_t *) vsh::GetString_Back((Locale) -1));
+        ((Str_00006A14 *)&tmp)->~Str_00006A14();
+    }
+    vsh::ShowButtonNavigation_Back(true);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    paf::PhAppear::ShadowRender()->SetStyle(6, 9);
+#endif
+}
+
+extern "C" const u32 D_0004A4DC_pad[3] = { 0, 0, 0 };
+#endif
+
+#if FW_VERSION == 150
+void Self19134::Method_19134() {
+    func_000002A4();
+#if FW_VERSION == 100
+    if (this->f20 != 0) {
+        func_00003AA0(this->f20);
+    }
+#endif
+    func_00000AD0();
+    Unk_D_000663F8 *g = D_000663F8;
+    if (g != 0 && g->w24 != 0) {
+        g->w24->HideFade(0.0f, true, 0);
+    }
+    if (D_0007E598 == 0) {
+        goto after_7e598;
+    }
+    func_0001CE70((s32) D_0007E598);
+after_7e598:
+    paf::View *v = (paf::View *) paf::View::Find(D_00047B88);
+    if (v != 0) {
+        void **iface = (void **) v->GetInterface(1);
+        if (iface != 0) {
+            ((void (*)(s32, float)) iface[0x2C / 4])(1, 0.0f);
+        }
+    }
+    if (this->view != 0) {
+        paf::SurfaceRCPtr<paf::Surface> tex = this->view->GetTexture("tex_help_bar_icon");
+        s32 w = scePaf_BB3CBD19((s32) this->view, (s32) D_000637B8, -1);
+        sceVshCommonGui_D4353F96(&tex, w, 0);
+    }
+    {
+        RetByValue tmp = vsh::SetButtonNavigationString_Back((const wchar_t *) vsh::GetString_Back((Locale) -1));
+        ((Str_00006A14 *)&tmp)->~Str_00006A14();
+    }
+    vsh::ShowButtonNavigation_Back(true);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    paf::PhAppear::ShadowRender()->SetStyle(6, 9);
+#endif
+}
+
+extern "C" const u32 D_0004B344_pad[3] = { 0, 0, 0 };
+#endif
+
+#if FW_VERSION == 152
+void Self19134::Method_19134() {
+    func_000002A4();
+#if FW_VERSION == 100
+    if (this->f20 != 0) {
+        func_00003AA0(this->f20);
+    }
+#endif
+    func_00000AD0();
+    Unk_D_000663F8 *g = D_000663F8;
+    if (g != 0 && g->w24 != 0) {
+        g->w24->HideFade(0.0f, true, 0);
+    }
+    if (D_0007E598 == 0) {
+        goto after_7e598;
+    }
+    func_0001CE70((s32) D_0007E598);
+after_7e598:
+    paf::View *v = (paf::View *) paf::View::Find(D_00047B88);
+    if (v != 0) {
+        void **iface = (void **) v->GetInterface(1);
+        if (iface != 0) {
+            ((void (*)(s32, float)) iface[0x2C / 4])(1, 0.0f);
+        }
+    }
+    if (this->view != 0) {
+        paf::SurfaceRCPtr<paf::Surface> tex = this->view->GetTexture("tex_help_bar_icon");
+        s32 w = scePaf_BB3CBD19((s32) this->view, (s32) D_000637B8, -1);
+        sceVshCommonGui_D4353F96(&tex, w, 0);
+    }
+    {
+        RetByValue tmp = vsh::SetButtonNavigationString_Back((const wchar_t *) vsh::GetString_Back((Locale) -1));
+        ((Str_00006A14 *)&tmp)->~Str_00006A14();
+    }
+    vsh::ShowButtonNavigation_Back(true);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    paf::PhAppear::ShadowRender()->SetStyle(6, 9);
+#endif
+}
+
+extern "C" const u32 D_0004B114_pad[3] = { 0, 0, 0 };
+#endif
+
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00019134);
 #endif
 

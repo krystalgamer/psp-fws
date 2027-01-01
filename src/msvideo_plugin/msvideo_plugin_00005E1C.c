@@ -1723,7 +1723,11 @@ extern "C" void func_00008F8C(void *a0, Ev8F8C *ev) {
     case 5:
     case 6:
         func_00000AD0();
+#if FW_VERSION >= 150 && FW_VERSION < 201
+        func_00001980(1);
+#else
         func_000014C0(1);
+#endif
         break;
     case 7:
         func_00000AD0();
@@ -1738,11 +1742,13 @@ extern "C" void func_00008F8C(void *a0, Ev8F8C *ev) {
             func_00003194(m20);
         }
         break;
+#if FW_VERSION < 150
     case 0x1E:
         func_00000AD0();
         func_00000480();
         func_0000464C(m20);
         break;
+#endif
     }
 }
 #endif
@@ -1797,7 +1803,58 @@ extern "C" void func_00008F8C(void *a0, Ev8F8C *ev) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00005E1C", func_00008F8C);
+extern "C" void func_00008F8C(void *a0, Ev8F8C *ev) {
+    u32 v = ev->w8;
+    if ((v >> 8) & 0x80) return;
+    MsvDispState *g = D_00065FC0;
+    if (g == 0 || g->unk20 == 0 || g->flags34 != 0) return;
+    if (g->sub28 != 0 && func_0001F9F8(g->sub28, ev) != 0) {
+        MsvDispState *g2 = D_00065FC0;
+        if ((g2->sub28->unk04 & 5) != 0 && g2->disp24 != 0) {
+            g2->disp24->SetEventIgnore(0x90, 0.0f, true);
+        }
+        return;
+    }
+    s32 m20 = D_00065FC0->unk20;
+    switch (ev->w8 & 0xFF) {
+    case 0x1B:
+    case 0x1C:
+        if (D_00065FC0 != 0 && D_00065FC0->unk10 != 0) {
+            func_00000AD0();
+            func_000005A4();
+        }
+        break;
+    case 5:
+    case 6:
+        func_00000AD0();
+#if FW_VERSION >= 150 && FW_VERSION < 201
+        func_00001980(1);
+#else
+        func_000014C0(1);
+#endif
+        break;
+    case 7:
+        func_00000AD0();
+        func_00000480();
+        if (func_00004B24(m20) == 0) {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            ((void (*)(s32, s32)) func_00003AA0)(m20, 0);
+#else
+            func_00003AA0(m20);
+#endif
+        } else {
+            func_0000399C(m20);
+        }
+        break;
+#if FW_VERSION < 150
+    case 0x1E:
+        func_00000AD0();
+        func_00000480();
+        func_0000464C(m20);
+        break;
+#endif
+    }
+}
 #endif
 
 #if FW_VERSION < 201
