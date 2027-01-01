@@ -1255,7 +1255,7 @@ INCLUDE_ASM("nonmatchings/paf_0FEF54", func_00100D54);
 extern "C" {
 s32 func_00167DA0(void *, u32 *);
 s32 func_00167DF8(void *, u32 *);
-void func_001683E0(void *, s32, void *);
+s32 func_001683E0(void *, s32, void *);
 }
 
 struct MpegObj_A4058 {
@@ -1275,7 +1275,7 @@ struct EpEnt_A4058 {
 struct Mov_A4058 : MpegObj_A4058 { s32 Method(float sec); };
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 s32 Mov_A4058::Method(float sec) {
     if (this == NULL) {
         return 0;
@@ -1290,10 +1290,9 @@ s32 Mov_A4058::Method(float sec) {
     u32 bestDiff = (curPts >= targetPts) ? (curPts - targetPts) : (targetPts - curPts);
     u32 bestSector = (bestPos - curOff) >> 11;
     s32 n = func_00168290((s32 *)ep);
-    for (s32 i = 0; i < n; ) {
+    for (s32 i = 0; i < n; i++) {
         EpEnt_A4058 ent;
         func_001683E0(ep, i, &ent);
-        i++;
         u32 diff = (ent.pts >= targetPts) ? (ent.pts - targetPts) : (targetPts - ent.pts);
         if (diff < bestDiff) {
             bestDiff = diff;
@@ -1304,7 +1303,7 @@ s32 Mov_A4058::Method(float sec) {
 }
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4058);
 #endif
 

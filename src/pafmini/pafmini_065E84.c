@@ -69,6 +69,7 @@ struct Obj_646A8 {
     float sz;
     float f18;
     float f1C;
+    float f20;
     s32 Create(Line_64A90 *line, u32 w, u32 h, s32 start, u32 maxEnd, u32 padX, u32 padY);
     s32 DrawVerts(s32 vtype, s32 count, void *verts);
 };
@@ -975,23 +976,15 @@ void func_0004D5E8(void *arg0) {
     func_0004D604(arg0);
 }
 
-struct Elem16_4D604_150 {
-    u32 w[4];
-};
-struct Obj_4D604_150 {
-    u32 pad0;
-    u32 count;
-    Elem16_4D604_150 *arr;
-};
-extern "C" void func_0004D604(void *vp) {
-    if (((Obj_4D604_150 *) vp)->arr) {
-        for (u32 i = 0; i < ((Obj_4D604_150 *) vp)->count; i++) {
-            func_0000AC60((s32) &((Obj_4D604_150 *) vp)->arr[i], 0);
+extern "C" void func_0004D604(Obj_646A8 *obj) {
+    if (obj->arr) {
+        for (u32 i = 0; i < obj->count; i++) {
+            func_0000AC60((s32) &obj->arr[i], 0);
         }
-        sce_paf_private_free2(((Obj_4D604_150 *) vp)->arr);
-        ((Obj_4D604_150 *) vp)->arr = 0;
+        sce_paf_private_free2(obj->arr);
+        obj->arr = 0;
     }
-    ((Obj_4D604_150 *) vp)->count = 0;
+    obj->count = 0;
 }
 
 struct Vec3_663F8 {
@@ -1085,7 +1078,51 @@ extern "C" void func_0004D818(Obj_4D818 *a0, u32 a1, u32 a2, u32 a3, u32 a4, flo
     a0->f20 = 1.0f - (inv + inv);
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_065E84", func_000648F8);
+struct Txt_4E50C_150 {
+    u8 pad[0x40];
+    u8 style40[0xA4];
+};
+struct Line_64A90 {
+    Txt_4E50C_150 *txt;
+    u8 pad04[0x14];
+    s32 x;
+};
+extern "C" s32 func_00068030(Line_64A90 *, void *, s32, u32, s32, u32 *, u32 *);
+extern "C" s32 func_00066800(Obj_646A8 *, Line_64A90 *, Item_646A8 *, s32, u32, u32, u32, u32, u32);
+s32 Obj_646A8::Create(Line_64A90 *line, u32 w, u32 h, s32 start, u32 maxEnd, u32 padX, u32 padY) {
+    w += (padX * 2 + 0x3F) >> 6;
+    h += (padY * 2 + 0x3F) >> 6;
+    func_0004D604(this);
+    u32 n = (w + 0x1FD) / 0x1FE;
+    count = n;
+    arr = (Item_646A8 *) func_000DA118(n, sizeof(Item_646A8));
+    if (arr == 0) {
+        count = 0;
+        return 0;
+    }
+    u32 curX = line->x + padX;
+    for (u32 i = 0; i < count; i++) {
+        u32 chunk = w;
+        if (w >= 0x1FF) {
+            chunk = 0x1FE;
+        }
+        u32 chunk64 = chunk << 6;
+        u32 first;
+        u32 last;
+        if (func_00068030(line, f00, curX, chunk64, start, &first, &last)) {
+            if (maxEnd < last) {
+                last = maxEnd;
+            }
+            if (func_00066800(this, line, &arr[i], curX, padY, chunk, h, first, last) == 0) {
+                return 0;
+            }
+            start = last;
+        }
+        w -= chunk;
+        curX -= chunk64;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/pafmini_065E84", func_00066800);
 
@@ -1259,26 +1296,15 @@ void ClipHost_4E470_150::Method(s32 a, s32 b) {
     }
 }
 
-struct Obj_4E50C_150 {
-    u8 pad[0x24];
-    s32 Create(void *, s32, s32, s32, s32, s32, s32);
-};
-struct Txt_4E50C_150 {
-    u8 pad[0x40];
-    u8 style40[0xA4];
-};
-struct Line_4E50C_150 {
-    Txt_4E50C_150 *txt;
-};
 struct SurfHost_4E50C_150 {
-    Line_4E50C_150 *ptr0;
+    Line_64A90 *ptr0;
     s32 f04_150;
-    Obj_4E50C_150 f08;
-    Obj_4E50C_150 f2C;
+    Obj_646A8 f08;
+    Obj_646A8 f2C;
     s32 Method(s32 a1, s32 a2, s32 a3, s32 a4);
 };
 s32 SurfHost_4E50C_150::Method(s32 a1, s32 a2, s32 a3, s32 a4) {
-    Line_4E50C_150 *line = ptr0;
+    Line_64A90 *line = ptr0;
     struct PafSurfInfo *info = (struct PafSurfInfo *) &line->txt->style40;
     if (f08.Create(line, a1, a2, a3, a4, 0, 0) == 0) {
         return 0;

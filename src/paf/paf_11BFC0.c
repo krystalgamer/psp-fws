@@ -973,7 +973,75 @@ s32 Pool_11D5AC::Cleanup() {
 #endif
 
 #if (FW_VERSION >= 150 && FW_VERSION < 270) || FW_VERSION == 282
+#if FW_VERSION < 200
+extern "C" u32 sceKernelGetSystemTimeLow(void);
+
+static inline bool InHeap_11D5AC(AllocC5EC0 *heap, void *p) {
+    return !((u32) p < (u32) heap->head.next || (u32) p >= (u32) heap->endPtr);
+}
+static inline u32 FreeBytes_11D5AC(AllocC5EC0 *heap) {
+    return heap->freeBytes;
+}
+s32 Pool_11D5AC::Cleanup() {
+    bool timeout = false;
+    SemaLk_C2F38 lk(&D_0013BA30);
+    u32 start = sceKernelGetSystemTimeLow();
+    if (!this->f24) {
+        return 0x65;
+    }
+    if (D_0013BA1C == this) {
+        bool avail = *(bool *) &D_001A7D88;
+        LinkNode_BA20 *n = D_0013BA20.b;
+        Surf_11D5AC *s;
+        for (; n != &D_0013BA20; n = n->b) {
+            if (n == &D_0013BA28) {
+                n = n->b;
+                D_0013BA28.a->b = D_0013BA28.b;
+                D_0013BA28.b->a = D_0013BA28.a;
+                break;
+            }
+            s = n ? (Surf_11D5AC *)((u8 *)n - 0x10) : 0;
+            if (s->state28 != 0) {
+                s->state28 = 1;
+            }
+            if (!timeout && s->state28 == 1 && s->f60 == 0 && *(bool *) &D_001A7D88
+                    && !InHeap_11D5AC((AllocC5EC0 *) &D_001A7DA8, s->f58)
+                    && (u32) (s->f40 * s->f48) <= FreeBytes_11D5AC((AllocC5EC0 *) &D_001A7DA8)) {
+                func_0011DEA8((struct PafSurfaceObj *)s);
+                if (s->f60 == 0) {
+                    func_000C4758(1, n->b);
+                    func_0011DEA8((struct PafSurfaceObj *)s);
+                    if (s->f60 == 0) {
+                        avail = false;
+                    }
+                }
+                {
+                    SemaLk_C2F38 lk2((s32 *)func_000C516C((u32)s->f60));
+                    if (s->f60 != 0) {
+                        func_000C5B34(this, s->f60, s->f58, s->f40 * s->f48);
+                    }
+                    if (sceKernelGetSystemTimeLow() - start > 4000) {
+                        timeout = true;
+                    }
+                }
+            }
+        }
+        *(bool *) &D_001A7D88 = avail;
+        for (; n != &D_0013BA20; n = n->b) {
+            s = n ? (Surf_11D5AC *)((u8 *)n - 0x10) : 0;
+            if (s->state28 == 1) {
+                s->state28 = 2;
+                func_000C46C8(s);
+            } else if (s->state28 == 2) {
+                break;
+            }
+        }
+    }
+    return 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/paf_11BFC0", func_0011D5AC);
+#endif
 #endif
 
 #if FW_VERSION < 270
