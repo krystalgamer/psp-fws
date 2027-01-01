@@ -364,10 +364,12 @@ void func_00050F1C(struct Unk_func_00050F1C_0 *arg0) {
 }
 
 extern s32 D_00049300;
-struct Ob40A5C { void *vptr; VStr name; u8 p0C[4]; u8 a10[0x3A0]; u8 a3B0[0x708]; u8 *buf; s32 cap; s32 w0AC0; s32 w0AC4; };
+struct Ob40A5C { void *vptr; VStr name; u8 p0C[4]; u8 a10[0x3A0]; u8 a3B0[0x708]; u8 *buf; s32 cap; s32 w0AC0; s32 w0AC4;
+#if FW_VERSION >= 150
+    s32 w0AC8;
 #endif
+};
 
-#if FW_VERSION < 150
 extern "C" void func_00040A5C(Ob40A5C *o, const char *s) {
     s32 unused[4];
     VStr *n = &o->name;
@@ -375,6 +377,9 @@ extern "C" void func_00040A5C(Ob40A5C *o, const char *s) {
     n->len = 0;
     n->buf = &PRX_ZERO;
     n->Assign(s);
+#if FW_VERSION >= 150
+    o->w0AC8 = -1;
+#endif
     o->buf = 0;
     o->cap = 0;
     o->w0AC0 = 0;
@@ -385,13 +390,7 @@ extern "C" void func_00040A5C(Ob40A5C *o, const char *s) {
     o->buf = b;
     o->cap = 0x400;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00040A5C);
-#endif
-
-#if FW_VERSION < 150
 extern "C" void func_00040AE8(Ob40A5C *o, const char *s) {
     s32 unused[4];
     VStr *n = &o->name;
@@ -399,6 +398,9 @@ extern "C" void func_00040AE8(Ob40A5C *o, const char *s) {
     n->len = 0;
     n->buf = &PRX_ZERO;
     n->Assign(s);
+#if FW_VERSION >= 150
+    o->w0AC8 = -1;
+#endif
     o->buf = 0;
     o->cap = 0;
     o->w0AC0 = 0;
@@ -409,10 +411,6 @@ extern "C" void func_00040AE8(Ob40A5C *o, const char *s) {
     o->buf = b;
     o->cap = 0x400;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0567A0", func_00040AE8);
 #endif
 
 #if FW_VERSION == 152
