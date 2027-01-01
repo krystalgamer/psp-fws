@@ -375,7 +375,7 @@ void func_0000FBA8(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
 }
 #endif
 
-#if (FW_VERSION >= 103 && FW_VERSION < 201) && !(FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 103 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000FBA8);
 #endif
 
@@ -723,8 +723,41 @@ extern "C" void func_00007C5C(void *a, VmEv7C5C *ev) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_0000F8FC(Unk_D_0003089C *m, s32 a, s32 b);
+/* run entry `item` of the menu `kind` once the disc may be used */
+void func_00007CF0(s32 kind, s32 item) {
+#if FW_VERSION == 152
+    if ((kind == 8 && (item == 0 || item == 1)) || (kind == 7 && (item == 3 || item == 4)) || (kind == 6 && (item == 2 || item == 3)) || (kind == 14 && item == 1)) {
+#else
+    if ((kind == 8 && (item == 0 || item == 1 || item == 3 || item == 4)) || (kind == 6 && (item == 2 || item == 3)) || (kind == 14 && item == 1)) {
+#endif
+        if (func_0000F8FC(D_0003089C, kind, item) != 0) {
+            return;
+        }
+    }
+    D_0003089C->unk120 = kind;
+    D_0003089C->unk124 = item;
+    if (kind == 1) {
+        func_00008224(1, item);
+        return;
+    }
+    if (kind != 14) {
+        D_0003089C->disc.unk18 = 11;
+    }
+    if (kind != 6 && kind != 7) {
+        D_0003089C->disc.unk102_34 = 11;
+    }
+    if (kind != 8) {
+        D_0003089C->disc.unk102_4C = 11;
+    }
+    func_0001228C(D_0003089C, 1);
+    func_0000E204(D_0003089C, 1);
+    D_0003089C->unk2C |= 0x200;
+    func_00007E44(kind);
+}
+#endif
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00007CF0);
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 void func_00007E44(s32 arg0) {
     s32 temp_v0;
@@ -2032,8 +2065,46 @@ void func_000090AC(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_00009114);
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" const float D_00017914; /* 200.0f */
+extern "C" void func_00009248(void);
+struct VmPlayIface {
+    void *unk0;
+    void (*unk4)(void);
+    void (*unk8)(void);
+};
+/* the player plugin of the disc was loaded: start it (1: resume) */
+extern "C" void func_00009114(paf::View *view) {
+    if (D_0003089C->disc.unk4 == D_0003089C->unkB8->unk60() && view != 0) {
+        VmPlayIface *iface = (VmPlayIface *) view->GetInterface(1);
+        if (iface != 0) {
+            switch (D_0003089C->unk124) {
+            case 0: {
+                D_0003089C->unkBC->unk1C(13);
+                float time = D_00017914;
+                D_0003089C->unkB8->unk34(0, time);
+                D_0003089C->unk150_9C = 1;
+                iface->unk4();
+                break;
+            }
+            case 1: {
+                D_0003089C->unkBC->unk1C(13);
+                float time = D_00017914;
+                D_0003089C->unkB8->unk34(0, time);
+                D_0003089C->unk150_9C = 1;
+                iface->unk8();
+                break;
+            }
+            }
+            D_0003089C->xmbar->KillTimerCB(0x78);
+            D_0003089C->unk2C &= ~0x200;
+            return;
+        }
+    }
+    func_00009248();
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -3052,7 +3123,56 @@ s32 func_00013780(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000AE84);
+extern "C" const float D_00029C94; /* 99.9f */
+/* play (or stop, time 99.9) the icon animation of a disc item */
+extern "C" void func_0000AE84(s32 column, s32 type, float time) {
+    s32 id;
+    id = 0;
+    switch (column) {
+    case 1:
+        if (type == 1) {
+            id = 10;
+        }
+        break;
+    case 2:
+        if (type == 0) {
+#if FW_VERSION == 152
+            id = D_0003089C->unk4C == 7 ? 13 : 11;
+#else
+            id = D_0003089C->disc.unk102_38 == 1 ? 13 : 11;
+#endif
+        } else if (type == 1) {
+            id = 12;
+        }
+        break;
+    case 3:
+        if (type == 0) {
+            id = 14;
+#if FW_VERSION == 152
+            column = D_0003089C->unk152_64;
+#endif
+        } else if (type == 1) {
+            id = 15;
+        }
+        break;
+    default:
+        return;
+    }
+    s32 index = func_00016208(D_0003089C, id, column);
+    if (index < 0) {
+        return;
+    }
+    if (time == D_00029C94) {
+        D_0003089C->xmbar->AnimIconStop(column, index);
+        if (D_0003089C->unk70 != 0 && type == 0) {
+            D_0003089C->unk70->PlayAnimIcon(false);
+        }
+        D_0003089C->unk102_54 = -1;
+    } else {
+        D_0003089C->xmbar->AnimIconPlay(column, index, time);
+        D_0003089C->unk102_54 = id;
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -3237,7 +3357,7 @@ void func_00014348(paf::View *view) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 201) && !(FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_00014348);
 #endif
 

@@ -1628,7 +1628,47 @@ INCLUDE_ASM("nonmatchings/vshmain", func_00000644);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain", func_00000614);
+extern "C" void func_00000E2C(void);
+extern "C" void func_00001014(void);
+extern "C" void func_00000BB8(void);
+extern "C" void func_00000550(void);
+extern "C" s32 D_00020910, D_00020914, D_000208B8;
+extern Arr_00004098 D_000208CC;
+/* boot step `state`: 1 = load what the boot mode needs, 2 = done */
+extern "C" void func_00000614(s32 state) {
+    D_00020914 = state;
+    switch (state) {
+    case 1:
+        if (D_00020910 == 0) {
+            if (D_000208B8 == 2) {
+                func_00000494();
+                func_00000524();
+                func_00000E2C();
+            } else if (D_000208B8 == 3) {
+                func_00000494();
+                func_00000524();
+                func_00001014();
+            } else if ((D_0001D988 & 2) == 0) {
+                func_00000494();
+                func_00000524();
+                func_00000BB8();
+                func_00000374();
+            }
+        } else {
+            func_00000494();
+            func_00000524();
+            func_00000BB8();
+            func_00000550();
+        }
+        func_000005BC(&D_000208CC);
+        break;
+    case 0:
+        break;
+    case 2:
+        vsh_FDEE4109();
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION < 201
