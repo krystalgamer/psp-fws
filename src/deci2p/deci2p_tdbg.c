@@ -335,7 +335,6 @@ typedef struct Tdbg {
 } Tdbg;
 
 extern Tdbg g_tdbg;
-extern unsigned long D_00016A3C;
 
 void func_0000220C(DbgpRequest *req);
 void func_00002260(DbgpRequest *req);

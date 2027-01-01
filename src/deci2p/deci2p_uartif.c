@@ -550,7 +550,14 @@ void func_000081F0(s8 *c) {
     func_00000054(intr);
 }
 
-INCLUDE_ASM("nonmatchings/deci2p_uartif", func_00008288);
+void func_00008288(void) {
+    volatile u8 *sema = (volatile u8 *)0xB1800010;
+
+    do {
+        *sema = 1;
+        __asm__ __volatile__("sync");
+    } while (*sema != 1);
+}
 
 void func_000082B8(void) {
     *(volatile u8 *)0xB1800010 = 0;

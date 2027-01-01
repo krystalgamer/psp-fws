@@ -95,7 +95,62 @@ void func_0000D7B4(DbgpRequest *req) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/deci2p_modinfo", func_0000D830);
+void func_0000D830(DbgpRequest *req) {
+    DbgpPacket *packet = req->packet;
+    ModInfo *mi = req->opt;
+    SceModule *module;
+    MemBlock *block;
+    DbgpHdr *hdr = &packet->u.hdr;
+
+    switch (hdr->type) {
+    case MODINFO_LIST_REPLY:
+        for (;;) {
+            if (mi->module == NULL || sceKernelQueryLoadCoreCB()->count < mi->cnt) {
+                mi->id = -1;
+                break;
+            }
+            module = mi->module;
+            if (module->textAddr >= 0) {
+                mi->id = module->secId;
+                mi->module = module->next;
+                mi->cnt++;
+                break;
+            }
+            mi->cnt++;
+            mi->module = module->next;
+        }
+        req->buf = (u8 *)&mi->id;
+        req->len = sizeof(mi->id);
+        break;
+    case MODINFO_MEMORY_REPLY:
+        block = &mi->block;
+        sceKernelGetSysMemoryInfo(3, 0, block);
+        if (mi->block.addr >= 0) {
+            while (mi->module != NULL && (u32)mi->module < (u32)mi->block.addr) {
+                mi->module = mi->module->next;
+            }
+            mi->block.addr |= mi->block.flag & 1;
+            if (mi->block.flag == 1) {
+                mi->block.addr |= MEMBLOCK_FREE;
+            } else if ((mi->block.flag & 3) == 2) {
+                mi->block.addr |= MEMBLOCK_KERNEL;
+            } else if (mi->module == (SceModule *)mi->block.addr) {
+                module = (SceModule *)mi->block.addr;
+                mi->block.addr |= MEMBLOCK_FREE | MEMBLOCK_KERNEL;
+                mi->module = module->next;
+            } else if (mi->loadCore != NULL && func_0000EE2C(mi->loadCore, mi->block.addr) == 0) {
+                mi->block.addr |= MEMBLOCK_STUB;
+            }
+        }
+        req->buf = (u8 *)block;
+        req->len = sizeof(block->addr);
+        break;
+    default:
+        req->buf = (u8 *)packet + req->cnt;
+        req->len = hdr->deci2p.len - req->cnt;
+        break;
+    }
+}
 
 void func_0000D9E4(DbgpRequest *req) {
 }
