@@ -2102,6 +2102,7 @@ extern "C" void func_000044DC(s32 status, JobArg44DC *arg) {
 
 #if FW_VERSION == 103
 extern u8 D_00064B1E;
+
 extern "C" void func_000044DC(s32 status, JobArg44DC *arg) {
     switch (status) {
     case 0:
@@ -2139,6 +2140,7 @@ extern "C" void func_000044DC(s32 status, JobArg44DC *arg) {
 #if FW_VERSION == 150
 extern u8 D_00066821;
 extern "C" s32 func_000162DC(s32, s32, s32);
+
 extern "C" void func_000044DC(s32 status, JobArg44DC *arg) {
     switch (status) {
     case 0:
@@ -2176,6 +2178,7 @@ extern "C" void func_000044DC(s32 status, JobArg44DC *arg) {
 #if FW_VERSION == 152
 extern u8 D_000661A1;
 extern "C" s32 func_000161EC(s32, s32, s32);
+
 extern "C" void func_000044DC(s32 status, JobArg44DC *arg) {
     switch (status) {
     case 0:
@@ -6580,11 +6583,81 @@ extern "C" void func_0000F150(s32 item) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_0000F150);
+#if FW_VERSION == 103
+s32 func_000174A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern "C" const u16 *func_000174A0(s32, s32);
+extern "C" void func_000173C8(void);
+extern "C" void func_0000F150(s32 item) {
+    u16 buf1[8];
+    u16 buf2[8];
+    WStrDAB4 title;
+    WStrDAB4 sub;
+    s32 mode = func_00014020((void *) item);
+    if (mode == 1) {
+        func_000012F0(&title, func_000174A0(D_00061E34, func_0001689C(D_00061E34, item)));
+    } else if (mode == 2) {
+        title = ((WStrDAB4 (*)(s32, s32, s32, s32)) func_000173C8)(D_00061E34, item, 2, 0x64);
+    }
+    sce_paf_private_swprintf(buf1, 5, D_000021F8, D_00064B28 + 1);
+    s32 total = func_000165FC(D_00061E34, D_00061E20);
+    sce_paf_private_swprintf(buf2, 5, D_000021F8, total);
+    const u16 *fmt = scePaf_BB3CBD19(D_00061DFC, D_0005C798, -1);
+    sub = paf::FormatString((const wchar_t *) fmt, (const wchar_t *) buf1, (const wchar_t *) buf2, 0, 0, 0, 0, 0, 0, 0);
+    paf::SurfaceRCPtr<paf::Surface> tex = D_00061DFC->GetTexture(D_0005C7A8);
+    sceVshCommonGui_D4353F96(&tex, (title != (const u16 *) D_000021EC) ? (const u16 *) title.b.buf : (const u16 *) D_00064CA0, (s32) sub.b.buf);
+}
+#endif
+
+#if FW_VERSION == 150
+extern s32 D_0006682C;
+s32 func_00016244(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern "C" const u16 *func_00016244(s32, s32);
+extern "C" void func_0001616C(void);
+extern "C" void func_0000F150(s32 item) {
+    u16 buf1[8];
+    u16 buf2[8];
+    WStrDAB4 title;
+    WStrDAB4 sub;
+    s32 mode = func_00014020((void *) item);
+    if (mode == 1) {
+        func_000012F0(&title, func_00016244(D_00061E34, func_0001689C(D_00061E34, item)));
+    } else if (mode == 2) {
+        title = ((WStrDAB4 (*)(s32, s32, s32, s32)) func_0001616C)(D_00061E34, item, 2, 0x100);
+    }
+    sce_paf_private_swprintf(buf1, 5, D_000021F8, D_0006682C + 1);
+    s32 total = func_000165FC(D_00061E34, D_00061E20);
+    sce_paf_private_swprintf(buf2, 5, D_000021F8, total);
+    const u16 *fmt = scePaf_BB3CBD19(D_00061DFC, D_0005C798, -1);
+    sub = paf::FormatString((const wchar_t *) fmt, (const wchar_t *) buf1, (const wchar_t *) buf2, 0, 0, 0, 0, 0, 0, 0);
+    paf::SurfaceRCPtr<paf::Surface> tex = D_00061DFC->GetTexture(D_0005C7A8);
+    sceVshCommonGui_D4353F96(&tex, (title != (const u16 *) D_000021EC) ? (const u16 *) title.b.buf : (const u16 *) D_000669A8, (s32) sub.b.buf);
+}
 #endif
 
 #if FW_VERSION == 152
+extern s32 D_000661AC;
+extern "C" const u16 *func_00016154(s32, s32);
+extern "C" void func_0001607C(void);
+extern "C" void func_0000F150(s32 item) {
+    u16 buf1[8];
+    u16 buf2[8];
+    WStrDAB4 title;
+    WStrDAB4 sub;
+    s32 mode = func_00014020((void *) item);
+    if (mode == 1) {
+        func_000012F0(&title, func_00016154(D_00061E34, func_0001689C(D_00061E34, item)));
+    } else if (mode == 2) {
+        title = ((WStrDAB4 (*)(s32, s32, s32, s32)) func_0001607C)(D_00061E34, item, 2, 0x100);
+    }
+    sce_paf_private_swprintf(buf1, 5, D_000021F8, D_000661AC + 1);
+    s32 total = func_000165FC(D_00061E34, D_00061E20);
+    sce_paf_private_swprintf(buf2, 5, D_000021F8, total);
+    const u16 *fmt = scePaf_BB3CBD19(D_00061DFC, D_0005C798, -1);
+    sub = paf::FormatString((const wchar_t *) fmt, (const wchar_t *) buf1, (const wchar_t *) buf2, 0, 0, 0, 0, 0, 0, 0);
+    paf::SurfaceRCPtr<paf::Surface> tex = D_00061DFC->GetTexture(D_0005C7A8);
+    sceVshCommonGui_D4353F96(&tex, (title != (const u16 *) D_000021EC) ? (const u16 *) title.b.buf : (const u16 *) D_00066328, (s32) sub.b.buf);
+}
+
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00010D14);
 
 INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000117E8);
@@ -7207,9 +7280,7 @@ void func_00011130(s32 arg0) {
     func_0001C918(D_00061E1C, temp_s0);
     func_00011228(temp_s0);
 }
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_00011178(void) {
     s32 r = 0;
     switch (func_0001C7B4(D_00061E1C)) {
@@ -7288,9 +7359,7 @@ extern "C" void func_00011228(s32 arg0) {
 extern M2C_UNK D_0005C804;
 extern M2C_UNK D_0005C820;
 extern M2C_UNK D_0005C840;
-#endif
 
-#if FW_VERSION < 201
 extern "C" void func_00011290(s32 arg0) {
     paf::PhWidget *a = (paf::PhWidget *) D_00061E48->paf::PhWidget::FindChild((char const*) (&D_0005C804), 0);
     paf::PhWidget *b = (paf::PhWidget *) D_00061E48->paf::PhWidget::FindChild((char const*) (&D_0005C820), 0);
@@ -7591,9 +7660,7 @@ extern M2C_UNK D_0005C94C;
 extern M2C_UNK D_0005C968;
 extern M2C_UNK D_0005C980;
 extern M2C_UNK D_0005C994;
-#endif
 
-#if FW_VERSION < 201
 extern "C" s32 func_00011A74(s32 arg0) {
     const char *a = 0;
     const char *b = 0;

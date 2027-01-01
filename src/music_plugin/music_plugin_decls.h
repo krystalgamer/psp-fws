@@ -3440,6 +3440,9 @@ typedef struct MusicCmd {
     s32 unk18;
     s32 unk1C;
     s32 unk20;
+#if FW_VERSION >= 103
+    s32 unk24;
+#endif
 } MusicCmd;
 
 /* the music engine's state (D_00063070) */
