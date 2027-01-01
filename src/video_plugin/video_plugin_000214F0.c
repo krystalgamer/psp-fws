@@ -3792,7 +3792,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023750);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 void func_00023750(Mp4StreamCtx *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    func_00028394((s32) (arg0->tracks[arg0->trackIdx].unk48), arg1, arg2, arg3);
+    func_00028394((struct ClipIndex *) (arg0->tracks[arg0->trackIdx].unk48), arg1, arg2, (struct ClipInfo **) arg3);
 }
 #endif
 
@@ -3808,7 +3808,7 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00023778);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 void func_00023778(Mp4StreamCtx *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    func_00028468((s32) (arg0->tracks[arg0->trackIdx].unk48), arg1, arg2, arg3, arg4);
+    func_00028468((struct ClipIndex *) (arg0->tracks[arg0->trackIdx].unk48), arg1, arg2, arg3, (struct ClipInfo **) arg4);
 }
 #endif
 
@@ -6323,9 +6323,71 @@ extern "C" s32 func_00027B10(ClipIndex *index, s32 idx, ClipInfo **out) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00027B84);
+/* finds the nth clip with this id; found stays uninitialised if there are no clips at all: reproduces the original source */
+extern "C" s32 func_00027B84(ClipIndex *index, s32 id, s32 nth, ClipInfo **out) {
+    s32 n = 0;
+    if (nth < 0 || nth >= func_000279E8(index, id)) {
+        return 6;
+    }
+    s32 count = func_000267E8((VideoStateObj *) index);
+    bool found;
+    s32 i = 0;
+    while (1) {
+        if (i >= count) {
+            break;
+        }
+        ClipInfo *clip = &index->entries[i];
+        found = false;
+        if (clip->pts == id) {
+            n++;
+            if (n == nth + 1) {
+                *out = clip;
+                found = true;
+                break;
+            }
+        }
+        i++;
+    }
+    if (!found) {
+        return 6;
+    }
+    return 0;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00027C58);
+/* finds the nth clip with this id and a fitting flag; found stays uninitialised if there are no clips at all: reproduces the original source */
+extern "C" s32 func_00027C58(ClipIndex *index, s32 id, s32 any, s32 nth, ClipInfo **out) {
+    s32 n = 0;
+    if (nth < 0 || nth >= func_00027A58(index, id, any)) {
+        return 6;
+    }
+    s32 count = func_000267E8((VideoStateObj *) index);
+    bool found;
+    s32 i = 0;
+    while (1) {
+        if (i >= count) {
+            break;
+        }
+        ClipInfo *clip = &index->entries[i];
+        found = false;
+        if (clip->pts == id) {
+            s32 flag = clip->flag;
+            s32 kind = flag & 0xFF00;
+            if ((any ? kind == 1 : kind == 0) || flag == 0) {
+                n++;
+                if (n == nth + 1) {
+                    *out = clip;
+                    found = true;
+                    break;
+                }
+            }
+        }
+        i++;
+    }
+    if (!found) {
+        return 6;
+    }
+    return 0;
+}
 
 void func_00027D6C(VideoStateObj *arg0) {
     arg0->unk00 = 0;
@@ -6391,7 +6453,73 @@ extern "C" s32 func_00028320(ClipIndex *index, s32 idx, ClipInfo **out) {
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00028320);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* finds the nth clip with this id; found stays uninitialised if there are no clips at all: reproduces the original source */
+extern "C" s32 func_00028394(ClipIndex *index, s32 id, s32 nth, ClipInfo **out) {
+    s32 n = 0;
+    if (nth < 0 || nth >= func_000281F8(index, id)) {
+        return 6;
+    }
+    s32 count = func_000267E8((VideoStateObj *) index);
+    bool found;
+    s32 i = 0;
+    while (1) {
+        if (i >= count) {
+            break;
+        }
+        ClipInfo *clip = &index->entries[i];
+        found = false;
+        if (clip->pts == id) {
+            n++;
+            if (n == nth + 1) {
+                *out = clip;
+                found = true;
+                break;
+            }
+        }
+        i++;
+    }
+    if (!found) {
+        return 6;
+    }
+    return 0;
+}
+
+/* finds the nth clip with this id and a fitting flag; found stays uninitialised if there are no clips at all: reproduces the original source */
+extern "C" s32 func_00028468(ClipIndex *index, s32 id, s32 any, s32 nth, ClipInfo **out) {
+    s32 n = 0;
+    if (nth < 0 || nth >= func_00028268(index, id, any)) {
+        return 6;
+    }
+    s32 count = func_000267E8((VideoStateObj *) index);
+    bool found;
+    s32 i = 0;
+    while (1) {
+        if (i >= count) {
+            break;
+        }
+        ClipInfo *clip = &index->entries[i];
+        found = false;
+        if (clip->pts == id) {
+            s32 flag = clip->flag;
+            s32 kind = flag & 0xFF00;
+            if ((any ? kind == 1 : kind == 0) || flag == 0) {
+                n++;
+                if (n == nth + 1) {
+                    *out = clip;
+                    found = true;
+                    break;
+                }
+            }
+        }
+        i++;
+    }
+    if (!found) {
+        return 6;
+    }
+    return 0;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00028394);
 
 INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00028468);

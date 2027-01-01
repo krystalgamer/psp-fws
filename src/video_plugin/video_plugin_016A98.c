@@ -2513,9 +2513,34 @@ void func_00019DD4(VidPsjsHolder *a0, void *a1, void *a2, u8 a3) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001BD4C);
-
+extern "C" void func_0001EC8C(PsjsList *);
 extern "C" void func_0001BD4C(JobOwner *, VideoJob *, void *, bool);
+
+/* runs the job if it is at the front of the list; otherwise, or when the player is busy (8), tries again later */
+extern "C" void func_0001BD4C(JobOwner *owner, VideoJob *job, void *unused, bool ok) {
+    if (ok && job->pending) {
+        PsjsList *jobs = &owner->jobs;
+        bool done;
+        if ((VideoJob *) jobs->head->next->value == job) {
+            done = false;
+            if (job->Run(owner) != 8) {
+                func_0001EC8C(jobs);
+                done = true;
+            }
+        } else {
+            done = false;
+        }
+        if (!done) {
+            owner->view->exec.RegistExec((void (*)(void *, void *, void *, bool)) func_0001BD4C, owner, job, 0, false);
+        }
+        bool finished = done;
+        if (!finished) {
+            return;
+        }
+    }
+    delete job;
+}
+
 extern "C" void func_0001ED44(PsjsList *, s32 *);
 extern "C" void func_0001ECE8(PsjsList *);
 
@@ -2908,9 +2933,34 @@ PS_EXEC_EVENT(func_000199FC, fn40, func_0001ABF4, func_0001CB24)
 
 PS_EXEC_EVENT(func_00019B1C, fn44, func_0001ABF4, func_0001CB24)
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001B6B8);
-
+extern "C" void func_0001E57C(PsjsList *);
 extern "C" void func_0001B6B8(JobOwner *, VideoJob *, void *, bool);
+
+/* runs the job if it is at the front of the list; otherwise, or when the player is busy (8), tries again later */
+extern "C" void func_0001B6B8(JobOwner *owner, VideoJob *job, void *unused, bool ok) {
+    if (ok && job->pending) {
+        PsjsList *jobs = &owner->jobs;
+        bool done;
+        if ((VideoJob *) jobs->head->next->value == job) {
+            done = false;
+            if (job->Run(owner) != 8) {
+                func_0001E57C(jobs);
+                done = true;
+            }
+        } else {
+            done = false;
+        }
+        if (!done) {
+            owner->view->exec.RegistExec((void (*)(void *, void *, void *, bool)) func_0001B6B8, owner, job, 0, false);
+        }
+        bool finished = done;
+        if (!finished) {
+            return;
+        }
+    }
+    delete job;
+}
+
 extern "C" void func_0001E634(PsjsList *, s32 *);
 extern "C" void func_0001E5D8(PsjsList *);
 

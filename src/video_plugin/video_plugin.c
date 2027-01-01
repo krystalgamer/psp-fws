@@ -9,6 +9,7 @@
 /* cst-include: pool */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "video_plugin_decls.h"
 
 /* the module's instance of the paf smart pointer for Rc_00005294 (explicit specializations, defined below) */
@@ -4315,7 +4316,105 @@ extern "C" s32 func_00003134(s32 kind, s32 arg1, s32 arg2) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin", func_000031C0);
+struct SceIoStat31C0 {
+    s32 mode;
+    u32 attr;
+    long long size;
+    u8 pad10[0x48];
+};
+extern "C" char *sce_paf_private_strrchr(const char *, s32);
+extern "C" const char D_00045CB0[];
+extern const char D_00040B14[], D_00040B24[], D_00040B34[], D_00040B4C[], D_00040B5C[], D_00040B68[];
+
+/* picks the best fitting resource file for this language in dir: 5 to 1 is how well the one in outPath fits so far */
+extern "C" s32 func_000031C0(s32 lang, const char *dir, char *outPath, s32 outSize) {
+    char name[13] = {0};
+    Dirent2874 ent;
+    Dirent2874 *p = &ent;
+    s32 found = 0;
+    sce_paf_private_memset(p, 0, sizeof(ent));
+
+    s32 dfd = sceIoDopen(dir);
+    if (dfd < 0) {
+        return dfd;
+    }
+
+    while (1) {
+        if (sceIoDread(dfd, p) <= 0) {
+            break;
+        }
+        sce_paf_private_sprintf(name, D_00040B14, sce_paf_private_toupper((char) ((u16) lang >> 8)), sce_paf_private_toupper((char) lang));
+        if (sce_paf_private_strcmp(name, p->d_name) == 0) {
+            sce_paf_private_snprintf(outPath, outSize, D_00045C50, dir, p->d_name);
+            outPath[outSize - 1] = '\0';
+            break;
+        }
+        sce_paf_private_sprintf(name, D_00040B24, sce_paf_private_toupper((char) ((u16) lang >> 8)), sce_paf_private_toupper((char) lang));
+        if (sce_paf_private_strcmp(name, p->d_name) == 0) {
+            sce_paf_private_snprintf(outPath, outSize, D_00045C50, dir, p->d_name);
+            found = 5;
+            outPath[outSize - 1] = '\0';
+            continue;
+        }
+        if (found >= 5) {
+            continue;
+        }
+        sce_paf_private_sprintf(name, D_00040B34, sce_paf_private_toupper((char) ((u16) lang >> 8)), sce_paf_private_toupper((char) lang));
+        if (sce_paf_private_strcmp(name, p->d_name) == 0) {
+            sce_paf_private_snprintf(outPath, outSize, D_00045C50, dir, p->d_name);
+            found = 4;
+            outPath[outSize - 1] = '\0';
+            continue;
+        }
+        sce_paf_private_sprintf(name, D_00040B4C, sce_paf_private_toupper((char) ((u16) lang >> 8)), sce_paf_private_toupper((char) lang));
+        if (sce_paf_private_strcmp(name, p->d_name) == 0) {
+            sce_paf_private_snprintf(outPath, outSize, D_00045C50, dir, p->d_name);
+            found = 4;
+            outPath[outSize - 1] = '\0';
+            continue;
+        }
+        if (found >= 3) {
+            continue;
+        }
+        if (sce_paf_private_strcmp(D_00040B5C, p->d_name + 2) == 0) {
+            sce_paf_private_snprintf(outPath, outSize, D_00045C50, dir, p->d_name);
+            found = 3;
+            outPath[outSize - 1] = '\0';
+            continue;
+        }
+        if (found >= 2) {
+            continue;
+        }
+        if (sce_paf_private_strcmp(D_00040B68, p->d_name + 2) == 0) {
+            sce_paf_private_snprintf(outPath, outSize, D_00045C50, dir, p->d_name);
+            found = 2;
+            outPath[outSize - 1] = '\0';
+            continue;
+        }
+        if (found < 1) {
+            char *ext = sce_paf_private_strrchr(p->d_name, '.');
+            if (ext != 0) {
+                if (sce_paf_private_strcmp(D_00045CB0, ext) == 0) {
+                    sce_paf_private_snprintf(outPath, outSize, D_00045C50, dir, p->d_name);
+                    found = 1;
+                    outPath[outSize - 1] = '\0';
+                }
+            }
+        }
+    }
+    sceIoDclose(dfd);
+
+    SceIoStat31C0 st;
+    sce_paf_private_memset(&st, 0, sizeof(st));
+    s32 ret = sceIoGetstat((s32) outPath, (s32 *) &st);
+    if (ret != 0) {
+        return -1;
+    }
+    if (st.size > 0x80000) {
+        return -1;
+    }
+    return ret;
+}
 
 /* record 2 of the resume data; 3 is a ResumeBuf3_3A6C, 4 to 7 are the parts of the position */
 struct ResumeHdr36E0 {
@@ -4859,7 +4958,38 @@ extern "C" void func_00005290(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 271
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern u8 D_0004A9E0;
+extern void **D_0004AA08;
+extern s32 D_0004A9DC;
+extern "C" const char D_00045B7C[];
+extern "C" void func_00003554(void);
+extern "C" void func_0000238C(void);
+extern "C" void vsh_58925420(void);
+extern "C" s32 func_0000D48C(struct VideoStateObj *obj);
+
+/* stops the player, if it is still running, and closes the view */
+extern "C" void func_00005394(void) {
+    void **player = D_0004AA08;
+    if (D_0004A9E0 && unlikely(player != 0)) {
+        if (func_0000D48C((VideoStateObj *) player) == 0) {
+            if (func_0000E84C((Obj0E84C *) D_0004AA08) != 1) {
+                func_0000D9F8((CoreD9F8 *) D_0004AA08, 0, 1);
+            }
+            func_0000D4C8((VideoStateObj *) D_0004AA08);
+        }
+    }
+    func_00003554();
+    func_0000238C();
+    D_00045A30 = 0;
+    paf::View *view = paf::View::Find(D_00045B7C);
+    if (view != 0) {
+        paf::View::Unload(view, (void (*)(const char *)) func_00004D78);
+    }
+    vsh_58925420();
+    D_0004A9DC = 0;
+}
+#elif FW_VERSION >= 201 && FW_VERSION < 271
 INCLUDE_ASM("nonmatchings/video_plugin", func_00005394);
 #endif
 
@@ -5079,7 +5209,6 @@ INCLUDE_ASM("nonmatchings/video_plugin", func_000046D0);
 #endif
 
 #if FW_VERSION < 201
-#include "likely.h"
 extern const char D_00040DAC[];
 extern "C" {
 void *sce_paf_private_fopen(const char *, const char *);

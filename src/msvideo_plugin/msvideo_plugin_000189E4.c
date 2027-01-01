@@ -552,7 +552,23 @@ struct O19370 { u8 pad0[0xC]; u8 *w0C; s32 n10; u8 pad14[8]; u8 *w1C; };
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_000192F4);
+extern "C" s32 func_000192F4(Obj192F4 *arg0, s32 arg1) {
+    s32 ret;
+    if (arg0->flag1C != 0 && arg1 >= 0 && arg1 < arg0->count) {
+        s32 r = func_0005A548(arg0->flag1C, arg0->at(arg1).c);
+        if (r == 1) {
+            ret = 1;
+        } else if (r == 0) {
+            ret = 0;
+        } else {
+            ret = r; /* redundant: reproduces the original source */
+            ret = 2;
+        }
+    } else {
+        ret = 2;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201

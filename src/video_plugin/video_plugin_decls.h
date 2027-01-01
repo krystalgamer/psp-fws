@@ -6024,8 +6024,13 @@ s32 func_00028320(s32, s32, s32);
 #else
 s32 func_00028320(struct ClipIndex *, s32 idx, struct ClipInfo **out);
 #endif
+#if FW_VERSION < 103 || FW_VERSION >= 201
 s32 func_00028394(s32, s32, s32, s32);
 s32 func_00028468(s32, s32, s32, s32, s32);
+#else
+s32 func_00028394(struct ClipIndex *, s32 id, s32 nth, struct ClipInfo **out);
+s32 func_00028468(struct ClipIndex *, s32 id, s32 any, s32 nth, struct ClipInfo **out);
+#endif
 #if FW_VERSION == 152
 void func_0002857C(VideoStateObj *arg0);
 #endif
