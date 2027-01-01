@@ -169,7 +169,7 @@ void func_0001BC54(s32 **arg0) {
 }
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_0001BC8C(s32 **arg0) {
     *arg0 = &D_000618B0;
     func_0001BCE8();
@@ -177,13 +177,6 @@ extern "C" void func_0001BC8C(s32 **arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
-extern "C" void func_0001BC8C(s32 **arg0) {
-    *arg0 = &D_000618B0;
-    func_0001BCE8();
-    operator delete((void *) ((s32) arg0));
-}
-#endif
 
 #if FW_VERSION == 103
 extern s32 D_0005D078;
@@ -274,7 +267,7 @@ s32 Obj1BE08::Method_1BD04() {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C398);
+INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C4A8);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C518);
 #endif
@@ -830,17 +823,20 @@ s32 func_0001C8A8(MusicPlayerObj *arg0) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001D114);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" paf::SurfaceRCPtr<paf::Surface> func_00016310(s32 db, s32 item, s32 a2, s32 a3);
+
+extern "C" s32 func_0001D230(MusicPlayerObj *player, s32 index) {
+    s32 item = func_00016774(player->unk04, player->unk08, index);
+    s32 ret = func_00017BA8(player->unk04, item);
+    if (ret == 0) {
+        func_00016310(player->unk04, item, 0, 0x40);
+    }
+    return ret;
+}
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001D230);
-#endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001E1A4);
-#endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0001C8B8(MusicPlayerObj *arg0, s32 arg1) {

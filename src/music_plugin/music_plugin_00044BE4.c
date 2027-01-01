@@ -92,16 +92,8 @@ extern "C" void func_00044EE4(void) {
 }
 #endif
 
-#if FW_VERSION == 103
-extern "C" void func_0001FFE4(s32);
-#endif
-
-#if FW_VERSION == 150
-extern "C" void func_0001FA60(s32);
-#endif
-
-#if FW_VERSION == 152
-extern "C" void func_0001F920(s32);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_0001FA60(void *umd);
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -109,13 +101,7 @@ extern "C" void func_00044EE4(void) {
     if (D_0006310C != 0) {
         ((void (*)(void))D_0006310C)();
     }
-#if FW_VERSION == 103
-    func_0001FFE4(func_0001E318());
-#elif FW_VERSION == 150
     func_0001FA60(func_0001E318());
-#else
-    func_0001F920(func_0001E318());
-#endif
 }
 #endif
 
@@ -192,7 +178,7 @@ extern "C" u32 func_00045148(s32 a0, s32 a1, s32 a2) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern Deletable_45250 *D_00063128;
 extern "C" u32 func_00045148(s32 a0, s32 a1, s32 a2) {
     if (D_00063100 != 0) return 0x961E;
@@ -216,53 +202,7 @@ extern "C" u32 func_00045148(s32 a0, s32 a1, s32 a2) {
 }
 #endif
 
-#if FW_VERSION == 150
-extern Deletable_45250 *D_00063128;
-extern "C" u32 func_00045148(s32 a0, s32 a1, s32 a2) {
-    if (D_00063100 != 0) return 0x961E;
-    s32 *fac = func_00045C34();
-    if (fac == 0) return 0x9624;
-    D_00063100 = func_00045C40((Factory45C40 *)fac, a1, a2);
-    if (D_00063100 == 0) return 0x9624;
-    Deletable_45250 *cb = (Deletable_45250 *)operator new(0x38);
-    func_000448EC(cb, 0x32);
-    D_00063128 = cb;
-    if (cb == 0) return 0x9624;
-    if (func_00044BE4((MusicWorkerLoop *) cb) == 0) {
-        func_000460E0((Self460E0 *)fac, (Deletable_45250 *)D_00063100);
-        delete D_00063128;
-        D_00063128 = 0;
-        return 0x9624;
-    }
-    func_00052EF0((MusicMainObj *)D_00063100, (s32)D_00063128);
-    func_0001E42C((MusicThreadCtrl *) func_0001E318());
-    return 0;
-}
-#endif
 
-#if FW_VERSION == 152
-extern Deletable_45250 *D_00063128;
-extern "C" u32 func_00045148(s32 a0, s32 a1, s32 a2) {
-    if (D_00063100 != 0) return 0x961E;
-    s32 *fac = func_00045C34();
-    if (fac == 0) return 0x9624;
-    D_00063100 = func_00045C40((Factory45C40 *)fac, a1, a2);
-    if (D_00063100 == 0) return 0x9624;
-    Deletable_45250 *cb = (Deletable_45250 *)operator new(0x38);
-    func_000448EC(cb, 0x32);
-    D_00063128 = cb;
-    if (cb == 0) return 0x9624;
-    if (func_00044BE4((MusicWorkerLoop *) cb) == 0) {
-        func_000460E0((Self460E0 *)fac, (Deletable_45250 *)D_00063100);
-        delete D_00063128;
-        D_00063128 = 0;
-        return 0x9624;
-    }
-    func_00052EF0((MusicMainObj *)D_00063100, (s32)D_00063128);
-    func_0001E42C((MusicThreadCtrl *) func_0001E318());
-    return 0;
-}
-#endif
 
 #if FW_VERSION < 201
 extern Deletable_45250 *D_00063128;
