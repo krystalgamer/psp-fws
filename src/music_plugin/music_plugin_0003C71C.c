@@ -4,6 +4,13 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "music_plugin_decls.h"
+
+/* copy constructor of the pointer array: a second instance in 1.00, one for the whole module since 1.03 */
+#if FW_VERSION < 103
+#define VEC_COPY_1B184 func_0001B184
+#else
+#define VEC_COPY_1B184 func_0001AFE4
+#endif
 #include "music_plugin_playlist.h"
 
 #if FW_VERSION == 100
@@ -595,7 +602,7 @@ extern "C" void *func_0003D9AC(u8 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION < 201
-extern "C" void func_0001B184(void *, void *);
+extern "C" void VEC_COPY_1B184(void *, void *);
 extern "C" void *func_00031E7C(void *, u64);
 struct Stat3DA10 {
     u8 pad0[8];
@@ -624,7 +631,7 @@ struct Vec3DA10 {
 };
 struct Guard3DA10 {
     u8 buf[0x10];
-    Guard3DA10(void *p) { func_0001B184(this, p); }
+    Guard3DA10(void *p) { VEC_COPY_1B184(this, p); }
     ~Guard3DA10() { func_0001AE14((s32)this); }
 };
 struct Obj3DA10 {

@@ -765,7 +765,159 @@ extern "C" void func_00000180(paf::View *view) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin", func_00000180);
+// music_plugin.c:643
+#if FW_VERSION >= 150
+#define MUSIC_DB_LIMITS 0x100, 0x100, 500
+#elif FW_VERSION >= 103
+#define MUSIC_DB_LIMITS 100, 100, 500
+#else
+#define MUSIC_DB_LIMITS 0x80, 0x80, 100
+#endif
+extern paf::SurfaceRCPtr<paf::Surface> D_00064C60;
+#if FW_VERSION >= 150
+extern paf::SurfaceRCPtr<paf::Surface> D_00066974;
+extern paf::SurfacePool *D_00066810;
+#endif
+
+extern "C" void func_00000180(paf::View *view) {
+    D_00061DFC = view;
+    D_00061DFC->SetEventHandler(D_000613DC);
+    D_00061DFC->SetInterface(1, &D_00061574);
+    func_0001450C();
+#if FW_VERSION >= 150
+    D_00066810 = new paf::SurfacePool((void *) func_00015C0C(), 0xC0000, 0);
+#endif
+    D_00061E00 = paf::View::Find("system_plugin");
+    if (D_00061E00 != 0) {
+        D_00061E04 = (SkinOps0180 *) D_00061E00->GetInterface(1);
+        if (D_00061E04 != 0) {
+            D_00061E04->fn1C(D_00061DFC);
+            D_00061E04->fn20(D_00061DFC);
+        }
+    }
+    D_00061DFC->unkA8 = 0;
+    D_00061DFC->unkBC = 0;
+    D_00061DFC->unkB8 = 0;
+    paf::View *common = paf::View::Find("topmenu_plugin");
+    if (common != 0) {
+        D_00061E08 = common->GetInterface(1);
+    }
+#if FW_VERSION >= 150
+    s32 lang = 3;
+    s32 codePage = 1252;
+    if (paf::Framework::Instance()->unk90 == 0) {
+        codePage = 932;
+        lang = 0x90;
+    }
+    func_0001A87C(codePage);
+#else
+    s32 lang = paf::Framework::Instance()->unk90 == 0 ? 0x90 : 3;
+#endif
+    D_00061E10 = (s32) new Class_0005CE98();
+    D_00061E34 = (s32) new MusicDatabase(lang, MUSIC_DB_LIMITS);
+    D_00061E1C = (MusicPlayerObj *) new MusicPlayer((MusicDatabase *) D_00061E34);
+    func_0001C990((s32) D_00061E1C, (s32) func_00011558);
+    func_0001C9A0((s32) D_00061E1C, (s32) func_00011A74);
+    func_0001C9B0((s32) D_00061E1C, (s32) func_00011CF4);
+    func_0001C9C0((s32) D_00061E1C, (s32) func_00011FE4);
+    func_0001C980((s32) D_00061E1C, (s32) func_00011D40);
+    MusicPlayMode mode;
+    sceVshCommonUtil_741C9BE1(8, &mode, 8);
+    func_0001C918(D_00061E1C, mode.shuffle ^ 1);
+    func_0001C7C4((struct Obj_1C7C4 *) D_00061E1C, mode.repeat);
+    func_00013A34(D_00061E10, D_00061E34, (s32) D_00061E1C);
+    D_00061E4C[0] = D_00061DFC->GetTexture("music_tex_0");
+    D_00061E4C[1] = D_00061DFC->GetTexture("music_tex_1");
+    D_00061E4C[2] = D_00061DFC->GetTexture("music_tex_2");
+    D_00061E4C[3] = D_00061DFC->GetTexture("music_tex_3");
+    D_00061E4C[4] = D_00061DFC->GetTexture("music_tex_4");
+    D_00061E4C[5] = D_00061DFC->GetTexture("music_tex_5");
+    D_00061E4C[6] = D_00061DFC->GetTexture("music_tex_6");
+    D_00061E4C[7] = D_00061DFC->GetTexture("music_tex_7");
+    D_00061E4C[8] = D_00061DFC->GetTexture("music_tex_8");
+    D_00061E4C[9] = D_00061DFC->GetTexture("music_tex_9");
+    D_00061E74[0] = D_00061DFC->GetTexture("music_tex_0_shadow");
+    D_00061E74[1] = D_00061DFC->GetTexture("music_tex_1_shadow");
+    D_00061E74[2] = D_00061DFC->GetTexture("music_tex_2_shadow");
+    D_00061E74[3] = D_00061DFC->GetTexture("music_tex_3_shadow");
+    D_00061E74[4] = D_00061DFC->GetTexture("music_tex_4_shadow");
+    D_00061E74[5] = D_00061DFC->GetTexture("music_tex_5_shadow");
+    D_00061E74[6] = D_00061DFC->GetTexture("music_tex_6_shadow");
+    D_00061E74[7] = D_00061DFC->GetTexture("music_tex_7_shadow");
+    D_00061E74[8] = D_00061DFC->GetTexture("music_tex_8_shadow");
+    D_00061E74[9] = D_00061DFC->GetTexture("music_tex_9_shadow");
+    D_00061E9C[0] = D_00061DFC->GetTexture("music_tex_33k");
+    D_00061E9C[1] = D_00061DFC->GetTexture("music_tex_47k");
+    D_00061E9C[2] = D_00061DFC->GetTexture("music_tex_66k");
+    D_00061E9C[3] = D_00061DFC->GetTexture("music_tex_94k");
+    D_00061E9C[4] = D_00061DFC->GetTexture("music_tex_105k");
+    D_00061E9C[5] = D_00061DFC->GetTexture("music_tex_132k");
+    D_00061E9C[6] = D_00061DFC->GetTexture("music_tex_146k");
+    D_00061E9C[7] = D_00061DFC->GetTexture("music_tex_176k");
+    D_00061E9C[8] = D_00061DFC->GetTexture("music_tex_32k");
+    D_00061E9C[9] = D_00061DFC->GetTexture("music_tex_48k");
+    D_00061E9C[10] = D_00061DFC->GetTexture("music_tex_64k");
+    D_00061E9C[11] = D_00061DFC->GetTexture("music_tex_192k");
+    D_00061E9C[12] = D_00061DFC->GetTexture("music_tex_256k");
+    D_00061E9C[13] = D_00061DFC->GetTexture("music_tex_352k");
+    D_00061E9C[14] = D_00061DFC->GetTexture("music_tex_5.1ch");
+    D_00061E9C[15] = D_00061DFC->GetTexture("music_tex_5.1ch");
+    D_00061E9C[16] = D_00061DFC->GetTexture("music_tex_pcm_1.4m");
+    D_00061E9C[17] = D_00061DFC->GetTexture("music_tex_pcm_3m");
+    D_00061E9C[18] = D_00061DFC->GetTexture("music_tex_pcm_4.6m");
+    D_00061E9C[19] = D_00061DFC->GetTexture("music_tex_mp3");
+    D_00061EEC[0] = D_00061DFC->GetTexture("music_tex_33k_shadow");
+    D_00061EEC[1] = D_00061DFC->GetTexture("music_tex_47k_shadow");
+    D_00061EEC[2] = D_00061DFC->GetTexture("music_tex_66k_shadow");
+    D_00061EEC[3] = D_00061DFC->GetTexture("music_tex_94k_shadow");
+    D_00061EEC[4] = D_00061DFC->GetTexture("music_tex_105k_shadow");
+    D_00061EEC[5] = D_00061DFC->GetTexture("music_tex_132k_shadow");
+    D_00061EEC[6] = D_00061DFC->GetTexture("music_tex_146k_shadow");
+    D_00061EEC[7] = D_00061DFC->GetTexture("music_tex_176k_shadow");
+    D_00061EEC[8] = D_00061DFC->GetTexture("music_tex_32k_shadow");
+    D_00061EEC[9] = D_00061DFC->GetTexture("music_tex_48k_shadow");
+    D_00061EEC[10] = D_00061DFC->GetTexture("music_tex_64k_shadow");
+    D_00061EEC[11] = D_00061DFC->GetTexture("music_tex_192k_shadow");
+    D_00061EEC[12] = D_00061DFC->GetTexture("music_tex_256k_shadow");
+    D_00061EEC[13] = D_00061DFC->GetTexture("music_tex_352k_shadow");
+    D_00061EEC[14] = D_00061DFC->GetTexture("music_tex_5.1ch_shadow");
+    D_00061EEC[15] = D_00061DFC->GetTexture("music_tex_5.1ch_shadow");
+    D_00061EEC[16] = D_00061DFC->GetTexture("music_tex_pcm_1.4m_shadow");
+    D_00061EEC[17] = D_00061DFC->GetTexture("music_tex_pcm_3m_shadow");
+    D_00061EEC[18] = D_00061DFC->GetTexture("music_tex_pcm_4.6m_shadow");
+    D_00061EEC[19] = D_00061DFC->GetTexture("music_tex_mp3_shadow");
+    D_00061F3C = D_00061DFC->GetTexture("music_tex_track");
+    D_00061F40 = D_00061DFC->GetTexture("music_tex_track_back");
+    D_00061F44 = D_00061DFC->GetTexture("music_tex_track_focus");
+    D_00061F48 = D_00061DFC->GetTexture("music_tex_track_shadow");
+    D_00061F4C = D_00061DFC->GetTexture("music_tex_album");
+    D_00061F50 = D_00061DFC->GetTexture("music_tex_album_mp3");
+    D_00061F54 = D_00061DFC->GetTexture("music_tex_album_m3u");
+    D_00064C60 = D_00061DFC->GetTexture("music_tex_album_music");
+    D_00061F58 = D_00061DFC->GetTexture("music_tex_album_focus");
+    D_00061F5C = D_00061DFC->GetTexture("music_tex_album_shadow");
+    D_00061F60 = D_00061DFC->GetTexture("music_tex_load");
+#if FW_VERSION >= 150
+    D_00066974 = D_00061DFC->GetTexture("music_tex_load_focus");
+#endif
+    D_00061F64 = D_00061DFC->GetTexture("music_tex_load_shadow");
+    D_00061F68 = D_00061DFC->GetTexture("music_tex_thumb_default");
+    D_00061F6C = D_00061DFC->GetTexture("music_tex_broken");
+    D_00061F70 = D_00061DFC->GetTexture("music_tex_broken_focus");
+    D_00061F74 = D_00061DFC->GetTexture("music_tex_broken_shadow");
+    D_00061F78 = D_00061DFC->GetTexture("music_tex_unknown");
+    D_00061F7C = D_00061DFC->GetTexture("music_tex_unknown_focus");
+    D_00061F80 = D_00061DFC->GetTexture("music_tex_unknown_shadow");
+    D_00061F84 = D_00061DFC->GetTexture("music_tex_image_focus");
+    D_00061F88 = D_00061DFC->GetTexture("music_tex_image_shadow");
+    D_00061F8C = D_00061DFC->GetTexture("music_tex_line");
+    D_00061F90 = D_00061DFC->GetTexture("music_tex_line_shadow");
+    D_00061F94 = scePaf_BB3CBD19(D_00061DFC, "msgshare_info_none", -1);
+    D_00061F98 = scePaf_BB3CBD19(D_00061DFC, "msgshare_corrupted_data", -1);
+    D_00061F9C = scePaf_BB3CBD19(D_00061DFC, "msgshare_unsupported_data", -1);
+    D_00061FA0 = scePaf_BB3CBD19(D_00061DFC, "msgmusic_folder_info_track", -1);
+    D_00061FA4 = scePaf_BB3CBD19(D_00061DFC, "msgmusic_folder_info_tracks", -1);
+}
 #endif
 
 #if FW_VERSION >= 282
@@ -2124,6 +2276,3 @@ INCLUDE_ASM("nonmatchings/music_plugin", func_00001A8C);
 INCLUDE_ASM("nonmatchings/music_plugin", func_00001AE0);
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/music_plugin", D_00060014);
-#endif
