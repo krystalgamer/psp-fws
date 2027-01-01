@@ -310,7 +310,7 @@ typedef struct {
 
 /* "Semaphore" uid type data */
 typedef struct SceSema {
-    s32 unk0;
+    void *opt; /* 0x00: option pointer as passed in */
     s32 currentCount; /* 0x04 */
     s32 maxCount; /* 0x08 */
     s32 initCount; /* 0x0C */
@@ -318,7 +318,7 @@ typedef struct SceSema {
 
 /* "EventFlag" uid type data (partial) */
 typedef struct SceEventFlag {
-    u32 unk0; /* 0x00 */
+    void *opt; /* 0x00: option pointer as passed in */
     u32 currentPattern; /* 0x04 */
     u32 initPattern; /* 0x08 */
 } SceEventFlag;
@@ -499,7 +499,7 @@ typedef struct SceSysmemPartitionInfo {
 
 /* "Mbx" uid type data (partial) */
 typedef struct SceMbx {
-    u32 unk0;
+    void *opt;
     s32 numMessages; /* 0x04 */
     SceMbxMsgPacket *lastMessage; /* 0x08: messages form a ring; lastMessage->next is the first */
 } SceMbx;
