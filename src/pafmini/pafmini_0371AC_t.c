@@ -6,7 +6,7 @@
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION < 151
+#if FW_VERSION <= 152
 s32 func_00012988(s32 arg0, s32 arg1) {
     s32 var_a0;
     s32 var_a1;
@@ -108,6 +108,7 @@ int paf::Image::SetClip(const paf::ImageRect &r) {
     return 1;
 }
 
+#if FW_VERSION < 151
 int paf::Image::SetSubRect(const paf::ImageRect &r) {
     if (format == 0) goto fail;
     if (format == 4) goto fail;
@@ -129,6 +130,9 @@ fail:
 ok:
     return 1;
 }
+#else
+INCLUDE_ASM("nonmatchings/pafmini_0371AC_t", _ZN3paf5Image10SetSubRectERKNS_9ImageRectE);
+#endif
 
 s32 paf::Image::Copy() {
     s32 arg0 = (s32) this;

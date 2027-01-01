@@ -976,13 +976,13 @@ extern "C" s32 func_00035F3C(void *, u32, u32, void **, u32 *, u32 *, u32 *);
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_000364B0);
 
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00036710);
+INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00035B2C);
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_000364B0);
 
-INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00034F20);
+INCLUDE_ASM("nonmatchings/paf_00033ADC_t", func_00035B2C);
 #endif
 
 #if FW_VERSION < 200

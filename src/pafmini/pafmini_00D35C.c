@@ -28,7 +28,9 @@ void * RbNode_D35C::Fn_0000D35C() {
     }
     return y->parent;
 }
+#endif
 
+#if FW_VERSION <= 152
 struct RbNode_D3CC {
     RbNode_D3CC *parent;
     RbNode_D3CC *left;

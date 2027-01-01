@@ -104,3 +104,5 @@ scePaf_A6F1DBDD = 0;
 sceVshCommonGui_01B60A5C = _ZN3vsh11ContentInfo4HomeEff;
 func_000122D4 = _Z13func_000122D4PN3paf8PhWidgetEPNS_7PhEventEPv;
 func_00017E44 = vsh_3E00F3B4;
+_ZN3paf12PhXmList840C9ArrowMoveERK4vec4ff = _ZN3paf8PhXmList9ArrowMoveERK4vec4ff;
+_ZN3paf12PhXmList840C13SetArrowAlphaEfff = _ZN3paf8PhXmList13SetArrowAlphaEfff;

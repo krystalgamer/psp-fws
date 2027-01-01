@@ -5,7 +5,7 @@
 /* cflags[270,271]: -O2 -frename-registers -mno-split-addresses -mext */
 /* compiler[282,300,301,302,303,310,311,330,340,350,351,352]: 1.9.2 */
 /* cflags[282,300,301,302,303,310,311,330,340,350,351,352]: -O2 -frename-registers -mno-split-addresses -mext */
-/* cflags[152]: -O2 -frename-registers -mno-split-addresses -gstabs */
+/* cflags[152]: -O2 -frename-registers -mno-split-addresses -gstabs -fno-builtin-printf */
 /* cflags[151]: -O2 -frename-registers -mno-split-addresses -gstabs -fno-builtin-printf */
 /* cflags[150]: -O2 -frename-registers -mno-split-addresses -gstabs -fno-builtin-printf */
 /* cflags[100,102,103]: -O2 -mno-split-addresses -fno-builtin-printf */
@@ -192,16 +192,8 @@ INCLUDE_ASM("nonmatchings/init", func_000004B8);
 INCLUDE_RODATA("nonmatchings/init", D_00001E44);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 270
+#if FW_VERSION >= 201 && FW_VERSION < 270
 INCLUDE_ASM("nonmatchings/init", func_00000208);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/init", func_0000053C);
-
-s32 sceKernelApplicationType(void) {
-    return g_init.appType;
-}
 #endif
 
 #if FW_VERSION < 150
@@ -352,16 +344,39 @@ s32 func_00000488(const char *path, u8 *buf, s32 max) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 102 && FW_VERSION < 201
 static inline void PowerUnlock(void) {
+#if FW_VERSION == 152
+    if (g_init.unk174 != 0) {
+        if (sceKernelPowerUnlock(0) >= 0) {
+            g_init.unk174--;
+        }
+    }
+#else
     s32 ret = sceKernelPowerUnlock(0);
 
-    if (ret < 0)
+    if (ret < 0) {
         Kprintf("init.c:%s:sceKernelPowerUnlock failed 0x%08x\n", "PowerUnlock", ret);
+    }
+#endif
 }
+
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* 1.52 drops most of the messages and loads through the BootInitConfig calls */
+#if FW_VERSION == 152
+#define WARN(...)
+#define LOAD_MODULE(path, flags, opt) sceKernelLoadModuleBootInitConfig(path, flags, opt)
+#define LOAD_MODULE_BUFFER(size, buf, flags, opt) sceKernelLoadModuleBufferBootInitConfig(size, buf, flags, opt)
+#define LOAD_MODULE_BY_ID(fid, flags, opt) sceKernelLoadModuleByIDBootInitConfig(fid, flags, opt)
+#else
+#define WARN Kprintf
+#define LOAD_MODULE(path, flags, opt) sceKernelLoadModule(path, flags, opt)
+#define LOAD_MODULE_BUFFER(size, buf, flags, opt) sceKernelLoadModuleBuffer(buf, flags, opt)
+#define LOAD_MODULE_BY_ID(fid, flags, opt) sceKernelLoadModuleByID(fid, flags, opt)
+#endif
+
 s32 sceIoOpen(const char *file, s32 flags, s32 mode);
 s32 sceIoClose(s32 fd);
 s32 sceIoRead(s32 fd, void *buf, u32 size);
@@ -369,6 +384,8 @@ s64 sceIoLseek(s32 fd, s64 offset, s32 whence);
 s32 sceKernelLoadModule(const char *path, s32 flags, void *opt);
 s32 sceKernelLoadModuleBuffer(void *buf, s32 flags, SceKernelLMOption *opt);
 s32 sceKernelLoadModuleByID(s32 fid, s32 flags, SceKernelLMOption *opt);
+s32 sceKernelLoadModuleBufferBootInitConfig(u32 size, void *buf, s32 flags, SceKernelLMOption *opt);
+s32 sceKernelLoadModuleByIDBootInitConfig(s32 fid, s32 flags, SceKernelLMOption *opt);
 s32 sceKernelStartModule(s32 modid, s32 argsize, void *argp, s32 *status, void *opt);
 s32 sceKernelStopModule(s32 modid, s32 argsize, void *argp, s32 *status, void *opt);
 s32 sceKernelUnloadModule(s32 modid);
@@ -379,7 +396,7 @@ void *memmove(void *dst, const void *src, u32 n);
 static inline s32 loadStartAnchor(const char *path) {
     s32 ret, status;
 
-    ret = sceKernelLoadModule(path, 0, NULL);
+    ret = LOAD_MODULE(path, 0, NULL);
     func_00001330();
     if (ret >= 0) {
         ret = sceKernelStartModule(ret, 0, NULL, &status, NULL);
@@ -387,11 +404,15 @@ static inline s32 loadStartAnchor(const char *path) {
             return 0;
         }
     }
-    Kprintf("init.c:%s:sceKernelLoadModule failed: 0x%08x\n", "load_start_anchor", ret);
+    WARN("init.c:%s:sceKernelLoadModule failed: 0x%08x\n", "load_start_anchor", ret);
     return 0;
 }
 
+#if FW_VERSION == 152
+s32 func_00000208(SceKernelBootParam *bootInfo, const char *path, s32 type, s32 mode, s32 unload, u32 argsize, void *argp) {
+#else
 s32 func_00000248(SceKernelBootParam *bootInfo, const char *path, s32 type, s32 mode, s32 unload, u32 argsize, void *argp) {
+#endif
     SceKernelLMOption lmopt;
     s32 status;
     s32 modid = 0;
@@ -420,20 +441,20 @@ s32 func_00000248(SceKernelBootParam *bootInfo, const char *path, s32 type, s32 
                 if (type > 0) {
                     lmopt.mpidText = 2;
                     lmopt.mpidData = 2;
-                    modid = sceKernelLoadModuleByID(fd, 0, &lmopt);
+                    modid = LOAD_MODULE_BY_ID(fd, 0, &lmopt);
                 } else {
                     lmopt.mpidText = 1;
                     lmopt.mpidData = 1;
-                    modid = sceKernelLoadModuleByID(fd, 0, &lmopt);
+                    modid = LOAD_MODULE_BY_ID(fd, 0, &lmopt);
                 }
                 sceIoClose(fd);
                 if (modid < 0) {
-                    Kprintf("init.c:%s:error result=0x%08x [%s]\n", "load_start", modid, path);
+                    WARN("init.c:%s:error result=0x%08x [%s]\n", "load_start", modid, path);
                     return modid;
                 }
                 ret = sceKernelStartModule(modid, argsize, argp, &status, NULL);
                 if (ret < 0) {
-                    Kprintf("init.c:%s:sceKernelStartModule, modid=0x%08x, res=0x%x\n", "load_start", modid, ret);
+                    WARN("init.c:%s:sceKernelStartModule, modid=0x%08x, res=0x%x\n", "load_start", modid, ret);
                 }
             } else {
                 Kprintf("init.c:%s:Cannot open file [%s]: 0x%x\n", "load_start", path, fd);
@@ -441,7 +462,7 @@ s32 func_00000248(SceKernelBootParam *bootInfo, const char *path, s32 type, s32 
             }
             break;
         case 1:
-            modid = sceKernelLoadModule(path, 0, NULL);
+            modid = LOAD_MODULE(path, 0, NULL);
             if (modid < 0) {
                 Kprintf("init.c:%s:sceKernelLoadStartModuleByFileName failed 0x%08x\n", "load_start", modid);
                 return modid;
@@ -468,27 +489,27 @@ s32 func_00000248(SceKernelBootParam *bootInfo, const char *path, s32 type, s32 
                 buf = sceKernelGetBlockHeadAddr(blk);
                 n = sceIoRead(fd, buf, size);
                 if (n != size) {
-                    Kprintf("init.c:%s:sceIoRead failed 0x%x, name[%s]\n", "load_start", n, path);
+                    WARN("init.c:%s:sceIoRead failed 0x%x, name[%s]\n", "load_start", n, path);
                 } else {
-                    modid = sceKernelLoadModuleBuffer(buf, 0, &lmopt);
+                    modid = LOAD_MODULE_BUFFER(size, buf, 0, &lmopt);
                     if (modid <= 0) {
                         ret = modid;
                     } else {
                         ret = sceKernelStartModule(modid, argsize, argp, &status, NULL);
                         if (ret < 0) {
-                            Kprintf("init.c:%s:sceKernelStartModule, modid=0x%08x, res=0x%x\n", "load_start", modid, ret);
+                            WARN("init.c:%s:sceKernelStartModule, modid=0x%08x, res=0x%x\n", "load_start", modid, ret);
                         }
                     }
                 }
                 sceKernelFreePartitionMemory(blk);
                 sceIoClose(fd);
             } else {
-                Kprintf("init.c:%s:open failed: fd 0x%08x\n", "load_start", fd);
+                WARN("init.c:%s:open failed: fd 0x%08x\n", "load_start", fd);
                 ret = fd;
             }
             break;
         default:
-            Kprintf("init.c:%s:Unknown mode=%d\n", "load_start", mode);
+            WARN("init.c:%s:Unknown mode=%d\n", "load_start", mode);
             ret = 0x80020001;
             break;
         }
@@ -498,11 +519,11 @@ done:
         if (modid > 0) {
             ret = sceKernelStopModule(modid, 0, NULL, &status, NULL);
             if (ret < 0) {
-                Kprintf("init.c:%s:sceKernelStopModule failed 0x%08x\n", "load_start", ret);
+                WARN("init.c:%s:sceKernelStopModule failed 0x%08x\n", "load_start", ret);
             }
             ret = sceKernelUnloadModule(modid);
             if (ret < 0) {
-                Kprintf("init.c:%s:sceKernelUnloadModule failed 0x%08x\n", "load_start", ret);
+                WARN("init.c:%s:sceKernelUnloadModule failed 0x%08x\n", "load_start", ret);
             }
         }
     }
@@ -646,7 +667,7 @@ s32 func_00000720(s32 *arg0, const char *path, s32 type, s32 flag, s32 unload, u
 INCLUDE_RODATA("nonmatchings/init", D_0000213C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 /* returns to the VSH, which shows ERR */
 static inline s32 exitToVsh(u32 err) {
     SceInitVshArgs *p;
@@ -671,7 +692,11 @@ static inline s32 exitToVsh(u32 err) {
     g_init.vshParam.vshmainArgs = p;
     g_init.vshParam.configFile = "/kd/pspbtcnf.txt";
     g_init.vshParam.unk4 = 0;
+#if FW_VERSION == 152
+    sceKernelExitVSHKernel(&g_init.vshParam);
+#else
     sceKernelExitVSHVSH(&g_init.vshParam);
+#endif
     return 0;
 }
 
@@ -682,7 +707,7 @@ static inline void exitCheck(void) {
     if (id > 0) {
         p = (SceInitVshArgs *)sceKernelGetBlockHeadAddr(id);
         if (p->unk10 != 0) {
-            Kprintf("init.c:%s:ExitCheck failed 0x%08x\n", "ExitCheck", p->unk10);
+            WARN("init.c:%s:ExitCheck failed 0x%08x\n", "ExitCheck", p->unk10);
             exitToVsh(p->unk10);
         }
     }
@@ -706,19 +731,227 @@ static inline s32 clearFreeBlock(void)
     s32 ret;
     ret = sceKernelFillFreeBlock(1, 0);
     if (ret < 0)
-        Kprintf("init.c:%s:sceKernelFillFreeBlock(0x%x) failed 0x%08x\n", "ClearFreeBlock", 1, ret);
+        WARN("init.c:%s:sceKernelFillFreeBlock(0x%x) failed 0x%08x\n", "ClearFreeBlock", 1, ret);
     ret = sceKernelFillFreeBlock(5, 0);
     if (ret < 0)
-        Kprintf("init.c:%s:sceKernelFillFreeBlock(0x%x) failed 0x%08x\n", "ClearFreeBlock", 5, ret);
+        WARN("init.c:%s:sceKernelFillFreeBlock(0x%x) failed 0x%08x\n", "ClearFreeBlock", 5, ret);
     sceKernelVolatileMemUnlock(0);
     ret = sceKernelFillFreeBlock(2, 0);
     if (ret < 0)
-        Kprintf("init.c:%s:sceKernelFillFreeBlock(0x%x) failed 0x%08x\n", "ClearFreeBlock", 2, ret);
+        WARN("init.c:%s:sceKernelFillFreeBlock(0x%x) failed 0x%08x\n", "ClearFreeBlock", 2, ret);
     memset((void *)0x80010000, 0, 0x4000);
     return ret;
 }
 
 s32 func_00001474(SceKernelBootParam *bi);
+#endif
+
+#if FW_VERSION == 152
+s32 func_00001474(SceKernelBootParam *bi);
+s32 func_000015C8(SceKernelBootParam *info);
+s32 func_00001650(const char *path);
+s32 func_00001764(void *buf);
+s32 sceKernelIsDevelopmentToolMode(void);
+
+/* InitThreadEntry */
+void func_0000053C(SceSize args, void *argp) {
+    SceSysmemPartitionInfo partInfo;
+    SceSysmemPartitionInfo fixInfo;
+    SceSysmemPartitionInfo backupInfo;
+    s32 modStatus;
+    SceKernelBootParam *bootInfo;
+    SceUID threadId;
+    s32 foundMod = 0;
+    s32 curMod;
+    s32 i;
+    void *buf;
+    SceInitBootMod *mod;
+    SceKernelBootProtect *prot;
+    SceUID modId;
+
+    if (args < 8) {
+        return;
+    }
+    threadId = ((SceInitThreadArgs *)argp)->initThreadId;
+    bootInfo = ((SceInitThreadArgs *)argp)->bootInfo;
+    sceKernelWaitThreadEnd(threadId, NULL);
+    printf("devkit version 0x%08x\n", 0x01050200);
+    if (bootInfo->buildVersion != 0) {
+        printf("build version 0x%08x\n", bootInfo->buildVersion);
+    }
+    g_init.cbList = g_init.cbEnd = __builtin_alloca(bootInfo->numModules * 8);
+    g_init.cbList[0] = 0;
+    func_00001BB4(bootInfo);
+    switch (bootInfo->bootMode) {
+    case 1:
+    case 2:
+        mod = &bootInfo->modules[bootInfo->numModules - 1];
+        g_init.apitype = mod->bootData;
+        switch (g_init.apitype) {
+        case 0x121:
+        case 0x140:
+            g_init.appType = 0x110;
+            break;
+        case 0x110:
+        case 0x120:
+        case 0x122:
+        case 0x130:
+        case 0x131:
+        case 0x141:
+        case 0x142:
+            g_init.appType = 0x200;
+            break;
+        default:
+            g_init.appType = 0x100;
+            break;
+        }
+        break;
+    case 0:
+        mod = &bootInfo->modules[bootInfo->numModules - 1];
+        if (mod->attr & 2) {
+            g_init.apitype = mod->bootData;
+        }
+        if (sceKernelIsDevelopmentToolMode() == 0 || sceKernelDipsw(0x1D) == 1) {
+            g_init.appType = 0x100;
+        } else {
+            g_init.appType = 0x200;
+        }
+        break;
+    default:
+        g_init.appType = 0x100;
+        while (1) {
+        }
+    }
+    if (bootInfo->loadedModules < bootInfo->numModules) {
+        curMod = bootInfo->numModules;
+        partInfo.size = sizeof(SceSysmemPartitionInfo);
+        sceKernelQueryMemoryPartitionInfo(5, &partInfo);
+        for (i = bootInfo->loadedModules; i < bootInfo->numModules; i++) {
+            if (bootInfo->modules[i].attr & 1) {
+                curMod = i;
+                break;
+            }
+        }
+        buf = (void *)__builtin_allegrex_ext(partInfo.startAddr, 0, 29);
+        for (i = curMod; i < bootInfo->numModules; i++) {
+            mod = &bootInfo->modules[i];
+            if (isMoveNeeded(mod, &fixInfo)) {
+                memmove(buf, mod->buf, mod->size);
+                mod->buf = buf;
+                buf = (void *)((u32)buf + mod->size);
+                buf = (void *)((((u32)buf + 0x3F) >> 6) << 6);
+            }
+        }
+        for (i = bootInfo->numModules - 1; i >= curMod; i--) {
+            mod = &bootInfo->modules[i];
+            if (mod->attr & 2) {
+                s32 protId = bootInfo->modProtId;
+                foundMod = 1;
+                if (protId != -1) {
+                    void *paddr;
+                    prot = &bootInfo->protects[protId];
+                    paddr = (void *)prot->addr;
+                    mod->size = prot->size;
+                    mod->buf = paddr;
+                    if (prot->attr & 2) {
+                        mod->attr |= 4;
+                        g_init.fileName = mod->buf;
+                    }
+                }
+                protId = bootInfo->modArgProtId;
+                if (protId != -1) {
+                    prot = &bootInfo->protects[protId];
+                    mod->argPartId = prot->partId;
+                    mod->argSize = prot->size;
+                }
+            }
+            if (isBackupNeeded(mod, &backupInfo)) {
+                SceUID blockId = sceKernelAllocPartitionMemory(2, "backup area", 1, mod->size, NULL);
+                void *addr = (void *)sceKernelGetBlockHeadAddr(blockId);
+                memmove(addr, mod->buf, mod->size);
+                mod->buf = addr;
+                mod->bootData = blockId;
+            } else {
+                mod->bootData = 0;
+            }
+        }
+        while (bootInfo->loadedModules < bootInfo->numModules) {
+            mod = &bootInfo->modules[bootInfo->loadedModules];
+            if (mod->bootData != 0) {
+                sceKernelFreePartitionMemory(mod->bootData);
+            }
+            if (mod->attr & 2) {
+                memmove(&g_init.mod, mod, sizeof(SceInitBootMod));
+                mod = &g_init.mod;
+                func_00001474(bootInfo);
+                exitCheck();
+                if (sceKernelIsDevelopmentToolMode() != 0 && bootInfo->bootMode == 0 && sceKernelApplicationType() == 0x200) {
+                    modId = 0x80020001;
+                    goto loaded;
+                }
+                if (g_init.mod.attr & 4) {
+                    modId = func_00001650(g_init.mod.buf);
+                } else {
+                    modId = func_00001764(g_init.mod.buf);
+                }
+                if (modId < 0) {
+                    exitToVsh(modId);
+                }
+            } else if (mod->attr & 4) {
+                modId = sceKernelLoadModuleBootInitBtcnf(mod->buf, 0, NULL);
+            } else {
+                modId = sceKernelLoadModuleBufferBootInitBtcnf(mod->size, mod->buf, 0, NULL);
+            }
+        loaded:
+            if (mod->attr & 2) {
+                clearFreeBlock();
+                func_00001330();
+            }
+            if (modId >= 0) {
+                if (mod->argPartId != 0 && mod->argSize != 0) {
+                    modId = sceKernelStartModule(modId, mod->argSize, (void *)sceKernelGetBlockHeadAddr(mod->argPartId), &modStatus, NULL);
+                } else {
+                    modId = sceKernelStartModule(modId, 0, NULL, &modStatus, NULL);
+                }
+                if (modId < 0) {
+                    if (mod->attr & 2) {
+                        exitToVsh(modId);
+                    }
+                }
+            }
+            if (mod->argPartId != 0) {
+                sceKernelFreePartitionMemory(mod->argPartId);
+            }
+            bootInfo->loadedModules++;
+            if (mod->attr & 2) {
+                goto done_modules;
+            }
+        }
+    }
+done_modules:
+    func_00001474(bootInfo);
+    func_000015C8(bootInfo);
+    if (!foundMod) {
+        clearFreeBlock();
+    }
+    printf("Loading all modules ... Ready\n");
+    {
+        void (**ops)(s32) = (void (**)(s32))sceKernelDeci2pReferOperations();
+        if (ops != NULL) {
+            ops[2](2);
+        }
+    }
+    PowerUnlock();
+    sceKernelExitDeleteThread(0);
+}
+
+s32 sceKernelApplicationType(void) {
+    return g_init.appType;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+
 s32 func_000015C8(SceKernelBootParam *info);
 s32 func_00001784(SceKernelBootParam *info);
 
@@ -1665,7 +1898,44 @@ s32 sceKernelSetInitCallback(s32 (*cb)(s32, s32, s32), s32 pri, s32 *out) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/init", func_00001330);
+/* calls the registered init callbacks in priority order; the low two bits of an entry are its priority */
+s32 func_00001330(void) {
+    u32 *list = g_init.cbList;
+    u32 *cur;
+    u32 v;
+    s32 pri;
+
+    for (pri = 0; pri < 4; pri++) {
+        cur = list;
+        if (pri != 3) {
+            goto check;
+        }
+        for (g_init.cbList = NULL; *cur != 0;) {
+            v = *cur;
+            if ((v & 3) == pri) {
+                if (pri == 3) {
+                    ((s32 (*)(void *, s32, s32))(v & ~3))((u8 *)cur + 2, 0, 0);
+                } else {
+                    ((s32 (*)(void *, s32, s32))(v & ~3))(list, 1, 0);
+                }
+            }
+            cur += 2;
+        check:;
+        }
+        if (pri == 2) {
+            while (list < cur) {
+                cur -= 2;
+                if ((*cur & 3) == 3) {
+                    break;
+                }
+                *cur = 0;
+            }
+        }
+    }
+    sceKernelSetSystemStatus(0x20000);
+    PowerUnlock();
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -1773,22 +2043,185 @@ s32 func_000015C8(SceKernelBootParam *info) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/init", func_00001784);
+extern char D_00002B78[0x100];
+extern u32 D_00002B34;
+extern u32 D_00002C78;
 
-INCLUDE_RODATA("nonmatchings/init", D_00002A88);
+s32 look_ctype_table(s32);
+s32 sceKernelCheckPspConfig(void *buf, s32 size);
+s32 func_00001E80(const char *str, u32 *out);
+
+/* copies the file name at SRC (after blanks) to DST; returns the characters used */
+static inline s32 copyFileName(char *dst, const char *src, s32 len) {
+    s32 i;
+
+    for (i = 0; i < len; i++, src++) {
+        if (*src == ' ' || *src == '\t')
+            continue;
+        break;
+    }
+    goto check;
+    do {
+        if (!((look_ctype_table(*src) & 7) || *src == '.' || *src == '/' || *src == ':' || *src == '-' || *src == '_')) {
+            break;
+        }
+        *dst++ = *src++;
+        i++;
+    check:;
+    } while (i < len);
+    *dst = '\0';
+    return i;
+}
+
+s32 func_00001784(SceKernelBootParam *bootInfo) {
+    u32 argVal;
+    s32 blockId;
+    char *buf;
+    char *p;
+    char *end;
+    s32 len;
+    s32 skip = 0;
+
+    blockId = sceKernelAllocPartitionMemory(1, "SceInitUserConfigArea", 1, 0x2000, NULL);
+    if (blockId < 0) {
+        goto alloc_failed;
+    }
+    buf = (char *)sceKernelGetBlockHeadAddr(blockId);
+    len = func_00000488(g_init.file, (u8 *)buf, 0x1F00);
+    len = sceKernelCheckPspConfig(buf, len);
+    p = buf;
+    end = p + len;
+    while (p < end) {
+        goto check_text;
+        do {
+            p++;
+        check_text:;
+        } while (p < end && *p >= 0x20);
+    skip_eol:
+        if (p < end && *p < 0x20) {
+            p++;
+            goto skip_eol;
+        }
+    }
+    p = buf;
+    while (p < end) {
+        if (*p == '@') {
+            p++;
+            goto next_line;
+        }
+        if (*p == '!') {
+            p++;
+            goto next_line;
+        }
+        if (*p == '#') {
+            goto next_line;
+        }
+        {
+            s32 type = 0;
+            s32 flag = 0;
+            s32 unload = 0;
+            s32 dollar = 0;
+
+            while (1) {
+                switch (*p) {
+                case '%':
+                    type++;
+                    p++;
+                    continue;
+                case '$':
+                    dollar++;
+                    p++;
+                    continue;
+                case '+':
+                    flag++;
+                    p++;
+                    continue;
+                case '-':
+                    unload = 1;
+                    p++;
+                    continue;
+                default:
+                    goto end_prefix;
+                }
+            }
+        end_prefix:
+            switch (flag) {
+            case 0:
+            case 1:
+            case 2:
+                break;
+            case 3:
+                skip = 1;
+                break;
+            case 4:
+                skip = 0;
+                break;
+            case 5:
+            default:
+                goto done;
+            }
+            if (skip == 0 && flag < 3) {
+                s32 doLoad = 0;
+                switch (bootInfo->bootMode) {
+                case 0:
+                    if (dollar != 2)
+                        doLoad = 1;
+                    break;
+                case 1:
+                    if (dollar != 2)
+                        doLoad = 1;
+                    break;
+                case 2:
+                    if (dollar != 1)
+                        doLoad = 1;
+                    break;
+                default:
+                    doLoad = 1;
+                    break;
+                }
+                if (doLoad == 1) {
+                    p += copyFileName(D_00002B78, p, 0x100);
+                    D_00002B34 = 0;
+                    if (func_00001E80(p, &argVal) > 0) {
+                        D_00002B34 = 4;
+                        D_00002C78 = argVal;
+                    }
+                    if (D_00002B78[0] != 0) {
+                        s32 res = func_00000248(bootInfo, D_00002B78, type, flag, unload, D_00002B34, &D_00002C78);
+                        if (res < 0) {
+                            Kprintf("init.c:%s:load_start failed, [%s] res=0x%x, continue\n", "InitConfig", D_00002B78, res);
+                        }
+                    }
+                    if (type == 2) {
+                        goto done;
+                    }
+                }
+            }
+        }
+    next_line:
+        if (p < end && *p >= 0x20) {
+            p++;
+            goto next_line;
+        }
+    next_eol:
+        if (p < end && *p < 0x20) {
+            p++;
+            goto next_eol;
+        }
+    }
+done:
+    if (blockId > 0) {
+        sceKernelFreePartitionMemory(blockId);
+    }
+    return 0;
+
+alloc_failed:
+    Kprintf("init.c:%s:sceKernelAllocPartitionMemory failed 0x%08x\n", "InitConfig", blockId);
+    return blockId;
+}
 #endif
 
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/init", D_00002AB0);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/init", D_00002AC0);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
-extern char D_00002A88[];
-
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 sceKernelQueryBlockSize(void *addr);
 
 void func_00001BB4(SceKernelBootParam *info) {
@@ -1803,15 +2236,18 @@ void func_00001BB4(SceKernelBootParam *info) {
             break;
         case 2:
             if (prot->size != 0) {
-                SceUID id = sceKernelAllocPartitionMemory(1, "SceInitFileName", 1, prot->size, NULL);
+                id = sceKernelAllocPartitionMemory(1, "SceInitFileName", 1, prot->size, NULL);
                 if (id > 0) {
+                    void *src;
+
                     addr = sceKernelGetBlockHeadAddr(id);
-                    memmove(addr, (void *)prot->addr, prot->size);
+                    src = (void *)prot->addr;
+                    memmove(addr, src, prot->size);
                     prot->addr = (u32)addr;
                     prot->partId = id;
                     prot->attr |= 0x10000;
                 } else {
-                    Kprintf(D_00002A88, "ProtectHandling", id);
+                    WARN("init.c:%s:sceKernelAllocPartitionMemory failed 0x%08x\n", "ProtectHandling", id);
                 }
             }
             if (i == (u32)info->modProtId) {
@@ -1820,15 +2256,18 @@ void func_00001BB4(SceKernelBootParam *info) {
             break;
         case 0x100:
             if (prot->size != 0) {
-                SceUID id = sceKernelAllocPartitionMemory(1, "SceInitUserParam", 1, prot->size, NULL);
+                id = sceKernelAllocPartitionMemory(1, "SceInitUserParam", 1, prot->size, NULL);
                 if (id > 0) {
+                    void *src;
+
                     addr = sceKernelGetBlockHeadAddr(id);
-                    memmove(addr, (void *)prot->addr, prot->size);
+                    src = (void *)prot->addr;
+                    memmove(addr, src, prot->size);
                     prot->addr = (u32)addr;
                     prot->partId = id;
                     prot->attr |= 0x10000;
                 } else {
-                    Kprintf(D_00002A88, "ProtectHandling", id);
+                    WARN("init.c:%s:sceKernelAllocPartitionMemory failed 0x%08x\n", "ProtectHandling", id);
                 }
             }
             break;
@@ -1836,8 +2275,11 @@ void func_00001BB4(SceKernelBootParam *info) {
             if (prot->size != 0) {
                 id = sceKernelAllocPartitionMemory(1, "SceInitVSHParam", 1, prot->size, NULL);
                 if (id > 0) {
+                    void *src;
+
                     addr = sceKernelGetBlockHeadAddr(id);
-                    memmove(addr, (void *)prot->addr, prot->size);
+                    src = (void *)prot->addr;
+                    memmove(addr, src, prot->size);
                     prot->addr = (u32)addr;
                     prot->partId = id;
                     prot->attr |= 0x10000;
@@ -1847,7 +2289,7 @@ void func_00001BB4(SceKernelBootParam *info) {
                     addr->unk18 = 0;
                     sceKernelRegisterChunk(0, id);
                 } else {
-                    Kprintf(D_00002A88, "ProtectHandling", id);
+                    WARN("init.c:%s:sceKernelAllocPartitionMemory failed 0x%08x\n", "ProtectHandling", id);
                 }
             }
             break;
@@ -1870,8 +2312,6 @@ void func_00001BB4(SceKernelBootParam *info) {
         }
     }
 }
-#elif FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/init", func_00001BB4);
 #endif
 
 #if FW_VERSION == 152

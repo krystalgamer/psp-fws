@@ -5,7 +5,7 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct PngDec_52CB4 {
     u8 pad0[0x11];
     u8 f11;

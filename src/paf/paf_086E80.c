@@ -462,8 +462,8 @@ Class_0019A170::Class_0019A170(paf::PhWidget *parent, paf::PhAppear *appear) : p
 }
 
 Class_0019A170::~Class_0019A170() {
-    func_000E1520((s32) ((u8 *) this + 0x370));
-    func_00087510((s32) ((u8 *) this + 0x360));
+    func_000E1520((s32) (this->f370));
+    func_00087510((s32) (this->f360));
 }
 
 extern "C" s32 func_000DD220(void *, s32, s32);

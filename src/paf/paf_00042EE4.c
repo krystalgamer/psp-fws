@@ -4,7 +4,7 @@
 #include "common.h"
 #include "paf_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 struct VO { void **vt_00042EE4; };
 struct VO_Holder_42EE4 {
     VO *obj;

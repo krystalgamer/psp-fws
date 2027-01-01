@@ -5,7 +5,7 @@
 #include "common.h"
 #include "pafmini_decls.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" int func_00018F1C(void *);
 int paf::Image::UnLoad() {
     int a = func_00018F1C((char *)this + 4);
