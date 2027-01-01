@@ -2440,7 +2440,39 @@ s32 Self35CC8::SortPlaylists() {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0002FBCC", func_00035AE0);
+extern "C" s32 sce_paf_private_tolower(s32);
+struct PathList35AE0 {
+    u8 pad0[0x8C];
+    s32 rootLen;
+};
+static inline s32 ComparePath35AE0(const char *s1, const char *s2) {
+    s32 cmp = sce_paf_private_strcasecmp((s32) s1, (s32) s2);
+    if (cmp != 0) {
+        return cmp;
+    }
+    return sce_paf_private_strcmp((s32) s1, (s32) s2);
+}
+/* compares two paths without the root both start with */
+extern "C" s32 func_00035AE0(PathList35AE0 *list, const char *a, const char *b) {
+    if (a == 0 || b == 0) {
+        return 0;
+    }
+    const char *s1 = a + list->rootLen;
+    if (*s1 == '/') {
+        s1++;
+    }
+    const char *s2 = b + list->rootLen;
+    if (*s2 == '/') {
+        s2++;
+    }
+    s32 cmp = sce_paf_private_tolower(*s1) - sce_paf_private_tolower(*s2);
+    if (cmp == 0) {
+        if (*s1 != 0 && *s2 != 0) {
+            cmp = ComparePath35AE0(s1, s2);
+        }
+    }
+    return cmp;
+}
 #endif
 
 #if FW_VERSION == 150
