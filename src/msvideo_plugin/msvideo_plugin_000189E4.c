@@ -1181,7 +1181,26 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_000481D0);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001C6B0);
+/* opens an icon and scales it; only 160x120 ones are accepted */
+extern "C" void *func_0001C6B0(const char *path, s32 w, s32 h) {
+    paf::Image *o = 0;
+    if (path) {
+        o = paf::Image::Open(path, 0, (paf::ImageFormat)0, 0, 0);
+        if (o) {
+            if (o->info.GetType() == 2 && o->GetExtent().w == 160 && o->GetExtent().h == 120) {
+                paf::ImageExtent e;
+                e.w = w;
+                e.h = h;
+                o->SetExtent(e, (paf::OpResizeType)0);
+                o->Load(true);
+                return o;
+            }
+            delete o;
+            o = 0;
+        }
+    }
+    return o;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1303,7 +1322,26 @@ struct RCPtr200C0 {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001C6B0);
+/* opens an icon and scales it; only 160x120 ones are accepted */
+extern "C" void *func_0001C6B0(const char *path, s32 w, s32 h) {
+    paf::Image *o = 0;
+    if (path) {
+        o = paf::Image::Open(path, 0, (paf::ImageFormat)0, 0, 0);
+        if (o) {
+            if (o->info.GetType() == 2 && o->GetExtent().w == 160 && o->GetExtent().h == 120) {
+                paf::ImageExtent e;
+                e.w = w;
+                e.h = h;
+                o->SetExtent(e, (paf::OpResizeType)0);
+                o->Load(true);
+                return o;
+            }
+            delete o;
+            o = 0;
+        }
+    }
+    return o;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

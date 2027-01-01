@@ -151,6 +151,16 @@ class ImageExtent { public: s32 w; s32 h; };
 class Image {
 public:
     struct ImageBuffer { void *ptr; u32 size; };
+    struct ImageInfo {
+        ImageExtent extent;
+        u8 pad8[0x2C];
+        s32 type;               /* the ImageFormat it was opened as */
+        ImageExtent GetExtent() const { return extent; }
+        s32 GetType() const { return type; }
+    };
+    u8 pad0[0x2C];
+    ImageInfo info;
+    ImageExtent GetExtent() const { return info.GetExtent(); }
     ~Image();
     static Image *Open(const char *, void *, ImageFormat, unsigned int, unsigned int);
     int SetExtent(const ImageExtent &, OpResizeType);
@@ -3464,7 +3474,8 @@ struct Unk_D_000663E8 {
     u8 pad35[0xE];
     u8 unk43;
 #ifdef __cplusplus
-    u8 pad44[0x15];
+    u8 pad44[0x14];
+    bool m58;
     bool m59;
     u8 pad5A;
     bool m5B;
