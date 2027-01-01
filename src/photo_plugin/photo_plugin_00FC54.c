@@ -653,7 +653,99 @@ canceled:
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_00FC54", func_00011E20);
+/* the decoded image of `entry`: from the image cache (a copy of it unless `cached`), or read from the file, where the EXIF
+   thumbnail is taken instead when it is large enough and has the picture's aspect ratio */
+extern "C" paf::Image *func_00011E20(const struct PhEntry11E20 *entry, s32 arg1, void *job) {
+    u8 cached = (u8) arg1;
+
+    PhMapIter11E20 it;
+    ((void (*)(PhMapIter11E20 *, VMap *, const PhEntry11E20 *)) func_00012CB4)(&it, (VMap *) &D_0002554C, entry);
+    PhMapIter11E20 end(0);
+    if (it.node != end.node) {
+        paf::Image *hit = it.node->kv.img;
+        if (!cached) {
+            return hit->Copy();
+        }
+        return hit;
+    }
+    if (Job_isCanceled((s32) job)) {
+        return 0;
+    }
+
+    paf::Image *img = paf::Image::Open(entry->name, D_00024738, (paf::ImageFormat) 0, 0, 0);
+    if (Job_isCanceled((s32) job)) {
+        goto canceled;
+    }
+    {
+        PhExif *exif = func_0002BF84(entry->name);
+        if (exif != NULL) {
+            PhMapVal *tagOff = exif->Find2(0x201);
+            PhMapVal *tagLen = exif->Find2(0x202);
+            if (tagOff != NULL && tagLen != NULL && !exif->HasSonyMark()) {
+                u32 off = (u32) func_0002CAA8((Unk_func_0002CAA8_0 *) tagOff);
+                u32 len = (u32) func_0002CAA8((Unk_func_0002CAA8_0 *) tagLen);
+                if (exif->tiffPos != 0) {
+                    paf::Image *thumb = paf::Image::Open(entry->name, D_00024738, (paf::ImageFormat) 0, exif->tiffPos + off, len);
+                    if (thumb != NULL) {
+                        paf::ImageExtent te = thumb->GetOriginalExtent();
+                        if (te.w >= entry->unk14 && te.h >= entry->unk18) {
+                            if (img != NULL) {
+                                paf::ImageExtent ie = img->GetOriginalExtent();
+                                if (te.w * ie.h == te.h * ie.w && (te.w < ie.w || te.h < ie.h)) {
+                                    img->~Image();
+                                    ::operator delete(img);
+                                    img = thumb;
+                                }
+                            }
+                        }
+                        if (img != thumb) {
+                            delete thumb;
+                        }
+                    }
+                }
+            }
+            delete exif;
+        }
+    }
+    if (Job_isCanceled((s32) job)) {
+        goto canceled;
+    }
+    if (img != NULL) {
+        if (entry->w2 > 0 && entry->w3 > 0) {
+            img->SetSubRect(paf::ImageRect(entry->w0, entry->w1, entry->w2, entry->w3));
+        }
+
+        s32 ew = entry->unk14;
+        if (entry->unk1C) {
+            ew += 2;
+        }
+        s32 eh = entry->unk18;
+        if (entry->unk1C) {
+            eh += 2;
+            img->SetExtent(paf::ImageExtent(ew, eh), (paf::OpResizeType) 0);
+        } else {
+            img->SetExtent(paf::ImageExtent(ew, eh), (paf::OpResizeType) 1);
+        }
+        img->SetCancelFunc((bool (*)(void *)) func_00012680, job);
+        if (!img->Load(false)) {
+            goto canceled;
+        }
+        if (Job_isCanceled((s32) job)) {
+            goto canceled;
+        }
+        if (entry->unk1C) {
+            scePaf_891B7F7F(img);
+        }
+    }
+    return img;
+
+canceled:
+    if (img != NULL) {
+        img->~Image();
+        ::operator delete(img);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -684,11 +776,10 @@ s32 func_00012230(PhotoObj *arg0, s32 arg1) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 s32 func_00012230(PhotoObj *arg0, s32 arg1) {
-    s32 temp_v0;
+    paf::Image *img = func_00011E20(arg0->unk00, (s32) ((PhotoFlags *)arg0)->unk10, (void *) arg1);
 
-    temp_v0 = func_00011E20(arg0->unk00, (s32) ((PhotoFlags *)arg0)->unk10, arg1);
-    arg0->unk08 = temp_v0;
-    return temp_v0 == 0;
+    arg0->unk08 = (s32) img;
+    return img == NULL;
 }
 
 /* a decoding job is done: keep the image in the cache (at most 2 MB in all, the oldest ones go) and call the owner */

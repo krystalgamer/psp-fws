@@ -571,4 +571,3 @@ void func_000082D0(void) {
     func_00000054(intr);
 }
 
-INCLUDE_ASM("nonmatchings/deci2p_uartif", func_00008304);

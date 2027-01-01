@@ -1,11 +1,10 @@
 /* lang: c++ */
-/* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
-/* cflags[150]: -O2 -ffunction-sections -fno-merge-constants */
-/* cflags[100-103]: -O2 -ffunction-sections -fno-merge-constants */
+/* cst[100,103,150,152]: unmerged */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "photo_plugin_decls.h"
+#include "likely.h"
 
 /* the module's instance of the paf smart pointer for Rc_00003814 (explicit specializations, defined below) */
 template <> void paf::SurfaceRCPtr<Rc_00003814>::AddRef();
@@ -133,7 +132,102 @@ extern "C" void func_00000180(s32 widget, PhotoEvent *event) {
     }
 }
 #else
+#if FW_VERSION < 201
+extern "C" void func_00000180(s32 widget, PhotoEvent *event) {
+    if (event->type != 0x401) {
+        return;
+    }
+    if (event->unk0C != 0) {
+        return;
+    }
+    bool viewing = D_00031B40 != NULL;
+    bool barHidden = false;
+    if (D_00031B40 != NULL && D_00031B40->unk1C != 0) {
+        barHidden = true;
+    }
+    if (PhGetSlideShow() != NULL) {
+        func_00020F80(0, 1);
+    } else if (D_00031B40 != NULL) {
+        func_00003C40(D_00031B40);
+        delete D_00031B40;
+        D_00031B40 = NULL;
+    }
+#if FW_VERSION >= 150
+    bool enter = false;
+    bool back = false;
+#endif
+    if (D_00031B44 != 0) {
+#if FW_VERSION >= 150
+        back = true;
+#endif
+        func_00020250((void *) D_00031B44);
+        operator delete((void *) D_00031B44);
+        D_00031B44 = 0;
+    }
+    if (D_00031B48 != NULL) {
+#if FW_VERSION >= 150
+        back = true;
+#endif
+        D_00031B48->Term();
+        operator delete(D_00031B48);
+        D_00031B48 = NULL;
+    }
+#if FW_VERSION < 150
+    D_00031B30->PageClose("delete_page");
+    D_00031B30->PageClose("error_dialog_page");
+    vsh::ShowButtonNavigation_Enter(false);
+    vsh::ShowButtonNavigation_Back(false);
+#else
+    if (D_00031B30->FindWidget("delete_page") != NULL) {
+        enter = true;
+        back = true;
+    }
+    D_00031B30->PageClose("delete_page");
+    if (D_00031B30->FindWidget("error_dialog_page") != NULL) {
+        back = true;
+    }
+    D_00031B30->PageClose("error_dialog_page");
+    if (enter) {
+        vsh::ShowButtonNavigation_Enter(false);
+    }
+    if (back) {
+        vsh::ShowButtonNavigation_Back(false);
+    }
+#endif
+    if (D_00031B3C != NULL) {
+        func_0000E904((PhListOwner2 *) D_00031B3C, 0);
+        delete D_00031B3C;
+        D_00031B3C = NULL;
+    }
+    if (D_00031B38 != NULL) {
+        func_0000F680(D_00031B38, 0);
+        delete D_00031B38;
+        D_00031B38 = NULL;
+    }
+    if (likely(D_000248E8 != NULL)) {
+        func_0001B8BC();
+    }
+    func_00011714();
+    if (viewing) {
+        paf::View *host = (paf::View *) paf::View::Find(D_0002E540);
+        if (host != NULL) {
+            PhHostIface *i = (PhHostIface *) host->GetInterface(1);
+            if (i != NULL) {
+                if (barHidden) {
+                    i->ShowTime(1, 200.0f);
+                }
+                i->ShowBar(1, 200.0f);
+            }
+        }
+    }
+    PhotoMode *t = (PhotoMode *) func_00012DE4();
+    if (t != NULL) {
+        t->cb(2);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00000180);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -144,8 +238,6 @@ INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002E540);
 // symbol: func_00000300
 extern "C" void scePaf_98A6C193(paf::PhXmList *l, const paf::SurfaceRCPtr<paf::Surface> &tex,
                      const paf::SurfaceRCPtr<paf::Surface> &tex2, const vec4 &a, const vec4 &b, int x, int y);
-/* -1.0f (a literal placed with the later functions' rodata) */
-extern const float D_0002EE18;
 extern "C" void func_00000300(paf::PhWidget *w);
 #endif
 
@@ -157,8 +249,8 @@ extern "C" void func_00000300(paf::PhWidget *w) {
         paf::SurfaceRCPtr<paf::Surface> tex = v->GetTexture("tex_playing");
         paf::SurfaceRCPtr<paf::Surface> tex2 = v->GetTexture("tex_playing_shadow");
 
-        scePaf_98A6C193(l, tex, tex2, vec4(D_0002EE18, D_0002EE18, D_0002EE18, D_0002EE18),
-                        vec4(D_0002EE18, D_0002EE18, D_0002EE18, D_0002EE18), 60, 30);
+        scePaf_98A6C193(l, tex, tex2, vec4(-1.0f, -1.0f, -1.0f, -1.0f),
+                        vec4(-1.0f, -1.0f, -1.0f, -1.0f), 60, 30);
     }
 }
 
@@ -303,8 +395,8 @@ void func_00000300(paf::PhWidget *w) {
     paf::SurfaceRCPtr<paf::Surface> tex = D_00031B30->GetTexture("tex_listitem_playing");
     paf::SurfaceRCPtr<paf::Surface> none(0);
 
-    scePaf_98A6C193(l, tex, none, vec4(D_0002EE18, D_0002EE18, D_0002EE18, D_0002EE18),
-                    vec4(D_0002EE18, D_0002EE18, D_0002EE18, D_0002EE18), 60, 30);
+    scePaf_98A6C193(l, tex, none, vec4(-1.0f, -1.0f, -1.0f, -1.0f),
+                    vec4(-1.0f, -1.0f, -1.0f, -1.0f), 60, 30);
 }
 #endif
 
@@ -318,8 +410,8 @@ extern "C" void func_00000300(paf::PhWidget *w) {
             paf::SurfaceRCPtr<paf::Surface> tex = v->GetTexture("tex_playing");
             paf::SurfaceRCPtr<paf::Surface> tex2 = v->GetTexture("tex_playing_shadow");
 
-            scePaf_98A6C193(l, tex, tex2, vec4(D_0002EE18, D_0002EE18, D_0002EE18, D_0002EE18),
-                            vec4(D_0002EE18, D_0002EE18, D_0002EE18, D_0002EE18), 60, 30);
+            scePaf_98A6C193(l, tex, tex2, vec4(-1.0f, -1.0f, -1.0f, -1.0f),
+                            vec4(-1.0f, -1.0f, -1.0f, -1.0f), 60, 30);
         }
     }
 }
@@ -626,7 +718,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002EDC0);
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002EDE4);
 
 #if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/photo_plugin", D_00024614);
+INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002EDEC);
 #endif
 
 #if FW_VERSION >= 150
@@ -639,15 +731,11 @@ INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002EDFC);
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002EE00);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/photo_plugin", D_00024630);
-#endif
-
 #if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002EE0C);
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002EE14);
 #endif
 
@@ -655,7 +743,9 @@ INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002EE14);
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002FD84);
 #endif
 
+#if FW_VERSION >= 201
 INCLUDE_RODATA("nonmatchings/photo_plugin", D_0002EE18);
+#endif
 
 #if FW_VERSION == 100
 void func_000007B0(s32 widget, PhotoObj *event) {
@@ -2318,7 +2408,50 @@ void func_00003224(paf::View *view) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin", func_000030E0);
+extern "C" void func_000030E0(void) {
+    bool b = D_000246FC;
+
+    vsh::RebootSafeMemory::SetBlock((vsh::RebootSafeMemory::Block) 1, &b, 1);
+    if (D_00031B40 != NULL) {
+        if (D_00031B40->unk1C == 0) {
+            PhotoMode *t = (PhotoMode *) func_00012DE4();
+            if (t != NULL) {
+                t->Fade(1, 1, 99.9f);
+            }
+        }
+        if (PhGetSlideShow() != NULL) {
+            func_00020F80(0, 1);
+        } else {
+            func_00003C40(D_00031B40);
+            delete D_00031B40;
+            D_00031B40 = NULL;
+        }
+        paf::View *host = (paf::View *) paf::View::Find(D_0002E540);
+        if (host != NULL) {
+            PhHostIface *i = (PhHostIface *) host->GetInterface(1);
+            if (i != NULL) {
+                i->ShowBar(1, 200.0f);
+            }
+        }
+    }
+    if (D_00031B3C != NULL) {
+        func_0000E904((PhListOwner2 *) D_00031B3C, 0);
+        delete D_00031B3C;
+        D_00031B3C = NULL;
+    }
+    if (D_00031B38 != NULL) {
+        func_0000F680(D_00031B38, 0);
+        delete D_00031B38;
+        D_00031B38 = NULL;
+    }
+    D_00031B30->PageClose(D_0002EDEC);
+    if (likely(D_000248E8 != NULL)) {
+        func_0001B8BC();
+    }
+    func_00011714();
+    func_00011690();
+    D_00031B30 = 0;
+}
 
 void func_000032A4(void) {
 
@@ -2358,7 +2491,25 @@ void func_00003264(void) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin", func_00002F24);
+extern "C" void func_00002F24(paf::View *view) {
+    paf::View *host = (paf::View *) paf::View::Find(D_0002E540);
+
+    if (host == NULL) {
+        return;
+    }
+    PhHostIface *i = (PhHostIface *) host->GetInterface(1);
+    if (i != NULL && i->IsReady() == 0) {
+        PhotoMode *t = (PhotoMode *) func_00012DE4();
+        if (t != NULL) {
+            t->cb(2);
+        }
+        return;
+    }
+    paf::View::Argument arg = view->GetArg(D_0002EDE4);
+    func_00002B70(arg);
+    Str_0000389C &s = *(Str_0000389C *) arg.str;
+    s.~Str_0000389C();
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 280
@@ -2366,7 +2517,54 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_000034B0);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION < 201
+extern "C" void func_00003570(void) {
+    bool b = D_000246FC;
+
+    vsh::RebootSafeMemory::SetBlock((vsh::RebootSafeMemory::Block) 1, &b, 1);
+    if (D_00031B40 != NULL) {
+        if (D_00031B40->unk1C == 0) {
+            PhotoMode *t = (PhotoMode *) func_00012DE4();
+            if (t != NULL) {
+                t->Fade(1, 1, 99.9f);
+            }
+        }
+        if (PhGetSlideShow() != NULL) {
+            func_00020F80(0, 1);
+        } else {
+            func_00003C40(D_00031B40);
+            delete D_00031B40;
+            D_00031B40 = NULL;
+        }
+        paf::View *host = (paf::View *) paf::View::Find(D_0002E540);
+        if (host != NULL) {
+            PhHostIface *i = (PhHostIface *) host->GetInterface(1);
+            if (i != NULL) {
+                i->ShowBar(1, 200.0f);
+            }
+        }
+    }
+    if (D_00031B3C != NULL) {
+        func_0000E904((PhListOwner2 *) D_00031B3C, 0);
+        delete D_00031B3C;
+        D_00031B3C = NULL;
+    }
+    if (D_00031B38 != NULL) {
+        func_0000F680(D_00031B38, 0);
+        delete D_00031B38;
+        D_00031B38 = NULL;
+    }
+    D_00031B30->PageClose(D_0002EDEC);
+    if (likely(D_000248E8 != NULL)) {
+        func_0001B8BC();
+    }
+    func_00011714();
+    func_00011690();
+    D_00031B30 = 0;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin", func_00003570);
+#endif
 #endif
 
 #if FW_VERSION >= 350

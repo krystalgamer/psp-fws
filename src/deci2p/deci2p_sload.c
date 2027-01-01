@@ -42,6 +42,13 @@ enum {
 #define SLOAD_QUEUE_SIZE 64
 #define SLOAD_HDR_WORDS (sizeof(SloadHdr) / sizeof(u32))
 
+/* a change of a module, told to the host */
+typedef struct SloadEvent {
+    SceUID id;
+    s32 event;
+    u32 arg;
+} SloadEvent;
+
 typedef struct Sload {
     s32 sock;
     s32 unk04;
@@ -83,7 +90,7 @@ void func_0000EC5C(Sload *sl, SceUID id, s32 event, u32 arg);
 void func_0000ED2C(Sload *sl, SceUID id, s32 event, u32 arg);
 void func_0000EE5C(Sload *sl, void *buf, s32 cnt);
 void func_0000EEF4(Sload *sl);
-void func_0000EF1C(Sload *sl, void *buf, s32 cnt);
+void func_0000EF1C(Sload *sl, u32 *buf, s32 cnt);
 
 s32 sceKernelCreateThread(const char *name, s32 (*entry)(SceSize args, void *argp), s32 prio, SceSize stackSize, u32 attr, void *opt);
 s32 sceKernelStartThread(SceUID thid, SceSize args, void *argp);
@@ -434,7 +441,7 @@ void func_0000E700(Sload *sl, s32 isThread) {
         return;
     }
     sl->sendCnt = 0;
-    func_0000EF1C(sl, &sl->sendHdr, SLOAD_HDR_WORDS);
+    func_0000EF1C(sl, (u32 *)&sl->sendHdr, SLOAD_HDR_WORDS);
     switch (sl->sendHdr.code) {
     case SLOAD_LIST_REPLY:
         module = sceKernelQueryLoadCoreCB()->modules;
@@ -489,7 +496,7 @@ void func_0000E700(Sload *sl, s32 isThread) {
         }
         break;
     case SLOAD_EVENT:
-        func_0000EF1C(sl, &sl->sendInfo, 1);
+        func_0000EF1C(sl, (u32 *)&sl->sendInfo, 1);
         break;
     default:
         sceDeci2pExPanic("SLOAD load_request_send: unknown reply code 0x%x.\n", sl->sendHdr.code);
@@ -509,18 +516,94 @@ void func_0000E700(Sload *sl, s32 isThread) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/deci2p_sload", func_0000E9B0);
+void func_0000E9B0(Sload *sl, s32 result) {
+    SloadHdr reply;
+    s32 intr = func_00000000();
 
-INCLUDE_ASM("nonmatchings/deci2p_sload", func_0000EAB0);
+    clearMemory(&reply, sizeof(reply));
+    reply = sl->command;
+    reply.deci2p.len = sizeof(reply);
+    reply.deci2p.src = sl->command.deci2p.dst;
+    reply.deci2p.dst = sl->command.deci2p.src;
+    reply.result = result;
+    reply.code = SLOAD_LOAD_REPLY;
+    clearMemory(&sl->command, 8);
+    func_0000EE5C(sl, &reply, SLOAD_HDR_WORDS);
+    sl->pending++;
+    func_0000E700(sl, 1);
+    func_0000002C(intr);
+}
+
+void func_0000EAB0(Sload *sl, s32 result) {
+    SloadHdr reply;
+    s32 intr = func_00000000();
+
+    clearMemory(&reply, sizeof(reply));
+    reply = sl->command;
+    reply.deci2p.len = sizeof(reply);
+    reply.deci2p.src = sl->command.deci2p.dst;
+    reply.deci2p.dst = sl->command.deci2p.src;
+    reply.result = result;
+    reply.code = SLOAD_STOP_REPLY;
+    clearMemory(&sl->command, 8);
+    func_0000EE5C(sl, &reply, SLOAD_HDR_WORDS);
+    sl->pending++;
+    func_0000E700(sl, 1);
+    func_0000002C(intr);
+}
 
 /* reply from the handler */
-INCLUDE_ASM("nonmatchings/deci2p_sload", func_0000EBB0);
+void func_0000EBB0(Sload *sl, SloadHdr *request, s32 code, s32 result) {
+    SloadHdr reply;
+
+    clearMemory(&reply, sizeof(reply));
+    reply = *request;
+    reply.deci2p.len = sizeof(reply);
+    reply.deci2p.src = request->deci2p.dst;
+    reply.deci2p.dst = request->deci2p.src;
+    reply.result = result;
+    reply.code = code;
+    func_0000EE5C(sl, &reply, SLOAD_HDR_WORDS);
+    func_0000EEF4(sl);
+}
 
 /* tell a change of a module, from the thread */
-INCLUDE_ASM("nonmatchings/deci2p_sload", func_0000EC5C);
+void func_0000EC5C(Sload *sl, SceUID id, s32 event, u32 arg) {
+    SloadEvent ev = {id, event, arg};
+    SloadHdr reply;
+    s32 intr = func_00000000();
+
+    clearMemory(&reply, sizeof(reply));
+    reply.deci2p.len = sizeof(reply) + sizeof(ev.arg);
+    reply.deci2p.src = DECI2P_NODE_KERNEL;
+    reply.deci2p.dst = DECI2P_NODE_HOST;
+    reply.deci2p.proto = DECI2P_PROTO_SLOAD;
+    reply.result = ev.event;
+    reply.code = SLOAD_EVENT;
+    reply.id = ev.id;
+    func_0000EE5C(sl, &reply, SLOAD_HDR_WORDS);
+    func_0000EE5C(sl, &ev.arg, 1);
+    sl->pending++;
+    func_0000E700(sl, 1);
+    func_0000002C(intr);
+}
 
 /* tell a change of a module, from the handler */
-INCLUDE_ASM("nonmatchings/deci2p_sload", func_0000ED2C);
+void func_0000ED2C(Sload *sl, SceUID id, s32 event, u32 arg) {
+    SloadHdr reply;
+
+    clearMemory(&reply, sizeof(reply));
+    reply.deci2p.len = sizeof(reply) + sizeof(arg);
+    reply.deci2p.src = DECI2P_NODE_KERNEL;
+    reply.deci2p.dst = DECI2P_NODE_HOST;
+    reply.deci2p.proto = DECI2P_PROTO_SLOAD;
+    reply.result = event;
+    reply.code = SLOAD_EVENT;
+    reply.id = id;
+    func_0000EE5C(sl, &reply, SLOAD_HDR_WORDS);
+    func_0000EE5C(sl, &arg, 1);
+    func_0000EEF4(sl);
+}
 
 SceModule *func_0000EDD0(SceUID id) {
     SceModule *module = sceKernelQueryLoadCoreCB()->modules;
@@ -573,7 +656,20 @@ void func_0000EEF4(Sload *sl) {
 }
 
 /* take words out of the queue */
-INCLUDE_ASM("nonmatchings/deci2p_sload", func_0000EF1C);
+void func_0000EF1C(Sload *sl, u32 *buf, s32 cnt) {
+    if (sl->cnt < cnt) {
+        sceDeci2pExPanic("SLOAD send buffer underflow.\n");
+        return;
+    }
+    while (cnt != 0) {
+        sl->cnt--;
+        cnt--;
+        *buf++ = sl->queue[sl->tail++];
+        if (sl->tail >= SLOAD_QUEUE_SIZE) {
+            sl->tail = 0;
+        }
+    }
+}
 
 s32 func_0000EFA0(Sload *sl) {
     return SLOAD_QUEUE_SIZE - sl->cnt;

@@ -22,9 +22,9 @@ typedef struct {
 
 /* 1.02 and 1.03 want exactly this version of the codec context, 1.50 any version up to it */
 #if FW_VERSION < 150
-#define ME_BAD_VERSION(ctx) ((ctx)[0] != 0x04090701)
+#define ME_BAD_VERSION(version) ((version) != 0x04090701)
 #else
-#define ME_BAD_VERSION(ctx) ((u32)(ctx)[0] > 0x04090701)
+#define ME_BAD_VERSION(version) ((u32)(version) > 0x04090701)
 #endif
 
 #if FW_VERSION >= 102
@@ -36,7 +36,7 @@ s32 sceMeVideo_driver_06F0236A(s32 mode, s32 *ctx) {
     s32 ret = -2;
     s32 r;
 
-    if (ME_BAD_VERSION(ctx))
+    if (ME_BAD_VERSION(ctx[0]))
         return ret;
     ctx[2] = 0;
     switch (mode) {
@@ -61,27 +61,25 @@ s32 sceMeVideo_driver_06F0236A(s32 mode, s32 *ctx) {
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeVideo_driver_06F0236A);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 sceMeVideo_driver_176BBE07(s32 mode, s32 *ctx) {
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 sceMeVideo_driver_176BBE07(s32 mode, SceMeVideoCtx *ctx) {
     s32 ret = -2;
     s32 r;
     s32 *p;
-    s32 a;
-    s32 b;
     SceMeChBuf *ch;
     s32 base;
     s32 i;
 
-    if (ME_BAD_VERSION(ctx))
+    if (ME_BAD_VERSION(ctx->version))
         return ret;
-    ctx[2] = 0;
+    ctx->error = 0;
     switch (mode) {
     case 0:
-        i = ctx[15] - 1;
+        i = ctx->numChannels - 1;
         if ((u32)i >= 4)
             return -1;
-        ch = (SceMeChBuf *)ctx[11];
-        base = ctx[14];
+        ch = ctx->channels;
+        base = ctx->unk38;
         if (base == 0) {
             do {
                 ch[i].buf0 = 0;
@@ -93,24 +91,22 @@ s32 sceMeVideo_driver_176BBE07(s32 mode, s32 *ctx) {
                 ch[i].buf1 = base + i * 0x148 + 0xA4;
             } while (--i >= 0);
         }
-        sceKernelDcacheWritebackInvalidateRange(ch, ctx[15] * sizeof(SceMeChBuf));
-        r = sceMeWrapper_driver_3D5F109C(2, ctx[3], ctx[9], ctx[10], ctx[4], ctx[11], ctx[12], ctx[13]);
+        sceKernelDcacheWritebackInvalidateRange(ch, ctx->numChannels * sizeof(SceMeChBuf));
+        r = sceMeWrapper_driver_3D5F109C(2, ctx->unk0C, ctx->unk24, ctx->unk28, ctx->unk10, ctx->channels, ctx->unk30, ctx->unk34);
         if (r < 0)
-            return func_00000CE4(ctx, r);
+            return func_00000CE4((s32 *)ctx, r);
         break;
     case 1:
-        p = (s32 *)ctx[4];
-        a = ctx[10];
-        b = ctx[9];
-        p[1] = a;
-        p[0] = b;
-        p[2] = ctx[14];
+        p = ctx->unk10;
+        p[1] = ctx->unk28;
+        p[0] = ctx->unk24;
+        p[2] = ctx->unk38;
         p[3] = 0x40;
         p[4] = 0;
         sceKernelDcacheWritebackInvalidateRange(p, 0x100);
-        r = sceMeWrapper_driver_3D5F109C(0xA0, ctx[3], p, ctx[7], ctx[8]);
+        r = sceMeWrapper_driver_3D5F109C(0xA0, ctx->unk0C, p, ctx->unk1C, ctx->unk20);
         if (r < 0)
-            return func_00000D10(ctx, r);
+            return func_00000D10((s32 *)ctx, r);
         break;
     default:
         return -1;
@@ -119,7 +115,7 @@ s32 sceMeVideo_driver_176BBE07(s32 mode, s32 *ctx) {
 }
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 201
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/me_wrapper", sceMeVideo_driver_176BBE07);
 #endif
 
@@ -131,7 +127,7 @@ s32 sceMeVideo_driver_DE2E7E89(s32 mode, s32 *ctx) {
     s32 base;
     s32 i;
 
-    if (ME_BAD_VERSION(ctx))
+    if (ME_BAD_VERSION(ctx[0]))
         return ret;
     ctx[2] = 0;
     switch (mode) {
@@ -177,7 +173,7 @@ s32 sceMeVideo_driver_E67F4E0A(s32 mode, s32 *ctx) {
     s32 ret = -2;
     s32 r;
 
-    if (ME_BAD_VERSION(ctx))
+    if (ME_BAD_VERSION(ctx[0]))
         return ret;
     ctx[2] = 0;
     switch (mode) {
@@ -211,7 +207,7 @@ s32 sceMeVideo_driver_1C6A60E1(s32 mode, u32 op, s32 *ctx) {
     s32 b;
     s32 x;
 
-    if (ME_BAD_VERSION(ctx))
+    if (ME_BAD_VERSION(ctx[0]))
         return ret;
     switch (op) {
     case 1:
@@ -268,7 +264,7 @@ s32 sceMeAudio_driver_C00D873B(u32 codec, s32 *ctx) {
     s32 ret = -2;
     s32 r;
 
-    if (ME_BAD_VERSION(ctx))
+    if (ME_BAD_VERSION(ctx[0]))
         return ret;
     ret = 0;
     switch (codec) {
@@ -699,7 +695,7 @@ s32 sceMeAudio_driver_FEE0A97D(u32 codec, s32 *ctx) {
     s32 idx;
     s32 b;
 
-    if (ME_BAD_VERSION(ctx))
+    if (ME_BAD_VERSION(ctx[0]))
         return ret;
     ctx[2] = 0;
     switch (codec) {
@@ -787,7 +783,7 @@ s32 sceMeAudio_driver_BAC7C2BE(u32 codec, s32 *ctx) {
     s32 c = ctx[8];
     s32 ret = -2;
 
-    if (ME_BAD_VERSION(ctx))
+    if (ME_BAD_VERSION(ctx[0]))
         return ret;
     ctx[9] = 0;
     ctx[2] = 0;
@@ -835,7 +831,7 @@ s32 sceMeAudio_driver_39F06790(u32 codec, u32 op, s32 *ctx) {
     s32 r;
     s32 cmd;
 
-    if (ME_BAD_VERSION(ctx))
+    if (ME_BAD_VERSION(ctx[0]))
         return ret;
     ctx[2] = 0;
     switch (op) {
