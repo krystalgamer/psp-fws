@@ -1,0 +1,4 @@
+func_0000373C  # hardware access without a frame: $ra kept in $t3, `bal` to the delay loop, lui/%lo pairs on literal addresses, arguments live in $t4
+func_00003818  # delay loop on $at with the decrement in the branch slot; called with `bal` by func_0000373C
+func_00003834  # hardware access without a frame: $ra kept in $t3, `bal` to the delay loop, lui/%lo pairs on literal addresses, arguments live in $t4
+func_0000391C  # delay loop on $at with the decrement in the branch slot; called with `bal` by func_00003834

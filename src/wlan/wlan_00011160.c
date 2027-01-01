@@ -58,7 +58,7 @@ SceWlanMlmeSync *func_00015B48(SceWlanMac *mac) {
     s->unk54 = func_0000840C(mac->sc, 0x942);
     s->mac = mac;
     s->unk78 |= 3;
-    s->unk7C = 0;
+    s->fwBuf = NULL;
     return s;
 }
 #endif
@@ -83,8 +83,8 @@ void func_000116BC(SceWlanMac *mac) {
         func_000067B8(mac->sc, p->unk50);
     if (p->unk54 != NULL)
         func_000067B8(mac->sc, p->unk54);
-    if (((void *)p->unk7C) != NULL)
-        func_000067B8(mac->sc, ((void *)p->unk7C));
+    if (p->fwBuf != NULL)
+        func_000067B8(mac->sc, p->fwBuf);
     func_000067B8(mac->sc, p);
 }
 #endif

@@ -23,6 +23,7 @@ options:
   undefined_syms_auto_path: tmp/build/102/undefined_syms_auto.deci2p.txt
 
   find_file_boundaries: true
+  auto_link_sections: [] # initialized data of the C units is in seg1
   section_order: [".text", ".data", ".rodata", ".bss"]
   migrate_rodata_to_functions: true
   use_legacy_include_asm: false
@@ -52,7 +53,21 @@ segments:
     start: 0x80
     vram: 0x0
     subsegments:
-      - [0x80, asm, deci2p]
+      - [0x80, asm, deci2p_intr]
+      - [0x1FC, c, deci2p_dbgp]
+      - [0x910, asm, deci2p_entry]
+      - [0x2204, c, deci2p_tdbg]
+      - [0x52E4, c, deci2p_dcmp]
+      - [0x6048, c, deci2p_tty]
+      - [0x715C, c, deci2p_uartif]
+      - [0x83A0, c, deci2p_kprintf]
+      - [0x86D8, c, deci2p_main]
+      - [0x87E4, c, deci2p]
+      - [0xAD70, c, deci2p_kdebug]
+      - [0xD730, c, deci2p_modinfo]
+      - [0xDD30, c, deci2p_sload]
+      - [0xF030, c, deci2p_file]
+      - [0x11200, asm, deci2p_count]
       - { start: 0x11218, type: asm, name: sceStub, linker_section: .sceStub.text }
       - { start: 0x113F0, type: rodata, name: lib_ent_top, linker_section: .lib.ent.top }
       - { start: 0x113F4, type: rodata, name: lib_ent, linker_section: .lib.ent }
@@ -63,7 +78,17 @@ segments:
       - { start: 0x114EC, type: rodata, name: module_info, linker_section: .rodata.sceModuleInfo }
       - { start: 0x11520, type: rodata, name: resident, linker_section: .rodata.sceResident }
       - { start: 0x116E8, type: rodata, name: nid, linker_section: .rodata.sceNid }
-      - [0x117D4, rodata, deci2p]
+      - [0x117D4, .rodata, deci2p_dbgp]
+      - [0x118E8, rodata, deci2p_tdbg_rodata]
+      - [0x12180, .rodata, deci2p_dcmp]
+      - [0x12670, .rodata, deci2p_tty]
+      - [0x1275C, .rodata, deci2p_uartif]
+      - [0x12A58, .rodata, deci2p_kprintf]
+      - [0x12A94, .rodata, deci2p_main]
+      - [0x12AD0, .rodata, deci2p]
+      - [0x13094, rodata, deci2p_kdebug_rodata]
+      - [0x13354, rodata, deci2p_sload_rodata]
+      - [0x135E4, rodata, deci2p_file_rodata]
       - { start: 0x13B84, type: prxpad, order: .rodata }
   - name: deci2p_seg1
     type: code
@@ -71,7 +96,11 @@ segments:
     vram: 0x13B10
     bss_size: 0xDE50
     subsegments:
-      - [0x13B90, data, deci2p_data]
+      - [0x13B90, data, deci2p_entry_data]
+      - [0x13BB0, .data, deci2p_tty]
+      - [0x13C1C, .data, deci2p_uartif]
+      - [0x13C88, .data, deci2p_main]
+      - [0x13D04, data, deci2p_kdebug_data]
       - { start: 0x14054, type: bss, vram: 0x13FE0 }
   - [0x14054, bin, elf_trailer]
   - [0x1C304]

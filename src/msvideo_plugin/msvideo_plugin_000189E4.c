@@ -1133,12 +1133,12 @@ s32 Obj_1FB04::Method_1FB04(Ev_1FB04 *ev) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00003AA0(struct Obj464C *, void (*)(void));
-extern "C" void func_0000399C(struct S3194 *);
+extern "C" void func_0000399C(MsvPlayerCtrl *);
 #endif
 
 #if FW_VERSION == 103
 extern "C" s32 func_000039B4(struct Obj464C *, void (*)(void));
-extern "C" void func_000038B0(struct S3194 *);
+extern "C" void func_000038B0(MsvPlayerCtrl *);
 #endif
 
 #if FW_VERSION < 201
@@ -1224,9 +1224,9 @@ void func_0001FCF4(VideoStateObj *arg0) {
         temp_v0_2 = func_00004B24(temp_v0);
         if (temp_v0_2 == 4) {
 #if FW_VERSION >= 150
-            func_0000399C((struct S3194 *) arg0->unk0C);
+            func_0000399C((MsvPlayerCtrl *) arg0->unk0C);
 #elif FW_VERSION >= 103
-            func_000038B0((struct S3194 *) arg0->unk0C);
+            func_000038B0((MsvPlayerCtrl *) arg0->unk0C);
 #else
             func_00003194(arg0->unk0C);
 #endif
@@ -1966,7 +1966,7 @@ struct MsvPicture {
     u32 width;
     u32 height;
     u8 pad38[0x1C];
-    u32 y;
+    u8 *y;
     u32 u;
     u32 v;
 };
@@ -2368,7 +2368,7 @@ void MsvMovieRenderer::Method_1B858() {
                     size.x = 480.0f;
                     size.y = 270.0f;
                 }
-                ((void (*)(MsvMovieWidget *, s32, s32, s32)) func_0000D944)(scr, width, height, unk4C8);
+                func_0000D944((MsvZoomCtrl *) scr, width, height, unk4C8);
                 prims[1].SetStyle(0x12, vec4(480.0f, (272.0f - size.y) * 0.5f, 0.0f, 1.0f));
                 prims[2].SetStyle(0x12, vec4(480.0f, (272.0f - size.y) * 0.5f, 0.0f, 1.0f));
                 prims[3].SetStyle(0x12, vec4((480.0f - size.x) * 0.5f, size.y, 0.0f, 1.0f));
@@ -2428,7 +2428,7 @@ void MsvMovieRenderer::Method_1B858() {
                 /* lines are 32 (luma) and 16 (chroma) bytes longer than the picture; the second set of planes starts half way down */
                 u32 luma = (w + 0x20) * (h >> 1);
                 u32 chroma = ((w >> 1) + 0x10) * (h >> 2);
-                csc.y = (u8 *) pic->y;
+                csc.y = pic->y;
                 csc.cr = (u8 *) pic->u;
                 csc.cb = (u8 *) pic->v;
                 csc.y2 = csc.y + luma;
@@ -2509,7 +2509,118 @@ void MsvMovieRenderer::Method_1B858() {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001E094);
+/* draw a picture, and the black borders when the picture size or the zoom has changed */
+void MsvMovieRenderer::DrawPicture(MsvPictureSlot *slot) {
+    MsvMovieWidget *scr = widget;
+    MsvPictureItem *item = slot->item;
+    bool dirty = scr->zoomDirty;
+    bool changed = false;
+    MsvPicture *pic;
+    if (item != 0 && (pic = item->pic) != 0) {
+        if (pic->width != width || pic->height != height) {
+            width = pic->width;
+            changed = true;
+            height = pic->height;
+            unk588 = 0;
+            D_0005DAA0.bufferWidth16 = (pic->width >> 4) + 2;
+            D_0005DAA0.bufferHeight16 = pic->height >> 4;
+        }
+    }
+    if (dirty || changed) {
+        if (width == 320 && height == 240) {
+            switch (scr->zoomMode) {
+            case 0:
+            default:
+                size.x = 360.0f;
+                size.y = 270.0f;
+                break;
+            case 1:
+                size.x = 480.0f;
+                size.y = 360.0f;
+                break;
+            case 2:
+                size.x = 480.0f;
+                size.y = 270.0f;
+                break;
+            case 3:
+                size.x = 320.0f;
+                size.y = 240.0f;
+                break;
+            }
+        } else if (width == 160 && height == 112) {
+            switch (scr->zoomMode) {
+            case 0:
+            default:
+                size.x = 380.0f;
+                size.y = 266.0f;
+                break;
+            case 1:
+                size.x = 480.0f;
+                size.y = 336.0f;
+                break;
+            case 2:
+                size.x = 480.0f;
+                size.y = 270.0f;
+                break;
+            case 3:
+                size.x = 160.0f;
+                size.y = 112.0f;
+                break;
+            }
+        } else {
+            size.x = 480.0f;
+            size.y = 270.0f;
+        }
+        func_0000F280_v150((MsvZoomCtrl *) scr, width, height, unk588);
+        prims[1].SetStyle(0x12, vec4(480.0f, (272.0f - size.y) * 0.5f, 0.0f, 1.0f));
+        prims[2].SetStyle(0x12, vec4(480.0f, (272.0f - size.y) * 0.5f, 0.0f, 1.0f));
+        prims[3].SetStyle(0x12, vec4((480.0f - size.x) * 0.5f, size.y, 0.0f, 1.0f));
+        prims[4].SetStyle(0x12, vec4((480.0f - size.x) * 0.5f, size.y, 0.0f, 1.0f));
+        prims[1].SetStyle(0x10, vec4(0.0f, (size.y + 272.0f) * 0.25f, 0.0f, 1.0f));
+        prims[2].SetStyle(0x10, vec4(0.0f, -(size.y + 272.0f) * 0.25f, 0.0f, 1.0f));
+        prims[3].SetStyle(0x10, vec4((size.x + 480.0f) * 0.25f, 0.0f, 0.0f, 1.0f));
+        prims[4].SetStyle(0x10, vec4(-(size.x + 480.0f) * 0.25f, 0.0f, 0.0f, 1.0f));
+        vec4 black(0.0f, 0.0f, 0.0f, widget->metaAlpha);
+        prims[1].Render(widget, black);
+        prims[2].Render(widget, black);
+        prims[3].Render(widget, black);
+        prims[4].Render(widget, black);
+    }
+    prims[0].render->SetStyle(7, 0x11);
+    if (slot->state == 3 && backValid) {
+        DrawCopy();
+        vec4 black(0.0f, 0.0f, 0.0f, widget->metaAlpha);
+        prims[1].Render(widget, black);
+        prims[2].Render(widget, black);
+        prims[3].Render(widget, black);
+        prims[4].Render(widget, black);
+    } else if (item == NULL || item->pic == NULL) {
+        DrawBlack();
+    } else {
+        pic = item->pic;
+        SceMpegBaseCscParam csc;
+        u32 luma, chroma;
+        u8 *y, *u, *v;
+        y = pic->y;
+        csc.bufferWidth16 = pic->width;
+        csc.bufferHeight16 = pic->height;
+        csc.unk08 = 0;
+        csc.unk0C = 1;
+        luma = (pic->width + 0x20) * (pic->height >> 1);
+        chroma = ((pic->width >> 1) + 0x10) * (pic->height >> 2);
+        v = (u8 *) pic->v;
+        csc.y = y;
+        csc.y2 = y + luma;
+        u = (u8 *) pic->u;
+        csc.cr = u;
+        csc.cb = v;
+        csc.cr2 = u + chroma;
+        csc.cb2 = v + chroma;
+        sceMpegBaseYCrCbCopyVme(&D_0005DAA0, &csc, 3);
+        backValid = true;
+        DrawCopy();
+    }
+}
 
 /* draw the copied picture in four strips */
 void MsvMovieRenderer::DrawCopy() {
@@ -2539,7 +2650,119 @@ void MsvMovieRenderer::DrawCopy() {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001D570);
+/* draw a picture, and the black borders when the picture size or the zoom has changed */
+void MsvMovieRenderer::DrawPicture(MsvPictureSlot *slot) {
+    MsvMovieWidget *scr = widget;
+    MsvPictureItem *item = slot->item;
+    bool dirty = scr->zoomDirty;
+    bool changed = false;
+    MsvPicture *pic;
+    if (item != 0 && (pic = item->pic) != 0) {
+        if (pic->width != width || pic->height != height) {
+            width = pic->width;
+            changed = true;
+            height = pic->height;
+            unk588 = 0;
+            D_0005DAA0.bufferWidth16 = (pic->width >> 4) + 2;
+            D_0005DAA0.bufferHeight16 = pic->height >> 4;
+        }
+    }
+    if (dirty || changed) {
+        if (width == 320 && height == 240) {
+            switch (scr->zoomMode) {
+            case 0:
+            default:
+                size.x = 360.0f;
+                size.y = 270.0f;
+                break;
+            case 1:
+                size.x = 480.0f;
+                size.y = 360.0f;
+                break;
+            case 2:
+                size.x = 480.0f;
+                size.y = 270.0f;
+                break;
+            case 3:
+                size.x = 320.0f;
+                size.y = 240.0f;
+                break;
+            }
+        } else if (width == 160 && height == 112) {
+            switch (scr->zoomMode) {
+            case 0:
+            default:
+                size.x = 380.0f;
+                size.y = 266.0f;
+                break;
+            case 1:
+                size.x = 480.0f;
+                size.y = 336.0f;
+                break;
+            case 2:
+                size.x = 480.0f;
+                size.y = 270.0f;
+                break;
+            case 3:
+                size.x = 160.0f;
+                size.y = 112.0f;
+                break;
+            }
+        } else {
+            size.x = 480.0f;
+            size.y = 270.0f;
+        }
+        func_0000F280_v150((MsvZoomCtrl *) scr, width, height, unk588);
+        prims[1].SetStyle(0x12, vec4(480.0f, (272.0f - size.y) * 0.5f, 0.0f, 1.0f));
+        prims[2].SetStyle(0x12, vec4(480.0f, (272.0f - size.y) * 0.5f, 0.0f, 1.0f));
+        prims[3].SetStyle(0x12, vec4((480.0f - size.x) * 0.5f, size.y, 0.0f, 1.0f));
+        prims[4].SetStyle(0x12, vec4((480.0f - size.x) * 0.5f, size.y, 0.0f, 1.0f));
+        prims[1].SetStyle(0x10, vec4(0.0f, (size.y + 272.0f) * 0.25f, 0.0f, 1.0f));
+        prims[2].SetStyle(0x10, vec4(0.0f, -(size.y + 272.0f) * 0.25f, 0.0f, 1.0f));
+        prims[3].SetStyle(0x10, vec4((size.x + 480.0f) * 0.25f, 0.0f, 0.0f, 1.0f));
+        prims[4].SetStyle(0x10, vec4(-(size.x + 480.0f) * 0.25f, 0.0f, 0.0f, 1.0f));
+        vec4 black(0.0f, 0.0f, 0.0f, widget->metaAlpha);
+        prims[1].Render(widget, black);
+        prims[2].Render(widget, black);
+        prims[3].Render(widget, black);
+        prims[4].Render(widget, black);
+    }
+
+    if (slot->state == 3 && backValid) {
+        prims[0].render->SetStyle(7, 0x11);
+        DrawCopy();
+        vec4 black(0.0f, 0.0f, 0.0f, widget->metaAlpha);
+        prims[1].Render(widget, black);
+        prims[2].Render(widget, black);
+        prims[3].Render(widget, black);
+        prims[4].Render(widget, black);
+    } else if (item == NULL || item->pic == NULL) {
+        DrawBlack();
+    } else {
+        pic = item->pic;
+        SceMpegBaseCscParam csc;
+        u32 luma, chroma;
+        u8 *y, *u, *v;
+        y = pic->y;
+        csc.bufferWidth16 = pic->width;
+        csc.bufferHeight16 = pic->height;
+        csc.unk08 = 0;
+        csc.unk0C = 1;
+        luma = (pic->width + 0x20) * (pic->height >> 1);
+        chroma = ((pic->width >> 1) + 0x10) * (pic->height >> 2);
+        v = (u8 *) pic->v;
+        csc.y = y;
+        csc.y2 = y + luma;
+        u = (u8 *) pic->u;
+        csc.cr = u;
+        csc.cb = v;
+        csc.cr2 = u + chroma;
+        csc.cb2 = v + chroma;
+        sceMpegBaseYCrCbCopyVme(&D_0005DAA0, &csc, 3);
+        backValid = true;
+        DrawCopy();
+    }
+}
 
 /* draw the copied picture in four strips */
 void MsvMovieRenderer::DrawCopy() {

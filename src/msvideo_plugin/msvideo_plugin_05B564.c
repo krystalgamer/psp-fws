@@ -6441,12 +6441,15 @@ struct BitReader5CAB0 {
 };
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" u32 func_0005CAB0(BitReader5CAB0 *r, u8 nbits) {
     u32 val = 0;
     while (nbits != 0) {
         u8 rem = 8 - r->bitPos;
-        u8 take = (nbits < rem) ? nbits : rem;
+        u8 take = rem;
+        if (nbits < rem) {
+            take = nbits;
+        }
         u8 b = (u8)(*r->ptr << r->bitPos) >> (8 - take);
         val = (val << take) + b;
         nbits -= take;
@@ -6460,7 +6463,7 @@ extern "C" u32 func_0005CAB0(BitReader5CAB0 *r, u8 nbits) {
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 280
+#if FW_VERSION >= 201 && FW_VERSION < 280
 INCLUDE_ASM("nonmatchings/msvideo_plugin_05B564", func_0005CAB0);
 #endif
 

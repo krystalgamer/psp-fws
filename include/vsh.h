@@ -37,13 +37,7 @@ public:
     void (*deleteHandler)(void *);
     s32 unk10;
     void *deleteArg;
-/* really void: netconf 1.03+ schedules a load above the prologue, which needs $v0 not to be set by this call.
-   common_gui and savedata_plugin still use the int form. */
-#ifdef VSH_HIDEDELETE_VOID
     void HideDelete();
-#else
-    int HideDelete();
-#endif
     paf::PhWidget *GetBasePlane();
     void SetDeleteHandler(void (*)(void *), void *);
 };

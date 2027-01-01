@@ -884,7 +884,62 @@ extern "C" s32 func_0002F0D4(Obj2F36C *arg0, u32 *arg1, void *arg2) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_00032838);
+/* drops the entry a track has already (name inferred) */
+static inline void FreeTrex2F36C(Mvex2F36C *mvex, u32 i) {
+    u32 type = 0x74726578;
+    if (mvex->trex[i] != 0) {
+        func_00033DBC(&mvex->trex[i], type);
+    }
+}
+
+s32 Obj2F36C::Method_2F36C() {
+    if (this == 0) {
+        return 0x500F;
+    }
+    Mvex2F36C *mvex = (Mvex2F36C *) func_00041908(0x218);
+    this->mvex = mvex;
+    if (mvex == 0) {
+        return 1;
+    }
+    mvex->size = 8;
+    mvex->type = 0x6D766578;
+    for (u32 i = 0; i < this->trackCount; i++) {
+        Track2F36C *tr = (Track2F36C *) func_00042278((s32) this, i);
+        Trex2F36C *trex = (Trex2F36C *) func_00041908(0x24);
+        if (trex == 0) {
+            func_00033DBC(&this->mvex, 0x6D766578);
+            return 1;
+        }
+        trex->size = 0x24;
+        trex->type = 0x74726578;
+        trex->f08 = 0;
+        trex->trackId = tr->trackId;
+        trex->f10 = 1;
+        u32 dur;
+        if (func_0004B988((s32) tr->f178, 0, (s32) &dur, 0) == 0) {
+            trex->f14 = dur;
+        } else {
+            trex->f14 = 0;
+        }
+        u32 sz;
+        func_0004D2A4(tr->f178, 0, &sz);
+        trex->f18 = sz;
+        s32 a, b;
+        if (func_0004D24C((s32) tr->f178, &a, &b) == 0) {
+            if (a != 0) {
+                trex->f20 = 0x10000;
+            } else {
+                trex->f20 = 0;
+            }
+        } else {
+            trex->f20 = 0;
+        }
+        FreeTrex2F36C(this->mvex, i);
+        this->mvex->count++;
+        this->mvex->trex[i] = trex;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1759,7 +1814,78 @@ extern "C" s32 func_0003DC3C(Mvex3DC3C *, Traf3DC3C *, u32, u32 *);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_03B4CC", func_0003D150);
+extern "C" s32 func_0003D150(Mp4MoovBox *arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4, u32 arg5, Mp4TfhdOut *arg6, ChunkInfo3CE2C *arg7) {
+    u8 flags;
+    u32 desc;
+    u32 dur;
+    u32 sz;
+    s32 sync;
+    s32 dummy;
+    u32 i;
+    u8 *stbl = (u8 *)func_00042278(arg0, arg5) + 0x178;
+    arg6->size = 0x28;
+    arg6->type = 0x74666864;
+    arg6->version = 0;
+    flags = 0;
+    arg6->trackId = func_00042278(arg0, arg5)->trackId;
+    u32 min_off = arg7[0].off;
+    for (i = 1; i <= arg4 - arg2; i++) {
+        if (arg7[i].off < min_off) {
+            min_off = arg7[i].off;
+        }
+    }
+    arg6->baseOffset = min_off;
+    arg6->baseOffset += ((Mp4TrackInfo *)func_00042278(arg0, arg5))->baseOffset;
+    func_0004362C(&flags, 0, 1);
+    for (i = arg2; i <= arg4; i++) {
+        if (func_0004D784((s32)stbl, i, (s32)&desc, 0) != 0) {
+            return 0x101A;
+        }
+        if (desc != arg0->mvex->trex[arg5]->descIdx) {
+            if (func_0004D784((s32)stbl, arg2, (s32)&arg6->descIdx, 0) != 0) {
+                return 0x101A;
+            }
+            func_0004362C(&flags, 1, 1);
+            i = arg4 + 1;
+        }
+    }
+    for (i = arg1; i <= arg3; i++) {
+        if (func_0004B988((s32)stbl, i, (s32)&dur, 0) != 0) {
+            return 0x101A;
+        }
+        if (dur != arg0->mvex->trex[arg5]->duration) {
+            if (func_0004B988((s32)stbl, arg1, (s32)&dur, 0) != 0) {
+                return 0x101A;
+            }
+            arg6->duration = dur;
+            func_0004362C(&flags, 3, 1);
+            i = arg3 + 1;
+        }
+    }
+    for (i = arg1; i <= arg3; i++) {
+        func_0004D2A4(stbl, i, &sz);
+        if (sz != arg0->mvex->trex[arg5]->size) {
+            func_0004D2A4(stbl, arg1, &sz);
+            arg6->sampleSize = sz;
+            func_0004362C(&flags, 4, 1);
+            i = arg3 + 1;
+        }
+    }
+    sync = 1;
+    func_0004D24C((s32)stbl, &sync, &dummy);
+    u32 sflags;
+    if (sync == 0) {
+        sflags = 0;
+    } else {
+        sflags = 0x10000;
+    }
+    if (sflags != arg0->mvex->trex[arg5]->flags) {
+        arg6->sampleFlags = sflags;
+        func_0004362C(&flags, 5, 1);
+    }
+    arg6->flags = flags;
+    return 0;
+}
 
 s32 Obj2F36C::Method_3D464(Tfhd3D464 *tfhd, u32 trackIdx, u32 chunkIdx, ChunkInfo3CE2C *chunks) {
     TrunEnt3D464 ent;
