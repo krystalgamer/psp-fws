@@ -2040,10 +2040,55 @@ extern "C" void func_0000CDE0(Unk_D_0003089C *m) {
 }
 
 extern "C" void func_0000F288(Unk_D_0003089C *m, VmDiscInfo *disc);
-/* the removed disc's item has shrunk: delete it. Its frame also holds the temporaries of code that was compiled out
-   (1.00 and func_0000E1D4 at 1.50 remove item 0x14 as well); without that code it is 20 instructions off */
 extern "C" void func_0000F9D0(Unk_D_0003089C *m);
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CF3C);
+/* take the item of kind `id` out of a column's list, starting at `from` */
+#define VM_ERASE_ITEM(from, list, id) \
+    it = (from); \
+    while (it != (list).end()) { \
+        if ((*it)->unk0 == (id)) { \
+            ((VListEraseFn) func_0000F22C)(&(list), it); \
+            break; \
+        } \
+        it++; \
+    }
+/* the 0x80 flag of func_0000E1D4 (1.50): the code that removes the game sharing item is compiled out here, but the
+   function's frame still has room for its temporaries */
+#define VM_GAME_SHARING_FLAG 0
+/* the removed disc's item has shrunk: delete it (the 1.50 form is func_0000E1D4) */
+extern "C" void func_0000CF3C(paf::PhWidget *w, paf::PhTimer *t, s32 n, Unk_D_0003089C *arg) {
+    Unk_D_0003089C *m = arg;
+    s32 flags = m->disc.unk102_8;
+    VListIter it(0);
+    if (m->unk70 != 0) {
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 2);
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 3);
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 5);
+        m->unk70->Hide(0.0f, 180.0f);
+    }
+    if ((flags & 0x10) && (flags & VM_GAME_SHARING_FLAG)) {
+        m->xmbar->CloseOff(4, func_00016208(m, 18, 4), 0.0f, 0.0f);
+        m->xmbar->DeleteItem(4, func_00016208(m, 18, 4), 0.0f);
+        VM_ERASE_ITEM(arg->lists[4].begin(), m->lists[4], 18)
+        m->xmbar->DeleteItem(4, func_00016208(m, 20, 4), 0.0f);
+        VM_ERASE_ITEM(arg->lists[4].begin(), m->lists[4], 20)
+    } else if (flags & 0x10) {
+        m->xmbar->CloseOff(4, func_00016208(m, 18, 4), 0.0f, 0.0f);
+        m->xmbar->DeleteItem(4, func_00016208(m, 18, 4), 0.0f);
+        VM_ERASE_ITEM(arg->lists[4].begin(), m->lists[4], 18)
+    } else if (flags & VM_GAME_SHARING_FLAG) {
+        m->xmbar->DeleteItem(4, func_00016208(m, 20, 4), 0.0f);
+        VM_ERASE_ITEM(arg->lists[4].begin(), m->lists[4], 20)
+    }
+    if (vsh::OptionMenu::IsOpen()) {
+        ((paf::PhXmList *) ColAt(m->xmbar->columns, m->xmbar->curList))->BlinkEnd(0.0f);
+    }
+    func_0000F288(m, &m->disc);
+    func_0000F9D0(m);
+    m->unk2C &= ~0x200;
+    func_0000FCC8(m, false);
+}
+#undef VM_ERASE_ITEM
+#undef VM_GAME_SHARING_FLAG
 
 extern "C" void func_0000C4DC(Unk_D_0003089C *m);
 
@@ -2094,9 +2139,47 @@ extern "C" void func_0000CC6C(Unk_D_0003089C *m) {
 }
 
 extern "C" void func_0000F288(Unk_D_0003089C *m, VmDiscInfo *disc);
-/* the removed disc's item has shrunk: delete it. Its frame also holds the temporaries of code that was compiled out
-   (1.00 and func_0000E1D4 at 1.50 remove item 0x14 as well); without that code it is 20 instructions off */
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CE2C);
+/* take the item of kind `id` out of a column's list, starting at `from` */
+#define VM_ERASE_ITEM(from, list, id) \
+    it = (from); \
+    while (it != (list).end()) { \
+        if ((*it)->unk0 == (id)) { \
+            ((VListEraseFn) func_0000F22C)(&(list), it); \
+            break; \
+        } \
+        it++; \
+    }
+/* the 0x80 flag of func_0000E1D4 (1.50): the code that removes the game sharing item is compiled out here, but the
+   function's frame still has room for its temporaries */
+#define VM_GAME_SHARING_FLAG 0
+/* the removed disc's item has shrunk: delete it (the 1.50 form is func_0000E1D4) */
+extern "C" void func_0000CE2C(paf::PhWidget *w, paf::PhTimer *t, s32 n, Unk_D_0003089C *arg) {
+    Unk_D_0003089C *m = arg;
+    s32 flags = m->disc.unk102_8;
+    VListIter it(0);
+    if ((flags & 0x10) && (flags & VM_GAME_SHARING_FLAG)) {
+        m->xmbar->CloseOff(4, func_00016208(m, 18, 4), 0.0f, 0.0f);
+        m->xmbar->DeleteItem(4, func_00016208(m, 18, 4), 0.0f);
+        VM_ERASE_ITEM(arg->lists[4].begin(), m->lists[4], 18)
+        m->xmbar->DeleteItem(4, func_00016208(m, 20, 4), 0.0f);
+        VM_ERASE_ITEM(arg->lists[4].begin(), m->lists[4], 20)
+    } else if (flags & 0x10) {
+        m->xmbar->CloseOff(4, func_00016208(m, 18, 4), 0.0f, 0.0f);
+        m->xmbar->DeleteItem(4, func_00016208(m, 18, 4), 0.0f);
+        VM_ERASE_ITEM(arg->lists[4].begin(), m->lists[4], 18)
+    } else if (flags & VM_GAME_SHARING_FLAG) {
+        m->xmbar->DeleteItem(4, func_00016208(m, 20, 4), 0.0f);
+        VM_ERASE_ITEM(arg->lists[4].begin(), m->lists[4], 20)
+    }
+    if (vsh::OptionMenu::IsOpen()) {
+        ((paf::PhXmList *) ColAt(m->xmbar->columns, m->xmbar->curList))->BlinkEnd(0.0f);
+    }
+    func_0000F288(m, &m->disc);
+    func_0000DD94(m);
+    func_0000FCC8(m, false);
+}
+#undef VM_ERASE_ITEM
+#undef VM_GAME_SHARING_FLAG
 
 extern VmBarItem D_0001D710[];
 extern "C" void func_0000C4DC(Unk_D_0003089C *m);

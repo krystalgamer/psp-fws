@@ -75,8 +75,8 @@ _ZN3vsh16GetString_OptionE6Locale = 0x0000515C; // type:func rom:0x51DC
 sceVshCommonGui_D4353F96 = 0x00005180; // type:func rom:0x5200
 _ZN3vsh16Infobar_IsOpenedEv = 0x0000529C; // type:func rom:0x531C
 func_00000888 = 0x000052EC; // type:func rom:0x536C
-func_000038B0 = 0x00005354; // type:func rom:0x53D4
-func_000009F0 = 0x000053D4; // type:func rom:0x5454
+_ZN11CgDialogCtxD2Ev = 0x00005354; // type:func rom:0x53D4
+_ZN11CgDialogCtxD1Ev = 0x000053D4; // type:func rom:0x5454
 func_00000AC8 = 0x00005454; // type:func rom:0x54D4
 func_00000BE4 = 0x00005548; // type:func rom:0x55C8
 func_00000D4C = 0x000056B0; // type:func rom:0x5730
@@ -128,11 +128,9 @@ _ZN3paf4View4FindEPKc = 0x000075B0; // type:func rom:0x7630
 _ZNK3paf4View12GetInterfaceEi = 0x000075B8; // type:func rom:0x7638
 _ZN3paf9Framework8InstanceEv = 0x000075D0; // type:func rom:0x7650
 _ZN3paf4View8PageOpenEPKcii = 0x000075D8; // type:func rom:0x7658
-func_000005CC_v102 = 0x000005CC; // type:func rom:0x64C
 // shared names (tools/add_version.py) end
 
 // NID-derived names
-sceVshCommonGui_35D57A35 = 0x00000E44; // type:func
 _ZN3vsh11ContentInfoC1EiPN3paf8PhWidgetES3_ = 0x00001E74; // type:func
 _ZN3vsh11ContentInfo7SetTypeEiPv = 0x0000262C; // type:func
 _ZN3vsh11ContentInfoD1Ev = 0x00002754; // type:func
@@ -217,3 +215,7 @@ D_00006330 = 0x000080E0;
 D_00006390 = 0x00008140;
 D_000063F0 = 0x000081A0;
 D_00006470 = 0x00008220;
+_ZN3vsh11ContentInfoC2EPN3paf8PhWidgetEPvi = 0x000005CC; // type:func
+_ZN3vsh11ContentInfoC1EPN3paf8PhWidgetEPvi = 0x00000E44; // type:func
+_ZN3vsh11ContentInfoC2EiPN3paf8PhWidgetES3_ = 0x000016BC; // type:func
+_ZN3vsh11ContentInfoD2Ev = 0x000026C0; // type:func

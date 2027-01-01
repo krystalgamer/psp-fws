@@ -20,32 +20,21 @@ PArr_00018B30 *func_0002108C(PArr_00018B30 *ret, const PhArrAt10 *src) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-struct FlagItem21120 {
-    u8 pad0[0x20];
-    bool flag;
-};
-struct FlagList21120 {
-    void *vptr;
-    FlagItem21120 **items;
-    u32 count;
-    u8 padC[8];
-    bool flag;
-};
-
-extern "C" void func_00021120(FlagList21120 *o, bool on) {
-    o->flag = on;
-    for (u32 i = 0; i < o->count; i++) {
-        o->items[i]->flag = o->flag;
+void PhDcfDir::SetUnique(bool on) {
+    unique = on;
+    for (u32 i = 0; i < files.Size(); i++) {
+        files.At(i)->unk28 = unique;
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002115C);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_000211E4);
+Class_000250E8::Class_000250E8(s32 x) : Class_000250D0(Str_0000389C(D_000250A8)), child(0) {
+    unk10 = x;
+    unk28 = 1;
+}
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_01F63C", D_000250A8);
 
-Class_000250E8_2::~Class_000250E8_2() {
+Class_000250E8::~Class_000250E8() {
     u32 i;
 
     delete this->child;
@@ -76,9 +65,9 @@ extern "C" Str_0000389C func_0002149C(PhImgItem150 *it) {
     return Str_0000389C("NO IMAGE");
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002153C);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_00021564);
+Class_000250D0::Class_000250D0(Str_0000389C n) {
+    SetName(n.c_str());
+}
 #endif
 
 #if FW_VERSION < 150
@@ -88,22 +77,10 @@ inline Class_00024EC8::~Class_00024EC8() {
 #endif
 
 #if FW_VERSION == 103
-struct FlagItem21120 {
-    u8 pad0[0x28];
-    bool flag;
-};
-struct FlagList21120 {
-    u8 pad0[0x10];
-    FlagItem21120 **items;
-    u32 count;
-    u8 pad18[8];
-    bool flag;
-};
-
-extern "C" void func_00021768(FlagList21120 *o, bool on) {
-    o->flag = on;
-    for (u32 i = 0; i < o->count; i++) {
-        o->items[i]->flag = o->flag;
+void PhDcfDir::SetUnique(bool on) {
+    unique = on;
+    for (u32 i = 0; i < files.Size(); i++) {
+        files.At(i)->unk28 = unique;
     }
 }
 #endif
@@ -177,245 +154,18 @@ Class_000250D0::~Class_000250D0() {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 Class_000250D0::~Class_000250D0() {
-    if (this->unk04 != 0) {
-        operator delete[](this->unk04);
+    if (name != 0) {
+        delete[] name;
     }
 }
 
-struct NameOwner2165C {
-    void *vptr;
-    char *name;
-};
-
-extern "C" void func_0002165C(NameOwner2165C *o, const char *s) {
+void Class_000250D0::SetName(const char *s) {
     if (s != 0) {
-        o->name = new char[sce_paf_private_strlen((s32) s) + 1];
-        if (o->name != 0) {
-            ((char *(*)(char *, const char *)) sce_paf_private_strcpy)(o->name, s);
+        name = new char[sce_paf_private_strlen((s32) s) + 1];
+        if (name != 0) {
+            sce_paf_private_strcpy(name, s);
         }
     }
-}
-
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_000216C4);
-
-void func_00021790(void) {
-    func_000216C4(1, 0xFFFF);
-}
-
-void func_000217B0(void) {
-    func_000216C4(0, 0xFFFF);
-}
-
-void func_000217D0(PArr_00018B30 *a, const s32 *v) {
-    s32 *p;
-    s32 n;
-
-    if (a->capacity < a->count + 1) {
-        func_000219E0(a, a->capacity + 10);
-    }
-    n = a->count;
-    p = &a->data[n];
-    if (p != NULL) {
-        *p = *v;
-    }
-    a->count = n + 1;
-}
-
-void func_00021844(VecHeader *arg0) {
-    arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
-}
-
-void func_00021854(PArr_00018B30 *arg0, const VAlloc *alloc) {
-    arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
-}
-
-void func_00021864(PArr_00018B30 *a, const s32 *v) {
-    s32 *p;
-    s32 n;
-
-    if (a->capacity < a->count + 1) {
-        func_00021AA0(a, a->capacity + 10);
-    }
-    n = a->count;
-    p = &a->data[n];
-    if (p != NULL) {
-        *p = *v;
-    }
-    a->count = n + 1;
-}
-
-void func_000218D8(PArr_00018B30 *a, const s32 *v) {
-    s32 *p;
-    s32 n;
-
-    if (a->capacity < a->count + 1) {
-        func_00021B60(a, a->capacity + 10);
-    }
-    n = a->count;
-    p = &a->data[n];
-    if (p != NULL) {
-        *p = *v;
-    }
-    a->count = n + 1;
-}
-
-void func_0002194C(PArr_00018B30 *a, const s32 *v) {
-    s32 *p;
-    s32 n;
-
-    if (a->capacity < a->count + 1) {
-        func_00021C20(a, a->capacity + 10);
-    }
-    n = a->count;
-    p = &a->data[n];
-    if (p != NULL) {
-        *p = *v;
-    }
-    a->count = n + 1;
-}
-
-void func_000219C0(VecHeader *arg0) {
-    arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
-}
-
-void func_000219D0(VecHeader *arg0) {
-    arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
-}
-
-void func_000219E0(PArr_00018B30 *a, s32 n) {
-    typedef void *T;
-
-    if (a->data == 0) {
-        a->data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
-        a->capacity = n;
-        return;
-    }
-    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
-    for (s32 i = 0; i < a->count; i++) {
-        T *src = &((T *) a->data)[i];
-        T *p = &nd[i];
-        if (p != 0) {
-            *p = *src;
-        }
-    }
-    for (s32 i = 0; i < a->count; i++) {
-        ((T *) a->data)[i].~T();
-    }
-    {
-        T *old = (T *) a->data;
-        sce_paf_private_free2(old);
-    }
-    a->data = (s32 *) nd;
-    a->capacity = n;
-}
-
-void func_00021AA0(PArr_00018B30 *a, s32 n) {
-    typedef void *T;
-
-    if (a->data == 0) {
-        a->data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
-        a->capacity = n;
-        return;
-    }
-    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
-    for (s32 i = 0; i < a->count; i++) {
-        T *src = &((T *) a->data)[i];
-        T *p = &nd[i];
-        if (p != 0) {
-            *p = *src;
-        }
-    }
-    for (s32 i = 0; i < a->count; i++) {
-        ((T *) a->data)[i].~T();
-    }
-    {
-        T *old = (T *) a->data;
-        sce_paf_private_free2(old);
-    }
-    a->data = (s32 *) nd;
-    a->capacity = n;
-}
-
-void func_00021B60(PArr_00018B30 *a, s32 n) {
-    typedef void *T;
-
-    if (a->data == 0) {
-        a->data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
-        a->capacity = n;
-        return;
-    }
-    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
-    for (s32 i = 0; i < a->count; i++) {
-        T *src = &((T *) a->data)[i];
-        T *p = &nd[i];
-        if (p != 0) {
-            *p = *src;
-        }
-    }
-    for (s32 i = 0; i < a->count; i++) {
-        ((T *) a->data)[i].~T();
-    }
-    {
-        T *old = (T *) a->data;
-        sce_paf_private_free2(old);
-    }
-    a->data = (s32 *) nd;
-    a->capacity = n;
-}
-
-void func_00021C20(PArr_00018B30 *a, s32 n) {
-    typedef void *T;
-
-    if (a->data == 0) {
-        a->data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
-        a->capacity = n;
-        return;
-    }
-    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
-    for (s32 i = 0; i < a->count; i++) {
-        T *src = &((T *) a->data)[i];
-        T *p = &nd[i];
-        if (p != 0) {
-            *p = *src;
-        }
-    }
-    for (s32 i = 0; i < a->count; i++) {
-        ((T *) a->data)[i].~T();
-    }
-    {
-        T *old = (T *) a->data;
-        sce_paf_private_free2(old);
-    }
-    a->data = (s32 *) nd;
-    a->capacity = n;
-}
-
-Class_00025020_4::~Class_00025020_4() {
-}
-
-Class_00025020::~Class_00025020() {
-}
-
-Class_00025020_3::~Class_00025020_3() {
-}
-
-void func_00021E00(s32 **arg0) {
-    *arg0 = &D_00025100;
-    _ZN14Class_000250D0D2Ev((s32) arg0);
-    operator delete((void *) ((s32) arg0));
-}
-
-void func_00021E38(s32 **arg0) {
-    *arg0 = &D_00025100;
-    _ZN14Class_000250D0D2Ev((s32) arg0);
 }
 #endif
 
@@ -641,226 +391,42 @@ u32 func_00020738(const u8 *p, s32 n, u8 big) {
     }
     return v;
 }
+#endif
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_000216C4);
+#if FW_VERSION == 100
+/* the D2/D1 pair */
+PhOwnedMap::~PhOwnedMap() {
+    PhMapIt it((PhIntMapNode *) func_0002CCEC((void **) this));
 
-void func_00021790(void) {
-    func_000216C4(1, 0xFFFF);
-}
-
-void func_000217B0(void) {
-    func_000216C4(0, 0xFFFF);
-}
-
-void func_000217D0(PArr_00018B30 *a, const s32 *v) {
-    s32 *p;
-    s32 n;
-
-    if (a->capacity < a->count + 1) {
-        func_000219E0(a, a->capacity + 10);
+    for (; it != PhMapIt(0); it++) {
+        delete it.Value();
     }
-    n = a->count;
-    p = &a->data[n];
-    if (p != NULL) {
-        *p = *v;
-    }
-    a->count = n + 1;
+    func_0002CD94(this);
 }
 
-void func_00021844(VecHeader *arg0) {
-    arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
-}
+u32 func_00020738(const u8 *p, s32 n, u8 big) {
+    u32 v = *p++;
+    s32 i;
 
-void func_00021854(PArr_00018B30 *arg0, const VAlloc *alloc) {
-    arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
-}
+    if (big) {
+        for (i = 0; i < n - 1; i++) {
+            v = (v << 8) | *p++;
+        }
+    } else {
+        u32 mask = 0xFF;
 
-void func_00021864(PArr_00018B30 *a, const s32 *v) {
-    s32 *p;
-    s32 n;
-
-    if (a->capacity < a->count + 1) {
-        func_00021AA0(a, a->capacity + 10);
-    }
-    n = a->count;
-    p = &a->data[n];
-    if (p != NULL) {
-        *p = *v;
-    }
-    a->count = n + 1;
-}
-
-void func_000218D8(PArr_00018B30 *a, const s32 *v) {
-    s32 *p;
-    s32 n;
-
-    if (a->capacity < a->count + 1) {
-        func_00021B60(a, a->capacity + 10);
-    }
-    n = a->count;
-    p = &a->data[n];
-    if (p != NULL) {
-        *p = *v;
-    }
-    a->count = n + 1;
-}
-
-void func_0002194C(PArr_00018B30 *a, const s32 *v) {
-    s32 *p;
-    s32 n;
-
-    if (a->capacity < a->count + 1) {
-        func_00021C20(a, a->capacity + 10);
-    }
-    n = a->count;
-    p = &a->data[n];
-    if (p != NULL) {
-        *p = *v;
-    }
-    a->count = n + 1;
-}
-
-void func_000219C0(VecHeader *arg0) {
-    arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
-}
-
-void func_000219D0(VecHeader *arg0) {
-    arg0->data = 0;
-    arg0->count = 0;
-    arg0->capacity = 0;
-}
-
-void func_000219E0(PArr_00018B30 *a, s32 n) {
-    typedef void *T;
-
-    if (a->data == 0) {
-        a->data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
-        a->capacity = n;
-        return;
-    }
-    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
-    for (s32 i = 0; i < a->count; i++) {
-        T *src = &((T *) a->data)[i];
-        T *p = &nd[i];
-        if (p != 0) {
-            *p = *src;
+        for (i = 0; i < n - 1; i++) {
+            mask <<= 8;
+            v |= ((s8) *p++ << ((i + 1) * 8)) & mask;
         }
     }
-    for (s32 i = 0; i < a->count; i++) {
-        ((T *) a->data)[i].~T();
-    }
-    {
-        T *old = (T *) a->data;
-        sce_paf_private_free2(old);
-    }
-    a->data = (s32 *) nd;
-    a->capacity = n;
+    return v;
 }
+#endif
 
-void func_00021AA0(PArr_00018B30 *a, s32 n) {
-    typedef void *T;
-
-    if (a->data == 0) {
-        a->data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
-        a->capacity = n;
-        return;
-    }
-    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
-    for (s32 i = 0; i < a->count; i++) {
-        T *src = &((T *) a->data)[i];
-        T *p = &nd[i];
-        if (p != 0) {
-            *p = *src;
-        }
-    }
-    for (s32 i = 0; i < a->count; i++) {
-        ((T *) a->data)[i].~T();
-    }
-    {
-        T *old = (T *) a->data;
-        sce_paf_private_free2(old);
-    }
-    a->data = (s32 *) nd;
-    a->capacity = n;
-}
-
-void func_00021B60(PArr_00018B30 *a, s32 n) {
-    typedef void *T;
-
-    if (a->data == 0) {
-        a->data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
-        a->capacity = n;
-        return;
-    }
-    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
-    for (s32 i = 0; i < a->count; i++) {
-        T *src = &((T *) a->data)[i];
-        T *p = &nd[i];
-        if (p != 0) {
-            *p = *src;
-        }
-    }
-    for (s32 i = 0; i < a->count; i++) {
-        ((T *) a->data)[i].~T();
-    }
-    {
-        T *old = (T *) a->data;
-        sce_paf_private_free2(old);
-    }
-    a->data = (s32 *) nd;
-    a->capacity = n;
-}
-
-void func_00021C20(PArr_00018B30 *a, s32 n) {
-    typedef void *T;
-
-    if (a->data == 0) {
-        a->data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
-        a->capacity = n;
-        return;
-    }
-    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
-    for (s32 i = 0; i < a->count; i++) {
-        T *src = &((T *) a->data)[i];
-        T *p = &nd[i];
-        if (p != 0) {
-            *p = *src;
-        }
-    }
-    for (s32 i = 0; i < a->count; i++) {
-        ((T *) a->data)[i].~T();
-    }
-    {
-        T *old = (T *) a->data;
-        sce_paf_private_free2(old);
-    }
-    a->data = (s32 *) nd;
-    a->capacity = n;
-}
-
-Class_00025020_4::~Class_00025020_4() {
-}
-
-Class_00025020::~Class_00025020() {
-}
-
-Class_00025020_2::~Class_00025020_2() {
-}
-
-void func_00021E00(s32 **arg0) {
-    *arg0 = &D_00024EC8;
-    ((Str_0000389C *) ((s32) ((u8 *) arg0 + 4)))->~Str_0000389C();
-    operator delete((void *) ((s32) arg0));
-}
-
-void func_00021E38(s32 **arg0) {
-    *arg0 = &D_00024EC8;
-    ((Str_0000389C *) ((s32) ((u8 *) arg0 + 4)))->~Str_0000389C();
-}
+#if FW_VERSION < 201
+/* two path strings, constructed and destroyed by this TU's static initialization (func_000216C4, called by
+   _GLOBAL__I/_D func_00021790/func_000217B0 from .ctors/.dtors) */
+Str_0000389C D_00025728("/");
+Str_0000389C D_00024904("DCIM");
 #endif

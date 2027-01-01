@@ -1066,18 +1066,11 @@ s32 Info_DFEEC::Method(float y) {
     return 0;
 }
 
-struct PhInfoList_Pool : paf::PhWidget {
-    u8 f330;
-    u8 pad331[0x3F];
-    PafArr_DFB68<PafArr_DFB68<paf::PhLabelText *> > arr370;
-    void SetPrivateSurfacePool(paf::SurfacePool *pool);
-};
-
-void PhInfoList_Pool::SetPrivateSurfacePool(paf::SurfacePool *pool) {
-    if (this->f330 != 0) {
-        for (u32 i = 0; i < this->arr370.size(); i++) {
-            for (u32 j = 0; j < this->arr370[i].size(); j++) {
-                this->arr370[i][j]->SetPrivateSurfacePool(pool);
+void paf::PhInfoList::SetPrivateSurfacePool(paf::SurfacePool *pool) {
+    if (this->created != 0) {
+        for (u32 i = 0; i < this->labels.size(); i++) {
+            for (u32 j = 0; j < this->labels[i].size(); j++) {
+                this->labels[i][j]->SetPrivateSurfacePool(pool);
             }
         }
     }

@@ -226,6 +226,19 @@ struct PhCbVec {
     }
 };
 
+#if defined(PAF_INTERNAL) && FW_VERSION >= 150 && FW_VERSION <= 152
+struct PhTimerNode {
+    PhTimerNode *next;
+    PhTimerNode *prev;
+    s32 id;
+};
+struct PhTimerList {
+    PhTimerNode *head;
+    s32 count;
+    s32 unk8;
+};
+#endif
+
 class PhHandler {
 public:
     /* +0x00: the virtual IsInherit (1.00; slot 0 of video_plugin's widget vtables). Named apart because
@@ -282,6 +295,10 @@ public:
     PhCbVec cbVec170;           /* 0x170 */
     PhCbVec cbVec180;           /* 0x180 */
     PhCbVec cbVec190;           /* 0x190 */
+#if defined(PAF_INTERNAL) && FW_VERSION >= 150 && FW_VERSION <= 152
+    PhTimerList timers;         /* 0x1A0 */
+    PhTimerNode *curTimer;      /* 0x1AC: the timer RunTimers is at */
+#endif
 };
 
 class PhWidget;
@@ -423,7 +440,11 @@ public:
 #endif
     int SetTimeout(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
     int SetInterval(int, float, void (*)(paf::PhWidget*, paf::PhTimer*, int, void*), void*);
+#if defined(PAF_INTERNAL) && FW_VERSION >= 150 && FW_VERSION <= 152
+    u8 unk1B0[0x1CC - 0x1B0];
+#else
     u8 unk1A0[0x1CC - 0x1A0];
+#endif
     PhWidget *parent;           /* 0x1CC */
     PhWidget *unk1D0;           /* 0x1D0 */
     s32 unk1D4;
@@ -712,6 +733,7 @@ struct PhSpinVec {
     s32 count;
     s32 cap;
     s32 unkC;
+    u32 size() const { return count; }
     T &operator[](u32 i) { return data[i]; }
     void Resize(s32 n);
 };
@@ -822,11 +844,21 @@ class PhInfoList : public PhWidget {
 public:
     static const char *WidgetType();
     int SetItemNum(int);
+#if FW_VERSION >= 200
+    int SetPrivateSurfacePool(SurfacePool *);   /* exported from 1.50 on, non-virtual; 0, or -1 before creation */
+#elif FW_VERSION >= 150
+    void SetPrivateSurfacePool(SurfacePool *);
+#endif
+#if defined(PAF_INTERNAL) && FW_VERSION >= 150 && FW_VERSION <= 152
+    u8 created;                 /* 0x330 (name inferred) */
+    u8 unk331[0x370 - 0x331];
+    PhSpinVec<PhSpinVec<PhLabelText *> > labels;    /* 0x370: one row per item */
+#endif
 };
 
 class PhItemSpin : public PhSpin {
 public:
-#if defined(PAF_INTERNAL) && FW_VERSION == 100
+#if defined(PAF_INTERNAL) && FW_VERSION <= 152
     PhItemSpin(PhWidget *parent, PhAppear *appear);
     u8 unk674[0x690 - 0x674];
 #endif
@@ -1074,6 +1106,11 @@ public:
     SurfaceRCPtr<Surface> defaultTex[12];   /* 0x60: textures of the widget parts a page gives none for */
     void *defaultSound[22];         /* 0x90: GetSound() handles, by widget type */
     u8 jsContext[4];                /* 0xE8: a PSJSContext handle */
+#elif defined(PAF_VIEW_DEFAULT_SOUND) && FW_VERSION <= 152
+    /* opt-in for units that use the sound table itself; the other units name some of its entries separately (below) */
+    u8 unk58[0x90 - 0x58];
+    void *defaultSound[22];         /* 0x90 (1.00), 0x94 (1.03-1.52): GetSound() handles, by widget type */
+    u8 unkE8[4];
 #else
     u8 unk58[0x90 - 0x58];
     s32 unk90;                      /* 0x90 (1.00; osk_plugin: cleared on setup) */
