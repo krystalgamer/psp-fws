@@ -186,7 +186,7 @@ extern "C" void func_00006A74(OskAnalog *o, float x, float y) {
 #endif
 
 #if FW_VERSION == 152
-extern "C" s32 func_00006B78(OskEdit *o, s32 mode) {
+extern "C" s32 func_00005684(OskEdit *o, s32 mode) {
     s32 pos = o->unk460;
     if (o->unk468 > 0) {
         pos = o->unk464 + o->unk468;
@@ -219,7 +219,7 @@ extern "C" s32 func_00006B78(OskEdit *o, s32 mode) {
 #endif
 
 #if FW_VERSION == 150
-extern "C" s32 func_00006B90_v150(OskEdit *o, s32 mode) {
+extern "C" s32 func_00005684(OskEdit *o, s32 mode) {
     s32 pos = o->unk460;
     if (o->unk468 > 0) {
         pos = o->unk464 + o->unk468;
@@ -305,10 +305,169 @@ INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_00012238);
 INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0001223C);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000732C);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+struct ImeInit_732C {
+    void *f00;
+    void *f04;
+    void *f08;
+    void *f0C;
+    void *f10;
+    void *f14;
+    void *f18;
+    void *f1C;
+    void *f20;
+    s32 f24;
+    s32 f28;
+    s32 f2C;
+    s32 f30;
+    s32 f34;
+    s32 f38;
+    s32 f3C;
+    s32 f40;
+};
+#endif
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000078E4);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_000077F0(paf::PhWidget *w, paf::PhEvent *e, OskEdit *o);
+extern "C" void func_00007868(paf::PhWidget *w, paf::PhEvent *e, OskEdit *o);
+extern "C" void func_00007B28(OskEdit *edit);
+extern "C" void func_000099AC(OskEdit *o);
+extern "C" void func_0000AE78(void *ctx, const OskHostFuncs *funcs);
+extern "C" void *func_00009454(void *ctx, const char *path, const char *mode);
+extern "C" s32 func_00009490(void *ctx, void *fp, void *buf, u32 size, u32 count);
+extern "C" s32 func_000094E0(void *ctx, void *fp);
+
+OskEdit::OskEdit(paf::View *v, void *arg, s32 arg3, s32 type, s32 region, OskEditCb reset, OskModeCb mode,
+                 OskEditCb special, OskEditCb commit, OskEditCb scroll418, OskEditCb scroll410) {
+    unk41C = true;
+    view = v;
+    unk414_150 = arg3;
+    onScroll418 = scroll418;
+    onScroll410 = scroll410;
+    unk480 = 0x200;
+    text418 = 0;
+    text410 = 0;
+    onCommit = commit;
+    unk45C = false;
+    unk454 = 0;
+    unk484 = 0;
+    if (onCommit != 0) {
+        onCommit(cbArg, 0);
+    }
+    func_0000B1C0(this, unk480);
+    func_00009C14();
+    unk484 = 0;
+    if (unk468 > 0) {
+        unk460 = unk464 + unk468;
+    }
+    buf00C[0] = 0;
+    unk40C = 0;
+    unk464 = 0;
+    unk468 = 0;
+    unk46C = 0;
+    unk470 = 0;
+    unk460 = 0;
+    unk488 = 0;
+    unk48C = 0;
+    unk474_150 = 0;
+    unk474 = 1;
+    unk478 = 0;
+    unk47C = 1;
+    if (text418 == 0) {
+        text418 = (paf::PhText *)view->FindWidget((const char *)D_00012230);
+    }
+    if (text410 == 0) {
+        text410 = (paf::PhText *)view->FindWidget((const char *)D_00012228);
+    }
+    if (text418 == 0 || text410 == 0) {
+        return;
+    }
+    paf::PhFontStyle fs;
+    text418->vfunc90(0x1B, fs.size);
+    fs.unk0 = 0;
+    fs.unk2 = 5;
+    fs.unk4 = 0;
+    text418->SetFontStyle(fs);
+    text418->ShowCaret(true);
+    text418->vfunc74(0x28, vec4(1.0f, 0.8f, 0.1f, 1.0f));
+    text418->vfunc74(0x2A, vec4(0.2f, 0.5f, 1.0f, 1.0f));
+    text418->vfunc74(0x29, vec4(0.2f, 0.5f, 1.0f, 1.0f));
+    text418->vfunc68(0x2B, false);
+    text418->vfunc6C(0x2E, 3);
+    text418->SetCallBack(0x2000C, func_000077F0, this);
+    func_000085E0((OskInputBox *)(this));
+    if (text410 != 0) {
+        text410->vfunc90(0x1B, fs.size);
+        fs.unk0 = 0;
+        fs.unk2 = 5;
+        fs.unk4 = 0;
+        text410->SetFontStyle(fs);
+        text410->ShowCaret(false);
+        text410->vfunc74(0x28, vec4(236.0f / 255.0f, 190.0f / 255.0f, 33.0f / 255.0f, 1.0f));
+        text410->vfunc74(0x2A, vec4(0.2f, 0.5f, 1.0f, 1.0f));
+        text410->vfunc74(0x29, vec4(0.2f, 0.5f, 1.0f, 1.0f));
+        text410->SetCallBack(0x2000C, func_00007868, this);
+    }
+    OskHostFuncs hf;
+    hf.Convert = func_0000AD20;
+    hf.cb20 = func_0000AD44;
+    hf.cb08 = func_00007C94;
+    hf.cb0C = func_00007E9C;
+    hf.cb10 = func_00008164;
+    hf.cb14 = func_000099AC;
+    hf.cb18 = func_0000826C;
+    hf.Alloc = func_0000A1AC;
+    hf.Free = func_0000A1C8;
+    func_0000AE78(this, &hf);
+    unk43C = 0;
+    func_0000B01C(0);
+    ImeInit_732C init;
+    init.f38 = 1;
+    init.f00 = (void *)func_0000A1AC;
+    init.f08 = (void *)func_0000A1E4;
+    init.f0C = (void *)func_0000A218;
+    init.f10 = (void *)func_00009454;
+    init.f14 = (void *)func_0000A270;
+    init.f18 = (void *)func_00009490;
+    init.f1C = (void *)func_0000A2B8;
+    init.f20 = (void *)func_000094E0;
+    init.f2C = 0;
+    init.f30 = 0;
+    init.f34 = 0;
+    init.f3C = 0;
+    init.f40 = 0;
+    init.f04 = (void *)func_0000A1C8;
+    init.f24 = 0;
+    init.f28 = 0;
+    ime = (OskIme *)scePaf_B9383A25(&init);
+    OskSub *s = new OskSub;
+    s->ime = ime;
+    s->text = text410;
+    s->free = func_0000A1C8;
+    s->onEnable = commit;
+    s->cbArg = arg;
+    s->mode = -1;
+    s->unk004 = -1;
+    s->unk004_150 = 0;
+    s->text->EraseText(0, s->text->GetTextLength());
+    func_000089A4(s);
+    s->mode = -1;
+    sub = s;
+    region_150 = region;
+    unk434 = type;
+    if (D_00015FB4 != 0) {  /* identical arms: reproduces the original code (the tested global is inferred) */
+        func_00007B28(this);
+    } else {
+        func_00007B28(this);
+    }
+    unk440 = 1;
+    cbArg = arg;
+    onReset = reset;
+    onMode = mode;
+    unk43C = 0;
+    func_00005684(this, func_00008210(this, -1));
+    onSpecial = special;
+}
 
 extern "C" void func_000077F0(paf::PhWidget *w, paf::PhEvent *e, OskEdit *o)
 {
@@ -366,26 +525,6 @@ extern "C" void func_00008E5C(OskEdit *o);
 extern "C" void *func_00008904(void *ctx, const char *path, const char *mode);
 extern "C" s32 func_00008940(void *ctx, void *fp, void *buf, u32 size, u32 count);
 extern "C" s32 func_00008990(void *ctx, void *fp);
-
-struct ImeInit_732C {
-    void *f00;
-    void *f04;
-    void *f08;
-    void *f0C;
-    void *f10;
-    void *f14;
-    void *f18;
-    void *f1C;
-    void *f20;
-    s32 f24;
-    s32 f28;
-    s32 f2C;
-    s32 f30;
-    s32 f34;
-    s32 f38;
-    s32 f3C;
-    s32 f40;
-};
 
 OskEdit::OskEdit(paf::View *v, void *arg, s32 arg3, s32 type, OskEditCb reset, OskModeCb mode,
                  OskEditCb special, OskEditCb commit, OskEditCb scroll418, OskEditCb scroll410) {
@@ -1383,13 +1522,7 @@ static inline void OskUpdateCandidates(OskSub *s) {
 }
 
 static inline void OskSetMode(OskEdit *o, s32 mode) {
-#if FW_VERSION == 150
-    func_00006B90_v150(o, mode);
-#elif FW_VERSION == 152
-    func_00006B78(o, mode);
-#else
     func_00005684(o, mode);
-#endif
 }
 
 /* a pad button in the input field, by the same state */

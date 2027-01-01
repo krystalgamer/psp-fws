@@ -236,7 +236,7 @@ s32 Obj493F8::ParseHeader(s32 *err) {
 }
 
 #if FW_VERSION >= 152
-INCLUDE_ASM("nonmatchings/music_plugin_00049000", func_0004CCA4);
+INCLUDE_ASM("nonmatchings/music_plugin_00049000", func_00049504);
 #endif
 
 #if FW_VERSION == 150

@@ -50,7 +50,7 @@ Class_000610E0::Class_000610E0()
 
 Class_000610E0::Class_000610E0(const VStr &s)
     : unk8004(-1), unk8008(-1), name(s), unk8018(-1), unk801C(-1), unk8020(0), unk8024(0), unk8028(0), unk802C(0x400000), unk8030(-1) {
-    func_00056160((s32)this);
+    func_00056160(this);
 }
 #endif
 
@@ -355,14 +355,14 @@ Class_000610E0::~Class_000610E0() {
     arg.w8 = 0;
     arg.w18 = 0;
     vshIoDevctl(&D_00061090, 0x01E180D6, &arg, 0x1C, 0, 0);
-    func_00056128((s32) this);
+    func_00056128(this);
 }
 
-void func_00056128(s32 arg0) {
+void func_00056128(void *arg0) {
     vshIoDevctl(&D_00061090, 0x01E080D4, 0, 0, 0, 0);
 }
 
-void func_00056160(s32 arg0) {
+void func_00056160(void *arg0) {
     vshIoDevctl(&D_00061090, 0x01E000D5, 0, 0, 0, 0);
 }
 #endif
@@ -456,7 +456,7 @@ void Self56128::Method_56314(s32 a1, s32 a2, s32 a3) {
     switch (this->f8024) {
     case 1:
     case 2:
-        func_00056160((s32) this);
+        func_00056160(this);
         this->Method_56198();
         this->f8028 = a2;
         this->f802C = a3;
@@ -473,7 +473,7 @@ void Self56128::Method_56314(s32 a1, s32 a2, s32 a3) {
     case 0:
     default:
         if (D_00063138 == 0) {
-            func_00056160((s32) this);
+            func_00056160(this);
         }
         cmd.fC = 0xFFFF;
         cmd.b0 = 0;
@@ -562,7 +562,7 @@ void *Self56128::Method_564A0(s32 offset, s32 len, s32 whence, s32 *outErr) {
             }
         }
         if (doStart) {
-            func_00056128((s32) this);
+            func_00056128(this);
             D_00061CD4 = lbaStart;
             D_00061CD8 = lbaAhead;
             D_00063138 = 1;
@@ -596,7 +596,7 @@ void *Self56128::Method_564A0(s32 offset, s32 len, s32 whence, s32 *outErr) {
     }
 
     if (D_00063138) {
-        func_00056160((s32) this);
+        func_00056160(this);
     }
 
     if (nRead >= len) {
