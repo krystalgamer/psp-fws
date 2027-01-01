@@ -879,7 +879,64 @@ done:
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002E8CC);
+extern "C" s32 func_0002E8CC(const char *name, u8 *dir, void **outObj, u32 *outSize, s32 *outFp) {
+    char buf[0x100];
+    u8 *hdr;
+    s32 ret;
+    u32 n;
+    outObj[1] = dir;
+    sce_paf_private_strncpy((s32)buf, (s32)(dir + 8), 0xFF);
+    sce_paf_private_strcat(buf, "CLIPINF/");
+    sce_paf_private_strcat(buf, name);
+    sce_paf_private_strcat(buf, D_000445C4);
+    *outFp = ((s32 (*)(const char *))func_0002DF54)(buf);
+    hdr = 0;
+    ret = 2;
+    if (*outFp == 0) {
+        goto err;
+    }
+    hdr = ((u8 *(*)(s32))func_0002F30C)(0x48);
+    if (hdr == 0) {
+        ret = 4;
+        goto err;
+    }
+    n = ((u32 (*)(void *, s32, s32, s32))func_0002E020)(hdr, 1, 0x28, *outFp);
+    if (n == 0x28) {
+        *outSize = func_0002F2E0((s32)(hdr + 0xC));
+        if (((s32 (*)(s32, s32, s32))func_0002E03C)(*outFp, 0, 0) != 0) {
+            ret = 0xA;
+            goto err;
+        }
+        ((void (*)(void *))func_0002F328)(hdr);
+        hdr = 0;
+        *outObj = ((void *(*)(s32))func_0002F30C)(*outSize + 0x20);
+        if (*outObj == 0) {
+            ret = 4;
+            goto err;
+        }
+        n = ((u32 (*)(void *, s32, u32, s32))func_0002E020)(*outObj, 1, *outSize, *outFp);
+        if (n != *outSize) {
+            ret = 0xA;
+            goto err;
+        }
+        if (sce_paf_private_memcmp(*outObj, D_000445A4, 4) != 0) {
+            return 2;
+        }
+        ret = 0;
+        goto done;
+    }
+    ret = 0xA;
+err:
+    ((void (*)(void *))func_0002F328)(hdr);
+    ((void (*)(void *))func_0002F328)(*outObj);
+    *outObj = 0;
+    ((void (*)(s32))func_0002DFC8)(*outFp);
+    *outFp = 0;
+    *outObj = 0;
+    *outSize = 0;
+done:
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1107,7 +1164,39 @@ extern "C" s32 func_0002EC84(u8 **obj, s32 idx, StreamInfo_2EC84 *out) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_0002DA5C", func_0002EC84);
+struct StreamInfo_2EC84_103 {
+    u32 f0;
+    s32 type;
+    u8 *desc;
+    s32 extraLen;
+    u8 *extra;
+};
+extern "C" s32 func_0002EBD0(u32 *, s32 *);
+
+extern "C" s32 func_0002EC84(u8 **obj, s32 idx, StreamInfo_2EC84_103 *out) {
+    u8 *base = obj[0];
+    if (idx >= 0 && idx < (s32)obj[1]) {
+        u8 *p = base + 0x12;
+        for (s32 i = 0; i < idx; i++) {
+            p = (u8 *)(func_0002F2E0((s32)(p + 2)) + (u32)p + 6);
+        }
+        func_0002E0F4((s32 *)out, p);
+        s32 type;
+        if (func_0002EBD0((u32 *)out, &type) != 0) {
+            return 6;
+        }
+        out->type = type;
+        out->desc = p + 6;
+        out->extraLen = p[0xD];
+        if (out->extraLen == 0) {
+            out->extra = 0;
+        } else {
+            out->extra = p + 0xE;
+        }
+        return 0;
+    }
+    return 6;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1651,6 +1740,7 @@ extern u8 *D_00048A30[];
 extern u8 D_000491B0[];
 void func_00030928(u8 *dst, u8 *src, s32 width, s32 height);
 }
+
 extern "C" s32 func_0002F3C8(const u8 *src, u8 *dst, u32 srcSize, PngDecodeOut *out) {
     PngReadCtx ctx;
     PngColor plte[16];
