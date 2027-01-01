@@ -853,7 +853,7 @@ s32 func_000145CC(void) {
 #endif
 
 #if FW_VERSION == 152
-s32 func_00015B1C(void) {
+s32 func_00015C0C(void) {
     char *base = *(char **)&D_00061FBC;
     char *p = NULL;
 

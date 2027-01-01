@@ -61,18 +61,120 @@ s32 func_0001C9C0(s32 arg0, s32 arg1) {
 void func_0001C9D0(void) {
     func_0001E9D4();
 }
+
+struct Node1CCB0 {
+#if FW_VERSION >= 150
+    u8 pad0[0x5C];
+#else
+    u8 pad0[0x58];
+#endif
+    s32 f58;
+};
+
+struct Obj1CCB0 : MusicPlayerObj {
+    s32 Method_1CBE0(void *node);
+#if FW_VERSION >= 150
+    s32 Step(Node1CCB0 **pnode, s32 *track);
+#else
+    s32 Step(Node1CCB0 **pnode);
+#endif
+};
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_0001CE3C(s32 *, s32 *);
+extern "C" s32 func_0001CEF0(s32 *, s32 *);
+extern "C" s32 func_0001D5F8(s32 *arg0, s32 arg1, s32 *out);
+extern "C" s32 func_00017BC4(s32 arg0, s32 arg1, s32 arg2);
+extern "C" s32 func_00017C30(s32 arg0, s32 arg1, s32 arg2);
+#if FW_VERSION >= 150
+extern "C" s32 func_0001CD80(Obj1CCB0 *, Node1CCB0 **, s32 *);
+extern "C" s32 func_000154B8(s32);
+#endif
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001C9EC);
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001CBE0);
+s32 Obj1CCB0::Method_1CBE0(void *node) {
+    if (node == NULL) {
+        return -2;
+    }
+    void *n1 = node;
+    void *n2 = node;
+    s32 track;
+    bool f2 = true;
+    s32 ret = 0;
+    bool f1 = true;
+    if (Step((Node1CCB0 **) &n1, &track) == 1) {
+        ret = 2;
+        f1 = false;
+    }
+    if (func_0001CD80(this, (Node1CCB0 **) &n2, &track) == 1) {
+        ret = 1;
+        f2 = false;
+    }
+    if ((!f1 && !f2) || func_0001C970(this) == 0) {
+        ret = -1;
+    } else {
+        s32 mode = func_0001C7B4(this);
+        if ((mode & 1) != 0 && mode != 5) {
+            ret = 0;
+        }
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D718);
+s32 Obj1CCB0::Step(Node1CCB0 **pnode, s32 *result) {
+    Obj1CCB0 *self = this;
+    s32 flag = 0;
+    s32 track = 0;
+    func_00017BC4(self->unk04, (s32) *pnode, 2);
+    Node1CCB0 *cur = *pnode;
+    s32 ret;
+    if ((cur->f58 ^ 0x80) == 0) flag = 1;
+    *result = 0x80040A03;
+    while (1) {
+        if ((cur->f58 ^ 0x80) == 0) ret = 1;
+        else ret = flag;
+        flag = ret;
+        cur = (Node1CCB0 *) func_0001CE3C((s32 *)self, (s32 *)cur);
+        if (cur == *pnode) { cur = NULL; break; }
+        s32 r = func_0001D5F8((s32 *)self, (s32) cur, &track);
+        *result = r != 0x80040A03 ? r : *result;
+        if (func_000154B8(*result) == 3) break;
+        if (*result == 0) break;
+    }
+    s32 start = (s32) *pnode;
+    func_00017C30(self->unk04, start, 2);
+    *pnode = cur;
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D84C);
+extern "C" s32 func_0001CD80(Obj1CCB0 *player, Node1CCB0 **pnode, s32 *result) {
+    s32 r = 0;
+    s32 b;
+    func_00017BC4(player->unk04, (s32) *pnode, 2);
+    *result = 0x80040A03;
+    s32 track = 0;
+    Node1CCB0 *p = *pnode;
+    do {
+        p = (Node1CCB0 *) func_0001CEF0((s32 *) player, (s32 *) p);
+        if ((p->f58 ^ 0x80) == 0) b = 1; else b = r;
+        r = b;
+        if (p == *pnode) {
+            p = 0;
+            break;
+        }
+        s32 res = func_0001D5F8((s32 *) player, (s32) p, &track);
+        *result = res != 0x80040A03 ? res : *result;
+        if (func_000154B8(*result) == 3) break;
+    } while (*result != 0);
+    s32 start = (s32) *pnode;
+    func_00017C30(player->unk04, start, 2);
+    *pnode = p;
+    return b;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -89,8 +191,10 @@ extern s32 D_00061FEC;
 extern "C" s32 func_0001D56C(void *, void *, s32);
 extern "C" Node1C9EC *func_00013858(s32);
 extern "C" s32 func_0001BE08(void *, void *, void *, s32, s32, s32);
+#if FW_VERSION < 150
 extern "C" s32 func_0001CCB0(struct Obj1CCB0 *, struct Node1CCB0 **);
-extern "C" s32 func_0001CD80(s32 *, s32 **);
+extern "C" s32 func_0001CD80(struct Obj1CCB0 *, struct Node1CCB0 **);
+#endif
 #endif
 
 #if FW_VERSION < 150
@@ -135,7 +239,7 @@ s32 Obj1C9EC::SetMode(s32 mode) {
         break;
     case 3:
         do {
-            ret = func_0001CD80((s32 *) self, (s32 **) &node);
+            ret = func_0001CD80((Obj1CCB0 *) self, (Node1CCB0 **) &node);
             if (((func_0001C7B4(self) ^ 1) & 1) && ret != 0) {
                 goto do_stop;
             }
@@ -151,21 +255,7 @@ s32 Obj1C9EC::SetMode(s32 mode) {
     D_00061FEC = 4;
     return ret;
 }
-#endif
 
-#if FW_VERSION < 201
-struct Node1CCB0 {
-    u8 pad0[0x58];
-    s32 f58;
-};
-
-struct Obj1CCB0 : MusicPlayerObj {
-    s32 Method_1CBE0(void *node);
-    s32 Step(Node1CCB0 **pnode);
-};
-#endif
-
-#if FW_VERSION < 150
 s32 Obj1CCB0::Method_1CBE0(void *node) {
     if (node == NULL) {
         return -2;
@@ -179,7 +269,7 @@ s32 Obj1CCB0::Method_1CBE0(void *node) {
         ret = 2;
         f1 = false;
     }
-    if (func_0001CD80((s32 *) this, (s32 **) &n2) == 1) {
+    if (func_0001CD80(this, (Node1CCB0 **) &n2) == 1) {
         ret = 1;
         f2 = false;
     }
@@ -200,14 +290,32 @@ done:
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001CCB0);
+s32 Obj1CCB0::Step(Node1CCB0 **pnode) {
+    Obj1CCB0 *self = this;
+    s32 flag = 0;
+    s32 track = 0;
+    func_00017BC4(self->unk04, (s32) *pnode, 2);
+    Node1CCB0 *cur = *pnode;
+    s32 ret;
+    if ((cur->f58 ^ 0x80) == 0) flag = 1;
+    while (1) {
+        if ((cur->f58 ^ 0x80) == 0) ret = 1;
+        else ret = flag;
+        flag = ret;
+        cur = (Node1CCB0 *) func_0001CE3C((s32 *)self, (s32 *)cur);
+        if (cur == *pnode) { cur = NULL; break; }
+        if (func_0001D5F8((s32 *)self, (s32) cur, &track) == 0) break;
+    }
+    s32 start = (s32) *pnode;
+    func_00017C30(self->unk04, start, 2);
+    *pnode = cur;
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 201
+#if FW_VERSION < 103
 extern "C" s32 func_0001CE3C(s32 *, s32 *);
-#if FW_VERSION >= 103
-extern "C" s32 func_0001D5F8(s32 *arg0, s32 arg1, s32 *out);
-#else
 extern "C" s32 func_0001D5F8(s32 *, s32 *);
 #endif
 #endif
@@ -241,27 +349,46 @@ extern "C" s32 func_0001CEF0(s32 *, s32 *);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001CD80);
-#endif
-
-#if FW_VERSION == 100
-extern "C" s32 func_0001CD80(s32 *arg0, s32 **arg1) {
+extern "C" s32 func_0001CD80(Obj1CCB0 *player, Node1CCB0 **pnode) {
     s32 r = 0;
     s32 b;
-    s32 *p;
-    func_00017D88(arg0[1], (s32)*arg1);
-    p = *arg1;
+    func_00017BC4(player->unk04, (s32) *pnode, 2);
+    s32 track = 0;
+    Node1CCB0 *p = *pnode;
     do {
-        p = (s32 *)func_0001CEF0(arg0, p);
-        if ((p[0x58 / 4] ^ 0x80) == 0) b = 1; else b = r;
+        p = (Node1CCB0 *) func_0001CEF0((s32 *) player, (s32 *) p);
+        if ((p->f58 ^ 0x80) == 0) b = 1; else b = r;
         r = b;
-        if (p == *arg1) {
+        if (p == *pnode) {
             p = 0;
             break;
         }
-    } while (func_0001D5F8(arg0, p) < 0);
-    func_00017DA4(arg0[1], (s32)*arg1);
-    *arg1 = p;
+    } while (func_0001D5F8((s32 *) player, (s32) p, &track) != 0);
+    s32 start = (s32) *pnode;
+    func_00017C30(player->unk04, start, 2);
+    *pnode = p;
+    return b;
+}
+#endif
+
+#if FW_VERSION == 100
+extern "C" s32 func_0001CD80(Obj1CCB0 *player, Node1CCB0 **pnode) {
+    s32 r = 0;
+    s32 b;
+    Node1CCB0 *p;
+    func_00017D88(player->unk04, (s32)*pnode);
+    p = *pnode;
+    do {
+        p = (Node1CCB0 *) func_0001CEF0((s32 *) player, (s32 *) p);
+        if ((p->f58 ^ 0x80) == 0) b = 1; else b = r;
+        r = b;
+        if (p == *pnode) {
+            p = 0;
+            break;
+        }
+    } while (func_0001D5F8((s32 *) player, (s32 *) p) < 0);
+    func_00017DA4(player->unk04, (s32)*pnode);
+    *pnode = p;
     return b;
 }
 #endif
@@ -616,11 +743,11 @@ extern "C" s32 func_0001D31C(MusicPlayerObj *arg0) {
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001DE68);
+INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D378);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001DD30);
+INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D378);
 #endif
 
 #if FW_VERSION < 201
@@ -779,20 +906,51 @@ extern "C" s32 func_0001D5F8(s32 *arg0, s32 arg1, s32 *out) {
 }
 #endif
 
+#if FW_VERSION < 201
+/* a player event as the callback func_0001DBF0 gets it */
+struct MusicPlayerEvent {
+    s32 code;
+    s32 state;
+    s32 unk8;
+    s32 unkC;
+    s32 speed;
+    s32 position;
+    s32 length;
+    s32 unk1C;
+    s32 unk20;
+    s32 error;
+    s32 unk28;
+    s32 unk2C;
+#if FW_VERSION >= 103
+    s32 unk30;
+#endif
+};
+extern "C" {
+extern u8 D_00061FDD;
+extern s32 D_00061FE4;
+extern s32 D_00062034;
+extern MusicPlayerEvent D_00061FF8; /* the last failed event */
+void func_00017B44(s32, s32, s32);
+void func_0001D378(void *);
+void sce_paf_private_printf(const char *, ...);
+}
+
+struct Obj1D6D8 {
+    s32 unk0;
+    s32 unk4;
+    s32 unk8;
+};
+#endif
+
 #if FW_VERSION == 150
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D5F8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001E1F0);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001E498);
+// music_plugin_0001E7E0.c:871
+extern "C" s32 func_00017BA8(s32, s32);
 #endif
 
 #if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D5F8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001E0B8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001E360);
 #endif
 
 #if FW_VERSION < 201
@@ -828,43 +986,86 @@ s32 func_0001D6A8(MusicPlayerObj *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001F0A0);
+// music_plugin_0001E7E0.c:871
+extern "C" s32 func_00017BA8(s32, s32);
 #endif
 
-#if FW_VERSION < 201
-/* a player event as the callback func_0001DBF0 gets it */
-struct MusicPlayerEvent {
-    s32 code;
-    s32 state;
-    s32 unk8;
-    s32 unkC;
-    s32 speed;
-    s32 position;
-    s32 length;
-    s32 unk1C;
-    s32 unk20;
-    s32 error;
-    s32 unk28;
-    s32 unk2C;
-#if FW_VERSION >= 103
-    s32 unk30;
-#endif
-};
-extern "C" {
-extern u8 D_00061FDD;
-extern s32 D_00061FE4;
-extern s32 D_00062034;
-extern MusicPlayerEvent D_00061FF8; /* the last failed event */
-void func_00017B44(s32, s32, s32);
-void func_0001D378(void *);
-void sce_paf_private_printf(const char *, ...);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_0001D6D8(Obj1D6D8 *arg0, s32 *arg1) {
+    s32 ret = 1;
+    s32 sp[3];
+    s32 track;
+    switch (*arg1) {
+        case 0x5001:
+        case 0x5002:
+        case 0x5003:
+        case 0x5004:
+        case 0x5005:
+        case 0x5006:
+        case 0x5007:
+        case 0x5008:
+        case 0x500C:
+        case 0x500F:
+        case 0x5010:
+        case 0x8300:
+        case 0x960A:
+        case 0x9619:
+        case 0x961D:
+        case 0x9624:
+            ret = 0;
+            break;
+        case 0:
+        case 0x500D:
+        case 0x960E:
+        case 0x9614:
+            *arg1 = 0;
+            break;
+        case (s32) 0x800496C4:
+        case 0x9609:
+        case 0x9617:
+        case 0x9620:
+        case 0x9621:
+        case 0x9625:
+        case 0x96A7:
+        case 0x96B1:
+        case 0x96B2:
+        case 0x96B3:
+        case 0x96B4:
+        case 0x96B7:
+        case 0x96C0:
+        case 0x96C1:
+        case 0x96C2:
+        case 0x96C3:
+            track = func_00016774(arg0->unk4, arg0->unk8, D_00061FF8.unk28);
+            if (arg0->unk8 != D_00061FF8.unk30) {
+                return 1;
+            }
+            if (func_00017BA8(arg0->unk4, track) == 0) {
+                func_00017B44(arg0->unk4, track, *arg1);
+            }
+            sp[0] = D_00061FF8.unk28;
+            sp[1] = D_00062034;
+            sp[2] = D_00061FE4;
+            if (D_00061FC4 != 0) {
+                ((void (*)(void *)) D_00061FC4)(sp);
+            }
+            func_0001D378(arg0);
+            D_00061FDD = 1;
+            ret = 0;
+            break;
+        case 0x5009:
+        case 0x500A:
+            break;
+        case 0x500B:
+        case 0x96B8:
+        case 0x96B9:
+        default:
+            sce_paf_private_printf("Error Code %x \n", *arg1);
+            ret = 0;
+            break;
+    }
+    return ret;
 }
-
-struct Obj1D6D8 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-};
 #endif
 
 #if FW_VERSION == 100
@@ -963,14 +1164,205 @@ struct Obj1D94C {
     s32 unk4;
     s32 unk8;
     u8 padC[9];
+#if FW_VERSION >= 103
+    u8 unk15[0x107];
+    s32 unk11C;
+    s32 unk120;
+#else
     u8 unk15[0x403];
     s32 unk418;
     s32 unk41C;
+#endif
 };
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D94C);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+namespace paf {
+class CriticalSection {
+public:
+    void Enter();
+    void Leave();
+};
+}
+
+/* imported from paf: the loader fills in its address */
+extern "C" paf::CriticalSection pafCriticalSection;
+#endif
+
+#if FW_VERSION < 201
+/* scoped lock of the player state: 1.00 and 1.03 stop the dispatcher, 1.50 and 1.52 enter a critical section */
+struct PlayerLock1EB48 {
+    s32 state[4];
+#if FW_VERSION < 150
+    PlayerLock1EB48() { state[0] = sceKernelSuspendDispatchThread(); }
+    ~PlayerLock1EB48() { sceKernelResumeDispatchThread(state[0]); }
+#else
+    PlayerLock1EB48() { pafCriticalSection.Enter(); }
+    ~PlayerLock1EB48() { pafCriticalSection.Leave(); }
+#endif
+};
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* an entry of the media file tree (only the members used here) */
+struct TrackNode1EBEC {
+    u32 pad00;
+    s32 kind;       /* 1: directory */
+    u8 pad08[8];
+    const char *path; /* 0: the path is stored in the entry itself */
+    char pathBuf[0x48];
+    s32 type;
+    const char *GetPath() const { return path ? path : pathBuf; }
+    bool IsDirectory() const { return kind == 1; }
+    bool IsType80() const { return type == 0x80; }
+};
+
+/* file attributes returned by func_00015A00 */
+struct TrackNumAttr1EBEC {
+    virtual ~TrackNumAttr1EBEC();
+    u32 pad04[3];
+    s64 val;
+};
+
+struct TrackDateAttr1EBEC {
+    virtual ~TrackDateAttr1EBEC();
+    u32 pad04[2];
+    s32 year, month, day, hour, minute, second;
+};
+
+static inline bool operator==(const Class_0005F638 &a, const Class_0005F638 &b) {
+    return a.unkC == b.unkC && a.unk10 == b.unk10 && a.unk14 == b.unk14 && a.unk18 == b.unk18 &&
+           a.unk1C == b.unk1C && a.unk20 == b.unk20;
+}
+
+/* remembers where the played track is, so that it can be found again after the file tree was rebuilt
+   (real names unknown) */
+class TrackPos1EBEC {
+public:
+    s32 tree;
+    s32 unk4;
+    s32 rootId;
+    s32 index[3]; /* position inside each directory level */
+    char path[0x108];
+    s32 size;
+    s32 attrD;
+    Class_0005F638 date;
+
+    TrackPos1EBEC();
+    s32 Reset(s32 id);
+    s32 GetUnk4();
+    s32 Find(TrackNode1EBEC *root, TrackNode1EBEC **out);
+    s32 IndexOf(TrackNode1EBEC *node);
+    s32 SizeOf(TrackNode1EBEC *node);
+    Class_0005F638 DateOf(TrackNode1EBEC *node);
+    s32 AttrDOf(TrackNode1EBEC *node);
+    s32 Set(s32 arg1, TrackNode1EBEC *node);
+    s32 Save(TrackNode1EBEC *node);
+    s32 SetUnk4(s32 val);
+    s32 Matches(TrackNode1EBEC *node);
+};
+
+extern TrackPos1EBEC D_00066A74;
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_0001D94C(struct Obj1D94C *arg0) {
+    s32 err = 0;
+
+    {
+        PlayerLock1EB48 lock;
+        err = D_00061FF8.error;
+        D_00061FF8.error = 0;
+    }
+    s32 msg[3];
+
+    if (!func_0001D6D8((Obj1D6D8 *) arg0, &err)) {
+        return err;
+    }
+
+    if (D_00061FF4 != 2) {
+        if (D_00061FD0 != 0) {
+            ((void (*)(s32)) D_00061FD0)(D_00061FF4);
+        }
+        D_00061FF4 = 2;
+    }
+
+    if (D_00061FDC == 1) {
+#if FW_VERSION >= 150
+        func_0001BFE4(arg0, D_00062028.unk28);
+#else
+        func_0001BFE4(arg0, D_00062050);
+#endif
+        D_00061FDC = 0;
+    }
+
+    if (D_00061FD8 == 1) {
+        D_00061FD8 = 0;
+        if (D_00061FCC != 0) {
+            ((void (*)(s32)) D_00061FCC)(D_00061FE0);
+        }
+    }
+
+    if (D_00061FDD == 1) {
+        if (D_00062028.error != 0x5012) {
+            if (func_0001C370((Obj1C1A0 *) arg0) == func_000164F0(arg0->unk4, (struct Node34 *) D_00062028.unk30)) {
+                msg[0] = D_00062028.unk28;
+                msg[1] = D_00062028.unkC;
+                msg[2] = D_00061FE4;
+                if (D_00061FC4 != 0) {
+                    ((void (*)(void *)) D_00061FC4)(msg);
+                }
+#if FW_VERSION >= 150
+                D_00066A74.Set(D_00062028.unkC, (TrackNode1EBEC *) func_00016774(arg0->unk4, arg0->unk8, D_00062028.unk28));
+#endif
+            }
+            D_00061FDD = 0;
+        }
+#if FW_VERSION >= 150
+    } else {
+        D_00066A74.SetUnk4(D_00062028.unkC);
+#endif
+    }
+
+    if (D_00061FE4 != 5) {
+        if (D_00061FC8 != 0) {
+            ((void (*)(s32)) D_00061FC8)(D_00061FE4);
+        }
+        if (D_00061FE4 == 4 && D_00061FEC == 4) {
+            Item1D94C *item = (Item1D94C *) func_00016774(arg0->unk4, arg0->unk8, D_00062028.unk28);
+            if (item != 0) {
+#if FW_VERSION >= 150
+                D_00066A74.Set(D_00062028.unkC, (TrackNode1EBEC *) item);
+#else
+                void *src = item->unk10 ? item->unk10 : item->unk14;
+                sce_paf_private_memcpy(arg0->unk15, src, 0x104);
+                arg0->unk11C = D_00062028.unkC;
+                arg0->unk120 = func_00014020(item);
+#endif
+            }
+            func_00017C30(arg0->unk4, arg0->unk8, 1);
+        }
+        D_00061FE4 = 5;
+    }
+
+    if (D_00061FEC != 4) {
+        err = func_0001C9EC(arg0, D_00061FEC);
+    }
+
+    if (D_00061FDB == 1) {
+        D_00061FDB = 0;
+        func_0001D31C((MusicPlayerObj *)arg0);
+    }
+
+    if (D_00061FD9 == 1) {
+        if (D_00061FDE == 0 && D_00061FD4 != 0) {
+            ((void (*)(s32)) D_00061FD4)(D_00061FF0);
+        }
+        D_00061FD9 = 0;
+    }
+
+    return err;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1065,33 +1457,6 @@ extern s32 D_00061FE8;
 /* player callback: keep the event and flag what func_0001D94C has to report */
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-namespace paf {
-class CriticalSection {
-public:
-    void Enter();
-    void Leave();
-};
-}
-
-/* imported from paf: the loader fills in its address */
-extern "C" paf::CriticalSection pafCriticalSection;
-#endif
-
-#if FW_VERSION < 201
-/* scoped lock of the player state: 1.00 and 1.03 stop the dispatcher, 1.50 and 1.52 enter a critical section */
-struct PlayerLock1EB48 {
-    s32 state[4];
-#if FW_VERSION < 150
-    PlayerLock1EB48() { state[0] = sceKernelSuspendDispatchThread(); }
-    ~PlayerLock1EB48() { sceKernelResumeDispatchThread(state[0]); }
-#else
-    PlayerLock1EB48() { pafCriticalSection.Enter(); }
-    ~PlayerLock1EB48() { pafCriticalSection.Leave(); }
-#endif
-};
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001DBF0);
 #endif
@@ -1109,66 +1474,6 @@ extern "C" s32 func_0001DFA4(s32 arg) {
     D_00061FD9 = 1;
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-/* an entry of the media file tree (only the members used here) */
-struct TrackNode1EBEC {
-    u32 pad00;
-    s32 kind;       /* 1: directory */
-    u8 pad08[8];
-    const char *path; /* 0: the path is stored in the entry itself */
-    char pathBuf[0x48];
-    s32 type;
-    const char *GetPath() const { return path ? path : pathBuf; }
-    bool IsDirectory() const { return kind == 1; }
-    bool IsType80() const { return type == 0x80; }
-};
-
-/* file attributes returned by func_00015A00 */
-struct TrackNumAttr1EBEC {
-    virtual ~TrackNumAttr1EBEC();
-    u32 pad04[3];
-    s64 val;
-};
-
-struct TrackDateAttr1EBEC {
-    virtual ~TrackDateAttr1EBEC();
-    u32 pad04[2];
-    s32 year, month, day, hour, minute, second;
-};
-
-static inline bool operator==(const Class_0005F638 &a, const Class_0005F638 &b) {
-    return a.unkC == b.unkC && a.unk10 == b.unk10 && a.unk14 == b.unk14 && a.unk18 == b.unk18 &&
-           a.unk1C == b.unk1C && a.unk20 == b.unk20;
-}
-
-/* remembers where the played track is, so that it can be found again after the file tree was rebuilt
-   (real names unknown) */
-class TrackPos1EBEC {
-public:
-    s32 tree;
-    s32 unk4;
-    s32 rootId;
-    s32 index[3]; /* position inside each directory level */
-    char path[0x108];
-    s32 size;
-    s32 attrD;
-    Class_0005F638 date;
-
-    TrackPos1EBEC();
-    s32 Reset(s32 id);
-    s32 GetUnk4();
-    s32 Find(TrackNode1EBEC *root, TrackNode1EBEC **out);
-    s32 IndexOf(TrackNode1EBEC *node);
-    s32 SizeOf(TrackNode1EBEC *node);
-    Class_0005F638 DateOf(TrackNode1EBEC *node);
-    s32 AttrDOf(TrackNode1EBEC *node);
-    s32 Set(s32 arg1, TrackNode1EBEC *node);
-    s32 Save(TrackNode1EBEC *node);
-    s32 SetUnk4(s32 val);
-    s32 Matches(TrackNode1EBEC *node);
-};
 
 s32 func_00016580(s32 tree, s32 *node); /* depth of an entry */
 extern "C" s32 func_000166C4(s32 tree, s32 node); /* number of children */
@@ -1319,8 +1624,6 @@ s32 TrackPos1EBEC::Matches(TrackNode1EBEC *node) {
 #endif
 
 #if FW_VERSION == 150
-extern TrackPos1EBEC D_00066A74;
-
 /* the static initialisation and destruction of D_00066A74 */
 extern "C" s32 func_0001F400(s32 initialize, s32 priority) {
     if (__builtin_expect(priority == 0xFFFF && initialize == 1, 0)) {
@@ -1341,8 +1644,6 @@ void func_0001F4A0(void) {
 #endif
 
 #if FW_VERSION == 152
-extern TrackPos1EBEC D_00066A74;
-
 /* the static initialisation and destruction of D_00066A74 */
 extern "C" s32 func_0001F2C0(s32 initialize, s32 priority) {
     if (__builtin_expect(priority == 0xFFFF && initialize == 1, 0)) {
@@ -1360,9 +1661,6 @@ void func_0001F340(void) {
 void func_0001F360(void) {
     func_0001F2C0(0, 0xFFFF);
 }
-#endif
-
-#if FW_VERSION == 100
 #endif
 
 #if FW_VERSION == 100
@@ -1648,9 +1946,7 @@ extern "C" s32 func_0001E3D0(s32 arg0, s32 **arg1) {
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
 extern "C" s32 func_0001F774(void *umd, s32 minSpeed, s32 maxSpeed);
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
 void func_0001E42C(MusicThreadCtrl *arg0) {
 #if FW_VERSION == 103
     func_0001F774(arg0, 0x80, 0x800);

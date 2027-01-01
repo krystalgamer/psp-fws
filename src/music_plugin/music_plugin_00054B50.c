@@ -144,7 +144,7 @@ extern "C" M2C_UNK func_0002DDA8(s32 arg0, void *arg1, void *arg2, void *arg3) {
     return 0;
 }
 
-void func_00058CA4(u32 arg0) {
+void func_00059320(u32 arg0) {
     sceKernelDelayThread(arg0);
 }
 

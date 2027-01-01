@@ -809,7 +809,7 @@ extern "C" s32 func_00019F0C(u8 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 152
-s32 func_0001A780(s32 arg0) {
+s32 func_0001A87C(s32 arg0) {
     D_00065924 = arg0;
     return 0;
 }
