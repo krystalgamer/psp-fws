@@ -2276,7 +2276,36 @@ extern "C" s32 func_0001FE14(Obj1FD6C_103 *o) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00021A9C);
+extern "C" s32 func_00021A9C(Obj1FD6C_103 *o) {
+    s32 r = 0;
+    o->mtx5C.Lock();
+    switch (o->m64) {
+    case 0:
+        o->m64 = 2;
+        o->m84 = 0;
+        o->m80 = 1;
+        func_00021BA8(o->m48);
+        o->m74 = 0;
+        o->mCC = 0;
+    case 1:
+        o->m64 = 2;
+        if (o->m84 != 0) {
+            o->m84 = 0;
+        }
+        break;
+    case 2:
+        r = 2;
+        break;
+    case 3:
+        r = 2;
+        break;
+    default:
+        r = 1;
+        break;
+    }
+    o->mtx5C.Unlock();
+    return r;
+}
 
 extern "C" s32 func_0001FD6C(Obj1FD6C_103 *o) {
     s32 r = 0;

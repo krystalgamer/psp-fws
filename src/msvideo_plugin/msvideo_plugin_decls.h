@@ -3090,32 +3090,34 @@ typedef struct MsvPlayerCtrl {
     u8 unk4C;
     u8 unk4D;
     u8 unk4E;
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION >= 150
     u8 unk4F;
-    u8 pad50[0x38];
-    u8 unk88;
-    u8 pad89[0x401 + LAYOUT_103_P8 - 0x3A];
+#endif
+    s32 unk50;
+    s32 unk54;
+#if FW_VERSION == 103
+    char path58[0x400];
+    s32 unk450;
+#endif
+    u8 pad454[0x28];            /* playback parameters (Param464C) */
+    s32 unk484;
+    void (*cb47C)(void);
+    u8 unk480;                  /* a command is running: further ones are only noted in unk44 */
+    s32 unk490;
 #else
     u8 pad4F[0x401 + LAYOUT_103_P8];
-#endif
     s32 unk450;
     u8 pad454[0x28 - LAYOUT_103_P8];
     void (*cb47C)(void);
     u8 unk480;
-#if FW_VERSION == 103
-    u8 pad481[0xB];
-    u8 unk48C;
-    u8 pad48D[3];
-    s32 unk490;
 #endif
 #if FW_VERSION < 201 && defined(__cplusplus)
     void Method_3798();
 #endif
 } MsvPlayerCtrl;
-#if FW_VERSION == 103
-#define MSV_PLAYER_BUSY(p) (((MsvPlayerCtrl *) (p))->unk48C)
-#elif FW_VERSION >= 150 && FW_VERSION < 201
-#define MSV_PLAYER_BUSY(p) (((MsvPlayerCtrl *) (p))->unk88)
+#if FW_VERSION >= 103 && FW_VERSION < 201
+#define MSV_PLAYER_BUSY(p) (((MsvPlayerCtrl *) (p))->unk480)
 #endif
 
 typedef struct MsvDimPair {
@@ -7078,6 +7080,10 @@ void func_00002DE0(struct C2D *t);
 void func_00002F58(VideoStateObj *arg0);
 void func_00002F8C(MsvPlayerCtrl *arg0);
 s32 func_000030BC(MsvPlayerCtrl *arg0, s32 *arg1);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern s32 D_0004CF1C;            /* position saved for the next start, -1 = none */
+s32 func_00003880(void *arg0, s32 *out);
+#endif
 #if FW_VERSION < 201
 void func_00003194(struct S3194 *obj);
 #else
@@ -7663,7 +7669,8 @@ s32 func_00013FA8(s32, s32);
 void func_00013FB0(u8 *o);
 s32 func_00014000(struct Unk_vt_func_00014000_arg0 **arg0, M2C_UNK arg1, M2C_UNK arg2);
 s32 func_00014074(struct Unk_vt_func_00014074_arg0 **arg0, M2C_UNK arg1, M2C_UNK arg2);
-s32 func_00014094(s32, s32);
+struct Obj134E8;
+s32 func_00014094(struct Obj134E8 *, s32 *);
 s32 func_000140E8(struct Unk_vt_func_000140E8_arg0 **arg0, M2C_UNK arg1);
 s32 func_0001414C(struct Unk_vt_func_0001414C_arg0 **arg0, M2C_UNK arg1);
 s32 func_000141B0(struct Unk_vt_func_000141B0_arg0 **arg0, M2C_UNK arg1);
@@ -9849,7 +9856,7 @@ extern "C" s32 func_0005A548(T5A *, u32);
 
 #if FW_VERSION >= 103
 struct Obj2A8E4 {
-    void *mp4; u8 p4[8]; s32 w0C, w10, w14; u8 p18[0x18]; s32 w28, w2C; u8 p38[4]; s32 w34, w38; u8 p44[8]; s32 w44, w48; u8 p54[0x14];
+    void *mp4; u8 p4[8]; s32 w0C, w10, w14; u8 p18[0x18]; s32 w28, w2C; u8 p38[4]; s32 w34, w38; u8 p44[8]; s32 w44, w48; u8 p54[0x10]; u32 m5C;
     s32 w68_103, w6C_103; u8 p70[0x10]; s32 w6C, w70; u8 p88[4]; s32 w78, w7C; u8 p94[4]; s32 w84; u8 p9C[0x10C]; s32 w194, w1AC_103;
 };
 #else

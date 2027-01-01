@@ -556,7 +556,7 @@ void func_00015458(s32 arg0, s32 arg1) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_00015474(s32 arg0, s32 arg1) {
-    func_00014094(arg0 - 0x3C, arg1);
+    func_00014094((struct Obj134E8 *)(arg0 - 0x3C), (s32 *)arg1);
 }
 
 void func_00015490(s32 arg0, s32 arg1) {

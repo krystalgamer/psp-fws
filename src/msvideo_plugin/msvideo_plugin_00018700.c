@@ -283,7 +283,69 @@ extern "C" s32 func_00013AF0(s32 id, s32 offset, s16 whence) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00013AF0);
+/* a buffered file: two 16 KB buffers, the current one is mirrored in buf/bufPos/end */
+struct StreamBuf {
+    u8 *data;
+    u32 filePos;                /* -1: empty */
+    s32 len;
+};
+struct Stream18BB0 {
+    u8 *buf;
+    s32 unk4;
+    u32 pos;                    /* in the buffer */
+    s32 fd;
+    u32 bufPos;
+    u32 filePos;
+    u32 prevPos;
+    u32 fileSize;
+    u32 end;
+    StreamBuf bufs[2];
+};
+extern "C" s32 func_00015A40(s32, s32 *);
+extern "C" s32 func_000157E4(Stream18BB0 *, u32);
+
+extern "C" s32 func_00013AF0(s32 id, s32 offset, s16 whence) {
+    Stream18BB0 *st = 0;
+    if (func_00015A40(id, (s32 *)&st) == 0) {
+        return 1;
+    }
+    if (whence == 0) {
+        if (offset > 0) {
+            if ((u32) offset > st->fileSize) {
+                offset = st->fileSize;
+            }
+        }
+        if (offset < 0) {
+            offset = 0;
+        }
+        if ((u32) offset < st->bufPos || (u32) offset >= st->bufPos + 0x4000) {
+            u32 aligned = ((u32) offset >> 14) << 14;
+            st->filePos = aligned;
+            if (func_000157E4(st, aligned) < 0) {
+                st->filePos = st->prevPos;
+                return 1;
+            }
+        }
+        st->pos = offset - st->bufPos;
+        return 0;
+    } else if (whence == 1) {
+        u32 np = st->pos + offset;
+        if (np >= 0x4000) {
+            return func_00013AF0(id, func_000189C8(id) + offset, 0);
+        }
+        st->pos = np;
+        return 0;
+    } else if (whence == 2) {
+        if (offset > 0) {
+            offset = 0;
+        }
+        if (offset < 0 && (u32) (-offset) > st->fileSize) {
+            offset = -(s32) st->fileSize;
+        }
+        return func_00013AF0(id, st->fileSize + offset, 0);
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION == 201
@@ -362,10 +424,6 @@ extern "C" s32 func_00018BB0(u8 *dst, u32 len, s32 id) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
-struct Stream18BB0 { u8 *buf; s32 unk4; u32 pos; s32 fd; s32 unk10; u32 filePos; u32 prevPos; s32 unk1C; u32 end; };
-extern "C" s32 func_00015A40(s32, s32 *);
-extern "C" s32 func_000157E4(Stream18BB0 *, u32);
-
 extern "C" s32 func_00018BB0(u8 *dst, s32 len, s32 id) {
     Stream18BB0 *st = 0;
     s32 total = 0;
@@ -400,10 +458,6 @@ extern "C" s32 func_00018BB0(u8 *dst, s32 len, s32 id) {
 #endif
 
 #if FW_VERSION == 152
-struct Stream18BB0 { u8 *buf; s32 unk4; u32 pos; s32 fd; s32 unk10; u32 filePos; u32 prevPos; s32 unk1C; u32 end; };
-extern "C" s32 func_00015A40(s32, s32 *);
-extern "C" s32 func_000157E4(Stream18BB0 *, u32);
-
 extern "C" s32 func_00018BB0(u8 *dst, s32 len, s32 id) {
     Stream18BB0 *st = 0;
     s32 total = 0;
@@ -496,11 +550,91 @@ s32 func_00013EE8(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_000157E4);
+/* makes the 16 KB at pos current, from one of the two buffers or from the file */
+extern "C" s32 func_000157E4(Stream18BB0 *st, u32 pos) {
+    StreamBuf *b;
+
+    if (st->bufs[0].filePos == (u32)-1) {
+        b = &st->bufs[0];
+    } else if (pos == st->bufs[0].filePos) {
+        b = &st->bufs[0];
+        st->bufPos = b->filePos;
+        st->buf = b->data;
+        st->end = b->len;
+        st->prevPos = b->filePos;
+        return st->end;
+    } else if (pos == st->bufs[1].filePos) {
+        b = &st->bufs[1];
+        st->bufPos = b->filePos;
+        st->buf = b->data;
+        st->end = b->len;
+        st->prevPos = b->filePos;
+        return st->end;
+    } else if (st->bufPos < pos) {
+        b = &st->bufs[0];
+    } else {
+        b = &st->bufs[1];
+    }
+    sceIoLseek(st->fd, (u64)pos, 0);
+    s32 n = sceIoRead(st->fd, b->data, 0x4000);
+    bool got = n >= 0;
+    bool present = n != (s32)0x80020323;
+    if (got & present) {
+        st->bufPos = pos;
+        st->buf = b->data;
+        b->filePos = pos;
+        st->prevPos = pos;
+        st->end = n;
+        b->len = n;
+    } else {
+        n = -1;
+    }
+    return n;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00018700", func_00016098);
+/* makes the 16 KB at pos current, from one of the two buffers or from the file */
+extern "C" s32 func_00016098(Stream18BB0 *st, u32 pos) {
+    StreamBuf *b;
+
+    if (st->bufs[0].filePos == (u32)-1) {
+        b = &st->bufs[0];
+    } else if (pos == st->bufs[0].filePos) {
+        b = &st->bufs[0];
+        st->bufPos = b->filePos;
+        st->buf = b->data;
+        st->end = b->len;
+        st->prevPos = b->filePos;
+        return st->end;
+    } else if (pos == st->bufs[1].filePos) {
+        b = &st->bufs[1];
+        st->bufPos = b->filePos;
+        st->buf = b->data;
+        st->end = b->len;
+        st->prevPos = b->filePos;
+        return st->end;
+    } else if (st->bufPos < pos) {
+        b = &st->bufs[0];
+    } else {
+        b = &st->bufs[1];
+    }
+    sceIoLseek(st->fd, (u64)pos, 0);
+    s32 n = sceIoRead(st->fd, b->data, 0x4000);
+    bool got = n >= 0;
+    bool present = n != (s32)0x80020323;
+    if (got & present) {
+        st->bufPos = pos;
+        st->buf = b->data;
+        b->filePos = pos;
+        st->prevPos = pos;
+        st->end = n;
+        b->len = n;
+    } else {
+        n = -1;
+    }
+    return n;
+}
 #endif
 
 #if FW_VERSION < 201

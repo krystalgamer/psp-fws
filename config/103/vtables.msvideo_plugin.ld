@@ -557,3 +557,6 @@ _ZTV14Class_00061910 = 0x00048BB0;
 func_00020D44 = _ZN11MsvAvFilter12Method_20D44EiP9AvPicNodei;
 func_00021C34 = _ZN14Class_00064B3012Method_21C34Ei;
 func_00026AB0 = _ZN9MsvPlayer10SubmitItemEP10VidPicture;
+func_00003798 = _ZN13MsvPlayerCtrl11Method_3798Ev;
+func_0000AC7C = _ZN7ObjAC7C12CloseDialogsEv;
+func_00034A3C = _ZN8Ctx34A3C12Method_34A3CEPKc;

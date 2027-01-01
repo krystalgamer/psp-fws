@@ -1579,7 +1579,18 @@ extern "C" void func_0000B5E8(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000B634);
+extern "C" void func_000151CC(void);
+
+extern "C" void func_0000B634(s32 arg0) {
+    D_000663E8->unk1A8 = 2;
+    if (D_000663E8 != NULL) {
+        if (D_000663E8->unk20 != 0) {
+            ((Class_00061910_2 *)D_000663E8->unk20)->Cleanup(1);
+        }
+    }
+    func_000151CC();
+    func_00001980(0);
+}
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000C9E8);
 #endif
@@ -1914,7 +1925,7 @@ struct ObjAC7C {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void ObjAC7C::CloseDialogs() {
     ObjAC7C *self = this;
     if (self->m50 != 0) {
@@ -1925,16 +1936,21 @@ void ObjAC7C::CloseDialogs() {
     }
     self->m59 = 0;
     self->m34 = 0;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    func_00001AD0(0, 1);
+#endif
     if (self->m20 != 0) {
         func_00003EFC(self->m20);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+        func_00002DE0((struct C2D *)self->m20, 1);
+#else
         func_00002DE0(self->m20);
+#endif
     }
 }
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000AC7C);
-
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000BB4C);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000BE98);

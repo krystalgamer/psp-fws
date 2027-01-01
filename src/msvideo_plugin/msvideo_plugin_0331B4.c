@@ -979,6 +979,9 @@ s32 Ctx34A3C::Method_34A3C(const char *path) {
         return 1;
     }
     this->w194 = fd;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    this->w1AC_103 = func_00013974(path, &fd) != 0 ? this->w194 : fd;
+#endif
     if (func_00038890(this) != 0) goto err1;
     if (func_0002BAE0((VideoStateObj *) this->mp4, this->w194) != 0) goto err1;
     if (func_0002C304((VideoStateObj *)(this->mp4), (s32)&v54) != 0) goto err1;
@@ -1581,7 +1584,47 @@ s32 Obj357D0::Method_357D0(s32 mode, u32 param) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00034A3C);
+s32 Ctx34A3C::Method_34A3C(const char *path) {
+    if (this == NULL || path == NULL) {
+        return 1;
+    }
+    if (sce_paf_private_strlen((s32)path) == 0) {
+        return 1;
+    }
+    func_000296D0(this);
+    func_0002A8E4(this);
+    u32 aInfo[8];
+    u32 vInfo[12];
+    s32 fd;
+    u32 v54, v58, v5C;
+    if (func_00013974(path, &fd) != 0) {
+        this->w194 = -1;
+        return 1;
+    }
+    this->w194 = fd;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    this->w1AC_103 = func_00013974(path, &fd) != 0 ? this->w194 : fd;
+#endif
+    if (func_00038890(this) != 0) goto err1;
+    if (func_0002BAE0((VideoStateObj *) this->mp4, this->w194) != 0) goto err1;
+    if (func_0002C304((VideoStateObj *)(this->mp4), (s32)&v54) != 0) goto err1;
+    if (func_0002C18C((s32 *)this->mp4, 0x4D534E56, (s32 *)&v58) != 0) goto err1;
+    if (v58 != 1) goto err5;
+    if (((s32 (*)(void *, u32 *))func_0002CACC)(this->mp4, &v5C) != 0) goto err1;
+    if (v5C != 0) goto err5;
+    if (((s32 (*)(void *, u32, u32 *))func_0002CA94)(this->mp4, 1, vInfo) != 0) goto err1;
+    if (__builtin_expect(vInfo[1] != 0x6D703476, 0)) goto err5;
+    this->m5C = vInfo[6];
+    if (((s32 (*)(void *, u32, u32 *))func_0002CA5C)(this->mp4, 1, aInfo) != 0) goto err1;
+    if (aInfo[1] != 0x6D703461) goto err5;
+    return 0;
+err5:
+    func_000296D0(this);
+    return 5;
+err1:
+    func_000296D0(this);
+    return 1;
+}
 
 struct Obj296D0 { s32 unk0; u8 pad04[0x1A4]; s32 fd1A8; s32 fd1AC; };
 
