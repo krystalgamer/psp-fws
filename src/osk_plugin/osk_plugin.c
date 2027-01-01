@@ -3062,11 +3062,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00001EA8);
 extern "C" void func_000014CC(s32 arg0);
 extern "C" OskModeDef D_0001092C[];
 extern "C" void func_00007B28(OskEdit *o);
-#if FW_VERSION == 150
-extern "C" s32 func_00006B90_v150(OskEdit *o, s32 mode);
-#else
-extern "C" s32 func_00006B78(OskEdit *o, s32 mode);
-#endif
+extern "C" s32 func_00005684(OskEdit *o, s32 mode);
 
 /* selects the OSK language; 0 is the system language. Too large to be inlined: emitted behind the unit's own functions */
 inline void OskEdit::SetLanguage(s32 language)
@@ -3106,11 +3102,7 @@ inline void OskEdit::SetLanguage(s32 language)
     }
     func_00007B28(this);
     func_00009C14();
-#if FW_VERSION == 150
-    func_00006B90_v150(this, func_00008210(this, -1));
-#else
-    func_00006B78(this, func_00008210(this, -1));
-#endif
+    func_00005684(this, func_00008210(this, -1));
 }
 extern "C" void func_00001F14(SceUtilityOskParams *param, u32 idx)
 {
