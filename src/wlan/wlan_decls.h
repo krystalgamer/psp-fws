@@ -1602,6 +1602,9 @@ s32 sceKernelCancelAlarm(s32);
 s32 sceKernelCancelCallback(s32);
 s32 sceKernelClearEventFlag(s32, u32);
 s32 sceKernelCpuResumeIntr(s32);
+#if FW_VERSION >= 150
+void sceKernelCpuResumeIntrWithSync(s32); /* not declared before: an implicit int matches there */
+#endif
 s32 sceKernelCpuSuspendIntr(void);
 s32 sceKernelCreateVpl(void *, s32, u32, u32, void *);
 void sceKernelDcacheWritebackInvalidateRange(const void *p, u32 size);

@@ -8330,7 +8330,22 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00020458);
 #endif
 
 #if FW_VERSION >= 150
+#if FW_VERSION < 201
+extern const u16 D_00030A94[];
+extern "C" Str_000038CC func_000113F8(const VWStr *s, s32 pos, s32 n);
+extern "C" s32 func_00011454(const VWStr *s, const u16 *sub, s32 pos, s32 n);
+/* a file's name without its extension: the long name if it has one */
+extern "C" Str_000038CC func_00020500(PhNamedFile *f) {
+    if (f->wname != 0) {
+        Str_000038CC name(f->wname);
+        return func_000113F8(&name, 0, func_00011454(&name, D_00030A94, -1, sce_paf_private_wcslen(D_00030A94)));
+    }
+    Str_0000389C name(f->name);
+    return func_000101C4((const char *const *) &name.buf);
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_00020500);
+#endif
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -9990,7 +10005,9 @@ Str_000038CC func_000101C4(const char *const *s) {
 #if FW_VERSION < 201
 // symbol: func_0000F110
 extern const char D_00030A70[];
+#if FW_VERSION < 150
 extern const char D_00030A94[];
+#endif
 extern "C" Str_000038CC func_0000F110(PhNamedFile *f);
 #endif
 

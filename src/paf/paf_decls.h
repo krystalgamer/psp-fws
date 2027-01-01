@@ -11776,7 +11776,7 @@ void func_000D1D28(s32 arg0);
 #ifdef __cplusplus
 struct PafVec;
 struct Obj_78764;
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void func_000D1D44(struct Obj_78764 *);
 #else
 s32 func_000D1D44(s32);
@@ -13348,13 +13348,31 @@ void func_0011FD94(void);
 void func_0011FDB4(void);
 void func_0011FE94(struct Unk_func_0011FE94_0 *arg0);
 void func_0011FEB0(struct Unk_func_0011FEB0_0 *arg0);
+#if FW_VERSION < 200
+struct FreeNodeC5EC0 {
+    u32 pad0;
+    struct FreeNodeC5EC0 *prev;
+    struct FreeNodeC5EC0 *next;
+    u32 size;
+};
+struct AllocC5EC0 {             /* the VRAM heap (D_001A7DA8) */
+    u32 align;
+    u32 pad4;
+#if FW_VERSION >= 150
+    u32 freeBytes;
+#endif
+    struct FreeNodeC5EC0 head;
+#if FW_VERSION >= 150
+    void *endPtr;
+#endif
+    s32 sema;
+};
+#endif
 #if FW_VERSION == 100
 struct Pool_11FECC;
 struct Node_11FECC;
 s32 func_0011FECC(struct Pool_11FECC *, struct Node_11FECC *, void *);
 #elif FW_VERSION <= 152
-struct AllocC5EC0;
-struct FreeNodeC5EC0;
 s32 func_0011FECC(struct AllocC5EC0 *, struct FreeNodeC5EC0 *, u32);
 #else
 s32 func_0011FECC(s32, s32, s32);

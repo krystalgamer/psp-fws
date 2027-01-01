@@ -212,9 +212,7 @@ void func_00029278(void) {
 void func_00029280(void) {
 
 }
-#endif
 
-#if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043B90);
 #endif
 
@@ -846,21 +844,51 @@ void func_00029C38(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002BD24);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_000290C4", func_0002B264);
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 *func_00029CE8(s32 t, s32 name);
-extern "C" s32 *func_0002A194(s32 a, s32 b);
+
+extern "C" void func_0002A43C(Mp4PlaylistObj *, void *, void *);
+
 extern "C" s32 func_0002AC68(PsLL *l, s32 v);
+
+struct Playlist2B264 {
+    u8 data[0x54];
+    Playlist2B264() { func_0002C334((VideoStateObj *) data); }
+    ~Playlist2B264() { func_0002A108((s32) this); }
+};
+struct Cache2B264 {
+    s32 err;
+    u8 name[0x120];
+    PsLL list;              /* 0x124 */
+};
+
+extern "C" s32 *func_0002B264(Cache2B264 *cache, s32 name) {
+    s32 *found = func_00029CE8((s32) cache, name);
+    if (found != 0) {
+        return found;
+    }
+    Playlist2B264 *fresh = new Playlist2B264;
+    cache->err = ((s32 (*)(Playlist2B264 *, s32, u8 *)) func_0002A43C)(fresh, name, cache->name);
+    if (cache->err != 0) {
+        delete fresh;
+        return 0;
+    }
+    func_0002AC68(&cache->list, (s32) fresh);
+    return (s32 *) fresh;
+}
 #endif
 
 #if FW_VERSION == 100
+extern "C" s32 *func_00029CE8(s32 t, s32 name);
+#endif
+
+#if FW_VERSION < 201
+extern "C" s32 *func_0002A194(s32 a, s32 b);
+#endif
+
+#if FW_VERSION == 100
+extern "C" s32 func_0002AC68(PsLL *l, s32 v);
+
 extern "C" s32 *func_00029C78(s32 a0, s32 a1) {
     s32 *r = func_00029CE8(a0, a1);
     if (r != 0) return r;
@@ -1155,11 +1183,11 @@ void func_0002A138(VideoStateObj *obj) {
         obj->unk1C = 0;
     }
 }
-
-extern "C" void func_0002A43C(Mp4PlaylistObj *, void *, void *);
 #endif
 
 #if FW_VERSION == 100
+extern "C" void func_0002A43C(Mp4PlaylistObj *, void *, void *);
+
 extern "C" s32 *func_0002A194(s32 a, s32 b) {
     Mp4PlaylistObj *t = (Mp4PlaylistObj *)operator new(0x54);
     func_0002A43C(t, (void *)a, (void *)b);
