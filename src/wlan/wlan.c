@@ -2911,7 +2911,9 @@ s32 sceWlanSetWakeUp(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/wlan", sceWlanSetWakeUp);
+s32 sceWlanSetWakeUp(void) {
+    return 0x80000003;
+}
 #endif
 
 #if FW_VERSION == 250

@@ -930,7 +930,11 @@ void _sceHttpFreeInternal(void *ptr);
 void *_sceHttpMallocInternal(SceSize size);
 void *_sceHttpReallocInternal(void *ptr, SceSize size);
 int _try_build_header(SceUChar8 **out, SceHttpReq *request);
+#if FW_VERSION < 102
 int _try_connect(SceHttpConn *con);
+#else
+int _try_connect(SceHttpReq *req);
+#endif
 int _try_resolve_hostname(SceHttpConn *connection);
 s32 func_000031DC(SceHttpReq *arg0);
 int func_0000325C(SceHttpReq *req);

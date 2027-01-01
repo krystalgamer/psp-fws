@@ -117,3 +117,4 @@ ModuleReleaseLibraries = 0x000049CC; // type:func rom:0x4A4C
 D_00005018_v152 = 0x00005018; // rom:0x5098
 // shared names (tools/add_version.py) end
 exe_thread = 0x000000A0; // type:func
+modMgrCB = 0x00005AF0;
