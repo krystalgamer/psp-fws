@@ -4078,7 +4078,7 @@ struct PSJSNativeObj {
 };
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 200
 s32 PSJSNativeObj::Call(const PSJSContext &ctx, s32 a2, s32 a3, s32 a4, s32 a5, PSJSValue &ret) {
     if (fn != NULL) {
         u8 *impl = *(u8 *const *)&ctx;
@@ -4093,10 +4093,6 @@ s32 PSJSNativeObj::Call(const PSJSContext &ctx, s32 a2, s32 a3, s32 a4, s32 a5, 
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/pafmini_100_020CB4", func_0002A834);
 #endif
 
 #if FW_VERSION < 201

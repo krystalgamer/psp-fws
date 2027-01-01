@@ -927,7 +927,49 @@ s32 BmpDec_57358::Method(Bmp_57358 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void
 #endif
 
 #if FW_VERSION >= 151 && FW_VERSION < 200
-INCLUDE_ASM("nonmatchings/paf_100_52DB4", func_00057358);
+s32 BmpDec_57358::Method(Bmp_57358 *bmp, u8 *dst, Size_56908 *sz, s32 (*cb)(void *), void *cbArg) {
+    u8 *out;
+    u32 w = sz->w;
+    u32 h = sz->h;
+    s32 stride = func_0004A074(sz, 0);
+    u32 y;
+    s32 rowStep;
+    Chan_57358 *ch = bmp->ch;
+    if (bmp->topDown != 0) {
+        out = dst;
+        rowStep = stride - w * 4;
+    } else {
+        out = dst + (h - 1) * stride;
+        rowStep = -(stride + w * 4);
+    }
+    u32 rowBytes = (w * 4 + 3) & ~3U;
+    u8 *buf = (u8 *)sce_paf_private_malloc(rowBytes);
+    if (buf == NULL) {
+        return 0;
+    }
+    for (y = 0; y < h; y++, out += rowStep) {
+        if (cb != NULL && cb(cbArg) != 0) {
+            sce_paf_private_free(buf);
+            func_00037D88(7);
+            return 0;
+        }
+        if (!func_00058A64((s32)bmp, (s32)buf, rowBytes)) {
+            sce_paf_private_free(buf);
+            return 0;
+        }
+        u8 *p = buf;
+        for (u32 x = 0; x < w; x++) {
+            u32 px = p[0] | (p[1] << 8) | ((p[2] << 16) & 0xFF0000) | ((p[3] << 24) & 0xFF000000);
+            *out++ = func_00043228((s32)this, (px & ch[0].mask) >> ch[0].shift, ch[0].f8, ch[0].fC, 8);
+            *out++ = func_00043228((s32)this, (px & ch[1].mask) >> ch[1].shift, ch[1].f8, ch[1].fC, 8);
+            *out++ = func_00043228((s32)this, (px & ch[2].mask) >> ch[2].shift, ch[2].f8, ch[2].fC, 8);
+            *out++ = 0xFF;
+            p += 4;
+        }
+    }
+    sce_paf_private_free(buf);
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 200

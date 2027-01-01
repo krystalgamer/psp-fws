@@ -723,6 +723,18 @@ Wrap95C50 *func_00095C50(AllocCB95E6C *);
 #endif
 }
 
+struct AllocCB95E6C {
+    void *(*alloc)(void *, s32);
+    void (*free)(void *, void *);
+    void *rest[9];
+};
+struct ImeParam_150 {
+    AllocCB95E6C cb;
+    const u8 *unk2C;
+    const u16 *unk30;              /* unk30, unk34: the code conversion tables (sceCccSetTable) */
+    const u8 *unk34;
+};
+
 struct ImeCfg_B938 {
     void *(*alloc)(void *, u32);
     s32 w[10];
@@ -768,11 +780,7 @@ extern "C" ImeObj_B938 *scePaf_B9383A25(ImeCfg_B938 *cfg) {
         }
     }
     ImeCopy_B938 tmp = *(ImeCopy_B938 *)cfg;
-#if FW_VERSION >= 150
-    obj->f78 = func_00095C50((ImeParam_150 *)&tmp);
-#else
     obj->f78 = func_00095C50((AllocCB95E6C *)&tmp);
-#endif
     obj->fn[0] = (void *)&func_000930C4;
     obj->fn[1] = (void *)&func_000930F8;
     obj->fn[3] = (void *)&func_0009312C;
@@ -807,7 +815,97 @@ extern "C" ImeObj_B938 *scePaf_B9383A25(ImeCfg_B938 *cfg) {
     return obj;
 }
 #else
+#if FW_VERSION < 200
+extern "C" s32 func_000B1B30(void **p, s32 a);
+struct ImeCfg_B938_150 {
+    AllocCB95E6C cb;
+    const u8 *f2C;                 /* when set, f30 and f34 go to sceCccSetCTable */
+    void *f30;
+    void *f34;
+    const u8 *f38;
+    const u16 *f3C;
+    const u8 *f40;
+};
+
+struct ImeObj_B938_150 {
+    void *fn[31];
+    Wrap95C50 *f7C;
+    AllocCB95E6C f80;
+    s32 fAC;
+    s32 fB0;
+    s32 fB4;
+    const u8 *fB8;
+    const u16 *fBC;
+    const u8 *fC0;
+};
+
+extern "C" ImeObj_B938_150 *scePaf_B9383A25(ImeCfg_B938_150 *cfg) {
+    if (cfg == 0) {
+        return 0;
+    }
+    ImeObj_B938_150 *obj = (ImeObj_B938_150 *)cfg->cb.alloc(0, sizeof(ImeObj_B938_150));
+    if (obj == 0) {
+        return 0;
+    }
+    obj->f80 = cfg->cb;
+    obj->fAC = 0;
+    if (cfg->f2C != 0) {
+        if (cfg->f30 != 0 || cfg->f34 != 0) {
+            ((void (*)(void *, void *))sceCccSetCTable)(cfg->f30, cfg->f34);
+            obj->fAC = 1;
+        }
+    } else {
+        if (cfg->f30 != 0 || cfg->f34 != 0) {
+            ((void (*)(void *, void *))sceCccSetTable)(cfg->f30, cfg->f34);
+            obj->fAC = 1;
+        }
+    }
+    obj->fB8 = cfg->f38;
+    obj->fBC = cfg->f3C;
+    obj->fC0 = cfg->f40;
+    ImeParam_150 param;
+    param.cb = cfg->cb;
+    param.unk2C = obj->fB8;
+    param.unk30 = obj->fBC;
+    param.unk34 = obj->fC0;
+    obj->f7C = func_00095C50(&param);
+    obj->fn[0] = (void *)&func_000930C4;
+    obj->fn[1] = (void *)&func_000930F8;
+    obj->fn[3] = (void *)&func_0009312C;
+    obj->fn[2] = (void *)&func_00093164;
+    obj->fn[4] = (void *)&func_0009319C;
+    obj->fn[5] = (void *)&func_000931D4;
+    obj->fn[6] = (void *)&func_00093280;
+    obj->fn[7] = (void *)&func_0009331C;
+    obj->fn[8] = (void *)&func_000B1B30;
+    obj->fn[9] = (void *)&func_000932B4;
+    obj->fn[10] = (void *)&func_000932E8;
+    obj->fn[11] = (void *)&func_00093388;
+    obj->fn[12] = (void *)&func_000933BC;
+    obj->fn[13] = (void *)&func_000933F0;
+    obj->fn[14] = (void *)&func_00093424;
+    obj->fn[15] = (void *)&func_00093458;
+    obj->fn[16] = (void *)&func_00093488;
+    obj->fn[17] = (void *)&func_000934BC;
+    obj->fn[18] = (void *)&func_000934F0;
+    obj->fn[19] = (void *)&func_00093524;
+    obj->fn[20] = (void *)&func_00093554;
+    obj->fn[21] = (void *)&func_00093584;
+    obj->fn[22] = (void *)&func_000935B4;
+    obj->fn[23] = (void *)&func_000935E4;
+    obj->fn[24] = (void *)&func_00093604;
+    obj->fn[25] = (void *)&func_0009362C;
+    obj->fn[26] = (void *)&func_00093634;
+    obj->fn[27] = (void *)&func_0009363C;
+    obj->fn[28] = (void *)&func_00093668;
+    obj->fn[29] = (void *)&func_0009369C;
+    obj->fn[30] = (void *)&func_000936C8;
+    obj->fB0 = 0;
+    return obj;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", scePaf_B9383A25);
+#endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 200
 extern "C" s32 func_000B17C8(s32 *arg0) {
@@ -1845,25 +1943,17 @@ INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00095C1C);
 #endif
 
 #if FW_VERSION < 201
-struct AllocCB95E6C {
-    void *(*alloc)(void *, s32);
-    void (*free)(void *, void *);
-    void *rest[9];
-};
 
 struct Obj95E6C;
 #if FW_VERSION >= 150
-struct ImeParam_150 {
-    AllocCB95E6C cb;
-    const u8 *unk2C;
-    const u16 *unk30;              /* unk30, unk34: the code conversion tables (sceCccSetTable) */
-    const u8 *unk34;
-};
 extern "C" Obj95E6C *func_00095E6C(ImeParam_150 *param);
 
 struct Wrap95C50 {
     Obj95E6C *inner;
-    ImeParam_150 param;
+    AllocCB95E6C cb;
+    const u8 *unk30;
+    const u16 *unk34;
+    const u8 *unk38;
 };
 #else
 extern "C" Obj95E6C *func_00095E6C(AllocCB95E6C *cb);
@@ -1890,7 +1980,30 @@ extern "C" Wrap95C50 *func_00095C50(AllocCB95E6C *cb) {
     return w;
 }
 #else
+#if FW_VERSION < 200
+extern "C" Wrap95C50 *func_00095C50(ImeParam_150 *param) {
+    if (param == 0) return 0;
+    Wrap95C50 *w = (Wrap95C50 *)param->cb.alloc(0, sizeof(Wrap95C50));
+    if (w == 0) return 0;
+    w->cb = param->cb;
+    w->unk30 = param->unk2C;
+    w->unk34 = param->unk30;
+    w->unk38 = param->unk34;
+    ImeParam_150 copy;
+    copy.cb = param->cb;
+    copy.unk2C = w->unk30;
+    copy.unk30 = w->unk34;
+    copy.unk34 = w->unk38;
+    w->inner = func_00095E6C(&copy);
+    if (w->inner == 0) {
+        w->cb.free(0, w);
+        return 0;
+    }
+    return w;
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_000AC228", func_00095C50);
+#endif
 #endif
 
 s32 func_00095D98(struct Unk_func_00095D98_0 *arg0) {

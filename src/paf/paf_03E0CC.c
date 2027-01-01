@@ -1,6 +1,7 @@
 /* lang: c++ */
 /* compiler[100,150]: 1.5.1 */
-/* cflags[100,150,151,152]: -O2 -ffunction-sections */
+/* cflags[100]: -O2 -ffunction-sections */
+/* cflags[150,151,152]: -O2 -ffunction-sections -fno-merge-constants */ /* each function has its own 1.0f */
 /* cflags: -O2 -ffunction-sections */
 /* compiler[151]: 1.8.3 */
 /* compiler[152]: 1.8.3 */
@@ -1093,9 +1094,94 @@ struct JpegInfo_50924 {
 #if FW_VERSION >= 150 && FW_VERSION < 200
 INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003F4E4);
 
-INCLUDE_ASM("nonmatchings/paf_03E0CC", func_00040B28);
+/* quotient rounded up */
+static inline void CeilDiv_3FC04(s32 &out, s32 a, s32 b) {
+    if (a % b == 0) {
+        out = a / b;
+    } else {
+        out = (s32) ((float) a / (float) b + 1.0f);
+    }
+}
+Size3FC04 Obj3FC04::CalcSize(const Size3FC04 *src, const Size3FC04 *dst) {
+    Size3FC04 res(0, 0);
+    if (src->w < dst->w || src->h < dst->h) {
+        return *src;
+    }
+    s32 sx = 1;
+    do {
+        if (src->w / (sx * 2) < dst->w) break;
+        sx *= 2;
+    } while (sx <= 8);
+    if (sx > 8) sx = 8;
 
-INCLUDE_ASM("nonmatchings/paf_03E0CC", func_0003FD54);
+    s32 sy = 1;
+    do {
+        if (src->h / (sy * 2) < dst->h) break;
+        sy *= 2;
+    } while (sy <= 8);
+    if (sy > 8) sy = 8;
+
+    this->scale654 = (sx < sy) ? sx : sy;
+    CeilDiv_3FC04(res.w, src->w, this->scale654);
+    CeilDiv_3FC04(res.h, src->h, this->scale654);
+    return res;
+}
+
+s32 Obj3FC04::CalcSub(const Size3FC04 *orig, const Rect3FD54 *sub, const Size3FC04 *dst, Size3FC04 *out) {
+    if (!orig->isValid() || !dst->isValid() || !sub->ext.isValid()) {
+        return 0;
+    }
+    if (sub->pos == Pt3FD54(0, 0) && sub->ext == *orig) {
+        if (*orig == *dst) {
+            *out = *orig;
+            this->scale654 = 1;
+            return 1;
+        }
+        *out = this->CalcSize(orig, dst);
+        return 1;
+    }
+    if (sub->ext.w < dst->w || sub->ext.h < dst->h) {
+        *out = sub->ext;
+        this->scale654 = 1;
+        return 1;
+    }
+    float rx = (float)dst->w / (float)sub->ext.w;
+    float ry = (float)dst->h / (float)sub->ext.h;
+    float fw = (float) orig->w * rx;
+    float fh = (float) orig->h * ry;
+    s32 iw = (s32) fw;
+    s32 ih = (s32) fh;
+    Size3FC04 scaled;
+    if (fw - (float) iw == 0.0f) {
+        scaled.w = iw;
+    } else {
+        scaled.w = (s32) (fw + 1.0f);
+    }
+    if (fh - (float) ih == 0.0f) {
+        scaled.h = ih;
+    } else {
+        scaled.h = (s32) (fh + 1.0f);
+    }
+
+    s32 sx = 1;
+    do {
+        if (orig->w / (sx * 2) < scaled.w) break;
+        sx *= 2;
+    } while (sx <= 8);
+    if (sx > 8) sx = 8;
+
+    s32 sy = 1;
+    do {
+        if (orig->h / (sy * 2) < scaled.h) break;
+        sy *= 2;
+    } while (sy <= 8);
+    if (sy > 8) sy = 8;
+
+    this->scale654 = (sx < sy) ? sx : sy;
+    CeilDiv_3FC04(out->w, sub->ext.w, this->scale654);
+    CeilDiv_3FC04(out->h, sub->ext.h, this->scale654);
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 200
@@ -1225,6 +1311,9 @@ s32 func_00051360(s32 arg0, u32 arg1) {
     return var_v1;
 }
 
+#if FW_VERSION >= 150
+extern const u32 k_vthdr_171880[2] = { 0, 0 };   /* vtable of Class_00171880: offset/typeinfo header, then the entries */
+#endif
 INCLUDE_RODATA("nonmatchings/paf_03E0CC", D_00171880);
 
 struct PngReader_4040C {

@@ -4574,7 +4574,7 @@ extern M2C_UNK func_000017D0;
 extern M2C_UNK func_00001888;
 extern M2C_UNK func_00001B80;
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void func_00002EC0(s32, s32);
+s32 func_00002EC0(s32 err, bool notify);
 void func_0000D62C(s32 a0, s32 a1, u8 a2);
 s32 func_00004268(void);
 void func_0000F7D8(u8 *);
