@@ -198,7 +198,6 @@ end:
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-#if FW_VERSION == 103
 extern "C" s32 func_0002525C(s32 *out) {
     s32 val;
     s32 fd;
@@ -216,45 +215,6 @@ fail:
 end:
     return ret;
 }
-#else
-#if FW_VERSION == 150
-extern "C" s32 func_0002525C(s32 *out) {
-    s32 val;
-    s32 fd;
-    s32 ret;
-
-    *out = 1;
-    fd = ret = sceIoOpen("msstor0:", 1, 0);
-    if (fd < 0) goto fail;
-    ret = sceIoIoctl(fd, 0x02125008, 0, 0, &val, 4);
-    if (ret == 0) *out = val == 0;
-    sceIoClose(fd);
-    if (ret == 0) goto end;
-fail:
-    ret = 0x96A7;
-end:
-    return ret;
-}
-#else
-extern "C" s32 func_0002525C(s32 *out) {
-    s32 val;
-    s32 fd;
-    s32 ret;
-
-    *out = 1;
-    fd = ret = sceIoOpen("msstor0:", 1, 0);
-    if (fd < 0) goto fail;
-    ret = sceIoIoctl(fd, 0x02125008, 0, 0, &val, 4);
-    if (ret == 0) *out = val == 0;
-    sceIoClose(fd);
-    if (ret == 0) goto end;
-fail:
-    ret = 0x96A7;
-end:
-    return ret;
-}
-#endif
-#endif
 #endif
 
 #if FW_VERSION < 201
@@ -265,22 +225,21 @@ s32 func_00025300(s32 arg0, s32 arg1, s32 arg2) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 201
 extern "C" s32 func_00025348(char *path, s32 buf, s32 size) {
     s32 fd = sceIoOpen(path, 0x602, 0x21B6);
     s32 ret = 0x96A7;
     if (fd >= 0) {
-        s32 w = sceIoWrite(fd, (const void *)buf, size);
-        ret = w >> 31;
-        ret &= 0x96A7;
+        ret = sceIoWrite(fd, (const void *)buf, size);
+        if (ret >= 0) {
+            ret = 0;
+        } else {
+            ret = 0x96A7;
+        }
         sceIoClose(fd);
     }
     return ret;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00025348);
 #endif
 
 #if FW_VERSION < 201

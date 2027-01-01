@@ -553,7 +553,7 @@ s32 func_0001C410(MusicPlayerObj *arg0) {
 #endif
 
 #if FW_VERSION == 152
-s32 func_0001CBC0(MusicVer201 *arg0) {
+s32 func_0001CCDC(MusicVer201 *arg0) {
     s32 var_a2;
 
     var_a2 = 0x80040A01;
@@ -899,7 +899,7 @@ INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001D230);
 #endif
 
 #if FW_VERSION == 103
-s32 func_0001DC88(MusicVer201 *arg0) {
+s32 func_0001CCDC(MusicVer201 *arg0) {
     s32 var_a2;
 
     var_a2 = 0x80040A01;

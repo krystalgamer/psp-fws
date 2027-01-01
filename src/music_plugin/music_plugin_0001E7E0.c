@@ -1712,7 +1712,7 @@ extern "C" void func_0001E42C(MusicThreadCtrl *arg0) {
 
 #if FW_VERSION == 103
 
-extern "C" void func_0001FC54(MusicThreadCtrl *arg0) {
+extern "C" void func_0001F6D0(MusicThreadCtrl *arg0) {
     func_0001FCF8(arg0, 0x80, 0x3F0);
     func_00056128(arg0);
 }
@@ -1796,7 +1796,7 @@ void func_0001F988(void) {
 #endif
 
 #if FW_VERSION == 152
-extern "C" void func_0001F590(MusicThreadCtrl *arg0) {
+extern "C" void func_0001F6D0(MusicThreadCtrl *arg0) {
     func_0001F634(arg0, 0x80, 0x3F0);
     func_0001F5C4(arg0);
 }

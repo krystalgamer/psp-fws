@@ -500,19 +500,19 @@ extern "C" s32 func_00013D08(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000153A8);
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00013EA0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000153DC);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015484);
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00013EA0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000154B8);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_0001554C);
+INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00013EA0);
 
 INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_00015580);
 #endif
@@ -1423,7 +1423,7 @@ struct MediaDb174A0 {
     VMap infos;
 };
 
-extern "C" const u16 *func_00016154(MediaDb174A0 *db, s32 item) {
+extern "C" const u16 *func_00016244(MediaDb174A0 *db, s32 item) {
     func_00016CEC((s32) db, item);
     const u16 *name = ((MediaInfo174A0 *) db->infos.FindOrInsert(&item))->name4;
     if (name == 0) {
@@ -1521,7 +1521,7 @@ struct MediaDb174A0 {
     VMap infos;
 };
 
-extern "C" const u16 *func_000174A0(MediaDb174A0 *db, s32 item) {
+extern "C" const u16 *func_00016244(MediaDb174A0 *db, s32 item) {
     func_00016CEC((s32) db, item);
     const u16 *name = ((MediaInfo174A0 *) db->infos.FindOrInsert(&item))->name4;
     if (name == 0) {

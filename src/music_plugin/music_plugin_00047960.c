@@ -110,7 +110,7 @@ extern "C" s32 func_00047A00(Oma47C28 *obj, s32 frameIdx, FrameOut47A00 *out, s3
 #endif
 
 #if FW_VERSION == 103
-extern "C" u8 *func_000590E4(void *, u32, u32, u32, s32 *);
+extern "C" u8 *func_000564A0(void *, u32, u32, u32, s32 *);
 
 extern "C" s32 func_00047A00(Oma47C28 *obj, s32 frameIdx, FrameOut47A00 *out, s32 *outErr) {
     s32 r = func_00047C28(obj);
@@ -125,7 +125,7 @@ extern "C" s32 func_00047A00(Oma47C28 *obj, s32 frameIdx, FrameOut47A00 *out, s3
     u32 off = frameIdx * obj->unk8048 + obj->unk8038 + obj->unk803C;
     obj->unk8068 = frameIdx;
     s32 status;
-    u8 *src = func_000590E4(obj->base4, off, obj->unk8048, 0, &status);
+    u8 *src = func_000564A0(obj->base4, off, obj->unk8048, 0, &status);
     if (status != 0x1000) {
         *outErr = func_0004771C(obj, status);
         return 0;
@@ -324,7 +324,14 @@ struct Parser48124 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+/* longest ID3v2 frame that is read */
+#if FW_VERSION < 103
+#define SIZE_MAX_48124 0x7FFF
+#else
+#define SIZE_MAX_48124 0xFFFF
+#endif
+
 extern "C" s32 func_00048124(Oma47C28 *obj) {
     s32 status = 0x1000;
     s32 rem = obj->unk8038;
@@ -338,8 +345,35 @@ extern "C" s32 func_00048124(Oma47C28 *obj) {
         }
         u32 tag = func_0001E000((u8 *)buf);
         s32 size = func_0001E000((u8 *)(buf + 4));
-        if (tag == 0x54585858) {
-            if (size <= 0x7FFF) {
+        if (tag != 0x54585858) {
+            if (tag == 0x47454F42) {
+                if (size <= SIZE_MAX_48124) {
+                    buf = func_000564A0(obj->base4, pos + 10, size, 0, &status);
+                    if (status != 0x1000) {
+                        obj->unk8064 = func_00047784(obj, status);
+                        return obj->unk8064;
+                    }
+                    u8 enc = buf[0];
+                    buf++;
+                    s32 n = func_0004839C(obj, buf, size - 1, "binary", 0);
+                    if (n >= 0) {
+                        s32 skip = (enc == 0) ? (n + 1) : (n + 2);
+                        buf += skip;
+                        s32 left = (size - skip) - 1;
+                        s32 n2 = func_0004839C(obj, buf, left, "OMG_ULINF", enc);
+                        if (n2 >= 0) {
+                            buf += n2;
+                            left -= n2;
+                            Parser48124 parser(buf, left);
+                            if (func_00055150(&parser) != 0) {
+                                return 0x800496C4;
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            if (size <= SIZE_MAX_48124) {
                 buf = func_000564A0(obj->base4, pos + 10, size, 0, &status);
                 if (status != 0x1000) {
                     obj->unk8064 = func_00047784(obj, status);
@@ -347,36 +381,17 @@ extern "C" s32 func_00048124(Oma47C28 *obj) {
                 }
                 u8 enc = buf[0];
                 buf++;
+#if FW_VERSION < 103
                 s32 n = func_0004839C(obj, buf, size - 1, "OMG_TENTM", enc);
                 if (n >= 0) {
                     s32 v = func_00048568(obj, buf + n, (size - n) - 1, enc);
                     obj->unk8058 = v > 0 ? v : 0;
                 }
-            }
-        } else if (tag == 0x47454F42) {
-            if (size <= 0x7FFF) {
-                buf = func_000564A0(obj->base4, pos + 10, size, 0, &status);
-                if (status != 0x1000) {
-                    obj->unk8064 = func_00047784(obj, status);
-                    return obj->unk8064;
+#else
+                if (func_0004839C(obj, buf, size - 1, "OMG_TENTM", enc) >= 0) {
+                    obj->unk8058 = 0;
                 }
-                u8 enc = buf[0];
-                buf++;
-                s32 n = func_0004839C(obj, buf, size - 1, "binary", 0);
-                if (n >= 0) {
-                    s32 skip = (enc == 0) ? (n + 1) : (n + 2);
-                    buf += skip;
-                    s32 left = (size - skip) - 1;
-                    s32 n2 = func_0004839C(obj, buf, left, "OMG_ULINF", enc);
-                    if (n2 >= 0) {
-                        buf += n2;
-                        left -= n2;
-                        Parser48124 parser(buf, left);
-                        if (func_00055150(&parser) != 0) {
-                            return 0x800496C4;
-                        }
-                    }
-                }
+#endif
             }
         }
         size += 10;
@@ -387,22 +402,24 @@ extern "C" s32 func_00048124(Oma47C28 *obj) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00048124);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+/* alignment word and vtable header (offset_to_top, typeinfo) of D_0005FD60 */
+extern const u32 vtable_hdr_0005FD60[3] = {0, 0, 0};
+#endif
 
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004BB1C);
+#if FW_VERSION == 152
+
+INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004839C);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FD60);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00048124);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FD60);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_00048124);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FD60);
 

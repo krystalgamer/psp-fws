@@ -5605,7 +5605,7 @@ extern s32 D_00061E14;
 extern s32 D_00061E18;
 #endif
 #if FW_VERSION == 103
-extern s32 D_00064B28;
+extern s32 D_00061E24;
 #endif
 extern s32 D_00064CFC;
 extern M2C_UNK D_00065260;
@@ -6252,7 +6252,7 @@ void func_0001FBC0(s32 msg);
 void func_0001FBF8(s32 msg);
 void func_0001FC30(s32 msg);
 #if FW_VERSION == 103
-void func_0001FC54(MusicThreadCtrl *arg0);
+void func_0001F6D0(MusicThreadCtrl *arg0);
 #endif
 void func_0001FC68(s32 msg);
 s32 func_0001FCBC(s32 arg0);
@@ -7601,7 +7601,7 @@ void func_00058EE4(MusicMainObj *arg0, MusicMainObj *arg1);
 void func_00058FF4(void *, s32, s32, s32);
 #endif
 #if FW_VERSION == 103
-u8 *func_000590E4(void *, u32, u32, u32, s32 *);
+u8 *func_000564A0(void *, u32, u32, u32, s32 *);
 #endif
 s32 func_00059188(s32 arg0);
 void func_00059320(u32 arg0);
