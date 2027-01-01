@@ -1095,7 +1095,7 @@ typedef struct AvFrameEvent {
     s32 unk04;                  /* unk14 of the picture */
     s32 frame;
     s32 time;                   /* written by slot 10 of MsvDemuxDev */
-    s32 unk10;
+    long unk10;
     s32 unk14;
 } AvFrameEvent;
 #endif

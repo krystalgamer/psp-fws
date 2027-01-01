@@ -1099,3 +1099,4 @@ func_000082A4 = _ZN3paf4View13SetWidgetDataEiPNS_8PhWidgetEPK13PafWidgetDataPKc;
 func_000086DC = _ZN3paf4View14SetWidgetEventEiPNS_9PhHandlerEPKcPviPK6PafRef;
 func_000088E0 = _ZN3paf4View14SetWidgetSoundEPNS_9PhHandlerEPKciPv;
 _ZN3paf7PhSPrim8SetStyleEii = func_000550F4;
+func_0000B054 = _ZN3paf4View12StopSoundAllEv;

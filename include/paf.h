@@ -487,6 +487,9 @@ public:
     static const char *WidgetType();
 };
 
+#if defined(PAF_SPRIM_CLASS) && FW_VERSION <= 152
+#include "paf_sprim.h"
+#else
 class PhSRender {
 public:
 #if FW_VERSION == 100
@@ -549,6 +552,7 @@ public:
     int Sprite(PhWidget const*, int, int, vec4 const&);
     void SetupMatrix(PhWidget const*);
 };
+#endif
 
 struct PhListRow {
     PhWidget **data;
@@ -1067,6 +1071,7 @@ public:
     static void PsjsCompleteResume(void*, void*, void*, bool);
     void * GetInterface(int) const;
     void PageCloseAll();
+    void StopSoundAll();            /* not exported by the 1.00 paf.prx */
     int GetString(char const*) const;
     paf::PhWidget * GetWidget(void*) const;
     void PageInactivate(void*);

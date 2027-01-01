@@ -241,7 +241,7 @@ typedef struct SceThreadCbObj {
     s32 unk20; /* 0x20 */
     void *callback; /* 0x24 (Callback) */
     void *common; /* 0x28 (Callback) */
-    void *gp; /* 0x2C (Callback) */
+    u32 gp; /* 0x2C (Callback) */
 } SceThreadCbObj;
 
 typedef struct {
@@ -450,6 +450,9 @@ typedef struct {
     void *vfpuContext; /* 0x78 */
     void *syscallRa; /* 0x7C */
     void *profiler; /* 0x80 */
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    void *syscallFrame; /* 0x84 */
+#endif
 } SceKernelThreadKInfo;
 
 typedef struct {
@@ -467,7 +470,7 @@ typedef struct SceAlarm {
     u32 unk0;
     void *handler; /* 0x04 */
     void *common; /* 0x08 */
-    void *gp; /* 0x0C */
+    u32 gp; /* 0x0C */
 } SceAlarm;
 
 /* "Fpl" uid type data (partial) */
@@ -513,6 +516,16 @@ typedef struct SceThreadContext {
     u32 epc; /* 0x110 */
     u8 unk114[0x120 - 0x114];
 } SceThreadContext;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* block $25 points to from 1.50 on: the counters stop while suspendCount is not 0 */
+typedef struct SceProfControl {
+    u32 *enableReg;
+    u32 enable; /* saved value of *enableReg */
+    s32 suspendCount;
+    u32 unkC;
+    SceProfRegs regs; /* 0x10 */
+} SceProfControl;
+#endif
 /* saved state of the syscall the thread is in (partial) */
 typedef struct SceThreadSyscallFrame {
     u8 unk0[0x8];
@@ -666,7 +679,11 @@ typedef struct SceThread {
     void *vfpuContext;
     SceThreadSyscallFrame *unk100; /* 0x100 (<270) / 0x108 (270-280) / 0x110 (282) / 0x118 (300-303) / 0x11C (310-311) / 0x120 (330-340) / 0x128 (350+) */
     u32 kStackTop; /* 0x104 (<270): kernel $sp for syscalls and interrupts (COP0 control $15), 0 for a kernel thread */
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    SceProfControl *profiler; /* counters of this thread (profilerMode 1) */
+#else
     SceProfRegs *profiler; /* counters of this thread (profilerMode 1) */
+#endif
 } SceThread;
 
 typedef s32 (*SceThreadmanLogHandler)(s32 id, void *ra, s32 nargs, ...);
@@ -715,7 +732,7 @@ typedef struct SceKTLSSlot {
     void (*destructor)(void *block, void *arg); /* 0x0C */
     void *arg; /* 0x10 */
 #if FW_VERSION >= 150
-    u32 unk14;
+    u32 gp; /* 0x14: of the module with the destructor */
 #endif
 } SceKTLSSlot;
 
@@ -727,12 +744,12 @@ typedef struct SceDeferredDelete {
 
 typedef struct SceThreadmanInfo {
     SceThread *currentThread; /* 0x000 */
-    SceThread *nextThread; /* 0x004 */
-    u32 readyPriorityMask[4]; /* 0x008: bit n set = readyQueue[n] not empty */
+    void *nextThread; /* 0x004: not typed like the queue links (func_0000F13C, 1.50) */
+    unsigned long readyPriorityMask[4]; /* 0x008: bit n set = readyQueue[n] not empty */
     SceThreadQueue readyQueue[128]; /* 0x018 */
     s32 dispatchDisabled; /* 0x418 */
 #if FW_VERSION < 150
-    void *vfpuContext; /* 0x41C: context loaded in the VFPU */
+    struct SceThreadContext *vfpuContext; /* 0x41C: context loaded in the VFPU (type shown by the reloads around its stores) */
     s32 vfpuKernelMode; /* 0x420 */
     u32 (*getSystemTimeLow)(void); /* 0x424 */
     SceKernelSysClock lastSwitchTime; /* 0x428: when the current thread started running */
@@ -802,7 +819,7 @@ typedef struct SceThreadmanInfo {
     /* 1.50-3.20: same uid type block as 1.00 (Mutex added in 2.70) */
 #if FW_VERSION < 282
 #if FW_VERSION < 201
-    void *vfpuContext; /* 0x41C */
+    struct SceThreadContext *vfpuContext; /* 0x41C */
     s32 vfpuKernelMode; /* 0x420 */
     u32 (*getSystemTimeLow)(void); /* 0x424 */
 #else
@@ -1290,7 +1307,7 @@ s32 sceKernelUSec2SysClock(u32 usec, SceKernelSysClock *clock);
 s64 sceKernelUSec2SysClockWide(u32 arg0);
 s32 sceKernelWakeupThread(SceUID thid);
 SceUID setAlarm(u64 clock, void *handler, void *common);
-void sysClockDivMod(void *quot, void *clock, u32 div, u32 *rem);
+void sysClockDivMod(SceKernelSysClock *quot, SceKernelSysClock *clock, u32 div, u32 *rem);
 void threadReturnStub(void);
 void timerUpdate(void);
 void wakeFirstWaitThread(SceSysmemUidCB *cb, s32 waitRet, s32 isIntr, s32 intr);

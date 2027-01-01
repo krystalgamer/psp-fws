@@ -70,6 +70,7 @@ struct Obj_646A8 {
     float f18;
     float f1C;
     float f20;
+    s32 DrawChunk(Line_64A90 *line, Item_646A8 *out, s32 xOff, u32 yOff, u32 w, u32 h, u32 startIdx, u32 endIdx);
     s32 Create(Line_64A90 *line, u32 w, u32 h, s32 start, u32 maxEnd, u32 padX, u32 padY);
     s32 DrawVerts(s32 vtype, s32 count, void *verts);
 };
@@ -147,11 +148,13 @@ struct TextObj_64A90 {
     u32 textLen38;
     u8 pad3C[4];
     Style_64A90 style40;
-    u8 pad114[0x78];
-    s32 sema18C;
+    u8 pad114[0x7C];
+    s32 sema190;
+    paf::SurfacePool *pool194;      /* null: the default pool */
 };
 
 struct Ch2_64A90 { u16 v[2]; };
+extern "C" const Ch2_64A90 D_000F22E8;
 extern "C" const Ch2_64A90 D_00104B18;
 struct Entry79054 {
     struct {
@@ -1102,13 +1105,22 @@ struct Txt_4E50C_150 {
     u8 pad[0x40];
     u8 style40[0xA4];
 };
-struct Line_64A90 {
-    Txt_4E50C_150 *txt;
-    u8 pad04[0x14];
+struct Glyph_7AA64 {
     s32 x;
+    s16 l;
+    s16 r;
+};
+struct Line_64A90 {
+    TextObj_64A90 *txt;
+    u8 pad04[0xC];
+    u32 start;                      /* 0x10 */
+    u32 end;
+    s32 x;
+    Glyph_7AA64 *glyphs;            /* 0x1C */
+    u8 pad20[0xC];
+    u32 f2C;
 };
 extern "C" s32 func_00068030(Line_64A90 *, void *, s32, u32, s32, u32 *, u32 *);
-extern "C" s32 func_00066800(Obj_646A8 *, Line_64A90 *, Item_646A8 *, s32, u32, u32, u32, u32, u32);
 s32 Obj_646A8::Create(Line_64A90 *line, u32 w, u32 h, s32 start, u32 maxEnd, u32 padX, u32 padY) {
     w += (padX * 2 + 0x3F) >> 6;
     h += (padY * 2 + 0x3F) >> 6;
@@ -1133,7 +1145,7 @@ s32 Obj_646A8::Create(Line_64A90 *line, u32 w, u32 h, s32 start, u32 maxEnd, u32
             if (maxEnd < last) {
                 last = maxEnd;
             }
-            if (func_00066800(this, line, &arr[i], curX, padY, chunk, h, first, last) == 0) {
+            if (DrawChunk(line, &arr[i], curX, padY, chunk, h, first, last) == 0) {
                 return 0;
             }
             start = last;
@@ -1144,7 +1156,78 @@ s32 Obj_646A8::Create(Line_64A90 *line, u32 w, u32 h, s32 start, u32 maxEnd, u32
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_065E84", func_00066800);
+s32 Obj_646A8::DrawChunk(Line_64A90 *line, Item_646A8 *out, s32 xOff, u32 yOff, u32 w, u32 h, u32 startIdx, u32 endIdx) {
+    TextObj_64A90 *txt = line->txt;
+    paf::SurfacePool *pool = txt->pool194;
+    if (pool == 0) {
+        pool = *(paf::SurfacePool **)D_0010FA6C;
+    }
+    {
+        SurfPtr_64A90 tmp;
+        ((s32 (*)(void *, void *))func_0000AC60)(out, 0);
+        if (pool != 0) {
+        tmp.set(new Surf_64A90(pool, w + 2, h + 2, 4, 1, false, 1));
+        bool ok = tmp.p != 0;
+        if (ok) {
+        if (D_000E1F50 == 0) {
+            ((s32 (*)(void *, void *))func_0000ACD8)(&D_000E1F50, new Clut_64A90(2, D_0010EDF0, 16));
+        }
+        if (D_000E1F54 == 0) {
+            ((s32 (*)(void *, void *))func_0000ACD8)(&D_000E1F54, new Clut_64A90(2, D_0010EE10, 16));
+        }
+        void *buf = (void *)((paf::Surface *)tmp.p)->Lock();
+        if (buf != 0) {
+            sce_paf_private_memset(buf, 0, tmp.p->size40);
+            ((paf::Surface *)tmp.p)->Unlock();
+        }
+        s32 curX = xOff + line->glyphs[startIdx - line->start].x + 0x40;
+        s32 curY = yOff + 0x140;
+        Style_64A90 *st = &txt->style40;
+        if (startIdx < endIdx) {
+            sceKernelWaitSema(txt->sema190, 1, 0);
+            u16 *copy = 0;
+            u32 len = endIdx - startIdx;
+            if (endIdx <= txt->textLen38) {
+                u32 bytes = len * 2;
+                copy = (u16 *)sce_paf_private_malloc(bytes);
+                if (copy != 0) {
+                    sce_paf_private_memcpy(copy, txt->text34 + startIdx, bytes);
+                }
+            }
+            sceKernelSignalSema(txt->sema190, 1);
+            if (copy != 0) {
+                curX = func_000681A8(f00, (RCPtr_681A8 *)&tmp, curX, curY, copy, len, (Font_681A8 *)st, st->f28);
+                if ((st->flagsD0 & 1) && copy[len - 1] == '\n') {
+                    Ch2_64A90 ch = D_000F22E8;
+                    curX = func_000681A8(f00, (RCPtr_681A8 *)&tmp, curX, curY, ch.v, 2, (Font_681A8 *)st, 0);
+                }
+                sce_paf_private_free(copy);
+            }
+        }
+        if ((st->flagsD0 & 2) && endIdx == txt->textLen38) {
+            Ch2_64A90 ch = D_00104B18;
+            curX = func_000681A8(f00, (RCPtr_681A8 *)&tmp, curX, curY, ch.v, 2, (Font_681A8 *)st, 0);
+        }
+        if (st->f3C != 0) goto skip_ellip;
+        if (st->f3D != 0 && line->f2C != line->end && st->f40 == 1) {
+            func_000681A8(f00, (RCPtr_681A8 *)&tmp, curX, curY, (const u16 *)D_000E1F58[0], (u32)D_000E1F58[1], (Font_681A8 *)st, 0);
+        }
+        skip_ellip:
+        ((s32 (*)(void *, void *))func_0000AC60)(out, new Surf_64A90(pool, tmp.p->w18, tmp.p->h1C, 4, 2, false, 1));
+        if (out->tex != 0) {
+        ((paf::Surface *)out->tex)->Copy(0, *(const paf::SurfaceRCPtr<paf::Surface> *)&tmp, 0);
+        out->tex->AttachCLUT((f00 == 0) ? &D_000E1F50 : &D_000E1F54);
+        out->w = (float)w * st->f14;
+        float invW = 1.0f / (float)out->tex->w18;
+        out->u = invW;
+        out->v = 1.0f - (invW + invW);
+        return 1;
+        }
+        }
+        }
+    }
+    return 0;
+}
 
 struct Entry_66D20 {
     struct {

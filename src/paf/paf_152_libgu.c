@@ -883,10 +883,6 @@ void sceGuDisable(int state)
 	if (state < 22) D_001D7A68 &= ~(1 << state);
 }
 
-INCLUDE_RODATA("nonmatchings/paf_152_libgu", D_001249AC);
-
-const float D_001253E8 = 1.0f;
-
 int func_00106838(int state)
 {
 	int ret = 0;
@@ -1450,9 +1446,35 @@ void func_00109964(int light, float exponent, float cutoff, const ScePspFVector3
 	send_commandf(D_001A2958[light].zdir, direction->z);
 }
 
-INCLUDE_ASM("nonmatchings/paf_152_libgu", func_00109A08);
+void sceGuLightColor(int light, int component, unsigned int color)
+{
+	color &= 0xffffff;
+	switch (component) {
+	case 1:
+		send_commandi(D_001A2958[light].ambient, color);
+		break;
+	case 2:
+		send_commandi(D_001A2958[light].diffuse, color);
+		break;
+	case 3: {
+		int diffuse = D_001A2958[light].diffuse;
+		send_commandi(D_001A2958[light].ambient, color);
+		send_commandi(diffuse, color);
+		break;
+	}
+	case 4:
+		send_commandi(D_001A2958[light].specular, color);
+		break;
+	case 6: {
+		int specular = D_001A2958[light].specular;
+		send_commandi(D_001A2958[light].diffuse, color);
+		send_commandi(specular, color);
+		break;
+	}
+	}
+}
 
-INCLUDE_ASM("nonmatchings/paf_152_libgu", func_00109B24);
+const float D_001253E8 = 1.0f;
 
 void sceGuTexMode(int tpsm, int maxmips, int a2, int swizzle)
 {
