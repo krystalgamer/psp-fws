@@ -410,16 +410,6 @@ void ObjAC14::Method_AC14(s32 mode, const u16 *text) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/video_plugin_0000A424", D_000418DC);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_0000A424", D_000418E0);
-
-INCLUDE_RODATA("nonmatchings/video_plugin_0000A424", D_000418E4);
-
-INCLUDE_ASM("nonmatchings/video_plugin_0000A424", func_0000AC14);
-#endif
-
 #if FW_VERSION == 100
 void ObjA934::Method_A934() {
     this->m20 = D_00045A78;
@@ -462,7 +452,7 @@ struct WStrAC14 {
     WStrAC14(const u16 *t, const VAllocAC14 &a = VAllocAC14()) {
         str.buf = (u16 *)&PRX_ZERO;
         str.len = 0;
-        ((void (*)(WStrAC14 *, const u16 *))func_0000BDFC)(this, t);
+        ((WStrAC14 &(*)(WStrAC14 *, const u16 *))func_0000BDFC)(this, t);
     }
 };
 
@@ -532,11 +522,22 @@ extern "C" {
 vec4 operator+(const vec4 &, const vec4 &);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 void ObjAC14::Method_AC14(s32 mode, const u16 *text) {
     if (!this->m10) {
         return;
     }
+#if FW_VERSION >= 150
+    if (this->m20 == 0) {
+        return;
+    }
+    if (func_0000C7A0((VideoPlayerCtrl *) this->m20) != 0) {
+        bool allowed = (mode == 5 || mode == 7);
+        if (!allowed) {
+            return;
+        }
+    }
+#endif
     this->m70 = mode;
     if (__builtin_expect(this->m24 != NULL, 0)) {
         *(bool *)&this->m24->unk1FE = false;
@@ -544,10 +545,14 @@ void ObjAC14::Method_AC14(s32 mode, const u16 *text) {
         this->m24->UpdateCameras();
     }
     if (__builtin_expect(this->m28 != NULL, 0)) {
+#if FW_VERSION >= 150
+        ((paf::PhText *) this->m28)->ReleaseSurface();
+#else
         {
             WStrAC14 empty(NULL);
             this->m28->SetText(empty, 0);
         }
+#endif
         *(bool *)&this->m28->unk1FE = true;
         *(bool *)&this->m28->unk1FF = true;
         this->m28->UpdateCameras();
@@ -608,6 +613,9 @@ void ObjAC14::Method_AC14(s32 mode, const u16 *text) {
         w28->KillTimerCB(0x1000001);
     }
 }
+#endif
+
+#if FW_VERSION == 100
 #endif
 
 #if FW_VERSION < 201
