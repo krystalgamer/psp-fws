@@ -3,6 +3,7 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "video_plugin_decls.h"
+#include "likely.h"
 
 #if FW_VERSION < 201
 void func_00036F5C(s32 arg0) {
@@ -12,14 +13,6 @@ void func_00036F5C(s32 arg0) {
 void func_00036F68(s32 arg0) {
 
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003ABA4);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003954C);
 #endif
 
 #if FW_VERSION < 201
@@ -33,13 +26,13 @@ extern "C" s32 sceDisplayWaitVblankStart(void);
 extern "C" void func_000366F0(s32);
 
 struct V4C_36F70 {
-#if FW_VERSION >= 103
-    virtual void v_103();
-#endif
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9();
     virtual s32 v28(s32, s32, s32 *);
+#if FW_VERSION >= 103
+    virtual void v_103();
+#endif
     virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38();
     virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48();
     virtual void v4C(); virtual void v50(); virtual void v54(); virtual void v58();
@@ -67,13 +60,17 @@ struct Obj36F70 {
     u8 pad48[4];
     V4C_36F70 *f4C;
     V50_36F70 *f50;
-    u8 pad54[0xC + LAYOUT_103_P8];
+    u8 pad54[0xC];
+#if FW_VERSION >= 103
+    s32 evf64_103[2];
+#endif
     volatile s32 f60;
     u8 pad64[0x14];
     volatile u8 f78;
     u8 pad79[7];
     volatile u8 f80;
-    u8 pad81[7 + LAYOUT_103_P4];
+    u8 f81;
+    u8 pad82[6 + LAYOUT_103_P4];
     Sub88_36F70 *f88;
     u8 pad8C[0xA4 - 0x8C];
     s32 fA4;
@@ -83,12 +80,17 @@ struct Obj36F70 {
     volatile s32 fD0;
     volatile u32 fD4;
     volatile s32 fD8;
+    u8 padDC[0x124 - 0xDC];
+    Cx_00043A98 m124;
     s32 Method_3797C(s32 *out);
 };
-#endif
+extern "C" s32 func_0002E6C4(s32 *, s32, s32, s32);
 
-#if FW_VERSION == 100
+/* thread: counts the vertical blanks between the pictures */
 extern "C" void func_00036F70(struct Obj36F70 *obj) {
+#if FW_VERSION >= 103
+    func_0002E758((VideoStateObj *) obj->evf64_103, 1);
+#endif
     while (obj->f60 != 3) {
         sceDisplayWaitVblankStart();
         if (D_0004638C & 0x80) {
@@ -119,10 +121,21 @@ extern "C" void func_00036F70(struct Obj36F70 *obj) {
         if (obj->f60 == 1) {
             obj->fD8++;
             if (obj->fD8 >= 9) {
+#if FW_VERSION >= 103
+                if (obj->f80 != 0) {
+                    if (func_0002E6C4(obj->evf64_103, 1, 0x11, 0) != 0) {
+                        obj->fD8;
+                    }
+                    obj->f81 = 0;
+                    obj->f80 = 0;
+                }
+                obj->fD8 = 0;
+#else
                 obj->fD8 = 0;
                 if (obj->f80 != 0) {
                     obj->f80 = 0;
                 }
+#endif
             }
         }
         if (obj->f78 == 0 && obj->f60 == 0) {
@@ -130,6 +143,10 @@ extern "C" void func_00036F70(struct Obj36F70 *obj) {
                 obj->fC8--;
                 if (obj->fC8 == 0) {
                     func_000366F0((s32) obj->f44);
+#if FW_VERSION >= 103
+                    func_0002E758((VideoStateObj *) obj->evf64_103, 1);
+                    obj->m124.Method_2BF9C(0);
+#endif
                 }
             } else {
                 obj->fD4 += 0xBBB;
@@ -156,9 +173,32 @@ struct VidPlayerThread {
     s32 *p40;
     u8 pad44[0x14];
     CMutex mutex;
-    u8 pad60[0x20];
+#if FW_VERSION >= 103
+    u8 pad64_103[8];
+#endif
+    u8 pad60[8];
+#if FW_VERSION >= 150
+    volatile s32 arg68;
+    volatile s32 arg6C;
+    volatile s32 arg70;     /* set by command 2 */
+    u8 pad74[4];
+    volatile bool on78;
+#else
+    s32 arg68;
+    s32 arg6C;
+    u8 pad70[8];
+    bool on78;
+#endif
+    u8 pad79[3];
+    volatile s32 state7C;
     volatile u8 flag80;
     u8 flag81;
+    u8 flag82;
+#if FW_VERSION >= 103
+    u8 flag82_103;
+#endif
+    volatile bool wait83;
+    s32 id84;
 };
 extern "C" s32 func_00037388(VidPlayerThread *o, s32, s32, s32, s32, s32);
 extern "C" s32 func_00037468(VidPlayerThread *o, s32, s32, s32, s32);
@@ -334,34 +374,39 @@ extern "C" s32 func_000372F0(Obj372F0 *o, u8 flag) {
 }
 #endif
 
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 extern "C" s32 func_00037388(VidPlayerThread *o, s32 a1, s32 a2, s32 a3, s32 sel, s32 fl) {
     u8 flag = fl;
     o->mutex.Lock();
-    *(s32 *)((u8 *)o + (0x68 + LAYOUT_103_P12 + LAYOUT_150_M12)) = a1;
-    *(s32 *)((u8 *)o + (0x6C + LAYOUT_103_P12 + LAYOUT_150_M12)) = a2;
+    o->arg68 = a1;
+    o->arg6C = a2;
+#if FW_VERSION >= 150
+    if (likely(sel == 0)) {
+#else
     if (sel == 0) {
-        if (*(u8 *)((u8 *)o + (0x78 + LAYOUT_103_P12 + LAYOUT_150_M12)) != 0) {
+#endif
+        if (o->on78) {
             if (flag != 0) {
-                *(volatile s32 *)((u8 *)o + (0x7C + LAYOUT_103_P12 + LAYOUT_150_M12)) |= 1;
+                o->state7C |= 1;
             }
         } else {
-            *(volatile s32 *)((u8 *)o + (0x7C + LAYOUT_103_P12 + LAYOUT_150_M12)) |= 1;
+            o->state7C |= 1;
         }
-        if (*(volatile u8 *)((u8 *)o + (0x83 + LAYOUT_103_P13 + LAYOUT_150_M13)) != 0 && *(s32 *)((u8 *)o + (0x84 + LAYOUT_103_P16 + LAYOUT_150_M16)) == a3) {
-            *(u8 *)((u8 *)o + (0x78 + LAYOUT_103_P12 + LAYOUT_150_M12)) = 1;
-            *(volatile u8 *)((u8 *)o + (0x83 + LAYOUT_103_P13 + LAYOUT_150_M13)) = 0;
+        if (o->wait83 && o->id84 == a3) {
+            o->on78 = true;
+            o->wait83 = false;
         }
+#if FW_VERSION >= 150
+    } else if (sel == 2 && o->on78 && o->arg70 == 0) {
+        o->state7C = 3;
+        o->arg70 = a1;
+#endif
     } else {
-        *(volatile s32 *)((u8 *)o + (0x7C + LAYOUT_103_P12 + LAYOUT_150_M12)) &= ~1;
+        o->state7C &= ~1;
     }
     o->mutex.Unlock();
     return 0;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_00037388);
 #endif
 
 #if FW_VERSION < 201
@@ -643,12 +688,305 @@ s32 func_00037A4C(u8 *a) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003B950);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+// symbol: func_00037A98
+
+/* choose the picture to show at this vblank; called once per frame by the owner */
+#if FW_VERSION >= 150
+extern "C" s32 func_0002B1A8(s32 *);
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_00036F5C", func_0003A29C);
+s32 Class_00043250_Sub::Method_37A98(VidFrame *out) {
+    bool fresh = false;
+    mtx58.Lock();
+    if (m60 == VID_STOPPED) {
+        out->unk00 = 0;
+        out->unk08 = 0;
+        if (m82) {
+            out->node = 0;
+            out->state = VID_FRAME_NONE;
+        } else {
+            out->state = VID_FRAME_WAIT;
+            out->node = m88.node;
+        }
+    } else if (m78) {
+        if (m7C == 3) {
+            mC8 = 0;
+            mD4 = m70 * 2;
+            if (m70 < m68) {
+                s32 left = m68 - m70;
+                if (left >= 0x5DE) {
+                    u32 n = (u32)left / m74 + 1;
+                    m7C &= ~2;
+                    m44->Method_36454(n);
+                    m80_103 = true;
+                    out->state = VID_FRAME_WAIT;
+                    mtx58.Unlock();
+                    return 0;
+                }
+            } else {
+                s32 ahead = (m70 - m68) * 2;
+                if (ahead >= 0xBBC) {
+                    mC8 = (ahead + 0xBBB) / 0xBBB;
+                }
+            }
+            if (mC8 == 0 && m60 != VID_PAUSED_2 && m60 != VID_PAUSED_1) {
+                func_000366F0((s32)m44);
+            }
+            m7C &= ~1;
+            if (m60 != VID_PAUSED_2 && m60 != VID_PAUSED_1) {
+                m7C &= ~2;
+            }
+            s32 r = m40->Method_28DB0(&m88);
+            mCC = m68 * 2;
+            if (r == 0) {
+                out->state = VID_FRAME_NEW;
+                out->node = m88.node;
+                mD0 = m88.pic->unk24;
+                out->unk00 = m88.pic->unk2C;
+                out->unk08 = m88.pic->unk30;
+            } else {
+                out->state = VID_FRAME_NONE;
+                out->node = 0;
+            }
+            m78 = 0;
+            m82 = 0;
+            if (m60 == VID_PAUSED_2 || m60 == VID_PAUSED_1) {
+                m80 = 1;
+                m80_103 = false;
+            }
+            Method_38A9C();
+            Method_3893C();
+            fresh = true;
+            if (mE8 == 2) {
+                Method_38488(2, 0, 0);
+            }
+            if (mC8 == 0 || m60 == VID_PAUSED_2) {
+                func_0002E758((VideoStateObj *) evf64_103, 1);
+                m124.Method_2BF9C(0);
+            }
+            Method_3865C(6, m88.pic, 0);
+        } else {
+            /* same as for a stopped player */
+            out->unk00 = 0;
+            out->unk08 = 0;
+            if (m82) {
+                out->node = 0;
+                out->state = VID_FRAME_NONE;
+            } else {
+                out->node = m88.node;
+                out->state = VID_FRAME_WAIT;
+            }
+        }
+    } else if (m60 == VID_PAUSED_2 || m60 == VID_PAUSED_1) {
+        bool shown = false;
+        mD0 = 0;
+        if (m80) {
+            out->unk00 = 0;
+            out->node = m88.node;
+            out->unk08 = 0;
+            out->state = VID_FRAME_WAIT;
+            if (m80_103 && (m7C & 2)) {
+                shown = true;
+                m80_103 = false;
+            }
+        } else {
+            m7C &= ~1;
+            s32 r = m40->Method_28DB0(&m88);
+            if (r != 3) {
+                if (r == 0) {
+#if FW_VERSION >= 150
+                    if (m88.pic->unk04 != AV_TRICK_NONE) {
+                        out->unk00 = 0;
+                        out->node = m88.node;
+                        out->unk08 = 0;
+                        out->state = VID_FRAME_WAIT;
+                        func_0002B1A8((s32 *) m40);
+                    } else
+#endif
+                    {
+                        mCC = m68 * 2;
+                        out->unk00 = m88.pic->unk2C;
+                        out->node = m88.node;
+                        out->state = VID_FRAME_NEW;
+                        out->unk08 = m88.pic->unk30;
+                        Method_3878C(m88.pic->unk04 == AV_TRICK_3);
+                        if (m88.pic->unk04 == AV_TRICK_NONE) {
+                            m80 = 1;
+                            shown = true;
+                        }
+                    }
+                } else {
+                    out->unk00 = 0;
+                    out->state = VID_FRAME_NONE;
+                    out->node = 0;
+                    out->unk08 = 0;
+                }
+            } else {
+                out->unk00 = 0;
+                out->node = m88.node;
+                out->unk08 = 0;
+                out->state = VID_FRAME_WAIT;
+            }
+        }
+        if (out->state == VID_FRAME_NEW && (m7C & 2) && m70 < m68 && m68 - m70 >= 0x5DE) {
+            m7C &= ~2;
+            m44->Method_36454((u32)(m68 - m70 - 0x5DD) / 0xF00 + 1);
+            shown = false;
+            m80_103 = true;
+        }
+        if (shown) {
+            Method_3865C(6, m88.pic, 0);
+            func_0002E758((VideoStateObj *) evf64_103, 1);
+            m124.Method_2BF9C(0);
+        }
+    } else {
+        if (mC8 == 0 && m90.unk04 == 0 && mCC < mD4 && mD4 - mCC > (u32)(mD0 * 0xBBB)) {
+            if (mD0 != 0) {
+                mD0 = 0;
+                func_00028CD4((u8 *)m40);
+            }
+        } else {
+            mCC += 0xBBB;
+        }
+        if (mD0 == 0) {
+            s32 r = m40->Method_28DB0(&m88);
+            if (r == 3) {
+                out->node = m88.node;
+                out->unk00 = 0;
+                out->unk08 = 0;
+                out->state = VID_FRAME_WAIT;
+            } else if (r == 0) {
+                mCC = m68 * 2;
+                mD0 = m88.pic->unk24;
+                out->node = m88.node;
+                out->unk00 = m88.pic->unk2C;
+                out->state = VID_FRAME_NEW;
+                out->unk08 = m88.pic->unk30;
+                Method_3878C(m88.pic->unk04 == AV_TRICK_3);
+            } else {
+                out->state = VID_FRAME_NONE;
+                out->unk00 = 0;
+                out->node = 0;
+                out->unk08 = 0;
+            }
+        } else {
+            out->node = m88.node;
+            out->state = VID_FRAME_WAIT;
+            out->unk00 = 0;
+            out->unk08 = 0;
+        }
+    }
+    if (out->state == VID_FRAME_NEW) {
+        if (D_0004638C == 0x10) {
+            D_0004638C = 0;
+        }
+        if (m90.unk14 != 0 && (m90.unk04 != m88.pic->unk04 || m90.unk08 != m88.pic->unk08 || m88.pic->unk0C != 0)) {
+            s32 ev;
+            m90 = *m88.pic;
+            if (m88.pic->unk00 && !fresh) {
+                Method_38A9C();
+                Method_3893C();
+            }
+            switch (m90.unk0C) {
+                case 1:
+                    if (mE8 == 0) {
+                        m60 = VID_PAUSED_2;
+                        m80 = 1;
+                        if (!m83) {
+                            if (mC8 > 0) {
+                                m7C |= 1;
+                                m7C |= 2;
+                            } else {
+                                func_000363C8((s32)m44);
+                                m7C = 0;
+                                m80_103 = true;
+                                m70 = 0;
+                            }
+                        }
+                        mC8 = 0;
+                        m90.unk0C = 0;
+                        m110.Method_2BF9C(2);
+                    } else {
+                        m110.Method_2BF9C(0);
+                    }
+                    mE4 = true;
+                    ev = 0;
+                    break;
+                case 2:
+                    ev = 1;
+                    m110.Method_2BF9C(0);
+                    break;
+                case 3:
+                    ev = mE8 == 2 ? 3 : mE8 == 3 ? 4 : 6;
+                    m110.Method_2BF9C(0);
+                    break;
+                case 4:
+                    ev = mE8 == 2 ? 2 : mE8 == 3 ? 5 : 6;
+                    m110.Method_2BF9C(0);
+                    break;
+                default:
+                    ev = 6;
+                    break;
+            }
+            if (m88.pic->unk04 == AV_TRICK_2 || m88.pic->unk04 == AV_TRICK_3) {
+                m124.Method_2BF9C(0);
+            }
+            Method_3865C(ev, m88.pic, 0);
+        } else {
+            m90 = *m88.pic;
+        }
+        D_00046394 += 0x57E4;
+        m81 = 1;
+        if (mE8 != 0 && mE8 != 1) {
+            u32 end = m90.unk1C + (u32)(m90.unk24 * 0xBBB + 1) / 2;
+            if ((m108 && end >= m100) || (m88.pic->unk01 && m104 == m90.unk18)) {
+                if (m60 != VID_PAUSED_2) {
+                    m60 = VID_PAUSED_2;
+                    m80_103 = true;
+                    m80 = 1;
+                    m7C = 0;
+                    func_000363C8((s32)m44);
+                } else {
+                    m80_103 = true;
+                    m80 = 1;
+                }
+                m70 = 0;
+                mC8 = 0;
+                m124.Method_2BF9C(1);
+            }
+        } else if (m88.pic->unk01) {
+            m4C->v5C();
+            s32 last = m4C->v4() - 1;
+            m4C->v60();
+            if (m88.pic->unk18 == last) {
+                VidCallback *cb;
+                if (f54 != 0 && (cb = &f54[1])->fn != 0) {
+                    s32 idx = m88.pic->unk14;
+                    cb->fn(1, cb->a8, &idx);
+                }
+                mE5 = 1;
+                m60 = VID_PAUSED_2;
+                m80 = 1;
+#if FW_VERSION >= 150
+                func_000363C8((s32)m44);
+#endif
+                m80_103 = false;
+                Method_3865C(1, m88.pic, 0);
+            } else {
+                m78 = 1;
+            }
+        }
+        if (m88.pic->unk04 == AV_TRICK_3) {
+            out->state = VID_FRAME_LAST;
+        }
+    } else if (out->state == VID_FRAME_WAIT) {
+        D_00046398 += 0x57E4;
+    }
+    D_00046390 += 0x57E4;
+    mtx58.Unlock();
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100

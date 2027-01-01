@@ -214,7 +214,7 @@ void func_00029280(void) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/video_plugin_000290C4", D_00043B90);
 #endif
 

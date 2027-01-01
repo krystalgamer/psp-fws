@@ -1624,6 +1624,9 @@ public:
     virtual void v2();
     s32 Method_28DB0(AvSyncOut *out);
     void AddNode(AvSyncNode *node);
+#if FW_VERSION >= 103
+    void AddPicture(AvPicNode *pic);
+#endif
     void SetPictureSource(class Class_00043B00 *src);
     void SetNodeSource(class Class_00043A60 *src);
 };
@@ -2015,7 +2018,7 @@ struct Class_00043250_Sub {
     VidCallback *f54;           /* three of them */
     CMutex mtx58;
 #if FW_VERSION >= 103
-    u8 pad_103[8];
+    s32 evf64_103[2];
 #endif
     volatile VidPlayState m60;
     s32 m64;
@@ -2027,11 +2030,11 @@ struct Class_00043250_Sub {
     u8 pad79[3];
     volatile s32 m7C;
     volatile u8 m80;
+#if FW_VERSION >= 103
+    volatile bool m80_103;
+#endif
     u8 m81;
     bool m82;
-#if FW_VERSION >= 103
-    bool m82_103;
-#endif
     volatile u8 m83;
     s32 m84;
     AvSyncOut m88;              /* taken from m40 */

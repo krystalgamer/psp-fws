@@ -106,7 +106,7 @@ segments:
       - [0x46208, .rodata, video_plugin_000214F0]
       - [0x46930, .rodata, video_plugin_0002753C]
       - [0x469C8, .rodata, video_plugin_00028A14]
-      - [0x46A28, .rodata, video_plugin_000290C4]
+      - [0x46A20, .rodata, video_plugin_000290C4]
       - [0x46D90, .rodata, video_plugin_0002B164]
       - [0x46DB8, .rodata, video_plugin_0002B524]
       - [0x47290, .rodata, video_plugin_0002DA5C]
