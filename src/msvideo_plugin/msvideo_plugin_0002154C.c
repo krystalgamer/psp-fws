@@ -196,6 +196,17 @@ void Class_00064B30::vf4(s32 type, s32 arg0, s32 arg1, s32 arg2) {
 #endif
 
 #if FW_VERSION < 201
+struct Sink21B08 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5();
+    virtual s32 v6();   /* +0x18 */
+};
+struct Obj21B08 {
+    u8 pad0[0x40 + LAYOUT_103_P4];
+    Sink21B08 *sink;
+    u8 lock[0x19];
+    volatile bool unk5D;
+};
 extern "C" void func_00021F70(s32, s32);
 #endif
 
@@ -206,14 +217,11 @@ extern "C" void func_00021ADC(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
 }
 
-extern "C" s32 func_00021B08(char *a0) {
-    char *p = a0 + (0x44 + LAYOUT_103_P4);
-    func_000250D4((VideoStateObj *)(p));
-    register s32 one __asm__("$2") = 1; /* stand-in */
-    register char *o __asm__("$5") = *(char **)(a0 + (0x40 + LAYOUT_103_P4)); /* stand-in */
-    a0[(0x5D + LAYOUT_103_P4)] = one;
-    (*(void (**)(char *))(*(char **)o + 0x18))(o);
-    func_000250F0((VideoStateObj *)(p));
+extern "C" s32 func_00021B08(Obj21B08 *obj) {
+    func_000250D4((VideoStateObj *) obj->lock);
+    obj->unk5D = true;
+    obj->sink->v6();
+    func_000250F0((VideoStateObj *) obj->lock);
     return 0;
 }
 
@@ -329,7 +337,13 @@ extern "C" void func_00021ADC(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021B08);
+extern "C" s32 func_00021B08(Obj21B08 *obj) {
+    func_000250D4((VideoStateObj *) obj->lock);
+    obj->unk5D = true;
+    obj->sink->v6();
+    func_000250F0((VideoStateObj *) obj->lock);
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 150
@@ -826,7 +840,13 @@ extern "C" void func_00021ADC(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0002154C", func_00021B08);
+extern "C" s32 func_00021B08(Obj21B08 *obj) {
+    func_000250D4((VideoStateObj *) obj->lock);
+    obj->unk5D = true;
+    obj->sink->v6();
+    func_000250F0((VideoStateObj *) obj->lock);
+    return 0;
+}
 
 s32 func_00021B64(MsvWorkerA *arg0) {
     void *temp_s1;

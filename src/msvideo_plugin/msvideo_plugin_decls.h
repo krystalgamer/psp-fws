@@ -8041,7 +8041,7 @@ M2C_UNK func_00016DBC(s32);
 void func_00016E14(MsvCtrl10 *arg0);
 #if FW_VERSION < 201
 s32 func_00016E78(u8 *a, struct Blk34 *b);
-s32 func_00016F20(char *a0, s32 *a1);
+s32 func_00016F20(struct Obj16F20 *obj, s32 *a1);
 #else
 M2C_UNK func_00016E78(s32);
 M2C_UNK func_00016F20(s32);

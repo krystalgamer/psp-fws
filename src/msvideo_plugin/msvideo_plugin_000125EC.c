@@ -56,16 +56,31 @@ extern "C" s32 func_00016E78(u8 *a, struct Blk34 *b) {
     return r;
 }
 
-extern "C" s32 func_00016F20(char *a0, s32 *a1) {
-    s32 *s = a1;
-    register s32 t0 __asm__("$5") = s[0]; /* stand-in */
-    *(s32 *)(a0 + (0x950 + LAYOUT_103_P56)) = t0;
-    *(s32 *)(a0 + (0x954 + LAYOUT_103_P56)) = s[1];
-    *(s32 *)(a0 + (0x958 + LAYOUT_103_P56)) = s[2];
-    register char *vt __asm__("$7") = **(char ***)(a0 + (0x76C + LAYOUT_103_P52)); /* stand-in */
-    (*(void (**)(char *))(vt + 0x44))(*(char **)(a0 + (0x76C + LAYOUT_103_P52)));
-    (*(void (**)(char *, s32))(**(char ***)(a0 + (0x76C + LAYOUT_103_P52)) + 0x48))(*(char **)(a0 + (0x76C + LAYOUT_103_P52)), *(s32 *)(a0 + (0x954 + LAYOUT_103_P56)));
-    (*(void (**)(char *, s32))(**(char ***)(a0 + (0x76C + LAYOUT_103_P52)) + 0x4C))(*(char **)(a0 + (0x76C + LAYOUT_103_P52)), *(s32 *)(a0 + (0x958 + LAYOUT_103_P56)));
+/* the demuxer interface; the names of the three calls are guessed */
+struct Demux16F20 {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16();
+    virtual s32 SetVideo(s32);
+    virtual s32 SetAudio(s32);
+    virtual s32 SetSubtitle(s32);
+};
+struct Obj16F20 {
+    u8 pad0[0x76C + LAYOUT_103_P52];
+    Demux16F20 *demux;
+    u8 pad770[0x950 - 0x770 + LAYOUT_103_P56 - LAYOUT_103_P52];
+    s32 stream[3];
+};
+
+extern "C" s32 func_00016F20(Obj16F20 *obj, s32 *stream) {
+    obj->stream[0] = stream[0];
+    obj->stream[1] = stream[1];
+    obj->stream[2] = stream[2];
+    obj->demux->SetVideo(obj->stream[0]);
+    obj->demux->SetAudio(obj->stream[1]);
+    obj->demux->SetSubtitle(obj->stream[2]);
     return 0;
 }
 
