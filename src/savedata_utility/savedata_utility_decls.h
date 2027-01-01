@@ -632,6 +632,9 @@ public:
     virtual void v8();
     virtual s32 vC();
     u8 pad4[0xA1C];
+#if FW_VERSION == 102
+    u8 padA20_102[0x10];
+#endif
     s32 unkA20;
     s32 unkA24;
     s32 unkA28;
@@ -1330,7 +1333,7 @@ typedef struct SuTable10 {
 #if FW_VERSION == 100
     s32 Load(s32 x, s32 n0);
 #else
-    s32 Load(s32 x, s32 n0, s32 a3 = 0, s32 a4 = 0);
+    s32 Load(s32 first, s32 max, s32 (*isCanceled)(s32) = 0, s32 job = 0);
 #endif
     s32 Method_8FEC(s32 n);
 #endif
@@ -3075,13 +3078,13 @@ s32 func_00008A68(SuStateObj *arg0, u32 arg1);
 #endif
 s32 func_00008AA0(SuStateObj *x);
 s32 func_00008B84(SuStateObj *arg0);
-void func_00008BE8(paf::PhWidget *w, paf::PhEvent *e, void *arg);
+void func_00008BE8(paf::PhWidget *w, paf::PhEvent *e, struct Ctx_8BE8 *ctx);
 void func_00008E24(s32);
 void func_00008E40(SuEntryTable *arg0);
 #if FW_VERSION == 100
 s32 func_00008E9C(SuEntryTable *a0, s32 arg1);
 #else
-s32 func_00008E9C(s32, s32, s32);
+s32 func_00008E9C(SuEntryTable *table, s32 (*isCanceled)(s32), s32 job);
 #endif
 s32 func_00008F10(SuStateObj *arg0);
 s32 func_00008F18(SuEntryTable *arg0, s32 arg1);
@@ -3094,7 +3097,11 @@ s32 func_000091D4(const u16 *p, const u16 *q);
 s32 func_00009288(s32 a, s32 b, s32 c, s32 d);
 s32 func_0000936C(SuEntryTable *arg0, s32 arg1);
 struct Obj_93A4;
+#if FW_VERSION >= 102 && FW_VERSION < 250
+s32 func_000093A4(struct Obj_93A4 *obj, const char *dir, const char (*names)[0x14], s32 (*isCanceled)(s32), s32 job);
+#else
 s32 func_000093A4(struct Obj_93A4 *obj, const char *dir, const char (*names)[0x14]);
+#endif
 void func_00009448(struct Unk_func_00009448_0 *arg0, s32 arg1);
 void func_00009480(M2C_UNK **arg0);
 void func_000094A8(M2C_UNK **arg0);
@@ -3387,7 +3394,7 @@ s32 func_00011438(s32 n, u32 blk);
 s32 func_000116A8(SdSaveParam *p, u32 blk, u8 withEntries);
 s32 func_000114A8(const char *dirName, s32 (*isCanceled)(s32), s32 job, u32 blk, u8 withEntries);
 s32 func_00011584(s32, s32, s32, s32, s32);
-s32 func_000117A8(s32);
+s32 func_000117A8(class Class_00025348 *o);
 u32 func_00011964(u16 mode);
 void func_00011968(M2C_UNK **arg0);
 void func_00011978(M2C_UNK **arg0);
@@ -3485,6 +3492,9 @@ s32 func_00013568(struct Unk_func_00013568_0 *arg0, s32 arg1);
 void func_00013594(struct Unk_func_00013594_0 *arg0);
 s32 func_000136D8(s32 job);
 s32 func_00013714(u8 *out, s32 max, s32 skip);
+#if FW_VERSION >= 102 && FW_VERSION < 250
+s32 func_00014124(SuEntry34 *out, s32 max, s32 first, s32 (*isCanceled)(s32), s32 job);
+#endif
 #if FW_VERSION < 201
 s32 func_00013898(s32 arg0);
 #endif
@@ -3857,5 +3867,33 @@ s32 sce_paf_private_wcslen(s32);
 extern "C" s32 func_0000EDB8(SdPreviewLoader *o);
 
 extern "C" s32 func_00006E18(SdPreviewLoader *o);
+
+#if defined(__cplusplus) && FW_VERSION >= 102 && FW_VERSION < 201
+namespace vsh {
+class RebootLock {
+public:
+    RebootLock();
+    ~RebootLock();
+};
+}
+#endif
+
+#if defined(__cplusplus) && FW_VERSION < 250
+/* the page as the focus timers see it: only the list focus and the icon loaders (real classes unknown) */
+struct SuA720_38 {
+    u8 pad[0x330]; s32 unk330; u8 pad2[8]; s32 unk33C;
+    inline s32 GetFocus() { return unk330 != 0 ? unk33C : -1; }
+};
+struct SuA720_Item { u8 pad[0x10]; s32 unk10; u8 pad14[8]; SdSaveEntry *unk1C; u8 pad20[4]; paf::SurfaceRCPtr<paf::Surface> tex; };
+struct SuA720_20 { u8 pad[0x50]; SuA720_Item *unk50; u8 pad54[4]; SuA720_Item *unk58; u8 pad5C[0x10]; SuA720_Item *unk6C; };
+struct SuA720 {
+    u8 pad0[0x20];
+    SuA720_20 *unk20;
+    u8 pad24[0x14];
+    SuA720_38 *unk38;
+    u8 pad3C[0x15];
+    u8 unk51;
+};
+#endif
 
 #endif

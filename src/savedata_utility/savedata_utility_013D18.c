@@ -14,6 +14,154 @@ template <> paf::SurfaceRCPtr<Rc_000156E0>::SurfaceRCPtr(Rc_000156E0 *p);
 #include "paf.h"
 
 #if FW_VERSION < 250
+struct C868Extent {
+    s32 w;
+    s32 h;
+};
+
+struct C868Buf {
+    void *ptr;
+    u32 size;
+};
+
+struct C868View {
+    u8 pad0[0x1B4];
+#if FW_VERSION >= 103
+    s32 unk103_1B4;
+#endif
+    paf::SurfacePool *pool;
+};
+
+namespace paf {
+enum ImageFormat {};
+
+class Image {
+public:
+    u8 pad0[4];
+    struct Attr {
+        u8 pad0[8];
+        s32 a8;
+        s32 aC;
+        C868Extent GetC() const { C868Extent e; e.w = a8; e.h = aC; return e; }
+    } attr4;
+    u8 pad14[0x18];
+    struct Info {
+        C868Extent ext;
+        u8 pad8[0x30];
+        ImageMode mode;
+        ImageOrder order;
+        u8 pad40[8];
+        u16 align;
+        u8 pad4A[6];
+    } info2C;
+    ImageMode clutMode7C;
+    static Image *Open(void *, unsigned int, void *, ImageFormat);
+    C868Buf ToBuffer(bool);
+    C868Buf ToCLUTBuffer(bool);
+    ~Image();
+};
+}
+
+struct XmList_D338 {
+    u8 pad[0x330];
+    s32 f330;
+    u8 pad2[8];
+    s32 f33C;
+    inline s32 getIdx() const { return f330 ? f33C : -1; }
+};
+struct Data_D338 {
+    u8 pad0[0x10];
+    s32 f10;
+#if FW_VERSION == 102
+    paf::DateTime date14;
+#endif
+    u8 pad14[0xA1C];
+    u8 bA30;
+};
+struct Elem_D338 {
+    u8 pad0[0x10];
+    s32 f10;
+    u8 pad14[4];
+    s32 f18;
+    Data_D338 *f1C;
+};
+struct Mgr_D338 {
+    u8 pad[0x50];
+    Elem_D338 *f50;
+};
+struct Ctx_D338 {
+    u8 pad0[0x18];
+    void *f18;
+    u8 pad1C[4];
+    Mgr_D338 *f20;
+    u8 pad24[0x14];
+    XmList_D338 *f38;
+    u8 pad3C[0x14];
+    u8 b50;
+    u8 b51;
+};
+
+struct Ctx_D48C;
+
+struct WStr_D48C {
+    Str_000015CC s;
+    s32 unk8;
+    WStr_D48C(const VAlloc &a = VAlloc()) { s.buf = (u16 *)&PRX_ZERO; s.len = 0; }
+    WStr_D48C(const u16 *t, const VAlloc &a = VAlloc()) {
+        s.buf = (u16 *)&PRX_ZERO;
+        s.len = 0;
+        s.Assign(t);
+    }
+    WStr_D48C(const WStr_D48C &o) {
+        s.buf = (u16 *)&PRX_ZERO;
+        s.len = 0;
+        (VWStr &)s = (const VWStr &)o.s;
+    }
+    WStr_D48C &operator+=(const WStr_D48C &o) {
+        return *(WStr_D48C *)&s.Append(o.s.buf, o.s.len);
+    }
+};
+static inline WStr_D48C operator+(const u16 *lhs, const WStr_D48C &rhs) {
+    WStr_D48C t(lhs);
+    return t += rhs;
+}
+struct VObj_D48C {
+    void **vt;
+    inline s32 v24() { return ((s32 (*)(void *))vt[0x24 / 4])(this); }
+};
+struct XmList_D48C {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual s32 setText(const WStr_D48C &, s32);
+    u8 pad[0x32C];
+    s32 f330;
+    u8 pad2[8];
+    s32 f33C;
+    inline s32 getIdx() const { return f330 ? f33C : -1; }
+};
+struct Ctx_D48C {
+    u8 pad0[0x1C];
+    VObj_D48C *f1C;
+    Class_00025348 *f20;
+    u8 pad24[4];
+    void *f28;
+    u8 pad2C[0xC];
+    XmList_D48C *f38;
+    u8 pad3C[0x14];
+    u8 b50;
+};
+extern "C" M2C_UNK D_0001FA84[];
+extern "C" u16 D_0001FAA4[];
+
 Class_00025288::Class_00025288(s32 arg1) {
     this->unk4 = arg1;
     this->Reset();
@@ -30,7 +178,7 @@ void Class_00025288::Reset() {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 250
 void Class_00025288::Reset() {
     this->unkC = -1;
     this->unk10 = 0;
@@ -39,10 +187,6 @@ void Class_00025288::Reset() {
     this->unk8 = 0;
     this->unk1C = 1;
 }
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_00013DB8);
 #endif
 
 #if FW_VERSION < 250
@@ -194,13 +338,20 @@ void func_0000C860(void *arg0) {
 #endif
 
 /* header words of the vtable at D_00025148 */
+
 #if FW_VERSION == 102
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00020500);
-#elif FW_VERSION == 103
+#endif
+
+#if FW_VERSION == 103
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_000208C8);
-#elif FW_VERSION == 150
+#endif
+
+#if FW_VERSION == 150
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021BB8);
-#elif FW_VERSION == 152
+#endif
+
+#if FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021BA8);
 #endif
 
@@ -225,59 +376,78 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021BE4);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000E4D8);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000E578);
+extern "C" s32 func_0000E578(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size_v, s32) {
+    u32 size = (u32)size_v;
+    if (buf == NULL || size == 0) {
+        *out = (paf::Surface *)0;
+        return 0;
+    }
+    paf::Image *img = paf::Image::Open(buf, size, NULL, (paf::ImageFormat)1);
+    if (img == NULL) {
+        return 0;
+    }
+    const paf::Image::Info *info = &img->info2C;
+    C868Extent ext;
+    C868Extent tmp1 = info->ext;
+    ext = tmp1;
+    C868Buf ibuf = img->ToBuffer(true);
+    s32 align = info->align;
+    if (out->ptr != NULL) {
+        *out = (paf::Surface *)0;
+    }
+    paf::SurfacePool *pool = ((C868View *)o->host->GetView24())->pool;
+    if (pool == NULL) {
+        return 0;
+    }
+    void *mem = operator new(0x78);
+    paf::SurfacePool *pool2 = ((C868View *)o->host->GetView24())->pool;
+    ImageMode mode2 = info->mode;
+    paf::Surface *surf = ::new (mem) paf::Surface(
+        pool2,
+        ext.w, ext.h,
+        mode2,
+        (ImageOrder)2,
+        false,
+        img->attr4.GetC().h
+    );
+    *out = surf;
+    if (out->ptr != NULL) {
+        paf::Surface *s = out->ptr;
+        ImageOrder order = info->order;
+        s32 rowBytes = ((((paf::SurfaceBase *)s)->PixelsToBytes(ext.w) + align - 1) / (s32)align) * (s32)align;
+        s32 r = s->Copy(0, ibuf.ptr, order, rowBytes);
+        if (r != 0) {
+            return 0;
+        }
+    }
+    ImageMode mode = info->mode;
+    if (mode >= (ImageMode)4 && mode <= (ImageMode)7) {
+        C868Buf cbuf = img->ToCLUTBuffer(true);
+        if (cbuf.ptr != NULL) {
+            paf::SurfaceRCPtr<Rc_000156E0> clut((Rc_000156E0 *)0);
+            switch (img->clutMode7C) {
+                case 0:
+                case 1:
+                case 2:
+                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(((C868View *)o->host->GetView24())->pool, img->clutMode7C, cbuf.size >> 1);
+                    break;
+                case 3:
+                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(((C868View *)o->host->GetView24())->pool, img->clutMode7C, cbuf.size >> 2);
+                    break;
+            }
+            if (clut.ptr != NULL) {
+                ((paf::SurfaceCLUT *)clut.ptr)->Copy(cbuf.ptr);
+            }
+            out->ptr->AttachCLUT(*(const paf::SurfaceRCPtr<paf::SurfaceCLUT> *)&clut);
+        }
+    }
+    if (img != NULL) {
+        delete img;
+    }
+    return 1;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000E898);
-#endif
-
-#if FW_VERSION < 250
-struct C868Extent {
-    s32 w;
-    s32 h;
-};
-
-struct C868Buf {
-    void *ptr;
-    u32 size;
-};
-
-struct C868View {
-    u8 pad0[0x1B4];
-#if FW_VERSION >= 103
-    s32 unk103_1B4;
-#endif
-    paf::SurfacePool *pool;
-};
-
-namespace paf {
-enum ImageFormat {};
-
-class Image {
-public:
-    u8 pad0[4];
-    struct Attr {
-        u8 pad0[8];
-        s32 a8;
-        s32 aC;
-        C868Extent GetC() const { C868Extent e; e.w = a8; e.h = aC; return e; }
-    } attr4;
-    u8 pad14[0x18];
-    struct Info {
-        C868Extent ext;
-        u8 pad8[0x30];
-        ImageMode mode;
-        ImageOrder order;
-        u8 pad40[8];
-        u16 align;
-        u8 pad4A[6];
-    } info2C;
-    ImageMode clutMode7C;
-    static Image *Open(void *, unsigned int, void *, ImageFormat);
-    C868Buf ToBuffer(bool);
-    C868Buf ToCLUTBuffer(bool);
-    ~Image();
-};
-}
 #endif
 
 #if FW_VERSION == 100
@@ -349,7 +519,76 @@ s32 func_0000C868(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf,
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000C868);
+s32 func_0000C868(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size_v, s32) {
+    u32 size = (u32)size_v;
+    if (buf == NULL || size == 0) {
+        *out = (paf::Surface *)0;
+        return 0;
+    }
+    paf::Image *img = paf::Image::Open(buf, size, NULL, (paf::ImageFormat)1);
+    if (img == NULL) {
+        return 0;
+    }
+    const paf::Image::Info *info = &img->info2C;
+    C868Extent ext;
+    C868Extent tmp1 = info->ext;
+    ext = tmp1;
+    C868Buf ibuf = img->ToBuffer(true);
+    s32 align = info->align;
+    if (out->ptr != NULL) {
+        *out = (paf::Surface *)0;
+    }
+    paf::SurfacePool *pool = ((C868View *)o->host->GetView24())->pool;
+    if (pool == NULL) {
+        return 0;
+    }
+    void *mem = operator new(0x78);
+    paf::SurfacePool *pool2 = ((C868View *)o->host->GetView24())->pool;
+    ImageMode mode2 = info->mode;
+    paf::Surface *surf = ::new (mem) paf::Surface(
+        pool2,
+        ext.w, ext.h,
+        mode2,
+        (ImageOrder)2,
+        false,
+        img->attr4.GetC().h
+    );
+    *out = surf;
+    if (out->ptr != NULL) {
+        paf::Surface *s = out->ptr;
+        ImageOrder order = info->order;
+        s32 rowBytes = ((((paf::SurfaceBase *)s)->PixelsToBytes(ext.w) + align - 1) / (s32)align) * (s32)align;
+        s32 r = s->Copy(0, ibuf.ptr, order, rowBytes);
+        if (r != 0) {
+            return 0;
+        }
+    }
+    ImageMode mode = info->mode;
+    if (mode >= (ImageMode)4 && mode <= (ImageMode)7) {
+        C868Buf cbuf = img->ToCLUTBuffer(true);
+        if (cbuf.ptr != NULL) {
+            paf::SurfaceRCPtr<Rc_000156E0> clut((Rc_000156E0 *)0);
+            switch (img->clutMode7C) {
+                case 0:
+                case 1:
+                case 2:
+                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(((C868View *)o->host->GetView24())->pool, img->clutMode7C, cbuf.size >> 1);
+                    break;
+                case 3:
+                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(((C868View *)o->host->GetView24())->pool, img->clutMode7C, cbuf.size >> 2);
+                    break;
+            }
+            if (clut.ptr != NULL) {
+                ((paf::SurfaceCLUT *)clut.ptr)->Copy(cbuf.ptr);
+            }
+            out->ptr->AttachCLUT(*(const paf::SurfaceRCPtr<paf::SurfaceCLUT> *)&clut);
+        }
+    }
+    if (img != NULL) {
+        delete img;
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -359,7 +598,76 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00025160);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000C868);
+s32 func_0000C868(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out, void *buf, s32 size_v, s32) {
+    u32 size = (u32)size_v;
+    if (buf == NULL || size == 0) {
+        *out = (paf::Surface *)0;
+        return 0;
+    }
+    paf::Image *img = paf::Image::Open(buf, size, NULL, (paf::ImageFormat)1);
+    if (img == NULL) {
+        return 0;
+    }
+    const paf::Image::Info *info = &img->info2C;
+    C868Extent ext;
+    C868Extent tmp1 = info->ext;
+    ext = tmp1;
+    C868Buf ibuf = img->ToBuffer(true);
+    s32 align = info->align;
+    if (out->ptr != NULL) {
+        *out = (paf::Surface *)0;
+    }
+    paf::SurfacePool *pool = ((C868View *)o->host->GetView24())->pool;
+    if (pool == NULL) {
+        return 0;
+    }
+    void *mem = operator new(0x78);
+    paf::SurfacePool *pool2 = ((C868View *)o->host->GetView24())->pool;
+    ImageMode mode2 = info->mode;
+    paf::Surface *surf = ::new (mem) paf::Surface(
+        pool2,
+        ext.w, ext.h,
+        mode2,
+        (ImageOrder)2,
+        false,
+        img->attr4.GetC().h
+    );
+    *out = surf;
+    if (out->ptr != NULL) {
+        paf::Surface *s = out->ptr;
+        ImageOrder order = info->order;
+        s32 rowBytes = ((((paf::SurfaceBase *)s)->PixelsToBytes(ext.w) + align - 1) / (s32)align) * (s32)align;
+        s32 r = s->Copy(0, ibuf.ptr, order, rowBytes);
+        if (r != 0) {
+            return 0;
+        }
+    }
+    ImageMode mode = info->mode;
+    if (mode >= (ImageMode)4 && mode <= (ImageMode)7) {
+        C868Buf cbuf = img->ToCLUTBuffer(true);
+        if (cbuf.ptr != NULL) {
+            paf::SurfaceRCPtr<Rc_000156E0> clut((Rc_000156E0 *)0);
+            switch (img->clutMode7C) {
+                case 0:
+                case 1:
+                case 2:
+                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(((C868View *)o->host->GetView24())->pool, img->clutMode7C, cbuf.size >> 1);
+                    break;
+                case 3:
+                    clut = (Rc_000156E0 *)new paf::SurfaceCLUT(((C868View *)o->host->GetView24())->pool, img->clutMode7C, cbuf.size >> 2);
+                    break;
+            }
+            if (clut.ptr != NULL) {
+                ((paf::SurfaceCLUT *)clut.ptr)->Copy(cbuf.ptr);
+            }
+            out->ptr->AttachCLUT(*(const paf::SurfaceRCPtr<paf::SurfaceCLUT> *)&clut);
+        }
+    }
+    if (img != NULL) {
+        delete img;
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -666,8 +974,40 @@ void func_00014428(const paf::DateTime *t, s32 unused, VWStr *out) {
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000F090);
+#endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000F1C0);
+#if FW_VERSION == 152
+extern "C" const u16 D_0002091C[];
+#endif
+
+#if FW_VERSION == 150
+extern "C" const u16 D_0002091C[];
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 250
+extern "C" void func_0000F1C0(s32, Ctx_D48C *ctx, s32 size) {
+    Class_00025348 *mgr = ctx->f20;
+    s32 idx = ctx->f38->getIdx();
+    Elem_D338 *e = (Elem_D338 *)func_00016C7C(mgr, idx);
+    if (e == 0) return;
+    Data_D338 *d = e->f1C;
+    if (d == 0) return;
+    if (d->f10 != 1) return;
+    if (ctx->b50 != 0 && d->bA30 != 0 && ctx->b50 < d->bA30) return;
+    s32 v = ctx->f1C->v24();
+    WStr_D48C str(D_0002091C);
+    const paf::DateTime *info = (const paf::DateTime *) func_00008F18(ctx->f28, e->f10);
+    if (info != 0) {
+        s32 lbl = scePaf_BB3CBD19(v, D_0001FA84, -1);
+        func_00014428(info, lbl, (VWStr *)&str);
+    }
+    if (size != 0) {
+        u16 buf[0x100];
+        vsh::FormatFileSizeString((wchar_t *)buf, 0x100, size);
+        str += (D_0001FAA4 + WStr_D48C(buf));
+    }
+    ctx->f38->setText(str, (e->f10 << 16) | 5);
+}
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_0001FA84);
 
@@ -689,49 +1029,6 @@ extern const u32 D_0001FB88[2] = {0, 0};
 
 #if FW_VERSION == 103
 extern const u32 D_0001FB88[3] = {0, 0, 0};
-#endif
-
-#if FW_VERSION < 250
-struct XmList_D338 {
-    u8 pad[0x330];
-    s32 f330;
-    u8 pad2[8];
-    s32 f33C;
-    inline s32 getIdx() const { return f330 ? f33C : -1; }
-};
-struct Data_D338 {
-    u8 pad0[0x10];
-    s32 f10;
-    u8 pad14[0xA1C];
-#if FW_VERSION == 102
-    u8 padA30_102[0x10];
-#endif
-    u8 bA30;
-};
-struct Elem_D338 {
-    u8 pad0[0x10];
-    s32 f10;
-    u8 pad14[4];
-    s32 f18;
-    Data_D338 *f1C;
-};
-struct Mgr_D338 {
-    u8 pad[0x50];
-    Elem_D338 *f50;
-};
-struct Ctx_D338 {
-    u8 pad0[0x18];
-    void *f18;
-    u8 pad1C[4];
-    Mgr_D338 *f20;
-    u8 pad24[0x14];
-    XmList_D338 *f38;
-    u8 pad3C[0x14];
-    u8 b50;
-    u8 b51;
-};
-
-struct Ctx_D48C;
 #endif
 
 #if FW_VERSION == 102
@@ -776,68 +1073,27 @@ kill:
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000DF40);
-#endif
-
-#if FW_VERSION < 250
-struct WStr_D48C {
-    Str_000015CC s;
-    s32 unk8;
-    WStr_D48C(const VAlloc &a = VAlloc()) { s.buf = (u16 *)&PRX_ZERO; s.len = 0; }
-    WStr_D48C(const u16 *t, const VAlloc &a = VAlloc()) {
-        s.buf = (u16 *)&PRX_ZERO;
-        s.len = 0;
-        s.Assign(t);
+extern "C" void func_0000DF40(s32, Ctx_D48C *ctx, s32 size) {
+    Class_00025348 *mgr = ctx->f20;
+    s32 idx = ctx->f38->getIdx();
+    Elem_D338 *e = (Elem_D338 *)func_00016C7C(mgr, idx);
+    if (e == 0) return;
+    Data_D338 *d = e->f1C;
+    if (d == 0) return;
+    if (d->f10 != 1) return;
+    if (ctx->b50 != 0 && d->bA30 != 0 && ctx->b50 < d->bA30) return;
+    const paf::DateTime *date = &d->date14;
+    s32 v = ctx->f1C->v24();
+    WStr_D48C str;
+    s32 lbl = scePaf_BB3CBD19(v, D_0001FA84, -1);
+    func_00014428(date, lbl, (VWStr *)&str);
+    if (size != 0) {
+        u16 buf[0x100];
+        vsh::FormatFileSizeString((wchar_t *)buf, 0x100, size);
+        str += (D_0001FAA4 + WStr_D48C(buf));
     }
-    WStr_D48C(const WStr_D48C &o) {
-        s.buf = (u16 *)&PRX_ZERO;
-        s.len = 0;
-        (VWStr &)s = (const VWStr &)o.s;
-    }
-    WStr_D48C &operator+=(const WStr_D48C &o) {
-        return *(WStr_D48C *)&s.Append(o.s.buf, o.s.len);
-    }
-};
-static inline WStr_D48C operator+(const u16 *lhs, const WStr_D48C &rhs) {
-    WStr_D48C t(lhs);
-    return t += rhs;
+    ctx->f38->setText(str, (e->f10 << 16) | 5);
 }
-struct VObj_D48C {
-    void **vt;
-    inline s32 v24() { return ((s32 (*)(void *))vt[0x24 / 4])(this); }
-};
-struct XmList_D48C {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual s32 setText(const WStr_D48C &, s32);
-    u8 pad[0x32C];
-    s32 f330;
-    u8 pad2[8];
-    s32 f33C;
-    inline s32 getIdx() const { return f330 ? f33C : -1; }
-};
-struct Ctx_D48C {
-    u8 pad0[0x1C];
-    VObj_D48C *f1C;
-    Class_00025348 *f20;
-    u8 pad24[4];
-    void *f28;
-    u8 pad2C[0xC];
-    XmList_D48C *f38;
-    u8 pad3C[0x14];
-    u8 b50;
-};
-extern "C" M2C_UNK D_0001FA84[];
-extern "C" u16 D_0001FAA4[];
 #endif
 
 #if FW_VERSION == 100
@@ -884,13 +1140,6 @@ INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000F564);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000F718);
 
-#endif
-
-#if (FW_VERSION >= 150 && FW_VERSION < 250) && !(FW_VERSION == 150 || FW_VERSION == 152)
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000F95C);
-#endif
-
-#if FW_VERSION == 150 || FW_VERSION == 152
 /* count the page's jobs in the busy icon */
 void Class_00025288::SetBusy(bool on) {
     if (on) {
@@ -958,7 +1207,17 @@ void func_0000DAA4(paf::View *view, paf::PhWidget *widget, s32 idx, void *p) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000DAA4);
+void func_0000DAA4(paf::View *view, paf::PhWidget *widget, s32 idx, void *p) {
+    paf::SurfaceRCPtr<paf::Surface> &tex = *(paf::SurfaceRCPtr<paf::Surface> *)p;
+    if (tex.ptr == 0) {
+        tex = view->GetTexture(D_0001FB30).ptr;
+    }
+    widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
+    widget->SetStyle(idx << 16, 0x19, 3);
+    widget->SetTexture(tex, idx << 16);
+    widget->SetTexture(view->GetTexture(D_0001FB20), (idx << 16) | 7);
+    widget->SetTexture(view->GetTexture(D_0001FB28), (idx << 16) | 0xE);
+}
 #endif
 
 #if FW_VERSION < 250
@@ -990,35 +1249,58 @@ struct Param14E34 {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000DF40);
+extern "C" const u16 D_0002091C[];
 
-#endif
+extern "C" void func_0000DF40(s32, Ctx_D48C *ctx, s32 size) {
+    Class_00025348 *mgr = ctx->f20;
+    s32 idx = ctx->f38->getIdx();
+    Elem_D338 *e = (Elem_D338 *)func_00016C7C(mgr, idx);
+    if (e == 0) return;
+    Data_D338 *d = e->f1C;
+    if (d == 0) return;
+    if (d->f10 != 1) return;
+    if (ctx->b50 != 0 && d->bA30 != 0 && ctx->b50 < d->bA30) return;
+    s32 v = ctx->f1C->v24();
+    WStr_D48C str(D_0002091C);
+    const paf::DateTime *info = (const paf::DateTime *) func_00008F18(ctx->f28, e->f10);
+    if (info != 0) {
+        s32 lbl = scePaf_BB3CBD19(v, D_0001FA84, -1);
+        func_00014428(info, lbl, (VWStr *)&str);
+    }
+    if (size != 0) {
+        u16 buf[0x100];
+        vsh::FormatFileSizeString((wchar_t *)buf, 0x100, size);
+        str += (D_0001FAA4 + WStr_D48C(buf));
+    }
+    ctx->f38->setText(str, (e->f10 << 16) | 5);
+}
 
-#if FW_VERSION == 103
 extern "C" void func_0000D674(paf::View *view, paf::PhWidget *widget, s32 idx) {
     widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
     widget->SetTexture(view->GetTexture((const char *) &D_0001FAAC), idx << 16);
     widget->SetTexture(view->GetTexture((const char *) &D_0001FABC), (idx << 16) | 7);
     widget->SetTexture(view->GetTexture((const char *) &D_0001FAD0), (idx << 16) | 0xE);
 }
-#endif
 
-#if FW_VERSION == 103
 extern "C" void func_0000D88C(paf::View *view, paf::PhWidget *widget, s32 idx) {
     widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
     widget->SetTexture(view->GetTexture((const char *) &D_0001FAE4), idx << 16);
     widget->SetTexture(view->GetTexture((const char *) &D_0001FAF8), (idx << 16) | 7);
     widget->SetTexture(view->GetTexture((const char *) &D_0001FB0C), (idx << 16) | 0xE);
 }
-#endif
 
-#if FW_VERSION == 103
+void func_0000DAA4(paf::View *view, paf::PhWidget *widget, s32 idx, void *p) {
+    paf::SurfaceRCPtr<paf::Surface> &tex = *(paf::SurfaceRCPtr<paf::Surface> *)p;
+    if (tex.ptr == 0) {
+        tex = view->GetTexture(D_0001FB30).ptr;
+    }
+    widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
+    widget->SetStyle(idx << 16, 0x19, 3);
+    widget->SetTexture(tex, idx << 16);
+    widget->SetTexture(view->GetTexture(D_0001FB20), (idx << 16) | 7);
+    widget->SetTexture(view->GetTexture(D_0001FB28), (idx << 16) | 0xE);
+}
 
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000DAA4);
-
-#endif
-
-#if FW_VERSION == 103
 /* count the page's jobs in the busy icon */
 void Class_00025288::SetBusy(bool on) {
     if (on) {
