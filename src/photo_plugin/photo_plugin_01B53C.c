@@ -109,7 +109,7 @@ s32 func_0001D580(Class_00024FA8 *f) {
 #if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001D580);
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001D668);
+INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001B47C);
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001D800);
 
@@ -302,7 +302,7 @@ extern "C" void func_0001B53C(Obj1B53C *o) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001B53C);
+INCLUDE_ASM("nonmatchings/photo_plugin_01B53C", func_0001D800);
 #endif
 
 #if FW_VERSION < 150

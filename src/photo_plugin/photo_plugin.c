@@ -760,7 +760,7 @@ void func_00000B28(s32 arg0, PhotoObj *arg1) {
     if ((((u32) (u32)arg1->unk08 >> 8) & 0x80) || (D_00031B40 == NULL)) {
 
     } else {
-        func_0001D144((s32) D_00031B40);
+        func_0001D144(D_00031B40);
     }
 }
 #else
@@ -956,7 +956,7 @@ void func_00000FC0(void) {
 }
 
 #if FW_VERSION == 103
-extern "C" void func_0000D110(s32, s32);
+extern "C" void func_0000C734(s32, s32);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -981,7 +981,7 @@ void func_00000FC8(s32 widget, PhotoObj *event) {
     p = func_00012D5C();
     if (__builtin_expect(p != 0, 1)) {
 #if FW_VERSION == 103
-        func_0000D110(p, 1);
+        func_0000C734(p, 1);
 #elif FW_VERSION >= 150
         func_0000C734(p, 1);
 #else
@@ -1095,7 +1095,7 @@ void func_000011A0(s32 arg0, PhotoObj *arg1) {
     if ((((u32) (u32)arg1->unk08 >> 8) & 0x80) || (D_00031B40 == NULL)) {
 
     } else {
-        func_0001D298((s32) D_00031B40);
+        func_0001D298(D_00031B40);
     }
 }
 #endif
@@ -1141,7 +1141,7 @@ void func_000013C8(s32 arg0, PhotoObj *arg1) {
     if ((((u32) (u32)arg1->unk08 >> 8) & 0x80) || (D_00031B40 == NULL)) {
 
     } else {
-        func_0001D298((s32) D_00031B40);
+        func_0001D298(D_00031B40);
     }
 }
 #endif
@@ -1718,12 +1718,12 @@ struct Pad27A0 {
     u8 pad0[8];
     u32 buttons;
 };
-extern "C" void func_0001315C(struct PhArrOwner *o, s32 on);
+extern "C" void func_0002106C(struct PhArrOwner *o, s32 on);
 void func_000026B4(s32 arg0, Pad27A0 *pad) {
     if (((pad->buttons >> 8) & 0x80) == 0) {
         if (__builtin_expect(D_00031DE0 != NULL, 1)) {
             if (D_00031DE0->unk18 != 0) {
-                func_0001315C(D_00031DE0, 1);
+                func_0002106C(D_00031DE0, 1);
             } else {
                 func_00021004((s32) D_00031DE0);
             }
@@ -2112,7 +2112,7 @@ INCLUDE_ASM("nonmatchings/photo_plugin", func_00003384);
 // symbol: func_000033B4
 
 void func_000033B4(paf::View *v) {
-    u8 b;
+    bool b;
 
     D_00031B30 = v;
     paf::View *host = (paf::View *) paf::View::Find(D_0002E540);
@@ -2163,7 +2163,7 @@ extern "C" void func_00003264(void);
 
 #if FW_VERSION == 100
 void func_00003264(void) {
-    u8 b = D_000246FC;
+    bool b = D_000246FC;
     PhotoMode *t;
 
     sceVshCommonUtil_2B8B7775(1, &b, 1);
