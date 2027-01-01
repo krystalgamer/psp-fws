@@ -188,7 +188,6 @@ struct Obj39DD0 {
     s32 Method_39DD0();
 };
 
-
 static inline bool IsUmdRoot39DD0(Root39DD0 *node) {
     return node->f58 == 0x80;
 }

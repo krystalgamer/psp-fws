@@ -2639,14 +2639,14 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000C7B0);
 #endif
 
 #if FW_VERSION < 150
-void func_00007E0C(s32 a, SuListPage *self, s32 job, s32 flag) {
+void func_00007E0C(s32 a, SuListPage *page, s32 job, s32 flag) {
     SuPageCtx *q;
     paf::PhXmList *p;
     s32 idx;
     void *obj;
     Class_00025348 *c;
-    func_00012714((struct SdMgr12714 *)self->ctx->jobMgr, (void *) job, 3);
-    q = (SuPageCtx *)(self->ctx);
+    func_00012714((struct SdMgr12714 *)page->ctx->jobMgr, (void *) job, 3);
+    q = (SuPageCtx *)(page->ctx);
     if (q->unk51 != 0) {
         return;
     }
@@ -2666,12 +2666,41 @@ void func_00007E0C(s32 a, SuListPage *self, s32 job, s32 flag) {
     } else {
         func_0000B978((SuStateObj *)(obj), 0x10);
     }
-    self->ctx->QueuePreview((SdPreviewLoader *) obj);
+    page->ctx->QueuePreview((SdPreviewLoader *) obj);
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 250
+void func_00007E0C(s32 a, SuListPage *self, s32 job, s32 flag) {
+    SuPageCtx *q = self->ctx;
+    if (q->unk51 != 0) {
+        func_00012714((struct SdMgr12714 *) q->jobMgr, (void *) job, 3);
+        return;
+    }
+    func_00012714((struct SdMgr12714 *) q->jobMgr, (void *) job, 3);
+    if (a != 0) {
+        return;
+    }
+    q = self->ctx;
+    Class_00025348 *c = (Class_00025348 *) q->pageMgr;
+    paf::PhXmList *p = q->list;
+    s32 idx = p->itemCount != 0 ? p->curIndex : -1;
+    void *obj = func_00016C7C(c, idx);
+    if (obj == 0) {
+        func_0000B978(0, 0x10);
+        return;
+    }
+    if (flag == 0) {
+        func_0000B978((SuStateObj *) obj, 8);
+    } else {
+        func_0000B978((SuStateObj *) obj, 0x10);
+    }
+    self->ctx->QueuePreview((SdPreviewLoader *) obj);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_00007E0C);
+#endif
 #endif
 
 #if FW_VERSION >= 250 && FW_VERSION < 282
@@ -2767,7 +2796,20 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000CBFC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION < 250
+extern "C" void func_0000827C(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+/* restart the half second after which the focused entry's details are loaded */
+void func_000084B0(SuListPage *page, SuWidget *w) {
+    paf::PhWidget *info = (paf::PhWidget *) w->unk1CC;
+    if (!(u8) ((paf::PhWidget *) w)->KillTimerCB(0x6E)) {
+        info->KillTimerCB(0xC8);
+        func_00005168(info, page->ctx, false);
+    }
+    ((paf::PhWidget *) w)->SetTimeout(0x6E, D_0001F920, func_0000827C, page);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_000084B0);
+#endif
 #endif
 
 #if FW_VERSION == 271

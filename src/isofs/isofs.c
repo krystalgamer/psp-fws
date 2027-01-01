@@ -5806,7 +5806,7 @@ s32 func_0000664C(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION <= 152
 s32 isofs_open(SceIoIob *iob, char *path, s32 flags, SceMode mode) {
     s32 ret = 0;
     IsofsUnit *unit = sceIsofsGetFileSystem(iob->i_unit);
@@ -5822,11 +5822,15 @@ s32 isofs_open(SceIoIob *iob, char *path, s32 flags, SceMode mode) {
         ret = 0x80010016;
         goto end;
     }
+#if FW_VERSION == 152
+    if (iob->i_unit >= g_isofsMgr.maxUnits) {
+#else
     if (iob->i_unit > g_isofsMgr.maxUnits) {
+#endif
         ret = 0x80010016;
         goto end;
     }
-#if FW_VERSION == 151
+#if FW_VERSION >= 151
     ret = func_00006720(flags);
 #else
     ret = func_0000664C(flags);
@@ -5868,6 +5872,11 @@ s32 isofs_open(SceIoIob *iob, char *path, s32 flags, SceMode mode) {
     case 3: {
         u32 lbn = 0;
         u32 size = 0;
+#if FW_VERSION == 152
+        u32 lastLbn;
+        u32 numSectors;
+        u32 tmp;
+#endif
 
         if (strlen(path) >= 0x100) {
             ret = 0x80010024;
@@ -5876,6 +5885,28 @@ s32 isofs_open(SceIoIob *iob, char *path, s32 flags, SceMode mode) {
         if (ret != 0) {
             goto end;
         }
+#if FW_VERSION == 152
+        /* the file must lie within the disc */
+        lastLbn = unit->blkDev->discMaxLbn;
+        if (lbn > lastLbn) {
+            ret = 0x80010002;
+            goto end;
+        }
+        if (size < 0x800) {
+            numSectors = 1;
+        } else {
+            tmp = size & 0x7FF;
+            if (tmp) {
+                numSectors = (size >> 11) + 1;
+            } else {
+                numSectors = size >> 11;
+            }
+        }
+        tmp = lbn + numSectors - 1;
+        if (tmp > lastLbn) {
+            size = (lastLbn - lbn + 1) << 11;
+        }
+#endif
         file = sceIsofsFileAllocVfile(unit, iob, lbn, size, &ret);
         break;
     }
@@ -5897,7 +5928,7 @@ end:
 }
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 201
+#if FW_VERSION > 152 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/isofs", isofs_open);
 #endif
 

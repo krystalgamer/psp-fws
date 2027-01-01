@@ -177,7 +177,6 @@ extern "C" void func_0001BC8C(s32 **arg0) {
 }
 #endif
 
-
 #if FW_VERSION == 103
 extern s32 D_0005D078;
 
@@ -694,10 +693,6 @@ void func_0001C66C(MusicPlayerObj *arg0) {
     func_0001EE3C();
 }
 
-
-
-
-
 #if FW_VERSION < 150
 extern "C" s32 func_0001BE08(MusicMainObj *, s32, s32, s32, s32, s32);
 extern "C" s32 func_0001CCB0(MusicMainObj *, s32 *);
@@ -829,8 +824,6 @@ extern "C" s32 func_0001D230(MusicPlayerObj *player, s32 index) {
     return ret;
 }
 #endif
-
-
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0001C8B8(MusicPlayerObj *arg0, s32 arg1) {

@@ -497,7 +497,20 @@ public:
     int RegistExecTopPriority(void (*)(void *, void *, void *, bool), void *, void *, void *, bool);
     int RegistFinalExecWithClearSync(void (*)(void *, void *, void *, bool), void *, void *, void *);
     int Resume(void (*)(void *, void *, void *, bool), void *, void *, void *);
+#if FW_VERSION >= 103
+    int Suspend(void (*)(void *, void *, void *, bool), void *, void *, void *);
+#else
     void Suspend(void (*)(void *, void *, void *, bool), void *, void *, void *);
+#endif
+};
+/* the script engine inside a paf::View */
+struct ViewScript {
+#if FW_VERSION >= 103
+    u8 pad0[0xF4];
+#else
+    u8 pad0[0xF0];
+#endif
+    PSJSExec exec;
 };
 class PSJSHeap {
 public:
@@ -1786,6 +1799,7 @@ public:
     s32 m8C;
     Class_00045218();
     virtual ~Class_00045218();
+    s32 Method_3EE18();
 };
 #else
 class Class_00045218 : public Class_00043FD0 {
@@ -1809,6 +1823,9 @@ public:
 #endif
     Class_00045218();
     virtual ~Class_00045218();
+#if FW_VERSION >= 103
+    s32 Method_3EE18();
+#endif
 };
 #endif
 #endif
@@ -2330,12 +2347,21 @@ struct Vec4_2F654 {
 struct VidPrimObj {
     u8 pad0[4];
     paf::PhWidget *widget4;
-    u8 pad8[0x278 + PER_FW(0, 0x3D0, 0x830, 0x830)];
+#if FW_VERSION >= 103
+    u8 pad8[0x30];
+    paf::PhSRender *render38;
+    u8 pad3C[0xBC];
+    paf::PhSRender *renderF8;
+    u8 padFC[PER_FW(0, 0x650, 0x7B0, 0x7B0) - 0xFC];
+#else
+    u8 pad8[0x278];
+#endif
     paf::PhSPrim prim280;
     paf::PhSPrim prim340;
-    u8 pad400[0x10 + PER_FW(0, 0x300, 0, 0)];
+    u8 pad400[0x10 + PER_FW(0, 0x300, 0x300, 0x300)];
     u8 flag410;
-    u8 pad411[3];
+    u8 pad411[2];
+    u8 flag413;
     u8 flag414;
     u8 pad415[0xB];
     paf::Surface *surf420;
@@ -2344,7 +2370,7 @@ struct VidPrimObj {
 #endif
     u8 pad424[4];
     bool flag428;
-    u8 pad429[0x107];
+    u8 pad429[0x107 - PER_FW(0, 4, 0, 0)];
     s32 count530;
 };
 
@@ -3268,6 +3294,14 @@ struct VideoMainPage : public PageCtl {
     s32 unk2C;
 };
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* the UMD menu page */
+struct VideoMenuPage : public PageCtl {
+    s32 unk2C;
+    bool suspended;     /* 0x30: its script is stopped while the movie plays */
+};
+#endif
+
 struct VideoCtrlB60Sub {
     u32 f0;
     u32 f4;
@@ -3601,7 +3635,12 @@ extern "C" s32 func_0002D914(s32);
 
 struct ObjCB8C;
 struct PlayObj1E9DC;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+struct ObjC8A8;
+extern "C" s32 func_0000CB8C(struct ObjC8A8 *, s32, u8);
+#else
 extern "C" s32 func_0000CB8C(struct ObjCB8C *, s32, s32);
+#endif
 
 extern "C" void func_000350D0(s32);
 
@@ -4315,7 +4354,7 @@ extern s32 D_00045A58;
 extern s32 D_00045A5C;
 extern s32 D_00045A60;
 extern u8 D_00045A70;
-#if FW_VERSION == 100 && defined(__cplusplus)
+#if FW_VERSION < 201 && defined(__cplusplus)
 extern PageCtl *D_00045A74;
 #else
 extern s32 D_00045A74;
@@ -4338,7 +4377,11 @@ extern volatile u8 D_0004A9FD;
 #endif
 extern s32 D_00045A8C;
 #if FW_VERSION < 201 && defined(__cplusplus)
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern VideoMenuPage *D_00045A90;
+#else
 extern PageCtl *D_00045A90;
+#endif
 #else
 extern s32 D_00045A90;
 #endif
@@ -4454,9 +4497,16 @@ extern s32 func_00004268;
 #if FW_VERSION == 103
 extern volatile u8 D_00048882;
 extern volatile u8 D_00048883;
-extern u8 D_0004889C;
+extern volatile u8 D_0004889C;
+#ifdef __cplusplus
+extern bool D_0004813C;          /* the system plugin hides its status bar for us */
+extern volatile bool D_00048880; /* the top menu shows the background of the UMD mode */
+#endif
+extern volatile u8 D_0004889D;
+extern volatile u8 D_0004889E;
+extern s32 D_000488AC;
 void func_0000D4BC(s32 a0, s32 a1, u8 a2);
-extern u8 D_0004889F;
+extern volatile u8 D_0004889F;
 #endif
 void func_0000363C(paf::View *v);
 s32 func_0000808C(void);
@@ -4614,14 +4664,14 @@ s32 func_00002188(s32);
 s32 func_000021F4(s32 arg0);
 s32 func_00002474(void);
 #if FW_VERSION == 103
-void func_0000250C(u8);
+void func_0000250C(void);
 #endif
 #if FW_VERSION < 201
 void func_000024EC(u8 show);
 #endif
 void func_000025A0(s32 arg0);
 #if FW_VERSION == 150 || FW_VERSION == 152
-void func_000025F8(u8);
+void func_000025F8(void);
 #endif
 #if FW_VERSION < 201
 void func_0000260C(void);
@@ -4751,7 +4801,13 @@ s32 func_0000C7A0(VideoPlayerCtrl *arg0);
 #endif
 struct ObjC8A8;
 s32 func_0000CA70(struct ObjC8A8 *, s32);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 func_0000CE60(struct ObjCE60 *obj, u8, u8);
+#elif FW_VERSION == 103
+s32 func_0000CE60(struct ObjCE60 *obj, u8);
+#else
 s32 func_0000CE60(struct ObjCE60 *obj, M2C_UNK);
+#endif
 s32 func_0000CFB0(struct CF *t, u8);
 struct ObjD0B4;
 struct ArgD0B4;
@@ -4943,7 +4999,7 @@ void func_000132D8(void *arg0);
 void func_00013318(void *arg0);
 #if FW_VERSION == 103
 void func_00012EF0(u8 close);
-void func_0000250C(u8);
+void func_0000250C(void);
 #endif
 /* the on-screen menus are closed by func_00011524 in 1.00, by func_00012EF0(close) in 1.03 and by func_00013398(close) in 1.5x */
 #if FW_VERSION == 100

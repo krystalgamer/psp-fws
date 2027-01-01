@@ -30,9 +30,6 @@ Class_00061128::Class_00061128(s32 arg1, s32 arg2, s32 arg3) {
 }
 #endif
 
-
-
-
 #if FW_VERSION < 201
 Class_00061128::~Class_00061128() {
 }

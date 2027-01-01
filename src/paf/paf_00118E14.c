@@ -705,7 +705,7 @@ extern "C" vec4 func_0011B438(const vec4 &a, const vec4 &b) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" vec4 *func_0011B4E0(vec4 *out, const vec4 *a, float t, const vec4 *b) {
     bool neg = false;
     float c = a->x * b->x + a->y * b->y + a->z * b->z + a->w * b->w;
@@ -736,7 +736,7 @@ struct Mat4_M2Q {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" vec4 func_0011B674(const Mat4_M2Q &m) {
     float t = m.r0.x + m.r1.y + m.r2.z + 1.0f;
     if (t > 0.01f) {
@@ -765,7 +765,7 @@ struct Q_D21C { float x, y, z, w; };
 extern "C" Q_D21C *func_0011B8A0(Q_D21C *r, float const *e);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" Q_D21C *func_0011B8A0(Q_D21C *r, float const *e) {
     float a = e[0] * 0.5f;
     float b = e[1] * 0.5f;
@@ -789,7 +789,7 @@ struct Q_D330 { float x, y, z, w; };
 extern "C" Q_D330 *func_0011B9B4(Q_D330 *r, float const *e);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" Q_D330 *func_0011B9B4(Q_D330 *r, float const *e) {
     float a = e[0] * 0.5f;
     float b = e[1] * 0.5f;
@@ -820,7 +820,7 @@ extern "C" float sce_paf_private_atan2f(float, float);
 extern "C" float func_0014D5DC(float);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" vec4 *func_0011BB28(vec4 *out, const vec4 *q) {
     float x = q->x, y = q->y, z = q->z, w = q->w;
     float s = (2.0f * w) * y - (2.0f * z) * x;
@@ -853,7 +853,7 @@ extern "C" float func_0014D5DC(float);
 extern "C" float sce_paf_private_atan2f(float, float);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" vec4 func_0011BC8C(vec4 const &q) {
     float x = q.x, y = q.y, z = q.z, w = q.w;
     float w2 = w + w;
@@ -895,7 +895,7 @@ struct M4_11BDF0 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 extern "C" M2C_UNK func_0011BDF0(s32 a0, s32 a1) {
     if (a1 == 0xFFFF && a0 == 1) {
         ((M4_11BDF0 *)&D_001A7D10)->r[0].set(1.0f, 0.0f, 0.0f, 0.0f);
@@ -911,7 +911,7 @@ extern "C" M2C_UNK func_0011BDF0(s32 a0, s32 a1) {
 extern const u32 k_vthdr_1317D0[2] = { 0, 0 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION <= 152
 void func_0011BE84(void) {
     func_0011BDF0(1, 0xFFFF);
 }

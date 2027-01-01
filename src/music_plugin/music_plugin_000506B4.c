@@ -243,7 +243,6 @@ extern "C" s32 func_000509B4(struct Self509B4 *obj) {
     }
     return 0;
 }
-
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

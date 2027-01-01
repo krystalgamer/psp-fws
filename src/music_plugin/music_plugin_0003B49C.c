@@ -1896,7 +1896,6 @@ extern "C" {
 #endif
 }
 
-
 struct Item3D2C8_150 {
     virtual void v0();
     virtual void release();
@@ -1933,7 +1932,6 @@ struct Obj3D2C8_150 {
     Vec3D2C8_150 vec;
     s32 Method_3D2C8(Item3D2C8_150 *target);
 };
-
 
 struct Item3DBC0_150 {
     void **vt;
@@ -2095,13 +2093,11 @@ struct S_3DDC0;
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-
 extern "C" void func_00033734(void *, void *, const void *, const void *);
 
 typedef Iter3D2C8 (*Erase3D2C8Fn)(void *, Iter3D2C8, Iter3D2C8);
 
 struct Obj3DA10;
-
 
 struct Item3DBC0 {
     void **vt;
@@ -2166,7 +2162,6 @@ struct Path_3DDC0 {
 };
 #endif
 
-
 #if FW_VERSION == 103
 extern "C" s32 func_0003B014(void *);
 
@@ -2175,7 +2170,6 @@ extern "C" s32 func_0003DDC0(S_3DDC0 *, s32, s32);
 extern "C" s32 func_0002185C(void *);
 
 extern "C" s32 func_00034608(const char *);
-
 
 struct Item3DBC0 {
     void **vt;

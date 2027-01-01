@@ -696,11 +696,9 @@ s32 *func_0004312C(void) {
 
 extern "C" s32 func_00052EF8(void *);
 
-
 struct BaseA43138 {
     virtual ~BaseA43138();
 };
-
 
 struct BaseI43138 {
     virtual ~BaseI43138();
@@ -708,29 +706,24 @@ struct BaseI43138 {
     virtual s32 vC();
 };
 
-
 struct Base4_43138 {
     virtual ~Base4_43138();
 };
-
 
 struct ObjA43138 : public BaseA43138, public BaseI43138 {
     u8 pad8[0x5C];
     ObjA43138(s32);
 };
 
-
 struct ObjB43138 : public BaseA43138, public Base4_43138, public BaseI43138 {
     u8 padC[0x4128];
     ObjB43138(s32);
 };
 
-
 struct ObjC43138 : public BaseI43138 {
     u8 pad4[0x30];
     ObjC43138(s32, s32, ObjA43138 *, Base4_43138 *);
 };
-
 
 struct ObjD43138 : public BaseI43138, public Base4_43138 {
 #if FW_VERSION < 150
@@ -740,7 +733,6 @@ struct ObjD43138 : public BaseI43138, public Base4_43138 {
 #endif
     ObjD43138(s32, s32, ObjB43138 *, s32);
 };
-
 
 struct ObjE43138 : public BaseA43138 {
     u8 pad4[0x154];

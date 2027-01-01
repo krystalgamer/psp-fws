@@ -23,5 +23,4 @@ Class_0005E020::Class_0005E020() {
 
 Class_0005E020::~Class_0005E020() {
 }
-
 #endif

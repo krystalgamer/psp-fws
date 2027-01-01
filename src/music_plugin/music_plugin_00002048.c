@@ -55,8 +55,6 @@ extern Slot6Obj *D_00061E04;
 extern Slot6Obj *D_00061E04;
 #endif
 
-
-
 #if FW_VERSION < 201
 extern "C" s32 func_00002840(s32);
 extern "C" char D_0005B8AC[];
@@ -1613,50 +1611,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2C8);
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2D8);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2F0);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #endif
 
 #if FW_VERSION == 150
@@ -1759,50 +1713,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2C8);
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2D8);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2F0);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #endif
 
 #if FW_VERSION == 103
@@ -1899,47 +1809,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C124);
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C140);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C15C);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #endif
 
 #if FW_VERSION == 100
@@ -2181,7 +2050,6 @@ extern "C" void func_000044DC(s32 status, JobArg44DC *arg) {
 }
 #endif
 
-
 #if FW_VERSION < 201
 extern "C" void func_000046B8(void) {
     if (D_00061DE8 != 0) {
@@ -2320,8 +2188,6 @@ extern "C" void func_00005140(s32 arg0, Msg5140 *msg) {
     }
 }
 #endif
-
-
 
 #if FW_VERSION == 100
 extern "C" void func_00004B6C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2) {
@@ -3853,8 +3719,6 @@ extern "C" void func_00007C28(s32 a0, Arg1_7C28 *a1, s32 a2, s32 a3) {
 }
 #endif
 
-
-
 #if FW_VERSION < 201
 extern "C" void func_00007D04(void) {
     if (D_00061DE4 != 0) {
@@ -4675,7 +4539,6 @@ extern "C" void func_0000A55C(paf::PhWidget *arg0) {
 }
 #endif
 
-
 #if FW_VERSION == 103
 extern "C" void func_0000A6A4(paf::PhWidget *arg0) {
     arg0->KillTimerCB(0x3000000);
@@ -4856,42 +4719,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2C8);
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2D8);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2F0);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -4928,7 +4755,6 @@ extern "C" void func_00009A0C(paf::PhWidget *a0, u8 *ev, void *a2) {
     }
 }
 #endif
-
 
 #if FW_VERSION == 100
 INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005C2B8);
@@ -5062,8 +4888,6 @@ extern "C" void func_0000A90C(paf::PhWidget *w) {
     func_0001C410((MusicPlayerObj *) D_00061E1C);
 }
 #endif
-
-
 
 #if FW_VERSION == 100
 void func_000011A0(void) {
@@ -6194,13 +6018,7 @@ extern "C" void func_0000B134(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 // music_plugin_00002048.c:5431
-
-
-
-
-
 #endif
-
 
 #if FW_VERSION < 201
 extern "C" {
@@ -6231,11 +6049,6 @@ extern "C" void func_0000B014(paf::PhWidget *arg0) {
 
 #if FW_VERSION == 103
 // music_plugin_00002048.c:5431
-
-
-
-
-
 #endif
 
 #if FW_VERSION < 201
@@ -6524,7 +6337,6 @@ extern "C" void func_0000BB6C(void) {
     paf::PhAppear::ShadowRender()->SetStyle(6, 3);
 }
 #endif
-
 
 #if FW_VERSION == 152
 extern "C" paf::PhWidget *D_000661CC;
@@ -7847,7 +7659,6 @@ INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_000108B4);
 #endif
 
 #if FW_VERSION < 201
-
 struct Info10C84 {
     virtual void v0();
     virtual void v4();
@@ -8084,8 +7895,6 @@ extern "C" s32 D_00061E24;
 #define MP_INFO_FLAG D_00061E2D
 #define MP_INFO_ARG  D_00061E24
 #endif
-
-
 
 #if FW_VERSION < 201
 extern "C" void func_000110CC(void) {

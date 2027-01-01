@@ -287,9 +287,6 @@ Class_0005FDF0::Class_0005FDF0(Class_00060948 *arg1) : unk4(arg1), unk8(TAG_STAT
 }
 #endif
 
-
-
-
 #if FW_VERSION < 201
 Class_0005FDF0::~Class_0005FDF0() {
 }
@@ -376,9 +373,6 @@ Class_0005FE00::Class_0005FE00(Class_00060948 *arg1, Class_0005FDF0 *arg2) {
     this->unk8 = arg2;
 }
 #endif
-
-
-
 
 #if FW_VERSION < 201
 Class_0005FE00::~Class_0005FE00() {

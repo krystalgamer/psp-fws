@@ -1051,7 +1051,39 @@ extern "C" void func_00005358(paf::PhWidget *w, SuPageCtx *o, s32 size) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_00005358(paf::PhWidget *w, SuPageCtx *o, s32 size) {
+    u16 text[0x100];
+    if (o == 0) {
+        return;
+    }
+    SdStack5358 *st = (SdStack5358 *)o->host;
+    s32 last = st->count - 1;
+    if (last >= 0) {
+        SdPage5358 *page = st->items;
+        page += last;
+        const char *top = page->name;
+        if (top != 0 && sce_paf_private_strcmp(top, "page_info") != 0) {
+            return;
+        }
+    }
+    if (o->unk51 != 0) {
+        w->KillTimerCB(0xCB);
+        return;
+    }
+    vsh::FormatFileSizeString((wchar_t *) text, 0x100, size);
+    paf::PhWidget *c = (paf::PhWidget *) w->FindChild(D_00020A64, 0);
+    {
+        struct { Str_000020C4 s; s32 pad[6]; } sp;
+        sp.s.buf = (u16 *) &PRX_ZERO;
+        sp.s.len = 0;
+        sp.s.Assign((const u16 *) text);
+        c->vfuncB0(&sp, 0x500C9);
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin_003CE0", func_00005358);
+#endif
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
@@ -1086,7 +1118,25 @@ extern "C" void func_00005464(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageC
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_003CE0", func_00005464);
+extern "C" void func_00005464(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageCtx *o) {
+    paf::PhWidget *c;
+    if (o == 0) {
+        w->KillTimerCB(0xD2);
+        return;
+    }
+    if (o->unk51 != 0) {
+        w->KillTimerCB(0xD2);
+        return;
+    }
+    c = w->FindChild(D_00020A64, 0);
+    if (c == 0) {
+        w->KillTimerCB(0xD2);
+        return;
+    }
+    if ((c->unk10 >> 12) & 1) return;
+    w->KillTimerCB(0xD2);
+    func_000054FC(w, o, 1);
+}
 #endif
 
 #if FW_VERSION < 201

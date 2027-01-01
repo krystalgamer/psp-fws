@@ -3688,15 +3688,40 @@ void MsvAvFilter::Method_20E74(u8 backward) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00023B7C);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001CD70", func_00023004);
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
+struct Ent_21024 {
+    s32 f0;
+    u8 pad4[0xC];
+    u32 f10;
+};
+void MsvAvFilter::Method_21024() {
+    AvPicNode *st = this->m88.pic;
+    if (st == 0) st = &this->m90;
+    s32 id = st->unk18;
+    u32 lim = st->unk1C + ((u32)st->unk24 * 0xBBB) / 2;
+    this->f4C->v5C();
+    s32 n = this->f4C->v48(id);
+    for (s32 i = 0; i < n; i++) {
+        Ent_21024 *ent;
+        if (this->f4C->v54(id, i, (void **)&ent) != 0) {
+            continue;
+        }
+        if (ent->f10 < st->unk1C) {
+            this->mE0 = i;
+            continue;
+        }
+        if (ent->f10 >= lim) {
+            break;
+        }
+        if (ent->f0 == 0x10 && ent->f10 >= st->unk1C) {
+            this->Method_213E4((Arg_213E4 *)ent);
+        }
+        this->mE0 = i;
+        continue;       /* redundant: reproduces the original source */
+    }
+    this->f4C->v60();
+}
+
 void MsvAvFilter::Method_21184() {
     AvPicNode *st = this->m88.pic;
     if (st == 0) st = &this->m90;

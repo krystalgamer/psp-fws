@@ -24,7 +24,6 @@ extern "C" s32 func_0002126C(void) {
 }
 #endif
 
-
 #if FW_VERSION < 201
 extern "C" void func_00021318(void) {
     if (!func_000219FC()) {

@@ -1,4 +1,4 @@
-/* cflags[100]: -O2 -fno-strict-aliasing -fno-sched-spec */
+/* cflags[100,102,103]: -O2 -fno-strict-aliasing -fno-sched-spec */
 /* cflags: -O2 -fno-strict-aliasing */
 /* compiler[280,281]: 1.9.2 */
 /* compiler[270,271]: 1.9.2 */
@@ -12,7 +12,7 @@
    shared pseudos, so the strings end up in callee-saved registers loaded in the prologue. */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void *func_0000405C(SceSysmemLowheap *lowh, u32 size, u32 align) {
     SceSysmemLowheapBlock *start;
     SceSysmemLowheapBlock *cur;
@@ -97,8 +97,4 @@ done:
     lowh->busyBlocks += cur->count;
     return ret;
 }
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/sysmem_100_405C", func_0000405C);
 #endif

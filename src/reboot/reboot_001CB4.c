@@ -4,6 +4,7 @@
 /* cflags[100]: -O2 -mno-split-addresses */
 /* cflags: -O1 */
 #include "common.h"
+#include "k1.h"
 #include "reboot_decls.h"
 
 s32 func_00001CB4(void) {
@@ -75,7 +76,30 @@ s32 func_00001D74(void) {
 }
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/reboot_001CB4", func_00001D80);
+s32 func_00001D80(u32 bit, s32 *set) {
+    u32 oldK1 = shiftK1();
+    s32 ret;
+
+    if (bit >= 0x20) {
+        return 0x80020001;
+    }
+    if (k1IsUserMode() && bit != 10) {
+        setK1(oldK1);
+        return 0x80020001;
+    }
+    if (set != NULL) {
+        D_00017140 |= 1 << bit;
+    } else {
+        D_00017140 &= ~(1 << bit);
+    }
+    if (k1IsUserMode()) {
+        ret = D_00017140 & 0xF0FF04FF;
+    } else {
+        ret = D_00017140;
+    }
+    setK1(oldK1);
+    return ret;
+}
 
 INCLUDE_ASM("nonmatchings/reboot_001CB4", func_00001E20);
 
@@ -89,9 +113,33 @@ INCLUDE_ASM("nonmatchings/reboot_001CB4", func_00002050);
 
 INCLUDE_ASM("nonmatchings/reboot_001CB4", func_00002294);
 
-INCLUDE_ASM("nonmatchings/reboot_001CB4", func_00002938);
+/* memset */
+void *func_00002938(void *dst, s32 c, u32 n) {
+    if (dst != NULL) {
+        u8 *p;
 
-INCLUDE_ASM("nonmatchings/reboot_001CB4", func_00002964);
+        c = (u8)c;
+        p = dst;
+        while (n != 0) {
+            n--;
+            *p++ = c;
+        }
+    }
+    return dst;
+}
+
+/* the same with words; N counts words */
+u32 *func_00002964(u32 *dst, u32 c, u32 n) {
+    if (dst != NULL) {
+        u32 *p = dst;
+
+        while (n != 0) {
+            n--;
+            *p++ = c;
+        }
+    }
+    return dst;
+}
 
 void *func_0000298C(void *dst, const void *src, s32 n) {
     u8 *d;

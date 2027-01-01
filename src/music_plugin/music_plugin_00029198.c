@@ -1328,7 +1328,6 @@ extern "C" s32 func_00026CC4(u32 mask, u32 *outMask, void **outMsg) {
 }
 #endif
 
-
 #if FW_VERSION < 201
 #if FW_VERSION == 152
 extern "C" s32 func_00021CA0(MusicEvfStatus *, s32);

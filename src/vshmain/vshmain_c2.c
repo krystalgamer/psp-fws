@@ -14,24 +14,24 @@
 
 template <> paf::SurfaceRCPtr<Rc_0000F510> &paf::SurfaceRCPtr<Rc_0000F510>::operator=(Rc_0000F510 *p);
 
-/* the module's instance of the paf smart pointer for Mp_00009514 (explicit specializations, defined below) */
-template <> void paf::MiconRCPtr<Mp_00009514>::AddRef();
-template <> paf::MiconRCPtr<Mp_00009514>::MiconRCPtr(Mp_00009514 *p);
+/* the module's instance of the paf smart pointer for paf::MusicResource (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<paf::MusicResource>::AddRef();
+template <> paf::MiconRCPtr<paf::MusicResource>::MiconRCPtr(paf::MusicResource *p);
 
 #if FW_VERSION < 201
 template <class T> static inline s32 MiconVal(T *p) {
     return p != 0 ? ((VshMainObj *)p)->unk10 : 0;
 }
 
-template <> paf::MiconRCPtr<Mp_00009514> &paf::MiconRCPtr<Mp_00009514>::operator=(Mp_00009514 *p);
+template <> paf::MiconRCPtr<paf::MusicResource> &paf::MiconRCPtr<paf::MusicResource>::operator=(paf::MusicResource *p);
 #endif
 
-/* the module's instance of the paf smart pointer for Mp_000094E4 (explicit specializations, defined below) */
-template <> void paf::MiconRCPtr<Mp_000094E4>::AddRef();
-template <> paf::MiconRCPtr<Mp_000094E4>::MiconRCPtr(Mp_000094E4 *p);
+/* the module's instance of the paf smart pointer for paf::MovieResource (explicit specializations, defined below) */
+template <> void paf::MiconRCPtr<paf::MovieResource>::AddRef();
+template <> paf::MiconRCPtr<paf::MovieResource>::MiconRCPtr(paf::MovieResource *p);
 
 #if FW_VERSION < 201
-template <> paf::MiconRCPtr<Mp_000094E4> &paf::MiconRCPtr<Mp_000094E4>::operator=(Mp_000094E4 *p);
+template <> paf::MiconRCPtr<paf::MovieResource> &paf::MiconRCPtr<paf::MovieResource>::operator=(paf::MovieResource *p);
 #endif
 
 /* the module's instance of the paf smart pointer for Rc_0000F510 (explicit specializations, defined below) */
@@ -380,14 +380,43 @@ Unk_D_0003089C::~Unk_D_0003089C() {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018158);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A578);
-#endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00009D58);
+extern char colTexTable[];
+/* fill the bar: its fixed items, the textures and labels of the columns, the initial focus */
+extern "C" void func_00009D58(Unk_D_0003089C *m) {
+    s32 j;
+    m->xmbar->vfunc6C(0xFF0043, 1);
+    func_000174C0(m, 0, 0, &D_00019BE0[0]);
+    func_000174C0(m, 0, 1, &D_00019BE0[3]);
+    func_000174C0(m, 0, 2, &D_00019BE0[4]);
+    func_000174C0(m, 0, 3, &D_00019BE0[5]);
+    func_000174C0(m, 0, 4, &D_00019BE0[6]);
+    func_000174C0(m, 0, 5, &D_00019BE0[7]);
+    func_000174C0(m, 0, 6, &D_00019BE0[8]);
+    func_000174C0(m, 4, 0, &D_00019BE0[16]);
+    for (j = 0; j < m->xmbar->numColumns; j++) {
+        m->xmbar->SetTexture(m->view->GetTexture(colTexTable + j * 64), (j << 24) | 0x1E);
+        {
+            Str_0000F020 s(scePaf_BB3CBD19(m->view, colTexTable + j * 64 + 0x20, -1));
+            m->xmbar->vfuncB0(&s, (j << 24) | 0x27);
+        }
+        m->xmbar->SetTexture(m->unk5C->GetTexture("tex_arrow_left"), (j << 24) | 0x1C);
+        m->xmbar->SetTexture(m->unk5C->GetTexture("tex_arrow_left_shadow"), (j << 24) | 0x1D);
+        m->xmbar->SetTexture(m->view->GetTexture(colTexTable + j * 64 + 0x10), (j << 24) | 0x1F);
+    }
+    m->xmbar->SetFocusIndex(0, 2);
+    m->xmbar->SetFocusIndex(1, 0);
+    m->xmbar->SetFocusIndex(2, 0);
+    m->xmbar->SetFocusIndex(3, 0);
+    m->xmbar->SetFocusIndex(4, 1);
+    m->xmbar->HideFade(0.0f, 0.0f);
+    if (!m->resume.valid) {
+        m->resume.column = 4;
+        m->resume.item = 0x11;
+    }
+    func_0000FCC8(m, 1);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1446,7 +1475,46 @@ Str_00003E3C func_0000B058(Unk_D_0003089C *m, const char *name) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D4C4);
+extern "C" const char D_0001E18C[]; /* "" */
+/* the path of `name` in the folder of the disc content the focused item belongs to */
+Str_00003E3C func_0000B058(Unk_D_0003089C *m, const char *name) {
+    Str_00003E3C path;
+    VmBarItem *item = func_0000CB1C(m);
+
+    if (item == 0) {
+        path = D_0001E18C;
+        return path;
+    }
+    switch (item->unk0) {
+    case 11:
+    case 13:
+        path = D_0002A590;
+        break;
+    case 14:
+        path = D_0002A600;
+        break;
+    case 18:
+        path = D_0002A5EC;
+        break;
+    default:
+        switch (m->xmbar->curList) {
+        case 2:
+            path = D_0002A590;
+            break;
+        case 3:
+            path = D_0002A600;
+            break;
+        case 4:
+            path = D_0002A5EC;
+            break;
+        default:
+            path = D_0001E18C;
+            return path;
+        }
+        break;
+    }
+    return *(Str_00003E3C *)&path.Append(name, sce_paf_private_strlen(name));
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1653,16 +1721,85 @@ extern "C" void func_0000D908(Unk_D_0003089C *m) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000D9B8);
-#endif
-
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_0000E12C(Unk_D_0003089C *arg0);
+extern "C" VmBarItem D_0002025C[], D_0002036C[], D_000203F4[], D_00020614[], D_00020724[];
+#define VM_COLUMN ((paf::PhXmList *) ColAt(m->xmbar->columns, column))
+/* bring the new item `idx` of `column` into focus if the column may move by itself (a function of this size is not inlined) */
+#define VM_SHOW_INSERTED    if (func_0000D828(m, column)) { \
+        VM_COLUMN->SetInsertedItemPos(idx, idx); \
+        while (m->xmbar->GetFocusedItemIndex(column) < idx) { \
+            VM_COLUMN->ScrollDown(200.0f, 0); \
+        } \
+        while (m->xmbar->GetFocusedItemIndex(column) > idx) { \
+            VM_COLUMN->ScrollUp(200.0f, 0); \
+        } \
+        m->unk150_88[column] = 1; \
+    } \
+    if (column == m->xmbar->curList && vsh::OptionMenu::IsOpen()) { \
+        VM_COLUMN->BlinkEnd(0.0f); \
+    }
+/* a disc was inserted: add its items to the bar (video, music, game, update; 1.52 knows video discs of a second kind) */
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000DB58);
+extern "C" void func_0000DB58(Unk_D_0003089C *m) {
+#else
+extern "C" void func_0000D9B8(Unk_D_0003089C *m) {
+#endif
+    s32 column;
+    s32 idx;
+func_0000E12C(m);
+    if (m->unk11D) {
+        if (m->disc.unk0) {
+            m->disc.unk0 = 0;
+        }
+        return;
+    }
+    m->unk11D = true;
+    if (m->disc.unk102_8 & 0x20) {
+        column = 2;
+        idx = 0;
+        if (m->disc.unk102_38 == 1) {
+            func_000174C0(m, column, idx, D_0002036C);
+        } else {
+            func_000174C0(m, column, idx, D_0002025C);
+        }
+        VM_SHOW_INSERTED
+    }
+    if (m->disc.unk102_8 & 0x40) {
+#if FW_VERSION == 152
+        column = m->disc.unk102_50 == 8 ? 2 : 3;
+#else
+        column = 3;
+#endif
+        idx = 0;
+        func_000174C0(m, column, idx, D_000203F4);
+        VM_SHOW_INSERTED
+    }
+    if (m->disc.unk102_8 & 0x10) {
+        column = 4;
+        idx = 2;
+        func_000174C0(m, column, idx, D_00020614);
+        VM_SHOW_INSERTED
+    }
+    if ((m->disc.unk102_8 & 0x80) && !m->disc.unk28) {
+        column = 4;
+        idx = 2;
+        if (m->disc.unk102_8 & 0x10) {
+            idx = 3;
+        }
+        func_000174C0(m, column, idx, D_00020724);
+        if (m->unk150_74[4] == 0x14 && m->unk150_88[4] == 3) {
+            m->unk150_88[4] = 1;
+            VM_SHOW_INSERTED
+        }
+    }
+}
+#undef VM_SHOW_INSERTED
+#undef VM_COLUMN
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_0000E1D4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+extern "C" void func_0000E1D4(paf::PhWidget *w, paf::PhTimer *t, s32 n, Unk_D_0003089C *m);
 extern "C" void func_000117CC(Unk_D_0003089C *m, VmDiscInfo *info);
 /* shrink the icon of bar item `id` to nothing */
 static inline void ShrinkIcon(Unk_D_0003089C *m, s32 id, s32 column) {
@@ -1723,10 +1860,10 @@ extern "C" void func_0000DE90(Unk_D_0003089C *m) {
     }
     func_00012304(m, true);
     m->unk2C |= 0x200;
-    m->xmbar->SetTimeout(0x72, 200.0f, func_0000E1D4, m);
+    m->xmbar->SetTimeout(0x72, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000E1D4, m);
 }
 
-extern "C" void func_0000E1D4(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
+extern "C" void func_0000E1D4(paf::PhWidget *w, paf::PhTimer *t, s32 n, Unk_D_0003089C *m);
 extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *);
 
 extern "C" s32 func_0000E12C(Unk_D_0003089C *arg0) {
@@ -1745,9 +1882,82 @@ extern "C" s32 func_0000E180(Unk_D_0003089C *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000E1D4);
-
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000E474);
+extern "C" void sceVshCommonGui_B97EAE7A(void *, const Str_0000F020 &, s32);
+/* take the item of kind `id` out of the list of a bar column (uses the iterator `it` of the function) */
+#define VM_ERASE_ITEM(list, id) \
+    it = (list).begin(); \
+    while (it != (list).end()) { \
+        if ((*it)->unk0 == (id)) { \
+            ((VListEraseFn) func_0000F22C)(&(list), it); \
+            break; \
+        } \
+        it++; \
+    }
+/* the icons of the removed disc's items are gone: remove the items themselves */
+extern "C" void func_0000E1D4(paf::PhWidget *w, paf::PhTimer *t, s32 n, Unk_D_0003089C *m) {
+    VmDiscInfo info = m->unk150_1F8;
+    VListIter it(0);
+    if (m->unk70 != 0) {
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 2);
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 3);
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 5);
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 6);
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 7);
+        sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020((const u16 *) NULL), 8);
+        sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020((const u16 *) NULL), 9);
+        sceVshCommonGui_4016357A(m->unk70, 0.0f, 0.0f);
+        func_0000E8B4((VshMainObj *) m);
+    }
+    if (info.unk102_8 & 0x20) {
+        s32 id;
+        if (info.unk102_38 == 1) {
+            id = 13;
+        } else {
+            id = 11;
+        }
+        m->xmbar->CloseOff(2, func_00016208(m, id, 2), 0.0f, 0.0f);
+        m->xmbar->DeleteItem(2, func_00016208(m, id, 2), 0.0f);
+        VM_ERASE_ITEM(m->lists[2], id)
+    }
+    if (info.unk102_8 & 0x40) {
+#if FW_VERSION == 152
+        s32 column;
+        if (info.unk102_50 == 8) {
+            column = 2;
+        } else {
+            column = 3;
+        }
+        m->xmbar->CloseOff(column, func_00016208(m, 14, column), 0.0f, 0.0f);
+        m->xmbar->DeleteItem(column, func_00016208(m, 14, column), 0.0f);
+        VM_ERASE_ITEM(m->lists[column], 14)
+#else
+        m->xmbar->CloseOff(3, func_00016208(m, 14, 3), 0.0f, 0.0f);
+        m->xmbar->DeleteItem(3, func_00016208(m, 14, 3), 0.0f);
+        VM_ERASE_ITEM(m->lists[3], 14)
+#endif
+    }
+    if ((info.unk102_8 & 0x10) && (info.unk102_8 & 0x80)) {
+        m->xmbar->CloseOff(4, func_00016208(m, 18, 4), 0.0f, 0.0f);
+        m->xmbar->DeleteItem(4, func_00016208(m, 18, 4), 0.0f);
+        VM_ERASE_ITEM(m->lists[4], 18)
+        m->xmbar->DeleteItem(4, func_00016208(m, 20, 4), 0.0f);
+        VM_ERASE_ITEM(m->lists[4], 20)
+    } else if (info.unk102_8 & 0x10) {
+        m->xmbar->CloseOff(4, func_00016208(m, 18, 4), 0.0f, 0.0f);
+        m->xmbar->DeleteItem(4, func_00016208(m, 18, 4), 0.0f);
+        VM_ERASE_ITEM(m->lists[4], 18)
+    } else if (info.unk102_8 & 0x80) {
+        m->xmbar->DeleteItem(4, func_00016208(m, 20, 4), 0.0f);
+        VM_ERASE_ITEM(m->lists[4], 20)
+    }
+    if (vsh::OptionMenu::IsOpen()) {
+        ((paf::PhXmList *) ColAt(m->xmbar->columns, m->xmbar->curList))->BlinkEnd(0.0f);
+    }
+    m->unk11D = false;
+    m->unk2C &= ~0x200;
+    func_00012304(m, 0);
+}
+#undef VM_ERASE_ITEM
 
 void func_0000E8B4(VshMainObj *arg0) {
     if ((u32) (arg0->unk5C - 7) < 3U) {
@@ -1829,7 +2039,65 @@ extern "C" void func_0000CDE0(Unk_D_0003089C *m) {
     m->xmbar->SetTimeout(0x72, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000CF3C, m);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CF3C);
+extern "C" void func_0000F288(Unk_D_0003089C *m, VmDiscInfo *disc);
+/* 1.00 also removes the game sharing item (0x14) here. 1.02 and 1.03 no longer have it: the code for it was only
+   disabled, its stack slots are still in the frame (the contents of the disabled blocks are inferred from 1.00). */
+#define VM_GAME_SHARING 0
+/* the removed disc's item has shrunk: delete it.
+   begin() goes through the parameter, everything else through its copy: reproduces the original source */
+extern "C" void func_0000F9D0(Unk_D_0003089C *m);
+extern "C" void func_0000CF3C(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *m) {
+    VListIter it(0);
+    Unk_D_0003089C *mgr = m;
+    s32 flags = mgr->disc.unk102_8;
+    if (mgr->unk70 != 0) {
+        mgr->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 2);
+        mgr->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 3);
+        mgr->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), 5);
+        mgr->unk70->Hide(0.0f, 180.0f);
+    }
+    if (flags & 0x10) {
+        if (VM_GAME_SHARING) {
+            mgr->xmbar->IconSize(4, func_00016208(mgr, 0x14, 4), vec4(0.0f, 0.0f, 0.0f, 0.0f), 200.0f, 0.0f);
+            mgr->xmbar->DeleteItem(4, func_00016208(mgr, 0x14, 4), 0.0f);
+            it = m->lists[4].begin();
+            while (it != mgr->lists[4].end()) {
+                if ((*it)->unk0 == 0x14) {
+                    ((VListEraseFn) func_0000F22C)(&mgr->lists[4], it);
+                    break;
+                }
+                it++;
+            }
+        }
+        mgr->xmbar->CloseOff(4, func_00016208(mgr, 0x12, 4), 0.0f, 0.0f);
+        mgr->xmbar->DeleteItem(4, func_00016208(mgr, 0x12, 4), 0.0f);
+        it = m->lists[4].begin();
+        while (it != mgr->lists[4].end()) {
+            if ((*it)->unk0 == 0x12) {
+                ((VListEraseFn) func_0000F22C)(&mgr->lists[4], it);
+                break;
+            }
+            it++;
+        }
+    } else if (VM_GAME_SHARING) {
+        mgr->xmbar->DeleteItem(4, func_00016208(mgr, 0x14, 4), 0.0f);
+        it = m->lists[4].begin();
+        while (it != mgr->lists[4].end()) {
+            if ((*it)->unk0 == 0x14) {
+                ((VListEraseFn) func_0000F22C)(&mgr->lists[4], it);
+                break;
+            }
+            it++;
+        }
+    }
+    if (vsh::OptionMenu::IsOpen()) {
+        ((paf::PhXmList *) ColAt(mgr->xmbar->columns, mgr->xmbar->curList))->BlinkEnd(0.0f);
+    }
+    func_0000F288(mgr, &mgr->disc);
+    func_0000F9D0(mgr);
+    mgr->unk2C &= ~0x200;
+    func_0000FCC8(mgr, false);
+}
 
 extern "C" void func_0000C4DC(Unk_D_0003089C *m);
 
@@ -1879,7 +2147,56 @@ extern "C" void func_0000CC6C(Unk_D_0003089C *m) {
     m->xmbar->SetTimeout(0x72, 200.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000CE2C, m);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CE2C);
+extern "C" void func_0000F288(Unk_D_0003089C *m, VmDiscInfo *disc);
+/* 1.00 also removes the game sharing item (0x14) here. 1.02 and 1.03 no longer have it: the code for it was only
+   disabled, its stack slots are still in the frame (the contents of the disabled blocks are inferred from 1.00). */
+#define VM_GAME_SHARING 0
+/* the removed disc's item has shrunk: delete it.
+   begin() goes through the parameter, everything else through its copy: reproduces the original source */
+extern "C" void func_0000CE2C(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_0003089C *m) {
+    VListIter it(0);
+    Unk_D_0003089C *mgr = m;
+    if (mgr->disc.unk102_8 & 0x10) {
+        if (VM_GAME_SHARING) {
+            mgr->xmbar->IconSize(4, func_00016208(mgr, 0x14, 4), vec4(0.0f, 0.0f, 0.0f, 0.0f), 200.0f, 0.0f);
+            mgr->xmbar->DeleteItem(4, func_00016208(mgr, 0x14, 4), 0.0f);
+            it = m->lists[4].begin();
+            while (it != mgr->lists[4].end()) {
+                if ((*it)->unk0 == 0x14) {
+                    ((VListEraseFn) func_0000F22C)(&mgr->lists[4], it);
+                    break;
+                }
+                it++;
+            }
+        }
+        mgr->xmbar->CloseOff(4, func_00016208(mgr, 0x12, 4), 0.0f, 0.0f);
+        mgr->xmbar->DeleteItem(4, func_00016208(mgr, 0x12, 4), 0.0f);
+        it = m->lists[4].begin();
+        while (it != mgr->lists[4].end()) {
+            if ((*it)->unk0 == 0x12) {
+                ((VListEraseFn) func_0000F22C)(&mgr->lists[4], it);
+                break;
+            }
+            it++;
+        }
+    } else if (VM_GAME_SHARING) {
+        mgr->xmbar->DeleteItem(4, func_00016208(mgr, 0x14, 4), 0.0f);
+        it = m->lists[4].begin();
+        while (it != mgr->lists[4].end()) {
+            if ((*it)->unk0 == 0x14) {
+                ((VListEraseFn) func_0000F22C)(&mgr->lists[4], it);
+                break;
+            }
+            it++;
+        }
+    }
+    if (vsh::OptionMenu::IsOpen()) {
+        ((paf::PhXmList *) ColAt(mgr->xmbar->columns, mgr->xmbar->curList))->BlinkEnd(0.0f);
+    }
+    func_0000F288(mgr, &mgr->disc);
+    func_0000DD94(mgr);
+    func_0000FCC8(mgr, false);
+}
 
 extern VmBarItem D_0001D710[];
 extern "C" void func_0000C4DC(Unk_D_0003089C *m);
@@ -2506,7 +2823,59 @@ extern "C" void func_0000BEB0(paf::PhWidget *, paf::PhTimer *, s32, Unk_D_000308
     func_00012304(m, 0);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000EFBC);
+extern const char D_0002A6A4[];
+extern const u16 D_0002A6B8[];
+extern "C" extern char D_0002A688[];
+extern "C" extern char D_0002A694[];
+/* fill in the icons and texts of bar item `idx` of column `col` (the disc update item shows the title of the system language) */
+extern "C" void func_0000EFBC(Unk_D_0003089C *m, s32 col, s32 idx, VmBarItem *item_) {
+    if (m->xmbar == 0) return;
+    if (col > m->xmbar->numColumns) return;
+    if (idx > NumItems(m->xmbar, col)) return;
+    if (m->view == 0) return;
+    VmBarItem *item = item_;
+    if (item_ == 0) {
+        VListIter it = m->ListAt(col).begin();
+        advance_it(it, idx);
+        item = *it;
+    }
+    if (item->unk18 != 0) {
+        m->xmbar->vfunc6C((col << 24) | (idx << 16) | 0x30, 2);
+        m->xmbar->SetTexture(m->unk5C->GetTexture(D_0002A688), (col << 24) | (idx << 16) | 0xA);
+        m->xmbar->SetTexture(m->unk5C->GetTexture(D_0002A694), (col << 24) | (idx << 16) | 0xB);
+    } else {
+        m->xmbar->vfunc6C((col << 24) | (idx << 16) | 0x30, 1);
+        m->xmbar->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), (col << 24) | (idx << 16) | 0xA);
+        m->xmbar->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), (col << 24) | (idx << 16) | 0xB);
+        { Str_0000F020 s((const u16 *) NULL); m->xmbar->vfuncB0(&s, (col << 24) | (idx << 16) | 0x5); }
+    }
+    m->xmbar->SetTexture(m->view->GetTexture(item->tex1A), (col << 24) | (idx << 16));
+    m->xmbar->SetTexture(m->view->GetTexture(item->tex32), (col << 24) | (idx << 16) | 0xE);
+    m->xmbar->SetTexture(m->view->GetTexture(item->tex4A), (col << 24) | (idx << 16) | 0x7);
+    if (item->unk0 == 0x14) {
+        if (m->disc.lines[paf::Framework::Instance()->language].unk0) {
+            Str_0000F020 s(m->disc.lines[paf::Framework::Instance()->language].str.buf);
+            m->xmbar->vfuncB0(&s, (col << 24) | (idx << 16) | 0x4);
+        } else {
+            Str_0000F020 s(m->disc.unk1C.buf);
+            m->xmbar->vfuncB0(&s, (col << 24) | (idx << 16) | 0x4);
+        }
+    } else {
+        Str_0000F020 s(scePaf_BB3CBD19(m->view, item->label62, -1));
+        m->xmbar->vfuncB0(&s, (col << 24) | (idx << 16) | 0x4);
+    }
+    if ((item->unk0 == 0xA) | (item->unk0 == 0xC) || item->unk0 == 0xF || item->unk0 == 0x13) {
+        u16 size[8];
+        vsh::FormatFreeSize_KB(reinterpret_cast<wchar_t *>(size), 8, func_0000D914(m));
+        Str_0000F020 s(scePaf_BB3CBD19(m->view, D_0002A6A4, -1));
+        s.Append(D_0002A6B8, sce_paf_private_wcslen((s32) D_0002A6B8));
+        s.Append(size, sce_paf_private_wcslen((s32) size));
+        {
+            Str_0000F020 t(s.buf);
+            m->xmbar->vfuncB0(&t, (col << 24) | (idx << 16) | 0x5);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -2723,76 +3092,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A91C);
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A930);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A950);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E208);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E218);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E22C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E240);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E260);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A960);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A970);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A980);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E4DC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9B0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9C0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9E0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E2FC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9F4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E310);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA00);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA0C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E340);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E350);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E59C);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A990);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9B0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9C0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9E0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E2FC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9F4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E310);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA00);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA0C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E340);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E350);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -2938,9 +3237,6 @@ INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018444);
 
 INCLUDE_RODATA("nonmatchings/vshmain_c2", D_00018458);
 
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001B490);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
 #endif
 
 #if FW_VERSION == 103
@@ -3238,8 +3534,8 @@ extern const char D_00018430[];
 extern const char D_00018444[];
 extern const char D_00018458[];
 
-void sceVshCommonGui_C4D809CB(void *, const paf::MiconRCPtr<Mp_000094E4> &, s32);
-void sceVshCommonGui_72C75A14(void *, const paf::MiconRCPtr<Mp_00009514> &);
+void sceVshCommonGui_C4D809CB(void *, const paf::MiconRCPtr<paf::MovieResource> &, s32);
+void sceVshCommonGui_72C75A14(void *, const paf::MiconRCPtr<paf::MusicResource> &);
 void sceVshCommonGui_566AA22F(void *, const paf::SurfaceRCPtr<paf::Surface> &, s32);
 void sceVshCommonGui_B97EAE7A(void *, const Str_0000F020 &, s32);
 void scePaf_78192717(void *, s32, s32, s32, float, float);
@@ -3259,8 +3555,8 @@ void func_0000CAFC(Unk_D_0003089C *m) {
     s32 ver;
     sceVshCommonUtil_5A3449D5(&ver);
     if (ver < lim && ver != 0) {
-        sceVshCommonGui_C4D809CB(m->unk70, paf::MiconRCPtr<Mp_000094E4>(0), 0);
-        sceVshCommonGui_72C75A14(m->unk70, paf::MiconRCPtr<Mp_00009514>(0));
+        sceVshCommonGui_C4D809CB(m->unk70, paf::MiconRCPtr<paf::MovieResource>(0), 0);
+        sceVshCommonGui_72C75A14(m->unk70, paf::MiconRCPtr<paf::MusicResource>(0));
         sceVshCommonGui_566AA22F(m->unk70, paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 0);
         sceVshCommonGui_566AA22F(m->unk70, paf::SurfaceRCPtr<paf::Surface>((paf::Surface *)NULL), 1);
         sceVshCommonGui_566AA22F(m->unk70, m->view->GetTexture(D_0002A990), 2);
@@ -3282,8 +3578,8 @@ void func_0000CAFC(Unk_D_0003089C *m) {
             break;
         case 1:
         default:
-            sceVshCommonGui_C4D809CB(m->unk70, paf::MiconRCPtr<Mp_000094E4>(0), 0);
-            sceVshCommonGui_72C75A14(m->unk70, paf::MiconRCPtr<Mp_00009514>(0));
+            sceVshCommonGui_C4D809CB(m->unk70, paf::MiconRCPtr<paf::MovieResource>(0), 0);
+            sceVshCommonGui_72C75A14(m->unk70, paf::MiconRCPtr<paf::MusicResource>(0));
             break;
         }
         sceVshCommonGui_566AA22F(m->unk70, m->unkC0->unk18, 0);
@@ -3319,7 +3615,84 @@ void func_0000CAFC(Unk_D_0003089C *m) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CAFC);
+void sceVshCommonGui_B97EAE7A(void *, const Str_0000F020 &, s32);
+extern "C" s32 func_0000F448(Unk_D_0003089C *m);
+extern "C" s32 func_0000F3AC(Unk_D_0003089C *m, s32 kind);
+extern "C" void func_0000DFC0(Unk_D_0003089C *m, s32 kind);
+extern "C" Str_0000F020 func_0000F520(Unk_D_0003089C *m, s32 kind);
+/* show the information panel of the disc: its icon, pictures and sound, or the parental lock pictures */
+void func_0000CAFC(Unk_D_0003089C *m) {
+    s32 kind = func_0000F448(m);
+    func_0000DFC0(m, kind);
+    if (m->unk70 != 0 && m->unk70->unk2C) {
+        return;
+    }
+    if (m->unk70 != 0) {
+        m->unk70->SetType(func_0000F3AC(m, kind) ? 0x100 : 0x1000, 0);
+    }
+    if (m->unk70 != 0) {
+        m->unk70->InitPos();
+    }
+    if (!func_0000F3AC(m, kind)) {
+        m->unk70->SetMovie(paf::MiconRCPtr<paf::MovieResource>(0), false);
+        m->unk70->SetMusic(paf::MiconRCPtr<paf::MusicResource>(0));
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 0);
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 1);
+        m->unk70->SetTexture(m->view->GetTexture(D_0002A990), 2);
+        m->unk70->SetTexture(m->view->GetTexture(D_00018430), 3);
+        m->unk70->SetTexture(m->view->GetTexture(D_00018444), 5);
+        m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A688), 6);
+        m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A694), 7);
+        sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020(scePaf_BB3CBD19(m->view, D_00018458, -1)), 8);
+        sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020(scePaf_BB3CBD19(m->view, D_0002A980, -1)), 9);
+    } else {
+        switch (m->unk34) {
+        case 1:
+        case 4:
+        default:
+            m->unk70->SetMovie(paf::MiconRCPtr<paf::MovieResource>(0), false);
+            m->unk70->SetMusic(paf::MiconRCPtr<paf::MusicResource>(0));
+            break;
+        case 0:
+            m->unk70->SetMovie(m->unkC0->unk24, true);
+            m->unk70->SetMusic(m->unkC0->unk28);
+            break;
+        case 2:
+            m->unk70->SetMovie(m->unkC0->unk24, false);
+            m->unk70->SetMusic(paf::MiconRCPtr<paf::MusicResource>(0));
+            break;
+        case 3:
+            m->unk70->SetMovie(m->unkC0->unk24, false);
+            m->unk70->SetMusic(m->unkC0->unk28);
+            break;
+        }
+        m->unk70->SetTexture(m->unkC0->unk18, 0);
+        m->unk70->SetTexture(m->unkC0->unk1C, 1);
+        m->unk70->SetTexture(m->unkC0->unk20, 2);
+        m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A960), 3);
+        m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A970), 5);
+        if (m->unkC0->unk1C.ptr == NULL && m->unkC0->unk18.ptr == NULL) {
+            m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A688), 6);
+            m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A694), 7);
+            sceVshCommonGui_B97EAE7A(m->unk70, func_0000F520(m, kind), 8);
+            sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020(scePaf_BB3CBD19(m->view, D_0002A980, -1)), 9);
+        } else {
+            m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 6);
+            m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 7);
+            sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020((const u16 *) NULL), 8);
+            sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020((const u16 *) NULL), 9);
+        }
+    }
+    m->unk70->Show(150.0f, 0.0f);
+    m->unk70->SetAnimIcon(m->unk5C->GetTexture(D_0002A558), m->unk5C->GetTexture(D_0002A564));
+    if (m->xmbar->curList == (u16) m->unk102_54 && m->xmbar->GetFocusedItemIndex(m->xmbar->curList) == m->unk102_54) {
+        m->unk70->PlayAnimIcon(true);
+    }
+    if (m->unk70->unk28 == 2) { if (m->unk70->unk24 == 0x1000) { s32 col = m->xmbar->curList; m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), false, false, 200.0f, 0.0f); } else { s32 col = m->xmbar->curList; m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), false, true, 200.0f, 0.0f); } } else if (m->unk70->unk24 == 0x1000) { s32 col = m->xmbar->curList; m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), false, false, 200.0f, 0.0f); } else { s32 col = m->xmbar->curList; m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), true, true, 200.0f, 0.0f); }
+    m->unk11C = 1;
+}
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
 #endif
 
 #if FW_VERSION < 201
@@ -3342,8 +3715,157 @@ extern "C" void func_0000FEB8(Unk_D_0003089C *m, s32 kind) {
     m->unk70 = new vsh::ContentInfo(flags, m->view->FindWidget(D_0002A930), m->view->FindWidget(D_0002A950));
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000FF5C);
+void sceVshCommonGui_B97EAE7A(void *, const Str_0000F020 &, s32);
+extern "C" s32 func_0000F448(Unk_D_0003089C *m);
+extern "C" s32 func_000119BC(Unk_D_0003089C *m, s32 kind);
+extern "C" void func_0000FEB8(Unk_D_0003089C *m, s32 kind);
+extern "C" Str_0000F020 func_00011B04(Unk_D_0003089C *m, s32 kind);
+extern "C" VmBarItem *func_0000CB1C(Unk_D_0003089C *m);
+/* show the information panel of the disc: its icon, pictures and sound, or the parental lock pictures */
+extern "C" void func_0000FF5C(Unk_D_0003089C *m) {
+    s32 kind = func_0000F448(m);
+    func_0000FEB8(m, kind);
+    if (m->unk70 != 0 && m->unk70->unk2C) {
+        return;
+    }
+    if (m->unk70 != 0) {
+        m->unk70->SetType(func_000119BC(m, kind) ? 0x100 : 0x1000, 0);
+    }
+    if (m->unk70 != 0) {
+        m->unk70->InitPos();
+    }
+    if (!func_000119BC(m, kind)) {
+        m->unk70->SetMovie(paf::MiconRCPtr<paf::MovieResource>(0), false);
+        m->unk70->SetMusic(paf::MiconRCPtr<paf::MusicResource>(0));
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 0);
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 1);
+        m->unk70->SetTexture(m->view->GetTexture("tex_parental"), 2);
+        m->unk70->SetTexture(m->view->GetTexture("tex_fcs_parental"), 3);
+        m->unk70->SetTexture(m->view->GetTexture("tex_sdw_parental"), 5);
+        m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A688), 6);
+        m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A694), 7);
+        sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020(scePaf_BB3CBD19(m->view, "msgshare_error_parental_lock", -1)), 8);
+        sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020(scePaf_BB3CBD19(m->view, "msgshare_umd", -1)), 9);
+    } else {
+        paf::SurfaceRCPtr<paf::Surface> tex(0);
+        switch (m->unk34) {
+        case 1:
+        case 4:
+        default:
+            m->unk70->SetMovie(paf::MiconRCPtr<paf::MovieResource>(0), false);
+            m->unk70->SetMusic(paf::MiconRCPtr<paf::MusicResource>(0));
+            tex = m->unkC0->unk20.ptr;
+            break;
+        case 0:
+            m->unk70->SetMovie(m->unkC0->unk24, true);
+            m->unk70->SetMusic(m->unkC0->unk28);
+            tex = (m->unkC0->unk24.ptr ? m->view->GetTexture("tex_transparent") : m->unkC0->unk20).ptr;
+            break;
+        case 2:
+            m->unk70->SetMovie(m->unkC0->unk24, false);
+            m->unk70->SetMusic(paf::MiconRCPtr<paf::MusicResource>(0));
+            tex = (m->unkC0->unk24.ptr ? m->view->GetTexture("tex_transparent") : m->unkC0->unk20).ptr;
+            break;
+        case 3:
+            m->unk70->SetMovie(m->unkC0->unk24, false);
+            m->unk70->SetMusic(m->unkC0->unk28);
+            tex = (m->unkC0->unk24.ptr ? m->view->GetTexture("tex_transparent") : m->unkC0->unk20).ptr;
+            break;
+        }
+        m->unk70->SetTexture(tex, 2);
+        m->unk70->SetTexture(m->unkC0->unk18, 0);
+        m->unk70->SetTexture(m->unkC0->unk1C, 1);
+#if FW_VERSION < 152
+        m->unk70->SetTexture(m->unkC0->unk20, 2); /* again, without the choice above; gone in 1.52 */
 #endif
+        m->unk70->SetTexture(m->unk5C->GetTexture("tex_3x3_focus"), 3);
+        m->unk70->SetTexture(m->unk5C->GetTexture("tex_3x3_shadow"), 5);
+        if (m->unkC0->unk1C.ptr == NULL && m->unkC0->unk18.ptr == NULL) {
+            m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A688), 6);
+            m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A694), 7);
+            sceVshCommonGui_B97EAE7A(m->unk70, func_00011B04(m, kind), 8);
+            sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020(scePaf_BB3CBD19(m->view, "msgshare_umd", -1)), 9);
+        } else {
+            m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 6);
+            m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 7);
+            sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020((const u16 *) NULL), 8);
+            sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020((const u16 *) NULL), 9);
+        }
+    }
+    m->unk70->Show(150.0f, 0.0f);
+    m->unk70->SetAnimIcon(m->unk5C->GetTexture(D_0002A558), m->unk5C->GetTexture(D_0002A564));
+    if (func_0000CB1C(m)->unk0 == m->unk102_54) {
+        m->unk70->PlayAnimIcon(true);
+    }
+    if (m->unk70->unk150_2C == 2) {
+        if (m->unk70->unk28 == 0x1000) {
+            s32 col = m->xmbar->curList;
+            m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), false, false, 200.0f, 0.0f);
+        } else {
+            s32 col = m->xmbar->curList;
+            m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), false, true, 200.0f, 0.0f);
+        }
+    } else if (m->unk70->unk28 == 0x1000) {
+        s32 col = m->xmbar->curList;
+        m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), false, false, 200.0f, 0.0f);
+    } else {
+        s32 col = m->xmbar->curList;
+        m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), true, true, 200.0f, 0.0f);
+    }
+    m->unk11C = 1;
+}
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9B0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9C0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9E0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E2FC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9F4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E310);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA00);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA0C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E340);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E350);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E59C);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9B0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9C0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9E0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E2FC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9F4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E310);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA00);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002AA0C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E340);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E350);
+#endif
+
 
 #if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
 void func_0000D354(Unk_D_0003089C *m) {
@@ -3439,7 +3961,7 @@ extern "C" void func_00010C90(Unk_D_0003089C *m) {
 u8 func_0000D5F4(Unk_D_0003089C *m) {
     u8 ret = 0;
     if (m->unk70 != NULL) {
-        ret = m->unk70->unk2C[0];
+        ret = m->unk70->unk2C;
     }
     return ret;
 }
@@ -4160,7 +4682,141 @@ extern "C" s32 func_00011084(u8 *m) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_000110E0);
+extern "C" s32 sceVshCommonUtil_EE5869D8(VmSfo *, const char *, s32 *, s32);
+extern "C" void func_00011664(Unk_D_0003089C *m, VmDiscInfo *info, void *sfo);
+extern "C" s32 sceVshCommonUtil_81B52E61(const char *s);
+extern const char D_0001E2FC[], D_0001E310[], D_0001E340[], D_0001E350[], D_0001E59C[]; /* "TITLE", "UPDATER_VER", "PSP_SYSTEM_VER", "VIDEO_CONTENTS", "MUSIC_VIDEO" */
+/* read the titles, parental levels and system versions of the disc's contents from their PARAM.SFO files */
+extern "C" s32 func_000110E0(Unk_D_0003089C *m, VmDiscInfo *out) {
+    Str_00003E3C path;
+    u16 buf[0x40];
+    char ver[0x10];
+    VmSfo *sfo;
+    if (m->disc.unk102_8 & 0x10) {
+        path = D_0002A5EC;
+        path.Append(D_0002A9E0, sce_paf_private_strlen(D_0002A9E0));
+        sfo = (VmSfo *) operator new(0x10);
+        sceVshCommonUtil_9E7D761E(sfo, path.buf);
+        if (*(u8 *) sfo != 0) {
+            if (sceVshCommonUtil_3088B748(sfo, D_0001E2FC, buf, 0x80) == 0) {
+                out->title = buf;
+            } else {
+                Str_0000F020 *t = &out->title;
+                const u16 *s = scePaf_BB3CBD19(m->view, D_0002AA00, -1);
+                *t = s;
+            }
+            if (sceVshCommonUtil_EE5869D8(sfo, D_0002AA0C, &out->unk14, 4) != 0) {
+                out->unk14 = 0;
+            }
+            if (out->unk14 < 0) {
+                out->unk14 = 11;
+            }
+        }
+        sceVshCommonUtil_0F553311(sfo);
+        operator delete(sfo);
+    }
+    if (m->disc.unk102_8 & 0x40) {
+        path = D_0002A600;
+        path.Append(D_0002A9E0, sce_paf_private_strlen(D_0002A9E0));
+        sfo = (VmSfo *) operator new(0x10);
+        sceVshCommonUtil_9E7D761E(sfo, path.buf);
+        if (*(u8 *) sfo != 0) {
+            if (sceVshCommonUtil_3088B748(sfo, D_0001E2FC, buf, 0x80) == 0) {
+                out->title3 = buf;
+            } else {
+                Str_0000F020 *t = &out->title3;
+                const u16 *s = scePaf_BB3CBD19(m->view, D_0002AA00, -1);
+                *t = s;
+            }
+            if (sceVshCommonUtil_EE5869D8(sfo, D_0002AA0C, &out->unk102_48, 4) != 0) {
+                out->unk102_48 = 0;
+            }
+            if (out->unk102_48 < 0) {
+                out->unk102_48 = 11;
+            }
+            s32 v;
+            if (sceVshCommonUtil_EE5869D8(sfo, D_0001E340, (s32 *) ver, 8) == 0 && (v = sceVshCommonUtil_81B52E61(ver)) != -0x42F) {
+                out->unk150_54 = v;
+            } else {
+                out->unk150_54 = 100;
+            }
+#if FW_VERSION == 152
+            if (m->disc.unk102_8 & 0x20) {
+                out->unk102_50 = 0;
+            } else if (sceVshCommonUtil_EE5869D8(sfo, D_0001E59C, &out->unk102_50, 4) != 0) {
+                out->unk102_50 = 0;
+            } else if (out->unk102_50 == 1) {
+                out->unk102_50 = 8;
+            } else {
+                out->unk102_50 = 0;
+            }
+#endif
+        }
+        sceVshCommonUtil_0F553311(sfo);
+        operator delete(sfo);
+    }
+    if (m->disc.unk102_8 & 0x20) {
+        path = D_0002A590;
+        path.Append(D_0002A9E0, sce_paf_private_strlen(D_0002A9E0));
+        sfo = (VmSfo *) operator new(0x10);
+        sceVshCommonUtil_9E7D761E(sfo, path.buf);
+        if (*(u8 *) sfo != 0) {
+            if (sceVshCommonUtil_3088B748(sfo, D_0001E2FC, buf, 0x80) == 0) {
+                out->title2 = buf;
+            } else {
+                Str_0000F020 *t = &out->title2;
+                const u16 *s = scePaf_BB3CBD19(m->view, D_0002AA00, -1);
+                *t = s;
+            }
+            if (sceVshCommonUtil_EE5869D8(sfo, D_0002AA0C, &out->unk102_30, 4) != 0) {
+                out->unk102_30 = 0;
+            }
+            if (out->unk102_30 < 0) {
+                out->unk102_30 = 11;
+            }
+            s32 v;
+            if (sceVshCommonUtil_EE5869D8(sfo, D_0001E340, (s32 *) ver, 8) == 0 && (v = sceVshCommonUtil_81B52E61(ver)) != -0x42F) {
+                out->unk150_38 = v;
+            } else {
+                out->unk150_38 = 100;
+            }
+            if (sceVshCommonUtil_EE5869D8(sfo, D_0001E350, &out->unk102_38, 4) != 0) {
+                out->unk102_38 = 0;
+            } else if (out->unk102_38 != 1) {
+                out->unk102_38 = 0;
+            }
+        }
+        sceVshCommonUtil_0F553311(sfo);
+        operator delete(sfo);
+    }
+    if (out->unk102_8 & 0x80) {
+        out->unk28 = true;
+        Str_00003E3C p; p = D_0002A9C0;
+        p.Append(D_0002A9E0, sce_paf_private_strlen(D_0002A9E0));
+        sfo = (VmSfo *) operator new(0x10);
+        sceVshCommonUtil_9E7D761E(sfo, p.buf);
+        if (*(u8 *) sfo != 0) {
+            if (sceVshCommonUtil_3088B748(sfo, D_0001E2FC, buf, 0x80) == 0) {
+                out->unk1C = buf;
+                p = D_0002A9C0;
+                p.Append(D_0002A9F4, sce_paf_private_strlen(D_0002A9F4));
+                SceIoStat st;
+                if (sceIoGetstat(p.buf, &st) == 0 && sceVshCommonUtil_EE5869D8(sfo, D_0001E310, (s32 *) ver, 8) == 0) {
+                    s32 v = sceVshCommonUtil_81B52E61(ver);
+                    if (v != -0x42F) {
+                        out->unk150_6C = v;
+                        func_00011664(m, out, sfo);
+                        out->unk28 = false;
+                    }
+                }
+            }
+        }
+        sceVshCommonUtil_0F553311(sfo);
+        operator delete(sfo);
+    }
+    out->unk4 = m->unkB8->unk60();
+    return 0;
+}
 
 /* read the titles "TITLE_0" to "TITLE_11" of the disc's parameters */
 extern "C" void func_00011664(Unk_D_0003089C *m, VmDiscInfo *info, void *sfo) {
@@ -4763,7 +5419,84 @@ extern "C" void func_0000DFC0(Unk_D_0003089C *m, s32 kind) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000CAFC);
+void sceVshCommonGui_B97EAE7A(void *, const Str_0000F020 &, s32);
+extern "C" s32 func_0000F448(Unk_D_0003089C *m);
+extern "C" s32 func_0000F3AC(Unk_D_0003089C *m, s32 kind);
+extern "C" void func_0000DFC0(Unk_D_0003089C *m, s32 kind);
+extern "C" Str_0000F020 func_0000F520(Unk_D_0003089C *m, s32 kind);
+/* show the information panel of the disc: its icon, pictures and sound, or the parental lock pictures */
+void func_0000CAFC(Unk_D_0003089C *m) {
+    s32 kind = func_0000F448(m);
+    func_0000DFC0(m, kind);
+    if (m->unk70 != 0 && m->unk70->unk2C) {
+        return;
+    }
+    if (m->unk70 != 0) {
+        m->unk70->SetType(func_0000F3AC(m, kind) ? 0x100 : 0x1000, 0);
+    }
+    if (m->unk70 != 0) {
+        m->unk70->InitPos();
+    }
+    if (!func_0000F3AC(m, kind)) {
+        m->unk70->SetMovie(paf::MiconRCPtr<paf::MovieResource>(0), false);
+        m->unk70->SetMusic(paf::MiconRCPtr<paf::MusicResource>(0));
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 0);
+        m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 1);
+        m->unk70->SetTexture(m->view->GetTexture(D_0002A990), 2);
+        m->unk70->SetTexture(m->view->GetTexture(D_00018430), 3);
+        m->unk70->SetTexture(m->view->GetTexture(D_00018444), 5);
+        m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A688), 6);
+        m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A694), 7);
+        sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020(scePaf_BB3CBD19(m->view, D_00018458, -1)), 8);
+        sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020(scePaf_BB3CBD19(m->view, D_0002A980, -1)), 9);
+    } else {
+        switch (m->unk34) {
+        case 1:
+        case 4:
+        default:
+            m->unk70->SetMovie(paf::MiconRCPtr<paf::MovieResource>(0), false);
+            m->unk70->SetMusic(paf::MiconRCPtr<paf::MusicResource>(0));
+            break;
+        case 0:
+            m->unk70->SetMovie(m->unkC0->unk24, true);
+            m->unk70->SetMusic(m->unkC0->unk28);
+            break;
+        case 2:
+            m->unk70->SetMovie(m->unkC0->unk24, false);
+            m->unk70->SetMusic(paf::MiconRCPtr<paf::MusicResource>(0));
+            break;
+        case 3:
+            m->unk70->SetMovie(m->unkC0->unk24, false);
+            m->unk70->SetMusic(m->unkC0->unk28);
+            break;
+        }
+        m->unk70->SetTexture(m->unkC0->unk18, 0);
+        m->unk70->SetTexture(m->unkC0->unk1C, 1);
+        m->unk70->SetTexture(m->unkC0->unk20, 2);
+        m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A960), 3);
+        m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A970), 5);
+        if (m->unkC0->unk1C.ptr == NULL && m->unkC0->unk18.ptr == NULL) {
+            m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A688), 6);
+            m->unk70->SetTexture(m->unk5C->GetTexture(D_0002A694), 7);
+            sceVshCommonGui_B97EAE7A(m->unk70, func_0000F520(m, kind), 8);
+            sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020(scePaf_BB3CBD19(m->view, D_0002A980, -1)), 9);
+        } else {
+            m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 6);
+            m->unk70->SetTexture(paf::SurfaceRCPtr<paf::Surface>((paf::Surface *) NULL), 7);
+            sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020((const u16 *) NULL), 8);
+            sceVshCommonGui_B97EAE7A(m->unk70, Str_0000F020((const u16 *) NULL), 9);
+        }
+    }
+    m->unk70->Show(150.0f, 0.0f);
+    m->unk70->SetAnimIcon(m->unk5C->GetTexture(D_0002A558), m->unk5C->GetTexture(D_0002A564));
+    if (m->xmbar->curList == (u16) m->unk102_54 && m->xmbar->GetFocusedItemIndex(m->xmbar->curList) == m->unk102_54) {
+        m->unk70->PlayAnimIcon(true);
+    }
+    if (m->unk70->unk28 == 2) { if (m->unk70->unk24 == 0x1000) { s32 col = m->xmbar->curList; m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), false, false, 200.0f, 0.0f); } else { s32 col = m->xmbar->curList; m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), false, true, 200.0f, 0.0f); } } else if (m->unk70->unk24 == 0x1000) { s32 col = m->xmbar->curList; m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), false, false, 200.0f, 0.0f); } else { s32 col = m->xmbar->curList; m->xmbar->CloseUp(col, m->xmbar->GetFocusedItemIndex(-1), true, true, 200.0f, 0.0f); }
+    m->unk11C = 1;
+}
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A9A4);
 
 void func_0000D354(Unk_D_0003089C *m) {
     s32 col = m->xmbar->curList;
@@ -4803,7 +5536,7 @@ extern "C" void func_0000EC78(Unk_D_0003089C *m) {
 u8 func_0000D5F4(Unk_D_0003089C *m) {
     u8 ret = 0;
     if (m->unk70 != NULL) {
-        ret = m->unk70->unk2C[0];
+        ret = m->unk70->unk2C;
     }
     return ret;
 }
@@ -5926,9 +6659,9 @@ s32 VmMainC0::LoadMicon(s32 kind, const char **pathPtr, s32 maxSize) {
         if ((s64)maxSize < st.st_size) {
             return -0x3F5;
         }
-        paf::MiconRCPtr<Mp_000094E4> *slot = &unk24;
+        paf::MiconRCPtr<paf::MovieResource> *slot = &unk24;
         MpObjECAC *obj = new MpObjECAC(&D_0002ABE0, *pathPtr);
-        *slot = (Mp_000094E4 *)obj;
+        *slot = (paf::MovieResource *)obj;
         if (slot->ptr == 0) {
             flags[kind] = 0;
             return -0x3F6;
@@ -5948,9 +6681,9 @@ s32 VmMainC0::LoadMicon(s32 kind, const char **pathPtr, s32 maxSize) {
         if ((s64)maxSize < st.st_size) {
             return -0x3F5;
         }
-        paf::MiconRCPtr<Mp_00009514> *slot = &unk28;
+        paf::MiconRCPtr<paf::MusicResource> *slot = &unk28;
         MpObjECAC *obj = new MpObjECAC(&D_0002ABD0, *pathPtr);
-        *slot = (Mp_00009514 *)obj;
+        *slot = (paf::MusicResource *)obj;
         if (slot->ptr == 0) {
             flags[kind] = 0;
             return -0x3F6;

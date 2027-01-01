@@ -366,7 +366,22 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00025148);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00025160);
 
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000E458);
+extern "C" void func_0000E4D8(paf::PhWidget *w, paf::PhTimer *t, int n, SuPageCtx *ctx);
+extern const float D_00021BC8; /* 166.7 */
+/* the confirmation dialog was answered: tell its owner when it is gone */
+extern "C" void func_0000E458(s32 answer, SuPageCtx *ctx) {
+    if (ctx == 0) {
+        return;
+    }
+    func_0000C860(ctx->unk2C);
+    ctx->unk2C->unk150_14 = answer;
+    paf::PhWidget *w = ctx->host->vslot3C();
+    if (unlikely(w != 0)) {
+        w->SetTimeout(0xCF, D_00021BC8, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000E4D8, ctx);
+    }
+}
+
+INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021BC8);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_013D18", D_00021BDC);
 
@@ -447,7 +462,28 @@ extern "C" s32 func_0000E578(SuPageCtx *o, paf::SurfaceRCPtr<paf::Surface> *out,
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000E898);
+extern "C" void func_0000E898(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj) {
+    s32 idx = -1;
+    Class_00025348 *l = (Class_00025348 *) obj->pageMgr;
+    if (obj->list->itemCount != 0) {
+        idx = obj->list->curIndex;
+    }
+    void *r = func_00016C7C(l, idx);
+    if (r != 0 && func_0000BA10((SuStateObj *) r) != 0) {
+        SdPreviewLoader *p = obj->pageMgr->unk50;
+        if (func_0000BA10((SuStateObj *) p) != 0) {
+            s32 cur = ((SuStateObj *) p)->unk10;
+            s32 focus = -1;
+            if (obj->list->itemCount != 0) {
+                focus = obj->list->curIndex;
+            }
+            if (cur == focus) {
+                func_0000CC04(w, (SuCC04Obj *) obj);
+                w->KillTimerCB(0xCA);
+            }
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1066,7 +1102,31 @@ void func_00014428(const paf::DateTime *t, s32 unused, VWStr *out) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_013D18", func_0000F090);
+extern "C" void func_0000F1C0(s32, Ctx_D48C *ctx, s32 size);
+extern "C" void func_0000F090(paf::PhWidget *w, paf::PhTimer *, int, struct Ctx_D338 *ctx) {
+    Class_00025348 *mgr = (Class_00025348 *)ctx->f20;
+    s32 idx = ctx->f38->getIdx();
+    Elem_D338 *e = (Elem_D338 *)func_00016C7C(mgr, idx);
+    if (e == 0) return;
+    Data_D338 *d = e->f1C;
+    if (d == 0) return;
+    if (func_0000ABD8((SuStateObj *)(ctx->f18)) != 0) goto stop;
+    if (ctx->b51 != 0) goto stop;
+    {
+        s32 cur = ctx->f20->f50->f10;
+        if (cur != ctx->f38->getIdx()) goto stop;
+    }
+    if (func_0000BA10((SuStateObj *)(ctx->f20->f50)) == 0) return;
+    if (func_0000BA10((SuStateObj *)(e)) == 0) return;
+    if (d->f10 != 1) goto stop;
+    if (ctx->b50 != 0 && d->bA30 != 0 && ctx->b50 < d->bA30) goto stop;
+    if (w != 0) {
+        s32 size = ctx->f20->f50->f18;
+        func_0000F1C0((s32)w, (Ctx_D48C *)ctx, size);
+   }
+stop:
+    w->KillTimerCB(0xCC);
+}
 #endif
 
 #if FW_VERSION == 152

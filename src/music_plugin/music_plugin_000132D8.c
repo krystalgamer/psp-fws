@@ -905,14 +905,12 @@ s32 func_0001461C(void) {
 s32 func_00015B4C(void) {
     return Job_isCanceled() != 0;
 }
-
 #endif
 
 #if FW_VERSION == 150
 s32 func_00015C3C(s32 arg0) {
     return Job_isCanceled() != 0;
 }
-
 #endif
 
 #if FW_VERSION < 150
@@ -1485,9 +1483,6 @@ extern "C" WStr15A64 func_00015A64(Obj155E8 *db, s32 item, s32 kind, s32 max) {
 #endif
 
 #if FW_VERSION == 152
-
-
-
 struct MediaInfo174A0 {
     s32 unk0;
     const u16 *name4;
@@ -1532,9 +1527,6 @@ extern "C" s32 func_00015BAC(s32 arg0, s32 arg1, u8 arg2) {
 #endif
 
 #if FW_VERSION == 150
-
-
-
 struct MediaInfo174A0 {
     s32 unk0;
     const u16 *name4;
@@ -1583,9 +1575,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_000132D8", D_0005CD0C);
 #endif
 
 #if FW_VERSION == 103
-
-
-
 extern const char D_0005FB60[];
 
 struct MediaInfo174A0 {

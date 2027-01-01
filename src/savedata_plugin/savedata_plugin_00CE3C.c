@@ -1203,19 +1203,107 @@ s32 func_0000D630(const u16 *p, const u16 *q)
 }
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B0CC);
+extern "C" s32 sce_paf_private_strncmp(const char *, const char *, s32);
+/* the entry of the list with the save name `name`, 0 if there is none */
+extern "C" s32 func_0000B0CC(SuTable10 *t, const char *name, s32 size) {
+    s32 i;
+    if (name == 0 || size == 0) {
+        return 0x80103008;
+    }
+    for (i = 0; i < size; i++) {
+        if (name[i] == 0) {
+            break;
+        }
+    }
+    if (i == size) {
+        return 0x80103008;
+    }
+    s32 len = i;
+    for (i = 0; i < t->count; i++) {
+        if (t->buf[i].unk30 != 0 && sce_paf_private_strncmp((const char *) t->buf[i].unk30, name, len) == 0) {
+            return i;
+        }
+    }
+    return 0;
+}
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B1A4);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* the newest (or oldest) entry of the list; `used`: for the oldest, only entries with the flag count */
+extern "C" s32 func_0000B1C0(SuTable10 *t, bool newest, bool used) {
+    s32 ret = 0;
+    SuEntry34 *best;
+    s32 i;
+    if (t->buf == 0) {
+        return ret;
+    }
+    if (t->count == 0) {
+        return ret;
+    }
+    s32 want = newest ? 1 : -1;
+    if (used && !newest) {
+        if (t->count == t->unk150_0C) {
+            return ret;
+        }
+        for (i = 0; i < t->count; i++) {
+            if (t->used[i] != 0) {
+                break;
+            }
+        }
+        best = &t->buf[i];
+        for (; i < t->count; i++) {
+            if (t->used[i] == 0) {
+                continue;
+            }
+            SuEntry34 *e = &t->buf[i];
+            s32 r = func_0000D630((const u16 *) best->mtime, (const u16 *) e->mtime);
+            if (r == want) {
+                best = e;
+            } else if (r == 0 && func_0000D5E4(best->name, e->name) == want) {
+                best = &t->buf[i];
+            }
+        }
+    } else {
+        if (used && t->count == t->unk150_0C) {
+            return ret;
+        }
+        best = t->buf;
+        for (i = 1; i < t->count; i++) {
+            SuEntry34 *e = &t->buf[i];
+            s32 r = func_0000D630((const u16 *) best->mtime, (const u16 *) e->mtime);
+            if (r == want) {
+                best = e;
+            } else if (r == 0 && func_0000D5E4(best->name, e->name) == want) {
+                best = &t->buf[i];
+            }
+        }
+    }
+    ret = best - t->buf;
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B38C);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B1C0);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_00CE3C", func_0000B3A8);
+/* the first (or last) entry of the list whose "used" flag is `value` */
+extern "C" s32 func_0000B3A8(SuTable10 *t, bool forward, bool value) {
+    u8 *flags = t->used;
+    if (flags == 0) {
+        return 0;
+    }
+    s32 i;
+    if (forward) {
+        for (i = 0; i < t->count; i++) {
+            if (flags[i] == value) {
+                return i;
+            }
+        }
+    } else {
+        for (i = t->count; i > 0; i--) {
+            if (flags[i - 1] == value) {
+                return i - 1;
+            }
+        }
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201

@@ -516,7 +516,6 @@ extern "C" s32 *func_00016310(s32 *arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4) 
 }
 #endif
 
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_000163DC(s32 arg0, MusicMainObj *arg1) {
     s32 t = arg1->unk0C;

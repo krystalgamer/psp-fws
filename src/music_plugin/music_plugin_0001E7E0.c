@@ -418,7 +418,6 @@ struct Obj1D1F4 {
     s64 val;
 };
 
-
 struct Evt1D1F4 {
 #if FW_VERSION < 150
     u8 pad[0x58];
@@ -427,7 +426,6 @@ struct Evt1D1F4 {
 #endif
     s32 type;
 };
-
 
 struct Self1D1F4 {
     u32 f00;
@@ -479,7 +477,6 @@ struct Obj1D1F4 {
     s64 val;
 };
 
-
 struct Evt1D1F4 {
 #if FW_VERSION < 150
     u8 pad[0x58];
@@ -488,7 +485,6 @@ struct Evt1D1F4 {
 #endif
     s32 type;
 };
-
 
 struct Self1D1F4 {
     u32 f00;
@@ -762,7 +758,6 @@ extern "C" s32 func_0001D56C(void *arg0, void *arg1, s32 arg2) {
     return temp_s0;
 }
 #endif
-
 
 #if FW_VERSION == 103
 extern "C" s32 func_0001C3A4(s32 *, s32, s32 *);
@@ -1081,7 +1076,6 @@ public:
 
 /* imported from paf: the loader fills in its address */
 extern "C" paf::CriticalSection pafCriticalSection;
-
 #endif
 
 #if FW_VERSION < 201
@@ -1115,9 +1109,7 @@ extern "C" s32 func_0001DFA4(s32 arg) {
     D_00061FD9 = 1;
     return 0;
 }
-
 #endif
-
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 /* an entry of the media file tree (only the members used here) */
@@ -1657,7 +1649,6 @@ extern "C" s32 func_0001E3D0(s32 arg0, s32 **arg1) {
 #if FW_VERSION >= 103 && FW_VERSION < 152
 extern "C" s32 func_0001F774(void *umd, s32 minSpeed, s32 maxSpeed);
 #endif
-
 
 #if FW_VERSION >= 103 && FW_VERSION < 152
 void func_0001E42C(MusicThreadCtrl *arg0) {

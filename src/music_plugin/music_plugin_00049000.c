@@ -138,7 +138,6 @@ extern "C" s32 func_000491E8(Src491E8 *arg0, StrBuf491E8 *arg1, s32 *arg2) {
 #endif
 
 #if FW_VERSION == 152
-
 extern "C" s32 func_000491E8(Src491E8 *arg0, StrBuf491E8 *arg1, s32 *arg2) {
     s32 len;
     s32 n;

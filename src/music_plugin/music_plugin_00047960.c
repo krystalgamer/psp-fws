@@ -515,19 +515,16 @@ extern const u32 vtable_hdr_0005FD60[3] = {0, 0, 0};
 #endif
 
 #if FW_VERSION == 152
-
 INCLUDE_ASM("nonmatchings/music_plugin_00047960", func_0004839C);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FD60);
 #endif
 
 #if FW_VERSION == 150
-
 INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FD60);
 #endif
 
 #if FW_VERSION == 103
-
 INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FD60);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00047960", D_0005FD70);

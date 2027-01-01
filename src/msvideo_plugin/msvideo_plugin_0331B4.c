@@ -1595,7 +1595,185 @@ s32 func_000296D0(Obj2A8E4 *arg0) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00034D10);
+s32 Obj34D10::Method_34D10() {
+    u16 numTracks[8];
+    TrackInfo trackInfo;
+    VidDesc34D10 vidDesc;
+    AudDesc34D10 audDesc;
+    EsdsInfo34D10 esdsInfo;
+    u8 vosBuf[0x100];
+    u8 pat[0x10];
+    s32 tmp190;
+    u32 rawDur;
+    void *track;
+    u32 sampleCount;
+    u32 tmp1A0;
+    u32 handler;
+    void *stsd;
+    u32 esdsFlag;
+    u32 descCount;
+    s32 res;
+
+    if (this == 0) {
+        return 1;
+    }
+    if (this->fd < 0) {
+        return 1;
+    }
+    if (func_0002C2CC((VideoStateObj *)(this->mode.f0), (s32)&tmp190, 2) != 0) {
+        return 1;
+    }
+    if (func_0002C154((s32 *)this->mode.f0) != 0) {
+        return 1;
+    }
+    if (func_0002C3E4((s32 *)this->mode.f0, (s32 *)&this->mode.f4) != 0) {
+        return 1;
+    }
+    if (func_0002C41C((s32 *)this->mode.f0, (s32)&rawDur) != 0) {
+        return 1;
+    }
+    if (func_00038A08(rawDur, this->mode.f4, 90000, (s32)&this->mode.f8) != 0) {
+        return 1;
+    }
+    if (func_0002C454((void **)this->mode.f0, numTracks) != 0) {
+        return 1;
+    }
+
+    s32 hasVid;
+    s32 hasAud;
+    hasAud = 0;
+    hasVid = 0;
+    for (u16 idx = 1; idx <= numTracks[0]; idx++) {
+        if (func_00039508(this->mode.f0, idx, &track) != 0) {
+            return 1;
+        }
+        if (func_0002C85C((MsvFile3BAD0 *)track, &sampleCount, &tmp1A0, 5) != 0) {
+            return 1;
+        }
+        if (sampleCount != 1) {
+            continue;
+        }
+        if (func_0002C678((s32)track, (s32 *)&handler) != 0) {
+            return 1;
+        }
+        if (((s32 (*)(void *, s32, void **))func_0002C728)(track, 1, &stsd) != 0) {
+            return 1;
+        }
+        if (handler == 0x76696465) {
+            if (hasVid != 0) {
+                return 5;
+            }
+            hasVid = 1;
+            this->video.table = track;
+            if (func_0002C500((struct Track3B020 *)track, &trackInfo) != 0) {
+                return 1;
+            }
+            if (trackInfo.w8 != 1) {
+                return 5;
+            }
+            if (func_00038A08(trackInfo.w4, this->mode.f4, 90000, (s32)&this->video.unk08_103) != 0) {
+                return 1;
+            }
+            if (func_0002C754((s32)stsd, (s32)&vidDesc) != 0) {
+                return 1;
+            }
+            if (vidDesc.codec0 != 0x6D703476) {
+                return 5;
+            }
+            this->video.width = vidDesc.width8;
+            this->video.w3C = vidDesc.wC;
+            this->video.height = vidDesc.heightA;
+            this->video.w40 = vidDesc.w10;
+            if (func_0002C804((s32)vidDesc.esds4, (s32)&esdsFlag) != 0) {
+                return 1;
+            }
+            if (esdsFlag != 0) {
+                return 5;
+            }
+            if (((s32 (*)(void *, u32 *))func_0002C6FC)(this->video.table, &descCount) != 0) {
+                return 1;
+            }
+            if (descCount >= 2) {
+                return 5;
+            }
+            res = ((s32 (*)(void *, u32 *))func_0002C6A4)(this->video.table, &this->video.last);
+            D_00081288 = this->video.last;
+            if (res != 0) {
+                return 1;
+            }
+            if (func_0002C620((s32)this->video.table, (s32 *)&this->video.timescale) != 0) {
+                return 1;
+            }
+            if (func_0002CB04((s32)stsd, (s32)&esdsInfo) != 0) {
+                return 1;
+            }
+            if (func_0002CB30((s32)stsd, (s32)vosBuf) != 0) {
+                return 1;
+            }
+            sce_paf_private_memset(pat, 0, 4);
+            pat[2] = 1;
+            u32 vosLen = 0;
+            for (u8 *p = vosBuf; p <= vosBuf + esdsInfo.len10 - 4; p++) {
+                if (sce_paf_private_memcmp(p, pat, 4) == 0) {
+                    vosLen = esdsInfo.len10 - (u32)(p - vosBuf);
+                    sce_paf_private_memcpy(this->vos, p, vosLen);
+                    this->vosLen = vosLen;
+                    break;
+                }
+            }
+            if (vosLen == 0) {
+                return 5;
+            }
+        } else if (handler == 0x736F756E) {
+            if (hasAud != 0) {
+                return 5;
+            }
+            hasAud = 1;
+            this->audio.table = track;
+            if (func_0002C500((struct Track3B020 *)track, &trackInfo) != 0) {
+                return 1;
+            }
+            if (trackInfo.w8 != 1) {
+                return 5;
+            }
+            if (func_00038A08(trackInfo.w4, this->mode.f4, 90000, (s32)&this->audio.unk08_103) != 0) {
+                return 1;
+            }
+            if (func_0002C780((s32)stsd, (s32)&audDesc) != 0) {
+                return 1;
+            }
+            if (audDesc.codec0 != 0x6D703461) {
+                return 5;
+            }
+            this->audio.channels = audDesc.ch8;
+            this->audio.rate = audDesc.rateC;
+            if (func_0002C804((s32)audDesc.esds4, (s32)&esdsFlag) != 0) {
+                return 1;
+            }
+            if (esdsFlag != 0) {
+                return 5;
+            }
+            if (((s32 (*)(void *, u32 *))func_0002C6FC)(this->audio.table, &descCount) != 0) {
+                return 1;
+            }
+            if (descCount >= 2) {
+                return 5;
+            }
+            if (((s32 (*)(void *, u32 *))func_0002C6A4)(this->audio.table, &this->audio.last) != 0) {
+                return 1;
+            }
+            if (func_0002C620((s32)this->audio.table, (s32 *)&this->audio.timescale) != 0) {
+                return 1;
+            }
+        }
+    }
+
+    if (func_000367D8(0, this->mode.f4, (s32)this->video.table, 0, &this->video.fC, 0, 0) != 0) {
+        return 1;
+    }
+    res = func_0002E84C((Obj2E84C *)&this->video);
+    return res != 0;
+}
 #endif
 
 #if FW_VERSION == 103

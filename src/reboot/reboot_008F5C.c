@@ -1561,7 +1561,20 @@ s32 func_00009484(void) {
 }
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_00009490);
+s32 func_00009490(void) {
+    s32 i;
+
+    for (i = 0; i < D_0001733C; i++) {
+        UFatUnit *u = &D_00017340[i];
+
+        if (u->flags & 1) {
+            if (func_000099D0(u) < 0)
+                Kprintf("lfatfs.c:%s:fatbuf sync error\n", "sync_all_unit");
+        }
+    }
+    func_0000E028();
+    return 0;
+}
 #else
 s32 buf_read(UFatUnit *unit, s32 offset, u8 *buf, s32 size) {
     UFatBuf *b;
@@ -4277,20 +4290,89 @@ s32 func_0000E830(LFlashSegment *seg, u32 pbn) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000E924);
+static inline s32 WritePhysicalPageExtraOnly(LFlashDev *dev, u32 page, void *extra) {
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000EBA0);
+    func_00011A80(1);
+    ret = sceNandWritePagesRawExtra(page + (dev->pagesPerBlock << 6), NULL, extra, 1);
+    func_00011AB0();
+    if (ret < 0) {
+        Kprintf("lflash.c:%s:sceNand|Write!|Page failed 0x%x\n", "WritePhysicalPageExtraOnly", ret);
+        return ret;
+    }
+    return 0;
+}
 
-INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_000162E8);
+static inline LFlashSegment *PbnToSegment(LFlashDev *dev, u32 pbn) {
+    u32 segno = pbn / 496;
 
-INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00016308);
+    if (segno < dev->nSegments) {
+        return &dev->segments[segno];
+    }
+        Kprintf("lflash.c:%s:pbn 0x%04x, segno %d\n", "PbnToSegment", pbn, segno);
+    return NULL;
+}
 
-INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_0001631C);
+s32 func_0000E924(LFlashDev *dev){
+    u8 extra[0x10];
+    LFlashSegment *seg;
+    u32 newPbn;
+    s32 ret;
+
+    if (dev->unk1D0 != 0xFFFF) {
+        u16 oldPbn = dev->unk1D2;
+        s32 res;
+        func_00010328(extra);
+        extra[0xA] &= ~0x10;
+        res = WritePhysicalPageExtraOnly(dev, oldPbn * dev->pagesPerBlock, extra);
+        if (res < 0) {
+            Kprintf("lflash.c:%s:WritePhysicalPageExtraOnly failed 0x%08x\n", "UpdatingPhysicalBlock", res);
+        }
+        seg = PbnToSegment(dev, dev->unk1D2);
+        if (seg == NULL) {
+            Kprintf("lflash.c:%s:pSeg is NULL, current_pbn 0x%04x\n", "FlushWriteCache", dev->unk1D2);
+            return 0x80270001;
+        }
+retry:
+        {
+            u16 lbn;
+            u32 ppn;
+            u8 *sp;
+
+            newPbn = func_0000FEC8(seg);
+            if (newPbn == 0xFFFF) {
+                return 0x80270001;
+            }
+            func_00011A80(1);
+            ret = func_00011788(newPbn * dev->pagesPerBlock + (dev->pagesPerBlock << 6));
+            func_00011AB0();
+            if (ret < 0) {
+                goto retry;
+            }
+            lbn = dev->unk1D0;
+            ppn = newPbn * dev->pagesPerBlock;
+            ((u8 *)dev->unk1BC)[0xA] |= 0x80;
+            ((u8 *)dev->unk1BC)[0xA] |= 0x60;
+            ((u8 *)dev->unk1BC)[0xA] |= 0x10;
+            ((u8 *)dev->unk1BC)[0xB] = 0xFF;
+            sp = dev->unk1BC;
+            sp[2] = lbn >> 8;
+            sp[3] = lbn;
+            if (WritePhysicalBlock(dev, ppn) < 0) {
+                goto retry;
+            }
+        }
+        func_0000FE18(seg, dev->unk1D0, newPbn);
+        func_0000D754(dev, seg, dev->unk1D2);
+    }
+    dev->unk1D0 = 0xFFFF;
+    dev->unk1D2 = 0xFFFF;
+    return 0;
+}
 
 extern char D_000162E8[];
-
 extern char D_00016308[];
-
+extern char D_0001631C[];
 s32 func_0000FE18(LFlashSegment *seg, u32 lbn, u32 pbn);
 
 static __inline__ u16 SegmentGetPbn(LFlashSegment *seg, u32 lbn) {
@@ -4300,6 +4382,98 @@ static __inline__ u16 SegmentGetPbn(LFlashSegment *seg, u32 lbn) {
     }
     return seg->lpTable[lbn - seg->firstLbn];
 }
+
+static inline s32 SegmentIsInvalidLbn(LFlashSegment *seg, u32 lbn) {
+    if (lbn < seg->firstLbn) {
+        return 1;
+    }
+    if (lbn >= seg->maxLbn) {
+        return 1;
+    }
+    return 0;
+}
+
+s32 func_0000EBA0(LFlashDev *dev, u32 idx, LFlashSegment *seg) {
+    u8 extra[0x10];
+    u8 extra2[0x10];
+    u16 pbn;
+    s32 isBad;
+    s32 lbn;
+    u16 prevPbn;
+
+    func_00010468(seg, idx);
+    for (pbn = seg->firstPbn; pbn < seg->maxPbn; pbn++) {
+        func_00011A80(0);
+        isBad = sceNandIsBadBlock(pbn * dev->pagesPerBlock + (dev->pagesPerBlock << 6));
+        func_00011AB0();
+        if (isBad != 0) {
+            continue;
+        }
+        if (func_0000ED28(dev, pbn * dev->pagesPerBlock, extra) == (s32)0x80230003) {
+            func_0000D754(dev, seg, pbn);
+            continue;
+        }
+        {
+            u32 st = extra[10];
+            if ((st & 0x80) == 0) {
+                Kprintf("lflash.c:%s:BlockStatus %d[0x%x] is NG, %02X %02X %02X %02X\n",
+                        "SegmentCreateLpt", pbn, pbn, extra[2], extra[3], extra[4], extra[5]);
+                continue;
+            }
+            if ((st & 0x60) != 0x60) {
+                Kprintf(D_0001631C, "SegmentCreateLpt", pbn, pbn, extra[2], extra[3], extra[4], extra[5]);
+                Kprintf(D_00015B34, D_00015B54, "SegmentCreateLpt", 0x86A);
+                for (;;) {
+                }
+            }
+        }
+        lbn = func_0000D694((struct Unk_func_0000D694_0 *)extra);
+        if (lbn == 0xFFFF) {
+            func_0000D754(dev, seg, pbn);
+            continue;
+        }
+        if (SegmentIsInvalidLbn(seg, lbn)) {
+            Kprintf("lflash.c:%s:invalid LBN 0x%04x (first 0x%04x, max 0x%04x)\n",
+                    "SegmentCreateLpt", lbn, seg->firstLbn, seg->maxLbn);
+            func_0000D754(dev, seg, pbn);
+            continue;
+        }
+        prevPbn = SegmentGetPbn(seg, lbn);
+        if (prevPbn == 0xFFFF) {
+            func_0000FE18(seg, lbn, pbn);
+        } else {
+            func_0000ED28(dev, prevPbn * dev->pagesPerBlock, extra2);
+            if ((extra[10] & 0x10) != (extra2[10] & 0x10)) {
+                if (pbn < prevPbn) {
+                    func_0000D754(dev, seg, pbn);
+                } else {
+                    Kprintf("lflash.c:%s:->EraseAndFreBlock: 0x%x\n",
+                            "SegmentCreateLpt", prevPbn);
+                    func_0000D754(dev, seg, prevPbn);
+                    func_0000FE18(seg, lbn, pbn);
+                }
+            } else if ((extra[10] & 0x10) != 0) {
+                Kprintf("lflash.c:%s:%04d:->EraseAndFreBlock: X=0x%x\n",
+                        "SegmentCreateLpt", 0x893, pbn);
+                func_0000D754(dev, seg, pbn);
+            } else {
+                Kprintf("lflash.c:%s:%04d:->EraseAndFreBlock: pbn_d=0x%x\n",
+                        "SegmentCreateLpt", 0x897, prevPbn);
+                func_0000D754(dev, seg, prevPbn);
+                func_0000FE18(seg, lbn, pbn);
+            }
+        }
+    }
+    return 0;
+}
+
+INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_000162E8);
+
+INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_00016308);
+
+INCLUDE_RODATA("nonmatchings/reboot_008F5C", D_0001631C);
+
+s32 func_0000FE18(LFlashSegment *seg, u32 lbn, u32 pbn);
 
 u16 func_0000FEC8(LFlashSegment *seg);
 
@@ -4423,7 +4597,45 @@ s32 func_0000F0FC(LFlashDev *dev) {
 #endif
 
 #if FW_VERSION >= 150
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000F2F0);
+s32 func_0000F2F0(LFlashDev *dev) {
+    u32 i;
+    LFlashSegment *seg;
+    s32 ret;
+
+    ret = func_0000E924(dev);
+    if (ret < 0) {
+        Kprintf(D_00015D38, "LFlashUmount", ret);
+    }
+    if (dev->unk1B4 != 0) {
+        dev->unk1B4--;
+        if (dev->unk1B4 != 0) {
+            Kprintf("lflash.c:%s:skip Umount operation %d\n", "LFlashUmount", dev->unk1B4);
+            return 0;
+        }
+    }
+    for (seg = dev->segments, i = 0; i < dev->nSegments; i++, seg++) {
+        if (seg->lpTable != NULL) {
+            seg->lpTable = NULL;
+        }
+    }
+    seg = dev->segments;
+    if (dev->unk1C4 != NULL) {
+        dev->unk1C4 = NULL;
+    }
+    if (dev->unk1C0 != NULL) {
+        dev->unk1C0 = NULL;
+    }
+    if (dev->unk1BC != NULL) {
+        dev->unk1BC = NULL;
+    }
+    if (dev->blockBuf != NULL) {
+        dev->blockBuf = NULL;
+    }
+    if (seg != NULL) {
+        dev->segments = NULL;
+    }
+    return 0;
+}
 
 s32 func_000128FC(u32 ppn);
 
@@ -5372,7 +5584,55 @@ s32 func_00010EC8(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/reboot_008F5C", func_0000FAC4);
+s32 func_0000FAC4(LFlashDev *dev, u32 lpn, u8 *buf) {
+    s32 ret = 0;
+    u16 lbn = LpnToLbn(dev, lpn);
+
+    if (lbn == 0xFFFF) {
+        Kprintf("lflash.c:%s:LpnToLbn failed\n", "WriteLogicalPageWithCache");
+        return 0x80270001;
+    }
+    if (dev->unk1D0 != lbn) {
+        u16 pbn;
+        ret = func_0000E924(dev);
+        if (ret < 0) {
+            Kprintf(D_00015D38, "WriteLogicalPageWithCache", ret);
+            goto end;
+        }
+        pbn = func_0000D6A8(dev, lbn);
+        if (pbn == 0xFFFF) {
+            Kprintf("lflash.c:%s:LbnToPbn failed: lbn=0x%08x\n", "WriteLogicalPageWithCache", lbn);
+            return 0x80270001;
+        }
+        ret = func_0000E668(dev, pbn);
+        if (ret < 0) {
+            switch (ret) {
+            case (s32)0x80230003:
+                Kprintf("lflash.c:%s:SCE_NAND_ERROR_READ_ECCFAILED\n", "WriteLogicalPageWithCache");
+                ret = 0;
+                break;
+            case (s32)0x80230009:
+                Kprintf("lflash.c:%s:SCE_NAND_ERROR_READEXTRA_ECCFAILED\n", "WriteLogicalPageWithCache");
+                ret = 0;
+                break;
+            default:
+                Kprintf("lflash.c:%s:ReadPhysicalBlock failed: 0x%08x\n", "WriteLogicalPageWithCache", ret);
+                break;
+            }
+        }
+        if (ret >= 0) {
+            dev->unk1D0 = lbn;
+            dev->unk1D2 = pbn;
+        }
+        if (ret < 0) {
+            Kprintf("lflash.c:%s:Cannot update write cache\n", "WriteLogicalPageWithCache");
+            goto end;
+        }
+    }
+    func_0000D9E0(dev, lpn % dev->pagesPerBlock, buf);
+end:
+    return ret;
+}
 #endif
 
 #if FW_VERSION >= 150
