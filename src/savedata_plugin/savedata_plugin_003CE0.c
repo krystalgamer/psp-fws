@@ -947,7 +947,22 @@ void func_00004C98(paf::PhWidget *w, void *arg) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_003CE0", func_00004F68);
+extern "C" void func_00004F68(paf::PhWidget *w, paf::PhTimer *t, int id, SuPageCtx *o) {
+    if (o == 0) {
+        w->KillTimerCB(0xD4);
+        return;
+    }
+    if (likely(func_0000CA3C(o->pageMgr->unk58) == 0)) return;
+#if FW_VERSION == 102
+    if (func_00003214(o->pageMgr->unk58) == 0) {
+        w->KillTimerCB(0xD4);
+        return;
+    }
+#endif
+    void *gui = (void *) o->pageMgr->unk58->unk1C;
+    sceVshCommonGui_1BCCB74A(gui, 200.0f, 0.0f);
+    w->KillTimerCB(0xD4);
+}
 
 void func_00004D70(paf::PhWidget *w, void *arg) {
     if (w == NULL || arg == NULL) {

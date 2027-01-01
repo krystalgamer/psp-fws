@@ -924,7 +924,30 @@ extern "C" void func_000009C8(s32 a, SuEventArg *ev) {
     func_0000BDF0((SuJobCtx *)jobMgr, (void (*)(void *, void *)) func_00001ED0, D_00022EE0, NULL);
 }
 #else
+#if FW_VERSION == 103
+extern "C" void func_00006254(paf::PhWidget *w);
+extern "C" void func_00004670(paf::PhWidget *w, void *o, s32 x);
+/* cancel on the list: close the page */
+extern const char s_snd_cancel[];
+const char s_snd_cancel[] = "snd_cancel";
+extern "C" void func_000009C8(s32 a, SuEventArg *ev) {
+    if ((ev->flags >> 8) & 0x80) return;
+    if (D_00022EE0->unk102_60 != 0) return;
+    D_00022EE0->unk102_60 = 1;
+    func_00006254((paf::PhWidget *) a);
+    D_00022EE0->host->GetView28()->PlaySound(s_snd_cancel);
+    func_00004670((paf::PhWidget *) a, D_00022EE0, 1);
+    SuPageCtx *ctx = D_00022EE0;
+    paf::PhXmList *list = ctx->list;
+    SuListPage *page = ctx->pageMgr;
+    s32 focus = list->itemCount != 0 ? list->curIndex : -1;
+    void *jobMgr = D_00022EE0->jobMgr;
+    page->unk04 = focus;
+    func_0000BDF0((SuJobCtx *)jobMgr, (void (*)(void *, void *)) func_00001ED0, D_00022EE0, NULL);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000009C8);
+#endif
 #endif
 #endif
 
@@ -1093,7 +1116,7 @@ namespace vsh {
 void BusyIcon_Inc();
 }
 extern "C" void sceVshCommonGui_01B60A5C(s32 gui, float time, float delay);
-#if FW_VERSION < 150
+#if FW_VERSION == 100
 extern "C" s32 func_00000ED0(struct Obj0ED0 *a0, s32 a1);
 #else
 extern "C" s32 func_00000ED0(SuPageCtx *ctx, s32 job);
@@ -1301,7 +1324,27 @@ extern "C" s32 func_00000ED0(SuPageCtx *ctx, s32 job) {
     return func_00009F38((SuEntryTable *) ctx->table, func_000010A0, job);
 }
 #else
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" s32 func_00009F38(SuEntryTable *table, s32 (*isCanceled)(s32), s32 job);
+/* the job that reads the entry names */
+extern "C" s32 func_00000ED0(SuPageCtx *ctx, s32 job) {
+    if (ctx == 0) {
+        return -1;
+    }
+    if (Job_isCanceled(job) != 0) {
+        return -1;
+    }
+    if (ctx->unk24->unk04 == 0) {
+        return 0x80101001;
+    }
+    if (Job_isCanceled(job) != 0) {
+        return -1;
+    }
+    return func_00009F38((SuEntryTable *) ctx->table, func_000010A0, job);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000ED0);
+#endif
 #endif
 #endif
 
@@ -1310,6 +1353,10 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000ED0);
 static inline void SetJobState(void *jobMgr, s32 job, s32 state) {
     func_0000E554((struct SdMgrE554 *) jobMgr, (void *) job, state);
 }
+
+#if FW_VERSION >= 103
+static inline void SetBusy(SuAskDialog *dlg, bool on) { func_0000F778(dlg, on); }
+#endif
 
 static inline void FadeInList(paf::PhXmList *list, float time) {
     list->ShowFade(time, 1, 0);
@@ -1364,7 +1411,6 @@ extern const float D_00020894 = 200.0f;
 extern "C" void func_00001820(SuPageCtx *o, s32 err);
 extern "C" void func_000013A0(s32 err, SuPageCtx *ctx, s32 job, s32 res);
 extern "C" s32 func_00000DC0(paf::PhXmList *l, float t);
-static inline void SetBusy(SuAskDialog *dlg, bool on) { func_0000F778(dlg, on); }
 /* the entry names are read: fill the list and go on with the previews, or report the error */
 extern "C" void func_00000F54(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
     SetBusy(ctx->unk2C, false);
@@ -1404,7 +1450,54 @@ extern "C" void func_00000F54(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
     func_00000DC0(shown, 200.0f);
 }
 #else
+#if FW_VERSION == 103
+extern "C" void func_00001610(SuPageCtx *ctx, s32 err);
+extern "C" s32 func_00000DC0(paf::PhXmList *l, float t);
+/* the entry names are read: fill the list and go on with the rest, or report the error */
+extern "C" void func_00000F54(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
+#if FW_VERSION == 102
+    vsh::BusyIcon_Dec();
+#else
+    SetBusy(ctx->unk2C, false);
+#endif
+    SetJobState(ctx->jobMgr, job, 3);
+    if (ctx->unk51 != 0) return;
+    if (err != 0) return;
+    if (res < 0) {
+        func_00001610(ctx, res);
+        return;
+    }
+    s32 n = func_00009FAC((SuStateObj *) D_00022EE0->table);
+    SuListPage *page = ctx->pageMgr;
+    n = __builtin_allegrex_min(n, ctx->list->unk334);
+    func_000103B8((SpJob3C_271 *) page, n);
+    ctx->list->SetItemType(7, 0xFFFF);
+    ctx->list->SetVisible(1, 0.0f);
+    paf::PhXmList *list = ctx->list;
+    list->SetItemNum(func_00009FAC((SuStateObj *) D_00022EE0->table));
+    FadeInList(ctx->list, 200.0f);
+    s32 row = ctx->pageMgr->unk04;
+    if (row != -1) {
+        if ((s32) ctx->unk54 == func_00000960(ctx)) {
+            ctx->list->Redraw(row);
+        }
+    }
+#if FW_VERSION == 102
+    vsh::BusyIcon_Inc();
+#else
+    SetBusy(ctx->unk2C, true);
+#endif
+    void *jobMgr = ctx->jobMgr;
+    s32 refreshJob = Job_Start(0, (M2C_UNK *) func_00001340, D_00022EE0, -1, -1, (M2C_UNK *) func_0000150C);
+    func_0000E500(jobMgr, refreshJob);
+    SetJobState(ctx->jobMgr, refreshJob, 2);
+    func_000022C8(3);
+    paf::PhXmList *shown = ctx->list;
+    func_00000DC0(shown, 200.0f);
+}
+#else
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_00000F54);
+#endif
 #endif
 #endif
 
@@ -1554,7 +1647,21 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_000013A0);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000150C);
+extern "C" const char D_00021A1C[];
+extern "C" void func_0000150C(s32 err, SuPageCtx *ctx, s32 job, s32 res) {
+    SetBusy(ctx->unk2C, false);
+    SetJobState(ctx->jobMgr, job, 3);
+    if (ctx->unk51 != 0) return;
+    if (err != 0) return;
+    if (res < 0) return;
+    paf::PhWidget *root = (paf::PhWidget *) ctx->host->GetView24()->PageRoot((const char *) &D_0002197C);
+    paf::PhWidget *w = root->FindChild(D_00021A1C, 0);
+    if (w != NULL) {
+        ctx->pageMgr->v10(w);
+        SuListPage *page = ctx->pageMgr;
+        func_00006048(page);
+    }
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -1719,7 +1826,41 @@ INCLUDE_ASM("nonmatchings/savedata_plugin", func_0000150C);
 INCLUDE_ASM("nonmatchings/savedata_plugin", func_000012E4);
 #endif
 
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_00001610);
+#if FW_VERSION == 102
+extern "C" void func_000012E4(SuPageCtx *ctx);
+#define EMPTY func_000012E4
+#else
+extern "C" void func_00001498(SuPageCtx *ctx);
+#define EMPTY func_00001498
+#endif
+extern "C" void func_00002338(void);
+/* show an error text in place of the list */
+extern "C" void func_00001610(SuPageCtx *ctx, s32 err) {
+#if FW_VERSION >= 103
+    func_00002338();
+#endif
+    ctx->list->SetItemType(7, 0xFFFF);
+    paf::PhXmList *l = ctx->list;
+    l->vfunc54(1, 0.0f);
+    l->KillTimerCB(0x1000003);
+    ctx->list->SetItemNum(1);
+    ctx->list->vfunc6C(0x30, 4);
+    l = ctx->list;
+    l->SetPos(vec4(-58.0f, 0.0f, 0.0f, 1.0f));
+    ctx->list->SetLabelAlpha(1.0f, 200.0f, 0.0f);
+    EMPTY(ctx);
+    func_000022C8(1);
+    VWStr1258 str;
+    if (err == (s32) 0x80101001) {
+        str.s.Assign((const u16 *) scePaf_BB3CBD19((s32) ctx->host->GetView24(), (M2C_UNK *) D_00021A30, -1));
+    } else if (err == (s32) 0x80102101) {
+        str.s.Assign((const u16 *) scePaf_BB3CBD19((s32) ctx->host->GetView24(), (M2C_UNK *) D_00020800, -1));
+    }
+    if (str.s.len != 0) {
+        ctx->list->vfuncB0(&str, 4);
+    }
+    ctx->list->ShowFade(200.0f, true, 0);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1996,7 +2137,7 @@ void func_00001DE4(s32 arg0, SuEventArg *arg1) {
     if ((arg1->flags >> 8) & 0x80) {
 
     } else {
-        func_000009C8(arg0, (s32) arg1);
+        func_000009C8(arg0, arg1);
     }
 }
 #endif
@@ -2210,7 +2351,27 @@ extern "C" void func_000020C8(paf::PhWidget *w, paf::PhTimer *t, int id, void *a
     w->SetInterval(0x1F5, 16.0f, func_000020FC, arg);
 }
 
-INCLUDE_ASM("nonmatchings/savedata_plugin", func_000020FC);
+extern "C" void func_00002338(void);
+extern s32 D_00023148;
+extern "C" s32 func_00006464(SuListPage *page);
+/* wait (at most 50 rounds) until the page is idle, then close everything */
+extern "C" void func_000020FC(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
+    if (arg == 0) {
+        return;
+    }
+    if (func_00006464(((SuPageCtx *) arg)->pageMgr) == 0) {
+        if (++D_00023148 > 50) {
+            goto close;
+        }
+        return;
+    }
+close:
+    func_00002338();
+    func_00005EF8((Class_00020CB8 *) ((SuPageCtx *) arg)->pageMgr);
+    func_0000D214((SuEntryTable *) ((SuPageCtx *) arg)->table);
+    ((SuPageCtx *) arg)->host->vslot14(2);
+    func_000007B4(arg);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

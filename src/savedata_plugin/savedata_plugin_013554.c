@@ -61,12 +61,12 @@ s32 func_00013554(const char *name, s32 chunk) {
 }
 #endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00013C44);
-#endif
-
-#if FW_VERSION == 103
+extern "C" s32 func_00013C44(SuRdr *p, void *buf, s32 unused2, s32 unused3) {
+#else
 extern "C" s32 func_00013C44(SuRdr *p, void *buf) {
+#endif
     SuRdr save;
     char dir[0xE0];
     char path[0x100];

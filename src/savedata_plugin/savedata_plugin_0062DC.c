@@ -617,7 +617,29 @@ extern "C" s32 func_00007A48(SuPageCtx *ctx, s32 job) {
 
 #if FW_VERSION == 103
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007630);
+/* the job that loads the save data under the focus */
+extern "C" s32 func_00007630(SuPageCtx *ctx, s32 job) {
+    if (ctx == 0) {
+        return -1;
+    }
+    if (Job_isCanceled(job) != 0) {
+        return 0;
+    }
+    if (ctx->unk24->unk1C & 1) {
+        return 0x80105005;
+    }
+    Class_000227B8Ex *page = (Class_000227B8Ex *) ctx->pageMgr;
+    SdSaveEntry *entry = ((SuListItem *) func_00012CB4(page, ListFocus(ctx->list)))->entry;
+    s32 a, b;
+    func_0000978C(entry, &a, &b);
+    if (b == 1) {
+        s32 size = ctx->pageMgr->unk50->unk18;
+        if (func_00009B04((SuStateObj *) ctx->unk24, size) == 0) {
+            return 0x80105002;
+        }
+    }
+    return func_000096D8((SdSaveParam *) entry);
+}
 #endif
 
 #if FW_VERSION == 102
@@ -1704,7 +1726,24 @@ extern "C" s32 func_00007E9C(SuPageCtx *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00007E9C);
+/* the job that deletes the save data under the focus */
+extern "C" s32 func_00007E9C(SuPageCtx *ctx, s32 job) {
+    if (ctx == NULL) return -1;
+    if (Job_isCanceled(job) != 0) return -1;
+    SuListItem *item = func_00012D18(ctx->pageMgr);
+    if (item == 0) return -1;
+    if (Job_isCanceled(job) != 0) return -1;
+    SdSaveParam *param = (SdSaveParam *) item->entry;
+    if (param != 0) {
+#if FW_VERSION == 102
+        vsh::PowerLock lock;
+#else
+        vsh::PowerLock lock(0);
+#endif
+        func_000098B8(param);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201

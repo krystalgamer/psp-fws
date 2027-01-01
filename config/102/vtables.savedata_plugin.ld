@@ -162,3 +162,4 @@ _ZN10SdListE5545eraseE10SdIterE554 = func_0000CB0C;
 func_0000692C = func_00005FCC;
 func_0000E924 = func_0000D7B0;
 func_00007900 = func_00008550;
+sceVshCommonGui_1BCCB74A = _ZN3vsh11ContentInfo4ShowEff;

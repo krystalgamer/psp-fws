@@ -1,5 +1,5 @@
 /* cflags: -O2 -ffunction-sections */
-/* cflags[150,152]: -O2 -ffunction-sections -fno-merge-constants */
+/* cflags[103,150,152]: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 /* cst4[100]: first */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -333,7 +333,23 @@ extern "C" s32 func_00006760(SuListPage *page) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00006464);
+extern "C" void func_00006254(paf::PhWidget *w);
+extern const char D_00021958[]; /* "page_listdata" */
+extern "C" s32 func_00011728(SuListPage *page);
+/* nothing is being loaded for the page any more */
+extern "C" s32 func_00006464(SuListPage *page) {
+    paf::PhWidget *root = page->ctx->host->GetView24()->PageRoot(D_00021958);
+    if (root != 0) {
+        func_00006254(root);
+    }
+    if (func_0000CA3C((SuStateObj *) page->unk50) == 0 && page->unk50->state != 0) {
+        return 0;
+    }
+    if (func_00011728(page) == 0) {
+        return 0;
+    }
+    return (page->unk58->unk08 & 6) == 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -589,7 +605,33 @@ void func_000060B4(paf::PhWidget *w, s32 a1, s32 a2, SuListPage *ctx) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000060B4);
+#if FW_VERSION == 102
+#define PREVIEW_INTERVAL D_00021F98
+#else
+#define PREVIEW_INTERVAL 16.0f
+#endif
+/* the focus rested on an entry for a while: load its pictures */
+void func_000060B4(paf::PhWidget *w, s32 a1, s32 a2, SuListPage *page) {
+    SuPageCtx *o = page->ctx;
+    s32 idx = o->list->GetFocus();
+    if (page->unk54 == idx) return;
+    w->KillTimerCB(0xCC);
+    if (o->unk51 != 0) return;
+    if (func_0000BC04((SuStateObj *) o->jobMgr) != 0) return;
+#if FW_VERSION >= 103
+    if (o->unk53 != 0) return;
+#endif
+    page->unk54 = idx;
+    if (page->unk58 != 0) {
+        func_000040D0(page->unk58);
+        func_0000328C((Class_00022578 *) page->unk58, (s32) func_0000A958(o->table, idx), idx);
+        w->SetInterval(0x78, PREVIEW_INTERVAL, func_000061EC, page);
+    }
+    page->unk50->Start(o, func_0000A958(o->table, idx), idx);
+    float t = PREVIEW_INTERVAL;
+    w->SetInterval(0x65, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000CFC4, page->unk50);
+    w->SetInterval(0xCC, t, func_0000E364, o);
+}
 
 #endif
 
@@ -603,8 +645,11 @@ extern "C" void func_000061EC(paf::PhWidget *w, s32 a, s32 b, SuPageCtx *o) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00020CB8_hdr);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00020CB8);
 
 void func_0000625C(s32 arg0, s32 arg1, SuPageCtx *arg2) {

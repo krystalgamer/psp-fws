@@ -2631,7 +2631,7 @@ s32 func_00000960(void *);
 s32 func_000009C8(s32, s32, s32);
 #elif FW_VERSION == 102
 s32 func_000009C8(s32 a, s32 b, s32 c);
-#elif FW_VERSION >= 150 && FW_VERSION < 201
+#elif FW_VERSION >= 103 && FW_VERSION < 201
 void func_000009C8(s32 a, SuEventArg *ev);
 #else
 s32 func_000009C8(s32, s32);
