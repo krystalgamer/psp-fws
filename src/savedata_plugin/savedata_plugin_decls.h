@@ -103,24 +103,6 @@ public:
     ~VAlloc() {}
 };
 /* a circular doubly linked list with a heap sentinel node (std::list-like), real name unknown */
-struct VListSpliceIter {
-    VListNode *node;
-    VListSpliceIter(const VListSpliceIter &o) : node(o.node) {}
-    ~VListSpliceIter() {}
-    VListSpliceIter operator++(int) {
-        VListSpliceIter tmp(*this);
-        node = node->next;
-        return tmp;
-    }
-    VListSpliceIter operator--(int) {
-        VListSpliceIter tmp(*this);
-        node = node->prev;
-        return tmp;
-    }
-    bool operator!=(const VListSpliceIter &o) const {
-        return node != o.node;
-    }
-};
 class VList {
 public:
     class iterator;
@@ -131,7 +113,6 @@ public:
     void Clear();
     iterator erase(iterator pos);
     void splice(iterator pos, VList &x, iterator first, iterator last, s32 n);
-    void Splice(VListSpliceIter pos, VList &other, VListSpliceIter first, VListSpliceIter last, u32 count);
 
     class iterator {
     public:
@@ -151,6 +132,11 @@ public:
         iterator operator++(int) {
             iterator t = *this;
             node = node->next;
+            return t;
+        }
+        iterator operator--(int) {
+            iterator t = *this;
+            node = node->prev;
             return t;
         }
         iterator operator--() {
@@ -2750,8 +2736,8 @@ void func_000061E0(SpPageFlags *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s3
 #if FW_VERSION < 201
 void func_0000625C(s32 arg0, s32 arg1, SuPageCtx *arg2);
 #endif
-#if FW_VERSION < 150
-void func_000062B8(void *arg0, void *arg1, s32 arg2);
+#if FW_VERSION < 201
+void func_000062B8(void *arg0, void *arg1, SuPageCtx *arg2);
 #else
 void func_000062B8(void);
 #endif
@@ -2797,7 +2783,7 @@ void func_00008494(SuPageCtx *arg0);
 void func_000086E8(void);
 void func_00008770(void *arg0);
 void func_0000878C(void *arg0);
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 void func_00008804(void *arg0, void *arg1, SuPageCtx *arg2);
 #else
 void func_00008804(void);

@@ -100,24 +100,6 @@ struct ListElem12 {
     s32 a, b, c;
     ~ListElem12();
 };
-struct VListSpliceIter {
-    VListNode *node;
-    VListSpliceIter(const VListSpliceIter &o) : node(o.node) {}
-    ~VListSpliceIter() {}
-    VListSpliceIter operator++(int) {
-        VListSpliceIter tmp(*this);
-        node = node->next;
-        return tmp;
-    }
-    VListSpliceIter operator--(int) {
-        VListSpliceIter tmp(*this);
-        node = node->prev;
-        return tmp;
-    }
-    bool operator!=(const VListSpliceIter &o) const {
-        return node != o.node;
-    }
-};
 class VList {
 public:
     class iterator;
@@ -128,7 +110,6 @@ public:
     void Clear();
     iterator erase(iterator pos);
     void splice(iterator pos, VList &x, iterator first, iterator last, s32 n);
-    void Splice(VListSpliceIter pos, VList &other, VListSpliceIter first, VListSpliceIter last, u32 count);
 
     class iterator {
     public:
@@ -148,6 +129,11 @@ public:
         iterator operator++(int) {
             iterator t = *this;
             node = node->next;
+            return t;
+        }
+        iterator operator--(int) {
+            iterator t = *this;
+            node = node->prev;
             return t;
         }
         iterator operator--() {

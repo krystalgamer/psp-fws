@@ -1,5 +1,4 @@
 /* lang: c++ */
-/* cflags[100]: -O2 -ffunction-sections -fno-gcse */
 /* cflags: -O2 -ffunction-sections */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -56,17 +55,18 @@ void func_0001317C(VList *l, Class_000212C0 *const *v) {
     l->head->prev = n;
 }
 
-#if FW_VERSION == 100
-void VList::Splice(VListSpliceIter pos, VList &other, VListSpliceIter first, VListSpliceIter last, u32 count) {
-    if (count == 0) {
-        for (VListSpliceIter it(first); it != last; it++) {
-            count++;
+#if FW_VERSION < 201
+/* std::list::splice; the iterator's implicit copy constructor matters (it copies the whole object) */
+void VList::splice(iterator pos, VList &x, iterator first, iterator last, s32 n) {
+    if (n == 0) {
+        for (iterator it(first); it != last; it++) {
+            n++;
         }
     }
-    VListSpliceIter prev(last);
+    iterator prev(last);
     prev--;
-    other.count -= count;
-    this->count += count;
+    x.count -= n;
+    count += n;
     first.node->prev->next = last.node;
     last.node->prev = first.node->prev;
     pos.node->prev->next = first.node;

@@ -597,6 +597,23 @@ template <> paf::SurfaceRCPtr<Rc_00003B4C> &paf::SurfaceRCPtr<Rc_00003B4C>::oper
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_100_4D74", func_00005B90);
+#if FW_VERSION < 201
+/* std::list::splice; the iterator's implicit copy constructor matters (it copies the whole object) */
+void VList::splice(iterator pos, VList &x, iterator first, iterator last, s32 n) {
+    if (n == 0) {
+        for (iterator it(first); it != last; it++) {
+            n++;
+        }
+    }
+    iterator prev(last);
+    prev--;
+    x.count -= n;
+    count += n;
+    first.node->prev->next = last.node;
+    last.node->prev = first.node->prev;
+    pos.node->prev->next = first.node;
+    first.node->prev = pos.node->prev;
+    pos.node->prev = prev.node;
+    prev.node->next = pos.node;
+}
 #endif

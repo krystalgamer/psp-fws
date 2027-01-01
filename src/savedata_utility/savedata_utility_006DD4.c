@@ -2747,7 +2747,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN3paf12SurfaceRCPtrINS_7Su
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000D0B8);
 #endif
 
-#if (FW_VERSION >= 102 && FW_VERSION < 150) || FW_VERSION >= 250
+#if FW_VERSION >= 250
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000D108);
 #endif
 
@@ -3583,7 +3583,23 @@ template <> paf::SurfaceRCPtr<paf::Surface> &paf::SurfaceRCPtr<paf::Surface>::op
 INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", _ZN3paf12SurfaceRCPtrINS_7SurfaceEEaSEPS1_);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-
-INCLUDE_ASM("nonmatchings/savedata_utility_006DD4", func_0000D108);
+#if FW_VERSION < 201
+/* std::list::splice; the iterator's implicit copy constructor matters (it copies the whole object) */
+void VList::splice(iterator pos, VList &x, iterator first, iterator last, s32 n) {
+    if (n == 0) {
+        for (iterator it(first); it != last; it++) {
+            n++;
+        }
+    }
+    iterator prev(last);
+    prev--;
+    x.count -= n;
+    count += n;
+    first.node->prev->next = last.node;
+    last.node->prev = first.node->prev;
+    pos.node->prev->next = first.node;
+    first.node->prev = pos.node->prev;
+    pos.node->prev = prev.node;
+    prev.node->next = pos.node;
+}
 #endif

@@ -1,14 +1,15 @@
-/* cflags: -Os -ffunction-sections */
+/* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "savedata_plugin_decls.h"
 
 #if FW_VERSION == 100
-void func_000062B8(void *arg0, void *arg1, s32 arg2) {
-    if (arg2 != 0) {
-        func_00006504((SuPageCtx *) arg2);
+void func_000062B8(void *arg0, void *arg1, SuPageCtx *arg2) {
+    if (arg2 == 0) {
+        return;
     }
+    func_00006504(arg2);
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0062B8", D_00021FAC);

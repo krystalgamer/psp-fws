@@ -472,6 +472,10 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_002D00", D_00021DC0);
 INCLUDE_RODATA("nonmatchings/savedata_plugin_002D00", D_00020A08);
 #endif
 
+#if FW_VERSION == 100 || (FW_VERSION >= 103 && FW_VERSION < 201)
+INCLUDE_RODATA("nonmatchings/savedata_plugin_002D00", D_00021DD0);
+#endif
+
 #if FW_VERSION == 102
 /* only 1.02 has a lock here */
 PafMutex D_000221B8("ScePafMutex");

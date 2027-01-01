@@ -486,14 +486,8 @@ void func_00003F24(s32 a0, SuPageCtx *arg1) {
 #if FW_VERSION >= 150 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00003F24);
 
-#endif
-
-#if FW_VERSION >= 201 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00004530);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00003CCC(struct Sd39A8 *o);
+
 extern "C" void func_00004530(s32 a, s32 b, s32 c, SuPageCtx *o) {
     func_0000D154((s32) a, o, 0);
     func_0000233C(0);
@@ -603,8 +597,6 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00004040);
 INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00004758);
 
 INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00004808);
-
-INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00004918);
 #endif
 
 #if FW_VERSION == 100
@@ -623,22 +615,11 @@ void func_000041B8(s32 arg0, SuPageCtx *arg1) {
 INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_000041B8);
 #endif
 
-#if FW_VERSION == 103
-#endif
-
-#if FW_VERSION < 201
+#if FW_VERSION < 250
 Class_0001F6D0::Class_0001F6D0(s32 arg1) : Class_00025288((int) (arg1)) {
     this->enabled = 1;
 }
-#endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 250
-Class_0001F6D0::Class_0001F6D0(s32 arg1) : Class_00025288((int) (arg1)) {
-    this->unk1D = 1;
-}
-#endif
-
-#if FW_VERSION < 250
 Class_0001F6D0::~Class_0001F6D0() {
 }
 #endif
