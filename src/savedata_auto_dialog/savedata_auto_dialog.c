@@ -326,8 +326,6 @@ static inline s32 IsMsInserted(const char *dev) {
     return out == 1;
 }
 
-
-
 /* job: check the target media and run the auto load (mode 0), save (mode 1) or size query (mode 8) */
 
 s32 func_000001B0(SdSaveParam *p) {
@@ -852,8 +850,6 @@ void func_000008FC(void) {
 #if FW_VERSION == 152
 extern "C" s32 func_00014714(long *, long *, u32 *, s32 *);
 
-
-
 /* free space of the memory stick; two clusters stay reserved */
 
 s32 func_00000954(void) {
@@ -875,8 +871,6 @@ s32 func_00000954(void) {
 
 #if FW_VERSION == 150
 extern "C" s32 func_00014714(long *, long *, u32 *, s32 *);
-
-
 
 /* free space of the memory stick; two clusters stay reserved */
 

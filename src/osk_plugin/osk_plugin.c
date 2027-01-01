@@ -3238,33 +3238,73 @@ static inline bool OskIsMode(s32 mode, s32 a, s32 b)
 /* index of the current label of a key kind: the shift, page and size keys show the mode they switch from */
 #endif
 
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00003A34(s32 id)
 {
     s32 mode = D_00015FB0;
 
     if (id == 6) {
-        return mode == 0 ? 0
-             : mode == 1 ? 1
-             : mode == 2 ? 2
-             : (OskIsMode(mode, 3, 6) || OskIsMode(mode, 7, 8) || OskIsMode(mode, 9, 10)
-                || OskIsMode(mode, 11, 12) || mode == 13) ? 3
-             : mode == 14 ? 4
-             : mode == 4 ? 5
-             : mode == 5 ? 6 : 0;
+        if (mode == 0) {
+            return 0;
+        }
+        if (mode == 1) {
+            return 1;
+        }
+        if (mode == 2) {
+            return 2;
+        }
+        if (OskIsMode(mode, 3, 6) || OskIsMode(mode, 7, 8) || OskIsMode(mode, 9, 10)
+            || OskIsMode(mode, 11, 12) || mode == 13) {
+            return 3;
+        }
+        if (mode == 14) {
+            return 4;
+        }
+        if (mode == 4) {
+            return 5;
+        }
+        if (mode == 5) {
+            return 6;
+        }
+        return 0;
     } else if (id == 0x14) {
-        return D_00015FB4 == 0 ? 0
-             : D_00015FB4 == 1 ? 1
-             : D_00015FB4 == 2 ? 2
-             : D_00015FB4 == 3 ? 3
-             : D_00015FB4 == 4 ? 4
-             : D_00015FB4 == 5 ? 5
-             : D_00015FB4 == 6 ? 6
-             : D_00015FB4 == 7 ? 7
-             : D_00015FB4 == 8 ? 8
-             : D_00015FB4 == 9 ? 9
-             : D_00015FB4 == 10 ? 10
-             : D_00015FB4 == 11 ? 11 : 0;
+        if (D_00015FB4 == 0) {
+            return 0;
+        }
+        if (D_00015FB4 == 1) {
+            return 1;
+        }
+        if (D_00015FB4 == 2) {
+            return 2;
+        }
+        if (D_00015FB4 == 3) {
+            return 3;
+        }
+        if (D_00015FB4 == 4) {
+            return 4;
+        }
+        if (D_00015FB4 == 5) {
+            return 5;
+        }
+        if (D_00015FB4 == 6) {
+            return 6;
+        }
+        if (D_00015FB4 == 7) {
+            return 7;
+        }
+        if (D_00015FB4 == 8) {
+            return 8;
+        }
+        if (D_00015FB4 == 9) {
+            return 9;
+        }
+        if (D_00015FB4 == 10) {
+            return 10;
+        }
+        if (D_00015FB4 == 11) {
+            return 11;
+        }
+        return 0;
     } else if (id == 0xA) {
         return 0;
     } else if (id == 0xB) {
@@ -3272,10 +3312,6 @@ extern "C" s32 func_00003A34(s32 id)
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00003A34);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 260
@@ -3807,24 +3843,8 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_000120F4);
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E234);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E208);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000E248);
-#endif
-
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000D388);
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000D5E8);
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/osk_plugin", D_0000D39C);
 #endif
 
 #if FW_VERSION == 100
@@ -4619,32 +4639,67 @@ s32 func_000035CC(OskWidget *w, s32 key, void *arg) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION < 150
+#define OSK_KEY_COUNT 0x50
+#define OSK_CUR_KEY D_0000F158
+#define OSK_CUR_MODE D_0000F178
+#else
+#define OSK_KEY_COUNT 0x70
+#define OSK_CUR_KEY D_00015F90
+#define OSK_CUR_MODE D_00015FB0
+#endif
+
 struct OskPal35EC {
     vec4 v[10];
 };
 
 static inline void osk_set_color_35ec(s8 i, float r, float g, float b, float a) {
+#if FW_VERSION < 150
     OskKeyDef *k = &D_0000D528[i + func_00002FA8(D_0000D528[i].kind)];
+#else
+    OskKeyDef *k = &D_0000D528[i + func_00003A34(D_0000D528[i].kind)];
+#endif
     paf::PhWidget *btn = (paf::PhWidget *) D_0000F140->FindWidget(k->base);
+#if FW_VERSION >= 102
+    if (btn == 0) {
+        return;
+    }
+#endif
     btn->SetColor(vec4(r, g, b, a));
 }
 
 void func_000035EC(OskWidget *w) {
     float a = 1.0f;
-    s8 kind = func_00004FB4(w->name);
+#if FW_VERSION >= 102
     s32 done = 0;
+    if (w == 0) {
+        return;
+    }
+#endif
+    s8 kind = func_00004FB4(w->name);
+#if FW_VERSION < 102
+    s32 done = 0;
+#endif
     s8 i;
 
-    for (i = 0; i < 0x50; i++) {
+    for (i = 0; i < OSK_KEY_COUNT; i++) {
         if (func_00004FE8(kind, D_0000D528[i].fcs) == 0) {
-            sce_paf_private_strcpy(D_0000F158, w->name);
+            sce_paf_private_strcpy(OSK_CUR_KEY, w->name);
             float r, g, b;
             switch (D_0000D528[i].index) {
+#if FW_VERSION < 150
             case 0:
             case 1:
             case 10:
-            case 11: {
+            case 11:
+#else
+            case 0:
+            case 1:
+            case 31:
+            case 32:
+#endif
+            {
                 OskPal35EC *p = (OskPal35EC *) &D_0000F0B0;
                 r = p->v[2].x - 0.25f; if (r < 0.0f) r = 0.0f;
                 g = p->v[2].y - 0.20f; if (g < 0.0f) g = 0.0f;
@@ -4652,10 +4707,18 @@ void func_000035EC(OskWidget *w) {
                 osk_set_color_35ec(i, r, g, b, a);
                 break;
             }
+#if FW_VERSION < 150
             case 2:
             case 3:
             case 4:
-            case 5: {
+            case 5:
+#else
+            case 9:
+            case 10:
+            case 18:
+            case 19:
+#endif
+            {
                 OskPal35EC *p = (OskPal35EC *) &D_0000F0B0;
                 r = p->v[8].x - 0.20f; if (r < 0.0f) r = 0.0f;
                 g = p->v[8].y - 0.10f; if (g < 0.0f) g = 0.0f;
@@ -4663,10 +4726,18 @@ void func_000035EC(OskWidget *w) {
                 osk_set_color_35ec(i, r, g, b, a);
                 break;
             }
+#if FW_VERSION < 150
             case 6:
             case 7:
             case 8:
-            case 9: {
+            case 9:
+#else
+            case 27:
+            case 28:
+            case 29:
+            case 30:
+#endif
+            {
                 OskPal35EC *p = (OskPal35EC *) &D_0000F0B0;
                 r = p->v[3].x - 0.15f; if (r < 0.0f) r = 0.0f;
                 g = p->v[3].y - 0.15f; if (g < 0.0f) g = 0.0f;
@@ -4674,13 +4745,23 @@ void func_000035EC(OskWidget *w) {
                 osk_set_color_35ec(i, r, g, b, a);
                 break;
             }
+#if FW_VERSION < 150
             case 66:
             case 67:
             case 68:
             case 69:
             case 70:
-            case 71: {
-                if (D_0000F178 == 4 || D_0000F178 == 5) {
+            case 71:
+#else
+            case 96:
+            case 97:
+            case 98:
+            case 99:
+            case 101:
+            case 102:
+#endif
+            {
+                if (OSK_CUR_MODE == 4 || OSK_CUR_MODE == 5) {
                     OskPal35EC *p = (OskPal35EC *) &D_0000F0B0;
                     r = p->v[2].x - 0.10f; if (r < 0.0f) r = 0.0f;
                     g = p->v[2].y - 0.10f; if (g < 0.0f) g = 0.0f;
@@ -4694,7 +4775,12 @@ void func_000035EC(OskWidget *w) {
                 osk_set_color_35ec(i, r, g, b, a);
                 break;
             }
+#if FW_VERSION < 150
             case 78:
+#else
+            case 110:
+#endif
+#if FW_VERSION < 102
                 if (D_0000F291 == 1) {
                     OskPal35EC *p = (OskPal35EC *) &D_0000F0B0;
                     r = p->v[2].x - 0.25f; if (r < 0.0f) r = 0.0f;
@@ -4703,7 +4789,27 @@ void func_000035EC(OskWidget *w) {
                     osk_set_color_35ec(i, r, g, b, a);
                     break;
                 }
+#else
+                if (D_0000F291 != 1) {
+                    OskPal35EC *p = (OskPal35EC *) &D_0000F0B0;
+                    r = p->v[4].x - 0.10f; if (r < 0.0f) r = 0.0f;
+                    g = p->v[4].y - 0.10f; if (g < 0.0f) g = 0.0f;
+                    b = p->v[4].z - 0.0f;  if (b < 0.0f) b = 0.0f;
+                    osk_set_color_35ec(i, r, g, b, a);
+                } else {
+                    OskPal35EC *p = (OskPal35EC *) &D_0000F0B0;
+                    r = p->v[2].x - 0.25f; if (r < 0.0f) r = 0.0f;
+                    g = p->v[2].y - 0.20f; if (g < 0.0f) g = 0.0f;
+                    b = p->v[2].z - 0.0f;  if (b < 0.0f) b = 0.0f;
+                    osk_set_color_35ec(i, r, g, b, a);
+                }
+                break;
+#endif
+#if FW_VERSION < 150
             case 79:
+#else
+            case 111:
+#endif
             default: {
                 OskPal35EC *p = (OskPal35EC *) &D_0000F0B0;
                 r = p->v[4].x - 0.10f; if (r < 0.0f) r = 0.0f;
@@ -4722,7 +4828,7 @@ void func_000035EC(OskWidget *w) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 260
+#if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/osk_plugin", func_000035EC);
 #endif
 

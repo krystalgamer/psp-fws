@@ -340,10 +340,6 @@ extern "C" s32 func_0000EF10(struct PageItemEFE4 *);
 /* leave the page: hide the back button, close the panel and resume the page below */
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-extern "C" void func_00001DA8(s32, s32, s32);
-#endif
-
 #if FW_VERSION < 201
 extern "C" s32 func_0000762C(void) {
     Unk_D_000663E8 *panel = D_000663E8;

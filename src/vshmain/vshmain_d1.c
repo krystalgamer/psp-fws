@@ -282,7 +282,7 @@ INCLUDE_ASM("nonmatchings/vshmain_d1", func_00014C74);
 
 #if FW_VERSION >= 151 && FW_VERSION < 201
 extern "C" void func_00014DF8(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
-extern "C" void func_00014CB0(paf::PhWidget *w) {
+extern "C" void func_00014CB0(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
     func_0001228C(D_0003089C, 1);
     D_0003089C->unk150_68 = 1;
     vsh::OptionMenu::Close(D_00020E80, D_0002ACB4, 0);
@@ -295,7 +295,7 @@ extern "C" void func_00014CB0(paf::PhWidget *w) {
 
 #if FW_VERSION == 150
 extern "C" void func_00014DF8(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
-extern "C" void func_00014D54_v150(paf::PhWidget *w) {
+extern "C" void func_00014D54_v150(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
     func_0001228C(D_0003089C, 1);
     D_0003089C->unk150_68 = 1;
     vsh::OptionMenu::Close(D_00020E80, D_0002ACB4, 0);

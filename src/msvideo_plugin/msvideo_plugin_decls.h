@@ -1459,8 +1459,9 @@ public:
     CMsgQue que;
 #else
 #if FW_VERSION < 201
-    u8 padC[0xC];
+    u8 padC[8];
     CMsgQue que;
+    u8 pad38_103[4];
 #else
     u8 pad_[0x3C - sizeof(Class_000644C0)];
 #endif
@@ -2796,10 +2797,13 @@ struct D_00065E24_s {
 /* interface 1 of the D_000615CC plugin */
 typedef struct MvOsdIface {
     void (*unk0)(s32 mode);
+    void *unk4[2];
+    void (*unkC)(s32 a, s32 b);
+    void *unk10;
+    s32 (*unk14)(s32 a);
 #if FW_VERSION >= 150
-    u8 pad_unk4_150[4];
+    void *unk18_150;
 #endif
-    void *unk4[5];
     void (*unk18)(s32 event);
     void *unk1C;
     void (*unk20)(s32 a, s32 b, float t);
@@ -6619,7 +6623,6 @@ extern M2C_UNK D_00049F80;
 extern s32 D_0004CBC0;
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern MsvPageCtl *D_0004CE68;
-extern u8 D_0004CE95;
 #endif
 extern M2C_UNK D_0004CE9C;
 extern s32 D_0004CF24;
@@ -6967,6 +6970,9 @@ void func_00001A44(s32 mode);
 void func_00001A70(void);
 #if FW_VERSION < 201
 void func_00001AD0(u8 show, s32 mode);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" void func_00001DA8(u8 show, s32 mode, u8 arg2);
+#endif
 #else
 s32 func_00001AD0(s32, s32);
 #endif
@@ -7699,7 +7705,10 @@ M2C_UNK func_00015830(s32);
 s32 func_0001598C(void);
 s32 func_00015A80(void);
 #if FW_VERSION >= 103 && FW_VERSION < 201
-extern s32 D_00065E14_103;
+extern bool D_00065E14_103;
+#endif
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern bool D_00065E15_150;
 #endif
 #if FW_VERSION < 201
 struct Tbl4_15CE8 { s32 w[4]; };
@@ -8722,6 +8731,28 @@ s32 func_0002C41C(s32 *arg0, s32 arg1);
 s32 func_0002C454(void **arg0, u16 *arg1);
 #endif
 s32 func_0002C4C8(s32 *arg0);
+#ifdef __cplusplus
+struct Track3B020 {
+    u8 pad00[0xC];
+    s32 unk0C;
+    u8 pad10[7];
+    u8 flags;           /* 0x17 */
+    u8 pad18[8];
+    s32 unk20;
+    u8 pad24[4];
+    s32 unk28;
+    u8 pad2C[8];
+    u16 unk34;
+    s16 unk36;
+    u8 pad38[0x28];
+    u32 width;          /* 0x60: 16.16 fixed point */
+    u32 height;         /* 0x64: 16.16 fixed point */
+    u8 pad68[0x38];
+    s32 unkA0;
+    u8 padA4[0x18];
+    u16 unkBC;
+};
+#endif
 #if FW_VERSION < 201
 s32 func_0002C500(struct Track3B020 *track, TrackInfo *out);
 #else
