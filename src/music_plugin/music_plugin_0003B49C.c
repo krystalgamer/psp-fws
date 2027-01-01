@@ -785,7 +785,7 @@ extern "C" {
     void func_0001AFE4(PushArr *, const PushArr *);
     void func_00042010(MusicMainObj *, s32, s32);
 #elif FW_VERSION == 152
-    s32 func_0003DC28(void *);
+    s32 func_0003B014(void *);
     void func_00041044(MusicMainObj *, s32, s32);
     s32 func_0004106C(void *, s32, s32);
     void func_0001AFE4(PushArr *, const PushArr *);
@@ -1323,7 +1323,7 @@ extern "C" s32 func_00040E78(struct Obj3DBC0_150 *obj, struct Item3DBC0_150 *tar
                 Pair3DBC0_150 pair;
                 pair.p = found->GetPath();
                 pair.zero = 0;
-                s32 id = func_0003DC28(found);
+                s32 id = func_0003B014(found);
                 s32 err = ((s32 (*)(void *, s32 *, s32)) func_00041044)(obj, &id, 1);
                 if (err < 0) {
                     ret = err;
@@ -2443,7 +2443,7 @@ s32 Obj3E628_150::Method_3E628(Item3E628_150 *target, u8 flag) {
                 return (s32)0x80040002;
             }
         }
-        s32 id = func_0003DC28(found);
+        s32 id = func_0003B014(found);
         err = ((s32 (*)(void *, s32, s32))func_00041B5C)(this, (s32)&id, 1);
         if (__builtin_expect(err < 0, 0)) {
             return err;
