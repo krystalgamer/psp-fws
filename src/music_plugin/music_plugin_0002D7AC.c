@@ -231,7 +231,16 @@ void func_0002DEC8(s32 a0, s32 a1, s32 a2, MusicRpcRes *res) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_0002DEC8);
+void func_0002DEC8(s32 a0, s32 a1, s32 a2, s32 a3, MusicRpcRes *res) {
+    MusicCmd cmd;
+
+    func_00038C7C(&cmd);
+    cmd.unk0 = a0;
+    cmd.unk4 = a1;
+    cmd.unk10 = a2;
+    cmd.unk24 = a3;
+    func_000369C0(4, &cmd, res);
+}
 #endif
 
 #if FW_VERSION < 201

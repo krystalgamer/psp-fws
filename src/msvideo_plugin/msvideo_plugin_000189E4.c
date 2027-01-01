@@ -319,15 +319,17 @@ struct Out18EF0 {
 };
 extern "C" s32 func_00041828(void *, s32, s32 *);
 extern "C" s32 func_0005A878(void *, s32, s32 *, s32 *, s32 *, s32 *);
-#endif
 
-#if FW_VERSION < 150
 bool Obj18EF0::Method_18EF0(s32 idx, Out18EF0 *out) {
     if (out == 0 || idx < 0 || idx >= this->vec.count || this->m1C == 0) return false;
     s32 id = this->vec[idx].w8;
     out->flags = 0;
     s32 a0, a4, a8, aC, a10;
+#if FW_VERSION >= 150
+    if (func_000416E0((MsvChapterList *)this->m1C, id, &a0, &a4, &a8, &aC, &a10, 0) != 0) {
+#else
     if (((s32 (*)(void *, s32, s32 *, s32 *, s32 *, s32 *, s32 *))func_000416E0)(this->m1C, id, &a0, &a4, &a8, &aC, &a10) != 0) {
+#endif
         out->w4 = a0;
         out->b8 = (u8)a4;
         out->b9 = (u8)a8;
@@ -350,9 +352,7 @@ bool Obj18EF0::Method_18EF0(s32 idx, Out18EF0 *out) {
     }
     return true;
 }
-#endif
 
-#if FW_VERSION < 201
 struct Item1E474 { s32 w0, w4, w8; };
 struct Sub1E474 {
     s32 w0;
@@ -372,13 +372,7 @@ struct Obj1E474 {
     VStr18AAC Method_1E474(s32 idx);
 };
 extern "C" char D_0004DFCC[];
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_00018EF0);
-#endif
-
-#if FW_VERSION < 201
 VStr18AAC Obj1E474::Method_1E474(s32 idx) {
     if (idx >= 0 && idx < this->vec.count) {
         func_000413A8((s32)this->m1C, this->vec[idx].w8, D_0004DFCC, 0x400);
@@ -898,7 +892,7 @@ struct Obj_1FB04 {
 };
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 struct KO1F9F8 {
     virtual void v0();
     virtual void v1();
@@ -913,115 +907,19 @@ struct K1F9F8 {
     float v;
     s32 pad[3];
 };
-
-extern "C" const K1F9F8 D_000481C0 = {500.0f, {0, 0, 0}};
-
-s32 KO1F9F8::Method_1F9F8(paf::PhEvent *ev) {
-    s32 r = 1;
-    s32 ret = 0;
-    u32 k = ev->unk8;
-    if (!((k >> 8) & 0x80)) {
-        u32 f = this->flags;
-        ret = 1;
-        if (!(f & 0xF)) {
-            switch (k & 0xFF) {
-            case 0x50:
-                this->v2();
-                break;
-            case 0x51:
-                this->v3();
-                break;
-            case 0x52:
-                this->flags = f | 1;
-                if (this->w != 0) this->w->SetTimeout(0x300000A, D_000481C0.v, func_00019E38, this);
-                break;
-            case 0x53:
-                this->flags = f | 4;
-                if (this->w != 0) this->w->SetTimeout(0x300000B, D_000481C0.v, func_00019E38, this);
-                break;
-            default:
-                r = 0;
-                break;
-            }
-            ret = r;
-        }
-    }
-    return ret;
-}
 #endif
 
-#if FW_VERSION == 150
-struct KO1F9F8 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    u32 flags;
-    paf::PhWidget *w;
-    s32 Method_1F9F8(paf::PhEvent *ev);
-};
-
-struct K1F9F8 {
-    float v;
-    s32 pad[3];
-};
-
+#if FW_VERSION >= 103 && FW_VERSION < 152
 extern "C" const K1F9F8 D_000481C0 = {500.0f, {0, 0, 0}};
-
-s32 KO1F9F8::Method_1F9F8(paf::PhEvent *ev) {
-    s32 r = 1;
-    s32 ret = 0;
-    u32 k = ev->unk8;
-    if (!((k >> 8) & 0x80)) {
-        u32 f = this->flags;
-        ret = 1;
-        if (!(f & 0xF)) {
-            switch (k & 0xFF) {
-            case 0x50:
-                this->v2();
-                break;
-            case 0x51:
-                this->v3();
-                break;
-            case 0x52:
-                this->flags = f | 1;
-                if (this->w != 0) this->w->SetTimeout(0x300000A, D_000481C0.v, func_00019E38, this);
-                break;
-            case 0x53:
-                this->flags = f | 4;
-                if (this->w != 0) this->w->SetTimeout(0x300000B, D_000481C0.v, func_00019E38, this);
-                break;
-            default:
-                r = 0;
-                break;
-            }
-            ret = r;
-        }
-    }
-    return ret;
-}
 #endif
 
 #if FW_VERSION == 152
-struct KO1F9F8 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    u32 flags;
-    paf::PhWidget *w;
-    s32 Method_1F9F8(paf::PhEvent *ev);
-};
-
-struct K1F9F8 {
-    float v;
-    s32 pad[3];
-};
-
 extern "C" const K1F9F8 D_000481C0;
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_000189E4", D_0004B728);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 KO1F9F8::Method_1F9F8(paf::PhEvent *ev) {
     s32 r = 1;
     s32 ret = 0;
@@ -1095,12 +993,12 @@ s32 Obj_1FB04::Method_1FB04(Ev_1FB04 *ev) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_00003AA0(struct Obj464C *);
+extern "C" s32 func_00003AA0(struct Obj464C *, void (*)(void));
 extern "C" void func_0000399C(struct S3194 *);
 #endif
 
 #if FW_VERSION == 103
-extern "C" void func_000039B4(struct Obj464C *);
+extern "C" s32 func_000039B4(struct Obj464C *, void (*)(void));
 extern "C" void func_000038B0(struct S3194 *);
 #endif
 
@@ -1114,9 +1012,9 @@ void func_0001FC14(VideoStateObj *arg0) {
 
     } else if (func_00004B24(temp_v0) == 0) {
 #if FW_VERSION >= 150
-        func_00003AA0((struct Obj464C *) arg0->unk0C);
+        ((void (*)(struct Obj464C *))func_00003AA0)((struct Obj464C *) arg0->unk0C);
 #elif FW_VERSION >= 103
-        func_000039B4((struct Obj464C *) arg0->unk0C);
+        ((void (*)(struct Obj464C *))func_000039B4)((struct Obj464C *) arg0->unk0C);
 #else
         func_00003238(arg0->unk0C);
 #endif
@@ -1686,34 +1584,7 @@ void Obj204D0::Method_204D0() {
 }
 #endif
 
-#if FW_VERSION == 150
-extern "C" s32 func_00002DD4(s32);
-
-void Obj204D0::Method_204D0() {
-    if (this->f344 != 0) {
-        s32 st = func_00002DD4(this->f344);
-        if (this->vec.size() != 0) {
-            s32 buf[4];
-            if (func_000036E8(this->f344, buf) != 0) {
-                for (Iter204D0 it = this->vec.begin(); it != this->vec.end(); it++) {
-                    if (it->fn != 0) {
-                        it->fn(buf, it->user);
-                    }
-                }
-            }
-        }
-        if (st != 0 && this->cb340 != 0) {
-#if FW_VERSION >= 103
-            this->cb340(st, this->user344);
-#else
-            this->cb340(st == 2);
-#endif
-        }
-    }
-}
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00002DD4(s32);
 
 void Obj204D0::Method_204D0() {
@@ -2343,14 +2214,13 @@ s32 func_0001C340(s32 arg0, s32 *arg1, s32 arg2) {
     }
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001E970);
-#endif
+struct Obj1E970 { s32 unk0; paf::PhWidget *widget; u8 pad08[0x28]; vec4 color; u8 pad40[0x4C0 - 0x40]; paf::PhSPrim prim; };
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000189E4", func_0001DE4C);
+extern "C" void func_0001E970(Obj1E970 *o) {
+    o->prim.SetStyle(0x12, o->color);
+    o->prim.Render(o->widget, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+}
 #endif
 
 #if FW_VERSION < 201

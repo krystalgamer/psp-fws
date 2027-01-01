@@ -139,7 +139,31 @@ extern "C" const u32 D_00048F5C_pad[3] = { 0, 0, 0 };
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_030680", func_000308F0);
+struct O30B50;
+extern "C" s32 func_00030B50(O30B50 *, s32);
+extern "C" s32 func_00030BAC(void *, s32, s32, s32, s32);
+extern "C" s32 func_00026960(VideoStateObj *);
+struct O308F0 {
+    u8 pad[0x3C];
+    void *f38;
+    void Method_308F0(u32 op, s32 *p);
+};
+
+void O308F0::Method_308F0(u32 op, s32 *p) {
+    switch (op) {
+    case 1:
+        func_00030B50((O30B50 *)this->f38, (s32)p);
+        break;
+    case 2: {
+        s32 a = p[0], b = p[1], c = p[2], d = p[3];
+        func_00030BAC(this->f38, a, b, c, d);
+        break;
+    }
+    case 3:
+        func_00026960((VideoStateObj *)(this->f38));
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 250
@@ -364,65 +388,7 @@ void func_00030B34(s32 arg0) {
 }
 #endif
 
-#if FW_VERSION == 103
-struct O30B50;
-
-extern "C" s32 func_00030B50(O30B50 *, s32);
-
-struct O308F0 { u8 pad[0x38]; void *f38; 
-    void Method_308F0(u32 op, s32 *p);
-};
-
-extern "C" s32 func_00034D10(s32);
-
-struct O30B50 { u8 pad[4]; s32 f4; s32 f8; };
-
-extern "C" s32 func_00030B50(O30B50 *o, s32 x) {
-    s32 a = func_00034D10(x);
-    s32 b = ((s32 (*)(s32, s32))func_00031128)(o->f4, a);
-    s32 r = 4;
-    if (b == 0) {
-        r = 0;
-        if (a == 0) o->f8 = 1;
-    }
-    return r;
-}
-#endif
-
-#if FW_VERSION == 150
-struct O30B50;
-
-extern "C" s32 func_00030B50(O30B50 *, s32);
-
-struct O308F0 { u8 pad[0x38]; void *f38; 
-    void Method_308F0(u32 op, s32 *p);
-};
-
-extern "C" s32 func_00034D10(s32);
-
-struct O30B50 { u8 pad[4]; s32 f4; s32 f8; };
-
-extern "C" s32 func_00030B50(O30B50 *o, s32 x) {
-    s32 a = func_00034D10(x);
-    s32 b = ((s32 (*)(s32, s32))func_00031128)(o->f4, a);
-    s32 r = 4;
-    if (b == 0) {
-        r = 0;
-        if (a == 0) o->f8 = 1;
-    }
-    return r;
-}
-#endif
-
-#if FW_VERSION == 152
-struct O30B50;
-
-extern "C" s32 func_00030B50(O30B50 *, s32);
-
-struct O308F0 { u8 pad[0x38]; void *f38; 
-    void Method_308F0(u32 op, s32 *p);
-};
-
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_00034D10(s32);
 
 struct O30B50 { u8 pad[4]; s32 f4; s32 f8; };

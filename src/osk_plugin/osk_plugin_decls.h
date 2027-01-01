@@ -255,9 +255,9 @@ struct OskRepeat {
     s32 id1;                /* +0x04: repeat timer id */
     float delay0;           /* +0x08 */
     float delay1;           /* +0x0C */
-    u8 repeating;           /* +0x10 */
-    u8 active0;             /* +0x11 */
-    u8 active1;             /* +0x12 */
+    bool repeating;          /* +0x10 */
+    bool active0;            /* +0x11 */
+    bool active1;            /* +0x12 */
     paf::PhWidget *w;       /* +0x14 */
     s32 count;              /* +0x18 */
 };
@@ -374,7 +374,7 @@ struct OskEdit {
     OskEdit(paf::View *view, void *arg, s32 arg3, s32 type, OskEditCb reset, OskModeCb mode, OskEditCb special,
             OskEditCb commit, OskEditCb scroll418, OskEditCb scroll410);
 #else
-    OskEdit(paf::View *view, void *arg, s32 arg3, s32 arg4, s32 type, OskEditCb reset, OskModeCb mode, OskEditCb special,
+    OskEdit(paf::View *view, void *arg, s32 arg3, s32 type, s32 region, OskEditCb reset, OskModeCb mode, OskEditCb special,
             OskEditCb commit, OskEditCb scroll418, OskEditCb scroll410);
 #endif
     ~OskEdit();
@@ -395,10 +395,12 @@ struct OskEdit {
     void *cbArg;                            /* +0x428 */
     void (*onReset)(void *arg, s32 a);      /* +0x42C */
     void (*onMode)(void *arg, s32 a, s32 b, s32 c, s32 x, s32 d); /* +0x430 */
-    s32 unk434;                             /* +0x434 */
 #if FW_VERSION >= 150
-    s32 unk438_150[3];
+    s32 region_150;                         /* the system language (Framework::unk90) */
+    s32 unk43C_150;
+    s32 language_150;                       /* SceUtilityOskData::language */
 #endif
+    s32 unk434;                             /* +0x434: SceUtilityOskData::inputType */
     s32 unk438;                             /* +0x438 */
     s32 unk43C;                             /* +0x43C */
     s32 unk440;                             /* +0x440 */

@@ -2015,10 +2015,11 @@ s32 func_000096D8(SdSaveParam *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-void func_00008804(void *arg0, void *arg1, s32 arg2) {
-    if (likely(arg2 != 0)) {
-        func_00009E30(arg2, 1);
+void func_00008804(void *arg0, void *arg1, SuPageCtx *arg2) {
+    if (arg2 == 0) {
+        return;
     }
+    func_00009E30(arg2, 1);
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_000223B4);

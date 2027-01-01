@@ -3049,3 +3049,4 @@ D_00060EE8 = 0x00060EE8; // rom:0x60F68 force_migration:True
 D_00060EEC = 0x00060EEC; // rom:0x60F6C force_migration:True
 D_00064B31 = 0x000661B5; // rom:0x66235
 D_00061E2C = 0x000661B4; // rom:0x66234
+D_0005DF98 = 0x00062240; // size:0x8 rom:0x622C0

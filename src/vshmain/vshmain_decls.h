@@ -476,12 +476,12 @@ public:
 
 #ifdef __cplusplus
 extern char PRX_ZERO;
-#if FW_VERSION == 100
-extern u16 PRX_ZERO_W;
 struct VAllocW {
     VAllocW() {}
     ~VAllocW() {}
 };
+#if FW_VERSION < 201
+extern u16 PRX_ZERO_W;  /* the empty wide string: a symbol of its own, also at address 0 */
 #define STR_W_EMPTY (&PRX_ZERO_W)
 #define STR_W_ALLOC VAllocW
 #else
@@ -944,7 +944,7 @@ public:
     VListNode *head;
     s32 count;
     s32 unk8;
-#if FW_VERSION == 100
+#if FW_VERSION < 201
     VList(const VAlloc &a = VAlloc());
 #else
     VList();
@@ -1273,6 +1273,7 @@ typedef struct VmMainIfaceB8 {
     s32 (*unk58)(void);
     s32 (*unk5C)(void);
     s32 (*unk60)(void);
+    s32 (*unk64)(void);
 } VmMainIfaceB8;
 
 /* interface 1 of the main object's view */
@@ -1370,12 +1371,13 @@ namespace vsh {
 }
 #endif
 
+/* the memory stick's size data, filled in by sceIoDevctl("ms0:", 0x2425818) */
 typedef struct VshDims {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
+    u32 maxClusters;
+    u32 freeClusters;
+    u32 maxSectors;
+    s32 sectorSize;
+    s32 sectorCount;
 } VshDims;
 
 typedef float f32;
@@ -1539,12 +1541,18 @@ public:
     s32 unk150_2C;
 #endif
     u8 unk2C[0x60 - 0x2C];
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    u8 unk150_64[0xC];
+#endif
     void InitPos();
     void DeleteMotion(float, float);
     void SetOnplayFunc(void (*)(void *), void *);
 #if FW_VERSION >= 102 && FW_VERSION < 201
     void SetType(int type, void *arg);
     void PlayAnimIcon(bool);
+    ContentInfo(int type, paf::PhWidget *page, paf::PhWidget *icon);
+    void SetTexture(const paf::SurfaceRCPtr<paf::Surface> &tex, int kind);
+    void Hide(float time, float delay);
     ~ContentInfo();
 #endif
 };
@@ -1756,10 +1764,7 @@ struct Unk_D_0003089C {
 #endif
     VmMainIfaceB8 *unkB8;   /* interface 1 of unk5C */
     VmMainIfaceBC *unkBC;   /* interface 1 of view */
-#if FW_VERSION >= 102 && FW_VERSION < 150
-    paf::MiconRCPtr<Mp_000094E4> unk68;
-    paf::MiconRCPtr<Mp_00009514> unk6C;
-#elif FW_VERSION >= 150
+#if FW_VERSION >= 102
     vsh::MessageDialog *unk150_330; /* the open error dialog */
     vsh::MessageDialog *unk150_334; /* the one of error 12 */
 #endif
@@ -3059,7 +3064,11 @@ void func_00009484(s32 *arg0, s32 arg1);
 #if FW_VERSION >= 102 && FW_VERSION < 201
 void func_000074D0(s32 a, s32 b);
 void func_00007CF0(s32 a, s32 b);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_0000F608(struct Unk_D_0003089C *m);
+#else
 void func_0000F608(struct Unk_D_0003089C *m);
+#endif
 s32 func_00011C28(struct Unk_D_0003089C *m);
 void func_00015394(struct Unk_D_0003089C *m);
 #endif
@@ -3189,7 +3198,7 @@ void func_0000D93C(Unk_D_0003089C *m, VmDiscInfo *info, Str_00003E3C path);
 #ifdef __cplusplus
 s32 func_0000DB34(Unk_D_0003089C *m, VmDiscInfo *d, const char **path);
 #endif
-#if FW_VERSION == 100 && defined(__cplusplus)
+#if FW_VERSION < 150 && defined(__cplusplus)
 void func_0000DC08(Unk_D_0003089C *arg0);
 #else
 void func_0000DC08(VshMainObj *arg0);
@@ -3201,7 +3210,7 @@ void func_0000DC28(Unk_D_0003089C *m, VmDiscInfo *d);
 void func_0000DCC0(Unk_D_0003089C *m);
 #endif
 void func_0000DD70(void);
-#if FW_VERSION < 150 && defined(__cplusplus)
+#if FW_VERSION < 201 && defined(__cplusplus)
 void func_0000DD94(Unk_D_0003089C *arg0);
 #else
 void func_0000DD94(VshMainVer150_C0 *arg0);
@@ -3260,8 +3269,8 @@ void func_0000FA0C(void);
 void func_0000FBA8(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
 #endif
 void func_0000FC8C(Unk_D_0003089C *m);
-#if FW_VERSION >= 102 && FW_VERSION < 150
-void func_0000FCC8(Unk_D_0003089C *m, s32 mode);
+#if FW_VERSION >= 102 && FW_VERSION < 150 && defined(__cplusplus)
+s32 func_0000FCC8(Unk_D_0003089C *m, bool lock);
 #else
 s32 func_0000FCC8(Unk_D_0003089C *m);
 #endif
@@ -3554,7 +3563,11 @@ s32 func_0001E924(VshMainObj *arg0);
 void func_0001E92C(paf::PhWidget *w, VmListItem *item);
 #endif
 #ifdef __cplusplus
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_0001EA7C(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
+#else
 void func_0001EA7C(paf::PhWidget *w);
+#endif
 #endif
 #ifdef __cplusplus
 void func_0001EB90(paf::PhWidget *w);

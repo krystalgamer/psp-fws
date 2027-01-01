@@ -376,9 +376,161 @@ INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_00012238);
 
 INCLUDE_RODATA("nonmatchings/osk_plugin_0053AC", D_0000D7C0);
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_0000732C);
+extern "C" void func_00008E5C(OskEdit *o);
+extern "C" void *func_00008904(void *ctx, const char *path, const char *mode);
+extern "C" s32 func_00008940(void *ctx, void *fp, void *buf, u32 size, u32 count);
+extern "C" s32 func_00008990(void *ctx, void *fp);
 
-INCLUDE_ASM("nonmatchings/osk_plugin_0053AC", func_000078E4);
+struct ImeInit_732C {
+    void *f00;
+    void *f04;
+    void *f08;
+    void *f0C;
+    void *f10;
+    void *f14;
+    void *f18;
+    void *f1C;
+    void *f20;
+    s32 f24;
+    s32 f28;
+    s32 f2C;
+    s32 f30;
+    s32 f34;
+    s32 f38;
+    s32 f3C;
+    s32 f40;
+};
+
+OskEdit::OskEdit(paf::View *v, void *arg, s32 arg3, s32 type, OskEditCb reset, OskModeCb mode,
+                 OskEditCb special, OskEditCb commit, OskEditCb scroll418, OskEditCb scroll410) {
+    unk41C = true;
+    view = v;
+    unk414_150 = arg3;
+    onScroll418 = scroll418;
+    onScroll410 = scroll410;
+    unk480 = 0x200;
+    text418 = 0;
+    text410 = 0;
+    onCommit = commit;
+    unk45C = false;
+    unk454 = 0;
+    unk484 = 0;
+    if (onCommit != 0) {
+        onCommit(cbArg, 0);
+    }
+    func_0000B1C0(this, unk480);
+    func_00009C14();
+    unk484 = 0;
+    if (unk468 > 0) {
+        unk460 = unk464 + unk468;
+    }
+    buf00C[0] = 0;
+    unk40C = 0;
+    unk464 = 0;
+    unk468 = 0;
+    unk46C = 0;
+    unk470 = 0;
+    unk460 = 0;
+    unk488 = 0;
+    unk48C = 0;
+    unk474_150 = 0;
+    unk474 = 1;
+    unk478 = 0;
+    unk47C = 1;
+    if (text418 == 0) {
+        text418 = (paf::PhText *)view->FindWidget((const char *)D_00012230);
+    }
+    if (text410 == 0) {
+        text410 = (paf::PhText *)view->FindWidget((const char *)D_00012228);
+    }
+    if (text418 == 0 || text410 == 0) {
+        return;
+    }
+    paf::PhFontStyle fs;
+    text418->vfunc90(0x1B, fs.size);
+    fs.unk0 = 0;
+    fs.unk2 = 5;
+    fs.unk4 = 0;
+    text418->SetFontStyle(fs);
+    text418->ShowCaret(true);
+    text418->vfunc74(0x28, vec4(1.0f, 0.8f, 0.1f, 1.0f));
+    text418->vfunc74(0x2A, vec4(0.2f, 0.5f, 1.0f, 1.0f));
+    text418->vfunc74(0x29, vec4(0.2f, 0.5f, 1.0f, 1.0f));
+    text418->vfunc68(0x2B, false);
+    text418->vfunc6C(0x2E, 3);
+    text418->SetCallBack(0x2000C, func_00006318, this);
+    func_000085E0((OskInputBox *)(this));
+    if (text410 != 0) {
+        text410->vfunc90(0x1B, fs.size);
+        fs.unk0 = 0;
+        fs.unk2 = 5;
+        fs.unk4 = 0;
+        text410->SetFontStyle(fs);
+        text410->ShowCaret(false);
+        text410->vfunc74(0x28, vec4(236.0f / 255.0f, 190.0f / 255.0f, 33.0f / 255.0f, 1.0f));
+        text410->vfunc74(0x2A, vec4(0.2f, 0.5f, 1.0f, 1.0f));
+        text410->vfunc74(0x29, vec4(0.2f, 0.5f, 1.0f, 1.0f));
+        text410->SetCallBack(0x2000C, func_00006384, this);
+    }
+    OskHostFuncs hf;
+    hf.Convert = func_0000AD20;
+    hf.cb20 = func_0000AD44;
+    hf.cb08 = func_00007C94;
+    hf.cb0C = func_00007E9C;
+    hf.cb10 = func_00008164;
+    hf.cb14 = func_00008E5C;
+    hf.cb18 = func_0000826C;
+    hf.Alloc = func_0000A1AC;
+    hf.Free = func_0000A1C8;
+    func_00009548(this, &hf);
+    unk43C = 0;
+    func_0000A504(0);
+    ImeInit_732C init;
+    init.f38 = 1;
+    init.f00 = (void *)func_0000A1AC;
+    init.f08 = (void *)func_0000A1E4;
+    init.f0C = (void *)func_0000A218;
+    init.f10 = (void *)func_00008904;
+    init.f14 = (void *)func_0000A270;
+    init.f18 = (void *)func_00008940;
+    init.f1C = (void *)func_0000A2B8;
+    init.f20 = (void *)func_00008990;
+    init.f2C = 0;
+    init.f30 = 0;
+    init.f34 = 0;
+    init.f3C = 0;
+    init.f40 = 0;
+    init.f04 = (void *)func_0000A1C8;
+    init.f24 = 0;
+    init.f28 = 0;
+    ime = (OskIme *)scePaf_B9383A25(&init);
+    OskSub *s = new OskSub;
+    s->ime = ime;
+    s->text = text410;
+    s->onEnable = commit;
+    s->cbArg = arg;
+    s->free = func_0000A1C8;
+    s->mode = -1;
+    s->unk004 = -1;
+    s->unk004_150 = 0;
+    s->text->EraseText(0, s->text->GetTextLength());
+    func_000089A4(s);
+    s->mode = -1;
+    sub = s;
+    unk434 = type;
+    if (commit != 0) {      /* identical arms: reproduces the original code (the tested value is inferred) */
+        func_000064E0(this);
+    } else {
+        func_000064E0(this);
+    }
+    unk440 = 1;
+    cbArg = arg;
+    onReset = reset;
+    onMode = mode;
+    unk43C = 0;
+    func_00005684(this, func_00008210(this, -1));
+    onSpecial = special;
+}
 #endif
 
 #if FW_VERSION == 100

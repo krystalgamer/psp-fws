@@ -404,8 +404,13 @@ class CThread {
 public:
     bool Start(const char *name, int stack);
     s32 vptr_pad;
+#if FW_VERSION >= 150
+    s32 unk4_150;
+    s32 task;
+#else
     s32 task;
     s32 unk8;
+#endif
     CMutex mutex;
 };
 
@@ -756,6 +761,7 @@ class Class_000493E0 {
 public:
     s32 unk4;
     Class_000493E0();
+    Class_000493E0(const char *name);
     virtual ~Class_000493E0();
 };
 #endif
@@ -2023,6 +2029,9 @@ struct Base38_47548 {
     virtual void b38_v72(); virtual void b38_v73(); virtual void b38_v74(); virtual void b38_v75();
     virtual void b38_v76(); virtual void b38_v77(); virtual void b38_v78(); virtual void b38_v79();
     virtual void b38_v80();
+#if FW_VERSION >= 103
+    virtual void b38_v81_103();
+#endif
     ~Base38_47548() {}
 };
 struct Class_00064420_Base {
@@ -2063,6 +2072,10 @@ public:
     Class_00065060 m770;
     VirtDel47548 *f7AC;
     Class_000644E8 m7B0;
+#if FW_VERSION >= 103
+    u8 pad7F0_103[0xA20 - 0x7F0];
+    Class_000493E0 mA20_103;
+#endif
     volatile s32 f7B8;
     u8 m7BC[0x58];
     bool f814;
@@ -3422,7 +3435,8 @@ struct Unk_D_000663E8 {
     bool m59;
     u8 pad5A;
     bool m5B;
-    u8 pad5C[0x120 + LAYOUT_103_M4 + LAYOUT_150_P4];
+    u8 unk5C;
+    u8 pad5D[0x11F + LAYOUT_103_M4 + LAYOUT_150_P4];
     paf::SurfaceRCPtr<paf::Surface> tex17C;
     paf::SurfaceRCPtr<paf::Surface> tex180;
     u8 pad184[0x10];
@@ -3432,10 +3446,21 @@ struct Unk_D_000663E8 {
     u8 pad44[0x158];
 #endif
     s32 unk19C;
-    u8 pad1A0[8];
+    u8 pad1A0[4];
+    s32 unk1A4;
     s32 unk1A8;
     MsvZoomCtrl *zoom1AC;
     u8 locked1B0;
+#if FW_VERSION >= 103
+    u8 unk1B1;
+#endif
+#if FW_VERSION >= 150
+    u8 unk1B2;
+    u8 unk1B3;
+    s32 unk1B4;
+    u8 unk1B8;
+    u8 unk1B9;
+#endif
 };
 
 #ifdef __cplusplus
@@ -6621,7 +6646,7 @@ extern s32 D_00049F24;
 extern M2C_UNK D_00049F40;
 extern M2C_UNK D_00049F80;
 extern s32 D_0004CBC0;
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern MsvPageCtl *D_0004CE68;
 #endif
 extern M2C_UNK D_0004CE9C;
@@ -6958,7 +6983,7 @@ void func_000014C0(bool);
 M2C_UNK func_000014C0(M2C_UNK);
 #endif
 void func_0000185C(void);
-#if FW_VERSION != 103
+#if FW_VERSION == 100 || FW_VERSION >= 201
 s32 func_00001980(s32);
 #else
 void func_00001980(bool);
@@ -7024,7 +7049,11 @@ s32 func_00003194(struct S3194 *obj);
 void func_00003238(struct Obj464C *obj);
 void func_00003310(MsvPlayerCtrl *arg0);
 void func_0000331C(MsvPlayerCtrl *arg0);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void func_00003684(struct S_3684 *obj);
+#else
 s32 func_00003684(struct S_3684 *obj);
+#endif
 void func_00003868(void);
 #if FW_VERSION == 103
 void func_000038B0(struct S3194 *obj);
@@ -7034,11 +7063,11 @@ void func_00003928(void);
 void func_0000399C(struct S3194 *obj);
 #endif
 #if FW_VERSION == 103
-void func_000039B4(struct Obj464C *obj);
+s32 func_000039B4(struct Obj464C *obj, void (*cb)(void));
 #endif
 void func_00003A6C(void);
 #if FW_VERSION == 150 || FW_VERSION == 152
-void func_00003AA0(struct Obj464C *obj);
+s32 func_00003AA0(struct Obj464C *obj, void (*cb)(void));
 #endif
 #if FW_VERSION >= 103 && FW_VERSION < 201
 void func_00003AB0(struct S3AB0 *obj, u8 arg1);
@@ -7069,7 +7098,7 @@ void func_00004208(struct Obj4208 *, s32);
 M2C_UNK func_00004370(s32);
 s32 func_00004380(VideoStateObj *arg0);
 #if FW_VERSION == 103
-void func_00004564(s32);
+s32 func_00004564(s32);
 #endif
 void func_00004608(s32 a);
 s32 func_0000480C(struct Obj464C *obj, s32, s32);
@@ -7290,13 +7319,13 @@ M2C_UNK func_0000E740(M2C_UNK, M2C_UNK);
 void func_0000E790(void);
 s32 func_0000E7B0(s32, struct Rc2888_E7B0 *p);
 s32 func_0000EB04(s32, s32, s32, s32, s32);
-void func_0000EB18(VideoStateObj *arg0);
+void func_0000EB18(VideoStateObj *arg0, s32 arg1);
 s32 func_0000EC84(s32);
 void func_0000F1FC(struct Unk_func_0000F1FC_0 *arg0);
 void func_0000F258(MsvZoomCtrl *arg0);
 void func_0000F268(s32 **arg0);
 void func_0000F280_v150(MsvZoomCtrl *arg0);
-s32 func_0000F290(s32);
+void func_0000F290(s32, s32);
 s32 func_0000F2CC(void);
 s32 func_0000F384(void);
 s32 func_0000F390(s32 arg0);
@@ -7505,7 +7534,9 @@ void func_00013474(s32 a);
 void func_00013490(s32 a, s32 b, s8 c);
 void func_000134B0(s32 a);
 void func_000134CC(s32 a);
+#if FW_VERSION == 100 || FW_VERSION >= 201
 void func_000134E8(s32 a);
+#endif
 void func_00013504(s32 a);
 void func_00013520(s32 arg0);
 void func_0001353C(s32 arg0);
@@ -8827,9 +8858,23 @@ struct S_3AC0C;
 s32 func_0002DA04(struct S_3AC0C *arg0, u32 *outFlags, s32 mode);
 s16 func_0002DA04_v150(MsvSampleHdr *arg0);
 s16 func_0002DA0C(MsvSampleHdr *arg0);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+typedef struct Track2DA34 {
+    u8 pad00[0x18];
+    s32 unk18;
+    u8 pad1C[0xC];
+    s32 unk28;
+    u32 unk2C;
+    u8 pad30[4];
+    u32 unk34;
+} Track2DA34;
+s32 func_0002DA34(Track2DA34 *o);
+s32 func_0002DA90(Track2DA34 *o);
+#else
 s32 func_0002DA34(s32);
-M2C_UNK func_0002DA58(s32);
 s32 func_0002DA90(s32);
+#endif
+M2C_UNK func_0002DA58(s32);
 void func_0002DAB4(VideoStateObj *arg0);
 M2C_UNK func_0002DB0C(s32);
 void func_0002DBC8(s32 arg0);
@@ -9261,7 +9306,12 @@ s32 func_00040EF4(struct Unk_func_00040EF4_0 *arg0, s32 *arg1);
 void func_000414F8(u8 *, u32, s32);
 #endif
 #if FW_VERSION < 201
+#if FW_VERSION < 150
 void func_000415B4(u8 *, u32, s32, s32, s32, s32, s32);
+#else
+struct Obj415B4;
+void func_000415B4(struct Obj415B4 *, u32, s32, s32, s32, s32, s32, s32);
+#endif
 #endif
 void func_00041618(MsvChapterList *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void func_00041678(MsvChapterList *arg0, u32 arg1, s32 arg2);
@@ -9750,7 +9800,14 @@ struct E5A { u8 f; u8 pad[0x1F]; };
 struct T5A { u8 pad[0xAB8]; E5A *tab; u8 pad2[4]; u32 cnt; };
 extern "C" s32 func_0005A548(T5A *, u32);
 
+#if FW_VERSION >= 103
+struct Obj2A8E4 {
+    void *mp4; u8 p4[8]; s32 w0C, w10, w14; u8 p18[0x18]; s32 w28, w2C; u8 p38[4]; s32 w34, w38; u8 p44[8]; s32 w44, w48; u8 p54[0x14];
+    s32 w68_103, w6C_103; u8 p70[0x10]; s32 w6C, w70; u8 p88[4]; s32 w78, w7C; u8 p94[4]; s32 w84; u8 p9C[0x10C]; s32 w194, w1AC_103;
+};
+#else
 struct Obj2A8E4 { void *mp4; u8 p4[8]; s32 w0C, w10, w14; u8 p18[0x10]; s32 w28, w2C; u8 p30[4]; s32 w34, w38; u8 p3C[8]; s32 w44, w48; u8 p4C[0x10]; u32 m5C; u8 p60[0xC]; s32 w6C, w70; u8 p74[4]; s32 w78; s32 w7C; u8 p80[4]; s32 w84; u8 p88[0x10C]; s32 w194; };
+#endif
 
 struct B28 { s32 w[10]; };
 struct O11F58 { u8 p0[0x40]; u8 x40[0x77C]; B28 x7BC; };
@@ -10027,6 +10084,13 @@ public:
     s32 f178;                   /* the same outside trick play, from the frame rate */
     s32 Method_25F04(MsvInfo *info);
 };
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201 && defined(__cplusplus)
+struct Dev134E8 { void **vt; };
+struct Obj134E8 { u8 pad00[0x44]; s32 m44; u8 pad48[0x7A0 - 0x48]; Dev134E8 *dev; u8 pad7A4[0x7F0 - 0x7A4]; s32 mode; u8 pad7F4[0xA20 - 0x7F4]; Class_000493E0 ev; };
+extern "C" s32 func_0001452C(Obj134E8 *, s32);
+extern "C" s32 func_0002024C(Class_000493E0 *, s32, s32, s32);
 #endif
 
 #endif

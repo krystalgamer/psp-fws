@@ -2798,7 +2798,7 @@ void func_000086E8(void);
 void func_00008770(void *arg0);
 void func_0000878C(void *arg0);
 #if FW_VERSION < 150
-void func_00008804(void *arg0, void *arg1, s32 arg2);
+void func_00008804(void *arg0, void *arg1, SuPageCtx *arg2);
 #else
 void func_00008804(void);
 #endif
