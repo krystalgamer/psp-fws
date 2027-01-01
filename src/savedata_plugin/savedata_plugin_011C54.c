@@ -33,11 +33,41 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_000226C0);
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FD28);
+extern "C" s32 func_0000FD28(SuStateObj *arg0) {
+    s32 r;
+    if (arg0->unk08 == 0) {
+        return -1;
+    }
+    if (MsInserted() == 0) {
+        return 0x80101001;
+    }
+    r = func_000142E8(arg0->unk04);
+    if (r != 0) {
+        return r;
+    }
+    return 0;
+}
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_00010924);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_00010924(SuStateObj *arg0) {
+    s32 r;
+    if (arg0->unk08 == 0) {
+        return -1;
+    }
+    if (MsInserted() == 0) {
+        return 0x80101001;
+    }
+    r = func_000142E8(arg0->unk04);
+    if (r != 0) {
+        return r;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -93,11 +123,9 @@ void Class_000226D0::Print() {
 }
 #endif
 
-#if FW_VERSION == 150 || FW_VERSION == 152
-extern "C" extern M2C_UNK D_00022820;
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" extern M2C_UNK D_00022820;
+
 INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_00022820);
 
 extern "C" void func_0000F84C(void) {
@@ -107,9 +135,7 @@ extern "C" void func_0000F84C(void) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" extern M2C_UNK D_00021838;
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_plugin_011C54", D_00021838);
 
 extern "C" void func_0000F84C(void) {
@@ -267,7 +293,7 @@ s32 SdPreviewLoader::LoadEntries2(SuTable10 * t) {
     void *w;
 
     func_0001186C((SdSaveEntry *) this->item);
-    name = (VStr *) ((u8 *) this->item + 4);
+    name = (VStr *) &((SdSaveEntry *) this->item)->name;
     name->Assign((const char *) func_0000A958(t, this->curIndex));
     func_0000C9A4((SuStateObj *)(this), 2);
     w = this->owner->jobMgr;
@@ -355,7 +381,38 @@ bad:
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_011C54", func_0000FCFC);
+extern "C" void func_0000FCFC(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
+    paf::PhXmList *w;
+    s32 lo, hi, idx;
+    void (*cb)(void *, void *);
+    if (loader == 0) return;
+    func_0000E554((struct SdMgrE554 *)loader->owner->jobMgr, a2, 3);
+    if (loader->owner->unk51 != 0) {
+        loader->nextIndex = -1;
+        goto bad;
+    }
+    if (loader->nextIndex != -1) goto bad;
+    if (a0 != 0) goto bad;
+    if (a3 == 0) {
+        func_0000C9A4((SuStateObj *)(loader), 8);
+    } else if (a3 != -2) {
+        func_0000C9A4((SuStateObj *)(loader), 0x10);
+    } else {
+        goto bad;
+    }
+    if (loader->cb28 == 0) return;
+    cb = loader->cb28;
+    w = loader->owner->list;
+    idx = loader->curIndex;
+    hi = w->curIndex;
+    lo = w->unk338;
+    if (idx < hi - lo) return;
+    if (hi + (w->unk334 - lo) - 1 < idx) return;
+    cb(loader->owner, loader);
+    return;
+bad:
+    func_0000C9A4((SuStateObj *) loader, 0x10);
+}
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282

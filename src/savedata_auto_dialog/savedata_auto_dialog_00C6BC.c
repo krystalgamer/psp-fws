@@ -307,9 +307,6 @@ extern "C" void func_0000CB64(SuStateObj *obj, s32 arg1, s32 arg2, s32 arg3, s32
     obj->unk10 = sceVshCommonGui_1A6F3382(arg1, arg2, arg3, arg4, arg5, arg6, arg7);
 }
 
-#endif
-
-#if FW_VERSION == 103
 void func_0000CC04(SuStateObj *arg0) {
     s32 var_v0;
 
@@ -319,15 +316,10 @@ void func_0000CC04(SuStateObj *arg0) {
         arg0->unk10 = 0;
     }
 }
-#endif
 
-#if FW_VERSION == 103
 void func_0000CC40(SuStateObj *arg0) {
     arg0->unk10 = 0;
 }
-#endif
-
-#if FW_VERSION == 103
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000CC48);
 #endif
@@ -917,29 +909,31 @@ struct ParamE0B4 {
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000E428);
 
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_0000DA54(paf::View *view, paf::PhWidget *widget, s32 idx) {
     widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
     widget->SetTexture(view->GetTexture((const char *) &D_0001FEE4), idx << 16);
     widget->SetTexture(view->GetTexture((const char *) &D_0001FEF4), (idx << 16) | 7);
     widget->SetTexture(view->GetTexture((const char *) &D_0001FF08), (idx << 16) | 0xE);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_0000DC6C(paf::View *view, paf::PhWidget *widget, s32 idx) {
     widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
     widget->SetTexture(view->GetTexture((const char *) &D_0001FF1C), idx << 16);
     widget->SetTexture(view->GetTexture((const char *) &D_0001FF30), (idx << 16) | 7);
     widget->SetTexture(view->GetTexture((const char *) &D_0001FF44), (idx << 16) | 0xE);
 }
-#endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
-
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000DE84);
+extern "C" void func_0000DE84(paf::View *view, paf::PhWidget *widget, s32 idx, void *p) {
+    paf::SurfaceRCPtr<paf::Surface> &tex = *(paf::SurfaceRCPtr<paf::Surface> *)p;
+    if (tex.ptr == 0) {
+        tex = view->GetTexture(D_0001FF68).ptr;
+    }
+    widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
+    widget->SetStyle(idx << 16, 0x19, 3);
+    widget->SetTexture(tex, idx << 16);
+    widget->SetTexture(view->GetTexture(D_0001FF58), (idx << 16) | 7);
+    widget->SetTexture(view->GetTexture(D_0001FF60), (idx << 16) | 0xE);
+}
 #endif
 
 #if FW_VERSION == 103
@@ -1335,7 +1329,20 @@ s32 func_0000EB0C(SuStateObj *arg0) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000F600);
+extern "C" s32 func_0000F600(SuStateObj *arg0) {
+    s32 r;
+    if (arg0->unk08 == 0) {
+        return -1;
+    }
+    if (MsInserted() == 0) {
+        return 0x80101001;
+    }
+    r = func_00013D80(arg0->unk04);
+    if (r != 0) {
+        return r;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1426,7 +1433,7 @@ s32 SdPreviewLoader::LoadEntries2(SuTable10 * t) {
     void *w;
 
     func_0000E7E0((SdSaveEntry *) this->item);
-    name = (VStr *) ((u8 *) this->item + 4);
+    name = (VStr *) &((SdSaveEntry *) this->item)->name;
     name->Assign((const char *) func_00009C9C(t, this->curIndex));
     func_0000BD58((SuStateObj *)(this), 2);
     w = this->owner->jobMgr;
@@ -1507,7 +1514,38 @@ bad:
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000EFD4);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000F0B0);
+extern "C" void func_0000F0B0(s32 a0, SdPreviewLoader *loader, s32 a2, s32 a3) {
+    paf::PhXmList *w;
+    s32 lo, hi, idx;
+    void (*cb)(void *, void *);
+    if (loader == 0) return;
+    func_0000B084((struct SdMgrB084 *)loader->owner->jobMgr, a2, 3);
+    if (loader->owner->unk51 != 0) {
+        loader->nextIndex = -1;
+        goto bad;
+    }
+    if (loader->nextIndex != -1) goto bad;
+    if (a0 != 0) goto bad;
+    if (a3 == 0) {
+        func_0000BD58((SuStateObj *)(loader), 8);
+    } else if (a3 != -2) {
+        func_0000BD58((SuStateObj *)(loader), 0x10);
+    } else {
+        goto bad;
+    }
+    if (loader->cb28 == 0) return;
+    cb = loader->cb28;
+    w = loader->owner->list;
+    idx = loader->curIndex;
+    hi = w->curIndex;
+    lo = w->unk338;
+    if (idx < hi - lo) return;
+    if (hi + (w->unk334 - lo) - 1 < idx) return;
+    cb(loader->owner, loader);
+    return;
+bad:
+    func_0000BD58((SuStateObj *) loader, 0x10);
+}
 #endif
 
 #if FW_VERSION < 150
@@ -1770,6 +1808,12 @@ s32 func_0000FBC8(Class_00020098Ex *o, s32 idx)
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" s32 func_0000F600(SuStateObj *o);
+
+
+
+
+
+
 /* drop the idx-th page of the list once it is idle */
 s32 func_0000FBC8(Class_00020098Ex *o, s32 idx) {
     VList *l = &o->list;

@@ -21,7 +21,31 @@ s32 func_000136D8(s32 job) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_00BBA8", func_0000BBD4);
+void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
+    func_00013458((SuStateObj *)this, idx, 1);
+    if (p == 0) {
+        return;
+    }
+    if (p->unk53) {
+        return;
+    }
+    if (p->unk51 != 0) {
+        return;
+    }
+    if (func_0000BA4C((SuStateObj *)(this)) != 0) {
+        return;
+    }
+    if (q != 0) {
+        void *w;
+        this->owner = p;
+        this->item = q;
+        func_0000B978((SuStateObj *)(this), 2);
+        w = p->jobMgr;
+        this->jobId = Job_Start(0, (M2C_UNK *) func_0000BD50, this, -1, -1, (M2C_UNK *) func_0000BDD0);
+        func_000126C0(w, this->jobId);
+        func_00012714((struct SdMgr12714 *)this->owner->jobMgr, this->jobId, 2);
+    }
+}
 #endif
 
 #if FW_VERSION == 102
@@ -48,4 +72,3 @@ void SdPreviewLoader::Start(SuPageCtx *p, void *q, s32 idx) {
     }
 }
 #endif
-

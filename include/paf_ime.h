@@ -22,6 +22,20 @@ struct ImeDictTableHdr {
     u32 unk4;
 };
 
+/* word that may follow another one */
+struct ImeNextWord {
+    u16 score;
+    u16 no;
+};
+
+/* entry of a word list */
+struct ImeListWord {
+    u8 unk0;
+    u8 cost;
+    u8 key[2];
+    u32 entryOff;
+};
+
 struct ImeDictNode {
     u32 childOff : 24;
     u32 key : 8;
@@ -33,6 +47,14 @@ struct ImeDictRowCache {
     u32 lo;
     u32 hi;
     u32 row[0x50];
+};
+
+struct ImeDictListCache {
+    u32 key;
+    u32 count;
+    u32 lo;
+    u32 hi;
+    struct ImeListWord item[0x28];
 };
 
 struct ImeDictByteCache {
@@ -64,7 +86,7 @@ struct ImeDictFile {
     u16 indexCount;
     u16 unk1CBA;
     struct ImeDictRowCache rowCache; /* 0x1CBC */
-    u8 unk1E0C[0x150];
+    struct ImeDictListCache listCache; /* 0x1E0C */
     struct ImeDictByteCache byteCache; /* 0x1F5C */
     struct ImeDictWordCache wordCache; /* 0x1F7C */
     u32 headKey; /* 0x207C */
@@ -175,7 +197,8 @@ struct ImeLink {
 /* conversion work area */
 struct ImeWork {
     u8 entry[2 * 0x32][0x41]; /* [part * 50 + word]: buffers behind ImeWordPart::entry */
-    u8 unk1964[0x2110];
+    u8 unk1964[2][0x41]; /* same for match */
+    u8 unk19E6[0x208E];
     struct ImeDictFile *dict; /* 0x3A74 */
     struct ImeWord match; /* 0x3A78 */
     u8 unk3AFC[0x100];
@@ -183,6 +206,12 @@ struct ImeWork {
     u16 count;
     u16 unk3C62;
     struct ImeWord words[0x32]; /* 0x3C64 */
+};
+
+/* one predicted word, as strings */
+struct ImePrediction {
+    u8 reading[0x11];
+    u8 text[0x33];
 };
 
 /* fuzzy-match rule: allowed preceding rows, replacement character, penalty */
@@ -218,6 +247,17 @@ struct ImeResult {
 };
 
 /* dictionary search context */
+/* text accepted by the user, handed to the learning ring */
+struct ImeCommit {
+    s32 keyLen;
+    s32 textLen;
+    s32 stemKeyLen;
+    s32 stemTextLen;
+    u32 group;
+    u8 *key;
+    u8 *text;
+};
+
 struct ImeSearch {
     u32 workSize;
     struct ImeWork *work;
@@ -319,6 +359,23 @@ struct ImeWordDict {
 };
 typedef char chk_ImeWordDict[(sizeof(struct ImeWordDict) == 0x78) ? 1 : -1];
 
+/* header of a word dictionary file */
+struct ImeDictHeader {
+    u32 magic; /* "DATA" */
+    u32 fileSize;
+    u32 unk08;
+    u8 pad0C[0x44];
+    u32 count;
+    u8 pad54[0x58];
+    u32 unkAC;
+    u32 attrOff;
+    u32 attrSize;
+    u32 indexOff;
+    u32 indexSize;
+    u32 wordOff;
+    u32 wordSize;
+};
+
 /* file backed resource, either opened (fd) or in memory (fd == -2) */
 struct ImeFile {
     s32 id;
@@ -390,6 +447,15 @@ struct ImeModeList {
 };
 
 /* one segment (bunsetsu) of the converted text */
+/* one clause of the converted text */
+struct ImeClause {
+    u8 outLen;
+    u8 keyLen;
+    u16 flags;
+    u16 unk4;
+    u8 pad6[0x06];
+};
+
 struct ImeSegment {
     u8 len;
     u8 rest;

@@ -159,7 +159,52 @@ s32 func_00013224(SuRdr *p, void *buf, s32 unused2, s32 unused3) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_00013C08);
+extern "C" s32 func_00013C08(SuRdr *p, void *buf) {
+    SuRdr save;
+    char dir[0xE0];
+    char path[0x100];
+    SceIoStat st;
+    s32 fd;
+    s32 n;
+    s32 r;
+    if (p == NULL) {
+        return 0x80084002;
+    }
+    sce_paf_private_memcpy(&save, p, sizeof(save));
+    sce_paf_private_sprintf(dir, D_0001AF08, D_0001AE90, p->dir);
+    if (p->size == p->pos) {
+        func_00013AD8(p, dir);
+        sce_paf_private_sprintf(path, D_0001AF08, dir, p->file);
+        r = sceIoGetstat(path, &st);
+        if (r != 0) {
+            goto restore;
+        }
+        p->size = (s32) st.st_size;
+        p->pos = 0;
+        p->unk120++;
+    } else {
+        sce_paf_private_sprintf(path, D_0001AF08, dir, p->file);
+    }
+    fd = sceIoOpen(path, 1, 0x124);
+    if (fd < 0) {
+        r = fd;
+        goto restore;
+    }
+    sceIoLseek(fd, p->pos, 0);
+    p->len = __builtin_allegrex_min(p->size - p->pos, p->chunk);
+    n = sceIoRead(fd, buf, p->len);
+    sceIoClose(fd);
+    if (n != p->chunk) {
+        p->len = n;
+    }
+    p->count++;
+    return p->len;
+restore:
+    if (p != NULL) {
+        sce_paf_private_memcpy(p, &save, sizeof(save));
+    }
+    return r;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_012FEC", func_00013DA4);
 

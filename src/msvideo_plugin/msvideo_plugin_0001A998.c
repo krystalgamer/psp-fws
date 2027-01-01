@@ -341,24 +341,30 @@ extern "C" void func_0001B0D4(void *widget, paf::PhEvent *ev) {
     switch (ev->unk8 & 0xFF) {
     case 5:
     case 6:
+#if FW_VERSION >= 150 && FW_VERSION < 201
+        func_00001980(true);
+#else
         func_000014C0(true);
+#endif
         break;
     case 7:
         func_00000480();
         if (func_00004B24(p20) == 0) {
-            func_00003238(p20);
-        } else {
 #if FW_VERSION >= 103 && FW_VERSION < 201
-            ((void (*)(s32, s32))func_00003194)(p20, 0);
+            ((void (*)(s32, s32))func_00003238)(p20, 0);
 #else
-            func_00003194(p20);
+            func_00003238(p20);
 #endif
+        } else {
+            func_00003194(p20);
         }
         break;
+#if FW_VERSION < 150
     case 0x1E:
         func_00000480();
         func_0000464C(p20);
         break;
+#endif
     }
 }
 #endif
@@ -381,9 +387,97 @@ extern "C" void func_0001B1F4(s32 x, s32 a1) {
 }
 #endif
 
+#if FW_VERSION == 103
+extern "C" void func_0001B0D4(void *widget, paf::PhEvent *ev) {
+    u32 v = ev->unk8;
+    if ((v >> 8) & 0x80) return;
+    MsvTimeJumpPage *g = D_0007E584;
+    if (g == 0 || g->f20 == 0) return;
+    if (g->sub7C != 0 && func_0001F9F8(g->sub7C, ev) != 0) {
+        MsvTimeJumpPage *g2 = D_0007E584;
+        if ((g2->sub7C->unk04 & 5) != 0 && g2->disp24 != 0) {
+            g2->disp24->SetEventIgnore(0x90, 0.0f, true);
+        }
+        return;
+    }
+    s32 p20 = (s32)D_0007E584->f20;
+    switch (ev->unk8 & 0xFF) {
+    case 5:
+    case 6:
+#if FW_VERSION >= 150 && FW_VERSION < 201
+        func_00001980(true);
+#else
+        func_00001980(true);
+#endif
+        break;
+    case 7:
+        func_00000480();
+        if (func_00004B24(p20) == 0) {
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0001A998", func_0001B0D4);
+            ((void (*)(s32, s32))func_000039B4)(p20, 0);
+#else
+            func_000039B4(p20);
+#endif
+        } else {
+            func_000038B0(p20);
+        }
+        break;
+#if FW_VERSION < 150
+    case 0x1E:
+        func_00000480();
+        func_0000464C(p20);
+        break;
+#endif
+    }
+}
+#endif
 
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_0001B0D4(void *widget, paf::PhEvent *ev) {
+    u32 v = ev->unk8;
+    if ((v >> 8) & 0x80) return;
+    MsvTimeJumpPage *g = D_0007E584;
+    if (g == 0 || g->f20 == 0) return;
+    if (g->sub7C != 0 && func_0001F9F8(g->sub7C, ev) != 0) {
+        MsvTimeJumpPage *g2 = D_0007E584;
+        if ((g2->sub7C->unk04 & 5) != 0 && g2->disp24 != 0) {
+            g2->disp24->SetEventIgnore(0x90, 0.0f, true);
+        }
+        return;
+    }
+    s32 p20 = (s32)D_0007E584->f20;
+    switch (ev->unk8 & 0xFF) {
+    case 5:
+    case 6:
+#if FW_VERSION >= 150 && FW_VERSION < 201
+        func_00001980(true);
+#else
+        func_000014C0(true);
+#endif
+        break;
+    case 7:
+        func_00000480();
+        if (func_00004B24(p20) == 0) {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            ((void (*)(s32, s32))func_00003AA0)(p20, 0);
+#else
+            func_00003AA0(p20);
+#endif
+        } else {
+            func_0000399C(p20);
+        }
+        break;
+#if FW_VERSION < 150
+    case 0x1E:
+        func_00000480();
+        func_0000464C(p20);
+        break;
+#endif
+    }
+}
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_0001B1F4(s32 x, s32 a1) {
     s32 t;
     if (D_0007E584 != 0 && (t = (s32)D_0007E584->sub7C) != 0) {

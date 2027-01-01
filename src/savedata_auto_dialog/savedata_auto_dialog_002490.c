@@ -1277,7 +1277,7 @@ s32 SdPreviewLoader::LoadEntries(SuTable10 * t) {
     void *w;
 
     func_0000E7E0((SdSaveEntry *) this->item);
-    name = (VStr *) ((u8 *) this->item + 4);
+    name = (VStr *) &((SdSaveEntry *) this->item)->name;
     name->Assign((const char *) func_00009C9C(t, this->curIndex));
     func_0000BD58((SuStateObj *)(this), 2);
     w = this->owner->jobMgr;

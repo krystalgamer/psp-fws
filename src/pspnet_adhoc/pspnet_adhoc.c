@@ -1,4 +1,6 @@
 /* compiler[282-352]: 1.9.2 */
+/* 2.01-2.60 are 1.8.4 objects, but cc1-1.8.3 moves ptpConnectWait()'s (nonblock & 1) out of the loop */
+/* compiler[201,250,260]: 1.7.1 */
 /* cflags[271-352]: -O2 -frename-registers -mext */
 /* cflags: -O2 -frename-registers */
 #include "common.h"

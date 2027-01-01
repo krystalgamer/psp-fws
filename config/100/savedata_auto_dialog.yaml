@@ -58,7 +58,6 @@ segments:
       - [0x1F24, c, savedata_auto_dialog_001B9C]
       - [0x2510, c, savedata_auto_dialog_002490]
       - [0x4DF4, c, savedata_auto_dialog_100_4D74]
-      - [0x5C10, c, savedata_auto_dialog_100_5B90]
       - [0x5CD0, c, savedata_auto_dialog_100_5C50]
       - [0x6848, c, savedata_auto_dialog_100_67C8]
       - [0x75FC, c, savedata_auto_dialog_100_757C]

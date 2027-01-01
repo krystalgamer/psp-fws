@@ -313,9 +313,11 @@ typedef struct SuLinkedNode {
 typedef struct SuDialogFlag {
     u8 pad0[4];
     u8 unk04;
-    u8 pad05[0xB];
+    u8 pad05[7];
+    s32 unk0C;                  /* bytes per sector */
     u8 unk10;
-    u8 pad11[0xB];
+    u8 pad11[7];
+    s32 unk18;                  /* sectors per cluster */
     u8 unk1C;
     u8 pad1D[3];
     s32 unk20;
@@ -543,7 +545,7 @@ struct SuPageCtx {
     bool unk53;
 #if FW_VERSION >= 102 && FW_VERSION < 250
 #if FW_VERSION < 150
-    u8 unk102_54;
+    bool unk102_54;
 #else
     s32 unk102_54;
 #endif
@@ -601,6 +603,20 @@ struct SuPageWrap {
     SuPageOwner *owner;
 };
 
+}
+#endif
+
+#if defined(__cplusplus) && FW_VERSION >= 102 && FW_VERSION < 201
+extern "C" s32 sceIoDevctl(const char *dev, u32 cmd, void *in, s32 inlen, void *out, s32 outlen);
+
+/* is a memory stick inserted? a negative sceIoDevctl result is returned as it is (name inferred) */
+static inline s32 MsInserted() {
+    s32 state;
+    s32 r = sceIoDevctl("mscmhc0:", 0x2025806, 0, 0, &state, 4);
+    if (r < 0) {
+        return r;
+    }
+    return state == 1;
 }
 #endif
 
