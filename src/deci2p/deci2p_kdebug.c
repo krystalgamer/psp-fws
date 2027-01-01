@@ -69,7 +69,7 @@ typedef struct BreakTable {
     s32 cnt;
     BreakPoint bp[BREAK_MAX];
     StepPoint step[2]; /* 0xC00 */
-    s32 reg; /* 0xC10: register with the changed jump target */
+    long reg; /* 0xC10: register with the changed jump target */
     u32 jump; /* 0xC14: replaced jump */
     u32 jumpInsn;
 } BreakTable;
@@ -273,13 +273,8 @@ s8 g_kdbgReplyLen[48] = {
 };
 
 /* write a data cache line back and drop the line of the instruction cache */
-static inline void writebackLine(void *addr) {
-    __asm__ __volatile__("cache 0x1A, 0(%0)" : : "r"(addr) : "memory");
-}
-
-static inline void invalidateInsnLine(void *addr) {
-    __asm__ __volatile__("cache 0x08, 0(%0)" : : "r"(addr) : "memory");
-}
+#define writebackLine(addr) __asm__ __volatile__("cache 0x1A, 0(%0)" : : "r"(addr))
+#define invalidateInsnLine(addr) __asm__ __volatile__("cache 0x08, 0(%0)" : : "r"(addr))
 
 s32 func_0000ACF0(Dbgp *dbgp) {
     clearMemory(&g_kdbg, sizeof(g_kdbg));
@@ -1172,8 +1167,8 @@ void func_0000C44C(Kdbg *kdbg) {
                     BREAK_TABLE->step[0].addr = 0;
                 }
             }
-            writebackLine((void *)mem->addr);
-            invalidateInsnLine((void *)mem->addr);
+            writebackLine(mem->addr);
+            invalidateInsnLine(mem->addr);
         }
         break;
     case 1:
@@ -1470,7 +1465,41 @@ s32 func_0000CCBC(s32 val) {
 }
 
 /* kind of a jump or branch, 0: another instruction */
-INCLUDE_ASM("nonmatchings/deci2p_kdebug", func_0000CCC4);
+s32 func_0000CCC4(u32 insn) {
+    s32 type;
+
+    if ((insn & 0xFC000000) == 0x08000000 || (insn & 0xFC000000) == 0x0C000000) {
+        return 1;
+    }
+    if ((insn & 0xFC1F07FF) == 8 || (insn & 0xFC1F07FF) == 9) {
+        return 2;
+    }
+    if ((insn & 0xFC000000) == 0x10000000 || (insn & 0xFC000000) == 0x14000000 || (insn & 0xFC000000) == 0x18000000 || (insn & 0xFC000000) == 0x1C000000) {
+        return 3;
+    }
+    if ((insn & 0xFC1F0000) == 0x04000000 || (insn & 0xFC1F0000) == 0x04010000 || (insn & 0xFC1F0000) == 0x04100000 || (insn & 0xFC1F0000) == 0x04110000) {
+        return 4;
+    }
+    if ((insn & 0xFC000000) == 0x50000000 || (insn & 0xFC000000) == 0x54000000 || (insn & 0xFC000000) == 0x58000000 || (insn & 0xFC000000) == 0x5C000000) {
+        return 5;
+    }
+    if ((insn & 0xFC1F0000) == 0x04020000 || (insn & 0xFC1F0000) == 0x04030000 || (insn & 0xFC1F0000) == 0x04120000 || (insn & 0xFC1F0000) == 0x04130000) {
+        return 6;
+    }
+    if ((insn & 0xFFFF0000) == 0x45010000 || (insn & 0xFFFF0000) == 0x45000000) {
+        return 7;
+    }
+    if ((insn & 0xFFFF0000) == 0x45030000 || (insn & 0xFFFF0000) == 0x45020000) {
+        return 8;
+    }
+    if ((insn & 0xFFE30000) == 0x49010000 || (insn & 0xFFE30000) == 0x49000000) {
+        return 9;
+    }
+    if ((insn & 0xFFE30000) == 0x49030000 || (insn & 0xFFE30000) == 0x49020000) {
+        return 10;
+    }
+    return 0;
+}
 
 /* index of the break point at an address, -1: none */
 s32 func_0000CEC0(u32 addr) {
@@ -1507,8 +1536,8 @@ void func_0000CF30(u32 addr) {
             insn = BREAK_TABLE->bp[i].insn;
             if (p != 0) {
                 *(u32 *)p = insn;
-                writebackLine((void *)p);
-                invalidateInsnLine((void *)p);
+                writebackLine(p);
+                invalidateInsnLine(p);
             }
         }
     } else {
@@ -1518,8 +1547,8 @@ void func_0000CF30(u32 addr) {
             insn = BREAK_TABLE->bp[i].insn;
             if (addr == p) {
                 *(u32 *)addr = insn;
-                writebackLine((void *)p);
-                invalidateInsnLine((void *)p);
+                writebackLine(p);
+                invalidateInsnLine(p);
                 break;
             }
         }
@@ -1535,8 +1564,8 @@ void func_0000CFEC(void) {
     for (i = 0; i < 2; i++) {
         if (BREAK_TABLE->step[i].addr != 0) {
             *(u32 *)BREAK_TABLE->step[i].addr = BREAK_TABLE->step[i].insn;
-            writebackLine((void *)BREAK_TABLE->step[i].addr);
-            invalidateInsnLine((void *)BREAK_TABLE->step[i].addr);
+            writebackLine(BREAK_TABLE->step[i].addr);
+            invalidateInsnLine(BREAK_TABLE->step[i].addr);
             BREAK_TABLE->step[i].addr = 0;
             BREAK_TABLE->step[i].insn = 0;
         }
@@ -1553,8 +1582,8 @@ void func_0000D050(void) {
             g_kdbg.regs->gpr[BREAK_TABLE->reg] -= 0xC;
         } else {
             *(u32 *)BREAK_TABLE->jump = BREAK_TABLE->jumpInsn;
-            writebackLine((void *)BREAK_TABLE->jump);
-            invalidateInsnLine((void *)BREAK_TABLE->jump);
+            writebackLine(BREAK_TABLE->jump);
+            invalidateInsnLine(BREAK_TABLE->jump);
         }
     }
     BREAK_TABLE->jump = 0;
@@ -1573,13 +1602,13 @@ void func_0000D0EC(u32 addr) {
         cnt = BREAK_TABLE->cnt;
         for (i = 0; i < cnt; i++) {
             *(u32 *)BREAK_TABLE->bp[i].addr = BREAK_POINT;
-            writebackLine((void *)BREAK_TABLE->bp[i].addr);
-            invalidateInsnLine((void *)BREAK_TABLE->bp[i].addr);
+            writebackLine(BREAK_TABLE->bp[i].addr);
+            invalidateInsnLine(BREAK_TABLE->bp[i].addr);
         }
     } else {
         *(u32 *)addr = BREAK_POINT;
-        writebackLine((void *)addr);
-        invalidateInsnLine((void *)addr);
+        writebackLine(addr);
+        invalidateInsnLine(addr);
     }
     func_000082B8();
 }
@@ -1602,8 +1631,8 @@ void func_0000D17C(u32 next, u32 alt) {
             BREAK_TABLE->step[0].addr = next;
             BREAK_TABLE->step[0].insn = *(u32 *)next;
             *(u32 *)next = BREAK_RESTART;
-            writebackLine((void *)next);
-            invalidateInsnLine((void *)next);
+            writebackLine(next);
+            invalidateInsnLine(next);
         }
     }
     if (alt != -1 && *(volatile u32 *)alt != BREAK_KERNEL) {
@@ -1616,8 +1645,8 @@ void func_0000D17C(u32 next, u32 alt) {
             BREAK_TABLE->step[1].addr = alt;
             BREAK_TABLE->step[1].insn = *(u32 *)alt;
             *(u32 *)alt = BREAK_RESTART;
-            writebackLine((void *)alt);
-            invalidateInsnLine((void *)alt);
+            writebackLine(alt);
+            invalidateInsnLine(alt);
         }
     }
     func_000082B8();
@@ -1641,8 +1670,8 @@ void func_0000D2A4(u32 next, u32 alt) {
             BREAK_TABLE->step[0].addr = next;
             BREAK_TABLE->step[0].insn = *(volatile u32 *)next;
             *(volatile u32 *)next = BREAK_STEP;
-            writebackLine((void *)next);
-            invalidateInsnLine((void *)next);
+            writebackLine(next);
+            invalidateInsnLine(next);
         }
     }
     if (alt != -1 && *(volatile u32 *)alt != BREAK_KERNEL) {
@@ -1655,14 +1684,77 @@ void func_0000D2A4(u32 next, u32 alt) {
             BREAK_TABLE->step[1].addr = alt;
             BREAK_TABLE->step[1].insn = *(volatile u32 *)alt;
             *(volatile u32 *)alt = BREAK_STEP;
-            writebackLine((void *)alt);
-            invalidateInsnLine((void *)alt);
+            writebackLine(alt);
+            invalidateInsnLine(alt);
         }
     }
     func_000082B8();
 }
 
-INCLUDE_ASM("nonmatchings/deci2p_kdebug", func_0000D3D4);
+void func_0000D3D4(u32 pc, u32 alt) {
+    u32 next = pc + 12;
+    u32 insn;
+    s32 reg;
+    s32 i;
+    u32 patch;
+
+    func_00008288();
+    BREAK_TABLE->step[0].addr = next;
+    BREAK_TABLE->step[0].insn = *(volatile u32 *)next;
+    func_000082B8();
+    *(volatile u32 *)next = BREAK_JUMP;
+    writebackLine(next);
+    invalidateInsnLine(next);
+    insn = *(volatile u32 *)pc;
+    BREAK_TABLE->jump = pc;
+    BREAK_TABLE->jumpInsn = insn;
+    switch (func_0000CCC4(insn)) {
+    case 1:
+        patch = (insn & 0xFC000000) | ((next << 4) >> 6);
+        BREAK_TABLE->reg = -1;
+        *(volatile u32 *)pc = patch;
+        writebackLine(pc);
+        invalidateInsnLine(pc);
+        break;
+    case 2:
+        reg = (insn >> 21) & 0x1F;
+        BREAK_TABLE->reg = reg;
+        g_kdbg.regs->gpr[reg] = next;
+        break;
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+    case 10:
+        patch = (insn & 0xFFFF0000) | (((next - pc - 4) >> 2) & 0xFFFF);
+        BREAK_TABLE->reg = -1;
+        *(volatile u32 *)pc = patch;
+        writebackLine(pc);
+        invalidateInsnLine(pc);
+        break;
+    }
+    if (alt != -1 && *(volatile u32 *)alt != BREAK_KERNEL) {
+        func_00008288();
+        for (i = 0; i < BREAK_MAX; i++) {
+            if (BREAK_TABLE->bp[i].addr == alt) {
+                break;
+            }
+        }
+        func_000082B8();
+        if (i == BREAK_MAX) {
+            func_00008288();
+            BREAK_TABLE->step[1].addr = alt;
+            BREAK_TABLE->step[1].insn = *(volatile u32 *)alt;
+            func_000082B8();
+            *(volatile u32 *)alt = BREAK_STEP;
+            writebackLine(alt);
+            invalidateInsnLine(alt);
+        }
+    }
+}
 
 void func_0000D5AC(Kdbg *kdbg) {
     kdbg->dbgp->request->hdr.type |= 1;
