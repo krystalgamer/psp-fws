@@ -267,7 +267,17 @@ void func_0000D7E0(void *arg)
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000D7E0);
+void func_0000D7E0(void *arg)
+{
+    if (D_000131C4.count != 0) {
+        paf::PhWidget *p = func_0000D2EC((paf::PhWidget *) D_000131C0->PageRoot(D_000131C4.top().name));
+
+        p->SetAnim(0x1000003, D_000131E0.time, 0.0f, 0, vec4(1.0f, 0.0f, 0.0f, 1.0f));
+        p->SetPos_ontimer(D_000131E0.color * -1.0f, 0);
+        p->KillTimerCB(0x1000001);
+        p->SetAnim(0x1000001, D_000131E0.time, 0.0f, 4, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -399,19 +409,7 @@ void func_0000DDA8(const vec4 &color, float time) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_100_D024", func_0000DE28);
-
-void func_0000DEB8(void) {
-    func_0000DE28(1, 0xFFFF);
-}
-
-void func_0000DED8(void) {
-    func_0000DE28(0, 0xFFFF);
-}
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* this TU's globals (.bss 0x131C0-0x13208, in definition order); the page stack and the transition are
    constructed and destroyed by its static initialization (func_0000DE28, called by _GLOBAL__I/_D
    func_0000DEB8/func_0000DED8 from .ctors/.dtors) */

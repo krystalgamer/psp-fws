@@ -150,7 +150,17 @@ def main():
                 # line by line: rename only where the enclosing FW_VERSION conditions select versions all in `mine`
                 out, stack = [], []  # stack of (versions selected by this branch, versions taken so far)
                 for line in t.splitlines(keepends=True):
-                    m = re.match(r"^#\s*(if|elif|else|endif)\b(.*)$", line.rstrip("\n"))
+                    m = re.match(r"^#\s*(if|ifdef|ifndef|elif|else|endif)\b(.*)$", line.rstrip("\n"))
+                    if m and (m[1].startswith("if") and not (m[1] == "if" and "FW_VERSION" in m[2])
+                              or m[1] != "endif" and not m[1].startswith("if") and stack and stack[-1] is None
+                              or m[1] == "endif" and stack and stack[-1] is None):
+                        # a conditional on something else (#ifdef NON_MATCHING): no version restriction
+                        if m[1].startswith("if"):
+                            stack.append(None)
+                        elif m[1] == "endif":
+                            stack.pop()
+                        out.append(line)
+                        continue
                     if m and (m[1] in ("if", "elif") and "FW_VERSION" in m[2] or m[1] in ("else", "endif") and stack):
                         kw, cond = m[1], m[2].strip()
                         if kw == "if":
@@ -168,7 +178,7 @@ def main():
                         out.append(line)
                         continue
                     active = set(fv)
-                    for sel, _ in stack:
+                    for sel, _ in filter(None, stack):
                         active &= sel
                     if active and active <= mine:
                         for o, n in src_renames.items():
