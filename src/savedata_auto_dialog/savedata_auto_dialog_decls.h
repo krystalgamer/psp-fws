@@ -11,6 +11,10 @@
 namespace vsh {
 void BusyIcon_Inc();
 void BusyIcon_Dec();
+#if FW_VERSION < 201
+int Infobar_Close();
+int Infobar_Close(bool);
+#endif
 void FormatFileSizeString(wchar_t *, int, unsigned int);
 }
 #pragma interface
@@ -1928,9 +1932,26 @@ extern const char D_000101E4[]; /* "mscmhc0:" */
 void func_0000187C(s32 arg0);
 s32 func_00001888(void);
 struct Obj1B9C;
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_00001B9C(SuPageCtx *obj, s32 *ev);
+#else
 void func_00001B9C(struct Obj1B9C *obj, s32 *arg1);
 void func_00001EA4(SuListItem *arg0);
-void func_00001EC8(void *arg0, u32 err);
+#endif
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" void func_00001EA4(paf::PhWidget *w, paf::PhTimer *t, int n, SuPageCtx *ctx);
+extern "C" void func_00002320(paf::PhWidget *w, paf::PhTimer *t, int n, SuPageCtx *ctx);
+extern "C" void func_00002234(SuPageCtx *arg0, void *);
+void func_000022D0(SuPageCtx *arg0, u32 err);
+s32 func_00002744(u32 err, s32 mode);
+void func_00002AD0(u8 on);
+s32 func_000064F0(SuListPage *page);
+void func_00006838(void);
+void func_000069F0(s32 err, SuPageCtx *o, s32 job, s32 res);
+void func_00008E2C(SuPageCtx *arg0, s32 mode);
+s32 func_000079B0(SuPageCtx *arg0, s32 job);
+#endif
+void func_00001EC8(SuPageCtx *arg0, u32 err);
 s32 func_00001F34(s32 err);
 s32 func_00002140(u32 err, s32 a);
 void func_00002490(void);
@@ -2003,7 +2024,11 @@ void func_00004C6C(s32 arg0, paf::PhWidget *arg1);
 void func_00004CC4(void *d, void *a);
 void func_00004CF8(void *a, s32 b, s32 c, void *d);
 void func_00004D0C(SuPageCtx *o, s32 job);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+void func_00004D50(struct Sd2738 *o, s32 a, s32 ret);
+#else
 void func_00004D50(s32 arg0);
+#endif
 void func_00004D74(paf::PhWidget * w, paf::PhTimer * t, int id, SuListPage *arg);
 void func_00004D94(s32 arg0);
 void func_00004DD8(s32 arg0);
@@ -2044,16 +2069,28 @@ u32 func_0000641C(struct Unk_func_0000641C_0 *arg0, u32 arg1);
 void func_00006674(SuWidget * arg0, SuEventArg *arg1);
 M2C_UNK *func_000066AC(void);
 void func_00006714(s32 a);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_000069B0(SuPageCtx *arg0, s32 job);
+#else
 s32 func_000069B0(SuPageCtx *arg0);
+#endif
 s32 func_00006A1C(struct Sd6A1C *o, s32 a, s32 b);
 M2C_UNK func_00006AF0(...);
 void func_00006BB8(s32 arg0, SuPageCtx *arg1);
 s32 func_00006CC4(struct Sd6A1C *o, s32 a, s32 b);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_00006F0C(struct Sd2738 *o, s32 a, s32 ret);
+#else
 s32 func_00006F0C(struct Sd2738 *o);
+#endif
 s32 func_000070E4(struct Sd2738 *o, s32 a, s32 b);
 void func_00007224(paf::PhWidget * w, paf::PhTimer * a, int b, SuPageCtx *o);
 void func_000072DC(void);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_000072E4(SuStateObj *arg0, s32 arg1);
+#else
 s32 func_000072E4(SuStateObj *arg0);
+#endif
 s32 func_00007308(struct Sd2738 *o, s32 a, s32 b);
 s32 func_00007440(s32 arg0);
 s32 func_00007458(SuStateObj *arg0, s32 arg1);
@@ -2115,7 +2152,9 @@ s32 func_00009020(s32 h, u8 *buf);
 void func_00009204(s32);
 void func_00009220(SuEntryTable *arg0);
 s32 func_00009278(struct SuSfoWrap *obj, const char *key, void **val, s32 *len);
-#if FW_VERSION != 100
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_0000927C(void *arg0, s32 canceled, s32 job);
+#elif FW_VERSION != 100
 s32 func_0000927C(s32);
 #endif
 s32 func_000092F0(SuStateObj *arg0);
@@ -2126,7 +2165,11 @@ s32 func_0000935C(const char *a, const char *b, s32 len);
 void func_000093C0(const char *dir, char *out);
 s32 func_000093CC(s32 a, s32 b);
 s32 func_00009448(const char *path);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+s32 func_000094AC(SuTable10 *arg0, s32 idx, s32 n);
+#else
 s32 func_000094AC(SuStateObj *arg0, s32 idx, s32 n);
+#endif
 s32 func_000094B4(const char *a, const char *b, char *out);
 s32 func_0000950C(const char *a, const char *b);
 s32 func_00009548(const char *s, s32 n);
@@ -2266,7 +2309,7 @@ s32 func_0000BB14(struct Vec12Ptr *a, s32);
 void func_0000BBF8(void);
 void func_0000BC14(void);
 void func_0000BC30(void);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_0000BC4C(void *base, s32 n, s32 size, s32 (*cmp)(const char *, const char *));
 #else
 void func_0000BC4C(s32 arg0);
@@ -2944,10 +2987,52 @@ extern "C" void func_0000C1B0();
 struct SdMgrB084;
 extern "C" void func_0000B084(struct SdMgrB084 *mgr, s32 job, s32 state);
 extern "C" void InputDevice_PspPad_Lock(void);
+extern "C" void InputDevice_PspPad_Unlock(void);
 #if FW_VERSION == 100 || FW_VERSION == 150 || FW_VERSION == 151 || FW_VERSION == 152
 extern "C" s32 func_0000AD8C(struct SdMgrB084 *mgr, s32 job);
 #elif FW_VERSION >= 102 && FW_VERSION < 150
 s32 func_0000AD8C(SdMgrB084 *mgr, s32 job);
 #else
 s32 func_0000AD8C(void);
+#endif
+
+#if defined(__cplusplus) && FW_VERSION < 201
+extern "C" void func_00005F78(void);
+
+/* the page object seen through its virtual functions (SuPageCtx has the same object as a struct) */
+struct Sub1C_1B9C {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual paf::View *v24();
+};
+
+struct Sub54_1B9C {
+    u8 pad0[0x1C];
+    s32 err1C;
+};
+
+struct Obj1B9C {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0C();
+    u8 pad4[0x10];
+    void *m14;
+    void *m18;
+    Sub1C_1B9C *m1C;
+    u8 pad20[0xC];
+    s32 m2C;
+    u8 pad30[8];
+    paf::PhXmList *list38;
+    u8 pad3C[0x18];
+    Sub54_1B9C *m54;
+    s32 state58;
+};
 #endif
