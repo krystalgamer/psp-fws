@@ -322,7 +322,36 @@ s32 func_0000F658(SceIoIob *iob) {
 INCLUDE_ASM("nonmatchings/deci2p_file", func_0000F674);
 
 /* close a file or a directory */
-INCLUDE_ASM("nonmatchings/deci2p_file", func_0000F9A4);
+s32 func_0000F9A4(SceIoIob *iob, s32 code) {
+    FileReq req;
+    HostFile *file;
+    s32 error;
+
+    if (iob->unit >= FILE_MAX_UNIT) {
+        return func_00010FC4(0x13);
+    }
+    if (sceKernelWaitSema(g_fileUnits[iob->unit].semaid, 1, 0) < 0) {
+        return func_00010FC4(5);
+    }
+    file = iob->arg;
+    if (file < g_hostFiles || file >= &g_hostFiles[FILE_MAX]) {
+        error = 9;
+        goto out;
+    }
+    if (file->iob != iob) {
+        error = 9;
+        goto out;
+    }
+    clearMemory(&req, sizeof(req));
+    req.param[0] = file->fd;
+    func_00010A64(iob->unit, &req, &g_fileOps[code / 2]);
+    file->iob = NULL;
+    iob->arg = NULL;
+    error = req.param[0];
+out:
+    sceKernelSignalSema(g_fileUnits[iob->unit].semaid, 1);
+    return func_00010FC4(error);
+}
 
 INCLUDE_ASM("nonmatchings/deci2p_file", func_0000FAD8);
 
@@ -335,7 +364,68 @@ void func_0000FD88(FileReq *req, s32 unit, s32 fd, s32 len, void *buf) {
     func_00010A64(unit, req, &g_fileOps[FILE_READ / 2]);
 }
 
-INCLUDE_ASM("nonmatchings/deci2p_file", func_0000FE34);
+s32 func_0000FE34(SceIoIob *iob, const u8 *buf, s32 len) {
+    FileReq req;
+    u32 tmp;
+    HostFile *file;
+    FileUnit *unit;
+    s32 done;
+    s32 total;
+    s32 error;
+    s32 n;
+
+    if (iob->unit >= FILE_MAX_UNIT) {
+        return func_00010FC4(0x13);
+    }
+    if (sceKernelWaitSema(g_fileUnits[iob->unit].semaid, 1, 0) < 0) {
+        return func_00010FC4(5);
+    }
+    file = iob->arg;
+    total = 0;
+    error = 0;
+    unit = &g_fileUnits[iob->unit];
+    if (file < g_hostFiles || file >= &g_hostFiles[FILE_MAX]) {
+        error = -9;
+        goto out;
+    }
+    if (file->iob != iob) {
+        error = -9;
+        goto out;
+    }
+    while (len != 0) {
+        if (((u32)buf & 3) != 0) {
+            n = 4 - ((u32)buf & 3);
+            if ((u32)len < (u32)n) {
+                n = len;
+            }
+            copyMemory(&tmp, buf, n);
+            func_000100CC(&req, iob->unit, file->fd, n, &tmp);
+        } else if ((u32)len < 4) {
+            copyMemory(&tmp, buf, len);
+            func_000100CC(&req, iob->unit, file->fd, len, &tmp);
+        } else {
+            n = len;
+            n &= ~3;
+            n = __builtin_allegrex_min(n, unit->maxWrite);
+            func_000100CC(&req, iob->unit, file->fd, n, buf);
+        }
+        if (req.param[0] != 0) {
+            error = -req.param[0];
+            goto out;
+        }
+        done = req.param[1];
+        len -= done;
+        total += done;
+        buf += done;
+        file->pos += (u32)done;
+    }
+out:
+    sceKernelSignalSema(g_fileUnits[iob->unit].semaid, 1);
+    if (error < 0) {
+        return func_00010FC4(-error);
+    }
+    return total;
+}
 
 void func_000100CC(FileReq *req, s32 unit, s32 fd, s32 len, const void *buf) {
     clearMemory(req, sizeof(*req));
@@ -346,7 +436,55 @@ void func_000100CC(FileReq *req, s32 unit, s32 fd, s32 len, const void *buf) {
     func_00010A64(unit, req, &g_fileOps[FILE_WRITE / 2]);
 }
 
-INCLUDE_ASM("nonmatchings/deci2p_file", func_00010178);
+s64 func_00010178(SceIoIob *iob, s64 offset, s32 whence) {
+    FileReq req;
+    s64 pos;
+    HostFile *file;
+    s32 error;
+
+    if (iob->unit >= FILE_MAX_UNIT) {
+        return func_00010FC4(0x13);
+    }
+    if (sceKernelWaitSema(g_fileUnits[iob->unit].semaid, 1, 0) < 0) {
+        return func_00010FC4(5);
+    }
+    file = iob->arg;
+    if (file < g_hostFiles || file >= &g_hostFiles[FILE_MAX]) {
+        error = -9;
+        goto out;
+    }
+    if (file->iob != iob) {
+        error = -9;
+        goto out;
+    }
+    error = 0;
+    if ((u32)whence >= 3) {
+        error = -0x16;
+        goto out;
+    }
+    clearMemory(&req, sizeof(req));
+    req.param[0] = file->fd;
+    *(s64 *)&req.param[1] = offset;
+    req.param[3] = whence;
+    req.recvBuf = &pos;
+    req.recvLen = sizeof(pos);
+    func_00010A64(iob->unit, &req, &g_fileOps[FILE_SEEK64 / 2]);
+    if (req.param[0] != 0) {
+        error = -req.param[0];
+        goto out;
+    }
+    if (req.recvLen != sizeof(pos)) {
+        error = -5;
+        goto out;
+    }
+    file->pos = pos;
+out:
+    sceKernelSignalSema(g_fileUnits[iob->unit].semaid, 1);
+    if (error < 0) {
+        return func_00010FC4(-error);
+    }
+    return file->pos;
+}
 
 s32 func_00010328(SceIoIob *iob, s32 cmd) {
     switch (cmd) {
@@ -364,9 +502,28 @@ s32 func_0001035C(SceIoIob *iob, const char *name) {
 }
 
 /* request with only a name */
-INCLUDE_ASM("nonmatchings/deci2p_file", func_0001037C);
+s32 func_0001037C(SceIoIob *iob, s32 code, const char *name) {
+    FileReq req;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/deci2p_file", func_00010424);
+    clearMemory(&req, sizeof(req));
+    req.buf1 = (void *)name;
+    req.len1 = strlen(req.buf1) + 1;
+    ret = func_00010944(iob, &req, &g_fileOps[code / 2]);
+    return hostResult(ret);
+}
+
+s32 func_00010424(SceIoIob *iob, const char *name, s32 mode) {
+    FileReq req;
+    s32 ret;
+
+    clearMemory(&req, sizeof(req));
+    req.param[0] = mode << 16;
+    req.buf1 = (void *)name;
+    req.len1 = strlen(req.buf1) + 1;
+    ret = func_00010944(iob, &req, &g_fileOps[FILE_MKDIR / 2]);
+    return hostResult(ret);
+}
 
 s32 func_000104BC(SceIoIob *iob, const char *name) {
     return func_0001037C(iob, FILE_RMDIR, name);
@@ -380,13 +537,94 @@ s32 func_00010504(SceIoIob *iob) {
     return func_0000F9A4(iob, FILE_DCLOSE);
 }
 
-INCLUDE_ASM("nonmatchings/deci2p_file", func_00010520);
+s32 func_00010520(SceIoIob *iob, SceIoDirent *dirent) {
+    HostDirent host;
+    FileReq req;
+    HostFile *file;
+    s32 error;
 
-INCLUDE_ASM("nonmatchings/deci2p_file", func_000106D8);
+    if (iob->unit >= FILE_MAX_UNIT) {
+        return func_00010FC4(0x13);
+    }
+    if (sceKernelWaitSema(g_fileUnits[iob->unit].semaid, 1, 0) < 0) {
+        return func_00010FC4(5);
+    }
+    file = iob->arg;
+    if (file < g_hostFiles || file >= &g_hostFiles[FILE_MAX] || file->iob != iob) {
+        goto skip;
+    }
+    clearMemory(&req, sizeof(req));
+    req.param[0] = file->fd;
+    req.recvBuf = &host;
+    req.recvLen = sizeof(host);
+    func_00010A64(iob->unit, &req, &g_fileOps[FILE_DREAD / 2]);
+skip:
+    sceKernelSignalSema(g_fileUnits[iob->unit].semaid, 1);
+    error = -req.param[0];
+    func_00010E90(&dirent->d_stat, &host.stat);
+    copyMemory(dirent->d_name, host.name, sizeof(host.name));
+    dirent->d_private = host.private;
+    if (error < 0) {
+        return func_00010FC4(-error);
+    }
+    if (req.recvLen <= 0) {
+        return 0;
+    }
+    if ((u32)req.recvLen > sizeof(HostStat)) {
+        return strlen(dirent->d_name);
+    }
+    return func_00010FC4(5);
+}
 
-INCLUDE_ASM("nonmatchings/deci2p_file", func_000107AC);
+s32 func_000106D8(SceIoIob *iob, const char *name, SceIoStat *stat) {
+    HostStat host;
+    FileReq req;
+    s32 ret;
 
-INCLUDE_ASM("nonmatchings/deci2p_file", func_00010864);
+    clearMemory(&req, sizeof(req));
+    req.buf1 = (void *)name;
+    req.len1 = strlen(req.buf1) + 1;
+    req.recvBuf = &host;
+    req.recvLen = sizeof(host);
+    ret = func_00010944(iob, &req, &g_fileOps[FILE_GETSTAT / 2]);
+    if (ret >= 0 && req.recvLen != sizeof(host)) {
+        return func_00010FC4(5);
+    }
+    func_00010E90(stat, &host);
+    if (ret < 0) {
+        return func_00010FC4(-ret);
+    }
+    return ret;
+}
+
+s32 func_000107AC(SceIoIob *iob, const char *name, SceIoStat *stat, s32 bits) {
+    HostStat host;
+    FileReq req;
+    s32 ret;
+
+    func_00010D68(&host, stat);
+    clearMemory(&req, sizeof(req));
+    req.param[0] = bits;
+    req.buf1 = &host;
+    req.len1 = sizeof(host);
+    req.buf2 = (void *)name;
+    req.len2 = strlen(req.buf2) + 1;
+    ret = func_00010944(iob, &req, &g_fileOps[FILE_CHSTAT / 2]);
+    return hostResult(ret);
+}
+
+s32 func_00010864(SceIoIob *iob, const char *oldName, const char *newName) {
+    FileReq req;
+    s32 ret;
+
+    clearMemory(&req, sizeof(req));
+    req.buf1 = (void *)oldName;
+    req.len1 = strlen(req.buf1) + 1;
+    req.buf2 = (void *)newName;
+    req.len2 = strlen(req.buf2) + 1;
+    ret = func_00010944(iob, &req, &g_fileOps[FILE_RENAME / 2]);
+    return hostResult(ret);
+}
 
 s32 func_00010908(SceIoIob *iob, const char *name) {
     return func_0001037C(iob, FILE_CHDIR, name);
