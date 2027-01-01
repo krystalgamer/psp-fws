@@ -350,23 +350,33 @@ struct OskSub {
     paf::PhText *text;                      /* +0x1410 (OskEdit::text410) */
     void *cbArg;                            /* +0x1414 */
     void (*onEnable)(void *arg, s32 on);    /* +0x1418 */
+#if FW_VERSION >= 102
+    void (*free)(s32 p, s32 a);             /* func_0000A1C8 */
+#endif
     void UpdateCandidates();
 };
 #if FW_VERSION < 102
 typedef char chk_OskSub[(sizeof(OskSub) == 0x141C) ? 1 : -1];
 #else
-typedef char chk_OskSub[(sizeof(OskSub) == 0x1420) ? 1 : -1];
+typedef char chk_OskSub[(sizeof(OskSub) == 0x1424) ? 1 : -1];
 #endif
 #endif
-
 #ifdef __cplusplus
 struct OskSub;
 /* the edit-field state (D_0000F144; func_0000732C initialises it) */
 typedef void (*OskEditCb)(void *arg, s32 a);
 typedef void (*OskModeCb)(void *arg, s32 a, s32 b, s32 c, s32 x, s32 d);
 struct OskEdit {
+#if FW_VERSION < 102
     OskEdit(paf::View *view, void *arg, s32 type, OskEditCb reset, OskModeCb mode, OskEditCb special,
             OskEditCb commit, OskEditCb scroll418, OskEditCb scroll410);
+#elif FW_VERSION < 150
+    OskEdit(paf::View *view, void *arg, s32 arg3, s32 type, OskEditCb reset, OskModeCb mode, OskEditCb special,
+            OskEditCb commit, OskEditCb scroll418, OskEditCb scroll410);
+#else
+    OskEdit(paf::View *view, void *arg, s32 arg3, s32 arg4, s32 type, OskEditCb reset, OskModeCb mode, OskEditCb special,
+            OskEditCb commit, OskEditCb scroll418, OskEditCb scroll410);
+#endif
     ~OskEdit();
     s32 unk000;                             /* +0x000 */
     s32 unk004;                             /* +0x004 */
