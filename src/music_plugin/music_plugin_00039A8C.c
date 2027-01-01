@@ -1210,7 +1210,11 @@ struct Obj3AF1C {
     virtual void v14();
     u8 pad4[0xC];
     const char *path10;
+#if FW_VERSION >= 150
+    char pathBuf14[0x68];
+#else
     char pathBuf14[0x64];
+#endif
     Sub78_3AF1C *sub78;
     s32 Method_3AF1C();
 };
@@ -1322,7 +1326,38 @@ extern "C" void *func_0003AEB0(u8 *arg0, s32 arg1) {
     return r;
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_00039A8C", func_0003AF1C);
+s32 Obj3AF1C::Method_3AF1C() {
+    const char *path = this->path10;
+    if (path == 0) {
+        path = this->pathBuf14;
+        if (path == 0) {
+            return (s32)0x8000FFFF;
+        }
+    }
+    if (func_0003E870(path) == 0) {
+        return 0;
+    }
+    if (this->sub78 == 0) {
+        this->v14();
+    }
+    Sub78_3AF1C *sub = this->sub78;
+    if (sub != 0) {
+        const char *s = sub->strC;
+        if (s != 0 && sce_paf_private_strstr(s, "/CONTROL/PACKAGES") != 0) {
+            func_000357DC(s, 3);
+        }
+    }
+    if (func_00033D30(path) < 0) {
+        return (s32)0x80070005;
+    }
+    s32 r = sceIoRemove((void *)path);
+    if (r < 0) {
+        r = (s32)0x80004005;
+    } else {
+        r = 0;
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

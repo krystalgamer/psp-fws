@@ -1802,7 +1802,27 @@ extern "C" s32 func_000301C4(s32 a0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_000301C4);
+// music_plugin_0002D7AC.c:1782
+extern "C" s32 func_000301C4(s32 a0) {
+    if ((D_00063044[0] != 1) | (a0 != 1)) {
+        return 0xA1FAFFC;
+    }
+    if (D_00063044[2] != -1) {
+        vshVaudioChRelease();
+    }
+    sce_paf_private_free(D_00063040);
+    sce_paf_private_free(((void **)&D_00063058)[0]);
+    sce_paf_private_free(((void **)&D_00063058)[1]);
+    sce_paf_private_free(((void **)&D_00063058)[2]);
+    s32 r = sceKernelTerminateDeleteThread(D_00063034);
+    if (r != 0) return func_00030DE4(r);
+    r = sceKernelDeleteSema(D_00063038);
+    if (r != 0) return func_00030DE4(r);
+    r = sceKernelDeleteEventFlag(D_0006303C);
+    if (r != 0) return func_00030DE4(r);
+    D_00063044[0] = 0;
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
