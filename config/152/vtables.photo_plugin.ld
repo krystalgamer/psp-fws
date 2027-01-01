@@ -139,3 +139,6 @@ func_0002550C = _ZN12PhSlideView16AttachEP9Item21B78;
 func_00025584 = _ZN12PhSlideView16DetachEv;
 _ZTV12PhSlideView1 = D_000314A8 - 8;
 _ZTV12PhSlideView0 = D_000314B8 - 8;
+func_0001B7B4 = _ZN14Unk_D_00031B4011HideOverlayEv;
+func_0001BAB4 = _ZN14Unk_D_00031B4011ShowOverlayEff;
+func_0001C5A0 = _ZN14Unk_D_00031B4013UpdateInfoBarEv;

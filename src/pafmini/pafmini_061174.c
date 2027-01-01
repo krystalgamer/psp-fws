@@ -48,7 +48,6 @@ static inline bool operator==(const SceneIter_3F07C &a, const SceneIter_3F07C &b
 
 extern "C" s32 func_00048C48(void *, void *);
 
-extern "C" void func_0006196C(void *, const void *, u32);
 
 extern "C" void func_00058298(const u8 *ev, u32 a1);
 
@@ -570,7 +569,43 @@ extern "C" s32 func_00048C78(Obj48 *a0, s32 a1) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/pafmini_061174", func_0006196C);
+struct EvIter_75BD0 {
+    paf::PhEvent *p;
+    EvIter_75BD0() {}
+    EvIter_75BD0(paf::PhEvent *q) : p(q) {}
+    ~EvIter_75BD0() {}
+    EvIter_75BD0 operator++(int) { EvIter_75BD0 t(*this); ++p; return t; }
+    EvIter_75BD0 &operator+=(s32 n) { p += n; return *this; }
+    EvIter_75BD0 operator+(s32 n) const { EvIter_75BD0 t(*this); return t += n; }
+    paf::PhEvent &operator*() const { return *p; }
+    bool operator!=(const EvIter_75BD0 &o) const { return p != o.p; }
+};
+struct EvVec_75BD0 {
+    paf::PhEvent *data;
+    s32 n;
+    EvIter_75BD0 begin() { return EvIter_75BD0(data); }
+    EvIter_75BD0 end() { return EvIter_75BD0(data + n); }
+    EvIter_75BD0 erase(EvIter_75BD0 pos) {
+        return ((EvIter_75BD0 (*)(EvVec_75BD0 *, EvIter_75BD0, EvIter_75BD0))func_00048E2C)(this, pos, pos + 1);
+    }
+};
+struct EvQueue_75BD0 {
+    s32 f0;
+    EvVec_75BD0 vec;
+};
+extern "C" s32 func_00040C54(const paf::PhEvent *, const paf::PhEvent *, u32, u32);
+extern "C" s32 func_0006196C(EvQueue_75BD0 *q, const paf::PhEvent *ev, u32 mask) {
+    s32 removed = 0;
+    for (EvIter_75BD0 it = q->vec.begin(); it != q->vec.end();) {
+        if (func_00040C54(&*it, ev, mask, 0xFFFFFFFF) != 0) {
+            it = q->vec.erase(it);
+            removed = 1;
+        } else {
+            it++;
+        }
+    }
+    return removed;
+}
 
 void func_00048DE8(struct Unk_func_00048DE8_0 *arg0) {
     arg0->unk0 = 0;

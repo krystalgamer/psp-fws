@@ -819,7 +819,27 @@ extern "C" void *func_00078228(VtxPool_78228 *s, u32 a1, u32 a2, s32 *out3, s32 
     return v;
 }
 
-INCLUDE_ASM("nonmatchings/paf_07A0E8", func_0007A28C);
+extern "C" {
+extern const u16 D_001262D0[];
+extern const u16 D_0012634C[];
+}
+static inline bool IsWide_7A28C(u16 c) { return c >= 0x100 && !(c >= 0x400 && c < 0x500); }
+extern "C" s32 func_0007A28C(u8 *obj, u16 c) {
+    const u16 *p;
+    if (obj[0x3C] == 0) return 1;
+    if (obj[0x3E] != 0) {
+        if (IsWide_7A28C(c)) {
+            for (p = D_001262D0; *p != 0; p++) {
+                if (*p == c) return 0;
+            }
+            return 1;
+        }
+    }
+    for (p = D_0012634C; *p != 0; p++) {
+        if (*p == c) return 1;
+    }
+    return IsWide_7A28C(c);
+}
 
 extern "C" s32 func_000D1AA4(u8 *obj, u16 c) {
     const u16 *p;
@@ -2380,7 +2400,56 @@ extern "C" s32 func_000D5170(char *p) {
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/paf_07A0E8", func_0007D970);
+struct JobItem_7D970 {
+    virtual ~JobItem_7D970();
+    u8 pad04[0x18C - 4];
+    u8 unk18C;
+};
+struct DoneNode_7D970 {
+    DoneNode_7D970 *prev;
+    DoneNode_7D970 *next;
+    JobItem_7D970 *item;
+};
+struct DoneIter_7D970 {
+    DoneNode_7D970 *node;
+    DoneIter_7D970() : node(0) {}
+    DoneIter_7D970(DoneNode_7D970 *n) : node(n) {}
+    ~DoneIter_7D970() {}
+    DoneIter_7D970 operator++(int) { DoneIter_7D970 tmp(*this); node = node->next; return tmp; }
+    bool operator!=(const DoneIter_7D970 &o) const { return node != o.node; }
+    JobItem_7D970 *operator*() const { return node->item; }
+};
+struct DoneList_7D970 {
+    DoneNode_7D970 *head;
+    s32 count;
+    DoneIter_7D970 begin() { return DoneIter_7D970(head->next); }
+    DoneIter_7D970 end() { return DoneIter_7D970(head); }
+};
+struct JobQueue_7D970 {
+    u8 pad0[0x14];
+    DoneList_7D970 doneList;
+    u8 pad1C[0x8];
+    s32 sema;
+    s32 cond;
+    u8 pad2C[0x4];
+    volatile u8 stop;
+    s32 Stop();
+};
+extern "C" void func_000BF4C8(void *);
+s32 JobQueue_7D970::Stop() {
+    sceKernelWaitSema(sema, 1, 0);
+    stop = 1;
+    func_000BF280((paf::Cond *)&cond);
+    sceKernelSignalSema(sema, 1);
+    func_000BF4C8(this);
+    DoneIter_7D970 it;
+    for (it = doneList.begin(); it != doneList.end(); it++) {
+        if ((*it)->unk18C != 0) {
+            delete *it;
+        }
+    }
+    return 1;
+}
 
 struct JobNode_D527C_150 {
     JobNode_D527C_150 *next;

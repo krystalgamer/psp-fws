@@ -97,6 +97,17 @@ struct Self56128 {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" void func_0001F7E8_v150(s32);
+struct Seek5AB0C {
+    Self56128 file;
+    s32 unk20034;
+    volatile s32 lock;          /* +0x20038 */
+    void Request(s32 mode, s32 offset, s32 length);
+};
+#endif
+
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 Self56128::Open() {
     Self56128 *self = this;
     Stat56128 st;
@@ -143,7 +154,30 @@ s32 func_00056308(s32 arg0) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_00058FF4);
+/* asks the reader thread for a seek */
+void Seek5AB0C::Request(s32 mode, s32 offset, s32 length) {
+    func_0002DC5C(&this->lock);
+    s32 ctrl = (s32) func_0001E318();
+    switch (mode) {
+    case 2:
+    case 3:
+        func_0001F7E8_v150(ctrl);
+        this->file.f8028 = offset;
+        this->file.f802C = length;
+        this->file.f8004 = -1;
+        this->file.f8008 = 0;
+        break;
+    case 1:
+    default:
+        func_0001F7E8_v150(ctrl);
+        this->file.f8004 = -1;
+        this->file.f8028 = 0;
+        this->file.f802C = 0x400001;
+        break;
+    }
+    this->file.f8024 = mode;
+    func_0002DC98((s32) &this->lock);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_000564A0);
 
@@ -182,7 +216,30 @@ s32 UMDFileParser_56900::Method_56900(u32 off, s32 size, s32 whence, void *buf, 
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005AB0C);
+/* asks the reader thread for a seek */
+void Seek5AB0C::Request(s32 mode, s32 offset, s32 length) {
+    func_0002DC5C(&this->lock);
+    s32 ctrl = (s32) func_0001E318();
+    switch (mode) {
+    case 2:
+    case 3:
+        func_0001F7E8_v150(ctrl);
+        this->file.f8028 = offset;
+        this->file.f802C = length;
+        this->file.f8004 = -1;
+        this->file.f8008 = 0;
+        break;
+    case 1:
+    default:
+        func_0001F7E8_v150(ctrl);
+        this->file.f8004 = -1;
+        this->file.f8028 = 0;
+        this->file.f802C = 0x400001;
+        break;
+    }
+    this->file.f8024 = mode;
+    func_0002DC98((s32) &this->lock);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_000564A0);
 
@@ -221,7 +278,30 @@ s32 UMDFileParser_56900::Method_56900(u32 off, s32 size, s32 whence, void *buf, 
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_0005A4B4);
+/* asks the reader thread for a seek */
+void Seek5AB0C::Request(s32 mode, s32 offset, s32 length) {
+    func_0002DC5C(&this->lock);
+    s32 ctrl = (s32) func_0001E318();
+    switch (mode) {
+    case 2:
+    case 3:
+        func_0001F7E8_v150(ctrl);
+        this->file.f8028 = offset;
+        this->file.f802C = length;
+        this->file.f8004 = -1;
+        this->file.f8008 = 0;
+        break;
+    case 1:
+    default:
+        func_0001F7E8_v150(ctrl);
+        this->file.f8004 = -1;
+        this->file.f8028 = 0;
+        this->file.f802C = 0x400001;
+        break;
+    }
+    this->file.f8024 = mode;
+    func_0002DC98((s32) &this->lock);
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_055D64", func_000564A0);
 

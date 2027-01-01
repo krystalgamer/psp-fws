@@ -72,7 +72,7 @@ segments:
       - [0xF410, c, savedata_utility_015C1C]
       - [0xFFE4, c, savedata_utility_0F298]
       - [0x106B0, c, savedata_utility_00F968]
-      - [0x10750, asm, savedata_utility_103_after_savedata_utility_00F968]
+      - [0x10750, c, savedata_utility_016D5C]
       - [0x10838, c, savedata_utility_016E94]
       - [0x10A0C, c, savedata_utility_017068]
       - [0x10DB8, c, savedata_utility_00FFB8]
