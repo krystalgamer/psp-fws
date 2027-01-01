@@ -874,15 +874,15 @@ extern "C" char D_0001FF68[];
 #if FW_VERSION == 100
 extern "C" void func_0000DE84(paf::View *view, paf::PhWidget *widget, s32 idx, paf::SurfaceRCPtr<Rc_00003B4C> &tex) {
     if (tex.ptr == 0) {
-        tex = (Rc_00003B4C *)view->GetTexture(D_0001FF68).ptr;
+        tex = (Rc_00003B4C *)view->GetTexture((const char *) &D_0001FF68).ptr;
     }
     widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
     widget->SetStyle(idx << 16, 0x19, 3);
     widget->SetTexture(*(paf::SurfaceRCPtr<paf::Surface> *)&tex, idx << 16);
     widget->SetStyle((idx << 16) | 7, 0x19, 3);
-    widget->SetTexture(view->GetTexture(D_0001FF58), (idx << 16) | 7);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FF58), (idx << 16) | 7);
     widget->SetStyle((idx << 16) | 0xE, 0x19, 3);
-    widget->SetTexture(view->GetTexture(D_0001FF60), (idx << 16) | 0xE);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FF60), (idx << 16) | 0xE);
 }
 #endif
 
@@ -917,9 +917,27 @@ struct ParamE0B4 {
 #if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000E428);
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000DA54);
+#endif
 
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000DC6C);
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" void func_0000DA54(paf::View *view, paf::PhWidget *widget, s32 idx) {
+    widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FEE4), idx << 16);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FEF4), (idx << 16) | 7);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FF08), (idx << 16) | 0xE);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" void func_0000DC6C(paf::View *view, paf::PhWidget *widget, s32 idx) {
+    widget->SetTexture(paf::SurfaceRCPtr<paf::Surface>(0), (idx << 16) | 1);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FF1C), idx << 16);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FF30), (idx << 16) | 7);
+    widget->SetTexture(view->GetTexture((const char *) &D_0001FF44), (idx << 16) | 0xE);
+}
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000DE84);
 #endif
@@ -1751,7 +1769,24 @@ s32 func_0000FBC8(Class_00020098Ex *o, s32 idx)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_auto_dialog_00C6BC", func_0000FBC8);
+extern "C" s32 func_0000F600(SuStateObj *o);
+/* drop the idx-th page of the list once it is idle */
+s32 func_0000FBC8(Class_00020098Ex *o, s32 idx) {
+    VList *l = &o->list;
+    VList::iterator it = l->begin();
+    s32 n = idx - (*it)->curIndex;
+    if (n > l->count) {
+        n = l->count;
+    }
+    it.advance(n);
+    s32 r = func_0000F600((SuStateObj *) (*it)->unk1C);
+    if (r < 0) {
+        return r;
+    }
+    delete *it;
+    l->erase(it);
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 150

@@ -56,6 +56,7 @@ segments:
       - { start: 0x80, type: asm, name: init, linker_section: .init }
       - [0xA4, c, video_plugin]
       - [0x672C, c, video_plugin_005814]
+      - [0xBA10, c, video_plugin_0000A424]
       - [0xD7F8, c, video_plugin_0000C2B8]
       - [0x15394, c, video_plugin_100_138B4]
       - [0x18578, c, video_plugin_016A98]
@@ -97,7 +98,8 @@ segments:
       - { start: 0x439DC, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0x439E0, .rodata, video_plugin]
       - [0x43F9C, .rodata, video_plugin_005814]
-      - [0x44A30, .rodata, video_plugin_0000C2B8]
+      - [0x446AC, .rodata, video_plugin_0000A424]
+      - [0x44A24, .rodata, video_plugin_0000C2B8]
       - [0x457B0, .rodata, video_plugin_100_138B4]
       - [0x45AF0, .rodata, video_plugin_016A98]
       - [0x46114, .rodata, video_plugin_100_1CF9C]

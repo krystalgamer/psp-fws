@@ -4378,9 +4378,6 @@ extern s32 D_000463A4;
 extern s32 D_000463B8;
 extern s32 D_000463BC;
 extern s32 D_00047FE0;
-extern s32 D_000488E0;
-extern s32 D_000488E4;
-extern s32 D_000488E8;
 extern void *D_000489F8;
 extern s32 D_00048A00;
 extern s32 D_00048A14;
@@ -4390,9 +4387,6 @@ extern s32 D_0004A708;
 extern u8 D_0004A9E2;
 extern u8 D_0004A9FB;
 extern VideoPlayerApp *D_0004AA04;
-extern s32 D_0004AA40;
-extern s32 D_0004AA44;
-extern s32 D_0004AA48;
 extern void *D_0004AB58;
 extern s32 D_0004AB60;
 extern s32 D_0004AB70;
@@ -5284,7 +5278,6 @@ void func_00020758(s32 arg0, s32 arg1);
 #if FW_VERSION == 100
 void func_0002087C(Class_00043250 *, s32, s32, s32);
 #elif FW_VERSION >= 103 && FW_VERSION < 201
-void func_0002087C(Class_00043250 *, u32);
 s32 func_000220EC(s32 a0, s32 *a1);
 #else
 s32 func_0002087C(s32, s32, s32);
@@ -5416,7 +5409,11 @@ s32 func_00021658(void);
 s32 func_00021660(void);
 s32 func_00021668(void);
 s32 func_00021670(s32 arg0);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 func_00021678(s32 arg0);
+#else
 void func_00021678(s32 arg0);
+#endif
 s32 func_0002185C(s32, s32);
 s32 func_000219D8(s32, s32);
 s32 func_00021A54(Mp4StreamCtx *arg0, s32 arg1);
@@ -5754,7 +5751,7 @@ void func_00026BE0(IndexBuf *buf);
 #endif
 void func_00026CB8(VideoStateObj *arg0);
 s32 func_00026D30(VideoItem190 *arg0);
-#if FW_VERSION < 150 || FW_VERSION >= 201
+#if FW_VERSION < 103 || FW_VERSION >= 201
 s32 func_00026D38(s32);
 #else
 s32 func_00026D38(ClipIndex *index);

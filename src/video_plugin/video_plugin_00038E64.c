@@ -1341,12 +1341,152 @@ s32 VideoStateObj::Method_3ABF0(StreamInfo_3ABF0 *out) {
 }
 #endif
 
+#if FW_VERSION < 201
+struct Out3AC80 {
+    s32 langHi;
+    s32 langLo;
+    s32 cur;
+    s32 total;
+    long extra;
+    bool isFirst;
+};
+struct Entry3AC80 {
+    s32 unk0;
+    long f0;
+    s32 f4;
+    s32 f8;
+    u8 flag;
+};
+struct Entry28C {
+    long f0;
+    s32 f4;
+};
+/* the stream tables of the player: subtitles (arr14C) and sound (arr16C), 0-terminated, with the selected entries */
+struct StreamTables {
+    u8 pad0[0x14C + PER_FW(0, 4, -0xC, -0xC)];
+    u32 arr14C[8];
+    s32 arr16C[32];
+    Entry3AC80 entries[8];
+    Entry28C entries28C[32];
+    u8 pad38C[0x40];
+    s32 curIdx;
+    u8 pad3D0[8];
+    s32 curIdx2;
+    s32 Method_3AC80(Out3AC80 *out);
+    s32 Method_3AE08(Out3AC80 *out);
+    s32 Method_3AEB0(Out3AC80 *out);
+};
+#endif
+
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003F11C);
+s32 StreamTables::Method_3AC80(Out3AC80 *out) {
+    s32 ret = 0;
+    if (arr14C[0] == 0 || arr14C[1] == 0) {
+        ret = 0x501;
+        out->cur = 1;
+        out->total = 0;
+        out->langHi = 0;
+        out->langLo = 0;
+        out->isFirst = false;
+    } else {
+        s32 start = 0;
+        if (curIdx != -1) {
+            start = (curIdx + 1) & 0xF;
+            if (arr14C[start] == 0) {
+                start = 0;
+            }
+        }
+        out->langHi = 0;
+        s32 i;
+        for (i = start; i < 8; i++) {
+            if (arr14C[i] == 0) {
+                break;
+            }
+            if (entries[i].flag != 0) {
+                out->langHi = (arr14C[i] & 0xFF00) >> 8;
+                out->langLo = arr14C[i] & 0xFF;
+                out->extra = entries[i].f0;
+                out->isFirst = (i == 0);
+                out->cur = entries[i].f4;
+                out->total = entries[i].f8;
+                break;
+            }
+        }
+        if (out->langHi == 0) {
+            for (i = 0; (u32)i < (u32)start; i++) {
+                if (entries[i].flag != 0) {
+                    out->langHi = (arr14C[i] & 0xFF00) >> 8;
+                    out->langLo = arr14C[i] & 0xFF;
+                    out->extra = entries[i].f0;
+                    out->isFirst = (i == 0);
+                    out->cur = entries[i].f4;
+                    out->total = entries[i].f8;
+                    break;
+                }
+            }
+            if (out->langHi == 0) {
+                ret = 0x501;
+                out->cur = 0;
+                out->total = 0;
+                out->langHi = 0;
+                out->langLo = 0;
+                out->isFirst = false;
+            }
+        }
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003F2B4);
+s32 StreamTables::Method_3AE08(Out3AC80 *out) {
+    s32 ret = 0;
+    if (arr16C[0] == 0) {
+        out->cur = 1;
+        out->total = 0;
+        out->langHi = 0;
+        out->langLo = 0;
+        ret = 0x501;
+        out->isFirst = false;
+    } else {
+        s32 i = 0;
+        if (curIdx2 != -1) {
+            i = (curIdx2 + 1) & 0x1F;
+            if (arr16C[i] == 0) {
+                i = 0;
+            }
+        }
+        out->langHi = (arr16C[i] >> 8) & 0xFF;
+        out->isFirst = i == 0;
+        out->extra = entries28C[i].f0;
+        out->langLo = arr16C[i] & 0xFF;
+        out->cur = i + 1;
+        out->total = entries28C[i].f4;
+    }
+    return ret;
+}
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003F360);
+s32 StreamTables::Method_3AEB0(Out3AC80 *out) {
+    s32 ret = 0;
+    if (arr16C[0] == 0) {
+        ret = 0x501;
+        out->cur = 1;
+        out->total = 0;
+        out->langHi = 0;
+        out->langLo = 0;
+        out->isFirst = false;
+    } else {
+        s32 idx = 0;
+        if (curIdx2 != -1) {
+            idx = curIdx2;
+        }
+        out->langHi = (arr16C[idx] >> 8) & 0xFF;
+        out->langLo = arr16C[idx] & 0xFF;
+        out->extra = entries28C[idx].f0;
+        out->cur = idx + 1;
+        out->total = entries28C[idx].f4;
+        out->isFirst = (idx == 0);
+    }
+    return ret;
+}
 
 s32 func_0003F3EC(void) {
     return 0;
@@ -1978,169 +2118,6 @@ s32 VideoStateObj::Method_3ABF0(StreamInfo_3ABF0 *out) {
 }
 #endif
 
-#if FW_VERSION < 201
-struct Entry3AC80 {
-    long f0;
-    s32 f4;
-    s32 f8;
-    u8 flag;
-    u8 pad[7];
-};
-struct Out3AC80;
-struct Obj3AC80 {
-    u8 pad0[0x14C];
-    s32 arr14C[41];
-    Entry3AC80 entries[22];
-    u8 pad3A8[0x24];
-    s32 curIdx;
-    s32 Method_3AC80(Out3AC80 *out);
-};
-struct Out3AC80 {
-    s32 langHi;
-    s32 langLo;
-    s32 cur;
-    s32 total;
-    long extra;
-    bool isFirst;
-};
-#endif
-
-#if FW_VERSION == 100
-s32 Obj3AC80::Method_3AC80(Out3AC80 *out) {
-    Obj3AC80 *self = this;
-    s32 ret = 0;
-    if (self->arr14C[0] == 0 || self->arr14C[1] == 0) {
-        ret = 0x501;
-        out->cur = 1;
-        out->total = 0;
-        out->langHi = 0;
-        out->langLo = 0;
-        out->isFirst = false;
-    } else {
-        s32 cur = self->curIdx;
-        s32 start = 0;
-        if (cur != -1) {
-            start = cur + 1;
-            if (self->arr14C[start] == 0) {
-                start = 0;
-            }
-        }
-        out->langHi = 0;
-        s32 i = start;
-        while (self->arr14C[start] != 0) {
-            if (self->entries[i].flag != 0) {
-                out->langHi = ((u8 *)&self->arr14C[i])[1];
-                out->langLo = ((u8 *)&self->arr14C[i])[0];
-                out->extra = self->entries[i].f0;
-                out->isFirst = (i == 0);
-                out->cur = self->entries[i].f4;
-                out->total = self->entries[i].f8;
-                break;
-            }
-            i++;
-        }
-        if (out->langHi == 0) {
-            for (i = 0; (u32)i < (u32)start; i++) {
-                if (self->entries[i].flag != 0) {
-                    out->langHi = ((u8 *)&self->arr14C[i])[1];
-                    out->langLo = ((u8 *)&self->arr14C[i])[0];
-                    out->extra = self->entries[i].f0;
-                    out->isFirst = (i == 0);
-                    out->cur = self->entries[i].f4;
-                    out->total = self->entries[i].f8;
-                    break;
-                }
-            }
-            if (out->langHi == 0) {
-                ret = 0x501;
-                out->cur = 0;
-                out->total = 0;
-                out->langHi = 0;
-                out->langLo = 0;
-                out->isFirst = false;
-            }
-        }
-    }
-    return ret;
-}
-#endif
-
-#if FW_VERSION < 201
-struct Entry28C {
-    long f0;
-    s32 f4;
-};
-struct Obj3AE08 {
-    u8 pad0[0x16C + PER_FW(0, -0xC, -0xC, -0xC)];
-    s32 arr16C[72];
-    Entry28C entries28C[41];
-    u8 pad3D4[4];
-    s32 curIdx2;
-    s32 Method_3AE08(Out3AC80 *out);
-    s32 Method_3AEB0(Out3AC80 *out);
-};
-
-// symbol: func_0003AE08
-#endif
-
-#if FW_VERSION == 100
-s32 Obj3AE08::Method_3AE08(Out3AC80 *out) {
-    s32 ret = 0;
-    if (arr16C[0] == 0) {
-        out->cur = 1;
-        out->total = 0;
-        out->langHi = 0;
-        out->langLo = 0;
-        ret = 0x501;
-        out->isFirst = false;
-    } else {
-        s32 i = 0;
-        if (curIdx2 != -1) {
-#if FW_VERSION >= 103 && FW_VERSION < 201
-            i = (curIdx2 + 1) & 0x1F;
-#else
-            i = curIdx2 + 1;
-#endif
-            if (arr16C[i] == 0) {
-                i = 0;
-            }
-        }
-        out->langHi = (arr16C[i] >> 8) & 0xFF;
-        out->isFirst = i == 0;
-        out->extra = entries28C[i].f0;
-        out->langLo = arr16C[i] & 0xFF;
-        out->cur = i + 1;
-        out->total = entries28C[i].f4;
-    }
-    return ret;
-}
-
-s32 Obj3AE08::Method_3AEB0(Out3AC80 *out) {
-    Obj3AE08 *self = this;
-    s32 ret = 0;
-    if (self->arr16C[0] == 0 || self->arr16C[1] == 0) {
-        ret = 0x501;
-        out->total = 0;
-        out->langHi = 0;
-        out->langLo = 0;
-        out->isFirst = false;
-    } else {
-        s32 idx = 0;
-        if (self->curIdx2 != -1) {
-            idx = self->curIdx2;
-        }
-        out->langHi = ((u8 *)&self->arr16C[idx])[1];
-        out->langLo = ((u8 *)&self->arr16C[idx])[0];
-        out->isFirst = (idx == 0);
-        out->extra = self->entries28C[idx].f0;
-        out->total = self->entries28C[idx].f4;
-    }
-    return ret;
-}
-
-// symbol: func_0003AF34
-#endif
-
 #if FW_VERSION == 103
 s32 func_0003AA88(VidMtx9C *a0, s32 *a1, s32 *a2) {
     a0->mutex.Lock();
@@ -2220,14 +2197,134 @@ s32 VideoStateObj::Method_3ABF0(StreamInfo_3ABF0 *out) {
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003DA40);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003AE08);
-
-INCLUDE_ASM("nonmatchings/video_plugin_00038E64", func_0003DC84);
 #endif
 
 #if FW_VERSION < 150
+s32 StreamTables::Method_3AC80(Out3AC80 *out) {
+    s32 ret = 0;
+    if (arr14C[0] == 0 || arr14C[1] == 0) {
+        ret = 0x501;
+        out->cur = 1;
+        out->total = 0;
+        out->langHi = 0;
+        out->langLo = 0;
+        out->isFirst = false;
+    } else {
+        s32 start = 0;
+        if (curIdx != -1) {
+#if FW_VERSION >= 103
+            start = (curIdx + 1) & 0xF;
+#else
+            start = curIdx + 1;
+#endif
+            if (arr14C[start] == 0) {
+                start = 0;
+            }
+        }
+        out->langHi = 0;
+        s32 i;
+#if FW_VERSION >= 103
+        for (i = start; i < 8; i++) {
+            if (arr14C[i] == 0) {
+                break;
+            }
+#else
+        for (i = start; arr14C[start] != 0; i++) {
+#endif
+            if (entries[i].flag != 0) {
+                out->langHi = (arr14C[i] & 0xFF00) >> 8;
+                out->langLo = arr14C[i] & 0xFF;
+                out->extra = entries[i].f0;
+                out->isFirst = (i == 0);
+                out->cur = entries[i].f4;
+                out->total = entries[i].f8;
+                break;
+            }
+        }
+        if (out->langHi == 0) {
+            for (i = 0; (u32)i < (u32)start; i++) {
+                if (entries[i].flag != 0) {
+                    out->langHi = (arr14C[i] & 0xFF00) >> 8;
+                    out->langLo = arr14C[i] & 0xFF;
+                    out->extra = entries[i].f0;
+                    out->isFirst = (i == 0);
+                    out->cur = entries[i].f4;
+                    out->total = entries[i].f8;
+                    break;
+                }
+            }
+            if (out->langHi == 0) {
+                ret = 0x501;
+                out->cur = 0;
+                out->total = 0;
+                out->langHi = 0;
+                out->langLo = 0;
+                out->isFirst = false;
+            }
+        }
+    }
+    return ret;
+}
+
+s32 StreamTables::Method_3AE08(Out3AC80 *out) {
+    s32 ret = 0;
+    if (arr16C[0] == 0) {
+        out->cur = 1;
+        out->total = 0;
+        out->langHi = 0;
+        out->langLo = 0;
+        ret = 0x501;
+        out->isFirst = false;
+    } else {
+        s32 i = 0;
+        if (curIdx2 != -1) {
+#if FW_VERSION >= 103
+            i = (curIdx2 + 1) & 0x1F;
+#else
+            i = curIdx2 + 1;
+#endif
+            if (arr16C[i] == 0) {
+                i = 0;
+            }
+        }
+        out->langHi = (arr16C[i] >> 8) & 0xFF;
+        out->isFirst = i == 0;
+        out->extra = entries28C[i].f0;
+        out->langLo = arr16C[i] & 0xFF;
+        out->cur = i + 1;
+        out->total = entries28C[i].f4;
+    }
+    return ret;
+}
+
+s32 StreamTables::Method_3AEB0(Out3AC80 *out) {
+    s32 ret = 0;
+    if (arr16C[0] == 0 || arr16C[1] == 0) {
+        ret = 0x501;
+#if FW_VERSION >= 103
+        out->cur = 1;
+#endif
+        out->total = 0;
+        out->langHi = 0;
+        out->langLo = 0;
+        out->isFirst = false;
+    } else {
+        s32 idx = 0;
+        if (curIdx2 != -1) {
+            idx = curIdx2;
+        }
+        out->langHi = (arr16C[idx] >> 8) & 0xFF;
+        out->langLo = arr16C[idx] & 0xFF;
+        out->extra = entries28C[idx].f0;
+#if FW_VERSION >= 103
+        out->cur = idx + 1;
+#endif
+        out->total = entries28C[idx].f4;
+        out->isFirst = (idx == 0);
+    }
+    return ret;
+}
+
 s32 VidQueOwner_68::Post_0003AF34(s32 a1, s32 a2) {
     CMsg msg;
 

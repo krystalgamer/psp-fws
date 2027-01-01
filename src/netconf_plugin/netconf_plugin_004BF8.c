@@ -68,7 +68,64 @@ void func_00004BF8(VWStr *out, s32 err)
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_00004BF8);
+void func_00004BF8(VWStr *out, s32 err)
+{
+    switch (err) {
+    case (s32) 0x80410106:
+    case (s32) 0x80410107:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_ap_not_found", -1));
+        break;
+    case (s32) 0x80410301:
+    case (s32) 0x80410303:
+    case (s32) 0x80410309:
+    case (s32) 0x8041030A:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_pppoe_com", -1));
+        sceVshCommonUtil_7EEFA381(out, err);
+        break;
+    case (s32) 0x80410302:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_pppep_not_found", -1));
+        break;
+    case (s32) 0x80410304:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_pppoe_disconnect", -1));
+        break;
+    case (s32) 0x80410305:
+    case (s32) 0x80410306:
+    case (s32) 0x80410307:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_pppoe_disconnect", -1));
+        sceVshCommonUtil_7EEFA381(out, err);
+        break;
+    case (s32) 0x80410308:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_pppoe_wrong_id_pw", -1));
+        break;
+    case (s32) 0x80410501:
+    case (s32) 0x80410503:
+    case (s32) 0x80410505:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_dhcp_com", -1));
+        sceVshCommonUtil_7EEFA381(out, err);
+        break;
+    case (s32) 0x80410502:
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_dhcp_not_found", -1));
+        break;
+    case (s32) 0x80410A07:
+    case (s32) 0x80410A08:
+#if FW_VERSION >= 150
+    case (s32) 0x80410A0A:
+#endif
+        out->Assign((const u16 *) func_0000D230("msgnetconf_error_ap_disconnect", -1));
+        break;
+    case (s32) 0x80410A06:
+    case (s32) 0x80410D0C:
+        out->Assign((const u16 *) func_0000D230("msgshare_error_lan_off", -1));
+        break;
+#if FW_VERSION < 150
+    case (s32) 0x80410A0A:
+#endif
+    default:
+        out->Assign((const u16 *) func_0000D230("msgshare_error_connect", -1));
+        sceVshCommonUtil_7EEFA381(out, err);
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION < 201
@@ -139,9 +196,9 @@ void func_00004EF0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 #if FW_VERSION == 103
 extern "C" void func_00009074(const char *msg, paf::PhWidget *w, s32 kind, s32 cb);
 
-extern "C" s32 D_00014358;
+extern "C" volatile s32 D_00014358;
 
-extern "C" s32 D_00014008;
+extern "C" volatile s32 D_00014008;
 
 extern "C" s32 D_00013E1C;
 
@@ -167,7 +224,7 @@ void func_00004EF0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 #if FW_VERSION == 150
 extern "C" void func_000092E0(const char *msg, paf::PhWidget *w, s32 kind, s32 cb);
 
-extern "C" s32 D_00014358;
+extern "C" volatile s32 D_00014358;
 
 extern "C" s32 D_0001435C;
 
@@ -193,9 +250,9 @@ void func_00004EF0(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg) {
 #if FW_VERSION == 152
 extern "C" void func_000092E0(const char *msg, paf::PhWidget *w, s32 kind, s32 cb);
 
-extern "C" s32 D_00014358;
+extern "C" volatile s32 D_00014358;
 
-extern "C" s32 D_000142B8;
+extern "C" volatile s32 D_000142B8;
 
 extern "C" s32 D_0001435C;
 
@@ -251,7 +308,64 @@ void func_00004FF8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/netconf_plugin_004BF8", func_00004FF8);
+#if FW_VERSION >= 152
+extern "C" volatile s32 D_000142B8;
+extern "C" s32 D_0001435C;
+#define NC_CONNECT_COUNTDOWN D_000142B8
+#define NC_CONNECT_ERROR     D_0001435C
+extern "C" void func_000093C0(void);
+#elif FW_VERSION >= 150
+extern "C" volatile s32 D_00014358;
+extern "C" s32 D_0001435C;
+#define NC_CONNECT_COUNTDOWN D_00014358
+#define NC_CONNECT_ERROR     D_0001435C
+extern "C" void func_000093C0(void);
+#elif FW_VERSION >= 103
+extern "C" volatile s32 D_00014008;
+extern "C" s32 D_00013E1C;
+#define NC_CONNECT_COUNTDOWN D_00014008
+#define NC_CONNECT_ERROR     D_00013E1C
+extern "C" void func_00009138(void);
+#else
+#define NC_CONNECT_COUNTDOWN D_000130E4
+#define NC_CONNECT_ERROR     D_000130E8
+#endif
+
+void func_00004FF8(paf::PhWidget *w, paf::PhTimer *t, int id, void *arg)
+{
+    s32 mask = 0x12;
+    s32 st;
+
+    if (func_0000015C() != 0) {
+        mask = 0x1A;
+    }
+    st = func_00004484(0x1A);
+
+    if ((st & mask) != 0) {
+        w->KillTimerCB(1);
+        vsh::BusyIcon_Dec();
+        func_000004B4();
+#if FW_VERSION >= 150
+        func_000093C0();
+#elif FW_VERSION >= 103
+        func_00009138();
+#endif
+        if (st == 2) {
+            func_0000DBB0("page_connected_apnet", NETCONF_FADE_MS);
+        } else {
+            NC_CONNECT_ERROR = func_00001DB0();
+            func_0000DBB0(D_0001D7EC, NETCONF_FADE_MS);
+        }
+    } else if (NC_CONNECT_COUNTDOWN != 0) {
+        NC_CONNECT_COUNTDOWN = NC_CONNECT_COUNTDOWN - 1;
+        if (NC_CONNECT_COUNTDOWN == 0) {
+            w->KillTimerCB(1);
+            vsh::BusyIcon_Dec();
+            func_000004B4();
+            func_0000D024("page_connecting_apnet_timeout", 0);
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -272,8 +386,6 @@ extern const char D_00012014[]; /* "snd_cancel" */
 
 INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_00012014);
 
-INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_00011404);
-
 void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
     if (((e->unk8 >> 8) & 0x80) == 0) {
@@ -288,8 +400,6 @@ void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 
 #if FW_VERSION == 103
 extern "C" void func_00009138(void);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_00011404);
 
 void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {
@@ -306,8 +416,6 @@ void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_000093C0(void);
-
-INCLUDE_RODATA("nonmatchings/netconf_plugin_004BF8", D_00011404);
 
 void func_000050FC(paf::PhWidget *w, paf::PhEvent *e, void *arg)
 {

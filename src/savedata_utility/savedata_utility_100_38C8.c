@@ -488,7 +488,7 @@ INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00003F24);
 
 #endif
 
-#if (FW_VERSION >= 150 && FW_VERSION < 250) && !(FW_VERSION >= 150 && FW_VERSION < 201)
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00004530);
 #endif
 

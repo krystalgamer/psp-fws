@@ -1,4 +1,5 @@
 /* lang: c++ */
+/* compiler[151,152]: 1.5.1 */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -178,7 +179,24 @@ s32 func_00014D84(s32 arg0) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_f", func_0001A214);
+/* a new UMD state: tell the framework and call the one-shot handler */
+extern "C" s32 func_0001A214(s32 state) {
+    if (state != D_0001AAA4) {
+        PhiPostSystemEvent(0x400, state, D_0001AAA4);
+        D_0001AAAC++;
+        D_0001AAA4 = state;
+    }
+    if (D_0001AAB4 != 0) {
+        if (D_0001AAA4 != 1) {
+            D_0001AAB4(D_0001AAA4);
+            D_0001AAB4 = 0;
+        }
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 s32 func_0001A2A8(void) {
     return 0;
@@ -257,15 +275,9 @@ void func_0002427C(void) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_f", func_0002427C);
-#endif
-
-#if FW_VERSION == 102
-extern "C" M2C_UNK func_00017978(...);
-
-extern "C" void func_0002427C(void) {
-    func_00017978();
+#if FW_VERSION == 102 || FW_VERSION == 103
+extern "C" void func_0002427C(s32 state) {
+    func_00017978(state);
 }
 #endif
 
@@ -281,21 +293,75 @@ void func_00014E90(void) {
     func_0001A5B0();
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_f", func_0001A328);
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" const char D_0001F37C[];
+extern "C" s32 func_0001A214(s32 state);
+/* a UMD wait job ended: -EBUSY style 0x80020321 is no result yet */
+extern "C" void func_0001A328(s32 a, s32 b, s32 c, s32 result) {
+    s32 state;
+    if (b >= 3) {
+        func_0001A214(0);
+    }
+    if (result == (s32) 0x80020321) {
+        sce_paf_private_printf(D_0001F37C, result);
+        state = 0;
+    } else if (result < 0) {
+        state = 2;
+    } else {
+        state = result;
+    }
+    func_0001A214(state);
+}
+#endif
+
+#if FW_VERSION == 102
 INCLUDE_ASM("nonmatchings/vshmain_f", func_00014E90);
 #endif
 
 #if FW_VERSION == 103
-extern "C" void func_00017978(void);
+extern "C" const char D_0001C6A4[];
+extern "C" s32 func_00014DF4(s32 state);
+extern "C" void func_00014E90(s32 a, s32 b, s32 c, s32 result) {
+    s32 state;
+    if (result == (s32) 0x80020321) {
+        sce_paf_private_printf(D_0001C6A4, result);
+        state = 0;
+    } else if (result < 0) {
+        state = 2;
+    } else {
+        state = result;
+    }
+    func_00014DF4(state);
+}
+#endif
 
+#if FW_VERSION == 103
 void func_0001795C(s32 arg0) {
-    func_00017978();
+    func_00017978(arg0);
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_f", func_00017A64);
+#endif
+
+#if FW_VERSION == 103
+extern "C" const char D_0001C6A4[];
+extern "C" s32 func_00014DF4(s32 state);
+extern "C" void func_00017A64(s32 a, s32 b, s32 c, s32 result) {
+    s32 state;
+    if (result == (s32) 0x80020321) {
+        sce_paf_private_printf(D_0001C6A4, result);
+        state = 0;
+    } else if (result < 0) {
+        state = 2;
+    } else {
+        state = result;
+    }
+    func_00014DF4(state);
+}
+#endif
+
+#if FW_VERSION == 103
 
 s32 func_00014EF0(s32 a, s32 kind) {
     switch (kind) {
@@ -350,7 +416,26 @@ void func_00014EBC(s32 arg0) {
     func_0001A5B0();
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_f", func_0001A3B8);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" const char D_0001F37C[];
+extern "C" s32 func_0001A214(s32 state);
+extern "C" void func_0001A3B8(s32 a, s32 b, s32 c, s32 result) {
+    s32 state;
+    if (result == (s32) 0x80020321) {
+        sce_paf_private_printf(D_0001F37C, result);
+        state = 0;
+    } else if (result < 0) {
+        state = 2;
+    } else {
+        state = result;
+    }
+    func_0001A214(state);
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 extern "C" s32 func_0001A404(s32 a, s32 kind) {
     switch (kind) {
@@ -376,7 +461,28 @@ extern "C" s32 func_0001A404(s32 a, s32 kind) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_f", func_0001A4B0);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+/* UMD drive status callback: start the matching wait job */
+extern "C" s32 func_0001A4B0(s32 a, u32 status) {
+    if (status & 0x20) {
+        Job_Start(1, func_00014E90, a, -1, -1, (VmJobDoneFunc) func_0001A328);
+    } else if (status & 2) {
+        Job_Start(1, func_0001A2A8, a, -1, -1, (VmJobDoneFunc) func_0001A2B0);
+    } else if (status & 1) {
+        Job_Start(1, func_0001A2E8, 0, -1, -1, (VmJobDoneFunc) func_0002427C);
+    } else if ((status & 8) && sceUmdCheckMedium() > 0) {
+        Job_Start(1, func_00014EBC, 0, -1, -1, (VmJobDoneFunc) func_0001A3B8);
+    } else if (D_0001AAB4 != 0) {
+        D_0001AAB4(D_0001AAA4);
+        D_0001AAB4 = 0;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 
 void func_0001A594(s32 arg0) {
     sceIoClose(arg0);
@@ -836,7 +942,35 @@ void * vsh::FixedAlloc::Instance() {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_f", func_00018170);
+/* read the version string file `path` into buf; the length of the decoded text, < 0 on an error */
+extern "C" s32 func_00018170(const char *path, void *buf, u32 size, s32 *out) {
+    SceIoStat st;
+    if (path == 0 || buf == 0) {
+        return -0x191;
+    }
+    s32 err = sceIoGetstat(path, &st);
+    if (err != 0) {
+        return err;
+    }
+    if (st.st_size != size) {
+        return -0x190;
+    }
+    s32 fd = sceIoOpen(path, 1, 0777);
+    if (fd < 0) {
+        return fd;
+    }
+    s32 n = sceIoRead(fd, buf, size);
+    if (n < 0) {
+        return n;
+    }
+    sceIoClose(fd);
+    s32 cmp = sce_paf_private_strncmp((char *) buf, "PSPsysGP", 9);
+    if (cmp != 0) {
+        return 0;
+    }
+    n = sceResmgr_9DC14891(buf, size, out);
+    return __builtin_allegrex_min(n, cmp);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -876,5 +1010,34 @@ extern "C" s32 vvvGetVersion(const char *path, void *buf, u32 size, s32 *outSize
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_f", vvvGetVersion);
+/* read the version string file `path` into buf; the length of the decoded text, < 0 on an error */
+extern "C" s32 vvvGetVersion(const char *path, void *buf, u32 size, s32 *out) {
+    SceIoStat st;
+    if (path == 0 || buf == 0) {
+        return -0x191;
+    }
+    s32 err = sceIoGetstat(path, &st);
+    if (err != 0) {
+        return err;
+    }
+    if (st.st_size != size) {
+        return -0x190;
+    }
+    s32 fd = sceIoOpen(path, 1, 0777);
+    if (fd < 0) {
+        return fd;
+    }
+    s32 n = sceIoRead(fd, buf, size);
+    if (n < 0) {
+        return n;
+    }
+    sceIoClose(fd);
+    s32 cmp = sce_paf_private_strncmp((char *) buf, "PSPsysGP", 9);
+    if (cmp != 0) {
+        return 0;
+    }
+    n = sceResmgr_9DC14891(buf, size, out);
+    return __builtin_allegrex_min(n, cmp);
+}
 #endif
+

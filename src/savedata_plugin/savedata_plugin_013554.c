@@ -1,5 +1,6 @@
 /* cflags: -O2 -ffunction-sections */
 /* lang: c++ */
+/* compiler[152]: 1.5.1 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "likely.h"
@@ -121,7 +122,56 @@ extern "C" s32 func_00013630(SuRdr *p, void *buf, s32 unused2, s32 unused3) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00013630);
+extern "C" s32 func_00013630(SuRdr *p, void *buf, s32 unused2, s32 unused3) {
+    SuRdr save;
+    char dir[0xE0];
+    char path[0x100];
+    SceIoStat st;
+    s32 fd;
+    s32 n;
+    s32 r;
+
+    if (p == NULL) {
+        return 0x80084002;
+    }
+    sce_paf_private_memcpy(&save, p, sizeof(save));
+    sce_paf_private_sprintf(dir, D_000228D4, D_000228C8, p->dir);
+    if (p->size == p->pos) {
+        func_00014040(p, dir);
+        sce_paf_private_sprintf(path, D_000228D4, dir, p->file);
+        r = sceIoGetstat(path, &st);
+        if (r != 0) {
+            goto restore;
+        }
+        p->size = (s32) st.st_size;
+        p->pos = 0;
+        p->unk120++;
+    } else {
+        sce_paf_private_sprintf(path, D_000228D4, dir, p->file);
+    }
+    if (p->pos == 0) {
+        sceIoGetstat(path, p->fileStat);
+    }
+    fd = sceIoOpen(path, 1, 0x124);
+    if (fd < 0) {
+        r = fd;
+        goto restore;
+    }
+    sceIoLseek(fd, p->pos, 0);
+    p->len = __builtin_allegrex_min(p->size - p->pos, p->chunk);
+    n = sceIoRead(fd, buf, p->len);
+    sceIoClose(fd);
+    if (n != p->chunk) {
+        p->len = n;
+    }
+    p->count++;
+    return p->len;
+restore:
+    if (p != NULL) {
+        sce_paf_private_memcpy(p, &save, sizeof(save));
+    }
+    return r;
+}
 #endif
 
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
@@ -513,7 +563,51 @@ s32 func_00013B3C(SuRdr *p) {
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00013B3C);
+extern "C" s32 func_00013B3C(SuRdr *p) {
+    char dir[0xE0];
+    char path[0x100];
+    const char *name;
+    s32 r;
+
+    if (p == NULL) {
+        return 0x80084002;
+    }
+    if (p->count & 1) {
+        name = p->name2;
+    } else {
+        name = p->dir;
+    }
+    if (p->unk120 == 1 && p->pos == 0 && (p->count & 1)) {
+    } else {
+        if (p->count & 1) {
+            sce_paf_private_sprintf(dir, D_000228D4, D_000228C8, name);
+            r = func_00015068(dir);
+            if (r != 1) {
+                return -2;
+            }
+            return 1;
+        }
+    }
+    if (p->count & 1) {
+        if (p->unk120 == 1 && p->pos > 0) {
+            sce_paf_private_sprintf(path, D_00021530, D_000228C8, p->name2, p->file);
+            r = func_000131E0(path, p->pos);
+            if (r != 1) {
+                return 0;
+            }
+        }
+    } else {
+        if (p->unk120 == 0 || p->pos == 0) {
+            return 1;
+        }
+        sce_paf_private_sprintf(path, D_00021530, D_000228C8, p->dir, p->file);
+        r = func_00015068(path);
+        if (r != 1) {
+            return 0;
+        }
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION == 150
@@ -1291,7 +1385,9 @@ extern "C" s32 func_00015C1C(SuEntry34 *out, s32 max, s32 first, s32 (*isCancele
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00015DAC);
+extern "C" s32 func_00015DAC(s32 arg0) {
+    return (-(func_000154C8(arg0) == 1) & 0x7FF7CFEC) - 0x7FF7CFEC;
+}
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
@@ -1474,7 +1570,24 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_013554", D_00022B14);
 #endif
 
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/savedata_plugin_013554", func_00015E84);
+extern "C" s32 func_00015E84(const char *pDirName, const char *pFileName) {
+    char path[0x100];
+
+    if (pDirName == NULL) {
+        sce_paf_private___assert(D_00022B04, 0x60F, "sceSdIsExistFile", D_00022AF0);
+    }
+    if (pFileName == NULL) {
+        sce_paf_private___assert(D_00022B04, 0x610, "sceSdIsExistFile", "pFileName != NULL");
+    }
+    sce_paf_private_sprintf(path, D_00021530, D_000228C8, pDirName, pFileName);
+    if (func_00015068(path) != 1) {
+        if (func_00015EAC((const u8 *) pFileName) < 0) {
+            return -1;
+        }
+        return 0;
+    }
+    return 1;
+}
 #endif
 
 #if FW_VERSION == 150

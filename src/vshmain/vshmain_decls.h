@@ -1178,8 +1178,7 @@ struct VmDiscInfo {
         bool unk0;
         Str_0000F020 str;
         s32 unkC;
-    } lines[11];            /* +0x70 */
-    u8 unk150_120[0x10];
+    } lines[12];            /* +0x70 */
 #endif
 };
 #if FW_VERSION == 100
@@ -1202,10 +1201,9 @@ typedef struct VmIface1A814 {
 
 /* a label (resource name) entry of the bar item tables (1.00: 0x20, 1.02+: 0x24) */
 typedef struct VmItemLabel {
-#if FW_VERSION == 100
     char name[0x18];
-#else
-    char name[0x1C];
+#if FW_VERSION >= 102
+    bool unk102_18;
 #endif
     s32 unk18;
     s32 unk1C;
@@ -1277,11 +1275,12 @@ typedef struct VmMainIfaceB8 {
     void (*unk54)(void);
     s32 (*unk58)(void);
     s32 (*unk5C)(void);
+    s32 (*unk60)(void);
 } VmMainIfaceB8;
 
 /* interface 1 of the main object's view */
 typedef struct VmMainIfaceBC {
-    void (*unk0)(void);
+    void (*unk0)(s32 a);
     void (*unk4)(void);
     void *unk8[4];
     void (*unk18)(s32 a);
@@ -1351,11 +1350,11 @@ typedef struct VmThemeJob {
 
 typedef s32 (*VmUmdInfoFunc)(s32 *a, s32 *b);
 
-/* a selected entry of this module's menus; the variables of this type start at "none" (name inferred) */
-typedef enum VmSelection {
-    VM_SEL_NONE = -1,
-    VM_SEL_0
-} VmSelection;
+/* theme mode and its variant (1-12: the month); names inferred */
+typedef enum VmThemeId {
+    VM_THEME_NONE = -1,
+    VM_THEME_0
+} VmThemeId;
 
 typedef struct VmViewCallbacks {
     void *unk0;
@@ -1756,9 +1755,12 @@ struct Unk_D_0003089C {
 #endif
     VmMainIfaceB8 *unkB8;   /* interface 1 of unk5C */
     VmMainIfaceBC *unkBC;   /* interface 1 of view */
-#if FW_VERSION >= 102
+#if FW_VERSION >= 102 && FW_VERSION < 150
     paf::MiconRCPtr<Mp_000094E4> unk68;
     paf::MiconRCPtr<Mp_00009514> unk6C;
+#elif FW_VERSION >= 150
+    vsh::MessageDialog *unk150_330; /* the open error dialog */
+    vsh::MessageDialog *unk150_334; /* the one of error 12 */
 #endif
     VmMainC0 *unkC0;
     VmResumeInfo resume;    /* 1.00: 0xC4, saved for sceVshCommonUtil_2B8B7775(9) */
@@ -2390,13 +2392,22 @@ extern s32 D_0001DC5C;
 extern s32 D_0001DC60;
 extern s32 D_0001DC64;
 extern s32 D_0001DD5C;
-extern void **D_0001DF60;
-extern void **D_0001DF6C;
-extern void **D_0001DF74;
-extern void **D_0001DF7C;
-extern void **D_0001DF80;
-extern void **D_0001DF84;
-extern void **D_0001DF88;
+extern s32 D_0001E1E4;
+extern s32 D_0001DF00;
+extern s32 D_0001E20C;
+extern s32 D_0001E1A0;
+extern paf::PhWidget *D_0001DF5C;
+extern paf::PhWidget *D_0001DF60;
+extern paf::PhWidget *D_0001DF64;
+extern paf::PhWidget *D_0001DF68;
+extern paf::PhWidget *D_0001DF70;
+extern paf::PhWidget *D_0001DF78;
+extern paf::PhWidget *D_0001DF6C;
+extern paf::PhWidget *D_0001DF74;
+extern paf::PhWidget *D_0001DF7C;
+extern paf::PhWidget *D_0001DF80;
+extern paf::PhWidget *D_0001DF84;
+extern paf::PhWidget *D_0001DF88;
 extern s32 D_0001DFC4;
 extern s32 D_0001DFEC;
 extern s32 D_0001DFF0;
@@ -2444,13 +2455,21 @@ extern VmBarItem *D_00020DB4;
 extern VmBarItem *D_00020EA4;
 extern VmBarItem *D_00021164;
 extern s32 D_00020EA8;
-extern void **D_00020F00;
-extern void **D_00020F0C;
-extern void **D_00020F14;
-extern void **D_00020F1C;
-extern void **D_00020F20;
-extern void **D_00020F24;
-extern void **D_00020F28;
+extern s32 D_00020E88;
+extern s32 D_00020ECC; /* users of the busy display */
+extern s32 D_00020EF4; /* state of the hold switch, none at first */
+extern paf::PhWidget *D_00020EFC;
+extern paf::PhWidget *D_00020F00;
+extern paf::PhWidget *D_00020F04;
+extern paf::PhWidget *D_00020F08;
+extern paf::PhWidget *D_00020F0C;
+extern paf::PhWidget *D_00020F10;
+extern paf::PhWidget *D_00020F14;
+extern paf::PhWidget *D_00020F18;
+extern paf::PhWidget *D_00020F1C;
+extern paf::PhWidget *D_00020F20;
+extern paf::PhWidget *D_00020F24;
+extern paf::PhWidget *D_00020F28;
 extern s32 D_00020F64;
 extern s32 D_00020F8C;
 extern s32 D_00020F90;
@@ -2843,12 +2862,16 @@ void func_00000EA4(void);
 void func_00001068(void);
 void func_000011FC(paf::View *arg0);
 void func_0000122C(paf::View *view);
-s32 func_00001238(void);
+void func_00001238(void);
 void func_00001290(void);
 void func_000013C8(void);
 void func_000014E0(paf::View *view);
 void func_00001544(s32 arg);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+s32 func_00001798(s32 a, s32 job);
+#else
 void func_00001798(void);
+#endif
 void func_000017C4(s32 mode);
 #if FW_VERSION == 100
 void func_0000166C(void);
@@ -2885,7 +2908,7 @@ void func_00002AC8(s32 arg0);
 void func_00002B14(void);
 void func_00002B18(s32 arg0);
 void func_00002BC4(paf::View *view);
-#if FW_VERSION == 100
+#if FW_VERSION < 150
 void func_00002C28(void);
 #else
 s32 func_00002C28(void);
@@ -2912,7 +2935,7 @@ void func_000039B8(void);
 s32 func_00003A3C(void);
 s32 func_00003AA8(s32 arg0, s32 arg1, void *arg2);
 s32 func_00003B58(s32 a);
-s32 func_00003BB4(void);
+void func_00003BB4(void);
 #if FW_VERSION < 201
 void func_00003C78(s32 arg0);
 #endif
@@ -3052,7 +3075,7 @@ void func_00009B04(void);
 void func_00009B4C(void);
 void func_00009C18(void);
 s32 func_00009CD8(void);
-void func_00009D4C(void);
+void func_00009D4C(paf::PhWidget *w, paf::PhTimer *t, int n, void *arg);
 void func_00009D54(s32 arg0);
 void func_00009D74(void);
 struct MgrA0A8;
@@ -3076,9 +3099,9 @@ s32 func_0000AF70(M2C_UNK, M2C_UNK);
 Str_00003E3C func_0000B058(Unk_D_0003089C *m, const char *name);
 #endif
 void func_0000B084(s32 arg0, s32 arg1);
-s32 func_0000B0F0(s32 arg0);
+extern "C" Str_0000F020 func_0000B0F0(void);
 void func_0000B150(Unk_D_0003089C *arg0, s32 arg1);
-void func_0000B1BC(s32 arg0);
+void func_0000B1BC(bool on);
 #ifdef __cplusplus
 void func_0000B22C(paf::PhXmBar *bar, paf::PhTimer *t, int id, void *arg);
 #endif
@@ -3096,7 +3119,7 @@ s32 func_0000B89C(void);
 s32 func_0000B9C8(void);
 void func_0000BA58(void);
 struct Unk_ret_func_0000BA80 *func_0000BA80(M2C_UNK);
-s32 func_0000BB08(void *arg0);
+s32 func_0000BB08(const char *path);
 void func_0000BCA8(Unk_D_0003089C *m);
 #if FW_VERSION == 100
 struct BarItemC128;
@@ -3231,18 +3254,18 @@ void func_0000FA0C(void);
 #ifdef __cplusplus
 void func_0000FBA8(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
 #endif
-void func_0000FC8C(s32 arg0);
+void func_0000FC8C(Unk_D_0003089C *m);
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_0000FCC8(Unk_D_0003089C *m, s32 mode);
 #else
-s32 func_0000FCC8(s32);
+s32 func_0000FCC8(Unk_D_0003089C *m);
 #endif
-s32 func_0000FD24(s32);
+s32 func_0000FD24(Unk_D_0003089C *m);
 #ifdef __cplusplus
 void func_0000FD5C(paf::PhWidget *w);
 #endif
-s32 func_0000FD84(VshMainVer152 *arg0);
-s32 func_0000FDE0(s32, s32);
+s32 func_0000FD84(Unk_D_0003089C *m);
+void func_0000FDE0(void *a, Unk_D_0003089C *m);
 void func_0000FDFC(void);
 #ifdef __cplusplus
 void func_0000FE28(paf::PhWidget *w, paf::PhEvent *ev, void *arg);
@@ -3302,7 +3325,7 @@ s32 func_00011684(s32);
 M2C_UNK func_00011830(s32);
 void func_00011988(VshMainVer150 *arg0);
 s32 func_00011AC4(s32);
-s32 func_00011B04(s32, s32, s32);
+extern "C" Str_0000F020 func_00011B04(Unk_D_0003089C *m, s32 kind);
 void func_00011DE4(VshMainVer152 *arg0);
 void func_00012010(void);
 u8 func_00012088(void);
@@ -3310,10 +3333,10 @@ void func_00012090(void);
 s32 *func_00012094(s32 *arg0);
 s32 func_000120FC(s32 mode);
 void func_000121C4(void);
-s32 func_0001228C(s32, s32);
+s32 func_0001228C(Unk_D_0003089C *m, s32 lock);
 void func_000122A4(void);
 void func_000122CC(void);
-s32 func_00012304(Unk_D_0003089C *m, s32 on);
+s32 func_00012304(Unk_D_0003089C *m, bool on);
 void func_00012AA4(void);
 void func_00012B90(s32 kind);
 void func_00012BF0(s32 result, s32 b, s32 c, void *arg);
@@ -3382,7 +3405,11 @@ s32 func_00014D84(s32 arg0);
 void func_00014D94(void);
 s32 func_00014DF4(s32 arg0);
 s32 func_00014E8C(void);
+#if FW_VERSION == 103
+void func_00014E90(s32 a, s32 b, s32 c, s32 result);
+#else
 void func_00014E90(void);
+#endif
 #if FW_VERSION < 150
 s32 func_00014EBC(void);
 #else
@@ -3397,7 +3424,40 @@ s32 func_00015078(void);
 void func_00015254(VmUmdInfoFunc func);
 void func_00015260(s32 arg0);
 void func_00015364(s32 arg0);
-s32 func_0001542C(void);
+/* kinds of content on an inserted UMD (names inferred from the bar columns showing them) */
+enum VmUmdKind {
+    VM_UMD_MUSIC = 1,
+    VM_UMD_KIND3 = 3,
+#if FW_VERSION >= 152
+    VM_UMD_NONE = 0,
+    VM_UMD_KIND4 = 4,
+    VM_UMD_VIDEO = 5,
+    VM_UMD_GAME = 9
+#else
+    VM_UMD_VIDEO = 4,
+    VM_UMD_GAME = 8
+#endif
+};
+/* interface 1 of a plugin module: the callbacks of its view */
+struct VmPluginIface {
+    void *unk0;
+    void *unk4;
+    void *unk8;
+    void *unkC;
+};
+extern "C" vsh::MessageDialog *sceVshCommonGui_1A6F3382(void *parent, const Str_0000F020 &text, s32, void *cb, s32, s32, void *arg);
+void func_000151CC(float x);
+extern "C" void InputDevice_PspHprm_Unlock(void);
+void func_0001270C(float x);
+void func_000127E0(float x);
+void func_000128C0(float x);
+void func_0001296C(void);
+s32 func_00017978(s32 state);
+void func_000152A0(float x);
+void func_00015380(float x);
+void func_0001542C(void);
+extern "C" VmItemLabel *func_0000CEFC(Unk_D_0003089C *m, VmBarItem *item, s32 idx);
+s32 sceCtrlPeekBufferPositive(VmCtrlData *pad, s32 n);
 void func_0001546C(void);
 void func_00015598(VecHeader *arg0, s32 arg1);
 void func_00015640(void **arg0);
@@ -3437,7 +3497,10 @@ void func_000187A8(VshMainVer270C *arg0);
 M2C_UNK func_00019D58(...);
 void func_00019DE8(void);
 s32 func_00019EBC(struct Unk_func_00019EBC_0 *arg0);
-s32 func_0001A214(s32);
+s32 func_0001A214(s32 state);
+void func_0001A328(s32 a, s32 b, s32 c, s32 result);
+void func_0001A3B8(s32 a, s32 b, s32 c, s32 result);
+void func_00007BC8(s32 column);
 s32 func_0001A2A8(void);
 s32 func_0001A2E8(void);
 void func_0001A594(s32 arg0);
@@ -3594,7 +3657,11 @@ s32 func_00024174(void);
 s32 func_00024180(s32 arg0);
 M2C_UNK func_000241E0(M2C_UNK);
 s32 func_00024274(void);
+#if FW_VERSION == 102 || FW_VERSION == 103
+void func_0002427C(s32 state);
+#else
 void func_0002427C(void);
+#endif
 s32 func_000242B4(void);
 void func_000242BC(void);
 void func_000242D8(void);
@@ -3717,6 +3784,9 @@ s32 sce_paf_private_sprintf(char *dst, const char *fmt, ...);
 s32 vshMSAudioInit(void);
 s32 vshMSAudioAuth(u32 *outId);
 s32 vshMSAudioCheckICV(void *bufInfo);
+#elif FW_VERSION < 201
+s32 sceResmgr_9DC14891(void *buf, s32 size, s32 *outSize);
+s32 sce_paf_private_strncmp(const char *a, const char *b, u32 n);
 #else
 void sceResmgr_9DC14891(void);
 #endif
