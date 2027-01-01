@@ -305,7 +305,7 @@ struct FmtWStr_34EA4 {
 namespace paf {
 #endif
 
-#if FW_VERSION < 151
+#if FW_VERSION < 200
 FmtWStr_34EA4 FormatString(
     const wchar_t *fmt,
     const wchar_t *a1, const wchar_t *a2, const wchar_t *a3,
@@ -349,7 +349,7 @@ FmtWStr_34EA4 FormatString(
 #endif
 #endif
 
-#if FW_VERSION >= 151
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf12FormatStringEPKwS1_S1_S1_S1_S1_S1_S1_S1_S1_);
 #endif
 
@@ -1724,7 +1724,7 @@ void func_0003D5A4(struct Unk_func_0003D5A4_0 *arg0, s32 *arg1, s32 arg2) {
     arg0->unk60 = arg2;
 }
 
-#if FW_VERSION >= 152
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_0346A8", _ZN3paf7PhSPrim11SetupMatrixEPKNS_8PhWidgetE);
 #endif
 
@@ -1749,7 +1749,7 @@ struct W_559E8 {
 };
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 200
 s32 W_559E8::Method(char *parent) {
     if ((this->flags & 0x205C000) == 0 && (*(u32 *) (parent + 0x204) & 7) == 0) {
         sceGumLoadMatrix(this->mat);
@@ -2222,7 +2222,7 @@ struct Ctx_3DF18 {
 };
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 200
 s32 Prim_3DF18::Draw(Ctx_3DF18 *ctx) {
     if ((this->flags04 & 0x0205C000) == 0 && (ctx->flags204 & 7) == 0) {
         sceGumLoadMatrix(&this->mat70);

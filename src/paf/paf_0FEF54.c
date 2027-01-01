@@ -7,7 +7,7 @@
 /* cst[100]: unmerged */
 #include "common.h"
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 #define PAF_PHEVENT_INLINE_DTOR 1
 #endif
 
@@ -287,7 +287,22 @@ struct MovieAppear_FF474 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+#if FW_VERSION >= 150
+extern "C" {
+void func_00108AE8(s32, s32, s32, s32, s32, s32, void *, s32, s32, s32, void *);
+void func_00109490(s32, s32);
+void func_00109C40(s32, s32);
+}
+#define CopyImage_FF474 func_00108AE8       /* sceGuCopyImage */
+#define PatchDivide_FF474 func_00109490     /* sceGuPatchDivide */
+#define SetTexFunc_FF474 func_00109C40      /* sceGuTexFunc */
+#else
+#define CopyImage_FF474 func_0011B718
+#define PatchDivide_FF474 func_0011C0B0
+#define SetTexFunc_FF474 func_0011C708
+#endif
+
 void MovieAppear_FF474::Draw() {
     if (this->widget == 0) {
         return;
@@ -306,6 +321,12 @@ void MovieAppear_FF474::Draw() {
             if (*vp != 0 && D_001A5C84 == 0) {
                 void *p = ::operator new(0xE8);
                 func_0010028C(p, vp, this->f28);
+#if FW_VERSION >= 150
+                if (D_001A5C84 == 0) {
+                    paf::PhEvent ev(0x200, 0x100000, 0, 0, 0, 0, 0);
+                    this->widget->DoCallBack(0x80002, &ev);
+                }
+#endif
                 this->player = p;
                 ((void (*)(void *, s32)) func_00100C90)(p, this->f2C);
                 ((void (*)(void *, float)) func_00100CA0)(p, this->f30);
@@ -341,7 +362,7 @@ void MovieAppear_FF474::Draw() {
         void *vram = (void *) ((surf.ptr->GetActivePage((paf::Surface::PageMode) 1) == 0) ? 0x04000000 : 0x04088000);
         s32 w = ((s32 (*)(void *)) func_00100D2C)(player);
         s32 h = ((s32 (*)(void *)) func_00100D40)(player);
-        func_0011B718(3, 0, 0, w, h, w, frame, 0, 0, 0x200, vram);
+        CopyImage_FF474(3, 0, 0, w, h, w, frame, 0, 0, 0x200, vram);
     } else {
         paf::PhWidget *w = this->widget;
         vec4 col;
@@ -350,11 +371,11 @@ void MovieAppear_FF474::Draw() {
         func_000BF5DC(&col, (vec4 *) ((u8 *) w + 0x210), &tmp);
         if (frame != 0) {
             ((void (*)(s32)) sceGuEnable)(9);
-            func_0011C708(0, 0);
+            SetTexFunc_FF474(0, 0);
         } else if (this->fallbackSurf != 0) {
-            func_0011D2A8(this->fallbackSurf, 0.0f, 0.0f, 1.0f, 1.0f);
+            ((s32 (*)(void *, float, float, float, float)) func_0011D2A8)(this->fallbackSurf, 0.0f, 0.0f, 1.0f, 1.0f);
             ((void (*)(s32)) sceGuEnable)(9);
-            func_0011C708(0, 1);
+            SetTexFunc_FF474(0, 1);
         } else {
             ((void (*)(s32)) sceGuDisable)(9);
             func_00118C7C(&col, &this->fallbackColor);
@@ -364,10 +385,10 @@ void MovieAppear_FF474::Draw() {
         rgba |= (s32) (col.z * 255.0f) << 16;
         rgba |= (s32) (col.w * 255.0f) << 24;
         ((void (*)(s32, u32)) sceGuMaterial)(1, rgba);
-        func_0011C0B0(8, 8);
+        PatchDivide_FF474(8, 8);
         sceGumScale((void *) ((u8 *) this->widget + 0x320));
         ((void (*)(u32, s32, s32, void *, void *)) sceGumDrawBezier)(D_00138AB4, 4, 4, 0, D_00138AB8);
-        func_0011C708(0, 1);
+        SetTexFunc_FF474(0, 1);
         sceGuTexOffset(0.0f, 0.0f);
         sceGuTexScale(1.0f, 1.0f);
     }
@@ -1322,7 +1343,15 @@ void sceKernelExitDeleteThread(s32);
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
+/* a repeated time stamp is skipped in 1.00, and taken as a wrap-around from 1.50 on */
+#if FW_VERSION >= 150
+#define PTS_SKIP_A4180(pts, last) ((pts) == 0xFFFFFFFF)
+#define PTS_BACK_A4180(pts, last) ((pts) <= (last))
+#else
+#define PTS_SKIP_A4180(pts, last) ((pts) == 0xFFFFFFFF || (pts) == (last))
+#define PTS_BACK_A4180(pts, last) ((pts) < (last))
+#endif
 extern "C" s32 func_000A4180(s32 args, void **argp) {
     VidPlayer_FFD38 *self = (VidPlayer_FFD38 *) *argp;
     s32 mask = 0;
@@ -1354,11 +1383,11 @@ extern "C" s32 func_000A4180(s32 args, void **argp) {
             if (sceMpegGetAvcAu(self->f08, self->f10, self->f18, &avcAttr) == 0) {
                 ready |= 1;
                 u32 pts = self->f18[1];
-                if (pts == 0xFFFFFFFF || pts == lastVidPts) {
+                if (PTS_SKIP_A4180(pts, lastVidPts)) {
                     self->f8C += 0xBBB;
                 } else {
                     self->f8C = pts;
-                    if (pts < lastVidPts && mask == 3) {
+                    if (PTS_BACK_A4180(pts, lastVidPts) && mask == 3) {
                         syncFlags |= 1;
                         self->f84 = frameCnt;
                         frameCnt = 0;
@@ -1386,9 +1415,9 @@ extern "C" s32 func_000A4180(s32 args, void **argp) {
             if (sceMpegGetAtracAu(self->f08, self->f14, self->f30, &atracAttr) == 0) {
                 ready |= 2;
                 u32 pts = self->f30[1];
-                if (pts == 0xFFFFFFFF || pts == lastAudPts) {
+                if (PTS_SKIP_A4180(pts, lastAudPts)) {
                 } else {
-                    if (pts < lastAudPts && mask == 3) {
+                    if (PTS_BACK_A4180(pts, lastAudPts) && mask == 3) {
                         syncFlags |= 2;
                         self->f60 = 1;
                         self->f7C |= 2;
@@ -1459,7 +1488,7 @@ done:
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/paf_0FEF54", func_000A4180);
 #endif
 

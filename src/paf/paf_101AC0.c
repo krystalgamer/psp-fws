@@ -875,7 +875,7 @@ void *func_0015AD70(void *, s32, s32);
 /* sets palette `idx`; with a duration the old colours fade to the new ones */
 #endif
 
-#if FW_VERSION < 152
+#if FW_VERSION < 200
 s32 Appear_102D38::SetTexturePalette(PalSurface_102D38 **ref, u32 idx, float duration) {
     if (idx >= 0x20) {
         return 0;

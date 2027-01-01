@@ -135,7 +135,23 @@ ok:
     return 1;
 }
 #else
-INCLUDE_ASM("nonmatchings/paf_00042F74", _ZN3paf5Image10SetSubRectERKNS_9ImageRectE);
+int paf::Image::SetSubRect(const paf::ImageRect &r) {
+    bool isNull = format == 0;
+    if (isNull || format == 4) return 0;
+    if (format == 2) {
+        paf::ImageRect_sc sub;
+        paf::ImageExtent ext = GetOriginalExtent();
+        sub.pos.x = 0;
+        sub.pos.y = 0;
+        sub.ext = ext;
+        if (!paf::Intersect_sc(sub, *(const paf::ImageRect_sc *)&r)) {
+            return 0;
+        }
+        *(paf::ImageRect_sc *)&unk4C = sub;
+        return 1;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 200

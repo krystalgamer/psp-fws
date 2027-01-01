@@ -961,9 +961,15 @@ struct Obj_7B040 {
 };
 
 struct Appear_7B040 : Obj_7B040 { void Method(s32 unused); };
+
+#if FW_VERSION >= 150
+#define PRIM_SET_STYLE_7B040(p, id, v) ((paf::PhSPrim *) (p))->SetStyle(id, v)
+#else
+#define PRIM_SET_STYLE_7B040(p, id, v) func_000550F4((s32) (p), id, v)
+#endif
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 void Appear_7B040::Method(s32 unused) {
     float one = 1.0f;
     this->f1538 = 4;
@@ -999,6 +1005,7 @@ void Appear_7B040::Method(s32 unused) {
         p->flags4 |= 0x10000;
     }
 
+#if FW_VERSION == 100
     if (this->pD54 == 0) {
         Prim_7B040 *m = (Prim_7B040 *)::operator new(0xC0);
         new ((void *)(m)) paf::PhSPrim(*(paf::PhSRender *)(&this->render8));
@@ -1014,6 +1021,7 @@ void Appear_7B040::Method(s32 unused) {
         p->flags4 |= 0x14000;
         p->flags4 |= 0x40000;
     }
+#endif
 
     if (this->pD58 == 0) {
         Prim_7B040 *m = (Prim_7B040 *)::operator new(0xC0);
@@ -1072,10 +1080,10 @@ void Appear_7B040::Method(s32 unused) {
 
     this->v30(0x31, 1);
     Prim_7B040 *p0 = &this->sF0;
-    func_000550F4((s32)p0, 0xE, 2);
+    PRIM_SET_STYLE_7B040(p0, 0xE, 2);
     Prim_7B040 *p1 = &this->s680;
-    func_000550F4((s32)p1, 0xE, 2);
-    this->sF0.v20 = vec4(345.0f, (this->vCB0.y - 5.0f) - 3.215f, 0.0f, 1.0f);
+    PRIM_SET_STYLE_7B040(p1, 0xE, 2);
+    this->sF0.v20 = vec4(FW_VERSION >= 150 ? 344.0f : 345.0f, (this->vCB0.y - 5.0f) - 3.215f, 0.0f, 1.0f);
     vec4 v = this->sF0.v20 + this->v15B0;
     p0->flags4 |= 0x10000;
     p1->flags4 |= 0x10000;
@@ -1344,8 +1352,137 @@ void Obj_7A5D0::Draw3(s32) {
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007BD44);
 #endif
 
+#if FW_VERSION < 200
+static inline vec4 mkv_7BE90(float a, float b, float c, float d) {
+    vec4 v;
+    v.x = a;
+    v.y = b;
+    v.z = c;
+    v.w = d;
+    return v;
+}
+
+struct SPrim_7BE90 {
+    void *vt;
+    u32 flags;
+    u8 pad08[0x18];
+    vec4 f20;
+    vec4 f30;
+    u8 pad40[0x80];
+
+    void MarkSize() { flags |= 0x40000; }
+    void MarkPos() { flags |= 0x10000; }
+};
+
+struct XmItem_7BE90 {
+    u8 pad0[0x280];
+    void *f280;
+    void *f284;
+    void *f288;
+    u8 pad28C[0x584];
+    SPrim_7BE90 p810;
+    u8 pad8D0[0x3C0];
+    SPrim_7BE90 pC90;
+    u8 padD50[0x7E8 + XMAPP_150_P10];
+    s32 f1538;
+    u8 pad153C[4];
+    s32 f1540;
+    s32 f1544;
+};
+
+struct Appear_7BE90 : XmItem_7BE90 { void Method(s32 mode); };
+#endif
+
 #if FW_VERSION >= 150
+#if FW_VERSION < 200
+void Appear_7BE90::Method(s32 mode) {
+    s32 hi = mode & 0xFFFF0000;
+    s32 lo = mode & 0xFFFF;
+    float x = this->pC90.f20.x;
+    if (lo != 0) {
+        switch (this->f1538) {
+            case 0:  x = 30.0f; this->pC90.f30.x = 336.0f; break;
+            case 1:  x = 38.0f; this->pC90.f30.x = 327.0f; break;
+            case 2:  x = 21.0f; this->pC90.f30.x = 324.0f; break;
+            case 3:
+            case 8:  x = 42.0f; this->pC90.f30.x = 287.0f; break;
+            case 4:  x = 34.0f; this->pC90.f30.x = 305.0f; break;
+            case 5:  x = 54.0f; this->pC90.f30.x = 335.0f; break;
+            case 6:  x = 42.0f; this->pC90.f30.x = 287.0f; break;
+            case 7:  x = 81.0f; this->pC90.f30.x = 302.0f; break;
+            case 9:  x = 81.0f; this->pC90.f30.x = 322.0f; break;
+            case 10: x = 34.0f; this->pC90.f30.x = 305.0f; break;
+        }
+        this->p810.f30 = this->pC90.f30 + mkv_7BE90(26.0f, 16.0f, 0.0f, 1.0f);
+        this->pC90.MarkSize();
+        this->p810.MarkSize();
+
+        switch (lo) {
+            case 6:
+                x = 8.0f - x;
+            case 1:
+            case 2:
+                this->f1540 = lo;
+                this->pC90.f20.x = x;
+                this->pC90.f20.y = 0.0f;
+                break;
+            case 3:
+                this->f1540 = lo;
+                this->pC90.f20.x = x;
+                this->pC90.f20.y = -11.0f;
+                break;
+            case 4:
+                this->f1540 = lo;
+                this->pC90.f20.x = x;
+                this->pC90.f20.y = -19.0f;
+                break;
+            case 5:
+                this->f1540 = lo;
+                this->pC90.f20.x = x;
+                this->pC90.f20.y = -27.0f;
+                break;
+        }
+
+        this->pC90.MarkPos();
+        ((paf::PhSPrim *)(&this->p810))->SetStyle(0x10, this->pC90.f20 + mkv_7BE90(-11.0f, -2.0f, 0.0f, 1.0f));
+
+        vec4 pos = this->pC90.f20 + mkv_7BE90(1.0f, 0.0f, 0.0f, 1.0f);
+        if (this->f1538 == 10) {
+            pos.x += -90.0f;
+        }
+        if (this->f1540 == 1 || this->f1540 == 6) {
+            if (this->f280 != 0) {
+                ((void (*)(void *, s32, s32))func_0004A0A4)(this->f280, 0x0E, 1);
+                ((void (*)(void *, s32, const vec4 &))func_0004A290)(
+                    this->f280, 0x10, pos + mkv_7BE90(0.0f, -1.0f, 0.0f, 1.0f));
+            }
+        } else {
+            if (this->f280 != 0) {
+                ((void (*)(void *, s32, s32))func_0004A0A4)(this->f280, 0x0E, 0x41);
+                ((void (*)(void *, s32, const vec4 &))func_0004A290)(
+                    this->f280, 0x10, mkv_7BE90(pos.x, pos.y + 4.0f, pos.z, 1.0f));
+            }
+            if (this->f288 != 0) {
+                ((void (*)(void *, s32, const vec4 &))func_0004A290)(
+                    this->f288, 0x10, mkv_7BE90(250.0f, pos.y + 4.0f, 0.0f, 1.0f));
+            }
+        }
+        if (this->f284 != 0) {
+            ((void (*)(void *, s32, const vec4 &))func_0004A290)(
+                this->f284, 0x10, mkv_7BE90(pos.x, pos.y - 5.0f, pos.z, 1.0f));
+        }
+    }
+    switch (hi) {
+        case 0x00010000:
+        case 0x00020000:
+        case 0x00030000:
+            this->f1544 = hi;
+            break;
+    }
+}
+#else
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007BE90);
+#endif
 
 #if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007C2D8);
@@ -1606,76 +1743,6 @@ INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007C4EC);
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007C4F4);
 
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007C4FC);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000F4DC8);
-
-INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000F4DF4);
-
-#if FW_VERSION >= 200
-INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000F4E10);
-#endif
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000F3008);
-
-INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000F3034);
-
-#if FW_VERSION >= 200
-INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000F3050);
-#endif
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000F4D88);
-
-INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000F4DB4);
-
-#if FW_VERSION >= 200
-INCLUDE_RODATA("nonmatchings/pafmini_078748", D_000F4DD0);
-#endif
-#endif
-
-#if FW_VERSION < 201
-static inline vec4 mkv_7BE90(float a, float b, float c, float d) {
-    vec4 v;
-    v.x = a;
-    v.y = b;
-    v.z = c;
-    v.w = d;
-    return v;
-}
-
-struct SPrim_7BE90 {
-    void *vt;
-    u32 flags;
-    u8 pad08[0x18];
-    vec4 f20;
-    vec4 f30;
-    u8 pad40[0x80];
-
-    void MarkSize() { flags |= 0x40000; }
-    void MarkPos() { flags |= 0x10000; }
-};
-
-struct XmItem_7BE90 {
-    u8 pad0[0x280];
-    void *f280;
-    void *f284;
-    u8 pad288[0x588];
-    SPrim_7BE90 p810;
-    u8 pad8D0[0x3C0];
-    SPrim_7BE90 pC90;
-    u8 padD50[0x7E8];
-    s32 f1538;
-    u8 pad153C[4];
-    s32 f1540;
-    s32 f1544;
-};
-
-struct Appear_7BE90 : XmItem_7BE90 { void Method(s32 mode); };
 #endif
 
 #if FW_VERSION == 100
@@ -2030,10 +2097,9 @@ struct Prim_93498 {
     inline void SetStyleV(s32 a, const vec4 &v) { ((void (*)(Prim_93498 *, s32, const vec4 &))vtbl[0x18 / 4])(this, a, v); }
 };
 
-struct Appear_93498 {
+struct Appear_93498 : public paf::PhAppear {
     s32 Method();
-    void **vtbl;
-    paf::PhHandler *owner;
+    paf::PhWidget *owner;
     u8 pad08[0x18];
     Prim_93498 prim20;
     Prim_93498 *fE0;
@@ -2074,99 +2140,104 @@ struct Appear_93498 {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 Appear_93498::Method() {
-    Appear_93498 *self = (Appear_93498 *)((s32)this);
-    ((s32 (*)(void *, s32))func_0000AC60)(&self->prim20.tex64, 0);
-    self->prim20.f0C = 0;
-    if (self->fE0 != 0) {
-        self->fE0->ClearTex();
-        self->fE0->f0C = 0;
+    ((s32 (*)(void *, s32))func_0000AC60)(&prim20.tex64, 0);
+    prim20.f0C = 0;
+    if (fE0 != 0) {
+        fE0->ClearTex();
+        fE0->f0C = 0;
     }
-    ((s32 (*)(void *, s32))func_0000AC60)(&self->prim2C0.tex64, 0);
-    self->prim2C0.f0C = 0;
-    ((paf::PhSPrim *)&self->prim20)->SetStyle(0x17, vec4(0.0f, 0.0f, 1.0f, 1.0f));
-    ((void (*)(void *, s32, s32))func_000550F4)(&self->prim20, 0x18, 0);
-    func_0003DE84((s32)&self->prim2C0, 0x18, 0);
-    func_0003DE84((s32)&self->prim8D0, 0x18, 0);
-    func_0003DE84((s32)&self->prim2C0, 0x19, self->f153C);
-    func_0003DE84((s32)&self->prim8D0, 0x19, self->f153C);
-    self->primF0.ClearTex();
-    self->primF0.f0C = 0;
-    self->prim680.ClearTex();
-    self->prim680.f0C = 0;
-    if (self->f1B0 != 0) {
-        self->f1B0->ClearTex();
-        self->f1B0->f0C = 0;
-        self->f1B0->SetStyleI(0x19, self->f153C);
+    ((s32 (*)(void *, s32))func_0000AC60)(&prim2C0.tex64, 0);
+    prim2C0.f0C = 0;
+#if FW_VERSION >= 150
+    SetStyle(0, 0x17, vec4(0.0f, 0.0f, 1.0f, 1.0f));
+    SetStyle(0, 0x18, 0);
+#else
+    ((paf::PhSPrim *)&prim20)->SetStyle(0x17, vec4(0.0f, 0.0f, 1.0f, 1.0f));
+    ((void (*)(void *, s32, s32))func_000550F4)(&prim20, 0x18, 0);
+#endif
+    func_0003DE84((s32)&prim2C0, 0x18, 0);
+    func_0003DE84((s32)&prim8D0, 0x18, 0);
+    func_0003DE84((s32)&prim2C0, 0x19, f153C);
+    func_0003DE84((s32)&prim8D0, 0x19, f153C);
+    primF0.ClearTex();
+    primF0.f0C = 0;
+    prim680.ClearTex();
+    prim680.f0C = 0;
+    if (f1B0 != 0) {
+        f1B0->ClearTex();
+        f1B0->f0C = 0;
+        f1B0->SetStyleI(0x19, f153C);
     }
-    if (self->f740 != 0) {
-        self->f740->ClearTex();
-        self->f740->f0C = 0;
-        self->f740->SetStyleI(0x19, self->f153C);
+    if (f740 != 0) {
+        f740->ClearTex();
+        f740->f0C = 0;
+        f740->SetStyleI(0x19, f153C);
     }
-    ((s32 (*)(void *, s32))func_0000AC60)(&self->prim8D0.tex64, 0);
-    ((void (*)(void *, s32, float))func_00055204)(&self->prim8D0, 0x14, 0.0f);
-    self->prim8D0.f0C = 0;
-    self->owner->KillTimerCB(0x100000D);
-    if (self->fD50 != 0) {
-        self->fD50->SetStyleV(0x13, vec4(1.0f, 0.0f, 1.0f, 0.0f));
-        self->fD50->f0C = 1;
+    ((s32 (*)(void *, s32))func_0000AC60)(&prim8D0.tex64, 0);
+#if FW_VERSION >= 150
+    ((paf::PhSPrim *)&prim8D0)->SetStyle(0x14, 0.0f);
+#else
+    ((void (*)(void *, s32, float))func_00055204)(&prim8D0, 0x14, 0.0f);
+#endif
+    prim8D0.f0C = 0;
+    owner->KillTimerCB(0x100000D);
+    if (fD50 != 0) {
+        fD50->SetStyleV(0x13, vec4(1.0f, 0.0f, 1.0f, 0.0f));
+        fD50->f0C = 1;
     }
-    self->owner->KillTimerCB(0x1000018);
-    self->owner->KillTimerCB(0x100001A);
-    self->prim1C0.ClearTex();
+    owner->KillTimerCB(0x1000018);
+    owner->KillTimerCB(FW_VERSION >= 150 ? 0x100001B : 0x100001A);
+    prim1C0.ClearTex();
     {
-        vec4 *p = &self->prim1C0.v40;
+        vec4 *p = &prim1C0.v40;
         p->x = 1.0f;
         p->y = 1.0f;
         p->z = 1.0f;
         p->w = 0.0f;
     }
-    self->prim1C0.f0C = 0;
-    self->prim750.ClearTex();
-    self->prim750.v40 = self->prim1C0.v40;
-    self->prim750.f0C = 0;
-    if (self->f280 != 0) {
-        func_0004BF08((s32)self->f280);
-        *((u8 *)self->f280 + 0xC) = 0;
+    prim1C0.f0C = 0;
+    prim750.ClearTex();
+    prim750.v40 = prim1C0.v40;
+    prim750.f0C = 0;
+    if (f280 != 0) {
+        func_0004BF08((s32)f280);
+        *((u8 *)f280 + 0xC) = 0;
     }
-    if (self->f284 != 0) {
-        func_0004BF08((s32)self->f284);
-        *((u8 *)self->f284 + 0xC) = 0;
+    if (f284 != 0) {
+        func_0004BF08((s32)f284);
+        *((u8 *)f284 + 0xC) = 0;
     }
-    if (self->f288 != 0) {
-        func_0004BF08((s32)self->f288);
-        *((u8 *)self->f288 + 0xC) = 0;
+    if (f288 != 0) {
+        func_0004BF08((s32)f288);
+        *((u8 *)f288 + 0xC) = 0;
     }
-    func_0007BE90(self, self->f1548 | self->f154C);
-    if (self->fD58 != 0) self->fD58->ClearTex();
-    if (self->fD5C != 0) self->fD5C->ClearTex();
-    if (self->fD60 != 0) self->fD60->ClearTex();
-    if (self->fD64 != 0) self->fD64->ClearTex();
-    if (self->fD68 != 0) self->fD68->ClearTex();
-    if (self->fD6C != 0) self->fD6C->ClearTex();
-    if (self->f1530 != 0) {
-        self->f1530 = 0;
+    func_0007BE90(this, f1548 | f154C);
+    if (fD58 != 0) fD58->ClearTex();
+    if (fD5C != 0) fD5C->ClearTex();
+    if (fD60 != 0) fD60->ClearTex();
+    if (fD64 != 0) fD64->ClearTex();
+    if (fD68 != 0) fD68->ClearTex();
+    if (fD6C != 0) fD6C->ClearTex();
+    if (f1530 != 0) {
+        f1530 = 0;
         float z = 0.0f;
-        ((void (*)(Appear_93498 *, s32, float, float, s32, const vec4 &))self->vtbl[0x84 / 4])(self, 0x100000B, z, z, 0, vec4(z, z, z, z));
+        SetAnim(0x100000B, z, z, 0, vec4(z, z, z, z));
     }
-    if (self->fD54 != 0) {
-        *(s32 *)((u8 *)self->fD54 + 0x30) = 0;
+    if (fD54 != 0) {
+        *(s32 *)((u8 *)fD54 + 0x30) = 0;
     }
-    {
-        void **vt = *(void ***)self->owner;
-        ((void (*)(void *, s32, s32, const vec4 &, float, float))vt[0xC4 / 4])(self->owner, 0x1000005, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f), 0.0f, 0.0f);
-    }
-    ((void (*)(Appear_93498 *, s32, s32, const vec4 &, float, float))self->vtbl[0x84 / 4])(self, 0x1000017, 4, vec4(0.0f, 0.0f, 0.0f, 1.0f), 0.0f, 0.0f);
-    self->primC90.ClearTex();
-    self->primC90.f0C = 0;
-    self->prim810.ClearTex();
-    self->prim810.f0C = 0;
+    owner->SetAnim(0x1000005, 0.0f, 0.0f, 4, vec4(1.0f, 1.0f, 1.0f, 1.0f));
+    SetAnim(0x1000017, 0.0f, 0.0f, 4, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+    primC90.ClearTex();
+    primC90.f0C = 0;
+    prim810.ClearTex();
+    prim810.f0C = 0;
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 200 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_00093498);
 #endif
 
@@ -3646,7 +3717,7 @@ struct Obj_7EEE4 {
     void **vt;
     paf::PhWidget *widget;
     u8 pad8[0xD68];
-    u8 unkD70[0x7C0];
+    u8 unkD70[0x7C0 + XMAPP_150_P10];
     u8 flag1530;
     u8 pad1531[3];
     s32 flag1534;
@@ -3688,9 +3759,13 @@ void func_00083B28(Oo_3B28 *, float *, int, B_3B28 *);
 void func_00099C88(Obj_99C88 *, Ev_99C88 *);
 void func_00099E84(Obj_99C88 *, Ev_99C88 *);
 }
+extern "C" void func_0009C550(void);
+extern "C" void func_0009D81C(void);
 
-#define DO_ANIM_7EEE4(CASE_ID, TID, KTID, CB) \
-    case CASE_ID: \
+/* from 1.50 on the animations after 0x1000018 moved up by one */
+#define XMANIM_150_P1 (FW_VERSION >= 150 ? 1 : 0)
+
+#define PLAY_ANIM_7EEE4(TID, KTID, CB) \
         if (delay == 0.0f && duration == 0.0f) { \
             this->widget->KillTimerCB(KTID); \
             paf::PhTimer t; \
@@ -3701,9 +3776,12 @@ void func_00099E84(Obj_99C88 *, Ev_99C88 *);
             scePaf_DDA68BE8(this->widget, TID, delay, duration, curve, (void *)CB, this->unkD70); \
         } \
         return 0;
+#define DO_ANIM_7EEE4(CASE_ID, TID, KTID, CB) \
+    case CASE_ID: \
+        PLAY_ANIM_7EEE4(TID, KTID, CB)
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 s32 Obj_7EEE4::SetAnim(s32 id, float delay, float duration, s32 curve, const vec4 &val) {
     if (((s32 (*)(Obj_7EEE4 *, s32, void *))this->vt[0x90 / 4])(this, id, this->unkD70) == -1) {
         return -1;
@@ -3711,12 +3789,20 @@ s32 Obj_7EEE4::SetAnim(s32 id, float delay, float duration, s32 curve, const vec
     switch (id) {
     case 0x100000A:
         this->flag1534 = 1;
+#if FW_VERSION >= 150
+        PLAY_ANIM_7EEE4(0x1000009, 0x1000009, func_00081944)
+#else
         scePaf_DDA68BE8(this->widget, 0x1000009, delay, duration, curve, (void *)func_00081944, this->unkD70);
         return 0;
+#endif
     case 0x100000B:
         this->flag1534 = 0;
+#if FW_VERSION >= 150
+        PLAY_ANIM_7EEE4(0x1000009, 0x1000009, func_00081FCC)
+#else
         scePaf_DDA68BE8(this->widget, 0x1000009, delay, duration, curve, (void *)func_00081FCC, this->unkD70);
         return 0;
+#endif
     case 0x100000E:
         scePaf_DDA68BE8(this->widget, 0x100000D, 600.0f, duration, 0x400, (void *)func_00082654, this->unkD70);
         return 0;
@@ -3751,44 +3837,51 @@ s32 Obj_7EEE4::SetAnim(s32 id, float delay, float duration, s32 curve, const vec
         return 0;
     DO_ANIM_7EEE4(0x1000017, 0x1000017, 0x1000017, func_0008304C)
     DO_ANIM_7EEE4(0x1000018, 0x1000018, 0x1000018, func_0008275C)
-    case 0x100001A:
+#if FW_VERSION >= 150
+    DO_ANIM_7EEE4(0x1000019, 0x1000019, 0x1000019, func_0009C550)
+#endif
+    case 0x100001A + XMANIM_150_P1:
         if (delay == 0.0f && duration == 0.0f) {
-            this->widget->KillTimerCB(0x1000019);
+            this->widget->KillTimerCB(0x1000019 + XMANIM_150_P1);
             paf::PhTimer t;
             func_000515D4(&t, 0, 0.0f, 0.0f);
             func_00051894((Timer_51894 *)&t, 1.0f);
             ((void (*)(void *, paf::PhTimer *, s32, void *))func_00082A28)(this->widget, &t, 0, this->unkD70);
         } else {
-            scePaf_DDA68BE8(this->widget, 0x1000019, delay, duration, curve | 0x100, (void *)func_00082A28, this->unkD70);
+            scePaf_DDA68BE8(this->widget, 0x1000019 + XMANIM_150_P1, delay, duration, curve | 0x100, (void *)func_00082A28, this->unkD70);
         }
         return 0;
-    case 0x100001B:
+    case 0x100001B + XMANIM_150_P1:
         if (delay == 0.0f && duration == 0.0f) {
-            this->widget->KillTimerCB(0x1000019);
+            this->widget->KillTimerCB(0x1000019 + XMANIM_150_P1);
             paf::PhTimer t;
             func_000515D4(&t, 0, 0.0f, 0.0f);
             func_00051894((Timer_51894 *)&t, 1.0f);
             ((void (*)(void *, paf::PhTimer *, s32, void *))func_00082BE8)(this->widget, &t, 0, this->unkD70);
         } else {
-            this->widget->SetTimeout(0x1000019, delay, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00082BE8, this->unkD70);
+            this->widget->SetTimeout(0x1000019 + XMANIM_150_P1, delay, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_00082BE8, this->unkD70);
         }
         return 0;
-    DO_ANIM_7EEE4(0x100001D, 0x100001C, 0x100001C, func_00081810)
-    case 0x100001E:
+    DO_ANIM_7EEE4(0x100001D + XMANIM_150_P1, 0x100001C + XMANIM_150_P1, 0x100001C + XMANIM_150_P1, func_00081810)
+    case 0x100001E + XMANIM_150_P1:
         if (delay == 0.0f) {
-            this->widget->KillTimerCB(0x100001C);
+            this->widget->KillTimerCB(0x100001C + XMANIM_150_P1);
             ((void (*)(void *, s32, float))func_00081414)(this, 4, val.x);
             ((void (*)(void *, s32, float))func_00081414)(this, 5, val.y);
         } else {
-            this->widget->SetInterval(0x100001C, delay, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_000815B0, this->unkD70);
+            this->widget->SetInterval(0x100001C + XMANIM_150_P1, delay, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *))func_000815B0, this->unkD70);
         }
         return 0;
-    DO_ANIM_7EEE4(0x100001F, 0x100001F, 0x100001F, func_00083948)
-    DO_ANIM_7EEE4(0x1000020, 0x1000020, 0x1000020, func_000839E8)
-    DO_ANIM_7EEE4(0x1000021, 0x1000021, 0x1000021, func_00083A88)
-    DO_ANIM_7EEE4(0x1000022, 0x1000022, 0x1000022, func_00083B28)
+    DO_ANIM_7EEE4(0x100001F + XMANIM_150_P1, 0x100001F + XMANIM_150_P1, 0x100001F + XMANIM_150_P1, func_00083948)
+    DO_ANIM_7EEE4(0x1000020 + XMANIM_150_P1, 0x1000020 + XMANIM_150_P1, 0x1000020 + XMANIM_150_P1, func_000839E8)
+    DO_ANIM_7EEE4(0x1000021 + XMANIM_150_P1, 0x1000021 + XMANIM_150_P1, 0x1000021 + XMANIM_150_P1, func_00083A88)
+    DO_ANIM_7EEE4(0x1000022 + XMANIM_150_P1, 0x1000022 + XMANIM_150_P1, 0x1000022 + XMANIM_150_P1, func_00083B28)
+#if FW_VERSION >= 150
+    DO_ANIM_7EEE4(0x1000025, 0x1000025, 0x1000025, func_0009D81C)
+#else
     DO_ANIM_7EEE4(0x1000024, 0x1000023, 0x1000024, func_00099C88)
     DO_ANIM_7EEE4(0x1000025, 0x1000023, 0x1000025, func_00099E84)
+#endif
     default:
         return -1;
     }
@@ -3797,9 +3890,11 @@ s32 Obj_7EEE4::SetAnim(s32 id, float delay, float duration, s32 curve, const vec
 
 #if FW_VERSION < 201
 #undef DO_ANIM_7EEE4
+#undef PLAY_ANIM_7EEE4
+#undef XMANIM_150_P1
 #endif
 
-#if FW_VERSION >= 150
+#if FW_VERSION >= 200
 INCLUDE_ASM("nonmatchings/pafmini_078748", func_0007EEE4);
 #endif
 

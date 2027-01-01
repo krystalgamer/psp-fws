@@ -1288,3 +1288,7 @@ func_000648F8 = _ZN9Obj_646A86CreateEP10Line_64A90jjijjj;
 func_0005558C = _ZN15PhSRender_5558C5SetupEv;
 func_0006443C = _ZN12PhNumSpin10012UpdateDigitsEv;
 func_0008EF28 = _ZN10Pool_8EF287CleanupEv;
+func_00093498 = _ZN12Appear_934986MethodEv;
+func_0007B040 = _ZN12Appear_7B0406MethodEi;
+func_0007BE90 = _ZN12Appear_7BE906MethodEi;
+func_0007EEE4 = _ZN9Obj_7EEE47SetAnimEiffiRK4vec4;

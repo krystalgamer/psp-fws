@@ -1261,7 +1261,9 @@ public:
     virtual int GetTexture(SurfaceRCPtr<Surface> &, int);   /* +0x74 */
     virtual int vfunc78();                                  /* +0x78 */
     virtual int vfunc7C();                                  /* +0x7C */
-    PAF_VSLOT(20); PAF_VSLOT(21); PAF_VSLOT(22);
+    PAF_VSLOT(20);
+    virtual int SetAnim(int, float, float, int, vec4 const &); /* +0x84 */
+    PAF_VSLOT(22);
     virtual void Draw();                                    /* +0x8C */
 #endif
     static PhSRender *ShadowRender();
