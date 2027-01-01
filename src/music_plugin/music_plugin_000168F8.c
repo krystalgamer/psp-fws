@@ -136,56 +136,12 @@ s32 func_00016CEC(s32 arg0, s32 arg1) {
 }
 #endif
 
-#if FW_VERSION == 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_00017464);
 
 extern "C" s32 func_00016E18(s32 arg0, s32 *arg1, u8 arg2, s32 arg3);
 
-extern "C" s32 func_00017444(s32 arg0, s32 *arg1, u8 arg2) {
-    s32 r = 0;
-    if (arg1 == 0) {
-        return 0x80070057;
-    }
-    s32 t = arg1[1];
-    if (t == 1) {
-        r = func_00016E18(arg0, arg1, arg2, 1);
-    } else if (t >= 2) {
-        if (t == 2) {
-            r = func_00016DC8(arg0, (s32) arg1, arg2);
-        }
-    }
-    return r;
-}
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_00017464);
-
-extern "C" s32 func_00016E18(s32 arg0, s32 *arg1, u8 arg2, s32 arg3);
-
-extern "C" s32 func_00017544(s32 arg0, s32 *arg1, u8 arg2) {
-    s32 r = 0;
-    if (arg1 == 0) {
-        return 0x80070057;
-    }
-    s32 t = arg1[1];
-    if (t == 1) {
-        r = func_00016E18(arg0, arg1, arg2, 1);
-    } else if (t >= 2) {
-        if (t == 2) {
-            r = func_00016DC8(arg0, (s32) arg1, arg2);
-        }
-    }
-    return r;
-}
-#endif
-
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_00017464);
-
-extern "C" s32 func_00016E18(s32 arg0, s32 *arg1, u8 arg2, s32 arg3);
-
-extern "C" s32 func_00018794(s32 arg0, s32 *arg1, u8 arg2) {
+extern "C" s32 func_00016D58(s32 arg0, s32 *arg1, u8 arg2) {
     s32 r = 0;
     if (arg1 == 0) {
         return 0x80070057;
@@ -713,14 +669,6 @@ Iter1744C List1744C::Find(s32 key) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_000174E0);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_000174E0);
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_000168F8", func_000174E0);
 #endif

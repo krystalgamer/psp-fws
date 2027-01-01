@@ -474,3 +474,4 @@ func_00046C64 = _ZN9Self46C6412Method_46C64EP8Out46C64;
 func_00016E18 = _ZN9List16FB812Method_16E18Eihi;
 _ZN13MusicDatabaseC1Eiiii = _ZN8Obj155E812Method_15720Eiiii;
 _ZN11MusicPlayerC1EP13MusicDatabase = func_0001BB90;
+_ZN13MusicDatabaseD1Ev = _ZN8Obj155E8D1Ev;

@@ -545,7 +545,89 @@ extern "C" s32 func_00013EA0(s32 item) {
     return func_000154B8(func_00017BA8(D_00061FB4, item));
 }
 
-INCLUDE_ASM("nonmatchings/music_plugin_000132D8", func_000154B8);
+#if FW_VERSION == 103
+/* what an error code means: 0 none, 1 the file is broken, 2 it may not be played, 3 anything else */
+extern "C" s32 func_000154B8(s32 err) {
+    switch (err) {
+    case 0:
+        return 0;
+    case 0x9609:
+    case 0x960A:
+    case 0x9617:
+    case 0x9620:
+    case 0x9621:
+    case 0x96A7:
+    case 0x96B1:
+    case 0x96B2:
+    case 0x96B3:
+    case 0x96C0:
+    case 0x96C1:
+    case (s32) 0x8000FFFF:
+    case (s32) 0x80041001:
+    case (s32) 0x80041006:
+    case (s32) 0x80041007:
+    case (s32) 0x80070005:
+    case (s32) 0x80070057:
+        return 1;
+    case 0x9625:
+    case 0x96B4:
+    case 0x96B7:
+    case 0x96C2:
+    case 0x96C3:
+    case (s32) 0x80040004:
+    case (s32) 0x800496C4:
+        return 2;
+    }
+    return 3;
+}
+#else
+/* what an error code means: 0 none, 1 the file is broken, 2 it may not be played, 3 anything else, 4 no track */
+extern "C" s32 func_000154B8(s32 err) {
+    s32 kind;
+    switch (err) {
+    case 0:
+        kind = 0;
+        break;
+    case 0x9609:
+    case 0x960A:
+    case 0x9617:
+    case 0x9620:
+    case 0x9621:
+    case 0x96A7:
+    case 0x96B1:
+    case 0x96B2:
+    case 0x96B3:
+    case 0x96C0:
+    case 0x96C1:
+    case (s32) 0x8000FFFF:
+    case (s32) 0x80041001:
+    case (s32) 0x80041006:
+    case (s32) 0x80041007:
+    case (s32) 0x80070005:
+    case (s32) 0x80070057:
+        kind = 1;
+        break;
+    case 0x9625:
+    case 0x96B4:
+    case 0x96B7:
+    case 0x96C2:
+    case 0x96C3:
+    case (s32) 0x80040004:
+    case (s32) 0x800496C4:
+        kind = 2;
+        break;
+    case (s32) 0x80040A02:
+    case (s32) 0x80040A03:
+    case (s32) 0x80040A04:
+        kind = 4;
+        break;
+    default:
+        kind = 3;
+        break;
+    }
+    return kind;
+}
+#endif
 #endif
 
 #if FW_VERSION == 100
@@ -852,19 +934,7 @@ s32 func_000145CC(void) {
 }
 #endif
 
-#if FW_VERSION == 152
-s32 func_00015C0C(void) {
-    char *base = *(char **)&D_00061FBC;
-    char *p = NULL;
-
-    if (base != NULL) {
-        p = base + 0x725800;
-    }
-    return (s32)p;
-}
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00015C0C(void) {
     char *base = *(char **)&D_00061FBC;
     char *p = NULL;

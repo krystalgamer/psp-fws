@@ -742,11 +742,7 @@ extern "C" s32 func_0001D31C(MusicPlayerObj *arg0) {
 }
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D378);
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/music_plugin_0001E7E0", func_0001D378);
 #endif
 
@@ -2072,7 +2068,7 @@ extern "C" void func_0001F960(MusicThreadCtrl *arg0) {
     func_0001F99C((MusicThreadCtrl *) arg0);
 }
 
-extern "C" void func_0001F980(void) {
+extern "C" void func_0001F980(void *arg0) {
 
 }
 

@@ -776,7 +776,7 @@ extern "C" void func_00000180(paf::View *view) {
 extern paf::SurfaceRCPtr<paf::Surface> D_00064C60;
 #if FW_VERSION >= 150
 extern paf::SurfaceRCPtr<paf::Surface> D_00066974;
-extern s32 D_00066810;
+extern paf::SurfacePool *D_00066810;
 #endif
 
 extern "C" void func_00000180(paf::View *view) {
@@ -785,7 +785,7 @@ extern "C" void func_00000180(paf::View *view) {
     D_00061DFC->SetInterface(1, &D_00061574);
     func_0001450C();
 #if FW_VERSION >= 150
-    D_00066810 = (s32) new paf::SurfacePool((void *) func_00015C0C(), 0xC0000, 0);
+    D_00066810 = new paf::SurfacePool((void *) func_00015C0C(), 0xC0000, 0);
 #endif
     D_00061E00 = paf::View::Find("system_plugin");
     if (D_00061E00 != 0) {
