@@ -85,7 +85,11 @@ segments:
       - { start: 0xD800, type: rodata, name: nid, linker_section: .rodata.sceNid }
       - { start: 0xD984, type: rodata, name: rodata_sceVstub, linker_section: .rodata.sceVstub }
       - { start: 0xDA58, type: rodata, name: ctors, linker_section: .ctors }
+      - { start: 0xDA5C, type: .rodata, name: osk_plugin, linker_section: .ctors }
+      - { start: 0xDA60, type: rodata, name: ctors_end, linker_section: .ctors }
       - { start: 0xDA64, type: rodata, name: dtors, linker_section: .dtors }
+      - { start: 0xDA68, type: .rodata, name: osk_plugin, linker_section: .dtors }
+      - { start: 0xDA6C, type: rodata, name: dtors_end, linker_section: .dtors }
       - { start: 0xDA70, type: rodata, name: jcr, linker_section: .jcr }
       - { start: 0xDA74, type: rodata, name: eh_frame, linker_section: .eh_frame }
       - [0xDA78, .rodata, osk_plugin]
@@ -100,6 +104,8 @@ segments:
     bss_size: 0x2E8
     subsegments:
       - [0xF350, data, osk_plugin_data]
-      - { start: 0x15EEC, type: bss, vram: 0x15E70 }
+      - { start: 0x15EEC, type: bss, vram: 0x15E70, name: bss_15E70 }
+      - { start: 0x15EEC, type: .bss, vram: 0x15EA0, name: osk_plugin }
+      - { start: 0x15EEC, type: bss, vram: 0x160F4, name: bss_160F4 }
   - [0x15EEC, bin, elf_trailer]
   - [0x1FB70]

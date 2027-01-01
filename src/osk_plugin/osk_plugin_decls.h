@@ -761,7 +761,7 @@ extern OskStrList D_0000EC6C[0x15];
 extern OskStrList D_0000EE64[0x15];
 extern OskKeyChars *D_0000F05C[6];
 extern s32 D_0000F0A0;
-#if defined(__cplusplus) && FW_VERSION < 150
+#if defined(__cplusplus) && FW_VERSION < 201
 class Elem_0000F0B0 {
 public:
     Elem_0000F0B0() {}
@@ -771,7 +771,13 @@ public:
 class Class_0000F0B0 {
 public:
     Elem_0000F0B0 e;
+#if FW_VERSION == 100
     u32 unk4[0xA1];
+#elif FW_VERSION < 150
+    u32 unk4[0xA5];
+#else
+    u32 unk4[0x8D];
+#endif
 };
 extern Class_0000F0B0 D_0000F0B0;
 #else
