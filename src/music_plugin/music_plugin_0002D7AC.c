@@ -3772,21 +3772,118 @@ s32 Self32CF8::Method_32CF8(Item32CF8 *child, u8 force) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00035944);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+struct PushArr;
+#if FW_VERSION < 150
+#define COPY_35CC8 func_00035110
+#define INSERT_35CC8 func_000351A0
+#elif FW_VERSION < 152
+#define COPY_35CC8 func_00036114_v150
+#define INSERT_35CC8 func_000361A4
+#else
+#define COPY_35CC8 func_00035D94
+#define INSERT_35CC8 func_00035E24
+#endif
+extern "C" void COPY_35CC8(PushArr *dst, const PushArr *src);
+extern "C" void INSERT_35CC8(void *ret, void *arr, void *pos, void *item);
+extern "C" void func_0001AEFC(void *, void *);
+struct Item35CC8 {
+    u8 pad0[0x10];
+    const char *longPath;
+#if FW_VERSION < 150
+    char path[0x44];
+#else
+    char path[0x48];
+#endif
+    s32 type;
+    const char *GetPath() { return longPath != 0 ? longPath : path; }
+};
+struct Iter35CC8 {
+    Item35CC8 **p;
+    Iter35CC8() {}
+    Iter35CC8(Item35CC8 **x) : p(x) {}
+    ~Iter35CC8() {}
+    Iter35CC8 operator++(int) {
+        Iter35CC8 tmp = *this;
+        p++;
+        return tmp;
+    }
+    bool operator!=(const Iter35CC8 &o) const { return p != o.p; }
+};
+struct Arr35CC8 : public Arr_0001AEA8 {
+    Iter35CC8 begin() { return Iter35CC8((Item35CC8 **) data); }
+    Iter35CC8 end() { return Iter35CC8((Item35CC8 **) data + count); }
+};
+struct Self35CC8 {
+    virtual void v0();
+    virtual void v4();
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C();
+    virtual void v30();
+    virtual void v34();
+    virtual void v38();
+    virtual void v3C();
+    virtual void v40();
+    virtual void v44();
+    virtual void v48();
+    virtual void v4C();
+    virtual s32 Compare(const char *a, const char *b);      /* +0x50 */
+#if FW_VERSION < 150
+    u8 pad4[0x58];
+#else
+    u8 pad4[0x5C];
+#endif
+    Arr35CC8 items;
+    s32 SortPlaylists();
+    s32 SortItems();                                        /* = func_0001AC18 */
+};
+/* sorts the playlists (type 4) by name; the other items keep their order */
+s32 Self35CC8::SortPlaylists() {
+    Arr35CC8 tmp;
+    COPY_35CC8((PushArr *) &tmp, (const PushArr *) &this->items);
+    this->items.Clear();
+    for (Iter35CC8 it = tmp.begin(); it != tmp.end(); it++) {
+        s32 inserted = 0;
+        if ((*it.p)->type == 4) {
+            for (Iter35CC8 it2 = this->items.begin(); it2 != this->items.end(); it2++) {
+                if ((*it2.p)->type == 4) {
+                    if (this->Compare((*it.p)->GetPath(), (*it2.p)->GetPath()) < 0) {
+                        Iter35CC8 ret;
+                        Iter35CC8 pos = it2;
+                        INSERT_35CC8(&ret, &this->items, &pos, it.p);
+                        inserted = 1;
+                        break;
+                    }
+                }
+            }
+        }
+        if (!inserted) {
+            func_0001AEFC(&this->items, it.p);
+        }
+    }
+    SortItems();
+    func_0001ADC4((s32) &tmp);
+    return 0;
+}
+#endif
 
+#if FW_VERSION == 152
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00035AE0);
 #endif
 
 #if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00035CC8);
-
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00035E60);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00034CC4);
-
 INCLUDE_ASM("nonmatchings/music_plugin_0002D7AC", func_00034E5C);
 #endif
 

@@ -162,14 +162,6 @@ extern "C" void func_0003B498(Node3B588 *arg0) {
 INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_0005F588);
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003E1A8);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003E580);
-#endif
-
 #if FW_VERSION < 201
 extern "C" {
 void *func_00013858(void *);
@@ -238,6 +230,14 @@ static inline Node3B588 *getDev3B588(Node3B588 *self) {
     }
     return NULL;
 }
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003E1A8);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/music_plugin_0003B49C", func_0003E580);
 #endif
 
 #if FW_VERSION < 150
