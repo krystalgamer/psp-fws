@@ -2,6 +2,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_plugin_decls.h"
 
 namespace paf {
@@ -19,77 +20,47 @@ extern "C" {
     void func_00006688(s32, struct Obj6688 *, s32, u32);
 }
 
-extern const float D_00020ECC;
-extern const float D_00020ED0;
 extern "C" void func_00004670(void *pg, void *o, s32 z);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+/* name inferred */
+static inline SdSaveEntry *EntryOf(SuListItem *p) {
+    if (p == 0) {
+        return 0;
+    }
+    return p->entry;
+}
+
 void func_00006504(SuPageCtx *obj) {
-    void *l;
     s32 idx;
-    SuListItem *p;
-    void *pg;
     func_00010104(3, 0);
     obj->host->vslot1C();
     func_00010260(obj->unk2C);
-    l = obj->pageMgr;
+    Class_000227B8Ex *l = (Class_000227B8Ex *) obj->pageMgr;
     idx = -1;
     if (obj->list->itemCount != 0) {
         idx = obj->list->curIndex;
     }
-    p = func_00012CB4((Class_000227B8Ex *) l, idx);
-    func_0000CE64(p->entry);
+#if FW_VERSION >= 102
+    SdSaveEntry *entry = EntryOf(func_00012CB4(l, idx));
+    if (entry == 0) return;
+#if FW_VERSION >= 150
+    vsh::PowerLock lock(0);
+#endif
+    func_0000CE64(entry);
+#else
+    func_0000CE64(func_00012CB4(l, idx)->entry);
+#endif
     func_000111EC((s32)obj->host);
     obj->host->vslot44(&D_00021FAC);
-    float t = D_00020ED0;
-    obj->list->SetOtherItemAlpha(D_00020ECC, t, t);
-        pg = obj->host->GetView24()->PageRoot((const char *) &D_00022088);
-    if (__builtin_expect(pg != 0, 0)) {
+    obj->list->SetOtherItemAlpha(0.5f, 200.0f, 200.0f);
+    paf::PhWidget *pg = (paf::PhWidget *) obj->host->GetView24()->PageRoot((const char *) &D_00022088);
+    if (pg != 0) {
         func_00004670(pg, obj, 0);
     }
     func_00001E10(1);
 }
-#endif
-
-#if ((FW_VERSION >= 102 && FW_VERSION < 201) && !(FW_VERSION == 103)) && !(FW_VERSION == 102)
-INCLUDE_ASM("nonmatchings/savedata_plugin_0062DC", func_00006504);
-#endif
-
-#if FW_VERSION >= 102 && FW_VERSION < 150
-void func_00006504(SuPageCtx *obj) {
-    void *l;
-    s32 idx;
-    SuListItem *p;
-    void *pg;
-    func_00010104(3, 0);
-    obj->host->vslot1C();
-    func_00010260(obj->unk2C);
-    l = obj->pageMgr;
-    idx = -1;
-    if (obj->list->itemCount != 0) {
-        idx = obj->list->curIndex;
-    }
-    p = func_00012CB4((Class_000227B8Ex *) l, idx);
-    if (__builtin_expect(p == 0, 0)) return;
-    if (__builtin_expect(p->entry == 0, 0)) return;
-    func_0000CE64(p->entry);
-    func_000111EC((s32)obj->host);
-    obj->host->vslot44(&D_00021FAC);
-    float t = D_00020ED0;
-    obj->list->SetOtherItemAlpha(D_00020ECC, t, t);
-        pg = obj->host->GetView24()->PageRoot((const char *) &D_00022088);
-    if (__builtin_expect(pg != 0, 0)) {
-        func_00004670(pg, obj, 0);
-    }
-    func_00001E10(1);
-}
-#endif
-
-#if FW_VERSION < 150
-INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_00020ECC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_00020ED0);
 #endif
 
 #if FW_VERSION < 201
@@ -1368,9 +1339,9 @@ extern "C" s32 func_00007E9C(SuPageCtx *arg0, s32 arg1) {
     SuListItem *t = func_00012D18(arg0->pageMgr);
     if (t == 0) return -1;
     if (Job_isCanceled(arg1) != 0) return -1;
-    s32 u = (s32)t->entry;
-    if (__builtin_expect(u != 0, 1)) {
-        func_000098B8((SdSaveParam *)((void *) u));
+    SdSaveParam *u = (SdSaveParam *) t->entry;
+    if (u != 0) {
+        func_000098B8(u);
     }
     return 0;
 }
@@ -1490,7 +1461,7 @@ extern "C" void func_000080E0(SuPageCtx *obj, s32 arg1) {
     void *l;
     s32 idx;
     SuListItem *p;
-    void *pg;
+    paf::PhWidget *pg;
     func_00010104(3, 0);
     if (obj == 0) return;
     l = obj->pageMgr;
@@ -1505,7 +1476,7 @@ extern "C" void func_000080E0(SuPageCtx *obj, s32 arg1) {
         obj->host->GetView24()->PageActivate((const char *) &D_00021FAC);
     obj->list->SetOtherItemAlpha(D_00020ED4, D_00020ED8, D_00020ED8);
         pg = obj->host->GetView24()->PageRoot((const char *) &D_00022088);
-    if (__builtin_expect(pg != 0, 0)) {
+    if (pg != 0) {
         func_00004670(pg, obj, 0);
     }
     func_00001E10(1);
@@ -1772,7 +1743,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_000225B8);
 
 extern "C" void func_00009E30(SuPageCtx *obj, u8 flag) {
     void **v;
-    void *pg;
+    paf::PhWidget *pg;
     func_00010104(3, 0);
     func_00010260(obj->unk2C);
     obj->host->vslot1C();
@@ -1786,7 +1757,7 @@ extern "C" void func_00009E30(SuPageCtx *obj, u8 flag) {
         l->SetOtherItemAlpha(D_000225B8, D_000225B4, 0.0f);
     }
         pg = obj->host->GetView24()->PageRoot(D_000223C8);
-    if (__builtin_expect(pg != 0, 0)) {
+    if (pg != 0) {
         func_00004670(pg, obj, 0);
     }
     func_00001E10(1);
@@ -1812,7 +1783,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_000225C8);
 
 extern "C" void func_00009E30(SuPageCtx *obj, u8 flag) {
     void **v;
-    void *pg;
+    paf::PhWidget *pg;
     func_00010104(3, 0);
     func_00010260(obj->unk2C);
     obj->host->vslot1C();
@@ -1826,7 +1797,7 @@ extern "C" void func_00009E30(SuPageCtx *obj, u8 flag) {
         l->SetOtherItemAlpha(D_00020FA8, D_00020FA4, 0.0f);
     }
         pg = obj->host->GetView24()->PageRoot(D_000223C8);
-    if (__builtin_expect(pg != 0, 0)) {
+    if (pg != 0) {
         func_00004670(pg, obj, 0);
     }
     func_00001E10(1);
@@ -1910,7 +1881,7 @@ extern "C" void func_000091A4(s32, struct Sd91A4 *o) {
     paf::PhXmList *l = o->f38;
     l->DeleteItem(l->GetFocus(), 0.0f);
     o->f38->ShowItems(200.0f, 0.0f);
-    if (__builtin_expect(o->f20->f58->f1C != 0, 1)) {
+    if (likely(o->f20->f58->f1C != 0)) {
         o->f20->f58->f1C->Hide(0.0f, 0.0f);
         o->f20->f58->f1C->ShowMotion(200.0f, 0.0f);
     }
@@ -1919,12 +1890,12 @@ extern "C" void func_000091A4(s32, struct Sd91A4 *o) {
     o->f1C->v1C();
     Sd91A4Host *h = o->f1C;
     h->ClosePage(h->GetView(), D_000223B4, D_000223C8);
-    if (__builtin_expect(func_00009FAC((SuStateObj *)(o->f28)) != 0, 1)) {
+    if (likely(func_00009FAC((SuStateObj *)(o->f28)) != 0)) {
         o->f38->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
         o->f38->SetPos(vec4(-148.0f, 0.0f, 0.0f, 1.0f));
         func_000022C8(3);
-        void *root = o->f1C->GetView()->PageRoot(D_000223C8);
-        if (__builtin_expect(root != 0, 0)) {
+        paf::PhWidget *root = o->f1C->GetView()->PageRoot(D_000223C8);
+        if (root != 0) {
             o->f20->f54 = -1;
             o->f20->v10(root);
             func_00006A08((SuListPage *)o->f20);
@@ -2045,7 +2016,7 @@ s32 func_000096D8(SdSaveParam *arg0) {
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00008804(void *arg0, void *arg1, s32 arg2) {
-    if (__builtin_expect(arg2 != 0, 1)) {
+    if (likely(arg2 != 0)) {
         func_00009E30(arg2, 1);
     }
 }
@@ -2084,7 +2055,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_00021C98);
 
 extern "C" void func_00009E30(SuPageCtx *obj, u8 flag) {
     void **v;
-    void *pg;
+    paf::PhWidget *pg;
     func_00010104(3, 0);
     func_00010260(obj->unk2C);
     obj->host->vslot1C();
@@ -2098,7 +2069,7 @@ extern "C" void func_00009E30(SuPageCtx *obj, u8 flag) {
         l->SetOtherItemAlpha(D_00020FA8, D_00020FA4, 0.0f);
     }
         pg = obj->host->GetView24()->PageRoot(D_000223C8);
-    if (__builtin_expect(pg != 0, 0)) {
+    if (pg != 0) {
         func_00004670(pg, obj, 0);
     }
     func_00001E10(1);
@@ -2124,7 +2095,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_0062DC", D_000215F0);
 
 extern "C" void func_00009E30(SuPageCtx *obj, u8 flag) {
     void **v;
-    void *pg;
+    paf::PhWidget *pg;
     func_00010104(3, 0);
     func_00010260(obj->unk2C);
     obj->host->vslot1C();
@@ -2138,7 +2109,7 @@ extern "C" void func_00009E30(SuPageCtx *obj, u8 flag) {
         l->SetOtherItemAlpha(D_00020FA8, D_000215EC, 0.0f);
     }
         pg = obj->host->GetView24()->PageRoot(D_000223C8);
-    if (__builtin_expect(pg != 0, 0)) {
+    if (pg != 0) {
         func_00004670(pg, obj, 0);
     }
     func_00001E10(1);
@@ -2290,7 +2261,7 @@ extern "C" void func_000091A4(s32, struct Sd91A4 *o) {
     paf::PhXmList *l = o->f38;
     l->DeleteItem(l->GetFocus(), 0.0f);
     o->f38->ShowItems(200.0f, 0.0f);
-    if (__builtin_expect(o->f20->f58->f1C != 0, 1)) {
+    if (likely(o->f20->f58->f1C != 0)) {
         o->f20->f58->f1C->Hide(0.0f, 0.0f);
         o->f20->f58->f1C->ShowMotion(200.0f, 0.0f);
     }
@@ -2299,12 +2270,12 @@ extern "C" void func_000091A4(s32, struct Sd91A4 *o) {
     o->f1C->v1C();
     Sd91A4Host *h = o->f1C;
     h->ClosePage(h->GetView(), D_000223B4, D_000223C8);
-    if (__builtin_expect(func_00009FAC((SuStateObj *)(o->f28)) != 0, 1)) {
+    if (likely(func_00009FAC((SuStateObj *)(o->f28)) != 0)) {
         o->f38->SetOtherItemAlpha(1.0f, 200.0f, 0.0f);
         o->f38->SetPos(vec4(-148.0f, 0.0f, 0.0f, 1.0f));
         func_000022C8(3);
-        void *root = o->f1C->GetView()->PageRoot(D_000223C8);
-        if (__builtin_expect(root != 0, 0)) {
+        paf::PhWidget *root = o->f1C->GetView()->PageRoot(D_000223C8);
+        if (root != 0) {
             o->f20->f54 = -1;
             o->f20->v10(root);
             func_00006048((SuListPage *)o->f20);

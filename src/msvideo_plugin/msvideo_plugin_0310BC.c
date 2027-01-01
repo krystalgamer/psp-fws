@@ -93,7 +93,7 @@ public:
     virtual void w3(); virtual void w4();
     Class_00064400_NV(s32, s32);
     ~Class_00064400_NV();
-    u8 pad04[0x34];
+    u8 pad04[0x34 + LAYOUT_103_P4];
 };
 
 class Class_00064420_NV {
@@ -215,6 +215,9 @@ public:
     Class_00049058();
     Obj29B9C *p94;          /* +0x94 */
     s32 f98;                /* +0x98 */
+#if FW_VERSION >= 103
+    u8 unk9C_103[0x204];
+#else
     QBuf_49058 buf9C;       /* +0x9C..+0xBC */
     Item1_49058 items1[4];  /* +0xBC..+0x19C */
     Sub1_49058 subs1[4];    /* +0x19C..+0x1FC */
@@ -223,6 +226,7 @@ public:
     Item2_49058 items2[4];  /* +0x25C..+0x2CC */
     Sub1_49058 subs2[4];    /* +0x2CC..+0x32C */
     Meta_49058 metas2[4];   /* +0x32C..+0x36C */
+#endif
     s32 state36C;           /* +0x36C */
     u8 f370[0x1C];          /* +0x370..+0x38C */
     u8 *p38C;               /* +0x38C */
@@ -380,7 +384,52 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0310BC", D_00065090);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", func_00027A40);
 
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0310BC", func_000283D8);
+extern "C" {
+void func_00033944(Class_00049058 *);
+s32 func_0002C1E8(Obj29B9C *, u32);
+struct QBuf_49058;
+s32 func_0003470C(QBuf_49058 *, s32);
+s32 func_000347C4(QBuf_49058 *);
+}
+
+struct Obj283D8 {
+    u8 pad0[0x90];
+    s32 f90;
+    s32 f94;
+    u8 pad98[0x2D4];
+    s32 f36C;
+    u8 pad370[0x24];
+    u8 mtx394[0x20];
+    s32 Method_283D8(const char *str);
+};
+
+
+extern "C" s32 func_00034A3C(void *, const char *);
+
+s32 Class_00049058::Method_283D8(const char *str) {
+    func_000250D4((VideoStateObj *)&this->lock394);
+    if (sce_paf_private_strlen((s32)str) == 0) {
+        func_000250F0((VideoStateObj *)((s32)&this->lock394));
+        return -1;
+    }
+    if (this->p90 == 0) {
+        func_000250F0((VideoStateObj *)((s32)&this->lock394));
+        return -1;
+    }
+    if (func_000294D8((s32 **)&this->p94) != 0) {
+        func_000250F0((VideoStateObj *)((s32)&this->lock394));
+        return -1;
+    }
+    if (func_00034A3C(this->p94, str) != 0) {
+        func_000250F0((VideoStateObj *)((s32)&this->lock394));
+        return -1;
+    }
+    func_0002AC8C(this, 0, 1);
+    this->state36C = 1;
+    func_00033944(this);
+    func_000250F0((VideoStateObj *)((s32)&this->lock394));
+    return 0;
+}
 #endif
 
 #if FW_VERSION == 100
@@ -623,7 +672,7 @@ void Class_00049058::Method_27A40(u32 cmd, s32 arg2, s32 arg3, s32 arg4) {
 extern "C" const u32 D_0004904C_pad[3] = { 0, 0, 0 };
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 struct Obj283D8 {
     u8 pad0[0x90];
     s32 f90;

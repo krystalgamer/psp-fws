@@ -24,7 +24,7 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_00932C", D_00021618);
 #if FW_VERSION < 150
 extern "C" void func_0000932C(SuPageCtx *obj) {
     void **v;
-    void *pg;
+    paf::PhWidget *pg;
     if (obj == 0) return;
     func_00010260(obj->unk2C);
     func_00010104(2, 0);
@@ -37,7 +37,7 @@ extern "C" void func_0000932C(SuPageCtx *obj) {
     obj->list->ShowFade(D_00020FC8, 1, 0);
 #endif
         pg = obj->host->GetView24()->PageRoot(D_000223C8);
-    if (__builtin_expect(pg != 0, 0)) {
+    if (pg != 0) {
         func_00004670(pg, obj, 0);
     }
     func_00001E10(1);

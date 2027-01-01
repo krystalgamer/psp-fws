@@ -3,6 +3,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_plugin_decls.h"
 
 #if FW_VERSION < 201
@@ -37,7 +38,7 @@ extern "C" s32 func_00015374(SfoCtx15374 *sfo) {
 #endif
         goto out;
     }
-    if (__builtin_expect(sz != 0x80, 0)) {
+    if (unlikely(sz != 0x80)) {
         ret = 0x8008400D;
         goto out;
     }
@@ -131,7 +132,7 @@ extern "C" s32 func_00015654(struct SfoCtx15374 *obj) {
         ret = (s32)0x80083007;
         goto out;
     }
-    if (__builtin_expect(sz != 0x80, 0)) {
+    if (unlikely(sz != 0x80)) {
         ret = (s32)0x8008400D;
         goto out;
     }
@@ -194,11 +195,11 @@ s32 func_00016CA4(u8 *out, const void *data, u32 size, u32 asize, u8 mode) {
     s32 ret;
 
     ret = 0x80082002;
-    if (__builtin_expect(sceSdSetIndex(ctx, mode) < 0, 0)) {
+    if (sceSdSetIndex(ctx, mode) < 0) {
         return ret;
     }
     sce_paf_private_memset((s32) ((u8 *) data + size), 0, asize - size);
-    if (__builtin_expect(sceSdRemoveValue(ctx, data, asize) < 0, 0)) {
+    if (sceSdRemoveValue(ctx, data, asize) < 0) {
         return ret;
     }
     ret = sceSdGetLastIndex(ctx, out, 0);
@@ -216,31 +217,31 @@ s32 func_000158FC(void *sfo) {
     s32 len;
     s32 ret;
 
-    if (__builtin_expect(func_00014FB0(sfo, D_00021C24[0], &val, &len) != 0, 0)) {
+    if (unlikely(func_00014FB0(sfo, D_00021C24[0], &val, &len) != 0)) {
         return 0x80083007;
     }
-    if (__builtin_expect(func_00014FB0(sfo, D_00021C24[1], &val, &len) != 0, 0)) {
+    if (unlikely(func_00014FB0(sfo, D_00021C24[1], &val, &len) != 0)) {
         return 0x80083007;
     }
-    if (__builtin_expect(func_00014FB0(sfo, D_00021C24[4], &val, &len) != 0, 0)) {
+    if (func_00014FB0(sfo, D_00021C24[4], &val, &len) != 0) {
         return 0x80083007;
     }
-    if (__builtin_expect(*(u16 *) val != 0x534D, 0)) {
+    if (unlikely(*(u16 *) val != 0x534D)) {
         return 0x80083007;
     }
-    if (__builtin_expect(func_00014FB0(sfo, D_00021C24[5], &val, &len) != 0, 0)) {
+    if (unlikely(func_00014FB0(sfo, D_00021C24[5], &val, &len) != 0)) {
         return 0x80083007;
     }
-    if (__builtin_expect(func_00014FB0(sfo, D_00021C24[7], &val, &len) != 0, 0)) {
+    if (unlikely(func_00014FB0(sfo, D_00021C24[7], &val, &len) != 0)) {
         return 0x80083007;
     }
-    if (__builtin_expect(func_00014FB0(sfo, D_00021C24[6], &val, &len) != 0, 0)) {
+    if (unlikely(func_00014FB0(sfo, D_00021C24[6], &val, &len) != 0)) {
         return 0x80083007;
     }
-    if (__builtin_expect(len == 0, 0)) {
+    if (unlikely(len == 0)) {
         return 0x80083007;
     }
-    if (__builtin_expect(func_00015A58((char *) sfo + 0xC, buf, 0x20) == 0, 0)) {
+    if (unlikely(func_00015A58((char *) sfo + 0xC, buf, 0x20) == 0)) {
         return 0x80083007;
     }
     if (sce_paf_private_memcmp(val, buf, len) != 0) {
@@ -835,7 +836,7 @@ s32 SfoCtx15374::Method_16428(const char *entry) {
     }
     sce_paf_private_memcpy(table[i], entry, 0x20);
     r = func_0001E0CC(this->sf, D_00021C24[5], &id);
-    if (__builtin_expect(r != 0, 0)) {
+    if (r != 0) {
         ret = 0x80083006;
         goto out;
     }
@@ -888,7 +889,7 @@ s32 func_00017FD4(s32 dir, SuStateObj *obj, s32 idx) {
     if (obj->unk00 == 0 || obj->unk04 == 0) {
         return 0x8008400D;
     }
-    if (__builtin_expect((u32) idx >= 4, 0)) {
+    if (unlikely((u32) idx >= 4)) {
         return 0x80084009;
     }
     sce_paf_private_sprintf(path, D_000229D0, D_000229DC, (const char *) dir, D_00021C54[idx]);
@@ -904,7 +905,7 @@ extern "C" const char D_00022A38[];
 extern "C" s32 func_000180FC(const char *path, s32 buf, s32 size);
 
 extern "C" s32 func_000166D8(const char *a0, s32 a1, s32 a2) {
-    if (__builtin_expect(a0 == 0 || a1 == 0, 0) || a2 == 0) {
+    if (unlikely(a0 == 0 || a1 == 0) || a2 == 0) {
         return 0x8008400D;
     }
     if (sce_paf_private_memcmp(D_00022A38, a0, sce_paf_private_strlen(D_00022A38)) != 0) {
@@ -924,7 +925,7 @@ s32 func_000180FC(const char *path, s32 buf, s32 size) {
     if (sz == 0) {
         return 0x80082009;
     }
-    if (__builtin_expect((u32) size < (u32) sz, 1)) {
+    if (likely((u32) size < (u32) sz)) {
         return 0x8008400D;
     }
     fd = sceIoOpen((void *) path, 1, 0x124);
@@ -1346,7 +1347,7 @@ extern "C" s32 func_00018D78(s32 arg0, s32 arg1) {
 
 s32 func_00018DC4(Class_00022B58 *obj, const char *page) {
     VStrArray *a = &obj->unk20;
-    s32 root;
+    paf::PhScene *root;
 
     if (a->count == 0) {
         Str_00011150 s;
@@ -1382,14 +1383,14 @@ s32 func_00018ED0(Class_00022B58 *obj) {
     } else {
         VStr *top = obj->unk20.data + a->count;
         const char *name;
-        s32 page;
+        paf::PhScene *page;
 
         obj->unk4->PageClose(top[-1].buf);
         func_0001906C((Unk_func_0001906C_0 *) a);
         VStr *top2 = obj->unk20.data + a->count;
         name = top2[-1].buf;
         page = obj->unk4->PageRoot(name);
-        if (__builtin_expect(page != 0, 1)) {
+        if (page != 0) {
             obj->unk1C = page;
             obj->unk4->PageActivate(name);
         } else {
@@ -1404,7 +1405,7 @@ s32 func_00018ED0(Class_00022B58 *obj) {
 /* close the page on top of the stack and open `page` in its place */
 s32 func_00016F84(Class_00022B58 *obj, const char *page) {
     VStrArray *a = &obj->unk20;
-    s32 root;
+    paf::PhScene *root;
 
     if (!a->empty()) {
         VStr *top = obj->unk20.data + a->count;
@@ -1426,7 +1427,7 @@ s32 func_00016F84(Class_00022B58 *obj, const char *page) {
     }
     obj->unk4->PageOpen(page, 0, 0);
     root = obj->unk4->PageRoot(page);
-    if (__builtin_expect(root != 0, 1)) {
+    if (root != 0) {
         obj->unk1C = root;
         obj->unk4->PageActivate(page);
     } else {

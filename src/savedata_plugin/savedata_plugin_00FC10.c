@@ -3,6 +3,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_plugin_decls.h"
 
 template <> paf::SurfaceRCPtr<Rc_00011718> &paf::SurfaceRCPtr<Rc_00011718>::operator=(Rc_00011718 *p);
@@ -142,7 +143,7 @@ s32 func_0000D850(SpDlg103 *arg0) {
     vsh::MessageDialog *var_v0;
 
     var_v0 = arg0->unk0C;
-    if (__builtin_expect(var_v0 != NULL, 0)) {
+    if (unlikely(var_v0 != NULL)) {
         var_v0 = (vsh::MessageDialog *) var_v0->HideDelete();
         arg0->unk0C = NULL;
     }
@@ -522,19 +523,19 @@ extern "C" void func_0000DC30(paf::PhWidget *w, SpDC30Obj *o) {
 
 #if FW_VERSION < 201
 void func_0000E0B4(paf::PhWidget *w, paf::PhTimer *t, int a, SuPageCtx *obj) {
-    s32 r;
+    const char *r;
     paf::PhWidget *c;
     SuKeyTable *tb = obj->keyTable;
-    r = func_0000FB1C(tb, 5);
-    if (__builtin_expect(r != 0, 1)) {
-        c = w->FindChild((const char *) r, 0);
+    r = (const char *) func_0000FB1C(tb, 5);
+    if (r != 0) {
+        c = w->FindChild(r, 0);
         if (c != 0 && ((c->unk10 >> 12) & 1)) {
             return;
         }
     }
-    r = func_0000FB1C(obj->keyTable, 7);
-    if (__builtin_expect(r != 0, 1)) {
-        c = w->FindChild((const char *) r, 0);
+    r = (const char *) func_0000FB1C(obj->keyTable, 7);
+    if (r != 0) {
+        c = w->FindChild(r, 0);
         if (c != 0 && ((c->unk10 >> 12) & 1)) {
             return;
         }
@@ -606,7 +607,7 @@ extern "C" void func_0000E180(paf::PhWidget *w, SuPageCtx *obj, u8 flag) {
     vec4 v;
     void *r;
     paf::PhWidget *c;
-    if (__builtin_expect(w->parent == NULL, 0)) return;
+    if (unlikely(w->parent == NULL)) return;
     if (flag == 1) {
         v.x = D_000211C0; v.y = D_000211C0; v.z = D_000211C0; v.w = D_000211C0;
     } else {
@@ -903,8 +904,23 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000FC00);
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000FC10_v150);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if (FW_VERSION >= 150 && FW_VERSION < 201) && !(FW_VERSION == 150 || FW_VERSION == 152)
 INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000FE54);
+#endif
+
+#if FW_VERSION == 150 || FW_VERSION == 152
+/* count the page's jobs in the busy icon */
+void Class_000226A0::SetBusy(bool on) {
+    if (on) {
+        if (!this->unk8) {
+            vsh::BusyIcon_Inc();
+            this->unk8 = true;
+        }
+    } else if (this->unk8) {
+        vsh::BusyIcon_Dec();
+        this->unk8 = false;
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -1003,7 +1019,18 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000EAD0);
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_00FC10", func_0000F778);
+/* count the page's jobs in the busy icon */
+void Class_000226A0::SetBusy(bool on) {
+    if (on) {
+        if (!this->unk8) {
+            vsh::BusyIcon_Inc();
+            this->unk8 = true;
+        }
+    } else if (this->unk8) {
+        vsh::BusyIcon_Dec();
+        this->unk8 = false;
+    }
+}
 #endif
 
 #if FW_VERSION < 201

@@ -7,7 +7,7 @@
 #if FW_VERSION == 100
 s32 func_00015D98(Class_000202C8 *obj, const char *page) {
     VStrArray *a = &obj->unk20;
-    s32 root;
+    paf::PhScene *root;
 
     if (!a->empty()) {
         VStr *top = obj->unk20.data + a->count;
@@ -29,7 +29,7 @@ s32 func_00015D98(Class_000202C8 *obj, const char *page) {
     }
     obj->unk4->PageOpen(page, 0, 0);
     root = obj->unk4->PageRoot(page);
-    if (__builtin_expect(root != 0, 1)) {
+    if (root != 0) {
         obj->unk1C = root;
         obj->unk4->PageActivate(page);
     } else {

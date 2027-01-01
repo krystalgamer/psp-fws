@@ -413,7 +413,7 @@ struct Iface0310 {
 void func_00000310(void) {
     Iface0310 *temp_v0;
 
-    if (__builtin_expect(D_0001D934 == NULL, 1)) {
+    if (D_0001D934 == NULL) {
 
     } else {
         temp_v0 = (Iface0310 *) D_0001D934->GetInterface(1);
@@ -428,7 +428,7 @@ void func_00000310(void) {
 void func_00000310(void) {
     VshMainVt *temp_v0;
 
-    if (__builtin_expect(D_000208B4 == NULL, 1)) {
+    if (D_000208B4 == NULL) {
 
     } else {
         temp_v0 = (VshMainVt *) D_000208B4->GetInterface(1);
@@ -1884,7 +1884,7 @@ INCLUDE_ASM("nonmatchings/vshmain", func_000026B0);
 void func_00002760(void) {
     VshMainVt *temp_v0;
 
-    if (__builtin_expect(D_00030304 == NULL, 1)) {
+    if (D_00030304 == NULL) {
 
     } else {
         temp_v0 = (VshMainVt *) D_00030304->GetInterface(1);
@@ -1899,7 +1899,7 @@ void func_00002760(void) {
 void func_00002760(void) {
     struct Unk_func_00002760_temp_v0 *temp_v0;
 
-    if (__builtin_expect(D_00030304 == NULL, 1)) {
+    if (D_00030304 == NULL) {
 
     } else {
         temp_v0 = (struct Unk_func_00002760_temp_v0 *) D_00030304->GetInterface(1);

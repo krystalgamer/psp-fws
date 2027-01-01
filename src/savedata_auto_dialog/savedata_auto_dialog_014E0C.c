@@ -3,6 +3,7 @@
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
+#include "likely.h"
 #include "savedata_auto_dialog_decls.h"
 
 template <> paf::SurfaceRCPtr<Rc_0000E65C> &paf::SurfaceRCPtr<Rc_0000E65C>::operator=(Rc_0000E65C *p);
@@ -49,7 +50,7 @@ extern "C" s32 func_00014E0C(SfoCtx14E0C *sfo) {
 #endif
         goto out;
     }
-    if (__builtin_expect(sz != 0x80, 0)) {
+    if (unlikely(sz != 0x80)) {
         ret = 0x8008400D;
         goto out;
     }
@@ -128,7 +129,7 @@ extern "C" s32 func_00014E0C(SfoCtx14E0C *sfo) {
         ret = (r == (s32) 0x80083006) ? 0x80083004 : 0x80083007;
         goto out;
     }
-    if (__builtin_expect(sz != 0x80, 0)) {
+    if (unlikely(sz != 0x80)) {
         ret = 0x8008400D;
         goto out;
     }
@@ -224,7 +225,7 @@ extern "C" s32 func_000150EC(struct SfoCtx14E0C *obj) {
         ret = (s32)0x80083007;
         goto out;
     }
-    if (__builtin_expect(sz != 0x80, 0)) {
+    if (unlikely(sz != 0x80)) {
         ret = (s32)0x8008400D;
         goto out;
     }
@@ -287,11 +288,11 @@ s32 func_0000AF6C(u8 *out, const void *data, u32 size, u32 asize, u8 mode) {
     s32 ret;
 
     ret = 0x80082002;
-    if (__builtin_expect(sceSdSetIndex(ctx, mode) < 0, 0)) {
+    if (sceSdSetIndex(ctx, mode) < 0) {
         return ret;
     }
     sce_paf_private_memset((s32) ((u8 *) data + size), 0, asize - size);
-    if (__builtin_expect(sceSdRemoveValue(ctx, data, asize) < 0, 0)) {
+    if (unlikely(sceSdRemoveValue(ctx, data, asize) < 0)) {
         return ret;
     }
     ret = sceSdGetLastIndex(ctx, out, 0);
@@ -309,31 +310,31 @@ s32 func_00015394(void *sfo) {
     s32 len;
     s32 ret;
 
-    if (__builtin_expect(func_00009278(sfo, D_0002097C[0], &val, &len) != 0, 0)) {
+    if (unlikely(func_00009278(sfo, D_0002097C[0], &val, &len) != 0)) {
         return 0x80083007;
     }
-    if (__builtin_expect(func_00009278(sfo, D_0002097C[1], &val, &len) != 0, 0)) {
+    if (unlikely(func_00009278(sfo, D_0002097C[1], &val, &len) != 0)) {
         return 0x80083007;
     }
-    if (__builtin_expect(func_00009278(sfo, D_0002097C[4], &val, &len) != 0, 0)) {
+    if (func_00009278(sfo, D_0002097C[4], &val, &len) != 0) {
         return 0x80083007;
     }
-    if (__builtin_expect(*(u16 *) val != 0x534D, 0)) {
+    if (unlikely(*(u16 *) val != 0x534D)) {
         return 0x80083007;
     }
-    if (__builtin_expect(func_00009278(sfo, D_0002097C[5], &val, &len) != 0, 0)) {
+    if (unlikely(func_00009278(sfo, D_0002097C[5], &val, &len) != 0)) {
         return 0x80083007;
     }
-    if (__builtin_expect(func_00009278(sfo, D_0002097C[7], &val, &len) != 0, 0)) {
+    if (unlikely(func_00009278(sfo, D_0002097C[7], &val, &len) != 0)) {
         return 0x80083007;
     }
-    if (__builtin_expect(func_00009278(sfo, D_0002097C[6], &val, &len) != 0, 0)) {
+    if (unlikely(func_00009278(sfo, D_0002097C[6], &val, &len) != 0)) {
         return 0x80083007;
     }
-    if (__builtin_expect(len == 0, 0)) {
+    if (unlikely(len == 0)) {
         return 0x80083007;
     }
-    if (__builtin_expect(func_000154F0((char *) sfo + 0xC, buf, 0x20) == 0, 0)) {
+    if (unlikely(func_000154F0((char *) sfo + 0xC, buf, 0x20) == 0)) {
         return 0x80083007;
     }
     if (sce_paf_private_memcmp(val, buf, len) != 0) {
@@ -784,7 +785,7 @@ s32 SfoCtx14E0C::Method_15EC0(const char *entry) {
     }
     sce_paf_private_memcpy(table[i], entry, 0x20);
     r = func_0001BC10(this->sf, D_0002097C[5], &id);
-    if (__builtin_expect(r != 0, 0)) {
+    if (unlikely(r != 0)) {
         ret = 0x80083006;
         goto out;
     }
@@ -837,7 +838,7 @@ s32 func_00016060(s32 dir, SuStateObj *obj, s32 idx) {
     if (obj->unk00 == 0 || obj->unk04 == 0) {
         return 0x8008400D;
     }
-    if (__builtin_expect((u32) idx >= 4, 0)) {
+    if (unlikely((u32) idx >= 4)) {
         return 0x80084009;
     }
     sce_paf_private_sprintf(path, D_0001AF84, D_0001AF90, (const char *) dir, D_000209AC[idx]);
@@ -866,7 +867,7 @@ extern "C" s32 func_000071C4(const char *a0, s32 a1, s32 a2)
 
 #if FW_VERSION < 201
 {
-    if (__builtin_expect(a0 == 0 || a1 == 0, 0) || a2 == 0) {
+    if (unlikely(a0 == 0 || a1 == 0) || a2 == 0) {
         return 0x8008400D;
     }
     if (sce_paf_private_memcmp(D_0001AFEC, a0, sce_paf_private_strlen(D_0001AFEC)) != 0) {
@@ -886,7 +887,7 @@ s32 func_0000C3C4(const char *path, s32 buf, s32 size) {
     if (sz == 0) {
         return 0x80082009;
     }
-    if (__builtin_expect((u32) size < (u32) sz, 1)) {
+    if (likely((u32) size < (u32) sz)) {
         return 0x8008400D;
     }
     fd = sceIoOpen((void *) path, 1, 0x124);

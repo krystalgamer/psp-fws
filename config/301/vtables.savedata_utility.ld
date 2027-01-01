@@ -30,3 +30,4 @@ _ZTV16Class_00025348_3 = 0x00025378;
 _ZN14SuMem_000129805ClearEv = func_00012AF0;
 _ZN14SuMem_00012A5C5ClearEv = func_00012A9C;
 _ZN9SuWidgetV10KillTimerVEi = _ZN3paf9PhHandler11KillTimerCBEi;
+_ZN14Class_000252885ResetEv = func_00013DB8;

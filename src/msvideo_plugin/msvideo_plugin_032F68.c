@@ -40,28 +40,18 @@ s32 MsvQueOwner_32F68::Post_00032F9C(s32 a1, s32 a2, s32 a3) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_00032F9C);
 #endif
 
-#if FW_VERSION < 152
-extern "C" s32 func_000285A0(s32 arg0) {
-    s32 r = -1;
-#if FW_VERSION == 100
-    if (*(s32 *)(arg0 + 0x36C) != 0) {
-        s32 v = ((s32 (*)(s32))func_00035A24)(*(s32 *)(arg0 + 0x94));
-#else
-    if (*(s32 *)(arg0 + 0x2A4) != 0) {
-        s32 v = ((s32 (*)(s32))func_00035A24)(*(s32 *)(arg0 + 0x98));
-#endif
-        r = v == 0;
-        r--;
-    }
-    return r;
-}
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/msvideo_plugin_032F68", func_000285A0);
-#endif
-
 #if FW_VERSION < 201
+extern "C" s32 func_000285A0(s32 arg0) {
+#if FW_VERSION == 100
+    if (*(s32 *)(arg0 + 0x36C) == 0) return -1;
+    if (((s32 (*)(s32))func_00035A24)(*(s32 *)(arg0 + 0x94)) != 0) return -1;
+#else
+    if (*(s32 *)(arg0 + 0x2A4) == 0) return -1;
+    if (((s32 (*)(s32))func_00035A24)(*(s32 *)(arg0 + 0x98)) != 0) return -1;
+#endif
+    return 0;
+}
+
 s32 MsvQueOwner_32F68::Post_000285D4(s32 a1) {
     CMsg msg;
     register s32 r __asm__("$6") = -1; /* stand-in */

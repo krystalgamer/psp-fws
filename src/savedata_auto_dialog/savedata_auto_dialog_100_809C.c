@@ -1712,7 +1712,7 @@ void func_0000A84C(SuVec *obj, const s32 *v) {
         func_0000A9C0((struct M67A *)obj, obj->capacity + 10);
     }
     s32 *slot = &((s32 *)obj->data)[obj->count];
-    if (__builtin_expect(slot != 0, 1)) {
+    if (slot != 0) {
         *slot = *v;
     }
     obj->count = obj->count + 1;
