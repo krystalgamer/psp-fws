@@ -1,4 +1,5 @@
-/* compiler[100,150,151,152]: 1.5.1 */
+/* compiler[100,150]: 1.5.1 */
+/* compiler[151,152]: 1.8.3 */
 /* cflags: -O2 */
 /* cflags[100,150,151,152]: -O2 */
 /* lang: c++ */
@@ -60,5 +61,11 @@ extern "C" void func_000EDD24(V_000EDD24 *a, int n) {
     }
     a->d = nd;
     a->cap = n;
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 200
+void func_00095320(void) {
+    ((void (*)(void))func_000F0E94)();
 }
 #endif

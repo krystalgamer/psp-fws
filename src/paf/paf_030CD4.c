@@ -3,8 +3,8 @@
 /* cflags: -O2 -ffunction-sections */
 /* cflags[100,150,151,152]: -O2 -ffunction-sections */
 /* lang: c++ */
-/* compiler[151]: 1.7.1 */
-/* compiler[152]: 1.7.1 */
+/* compiler[151]: 1.8.3 */
+/* compiler[152]: 1.8.3 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "paf_decls.h"

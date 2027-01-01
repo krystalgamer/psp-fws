@@ -2,9 +2,9 @@
 /* cflags: -O2 -ffunction-sections */
 /* cflags[100,150]: -O2 -ffunction-sections */
 /* lang: c++ */
-/* compiler[151]: 1.7.1 */
+/* compiler[151]: 1.8.3 */
 /* cflags[151]: -O2 -ffunction-sections -fno-merge-constants */
-/* compiler[152]: 1.7.1 */
+/* compiler[152]: 1.8.3 */
 /* cflags[152]: -O2 -ffunction-sections -fno-merge-constants */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
@@ -1499,7 +1499,7 @@ s32 Res_41A04::Read3(s32 p1, s32 p2, s32 p3, s32 p4, s32 p5) {
 }
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 200
 extern "C" s32 func_00036828(Res_41A04 *res, s32 node, void **outHandle, u16 *outType, void **outBuf, u32 *outSize) {
     s32 err;
     if (res->type != 1) {
@@ -1521,17 +1521,46 @@ extern "C" s32 func_00036828(Res_41A04 *res, s32 node, void **outHandle, u16 *ou
         void *buf = (void *)sce_paf_private_malloc(data->size);
         if (buf == 0) {
             err = -3;
+#if FW_VERSION >= 150
+            goto fail_free;
+#else
             goto fail;
+#endif
         }
+#if FW_VERSION >= 150
+        if ((s32)sceIoLseek(res->fd, (s64)(s32)ofs, 0) < 0) {
+            err = -2;
+            goto fail_free;
+        }
+        err = sceIoRead(res->fd, buf, data->size);
+        if (err != (s32)data->size) {
+            err = -2;
+            goto fail_free;
+        }
+        if ((s32)sceIoLseek(res->fd, 0, 0) < 0) {
+            err = -1;
+            goto fail_free;
+        }
+#else
         sceIoLseek(res->fd, (s64)(s32)ofs, 0);
         sceIoRead(res->fd, buf, data->size);
         sceIoLseek(res->fd, 0, 0);
+#endif
         *outType = mk2_41A04(data->type[0], data->type[1]);
-        u32 sz = data->size;
-        *outHandle = buf;
-        *outSize = sz;
-        *outBuf = buf;
+        {
+            u32 sz = data->size;
+            *outHandle = buf;
+            *outSize = sz;
+            *outBuf = buf;
+        }
         return 0;
+#if FW_VERSION >= 150
+    fail_free:
+        if (buf != 0) {
+            sce_paf_private_free(buf);
+        }
+        goto fail;
+#endif
     }
 fail:
     *outHandle = 0;

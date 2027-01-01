@@ -197,7 +197,7 @@ segments:
       - [0x627F8, .rodata, music_plugin_00043798]
       - [0x62878, .rodata, music_plugin_044830]
       - [0x62988, .rodata, music_plugin_00044BE4]
-      - [0x62A38, .rodata, music_plugin_04733C]
+      - [0x62A30, .rodata, music_plugin_04733C]
       - [0x62AA8, .rodata, music_plugin_00047960]
       - [0x62B60, .rodata, music_plugin_000487A8]
       - [0x632C0, .rodata, music_plugin_00049000]

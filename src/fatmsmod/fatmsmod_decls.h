@@ -99,7 +99,10 @@ typedef struct {
 #if FW_VERSION >= 260
     SceUID fileHeap; /* 0xC */
 #else
-    u8 padC[0x60];
+    u8 padC[4];
+    s32 fileMode; /* 0x10, mode argument of sceIoOpen */
+    u8 pad14[0x54];
+    s32 openFlagsHi; /* 0x68, bits 16-19 of the open flags */
     SceUID fileHeap; /* 0x6C */
 #endif
 #if FW_VERSION < 150
@@ -588,9 +591,7 @@ extern s8 D_000193FE;
 extern s32 D_00019500; /* mount count */
 extern s32 D_00019508;
 extern FatmsHeapEnt D_00019558[128];
-extern s32 D_00019608;
 extern FatmsHeapEnt D_00019658[128];
-extern s32 D_00019688;
 extern SceUID D_00019958;
 extern SceUID D_00019960;
 #if FW_VERSION < 150
@@ -624,7 +625,6 @@ extern PfDrive *D_0001B088[2];
 #else
 extern s32 D_0001B088;
 #endif
-extern s32 D_0001B0C8;
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern FatmsDrvArg D_0001B100[2];
 #endif
@@ -633,10 +633,17 @@ extern s32 D_0001B128; /* PrFILE code mode (1..5) */
 #endif
 extern PfGeometry *D_0001B184;
 extern PfGeometry *D_0001B204;
-extern s32 D_0001B248;
 extern FatmsHeapEnt D_0001B298[128];
-extern s32 D_0001B6A4;
-extern s32 D_0001B790;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern SceIoDeviceTable D_0001B6A4; /* the fatms driver */
+extern SceIoDeviceTable D_0001B790; /* the fatmsOem driver (long file names in the OEM code page) */
+extern char D_0001B6B8[0x40];
+extern char D_0001B6F8[0x40];
+extern SceIoDeviceFunction D_0001B738;
+extern char D_0001B7A4[0x40];
+extern char D_0001B7E4[0x40];
+extern SceIoDeviceFunction D_0001B824;
+#endif
 extern PfFatInfo D_0001BCC4;
 extern PfFatInfo D_0001BCC8;
 extern u32 D_0001BCD0;
@@ -692,6 +699,9 @@ extern u32 D_00029D08[1]; /* 1.50: D_00027CC4 */
 extern s32 D_0002B084;
 extern FatmsHeapEnt D_0002B088[128];
 extern s32 D_0002B310;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern u16 D_0002952C[0x100]; /* the long name being collected, UTF-16 */
+#endif
 extern SceIoDeviceTable D_0002B568; /* the fatms driver */
 extern s32 D_0002B5CC;
 extern s32 D_0002B604;
@@ -718,7 +728,7 @@ extern s32 D_0004139C;
 extern M2C_UNK D_00042A80;
 extern s8 PRX_ZERO;
 extern s32 g_autoAssignRes; /* result of the last auto assign */
-extern FatmsMountInfo g_mountInfo;
+extern FatmsMountInfo g_mountInfo[1];
 extern SceUID g_msStubMbx;
 
 s32 FcpSendMsg(SceMsStubMsg *msg);
@@ -908,7 +918,11 @@ s32 func_00007BB0(s32 arg0);
 u32 func_00007BD4(u32 sector);
 s32 func_00007C30(s8 write, u32 off, u32 size, void *data, u32 sector, u32 *done);
 s32 func_00008028(s8 mode, u32 size, u8 *data, u32 cl, u32 *clOut, u32 *done, u32 clIdx); /* read/write whole clusters of a file */
+#if FW_VERSION < 201
+void func_00008274(u8 *ent, u8 *out, s8 lower, s8 *done);
+#else
 s32 func_00008274(s32, s32, s32, s32);
+#endif
 s32 func_00008314(u32 cl, u32 *off, u32 *sector); /* locate the FAT entry and load its sector */
 s32 func_000085D4(u32 sector, u8 **buf);
 s32 func_000086E8(u32 cl, u32 *next);
@@ -1016,7 +1030,7 @@ PfFile *func_0000FD3C(char *path, s32 mode); /* find a free open-file slot */
 s32 func_0000FE34(PfDirCursor *cur);
 typedef struct PfFindRec10238 PfFindRec10238;
 s32 func_00010238(char *path, s32 attr_i, PfFindRec10238 *rec);
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 s32 func_00010A64(PfDirCursor *cur);
 #else
 s32 func_00010A64(s32);

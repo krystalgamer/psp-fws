@@ -1,3 +1,4 @@
+/* text-align: 16 */
 /* lang: c++ */
 /* compiler[152]: 1.5.1 */
 /* cflags[152]: -O2 -frename-registers */

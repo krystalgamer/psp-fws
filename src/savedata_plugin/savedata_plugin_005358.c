@@ -1,4 +1,5 @@
 /* cflags: -O2 -ffunction-sections */
+/* cflags[102,103,150,152]: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
 /* cst4[100]: first */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
@@ -313,11 +314,42 @@ extern "C" void func_00005E68(SuJobCtx *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00006760);
+extern "C" const char D_00021F98[]; /* "page_listdata" */
+extern "C" s32 func_00011D6C(SuListPage *page);
+/* nothing is being loaded for the page any more */
+extern "C" s32 func_00006760(SuListPage *page) {
+    paf::PhWidget *root = page->ctx->host->GetView24()->PageRoot(D_00021F98);
+    if (root != 0) {
+        func_000068E0(root);
+    }
+    if (func_0000CA3C((SuStateObj *) page->unk50) == 0 && page->unk50->state != 1) {
+        return 0;
+    }
+    if (func_00011D6C(page) == 0) {
+        return 0;
+    }
+    return (page->unk58->unk08 & 6) == 0;
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00006464);
+extern "C" void func_00006254(paf::PhWidget *w);
+extern const char D_00021958[]; /* "page_listdata" */
+extern "C" s32 func_00011728(SuListPage *page);
+/* nothing is being loaded for the page any more */
+extern "C" s32 func_00006464(SuListPage *page) {
+    paf::PhWidget *root = page->ctx->host->GetView24()->PageRoot(D_00021958);
+    if (root != 0) {
+        func_00006254(root);
+    }
+    if (func_0000CA3C((SuStateObj *) page->unk50) == 0 && page->unk50->state != 0) {
+        return 0;
+    }
+    if (func_00011728(page) == 0) {
+        return 0;
+    }
+    return (page->unk58->unk08 & 6) == 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -369,9 +401,41 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021F98);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_0000692C);
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00006A08);
+extern "C" void func_00004670(void *pg, void *o, s32 z);
+extern "C" void func_00006AD4(paf::PhWidget *w, paf::PhTimer *t, int id, SuListPage *page);
+/* show the entry under the focus again */
+extern "C" void func_00006A08(SuListPage *page) {
+    paf::PhWidget *root = page->ctx->host->GetView24()->PageRoot(D_00021F98);
+    if (root == 0) {
+        return;
+    }
+    func_00004670(root, page->ctx, 1);
+    if (page->unk58 != 0) {
+        SuTable10 *t = page->ctx->table; func_0000328C((Class_00022578 *) page->unk58, (s32) func_0000A958(t, ListFocus(page->ctx->list)), ListFocus(page->ctx->list));
+    }
+    func_00006AD4(root, 0, 0, page);
+}
 
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00006AD4);
+extern "C" void func_000061EC(paf::PhWidget *w, s32 a, s32 b, SuPageCtx *o);
+extern "C" void func_0000F588(paf::PhWidget *w, paf::PhTimer *t, int id, struct Ctx_E364 *ctx);
+/* the focus rested on an entry for a while: load its pictures */
+extern "C" void func_00006AD4(paf::PhWidget *w, paf::PhTimer *t, int id, SuListPage *page) {
+    SuPageCtx *o = page->ctx;
+    s32 idx = o->list->GetFocus();
+    if (page->unk54 == idx) return;
+    w->KillTimerCB(0xCC);
+    if (o->unk51 != 0) return;
+    if (func_0000BC04((SuStateObj *) o->jobMgr) != 0) return;
+    if (o->unk53 != 0) return;
+    page->unk54 = idx;
+    if (page->unk58 != 0) {
+        func_000040D0(page->unk58);
+        w->SetInterval(0x78, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000061EC, page);
+    }
+    page->unk50->Start(o, func_0000A958(o->table, idx), idx);
+    w->SetInterval(0x65, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000CFC4, page->unk50);
+    w->SetInterval(0xCC, 16.67f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000F588, o);
+}
 
 #endif
 
@@ -386,6 +450,8 @@ extern "C" void func_000061EC(paf::PhWidget *w, s32 a, s32 b, SuPageCtx *o) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
+
+INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00020CB8_hdr);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00020CB8);
 
@@ -403,73 +469,13 @@ void func_0000625C(s32 arg0, s32 arg1, SuPageCtx *arg2) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022284);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000222D8);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
 void func_000062B8(void *arg0, void *arg1, SuPageCtx *arg2) {
 
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021FAC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022088);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000221AC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000221BC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022378_v150);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022284);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000222D8);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021FAC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022088);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000221AC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000221BC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022378_v150);
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022200);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00020DB4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_0002221C);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_0002223C);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022254);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022270);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022294);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000222B4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000222D4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000222F4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022348);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00006CF8);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00006DD8);
-
 #if FW_VERSION == 100 || FW_VERSION == 102 || FW_VERSION == 103 || FW_VERSION == 151 || FW_VERSION == 201 || FW_VERSION == 250 || FW_VERSION == 260 || FW_VERSION == 270 || FW_VERSION == 271 || FW_VERSION == 280 || FW_VERSION == 281 || FW_VERSION == 282 || FW_VERSION == 300 || FW_VERSION == 301 || FW_VERSION == 302 || FW_VERSION == 303 || FW_VERSION == 310 || FW_VERSION == 311 || FW_VERSION == 330 || FW_VERSION == 340 || FW_VERSION == 350 || FW_VERSION == 351 || FW_VERSION == 352 || FW_VERSION == 360
 INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00006F6C);
 #endif
@@ -534,7 +540,14 @@ extern "C" void func_00005FCC(SuListPage *arg0, paf::PhWidget *w) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_00005FCC);
+extern "C" void func_00006254(paf::PhWidget *w);
+/* the focus moved: show the texts now, load the pictures after half a second */
+extern "C" void func_00005FCC(SuListPage *page, paf::PhWidget *root) {
+    func_00004670((paf::PhWidget *) ((SuWidget *) root)->unk1CC, page->ctx, 1);
+    func_00006254(root);
+    page->unk54 = -1;
+    root->SetTimeout(0x6E, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000060B4, page);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -570,8 +583,11 @@ void func_00006048(SuListPage *arg0) {
 INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000212C8);
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150
 extern "C" const float D_00021F98;
+#endif
+
+#if FW_VERSION < 201
 extern "C" void func_000061EC(paf::PhWidget *w, s32 a, s32 b, SuPageCtx *o);
 extern "C" void func_0000E364(paf::PhWidget *w, paf::PhTimer *t, int id, struct Ctx_E364 *ctx);
 #endif
@@ -596,7 +612,33 @@ void func_000060B4(paf::PhWidget *w, s32 a1, s32 a2, SuListPage *ctx) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000060B4);
+#if FW_VERSION == 102
+#define PREVIEW_INTERVAL D_00021F98
+#else
+#define PREVIEW_INTERVAL 16.0f
+#endif
+/* the focus rested on an entry for a while: load its pictures */
+void func_000060B4(paf::PhWidget *w, s32 a1, s32 a2, SuListPage *page) {
+    SuPageCtx *o = page->ctx;
+    s32 idx = o->list->GetFocus();
+    if (page->unk54 == idx) return;
+    w->KillTimerCB(0xCC);
+    if (o->unk51 != 0) return;
+    if (func_0000BC04((SuStateObj *) o->jobMgr) != 0) return;
+#if FW_VERSION >= 103
+    if (o->unk53 != 0) return;
+#endif
+    page->unk54 = idx;
+    if (page->unk58 != 0) {
+        func_000040D0(page->unk58);
+        func_0000328C((Class_00022578 *) page->unk58, (s32) func_0000A958(o->table, idx), idx);
+        w->SetInterval(0x78, PREVIEW_INTERVAL, func_000061EC, page);
+    }
+    page->unk50->Start(o, func_0000A958(o->table, idx), idx);
+    float t = PREVIEW_INTERVAL;
+    w->SetInterval(0x65, t, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000CFC4, page->unk50);
+    w->SetInterval(0xCC, t, func_0000E364, o);
+}
 
 #endif
 
@@ -610,8 +652,11 @@ extern "C" void func_000061EC(paf::PhWidget *w, s32 a, s32 b, SuPageCtx *o) {
 }
 #endif
 
-#if FW_VERSION >= 102 && FW_VERSION < 150
+#if FW_VERSION == 103
+INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00020CB8_hdr);
+#endif
 
+#if FW_VERSION >= 102 && FW_VERSION < 150
 INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00020CB8);
 
 void func_0000625C(s32 arg0, s32 arg1, SuPageCtx *arg2) {
@@ -624,90 +669,18 @@ void func_0000625C(s32 arg0, s32 arg1, SuPageCtx *arg2) {
 }
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000219BC);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000062B8);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021FAC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022088);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000221AC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000221BC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000213B0);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022200);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00020DB4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_0002221C);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_0002223C);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022254);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022270);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022294);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000222B4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000222D4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000222F4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022348);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000065CC);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000063BC);
-
-#endif
-
-#if FW_VERSION == 102
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021314);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000062B8);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00021FAC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022088);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000221AC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000221BC);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000213B0);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022200);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00020DB4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_0002221C);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_0002223C);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022254);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022270);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022294);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000222B4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000222D4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_000222F4);
-
-INCLUDE_RODATA("nonmatchings/savedata_plugin_005358", D_00022348);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000065CC);
-
-INCLUDE_ASM("nonmatchings/savedata_plugin_005358", func_000063BC);
-
+#if FW_VERSION >= 102 && FW_VERSION < 150
+extern "C" bool D_000221C4;
+/* leave the page, unless the job is still being prepared */
+void func_000062B8(void *arg0, void *arg1, SuPageCtx *arg2) {
+    if (arg2 == 0) {
+        return;
+    }
+    if (D_000221C4) {
+        return;
+    }
+    func_00006504(arg2);
+}
 #endif
 
 #if FW_VERSION < 201

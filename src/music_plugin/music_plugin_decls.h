@@ -295,6 +295,7 @@ public:
     void AnimIconMove(int, vec4 const &, float, float);
     void AnimIconPlay(int, float);
     void AnimIconStop(int);
+    void ArrowMove(vec4 const &, float, float);
     void DeleteItem(int, float);
     void FocusIn(float);
     void FocusOut(float);
@@ -5976,20 +5977,18 @@ s32 func_0001744C(s32, struct List1744C *obj, s32);
 #else
 s32 func_0001744C(void *, s32, s32);
 #endif
-s32 func_000174E0(s32, s32);
+s32 func_000174E0(s32, void *);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+s32 func_00016E18(s32 arg0, s32 *arg1, u8 arg2, s32 arg3);
+#else
 s32 func_00016E18(s32, s32, s32);
+#endif
 s32 func_00017BA8(s32 arg0, s32 arg1);
 s32 func_00017BC4(s32, s32, s32);
 s32 func_00017C30(s32, s32, s32);
-#if FW_VERSION == 152
-s32 func_00017C64(s32, void *);
-#endif
 void func_00017CF0(s32 arg0, s32 arg1);
 void func_00017D0C(s32 arg0, s32 arg1);
 void func_00017D58(s32 arg0, s32 arg1, u8 arg2);
-#if FW_VERSION == 150
-s32 func_00017D60(s32, void *);
-#endif
 void func_00017D88(s32 arg0, s32 arg1);
 void func_00017DA4(s32 arg0, s32 arg1);
 void func_00017DC0(s32 arg0, s32 arg1);
@@ -6023,9 +6022,6 @@ s32 func_00018CB4(void);
 #endif
 void func_00018DD8(s32 arg0, s32 arg1);
 void func_00018ED4(s32 arg0, s32 arg1);
-#if FW_VERSION == 103
-s32 func_00018FB0(s32, void *);
-#endif
 void func_000191B4(s32 **arg0);
 void func_000191C4(s32 **arg0);
 void func_000191C8(struct RbTree_18AD4 *tree, struct RbNode_18AD4 *z);
@@ -7208,7 +7204,11 @@ extern "C" void func_00011290(s32 arg0);
 extern "C" void func_000113E8(s32 arg0);
 extern "C" s32 func_00011CF4(s32 arg0);
 extern "C" s32 func_00003E74(s32 arg0);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" void func_00007B24(paf::PhWidget *w, s32 arg1, void *arg2);
+#else
 extern "C" void func_00007B24(s32 arg0);
+#endif
 extern "C" void func_00004B6C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg2);
 struct WgtVirtE1A8;
 extern "C" void func_0000E1A8(void *arg0, struct WgtVirtE1A8 *arg1);

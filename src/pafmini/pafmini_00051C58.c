@@ -2,8 +2,8 @@
 /* cflags[100,150,151,152]: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* lang: c++ */
-/* compiler[151]: 1.7.1 */
-/* compiler[152]: 1.7.1 */
+/* compiler[151]: 1.8.3 */
+/* compiler[152]: 1.8.3 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #define PAF_PHEVENT_INLINE_DTOR 1
@@ -1164,23 +1164,23 @@ paf::PhClock::PhClock(paf::PhWidget *parent) : paf::PhWidget(parent, 0) {
     this->unk360 = 1;
     new (this->f364) VStr_6E704();
     new (this->f370) VStr_6E704();
-    new (this->sr) SRender_6E704();
+    new (&this->sr) SRender_6E704();
     this->flags |= 0x590;
-    this->unk3C8 = 0;
+    this->focus = 0;
     for (s32 i = 0; i < 7; i++) {
         this->order[i] = i;
     }
 }
 
 paf::PhClock::~PhClock() {
-    void **p = this->digits;
+    PhSText **p = this->digits;
     for (s32 i = 9; i >= 0; i--) {
         func_00049968(*p);
         p++;
     }
     func_00049968(this->slashTex);
     func_00049968(this->colonTex);
-    *(void **) this->sr = (void *) &D_000D1930;
+    this->sr.vt = (void *) &D_000D1930;
     if ((char *) this != (char *) -0x364) {
         u8 *e = this->f370 + 0xC;
         u8 *b = this->f364;

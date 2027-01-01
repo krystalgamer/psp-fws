@@ -1,5 +1,5 @@
 /* compiler[100,150]: 1.5.1 */
-/* compiler[151,152]: 1.7.1 */
+/* compiler[151,152]: 1.8.3 */
 /* cflags[100,150-152]: -O2 */
 /* cst[100,150-152]: unmerged */
 /* printf core, 1.00 only. Its own object, and C: the function only matches with cc1 1.5.1
