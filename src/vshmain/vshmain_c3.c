@@ -980,7 +980,14 @@ void func_0000FEF8(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_c3", func_0000FEF8);
+void func_0000FEF8(paf::PhWidget *w, paf::PhTimer *t, int a, void *arg) {
+    if (D_0003089C->unk70 != 0) {
+        sceVshCommonGui_61A1FA3A(D_0003089C->unk70, 0.0f, 0.0f);
+    }
+    D_0001A9C0->PageClose(D_0002AC20);
+    func_0001EA7C((paf::PhWidget *) D_0001A9C0->PageRoot(D_000186C8), 0, 0);
+    func_0000FC50(D_0003089C, 0);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201

@@ -231,11 +231,7 @@ extern "C" s32 func_00035950(VidQueOwner_14 *);
 s32 func_00035950(VidQueOwner_14 *a) {
     a->mutex.Lock();
     volatile s32 *q = (volatile s32 *)((u8 *)a + (0x108 + LAYOUT_103_P20 + LAYOUT_150_M20));
-#if FW_VERSION == 103
-    a->unk78 = (s32)((u8 *)a + (0x60 + LAYOUT_103_P20 + LAYOUT_150_M20));
-#else
     a->unk64 = (s32)((u8 *)a + (0x60 + LAYOUT_103_P20 + LAYOUT_150_M20));
-#endif
     *((u8 *)a + (0x5C + LAYOUT_103_P4 + LAYOUT_150_M4)) = 1;
     *(s32 *)((u8 *)a + (0x54 + LAYOUT_103_P4 + LAYOUT_150_M4)) = 0;
     *(s32 *)((u8 *)a + (0x60 + LAYOUT_103_P20 + LAYOUT_150_M20)) = 0;

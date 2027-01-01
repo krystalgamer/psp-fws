@@ -265,6 +265,8 @@ extern "C" s32 func_0007C264(void *a0, RCPtr_7C264 *surfPtr_, s32 x, s32 y, cons
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5AF8);
 #endif
 
+/* at 1.50-1.52 the rest is paf_07E3E4 */
+#if FW_VERSION < 150 || FW_VERSION >= 200
 #if 0
 extern float D_001A47A0;
 extern float D_001A47A4;
@@ -273,7 +275,6 @@ extern "C" void func_000D5CB0(float f) { f = f * 0.001f; D_001A47A0 = f; D_001A4
 #else
 #if FW_VERSION < 200
 extern float D_001A47A0, D_001A47A4, D_001A47A8;
-#if FW_VERSION == 100
 extern const u32 D_00199A24[1] = {0x3A83126F};
 extern const u32 D_00199A28[1] = {0x3F800000};
 extern "C" void func_000D5CB0(float x) {
@@ -282,14 +283,6 @@ extern "C" void func_000D5CB0(float x) {
     D_001A47A0 = x;
     D_001A47A4 = (*(const float*)D_00199A28) / x;
 }
-#else
-extern "C" void func_000D5CB0(float x) {
-    x *= 0.001f;
-    D_001A47A8 = x;
-    D_001A47A0 = x;
-    D_001A47A4 = 1.0f / x;
-}
-#endif
 #else
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D5CB0);
 #endif
@@ -671,4 +664,5 @@ INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D62D4);
 
 #if FW_VERSION >= 150
 INCLUDE_ASM("nonmatchings/paf_0D5868", func_000D6338);
+#endif
 #endif

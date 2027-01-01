@@ -186,22 +186,6 @@ s32 func_0001BCE8(void) {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001BD04);
-#endif
-
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C398);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C408);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C4A8);
-
-INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C518);
-#endif
-
 #if FW_VERSION < 201
 extern "C" {
     void func_0001DBF0(void);
@@ -220,7 +204,11 @@ struct Obj1BE08 : MusicPlayerObj {
 };
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
+#if FW_VERSION >= 103
+extern "C" s32 D_00064CFC; /* not in 1.00 */
+#endif
+
 s32 Obj1BE08::Method_1BD04() {
     unk14 = 1;
     s32 r = func_0001E840();
@@ -237,6 +225,9 @@ s32 Obj1BE08::Method_1BD04() {
     D_00061FE0 = 0;
     D_00061FE4 = 5;
     D_00061FE8 = 4;
+#if FW_VERSION >= 103
+    D_00064CFC = 5;
+#endif
     D_00061FEC = 4;
     D_00061FF0 = 0;
     D_00061FF4 = 2;
@@ -244,6 +235,18 @@ s32 Obj1BE08::Method_1BD04() {
     D_0006204C = 0;
     return r;
 }
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C398);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C408);
+#endif
+
+#if FW_VERSION == 150
+INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C4A8);
+
+INCLUDE_ASM("nonmatchings/music_plugin_0001BA00", func_0001C518);
 #endif
 
 #if FW_VERSION < 150
@@ -556,7 +559,7 @@ s32 func_0001CBC0(MusicVer201 *arg0) {
     var_a2 = 0x80040A01;
     if (arg0->unk08 != 0) {
         var_a2 = 0;
-        if (D_0006637C != 3) {
+        if (D_00064CFC != 3) {
             var_a2 = func_0001EB4C(0, 0);
         }
     }
@@ -729,7 +732,7 @@ s32 func_0001CCDC(MusicVer201 *arg0) {
     var_a2 = 0x80040A01;
     if (arg0->unk08 != 0) {
         var_a2 = 0;
-        if (D_000669FC != 3) {
+        if (D_00064CFC != 3) {
             var_a2 = func_0001EB4C(0, 0);
         }
     }

@@ -967,7 +967,7 @@ public:
     virtual void v0(); virtual void v1(); virtual void v2();
     virtual void v3(struct AvFrameEvent *event);
     virtual void v4();
-    virtual void v14(s32);
+    virtual s32 v14(s32);
 };
 #endif
 

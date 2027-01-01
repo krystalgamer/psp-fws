@@ -389,12 +389,6 @@ s32 Class_00064B30::Method_21C34(s32 count) {
             if (block == NULL) {
                 break;
             }
-#if FW_VERSION >= 103 && FW_VERSION < 201
-            if (block->unk01) {
-                count = 0;
-                break;
-            }
-#endif
             count--;
             m80 = block->next;
             if (m80 == NULL) {
@@ -412,11 +406,6 @@ s32 Class_00064B30::Method_21C34(s32 count) {
         } else if (m80 != NULL) {
             AvOutBlock *head = m80;
             AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, true };
-#if FW_VERSION >= 103 && FW_VERSION < 201
-            if (head->unk01) {
-                event.unk00 += 1502;
-            }
-#endif
             m88.Method_247F4((s32)&event);
         }
     }
@@ -552,11 +541,7 @@ s32 Class_00064B30::Method_21F70(AvOutBlock *block) {
         s32 sent = 0;
         if (block->unk00 && !block->unk01) {
             D_0004E514 = 2;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-        } else if (D_0004E514 == 1 || (D_0004E514 > 0 && block->unk01) || (block->unk00 && block->unk01)) {
-#else
         } else if (D_0004E514 == 1 || block->unk01) {
-#endif
             AvOutBlock *head = m80;
             AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, false };
             m88.Method_247F4((s32)&event);
@@ -654,12 +639,10 @@ s32 Class_00064B30::Method_21C34(s32 count) {
             if (block == NULL) {
                 break;
             }
-#if FW_VERSION >= 103 && FW_VERSION < 201
             if (block->unk01) {
                 count = 0;
                 break;
             }
-#endif
             count--;
             m80 = block->next;
             if (m80 == NULL) {
@@ -677,11 +660,9 @@ s32 Class_00064B30::Method_21C34(s32 count) {
         } else if (m80 != NULL) {
             AvOutBlock *head = m80;
             AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, true };
-#if FW_VERSION >= 103 && FW_VERSION < 201
             if (head->unk01) {
                 event.unk00 += 1502;
             }
-#endif
             m88.Method_247F4((s32)&event);
         }
     }
@@ -702,12 +683,10 @@ s32 Class_00064B30::Method_21C34(s32 count) {
             if (block == NULL) {
                 break;
             }
-#if FW_VERSION >= 103 && FW_VERSION < 201
             if (block->unk01) {
                 count = 0;
                 break;
             }
-#endif
             count--;
             m80 = block->next;
             if (m80 == NULL) {
@@ -725,11 +704,9 @@ s32 Class_00064B30::Method_21C34(s32 count) {
         } else if (m80 != NULL) {
             AvOutBlock *head = m80;
             AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, true };
-#if FW_VERSION >= 103 && FW_VERSION < 201
             if (head->unk01) {
                 event.unk00 += 1502;
             }
-#endif
             m88.Method_247F4((s32)&event);
         }
     }
@@ -889,12 +866,10 @@ s32 Class_00064B30::Method_21C34(s32 count) {
             if (block == NULL) {
                 break;
             }
-#if FW_VERSION >= 103 && FW_VERSION < 201
             if (block->unk01) {
                 count = 0;
                 break;
             }
-#endif
             count--;
             m80 = block->next;
             if (m80 == NULL) {
@@ -912,11 +887,9 @@ s32 Class_00064B30::Method_21C34(s32 count) {
         } else if (m80 != NULL) {
             AvOutBlock *head = m80;
             AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, true };
-#if FW_VERSION >= 103 && FW_VERSION < 201
             if (head->unk01) {
                 event.unk00 += 1502;
             }
-#endif
             m88.Method_247F4((s32)&event);
         }
     }
@@ -1050,11 +1023,7 @@ s32 Class_00064B30::Method_21F70(AvOutBlock *block) {
         s32 sent = 0;
         if (block->unk00 && !block->unk01) {
             D_0007BB04 = 2;
-#if FW_VERSION >= 103 && FW_VERSION < 201
         } else if (D_0007BB04 == 1 || (D_0007BB04 > 0 && block->unk01) || (block->unk00 && block->unk01)) {
-#else
-        } else if (D_0007BB04 == 1 || block->unk01) {
-#endif
             AvOutBlock *head = m80;
             AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, false };
             m88.Method_247F4((s32)&event);
@@ -1098,11 +1067,7 @@ s32 Class_00064B30::Method_21F70(AvOutBlock *block) {
         s32 sent = 0;
         if (block->unk00 && !block->unk01) {
             D_0007CA04 = 2;
-#if FW_VERSION >= 103 && FW_VERSION < 201
         } else if (D_0007CA04 == 1 || (D_0007CA04 > 0 && block->unk01) || (block->unk00 && block->unk01)) {
-#else
-        } else if (D_0007CA04 == 1 || block->unk01) {
-#endif
             AvOutBlock *head = m80;
             AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, false };
             m88.Method_247F4((s32)&event);
@@ -1146,11 +1111,7 @@ s32 Class_00064B30::Method_21F70(AvOutBlock *block) {
         s32 sent = 0;
         if (block->unk00 && !block->unk01) {
             D_0004E514 = 2;
-#if FW_VERSION >= 103 && FW_VERSION < 201
         } else if (D_0004E514 == 1 || (D_0004E514 > 0 && block->unk01) || (block->unk00 && block->unk01)) {
-#else
-        } else if (D_0004E514 == 1 || block->unk01) {
-#endif
             AvOutBlock *head = m80;
             AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, false };
             m88.Method_247F4((s32)&event);

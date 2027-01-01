@@ -65,6 +65,7 @@ struct Entry2149C {
     s32 unk4;
     s32 unk8;
 };
+
 extern "C" Str_0000389C func_0002149C(PhImgItem150 *it) {
     if (it->entry != 0 && ((Entry2149C *) it->entry)->unk8 == 0) {
         return it->entry->GetName();
@@ -185,6 +186,7 @@ struct NameOwner2165C {
     void *vptr;
     char *name;
 };
+
 extern "C" void func_0002165C(NameOwner2165C *o, const char *s) {
     if (s != 0) {
         o->name = new char[sce_paf_private_strlen((s32) s) + 1];
@@ -611,9 +613,15 @@ extern "C" paf::Image *func_00020378(Class_000250D0 *self, s32 w, s32 h) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_00020620);
+/* the D2/D1 pair */
+PhOwnedMap::~PhOwnedMap() {
+    PhMapIt it((PhIntMapNode *) func_0002CCEC((void **) this));
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_000206AC);
+    for (; it != PhMapIt(0); it++) {
+        delete it.Value();
+    }
+    func_0002CD94(this);
+}
 
 u32 func_00020738(const u8 *p, s32 n, u8 big) {
     u32 v = *p++;

@@ -11477,7 +11477,11 @@ extern const float D_000D7EF0;
 extern const float D_000D7EF4;
 #endif
 #if FW_VERSION <= 152
+#if FW_VERSION >= 150 && FW_VERSION < 200
+float func_00051BF8(struct Timer_51894 *, float, float);
+#else
 float func_00051BF8(void *, float, float);
+#endif
 #endif
 #if (FW_VERSION <= 152)
 #ifdef __cplusplus
