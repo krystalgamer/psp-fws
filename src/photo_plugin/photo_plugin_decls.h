@@ -1293,6 +1293,11 @@ public:
         len = 0;
         Assign(s);
     }
+    Str_000038CC(const u16 *s, s32 n, const VWAlloc &a = VWAlloc()) {
+        buf = (u16 *) &PRX_ZERO_W;
+        len = 0;
+        Assign(s, n);
+    }
     ~Str_000038CC();
     inline Str_000038CC &Set(const Str_000038CC &o) { return *(Str_000038CC *)&VWStr::operator=(o); }
 };
@@ -2498,6 +2503,7 @@ public:
 #endif
     PhMapVal *Find(s32 key);
     PhMapVal *Find2(s32 key);
+    s32 HasSonyMark();
     PhTagMap map;       /* +0x0: the main and EXIF directories */
     PhTagMap map2;      /* +0xC: the thumbnail's directory */
 #endif
@@ -3016,6 +3022,10 @@ public:
     virtual void v2C();
 #endif
     virtual int HasFile();          /* +0x2C, 1.03: +0x30 */
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    char *name;
+    u16 *wname;                     /* the long name (NULL: none) */
+#endif
 };
 #endif
 
