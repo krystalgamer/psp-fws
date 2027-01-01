@@ -332,6 +332,8 @@ extern const float D_0002456C;
 
 
 
+
+
 /* save mode: one new-data item, then ask to save (mode 2) or to overwrite (mode 1) */
 s32 func_000024F0(struct Sd2248 *o, s32 a, s32 b) {
     o->unk38->SetItemType(7, 0xFFFF);
@@ -767,7 +769,36 @@ s32 func_00002C84(SuPageCtx *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 250
-INCLUDE_ASM("nonmatchings/savedata_utility_100_1FF4", func_00002D00);
+extern "C" void func_00002D00(s32 result, SuPageCtx *o, s32 job, s32 code) {
+    if (o == 0) {
+        return;
+    }
+    func_0000E8C0((SuStateObj *) o->unk2C, 0);
+    if (o->unk51 != 0) {
+        func_00012714((struct SdMgr12714 *)o->jobMgr, job, 3);
+        return;
+    }
+    func_00012714((struct SdMgr12714 *)o->jobMgr, job, 3);
+    if (result != 0) {
+        return;
+    }
+    paf::PhWidget *root;
+    if (code < 0) {
+        o->unk58 = 7;
+    } else {
+        func_000142C4(3, 1);
+        root = (paf::PhWidget *) o->host->GetView24()->PageRoot((const char *)&D_00024494);
+        if (root != 0) {
+            goto has_root;
+        }
+    }
+    o->unk58 = 4;
+    return;
+has_root:
+    o->pageMgr->v10(root);
+    func_00008210(o->pageMgr);
+    o->unk58 = 4;
+}
 
 INCLUDE_ASM("nonmatchings/savedata_utility_100_1FF4", func_00002E00);
 

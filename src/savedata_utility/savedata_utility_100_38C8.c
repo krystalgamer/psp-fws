@@ -120,8 +120,57 @@ INCLUDE_RODATA("nonmatchings/savedata_utility_100_38C8", D_0001F604);
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_38C8", D_0001F608);
 
 INCLUDE_RODATA("nonmatchings/savedata_utility_100_38C8", D_00024784);
+#endif
 
-INCLUDE_ASM("nonmatchings/savedata_utility_100_38C8", func_00003EAC);
+#if FW_VERSION == 152
+extern "C" s32 D_000224E4;
+extern "C" void func_00003FB4(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageCtx *ctx);
+extern "C" void func_00003EAC(SuPageCtx *arg0, s32 mode) {
+    if (arg0 == 0) {
+        return;
+    }
+    paf::PhWidget *page = (paf::PhWidget *) arg0->host->GetView24()->PageRoot(D_0001F5DC);
+    if (page != 0) {
+        func_00004974(page, arg0, 0);
+    }
+    arg0->unk2C->unk10 = 0;
+    paf::PhXmList *list = arg0->list;
+    list->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
+    arg0->list->SetKeyMask(0x11);
+    arg0->list->BlinkEnd(10.0f);
+    if (page != 0) {
+        page->KillTimerCB(0xCA);
+        page->SetInterval(0xCA, 16.67f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000A720, arg0);
+        D_000224E4 = 500;
+        page->SetInterval(0x1F8, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00003FB4, arg0);
+    }
+}
+#endif
+
+#if FW_VERSION == 150
+extern "C" s32 D_000224E4;
+extern "C" void func_00003FB4(paf::PhWidget *w, paf::PhTimer *t, s32 id, SuPageCtx *ctx);
+
+extern "C" void func_00003EAC(SuPageCtx *arg0, s32 mode) {
+    if (arg0 == 0) {
+        return;
+    }
+    paf::PhWidget *page = (paf::PhWidget *) arg0->host->GetView24()->PageRoot(D_0001F5DC);
+    if (page != 0) {
+        func_00004974(page, arg0, 0);
+    }
+    arg0->unk2C->unk10 = 0;
+    paf::PhXmList *list = arg0->list;
+    list->SetOtherItemAlpha(0.0f, 200.0f, 0.0f);
+    arg0->list->SetKeyMask(0x11);
+    arg0->list->BlinkEnd(10.0f);
+    if (page != 0) {
+        page->KillTimerCB(0xCA);
+        page->SetInterval(0xCA, 16.67f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000A720, arg0);
+        D_000224E4 = 500;
+        page->SetInterval(0x1F8, 16.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_00003FB4, arg0);
+    }
+}
 #endif
 
 #if FW_VERSION == 152
