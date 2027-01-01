@@ -2449,8 +2449,8 @@ INCLUDE_ASM("nonmatchings/video_plugin_000214F0", func_00021EDC);
 #endif
 
 #if FW_VERSION < 201
-void func_00021F04(Mp4StreamCtx *arg0) {
-    func_00025B5C((s32) (arg0->tracks[arg0->trackIdx].unkC));
+s32 func_00021F04(Mp4StreamCtx *arg0) {
+    return func_00025B5C((s32) (arg0->tracks[arg0->trackIdx].unkC));
 }
 #endif
 
@@ -3977,7 +3977,7 @@ extern "C" s32 func_00023924(Obj24738 *obj) {
             if (obj->err != 0) {
                 return 10;
             }
-            if (s18 != ((s32 (*)(void *)) func_00021F04)(obj) &&
+            if (s18 != func_00021F04((Mp4StreamCtx *) obj) &&
                 s1C != ((s32 (*)(void *)) func_00021F2C)(obj)) {
                 return 10;
             }

@@ -1792,13 +1792,22 @@ public:
     s32 m58;
     Cx_00043A98 m5C;
     u8 pad44[0x4C - 0x38 - sizeof(Cx_00043A98)];
-    s32 m70;
-    u8 m74;
-    u8 pad51[0x1F];
-    s32 m88;
-    s32 m8C;
+    volatile s32 m70;           /* set while a request is being read */
+    volatile u8 m74;            /* stop request */
+    u8 pad51[3];
+    volatile s32 fd;
+    s32 curPos;                 /* the request being read */
+    s32 curLen;
+    s32 curNext;
+    s32 reqPos;                 /* the next request */
+    s32 reqLen;
+    s32 reqNext;
+    volatile s32 m88;           /* number of the last request, in the upper half */
+    volatile s32 m8C;           /* number of the request being read */
     Class_00045218();
     virtual ~Class_00045218();
+    void *GetRingBuf() { return m54; }
+    void Run43A00();
     s32 Method_3EE18();
 };
 #else
@@ -5523,7 +5532,7 @@ void func_00021E8C(Mp4StreamCtx *arg0);
 #endif
 void func_00021EB4(Mp4StreamCtx *arg0);
 void func_00021EDC(Mp4StreamCtx *arg0);
-void func_00021F04(Mp4StreamCtx *arg0);
+s32 func_00021F04(Mp4StreamCtx *arg0);
 void func_00021F2C(Mp4StreamCtx *arg0);
 void func_00021FC4(Mp4StreamCtx *arg0);
 void func_00021FEC(Mp4StreamCtx *arg0, s32 arg1);
@@ -6505,7 +6514,11 @@ void func_00039CB0(VideoListHead *arg0);
 s32 func_00039D7C(char *);
 void func_0003A01C(s32 arg0);
 void func_0003A028(struct Obj3A028 *obj);
+#if FW_VERSION >= 150
+void func_0003A110(struct Engine41E64 *obj);
+#else
 s32 func_0003A110(struct Obj3A110 *obj, s32, s32, s32);
+#endif
 #if FW_VERSION < 201
 struct Obj3A400;
 void func_0003A400(struct Obj3A400 *, s32, s32, u32);
@@ -6569,7 +6582,7 @@ s32 func_0003E6BC(void);
 s32 func_0003E6C4(void);
 s32 func_0003E6CC(void);
 s32 func_0003E6D4(void);
-void func_0003E798(struct EngineState *, s32, s32, u32);
+void func_0003E798(struct Engine41E64 *, s32, s32, u32);
 void func_0003EA2C(s32 arg0);
 void func_0003EA90(VideoMainObj *arg0);
 s32 func_0003EAEC(s32, s32);
