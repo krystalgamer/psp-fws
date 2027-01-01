@@ -2874,9 +2874,63 @@ extern "C" void func_00001EA8(paf::PhWidget *w, const char *name, VWStr *str) {
 INCLUDE_ASM("nonmatchings/osk_plugin", func_00001EA8);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 260
-INCLUDE_ASM("nonmatchings/osk_plugin", func_00001F14);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" void func_000014CC(s32 arg0);
+extern "C" void func_000068F4(OskEdit *o, s32 language);
+extern "C" void func_00001F14(SceUtilityOskParams *param, u32 idx)
+{
+    if (D_0000F168->data[idx].lines >= 2) {
+        D_0000F291 = 1;
+    } else {
+        D_0000F291 = 0;
+    }
+    func_000014CC(0);
+    if (idx >= param->dataCount || param->data == 0) {
+        return;
+    }
+    s32 maxLen = __builtin_allegrex_max(D_0000F168->data[idx].outTextLimit, 0);
+    s32 bufLen = D_0000F168->data[idx].outTextLength;
+    bufLen = __builtin_allegrex_max(bufLen, 0);
+    if (maxLen == 0) {
+        s32 m = bufLen - 1;
+        maxLen = 0x200;
+        if (m < 0x200) {
+            maxLen = m;
+        }
+    } else {
+        maxLen = __builtin_allegrex_min(maxLen, bufLen - 1);
+    }
+    D_0000F144->unk480 = maxLen;
+    if (__builtin_expect(param->data[idx].inText != 0, 0)) {
+        u16 *inText = param->data[idx].inText;
+        VWStr s;
+        s.Assign(inText);
+        func_0000A064(D_0000F144, &s);
+    }
+    if (__builtin_expect(param->data[idx].desc != 0, 0)) {
+        func_00000750(idx);
+    }
+    D_0000F144->unk434 = D_0000F168->data[idx].inputType;
+    func_000068F4(D_0000F144, D_0000F168->data[idx].language);
+    s32 lines = __builtin_allegrex_min(D_0000F168->data[idx].lines, 50);
+    D_0000F144->unk474_150 = (lines < 2);
+    D_0000F144->unk474 = lines;
+    if (lines <= 0) {
+        D_0000F144->unk474 = 1;
+    }
+    if (__builtin_expect((D_0000F168->data[idx].unk00 & 1) != 0, 0)) {
+        D_0000F144->unk47C = 1;
+    } else {
+        D_0000F144->unk47C = 0;
+    }
+}
+#endif
 
+#if FW_VERSION >= 201 && FW_VERSION < 260
+INCLUDE_ASM("nonmatchings/osk_plugin", func_00001F14);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 260
 void func_00001B34(void) {
     sce_paf_private_strcmp();
 }
@@ -3510,14 +3564,13 @@ INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011914);
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011920);
 
 INCLUDE_RODATA("nonmatchings/osk_plugin", D_00011F64);
-#endif
 
-#if FW_VERSION < 201
-#if FW_VERSION < 102
 #define OSK_ROOT D_0000F174
 #define OSK_REGION D_0000F17C
 #define OSK_REPEAT D_0000F148
-#elif FW_VERSION < 150
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" OskRepeat *D_000102D8;
 extern "C" void func_00005598(s32 arg0, s32 arg1);
 #define OSK_CLOSING_ D_00010450
@@ -3525,7 +3578,9 @@ extern "C" void func_00005598(s32 arg0, s32 arg1);
 #define OSK_REGION D_0000F17C
 #define OSK_REPEAT D_000102D8
 #define OSK_ANALOG D_000102E0
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" OskRepeat *D_00015F78;
 extern "C" s32 D_00015FA4;
 extern "C" void func_00005114(void *arg, s32 a, s32 b, s32 c, s32 x, s32 d);
@@ -3538,6 +3593,7 @@ extern "C" void func_00001F14(SceUtilityOskParams *param, u32 idx);
 #define OSK_ANALOG D_00015F80
 #endif
 
+#if FW_VERSION < 201
 /* helper names are ours */
 static inline paf::PhWidget *osk_find_widget(const char *name)
 {
@@ -3561,14 +3617,21 @@ static inline void osk_hide(paf::PhWidget *w)
         w->UpdateCameras();
     }
 }
+#endif
 
-#if FW_VERSION < 102
+#if FW_VERSION == 100
 void func_00001CF8(paf::PhWidget *root)
-#elif FW_VERSION < 150
+#endif
+
+#if FW_VERSION >= 102 && FW_VERSION < 150
 extern "C" void func_00001E04(paf::PhWidget *root)
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_000022FC(paf::PhWidget *root)
 #endif
+
+#if FW_VERSION < 201
 {
     OskWidget *key;
     paf::PhWidget *w;
@@ -3705,12 +3768,18 @@ extern "C" void func_000022FC(paf::PhWidget *root)
 #if FW_VERSION < 102
     v = D_0000F144 != NULL;
     if (v) {
+
         delete D_0000F144;
-    }
+    
+
+}
 #else
     if (D_0000F144 != NULL) {
+
         delete D_0000F144;
-    }
+    
+
+}
 #endif
     if (D_0000F140->FindWidget(D_000118AC) != NULL) {
 #if FW_VERSION < 102
@@ -3960,6 +4029,7 @@ INCLUDE_ASM("nonmatchings/osk_plugin", func_00003044);
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" void func_00003974(s32 arg);
+
 void func_00003340(OskWidget *w, s32 idx)
 {
     D_00016040 = D_0000F140->FindWidget(D_0000D528[idx].sw);
@@ -4050,9 +4120,6 @@ static inline bool OskIsMode(s32 mode, s32 a, s32 b)
 }
 
 /* index of the current label of a key kind: the shift, page and size keys show the mode they switch from */
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00003A34(s32 id)
 {
     s32 mode = D_00015FB0;
@@ -4803,17 +4870,19 @@ s32 func_000035CC(OskWidget *w, s32 key, void *arg) {
 }
 #endif
 
-#if FW_VERSION < 201
 #if FW_VERSION < 150
 #define OSK_KEY_COUNT 0x50
 #define OSK_CUR_KEY D_0000F158
 #define OSK_CUR_MODE D_0000F178
-#else
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 #define OSK_KEY_COUNT 0x70
 #define OSK_CUR_KEY D_00015F90
 #define OSK_CUR_MODE D_00015FB0
 #endif
 
+#if FW_VERSION < 201
 struct OskPal35EC {
     vec4 v[10];
 };
