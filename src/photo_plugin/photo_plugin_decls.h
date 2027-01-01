@@ -1044,6 +1044,7 @@ public:
     void SetPath(const char *s); /* = func_0001B180 */
 #endif
     virtual ~Class_00024FA8();
+    Str_0000389C GetPath() const { return Str_0000389C(name2); }
     void Cleanup();
     VStrN PathTailOf(const Str_0000389C *path);
 #if FW_VERSION < 150 || FW_VERSION >= 201
@@ -3134,8 +3135,13 @@ class Class_00024F70 : public Class_00024FA8 {
 public:
     Class_00024F70(Str_0000389C path);
     virtual ~Class_00024F70();
+#if FW_VERSION < 103 || FW_VERSION >= 201
     void ScanDir();
     void SortItems();
+#else
+    void ScanDir(s32 job);
+    void SortItems(s32 job);
+#endif
     void Cleanup(bool rescan);
     Arr_0000970C items;         /* +0x3C (+0x30 from 1.50; of PhOwned *) */
     Arr_0000970C items2;        /* +0x4C (of PhOwned *) */
@@ -3200,11 +3206,21 @@ public:
 };
 #endif
 
+/* in/out block of the memory stick driver's "read entry with long name" ioctl */
+typedef struct PhLongDirent {
+    struct PhIoDirent *dent;
+    u16 longName[256];
+    s32 useLongName;
+} PhLongDirent;
+
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00024EF0 is data (vptr = label - 8 + 8) */
 class Class_00024EF0 : public Class_00024F30 {
 public:
     Class_00024EF0(Str_0000389C path, s32 x);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    void Scan(s32 job);
+#endif
     virtual ~Class_00024EF0();
 };
 #endif

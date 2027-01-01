@@ -5,6 +5,14 @@
 #include "common.h"
 #include "photo_plugin_decls.h"
 
+#if FW_VERSION < 201
+extern Str_0000389C D_0002570C;     /* the photo folder below the root path */
+
+static inline void pushItem1AEE8(PArr_00018B30 *a, Class_00023FE0_v100 *v) {
+    func_0001E4A4(a, (const s32 *) &v);
+}
+#endif
+
 #if FW_VERSION >= 201
 Class_000316C0::~Class_000316C0() {
 }
@@ -1435,9 +1443,9 @@ extern "C" void func_0001AF78(void) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019544);
-
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_00019710);
+Class_00024F70::Class_00024F70(Str_0000389C path) : Class_00024FA8(path, 0), unk50(0) {
+    items.PushBack((s32) new Class_00025068(name2, (s32) this));
+}
 
 Class_00024F70::~Class_00024F70() {
     Cleanup(false);
@@ -1483,7 +1491,66 @@ void func_0001BD20(PhTwoLists *o) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001B680);
+/* lists the photo folder: first its subfolders, then its JPG files (up to 1000 of each) */
+void Class_00024F70::ScanDir(s32 job) {
+    PhIoDirent dent;
+    PhIoStat st;
+    PhIoDirent *pd = &dent;
+    Str_0000389C dir = PhStrCat(GetPath(), D_0002570C);
+    u8 priv[0x110];
+    s32 fd;
+
+    dent.d_private = priv;
+    fd = sceIoDopen(dir.buf);
+    if (fd >= 0) {
+        while (sceIoDread(fd, pd) > 0) {
+            Str_0000389C name(pd->d_name);
+            Str_0000389C full = PhStrCat(dir + D_00024E80, name);
+            st = pd->d_stat;
+            if (PH_JOB_CANCELED(job)) {
+                sceIoDclose(fd);
+                return;
+            }
+            if ((st.st_mode & 0x1000) != 0 && name != D_00023F40 && name != D_00024E88) {
+                items.PushBack((s32) new Class_00024EF0(full, (s32) this));
+            }
+            if (items.Size() >= 1000) {
+                break;
+            }
+        }
+        sceIoDclose(fd);
+    }
+    fd = sceIoDopen(dir.buf);
+    if (fd >= 0) {
+        while (sceIoDread(fd, pd) > 0) {
+            Str_0000389C name(pd->d_name);
+            Str_0000389C full = PhStrCat(dir + D_00024E80, name);
+            st = pd->d_stat;
+            if (PH_JOB_CANCELED(job)) {
+                sceIoDclose(fd);
+                return;
+            }
+            if ((st.st_mode & 0x2000) != 0) {
+                const char *ext = (const char *) pd->d_private;
+
+                ext += sce_paf_private_strlen((s32) ext);
+                ext -= 3;
+                if (sce_paf_private_strncmp(ext, D_00023F44, 3) == 0) {
+                    items2.PushBack((s32) new Class_00023FE0_v100((Class_00024FE0 *) new Class_000250D0(full), (s32) this));
+                }
+            }
+            if (items2.Size() >= 1000) {
+                break;
+            }
+        }
+        sceIoDclose(fd);
+    }
+    if (PH_JOB_CANCELED(job)) {
+        sceIoDclose(fd);
+        return;
+    }
+    unk28 = 2;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1572,13 +1639,135 @@ extern "C" s32 func_0001C51C(PhTwoLists *o, u32 i) {
 }
 #endif
 
+#if FW_VERSION < 201
+struct V1C594 {
+    virtual void v0(); virtual void v4(); virtual void v8();
+#if FW_VERSION < 150
+    virtual void vC();
+#endif
+    virtual s32 v10();
+};
+struct Iter1C594 {
+    V1C594 **p;
+    Iter1C594() : p(0) {}
+    Iter1C594(V1C594 **x) : p(x) {}
+    ~Iter1C594() {}
+    Iter1C594 &operator++() { p++; return *this; }
+    Iter1C594 operator+(s32 n) const { Iter1C594 a(*this); a.p += n; return Iter1C594(a.p); }
+    bool operator!=(const Iter1C594 &o) const { return p != o.p; }
+    V1C594 *operator*() const { return *p; }
+};
+typedef Iter1C594 (*Erase1C594Fn)(void *, Iter1C594, Iter1C594);
+struct Vec1C594 {
+    V1C594 **data;
+    s32 count;
+    s32 cap;
+    s32 unkC;
+    Iter1C594 begin() { return Iter1C594(data); }
+    Iter1C594 end() { return Iter1C594(data + count); }
+    Iter1C594 erase(Iter1C594 pos) {
+        return ((Erase1C594Fn)func_0001E278)(this, pos, pos + 1);
+    }
+};
+struct Obj1C594 {
+#if FW_VERSION < 150
+    u8 pad0[0x3C];
+#else
+    u8 pad0[0x30];
+#endif
+    Vec1C594 vec3C;
+    Vec1C594 vec4C;
+    void EraseItem(V1C594 *item);
+};
+#endif
+
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C594);
+/* drops and destroys a folder or a file */
+void Obj1C594::EraseItem(V1C594 *item) {
+    Obj1C594 *self = this;
+    if (item->v10() == 1) {
+        for (Iter1C594 it = self->vec3C.begin(); it != self->vec3C.end(); ++it) {
+            if (*it == item) {
+                self->vec3C.erase(it);
+                item->v4();
+                break;
+            }
+        }
+    } else if (item->v10() == 0) {
+        for (Iter1C594 it = self->vec4C.begin(); it != self->vec4C.end(); ++it) {
+            V1C594 *p = *it;
+            if (p == item) {
+                self->vec4C.erase(it);
+                p->v4();
+                break;
+            }
+        }
+    }
+}
+#endif
+
+#if FW_VERSION < 201
+struct Arr1A384 : public Arr_0000970C {
+    s32 &operator[](u32 idx) { return ((s32 *)data)[idx]; }
+};
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION == 103
+#define PH_NAME_CMP func_0001C104
+#else
+#define PH_NAME_CMP func_0001C978
+#endif
+extern "C" s32 PH_NAME_CMP(const void *a, const void *b);
+extern "C" s32 func_0001CA08(const void *a, const void *b);
+/* sorts the folders (the root stays first) by name and the files by date; job: the scan job, which may be canceled */
+void Class_00024F70::SortItems(s32 job) {
+    Arr1A384 *a1 = (Arr1A384 *)&items;
+    u32 n1 = (u32)a1->count;
+    s32 tmp1[n1];
+    if (n1 >= 2) {
+        for (u32 i = 0; i < n1; i++) {
+            tmp1[i] = items.Word(i);
+            if (PH_JOB_CANCELED(job)) {
+                return;
+            }
+        }
+        sce_paf_private_qsort(&tmp1[1], n1 - 1, 4, PH_NAME_CMP);
+        if (PH_JOB_CANCELED(job)) {
+            return;
+        }
+        a1->Clear();
+        for (u32 i = 0; i < n1; i++) {
+            a1->PushBack(tmp1[i]);
+            if (PH_JOB_CANCELED(job)) {
+                return;
+            }
+        }
+    }
+    if (PH_JOB_CANCELED(job)) {
+        return;
+    }
+    Arr1A384 *a2 = (Arr1A384 *)&items2;
+    u32 n2 = (u32)a2->count;
+    if (n2 != 0) {
+        s32 tmp2[n2];
+        for (u32 i = 0; i < n2; i++) {
+            tmp2[i] = items2.Word(i);
+        }
+        sce_paf_private_qsort(tmp2, n2, 4, func_0001CA08);
+        a2->Clear();
+        for (u32 i = 0; i < n2; i++) {
+            a2->PushBack(tmp2[i]);
+        }
+    }
+    if (PH_JOB_CANCELED(job)) {
+        return;
+    }
+    unk28 = 4;
+}
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C6EC);
-
 struct Job1C92C {
     virtual void v0();
     virtual void v4();
@@ -1590,10 +1779,6 @@ extern "C" s32 func_0001C0B8(void) {
     }
     return 1;
 }
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001C6EC);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1623,11 +1808,24 @@ static inline s32 PhStrCmp(const char *a, const char *b) {
 static inline s32 PhCompareName(PhNamed *a, PhNamed *b) {
     return PhStrCmp(a->GetName().buf, b->GetName().buf);
 }
-extern "C" s32 func_0001C104(PhNamed **a, PhNamed **b) {
-    return PhCompareName(*a, *b);
+extern "C" s32 func_0001C104(const void *a, const void *b) {
+    return PhCompareName(*(PhNamed **) a, *(PhNamed **) b);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CA08);
+extern "C" s32 func_0001CA08(const void *a, const void *b) {
+    PhNamed *pa = *(PhNamed **) a;
+    PhNamed *pb = *(PhNamed **) b;
+    Quad qa = func_0001A6C8(pa);
+    Quad qb = func_0001A6C8(pb);
+
+    if (func_00018CFC((PhotoDateTime *)&qa, (PhotoDateTime *)&qb) != 0) {
+        return -1;
+    }
+    if (func_00018CFC((PhotoDateTime *)&qb, (PhotoDateTime *)&qa) != 0) {
+        return 1;
+    }
+    return PhCompareName(pa, pb);
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
@@ -1642,11 +1840,24 @@ static inline s32 PhStrCmp(const char *a, const char *b) {
 static inline s32 PhCompareName(Named1C978 *a, Named1C978 *b) {
     return PhStrCmp(a->GetName().buf, b->GetName().buf);
 }
-extern "C" s32 func_0001C978(Named1C978 **a, Named1C978 **b) {
-    return PhCompareName(*a, *b);
+extern "C" s32 func_0001C978(const void *a, const void *b) {
+    return PhCompareName(*(Named1C978 **) a, *(Named1C978 **) b);
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CA08);
+extern "C" s32 func_0001CA08(const void *a, const void *b) {
+    Named1C978 *pa = *(Named1C978 **) a;
+    Named1C978 *pb = *(Named1C978 **) b;
+    Quad qa = func_0001A6C8(pa);
+    Quad qb = func_0001A6C8(pb);
+
+    if (func_00018CFC((PhotoDateTime *)&qa, (PhotoDateTime *)&qb) != 0) {
+        return -1;
+    }
+    if (func_00018CFC((PhotoDateTime *)&qb, (PhotoDateTime *)&qa) != 0) {
+        return 1;
+    }
+    return PhCompareName(pa, pb);
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -1825,7 +2036,50 @@ INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CAA4);
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001D1E4);
+/* lists a folder's JPG files (up to 1000) */
+void Class_00024EF0::Scan(s32 job) {
+    PhIoDirent dent;
+    PhIoStat st;
+    u8 priv[0x110];
+    PhIoDirent *pd = &dent;
+    s32 fd;
+
+    dent.d_private = priv;
+    if ((fd = sceIoDopen(GetPath().buf)) >= 0) {
+        PhLongDirent ld;
+
+        ld.dent = pd;
+        ld.longName[0] = 0;
+        ld.useLongName = 1;
+        while (sceIoIoctl(fd, 0x02425051, &ld, sizeof(ld), NULL, 0) > 0) {
+            const char *shortName = (const char *) pd->d_private;
+            Str_0000389C full = PhStrCat(GetPath() + D_00024E80, Str_0000389C(shortName));
+            st = pd->d_stat;
+            if (PH_JOB_CANCELED(job)) {
+                sceIoDclose(fd);
+                return;
+            }
+            if ((st.st_mode & 0x2000) != 0) {
+                if (func_000186EC(full) == 2) {
+                    Class_00023FE0_v100 *f = new Class_00023FE0_v100((Class_00024FE0 *) new Class_00025020(full), (s32) this);
+                    if (ld.longName[0] != 0) {
+                        f->SetName(ld.longName);
+                    }
+                    pushItem1AEE8((PArr_00018B30 *) &items, f);
+                }
+            }
+            if (items.Size() >= 1000) {
+                break;
+            }
+        }
+        sceIoDclose(fd);
+    }
+    if (PH_JOB_CANCELED(job)) {
+        sceIoDclose(fd);
+        return;
+    }
+    unk28 = 2;
+}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
@@ -2347,8 +2601,6 @@ Class_00024F70::~Class_00024F70() {
 static inline bool PhJobCanceled(void *job) {
     return job != NULL && Job_isCanceled(job) != 0;
 }
-
-extern Str_0000389C D_0002570C;     /* the photo folder below the root path */
 #endif
 
 #if FW_VERSION == 100
@@ -2408,41 +2660,6 @@ s32 func_0001C51C(PhTwoLists *o, u32 i) {
 }
 #endif
 
-#if FW_VERSION < 201
-struct V1C594 {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC();
-    virtual s32 v10();
-};
-struct Iter1C594 {
-    V1C594 **p;
-    Iter1C594() : p(0) {}
-    Iter1C594(V1C594 **x) : p(x) {}
-    ~Iter1C594() {}
-    Iter1C594 &operator++() { p++; return *this; }
-    Iter1C594 operator+(s32 n) const { Iter1C594 a(*this); a.p += n; return Iter1C594(a.p); }
-    bool operator!=(const Iter1C594 &o) const { return p != o.p; }
-    V1C594 *operator*() const { return *p; }
-};
-typedef Iter1C594 (*Erase1C594Fn)(void *, Iter1C594, Iter1C594);
-struct Vec1C594 {
-    V1C594 **data;
-    s32 count;
-    s32 cap;
-    s32 unkC;
-    Iter1C594 begin() { return Iter1C594(data); }
-    Iter1C594 end() { return Iter1C594(data + count); }
-    Iter1C594 erase(Iter1C594 pos) {
-        return ((Erase1C594Fn)func_0001E278)(this, pos, pos + 1);
-    }
-};
-struct Obj1C594 {
-    u8 pad0[0x3C];
-    Vec1C594 vec3C;
-    Vec1C594 vec4C;
-    void EraseItem(V1C594 *item);
-};
-#endif
-
 #if FW_VERSION == 100
 void Obj1C594::EraseItem(V1C594 *item) {
     Obj1C594 *self = this;
@@ -2462,12 +2679,6 @@ void Obj1C594::EraseItem(V1C594 *item) {
         }
     }
 }
-#endif
-
-#if FW_VERSION < 201
-struct Arr1A384 : public Arr_0000970C {
-    s32 &operator[](u32 idx) { return ((s32 *)data)[idx]; }
-};
 #endif
 
 #if FW_VERSION == 100
@@ -2629,10 +2840,6 @@ extern const char D_00023F50[];
 
 static inline Str_0000389C phSubStr(const Str_0000389C &s, s32 pos, s32 n) {
     return PhSub(&s, pos, n);
-}
-
-static inline void pushItem1AEE8(PArr_00018B30 *a, Class_00023FE0_v100 *v) {
-    func_0001E4A4(a, (const s32 *) &v);
 }
 
 struct Dir1AEE8 : public Class_00024FA8 {
@@ -2932,10 +3139,6 @@ extern const char D_00023F50[];
 
 static inline Str_0000389C phSubStr(const Str_0000389C &s, s32 pos, s32 n) {
     return PhSub(&s, pos, n);
-}
-
-static inline void pushItem1AEE8(PArr_00018B30 *a, Class_00023FE0_v100 *v) {
-    func_0001E4A4(a, (const s32 *) &v);
 }
 
 struct Dir1AEE8 : public Class_00024FA8 {
