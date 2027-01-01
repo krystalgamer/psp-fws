@@ -70,7 +70,85 @@ INCLUDE_ASM("nonmatchings/vshmain_c1", func_00006B9C);
 
 INCLUDE_ASM("nonmatchings/vshmain_c1", func_00006E54);
 
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000717C);
+#if FW_VERSION >= 150 && FW_VERSION < 152
+extern "C" void func_0000A71C(s32);
+extern "C" s32 func_00016208(Unk_D_0003089C *m, s32 id, s32 column);
+extern "C" const char D_0001D65C[];
+/* back in the bar: open the inserted disc if it was waited for */
+extern "C" void func_0000717C(void) {
+    func_0001228C(D_0003089C, 0);
+    func_0000E204(D_0003089C, 0);
+    D_0003089C->xmbar->SetFocus(0, 0);
+    if (D_0003089C->unk28 == D_0003089C->unkB8->unk60()) {
+        if (D_0003089C->disc.unk102_8 & 0x400) {
+            if (func_00016208(D_0003089C, 14, 3) >= 0) {
+                func_00007CF0(8, 0);
+                if (D_0003089C->unk55 == 0) {
+                    D_00020E80->PageActivate(D_0001D65C);
+                }
+            }
+        } else if (D_0003089C->disc.unk102_8 & 0x200) {
+            if (func_00016208(D_0003089C, 11, 2) >= 0) {
+                func_00007CF0(6, 3);
+                if (D_0003089C->unk55 == 0) {
+                    D_00020E80->PageActivate(D_0001D65C);
+                }
+            }
+        } else {
+            float time = 200.0f;
+            D_0003089C->xmbar->SetTopAlpha(1.0f, time, 0.0f);
+            func_0000A71C(12);
+        }
+    } else {
+        float time = 200.0f;
+        D_0003089C->xmbar->SetTopAlpha(1.0f, time, 0.0f);
+        func_0000A71C(12);
+    }
+}
+#else
+extern "C" void func_0000A71C(s32);
+extern "C" s32 func_00016208(Unk_D_0003089C *m, s32 id, s32 column);
+extern "C" const char D_0001D65C[];
+/* back in the bar: open the inserted disc if it was waited for */
+extern "C" void func_0000717C(void) {
+    func_0001228C(D_0003089C, 0);
+    func_0000E204(D_0003089C, 0);
+    D_0003089C->xmbar->SetFocus(0, 0);
+    if (D_0003089C->unk28 == D_0003089C->unkB8->unk60()) {
+        if (D_0003089C->disc.unk102_8 & 0x400) {
+            if (func_00016208(D_0003089C, 14, D_0003089C->disc.unk102_50 == 8 ? 2 : 3) >= 0) {
+                func_00007CF0(8, 0);
+                if (D_0003089C->unk55 == 0) {
+                    D_00020E80->PageActivate(D_0001D65C);
+                }
+                return;
+            }
+        } else if (D_0003089C->disc.unk102_8 & 0x200) {
+            if (func_00016208(D_0003089C, 11, 2) >= 0) {
+                func_00007CF0(6, 3);
+                if (D_0003089C->unk55 == 0) {
+                    D_00020E80->PageActivate(D_0001D65C);
+                }
+                return;
+            }
+            if (func_00016208(D_0003089C, 13, 2) >= 0) {
+                func_00007CF0(7, 3);
+                if (D_0003089C->unk55 == 0) {
+                    D_00020E80->PageActivate(D_0001D65C);
+                }
+                return;
+            }
+        }
+    }
+    paf::PhXmBar *bar = D_0003089C->xmbar;
+    float time = 200.0f;
+    bar->SetTopAlpha(1.0f, time, 0.0f);
+    func_0000A71C(12);
+    if (func_00015B4C(D_0003089C) != 0 && D_0003089C->unkB8->unk58() != 0) {
+        D_0003089C->xmbar->SetTimeout(0x6F, 1000.0f, func_00009D4C, 0);
+    }
+}
+#endif
 
 INCLUDE_RODATA("nonmatchings/vshmain_c1", D_0001790C);
 
@@ -522,7 +600,110 @@ void func_0000FE28(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/vshmain_c1", func_0000FE28);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" const char D_0001D770[];
+/* keys on the bar: 5 and 6 (moved) run the focused column, 7 and 0x50 decide the focused item */
+void func_0000FE28(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
+    u32 key = ev->unk8;
+    if ((key >> 8) & 0x80) {
+        return;
+    }
+    switch (key & 0xFF) {
+    case 0: case 1: case 2: case 3: case 4:
+        break;
+    case 5: case 6:
+        if (D_0003089C->unk58 > 0) {
+            return;
+        }
+        func_00007BC8(D_0003089C->unk50);
+        break;
+    case 7:
+    case 0x50:
+        if (D_0003089C->unk58 > 0) {
+            return;
+        }
+        VmBarItem *item = func_0000CB1C(D_0003089C);
+        if (item != 0 && item->unk14 >= 0) {
+            if (item->unk18_102 && item->unk0 == 10) {
+                D_0003089C->unk5C->PlaySound(D_0001D770);
+            }
+            s32 a = func_000163A0(D_0003089C);
+            func_00007CF0(a, func_00016510(D_0003089C));
+        }
+        break;
+    }
+}
+#else
+#if FW_VERSION == 102
+extern "C" void func_0000726C_v102(s32 kind);
+extern "C" void func_000074D0(s32 kind, s32 item);
+extern "C" const char D_0001A808[];
+/* keys on the bar: 5 and 6 (moved) run the focused column, 7 and 0x50 decide the focused item */
+void func_0000FE28(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
+    u32 key = ev->unk8;
+    if ((key >> 8) & 0x80) {
+        return;
+    }
+    switch (key & 0xFF) {
+    case 5: case 6:
+        if (D_0003089C->unk58 > 0) {
+            return;
+        }
+        func_0000726C_v102(D_0003089C->unk50);
+        break;
+    case 7:
+    case 0x50:
+        if (D_0003089C->unk58 > 0) {
+            return;
+        }
+        VmBarItem *item = func_0000A82C(D_0003089C);
+        if (item != 0 && item->unk14 >= 0) {
+            if (item->unk18_102) {
+                D_0003089C->unk5C->PlaySound(D_0001A808);
+            }
+            s32 a = func_000163A0(D_0003089C);
+            func_000074D0(a, func_00016510(D_0003089C));
+        }
+        break;
+    }
+}
+#else
+extern "C" void func_0000730C(s32 kind);
+extern "C" void func_000074D0(s32 kind, s32 item);
+extern "C" const char D_0001A808[];
+/* keys on the bar: 5 and 6 (moved) run the focused column, 7 and 0x50 decide the focused item */
+void func_0000FE28(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
+    u32 key = ev->unk8;
+    if ((key >> 8) & 0x80) {
+        return;
+    }
+    switch (key & 0xFF) {
+    case 0: case 1: case 2: case 3: case 4:
+        break;
+    case 5: case 6:
+        if (D_0003089C->unk58 > 0) {
+            return;
+        }
+        func_0000730C(D_0003089C->unk50);
+        break;
+    case 7:
+    case 0x50:
+        if (D_0003089C->unk58 > 0) {
+            return;
+        }
+        VmBarItem *item = func_0000A82C(D_0003089C);
+        if (item != 0 && item->unk14 >= 0) {
+            if (item->unk18_102 && item->unk0 == 10) {
+                D_0003089C->unk5C->PlaySound(D_0001A808);
+            }
+            s32 a = func_000163A0(D_0003089C);
+            func_000074D0(a, func_00016510(D_0003089C));
+        }
+        break;
+    }
+}
+#endif
+#endif
 #endif
 
 #if FW_VERSION == 103

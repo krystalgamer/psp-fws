@@ -471,68 +471,14 @@ extern "C" void func_00009D58(Unk_D_0003089C *m) {
 }
 #endif
 
-#if FW_VERSION == 152
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E158);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E18C);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001DF20);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A590);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A5D4);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A5EC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A600);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A66C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A678);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A688);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A694);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6A4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6B8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001DFE4);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6F0);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A718);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A728);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000182A8);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A738);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000182EC);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A754);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A77C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E100);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E12C);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E144);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A848);
-
-INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A864);
+#if FW_VERSION >= 102 && FW_VERSION < 201
+/* ask for the parental lock password (`dialog`: what it is for) before running a menu entry */
+static inline s32 AskPassword(Unk_D_0003089C *m, s32 kind, s32 state, s32 dialog) {
+    m->unk3C = kind;
+    m->unk40 = state;
+    func_0000726C(dialog);
+    return -0x7D5;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -1116,7 +1062,162 @@ extern "C" s32 func_0000A548(Unk_D_0003089C *m, s32 col, s32 idx) {
     return (*it)->unk18;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000A620);
+#if FW_VERSION >= 150 && FW_VERSION < 152
+/* the bar item a disc-dependent menu entry leads to, -1 if its content is missing */
+s32 func_0000A620(Unk_D_0003089C *m, s32 mode) {
+    switch (mode) {
+    case 0:
+        if (m->unk11E) {
+            return func_00016208(m, 10, 1);
+        }
+        goto none;
+    case 1:
+        if (m->unk11D && (m->disc.unk102_8 & 0x20)) {
+            return func_00016208(m, 11, 2);
+        }
+        goto none;
+    case 2:
+        if (m->unk11E) {
+            return func_00016208(m, 12, 2);
+        }
+        goto none;
+    case 3:
+        if (m->unk11D) {
+            return func_00016208(m, 13, 2);
+        }
+        goto none;
+    case 4:
+        if (m->unk11D && (m->disc.unk102_8 & 0x40)) {
+            return func_00016208(m, 14, 3);
+        }
+        goto none;
+    case 5:
+        if (m->unk11E) {
+            return func_00016208(m, 15, 3);
+        }
+        goto none;
+    case 6:
+        return func_00016208(m, 16, 4);
+    case 8:
+        if (m->unk11D && (m->disc.unk102_8 & 0x10)) {
+            return func_00016208(m, 18, 4);
+        }
+        goto none;
+    case 9:
+        if (m->unk11E) {
+            return func_00016208(m, 19, 4);
+        }
+        goto none;
+    case 10:
+        if (m->unk11D && (m->disc.unk102_8 & 0x80)) {
+            return func_00016208(m, 20, 4);
+        }
+        goto none;
+    case 7:
+    case 11:
+        return func_00016208(m, 17, 4);
+    default:
+        return -1;
+    }
+none:
+    return -1;
+}
+#else
+/* the bar item a disc-dependent menu entry leads to, -1 if its content is missing */
+s32 func_0000A620(Unk_D_0003089C *m, s32 mode) {
+    switch (mode) {
+    case 0:
+        if (m->unk11E) {
+            return func_00016208(m, 10, 1);
+        }
+        goto none;
+    case 1:
+        if (m->unk11D && (m->disc.unk102_8 & 0x20)) {
+            return func_00016208(m, 11, 2);
+        }
+        goto none;
+    case 2:
+        if (m->unk11E) {
+            return func_00016208(m, 12, 2);
+        }
+        goto none;
+    case 3:
+        if (m->unk11D) {
+            return func_00016208(m, 13, 2);
+        }
+        goto none;
+    case 4:
+        if (m->unk11D && (m->disc.unk102_8 & 0x40)) {
+            return func_00016208(m, 14, 2);
+        }
+        goto none;
+    case 5:
+        if (m->unk11D && (m->disc.unk102_8 & 0x40)) {
+            return func_00016208(m, 14, 3);
+        }
+        goto none;
+    case 6:
+        if (m->unk11E) {
+            return func_00016208(m, 15, 3);
+        }
+        goto none;
+    case 7:
+        return func_00016208(m, 16, 4);
+    case 9:
+        if (m->unk11D && (m->disc.unk102_8 & 0x10)) {
+            return func_00016208(m, 18, 4);
+        }
+        goto none;
+    case 10:
+        if (m->unk11E) {
+            return func_00016208(m, 19, 4);
+        }
+        goto none;
+    case 11:
+        if (m->unk11D && (m->disc.unk102_8 & 0x80)) {
+            return func_00016208(m, 20, 4);
+        }
+        goto none;
+    case 8:
+    case 12:
+        return func_00016208(m, 17, 4);
+    default:
+        return -1;
+    }
+none:
+    return -1;
+}
+#endif
+
+#if FW_VERSION == 152
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E18C);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A590);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 152
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A5D4);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A5EC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A600);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A66C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A678);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A688);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A694);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6A4);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6B8);
+#endif
 
 extern "C" s32 func_00016208(Unk_D_0003089C *m, s32 key, s32 col) {
     s32 ret = -1010;
@@ -2189,9 +2290,121 @@ void func_0000C4DC(Unk_D_0003089C *m) {
     }
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F7B4);
+/* one line of the disc's version file: name, value and a third field */
+struct VmVersionEntry {
+    Str_00003E3C name;
+    Str_00003E3C value;
+    Str_00003E3C extra;
+};
+extern "C" void func_00005094(VmVersionEntry *e);
+extern "C" s32 sceVshCommonUtil_81B52E61(const char *s);
+static inline bool StrEq(const char *a, const char *b) {
+    return *a == *b && sce_paf_private_strcmp(a, b) == 0;
+}
+struct VmVersionFile {
+    VmVersionEntry entries[4];
+    VmVersionEntry &At(s32 i) { return entries[i]; }
+    bool Is(s32 i, const char *name) const { return StrEq(entries[i].name.buf, name); }
+};
+/* the system software version (read once from the "release" entry), -0x3ED if there is none */
+extern "C" s32 func_0000F7B4(Unk_D_0003089C *m) {
+    if (m->unk150_60 < 0) {
+        VmVersionFile file;
+        s32 i;
+        func_00005094(file.entries);
+        for (i = 0; i < 4; i++) {
+            if (file.Is(i, "release")) {
+                break;
+            }
+        }
+        if (i < 4) {
+            m->unk150_60 = sceVshCommonUtil_81B52E61(file.At(i).value.buf);
+        } else {
+            m->unk150_60 = -0x3ED;
+        }
+    }
+    return m->unk150_60;
+}
+#endif
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_0000F8FC);
+#if FW_VERSION >= 150 && FW_VERSION < 201
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A6F0);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A718);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A728);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000182A8);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A738);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_000182EC);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A754);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A77C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E100);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E12C);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0001E144);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A848);
+
+INCLUDE_RODATA("nonmatchings/vshmain_c2", D_0002A864);
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
+
+extern "C" s32 func_0000F7B4(Unk_D_0003089C *m);
+extern "C" s32 func_00011938(Unk_D_0003089C *m, s32 kind);
+extern "C" s32 func_000119BC(Unk_D_0003089C *m, s32 kind);
+extern "C" void func_0000FA78(Unk_D_0003089C *m, s32 err, s32);
+/* the video application (states 3 and 4) is menu entry 7 and disc content 5 from 1.52 on */
+#if FW_VERSION == 152
+enum { VM_ENTRY_VIDEO = 7, VM_UMD_GAME_APP = 5 };
+#else
+enum { VM_ENTRY_VIDEO = 8, VM_UMD_GAME_APP = 4 };
+#endif
+/* whether opening the disc application `kind` in `state` must wait for the password dialog */
+extern "C" s32 func_0000F8FC(Unk_D_0003089C *m, s32 kind, s32 state) {
+    if (kind == 6 && (state == 2 || state == 3)) {
+        if (!func_00011938(m, 1)) {
+            func_0000FA78(m, 8, 0);
+            return -0x7D6;
+        }
+        if (!func_000119BC(m, 1)) {
+            return AskPassword(m, kind, state, 3);
+        }
+    } else if (kind == VM_ENTRY_VIDEO && (state == 3 || state == 4)) {
+        if (!func_00011938(m, 3)) {
+            func_0000FA78(m, 8, 0);
+            return -0x7D6;
+        }
+        if (!func_000119BC(m, 3)) {
+            return AskPassword(m, kind, state, 2);
+        }
+    } else if (kind == 8 && (state == 0 || state == 1)) {
+        if (!func_00011938(m, VM_UMD_GAME_APP)) {
+            func_0000FA78(m, 8, 0);
+            return -0x7D6;
+        }
+        if (!func_000119BC(m, VM_UMD_GAME_APP)) {
+            return AskPassword(m, kind, state, 2);
+        }
+    } else if (kind == 14 && state == 1) {
+        if (func_0000F7B4(m) > m->disc.unk150_6C) {
+            func_0000FA78(m, 10, 0);
+            return -0x7D2;
+        }
+        if (m->disc.unk150_6C == func_0000F7B4(m)) {
+            func_0000FA78(m, 9, 0);
+            return -0x7D2;
+        }
+    }
+    return 0;
+}
 
 extern "C" const char D_000182A8[], D_000182EC[], D_0001E100[], D_0001E12C[], D_0001E144[], D_0001E18C[], D_0002A5D4[], D_0002A66C[], D_0002A6F0[], D_0002A718[], D_0002A728[], D_0002A738[], D_0002A754[], D_0002A77C[], D_0002A848[], D_0002A864[];
 
@@ -2373,12 +2586,6 @@ s32 func_0000FD84(Unk_D_0003089C *m) {
 extern "C" s32 func_0000F3AC(Unk_D_0003089C *m, s32 kind);
 extern "C" void func_0000DC50(Unk_D_0003089C *m, s32 err, s32);
 /* remember what to open after the password dialog `dialog` */
-static inline s32 AskPassword(Unk_D_0003089C *m, s32 kind, s32 state, s32 dialog) {
-    m->unk3C = kind;
-    m->unk40 = state;
-    func_0000726C(dialog);
-    return -0x7D5;
-}
 
 
 
@@ -3001,7 +3208,29 @@ s32 func_00010DF4(void) {
     return 1;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_c2", func_00010DFC);
+/* whether the information panel may be opened now */
+extern "C" s32 func_00010DFC(Unk_D_0003089C *m) {
+    s32 ret = 0;
+    if (m->unk150_70 == 0) {
+        return ret;
+    }
+    if (m->unk54 == 0) {
+        return ret;
+    }
+    func_0001228C(m, 1);
+    if (func_0001228C(m, 0) != 0 || !m->unk56 || m->resume.valid) {
+        return 0;
+    }
+    if (m->unk55 != 0) {
+        return 0;
+    }
+    if (m->view->PageRoot(D_0002A678) == 0 && m->view->PageRoot(D_0002A66C) == 0) {
+        ret = 1;
+    } else {
+        ret = 0;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION == 100
