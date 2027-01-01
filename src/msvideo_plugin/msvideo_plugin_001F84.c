@@ -90,7 +90,7 @@ s32 func_000020D0(s32 mode) {
     switch (mode) {
     case 1:
         if (D_000496A4 != 0) {
-            func_0000C9E8(D_000496A4, 2);
+            func_0000C9E8((Unk_D_000663E8 *) D_000496A4, 2);
         }
         break;
     case 0:

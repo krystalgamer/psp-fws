@@ -2144,15 +2144,9 @@ void func_0000D8B0(struct ObjD8B0 *arg0, s32 a1) {
 }
 #endif
 
-#if FW_VERSION == 152
-void func_0000F258(MsvZoomCtrl *arg0) {
-    arg0->unk340 = 1;
-    arg0->zoomDirty = 0;
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 152
-void func_0000F280_v150(MsvZoomCtrl *arg0) {
+/* the size is no longer used; the caller still passes it */
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void func_0000F280_v150(MsvZoomCtrl *arg0, s32 width, s32 height, s32 unk588) {
     arg0->unk340 = 1;
     arg0->zoomDirty = 0;
 }
@@ -2168,7 +2162,7 @@ void func_0000F290(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION == 100
-void func_0000D944(MsvZoomCtrl *arg0, s32 arg1, s32 arg2) {
+void func_0000D944(MsvZoomCtrl *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_a2;
 
     var_a2 = 0;
@@ -2280,15 +2274,11 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_0000C8E0", D_00047120);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_0000C8E0", D_00062778);
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 /* the rows of the control panel: first and last button */
 struct Range_114B8 { s32 lo; s32 hi; };
 extern "C" const Range_114B8 D_00062788[3] = { { 0, 3 }, { 4, 11 }, { 12, 13 } };
 extern "C" const s32 D_000627A0 = 3; /* not referenced; presumably the number of rows */
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/msvideo_plugin_0000C8E0", D_00062788);
 #endif
 
 #if FW_VERSION < 201
@@ -2567,13 +2557,6 @@ struct Panel10A30 : public paf::PhHandler {
 static inline bool le_10964(s32 a, s32 b) { return a <= b; }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-/* the rows of the control panel: first and last button */
-struct Range_114B8 { s32 lo; s32 hi; };
-
-extern "C" const Range_114B8 D_00062788[3];
-#endif
-
 #if FW_VERSION < 201
 s32 Panel10A30::Method_10964(u32 idx) {
     if (idx >= 3) {
@@ -2688,7 +2671,7 @@ extern "C" const PanelPos10CF8 D_000627D4;
 /* places the buttons and links each one to its neighbours */
 #endif
 
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 void Panel10A30::Method_10CF8() {
     float w[3];
     PanelX10CF8 x = D_000627C8;
@@ -2723,10 +2706,6 @@ void Panel10A30::Method_10CF8() {
         m458 = m410[m44C]->GetPos(0, vec4(0.0f, 0.0f, 0.0f, 1.0f)).x;
     }
 }
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_0000C8E0", func_00010CF8);
 #endif
 
 #if FW_VERSION < 201

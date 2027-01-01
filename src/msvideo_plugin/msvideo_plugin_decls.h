@@ -3587,7 +3587,7 @@ struct Unk_D_000663E8 {
     paf::SurfaceRCPtr<paf::Surface> tex180;
     u8 pad184[0x10];
     paf::SurfaceRCPtr<paf::Surface> tex194;
-    u8 pad198[4];
+    s32 unk198;                 /* style 6 of PhAppear::ShadowRender before the movie */
     s32 unk19C;
 #endif
 #else
@@ -7431,9 +7431,9 @@ void func_00009C08(s32);
 #endif
 void func_00009E70(s32 arg0, s32 arg1, s32 arg2);
 #if FW_VERSION < 201
-M2C_UNK func_0000A2E4(MsvPageCtl *obj, s32, struct EvA2E4 *ev, M2C_UNK);
+void func_0000A2E4(MsvPageCtl *obj, s32, struct EvA2E4 *ev, M2C_UNK);
 #else
-M2C_UNK func_0000A2E4(s32, s32, M2C_UNK, M2C_UNK);
+void func_0000A2E4(s32, s32, M2C_UNK, M2C_UNK);
 #endif
 void func_0000A7B4(s32, s32, s32, s32);
 void func_0000A820(s32 arg0);
@@ -7471,7 +7471,7 @@ void func_0000C94C(void);
 void func_0000C994(void);
 void func_0000C9D8(s32 **arg0);
 #if FW_VERSION < 201
-s32 func_0000C9E8(MsvPageCtl *obj, s32);
+s32 func_0000C9E8(struct Unk_D_000663E8 *, s32);
 #else
 s32 func_0000C9E8(s32, s32);
 #endif
@@ -7497,7 +7497,7 @@ void func_0000D938(Unk_D_000663E8 *o, s32 mode);
 #else
 M2C_UNK func_0000D938(Unk_D_000663E8 *, M2C_UNK);
 #endif
-void func_0000D944(MsvZoomCtrl *arg0, s32 arg1, s32 arg2);
+void func_0000D944(MsvZoomCtrl *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_0000D9A0(MsvZoomCtrl *arg0);
 void func_0000D9D8(s32 a, s32 b);
 #if FW_VERSION < 201
@@ -7517,9 +7517,8 @@ s32 func_0000EB04(s32, s32, s32, s32, s32);
 void func_0000EB18(VideoStateObj *arg0, s32 arg1);
 s32 func_0000EC84(s32);
 void func_0000F1FC(struct Unk_func_0000F1FC_0 *arg0);
-void func_0000F258(MsvZoomCtrl *arg0);
 void func_0000F268(s32 **arg0);
-void func_0000F280_v150(MsvZoomCtrl *arg0);
+void func_0000F280_v150(MsvZoomCtrl *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_0000F290(s32, s32);
 s32 func_0000F2CC(void);
 s32 func_0000F384(void);
