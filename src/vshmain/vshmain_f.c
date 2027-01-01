@@ -242,25 +242,59 @@ s32 func_0001766C(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/vshmain_f", func_00017924);
+extern "C" void func_00017924(s32 a, s32 state) {
+    if (state >= 2) {
+        func_00014DF4(0);
+    }
+    func_00014DF4(1);
+    s32 ret = sceUmdActivate(1, &D_000193BC);
+    if (ret < 0) {
+        sce_paf_private_printf("sceUmdActivate failed - 0x%x\n", ret);
+    }
+}
 
 s32 func_000176C8(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_f", func_000176D0);
+extern "C" void func_000176D0(void) {
+    func_00014DF4(0);
+    s32 ret = sceUmdDeactivate(2, &D_000193BC);
+    if (ret < 0) {
+        sce_paf_private_printf("sceUmdDeactivate failed - 0x%x\n", ret);
+    }
+}
 
 INCLUDE_RODATA("nonmatchings/vshmain_f", D_0001C6A4);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_f", func_00017674);
+extern "C" bool D_0001E02C;
+extern "C" void func_00017674(void) {
+    func_00014DF4(1);
+    if (!D_0001E02C) {
+        if (sceUmdActivate(1, &D_000193BC) >= 0) {
+            D_0001E02C = true;
+        }
+    }
+}
 
 s32 func_000176C8(void) {
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/vshmain_f", func_000176D0);
+extern "C" bool D_0001E02C;
+extern "C" void func_000176D0(void) {
+    func_00014DF4(0);
+    if (D_0001E02C) {
+        s32 ret = sceUmdDeactivate(2, &D_000193BC);
+        if (ret < 0) {
+            sce_paf_private_printf("sceUmdDeactivate failed - 0x%x\n", ret);
+        } else {
+            D_0001E02C = false;
+        }
+    }
+}
 #endif
 
 #if FW_VERSION == 100
@@ -318,7 +352,13 @@ extern "C" void func_0001A328(s32 a, s32 b, s32 c, s32 result) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_f", func_00014E90);
+extern "C" void func_00014E90(s32 a, s32 b, s32 c, s32 result) {
+    s32 state = 2;
+    if (result >= 0) {
+        state = result;
+    }
+    func_00014DF4(state);
+}
 #endif
 
 #if FW_VERSION == 103
@@ -413,7 +453,13 @@ void func_00017C3C(s32 arg0) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_f", func_00017780);
+extern "C" bool D_0001E02C;
+extern "C" s32 func_00017780(s32 state) {
+    if (!D_0001E02C) {
+        return 0;
+    }
+    return func_00017978(state);
+}
 #endif
 
 #if FW_VERSION == 100
@@ -512,7 +558,13 @@ INCLUDE_ASM("nonmatchings/vshmain_f", func_0001A5B0);
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_f", func_00014EBC);
+extern "C" void func_00014EBC(s32 a, s32 b, s32 c, s32 result) {
+    s32 state = 2;
+    if (result >= 0) {
+        state = result;
+    }
+    func_00014DF4(state);
+}
 #endif
 
 #if FW_VERSION < 103
@@ -541,7 +593,27 @@ s32 func_00014EF0(s32 a, s32 kind) {
 #endif
 
 #if FW_VERSION == 102
-INCLUDE_ASM("nonmatchings/vshmain_f", func_00017860);
+extern "C" s32 func_00017780(s32 state);
+extern "C" void func_00017674(void);
+extern "C" void func_000176D0(void);
+extern "C" void (*D_0001E030)(s32);
+extern "C" s32 D_0001AAA4;
+/* UMD drive status callback: start the matching wait job */
+extern "C" s32 func_00017860(s32 a, u32 status) {
+    if (status & 0x20) {
+        Job_Start(1, func_0002427C, 0, -1, -1, (VmJobDoneFunc) func_00014E90);
+    } else if (D_0001AAA4 == 0 && (status & 2)) {
+        Job_Start(1, func_0001766C, 0, -1, -1, (VmJobDoneFunc) func_00017674);
+    } else if (D_0001AAA4 != 0 && (status & 1)) {
+        Job_Start(1, func_000176C8, 0, -1, -1, (VmJobDoneFunc) func_000176D0);
+    } else if ((status & 8) && sceUmdCheckMedium() > 0) {
+        Job_Start(1, func_00017780, 0, -1, -1, (VmJobDoneFunc) func_00014EBC);
+    } else if (D_0001E030 != 0) {
+        D_0001E030(D_0001AAA4);
+        D_0001E030 = 0;
+    }
+    return 0;
+}
 
 void func_0001795C(s32 arg0) {
     sceIoClose(arg0);

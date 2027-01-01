@@ -2162,7 +2162,20 @@ void func_00012EB8(void) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 150
-INCLUDE_ASM("nonmatchings/vshmain_d2", func_00015544);
+extern "C" void func_000121C4(void);
+extern "C" void func_000122A4(void);
+/* the memory stick came or went */
+extern "C" void func_00015544(void *a, paf::PhEvent *ev) {
+    if (*(u16 *)&ev->type == 0x400) {
+        s32 cur = ev->unkC;
+        s32 old = ev->unk10;
+        if (old != 1 && cur == 1) {
+            func_000121C4();
+        } else if (old == 1 && cur != 1) {
+            func_000122A4();
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/vshmain_d2", func_000155B8);
 #endif

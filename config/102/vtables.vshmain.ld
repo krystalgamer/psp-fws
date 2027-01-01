@@ -88,3 +88,4 @@ sceVshCommonGui_5D36BCE6 = _ZN3vsh11ContentInfo4InfoEff;
 D_0002A558 = 0x0001B148;
 D_0002A564 = 0x0001B154;
 sceVshCommonGui_61A1FA3A = _ZN3vsh11ContentInfo4MenuEff;
+sceVshCommonGui_01B60A5C = _ZN3vsh11ContentInfo4HomeEff;

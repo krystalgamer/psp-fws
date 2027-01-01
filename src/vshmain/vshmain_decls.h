@@ -2819,7 +2819,7 @@ M2C_UNK PhiPostSystemEvent(M2C_UNK, s32, s32);
 #if FW_VERSION < 201
 #endif
 
-M2C_UNK func_00000000(...);
+void func_00000000(...);
 void func_0000010C(s32 arg);
 s32 func_000002B4(void);
 void func_000002DC(void);
@@ -3418,12 +3418,14 @@ s32 func_00014D84(s32 arg0);
 void func_00014D94(void);
 s32 func_00014DF4(s32 arg0);
 s32 func_00014E8C(void);
-#if FW_VERSION == 103
+#if FW_VERSION >= 102 && FW_VERSION < 150
 void func_00014E90(s32 a, s32 b, s32 c, s32 result);
 #else
 void func_00014E90(void);
 #endif
-#if FW_VERSION < 150
+#if FW_VERSION == 102
+void func_00014EBC(s32 a, s32 b, s32 c, s32 result);
+#elif FW_VERSION < 150
 s32 func_00014EBC(void);
 #else
 void func_00014EBC(s32 arg0);
@@ -3455,6 +3457,11 @@ enum VmUmdKind {
 struct VmEv7C5C {
     u8 pad0[0x10];
     s32 unk10;
+};
+struct VmPlayIface {
+    void *unk0;
+    void (*unk4)(void);
+    void (*unk8)(void);
 };
 struct VmPluginIface {
     void *unk0;
@@ -3916,7 +3923,7 @@ s32 vsh_4A619A1D(void);
 s32 vsh_51D34381(void);
 s32 vsh_54CD3AB7(void);
 void vsh_58925420(void);
-M2C_UNK vsh_595F8E64(...);
+void vsh_595F8E64(void);
 void vsh_5D6F4A0B(u8 arg0);
 void vsh_5F6E172F(void);
 void vsh_60EA90BF(VshMainObj *arg0);
