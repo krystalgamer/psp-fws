@@ -655,11 +655,7 @@ struct Mbox_func_000099E8 { s32 unk0; s32 count; u8 pad8[0x2C]; s32 val; bool fl
 u8 *func_00008668(void);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000939C);
-#endif
-
-#if FW_VERSION < 150
+#if FW_VERSION < 201
 #if FW_VERSION >= 103 && FW_VERSION < 201
 Class_00062608::Class_00062608(s32 arg1, s32 arg2) : Class_00062138_B(arg1, (s32) &D_000621C8, 1, 2), unk20(arg2), unk24(0), unk28(0), unk2C(-1), unk30(-1), unk34(0), unk35(0), unk50(0), unk54(0), unk58(0), unk59(0), unk5A(0), unk5B(0), unk5C_103(0) {
 #else
@@ -673,14 +669,14 @@ Class_00062608::Class_00062608(s32 arg1, s32 arg2) : Class_00062138_B(arg1, (s32
     unk1AC_103 = 0;
     unk1AD_103 = 0;
 #endif
-}
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_00009E70);
+    unk1B2_150 = 0;
+    unk1B4_150 = 0;
+    unk1B8_150 = 0;
+    unk1B9_150 = 0;
 #endif
+}
 
-#if FW_VERSION < 150
 Class_00062608::~Class_00062608() {
     D_000663E8 = 0;
     if (unk24 != 0) {
@@ -688,17 +684,7 @@ Class_00062608::~Class_00062608() {
         unk24 = 0;
     }
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", _ZN16Class_00062608_2D2Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", _ZN16Class_00062608_2D1Ev);
-
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", _ZN16Class_00062608_2D0Ev);
-#endif
-
-#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_000621C8);
 
 struct SurfPtrAD88 {
@@ -788,9 +774,7 @@ INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062590);
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062594);
 
 INCLUDE_RODATA("nonmatchings/msvideo_plugin_00008718", D_00062598);
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000AD88);
 #endif
 
@@ -1093,17 +1077,15 @@ struct ObjBE28 {
     paf::PhWidget *m28;
     void MoveList(float f);
 };
-#endif
 
-#if FW_VERSION < 150
 void ObjBE28::MoveList(float f) {
     ObjBE28 *self = this;
     if (self->m28 == 0) return;
     paf::View *v = (paf::View *)paf::View::Find(D_00062330);
     if (v == 0) return;
-    void *iface = v->GetInterface(1);
+    MvOsdIface *iface = (MvOsdIface *)v->GetInterface(1);
     if (iface == 0) return;
-    vec4 pos = (*(vec4 (**)(s32))((u8 *)iface + 0x24))(3);
+    vec4 pos = iface->unk24(3);
     if (f != 0.0f) {
         vec4 p2;
         p2.x = pos.x - 30.0f;
@@ -1115,15 +1097,15 @@ void ObjBE28::MoveList(float f) {
     } else {
         self->m28->SetPos(pos);
     }
-    (*(void (**)(s32))((u8 *)iface + 0x18))(1);
-}
-#endif
-
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000BE28);
+    float old = iface->unk18_150(f);
+    iface->unk18(1);
+    iface->unk18_150(old);
+#else
+    iface->unk18(1);
 #endif
+}
 
-#if FW_VERSION < 201
 struct Ev0BFB4 {
     s32 f0;
     u32 f4;
@@ -2101,11 +2083,25 @@ struct ObjB178 {
     paf::PhXmList *list;
     u8 pad2C[0x2C];
     bool b58;
+    u8 pad59[2];
+    bool b5B;
 };
 #endif
 
 #if FW_VERSION == 100
+extern "C" s32 func_0000D0D0(void);
+extern "C" void func_0000E98C(void);
+
 extern "C" void func_0000B178(ObjB178 *a) {
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    if (func_0000D0D0() == 0) {
+        func_00015A80();
+        func_0000E98C();
+        func_00002188(2);
+        a->b5B = true;
+        return;
+    }
+#endif
     if (a->list == 0 || a->p24 == 0) return;
     a->list->SetItemNum(a->p24->w10);
     if (a->p24->w10 == 0) {
@@ -2122,7 +2118,38 @@ extern "C" void func_0000B178(ObjB178 *a) {
 }
 #endif
 
+#if FW_VERSION == 103
+extern "C" s32 func_0000D0D0(void);
+
+extern "C" void func_0000E98C(void);
+
+extern "C" void func_0000B178(ObjB178 *a) {
 #if FW_VERSION >= 103 && FW_VERSION < 201
+    if (func_0000D0D0() == 0) {
+        func_00015A80();
+        func_0000E98C();
+        func_00002188(2);
+        a->b5B = true;
+        return;
+    }
+#endif
+    if (a->list == 0 || a->p24 == 0) return;
+    a->list->SetItemNum(a->p24->w10);
+    if (a->p24->w10 == 0) {
+        if (a->list != 0) {
+            a->list->SetItemNum(1);
+            a->list->vfunc6C(0x30, 4);
+            WStr6A14 tmp((const u16 *)scePaf_BB3CBD19(a->view, (s32)D_00046D64, -1));
+            a->list->vfuncB0(&tmp, 4);
+        }
+        a->b58 = true;
+    } else {
+        a->b58 = false;
+    }
+}
+#endif
+
+#if FW_VERSION >= 150 && FW_VERSION < 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_00008718", func_0000B178);
 #endif
 
@@ -2725,7 +2752,13 @@ struct PageB9D4 : public PageItemEFE4 {
         }
     }
 };
+#endif
+
+#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" void func_0000E98C(void);
+#endif
+
+#if FW_VERSION < 201
 extern "C" void func_00002188(s32);
 #endif
 

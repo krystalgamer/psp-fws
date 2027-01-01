@@ -460,10 +460,110 @@ void func_000176E0(void) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001773C);
+#if FW_VERSION == 150
+extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
 
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00017828);
+extern char D_00042AF8[];
+
+
+struct Class_00017430 {
+    s32 unk0;
+#if FW_VERSION >= 150
+    s32 unk04_150;
+#endif
+    u8 pad4[0x40];
+    char unk44[4];
+    char unk48[4];
+    char unk4C[4];
+    void *unk50[16];
+#if FW_VERSION >= 103
+    bool unk90;
+#endif
+    Class_00017430(s32 arg1, u32 arg2, u32 arg3, u32 arg4);
+};
+
+Class_00017430::Class_00017430(s32 arg1, u32 arg2, u32 arg3, u32 arg4) {
+    unk0 = arg1;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    unk04_150 = 0;
+#endif
+    sce_paf_private_sprintf(unk44, D_00042AF8, (arg2 >> 8) & 0xFF, arg2 & 0xFF);
+    sce_paf_private_sprintf(unk48, D_00042AF8, (arg3 >> 8) & 0xFF, arg3 & 0xFF);
+    sce_paf_private_sprintf(unk4C, D_00042AF8, (arg4 >> 8) & 0xFF, arg4 & 0xFF);
+    unk50[0] = 0;
+    unk50[1] = 0;
+    unk50[2] = 0;
+    unk50[3] = 0;
+    unk50[4] = 0;
+    unk50[5] = 0;
+    unk50[6] = 0;
+    unk50[7] = 0;
+    unk50[8] = 0;
+    unk50[9] = 0;
+    unk50[10] = 0;
+    unk50[11] = 0;
+    unk50[12] = 0;
+    unk50[13] = 0;
+    unk50[14] = 0;
+    unk50[15] = 0;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    unk90 = 0;
+#endif
+    D_0004AB60 = this;
+}
+#endif
+
+#if FW_VERSION == 152
+extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
+
+extern char D_00042AF8[];
+
+
+struct Class_00017430 {
+    s32 unk0;
+#if FW_VERSION >= 150
+    s32 unk04_150;
+#endif
+    u8 pad4[0x40];
+    char unk44[4];
+    char unk48[4];
+    char unk4C[4];
+    void *unk50[16];
+#if FW_VERSION >= 103
+    bool unk90;
+#endif
+    Class_00017430(s32 arg1, u32 arg2, u32 arg3, u32 arg4);
+};
+
+Class_00017430::Class_00017430(s32 arg1, u32 arg2, u32 arg3, u32 arg4) {
+    unk0 = arg1;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    unk04_150 = 0;
+#endif
+    sce_paf_private_sprintf(unk44, D_00042AF8, (arg2 >> 8) & 0xFF, arg2 & 0xFF);
+    sce_paf_private_sprintf(unk48, D_00042AF8, (arg3 >> 8) & 0xFF, arg3 & 0xFF);
+    sce_paf_private_sprintf(unk4C, D_00042AF8, (arg4 >> 8) & 0xFF, arg4 & 0xFF);
+    unk50[0] = 0;
+    unk50[1] = 0;
+    unk50[2] = 0;
+    unk50[3] = 0;
+    unk50[4] = 0;
+    unk50[5] = 0;
+    unk50[6] = 0;
+    unk50[7] = 0;
+    unk50[8] = 0;
+    unk50[9] = 0;
+    unk50[10] = 0;
+    unk50[11] = 0;
+    unk50[12] = 0;
+    unk50[13] = 0;
+    unk50[14] = 0;
+    unk50[15] = 0;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    unk90 = 0;
+#endif
+    D_0004AB60 = this;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -480,7 +580,7 @@ void func_000176E8(u8 a0) {
 }
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150
 extern "C" s32 sce_paf_private_sprintf(char *, const char *, ...);
 extern char D_00042AF8[];
 
@@ -495,74 +595,41 @@ struct Class_00017430 {
     char unk4C[4];
     void *unk50[16];
 #if FW_VERSION >= 103
-    u8 unk90;
+    bool unk90;
 #endif
-    void InitC2(s32 arg1, u32 arg2, u32 arg3, u32 arg4);
-    void InitC1(s32 arg1, u32 arg2, u32 arg3, u32 arg4);
+    Class_00017430(s32 arg1, u32 arg2, u32 arg3, u32 arg4);
 };
 #endif
 
 #if FW_VERSION == 100
-void Class_00017430::InitC2(s32 arg1, u32 arg2, u32 arg3, u32 arg4) {
-    Class_00017430 *self = this;
-    self->unk0 = arg1;
+Class_00017430::Class_00017430(s32 arg1, u32 arg2, u32 arg3, u32 arg4) {
+    unk0 = arg1;
 #if FW_VERSION >= 150 && FW_VERSION < 201
-    self->unk04_150 = 0;
+    unk04_150 = 0;
 #endif
-    sce_paf_private_sprintf(self->unk44, D_00042AF8, (arg2 >> 8) & 0xFF, arg2 & 0xFF);
-    sce_paf_private_sprintf(self->unk48, D_00042AF8, (arg3 >> 8) & 0xFF, arg3 & 0xFF);
-    sce_paf_private_sprintf(self->unk4C, D_00042AF8, (arg4 >> 8) & 0xFF, arg4 & 0xFF);
-    self->unk50[0] = 0;
-    self->unk50[1] = 0;
-    self->unk50[2] = 0;
-    self->unk50[3] = 0;
-    self->unk50[4] = 0;
-    self->unk50[5] = 0;
-    self->unk50[6] = 0;
-    self->unk50[7] = 0;
-    self->unk50[8] = 0;
-    self->unk50[9] = 0;
-    self->unk50[10] = 0;
-    self->unk50[11] = 0;
-    self->unk50[12] = 0;
-    self->unk50[13] = 0;
-    self->unk50[14] = 0;
-    self->unk50[15] = 0;
+    sce_paf_private_sprintf(unk44, D_00042AF8, (arg2 >> 8) & 0xFF, arg2 & 0xFF);
+    sce_paf_private_sprintf(unk48, D_00042AF8, (arg3 >> 8) & 0xFF, arg3 & 0xFF);
+    sce_paf_private_sprintf(unk4C, D_00042AF8, (arg4 >> 8) & 0xFF, arg4 & 0xFF);
+    unk50[0] = 0;
+    unk50[1] = 0;
+    unk50[2] = 0;
+    unk50[3] = 0;
+    unk50[4] = 0;
+    unk50[5] = 0;
+    unk50[6] = 0;
+    unk50[7] = 0;
+    unk50[8] = 0;
+    unk50[9] = 0;
+    unk50[10] = 0;
+    unk50[11] = 0;
+    unk50[12] = 0;
+    unk50[13] = 0;
+    unk50[14] = 0;
+    unk50[15] = 0;
 #if FW_VERSION >= 103 && FW_VERSION < 201
-    self->unk90 = 0;
+    unk90 = 0;
 #endif
-    D_00045B84 = (s32) self;
-}
-
-void Class_00017430::InitC1(s32 arg1, u32 arg2, u32 arg3, u32 arg4) {
-    Class_00017430 *self = this;
-    self->unk0 = arg1;
-#if FW_VERSION >= 150 && FW_VERSION < 201
-    self->unk04_150 = 0;
-#endif
-    sce_paf_private_sprintf(self->unk44, D_00042AF8, (arg2 >> 8) & 0xFF, arg2 & 0xFF);
-    sce_paf_private_sprintf(self->unk48, D_00042AF8, (arg3 >> 8) & 0xFF, arg3 & 0xFF);
-    sce_paf_private_sprintf(self->unk4C, D_00042AF8, (arg4 >> 8) & 0xFF, arg4 & 0xFF);
-    self->unk50[0] = 0;
-    self->unk50[1] = 0;
-    self->unk50[2] = 0;
-    self->unk50[3] = 0;
-    self->unk50[4] = 0;
-    self->unk50[5] = 0;
-    self->unk50[6] = 0;
-    self->unk50[7] = 0;
-    self->unk50[8] = 0;
-    self->unk50[9] = 0;
-    self->unk50[10] = 0;
-    self->unk50[11] = 0;
-    self->unk50[12] = 0;
-    self->unk50[13] = 0;
-    self->unk50[14] = 0;
-    self->unk50[15] = 0;
-#if FW_VERSION >= 103 && FW_VERSION < 201
-    self->unk90 = 0;
-#endif
-    D_00045B84 = (s32) self;
+    D_00045B84 = this;
 }
 
 void func_00017914(void) {
@@ -578,9 +645,35 @@ void func_00017914(void) {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_0001773C);
-
-INCLUDE_ASM("nonmatchings/video_plugin_016A98", func_00017828);
+Class_00017430::Class_00017430(s32 arg1, u32 arg2, u32 arg3, u32 arg4) {
+    unk0 = arg1;
+#if FW_VERSION >= 150 && FW_VERSION < 201
+    unk04_150 = 0;
+#endif
+    sce_paf_private_sprintf(unk44, D_00042AF8, (arg2 >> 8) & 0xFF, arg2 & 0xFF);
+    sce_paf_private_sprintf(unk48, D_00042AF8, (arg3 >> 8) & 0xFF, arg3 & 0xFF);
+    sce_paf_private_sprintf(unk4C, D_00042AF8, (arg4 >> 8) & 0xFF, arg4 & 0xFF);
+    unk50[0] = 0;
+    unk50[1] = 0;
+    unk50[2] = 0;
+    unk50[3] = 0;
+    unk50[4] = 0;
+    unk50[5] = 0;
+    unk50[6] = 0;
+    unk50[7] = 0;
+    unk50[8] = 0;
+    unk50[9] = 0;
+    unk50[10] = 0;
+    unk50[11] = 0;
+    unk50[12] = 0;
+    unk50[13] = 0;
+    unk50[14] = 0;
+    unk50[15] = 0;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+    unk90 = 0;
+#endif
+    D_00048A00 = this;
+}
 
 void func_00017914(void) {
     D_00048A00 = 0;
@@ -1132,7 +1225,7 @@ extern "C" void func_000180A8(const char *) {
     param.rco = ((Player180A8 *)D_00048A00)->rco4;
     param.f34 = 0x60;
     param.f4C = 0xC;
-    ((MapVal180A8 &(*)(VMap *, const StrWrap180A8 &))func_00004DF0)(&param.map, StrWrap180A8("video_player")) = MapVal180A8(D_00048A00);
+    ((MapVal180A8 &(*)(VMap *, const StrWrap180A8 &))func_00004DF0)(&param.map, StrWrap180A8("video_player")) = MapVal180A8((s32)D_00048A00);
     ((MapVal180A8 &(*)(VMap *, const StrWrap180A8 &))func_00004DF0)(&param.map, StrWrap180A8("video_core")) = MapVal180A8((s32)((Player180A8 *)D_00048A00)->p0->core8);
 #if FW_VERSION >= 150 && FW_VERSION < 201
     ((MapVal180A8 &(*)(VMap *, const StrWrap180A8 &))func_00004DF0)(&param.map, StrWrap180A8("video_plane")) = MapVal180A8(func_00001008(((Player180A8 *)D_00048A00)->plane4_150));
@@ -1169,7 +1262,7 @@ extern "C" void func_000180A8(const char *) {
     param.rco = ((Player180A8 *)D_00045B84)->rco4;
     param.f34 = 0x60;
     param.f4C = 0xC;
-    ((MapVal180A8 &(*)(VMap *, const StrWrap180A8 &))func_00004DF0)(&param.map, StrWrap180A8("video_player")) = MapVal180A8(D_00045B84);
+    ((MapVal180A8 &(*)(VMap *, const StrWrap180A8 &))func_00004DF0)(&param.map, StrWrap180A8("video_player")) = MapVal180A8((s32)D_00045B84);
     ((MapVal180A8 &(*)(VMap *, const StrWrap180A8 &))func_00004DF0)(&param.map, StrWrap180A8("video_core")) = MapVal180A8((s32)((Player180A8 *)D_00045B84)->p0->core8);
 #if FW_VERSION >= 150 && FW_VERSION < 201
     ((MapVal180A8 &(*)(VMap *, const StrWrap180A8 &))func_00004DF0)(&param.map, StrWrap180A8("video_plane")) = MapVal180A8(func_00001008(((Player180A8 *)D_00045B84)->plane4_150));

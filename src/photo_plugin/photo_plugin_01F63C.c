@@ -20,7 +20,24 @@ PArr_00018B30 *func_0002108C(PArr_00018B30 *ret, const PhArrAt10 *src) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_00021120);
+struct FlagItem21120 {
+    u8 pad0[0x20];
+    bool flag;
+};
+struct FlagList21120 {
+    void *vptr;
+    FlagItem21120 **items;
+    u32 count;
+    u8 padC[8];
+    bool flag;
+};
+
+extern "C" void func_00021120(FlagList21120 *o, bool on) {
+    o->flag = on;
+    for (u32 i = 0; i < o->count; i++) {
+        o->items[i]->flag = o->flag;
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002115C);
 
@@ -37,7 +54,26 @@ Class_000250E8_2::~Class_000250E8_2() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002149C);
+struct PhImgItem150 {
+    u8 pad0[0xC];
+    PhNamedEntry *entry;
+    PhNamed **objs;
+    u32 nobjs;
+};
+struct Entry2149C {
+    void *vptr;
+    s32 unk4;
+    s32 unk8;
+};
+extern "C" Str_0000389C func_0002149C(PhImgItem150 *it) {
+    if (it->entry != 0 && ((Entry2149C *) it->entry)->unk8 == 0) {
+        return it->entry->GetName();
+    }
+    if (it->nobjs != 0) {
+        return it->objs[0]->GetName();
+    }
+    return Str_0000389C("NO IMAGE");
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002153C);
 
@@ -51,7 +87,24 @@ inline Class_00024EC8::~Class_00024EC8() {
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_00021768);
+struct FlagItem21120 {
+    u8 pad0[0x28];
+    bool flag;
+};
+struct FlagList21120 {
+    u8 pad0[0x10];
+    FlagItem21120 **items;
+    u32 count;
+    u8 pad18[8];
+    bool flag;
+};
+
+extern "C" void func_00021768(FlagList21120 *o, bool on) {
+    o->flag = on;
+    for (u32 i = 0; i < o->count; i++) {
+        o->items[i]->flag = o->flag;
+    }
+}
 #endif
 
 #if FW_VERSION < 150
@@ -128,7 +181,18 @@ Class_000250D0::~Class_000250D0() {
     }
 }
 
-INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_0002165C);
+struct NameOwner2165C {
+    void *vptr;
+    char *name;
+};
+extern "C" void func_0002165C(NameOwner2165C *o, const char *s) {
+    if (s != 0) {
+        o->name = new char[sce_paf_private_strlen((s32) s) + 1];
+        if (o->name != 0) {
+            ((char *(*)(char *, const char *)) sce_paf_private_strcpy)(o->name, s);
+        }
+    }
+}
 
 INCLUDE_ASM("nonmatchings/photo_plugin_01F63C", func_000216C4);
 

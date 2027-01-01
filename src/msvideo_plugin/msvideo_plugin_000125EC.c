@@ -84,28 +84,43 @@ struct MixObj {
     virtual void v5();
     virtual s32 v6(s32, s32, s32, s32, const MixParam *);
     virtual s32 v7(s32, s32, s32, s32, const MixParam *);
-    u8 p4[0x960 + LAYOUT_103_P56];
+    u8 p4[0x3C + LAYOUT_103_P4];
+    Class_00064AA0 av;
+    u8 p178[0x960 + LAYOUT_103_P56 - 0x3C - LAYOUT_103_P4 - sizeof(Class_00064AA0)];
     s32 w964;
+#if FW_VERSION >= 103
+    u8 pA0_103[0x80];
+    u8 capt_103[4];
+#endif
     void Method_12794(s32 mode);
 };
 extern "C" s32 func_00020064(void *, s32 *);
+extern "C" s32 func_00041F88_h(void *self, s32 bits);
 #endif
 
 #if FW_VERSION == 100
 void MixObj::Method_12794(s32 mode) {
     MixParam k = D_00047514;
-    s32 a, b;
-    u8 *sub;
+    s32 a, b, st;
+    Class_00064AA0 *sub;
     switch (mode) {
     case 1:
+#if FW_VERSION >= 103 && FW_VERSION < 201
+        func_00041F88_h(capt_103, 1);
+#endif
         break;
     case 2:
-        sub = (u8 *)this + (0x40 + LAYOUT_103_P4);
-        if (*(s32 *)(sub + (0xE8 + LAYOUT_103_P4)) == mode) {
+        sub = &this->av;
+        st = sub->fE8;
+        if (st == mode) {
             if (func_00020064(sub, &a) != 0) return;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            this->v7(a, sub->f10C, 0, 0, &k);
+#else
             if (func_0002011C((MsvAvFilter *) sub, &b) != 0) return;
             this->v7(a, b, 0, 0, &k);
-        } else if (*(s32 *)(sub + (0xE8 + LAYOUT_103_P4)) == 3) {
+#endif
+        } else if (st == 3) {
             if (func_00020064(sub, &a) != 0) return;
             this->v6(a, this->w964, 0, 0, &k);
         }
@@ -235,7 +250,34 @@ s32 MvPlayer12994::Method_12994() {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_ASM("nonmatchings/msvideo_plugin_000125EC", func_00012794);
+void MixObj::Method_12794(s32 mode) {
+    MixParam k = D_00047514;
+    s32 a, b, st;
+    Class_00064AA0 *sub;
+    switch (mode) {
+    case 1:
+#if FW_VERSION >= 103 && FW_VERSION < 201
+        func_00041F88_h(capt_103, 1);
+#endif
+        break;
+    case 2:
+        sub = &this->av;
+        st = sub->fE8;
+        if (st == mode) {
+            if (func_00020064(sub, &a) != 0) return;
+#if FW_VERSION >= 103 && FW_VERSION < 201
+            this->v7(a, sub->f10C, 0, 0, &k);
+#else
+            if (func_0002011C((MsvAvFilter *) sub, &b) != 0) return;
+            this->v7(a, b, 0, 0, &k);
+#endif
+        } else if (st == 3) {
+            if (func_00020064(sub, &a) != 0) return;
+            this->v6(a, this->w964, 0, 0, &k);
+        }
+        break;
+    }
+}
 #endif
 
 #if FW_VERSION == 103
@@ -270,9 +312,7 @@ s32 func_00012AC8(void) {
 s32 func_00012AD0(void) {
     return 0;
 }
-#endif
 
-#if FW_VERSION < 201
 #if FW_VERSION >= 103
 extern "C" void func_00014C28(s32 arg0) {
 #else
@@ -288,9 +328,7 @@ void func_00012AF4(s32 arg0) {
 #endif
     ((Class_00047548 *) (arg0 - PAF_BASE_SIZE))->Class_00047548::~Class_00047548();
 }
-#endif
 
-#if FW_VERSION < 201
 #if FW_VERSION >= 103
 void func_00012AF4(s32 arg0) {
 #else

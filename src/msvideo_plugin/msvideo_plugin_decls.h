@@ -1125,6 +1125,9 @@ public:
     paf::SurfaceRCPtr<paf::Surface> rc18C;
     paf::SurfaceRCPtr<paf::Surface> rc190;
     paf::SurfaceRCPtr<paf::Surface> rc194;
+#if FW_VERSION >= 150
+    paf::SurfaceRCPtr<paf::Surface> rc198_150;
+#endif
     s32 unk198;
 #if FW_VERSION >= 103
     s32 unk1A0_103;
@@ -1132,6 +1135,12 @@ public:
     s32 unk1A8_103;
     s8 unk1AC_103;
     s8 unk1AD_103;
+#if FW_VERSION >= 150
+    s8 unk1B2_150;
+    s32 unk1B4_150;
+    s8 unk1B8_150;
+    s8 unk1B9_150;
+#endif
 #endif
     Class_00062608(s32 arg1, s32 arg2);
     virtual ~Class_00062608();
@@ -2815,11 +2824,14 @@ typedef struct MvOsdIface {
     void *unk10;
     s32 (*unk14)(s32 a);
 #if FW_VERSION >= 150
-    void *unk18_150;
+    float (*unk18_150)(float t);    /* sets the transition time, returns the old one */
 #endif
     void (*unk18)(s32 event);
     void *unk1C;
     void (*unk20)(s32 a, s32 b, float t);
+#ifdef __cplusplus
+    vec4 (*unk24)(s32 idx);
+#endif
 } MvOsdIface;
 
 /* the system_plugin's interface 1 as seen by the player (OSD/infobar control) */
@@ -7479,7 +7491,11 @@ void func_00013050(s32 arg0, s32 *arg1, s32 *arg2);
 void func_00013050(s32 arg0);
 #endif
 void func_0001306C(s32 a);
+#if FW_VERSION < 150 || FW_VERSION >= 201
 s32 func_000130A0(s32);
+#else
+s32 func_000130A0(struct ChapterSelf1121C *obj);
+#endif
 void func_000130F4(s32 a);
 void func_00013110(s32 a);
 void func_0001312C(s32 a);
