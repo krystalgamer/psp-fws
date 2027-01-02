@@ -5053,8 +5053,8 @@ Class_0005E718::~Class_0005E718() {
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 Class_0005E718::~Class_0005E718() {
-    func_00035B00((s32) this);
-    func_00035C84((s32) this);
+    func_00035B00(this);
+    func_00035C84(this);
 }
 
 extern "C" s32 func_00035A8C(u8 *arg0, const char *arg1) {
@@ -5074,7 +5074,7 @@ extern "C" s32 func_00035A8C(u8 *arg0, const char *arg1) {
     return r;
 }
 
-s32 func_00035B00(Class_0005E038_2 *arg0) {
+extern "C" s32 func_00035B00(Class_0005E718 *arg0) {
     s32 ret = 0x8000FFFF;
     if (arg0->unk4 != 0) {
         sceIoClose(arg0->unk8);
@@ -5090,7 +5090,7 @@ s32 func_00035B4C(MusicMainObj *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 0x8000FFFF;
-    if ((((MusicFlags *)arg0)->unk04 != 0) && ((arg0->unk10 >= arg1) || (func_00035C84((s32) arg0), temp_v0 = func_00035C14((s32) arg0, arg1), var_v1 = temp_v0, (temp_v0 >= 0)))) {
+    if ((((MusicFlags *)arg0)->unk04 != 0) && ((arg0->unk10 >= arg1) || (func_00035C84((Class_0005E718 *) arg0), temp_v0 = func_00035C14((Class_0005E718 *) arg0, arg1), var_v1 = temp_v0, (temp_v0 >= 0)))) {
         arg0->unk14 = sceIoRead(arg0->unk08, (void *)arg0->unk0C, (u32) arg1);
         var_v1 = 0;
     }
@@ -5101,26 +5101,26 @@ extern "C" s32 func_00035BD0(s32 *a0, s32 off, s32 whence) {
     return (sceIoLseek(a0[2], off, whence) < 0) ? (s32)0x80004005 : 0;
 }
 
-s32 func_00035C14(s32 *obj, s32 arg1) {
+extern "C" s32 func_00035C14(Class_0005E718 *obj, s32 arg1) {
     void *p;
     s32 r;
-    func_00035C84((MusicMainObj *)(obj));
+    func_00035C84(obj);
     p = sce_paf_private_memalign(0x40, arg1);
-    obj[3] = (s32)p;
+    obj->unkC = (u8 *) p;
     r = 0x8007000E;
     if (__builtin_expect(p != 0, 0)) {
         sce_paf_private_memset(p, 0, arg1);
-        obj[4] = arg1;
+        obj->unk10 = arg1;
         r = 0;
     }
     return r;
 }
 
-s32 func_00035C84(MusicMainObj *arg0) {
-    s32 p = arg0->unk0C;
+extern "C" s32 func_00035C84(Class_0005E718 *arg0) {
+    u8 *p = arg0->unkC;
     if (__builtin_expect(p != 0, 0)) {
-        sce_paf_private_free((void *)p);
-        arg0->unk0C = 0;
+        sce_paf_private_free(p);
+        arg0->unkC = 0;
         arg0->unk10 = 0;
         arg0->unk14 = 0;
     }

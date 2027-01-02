@@ -830,7 +830,7 @@ extern "C" s32 func_00019A8C(s32 arg0, s32 arg1) {
     return r;
 }
 
-s32 func_00019AD0_h(void) {
+extern "C" s32 func_00019AD0_h(void) {
     return 0x80004001;
 }
 

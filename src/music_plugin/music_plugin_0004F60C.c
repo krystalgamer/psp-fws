@@ -13,11 +13,11 @@ void func_0004F5D4(s32 arg0) {
 }
 
 void func_0004F5F0(s32 arg0, s32 arg1) {
-    func_0004EF00((MusicRingCtx *)(arg0 - 4), arg1);
+    func_0004EF00((MuAudioOut *)(arg0 - 4), arg1);
 }
 
 void func_0004F60C(s32 arg0) {
-    func_0004EF08((MusicRingCtx *)(arg0 - 4));
+    func_0004EF08((MuAudioOut *)(arg0 - 4));
 }
 
 void func_0004F628(s32 arg0) {

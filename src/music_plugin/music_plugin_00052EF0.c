@@ -391,12 +391,12 @@ extern "C" s32 func_0005340C(Obj532B4 *task, s32 arg1) {
 }
 
 extern "C" s32 func_0005349C(s32 *arg0, s32 arg1) {
-    register s32 r __asm__("$6") = 0xF1;
+    s32 r = 0xF1;
     if (arg1 != 0) {
         r = -1;
         s32 **o = (s32 **) arg0[2];
         if (o != 0) {
-            r = ((s32 (*)(void *)) (*o)[9])(o);
+            r = ((s32 (*)(void *, s32)) (*o)[9])(o, arg1);
         }
     }
     return r;

@@ -6151,7 +6151,7 @@ s32 func_00017BC4(MusicDbRef, s32, s32);
 s32 func_00017C30(MusicDbRef, s32, s32);
 void func_00017CF0(MusicDbRef arg0, s32 arg1);
 void func_00017D0C(MusicDbRef arg0, s32 arg1);
-void func_00017D58(MusicDbRef arg0, s32 arg1, u8 arg2);
+s32 func_00017D58(MusicDbRef arg0, s32 arg1, u8 arg2);
 void func_00017D88(MusicDbRef arg0, s32 arg1);
 void func_00017DA4(MusicDbRef arg0, s32 arg1);
 void func_00017DC0(MusicDbRef arg0, s32 arg1);
@@ -6720,7 +6720,11 @@ s32 func_0002DE04(s32 arg0);
 void func_0002DE20(MusicRpcRes *res);
 void func_0002DE58(MusicRpcRes *res);
 void func_0002DE90(MusicRpcRes *res);
+#if FW_VERSION >= 103 && FW_VERSION < 201
+void func_0002DEC8(s32 a0, s32 a1, s32 a2, s32 a3, MusicRpcRes *res);
+#else
 void func_0002DEC8(s32 a0, s32 a1, s32 a2, MusicRpcRes *res);
+#endif
 s32 func_0002DF30(s32 a0, s32 a1, s32 a2, MusicRpcRes *res);
 void func_0002DF9C(s32 a0, s32 a1, MusicRpcRes *res);
 void func_0002E000(MusicRpcRes *res);
@@ -6759,11 +6763,7 @@ s32 func_0002E9F0(s32 arg0);
 #if FW_VERSION <= 152
 s32 func_0002ED6C(void);
 #endif
-#if FW_VERSION == 100
 s32 func_0002ED98(s32, u8, s32);
-#else
-s32 func_0002ED98(s32, s32, s32);
-#endif
 s32 func_0002F074(void);
 s32 func_0002F210(void);
 s32 func_0002F3AC(s32 arg0);
@@ -6845,10 +6845,10 @@ void func_000359B8(void *arg0);
 void func_000359DC(s32 **arg0);
 void func_00035A14(s32 **arg0);
 void func_00035A4C(s32 **arg0);
-s32 func_00035B00(s32);
+s32 func_00035B00(Class_0005E718 *arg0);
 s32 func_00035B4C(MusicMainObj *arg0, s32 arg1);
-s32 func_00035C14(s32, s32);
-s32 func_00035C84(s32);
+s32 func_00035C14(Class_0005E718 *obj, s32 arg1);
+s32 func_00035C84(Class_0005E718 *obj);
 u8 func_00035CCC(s32 *arg0, s32 arg1);
 s32 func_00035CFC(MusicMainObj *arg0, s32 arg1);
 s32 func_00035D38(MusicMainObj *arg0, s32 arg1);
@@ -6947,7 +6947,7 @@ s32 func_0003BA18(s32, s32, s32);
 s32 func_0003BA84(s32 arg0);
 void func_0003C1F4(s32 arg0);
 void func_0003C38C(void *arg0);
-void func_0003C3A4(void *arg0);
+void func_0003C3A4(struct UrlName3C3BC *path);
 #if FW_VERSION < 150 || FW_VERSION >= 201
 s32 func_0003C3BC(void);
 #else
@@ -6956,9 +6956,9 @@ s32 func_0003C3BC(struct UrlName3C3BC *path);
 void func_0003C3CC(M2C_UNK **arg0);
 void func_0003C3DC(s32 **arg0);
 void func_0003C5C4(s32 arg0);
-void func_0003C61C(s32 **arg0);
-void func_0003C644(s32 **arg0);
-void func_0003C66C(s32 **arg0);
+void func_0003C61C(struct UrlName3C3BC *path);
+void func_0003C644(struct UrlName3C3BC *path);
+void func_0003C66C(struct UrlName3C3BC *path);
 void func_0003C6A4(void *arg0);
 void func_0003C6E0(void *arg0);
 s32 func_0003C9D4(s32);
@@ -7508,8 +7508,8 @@ s32 func_0004ED7C(s32);
 void func_0004EE10(MuAudioOut *arg0, s32 arg1);
 s32 func_0004EE18(MuAudioOut *arg0);
 s32 func_0004EEC0(MusicMainObj *arg0);
-void func_0004EF00(MusicRingCtx *arg0, s32 arg1);
-s32 func_0004EF08(MusicRingCtx *arg0);
+void func_0004EF00(MuAudioOut *arg0, s32 arg1);
+s32 func_0004EF08(MuAudioOut *arg0);
 #if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_0004EF10(Class_000609C0_3 *obj);
 #else

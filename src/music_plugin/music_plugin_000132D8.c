@@ -1410,51 +1410,7 @@ extern "C" WStr15A64 func_00015A64(MusicDatabase *db, s32 item, s32 kind, s32 ma
 #endif
 #endif
 
-#if FW_VERSION == 152
-struct MediaInfo174A0 {
-    s32 unk0;
-    const u16 *name4;
-    const u16 *name8;
-};
-struct MediaDb174A0 {
-    u8 unk0[0xC];
-    VMap infos;
-};
-
-extern "C" const u16 *func_00016244(MediaDb174A0 *db, s32 item) {
-    func_00016CEC((s32) db, item);
-    const u16 *name = ((MediaInfo174A0 *) db->infos.FindOrInsert(&item))->name4;
-    if (name == 0) {
-        return D_0005CD2C; /* L"" */
-    }
-    return name;
-}
-
-extern "C" const u16 *func_00016290(MediaDb174A0 *db, s32 item) {
-    func_00016CEC((s32) db, item);
-    const u16 *name = ((MediaInfo174A0 *) db->infos.FindOrInsert(&item))->name8;
-    if (name == 0) {
-        return D_0005CD2C; /* L"" */
-    }
-    return name;
-}
-
-extern "C" s32 func_00015BAC(s32 arg0, s32 arg1, u8 arg2) {
-    s32 k = arg1;
-    s32 r;
-    if (func_00016CEC(arg0, arg1) != 0) {
-        return -4;
-    }
-    if (arg2) {
-        r = *(s32 *)(func_000183F0((u8 *)arg0 + 0xC, &k) + 0x10);
-    } else {
-        r = *(s32 *)(func_000183F0((u8 *)arg0 + 0xC, &k) + 0xC);
-    }
-    return r;
-}
-#endif
-
-#if FW_VERSION == 150
+#if FW_VERSION >= 150 && FW_VERSION < 201
 struct MediaInfo174A0 {
     s32 unk0;
     const u16 *name4;

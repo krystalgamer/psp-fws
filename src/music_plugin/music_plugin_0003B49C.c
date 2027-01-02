@@ -154,7 +154,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_0005F588);
 #if FW_VERSION < 201
 extern "C" {
 void *func_00013858(void *);
-s32 func_0003F6D4(void *);
+extern "C" s32 func_0003F6D4(void *);
 s32 func_0003F77C(void *, s32, void *);
 s32 func_0003F804(void *, s32, s32 *, s32 *);
 s32 func_0003F840(void *, s32 *);
@@ -229,7 +229,7 @@ static inline Node3B588 *getDev3B588(Node3B588 *self) {
 /* a file's long name, as an URL */
 struct LongName3E580 : public UrlName3C3BC {
     LongName3E580() { func_0003C3A4(this); }
-    ~LongName3E580() { func_0003C644((s32 **) this); }
+    ~LongName3E580() { func_0003C644(this); }
 };
 #else
 #define TEXT_ENC_PLAIN 3
@@ -485,7 +485,7 @@ extern "C" void *func_0003BFA4(Node3B588 *, s32);
 extern "C" void *func_0003C26C(u8 *, s32);
 extern "C" void *func_0003C200(u8 *, s32);
 extern "C" void *func_0003C128(Node3B588 *, s32);
-extern "C" Class_0005F638 *func_0003C314(s32, s32);
+extern "C" Class_0005F638 *func_0003C314(Node3B588 *, s32);
 extern "C" void *func_0003C010(u8 *, s32);
 extern "C" void *func_0003C194(u8 *, s32);
 #endif
@@ -501,7 +501,7 @@ extern "C" void *func_0003BC8C(u8 *a0, s32 a1, s32 mode) {
         case 8: return func_0003C26C(a0, a1);
         case 9: return func_0003C200(a0, a1);
         case 10: return func_0003C128((Node3B588 *)a0, a1);
-        case 12: return func_0003C314((s32)a0, a1);
+        case 12: return func_0003C314((Node3B588 *)a0, a1);
         case 13: return func_0003C010(a0, a1);
         case 14: return func_0003C194(a0, a1);
         default: return 0;
@@ -524,7 +524,7 @@ extern "C" void *func_0003BC8C(u8 *a0, s32 a1, s32 mode) {
         case 8: return func_0003C26C(a0, a1);
         case 9: return func_0003F3E4_v150(a0, a1);
         case 10: return func_0003C194(a0, a1);
-        case 12: return func_0003C314((s32)a0, a1);
+        case 12: return func_0003C314((Node3B588 *)a0, a1);
         case 13: return func_0003C010(a0, a1);
         case 14: return func_0003C200(a0, a1);
         default: return 0;
@@ -535,7 +535,7 @@ extern "C" void *func_0003BC8C(u8 *a0, s32 a1, s32 mode) {
 #if FW_VERSION == 152
 extern "C" void *func_0003F050(u8 *, s32);
 extern "C" void *func_0003C194(u8 *, s32);
-extern "C" Class_0005F638 *func_0003F0E4(s32, s32);
+extern "C" Class_0005F638 *func_0003F0E4(Node3B588 *, s32);
 extern "C" void *func_0003C200(u8 *, s32);
 
 extern "C" void *func_0003BC8C(u8 *a0, s32 a1, s32 mode) {
@@ -546,9 +546,9 @@ extern "C" void *func_0003BC8C(u8 *a0, s32 a1, s32 mode) {
         case 4: return func_0003BF38((Node3B588 *)a0, a1);
         case 5: return func_0003BFA4((Node3B588 *)a0, a1);
         case 8: return func_0003F050(a0, a1);
-        case 9: return func_0003C314((s32)a0, a1);
+        case 9: return func_0003C314((Node3B588 *)a0, a1);
         case 10: return func_0003C194(a0, a1);
-        case 12: return func_0003F0E4((s32)a0, a1);
+        case 12: return func_0003F0E4((Node3B588 *)a0, a1);
         case 13: return func_0003C010(a0, a1);
         case 14: return func_0003C200(a0, a1);
         default: return 0;
@@ -893,35 +893,26 @@ void *S3C26C::Method_3C26C(s32 arg1) {
     return r;
 }
 
-extern "C" Class_0005F638 *func_0003C314(s32 arg0, s32 arg1) {
+extern "C" Class_0005F638 *func_0003C314(Node3B588 *arg0, s32 arg1) {
     Class_0005F638 *r = 0;
-#if FW_VERSION == 150
-    if (*(u16 *)(arg0 + 0xAC) != 0) {
+    if (arg0->mtime.year != 0) {
         if (arg1 == 4) {
-            r = new Class_0005F638(*(u16 *)(arg0 + 0xAC), *(u16 *)(arg0 + 0xAE), *(u16 *)(arg0 + 0xB0),
-                                   *(u16 *)(arg0 + 0xB2), *(u16 *)(arg0 + 0xB4), *(u16 *)(arg0 + 0xB6));
+            r = new Class_0005F638(arg0->mtime.year, arg0->mtime.month, arg0->mtime.day,
+                                   arg0->mtime.hour, arg0->mtime.minute, arg0->mtime.second);
         }
     }
-#else
-    if (*(u16 *)(arg0 + 0xA8) != 0) {
-        if (arg1 == 4) {
-            r = new Class_0005F638(*(u16 *)(arg0 + 0xA8), *(u16 *)(arg0 + 0xAA), *(u16 *)(arg0 + 0xAC),
-                                   *(u16 *)(arg0 + 0xAE), *(u16 *)(arg0 + 0xB0), *(u16 *)(arg0 + 0xB2));
-        }
-    }
-#endif
     return r;
 }
 #endif
 
 #if FW_VERSION == 152
-void *func_0003C314(u8 *arg0, s32 arg1) {
+extern "C" Class_0005F638 *func_0003C314(Node3B588 *arg0, s32 arg1) {
     void *r = 0;
-    if (*(s32 *)(arg0 + 0xA8) < 0) return r;
-    if (arg1 != 1) return r;
+    if (arg0->duration < 0) return (Class_0005F638 *)r;
+    if (arg1 != 1) return (Class_0005F638 *)r;
     r = operator new(24);
-    func_00031E7C(r, (s64)*(s32 *)(arg0 + 0xA8));
-    return r;
+    func_00031E7C(r, (s64)arg0->duration);
+    return (Class_0005F638 *)r;
 }
 #endif
 
@@ -1048,12 +1039,12 @@ void *S3C26C::Method_3C26C(s32 arg1) {
     return r;
 }
 
-extern "C" Class_0005F638 *func_0003F0E4(s32 arg0, s32 arg1) {
+extern "C" Class_0005F638 *func_0003F0E4(Node3B588 *arg0, s32 arg1) {
     Class_0005F638 *r = 0;
-    if (*(u16 *)(arg0 + 0xAC) != 0) {
+    if (arg0->mtime.year != 0) {
         if (arg1 == 4) {
-            r = new Class_0005F638(*(u16 *)(arg0 + 0xAC), *(u16 *)(arg0 + 0xAE), *(u16 *)(arg0 + 0xB0),
-                                   *(u16 *)(arg0 + 0xB2), *(u16 *)(arg0 + 0xB4), *(u16 *)(arg0 + 0xB6));
+            r = new Class_0005F638(arg0->mtime.year, arg0->mtime.month, arg0->mtime.day,
+                                   arg0->mtime.hour, arg0->mtime.minute, arg0->mtime.second);
         }
     }
     return r;
@@ -1743,7 +1734,7 @@ void *Obj3D2C8::Method_3D094(s32 mode) {
                 }
                 ret = new Class_0005E548((s32) str, n, 0x1084);
             }
-            func_0003C644((s32 **) &url);
+            func_0003C644(&url);
         } else
 #endif
         if (path84 != 0 && *path84 != 0) {

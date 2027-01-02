@@ -787,7 +787,7 @@ extern "C" s32 func_000163DC(s32 arg0, MusicMainObj *arg1);
 #endif
 
 #if FW_VERSION < 201
-s32 func_00016580(s32 arg0, s32 *arg1) {
+extern "C" s32 func_00016580(s32 arg0, s32 *arg1) {
     s32 n, i;
     s32 *p;
     if (arg1 == 0) {

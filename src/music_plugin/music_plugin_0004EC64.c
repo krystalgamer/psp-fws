@@ -130,12 +130,20 @@ s32 func_0004EEC0(MusicMainObj *arg0) {
 #endif
 
 #if FW_VERSION < 150 || FW_VERSION == 152
-void func_0004EF00(MusicRingCtx *arg0, s32 arg1) {
-    arg0->unk2C = arg1;
+extern "C" void func_0004EF00(MuAudioOut *arg0, s32 arg1) {
+#if FW_VERSION < 150
+    arg0->f2C = arg1;
+#else
+    arg0->f38 = arg1;
+#endif
 }
 
-s32 func_0004EF08(MusicRingCtx *arg0) {
-    return arg0->unk30;
+extern "C" s32 func_0004EF08(MuAudioOut *arg0) {
+#if FW_VERSION < 150
+    return arg0->f30;
+#else
+    return arg0->f3C;
+#endif
 }
 #endif
 
@@ -184,12 +192,12 @@ s32 func_0004EEC0(MusicMainObj *arg0) {
     return 0;
 }
 
-void func_0004EF00(MusicMainObj *arg0, s32 arg1) {
-    arg0->unk38 = arg1;
+extern "C" void func_0004EF00(MuAudioOut *arg0, s32 arg1) {
+    arg0->f38 = arg1;
 }
 
-MusicPluginVt **func_0004EF08(MusicMainObj *arg0) {
-    return (MusicPluginVt **)arg0->unk3C;
+extern "C" s32 func_0004EF08(MuAudioOut *arg0) {
+    return arg0->f3C;
 }
 #endif
 
@@ -373,6 +381,7 @@ struct Cb_4F27C {
     virtual void v0(); virtual void v4(); virtual void v8();
     virtual s32 vC();
 };
+#if FW_VERSION < 150
 struct S_4F27C {
     u8 pad0[0x10];
     s32 w10;
@@ -384,10 +393,24 @@ struct S_4F27C {
     u8 pad28[0xC];
     Class_0005E098 lock34;
 };
+#else
+struct S_4F27C {
+    u8 pad0[0x10];
+    s32 w10;
+    s32 w14;
+    Entry_4EF84 *w18;
+    s32 pad1C;
+    volatile s32 w20;
+    u8 pad24[0xC];
+    Cb_4F27C *w30;
+    u8 pad34[0xC];
+    Class_0005E098 lock40;
+};
+#endif
 #endif
 
 #if FW_VERSION < 150
-s32 func_0004F27C(struct S_4F27C *obj, s32 out_i) {
+extern "C" s32 func_0004F27C(struct S_4F27C *obj, s32 out_i) {
     Entry_4EF84 **out = (Entry_4EF84 **) out_i;
     if (obj->w14 == 0 || obj->w18 == 0) {
         return 4;
@@ -657,19 +680,7 @@ extern "C" s32 func_0004F050(Self4F050_150 *obj, struct Buf4F050 *buf) {
 #endif
 
 #if FW_VERSION == 150
-struct S_4F27C_150 {
-    u8 pad0[0x10];
-    s32 w10;
-    s32 w14;
-    Entry_4EF84 *w18;
-    s32 pad1C;
-    volatile s32 w20;
-    u8 pad24[0xC];
-    Cb_4F27C *w30;
-    u8 pad34[0xC];
-    Class_0005E098 lock40;
-};
-s32 func_0004F27C(S_4F27C_150 *obj, s32 out_i) {
+extern "C" s32 func_0004F27C(S_4F27C *obj, s32 out_i) {
     Entry_4EF84 **out = (Entry_4EF84 **) out_i;
     if (obj->w14 == 0 || obj->w18 == 0) {
         return 4;
@@ -817,19 +828,7 @@ extern "C" s32 func_0004F410(Self4F410_150 *obj, struct Elem4F410 *elem) {
 #endif
 
 #if FW_VERSION == 152
-struct S_4F27C_150 {
-    u8 pad0[0x10];
-    s32 w10;
-    s32 w14;
-    Entry_4EF84 *w18;
-    s32 pad1C;
-    volatile s32 w20;
-    u8 pad24[0xC];
-    Cb_4F27C *w30;
-    u8 pad34[0xC];
-    Class_0005E098 lock40;
-};
-s32 func_0004F27C(S_4F27C_150 *obj, s32 out_i) {
+extern "C" s32 func_0004F27C(S_4F27C *obj, s32 out_i) {
     Entry_4EF84 **out = (Entry_4EF84 **) out_i;
     if (obj->w14 == 0 || obj->w18 == 0) {
         return 4;

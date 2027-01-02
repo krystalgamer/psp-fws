@@ -982,75 +982,7 @@ extern "C" s32 func_00026F98(s32, s32 *);
 extern "C" s32 func_000204EC(s32, s32);
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 152
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D7E0);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D7F4);
-
-extern "C" s32 func_000266EC(u16 a0, s32 a1, u8 a2, s32 a3, MusicAuMsg *msg) {
-    s32 tid;
-    s32 mbx;
-    s32 res;
-    if (func_00020400(&tid) != 0) {
-        func_00024D58(D_0005D81C, 0x43, "ms_au_snd_msg", D_0005D858);
-    } else {
-        msg->sender = tid;
-    }
-    msg->receiver = a1;
-    msg->unk4 = 0x6F;
-    msg->code = a0;
-    msg->unk0 = 0;
-    msg->mode = a2;
-    s32 flg = func_00026F98(a1, (s32 *)&(mbx));
-    if (a2 == 2) {
-        msg->result = 0;
-        if (func_00020BAC(mbx, (MusicRpcMsg *) msg) != 0) {
-            func_00024D58(D_0005D81C, 0x59, "ms_au_snd_msg", D_0005D850);
-        }
-        if (func_000204EC(D_000617F0, flg) != 0) {
-            func_00024D58(D_0005D81C, 0x61, "ms_au_snd_msg", D_0005D848);
-        }
-        res = 0;
-    } else {
-        msg->result = a3;
-        msg->unk20 = &res;
-        if (func_00020BAC(mbx, (MusicRpcMsg *) msg) != 0) {
-            func_00024D58(D_0005D81C, 0x71, "ms_au_snd_msg", D_0005D840);
-        }
-        if (func_000204EC(D_000617F0, flg) != 0) {
-            func_00024D58(D_0005D81C, 0x79, "ms_au_snd_msg", D_0005D838);
-        }
-        if (((s32 (*)(s32)) func_00020240)(-1) != 0) {
-            func_00024D58(D_0005D81C, 0x82, "ms_au_snd_msg", D_0005D830);
-        }
-    }
-    return res;
-}
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D81C);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D830);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D838);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D840);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D848);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D850);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D858);
-
-extern "C" s32 func_000268E4(u16 arg0, s32 arg1, u8 arg2, s32 arg3) {
-    s32 sp[4];
-    if (func_0002A5E4(sp, 0x44, D_0005D81C, 0x97) != 0) {
-        func_00024D58(D_0005D81C, 0x9C, "ms_au_get_snd_msg", "A_MSG06");
-    }
-    return func_000266EC(arg0, arg1, arg2, arg3, (MusicAuMsg *)sp[0]);
-}
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION >= 103 && FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D7E0);
 
 INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005D7F4);
@@ -2348,53 +2280,7 @@ extern "C" s32 func_00027F5C(void) {
 #endif
 #endif
 
-#if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
-extern "C" s32 func_00028108(MusicAuMsg *req) {
-    s32 err = 0x9619;
-    if ((u32) D_00062BF4.dir < 2 && (u8)(D_00062BF4.unk4 - 1) < 10) {
-        err = 0;
-        if (D_00062BF4.dir == req->u.speed.dir) {
-            D_00062BF4.unk4 = req->u.speed.speed;
-            D_00062BF4.unk5 = 0;
-        } else {
-            if (func_000208E8(D_00061828, -1) != 0) {
-                func_00024D58(D_0005D9C8, 0x31F, "acf_play_speed", D_0005DA70);
-            }
-            MusicStreamState *p = D_000617C8.cur;
-            if (p != 0) {
-                if (p->flags & 4) {
-                    func_000266B4(p->unk138);
-                    p->flags &= ~4;
-                }
-                func_0002A6A8((void *)((s32) p), (M2C_UNK *) D_0005D9C8, 0x32A);
-            }
-            if (D_000617C8.flag != 0xFF) {
-                func_00021E7C(0, D_000617C8.flag);
-            }
-            D_000617C8.flag = 0xFF;
-            D_000617C8.cur = 0;
-            if (func_0002088C(D_00061828) != 0) {
-                func_00024D58(D_0005D9C8, 0x336, "acf_play_speed", D_0005DA64);
-            }
-            D_00062BF4.unk15E &= ~1;
-            D_00062BF4.dir = req->u.speed.dir;
-            D_00062BF4.unk4 = req->u.speed.speed;
-            D_00062BF4.unk5 = 0;
-            func_0002E724();
-            func_00028B78(&D_00062BF4);
-            func_00029690(&D_00062BF4);
-        }
-    }
-    func_00026A6C((struct Obj26A6C *)((s32) req), err);
-    return 0;
-}
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005DA64);
-
-INCLUDE_RODATA("nonmatchings/music_plugin_00029198", D_0005DA70);
-#endif
-
-#if FW_VERSION == 103
+#if FW_VERSION < 201
 extern "C" s32 func_00028108(MusicAuMsg *req) {
     s32 err = 0x9619;
     if ((u32) D_00062BF4.dir < 2 && (u8)(D_00062BF4.unk4 - 1) < 10) {
@@ -6577,8 +6463,8 @@ Class_0005E718::Class_0005E718() : unk4(0), unk8(0), unkC(0), unk10(0), unk14(0)
 }
 
 Class_0005E718::~Class_0005E718() {
-    func_00035B00((s32) this);
-    func_00035C84((s32) this);
+    func_00035B00(this);
+    func_00035C84(this);
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_00029198", func_00035A8C);
@@ -6590,7 +6476,7 @@ s32 func_00035B4C(MusicMainObj *arg0, s32 arg1) {
     s32 var_v1;
 
     var_v1 = 0x8000FFFF;
-    if ((((MusicFlags *)arg0)->unk04 != 0) && ((arg0->unk10 >= arg1) || (func_00035C84((s32) arg0), temp_v0 = func_00035C14((s32) arg0, arg1), var_v1 = temp_v0, (temp_v0 >= 0)))) {
+    if ((((MusicFlags *)arg0)->unk04 != 0) && ((arg0->unk10 >= arg1) || (func_00035C84((Class_0005E718 *) arg0), temp_v0 = func_00035C14((Class_0005E718 *) arg0, arg1), var_v1 = temp_v0, (temp_v0 >= 0)))) {
         arg0->unk14 = sceIoRead(arg0->unk08, (void *)arg0->unk0C, (u32) arg1);
         var_v1 = 0;
     }

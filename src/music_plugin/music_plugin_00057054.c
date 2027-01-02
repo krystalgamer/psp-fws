@@ -35,11 +35,7 @@ Class_00061128::~Class_00061128() {
 }
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
-INCLUDE_RODATA("nonmatchings/music_plugin_00057054", D_00061108);
-#endif
-
-#if FW_VERSION == 100
+#if FW_VERSION < 201
 INCLUDE_RODATA("nonmatchings/music_plugin_00057054", D_00061108);
 #endif
 

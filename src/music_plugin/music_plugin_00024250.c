@@ -231,7 +231,7 @@ struct IoReq2444C {
 extern "C" {
 s32 func_0002A5E4(u8 **, s32, const char *, s32);
 s32 func_00023A2C(s32 *, u8 *, const char *, s32);
-s32 func_00023D18(s32, s32 *, s32 *);
+extern "C" s32 func_00023D18(s32, s32 *, s32 *);
 s32 func_00024D50(s32);
 s32 func_000248FC(s32);
 }

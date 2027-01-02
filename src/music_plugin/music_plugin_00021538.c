@@ -419,7 +419,7 @@ extern u8 D_000620D0[][2];
 #endif
 
 #if FW_VERSION < 152
-s32 func_00022028(u8 arg0) {
+extern "C" s32 func_00022028(u8 arg0) {
     return (D_000620D0[arg0][0] == 0xFF) << 1;
 }
 #endif
@@ -433,7 +433,7 @@ s32 func_00022050(u8 arg0) {
     return D_000620A8[arg0].unk0;
 }
 
-MusicPair_000620A8 func_0002206C(u8 arg0) {
+extern "C" MusicPair_000620A8 func_0002206C(u8 arg0) {
     return D_000620A8[arg0];
 }
 #endif
@@ -684,7 +684,7 @@ extern "C" {
     s32 func_00023804(s8 *);
     s32 func_00023A2C(s32 *, struct Info23A2C *, const char *, s32);
     s32 func_00023B40(s32 *, s32, const char *);
-    s32 func_00023D18(s32, void *, s32 *);
+    s32 func_00023D18(s32, s32 *, s32 *);
     s32 func_0002A5E4(void *, s32, const void *, s32);
     s32 sce_paf_private_printf(const char *, ...);
     s32 func_000236D4(u8 *);
@@ -757,7 +757,7 @@ extern "C" s32 func_00022598(const char *path, s32 out_buf_) {
                 if (((s32 (*)(void *, s32)) func_0002A5DC)(buf, 0x4000) != 0) {
                     sce_paf_private_printf(D_0005D480, D_0005D458, 0xD2);
                 }
-                err = func_00023D18(slot->fd, &slot->unk120, &dummy);
+                err = func_00023D18(slot->fd, (s32 *) &slot->unk120, &dummy);
                 if (((s32 (*)(void *, s32)) func_0002A5DC)(slot->unk124, 0x4000) != 0) {
                     sce_paf_private_printf(D_0005D480, D_0005D458, 0xD4);
                 }
@@ -1031,7 +1031,7 @@ extern "C" s32 func_00023030(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
 #endif
 
 #if FW_VERSION < 201
-extern "C" s32 func_00023D18(s32, void *, s32 *);
+extern "C" s32 func_00023D18(s32, s32 *, s32 *);
 #endif
 
 #if FW_VERSION < 152
@@ -1043,7 +1043,7 @@ extern "C" s32 func_0002310C(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
         func_000208E8(e->sema, -1);
         e->buf = arg2;
         e->size = arg1;
-        r = func_00023D18(e->fd, &e->c0, (s32 *)arg3);
+        r = func_00023D18(e->fd, (s32 *) &e->c0, (s32 *)arg3);
         func_0002088C(e->sema);
     }
     return func_000248FC(r);
@@ -1414,7 +1414,7 @@ extern "C" s32 func_00023CA4(s32 arg0, s32 *arg1) {
     return func_00023870(r);
 }
 
-s32 func_00023D18(s32 arg0, s32 *arg1, s32 *arg2) {
+extern "C" s32 func_00023D18(s32 arg0, s32 *arg1, s32 *arg2) {
     s32 r;
     s64 l;
     if (arg1 == 0 || arg1[1] == 0 || arg0 < 0 || arg2 == 0) {

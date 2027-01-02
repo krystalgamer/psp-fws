@@ -1712,7 +1712,7 @@ extern "C" s32 func_0001DFA4(s32 arg) {
     return 0;
 }
 
-s32 func_00016580(s32 tree, s32 *node); /* depth of an entry */
+extern "C" s32 func_00016580(s32 tree, s32 *node); /* depth of an entry */
 extern "C" s32 func_000166C4(s32 tree, s32 node); /* number of children */
 
 TrackPos1EBEC::TrackPos1EBEC() : date(0, 0, 0, 0, 0, 0) {
@@ -3327,8 +3327,6 @@ void func_0001F754(s32 msg) {
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
-void func_0002DEC8(s32, s32, s32, s32, MusicRpcRes *);
-
 void func_0001F754(s32 msg) {
     MusicRpcRes res;
     s32 v0, v1, v2, v3;

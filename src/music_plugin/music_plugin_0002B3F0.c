@@ -919,12 +919,12 @@ extern "C" void *func_0002C690(s32 *arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-void *func_0002C690(u8 *arg0, s32 arg1) {
+extern "C" void *func_0002C690(s32 *arg0, s32 arg1) {
     void *r = 0;
-    if (*(s32 *)(arg0 + 0xA0) == 0) return r;
+    if (arg0[0x28] == 0) return r;
     if (arg1 != 2) return r;
     r = operator new(28);
-    func_000322B4(r, *(s32 *)(arg0 + 0xA0));
+    func_000322B4(r, arg0[0x28]);
     return r;
 }
 #endif

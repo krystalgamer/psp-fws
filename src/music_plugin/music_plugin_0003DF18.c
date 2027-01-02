@@ -1079,36 +1079,36 @@ extern "C" s32 func_00041BA4(const char *path) {
     return empty;
 }
 
-extern "C" void func_00041C68(s32 *arg0) {
-    arg0[0] = (s32) &D_0005F638;
-    arg0[1] = 0;
-    arg0[2] = 0;
-    arg0[3] = 0;
-    arg0[4] = 0;
+extern "C" void func_00041C68(UrlName3C3BC *path) {
+    path->vt = &D_0005F638;
+    path->url = 0;
+    path->name = 0;
+    path->urlSize = 0;
+    path->nameSize = 0;
 }
 
-void func_0003C3A4(s32 *arg0) {
-    arg0[0] = (s32) &D_0005F638;
-    arg0[1] = 0;
-    arg0[2] = 0;
-    arg0[3] = 0;
-    arg0[4] = 0;
+extern "C" void func_0003C3A4(UrlName3C3BC *path) {
+    path->vt = &D_0005F638;
+    path->url = 0;
+    path->name = 0;
+    path->urlSize = 0;
+    path->nameSize = 0;
 }
 
-void func_0003C61C(s32 **arg0) {
-    *arg0 = &D_0005F638;
-    func_0003C3BC((UrlName3C3BC *) arg0);
+void func_0003C61C(UrlName3C3BC *path) {
+    path->vt = &D_0005F638;
+    func_0003C3BC(path);
 }
 
-void func_0003C644(s32 **arg0) {
-    *arg0 = &D_0005F638;
-    func_0003C3BC((UrlName3C3BC *) arg0);
+void func_0003C644(UrlName3C3BC *path) {
+    path->vt = &D_0005F638;
+    func_0003C3BC(path);
 }
 
-void func_0003C66C(s32 **arg0) {
-    *arg0 = &D_0005F638;
-    func_0003C3BC((UrlName3C3BC *) arg0);
-    operator delete((void *) ((s32) arg0));
+void func_0003C66C(UrlName3C3BC *path) {
+    path->vt = &D_0005F638;
+    func_0003C3BC(path);
+    operator delete(path);
 }
 
 extern "C" s32 func_0003C3BC(UrlName3C3BC *path) {
@@ -1573,28 +1573,28 @@ extern "C" void func_00042120(s32 *arg0) {
     arg0[4] = 0;
 }
 
-void func_0003C3A4(s32 *arg0) {
-    arg0[0] = (s32) &D_0005F638;
-    arg0[1] = 0;
-    arg0[2] = 0;
-    arg0[3] = 0;
-    arg0[4] = 0;
+extern "C" void func_0003C3A4(UrlName3C3BC *path) {
+    path->vt = &D_0005F638;
+    path->url = 0;
+    path->name = 0;
+    path->urlSize = 0;
+    path->nameSize = 0;
 }
 
-void func_0003C61C(s32 **arg0) {
-    *arg0 = &D_0005F638;
-    func_0003C3BC((UrlName3C3BC *) arg0);
+void func_0003C61C(UrlName3C3BC *path) {
+    path->vt = &D_0005F638;
+    func_0003C3BC(path);
 }
 
-void func_0003C644(s32 **arg0) {
-    *arg0 = &D_0005F638;
-    func_0003C3BC((UrlName3C3BC *) arg0);
+void func_0003C644(UrlName3C3BC *path) {
+    path->vt = &D_0005F638;
+    func_0003C3BC(path);
 }
 
-void func_0003C66C(s32 **arg0) {
-    *arg0 = &D_0005F638;
-    func_0003C3BC((UrlName3C3BC *) arg0);
-    operator delete((void *) ((s32) arg0));
+void func_0003C66C(UrlName3C3BC *path) {
+    path->vt = &D_0005F638;
+    func_0003C3BC(path);
+    operator delete(path);
 }
 
 extern "C" s32 func_0003C3BC(UrlName3C3BC *path) {
@@ -2027,7 +2027,7 @@ s32 func_0003F6A0(MusicMainObj *arg0) {
     return var_v1;
 }
 
-s32 func_0003F6D4(s32 arg0) {
+extern "C" s32 func_0003F6D4(s32 arg0) {
     s32 r = -1;
     s32 p = M2C_VFIELD(arg0, s32, 4);
     if (__builtin_expect(p != 0, 1)) {

@@ -286,8 +286,8 @@ s32 func_00017D28(s32 arg0, s32 arg1, u8 arg2) {
     return func_00017BC4(arg0, arg1, arg2 ? 4 : 2);
 }
 
-void func_00017D58(s32 arg0, s32 arg1, u8 arg2) {
-    func_00017C30(arg0, arg1, arg2 ? 4 : 2);
+s32 func_00017D58(s32 arg0, s32 arg1, u8 arg2) {
+    return func_00017C30(arg0, arg1, arg2 ? 4 : 2);
 }
 
 void func_00017D88(s32 arg0, s32 arg1) {
