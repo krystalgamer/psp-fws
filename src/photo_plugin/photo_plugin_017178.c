@@ -5260,10 +5260,6 @@ extern s32 D_00023344;
 extern s32 D_00031C44;
 #endif
 
-#if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001C954);
-#endif
-
 #if FW_VERSION == 100
 void Obj7FE0::SetMode(s32 mode, bool dir) {
     Obj7FE0 *self = this;
@@ -5395,7 +5391,110 @@ INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001D8B8);
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001D350);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 103 && FW_VERSION < 201
+static inline void ShowPlane(paf::PhWidget *w, bool show) {
+    w->SetVisible(1, 1.0f);
+    w->unk1FE = show;
+    w->unk1FF = show;
+    w->UpdateCameras();
+}
+
+/* slides a plane in from the side */
+static inline void SlideIn(paf::PhWidget *w, float x) {
+    vec4 src(x, 0.0f, 0.0f, 1.0f);
+    vec4 zero(0.0f, 0.0f, 0.0f, 1.0f);
+    ShowPlane(w, true);
+    w->SetPos(src);
+    w->SetAnim(0x1000001, 500.0f, 0.0f, 4, zero);
+}
+
+/* change the plane that shows the picture: `mode` 0 swaps the two picture planes, else the album plane comes in; in a slide
+   show they slide to the left or right (`dir`), else they fade */
+void Unk_D_00031B40::SwitchPlane(s32 mode, bool dir) {
+    if (image != NULL) {
+        float s = func_0001DD90(this);
+        vec4 fit(s, s, 1.0f, 1.0f);
+        float time;
+        if (PhGetSlideShow() != NULL) {
+            vec4 zero(0.0f, 0.0f, 0.0f, 1.0f);
+            vec4 dst;
+            dst.x = dir ? -530.0f : 530.0f;
+            dst.y = 0.0f;
+            dst.z = 0.0f;
+            dst.w = 1.0f;
+            image->SetPos(zero);
+            image->SetAnim(0x1000001, 500.0f, 0.0f, 4, dst);
+            image->SetAnim(0x1000005, 500.0f, 0.0f, 4, fit);
+#if FW_VERSION >= 150
+            paf::PhWidget *c = image->GetChild(0);
+            paf::PhWidget *plane = c != NULL && c->vIsInherit(paf::PhPlane::WidgetType()) ? c : NULL;
+            if (plane != NULL) {
+                plane->SetAnim(0x1000001, 500.0f, 0.0f, 4, vec4(0.0f, 0.0f, 0.0f, 1.0f));
+            }
+#endif
+            time = 500.0f;
+        } else {
+            image->SetPos(vec4(0.0f, 0.0f, 0.0f, 1.0f));
+            image->HideFade(100.0f, 1, 0);
+            image->SetAnim(0x1000001, 0.0f, 500.0f, 4, vec4(530.0f, 0.0f, 0.0f, 1.0f));
+            image->SetAnim(0x1000005, 0.0f, 500.0f, 4, fit);
+            time = 100.0f;
+        }
+        if (D_00031C44 != 0) {
+            func_00027044(D_00031C44);
+            D_00031C44 = 0;
+        }
+        paf::PhWidget *c0 = image->GetChild(0);
+        if (c0 != NULL) {
+            paf::PhWidget *c1 = c0->GetChild(1);
+            paf::PhWidget *c2 = c0->GetChild(2);
+            if (c1 != NULL && c2 != NULL) {
+                c1->SetTimeout(3, time, (void (*)(paf::PhWidget *, paf::PhTimer *, s32, void *)) func_0001FF2C, NULL);
+                c2->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 0);
+                Show5534(c2, false);
+            }
+        }
+        D_00031B30->PageClose((const char *) &D_000302C8);
+    }
+
+    paf::PhWidget *next;
+    if (mode == 0) {
+        paf::PhWidget *wa = D_00031B30->FindWidget(D_00030620);
+        paf::PhWidget *wb = D_00031B30->FindWidget(D_0003063C);
+        next = (image == wa) ? wb : wa;
+        if (next != NULL) {
+            paf::PhWidget *c0 = next->GetChild(0);
+            if (c0 != NULL) {
+                c0->SetPos(vec4(0.0f, 0.0f, 0.0f, 1.0f));
+                paf::PhWidget *c1 = c0->GetChild(1);
+                paf::PhWidget *c2 = c0->GetChild(2);
+                if (c1 != NULL && c2 != NULL) {
+                    if ((u8) c1->IsTimerCB(3)) {
+                        c1->KillTimerCB(3);
+                    }
+                    c1->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 0);
+                    c2->SetTexture(paf::SurfaceRCPtr<paf::Surface>(NULL), 0);
+                }
+            }
+        }
+    } else {
+        next = D_00031B30->FindWidget(D_00030658);
+    }
+    if (next != NULL) {
+        if (PhGetSlideShow() != NULL) {
+            SlideIn(next, dir ? 530.0f : -530.0f);
+            image = next;
+        } else {
+            next->parent->ReorderChildren(next, 0, 0x20);
+            next->SetPos(vec4(0.0f, 0.0f, 0.0f, 1.0f));
+            next->ShowFade(100.0f, true, 0);
+            image = next;
+        }
+    }
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/photo_plugin_017178", func_0001C954);
 #endif
 
