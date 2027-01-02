@@ -6060,22 +6060,23 @@ struct PafAnimState {
 
 struct PafFontCache {
     u8 pad0[0x38];
-    M2C_UNK (*free_fn)(s32);
+    void (*free_fn)(s32);
     u8 pad3C[0x8];
     s32 unk44;
-    u8 pad48[0x4];
+    s32 unk48;                  /* busy */
     s32 unk4C;
 };
 
 struct PafFontEntry {
     s32 unk0;
-    u8 pad4[0x14];
+    s32 unk4[4];
+    s32 unk14;
     s32 unk18;
-    u8 pad1C[0x4];
+    s32 unk1C;
     s32 unk20;
-    u8 pad24[0x4];
+    s32 unk24;
     s32 unk28;
-    u8 pad2C[0x4];
+    s32 unk2C;
     s32 unk30;
 };
 
@@ -13152,8 +13153,8 @@ s32 func_00116678(s32, s32);
 s32 func_001167F4(s32 arg0);
 s32 func_001167FC(s32, s32);
 #if FW_VERSION < 200
-void func_00116858(char *p);
-void func_00116904(void *, s32);
+void func_00116858(struct PafFontCache *);
+void func_00116904(struct PafFontCache *, s32);
 void func_001169D8(struct PafFontCache *arg0);
 #else
 s32 func_00116858(s32);

@@ -41,8 +41,8 @@ s32 func_0004A0A4(s32, ...);
 s32 func_0004A184(s32, s32, float);
 s32 func_0004A290(s32, ...);
 s32 func_0004A54C(s32);
-void func_000881D4(char *);
-void func_00088280(void *, s32);
+void func_000881D4(struct PafFontCache *);
+void func_00088280(struct PafFontCache *, s32);
 void func_00088354(struct PafFontCache *arg0);
 s32 sce_paf_private_strncmp(const char *, const char *, u32);
 }

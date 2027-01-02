@@ -39,7 +39,7 @@ s32 func_000CE7E4(s32, ...);
 s32 func_000CE8C4(s32, s32, float);
 s32 func_000CE9D0(s32, ...);
 s32 func_000CEC8C(s32);
-void func_00116904(void *, s32);
+void func_00116904(struct PafFontCache *, s32);
 void func_001169D8(struct PafFontCache *);
 void func_0010A514(void *, s32);
 }
