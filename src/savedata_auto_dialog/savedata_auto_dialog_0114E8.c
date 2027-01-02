@@ -38,7 +38,7 @@ int func_0001151C(SuStateObj *obj) {
 void func_0001151C(SuStateObj *obj) {
     sce_paf_private_memset((M2C_UNK *) &D_00047D24, 0, 0x10);
     sce_paf_private_memcpy((M2C_UNK *) &D_00047D24, obj, 0x10);
-    sysFileSetAllocator(obj->unk00, obj->unk08);
+    sysFileSetAllocator((void *(*)(s32)) obj->unk00, (void (*)(void *)) obj->unk08);
 }
 #endif
 
@@ -313,7 +313,7 @@ extern u16 D_0002099C[];
 #if FW_VERSION == 100 || (FW_VERSION >= 150 && FW_VERSION < 201)
 extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 alloc) {
     char tmp[0x40];
-    SfFile *sfo = NULL;
+    SysFile *sfo = NULL;
 #if FW_VERSION >= 150
     s32 level;
 #endif
@@ -376,7 +376,7 @@ extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
     }
     obj->size = sfoSize;
     sce_paf_private_memset(obj->data + sfoSize, 0, (((sfoSize + 15) >> 4) << 4) - sfoSize);
-    if (sceSystemFileSaveToMemW((char *)obj->data, obj->size, (s32)sfo) != 0) {
+    if (sceSystemFileSaveToMemW(obj->data, obj->size, sfo) != 0) {
         goto fail;
     }
     sceSystemFileFree(sfo);
@@ -399,7 +399,7 @@ extern "C" extern u16 D_00021808[];
 
 extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 alloc) {
     char tmp[0x40];
-    SfFile *sfo = NULL;
+    SysFile *sfo = NULL;
     s32 level;
     void *entry;
     u32 sfoSize = 0;
@@ -456,7 +456,7 @@ extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
     }
     obj->size = sfoSize;
     sce_paf_private_memset(obj->data + sfoSize, 0, (((sfoSize + 15) >> 4) << 4) - sfoSize);
-    if (sceSystemFileSaveToMemW((char *)obj->data, obj->size, (s32)sfo) != 0) {
+    if (sceSystemFileSaveToMemW(obj->data, obj->size, sfo) != 0) {
         goto fail;
     }
     sceSystemFileFree(sfo);
@@ -479,7 +479,7 @@ extern "C" extern u16 D_00021430[];
 
 extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 alloc) {
     char tmp[0x40];
-    SfFile *sfo = NULL;
+    SysFile *sfo = NULL;
     s32 level;
     void *entry;
     u32 sfoSize = 0;
@@ -536,7 +536,7 @@ extern "C" s32 func_00011AB8(s32 path_v, s32 title_v, u8 *data, u16 flag, s8 all
     }
     obj->size = sfoSize;
     sce_paf_private_memset(obj->data + sfoSize, 0, (((sfoSize + 15) >> 4) << 4) - sfoSize);
-    if (sceSystemFileSaveToMemW((char *)obj->data, obj->size, (s32)sfo) != 0) {
+    if (sceSystemFileSaveToMemW(obj->data, obj->size, sfo) != 0) {
         goto fail;
     }
     sceSystemFileFree(sfo);
@@ -1051,7 +1051,6 @@ s32 func_00009020(s32 h, u8 *buf) {
 #endif
 
 #if FW_VERSION >= 102 && FW_VERSION < 201
-extern "C" s32 sysFileSetValue(SfFile *f, SfEntryRef *entry, const void *val, u32 len);
 
 extern "C" s32 func_00012928(SuSfoData *obj, const u8 *buf) {
     void *entry;
@@ -1064,14 +1063,14 @@ extern "C" s32 func_00012928(SuSfoData *obj, const u8 *buf) {
         }
         s32 n = func_00009548((const char *) p, D_0002095C[i]);
         if (n > 0 && n < D_0002095C[i]) {
-            if (sysFileSetValue(obj->sfo, (SfEntryRef *) entry, p, n) != 0) {
+            if (sysFileSetValue(obj->sfo, entry, p, n) != 0) {
                 continue;
             }
         }
         p += D_0002095C[i];
     }
     if (buf[0x500] < 12) {
-        sysFileSetValue(obj->sfo, (SfEntryRef *) entry, &buf[0x500], D_0002095C[3]);
+        sysFileSetValue(obj->sfo, entry, &buf[0x500], D_0002095C[3]);
     }
     return 0;
 }
@@ -1093,7 +1092,7 @@ extern "C" s32 func_00012A34(SuSfoData *obj, u32 idx, const void *val, s32 len) 
         return 0x80083007;
     }
     if (likely(max >= len)) {
-        r = sysFileSetValue(obj->sfo, (SfEntryRef *) entry, val, len);
+        r = sysFileSetValue(obj->sfo, entry, val, len);
         r = r == 0;
         r = -r;
         r &= 0x7FF7CFEA;
@@ -1121,7 +1120,7 @@ extern "C" s32 func_00009278(SuSfoData *obj, const char *key, void **out, s32 *s
     return r - 0x7FF7CFF9;
 }
 
-extern "C" s32 func_00012BB0(SfFile *f, const char *key, void **out, u32 *size) {
+extern "C" s32 func_00012BB0(SysFile *f, const char *key, void **out, u32 *size) {
     void *entry;
     const char *name;
     u32 max;
@@ -1143,24 +1142,22 @@ extern "C" s32 func_00012BB0(SfFile *f, const char *key, void **out, u32 *size) 
 
 #if FW_VERSION < 201
 extern s32 D_00020968;
-extern "C" s32 sceSystemFileGetIndex(SfFile *f, const char *key, void **out);
-extern "C" s32 sysFileSetValue(SfFile *f, SfEntryRef *e, const void *data, u32 size);
 #endif
 
 #if FW_VERSION == 100
 s32 SuSfoData::ReadSfo(u8 * buf) {
     u8 *p = buf;
-    SfEntryRef *ref;
+    void *handle;
     s32 i;
     s32 n;
     for (i = 0; i < 3; i++) {
-        if (sceSystemFileGetIndex(this->sfo, D_0002097C[i], (void **) &ref) != 0) {
+        if (sceSystemFileGetIndex(this->sfo, D_0002097C[i], &handle) != 0) {
             continue;
         }
         {
             n = func_00009548((const char *) p, D_0002095C[i]);
             if (n > 0 && n < D_0002095C[i]) {
-                if (sysFileSetValue(this->sfo, ref, p, n) != 0) {
+                if (sysFileSetValue(this->sfo, handle, p, n) != 0) {
                     continue;
                 }
             }
@@ -1168,7 +1165,7 @@ s32 SuSfoData::ReadSfo(u8 * buf) {
         }
     }
     if (buf[0x500] < 12) {
-        sysFileSetValue(this->sfo, ref, buf + 0x500, D_00020968);
+        sysFileSetValue(this->sfo, handle, buf + 0x500, D_00020968);
     }
     return 0;
 }

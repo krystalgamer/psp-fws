@@ -2,6 +2,7 @@
 #define SAVEDATA_AUTO_DIALOG_DECLS_H
 
 #include "common.h"
+#include "libsysfile.h"
 #include "m2c_macros.h"
 #include "savedata_common.h"
 
@@ -995,75 +996,6 @@ extern "C" s32 func_00016060(s32, SuStateObj *, s32);
 
 typedef void (*func_ptr)(void);
 
-/* sceLibSysfile structures are packed (their u16/u32 fields are read byte by byte) */
-/* a PARAM.SFO index entry */
-typedef struct __attribute__((packed)) SfIndexEntry {
-    u16 keyOffset;
-    u16 fmt;                /* low byte: data alignment */
-    u32 size;
-    u32 maxSize;
-    u32 dataOffset;
-} SfIndexEntry;
-typedef struct __attribute__((packed)) SfNamedEntry {
-    u32 unk0;
-    u32 name;               /* const char * */
-} SfNamedEntry;
-typedef struct __attribute__((packed)) SfTable {
-    u32 unk0;
-    s32 version;            /* 0x4: (major << 8) | minor */
-    u32 keyTable;           /* 0x8 */
-    u32 dataTable;          /* 0xC */
-    u32 count;
-} SfTable;
-typedef struct __attribute__((packed)) SfEntry {
-    SfIndexEntry *unk0;
-    u32 name;
-    u32 value;              /* 0x8 */
-    u32 offset;             /* 0xC; for written files: bit 0 = dirty */
-} SfEntry;
-typedef struct __attribute__((packed)) SfFile {
-    u32 flags;
-    SfTable *table;
-    u32 index;              /* 0x8: SfIndexEntry[] */
-    s32 unkC;               /* 0xC: key table / size (a negative value is invalid) */
-    u32 count;              /* 0x10: number of entries */
-    u32 numEntries;         /* 0x14 */
-    u32 usedIndex;          /* 0x18 */
-    u32 usedNames;          /* 0x1C */
-    SfTable ownTable;       /* 0x20: the table of a file made here */
-    SfEntry *entries;       /* 0x34 */
-    u32 names;              /* 0x38: char[count][0x20] */
-} SfFile;
-/* the key-lookup context of func_0001AB90 */
-typedef struct SfKeyCtx {
-    const char *key;
-    const char *keyTable;
-} SfKeyCtx;
-
-typedef struct __attribute__((packed)) SfEntryRef {
-    SfIndexEntry *idx;
-    const char *name;
-    void *data;
-    u32 unkC;
-} SfEntryRef;
-
-/* sysfile output callback + its context (the -O0 sceLibSysfile code) */
-typedef struct SfWriter {
-    s32 (*write)(void *ctx, void *data, u32 size);
-    void *ctx;
-} SfWriter;
-/* a memory output buffer (func_0001955C) */
-typedef struct SfMemBuf {
-    char *base;
-    s32 pos;
-    u32 left;
-} SfMemBuf;
-/* the 0x20-byte header of a VPL block (func_00022DF4) */
-typedef struct SfBlockHeader {
-    char magic[4];
-    s32 vpl;
-    u8 unk8[0x18];
-} SfBlockHeader;
 
 /* a circular list with a heap sentinel (0x1C-byte nodes; real type unknown) */
 typedef struct SuListNode {
@@ -1466,9 +1398,6 @@ extern const char D_0001AE90[];
 extern const char D_0001AF08[];  /* "%s/%s" */
 extern const char D_0001AF10[];  /* "%s" */
 extern M2C_UNK D_0001B0CC;
-extern const char D_0001B0E4[]; /* "\0PSF" */
-extern const char D_0001B0EC[]; /* default SFO magic */
-extern const char D_0001B114[]; /* "\0PSF" block magic */
 extern M2C_UNK D_0001B154;
 extern u8 D_0001B5F8;
 extern s8 D_0001C204;
@@ -2258,7 +2187,6 @@ s32 func_0000EA3C(s32, char *b);
 #endif
 s32 func_0000EB0C(SuStateObj *arg0);
 s32 func_0000EB74(const char *src, s32 flag, u16 *dst, u32 max);
-s32 sysFileSetAllocator(s32, s32);
 void func_0000EC20(void *arg0, s32 arg1, s32 arg2);
 void func_0000EC78(void *arg0, s32 arg1, s32 arg2);
 s32 func_0000EE7C(s32);
@@ -2377,52 +2305,35 @@ s32 func_00012C78(const char *path, u32 size);
 s32 func_00012F98(void);
 s32 func_00012FC0(void);
 void func_00012FC8(s32 arg0, s32 arg1);
-char *sysFileTypeToString(char *buf, s32 type);
 s32 func_00012FEC(const char *name, s32 chunk);
 s32 func_00013224(SuRdr *p, void *buf, s32 unused2, s32 unused3);
-const char *sysFileParseNumber(const char *s, s32 *out);
-const char *sysFileParseBits(const char *s, s32 *out);
 s32 func_0001345C(SuRdr *arg0);
 s32 func_000134CC(SuConfig8 *arg0);
 M2C_UNK *func_0001351C(void);
 s32 func_00013528(s32 arg0);
 s32 func_000135D4(SuRdr *p);
 s32 func_00013644(s32, s32);
-s32 sysFileCreateVpl(s32 size);
-void sysFileDeleteVpl(s32 vpl);
-void *sysFileMalloc(s32 size);
-s32 sysFileMfree(void *p);
-void *sysFileMemcpy(void *dst, const void *src, u32 n);
 s32 func_000138E8(SuRdr *p);
 #if FW_VERSION < 201
 s32 func_0001391C(SuStateObj *arg0, s32 * arg1, s32 * arg2);
 #endif
-void *sysFileMemset(void *dst, s32 c, u32 n);
 s32 func_00013954(SuRdr *o, char *buf, s32 size);
-s32 sysFileMemcmp(const char *a, const char *b, u32 n);
 s32 func_000139D0(SuRdr *p, const char *dir);
 s32 func_00013A10(void);
-char *sysFileStrcpy(char *dst, const char *src);
 s32 func_00013AD8(SuRdr *p, const char *dir);
-s32 sysFileStrlen(const char *s);
 s32 func_00013B14(s32, s32, s32, s32, s32, s32);
-s32 sysFileStrcmp(const char *a, const char *b);
 s32 func_00013BDC(s32 a, s32 b);
-void *sysFileBsearch(const void *key, const void *base0, s32 nmemb, s32 size, s32 (*compar)(const void *, const void *));
 s32 func_00013C0C(s32 a, s32 b);
 s32 func_00013C14(void);
 s32 func_00013C3C(s32 a, s32 b);
 s32 func_00013C6C(const char *dir, const char *tag, char *out, s32 b);
-void sysFileSwap(void *a, void *b, u32 n);
 s32 func_00013D1C(const char *dir, const char *file);
 s32 func_00013D80(const char *name);
-void sysFileShellSort(void *base, u32 n, s32 size, s32 (*compar)(const void *, const void *));
 s32 func_00013E4C(const char *path, s32 depth);
 void func_00013EEC(SuStateObj *arg0);
 void func_00013EF8(SuStateObj *arg0, M2C_UNK *arg1);
 void func_00013F30(SuStateObj *arg0, s32 arg1);
 s32 func_00013F38(SuStateObj *arg0);
-void sysFileQuickSort(void *base, u32 n, s32 size, s32 (*compar)(const void *, const void *));
 M2C_UNK *func_00013F4C(M2C_UNK **arg0, s32 arg1);
 s32 *func_00013F88(s32 **arg0, s32 arg1);
 void func_00014000(s32 arg0);
@@ -2500,70 +2411,30 @@ void func_00015E84(s8 *arg0);
 void func_00015FF8(s32 arg0, s8 arg1);
 s32 func_00016010(void);
 s32 func_00016014(s32 arg0);
-s32 sysFileCheckVersion(s32 x);
-SfFile *sysFileNew(s32 a, s32 size);
 s32 func_000169B4(s32);
-void sysFileLinkEntries(SfFile *f);
 s32 func_00016C3C(s32, s32, s32);
-void sysFileSpreadKeys(char *buf, SfIndexEntry *idx, s32 n);
-s32 sceSystemFileLoadIndex(s32 fd, SfFile **out);
 s32 func_0001728C(void);
 M2C_UNK func_00017684(...);
 M2C_UNK func_000176EC(M2C_UNK, s32);
 M2C_UNK func_00017760(void *, M2C_UNK, M2C_UNK);
-s32 sceSystemFileGetValue(SfFile *f, SfEntryRef *e, void *out);
 void func_00017810(void *arg0, s32 arg1);
 void func_0001789C(struct Unk_func_0001789C_0 *arg0, s32 arg1);
 void func_000179D8(void);
-s32 sysFileWriteValue(SfFile *f, SfEntryRef *e, void *data, u32 size);
 s32 func_00017D9C(void);
 void func_000181AC(struct Unk_func_000181AC_0 *arg0);
-s32 sysFileWriteIndex(SfFile *f);
 s32 func_000181D4(struct Unk_func_000181D4_0 *arg0);
 s32 func_00018204(struct Unk_func_00018204_0 *arg0);
 u8 *func_00018554(u8 *arg0, u8 *arg1);
-s32 sceSystemFileLoadAll(void *buf, SfFile **out);
-s32 sysFileSetValue(SfFile *f, SfEntryRef *e, const void *data, u32 size);
 s32 func_00018DEC(s32);
-s32 sceSystemFileFree(SfFile *f);
-s32 sceSystemFileInitFormatW(SfFile **out);
-void sysFileLayout(SfFile *f, u32 *keySize);
-s32 sysFileFdWrite(void *fd, void *data, u32 size);
-s32 sysFileMemWrite(void *ctx, void *data, u32 size);
-s32 sysFileWriteZeros(SfWriter *w, s32 total, void *buf, s32 chunk);
 M2C_UNK func_00019B2C(M2C_UNK, M2C_UNK);
-s32 sysFileSave(SfWriter *w, s32 a);
 void func_00019C5C(void);
 void func_00019C7C(void);
 s32 func_0001A178(s32, s32, s32, s32, s32, s32);
 M2C_UNK func_0001A5C8(...);
-s32 sceSystemFileSaveToMemW(char *buf, u32 size, s32 a);
-s32 sysFileSaveToFileW(s32 fd, s32 a);
-s32 sceSystemFileCalcSizeW(SfFile *f, u32 *out);
-s32 sysFileCompareEntries(const void *a, const void *b);
-void sysFileSortEntries(SfFile *f);
-s32 sysFileCompareEntryKey(const void *key, const void *elem);
-void *sysFileFindEntry(SfFile *f, const char *name);
-s32 sysFileCompareIndexKey(const void *key, const void *elem);
-void *sysFileFindIndex(SfFile *f, const char *key);
-SfEntry *sysFileNewEntry(SfFile *f);
-SfIndexEntry *sysFileNewIndex(SfFile *f);
-char *sysFileNewKey(SfFile *f);
-s32 sysFileSetValueSize(SfFile *f, void *entry, u32 size);
 s32 func_0001B9D0(s32, s32);
-s32 sceSystemFileGetValuePtr(SfFile *f, void *entry, void **out);
 s32 func_0001BAA8(s32, s32);
-s32 sceSystemFileGetIndex(SfFile *f, const char *key, void **out);
 s32 func_0001BC18(s32, s32);
-SfEntry *sysFileAddEntry(SfFile *f, const char *key, u32 flags, u32 n, s32 c);
-s32 sceSystemFileAddIndexW(SfFile *f, const char *key, void *value, u16 fmt, u32 size, u32 maxSize);
-s32 sysFileRemoveIndexW(SfFile *f, const char *name);
-void sysFileRemoveEntry(SfFile *f, SfEntry *entry);
-s32 sysFileGetFd(SfFile *f);
 s32 func_0001CE98(void);
-s32 sceSystemFileGetIndexInfo(SfFile *f, void *entry, const char **name, u32 *size, u32 *maxSize);
-s32 sysFileGetFormat(SfFile *f, s32 *table, s32 *major, s32 *minor);
-s32 sysFileSetFormatW(SfFile *f, const void *magic, s32 major, s32 minor);
 s32 func_0001D580(s32, s32);
 s32 func_0001D63C(s32, s32);
 s32 func_0001D778(s32, s32, s32);

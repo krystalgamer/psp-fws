@@ -6,7 +6,7 @@
 #include "savedata_utility_decls.h"
 
 #if FW_VERSION == 100
-s32 func_00011F2C(SfFile *f, const char *key, void **out, s32 *size) {
+s32 func_00011F2C(SysFile *f, const char *key, void **out, s32 *size) {
     void *entry;
     const char *name;
     u32 max;

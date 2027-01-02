@@ -551,7 +551,7 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", func_00014888);
 void func_00011A84(SuStateObj *arg0) {
     sce_paf_private_memset((s32) &D_00022F0C, 0, 0x10);
     sce_paf_private_memcpy(&D_00022F0C, arg0, 0x10);
-    sysFileSetAllocator(arg0->unk00, arg0->unk08);
+    sysFileSetAllocator((void *(*)(s32)) arg0->unk00, (void (*)(void *)) arg0->unk08);
 }
 #endif
 
@@ -1912,9 +1912,9 @@ INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileSetFormatW);
 
 INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00022B58);
 
-INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00022BA8);
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", sysFileMagic);
 
-INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", D_00022BB0);
+INCLUDE_RODATA("nonmatchings/savedata_plugin_0130A0", sysFileDefaultMagic);
 
 INCLUDE_ASM("nonmatchings/savedata_plugin_0130A0", sysFileTypeToString);
 

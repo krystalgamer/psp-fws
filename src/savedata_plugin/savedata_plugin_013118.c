@@ -6,7 +6,7 @@
 #include "savedata_plugin_decls.h"
 
 #if FW_VERSION == 100
-extern "C" s32 func_00013118(SfFile *f, const char *key, void **out, u32 *size) {
+extern "C" s32 func_00013118(SysFile *f, const char *key, void **out, u32 *size) {
     void *entry;
     const char *name;
     u32 max;

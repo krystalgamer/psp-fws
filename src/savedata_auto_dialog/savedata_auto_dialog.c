@@ -5198,9 +5198,9 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001B0D8);
 #endif
 
 #if FW_VERSION >= 201
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001B0E4);
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", sysFileMagic);
 
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001B0EC);
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", sysFileDefaultMagic);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", sysFileTypeToString);
 
@@ -5284,7 +5284,7 @@ void func_0001270C(s32 arg0, s32 arg1) {
 #endif
 
 #if FW_VERSION >= 201 && FW_VERSION < 282
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001B114);
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", sysFileBlockMagic);
 #endif
 
 #if FW_VERSION == 201
@@ -8233,7 +8233,7 @@ void func_0001425C(s32 arg0, s32 arg1) {
     D_0001C240 = arg1;
 }
 
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", D_0001B114);
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog", sysFileBlockMagic);
 
 INCLUDE_ASM("nonmatchings/savedata_auto_dialog", func_00014270);
 

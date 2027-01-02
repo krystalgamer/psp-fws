@@ -7,7 +7,7 @@
 #include "savedata_plugin_decls.h"
 
 #if FW_VERSION < 201
-extern "C" s32 func_00013118(SfFile *f, const char *key, void **out, u32 *size);
+extern "C" s32 func_00013118(SysFile *f, const char *key, void **out, u32 *size);
 
 extern "C" s32 func_00015374(SuSfoData *sfo) {
     u8 buf0[0x80];
@@ -16,7 +16,7 @@ extern "C" s32 func_00015374(SuSfoData *sfo) {
     u8 hash2[0x10];
     void *ptr;
     u32 sz;
-    SfEntryRef *ref;
+    void *handle;
     s32 ret;
     s32 r = func_00013118(sfo->sfo, D_00021C24[7], &ptr, &sz);
     if (r < 0) {
@@ -34,12 +34,12 @@ extern "C" s32 func_00015374(SuSfoData *sfo) {
     sce_paf_private_memcpy(buf0, ptr, 0x80);
     sce_paf_private_memcpy(buf1, ptr, sz);
     sce_paf_private_memset(buf1 + 0x10, 0, 0x10);
-    r = sceSystemFileGetIndex(sfo->sfo, D_00021C24[7], (void **)&ref);
+    r = sceSystemFileGetIndex(sfo->sfo, D_00021C24[7], &handle);
     if (r != 0) {
         ret = 0x80083008;
         goto out;
     }
-    r = sysFileSetValue(sfo->sfo, ref, buf1, sz);
+    r = sysFileSetValue(sfo->sfo, handle, buf1, sz);
     if (r != 0) {
         ret = 0x80083008;
         goto out;
@@ -58,7 +58,7 @@ extern "C" s32 func_00015374(SuSfoData *sfo) {
     if (func_00016998((s8 *)buf0, 1) != 0) {
         sce_paf_private_memset(buf1 + 0x20, 0, 0x10);
         func_000169AC(buf1, 1);
-        r = sysFileSetValue(sfo->sfo, ref, buf1, sz);
+        r = sysFileSetValue(sfo->sfo, handle, buf1, sz);
         if (r != 0) {
             ret = 0x80083008;
             goto out;
@@ -77,12 +77,12 @@ extern "C" s32 func_00015374(SuSfoData *sfo) {
     } else {
         func_000155FC(sfo->unk100, 0);
     }
-    r = sceSystemFileGetIndex(sfo->sfo, D_00021C24[7], (void **)&ref);
+    r = sceSystemFileGetIndex(sfo->sfo, D_00021C24[7], &handle);
     if (r != 0) {
         ret = 0x80083008;
         goto out;
     }
-    r = sysFileSetValue(sfo->sfo, ref, buf0, sz);
+    r = sysFileSetValue(sfo->sfo, handle, buf0, sz);
     ret = (r == 0) ? 0 : 0x80083008;
 out:
     return ret;
@@ -139,7 +139,7 @@ extern "C" s32 func_00015654(SuSfoData *obj) {
         ret = (s32)0x80083008;
         goto out;
     }
-    r = sysFileSetValue(obj->sfo, (SfEntryRef *)out88, buf, 0x80);
+    r = sysFileSetValue(obj->sfo, out88, buf, 0x80);
     if (r != 0) {
         ret = (s32)0x80083008;
         goto out;
@@ -149,7 +149,7 @@ extern "C" s32 func_00015654(SuSfoData *obj) {
         ret = (s32)0x80083008;
         goto out;
     }
-    r = sysFileSetValue(obj->sfo, (SfEntryRef *)out88, buf, 0x80);
+    r = sysFileSetValue(obj->sfo, out88, buf, 0x80);
     ret = (r == 0) ? 0 : (s32)0x80083008;
 out:
     return ret;
@@ -815,7 +815,7 @@ s32 SuSfoData::FindEntry(const char *entry) {
         ret = 0x80083006;
         goto out;
     }
-    r = sysFileSetValue(this->sfo, (SfEntryRef *)id, table, sizeof(table));
+    r = sysFileSetValue(this->sfo, id, table, sizeof(table));
     ret = (r == 0) ? 0 : 0x80083006;
 out:
     return ret;

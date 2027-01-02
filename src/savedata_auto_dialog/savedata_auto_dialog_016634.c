@@ -16,1126 +16,905 @@ template <> void paf::SurfaceRCPtr<Rc_0000E65C>::AddRef();
 template <> void paf::SurfaceRCPtr<paf::Surface>::AddRef();
 
 #if FW_VERSION < 201
-s32 sysFileCheckVersion(s32 x) {
-    s32 ret;
-
-    if (x != 0x101) {
-        ret = -1;
-    } else {
-        ret = 0;
+s32 sysFileCheckVersion(s32 version) {
+    if (version != 0x101) {
+        return -1;
     }
-    return ret;
+    return 0;
 }
-#endif
 
-#if FW_VERSION < 201
-#if FW_VERSION >= 150
-extern s32 D_000107F0;
-extern s32 D_000107F4;
-#endif
-SfFile *sysFileNew(s32 a, s32 size) {
-    SfFile *f;
+SysFile *sysFileNew(s32 inMemory, s32 maxEntries) {
+    SysFile *f;
     u32 total;
-    u32 entSize;
-    u32 idxSize;
-    u32 nameSize;
-    SfFile *g;
-    u32 i;
+    u32 entriesSize;
+    u32 indexSize;
+    u32 keysSize;
 
-    if (a != 0) {
-        total = 0x14;
+    if (inMemory != 0) {
+        total = 0x14;           /* up to dataTable */
     } else {
-        total = 0x3C;
-        entSize = size << 4;
-        idxSize = size << 4;
-        nameSize = size << 5;
-        total = total + (entSize + idxSize + nameSize);
+        total = sizeof(SysFile);
+        entriesSize = maxEntries * sizeof(SysFileEntry);
+        indexSize = maxEntries * sizeof(SysFileIndex);
+        keysSize = maxEntries * SYSFILE_KEY_SIZE;
+        total += entriesSize + indexSize + keysSize;
     }
 #if FW_VERSION >= 150
-    f = (SfFile *) ((void *(*)(u32)) D_000107F0)(total);
+    f = (SysFile *) g_sysFileMalloc(total);
 #else
-    f = (SfFile *) sysFileMalloc(total);
+    f = (SysFile *) sysFileMalloc(total);
 #endif
-    if (f != 0) {
+    if (f != NULL) {
         sysFileMemset(f, 0, total);
-        if (a != 0) {
-            f->flags |= 2;
+        if (inMemory != 0) {
+            f->flags |= SYSFILE_IN_MEMORY;
         } else {
-            g = f;
-            f->table = &f->ownTable;
-            g->count = size;
-            g->entries = (SfEntry *)(f + 1);
-            f->index = (u32)g->entries + entSize;
-            for (i = 0; i < (u32) size; i++) {
-                ((SfIndexEntry *) f->index)[i].keyOffset = 0xFFFF;
+            SysFile *file = f;
+            u32 i;
+
+            f->header = &f->ownHeader;
+            file->maxEntries = maxEntries;
+            file->entries = (SysFileEntry *) (f + 1);
+            f->index = (SysFileIndex *) ((u32) file->entries + entriesSize);
+            for (i = 0; i < (u32) maxEntries; i++) {
+                f->index[i].keyOffset = 0xFFFF;
             }
-            g->names = f->index + idxSize;
+            file->keys = (char *) f->index + indexSize;
         }
     }
     return f;
 }
-#endif
 
-#if FW_VERSION < 201
-void sysFileLinkEntries(SfFile *f) {
+/* connect the entries of a file with their index entries and keys */
+void sysFileLinkEntries(SysFile *f) {
     u32 i;
-    SfIndexEntry *ix;
 
-    for (i = 0; i < f->table->count; i++) {
-        ix = (SfIndexEntry *) f->index + i;
-        if (!(f->flags & 2)) {
-            SfFile *h = f;
-            SfEntry *e = h->entries + i;
-            e->name = h->names + i * 0x20;
-            e->unk0 = ix;
+    for (i = 0; i < f->header->count; i++) {
+        SysFileIndex *index = f->index + i;
+
+        if (!(f->flags & SYSFILE_IN_MEMORY)) {
+            SysFile *file = f;
+            SysFileEntry *entry = file->entries + i;
+
+            entry->key = file->keys + i * SYSFILE_KEY_SIZE;
+            entry->index = index;
         }
     }
 }
 
-void sysFileSpreadKeys(char *buf, SfIndexEntry *idx, s32 n) {
+/* move the keys of a key table to slots of SYSFILE_KEY_SIZE bytes */
+void sysFileSpreadKeys(char *keys, SysFileIndex *index, s32 count) {
     s32 i;
-    s32 off;
 
-    for (i = n - 1; i > 0; i--) {
-        off = idx[i].keyOffset;
-        sysFileStrcpy(buf + i * 32, buf + off);
+    for (i = count - 1; i > 0; i--) {
+        s32 offset = index[i].keyOffset;
+
+        sysFileStrcpy(keys + i * SYSFILE_KEY_SIZE, keys + offset);
     }
 }
 
-s32 sceSystemFileLoadIndex(s32 fd, SfFile **out) {
-    SfFile *f;
-    u32 n;
-    s32 err;
-    u32 hdr[5];
+s32 sceSystemFileLoadIndex(s32 fd, SysFile **out) {
+    SysFile *f = NULL;
+    u32 size;
+    s32 err = 0;
+    SysFileHeader header;
     u8 pad[4];
-    s32 ret;
 
-    f = NULL;
-    err = 0;
     if (out == NULL) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else {
-        *out = 0;
-        n = 0x14;
-        if ((u32) sceIoRead(fd, hdr, n) < n) {
-            err = 0x80120002;
-            goto fail;
-        }
-        if (sysFileMemcmp((const char *) hdr, D_0001B0E4, 4) != 0) {
-            err = 0x80120004;
-            goto fail;
-        }
-        if ((n &= 3) != 0) {
-            n = 4 - n;
-            if ((u32) sceIoRead(fd, pad, n) < n) {
-                err = 0x80120002;
-                goto fail;
-            }
-        }
-        if (sysFileCheckVersion(hdr[1]) != 0) {
-            err = 0x80120007;
-            goto fail;
-        }
-        f = sysFileNew(0, hdr[4]);
-        if (f == NULL) {
-            ret = 0x80120000;
-            ret |= 0x1;
-        } else {
-            if (f->table->dataTable < f->table->keyTable) {
-                goto fail;
-            }
-            sysFileMemcpy((void *) f->table, hdr, 0x14);
-            f->numEntries = f->table->count;
-            f->usedIndex = f->numEntries;
-            f->usedNames = f->numEntries;
-            n = f->table->count * 0x10;
-            if ((u32) sceIoRead(fd, (void *) f->index, n) < n) {
-                err = 0x80120002;
-                goto fail;
-            }
-            n = f->table->dataTable - f->table->keyTable;
-            if ((u32) sceIoRead(fd, (void *) f->names, n) < n) {
-                err = 0x80120002;
-                goto fail;
-            }
-            sysFileSpreadKeys((char *) f->names, (SfIndexEntry *) f->index, f->table->count);
-            sysFileLinkEntries(f);
-            f->unkC = fd;
-            f->flags |= 1;
-            f->flags |= 4;
-            *out = f;
-            ret = 0;
-            goto end;
-fail:
-            sceSystemFileFree(f);
-            ret = err;
-        }
+        return SYSFILE_ERROR_INVALID_ARG;
     }
-end:
-    return ret;
-}
-
-s32 sceSystemFileGetValue(SfFile *f, SfEntryRef *e, void *out) {
-    SfFile *sf;
-    SfFile *mem;
-    SfEntryRef *key;
-    SfFile *p;
-    register u32 ret;
-    register s64 pos;
-
-    sf = f;
-    if (f == NULL) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else if (e == NULL) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else {
-        if ((sf->flags & 2) != 0) {
-            mem = sf;
-            key = e;
-            p = (SfFile *) (mem->count + key->unkC);
-            sysFileMemcpy(out, p, (u32) key->name);
-            goto ok;
-        }
-        p = sf;
-        key = e;
-        if (key->idx == NULL) {
-            ret = 0x80120000;
-            ret |= 3;
-        } else {
-            if (key->data != NULL) {
-                sysFileMemcpy(out, (void *) key->data, key->idx->size);
-                goto ok;
-            }
-            if (p->unkC >= 0) {
-                pos = sceIoLseek(p->unkC, p->table->dataTable + key->idx->dataOffset, 0);
-                if (pos == -1) {
-                    ret = 0x80120000;
-                    ret |= 2;
-                } else if ((u32) sceIoRead(p->unkC, out, key->idx->size) < key->idx->size) {
-                    ret = 0x80120000;
-                    ret |= 2;
-                } else {
-                    goto ok;
-                }
-            } else {
-                ret = 0x80120000;
-                ret |= 3;
-            }
-        }
-    }
-    goto end;
-ok:
-    ret = 0;
-end:
-    return ret;
-}
-
-s32 sysFileWriteValue(SfFile *f, SfEntryRef *e, void *data, u32 size) {
-    SfFile *sf;
-    SfEntryRef *ent;
-    register u32 ret;
-    register s64 pos;
-
-    sf = f;
-    ent = e;
-    if (f == NULL) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else if (e == NULL) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else if ((sf->flags & 1) == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else if (ent->idx->maxSize < size) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else if (sf->unkC < 0) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else {
-        pos = sceIoLseek(sf->unkC, sf->table->dataTable + ent->idx->dataOffset, 0);
-        if (pos == -1) {
-            ret = 0x80120000;
-            ret |= 2;
-        } else if ((u32) sceIoWrite(sf->unkC, data, size) < size) {
-            ret = 0x80120000;
-            ret |= 2;
-        } else {
-            ent->idx->size = size;
-            ent->unkC |= 1;
-            ret = 0;
-        }
-    }
-    return ret;
-}
-
-s32 sysFileWriteIndex(SfFile *f) {
-    u32 i;
-    SfFile *sf;
-    SfEntryRef *ent;
-    register u32 ret;
-    register s64 pos;
-
-    sf = f;
-    if (f == NULL) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else if (sf->flags & 0x40) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else if ((sf->flags & 1) == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else {
-        for (i = 0; i < sf->table->count; i += 1) {
-            ent = (SfEntryRef *) (sf->entries + i);
-            if (ent->unkC % 2) {
-                pos = sceIoLseek(sf->unkC, i * 0x10 + 0x18, 0);
-                if (pos == -1) {
-                    ret = 0x80120000;
-                    ret |= 2;
-                    goto end;
-                }
-                if ((u32) sceIoWrite(sf->unkC, (void *) ((u32) ent->idx + 4), 4) < 4U) {
-                    ret = 0x80120000;
-                    ret |= 2;
-                    goto end;
-                }
-                ent->unkC ^= 1;
-            }
-        }
-        ret = 0;
-    }
-end:
-    return ret;
-}
-
-s32 sceSystemFileLoadAll(void *buf, SfFile **out) {
-    SfFile *f;
-    u32 idxStart;
-    u32 idxSize;
-    u32 keyTable;
-    s32 err;
-    s32 ret;
-
-    f = 0;
-    if (out == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-        goto end;
-    }
-    *out = 0;
-    f = sysFileNew(1, 0);
-    if (f == 0) {
-        ret = 0x80120000;
-        ret |= 1;
-        goto end;
-    }
-    f->flags |= 4;
-    f->table = (SfTable *) buf;
-    if (sysFileMemcmp((const char *) f->table, D_0001B0E4, 4) != 0) {
-        err = 0x80120004;
+    *out = NULL;
+    size = sizeof(header);
+    if ((u32) sceIoRead(fd, &header, size) < size) {
+        err = SYSFILE_ERROR_IO;
         goto fail;
     }
-    if (sysFileCheckVersion(f->table->version) != 0) {
-        err = 0x80120007;
+    if (sysFileMemcmp(header.magic, sysFileMagic, 4) != 0) {
+        err = SYSFILE_ERROR_BAD_MAGIC;
         goto fail;
     }
-    if (f->table->dataTable < f->table->keyTable) {
+    if ((size &= 3) != 0) {
+        size = 4 - size;
+        if ((u32) sceIoRead(fd, pad, size) < size) {
+            err = SYSFILE_ERROR_IO;
+            goto fail;
+        }
+    }
+    if (sysFileCheckVersion(header.version) != 0) {
+        err = SYSFILE_ERROR_BAD_VERSION;
         goto fail;
     }
-    idxStart = (u32)((SfTable *)buf + 1);
-    idxSize = f->table->count << 4;
-    keyTable = idxSize;
-    keyTable += idxStart;
-    f->unkC = keyTable;
-    f->count = (u32) f->table + f->table->dataTable;
-    f->index = idxStart;
+    f = sysFileNew(0, header.count);
+    if (f == NULL) {
+        return SYSFILE_ERROR_NO_MEMORY;
+    }
+    if (f->header->dataTable < f->header->keyTable) {
+        goto fail;
+    }
+    sysFileMemcpy(f->header, &header, sizeof(header));
+    f->numEntries = f->header->count;
+    f->numIndex = f->numEntries;
+    f->numKeys = f->numEntries;
+    size = f->header->count * sizeof(SysFileIndex);
+    if ((u32) sceIoRead(fd, f->index, size) < size) {
+        err = SYSFILE_ERROR_IO;
+        goto fail;
+    }
+    size = f->header->dataTable - f->header->keyTable;
+    if ((u32) sceIoRead(fd, f->keys, size) < size) {
+        err = SYSFILE_ERROR_IO;
+        goto fail;
+    }
+    sysFileSpreadKeys(f->keys, f->index, f->header->count);
     sysFileLinkEntries(f);
+    f->fd = fd;
+    f->flags |= SYSFILE_FROM_FD;
+    f->flags |= SYSFILE_SORTED;
     *out = f;
-    ret = 0;
-    goto end;
+    return 0;
+
 fail:
     sceSystemFileFree(f);
-    ret = err;
-end:
-    return ret;
+    return err;
 }
 
-s32 sysFileSetValue(SfFile *f, SfEntryRef *e, const void *data, u32 size) {
-    SfFile *sp10;
-    SfFile *sp14;
-    SfEntryRef *sp18;
-    SfEntryRef *sp1C;
-    s32 ret;
+s32 sceSystemFileGetValue(SysFile *f, void *handle, void *out) {
+    SysFile *file = f;
 
-    sp10 = f;
     if (f == NULL) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else if (e == NULL) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else if (!((sp10->flags & 1) == 0)) {
-        ret = 0x80120000;
-        ret |= 3;
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (handle == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if ((file->flags & SYSFILE_IN_MEMORY) != 0) {
+        SysFile *mem = file;
+        SysFileIndex *index = (SysFileIndex *) handle;
+        u8 *value = mem->dataTable + index->dataOffset;
+
+        sysFileMemcpy(out, value, index->size);
     } else {
-        if (sp10->flags & 2) {
-            sp14 = sp10;
-            sp18 = e;
-            if ((u32) sp18->data < size) {
-                ret = 0x80120000;
-                ret |= 3;
-                goto end;
+        SysFile *open = file;
+        SysFileEntry *entry = (SysFileEntry *) handle;
+
+        if (entry->index == NULL) {
+            return SYSFILE_ERROR_INVALID_ARG;
+        }
+        if (entry->value != NULL) {
+            sysFileMemcpy(out, entry->value, entry->index->size);
+        } else if (open->fd >= 0) {
+            if (sceIoLseek(open->fd, open->header->dataTable + entry->index->dataOffset, 0) == -1) {
+                return SYSFILE_ERROR_IO;
             }
-            sp1C = (SfEntryRef *) (sp14->count + sp18->unkC);
-            sysFileMemcpy(sp1C, data, size);
-            sp18->name = (const char *) size;
+            if ((u32) sceIoRead(open->fd, out, entry->index->size) < entry->index->size) {
+                return SYSFILE_ERROR_IO;
+            }
         } else {
-            sp1C = e;
-            if (sp1C->idx->maxSize < size) {
-                ret = 0x80120000;
-                ret |= 3;
-                goto end;
-            }
-            sysFileMemcpy(sp1C->data, data, size);
-            sp1C->idx->size = size;
-            sp1C->unkC |= 1;
+            return SYSFILE_ERROR_INVALID_ARG;
         }
-        ret = 0;
     }
-end:
-    return ret;
+    return 0;
 }
-#endif
 
-#if FW_VERSION < 201
-s32 sceSystemFileFree(SfFile *f) {
-    SfFile *h;
-    SfFile *g;
+/* write a value to its place in the open file */
+s32 sysFileWriteValue(SysFile *f, void *handle, void *value, u32 size) {
+    SysFile *file = f;
+    SysFileEntry *entry = (SysFileEntry *) handle;
+
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (handle == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if ((file->flags & SYSFILE_FROM_FD) == 0) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (entry->index->maxSize < size) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (file->fd < 0) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (sceIoLseek(file->fd, file->header->dataTable + entry->index->dataOffset, 0) == -1) {
+        return SYSFILE_ERROR_IO;
+    }
+    if ((u32) sceIoWrite(file->fd, value, size) < size) {
+        return SYSFILE_ERROR_IO;
+    }
+    entry->index->size = size;
+    entry->flags |= SYSFILE_ENTRY_DIRTY;
+    return 0;
+}
+
+/* write the sizes of the changed values to the index in the open file */
+s32 sysFileWriteIndex(SysFile *f) {
     u32 i;
-    s32 ret;
+    SysFile *file = f;
 
-    h = f;
-    if (f == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else {
-        if (!(h->flags & 2)) {
-            g = f;
-            for (i = 0; i < g->count; i++) {
-                sysFileRemoveEntry(g, g->entries + i);
-            }
-        }
-#if FW_VERSION >= 150
-        ((void (*)(void *)) D_000107F4)(h);
-#else
-        sysFileMfree(h);
-#endif
-        ret = 0;
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
-    return ret;
+    if (file->flags & SYSFILE_CHANGED) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if ((file->flags & SYSFILE_FROM_FD) == 0) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    for (i = 0; i < file->header->count; i++) {
+        SysFileEntry *entry = file->entries + i;
+
+        if (entry->flags % 2) {
+            if (sceIoLseek(file->fd, i * sizeof(SysFileIndex) + sizeof(SysFileHeader) + 4, 0) == -1) {
+                return SYSFILE_ERROR_IO;
+            }
+            if ((u32) sceIoWrite(file->fd, &entry->index->size, sizeof(u32)) < sizeof(u32)) {
+                return SYSFILE_ERROR_IO;
+            }
+            entry->flags ^= SYSFILE_ENTRY_DIRTY;
+        }
+    }
+    return 0;
 }
+
+s32 sceSystemFileLoadAll(void *buf, SysFile **out) {
+    SysFile *f = NULL;
+    u32 indexStart;
+    u32 indexSize;
+    u32 keyTable;
+    s32 err;
+
+    if (out == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    *out = NULL;
+    f = sysFileNew(1, 0);
+    if (f == NULL) {
+        return SYSFILE_ERROR_NO_MEMORY;
+    }
+    f->flags |= SYSFILE_SORTED;
+    f->header = (SysFileHeader *) buf;
+    if (sysFileMemcmp(f->header->magic, sysFileMagic, 4) != 0) {
+        err = SYSFILE_ERROR_BAD_MAGIC;
+        goto fail;
+    }
+    if (sysFileCheckVersion(f->header->version) != 0) {
+        err = SYSFILE_ERROR_BAD_VERSION;
+        goto fail;
+    }
+    if (f->header->dataTable < f->header->keyTable) {
+        goto fail;
+    }
+    indexStart = (u32) ((SysFileHeader *) buf + 1);
+    indexSize = f->header->count * sizeof(SysFileIndex);
+    keyTable = indexSize;
+    keyTable += indexStart;
+    f->keyTable = (const char *) keyTable;
+    f->dataTable = (u8 *) f->header + f->header->dataTable;
+    f->index = (SysFileIndex *) indexStart;
+    sysFileLinkEntries(f);
+    *out = f;
+    return 0;
+
+fail:
+    sceSystemFileFree(f);
+    return err;
+}
+
+/* change a value in memory */
+s32 sysFileSetValue(SysFile *f, void *handle, const void *value, u32 size) {
+    SysFile *file = f;
+
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (handle == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (!((file->flags & SYSFILE_FROM_FD) == 0)) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (file->flags & SYSFILE_IN_MEMORY) {
+        SysFile *mem = file;
+        SysFileIndex *index = (SysFileIndex *) handle;
+        u8 *dst;
+
+        if (index->maxSize < size) {
+            return SYSFILE_ERROR_INVALID_ARG;
+        }
+        dst = mem->dataTable + index->dataOffset;
+        sysFileMemcpy(dst, value, size);
+        index->size = size;
+    } else {
+        SysFileEntry *entry = (SysFileEntry *) handle;
+
+        if (entry->index->maxSize < size) {
+            return SYSFILE_ERROR_INVALID_ARG;
+        }
+        sysFileMemcpy(entry->value, value, size);
+        entry->index->size = size;
+        entry->flags |= SYSFILE_ENTRY_DIRTY;
+    }
+    return 0;
+}
+
+s32 sceSystemFileFree(SysFile *f) {
+    SysFile *file = f;
+
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (!(file->flags & SYSFILE_IN_MEMORY)) {
+        SysFile *open = f;
+        u32 i;
+
+        for (i = 0; i < open->maxEntries; i++) {
+            sysFileRemoveEntry(open, open->entries + i);
+        }
+    }
+#if FW_VERSION >= 150
+    g_sysFileFree(file);
+#else
+    sysFileMfree(file);
 #endif
+    return 0;
+}
 
-#if FW_VERSION < 201
-s32 sceSystemFileInitFormatW(SfFile **out) {
-    SfFile *f;
-    s32 ret;
+s32 sceSystemFileInitFormatW(SysFile **out) {
+    SysFile *f = NULL;
 
-    f = 0;
-    if (out == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-        goto end;
+    if (out == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
     f = sysFileNew(0, 0x200);
-    if (f == 0) {
-        ret = 0x80120000;
-        ret |= 1;
-        goto end;
+    if (f == NULL) {
+        return SYSFILE_ERROR_NO_MEMORY;
     }
-    f->unkC = -1;
-    f->flags |= 0x40;
-    sysFileSetFormatW(f, 0, 1, 1);
+    f->fd = -1;
+    f->flags |= SYSFILE_CHANGED;
+    sysFileSetFormatW(f, NULL, 1, 1);
     *out = f;
-    ret = 0;
-end:
-    return ret;
+    return 0;
 }
 
-void sysFileLayout(SfFile *f, u32 *keySize) {
+/* give every key and value its place in the written file */
+void sysFileLayout(SysFile *f, u32 *keySize) {
     u32 i;
-    u32 dataOff;
-    u32 keyOff;
-    SfEntry *e;
+    u32 dataOffset = 0;
+    u32 keyOffset = 0;
 
-    dataOff = 0;
-    keyOff = 0;
     sysFileSortEntries(f);
-    for (i = 0; i < f->table->count; i++) {
-        e = f->entries + i;
-        e->unk0->keyOffset = keyOff;
-        e->unk0->dataOffset = dataOff;
-        e->unk0->maxSize = (e->unk0->maxSize + 3) / 4 * 4;
-        dataOff += e->unk0->maxSize;
-        if (i + 1 < f->table->count) {
-            dataOff = (dataOff + ((f->entries + i + 1)->unk0->fmt & 0xFF) - 1)
-                / ((f->entries + i + 1)->unk0->fmt & 0xFF)
-                * ((f->entries + i + 1)->unk0->fmt & 0xFF);
+    for (i = 0; i < f->header->count; i++) {
+        SysFileEntry *entry = f->entries + i;
+
+        entry->index->keyOffset = keyOffset;
+        entry->index->dataOffset = dataOffset;
+        entry->index->maxSize = (entry->index->maxSize + 3) / 4 * 4;
+        dataOffset += entry->index->maxSize;
+        if (i + 1 < f->header->count) {
+            dataOffset = (dataOffset + ((f->entries + i + 1)->index->type & 0xFF) - 1)
+                / ((f->entries + i + 1)->index->type & 0xFF)
+                * ((f->entries + i + 1)->index->type & 0xFF);
         } else {
-            dataOff = (dataOff + 3) / 4 * 4;
+            dataOffset = (dataOffset + 3) / 4 * 4;
         }
-        keyOff += sysFileStrlen((const char *) e->name) + 1;
+        keyOffset += sysFileStrlen(entry->key) + 1;
     }
-    *keySize = keyOff;
+    *keySize = keyOffset;
 }
 
-s32 sysFileFdWrite(void *fd, void *data, u32 size) {
-    return sceIoWrite(*(u16 *) fd, data, size);
+s32 sysFileFdWrite(void *ctx, void *data, u32 size) {
+    return sceIoWrite(*(u16 *) ctx, data, size);
 }
 
 s32 sysFileMemWrite(void *ctx, void *data, u32 size) {
-    SfMemBuf *b;
+    SysFileMemBuf *buf = (SysFileMemBuf *) ctx;
     u32 n;
 
-    b = (SfMemBuf *) ctx;
-    if (b->left == 0) {
+    if (buf->left == 0) {
         return -1;
     }
-    if (b->left < size) {
-        n = b->left;
+    if (buf->left < size) {
+        n = buf->left;
     } else {
         n = size;
     }
-    sysFileMemcpy(b->base + b->pos, data, n);
-    b->left = b->left - n;
-    b->pos = b->pos + n;
+    sysFileMemcpy(buf->base + buf->pos, data, n);
+    buf->left = buf->left - n;
+    buf->pos = buf->pos + n;
     return n;
 }
 
-s32 sysFileWriteZeros(SfWriter *w, s32 total, void *buf, s32 chunk) {
+s32 sysFileWriteZeros(SysFileWriter *w, s32 total, void *buf, s32 bufSize) {
     s32 n;
-    s32 ret;
 
     if (total <= 0) {
-        ret = 0;
-        goto end;
+        return 0;
     }
-    sysFileMemset(buf, 0, chunk);
-    n = total / chunk;
+    sysFileMemset(buf, 0, bufSize);
+    n = total / bufSize;
     while (n-- != 0) {
-        if (w->write(w->ctx, buf, chunk) < chunk) {
-            ret = 0x80120000;
-            ret |= 2;
-            goto end;
+        if (w->write(w->ctx, buf, bufSize) < bufSize) {
+            return SYSFILE_ERROR_IO;
         }
     }
-    n = total % chunk;
+    n = total % bufSize;
     if (n != 0) {
         if (w->write(w->ctx, buf, n) < n) {
-            ret = 0x80120000;
-            ret |= 2;
-            goto end;
+            return SYSFILE_ERROR_IO;
         }
     }
-    ret = 0;
-end:
-    return ret;
+    return 0;
 }
 
-s32 sysFileSave(SfWriter *w, s32 a) {
-    SfFile *f;
-    s32 pad;
+s32 sysFileSave(SysFileWriter *w, SysFile *f) {
+    SysFile *file = f;
+    s32 headerSize = sizeof(SysFileHeader);
     u32 keySize;
     u32 i;
     u32 pos;
-    u8 zero[0x20];
-    u32 s40;
-    u32 s44;
-    s32 ret;
+    u8 zeros[0x20];
 
-    f = (SfFile *) a;
-    pad = 0x14;
-    if (a == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else if (f->flags & 2) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else {
-        sysFileLayout(f, &keySize);
-        sysFileMemset(zero, 0, 0x20);
-        f->table->keyTable = (f->table->count * 4 + (pad + 3) / 4) * 4;
-        f->table->dataTable = f->table->keyTable + ((keySize + 3) >> 2) * 4;
-        if (w->write(w->ctx, (void *) f->table, pad) < pad) {
-            ret = 0x80120000;
-            ret |= 2;
-            goto end;
-        }
-        if (sysFileWriteZeros(w, (pad + 3) / 4 * 4 - pad, zero, 0x20) < 0) {
-            ret = 0x80120000;
-            ret |= 2;
-            goto end;
-        }
-        for (i = 0; i < f->table->count; i += 1) {
-            s40 = (u32)(f->entries + i);
-            if (w->write(w->ctx, ((SfEntryRef *) s40)->idx, 0x10) < (u32) 0x10) {
-                ret = 0x80120000;
-                ret |= 2;
-                goto end;
-            }
-        }
-        for (i = 0; i < f->table->count; i += 1) {
-            s40 = (u32)(f->entries + i);
-            s44 = sysFileStrlen(((SfEntryRef *) s40)->name) + 1;
-            if (w->write(w->ctx, (void *) ((SfEntryRef *) s40)->name, s44) < s44) {
-                ret = 0x80120000;
-                ret |= 2;
-                goto end;
-            }
-        }
-        if (sysFileWriteZeros(w, ((keySize + 3) >> 2) * 4 - keySize, zero, 0x20) < 0) {
-            ret = 0x80120000;
-            ret |= 2;
-            goto end;
-        }
-        pos = 0;
-        for (i = 0; i < f->table->count; i += 1) {
-            s44 = (u32)(f->entries + i);
-            if (pos < ((SfEntryRef *) s44)->idx->dataOffset) {
-                if (sysFileWriteZeros(w, ((SfEntryRef *) s44)->idx->dataOffset - pos, zero, 0x20) < 0) {
-                    ret = 0x80120000;
-                    ret |= 2;
-                    goto end;
-                }
-                pos = ((SfEntryRef *) s44)->idx->dataOffset;
-            }
-            s40 = ((SfEntryRef *) s44)->idx->size;
-            if (((SfEntryRef *) s44)->data != 0) {
-                if (w->write(w->ctx, ((SfEntryRef *) s44)->data, s40) < s40) {
-                    ret = 0x80120000;
-                    ret |= 2;
-                    goto end;
-                }
-            } else {
-                s40 = 0;
-            }
-            pos += s40;
-        }
-        if (f->table->count != 0) {
-            s44 = (u32)(f->entries + f->table->count - 1);
-            s40 = ((SfEntryRef *) s44)->idx->dataOffset + ((SfEntryRef *) s44)->idx->maxSize;
-            s40 = ((s40 + 3) >> 2) * 4;
-            if (pos < s40) {
-                if (sysFileWriteZeros(w, s40 - pos, zero, 0x20) < 0) {
-                    ret = 0x80120000;
-                    ret |= 2;
-                    goto end;
-                }
-            }
-        }
-        ret = 0;
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
-end:
-    return ret;
+    if (file->flags & SYSFILE_IN_MEMORY) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    sysFileLayout(file, &keySize);
+    sysFileMemset(zeros, 0, sizeof(zeros));
+    file->header->keyTable = (file->header->count * 4 + (headerSize + 3) / 4) * 4;
+    file->header->dataTable = file->header->keyTable + (keySize + 3) / 4 * 4;
+    if (w->write(w->ctx, file->header, headerSize) < headerSize) {
+        return SYSFILE_ERROR_IO;
+    }
+    if (sysFileWriteZeros(w, (headerSize + 3) / 4 * 4 - headerSize, zeros, sizeof(zeros)) < 0) {
+        return SYSFILE_ERROR_IO;
+    }
+    for (i = 0; i < file->header->count; i++) {
+        SysFileEntry *entry = file->entries + i;
+
+        if (w->write(w->ctx, entry->index, sizeof(SysFileIndex)) < sizeof(SysFileIndex)) {
+            return SYSFILE_ERROR_IO;
+        }
+    }
+    for (i = 0; i < file->header->count; i++) {
+        SysFileEntry *entry = file->entries + i;
+        u32 size = sysFileStrlen(entry->key) + 1;
+
+        if (w->write(w->ctx, entry->key, size) < size) {
+            return SYSFILE_ERROR_IO;
+        }
+    }
+    if (sysFileWriteZeros(w, (keySize + 3) / 4 * 4 - keySize, zeros, sizeof(zeros)) < 0) {
+        return SYSFILE_ERROR_IO;
+    }
+    pos = 0;
+    for (i = 0; i < file->header->count; i++) {
+        SysFileEntry *entry = file->entries + i;
+        u32 size;
+
+        if (pos < entry->index->dataOffset) {
+            if (sysFileWriteZeros(w, entry->index->dataOffset - pos, zeros, sizeof(zeros)) < 0) {
+                return SYSFILE_ERROR_IO;
+            }
+            pos = entry->index->dataOffset;
+        }
+        size = entry->index->size;
+        if (entry->value != NULL) {
+            if (w->write(w->ctx, entry->value, size) < size) {
+                return SYSFILE_ERROR_IO;
+            }
+        } else {
+            size = 0;
+        }
+        pos += size;
+    }
+    if (file->header->count != 0) {
+        SysFileEntry *last = file->entries + file->header->count - 1;
+        u32 end;
+
+        end = last->index->dataOffset + last->index->maxSize;
+        end = (end + 3) / 4 * 4;
+        if (pos < end) {
+            if (sysFileWriteZeros(w, end - pos, zeros, sizeof(zeros)) < 0) {
+                return SYSFILE_ERROR_IO;
+            }
+        }
+    }
+    return 0;
 }
 
-s32 sceSystemFileSaveToMemW(char *buf, u32 size, s32 a) {
-    SfWriter w;
-    SfMemBuf b;
+s32 sceSystemFileSaveToMemW(void *buf, u32 size, SysFile *f) {
+    SysFileWriter w;
+    SysFileMemBuf mem;
 
-    b.base = buf;
-    b.left = size;
-    b.pos = 0;
+    mem.base = (char *) buf;
+    mem.left = size;
+    mem.pos = 0;
     w.write = sysFileMemWrite;
-    w.ctx = &b;
-    return sysFileSave(&w, a);
+    w.ctx = &mem;
+    return sysFileSave(&w, f);
 }
 
-s32 sysFileSaveToFileW(s32 fd, s32 a) {
-    SfWriter w;
-    u16 f = fd;
+s32 sysFileSaveToFileW(s32 fd, SysFile *f) {
+    SysFileWriter w;
+    u16 ctx = fd;
+
     w.write = sysFileFdWrite;
-    w.ctx = &f;
-    return sysFileSave(&w, a);
+    w.ctx = &ctx;
+    return sysFileSave(&w, f);
 }
 
-s32 sceSystemFileCalcSizeW(SfFile *f, u32 *out) {
-    SfFile *h;
-    u32 size;
+s32 sceSystemFileCalcSizeW(SysFile *f, u32 *size) {
+    SysFile *file = f;
+    u32 total;
     u32 keySize;
     u32 dataSize;
-    SfEntry *last;
-    s32 ret;
+    SysFileEntry *last;
 
-    h = f;
-    if (f == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-        goto end;
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
-    if (h->flags & 2) {
-        ret = 0x80120000;
-        ret |= 3;
-        goto end;
+    if (file->flags & SYSFILE_IN_MEMORY) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
-    sysFileLayout(h, &keySize);
-    size = 0x14;
-    size += h->table->count * 16;
-    size += (keySize + 3) / 4 * 4;
-    last = h->entries + h->table->count - 1;
-    dataSize = last->unk0->dataOffset + last->unk0->maxSize;
-    size += (dataSize + 3) / 4 * 4;
-    *out = size;
-    ret = 0;
-end:
-    return ret;
+    sysFileLayout(file, &keySize);
+    total = sizeof(SysFileHeader);
+    total += file->header->count * sizeof(SysFileIndex);
+    total += (keySize + 3) / 4 * 4;
+    last = file->entries + file->header->count - 1;
+    dataSize = last->index->dataOffset + last->index->maxSize;
+    total += (dataSize + 3) / 4 * 4;
+    *size = total;
+    return 0;
 }
 
+/* order of the entries: by key, unused ones at the end */
 s32 sysFileCompareEntries(const void *a, const void *b) {
-    const char *na;
-    const char *nb;
+    const char *keyA = ((const SysFileEntry *) a)->key;
+    const char *keyB = ((const SysFileEntry *) b)->key;
 
-    na = (const char *) ((const SfNamedEntry *) a)->name;
-    nb = (const char *) ((const SfNamedEntry *) b)->name;
-    if (na == 0) {
+    if (keyA == NULL) {
         return 1;
     }
-    if (nb == 0) {
+    if (keyB == NULL) {
         return -1;
     }
-    return sysFileStrcmp(na, nb);
+    return sysFileStrcmp(keyA, keyB);
 }
 
-void sysFileSortEntries(SfFile *f) {
-    if (f->flags & 4) {
+void sysFileSortEntries(SysFile *f) {
+    if (f->flags & SYSFILE_SORTED) {
         return;
     }
-    if (f->flags & 2) {
+    if (f->flags & SYSFILE_IN_MEMORY) {
         return;
     }
-    sysFileShellSort((void *) f->entries, f->numEntries, 0x10, sysFileCompareEntries);
-    f->flags |= 4;
-    f->numEntries = f->table->count;
+    sysFileShellSort(f->entries, f->numEntries, sizeof(SysFileEntry), sysFileCompareEntries);
+    f->flags |= SYSFILE_SORTED;
+    f->numEntries = f->header->count;
 }
 
 s32 sysFileCompareEntryKey(const void *key, const void *elem) {
-    const char *k;
-    const SfNamedEntry *e;
+    const char *name = (const char *) key;
+    const SysFileEntry *entry = (const SysFileEntry *) elem;
 
-    k = (const char *) key;
-    e = (const SfNamedEntry *) elem;
-    return sysFileStrcmp(k, (const char *) e->name);
+    return sysFileStrcmp(name, entry->key);
 }
 
-void *sysFileFindEntry(SfFile *f, const char *name) {
+SysFileEntry *sysFileFindEntry(SysFile *f, const char *key) {
     sysFileSortEntries(f);
-    return sysFileBsearch(name, (void *) f->entries, f->table->count, 0x10, sysFileCompareEntryKey);
+    return (SysFileEntry *) sysFileBsearch(key, f->entries, f->header->count, sizeof(SysFileEntry), sysFileCompareEntryKey);
 }
 
 s32 sysFileCompareIndexKey(const void *key, const void *elem) {
-    const SfKeyCtx *c;
-    const SfIndexEntry *e;
+    const SysFileKeyContext *ctx = (const SysFileKeyContext *) key;
+    const SysFileIndex *index = (const SysFileIndex *) elem;
 
-    c = (const SfKeyCtx *) key;
-    e = (const SfIndexEntry *) elem;
-    return sysFileStrcmp(c->key, c->keyTable + e->keyOffset);
+    return sysFileStrcmp(ctx->key, ctx->keyTable + index->keyOffset);
 }
 
-void *sysFileFindIndex(SfFile *f, const char *key) {
-    SfKeyCtx ctx;
+SysFileIndex *sysFileFindIndex(SysFile *f, const char *key) {
+    SysFileKeyContext ctx;
 
     ctx.key = key;
-    ctx.keyTable = (const char *) f->unkC;
-    return sysFileBsearch(&ctx, (void *) f->index, f->table->count, 0x10, sysFileCompareIndexKey);
+    ctx.keyTable = f->keyTable;
+    return (SysFileIndex *) sysFileBsearch(&ctx, f->index, f->header->count, sizeof(SysFileIndex), sysFileCompareIndexKey);
 }
 
-SfEntry *sysFileNewEntry(SfFile *f) {
-    u32 i;
-    SfEntry *e;
+SysFileEntry *sysFileNewEntry(SysFile *f) {
+    if (f->numEntries >= f->maxEntries) {
+        u32 i;
+        SysFileEntry *entry;
 
-    if (f->numEntries >= f->count) {
-        for (e = f->entries, i = 0; i < f->count; i++, e++) {
-            if (e->unk0 == 0) {
-                return e;
+        for (entry = f->entries, i = 0; i < f->maxEntries; i++, entry++) {
+            if (entry->index == NULL) {
+                return entry;
             }
         }
-        return 0;
+        return NULL;
     }
     return f->entries + f->numEntries++;
 }
 
-SfIndexEntry *sysFileNewIndex(SfFile *f) {
-    u32 i;
-    SfIndexEntry *e;
+SysFileIndex *sysFileNewIndex(SysFile *f) {
+    if (f->numIndex >= f->maxEntries) {
+        u32 i;
+        SysFileIndex *index;
 
-    if (f->usedIndex >= f->count) {
-        for (e = (SfIndexEntry *) f->index, i = 0; i < f->count; i++, e++) {
-            if (e->keyOffset == 0xFFFF) {
-                return e;
+        for (index = f->index, i = 0; i < f->maxEntries; i++, index++) {
+            if (index->keyOffset == 0xFFFF) {
+                return index;
             }
         }
-        return 0;
+        return NULL;
     }
-    return (SfIndexEntry *) f->index + f->usedIndex++;
+    return f->index + f->numIndex++;
 }
 
-char *sysFileNewKey(SfFile *f) {
-    u32 i;
-    char *p;
+char *sysFileNewKey(SysFile *f) {
+    if (f->numKeys >= f->maxEntries) {
+        u32 i;
+        char *key;
 
-    if (f->usedNames >= f->count) {
-        for (p = (char *) f->names, i = 0; i < f->count; i++, p += 0x20) {
-            if (*p == 0) {
-                return p;
+        for (key = f->keys, i = 0; i < f->maxEntries; i++, key += SYSFILE_KEY_SIZE) {
+            if (*key == '\0') {
+                return key;
             }
         }
-        return 0;
+        return NULL;
     }
-    return (char *) f->names + f->usedNames++ * 0x20;
+    return f->keys + f->numKeys++ * SYSFILE_KEY_SIZE;
 }
 
-s32 sysFileSetValueSize(SfFile *f, void *entry, u32 size) {
-    void *e;
-    s32 ret;
+s32 sysFileSetValueSize(SysFile *f, void *handle, u32 size) {
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (handle == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (f->flags & SYSFILE_IN_MEMORY) {
+        SysFileIndex *index = (SysFileIndex *) handle;
 
-    if (f == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-        goto end;
-    }
-    if (entry == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-        goto end;
-    }
-    if (f->flags & 2) {
-        e = entry;
-        ((SfIndexEntry *) e)->size = size;
+        index->size = size;
     } else {
-        e = entry;
-        if (((SfEntry *) e)->unk0 == 0) {
-            ret = 0x80120000;
-            ret |= 3;
-            goto end;
+        SysFileEntry *entry = (SysFileEntry *) handle;
+
+        if (entry->index == NULL) {
+            return SYSFILE_ERROR_INVALID_ARG;
         }
-        ((SfEntry *) e)->unk0->size = size;
+        entry->index->size = size;
     }
-    ret = 0;
-end:
-    return ret;
+    return 0;
 }
 
-s32 sceSystemFileGetValuePtr(SfFile *f, void *entry, void **out) {
-    SfEntry *e;
-    s32 ret;
-
-    if (f == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-        goto end;
+s32 sceSystemFileGetValuePtr(SysFile *f, void *handle, void **out) {
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
-    if (entry == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-        goto end;
+    if (handle == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
-    *out = 0;
-    if (f->flags & 2) {
-        *out = (void *) (f->count + ((SfEntry *) entry)->offset);
+    *out = NULL;
+    if (f->flags & SYSFILE_IN_MEMORY) {
+        *out = f->dataTable + ((SysFileIndex *) handle)->dataOffset;
     } else {
-        e = (SfEntry *) entry;
-        if (e->value == 0) {
-            ret = 0x80120000;
-            ret |= 3;
-            goto end;
+        SysFileEntry *entry = (SysFileEntry *) handle;
+
+        if (entry->value == NULL) {
+            return SYSFILE_ERROR_INVALID_ARG;
         }
-        *out = (void *) e->value;
+        *out = entry->value;
     }
-    ret = 0;
-end:
-    return ret;
+    return 0;
 }
 
-s32 sceSystemFileGetIndex(SfFile *f, const char *key, void **out) {
-    void *x;
-    void *y;
-    s32 ret;
-
-    *out = 0;
-    if (f == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-        goto end;
+s32 sceSystemFileGetIndex(SysFile *f, const char *key, void **handle) {
+    *handle = NULL;
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
-    if (f->flags & 2) {
-        x = f;
-        y = sysFileFindIndex((SfFile *) x, key);
-        if (y == 0) {
-            ret = 0x80120000;
-            ret |= 5;
-            goto end;
+    if (f->flags & SYSFILE_IN_MEMORY) {
+        SysFile *mem = f;
+        SysFileIndex *index = sysFileFindIndex(mem, key);
+
+        if (index == NULL) {
+            return SYSFILE_ERROR_NOT_FOUND;
         }
-        *out = y;
+        *handle = index;
     } else {
-        y = f;
-        x = sysFileFindEntry((SfFile *) y, key);
-        if (x == 0) {
-            ret = 0x80120000;
-            ret |= 5;
-            goto end;
+        SysFile *file = f;
+        SysFileEntry *entry = sysFileFindEntry(file, key);
+
+        if (entry == NULL) {
+            return SYSFILE_ERROR_NOT_FOUND;
         }
-        *out = x;
+        *handle = entry;
     }
-    ret = 0;
-end:
-    return ret;
+    return 0;
 }
 
-SfEntry *sysFileAddEntry(SfFile *f, const char *key, u32 flags, u32 n, s32 c) {
-    SfEntry *e;
-    SfIndexEntry *ix;
+SysFileEntry *sysFileAddEntry(SysFile *f, const char *key, u32 flags, u32 count, s32 unused) {
+    SysFileEntry *entry;
+    SysFileIndex *index;
     char *name;
-    SfEntry *ret;
 
-    if (f->table->count + n > f->count) {
-        ret = 0;
-        goto end;
+    if (f->header->count + count > f->maxEntries) {
+        return NULL;
     }
-    e = sysFileNewEntry(f);
+    entry = sysFileNewEntry(f);
     name = sysFileNewKey(f);
-    if (name == 0) {
-        ret = 0;
-        goto end;
+    if (name == NULL) {
+        return NULL;
     }
-    ix = sysFileNewIndex(f);
-    if (ix == 0) {
-        *name = 0;
-        ret = 0;
-        goto end;
+    index = sysFileNewIndex(f);
+    if (index == NULL) {
+        *name = '\0';
+        return NULL;
     }
     sysFileMemcpy(name, key, sysFileStrlen(key));
-    sysFileMemset(ix, 0, 0x10);
-    e->unk0 = ix;
-    e->name = (u32) name;
-    e->offset = 2;
-    e->offset |= flags;
-    if (f->flags & 4) {
-        f->flags ^= 4;
+    sysFileMemset(index, 0, sizeof(*index));
+    entry->index = index;
+    entry->key = name;
+    entry->flags = SYSFILE_ENTRY_OWNED;
+    entry->flags |= flags;
+    if (f->flags & SYSFILE_SORTED) {
+        f->flags ^= SYSFILE_SORTED;
     }
-    f->table->count = f->table->count + 1;
-    f->flags |= 0x40;
-    ret = e;
-end:
-    return ret;
+    f->header->count = f->header->count + 1;
+    f->flags |= SYSFILE_CHANGED;
+    return entry;
 }
 
-s32 sceSystemFileAddIndexW(SfFile *f, const char *key, void *value, u16 fmt, u32 size, u32 maxSize) {
-    SfFile *h;
-    SfEntry *e;
+s32 sceSystemFileAddIndexW(SysFile *f, const char *key, void *value, u16 type, u32 size, u32 maxSize) {
+    SysFile *file = f;
+    SysFileEntry *entry;
     u32 len;
-    s32 ret;
 
-    h = f;
-    if (f == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-        goto end;
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
-    if (h->flags & 2) {
-        ret = 0x80120000;
-        ret |= 3;
-        goto end;
+    if (file->flags & SYSFILE_IN_MEMORY) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
     len = sysFileStrlen(key);
-    if (len >= 0x20 || len == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-        goto end;
+    if (len >= SYSFILE_KEY_SIZE || len == 0) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
-    e = (SfEntry *) sysFileFindEntry(h, key);
-    if (e != 0) {
-        ret = 0x80120000;
-        ret |= 6;
-        goto end;
+    entry = sysFileFindEntry(file, key);
+    if (entry != NULL) {
+        return SYSFILE_ERROR_EXISTS;
     }
-    e = sysFileAddEntry(h, key, 1, 1, 0x100);
-    if (e == 0) {
-        ret = 0x80120000;
-        ret |= 1;
-        goto end;
+    entry = sysFileAddEntry(file, key, SYSFILE_ENTRY_DIRTY, 1, 0x100);
+    if (entry == NULL) {
+        return SYSFILE_ERROR_NO_MEMORY;
     }
-    e->unk0->keyOffset = 0;
-    e->unk0->fmt = fmt;
-    e->unk0->size = size;
-    e->unk0->maxSize = (maxSize + 3) / 4 * 4;
-    e->unk0->dataOffset = 0;
-    e->value = (u32) value;
-    ret = 0;
-end:
-    return ret;
+    entry->index->keyOffset = 0;
+    entry->index->type = type;
+    entry->index->size = size;
+    entry->index->maxSize = (maxSize + 3) / 4 * 4;
+    entry->index->dataOffset = 0;
+    entry->value = value;
+    return 0;
 }
 
-s32 sysFileRemoveIndexW(SfFile *f, const char *name) {
-    SfFile *h;
-    void *e;
-    s32 ret;
+s32 sysFileRemoveIndexW(SysFile *f, const char *key) {
+    SysFile *file = f;
+    SysFileEntry *entry;
 
-    h = f;
-    if (f == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else if (h->flags & 2) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else {
-        e = sysFileFindEntry(h, name);
-        if (e == 0) {
-            ret = 0x80120000;
-            ret |= 5;
-        } else {
-            sysFileRemoveEntry(h, e);
-            ret = 0;
-        }
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
-    return ret;
+    if (file->flags & SYSFILE_IN_MEMORY) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    entry = sysFileFindEntry(file, key);
+    if (entry == NULL) {
+        return SYSFILE_ERROR_NOT_FOUND;
+    }
+    sysFileRemoveEntry(file, entry);
+    return 0;
 }
 
-void sysFileRemoveEntry(SfFile *f, SfEntry *entry) {
-    if (f == 0 || entry == 0) {
+void sysFileRemoveEntry(SysFile *f, SysFileEntry *entry) {
+    if (f == NULL || entry == NULL) {
         return;
     }
-    if (f->flags & 2) {
+    if (f->flags & SYSFILE_IN_MEMORY) {
         return;
     }
-    if (entry->unk0 != 0 && (entry->offset & 2)) {
-        if (entry->name != 0) {
-            *(char *) entry->name = 0;
-            entry->name = 0;
+    if (entry->index != NULL && (entry->flags & SYSFILE_ENTRY_OWNED)) {
+        if (entry->key != NULL) {
+            *entry->key = '\0';
+            entry->key = NULL;
         }
-        entry->unk0->keyOffset = 0xFFFF;
-        entry->unk0 = 0;
+        entry->index->keyOffset = 0xFFFF;
+        entry->index = NULL;
     }
-    entry->value = 0;
-    entry->offset = 0;
-    f->table->count = f->table->count - 1;
-    if (f->flags & 4) {
-        f->flags ^= 4;
+    entry->value = NULL;
+    entry->flags = 0;
+    f->header->count = f->header->count - 1;
+    if (f->flags & SYSFILE_SORTED) {
+        f->flags ^= SYSFILE_SORTED;
     }
-    f->flags |= 0x40;
+    f->flags |= SYSFILE_CHANGED;
 }
 
-s32 sysFileGetFd(SfFile *f) {
-    SfFile *h;
-    s32 ret;
+s32 sysFileGetFd(SysFile *f) {
+    SysFile *file = f;
 
-    h = f;
-    if (f == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else if (h->flags & 2) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else if (h->unkC < 0) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else {
-        ret = h->unkC;
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
-    return ret;
+    if (file->flags & SYSFILE_IN_MEMORY) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (file->fd < 0) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    return file->fd;
 }
 
-s32 sceSystemFileGetIndexInfo(SfFile *f, void *entry, const char **name, u32 *size, u32 *maxSize) {
-    SfFile *h;
-    SfIndexEntry *e;
-    s32 ret;
+s32 sceSystemFileGetIndexInfo(SysFile *f, void *handle, const char **key, u32 *size, u32 *maxSize) {
+    SysFile *file = f;
+    SysFileIndex *index;
 
-    h = f;
-    if (f == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-        goto end;
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
-    if (entry == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-        goto end;
+    if (handle == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
-    if (h->flags & 2) {
-        e = (SfIndexEntry *) entry;
-        *name = (const char *) (h->unkC + e->keyOffset);
+    if (file->flags & SYSFILE_IN_MEMORY) {
+        index = (SysFileIndex *) handle;
+        *key = file->keyTable + index->keyOffset;
     } else {
-        if ((e = ((SfEntry *) entry)->unk0) == 0) {
-            ret = 0x80120000;
-            ret |= 3;
-            goto end;
+        if ((index = ((SysFileEntry *) handle)->index) == NULL) {
+            return SYSFILE_ERROR_INVALID_ARG;
         }
-        *name = (const char *) ((SfEntry *) entry)->name;
+        *key = ((SysFileEntry *) handle)->key;
     }
-    *size = e->size;
-    *maxSize = e->maxSize;
-    ret = 0;
-end:
-    return ret;
+    *size = index->size;
+    *maxSize = index->maxSize;
+    return 0;
 }
 
-s32 sysFileGetFormat(SfFile *f, s32 *table, s32 *major, s32 *minor) {
-    SfFile *h;
-    s32 ret;
+s32 sysFileGetFormat(SysFile *f, SysFileHeader **header, s32 *major, s32 *minor) {
+    SysFile *file = f;
 
-    h = f;
-    if (f == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-        goto end;
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
-    if (h->table == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-        goto end;
+    if (file->header == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
-    *table = (u32) h->table;
-    *major = (h->table->version >> 8) & 0xFFFFFF;
-    *minor = h->table->version & 0xFF;
-    ret = 0;
-end:
-    return ret;
+    *header = file->header;
+    *major = (file->header->version >> 8) & 0xFFFFFF;
+    *minor = file->header->version & 0xFF;
+    return 0;
 }
 
-s32 sysFileSetFormatW(SfFile *f, const void *magic, s32 major, s32 minor) {
-    SfFile *h;
-    s32 ret;
+s32 sysFileSetFormatW(SysFile *f, const void *magic, s32 major, s32 minor) {
+    SysFile *file = f;
 
-    h = f;
-    if (f == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-        goto end;
+    if (f == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
-    if (h->table == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-        goto end;
+    if (file->header == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
-    if (h->flags & 2) {
-        ret = 0x80120000;
-        ret |= 3;
-        goto end;
+    if (file->flags & SYSFILE_IN_MEMORY) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
-    if (magic == 0) {
-        sysFileMemcpy((void *) h->table, D_0001B0EC, 4);
+    if (magic == NULL) {
+        sysFileMemcpy(file->header, sysFileDefaultMagic, 4);
     } else {
-        sysFileMemcpy((void *) h->table, magic, 4);
+        sysFileMemcpy(file->header, magic, 4);
     }
-    h->table->version = ((major & 0xFFFFFF) << 8) | (minor & 0xFF);
-    ret = 0;
-end:
-    return ret;
+    file->header->version = ((major & 0xFFFFFF) << 8) | (minor & 0xFF);
+    return 0;
 }
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_016634", D_0001AF84);
@@ -1176,34 +955,30 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_016634", D_0001B0B4);
 
 INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_016634", D_0001B0C0);
 
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_016634", D_0001B0E4);
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_016634", sysFileMagic);
 
-INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_016634", D_0001B0EC);
+INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_016634", sysFileDefaultMagic);
 
+/* "Vs", "Vi", "Vf", or 'F'/'R' and the number of bits */
 char *sysFileTypeToString(char *buf, s32 type) {
-    char *ret;
-
     switch (type) {
     case 0x204:
     case 0x304:
     case 0x404:
     case 0x504:
         buf[0] = 'V';
-        buf[2] = 0;
+        buf[2] = '\0';
         switch (type) {
         case 0x204:
         case 0x304:
             buf[1] = 's';
-            ret = buf;
-            goto end;
+            return buf;
         case 0x404:
             buf[1] = 'i';
-            ret = buf;
-            goto end;
+            return buf;
         case 0x504:
             buf[1] = 'f';
-            ret = buf;
-            goto end;
+            return buf;
         }
         break;
     }
@@ -1212,151 +987,123 @@ char *sysFileTypeToString(char *buf, s32 type) {
     } else if ((type & 0xFF00) == 0) {
         buf[0] = 'R';
     } else {
-        ret = 0;
-        goto end;
+        return NULL;
     }
     switch (type & 0xFF) {
     case 4:
         sysFileStrcpy(buf + 1, "4");
-        ret = buf;
-        break;
+        return buf;
     case 8:
         sysFileStrcpy(buf + 1, "8");
-        ret = buf;
-        break;
+        return buf;
     case 0x10:
         sysFileStrcpy(buf + 1, "16");
-        ret = buf;
-        break;
+        return buf;
     case 0x20:
         sysFileStrcpy(buf + 1, "32");
-        ret = buf;
-        break;
+        return buf;
     default:
-        ret = 0;
-        break;
+        return NULL;
     }
-end:
-    return ret;
 }
 
-const char *sysFileParseNumber(const char *s, s32 *out) {
-    const char *p;
-    s32 v;
+const char *sysFileParseNumber(const char *str, s32 *out) {
+    const char *p = str;
+    s32 value = 0;
 
-    p = s;
-    v = 0;
     while (*p >= '0' && *p <= '9') {
-        v *= 10;
-        v = *p + v - '0';
+        value *= 10;
+        value = *p + value - '0';
         p++;
     }
-    if (s == p) {
-        return 0;
+    if (str == p) {
+        return NULL;
     }
-    *out = v;
+    *out = value;
     return p;
 }
 
-const char *sysFileParseBits(const char *s, s32 *out) {
-    const char *p;
-    s32 v;
+const char *sysFileParseBits(const char *str, s32 *out) {
+    const char *end;
+    s32 bits;
 
-    p = sysFileParseNumber(s, &v);
-    if (p == 0) {
+    end = sysFileParseNumber(str, &bits);
+    if (end == NULL) {
         *out = 0;
     } else {
-        switch (v) {
+        switch (bits) {
         case 4:
         case 8:
         case 0x10:
         case 0x20:
-            *out = v;
+            *out = bits;
             break;
         default:
             *out = 0;
             break;
         }
     }
-    return p;
+    return end;
 }
 
-extern "C" s32 sysFileStringToType(const char *arg0) {
+s32 sysFileStringToType(const char *str) {
     char c;
-    s32 val;
-    register u32 ret;
+    s32 bits;
 
-    if (arg0 == NULL) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else if (arg0[0] == '\0') {
-        ret = 0x80120000;
-        ret |= 3;
-    } else {
-        c = arg0[0];
-        if (c == 'V') {
-            if (arg0[2] != '\0') {
-                ret = 0x80120000;
-                ret |= 3;
-            } else {
-                switch (arg0[1]) {
-                case 's':
-                    ret = 0x204;
-                    break;
-                case 'i':
-                    ret = 0x404;
-                    break;
-                case 'f':
-                    ret = 0x504;
-                    break;
-                default:
-                    ret = 0x80120000;
-                    ret |= 3;
-                    break;
-                }
-            }
-        } else if (sysFileParseBits((void *) (arg0 + 1), &val) == 0) {
-            ret = 0x80120000;
-            ret |= 3;
-        } else if (val == 0) {
-            ret = 0x80120000;
-            ret |= 3;
-        } else if (c == 'F') {
-            ret = val | 0x100;
-        } else if (c == 'R') {
-            register u32 tmp = val;
-            ret = tmp;
-        } else {
-            ret = 0x80120000;
-            ret |= 3;
+    if (str == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (str[0] == '\0') {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    c = str[0];
+    if (c == 'V') {
+        if (str[2] != '\0') {
+            return SYSFILE_ERROR_INVALID_ARG;
+        }
+        switch (str[1]) {
+        case 's':
+            return 0x204;
+        case 'i':
+            return 0x404;
+        case 'f':
+            return 0x504;
+        default:
+            return SYSFILE_ERROR_INVALID_ARG;
         }
     }
-    return ret;
+    if (sysFileParseBits(str + 1, &bits) == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (bits == 0) {
+        return SYSFILE_ERROR_INVALID_ARG;
+    }
+    if (c == 'F') {
+        return bits | 0x100;
+    }
+    if (c == 'R') {
+        return bits;
+    }
+    return SYSFILE_ERROR_INVALID_ARG;
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
-extern s32 D_000107F0;
-extern s32 D_000107F4;
 
-s32 sysFileSetAllocator(s32 a0, s32 a1) {
-    s32 ret;
-
-    if (a0 == 0 || a1 == 0) {
-        ret = 0x80120000;
-        ret |= 3;
-    } else {
-        D_000107F0 = a0;
-        D_000107F4 = a1;
-        ret = 0;
+s32 sysFileSetAllocator(void *(*allocate)(s32 size), void (*release)(void *p)) {
+    if (allocate == NULL || release == NULL) {
+        return SYSFILE_ERROR_INVALID_ARG;
     }
-    return ret;
+    g_sysFileMalloc = allocate;
+    g_sysFileFree = release;
+    return 0;
 }
 #endif
 
 #if FW_VERSION < 201
 s32 sysFileCreateVpl(s32 size) {
     s32 uid = sceKernelCreateVpl("sceLibSysfile", 2, 0, size + 0x100, 0);
+
     return uid;
 }
 
@@ -1366,26 +1113,26 @@ void sysFileDeleteVpl(s32 vpl) {
     }
 }
 
+/* a block in a pool of its own */
 void *sysFileMalloc(s32 size) {
     s32 vpl;
     s32 ret;
-    s32 total;
+    s32 total = size + sizeof(SysFileBlock);
     void *p;
-    SfBlockHeader *h;
 
-    total = size + 0x20;
     vpl = sysFileCreateVpl(total);
     if (vpl < 0) {
-        return 0;
+        return NULL;
     }
     ret = sceKernelTryAllocateVpl(vpl, total, &p);
     if (ret < 0) {
-        p = 0;
+        p = NULL;
     } else {
-        h = (SfBlockHeader *) p;
-        sysFileStrcpy(h->magic, D_0001B114);
-        h->vpl = vpl;
-        p = (char *) p + 0x20;
+        SysFileBlock *block = (SysFileBlock *) p;
+
+        sysFileStrcpy(block->magic, sysFileBlockMagic);
+        block->vpl = vpl;
+        p = (char *) p + sizeof(SysFileBlock);
     }
     return p;
 }
@@ -1393,46 +1140,42 @@ void *sysFileMalloc(s32 size) {
 s32 sysFileMfree(void *p) {
     s32 vpl;
     s32 ret;
-    SfBlockHeader *h = (SfBlockHeader *) ((char *) p - 0x20);
-    if (sysFileStrcmp(h->magic, D_0001B114) != 0) {
+    SysFileBlock *block = (SysFileBlock *) ((char *) p - sizeof(SysFileBlock));
+
+    if (sysFileStrcmp(block->magic, sysFileBlockMagic) != 0) {
         return -1;
     }
-    vpl = h->vpl;
-    p = (char *) p - 0x20;
+    vpl = block->vpl;
+    p = (char *) p - sizeof(SysFileBlock);
     ret = sceKernelFreeVpl(vpl, p);
     sysFileDeleteVpl(vpl);
     return ret;
 }
 
-void *sysFileMemcpy(void *dst, const void *src, u32 n) {
-    u8 *d;
-    const u8 *s;
+void *sysFileMemcpy(void *dst, const void *src, u32 size) {
+    u8 *d = (u8 *) dst;
+    const u8 *s = (const u8 *) src;
 
-    d = (u8 *) dst;
-    s = (const u8 *) src;
-    while (n-- != 0) {
+    while (size-- != 0) {
         *d++ = *s++;
     }
     return dst;
 }
 
-void *sysFileMemset(void *dst, s32 c, u32 n) {
-    u8 *d;
+void *sysFileMemset(void *dst, s32 c, u32 size) {
+    u8 *d = (u8 *) dst;
 
-    d = (u8 *) dst;
-    while (n-- != 0) {
+    while (size-- != 0) {
         *d++ = c;
     }
     return dst;
 }
 
-s32 sysFileMemcmp(const char *a, const char *b, u32 n) {
-    const char *p;
-    const char *q;
+s32 sysFileMemcmp(const char *a, const char *b, u32 size) {
+    const char *p = a;
+    const char *q = b;
 
-    p = a;
-    q = b;
-    while (n-- != 0) {
+    while (size-- != 0) {
         if (*p > *q) {
             return 1;
         }
@@ -1447,30 +1190,30 @@ s32 sysFileMemcmp(const char *a, const char *b, u32 n) {
 
 char *sysFileStrcpy(char *dst, const char *src) {
     char *d = dst;
-    while ((*d++ = *src++) != 0) {
+
+    while ((*d++ = *src++) != '\0') {
     }
     return dst;
 }
 
-s32 sysFileStrlen(const char *s) {
-    s32 n = 0;
-    while (*s++ != 0) {
-        n++;
+s32 sysFileStrlen(const char *str) {
+    s32 len = 0;
+
+    while (*str++ != '\0') {
+        len++;
     }
-    return n;
+    return len;
 }
 
 s32 sysFileStrcmp(const char *a, const char *b) {
-    const u8 *p;
-    const u8 *q;
-    s32 d;
+    const u8 *p = (const u8 *) a;
+    const u8 *q = (const u8 *) b;
 
-    p = (const u8 *) a;
-    q = (const u8 *) b;
     for (;;) {
-        d = *p - *q;
-        if (d != 0) {
-            return d;
+        s32 diff = *p - *q;
+
+        if (diff != 0) {
+            return diff;
         }
         if (*p == 0) {
             return 0;
@@ -1480,93 +1223,94 @@ s32 sysFileStrcmp(const char *a, const char *b) {
     }
 }
 
-void *sysFileBsearch(const void *key, const void *base0, s32 nmemb, s32 size, s32 (*compar)(const void *, const void *)) {
-    const char *base;
-    s32 lim;
+void *sysFileBsearch(const void *key, const void *base, s32 count, s32 size, SysFileCompare compare) {
+    const char *first;
+    {
+        const void *start = base;
+        first = (const char *) start;
+    }
+    s32 left;
     s32 cmp;
-    const void *p;
+    const char *middle;
 
-    lim = (s32)base0;
-    base = (const char *)lim;
-    for (lim = nmemb; lim != 0; lim >>= 1) {
-        p = base + (lim >> 1) * size;
-        cmp = (*compar)(key, p);
-        if (cmp == 0)
-            return (void *)p;
+    for (left = count; left != 0; left >>= 1) {
+        middle = first + (left >> 1) * size;
+        cmp = compare(key, middle);
+        if (cmp == 0) {
+            return (void *) middle;
+        }
         if (cmp > 0) {
-            base = (const char *)p + size;
-            lim--;
+            first = middle + size;
+            left--;
         }
     }
-    return 0;
+    return NULL;
 }
 
-void sysFileSwap(void *a, void *b, u32 n) {
-    u8 *p;
-    u8 *q;
+void sysFileSwap(void *a, void *b, u32 size) {
+    u8 *p = (u8 *) a;
+    u8 *q = (u8 *) b;
     u32 i;
 
-    p = (u8 *) a;
-    q = (u8 *) b;
-    for (i = 0; i < n; i++) {
+    for (i = 0; i < size; i++) {
         p[i] = p[i] ^ q[i];
         q[i] = q[i] ^ p[i];
         p[i] = p[i] ^ q[i];
     }
 }
 
-void sysFileShellSort(void *base, u32 n, s32 size, s32 (*compar)(const void *, const void *)) {
+void sysFileShellSort(void *base, u32 count, s32 size, SysFileCompare compare) {
     u32 i;
     s32 j;
     s32 k;
     u32 gap;
-    char *b;
+    char *array = (char *) base;
 
-    b = (char *) base;
-    for (gap = n >> 1; gap != 0; gap >>= 1) {
-        for (i = gap; i < n; i++) {
+    for (gap = count >> 1; gap != 0; gap >>= 1) {
+        for (i = gap; i < count; i++) {
             for (j = i - gap; j >= 0; j -= gap) {
                 k = j + gap;
-                if (compar(b + j * size, b + k * size) <= 0) {
+                if (compare(array + j * size, array + k * size) <= 0) {
                     break;
                 }
-                sysFileSwap(b + j * size, b + k * size, size);
+                sysFileSwap(array + j * size, array + k * size, size);
             }
         }
     }
 }
 
-void sysFileQuickSort(void *base, u32 n, s32 size, s32 (*compar)(const void *, const void *)) {
-    char *b;
+void sysFileQuickSort(void *base, u32 count, s32 size, SysFileCompare compare) {
+    char *pivot = (char *) base;
     char *last;
-    char *p;
+    char *elem = pivot + size;
     u32 i;
-    u32 cnt;
+    u32 smaller = 0;
 
-    b = (char *)base;
-    p = b + size;
-    cnt = 0;
-    if (n < 2)
-        return;
-    if (n == 2) {
-        if (compar(b, p) > 0)
-            sysFileSwap(b, p, size);
+    if (count < 2) {
         return;
     }
-    sysFileSwap(b, b + (n >> 1) * size, size);
-    last = b;
-    for (i = 1; i < n; i++) {
-        if (compar(p, b) < 0) {
-            cnt++;
-            last += size;
-            if (p != last)
-                sysFileSwap(p, last, size);
+    if (count == 2) {
+        if (compare(pivot, elem) > 0) {
+            sysFileSwap(pivot, elem, size);
         }
-        p += size;
+        return;
     }
-    if (last != b)
-        sysFileSwap(b, last, size);
-    sysFileQuickSort(b, cnt, size, compar);
-    sysFileQuickSort(last + size, n - cnt - 1, size, compar);
+    sysFileSwap(pivot, pivot + (count >> 1) * size, size);
+    last = pivot;
+    for (i = 1; i < count; i++) {
+        if (compare(elem, pivot) < 0) {
+            smaller++;
+            last += size;
+            if (elem != last) {
+                sysFileSwap(elem, last, size);
+            }
+        }
+        elem += size;
+    }
+    if (last != pivot) {
+        sysFileSwap(pivot, last, size);
+    }
+    sysFileQuickSort(pivot, smaller, size, compare);
+    sysFileQuickSort(last + size, count - smaller - 1, size, compare);
 }
 #endif

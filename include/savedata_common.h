@@ -246,12 +246,12 @@ typedef struct SuMemBuf {
 } SuMemBuf;
 
 
-struct SfFile;
+struct SysFile;
 /* an open save data directory: its PARAM.SFO and the paths (names inferred) */
 typedef struct SuSfoData {
     u8 *data;                   /* the file as read */
     u32 size;
-    struct SfFile *sfo;
+    struct SysFile *sfo;
     char dir[0xE0];             /* 0x0C */
     char name[0xE];             /* 0xEC */
     u16 openFlags;              /* 0xFA */
@@ -401,7 +401,7 @@ typedef struct SdNewData {
     char *title;
 } SdNewData;
 
-struct SfFile;
+struct SysFile;
 typedef struct SuConfig8 {
     s32 w[8];
 } SuConfig8;
