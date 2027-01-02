@@ -78,17 +78,6 @@ struct MusicDatabase {
     MusicDatabase(s32 lang, s32 a, s32 b, s32 c);
     ~MusicDatabase();
 };
-struct MusicPlayer {
-#if FW_VERSION >= 150
-    u8 pad4[0x18 - 4];
-#elif FW_VERSION >= 103
-    u8 pad4[0x124 - 4];
-#else
-    u8 pad4[0x420 - 4];
-#endif
-    MusicPlayer(MusicDatabase *database);
-    virtual ~MusicPlayer();
-};
 /* stored with sceVshCommonUtil_2B8B7775(8) */
 struct MusicPlayMode {
     u8 shuffle;
