@@ -1,14 +1,14 @@
 /* cflags: -O2 -ffunction-sections -fno-merge-constants */
 /* cflags[100,103,150,152]: -O2 -ffunction-sections */
 /* cst[100,103,150,152]: unmerged */
-/* vtables[103,150,152]: last */
+/* vtables[100,103,150,152]: last */
 /* lang: c++ */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 /* this unit sets paf::View::defaultSound */
 #define PAF_VIEW_DEFAULT_SOUND 1
 #include "common.h"
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 /* The views an item (Item21B78) is shown with, for the item types 0 and 1. Declared before photo_plugin_decls.h,
    whose #pragma interface would keep their vtables from being emitted here. */
 struct Item21B78;
@@ -21,6 +21,9 @@ class PhSlideView1 {
 public:
     virtual void Attach(Item21B78 *item_);
     virtual void Detach();
+#if FW_VERSION == 100
+    virtual void v8();
+#endif
     Item21B78 *item;
     s32 unk8;
     paf::PhXmList *w;
@@ -33,6 +36,9 @@ class PhSlideView0 {
 public:
     virtual void Attach(Item21B78 *item_);
     virtual void Detach();
+#if FW_VERSION == 100
+    virtual void v8();
+#endif
     Item21B78 *item;
     paf::PhWidget *w;
     s32 idx;
@@ -972,29 +978,6 @@ struct Self21B78 {
     Item21B78 **items;
     u8 pad2[0x14];
     paf::PhWidget *w20;
-};
-#endif
-
-#if FW_VERSION == 100
-class PhSlideView0 {
-public:
-    virtual void v0(void *);
-    Item21B78 *item;
-    paf::PhWidget *w;
-    s32 idx;
-    s32 unk10;
-    PhSlideView0(paf::PhWidget *w_, s32 idx_) : item(0), w(w_), idx(idx_), unk10(0) {}
-};
-
-class PhSlideView1 {
-public:
-    virtual void v0(void *);
-    Item21B78 *item;
-    s32 unk8;
-    paf::PhXmList *w;
-    s32 idx;
-    s32 unk14;
-    PhSlideView1(paf::PhXmList *w_, s32 idx_) : item(0), unk8(0), w(w_), idx(idx_), unk14(0) {}
 };
 #endif
 
@@ -3047,23 +3030,7 @@ void func_00024C30(void) {
 }
 #endif
 
-#if FW_VERSION == 100
-void func_00024C4C(struct Unk_func_00024C4C_0 *arg0, PhotoVt **arg1) {
-    s32 temp_v0;
-
-    if (((s32 (*)(PhotoVt **))(*arg1)->fn10)(arg1) == 0) {
-        temp_v0 = arg0->unk10;
-        arg0->unk4 = (void **) arg1;
-        if (temp_v0 != 0) {
-            func_00027044(temp_v0);
-            arg0->unk10 = 0;
-        }
-        func_00024CFC((PhSlideView0 *)arg0);
-    }
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 void PhSlideView0::Attach(Item21B78 *item_) {
     if (item_->v10() == 0) {
         item = item_;
@@ -3076,20 +3043,7 @@ void PhSlideView0::Attach(Item21B78 *item_) {
 }
 #endif
 
-#if FW_VERSION == 100
-void func_00024CB8(struct Unk_func_00024CB8_0 *arg0) {
-    s32 temp_v0;
-
-    func_00004460((PhJobOwner *)arg0->unk4);
-    temp_v0 = arg0->unk10;
-    if (temp_v0 != 0) {
-        func_00027044(temp_v0);
-        arg0->unk10 = 0;
-    }
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 void PhSlideView0::Detach() {
     func_00004460((PhJobOwner *) item);
     if (unk10 != 0) {
@@ -3328,22 +3282,9 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01359C", D_000312DC);
 
 #if FW_VERSION == 100
 /* D_00023CFC is emitted by func_00016250 below; D_00031318 follows it */
-void func_0002550C(struct Unk_func_0002550C_0 *arg0, PhotoVt **arg1) {
-    s32 temp_v0;
-
-    if (((s32 (*)(PhotoVt **))(*arg1)->fn10)(arg1) == 1) {
-        temp_v0 = arg0->unk14;
-        arg0->unk4 = (void **) arg1;
-        if (temp_v0 != 0) {
-            func_00027044(temp_v0);
-            arg0->unk14 = 0;
-        }
-        func_000255C8((PhSlideView1 *)arg0, (Item21B78 *) arg1);
-    }
-}
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 void PhSlideView1::Attach(Item21B78 *item_) {
     if (item_->v10() == 1) {
         item = item_;
@@ -3356,19 +3297,6 @@ void PhSlideView1::Attach(Item21B78 *item_) {
 }
 #endif
 
-#if FW_VERSION == 100
-void func_00025584(struct Unk_func_00025584_0 *arg0) {
-    s32 temp_v0;
-
-    func_00005100(arg0->unk4);
-    temp_v0 = arg0->unk14;
-    if (temp_v0 != 0) {
-        func_00027044(temp_v0);
-        arg0->unk14 = 0;
-    }
-}
-#endif
-
 #if FW_VERSION < 150
 #define DETACH_DATA_TYPE Unk_func_00003DCC_0
 #endif
@@ -3377,7 +3305,7 @@ void func_00025584(struct Unk_func_00025584_0 *arg0) {
 #define DETACH_DATA_TYPE PhotoObj
 #endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
+#if FW_VERSION < 201
 void PhSlideView1::Detach() {
     func_00005100((DETACH_DATA_TYPE *) item);
     if (unk14 != 0) {
@@ -3919,7 +3847,105 @@ extern "C" void func_00009C34(PArr_00018B30 *a, s32 n) {
     a->data = (s32 *) nd;
     a->capacity = n;
 }
+#endif
 
+#if FW_VERSION == 100
+
+Arr_0000970C::Arr_0000970C(const Arr_0000970CAlloc &a) : alloc(a) {
+    data = NULL;
+    count = 0;
+    capacity = 0;
+}
+
+// symbol: func_00009658
+
+void func_00009658(Arr_0000970C *a) {
+    typedef void *T;
+    T *d = (T *) a->data;
+
+    if (d != 0) {
+        for (s32 i = a->count - 1; i >= 0; i--) {
+            d[i].~T();
+        }
+        sce_paf_private_free2(d);
+    }
+}
+
+void PArr_00018B30::PushBack(const s32 &v) {
+    s32 *p;
+    s32 n;
+
+    if (this->capacity < this->count + 1) {
+        Reserve(this->capacity + 10);
+    }
+    n = this->count;
+    p = &this->data[n];
+    if (p != NULL) {
+        *p = v;
+    }
+    this->count = n + 1;
+}
+
+void func_00026324(struct Unk_func_00026324_0 *arg0) {
+    s32 temp_v0;
+    s32 temp_v1;
+
+    temp_v1 = arg0->unk8;
+    temp_v0 = arg0->unk4 - 1;
+    arg0->unk4 = temp_v0;
+    if (temp_v0 >= (temp_v1 - 0x14)) {
+
+    } else {
+        func_00009C34((PArr_00018B30 *) arg0, temp_v1 - 0xA);
+    }
+}
+
+void Arr_0000970C::Clear() {
+    VArrElem *p = (VArrElem *) this->data;
+
+    if (p != NULL) {
+        for (s32 i = 0; i < this->count; i++) {
+            p[i].~VArrElem();
+        }
+        sce_paf_private_free2(p);
+        this->data = NULL;
+        this->count = 0;
+        this->capacity = 0;
+    }
+}
+
+// symbol: func_00009C34
+
+void PArr_00018B30::Reserve(s32 n) {
+    PArr_00018B30 *a = this;
+    typedef void *T;
+
+    if (a->data == 0) {
+        a->data = (s32 *) (T *) sce_paf_private_malloc2(n * sizeof(T));
+        a->capacity = n;
+        return;
+    }
+    T *nd = (T *) sce_paf_private_malloc2(n * sizeof(T));
+    for (s32 i = 0; i < a->count; i++) {
+        T *src = &((T *) a->data)[i];
+        T *p = &nd[i];
+        if (p != 0) {
+            *p = *src;
+        }
+    }
+    for (s32 i = 0; i < a->count; i++) {
+        ((T *) a->data)[i].~T();
+    }
+    {
+        T *old = (T *) a->data;
+        sce_paf_private_free2(old);
+    }
+    a->data = (s32 *) nd;
+    a->capacity = n;
+}
+#endif
+
+#if FW_VERSION < 201
 s32 func_00018CFC(PhotoDateTime *arg0, PhotoDateTime *arg1) {
     s32 var_v1;
     u16 temp_a2;
@@ -3986,4 +4012,13 @@ s32 func_00018CFC(PhotoDateTime *arg0, PhotoDateTime *arg1) {
     }
     return var_v1;
 }
+#endif
+
+#if FW_VERSION == 100
+void PhSlideView0::v8() {
+}
+
+void PhSlideView1::v8() {
+}
+
 #endif
