@@ -6,7 +6,6 @@
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -82,7 +81,6 @@ Class_00064B30::Class_00064B30()
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -92,7 +90,6 @@ Class_00064B30::~Class_00064B30() {
 
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
-
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"
@@ -251,7 +248,7 @@ void func_00021938(s32 arg0) {
     D_0004E510 = arg0;
 }
 
-void func_000245B8(MsvList84 *arg0) {
+void func_00021944(MsvList84 *arg0) {
     MsvNode24 *var_v0;
 
     var_v0 = arg0->head;
@@ -617,18 +614,6 @@ extern "C" s32 func_00022190(MsvQueOwner_18700 *a0, s32 b1) {
 extern "C" s32 vshVaudioChRelease(void);
 #endif
 
-#if FW_VERSION == 150
-s32 func_00021BF0(MsvWorkerA *arg0) {
-    void *temp_s1;
-
-    temp_s1 = arg0->lock;
-    func_000250D4((VideoStateObj *)((s32) temp_s1));
-    arg0->unk2C = 0;
-    func_000250F0((VideoStateObj *)((s32) temp_s1));
-    return 0;
-}
-#endif
-
 #if FW_VERSION == 152
 s32 func_00021BF0(MsvWorkerA *arg0) {
     s32 temp_s1;
@@ -637,108 +622,6 @@ s32 func_00021BF0(MsvWorkerA *arg0) {
     func_000250D4((VideoStateObj *)(temp_s1));
     arg0->unk2C = 0;
     func_000250F0((VideoStateObj *)(temp_s1));
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 150
-s32 Class_00064B30::Method_21C34(s32 count) {
-    m44.Lock();
-    if (m64 == 3 || m64 == 0) {
-        m64 = 4;
-    }
-    if (m64 == 1 || m64 == 4 || m64 == 2) {
-        while (count != 0) {
-            AvOutBlock *block = m80;
-            if (block == NULL) {
-                break;
-            }
-            if (block->unk01) {
-                count = 0;
-                break;
-            }
-            count--;
-            m80 = block->next;
-            if (m80 == NULL) {
-                m84 = &m80;
-            }
-            m40->Post_000234EC((s32)block);
-            D_0007CA04++;
-        }
-        if (m7C != NULL) {
-            m40->Post_000234EC((s32)m7C);
-            m7C = NULL;
-        }
-        if (count != 0) {
-            m6C = count;
-        } else if (m80 != NULL) {
-            AvOutBlock *head = m80;
-            AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, true };
-            if (head->unk01) {
-                event.unk00 += 1502;
-            }
-            m88.Method_247F4((s32)&event);
-        }
-    }
-    m44.Unlock();
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 152
-s32 Class_00064B30::Method_21C34(s32 count) {
-    m44.Lock();
-    if (m64 == 3 || m64 == 0) {
-        m64 = 4;
-    }
-    if (m64 == 1 || m64 == 4 || m64 == 2) {
-        while (count != 0) {
-            AvOutBlock *block = m80;
-            if (block == NULL) {
-                break;
-            }
-            if (block->unk01) {
-                count = 0;
-                break;
-            }
-            count--;
-            m80 = block->next;
-            if (m80 == NULL) {
-                m84 = &m80;
-            }
-            m40->Post_000234EC((s32)block);
-            D_0004E514++;
-        }
-        if (m7C != NULL) {
-            m40->Post_000234EC((s32)m7C);
-            m7C = NULL;
-        }
-        if (count != 0) {
-            m6C = count;
-        } else if (m80 != NULL) {
-            AvOutBlock *head = m80;
-            AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, true };
-            if (head->unk01) {
-                event.unk00 += 1502;
-            }
-            m88.Method_247F4((s32)&event);
-        }
-    }
-    m44.Unlock();
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 func_00021D98(MsvWorkerA *arg0) {
-    arg0->unk3C = 0;
-    arg0->unk38 = 0;
-    return 0;
-}
-
-s32 func_00021DA8(volatile s32 *a) {
-    a[0x74 / 4] = a[0x7C / 4];
-    a[0x78 / 4] = a[0x7C / 4];
     return 0;
 }
 #endif
@@ -754,7 +637,7 @@ void func_00021938(s32 arg0) {
     D_0004E510 = arg0;
 }
 
-void func_00023A40(MsvList84 *arg0) {
+void func_00021944(MsvList84 *arg0) {
     MsvNode24 *var_v0;
 
     var_v0 = arg0->head;
@@ -864,7 +747,9 @@ s32 func_00021BA8(MsvQueOwner_18700 *a0) {
     a0->mutex.Unlock();
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 152
 s32 func_00021BF0(MsvWorkerA *arg0) {
     void *temp_s1;
 
@@ -874,7 +759,9 @@ s32 func_00021BF0(MsvWorkerA *arg0) {
     func_000250F0((VideoStateObj *)((s32) temp_s1));
     return 0;
 }
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 Class_00064B30::Method_21C34(s32 count) {
     m44.Lock();
     if (m64 == 3 || m64 == 0) {
@@ -896,7 +783,7 @@ s32 Class_00064B30::Method_21C34(s32 count) {
                 m84 = &m80;
             }
             m40->Post_000234EC((s32)block);
-            D_0007BB04++;
+            D_0004E514++;
         }
         if (m7C != NULL) {
             m40->Post_000234EC((s32)m7C);
@@ -928,9 +815,7 @@ s32 func_00021DA8(volatile s32 *a) {
     a[0x78 / 4] = a[0x7C / 4];
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_00021DC0(MsvVolume21DC0 *a0, u32 a1) {
     s32 t[3];
     s32 r = 0;
@@ -945,9 +830,7 @@ extern "C" s32 func_00021DC0(MsvVolume21DC0 *a0, u32 a1) {
     }
     return r;
 }
-#endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
 s32 func_00021E2C(MsvStage21E2C *a) {
     a->mutex.Lock();
     func_00023408(a->sink);
@@ -971,35 +854,7 @@ s32 MsvQueOwner_18700::Post_00021E98() {
     que.Push(&msg);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 103
-s32 func_00021E2C(MsvStage21E2C *a) {
-    a->mutex.Lock();
-    func_00023408(a->sink);
-    a->tail = &a->head;
-    a->state = 2;
-    a->unk6C = -1;
-    a->head = 0;
-    a->unk7C = 0;
-    a->unk60 = 0;
-    a->mutex.Unlock();
-    return 0;
-}
-
-s32 MsvQueOwner_18700::Post_00021E98() {
-    CMsg msg;
-
-    msg.type = 7;
-    msg.arg0 = 0;
-    msg.arg1 = 0;
-    msg.arg2 = 0;
-    que.Push(&msg);
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 103 && FW_VERSION < 201
 s32 MsvQueOwner_18700::Post_00021ED0() {
     CMsg msg;
 
@@ -1024,97 +879,7 @@ s32 MsvQueOwner_18700::Post_00021F38() {
     que.Push(&msg);
     return 0;
 }
-#endif
 
-#if FW_VERSION == 103
-s32 Class_00064B30::Method_21F70(AvOutBlock *block) {
-    m44.Lock();
-    if (m6C > 0) {
-        m6C = m6C - 1;
-        m40->Post_000234EC((s32)block);
-    } else {
-        if (m6C == 0) {
-            m6C = -1;
-            block->unk00 = true;
-        }
-        *m84 = block;
-        m84 = &block->next;
-        block->next = NULL;
-        s32 sent = 0;
-        if (block->unk00 && !block->unk01) {
-            D_0007BB04 = 2;
-        } else if (D_0007BB04 == 1 || (D_0007BB04 > 0 && block->unk01) || (block->unk00 && block->unk01)) {
-            AvOutBlock *head = m80;
-            AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, false };
-            m88.Method_247F4((s32)&event);
-            D_0007BB04 = -1;
-            sent = 1;
-        } else if (D_0007BB04 >= 2) {
-            D_0007BB04--;
-        } else if (m64 == 3 && !m80->unk00) {
-            CMsg msg;
-            m64 = 0;
-            msg.type = 9;
-            msg.arg0 = 0;
-            msg.arg1 = 0;
-            msg.arg2 = 0;
-            que.Push(&msg);
-        }
-        if (!sent && block == m80 && m64 == 1) {
-            AvOutEvent event = { block->unk04, block->unk0C, block->unk20, block->unk08, true, false };
-            m88.Method_247F4((s32)&event);
-        }
-    }
-    m44.Unlock();
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 150
-s32 Class_00064B30::Method_21F70(AvOutBlock *block) {
-    m44.Lock();
-    if (m6C > 0) {
-        m6C = m6C - 1;
-        m40->Post_000234EC((s32)block);
-    } else {
-        if (m6C == 0) {
-            m6C = -1;
-            block->unk00 = true;
-        }
-        *m84 = block;
-        m84 = &block->next;
-        block->next = NULL;
-        s32 sent = 0;
-        if (block->unk00 && !block->unk01) {
-            D_0007CA04 = 2;
-        } else if (D_0007CA04 == 1 || (D_0007CA04 > 0 && block->unk01) || (block->unk00 && block->unk01)) {
-            AvOutBlock *head = m80;
-            AvOutEvent event = { head->unk04, head->unk0C, head->unk20, head->unk08, true, false };
-            m88.Method_247F4((s32)&event);
-            D_0007CA04 = -1;
-            sent = 1;
-        } else if (D_0007CA04 >= 2) {
-            D_0007CA04--;
-        } else if (m64 == 3 && !m80->unk00) {
-            CMsg msg;
-            m64 = 0;
-            msg.type = 9;
-            msg.arg0 = 0;
-            msg.arg1 = 0;
-            msg.arg2 = 0;
-            que.Push(&msg);
-        }
-        if (!sent && block == m80 && m64 == 1) {
-            AvOutEvent event = { block->unk04, block->unk0C, block->unk20, block->unk08, true, false };
-            m88.Method_247F4((s32)&event);
-        }
-    }
-    m44.Unlock();
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 152
 s32 Class_00064B30::Method_21F70(AvOutBlock *block) {
     m44.Lock();
     if (m6C > 0) {
@@ -1156,9 +921,7 @@ s32 Class_00064B30::Method_21F70(AvOutBlock *block) {
     m44.Unlock();
     return 0;
 }
-#endif
 
-#if FW_VERSION >= 103 && FW_VERSION < 201
 void func_0002214C(s32 arg0, s32 arg1) {
     s32 a = arg0 + 0x3C;
     *(s32 *)(arg0 + 0x44) = arg1;
@@ -1207,7 +970,6 @@ s32 func_00022218(Class_00064B30 *a) {
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -1219,20 +981,17 @@ s32 func_00022218(Class_00064B30 *a) {
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
-
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"

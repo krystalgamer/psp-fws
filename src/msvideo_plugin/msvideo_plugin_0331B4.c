@@ -1299,7 +1299,7 @@ extern "C" {
 #if FW_VERSION == 103
 s32 func_0002D41C(MsvReadMode *, MsvReadTrack *, s32);
 #elif FW_VERSION >= 150
-s32 func_0002DF94(MsvReadMode *, MsvReadTrack *, s32);
+s32 func_0002D41C(MsvReadMode *, MsvReadTrack *, s32);
 #else
 s32 func_0002AC40(MsvReadMode *, MsvReadTrack *, s32);
 #endif
@@ -1847,8 +1847,83 @@ extern "C" s32 func_0002C1E8(struct Obj29B9C *obj, u32 ts) {
 }
 
 extern "C" s32 func_0002D8B8(s32, s32, s32, s32, s32, u32 *, u32 *);
+#endif
 
-extern "C" s32 func_0002CFE4(struct Obj29B9C *obj, s32 mode, s32 speed) {
+#if FW_VERSION >= 150 && FW_VERSION < 201
+extern "C" s32 func_0002D8B8(s32, s32, s32, s32, s32, u32 *, u32 *);
+
+extern "C" s32 func_0002CD60(struct Obj29B9C *obj, u32 ts) {
+    if (obj == NULL) {
+        return 1;
+    }
+    if (obj->fd < 0) {
+        return 1;
+    }
+    MsvReadMode mode;
+    MsvReadTrack video;
+    MsvReadAudio audio;
+    u32 sample;
+    u32 sync;
+    u32 delta;
+    sce_paf_private_memcpy(&mode, &obj->mode, sizeof(mode));
+    sce_paf_private_memcpy(&video, &obj->video, sizeof(video));
+    sce_paf_private_memcpy(&audio, &obj->audio, sizeof(audio));
+    s32 r = func_000367D8(ts, mode.f4, (s32)video.table, &sample, &video.next.sync, &video.next.time, &sync);
+    if (r == 0x2004) {
+        r = func_000367D8(video.unk08_103, mode.f4, (s32)video.table, &sample, &video.next.sync, &video.next.time, &sync);
+    }
+    if (r != 0) {
+        return 1;
+    }
+    if (sync != 0) {
+        video.f28 = 0;
+        video.next.sample = video.next.sync;
+    } else {
+        if (func_00036E44((s32)video.table, video.next.sync, 0, &video.next.sample, &delta) != 0) {
+            return 1;
+        }
+        video.f28 = 0;
+        video.next.time -= delta;
+        video.next.sync = video.next.sample;
+    }
+    /* not closer than 10 samples to the end */
+    u32 next = video.next.sample;
+    if (next > obj->video.last - 10) {
+        do {
+            if (func_00036E44((s32)video.table, next, 0, &video.next.sample, &delta) != 0) {
+                return 1;
+            }
+            video.next.time -= delta;
+            next = video.next.sample;
+        } while (next > obj->video.last - 10);
+        video.next.sync = next;
+    }
+    if (func_0002D8B8(video.next.time, video.timescale, mode.f4, (s32)audio.table, audio.timescale, &audio.next.sync, &audio.next.time) != 0) {
+        return 1;
+    }
+    audio.next.sample = audio.next.sync;
+    video.playing = 1;
+    audio.playing = 1;
+    if (mode.mode == AV_TRICK_2 || mode.mode == AV_TRICK_3) {
+        video.h34 = 4;
+    }
+    video.f30 = 0;
+    if (obj->video.next.sample != video.next.sample) {
+        ((void (*)(MsvReadMode *, MsvReadTrack *))func_0002DAB4)(&mode, &video);
+    }
+    sce_paf_private_memcpy(&video.cur, &video.next, sizeof(video.cur));
+    sce_paf_private_memcpy(&audio.cur, &audio.next, sizeof(audio.cur));
+    sce_paf_private_memcpy(&obj->mode, &mode, sizeof(mode));
+    sce_paf_private_memcpy(&obj->video, &video, sizeof(video));
+    sce_paf_private_memcpy(&obj->audio, &audio, sizeof(audio));
+    return 0;
+}
+
+extern "C" s32 func_0002D8B8(s32, s32, s32, s32, s32, u32 *, u32 *);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
+extern "C" s32 func_00029D80(struct Obj29B9C *obj, s32 mode, s32 speed) {
     if (obj == NULL) {
         return 1;
     }
@@ -1965,485 +2040,7 @@ extern "C" s32 func_0002CFE4(struct Obj29B9C *obj, s32 mode, s32 speed) {
     sce_paf_private_memcpy(&obj->audio, &audio, sizeof(audio));
     return 0;
 }
-#endif
 
-#if FW_VERSION == 150
-extern "C" s32 func_0002E430(s32, s32, s32, s32, s32, u32 *, u32 *);
-
-extern "C" s32 func_0002CD60(struct Obj29B9C *obj, u32 ts) {
-    if (obj == NULL) {
-        return 1;
-    }
-    if (obj->fd < 0) {
-        return 1;
-    }
-    MsvReadMode mode;
-    MsvReadTrack video;
-    MsvReadAudio audio;
-    u32 sample;
-    u32 sync;
-    u32 delta;
-    sce_paf_private_memcpy(&mode, &obj->mode, sizeof(mode));
-    sce_paf_private_memcpy(&video, &obj->video, sizeof(video));
-    sce_paf_private_memcpy(&audio, &obj->audio, sizeof(audio));
-    s32 r = func_000367D8(ts, mode.f4, (s32)video.table, &sample, &video.next.sync, &video.next.time, &sync);
-    if (r == 0x2004) {
-        r = func_000367D8(video.unk08_103, mode.f4, (s32)video.table, &sample, &video.next.sync, &video.next.time, &sync);
-    }
-    if (r != 0) {
-        return 1;
-    }
-    if (sync != 0) {
-        video.f28 = 0;
-        video.next.sample = video.next.sync;
-    } else {
-        if (func_00036E44((s32)video.table, video.next.sync, 0, &video.next.sample, &delta) != 0) {
-            return 1;
-        }
-        video.f28 = 0;
-        video.next.time -= delta;
-        video.next.sync = video.next.sample;
-    }
-    /* not closer than 10 samples to the end */
-    u32 next = video.next.sample;
-    if (next > obj->video.last - 10) {
-        do {
-            if (func_00036E44((s32)video.table, next, 0, &video.next.sample, &delta) != 0) {
-                return 1;
-            }
-            video.next.time -= delta;
-            next = video.next.sample;
-        } while (next > obj->video.last - 10);
-        video.next.sync = next;
-    }
-    if (func_0002E430(video.next.time, video.timescale, mode.f4, (s32)audio.table, audio.timescale, &audio.next.sync, &audio.next.time) != 0) {
-        return 1;
-    }
-    audio.next.sample = audio.next.sync;
-    video.playing = 1;
-    audio.playing = 1;
-    if (mode.mode == AV_TRICK_2 || mode.mode == AV_TRICK_3) {
-        video.h34 = 4;
-    }
-    video.f30 = 0;
-    if (obj->video.next.sample != video.next.sample) {
-        ((void (*)(MsvReadMode *, MsvReadTrack *))func_0002E62C)(&mode, &video);
-    }
-    sce_paf_private_memcpy(&video.cur, &video.next, sizeof(video.cur));
-    sce_paf_private_memcpy(&audio.cur, &audio.next, sizeof(audio.cur));
-    sce_paf_private_memcpy(&obj->mode, &mode, sizeof(mode));
-    sce_paf_private_memcpy(&obj->video, &video, sizeof(video));
-    sce_paf_private_memcpy(&obj->audio, &audio, sizeof(audio));
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 152
-extern "C" s32 func_0002E430(s32, s32, s32, s32, s32, u32 *, u32 *);
-
-extern "C" s32 func_0002CD60(struct Obj29B9C *obj, u32 ts) {
-    if (obj == NULL) {
-        return 1;
-    }
-    if (obj->fd < 0) {
-        return 1;
-    }
-    MsvReadMode mode;
-    MsvReadTrack video;
-    MsvReadAudio audio;
-    u32 sample;
-    u32 sync;
-    u32 delta;
-    sce_paf_private_memcpy(&mode, &obj->mode, sizeof(mode));
-    sce_paf_private_memcpy(&video, &obj->video, sizeof(video));
-    sce_paf_private_memcpy(&audio, &obj->audio, sizeof(audio));
-    s32 r = func_000367D8(ts, mode.f4, (s32)video.table, &sample, &video.next.sync, &video.next.time, &sync);
-    if (r == 0x2004) {
-        r = func_000367D8(video.unk08_103, mode.f4, (s32)video.table, &sample, &video.next.sync, &video.next.time, &sync);
-    }
-    if (r != 0) {
-        return 1;
-    }
-    if (sync != 0) {
-        video.f28 = 0;
-        video.next.sample = video.next.sync;
-    } else {
-        if (func_00036E44((s32)video.table, video.next.sync, 0, &video.next.sample, &delta) != 0) {
-            return 1;
-        }
-        video.f28 = 0;
-        video.next.time -= delta;
-        video.next.sync = video.next.sample;
-    }
-    /* not closer than 10 samples to the end */
-    u32 next = video.next.sample;
-    if (next > obj->video.last - 10) {
-        do {
-            if (func_00036E44((s32)video.table, next, 0, &video.next.sample, &delta) != 0) {
-                return 1;
-            }
-            video.next.time -= delta;
-            next = video.next.sample;
-        } while (next > obj->video.last - 10);
-        video.next.sync = next;
-    }
-    if (func_0002E430(video.next.time, video.timescale, mode.f4, (s32)audio.table, audio.timescale, &audio.next.sync, &audio.next.time) != 0) {
-        return 1;
-    }
-    audio.next.sample = audio.next.sync;
-    video.playing = 1;
-    audio.playing = 1;
-    if (mode.mode == AV_TRICK_2 || mode.mode == AV_TRICK_3) {
-        video.h34 = 4;
-    }
-    video.f30 = 0;
-    if (obj->video.next.sample != video.next.sample) {
-        ((void (*)(MsvReadMode *, MsvReadTrack *))func_0002E62C)(&mode, &video);
-    }
-    sce_paf_private_memcpy(&video.cur, &video.next, sizeof(video.cur));
-    sce_paf_private_memcpy(&audio.cur, &audio.next, sizeof(audio.cur));
-    sce_paf_private_memcpy(&obj->mode, &mode, sizeof(mode));
-    sce_paf_private_memcpy(&obj->video, &video, sizeof(video));
-    sce_paf_private_memcpy(&obj->audio, &audio, sizeof(audio));
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 150
-extern "C" s32 func_0002E430(s32, s32, s32, s32, s32, u32 *, u32 *);
-
-extern "C" s32 func_0002CFE4(struct Obj29B9C *obj, s32 mode, s32 speed) {
-    if (obj == NULL) {
-        return 1;
-    }
-    if (obj->fd < 0) {
-        return 1;
-    }
-    if (obj->mode.mode == mode && obj->mode.speed == speed) {
-        return 0;
-    }
-    if (obj->video.cur.sample >= obj->video.unk14_103 && mode == AV_TRICK_2) {
-        return 1;
-    }
-    if (obj->mode.mode == mode) {
-        obj->mode.speed = (AvTrickSpeed)speed;
-        return 0;
-    }
-    u32 info[12];
-    MsvReadMode md;
-    MsvReadTrack video;
-    MsvReadAudio audio;
-    s32 r;
-    sce_paf_private_memcpy(&md, &obj->mode, sizeof(md));
-    sce_paf_private_memcpy(&video, &obj->video, sizeof(video));
-    sce_paf_private_memcpy(&audio, &obj->audio, sizeof(audio));
-    if (func_00036EF0((s32)video.table, video.cur.sample, 0, (s32)info) != 0) {
-        return 1;
-    }
-    md.speed = (AvTrickSpeed)speed;
-    video.h34 = 0;
-    video.f30 = 0;
-    md.mode = (AvTrickMode)mode;
-    switch (obj->mode.mode) {
-    case AV_TRICK_NONE:
-        switch (mode) {
-        case AV_TRICK_NONE:
-            break;
-        case AV_TRICK_2:
-            if (func_00036294(&md, &video, info[2]) != 0) {
-                return 1;
-            }
-            break;
-        case AV_TRICK_3:
-            video.playing = 1;
-            audio.playing = 1;
-            video.f50 = 1;
-            video.f54 = 1;
-            if (func_0002DF94(&md, &video, info[2]) != 0) {
-                return 1;
-            }
-            break;
-        }
-        break;
-    case AV_TRICK_2:
-        switch (mode) {
-        case AV_TRICK_NONE:
-            r = func_000368D4(video.cur.sample, video.cur.time, (s32)video.table, 1, (s32 *)&video.next.sync, (s32 *)&video.next.time);
-            if (r == 0x2008) {
-                r = func_000368D4(video.cur.sample, video.cur.time, (s32)video.table, 0, (s32 *)&video.next.sync, (s32 *)&video.next.time);
-            }
-            if (r != 0) {
-                return 1;
-            }
-            if (func_0002E430(video.next.time, video.timescale, md.f4, (s32)audio.table, audio.timescale, &audio.next.sync, &audio.next.time) != 0) {
-                return 1;
-            }
-            video.next.sample = video.next.sync;
-            audio.next.sample = audio.next.sync;
-            break;
-        case AV_TRICK_2:
-            break;
-        case AV_TRICK_3:
-            video.playing = 1;
-            audio.playing = 1;
-            video.f50 = 1;
-            video.f54 = 1;
-            if (func_0002DF94(&md, &video, info[2]) != 0) {
-                return 1;
-            }
-            break;
-        }
-        break;
-    case AV_TRICK_3:
-        switch (mode) {
-        case AV_TRICK_NONE:
-            video.playing = 1;
-            audio.playing = 1;
-            r = func_000368D4(video.cur.sample, video.cur.time, (s32)video.table, 1, (s32 *)&video.next.sync, (s32 *)&video.next.time);
-            if (r != 0) {
-                return 1;
-            }
-            if (func_0002E430(video.next.time, video.timescale, md.f4, (s32)audio.table, audio.timescale, &audio.next.sync, &audio.next.time) != 0) {
-                return 1;
-            }
-            video.next.sample = video.next.sync;
-            audio.next.sample = audio.next.sync;
-            break;
-        case AV_TRICK_2:
-            video.playing = 1;
-            audio.playing = 1;
-            if (func_00036294(&md, &video, info[2]) != 0) {
-                return 1;
-            }
-            break;
-        case AV_TRICK_3:
-            break;
-        }
-        break;
-    }
-    if (obj->video.next.sample != video.next.sample) {
-        ((void (*)(MsvReadMode *, MsvReadTrack *))func_0002E62C)(&md, &video);
-    }
-    sce_paf_private_memcpy(&obj->mode, &md, sizeof(md));
-    sce_paf_private_memcpy(&obj->video, &video, sizeof(video));
-    sce_paf_private_memcpy(&obj->audio, &audio, sizeof(audio));
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 152
-extern "C" s32 func_0002E430(s32, s32, s32, s32, s32, u32 *, u32 *);
-
-extern "C" s32 func_0002CFE4(struct Obj29B9C *obj, s32 mode, s32 speed) {
-    if (obj == NULL) {
-        return 1;
-    }
-    if (obj->fd < 0) {
-        return 1;
-    }
-    if (obj->mode.mode == mode && obj->mode.speed == speed) {
-        return 0;
-    }
-    if (obj->video.cur.sample >= obj->video.unk14_103 && mode == AV_TRICK_2) {
-        return 1;
-    }
-    if (obj->mode.mode == mode) {
-        obj->mode.speed = (AvTrickSpeed)speed;
-        return 0;
-    }
-    u32 info[12];
-    MsvReadMode md;
-    MsvReadTrack video;
-    MsvReadAudio audio;
-    s32 r;
-    sce_paf_private_memcpy(&md, &obj->mode, sizeof(md));
-    sce_paf_private_memcpy(&video, &obj->video, sizeof(video));
-    sce_paf_private_memcpy(&audio, &obj->audio, sizeof(audio));
-    if (func_00036EF0((s32)video.table, video.cur.sample, 0, (s32)info) != 0) {
-        return 1;
-    }
-    md.speed = (AvTrickSpeed)speed;
-    video.h34 = 0;
-    video.f30 = 0;
-    md.mode = (AvTrickMode)mode;
-    switch (obj->mode.mode) {
-    case AV_TRICK_NONE:
-        switch (mode) {
-        case AV_TRICK_NONE:
-            break;
-        case AV_TRICK_2:
-            if (func_00036294(&md, &video, info[2]) != 0) {
-                return 1;
-            }
-            break;
-        case AV_TRICK_3:
-            video.playing = 1;
-            audio.playing = 1;
-            video.f50 = 1;
-            video.f54 = 1;
-            if (func_0002DF94(&md, &video, info[2]) != 0) {
-                return 1;
-            }
-            break;
-        }
-        break;
-    case AV_TRICK_2:
-        switch (mode) {
-        case AV_TRICK_NONE:
-            r = func_000368D4(video.cur.sample, video.cur.time, (s32)video.table, 1, (s32 *)&video.next.sync, (s32 *)&video.next.time);
-            if (r == 0x2008) {
-                r = func_000368D4(video.cur.sample, video.cur.time, (s32)video.table, 0, (s32 *)&video.next.sync, (s32 *)&video.next.time);
-            }
-            if (r != 0) {
-                return 1;
-            }
-            if (func_0002E430(video.next.time, video.timescale, md.f4, (s32)audio.table, audio.timescale, &audio.next.sync, &audio.next.time) != 0) {
-                return 1;
-            }
-            video.next.sample = video.next.sync;
-            audio.next.sample = audio.next.sync;
-            break;
-        case AV_TRICK_2:
-            break;
-        case AV_TRICK_3:
-            video.playing = 1;
-            audio.playing = 1;
-            video.f50 = 1;
-            video.f54 = 1;
-            if (func_0002DF94(&md, &video, info[2]) != 0) {
-                return 1;
-            }
-            break;
-        }
-        break;
-    case AV_TRICK_3:
-        switch (mode) {
-        case AV_TRICK_NONE:
-            video.playing = 1;
-            audio.playing = 1;
-            r = func_000368D4(video.cur.sample, video.cur.time, (s32)video.table, 1, (s32 *)&video.next.sync, (s32 *)&video.next.time);
-            if (r != 0) {
-                return 1;
-            }
-            if (func_0002E430(video.next.time, video.timescale, md.f4, (s32)audio.table, audio.timescale, &audio.next.sync, &audio.next.time) != 0) {
-                return 1;
-            }
-            video.next.sample = video.next.sync;
-            audio.next.sample = audio.next.sync;
-            break;
-        case AV_TRICK_2:
-            video.playing = 1;
-            audio.playing = 1;
-            if (func_00036294(&md, &video, info[2]) != 0) {
-                return 1;
-            }
-            break;
-        case AV_TRICK_3:
-            break;
-        }
-        break;
-    }
-    if (obj->video.next.sample != video.next.sample) {
-        ((void (*)(MsvReadMode *, MsvReadTrack *))func_0002E62C)(&md, &video);
-    }
-    sce_paf_private_memcpy(&obj->mode, &md, sizeof(md));
-    sce_paf_private_memcpy(&obj->video, &video, sizeof(video));
-    sce_paf_private_memcpy(&obj->audio, &audio, sizeof(audio));
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-s32 Obj357D0::Method_357D0(s32 mode, u32 param) {
-    if (this == NULL) {
-        return 1;
-    }
-    if (this->fd < 0) {
-        return 1;
-    }
-    if (this->mode.mode == mode) {
-        if (this->mode.speed == param) {
-            return 0;
-        }
-        this->mode.speed = (AvTrickSpeed)param;
-        return 0;
-    }
-    u32 info[12];
-    MsvReadMode s18;
-    MsvReadTrack s48;
-    MsvReadAudio s30;
-    sce_paf_private_memcpy(&s18, &this->mode, sizeof(s18));
-    sce_paf_private_memcpy(&s48, &this->video, sizeof(s48));
-    sce_paf_private_memcpy(&s30, &this->audio, sizeof(s30));
-    if (func_00036EF0((s32)s48.table, s48.cur.sample, 0, (s32)info) != 0) {
-        return 0;
-    }
-    s18.speed = (AvTrickSpeed)param;
-    s48.h34 = 0;
-    s48.f30 = 0;
-    s18.mode = (AvTrickMode)mode;
-    switch (this->mode.mode) {
-    case 0:
-        switch (mode) {
-        case 0:
-            break;
-        case 2:
-            break;
-        case 3:
-            s48.playing = 1;
-            s30.playing = 1;
-            s48.f50 = 1;
-            s48.f54 = 1;
-            break;
-        }
-        break;
-    case 2:
-        switch (mode) {
-        case 0:
-            if (func_0002E430(s48.next.time, s48.timescale, s18.f4, (s32)s30.table, s30.timescale, &s30.next.sync, &s30.next.time) != 0) {
-                return 1;
-            }
-            s30.next.sample = s30.next.sync;
-            break;
-        case 2:
-            break;
-        case 3:
-            s48.playing = 1;
-            s30.playing = 1;
-            s48.f50 = 1;
-            s48.f54 = 1;
-            break;
-        }
-        break;
-    case 3:
-        switch (mode) {
-        case 0:
-            s48.playing = 1;
-            s30.playing = 1;
-            s48.next.sample = s48.cur.sample + 1;
-            s48.next.time = s48.cur.time + info[2];
-            if (func_0002E430(s48.next.time, s48.timescale, s18.f4, (s32)s30.table, s30.timescale, &s30.next.sync, &s30.next.time) != 0) {
-                return 1;
-            }
-            s30.next.sample = s30.next.sync;
-            break;
-        case 2:
-            s48.playing = 1;
-            s30.playing = 1;
-            break;
-        case 3:
-            break;
-        }
-        break;
-    }
-    sce_paf_private_memcpy(&this->mode, &s18, sizeof(s18));
-    sce_paf_private_memcpy(&this->video, &s48, sizeof(s48));
-    sce_paf_private_memcpy(&this->audio, &s30, sizeof(s30));
-    return 0;
-}
-#endif
-
-#if FW_VERSION == 103
 s32 Obj357D0::Method_357D0(s32 mode, u32 param) {
     if (this == NULL) {
         return 1;
@@ -2599,7 +2196,7 @@ extern "C" s32 func_0002A2D8(MsvReader *reader, MsvVideoSample *out) {
 #if FW_VERSION == 103
         ret = func_0002D41C(&mode, &track, info[2]);
 #elif FW_VERSION >= 150
-        ret = func_0002DF94(&mode, &track, info[2]);
+        ret = func_0002D41C(&mode, &track, info[2]);
 #else
         ret = func_0002AC40(&mode, &track, info[2]);
 #endif
@@ -2613,11 +2210,7 @@ extern "C" s32 func_0002A2D8(MsvReader *reader, MsvVideoSample *out) {
                 out->last = 1;
             }
         } else if (track.next.sample == track.next.sync) {
-#if FW_VERSION == 103
             ((void (*)(void *, void *))func_0002DAB4)(&mode, &track);
-#else
-            ((void (*)(void *, void *))func_0002E62C)(&mode, &track);
-#endif
         }
 #else
         if (track.playing == 0 && mode.mode != AV_TRICK_3) {
@@ -3233,7 +2826,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_000364BC);
 extern "C" s32 func_00038FF4(s32, u32, s32, u32 *);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0002D41C(MsvReadMode *a, MsvReadTrack *b, s32 arg2) {
     if (b->h34 != 0) {
         if (b->fC == b->cur.sample) {
@@ -3245,108 +2838,6 @@ extern "C" s32 func_0002D41C(MsvReadMode *a, MsvReadTrack *b, s32 arg2) {
             b->playing = 1;
             b->h34 = 0;
             return func_0002D41C(a, b, arg2);
-        }
-        if (b->next.sync <= b->next.sample) {
-            b->h34--;
-        }
-    } else {
-        u32 step;
-        u32 nextSample;
-        u32 isSync;
-        u32 delta;
-        u32 targetTime;
-        u32 syncSample;
-        u32 syncDelta;
-        u32 prev;
-        u32 prevDelta;
-        s32 last;
-        s32 r1 = func_000361F4(a->speed, b->timescale, (s32)&step);
-        if (r1 != 0) {
-            return r1;
-        }
-        targetTime = b->cur.time - step;
-        u32 lim = (b->cur.sync + 4 < b->cur.sample) ? (b->cur.sample - 4) : b->cur.sync;
-        s32 table = (s32)b->table;
-        b->h34 = 5;
-        s32 r2 = func_00039020(table, targetTime, (s32)&nextSample, 1, (s32)&isSync, (s32)&delta);
-        if (r2 == 0) {
-            targetTime -= delta;
-        } else if (r2 == 0x2004 || r2 == 0x2005) {
-            r2 = func_000367D8(0, a->f4, (s32)b->table, 0, &nextSample, &targetTime, &isSync);
-            if (r2 != 0) {
-                return r2;
-            }
-        } else {
-            return r2;
-        }
-        if (b->f50 == 1) {
-            if (nextSample == b->fC) {
-                last = 1;
-                b->f54 = 0;
-            } else {
-                func_00036E44((s32)b->table, nextSample, 0, &prev, &prevDelta);
-                if (prev == b->fC) {
-                    last = 1;
-                    b->f54 = 0;
-                } else {
-                    last = 0;
-                    b->f54 = 1;
-                }
-            }
-        } else {
-            last = 0;
-        }
-        b->f50 = 0;
-        if (isSync == 0 || last) {
-            s32 r4 = func_00036E44((s32)b->table, nextSample, 1, &syncSample, &syncDelta);
-            if (r4 == 0x2008) {
-                syncSample = lim;
-            } else if (r4 != 0) {
-                return r4;
-            }
-            if (syncSample >= lim && last == 0) {
-                if (b->fC == nextSample) {
-                    b->playing = 0;
-                    return 0;
-                }
-                s32 r5 = func_00036E44((s32)b->table, nextSample, 0, &syncSample, &syncDelta);
-                if (r5 == 0x2008) {
-                    b->playing = 0;
-                    return 0;
-                }
-                if (r5 != 0) {
-                    return r5;
-                }
-                targetTime -= syncDelta;
-            } else {
-                targetTime += syncDelta;
-            }
-            b->next.sample = syncSample;
-            b->next.sync = syncSample;
-        } else {
-            b->next.sync = nextSample;
-            b->next.sample = nextSample;
-        }
-        b->f28 = 0;
-        b->next.time = targetTime;
-        b->h34--;
-    }
-    return 0;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" s32 func_0002DF94(MsvReadMode *a, MsvReadTrack *b, s32 arg2) {
-    if (b->h34 != 0) {
-        if (b->fC == b->cur.sample) {
-            b->playing = 0;
-            return 0;
-        }
-        func_00036254((s32)a, b, arg2);
-        if (b->playing == 0) {
-            b->playing = 1;
-            b->h34 = 0;
-            return func_0002DF94(a, b, arg2);
         }
         if (b->next.sync <= b->next.sample) {
             b->h34--;
@@ -3478,7 +2969,7 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_000367D8);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_000368D4);
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 /* the audio sample shown at time (in 1/90000 s), edit list included */
 extern "C" s32 func_0002D8B8(s32 time, s32 scale, s32 f4, s32 track, s32 timescale, u32 *sample, u32 *when) {
     u32 info[12];
@@ -3547,86 +3038,6 @@ extern "C" s32 func_0002D8B8(s32 time, s32 scale, s32 f4, s32 track, s32 timesca
 }
 
 void func_0002DAB4(VideoStateObj *arg0) {
-    s32 temp_v1;
-
-    temp_v1 = arg0->unk14;
-    if (temp_v1 != -1) {
-        arg0->unk14 = (s32) (temp_v1 + 1);
-        return;
-    }
-    arg0->unk14 = 0;
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-/* the audio sample shown at time (in 1/90000 s), edit list included */
-extern "C" s32 func_0002E430(s32 time, s32 scale, s32 f4, s32 track, s32 timescale, u32 *sample, u32 *when) {
-    u32 info[12];
-    u32 total;
-    u32 n;
-    u32 dur;
-    s32 media;
-    s32 rate;
-    u32 offset;
-    u32 pos;
-    u32 cur;
-    u32 sync;
-    u32 delta;
-    s32 r = func_00038A08(time, scale, f4, (s32)&total);
-    if (r != 0) {
-        return r;
-    }
-    offset = 0;
-    r = ((s32 (*)(s32, u32 *))func_0002C5C8)(track, &n);
-    if (r != 0) {
-        return r;
-    }
-    if (n >= 2) {
-        pos = 0;
-        for (u32 i = 1; i <= n; i++) {
-            r = ((s32 (*)(s32, u32, u32 *, s32 *, s32 *))func_0002C5F4)(track, i, &dur, &media, &rate);
-            if (r != 0) {
-                return r;
-            }
-            if (media == -1) {
-                offset += dur;
-            } else {
-                if (pos + dur >= total) {
-                    break;
-                }
-                pos += dur;
-            }
-        }
-        r = func_00038A08(offset, f4, timescale, (s32)&offset);
-        if (r != 0) {
-            return r;
-        }
-    }
-    r = ((s32 (*)(s32, u32, s32, u32 *))func_00038FF4)(track, total, 1, &pos);
-    if (r == 0x2007) {
-        pos = offset;
-    } else if (r != 0) {
-        return r;
-    }
-    r = func_00039020(track, pos, (s32)&cur, 1, (s32)&sync, (s32)&delta);
-    if (r != 0) {
-        return r;
-    }
-    r = func_00036EF0(track, cur, 0, (s32)info);
-    if (r != 0) {
-        return r;
-    }
-    if (delta != 0) {
-        pos += info[2] - delta;
-        cur++;
-    }
-    pos += offset;
-    *when = pos;
-    *sample = cur;
-    return 0;
-}
-
-void func_0002E62C(VideoStateObj *arg0) {
     s32 temp_v1;
 
     temp_v1 = arg0->unk14;
@@ -3760,7 +3171,7 @@ extern "C" s32 func_00036BD4(MsvReadMode *arg0, MsvReadTrack *arg1, long *out) {
 }
 #endif
 
-#if FW_VERSION >= 201 && FW_VERSION < 250
+#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00036BD4);
 #endif
 
@@ -3790,7 +3201,7 @@ extern "C" s32 func_0002E84C(Obj2E84C *o) {
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00036DCC);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 /* steps through the sync samples from `sample` on, until one lies at least 10 samples before the end of the movie;
  * `total` receives the time passed */
 extern "C" s32 func_00036E44(s32 arg0, s32 sample, s32 arg2, u32 *next, s32 *total) {
@@ -3817,9 +3228,7 @@ extern "C" s32 func_00036E44(s32 arg0, s32 sample, s32 arg2, u32 *next, s32 *tot
 
 #if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00036E44);
-#endif
 
-#if FW_VERSION == 201
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00036EF0);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00036F48);
@@ -3845,31 +3254,6 @@ INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00037508);
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_000375A8);
 
 INCLUDE_ASM("nonmatchings/msvideo_plugin_0331B4", func_00037648);
-#endif
-
-#if FW_VERSION == 103
-/* steps through the sync samples from `sample` on, until one lies at least 10 samples before the end of the movie;
- * `total` receives the time passed */
-extern "C" s32 func_00036E44(s32 arg0, s32 sample, s32 arg2, u32 *next, s32 *total) {
-    u32 cur;
-    s32 delta;
-    s32 ret;
-    s32 sum = 0;
-
-    for (;; sample = cur) {
-        ret = func_0002F860(arg0, sample, arg2, &cur, &delta);
-        if (ret != 0) {
-            break;
-        }
-        sum += delta;
-        if (cur + 10 <= D_00081288) {
-            break;
-        }
-    }
-    *next = cur;
-    *total = sum;
-    return ret;
-}
 #endif
 
 #if FW_VERSION >= 103 && FW_VERSION < 201

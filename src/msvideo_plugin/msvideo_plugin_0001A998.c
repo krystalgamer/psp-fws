@@ -3,7 +3,6 @@
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -454,9 +453,9 @@ extern "C" void func_0001B0D4(void *widget, paf::PhEvent *ev) {
     case 7:
         func_00000480();
         if (func_00004B24(p20) == 0) {
-            ((void (*)(s32, s32))func_00003AA0)(p20, 0);
+            ((void (*)(s32, s32))func_000039B4)(p20, 0);
         } else {
-            func_0000399C(p20);
+            func_000038B0(p20);
         }
         break;
     }
@@ -623,48 +622,9 @@ struct VWStrLocal_1B674 {
 };
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 namespace paf {
 }
-
-
-extern const char s_msgbox_text[0x1C] = "msvideo_msgbox_text";
-
-extern "C" void func_0001B5C8(VideoStateObj *arg0) {
-    paf::PhWidget *w = (paf::PhWidget *)arg0->unk14;
-    if (__builtin_expect(w != NULL, 0)) {
-        arg0->unk20 = (s32)(
-            (__builtin_expect(w->FindChild(s_msgbox_text, 0) != NULL, 0) &&
-             ((paf::PhWidget *)arg0->unk14)->FindChild(s_msgbox_text, 0)->vIsInherit(paf::PhText::WidgetType()))
-            ? ((paf::PhWidget *)arg0->unk14)->FindChild(s_msgbox_text, 0)
-            : NULL);
-    }
-}
-#endif
-
-#if FW_VERSION == 150
-namespace paf {
-}
-
-
-extern const char s_msgbox_text[0x1C] = "msvideo_msgbox_text";
-
-extern "C" void func_0001B5C8(VideoStateObj *arg0) {
-    paf::PhWidget *w = (paf::PhWidget *)arg0->unk14;
-    if (__builtin_expect(w != NULL, 0)) {
-        arg0->unk20 = (s32)(
-            (__builtin_expect(w->FindChild(s_msgbox_text, 0) != NULL, 0) &&
-             ((paf::PhWidget *)arg0->unk14)->FindChild(s_msgbox_text, 0)->vIsInherit(paf::PhText::WidgetType()))
-            ? ((paf::PhWidget *)arg0->unk14)->FindChild(s_msgbox_text, 0)
-            : NULL);
-    }
-}
-#endif
-
-#if FW_VERSION == 152
-namespace paf {
-}
-
 
 extern const char s_msgbox_text[0x1C] = "msvideo_msgbox_text";
 
@@ -767,17 +727,6 @@ struct Ev168B0 {
 };
 #endif
 
-#if FW_VERSION == 100
-extern "C" void func_000168B0(void *a0, Ev168B0 *ev) {
-    if (ev->type != 2) return;
-    Page1BF00 *p = D_0007E590;
-    if (p == 0) return;
-    void (*cb)(void) = p->cb28;
-    p->Close();
-    if (cb != 0) cb();
-}
-#endif
-
 #if FW_VERSION >= 103 && FW_VERSION < 201
 inline void Page1BF00::Close() {
     if (b10 && v24() != 0) {
@@ -794,7 +743,9 @@ inline void Page1BF00::Close() {
         }
     }
 }
+#endif
 
+#if FW_VERSION < 201
 extern "C" void func_000168B0(void *a0, Ev168B0 *ev) {
     if (ev->type != 2) return;
     Page1BF00 *p = D_0007E590;
@@ -803,9 +754,7 @@ extern "C" void func_000168B0(void *a0, Ev168B0 *ev) {
     p->Close();
     if (cb != 0) cb();
 }
-#endif
 
-#if FW_VERSION < 201
 s32 func_0001BA0C(struct Unk_func_0001BA0C_0 *arg0) {
     vsh::MessageDialog *temp_v0;
 
@@ -1120,4 +1069,3 @@ s32 func_0001C08C(s32 arg0, s32 arg1) {
     return var_v0;
 }
 #endif
-

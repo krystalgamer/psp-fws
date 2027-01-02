@@ -6,7 +6,6 @@
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -45,7 +44,6 @@ Class_00064D88::Class_00064D88()
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 
-
 #include "common.h"
 #include "msvideo_plugin_decls.h"
 
@@ -60,7 +58,6 @@ Class_00064D88::~Class_00064D88() {
 
 /* compiler[280-352]: 1.9.2 */
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
-
 
 #include "common.h"
 #include "msvideo_plugin_decls.h"
@@ -256,51 +253,7 @@ void func_00027CC0(MsvList54 *arg0) {
 }
 #endif
 
-#if FW_VERSION == 150
-extern "C" s32 func_00028048(struct Obj25244 *, struct Req25244 *);
-
-void Obj24F04::Method_24F04(u32 cmd, Node50_24F04 *item) {
-    switch (cmd) {
-    case 4:
-        this->mtx.Lock();
-        if (this->b51) {
-            if (!item->b0) {
-                this->mtx.Unlock();
-                break;
-            }
-            this->b51 = false;
-        }
-        if (this->q.Full() || this->head != 0) {
-            *this->tail = item;
-            this->tail = &item->next;
-            item->next = 0;
-        } else {
-            func_00028048((Obj25244 *)this, (Req25244 *)item);
-            this->sink->Put(item);
-        }
-        this->mtx.Unlock();
-        break;
-    case 5:
-        this->mtx.Lock();
-        this->q.Remove(item);
-        if (this->head != 0) {
-            Node50_24F04 *n = this->head;
-            this->head = n->next;
-            if (this->head == 0) {
-                this->tail = &this->head;
-            }
-            func_00028048((Obj25244 *)this, (Req25244 *)n);
-            this->sink->Put(n);
-        }
-        this->mtx.Unlock();
-        break;
-    case 0:
-        break;
-    }
-}
-#endif
-
-#if FW_VERSION == 152
+#if FW_VERSION >= 150 && FW_VERSION < 201
 extern "C" s32 func_00028048(struct Obj25244 *, struct Req25244 *);
 
 void Obj24F04::Method_24F04(u32 cmd, Node50_24F04 *item) {
@@ -403,7 +356,7 @@ s32 func_000250DC(MsvQueOwner_18700 *a0) {
 }
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 201
+#if FW_VERSION >= 103 && FW_VERSION < 201
 /* drops everything that is queued (1.00 posts message 2 for it) */
 s32 Obj24F04::Flush() {
     mtx.Lock();
@@ -468,17 +421,6 @@ s32 func_0002515C_v100(void *arg0) {
 #endif
 
 #if FW_VERSION == 103
-/* drops everything that is queued (1.00 posts message 2 for it) */
-s32 Obj24F04::Flush() {
-    mtx.Lock();
-    head = 0;
-    tail = &head;
-    b51 = true;
-    q.Clear();
-    mtx.Unlock();
-    return 0;
-}
-
 s32 func_000273E8(MsvWorkerC *arg0) {
     void *temp_s1;
 

@@ -2037,7 +2037,7 @@ s32 Obj2F36C::Method_3D464(Tfhd3D464 *tfhd, u32 trackIdx, u32 chunkIdx, ChunkInf
     return 0;
 }
 
-extern "C" s32 func_0003078C(void *arg0, u32 *outMin, u32 *outMax, u32 start, u32 len) {
+extern "C" s32 func_00033C60(void *arg0, u32 *outMin, u32 *outMax, u32 start, u32 len) {
     s32 count;
     u32 val;
     u32 extra;
@@ -2452,7 +2452,7 @@ extern "C" s32 func_00030C38(Mp4ContainerParse *arg0, u32 arg1, Mp4ParseCtx *arg
     return 0;
 }
 
-extern "C" s32 func_00030F1C(s32 arg0, s32 *arg1) {
+extern "C" s32 func_000343CC(s32 arg0, s32 *arg1) {
     arg1[1] = 0;
     if (func_0003E0FC(arg0, func_00018B7C(arg1[0]), arg1) == 0x5001) {
         return 0x5001;

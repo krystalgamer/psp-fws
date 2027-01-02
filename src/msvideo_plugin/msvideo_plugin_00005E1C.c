@@ -1436,11 +1436,19 @@ extern "C" void func_00008CD8(s32 arg0, s32 *arg1) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 152
 extern "C" void func_00004B54(struct Obj464C *);
+#endif
 
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_00004564(s32);
+#endif
 
+#if FW_VERSION == 152
+extern "C" void func_00004B54(struct Obj464C *);
+#endif
+
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_00008CD8(s32 arg0, s32 *arg1) {
     MsvDispState *g = D_00065FC0;
     if (g == NULL) {
@@ -1515,114 +1523,6 @@ extern "C" void func_00008CD8(s32 arg0, s32 *arg1) {
             func_000038B0(p);
         } else {
             ((void (*)(s32, s32)) func_000039B4)(p, 0);
-        }
-        break;
-    case 11:
-        func_00000AD0();
-        func_00000480();
-        func_00003EFC(p);
-        break;
-    case 12:
-        func_00000480();
-        func_00000AD0();
-        func_00005264((void *) p);
-        break;
-    case 13:
-        func_00000AD0();
-        func_00000480();
-        func_00005420(p);
-        break;
-    }
-}
-#endif
-
-#if FW_VERSION == 150
-extern "C" void func_00004C84(struct Obj464C *);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" s32 func_00004694(s32);
-#endif
-
-#if FW_VERSION == 152
-extern "C" void func_00004C84(struct Obj464C *);
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_00008CD8(s32 arg0, s32 *arg1) {
-    MsvDispState *g = D_00065FC0;
-    if (g == NULL) {
-        return;
-    }
-    s32 p = g->unk20;
-    if (p == 0) {
-        return;
-    }
-    switch (arg1[2]) {
-    case 3:
-        func_00000AD0();
-        func_00000480();
-        if (func_000007F0() == 0) {
-            break;
-        }
-        func_000005A4();
-        break;
-    case 0:
-        func_00000480();
-        if (func_00004134((MsvPlayerCtrl *) p) == 0) {
-            func_000001DC(2);
-        } else {
-            func_00000AD0();
-            func_000005A4();
-            func_00001198();
-        }
-        break;
-    case 1:
-        func_00000AD0();
-        func_00004C84((struct Obj464C *) p);
-        break;
-    case 2:
-        func_00000AD0();
-        func_00000480();
-        func_00000234();
-        break;
-    case 4:
-        func_00000480();
-        func_00000AD0();
-        func_0000464C(p);
-        break;
-    case 5:
-        func_00000AD0();
-        func_00004208((struct Obj4208 *)p, 0);
-        D_00065FC0->flags34 |= 2;
-        break;
-    case 6:
-        func_00000AD0();
-        func_00003684(p);
-        D_00065FC0->flags34 |= 1;
-        break;
-    case 7:
-        func_00000AD0();
-        func_00000480();
-        func_00003CB8(p);
-        break;
-    case 8:
-        func_00000AD0();
-        func_00000480();
-        func_00004694(p);
-        break;
-    case 9:
-        func_00000AD0();
-        func_00000480();
-        func_0000399C(p);
-        break;
-    case 10:
-        func_00000AD0();
-        func_00000480();
-        if (func_00004B24(p) == 2) {
-            func_0000399C(p);
-        } else {
-            ((void (*)(s32, s32)) func_00003AA0)(p, 0);
         }
         break;
     case 11:
@@ -1784,9 +1684,9 @@ extern "C" void func_00008F8C(void *a0, Ev8F8C *ev) {
         func_00000AD0();
         func_00000480();
         if (func_00004B24(m20) == 0) {
-            ((void (*)(s32, s32)) func_00003AA0)(m20, 0);
+            ((void (*)(s32, s32)) func_000039B4)(m20, 0);
         } else {
-            func_0000399C(m20);
+            func_000038B0(m20);
         }
         break;
     }
@@ -1878,7 +1778,7 @@ extern "C" void func_00009228(void *a0, Ev9228 *ev, Obj9228 *ctl) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_00009228(void *a0, Ev9228 *ev, Obj9228 *ctl) {
     if (ctl == 0 || ctl->m10 == 0 || ctl->m20 == 0) return;
     s32 code = ev->w8;
@@ -1901,36 +1801,6 @@ extern "C" void func_00009228(void *a0, Ev9228 *ev, Obj9228 *ctl) {
             if (ctl->m32 != 0) {
                 ctl->m32 = 0;
                 ((void (*)(s32, s32)) func_000039B4)(ctl->m20, 0);
-            }
-        }
-        D_00065FC0->flags34 &= ~1;
-    }
-}
-#endif
-
-#if FW_VERSION >= 150 && FW_VERSION < 201
-extern "C" void func_00009228(void *a0, Ev9228 *ev, Obj9228 *ctl) {
-    if (ctl == 0 || ctl->m10 == 0 || ctl->m20 == 0) return;
-    s32 code = ev->w8;
-    if (code == 5) {
-        s32 t = func_00004B24(ctl->m20);
-        if ((u32)(t - 2) < 2 && ctl->m31 != 0) {
-            func_00004608(ctl->m20);
-        }
-        MsvDispState *g = D_00065FC0;
-        ctl->m31 = 0;
-        g->flags34 &= ~2;
-    } else if (code == 6) {
-        s32 t = func_00004B24(ctl->m20);
-        if (t == 4) {
-            if (ctl->m30 != 0) {
-                ctl->m30 = 0;
-                func_0000399C(ctl->m20);
-            }
-        } else if (t == 5) {
-            if (ctl->m32 != 0) {
-                ctl->m32 = 0;
-                ((void (*)(s32, s32)) func_00003AA0)(ctl->m20, 0);
             }
         }
         D_00065FC0->flags34 &= ~1;
