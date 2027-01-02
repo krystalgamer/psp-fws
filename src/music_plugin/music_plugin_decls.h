@@ -5933,7 +5933,6 @@ s32 Job_isCanceled(...);
 #endif
 #if FW_VERSION <= 152
 #endif
-s32 _ZN14Class_0005F880D0Ev(s32);
 #if FW_VERSION <= 152
 #endif
 #if FW_VERSION <= 152
@@ -5956,10 +5955,6 @@ s32 _ZN14Class_0005F880D0Ev(s32);
 #endif
 #if FW_VERSION <= 152
 #endif
-s32 _ZN14Class_00060968D0Ev(s32);
-s32 _ZN14Class_00060B50D0Ev(s32);
-s32 _ZN14Class_00060BC0D0Ev(s32);
-s32 _ZN14Class_00060EB8D0Ev(s32);
 #if FW_VERSION <= 152
 #endif
 #if FW_VERSION <= 152
@@ -5972,8 +5967,6 @@ s32 _ZN14Class_00060EB8D0Ev(s32);
 #endif
 #if FW_VERSION <= 152
 #endif
-s32 _ZN16Class_000609C0_2D0Ev(s32);
-s32 _ZN16Class_000609C0_3D0Ev(s32);
 #if FW_VERSION <= 152
 #endif
 #if FW_VERSION <= 152
