@@ -17,10 +17,10 @@ Class_0005F880::Class_0005F880()
       m40F0(&m08, &m4084, &m40EC),
       m4110(&m08, &m40F0),
       m4148(&m08, &m40F0),
-      m4180(-1) {}
+      audioEnd(-1) {}
 
-Class_0005F880::Class_0005F880(const void *arg1)
-    : m08(*(const VStr *) arg1),
+Class_0005F880::Class_0005F880(const VStr &path)
+    : m08(path),
       m406C(&m08),
       m4078(&m08, &m406C),
       m4084(&m08),
@@ -31,7 +31,7 @@ Class_0005F880::Class_0005F880(const void *arg1)
       m40F0(&m08, &m4084, &m40EC),
       m4110(&m08, &m40F0),
       m4148(&m08, &m40F0),
-      m4180(-1) {}
+      audioEnd(-1) {}
 #endif
 
 /* linkonce: after music_plugin_00040640 */
@@ -52,10 +52,10 @@ Class_0005F880::Class_0005F880()
       m40F0(&m08, &m4084, &m40EC),
       m4110(&m08, &m40F0),
       m4148(&m08, &m40F0),
-      m4180(-1) {}
+      audioEnd(-1) {}
 
-Class_0005F880::Class_0005F880(const void *arg1)
-    : m08(*(const VStr *) arg1),
+Class_0005F880::Class_0005F880(const VStr &path)
+    : m08(path),
       m406C(&m08),
       m4078(&m08, &m406C),
       m4084(&m08),
@@ -66,21 +66,21 @@ Class_0005F880::Class_0005F880(const void *arg1)
       m40F0(&m08, &m4084, &m40EC),
       m4110(&m08, &m40F0),
       m4148(&m08, &m40F0),
-      m4180(-1) {}
+      audioEnd(-1) {}
 #endif
 
 #if FW_VERSION < 201
 Class_0005F880::~Class_0005F880() {}
 
-void func_000405EC(s32 arg0) {
-    func_0004D018(arg0 + 8);
+const VStr *Class_0005F880::GetPath() {
+    return (const VStr *) func_0004D018((s32) &m08);
 }
 
-s32 func_00040608(s32 arg0) {
-    return func_0004CF60((Class_00060948 *)(arg0 + 8));
+s32 Class_0005F880::Open() {
+    return func_0004CF60(&m08);
 }
 
-void func_00040624(s32 arg0) {
-    func_0004CFC8((MusicIoBuf4000 *)(arg0 + 8));
+s32 Class_0005F880::Close() {
+    return func_0004CFC8(&m08);
 }
 #endif

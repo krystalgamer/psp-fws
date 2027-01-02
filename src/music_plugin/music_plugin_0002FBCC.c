@@ -72,7 +72,7 @@ extern "C" s32 func_0002FCE0(MusicMainObj *obj) {
         D_00062F20.cur = obj->unk30;
         D_00062F20.unk110 = obj->unk34;
     }
-    func_00026A6C((struct Obj26A6C *)((s32) obj), 0);
+    func_00026A6C((MusicAuMsg *) obj, 0);
     if (r != 0) {
         if (func_0002A5E4(&p, 0x44, &D_0005E328, 0xA7) != 0) {
             func_00024D58(&D_0005E328, 0xA9, "amf_read_start", "A_MSM08");
@@ -139,13 +139,13 @@ s32 func_0002FF3C(MusicMainObj *arg0) {
     if (D_00062F20.eof != 0) {
         D_00062F20.eof = 0U;
     }
-    func_00026A6C((struct Obj26A6C *)((s32) arg0), 0);
+    func_00026A6C((MusicAuMsg *) arg0, 0);
     return 0;
 }
 
 s32 func_0002FFB4(s32 arg0) {
     func_00021E34(1);
-    func_00026A6C((struct Obj26A6C *)(arg0), 0);
+    func_00026A6C((MusicAuMsg *) arg0, 0);
     return 2;
 }
 #endif
@@ -153,7 +153,7 @@ s32 func_0002FFB4(s32 arg0) {
 #if FW_VERSION == 100
 extern "C" s32 func_0002FFEC(s32 arg0) {
     func_0002FBC4();
-    func_00026A6C((struct Obj26A6C *)(arg0), 0);
+    func_00026A6C((MusicAuMsg *) arg0, 0);
     return 1;
 }
 #endif
@@ -161,7 +161,7 @@ extern "C" s32 func_0002FFEC(s32 arg0) {
 #if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" s32 func_0002FFEC(s32 arg0) {
     ((void (*)(s32)) func_0002FBC4)(arg0);
-    func_00026A6C((struct Obj26A6C *)(arg0), 0);
+    func_00026A6C((MusicAuMsg *) arg0, 0);
     return 1;
 }
 #endif

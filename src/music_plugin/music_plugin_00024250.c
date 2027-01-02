@@ -175,25 +175,31 @@ s32 func_00024318(void) {
 #endif
 
 #if FW_VERSION < 201
-struct Obj2461C;
-extern "C" s32 func_00022598(s32, s32 *);
-extern "C" s32 func_0002461C(struct Obj2461C *);
-extern "C" void func_00022B40(s32);
+/* where the ID3v2 frames of a track start, and the one to copy */
+struct TrackTextQuery {
+    u8 *frames;
+    u8 *dst;
+    u16 unk8;
+    u32 id;
+};
+extern "C" s32 func_00022598(const char *path, MsHeadPage **out);
+extern "C" s32 func_0002461C(TrackTextQuery *query);
+extern "C" void func_00022B40(const char *path);
 
-extern "C" s32 func_0002439C(s32 arg0, s32 arg1, s32 arg2) {
-    s32 st[5];
-    u32 c = arg1 & 0xFF;
-    s32 r = func_00022598(arg0, &st[4]);
+extern "C" s32 func_0002439C(const char *path, s32 id, u8 *dst) {
+    MsHeadPage *page;
+    TrackTextQuery query;
+    u32 c = id & 0xFF;
+    s32 r = func_00022598(path, &page);
     if (r == 0) {
-        u8 *base = (u8 *)st[4];
-        *(s16 *)&st[2] = 0;
-        u32 h = *(u16 *)(base + 0x16);
-        st[3] = c;
-        u32 idx = ((h & 0xFF) << 8) | (h >> 8);
-        st[0] = (s32)(base + idx * 24 + 0x370);
-        st[1] = arg2;
-        r = func_0002461C((struct Obj2461C *)st);
-        func_00022B40(arg0);
+        MsHeadPage *p = page;
+        query.unk8 = 0;
+        u32 count = p->trackCount;
+        query.id = c;
+        query.frames = (u8 *) &p->tracks[((count & 0xFF) << 8) | (count >> 8)];
+        query.dst = dst;
+        r = func_0002461C(&query);
+        func_00022B40(path);
     }
     return r;
 }
@@ -267,19 +273,12 @@ extern "C" s32 func_0002444C(const char *path, s32 *outStart, s32 *outLen) {
     return ret;
 }
 
-struct Obj2461C {
-    u8 *ptr;
-    u8 *dst;
-    u32 unk8;
-    u8 unkC;
-};
-
-extern "C" s32 func_0002461C(Obj2461C *arg0) {
+extern "C" s32 func_0002461C(TrackTextQuery *query) {
     u32 ret = 0x96A9;
     s32 done = 0;
-    u8 *p = arg0->ptr;
-    u8 *dst = arg0->dst;
-    u8 target = arg0->unkC;
+    u8 *p = query->frames;
+    u8 *dst = query->dst;
+    u8 target = query->id;
     while (*p == 0x69 && done == 0) {
         u32 len = (p[4] << 8) | p[5];
         if (p[2] == target) {
@@ -379,22 +378,26 @@ s32 func_0002486C(void) {
 #endif
 
 #if FW_VERSION < 201
-struct E2488C_103 { u16 key; u16 pad; s32 (*fn)(void); };
-
-extern "C" s32 func_0002488C(u8 *arg0, E2488C_103 *arg1) {
+/* a message handler table ends with command 0 */
+struct AuMsgHandler {
+    u16 cmd;
+    u16 pad;
+    s32 (*fn)(void);
+};
+extern "C" s32 func_0002488C(MusicAuMsg *msg, AuMsgHandler *handler) {
     s32 sp[4];
     s32 r;
     while (1) {
-        if (*(u16 *)(arg0 + 0xC) == arg1->key) {
-            r = arg1->fn();
+        if (msg->code == handler->cmd) {
+            r = handler->fn();
             goto done;
         }
-        if (arg1->key == 0) break;
-        arg1++;
+        if (handler->cmd == 0) break;
+        handler++;
     }
     r = 0;
-    if (arg0[0x18] == 1) {
-        func_00026A6C((struct Obj26A6C *)((s32)arg0), 0x960E);
+    if (msg->mode == 1) {
+        func_00026A6C(msg, 0x960E);
     }
     func_00020400(sp);
 done:
@@ -851,8 +854,8 @@ s32 func_00027140(void) {
     return D_000616BC;
 }
 
-void func_0002714C(s32 arg0, s32 arg1) {
-    func_0002439C(arg0, 0x52, arg1);
+void func_0002714C(const char *path, u8 *dst) {
+    func_0002439C(path, 0x52, dst);
 }
 
 INCLUDE_ASM("nonmatchings/music_plugin_00024250", func_0002716C);
@@ -893,7 +896,7 @@ s32 func_00027B58(s32 arg0) {
     func_000288E4(0, &D_00062BF4);
     func_0002E724();
     func_0002F904();
-    func_00026A6C((struct Obj26A6C *)(arg0), 0);
+    func_00026A6C((MusicAuMsg *) arg0, 0);
     return 1;
 }
 

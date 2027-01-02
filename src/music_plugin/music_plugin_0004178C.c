@@ -263,22 +263,10 @@ s32 func_00041A1C(u32 hdrA, u32 hdrB) {
     return func_000416E0(hdrA) == func_000416E0(hdrB);
 }
 
-void func_00041A60(MusicFlagObj *arg0) {
-    arg0->unk00 = 0;
-    arg0->unk04 = 0;
+MusicMpegHeader::MusicMpegHeader() : raw(0), valid(false) {
 }
 
-void func_00041A6C(MusicFlagObj *arg0) {
-    arg0->unk00 = 0;
-    arg0->unk04 = 0;
-}
-
-void func_00041A78(void) {
-
-}
-
-void func_00041A80(s32 arg0) {
-
+MusicMpegHeader::~MusicMpegHeader() {
 }
 
 extern "C" s32 func_000414F0(s32, s32 *);

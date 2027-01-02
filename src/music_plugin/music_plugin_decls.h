@@ -71,14 +71,6 @@ typedef struct MusicDec477E0 {
     s32 unk8068;
 } MusicDec477E0;
 
-typedef struct MusicIoBuf4000 {
-    u8 pad0[0x4048];
-    s32 unk4048;
-    u8 pad404C[0x10];
-    s32 fd;
-    s32 unk4060;
-} MusicIoBuf4000;
-
 typedef struct MusicIoBuf8000 {
 #if FW_VERSION == 100
     u8 pad0[0x8004];
@@ -224,15 +216,10 @@ struct Item3DBC0;
 struct List1744C;
 struct Node35;
 struct Obj3DBC0;
-struct Obj40878;
-struct Obj40C64;
 struct Obj499F4;
 struct Obj49B30;
-struct Obj4DAB0;
 struct Obj5757C;
 struct Obj_171A8;
-struct Obj_40B88;
-struct Obj_4DD94;
 struct RbNode_18AD4;
 struct RbTree_18AD4;
 struct S_4EF84;
@@ -241,7 +228,6 @@ struct S_53C04;
 struct Self15C1C;
 struct Self17DF8;
 struct Self1A80C;
-struct Self40F30;
 struct Self43B24;
 struct Self44BE4;
 struct Self4F050;
@@ -1144,11 +1130,24 @@ public:
 /* vtable _ZTV14Class_0005F860 is data (vptr = label - 8 + 8) */
 class Class_0005F860 {
 public:
-    s32 unk4;
+    class Class_0005F880 *reader;
     Class_0005F860();
-    Class_0005F860(s32 arg1);
+    Class_0005F860(const VStr &path);
     Class_0005F860(const Class_0005F860 &o);
     virtual ~Class_0005F860();
+    Class_0005F860 &operator=(const Class_0005F860 &o);
+    s32 Open();
+    s32 Close();
+    /* the results are error codes, 0x1000: none */
+    s32 v0(s32 id, void *out);
+    s32 v1(s32 id, void *out);
+    s32 GetPicture(s32 a, s32 *offset, s32 *size);
+    s32 GetFileSize(s32 *size);
+    s32 GetBitRate(u32 *rate);
+    s32 GetSampleRate(u16 *rate);
+    s32 GetDuration(u32 *seconds);
+    s32 GetFrameCount(u32 *frames);
+    s32 GetAudioSize(u32 *size);
 };
 #endif
 
@@ -1249,8 +1248,7 @@ enum MusicVbriState { VBRI_STATE_FOUND = 1, VBRI_STATE_UNREAD = 0xFF };
 extern "C" {
 void func_0004B918(MusicFlags *arg0);
 void func_0004B928(s32 arg0);
-void func_00041A6C(MusicFlagObj *arg0);
-void func_00041A80(s32 arg0);
+s32 func_00041B00(s32 *header);
 }
 /* raw file headers; the byte after the data is set once they are valid */
 struct MusicId3Header {
@@ -1290,8 +1288,9 @@ struct MusicVbriHeader {
 struct MusicMpegHeader {
     s32 raw;
     bool valid;
-    MusicMpegHeader() { func_00041A6C((MusicFlagObj *) &raw); }
-    ~MusicMpegHeader() { func_00041A80((s32) &raw); }
+    MusicMpegHeader();
+    ~MusicMpegHeader();
+    s32 GetSampleRate() { return func_00041B00(&raw); }
 };
 #endif
 
@@ -1808,20 +1807,6 @@ public:
 #endif
 
 #ifdef __cplusplus
-#if FW_VERSION <= 152
-/* reads the frames of an MP3 file; the results of all calls are 0 on failure, with the reason in *err */
-class Mp3Reader {
-public:
-    virtual ~Mp3Reader();
-    virtual s32 ReadFirst(struct Mp3Frame *frame, u32 *err);
-    virtual s32 ReadNext(struct Mp3Frame *frame, u32 *err);
-    virtual s32 Virtual10();
-    virtual s32 ReadAt(s32 ms, struct Mp3Frame *frame, u32 *err);
-    s32 GetDuration(s32 *ms, u32 *err);
-    s32 GetSampleRate(u16 *rate, u32 *err);
-    s32 GetFrameSamples(u16 *samples, u32 *err);
-};
-#endif
 /* vtable _ZTV14Class_0005FB00 is data (vptr = label - 8 + 8) */
 class Class_0005FB00 : public Class_00060C48 {
 public:
@@ -1838,8 +1823,8 @@ public:
     volatile float curTime;
     float step;
     s32 unk54;
-    Mp3Reader *reader;
-    Mp3Reader *unk5C;
+    class Class_00060968 *reader;
+    class Class_00060968 *unk5C;
     bool seeked;
     s32 Method_43F6C(struct Mp3FrameOut *out);
 #else
@@ -1977,18 +1962,22 @@ struct MuStr610E0 {
     }
 };
 /* vtable _ZTV14Class_00060948 is data (vptr = label - 8 + 8) */
+/* a file that is read through a 0x4000-byte buffer (names inferred) */
 class Class_00060948 {
 public:
     Class_00060948();
     Class_00060948(const VStr &s);
     virtual ~Class_00060948();
-    void *f4;
+    u8 *data;                   /* +0x04: points into buf, 64-byte aligned */
     char buf[0x403F];
-    s32 f4048;
-    volatile s32 f404C;
-    MuStr610E0 unk4050;
-    volatile s32 f405C;
-    volatile s32 f4060;
+    s32 dataPos;                /* +0x4048: the file position of data */
+    volatile s32 dataLen;
+    MuStr610E0 path;            /* +0x4050 */
+    volatile s32 fd;            /* +0x405C */
+    volatile s32 fileSize;      /* +0x4060 */
+    /* whence 0: from the start, 1: from the end */
+    void *Read(s32 offset, s32 len, s32 whence, s32 *err);
+    s32 ReadTo(s32 offset, s32 size, s32 whence, void *dst, s32 *err);
 };
 class Class_000610E0 {
 public:
@@ -2051,6 +2040,7 @@ struct MuSub56BCC {
     ~MuSub56BCC() { func_00056BE4((s32) v); }
 };
 /* vtable _ZTV14Class_0005F880 is data (vptr = label - 8 + 8) */
+/* reads the tags and the properties of an MP3 file; results as for Class_00060968 (names inferred) */
 class Class_0005F880 : public Class_0005FDD0, public Class_00060900 {
 public:
     Class_00060948 m08;
@@ -2064,21 +2054,26 @@ public:
     Class_000608F0 m40F0;
     Class_00060938 m4110;
     Class_00060928 m4148;
-    s32 m4180;
+    s32 audioEnd;               /* 0x4180: the tags at the end of the file follow; -1: not known yet */
     Class_0005F880();
-    Class_0005F880(const void *arg1);
+    Class_0005F880(const VStr &path);
 #if FW_VERSION >= 201
     Class_0005F880(const Class_0005F880 &o);    /* func_0003FA6C */
 #endif
     virtual ~Class_0005F880();
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
+    virtual s32 v0(s32 id, void *out, s32 *err);
+    virtual s32 v1(s32 id, void *out, s32 *err);
+    virtual s32 GetFileSize(s32 *size, s32 *err);
+    virtual s32 GetBitRate(u32 *rate, s32 *err);
+    virtual s32 GetSampleRate(u16 *rate, s32 *err);
+    virtual s32 GetDuration(u32 *seconds, s32 *err);
+    virtual s32 GetFrameCount(u32 *frames, s32 *err);
+    virtual s32 GetAudioSize(u32 *size, s32 *err);
+    s32 Open();
+    s32 Close();
+    const VStr *GetPath();
+    s32 GetPicture(s32 a, s32 *offset, s32 *size, s32 *err);
+    s32 FindAudioEnd(s32 *err);
 };
 #else
 class Class_0005F880 : public Class_00060928 {
@@ -2206,6 +2201,19 @@ public:
 #ifdef __cplusplus
 /* vtable _ZTV14Class_00060968 is data (vptr = label - 8 + 8) */
 #if FW_VERSION <= 152
+/* one MPEG audio frame */
+struct Mp3Frame {
+    s32 buf;
+    s32 size;
+    u32 rate;
+    u32 samples;
+    u8 chMode;
+    u8 unk11;
+    u16 delay;
+    u16 padding;
+    u8 unk16[0xA];
+};
+/* reads the frames of an MP3 file; the results of all calls are 0 on failure, with the reason in *err (names inferred) */
 class Class_00060968 : public Class_00061168, public Class_000610F0 {
 public:
     Class_00060948 m14;
@@ -2221,14 +2229,21 @@ public:
     Class_00061128 m4168;
     MuSub56BCC m4178;
     Class_00061158 m4184;
-    s32 m418C;
+    s32 audioEnd;               /* 0x418C: the tags at the end of the file follow; -1: not known yet */
     virtual ~Class_00060968();
     Class_00060968();
-    Class_00060968(s32 arg1);
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
+    Class_00060968(const VStr &path);
+    virtual s32 ReadFirst(Mp3Frame *frame, s32 *err);
+    virtual s32 ReadNext(Mp3Frame *frame, s32 *err);
+    virtual s32 Virtual10();
+    virtual s32 ReadAt(s32 ms, Mp3Frame *frame, s32 *err);
+    s32 Open();
+    s32 Close();
+    const VStr *GetPath();
+    s32 GetDuration(u32 *ms, s32 *err);
+    s32 GetSampleRate(u16 *rate, s32 *err);
+    s32 GetFrameSamples(u16 *samples, s32 *err);
+    s32 FindAudioEnd(s32 *err);
 };
 #else
 class Class_00060968 : public Class_00061158 {
@@ -5460,10 +5475,11 @@ struct MsFileInfo {
 };
 /* the first page of a track file, numbers big-endian (field names inferred) */
 struct MsHeadTrack {
-    u16 lastPage;
-    u8 unk2;
-    u8 unk3;
-    u8 unk4[0x14];
+    u16 blocks;                 /* number of blocks */
+    u8 first;                   /* the first unit used in the first block */
+    u8 last;                    /* the last unit used in the last block */
+    u8 id[8];
+    u8 unkC[0xC];
 };
 struct MsHeadPage {
     char magic[4]; /* "HD-0" */
@@ -6583,7 +6599,7 @@ void func_00024250(s32 arg0, s32 arg1);
 #endif
 s32 func_00024290(void *arg0, u32 arg1);
 s32 func_00024318(void);
-s32 func_0002439C(s32, s32, s32);
+s32 func_0002439C(const char *path, s32 id, u8 *dst);
 s32 func_000246F4(u32 arg0);
 s32 func_00024710(void);
 s32 func_00024734(void);
@@ -6636,15 +6652,14 @@ s32 func_00026698(void);
 s32 func_000266B4(s32 arg0);
 void func_000266D0(void);
 s32 func_00026870(s32, s32);
-struct Obj26A6C;
-s32 func_00026A6C(struct Obj26A6C *, s32);
+s32 func_00026A6C(struct MusicAuMsg *, s32);
 s32 func_00026AC8(s32, s32, s32);
 #if FW_VERSION <= 152
 void func_0002711C(s32 arg0);
 #endif
 void func_00027134(s32 arg0);
 s32 func_00027140(void);
-void func_0002714C(s32 arg0, s32 arg1);
+void func_0002714C(const char *path, u8 *dst);
 #if FW_VERSION <= 152
 s32 func_0002716C(const u8 *, s32 *, u8 *);
 #endif
@@ -7070,7 +7085,6 @@ s32 func_0003F2D4(s32);
 void func_0003F3E4(void *arg0, s32 arg1);
 void func_0003F508(void *arg0);
 void func_0003F51C(void *arg0);
-s32 func_0003F6A0(MusicMainObj *arg0);
 s32 func_0003F830(s32);
 s32 func_0003F874(s32);
 s32 func_0003F968(s32);
@@ -7083,20 +7097,17 @@ s32 func_000404AC(s32);
 s32 func_000404BC(s32);
 s32 func_00040548(s32);
 void func_000405AC(void *arg0);
-void func_000405EC(s32 arg0);
-s32 func_00040608(s32 arg0);
-void func_00040624(s32 arg0);
 s32 func_00040638(s32);
 s32 func_000406A0(s32, s32);
 s32 func_000407C0(s32);
 s32 func_00040804(s32, s32 *, s32 *);
-s32 func_00040878(struct Obj40878 *obj, u32 *out, s32 *err);
-s32 func_00040B88(struct Obj_40B88 *obj, u16 *out, s32 *err);
-s32 func_00040C64(struct Obj40C64 *obj, u32 *out, s32 *err);
+s32 func_00040878(s32, s32, s32);
+s32 func_00040B88(s32, s32, s32);
+s32 func_00040C64(s32, s32, s32);
+s32 func_00040F30(s32, s32, s32);
+s32 func_000410C8(s32, s32, s32);
 #if FW_VERSION == 152
 #endif
-s32 func_00040F30(struct Self40F30 *obj, u32 *outVal, s32 *outErr);
-s32 func_000410C8(struct Self40F30 *obj, u32 *outVal, s32 *outErr);
 #if FW_VERSION == 150
 #endif
 void func_00041384(s32 arg0);
@@ -7528,19 +7539,14 @@ void func_0004CEFC(M2C_UNK **arg0);
 void func_0004CF24(s32 **arg0);
 struct IoFile4CF60;
 s32 func_0004CF60(Class_00060948 *f);
-s32 func_0004CFC8(MusicIoBuf4000 *arg0);
-u32 func_0004CFF8(MusicIoBuf4000 *arg0);
-s32 func_0004D008(MusicIoBuf4000 *arg0);
-s32 func_0004D010(MusicIoBuf4000 *arg0);
+s32 func_0004CFC8(struct Class_00060948 *arg0);
+u32 func_0004CFF8(struct Class_00060948 *arg0);
+s32 func_0004D008(struct Class_00060948 *arg0);
+s32 func_0004D010(struct Class_00060948 *arg0);
 s32 func_0004D018(s32 arg0);
 s32 func_0004D8FC(s32);
 s32 func_0004D9A8(s32);
-#if FW_VERSION < 201
-s32 func_0004DA5C(s32 arg0);
-s32 func_0004DA78(s32 arg0);
-void func_0004DA94(s32 arg0);
-s32 func_0004DAB0(struct Obj4DAB0 *obj, u32 *out, s32 *arg2);
-#else
+#if FW_VERSION >= 201
 void func_0004DA5C(s32 arg0);
 s32 func_0004DA78(s32 arg0);
 void func_0004DA94(s32 arg0);
