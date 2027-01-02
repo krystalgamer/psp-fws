@@ -44,10 +44,10 @@ s32 sceMgrDecryptEKB(s32 arg0, u8 *ekb, s32 size) {
         u8 *c = (u8 *)&count;
         buf->w[0] = (d[0] << 24) | (d[1] << 16) | (d[2] << 8) | d[3];
         buf->w[1] = (c[0] << 24) | (c[1] << 16) | (c[2] << 8) | c[3];
-        buf->w[2] = ((u32 *)ekb)[0];
-        buf->w[3] = ((u32 *)ekb)[1];
-        key = *(MgrId16 *)(ekb + 8);
-        ret = func_00003BFC(arg0, id, (u8 *)buf, &key, (u32 *)(ekb + 0x18));
+        buf->w[2] = ((MgrEkbHead *)ekb)->unk0[0];
+        buf->w[3] = ((MgrEkbHead *)ekb)->unk0[1];
+        key = ((MgrEkbHead *)ekb)->unk8;
+        ret = func_00003BFC(arg0, id, (u8 *)buf, &key, ((MgrEkbHead *)ekb)->mac);
     }
     sceMgrUnLock();
     return ret;
@@ -75,17 +75,17 @@ s32 sceMgr_driver_B434A376(void *out, u32 outSize, u8 *ekb, s32 size) {
         u8 *c = (u8 *)&count;
         u32 n;
         u32 total;
-        u8 *tail;
+        MgrEkbTail *tail;
         buf->w[0] = (d[0] << 24) | (d[1] << 16) | (d[2] << 8) | d[3];
         buf->w[1] = (c[0] << 24) | (c[1] << 16) | (c[2] << 8) | c[3];
         n = depth << 4;
         total = n + 0x28;
-        buf->w[2] = ((u32 *)ekb)[0];
-        buf->w[3] = ((u32 *)ekb)[1];
-        tail = buf->data + n;
-        *(u32 *)tail = ((u32 *)ekb)[2];
-        *(u32 *)(tail + 0x10) = ((u32 *)ekb)[6];
-        *(u32 *)(tail + 0x14) = ((u32 *)ekb)[7];
+        buf->w[2] = ((MgrEkbHead *)ekb)->unk0[0];
+        buf->w[3] = ((MgrEkbHead *)ekb)->unk0[1];
+        tail = (MgrEkbTail *)(buf->data + n);
+        tail->unk0 = ((MgrEkbHead *)ekb)->unk8.w[0];
+        tail->mac[0] = ((MgrEkbHead *)ekb)->mac[0];
+        tail->mac[1] = ((MgrEkbHead *)ekb)->mac[1];
         if (total < outSize) {
             outSize = total;
         }
