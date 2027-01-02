@@ -125,8 +125,7 @@ u32 PhExif::ReadIfd(u32 off, const u8 *base) {
 /* the C2/C1 pair */
 #endif
 
-#if FW_VERSION >= 150
-#if FW_VERSION < 201
+#if FW_VERSION >= 150 && FW_VERSION < 201
 PhExif *func_0002BF84(const char *path) {
     void *fp = sce_paf_private_fopen(path, "rb");
     PhExif *exif;
@@ -176,9 +175,10 @@ PhExif *func_0002BF84(const char *path) {
     sce_paf_private_fclose(fp);
     return exif;
 }
-#else
-INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_0002BF84);
 #endif
+
+#if FW_VERSION >= 201
+INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_0002BF84);
 #endif
 
 #if FW_VERSION == 103
@@ -563,7 +563,7 @@ extern "C" PhMapVal *&func_000177B4(PhIntMap *m, const s32 &key) {
 }
 #endif
 
-#if FW_VERSION == 103
+#if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_0002CB84(PhTagMap *m) {
     PhMapIt it((PhIntMapNode *) func_0002CCEC((void **) m));
 
@@ -571,32 +571,14 @@ extern "C" void func_0002CB84(PhTagMap *m) {
         delete it.Value();
     }
     func_0002CD94(m);
-}
-
-extern "C" PhMapVal *func_0002CC08(s32 key, PhIntMap *m) {
-    PhMapIt it = PhMapFind(m, key);
-
-    if (it != PhMapIt(NULL)) {
-        return it.Value();
-    }
-    return 0;
 }
 #endif
 
-#if FW_VERSION >= 150
-#if FW_VERSION < 201
-extern "C" void func_0002CB84(PhTagMap *m) {
-    PhMapIt it((PhIntMapNode *) func_0002CCEC((void **) m));
-
-    for (; it != PhMapIt(0); it++) {
-        delete it.Value();
-    }
-    func_0002CD94(m);
-}
-#else
+#if FW_VERSION >= 201
 INCLUDE_ASM("nonmatchings/photo_plugin_016DB4", func_0002CB84);
 #endif
 
+#if FW_VERSION >= 103
 extern "C" PhMapVal *func_0002CC08(s32 key, PhIntMap *m) {
     PhMapIt it = PhMapFind(m, key);
 
