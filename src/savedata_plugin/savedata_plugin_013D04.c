@@ -349,12 +349,6 @@ INCLUDE_RODATA("nonmatchings/savedata_plugin_013D04", D_00022800);
 #endif
 
 #if FW_VERSION < 201
-struct LogTbl11F30 {
-    void *f0;
-    void *f4;
-    void *f8;
-    s32 (*log)(const char *, ...);
-};
 
 extern "C" {
 extern s32 D_00021C04[];

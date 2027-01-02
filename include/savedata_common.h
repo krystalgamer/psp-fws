@@ -186,8 +186,8 @@ typedef struct SdPreviewLoader {
     void Start(struct SuPageCtx *p, void *q, s32 idx);
     s32 CalcDirSize(s32 b, s32 x, s32 c);
     s32 ClearSlot(s32 unused);
-    s32 LoadEntries(struct SuTable10 *t);
-    s32 LoadEntries2(struct SuTable10 *t);
+    s32 LoadEntries(struct SuEntryTable *t);
+    s32 LoadEntries2(struct SuEntryTable *t);
 #endif
 } SdPreviewLoader;
 
@@ -195,22 +195,36 @@ typedef struct SdPreviewLoader {
 class VStr;
 class VWStr;
 #endif
+/* one save directory of the table */
+typedef struct SuEntry34 {
+    char name[0x20];
+    u8 mtime[0x10];             /* ScePspDateTime */
+    const char *origName;       /* the name the application asked for (inferred) */
+} SuEntry34;
+
+/* SuPageCtx.table: the save directories found on the memory stick (names inferred) */
 typedef struct SuEntryTable {
     void *vptr;
-    u8 loaded;
-    u8 ready;
+    bool loaded;
+    bool ready;
     u8 pad06[2];
     s32 count;
 #if FW_VERSION >= 150
-    s32 unk0C;
+    s32 missing;                /* names without a directory (inferred) */
 #endif
-    u8 *entries;
-    u8 *curEntry;
-    void *unk14;
+    SuEntry34 *entries;
+    SuEntry34 *items;           /* the entries after the first ones that do not count as saves */
+    bool *used;                 /* one "used" flag per entry */
 #ifdef __cplusplus
     s32 LoadEntry(s32 a, s32 b);
     s32 LoadSingleEntry(s32 a, s32 b, s32 c);
     s32 ReadEntryName(s32 x, VStr *out);
+#if FW_VERSION == 100
+    s32 Load(s32 x, s32 n0);
+#else
+    s32 Load(s32 first, s32 max, s32 (*isCanceled)(s32) = 0, s32 job = 0);
+#endif
+    s32 Method_8FEC(s32 n);
 #endif
 } SuEntryTable;
 
@@ -246,12 +260,6 @@ typedef struct SuStat {
     u8 pad0[8];
     s64 size;
 } SuStat;
-
-typedef struct SuEntry34 {
-    char name[0x20];
-    u8 mtime[0x10]; /* ScePspDateTime */
-    s32 unk30;
-} SuEntry34;
 
 typedef struct SuIconSlot {
     u8 pad0[6];
@@ -464,12 +472,14 @@ typedef struct SuVt {
 #ifdef __cplusplus
 extern "C++" {
 struct SuKeyTable;
-struct SuTable10;
 struct SuPageCtx;
 namespace paf {
 class View;
 class PhWidget;
 class PhXmList;
+}
+namespace vsh {
+class MessageDialog;
 }
 
 class SuHost {
@@ -485,7 +495,7 @@ public:
     virtual paf::View *GetView20(); /* +0x20 */
     virtual paf::View *GetView24(); /* +0x24 */
     virtual paf::View *GetView28(); /* +0x28 */
-    virtual void vslot2C();         /* +0x2C */
+    virtual paf::View *GetModuleView(); /* +0x2C (name inferred) */
     virtual void vslot30();         /* +0x30 */
     virtual void vslot34();         /* +0x34 */
     virtual void vslot38();         /* +0x38 */
@@ -515,20 +525,21 @@ struct Vec12 {
     Elem12 &back() { return (*this)[count - 1]; }
 };
 
-/* the same with 20-byte records */
-struct Elem20 {
-    s32 unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
+/* one open dialog of the result manager: the timer that polls it, its result and who to tell (names inferred) */
+typedef void (*SuDialogCb)(s32 arg, s32 result);
+struct SuDialogTimer {
+    paf::PhWidget *widget;
+    s32 timerId;
+    s32 result;
+    SuDialogCb cb;
+    s32 cbArg;
 };
-struct Vec20 {
-    Elem20 *data;
+struct SuDialogTimerVec {
+    SuDialogTimer *data;
     s32 count;
     s32 capacity;
-    Elem20 &operator[](s32 i) { return data[i]; }
-    Elem20 &back() { return (*this)[count - 1]; }
+    SuDialogTimer &operator[](s32 i) { return data[i]; }
+    SuDialogTimer &back() { return (*this)[count - 1]; }
 };
 
 /* a callback with its two arguments */
@@ -536,6 +547,7 @@ struct SuCb12 {
     void (*fn)(void *, void *);
     void *a;
     void *b;
+    ~SuCb12() {}
 };
 struct SuCbVec {
     SuCb12 *data;
@@ -543,9 +555,11 @@ struct SuCbVec {
     s32 capacity;
 };
 
+extern "C" void *sce_paf_private_malloc2(u32 size);
+
 /* one job of the job manager */
 struct SuJobEntry {
-    void *job;
+    void *job;                  /* Job_Start's handle; the matching code needs a pointer here */
     s32 state;
     void (*cb)(s32, s32);
     s32 cbArg0;
@@ -569,14 +583,25 @@ struct SuJobIter {
         return t;
     }
     SuJobEntry *operator->() const { return &p->val; }
+    SuJobEntry &operator*() const { return p->val; }
 };
 struct SuJobList {
     SuJobNode *head;
-    s32 count;
+    unsigned long count;
     s32 unk8;
     SuJobIter begin() { return SuJobIter(head->next); }
     SuJobIter end() { return SuJobIter(head); }
+    SuJobIter begin() const { return SuJobIter(head->next); }
+    SuJobIter end() const { return SuJobIter(head); }
     SuJobIter erase(SuJobIter pos);
+    static inline SuJobNode *createNode(const SuJobEntry &v) {
+        SuJobNode *n = (SuJobNode *) sce_paf_private_malloc2(sizeof(SuJobNode));
+        SuJobEntry *p = &n->val;
+        if (p != 0) {
+            *p = v;
+        }
+        return n;
+    }
 };
 struct SuJobQueues {
     SuJobList *data;
@@ -600,16 +625,23 @@ struct SuJobMgr {
 
 /* SuPageCtx.unk14: shows the results (names inferred) */
 struct SuResultMgr {
-    void *vptr;
+    virtual void GetText(s32 id, s32 result, void *out);    /* the message of a result */
+    virtual void GetButtons(s32 result, s32 *out);          /* the dialog's button type */
+#if FW_VERSION >= 150
+    virtual void vslot08(s32 result);
+#endif
+    virtual void vslot0C();
+    virtual void vslot10();
+    virtual void ShowNext();
     SuVec results;              /* 0x04 */
     s32 unk10;
     s32 unk14;
     s32 unk18;
     s32 unk1C;
     u8 unk20;
-    u8 unk21;
+    bool unk21;
     u8 pad22[2];
-    Vec20 timers;               /* 0x24 a dialog timer with its result and callback */
+    SuDialogTimerVec timers;    /* 0x24 a dialog timer with its result and callback */
     s32 unk30;
     s32 unk34;
     struct SuPageCtx *unk38;
@@ -626,7 +658,7 @@ struct SuListPage {
     u8 pad08[4];
     SuPageList list;
     u8 pad14[0x10];
-    Vec20 timers;
+    SuDialogTimerVec timers;
     u8 pad30[8];
     SuPageCtx *ctx;
     u8 pad3C[0x14];
@@ -634,22 +666,26 @@ struct SuListPage {
     s32 unk54;
     SuStateObj *unk58;
     SuStateObj *unk5C;
-    u8 pad60[0xC];
-    void *unk6C;
+    u8 pad60[8];
+    s32 unk68;                  /* clusters a new entry needs (inferred) */
+    SdPreviewLoader *unk6C;
     void AddTimerWidget(paf::PhWidget *w, s32 a3);
     s32 InitNewEntry();
 };
 
 /* the confirmation dialog of the page (opened through SuPageCtx.unk2C) */
 struct SuAskDialog {
-    u8 pad0[0x10];
-#if FW_VERSION >= 150 && FW_VERSION < 201
-    s32 unk103_10;
+    void *vptr;
+    struct SuPageCtx *owner;
+#if FW_VERSION >= 103
+    s32 unk103_08;
+#endif
+    s32 kind;                   /* the button set (name inferred) */
+    vsh::MessageDialog *dialog;
+#if FW_VERSION >= 150
     s32 unk150_14;              /* the button that closed it */
     void (*unk150_18)(s32 answer, struct SuPageCtx *ctx);
     bool unk150_1C;             /* only while a memory stick is inserted */
-#elif FW_VERSION >= 103
-    s32 unk103_10;
 #endif
     bool unk10;
 };
@@ -665,7 +701,7 @@ struct SuPageCtx {
     SuHost *host;
     SuListPage *pageMgr;
     SuDialogFlag *unk24;
-    SuTable10 *table;
+    SuEntryTable *table;
     SuAskDialog *unk2C;
     SuKeyTable *keyTable;
     void *unk34;
@@ -709,6 +745,7 @@ struct SuPageCtx {
     s32 HandleJob(s32 job);
     s32 HandleJob7CB4(s32 job);
     s32 HandleJob6CD4(s32 job);
+    s32 HandleJob6B8C(s32 job);
 #if FW_VERSION >= 102
     s32 DispatchMode(s32 job);
 #else
@@ -717,6 +754,7 @@ struct SuPageCtx {
     s32 DispatchAction(s32 a, s32 b);
     void FormatError(void *view, u32 err, VWStr *out);
     void ShowList(u32 mode);
+    void ShowError(s32 err);
 };
 
 struct SuPageOwner {

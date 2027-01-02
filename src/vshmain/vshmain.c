@@ -9889,7 +9889,7 @@ INCLUDE_ASM("nonmatchings/vshmain", vsh_1122D59B);
 void vsh_C7D1D06C(VshMainObj *arg0) {
     scePaf_D1447DB7(arg0->unk04);
     arg0->unk1C = 0;
-    func_00023B28((PmPageArray *)(((u8 *)arg0) + 0x20));
+    func_00023B28((PmPageArray *)&arg0->unk20);
 }
 
 INCLUDE_ASM("nonmatchings/vshmain", vsh_5EA86D1F);

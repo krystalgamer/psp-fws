@@ -194,12 +194,7 @@ s32 C10654::Init(s32 arg1, s32 arg2) {
     func_00010898((SuStateObj *)((s32)self->cb));
     if (func_000108E8(5, 0x800) < 0) return 0;
     if (self->v3() == 0) return 0;
-    u8 *p = ((C10654_1C *)self->f1C)->v9();
-#if FW_VERSION >= 103
-    self->f4C = *(void **)(p + 0x1B8);
-#else
-    self->f4C = *(void **)(p + 0x1B4);
-#endif
+    self->pool4C = ((SuHost *)self->f1C)->GetView24()->unk1B4;
     s32 level = 0;
     vshRegSysconfGetParentalLockLevel(&level);
     self->f50 = (u8)level;

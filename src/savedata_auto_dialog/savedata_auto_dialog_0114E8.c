@@ -275,12 +275,6 @@ INCLUDE_RODATA("nonmatchings/savedata_auto_dialog_0114E8", D_0001ADB4);
 #endif
 
 #if FW_VERSION < 201
-struct LogTbl119C8 {
-    void *f0;
-    void *f4;
-    void *f8;
-    s32 (*log)(const char *, ...);
-};
 
 extern "C" {
 extern s32 D_0002095C[];

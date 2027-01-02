@@ -376,9 +376,9 @@ extern "C" s32 func_00005F3C(SuStateObj *arg0, s32 arg1) {
         new (o) Class_00022488();
         if (o != 0) {
 #if FW_VERSION == 103
-            return func_0001276C((Class_000227B8Ex *) arg0, arg1, (s32) o, (s32) func_00004140);
+            return func_0001276C((SuListPage *) arg0, arg1, (s32) o, (s32) func_00004140);
 #else
-            return func_0001276C((Class_000227B8Ex *) arg0, arg1, (s32) o, (s32) func_00003F78);
+            return func_0001276C((SuListPage *) arg0, arg1, (s32) o, (s32) func_00003F78);
 #endif
         }
         return 0;
@@ -407,7 +407,7 @@ extern "C" void func_0000692C(SuListPage *page, paf::PhWidget *root) {
     paf::PhWidget *list = ((SuWidget *) root)->unk1CC;
     if (page->unk58 != 0) {
         SuPageCtx *ctx = page->ctx;
-        SuTable10 *table = ctx->table;
+        SuEntryTable *table = ctx->table;
         func_0000328C((Class_00022578 *) page->unk58, (s32) func_0000A958(table, ListFocus(ctx->list)), ListFocus(page->ctx->list));
     }
     if ((u8) root->KillTimerCB(0x6E) == 0) {
@@ -424,7 +424,7 @@ extern "C" void func_00006A08(SuListPage *page) {
     }
     func_00004670(root, page->ctx, 1);
     if (page->unk58 != 0) {
-        SuTable10 *t = page->ctx->table; func_0000328C((Class_00022578 *) page->unk58, (s32) func_0000A958(t, ListFocus(page->ctx->list)), ListFocus(page->ctx->list));
+        SuEntryTable *t = page->ctx->table; func_0000328C((Class_00022578 *) page->unk58, (s32) func_0000A958(t, ListFocus(page->ctx->list)), ListFocus(page->ctx->list));
     }
     func_00006AD4(root, 0, 0, page);
 }
@@ -504,7 +504,7 @@ extern "C" s32 func_00005F3C(SuStateObj *arg0, s32 arg1) {
         void *o = operator new(0xA54);
         new (o) Class_00022488();
         if (o != 0) {
-            return func_0001276C((Class_000227B8Ex *) arg0, arg1, (s32) o, (s32) func_00004140);
+            return func_0001276C((SuListPage *) arg0, arg1, (s32) o, (s32) func_00004140);
         }
         return 0;
     }
