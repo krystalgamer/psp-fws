@@ -7,6 +7,7 @@
 /* cflags[151,152]: -O2 -frename-registers -mext */ /* compiler-generated ext, e.g. sceKernelApplyElfRelSection */
 /* cflags: -Os -frename-registers */
 #include "common.h"
+#include "likely.h"
 #include "loadcore_decls.h"
 
 /* SCE assert helper (loadcore.c): the inlined __FILE__/__FUNCTION__ arguments end up in
@@ -2289,8 +2290,7 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00002060);
 INCLUDE_ASM("nonmatchings/loadcore", func_00001B34);
 #endif
 
-#if FW_VERSION >= 151 && FW_VERSION < 201
-#if FW_VERSION == 151
+#if FW_VERSION >= 150 && FW_VERSION < 201
 /* copies backwards: source and destination may overlap */
 static inline void copyWords(u32 *src, u32 *dst, s32 n) {
     s32 i;
@@ -2342,7 +2342,9 @@ extern u32 D_000088F8;
 
 void func_00002284(SceLoadCoreBootInfo100 *bootInfo, SceSysMemThreadConfig100 *threadConfig) {
     SceLoadCoreExecFileInfo execInfo;
+#if FW_VERSION < 152
     u32 pad[4]; /* pad execInfo from 0xAC to 0xC0 */
+#endif
     s32 status;
     SceUID memId;
     SceUID gzipMemId = 0;
@@ -2378,7 +2380,7 @@ void func_00002284(SceLoadCoreBootInfo100 *bootInfo, SceSysMemThreadConfig100 *t
     if (lcBootInfo->numModules > 0) {
         sz = lcBootInfo->numModules * sizeof(SceLoadCoreBootModuleInfo100);
         SceLoadCoreBootModuleInfo100 *mods;
-        memId = sceKernelAllocPartitionMemory(1, "SceLoadCoreBootModuleInfo", 1, sz, 0);
+        SceUID memId = sceKernelAllocPartitionMemory(1, "SceLoadCoreBootModuleInfo", 1, sz, 0);
         if (memId < 0) {
             Kprintf("loadcore.c:%s:Cannot allocate memory: res=0x%08x\n", "SysBoot", memId);
             loadcoreAssert(0, LC_FILE, "SysBoot", FW_VERSION == 152 ? 0x61F : 0x5DF);
@@ -2393,7 +2395,7 @@ void func_00002284(SceLoadCoreBootInfo100 *bootInfo, SceSysMemThreadConfig100 *t
     if (lcBootInfo->numProtects != 0) {
         sz = lcBootInfo->numProtects * sizeof(SceLoadCoreProtectInfo100);
         SceLoadCoreProtectInfo100 *prots;
-        memId = sceKernelAllocPartitionMemory(1, "SceLoadCoreProtectInfo", 1, sz, 0);
+        SceUID memId = sceKernelAllocPartitionMemory(1, "SceLoadCoreProtectInfo", 1, sz, 0);
         if (memId < 0) {
             Kprintf("loadcore.c:%s:Cannot allocate memory: res=0x%08x\n", "SysBoot", memId);
             loadcoreAssert(0, LC_FILE, "SysBoot", FW_VERSION == 152 ? 0x63B : 0x5FB);
@@ -2444,241 +2446,10 @@ void func_00002284(SceLoadCoreBootInfo100 *bootInfo, SceSysMemThreadConfig100 *t
                     } else {
                         modMemId = sceKernelAllocPartitionMemory(2, "SceLoadcorePRXUser", 0, execInfo.modCodeSize, 0);
                         execInfo.topAddr = (u32)sceKernelGetBlockHeadAddr(modMemId);
-                    }
-                    break;
-                case -1:
-                case 0:
-                case 3:
-                default:
-                    Kprintf("loadcore.c:%s:Unsupported type %d, i=%d\n", "SysBoot", execInfo.elfType, i);
-                    loadcoreAssert(0, LC_FILE, "SysBoot", FW_VERSION == 152 ? 0x6CF : 0x68A);
-                    break;
-                }
-            }
-            status = sceKernelLoadExecutableObject(fileBuf, &execInfo);
-            if (status < 0) {
-                Kprintf("loadcore.c:%s:sceKernelLoadExecutableObject failed 0x%08x\n", "SysBoot", status);
-            }
-            if (gzipMemId > 0) {
-                status = sceKernelFreePartitionMemory(gzipMemId);
-                if (status < 0) {
-                    Kprintf("loadcore.c:%s:sceKernelFreePartitionMemory failed 0x%08x: res\n", "SysBoot");
-                }
-                gzipMemId = 0;
-            }
-            autoExportLibraries(execInfo.exportsInfo, execInfo.exportsSize);
-            sz = execInfo.importsSize;
-            if ((u32)execInfo.importsInfo != 0xFFFFFFFF) {
-                sceKernelLinkLibraryEntries((s32)execInfo.importsInfo, sz);
-            }
-            sceKernelIcacheClearAll();
-            sceKernelDcacheWBinvAll();
-            mod = sceKernelCreateAssignModule(&execInfo);
-            mod->moduleBlockId = modMemId;
-            sceKernelRegisterModule(mod);
-            setModuleEntries(execInfo.exportsInfo, execInfo.exportsSize, mod);
-            if (func_00005338(mod->modName, "sceInit") == 0) {
-                lcBootInfo->loadedModules = i + 1;
-                ((s32 (*)(s32, void *))execInfo.entryAddr)(4, lcBootInfo);
-                break;
-            }
-            ((s32 (*)(s32, void *))execInfo.entryAddr)(0, NULL);
-        }
-
-        freeProtectBlocks(lcBootInfo);
-        func_000039F4(0);
-
-        for (j = threadConfig->numKernelLibs; j < threadConfig->numTotalLibs; j++) {
-            status = sceKernelRegisterLibrary(threadConfig->libs[j]);
-            if (status != 0) {
-                Kprintf("loadcore.c:%s:sceKernelRegisterLibraryForUser failed 0x%08x\n", "SysBoot", status);
-            }
-        }
-
-        for (level = 0; level < 4; level++) {
-            if (level == 3) {
-                g_loadCore.bootCallBacks = NULL;
-            }
-            for (cbPtr = bootCallbacks; cbPtr->bootCBFunc != 0; cbPtr++) {
-                if ((cbPtr->bootCBFunc & 3) == level) {
-                    if (level == 3) {
-                        ((void (*)(void *, s32, void *))(cbPtr->bootCBFunc & ~3))((u8 *)cbPtr + 2, 1, NULL);
-                    } else {
-                        ((void (*)(void *, s32, void *))(cbPtr->bootCBFunc & ~3))(bootCallbacks, 1, NULL);
-                    }
-                }
-            }
-            if (level == 2) {
-                while (cbPtr > bootCallbacks) {
-                    cbPtr--;
-                    if ((cbPtr->bootCBFunc & 3) == 3) {
-                        break;
-                    }
-                    cbPtr->bootCBFunc = 0;
-                }
-            }
-        }
-        Kprintf("loadcore.c:%s:Does not reach here!!!\n", "SysBoot");
-}
-#else
-INCLUDE_ASM("nonmatchings/loadcore", func_00002284);
-#endif
-#endif
-
-#if FW_VERSION == 150
-/* copies backwards: source and destination may overlap */
-static inline void copyWords(u32 *src, u32 *dst, s32 n) {
-    s32 i;
-
-    for (i = n - 1; i >= 0; i--)
-        dst[i] = src[i];
-}
-
-static inline void freeProtectBlocks(SceLoadCoreBootInfo100 *bootInfo) {
-    u32 i;
-    SceLoadCoreAllocBlock *e;
-
-    for (i = 0; i < bootInfo->numProtects; i++) {
-        e = &((SceLoadCoreAllocBlock *)bootInfo->protects)[i];
-        if ((e->flags & 0xFFFF) == 0x200) {
-            if ((e->flags & 0x10000) != 0) {
-                sceKernelFreePartitionMemory(e->memId);
-                e->flags &= ~0x10000;
-            }
-        }
-    }
-}
-
-static inline void autoExportLibraries(void *start, u32 size) {
-    SceResidentLibraryEntryTable *lib = start;
-    void *end = (u32 *)start + (size >> 2);
-
-    while ((void *)lib < end) {
-        if (lib->attribute & 1) {
-            if (sceKernelRegisterLibrary((s32)lib) != 0)
-                loadcoreAssert(0, LC_FILE, "AutoExportLibrary", FW_VERSION == 152 ? 0x5B7 : 0x580);
-        }
-        lib = (SceResidentLibraryEntryTable *)((u32 *)lib + lib->len);
-    }
-}
-
-static inline void setModuleEntries(void *start, u32 size, SceModule *mod) {
-    SceResidentLibraryEntryTable *lib = start;
-    void *end = (u32 *)start + (size >> 2);
-
-    while ((void *)lib < end) {
-        if ((s16)lib->attribute < 0)
-            func_00002528(mod, lib);
-        lib = (SceResidentLibraryEntryTable *)((u32 *)lib + lib->len);
-    }
-}
-
-extern u32 D_000088F8;
-
-void func_00002284(SceLoadCoreBootInfo100 *bootInfo, SceSysMemThreadConfig100 *threadConfig) {
-    SceLoadCoreExecFileInfo execInfo;
-    u32 pad[4]; /* pad execInfo from 0xAC to 0xC0 */
-    s32 status;
-    SceUID memId;
-    SceUID gzipMemId = 0;
-    SceUID modMemId = 0;
-    SceLoadCoreBootInfo100 *lcBootInfo;
-    u32 sr;
-    s32 i;
-    u32 j;
-    u32 level;
 #if FW_VERSION == 152
-    s32 sz;
-#else
-    u32 sz;
+                        for (;;)
+                            ;
 #endif
-    SceBootCallback100 *cbPtr;
-
-    __asm__ __volatile__("mfc0 %0, $12" : "=r"(sr));
-    D_000088F8 = sr;
-    sr &= ~0x1F;
-    __asm__ __volatile__("mtc0 %0, $12" : : "r"(sr));
-
-    memId = sceKernelAllocPartitionMemory(1, "SceLoadCoreBootInfo", 1, sizeof(SceLoadCoreBootInfo100), 0);
-    if (memId < 0) {
-        Kprintf("loadcore.c:%s:Cannot allocate memory: res=0x%08x\n", "SysBoot", memId);
-        loadcoreAssert(0, LC_FILE, "SysBoot", FW_VERSION == 152 ? 0x609 : 0x5C9);
-    }
-    {
-        void *p = sceKernelGetBlockHeadAddr(memId);
-        copyWords((u32 *)bootInfo, (u32 *)p, sizeof(SceLoadCoreBootInfo100) >> 2);
-        lcBootInfo = (SceLoadCoreBootInfo100 *)p;
-    }
-
-    if (lcBootInfo->numModules > 0) {
-        sz = lcBootInfo->numModules * sizeof(SceLoadCoreBootModuleInfo100);
-        SceLoadCoreBootModuleInfo100 *mods;
-        memId = sceKernelAllocPartitionMemory(1, "SceLoadCoreBootModuleInfo", 1, sz, 0);
-        if (memId < 0) {
-            Kprintf("loadcore.c:%s:Cannot allocate memory: res=0x%08x\n", "SysBoot", memId);
-            loadcoreAssert(0, LC_FILE, "SysBoot", FW_VERSION == 152 ? 0x61F : 0x5DF);
-        }
-        mods = (SceLoadCoreBootModuleInfo100 *)sceKernelGetBlockHeadAddr(memId);
-        copyWords((u32 *)lcBootInfo->modules, (u32 *)mods, sz / 4);
-        lcBootInfo->modules = mods;
-    } else {
-        lcBootInfo->modules = NULL;
-    }
-
-    if (lcBootInfo->numProtects != 0) {
-        sz = lcBootInfo->numProtects * sizeof(SceLoadCoreProtectInfo100);
-        SceLoadCoreProtectInfo100 *prots;
-        memId = sceKernelAllocPartitionMemory(1, "SceLoadCoreProtectInfo", 1, sz, 0);
-        if (memId < 0) {
-            Kprintf("loadcore.c:%s:Cannot allocate memory: res=0x%08x\n", "SysBoot", memId);
-            loadcoreAssert(0, LC_FILE, "SysBoot", FW_VERSION == 152 ? 0x63B : 0x5FB);
-        }
-        prots = (SceLoadCoreProtectInfo100 *)sceKernelGetBlockHeadAddr(memId);
-        copyWords((u32 *)lcBootInfo->protects, (u32 *)prots, sz / 4);
-        lcBootInfo->protects = prots;
-    }
-
-    SceBootCallback100 *bootCallbacks = (SceBootCallback100 *)__builtin_alloca(lcBootInfo->numModules * sizeof(SceBootCallback100));
-        g_loadCore.bootCallBacks = bootCallbacks;
-        bootCallbacks[0].bootCBFunc = 0;
-        sceKernelSetBootCallbackLevel((s32 (*)(void *, s32, void *))func_00001ECC, 3, &status);
-
-        for (i = lcBootInfo->loadedModules; i < lcBootInfo->numModules; i++) {
-            SceLoadCoreBootModuleInfo100 *m = &lcBootInfo->modules[i];
-            void *fileBuf = m->buf;
-            SceModule *mod;
-
-            func_000065EC(&execInfo, 0, 0xC0);
-            execInfo.apiType = (FW_VERSION == 152) ? 0x50 : 0;
-            execInfo.topAddr = 0;
-            execInfo.modeAttribute = 0;
-            sceKernelCheckExecFile(fileBuf, &execInfo);
-            if (execInfo.execAttribute & 1) {
-                gzipMemId = sceKernelAllocPartitionMemory(1, "SceLoadcoreGzipBuffer", 1, execInfo.decSize, 0);
-                execInfo.topAddr = (u32)sceKernelGetBlockHeadAddr(gzipMemId);
-                sceKernelCheckExecFile(fileBuf, &execInfo);
-                fileBuf = execInfo.fileBase;
-                execInfo.topAddr = 0;
-                status = sceKernelProbeExecutableObject(fileBuf, &execInfo);
-            } else {
-                status = sceKernelProbeExecutableObject(fileBuf, &execInfo);
-            }
-            if (status < 0) {
-                Kprintf("loadcore.c:%s:sceKernelProbeExecutableObject failed 0x%08x\n", "SysBoot", status);
-            } else {
-                switch (execInfo.elfType) {
-                case 1:
-                case 2:
-                    if (execInfo.topAddr != 0) {
-                        Kprintf("loadcore.c:%s:execFileInfo.topaddr 0x%08x\n", "SysBoot", execInfo.topAddr);
-                        Kprintf("loadcore.c:%s:something wrong\n", "SysBoot");
-                    }
-                    if (execInfo.modInfoAttribute & 0x1000) {
-                        modMemId = sceKernelAllocPartitionMemory(1, "SceLoadcorePRXKernel", 0, execInfo.modCodeSize, 0);
-                        execInfo.topAddr = (u32)sceKernelGetBlockHeadAddr(modMemId);
-                    } else {
-                        modMemId = sceKernelAllocPartitionMemory(2, "SceLoadcorePRXUser", 0, execInfo.modCodeSize, 0);
-                        execInfo.topAddr = (u32)sceKernelGetBlockHeadAddr(modMemId);
                     }
                     break;
                 case -1:
@@ -2687,6 +2458,10 @@ void func_00002284(SceLoadCoreBootInfo100 *bootInfo, SceSysMemThreadConfig100 *t
                 default:
                     Kprintf("loadcore.c:%s:Unsupported type %d, i=%d\n", "SysBoot", execInfo.elfType, i);
                     loadcoreAssert(0, LC_FILE, "SysBoot", FW_VERSION == 152 ? 0x6CF : 0x68A);
+#if FW_VERSION == 152
+                    for (;;)
+                        ;
+#endif
                     break;
                 }
             }
@@ -4259,7 +4034,44 @@ INCLUDE_ASM("nonmatchings/loadcore", sceKernelCheckPspConfig);
 INCLUDE_ASM("nonmatchings/loadcore", func_00003B74);
 #endif
 
-#if FW_VERSION >= 152 && FW_VERSION < 282
+#if FW_VERSION == 152
+void func_00002C10(Elf32_Ehdr *ehdr, SceLoadCoreExecFileInfo *execInfo) {
+    Elf32_Phdr *phdr;
+    SceModuleInfo *modInfo;
+    s32 i;
+    s32 n;
+
+    execInfo->entryAddr = ehdr->e_entry;
+    phdr = (Elf32_Phdr *)((u8 *)ehdr + ehdr->e_phoff);
+    modInfo = (SceModuleInfo *)((u8 *)ehdr + execInfo->moduleInfoOffset);
+    n = ehdr->e_phnum;
+    execInfo->unk2C = 0;
+    execInfo->textSize = 0;
+    execInfo->dataSize = 0;
+    execInfo->bssSize = 0;
+    execInfo->exportsInfo = (void *)-1;
+    execInfo->exportsSize = 0;
+    execInfo->importsSize = 0;
+    execInfo->importsInfo = (void *)-1;
+    execInfo->moduleInfo = modInfo;
+    for (i = 0; i < n; i++, phdr++) {
+        if (phdr->p_type == 1) {
+            if (phdr->p_flags & 1) {
+                execInfo->textSize += phdr->p_filesz;
+            } else {
+                execInfo->dataSize += phdr->p_filesz;
+            }
+            if (phdr->p_memsz > phdr->p_filesz) {
+                execInfo->bssSize += phdr->p_memsz - phdr->p_filesz;
+            }
+        }
+    }
+    execInfo->exportsInfo = modInfo->entTop;
+    execInfo->exportsSize = (u32)modInfo->entEnd - (u32)modInfo->entTop;
+    execInfo->importsInfo = modInfo->stubTop;
+    execInfo->importsSize = (u32)modInfo->stubEnd - (u32)modInfo->stubTop;
+}
+#elif FW_VERSION > 152 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/loadcore", func_00002C10);
 #endif
 
@@ -5405,20 +5217,308 @@ s32 sceKernelProbeExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     }
     return 0;
 }
+#elif FW_VERSION == 152
+/* the privilege bits of the module info must agree with the ones of the ~PSP header (name inferred) */
+static inline s32 checkPrivLevel(SceLoadCoreExecFileInfo *info, SceModuleInfo *mi) {
+    if (info->isDecrypted != 0) {
+        if ((mi->modAttribute & 0x1E00) != 0 && (info->modInfoAttribute & 0x1E00) != (mi->modAttribute & 0x1E00))
+            return 0x80020148;
+    } else if ((mi->modAttribute & 0x1E00) != 0) {
+        return 0x80020148;
+    }
+    return 0;
+}
+
+s32 sceKernelProbeExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    SceModuleInfo *modInfo;
+    s32 ret;
+
+    ret = getSceHeaderSize(buf);
+    if (ret < 0)
+        return ret;
+    if (ret > 0)
+        buf += ret;
+    if (execInfo->isDecrypted == 0) {
+        ret = sceKernelCheckExecFile(buf, execInfo);
+        if (ret < 0)
+            return ret;
+    }
+    switch (execInfo->elfType) {
+    case -1:
+    case 0:
+    default:
+        return 0x80020148;
+    case 1:
+        func_000034C4(buf, execInfo);
+        modInfo = (SceModuleInfo *)(buf + execInfo->moduleInfoOffset);
+        if (checkPrivLevel(execInfo, modInfo) != 0)
+            return 0x80020148;
+        execInfo->modInfoAttribute |= modInfo->modAttribute & ~0x1E00;
+        if (execInfo->isDecrypted != 0)
+            break;
+        if (execInfo->modInfoAttribute & 0x1000) {
+            execInfo->elfType = -1;
+            return 0x80020148;
+        }
+        if (execInfo->modInfoAttribute & 0x800) {
+            execInfo->elfType = -1;
+            return 0x80020148;
+        }
+        if (execInfo->modInfoAttribute & 0x400) {
+            Kprintf("Cannot load plain USBWLAN module\n");
+            execInfo->elfType = -1;
+            return 0x80020148;
+        }
+        if (execInfo->modInfoAttribute & 0x1E00) {
+            Kprintf("Cannot load plain PRX 0x%08x\n", execInfo->modInfoAttribute);
+            execInfo->elfType = -1;
+            return 0x80020148;
+        }
+        switch (execInfo->apiType) { /* the refused types are inferred from the compare tree */
+        case 0x10:
+        case 0x110:
+            if (!(execInfo->unkC & 0x10)) {
+                execInfo->elfType = -1;
+                return 0x80020148;
+            }
+            break;
+        case 0x70:
+        case 0x122:
+            if (sceKernelIsToolMode() == 0) {
+                execInfo->elfType = -1;
+                return 0x80020148;
+            }
+            if (!(execInfo->unkC & 0x10)) {
+                execInfo->elfType = -1;
+                return 0x80020148;
+            }
+            break;
+        case 0x0:
+        case 0x11:
+        case 0x20:
+        case 0x21:
+        case 0x30:
+        case 0x51:
+        case 0x52:
+        case 0x100:
+        case 0x120:
+        case 0x121:
+        case 0x130:
+        case 0x131:
+        case 0x140:
+        case 0x141:
+        case 0x142:
+        case 0x200:
+        case 0x210:
+        case 0x220:
+        default:
+            return 0x80020148;
+        }
+        break;
+    case 3:
+        func_00002C10(buf, execInfo);
+        modInfo = (SceModuleInfo *)(buf + execInfo->moduleInfoOffset);
+        if (checkPrivLevel(execInfo, modInfo) != 0)
+            return 0x80020148;
+        execInfo->modInfoAttribute |= modInfo->modAttribute & ~0x1E00;
+        if ((s32)execInfo->topAddr < 0) {
+            execInfo->elfType = -1;
+            return 0x80020148;
+        }
+        if (execInfo->modInfoAttribute & 0x1000) {
+            execInfo->elfType = -1;
+            return 0x80020148;
+        }
+        if (execInfo->modInfoAttribute & 0x800) {
+            execInfo->elfType = -1;
+            return 0x80020148;
+        }
+        if (execInfo->modInfoAttribute & 0x400) {
+            execInfo->elfType = -1;
+            return 0x80020148;
+        }
+        if (execInfo->modInfoAttribute & 0x1E00) {
+            execInfo->elfType = -1;
+            return 0x80020148;
+        }
+        switch (execInfo->apiType) { /* the refused types are inferred from the compare tree */
+        case 0x110:
+            if (!(execInfo->unkC & 0x10) && execInfo->isDecrypted == 0) {
+                Kprintf("Cannot load plain ELF from secure device\n");
+                execInfo->elfType = -1;
+                return 0x80020148;
+            }
+            break;
+        case 0x70:
+        case 0x122:
+            if (sceKernelIsToolMode() == 0) {
+                execInfo->elfType = -1;
+                return 0x80020148;
+            }
+            if (execInfo->unkC & 0x10)
+                return 0;
+            if (execInfo->isDecrypted == 0) {
+                execInfo->elfType = -1;
+                return 0x80020148;
+            }
+            break;
+        case 0x120:
+            if (execInfo->isDecrypted == 0)
+                return 0x80020148;
+            break;
+        case 0x52:
+            return 0x80020148;
+        case 0x0:
+        case 0x10:
+        case 0x11:
+        case 0x20:
+        case 0x21:
+        case 0x30:
+        case 0x51:
+        case 0x100:
+        case 0x121:
+        case 0x130:
+        case 0x131:
+        case 0x140:
+        case 0x141:
+        case 0x142:
+        case 0x200:
+        case 0x210:
+        case 0x220:
+        default:
+            return 0x80020148;
+        }
+    }
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelProbeExecutableObject);
 #endif
 #endif
 
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/loadcore", func_00003138);
+#if FW_VERSION >= 150 && FW_VERSION <= 152
+/* copies backwards when the destination lies above the source */
+static inline void copySegment(unsigned long *src, unsigned long *dst, u32 size) {
+    unsigned long *p;
+    unsigned long *q;
+
+    if (dst == src)
+        return;
+    if (dst < src) {
+        sceKernelMemmove(dst, src, size);
+    } else {
+        q = dst + (size >> 2);
+        p = src + (size >> 2);
+        while (src < p)
+            *--q = *--p;
+    }
+}
 #endif
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/loadcore", func_00003138);
+#if FW_VERSION >= 150 && FW_VERSION < 152
+s32 func_00003138(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    u32 segVaddr[4];
+    u32 segSrc[4];
+    u32 segSize[4];
+    void *bssAddr = NULL;
+    s32 bssSize = 0;
+    Elf32_Ehdr *ehdr;
+    Elf32_Phdr *phdr = NULL;
+    Elf32_Shdr *shdr = NULL;
+    s32 nph;
+    s32 nSeg;
+    s32 i;
+
+    ehdr = (Elf32_Ehdr *)buf;
+    if (ehdr->e_phoff != 0) {
+        phdr = (Elf32_Phdr *)(buf + ehdr->e_phoff);
+    }
+    if (ehdr->e_shoff != 0) {
+        shdr = (Elf32_Shdr *)(buf + ehdr->e_shoff);
+    }
+    nph = ehdr->e_phnum;
+    while (nph > 0 && phdr->p_type != 1) {
+        phdr++;
+        nph--;
+    }
+    segVaddr[0] = execInfo->topAddr;
+    segSrc[0] = (u32)(buf + phdr->p_offset);
+    segSize[0] = phdr->p_filesz;
+    nSeg = 1;
+    while (nSeg < nph && phdr[nSeg].p_type == 1) {
+        segVaddr[nSeg] = phdr[nSeg].p_vaddr + execInfo->topAddr;
+        segSrc[nSeg] = (u32)(buf + phdr[nSeg].p_offset);
+        segSize[nSeg] = phdr[nSeg].p_filesz;
+        nSeg++;
+    }
+    execInfo->numSegments = nSeg;
+    execInfo->segmentAddr[0] = segVaddr[0];
+    execInfo->segmentSize[0] = segSize[0];
+    {
+        s32 j;
+        for (j = 1; j < 4; j++) {
+            if (j < nSeg) {
+                execInfo->segmentAddr[j] = segVaddr[j];
+                execInfo->segmentSize[j] = segSize[j];
+            } else {
+                execInfo->segmentAddr[j] = 0;
+                execInfo->segmentSize[j] = 0;
+            }
+        }
+    }
+    execInfo->topAddr = segVaddr[0];
+    if (execInfo->entryAddr != 0xFFFFFFFF) {
+        execInfo->entryAddr += segVaddr[0];
+    }
+    execInfo->unk2C += segVaddr[0];
+    if ((u32)execInfo->exportsInfo != 0xFFFFFFFF) {
+        execInfo->exportsInfo = (void *)((u32)execInfo->exportsInfo + segVaddr[0]);
+    }
+    if ((u32)execInfo->importsInfo != 0xFFFFFFFF) {
+        execInfo->importsInfo = (void *)((u32)execInfo->importsInfo + segVaddr[0]);
+    }
+    for (i = 1; i < ehdr->e_shnum; i++) {
+        if (shdr[i].sh_type != 9 && shdr[i].sh_type != 0x700000A0) {
+            continue;
+        }
+        if (!(shdr[shdr[i].sh_info].sh_flags & 2)) {
+            continue;
+        }
+        if (shdr[i].sh_type == 0x700000A0) {
+            sceKernelApplyPspRelSection(segVaddr, segSrc, (SceElf32PspRel *)(shdr[i].sh_offset + (u32)buf), shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
+        }
+        if (shdr[i].sh_type == 9) {
+            sceKernelApplyElfRelSection(segVaddr[0], (u32)(buf + phdr->p_offset), (u8 *)shdr[i].sh_offset + (u32)buf, shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
+        }
+    }
+    switch (execInfo->elfType) {
+    case 1:
+    case 2:
+        if (phdr[nSeg - 1].p_memsz > phdr[nSeg - 1].p_filesz) {
+            bssSize = phdr[nSeg - 1].p_memsz - phdr[nSeg - 1].p_filesz;
+            bssAddr = (void *)(execInfo->topAddr + phdr[nSeg - 1].p_vaddr + phdr[nSeg - 1].p_filesz);
+        }
+        execInfo->moduleInfo = (SceModuleInfo *)(execInfo->topAddr - phdr->p_offset + execInfo->moduleInfoOffset);
+        for (i = 0; i < nSeg; i++) {
+            copySegment((unsigned long *)segSrc[i], (unsigned long *)segVaddr[i], segSize[i]);
+        }
+        break;
+    case -1:
+    case 0:
+    case 3:
+    default:
+        Kprintf("loadelf.c:%s:Unsupported type\n", "loadrelelf_new");
+        loadelfAssert(0, D_00006D78, "loadrelelf_new", FW_VERSION == 150 ? 0x807 : 0x853);
+        break;
+    }
+    if (bssSize != 0) {
+        sceKernelMemset32(bssAddr, 0, bssSize);
+    }
+    return 0;
+}
 #endif
 
-#if FW_VERSION < 201
+#if FW_VERSION < 150 || FW_VERSION == 152
 INCLUDE_RODATA("nonmatchings/loadcore", D_00006E0C);
 #endif
 
@@ -5444,14 +5544,8 @@ s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
 #endif
 
 #if FW_VERSION == 152
-static inline s32 getTagFromHeader(void *buf) {
-    if (((s32 *)buf)[0] == 0x4543537E)
-        return ((s32 *)buf)[1];
-    return 0;
-}
-
 s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
-    s32 tag = getTagFromHeader(buf);
+    s32 tag = getSceHeaderSize(buf);
     if (tag < 0)
         return tag;
     if (tag > 0)
@@ -5477,7 +5571,86 @@ INCLUDE_ASM("nonmatchings/loadcore", sceKernelLoadExecutableObject);
 
 #if FW_VERSION >= 152 && FW_VERSION < 282
 #if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/loadcore", func_00003AA4);
+s32 func_00003AA4(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    Elf32_Ehdr *ehdr;
+    Elf32_Phdr *phdr = NULL;
+    void *overlapBuf = NULL;
+    SceUID overlapUid = 0x80020001;
+    s32 nph;
+    s32 nSeg;
+    s32 i;
+
+    ehdr = (Elf32_Ehdr *)buf;
+    if (ehdr->e_phoff != 0) {
+        phdr = (Elf32_Phdr *)(buf + ehdr->e_phoff);
+    }
+    nph = ehdr->e_phnum;
+    while (nph > 0 && phdr->p_type != 1) {
+        phdr++;
+        nph--;
+    }
+    {
+        u32 topAddr = execInfo->topAddr;
+        execInfo->segmentAddr[0] = topAddr;
+        execInfo->segmentSize[0] = phdr->p_memsz;
+        execInfo->segmentAlign[0] = phdr->p_align;
+        nSeg = 1;
+        while (nSeg < nph && phdr[nSeg].p_type == 1) {
+            execInfo->segmentAddr[nSeg] = phdr[nSeg].p_vaddr + topAddr;
+            execInfo->segmentSize[nSeg] = phdr[nSeg].p_memsz;
+            execInfo->segmentAlign[nSeg] = phdr[nSeg].p_align;
+            nSeg++;
+        }
+        execInfo->numSegments = nSeg;
+    }
+    if (execInfo->isCompressed == 0) {
+        u32 lowAddr = 0xFFFFFFFF;
+        u32 highAddr = 0;
+        for (i = 0; i < ehdr->e_phnum; i++) {
+            if (phdr[i].p_type == 1) {
+                if (phdr[i].p_vaddr > 0x80000000) {
+                    Kprintf("Cannot load kernel mode ELF\n");
+                    return 0x80020001;
+                }
+                if (lowAddr == 0xFFFFFFFF) {
+                    lowAddr = phdr[i].p_vaddr;
+                }
+                highAddr = phdr[i].p_vaddr + phdr[i].p_memsz;
+            }
+        }
+        lowAddr &= ~0xFF;
+        highAddr = ((highAddr + 0xFF) >> 8) << 8;
+        execInfo->blockId = sceKernelAllocPartitionMemory(execInfo->partitionId, "SceLoadElfBlock", 2, highAddr - lowAddr, lowAddr);
+        if (execInfo->blockId < 0) {
+            Kprintf("loadelf.c:%s:Cannot allocate memory: res=0x%08x\n", "loadelf", execInfo->blockId);
+            return execInfo->blockId;
+        }
+        sceKernelGetBlockHeadAddr(execInfo->blockId);
+    } else {
+        overlapUid = sceKernelAllocPartitionMemory(execInfo->partitionId, "SceLoadelfOverlap", 1, ehdr->e_phnum * sizeof(Elf32_Phdr) + sizeof(Elf32_Ehdr), 0);
+        if (overlapUid < 0) {
+            Kprintf("loadelf.c:%s:Cannot allocate memory: res=0x%08x\n", "loadelf", overlapUid);
+            return overlapUid;
+        }
+        overlapBuf = sceKernelGetBlockHeadAddr(overlapUid);
+        copySegment(buf, overlapBuf, sizeof(Elf32_Ehdr));
+        copySegment(phdr, (u8 *)overlapBuf + sizeof(Elf32_Ehdr), ehdr->e_phnum * sizeof(Elf32_Phdr));
+        ehdr = (Elf32_Ehdr *)overlapBuf;
+        phdr = (Elf32_Phdr *)((u8 *)overlapBuf + sizeof(Elf32_Ehdr));
+    }
+    for (i = 0; i < ehdr->e_phnum; i++) {
+        if (phdr[i].p_type == 1) {
+            copySegment((unsigned long *)(buf + phdr[i].p_offset), (unsigned long *)phdr[i].p_vaddr, phdr[i].p_filesz);
+            if (phdr[i].p_memsz > phdr[i].p_filesz)
+                sceKernelMemset32((void *)(phdr[i].p_vaddr + phdr[i].p_filesz), 0, phdr[i].p_memsz - phdr[i].p_filesz);
+        }
+    }
+    if (overlapBuf != NULL) {
+        sceKernelFreePartitionMemory(overlapUid);
+    }
+    execInfo->moduleInfo = (SceModuleInfo *)(phdr->p_vaddr - (u32)(buf + phdr->p_offset) + (u32)(buf + execInfo->moduleInfoOffset));
+    return 0;
+}
 #else
 INCLUDE_ASM("nonmatchings/loadcore", func_000035D0);
 #endif
@@ -5492,22 +5665,6 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00003D4C);
 #endif
 
 #if FW_VERSION == 152
-/* copies backwards when the destination lies above the source */
-static inline void copySegment(unsigned long *src, unsigned long *dst, u32 size) {
-    unsigned long *end;
-
-    if (dst == src)
-        return;
-    if (dst < src) {
-        sceKernelMemmove(dst, src, size);
-    } else {
-        end = src + (size >> 2);
-        dst += size >> 2;
-        while (src < end)
-            *--dst = *--end;
-    }
-}
-
 s32 func_00003138(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     u32 segVaddr[4];
     u32 segSrc[4];
@@ -5614,14 +5771,6 @@ s32 func_00003138(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     }
     return 0;
 }
-#endif
-
-#if FW_VERSION == 151
-INCLUDE_RODATA("nonmatchings/loadcore", D_000071C4);
-#endif
-
-#if FW_VERSION == 150
-INCLUDE_RODATA("nonmatchings/loadcore", D_00007104);
 #endif
 
 #if FW_VERSION < 150
@@ -5732,7 +5881,8 @@ s32 func_00003E60(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     if (ehdr->e_shoff != 0) {
         shdr = (Elf32_Shdr *)(buf + ehdr->e_shoff);
     }
-    topAddr = (u32)*(void **)&execInfo->topAddr; /* PUN-EXCEPTION: user-approved; the original loads topAddr again below, and gcse keeps both loads only if this read has another type */
+    topAddr = execInfo->topAddr;
+    execInfo->topAddr = topAddr; /* written back as in loadrelelf_new; the optimiser drops the store */
     if (execInfo->entryAddr != 0xFFFFFFFF) {
         execInfo->entryAddr += topAddr;
     }
@@ -6374,18 +6524,349 @@ s32 func_0000305C(PspHeader *hdr, SceLoadCoreExecFileInfo *execInfo)
     return 0;
 }
 
-INCLUDE_ASM("nonmatchings/loadcore", func_00004630);
+s32 sceUtilsGetLoadModuleCLength();
+s32 sceUtilsGetLoadModuleDLength();
+s32 sceUtilsGetLoadModuleILength();
+s32 sceUtilsGetLoadModuleJLength();
+s32 sceUtilsGetLoadModuleKLength();
+s32 sceUtilsGetLoadModuleLLength();
+s32 sceUtilsGetLoadModuleMLength();
+s32 sceUtilsGetLoadModuleNLength();
+s32 sceKernelIsToolMode(void);
+
+s32 func_00004630(PspHeader *hdr, SceLoadCoreExecFileInfo *execInfo, u32 *newSize) {
+    u32 size[4];
+    s32 result;
+    u32 mode;
+
+    switch (execInfo->apiType) {
+    case 0x0:
+        switch (hdr->modAttribute & 0x1E00) {
+        case 0:
+            if (hdr->decryptMode == 4)
+                goto decrypt;
+            goto error;
+        case 0x800:
+            if (hdr->decryptMode == 3)
+                goto decrypt;
+            goto error;
+        case 0x1000:
+            if (hdr->decryptMode == 1)
+                goto decrypt;
+            goto error;
+        }
+        break;
+    case 0x10:
+        switch (hdr->modAttribute & 0x1E00) {
+        case 0:
+            if (hdr->decryptMode == 0)
+                goto decrypt;
+            if (hdr->decryptMode == 4)
+                goto decrypt;
+            goto error;
+        case 0x1000:
+            if (hdr->decryptMode == 1)
+                goto decrypt;
+            goto error;
+        }
+        break;
+    case 0x11:
+        switch (hdr->modAttribute & 0x1E00) {
+        case 0:
+            if (hdr->decryptMode == 4)
+                goto decrypt;
+            goto error;
+        case 0x1000:
+            if (hdr->decryptMode == 1)
+                goto decrypt;
+            goto error;
+        }
+        break;
+    case 0x20:
+        switch (hdr->modAttribute & 0x1E00) {
+        case 0:
+            if (hdr->decryptMode == 4)
+                goto decrypt;
+            goto error;
+        case 0x800:
+            if (hdr->decryptMode == 3)
+                goto decrypt;
+            goto error;
+        case 0x1000:
+            if (hdr->decryptMode == 1)
+                goto decrypt;
+            goto error;
+        }
+        break;
+    case 0x21:
+        switch (hdr->modAttribute & 0x1E00) {
+        case 0:
+            if (hdr->decryptMode == 4)
+                goto decrypt;
+            goto error;
+        case 0x800:
+            if (hdr->decryptMode == 3)
+                goto decrypt;
+            goto error;
+        case 0x1000:
+            if (hdr->decryptMode == 1)
+                goto decrypt;
+            goto error;
+        }
+        break;
+    case 0x30:
+        switch (hdr->modAttribute & 0x1E00) {
+        case 0:
+            if (hdr->decryptMode == 4)
+                goto decrypt;
+            goto error;
+        case 0x1000:
+            if (hdr->decryptMode == 1)
+                goto decrypt;
+            goto error;
+        }
+        break;
+    case 0x50:
+        if ((hdr->modAttribute & 0x1E00) == 0x1000 && hdr->decryptMode == 1)
+            goto decrypt;
+        break;
+    case 0x51:
+        switch (hdr->modAttribute & 0x1E00) {
+        case 0:
+            if (hdr->decryptMode == 4)
+                goto decrypt;
+            break;
+        case 0x800:
+            if (hdr->decryptMode == 3)
+                goto decrypt;
+            break;
+        case 0x1000:
+            if (hdr->decryptMode == 1)
+                goto decrypt;
+            break;
+        }
+    case 0x52:
+        switch (hdr->modAttribute & 0x1E00) {
+        case 0:
+            if (hdr->decryptMode == 4)
+                goto decrypt;
+            goto error;
+        case 0x800:
+            if (hdr->decryptMode == 3)
+                goto decrypt;
+            goto error;
+        case 0x1000:
+            if (hdr->decryptMode == 1)
+                goto decrypt;
+            goto error;
+        }
+        break;
+    case 0x70:
+        if (sceKernelIsToolMode()) {
+            switch (hdr->modAttribute & 0x1E00) {
+            case 0:
+                if (hdr->decryptMode == 0)
+                    goto decrypt;
+                if (hdr->decryptMode == 4)
+                    goto decrypt;
+                goto error;
+            case 0x800:
+                if (hdr->decryptMode == 3)
+                    goto decrypt;
+                goto error;
+            case 0x1000:
+                if (hdr->decryptMode == 1)
+                    goto decrypt;
+                goto error;
+            }
+        }
+        break;
+    case 0x100:
+        break;
+    case 0x110:
+        if ((hdr->modAttribute & 0x1E00) == 0) {
+            if (hdr->decryptMode != 0)
+                goto error;
+            goto decrypt;
+        }
+        break;
+    case 0x120:
+        if ((hdr->modAttribute & 0x1E00) == 0 && hdr->decryptMode == 9)
+            goto decrypt;
+        break;
+    case 0x121:
+        if ((hdr->modAttribute & 0x1E00) == 0x800 && hdr->decryptMode == 3)
+            goto decrypt;
+        break;
+    case 0x122:
+        if (sceKernelIsToolMode() && (hdr->modAttribute & 0x1E00) == 0) {
+            if (likely(hdr->decryptMode == 0)) /* likely(): only matching form, it decides the branch sense here */
+                goto decrypt;
+            if (hdr->decryptMode == 9)
+                goto decrypt;
+        }
+        break;
+    case 0x130:
+        if ((hdr->modAttribute & 0x1E00) == 0x400 && hdr->decryptMode == 0xA)
+            goto decrypt;
+        break;
+    case 0x131:
+        if (sceKernelIsToolMode() && (hdr->modAttribute & 0x1E00) == 0x400) {
+            switch (hdr->decryptMode) {
+            case 0xA:
+            case 0xB:
+                goto decrypt;
+            }
+        }
+        break;
+    case 0x140:
+        if ((hdr->modAttribute & 0x1E00) == 0x800 && hdr->decryptMode == 0xC)
+            goto decrypt;
+        break;
+    case 0x141:
+        if ((hdr->modAttribute & 0x1E00) == 0 && hdr->decryptMode == 0xD)
+            goto decrypt;
+        break;
+    case 0x142:
+        if ((hdr->modAttribute & 0x1E00) == 0) {
+            if (hdr->decryptMode != 0xE)
+                goto error;
+            goto decrypt;
+        }
+        break;
+    case 0x200:
+        if ((hdr->modAttribute & 0x1E00) == 0x800 && hdr->decryptMode == 3)
+            goto decrypt;
+        break;
+    case 0x210:
+        if ((hdr->modAttribute & 0x1E00) == 0x800 && hdr->decryptMode == 3)
+            goto decrypt;
+        break;
+    case 0x220:
+        if ((hdr->modAttribute & 0x1E00) == 0x800 && hdr->decryptMode == 3)
+            goto decrypt;
+        break;
+    }
+error:
+    return 0x80020148;
+decrypt:
+    mode = hdr->decryptMode;
+    switch (mode) {
+    case 0:
+        execInfo->isDecrypted = 0;
+        goto done;
+    case 1:
+        if ((hdr->modAttribute & 0x1E00) == 0x1000) {
+            if (D_000075B4 != 0)
+                result = ((s32 (*)(PspHeader *, u32, u32 *))D_000075B4)(hdr, execInfo->execSize, newSize);
+            else
+                result = sceUtilsGetLoadModuleABLength(hdr, execInfo->execSize, newSize);
+            if (result == 0) {
+                execInfo->isDecrypted = 1;
+                goto done;
+            }
+        }
+        break;
+    case 3:
+        if ((hdr->modAttribute & 0x1E00) == 0x800) {
+            result = sceUtilsGetLoadModuleCLength(hdr, execInfo->execSize, newSize);
+            if (result == 0) {
+                execInfo->isDecrypted = 1;
+                goto done;
+            }
+        }
+        break;
+    case 4:
+        if ((hdr->modAttribute & 0x1E00) == 0) {
+            result = sceUtilsGetLoadModuleDLength(hdr, execInfo->execSize, newSize);
+            if (result == 0) {
+                execInfo->isDecrypted = 1;
+                goto done;
+            }
+        }
+        break;
+    case 9:
+        if ((hdr->modAttribute & 0x1E00) == 0) {
+            result = sceUtilsGetLoadModuleILength(hdr, execInfo->execSize, newSize);
+            if (result == 0) {
+                execInfo->isDecrypted = 1;
+                goto done;
+            }
+        }
+        break;
+    case 0xA:
+        if ((hdr->modAttribute & 0x1E00) == 0x400) {
+            result = sceUtilsGetLoadModuleJLength(hdr, execInfo->execSize, newSize);
+            if (result == 0) {
+                execInfo->isDecrypted = 1;
+                goto done;
+            }
+        }
+        break;
+    case 0xB:
+        if (sceKernelIsToolMode() && (hdr->modAttribute & 0x1E00) == 0x400) {
+            result = sceUtilsGetLoadModuleKLength(hdr, execInfo->execSize, newSize);
+            if (result == 0) {
+                execInfo->isDecrypted = 1;
+                goto done;
+            }
+        }
+        break;
+    case 0xC:
+        if ((hdr->modAttribute & 0x1E00) == 0x800) {
+            result = sceUtilsGetLoadModuleLLength(hdr, execInfo->execSize, newSize);
+            if (result == 0) {
+                execInfo->isDecrypted = 1;
+                goto done;
+            }
+        }
+        break;
+    case 0xD:
+        if ((hdr->modAttribute & 0x1E00) == 0) {
+            result = sceUtilsGetLoadModuleMLength(hdr, execInfo->execSize, newSize);
+            if (result == 0) {
+                execInfo->isDecrypted = 1;
+                goto done;
+            }
+        }
+        break;
+    case 0xE:
+        if ((hdr->modAttribute & 0x1E00) == 0) {
+            result = sceUtilsGetLoadModuleNLength(hdr, execInfo->execSize, newSize);
+            if (result == 0) {
+                execInfo->isDecrypted = 1;
+                goto done;
+            }
+        }
+        break;
+    }
+    return 0x80020148;
+done:
+    result = 0;
+    if (execInfo->execAttribute & 1) {
+        if (execInfo->topAddr != 0) {
+            if (execInfo->topAddr == -1) {
+                result = 0x80020148;
+            } else {
+                s32 ret;
+
+                if (mode == 0)
+                    hdr++;
+                ret = func_000055E0((void *)execInfo->topAddr, execInfo->decSize, hdr, size);
+                if (ret < 0)
+                    result = ret;
+            }
+        }
+    } else if (mode == 0) {
+        return 0x80020148;
+    }
+    return result;
+}
 #endif
 
 #if FW_VERSION == 150
-static inline s32 getTagFromHeader(void *buf) {
-    if (((s32 *)buf)[0] == 0x4543537E)
-        return ((s32 *)buf)[1];
-    return 0;
-}
-
 s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
-    if (getTagFromHeader(buf) != 0)
+    if (getSceHeaderSize(buf) != 0)
         buf += 0x40;
     switch (execInfo->elfType) {
     case 3:
@@ -6398,21 +6879,15 @@ s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     case 0:
     case -1:
     default:
-        Kprintf(D_00006E0C, "sceKernelLoadExecutableObject");
+        Kprintf("loadelf.c:%s:Unsupported type\n", "sceKernelLoadExecutableObject");
         return -1;
     }
 }
 #endif
 
 #if FW_VERSION == 151
-static inline s32 getTagFromHeader(void *buf) {
-    if (((s32 *)buf)[0] == 0x4543537E)
-        return ((s32 *)buf)[1];
-    return 0;
-}
-
 s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
-    if (getTagFromHeader(buf) != 0)
+    if (getSceHeaderSize(buf) != 0)
         buf += 0x40;
     switch (execInfo->elfType) {
     case 3:
@@ -6425,22 +6900,168 @@ s32 sceKernelLoadExecutableObject(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
     case 0:
     case -1:
     default:
-        Kprintf(D_00006E0C, "sceKernelLoadExecutableObject");
+        Kprintf("loadelf.c:%s:Unsupported type\n", "sceKernelLoadExecutableObject");
         return -1;
     }
 }
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/loadcore", func_00003AA4);
+s32 func_00003AA4(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    Elf32_Ehdr *ehdr;
+    Elf32_Phdr *phdr = NULL;
+    void *overlapBuf = NULL;
+    SceUID overlapUid = 0x80020001;
+    s32 nph;
+    s32 nSeg;
+    s32 i;
+
+    ehdr = (Elf32_Ehdr *)buf;
+    if (ehdr->e_phoff != 0) {
+        phdr = (Elf32_Phdr *)(buf + ehdr->e_phoff);
+    }
+    nph = ehdr->e_phnum;
+    while (nph > 0 && phdr->p_type != 1) {
+        phdr++;
+        nph--;
+    }
+    {
+        u32 topAddr = execInfo->topAddr;
+        execInfo->segmentAddr[0] = topAddr;
+        execInfo->segmentSize[0] = phdr->p_filesz;
+        nSeg = 1;
+        while (nSeg < nph && phdr[nSeg].p_type == 1) {
+            execInfo->segmentAddr[nSeg] = phdr[nSeg].p_vaddr + topAddr;
+            execInfo->segmentSize[nSeg] = phdr[nSeg].p_filesz;
+            nSeg++;
+        }
+        execInfo->numSegments = nSeg;
+    }
+    if (execInfo->isCompressed == 0) {
+        u32 lowAddr = 0xFFFFFFFF;
+        u32 highAddr = 0;
+        for (i = 0; i < ehdr->e_phnum; i++) {
+            if (phdr[i].p_type == 1) {
+                if (phdr[i].p_vaddr > 0x80000000) {
+                    Kprintf("Cannot load kernel mode ELF\n");
+                    return 0x80020001;
+                }
+                if (lowAddr == 0xFFFFFFFF) {
+                    lowAddr = phdr[i].p_vaddr;
+                }
+                highAddr = phdr[i].p_vaddr + phdr[i].p_memsz;
+            }
+        }
+        lowAddr &= ~0xFF;
+        highAddr = ((highAddr + 0xFF) >> 8) << 8;
+        execInfo->blockId = sceKernelAllocPartitionMemory(execInfo->partitionId, "SceLoadElfBlock", 2, highAddr - lowAddr, lowAddr);
+        if (execInfo->blockId < 0) {
+            Kprintf("loadelf.c:%s:Cannot allocate memory: res=0x%08x\n", "loadelf", execInfo->blockId);
+            return execInfo->blockId;
+        }
+        sceKernelGetBlockHeadAddr(execInfo->blockId);
+    } else {
+        overlapUid = sceKernelAllocPartitionMemory(execInfo->partitionId, "SceLoadelfOverlap", 1, ehdr->e_phnum * sizeof(Elf32_Phdr) + sizeof(Elf32_Ehdr), 0);
+        if (overlapUid < 0) {
+            Kprintf("loadelf.c:%s:Cannot allocate memory: res=0x%08x\n", "loadelf", overlapUid);
+            return overlapUid;
+        }
+        overlapBuf = sceKernelGetBlockHeadAddr(overlapUid);
+        copySegment(buf, overlapBuf, sizeof(Elf32_Ehdr));
+        copySegment(phdr, (u8 *)overlapBuf + sizeof(Elf32_Ehdr), ehdr->e_phnum * sizeof(Elf32_Phdr));
+        ehdr = (Elf32_Ehdr *)overlapBuf;
+        phdr = (Elf32_Phdr *)((u8 *)overlapBuf + sizeof(Elf32_Ehdr));
+    }
+    for (i = 0; i < ehdr->e_phnum; i++) {
+        if (phdr[i].p_type == 1) {
+            copySegment((unsigned long *)(buf + phdr[i].p_offset), (unsigned long *)phdr[i].p_vaddr, phdr[i].p_filesz);
+            if (phdr[i].p_memsz > phdr[i].p_filesz)
+                sceKernelMemset32((void *)(phdr[i].p_vaddr + phdr[i].p_filesz), 0, phdr[i].p_memsz - phdr[i].p_filesz);
+        }
+    }
+    if (overlapBuf != NULL) {
+        sceKernelFreePartitionMemory(overlapUid);
+    }
+    return 0;
+}
 #endif
 
-#if FW_VERSION == 151
-INCLUDE_ASM("nonmatchings/loadcore", func_00003E78);
-#endif
+#if FW_VERSION >= 150 && FW_VERSION < 152
+s32 func_00003E78(u8 *buf, SceLoadCoreExecFileInfo *execInfo) {
+    Elf32_Ehdr hdrCopy;
+    s32 bssSize = 0;
+    void *bssAddr = NULL;
+    u32 topAddr;
+    Elf32_Phdr *phdr;
+    Elf32_Ehdr *ehdr;
+    Elf32_Shdr *shdr;
+    s32 i;
 
-#if FW_VERSION == 150
-INCLUDE_ASM("nonmatchings/loadcore", func_00003E78);
+    if (g_useNewLoader != 0) {
+        return func_00003138(buf, execInfo);
+    }
+    ehdr = (Elf32_Ehdr *)buf;
+    shdr = NULL;
+    phdr = NULL;
+    if (ehdr->e_phoff != 0) {
+        phdr = (Elf32_Phdr *)(buf + ehdr->e_phoff);
+    }
+    if (ehdr->e_shoff != 0) {
+        shdr = (Elf32_Shdr *)(buf + ehdr->e_shoff);
+    }
+    topAddr = execInfo->topAddr;
+    execInfo->topAddr = topAddr; /* written back as in loadrelelf_new; the optimiser drops the store */
+    if (execInfo->entryAddr != 0xFFFFFFFF) {
+        execInfo->entryAddr += topAddr;
+    }
+    execInfo->unk2C += topAddr;
+    if ((u32)execInfo->exportsInfo != 0xFFFFFFFF) {
+        execInfo->exportsInfo = (void *)((u32)execInfo->exportsInfo + topAddr);
+    }
+    if ((u32)execInfo->importsInfo != 0xFFFFFFFF) {
+        execInfo->importsInfo = (void *)((u32)execInfo->importsInfo + topAddr);
+    }
+    switch (execInfo->elfType) {
+    case 1:
+    case 2:
+        if (phdr[1].p_memsz > phdr[1].p_filesz) {
+            bssSize = phdr[1].p_memsz - phdr[1].p_filesz;
+            bssAddr = (void *)(execInfo->topAddr + phdr[1].p_filesz);
+        }
+        if ((u32)buf >= execInfo->topAddr && (u32)buf < execInfo->topAddr + phdr[1].p_filesz) {
+            copySegment((unsigned long *)ehdr, (unsigned long *)&hdrCopy, sizeof(Elf32_Ehdr));
+            ehdr = &hdrCopy;
+        }
+        execInfo->moduleInfo = (SceModuleInfo *)(execInfo->topAddr - phdr[1].p_offset + execInfo->moduleInfoOffset);
+        copySegment((unsigned long *)(buf + phdr[1].p_offset), (unsigned long *)execInfo->topAddr, phdr[1].p_filesz);
+        break;
+    case -1:
+    case 0:
+    case 3:
+    default:
+        Kprintf("loadelf.c:%s:Unsupported type\n", "loadrelelf");
+        loadelfAssert(0, D_00006D78, "loadrelelf", FW_VERSION == 150 ? 0x76A : 0x7B6);
+        break;
+    }
+    for (i = 1; i < ehdr->e_shnum; i++) {
+        if (shdr[i].sh_type != 9 && shdr[i].sh_type != 0x700000A0) {
+            continue;
+        }
+        if (!(shdr[i - 1].sh_flags & 2)) {
+            continue;
+        }
+        if (shdr[i].sh_type == 0x700000A0) {
+            sceKernelApplyPspRelSection((u32 *)topAddr, (u32 *)topAddr, (SceElf32PspRel *)(shdr[i].sh_offset + (u32)buf), shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
+        }
+        if (shdr[i].sh_type == 9) {
+            sceKernelApplyElfRelSection(topAddr, topAddr, (SceElf32Rel *)(shdr[i].sh_offset + (u32)buf), shdr[i].sh_size / shdr[i].sh_entsize, shdr[shdr[i].sh_info].sh_addr, shdr[shdr[i].sh_info].sh_size);
+        }
+    }
+    if (bssSize != 0) {
+        sceKernelMemset32(bssAddr, 0, bssSize);
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
@@ -6852,11 +7473,8 @@ static inline SceModule *findModuleByName(const char *name) {
     SceModule *mod;
     SceModule *found = NULL;
     SceUID maxId = 0;
-    SceUID prev;
 
-    /* permuter: the self-copy makes maxId start as a copy of found's zero register */
-    prev = maxId;
-    maxId = prev;
+    maxId = 0; /* initialised twice in the original as well: the binary copies found's zero register */
     for (mod = g_loadCore.registeredMods; mod != NULL; mod = mod->next) {
         if (func_00005338(name, mod->modName) == 0 && maxId < mod->modId) {
             maxId = mod->modId;
@@ -7183,7 +7801,29 @@ s32 sceKernelRegisterModule(SceModule *mod) {
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelRegisterModule);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 250
+#if FW_VERSION >= 150 && FW_VERSION < 201
+s32 sceKernelReleaseModule(SceModule *mod) {
+    SceModule *prev;
+    s32 intr;
+
+    if (mod == NULL)
+        return 0x80020324;
+    intr = func_0000665C();
+    for (prev = (SceModule *)&g_loadCore.registeredMods; prev->next != NULL; prev = prev->next) {
+        if (prev->next == mod) {
+            prev->next = mod->next;
+            g_loadCore.regModCount--;
+            func_00006688(intr);
+            return 0;
+        }
+    }
+    Kprintf("module.c:%s:Cannot found modcb 0x%p\n", "sceKernelReleaseModule", mod);
+    func_00006688(intr);
+    return 0x80020001;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 250
 INCLUDE_ASM("nonmatchings/loadcore", sceKernelReleaseModule);
 #endif
 
@@ -7349,11 +7989,8 @@ SceModule *func_00004BD4(const char *name) {
     SceModule *mod;
     SceModule *found = NULL;
     SceUID maxId = 0;
-    SceUID prev;
 
-    /* permuter: the self-copy makes maxId start as a copy of found's zero register */
-    prev = maxId;
-    maxId = prev;
+    maxId = 0; /* initialised twice in the original as well: the binary copies found's zero register */
     for (mod = g_loadCore.registeredMods; mod != NULL; mod = mod->next) {
         if (func_00005338(name, mod->modName) == 0 && maxId < mod->modId) {
             maxId = mod->modId;
@@ -8316,7 +8953,7 @@ INCLUDE_ASM("nonmatchings/loadcore", func_00005FF0);
 INCLUDE_ASM("nonmatchings/loadcore", func_0000606C);
 #endif
 
-#if FW_VERSION < 260
+#if FW_VERSION < 150 || (FW_VERSION >= 201 && FW_VERSION < 260)
 INCLUDE_RODATA("nonmatchings/loadcore", D_00007180);
 #endif
 
