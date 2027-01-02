@@ -175,10 +175,10 @@ extern "C" void func_000020C4(void) {
         sceVshCommonUtil_2B8B7775(8, &mode, 8);
         if (D_00061E1C->unk14 != 0) {
             func_0000166C(D_00061E1C);
-            delete (MusicPlayer *) D_00061E1C;
+            delete D_00061E1C;
             paf::Framework::Instance()->unk8C = D_00061E32;
         } else {
-            delete (MusicPlayer *) D_00061E1C;
+            delete D_00061E1C;
         }
         D_00061E1C = 0;
     }
@@ -371,7 +371,7 @@ extern "C" void func_000020C4(void) {
 #endif
             ((FwB608 *) paf::Framework::Instance())->unk8C = D_00061E32;
         }
-        delete (MusicPlayer *) D_00061E1C;
+        delete D_00061E1C;
         D_00061E1C = 0;
     }
     if (D_00061E34 != 0) {
@@ -1867,19 +1867,27 @@ extern "C" void func_0000418C(paf::PhXmList *list, s32 group) {
 }
 #endif
 
-#if FW_VERSION < 152
-s32 func_00003E74(s32 arg0) {
-    register s32 r __asm__("$3") = 0;
-    s32 t = (arg0 == 2);
-    if (arg0 != 1) {
-        r = t;
+#if FW_VERSION < 201
+static inline bool IsGroupKind(s32 kind) {
+    if (kind == 1) {
+        return true;
     }
-    return r;
+    return false;
 }
-#endif
 
-#if FW_VERSION == 152
-INCLUDE_ASM("nonmatchings/music_plugin_00002048", func_00003E74);
+/* the list that shows one kind of item: 0 groups, 1 tracks */
+s32 func_00003E74(s32 kind) {
+    if (IsGroupKind(kind)) {
+        return 0;
+    }
+    switch (kind) {
+    case 1:
+        return 0;
+    case 2:
+        return 1;
+    }
+    return 0;
+}
 #endif
 
 #if FW_VERSION < 201
@@ -5108,7 +5116,7 @@ extern "C" void func_00007408(paf::PhWidget *w, paf::PhEvent *ev) {
     s32 item = func_00016850(D_00061E34, D_00061E14, D_00061E18);
     if (func_000179E4(D_00061E34, item) != idx) {
         if (func_0001415C(item) != 0) {
-            func_0000166C((MusicPlayerObj *) D_00061E1C);
+            func_0000166C(D_00061E1C);
         }
         func_00017984(D_00061E34, item, idx);
         paf::PhXmList *xl = (D_00061E44->GetChild(D_000613D0 + 1) != 0 && v_is_inherit_7408(D_00061E44->GetChild(D_000613D0 + 1), paf::PhXmList::WidgetType()))
@@ -6337,7 +6345,7 @@ extern "C" s32 sceVshCommonUtil_7EEFA381(void *, s32);
 
 #if FW_VERSION >= 103 && FW_VERSION < 201
 extern "C" void func_00008D10(s32 canceled, JobArg82F8 *job, s32, s32 res) {
-    func_0001BCCC((void *)D_00061E1C);
+    func_0001BCCC(D_00061E1C);
     if (D_00064B3C != 0) {
         ((vsh::MessageDialog *) D_00064B3C)->HideDelete();
         D_00064B3C = 0;
@@ -6458,7 +6466,7 @@ extern "C" s32 func_00008B9C(void) {
 }
 
 extern "C" void func_00008D10(s32 canceled, paf::PhWidget *parent, s32, s32 res) {
-    func_0001BCCC((void *)D_00061E1C);
+    func_0001BCCC(D_00061E1C);
     if (D_00061E38 != 0) {
         D_00061E38->HideDelete();
         D_00061E38 = 0;
@@ -6760,9 +6768,9 @@ extern "C" void func_000097F8(s32 arg0, u32 *arg1) {
         if (D_00061E2C != 0) {
             u32 c = arg1[2] & 0xFF;
             if (c == 0x52) {
-                func_0001C524((MusicPlayerObj *) D_00061E1C);
+                func_0001C524(D_00061E1C);
             } else if (c == 0x53) {
-                func_0001C55C((MusicPlayerObj *) D_00061E1C);
+                func_0001C55C(D_00061E1C);
             }
             D_00061E2C = 0;
         }
@@ -6773,21 +6781,21 @@ extern "C" void func_000097F8(s32 arg0, u32 *arg1) {
         }
         switch (arg1[2] & 0xFF) {
         case 0x1A:
-            func_0001C410((MusicPlayerObj *) D_00061E1C);
+            func_0001C410(D_00061E1C);
             break;
         case 3:
-            func_0001C55C((MusicPlayerObj *) D_00061E1C);
+            func_0001C55C(D_00061E1C);
         case 0x52:
         case 0x53:
             D_00061E2C = 1;
             break;
         case 4:
-            func_0001C524((MusicPlayerObj *) D_00061E1C);
+            func_0001C524(D_00061E1C);
             D_00061E2C = 1;
             break;
         case 5:
         case 6:
-            func_0001C604((MusicPlayerObj *) D_00061E1C);
+            func_0001C604(D_00061E1C);
             func_0000F394();
             break;
         case 0x1C:
@@ -6795,18 +6803,18 @@ extern "C" void func_000097F8(s32 arg0, u32 *arg1) {
             func_00003068((s32) &D_0005C15C);
             break;
         case 0x1E:
-            func_0001C5CC((MusicPlayerObj *) D_00061E1C);
+            func_0001C5CC(D_00061E1C);
             break;
         case 0x1F:
-            func_0001C594((MusicPlayerObj *) D_00061E1C);
+            func_0001C594(D_00061E1C);
             break;
         case 7:
         case 0x50:
-            func_0001C4E8((MusicPlayerObj *) D_00061E1C);
+            func_0001C4E8(D_00061E1C);
             break;
         case 0x1B:
         case 0x51:
-            func_0001C44C((MusicPlayerObj *) D_00061E1C);
+            func_0001C44C(D_00061E1C);
             break;
         }
     }
@@ -6831,21 +6839,21 @@ extern "C" void func_000097F8(s32 arg0, u32 *arg1) {
 #if FW_VERSION < 150
             u32 c = arg1[2] & 0xFF;
             if (c == 0x52) {
-                func_0001C524((MusicPlayerObj *) D_00061E1C);
+                func_0001C524(D_00061E1C);
             } else if (c == 0x53) {
-                func_0001C55C((MusicPlayerObj *) D_00061E1C);
+                func_0001C55C(D_00061E1C);
             }
             D_00064B31 = 1;
             D_00061E2C = 0;
 #else
             switch (arg1[2] & 0xFF) {
             case 0x52:
-                func_0001C524((MusicPlayerObj *) D_00061E1C);
+                func_0001C524(D_00061E1C);
                 D_00064B31 = 1;
                 D_00061E2C = 0;
                 break;
             case 0x53:
-                func_0001C55C((MusicPlayerObj *) D_00061E1C);
+                func_0001C55C(D_00061E1C);
                 D_00064B31 = 1;
                 D_00061E2C = 0;
                 break;
@@ -6865,24 +6873,24 @@ extern "C" void func_000097F8(s32 arg0, u32 *arg1) {
         s32 mode = func_00014020((void *) D_00061E20);
         switch (arg1[2] & 0xFF) {
         case 0x1A:
-            func_0001C410((MusicPlayerObj *) D_00061E1C);
+            func_0001C410(D_00061E1C);
             break;
         case 3:
-            func_0001C55C((MusicPlayerObj *) D_00061E1C);
+            func_0001C55C(D_00061E1C);
         case 0x52:
         case 0x53:
             D_00061E2C = 1;
             break;
         case 4:
-            func_0001C524((MusicPlayerObj *) D_00061E1C);
+            func_0001C524(D_00061E1C);
             D_00061E2C = 1;
             break;
         case 5:
         case 6:
             if (mode == 1) {
-                func_0001C4B4((MusicPlayerObj *) D_00061E1C);
+                func_0001C4B4(D_00061E1C);
             } else {
-                func_0001C604((MusicPlayerObj *) D_00061E1C);
+                func_0001C604(D_00061E1C);
             }
             func_0000F394();
             break;
@@ -6895,18 +6903,18 @@ extern "C" void func_000097F8(s32 arg0, u32 *arg1) {
 #endif
             break;
         case 0x1E:
-            func_0001C5CC((MusicPlayerObj *) D_00061E1C);
+            func_0001C5CC(D_00061E1C);
             break;
         case 0x1F:
-            func_0001C594((MusicPlayerObj *) D_00061E1C);
+            func_0001C594(D_00061E1C);
             break;
         case 7:
         case 0x50:
-            func_0001C4E8((MusicPlayerObj *) D_00061E1C);
+            func_0001C4E8(D_00061E1C);
             break;
         case 0x1B:
         case 0x51:
-            func_0001C44C((MusicPlayerObj *) D_00061E1C);
+            func_0001C44C(D_00061E1C);
             break;
         }
     }
@@ -6922,9 +6930,9 @@ extern "C" void func_000097F8(s32 arg0, u32 *arg1) {
 #if FW_VERSION < 150
             u32 c = arg1[2] & 0xFF;
             if (c == 0x52) {
-                func_0001C524((MusicPlayerObj *) D_00061E1C);
+                func_0001C524(D_00061E1C);
             } else if (c == 0x53) {
-                func_0001C55C((MusicPlayerObj *) D_00061E1C);
+                func_0001C55C(D_00061E1C);
             }
             D_00064B31 = 1;
             D_00061E2C = 0;
@@ -6935,11 +6943,11 @@ extern "C" void func_000097F8(s32 arg0, u32 *arg1) {
                 D_00064B31 = 1;
                 break;
             case 0x52:
-                func_0001C524((MusicPlayerObj *) D_00061E1C);
+                func_0001C524(D_00061E1C);
                 D_00064B31 = 1;
                 break;
             case 0x53:
-                func_0001C55C((MusicPlayerObj *) D_00061E1C);
+                func_0001C55C(D_00061E1C);
                 D_00064B31 = 1;
                 break;
             default:
@@ -6956,24 +6964,24 @@ extern "C" void func_000097F8(s32 arg0, u32 *arg1) {
         s32 mode = func_00014020((void *) D_00061E20);
         switch (arg1[2] & 0xFF) {
         case 0x1A:
-            func_0001C410((MusicPlayerObj *) D_00061E1C);
+            func_0001C410(D_00061E1C);
             break;
         case 3:
-            func_0001C55C((MusicPlayerObj *) D_00061E1C);
+            func_0001C55C(D_00061E1C);
         case 0x52:
         case 0x53:
             D_00061E2C = 1;
             break;
         case 4:
-            func_0001C524((MusicPlayerObj *) D_00061E1C);
+            func_0001C524(D_00061E1C);
             D_00061E2C = 1;
             break;
         case 5:
         case 6:
             if (mode == 1) {
-                func_0001C4B4((MusicPlayerObj *) D_00061E1C);
+                func_0001C4B4(D_00061E1C);
             } else {
-                func_0001C604((MusicPlayerObj *) D_00061E1C);
+                func_0001C604(D_00061E1C);
             }
             func_0000F394();
             break;
@@ -6986,18 +6994,18 @@ extern "C" void func_000097F8(s32 arg0, u32 *arg1) {
 #endif
             break;
         case 0x1E:
-            func_0001C5CC((MusicPlayerObj *) D_00061E1C);
+            func_0001C5CC(D_00061E1C);
             break;
         case 0x1F:
-            func_0001C594((MusicPlayerObj *) D_00061E1C);
+            func_0001C594(D_00061E1C);
             break;
         case 7:
         case 0x50:
-            func_0001C4E8((MusicPlayerObj *) D_00061E1C);
+            func_0001C4E8(D_00061E1C);
             break;
         case 0x1B:
         case 0x51:
-            func_0001C44C((MusicPlayerObj *) D_00061E1C);
+            func_0001C44C(D_00061E1C);
             break;
         }
     }
@@ -7023,11 +7031,11 @@ extern "C" void func_00009A0C(paf::PhWidget *a0, u8 *ev, void *a2) {
         u32 key = ev[8];
         switch (key) {
         case 0x52:
-            func_0001C594((MusicPlayerObj *) D_00061E1C);
+            func_0001C594(D_00061E1C);
             D_00061E2C = 0;
             break;
         case 0x53:
-            func_0001C5CC((MusicPlayerObj *) D_00061E1C);
+            func_0001C5CC(D_00061E1C);
             D_00061E2C = 0;
             break;
         case 3:
@@ -7042,7 +7050,7 @@ extern "C" void func_00009A0C(paf::PhWidget *a0, u8 *ev, void *a2) {
         case 4:
         case 0x52:
         case 0x53:
-            func_0001C604((MusicPlayerObj *) D_00061E1C);
+            func_0001C604(D_00061E1C);
             D_00064B31 = 0;
             break;
         }
@@ -7075,10 +7083,10 @@ extern "C" void func_00009A0C(paf::PhWidget *a0, u8 *ev, void *a2) {
     if (D_00061E2C != 0) {
         switch ((u32) ev[8]) {
         case 0x52:
-            func_0001C594((MusicPlayerObj *) D_00061E1C);
+            func_0001C594(D_00061E1C);
             break;
         case 0x53:
-            func_0001C5CC((MusicPlayerObj *) D_00061E1C);
+            func_0001C5CC(D_00061E1C);
             break;
         default:
             break;
@@ -7087,16 +7095,16 @@ extern "C" void func_00009A0C(paf::PhWidget *a0, u8 *ev, void *a2) {
     } else {
         switch ((u32) ev[8]) {
         case 3:
-            func_0001C604((MusicPlayerObj *) D_00061E1C);
+            func_0001C604(D_00061E1C);
             break;
         case 4:
-            func_0001C604((MusicPlayerObj *) D_00061E1C);
+            func_0001C604(D_00061E1C);
             break;
         case 0x52:
-            func_0001C604((MusicPlayerObj *) D_00061E1C);
+            func_0001C604(D_00061E1C);
             break;
         case 0x53:
-            func_0001C604((MusicPlayerObj *) D_00061E1C);
+            func_0001C604(D_00061E1C);
             break;
         default:
             break;
@@ -7112,10 +7120,10 @@ extern "C" void func_00009A0C(paf::PhWidget *a0, u8 *ev, void *a2) {
     if (D_00061E2C != 0) {
         switch ((u32) ev[8]) {
         case 0x52:
-            func_0001C594((MusicPlayerObj *) D_00061E1C);
+            func_0001C594(D_00061E1C);
             break;
         case 0x53:
-            func_0001C5CC((MusicPlayerObj *) D_00061E1C);
+            func_0001C5CC(D_00061E1C);
             break;
         default:
             break;
@@ -7124,19 +7132,19 @@ extern "C" void func_00009A0C(paf::PhWidget *a0, u8 *ev, void *a2) {
     } else {
         switch ((u32) ev[8]) {
         case 3:
-            func_0001C604((MusicPlayerObj *) D_00061E1C);
+            func_0001C604(D_00061E1C);
             D_00064B31 = 0;
             break;
         case 4:
-            func_0001C604((MusicPlayerObj *) D_00061E1C);
+            func_0001C604(D_00061E1C);
             D_00064B31 = 0;
             break;
         case 0x52:
-            func_0001C604((MusicPlayerObj *) D_00061E1C);
+            func_0001C604(D_00061E1C);
             D_00064B31 = 0;
             break;
         case 0x53:
-            func_0001C604((MusicPlayerObj *) D_00061E1C);
+            func_0001C604(D_00061E1C);
             D_00064B31 = 0;
             break;
         default:
@@ -7148,7 +7156,7 @@ extern "C" void func_00009A0C(paf::PhWidget *a0, u8 *ev, void *a2) {
 
 #if FW_VERSION < 201
 extern "C" void func_00009ABC(paf::PhWidget *arg0, paf::PhTimer *arg1, int arg2, void *arg3) {
-    s32 temp_v0 = func_0001D94C((struct Obj1D94C *) D_00061E1C);
+    s32 temp_v0 = func_0001D94C(D_00061E1C);
     if (temp_v0 != 0) {
         func_00004200((s32)D_00061E48, temp_v0);
     }
@@ -7165,13 +7173,13 @@ extern "C" void func_00009ABC(paf::PhWidget *arg0, paf::PhTimer *arg1, int arg2,
 extern "C" void func_0000A90C(paf::PhWidget *w) {
     paf::PhXmItem *icon = WIDGET_CAST_91C0(paf::PhXmItem, w->FindChild(D_0005C124, 0));
     icon->AnimIconPlay(0.5f);
-    func_0001C410((MusicPlayerObj *) D_00061E1C);
+    func_0001C410(D_00061E1C);
 }
 #endif
 
 #if FW_VERSION == 100
 void func_000011A0(void) {
-    func_0001C410((MusicPlayerObj *) D_00061E1C);
+    func_0001C410(D_00061E1C);
 }
 
 void func_00009B40(paf::PhWidget *arg0) {
@@ -7462,9 +7470,9 @@ extern "C" void func_0000A42C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
     if ((arg1->unk8 >> 8) & 0x80) {
         if (D_00061E2C != 0) {
             if (lo == 0x52) {
-                func_0001C524((MusicPlayerObj *) D_00061E1C);
+                func_0001C524(D_00061E1C);
             } else if (lo == 0x53) {
-                func_0001C55C((MusicPlayerObj *) D_00061E1C);
+                func_0001C55C(D_00061E1C);
             }
             D_00061E2C = 0;
         }
@@ -7477,24 +7485,24 @@ extern "C" void func_0000A42C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
     switch (arg1->unk8 & 0xFF) {
         case 0x07:
         case 0x50:
-            func_0001C4E8((MusicPlayerObj *) D_00061E1C);
+            func_0001C4E8(D_00061E1C);
             break;
         case 0x05:
         case 0x06: {
-            func_0001C604((MusicPlayerObj *) D_00061E1C);
+            func_0001C604(D_00061E1C);
             func_0000F394();
             const float t = 200.0f;
             vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
             arg0->SetAnim(0x1000003, t, v.x, 0, v);
         } break;
         case 0x1E:
-            func_0001C5CC((MusicPlayerObj *) D_00061E1C);
+            func_0001C5CC(D_00061E1C);
             break;
         case 0x1F:
-            func_0001C594((MusicPlayerObj *) D_00061E1C);
+            func_0001C594(D_00061E1C);
             break;
         case 0x51:
-            func_0001C44C((MusicPlayerObj *) D_00061E1C);
+            func_0001C44C(D_00061E1C);
             break;
         case 0x52:
         case 0x53:
@@ -7519,19 +7527,19 @@ extern "C" void func_0000A42C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
         if (D_00061E2C != 0) {
 #if FW_VERSION < 150
             if (lo == 0x52) {
-                func_0001C524((MusicPlayerObj *) D_00061E1C);
+                func_0001C524(D_00061E1C);
             } else if (lo == 0x53) {
-                func_0001C55C((MusicPlayerObj *) D_00061E1C);
+                func_0001C55C(D_00061E1C);
             }
             D_00064B31 = 1;
             D_00061E2C = 0;
 #else
             if (lo == 0x52) {
-                func_0001C524((MusicPlayerObj *) D_00061E1C);
+                func_0001C524(D_00061E1C);
                 D_00064B31 = 1;
                 D_00061E2C = 0;
             } else if (lo == 0x53) {
-                func_0001C55C((MusicPlayerObj *) D_00061E1C);
+                func_0001C55C(D_00061E1C);
                 D_00064B31 = 1;
                 D_00061E2C = 0;
             }
@@ -7547,14 +7555,14 @@ extern "C" void func_0000A42C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
     switch (arg1->unk8 & 0xFF) {
         case 0x07:
         case 0x50:
-            func_0001C4E8((MusicPlayerObj *) D_00061E1C);
+            func_0001C4E8(D_00061E1C);
             break;
         case 0x05:
         case 0x06: {
             if (mode == 1) {
-                func_0001C4B4((MusicPlayerObj *) D_00061E1C);
+                func_0001C4B4(D_00061E1C);
             } else {
-                func_0001C604((MusicPlayerObj *) D_00061E1C);
+                func_0001C604(D_00061E1C);
             }
             const float t = 200.0f;
             vec4 v(0.0f, 0.0f, 0.0f, 1.0f);
@@ -7569,13 +7577,13 @@ extern "C" void func_0000A42C(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
             D_00061DFC->PageActivate((const char *) &D_0005C2B8);
         } break;
         case 0x1E:
-            func_0001C5CC((MusicPlayerObj *) D_00061E1C);
+            func_0001C5CC(D_00061E1C);
             break;
         case 0x1F:
-            func_0001C594((MusicPlayerObj *) D_00061E1C);
+            func_0001C594(D_00061E1C);
             break;
         case 0x51:
-            func_0001C44C((MusicPlayerObj *) D_00061E1C);
+            func_0001C44C(D_00061E1C);
             break;
         case 0x52:
         case 0x53:
@@ -7874,10 +7882,10 @@ extern "C" void func_0000A5E8(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
     if (D_00061E2C != 0) {
         u8 temp_a1 = (u8) arg1->unk8;
         if (temp_a1 == 0x52) {
-            func_0001C594((MusicPlayerObj *) D_00061E1C);
+            func_0001C594(D_00061E1C);
             D_00061E2C = 0;
         } else if (temp_a1 == 0x53) {
-            func_0001C5CC((MusicPlayerObj *) D_00061E1C);
+            func_0001C5CC(D_00061E1C);
             D_00061E2C = 0;
 #if FW_VERSION < 150
         } else {
@@ -7888,21 +7896,21 @@ extern "C" void func_0000A5E8(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
         u8 temp_a1_2 = (u8) arg1->unk8;
 #if FW_VERSION == 100
         if (temp_a1_2 == 0x52) {
-            func_0001C604((MusicPlayerObj *) D_00061E1C);
+            func_0001C604(D_00061E1C);
         } else if (temp_a1_2 == 0x53) {
-            func_0001C604((MusicPlayerObj *) D_00061E1C);
+            func_0001C604(D_00061E1C);
         }
 #elif FW_VERSION == 103
         if (temp_a1_2 == 0x52) {
-            func_0001C604((MusicPlayerObj *) D_00061E1C);
+            func_0001C604(D_00061E1C);
             D_00064B31 = 0;
         } else if (temp_a1_2 == 0x53) {
-            func_0001C604((MusicPlayerObj *) D_00061E1C);
+            func_0001C604(D_00061E1C);
             D_00064B31 = 0;
         }
 #else
         if ((u32)(temp_a1_2 - 0x52) < 2U) {
-            func_0001C604((MusicPlayerObj *) D_00061E1C);
+            func_0001C604(D_00061E1C);
             D_00064B31 = 0;
         }
 #endif
@@ -7968,31 +7976,31 @@ extern "C" void func_0000A6A8(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
     } else if (sce_paf_private_strcmp(name, D_0005ADBC) == 0) {
         func_0001C6A4((void *) D_00061E1C);
     } else if (sce_paf_private_strcmp(name, D_0005ADE4) == 0) {
-        func_0001C5CC((MusicPlayerObj *) D_00061E1C);
+        func_0001C5CC(D_00061E1C);
     } else if (sce_paf_private_strcmp(name, D_0005AE04) == 0) {
-        func_0001C594((MusicPlayerObj *) D_00061E1C);
+        func_0001C594(D_00061E1C);
     } else if (sce_paf_private_strcmp(name, (const char *) &D_0005C474) == 0) {
-        func_0001C55C((MusicPlayerObj *) D_00061E1C);
+        func_0001C55C(D_00061E1C);
         D_00061E2C = 1;
     } else if (sce_paf_private_strcmp(name, (const char *) &D_0005AE24) == 0) {
-        func_0001C524((MusicPlayerObj *) D_00061E1C);
+        func_0001C524(D_00061E1C);
         D_00061E2C = 1;
     } else if (sce_paf_private_strcmp(name, D_0005AE48) == 0) {
-        func_0001C410((MusicPlayerObj *) D_00061E1C);
+        func_0001C410(D_00061E1C);
     } else if (sce_paf_private_strcmp(name, D_0005AE68) == 0) {
-        func_0001C480((MusicPlayerObj *) D_00061E1C);
+        func_0001C480(D_00061E1C);
     } else if (sce_paf_private_strcmp(name, D_0005C498) == 0) {
-        func_0001C44C((MusicPlayerObj *) D_00061E1C);
+        func_0001C44C(D_00061E1C);
     } else if (sce_paf_private_strcmp(name, D_0000201C) == 0) {
         ((void (*)(void)) func_00011130)();
     } else if (sce_paf_private_strcmp(name, D_0005AD18) == 0) {
-        func_0001C638((MusicPlayerObj *) D_00061E1C);
+        func_0001C638(D_00061E1C);
     } else if (sce_paf_private_strcmp(name, D_0005AD38) == 0) {
         func_00011178();
     } else if (sce_paf_private_strcmp(name, D_0005AD58) == 0) {
         func_0001C918(D_00061E1C, 1);
         func_00011228(1);
-        func_0001C7C4((struct Obj_1C7C4 *) D_00061E1C, 0);
+        func_0001C7C4(D_00061E1C, 0);
         func_00011290(0);
         func_0001C66C(D_00061E1C);
         func_000113E8(0);
@@ -8037,31 +8045,31 @@ extern "C" void func_0000A6A8(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
             func_00004200((s32) D_00061E48, r);
         }
     } else if (sce_paf_private_strcmp(name, D_0005ADE4) == 0) {
-        func_0001C5CC((MusicPlayerObj *) D_00061E1C);
+        func_0001C5CC(D_00061E1C);
     } else if (sce_paf_private_strcmp(name, D_0005AE04) == 0) {
-        func_0001C594((MusicPlayerObj *) D_00061E1C);
+        func_0001C594(D_00061E1C);
     } else if (sce_paf_private_strcmp(name, (const char *) &D_0005C474) == 0) {
-        func_0001C55C((MusicPlayerObj *) D_00061E1C);
+        func_0001C55C(D_00061E1C);
         D_00061E2C = 1;
     } else if (sce_paf_private_strcmp(name, (const char *) &D_0005AE24) == 0) {
-        func_0001C524((MusicPlayerObj *) D_00061E1C);
+        func_0001C524(D_00061E1C);
         D_00061E2C = 1;
     } else if (sce_paf_private_strcmp(name, D_0005AE48) == 0) {
-        func_0001C410((MusicPlayerObj *) D_00061E1C);
+        func_0001C410(D_00061E1C);
     } else if (sce_paf_private_strcmp(name, D_0005AE68) == 0) {
-        func_0001C480((MusicPlayerObj *) D_00061E1C);
+        func_0001C480(D_00061E1C);
     } else if (sce_paf_private_strcmp(name, D_0005C498) == 0) {
-        func_0001C44C((MusicPlayerObj *) D_00061E1C);
+        func_0001C44C(D_00061E1C);
     } else if (sce_paf_private_strcmp(name, D_0000201C) == 0) {
         ((void (*)(void)) func_00011130)();
     } else if (sce_paf_private_strcmp(name, D_0005AD18) == 0) {
-        func_0001C638((MusicPlayerObj *) D_00061E1C);
+        func_0001C638(D_00061E1C);
     } else if (sce_paf_private_strcmp(name, D_0005AD38) == 0) {
         func_00011178();
     } else if (sce_paf_private_strcmp(name, D_0005AD58) == 0) {
         func_0001C918(D_00061E1C, 1);
         func_00011228(1);
-        func_0001C7C4((struct Obj_1C7C4 *) D_00061E1C, 0);
+        func_0001C7C4(D_00061E1C, 0);
         func_00011290(0);
         func_0001C66C(D_00061E1C);
         func_000113E8(0);
@@ -8085,7 +8093,7 @@ extern "C" void func_0000A9BC(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
         }
         temp_s0 = (char *) arg0->name;
         if ((sce_paf_private_strcmp(temp_s0, (const char *) &D_0005C474) == 0) || (sce_paf_private_strcmp(temp_s0, (const char *) &D_0005AE24) == 0)) {
-            func_0001C604((MusicPlayerObj *) D_00061E1C);
+            func_0001C604(D_00061E1C);
         }
     }
 #else
@@ -8095,11 +8103,11 @@ extern "C" void func_0000A9BC(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
             D_00061E2C = 0;
             break;
         case 0x52:
-            func_0001C594((MusicPlayerObj *) D_00061E1C);
+            func_0001C594(D_00061E1C);
             D_00061E2C = 0;
             break;
         case 0x53:
-            func_0001C5CC((MusicPlayerObj *) D_00061E1C);
+            func_0001C5CC(D_00061E1C);
             D_00061E2C = 0;
             break;
         }
@@ -8108,7 +8116,7 @@ extern "C" void func_0000A9BC(paf::PhWidget *arg0, paf::PhEvent *arg1, void *arg
         case 0x1A:
         case 0x52:
         case 0x53:
-            func_0001C604((MusicPlayerObj *) D_00061E1C);
+            func_0001C604(D_00061E1C);
             D_00064B31 = 0;
             break;
         }
@@ -8126,7 +8134,7 @@ extern "C" void func_0000A9BC(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
         } else {
             const char *name = w->name;
             if (sce_paf_private_strcmp(name, (const char *) &D_0005C474) == 0 || sce_paf_private_strcmp(name, (const char *) &D_0005AE24) == 0) {
-                func_0001C604((MusicPlayerObj *) D_00061E1C);
+                func_0001C604(D_00061E1C);
                 D_00064B31 = 0;
             }
         }
@@ -8136,21 +8144,21 @@ extern "C" void func_0000A9BC(paf::PhWidget *w, paf::PhEvent *ev, void *arg) {
         if (D_00061E2C != 0) {
             switch (ev->unk8 & 0xFF) {
             case 0x52:
-                func_0001C594((MusicPlayerObj *) D_00061E1C);
+                func_0001C594(D_00061E1C);
                 break;
             case 0x53:
-                func_0001C5CC((MusicPlayerObj *) D_00061E1C);
+                func_0001C5CC(D_00061E1C);
                 break;
             }
             D_00061E2C = 0;
         } else {
             switch (ev->unk8 & 0xFF) {
             case 0x52:
-                func_0001C604((MusicPlayerObj *) D_00061E1C);
+                func_0001C604(D_00061E1C);
                 D_00064B31 = 0;
                 break;
             case 0x53:
-                func_0001C604((MusicPlayerObj *) D_00061E1C);
+                func_0001C604(D_00061E1C);
                 D_00064B31 = 0;
                 break;
             }
@@ -8587,7 +8595,7 @@ void func_0000F394(void);
 #if FW_VERSION == 100
 extern "C" void func_0000B608(void) {
     if (((u8 *) D_00061E1C)[0x14] != 0) {
-        func_0000166C((MusicPlayerObj *) D_00061E1C);
+        func_0000166C(D_00061E1C);
     }
     ((FwB608 *) paf::Framework::Instance())->unk8C = D_00061E32;
     D_00061E48->KillTimerCB(0x3000000);
@@ -8821,7 +8829,7 @@ extern "C" void func_0000B7E8(s32 arg0) {
     if (arg0 == cur) {
         func_0000A24C();
         D_00061E2F = 0;
-        func_0001C44C((MusicPlayerObj *) D_00061E1C);
+        func_0001C44C(D_00061E1C);
         float t = 200.0f;
         D_00061E48->SetAnim(0x1000003, t, 0.0f, 0, vec4(0.0f, 0.0f, 0.0f, 1.0f));
         func_000030DC((s32) &D_0005C15C);
@@ -12378,11 +12386,11 @@ extern "C" s32 func_00010C84(void) {
     case 1:
         if (func_0001415C((s32) tr) == 0) {
             r = func_0001BE08(D_00061E1C, (s32) tr, &p, 0, 0, 1);
-            s32 idx = func_0001C370((struct Obj1C1A0 *) D_00061E1C);
+            s32 idx = func_0001C370(D_00061E1C);
             D_00061E20 = idx;
             if (r != 0) {
                 if (idx == 0) {
-                    func_0000166C((MusicPlayerObj *) D_00061E1C);
+                    func_0000166C(D_00061E1C);
                 }
                 return r;
             }
@@ -12396,11 +12404,11 @@ extern "C" s32 func_00010C84(void) {
     case 2:
         if (func_000140FC(tr, D_00061E24) == 0) {
             r = func_0001BE08(D_00061E1C, D_00061E14, &p, 1, (s32) tr, 1);
-            s32 idx = func_0001C370((struct Obj1C1A0 *) D_00061E1C);
+            s32 idx = func_0001C370(D_00061E1C);
             D_00061E20 = idx;
             if (r != 0) {
                 if (idx == 0) {
-                    func_0000166C((MusicPlayerObj *) D_00061E1C);
+                    func_0000166C(D_00061E1C);
                 }
                 return r;
             }
@@ -12432,7 +12440,7 @@ extern "C" s32 func_00010C84(void) {
         }
         D_00061E48->SetTimeout(1, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_000011A0, 0);
     } else {
-        func_0001C410((MusicPlayerObj *) D_00061E1C);
+        func_0001C410(D_00061E1C);
     }
     return 0;
 }
@@ -12476,11 +12484,11 @@ extern "C" s32 func_00010C84(void) {
     case 1:
         if (func_0001415C((s32) tr) == 0) {
             r = func_0001BE08(D_00061E1C, (s32) tr, &p, 0, 0, 1);
-            s32 idx = func_0001C370((struct Obj1C1A0 *) D_00061E1C);
+            s32 idx = func_0001C370(D_00061E1C);
             D_00061E20 = idx;
             if (r != 0) {
                 if (idx == 0) {
-                    func_0000166C((MusicPlayerObj *) D_00061E1C);
+                    func_0000166C(D_00061E1C);
                 }
                 return r;
             }
@@ -12494,11 +12502,11 @@ extern "C" s32 func_00010C84(void) {
     case 2:
         if (func_000140FC(tr, D_00061E24) == 0) {
             r = func_0001BE08(D_00061E1C, D_00061E14, &p, 1, (s32) tr, 1);
-            s32 idx = func_0001C370((struct Obj1C1A0 *) D_00061E1C);
+            s32 idx = func_0001C370(D_00061E1C);
             D_00061E20 = idx;
             if (r != 0) {
                 if (idx == 0) {
-                    func_0000166C((MusicPlayerObj *) D_00061E1C);
+                    func_0000166C(D_00061E1C);
                 }
                 return r;
             }
@@ -12530,7 +12538,7 @@ extern "C" s32 func_00010C84(void) {
         }
         D_00061E48->SetTimeout(1, 500.0f, (void (*)(paf::PhWidget *, paf::PhTimer *, int, void *)) func_0000A90C, 0);
     } else {
-        func_0001C410((MusicPlayerObj *) D_00061E1C);
+        func_0001C410(D_00061E1C);
     }
     return 0;
 }
@@ -12574,7 +12582,7 @@ extern "C" s32 func_00010C84(void) {
     case 1:
         if (func_0001415C((s32) tr) == 0) {
             r = func_0001C518(D_00061E1C, (s32) tr, &p, 0, 0, 1, 1);
-            s32 idx = func_0001C370((struct Obj1C1A0 *) D_00061E1C);
+            s32 idx = func_0001C370(D_00061E1C);
             D_00061E20 = idx;
             if (r != 0) {
                 if (idx == 0) {
@@ -12589,7 +12597,7 @@ extern "C" s32 func_00010C84(void) {
     case 2:
         if (func_000140FC(tr, D_00061E24) == 0) {
             r = func_0001C518(D_00061E1C, D_00061E14, &p, 1, (s32) tr, 1, 1);
-            s32 idx = func_0001C370((struct Obj1C1A0 *) D_00061E1C);
+            s32 idx = func_0001C370(D_00061E1C);
             D_00061E20 = idx;
             if (r != 0) {
                 if (idx == 0) {
@@ -12659,7 +12667,7 @@ extern "C" void func_00011178(void) {
         break;
     case 5: r = 1; break;
     }
-    func_0001C7C4((struct Obj_1C7C4 *)D_00061E1C, r);
+    func_0001C7C4(D_00061E1C, r);
     func_00011290(r);
     if (r != 0) {
         func_0001C66C(D_00061E1C);
@@ -12861,7 +12869,7 @@ extern "C" s32 sceKernelPowerTick(s32);
 /* called by the player when the track, the position or the state changes */
 extern "C" s32 func_00011558(Param10C84 p) {
     sceKernelPowerTick(1);
-    s32 group = (s32) func_0001C370((struct Obj1C1A0 *) D_00061E1C);
+    s32 group = (s32) func_0001C370(D_00061E1C);
     s32 item = func_00016774(D_00061E34, group, p.f0);
     if (D_00064B33 != 0) {
         if (func_00017BA8(D_00061E34, item) == 0) {
@@ -12953,7 +12961,7 @@ extern "C" s32 func_00011558(Param10C84 p) {
         return 0;
     }
     s32 prev20 = D_00061E20;
-    *(void **)&D_00061E20 = (void *)func_0001C370((struct Obj1C1A0 *) D_00061E1C);
+    *(void **)&D_00061E20 = (void *)func_0001C370(D_00061E1C);
     D_00061E24 = p.f0;
     if (p.f8 != 5) {
         D_000613D8 = p.f8;
@@ -13112,7 +13120,7 @@ INCLUDE_RODATA("nonmatchings/music_plugin_00002048", D_0005CA08);
 extern "C" s32 func_00011CF4(s32 arg0) {
     func_000113E8(arg0);
     if (arg0 != 0) {
-        func_0001C7C4((struct Obj_1C7C4 *)D_00061E1C, 0);
+        func_0001C7C4(D_00061E1C, 0);
         func_00011290(0);
     }
     return 0;
