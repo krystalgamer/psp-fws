@@ -2010,10 +2010,15 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0004F644", D_00060EB8);
 #if FW_VERSION >= 201 && FW_VERSION < 260
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00054E84);
 
-/* compiler-generated: destructor thunks of the secondary bases (this - 8, this - 4), D1 then D0 */
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_000550B8);
+/* TODO: compiler-generated destructor thunks of the secondary bases (this - 8, this - 4), D1 then D0. The real fix is a
+   class hierarchy with these bases, so that gcc emits them. */
+void func_000550B8(s32 arg0) {
+    ((Class_00060EF0_b2 *) (arg0 - 8))->Class_00060EF0_b2::~Class_00060EF0_b2();
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_000550D4);
+void func_000550D4(s32 arg0) {
+    ((Class_00060EF0_b2 *) (arg0 - 4))->Class_00060EF0_b2::~Class_00060EF0_b2();
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_000550F0);
 
@@ -2191,18 +2196,27 @@ INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00055B24);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00055C18);
 
-/* compiler-generated: destructor thunks of the secondary bases (this - 8, this - 4), D1 then D0 */
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00055C84);
+/* TODO: compiler-generated destructor thunks of the secondary bases (this - 8, this - 4), D1 then D0. The real fix is a
+   class hierarchy with these bases, so that gcc emits them. */
+void func_00055C84(s32 arg0) {
+    ((Class_00061028_b2 *) (arg0 - 8))->Class_00061028_b2::~Class_00061028_b2();
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00055CA0);
+void func_00055CA0(s32 arg0) {
+    ((Class_00061028_b2 *) (arg0 - 4))->Class_00061028_b2::~Class_00061028_b2();
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00055CBC);
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00055CD8);
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00055CF4);
+void func_00055CF4(s32 arg0) {
+    ((Class_00060FB8_b2 *) (arg0 - 8))->Class_00060FB8_b2::~Class_00060FB8_b2();
+}
 
-INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00055D10);
+void func_00055D10(s32 arg0) {
+    ((Class_00060FB8_b2 *) (arg0 - 4))->Class_00060FB8_b2::~Class_00060FB8_b2();
+}
 
 INCLUDE_ASM("nonmatchings/music_plugin_0004F644", func_00055D2C);
 
