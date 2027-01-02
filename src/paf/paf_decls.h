@@ -11284,12 +11284,7 @@ s32 func_000CD848(struct PafJpegDecObj *arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_000CD8B4(struct PafImeObj *arg0);
 s32 func_000CD96C(s32, s32);
 s32 func_000CD978(struct PafImeObj *arg0, s16 arg1);
-#if FW_VERSION == 100
-struct PhText100_CDBF8;
-void func_000CDBF8(struct PhText100_CDBF8 *, int);
-#else
 void func_000CDBF8(void *, int);
-#endif
 s32 func_000CDC00(void);
 void func_000CE0A8(void *);
 #if FW_VERSION == 100

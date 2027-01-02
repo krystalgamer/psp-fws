@@ -8256,12 +8256,7 @@ s32 func_00048B34(s32, s32);
 void func_00048DE8(struct Unk_func_00048DE8_0 *arg0);
 void func_00048DF8(struct Unk_func_00048DF8_0 *arg0, s32 arg1);
 s32 func_0004922C(s32, s32);
-#if FW_VERSION == 100
-struct PhText100_494B8;
-void func_000494B8(struct PhText100_494B8 *, int);
-#else
 void func_000494B8(void *, int);
-#endif
 void func_00049968(void *);
 #if FW_VERSION == 100
 #if !defined(PAFMINI_00049D40_OWN)
