@@ -724,8 +724,6 @@ void func_00000700(u32 entry, s32 argSize, void *argp, u32 sp) {
     callWithStack(entry, argSize, argp, sp);
 }
 
-INCLUDE_ASM("nonmatchings/reboot", func_00000784);
-
 typedef struct {
     char *path;
     void *buf;
@@ -756,6 +754,142 @@ static inline s32 getToken(char *dst, const char *src, s32 len)
     } while (i < len);
     *dst = '\0';
     return i;
+}
+
+/* modules of the boot configuration file (pspbtcnf) */
+typedef struct {
+    void *path;   /* 0x00 */
+    void *buf;    /* 0x04 */
+    u32 size;     /* 0x08 */
+    u32 unkC;     /* 0x0C */
+    u32 flags;    /* 0x10 */
+    void *unk14;  /* 0x14 */
+    u32 unk18;    /* 0x18 */
+    u32 unk1C;    /* 0x1C */
+} RebootMod;
+
+typedef struct {
+    u32 unk0[3];
+    s32 num_modules;    /* 0x0C */
+    RebootMod *modules; /* 0x10 */
+    u32 unk14;
+    s32 unk18;          /* 0x18 */
+} RebootBootParam;
+
+extern char D_00019000[];
+extern RebootFile D_000192FC;
+u32 func_000010CC(char **pp);
+
+
+static inline s32 loadFile(RebootFile *file) {
+    return sceKernelBootLoadFileFlash((BootLoadFile *)file);
+}
+s32 func_00000784(RebootBootParam *param, RebootFile *info)
+{
+    u32 next_addr;
+    char *p;
+    char *end;
+    RebootMod *mod;
+
+    p = (char *)info->buf;
+    info->size = func_00004B70(p, info->size);
+    end = p + info->size;
+    next_addr = 0;
+    while (p < end) {
+        goto check_text;
+        do {
+            p++;
+        check_text:;
+        } while (p < end && *p >= 0x20);
+    skip_eol:
+        if (p >= end)
+            break;
+        if (*p < 0x20) {
+            p++;
+            goto skip_eol;
+        }
+    }
+
+    p = (char *)info->buf;
+    param->num_modules = 0;
+    mod = param->modules;
+    if (p >= end)
+        goto done;
+    do {
+        if (*p == '@') {
+            p++;
+            goto next_line;
+        } else if (*p == '!') {
+            p++;
+            if (*p == 'd') {
+                p++;
+                g_bootFlags = func_000010CC(&p);
+            }
+        } else if (*p != '#') {
+            s32 pct;
+            D_00019000[0] = '\0';
+            pct = 0;
+            for (;;) {
+                if (*p == '%') {
+                    p++;
+                    pct++;
+                    continue;
+                }
+                break;
+            }
+            p += getToken(D_00019000, p, 0x100);
+            if (pct == 2 && param->unk18 == 2) {
+                mod->path = D_00019000;
+                mod->buf = (u32 *)next_addr;
+                mod->size = 0;
+                mod->flags |= 2;
+                param->num_modules++;
+                mod++;
+            } else {
+                D_000192FC.path = D_00019000;
+                D_000192FC.size = 0;
+                if (loadFile(&D_000192FC) == 0) {
+                    mod->path = D_000192FC.path;
+                    mod->size = D_000192FC.size;
+                    mod->buf = D_000192FC.buf;
+                    next_addr = (u32)mod->buf + mod->size * 4;
+                    next_addr = ((next_addr + 0x3F) >> 6) << 6;
+                    mod->flags = 0;
+                    mod->unk14 = 0;
+                    mod->unk18 = 0;
+                    mod->unk1C = 0;
+                    switch (pct) {
+                    case 2:
+                        mod->flags = 2;
+                        /* fallthrough */
+                    case 1:
+                        mod->flags |= 1;
+                        break;
+                    case 0:
+                    default:
+                        mod->flags = 0;
+                        break;
+                    }
+                    param->num_modules++;
+                    mod++;
+                }
+            }
+        }
+    next_line:
+        if (p < end && *p >= 0x20) {
+            p++;
+            goto next_line;
+        }
+        goto check_eol;
+        do {
+            p++;
+        check_eol:
+            if (p >= end)
+                return 0;
+        } while (*p < 0x20);
+    } while (1);
+done:
+    return 0;
 }
 
 s32 func_00000AF4(RebootFile *info, const char *key, char *conf, char *path)
