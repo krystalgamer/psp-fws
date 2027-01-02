@@ -9,6 +9,7 @@
 #include "common.h"
 #include "modulemgr_decls.h"
 #include "k1.h"
+#include "k1_buf.h"
 
 static inline void *getRa(void) {
     void *ra;
@@ -1596,7 +1597,63 @@ SceUID sceKernelLoadModuleByID(SceUID fd, s32 flags, SceKernelLMOption *option) 
     return ret;
 }
 
-INCLUDE_ASM("nonmatchings/modulemgr", sceKernelLoadModuleWithApitype);
+SceUID sceKernelLoadModuleWithApitype(const char *path, s32 flags, s32 apiType, SceKernelLMOption *option) {
+    SceModuleMgrParam modParams;
+    s32 oldK1;
+    SceUID fd;
+    s32 ret;
+
+    memset(&modParams, 0, sizeof(modParams));
+    oldK1 = shiftK1Noreorder();
+    if (path == NULL) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (!k1PtrOk(path)) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (option != NULL && !k1StaBufOk(option, sizeof(*option))) {
+        setK1(oldK1);
+        return 0x800200D3;
+    }
+    if (sceKernelIsIntrContext()) {
+        setK1(oldK1);
+        return 0x80020064;
+    }
+    fd = sceIoOpen(path, 1, 0x1FF);
+    if (fd < 0) {
+        Kprintf("modulemgr.c:%s:open failed [%s] apitype 0x%08x\n", "sceKernelLoadModuleWithApitype", path, apiType);
+        setK1(oldK1);
+        return fd;
+    }
+    modParams.apiType = apiType;
+    if (apiType == 0x10 || apiType == 0) {
+        if (k1IsUserMode()) {
+            modParams.apiType = 0x10;
+        } else {
+            modParams.apiType = 0;
+        }
+    }
+    ret = func_0000340C(fd, modParams.apiType);
+    if (ret < 0) {
+        sceIoClose(fd);
+        setK1(oldK1);
+        return ret;
+    }
+    modParams.modeStart = CMD_LOAD_MODULE;
+    modParams.modeFinish = CMD_RELOCATE_MODULE;
+    modParams.fileBase = NULL;
+    modParams.fd = fd;
+    ret = func_000004B0(&modParams, option);
+    sceIoClose(fd);
+    setK1(oldK1);
+    if (ret < 0) {
+        Kprintf("modulemgr.c:%s:sceKernelLoadModule failed 0x%08x\n", "sceKernelLoadModuleWithApitype", ret);
+        return ret;
+    }
+    return ret;
+}
 #endif
 
 #if FW_VERSION < 150 || FW_VERSION == 282
@@ -7896,7 +7953,65 @@ s32 func_00004708(SceUID fd, void *buf, SceSize size) {
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 152
-INCLUDE_ASM("nonmatchings/modulemgr", func_00003E9C);
+extern char D_0000593C[]; /* "CheckMsHeader"; both strings are first used in func_000021F0 (still asm) */
+extern char D_0000594C[];
+
+static inline u32 CheckMsHeader(PBPHeader *header, SceSize *pSize) {
+    s8 *magic = header->magic;
+
+    if (magic[0] == 0 && magic[1] == 'P' && magic[2] == 'B' && magic[3] == 'P') {
+        if (pSize != NULL) {
+            *pSize = header->dataPSAROff - header->dataPSPOff;
+        }
+        Kprintf(D_0000594C, D_0000593C, header->dataPSPOff, header->dataPSAROff - header->dataPSPOff,
+                header->dataPSAROff - header->dataPSPOff);
+        return header->dataPSPOff;
+    }
+    if (pSize != NULL) {
+        *pSize = 0;
+    }
+    return 0;
+}
+
+s32 func_00003E9C(SceUID fd, void *buf, SceSize size) {
+    SceSize pbpSize;
+    SceSize chunk;
+    s32 pos; /* offset of DATA.PSP in the file, then the bytes read */
+    s32 n;
+
+    chunk = 0xF000;
+    n = sceIoRead(fd, buf, 0x200);
+    if (n < 0) {
+        Kprintf("modulemgr.c:%s:sceIoRead(512) failed: 0x%08x\n", "ReadFile", n);
+        return n;
+    }
+    pos = CheckMsHeader(buf, &pbpSize);
+    sceIoLseek(fd, (u32)pos, 0);
+    if (pos != 0 && size < pbpSize) {
+        Kprintf("modulemgr.c:%s:filesize mismatch size 0x%08x <- max 0x%08x\n", "ReadFile", size, pbpSize);
+        size = pbpSize;
+    }
+    pos = 0;
+    while (size != 0) {
+        u8 *p = (u8 *)buf + pos;
+
+        if (size < chunk) {
+            chunk = size;
+        }
+        n = sceIoRead(fd, p, chunk);
+        if (n < 0) {
+            Kprintf("modulemgr.c:%s:sceIoRead(0x%x) failed: 0x%08x\n", "ReadFile", chunk, n);
+            return n;
+        }
+        size -= n;
+        pos += n;
+        if (n < (s32)chunk)
+            break;
+    }
+    if (size != 0)
+        return 0x80020001;
+    return pos;
+}
 
 s32 func_00000C4C(SceModule *mod) {
     u32 *cur;
