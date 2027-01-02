@@ -537,12 +537,11 @@ void func_000182F8_v100(PhotoObj *obj) {
 
 #if FW_VERSION < 201
 void func_0001A658(s32 arg0, s32 arg1, s32 arg2) {
-    PhotoObj *temp_v0;
-    temp_v0 = (PhotoObj *)(((void *) operator new((unsigned int) (0xC))));
-    temp_v0->unk00 = arg0;
-    temp_v0->unk04 = arg1;
-    temp_v0->unk08 = arg2;
-    Job_Start(0, func_0001AD18, temp_v0, -1, -1, (M2C_UNK *) &func_0001AD40);
+    PhJobArgs *args = new PhJobArgs;
+    args->unk0 = (s32) arg0;
+    args->unk4 = arg1;
+    args->unk8 = arg2;
+    Job_Start(0, func_0001AD18, args, -1, -1, (M2C_UNK *) &func_0001AD40);
 }
 
 Quad func_0001A6C8(void *obj) {
@@ -1985,12 +1984,11 @@ void Obj1CE30::EraseItem(V1CE30 *item) {
 }
 
 void func_0001CEE4(s32 arg0, s32 arg1, s32 arg2) {
-    PhotoObj *temp_v0;
-    temp_v0 = (PhotoObj *)(((void *) operator new((unsigned int) (0xC))));
-    temp_v0->unk00 = arg0;
-    temp_v0->unk04 = arg1;
-    temp_v0->unk08 = arg2;
-    Job_Start(0, func_0001CF54, temp_v0, -1, -1, (M2C_UNK *) &func_0001D000);
+    PhJobArgs *args = new PhJobArgs;
+    args->unk0 = (s32) arg0;
+    args->unk4 = arg1;
+    args->unk8 = arg2;
+    Job_Start(0, func_0001CF54, args, -1, -1, (M2C_UNK *) &func_0001D000);
 }
 
 extern "C" s32 func_0001CF54(PhNodeList **job) {
@@ -2129,7 +2127,6 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00025FC4);
 
 INCLUDE_RODATA("nonmatchings/photo_plugin_02BC40", D_00025FC8);
 
-/* a virtual of Class_00024EC8 (vtable slot 3); returns an empty 64-bit value */
 #endif
 
 #if FW_VERSION == 100
@@ -3101,12 +3098,11 @@ static inline PhMapVal *find_tag_1bd2c(PhOwnedMap *m, s32 tag) {
 
 #if FW_VERSION == 100
 void func_0001CEE4(s32 arg0, s32 arg1, s32 arg2) {
-    PhotoObj *temp_v0;
-    temp_v0 = (PhotoObj *)(((void *) operator new((unsigned int) (0xC))));
-    temp_v0->unk00 = arg0;
-    temp_v0->unk04 = arg1;
-    temp_v0->unk08 = arg2;
-    Job_Start(0, func_0001CF54, temp_v0, -1, -1, (M2C_UNK *) &func_0001D000);
+    PhJobArgs *args = new PhJobArgs;
+    args->unk0 = (s32) arg0;
+    args->unk4 = arg1;
+    args->unk8 = arg2;
+    Job_Start(0, func_0001CF54, args, -1, -1, (M2C_UNK *) &func_0001D000);
 }
 
 // symbol: func_0001CF54
@@ -3671,14 +3667,8 @@ VStrN func_0001C328(PhNamed *o) {
     return func_0000394C((const VStr *) &name, a + 1, b - a - 1);
 }
 
-s32 func_0001C3E0(PhotoVt **arg0) {
-    void *sp0;
-    s32 temp_s0;
-
-    ((M2C_UNK (*)(void *, PhotoVt **))(*arg0)->fn08)(&sp0, arg0);
-    temp_s0 = (s32) paf::Image::Open((const char *) sp0, 0, (paf::ImageFormat) 0, 0, 0);
-    ((Str_0000389C *) (&sp0))->~Str_0000389C();
-    return temp_s0;
+paf::Image *Class_00024EC8::OpenImage(s32 w, s32 h) {
+    return paf::Image::Open(GetName().buf, 0, (paf::ImageFormat) 0, 0, 0);
 }
 #endif
 

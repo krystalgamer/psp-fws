@@ -992,7 +992,6 @@ const char *func_0003D164(const char *path);
 #define CODE_PAGE_3F7B8 D_00065F94
 #define FILE_NAME_3F7B8 func_0003D164
 #endif
-s32 func_0003B1B0(Class_0005CF20 *track);
 s32 func_0003E870(const char *path);
 u32 sce_paf_private_look_ctype_table(s32);
 void func_0001AF70(PushArr *arr, const s32 *v);
@@ -1053,8 +1052,7 @@ inline void Class_00063FF8::SetM3uName(const u16 *name) {
 }
 
 inline void Class_00063FF8::AddTrack(const char *path) {
-    Class_0005CF20 *track = (Class_0005CF20 *) operator new(0xC4);
-    func_0003B1B0(track);
+    Class_0005F600 *track = new Class_0005F600;
     if (track != 0) {
         func_0001A128(track, path);
         func_0001A66C(this, track);
@@ -1155,8 +1153,7 @@ s32 Class_00063FF8::Method_3F7B8(s32 flags) {
                             SetM3uName(longEntry.longName);
                         }
                     } else if (list && sce_paf_private_strcasecmp((s32) ext, (s32) "mp3") == 0) {
-                        Class_0005CF20 *track = (Class_0005CF20 *) operator new(0xC4);
-                        func_0003B1B0(track);
+                        Class_0005F600 *track = new Class_0005F600;
                         if (track != 0) {
                             func_0001A128(track, name);
                             if (longEntry.longName[0] != 0) {
@@ -1306,7 +1303,6 @@ INCLUDE_RODATA("nonmatchings/music_plugin_0003B49C", D_0005F644);
 
 extern "C" {
 extern const char *D_00064968[]; /* ".", ".." */
-s32 func_0003B1B0(Class_0005CF20 *track);
 const char *func_0003D164(const char *path);
 s32 func_0003E870(const char *path);
 u32 sce_paf_private_look_ctype_table(s32);
@@ -1327,8 +1323,7 @@ inline void Class_00062328::SetM3uPath(const char *path) {
 }
 
 inline void Class_00062328::AddTrack(const char *path) {
-    Class_0005CF20 *track = (Class_0005CF20 *) operator new(0xC0);
-    func_0003B1B0(track);
+    Class_0005F600 *track = new Class_0005F600;
     if (track != 0) {
         func_0001A128(track, path);
         func_0001A66C(this, track);
@@ -1399,8 +1394,7 @@ s32 Class_00062328::Method_3E960(s32 flags) {
                     if (unk88 == 0 && sce_paf_private_strcasecmp((s32) ext, (s32) "m3u") == 0) {
                         SetM3uPath(name);
                     } else if (list && sce_paf_private_strcasecmp((s32) ext, (s32) "mp3") == 0) {
-                        Class_0005CF20 *track = (Class_0005CF20 *) operator new(0xC0);
-                        func_0003B1B0(track);
+                        Class_0005F600 *track = new Class_0005F600;
                         if (track != 0) {
                             func_0001A128(track, name);
                             tracks.PushBack(track);
@@ -2919,7 +2913,6 @@ extern "C" {
 extern const char *D_00061C38[]; /* ".", ".." */
 extern const char *D_00061C40[];
 extern const char *D_00061C48[];
-s32 func_0003B1B0(Class_0005CF20 *track);
 const char *func_0003D164(const char *path);
 u32 sce_paf_private_look_ctype_table(s32);
 }
@@ -2938,8 +2931,7 @@ inline void Class_0005F658::SetM3uPath(const char *path) {
 }
 
 inline void Class_0005F658::AddTrack(const char *path) {
-    Class_0005CF20 *track = (Class_0005CF20 *) operator new(0xC0);
-    func_0003B1B0(track);
+    Class_0005F600 *track = new Class_0005F600;
     if (track != 0) {
         func_0001A128(track, path);
         func_0001A66C(this, track);

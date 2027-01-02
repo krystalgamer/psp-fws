@@ -3,6 +3,7 @@
 #define INCLUDE_ASM_FUNCTION_SECTIONS 1
 #include "common.h"
 #include "photo_plugin_decls.h"
+#include "photo_plugin_dcf.h"
 
 #if FW_VERSION < 150
 /* alignment word and 8-byte header (offset-to-top, RTTI) of the vtable that starts this unit's rodata */
@@ -179,13 +180,12 @@ Class_00025020_2::~Class_00025020_2() {
 #endif
 
 #if FW_VERSION == 100
-/* a virtual of Class_00024EC8 (vtable slot 3); returns an empty 64-bit value */
+/* a virtual of Class_00024EC8 (vtable slot 3); returns an empty pair */
 #endif
 
 #if FW_VERSION < 150
-u64 Class_00024EC8::Method_1C9E8() {
-    VAlloc a;
-    return 0;
+PhPair2010C Class_00024EC8::GetPair() {
+    return PhPair2010C(0, 0);
 }
 
 Class_00025008::~Class_00025008() {
@@ -468,7 +468,7 @@ void PhScanCtx::Scan() {
                 return;
             }
             Class_000250E8 *e = files.At(j);
-            if (e->child != NULL && ((Class_00025020 *) e->child)->unk20 == 0) {
+            if (e->child != NULL && ((PhDcfImage *) e->child)->unk20 == 0) {
                 Class_00025040 *item = new Class_00025040((Class_00024FE0 *) files.At(j), (s32) self);
                 func_0001E4A4(&self->items, (const s32 *) &item);
             } else {

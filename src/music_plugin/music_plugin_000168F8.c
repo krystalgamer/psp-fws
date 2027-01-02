@@ -220,14 +220,14 @@ extern "C" s32 func_00017464(List17464 *list) {
 
 extern "C" s32 func_00016E18(s32 arg0, s32 *arg1, u8 arg2, s32 arg3);
 
-extern "C" s32 func_00016D58(s32 arg0, s32 *arg1, u8 arg2) {
+extern "C" s32 func_00016D58(s32 arg0, Class_0005CF20 *arg1, u8 arg2) {
     s32 r = 0;
     if (arg1 == 0) {
         return 0x80070057;
     }
-    s32 t = arg1[1];
+    s32 t = arg1->unk4;
     if (t == 1) {
-        r = func_00016E18(arg0, arg1, arg2, 1);
+        r = func_00016E18(arg0, (s32 *) arg1, arg2, 1);
     } else if (t >= 2) {
         if (t == 2) {
             r = func_00016DC8(arg0, (s32) arg1, arg2);
@@ -240,9 +240,9 @@ extern "C" s32 func_00016D58(s32 arg0, s32 *arg1, u8 arg2) {
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
 #if FW_VERSION == 100
-extern "C" s32 func_00016D0C(s32 *arg0) {
+extern "C" s32 func_00016D0C(MusicList *arg0) {
     s32 r = 0;
-    while (arg0[1] != 0) {
+    while (arg0->size != 0) {
         func_00016FB8(arg0, 0);
     }
     return r;
@@ -252,17 +252,17 @@ extern "C" s32 func_00016D0C(s32 *arg0) {
 /* this module's instance of the paf smart pointer (explicit specializations, defined below) */
 
 #if FW_VERSION == 100
-extern "C" s32 func_00016D58(s32 arg0, s32 *arg1) {
+extern "C" s32 func_00016D58(s32 arg0, Class_0005CF20 *arg1) {
     s32 r = 0;
     if (arg1 == 0) {
         return 0x80070057;
     }
-    s32 t = arg1[1];
+    s32 t = arg1->unk4;
     if (t == 1) {
-        r = func_00016E18(arg0, arg1, 1);
+        r = func_00016E18(arg0, (s32) arg1, 1);
     } else if (t >= 2) {
         if (t == 2) {
-            r = func_00016DC8(arg0, arg1);
+            r = func_00016DC8(arg0, (s32) arg1);
         }
     }
     return r;

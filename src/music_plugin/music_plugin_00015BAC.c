@@ -520,6 +520,17 @@ extern "C" V16_15C1C func_00015C1C(struct Self15C1C *obj, struct Item15C1C *item
 INCLUDE_RODATA("nonmatchings/music_plugin_00015BAC", D_0005FB68);
 #endif
 
+#if FW_VERSION < 201
+/* inferred: inline accessors of the image (their results are copied) */
+static inline paf::ImageExtent GetBufferSize(const paf::ImageSub4 *sub4) {
+    paf::ImageExtent e = sub4->f8;
+    return e;
+}
+static inline ImageMode GetImageMode(const paf::ImageSub2C *sub2c) {
+    return sub2c->mode;
+}
+#endif
+
 #if FW_VERSION < 150
 s32 Self16088::Method_16088(s32 key, const V16_16088 &info_, u8 flag) {
     V16_16088 info = info_;
@@ -539,14 +550,8 @@ s32 Self16088::Method_16088(s32 key, const V16_16088 &info_, u8 flag) {
         sz1 = sz2;
         s32 ok;
         do {
-            paf::Surface *raw = (paf::Surface *) ::operator new(0x78);
-            paf::ImageExtent e1;
-            paf::ImageExtent e2 = sub4->f8;
-            e1 = e2;
-            ImageMode mode = sub2c->mode;
-            paf::SurfacePool *pool = flag ? this->pool1 : this->pool0;
-            ::new (raw) paf::Surface(pool, sz1.w, sz1.h, mode, (ImageOrder) 2, false, e1.h);
-            sp = raw;
+            sp = ::new paf::Surface(flag ? this->pool1 : this->pool0, sz1.w, sz1.h, GetImageMode(sub2c), (ImageOrder) 2, false,
+                                    GetBufferSize(sub4).h);
             ok = 0;
             Surf16088 *s = (Surf16088 *) sp.ptr;
             if (s->f58 != NULL || s->f60 != NULL) {
@@ -653,14 +658,8 @@ s32 Self16088::Method_16088(s32 key, const V16_16088 &info_, u8 flag) {
         sz1 = sz2;
         s32 ok;
         do {
-            paf::Surface *raw = (paf::Surface *) ::operator new(0x78);
-            paf::ImageExtent e1;
-            paf::ImageExtent e2 = sub4->f8;
-            e1 = e2;
-            ImageMode mode = sub2c->mode;
-            paf::SurfacePool *pool = flag ? this->pool1 : this->pool0;
-            ::new (raw) paf::Surface(pool, sz1.w, sz1.h, mode, (ImageOrder) 2, false, e1.h);
-            sp = raw;
+            sp = ::new paf::Surface(flag ? this->pool1 : this->pool0, sz1.w, sz1.h, GetImageMode(sub2c), (ImageOrder) 2, false,
+                                    GetBufferSize(sub4).h);
             ok = 0;
             Surf16088 *s = (Surf16088 *) sp.ptr;
             if (s->f58 != NULL || s->f60 != NULL) {

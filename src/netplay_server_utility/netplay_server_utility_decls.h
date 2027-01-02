@@ -369,7 +369,7 @@ public:
 
 #ifdef __cplusplus
 /* the page manager (twin of netplay_client_plugin's Class_0000E6C0_2).
-   vtables are data: _ZTV16Class_00004490_2 = D_00004490 - 8, _ZTV14Class_00004490 = D_000043B8 - 8 */
+   vtables are data: Class_00004490_2: D_00004490 - 8, Class_00004490: D_000043B8 - 8 */
 class Class_00004490_2 {
 public:
     Class_00004490_2(int n);

@@ -1603,7 +1603,6 @@ extern const char D_0005E5E4[];
 s32 func_00033988(void *path, void *ids);
 s32 func_00033AA8(void *path, Arr33AA8 *ids, s32 *total);
 s32 func_0002CAA4(s32);
-s32 func_0003B1B0(Class_0005CF20 *track);
 }
 /* list the music of a device: the HIFI playlists, or all in one node if the lists do not agree; then /PSP/MUSIC */
 #endif
@@ -1727,8 +1726,7 @@ s32 Class_0005E618::Method_32768(s32 flags) {
                         if (name != 0) {
                             const char *ext = GetExtension(&itemPath);
                             if (ext != 0 && sce_paf_private_strcasecmp((s32) ext, (s32) "mp3") == 0) {
-                                Class_0005CF20 *track = (Class_0005CF20 *) operator new(0xC4);
-                                func_0003B1B0(track);
+                                Class_0005F600 *track = new Class_0005F600;
                                 /* tested through a flag: a direct test of track does not match */
                                 if (track != 0) {
                                     func_0001A128(track, name);
@@ -1856,8 +1854,7 @@ s32 Class_0005E618::Method_32768(s32 flags) {
                         if (name != 0) {
                             const char *ext = GetExtension(&itemPath);
                             if (ext != 0 && sce_paf_private_strcasecmp((s32) ext, (s32) "mp3") == 0) {
-                                Class_0005CF20 *track = (Class_0005CF20 *) operator new(0xC0);
-                                func_0003B1B0(track);
+                                Class_0005F600 *track = new Class_0005F600;
                                 /* tested through a flag: a direct test of track does not match */
                                 bool created = track != 0;
                                 if (created) {
