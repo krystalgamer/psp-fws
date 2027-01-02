@@ -1492,7 +1492,7 @@ void func_0001BD20(PhTwoLists *o) {
 }
 
 /* lists the photo folder: first its subfolders, then its JPG files (up to 1000 of each) */
-void Class_00024F70::ScanDir(s32 job) {
+void Class_00024F70::ScanDir(void *job) {
     PhIoDirent dent;
     PhIoStat st;
     PhIoDirent *pd = &dent;
@@ -1507,7 +1507,7 @@ void Class_00024F70::ScanDir(s32 job) {
             Str_0000389C name(pd->d_name);
             Str_0000389C full = PhStrCat(dir + D_00024E80, name);
             st = pd->d_stat;
-            if (PH_JOB_CANCELED(job)) {
+            if (PhJobCanceled(job)) {
                 sceIoDclose(fd);
                 return;
             }
@@ -1526,7 +1526,7 @@ void Class_00024F70::ScanDir(s32 job) {
             Str_0000389C name(pd->d_name);
             Str_0000389C full = PhStrCat(dir + D_00024E80, name);
             st = pd->d_stat;
-            if (PH_JOB_CANCELED(job)) {
+            if (PhJobCanceled(job)) {
                 sceIoDclose(fd);
                 return;
             }
@@ -1545,7 +1545,7 @@ void Class_00024F70::ScanDir(s32 job) {
         }
         sceIoDclose(fd);
     }
-    if (PH_JOB_CANCELED(job)) {
+    if (PhJobCanceled(job)) {
         sceIoDclose(fd);
         return;
     }
@@ -1612,7 +1612,81 @@ void func_0001BD20(PhTwoLists *o) {
     }
 }
 
+#if FW_VERSION == 152
+/* lists the photo folder: first its subfolders, then its JPG files (up to 1000 of each), with their long names */
+void Class_00024F70::ScanDir(void *job) {
+    PhIoDirent dent;
+    PhIoStat st;
+    PhIoDirent *pd = &dent;
+    Str_0000389C dir = PhStrCat(GetPath(), D_0002570C);
+    u8 priv[0x110];
+    PhLongDirent ld;
+    s32 fd;
+
+    dent.d_private = priv;
+    fd = sceIoDopen(dir.buf);
+    if (fd >= 0) {
+        ld.dent = pd;
+        ld.longName[0] = 0;
+        ld.useLongName = 1;
+        while (sceIoIoctl(fd, 0x02425051, &ld, sizeof(ld), NULL, 0) > 0) {
+            Str_0000389C name((const char *) pd->d_private);
+            Str_0000389C full = PhStrCat(dir + D_00024E80, name);
+            st = pd->d_stat;
+            if (PhJobCanceled(job)) {
+                sceIoDclose(fd);
+                return;
+            }
+            if ((st.st_mode & 0x1000) != 0 && name != D_00023F40 && name != D_00024E88) {
+                Class_00024EF0 *d = new Class_00024EF0(full, (s32) this);
+                if (ld.longName[0] != 0) {
+                    d->SetName(ld.longName);
+                }
+                items.PushBack((s32) d);
+            }
+            if (items.Size() >= 1000) {
+                break;
+            }
+        }
+        sceIoDclose(fd);
+    }
+    fd = sceIoDopen(dir.buf);
+    if (fd >= 0) {
+        ld.dent = pd;
+        ld.longName[0] = 0;
+        ld.useLongName = 1;
+        while (sceIoIoctl(fd, 0x02425051, &ld, sizeof(ld), NULL, 0) > 0) {
+            Str_0000389C name((const char *) pd->d_private);
+            Str_0000389C full = PhStrCat(dir + D_00024E80, name);
+            st = pd->d_stat;
+            if (PhJobCanceled(job)) {
+                sceIoDclose(fd);
+                return;
+            }
+            if ((st.st_mode & 0x2000) != 0) {
+                if (func_000186EC(full) == 2) {
+                    Class_00023FE0_v100 *f = new Class_00023FE0_v100((Class_00024FE0 *) new Class_00025020(full), (s32) this);
+                    if (ld.longName[0] != 0) {
+                        f->SetName(ld.longName);
+                    }
+                    items2.PushBack((s32) f);
+                }
+            }
+            if (items2.Size() >= 1000) {
+                break;
+            }
+        }
+        sceIoDclose(fd);
+    }
+    if (PhJobCanceled(job)) {
+        sceIoDclose(fd);
+        return;
+    }
+    unk28 = 2;
+}
+#else
 INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001BE64);
+#endif
 #endif
 
 #if FW_VERSION == 103
@@ -1721,30 +1795,30 @@ struct Arr1A384 : public Arr_0000970C {
 extern "C" s32 PH_NAME_CMP(const void *a, const void *b);
 extern "C" s32 func_0001CA08(const void *a, const void *b);
 /* sorts the folders (the root stays first) by name and the files by date; job: the scan job, which may be canceled */
-void Class_00024F70::SortItems(s32 job) {
+void Class_00024F70::SortItems(void *job) {
     Arr1A384 *a1 = (Arr1A384 *)&items;
     u32 n1 = (u32)a1->count;
     s32 tmp1[n1];
     if (n1 >= 2) {
         for (u32 i = 0; i < n1; i++) {
             tmp1[i] = items.Word(i);
-            if (PH_JOB_CANCELED(job)) {
+            if (PhJobCanceled(job)) {
                 return;
             }
         }
         sce_paf_private_qsort(&tmp1[1], n1 - 1, 4, PH_NAME_CMP);
-        if (PH_JOB_CANCELED(job)) {
+        if (PhJobCanceled(job)) {
             return;
         }
         a1->Clear();
         for (u32 i = 0; i < n1; i++) {
             a1->PushBack(tmp1[i]);
-            if (PH_JOB_CANCELED(job)) {
+            if (PhJobCanceled(job)) {
                 return;
             }
         }
     }
-    if (PH_JOB_CANCELED(job)) {
+    if (PhJobCanceled(job)) {
         return;
     }
     Arr1A384 *a2 = (Arr1A384 *)&items2;
@@ -1760,7 +1834,7 @@ void Class_00024F70::SortItems(s32 job) {
             a2->PushBack(tmp2[i]);
         }
     }
-    if (PH_JOB_CANCELED(job)) {
+    if (PhJobCanceled(job)) {
         return;
     }
     unk28 = 4;
@@ -2032,12 +2106,49 @@ Class_00024EF0::Class_00024EF0(Str_0000389C path, s32 x) : Class_00024F30(path, 
 #endif
 
 #if FW_VERSION == 103
-INCLUDE_ASM("nonmatchings/photo_plugin_02BC40", func_0001CAA4);
+/* lists a folder's JPG files (up to 1000) */
+void Class_00024EF0::Scan(void *job) {
+    PhIoDirent dent;
+    PhIoStat st;
+    u8 priv[0x110];
+    PhIoDirent *pd = &dent;
+    s32 fd;
+
+    dent.d_private = priv;
+    if ((fd = sceIoDopen(GetPath().buf)) >= 0) {
+        while (sceIoDread(fd, pd) > 0) {
+            Str_0000389C full = PhStrCat(GetPath() + D_00024E80, Str_0000389C(pd->d_name));
+            st = pd->d_stat;
+            if (PhJobCanceled(job)) {
+                sceIoDclose(fd);
+                return;
+            }
+            if ((st.st_mode & 0x2000) != 0) {
+                const char *ext = (const char *) pd->d_private;
+
+                ext += sce_paf_private_strlen((s32) ext);
+                ext -= 3;
+                if (sce_paf_private_strncmp(ext, D_00023F44, 3) == 0) {
+                    pushItem1AEE8((PArr_00018B30 *) &items, new Class_00023FE0_v100((Class_00024FE0 *) new Class_000250D0(full), (s32) this));
+                }
+            }
+            if (items.Size() >= 1000) {
+                break;
+            }
+        }
+        sceIoDclose(fd);
+    }
+    if (PhJobCanceled(job)) {
+        sceIoDclose(fd);
+        return;
+    }
+    unk28 = 2;
+}
 #endif
 
 #if FW_VERSION >= 150 && FW_VERSION < 201
 /* lists a folder's JPG files (up to 1000) */
-void Class_00024EF0::Scan(s32 job) {
+void Class_00024EF0::Scan(void *job) {
     PhIoDirent dent;
     PhIoStat st;
     u8 priv[0x110];
@@ -2055,7 +2166,7 @@ void Class_00024EF0::Scan(s32 job) {
             const char *shortName = (const char *) pd->d_private;
             Str_0000389C full = PhStrCat(GetPath() + D_00024E80, Str_0000389C(shortName));
             st = pd->d_stat;
-            if (PH_JOB_CANCELED(job)) {
+            if (PhJobCanceled(job)) {
                 sceIoDclose(fd);
                 return;
             }
@@ -2074,7 +2185,7 @@ void Class_00024EF0::Scan(s32 job) {
         }
         sceIoDclose(fd);
     }
-    if (PH_JOB_CANCELED(job)) {
+    if (PhJobCanceled(job)) {
         sceIoDclose(fd);
         return;
     }
@@ -2596,13 +2707,6 @@ Class_00024F70::~Class_00024F70() {
 }
 #endif
 
-#if FW_VERSION < 201
-/* the scan runs in a job (NULL: none) that can be canceled */
-static inline bool PhJobCanceled(void *job) {
-    return job != NULL && Job_isCanceled(job) != 0;
-}
-#endif
-
 #if FW_VERSION == 100
 /* list the photo folder: first its subfolders, then its JPG files */
 void Class_00024F70::ScanDir() {
@@ -2928,7 +3032,7 @@ s32 func_0001B47C(const char *path) {
 }
 
 extern "C" s32 func_0001CA08(const void *a, const void *b);
-extern "C" void func_0001D800(Obj1B53C *o, s32 job) {
+extern "C" void func_0001D800(Obj1B53C *o, void *job) {
     Arr1B53C *arr = &o->arr3C;
     u32 n = (u32)arr->count;
     if (n != 0) {
@@ -2936,7 +3040,7 @@ extern "C" void func_0001D800(Obj1B53C *o, s32 job) {
         for (u32 i = 0; i < n; i++) {
             func_0001A6C8(o->arr3C[i]);
             tmp[i] = o->arr3C[i];
-            if (PH_JOB_CANCELED(job)) {
+            if (PhJobCanceled(job)) {
                 return;
             }
         }
@@ -2949,7 +3053,7 @@ extern "C" void func_0001D800(Obj1B53C *o, s32 job) {
             func_0001E4A4((PArr_00018B30 *)arr, &tmp[i]);
         }
     }
-    if (PH_JOB_CANCELED(job)) {
+    if (PhJobCanceled(job)) {
         return;
     }
     o->unk28 = 4;
@@ -3271,7 +3375,7 @@ s32 func_0001B47C(const char *path) {
 
 #if FW_VERSION >= 103
 extern "C" s32 func_0001CA08(const void *a, const void *b);
-extern "C" void func_0001D800(Obj1B53C *o, s32 job) {
+extern "C" void func_0001D800(Obj1B53C *o, void *job) {
     Arr1B53C *arr = &o->arr3C;
     u32 n = (u32)arr->count;
     if (n != 0) {
@@ -3279,7 +3383,7 @@ extern "C" void func_0001D800(Obj1B53C *o, s32 job) {
         for (u32 i = 0; i < n; i++) {
             func_0001A6C8(o->arr3C[i]);
             tmp[i] = o->arr3C[i];
-            if (PH_JOB_CANCELED(job)) {
+            if (PhJobCanceled(job)) {
                 return;
             }
         }
@@ -3292,7 +3396,7 @@ extern "C" void func_0001D800(Obj1B53C *o, s32 job) {
             func_0001E4A4((PArr_00018B30 *)arr, &tmp[i]);
         }
     }
-    if (PH_JOB_CANCELED(job)) {
+    if (PhJobCanceled(job)) {
         return;
     }
     o->unk28 = 4;

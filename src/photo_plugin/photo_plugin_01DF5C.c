@@ -173,7 +173,7 @@ INCLUDE_RODATA("nonmatchings/photo_plugin_01DF5C", D_000250A4);
 #if FW_VERSION < 150
 PhRootDir::PhRootDir(Str_0000389C p) : PhDirBase(p) {
 #else
-PhRootDir::PhRootDir(Str_0000389C p, s32 job) : PhDirBase(p) {
+PhRootDir::PhRootDir(Str_0000389C p, void *job) : PhDirBase(p) {
 #endif
     Str_0000389C dir = p + D_00025728 + D_00024904;
 
@@ -292,7 +292,7 @@ extern "C" s32 func_0002008C(const char *name) {
 #if FW_VERSION == 103
 PhDcimDir::PhDcimDir(Str_0000389C p) : PhDirBase(p) {
 #else
-PhDcimDir::PhDcimDir(Str_0000389C p, s32 job) : PhDirBase(p) {
+PhDcimDir::PhDcimDir(Str_0000389C p, void *job) : PhDirBase(p) {
 #endif
     PhIoDirent dent;
     PhIoStat st;
@@ -314,13 +314,9 @@ PhDcimDir::PhDcimDir(Str_0000389C p, s32 job) : PhDirBase(p) {
         const char *shortName = (const char *) pd->d_private;
         Str_0000389C full = func_0001FCCC(p.buf, shortName);
         st = pd->d_stat;
-        if (job == 0) {
-            goto running;
-        }
-        if (Job_isCanceled(job) != 0) {
+        if (PhJobCanceled(job)) {
             break;
         }
-    running:
 #endif
         if ((st.st_mode & 0x1000) != 0) {
             s32 num = func_0002008C(shortName);
@@ -429,7 +425,7 @@ static inline void PhAddItem(Class_000250E8 *e, Class_00025100 *v) {
 #if FW_VERSION < 150
 PhDcfDir::PhDcfDir(Str_0000389C p, s32 n) : PhDirBase(p), num(n), unique(true) {
 #else
-PhDcfDir::PhDcfDir(Str_0000389C p, s32 n, s32 job) : PhDirBase(p), num(n), unique(true) {
+PhDcfDir::PhDcfDir(Str_0000389C p, s32 n, void *job) : PhDirBase(p), num(n), unique(true) {
 #endif
     PhIoDirent dent;
     PhIoStat st;
@@ -450,7 +446,7 @@ PhDcfDir::PhDcfDir(Str_0000389C p, s32 n, s32 job) : PhDirBase(p), num(n), uniqu
         const char *shortName = (const char *) pd->d_private;
         Str_0000389C full = func_0001FCCC(PhStrCStr(p), shortName);
         st = pd->d_stat;
-        if (PH_JOB_CANCELED(job)) {
+        if (PhJobCanceled(job)) {
             break;
         }
 #endif
