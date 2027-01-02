@@ -3156,7 +3156,102 @@ INCLUDE_ASM("nonmatchings/modulemgr", sceKernelGetModuleId);
 INCLUDE_ASM("nonmatchings/modulemgr", sceKernelGetModuleGPByAddress);
 #endif
 
-#if FW_VERSION >= 150 && FW_VERSION < 282
+#if FW_VERSION >= 150 && FW_VERSION < 152
+/* at 1.50 the name string sits between the two shared format strings */
+#if FW_VERSION == 150
+#define REBOOT_BEFORE_NAME D_00005124
+#else
+#define REBOOT_BEFORE_NAME "sceKernelRebootBeforeForUser"
+#endif
+s32 sceKernelRebootBeforeForUser(void *arg) {
+    u8 argCopy[16];
+    s32 count;
+    SceUID blk;
+    SceUID *list;
+    SceModule *mod;
+    s32 ret;
+    s32 i;
+    u32 gp;
+
+    __asm__ volatile("move %0, $28" : "=r"(gp));
+    memcpy(argCopy, arg, 16);
+    blk = sceKernelGetModuleListWithAlloc(&count);
+    if (blk < 0) {
+        Kprintf(D_0000515C, REBOOT_BEFORE_NAME, blk);
+        return blk;
+    }
+    list = sceKernelGetBlockHeadAddr(blk);
+    for (i = count; i > 0; i--) {
+        mod = sceKernelFindModuleByUID(list[i - 1]);
+        if (mod != NULL && (s32)mod->moduleRebootBefore != -1 && (mod->status & 0x100)) {
+            ret = RunRebootBeforeThread(mod, sizeof(argCopy), argCopy, gp);
+        }
+    }
+    ret = sceKernelFreePartitionMemory(blk);
+    if (ret < 0) {
+        Kprintf(D_00005108, REBOOT_BEFORE_NAME, list, ret);
+        return ret;
+    }
+    return 0;
+}
+#endif
+
+#if FW_VERSION == 152
+s32 sceKernelRebootBeforeForUser(void *arg) {
+    u8 argCopy[16];
+    SceKernelThreadOptParam opt;
+    s32 count;
+    SceUID blk;
+    SceUID *list;
+    SceModule *mod;
+    s32 ret;
+    s32 i;
+    u32 gp;
+
+    __asm__ volatile("move %0, $28" : "=r"(gp));
+    memcpy(argCopy, arg, 16);
+    blk = sceKernelGetModuleListWithAlloc(&count);
+    if (blk < 0) {
+        return blk;
+    }
+    list = sceKernelGetBlockHeadAddr(blk);
+    for (i = count; i > 0; i--) {
+        mod = sceKernelFindModuleByUID(list[i - 1]);
+        if (mod != NULL && (s32)mod->moduleRebootBefore != -1 && (mod->status & 0x100)) {
+            s32 prio;
+            SceSize stack;
+            u32 attr = 0;
+
+            prio = (mod->moduleRebootBeforeThreadPriority == -1) ? 0x20 : mod->moduleRebootBeforeThreadPriority;
+            stack = (mod->moduleRebootBeforeThreadStacksize == (SceSize)-1) ? 0x1000 : mod->moduleRebootBeforeThreadStacksize;
+            if (mod->moduleRebootBeforeThreadAttr != (u32)-1) {
+                attr = mod->moduleRebootBeforeThreadAttr & 0x0FFFFFFF;
+            }
+            if (mod->attribute & 0x800) {
+                attr |= 0xC0000000;
+            } else if (mod->attribute & 0x400) {
+                attr |= 0xA0000000;
+            } else {
+                attr |= 0x80000000;
+            }
+            opt.size = sizeof(SceKernelThreadOptParam);
+            opt.stackMpid = mod->mpIdData;
+            __asm__ volatile("move $28, %0" : : "r"(mod->gpValue));
+            mod->userModThid = sceKernelCreateThread("SceModmgrRebootBefore", mod->moduleRebootBefore, prio, stack, attr, &opt);
+            __asm__ volatile("move $28, %0" : : "r"(gp));
+            if (sceKernelStartThread(mod->userModThid, sizeof(argCopy), argCopy) == 0) {
+                sceKernelWaitThreadEnd(mod->userModThid, NULL);
+            }
+            sceKernelDeleteThread(mod->userModThid);
+            mod->userModThid = -1;
+        }
+    }
+    ret = sceKernelFreePartitionMemory(blk);
+    return (ret < 0) ? ret : 0;
+}
+#endif
+
+#if FW_VERSION >= 201 && FW_VERSION < 282
 INCLUDE_ASM("nonmatchings/modulemgr", sceKernelRebootBeforeForUser);
 #endif
 
